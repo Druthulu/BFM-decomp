@@ -69,7 +69,7 @@ snapshot, then the LINKED mode when only the relocation spelling moved — R110)
 THE ENGINE PATTERN (tools/delever.py's, R43/R48/R102/R111/R114): positional token-exact edits on the raw text (the census's records re-walked
 on the CURRENT file — positions are never cached); the FILE is the write unit and its final compile through every recipe (a twin's object,
 every includer of a header) is the proof — IDENTICAL or the file is restored and REFUSED loudly (COMBINATION-FAILED); every original text is
-in .run/P37/restruct/inflight.json before the first write and --restore reads it; the ledger .run/P37/restruct/ledger.jsonl keys a unit by
+in cache/restruct/inflight.json before the first write and --restore reads it; the ledger ledgers/restruct.jsonl keys a unit by
 (rung, tu, unit, body hash before/after) — "done" is per body, never by text alone; workers own whole TUs; headers run serially after the
 TUs and are judged on every includer, a fan-out COMPILE-ERROR retried once (T2 (h)); the batch's touched files are left in place for the
 outer gate (the clean fleet run, R22) which tools/restruct_cycle.sh runs before the commit.
@@ -106,10 +106,10 @@ import masked_diff as md           # noqa: E402
 from struct_layout import field_offsets   # noqa: E402,F401  (the T2 audit's helper; lives in struct_layout since T3)
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
-CENSUS = REPO / ".run/P37/census"
-PROBE = REPO / ".run/P37/probe"
-RUN = REPO / ".run/P37/restruct"
-LEDGER = RUN / "ledger.jsonl"
+CENSUS = REPO / "cache/census/types"
+PROBE = REPO / "cache/restruct/probe"
+RUN = REPO / "cache/restruct"
+LEDGER = LEDGER_HOME = REPO / "ledgers/restruct.jsonl"
 INFLIGHT = RUN / "inflight.json"
 RAW_FORMS = ("P", "I", "X", "M")
 TYPE_OF = sl.TYPE_OF
@@ -449,6 +449,8 @@ REDRAW_VERDICTS = {"COMBINATION-FAILED", "NO-RECIPE", "TOOL-ERROR"}
 
 def load_ledger():
     rows = []
+    if LEDGER == LEDGER_HOME and not LEDGER.exists():
+        sys.exit("restruct: ledgers/restruct.jsonl is absent - restore it: zcat $(ls -v docs/ledgers/restruct-ledger-P*.jsonl.gz | tail -1) > ledgers/restruct.jsonl (public copy; full copies: ledgers/keep/ and the archive repo)")
     if LEDGER.exists():
         for l in LEDGER.read_text().splitlines():
             if l.strip():
@@ -457,7 +459,7 @@ def load_ledger():
 
 
 def ledger_append(rows):
-    RUN.mkdir(parents=True, exist_ok=True)
+    LEDGER.parent.mkdir(parents=True, exist_ok=True)
     with _LOCK, open(LEDGER, "a") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
@@ -559,7 +561,7 @@ def restore():
         keep = [l for l in rows if l.strip() and json.loads(l).get("label") != label]
         dropped = len([l for l in rows if l.strip()]) - len(keep)
         if dropped:
-            (RUN / f"ledger.jsonl.killed_{label}").write_text("\n".join(rows) + "\n")
+            LEDGER.with_name(f"{LEDGER.name}.killed_{label}").write_text("\n".join(rows) + "\n")
             LEDGER.write_text("".join(l + "\n" for l in keep))
     INFLIGHT.unlink()
     clean, dirty = dl.src_clean()
@@ -3924,9 +3926,9 @@ def fold_report(heads):
 # The batch writes <FILE>[.write].srcs.tsv: per source key moved / unsafe (cite) / unmatched. Bytes: scratch_cmp after --write.
 # ----------------------------------------------------------------------------------------------------------------------
 FOLD_ROOT = None                    # the selftest's synthetic tree (laid out like the repo); None = REPO
-FOLD_FLOWS = ".run/3.45/t14/types.tsv"       # T14's fragment table: candidates `<parent> 0x<off> flow …` (absorb's multi-parent guard)
+FOLD_FLOWS = "cache/source_census/types.tsv"       # T14's fragment table: candidates `<parent> 0x<off> flow …` (absorb's multi-parent guard)
 FOLD_STORES = ("config/type_folds.tsv", "config/tnc_band.tsv", "config/dedup_exceptions.tsv")
-FOLD_LEDGER = ".run/P37/restruct/ledger.jsonl"
+FOLD_LEDGER = "ledgers/restruct.jsonl"
 FOLD_DISPO = "config/struct_dispositions.tsv"
 FOLD_N = "\x00N\x00"                # a field template's name slot
 FOLD_PAD = re.compile(r"^pad")      # a pad-named field: dropped from a target unless accessed (see _fold_is_pad)
@@ -4593,6 +4595,8 @@ def _fold_lb(d, aliases, cache):
 def _fold_flow_parents(names):
     """{name: {parent}} of T14's flow candidates for the names (absorb's multi-parent guard); None when the table is absent."""
     p = _froot() / FOLD_FLOWS
+    if not p.exists() and FOLD_ROOT is None:
+        sys.exit(f"restruct: {FOLD_FLOWS} is absent - build it: tools/struct_twins.py --sources")
     if not p.exists():
         return None
     lines = p.read_text().splitlines()
@@ -6329,7 +6333,7 @@ FOLD_FX_TYPES = "typedef int s32;\ntypedef short s16;\ntypedef unsigned short u1
 
 
 def _fold_fixture(name, header, files, rows, extra=None):
-    """A synthetic tree under .run/P37/restruct/selftest_fold/<name>: include/struct_types.h, the given files, a struct ledger of `rows`
+    """A synthetic tree under cache/restruct/selftest_fold/<name>: include/struct_types.h, the given files, a struct ledger of `rows`
     (key disposition target class evidence reason). FOLD_ROOT points at it."""
     import shutil
     import struct_twins as st
@@ -7672,10 +7676,10 @@ def apply_batch(a):
 # ----------------------------------------------------------------------------------------------------------------------
 TNC_BAND_FILE = REPO / "config" / "tnc_band.tsv"
 BAND_PCT = 95
-T3_RUN = REPO / ".run" / "P40" / "t3"
+T3_RUN = RUN / "decide"
 STRUCT_TYPES_H = REPO / "include" / "struct_types.h"
 T3_BEGIN, T3_END = "/* T3 (P3.40) band defs:begin — restruct.py --decide-band --write; generated, ordered by band rank */", "/* T3 band defs:end */"
-T17_RUN = REPO / ".run" / "P40" / "t17"
+T17_RUN = RUN / "decide"
 T17_BEGIN, T17_END = "/* T17 (P3.40) drift defs:begin — restruct.py --decide-band --ranks drift --write; generated, ordered by drift rank */", "/* T17 drift defs:end */"
 T17_LABEL = "P3.40 T17 drift"
 T3_MAX_SIZE = 0x200000                                    # T17: PSX main RAM; a larger record size/offset is no struct (render refused)
@@ -7996,8 +8000,7 @@ def single_site_defines(ds_, rows):
 
 
 def decide_band_cmd(a):
-    """--decide-band --ranks A-B|tail|drift [--write]: dry run prints counts + writes .run/P40/t3/decide_<ranks>.tsv (drift:
-    .run/P40/t17/); --write appends the rows to config/type_folds.tsv (one `# T3` / `# T17 drift` block) and the define typedefs to
+    """--decide-band --ranks A-B|tail|drift [--write]: dry run prints counts + writes cache/restruct/decide/decide_<ranks>.tsv; --write appends the rows to config/type_folds.tsv (one `# T3` / `# T17 drift` block) and the define typedefs to
     include/struct_types.h (drift: its own T17 marker block). drift refuses --write (rc 2) above DRIFT_MAX_SINGLE single-site defines.
     P3.45 T6: the generator is retired (its marker blocks are provenance lines, hand-edited since): --write refuses (rc 2) before
     reading or writing anything; the dry run is unchanged."""
@@ -8306,7 +8309,7 @@ def render_probe(rows, pool_sizes, dt, seed):
     if secs:
         L.append(f"Seconds per body judgement: mean {sum(secs) / len(secs):.2f}, max {max(secs):.2f} (headers judge every includer).")
     L.append("")
-    L.append("Rows: `.run/P37/probe/probe_rows.jsonl` (per body: tu, fn, base, type, rewritten, skips, verdict, residual, sa).")
+    L.append("Rows: `cache/restruct/probe/probe_rows.jsonl` (per body: tu, fn, base, type, rewritten, skips, verdict, residual, sa).")
     return "\n".join(L) + "\n"
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -8422,7 +8425,7 @@ def render_decls(rows, dt, seed, n_rows_all, n_tus_all):
     narrow = [r for r in rows if r["verdict"] == "DIFFERS" and "narrow parameter" in (r.get("cause") or "")]
     L.append(f"\nOf the DIFFERS: {len(narrow)} have a narrow parameter in the definition (`s16/u16/s8/u8`: the caller now converts — the width rule); "
              f"{len(kr)} were `()` declarations.")
-    L.append("\nRows: `.run/P37/probe/decl_rows.jsonl`.")
+    L.append("\nRows: `cache/restruct/probe/decl_rows.jsonl`.")
     return "\n".join(L) + "\n"
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -8708,7 +8711,7 @@ def fanout_cost(a):
 # TPOM DIFF); a member retype whose DIFF object is not the key's own is refused once per run (T_MEMBER_REFUSED: the family's later
 # keys pend `member retype refused <obj>`, no rebuild); t_second on a fleet unit iterates on its DIFF objects, fleet-judges the final.
 # ----------------------------------------------------------------------------------------------------------------------
-T_FLOWS = REPO / ".run/3.45/t14/flows.tsv"   # T14's flows (source flow peer type how cite): a raw-only base's typed flows
+T_FLOWS = REPO / "cache/source_census/flows.tsv"   # T14's flows (source flow peer type how cite): a raw-only base's typed flows
 T_HDR_RECS_CAP = 40                          # a header edit reaching more objects than this is judged by tools/scratch_cmp.py vs HEAD (C0589)
 T_KIND_HOOKS = {}                            # T15.c2: {kind: fn(ctx) -> plan} for global / ret-of / field; absent -> `kind not yet supported`
 T_KIND_LATER = ("global", "ret-of", "field")
@@ -8730,14 +8733,15 @@ def t_flow_types(key, keys=()):
     """The typed flow types T14 recorded for a source (read once for the run's keys)."""
     global _t_flows
     if _t_flows is None:
+        if not T_FLOWS.exists():
+            sys.exit(f"restruct: {T_FLOWS} is absent - build it: tools/struct_twins.py --sources")
         _t_flows = collections.defaultdict(set)
         want = set(keys) | {key}
-        if T_FLOWS.exists():
-            with open(T_FLOWS, errors="surrogateescape") as f:
-                for ln in f:
-                    c = ln.rstrip("\n").split("\t")
-                    if len(c) > 3 and c[0] in want and c[3] not in ("-", "type"):
-                        _t_flows[c[0]].add(c[3])
+        with open(T_FLOWS, errors="surrogateescape") as f:
+            for ln in f:
+                c = ln.rstrip("\n").split("\t")
+                if len(c) > 3 and c[0] in want and c[3] not in ("-", "type"):
+                    _t_flows[c[0]].add(c[3])
     return {t_flow_canon(t) for t in _t_flows.get(key, ())}
 
 
@@ -13683,7 +13687,7 @@ def type_groups(groups, write=False, label="T", override=None, jobs=16):
     return rc
 
 
-T_SOURCES_DIR = ".run/3.45/t14"   # T14's tables (struct_twins.py --sources --out-dir)
+T_SOURCES_DIR = "cache/source_census"   # T14's tables (struct_twins.py --sources --out-dir)
 
 
 def _t_reason(x):
@@ -15690,7 +15694,7 @@ void fx_par(s32 a0) {
 
 
 def _install_fixture(dirp):
-    """The fixture tree under .run/P37/restruct/selftest/ (R12) with the canonical header and the TU; the module's caches pointed at it."""
+    """The fixture tree under cache/restruct/selftest/ (R12) with the canonical header and the TU; the module's caches pointed at it."""
     global _canon, _map_cache, VISIBLE_OVERRIDE
     dirp.mkdir(parents=True, exist_ok=True)
     (dirp / "shared").mkdir(exist_ok=True)
@@ -16100,9 +16104,9 @@ def selftest(real=False):
     d_, why = load_inflight(probe_inflight)
     ok("an EMPTY inflight is refused loudly", d_ is None and "EMPTY" in why)
     probe_inflight.unlink()
-    # T4.c2: parallel writers/readers (4 processes x 4 threads) on a scratch inflight under .run/P38/ — every read parses, no write lost
+    # T4.c2: parallel writers/readers (4 processes x 4 threads) on a scratch inflight under cache/restruct/ — every read parses, no write lost
     import multiprocessing
-    par = REPO / ".run/P38/restruct_selftest"
+    par = RUN / "selftest_par"
     par.mkdir(parents=True, exist_ok=True)
     par_inf = par / "inflight.json"
     with _inflight_lock(par_inf):
@@ -16466,7 +16470,7 @@ def main():
     ap.add_argument("--freeze-band", action="store_true", help="P3.40 T3: write config/tnc_band.tsv once (every TNC map type ranked; the 95 %% band "
                     "cutoff; totals must equal the census's residue_census.json tnc)")
     ap.add_argument("--decide-band", action="store_true", help="P3.40 T3: decide fold|residual|define for the band rows of --ranks without a "
-                    "type_folds row (dry run: counts + .run/P40/t3/decide_<ranks>.tsv; --write: retired P3.45 T6, rc 2)")
+                    "type_folds row (dry run: counts + cache/restruct/decide/decide_<ranks>.tsv; --write: retired P3.45 T6, rc 2)")
     ap.add_argument("--ranks", help="--decide-band: A-B (band ranks), tail (residual TYPE-BELOW-BAND rows) or drift (P3.40 T17: TNC types "
                     "in no tnc_band.tsv row and no type_folds row; --write refused above 500 single-site defines)")
     ap.add_argument("--write", action="store_true", help="--decide-band: append the decisions (default: dry run); retired P3.45 T6: refused, rc 2; "
@@ -16490,7 +16494,7 @@ def main():
                     "unit (bisected on a non-IDENTICAL), units in parallel under the object lock (-j N); verdicts as per key")
     ap.add_argument("--emit-keys", metavar="FILE", help="P3.45 T22.c1 --type-check: write the selected keys not yet typed (latest row not "
                     "IDENTICAL*/WALL-PENDING) as a --group file batch: `# file <owner>` then its keys, files and keys sorted")
-    ap.add_argument("--sources-dir", default=None, help="--type-check: T14's tables (default .run/3.45/t14; built there when absent)")
+    ap.add_argument("--sources-dir", default=None, help="--type-check: T14's tables (default cache/source_census; built there when absent)")
     ap.add_argument("--fold-stamp", nargs=2, metavar=("KEY[,KEY…]", "COMMIT"), help="P3.45 T6: append ` applied:<commit>` to the rows' reasons")
     ap.add_argument("--check-residue", action="store_true", help="census sites of --forms (--only, default ov_*) not covered PER SITE by a RESIDUAL(<cause>) entry "
                     "(same form, normalised base, off; one entry per site) of their body's latest rung-S row; exit 1 if any")

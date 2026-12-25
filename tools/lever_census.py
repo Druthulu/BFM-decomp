@@ -2,11 +2,11 @@
 """lever_census.py — the census of every COMPILER-FORCING CONSTRUCT ("lever") in the fleet's C, and the Phase-36 gate
 (Phase 36 T1, 2026-09-09).
 
-    tools/lever_census.py                 # the census: summary + controls to stdout; .run/P36/census/{lever_census.json,lever_census.txt}
+    tools/lever_census.py                 # the census: summary + controls to stdout; cache/census/levers/{lever_census.json,lever_census.txt}
     tools/lever_census.py --check         # the mid-campaign gate: every surviving pin / asm statement carries `// !FAKE:` -> exit 1 otherwise
     tools/lever_census.py --check --strict   # the close gate: 0 register pins and 0 asm statements outside the GTE header -> exit 1 otherwise
     tools/lever_census.py --selftest      # the R39 fixture: every class and every decoy, in memory, no tree needed
-    tools/lever_census.py --sites         # also write every site to .run/P36/census/lever_sites.jsonl (scratch; the delever ledger's input)
+    tools/lever_census.py --sites         # also write every site to cache/census/levers/lever_sites.jsonl (scratch; the delever ledger's input)
 
 WHAT A LEVER IS (Drew, gate 1 of Phase 36): any construct that exists only to force the compiler's output —
     A  register pins        `register T x __asm__("$N");`  (also `asm(`/`__asm(` spellings, bare names like "a0", "$0" zero-register
@@ -50,13 +50,13 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
 import share_census as sc  # noqa: E402  (mask_text, scan_text, fleet_and_dirs, twin_of_map, verbatim_instances, curated_names)
 
-OUT_DIR_DEFAULT = ".run/P36/census"
+OUT_DIR_DEFAULT = "cache/census/levers"
 def _tables_stamp():
     """the GTE tables the walker classifies with (tools/gte_consolidate.py's canonical.json + sig_cache.json): a cached walk made
     under another table is stale — 357 direct GTE levers vanished from a census served from walks cached under a shrunk table."""
     h = hashlib.sha1()
     for name in ("canonical.json", "sig_cache.json"):
-        f = REPO / ".run" / "P36" / "gte" / name
+        f = REPO / "config/gte" / name
         if f.exists():
             st = f.stat()
             h.update(f"{name}|{st.st_size}|{st.st_mtime_ns}\n".encode())
@@ -122,7 +122,7 @@ GTE_MNEMONICS = {"lwc2", "swc2", "mtc2", "mfc2", "ctc2", "cfc2", "cop2", "rtps",
 FAKE_MARK = "!FAKE:"
 C_FAKE_RX = re.compile(r"while\s*\(\s*0\s*\)|!FAKE:\s*(?:do-while|dead-init)")
 NON_LEVER_KINDS = {"gte", "verbatim-body", "gte-unsigned"}   # Sony's coprocessor idiom; a manifest-listed hand-asm routine — censused, never a lever
-# Attribution (3.41 T6; was the P36 S105 scratch script .run/P36/s105/attribution_check.py, temp): every counted class A/B site's
+# Attribution (3.41 T6; was the P36 S105 scratch script scratch:P36/s105/attribution_check.py, temp): every counted class A/B site's
 # `// !FAKE:` text names the pass/instrument that judged it. One named form per phase that wrote markers; never a catch-all.
 INSTRUMENT_FORMS = (
     ("P36", re.compile(r"P36 (rung [A-Z]|S10[2-5] \w+|T5 \w+|[a-z]\d+)")),   # P36 delever rungs, S102-S105, T5 GTE (the S105 regex verbatim)
@@ -135,13 +135,16 @@ _gte_tables = None
 
 
 def _gte_lookup():
-    """(sig_cache, canonical-by-bytes) from tools/gte_consolidate.py's files, read once; ({}, {}) when T5 has not run."""
+    """(sig_cache, canonical-by-bytes) from tools/gte_consolidate.py's files, read once; stops when they are absent."""
     global _gte_tables
     if _gte_tables is None:
+        for n in ("canonical.json", "sig_cache.json"):
+            if not (REPO / "config/gte" / n).exists():
+                sys.exit(f"lever_census: config/gte/{n} is absent - restore it: git checkout -- config/gte (or tools/gte_consolidate.py --inventory)")
         cache, canon = {}, {}
         try:
             import json as _json
-            base = REPO / ".run" / "P36" / "gte"
+            base = REPO / "config/gte"
             if (base / "sig_cache.json").exists():
                 cache = _json.loads((base / "sig_cache.json").read_text())
             if (base / "canonical.json").exists():
@@ -1406,7 +1409,7 @@ def selftest():
     want = collections.Counter({("A", "pin"): 5, ("D", "register"): 2, ("C", "decl-file"): 1, ("C", "decl-body"): 1, ("C", "cast"): 1,
                                 ("B", "barrier"): 3, ("B", "launder"): 3, ("B", "keepalive"): 1, ("B", "instruction"): 2,
                                 # the fixture's GTE_LDV0 carries a "memory" clobber Sony's gte_ldv0 lacks: a gte-lever once the T5 tables
-                                # (.run/P36/gte/canonical.json + sig_cache.json, tracked) exist — they do in every checkout
+                                # (config/gte/canonical.json + sig_cache.json, tracked) exist — they do in every checkout
                                 ("B", GTE_LEVER_KIND if _gte_lookup()[1] else "gte"): 1,
                                 ("E", "asm-label"): 2, ("F", "builtin"): 1, ("G", "attribute"): 1})
     ok = True

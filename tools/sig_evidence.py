@@ -527,7 +527,7 @@ GAP_SKIP = (".L", "L8", "D_", "jtbl", "jr_")
 
 def gap_rows(syms, have, base, data, own):
     """([(vaddr, nbytes, h, name)], skipped) — sized t/T function symbols inside the image with no nins>0 sig row at
-    their vaddr (the filter of .run/3.44/t3/fleetgap.py:10-14); body = the original image slice [vaddr, vaddr+size),
+    their vaddr (the filter of scratch:3.44/t3/fleetgap.py:10-14); body = the original image slice [vaddr, vaddr+size),
     h = sha1(raw) as tools/sig_image.py:185, so equal bodies join existing classes. Unaligned or overrunning: skipped."""
     rows, seen, skipped = [], set(have), 0
     for va, size, t, name in sorted(syms, key=lambda s: (s[0], s[3])):

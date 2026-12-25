@@ -10,7 +10,7 @@
 #   * compile-only — the committed C still compiles with the pinned vintage toolchain (gcc-2.7.2 cc1 from the
 #                tracked tarball, maspsx, GNU as) with the Makefile's exact flags; the PR scope is four
 #                representative binaries (~1 min), the whole fleet (4,170 TUs) weekly and on demand.
-# Byte-identity is verified locally with the disc and recorded in .run/P33/verify/ (docs/verification.md).
+# Byte-identity is verified locally with the disc and recorded in docs/evidence/P33/verify/ (docs/verification.md).
 name: no-rom
 
 on:

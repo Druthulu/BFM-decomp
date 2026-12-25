@@ -13,7 +13,7 @@ cd "$(dirname "$0")/.." || exit 2
 START=$1; END=$2; R22_EVERY=${3:-2}; BUCKET=${4:-new}
 PY=.venv/bin/python; [ -x "$PY" ] || PY=/usr/bin/python3
 TASK=${TASK:-T5.c1}   # 3.42 T5.c1: commit_task.sh task id for the batch commits
-PHASE=$(sed -n '1s/^#[[:space:]]*Phase[[:space:]][[:space:]]*\([A-Za-z0-9._-][A-Za-z0-9._-]*\).*/\1/p' phase-ends/current/PHASE_PLAN.md 2>/dev/null)  # 3.42 T12: was .run/3.42
+PHASE=$(sed -n '1s/^#[[:space:]]*Phase[[:space:]][[:space:]]*\([A-Za-z0-9._-][A-Za-z0-9._-]*\).*/\1/p' phase-ends/current/PHASE_PLAN.md 2>/dev/null)
 case "$PHASE" in ""|.|..) RUNDIR=.run;; *) RUNDIR=.run/$PHASE;; esac
 LOGS=$RUNDIR/share; BASE=$RUNDIR/baseline; mkdir -p "$LOGS" "$BASE"
 [ -n "$START" ] && [ -n "$END" ] || { echo "usage: $0 START END [R22_EVERY] [BUCKET]"; exit 2; }

@@ -15,7 +15,7 @@ or to a named exclusion. Unattributed must be 0 (else exit 1). References are de
 
 Controls: (1) per-object reloc count == `objdump -r` reloc lines; (2) one function and one datum: refs == an
 independent objdump grep of the name; (3) attributed multiplicity + hi16 + excluded == raw total.
-Struct ownership (.run/P37/census struct_map.json + sites.jsonl, refused when stale against HEAD for src/include):
+Struct ownership (cache/census/types struct_map.json + sites.jsonl, refused when stale against HEAD for src/include):
 own(d) = sum over struct types T held by data unit d of reach(T) / holders(T); reach = distinct h_exact of the bodies
 of T's sites (headers through every include site and its SHARED_FN); holders = data units of T's global/gaddr sites
 and globals_at/globals_ptr. score = (refs + own) * (1 + log10(fan)).
@@ -41,7 +41,7 @@ OBJDUMP = "mipsel-linux-gnu-objdump"
 OUT_TSV = os.path.join(REPO, "docs", "leverage.tsv")
 OUT_MD = os.path.join(REPO, "docs", "leverage.md")
 OUT_TYPES = os.path.join(REPO, "docs", "leverage-types.tsv")
-CENSUS = os.path.join(".run", "P37", "census")    # tools/type_census.py --sites default out dir
+CENSUS = "cache/census/types"    # tools/type_census.py --sites default out dir
 TEXT_SECS = {".text"}
 DATA_SECS = {".data", ".rodata", ".sdata", ".sbss", ".bss"}
 R_32, R_26, R_HI16, R_LO16, R_PC16 = 2, 4, 5, 6, 10
@@ -764,7 +764,7 @@ def render_md(rows, kinds, total_refs, raw, attributed, hi16, excl, stats, oinfo
          "## Inputs",
          f"- `build/`: linker maps, ELFs and .o files of {nbins} binaries; {len(all_objs)} objects "
          f"({len(placed)} placed, {len(all_objs) - len(placed)} unlinked).",
-         f"- `.run/sig.<alias>.jsonl`: {sum(len(BINS[a].sig) for a in ORDER)} sig rows (h_exact per function instance).",
+         f"- `cache/sig.<alias>.jsonl`: {sum(len(BINS[a].sig) for a in ORDER)} sig rows (h_exact per function instance).",
          f"- `{CENSUS}/struct_map.json` (`tools/type_census.py`): {oi['type entries']} type entries, "
          f"{oi['types']} distinct names (same-named entries are one C name and merge).",
          f"- `{CENSUS}/sites.jsonl` (`tools/type_census.py --sites`, same run): {oi['sites']} site rows, "

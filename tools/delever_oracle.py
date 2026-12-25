@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """delever_oracle.py — the fast byte oracle for a single-translation-unit source edit (Phase 36 T2, 2026-09-09).
 
-    tools/delever_oracle.py --recipes [-j N]              # capture every object's exact build command via `make -n -W` -> .run/P36/delever/recipes.json
+    tools/delever_oracle.py --recipes [-j N]              # capture every object's exact build command via `make -n -W` -> cache/delever/recipes.json
     tools/delever_oracle.py --calibrate ov_SC04_011 main  # compile every TU of the named binaries UNTOUCHED: 100 % object equality with build/,
                                                           # twin == primary, then the POSITIVE control (a nop injected -> DIFFERS); exit 1 otherwise
     tools/delever_oracle.py --status                      # is the calibration current for this HEAD / Makefile?
-    tools/delever_oracle.py --snapshot-baseline           # build/**/*.o + every binary's link inputs -> .run/P36/delever/baseline/ (after a GREEN check-all)
+    tools/delever_oracle.py --snapshot-baseline           # build/**/*.o + every binary's link inputs -> cache/delever/baseline/ (after a GREEN check-all)
     tools/delever_oracle.py --linked-control              # Phase 37 T3: the f3 known-true (reloc spelling: whole-object DIFFERS, linked IDENTICAL) + its negative
 
 THE QUESTION IT ANSWERS: "does this candidate text for TU X still produce the byte-identical object?" — and only that. The whole-binary
@@ -22,7 +22,7 @@ HOW (the design settled at gate 1 + the plan agent's review, R57: the instrument
     restored from the caller's in-memory snapshot (never `git checkout`, R102). Workers own whole TUs: no two candidates of one TU at once.
   * verdict = whole-object byte equality with build/<obj> (R56: build/ must come from a clean fleet run of THIS tree — --calibrate proves it).
   * CALIBRATION (R39/R57): every sampled TU compiled untouched reproduces its object byte for byte; a twin's object equals its primary's;
-    a deliberately altered body reports DIFFERS. `.run/P36/delever/calibration.json` records HEAD, the Makefile/config mtimes and the
+    a deliberately altered body reports DIFFERS. `cache/delever/calibration.json` records HEAD, the Makefile/config mtimes and the
     per-object seconds (the scheduler's cost model); an --apply of the de-lever tool refuses without a current calibration.
   * THE LINKED MODE (Phase 37 T3, 2026-09-12 — the T2 finding (h)): a correct global-block edit can be whole-object DIFFERS while the
     LINKED bytes are identical, because only the RELOCATION SPELLING changed (`D_801F8872` vs `D_801F8870`+2 resolve to one address;
@@ -49,7 +49,7 @@ from concurrent.futures import ThreadPoolExecutor
 REPO = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
 
-RUN = REPO / ".run" / "P36" / "delever"
+RUN = REPO / "cache/delever"
 RECIPES = RUN / "recipes.json"
 CALIB = RUN / "calibration.json"
 SCRATCH = RUN / "obj"

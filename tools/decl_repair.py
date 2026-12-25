@@ -25,7 +25,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import argcheck, delever_oracle as oracle, lever_census as lc
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
-SCRATCH = REPO / ".run" / "P36" / "declrepair"
+SCRATCH = REPO / "cache/delever/declrepair"
 DECL = re.compile(r"(\bextern\s+)([A-Za-z_][\w \t*]*?)\b([A-Za-z_]\w*)(\s*\()([^;)]*)(\)\s*;)")
 
 
@@ -161,7 +161,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("-j", "--jobs", type=int, default=8)
     ap.add_argument("--limit", type=int)
-    ap.add_argument("--json", default=".run/P36/engine/decl_repair.json")
+    ap.add_argument("--json", default="cache/delever/engine/decl_repair.json")
     ap.add_argument("--apply", action="store_true",
                     help="write the repairs into the tree, ONLY for units this run judged IDENTICAL (each unit is "
                          "re-judged here, never trusted from a previous run's json — the tree may have moved)")
@@ -205,6 +205,7 @@ def main():
           f"{c.get('IDENTICAL', 0)} unit(s), {free} declaration(s)")
     print(f"  the object CHANGES (the code depends on the false declaration): "
           f"{c.get('DIFFERS', 0)} unit(s), {held} declaration(s)")
+    pathlib.Path(a.json).parent.mkdir(parents=True, exist_ok=True)
     pathlib.Path(a.json).write_text(json.dumps(rows, indent=1))
     print(f"  rows -> {a.json}")
     return 0

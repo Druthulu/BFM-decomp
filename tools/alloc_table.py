@@ -47,7 +47,7 @@ def main():
         return 2
     tag = sys.argv[1]
     fn = sys.argv[2] if len(sys.argv) > 2 else None
-    root = sys.argv[3] if len(sys.argv) > 3 else ".run/P36/dumps"
+    root = sys.argv[3] if len(sys.argv) > 3 else "cache/delever/dumps"
     d = f"{root}/dumps_{tag}"
     if fn is None:
         print("alloc_table: a function name is required (arg 2)")

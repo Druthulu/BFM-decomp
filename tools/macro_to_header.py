@@ -508,7 +508,7 @@ def main():
     ap.add_argument("--finalize", action="store_true")
     ap.add_argument("--verify", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--ledger", default=".run/P35/convert/ledger.json")
+    ap.add_argument("--ledger", default="cache/share/convert/ledger.json")
     a = ap.parse_args()
     orc = Oracles()
     if a.verify:

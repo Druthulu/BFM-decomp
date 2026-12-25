@@ -11,10 +11,10 @@
 # still in place: inspect, then `tools/restruct.py --restore` (never git checkout, R102). Stops cleanly when nothing is drawable.
 # With CENSUS=0 too: a final X/Y with X != Y exits 1 BEFORE R22/commit and the tree stays exactly as restruct left it (no auto-revert) —
 # the OPERATOR must restore it (`tools/restruct.py --restore`, or revert the named files) before the next cycle (T4.c2).
-# Usage: [LABEL_PREFIX=t4_] [TASK=T4] [REDRAW="DECL-KEPT"] [CENSUS=0] [RESTRUCT_BBT=.run/P39/census/body_base_type.json] [RECIPES=1] [FORMS=I,M] tools/restruct_cycle.sh START END [BATCH=50] [RUNG=D|S|L] [ONLY="alias1 alias2 …"] [HEADERS=1]
+# Usage: [LABEL_PREFIX=t4_] [TASK=T4] [REDRAW="DECL-KEPT"] [CENSUS=0] [RESTRUCT_BBT=cache/census/types/body_base_type.json] [RECIPES=1] [FORMS=I,M] tools/restruct_cycle.sh START END [BATCH=50] [RUNG=D|S|L] [ONLY="alias1 alias2 …"] [HEADERS=1]
 #   RECIPES=1 -> --recipes; FORMS=I,M (rung S) -> --forms I,M: only bodies with uncovered I/M global-base sites, the R ladder only (P39 T5.c2)
 #   RUN IT DETACHED from the Claude Code harness (R115 — its low-memory guard kills a long BACKGROUND task; a SIGKILL skips a restore):
-#     setsid nohup bash -c 'TASK=T4 tools/restruct_cycle.sh 1 8 50 D; echo "cycle exit=$?"' > .run/P37/restruct/cycle_<x>.log 2>&1 &
+#     setsid nohup bash -c 'TASK=T4 tools/restruct_cycle.sh 1 8 50 D; echo "cycle exit=$?"' > cache/restruct/cycle_<x>.log 2>&1 &
 #   and watch the log (`until grep -q 'cycle exit=' <log>; do sleep 60; done`). A killed batch: `tools/restruct.py --restore`.
 #   size a call so one batch stays < 10 min: a D unit ≈ 0.15 s per compile (~n+2 compiles per TU on a DIFFERS ladder); an S body ≈ 2 s;
 #   a header ≈ 35 s per judgement (every includer) — headers in small batches.
@@ -32,18 +32,18 @@ FORMSFLAG=""; [ -n "${FORMS:-}" ] && FORMSFLAG="--forms $FORMS"
 FLEET=$(ls config/check.*.sha | wc -l)
 PY=.venv/bin/python
 MARKER='## 🛑 SESSION CHECKPOINT'
-mkdir -p .run/P37/restruct .run/P37/baseline
+mkdir -p cache/restruct cache/baseline cache/census/types
 for k in $(seq "$START" "$END"); do
   label="${LABEL_PREFIX:-}${RUNG}${k}"
-  log=.run/P37/restruct/run_${label}.log
-  r22=.run/P37/baseline/r22_${label}.log
+  log=cache/restruct/run_${label}.log
+  r22=cache/baseline/r22_${label}.log
   [ -z "$(git status --short -- src config)" ] || { echo "cycle: src/ or config/ is dirty — commit, or tools/restruct.py --restore (R42/R102)"; exit 3; }
   [ -z "$(git status --short --porcelain src | grep '^??')" ] || { echo "cycle: untracked files under src/ — sweep them first"; exit 3; }
   $PY tools/delever_oracle.py --status >/dev/null 2>&1 || {
-    $PY tools/delever_oracle.py --snapshot-baseline > .run/P37/restruct/snapshot_${label}.log 2>&1 || { echo "cycle: the snapshot refresh FAILED/REFUSED"; tail -4 .run/P37/restruct/snapshot_${label}.log; exit 1; }
-    grep -q 'REFUSED' .run/P37/restruct/snapshot_${label}.log && { echo "cycle: the snapshot refresh was REFUSED (build/ is not the tree's — run the clean fleet gate first)"; exit 1; }
-    $PY tools/delever_oracle.py --calibrate ov_SC04_011 ov_SC03_015 md_SC07_004 main -j 16 > .run/P37/restruct/calibrate_${label}.log 2>&1 \
-      || { echo "cycle: calibration FAILED"; tail -5 .run/P37/restruct/calibrate_${label}.log; exit 1; }
+    $PY tools/delever_oracle.py --snapshot-baseline > cache/restruct/snapshot_${label}.log 2>&1 || { echo "cycle: the snapshot refresh FAILED/REFUSED"; tail -4 cache/restruct/snapshot_${label}.log; exit 1; }
+    grep -q 'REFUSED' cache/restruct/snapshot_${label}.log && { echo "cycle: the snapshot refresh was REFUSED (build/ is not the tree's — run the clean fleet gate first)"; exit 1; }
+    $PY tools/delever_oracle.py --calibrate ov_SC04_011 ov_SC03_015 md_SC07_004 main -j 16 > cache/restruct/calibrate_${label}.log 2>&1 \
+      || { echo "cycle: calibration FAILED"; tail -5 cache/restruct/calibrate_${label}.log; exit 1; }
   }
   { /usr/bin/time -f "$label wall=%e s" $PY tools/restruct.py --apply --rung "$RUNG" --batch "$BATCH" --label "$label" $HFLAG $ONLYFLAG $REDRAWFLAG $BBTFLAG $RECFLAG $FORMSFLAG -j 12; echo "exit=$?"; } > "$log" 2>&1
   grep -q '^exit=0$' "$log" || { echo "cycle: batch $label — restruct exited non-zero"; tail -4 "$log"; exit 1; }
@@ -68,12 +68,12 @@ for k in $(seq "$START" "$END"); do
   fi
   cline="(census skipped)"
   if [ "${CENSUS:-1}" != "0" ]; then
-    $PY tools/type_census.py -j 16 --sites > .run/P37/census/census_${label}.log 2>&1 || { echo "cycle: the type census FAILED after batch $label"; tail -3 .run/P37/census/census_${label}.log; exit 1; }
-    cline=$(grep -oE "^type_census: .*" .run/P37/census/type_census.txt | tail -1)
+    $PY tools/type_census.py -j 16 --sites > cache/census/types/census_${label}.log 2>&1 || { echo "cycle: the type census FAILED after batch $label"; tail -3 cache/census/types/census_${label}.log; exit 1; }
+    cline=$(grep -oE "^type_census: .*" cache/census/types/type_census.txt | tail -1)
     [ -n "$cline" ] || { echo "cycle: the census table carries no type_census line after batch $label"; exit 1; }
-    # readability_progress reads the newest .run/P<N>/census, not P37's: refresh it first (T9.c1, H7)
-    NEWEST=$(ls -d .run/P*/census | sort -V | tail -1)
-    [ "$NEWEST" = ".run/P37/census" ] || $PY tools/type_census.py -j 16 --out-dir "$NEWEST" > .run/P37/census/census_${label}_newest.log 2>&1 || echo "cycle: newest census refresh ($NEWEST) FAILED — continuing"
+    # readability_progress reads the newest cache/census/P<N>, not the gate's: refresh it first (T9.c1, H7)
+    NEWEST=$(ls -d cache/census/P* 2>/dev/null | sort -V | tail -1)
+    [ -z "$NEWEST" ] || $PY tools/type_census.py -j 16 --out-dir "$NEWEST" > cache/census/types/census_${label}_newest.log 2>&1 || echo "cycle: newest census refresh ($NEWEST) FAILED — continuing"
     $PY tools/readability_progress.py --snapshot "$label" > /dev/null 2>&1 || echo "cycle: readability snapshot refused (a stale census?) — continuing"
   fi
   [ -f phase-ends/CURRENT_PHASE.md ] && { TASK=${TASK:-T4} $PY - "$label" "$vline" "$line" "$cline" "$(grep -oE 'wall=[0-9.]+ s' "$r22" | head -1)" "$MARKER" <<'PYEOF'
@@ -82,8 +82,8 @@ label, vline, r22line, cline, wall, marker = sys.argv[1:7]
 task = os.environ.get("TASK", "T4")
 p = pathlib.Path("phase-ends/CURRENT_PHASE.md"); t = p.read_text()
 head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
-entry = (f"\n- **{time.strftime('%Y-%m-%d')} — {task} batch `{label}`** (`.run/P37/restruct/run_{label}.log`, `batch_{label}.json`): `{vline}` → R22 "
-         f"(`.run/P37/baseline/r22_{label}.log`) **`{r22line}`** (`{wall}`) → census `{cline}`.")
+entry = (f"\n- **{time.strftime('%Y-%m-%d')} — {task} batch `{label}`** (`cache/restruct/run_{label}.log`, `batch_{label}.json`): `{vline}` → R22 "
+         f"(`cache/baseline/r22_{label}.log`) **`{r22line}`** (`{wall}`) → census `{cline}`.")
 assert ("\n" + marker) in t, "phase log marker (the checkpoint heading) not found"
 t = t.replace("\n" + marker, entry + "\n\n" + marker, 1)
 lines = t.split("\n")
@@ -101,10 +101,10 @@ PYEOF
     if [ -z "$(ps -eo cmd | grep -E '^git |/git ' | grep -v grep)" ]; then echo "cycle: stale .git/index.lock (no git process) — removed"; rm -f .git/index.lock; break; fi
     sleep 10
   done
-  git add -A src && git add .run/P37/restruct .run/P37/census .run/P37/baseline $([ -f phase-ends/CURRENT_PHASE.md ] && echo phase-ends/CURRENT_PHASE.md) docs/readability.md docs/readability-progress.tsv 2>/dev/null; git add .run/P36/delever/calibration.json 2>/dev/null
-  # DISABLED: force-add of .run/P37/restruct/ledger.jsonl — 2026-10-02, FIX-rewrite (D1)
-  # Original intent: track the ledger under the ignored .run/ (T4.c2). Why disabled: 109 >100MB versions blocked push;
-  # history rewritten to drop it. Re-enable if: never; the ledger stays an untracked .run/ file (backup .run/keep/).
+  git add -A src && git add $([ -f phase-ends/CURRENT_PHASE.md ] && echo phase-ends/CURRENT_PHASE.md) docs/readability.md docs/readability-progress.tsv 2>/dev/null
+  # DISABLED: force-add of ledgers/restruct.jsonl — 2026-10-02, FIX-rewrite (D1)
+  # Original intent: track the ignored ledger (T4.c2). Why disabled: 109 >100MB versions blocked push;
+  # history rewritten to drop it. Re-enable if: never; the ledger stays an untracked file (backup ledgers/keep/).
   git commit -q -m "${TASK:-T4}: batch $label — $vline | R22 $line | $cline (restruct_cycle)" || exit 1
   echo "cycle: batch $label committed $(git log --oneline -1 | cut -c1-9) — $vline | $line"
 done

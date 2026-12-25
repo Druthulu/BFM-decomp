@@ -2,7 +2,7 @@
 """gte_consolidate.py — the GTE coprocessor asm consolidated under Sony's names, and the dead lever-macro sweep (Phase 36 T5).
 
     tools/gte_consolidate.py --inventory                    # every asm-bearing macro definition + every direct GTE statement, SIGNED by the
-                                                            # build's own maspsx→as tail; the canonical table → .run/P36/gte/{inventory,canonical}.json
+                                                            # build's own maspsx→as tail; the canonical table → cache/gte/inventory.json, config/gte/canonical.json
     tools/gte_consolidate.py --header                       # write include/gte_inline.h (one canonical macro per signature) + the include in common.h
     tools/gte_consolidate.py --apply --batch N --label L [--only …] [-j 12]
                                                             # per file: canonical-duplicate definitions deleted, private/variant names renamed, direct
@@ -46,11 +46,12 @@ import delever_oracle as oracle     # noqa: E402
 import lever_census as lc           # noqa: E402
 import share_census as sc           # noqa: E402
 
-RUN = REPO / ".run" / "P36" / "gte"
-SIG_CACHE = RUN / "sig_cache.json"
+RUN = REPO / "cache/gte"
+TABLES = REPO / "config/gte"          # tracked: lever_census classifies with these two in every checkout
+SIG_CACHE = TABLES / "sig_cache.json"
 INVENTORY = RUN / "inventory.json"
-CANON = RUN / "canonical.json"
-LEDGER = REPO / ".run" / "P36" / "delever" / "ledger.jsonl"
+CANON = TABLES / "canonical.json"
+LEDGER = REPO / "ledgers/delever.jsonl"
 HEADER = "include/gte_inline.h"
 COMMON = "include/common.h"
 SONY = REPO / "tools/psyq/conv47/psyq-4_7-converted/include/inline_c.h"
@@ -112,7 +113,7 @@ def _load_cache():
 
 
 def _save_cache():
-    RUN.mkdir(parents=True, exist_ok=True)
+    TABLES.mkdir(parents=True, exist_ok=True)
     tmp = SIG_CACHE.with_suffix(".tmp")
     tmp.write_text(json.dumps(_sig_cache, indent=0))
     os.replace(tmp, SIG_CACHE)
@@ -978,7 +979,7 @@ def apply_batch(a):
     canon = canonical_table(inv, quiet=True, bound=bound)
     files = plan_files(inv, canon, a.only, bound=bound)
     order = sorted(files, key=lambda tu: (-len(files[tu]["defs"]) - len(files[tu]["direct"]), tu))
-    ledger_rows = [json.loads(l) for l in LEDGER.read_text().splitlines() if l.strip()] if LEDGER.exists() else []
+    ledger_rows = dl.load_ledger()
     # a REFUSED file (restored to its original text, its reason in the ledger) is not drawn again without --rejudge
     done = {r["tu"] for r in ledger_rows if r.get("rung") == "gte" and r.get("verdict") in ("CONSOLIDATED", "CONSOLIDATED-DEFS-ONLY", "UNCHANGED", "REFUSED")}
     order = [tu for tu in order if tu not in done or a.rejudge][:a.batch]
@@ -1317,7 +1318,7 @@ def remark(a):
 
 
 def status():
-    rows = [json.loads(l) for l in LEDGER.read_text().splitlines() if l.strip()] if LEDGER.exists() else []
+    rows = dl.load_ledger()
     g = [r for r in rows if r.get("rung") in ("gte", "sweep")]
     print(f"gte_consolidate --status: {len(g)} rows — {dict(collections.Counter(r['verdict'] for r in g))}")
     return 0

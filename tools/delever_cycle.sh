@@ -11,7 +11,7 @@
 # still in place: inspect, then `tools/delever.py --restore` (never git checkout, R102). Stops cleanly when nothing is drawable.
 # Usage: [LABEL_PREFIX=t3_] [TASK=T4] [REDRAW="REFUSED NOTHING-USABLE"] tools/delever_cycle.sh START END [BATCH=300] [MODE=tus|headers|gte] [ONLY="alias1 alias2 …"]
 #   RUN IT DETACHED from the Claude Code harness (its low-memory guard kills a long BACKGROUND task — batch tus3 died mid-apply, S98):
-#     setsid nohup bash -c 'TASK=T4 tools/delever_cycle.sh 3 12 300 tus; echo "cycle exit=$?"' > .run/P36/delever/cycle_<x>.log 2>&1 &
+#     setsid nohup bash -c 'TASK=T4 tools/delever_cycle.sh 3 12 300 tus; echo "cycle exit=$?"' > cache/delever/cycle_<x>.log 2>&1 &
 #   and watch the log (a tiny waiter: `until grep -q 'cycle exit=' <log>; do sleep 60; done`). A killed batch: `tools/delever.py --restore`.
 #   FINISH=<label> START END …: a batch whose apply and fleet run were green but whose census/commit step failed (an instrument fault) is
 #   finished from its own logs — census → log entry → commit — without redoing the work.
@@ -33,8 +33,9 @@ PY=.venv/bin/python
 MARKER='## 🛑 SESSION CHECKPOINT'      # the Log section ends at the checkpoint block: entries go right before it
 for k in $(seq "$START" "$END"); do
   label="${LABEL_PREFIX:-}${MODE}${k}"
-  log=.run/P36/delever/run_${label}.log
-  r22=.run/P36/baseline/r22_${label}.log
+  mkdir -p cache/delever cache/baseline cache/census/levers
+  log=cache/delever/run_${label}.log
+  r22=cache/baseline/r22_${label}.log
   if [ -n "${FINISH:-}" ]; then
     # FINISH=1: the batch's apply and fleet run already ran green (their logs exist) and the cycle stopped after them (a census
     # instrument fault, a lost commit): redo only the census → log entry → commit steps, from the same logs
@@ -44,8 +45,8 @@ for k in $(seq "$START" "$END"); do
   else
   [ -z "$(git status --short -- src config)" ] || { echo "cycle: src/ or config/ is dirty — commit, or tools/delever.py --restore (R42/R102)"; exit 3; }
   [ -z "$(git status --short --porcelain src | grep '^??')" ] || { echo "cycle: untracked files under src/ (a dotfile probe?) — sweep them first"; exit 3; }
-  $PY tools/delever_oracle.py --status >/dev/null 2>&1 || $PY tools/delever_oracle.py --calibrate ov_SC04_011 ov_SC03_015 ov_SC03_014 main -j 16 > .run/P36/delever/calibrate_${label}.log 2>&1 \
-    || { echo "cycle: calibration FAILED"; tail -5 .run/P36/delever/calibrate_${label}.log; exit 1; }
+  $PY tools/delever_oracle.py --status >/dev/null 2>&1 || $PY tools/delever_oracle.py --calibrate ov_SC04_011 ov_SC03_015 ov_SC03_014 main -j 16 > cache/delever/calibrate_${label}.log 2>&1 \
+    || { echo "cycle: calibration FAILED"; tail -5 cache/delever/calibrate_${label}.log; exit 1; }
   { /usr/bin/time -f "$label wall=%e s" $PY $TOOL --batch "$BATCH" --label "$label" $HFLAG $ONLYFLAG $REDRAWFLAG -j 12; echo "exit=$?"; } > "$log" 2>&1
   fi
   grep -q '^exit=0$' "$log" || { echo "cycle: batch $label — delever exited non-zero"; tail -4 "$log"; exit 1; }
@@ -60,8 +61,8 @@ for k in $(seq "$START" "$END"); do
   fi
   line=$(grep -oE "check-all: [0-9]+ passed, [0-9]+ failed of [0-9]+" "$r22")
   if ! grep -q '^exit=0$' "$r22" || [ "$line" != "check-all: $FLEET passed, 0 failed of $FLEET" ]; then echo "cycle: R22 RED after batch $label — $line (the batch's files are in place: inspect, then tools/delever.py --restore)"; exit 1; fi
-  $PY tools/lever_census.py --sites -j 16 > .run/P36/census/census_${label}.log 2>&1 || { echo "cycle: the census FAILED after batch $label"; tail -3 .run/P36/census/census_${label}.log; exit 1; }
-  cline=$(grep -oE "THE PHASE'S NUMBER.*" .run/P36/census/lever_census.txt | head -1)
+  $PY tools/lever_census.py --sites -j 16 > cache/census/levers/census_${label}.log 2>&1 || { echo "cycle: the census FAILED after batch $label"; tail -3 cache/census/levers/census_${label}.log; exit 1; }
+  cline=$(grep -oE "THE PHASE'S NUMBER.*" cache/census/levers/lever_census.txt | head -1)
   [ -n "$cline" ] || { echo "cycle: the census table carries no PHASE'S NUMBER line after batch $label"; exit 1; }
   TASK=${TASK:-T4} $PY - "$label" "$vline" "$line" "$cline" "$(grep -oE 'wall=[0-9.]+ s' "$r22" | head -1)" "$MARKER" <<'EOF' || exit 1
 import os, pathlib, re, sys, time, subprocess
@@ -69,8 +70,8 @@ label, vline, r22line, cline, wall, marker = sys.argv[1:7]
 task = os.environ.get("TASK", "T4")
 p = pathlib.Path("phase-ends/CURRENT_PHASE.md"); t = p.read_text()
 head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
-entry = (f"\n- **{time.strftime('%Y-%m-%d')} — {task} batch `{label}`** (`.run/P36/delever/run_{label}.log`, `batch_{label}.json`): `{vline}` → R22 "
-         f"(`.run/P36/baseline/r22_{label}.log`) **`{r22line}`** (`{wall}`) → census `{cline}`.")
+entry = (f"\n- **{time.strftime('%Y-%m-%d')} — {task} batch `{label}`** (`cache/delever/run_{label}.log`, `batch_{label}.json`): `{vline}` → R22 "
+         f"(`cache/baseline/r22_{label}.log`) **`{r22line}`** (`{wall}`) → census `{cline}`.")
 assert ("\n" + marker) in t, "phase log marker (the checkpoint heading) not found"
 t = t.replace("\n" + marker, entry + "\n\n" + marker, 1)
 # the 🛑 headline (R101): every task-advancing commit refreshes it
@@ -90,7 +91,7 @@ EOF
     if [ -z "$(ps -eo cmd | grep -E '^git |/git ' | grep -v grep)" ]; then echo "cycle: stale .git/index.lock (no git process) — removed"; rm -f .git/index.lock; break; fi
     sleep 10
   done
-  git add -A src && git add .run/P36/delever .run/P36/census .run/P36/baseline phase-ends/CURRENT_PHASE.md || exit 1
+  git add -A src && git add phase-ends/CURRENT_PHASE.md || exit 1
   git commit -q -m "src(phase-36): ${TASK:-T4} batch $label — $vline | R22 $line | census: $cline (delever_cycle)" || exit 1
   echo "cycle: batch $label committed $(git log --oneline -1 | cut -c1-9) — $vline | $line"
 done

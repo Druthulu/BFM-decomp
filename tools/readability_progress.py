@@ -62,9 +62,9 @@ def counts():
     # Phase 37 T1 (2026-09-12): the type census's columns — the four dereference forms (the CAST regex above sees one of them, over raw
     # text), the typed cast-member accesses (the MEMBER regex counts these as members — they are the rewrite's rung 1, not finished
     # members), the struct definitions and their duplicate classes, the struct map. A snapshot REFUSES a stale census (R43/R51).
-    # P38 T10: the CURRENT phase's census — the newest .run/P<N>/census/type_census.json by numeric N (was: a P37 literal)
-    cjs = sorted((int(m.group(1)), q) for q in REPO.glob(".run/P*/census/type_census.json")
-                 if (m := re.fullmatch(r"P(\d+)", q.parent.parent.name)))
+    # P38 T10: the CURRENT phase's census — the newest cache/census/P<N>/type_census.json by numeric N, else the gate census cache/census/types
+    cjs = sorted((int(m.group(1) or -1), q) for q in REPO.glob("cache/census/*/type_census.json")
+                 if (m := re.fullmatch(r"P(\d+)|types", q.parent.name)))
     head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO, capture_output=True, text=True).stdout.strip()
     if not cjs:
         sys.exit("readability_progress: no type census — run `tools/type_census.py -j 16` first (its columns are part of the row)")
@@ -88,7 +88,7 @@ def counts():
     # it — otherwise blank (no stale number)
     rj = cj.parent / "residue_census.json"
     if not rj.exists():
-        rjs = sorted(REPO.glob(".run/P*/census/residue_census.json"), key=lambda q: (q.stat().st_mtime, str(q)))
+        rjs = sorted(REPO.glob("cache/census/*/residue_census.json"), key=lambda q: (q.stat().st_mtime, str(q)))
         rj = rjs[-1] if rjs else None
     out["uncovered"] = ""
     if rj is not None and (rj.parent / "type_census.json").exists():

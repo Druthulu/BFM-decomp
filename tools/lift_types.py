@@ -329,7 +329,7 @@ def _taken_names(cands):
     import subprocess
     if not cands:
         return set()
-    p = os.path.join(REPO, ".run/lift_types_cands.txt")
+    p = os.path.join(REPO, "cache/lift_types_cands.txt")
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w").write("\n".join(sorted(cands)) + "\n")
     return set(subprocess.run(["git", "grep", "-ohwF", "-f", p, "--", "src", "include"], cwd=REPO,
@@ -476,7 +476,7 @@ def census_rename(tsv, apply, jobs):
                 p = e
             out.append(t[p:])
             open(os.path.join(REPO, f), "w", errors="surrogateescape").write("".join(out))
-        log = os.path.join(REPO, ".run/P38/t51/c2_renames.tsv")
+        log = os.path.join(REPO, "cache/lift_types_renames.tsv")
         os.makedirs(os.path.dirname(log), exist_ok=True)
         with open(log, "a") as fh:
             for v, nm in sorted(final.items()):
@@ -1301,7 +1301,8 @@ def fold_apply(plan, res, apply, jobs, report):
     _blanked.__defaults__[0].clear()
     # `struct <Tag>` uses -> the alias (a forward decl / self-typedef of the tag is dropped)
     if tags:
-        p = os.path.join(REPO, ".run/lift_types_fold_tags.txt")
+        p = os.path.join(REPO, "cache/lift_types_fold_tags.txt")
+        os.makedirs(os.path.dirname(p), exist_ok=True)
         open(p, "w").write("\n".join(sorted(tags)) + "\n")
         files = subprocess.run(["git", "grep", "-lwF", "-f", p, "--", "src", "include"], cwd=REPO, capture_output=True,
                                text=True).stdout.split()
