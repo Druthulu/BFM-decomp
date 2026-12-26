@@ -212,32 +212,9 @@ void func_8017F4D0(void *param)
     }
 }
 
-void func_8017F510(arg0)
-void *arg0;
-{
-    u8 *p;
-    u8 *found;
-    s32 i;
-    s32 best;
-    s16 t;
-
-    found = 0;
-    best = 0x7FFFFFFF;
-    for (i = 0; i < 0x60; i++) {
-        p = &guess_g_ObjectTable[i];
-        if ((((Unkstruct_801202A0 *)p)->unk0 != 0) && ((((Unkstruct_801202A0 *)p)->unk5C.h.unk5C.u & 0x80) != 0)) {
-            t = (s16)func_80013328((s32)arg0 + 4, (s32)p + 4);
-            if (t < best) {
-                best = t;
-                found = p;
-            }
-        }
-    }
-    if (found != 0) {
-        func_800D1724(((Unkstruct_801202A0 *)found)->blkDC.f.unkDC.val);
-    }
-    func_80171928(arg0);
-}
+#define SHARED_FN func_8017F510
+#include "../shared/ov/cls_8e075bfcb50e.h"
+#undef SHARED_FN
 
 void func_8017F5F0(s32 arg0)
 {
@@ -274,25 +251,9 @@ loop:
 
 
 
-s32 func_8017F6CC(s32 a0) {
-    extern void func_80015954(SVECTOR *a0, s32 a1);
-    s32 t;
-    s16 out[4];
-    u16 w;
-
-    t = ((Unkstruct_801202A0 *)*(s32 *)(a0 + 0x204))->unk20.val;
-    if (((Unkstruct_80126B58 *)a0)->unk204.s != 0) {
-        ((Unkstruct_8001C9D0 *)t)->head.unk10.w.unk12.u += 0x80;
-        guess_RotTransSVWithMatrix(t + 0x34, a0 + 0x20C, (s32)out);
-        func_80015954((s32)out, a0 + 4);
-    }
-    t = (s32)((Unkstruct_80126B58 *)a0)->unk20.m;
-    ((Unkstruct_8001C9D0 *)t)->head.unk10.w.unk12.u += 0x80;
-    w = ((Unkstruct_80126B58 *)a0)->unk208.i.lo;
-    w = w + 0x80;
-    ((Unkstruct_80126B58 *)a0)->unk208.i.lo = w;
-    return (s16)w == 0x800;
-}
+#define SHARED_FN func_8017F6CC
+#include "../shared/ov/cls_b39d52db8642.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017F760
 #include "../shared/ov/cls_01aff3bded90.h"

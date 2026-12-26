@@ -1523,9 +1523,9 @@ void func_80131F64(void *a0) {
 #include "../shared/ov/cls_db50a0654866.h"
 #undef SHARED_FN
 
-void func_80131FDC(void *a0) {
-    D_801829C8[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80131FDC
+#include "../shared/ov/cls_d9dc172632b3.h"
+#undef SHARED_FN
 
 /* §37 asm-label aliases: D_80182968 is declared in this TU as `void (*[])(void)`
  * (func_80131EEC's dispatch table) — a conflicting type. The 20-byte-stride view

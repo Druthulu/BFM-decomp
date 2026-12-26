@@ -714,13 +714,9 @@ void func_8017D80C(s32 a0)
     }
 }
 
-/* $v0 at exit: result of func_80171990 or addiu $v0, $v0, -0x1 at ov_SC01_074:0x8017D8B8; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x28, ov_SC01_074 objdump */
-    s32 func_8017D8A8(s32 arg0) {
-        ((Unkstruct_80126B58 *)arg0)->unk200 = ((Unkstruct_80126B58 *)arg0)->unk200 - 1;
-        if (((Unkstruct_80126B58 *)arg0)->unk200 == -1) {
-            ((void (*)(void))func_80171990)();
-        }
-    }
+#define SHARED_FN func_8017D8A8
+#include "../shared/ov/cls_59b71c23a41b.h"
+#undef SHARED_FN
 
 void func_8017D8DC(s32 a0) {
     func_800D1724((s32)D_80182050);

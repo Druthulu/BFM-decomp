@@ -1,11 +1,12 @@
 /* func_80161124 — shared body (overlay slot 0x80128158, h_exact cca105be). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s16 guess_g_CameraRelativeYaw; // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
 void func_80161124(void *a0)
 {
+    extern s16 guess_g_CameraRelativeYaw; // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
     Unkstruct_80126B58 *self = (u8 *)a0;
+
     self->unk24A.s = 0;
-    KR_AS(void, guess_SaveGroundedPos)();
+    ((void (*)(void))guess_SaveGroundedPos)();
     guess_ClearStoodOnActor(a0);
     guess_ClearTiltVectors((s32 *)a0);
     if (self->unk2C.val < (s32)0xFFF46000) {

@@ -172,7 +172,9 @@ Unkstruct_8011D030 *aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s
 
 #include "../shared/ov/func_80146C98.h"
 
-#include "../shared/ov/func_80146CA0.h"
+#define SHARED_FN guess_NextStep
+#include "../shared/ov/cls_981b4c9251c5.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80146CB4.h"
 
@@ -1508,9 +1510,9 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 #include "../shared/ov/func_801522CC.h"
 
-void func_80152370(void *a0) {
-    D_80180FD0[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80152370
+#include "../shared/ov/cls_4dd658d42794.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_801523AC.h"
 

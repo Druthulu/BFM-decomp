@@ -498,25 +498,9 @@ void guess_FreeObjectAndSubObject_26(void) {
 }
 
 
-void func_800CD96C(Ent_80164930_80164930 *param_1) {
-    extern void func_80013F3C(void *a0);
-
-    Unkstruct_80126B58 *work;
-    Unkstruct_8001C9D0 *hdr;
-    RenderHead *model;
-
-    work = param_1->unk4C.p;
-    hdr = work->unk20.m;
-    model = param_1->unk20.h;
-    param_1->unk4.i.hi.s = hdr->unk34.f.unk48;
-    param_1->unk8.i.hi.s = hdr->unk34.f.unk4C - 0x20;
-    param_1->unkC.i.hi.s = hdr->unk34.f.unk50;
-    func_80013F3C((void *)((u8 *)model + 0x34));
-    RotMatrixY(model->unk10.w.unk12.s, (void *)((u8 *)model + 0x34));
-    func_80048D9C((void *)((u8 *)model + 0x34), (void *)(work->unk20.val + 0x34));
-    func_80020F34((u8 *)model + 0x34, (u8 *)model + 0x18);
-    model->unk2C.u |= 1;
-}
+#define SHARED_FN func_800CD96C
+#include "../shared/slot_800CCB1C/cls_8966ceb4ce9e.h"
+#undef SHARED_FN
 
 void func_800CDA14(Unkstruct_80126B58 *a0) {
     Ent_80164930_80164930 *v1;

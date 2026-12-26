@@ -3186,10 +3186,9 @@ void func_80165E2C(u16 *arg0) {
 
 
 
-void func_80166618(void *a0) {
-
-    D_80184F70[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80166618
+#include "../shared/ov/cls_8f197866a08a.h"
+#undef SHARED_FN
 
 
 
@@ -3847,20 +3846,7 @@ void func_801681FC(s32 param_1) {
     ((Unkstruct_801681FC_2 *)param_1)->unk2.s = ((Unkstruct_801681FC_2 *)param_1)->unk2.s + 1;
 }
 
-void func_8016829C(s32 a0) {
-    s32 *s0 = (s32 *)a0;
-    if ((*(s32 *)(((Unkstruct_8016829C *)a0)->unk34.val + 0x44) & 0x2) == 0) {
-        ((void (*)(void))guess_FreeSmallObject)();
-    } else {
-        s16 v0 = ((Unkstruct_8016829C *)a0)->unk24.w.unk2A.u - 1;
-        ((Unkstruct_8016829C *)a0)->unk24.w.unk2A.u = v0;
-        if (v0 == 0) {
-            ((s32 (*)(s32, s32, s32, s32))func_80166994)(a0, 0, ((Unkstruct_8016829C *)a0)->unk2C.i.lo.s, 0);
-            ((Unkstruct_8016829C *)a0)->unk2.s = CAST_SIGN(u16, a0, 0x2) + 1;
-        }
-    }
-    (void)s0;
-}
+#include "../shared/ov/func_8016829C.h"
 
 #include "../shared/ov/func_80168328.h"
 
@@ -3878,18 +3864,7 @@ void func_80168430(s32 param_1) {
     ((Unkstruct_80168430_2 *)param_1)->unk2.s = ((Unkstruct_80168430_2 *)param_1)->unk2.s + 1;
 }
 
-void func_801684B4(s32 a0) {
-    if ((*(s32 *)(((Unkstruct_8011D030 *)a0)->unk34.val + 0x44) & 0x2) == 0) {
-        ((void (*)(void))guess_FreeSmallObject)();
-    } else {
-        s16 v0 = ((Unkstruct_8011D030 *)a0)->unk24.w.unk2A.u - 1;
-        ((Unkstruct_8011D030 *)a0)->unk24.w.unk2A.u = v0;
-        if (v0 == 0) {
-            ((s32 (*)(s32, s32, s32, s32))func_80166994)(a0, 0, 2, 0);
-            ((Unkstruct_8011D030 *)a0)->unk2.s = CAST_SIGN(u16, a0, 0x2) + 1;
-        }
-    }
-}
+#include "../shared/ov/func_801684B4.h"
 
 #include "../shared/ov/func_80168540.h"
 
@@ -3990,10 +3965,9 @@ void func_801689D8(void *a0) {
 
 
 
-void func_80168AA8(void *a0) {
-
-    D_80184FC4[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80168AA8
+#include "../shared/ov/cls_7022f47c01e3.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80168AE4.h"
 
@@ -4324,10 +4298,9 @@ L3:
 
 
 
-void func_8016A700(void *a0) {
-
-    D_801850E4[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8016A700
+#include "../shared/ov/cls_d864b788afc0.h"
+#undef SHARED_FN
 
 // Seed for func_8016A73C (ov_SC01_077 exemplar). Overlay-local struct guessed.
 

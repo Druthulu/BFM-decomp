@@ -572,38 +572,9 @@ void func_8017DB58(s32 a0)
     because match_one compiles standalone (-Iinclude, no engine_core.h on that
     path). On bank, drop this typedef and reuse the TU's own MTX_8017D7C0 name. */
 
-void func_8017DB80(s32 a0, s32 a1)
-{
-    s32 p;
-    MTX_8017DB80 mtx;
-    s16 buf[4];
-
-    p = ((Unkstruct_801202A0 *)a0)->unk20.val;
-    *(s32 *)(a1 + 0x1c) = 0x50000000;
-
-    func_80017DC4((void *)(p + 0x18), &mtx);
-    func_80017DF8((void *)(p + 0x10), &mtx);
-    guess_CopyVec3HighHalves(a0 + 4, (s32 *)buf);
-    func_80017E68((void *)buf, &mtx);
-    func_80017168((void *)a1, &mtx);
-
-    mtx.t[0] += ((Unkstruct_801202A0 *)a0)->unk38.h.unk38;
-    mtx.t[1] += ((Unkstruct_801202A0 *)a0)->unk38.h.unk3A.s;
-    mtx.t[2] += ((Unkstruct_801202A0 *)a0)->unk38.h.unk3C;
-    func_80017168((void *)a1, &mtx);
-    func_80017E68((void *)buf, &mtx);
-
-    mtx.t[0] += ((Unkstruct_801202A0 *)a0)->unk38.h.unk3E.s;
-    mtx.t[1] += ((Unkstruct_801202A0 *)a0)->unk38.h.unk40;
-    mtx.t[2] += ((Unkstruct_801202A0 *)a0)->unk38.h.unk42.s;
-    func_80017168((void *)a1, &mtx);
-    func_80017E68((void *)buf, &mtx);
-
-    mtx.t[0] += ((Unkstruct_801202A0 *)a0)->unk44.h.unk44;
-    mtx.t[1] += ((Unkstruct_801202A0 *)a0)->unk44.h.unk46;
-    mtx.t[2] += ((Unkstruct_801202A0 *)a0)->unk44.h.unk48;
-    func_80017168((void *)a1, &mtx);
-}
+#define SHARED_FN func_8017DB80
+#include "../shared/ov/cls_2fe902243a4f.h"
+#undef SHARED_FN
 
 
 
@@ -1817,31 +1788,9 @@ void func_8017FFB8(s32 arg0)
     }
 }
 
-void func_80180000(void *a0) {
-    u16 in3[3];
-    s16 out2[2];
-    s32 v;
-
-    in3[0] = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
-    in3[1] = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
-    in3[2] = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
-
-    ((u32 (*)(u16 *, s16 *))guess_WorldToScreenFlag)(in3, out2);
-
-    v = out2[0];
-    if (v < 0) {
-        v = -v;
-    }
-    if (v < 0xB5) {
-        v = out2[1];
-        if (v < 0) {
-            v = -v;
-        }
-        if (v < 0xA1) {
-            guess_RequestSound(0x98A, 0);
-        }
-    }
-}
+#define SHARED_FN func_80180000
+#include "../shared/ov/cls_923b91381340.h"
+#undef SHARED_FN
 
 void func_8018008C(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unk2.s = 2;
@@ -2603,12 +2552,9 @@ void func_801815B0(void *arg0) {
     }
 }
 
-/* $v0 at exit: result of guess_FreeActor; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x20, ov_SC02_041 objdump */
-    s32 func_801816D0(void * arg0)
-    {
-        ((Unkstruct_801202A0 *)arg0)->unk2.s = 2;
-        ((void (*)(s32))guess_FreeActor)(((Unkstruct_801202A0 *)arg0)->unkCC.val);
-    }
+#define SHARED_FN func_801816D0
+#include "../shared/ov/cls_d43aa6bd9c33.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_801816FC
@@ -2630,12 +2576,9 @@ void func_8018171C(void *a0) {
 
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
-void func_8018175C(void * arg0) {
-    s32 temp_v0;
-
-    temp_v0 = ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val;
-    ((void (*)(s32 *, s32))func_8014ADA8)((s32 *)&guess_g_PlayerActor, ((Unkstruct_8017DF78 *)temp_v0)->unkC);
-}
+#define SHARED_FN func_8018175C
+#include "../shared/ov/cls_7d0cdae03069.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80181790
 #include "../shared/ov/cls_823efd3d5ca7.h"
@@ -3388,18 +3331,9 @@ void func_80182A54(s32 a0) {
 }
 
 
-void func_80182AD4(s32 arg0) {
-    u16 temp;
-
-    if (((Unkstruct_801202A0 *)arg0)->unkC4 & 4) {
-        ((Unkstruct_801202A0 *)arg0)->unk2.s = 0x13;
-    } else {
-        ((Unkstruct_801202A0 *)arg0)->unk2.s = 1;
-    }
-    temp = *(u16 *)((s32)((Unkstruct_801202A0 *)arg0)->unk78 + 2);
-    ((Unkstruct_801202A0 *)arg0)->blkDC.f.extC.kSC02_041_80181B04.unkE0.s = 0;
-    ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.s = temp;
-}
+#define SHARED_FN func_80182AD4
+#include "../shared/ov/cls_7a5c432eacac.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80182B08
 #include "../shared/ov/cls_8c68163eff80.h"
@@ -3794,9 +3728,9 @@ void func_801834B4(void *a0) {
 /* guess_NextStep_4: advances a state machine's step counter (s16 at +0x2) by one
  * Confidence medium, xref chain: +0x2 += 1; guess_SetState writes the state at +0x0 and resets this counter to 0; state set-up handlers end with it
  * Names ledger: config/names.tsv guess_NextStep_4 */
-void guess_NextStep_4(void *a0) {
-        ((Unkstruct_801202A0 *)a0)->unk2.s += 1;
-    }
+#define SHARED_FN guess_NextStep_4
+#include "../shared/ov/cls_981b4c9251c5.h"
+#undef SHARED_FN
 
 
 #include "common.h"
@@ -4415,57 +4349,9 @@ extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_D
 
 
 
-void func_801843D8(void *a0)
-{
-    u8 *pkt;
-    s32 flag1, flag2, otz;
-
-    pkt = D_800A5E60;
-    D_800A5E60 = pkt + 0x24;
-
-    *(u32 *)(pkt + 4) = CAST_ALIAS(u32, (u8 *)a0, 0x20);
-    *(u32 *)(pkt + 0xC) = ((Unkstruct_801843D8 *)a0)->unk20.v0.unk24.v0.rgb1.u;
-    *(u32 *)(pkt + 0x14) = ((Unkstruct_801843D8 *)a0)->unk20.v0.unk28.v0.rgb2.u;
-    *(u32 *)(pkt + 0x1C) = ((Unkstruct_801843D8 *)a0)->unk20.v0.unk2C.v0.rgb3.u;
-    pkt[3] = 8;
-    pkt[7] = 0x3A;
-
-    gte_ldv3(a0, (u8 *)a0 + 0x8, (u8 *)a0 + 0x10);
-    gte_rtpt();
-    gte_stflg(&flag1);
-    gte_stsxy3(pkt + 8, pkt + 0x10, pkt + 0x18);
-
-    gte_ldv0((u8 *)a0 + 0x18);
-    gte_rtps();
-    gte_stflg(&flag2);
-    flag1 = flag1 | flag2;
-    gte_stsxy(pkt + 0x20);
-    gte_avsz4();
-    gte_stotz(&otz);
-
-    if ((flag1 & 0xFFFFEFFF) == 0) {
-        u8 *pkt2;
-        u32 *otp;
-        s32 idx;
-        u8 *ot;
-
-        ot = &D_800A6610[(aD800B9A02) << 14];
-        idx = otz + 1;
-        if (idx >= 0x1000) idx = 0xFFF;
-        otp = (u32 *)((idx << 2) + (u32)ot);
-
-        ((PTag_801843D8 *)pkt)->b.addr = ((PTag_801843D8 *)otp)->b.addr;
-        ((PTag_801843D8 *)otp)->b.addr = (u32)pkt;
-
-        pkt2 = D_800A5E60;
-        D_800A5E60 = pkt2 + 8;
-        pkt2[3] = 1;
-        *(u32 *)(pkt2 + 4) = 0xE100002A;
-
-        ((PTag_801843D8 *)pkt2)->b.addr = ((PTag_801843D8 *)otp)->b.addr;
-        ((PTag_801843D8 *)otp)->b.addr = (u32)pkt2;
-    }
-}
+#define SHARED_FN func_801843D8
+#include "../shared/ov/cls_4a1438a03200.h"
+#undef SHARED_FN
 
 void func_801845B4(void *a0) {
     D_801AD3D4[((Unkstruct_80126B58 *)a0)->unk2.u]();

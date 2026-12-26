@@ -1192,9 +1192,9 @@ void func_80144880(s32 param_1)
 
 #include "../shared/ov/func_80144A04.h"
 
-void func_80144A2C(void *a0) {
-    D_80183804[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80144A2C
+#include "../shared/ov/cls_bb978e9188da.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80144A68.h"

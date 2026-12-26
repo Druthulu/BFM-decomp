@@ -1007,10 +1007,14 @@ void func_8017C8B8(void *a0) {
 #undef SHARED_FN
 
 
-#include "../shared/ov/func_8017CAB4.h"
+#define SHARED_FN func_8017CAB4
+#include "../shared/ov/cls_efc4ec9f7e85.h"
+#undef SHARED_FN
 
 
-#include "../shared/ov/func_8017CB68.h"
+#define SHARED_FN func_8017CB68
+#include "../shared/ov/cls_2b90244a0dab.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017CBD4

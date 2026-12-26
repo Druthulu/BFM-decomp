@@ -465,12 +465,9 @@ void *a0;
 }
 
 
-void func_8017DD70(s32 param_1) {
-    guess_TransformPosByObjMatrix(((Unkstruct_8011D030 *)param_1)->unk34.val, param_1 + 4);
-    if (((Unkstruct_8011D030 *)param_1)->unk2C.val.s == 0) {
-        func_800D1FC8(param_1, 5);
-    }
-}
+#define SHARED_FN func_8017DD70
+#include "../shared/ov/cls_b942c7200f81.h"
+#undef SHARED_FN
 
     void func_8017DDB8(void) {
         func_80174684(&func_8017DDE0);
@@ -815,13 +812,9 @@ s32 a0;
 #undef SHARED_FN
 
 
-void func_8017E874(void *a0) {
-    if (((Unkstruct_801202A0 *)a0)->unk76.s <= 0) {
-        ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val |= 2;
-    }
-    ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_107_8017D92C.unkE4 = 0;
-    ((Unkstruct_801202A0 *)a0)->unk50.w.unk52.s = -0x30;
-}
+#define SHARED_FN func_8017E874
+#include "../shared/ov/cls_36a2d445f669.h"
+#undef SHARED_FN
 
 void func_8017E8A4(s32 arg0) {
     if (((Unkstruct_801202A0 *)arg0)->unk1C.s == ((Unkstruct_801202A0 *)arg0)->unk1C.s / 5 * 5) {

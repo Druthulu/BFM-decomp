@@ -859,49 +859,13 @@ void func_8017D798(void *a0) {
 
 extern void func_800D23D0(void *a0);
 
-void func_8017D994(s32 a0) {
-    s32 v0;
-    s32 *s0_ptr;
-    u16 sp[8];
+#define SHARED_FN func_8017D994
+#include "../shared/ov/cls_efc4ec9f7e85.h"
+#undef SHARED_FN
 
-    s0_ptr = *(s32 **)(a0 + 0xDC);
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
-    ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
-    if (v0 == 0) {
-        return;
-    }
-
-    guess_InitModelObject(v0, s0_ptr[1]);
-    ((void (*)(s32, void *))guess_StartActorSequence)(a0, (void *)s0_ptr[2]);
-
-    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.s = 0;
-    ((Unkstruct_801202A0 *)a0)->unk58.s = 0;
-
-    sp[0] = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
-    sp[1] = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
-    sp[2] = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
-
-    func_800D20C0(&sp[0], &sp[4], 0);
-    func_800D23D0(&sp[4]);
-
-    ((RenderHead *)*(s32 *)(a0 + 0x20))->unk10.w.unk12.s = sp[5] + 0x800;
-    ((Unkstruct_801202A0 *)a0)->unk2.u += 1;
-}
-
-void func_8017DA48(s32 a0) {
-    s32 ptr1 = ((Unkstruct_801202A0 *)a0)->unkD0.val;
-    s32 ptr2 = ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val;
-    s16 val = ((Unkstruct_800B5BD8 *)ptr1)->head.unk18.w.unk1A.u - 0xC0;
-
-    ((Unkstruct_800B5BD8 *)ptr1)->head.unk18.w.unk1A.u = val;
-    ((Unkstruct_800B5BD8 *)ptr1)->head.unk18.w.unk18.s = val;
-
-    if (val < 0) {
-        ((Unkstruct_800B5BD8 *)ptr1)->head.unk0.s = 0;
-        func_80178B18(a0, *(s32 *)(ptr2 + 0xC));
-        ((Unkstruct_801202A0 *)a0)->unk2.u = ((Unkstruct_801202A0 *)a0)->unk2.u + 1;
-    }
-}
+#define SHARED_FN func_8017DA48
+#include "../shared/ov/cls_2b90244a0dab.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017DAB4
 #include "../shared/ov/cls_6f36e2136074.h"
@@ -2280,10 +2244,9 @@ void func_80180A68(void *arg0) {
     }
 }
 
-    void func_80180B88(void *a0) {
-        ((Unkstruct_801202A0 *)a0)->unk2.s = 2;
-        ((void (*)(s32))guess_FreeActor)(((Unkstruct_801202A0 *)a0)->unkCC.val);
-    }
+#define SHARED_FN func_80180B88
+#include "../shared/ov/cls_d43aa6bd9c33.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_80180BB4
@@ -2302,10 +2265,9 @@ void func_80180BD4(void *a0) {
 }
 
     extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    void func_80180C14(s32 arg0) {
-        s32 temp_v0 = ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val;
-        ((void (*)(void *, s32))func_8014ADA8)((void *)&guess_g_PlayerActor, ((Unkstruct_8017DF78 *)temp_v0)->unkC);
-    }
+#define SHARED_FN func_80180C14
+#include "../shared/ov/cls_7d0cdae03069.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80180C48
 #include "../shared/ov/cls_823efd3d5ca7.h"
@@ -2473,29 +2435,9 @@ void func_80180FF8(s32 param_1) {
 }
 
 
-void func_801810B0(s32 arg0)
-{
-    s32 v;
-    u16 *p;
-
-    if (((s32 (*)(s32))func_8012BD14)(arg0) <= 0x18FFF) {
-        return;
-    }
-
-    ((Unkstruct_801202A0 *)arg0)->unk2.s = 2;
-    ((Unkstruct_801202A0 *)arg0)->unk1C.s = 0x10;
-    ((Unkstruct_8001C9D0 *)*(s32 *)(arg0 + 0x20))->head.unk4.s &= 0x7FFFFFFF;
-
-    ((Unkstruct_8001C9D0 *)*(s32 *)(arg0 + 0x20))->head.unk2C.s |= 0x10;
-    ((Unkstruct_8001C9D0 *)*(s32 *)(arg0 + 0x20))->head.unk18.w.unk18.s =
-    ((Unkstruct_8001C9D0 *)*(s32 *)(arg0 + 0x20))->head.unk18.w.unk1A.s =
-    ((Unkstruct_8001C9D0 *)*(s32 *)(arg0 + 0x20))->head.unk18.w.unk1C.s = 1;
-
-    v = ((s32 (*)(s32))func_80143970)(arg0);
-    p = (u16 *)((Unkstruct_801202A0 *)arg0)->unk78;
-    ((Unkstruct_801202A0 *)arg0)->unkCC.val = v;
-    ((Unkstruct_801202A0 *)arg0)->unk76.u = *p;
-}
+#define SHARED_FN func_801810B0
+#include "../shared/ov/cls_b57ba03ec4ee.h"
+#undef SHARED_FN
 
 void func_80181154(s32 s0) {
     s32 v0;

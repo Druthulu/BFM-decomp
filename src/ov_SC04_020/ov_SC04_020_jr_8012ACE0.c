@@ -1516,9 +1516,9 @@ extern void (*D_80183874[])(void);
 #include "../shared/ov/cls_f68f46907cc7.h"
 #undef SHARED_FN
 
-void func_80131F64(void *a0) {
-    D_801838C4[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80131F64
+#include "../shared/ov/cls_56b290457497.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80131FA0
 #include "../shared/ov/cls_b3be215e3e46.h"

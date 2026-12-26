@@ -1041,9 +1041,9 @@ void func_8017CD10(void *a0) {
 #include "../shared/ov/cls_320105d77cbe.h"
 #undef SHARED_FN
 
-void func_8017CE54(void *a0) {
-    D_8018AA24[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017CE54
+#include "../shared/ov/cls_8ae560f730fa.h"
+#undef SHARED_FN
 
 
 

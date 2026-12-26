@@ -1045,9 +1045,9 @@ void func_80188BB0(void *a0) {
     D_801921BC[((Unkstruct_80126948 *)a0)->unk4]();
 }
 
-void func_80188BEC(void *a0) {
-    D_801921C8[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80188BEC
+#include "../shared/ov/cls_6196a2597f7d.h"
+#undef SHARED_FN
 
 void func_80188C28(void *a0) {
     D_801921D0[((Unkstruct_80126B58 *)a0)->unk2.u]();

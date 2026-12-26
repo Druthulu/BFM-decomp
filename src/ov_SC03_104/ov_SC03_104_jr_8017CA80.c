@@ -918,14 +918,9 @@ void func_801817C4(void *a0) {
     D_80199DC0[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-void func_80181800(s32 a0) {
-    s32 i;
-    for (i = 0; i < 3; i++) {
-        func_8013B7AC(i);
-    }
-    ((Unkstruct_801202A0 *)a0)->unk2.u += 1;
-    ((Unkstruct_801202A0 *)a0)->unkCC.val = 0;
-}
+#define SHARED_FN func_80181800
+#include "../shared/ov/cls_4a25fe83f23c.h"
+#undef SHARED_FN
 
 void func_80181858(s32 a0) {
 
@@ -1020,13 +1015,9 @@ void func_80181A84(s32 a0, s32 a1) {
 #include "../shared/ov/cls_90253c91f7aa.h"
 #undef SHARED_FN
 
-void func_80181B14(s32 a0, s32 a1, s32 a2) {
-    u16 sp[3];
-    sp[0] = HIHU(((Unkstruct_80181B14_3 *)a0)->vx);
-    sp[1] = HIHU(((Unkstruct_80181B14_3 *)a0)->vy);
-    sp[2] = HIHU(((Unkstruct_80181B14_3 *)a0)->vz);
-    func_8013B6A0(a1, sp, a2);
-}
+#define SHARED_FN func_80181B14
+#include "../shared/ov/cls_b96e19cf2ca6.h"
+#undef SHARED_FN
 
 
 void func_80181B58(int arg0) {
@@ -1145,13 +1136,9 @@ void func_80181D58(s32 a0)
 
 extern s32 func_80013478(s32 a0, s32 a1);
 
-void func_80181EA0(s32 arg0) {
-    func_8012CBF4(arg0);
-    if (func_80013478(arg0 + 4, arg0 + 0x88) < 0x101) {
-        ((RenderHead *)*(s32 *)(arg0 + 0x20))->unk10.w.unk10.s = 0;
-        ((Unkstruct_801202A0 *)arg0)->unk2.s = 4;
-    }
-}
+#define SHARED_FN func_80181EA0
+#include "../shared/ov/cls_373bf7de560b.h"
+#undef SHARED_FN
 
 void func_80181EF4(s32 param_1) {
     if (((s32 (*)(s32))func_8012BE54)(param_1) <= 0x40000 && D_80126CBA == 0 && KR_AS(s32, func_80182898)(param_1) == 0) {

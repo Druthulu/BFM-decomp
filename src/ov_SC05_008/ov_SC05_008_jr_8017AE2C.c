@@ -696,13 +696,9 @@ void func_8017D098(s32 param_1) {
     func_80171990((u8 *)param_1);
 }
 
-void func_8017D1E0(void *a0) {
-    s32 v0 = ((Unkstruct_80126B58 *)a0)->unk200 - 1;
-    ((Unkstruct_80126B58 *)a0)->unk200 = v0;
-    if (v0 == -1) {
-        ((void (*)(void *))func_80171990)(a0);
-    }
-}
+#define SHARED_FN func_8017D1E0
+#include "../shared/ov/cls_59b71c23a41b.h"
+#undef SHARED_FN
 
 /* MATCHING NOTE (do not "clean up" the two constructs below):
  *   The tail is `sh $zero, 0x20C($s0)` in the delay slot of `jal func_80171990`,

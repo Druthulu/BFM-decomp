@@ -100,9 +100,9 @@ void func_80180B68(void *a0) {
     }
 }
 
-void func_80180D38(void *a0) {
-    D_80185DE4[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80180D38
+#include "../shared/ov/cls_837798c1cad0.h"
+#undef SHARED_FN
 
 void func_80180D74(void) {
     guess_StartActorSequence(D_801A2284, &D_80185ABC);

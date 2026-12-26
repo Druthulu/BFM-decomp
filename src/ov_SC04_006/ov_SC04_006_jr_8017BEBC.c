@@ -144,25 +144,7 @@ void func_8017D0D4(void) {
     ((void (*)(void *, s32))guess_ReturnPlayerToStandingState)((void *)D_801836D4, 0x1000000);
 }
 
-void func_8017D0FC(void) {
-
-    extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
-    extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
-    extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
-    extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
-    extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
-    D_80126954 = 0x190;
-    D_8012695C = 0x4b0;
-    guess_g_MainCameraPitchTarget = 0x2aa;
-    guess_g_MainCameraYawTarget = 0xa00;
-    guess_g_MainCameraRollTarget = 0;
-    guess_g_MainCameraRefOffsetTargetX = 0;
-    guess_g_MainCameraRefOffsetTargetY = 0;
-    guess_g_MainCameraRefOffsetTargetZ = 0;
-    guess_SetMainCameraHandler((s32)func_8017D22C, 0);
-    func_8012A094((s32)((u8 *)guess_g_MainCamera));
-    func_8017D22C(((u8 *)guess_g_MainCamera));
-}
+#include "../shared/ov/func_8017D0FC__250070c4.h"
 
 void func_8017D194(void) {
 
@@ -812,12 +794,9 @@ void func_8017E300(void *arg0) {
     }
 }
 
-/* $v0 at exit: result of guess_FreeActor; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x20, ov_SC04_006 objdump */
-    s32 func_8017E420(void * arg0)
-    {
-        ((Unkstruct_801202A0 *)arg0)->unk2.s = 2;
-        ((void (*)(s32 *))guess_FreeActor)(*(s32 **)((char *)arg0 + 0xcc));
-    }
+#define SHARED_FN func_8017E420
+#include "../shared/ov/cls_d43aa6bd9c33.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017E44C
@@ -839,12 +818,9 @@ void func_8017E46C(void *a0) {
 
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
-void func_8017E4AC(void * arg0) {
-    s32 temp_v0;
-
-    temp_v0 = ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val;
-    ((void (*)(s32 *, s32))func_8014ADA8)((s32 *)&guess_g_PlayerActor, ((Unkstruct_8017DF78 *)temp_v0)->unkC);
-}
+#define SHARED_FN func_8017E4AC
+#include "../shared/ov/cls_7d0cdae03069.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017E4E0
 #include "../shared/ov/cls_823efd3d5ca7.h"
@@ -1008,30 +984,9 @@ s32 param_1;
     }
 }
 
-void func_8017E948(void *a0) {
-    s32 mask;
-    s32 ret;
-    s32 *obj;
-    s32 *tail;
-
-    ret = func_8012BD14((s32)a0);
-    if (ret > 0x18FFF) {
-        mask = 0x7FFFFFFF;
-        ((Unkstruct_801202A0 *)a0)->unk2.u = 2;
-        ((Unkstruct_801202A0 *)a0)->unk1C.s = 0x10;
-        CAST_NONSTRUCT(s32, (s32)(*(s32 **)((s32)a0 + 0x20)), 4) &= mask;
-        obj = *(s32 **)((s32)a0 + 0x20);
-        ((Unkstruct_8001C9D0 *)obj)->head.unk2C.u |= 0x10;
-        obj = *(s32 **)((s32)a0 + 0x20);
-        ((Unkstruct_8001C9D0 *)obj)->head.unk18.w.unk1C.u = 1;
-        ((Unkstruct_8001C9D0 *)obj)->head.unk18.w.unk1A.u = 1;
-        ((Unkstruct_8001C9D0 *)obj)->head.unk18.w.unk18.u = 1;
-        ret = func_80143970((s32)a0);
-        ((Unkstruct_801202A0 *)a0)->unkCC.val = ret;
-        tail = *(s32 **)((s32)a0 + 0x78);
-        ((Unkstruct_801202A0 *)a0)->unk76.u = *(u16 *)tail;
-    }
-}
+#define SHARED_FN func_8017E948
+#include "../shared/ov/cls_b57ba03ec4ee.h"
+#undef SHARED_FN
 
 void func_8017E9EC(s32 s0) {
     s32 v0;

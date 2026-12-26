@@ -1,7 +1,5 @@
 /* func_80169408 — shared body (overlay slot 0x80128158, h_exact e2c32e59). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern void func_800D23D0(void *a0);
 void func_80169408(s32 a0) {
     Unkstruct_8011D030 *s2 = a0;
     s32 s1;
@@ -20,9 +18,9 @@ void func_80169408(s32 a0) {
         v10[1] = 0;
         v10[2] = 2;
         ((void (*)(void *, void *, void *))ApplyMatrixSV)(m, v10, v10);
-        s2->unk10.i.hi.u = v10[0];
+        s2->unk10.i.hi.s = v10[0];
         s2->unk14.i.hi.u = v10[1];
-        s2->unk18.i.hi.u = v10[2];
+        s2->unk18.i.hi.s = v10[2];
         v10[0] = s2->unk4.i.hi.u;
         v10[1] = s2->unk8.i.hi.u;
         v10[2] = s2->unkC.i.hi.u;
@@ -31,5 +29,5 @@ void func_80169408(s32 a0) {
         RotMatrixYXZ(out, (void *)s1);
     }
     do { func_80169584(s2); } while (0);
-    s2->unk2.u = s2->unk2.u + 1;
+    s2->unk2.s = s2->unk2.u + 1;
 }

@@ -834,9 +834,9 @@ void func_801853BC(void *a0) {
 /* guess_NextStep_6: advances a state machine's step counter (s16 at +0x2) by one
  * Confidence medium, xref chain: +0x2 += 1; guess_SetState writes the state at +0x0 and resets this counter to 0; state set-up handlers end with it
  * Names ledger: config/names.tsv guess_NextStep_6 */
-void guess_NextStep_6(void *a0) {
-        ((Unkstruct_801202A0 *)a0)->unk2.s += 1;
-    }
+#define SHARED_FN guess_NextStep_6
+#include "../shared/ov/cls_981b4c9251c5.h"
+#undef SHARED_FN
 
 
 #include "common.h"
@@ -849,26 +849,17 @@ void func_8018546C(void *a0) {
 }
 
 
-void func_801854B0(s32 a0) {
-    s32 ptr = ((Unkstruct_801202A0 *)a0)->unkD0.val;
-    s16 val = ((Unkstruct_800B5BD8 *)ptr)->head.unk18.w.unk1A.u - 0xC0;
-
-    ((Unkstruct_800B5BD8 *)ptr)->head.unk18.w.unk1A.u = val;
-    ((Unkstruct_800B5BD8 *)ptr)->head.unk18.w.unk18.s = val;
-
-    if (val < 0) {
-        ((Unkstruct_800B5BD8 *)ptr)->head.unk0.s = 0;
-        ((Unkstruct_801202A0 *)a0)->unk2.u = ((Unkstruct_801202A0 *)a0)->unk2.u + 1;
-    }
-}
+#define SHARED_FN func_801854B0
+#include "../shared/ov/cls_55181dab7037.h"
+#undef SHARED_FN
 
 
 /* guess_NextStep_7: advances a state machine's step counter (s16 at +0x2) by one
  * Confidence medium, xref chain: +0x2 += 1; guess_SetState writes the state at +0x0 and resets this counter to 0; state set-up handlers end with it
  * Names ledger: config/names.tsv guess_NextStep_7 */
-void guess_NextStep_7(void *a0) {
-        ((Unkstruct_801202A0 *)a0)->unk2.s = CAST_SIGN(u16, (s32)a0, 0x2) + 1;
-    }
+#define SHARED_FN guess_NextStep_7
+#include "../shared/ov/cls_981b4c9251c5.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80185508
 #include "../shared/ov/cls_c05e46830b4f.h"
@@ -926,18 +917,9 @@ void func_801855AC(s32 a0) {
 }
 
 
-void func_80185638(s32 a0) {
-    s32 ptr1 = ((Unkstruct_801202A0 *)a0)->unkD0.val;
-    s16 val = ((Unkstruct_800B5BD8 *)ptr1)->head.unk18.w.unk1A.u - 0xC0;
-
-    ((Unkstruct_800B5BD8 *)ptr1)->head.unk18.w.unk1A.u = val;
-    ((Unkstruct_800B5BD8 *)ptr1)->head.unk18.w.unk18.s = val;
-
-    if (val < 0) {
-        ((Unkstruct_800B5BD8 *)ptr1)->head.unk0.s = 0;
-        ((Unkstruct_801202A0 *)a0)->unk2.u = ((Unkstruct_801202A0 *)a0)->unk2.u + 1;
-    }
-}
+#define SHARED_FN func_80185638
+#include "../shared/ov/cls_55181dab7037.h"
+#undef SHARED_FN
 
 char func_8018567C(void)
 {

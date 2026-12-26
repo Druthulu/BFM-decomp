@@ -951,9 +951,9 @@ void func_8014358C(s32 param_1)
 
 #include "../shared/ov/func_80143C74.h"
 
-void func_80143C98(void *a0) {
-    D_80186258[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80143C98
+#include "../shared/ov/cls_ffca1e1114e8.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80143CD4.h"
@@ -1005,9 +1005,9 @@ void func_80143D28(s32 param_1) {
     }
 }
 
-void func_80143E68(void *a0) {
-    D_801862A0[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80143E68
+#include "../shared/ov/cls_e66171820e3a.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80143EA4.h"

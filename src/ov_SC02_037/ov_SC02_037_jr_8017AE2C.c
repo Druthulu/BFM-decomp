@@ -1073,14 +1073,18 @@ void func_8017C8B8(void *a0) {
 
 
 
-#include "../shared/ov/func_8017CAB4.h"
+#define SHARED_FN func_8017CAB4
+#include "../shared/ov/cls_efc4ec9f7e85.h"
+#undef SHARED_FN
 
 
 
 
 
 
-#include "../shared/ov/func_8017CB68.h"
+#define SHARED_FN func_8017CB68
+#include "../shared/ov/cls_2b90244a0dab.h"
+#undef SHARED_FN
 
 
 
@@ -1283,22 +1287,7 @@ void func_8017D030(Unkstruct_8011D030 *param_1);
 
 #include "../shared/ov/func_8017D4B4__7ab6a3b9.h"
 
-void func_8017D588(void *a0)
-{
-    void *obj;
-    s16 v;
-    v = ((Unkstruct_8011D030 *)a0)->unk10.i.hi.u - 0x100;
-    obj = ((Unkstruct_8011D030 *)a0)->unk34.val;
-    ((Unkstruct_8011D030 *)a0)->unk10.i.hi.u = v;
-    if (v > 0) {
-        ((void (*)(void *))func_8017D030)(a0);
-    } else {
-        ((Unkstruct_80126B58 *)obj)->unk64.s = 0x1000;
-        ((Unkstruct_80126B58 *)obj)->unk62.s = 0x1000;
-        ((Unkstruct_80126B58 *)obj)->unk60.s = 0x1000;
-        ((void (*)(void))guess_FreeSmallObject)();
-    }
-}
+#include "../shared/ov/func_8017D588__3a43941d.h"
 
 
 
@@ -3377,14 +3366,9 @@ void func_80180FD4(s32 a0) {
 s32 func_80153BD8(void *a0);
 s32 func_80153BF0(s32 a0);
 
-void func_80181114(s32 a0)
-{
-    *(s16 *)(a0 + 0xFE) = 0;
-    if (func_80153BD8(a0) == 0) {
-        return;
-    }
-    func_80153BF0(a0);
-}
+#define SHARED_FN func_80181114
+#include "../shared/ov/cls_cf8729bca2de.h"
+#undef SHARED_FN
 
 
 
@@ -3718,16 +3702,9 @@ void func_8018196C(s32 a0)
     ((Unkstruct_801202A0 *)a0)->unk2.s = v0;
 }
 
-void func_801819B4(int param_1)
-{
-    int iVar1;
-
-    iVar1 = ((Unkstruct_801202A0 *)param_1)->unk1C.s - 1;
-    ((Unkstruct_801202A0 *)param_1)->unk1C.s = iVar1;
-    if (((Unkstruct_801202A0 *)param_1)->unk1C.s == 0) {
-        ((Unkstruct_801202A0 *)param_1)->unk2.s = *(unsigned short *)(param_1 + 0x34);
-    }
-}
+#define SHARED_FN func_801819B4
+#include "../shared/ov/cls_1f7b411847d9.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_801819DC
 #include "../shared/ov/cls_406127e497a8.h"
@@ -3816,13 +3793,9 @@ void func_80181B98(s32 a0)
 
 s32 func_8012CBCC(s32 a0);
 
-void func_80181CA4(s32 a0)
-{
-    u32 result = ((u32 (*)(s32))func_8012CBCC)(a0);
-    if (result & 0x2000) {
-        *(s16 *)(a0 + 0x2) = 2;
-    }
-}
+#define SHARED_FN func_80181CA4
+#include "../shared/ov/cls_5d4731a87d1b.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80181CDC
 #include "../shared/ov/cls_1a082f147b71.h"
@@ -4198,16 +4171,9 @@ void func_80182C80(void *a0) {
 }
 
 
-void func_80182CBC(int a0)
-{
-    unsigned short v0;
-
-    v0 = *(unsigned short *)(a0 + 0x5C);
-    *(char *)(a0 + 0xC1) = 0;
-    *(short *)(a0 + 0x5E) = 0;
-    v0 = v0 & 0xC800;
-    *(unsigned short *)(a0 + 0x5C) = v0;
-}
+#define SHARED_FN func_80182CBC
+#include "../shared/ov/cls_0228b75912a3.h"
+#undef SHARED_FN
 
 void func_80182CD4(s32 a0) {
 
@@ -4237,18 +4203,9 @@ void func_80182CD4(s32 a0) {
 }
 
 
-void func_80182D78(void *arg0)
-{
-    void *a1;
-    unsigned short v1;
-    unsigned short v0;
-
-    a1 = *(void **)(arg0 + 0x20);
-    v1 = *(unsigned short *)(arg0 + 0xFC);
-    v0 = *(unsigned short *)(a1 + 0x12);
-    v0 = v0 + v1;
-    *(unsigned short *)(a1 + 0x12) = v0;
-}
+#define SHARED_FN func_80182D78
+#include "../shared/ov/cls_a7e3762fd99e.h"
+#undef SHARED_FN
 
 void func_80182D94(void *a0) {
 
@@ -4419,20 +4376,9 @@ void func_801832B8(s32 a0) {
 s32 func_8012CBA4(Unkstruct_801202A0 *a0);
 s32 func_8012DFD4(u8 *a0);
 
-void func_8018337C(u8 *a0)
-{
-    s32 v0;
-
-    func_8012CBA4((s32)a0);
-    v0 = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-    v0--;
-    ((Unkstruct_801202A0 *)a0)->unk1C.s = v0;
-    if (v0 == 0) {
-        ((Unkstruct_801202A0 *)a0)->unk1C.s = 6;
-        ((Unkstruct_801202A0 *)a0)->unk2.s = 2;
-    }
-    func_8012DFD4(a0);
-}
+#define SHARED_FN func_8018337C
+#include "../shared/ov/cls_6fc432ca3671.h"
+#undef SHARED_FN
 
 void func_801833D0(s32 a0) {
 

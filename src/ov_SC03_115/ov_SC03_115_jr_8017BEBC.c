@@ -1019,15 +1019,9 @@ void func_8017E220(s32 a0) {
 #undef SHARED_FN
 
 
-void func_8017E2C4(void *a0) {
-    s32 v0;
-    if (((Unkstruct_801202A0 *)a0)->unk76.s <= 0) {
-        ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val |= 2;
-    }
-    v0 = -0x30;
-    ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_107_8017D92C.unkE4 = 0;
-    ((Unkstruct_801202A0 *)a0)->unk50.w.unk52.s = v0;
-}
+#define SHARED_FN func_8017E2C4
+#include "../shared/ov/cls_36a2d445f669.h"
+#undef SHARED_FN
 
 void func_8017E2F4(s32 arg0) {
     if (((Unkstruct_801202A0 *)arg0)->unk1C.s == ((Unkstruct_801202A0 *)arg0)->unk1C.s / 5 * 5) {

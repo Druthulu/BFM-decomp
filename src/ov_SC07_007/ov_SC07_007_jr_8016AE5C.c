@@ -1107,56 +1107,9 @@ void func_8016D688(int param_1)
 #include "../shared/ov/func_8016D778.h"
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-void func_8016D848(s32 *a0) {
-    s16 sp20[4];
-    s16 sp28[4];
-    s32 s2;
-    s32 cnt;
-    s16 i;
-    s32 p;
-    cnt = ((Unkstruct_8011D030 *)a0)->unk1C.s - 1;
-    ((Unkstruct_8011D030 *)a0)->unk1C.s = cnt;
-    if (cnt == 0) {
-        ((void (*)(void))guess_FreeSmallObject)();
-        return;
-    }
-    if (cnt < 4) {
-        s2 = -0xC00;
-    } else {
-        s2 = 0x800;
-        i = 0;
-        do {
-            guess_SpawnSmallObject(0x33, a0, 0, 0, 0, 0x8000, 0);
-            i = i + 1;
-        } while (i < 5);
-    }
-    p = (s32)((Unkstruct_8011D030 *)a0)->unk20.s;
-    if ((s2 << 16) == 0) {
-        ((Unkstruct_800B5BD8 *)p)->head.unk18.w.unk18.s = CAST_SIGN(u16, p, 0x18) ^ 0x400;
-        ((Unkstruct_800B5BD8 *)p)->head.unk18.w.unk1A.s = CAST_SIGN(u16, p, 0x1A) ^ 0x200;
-    } else {
-        ((Unkstruct_800B5BD8 *)p)->head.unk18.w.unk18.s = CAST_SIGN(u16, p, 0x18) + s2;
-        ((Unkstruct_800B5BD8 *)p)->head.unk18.w.unk1A.s = CAST_SIGN(u16, p, 0x1A) + s2;
-    }
-    sp20[0] = ((Unkstruct_8011D030 *)a0)->unk10.i.hi.u;
-    sp20[1] = ((Unkstruct_8011D030 *)a0)->unk14.i.hi.u;
-    sp20[2] = ((Unkstruct_8011D030 *)a0)->unk18.i.hi.u;
-    func_800D20C0((s32)sp20, (s32)sp28, 0x6);
-    ((Unkstruct_8011D030 *)a0)->unk4.i.hi.s = sp20[0];
-    ((Unkstruct_8011D030 *)a0)->unk8.i.hi.s = sp20[1];
-    ((Unkstruct_8011D030 *)a0)->unkC.i.hi.s = sp20[2];
-}
+#include "../shared/ov/func_8016D848.h"
 
-void func_8016D984(s32 *a0) {
-    if ((--((Unkstruct_8011D030 *)a0)->unk1C.s) == 0) {
-        ((void (*)(void))guess_FreeSmallObject)();
-    } else {
-        guess_AddVelocityToPos_4((s32)a0);
-        ((Unkstruct_8011D030 *)a0)->unk10.val -= ((Unkstruct_8011D030 *)a0)->unk10.val >> 4;
-        ((Unkstruct_8011D030 *)a0)->unk14.val -= ((Unkstruct_8011D030 *)a0)->unk14.val >> 4;
-        ((Unkstruct_8011D030 *)a0)->unk18.val -= ((Unkstruct_8011D030 *)a0)->unk18.val >> 4;
-    }
-}
+#include "../shared/ov/func_8016D984.h"
 
 
 #include "../shared/ov/func_8016DA04.h"
@@ -1398,19 +1351,7 @@ extern void func_80015954(SVECTOR *a0, s32 a1);
 
 #include "../shared/ov/func_8016E6E4.h"
 
-void func_8016E728(u8 *a0) {
-    s32 v0;
-    s32 v1;
-    v0 = (u16)((Unkstruct_8011D030 *)a0)->unk10.i.hi.u + 0x400;
-    v1 = (u16)((Unkstruct_8011D030 *)a0)->unk14.i.hi.u - 8;
-    ((Unkstruct_8011D030 *)a0)->unk10.i.hi.u = v0;
-    ((Unkstruct_8011D030 *)a0)->unk14.i.hi.u = v1;
-    if ((s16)v1 <= 0) {
-        ((void (*)(void))guess_FreeSmallObject)();
-    } else {
-        KR_AS(void, func_8016E778)();
-    }
-}
+#include "../shared/ov/func_8016E728.h"
 
 #include "../shared/ov/func_8016E778.h"
 
@@ -1804,7 +1745,9 @@ s32 func_8016F1C4(void) {
 #include "../shared/ov/func_8016F494.h"
 
 
-#include "../shared/ov/func_8016F4C4.h"
+#define SHARED_FN func_8016F4C4
+#include "../shared/ov/cls_3b02d0dc1833.h"
+#undef SHARED_FN
 
 
 void func_8016F4F4(void) {

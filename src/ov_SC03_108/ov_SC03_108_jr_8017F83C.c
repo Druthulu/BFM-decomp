@@ -197,14 +197,9 @@ TAIL:
 
 
 
-void func_8017FBD8(param_1)
-s32 param_1;
-{
-    ((Unkstruct_801202A0 *)param_1)->unk44.w.unk48 = 0x4000;
-    ((Unkstruct_801202A0 *)param_1)->unk2.s = 7;
-    ((Unkstruct_801202A0 *)param_1)->unk1C.s = 0x50;
-    ((RenderHead *)*(s32 *)(param_1 + 0x20))->unk10.w.unk14.s = rand() % 0x1000;
-}
+#define SHARED_FN func_8017FBD8
+#include "../shared/ov/cls_3dd3f730cfa0.h"
+#undef SHARED_FN
 
 
 
@@ -747,32 +742,9 @@ s32 func_801809A0(void *arg0)
     }
 }
 
-void func_80180A84(s32 arg0) {
-    struct { s16 f0, f2, f4, f6, f8, fA, fC, fE; s32 f10; } s;
-    u32 buf[2];
-    s32 i;
-    u32 *bp;
-    s32 x;
-
-    i = 0;
-    bp = buf;
-
-    s.f6 = 0x33;
-    s.fA = 0;
-    s.f8 = 0;
-    s.f10 = 0;
-    s.fE = 0;
-    s.fC = 0x7FFF;
-
-    for (; i < 5; i++) {
-        func_8012B0B4(bp, rand() % 4096, rand() % 64);
-        x = *(s32 *)buf;
-        s.f0 = ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u + x;
-        s.f2 = ((Unkstruct_801202A0 *)arg0)->unk8.i.hi.u - 0x60;
-        s.f4 = ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u + (x >> 16);
-        func_8012C51C(&s, arg0);
-    }
-}
+#define SHARED_FN func_80180A84
+#include "../shared/ov/cls_c2913cb554e8.h"
+#undef SHARED_FN
 
 extern u8 D_8019E6BC;
 

@@ -1081,9 +1081,9 @@ void func_8017D804(void *a0) {
 }
 
 
-void func_8017D840(u8 *a0) {
-        ((Unkstruct_8017D840 *)a0)->unk214.u += 1;
-    }
+#define SHARED_FN func_8017D840
+#include "../shared/multi/cls_0e3d12a08721.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017D854
 #include "../shared/multi/cls_5211f6f7586b.h"

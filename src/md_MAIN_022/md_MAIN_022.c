@@ -17,10 +17,9 @@ void func_800CAE34(Unkstruct_80126B58 *a0) {
 
 #include "../shared/slot_800CAE08/func_800CAE78__3873a7ac.h"
 
-void func_800CAEB0(Unkstruct_80126B58 *a0) {
-    func_801655E4(a0);
-    a0->unk197 += 1;
-}
+#define SHARED_FN func_800CAEB0
+#include "../shared/slot_800CAE08/cls_ceb56c6cb0db.h"
+#undef SHARED_FN
 
 void func_800CAEE8(void *a0) {
     func_8014B2F8();

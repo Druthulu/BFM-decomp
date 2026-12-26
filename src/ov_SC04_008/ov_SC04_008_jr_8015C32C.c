@@ -399,10 +399,9 @@ extern void (*D_80181160[])(void *);
 
 
 
-void func_8015F324(s32 *a0) {
-
-    D_80181464[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8015F324
+#include "../shared/ov/cls_0307b4d13966.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8015F360.h"

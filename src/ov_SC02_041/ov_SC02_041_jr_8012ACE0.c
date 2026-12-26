@@ -1515,9 +1515,9 @@ void func_80131EEC(void *a0) {
 #include "../shared/ov/cls_c23ef422834d.h"
 #undef SHARED_FN
 
-void func_80131F64(void *a0) {
-    D_80185344[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80131F64
+#include "../shared/ov/cls_90200204a013.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80131FA0
 #include "../shared/ov/cls_dacb2ac437dc.h"

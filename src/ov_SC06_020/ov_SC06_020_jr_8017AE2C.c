@@ -563,9 +563,9 @@ void func_8017BE60(void *a0) {
 
 #include "../shared/ov/func_8017BEB4.h"
 
-void func_8017BEBC(void *a0) {
-    D_80188A54[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017BEBC
+#include "../shared/ov/cls_b5fd4d1dda28.h"
+#undef SHARED_FN
 
 void func_8017BEF8(void *a0) {
 
@@ -625,7 +625,9 @@ void func_8017BEF8(void *a0) {
 }
 
 
-#include "../shared/ov/func_8017C090.h"
+#define SHARED_FN guess_NextStep_2
+#include "../shared/ov/cls_981b4c9251c5.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017C0A4.h"
 

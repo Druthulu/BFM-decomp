@@ -4562,9 +4562,9 @@ void func_8018D73C(void *a0)
 /* guess_NextStep_12: advances a state machine's step counter (s16 at +0x2) by one
  * Confidence medium, xref chain: +0x2 += 1; guess_SetState writes the state at +0x0 and resets this counter to 0; state set-up handlers end with it
  * Names ledger: config/names.tsv guess_NextStep_12 */
-void guess_NextStep_12(void *a0) {
-        ((Unkstruct_801202A0 *)a0)->unk2.s = CAST_SIGN(u16, (s32)a0, 0x2) + 1;
-    }
+#define SHARED_FN guess_NextStep_12
+#include "../shared/ov/cls_981b4c9251c5.h"
+#undef SHARED_FN
 
 
 extern s32 D_801270C8[0];
@@ -4620,9 +4620,9 @@ void func_8018D8A8(void *a0)
 /* guess_NextStep_13: advances a state machine's step counter (s16 at +0x2) by one
  * Confidence medium, xref chain: +0x2 += 1; guess_SetState writes the state at +0x0 and resets this counter to 0; state set-up handlers end with it
  * Names ledger: config/names.tsv guess_NextStep_13 */
-void guess_NextStep_13(void *a0) {
-        ((Unkstruct_801202A0 *)a0)->unk2.s += 1;
-    }
+#define SHARED_FN guess_NextStep_13
+#include "../shared/ov/cls_981b4c9251c5.h"
+#undef SHARED_FN
 
 extern s32 D_801270C8[0];
 
@@ -5050,9 +5050,9 @@ void func_8018E400(void *a0) {
 /* guess_NextStep_14: advances a state machine's step counter (s16 at +0x2) by one
  * Confidence medium, xref chain: +0x2 += 1; guess_SetState writes the state at +0x0 and resets this counter to 0; state set-up handlers end with it
  * Names ledger: config/names.tsv guess_NextStep_14 */
-void guess_NextStep_14(void *a0) {
-        ((Unkstruct_801202A0 *)a0)->unk2.s += 1;
-    }
+#define SHARED_FN guess_NextStep_14
+#include "../shared/ov/cls_981b4c9251c5.h"
+#undef SHARED_FN
 
 
 extern s32 D_801270C8[0];

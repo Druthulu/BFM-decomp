@@ -62,9 +62,9 @@ extern void RotTransSV(void *a0, void *a1, void *a2);
 
 #include "../shared/ov/func_8017C8D0__t67f11bf2.h"
 
-    void func_8017D7B0(void) {
-        ((void (*)(s32))func_8002931C)(0x1A40000);
-    }
+#define SHARED_FN func_8017D7B0
+#include "../shared/ov/cls_79ff94814358.h"
+#undef SHARED_FN
 
 void func_8017D7D0(void *a0) {
     D_80188930[((Dst *)a0)->unk15]();

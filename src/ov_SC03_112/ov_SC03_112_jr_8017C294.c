@@ -1742,13 +1742,9 @@ void func_80180228(s32 a0) {
 #undef SHARED_FN
 
 
-void func_801802CC(s32 a0) {
-    if (((Unkstruct_801802CC_3 *)a0)->unk76.s <= 0) {
-        ((Unkstruct_801802CC_3 *)a0)->blkDC.f.unkDC.val |= 2;
-    }
-    ((Unkstruct_801802CC_3 *)a0)->blkDC.f.extC.kSC03_107_8017D92C.unkE4 = 0;
-    ((Unkstruct_801802CC_3 *)a0)->unk50.w.unk52.s = -0x30;
-}
+#define SHARED_FN func_801802CC
+#include "../shared/ov/cls_36a2d445f669.h"
+#undef SHARED_FN
 
 void func_801802FC(s32 a0) {
     if (((Unkstruct_801202A0 *)a0)->unk1C.s == ((Unkstruct_801202A0 *)a0)->unk1C.s / 5 * 5) {

@@ -1339,19 +1339,7 @@ void func_8012E364(s32 arg0_)
 
 /* de-macroized: per-overlay-local decl for guess_WorldToScreen (byte-true sig); do NOT re-macroize */
     extern s32 RotTransPers(s32, s32*, s32*, s32*);
-    void func_8012E5CC(s32 param_1, u16 param_2, u16 param_3)
-    {
-    extern u8 D_800AF648_b __asm__("guess_g_CameraWsMatrix"); // Names ledger: config/names.tsv guess_g_CameraWsMatrix
-        struct { short xy[2]; int sp14; int flag; } f;
-        void *p;
-        p = &guess_g_CameraWsMatrix;
-        SetRotMatrix(p);
-        SetTransMatrix(&D_800AF648_b);
-        RotTransPers(param_1, (s32)f.xy, &f.sp14, &f.flag);
-        if (f.flag >= 0 && (u16)(f.xy[0] + 199) < 399 && (u16)(f.xy[1] + 0xA9) < 0x153) {
-            guess_RequestSound(param_2, param_3);
-        }
-    }  /* dedup: shared engine-core @0x8012e5cc (src/shared) */
+#include "../shared/ov/func_8012E5CC.h"
 
 
 /* de-macroized: per-overlay-local decl for guess_WorldToScreen (byte-true sig); do NOT re-macroize */
@@ -1503,24 +1491,7 @@ extern s32 RotTransPers(s32 a0, s32 *a1, s32 *a2, s32 *a3);
 /* guess_WorldToScreen: projects world point param_2 to screen coordinates with the saved world-screen matrix; writes sxy (0 on a GTE error) to *param_1
  * Confidence medium, xref chain: loads guess_g_CameraWsMatrix with SetRotMatrix/SetTransMatrix, calls RotTransPers on param_2, stores sxy (0 when flag < 0) at *param_1
  * Names ledger: config/names.tsv guess_WorldToScreen */
-s32 *guess_WorldToScreen(s32 *param_1, s32 param_2) {
-    extern u8 D_800AF648_b __asm__("guess_g_CameraWsMatrix"); // Names ledger: config/names.tsv guess_g_CameraWsMatrix
-    s32 sxy, p, flag;
-
-    sxy = 0;
-    /* $a0-pinned scopes force the &guess_g_CameraWsMatrix constant to be rematerialized
-       (lui/addiu) before each call instead of CSE-hoisting it into a third
-       callee-saved register. */
-    { void *r4; r4 = &D_800AF648_b; SetRotMatrix(r4); }
-    { void *r4; r4 = &guess_g_CameraWsMatrix; SetTransMatrix(r4); }
-    RotTransPers(param_2, &sxy, &p, &flag);
-    if (flag < 0) {
-        *param_1 = sxy = 0;
-    } else {
-        *param_1 = sxy;
-    }
-    return param_1;
-}
+#include "../shared/ov/func_8012F40C.h"
 
 extern s32 RotTransPers(s32, s32*, s32*, s32*);
 s32 *func_8012F49C(s32 *param_1, s32 param_2, s32 param_3) {

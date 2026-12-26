@@ -272,20 +272,9 @@ s32 func_80182270(s32 param_1) {
     return 0;
 }
 
-s32 func_801822BC(void *a0) {
-    s32 v0;
-    v0 = ((Dst *)a0)->unk28 - 1;
-    ((Dst *)a0)->unk28 = v0;
-    if (v0 == -1) {
-        guess_RequestSound(0x1C, 0);
-        func_8001BFD0();
-        guess_RequestSound(0x1D, 0);
-        func_800D0C48(2);
-        func_800167B8(4);
-        ((Dst *)a0)->unk15 = ((Dst *)a0)->unk15 + 1;
-    }
-    return 0;
-}
+#define SHARED_FN func_801822BC
+#include "../shared/ov/cls_37db636c5fe7.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_80182338
@@ -1339,7 +1328,9 @@ void func_8018483C(s32 a0) {
 #include "../shared/ov/func_80184A08__5f634e86.h"
 
 
-#include "../shared/ov/func_80184B00__981b4c92.h"
+#define SHARED_FN guess_NextStep_5
+#include "../shared/ov/cls_981b4c9251c5.h"
+#undef SHARED_FN
 
 
 #include "common.h"

@@ -1171,11 +1171,9 @@ void func_8015F448(s32 arg0) {
 
 
 
-/* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_SC07_001 objdump */
-s32 func_8015F7D4(s32 a0) {
-
-    D_80183F04[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8015F7D4
+#include "../shared/ov/cls_3424c678419c.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8015F810.h"

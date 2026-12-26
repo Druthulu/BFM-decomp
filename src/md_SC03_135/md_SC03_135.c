@@ -1467,7 +1467,6 @@ void func_801E5124(Unkstruct_80126948 *param_1, s16 *param_2) {
 #include "../shared/multi/cls_5a794f51671b.h"
 #undef SHARED_FN
 
-s32 func_801E5324(void) {
-
-    return guess_RequestResourceLoad(0, 0, D_800AF040, 0, 0);
-}
+#define SHARED_FN func_801E5324
+#include "../shared/multi/cls_fce863dd2fd1.h"
+#undef SHARED_FN

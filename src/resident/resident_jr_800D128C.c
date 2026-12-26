@@ -1737,9 +1737,9 @@ void func_800D3348(Unkstruct_80126B58 *arg0) {
     D_800D3AA4[arg0->unk214.u]();
 }
 
-void func_800D3384(Unkstruct_80126B58 *arg0) {
-    arg0->unk214.u += 1;
-}
+#define SHARED_FN func_800D3384
+#include "../shared/multi/cls_0e3d12a08721.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_800D3398
 #include "../shared/multi/cls_5211f6f7586b.h"

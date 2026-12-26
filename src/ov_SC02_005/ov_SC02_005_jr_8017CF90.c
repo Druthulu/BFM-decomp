@@ -1012,22 +1012,9 @@ s32 func_8017F0FC(u8 *a0) {
         return 0;
     }
 
-s32 func_8017F118(void *a0) {
-    s32 v0;
-    s32 v1 = -1;
-    v0 = ((Dst *)a0)->unk28;
-    v0 += -1;
-    ((Dst *)a0)->unk28 = v0;
-    if (v0 == v1) {
-        guess_RequestSound(0x1C, 0);
-        func_8001BFD0();
-        guess_RequestSound(0x1D, 0);
-        func_800D0C48(2);
-        func_800167B8(4);
-        ((Dst *)a0)->unk15 = ((Dst *)a0)->unk15 + 1;
-    }
-    return 0;
-}
+#define SHARED_FN func_8017F118
+#include "../shared/ov/cls_37db636c5fe7.h"
+#undef SHARED_FN
 
 s32 func_8017F194(void) {
     s32 result = func_800167F0(4);

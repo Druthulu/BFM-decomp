@@ -970,49 +970,13 @@ void func_8017DAB4(void *a0) {
 
 extern void func_800D23D0(void *a0);
 
-void func_8017DCB0(s32 a0) {
-    s32 v0;
-    s32 *s0_ptr;
-    u16 sp[8];
+#define SHARED_FN func_8017DCB0
+#include "../shared/ov/cls_efc4ec9f7e85.h"
+#undef SHARED_FN
 
-    s0_ptr = CAST_SIGN(s32 *, a0, 0xDC);
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
-    ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
-    if (v0 == 0) {
-        return;
-    }
-
-    guess_InitModelObject(v0, s0_ptr[1]);
-    guess_StartActorSequence(a0, (void *)s0_ptr[2]);
-
-    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0;
-    ((Unkstruct_801202A0 *)a0)->unk58.s = 0;
-
-    sp[0] = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
-    sp[1] = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
-    sp[2] = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
-
-    func_800D20C0(&sp[0], &sp[4], 0);
-    func_800D23D0(&sp[4]);
-
-    ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = sp[5] + 0x800;
-    CAST_SIGN(u16, a0, 0x2) += 1;
-}
-
-void func_8017DD64(s32 a0) {
-    s32 ptr1 = ((Unkstruct_801202A0 *)a0)->unkD0.val;
-    s32 ptr2 = ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val;
-    s16 val = ((Unkstruct_800B5BD8 *)ptr1)->head.unk18.w.unk1A.u - 0xC0;
-
-    ((Unkstruct_800B5BD8 *)ptr1)->head.unk18.w.unk1A.u = val;
-    ((Unkstruct_800B5BD8 *)ptr1)->head.unk18.w.unk18.s = val;
-
-    if (val < 0) {
-        ((Unkstruct_800B5BD8 *)ptr1)->head.unk0.s = 0;
-        func_80178B18(a0, *(s32 *)(ptr2 + 0xC));
-        ((Unkstruct_801202A0 *)a0)->unk2.u = ((Unkstruct_801202A0 *)a0)->unk2.u + 1;
-    }
-}
+#define SHARED_FN func_8017DD64
+#include "../shared/ov/cls_2b90244a0dab.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017DDD0
 #include "../shared/ov/cls_6f36e2136074.h"
@@ -1552,38 +1516,9 @@ void func_8017F534(s32 arg0) {
 
  /* 0x20 bytes, align 4 */
 
-void func_8017F55C(s32 a0, s32 a1)
-{
-    s32 p;
-    MTX_8017F55C mtx;
-    s16 buf[4];
-
-    p = ((Unkstruct_8017F55C *)a0)->unk20.val;
-    *(s32 *)(a1 + 0x1c) = 0x50000000;
-
-    func_80017DC4((void *)(p + 0x18), &mtx);
-    func_80017DF8((void *)(p + 0x10), &mtx);
-    guess_CopyVec3HighHalves(a0 + 4, (s32 *)buf);
-    func_80017E68((void *)buf, &mtx);
-    func_80017168((void *)a1, &mtx);
-
-    mtx.t[0] += ((Unkstruct_8017F55C *)a0)->unk38.h.unk38;
-    mtx.t[1] += ((Unkstruct_8017F55C *)a0)->unk38.h.unk3A.s;
-    mtx.t[2] += ((Unkstruct_8017F55C *)a0)->unk38.h.unk3C;
-    func_80017168((void *)a1, &mtx);
-    func_80017E68((void *)buf, &mtx);
-
-    mtx.t[0] += ((Unkstruct_8017F55C *)a0)->unk38.h.unk3E.s;
-    mtx.t[1] += ((Unkstruct_8017F55C *)a0)->unk38.h.unk40;
-    mtx.t[2] += ((Unkstruct_8017F55C *)a0)->unk38.h.unk42.s;
-    func_80017168((void *)a1, &mtx);
-    func_80017E68((void *)buf, &mtx);
-
-    mtx.t[0] += ((Unkstruct_8017F55C *)a0)->unk44.h.unk44;
-    mtx.t[1] += ((Unkstruct_8017F55C *)a0)->unk44.h.unk46;
-    mtx.t[2] += ((Unkstruct_8017F55C *)a0)->unk44.h.unk48;
-    func_80017168((void *)a1, &mtx);
-}
+#define SHARED_FN func_8017F55C
+#include "../shared/ov/cls_2fe902243a4f.h"
+#undef SHARED_FN
 
 
 void func_8017F6B8(s32 a0) {
@@ -3890,20 +3825,9 @@ void func_80183548(s32 param_1) {
 
 #include "common.h"
 
-void func_80183648(s32 a0)
-{
-    Mtx8 m;
-    s32 vel[3];
-
-    m = D_800AE620;
-    vel[1] = 0;
-    vel[0] = 0;
-    vel[2] = 0xFFF20000;
-    RotMatrixY(*(s16 *)(((Unkstruct_801202A0 *)a0)->unk64->unk20.p + 0x12), &m);
-    ApplyMatrixLV((s32)&m, (s32)&vel[0], a0 + 0x10);
-    guess_RequestSound(0xB3F, 0);
-    func_8012AD44((s32 *)a0, 3);
-}
+#define SHARED_FN func_80183648
+#include "../shared/ov/cls_063aab9807ec.h"
+#undef SHARED_FN
 
 void func_80183710(void *a0) {
     D_801A1F44[CAST_SIGN(u16, (s32)a0, 0x2)]();
@@ -4408,31 +4332,9 @@ void func_801844A0(s32 arg0)
     }
 }
 
-void func_801844E8(void *a0) {
-    u16 in3[3];
-    s16 out2[2];
-    s32 v;
-
-    in3[0] = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
-    in3[1] = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
-    in3[2] = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
-
-    ((u32 (*)(u16 *, s16 *))guess_WorldToScreenFlag)(in3, out2);
-
-    v = out2[0];
-    if (v < 0) {
-        v = -v;
-    }
-    if (v < 0xB5) {
-        v = out2[1];
-        if (v < 0) {
-            v = -v;
-        }
-        if (v < 0xA1) {
-            guess_RequestSound(0x98A, 0);
-        }
-    }
-}
+#define SHARED_FN func_801844E8
+#include "../shared/ov/cls_923b91381340.h"
+#undef SHARED_FN
 
 void func_80184574(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unk2.s = 2;
@@ -5399,15 +5301,9 @@ s32 a0;
 }
 
 
-void func_801860F8(void *a0) {
-    if (((Unkstruct_801202A0 *)a0)->unkC4 & 4) {
-        ((Unkstruct_801202A0 *)a0)->unk2.s = 0x13;
-    } else {
-        ((Unkstruct_801202A0 *)a0)->unk2.s = 1;
-    }
-    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.s = *(unsigned short *)((s32)((Unkstruct_801202A0 *)a0)->unk78 + 2);
-    ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC02_041_80181B04.unkE0.s = 0;
-}
+#define SHARED_FN func_801860F8
+#include "../shared/ov/cls_7a5c432eacac.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8018612C
 #include "../shared/ov/cls_8c68163eff80.h"
@@ -5825,9 +5721,9 @@ void func_80186AD8(void *a0) {
 /* guess_NextStep_9: advances a state machine's step counter (s16 at +0x2) by one
  * Confidence medium, xref chain: +0x2 += 1; guess_SetState writes the state at +0x0 and resets this counter to 0; state set-up handlers end with it
  * Names ledger: config/names.tsv guess_NextStep_9 */
-void guess_NextStep_9(void *a0) {
-        ((Unkstruct_801202A0 *)a0)->unk2.s += 1;
-    }
+#define SHARED_FN guess_NextStep_9
+#include "../shared/ov/cls_981b4c9251c5.h"
+#undef SHARED_FN
 
 
  /* 0x20 bytes, align 4 */
@@ -6310,59 +6206,9 @@ void func_80187604(s32 a0, s32 a1, s32 a2)
 
 
 
-void func_801879FC(void *a0)
-{
-
-    extern int D_800A5E60;
-    u8 *pkt;
-    s32 flag1, flag2, otz;
-
-    pkt = D_800A5E60;
-    D_800A5E60 = pkt + 0x24;
-
-    *(u32 *)(pkt + 4) = CAST_ALIAS(u32, (u8 *)a0, 0x20);
-    *(u32 *)(pkt + 0xC) = ((Unkstruct_801879FC *)a0)->unk20.v0.unk24.v0.rgb1.u;
-    *(u32 *)(pkt + 0x14) = ((Unkstruct_801879FC *)a0)->unk20.v0.unk28.v0.rgb2.u;
-    *(u32 *)(pkt + 0x1C) = ((Unkstruct_801879FC *)a0)->unk20.v0.unk2C.v0.rgb3.u;
-    pkt[3] = 8;
-    pkt[7] = 0x3A;
-
-    gte_ldv3(a0, (u8 *)a0 + 0x8, (u8 *)a0 + 0x10);
-    gte_rtpt();
-    gte_stflg(&flag1);
-    gte_stsxy3(pkt + 8, pkt + 0x10, pkt + 0x18);
-
-    gte_ldv0((u8 *)a0 + 0x18);
-    gte_rtps();
-    gte_stflg(&flag2);
-    flag1 = flag1 | flag2;
-    gte_stsxy(pkt + 0x20);
-    gte_avsz4();
-    gte_stotz(&otz);
-
-    if ((flag1 & 0xFFFFEFFF) == 0) {
-        u8 *pkt2;
-        u32 *otp;
-        s32 idx;
-        u8 *ot;
-
-        ot = &D_800A6610[(aD800B9A02) << 14];
-        idx = otz + 1;
-        if (idx >= 0x1000) idx = 0xFFF;
-        otp = (u32 *)((idx << 2) + (u32)ot);
-
-        ((PTag_801843D8_801879FC *)pkt)->b.addr = ((PTag_801843D8_801879FC *)otp)->b.addr;
-        ((PTag_801843D8_801879FC *)otp)->b.addr = (u32)pkt;
-
-        pkt2 = D_800A5E60;
-        D_800A5E60 = pkt2 + 8;
-        pkt2[3] = 1;
-        *(u32 *)(pkt2 + 4) = 0xE100002A;
-
-        ((PTag_801843D8_801879FC *)pkt2)->b.addr = ((PTag_801843D8_801879FC *)otp)->b.addr;
-        ((PTag_801843D8_801879FC *)otp)->b.addr = (u32)pkt2;
-    }
-}
+#define SHARED_FN func_801879FC
+#include "../shared/ov/cls_4a1438a03200.h"
+#undef SHARED_FN
 
 void func_80187BD8(void *a0) {
     D_801B5160[((Unkstruct_80126B58 *)a0)->unk2.u]();

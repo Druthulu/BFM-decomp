@@ -1009,18 +1009,9 @@ void func_8017EAEC(s32 a0) {
     }
 }
 
-void func_8017EBAC(s32 a0) {
-    s32 t;
-
-    func_8012CBA4(a0);
-    t = ((Unkstruct_801202A0 *)a0)->unk1C.s - 1;
-    ((Unkstruct_801202A0 *)a0)->unk1C.s = t;
-    if (t == 0) {
-        ((Unkstruct_801202A0 *)a0)->unk1C.s = 0x6;
-        ((Unkstruct_801202A0 *)a0)->unk2.s = 0x2;
-    }
-    func_8012DFD4((u8 *)a0);
-}
+#define SHARED_FN func_8017EBAC
+#include "../shared/ov/cls_6fc432ca3671.h"
+#undef SHARED_FN
 
 void func_8017EC00(s32 a0) {
 
@@ -1409,11 +1400,9 @@ void func_8017FBD4(void *a0) {
 }
 
 
-void func_8017FC10(void *a0) {
-        ((Unkstruct_801202A0 *)a0)->unkC1.s = 0;
-        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5E.s = 0;
-        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.s &= 0xc800;
-    }
+#define SHARED_FN func_8017FC10
+#include "../shared/ov/cls_0228b75912a3.h"
+#undef SHARED_FN
 
 void func_8017FC28(s32 a0) {
 
@@ -1444,10 +1433,9 @@ void func_8017FC28(s32 a0) {
 
 
 
-void func_8017FCCC(void *a0) {
-        void *a1 = ((Unkstruct_801202A0 *)a0)->unk20.p;
-        ((Unkstruct_8001C9D0 *)a1)->head.unk10.w.unk12.u += ((Unkstruct_801202A0 *)a0)->unkFC.u;
-    }
+#define SHARED_FN func_8017FCCC
+#include "../shared/ov/cls_a7e3762fd99e.h"
+#undef SHARED_FN
 
 void func_8017FCE8(void *a0) {
 
@@ -1608,18 +1596,9 @@ void func_8018020C(s32 a0) {
     }
 }
 
-void func_801802D0(s32 a0) {
-    s32 t;
-
-    func_8012CBA4(a0);
-    t = ((Unkstruct_801202A0 *)a0)->unk1C.s - 1;
-    ((Unkstruct_801202A0 *)a0)->unk1C.s = t;
-    if (t == 0) {
-        ((Unkstruct_801202A0 *)a0)->unk1C.s = 0x6;
-        ((Unkstruct_801202A0 *)a0)->unk2.s = 0x2;
-    }
-    func_8012DFD4((u8 *)a0);
-}
+#define SHARED_FN func_801802D0
+#include "../shared/ov/cls_6fc432ca3671.h"
+#undef SHARED_FN
 
 void func_80180324(s32 a0) {
 
@@ -1951,29 +1930,14 @@ void func_80180864(s32 a0) {
     }
 }
 
-    void func_80180BFC(s32 arg0) {
-        ((Unkstruct_801202A0 *)arg0)->unk1C.s = 1;
-        ((Unkstruct_801202A0 *)arg0)->unk2.s = 0x4;
-        ((s32 (*)(void *))guess_SnapActorToGround)((void *)arg0);
-    }
+#define SHARED_FN func_80180BFC
+#include "../shared/ov/cls_fdf619c0c6a1.h"
+#undef SHARED_FN
 
 
-void func_80180C28(s32 param_1)
-{
-    s32 s0;
-    s16 ret;
-
-    s0 = ((Unkstruct_801202A0 *)param_1)->unk20.val;
-    ret = rsin(((Unkstruct_801202A0 *)param_1)->unk1C.s << 6);
-    ((Unkstruct_8001C9D0 *)s0)->head.unk18.w.unk1C.s = ret;
-    ((Unkstruct_8001C9D0 *)s0)->head.unk18.w.unk1A.s = ret;
-    ((Unkstruct_8001C9D0 *)s0)->head.unk18.w.unk18.s = ret;
-    ((Unkstruct_801202A0 *)param_1)->unk1C.s += 1;
-    if (((Unkstruct_801202A0 *)param_1)->unk1C.s >= 0x11) {
-        ((Unkstruct_801202A0 *)param_1)->unk2.s = 1;
-        ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.u = *(u16 *)((u8 *)((Unkstruct_801202A0 *)param_1)->unk78 + 2);
-    }
-}
+#define SHARED_FN func_80180C28
+#include "../shared/ov/cls_be407a5fefe1.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80180CA0
 #include "../shared/ov/cls_8fc6bdf01a89.h"
@@ -2137,10 +2101,9 @@ void func_80180F70(s32 a0) {
 }
 
 
-void func_801811D4(s32 a0) {
-    *(u16 *)(a0 + 2) = 1;
-    *(u16 *)(a0 + 0x5C) = 0xA810U;
-}
+#define SHARED_FN func_801811D4
+#include "../shared/ov/cls_d4bf69947077.h"
+#undef SHARED_FN
 
 void func_801811E8(s32 a0) {
     u16 buf[3];
@@ -2512,13 +2475,9 @@ void func_80181AF8(s32 a0) {
     }
 }
 
-/* $v0 at exit: result of func_801292C8 or addiu $v0, $v0, -0x1 at ov_SC02_026:0x80182A38; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x28, ov_SC03_094 objdump */
-    s32 func_80181C04(s32 arg0) {
-        ((Unkstruct_8011DB30 *)arg0)->unk1C.s -= 1;
-        if (((Unkstruct_8011DB30 *)arg0)->unk1C.s == 0) {
-            ((void (*)(void))func_801292C8)();
-        }
-    }
+#define SHARED_FN func_80181C04
+#include "../shared/ov/cls_61a817931067.h"
+#undef SHARED_FN
 
 
 void func_80181C38(s32 param_1)
@@ -3115,17 +3074,9 @@ void func_80183088(s32 arg0) {
 
 
 
-void func_80183104(a0)
-void *a0;
-{
-    s32 r;
-    s32 q;
-
-    ((Unkstruct_80183104 *)a0)->unk2.s = 4;
-    r = rand();
-    q = r % 64;
-    ((Unkstruct_80183104 *)a0)->blkDC.f.extC.kSC03_093_801813E0.unkE8 = q + 64;
-}
+#define SHARED_FN func_80183104
+#include "../shared/ov/cls_41195a61585b.h"
+#undef SHARED_FN
 
 void func_80183158(s32 a0) {
     s16 sp10[3];

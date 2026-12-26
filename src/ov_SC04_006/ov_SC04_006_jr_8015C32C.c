@@ -531,11 +531,9 @@ void func_8015D414(int param_1)
 
 
 
-/* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_SC04_006 objdump */
-s32 func_8015D4E8(s16 *a0) {
-
-    D_801824A8[((Unkstruct_8015D4E8 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8015D4E8
+#include "../shared/ov/cls_c0c7c37f22ed.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8015D524
@@ -3410,9 +3408,9 @@ void func_801670E4(Unkstruct_8011D030 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #include "../shared/ov/func_801678F0.h"
 
-void func_80167A9C(void *a0) {
-    D_80182BB0[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80167A9C
+#include "../shared/ov/cls_a55f5e59575d.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80167AD8.h"
@@ -3814,9 +3812,9 @@ void func_80169830(void *a0) {
 
 #include "../shared/ov/func_80169A4C.h"
 
-void func_80169B80(void *a0) {
-    D_80182CAC[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80169B80
+#include "../shared/ov/cls_4f9960c77b71.h"
+#undef SHARED_FN
 
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
@@ -3882,9 +3880,9 @@ void func_80169BBC(s32 arg0) {
 
 #include "../shared/ov/func_80169E44.h"
 
-void func_80169F00(void *a0) {
-    D_80182CB4[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80169F00
+#include "../shared/ov/cls_e52e0f46af10.h"
+#undef SHARED_FN
 
 
 

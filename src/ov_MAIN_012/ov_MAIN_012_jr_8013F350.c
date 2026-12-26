@@ -1713,64 +1713,7 @@ void func_80144054(Unkstruct_80126B58 *a0) {
 
 extern s32 RotTransPers(s32, s32, s32 *, s32 *);
 
-void func_80144090(Unkstruct_801202A0 *param_1) {
-
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-    Unkstruct_8018234C *iVar1;
-    s32 iVar2;
-    s32 iVar3;
-    s32 iVar4;
-    s32 iVar5;
-    s32 iVar6;
-    struct {
-        s16 v10[4];
-        u16 sxy[2];
-        s32 p;
-        s32 flag;
-    } L;
-
-    iVar1 = func_80010A08(0x140);
-    if (iVar1 != 0) {
-        param_1->unk4.val = param_1->unk4.val + param_1->unk10.val;
-        param_1->unk8.val = param_1->unk8.val + param_1->unk14.val;
-        param_1->unkC.val = param_1->unkC.val + param_1->unk18.val;
-        L.v10[0] = param_1->unk4.i.hi.u;
-        L.v10[1] = param_1->unk8.i.hi.u;
-        L.v10[2] = param_1->unkC.i.hi.u;
-        SetRotMatrix(&guess_g_CameraWsMatrix);
-        SetTransMatrix(&guess_g_CameraWsMatrix);
-        iVar2 = RotTransPers((s32)L.v10, (s32)L.sxy, &L.p, &L.flag);
-        iVar2 = iVar2 + 4;
-        if (iVar2 < 0) {
-            iVar2 = 0;
-        }
-        iVar6 = 0;
-        do {
-            iVar1->unk4.v1.unk0 = 0xffffff;
-            iVar1->unk0.v0.unk3 = 4;
-            iVar1->unk4.v0.unk7 = 0x20;
-            if (param_1->unk1C.s - 6 < 1) {
-                iVar1->unk8 = L.sxy[0];
-                iVar1->unkA = L.sxy[1];
-            } else {
-                iVar5 = rsin(iVar6);
-                iVar1->unk8 = L.sxy[0] + ((iVar5 * ((param_1->unk1C.s - 6) << 4)) >> 0xc);
-                iVar5 = rcos(iVar6);
-                iVar1->unkA = L.sxy[1] + ((iVar5 * ((param_1->unk1C.s - 6) << 4)) >> 0xc);
-            }
-            iVar3 = rsin(iVar6) * (param_1->unk1C.s << 4);
-            iVar4 = rcos(iVar6) * (param_1->unk1C.s << 4);
-            iVar6 = iVar6 + 0x100;
-            iVar1->unk10 = L.sxy[0] + ((iVar3 + (iVar4 >> 6)) >> 0xc);
-            iVar1->unk12 = L.sxy[1] + ((iVar4 + (iVar3 >> 6)) >> 0xc);
-            iVar1->unkC = L.sxy[0] + ((iVar3 - (iVar4 >> 6)) >> 0xc);
-            iVar1->unkE = L.sxy[1] + ((iVar4 - (iVar3 >> 6)) >> 0xc);
-            AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + (iVar2 * 4), iVar1);
-            iVar1++;
-        } while (iVar6 < 0x1000);
-    }
-}
+#include "../shared/ov/func_80144090.h"
 
 // @class: struct
 // @unstuck(P36): none — MATCH (relocation-masked match_one); fn-ptr dispatch table + 0x1c counter, sibling idiom (func_801427EC/func_80143B30)

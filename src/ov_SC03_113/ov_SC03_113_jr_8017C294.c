@@ -2900,47 +2900,9 @@ void func_801829C8(int a0)
 #include "../shared/ov/cls_7b85d2ef8e31.h"
 #undef SHARED_FN
 
-void func_80182A98(void *a0)
-{
-
-    u8 *p;
-    s32 cnt;
-    s32 i;
-    s16 st;
-    s32 q;
-    s16 t;
-
-    p = guess_g_ObjectTable;
-    cnt = 0;
-    for (i = 0; i < 0x60; i++) {
-        if (((Unkstruct_801202A0 *)p)->unk0 == 0x1EA) {
-            st = ((Unkstruct_801202A0 *)p)->unk70.s;
-            if (st == 0 || st == 7 || st == 0xF) {
-                cnt++;
-            }
-        }
-        p += 0x10C;
-    }
-
-    if (cnt < 2) {
-        p = (u8 *)guess_SpawnActor(0x1EA, 0, (s32)a0);
-        if (p != 0) {
-            t = rand() & 0xFFF;
-            q = ((Unkstruct_801202A0 *)p)->unk20.p;
-            ((Unkstruct_8001C9D0 *)q)->head.unk10.w.unk12.u = t;
-            {
-                s32 rr = rand() & 0x7F;
-                s32 xx = ((Unkstruct_801202A0 *)p)->unk4.i.hi.u - 0x40;
-                ((Unkstruct_801202A0 *)p)->unk4.i.hi.u = xx + rr;
-            }
-            {
-                s32 rr = rand() & 0x7F;
-                s32 xx = ((Unkstruct_801202A0 *)p)->unkC.i.hi.u - 0x40;
-                ((Unkstruct_801202A0 *)p)->unkC.i.hi.u = xx + rr;
-            }
-        }
-    }
-}
+#define SHARED_FN func_80182A98
+#include "../shared/ov/cls_ee9f14f05bbe.h"
+#undef SHARED_FN
 
 void func_80182B80(void *a0)
 {

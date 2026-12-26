@@ -23,7 +23,9 @@ int func_801EF47C(u8 *arg) {
 #include "../shared/slot_801EF468/func_801EF4F8.h"
 
 
-#include "../shared/slot_801EF468/func_801EF544.h"
+#define SHARED_FN func_801EF544
+#include "../shared/slot_801EF468/cls_f054e0c42760.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_801EF5D4
 #include "../shared/multi/cls_37f67f3adb2e.h"

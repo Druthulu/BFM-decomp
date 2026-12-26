@@ -2279,22 +2279,9 @@ void func_801815A0(void *arg0) {
 }
 
 
-void func_80181638(void *arg0) {
-    s32 a1;
-    u16 *p;
-    s32 v0;
-
-    a1 = (s32)arg0 + 0;
-    p = (u16 *)(((Unkstruct_8011DB30 *)a1)->unk20.val);
-    ((Unkstruct_800B5BD8 *)p)->head.unk18.w.unk18.u += 0x20;
-    ((Unkstruct_800B5BD8 *)p)->head.unk18.w.unk1A.u += 0x20;
-    v0 = ((Unkstruct_8011DB30 *)a1)->unk1C.s + 1;
-    ((Unkstruct_8011DB30 *)a1)->unk1C.s = v0;
-    if (v0 >= 0x80) {
-        ((Unkstruct_8011DB30 *)a1)->unk2.u += 1;
-        ((Unkstruct_8011DB30 *)a1)->unk1C.s = 0;
-    }
-}
+#define SHARED_FN func_80181638
+#include "../shared/ov/cls_519da4c73fec.h"
+#undef SHARED_FN
 
 
 
@@ -2471,29 +2458,9 @@ void func_80181A08(s32 arg0) {
 #include "../shared/ov/cls_3f9d7f354551.h"
 #undef SHARED_FN
 
-void func_80181C00(s32 arg0) {
-    struct S8012C658 sp;
-    s32 counter;
-    s32 divisor;
-
-    counter = ((Unkstruct_801202A0 *)arg0)->unk1C.s;
-    divisor = ((Unkstruct_801202A0 *)arg0)->unkFC.s;
-    ((Unkstruct_801202A0 *)arg0)->unk1C.s = counter + 1;
-    if (counter % divisor == 0) {
-        if (func_8012BE54(arg0) < 0x240001) {
-            sp.unk0.s = ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u;
-            sp.unk2.s = ((Unkstruct_801202A0 *)arg0)->unk8.i.hi.u;
-            sp.unk4.s = ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u;
-            sp.unk6.s = 0x1FB;
-            sp.unk8.s = ((Unkstruct_801202A0 *)arg0)->unk70.u;
-            sp.unkA.s = 0;
-            sp.unkE.s = ((Unkstruct_801202A0 *)arg0)->unk68->unkC.u;
-            sp.unk10 = ((Unkstruct_801202A0 *)arg0)->blkDC.w[0];
-            sp.unkC.s = 0x7FFF;
-            func_8012C51C(&sp, arg0);
-        }
-    }
-}
+#define SHARED_FN func_80181C00
+#include "../shared/ov/cls_962117a4d87d.h"
+#undef SHARED_FN
 
 
 #include "common.h"

@@ -2448,47 +2448,9 @@ void func_80183D30(int a0)
 #include "../shared/ov/cls_7b85d2ef8e31.h"
 #undef SHARED_FN
 
-void func_80183E00(void *a0)
-{
-
-    u8 *p;
-    s32 cnt;
-    s32 i;
-    s16 st;
-    s32 q;
-    s16 t;
-
-    p = guess_g_ObjectTable;
-    cnt = 0;
-    for (i = 0; i < 0x60; i++) {
-        if (((Unkstruct_801202A0 *)p)->unk0 == 0x1EA) {
-            st = ((Unkstruct_801202A0 *)p)->unk70.s;
-            if (st == 0 || st == 7 || st == 0xF) {
-                cnt++;
-            }
-        }
-        p += 0x10C;
-    }
-
-    if (cnt < 2) {
-        p = (u8 *)guess_SpawnActor(0x1EA, 0, (s32)a0);
-        if (p != 0) {
-            t = rand() & 0xFFF;
-            q = ((Unkstruct_801202A0 *)p)->unk20.p;
-            ((Unkstruct_8001C9D0 *)q)->head.unk10.w.unk12.u = t;
-            {
-                s32 rr = rand() & 0x7F;
-                s32 xx = ((Unkstruct_801202A0 *)p)->unk4.i.hi.u - 0x40;
-                ((Unkstruct_801202A0 *)p)->unk4.i.hi.u = xx + rr;
-            }
-            {
-                s32 rr = rand() & 0x7F;
-                s32 xx = ((Unkstruct_801202A0 *)p)->unkC.i.hi.u - 0x40;
-                ((Unkstruct_801202A0 *)p)->unkC.i.hi.u = xx + rr;
-            }
-        }
-    }
-}
+#define SHARED_FN func_80183E00
+#include "../shared/ov/cls_ee9f14f05bbe.h"
+#undef SHARED_FN
 
 void func_80183EE8(void *a0)
 {
@@ -2758,11 +2720,9 @@ void func_80184380(void *arg0) {
     }
 }
 
-/* $v0 at exit: result of guess_FreeActor; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x20, ov_SC03_111 objdump */
-    s32 func_801844A0(void *arg0) {
-        ((Unkstruct_801202A0 *)arg0)->unk2.s = 2;
-        ((void (*)(s32 *))guess_FreeActor)(*(s32 **)((char *)arg0 + 0xcc));
-    }
+#define SHARED_FN func_801844A0
+#include "../shared/ov/cls_d43aa6bd9c33.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_801844CC
@@ -2784,12 +2744,9 @@ void func_801844EC(void *a0) {
 
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
-void func_8018452C(void * arg0) {
-    s32 temp_v0;
-
-    temp_v0 = ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val;
-    ((void (*)(s32 *, s32))func_8014ADA8)((s32 *)&guess_g_PlayerActor, ((Unkstruct_8017DF78 *)temp_v0)->unkC);
-}
+#define SHARED_FN func_8018452C
+#include "../shared/ov/cls_7d0cdae03069.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80184560
 #include "../shared/ov/cls_823efd3d5ca7.h"

@@ -425,14 +425,9 @@ void func_8017CDD8(s32 a0) {
     func_80171990((u8 *)a0);
 }
 
-void func_8017CE18(s32 param) {
-    if (((Unkstruct_80126B58 *)param)->unkB8.u & 0x4000) {
-        ((Unkstruct_80126B58 *)param)->unk44.s = ((Unkstruct_80126B58 *)param)->unk44.s | 0x20000;
-        guess_SpawnObject(0x16, param, 0, -0x80, -0x10, 0, 0, 0);
-        guess_PlaySoundUnlessSkipped(0x7BC);
-        func_80171990((u8 *)param);
-    }
-}
+#define SHARED_FN func_8017CE18
+#include "../shared/ov/cls_fd3b1917a08d.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017CE94
 #include "../shared/ov/cls_2c53c4c55e5d.h"
@@ -480,12 +475,9 @@ s32 func_8017CF24(void)
 }
 
 
-s16 func_8017CF40(void) {
-    /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
-       LATER function in this TU, which blocks a byte-true decl of a different type.
-       Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    return D_80126B0C;
-}
+#define SHARED_FN func_8017CF40
+#include "../shared/ov/cls_bbfea9829765.h"
+#undef SHARED_FN
 
     void func_8017CF50(void *a0) {
         D_801883A0[((Ent_80164930_80164930 *)a0)->unk2.u]();

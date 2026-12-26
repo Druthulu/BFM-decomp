@@ -832,15 +832,9 @@ void func_8017E39C(s32 a0) {
     }
 }
 
-void func_8017E498(s32 a0) {
-    s32 s0 = a0;
-    if (((Unkstruct_801202A0 *)s0)->unk34.u == 0) {
-        if (func_80178970() != 0) {
-            ((void (*)(s32))func_80178D18)(s0);
-            ((Unkstruct_801202A0 *)s0)->unk34.u = ((Unkstruct_801202A0 *)s0)->unk34.u + 1;
-        }
-    }
-}
+#define SHARED_FN func_8017E498
+#include "../shared/ov/cls_27f0c092209a.h"
+#undef SHARED_FN
 
 
 
@@ -2057,20 +2051,9 @@ void func_80180A78(s32 param_1) {
 
 extern MATRIX aAE620_80180B78[1] __asm__("D_800AE620");
 
-void func_80180B78(s32 arg0)
-{
-    MATRIX m;
-    s32 vel[3];
-
-    m = aAE620_80180B78[0];
-    vel[1] = 0;
-    vel[0] = 0;
-    vel[2] = 0xFFF20000;
-    RotMatrixY(*(s16 *)(((Unkstruct_801202A0 *)arg0)->unk64->unk20.p + 0x12), &m);
-    ApplyMatrixLV((s32)&m, (s32)&vel[0], arg0 + 0x10);
-    guess_RequestSound(0xB3F, 0);
-    func_8012AD44((s32 *)arg0, 3);
-}
+#define SHARED_FN func_80180B78
+#include "../shared/ov/cls_063aab9807ec.h"
+#undef SHARED_FN
 
 void func_80180C40(void *a0) {
     D_80190E6C[CAST_SIGN(u16, (s32)a0, 0x2)]();
@@ -2721,12 +2704,9 @@ void func_80181BEC(void *arg0) {
     }
 }
 
-/* $v0 at exit: result of guess_FreeActor; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x20, ov_SC04_003 objdump */
-    s32 func_80181D0C(void * arg0)
-    {
-        ((Unkstruct_801202A0 *)arg0)->unk2.s = 2;
-        ((void (*)(s32 *))guess_FreeActor)(*(s32 **)((char *)arg0 + 0xcc));
-    }
+#define SHARED_FN func_80181D0C
+#include "../shared/ov/cls_d43aa6bd9c33.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_80181D38
@@ -2748,12 +2728,9 @@ void func_80181D58(void *a0) {
 
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
-void func_80181D98(void * arg0) {
-    s32 temp_v0;
-
-    temp_v0 = ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val;
-    ((void (*)(s32 *, s32))func_8014ADA8)((s32 *)&guess_g_PlayerActor, ((Unkstruct_8017DF78 *)temp_v0)->unkC);
-}
+#define SHARED_FN func_80181D98
+#include "../shared/ov/cls_7d0cdae03069.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80181DCC
 #include "../shared/ov/cls_823efd3d5ca7.h"

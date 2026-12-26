@@ -1511,9 +1511,9 @@ extern void (*D_801809D4[])(void);
 #include "../shared/ov/cls_d674357cf655.h"
 #undef SHARED_FN
 
-void func_80131F28(void *a0) {
-    D_80180A1C[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80131F28
+#include "../shared/ov/cls_a18c0b0aa9e6.h"
+#undef SHARED_FN
 
 void func_80131F64(void *a0) {
     D_80180A24[((Unkstruct_80126B58 *)a0)->unk2.u]();

@@ -3783,9 +3783,9 @@ void func_80168D58(void *a0) {
 
 #include "../shared/ov/func_80168F40.h"
 
-void func_8016901C(void *a0) {
-    D_80189860[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8016901C
+#include "../shared/ov/cls_31e6d2a3e5f4.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80169058.h"

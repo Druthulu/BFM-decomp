@@ -1338,9 +1338,9 @@ void func_8016D1D8(int param_1) {
     }
 }
 
-void func_8016D428(void *a0) {
-    D_80189DB0[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8016D428
+#include "../shared/ov/cls_02c0da65bd38.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8016D464.h"
 
@@ -2039,7 +2039,9 @@ s32 func_8016F1C4(void) {
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected (param crosses first call into $s0, passed to 2nd callee)
 
-#include "../shared/ov/func_8016F4C4.h"
+#define SHARED_FN func_8016F4C4
+#include "../shared/ov/cls_3b02d0dc1833.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8016F4F4.h"
 

@@ -1508,10 +1508,9 @@ void func_80160534(u8 *p) {
 
 
 
-void func_8016084C(s32 *a0) {
-
-    D_80188BA8[CAST_SIGN(u16, (s32)a0, 0x2)]();
-}
+#define SHARED_FN func_8016084C
+#include "../shared/ov/cls_ab47a4939f94.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80160888.h"
@@ -4088,7 +4087,7 @@ void func_8016A700(void *a0) {
 
 #include "../shared/ov/func_8016AA50.h"
 
-void func_8016AB30(void *a0) {
-    D_80189288[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8016AB30
+#include "../shared/ov/cls_1ae0261d572a.h"
+#undef SHARED_FN
 

@@ -5923,43 +5923,9 @@ void func_801AACD4(SVECTOR *a0, void *a1, u32 a2, s32 a3)
 
    /* == engine_types.h OtBlk (0x14) */
 
-void func_801AADA8(s32 arg0, s32 arg1, s32 arg2)
-{
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
-    extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
-    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-
-    s32 sp10;
-    s32 sp14;
-    s32 temp_v0_2;
-    LineF2_80015F04 *temp_v0;
-    u32 *ot;
-    s32 depth4;
-    u16 *bidx;
-    u32 tag;
-
-    temp_v0 = (LineF2_80015F04 *)func_80010A08(0x10);
-    LOW(temp_v0->r0) = arg2;
-    temp_v0->unk0.v0.len = 3;
-    temp_v0->code = 0x42;
-    SetRotMatrix(&guess_g_CameraWsMatrix);
-    SetTransMatrix(&guess_g_CameraWsMatrix);
-    temp_v0_2 = RotTransPers(arg0, (u8 *)temp_v0 + 8, &sp10, &sp14);
-    if ((temp_v0_2 > 0) && (sp14 >= 0) &&
-        (RotTransPers(arg1, (u8 *)temp_v0 + 0xC, &sp10, &sp14) > 0) && (sp14 >= 0)) {
-        /* addPrim(otp, p) == setaddr(p, getaddr(otp)), setaddr(otp, p) */
-        bidx = &aD800B9A02;
-        depth4 = temp_v0_2 * 4;
-        tag = temp_v0->unk0.v1.unk0;
-        tag &= 0xFF000000;
-        tag |= aOrderingTables[*bidx].unk4.v1.unk0[temp_v0_2] & 0xFFFFFF;
-        LOWU(*temp_v0) = tag;
-        ot = (u32 *)(depth4 + (s32)aOrderingTables[*bidx].unk4.v0.org);
-        *ot =
-            (*ot & 0xFF000000) | ((u32)temp_v0 & 0xFFFFFF);
-        func_80016638(&guess_g_OrderingTables[*bidx * 20], temp_v0_2, 1);
-    }
-}
+#define SHARED_FN func_801AADA8
+#include "../shared/multi/cls_7240bd125a27.h"
+#undef SHARED_FN
 
 s32 func_801AAF34(Unkstruct_801202A0 *a0, s32 a1, s16 a2)
 {

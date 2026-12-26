@@ -734,24 +734,7 @@ void func_80136EC4(void) {
  * Names ledger: config/names.tsv guess_OpenTextWindowCenteredAt */
 s32 aF801376E8(int a0, int a1) __asm__("guess_OpenTextWindowCenteredAt");
 
-s32 aF801376E8(int a0, int a1)
-{
-
-    u16 *p = (u16 *)a1;
-    s32 obj = (s32)guess_g_TextBoxes;
-
-    func_801377B4(a0, 0x6200, obj);
-    D_80126A1C = 0x1C;
-    D_801269FD = 0;
-    if (p != 0) {
-        D_80126A14[0] = p[0];
-        D_80126A14[1] = p[1];
-    }
-    ((void (*)(s32))func_80139BE0)(obj);
-    D_80126A20 = (D_80126A14[0] + 0x28) - ((D_80126A24 + 0x28) >> 1);
-    D_80126A22 = D_80126A14[1] - ((s16)D_80126A26 >> 1);
-    return obj;
-}
+#include "../shared/ov/func_801376E8.h"
 
 
 #include "../shared/ov/func_801377B4.h"

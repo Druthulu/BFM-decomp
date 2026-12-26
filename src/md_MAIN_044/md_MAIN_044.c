@@ -106,20 +106,9 @@ void guess_FreeObjectAndSubObject_21(void) {
 }
 
 
-void func_800CCE88(Ent_80164930_80164930 *param_1) {
-    Unkstruct_80126B58 *s2 = param_1->unk4C.p;
-    Unkstruct_8001C9D0 *a0 = s2->unk20.m;
-    RenderHead *s1 = param_1->unk20.h;
-    s32 s0 = (u8 *)s1 + 0x34;
-    param_1->unk4.i.hi.s = a0->unk34.f.unk48;
-    param_1->unk8.i.hi.s = a0->unk34.f.unk4C - 0x20;
-    param_1->unkC.i.hi.s = a0->unk34.f.unk50;
-    func_80013F3C((void *)s0);
-    RotMatrixY(s1->unk10.w.unk12.s, (void *)s0);
-    func_80048D9C((void *)s0, (void *)(s2->unk20.val + 0x34));
-    func_80020F34(s0, (u8 *)s1 + 0x18);
-    s1->unk2C.u |= 1;
-}
+#define SHARED_FN func_800CCE88
+#include "../shared/slot_800CCB1C/cls_8966ceb4ce9e.h"
+#undef SHARED_FN
 
 
 s32 func_800CCF30(Ent_80164930_80164930 *a0) {

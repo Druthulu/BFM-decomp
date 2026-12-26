@@ -1106,49 +1106,13 @@ void func_8017CB7C(void *a0) {
 
 extern void func_800D23D0(void *a0);
 
-void func_8017CD78(s32 a0) {
-    s32 v0;
-    s32 *s0_ptr;
-    u16 sp[8];
+#define SHARED_FN func_8017CD78
+#include "../shared/ov/cls_efc4ec9f7e85.h"
+#undef SHARED_FN
 
-    s0_ptr = CAST_SIGN(s32 *, a0, 0xDC);
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
-    ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
-    if (v0 == 0) {
-        return;
-    }
-
-    guess_InitModelObject(v0, s0_ptr[1]);
-    guess_StartActorSequence(a0, (void *)s0_ptr[2]);
-
-    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0;
-    ((Unkstruct_801202A0 *)a0)->unk58.s = 0;
-
-    sp[0] = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
-    sp[1] = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
-    sp[2] = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
-
-    func_800D20C0(&sp[0], &sp[4], 0);
-    func_800D23D0(&sp[4]);
-
-    ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = sp[5] + 0x800;
-    CAST_SIGN(u16, a0, 0x2) += 1;
-}
-
-void func_8017CE2C(s32 a0) {
-    s32 ptr1 = ((Unkstruct_801202A0 *)a0)->unkD0.val;
-    s32 ptr2 = ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val;
-    s16 val = ((Unkstruct_800B5BD8 *)ptr1)->head.unk18.w.unk1A.u - 0xC0;
-
-    ((Unkstruct_800B5BD8 *)ptr1)->head.unk18.w.unk1A.u = val;
-    ((Unkstruct_800B5BD8 *)ptr1)->head.unk18.w.unk18.s = val;
-
-    if (val < 0) {
-        ((Unkstruct_800B5BD8 *)ptr1)->head.unk0.s = 0;
-        func_80178B18(a0, *(s32 *)(ptr2 + 0xC));
-        ((Unkstruct_801202A0 *)a0)->unk2.u = ((Unkstruct_801202A0 *)a0)->unk2.u + 1;
-    }
-}
+#define SHARED_FN func_8017CE2C
+#include "../shared/ov/cls_2b90244a0dab.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017CE98
 #include "../shared/ov/cls_6f36e2136074.h"
@@ -1405,14 +1369,9 @@ void func_8017DB5C(void *a0) {
 #include "../shared/ov/cls_795be3ec0985.h"
 #undef SHARED_FN
 
-void func_8017DBD8(void *arg0) {
-    if (*(u16 *)((s32)arg0 + 0xB8) & 0x4000) {
-        *(s32 *)((s32)arg0 + 0x44) |= 0x20000;
-        guess_SpawnObject(0x16, (s32)arg0, 0, -0x80, -0x10, 0, 0, 0);
-        guess_PlaySoundUnlessSkipped(0x7BC);
-        func_80171990((u8 *)arg0);
-    }
-}
+#define SHARED_FN func_8017DBD8
+#include "../shared/ov/cls_fd3b1917a08d.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017DC54
 #include "../shared/ov/cls_2c53c4c55e5d.h"
@@ -1459,9 +1418,9 @@ s32 func_8017DCE4(void)
   return ((u32) (D_80126D54 ^ ((u32) (&D_801888B0)))) == new_var;
 }
 
-    s32 func_8017DD00(void) {
-        return D_80126B0C;
-    }
+#define SHARED_FN func_8017DD00
+#include "../shared/ov/cls_bbfea9829765.h"
+#undef SHARED_FN
 
     void func_8017DD10(void *a0) {
         D_80188900[((Ent_80164930_80164930 *)a0)->unk2.u]();
@@ -2347,9 +2306,9 @@ s32 func_8017F510(void)
   return ((u32) (D_80126D54 ^ ((u32) (&D_80188C48)))) == new_var;
 }
 
-    s32 func_8017F52C(void) {
-        return D_80126B0C;
-    }
+#define SHARED_FN func_8017F52C
+#include "../shared/ov/cls_bbfea9829765.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017F53C
 #include "../shared/ov/cls_12260fb19014.h"
@@ -3551,9 +3510,9 @@ void func_80182994(void *a0) {
     }
 
 
-void func_801829A0(void *a0) {
-        ((Unkstruct_801202A0 *)a0)->unkFE.s = 0;
-    }
+#define SHARED_FN func_801829A0
+#include "../shared/ov/cls_208db74d4560.h"
+#undef SHARED_FN
 
 
 void func_801829A8(void *a0) {
@@ -4567,10 +4526,9 @@ void func_80184640(void *arg0) {
     }
 }
 
-    void func_80184760(void * arg0) {
-        ((Unkstruct_801202A0 *)arg0)->unk2.s = 2;
-        ((void (*)(s32))guess_FreeActor)(((Unkstruct_801202A0 *)arg0)->unkCC.val);
-    }
+#define SHARED_FN func_80184760
+#include "../shared/ov/cls_d43aa6bd9c33.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8018478C
@@ -4592,12 +4550,9 @@ void func_801847AC(void *a0) {
 
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
-void func_801847EC(void * arg0) {
-    s32 temp_v0;
-
-    temp_v0 = ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val;
-    ((void (*)(s32 *, s32))func_8014ADA8)((s32 *)&guess_g_PlayerActor, ((Unkstruct_8017DF78 *)temp_v0)->unkC);
-}
+#define SHARED_FN func_801847EC
+#include "../shared/ov/cls_7d0cdae03069.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80184820
 #include "../shared/ov/cls_823efd3d5ca7.h"

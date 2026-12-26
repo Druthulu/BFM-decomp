@@ -7,6 +7,10 @@ Sp_80175DA8 *func_80140D68(out, src, idx, dx, ofs)
     s32  dx;
     s16  ofs;
 {
+    /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
+       LATER function in this TU, which blocks a byte-true decl of a different type.
+       Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
+    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     /* §94 TYPE-CARRY: this typedef and its extern MUST be BLOCK-scope. extract_unit carries
        file-scope externs and #defines into each remapped sibling (Phase-27 _carry_macros) but
@@ -37,8 +41,8 @@ Sp_80175DA8 *func_80140D68(out, src, idx, dx, ofs)
     out->wh.s.h = 0x10;
     out->wh.s.w = 0x10;
 
-    setaddr(out, ((PTag_80140D68 *)&aFrontOrderingTables[LOHU(guess_g_DoubleBufferIndex)].unk4.v0.org[2])->w);
-    ((PTag_80140D68 *)&aFrontOrderingTables[*(volatile u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org[2])->b.addr = (u32)out;
+    ((PTag_80140D68 *)out)->b.addr = *(u32 *)((PTag_80140D68 *)((((u32 *)aFrontOrderingTables[LOHU(guess_g_DoubleBufferIndex)].unk4.v0.org)) + 2));
+    ((PTag_80140D68 *)((((u32 *)aFrontOrderingTables[*(volatile u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org)) + 2))->b.addr = (u32)out;
 
     return out + 1;
 }

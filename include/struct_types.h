@@ -3357,7 +3357,6 @@ typedef Unkstruct_801202A0 Unkstruct_8017E520_2; /* size = 0x5c */
 
 
 
-typedef Unkstruct_8011D030 Unkstruct_8016E728_2; /* size = 0x18 */
 
 
 
@@ -3462,7 +3461,6 @@ typedef struct {
     /* 0x001c */ u32 unk1C;
 } Unkstruct_8018B1B4; /* size = 0x20 */
 
-typedef Unkstruct_801202A0 Unkstruct_8017F55C; /* size = 0x4c */
 
 typedef Unkstruct_80135EB0 Unkstruct_80136824_5; /* size = 0x10 */
 
@@ -3802,7 +3800,6 @@ typedef struct {
 
 
 
-typedef Unkstruct_801202A0 Unkstruct_80181A4C; /* size = 0x7c */
 
 typedef Unkstruct_8011DB30 Unkstruct_8018A724; /* size = 0x30 */
 
@@ -3845,7 +3842,6 @@ typedef RenderHead Unkstruct_8017F2A0_2; /* size = 0x18 */
 
 typedef Unkstruct_801202A0 Unkstruct_8018613C_2; /* size = 0x100 */
 
-typedef POLY_G4 Unkstruct_80185434; /* size = 0x20 */
 
 
 typedef Unkstruct_801202A0 Unkstruct_8017C2B0_4; /* size = 0x60 */
@@ -3855,7 +3851,6 @@ typedef Unkstruct_801202A0 Unkstruct_80183560_2; /* size = 0x10c */
 
 typedef Unkstruct_8001C9D0 Unkstruct_801825A4_2; /* size = 0x84 */
 
-typedef POLY_G4 Unkstruct_8018F734; /* size = 0x20 */
 
 typedef Unkstruct_800B5BD8 Unkstruct_801885D0; /* size = 0x20 */
 
@@ -3898,7 +3893,6 @@ typedef Unkstruct_800B5BD8 Unkstruct_8018A2A0; /* size = 0xc */
 
 typedef Unkstruct_801202A0 Unkstruct_80182C98_2; /* size = 0x24 */
 
-typedef Unkstruct_8011D030 Unkstruct_8016829C; /* size = 0x38 */
 
 typedef Unkstruct_801202A0 Unkstruct_80182ED4; /* size = 0xc4 */
 
@@ -3935,7 +3929,6 @@ typedef struct {
 
 typedef Unkstruct_801813B4_2 Unkstruct_80188C04_2; /* size = 0x8 */
 
-typedef Ent_8017D6EC Unkstruct_8017F9D0; /* size = 0x18 */
 
 
 typedef struct {
@@ -3963,7 +3956,6 @@ typedef SubRec_801EB5C8_8017D7EC Unkstruct_8017E97C; /* size = 0x1c */
 
 typedef Unkstruct_801202A0 Unkstruct_80186E94; /* size = 0xc4 */
 
-typedef Ent_8017D6EC Unkstruct_80183CF0; /* size = 0x18 */
 
 typedef SubRec_801EB5C8_8017D7EC Unkstruct_8017E6EC_3; /* size = 0x1c */
 
@@ -3993,7 +3985,6 @@ typedef Unkstruct_801202A0 Unkstruct_80180C00; /* size = 0x100 */
 typedef Unkstruct_801202A0 Unkstruct_80183258; /* size = 0x10c */
 
 
-typedef Ent_8017D6EC Unkstruct_801809F0; /* size = 0x18 */
 
 typedef Unkstruct_801202A0 Unkstruct_80180CAC; /* size = 0xe4 */
 
@@ -4003,20 +3994,17 @@ typedef Unkstruct_801813B4_2 Unkstruct_8018478C_2; /* size = 0x8 */
 
 typedef Unkstruct_801202A0 Unkstruct_80186928; /* size = 0xc4 */
 
-typedef Ent_8017D6EC Unkstruct_8018043C; /* size = 0x18 */
 
 
 
 
 typedef Unkstruct_8011D030 Unkstruct_8016D688_4; /* size = 0x34 */
 
-typedef Ent_8017D6EC Unkstruct_80183644; /* size = 0x18 */
 
 typedef Unkstruct_8001C9D0 Unkstruct_8018BC10_2; /* size = 0x20 */
 
 typedef Unkstruct_801202A0 Unkstruct_801424E4_3; /* size = 0x38 */
 
-typedef Ent_8017D6EC Unkstruct_80180B98; /* size = 0x18 */
 
 
 typedef Unkstruct_801813B4_2 Unkstruct_8018B028_2; /* size = 0x8 */
@@ -4029,7 +4017,6 @@ typedef Unkstruct_8011DB30 Unkstruct_801885D0_2; /* size = 0x30 */
 
 
 
-typedef Ent_8017D6EC Unkstruct_80181C5C; /* size = 0x18 */
 
 typedef Unkstruct_800B5BD8 Unkstruct_8016BD78_6; /* size = 0x1c */
 
@@ -4118,7 +4105,6 @@ typedef Unkstruct_8017FA5C Unkstruct_8017D604; /* size = 0x68 */
 
 typedef Unkstruct_8017FA5C Unkstruct_8017BEBC_9; /* size = 0x68 */
 
-typedef Src_80016C28 Unkstruct_80186DCC; /* size = 0x30 */
 
 typedef Unkstruct_8001C9D0 Unkstruct_80186144_2; /* size = 0x30 */
 
@@ -4180,7 +4166,6 @@ typedef SVECTOR Unkstruct_80187314_2; /* size = 0x8 */
 
 typedef Unkstruct_800B5BD8 Unkstruct_8017C5F0_4; /* size = 0x38 */
 
-typedef Unkstruct_801202A0 Unkstruct_801802CC_3; /* size = 0x10c */
 
 typedef SVECTOR Unkstruct_80182498_2; /* size = 0x8 */
 
@@ -4233,7 +4218,6 @@ typedef Unkstruct_801202A0 Unkstruct_80181924; /* size = 0x100 */
 
 typedef Unkstruct_8017FA5C Unkstruct_8017BEBC_16; /* size = 0x68 */
 
-typedef Src_80016C28 Unkstruct_801879FC; /* size = 0x30 */
 
 typedef Unkstruct_801202A0 Unkstruct_80182290; /* size = 0x104 */
 
@@ -4314,7 +4298,6 @@ typedef Unkstruct_8017FA5C Unkstruct_8017DB5C; /* size = 0x68 */
 
 typedef Unkstruct_801202A0 Unkstruct_80184E84_2; /* size = 0x24 */
 
-typedef Unkstruct_801202A0 Unkstruct_80181FF4; /* size = 0x10c */
 
 typedef Unkstruct_80181CF4 Unkstruct_80184174_2; /* size = 0x8 */
 
@@ -4328,7 +4311,6 @@ typedef Unkstruct_8001C9D0 Unkstruct_8015C128_6; /* size = 0x14 */
 
 typedef Unkstruct_80126948 Unkstruct_8017496C_2; /* size = 0x8 */
 
-typedef Unkstruct_80126B58 Unkstruct_8017D840; /* size = 0x218 */
 
 typedef Unkstruct_80126B58 Unkstruct_8015CC74; /* size = 0x4 */
 
@@ -4337,7 +4319,6 @@ typedef Dst Unkstruct_8017CDD8_2; /* size = 0x18 */
 typedef Unkstruct_801202A0 Unkstruct_801312D0_8; /* size = 0xc0 */
 
 
-typedef Unkstruct_80126B58 Unkstruct_8017DA54; /* size = 0x218 */
 
 typedef Unkstruct_80126B58 Unkstruct_80174384_2; /* size = 0x218 */
 
@@ -4429,9 +4410,7 @@ typedef struct {
 typedef Unkstruct_8017BB34 Unkstruct_8017BA3C_3; /* size = 0x10 */
 
 
-typedef Unkstruct_801202A0 Unkstruct_8017E930_2; /* size = 0xe0 */
 
-typedef Unkstruct_8001C9D0 Unkstruct_80181A4C_3; /* size = 0x20 */
 
 typedef Unkstruct_80181970 Unkstruct_8018A970; /* size = 0xc */
 
@@ -4611,7 +4590,6 @@ typedef Unkstruct_801202A0 Unkstruct_80183E3C; /* size = 0x9c */
 
 typedef Unkstruct_801202A0 Unkstruct_80182400; /* size = 0x4 */
 
-typedef Unkstruct_80126B58 Unkstruct_8017E8AC; /* size = 0x218 */
 
 
 typedef Unkstruct_801202A0 Unkstruct_8017F2D0; /* size = 0x4 */

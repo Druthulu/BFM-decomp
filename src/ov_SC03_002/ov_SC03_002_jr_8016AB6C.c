@@ -1418,9 +1418,9 @@ void func_8016DEA4(void *a0) {
 #include "../shared/multi/cls_5d5ada925fc2.h"
 #undef SHARED_FN
 
-void func_8016DF20(void *a0) {
-    D_80188834[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8016DF20
+#include "../shared/ov/cls_268be303434e.h"
+#undef SHARED_FN
 
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
 
@@ -1889,7 +1889,9 @@ s32 func_8016F1C4(void) {
 
 #include "../shared/ov/func_8016F494.h"
 
-#include "../shared/ov/func_8016F4C4.h"
+#define SHARED_FN func_8016F4C4
+#include "../shared/ov/cls_3b02d0dc1833.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8016F4F4.h"
 

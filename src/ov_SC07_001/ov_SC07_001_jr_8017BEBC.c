@@ -1403,9 +1403,9 @@ s32 func_80180754(void *a0, void *a1, void *a2, void *a3)
                          (s32)sv0, (s32)sv1) != 0;
 }
 
-void func_80180814(void *a0) {
-    D_801853FC[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80180814
+#include "../shared/ov/cls_3835e636e062.h"
+#undef SHARED_FN
 
 void func_80180850(void *a0) {
     D_80185470[((Unkstruct_80126B58 *)a0)->unk2.u]();

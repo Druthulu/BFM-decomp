@@ -1,7 +1,5 @@
 /* func_80169058 — shared body (overlay slot 0x80128158, h_exact 238e26f7). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void func_800D23D0(void *a0);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 void func_80169058(s32 a0) {
     Unkstruct_8011D030 *s1 = a0;
     s16 v10[4];   /* sp+0x10 SVECTOR */

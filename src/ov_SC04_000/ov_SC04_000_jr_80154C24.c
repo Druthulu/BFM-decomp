@@ -424,9 +424,9 @@ void func_80157D20(void *param_1, s32 param_2)
 
 #include "../shared/ov/func_80157F64.h"
 
-void func_80157FC4(void *a0) {
-    D_801855D8[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80157FC4
+#include "../shared/ov/cls_d9280efabf09.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80158000.h"
 

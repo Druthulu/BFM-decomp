@@ -1440,12 +1440,9 @@ void func_8017FC88(void *arg0) {
     }
 }
 
-/* $v0 at exit: result of guess_FreeActor; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x20, ov_SC05_002 objdump */
-    s32 func_8017FDA8(void * arg0)
-    {
-        ((Unkstruct_801202A0 *)arg0)->unk2.s = 2;
-        ((void (*)(s32 *))guess_FreeActor)(*(s32 **)((char *)arg0 + 0xcc));
-    }
+#define SHARED_FN func_8017FDA8
+#include "../shared/ov/cls_d43aa6bd9c33.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017FDD4
@@ -1464,10 +1461,9 @@ void func_8017FDF4(void *a0) {
 }
 
     extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    void func_8017FE34(void * arg0) {
-        s32 temp_v0 = *(s32 *)((char *)arg0 + 0xdc);
-        func_8014ADA8((s32)&guess_g_PlayerActor, *(u16 *)(temp_v0 + 0xc));
-    }
+#define SHARED_FN func_8017FE34
+#include "../shared/ov/cls_7d0cdae03069.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017FE68
 #include "../shared/ov/cls_823efd3d5ca7.h"

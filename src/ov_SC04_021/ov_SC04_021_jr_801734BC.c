@@ -194,7 +194,9 @@ void func_80173544(Unkstruct_80126B58 *a0) {
 #include "../shared/ov/func_801747CC__ffbcd41e.h"
 
 
-#include "../shared/ov/func_80174808.h"
+#define SHARED_FN func_80174808
+#include "../shared/multi/cls_0e3d12a08721.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017481C.h"
 

@@ -440,18 +440,9 @@ LAB_tail:
 }
 
 
-void func_80183430(void *arg0) {
-    s32 temp;
-    s32 src;
-    s32 dst;
-
-    temp = ((Unkstruct_801202A0 *)arg0)->unk64;
-    ((Unkstruct_801202A0 *)arg0)->unk2.u = 6;
-    ((Unkstruct_801202A0 *)arg0)->unk34.u = 0;
-    src = *(s32 *)((s8 *)temp + 0x20);
-    dst = ((Unkstruct_801202A0 *)arg0)->unk20.val;
-    *(u16 *)((s8 *)dst + 0x12) = *(u16 *)((s8 *)src + 0x12);
-}
+#define SHARED_FN func_80183430
+#include "../shared/ov/cls_442a1f6e36f1.h"
+#undef SHARED_FN
 
 
 
@@ -961,29 +952,9 @@ s32 func_80184028(void *a0, s32 a1, s32 a2) {
     }
 }
 
-s32 func_801840C0(a0, a1, a2, a3, a4, a5)
-s32 a0;
-void *a1;
-s32 a2;
-s32 a3;
-u16 a4;
-s32 a5;
-{
-    struct S8012C658 sp;
-    u16 t;
-
-    sp.unk0.u = *(u16 *)a1;
-    sp.unk2.u = *(u16 *)(2 + (char *)a1);
-    t = *(u16 *)(4 + (char *)a1);
-    sp.unk6.s = a2;
-    sp.unk8.s = a3;
-    sp.unkA.s = 0;
-    sp.unkE.u = a4;
-    sp.unk10 = a5;
-    sp.unkC.s = 0x7FFF;
-    sp.unk4.u = t;
-    return func_8012C51C(&sp, a0);
-}
+#define SHARED_FN func_801840C0
+#include "../shared/ov/cls_a55925d5f2f6.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_80184124
@@ -1803,44 +1774,9 @@ body:
 
    /* == engine_types.h OtBlk (0x14) */
 
-void func_80185B4C(s32 arg0, s32 arg1, s32 arg2)
-{
-    extern s32 RotTransPers(s32, s32, s32 *, s32 *);
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
-    extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
-    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-
-    s32 sp10;
-    s32 sp14;
-    s32 temp_v0_2;
-    void *temp_v0;
-    s32 ot;
-    s32 depth4;
-    u16 *bidx;
-    u32 tag;
-
-    temp_v0 = func_80010A08(0x10);
-    *(s32 *)((u8 *)temp_v0 + 4) = arg2;
-    *(u8 *)((u8 *)temp_v0 + 3) = 3;
-    *(u8 *)((u8 *)temp_v0 + 7) = 0x42;
-    SetRotMatrix(&guess_g_CameraWsMatrix);
-    SetTransMatrix(&guess_g_CameraWsMatrix);
-    temp_v0_2 = RotTransPers(arg0, temp_v0 + 8, &sp10, &sp14);
-    if ((temp_v0_2 > 0) && (sp14 >= 0) &&
-        (RotTransPers(arg1, temp_v0 + 0xC, &sp10, &sp14) > 0) && (sp14 >= 0)) {
-        /* addPrim(otp, p) == setaddr(p, getaddr(otp)), setaddr(otp, p) */
-        bidx = &aD800B9A02;
-        depth4 = temp_v0_2 * 4;
-        tag = *(u32 *)temp_v0;
-        tag &= 0xFF000000;
-        tag |= *(u32 *)(depth4 + ((s32)aOrderingTables[*bidx].unk4.v0.org)) & 0xFFFFFF;
-        *(u32 *)temp_v0 = tag;
-        ot = ((s32)aOrderingTables[*bidx].unk4.v0.org);
-        *(u32 *)(depth4 + ot) =
-            (*(u32 *)(depth4 + ot) & 0xFF000000) | ((u32)temp_v0 & 0xFFFFFF);
-        func_80016638(&guess_g_OrderingTables[*bidx * 20], temp_v0_2, 1);
-    }
-}
+#define SHARED_FN func_80185B4C
+#include "../shared/multi/cls_7240bd125a27.h"
+#undef SHARED_FN
 
 
 /* func_80185CD8 -- ov_SC06_032. Head-crack init: memset D_801D0D80[0x80] then
@@ -2776,35 +2712,9 @@ void func_801875D0(void)
 }
 
 
-void func_80187980(u16 *a0, u16 *a1, u8 *a2, u32 *a3)
-{
-    u32 w;
-    register u32 mA __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_mac1) wall:lreg-priority
-    u32 mB;
-    register u32 r2 __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B t8_mac1) wall:lreg-priority
-    u8 *p;
-    u32 t, ps;
-
-    p = (u8 *)func_80010A08(0x10);
-    p[3] = 3;
-    p[7] = 0x42;
-    w = ((LineF2_80015F04 *)p)->unk0.v1.unk0;
-    p[4] = a2[0];
-    p[5] = a2[1];
-    p[6] = a2[2];
-    ((LineF2_80015F04 *)p)->x0.u = a0[0];
-    ((LineF2_80015F04 *)p)->y0.u = a0[1];
-    ((LineF2_80015F04 *)p)->x1.u = a1[0];
-    ((LineF2_80015F04 *)p)->y1.u = a1[1];
-    mA = 0xFFFFFF;
-    mB = 0xFF000000;
-    t = *a3;
-    ((LineF2_80015F04 *)p)->unk0.v1.unk0 = (w & mB) | (t & mA);
-    r2 = *a3;
-    ps = (u32)p & mA;
-    r2 = (r2 & mB) | ps;
-    *a3 = r2;
-}
+#define SHARED_FN func_80187980
+#include "../shared/ov/cls_f4c7d88b96f1.h"
+#undef SHARED_FN
 
 
 void func_80187A5C(void) {
@@ -4456,14 +4366,9 @@ void func_8018ABE8(s32 arg0) {
 }
 
 
-void func_8018AE6C(s32 *a0) {
-    s32 v1 = ((Unkstruct_801202A0 *)a0)->unkCC.val;
-    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.s = 0;
-    ((Unkstruct_801202A0 *)a0)->unkFC.s = 0x1E;
-    ((Unkstruct_801202A0 *)v1)->unk5C.h.unk5C.s = 0;
-    v1 = ((Unkstruct_801202A0 *)a0)->unkD0.val;
-    ((Unkstruct_801202A0 *)v1)->unk5C.h.unk5C.s = 0;
-}
+#define SHARED_FN func_8018AE6C
+#include "../shared/ov/cls_0068bc438753.h"
+#undef SHARED_FN
 
 void func_8018AE8C(s32 a0) {
     s32 pad[4];
@@ -7126,47 +7031,7 @@ void func_8018F3E4(void)
 }
 
 
-void func_8018FB5C(s32 arg0, s32 arg1, s32 arg2)
-{
-   /* == engine_types.h OtBlk (0x14); BLOCK scope per §94 type-carry */
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");   /* §200 alias: TU spells it `extern u8 D_800A651C[]` */
-    extern s32 RotTransPers(s32, s32, s32 *, s32 *);
-    extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-
-    s32 sp10;
-    s32 sp14;
-    s32 temp_v0_2;
-    void *temp_v0;
-    s32 ot;
-    s32 depth4;
-    u16 *bidx;
-    u32 mask1;
-    register s32 rgb __asm__("$16");  // !FAKE: pin $16 — NEEDED DIFFERS (P36 rung B t8_mac1) wall:sched1-hoist-sink
-    register u32 tag0 __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_mac1) wall:sched1-hoist-sink
-
-    rgb = arg2;
-    __asm__("" : "=r"(rgb) : "0"(rgb));   /* zero-byte 2nd SET: kills the sched1 birthing boost */  // !FAKE: launder — NEEDED DIFFERS (P36 rung B t8_mac1) wall:sched1-birth-boost
-    temp_v0 = func_80010A08(0x10);
-    *(u8 *)((u8 *)temp_v0 + 3) = 3;
-    *(s32 *)((u8 *)temp_v0 + 4) = rgb;
-    *(u8 *)((u8 *)temp_v0 + 7) = 0x42;
-    SetRotMatrix(&guess_g_CameraWsMatrix);
-    SetTransMatrix(&guess_g_CameraWsMatrix);
-    temp_v0_2 = RotTransPers(arg0, temp_v0 + 8, &sp10, &sp14);
-    if ((temp_v0_2 > 0) && (sp14 >= 0) &&
-        (RotTransPers(arg1, temp_v0 + 0xC, &sp10, &sp14) > 0) && (sp14 >= 0)) {
-        /* addPrim(otp, p) == setaddr(p, getaddr(otp)), setaddr(otp, p) */
-        mask1 = 0xFFFFFF;
-        bidx = &aD800B9A02;
-        depth4 = temp_v0_2 * 4;
-        tag0 = *(u32 *)temp_v0;
-        *(u32 *)temp_v0 = (tag0 & 0xFF000000) |
-            (*(u32 *)(depth4 + ((s32)aOrderingTables[*bidx].unk4.v0.org)) & mask1);
-        ot = ((s32)aOrderingTables[*bidx].unk4.v0.org);
-        *(u32 *)(depth4 + ot) =
-            (*(u32 *)(depth4 + ot) & 0xFF000000) | ((u32)temp_v0 & mask1);
-        func_80016638(&guess_g_OrderingTables[*bidx * 20], temp_v0_2, 1);
-    }
-}
+#define SHARED_FN func_8018FB5C
+#include "../shared/multi/cls_7240bd125a27.h"
+#undef SHARED_FN
 

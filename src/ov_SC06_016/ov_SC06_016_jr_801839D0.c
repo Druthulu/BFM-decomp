@@ -1043,90 +1043,9 @@ void func_80184918(s32 a0) {
 
    /* 0x20 bytes */
 
-void func_80184BFC(s16 *arg0)
-{
-
-    SV_1A30_80184BFC v[4];        /* sp+0x28 */
-    MTX_1A30_80184BFC mtx;        /* sp+0x48 */
-    s32 opz;             /* sp+0x68 */
-    s32 flag;            /* sp+0x6C */
-
-    u32 *ot;
-    u32 *otp;
-    u8 *poly;
-    u8 *q;
-    void *mp;
-    u16 len;
-    u32 otz;
-    register u32 qt __asm__("$4");   /* §17 pin — kills the birthing boost AND  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B tus10) wall:sched1-order
-                                        keeps the $a0/$a1 pair in target order */
-
-    ot = (u32 *)&D_800A6610[(aD800B9A02) << 14];
-    len = CAST_MISALIGNED(u16, arg0, 3);
-    if (len == 0) {
-        return;
-    }
-
-    v[0].vx = 0;
-    v[0].vy = -(*(u16 *)(arg0 + 0xC) >> 1);
-    v[0].vz = 0;
-    v[1].vx = 0;
-    v[1].vy = *(u16 *)(arg0 + 0xC) >> 1;
-    v[1].vz = 0;
-    v[2].vx = len;
-    v[2].vy = -(CAST_MISALIGNED(u16, arg0, 0xD) >> 1);
-    v[2].vz = 0;
-    v[3].vx = len;
-    v[3].vy = CAST_MISALIGNED(u16, arg0, 0xD) >> 1;
-    v[3].vz = 0;
-
-    mp = &mtx;
-    RotMatrixZYX((s32)(arg0 + 4), (s32)mp);
-
-    mtx.t[0] = arg0[0];
-    mtx.t[1] = arg0[1];
-    mtx.t[2] = arg0[2];
-
-    poly = (u8 *)func_80010A08(0x24);
-    LOWU(((POLY_G4 *)poly)->r0) = *(u32 *)(arg0 + 8);
-    LOWU(((POLY_G4 *)poly)->r1) = *(u32 *)(arg0 + 8);
-    LOWU(((POLY_G4 *)poly)->r2) = CAST_MISALIGNED(u32, arg0, 0xA);
-    LOWU(((POLY_G4 *)poly)->r3) = CAST_MISALIGNED(u32, arg0, 0xA);
-    poly[3] = 8;        /* setlen(poly, 8)  */
-    poly[7] = 0x38;     /* setcode POLY_G4  */
-
-    func_80017E8C(mp);
-
-    otz = RotTransPers4(&v[0], &v[1], &v[2], &v[3],
-                        (s32 *)(poly + 0x08), (s32 *)(poly + 0x10),
-                        (s32 *)(poly + 0x18), (s32 *)(poly + 0x20),
-                        &opz, &flag);
-
-    if ((flag & 0xFFFFEFFF) != 0) {
-        return;
-    }
-    otz = otz + 1;
-    if (otz >= 0x1000) {
-        return;
-    }
-
-    otp = (u32 *)((otz << 2) + (u32)ot);
-
-    /* addPrim(otp, poly) */
-    ((POLY_G4 *)poly)->tag = (((POLY_G4 *)poly)->tag & 0xFF000000) | (*otp & 0xFFFFFF);
-    *otp = (*otp & 0xFF000000) | ((u32)poly & 0xFFFFFF);
-
-    if (CAST_MISALIGNED(u32, arg0, 0xE) & 0x40000000) {
-        poly[7] |= 2;                       /* semi-transparent */
-        q = (u8 *)func_80010A08(8);
-        q[3] = 1;                           /* setlen(q, 1) */
-        qt = *(u32 *)q;
-        *(u32 *)(q + 4) = ((CAST_MISALIGNED(u32, arg0, 0xE) >> 23) & 0x60) | 0xE1000200;
-        /* addPrim(otp, q) */
-        *(u32 *)q = (qt & 0xFF000000) | (*otp & 0xFFFFFF);
-        *otp = (*otp & 0xFF000000) | ((u32)q & 0xFFFFFF);
-    }
-}
+#define SHARED_FN func_80184BFC
+#include "../shared/ov/cls_359ef9c3a7ce.h"
+#undef SHARED_FN
 
 
 

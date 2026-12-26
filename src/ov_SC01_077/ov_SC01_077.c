@@ -2360,9 +2360,9 @@ void func_801424E4(short *param_1) {
     return;
 }
 
-s32 func_801425CC(s16 *a0) {
-    return D_80187F50[(u16)a0[1]]();
-}
+#define SHARED_FN func_801425CC
+#include "../shared/ov/cls_a5b2211c7433.h"
+#undef SHARED_FN
 
 // @class: schedule
 // @unstuck(P36): none — MATCH expected; CAE4 block fallthrough, AD50 block goto-tail

@@ -408,29 +408,9 @@ void func_80182944(void *arg0) {
     }
 }
 
-void func_80182A28(s32 arg0) {
-    s16 f[10];
-    long long buf;
-    u32 *p;
-    s32 i;
-
-    i = 0;
-    p = (u32 *)&buf;
-    f[3] = 0x33;
-    f[5] = 0;
-    f[4] = 0;
-    *(s32 *)&f[8] = 0;
-    f[7] = 0;
-    f[6] = 0x7FFF;
-
-    for (; i < 5; i++) {
-        func_8012B0B4(p, rand() % 4096, rand() % 64);
-        f[0] = ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u + *(s32 *)&buf;
-        f[1] = ((Unkstruct_801202A0 *)arg0)->unk8.i.hi.u - 0x60;
-        f[2] = ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u + (*(s32 *)&buf >> 16);
-        func_8012C51C(f, arg0);
-    }
-}
+#define SHARED_FN func_80182A28
+#include "../shared/ov/cls_c2913cb554e8.h"
+#undef SHARED_FN
 
 extern u8 D_801A82F8;
 

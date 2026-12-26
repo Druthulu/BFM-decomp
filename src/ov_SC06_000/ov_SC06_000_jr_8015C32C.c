@@ -354,10 +354,9 @@ block_13:
 
 
 
-void func_8015CFC0(s32 *a0) {
-
-    D_8018AAF8[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8015CFC0
+#include "../shared/ov/cls_628c56f88383.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8015CFFC.h"

@@ -1940,9 +1940,9 @@ void func_8017DECC(int a, s16 *b, M8_801312D0 *c, M8_801312D0 *d,
     *c = *f;
 }
 
-    void func_8017E248(void) {
-        ((void (*)(int))func_8002931C)(0x1A40000);
-    }
+#define SHARED_FN func_8017E248
+#include "../shared/ov/cls_79ff94814358.h"
+#undef SHARED_FN
 
 void func_8017E268(void *a0) {
     D_8018A54C[((Dst *)a0)->unk15]();
@@ -5830,15 +5830,9 @@ void func_80185550(s32 arg0) {
 }
 
 
-void func_801857D4(void *a0) {
-    s32 v1;
-    v1 = ((Unkstruct_801202A0 *)a0)->unkCC.val;
-    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.s = 0;
-    ((Unkstruct_801202A0 *)a0)->unkFC.s = 0x1e;
-    *(s16 *)((char *)v1 + 0x5c) = 0;
-    v1 = ((Unkstruct_801202A0 *)a0)->unkD0.val;
-    *(s16 *)((char *)v1 + 0x5c) = 0;
-}
+#define SHARED_FN func_801857D4
+#include "../shared/ov/cls_0068bc438753.h"
+#undef SHARED_FN
 
 void func_801857F4(s32 a0) {
     s32 pad[4];
@@ -6372,12 +6366,9 @@ void func_80186450(void *arg0) {
     }
 }
 
-/* $v0 at exit: result of guess_FreeActor; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x20, ov_SC06_010 objdump */
-    s32 func_80186570(void * arg0)
-    {
-        ((Unkstruct_801202A0 *)arg0)->unk2.s = 2;
-        ((void (*)(s32 *))guess_FreeActor)(*(s32 **)((char *)arg0 + 0xcc));
-    }
+#define SHARED_FN func_80186570
+#include "../shared/ov/cls_d43aa6bd9c33.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8018659C
@@ -6396,10 +6387,9 @@ void func_801865BC(void *a0) {
 }
 
     extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    void func_801865FC(void *arg0) {
-        s32 temp_v0 = *(s32 *)((s32)arg0 + 0xdc);
-        func_8014ADA8((s32)&guess_g_PlayerActor, *(u16 *)(temp_v0 + 0xc));
-    }
+#define SHARED_FN func_801865FC
+#include "../shared/ov/cls_7d0cdae03069.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80186630
 #include "../shared/ov/cls_823efd3d5ca7.h"

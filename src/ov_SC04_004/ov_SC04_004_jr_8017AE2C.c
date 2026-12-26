@@ -1367,49 +1367,13 @@ void func_8017D618(s32 a0) {
 
 extern void func_800D23D0(void *a0);
 
-void func_8017D994(s32 a0) {
-    s32 v0;
-    s32 *s0_ptr;
-    u16 sp[8];
+#define SHARED_FN func_8017D994
+#include "../shared/ov/cls_efc4ec9f7e85.h"
+#undef SHARED_FN
 
-    s0_ptr = CAST_SIGN(s32 *, a0, 0xDC);
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
-    ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
-    if (v0 == 0) {
-        return;
-    }
-
-    guess_InitModelObject(v0, s0_ptr[1]);
-    guess_StartActorSequence(a0, (void *)s0_ptr[2]);
-
-    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0;
-    ((Unkstruct_801202A0 *)a0)->unk58.s = 0;
-
-    sp[0] = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
-    sp[1] = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
-    sp[2] = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
-
-    func_800D20C0(&sp[0], &sp[4], 0);
-    func_800D23D0(&sp[4]);
-
-    ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = sp[5] + 0x800;
-    CAST_SIGN(u16, a0, 0x2) += 1;
-}
-
-void func_8017DA48(s32 a0) {
-    s32 ptr1 = ((Unkstruct_801202A0 *)a0)->unkD0.val;
-    s32 ptr2 = ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val;
-    s16 val = ((Unkstruct_800B5BD8 *)ptr1)->head.unk18.w.unk1A.u - 0xC0;
-
-    ((Unkstruct_800B5BD8 *)ptr1)->head.unk18.w.unk1A.u = val;
-    ((Unkstruct_800B5BD8 *)ptr1)->head.unk18.w.unk18.s = val;
-
-    if (val < 0) {
-        ((Unkstruct_800B5BD8 *)ptr1)->head.unk0.s = 0;
-        func_80178B18(a0, *(s32 *)(ptr2 + 0xC));
-        ((Unkstruct_801202A0 *)a0)->unk2.u = ((Unkstruct_801202A0 *)a0)->unk2.u + 1;
-    }
-}
+#define SHARED_FN func_8017DA48
+#include "../shared/ov/cls_2b90244a0dab.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017DAB4
 #include "../shared/ov/cls_6f36e2136074.h"
@@ -2134,39 +2098,9 @@ void func_8017F9F4(s32 param_1)
 
    /* 0x20 bytes: m@0, t@0x14 */
 
-void func_8017FA1C(s32 param_1, s32 param_2)
-{
-    MTX_8017FA1C mtx;
-    s32 buf2[2];
-    s32 obj;
-
-    obj = ((Unkstruct_801202A0 *)param_1)->unk20.val;
-    ((Unkstruct_80175AB8_2 *)param_2)->unk1C.s = 0x50000000;
-
-    func_80017DC4((void *)(obj + 0x18), &mtx);
-    func_80017DF8((s16 *)(obj + 0x10), &mtx);
-
-    guess_CopyVec3HighHalves(param_1 + 4, buf2);
-    func_80017E68((void *)buf2, &mtx);
-    func_80017168((void *)param_2, &mtx);
-
-    mtx.t[0] += ((Unkstruct_801202A0 *)param_1)->unk38.h.unk38;
-    mtx.t[1] += ((Unkstruct_801202A0 *)param_1)->unk38.h.unk3A.s;
-    mtx.t[2] += ((Unkstruct_801202A0 *)param_1)->unk38.h.unk3C;
-    func_80017168((void *)param_2, &mtx);
-    func_80017E68((void *)buf2, &mtx);
-
-    mtx.t[0] += ((Unkstruct_801202A0 *)param_1)->unk38.h.unk3E.s;
-    mtx.t[1] += ((Unkstruct_801202A0 *)param_1)->unk38.h.unk40;
-    mtx.t[2] += ((Unkstruct_801202A0 *)param_1)->unk38.h.unk42.s;
-    func_80017168((void *)param_2, &mtx);
-    func_80017E68((void *)buf2, &mtx);
-
-    mtx.t[0] += ((Unkstruct_801202A0 *)param_1)->unk44.h.unk44;
-    mtx.t[1] += ((Unkstruct_801202A0 *)param_1)->unk44.h.unk46;
-    mtx.t[2] += ((Unkstruct_801202A0 *)param_1)->unk44.h.unk48;
-    func_80017168((void *)param_2, &mtx);
-}
+#define SHARED_FN func_8017FA1C
+#include "../shared/ov/cls_2fe902243a4f.h"
+#undef SHARED_FN
 
 
 void func_8017FB78(s32 *a0) {
@@ -3305,21 +3239,9 @@ void func_80181AD4(s32 param_1) {
 
 
 
-void func_80181BD4(s32 a0)
-{
-    extern MATRIX aD800AE620 __asm__("D_800AE620");
-    MATRIX m;
-    s32 vel[3];
-
-    m = aD800AE620;
-    vel[1] = 0;
-    vel[0] = 0;
-    vel[2] = 0xFFF20000;
-    RotMatrixY(*(s16 *)(((Unkstruct_801202A0 *)a0)->unk64->unk20.p + 0x12), &m);
-    ApplyMatrixLV((s32)&m, (s32)&vel[0], a0 + 0x10);
-    guess_RequestSound(0xB3F, 0);
-    func_8012AD44((s32 *)a0, 3);
-}
+#define SHARED_FN func_80181BD4
+#include "../shared/ov/cls_063aab9807ec.h"
+#undef SHARED_FN
 
 void func_80181C9C(void *a0) {
     D_80192EA4[CAST_SIGN(u16, (s32)a0, 0x2)]();
@@ -4091,32 +4013,9 @@ void func_80183318(s32 arg0)
     }
 }
 
-void func_80183360(void *a0) {
-    u16 in[3];
-    s16 out[2];
-
-    in[0] = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
-    in[1] = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
-    in[2] = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
-
-    ((void (*)(u16 *, s16 *))guess_WorldToScreenFlag)(in, out);
-
-    {
-        s32 v = out[0];
-        if (v < 0) {
-            v = -v;
-        }
-        if (v < 0xB5) {
-            v = out[1];
-            if (v < 0) {
-                v = -v;
-            }
-            if (v < 0xA1) {
-                guess_RequestSound(0x98A, 0);
-            }
-        }
-    }
-}
+#define SHARED_FN func_80183360
+#include "../shared/ov/cls_923b91381340.h"
+#undef SHARED_FN
 
 void func_801833EC(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unk2.s = 2;

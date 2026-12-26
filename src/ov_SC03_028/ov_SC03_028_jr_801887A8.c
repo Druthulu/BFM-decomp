@@ -1535,15 +1535,9 @@ void func_8018B390(void *a0) {
     func_80165718((s32)s0);
 }
 
-void func_8018B540(s32 a0)
-{
-    s32 s0 = a0;
-
-    func_8014BC44(s0, ((Unkstruct_80126B58 *)s0)->unkF2.s);
-    ((Unkstruct_80126B58 *)s0)->unk20.m->head.unk10.w.unk10.u = 0;
-    ((Unkstruct_80126B58 *)s0)->unkA8.u = 0x20;
-    ((void (*)(s32))func_80151664)(s0);
-}
+#define SHARED_FN func_8018B540
+#include "../shared/ov/cls_e3366abf02f6.h"
+#undef SHARED_FN
 
 void func_8018B588(void *a0) {
     D_80190EB4[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -1640,14 +1634,9 @@ join:
     func_80165718(param_1);
 }
 
-void func_8018B87C(s32 a0)
-{
-    s32 s0 = a0;
-    func_8014BC44(s0, ((Unkstruct_80126B58 *)s0)->unkF2.s);
-    ((Unkstruct_80126B58 *)s0)->unk20.m->head.unk10.w.unk10.u = 0;
-    ((Unkstruct_80126B58 *)s0)->unkA8.u = 0x20;
-    ((void (*)(s32))func_80151664)(s0);
-}
+#define SHARED_FN func_8018B87C
+#include "../shared/ov/cls_e3366abf02f6.h"
+#undef SHARED_FN
 
 void func_8018B8C4(void *a0) {
     D_80190EC4[((Unkstruct_80126B58 *)a0)->unk2.u]();

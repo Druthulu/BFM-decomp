@@ -267,43 +267,9 @@ void func_80186F9C(s32 a0, s32 a1, s32 a2) {
  * real TU's Blk20 { s32 w[8]; } and Vec32 { s32 vx, vy, vz, pad; } live. Local copies here;
  * integrator may drop these and reuse the TU's own (engine_types.h:472, :1098). */
 
-s32 func_80187118(s32 a0, s32 a1)
-{
-
-    u32 pos[3];
-    Vec32_80188AF4 out;
-    u8 rotIn[8];
-    u8 rotOut[8];
-    Blk20_80188AF4 m;
-
-    m = D_800AE620;
-    RotMatrixY(func_8012B864(a0), &m);
-    ApplyMatrixLV((s32)&m, a1, (s32)&out);
-
-    pos[0] = CAST_WIDTH(s32, a0, 0x4) + out.a;
-    pos[1] = CAST_WIDTH(s32, a0, 0x8) + out.b;
-    pos[2] = CAST_WIDTH(s32, a0, 0xC) + out.c;
-
-    {
-        u16 rix;
-        u16 roy;
-        u16 roz;
-        u16 riz;
-
-        rix = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3A.u;
-        roy = *((u16 *)&pos[1] + 1);
-        roz = *((u16 *)&pos[2] + 1);
-        *(u16 *)(rotIn + 0) = rix;
-        *(u16 *)(rotIn + 2) = CAST_ALIAS(u16, a0, 0x3E);
-        riz = CAST_ALIAS(u16, a0, 0x42);
-        *(u16 *)(rotOut + 0) = *((u16 *)&pos[0] + 1);
-        *(u16 *)(rotOut + 2) = roy;
-        *(u16 *)(rotOut + 4) = roz;
-        *(u16 *)(rotIn + 4) = riz;
-    }
-
-    return func_8012CEB0(&rotIn[0], &rotOut[0], 0);
-}
+#define SHARED_FN func_80187118
+#include "../shared/ov/cls_96f6177d2023.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8018723C

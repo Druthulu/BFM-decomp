@@ -555,11 +555,9 @@ void func_8015D414(int param_1)
 
 
 
-/* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_SC07_007 objdump */
-s32 func_8015D4E8(s16 *a0) {
-
-    D_80185804[((Unkstruct_8015D4E8 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8015D4E8
+#include "../shared/ov/cls_8642d275f7de.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8015D524
@@ -1019,11 +1017,9 @@ Ldefault:
 
 
 
-/* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_SC07_007 objdump */
-s32 func_8015EE08(Unkstruct_80126B58 *a0) {
-
-    D_801858C0[a0->unk2.u]();
-}
+#define SHARED_FN func_8015EE08
+#include "../shared/ov/cls_994662d153bd.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8015EE44.h"
@@ -1234,11 +1230,9 @@ void func_8015F448(s32 arg0) {
 
 
 
-/* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_SC07_007 objdump */
-s32 func_8015F7D4(s32 a0) {
-
-    D_80185908[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8015F7D4
+#include "../shared/ov/cls_ab8a37f91825.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8015F810.h"
@@ -1502,10 +1496,9 @@ void func_8016032C(void) {
 
 
 
-void func_8016039C(s32 *a0) {
-
-    D_801859B4[CAST_SIGN(u16, (s32)a0, 0x2)]();
-}
+#define SHARED_FN func_8016039C
+#include "../shared/ov/cls_ded56db28649.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_801603D8.h"
@@ -1655,11 +1648,9 @@ void func_801609B8(u16 *param_1) {
 
 
 
-/* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_SC07_007 objdump */
-s32 func_80160B34(Unkstruct_80126B58 *a0) {
-
-    D_801859C8[a0->unk2.u]();
-}
+#define SHARED_FN func_80160B34
+#include "../shared/ov/cls_32e938b99f20.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80160B70.h"
@@ -3881,20 +3872,7 @@ void func_801681FC(s32 param_1) {
     ((Unkstruct_801681FC_2 *)param_1)->unk2.s = ((Unkstruct_801681FC_2 *)param_1)->unk2.s + 1;
 }
 
-void func_8016829C(s32 a0) {
-    s32 *s0 = (s32 *)a0;
-    if ((((Unkstruct_80126B58 *)*(s32 *)(a0 + 0x34))->unk44.s & 0x2) == 0) {
-        ((void (*)(void))guess_FreeSmallObject)();
-    } else {
-        s16 v0 = ((Unkstruct_8011D030 *)a0)->unk24.w.unk2A.u - 1;
-        ((Unkstruct_8011D030 *)a0)->unk24.w.unk2A.u = v0;
-        if (v0 == 0) {
-            func_80166994(a0, 0, ((Unkstruct_8011D030 *)a0)->unk2C.i.lo.s, 0);
-            ((Unkstruct_8011D030 *)a0)->unk2.s = CAST_SIGN(u16, a0, 0x2) + 1;
-        }
-    }
-    (void)s0;
-}
+#include "../shared/ov/func_8016829C.h"
 
 #include "../shared/ov/func_80168328.h"
 
@@ -3912,18 +3890,7 @@ void func_80168430(s32 param_1) {
     ((Unkstruct_80168430_2 *)param_1)->unk2.s = ((Unkstruct_80168430_2 *)param_1)->unk2.s + 1;
 }
 
-void func_801684B4(s32 a0) {
-    if ((((Unkstruct_80126B58 *)*(s32 *)(a0 + 0x34))->unk44.s & 0x2) == 0) {
-        ((void (*)(void))guess_FreeSmallObject)();
-    } else {
-        s16 v0 = ((Unkstruct_8011D030 *)a0)->unk24.w.unk2A.u - 1;
-        ((Unkstruct_8011D030 *)a0)->unk24.w.unk2A.u = v0;
-        if (v0 == 0) {
-            func_80166994(a0, 0, 2, 0);
-            ((Unkstruct_8011D030 *)a0)->unk2.s = CAST_SIGN(u16, a0, 0x2) + 1;
-        }
-    }
-}
+#include "../shared/ov/func_801684B4.h"
 
 #include "../shared/ov/func_80168540.h"
 
@@ -4037,48 +4004,7 @@ void func_80168AA8(void *a0) {
 
 extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-void func_80168BDC(Unkstruct_8011D030 *param_1, s32 param_2, s32 param_3, s32 param_4)
-{
-    short mtx[16];
-    short vec[4];
-    Unkstruct_8011D030 *r;
-    u16 i;     /* loop counter, survives the call -> $s1 */
-    u16 tmp;    /* increment temp -> $v0 (the split-IV) */
-    KR_AS(void, func_800D2318)();
-    vec[0] = param_1->unk10.i.hi.s;
-    vec[1] = param_1->unk14.i.hi.s;
-    vec[2] = 0;
-    RotMatrixYXZ(vec, mtx);
-    vec[0] = 0;
-    if (param_1->unk2C.val.s < 0) {
-        vec[2] = -8;
-        vec[1] = -4;
-    } else {
-        vec[2] = 2;
-        vec[1] = -2;
-    }
-    ((void (*)(void *, void *, void *))ApplyMatrixSV)(mtx, vec, vec);
-    param_1->unk4.i.hi.s = param_1->unk4.i.hi.s + vec[0];
-    param_1->unk8.i.hi.s = param_1->unk8.i.hi.s + vec[1];
-    param_1->unkC.i.hi.s = param_1->unkC.i.hi.s + vec[2];
-    i = 0;
-    if ((short)param_4 > 0) {
-        do {
-            r = guess_SpawnSmallObject((unsigned short)param_2, param_1,
-                              (short)param_1->unk4.i.hi.s,
-                              (short)param_1->unk8.i.hi.s,
-                              (short)param_1->unkC.i.hi.s,
-                              (short)param_3, 0);
-            if (r != 0) {
-                r->unk10.i.hi.s = param_1->unk10.i.hi.s;
-                r->unk14.i.hi.s = param_1->unk14.i.hi.s;
-                r->unk18.i.hi.s = param_1->unk18.i.hi.s;
-            }
-            tmp = i + 1;
-            i = tmp;
-        } while ((short)tmp < (short)param_4);
-    }
-}
+#include "../shared/ov/func_80168BDC.h"
 
 
 
@@ -4088,48 +4014,7 @@ void func_80168BDC(Unkstruct_8011D030 *param_1, s32 param_2, s32 param_3, s32 pa
 #undef SHARED_FN
 
 extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
-void func_80168D94(int a0) {
-    int s1 = a0;
-    short v10[4];   /* sp+0x10 SVECTOR */
-    short v18[16];  /* sp+0x18 MATRIX_L48 */
-    short v38[16];  /* sp+0x38 MATRIX_L48 */
-    v10[0] = *(unsigned short *)(s1 + 0x12);
-    v10[1] = *(unsigned short *)(s1 + 0x16);
-    v10[2] = *(unsigned short *)(s1 + 0x1A);
-    RotMatrixYXZ(v10, v38);
-    if (((Unkstruct_8011D030 *)s1)->unk2C.val.s == 0) {
-        int r = rand();
-        v10[0] = (r & 0x7F) << 3;
-        v10[1] = (int)((unsigned int)(r & 0x7F00) >> 5) + 0xC00;
-    } else {
-        int r = rand();
-        v10[0] = ((r & 0x7F) << 3) + 0xE00;
-        v10[1] = (int)((unsigned int)(r & 0x7F00) >> 5) + 0xE00;
-    }
-    v10[2] = 0;
-    RotMatrixYXZ(v10, v18);
-    func_80048EAC(v38, v18);
-    v10[0] = 0;
-    v10[1] = 0;
-    v10[2] = 0x24;
-    ((void (*)(void *, void *, void *))ApplyMatrixSV)(v18, v10, v10);
-    {
-        s32 a = *(unsigned short *)(s1 + 0x6);
-        s32 b = *(unsigned short *)(s1 + 0xA);
-        *(unsigned short *)(s1 + 0x12) = v10[0];
-        *(unsigned short *)(s1 + 0x16) = v10[1];
-        {
-            s32 z = (unsigned short)v10[2];
-            s32 t = *(unsigned short *)(s1 + 0x2);
-            *(unsigned short *)(s1 + 0x10) = a;
-            *(unsigned short *)(s1 + 0x14) = b;
-            *(unsigned short *)(s1 + 0x18) = *(unsigned short *)(s1 + 0xE);
-            ((Unkstruct_8011D030 *)s1)->unk1C.s = 0;
-            *(unsigned short *)(s1 + 0x2) = t + 1;
-            *(unsigned short *)(s1 + 0x1A) = z;
-        }
-    }
-}
+#include "../shared/ov/func_80168D94.h"
 
 #include "../shared/ov/func_80168EC4.h"
 
@@ -4139,54 +4024,12 @@ void func_80168D94(int a0) {
 
 
 
-void func_8016901C(void *a0) {
-
-    D_80185F44[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8016901C
+#include "../shared/ov/cls_1bf1bfc39415.h"
+#undef SHARED_FN
 
 extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
-void func_80169058(s32 a0) {
-    s32 s1 = a0;
-    s16 v10[4];   /* sp+0x10 SVECTOR */
-    s16 v18[4];   /* sp+0x18 SVECTOR */
-    s16 v20[16];  /* sp+0x20 MATRIX_L48 */
-    s16 v40[16];  /* sp+0x40 MATRIX_L48 */
-    v10[0] = ((Unkstruct_8011D030 *)s1)->unk4.i.hi.u;
-    v10[1] = ((Unkstruct_8011D030 *)s1)->unk8.i.hi.u;
-    v10[2] = ((Unkstruct_8011D030 *)s1)->unkC.i.hi.u;
-    func_800D20C0(v10, v18, 1);
-    func_800D23D0(v18);
-    RotMatrixYXZ(v18, (void *)(s1 + 0x38));
-    v10[0] = ((Unkstruct_8011D030 *)s1)->unk10.i.hi.u;
-    v10[1] = ((Unkstruct_8011D030 *)s1)->unk14.i.hi.u;
-    v10[2] = ((Unkstruct_8011D030 *)s1)->unk18.i.hi.u;
-    RotMatrixYXZ(v10, v40);
-    if ((((Unkstruct_8011D030 *)s1)->unk2C.val.s & 0x2) == 0) {
-        s32 r = rand();
-        v10[0] = (r & 0x7F) << 3;
-        v10[1] = (((u32)(r & 0x7F00)) >> 5) + 0xC00;
-    } else {
-        s32 r = rand();
-        v10[0] = ((r & 0x7F) << 3) + 0xE40;
-        v10[1] = (((u32)(r & 0x7F00)) >> 5) + 0xE00;
-    }
-    v10[2] = 0;
-    RotMatrixYXZ(v10, v20);
-    func_80048EAC(v40, v20);
-    v10[0] = 0;
-    v10[1] = 0;
-    v10[2] = 0xA;
-    ((void (*)(void *, void *, void *))ApplyMatrixSV)(v20, v10, v10);
-    ((Unkstruct_8011D030 *)s1)->unk10.i.hi.u = v10[0];
-    ((Unkstruct_8011D030 *)s1)->unk14.i.hi.u = v10[1];
-    {
-        s32 c = ((Unkstruct_8011D030 *)s1)->unk2.u;
-        s32 z = (u16)v10[2];
-        ((Unkstruct_8011D030 *)s1)->unk1C.s = 0;
-        ((Unkstruct_8011D030 *)s1)->unk2.u = c + 1;
-        ((Unkstruct_8011D030 *)s1)->unk18.i.hi.u = z;
-    }
-}
+#include "../shared/ov/func_80169058.h"
 
 #include "../shared/ov/func_801691B8.h"
 
@@ -4201,37 +4044,7 @@ void func_801693CC(void *a0) {
 }
 
 extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
-void func_80169408(s32 a0) {
-    s32 s2 = a0;
-    s32 s1;
-    s16 v10[4];   /* sp+0x10 SVECTOR */
-    s16 out[4];   /* sp+0x18 SVECTOR */
-    s16 m[32];    /* sp+0x20 MATRIX_L48 (+ trailing reserve to 0x60 — matches target frame) */
-    if (CAST_WIDTH(s32, s2, 0x2C) == 0) {
-        s32 r = rand();
-        s1 = s2 + 0x38;
-        v10[0] = (r & 0x7F) << 5;
-        v10[1] = ((u32)(r & 0x7F00)) >> 3;
-        v10[2] = 0;
-        RotMatrixYXZ(v10, m);
-        func_80048EAC((void *)s1, m);
-        v10[0] = 0;
-        v10[1] = 0;
-        v10[2] = 2;
-        ((void (*)(void *, void *, void *))ApplyMatrixSV)(m, v10, v10);
-        ((Unkstruct_8011D030 *)s2)->unk10.i.hi.s = v10[0];
-        *(u16 *)(s2 + 0x16) = v10[1];
-        ((Unkstruct_8011D030 *)s2)->unk18.i.hi.s = v10[2];
-        v10[0] = *(u16 *)(s2 + 0x6);
-        v10[1] = CAST_SIGN(u16, s2, 0xA);
-        v10[2] = *(u16 *)(s2 + 0xE);
-        func_800D20C0(v10, out, 1);
-        func_800D23D0(out);
-        RotMatrixYXZ(out, (void *)s1);
-    }
-    do { func_80169584(s2); } while (0);
-    ((Unkstruct_8011D030 *)s2)->unk2.s = CAST_SIGN(u16, s2, 0x2) + 1;
-}
+#include "../shared/ov/func_80169408.h"
 
 #include "../shared/ov/func_8016951C.h"
 
@@ -4250,53 +4063,7 @@ void func_80169830(void *a0) {
 }
 
 extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
-void func_8016986C(s32 a0) {
-    s32 s1 = a0;
-    s16 v10[4];   /* sp+0x10 SVECTOR */
-    s16 v18[4];   /* sp+0x18 SVECTOR */
-    s16 v20[16];  /* sp+0x20 MATRIX_L48 */
-    s16 v40[16];  /* sp+0x40 MATRIX_L48 */
-    s32 v1;
-    s32 t;
-    v10[0] = ((Unkstruct_8011D030 *)s1)->unk4.i.hi.u;
-    v10[1] = ((Unkstruct_8011D030 *)s1)->unk8.i.hi.u;
-    v10[2] = ((Unkstruct_8011D030 *)s1)->unkC.i.hi.u;
-    func_800D20C0(v10, v18, 1);
-    func_800D23D0(v18);
-    RotMatrixYXZ(v18, (void *)(s1 + 0x38));
-    v10[0] = ((Unkstruct_8011D030 *)s1)->unk10.i.hi.u;
-    v10[1] = ((Unkstruct_8011D030 *)s1)->unk14.i.hi.u;
-    v10[2] = ((Unkstruct_8011D030 *)s1)->unk18.i.hi.u;
-    RotMatrixYXZ(v10, v40);
-    v1 = rand();
-    v10[0] = (v1 & 0x1FC) + 0x180;
-    if (((Unkstruct_8011D030 *)s1)->unk2C.val.s & 0x2) {
-        v10[1] = (((u32)(v1 & 0x7F00)) >> 6) + 0x200;
-    } else {
-        v10[1] = (((u32)(v1 & 0x7F00)) >> 6) + 0xC00;
-    }
-    v10[2] = 0;
-    RotMatrixYXZ(v10, v20);
-    func_80048EAC(v40, v20);
-    if ((((Unkstruct_8011D030 *)s1)->unk2C.val.s & 0x1) == 0) {
-        ((Unkstruct_8011D030 *)s1)->unk2C.val.s = 0xE00;
-    } else {
-        ((Unkstruct_8011D030 *)s1)->unk2C.val.s = 0xA00;
-    }
-    v10[0] = 0;
-    v10[1] = 0;
-    v10[2] = 0xA;
-    ((void (*)(void *, void *, void *))ApplyMatrixSV)(v20, v10, v10);
-    ((Unkstruct_8011D030 *)s1)->unk10.i.hi.u = v10[0];
-    ((Unkstruct_8011D030 *)s1)->unk14.i.hi.u = v10[1];
-    {
-        s32 tmp = ((Unkstruct_8011D030 *)s1)->unk2.u;
-        s32 z = (u16)v10[2];
-        ((Unkstruct_8011D030 *)s1)->unk1C.s = 0;
-        ((Unkstruct_8011D030 *)s1)->unk2.u = tmp + 1;
-        ((Unkstruct_8011D030 *)s1)->unk18.i.hi.u = z;
-    }
-}
+#include "../shared/ov/func_8016986C.h"
 
 #include "../shared/ov/func_801699D0.h"
 

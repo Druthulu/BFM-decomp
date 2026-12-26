@@ -361,7 +361,9 @@ Unkstruct_8011D030 *aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s
 
 /* guess_NextStep: lhu 0x2; addiu +1; sh 0x2; jr (sh in delay slot)
  * void form avoids a trailing andi v0,0xffff that a returned u16 value could force. */
-#include "../shared/ov/func_80146CA0.h"
+#define SHARED_FN guess_NextStep
+#include "../shared/ov/cls_981b4c9251c5.h"
+#undef SHARED_FN
 
 /* func_80146CB4: lhu 0x2; addiu -1; sh 0x2; jr (sh in delay slot)
  * void form avoids a trailing andi v0,0xffff that a returned u16 value could force. */

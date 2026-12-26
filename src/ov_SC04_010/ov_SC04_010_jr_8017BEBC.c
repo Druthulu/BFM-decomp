@@ -277,10 +277,9 @@ s32 func_8017D5DC(void* param_1)
 
 
 
-void func_8017D6C4(void *a0)
-{
-        ((Unkstruct_801202A0 *)a0)->unkFE.s = 0;
-    }
+#define SHARED_FN func_8017D6C4
+#include "../shared/ov/cls_208db74d4560.h"
+#undef SHARED_FN
 
 
 
@@ -398,12 +397,9 @@ void func_8017DA58(s32 a0) {
         ((void (*)(void))func_8017D6CC)();
     }
 
-void func_8017DB40(s32 arg0) {
-    if ((((Unkstruct_801202A0 *)arg0)->unk34.u == 0) && (func_80178970() != 0)) {
-        ((void (*)(s32))func_80178D18)(arg0);
-        ((Unkstruct_801202A0 *)arg0)->unk34.u = ((Unkstruct_801202A0 *)arg0)->unk34.u + 1;
-    }
-}
+#define SHARED_FN func_8017DB40
+#include "../shared/ov/cls_27f0c092209a.h"
+#undef SHARED_FN
 
 void func_8017DB9C(int param_1)
 {

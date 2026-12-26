@@ -531,11 +531,9 @@ void func_8015D414(int param_1)
 
 
 
-/* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_SC02_016 objdump */
-s32 func_8015D4E8(s16 *a0) {
-
-    D_80186D50[((Unkstruct_8015D4E8 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8015D4E8
+#include "../shared/ov/cls_bff9054a907d.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8015D524
@@ -769,11 +767,9 @@ void func_8015DF34(void *arg0) {
 
 
 
-/* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_SC02_016 objdump */
-s32 func_8015E1B8(Unkstruct_80126B58 *a0) {
-
-    D_80186DD0[a0->unk2.u]();
-}
+#define SHARED_FN func_8015E1B8
+#include "../shared/ov/cls_0583e60cdf60.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8015E1F4.h"
@@ -2629,9 +2625,9 @@ s32 func_80164E40(void) {
     return *(s32 *)p == 0;
 }
 
-void func_80164EA4(void *a0) {
-    D_8018709C[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80164EA4
+#include "../shared/ov/cls_5c028baf831e.h"
+#undef SHARED_FN
 
 
 

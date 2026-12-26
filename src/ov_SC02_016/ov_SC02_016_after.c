@@ -330,7 +330,9 @@ Unkstruct_8011D030 *aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s
 
 #include "../shared/ov/func_80146C98.h"
 
-#include "../shared/ov/func_80146CA0.h"
+#define SHARED_FN guess_NextStep
+#include "../shared/ov/cls_981b4c9251c5.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80146CB4.h"
 
@@ -1973,9 +1975,9 @@ extern void func_80153C18(void);  /* fleet canon: K&R empty prototype (engine_co
 
 #include "../shared/ov/func_80151C54.h"
 
-void func_80151D24(void *a0) {
-    D_8018619C[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80151D24
+#include "../shared/ov/cls_cbce2ea82c9a.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80151D60.h"
@@ -2107,9 +2109,9 @@ void func_801528B0(s32 arg0)
 
 #include "../shared/ov/func_80152AC8.h"
 
-void func_80152B6C(void *a0) {
-    D_8018621C[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80152B6C
+#include "../shared/ov/cls_ffe06e644d6e.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80152BA8.h"

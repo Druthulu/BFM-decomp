@@ -989,38 +989,9 @@ void func_8017F6D8(s32 arg0) {
     func_8017F700(arg0, &D_80193F64);
 }
 
-void func_8017F700(s32 a0, s32 a1)
-{
-    s32 p;
-    MTX_8017F700 mtx;
-    s16 buf[4];
-
-    p = CAST_WIDTH(s32, a0, 0x20);
-    *(s32 *)(a1 + 0x1c) = 0x50000000;
-
-    func_80017DC4((void *)(p + 0x18), &mtx);
-    func_80017DF8((s16 *)(p + 0x10), &mtx);
-    guess_CopyVec3HighHalves(a0 + 4, (s32 *)buf);
-    func_80017E68((void *)buf, &mtx);
-    func_80017168((void *)a1, &mtx);
-
-    mtx.t[0] += ((Unkstruct_80126948 *)a0)->unk38.s;
-    mtx.t[1] += ((Unkstruct_80126948 *)a0)->unk3A;
-    mtx.t[2] += CAST_WIDTH(s16, a0, 0x3c);
-    func_80017168((void *)a1, &mtx);
-    func_80017E68((void *)buf, &mtx);
-
-    mtx.t[0] += *(s16 *)(a0 + 0x3e);
-    mtx.t[1] += CAST_WIDTH(s16, a0, 0x40);
-    mtx.t[2] += *(s16 *)(a0 + 0x42);
-    func_80017168((void *)a1, &mtx);
-    func_80017E68((void *)buf, &mtx);
-
-    mtx.t[0] += CAST_WIDTH(s16, a0, 0x44);
-    mtx.t[1] += *(s16 *)(a0 + 0x46);
-    mtx.t[2] += CAST_WIDTH(s16, a0, 0x48);
-    func_80017168((void *)a1, &mtx);
-}
+#define SHARED_FN func_8017F700
+#include "../shared/ov/cls_2fe902243a4f.h"
+#undef SHARED_FN
 
 
 void func_8017F85C(s32 *a0) {
@@ -6046,9 +6017,9 @@ extern void func_800599B8(u16 *, s32 *);
 #undef SHARED_FN
 
 
-void func_80187698(void *a0) {
-        ((Unkstruct_801202A0 *)a0)->unkFE.s = 0;
-    }
+#define SHARED_FN func_80187698
+#include "../shared/ov/cls_208db74d4560.h"
+#undef SHARED_FN
 
 
 void func_801876A0(s32 a0) {
@@ -9566,9 +9537,9 @@ void func_8018CE0C(void *a0)
 /* guess_NextStep_11: advances a state machine's step counter (s16 at +0x2) by one
  * Confidence medium, xref chain: +0x2 += 1; guess_SetState writes the state at +0x0 and resets this counter to 0; state set-up handlers end with it
  * Names ledger: config/names.tsv guess_NextStep_11 */
-void guess_NextStep_11(void *a0) {
-        ((Unkstruct_801202A0 *)a0)->unk2.s += 1;
-    }
+#define SHARED_FN guess_NextStep_11
+#include "../shared/ov/cls_981b4c9251c5.h"
+#undef SHARED_FN
 
 
 #include "common.h"
@@ -11354,92 +11325,9 @@ int func_8018F658(short *pos, int a1, int a2) {
 
    /* 0x20 bytes */
 
-void func_8018F734(s16 *arg0)
-{
-    extern s32 RotTransPers4(void *, void *, void *, void *,
-                             s32 *, s32 *, s32 *, s32 *, s32 *, s32 *);
-
-    SV_1A30_8018F734 v[4];        /* sp+0x28 */
-    MTX_1A30_8018F734 mtx;        /* sp+0x48 */
-    s32 opz;             /* sp+0x68 */
-    s32 flag;            /* sp+0x6C */
-
-    u32 *ot;
-    u32 *otp;
-    u8 *poly;
-    u8 *q;
-    void *mp;
-    u16 len;
-    u32 otz;
-    register u32 qt __asm__("$4");   /* §17 pin — kills the birthing boost AND  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t3_tus1) wall:sched1-order
-                                        keeps the $a0/$a1 pair in target order */
-
-    ot = (u32 *)&D_800A6610[(aD800B9A02) << 14];
-    len = CAST_MISALIGNED(u16, arg0, 3);
-    if (len == 0) {
-        return;
-    }
-
-    v[0].vx = 0;
-    v[0].vy = -(*(u16 *)(arg0 + 0xC) >> 1);
-    v[0].vz = 0;
-    v[1].vx = 0;
-    v[1].vy = *(u16 *)(arg0 + 0xC) >> 1;
-    v[1].vz = 0;
-    v[2].vx = len;
-    v[2].vy = -(CAST_MISALIGNED(u16, arg0, 0xD) >> 1);
-    v[2].vz = 0;
-    v[3].vx = len;
-    v[3].vy = CAST_MISALIGNED(u16, arg0, 0xD) >> 1;
-    v[3].vz = 0;
-
-    mp = &mtx;
-    RotMatrixZYX((s32)(arg0 + 4), (s32)mp);
-
-    mtx.t[0] = arg0[0];
-    mtx.t[1] = arg0[1];
-    mtx.t[2] = arg0[2];
-
-    poly = (u8 *)func_80010A08(0x24);
-    LOWU(((Unkstruct_8018F734 *)poly)->r0) = *(u32 *)(arg0 + 8);
-    LOWU(((Unkstruct_8018F734 *)poly)->r1) = *(u32 *)(arg0 + 8);
-    LOWU(((Unkstruct_8018F734 *)poly)->r2) = CAST_MISALIGNED(u32, arg0, 0xA);
-    LOWU(((Unkstruct_8018F734 *)poly)->r3) = CAST_MISALIGNED(u32, arg0, 0xA);
-    poly[3] = 8;        /* setlen(poly, 8)  */
-    poly[7] = 0x38;     /* setcode POLY_G4  */
-
-    func_80017E8C(mp);
-
-    otz = RotTransPers4(&v[0], &v[1], &v[2], &v[3],
-                        (s32 *)(poly + 0x08), (s32 *)(poly + 0x10),
-                        (s32 *)(poly + 0x18), (s32 *)(poly + 0x20),
-                        &opz, &flag);
-
-    if ((flag & 0xFFFFEFFF) != 0) {
-        return;
-    }
-    otz = otz + 1;
-    if (otz >= 0x1000) {
-        return;
-    }
-
-    otp = (u32 *)((otz << 2) + (u32)ot);
-
-    /* addPrim(otp, poly) */
-    ((Unkstruct_8018F734 *)poly)->tag = (((Unkstruct_8018F734 *)poly)->tag & 0xFF000000) | (*otp & 0xFFFFFF);
-    *otp = (*otp & 0xFF000000) | ((u32)poly & 0xFFFFFF);
-
-    if (CAST_MISALIGNED(u32, arg0, 0xE) & 0x40000000) {
-        poly[7] |= 2;                       /* semi-transparent */
-        q = (u8 *)func_80010A08(8);
-        q[3] = 1;                           /* setlen(q, 1) */
-        qt = *(u32 *)q;
-        *(u32 *)(q + 4) = ((CAST_MISALIGNED(u32, arg0, 0xE) >> 23) & 0x60) | 0xE1000200;
-        /* addPrim(otp, q) */
-        *(u32 *)q = (qt & 0xFF000000) | (*otp & 0xFFFFFF);
-        *otp = (*otp & 0xFF000000) | ((u32)q & 0xFFFFFF);
-    }
-}
+#define SHARED_FN func_8018F734
+#include "../shared/ov/cls_359ef9c3a7ce.h"
+#undef SHARED_FN
 
 void func_8018F984(void *a0) {
     D_801EBE38[((Unkstruct_80126B58 *)a0)->unk2.u]();

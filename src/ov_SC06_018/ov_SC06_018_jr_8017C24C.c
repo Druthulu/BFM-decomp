@@ -58,7 +58,9 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
 #include "../shared/ov/func_8017C24C__t67f11bf2.h"
 
 
-#include "../shared/ov/func_8017D12C__79ff9481.h"
+#define SHARED_FN func_8017D12C
+#include "../shared/ov/cls_79ff94814358.h"
+#undef SHARED_FN
 
 void func_8017D14C(void *a0) {
     D_80197048[((Dst *)a0)->unk15]();
@@ -3296,17 +3298,9 @@ void func_80182EA8(s32 arg0) {
 
 
 
-void func_8018312C(param_1)
-s32 param_1;
-{
-  int p;
-  ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.s = 0;
-  ((Unkstruct_801202A0 *)param_1)->unkFC.s = 0x1e;
-  p = ((Unkstruct_801202A0 *)param_1)->unkCC.val;
-  ((Unkstruct_801202A0 *)p)->unk5C.h.unk5C.s = 0;
-  p = ((Unkstruct_801202A0 *)param_1)->unkD0.val;
-  ((Unkstruct_801202A0 *)p)->unk5C.h.unk5C.s = 0;
-}
+#define SHARED_FN func_8018312C
+#include "../shared/ov/cls_0068bc438753.h"
+#undef SHARED_FN
 
 void func_8018314C(s32 a0) {
     s32 pad[4];

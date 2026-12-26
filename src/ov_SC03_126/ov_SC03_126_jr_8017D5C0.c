@@ -174,12 +174,7 @@ extern s32 D_80126E60;
 
 #include "../shared/ov/func_8017EF4C__34215dc7.h"
 
-void func_8017EF6C(void) {
-
-    D_80126942 = -0xC1;
-    D_80126944 = 0;
-    ((void (*)(void))func_8017EFA0)();
-}
+#include "../shared/ov/func_8017EF6C__60be554c.h"
 
 /* $v0 at exit: lh $v0, 0x3C($sp) at ov_SC02_011:0x8018A5C0; no byte-neutral return: `return 0;` moved `lh v1,60(sp)` at +0x188, ov_SC03_126 objdump */
 s32 func_8017EFA0(s32 param_1)

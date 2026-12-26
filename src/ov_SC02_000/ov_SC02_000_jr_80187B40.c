@@ -1195,16 +1195,9 @@ void func_8018A2A0(void) {
 }
 
 
-void func_8018A3C8(void *arg0) {
-    s32 i;
-
-    ((Ctl_8018A550 *)arg0)->f0.h.hi = 0;
-    ((Ctl_8018A550 *)arg0)->f0.h.lo = 0;
-    for (i = 0; i < 8; i++) {
-        ((s16 *)arg0)[2 + i] = 0;
-        ((s32 *)arg0)[5 + i] = 0;
-    }
-}
+#define SHARED_FN func_8018A3C8
+#include "../shared/ov/cls_2b9622e6587e.h"
+#undef SHARED_FN
 
 
 
@@ -1248,34 +1241,9 @@ s32 func_8018A440(s16 id, void *rec, s16 x, s16 y, u8 p)
 
 #include "common.h"
 
-void func_8018A550(Ctl_8018A550 *ctl, Rec_8018A550 *rec)
-{
-    s32 i;
-    Unkstruct_800B5BD8 *m;
-    s16 v;
-    u16 t;
-
-    do {
-        for (i = 0; i < 8; i++) {
-            if (ctl->unk14.v0.slots[i] == 0) {
-                break;
-            }
-        }
-        m = (Unkstruct_800B5BD8 *)((s32 (*)(s32, s32))func_8001D074)(0x7E, 0x100);
-        if (m != 0) {
-            ((void (*)(Unkstruct_800B5BD8 *, s32))func_8001CD04)(m, rec->fC);
-            m->head.unk4.u |= 0xF0000000;
-            v = rec->f6;
-            m->head.unk18.w.unk1C.s = v;
-            m->head.unk18.w.unk1A.s = v;
-            m->head.unk18.w.unk18.s = v;
-            ctl->unk14.v0.slots[i] = m;
-            ctl->ids[i] = rec->f4;
-        }
-        t = rec->f0;
-        rec++;
-    } while (t != 0xFF);
-}
+#define SHARED_FN func_8018A550
+#include "../shared/ov/cls_5e1df1f13813.h"
+#undef SHARED_FN
 
 
 

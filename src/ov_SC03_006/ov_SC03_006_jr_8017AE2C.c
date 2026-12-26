@@ -1123,49 +1123,13 @@ void func_8017CC90(void *a0) {
 
 extern void func_800D23D0(void *a0);
 
-void func_8017CE8C(s32 a0) {
-    s32 v0;
-    s32 *s0_ptr;
-    u16 sp[8];
+#define SHARED_FN func_8017CE8C
+#include "../shared/ov/cls_efc4ec9f7e85.h"
+#undef SHARED_FN
 
-    s0_ptr = CAST_SIGN(s32 *, a0, 0xDC);
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
-    ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
-    if (v0 == 0) {
-        return;
-    }
-
-    guess_InitModelObject(v0, s0_ptr[1]);
-    guess_StartActorSequence(a0, (void *)s0_ptr[2]);
-
-    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0;
-    ((Unkstruct_801202A0 *)a0)->unk58.s = 0;
-
-    sp[0] = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
-    sp[1] = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
-    sp[2] = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
-
-    func_800D20C0(&sp[0], &sp[4], 0);
-    func_800D23D0(&sp[4]);
-
-    ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = sp[5] + 0x800;
-    CAST_SIGN(u16, a0, 0x2) += 1;
-}
-
-void func_8017CF40(s32 a0) {
-    s32 ptr1 = ((Unkstruct_801202A0 *)a0)->unkD0.val;
-    s32 ptr2 = ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val;
-    s16 val = ((Unkstruct_800B5BD8 *)ptr1)->head.unk18.w.unk1A.u - 0xC0;
-
-    ((Unkstruct_800B5BD8 *)ptr1)->head.unk18.w.unk1A.u = val;
-    ((Unkstruct_800B5BD8 *)ptr1)->head.unk18.w.unk18.s = val;
-
-    if (val < 0) {
-        ((Unkstruct_800B5BD8 *)ptr1)->head.unk0.s = 0;
-        func_80178B18(a0, *(s32 *)(ptr2 + 0xC));
-        ((Unkstruct_801202A0 *)a0)->unk2.u = ((Unkstruct_801202A0 *)a0)->unk2.u + 1;
-    }
-}
+#define SHARED_FN func_8017CF40
+#include "../shared/ov/cls_2b90244a0dab.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017CFAC
 #include "../shared/ov/cls_6f36e2136074.h"
@@ -2082,16 +2046,9 @@ void func_8017EC94(s32 a0) {
     func_80171990((u8 *)a0);
 }
 
-void func_8017ECD4(arg0)
-void *arg0;
-{
-    if (((Unkstruct_80126B58 *)arg0)->unkB8.u & 0x4000) {
-        ((Unkstruct_80126B58 *)arg0)->unk44.s |= 0x20000;
-        guess_SpawnObject(0x16, (s32)arg0, 0, -0x80, -0x10, 0, 0, 0);
-        guess_PlaySoundUnlessSkipped(0x7BC);
-        func_80171990((u8 *)arg0);
-    }
-}
+#define SHARED_FN func_8017ECD4
+#include "../shared/ov/cls_fd3b1917a08d.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017ED50
@@ -2116,12 +2073,9 @@ s32 func_8017EDE0(void)
  do { } while (new_var2); do { } while (0);
 }
 
-    s32 func_8017EDFC(void) {
-    /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
-       LATER function in this TU, which blocks a byte-true decl of a different type.
-       Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-        return D_80126B0C;
-    }
+#define SHARED_FN func_8017EDFC
+#include "../shared/ov/cls_bbfea9829765.h"
+#undef SHARED_FN
 
     void func_8017EE0C(void *a0) {
         D_8019057C[((Ent_80164930_80164930 *)a0)->unk2.u]();
@@ -5372,22 +5326,9 @@ void func_80185254(s32 a0) {
 }
 
 
-void func_801852C8(void *a0)
-{
-    s32 a1;
-    s32 b;
-    u16 v1;
-
-    a1 = ((Unkstruct_801202A0 *)a0)->unk20.val;
-    v1 = ((Unkstruct_8001C9D0 *)a1)->head.unk2C.u;
-    if (v1 & 0x10) {
-        ((Unkstruct_8001C9D0 *)a1)->head.unk2C.u = v1 & 0xFFEF;
-        b = ((Unkstruct_801202A0 *)a0)->unk20.val;
-        ((Unkstruct_8001C9D0 *)b)->head.unk18.w.unk1C.u = 0x1000;
-        ((Unkstruct_8001C9D0 *)b)->head.unk18.w.unk1A.u = 0x1000;
-        ((Unkstruct_8001C9D0 *)b)->head.unk18.w.unk18.u = 0x1000;
-    }
-}
+#define SHARED_FN func_801852C8
+#include "../shared/ov/cls_68c8e4512caf.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_80185304
@@ -6652,10 +6593,9 @@ void func_80187060(void *arg0) {
     }
 }
 
-    void func_80187180(void * arg0) {
-        ((Unkstruct_801202A0 *)arg0)->unk2.s = 2;
-        ((void (*)(s32))guess_FreeActor)(((Unkstruct_801202A0 *)arg0)->unkCC.val);
-    }
+#define SHARED_FN func_80187180
+#include "../shared/ov/cls_d43aa6bd9c33.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_801871AC
@@ -6677,12 +6617,9 @@ void func_801871CC(void *a0) {
 
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
-void func_8018720C(void * arg0) {
-    s32 temp_v0;
-
-    temp_v0 = ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val;
-    ((void (*)(s32 *, s32))func_8014ADA8)((s32 *)&guess_g_PlayerActor, ((Unkstruct_8017DF78 *)temp_v0)->unkC);
-}
+#define SHARED_FN func_8018720C
+#include "../shared/ov/cls_7d0cdae03069.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80187240
 #include "../shared/ov/cls_823efd3d5ca7.h"
@@ -7576,42 +7513,9 @@ void func_80188978(s32 a0, s32 a1, s32 a2) {
  * real TU's Blk20 { s32 w[8]; } and Vec32 { s32 vx, vy, vz, pad; } live. Local copies here;
  * integrator may drop these and reuse the TU's own (engine_types.h:472, :1098). */
 
-s32 func_80188AF4(s32 a0, s32 a1) {
-
-    u32 pos[3];
-    Vec32_80188AF4 out;
-    u8 rotIn[8];
-    u8 rotOut[8];
-    Blk20_80188AF4 m;
-
-    m = D_800AE620;
-    RotMatrixY(func_8012B864(a0), &m);
-    ApplyMatrixLV((s32)&m, a1, (s32)&out);
-
-    pos[0] = CAST_WIDTH(s32, a0, 0x4) + out.a;
-    pos[1] = CAST_WIDTH(s32, a0, 0x8) + out.b;
-    pos[2] = CAST_WIDTH(s32, a0, 0xC) + out.c;
-
-    {
-        u16 rix;
-        u16 roy;
-        u16 roz;
-        u16 riz;
-
-        rix = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3A.u;
-        roy = *((u16 *)&pos[1] + 1);
-        roz = *((u16 *)&pos[2] + 1);
-        *(u16 *)(rotIn + 0) = rix;
-        *(u16 *)(rotIn + 2) = CAST_ALIAS(u16, a0, 0x3E);
-        riz = CAST_ALIAS(u16, a0, 0x42);
-        *(u16 *)(rotOut + 0) = *((u16 *)&pos[0] + 1);
-        *(u16 *)(rotOut + 2) = roy;
-        *(u16 *)(rotOut + 4) = roz;
-        *(u16 *)(rotIn + 4) = riz;
-    }
-
-    return func_8012CEB0(&rotIn[0], &rotOut[0], 0);
-}
+#define SHARED_FN func_80188AF4
+#include "../shared/ov/cls_96f6177d2023.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80188C18
 #include "../shared/ov/cls_576fc6777695.h"

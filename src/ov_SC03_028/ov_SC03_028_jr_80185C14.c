@@ -1418,13 +1418,9 @@ void func_80188238(s32 *a0)
     }
 }
 
-/* $v0 at exit: result of func_801292C8 or addiu $v0, $v0, -0x1 at ov_SC02_026:0x80182A38; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x28, ov_SC03_028 objdump */
-    s32 func_8018828C(s32 arg0) {
-        ((Unkstruct_8011DB30 *)arg0)->unk1C.s -= 1;
-        if (((Unkstruct_8011DB30 *)arg0)->unk1C.s == 0) {
-            ((void (*)(void))func_801292C8)();
-        }
-    }
+#define SHARED_FN func_8018828C
+#include "../shared/ov/cls_61a817931067.h"
+#undef SHARED_FN
 
 
 #include "common.h"

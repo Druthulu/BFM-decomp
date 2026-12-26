@@ -767,11 +767,9 @@ void func_8015DF34(void *arg0) {
 
 
 
-/* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_SC03_030 objdump */
-s32 func_8015E1B8(Unkstruct_80126B58 *a0) {
-
-    D_801847A0[a0->unk2.u]();
-}
+#define SHARED_FN func_8015E1B8
+#include "../shared/ov/cls_9b75a612126e.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8015E1F4.h"
@@ -2946,9 +2944,9 @@ void func_80165E2C(u16 *arg0) {
 
 #include "../shared/ov/func_801665B4.h"
 
-void func_80166618(void *a0) {
-    D_80184DFC[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80166618
+#include "../shared/ov/cls_41fd38522583.h"
+#undef SHARED_FN
 
 void func_80166654(void *a0) {
     D_80184E0C[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -4066,9 +4064,9 @@ L3:
         if ((s16)t < 2) goto L3;
 }
 
-void func_8016A700(void *a0) {
-    D_80184F70[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8016A700
+#include "../shared/ov/cls_8f197866a08a.h"
+#undef SHARED_FN
 
 
 // Seed for func_8016A73C (ov_SC01_077 exemplar). Overlay-local struct guessed.

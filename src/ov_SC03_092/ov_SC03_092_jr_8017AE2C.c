@@ -1042,9 +1042,9 @@ void func_8017CABC(s32 param_1) {
 
 #include "../shared/ov/func_8017CC80__f0c4b97d.h"
 
-void func_8017CD14(void *a0) {
-    D_80188768[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017CD14
+#include "../shared/ov/cls_c61163730fed.h"
+#undef SHARED_FN
 
 
 

@@ -3,13 +3,13 @@
 void func_8016829C(Unkstruct_8011D030 *a0) {
     s32 *s0 = (s32 *)a0;
     if ((a0->unk34.pl->unk44.s & 0x2) == 0) {
-        KR_AS(s32, guess_FreeSmallObject)();
+        ((void (*)(void))guess_FreeSmallObject)();
     } else {
         s16 v0 = a0->unk24.w.unk2A.u - 1;
-        a0->unk24.w.unk2A.s = v0;
+        a0->unk24.w.unk2A.u = v0;
         if (v0 == 0) {
             func_80166994(a0, 0, a0->unk2C.i.lo.s, 0);
-            a0->unk2.s = a0->unk2.u + 1;
+            a0->unk2.u = a0->unk2.u + 1;
         }
     }
     (void)s0;

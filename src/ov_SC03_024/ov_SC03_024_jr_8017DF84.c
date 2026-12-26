@@ -2076,42 +2076,9 @@ void func_80181BA0(void *arg0) {
  * so this body remaps to those overlays unchanged.
  */
 
-void func_80181C5C(void *arg0)
-{
-    s32 a0 = (s32)arg0;
-    Src_80016C28 prim;
-    s32 tail[1]; /* T21.c18: frame tail of the 0x38 request (never touched) */
-    Src_80016C28 *q;
-    u16 *p;
-    u16 dx, dy;
-    s32 i;
-
-    q = &prim;
-    p = *(u16 **)(a0 + 0x0);
-    dx = ((Unkstruct_80181C5C *)a0)->unk12.u;
-    dy = ((Unkstruct_80181C5C *)a0)->unk14.u;
-    i = 0;
-
-    prim.unk0.v0.v[0].vz = 3;
-    prim.unk20.v0.unk20.v0.rgb0.s = prim.unk20.v0.unk24.v0.rgb1.s = ((Unkstruct_80181C5C *)a0)->unk4;
-    prim.unk20.v0.unk28.v0.rgb2.s = ((Unkstruct_80181C5C *)a0)->unk8;
-    prim.unk20.v0.unk2C.v0.rgb3.s = 0;
-    prim.flags.s = 0x50000000;
-
-    do {
-        q->unk0.v0.v[0].vx = p[0] + dx;
-        q->unk0.v0.v[0].vy = p[1] + dy;
-        q->unk0.v0.v[1].vx = p[2] + dx;
-        q->unk0.v0.v[1].vy = p[3] + dy;
-        q->unk0.v0.v[2].vx = p[4] + dx;
-        q->unk0.v0.v[2].vy = p[5] + dy;
-        q->unk0.v0.v[3].vx = p[6] + dx;
-        q->unk0.v0.v[3].vy = p[7] + dy;
-        func_80017714(q);
-        p += 8;
-        i++;
-    } while (i < 3);
-}
+#define SHARED_FN func_80181C5C
+#include "../shared/ov/cls_6a956abc8488.h"
+#undef SHARED_FN
 
 void func_80181D74(void *a0) {
     D_8018B10C[((Unkstruct_80126B58 *)a0)->unk2.u]();

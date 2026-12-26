@@ -205,13 +205,9 @@ void func_8017F920(s32 a0) {
 #undef SHARED_FN
 
 
-void func_8017FE88(s32 arg0)
-{
-    if (((Unkstruct_801202A0 *)arg0)->unk74 != 0) {
-        ((Unkstruct_801202A0 *)arg0)->unk2.u = 1;
-        ((Unkstruct_801202A0 *)arg0)->unk1C.s = 1;
-    }
-}
+#define SHARED_FN func_8017FE88
+#include "../shared/ov/cls_d92eb9e15e10.h"
+#undef SHARED_FN
 
 
 

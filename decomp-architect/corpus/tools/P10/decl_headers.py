@@ -1865,9 +1865,10 @@ def remap_row(row, lines, files, count, lost):
     return "\t".join(cells)
 
 
-def remap_kept(rows, lines, head, count, lost):
+def remap_kept(rows, lines, head, count, lost, since="9"):
     """The latest S and T rows (raw jsonl) whose KEPT sites are matched by line and moved, again with today's lines. What type_census reads:
-    a REINTERP site of any row, and every kept site of a T row. A row already carried from this HEAD is left alone."""
+    a REINTERP site of any row, and every kept site of a T row. A row already carried from this HEAD is left alone, and so is one share_body
+    re-keyed to a shared header after `since` (HEAD's commit time): it was written against these lines (3.45 T35)."""
     last = {}
     for raw in rows:
         m = re.match(r'.{0,400}?"tu": "([^"]+)"', raw)
@@ -1878,6 +1879,8 @@ def remap_kept(rows, lines, head, count, lost):
     for (rung, tu, unit), r in sorted(last.items(), key=lambda x: tuple(map(str, x[0]))):
         key = "sites" if rung == "S" else "kept_sites"
         if r.get("remap") == head or (rung == "T" and r.get("verdict") != "IDENTICAL"):
+            continue
+        if str(r.get("label", "")).startswith("rekey_") and r.get("ts", "") > since:
             continue
         sites, moved = [], 0
         for e in r.get(key) or []:
@@ -1956,7 +1959,8 @@ def run_remap(root, apply=False, say=print):
     if (root / RESTRUCT).is_file():
         count, bad = collections.Counter(), []
         with open(root / RESTRUCT) as f:
-            rows = remap_kept(f, lines, git("rev-parse", "HEAD").strip()[:12], count, bad)
+            rows = remap_kept(f, lines, git("rev-parse", "HEAD").strip()[:12], count, bad,
+                              git("log", "-1", "--date=format-local:%Y-%m-%d %H:%M:%S", "--format=%cd").strip())
         say(f"  {RESTRUCT}: rows {len(rows)} to append; line-matched sites moved {count['moved']}, not carried {len(bad)}")
         lost += [(RESTRUCT, "", *x) for x in bad]
         total += len(rows)

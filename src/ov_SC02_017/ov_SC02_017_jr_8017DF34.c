@@ -1159,9 +1159,9 @@ s32 func_80180610(void) {
     return count;
 }
 
-void func_8018068C(void *a0) {
-    D_8018E368[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8018068C
+#include "../shared/ov/cls_c04f4208e728.h"
+#undef SHARED_FN
 
 
 #include "common.h"

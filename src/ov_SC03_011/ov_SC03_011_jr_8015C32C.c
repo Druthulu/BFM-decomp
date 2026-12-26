@@ -532,11 +532,9 @@ void func_8015D414(int param_1)
 
 
 
-/* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_SC03_011 objdump */
-s32 func_8015D4E8(s16 *a0) {
-
-    D_80183B3C[((Unkstruct_8015D4E8 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8015D4E8
+#include "../shared/ov/cls_ad2ce498c39a.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8015D524
@@ -968,11 +966,9 @@ Ldefault:
 
 
 
-/* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_SC03_011 objdump */
-s32 func_8015EE08(Unkstruct_80126B58 *a0) {
-
-    D_80183BF8[a0->unk2.u]();
-}
+#define SHARED_FN func_8015EE08
+#include "../shared/ov/cls_1251112daaa6.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8015EE44.h"
@@ -1429,10 +1425,9 @@ void func_801602A4(s32 *a0) {
 
 
 
-void func_8016039C(s32 *a0) {
-
-    D_80183CEC[CAST_SIGN(u16, (s32)a0, 0x2)]();
-}
+#define SHARED_FN func_8016039C
+#include "../shared/ov/cls_f13de8a1bddd.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_801603D8.h"
@@ -2938,9 +2933,9 @@ void func_80166018(void *a0) {
 
 #include "../shared/ov/func_801663A4.h"
 
-void func_801663FC(void *a0) {
-    D_80184150[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_801663FC
+#include "../shared/ov/cls_15c41122cab9.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80166438.h"
@@ -3749,9 +3744,9 @@ void func_80168828(Unkstruct_8011D030 *param_1)
     }
 }
 
-void func_801689D8(void *a0) {
-    D_80184264[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_801689D8
+#include "../shared/ov/cls_af8bac6a4e32.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80168A14.h"
@@ -3809,9 +3804,9 @@ void func_801693CC(void *a0) {
 
 #include "../shared/ov/func_801696D8.h"
 
-void func_80169830(void *a0) {
-    D_8018428C[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80169830
+#include "../shared/ov/cls_068c05a94a52.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8016986C.h"

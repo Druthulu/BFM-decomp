@@ -121,27 +121,7 @@ s32 func_8017390C(void *a0) {
 
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
-void func_80173A60(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg5)
-{
-    s32 *s1 = &guess_g_PlayerActor;
-    s32 v0;
-
-    if (a2 != 0) {
-        D_80127508 = ((s32 (*)(s32, s32, s32))func_8014C118)((s32)s1, a2, (s16)a3);
-    } else {
-        D_80127508 = 0;
-    }
-
-    v0 = s1[8];
-    __builtin_memcpy(&D_80126B30, arg5, 8);
-    (*(s16 *)&D_80126B38) = a0;
-    D_80126B3A = a1;
-    D_80126B3C = *(u16 *)(v0 + 0x12);
-    func_80174684((void *)func_80173B4C);
-    D_8011F9C8 = 0;
-    D_80126938 = 0;
-    D_8012750C = 0;
-}
+#include "../shared/ov/func_80173A60.h"
 
 s32 func_80173B4C(void *a0) {
     return D_8018A13C[((Unkstruct_801727D0_3 *)a0)->unk214.u](a0);
@@ -269,7 +249,9 @@ s32 func_801747CC(void *a0) {
     return D_8018A180[((Unkstruct_801727D0_3 *)a0)->unk214.u](a0);
 }
 
-#include "../shared/ov/func_80174808.h"
+#define SHARED_FN func_80174808
+#include "../shared/multi/cls_0e3d12a08721.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017481C.h"
 
@@ -363,40 +345,7 @@ void func_80174BF4(void * arg0)
 
 #include "../shared/ov/func_80174C80.h"
 
-/* $v0 at exit: lh $v0, 0x3C($sp) at ov_MAIN_012:0x80174E74; no byte-neutral return: `return 0;` moved `lh v1,60(sp)` at +0x1C4, ov_SC01_077 objdump */
-s32 func_80174CB0(Unkstruct_80126948 *param_1, s32 param_2)
-{
-
-    s16 *pv = &guess_g_CameraFollowPos;
-    MATRIX mtx;
-    SVECTOR vec;
-    SVECTOR out;
-    param_1->unk8.v0.unk8 = (s16)((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)param_1->unk8.v1.unk0, (s32)param_1->unkC.v0.unkC.i.lo, 4);
-    param_1->unk10.val = (s16)((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)param_1->unk10.i.lo, (s32)param_1->unk14.v1.unk0, 4);
-    param_1->unk18.s = ((s16 (*)(s32, s32, s32))func_80012ABC)((s32)param_1->unk18.s, (s32)param_1->unk20.s, 4);
-    param_1->unk1A.s = ((s16 (*)(s32, s32, s32))func_80012ABC)((s32)param_1->unk1A.s, (s32)param_1->unk22.s, 4);
-    param_1->unk1C.s = ((s16 (*)(s32, s32, s32))func_80012ABC)((s32)param_1->unk1C.s, (s32)param_1->unk24.s, 4);
-    param_1->unk28 = ((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)param_1->unk28, (s32)param_1->unk2E, 0x10);
-    param_1->unk2A = ((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)param_1->unk2A, (s32)param_1->unk30, 0x10);
-    param_1->unk2C = ((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)param_1->unk2C, (s32)param_1->unk32, 0x10);
-    { s32 *q = &param_1->unk3C.w.unk48; *q = (s32)param_1->unk28 + (s32)*pv; }
-    { s32 *q = &param_1->unk3C.w.unk4C; *q = (s32)param_1->unk2A + (s32)D_80126942; }
-    param_1->unk3C.w.unk50 = (s32)param_1->unk2C + (s32)D_80126944;
-    func_80013F3C((s32)&mtx);
-    func_800123F0((s32)&mtx, (s32)param_1->unk1C.s);
-    func_80012558((s32)&mtx, ((s32)param_1->unk1A.s + (s32)(s16)param_2) & 0xFFF);
-    func_800126C4((s32)&mtx, (s32)param_1->unk18.s);
-    mtx.t[0] = (s32)param_1->unk28 + (s32)*pv;
-    mtx.t[1] = (s32)param_1->unk2A + (s32)D_80126942;
-    mtx.t[2] = (s32)param_1->unk2C + (s32)D_80126944;
-    vec.vx = 0;
-    vec.vy = 0;
-    vec.vz = (s16)param_1->unk10.val;
-    ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)((s32)&mtx, (s32)&vec, (s32)&out);
-    param_1->unk3C.w.unk3C = (s32)out.vx;
-    param_1->unk3C.w.unk40 = (s32)out.vy;
-    param_1->unk3C.w.unk44 = (s32)out.vz;
-}
+#include "../shared/ov/func_80174CB0.h"
 
 #include "../shared/ov/func_80174E9C.h"
 

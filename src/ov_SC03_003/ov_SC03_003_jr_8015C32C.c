@@ -664,10 +664,9 @@ void func_8015D738(void *arg0) {
 
 
 
-void func_8015DAF8(Unkstruct_80126B58 *a0) {
-
-    D_80181BD8[a0->unk2.u]();
-}
+#define SHARED_FN func_8015DAF8
+#include "../shared/ov/cls_c5a515e75cc8.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8015DB34.h"
@@ -2626,9 +2625,9 @@ s32 func_80164E40(void) {
     return *(s32 *)p == 0;
 }
 
-void func_80164EA4(void *a0) {
-    D_80181EE4[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80164EA4
+#include "../shared/ov/cls_bbfa50496a46.h"
+#undef SHARED_FN
 
 
 
@@ -3816,9 +3815,9 @@ void func_80169830(void *a0) {
 
 #include "../shared/ov/func_80169A4C.h"
 
-void func_80169B80(void *a0) {
-    D_8018239C[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80169B80
+#include "../shared/ov/cls_68a239a82131.h"
+#undef SHARED_FN
 
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);

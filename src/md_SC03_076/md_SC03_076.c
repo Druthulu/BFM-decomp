@@ -1243,19 +1243,9 @@ s32 func_801F1AC8(Dst *param_1) {
     return 0;
 }
 
-    s32 func_801F1B1C(Dst *param_1) {
-        if ((param_1->unk28 = param_1->unk28 - 1) == -1) {
-            func_800D1E28();
-            guess_RequestSound(0x1C, 0);
-            func_8001BFD0();
-            if ((guess_GetGameVarByte(0xCE) & 0xFF) == 0) {
-                guess_RequestSound(0x1D, 0);
-                func_800D0C48(1);
-            }
-            param_1->unk15 = param_1->unk15 + 1;
-        }
-        return 0;
-    }
+#define SHARED_FN func_801F1B1C
+#include "../shared/slot_801EF468/cls_f054e0c42760.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_801F1BAC
 #include "../shared/multi/cls_37f67f3adb2e.h"

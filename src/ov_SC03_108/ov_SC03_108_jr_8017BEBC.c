@@ -539,43 +539,9 @@ void func_8017DD44(s32 a0)
     ((RenderHead *)*(s32 *)(a0 + 0x20))->unk10.w.unk14.u = *(u16 *)(a0 + 0xDE);
 }
 
-s32 func_8017DDDC(s32 a0, s32 a1) {
-    V4_8017FAC0_8017D708 p2;
-    V4_8017FAC0_8017D708 p1;
-    s32 rp1;
-    s16 mid;
-
-    rp1 = (s32)&p1;
-
-    p2.vx = p1.vx = CAST_SIGN(u16, a1, 4);
-    p2.vy = p1.vy = ((Unkstruct_80135EB0 *)a1)->unk8.u - 0x10;
-    p2.vz = ((Unkstruct_80135EB0 *)a1)->unkC.u;
-    p1.vz = ((Unkstruct_80135EB0 *)a1)->unkE.u;
-    if (func_8012DEB8(a0, (s32)&p2, rp1) != 0) {
-        return 1;
-    }
-
-    p2.vx = p1.vx = mid = (((Unkstruct_80135EB0 *)a1)->unk4.s + ((Unkstruct_80135EB0 *)a1)->unk6.s) >> 1;
-    if (func_8012DEB8(a0, (s32)&p2, rp1) != 0) {
-        return 1;
-    }
-
-    p2.vx = p1.vx = (u32)(((Unkstruct_80135EB0 *)a1)->unk4.s + mid) >> 1;
-    if (func_8012DEB8(a0, (s32)&p2, rp1) != 0) {
-        return 1;
-    }
-
-    p2.vx = p1.vx = (u32)(((Unkstruct_80135EB0 *)a1)->unk6.s + mid) >> 1;
-    if (func_8012DEB8(a0, (s32)&p2, rp1) != 0) {
-        return 1;
-    }
-
-    p2.vx = p1.vx = CAST_SIGN(u16, a1, 6);
-    if (func_8012DEB8(a0, (s32)&p2, rp1) != 0) {
-        return 1;
-    }
-    return 0;
-}
+#define SHARED_FN func_8017DDDC
+#include "../shared/ov/cls_5273c753bcf0.h"
+#undef SHARED_FN
 
 void func_8017D8E8(s32 a0p);
 

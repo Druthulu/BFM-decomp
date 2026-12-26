@@ -1160,15 +1160,9 @@ LAB_tail:
 
 
 
-void func_801827FC(arg0)
-s32 arg0;
-{
-    s32 temp;
-    temp = ((Unkstruct_801202A0 *)arg0)->unk64;
-    ((Unkstruct_801202A0 *)arg0)->unk2.u = 6;
-    ((Unkstruct_801202A0 *)arg0)->unk34.u = 0;
-    *(u16 *)(((Unkstruct_801202A0 *)arg0)->unk20.val + 0x12) = *(u16 *)(*(s32 *)(temp + 0x20) + 0x12);
-}
+#define SHARED_FN func_801827FC
+#include "../shared/ov/cls_442a1f6e36f1.h"
+#undef SHARED_FN
 
 
 
@@ -1594,29 +1588,9 @@ s32 func_801833F4(void *a0, s32 a1, s32 a2) {
     }
 }
 
-s32 func_8018348C(a0, a1, a2, a3, a4, a5)
-s32 a0;
-void *a1;
-s32 a2;
-s32 a3;
-u16 a4;
-s32 a5;
-{
-    buf_801873B0 sp;
-    u16 t;
-
-    sp.unk0.u = *(u16 *)a1;
-    sp.unk2.u = *(u16 *)(2 + (char *)a1);
-    t = *(u16 *)(4 + (char *)a1);
-    sp.unk6.s = a2;
-    sp.unk8.s = a3;
-    sp.unkA.s = 0;
-    sp.unkE.u = a4;
-    sp.unk10 = a5;
-    sp.unkC.s = 0x7FFF;
-    sp.unk4.u = t;
-    return func_8012C51C(&sp, a0);
-}
+#define SHARED_FN func_8018348C
+#include "../shared/ov/cls_a55925d5f2f6.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_801834F0
 #include "../shared/ov/cls_7fb83c76cd03.h"
@@ -2408,10 +2382,9 @@ void func_80184ABC(void *arg0) {
     }
 }
 
-    void func_80184BDC(void * arg0) {
-        ((Unkstruct_801202A0 *)arg0)->unk2.s = 2;
-        ((void (*)(s32 *))guess_FreeActor)(*(s32 **)((char *)arg0 + 0xcc));
-    }
+#define SHARED_FN func_80184BDC
+#include "../shared/ov/cls_d43aa6bd9c33.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_80184C08
@@ -2433,12 +2406,9 @@ void func_80184C28(void *a0) {
 
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
-void func_80184C68(void * arg0) {
-    s32 temp_v0;
-
-    temp_v0 = ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val;
-    ((void (*)(s32 *, s32))func_8014ADA8)((s32 *)&guess_g_PlayerActor, ((Unkstruct_8017DF78 *)temp_v0)->unkC);
-}
+#define SHARED_FN func_80184C68
+#include "../shared/ov/cls_7d0cdae03069.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80184C9C
 #include "../shared/ov/cls_823efd3d5ca7.h"

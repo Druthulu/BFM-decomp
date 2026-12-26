@@ -3278,13 +3278,9 @@ void func_80180E58(u8 *a0) {
     }
 }
 
-void func_80180EE0(void *a0) {
-    s32 v0 = ((Unkstruct_80126B58 *)a0)->unk200 - 1;
-    ((Unkstruct_80126B58 *)a0)->unk200 = v0;
-    if (v0 == -1) {
-        ((void (*)(void *))func_80171990)(a0);
-    }
-}
+#define SHARED_FN func_80180EE0
+#include "../shared/ov/cls_59b71c23a41b.h"
+#undef SHARED_FN
 
 void func_80180F14(s32 a0) {
     s32 v0;
@@ -6985,23 +6981,9 @@ void func_801875F8() {
 }
 
 
-void func_80187720(u8 *a0)
-{
-    s32 a1;
-    u8 *v1;
-
-    a1 = 0;
-    v1 = a0;
-    ((Ctl_8018A550 *)a0)->f0.h.hi = 0;
-    ((Ctl_8018A550 *)a0)->f0.h.lo = 0;
-    do {
-        ((Ctl_8018A550 *)a0)->ids[0] = 0;
-        ((Ctl_8018A550 *)v1)->unk14.v0.slots[0] = 0;
-        v1 += 4;
-        a1 += 1;
-        a0 += 2;
-    } while (a1 < 8);
-}
+#define SHARED_FN func_80187720
+#include "../shared/ov/cls_2b9622e6587e.h"
+#undef SHARED_FN
 
 
 void func_80187754(s32 *arg0) {
@@ -7041,34 +7023,9 @@ s32 func_80187798(s16 id, void *rec, s16 x, s16 y, u8 p)
     return -1;
 }
 
-void func_801878A8(Ctl_8018A550_801878A8 *ctl, Rec_8018A550_801878A8 *rec)
-{
-    s32 i;
-    Obj_8018A550_801878A8 *m;
-    s16 v;
-    u16 t;
-
-    do {
-        for (i = 0; i < 8; i++) {
-            if (ctl->unk14.v0.slots[i] == 0) {
-                break;
-            }
-        }
-        m = (Obj_8018A550_801878A8 *)((s32 (*)(s32, s32))func_8001D074)(0x7E, 0x100);
-        if (m != 0) {
-            ((void (*)(Obj_8018A550_801878A8 *, s32))func_8001CD04)(m, rec->fC);
-            m->head.unk4.u |= 0xF0000000;
-            v = rec->f6;
-            m->head.unk18.w.unk1C.s = v;
-            m->head.unk18.w.unk1A.s = v;
-            m->head.unk18.w.unk18.s = v;
-            ctl->unk14.v0.slots[i] = m;
-            ctl->ids[i] = rec->f4;
-        }
-        t = rec->f0;
-        rec++;
-    } while (t != 0xFF);
-}
+#define SHARED_FN func_801878A8
+#include "../shared/ov/cls_5e1df1f13813.h"
+#undef SHARED_FN
 
 
 

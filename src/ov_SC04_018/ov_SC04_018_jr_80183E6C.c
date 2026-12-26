@@ -492,23 +492,9 @@ extern u8 guess_g_ClockMinute; // Names ledger: config/names.tsv guess_g_ClockMi
 #include "../shared/ov/cls_f3257e25f19f.h"
 #undef SHARED_FN
 
-void func_80184C28(void *a0, s32 a1)
-{
-    Vec4s loc_10;
-    Vec4s loc_18;
-    Vec4s loc_20;
-
-    loc_10.vx = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.s;
-    loc_10.vy = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.s;
-    loc_10.vz = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.s;
-
-    loc_18.vx = 0;
-    loc_18.vy = 0;
-    loc_18.vz = (s16)(-a1);
-
-    ((void(*)(s32, s32, s32))guess_RotTransSVWithObjMatrix)((s32)a0, (s32)&loc_18, (s32)&loc_20);
-    func_8012CEB0(&loc_10, &loc_20, 0);
-}
+#define SHARED_FN func_80184C28
+#include "../shared/ov/cls_4825b37ccfa4.h"
+#undef SHARED_FN
 
 void func_80184C90(Unkstruct_801202A0 *a0)
 {

@@ -518,9 +518,9 @@ s32 func_8016B9F8(s32 param_1)
 
 #include "../shared/ov/func_8016BADC.h"
 
-void func_8016BBA4(void *a0) {
-    D_80187AF4[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8016BBA4
+#include "../shared/ov/cls_d040ab3a8ec7.h"
+#undef SHARED_FN
 
 
 // @class: plumbing
@@ -1417,9 +1417,9 @@ end:
 #include "../shared/multi/cls_5d5ada925fc2.h"
 #undef SHARED_FN
 
-void func_8016DF20(void *a0) {
-    D_80187BF4[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8016DF20
+#include "../shared/ov/cls_39b61952509b.h"
+#undef SHARED_FN
 
 void func_8016DF5C(s32 param_1)
 {
@@ -1886,7 +1886,9 @@ s32 func_8016F1C4(void) {
 
 #include "../shared/ov/func_8016F494.h"
 
-#include "../shared/ov/func_8016F4C4.h"
+#define SHARED_FN func_8016F4C4
+#include "../shared/ov/cls_3b02d0dc1833.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8016F4F4.h"
 

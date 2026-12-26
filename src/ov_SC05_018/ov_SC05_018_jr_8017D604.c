@@ -445,7 +445,9 @@ s32 func_8017E558(s32 param_1)
 
 
 
-#include "../shared/ov/func_8017E5C8__fc81e68c.h"
+#define SHARED_FN func_8017E5C8
+#include "../shared/ov/cls_fc81e68ce00b.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017E678
@@ -544,9 +546,9 @@ void func_8017EA50(void *a0) {
 }
 
 
-void func_8017EA8C(u8 *a0) {
-        ((Unkstruct_8017D840 *)a0)->unk214.u += 1;
-    }
+#define SHARED_FN func_8017EA8C
+#include "../shared/multi/cls_0e3d12a08721.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017EAA0
 #include "../shared/ov/cls_1e05d81cacf9.h"
@@ -557,12 +559,9 @@ void func_8017EAD8(void *a0) {
 }
 
 
-s32 func_8017EB14(u8 *a0)
-{
-    s32 v = a0[532] + 1;
-    a0[532] = v;
-    return v;
-}
+#define SHARED_FN func_8017EB14
+#include "../shared/multi/cls_0e3d12a08721.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017EB28
 #include "../shared/multi/cls_5211f6f7586b.h"
@@ -696,13 +695,9 @@ void func_8017EDD0(s32 arg0)
     }
 }
 
-void func_8017EF54(void *a0) {
-    s32 v0 = ((Unkstruct_80126B58 *)a0)->unk200 - 1;
-    ((Unkstruct_80126B58 *)a0)->unk200 = v0;
-    if (v0 == -1) {
-        ((void (*)(void *))func_80171990)(a0);
-    }
-}
+#define SHARED_FN func_8017EF54
+#include "../shared/ov/cls_59b71c23a41b.h"
+#undef SHARED_FN
 
 void func_8017EF88(s32 a0) {
     s32 s0 = a0;
@@ -772,13 +767,9 @@ void func_8017F188(s32 a0)
     }
 }
 
-void func_8017F220(void *a0) {
-    s32 v0 = ((Unkstruct_80126B58 *)a0)->unk200 - 1;
-    ((Unkstruct_80126B58 *)a0)->unk200 = v0;
-    if (v0 == -1) {
-        ((void (*)(void *))func_80171990)(a0);
-    }
-}
+#define SHARED_FN func_8017F220
+#include "../shared/ov/cls_59b71c23a41b.h"
+#undef SHARED_FN
 
 
 void func_8017F254(s32 a0) {
@@ -2476,32 +2467,9 @@ extern void func_80178BF8();
 
 s32 func_80182774_body(void *a0) __asm__("func_80182774");
 
-s32 func_80182774_body(void *a0)
-{
-    s32 ptr;
-    u16 st;
-
-    ptr = *(s32 *)((s32)a0 + 0x64);
-    st = ((Unkstruct_801202A0 *)ptr)->unk2.u;
-    if (st != 1) {
-        return 0;
-    }
-
-    if (func_8012BD14((s32)a0) >= 0x4000) {
-        return 0;
-    }
-
-    {
-        s32 p;
-        u16 st2;
-        p = *(s32 *)((s32)a0 + 0x64);
-        st2 = ((Unkstruct_801202A0 *)p)->unk2.u;
-        st2++;
-        ((Unkstruct_801202A0 *)p)->unk2.u = st2;
-    }
-    func_80178BF8();
-    return (s32)func_80172710;
-}
+#define SHARED_FN func_80182774_body
+#include "../shared/ov/cls_15340afa69be.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_801827E8
 #include "../shared/ov/cls_69ce5ed915a4.h"
@@ -2612,38 +2580,9 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
  * sll/sra sign-extension of a3.  Shape from the banked twin ov_SC03_002:
  * func_8017F068 (§193-A) — params used DIRECTLY, no local copies: any local
  * `base/src/ctr = argN;` copy reorders the four prologue sw/addu pairs. */
-void func_80182CDC(a0, a1, a2, a3)
-void *a0;
-void *a1;
-s16 a2;
-s16 a3;
-{
-    s16 i;
-    s16 rot[4];
-    s32 mtx[8];
-    u8 *ent;
-
-    i = 0;
-    if (0 < a3) {
-        do {
-            ent = func_8012913C(0x46);
-            if (ent != 0) {
-                rot[0] = (rand() & 0x7F) * 8 + 0xF00;
-                rot[1] = a2 + ((rand() & 0x7F00) >> 5);
-                rot[2] = 0;
-                RotMatrixYXZ(rot, mtx);
-                ApplyMatrixSV(mtx, a1, rot);
-                ((Unkstruct_8011DB30 *)ent)->unk4.i.hi.u = *(u16 *)a0 + rot[0];
-                ((Unkstruct_8011DB30 *)ent)->unk8.i.hi.u = *(u16 *)((u8 *)a0 + 2) + rot[1];
-                ((Unkstruct_8011DB30 *)ent)->unkC.i.hi.u = *(u16 *)((u8 *)a0 + 4) + rot[2];
-                CAST_WIDTH(s32, ent, 0x10) = rot[0] << 12;
-                ((Unkstruct_8011DB30 *)ent)->unk14.val.s = rot[1] << 12;
-                CAST_WIDTH(s32, ent, 0x18) = rot[2] << 12;
-            }
-            i = i + 1;
-        } while (i < a3);
-    }
-}
+#define SHARED_FN func_80182CDC
+#include "../shared/ov/cls_c8811ddf0eac.h"
+#undef SHARED_FN
 
 void func_80182E38(void *a0) {
     D_8018B0C4[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -2968,42 +2907,9 @@ void func_80183588(void *arg0) {
  * so this body remaps to those overlays unchanged.
  */
 
-void func_80183644(void *arg0)
-{
-    s32 a0 = (s32)arg0;
-    Src_80016C28 prim;
-    s32 tail[1]; /* T21.c18: frame tail of the 0x38 request (never touched) */
-    Src_80016C28 *q;
-    u16 *p;
-    u16 dx, dy;
-    s32 i;
-
-    q = &prim;
-    p = *(u16 **)(a0 + 0x0);
-    dx = ((Unkstruct_80183644 *)a0)->unk12.u;
-    dy = ((Unkstruct_80183644 *)a0)->unk14.u;
-    i = 0;
-
-    prim.unk0.v0.v[0].vz = 3;
-    prim.unk20.v0.unk20.v0.rgb0.s = prim.unk20.v0.unk24.v0.rgb1.s = ((Unkstruct_80183644 *)a0)->unk4;
-    prim.unk20.v0.unk28.v0.rgb2.s = ((Unkstruct_80183644 *)a0)->unk8;
-    prim.unk20.v0.unk2C.v0.rgb3.s = 0;
-    prim.flags.s = 0x50000000;
-
-    do {
-        q->unk0.v0.v[0].vx = p[0] + dx;
-        q->unk0.v0.v[0].vy = p[1] + dy;
-        q->unk0.v0.v[1].vx = p[2] + dx;
-        q->unk0.v0.v[1].vy = p[3] + dy;
-        q->unk0.v0.v[2].vx = p[4] + dx;
-        q->unk0.v0.v[2].vy = p[5] + dy;
-        q->unk0.v0.v[3].vx = p[6] + dx;
-        q->unk0.v0.v[3].vy = p[7] + dy;
-        func_80017714(q);
-        p += 8;
-        i++;
-    } while (i < 3);
-}
+#define SHARED_FN func_80183644
+#include "../shared/ov/cls_6a956abc8488.h"
+#undef SHARED_FN
 
 void func_8018375C(void) {
     s32 temp = guess_GetStoryProgress();
@@ -3316,27 +3222,9 @@ extern void func_80178BF8();
 
 s32 func_80183F28_body(void *a0) __asm__("func_80183F28");
 
-s32 func_80183F28_body(void *a0)
-{
-    if (((Unkstruct_801202A0 *)*(s32 *)((s32)a0 + 0x64))->unk2.u != 2) {
-        return 0;
-    }
-
-    if (func_8012BD14((s32)a0) >= 0x4000) {
-        return 0;
-    }
-
-    {
-        s32 p;
-        u16 st2;
-        p = *(s32 *)((s32)a0 + 0x64);
-        st2 = ((Unkstruct_801202A0 *)p)->unk2.u;
-        st2++;
-        ((Unkstruct_801202A0 *)p)->unk2.u = st2;
-    }
-    func_80178BF8();
-    return (s32)func_80172710;
-}
+#define SHARED_FN func_80183F28_body
+#include "../shared/ov/cls_cb7f2447f20c.h"
+#undef SHARED_FN
 
 
 
@@ -3600,23 +3488,9 @@ void func_80184554(void *a0, s32 a1, s32 a2)
 #include "../shared/ov/cls_f3257e25f19f.h"
 #undef SHARED_FN
 
-void func_8018460C(void *a0, s32 a1)
-{
-    Vec4s_8018460C loc_10;
-    Vec4s_8018460C loc_18;
-    Vec4s_8018460C loc_20;
-
-    loc_10.vx = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.s;
-    loc_10.vy = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.s;
-    loc_10.vz = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.s;
-
-    loc_18.vx = 0;
-    loc_18.vy = 0;
-    loc_18.vz = (s16)(-a1);
-
-    ((void(*)(s32, s32, s32))guess_RotTransSVWithObjMatrix)((s32)a0, (s32)&loc_18, (s32)&loc_20);
-    func_8012CEB0(&loc_10, &loc_20, 0);
-}
+#define SHARED_FN func_8018460C
+#include "../shared/ov/cls_4825b37ccfa4.h"
+#undef SHARED_FN
 
 
 

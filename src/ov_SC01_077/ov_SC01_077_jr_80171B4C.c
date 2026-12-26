@@ -200,10 +200,7 @@ s32 func_80172B44(void *a0) {
 
 #include "../shared/ov/func_80172C48.h"
 
-void func_80172C50(ElemK *a0) {
-    (*(ElemK *)&D_80126B30) = *a0;
-    func_80174684((void *)func_80172CA0);
-}
+#include "../shared/ov/func_80172C50.h"
 
 s32 func_80172CA0(void *a0) {
     return D_8018A0D0[((Unkstruct_801727D0_3 *)a0)->unk214.u](a0);

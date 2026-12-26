@@ -97,25 +97,9 @@ void guess_FreeObjectAndSubObject_20(void) {
     KR_AS(void, guess_ClearObjectAndSubObject)();
 }
 
-void func_800CCE80(Ent_80164930_80164930 *arg0) {
-    Unkstruct_80126B58 *s2;
-    Unkstruct_8001C9D0 *s1;
-    void *s0;
-    Unkstruct_8001C9D0 *p;
-
-    s2 = arg0->unk4C.p;
-    p = s2->unk20.m;
-    s1 = arg0->unk20.p;
-    arg0->unk4.i.hi.s = p->unk34.f.unk48;
-    arg0->unk8.i.hi.s = p->unk34.f.unk4C - 0x20;
-    s0 = (void *)((u8 *)s1 + 0x34);
-    arg0->unkC.i.hi.s = p->unk34.f.unk50;
-    func_80013F3C(s0);
-    RotMatrixY(s1->head.unk10.w.unk12.s, s0);
-    func_80048D9C(s0, (void *)((u8 *)s2->unk20.m + 0x34));
-    func_80020F34((s32)s0, (s32)((u8 *)s1 + 0x18));
-    s1->head.unk2C.u |= 1;
-}
+#define SHARED_FN func_800CCE80
+#include "../shared/slot_800CCB1C/cls_8966ceb4ce9e.h"
+#undef SHARED_FN
 
 void func_800CCF28(Unkstruct_80126B58 *a0) {
     Ent_80164930_80164930 *v1 = func_8014C088(a0, 0x10);

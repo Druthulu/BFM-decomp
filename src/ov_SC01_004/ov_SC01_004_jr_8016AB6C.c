@@ -1153,9 +1153,9 @@ short func_8016CF04(Unkstruct_8011D030 *param_1, s32 param_2) {
     return 0;
 }
 
-void func_8016D19C(void *a0) {
-    D_801824A8[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8016D19C
+#include "../shared/ov/cls_c0c7c37f22ed.h"
+#undef SHARED_FN
 
 
 
@@ -1408,18 +1408,18 @@ end:
     ((void (*)(s16 *))guess_FreeSmallObject)(param_1);
 }
 
-void func_8016DEA4(void *a0) {
-    D_8018254C[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8016DEA4
+#include "../shared/ov/cls_f8dcf16c79ab.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN guess_StepPairSequenceAndFree_2
 #include "../shared/multi/cls_5d5ada925fc2.h"
 #undef SHARED_FN
 
-void func_8016DF20(void *a0) {
-    D_80182554[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8016DF20
+#include "../shared/ov/cls_dd0d26d4ad4d.h"
+#undef SHARED_FN
 
 void func_8016DF5C(s32 param_1)
 {
@@ -1886,7 +1886,9 @@ s32 func_8016F1C4(void) {
 
 #include "../shared/ov/func_8016F494.h"
 
-#include "../shared/ov/func_8016F4C4.h"
+#define SHARED_FN func_8016F4C4
+#include "../shared/ov/cls_3b02d0dc1833.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8016F4F4.h"
 

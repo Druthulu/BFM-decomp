@@ -569,9 +569,9 @@ void func_8017BE60(void *a0) {
 #include "../shared/ov/cls_17211c2c3e65.h"
 #undef SHARED_FN
 
-void func_8017BEF8(void *a0) {
-    D_8018A264[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017BEF8
+#include "../shared/ov/cls_a527d581d6d1.h"
+#undef SHARED_FN
 
 
 #include "common.h"

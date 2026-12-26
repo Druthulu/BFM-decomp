@@ -187,15 +187,9 @@ void func_801822A0(s32 a0) {
 }
 
 
-void func_801823F0(s32 a0) {
-    s32 v1 = ((Unkstruct_801202A0 *)a0)->unkCC.val;
-    ((Unkstruct_801202A0 *)a0)->unk2.s = 9;
-    ((Unkstruct_801202A0 *)a0)->unk1C.s = 0x20;
-    ((Unkstruct_801202A0 *)a0)->unk34.s = 0;
-    if (v1 != 0) {
-        *(s16 *)(v1 + 0xFC) = 1;
-    }
-}
+#define SHARED_FN func_801823F0
+#include "../shared/ov/cls_d98486c8eb79.h"
+#undef SHARED_FN
 
 
 

@@ -64,9 +64,9 @@ extern void RotTransSV(void *a0, void *a1, void *a2);
 
 #include "../shared/ov/func_8017C294__t67f11bf2.h"
 
-void func_8017D174(void) {
-    func_8002931C(0x1A40000);
-}
+#define SHARED_FN func_8017D174
+#include "../shared/ov/cls_79ff94814358.h"
+#undef SHARED_FN
 
 void func_8017D194(void *a0) {
     D_8018929C[((Dst *)a0)->unk15]();
@@ -362,11 +362,9 @@ void func_8017DCD0(void *a0) {
 }
 
 
-void func_8017DD0C(void *a0) {
-        ((Unkstruct_801202A0 *)a0)->unkC1.s = 0;
-        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5E.s = 0;
-        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.s &= 0xC800;
-    }
+#define SHARED_FN func_8017DD0C
+#include "../shared/ov/cls_0228b75912a3.h"
+#undef SHARED_FN
 
 
 void func_8017DD24(s32 a0) {
@@ -395,10 +393,9 @@ void func_8017DD24(s32 a0) {
 
 
 
-void func_8017DE04(void *a0) {
-        void *a1 = ((Unkstruct_801202A0 *)a0)->unk20.p;
-        ((Unkstruct_8001C9D0 *)a1)->head.unk10.w.unk12.u += ((Unkstruct_801202A0 *)a0)->unkFC.u;
-    }
+#define SHARED_FN func_8017DE04
+#include "../shared/ov/cls_a7e3762fd99e.h"
+#undef SHARED_FN
 
 
 void func_8017DE20(s32 a0) {
@@ -3366,16 +3363,9 @@ void func_8018309C(s32 arg0) {
 }
 
 
-void func_80183320(s32 param_1)
-{
-  int p;
-  ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.s = 0;
-  ((Unkstruct_801202A0 *)param_1)->unkFC.s = 0x1e;
-  p = ((Unkstruct_801202A0 *)param_1)->unkCC.val;
-  *(s16 *)(p + 0x5c) = 0;
-  p = ((Unkstruct_801202A0 *)param_1)->unkD0.val;
-  *(s16 *)(p + 0x5c) = 0;
-}
+#define SHARED_FN func_80183320
+#include "../shared/ov/cls_0068bc438753.h"
+#undef SHARED_FN
 
 
 #include "common.h"
@@ -4645,12 +4635,9 @@ void func_80185274(void *arg0) {
     }
 }
 
-/* $v0 at exit: result of guess_FreeActor; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x20, ov_SC06_008 objdump */
-    s32 func_80185394(void * arg0)
-    {
-        ((Unkstruct_801202A0 *)arg0)->unk2.s = 2;
-        ((void (*)(s32 *))guess_FreeActor)(*(s32 **)((char *)arg0 + 0xcc));
-    }
+#define SHARED_FN func_80185394
+#include "../shared/ov/cls_d43aa6bd9c33.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_801853C0
@@ -4669,10 +4656,9 @@ void func_801853E0(void *a0) {
 }
 
     extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    void func_80185420(s32 arg0) {
-        s32 temp_v0 = ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val;
-        ((void (*)(void *, s32))func_8014ADA8)((void *)&guess_g_PlayerActor, ((Unkstruct_8017DF78 *)temp_v0)->unkC);
-    }
+#define SHARED_FN func_80185420
+#include "../shared/ov/cls_7d0cdae03069.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80185454
 #include "../shared/ov/cls_823efd3d5ca7.h"

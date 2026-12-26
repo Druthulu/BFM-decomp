@@ -54,7 +54,9 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
 #include "../shared/ov/func_8017C24C__t67f11bf2.h"
 
 
-#include "../shared/ov/func_8017D12C__79ff9481.h"
+#define SHARED_FN func_8017D12C
+#include "../shared/ov/cls_79ff94814358.h"
+#undef SHARED_FN
 
 void func_8017D14C(void *a0) {
     D_80188AD0[((Dst *)a0)->unk15]();

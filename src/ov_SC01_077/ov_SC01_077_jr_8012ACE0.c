@@ -1768,13 +1768,13 @@ void func_80131EEC(void *a0) {
 #include "../shared/ov/cls_77aa16d3c904.h"
 #undef SHARED_FN
 
-s32 func_80131FA0(s16 *a0) {
-    return D_8018709C[(u16)a0[1]]();
-}
+#define SHARED_FN func_80131FA0
+#include "../shared/ov/cls_5c028baf831e.h"
+#undef SHARED_FN
 
-s32 func_80131FDC(s16 *a0) {
-    return D_801870A4[(u16)a0[1]]();
-}
+#define SHARED_FN func_80131FDC
+#include "../shared/ov/cls_56842bed7724.h"
+#undef SHARED_FN
 
 #include "common.h"
 

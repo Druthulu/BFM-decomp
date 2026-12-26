@@ -771,43 +771,9 @@ void func_8017E25C(s32 a0)
 
 #include "common.h"
 
-s32 func_8017E2F4(s32 a0, s32 a1) {
-    Vec4h_8017E2F4 p1;
-    Vec4h_8017E2F4 p2;
-    s32 p2addr;
-    s16 avg;
-
-    p2addr = (s32)&p2;
-    p1.vx = p2.vx = CAST_SIGN(u16, a1, 0x4);
-    p1.vy = p2.vy = ((Unkstruct_80135EB0 *)a1)->unk8.u - 0x10;
-    p1.vz = ((Unkstruct_80135EB0 *)a1)->unkC.u;
-    p2.vz = ((Unkstruct_80135EB0 *)a1)->unkE.u;
-    if (func_8012DEB8(a0, (s32)&p1, p2addr)) {
-        return 1;
-    }
-
-    avg = (((Unkstruct_80135EB0 *)a1)->unk4.s + ((Unkstruct_80135EB0 *)a1)->unk6.s) >> 1;
-    p1.vx = p2.vx = avg;
-    if (func_8012DEB8(a0, (s32)&p1, p2addr)) {
-        return 1;
-    }
-
-    p1.vx = p2.vx = (((Unkstruct_80135EB0 *)a1)->unk4.s + avg) >> 1;
-    if (func_8012DEB8(a0, (s32)&p1, p2addr)) {
-        return 1;
-    }
-
-    p1.vx = p2.vx = (((Unkstruct_80135EB0 *)a1)->unk6.s + avg) >> 1;
-    if (func_8012DEB8(a0, (s32)&p1, p2addr)) {
-        return 1;
-    }
-
-    p1.vx = p2.vx = CAST_SIGN(u16, a1, 0x6);
-    if (func_8012DEB8(a0, (s32)&p1, p2addr)) {
-        return 1;
-    }
-    return 0;
-}
+#define SHARED_FN func_8017E2F4
+#include "../shared/ov/cls_5273c753bcf0.h"
+#undef SHARED_FN
 
 
 #include "common.h"

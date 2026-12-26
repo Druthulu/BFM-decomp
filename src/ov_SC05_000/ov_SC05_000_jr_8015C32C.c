@@ -3752,9 +3752,9 @@ void func_801689D8(void *a0) {
 #include "../shared/ov/cls_e5d62a31b595.h"
 #undef SHARED_FN
 
-void func_80168AA8(void *a0) {
-    D_80181290[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80168AA8
+#include "../shared/ov/cls_6747f397200e.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80168AE4.h"
 
@@ -3777,9 +3777,9 @@ void func_80168AA8(void *a0) {
 
 #include "../shared/ov/func_80168F40.h"
 
-void func_8016901C(void *a0) {
-    D_801812A0[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8016901C
+#include "../shared/ov/cls_4fa0d6deed1c.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80169058.h"

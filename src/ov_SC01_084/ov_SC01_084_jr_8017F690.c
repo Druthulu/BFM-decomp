@@ -297,9 +297,9 @@ void func_8017FE64(void *a0) {
     }
 }
 
-void func_8017FF2C(void *a0) {
-    D_8018A904[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017FF2C
+#include "../shared/ov/cls_1bedab3871f3.h"
+#undef SHARED_FN
 
 
 #include "common.h"

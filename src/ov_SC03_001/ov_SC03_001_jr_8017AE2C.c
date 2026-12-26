@@ -1376,42 +1376,9 @@ void func_8017E204(void *arg0) {
  * so this body remaps to those overlays unchanged.
  */
 
-void func_8017E2C0(void *arg0)
-{
-    s32 a0 = (s32)arg0;
-    Src_80016C28 prim;
-    s32 tail[1]; /* T21.c18: frame tail of the 0x38 request (never touched) */
-    Src_80016C28 *q;
-    u16 *p;
-    u16 dx, dy;
-    s32 i;
-
-    q = &prim;
-    p = *(u16 **)(a0 + 0x0);
-    dx = ((Ent_8017D6EC *)a0)->unk12.u;
-    dy = ((Ent_8017D6EC *)a0)->unk14.u;
-    i = 0;
-
-    prim.unk0.v0.v[0].vz = 3;
-    prim.unk20.v0.unk20.v0.rgb0.s = prim.unk20.v0.unk24.v0.rgb1.s = ((Ent_8017D6EC *)a0)->unk4;
-    prim.unk20.v0.unk28.v0.rgb2.s = ((Ent_8017D6EC *)a0)->unk8;
-    prim.unk20.v0.unk2C.v0.rgb3.s = 0;
-    prim.flags.s = 0x50000000;
-
-    do {
-        q->unk0.v0.v[0].vx = p[0] + dx;
-        q->unk0.v0.v[0].vy = p[1] + dy;
-        q->unk0.v0.v[1].vx = p[2] + dx;
-        q->unk0.v0.v[1].vy = p[3] + dy;
-        q->unk0.v0.v[2].vx = p[4] + dx;
-        q->unk0.v0.v[2].vy = p[5] + dy;
-        q->unk0.v0.v[3].vx = p[6] + dx;
-        q->unk0.v0.v[3].vy = p[7] + dy;
-        func_80017714(q);
-        p += 8;
-        i++;
-    } while (i < 3);
-}
+#define SHARED_FN func_8017E2C0
+#include "../shared/ov/cls_6a956abc8488.h"
+#undef SHARED_FN
 
 
 void func_8017E3D8(void)
@@ -1476,23 +1443,9 @@ s32 func_8017E508(s32 param_1)
     return 0;
 }
 
-s32 func_8017E578(s32 a0) {
-
-    s16 s0;
-
-    if (--(((Dst *)a0)->unk28) == -1) {
-        func_800D1E28();
-        s0 = D_800B9A0A;
-        if (s0 != 0x1000 || (s16)func_800D1D94() != s0) {
-            guess_RequestSound(0x1C, 0);
-            func_8001BFD0();
-            guess_RequestSound(0x1D, 0);
-            func_800D0C48(1);
-        }
-        ((Dst *)a0)->unk15 += 1;
-    }
-    return 0;
-}
+#define SHARED_FN func_8017E578
+#include "../shared/ov/cls_fc81e68ce00b.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017E628
 #include "../shared/multi/cls_37f67f3adb2e.h"
@@ -1531,9 +1484,9 @@ void func_8017E824(void *a0) {
 }
 
 
-void func_8017E860(s32 *a0) {
-        *(u8 *)((s32)a0 + 0x214) += 1;
-    }
+#define SHARED_FN func_8017E860
+#include "../shared/multi/cls_0e3d12a08721.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017E874
 #include "../shared/ov/cls_1e05d81cacf9.h"
@@ -1544,9 +1497,9 @@ void func_8017E8AC(void *a0) {
 }
 
 
-void func_8017E8E8(u8 *a0) {
-        ((Unkstruct_8017E8AC *)a0)->unk214.s += 1;
-    }
+#define SHARED_FN func_8017E8E8
+#include "../shared/multi/cls_0e3d12a08721.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017E8FC
 #include "../shared/multi/cls_5211f6f7586b.h"

@@ -192,13 +192,9 @@ TAIL:
     }
 }
 
-void func_80181B7C(s32 param_1)
-{
-    ((Unkstruct_801202A0 *)param_1)->unk44.w.unk48 = 0x4000;
-    ((Unkstruct_801202A0 *)param_1)->unk2.s = 7;
-    ((Unkstruct_801202A0 *)param_1)->unk1C.s = 0x50;
-    *(s16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x14) = rand() % 0x1000;
-}
+#define SHARED_FN func_80181B7C
+#include "../shared/ov/cls_3dd3f730cfa0.h"
+#undef SHARED_FN
 
 
 void func_80181BE0(s32 param_1)

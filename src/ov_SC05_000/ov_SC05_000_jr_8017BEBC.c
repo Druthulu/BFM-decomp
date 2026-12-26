@@ -971,15 +971,9 @@ join:
     func_80165718(param_1);
 }
 
-void func_8017E1A0(s32 a0)
-{
-    s32 s0 = a0;
-
-    func_8014BC44(s0, ((Unkstruct_80126B58 *)s0)->unkF2.s);
-    ((RenderHead *)*(s32 *)(s0 + 0x20))->unk10.w.unk10.u = 0;
-    ((Unkstruct_80126B58 *)s0)->unkA8.u = 0x20;
-    ((void (*)(s32))func_80151664)(s0);
-}
+#define SHARED_FN func_8017E1A0
+#include "../shared/ov/cls_e3366abf02f6.h"
+#undef SHARED_FN
 
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);

@@ -1145,16 +1145,9 @@ LAB_tail:
 }
 
 
-void func_80188BF8(void *a0) {
-    s32 v1 = ((Unkstruct_801202A0 *)a0)->unk64;
-    ((Unkstruct_801202A0 *)a0)->unk2.s = 6;
-    ((Unkstruct_801202A0 *)a0)->unk34.s = 0;
-    {
-        s32 t = *(s32 *)(v1 + 0x20);
-        s32 u = ((Unkstruct_801202A0 *)a0)->unk20.val;
-        *(u16 *)(u + 0x12) = *(u16 *)(t + 0x12);
-    }
-}
+#define SHARED_FN func_80188BF8
+#include "../shared/ov/cls_442a1f6e36f1.h"
+#undef SHARED_FN
 
 
 
@@ -1586,29 +1579,9 @@ s32 func_801897F0(void *a0, s32 a1, s32 a2) {
 }
 
 
-s32 func_80189888(a0, a1, a2, a3, a4, a5)
-s32 a0;
-void *a1;
-s32 a2;
-s32 a3;
-u16 a4;
-s32 a5;
-{
-    buf_80189888 sp;
-    u16 t;
-
-    sp.unk0.u = *(u16 *)a1;
-    sp.unk2.u = *(u16 *)(2 + (char *)a1);
-    t = *(u16 *)(4 + (char *)a1);
-    sp.unk6.s = a2;
-    sp.unk8.s = a3;
-    sp.unkA.s = 0;
-    sp.unkE.u = a4;
-    sp.unk10 = a5;
-    sp.unkC.s = 0x7FFF;
-    sp.unk4.u = t;
-    return func_8012C51C(&sp, a0);
-}
+#define SHARED_FN func_80189888
+#include "../shared/ov/cls_a55925d5f2f6.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_801898EC
@@ -3548,15 +3521,9 @@ void func_8018D230(s32 arg0) {
 }
 
 
-void func_8018D4B4(void *a0) {
-    s32 v1;
-    v1 = ((Unkstruct_801202A0 *)a0)->unkCC.val;
-    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.s = 0;
-    ((Unkstruct_801202A0 *)a0)->unkFC.s = 30;
-    ((Unkstruct_801202A0 *)v1)->unk5C.h.unk5C.s = 0;
-    v1 = ((Unkstruct_801202A0 *)a0)->unkD0.val;
-    ((Unkstruct_801202A0 *)v1)->unk5C.h.unk5C.s = 0;
-}
+#define SHARED_FN func_8018D4B4
+#include "../shared/ov/cls_0068bc438753.h"
+#undef SHARED_FN
 
 void func_8018D4D4(s32 a0) {
     s32 pad[4];

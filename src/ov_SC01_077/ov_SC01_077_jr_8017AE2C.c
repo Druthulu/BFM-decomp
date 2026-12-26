@@ -1422,11 +1422,9 @@ void func_8017E1D4(void *arg0) {
     D_8018A760[((Unkstruct_80126B58 *)arg0)->unk214.u](arg0);
 }
 
-s32 func_8017E210(u8 *a0) {
-    s32 v = (s32)a0[0x214] + 1;
-    a0[0x214] = (u8)v;
-    return v;
-}
+#define SHARED_FN func_8017E210
+#include "../shared/multi/cls_0e3d12a08721.h"
+#undef SHARED_FN
 
 
 void func_8017E224(s32 param_1)
@@ -1688,11 +1686,9 @@ void func_8017E9C0(void *arg0) {
 // @class: plumbing
 // @unstuck(P36): none — MATCH (expected): param saved to $s0 across first call, passed to second
 
-void func_8017EA2C(int param_1)
-{
-    ((void (*)(int))func_8016F0E4)(param_1);
-    ((void (*)(int))func_80165770)(param_1);
-}
+#define SHARED_FN func_8017EA2C
+#include "../shared/ov/cls_3b02d0dc1833.h"
+#undef SHARED_FN
 
 s32 func_8017EA5C(s16 *a0) {
     return D_8018A7B0[(u16)a0[1]]();
@@ -2092,9 +2088,9 @@ void func_8017F694(void *arg0) {
     guess_SpawnActorNoArg(0x25, 0);
 }
 
-s32 func_8017F6D8(s16 *a0) {
-    return D_8018A904[(u16)a0[1]]();
-}
+#define SHARED_FN func_8017F6D8
+#include "../shared/ov/cls_1bedab3871f3.h"
+#undef SHARED_FN
 
 extern M2C_UNK D_80186E48;
 
@@ -2361,9 +2357,9 @@ s32 func_8018021C(s16 *a0) {
     return D_8018AA1C[(u16)a0[1]]();
 }
 
-s32 func_80180258(s16 *a0) {
-    return D_8018AA24[(u16)a0[1]]();
-}
+#define SHARED_FN func_80180258
+#include "../shared/ov/cls_8ae560f730fa.h"
+#undef SHARED_FN
 
 void func_80180294(void *a0) {
     u16 v0 = ((Unkstruct_801202A0 *)a0)->unk2.u;

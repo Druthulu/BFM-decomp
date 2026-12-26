@@ -661,9 +661,9 @@ void func_8017BF88(s32 a0) {
 
 #include "../shared/ov/func_8017C120__c2ebbc57.h"
 
-void func_8017C180(void *a0) {
-    D_8018A3C8[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017C180
+#include "../shared/ov/cls_5ac8dc228ec6.h"
+#undef SHARED_FN
 
 void func_8017C1BC(void *a0) {
     D_8018A3D0[((Unkstruct_80126B58 *)a0)->unk2.u]();

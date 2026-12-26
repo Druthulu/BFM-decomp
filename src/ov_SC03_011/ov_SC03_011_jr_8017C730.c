@@ -1936,9 +1936,9 @@ void func_8018032C(void) {
 #include "../shared/ov/cls_6a3e9602a562.h"
 #undef SHARED_FN
 
-void func_80180364(void *a0) {
-    D_80185804[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80180364
+#include "../shared/ov/cls_8642d275f7de.h"
+#undef SHARED_FN
 
 void func_801803A0(void) {
     D_801A2278 = 0;

@@ -1509,9 +1509,9 @@ void func_80131E00(Unkstruct_801202A0 *a0, s32 a1) {
 
 extern void (*D_80181B94[])(void);
 
-void func_80131EEC(void *a0) {
-    D_80181B94[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80131EEC
+#include "../shared/ov/cls_a2248a1ec69e.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80131F28
 #include "../shared/ov/cls_71c269468ada.h"
@@ -1525,9 +1525,9 @@ void func_80131FA0(void *a0) {
     D_80181BEC[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-void func_80131FDC(void *a0) {
-    D_80181BF4[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80131FDC
+#include "../shared/ov/cls_6373f94be17e.h"
+#undef SHARED_FN
 
 /* §37 asm-label aliases: D_80181B94 is declared in this TU as `void (*[])(void)`
  * (func_80131EEC's dispatch table) — a conflicting type. The 20-byte-stride view

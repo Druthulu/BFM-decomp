@@ -204,7 +204,9 @@ s32 func_80174384(void *a0) {
 #include "../shared/ov/func_801747CC__b2f28805.h"
 
 
-#include "../shared/ov/func_80174808.h"
+#define SHARED_FN func_80174808
+#include "../shared/multi/cls_0e3d12a08721.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017481C.h"
 

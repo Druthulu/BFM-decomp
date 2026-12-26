@@ -1427,7 +1427,6 @@ u8 func_801EA85C(u32 a0) {
     return 0x16;
 }
 
-s32 func_801EA88C(void) {
-
-    return guess_RequestResourceLoad(0, 0, D_800AF040, 0, 0);
-}
+#define SHARED_FN func_801EA88C
+#include "../shared/multi/cls_fce863dd2fd1.h"
+#undef SHARED_FN

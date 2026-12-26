@@ -2899,14 +2899,9 @@ void func_8017E110(s32 a0) {
 #undef SHARED_FN
 
 
-void func_8017E1B4(void *a0)
-{
-    if (((Unkstruct_801202A0 *)a0)->unk76.s <= 0) {
-        ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val |= 0x2;
-    }
-    ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_107_8017D92C.unkE4 = 0;
-    ((Unkstruct_801202A0 *)a0)->unk50.w.unk52.s = -0x30;
-}
+#define SHARED_FN func_8017E1B4
+#include "../shared/ov/cls_36a2d445f669.h"
+#undef SHARED_FN
 
 void func_8017E1E4(s32 arg0) {
     if (((Unkstruct_801202A0 *)arg0)->unk1C.s == ((Unkstruct_801202A0 *)arg0)->unk1C.s / 5 * 5) {
@@ -4541,47 +4536,9 @@ void func_80180F88(int a0)
 #include "../shared/ov/cls_7b85d2ef8e31.h"
 #undef SHARED_FN
 
-void func_80181058(void *a0)
-{
-
-    u8 *p;
-    s32 cnt;
-    s32 i;
-    s16 st;
-    s32 q;
-    s16 t;
-
-    p = guess_g_ObjectTable;
-    cnt = 0;
-    for (i = 0; i < 0x60; i++) {
-        if (((Unkstruct_801202A0 *)p)->unk0 == 0x1EA) {
-            st = ((Unkstruct_801202A0 *)p)->unk70.s;
-            if (st == 0 || st == 7 || st == 0xF) {
-                cnt++;
-            }
-        }
-        p += 0x10C;
-    }
-
-    if (cnt < 2) {
-        p = (u8 *)guess_SpawnActor(0x1EA, 0, (s32)a0);
-        if (p != 0) {
-            t = rand() & 0xFFF;
-            q = ((Unkstruct_801202A0 *)p)->unk20.p;
-            ((Unkstruct_8001C9D0 *)q)->head.unk10.w.unk12.u = t;
-            {
-                s32 rr = rand() & 0x7F;
-                s32 xx = ((Unkstruct_801202A0 *)p)->unk4.i.hi.u - 0x40;
-                ((Unkstruct_801202A0 *)p)->unk4.i.hi.u = xx + rr;
-            }
-            {
-                s32 rr = rand() & 0x7F;
-                s32 xx = ((Unkstruct_801202A0 *)p)->unkC.i.hi.u - 0x40;
-                ((Unkstruct_801202A0 *)p)->unkC.i.hi.u = xx + rr;
-            }
-        }
-    }
-}
+#define SHARED_FN func_80181058
+#include "../shared/ov/cls_ee9f14f05bbe.h"
+#undef SHARED_FN
 
 void func_80181140(void *a0)
 {
@@ -4982,12 +4939,9 @@ void func_80181AB8(s32 arg0) {
 }
 
 
-void func_80181B94(s32 a0) {
-    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x8E10;
-    if (((Unkstruct_801202A0 *)a0)->unk76.s < 0x320) {
-        ((Unkstruct_801202A0 *)a0)->unk76.s = 0x384;
-    }
-}
+#define SHARED_FN func_80181B94
+#include "../shared/ov/cls_fee86c351314.h"
+#undef SHARED_FN
 
 void func_80181BB8(void *arg0) {
     ((Unkstruct_801202A0 *)arg0)->unkC1.s = 4;

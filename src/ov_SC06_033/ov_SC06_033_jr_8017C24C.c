@@ -2527,17 +2527,9 @@ void func_80181930(s32 arg0) {
 
 
 
-void func_80181BB4(param_1)
-s32 param_1;
-{
-  int p;
-  ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.s = 0;
-  ((Unkstruct_801202A0 *)param_1)->unkFC.s = 0x1e;
-  p = ((Unkstruct_801202A0 *)param_1)->unkCC.val;
-  ((Unkstruct_801202A0 *)p)->unk5C.h.unk5C.s = 0;
-  p = ((Unkstruct_801202A0 *)param_1)->unkD0.val;
-  ((Unkstruct_801202A0 *)p)->unk5C.h.unk5C.s = 0;
-}
+#define SHARED_FN func_80181BB4
+#include "../shared/ov/cls_0068bc438753.h"
+#undef SHARED_FN
 
 void func_80181BD4(s32 a0) {
     s32 pad[4];

@@ -457,9 +457,9 @@ void func_80158038(void * param)
 
 #include "../shared/ov/func_801581AC.h"
 
-void func_8015824C(void *a0) {
-    D_80186FD0[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8015824C
+#include "../shared/ov/cls_91bc6268b8cd.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80158288.h"

@@ -22,19 +22,9 @@ int func_801EF47C(u8 *arg) {
 
 #include "../shared/slot_801EF468/func_801EF4F8.h"
 
-    s32 func_801EF544(Dst *param_1) {
-        if ((param_1->unk28 = param_1->unk28 - 1) == -1) {
-            func_800D1E28();
-            ((s32 (*)(s32, s32))guess_RequestSound)(0x1C, 0);
-            func_8001BFD0();
-            if ((guess_GetGameVarByte(0xCE) & 0xFF) == 0) {
-                ((s32 (*)(s32, s32))guess_RequestSound)(0x1D, 0);
-                func_800D0C48(1);
-            }
-            param_1->unk15 = param_1->unk15 + 1;
-        }
-        return 0;
-    }
+#define SHARED_FN func_801EF544
+#include "../shared/slot_801EF468/cls_f054e0c42760.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_801EF5D4

@@ -330,7 +330,9 @@ Unkstruct_8011D030 *aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s
 
 #include "../shared/ov/func_80146C98.h"
 
-#include "../shared/ov/func_80146CA0.h"
+#define SHARED_FN guess_NextStep
+#include "../shared/ov/cls_981b4c9251c5.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80146CB4.h"
 
@@ -2066,9 +2068,9 @@ void func_801523F4(s32 arg0)
 
 #include "../shared/ov/func_801525F4.h"
 
-void func_80152698(void *a0) {
-    D_80184FF8[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80152698
+#include "../shared/ov/cls_edfd7f6a2481.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_801526D4.h"
@@ -2120,9 +2122,9 @@ void func_80152B6C(void *a0) {
 
 #include "../shared/ov/func_80152C80.h"
 
-void func_80152D24(void *a0) {
-    D_80185040[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80152D24
+#include "../shared/ov/cls_660e4d037058.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80152D60.h"
 
@@ -2151,9 +2153,9 @@ void func_80152DA8(s32 arg0)
 
 #include "../shared/ov/func_80152FBC.h"
 
-void func_80153060(void *a0) {
-    D_80185054[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80153060
+#include "../shared/ov/cls_d5e582527b06.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8015309C.h"

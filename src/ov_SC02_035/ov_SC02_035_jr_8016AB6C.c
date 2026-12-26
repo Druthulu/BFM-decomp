@@ -1153,9 +1153,9 @@ short func_8016CF04(Unkstruct_8011D030 *param_1, s32 param_2) {
     return 0;
 }
 
-void func_8016D19C(void *a0) {
-    D_8018775C[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8016D19C
+#include "../shared/ov/cls_e671a8b1ca03.h"
+#undef SHARED_FN
 
 
 
@@ -1886,7 +1886,9 @@ s32 func_8016F1C4(void) {
 
 #include "../shared/ov/func_8016F494.h"
 
-#include "../shared/ov/func_8016F4C4.h"
+#define SHARED_FN func_8016F4C4
+#include "../shared/ov/cls_3b02d0dc1833.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8016F4F4.h"
 

@@ -631,7 +631,9 @@ void func_8017BEF8(void *a0) {
 }
 
 
-#include "../shared/ov/func_8017C090.h"
+#define SHARED_FN guess_NextStep_2
+#include "../shared/ov/cls_981b4c9251c5.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017C0A4.h"
 

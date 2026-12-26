@@ -2039,15 +2039,9 @@ void func_801880FC(s32 arg0) {
     }
 }
 
-void func_80188168(s32 a0)
-{
-    s32 s0 = a0;
-
-    func_8014BC44(s0, CAST_SIGN(s16, s0, 0xF2));
-    ((RenderHead *)*(s32 *)(s0 + 0x20))->unk10.w.unk10.u = 0;
-    CAST_WIDTH(u8, s0, 0xA8) = 0x20;
-    ((void (*)(s32))func_80151664)(s0);
-}
+#define SHARED_FN func_80188168
+#include "../shared/ov/cls_e3366abf02f6.h"
+#undef SHARED_FN
 
 void func_801881B0(void *a0) {
     D_801C3D3C[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -2249,13 +2243,9 @@ void func_80188848(void *a0) {
 }
 
 
-void func_8018890C(s32 a0) {
-    guess_TransformPosByObjMatrix(((Unkstruct_8011D030 *)a0)->unk34.val, (s32)((char *)a0 + 0x4));
-    if (((Unkstruct_8011D030 *)a0)->unk2C.val.s != 0) {
-        return;
-    }
-    func_800D1FC8(a0, 5);
-}
+#define SHARED_FN func_8018890C
+#include "../shared/ov/cls_b942c7200f81.h"
+#undef SHARED_FN
 
 
 

@@ -405,7 +405,9 @@ Unkstruct_8011D030 *aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s
 #include "../shared/ov/func_80146C98.h"
 
 
-#include "../shared/ov/func_80146CA0.h"
+#define SHARED_FN guess_NextStep
+#include "../shared/ov/cls_981b4c9251c5.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80146CB4.h"
@@ -1584,29 +1586,7 @@ s16 func_8014C5D0(s32 a0, s32 a1) {
 
 
 /* de-macroized: per-overlay-local decl for func_8014CF04 (byte-true sig); do NOT re-macroize */
-    s32 func_8014CD0C(u8 *a0) {
-        s32 r;
-        u16 sp10[3];
-        u16 sp18[3];
-        u16 b;
-        u16 c;
-        u16 d;
-        b = *(u16 *)(a0 + 0x6);
-        sp18[0] = b;
-        sp10[0] = b;
-        c = *(u16 *)(a0 + 0xA);
-        sp10[1] = c - 3;
-        d = *(u16 *)(a0 + 0xE);
-        sp18[1] = c + 5;
-        sp18[2] = d;
-        sp10[2] = d;
-        if (*(s32 *)(a0 + 0x174) == 0) {
-            r = func_8014CF04((s32)a0, sp10, sp18);
-        } else {
-            r = func_8014CD80((s32)a0, sp10, sp18);
-        }
-        return r;
-    }  /* dedup: shared engine-core @0x8014cd0c (src/shared) */
+#include "../shared/ov/func_8014CD0C.h"
 
 
 // @class: regalloc-order
@@ -2621,10 +2601,9 @@ void func_80151944(void *a0) {
 
 
 
-void func_80152058(void *a0) {
-
-    D_8018C150[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80152058
+#include "../shared/ov/cls_e7a207b8e866.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80152094.h"
 
