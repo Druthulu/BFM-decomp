@@ -63,8 +63,9 @@ TU list of build/src/*.d, the #include lines and the ELFs' names. It fails on
 
 THE CITES. `remap`, before the commit: `git diff -U0 HEAD` of src/ and include/ says where each of HEAD's lines is now. It renumbers every cite of
 config/ (`path:3,5-7`, and `:9` or `lines 9-12` after it; names cut short are resolved) and appends the restruct ledger's rows whose KEPT sites
-type_census matches by line. A cite of a deleted extern goes to the header line that declares the name; a range keeps its surviving lines.
-What it cannot carry it lists, unchanged, and exits 1. config/ghidra/types/ is generated: tools/ghidra_types.py --write.
+type_census matches by line. A cite of a deleted extern goes to the header line that declares the name; a range keeps its surviving lines and
+gains the header line of every extern that left it. What it cannot carry it lists, unchanged, and exits 1: a line that is gone and in no
+header, and a `lines N` in prose, away from the file it may mean, when that file's line N moved. config/ghidra/types/ is generated: tools/ghidra_types.py --write.
 """
 import argparse, bisect, collections, concurrent.futures, difflib, functools, gc, hashlib, json, multiprocessing, os, pathlib, pickle, posixpath, re, shutil, \
     subprocess, sys, threading, time, zlib
@@ -1640,7 +1641,7 @@ HUNK = re.compile(r"@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
 EXTERN_AT = re.compile(r"\bextern\b[^;{}]*;?")
 RESTRUCT = "ledgers/restruct.jsonl"
 LINES = r"\d+(?:-\d+)?(?:[,/]:?\d+(?:-\d+)?)*"
-CITE = re.compile(rf"(?P<path>\w[\w./+-]*\.[a-z]{{1,5}})\b(?::(?P<list>{LINES})(?!\w))?"               # a.c:3,5-7, or a file named alone
+CITE = re.compile(rf"(?P<path>\w[\w./+-]*\.(?:[a-z]{{1,5}}|[CHS]))\b(?::(?P<list>{LINES})(?!\w))?"               # a.c:3,5-7, or a file named alone
                   rf"|\blines? (?P<lines>{LINES})(?!\w)|(?:(?<=[\s(,;/>])|^):(?P<bare>{LINES})(?!\w)")      # and what follows it: `lines 3-5`, `:9`
 
 
@@ -1669,9 +1670,10 @@ def diff_hunks(text):
 
 def extern_at(lines, i):
     """The names declared by the extern statements that touch lines[i]; for a comment, those of the next one of the hunk."""
-    text = sc.mask_text("\n".join(lines))
-    a = sum(len(x) + 1 for x in lines[:i])
-    b = a + len(lines[i])
+    text = sc.mask_text("\n".join(lines))                                  # as many lines, but a blanked one (a macro) is shorter
+    at = text.split("\n")
+    a = sum(len(x) + 1 for x in at[:i])
+    b = a + len(at[i])
     names = []
     for m in EXTERN_AT.finditer(text):
         if m.end() > a and (m.start() <= b or (not names and not text[a:b].strip() and lines[i].strip())):
@@ -1721,31 +1723,34 @@ class Lines:
         score, j = max((difflib.SequenceMatcher(None, want, " ".join(t.split())).ratio(), -j) for j, t in enumerate(new))
         return b - j if score >= 0.6 else None
 
-    def header(self, f, n, row):
-        """(header, line) that declares what stood on HEAD's line n; the name the ledger row speaks of first. None: no header does."""
-        (_, old, _, _), i = self.hunk(f, n)[1]
-        names = sorted(extern_at(old, i), key=lambda x: not re.search(rf"\b{re.escape(x)}\b", row))
+    def header(self, f, names, row):
+        """[(header, line)] that declare `names`, which stood on one line of HEAD's f: those the ledger row speaks of, else all of them.
+        None: no header declares one of them."""
         own = [] if f.startswith("src/shared/") else [header_of(posixpath.dirname(f))]
         # another dir may have an object of its own under this name: only the headers of dirs that include the body (3.45 T34.c4)
         rest = [] if own else sorted((h for h in set(self.declared) - {GAME, OVERLAY} if posixpath.dirname(h) in self.carriers.get(f, ())), key=lambda h: (posixpath.dirname(h) + "/" not in row, h))
-        for x in names:                                                    # a shared body: the dir the row names first
-            for h in own + [GAME, OVERLAY] + rest:
-                if x in self.declared.get(h, ()):
-                    return h, self.declared[h][x]
-        return None
+        got = [next(((h, self.declared[h][x]) for h in own + [GAME, OVERLAY] + rest if x in self.declared.get(h, ())), None)      # a shared body: the dir the row names first
+               for x in [x for x in names if re.search(rf"\b{re.escape(x)}\b", row)] or names]
+        return got if got and all(got) else None
 
     def span(self, f, a, z, row):
-        """((first, last) now or None, [(header, line)], [lines gone]) of the cite a-z."""
-        kept, gone = [], []
+        """((first, last) now or None, [(header, line)] of the externs that left, [lines gone], the first line is still in f) of the cite a-z."""
+        kept, heads, gone, first = [], [], [], None
         for n in range(a, z + 1):
             m, (_, x) = self.line(f, n), self.hunk(f, n)
             t = x[0][1][x[1]] if x else "".join(self.text(f)[m - 1:m])
-            if a == z or t.strip():                                       # a range neither ends on a blank line nor stands on blanks alone
-                (kept if m else gone).append(m or n)
-        if kept or not gone:
-            return (min(kept, default=self.line(f, a) or a), max(kept, default=self.line(f, z) or z)), [], []
-        got = {n: self.header(f, n, row) for n in gone}
-        return None, list(dict.fromkeys(h for h in got.values() if h)), [n for n, h in got.items() if not h]
+            if a != z and not t.strip():                                  # a range neither ends on a blank line nor stands on blanks alone
+                continue
+            first = bool(m) if first is None else first
+            if m:
+                kept.append(m)
+                continue
+            got = self.header(f, extern_at(x[0][1], x[1]), row)            # a range lost these without a word before 3.45 T34.c5
+            heads += [h for h in got or () if h not in heads]
+            gone += [n] if got is None else []
+        if first is None:                                                  # blanks alone
+            kept = [self.line(f, a) or a, self.line(f, z) or z]
+        return (min(kept), max(kept)) if kept else None, heads, gone, first is not False
 
 
 class Files:
@@ -1771,12 +1776,24 @@ class Files:
         return c
 
 
+def runs(ns):
+    """[3, 4, 5, 9] as `3-5,9`, in the order given."""
+    out = []
+    for n in ns:
+        if out and n == out[-1][1] + 1:
+            out[-1][1] = n
+        else:
+            out.append([n, n])
+    return ",".join(f"{a}-{b}" if b > a else str(a) for a, b in out)
+
+
 def remap_row(row, lines, files, count, lost):
     """One ledger row with its cites on the lines at hand. A cite the rules cannot carry stays as written, its reason in `lost`."""
     cells = row.split("\t")
+    moves = lambda f, nums: any(lines.line(f, int(n)) != int(n) for n in re.findall(r"\d+", nums))
     for ci, cell in enumerate(cells):
         out, pos, here, wrote = [], 0, None, None                        # here: the file cited last; wrote: the same, as the new text reads
-        end = -9
+        end, many = -9, 0                                                  # many: the files the last name may mean, when more than one
         for m in CITE.finditer(cell):
             spelled, nums = m["path"], m["list"] or m["lines"] or m["bare"]
             if spelled:
@@ -1785,13 +1802,26 @@ def remap_row(row, lines, files, count, lost):
                     count["cites"] += 1
                     lost.append((m[0], f"names {len(c)} files"))
                 here = wrote = c[0] if len(c) == 1 else None
-            if m["lines"] and cell[end:m.start()].strip(" (,"):
-                continue                                                  # `lines` of something else
+                many = len(c) if len(c) > 1 and set(c) & set(lines.hunks) else 0
+            elif many and nums:
+                lost.append((m[0], f"follows a name of {many} files"))
+            if m["lines"] and re.search(r" at commit [0-9a-f]{7,} $", cell[:m.start()]):
+                continue                                                  # history: `a.c at commit 1eb733efd7 line 3`
+            if m["lines"] and cell[end:m.start()].strip(" (,"):           # `lines` of something else, or of the file named last: a reader decides
+                if here in lines.hunks and (wrote != here or moves(here, nums)):
+                    count["cites"] += 1
+                    lost.append((f"{here} {m[0]}", "prose: the lines moved, if it means this file"))
+                continue
             end = m.end()
+            more = re.match(r" (?:\.\.|and|to|&|\+) (\d+)(?![\w.])", cell[end:]) if m["lines"] else None
+            if more and here in lines.hunks and moves(here, nums + "," + more[1]):
+                count["cites"] += 1
+                lost.append((f"{here} {m[0]}{more[0]}", "a list in words"))
+                continue
             if not nums or here not in lines.hunks or (m["bare"] and re.search(r"rekeyed $|:\d+ -> $", cell[:m.start()])):
                 continue
             count["cites"] += 1
-            kept, heads, gone, short = [], [], [], 0
+            kept, heads, gone, short, stays = [], [], [], 0, None           # stays: the first line, the one a gate checks, is still in the file
             for x in re.split(r"([,/]:?)", nums):
                 if not x[0].isdigit():
                     kept.append(x)
@@ -1799,33 +1829,33 @@ def remap_row(row, lines, files, count, lost):
                 a, _, z = x.partition("-")
                 if z and int(z) < int(a):
                     z = a[:-len(z)] + z if len(z) < len(a) else z          # 3306-9
-                back = bool(z) and int(z) < int(a)                         # written last-first
+                back = bool(z) and int(z) < int(a)                         # written last-first; 1005-987 would read as 1005-1987
                 a, z = (z, a) if back else (a, z)
-                now, hs, no = lines.span(here, int(a), int(z or a), row)
+                now, hs, no, first = lines.span(here, int(a), int(z or a), row)
+                stays = first if stays is None else stays
                 heads += [h for h in hs if h not in heads]
                 gone += no
                 if now:
                     short += now[1] - now[0] < int(z or a) - int(a)
-                    kept.append("-".join(map(str, now[::-1] if back else now)) if now[0] < now[1] else str(now[0]))
+                    kept.append("-".join(map(str, now[::-1] if back and len(str(now[0])) == len(str(now[1])) else now)) if now[0] < now[1] else str(now[0]))
                 else:
                     kept.append(None)
             if gone or (heads and ci == 0):                                # a key never changes its file
                 lost.append((m[0] if spelled else f"{here}{'' if m[0][0] == ':' else ' '}{m[0]}", "its line is gone, no header declares it" if gone else "a key's line went to a header"))
                 continue
-            stays = kept[0] is not None                                    # the first line, the one a gate checks, is still in the file
             if heads:
                 kept = [x for x in kept if x and x[0].isdigit()]
                 kept = [y for x in kept for y in (",", x)][1:]
             new = "".join(kept)
             # struct_twins --gate checks the first line of every `path:line`: only what was one may come out as one (3.45 T34.c3)
             at = lambda h, i: ":" if spelled and not i and not stays else " lines "
-            to = ", ".join(f"{h}{at(h, i)}{','.join(str(n) for g, n in heads if g == h)}" for i, h in enumerate(dict.fromkeys(h for h, _ in heads)))
+            to = ", ".join(f"{h}{at(h, i)}{runs([n for g, n in heads if g == h])}" for i, h in enumerate(dict.fromkeys(h for h, _ in heads)))
             if new:
-                new = f"{spelled}{':' if stays else ' lines '}{new}" if spelled else f"{here} lines {new}" if m["bare"] and wrote != here else f":{new}" if m["bare"] else m[0].split(" ")[0] + " " + new
-                wrote = here
-            elif to:
-                wrote = None
-            new = ", ".join(x for x in ((new, to) if spelled and stays else (to, new)) if x)
+                new = (f"{spelled}{':' if stays else ' lines '}{new}" if spelled and m["list"] else f"{here} lines {new}" if wrote != here
+                       else f":{new}" if m["bare"] else m[0].split(" ")[0] + " " + new)
+            text = [x for x in ((new, to) if stays or not spelled else (to, new)) if x]
+            wrote = None if to and text[-1] == to else here                # what follows `H lines 3` would read as H's
+            new = ", ".join(text)
             count["to a header"] += bool(heads)
             count["shortened"] += bool(short)
             count["moved"] += new != m[0] and not heads
@@ -2320,30 +2350,42 @@ def selftest():
         # remap: a commit, an edit, the ledgers follow
         rm = tmp / "r"
         gitr = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", *a], cwd=rm, check=True, capture_output=True)
-        F, Q = "src/ov_T1/ov_T1_jr_8.c", "src/shared/ov/q.h"
+        F, G, Q = "src/ov_T1/ov_T1_jr_8.c", "src/ov_T1/g.c", "src/shared/ov/q.h"
         kept = dict(rung="S", tu=F, unit="f", fn="f", verdict="KEPT", sites=[dict(form="P", line=8, verdict="KEPT(REINTERP)"), dict(line=8, verdict="MEMBER")])
         put(rm, {F: '#include "common.h"\nextern s32 D_1;\nextern s32 D_2;\nextern s32 D_3;\n\nvoid f(void) {\n    D_1 = 0;\n    D_2 = 1;\n}\nend\n', Q: "a\nb\n",
                  "config/x.tsv": "\n".join((
                      f"K@{F}:6\t{F}:7-8 f; :10, then (jr_8.c:9) and src/ov_T1/../shared/ov/q.h:2; {F}:8 (lines 8-9)", f"D_2\t{F}:2-3,8 b; :9", f"r\t{F}:2-7 {F}:4-6",
                      f"D_3\t{F}:4", "n\ttools/a.c:7 :7 rekeyed :7 -> :8 " + F, f"q\t{F} lines 2 b, :7; {F}:7,2", "")), RESTRUCT: json.dumps(dict(kept, sites=[])) + "\n" + json.dumps(kept) + "\n"})
         put(rm, {"src/shared/ov/w.h": "extern s32 D_9;\nint w;\n", "src/shared/ov/v.h": "extern s32 D_9;\nint v;\n", "src/ov_T1/w.c": '#include "../shared/ov/w.h"\n',
-                 "config/y.tsv": "a\tsrc/shared/ov/w.h:1 s\nb\tsrc/shared/ov/v.h:1 s\n"})
+                 "config/y.tsv": "a\tsrc/shared/ov/w.h:1 s\nb\tsrc/shared/ov/v.h:1 s\n",
+                 G: "#define M \\\n  1\nextern s32 D_1;\nextern s32 D_2;\n\nvoid g(void) {\n    D_1 = 0;\n}\n",
+                 "config/z.tsv": f"a\t{G}:3-7 (lines 6-7), :8\nb\t{G}:2-4 (lines 6-7), :8\nc\t{G}:3 (lines 6-7); see lines 8\nd\t{G}:6, lines 7 and 8\ne\tov_T1.c:3, :5\nf\t{G} at commit 1234567 line 3\n",
+                 "src/ov_T2/x_ov_T1.c": "extern s32 D_1;\nint x;\n", "src/ov_T3/y_ov_T1.c": "int y;\n"})
         gitr("init", "-q"), gitr("add", "-A"), gitr("commit", "-q", "-m", "x")
         ok("remap: nothing changed", run_remap(rm, True, hush) == 0)
         put(rm, {F: '#include "common.h"\n#include "ov_T1.h"\n\nvoid f(void) {\n    D_1 = 0;\n    D_2 = 1;\n}\nend\n', Q: "new\na\nb\n",
                  GAME: "extern s32 D_1;\n", "src/ov_T1/ov_T1.h": "/* x */\nextern s32 D_2;\nextern s32 D_9;\n",
-                 "src/ov_T0/ov_T0.h": "extern void (*D_9[])(void);\n", "src/shared/ov/w.h": "int w;\n", "src/shared/ov/v.h": "int v;\n"})
+                 "src/ov_T0/ov_T0.h": "extern void (*D_9[])(void);\n", "src/shared/ov/w.h": "int w;\n", "src/shared/ov/v.h": "int v;\n",
+                 G: "#define M \\\n  1\n\nvoid g(void) {\n    D_1 = 0;\n}\n", "src/ov_T2/x_ov_T1.c": "int x;\n"})
         gitr("add", "-N", GAME)                                          # one new header in the diff, one not in it
         out, was = [], read(rm, "config/x.tsv")
         ok("remap: a dry run writes nothing", run_remap(rm, False, hush) == 1 and read(rm, "config/x.tsv") == was)
         ok("remap: the unused extern's cite is listed, and one of a body that no dir with the header includes", run_remap(rm, True, out.append) == 1 and
-           [x for x in out if "not carried:" in x] == [f"  not carried: config/x.tsv:4 | D_3 | {F}:4 | its line is gone, no header declares it",
-                                                       "  not carried: config/y.tsv:2 | b | src/shared/ov/v.h:1 | its line is gone, no header declares it"], out)
+           [x for x in out if "not carried:" in x] == [f"  not carried: config/x.tsv:3 | r | {F}:2-7 | its line is gone, no header declares it",
+                                                       f"  not carried: config/x.tsv:3 | r | {F}:4-6 | its line is gone, no header declares it",
+                                                       f"  not carried: config/x.tsv:4 | D_3 | {F}:4 | its line is gone, no header declares it",
+                                                       "  not carried: config/y.tsv:2 | b | src/shared/ov/v.h:1 | its line is gone, no header declares it",
+                                                       f"  not carried: config/z.tsv:3 | c | {G} lines 8 | prose: the lines moved, if it means this file",
+                                                       f"  not carried: config/z.tsv:4 | d | {G} lines 7 and 8 | a list in words",
+                                                       "  not carried: config/z.tsv:5 | e | ov_T1.c:3 | names 2 files", "  not carried: config/z.tsv:5 | e | :5 | follows a name of 2 files"], out)
+        got = f"a\t{GAME}:1, src/ov_T1/ov_T1.h lines 2, {G} lines 4-5 (lines 4-5), :6\nb\t{G}:2, {GAME} lines 1, src/ov_T1/ov_T1.h lines 2 ({G} lines 4-5), :6\n" \
+              f"c\t{GAME}:1 ({G} lines 4-5); see lines 8\nd\t{G}:4, lines 7 and 8\ne\tov_T1.c:3, :5\nf\t{G} at commit 1234567 line 3\n"
+        ok("remap: a moved extern in a range is cited in its header, and a cite that follows names its own file", read(rm, "config/z.tsv") == got, read(rm, "config/z.tsv"))
         ok("remap: a shared body's extern is cited in the header of a dir that includes the body", read(rm, "config/y.tsv") == "a\tsrc/ov_T1/ov_T1.h:3 s\nb\tsrc/shared/ov/v.h:1 s\n",
            read(rm, "config/y.tsv"))
         got = read(rm, "config/x.tsv").split("\n")
         for i, want in enumerate((f"K@{F}:4\t{F}:5-6 f; :8, then (jr_8.c:7) and src/ov_T1/../shared/ov/q.h:3; {F}:6 (lines 6-7)",
-                                  f"D_2\t{GAME}:1, src/ov_T1/ov_T1.h lines 2, {F} lines 6 b; :7", f"r\t{F}:4-5 {F}:4", f"D_3\t{F}:4", "n\ttools/a.c:7 :7 rekeyed :7 -> :8 " + F,
+                                  f"D_2\t{GAME}:1, src/ov_T1/ov_T1.h lines 2, {F} lines 6 b; :7", f"r\t{F}:2-7 {F}:4-6", f"D_3\t{F}:4", "n\ttools/a.c:7 :7 rekeyed :7 -> :8 " + F,
                                   f"q\t{F} {GAME} lines 1 b, {F} lines 5; {F}:5, {GAME} lines 1")):   # prose stays prose
             ok("remap: a row's cites", got[i] == want, (got[i], want))
         led = [json.loads(x) for x in read(rm, RESTRUCT).splitlines()]
