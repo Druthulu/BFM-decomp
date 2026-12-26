@@ -91,3 +91,4 @@ scratch-cites.md | `scratch:<path>` — a cite of a file that lived in deleted s
 sig-evidence.md | sig-evidence — the asm signature census and its gate (3.44 T3-T9) | 345
 type-wave.md | type_wave.py — a stage's typing wave in a private tree: infer, plan, judge, respell, globals, kept rows, gates (3.45 T22.c91) | 58
 decl-headers.md | decl_headers.py — the declaration headers: landing, checking, editing by hand (3.45 T33) | 62
+share-route.md | share_body.py — giving byte-identical functions one source: probe, land, the order, the ledger (3.45 T35) | 29

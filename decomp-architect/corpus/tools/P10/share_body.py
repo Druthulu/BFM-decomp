@@ -2,6 +2,9 @@
 """share_body.py — give a byte-identical function class ONE source (Phase 35 T5): the permanent successor of dedup_propagate +
 dedup_extend for the include-at-site form.
 
+THE ROUTE is `--probe`, then `--land` (3.45 T35; THE PROBE and THE LANDING below; docs/ops/share-route.md). The `--apply` batch loop
+with its per-binary gate and bisect is the older route: hours per batch, and its refusals can belong to a neighbour (cookbook C0753).
+
     tools/share_body.py --plan                             # the buckets: extend (registered-incomplete) / new (unregistered same-vram)
     tools/share_body.py --apply --bucket extend            # bucket 0: the registered classes whose members are not all sharing
     tools/share_body.py --apply --bucket new --batch 120 --limit N   # the unregistered same-vram classes, largest reach first
