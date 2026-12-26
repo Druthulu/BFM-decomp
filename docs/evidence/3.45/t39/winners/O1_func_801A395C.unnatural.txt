@@ -1,0 +1,2 @@
+s16 target = a1: the s32 parameter is narrowed into a local only because the shared prototype declares s32; an s16 parameter gives the same code but conflicts with the header
+the clamp-and-return-1 block is written twice, once per direction; the shared-tail version (lead.c) differs by 3 instructions

@@ -1208,3 +1208,4 @@ C0755 | Second attempt on refused shares: agree the declarations first, judge a 
 C0756 | Sign unions to one plain type plus a value conversion; what moves bytes; per-kind structs cost a cast per helper call | struct,union,sign,actor,conversion,kind,macro,t38 | 2026-12-26 | 3.45/T38 | P3.45 T38.c2-c4
 C0757 | Scratchpad stack-switch trampolines are C around an sp macro; spell $sp, not $29 | trampoline,asm,verbatim,sp,maspsx,load-delay,nop,census,t36 | 2026-12-26 | 3.45/T36 | P3.45 T36
 C0758 | Is a verbatim asm body Sony's: compare it with the raw PsyQ object, startup objects included | psyq,sdk,verbatim,library,startup,noheap,libpress,t36 | 2026-12-26 | 3.45/T36 | P3.45 T36
+C0759 | One address loaded again before a second call: a static inline helper, not a fence or a dead store | cse,cse-const-addr,inline,natural-c,lever,t39 | 2026-12-26 | 3.45/T39 | P3.45 T39 P8

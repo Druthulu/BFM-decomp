@@ -1,0 +1,3 @@
+func_800CD1F4 and guess_FreeObjectAndSubObject_23 are declared without parameter types: typed declarations conflict with the rest of the source file.
+D_800CD704 is one record of 0x40 bytes but declared as an array, because declaring it as a plain struct changes func_800CD054.
+The long union member paths (head.unk10.w.unk10.u) come from the shared header types.

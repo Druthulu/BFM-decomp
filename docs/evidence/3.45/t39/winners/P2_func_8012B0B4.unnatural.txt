@@ -1,0 +1,2 @@
+VecXZ: 16-bit bit-fields instead of plain s16 x, z (plain s16 members do not match; a union of two s16 with an s32 also matches)
+rsin(angle) * -speed: the sign is on speed, not on the sine or the product (those do not match)

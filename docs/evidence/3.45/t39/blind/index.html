@@ -1,0 +1,1937 @@
+<!doctype html><meta charset=utf-8><title>T39 blind reading</title><style>body{font:14px sans-serif;margin:16px;background:#fff;color:#222}nav a{margin-right:14px}.r{display:flex;overflow-x:auto;gap:12px;align-items:flex-start}.v{flex:0 0 640px;border:1px solid #ccc;padding:8px}pre{font:12px/1.4 monospace;white-space:pre;overflow-x:auto;margin:0}</style><h1>Which version reads most like code a game programmer wrote?</h1><p>Five versions of each function, all compile to the same code. The order is shuffled for each function. Comments are removed and the layout is the same for all.</p><nav><a href="#f1">1. func_80182788</a><a href="#f2">2. func_80184F08</a><a href="#f3">3. func_80190D70</a><a href="#f4">4. func_8013CF68</a><a href="#f5">5. func_80182268</a><a href="#f6">6. func_80180A38</a><a href="#f7">7. func_800CCF50</a><a href="#f8">8. func_801816F0</a></nav><section id=f1><h2>1. func_80182788</h2><div class=r><div class=v><h3>Version 1</h3><pre>typedef struct {
+    u8 p0[5];
+    u8 f5;
+    u8 p6[14];
+    s32 f14;
+    u8 p18[16];
+    s16 f28;
+    u8 p2a[4];
+    s16 f2e;
+} CamQ;
+extern SVECTOR guess_g_CameraFollowPos;
+extern Unkstruct_80126B58 guess_g_PlayerActor;
+void func_80182788(CamQ *c) {
+    SVECTOR pos;
+    s16 t;
+
+    if (guess_GetPadPressed(&amp;guess_g_PlayerActor) &amp; 3) {
+        c-&gt;f5 = (c-&gt;f5 + 1) &amp; 1;
+        c-&gt;f14 = D_80190714[c-&gt;f5];
+    }
+    pos = guess_g_CameraFollowPos;
+    t = pos.vx;
+    if (t &lt; 1792) {
+        c-&gt;f2e = 0;
+    } else if (t &lt; 1984) {
+        c-&gt;f2e = 1984 - t;
+    } else {
+        c-&gt;f2e = 0;
+    }
+    c-&gt;f28 = func_80012F74(c-&gt;f28, c-&gt;f2e, 4, 1);
+    t = 1344;
+    if (pos.vx &lt; t) {
+        pos.vx = t;
+    }
+    t = 2048;
+    if (pos.vx &gt; t) {
+        pos.vx = t;
+    }
+    t = -960;
+    if (pos.vz &lt; t) {
+        pos.vz = t;
+    }
+    func_80182B48((Unkstruct_80126948 *)c, (s16 *)&amp;pos);
+}
+</pre></div><div class=v><h3>Version 2</h3><pre>extern Unkstruct_80126B58 guess_g_PlayerActor;
+extern SVECTOR guess_g_CameraFollowPos;
+
+void func_80182788(Unkstruct_80126948 *cam) {
+    SVECTOR pos;
+    s16 limit;
+
+    if (guess_GetPadPressed(&amp;guess_g_PlayerActor) &amp; 3) {
+        cam-&gt;unk5 = (cam-&gt;unk5 + 1) &amp; 1;
+        cam-&gt;unk14.v0.unk14 = D_80190714[cam-&gt;unk5];
+    }
+    pos = guess_g_CameraFollowPos;
+    if (pos.vx &lt; 0x700) {
+        cam-&gt;unk2E = 0;
+    } else if (pos.vx &lt; 0x7C0) {
+        cam-&gt;unk2E = 0x7C0 - pos.vx;
+    } else {
+        cam-&gt;unk2E = 0;
+    }
+    cam-&gt;unk28 = func_80012F74(cam-&gt;unk28, cam-&gt;unk2E, 4, 1);
+    limit = 0x540;
+    if (pos.vx &lt; limit) {
+        pos.vx = limit;
+    }
+    limit = 0x800;
+    if (pos.vx &gt; limit) {
+        pos.vx = limit;
+    }
+    limit = -0x3C0;
+    if (pos.vz &lt; limit) {
+        pos.vz = limit;
+    }
+    func_80182B48(cam, &amp;pos.vx);
+}
+</pre></div><div class=v><h3>Version 3</h3><pre>extern s16 D_80190714[];
+extern SVECTOR guess_g_CameraFollowPos;
+extern Unkstruct_80126B58 guess_g_PlayerActor;
+
+void func_80182788(u8 *a0) {
+    SVECTOR pos;
+    s16 x;
+    s16 l;
+    if (guess_GetPadPressed(&amp;guess_g_PlayerActor) &amp; 3) {
+        a0[5] = (a0[5] + 1) &amp; 1;
+        *(s32 *)(a0 + 20) = D_80190714[a0[5]];
+    }
+    pos = guess_g_CameraFollowPos;
+    x = pos.vx;
+    if (pos.vx &gt;= 1792 &amp;&amp; x &lt; 1984)
+        *(s16 *)(a0 + 46) = 1984 - x;
+    else
+        *(s16 *)(a0 + 46) = 0;
+    *(s16 *)(a0 + 40) = func_80012F74(*(s16 *)(a0 + 40), *(s16 *)(a0 + 46), 4, 1);
+    l = 1344;
+    if (pos.vx &lt; l)
+        pos.vx = l;
+    l = 2048;
+    if (pos.vx &gt; l)
+        pos.vx = l;
+    l = -960;
+    if (pos.vz &lt; l)
+        pos.vz = l;
+    func_80182B48((Unkstruct_80126948 *)a0, (s16 *)&amp;pos);
+}
+</pre></div><div class=v><h3>Version 4</h3><pre>typedef struct {
+    u8 pad0[5];
+    u8 unk5;
+    u8 pad6[0xE];
+    s32 unk14;
+    u8 pad18[0x10];
+    s16 unk28;
+    u8 pad2A[4];
+    s16 unk2E;
+} CamObj;
+extern SVECTOR guess_g_CameraFollowPos;
+extern Unkstruct_80126B58 guess_g_PlayerActor;
+
+void func_80182788(CamObj *a0) {
+    SVECTOR pos;
+    s16 x;
+    s16 limit;
+
+    if (guess_GetPadPressed(&amp;guess_g_PlayerActor) &amp; 3) {
+        a0-&gt;unk5 = (a0-&gt;unk5 + 1) &amp; 1;
+        a0-&gt;unk14 = D_80190714[a0-&gt;unk5];
+    }
+    pos = guess_g_CameraFollowPos;
+    x = pos.vx;
+    if (x &gt;= 0x700) {
+        if (x &lt; 0x7C0) {
+            a0-&gt;unk2E = 0x7C0 - x;
+            goto done;
+        }
+    }
+    a0-&gt;unk2E = 0;
+done:
+    a0-&gt;unk28 = func_80012F74(a0-&gt;unk28, a0-&gt;unk2E, 4, 1);
+    limit = 0x540;
+    if (pos.vx &lt; limit)
+        pos.vx = limit;
+    limit = 0x800;
+    if (pos.vx &gt; limit)
+        pos.vx = limit;
+    limit = -0x3C0;
+    if (pos.vz &lt; limit)
+        pos.vz = limit;
+    func_80182B48((Unkstruct_80126948 *)a0, &amp;pos.vx);
+}
+</pre></div><div class=v><h3>Version 5</h3><pre>void func_80182788(s32 a0) {
+    extern Unkstruct_80126B58 guess_g_PlayerActor;
+    extern Blk8_80126940_8017D6D0_80182A98 guess_g_CameraFollowPos;
+    Blk8_80126940_8017D6D0_80182A98 sp10;
+    u8 t;
+    s16 c;
+
+    if (guess_GetPadPressed(&amp;guess_g_PlayerActor) &amp; 3) {
+        t = (((Unkstruct_80126948 *)a0)-&gt;unk5 + 1) &amp; 1;
+        ((Unkstruct_80126948 *)a0)-&gt;unk5 = t;
+        ((Unkstruct_80126948 *)a0)-&gt;unk14.v0.unk14 = D_80190714[t];
+    }
+    sp10 = guess_g_CameraFollowPos;
+
+    c = sp10.vx;
+    if (c &gt;= 0x700) {
+        if (c &lt; 0x7C0) {
+            ((Unkstruct_80126948 *)a0)-&gt;unk2E = 0x7C0 - c;
+        } else {
+            ((Unkstruct_80126948 *)a0)-&gt;unk2E = 0;
+        }
+    } else {
+        ((Unkstruct_80126948 *)a0)-&gt;unk2E = 0;
+    }
+
+    ((Unkstruct_80126948 *)a0)-&gt;unk28 =
+        func_80012F74(((Unkstruct_80126948 *)a0)-&gt;unk28, ((Unkstruct_80126948 *)a0)-&gt;unk2E, 4, 1);
+
+    c = 0x540;
+    if (sp10.vx &lt; c) {
+        sp10.vx = c;
+    }
+    c = 0x800;
+    if (sp10.vx &gt; c) {
+        sp10.vx = c;
+    }
+    c = -0x3C0;
+    if (sp10.vz &lt; c) {
+        sp10.vz = c;
+    }
+    func_80182B48((Unkstruct_80126948 *)a0, &amp;sp10.vx);
+}
+</pre></div></div></section><section id=f2><h2>2. func_80184F08</h2><div class=r><div class=v><h3>Version 1</h3><pre>#define MATRIX_RING_END ((MATRIX *)D_801DA8E8)
+#define MATRIX_RING_COUNT 9
+
+extern MATRIX *D_801991C0;
+extern void func_80017DC4(SVECTOR *, MATRIX *);
+extern void func_80017E68(SVECTOR *, MATRIX *);
+extern void MulMatrix0(MATRIX *, MATRIX *, MATRIX *);
+extern void guess_RotTransSVWithMatrix(MATRIX *, SVECTOR *, SVECTOR *);
+extern void func_800D20C0(SVECTOR *, SVECTOR *, s32);
+extern Unkstruct_80186C30 D_8019918C;
+
+static inline void wrapRing(void) {
+    if (D_801991C0 &gt; MATRIX_RING_END) {
+        D_801991C0 = MATRIX_RING_END - MATRIX_RING_COUNT;
+    }
+}
+
+void func_80184F08(Unkstruct_801202A0 *self) {
+    SVECTOR pos;
+    SVECTOR rot;
+    SVECTOR ground;
+    MATRIX mtx;
+    Unkstruct_8001C9D0 *model;
+    MATRIX *parentMtx;
+    MATRIX *entry;
+    s16 y;
+
+    if (guess_InitActorModel(self, &amp;D_8019918C) == 0) {
+        guess_FreeActor(self);
+    }
+    guess_StartActorSequence(self, D_80186E48);
+    model = self-&gt;unk20.m;
+    self-&gt;unk70 = 128;
+    model-&gt;head.unk4.s |= 0x50000040;
+    model-&gt;head.unk2C.u |= 1;
+
+    parentMtx = &amp;self-&gt;unk64-&gt;unk20.m-&gt;unk34.coord;
+    guess_RotTransSVWithMatrix(parentMtx, (SVECTOR *)D_801DA908, &amp;pos);
+    ground = pos;
+    rot.vx = rot.vy = rot.vz = 0x1800;
+    func_80017DC4(&amp;rot, &amp;mtx);
+    RotMatrixZ(rand() &amp; 0xFFF, &amp;mtx);
+    MulMatrix0(parentMtx, &amp;mtx, &amp;model-&gt;unk34.coord);
+    func_80017E68(&amp;ground, &amp;model-&gt;unk34.coord);
+
+    self-&gt;unkCC.p = entry = D_801991C0++;
+    wrapRing();
+    func_800D20C0(&amp;pos, &amp;rot, 7);
+    func_800D23D0(&amp;rot);
+    RotMatrixYXZ(&amp;rot, entry);
+    func_80017E68(&amp;pos, entry);
+
+    y = ground.vy;
+    if (func_80134510(&amp;ground) != 0 &amp;&amp; y - ground.vy &lt; 128) {
+        ground.vy -= 4;
+        self-&gt;unkD0.p = entry = D_801991C0++;
+        wrapRing();
+        func_800D23D0(&amp;guess_g_BoxHitNormalX);
+        RotMatrixYXZ(&amp;guess_g_BoxHitNormalX, entry);
+        func_80017E68(&amp;ground, entry);
+    }
+    self-&gt;unk2++;
+}
+</pre></div><div class=v><h3>Version 2</h3><pre>extern Unkstruct_80186C30 D_8019918C;
+extern MATRIX *D_801991C0;
+extern MATRIX D_801DA7C8[9];
+extern void guess_RotTransSVWithMatrix(MATRIX *, SVECTOR *, SVECTOR *);
+extern void func_80017DC4(SVECTOR *, MATRIX *);
+extern void func_80017E68(SVECTOR *, MATRIX *);
+extern void func_800D20C0(SVECTOR *, SVECTOR *, s16);
+extern void func_800D23D0(SVECTOR *);
+extern void MulMatrix0(MATRIX *, MATRIX *, MATRIX *);
+extern void RotMatrixZ(s32, MATRIX *);
+extern void RotMatrixYXZ(SVECTOR *, MATRIX *);
+
+void func_80184F08(Unkstruct_801202A0 *a0) {
+    SVECTOR pos;
+    SVECTOR rot;
+    SVECTOR ground;
+    MATRIX mat;
+    Unkstruct_8001C9D0 *model;
+    MATRIX *parent;
+    MATRIX *m;
+    s16 y;
+
+    if (guess_InitActorModel(a0, &amp;D_8019918C) == 0) {
+        guess_FreeActor(a0);
+    }
+    guess_StartActorSequence(a0, D_80186E48);
+    model = a0-&gt;unk20.m;
+    a0-&gt;unk70 = 128;
+    model-&gt;head.unk4.s |= 0x50000040;
+    model-&gt;head.unk2C.u |= 1;
+
+    parent = &amp;a0-&gt;unk64-&gt;unk20.m-&gt;unk34.coord;
+    guess_RotTransSVWithMatrix(parent, (SVECTOR *)D_801DA908, &amp;pos);
+    ground = pos;
+
+    rot.vx = rot.vy = rot.vz = 0x1800;
+    func_80017DC4(&amp;rot, &amp;mat);
+    RotMatrixZ(rand() &amp; 0xFFF, &amp;mat);
+    MulMatrix0(parent, &amp;mat, &amp;model-&gt;unk34.coord);
+    func_80017E68(&amp;ground, &amp;model-&gt;unk34.coord);
+
+    m = D_801991C0++;
+    a0-&gt;unkCC.p = m;
+    if (D_801991C0 &gt; &amp;D_801DA7C8[9]) {
+        D_801991C0 = D_801DA7C8;
+    }
+    func_800D20C0(&amp;pos, &amp;rot, 7);
+    func_800D23D0(&amp;rot);
+    RotMatrixYXZ(&amp;rot, m);
+    func_80017E68(&amp;pos, m);
+
+    y = ground.vy;
+    if (func_80134510(&amp;ground) &amp;&amp; y - ground.vy &lt; 128) {
+        ground.vy -= 4;
+        m = D_801991C0++;
+        a0-&gt;unkD0.p = m;
+        if (D_801991C0 &gt; &amp;D_801DA7C8[9]) {
+            D_801991C0 = D_801DA7C8;
+        }
+        func_800D23D0(&amp;guess_g_BoxHitNormalX);
+        RotMatrixYXZ(&amp;guess_g_BoxHitNormalX, m);
+        func_80017E68(&amp;ground, m);
+    }
+    a0-&gt;unk2++;
+}
+</pre></div><div class=v><h3>Version 3</h3><pre>extern MATRIX *D_801991C0;
+#define ALLOC_MTX(out, m)                                                                          \
+    (out) = (m) = D_801991C0++;                                                                    \
+    if (D_801991C0 &gt; (MATRIX *)D_801DA8E8) {                                                       \
+        D_801991C0 = (MATRIX *)(D_801DA8E8 - 9 * sizeof(MATRIX));                                  \
+    }
+
+void func_80184F08(Unkstruct_801202A0 *arg0) {
+    u8 *a0 = (u8 *)arg0;
+    SVECTOR pos;
+    SVECTOR rot;
+    SVECTOR pos2;
+    MATRIX m;
+    MATRIX *mtx;
+    u8 *obj;
+    MATRIX *p;
+    s16 y;
+
+    if (guess_InitActorModel(arg0, (Unkstruct_80186C30 *)&amp;D_8019918C) == 0) {
+        guess_FreeActor(arg0);
+    }
+    guess_StartActorSequence(arg0, D_80186E48);
+    obj = *(u8 **)(a0 + 0x20);
+    *(s16 *)(a0 + 0x70) = 0x80;
+    *(s32 *)(obj + 4) |= 0x50000040;
+    *(u16 *)(obj + 0x2C) |= 1;
+    mtx = (MATRIX *)(*(u8 **)(*(u8 **)(a0 + 0x64) + 0x20) + 0x34);
+    guess_RotTransSVWithMatrix((s32)mtx, D_801DA908, (s32)&amp;pos);
+    pos2 = pos;
+    rot.vx = rot.vy = rot.vz = 0x1800;
+    func_80017DC4((u16 *)&amp;rot, &amp;m);
+    RotMatrixZ(rand() &amp; 0xFFF, &amp;m);
+    MulMatrix0((s32)mtx, &amp;m, (s32)(obj + 0x34));
+    func_80017E68((s16 *)&amp;pos2, (s32 *)(obj + 0x34));
+    {
+        SVECTOR *pp = &amp;pos;
+        ALLOC_MTX(*(MATRIX **)(a0 + 0xCC), p);
+        func_800D20C0((Pos800D20C0 *)pp, (SVECTOR_800 *)&amp;rot, 7);
+        func_800D23D0(&amp;rot);
+        RotMatrixYXZ(&amp;rot, p);
+        func_80017E68((s16 *)pp, (s32 *)p);
+    }
+    y = pos2.vy;
+    if (func_80134510(&amp;pos2) &amp;&amp; y - pos2.vy &lt; 128) {
+        pos2.vy -= 4;
+        {
+            SVECTOR *n;
+            ALLOC_MTX(*(MATRIX **)(a0 + 0xD0), p);
+            n = &amp;guess_g_BoxHitNormalX;
+            func_800D23D0(n);
+            RotMatrixYXZ(n, p);
+            func_80017E68((s16 *)&amp;pos2, (s32 *)p);
+        }
+    }
+    (*(u16 *)(a0 + 2))++;
+}
+</pre></div><div class=v><h3>Version 4</h3><pre>extern MATRIX *D_801991C0;
+extern MATRIX D_801DA8E8[];
+
+#define ALLOC_MATRIX(slot, mtx)                                                                    \
+    slot = mtx = D_801991C0++;                                                                     \
+    if (D_801991C0 &gt; D_801DA8E8) {                                                                 \
+        D_801991C0 = D_801DA8E8 - 9;                                                               \
+    }
+
+void func_80184F08(u8 *actor) {
+    SVECTOR pos;
+    SVECTOR rot;
+    SVECTOR ground;
+    MATRIX mtx;
+    u8 *model;
+    u8 *bone;
+    MATRIX *shadow;
+    s16 y;
+
+    if (guess_InitActorModel((Unkstruct_801202A0 *)actor, (Unkstruct_80186C30 *)&amp;D_8019918C) == 0) {
+        guess_FreeActor((Unkstruct_801202A0 *)actor);
+    }
+    guess_StartActorSequence((Unkstruct_801202A0 *)actor, D_80186E48);
+    model = *(u8 **)(actor + 0x20);
+    *(s16 *)(actor + 0x70) = 0x80;
+    *(s32 *)(model + 4) |= 0x50000040;
+    *(u16 *)(model + 0x2C) |= 1;
+    bone = *(u8 **)(*(u8 **)(actor + 0x64) + 0x20) + 0x34;
+    guess_RotTransSVWithMatrix((s32)bone, D_801DA908, (s32)&amp;pos);
+    ground = pos;
+    rot.vx = rot.vy = rot.vz = 0x1800;
+    func_80017DC4((u16 *)&amp;rot, &amp;mtx);
+    RotMatrixZ(rand() &amp; 0xFFF, &amp;mtx);
+    MulMatrix0((s32)bone, &amp;mtx, (s32)(model + 0x34));
+    func_80017E68((s16 *)&amp;ground, (s32 *)(model + 0x34));
+    ALLOC_MATRIX(*(MATRIX **)(actor + 0xCC), shadow);
+    func_800D20C0((Pos800D20C0 *)&amp;pos, (SVECTOR_800 *)&amp;rot, 7);
+    func_800D23D0(&amp;rot);
+    RotMatrixYXZ(&amp;rot, shadow);
+    func_80017E68((s16 *)&amp;pos, (s32 *)shadow);
+    y = ground.vy;
+    if (func_80134510(&amp;ground) != 0 &amp;&amp; y - ground.vy &lt; 0x80) {
+        ground.vy -= 4;
+        ALLOC_MATRIX(*(MATRIX **)(actor + 0xD0), shadow);
+        func_800D23D0(&amp;guess_g_BoxHitNormalX);
+        RotMatrixYXZ(&amp;guess_g_BoxHitNormalX, shadow);
+        func_80017E68((s16 *)&amp;ground, (s32 *)shadow);
+    }
+    (*(u16 *)(actor + 2))++;
+}
+</pre></div><div class=v><h3>Version 5</h3><pre>typedef struct {
+    s32 unk0;
+    s32 unk4;
+    u8 pad8[0x24];
+    u16 unk2C;
+    u8 pad2E[6];
+    MATRIX unk34;
+} ModelF08;
+typedef struct ActorF08 {
+    u8 pad0[2];
+    u16 unk2;
+    u8 pad4[0x1C];
+    ModelF08 *unk20;
+    u8 pad24[0x40];
+    struct ActorF08 *unk64;
+    u8 pad68[8];
+    s16 unk70;
+    u8 pad72[0x5A];
+    MATRIX *unkCC;
+    MATRIX *unkD0;
+} ActorF08;
+
+void func_80184F08(ActorF08 *a0) {
+    SVECTOR pos;
+    SVECTOR rot;
+    SVECTOR pos2;
+    MATRIX mat;
+    ModelF08 *obj;
+    MATRIX *dst;
+    MATRIX *parent;
+    MATRIX *m;
+    s16 y;
+
+    if (guess_InitActorModel((Unkstruct_801202A0 *)a0, (Unkstruct_80186C30 *)&amp;D_8019918C) == 0) {
+        guess_FreeActor((Unkstruct_801202A0 *)a0);
+    }
+    guess_StartActorSequence((Unkstruct_801202A0 *)a0, D_80186E48);
+    obj = a0-&gt;unk20;
+    a0-&gt;unk70 = 0x80;
+    obj-&gt;unk4 |= 0x50000040;
+    obj-&gt;unk2C |= 1;
+    parent = &amp;a0-&gt;unk64-&gt;unk20-&gt;unk34;
+    guess_RotTransSVWithMatrix((s32)parent, D_801DA908, (s32)&amp;pos);
+    pos2 = pos;
+    rot.vx = rot.vy = rot.vz = 0x1800;
+    func_80017DC4((u16 *)&amp;rot, &amp;mat);
+    dst = &amp;obj-&gt;unk34;
+    RotMatrixZ(rand() &amp; 0xFFF, &amp;mat);
+    MulMatrix0((s32)parent, &amp;mat, (s32)dst);
+    func_80017E68((s16 *)&amp;pos2, (s32 *)dst);
+    m = ((MATRIX *)D_801991C0)++;
+    a0-&gt;unkCC = m;
+    if (D_801991C0 &gt; D_801DA8E8) {
+        D_801991C0 = D_801DA8E8 - 0x120;
+    }
+    func_800D20C0((Pos800D20C0 *)&amp;pos, (SVECTOR_800 *)&amp;rot, 7);
+    func_800D23D0(&amp;rot);
+    RotMatrixYXZ(&amp;rot, m);
+    func_80017E68((s16 *)&amp;pos, (s32 *)m);
+    y = pos2.vy;
+    if (func_80134510(&amp;pos2) != 0 &amp;&amp; y - pos2.vy &lt; 0x80) {
+        pos2.vy -= 4;
+        m = ((MATRIX *)D_801991C0)++;
+        a0-&gt;unkD0 = m;
+        if (D_801991C0 &gt; D_801DA8E8) {
+            D_801991C0 = D_801DA8E8 - 0x120;
+        }
+        func_800D23D0(&amp;guess_g_BoxHitNormalX);
+        RotMatrixYXZ(&amp;guess_g_BoxHitNormalX, m);
+        func_80017E68((s16 *)&amp;pos2, (s32 *)m);
+    }
+    a0-&gt;unk2++;
+}
+</pre></div></div></section><section id=f3><h2>3. func_80190D70</h2><div class=r><div class=v><h3>Version 1</h3><pre>extern u8 D_801CC7D4[];
+
+void func_80190D70(Unkstruct_801202A0 *actor) {
+    struct {
+        SVECTOR pos;
+        DVECTOR screen;
+        s32 depth;
+        s32 flag;
+    } proj;
+    s32 x;
+    s32 volume;
+    void *matrix;
+
+    if (actor-&gt;unkFC.h != (s16)actor-&gt;unk64-&gt;unk36) {
+        actor-&gt;unk2 = 5;
+        actor-&gt;unk34 = 0;
+        guess_ClearVelocityAndSetGravity(actor);
+        guess_SetVelocityXZFromLocal(actor, (s32)D_801CC7D4);
+        actor-&gt;unk14.i.hi.s = (rand() &amp; 3) - 27;
+        actor-&gt;unk8.i.hi.u -= 56;
+        actor-&gt;unkFC.h = (rand() &amp; 0xFF) - 128;
+        actor-&gt;unkFE.h = (rand() &amp; 0xFF) - 128;
+        actor-&gt;extD.kSC06_032_8018D15C.unk100 = (rand() &amp; 0xFF) - 128;
+        actor-&gt;unk1C = 60;
+        return;
+    }
+
+    switch (actor-&gt;unk34) {
+    case 0:
+        if (actor-&gt;unk1C != 0) {
+            actor-&gt;unk1C--;
+            actor-&gt;unk8.i.hi.u -= 4;
+            break;
+        }
+        actor-&gt;unk1C = 20;
+        actor-&gt;unk34++;
+        proj.pos.vx = actor-&gt;unk20.m-&gt;unk34.f.unk48;
+        proj.pos.vy = actor-&gt;unk20.m-&gt;unk34.f.unk4C;
+        proj.pos.vz = actor-&gt;unk20.m-&gt;unk34.f.unk50;
+        matrix = &amp;guess_g_CameraWsMatrix;
+        SetRotMatrix(matrix);
+        matrix = NULL;
+        matrix = &amp;guess_g_CameraWsMatrix;
+        SetTransMatrix(matrix);
+        RotTransPers((s32)&amp;proj.pos, (s32)&amp;proj.screen, &amp;proj.depth, &amp;proj.flag);
+        if (proj.flag &gt;= 0 &amp;&amp; (u16)(proj.screen.vx + 159) &lt; 319 &amp;&amp;
+            (u16)(proj.screen.vy + 119) &lt; 239) {
+            x = proj.screen.vx;
+            volume = x;
+            if (x &lt; 0) {
+                volume = -x;
+            }
+            volume = (160 - volume) * 127 / 160;
+            x = (x + 160) / 20;
+            if (x == 16) {
+                x = 15;
+            }
+            x &lt;&lt;= 8;
+            guess_RequestSound(0x9E5, (u16)(volume | 0x3000 | x));
+        }
+        break;
+    case 1:
+        if (actor-&gt;unk1C != 0) {
+            actor-&gt;unk1C--;
+            actor-&gt;unk4.val -= rsin(actor-&gt;unk20.m-&gt;head.unk10.w.unk12.s) &lt;&lt; 5;
+            actor-&gt;unkC.val -= rcos(actor-&gt;unk20.m-&gt;head.unk10.w.unk12.s) &lt;&lt; 5;
+        } else {
+            actor-&gt;unk34++;
+        }
+        break;
+    case 2:
+        actor-&gt;unk20.m-&gt;head.unk10.w.unk10.u += 32;
+        if (actor-&gt;unk20.m-&gt;head.unk10.w.unk10.s == 896) {
+            actor-&gt;unk34++;
+        }
+        break;
+    }
+}
+</pre></div><div class=v><h3>Version 2</h3><pre>typedef struct Parent80190D70 {
+    u8 pad0[0x10];
+    s16 rotX;
+    s16 rotY;
+    u8 pad14[0x22];
+    s16 unk36;
+    u8 pad38[0x10];
+    s32 x, y, z;
+} Parent80190D70;
+
+typedef struct Obj80190D70 {
+    s16 unk0;
+    s16 unk2;
+    s32 x;
+    s16 yLo;
+    s16 y;
+    s32 z;
+    u8 pad10[6];
+    s16 unk16;
+    u8 pad18[4];
+    s32 timer;
+    Parent80190D70 *parent;
+    u8 pad24[0x10];
+    u16 step;
+    u8 pad36[0x2E];
+    Parent80190D70 *owner;
+    u8 pad68[0x94];
+    s16 unkFC;
+    s16 unkFE;
+    s16 unk100;
+} Obj80190D70;
+
+typedef struct {
+    s16 x, y, z, pad;
+} Vec80190D70;
+typedef struct {
+    Vec80190D70 pos;
+    s16 x, y;
+    s32 p;
+    s32 flag;
+} Scr80190D70;
+
+extern s32 D_801CC7D4;
+
+typedef struct CameraWork80190D70 {
+    u8 pad0[0x18];
+    s32 wsMatrix[8];
+} CameraWork80190D70;
+extern CameraWork80190D70 D_800AF630;
+extern void guess_ClearVelocityAndSetGravity(Obj80190D70 *);
+extern void guess_SetVelocityXZFromLocal(Obj80190D70 *, s32 *);
+extern s32 RotTransPers(Vec80190D70 *, s16 *, s32 *, s32 *);
+
+void func_80190D70(Obj80190D70 *obj) {
+    Scr80190D70 scr;
+    s32 vol;
+    s32 pan;
+
+    if (obj-&gt;unkFC != obj-&gt;owner-&gt;unk36) {
+        obj-&gt;unk2 = 5;
+        obj-&gt;step = 0;
+        guess_ClearVelocityAndSetGravity(obj);
+        guess_SetVelocityXZFromLocal(obj, &amp;D_801CC7D4);
+        obj-&gt;unk16 = (rand() &amp; 3) - 27;
+        obj-&gt;y -= 56;
+        obj-&gt;unkFC = (rand() &amp; 0xFF) - 128;
+        obj-&gt;unkFE = (rand() &amp; 0xFF) - 128;
+        obj-&gt;unk100 = (rand() &amp; 0xFF) - 128;
+        obj-&gt;timer = 60;
+        return;
+    }
+    switch (obj-&gt;step) {
+    case 0:
+        if (obj-&gt;timer != 0) {
+            obj-&gt;timer--;
+            obj-&gt;y -= 4;
+        } else {
+            obj-&gt;timer = 20;
+            obj-&gt;step++;
+            scr.pos.x = obj-&gt;parent-&gt;x;
+            scr.pos.y = obj-&gt;parent-&gt;y;
+            scr.pos.z = obj-&gt;parent-&gt;z;
+            SetRotMatrix(&amp;D_800AF630.wsMatrix);
+            SetTransMatrix(&amp;guess_g_CameraWsMatrix);
+            RotTransPers(&amp;scr.pos, &amp;scr.x, &amp;scr.p, &amp;scr.flag);
+            if (scr.flag &gt;= 0 &amp;&amp; scr.x &gt; -160 &amp;&amp; scr.x &lt; 160 &amp;&amp; scr.y &gt; -120 &amp;&amp; scr.y &lt; 120) {
+                pan = scr.x;
+                vol = pan;
+                if (pan &lt; 0) {
+                    vol = -pan;
+                }
+                vol = (160 - vol) * 127 / 160;
+                pan = (pan + 160) / 20;
+                if (pan == 16) {
+                    pan = 15;
+                }
+                pan &lt;&lt;= 8;
+                guess_RequestSound(0x9E5, (u16)(vol | 0x3000 | pan));
+            }
+        }
+        break;
+    case 1:
+        if (obj-&gt;timer != 0) {
+            obj-&gt;timer--;
+            obj-&gt;x -= rsin(obj-&gt;parent-&gt;rotY) * 32;
+            obj-&gt;z -= rcos(obj-&gt;parent-&gt;rotY) * 32;
+        } else {
+            obj-&gt;step++;
+        }
+        break;
+    case 2:
+        obj-&gt;parent-&gt;rotX += 32;
+        if (obj-&gt;parent-&gt;rotX == 0x380) {
+            obj-&gt;step++;
+        }
+        break;
+    }
+}
+</pre></div><div class=v><h3>Version 3</h3><pre>typedef struct Par_190D70 {
+    u8 pad0[0x10];
+    s16 rx;
+    s16 ry;
+    u8 pad14[0x34 - 0x14];
+    u16 unk34;
+    s16 unk36;
+    u8 pad38[0x48 - 0x38];
+    s32 x;
+    s32 y;
+    s32 z;
+} Par_190D70;
+typedef union {
+    s32 w;
+    struct {
+        u16 lo;
+        s16 hi;
+    } h;
+} Fix_190D70;
+typedef struct Obj_190D70 {
+    s16 unk0;
+    s16 unk2;
+    Fix_190D70 x, y, z;
+    u8 pad10[0x16 - 0x10];
+    s16 unk16;
+    u8 pad18[4];
+    s32 timer;
+    Par_190D70 *parent;
+    u8 pad24[0x34 - 0x24];
+    u16 state;
+    u8 pad36[0x64 - 0x36];
+    Par_190D70 *unk64;
+    u8 pad68[0xFC - 0x68];
+    s16 unkFC;
+    s16 unkFE;
+    s16 unk100;
+} Obj_190D70;
+extern s32 D_801CC7D4;
+extern void guess_ClearVelocityAndSetGravity(Obj_190D70 *);
+extern void guess_SetVelocityXZFromLocal(Obj_190D70 *, s32 *);
+extern s32 RotTransPers(SVECTOR *, s32 *, s32 *, s32 *);
+static inline void SetCamera_190D70(void *m) {
+    SetRotMatrix(m);
+    SetTransMatrix(m);
+}
+
+void func_80190D70(Obj_190D70 *o) {
+    SVECTOR v;
+    s32 sxy;
+    s32 p;
+    s32 flag;
+    s32 vol, pan;
+
+    if (o-&gt;unkFC != o-&gt;unk64-&gt;unk36) {
+        o-&gt;unk2 = 5;
+        o-&gt;state = 0;
+        guess_ClearVelocityAndSetGravity(o);
+        guess_SetVelocityXZFromLocal(o, &amp;D_801CC7D4);
+        o-&gt;unk16 = (rand() &amp; 3) - 27;
+        o-&gt;y.h.hi -= 56;
+        o-&gt;unkFC = (rand() &amp; 0xFF) - 128;
+        o-&gt;unkFE = (rand() &amp; 0xFF) - 128;
+        o-&gt;unk100 = (rand() &amp; 0xFF) - 128;
+        o-&gt;timer = 60;
+        return;
+    }
+    switch (o-&gt;state) {
+    case 0:
+        if (o-&gt;timer != 0) {
+            o-&gt;timer--;
+            o-&gt;y.h.hi -= 4;
+            break;
+        }
+        o-&gt;timer = 20;
+        o-&gt;state++;
+        v.vx = o-&gt;parent-&gt;x;
+        v.vy = o-&gt;parent-&gt;y;
+        v.vz = o-&gt;parent-&gt;z;
+        SetCamera_190D70(&amp;guess_g_CameraWsMatrix);
+        RotTransPers(&amp;v, &amp;sxy, &amp;p, &amp;flag);
+        if (flag &gt;= 0 &amp;&amp; ((DVECTOR *)&amp;sxy)-&gt;vx &gt; -160 &amp;&amp; ((DVECTOR *)&amp;sxy)-&gt;vx &lt; 160 &amp;&amp;
+            ((DVECTOR *)&amp;sxy)-&gt;vy &gt; -120 &amp;&amp; ((DVECTOR *)&amp;sxy)-&gt;vy &lt; 120) {
+            pan = ((DVECTOR *)&amp;sxy)-&gt;vx;
+            vol = pan;
+            if (vol &lt; 0) {
+                vol = -vol;
+            }
+            vol = (160 - vol) * 127 / 160;
+            pan = (pan + 160) / 20;
+            if (pan == 16) {
+                pan = 15;
+            }
+            pan &lt;&lt;= 8;
+            guess_RequestSound(2533, (u16)(vol | 0x3000 | pan));
+        }
+        break;
+    case 1:
+        if (o-&gt;timer != 0) {
+            o-&gt;timer--;
+            o-&gt;x.w -= rsin(o-&gt;parent-&gt;ry) &lt;&lt; 5;
+            o-&gt;z.w -= rcos(o-&gt;parent-&gt;ry) &lt;&lt; 5;
+        } else {
+            o-&gt;state++;
+        }
+        break;
+    case 2:
+        o-&gt;parent-&gt;rx += 32;
+        if (o-&gt;parent-&gt;rx == 896) {
+            o-&gt;state++;
+        }
+        break;
+    }
+}
+</pre></div><div class=v><h3>Version 4</h3><pre>extern SVECTOR D_801CC7D4;
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *, SVECTOR *);
+extern s32 RotTransPers(SVECTOR *, s32 *, s32 *, s32 *);
+
+static inline void PlaySoundAtModel(s32 id, Unkstruct_801202A0 *a0) {
+    SVECTOR pos;
+    s32 sxy;
+    s32 p;
+    s32 flag;
+    s32 vol;
+    s32 pan;
+
+    pos.vx = a0-&gt;unk20.m-&gt;unk34.coord.t[0];
+    pos.vy = a0-&gt;unk20.m-&gt;unk34.coord.t[1];
+    pos.vz = a0-&gt;unk20.m-&gt;unk34.coord.t[2];
+    SetRotMatrix(&amp;guess_g_CameraWsMatrix);
+    SetTransMatrix(&amp;guess_g_CameraWsMatrix);
+    RotTransPers(&amp;pos, &amp;sxy, &amp;p, &amp;flag);
+    if (flag &gt;= 0 &amp;&amp; ((DVECTOR *)&amp;sxy)-&gt;vx &gt; -160 &amp;&amp; ((DVECTOR *)&amp;sxy)-&gt;vx &lt; 160 &amp;&amp;
+        ((DVECTOR *)&amp;sxy)-&gt;vy &gt; -120 &amp;&amp; ((DVECTOR *)&amp;sxy)-&gt;vy &lt; 120) {
+        pan = ((DVECTOR *)&amp;sxy)-&gt;vx;
+        if (pan &lt; 0) {
+            vol = -pan;
+        } else {
+            vol = pan;
+        }
+        vol = (160 - vol) * 127 / 160;
+        pan = (pan + 160) / 20;
+        if (pan == 16) {
+            pan = 15;
+        }
+        pan &lt;&lt;= 8;
+        guess_RequestSound(id, (u16)(vol | 0x3000 | pan));
+    }
+}
+
+void func_80190D70(Unkstruct_801202A0 *a0) {
+    if (a0-&gt;unkFC.h != (s16)a0-&gt;unk64-&gt;unk36) {
+        a0-&gt;unk2 = 5;
+        a0-&gt;unk34 = 0;
+        guess_ClearVelocityAndSetGravity(a0);
+        guess_SetVelocityXZFromLocal(a0, &amp;D_801CC7D4);
+        a0-&gt;unk14.i.hi.s = (rand() &amp; 3) - 27;
+        a0-&gt;unk8.i.hi.s -= 56;
+        a0-&gt;unkFC.h = (rand() &amp; 0xFF) - 128;
+        a0-&gt;unkFE.h = (rand() &amp; 0xFF) - 128;
+        a0-&gt;extD.kSC06_032_8019303C.unk100 = (rand() &amp; 0xFF) - 128;
+        a0-&gt;unk1C = 60;
+        return;
+    }
+
+    switch (a0-&gt;unk34) {
+    case 0:
+        if (a0-&gt;unk1C != 0) {
+            a0-&gt;unk1C--;
+            a0-&gt;unk8.i.hi.s -= 4;
+        } else {
+            a0-&gt;unk1C = 20;
+            a0-&gt;unk34++;
+            PlaySoundAtModel(2533, a0);
+        }
+        break;
+    case 1:
+        if (a0-&gt;unk1C != 0) {
+            a0-&gt;unk1C--;
+            a0-&gt;unk4.val -= rsin(a0-&gt;unk20.m-&gt;head.unk10.m.vy) * 32;
+            a0-&gt;unkC.val -= rcos(a0-&gt;unk20.m-&gt;head.unk10.m.vy) * 32;
+        } else {
+            a0-&gt;unk34++;
+        }
+        break;
+    case 2:
+        a0-&gt;unk20.m-&gt;head.unk10.m.vx += 32;
+        if (a0-&gt;unk20.m-&gt;head.unk10.m.vx == 896) {
+            a0-&gt;unk34++;
+        }
+        break;
+    }
+}
+</pre></div><div class=v><h3>Version 5</h3><pre>typedef struct T39Ent {
+    s16 unk0;
+    s16 unk2;
+    s32 unk4;
+    s16 unk8;
+    u16 unkA;
+    s32 unkC;
+    u16 unk10;
+    s16 unk12;
+    s16 unk14;
+    s16 unk16;
+    s32 unk18;
+    s32 unk1C;
+    struct T39Ent *unk20;
+    u8 pad24[0x10];
+    u16 unk34;
+    s16 unk36;
+    u8 pad38[0x10];
+    s32 unk48;
+    s32 unk4C;
+    s32 unk50;
+    u8 pad54[0x10];
+    struct T39Ent *unk64;
+    u8 pad68[0x94];
+    s16 unkFC;
+    s16 unkFE;
+    s16 unk100;
+} T39Ent;
+typedef struct {
+    s16 x, y, z, pad;
+} T39SVec;
+typedef struct {
+    s16 x, y;
+    s32 depth, flag;
+} T39Proj;
+extern int abs(int);
+
+extern s32 D_801CC7D4;
+extern void guess_ClearVelocityAndSetGravity(T39Ent *);
+extern void guess_SetVelocityXZFromLocal(T39Ent *, s32 *);
+extern s32 RotTransPers(T39SVec *, s16 *, s32 *, s32 *);
+
+void func_80190D70(T39Ent *ent) {
+    T39SVec pos;
+    T39Proj scr;
+    s32 vol;
+    s32 pan;
+
+    if (ent-&gt;unkFC != ent-&gt;unk64-&gt;unk36) {
+        ent-&gt;unk2 = 5;
+        ent-&gt;unk34 = 0;
+        guess_ClearVelocityAndSetGravity(ent);
+        guess_SetVelocityXZFromLocal(ent, &amp;D_801CC7D4);
+        ent-&gt;unk16 = (rand() &amp; 3) - 27;
+        ent-&gt;unkA -= 56;
+        ent-&gt;unkFC = (rand() &amp; 0xFF) - 128;
+        ent-&gt;unkFE = (rand() &amp; 0xFF) - 128;
+        ent-&gt;unk100 = (rand() &amp; 0xFF) - 128;
+        ent-&gt;unk1C = 60;
+        return;
+    }
+    switch (ent-&gt;unk34) {
+    case 0:
+        if (ent-&gt;unk1C != 0) {
+            ent-&gt;unk1C--;
+            ent-&gt;unkA -= 4;
+            break;
+        }
+        ent-&gt;unk1C = 20;
+        ent-&gt;unk34++;
+        pos.x = ent-&gt;unk20-&gt;unk48;
+        pos.y = ent-&gt;unk20-&gt;unk4C;
+        pos.z = ent-&gt;unk20-&gt;unk50;
+        if (ent != 0) {
+            SetRotMatrix(&amp;guess_g_CameraWsMatrix);
+        } else {
+            SetRotMatrix(&amp;guess_g_CameraWsMatrix);
+        }
+        SetTransMatrix(&amp;guess_g_CameraWsMatrix);
+        RotTransPers(&amp;pos, &amp;scr.x, &amp;scr.depth, &amp;scr.flag);
+        if (scr.flag &gt;= 0 &amp;&amp; scr.x &gt; -160 &amp;&amp; scr.x &lt; 160 &amp;&amp; scr.y &gt; -120 &amp;&amp; scr.y &lt; 120) {
+            pan = scr.x;
+            vol = pan;
+            if (pan &lt; 0) {
+                vol = -pan;
+            }
+            vol = (160 - vol) * 127 / 160;
+            pan = (pan + 160) / 20;
+            if (pan == 16) {
+                pan = 15;
+            }
+            pan &lt;&lt;= 8;
+            guess_RequestSound(2533, (u16)(vol | 0x3000 | pan));
+        }
+        break;
+    case 1:
+        if (ent-&gt;unk1C != 0) {
+            ent-&gt;unk1C--;
+            ent-&gt;unk4 -= rsin(ent-&gt;unk20-&gt;unk12) &lt;&lt; 5;
+            ent-&gt;unkC -= rcos(ent-&gt;unk20-&gt;unk12) &lt;&lt; 5;
+        } else {
+            ent-&gt;unk34++;
+        }
+        break;
+    case 2:
+        ent-&gt;unk20-&gt;unk10 += 32;
+        if ((s16)ent-&gt;unk20-&gt;unk10 == 896) {
+            ent-&gt;unk34++;
+        }
+        break;
+    }
+}
+</pre></div></div></section><section id=f4><h2>4. func_8013CF68</h2><div class=r><div class=v><h3>Version 1</h3><pre>extern u8 D_80185B29, D_80185B2A, D_80185B2B, D_80185B2C, D_80185B2D, D_80185B2E, D_80185B2F,
+    D_80185B30;
+extern s32 D_800A5E8C, D_800A5E90;
+extern u8 D_800A5E94, D_800A5E95, D_800A5E96;
+extern void guess_SetFlatLightOrDefault(s32, void *);
+
+void func_8013CF68(void) {
+    u8 *p = &amp;D_800A5E94;
+    u8 *t;
+    t = p + (-12);
+    t = p + (-12);
+    *(s32 *)t = 0;
+    D_800A5E8C = 30;
+    D_800A5E90 = 0;
+    *p = D_80185B28.c[0];
+    D_800A5E95 = D_80185B29;
+    D_800A5E96 = D_80185B2A;
+    guess_SetFlatLightOrDefault(0, p + (-12));
+    t = p + (4);
+    t = p + (4);
+    *(s32 *)t = 0;
+    t = p + (8);
+    t = p + (8);
+    *(s32 *)t = 7;
+    t = p + (12);
+    t = p + (12);
+    *(s32 *)t = 20;
+    t = p + (16);
+    t = p + (16);
+    *(u8 *)t = D_80185B2B;
+    t = p + (17);
+    t = p + (17);
+    *(u8 *)t = D_80185B2C;
+    t = p + (18);
+    t = p + (18);
+    *(u8 *)t = D_80185B2D;
+    guess_SetFlatLightOrDefault(1, p + (4));
+    t = p + (20);
+    t = p + (20);
+    *(s32 *)t = 0;
+    t = p + (24);
+    t = p + (24);
+    *(s32 *)t = -18;
+    t = p + (28);
+    t = p + (28);
+    *(s32 *)t = 0;
+    t = p + (32);
+    t = p + (32);
+    *(u8 *)t = D_80185B2E;
+    t = p + (33);
+    t = p + (33);
+    *(u8 *)t = D_80185B2F;
+    t = p + (34);
+    t = p + (34);
+    *(u8 *)t = D_80185B30;
+    guess_SetFlatLightOrDefault(2, p + (20));
+}
+</pre></div><div class=v><h3>Version 2</h3><pre>typedef struct {
+    s32 x, y, z;
+    u8 r, g, b;
+} FlatLight;
+extern void guess_SetFlatLightOrDefault(s32, void *);
+extern FlatLight D_800A5E88[3];
+void func_8013CF68(void) {
+    D_800A5E88[0].r = D_80185B28.c[0];
+    D_800A5E88[0].g = D_80185B28.c[1];
+    D_800A5E88[0].b = D_80185B28.c[2];
+    D_800A5E88[0].x = 0;
+    D_800A5E88[0].y = 30;
+    D_800A5E88[0].z = 0;
+    guess_SetFlatLightOrDefault(0, &amp;D_800A5E88[0]);
+    D_800A5E88[1].x = 0;
+    D_800A5E88[1].y = 7;
+    D_800A5E88[1].z = 20;
+    D_800A5E88[1].r = D_80185B28.c[3];
+    D_800A5E88[1].g = D_80185B28.c[4];
+    D_800A5E88[1].b = D_80185B28.c[5];
+    guess_SetFlatLightOrDefault(1, &amp;D_800A5E88[1]);
+    D_800A5E88[2].x = 0;
+    D_800A5E88[2].y = -18;
+    D_800A5E88[2].z = 0;
+    D_800A5E88[2].r = D_80185B28.c[6];
+    D_800A5E88[2].g = D_80185B28.c[7];
+    D_800A5E88[2].b = D_80185B28.c[8];
+    guess_SetFlatLightOrDefault(2, &amp;D_800A5E88[2]);
+}
+</pre></div><div class=v><h3>Version 3</h3><pre>typedef struct {
+    s32 x, y, z;
+    u8 r, g, b;
+} FL;
+extern FL D_800A5E88[3];
+void func_8013CF68(void) {
+    D_800A5E88[0].r = D_80185B28.c[0];
+    D_800A5E88[0].g = D_80185B28.c[1];
+    D_800A5E88[0].b = D_80185B28.c[2];
+    D_800A5E88[0].x = 0;
+    D_800A5E88[0].y = 30;
+    D_800A5E88[0].z = 0;
+    guess_SetFlatLightOrDefault(0, &amp;D_800A5E88[0]);
+    D_800A5E88[1].r = D_80185B28.c[3];
+    D_800A5E88[1].g = D_80185B28.c[4];
+    D_800A5E88[1].b = D_80185B28.c[5];
+    D_800A5E88[1].x = 0;
+    D_800A5E88[1].y = 7;
+    D_800A5E88[1].z = 20;
+    guess_SetFlatLightOrDefault(1, &amp;D_800A5E88[1]);
+    D_800A5E88[2].r = D_80185B28.c[6];
+    D_800A5E88[2].g = D_80185B28.c[7];
+    D_800A5E88[2].b = D_80185B28.c[8];
+    D_800A5E88[2].x = 0;
+    D_800A5E88[2].y = -18;
+    D_800A5E88[2].z = 0;
+    guess_SetFlatLightOrDefault(2, &amp;D_800A5E88[2]);
+}
+</pre></div><div class=v><h3>Version 4</h3><pre>extern s32 guess_SetFlatLightOrDefault(s32 id, GsF_LIGHT *light);
+
+void func_8013CF68(void) {
+    u8 *firstColor = &amp;D_800A5E94;
+    GsF_LIGHT *light = (GsF_LIGHT *)(firstColor - 12);
+    s32 *vy;
+    s32 ret;
+
+    light-&gt;vx = 0;
+    D_800A5E8C = 30;
+    D_800A5E90 = 0;
+    *firstColor = D_80185B28.c[0];
+    D_800A5E95 = D_80185B29;
+    D_800A5E96 = D_80185B2A;
+    ret = guess_SetFlatLightOrDefault(0, light);
+
+    if (ret &lt; 0 || ret &gt; 0) {
+        light = (GsF_LIGHT *)firstColor;
+    }
+
+    light = (GsF_LIGHT *)(firstColor + 4);
+    *(s32 *)light = 0;
+    vy = &amp;light-&gt;vy;
+    *vy = 7;
+    light-&gt;vz = 20;
+    light-&gt;r = D_80185B2B;
+    light-&gt;g = D_80185B2C;
+    light-&gt;b = D_80185B2D;
+    guess_SetFlatLightOrDefault(1, light);
+
+    light = (GsF_LIGHT *)(firstColor + 20);
+    *(s32 *)light = 0;
+    light-&gt;vy = -18;
+    light-&gt;vz = 0;
+    light-&gt;r = D_80185B2E;
+    light-&gt;g = D_80185B2F;
+    light-&gt;b = D_80185B30;
+    guess_SetFlatLightOrDefault(2, light);
+}
+</pre></div><div class=v><h3>Version 5</h3><pre>extern GsF_LIGHT D_800A5E88[3];
+
+void func_8013CF68(void) {
+    D_800A5E88[0].r = D_80185B28.c[0];
+    D_800A5E88[0].g = D_80185B28.c[1];
+    D_800A5E88[0].b = D_80185B28.c[2];
+    D_800A5E88[0].vx = 0;
+    D_800A5E88[0].vy = 30;
+    D_800A5E88[0].vz = 0;
+    guess_SetFlatLightOrDefault(0, &amp;D_800A5E88[0]);
+
+    D_800A5E88[1].r = D_80185B28.c[3];
+    D_800A5E88[1].g = D_80185B28.c[4];
+    D_800A5E88[1].b = D_80185B28.c[5];
+    D_800A5E88[1].vx = 0;
+    D_800A5E88[1].vy = 7;
+    D_800A5E88[1].vz = 20;
+    guess_SetFlatLightOrDefault(1, &amp;D_800A5E88[1]);
+
+    D_800A5E88[2].r = D_80185B28.c[6];
+    D_800A5E88[2].g = D_80185B28.c[7];
+    D_800A5E88[2].b = D_80185B28.c[8];
+    D_800A5E88[2].vx = 0;
+    D_800A5E88[2].vy = -18;
+    D_800A5E88[2].vz = 0;
+    guess_SetFlatLightOrDefault(2, &amp;D_800A5E88[2]);
+}
+</pre></div></div></section><section id=f5><h2>5. func_80182268</h2><div class=r><div class=v><h3>Version 1</h3><pre>typedef struct {
+    s32 v;
+} Ptr_801BFCDC;
+extern Ptr_801BFCDC D_801BFCDC;
+extern u8 D_8018E4B0[];
+extern u8 D_8018DF10[];
+extern s32 rand(void);
+extern s32 func_80143C74(s32 a0, s32 a1);
+extern void guess_StartPairSequence(s32 a0, void *a1, void *a2);
+extern void *guess_SpawnActor(s32 a0, s32 a1, void *a2);
+
+void func_80182268(s32 a0, s32 a1) {
+    s32 p;
+    s32 r;
+
+    func_8017D8A4(D_801BFCDC.v + 0x60, D_8018E4B0, D_8018E4B0 + 12, a1, 1);
+    if (a1 &gt; 0) {
+        p = func_80143C74(a0, 0);
+        if (p != 0) {
+            r = rand() % ((a1 * 160) &gt;&gt; 12);
+            *(s16 *)(p + 14) -= *(s16 *)(D_801BFCDC.v + 0x60) - (64 - (rand() &amp; 0x7F));
+            *(s16 *)(p + 10) += *(s16 *)(D_801BFCDC.v + 0x62) + r;
+            *(s16 *)(p + 6) += *(s16 *)(D_801BFCDC.v + 0x64) + r;
+            *(s32 *)(p + 24) = ((rand() &amp; 0xFF) - 128) &lt;&lt; 10;
+            *(s16 *)(p + 22) = -((rand() &amp; 3) + 4);
+            *(s32 *)(p + 16) = (rand() &amp; 0xFF) &lt;&lt; 11;
+            guess_StartPairSequence(*(s32 *)(p + 32), (void *)(p + 208), D_8018DF10);
+            guess_SpawnActor(940, 6, (void *)p);
+            guess_SpawnActor(940, 6, (void *)p);
+        }
+    }
+}
+</pre></div><div class=v><h3>Version 2</h3><pre>typedef struct {
+    u8 pad[0x60];
+    s16 x, y, z;
+} CamT;
+extern CamT *D_801BFCDC[];
+extern u8 D_8018E4B0[];
+extern u8 D_8018DF10[];
+
+void func_80182268(s32 arg0, s32 arg1) {
+    u8 *o;
+    s32 r;
+
+    func_8017D8A4((s32)D_801BFCDC[0] + 0x60, D_8018E4B0, D_8018E4B0 + 12, arg1, 1);
+    if (arg1 &gt; 0) {
+        o = (u8 *)func_80143C74(arg0, 0);
+        if (o != 0) {
+            r = rand() % ((arg1 * 160) &gt;&gt; 12);
+            *(s16 *)(o + 14) -= (s16)(D_801BFCDC[0]-&gt;x - 64) + (rand() &amp; 0x7F);
+            *(s16 *)(o + 10) += D_801BFCDC[0]-&gt;y + r;
+            *(s16 *)(o + 6) += D_801BFCDC[0]-&gt;z + r;
+            *(s32 *)(o + 24) = ((rand() &amp; 0xFF) - 128) &lt;&lt; 10;
+            *(s16 *)(o + 22) = -((rand() &amp; 3) + 4);
+            *(s32 *)(o + 16) = (rand() &amp; 0xFF) &lt;&lt; 11;
+            guess_StartPairSequence(*(s32 *)(o + 32), o + 208, D_8018DF10);
+            guess_SpawnActor(940, 6, o);
+            guess_SpawnActor(940, 6, o);
+        }
+    }
+}
+</pre></div><div class=v><h3>Version 3</h3><pre>typedef struct {
+    u8 pad0[0x60];
+    SVECTOR pos;
+} Model_80182268;
+
+typedef struct {
+    Model_80182268 *model;
+    s32 unk4;
+} ModelSlot_80182268;
+
+extern ModelSlot_80182268 D_801BFCDC;
+extern s16 D_8018E4B0[][6];
+extern PairSeqEnt_80128EA8 D_8018DF10[];
+extern Unkstruct_801202A0 *func_80143C74(s32, s32);
+
+void func_80182268(s32 arg0, s32 t) {
+    Unkstruct_801202A0 *obj;
+    s32 spread;
+
+    func_8017D8A4((s32)&amp;D_801BFCDC.model-&gt;pos, D_8018E4B0[0], D_8018E4B0[1], t, 1);
+    if (t &gt; 0) {
+        obj = func_80143C74(arg0, 0);
+        if (obj != NULL) {
+            spread = rand() % ((t * 160) &gt;&gt; 12);
+            obj-&gt;unkC.i.hi.s -= D_801BFCDC.model-&gt;pos.vx - (64 - (rand() &amp; 0x7F));
+            obj-&gt;unk8.i.hi.s += D_801BFCDC.model-&gt;pos.vy + spread;
+            obj-&gt;unk4.i.hi.s += D_801BFCDC.model-&gt;pos.vz + spread;
+            obj-&gt;unk18.val = ((rand() &amp; 0xFF) - 128) &lt;&lt; 10;
+            obj-&gt;unk14.i.hi.s = -((rand() &amp; 3) + 4);
+            obj-&gt;unk10.val = (rand() &amp; 0xFF) &lt;&lt; 11;
+            guess_StartPairSequence(obj-&gt;unk20.h, (PairSeqCur_80128D60 *)&amp;obj-&gt;unkD0, D_8018DF10);
+            guess_SpawnActor(940, 6, obj);
+            guess_SpawnActor(940, 6, obj);
+        }
+    }
+}
+</pre></div><div class=v><h3>Version 4</h3><pre>extern u8 D_8018E4B0[];
+extern u8 D_8018DF10[];
+extern s32 D_801BFCDC[];
+
+void func_80182268(s32 arg0, s32 arg1) {
+    u8 *p;
+    s32 r, t, b;
+
+    func_8017D8A4(D_801BFCDC[0] + 0x60, D_8018E4B0, D_8018E4B0 + 0xC, arg1, 1);
+    if (arg1 &gt; 0) {
+        p = (u8 *)func_80143C74(arg0, 0);
+        if (p != 0) {
+            r = rand() % ((arg1 * 160) &gt;&gt; 12);
+            t = rand() &amp; 0x7F;
+            b = *(u16 *)(D_801BFCDC[0] + 0x60) - 0x40;
+            *(u16 *)(p + 0xE) -= b + t;
+            *(u16 *)(p + 0xA) += *(u16 *)(D_801BFCDC[0] + 0x62) + r;
+            *(u16 *)(p + 0x6) += *(u16 *)(D_801BFCDC[0] + 0x64) + r;
+            *(s32 *)(p + 0x18) = ((rand() &amp; 0xFF) - 0x80) &lt;&lt; 10;
+            *(s16 *)(p + 0x16) = -((rand() &amp; 3) + 4);
+            *(s32 *)(p + 0x10) = (rand() &amp; 0xFF) &lt;&lt; 11;
+            guess_StartPairSequence(*(s32 *)(p + 0x20), p + 0xD0, D_8018DF10);
+            guess_SpawnActor(0x3AC, 6, p);
+            guess_SpawnActor(0x3AC, 6, p);
+        }
+    }
+}
+</pre></div><div class=v><h3>Version 5</h3><pre>extern u8 D_8018E4B0[];
+
+typedef struct {
+    u16 *unk0;
+    s32 unk4;
+} Unkstruct_801BFCDC;
+extern Unkstruct_801BFCDC D_801BFCDC;
+
+void func_80182268(s32 a0, s32 a1) {
+    Unkstruct_801202A0 *work;
+    s32 rnd;
+    s32 spread;
+    s32 t;
+
+    func_8017D8A4((s32)&amp;D_801BFCDC.unk0[0x30], D_8018E4B0, D_8018E4B0 + 0xC, a1, 1);
+    if (a1 &gt; 0) {
+        work = (Unkstruct_801202A0 *)func_80143C74(a0, 0);
+        if (work != 0) {
+            spread = rand() % ((a1 * 160) &gt;&gt; 12);
+            rnd = rand();
+            t = D_801BFCDC.unk0[0x30] - 0x40;
+            work-&gt;unkC.i.hi.u -= t + (rnd &amp; 0x7F);
+            work-&gt;unk8.i.hi.u += D_801BFCDC.unk0[0x31] + spread;
+            work-&gt;unk4.i.hi.u += D_801BFCDC.unk0[0x32] + spread;
+            work-&gt;unk18.val = ((rand() &amp; 0xFF) - 0x80) &lt;&lt; 10;
+            work-&gt;unk14.i.hi.u = -((rand() &amp; 3) + 4);
+            work-&gt;unk10.val = (rand() &amp; 0xFF) &lt;&lt; 11;
+            guess_StartPairSequence(work-&gt;unk20.h, (PairSeqCur_80128D60 *)&amp;work-&gt;unkD0,
+                                    (PairSeqEnt_80128EA8 *)&amp;D_8018DF10);
+            guess_SpawnActor(0x3AC, 6, work);
+            guess_SpawnActor(0x3AC, 6, work);
+        }
+    }
+}
+</pre></div></div></section><section id=f6><h2>6. func_80180A38</h2><div class=r><div class=v><h3>Version 1</h3><pre>extern u16 guess_g_PlayerPosX, guess_g_PlayerPosY, guess_g_PlayerPosZ;
+extern s32 guess_DistSqXZToPoint();
+extern s32 func_80181260(s32, s16);
+typedef struct {
+    s16 x, y, z, w;
+} V827;
+typedef struct {
+    u8 p0[8];
+    s16 x8;
+    s16 y;
+    u8 pC[16];
+    s32 tick;
+    u8 p20[0x48];
+    s16 *data;
+    u8 p6C[0x1C];
+    V827 pos;
+    u8 p90[0x50];
+    s32 wait;
+    u8 pE4[0x18];
+    s16 period;
+    s16 count;
+} A827;
+
+void func_80180A38(A827 *a) {
+    V827 v;
+    V827 p;
+
+    p.x = guess_g_PlayerPosX;
+    p.y = guess_g_PlayerPosY;
+    p.z = guess_g_PlayerPosZ;
+    if (guess_DistSqXZToPoint(a, &amp;p) &lt;= 0x9C400 &amp;&amp;
+        (a-&gt;y - p.y &gt;= 0 ? a-&gt;y - p.y &lt;= 0x200 : p.y - a-&gt;y &lt;= 0x200)) {
+        if (a-&gt;wait == 0) {
+            if (a-&gt;tick % a-&gt;period == 0) {
+                v = a-&gt;pos;
+                func_80181260((s32)&amp;v, a-&gt;data[6]);
+                v.x += 40;
+                func_80181260((s32)&amp;v, a-&gt;data[6]);
+                v.x -= 80;
+                func_80181260((s32)&amp;v, a-&gt;data[6]);
+                a-&gt;count++;
+            }
+            if (a-&gt;count &gt;= 3) {
+                a-&gt;wait = 30;
+                a-&gt;count = 0;
+            }
+        }
+    }
+    if (a-&gt;wait != 0) {
+        a-&gt;wait--;
+    }
+    a-&gt;tick++;
+}
+</pre></div><div class=v><h3>Version 2</h3><pre>void func_80180A38(u8 *a0) {
+    SVECTOR pos;
+    SVECTOR pl;
+
+    pl.vx = guess_g_PlayerPosX;
+    pl.vy = guess_g_PlayerPosY;
+    pl.vz = guess_g_PlayerPosZ;
+    if (guess_DistSqXZToPoint((Unkstruct_801202A0 *)a0, &amp;pl) &lt;= 0x9C400) {
+        s32 y = *(s16 *)(a0 + 10);
+        if ((y - pl.vy &gt;= 0 ? y - pl.vy : pl.vy - y) &lt;= 0x200) {
+            if (*(s32 *)(a0 + 224) == 0) {
+                if (*(s32 *)(a0 + 28) % *(s16 *)(a0 + 252) == 0) {
+                    pos = *(SVECTOR *)(a0 + 136);
+                    func_80181260((s32)&amp;pos, *(s16 *)(*(u8 **)(a0 + 104) + 12));
+                    pos.vx += 40;
+                    func_80181260((s32)&amp;pos, *(s16 *)(*(u8 **)(a0 + 104) + 12));
+                    pos.vx -= 80;
+                    func_80181260((s32)&amp;pos, *(s16 *)(*(u8 **)(a0 + 104) + 12));
+                    (*(s16 *)(a0 + 254))++;
+                }
+                if (*(s16 *)(a0 + 254) &gt;= 3) {
+                    *(s32 *)(a0 + 224) = 30;
+                    *(s16 *)(a0 + 254) = 0;
+                }
+            }
+        }
+    }
+    if (*(s32 *)(a0 + 224) != 0) {
+        (*(s32 *)(a0 + 224))--;
+    }
+    (*(s32 *)(a0 + 28))++;
+}
+</pre></div><div class=v><h3>Version 3</h3><pre>#define ABS(x) ((x) &gt;= 0 ? (x) : -(x))
+
+void func_80180A38(Unkstruct_801202A0 *actor) {
+    SVECTOR rot;
+    SVECTOR pos;
+
+    pos.vx = guess_g_PlayerPosX;
+    pos.vy = guess_g_PlayerPosY;
+    pos.vz = guess_g_PlayerPosZ;
+
+    if (guess_DistSqXZToPoint(actor, &amp;pos) &lt;= 640000 &amp;&amp; ABS(actor-&gt;unk8.i.hi.s - pos.vy) &lt;= 512 &amp;&amp;
+        actor-&gt;blkDC.f.extC.kSC03_102_801809C4.unkE0 == 0) {
+        if (actor-&gt;unk1C % actor-&gt;unkFC.h == 0) {
+            rot = *(SVECTOR *)&amp;actor-&gt;unk88;
+            func_80181260((s32)&amp;rot, actor-&gt;unk68-&gt;unkC.s);
+            rot.vx += 40;
+            func_80181260((s32)&amp;rot, actor-&gt;unk68-&gt;unkC.s);
+            rot.vx -= 80;
+            func_80181260((s32)&amp;rot, actor-&gt;unk68-&gt;unkC.s);
+            actor-&gt;unkFE.h++;
+        }
+        if (actor-&gt;unkFE.h &gt;= 3) {
+            actor-&gt;blkDC.f.extC.kSC03_102_801809C4.unkE0 = 30;
+            actor-&gt;unkFE.h = 0;
+        }
+    }
+    if (actor-&gt;blkDC.f.extC.kSC03_102_801809C4.unkE0 != 0) {
+        actor-&gt;blkDC.f.extC.kSC03_102_801809C4.unkE0--;
+    }
+    actor-&gt;unk1C++;
+}
+</pre></div><div class=v><h3>Version 4</h3><pre>void func_80180A38(Unkstruct_801202A0 *a0) {
+    SVECTOR pos;
+    SVECTOR playerPos;
+
+    playerPos.vx = guess_g_PlayerPosX;
+    playerPos.vy = guess_g_PlayerPosY;
+    playerPos.vz = guess_g_PlayerPosZ;
+
+    if (guess_DistSqXZToPoint(a0, &amp;playerPos) &lt;= 640000 &amp;&amp;
+        (a0-&gt;unk8.i.hi.s - playerPos.vy &gt;= 0 ? a0-&gt;unk8.i.hi.s - playerPos.vy &lt;= 512
+                                             : playerPos.vy - a0-&gt;unk8.i.hi.s &lt;= 512)) {
+        if (a0-&gt;blkDC.w[1] == 0) {
+            if (a0-&gt;unk1C % a0-&gt;unkFC.h == 0) {
+                pos = *(SVECTOR *)&amp;a0-&gt;unk88;
+                func_80181260((s32)&amp;pos, a0-&gt;unk68-&gt;unkC.s);
+                pos.vx += 40;
+                func_80181260((s32)&amp;pos, a0-&gt;unk68-&gt;unkC.s);
+                pos.vx -= 80;
+                func_80181260((s32)&amp;pos, a0-&gt;unk68-&gt;unkC.s);
+                a0-&gt;unkFE.h++;
+            }
+            if (a0-&gt;unkFE.h &gt;= 3) {
+                a0-&gt;blkDC.w[1] = 30;
+                a0-&gt;unkFE.h = 0;
+            }
+        }
+    }
+    if (a0-&gt;blkDC.w[1] != 0) {
+        a0-&gt;blkDC.w[1]--;
+    }
+    a0-&gt;unk1C++;
+}
+</pre></div><div class=v><h3>Version 5</h3><pre>typedef struct {
+    s16 x, y, z, pad;
+} V89;
+extern s32 guess_DistSqXZToPoint();
+extern s32 func_80181260(s32, s16);
+
+void func_80180A38(u8 *a0) {
+    V89 v;
+    V89 p;
+
+    p.x = guess_g_PlayerPosX;
+    p.y = guess_g_PlayerPosY;
+    p.z = guess_g_PlayerPosZ;
+    if (guess_DistSqXZToPoint(a0, &amp;p) &lt;= 0x9C400 &amp;&amp;
+        ((*(s16 *)(a0 + 10) - p.y &gt;= 0) ? (*(s16 *)(a0 + 10) - p.y &lt;= 0x200)
+                                        : (p.y - *(s16 *)(a0 + 10) &lt;= 0x200)) &amp;&amp;
+        *(s32 *)(a0 + 0xE0) == 0) {
+        if (*(s32 *)(a0 + 0x1C) % *(s16 *)(a0 + 0xFC) == 0) {
+            v = *(V89 *)(a0 + 0x88);
+            func_80181260((s32)&amp;v, *(s16 *)(*(u8 **)(a0 + 0x68) + 12));
+            v.x += 40;
+            func_80181260((s32)&amp;v, *(s16 *)(*(u8 **)(a0 + 0x68) + 12));
+            v.x -= 80;
+            func_80181260((s32)&amp;v, *(s16 *)(*(u8 **)(a0 + 0x68) + 12));
+            *(s16 *)(a0 + 0xFE) += 1;
+        }
+        if (*(s16 *)(a0 + 0xFE) &gt;= 3) {
+            *(s32 *)(a0 + 0xE0) = 30;
+            *(s16 *)(a0 + 0xFE) = 0;
+        }
+    }
+    if (*(s32 *)(a0 + 0xE0) != 0) {
+        *(s32 *)(a0 + 0xE0) -= 1;
+    }
+    *(s32 *)(a0 + 0x1C) += 1;
+}
+</pre></div></div></section><section id=f7><h2>7. func_800CCF50</h2><div class=r><div class=v><h3>Version 1</h3><pre>void func_800CCF50(Ent_80164930_80164930 *a0) {
+    Unkstruct_80126B58 *owner;
+    Unkstruct_800B5BD8 *obj;
+    u8 *dp;
+
+    owner = a0-&gt;unk4C.p;
+    obj = (Unkstruct_800B5BD8 *)func_80146578();
+    a0-&gt;unk20.s = obj;
+    dp = D_800CD704;
+    if (obj != 0) {
+        func_8001CD50(obj, (s32)dp);
+        obj-&gt;unk34.mat = (MATRIX *)D_800CD744;
+        obj-&gt;head.unk18.w.unk1C.u = 0;
+        obj-&gt;head.unk4.s |= 0x50000000;
+        guess_TransformPosByObjMatrix(owner, (HiLo32 *)&amp;a0-&gt;unk4);
+        obj-&gt;head.unk10.w.unk10.u = owner-&gt;unk100.u;
+        obj-&gt;head.unk10.w.unk14.u = owner-&gt;unk104.u;
+        obj-&gt;head.unk10.w.unk12.u = owner-&gt;unk20.h-&gt;unk10.w.unk12.u;
+        guess_SetWaitTimer_2(a0, 0x10);
+        a0-&gt;unk60.u = 0;
+        a0-&gt;unk62.u = 0;
+        func_800CD1F4((Unkstruct_80126B58 *)a0, dp);
+        func_800CD258(a0, (Poly12Obj *)dp);
+        func_800CD27C(a0);
+        guess_NextStep(a0);
+    } else {
+        ((void (*)(void *))guess_FreeObjectAndSubObject_23)(a0);
+    }
+}
+</pre></div><div class=v><h3>Version 2</h3><pre>typedef struct {
+    short vx, vy, vz, pad;
+} SV_;
+extern u8 *func_80146578();
+extern void func_8001CD50();
+extern s32 D_800CD704[];
+extern s32 D_800CD744[];
+extern void guess_TransformPosByObjMatrix();
+extern void guess_SetWaitTimer_2();
+extern void func_800CD1F4();
+extern s32 func_800CD258();
+extern void func_800CD27C();
+extern void guess_NextStep();
+extern void guess_FreeObjectAndSubObject_23();
+void func_800CCF50(u8 *a0) {
+    u8 *s2 = *(u8 **)(a0 + 76);
+    u8 *s0 = func_80146578();
+    s32 *s3 = D_800CD704;
+    *(u8 **)(a0 + 32) = s0;
+    if (s0 != 0) {
+        func_8001CD50(s0, s3);
+        *(s32 **)(s0 + 52) = D_800CD744;
+        *(s16 *)(s0 + 28) = 0;
+        *(s32 *)(s0 + 4) |= 0x50000000;
+        guess_TransformPosByObjMatrix(s2, a0 + 4);
+        *(u16 *)(s0 + 16) = *(u16 *)(s2 + 256);
+        *(u16 *)(s0 + 20) = *(u16 *)(s2 + 260);
+        *(u16 *)(s0 + 18) = *(u16 *)(*(u8 **)(s2 + 32) + 18);
+        guess_SetWaitTimer_2(a0, 16);
+        *(s16 *)(a0 + 96) = 0;
+        *(s16 *)(a0 + 98) = 0;
+        func_800CD1F4(a0, s3);
+        func_800CD258(a0, s3);
+        func_800CD27C(a0);
+        guess_NextStep(a0);
+    } else {
+        guess_FreeObjectAndSubObject_23(a0);
+    }
+}
+</pre></div><div class=v><h3>Version 3</h3><pre>extern u8 D_800CD704[];
+extern u8 D_800CD744[];
+u8 *func_80146578();
+void func_8001CD50();
+void guess_TransformPosByObjMatrix();
+void guess_SetWaitTimer_2();
+void func_800CD1F4();
+s32 func_800CD258();
+void func_800CD27C();
+void guess_NextStep();
+void guess_FreeObjectAndSubObject_23();
+
+void func_800CCF50(u8 *a0) {
+    u8 *obj = *(u8 **)(a0 + 0x4C);
+    u8 *p = func_80146578();
+    u8 *d = D_800CD704;
+
+    *(u8 **)(a0 + 0x20) = p;
+    if (p != 0) {
+        func_8001CD50(p, d);
+        *(u8 **)(p + 0x34) = D_800CD744;
+        *(s16 *)(p + 0x1C) = 0;
+        *(s32 *)(p + 4) |= 0x50000000;
+        guess_TransformPosByObjMatrix(obj, a0 + 4);
+        *(u16 *)(p + 0x10) = *(u16 *)(obj + 0x100);
+        *(u16 *)(p + 0x14) = *(u16 *)(obj + 0x104);
+        *(u16 *)(p + 0x12) = *(u16 *)(*(u8 **)(obj + 0x20) + 0x12);
+        guess_SetWaitTimer_2(a0, 0x10);
+        *(s16 *)(a0 + 0x60) = 0;
+        *(s16 *)(a0 + 0x62) = 0;
+        func_800CD1F4(a0, d);
+        func_800CD258(a0, d);
+        func_800CD27C(a0);
+        guess_NextStep(a0);
+    } else {
+        guess_FreeObjectAndSubObject_23(a0);
+    }
+}
+</pre></div><div class=v><h3>Version 4</h3><pre>extern Poly12Obj D_800CD704[];
+extern MATRIX D_800CD744;
+
+extern Unkstruct_800B5BD8 *func_80146578(void);
+extern void func_8001CD50(Unkstruct_800B5BD8 *, Poly12Obj *);
+extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *, s32 *);
+extern void func_800CD1F4();
+extern void guess_FreeObjectAndSubObject_23();
+
+void func_800CCF50(Ent_80164930_80164930 *ent) {
+    Unkstruct_80126B58 *owner = ent-&gt;unk4C.p;
+    Unkstruct_800B5BD8 *spr = func_80146578();
+    Poly12Obj *poly = D_800CD704;
+
+    ent-&gt;unk20.s = spr;
+    if (spr != NULL) {
+        func_8001CD50(spr, poly);
+        spr-&gt;unk34.mat = &amp;D_800CD744;
+        spr-&gt;head.unk4.s |= 0x50000000;
+        spr-&gt;head.unk18.w.unk1C.s = 0;
+        guess_TransformPosByObjMatrix(owner, &amp;ent-&gt;unk4.val);
+        spr-&gt;head.unk10.w.unk10.u = owner-&gt;unk100.u;
+        spr-&gt;head.unk10.w.unk14.u = owner-&gt;unk104.u;
+        spr-&gt;head.unk10.w.unk12.u = owner-&gt;unk20.h-&gt;unk10.w.unk12.u;
+        guess_SetWaitTimer_2(ent, 16);
+        ent-&gt;unk60.u = 0;
+        ent-&gt;unk62.u = 0;
+        func_800CD1F4(ent, poly);
+        func_800CD258(ent, poly);
+        func_800CD27C(ent);
+        guess_NextStep(ent);
+    } else {
+        guess_FreeObjectAndSubObject_23(ent);
+    }
+}
+</pre></div><div class=v><h3>Version 5</h3><pre>typedef struct {
+    u8 pad0[0x12];
+    u16 rotY;
+} CF50_Src;
+
+typedef struct {
+    u8 pad0[0x4];
+    s32 flags;
+    u8 pad8[0x8];
+    u16 rotX;
+    u16 rotY;
+    u16 rotZ;
+    u8 pad16[0x6];
+    s16 unk1C;
+    u8 pad1E[0x16];
+    void *unk34;
+} CF50_Sub;
+
+typedef struct {
+    u8 pad0[0x4];
+    s32 pos[7];
+    CF50_Sub *sub;
+    u8 pad24[0x28];
+    void *owner;
+    u8 pad50[0x10];
+    s16 unk60;
+    s16 unk62;
+} CF50_Obj;
+
+typedef struct {
+    u8 pad0[0x20];
+    CF50_Src *sub;
+    u8 pad24[0xDC];
+    u16 rotX;
+    u8 pad102[0x2];
+    u16 rotZ;
+} CF50_Owner;
+
+extern CF50_Sub *func_80146578(void);
+extern void func_8001CD50(CF50_Sub *, void *);
+extern void guess_TransformPosByObjMatrix(CF50_Owner *, s32 *);
+extern void guess_SetWaitTimer_2(CF50_Obj *, s32);
+extern void func_800CD1F4();
+extern s32 func_800CD258();
+extern void func_800CD27C();
+extern void guess_NextStep(CF50_Obj *);
+extern void guess_FreeObjectAndSubObject_23();
+
+void func_800CCF50(CF50_Obj *obj) {
+    CF50_Owner *owner = obj-&gt;owner;
+    CF50_Sub *sub = func_80146578();
+    void *data = D_800CD704;
+
+    obj-&gt;sub = sub;
+    if (sub != NULL) {
+        func_8001CD50(sub, data);
+        sub-&gt;unk34 = D_800CD744;
+        sub-&gt;unk1C = 0;
+        sub-&gt;flags |= 0x50000000;
+        guess_TransformPosByObjMatrix(owner, obj-&gt;pos);
+        sub-&gt;rotX = owner-&gt;rotX;
+        sub-&gt;rotZ = owner-&gt;rotZ;
+        sub-&gt;rotY = owner-&gt;sub-&gt;rotY;
+        guess_SetWaitTimer_2(obj, 16);
+        obj-&gt;unk60 = 0;
+        obj-&gt;unk62 = 0;
+        func_800CD1F4(obj, data);
+        func_800CD258(obj, data);
+        func_800CD27C(obj);
+        guess_NextStep(obj);
+    } else {
+        guess_FreeObjectAndSubObject_23(obj);
+    }
+}
+</pre></div></div></section><section id=f8><h2>8. func_801816F0</h2><div class=r><div class=v><h3>Version 1</h3><pre>extern s32 func_80182D68();
+extern void guess_ShowObjectModel();
+extern void guess_StartActorSequence();
+extern void func_8018323C();
+extern void guess_SetObjectPosAndYaw();
+extern void func_80183480();
+extern void func_80183264();
+extern s32 func_801788B8();
+extern s32 func_80181990();
+extern s32 func_801813E4();
+
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    u8 pad4[0x64];
+    s16 *unk68;
+    u8 pad6C[0x68];
+    s32 unkD4;
+    s32 unkD8;
+} Obj_801816F0;
+
+void func_801816F0(Obj_801816F0 *obj) {
+    s32 progress;
+
+    if (func_80182D68(obj, &amp;D_80189938) != 0) {
+        progress = guess_GetStoryProgress();
+        if (progress &lt; 100) {
+            obj-&gt;unk2 = 2;
+            func_80183264(obj, &amp;D_80189928);
+        } else if (progress &lt; 120) {
+            obj-&gt;unk2 = 7;
+            guess_ShowObjectModel(obj);
+            guess_StartActorSequence(obj, &amp;D_801AB098);
+            func_8018323C(obj);
+            guess_SetObjectPosAndYaw(obj, &amp;D_80189930);
+            func_80183480(obj, &amp;D_801A4304, 1, 0x70);
+        } else if (progress &lt; 130) {
+            obj-&gt;unk2 = 11;
+            guess_ShowObjectModel(obj);
+            guess_StartActorSequence(obj, &amp;D_801AB098);
+            func_8018323C(obj);
+            guess_SetObjectPosAndYaw(obj, &amp;D_80189930);
+            func_80183480(obj, &amp;D_801A4304, 1, 0x70);
+        } else {
+            obj-&gt;unk2 = 2;
+            func_80183264(obj, &amp;D_80189928);
+        }
+        obj-&gt;unk68[6] = 0x7FFF;
+        obj-&gt;unkD4 = func_801788B8(obj, func_80181990);
+        guess_SetObjectPosAndYaw(obj-&gt;unkD4, &amp;D_80189928);
+        obj-&gt;unkD8 = func_801788B8(obj, func_801813E4);
+    }
+}
+</pre></div><div class=v><h3>Version 2</h3><pre>void func_801816F0(Unkstruct_801202A0 *a0) {
+    s32 p;
+    s32 o;
+
+    if (func_80182D68(a0, &amp;D_80189938) == 0) {
+        return;
+    }
+    p = guess_GetStoryProgress();
+    if (p &lt; 100) {
+        goto other;
+    }
+    if (p &lt; 120) {
+        *(s16 *)((u8 *)a0 + 2) = 7;
+    } else if (p &lt; 130) {
+        *(s16 *)((u8 *)a0 + 2) = 11;
+    } else {
+        goto other;
+    }
+    guess_ShowObjectModel(a0);
+    guess_StartActorSequence(a0, &amp;D_801AB098);
+    func_8018323C((s32)a0);
+    guess_SetObjectPosAndYaw(a0, (SVECTOR *)&amp;D_80189930);
+    func_80183480((s32)a0, (s32)&amp;D_801A4304, 1, 112);
+    goto end;
+other:
+    *(s16 *)((u8 *)a0 + 2) = 2;
+    func_80183264(a0, (s32)&amp;D_80189928);
+end:
+    *(s16 *)(*(u8 **)((u8 *)a0 + 104) + 12) = 0x7FFF;
+    o = func_801788B8(a0, (s32)func_80181990);
+    *(s32 *)((u8 *)a0 + 212) = o;
+    guess_SetObjectPosAndYaw((Unkstruct_801202A0 *)o, (SVECTOR *)&amp;D_80189928);
+    *(s32 *)((u8 *)a0 + 216) = func_801788B8(a0, (s32)func_801813E4);
+}
+</pre></div><div class=v><h3>Version 3</h3><pre>void func_801816F0(Unkstruct_801202A0 *obj) {
+    s32 progress;
+    s32 child;
+
+    if (func_80182D68(obj, &amp;D_80189938) == 0) {
+        return;
+    }
+    progress = guess_GetStoryProgress();
+    if (progress &lt; 100) {
+        goto hidden;
+    }
+    if (progress &lt; 120) {
+        *(s16 *)((u8 *)obj + 2) = 7;
+    } else if (progress &lt; 130) {
+        *(s16 *)((u8 *)obj + 2) = 11;
+    } else {
+        goto hidden;
+    }
+    guess_ShowObjectModel(obj);
+    guess_StartActorSequence(obj, &amp;D_801AB098);
+    func_8018323C((s32)obj);
+    guess_SetObjectPosAndYaw(obj, (SVECTOR *)&amp;D_80189930);
+    func_80183480((s32)obj, (s32)&amp;D_801A4304, 1, 112);
+    goto spawn;
+hidden:
+    *(s16 *)((u8 *)obj + 2) = 2;
+    func_80183264(obj, (s32)&amp;D_80189928);
+spawn:
+    *(s16 *)(*(u8 **)((u8 *)obj + 104) + 12) = 0x7FFF;
+    child = func_801788B8(obj, (s32)func_80181990);
+    *(s32 *)((u8 *)obj + 212) = child;
+    guess_SetObjectPosAndYaw((Unkstruct_801202A0 *)child, (SVECTOR *)&amp;D_80189928);
+    *(s32 *)((u8 *)obj + 216) = func_801788B8(obj, (s32)func_801813E4);
+}
+</pre></div><div class=v><h3>Version 4</h3><pre>extern SVECTOR D_80189930;
+extern SVECTOR D_80189938;
+extern s32 D_801AB098[];
+extern Unkstruct_80183480 D_801A4304;
+extern s32 func_80182D68(Unkstruct_801202A0 *, SVECTOR *);
+extern void func_8018323C(Unkstruct_801202A0 *);
+extern void func_80183264(Unkstruct_801202A0 *, SVECTOR *);
+extern void func_80183480(Unkstruct_801202A0 *, Unkstruct_80183480 *, s32, s32);
+extern Unkstruct_801202A0 *func_801788B8(Unkstruct_801202A0 *, s32 (*)(void *));
+
+void func_801816F0(Unkstruct_801202A0 *obj) {
+    s32 progress;
+
+    if (func_80182D68(obj, &amp;D_80189938)) {
+        progress = guess_GetStoryProgress();
+        if (progress &lt; 100) {
+            obj-&gt;unk2 = 2;
+            func_80183264(obj, (SVECTOR *)&amp;D_80189928);
+        } else if (progress &lt; 120) {
+            obj-&gt;unk2 = 7;
+            guess_ShowObjectModel(obj);
+            guess_StartActorSequence(obj, D_801AB098);
+            func_8018323C(obj);
+            guess_SetObjectPosAndYaw(obj, &amp;D_80189930);
+            func_80183480(obj, &amp;D_801A4304, 1, 0x70);
+        } else if (progress &lt; 130) {
+            obj-&gt;unk2 = 11;
+            guess_ShowObjectModel(obj);
+            guess_StartActorSequence(obj, D_801AB098);
+            func_8018323C(obj);
+            guess_SetObjectPosAndYaw(obj, &amp;D_80189930);
+            func_80183480(obj, &amp;D_801A4304, 1, 0x70);
+        } else {
+            obj-&gt;unk2 = 2;
+            func_80183264(obj, (SVECTOR *)&amp;D_80189928);
+        }
+        obj-&gt;unk68-&gt;unkC.s = 0x7FFF;
+        obj-&gt;unkD4.p = func_801788B8(obj, func_80181990);
+        guess_SetObjectPosAndYaw(obj-&gt;unkD4.p, (SVECTOR *)&amp;D_80189928);
+        obj-&gt;unkD8.a = func_801788B8(obj, func_801813E4);
+    }
+}
+</pre></div><div class=v><h3>Version 5</h3><pre>void func_801816F0(Unkstruct_801202A0 *arg0) {
+    s32 progress;
+
+    if (func_80182D68(arg0, &amp;D_80189938) == 0) {
+        return;
+    }
+
+    progress = guess_GetStoryProgress();
+    if (progress &lt; 100) {
+        arg0-&gt;unk2 = 2;
+        func_80183264(arg0, (s32)&amp;D_80189928);
+    } else if (progress &lt; 120) {
+        arg0-&gt;unk2 = 7;
+        guess_ShowObjectModel(arg0);
+        guess_StartActorSequence(arg0, &amp;D_801AB098);
+        func_8018323C((s32)arg0);
+        guess_SetObjectPosAndYaw(arg0, (SVECTOR *)&amp;D_80189930);
+        func_80183480((s32)arg0, (s32)&amp;D_801A4304, 1, 0x70);
+    } else if (progress &lt; 130) {
+        arg0-&gt;unk2 = 11;
+        guess_ShowObjectModel(arg0);
+        guess_StartActorSequence(arg0, &amp;D_801AB098);
+        func_8018323C((s32)arg0);
+        guess_SetObjectPosAndYaw(arg0, (SVECTOR *)&amp;D_80189930);
+        func_80183480((s32)arg0, (s32)&amp;D_801A4304, 1, 0x70);
+    } else {
+        arg0-&gt;unk2 = 2;
+        func_80183264(arg0, (s32)&amp;D_80189928);
+    }
+
+    arg0-&gt;unk68-&gt;unkC.s = 0x7FFF;
+    arg0-&gt;unkD4.val = func_801788B8(arg0, (s32)func_80181990);
+    guess_SetObjectPosAndYaw(arg0-&gt;unkD4.p, (SVECTOR *)&amp;D_80189928);
+    arg0-&gt;unkD8.val = func_801788B8(arg0, (s32)func_801813E4);
+}
+</pre></div></div></section>

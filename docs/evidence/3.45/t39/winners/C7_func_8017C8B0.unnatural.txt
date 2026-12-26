@@ -1,0 +1,3 @@
+CLAMP casts both bounds to short; the plain macro without the casts (lead.c) does not match.
+CLAMP tests (v) < (lo) but (v) <= (hi), rather than two strict comparisons.
+SVECTOR pointers are passed to functions the header declares with short *, u16 * and s32 parameters (cast-free, warnings only); check refused redeclaring them.

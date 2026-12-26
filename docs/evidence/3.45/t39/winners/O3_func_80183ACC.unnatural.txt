@@ -1,0 +1,1 @@
+The function returns s32 but has no return statement (probably an old-style definition with no return type); the void version, in lead.c, differs by one delay-slot nop.

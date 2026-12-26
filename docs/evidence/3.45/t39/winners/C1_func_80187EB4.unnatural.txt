@@ -1,0 +1,1 @@
+nothing in the code's shape; only the headers' placeholder names and union members (unk20.h->unk10.m, unkFC.h)

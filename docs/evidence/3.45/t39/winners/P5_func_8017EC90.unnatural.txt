@@ -1,0 +1,6 @@
+case 2 mixes types: s32 yaw, u32 spread, s16 newYaw; all-s32 or all-s16 locals fold the 0x800 into spread and do not match
+case 2 tests (rand() & 1) == 0 with the minus arm first; the plain if (rand() & 1) order does not match
+case 2 goes through the temporary newYaw instead of storing to the actor in each arm
+func_8017EEA4 is declared without a prototype, since the source file later uses it with an s32 parameter
+(VECTOR *)&actor->unk10 cast: the struct map types +0x10 as HiLo32, not VECTOR
+blkDC.f.unkDC.i.lo is the struct map's union path for the yaw at +0xDC

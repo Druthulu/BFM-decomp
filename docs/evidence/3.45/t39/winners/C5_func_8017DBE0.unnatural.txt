@@ -1,0 +1,3 @@
+D_801B5EA4[0] / D_801B5CFC[0]: element 0 of an s16 array; a scalar extern does not match. They are probably entries inside larger tables (D_801B5DC8[110], D_801B5C00[126] also match), but the table bases are inferred.
+actor->unkBC = (s32)D_8019EA5C: cast only because the header types unkBC as s32; it holds a pointer.
+actor->blkDC.w[1]: the header's word view of the flags word at +0xE0; the original would be a named field.

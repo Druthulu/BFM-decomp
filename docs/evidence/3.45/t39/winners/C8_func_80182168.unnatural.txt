@@ -1,0 +1,3 @@
+The spawn-offset table is read through three u16 symbols (D_801C12EC/EE/F0, index * 4) because the header declares it so; an SVECTOR array (lead.c) matches the function but conflicts with the header's declaration used by func_80182FCC.
+Casts of data addresses for unk58, unkBC (s32 fields) and unk78 (struct pointer), forced by the header's field and symbol types.
+Placeholder union paths (unk10.i.hi.u, extE.kSC02_037_80182B58.unkAE, extD.kSC02_037_80182B58.unk100) come from the header's actor struct.

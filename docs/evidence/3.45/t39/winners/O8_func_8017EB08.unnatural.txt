@@ -1,0 +1,4 @@
+case 6: `choice` is only a copy of `sel`; testing `sel` in both the outer and the inner `if` compiles to 5 different instructions.
+case 6: the outer `if` tests `sel` while everything after it tests `choice`; using one name throughout does not match.
+cases 6 and 7: `(u8)` casts on guess_GetGameVarByte, because the header declares it as returning s32 (a u8 return type fits this function).
+`(u32)&D_...` casts, because the header declares the message pointer D_801F32B8 as u32.

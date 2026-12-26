@@ -1,0 +1,1 @@
+D_80185B28.c[0..8]: flat byte indexes with bare numbers; three r,g,b colours ([3][3], see lead.c, matches alone) would read better, but the header type Rec9 is shared with other functions.

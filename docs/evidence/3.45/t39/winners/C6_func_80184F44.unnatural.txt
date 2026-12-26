@@ -1,0 +1,2 @@
+(SVECTOR *)D_801D0B78: cast needed only because the header declares this pointer as s32 and earlier code in the file depends on that
+matrix pool allocation written out twice, with the end test after the advance and the bare size 9; an inline function did not match, a macro was not tried

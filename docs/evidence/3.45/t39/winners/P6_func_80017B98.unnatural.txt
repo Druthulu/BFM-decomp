@@ -1,0 +1,6 @@
+OT_PTR: byte offset spelled (i * 5) << 2 over a u8 array; the original surely indexed a GsOT array (lead.c: matches alone, but the file's u8 declarations of guess_g_OrderingTables conflict). A plain (GsOT *) cast with [i] costs 8 bytes of stack.
+work: pointer to guess_g_RenderWork set before the allocation call and used only at the end; needed for s1.
+func_80010A08(44): the packet is 24 bytes, reason for 44 unknown.
+Colour word: red is read from src->b, probably a typo of the original; the target does it.
+*(u32 *)&sprt->r0: colour and code written, and the semi-transparency bit set, as one word through a cast.
+setSprt is redundant: the colour word written right after contains the code 0x64.

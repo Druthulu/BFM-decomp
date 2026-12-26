@@ -1,0 +1,3 @@
+goto hit: jumps back into the body of the first if; the version with the hit block written twice (lead.c) or a joined || condition does not match
+CELL's (u16) cast: the fields are s16, but the target loads them unsigned for the mask
+chained assignments in the three difference lines: separate statements do not match

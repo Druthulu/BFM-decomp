@@ -1,0 +1,2 @@
+The five-call setup block is written out twice (stories 100-119 and 120-129) and the state-2 block twice (below 100, 130 and up); shared forms (range test, nested if, state variable) do not match. A switch with GNU case ranges also matches.
+D_80189928 needs an (SVECTOR *) cast at each of its three uses, because another function in the file relies on its s16 declaration.

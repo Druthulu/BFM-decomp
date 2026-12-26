@@ -1,0 +1,3 @@
+limit: one s16 variable reloaded with a constant before each of the three clamps; plain `if (pos.vx < 0x540) pos.vx = 0x540;` (lead.c) does not match
+unk2E = 0 is written in two branches of the range test; a single `>= 0x700 && < 0x7C0` test (lead.c) does not match
+&pos.vx is passed for the whole SVECTOR because the header declares func_80182B48 with s16 *

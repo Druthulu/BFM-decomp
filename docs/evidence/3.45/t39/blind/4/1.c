@@ -1,0 +1,57 @@
+extern u8 D_80185B29, D_80185B2A, D_80185B2B, D_80185B2C, D_80185B2D, D_80185B2E, D_80185B2F,
+    D_80185B30;
+extern s32 D_800A5E8C, D_800A5E90;
+extern u8 D_800A5E94, D_800A5E95, D_800A5E96;
+extern void guess_SetFlatLightOrDefault(s32, void *);
+
+void func_8013CF68(void) {
+    u8 *p = &D_800A5E94;
+    u8 *t;
+    t = p + (-12);
+    t = p + (-12);
+    *(s32 *)t = 0;
+    D_800A5E8C = 30;
+    D_800A5E90 = 0;
+    *p = D_80185B28.c[0];
+    D_800A5E95 = D_80185B29;
+    D_800A5E96 = D_80185B2A;
+    guess_SetFlatLightOrDefault(0, p + (-12));
+    t = p + (4);
+    t = p + (4);
+    *(s32 *)t = 0;
+    t = p + (8);
+    t = p + (8);
+    *(s32 *)t = 7;
+    t = p + (12);
+    t = p + (12);
+    *(s32 *)t = 20;
+    t = p + (16);
+    t = p + (16);
+    *(u8 *)t = D_80185B2B;
+    t = p + (17);
+    t = p + (17);
+    *(u8 *)t = D_80185B2C;
+    t = p + (18);
+    t = p + (18);
+    *(u8 *)t = D_80185B2D;
+    guess_SetFlatLightOrDefault(1, p + (4));
+    t = p + (20);
+    t = p + (20);
+    *(s32 *)t = 0;
+    t = p + (24);
+    t = p + (24);
+    *(s32 *)t = -18;
+    t = p + (28);
+    t = p + (28);
+    *(s32 *)t = 0;
+    t = p + (32);
+    t = p + (32);
+    *(u8 *)t = D_80185B2E;
+    t = p + (33);
+    t = p + (33);
+    *(u8 *)t = D_80185B2F;
+    t = p + (34);
+    t = p + (34);
+    *(u8 *)t = D_80185B30;
+    guess_SetFlatLightOrDefault(2, p + (20));
+}

@@ -1,0 +1,4 @@
+(SVECTOR *)D_801DA908: cast only because the header types this pointer as s32 and func_80184ED8 in the same file depends on that.
+rot holds the 0x1800 scale first and the rotation angles afterwards: one vector with two uses (the stack frame has room for only one).
+The matrix pool allocation (take, advance, wrap) is written out twice; the original may have used a macro.
+The game goes on after guess_FreeActor when the model init fails (no return); that is what the target does.

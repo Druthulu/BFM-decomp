@@ -1,0 +1,28 @@
+extern Unkstruct_80126B58 guess_g_PlayerActor;
+extern SVECTOR guess_g_CameraFollowPos;
+
+void func_80182788(Unkstruct_80126948 *cam) {
+    SVECTOR pos;
+
+    if (guess_GetPadPressed(&guess_g_PlayerActor) & 3) {
+        cam->unk5 = (cam->unk5 + 1) & 1;
+        cam->unk14.v0.unk14 = D_80190714[cam->unk5];
+    }
+    pos = guess_g_CameraFollowPos;
+    if (pos.vx >= 0x700 && pos.vx < 0x7C0) {
+        cam->unk2E = 0x7C0 - pos.vx;
+    } else {
+        cam->unk2E = 0;
+    }
+    cam->unk28 = func_80012F74(cam->unk28, cam->unk2E, 4, 1);
+    if (pos.vx < 0x540) {
+        pos.vx = 0x540;
+    }
+    if (pos.vx > 0x800) {
+        pos.vx = 0x800;
+    }
+    if (pos.vz < -0x3C0) {
+        pos.vz = -0x3C0;
+    }
+    func_80182B48(cam, &pos.vx);
+}

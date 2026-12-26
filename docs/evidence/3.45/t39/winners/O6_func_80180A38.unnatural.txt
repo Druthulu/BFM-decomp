@@ -1,0 +1,3 @@
+(s32)&rot: func_80181260 is prototyped with an s32 first argument; an SVECTOR * prototype conflicts with the rest of the source file (compile error), so the pointer is cast.
+*(SVECTOR *)&actor->unk88: the shared actor type has four halfwords at 0x88 instead of an SVECTOR member, so the copy needs a cast.
+blkDC.f.extC.kSC03_102_801809C4.unkE0: long union path of the shared actor type for a plain s32 timer.

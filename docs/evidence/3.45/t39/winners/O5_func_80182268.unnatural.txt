@@ -1,0 +1,6 @@
+D_801BFCDC declared as an array and used only as D_801BFCDC[0][12]: the pointer is reloaded after each store, a plain `SVECTOR *` does not match; it is probably a member of a larger struct or table whose layout is not known here.
+`vx - (64 - (rand() & 0x7F))`: `vx - 64 + (rand() & 0x7F)` reads more plainly but does not match (lead.c, which also has the plain pointer).
+`(s32)` cast on the first argument of func_8017D8A4: forced by the prototype already declared in the source file.
+`(PairSeqCur_80128D60 *)&actor->unkD0`: the actor type has no sequence-cursor member at +0xD0.
+VECTOR for D_8018E4B0 is a guess: only the 12-byte step between the two arguments is proven.
+Vertex index 12 is a bare number (byte offset 0x60).

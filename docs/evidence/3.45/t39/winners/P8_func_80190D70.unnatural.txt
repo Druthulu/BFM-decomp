@@ -1,0 +1,6 @@
+SetMatrix(): a small inline helper is assumed; calling SetRotMatrix/SetTransMatrix directly keeps the matrix address in s0 and does not match.
+LOH(sxy)/HIH(sxy): the packed screen xy is a word read as two halves; a plain DVECTOR local moves the two locals after it on the stack.
+pan first holds the screen x, then the pan, and is shifted in its own statement; separate x or an inline shift does not match.
+vol = pan; if (vol < 0) vol = -vol; instead of abs(), which differs by one instruction.
+(s16)self->unk64->unk36: the shared header has the field as u16.
+extD.kSC06_032_8018D15C.unk100: a view name borrowed from another function in the shared actor type.

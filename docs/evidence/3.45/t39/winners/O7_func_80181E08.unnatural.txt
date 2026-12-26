@@ -1,0 +1,4 @@
+(u16)guess_g_DoubleBufferIndex: cast needed because the file declares the index as short while this function loads it unsigned.
+*(s32 *)&poly->r0 = *(s32 *)&poly->r1 = ...: colour words written through casts, since POLY_G3/POLY_G4 only have byte fields.
+tag = 8 << 24 / 6 << 24 and code = 0x3A / 0x32 written directly instead of setPolyG4/setPolyG3 plus setSemiTrans.
+First loop walks inner/outer pointers while the second indexes inner[i]; the two styles are mixed.
