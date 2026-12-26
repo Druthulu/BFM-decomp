@@ -13,12 +13,7 @@ typedef void (*Handler)(struct Entry_8016E95C *);
          /* 16-byte stride array element */
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern s32 func_80013328(s32 a0, s32 a1);
-extern void func_800D0C48(s32 a0);
-extern void func_80017E68(void *a0, void *a1);
 extern void func_800D23D0(void *a0);
-extern void guess_AddPolyG4(void *a0, void *a1);
-extern void func_80017DC4(void *a0, void *a1);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
@@ -908,8 +903,6 @@ void func_80180770(void *a0) {
     }
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_801807D0(s32 a0) {
     s32 iVar1;
     s32 iVar2;
@@ -1426,7 +1419,6 @@ void func_80181304(s32 a0) {
  * canonical engine_core.h form of func_8012BD14 is `void func_8012BD14(s32)`
  * (DEFINE_func_8012BD14), so it is declared void and the s32 return is taken
  * through a cast at the call site (idiom 9). */
-extern s32 func_80013328(s32 a0, s32 a1);
 
 void func_80181690(s32 a0) {
 
@@ -1658,7 +1650,6 @@ void func_80181C58(void *a0) {
 #include "../shared/ov/cls_0dc7d970a3a5.h"
 #undef SHARED_FN
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void func_800D23D0(void *a0);
 
 void func_80181DCC(s32 a0) {
@@ -1880,10 +1871,6 @@ void func_801822FC(int param_1)
            /* 0x34 */
 
             /* 0x20 */
-
-extern void guess_AddPolyG4(void *a0, void *a1);
-extern void func_80017DC4(void *a0, void *a1);
-extern void func_80017E68(void *a0, void *a1);
 
 void func_80182348(int param_1)
 {
@@ -2589,8 +2576,6 @@ s32 func_80183600(s32 a0) {
 #include "../shared/ov/cls_4379c4265b66.h"
 #undef SHARED_FN
 
-extern void func_800D0C48(s32 a0);
-
 #define SHARED_FN func_801836A8
 #include "../shared/multi/cls_b4142e5af3b1.h"
 #undef SHARED_FN
@@ -2607,8 +2592,6 @@ extern void func_800D0C48(s32 a0);
 #include "../shared/ov/cls_4379c4265b66.h"
 #undef SHARED_FN
 
-extern void func_800D0C48(s32 a0);
-
 #define SHARED_FN func_801837C0
 #include "../shared/multi/cls_b4142e5af3b1.h"
 #undef SHARED_FN
@@ -2619,8 +2602,6 @@ extern void func_800D0C48(s32 a0);
 
 
 #include "../shared/ov/func_8018385C.h"
-
-extern void func_800D0C48(s32 a0);
 
 #define SHARED_FN func_80183898
 #include "../shared/ov/cls_15acfe8f7b80.h"

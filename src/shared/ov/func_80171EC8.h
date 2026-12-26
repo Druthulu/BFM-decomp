@@ -1,9 +1,5 @@
 /* func_80171EC8 — shared body (overlay slot 0x80128158, h_exact 0dfc2a4f). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 ratan2(s32 a0, s32 a1);
-extern s32 rcos(s32 a0);
-extern s32 rsin(s32 a0);
-extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 void func_80171EC8(Unkstruct_80126B58 *a0) {
     Unkstruct_80126948 *base = guess_g_ActiveCamera;
     s32 s0;

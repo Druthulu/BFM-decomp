@@ -5,11 +5,7 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern void func_800D0C48(s32 a0);
-extern void func_80017E68(void *a0, void *a1);
 extern void func_800D23D0(void *a0);
-extern void guess_AddPolyG4(void *a0, void *a1);
-extern void func_80017DC4(void *a0, void *a1);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
@@ -422,8 +418,6 @@ void func_8017E880(s32 param_1) {
 
 
 #include "common.h"
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8017EFFC(s32 param_1) {
     s32 ptr;
@@ -1384,7 +1378,6 @@ void func_80180B1C(s32 a0) {
 
 /* ---- decls copied verbatim from the destination TU (wave law 2) ---------- */
 extern Unkstruct_80126B58 guess_g_PlayerActor;                                    /* TU line 53   */ // Names ledger: config/names.tsv guess_g_PlayerActor
-extern void func_800D0C48(s32 a0);                        /* TU line 1466 */
 
 void func_80180E64(s32 a0) {
 
@@ -1790,9 +1783,6 @@ s32 func_80181BE8(s32 a0, s32 a1) {
     return (s32)guess_SpawnActorNoArg(0x85, a0);
 }
 
-
-extern void func_80017DC4(void *a0, void *a1);
-extern void func_80017E68(void *a0, void *a1);
 extern void func_800D23D0(void *a0);
 
 // @class: regalloc-order
@@ -1856,9 +1846,6 @@ s32 func_80181C18(s32 param_1) {
     }
     ((Unkstruct_801202A0 *)param_1)->unk2.s = ((Unkstruct_801202A0 *)param_1)->unk2.s + 1;
 }
-
-
-extern void guess_AddPolyG4(void *a0, void *a1);
 
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (168 ins). Keys: (1) pin param->$s1 via `register int self __asm__("$17")=param_1`

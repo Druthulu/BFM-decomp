@@ -2,7 +2,6 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s16 D_80078EB8;
 extern u16 aD80078EB8_u __asm__("D_80078EB8");
-extern u16 D_80078EB6;
 void func_8014BD24(s32 a0, s32 a1) {
     u16 v;
     v = aD80078EB8_u + a1;

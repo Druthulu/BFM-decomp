@@ -5,10 +5,7 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern void func_80013F3C(s32 a0);
-extern s32 func_80013294(void *a0, void *a1);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
-extern void func_800D0C48(s32 a0);
 extern s32 D_80127058;
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
@@ -220,8 +217,6 @@ void func_8017D7C4(void *a0) {
 
 #include "../shared/ov/func_8017D8A4__ffcc5558.h"
 
-extern void func_800D0C48(s32 a0);
-
 #define SHARED_FN func_8017D8E4
 #include "../shared/multi/cls_b4142e5af3b1.h"
 #undef SHARED_FN
@@ -427,8 +422,6 @@ void func_8017DFB4(void) {
 
 extern SVECTOR_8016E7C8 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 extern u16 D_80126942;
-
-extern s32 func_80013294(void *a0, void *a1);
 
 void func_8017E088(s32 arg0) {
     SVECTOR_8016E7C8 sp10;
@@ -970,7 +963,6 @@ s32 func_8017F1A8(void) {
  * which is the cast-at-use-site form: an s32 parameter narrowed at the call.
  */
 
-extern void func_80013F3C(s32 a0);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_8017F1B0(s32 a0, void *a1, void *a2) {

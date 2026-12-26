@@ -1,12 +1,7 @@
 /* func_80169408 — shared body (overlay slot 0x80128158, h_exact e2c32e59). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 rand(void);
-extern void RotMatrixYXZ(void *a0, void *a1);
-extern void func_80048EAC(void *a0, void *a1);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
 extern void func_800D23D0(void *a0);
-extern void func_80169584(Unkstruct_8011D030 *param_1);
 void func_80169408(s32 a0) {
     Unkstruct_8011D030 *s2 = a0;
     s32 s1;

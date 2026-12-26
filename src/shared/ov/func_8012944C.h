@@ -1,10 +1,5 @@
 /* func_8012944C — shared body (overlay slot 0x80128158, h_exact be6759df). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 D_8005128C;
-extern s16 D_80114EE0;
-extern u8 guess_g_BackgroundLayers; // Names ledger: config/names.tsv guess_g_BackgroundLayers
-extern void func_801298F4(void *arg0);
-extern void func_801299C8(int arg0, int arg1, u8 * arg2);
 void func_8012944C(void) {
     s32 base;
     short *p;

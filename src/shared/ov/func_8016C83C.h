@@ -1,7 +1,5 @@
 /* func_8016C83C — shared body (overlay slot 0x80128158, h_exact 26450efe). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 VectorNormalSS(void *a0, void *a1);
-extern void guess_AddVelocityToPos_4(void *a0);
 void func_8016C83C(Unkstruct_8011D030 *a0) {
     s16 d[20];
     Unkstruct_801202A0 *a1 = a0->unk34.act;

@@ -8,7 +8,6 @@ Sp_80175DA8 *func_80140D68(out, src, idx, dx, ofs)
     s16  ofs;
 {
 
-    extern Hw4 D_8011516A[];
     /* §94 TYPE-CARRY: this typedef and its extern MUST be BLOCK-scope. extract_unit carries
        file-scope externs and #defines into each remapped sibling (Phase-27 _carry_macros) but
        NOT file-scope typedefs — so a file-scope Env_800D29F8 is silently dropped from every

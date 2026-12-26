@@ -1,11 +1,6 @@
 /* func_801678F0 — shared body (overlay slot 0x80128158, h_exact b2dc4b7d). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 rand(void);
-extern void RotMatrixYXZ(void *a0, void *a1);
-extern void func_80048EAC(void *a0, void *a1);
-extern void func_801670E4(Unkstruct_8011D030 *a0, s32 a1, s32 a2, s32 a3);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 void func_801678F0(Unkstruct_8011D030 *a0) {
     Ent_80164930_80164930 *p;

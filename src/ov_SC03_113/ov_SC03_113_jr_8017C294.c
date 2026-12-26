@@ -16,7 +16,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern void func_800D0C48(s32 a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
@@ -1033,8 +1032,6 @@ s32 func_8017EEA0(s32 a0) {
     ((Unkstruct_8017CB30 *)a0)->unk15 += 1;
     return 0;
 }
-
-extern void func_800D0C48(s32 a0);
 
 #define SHARED_FN func_8017EEE0
 #include "../shared/multi/cls_b4142e5af3b1.h"

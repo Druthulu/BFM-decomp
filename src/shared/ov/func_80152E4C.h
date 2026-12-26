@@ -1,15 +1,5 @@
 /* func_80152E4C — shared body (overlay slot 0x80128158, h_exact 01abd849). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void func_80149020(Unkstruct_80126B58 *a0);
-extern void func_80153B58(Unkstruct_80126B58 *a0);
-extern void guess_SetVelocityFromMoveVector(Unkstruct_80126B58 *arg0);
-extern void guess_ApplyVelocity(s32 *a0);
-extern void guess_AddVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
-extern void guess_ApplyVertSpeed(Unkstruct_80126B58 *a0);
-extern s32 func_801472C8(Unkstruct_80126B58 *a0);
-extern void func_801470B4(Unkstruct_80126B58 *arg0);
-extern void func_8015369C(Unkstruct_80126B58 *a0);
-extern void guess_NextStep(void *a0);
 void func_80152E4C(s32 a0) {
     Unkstruct_80126B58 *s0 = a0;
     s32 v0;

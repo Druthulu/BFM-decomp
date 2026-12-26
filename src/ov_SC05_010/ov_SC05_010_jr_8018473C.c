@@ -5,9 +5,6 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern s32 func_80012A60(s32 a0, s32 a1);
-extern void func_8001382C(s32 a0, void *a1, void *a2);
-extern void func_800D1FC8(s32 a0, s32 a1);
 extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
@@ -654,7 +651,6 @@ void func_80185570(s32 arg0) {
 void func_80185684(void) {
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void (*D_80188CCC)(void);
 
 void func_8018568C(s32 a0) {
@@ -2065,9 +2061,6 @@ void func_801881EC(s32 a0) {
     guess_NextStep((void *)a0);
 }
 
-extern s32 func_80012A60(s32 a0, s32 a1);
-extern void func_8001382C(s32 a0, void *a1, void *a2);
-
 void func_80188234(s32 arg0)
 {
     s32 pad[4];
@@ -2150,7 +2143,6 @@ void func_801884E4(s32 a0) {
     guess_NextStep((void *)a0);
 }
 
-extern s32 func_80012A60(s32 a0, s32 a1);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
 void func_8018852C(s32 a0)

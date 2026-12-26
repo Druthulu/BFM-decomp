@@ -10,7 +10,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern void func_800D0C48(s32 a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 D_801EC44C;
@@ -1336,8 +1335,6 @@ s32 func_8018AE50(void *a0, s32 *p) {
 
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8018AE98(int param_1)
 {

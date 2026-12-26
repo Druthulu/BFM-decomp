@@ -1,12 +1,6 @@
 /* func_80144090 — shared body (overlay slot 0x80128158, h_exact 47b7d4a0). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 func_80010A08(s32);
-extern void SetRotMatrix(void *a0);
-extern void SetTransMatrix(void *a0);
 extern s32 RotTransPers(s32, s32, s32 *, s32 *);
-extern s32 rsin(s32 a0);
-extern s32 rcos(s32 a0);
-extern s32 AddPrim(s32, void *);
 void func_80144090(Unkstruct_801202A0 *param_1) {
     extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
     extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix

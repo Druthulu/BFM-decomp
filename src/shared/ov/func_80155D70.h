@@ -1,12 +1,5 @@
 /* func_80155D70 — shared body (overlay slot 0x80128158, h_exact fafec753). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern u16 guess_GetPadHeld(Unkstruct_80126B58 *a0);
-extern void func_801599A4(Unkstruct_80126B58 *a0);
-extern void guess_EnterState11(s32 *a0);
-extern void func_80159B3C(void *a0);
-extern s32 func_8014CC28(Unkstruct_80126B58 *a0);
-extern s32 func_8014F3E8(Unkstruct_80126B58 *param_1);
-extern void func_8015BDD0(Unkstruct_80126B58 *a0);
 void func_80155D70(Unkstruct_80126B58 *param_1)
 {
     s32 iVar2;

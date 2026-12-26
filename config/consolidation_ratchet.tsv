@@ -9,4 +9,4 @@ casts_I	33013	T8	T19: +6 obj-0xA sites T19.c11 4dab4ddf4b hid from the census (c
 casts_X	7587	T8	T21.c22: +12 indexed views of Unkstruct_800B5CB8 carry sources (rows 77/131/144 u16 * stream ((u16 *)a1)[3..5], row 151 ((DVECTOR *)a1)[1..2]; casts_C -12, same sites)
 casts_M	3465	T8	-
 casts_untypeable	25281	T8	-
-decl_param_pending	19	T8	-
+decl_param_pending	17	T8	-

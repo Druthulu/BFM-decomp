@@ -2,7 +2,6 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80168F40(Unkstruct_8011D030 *arg0) {
     extern Blk20 D_800AE620;
-    extern void func_80016A5C(void *arg0, void *arg1);
     Src_80016A7C a;
     MATRIX b;
     s32 tail[2]; /* T21.c16: frame tail of the 0x28 matrix buffer (never touched) */

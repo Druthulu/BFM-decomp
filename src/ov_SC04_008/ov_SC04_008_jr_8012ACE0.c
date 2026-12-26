@@ -1091,8 +1091,6 @@ extern void (*D_8017EFEC[])(void);
 
 #include "../shared/ov/func_80131FDC__ee934eb0.h"
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 /* §37 asm-label aliases: D_8017EFEC is declared in this TU as `void (*[])(void)`
  * (func_80131EEC's dispatch table) — a conflicting type. The 20-byte-stride view
  * below is this function's own. D_8017EFF0 == D_8017EFEC + 4 is a SEPARATE
@@ -1107,8 +1105,6 @@ extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 #include "../shared/ov/func_801320D8__6ed8414a.h"
 
 
@@ -1121,16 +1117,12 @@ extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 #include "../shared/ov/func_801321B0__6af661f5.h"
 
 
 
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 #include "../shared/ov/func_8013221C__232d9d69.h"
 

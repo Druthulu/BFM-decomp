@@ -209,8 +209,6 @@ void func_8018235C(void *arg0) {
     guess_SpawnActorNoArg(0x266, (s32)arg0);
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80182418(void *a0)
 {
     s32 v0;
@@ -338,8 +336,6 @@ void func_80182690(void *a0) {
     D_80189D24[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_801826CC(s32 a0) {
     extern void (*D_80189CFC[])(void);
     s32 v0;
@@ -374,8 +370,6 @@ void func_801827B0(void) {
 
 
 #include "common.h"
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_801827EC(s32 a0) {
     extern void (*D_80189CFC)(s32);
@@ -573,8 +567,6 @@ void func_80182A78(s32 param_1, s32 param_2)
 #define SHARED_FN func_80182D58
 #include "../shared/ov/cls_40942eba0168.h"
 #undef SHARED_FN
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 s32 func_80182D68(void *a0, void *a1) {
 
@@ -1013,7 +1005,6 @@ void func_801837C4(void *a0) {
 /* §37 lever (A): conform to the TU's existing decl verbatim (TU lines 6430 /
  * 6862 both say `void`); the s32 return is recovered by a cast at the call
  * site below. Decl-only change => zero bytes move. */
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80183810(s32 a0) {
 
@@ -1091,8 +1082,6 @@ void func_80183898(s32 a0) {
 
     D_801A879C[CAST_SIGN(u16, a0, 0x2)](a0);
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80183A70(s32 a0) {
 

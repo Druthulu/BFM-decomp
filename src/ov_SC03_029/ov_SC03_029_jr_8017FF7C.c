@@ -7,11 +7,8 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
-extern s32 func_80013294(void *a0, void *a1);
 extern s32 guess_TestGameFlag(s32);
 extern u16 D_801270C0;
-extern void func_800D0C48(s32 a0);
-extern void guess_AddPolyG4(void *a0, void *a1);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8();
@@ -804,8 +801,6 @@ void func_8018155C(void *a0) {
     D_8018B94C[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80181598(void *a0)
 {
     s32 s0;
@@ -899,8 +894,6 @@ void func_80181874(void) {
 #define SHARED_FN func_801818B4
 #include "../shared/ov/cls_3958d867cae6.h"
 #undef SHARED_FN
-
-extern void func_800D0C48(s32 a0);
 
 void func_801818EC(void) {
     s32 *s0;
@@ -1093,7 +1086,6 @@ void func_80182050(u8 *a0, u8 *a1) {
 #include "common.h"
 
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern s32 func_80013294(void *a0, void *a1);
 
 void func_801820E4(u8 *arg0)
 {
@@ -1147,8 +1139,6 @@ s32 func_801821F4(void *a0, s32 *p) {
     return p[1];
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_8018223C(void *a0) {
     s32 s1;
     s32 v0;
@@ -1186,8 +1176,6 @@ void func_80182308(void) {
 void func_80182324(void *a0) {
     D_8018BC1C[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80182360(void *a0) {
     s32 ret;
@@ -1252,7 +1240,6 @@ void func_8018246C(void) {
 #include "../shared/ov/cls_f27a77b5698b.h"
 #undef SHARED_FN
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern u8 D_80187B3C[];
 
 void func_80182580(void *a0) {
@@ -1287,7 +1274,6 @@ void func_80182630(void *a0) {
     D_8018BCC4[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern u8 D_80187B3C[];
 
 void func_8018266C(void *a0) {
@@ -1327,8 +1313,6 @@ void func_80182708(void *a0) {
 
 
 #include "common.h"
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 /* 12-byte record, three s32 fields, declared align-1/packed so gcc-2.7.2's
  * emit_block_move takes the unaligned lwl/lwr + swl/swr path on BOTH the
@@ -2890,8 +2874,6 @@ void func_80184C0C(void *a0) {
     D_801C49F0[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80184C48(void *a0)
 {
     s32 buf[8];
@@ -3009,9 +2991,6 @@ void func_80184ED0(s32 param_1)
     }
 }
 
-
-extern void guess_AddPolyG4(void *a0, void *a1);
-
           /* 0x08 */
           /* 0x10 */
  /* 0x20 */
@@ -3125,8 +3104,6 @@ void func_8018533C(void *a0) {
 
 
 #include "common.h"
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80185378(void *a0)
 {

@@ -4,7 +4,6 @@
 
 extern void *memcpy(void *, const void *, unsigned int);
 extern u8 D_80126B5C;
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void *memcpy(void *, const void *, u32);
 
@@ -521,8 +520,6 @@ void func_80131FDC(Unkstruct_80126B58 *a0) {
     D_8017E908[a0->unk2.u]();
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 /* §37 asm-label aliases: D_8017E8A8 is declared in this TU as `void (*[])(void)`
  * (func_80131EEC's dispatch table) — a conflicting type. The 20-byte-stride view
  * below is this function's own. D_8017E8AC == D_8017E8A8 + 4 is a SEPARATE
@@ -557,8 +554,6 @@ void func_801320D0(void) {
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_801320D8(Unkstruct_801202A0 *param_1)
 {
 
@@ -580,8 +575,6 @@ void func_801320D8(Unkstruct_801202A0 *param_1)
 
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80132144(Unkstruct_801202A0 *param_1)
 {
@@ -605,8 +598,6 @@ void func_80132144(Unkstruct_801202A0 *param_1)
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_801321B0(Unkstruct_801202A0 *param_1)
 {
 
@@ -628,8 +619,6 @@ void func_801321B0(Unkstruct_801202A0 *param_1)
 
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8013221C(Unkstruct_801202A0 *param_1)
 {

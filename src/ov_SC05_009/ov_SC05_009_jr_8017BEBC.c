@@ -14,7 +14,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern void func_80147364(u16, s32);
 extern void func_80147364(u16 a0, s32 a1);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
-extern void func_800D0C48(s32 a0);
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
@@ -95,8 +94,6 @@ s32 func_8017CEC4(s32 a0) {
     ((Unkstruct_8017CB30 *)a0)->unk15 += 1;
     return 0;
 }
-
-extern void func_800D0C48(s32 a0);
 
 #define SHARED_FN func_8017CF04
 #include "../shared/multi/cls_b4142e5af3b1.h"
@@ -309,7 +306,6 @@ void func_8017D670(void *a0) {
 
 void func_8017D6AC(void *param_1)
 {
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
     extern s32 D_80196A98;
 
     s32 s3;
@@ -451,7 +447,6 @@ void func_8017DAB8(void *a0) {
     D_801825DC[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern u16 D_80196A98[];
 
 void func_8017DAF4(s32 param_1)
@@ -675,7 +670,6 @@ void func_8017DF5C(s32 a0)
  */
 void func_8017E0F4(void *a0)
 {
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
     s32 *tbl;
     s32 v0;
@@ -750,8 +744,6 @@ void func_8017E0F4(void *a0)
 #define SHARED_FN func_8017E2BC
 #include "../shared/ov/cls_9212f2c13ba1.h"
 #undef SHARED_FN
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8017E3AC(void *a0)
 {

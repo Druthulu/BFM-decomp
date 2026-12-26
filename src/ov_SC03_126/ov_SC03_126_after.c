@@ -1060,7 +1060,6 @@ s32 aF8014C4AC(Unkstruct_801202A0 *a0, s32 a1, s32 a2, SVECTOR *a3, s32 a4) __as
 // func_8014D820, so that macro in engine_core.h needs the §85 return-axis widen
 // (already applied). With the `Ent` collision gone the TU's cc1 stage is clean.
 
-extern s32 func_80012A60(s32 a0, s32 a1);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 #include "../shared/ov/func_8014D820__ce76d008.h"
 
@@ -1518,9 +1517,6 @@ void func_80152370(void *a0) {
 
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (67 ins)
-
-extern s32 func_80012A60(s32 a0, s32 a1);
-extern void func_8001382C(s32 a0, void *a1, void *a2);
 
 #include "../shared/ov/func_801523F4__af97b7db.h"
 

@@ -1,14 +1,7 @@
 /* func_8017849C — shared body (overlay slot 0x80128158, h_exact f9ea4ce3). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void func_801787D4(void);
-extern void func_8012A908(void);
-extern void func_8017869C(Unkstruct_801202A0 *a0);
-extern void func_80130D0C(Unkstruct_801202A0 *a0);
-extern void func_8013E370(void);
-extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern u16 D_801270C0;
 extern s16 aD801270C0_s __asm__("D_801270C0");
-extern s32 D_8011DB08;
 void func_8017849C(void) {
     Unkstruct_801202A0 *p;
     s32 i;

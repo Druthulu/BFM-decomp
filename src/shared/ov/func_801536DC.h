@@ -1,9 +1,6 @@
 /* func_801536DC — shared body (overlay slot 0x80128158, h_exact fddaaac2). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void (*D_8011DB28)(s32 a0);
-extern s32 guess_EaseToward(s32 a0, s32 a1, s32 a2);
-extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
-extern s32 func_80013294(void *a0, void *a1);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 s32 func_801536DC(s32 param_1) {
     Unkstruct_80126B58 *s0 = param_1;

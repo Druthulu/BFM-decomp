@@ -1,23 +1,7 @@
 /* func_80173EF8 — shared body (overlay slot 0x80128158, h_exact a861b6c2). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s16 D_80126938;
 extern s16 D_80126B3A;
-extern void func_80147060(Unkstruct_80126B58 *a0);
-extern s32 func_800D128C(s32, s32);
-extern void guess_SetGameFlag(s32, s32);
-extern void func_80029514(s32);
-extern void func_80174158(Unkstruct_80126B58 *a0);
-extern s32 func_8002A088(s32);
-extern s32 func_8002A2D4(s32);
-extern s32 func_8002A544(s32);
-extern s32 func_8002A7B4(s32);
 extern s32 guess_TestGameFlag(s32 arg);
-extern s32 func_80174188(s32 a0);
-extern void func_801741A8(s32 a0);
-extern s32  func_800D0EC4(void);
-extern void func_800D0F0C(s32, s32);
-extern void func_80145EE8(s32);
-extern void func_80171A1C(Unkstruct_80126B58 *a0);
 void func_80173EF8(Unkstruct_80126B58 *param_1)
 {
     if ((param_1->unkB8.u & 0x8000) == 0) {

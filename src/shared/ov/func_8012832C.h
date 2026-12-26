@@ -1,14 +1,6 @@
 /* func_8012832C — shared body (overlay slot 0x80128158, h_exact 0c4914b6). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s16 currentLocationId;
-extern s32 guess_GetStoryProgress(void);
-extern s32 func_800CF854(s32);
-extern s32 func_801289F0(void);
-extern s32 func_801288E8(s32);
-extern s32 func_80128940(s32);
 extern s32 guess_TestGameFlag(s32);
-extern s32 func_801288B0(void);
-extern void func_80011C10(void);
 void func_8012832C(void) {
     s32 a0 = guess_GetStoryProgress();
     s32 v0;

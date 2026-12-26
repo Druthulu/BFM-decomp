@@ -7,10 +7,7 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s32 guess_g_PlayerTmdList[]; // Names ledger: config/names.tsv guess_g_PlayerTmdList
-extern void func_800D0C48(s32 a0);
-extern void func_80017E68(void *a0, void *a1);
 extern void func_800D23D0(void *a0);
-extern void guess_AddPolyG4(void *a0, void *a1);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
@@ -82,7 +79,6 @@ extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_Dou
 #include "common.h"
 
 /* ---- shared (resident) callees ------------------------------------------------ */
-extern void func_800D0C48(s32 a0);
 
 /* ---- overlay-local callees ---------------------------------------------------- */
 extern void func_8017EBA4(void);      /* §17a-1 PAIR: the TU DEFINES `void func_8017EBA4(void)` (a
@@ -1396,8 +1392,6 @@ void func_8017F238(void *a0)
 
 #include "common.h"
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_8017F28C(s32 a0)
 {
     s32 s0;
@@ -1575,8 +1569,6 @@ void func_8017F878(void *a0) {
     D_80188DE0[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_8017F8B4(s32 a0)
 {
     s32 s0;
@@ -1749,8 +1741,6 @@ void func_8017FDAC(s32 a0)
 void func_8017FE08(void *a0) {
     D_80188DF0[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8017FE44(s32 a0)
 {
@@ -1940,8 +1930,6 @@ void func_8018043C(void *a0) {
     D_80188E00[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80180478(s32 a0)
 {
     s32 s0;
@@ -2089,8 +2077,6 @@ void func_80180890(s32 arg0) {
 void func_801808D8(void *a0) {
     D_80188E10[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80180914(s32 a0)
 {
@@ -2269,7 +2255,6 @@ void func_80180EEC(s32 param_1) {
     }
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern s32 D_801EDA34[];
 
 void func_80180F64(s32 a0)
@@ -2298,8 +2283,6 @@ void func_80180F64(s32 a0)
     }
 }
 
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern s32 guess_g_PlayerTmdList[]; // Names ledger: config/names.tsv guess_g_PlayerTmdList
 extern s32 D_801EDA34[];
 
@@ -3457,8 +3440,6 @@ void func_80182F58(void *a0) {
     D_80188E58[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80182F94(s32 a0)
 {
     s32 s0;
@@ -3590,8 +3571,6 @@ void func_801832BC(s32 param_1) {
     }
 }
 
-extern void guess_AddPolyG4(void *a0, void *a1);
-
 void func_801833A0(s32 param_1, s16 *param_2, s16 *param_3, void *param_4) {
     u8 buf[0x54];
     s8 *p;
@@ -3681,7 +3660,6 @@ void func_801833A0(s32 param_1, s16 *param_2, s16 *param_3, void *param_4) {
     }
 }
 
-extern void func_80017E68(void *a0, void *a1);
 extern void func_800D23D0(void *a0);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 

@@ -11,19 +11,14 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern s32 func_80012A60(s32 a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern u16 D_801270C0;
-extern s32 func_800D0F4C(s32 a0);
-extern void func_800D0C48(s32 a0);
 extern void func_800D23D0(void *a0);
 extern int func_800D0F8C(int a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8();
-
-extern s32 func_80012A60(s32 a0, s32 a1);
 
 extern s16 D_801E2528;
 
@@ -894,8 +889,6 @@ s32 func_8017D664(s32 param_1)
     return 0;
 }
 
-extern void func_800D0C48(s32 a0);
-
 s32 func_8017D6D4(s32 a0) {
 
     s16 s0;
@@ -922,7 +915,6 @@ s32 func_8017D6D4(s32 a0) {
 #include "../shared/ov/cls_6cd03b3b44a9.h"
 #undef SHARED_FN
 
-    extern void func_800D0C48(s32);
 #define SHARED_FN func_8017D7F8
 #include "../shared/ov/cls_4d9ac626bf24.h"
 #undef SHARED_FN
@@ -1015,8 +1007,6 @@ void func_8017DB88(void *a0) {
 #define SHARED_FN func_8017DBBC
 #include "../shared/ov/cls_b79d8a2ab53c.h"
 #undef SHARED_FN
-
-extern s32 func_80012A60(s32 a0, s32 a1);
 
 void func_8017DBC4(void *a0, u8 *a1)
 {
@@ -1189,7 +1179,6 @@ void func_8017E048(void *a0) {
 }
 
 extern s32 guess_TestGameFlag(s32 arg);
-extern s32 func_800D0F4C(s32 a0);
 
 void func_8017E098(void *arg0) {
     s32 stage;
@@ -1866,8 +1855,6 @@ void func_8017F3BC(s32 a0) {
         ((void (*)(s32, s32))func_801843E0)((int)arg0, (int)&D_8018F498);
     }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_8017F438(void *arg0) {
     s32 s0 = (s32)arg0;
     s32 s1;
@@ -2019,8 +2006,6 @@ void func_8017F840(void *arg0) {
 void func_8017F848(void *a0) {
     D_8018FBE4[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8017F884(int param_1)
 {
@@ -2523,7 +2508,6 @@ void func_8018072C(void) {
 
 extern s32 guess_TestGameFlag(s32 arg);
 extern int func_800D0F8C(int a0);
-extern s32 func_800D0F4C(s32 a0);
 
 void func_80180734(s32 a0) {
     s32 t;
@@ -2551,8 +2535,6 @@ void func_80180734(s32 a0) {
 
 #include "common.h"
 
-extern s32 func_800D0F4C(s32 a0);
-
 void func_80180828(s32 a0)
 {
     *(s16 *)(a0 + 2) = 5;
@@ -2567,8 +2549,6 @@ void func_80180828(s32 a0)
 #define SHARED_FN func_80180868
 #include "../shared/ov/cls_0b7f45e4eda6.h"
 #undef SHARED_FN
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_801808B8(arg0)
 void *arg0;
@@ -2640,7 +2620,6 @@ void func_80180A60(void * arg0) {
 }
 
 extern s32 guess_TestGameFlag(s32);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80180A88(void *a0)
 {
@@ -2699,8 +2678,6 @@ void func_80180BB0(void *a0) {
         ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.s = 0x800;
     }
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80180C0C(void *a0) {
     s32 t;
@@ -2963,7 +2940,6 @@ void func_801812D0(void *a0) {
 
 void func_8018130C(void *a0p)
 {
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
     void *arg0;
     s32 s0;
     s32 v0;
@@ -3029,8 +3005,6 @@ void func_801814E0(void *arg0) {
     void func_8018156C(void *a0) {
         func_8018107C((s32)a0);
     }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8018158C(void *arg0) {
     s32 v0;
@@ -3178,7 +3152,6 @@ void func_80181840(void *arg0) {
     guess_UpdateActorModelMatrix((s32)arg0);
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 arg);
 
 void func_80181870(void *arg0) {
@@ -3276,8 +3249,6 @@ s32 aF8018CB18(void *a0)
     func_80178BF8();
     return (s32)func_80172710;
 }
-
-extern s32 func_800D0F4C(s32 a0);
 
 #define SHARED_FN func_80181A98
 #include "../shared/ov/cls_2f3c8c78b510.h"

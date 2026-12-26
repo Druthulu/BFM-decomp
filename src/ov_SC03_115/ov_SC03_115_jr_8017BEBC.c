@@ -13,8 +13,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
          /* 16-byte stride array element */
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern u8 D_80078EC1[];
-extern s32 func_800D0F4C(s32 a0);
-extern void func_800D0C48(s32 a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8();
@@ -425,8 +423,6 @@ void func_8017CE40(void *a0) {
 
 #include "../shared/ov/func_8017CE7C__e7f69223.h"
 
-extern void func_800D0C48(s32 a0);
-
 #define SHARED_FN func_8017CEBC
 #include "../shared/multi/cls_b4142e5af3b1.h"
 #undef SHARED_FN
@@ -608,7 +604,6 @@ void func_8017D628(s32 param_1) {
 }
 
 void func_8017D684(s32 param_1) {
-    extern s32 func_800D0F4C(s32);
 
     s32 v0;
     s32 v1;

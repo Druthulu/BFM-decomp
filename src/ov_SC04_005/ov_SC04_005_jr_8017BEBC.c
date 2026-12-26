@@ -15,18 +15,12 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern void func_80147364(u16, s32);
-extern void func_80013F3C(s32 a0);
 extern void func_80147364(u16 a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 a0);
-extern s32 func_80013328(s32 a0, s32 a1);
 /* canonical TU type (engine_core) — read via *(u16*) cast */
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32);
-extern void func_800D0C48(s32 a0);
-extern void func_80017E68(void *a0, void *a1);
 extern void func_800D23D0(void *a0);
-extern void guess_AddPolyG4(void *a0, void *a1);
-extern void func_80017DC4(void *a0, void *a1);
 extern int func_800D0F8C(int a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
@@ -788,7 +782,6 @@ void func_8017D1E8(s32 a0) {
  * canonical engine_core.h form of func_8012BD14 is `void func_8012BD14(s32)`
  * (DEFINE_func_8012BD14), so it is declared void and the s32 return is taken
  * through a cast at the call site (idiom 9). */
-extern s32 func_80013328(s32 a0, s32 a1);
 
 void func_8017D574(s32 a0) {
 
@@ -976,7 +969,6 @@ void func_8017DAB4(void *a0) {
 #include "../shared/ov/cls_0dc7d970a3a5.h"
 #undef SHARED_FN
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void func_800D23D0(void *a0);
 
 void func_8017DCB0(s32 a0) {
@@ -1104,10 +1096,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
            /* 0x34 */
 
             /* 0x20 */
-
-extern void guess_AddPolyG4(void *a0, void *a1);
-extern void func_80017DC4(void *a0, void *a1);
-extern void func_80017E68(void *a0, void *a1);
 
 void func_8017E22C(Unkstruct_8011D030 *param_1)
 {
@@ -1326,8 +1314,6 @@ s32 func_8017EC18(s32 a0) {
     ((Unkstruct_8017CB30 *)a0)->unk15 += 1;
     return 0;
 }
-
-extern void func_800D0C48(s32 a0);
 
 #define SHARED_FN func_8017EC58
 #include "../shared/multi/cls_b4142e5af3b1.h"
@@ -2207,8 +2193,6 @@ void func_801802A0(s32 param_1) {
    /* 8, align 2 -> lwl/lwr copy */
   /* 0x20 */
     /* 4, align 1 -> lwl/lwr */
-
-extern void func_80013F3C(s32);
 
 void func_80180404(int a, s16 *b, M8_801312D0 *c, M8_801312D0 *d,
                    M8_801312D0 *e, M8_801312D0 *f, s16 *g, PW8017E6D8 *h)
@@ -4071,8 +4055,6 @@ s32 aF8018A224(param_1)
     return (s32)func_80172710;
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80183E14(s32 a0) {
 
     extern s16 D_80126B96[0];
@@ -4200,7 +4182,6 @@ void func_801840A8(s32 a0) {
  * Declared fresh, block scope, as u8[] (address-of usage only, array-decay form
  * matching the sibling call pattern at TU:3480 `guess_InitActorModel(a0, (s32)D_8018B5AC)`).
  */
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80184200(s32 a0) {
 
@@ -5400,8 +5381,6 @@ void func_801864DC(void *a0) {
     }
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80186544(s32 *s0)
 {
     s32 iVar2;
@@ -5501,7 +5480,6 @@ skip_update:
 
 void func_8018676C(s32 a0, void *a1, s32 a2)
 {
-    extern void guess_AddPolyG4(void *a0, void *a1);   /* canon, TU line 1761 */
     extern void func_80186C80(s32 a0, Rec_801AD1B8 *a1, s32 a2, MATRIX *a3);
     MATRIX m;               /* sp+0x10 */
     Src_80016C28 pkt;
@@ -5596,7 +5574,6 @@ void func_801869D4(s32 a0, s32 a1, s32 a2)
          /* 0x34 */
 
     extern void func_80186C80(s32 a0, Rec_801AD1B8 *a1, s32 a2, void *a3);
-    extern void guess_AddPolyG4(void *a0, void *a1);
     extern u8 D_8018ABDC[];
 
     u8 mtx[0x20];

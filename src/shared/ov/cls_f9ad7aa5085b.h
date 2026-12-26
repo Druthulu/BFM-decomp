@@ -2,7 +2,6 @@
  * exemplar src/ov_SC02_028/ov_SC02_028_jr_8017D898.c:2942 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0
  * rank 2 src/ov_SC02_028/ov_SC02_028_jr_8017D898.c:3031 rejected by type_census --check */
 s32 SHARED_FN(Dst *a0) {
-    extern void func_800D0C48(s32 a0);
 
     if (--(a0->unk28) == -1) {
         guess_RequestSound(4, 0x6CA);

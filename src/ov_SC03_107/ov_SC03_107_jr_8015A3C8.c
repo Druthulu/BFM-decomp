@@ -9,12 +9,10 @@ extern u16 D_801270C0;
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void *memcpy(void *, const void *, u32);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void *func_8005C324(int dst, int src, int n) __asm__("memcpy"); /* Phase-24: 0x8005C324 is named memcpy for overlays (whale needs it); keep the non-builtin C name here (else built-in codegen), emit via asm-label */
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 extern M2C_UNK func_800153CC(M2C_UNK, u16, M2C_UNK, M2C_UNK, s32, s32);
@@ -24,30 +22,24 @@ extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: con
 extern s32 guess_TestGameFlag(s32 arg);
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
 extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
-extern s32 func_80013294(void *a0, void *a1);
 extern void *memcpy(void *dst, const void *src, u32 n);
 extern s32 D_80127098;
 extern s32 D_80127094;
 extern s32 D_80127090;
 extern s32 D_8011F9D0;
-extern void func_80013F3C(s32 a0);
 extern s32 D_80127090;
 extern s32 D_80127094;
 extern s32 D_80127098;
-extern s32 func_80012A60(s32 a0, s32 a1);
 void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 s32 func_8012EF70(s32 a0, Vec3s *a1);
 extern s32 guess_TestGameFlag(s32 a0);
 extern void func_801577C8(s32 *a0);
 extern s16 D_80078EB8;
-extern s32 func_80013328(s32 a0, s32 a1);
-extern void func_8001382C(s32 a0, void *a1, void *a2);
 extern s32 func_8014ED28(Unkstruct_80126B58 *a0);
 extern s32 func_801659DC(void *a0);
 extern void func_801577C8(s32 *a0);
 extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 extern void func_80161D20(int param_1, u32 param_2);
-extern s32 func_800D0F4C(s32 a0);
 
 /* func_8015A3C8 (ov_SC01_077_after, 493 ins, jtbl_801D8B34) — Phase 26 crack
  * Entity air/fall update: 7-case switch (0/1/2/6 shared, 3/4/5 own, no default block),
@@ -909,10 +901,6 @@ void func_8015BE38(void *a0) {
 
 #include "../shared/ov/func_8015C0C4.h"
 
-
-
-extern void func_8001382C(s32 a0, void *a1, void *a2);
-
 /* $v0 at exit: result of guess_NextStep or result of guess_TickWaitTimer_2 or result of func_8014F3E8 or result of func_8015BE94 or result of func_8015C0C4 or result of guess_EnterState9 or andi $v0, $a0, 0x4000 at ov_SC03_107:0x8015C284; no byte-neutral return: `return 0;` moved `beqz a0,<func_8015C128+0x1b0>` at +0x14C, ov_SC03_107 objdump */
 s32 func_8015C128(s32 param_1) {
 
@@ -965,8 +953,6 @@ s32 func_8015C128(s32 param_1) {
         ((void(*)(int))func_8015BE94)(((int)param_1));
     }
 }
-
-extern void func_8001382C(s32 a0, void *a1, void *a2);
 
 void func_8015C32C(s32 arg0) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
@@ -1315,9 +1301,6 @@ void func_8015CFC0(void *a0) {
 
 #include "../shared/ov/func_8015CFFC.h"
 
-
-extern s32 func_80012A60(s32 a0, s32 a1);
-
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (uVar1 pinned $s3, uVar5 pinned $s1; param_1->s2, iVar4->s0 fall out)
 
@@ -1444,7 +1427,6 @@ void func_8015D1B8(s32 *a0)
 
 // @class: regalloc-order
 // @unstuck(P36): pinning a0->$s1 and buffer-ptr->$s0; body copy already matches
-extern void func_80013F3C(s32 a0);
 extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
 extern void *memcpy(void *dst, const void *src, u32 n);
 
@@ -1791,7 +1773,6 @@ void func_8015E344(u16 *param_1)
 // @class: struct
 // @unstuck(P36): none — MATCH (pending whole-binary gate); s16 v[3] array forces all 3 locals addressable (reload-from-stack), u16* psVar1 → lhu null/flag check
 
-extern void func_80013E94(void *a0, void *a1);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
 void func_8015E4B0(Unkstruct_80126B58 *param_1)
@@ -1866,8 +1847,6 @@ void func_8015E8E8(void *a0) {
 
 
 #include "../shared/ov/func_8015E9B8.h"
-
-extern void func_8001382C(s32 a0, void *a1, void *a2);
 
 void func_8015EA3C(void *arg0) {
 
@@ -3829,15 +3808,6 @@ void func_801651B8(void * param_1)
     }
 }
 
-
-
-
-
-
-
-
-
-extern void func_80017DC4(void *a0, void *a1);
 extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
 
 void func_80165240(void *param_1, void *param_2, void *param_3)
@@ -4103,8 +4073,6 @@ void func_80165E2C(u16 *arg0) {
 
 #include "../shared/ov/func_80165E90.h"
 
-
-extern void func_80013F3C(s32 a0);
 extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
 void func_80165FA4(s32 arg0, s32 arg1, s32 arg2)
 {
@@ -4175,9 +4143,6 @@ void func_80166654(void *a0) {
 
 
    /* 12-byte sub-table record (stride 0xC) */
-
-
-extern void guess_AddPolyG4(void *a0, void *a1);
 
 s32 func_80166690(s32 param_1, s32 param_2)
 {
@@ -4451,9 +4416,6 @@ void func_80166F58(s32 param_1, s32 param_2, s32 param_3, s32 param_4)
 // it a callee-saved pseudo, cse.c:6776-6803 / invalidate_for_call :1725); block 2 as plain single-use temps (a reused
 // temp dies twice and is refused by local-alloc.c:472). Full reading: scratch:P36/agents/ov_SC04_011__func_801670E4/mechanism.md
 
-extern void guess_AddPolyG4(void *a0, void *a1);
-extern void func_80017DC4(void *a0, void *a1);
-
 void func_801670E4(Unkstruct_8011D030 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     extern u16 D_80126CE0;
@@ -4630,8 +4592,6 @@ void func_80167AD8(void) {
 
 void func_80167AE0(s32 param_1, s32 param_2, s32 param_3) {
 
-    extern void guess_AddPolyG4(void *a0, void *a1);
-
     MATRIX m;
     Src_80016C28 req;
     u8 *p;
@@ -4724,8 +4684,6 @@ L3:
         if ((s16)t < 2) goto L3;
 }
 
-
-extern void guess_AddPolyG4(void *a0, void *a1);
 extern s32 guess_TestGameFlag(s32 arg);
 
 
@@ -4953,7 +4911,6 @@ void func_80168744(void *a0) {
 
 void func_80168828(Unkstruct_8011D030 *param_1)
 {
-    extern void func_80017DC4(void *a0, void *a1);
 
     Src_800173DC thing;
     s16 matA[16];
@@ -5413,9 +5370,6 @@ void func_80169BBC(s32 arg0) {
 // @class: plumbing
 // @unstuck(P36): none — MATCH (expected; simple straight-line + single branch, one call-crossing local in $s0)
 
-extern void func_800D1FC8(s32 a0, s32 a1);
-extern Unkstruct_800B5BD8 *func_800D21C4(void *a0, void *a1, s32 a2);
-
 void func_80169F3C(int param_1)
 {
 
@@ -5457,9 +5411,6 @@ void func_8016A020(void *a0) {
 
 
 #include "../shared/ov/func_8016A1CC.h"
-
-
-extern void guess_AddPolyG4(void *a0, void *a1);
 
 void func_8016A290(Unkstruct_8011D030 *param_1, void *param_2, void *param_3) {
 

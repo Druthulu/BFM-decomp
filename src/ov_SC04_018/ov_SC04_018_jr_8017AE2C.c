@@ -12,12 +12,10 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern s32 func_80012A60(s32 a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 a0);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s32 guess_TestGameFlag(s32);
 extern u16 D_801270C0;
-extern void func_800D0C48(s32 a0);
 extern void func_800D23D0(void *a0);
 extern int func_800D0F8C(int a0);
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
@@ -27,8 +25,6 @@ extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8();
-
-extern s32 func_80012A60(s32 a0, s32 a1);
 
 extern s16 D_801E7A68;
 
@@ -869,8 +865,6 @@ void func_8017D5F0(void *a0) {
     D_80190CE4[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_8017D62C(s32 arg0) {
     s32 v0 = ((s32 (*)(s32))guess_AllocModelObject)(arg0);
     ((Unkstruct_801202A0 *)arg0)->unk20.val = v0;
@@ -1249,7 +1243,6 @@ void func_8017E230(s32 *a0)
 #include "../shared/ov/cls_b79d8a2ab53c.h"
 #undef SHARED_FN
 
-extern s32 func_80012A60(s32 a0, s32 a1);
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_8017E26C(void *a0, u8 *a1)
@@ -1560,8 +1553,6 @@ void func_8017EC10(void *a0) {
         break;
     }
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8017ECF4(void *arg0) {
     extern short D_801B9AA8;
@@ -2297,8 +2288,6 @@ void *a0;
     }
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_8018001C(arg0)
 void *arg0;
 {
@@ -2353,8 +2342,6 @@ void func_80180134(void) {
 
 
 #include "../shared/ov/func_80180190__d5684f9b.h"
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_801801E0(arg0)
 void *arg0;

@@ -1,12 +1,5 @@
 /* func_80166438 — shared body (overlay slot 0x80128158, h_exact fda8ed5b). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern u8 D_800D387C[];
-extern u8 D_800D3888[];
-extern Unkstruct_800B5BD8 *func_800D21C4(void *a0, void *a1, s32 a2);
-extern void func_800D1FC8(s32 a0, s32 a1);
-extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, PairSeqEnt_80128EA8 *a2);
-extern void func_801665B4(s32 *a0);
-extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 void func_80166438(Unkstruct_8011D030 *a0) {
     Unkstruct_800B5BD8 *s0;
     s32 v0;

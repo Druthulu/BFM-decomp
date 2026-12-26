@@ -1,7 +1,6 @@
 /* func_8012A1BC — shared body (overlay slot 0x80128158, h_exact 497f8cc9). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8012A1BC(void) {
-    extern SVECTOR D_80120218;
     extern s16 D_80120222;
     extern u16 aD80120222_u __asm__("D_80120222");
     extern s16 D_80120224;
@@ -14,14 +13,10 @@ void func_8012A1BC(void) {
     extern u16 aD8012022A_u __asm__("D_8012022A");
     extern s16 D_8012029A;
     extern u16 aD8012029A_u __asm__("D_8012029A");
-    extern s32 D_80120200, D_80120204, D_80120208, D_8012020C;
-    extern SVECTOR D_80120210;
     extern s16 D_80120220;
     extern u16 aD80120220_u __asm__("D_80120220");
-    extern s32 D_80120294;
     extern s16 D_80120298;
     extern u16 aD80120298_u __asm__("D_80120298");
-    extern s32 D_80126950, D_80126954, D_80126958, D_8012695C;
     extern Blk8 D_80126960, guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
     extern u16 D_80126970, D_80126972, D_80126974, guess_g_MainCameraRefOffsetTargetX, guess_g_MainCameraRefOffsetTargetY, guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX, guess_g_MainCameraRefOffsetTargetY, guess_g_MainCameraRefOffsetTargetZ
     extern s32 D_801269E4;

@@ -1,6 +1,5 @@
 /* func_80169584 — shared body (overlay slot 0x80128158, h_exact c462f0a5). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void guess_AddPolyG4(void *a0, void *a1);
 void func_80169584(Unkstruct_8011D030 *param_1) {
     Src_80016C28 req; s32 pad[10];   /* spans $sp+0x10 .. (named local_<0x78-off>) */
     s32 v1;

@@ -12,19 +12,10 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern s32 func_80012A60(s32 a0, s32 a1);
-extern s32 func_80013328(s32 a0, s32 a1);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
-extern void func_800D0C48(s32 a0);
-extern Unkstruct_800B5BD8 *func_800D21C4(void *a0, void *a1, s32 a2);
-extern void func_80017E68(void *a0, void *a1);
 extern void func_800D23D0(void *a0);
-extern void guess_AddPolyG4(void *a0, void *a1);
-extern void func_80017DC4(void *a0, void *a1);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-
-extern s32 func_80012A60(s32 a0, s32 a1);
 
 extern s16 D_801B3BA8;
 
@@ -1187,7 +1178,6 @@ void func_8017CECC(s32 a0) {
  * canonical engine_core.h form of func_8012BD14 is `void func_8012BD14(s32)`
  * (DEFINE_func_8012BD14), so it is declared void and the s32 return is taken
  * through a cast at the call site (idiom 9). */
-extern s32 func_80013328(s32 a0, s32 a1);
 
 void func_8017D258(s32 a0) {
 
@@ -1375,7 +1365,6 @@ void func_8017D618(s32 a0) {
 #include "../shared/ov/cls_0dc7d970a3a5.h"
 #undef SHARED_FN
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void func_800D23D0(void *a0);
 
 void func_8017D994(s32 a0) {
@@ -1503,10 +1492,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
            /* 0x34 */
 
             /* 0x20 */
-
-extern void guess_AddPolyG4(void *a0, void *a1);
-extern void func_80017DC4(void *a0, void *a1);
-extern void func_80017E68(void *a0, void *a1);
 
 void func_8017DF10(Unkstruct_8011D030 *param_1)
 {
@@ -1715,8 +1700,6 @@ void func_8017E858(void *a0) {
 #undef SHARED_FN
 
 #include "../shared/ov/func_8017E8FC__3bd480aa.h"
-
-extern void func_800D0C48(s32 a0);
 
 #define SHARED_FN func_8017E93C
 #include "../shared/multi/cls_b4142e5af3b1.h"
@@ -2150,9 +2133,6 @@ void func_8017F9F4(s32 param_1)
 
 
    /* 0x20 bytes: m@0, t@0x14 */
-
-extern void func_80017DC4(void *a0, void *a1);
-extern void func_80017E68(void *a0, void *a1);
 
 void func_8017FA1C(s32 param_1, s32 param_2)
 {
@@ -3020,8 +3000,6 @@ void func_80181248(s32 a0, s32 a1) {
     }
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_801812B8(s32 param_1) {
     s32 iVar1;
     s32 i;
@@ -3676,8 +3654,6 @@ void func_801824B0(s32 a0) {
 //   (4) order the three global assigns B60,B5C,B64 (B60 first → v0/v1/a2 alloc); (5) explicit
 //   `case 2: break;` after case 3 so gcc emits the `beq $v1,2` test with case1 falling into case3.
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80182574(s32 param_1) {
 
     extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
@@ -3807,8 +3783,6 @@ void func_80182844(int param_1)
 
 // @class: other
 // @unstuck(P36): none — MATCH (expected); 16-bit sh stores via short* casts, s0=param_1 call-crossing
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80182960(int param_1)
 {
@@ -4353,8 +4327,6 @@ void func_80183920(void *a0) {
     }
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_801839A8(void *a0)
 {
     s32 v0;
@@ -4500,8 +4472,6 @@ void func_80183D04(s32 s0) {
         guess_StartActorSequence(s0, (void *)&D_801B0B30);
     }
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80183DBC(int param_1)
 {

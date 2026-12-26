@@ -12,7 +12,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32);
-extern void func_800D0C48(s32 a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u8 D_80126B5C;
@@ -1289,7 +1288,6 @@ void func_80185620(s32 a0) {
 #include "common.h"
 
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern void func_800D0C48(s32 a0);
 
 void func_8018574C(s32 arg0) {
     s32 obj;
@@ -1661,9 +1659,6 @@ void func_80185E68(s32 a0) {
         D_80126B98 = 0x40;
     }
 }
-
-
-extern void func_800D0C48(s32 a0);
 
 void func_80185EF8(s32 arg0) {
     s32 dist;

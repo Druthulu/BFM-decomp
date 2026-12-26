@@ -1,13 +1,7 @@
 /* func_80137BD8 — shared body (overlay slot 0x80128158, h_exact 06800691). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void func_801392FC(struct S8013A0A4 *arg0, s32 arg1, u8 *arg2);
-extern void func_801397B0(s32 a0);
-extern void func_80137DD4(struct S8013A0A4 *ent, CVECTOR *arg, GsOT *work);
-extern void func_80139680(struct S8013A0A4 *arg0, u8 * arg1);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
-extern struct S8013A0A4 *D_80127524;
-extern u16 D_800B99D8;
 void func_80137BD8(struct S8013A0A4 *a0) {
     u8 buf[8];
     if ((a0->field_8 & 0x1000) != 0) {

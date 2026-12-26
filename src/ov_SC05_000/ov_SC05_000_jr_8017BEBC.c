@@ -17,8 +17,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern void func_800D0C48(s32 a0);
-extern Unkstruct_800B5BD8 *func_800D21C4(void *a0, void *a1, s32 a2);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8();
@@ -417,9 +415,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 #include "../shared/ov/cls_29f8286ddb37.h"
 #undef SHARED_FN
 
-
-
-extern Unkstruct_800B5BD8 *func_800D21C4(void *a0, void *a1, s32 a2);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 
@@ -522,8 +517,6 @@ s32 func_8017D140(s32 a0) {
     ((Unkstruct_8017CB30 *)a0)->unk15 += 1;
     return 0;
 }
-
-extern void func_800D0C48(s32 a0);
 
 #define SHARED_FN func_8017D180
 #include "../shared/multi/cls_b4142e5af3b1.h"
@@ -649,8 +642,6 @@ s32 func_8017D70C(void *a0, s32 *p) {
     }
     return p[1];
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8017D754(void *a0) {
     s32 s1;

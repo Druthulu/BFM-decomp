@@ -1,18 +1,6 @@
 /* func_80173CB4 — shared body (overlay slot 0x80128158, h_exact fc7be8bd). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s16 func_80171AB0(Unkstruct_80126B58 *param_1, void * _arg1);
-extern void func_8014706C(Unkstruct_80126B58 *arg0);
-extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
-extern void func_801553A8(Unkstruct_80126B58 *a0);
-extern void func_8016BADC(void *a0, s32 a1, s32 a2);
-extern void guess_PlaySoundUnlessSkipped(s32 a0);
-extern s32 guess_OpenTextWindow(s32 a0);
-extern void func_80171A1C(Unkstruct_80126B58 *a0);
-extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern SVECTOR D_80126B38;
-extern u8 D_800D5DA8;
-extern u8 D_800D5DB8;
-extern s32 D_8012750C;
 void func_80173CB4(Unkstruct_80126B58 *a0) {
     extern u8 D_800D5DA8_b __asm__("D_800D5DA8");
     Unkstruct_80126B58 *s0 = a0;

@@ -5,13 +5,9 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern void func_80013F3C(s32 a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 static inline void bandsetup(SVECTOR2 *o, SVECTOR2 *out);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8017FAA8(s32 param_1) {
     s32 *ptr;
@@ -172,7 +168,6 @@ s32 func_8017FF6C(s32 arg0)
  * which is the cast-at-use-site form: an s32 parameter narrowed at the call.
  */
 
-extern void func_80013F3C(s32 a0);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_8017FF84(s32 a0, void *a1, void *a2) {

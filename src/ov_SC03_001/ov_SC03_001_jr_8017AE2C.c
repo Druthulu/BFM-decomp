@@ -11,17 +11,13 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern s32 func_80012A60(s32 a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern u16 D_801270C0;
-extern void func_800D0C48(s32 a0);
 extern void func_800D23D0(void *a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8();
-
-extern s32 func_80012A60(s32 a0, s32 a1);
 
 extern s16 D_801EF3A8;
 
@@ -1170,8 +1166,6 @@ void func_8017DDEC(void *a0) {
     D_8019106C[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_8017DE28(s32 arg0) {
     s32 v0 = ((s32 (*)(s32))guess_AllocModelObject)(arg0);
     ((Unkstruct_801202A0 *)arg0)->unk20.val = v0;
@@ -1482,8 +1476,6 @@ s32 func_8017E508(s32 param_1)
     return 0;
 }
 
-extern void func_800D0C48(s32 a0);
-
 s32 func_8017E578(s32 a0) {
 
     s16 s0;
@@ -1509,8 +1501,6 @@ s32 func_8017E578(s32 a0) {
 #define SHARED_FN func_8017E648
 #include "../shared/ov/cls_6cd03b3b44a9.h"
 #undef SHARED_FN
-
-extern void func_800D0C48(s32 a0);
 
 #define SHARED_FN func_8017E69C
 #include "../shared/ov/cls_fe1bd6a0c89e.h"
@@ -1604,8 +1594,6 @@ void func_8017EA1C(void *a0) {
 #define SHARED_FN func_8017EA50
 #include "../shared/ov/cls_b79d8a2ab53c.h"
 #undef SHARED_FN
-
-extern s32 func_80012A60(s32 a0, s32 a1);
 
 void func_8017EA58(void *a0, u8 *a1)
 {
@@ -1725,7 +1713,6 @@ void func_8017EB98(s32 param_1)
 
 /* guess_AllocModelObject / guess_FreeActorDuringSpawn / guess_InitModelObject declared as in the TU's
  * func_8017DE28 (lines 4198-4200). */
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 /* already declared at TU line 2512 */
 
@@ -2423,9 +2410,6 @@ void func_80180078(void)
     }
 }
 
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
     void func_80180134(void *a0) {
         s32 v0;
         u16 val;
@@ -2526,7 +2510,6 @@ void func_80180224(u8 *arg0)
 #include "../shared/ov/cls_b0084cd9524d.h"
 #undef SHARED_FN
 
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
     void func_80180410(s32 a0) {
         s32 v0;
         v0 = ((s32 (*)(void))guess_AllocModelObject)();
@@ -2564,8 +2547,6 @@ void func_801804D0(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unk2.s = 1;
     return;
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80180574(a0)
 s32 a0;

@@ -1,9 +1,5 @@
 /* func_80139F0C — shared body (overlay slot 0x80128158, h_exact 6a29ec24). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s16 func_80138DB8(void *a0, u8 a1, s32 a2);
-extern void guess_RequestSound(s32 a0, s32 a1);
-extern void func_80139B18(struct S8013A0A4 *a0);
-extern struct S8013A0A4 *D_80127524;
 void func_80139F0C(s32 a0) {
     struct S8013A0A4 *s0 = a0;
     s32 a2;

@@ -14,7 +14,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 /* canonical TU type (engine_core) — read via *(u16*) cast */
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
-extern void func_800D0C48(s32 a0);
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
@@ -248,8 +247,6 @@ void func_8017D280(void *a0) {
 #define SHARED_FN func_8017D2BC
 #include "../shared/ov/cls_4e0fdb97b17b.h"
 #undef SHARED_FN
-
-extern void func_800D0C48(s32 a0);
 
 #define SHARED_FN func_8017D2D8
 #include "../shared/multi/cls_b4142e5af3b1.h"

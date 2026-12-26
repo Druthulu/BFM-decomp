@@ -11,7 +11,6 @@
 // the first `sb`; at `u8` the mode gate keeps it separate and the `sb` reads the copy. No levers.
 s32 func_80166690(s32 param_1, s32 param_2)
 {
-    extern void guess_AddPolyG4(void *a0, void *a1);
 
     Src_80016C28 c;
     Blk20 blk;

@@ -16,10 +16,6 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern void func_800D0C48(s32 a0);
-extern void func_80017E68(void *a0, void *a1);
-extern void guess_AddPolyG4(void *a0, void *a1);
-extern void func_80017DC4(void *a0, void *a1);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
@@ -107,8 +103,6 @@ s32 func_8017DACC(s32 a0) {
     return 0;
 }
 
-extern void func_800D0C48(s32 a0);
-
 #define SHARED_FN func_8017DB0C
 #include "../shared/multi/cls_b4142e5af3b1.h"
 #undef SHARED_FN
@@ -140,8 +134,6 @@ s32 func_8017DC94(s32 arg0)
 #define SHARED_FN func_8017DCD0
 #include "../shared/multi/cls_af99c5b3dbef.h"
 #undef SHARED_FN
-
-extern void func_800D0C48(s32 a0);
 
 #define SHARED_FN func_8017DCD8
 #include "../shared/ov/cls_30e9e720d3d3.h"
@@ -3070,9 +3062,6 @@ void func_80182FB8(void *a0)
 
 
 void func_80183084(void *a0) {
-    extern void func_80017DC4(void *a0, void *a1);
-    extern void func_80017E68(void *a0, void *a1);
-    extern void guess_AddPolyG4(void *a0, void *a1);
 
     u8 buf[0x60];
     u8 *p;

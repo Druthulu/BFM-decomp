@@ -1551,8 +1551,6 @@ void func_8018850C(s32 *s0) {
 
 #include "common.h"
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_801885BC(void *a0) {
     s32 v0;
     void *s0;
@@ -3118,8 +3116,6 @@ void func_8018B344(void *arg0) {
 
 #include "common.h"
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_8018B368(void *a0) {
     s32 v0;
     void *s0;
@@ -3383,8 +3379,6 @@ void func_8018B96C(s32 a0) {
 
 
 #include "common.h"
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8018BA38(s32 param_1)
 {
@@ -4307,8 +4301,6 @@ void func_8018D21C(void *a0) {
 
 #include "common.h"
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_8018D270(void *a0) {
     s32 v0;
     s32 v;
@@ -4717,8 +4709,6 @@ void func_8018DB1C(s32 arg0) {
 
 #include "common.h"
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_8018DB40(void *a0) {
     void *s1;
     void *s2;
@@ -4891,8 +4881,6 @@ void func_8018DF88(void *a0) {
 
 
 #include "common.h"
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8018DFC4(void *a0) {
     /* Block scope on purpose (this TU's own house style, used a few functions
@@ -5068,7 +5056,6 @@ void guess_NextStep_14(void *a0) {
 
 
 extern s32 D_801270C8[0];
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8018E450(void *a0)
 {

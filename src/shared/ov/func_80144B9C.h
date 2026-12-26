@@ -59,58 +59,19 @@
 
                         /* guess_g_MainCamera */
 
-
-
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
 extern Dst D_800AE6A8;
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern Blob36 D_80078E50;
-extern u8 guess_g_PlaceholderText[]; // Names ledger: config/names.tsv guess_g_PlaceholderText
-extern u8 D_80126DB0[];
-extern u8 D_801151F0[];
-extern s32 D_8011DB14;
-extern s32 D_8011DB1C;
-extern s32 D_80128150;
 extern s16 D_80126DB6;
 extern s32 D_800A5E88, D_800A5E8C, D_800A5E90;
-extern u8  D_800A5E94, D_800A5E95, D_800A5E96;
 extern s32 D_800A5E98, D_800A5E9C, D_800A5EA0;
-extern u8  D_800A5EA4, D_800A5EA5, D_800A5EA6;
 extern s32 D_800A5EA8, D_800A5EAC, D_800A5EB0;
-extern u8  D_800A5EB4, D_800A5EB5, D_800A5EB6;
 extern s16 guess_g_BackgroundLayerPriority, D_800B9B00; // Names ledger: config/names.tsv guess_g_BackgroundLayerPriority
-extern s32 D_800B9AC4, D_800B9B18, D_800B9AC8, D_800B9B1C;
 extern s16 D_800B9AB2, D_800B9B06, D_800B9AB6, D_800B9B0A;
-extern u8  D_800B9ABC, D_800B9ABD, D_800B9ABE, D_800B9B10, D_800B9B11, D_800B9B12;
-extern u8  D_800B9ABF, D_800B9AC0, D_800B9AC1, D_800B9B13, D_800B9B14, D_800B9B15;
 extern void (**D_80126728)(Unkstruct_8011D030 *); extern s32 D_8011DB08, D_80126AEC;
 extern s32 D_801274C8, D_801274CC, D_801274D0, D_801274D4, D_801270B8, D_80127520;
 extern s32 D_801151D8, D_8011DB28;
-extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
-
-extern void *func_801457A4(s32 a0);
-extern void func_80019018(void);
-extern void func_80018E78(void);
-extern void func_8002AB64(void);
-extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
-extern void func_8012A1BC(void);
-extern void func_8002850C(s32 a0, s32 a1, s32 a2);
-extern void guess_SetFlatLightOrDefault(s32 a0, void *a1);
-extern void func_80129398(void);
-extern void func_8012944C(void);
-extern void func_801336E8(s32 a0, s32 a1, s32 a2);
-extern void func_8013B83C(Unkstruct_8017FA5C_2 *a0, s32 a1, s32 a2);
-extern void func_8013B568(s32 a0);
-extern void func_800D02C0(s32 a0);
-extern void func_80011E84(s32 a0);
-extern void func_8013D3D4(s32 a0, s32 a1);
-extern void guess_RequestSound(s32 a0, s32 a1);
-extern void func_8005C324(void *a0, Blob36 *a1, s32 a2);
-extern s32 func_800CF854(s32 arg0);
-extern void func_8001C14C(void);
-extern void func_8012A110(void);
 
 void func_80144B9C(void) {
     Unkstruct_80126B58 *p10 = (Unkstruct_80126B58 *)&guess_g_PlayerActor;

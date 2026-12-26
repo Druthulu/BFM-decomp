@@ -2,7 +2,6 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s16 D_80126CB8;
 extern s16 D_80126CB4;
-extern s32 ratan2(s32 a0, s32 a1);
 s32 func_8012B864(Unkstruct_801202A0 *a0) {
     s32 dx = a0->unkC.i.hi.s - D_80126CB8;
     s32 dy = D_80126CB4 - a0->unk4.i.hi.s;

@@ -9,24 +9,19 @@ extern Unkstruct_80126948 guess_g_MainCamera[];          /* canonical (sibling):
 extern MATRIX guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_StoredViewPointX
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern u8 D_80126B5C;
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void ApplyMatrixSV(void *m, Svec_801372B0 *in, Svec_801372B0 *out);
 extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 guess_TestGameFlag(s32 arg);
 extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
-extern s32 func_80012A60(s32 a0, s32 a1);
 void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 s32 func_8012EF70(s32 a0, Vec3s *a1);
 extern s32 guess_TestGameFlag(s32 a0);
-extern s32 func_80013328(s32 a0, s32 a1);
 s32 func_801497A8(Unkstruct_80126B58 *a0);
 void func_801599A4(Unkstruct_80126B58 *a0);
 void func_80149864(void);
-extern void func_800D0C48(s32 a0);
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
@@ -1250,9 +1245,6 @@ void func_8017A4AC(void) {
 #include "../shared/ov/cls_823efd3d5ca7.h"
 #undef SHARED_FN
 
-extern s32 func_80012A60(s32 a0, s32 a1);
-
-
 void func_8017AE2C(s32 param_1) {
 
     extern s16 D_8019BC98;
@@ -2199,8 +2191,6 @@ s32 func_8017CB30(s32 a0) {
     return 0;
 }
 
-extern void func_800D0C48(s32 a0);
-
 #define SHARED_FN func_8017CB70
 #include "../shared/multi/cls_b4142e5af3b1.h"
 #undef SHARED_FN
@@ -2453,8 +2443,6 @@ s32 func_8017D57C(void *a0, s32 *p) {
     }
     return p[1];
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8017D5C4(void *a0) {
     s32 s1;

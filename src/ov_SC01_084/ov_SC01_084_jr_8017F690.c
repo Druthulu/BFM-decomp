@@ -11,7 +11,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 D_801C7748;
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern s32 D_801270D8;
 
 extern s32 D_801270D8;
@@ -304,8 +303,6 @@ void func_8017FF2C(void *a0) {
 
 
 #include "common.h"
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 extern s32 D_801270D8;
 

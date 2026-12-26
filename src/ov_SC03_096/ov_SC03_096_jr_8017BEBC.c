@@ -12,7 +12,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
 extern u16 guess_g_FrameCounter[]; // Names ledger: config/names.tsv guess_g_FrameCounter
-extern void func_800D0C48(s32 a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
@@ -74,8 +73,6 @@ void func_8017CDDC(void *a0) {
 #undef SHARED_FN
 
 #include "../shared/ov/func_8017CE80__4d7b759f.h"
-
-extern void func_800D0C48(s32 a0);
 
 #define SHARED_FN func_8017CEC0
 #include "../shared/multi/cls_b4142e5af3b1.h"
@@ -1038,8 +1035,6 @@ void func_8017F3AC(s32 a0) {
     }
     func_8017EE48(a0);
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8017F444(s32 param_1)
 {

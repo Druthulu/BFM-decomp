@@ -1260,8 +1260,6 @@ void func_8014C1A0(Unkstruct_80126B58 *arg0, s32 arg1) {
 
 #include "../shared/ov/func_8014C278.h"
 
-extern s32 func_80012A60(s32 a0, s32 a1);
-
 #include "../shared/ov/func_8014C2B0.h"
 
 #include "../shared/ov/func_8014C308.h"
@@ -1645,7 +1643,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 // (already applied). With the `Ent` collision gone the TU's cc1 stage is clean.
 
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
-extern s32 func_80012A60(s32 a0, s32 a1);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 s32 func_8014D820(s32 a0, u16 *a1, u16 *a2x)
 {
@@ -2661,9 +2658,6 @@ void func_80152370(void *a0)
 
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (67 ins)
-
-extern s32 func_80012A60(s32 a0, s32 a1);
-extern void func_8001382C(s32 a0, void *a1, void *a2);
 
 void func_801523F4(s32 arg0)
 {

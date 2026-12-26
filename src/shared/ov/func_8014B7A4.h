@@ -1,12 +1,6 @@
 /* func_8014B7A4 — shared body (overlay slot 0x80128158, h_exact 1193dabf). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 func_8016F1C4(void);
 extern s32 guess_TestGameFlag(s32 arg);
-extern void func_8014B944(s32 a0, s32 a1, s32 a2);
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
-extern s16 currentLocationId;
-extern s32 D_80078EA4;
 void func_8014B7A4(s16 *param_1) {
     Unkstruct_80126B58 *s0 = (s32)param_1;
     Unkstruct_8012956C *s2 = ((u8 *)guess_g_RenderWork);

@@ -5,8 +5,6 @@
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
 extern void func_801577C8(s32 arg0);
-extern s32 func_80013294(void *a0, void *a1);
-extern void func_8001382C(s32 a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32);
 extern void func_801577C8(s32 arg0);
 
@@ -135,7 +133,6 @@ extern void func_801577C8(s32 arg0);
  *    them as `goto` to a shared assignment, never as an if/else ladder.
  */
 
-extern s32 func_80013294(void*, void*);
 extern s32 guess_TestGameFlag(s32 a0);
 
 #include "../shared/ov/func_8015B950__t154619a5.h"

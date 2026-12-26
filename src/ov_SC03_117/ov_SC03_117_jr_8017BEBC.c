@@ -18,8 +18,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s32 guess_TestGameFlag(s32);
-extern void func_800D0C48(s32 a0);
-extern Unkstruct_800B5BD8 *func_800D21C4(void *a0, void *a1, s32 a2);
 extern void func_800D23D0(void *a0);
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
@@ -496,8 +494,6 @@ s16 func_8017CF40(void) {
         }
     }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_8017CFB0(s32 a0) {
 
     extern s16 D_8018839C;
@@ -684,9 +680,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 #include "../shared/ov/cls_29f8286ddb37.h"
 #undef SHARED_FN
 
-
-
-extern Unkstruct_800B5BD8 *func_800D21C4(void *a0, void *a1, s32 a2);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 
@@ -945,8 +938,6 @@ s32 func_8017DD9C(s32 a0) {
     return 0;
 }
 
-extern void func_800D0C48(s32 a0);
-
 #define SHARED_FN func_8017DDDC
 #include "../shared/multi/cls_b4142e5af3b1.h"
 #undef SHARED_FN
@@ -1091,7 +1082,6 @@ extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv
    function; the asm label keeps the relocation identical while dodging the clash. */
 extern u8 D_80188350[];
 extern s32 guess_TestGameFlag(s32 arg);
-extern void func_800D0C48(s32 a0);
 
 void func_8017E498(s32 a0) {
     u16 *mode = (u16 *)&guess_g_PlayerActor;   /* §20: address force_reg'd into $s1 at entry */

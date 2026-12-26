@@ -14,14 +14,11 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 guess_TestGameFlag(s32 arg);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern void func_80013F3C(s32 a0);
 extern u8 D_80126B5C;
 extern s32 guess_TestGameFlag(s32 a0);
-extern s32 func_80013294(void *a0, void *a1);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s32 guess_TestGameFlag(s32);
 extern u16 D_801270C0;
-extern void func_800D0C48(s32 a0);
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
@@ -722,8 +719,6 @@ s32 func_80180810(s32 a0) {
     return 0;
 }
 
-extern void func_800D0C48(s32 a0);
-
 #define SHARED_FN func_80180850
 #include "../shared/multi/cls_b4142e5af3b1.h"
 #undef SHARED_FN
@@ -791,8 +786,6 @@ void func_801809D4(void *a0) {
  * extern here is copied verbatim from the TU (ratan2 :246, guess_GetPadPressed :266, func_80013294 :497,
  * guess_g_PlayerActor :55).
  */
-
-extern s32 func_80013294(void *a0, void *a1);
 
 void func_80180A10(s32 a0) {
     extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
@@ -966,8 +959,6 @@ void func_80180FB4(s32 param_1) {
 void func_80181054(void *a0) {
     D_80188B60[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 extern u8 D_80184C4C[];
 
@@ -1208,7 +1199,6 @@ s32 func_801817CC(void) {
  * which is the cast-at-use-site form: an s32 parameter narrowed at the call.
  */
 
-extern void func_80013F3C(s32 a0);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_801817D4(s32 a0, void *a1, void *a2) {

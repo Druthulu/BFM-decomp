@@ -21,7 +21,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
 extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
-extern s32 func_80013294(void *a0, void *a1);
 
 void func_801458E0(void) {
 }
@@ -1657,7 +1656,6 @@ void func_8014CBE8(void) {
 // func_8014D820, so that macro in engine_core.h needs the §85 return-axis widen
 // (already applied). With the `Ent_8014D820` collision gone the TU's cc1 stage is clean.
 
-extern s32 func_80012A60(s32 a0, s32 a1);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 s32 func_8014D820(s32 a0, u16 *a1, u16 *a2x)
 {
@@ -2463,9 +2461,6 @@ void func_80152370(void *a0) {
 
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (67 ins)
-
-extern s32 func_80012A60(s32 a0, s32 a1);
-extern void func_8001382C(s32 a0, void *a1, void *a2);
 
 void func_801523F4(s32 arg0)
 {

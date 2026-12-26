@@ -7,13 +7,6 @@ s32 aF801376E8(int a0, int a1) __asm__("guess_OpenTextWindowCenteredAt");
 s32 aF801376E8(int a0, int a1)
 {
     extern struct S8013A0A4 guess_g_TextBoxes[]; // Names ledger: config/names.tsv guess_g_TextBoxes
-    extern u8 D_801269FD;
-    extern u16 D_80126A14[];
-    extern s16 D_80126A1C;
-    extern s16 D_80126A20;
-    extern s16 D_80126A22;
-    extern s16 D_80126A24;
-    extern u16 D_80126A26;
     u16 *p = (u16 *)a1;
     s32 obj = (s32)guess_g_TextBoxes;
     func_801377B4(a0, 0x6200, obj);

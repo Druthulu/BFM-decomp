@@ -6,9 +6,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
  /* 0x1C */
  /* 0x1D0 */
-extern void func_80017E68(void *a0, void *a1);
-extern void guess_AddPolyG4(void *a0, void *a1);
-extern void func_80017DC4(void *a0, void *a1);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
@@ -314,9 +311,6 @@ void func_80189F24(void *a0)
 
 
 void func_80189FF0(void *a0) {
-    extern void func_80017DC4(void *a0, void *a1);
-    extern void func_80017E68(void *a0, void *a1);
-    extern void guess_AddPolyG4(void *a0, void *a1);
 
     u8 buf[0x60];
     u8 *p;

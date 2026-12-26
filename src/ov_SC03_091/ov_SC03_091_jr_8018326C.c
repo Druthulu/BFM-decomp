@@ -1174,8 +1174,6 @@ void func_801858C4(void *a0) {
 
 #include "common.h"
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80185900(s32 param_1)
 {
     s32 obj;
@@ -1586,8 +1584,6 @@ void func_80186404(void *a0) {
  * — the same alternating pattern (-,-,+,-,-,+,+,+) as the sibling's mod-12/0x18
  * block, just re-keyed to mod-8/0x10.
  */
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80186440(s32 param_1) {
 
@@ -3241,8 +3237,6 @@ void func_80188F04(s32 a0)
  *    the HImode load (result is truncated), then the signed compare must materialize the
  *    sign extension of the just-stored register.
  */
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80188F98(void *a0) {
 

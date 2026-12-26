@@ -1,10 +1,5 @@
 /* func_8014E048 — shared body (overlay slot 0x80128158, h_exact eab8167e). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3);
-extern s32 func_80133784(s32 a0, SVECTOR *a1, SVECTOR *a2);
-extern s32 func_80012A60(s32 a0, s32 a1);
-extern s32 ratan2(s32 a0, s32 a1);
-extern SVECTOR guess_g_BoxHitNormalX;   /* canonical TU type (engine_core) — read via *(u16*) cast */ // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
 s32 func_8014E048(Unkstruct_80126B58 *param_1, u16 * param_2, u16 * param_3)
 {

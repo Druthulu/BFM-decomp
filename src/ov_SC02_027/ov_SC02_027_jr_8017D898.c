@@ -16,10 +16,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern u16 D_801270C0;
-extern void func_800D0C48(s32 a0);
-extern void func_80017E68(void *a0, void *a1);
-extern void guess_AddPolyG4(void *a0, void *a1);
-extern void func_80017DC4(void *a0, void *a1);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
@@ -175,7 +171,6 @@ s32 func_8017EA30(s32 a0) {
 
 
 /* func_8017EA70 (ov_SC02_027): countdown@0x28 trigger — hud msgs 0x1C/0x1D, FAE0 gate, D0C48/D1E28, counter@0x15++ */
-extern void func_800D0C48(s32 a0);
 
 s32 func_8017EA70(void *a0) {
     s32 cnt;
@@ -203,8 +198,6 @@ s32 func_8017EA70(void *a0) {
 void func_8017EB1C(void *a0) {
     D_8018F058[((Dst *)a0)->unk15]();
 }
-
-extern void func_800D0C48(s32 a0);
 
 s32 func_8017EB58(void *a0) {
     s32 v0;
@@ -237,8 +230,6 @@ s32 func_8017EC2C(s32 a0) {
     return 0;
 }
 
-extern void func_800D0C48(s32 a0);
-
 #define SHARED_FN func_8017EC6C
 #include "../shared/ov/cls_7f0f0275d983.h"
 #undef SHARED_FN
@@ -246,8 +237,6 @@ extern void func_800D0C48(s32 a0);
 void func_8017ED04(void *a0) {
     D_8018F070[((Dst *)a0)->unk15]();
 }
-
-extern void func_800D0C48(s32 a0);
 
 #define SHARED_FN func_8017ED40
 #include "../shared/ov/cls_7f0f0275d983.h"
@@ -1623,8 +1612,6 @@ void func_80181858(void *a0) {
     D_8018F470[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80181894(s32 a0)
 {
     s32 s2;
@@ -1693,8 +1680,6 @@ void func_80181A54(s32 param_1) {
 void func_80181AE4(void *a0) {
     D_8018F49C[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80181B20(s32 a0)
 {
@@ -1865,7 +1850,6 @@ Lend:
  * hint only (law 1) — none of its per-location symbols are reused here. */
 
 extern s32 guess_TestGameFlag(s32 a0);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 /* idx = *(s16*)(a0+0x70): lhu direct load, 2-byte stride -> u16 table */
 
@@ -1978,8 +1962,6 @@ s32 func_80182204(u8 *a0)
  * unaligned block-move path (cookbook §48-C2) for the 0x10..0x18 copy. */
 
 /* 16-byte stride table indexed by *(s16*)(obj+0x70) */
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80182244(void *a0)
 {
@@ -2171,7 +2153,6 @@ void func_801827C8(s32 s0) {
 
 void func_80182868(void *a0)
 {
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
     extern s32 guess_TestGameFlag(s32);
 
     s32 v0;
@@ -2443,8 +2424,6 @@ void func_80182D4C(u8 *a0, u8 *a1, s32 a2)
  * (func_80189B54/func_80189CC4 above, and the note at line ~7524).
  */
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80182E4C(void *a0)
 {
     s32 v0;
@@ -2508,8 +2487,6 @@ s32 arg0;
 
 void func_80182FC0(void) {
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80182FC8(void *a0)
 {
@@ -2908,7 +2885,6 @@ s32 func_80183A88(s32 a0) {
 
 void func_80183ADC(s32 a0)
 {
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
     extern s32 guess_TestGameFlag(s32);
 
     s32 v0;
@@ -4117,8 +4093,6 @@ void func_801863B0(void *a0) {
     D_801AF89C[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_801863EC(s32 a0)
 {
     s32 v0;
@@ -4947,8 +4921,6 @@ void *a0;
  *    the HImode load (result is truncated), then the signed compare must materialize the
  *    sign extension of the just-stored register.
  */
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80187970(void *a0) {
 
@@ -6577,9 +6549,6 @@ void func_8018A150(void *a0)
 
 
 void func_8018A21C(void *a0) {
-    extern void func_80017DC4(void *a0, void *a1);
-    extern void func_80017E68(void *a0, void *a1);
-    extern void guess_AddPolyG4(void *a0, void *a1);
 
     u8 buf[0x60];
     u8 *p;

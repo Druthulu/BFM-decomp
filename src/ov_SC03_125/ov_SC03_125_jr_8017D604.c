@@ -13,12 +13,9 @@ typedef void (*Handler)(struct Entry_8016E95C *);
          /* 16-byte stride array element */
 extern s32 guess_TestGameFlag(s32 arg);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern s32 func_80012A60(s32 a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern u16 D_801270C0;
-extern s32 func_800D0F4C(s32 a0);
-extern void func_800D0C48(s32 a0);
 extern int func_800D0F8C(int a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
@@ -556,8 +553,6 @@ void func_8017EA2C(void *a0) {
 #include "../shared/ov/cls_b79d8a2ab53c.h"
 #undef SHARED_FN
 
-extern s32 func_80012A60(s32 a0, s32 a1);
-
 void func_8017EAA4(void *a0, u8 *a1)
 {
 
@@ -724,8 +719,6 @@ L38:
 #include "../shared/ov/cls_24e73ea873b7.h"
 #undef SHARED_FN
 
-
-extern s32 func_800D0F4C(int);
 #define SHARED_FN func_8017EFEC
 #include "../shared/ov/cls_ca28bbf00f4d.h"
 #undef SHARED_FN
@@ -756,8 +749,6 @@ s32 a0;
         break;
     }
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8017F0F0(void *a0) {
     s32 v0;
@@ -1649,12 +1640,10 @@ void func_80180B98(void *arg0)
 
 
 extern s32 guess_TestGameFlag(s32 arg);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80180CEC(param_1)
 s32 param_1;
 {
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
     s32 v0;
 
     if ((guess_TestGameFlag(0xF0) & 0xFF) == 0) {
@@ -1826,8 +1815,6 @@ void func_80181084(void *a0) {
 #include "../shared/ov/cls_f6dd80a01470.h"
 #undef SHARED_FN
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_801810FC(s32 param_1)
 {
     extern s32 D_80188448;
@@ -1863,8 +1850,6 @@ void func_801811E0(void) {
         guess_AllocRenderWorkRecord((s32)&D_80188478);
     }
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8018121C(s32 a0) {
 
@@ -1994,8 +1979,6 @@ void func_801812FC(s32 param_1, s32 param_2)
 #define SHARED_FN func_801815DC
 #include "../shared/ov/cls_40942eba0168.h"
 #undef SHARED_FN
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 s32 func_801815EC(void *a0, void *a1) {
 
@@ -2435,7 +2418,6 @@ void func_8018208C(s32 arg0) {
 /* §37 lever (A): conform to the TU's existing decl verbatim (TU lines 6430 /
  * 6862 both say `void`); the s32 return is recovered by a cast at the call
  * site below. Decl-only change => zero bytes move. */
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80182094(s32 a0) {
 
@@ -2513,8 +2495,6 @@ void func_8018211C(s32 a0) {
 
     D_801A6A68[CAST_SIGN(u16, a0, 0x2)](a0);
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_801822F4(s32 a0) {
 

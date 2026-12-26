@@ -1,12 +1,6 @@
 /* func_80146750 — shared body (overlay slot 0x80128158, h_exact ee236ac9). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern unsigned short D_8011FD10;
 extern int D_8011FA1C; extern Ent_80164930_80164930 aD8011F9D0[0x14] __asm__("D_8011F9D0");
-extern unsigned short D_8011F9D6;
-extern unsigned short D_8011F9DA;
-extern unsigned short D_8011F9DE;
-extern int D_8011FA20;
-extern int D_8011FA24;
 unsigned short *func_80146750(D_87298 *a0)
 {
     int a6;

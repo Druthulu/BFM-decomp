@@ -1,19 +1,8 @@
 #include "common.h"
+#include "ov_SC07_006.h"
 
 /* $v0 at exit: result of guess_FreeSmallObject or addiu $v0, $v0, 0x1 at ov_SC07_006:0x8016AE34; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x2A4, ov_SC07_006 objdump */
 s32 func_8016AB6C(s32 arg0) {
-
-    extern u32 guess_IntToBcd(s32 a0, s32 a1);
-    extern s32 guess_SjisToGlyphCodes(void *a0, void *a1);
-    extern void func_8001CE28(Unkstruct_800B5BD8 *a0, void *a1);
-    extern s32 rand(void);
-    extern void *guess_AllocSpriteObject(void);
-    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-    extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
-    extern u8 D_8018D538[];
-    extern u8 D_801F5310[];
-    extern u8 D_8018D548[];
-    extern u8 D_801F5338[];
 
     SVec_8016AB6C sp10;
     SVec_8016AB6C sp18;

@@ -1,7 +1,5 @@
 /* func_8014FD54 — shared body (overlay slot 0x80128158, h_exact dd6c8313). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void func_80149290(Unkstruct_80126B58 *a0);
-extern s32 func_80133784(s32 a0, SVECTOR *a1, SVECTOR *a2);
 int func_8014FD54(int param_1)
 {
     short buf1[3];

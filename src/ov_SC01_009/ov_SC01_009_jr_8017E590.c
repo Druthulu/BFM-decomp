@@ -7,7 +7,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern void func_800D0C48(s32 a0);
 extern int func_800D0F8C(int a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
@@ -913,8 +912,6 @@ s32 func_8017F900(void *a0) {
 #include "../shared/ov/cls_6d5fe18225c6.h"
 #undef SHARED_FN
 
-
-extern void func_800D0C48(s32 arg);
 #define SHARED_FN func_8017F9F4
 #include "../shared/ov/cls_42ed21e35548.h"
 #undef SHARED_FN
@@ -922,7 +919,6 @@ extern void func_800D0C48(s32 arg);
 
 void func_8017FA14(s32 a0)
 {
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
     s16 arr[4];
     s32 t;
@@ -1148,7 +1144,6 @@ s32 func_8017FED8(s32 a0) {
  * D_801F32DC loads come out in the target's symbol order (match_one's mask cannot see this). */
 s32 func_8017FFD0(s32 param_1)
 {
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
     /* law 2: the TU (func_8017FA14) declares this void; it returns a value here, so go
      * through a cast function pointer exactly as that neighbour does for guess_AllocModelObject. */
     extern u8 D_801EB39C[];

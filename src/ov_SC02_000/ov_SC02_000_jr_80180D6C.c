@@ -18,7 +18,6 @@ extern unsigned char D_801A648C[];
  *   guess_UpdateActorModelMatrix  -> host:3053   guess_ClearVelocityAndSetGravity -> host:3054   guess_StartActorSequence -> host:3084
  *   func_801803B0  -> host:3056 (void)  func_801803D0 -> host:3063   rand -> host:3090
  *   func_80143970  -> shared DEFINE_func_80143970 canonical (engine_core.h:3881) s32(s32) */
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80180D6C(s32 param_1) {
 

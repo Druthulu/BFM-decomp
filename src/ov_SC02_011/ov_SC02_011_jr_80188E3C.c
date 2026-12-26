@@ -530,7 +530,6 @@ void func_80189B28(void *a0) {
 
 
 extern s32 guess_TestGameFlag(s32 arg);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80189B64(s32 a0) {
     extern u8 D_8019105C[];
@@ -1734,7 +1733,6 @@ void func_8018B2C4(s32 a0) {
  * which is the cast-at-use-site form: an s32 parameter narrowed at the call.
  */
 
-extern void func_80013F3C(s32 a0);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_8018B5A8(s32 a0, void *a1, void *a2) {
@@ -2344,8 +2342,6 @@ void func_8018C47C(s32 s0) {
 
 
 #include "common.h"
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8018C534(int param_1)
 {
@@ -3776,8 +3772,6 @@ void func_8018E4BC(void *a0) {
 
 #include "common.h"
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_8018E4F8(void *a0)
 {
     s32 buf[8];
@@ -3966,7 +3960,6 @@ void func_8018E780(s32 param_1)
  *   declaration anywhere in src/ or include/.
  */
 extern void RotTransSV(void *a0, void *a1, void *a2);
-extern void guess_AddPolyG4(void *a0, void *a1);
 
           /* 0x08 */
           /* 0x10 */
@@ -4077,9 +4070,6 @@ void func_8018E8A0(void *a0)
 void func_8018EBEC(void *a0) {
     D_801DF89C[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
-
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8018EC28(void *a0)
 {
@@ -4431,8 +4421,6 @@ s32 func_8018F488(s32 a0, s32 a1) {
     return (s32)guess_SpawnActorNoArg(0x85, a0);
 }
 
-extern void func_80017DC4(void *a0, void *a1);
-extern void func_80017E68(void *a0, void *a1);
 extern void func_800D23D0(void *a0);
 
 // @class: regalloc-order
@@ -4500,9 +4488,6 @@ s32 func_8018F4B8(s32 param_1) {
     }
     ((Unkstruct_801202A0 *)param_1)->unk2.s = ((Unkstruct_801202A0 *)param_1)->unk2.s + 1;
 }
-
-
-extern void guess_AddPolyG4(void *a0, void *a1);
 
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (168 ins). Keys: (1) pin param->$s1 via `register int self __asm__("$17")=param_1`
@@ -4620,8 +4605,6 @@ void func_8018F99C(void *a0) {
 //   `*(s32*)&in.lo = D_80126B60` then the high short RMW'd `in.hi -= 0x20` (memory lhu/sh, not reg);
 //   (4) order the three global assigns B60,B5C,B64 (B60 first → v0/v1/a2 alloc); (5) explicit
 //   `case 2: break;` after case 3 so gcc emits the `beq $v1,2` test with case1 falling into case3.
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8018F9D8(s32 param_1) {
 
@@ -4753,8 +4736,6 @@ void func_8018FCA8(int param_1)
 // @class: other
 // @unstuck(P36): none — MATCH (expected); 16-bit sh stores via short* casts, s0=param_1 call-crossing
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_8018FDC4(int param_1)
 {
     int v0;
@@ -4829,7 +4810,6 @@ void func_8018FE94(void *a0)
           /* 32B, align 4 */
  /* 8B, align 2 */
 
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
     extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
     Mat32_8018A390_8018FE94 m;               /* sp+0x10 */

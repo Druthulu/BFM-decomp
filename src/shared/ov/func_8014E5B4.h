@@ -2,7 +2,6 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 func_8014E5B4(Unkstruct_80126B58 *a0, void *a1, void *a2)
 {
-    extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
     Unkstruct_801202A0 *p;
     s32 t;
     p = guess_g_ObjectTable;

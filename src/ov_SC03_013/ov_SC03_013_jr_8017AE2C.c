@@ -11,13 +11,10 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern void func_80147364(u16, s32);
-extern s32 func_80012A60(s32 a0, s32 a1);
 extern void func_80147364(u16 a0, s32 a1);
 extern s32 D_80127058;
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-
-extern s32 func_80012A60(s32 a0, s32 a1);
 
 extern s16 D_801AD4B0;
 

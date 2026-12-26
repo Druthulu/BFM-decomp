@@ -11,9 +11,6 @@ s32 a2;
 SVECTOR *a3;
 u16 a4;
 {
-    extern s32 D_80126CD0;
-    extern u16 D_8012693A;
-    extern u16 D_801152B8;
     u16 t;
     if (a0 == 0) {
         return 0;

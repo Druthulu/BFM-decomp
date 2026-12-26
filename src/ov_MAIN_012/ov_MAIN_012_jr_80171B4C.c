@@ -16,7 +16,6 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
 extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 void guess_RequestSound(s32 a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 arg);
-extern void func_80013F3C(s32 a0);
 extern s32 guess_TestGameFlag(s32 a0);
 extern u16 D_80078EA6;
 extern s16 g_PlayerHp[];

@@ -5,8 +5,6 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern void func_8001382C(s32 a0, void *a1, void *a2);
-extern void func_80017DC4(void *a0, void *a1);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8();
@@ -393,8 +391,6 @@ void func_80182460(s32 arg0) {
 
 #include "common.h"
 
-extern void func_8001382C(s32 a0, void *a1, void *a2);
-
 void func_80182564(int param_1, int param_2)
 {
     s16 dx;
@@ -463,8 +459,6 @@ void func_801827B4(s32 a0, void *a1) {
  * D_* data-symbol addresses differ (D_80194DD0/DD8/DE0/DE8 -> D_801A6ECC/
  * ED4/EDC/EE4).
  */
-
-extern void func_80017DC4(void *a0, void *a1);
 
 void func_80182800(void *a0, void *a1, SVECTOR_80182800 *a2, s32 *a3, SVECTOR_80182800 *a4) {
     S16F18 prim;

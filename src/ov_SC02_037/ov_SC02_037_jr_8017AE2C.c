@@ -10,13 +10,11 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern Mat32 D_800AE620;
 extern u8 D_80126B5C;
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern s32 RotTransPers(s32, s32, s32 *, s32 *);
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 extern s32 RotTransPers(s32, s32, s32*, s32*);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
@@ -24,10 +22,8 @@ s32 func_801439C0(Unkstruct_801202A0 *a0);
 void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 void guess_FreeActor(Unkstruct_801202A0 *a0);
 s32 func_8012C098(Unkstruct_801202A0 *param_1);
-extern s32 func_80012A60(s32 a0, s32 a1);
 void func_8012F038(MATRIX *param_1, short *param_2, short *param_3);
 void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-extern s32 func_80013328(s32 a0, s32 a1);
 s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3);
 void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 void func_801578C0(s32 a0);
@@ -42,12 +38,9 @@ void guess_SpawnSmallObjectType2(void *a0, s32 a1);
 void func_80161D20(s32 a0, s32 a1);
 s32 func_801497A8(Unkstruct_80126B58 *a0);
 void func_80149864(void);
-extern void func_800D0C48(s32 a0);
-extern void func_80017DC4(void *a0, void *a1);
 s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 void guess_AddVelocityToPos_4(void *a0);
-extern void guess_AddPolyG4(void *a0, void *a1);
 extern void func_800D23D0(void *a0);
 void func_80168BDC(Unkstruct_8011D030 *param_1, s32 param_2, s32 param_3, s32 param_4);
 extern B16 D_800A5E88;
@@ -59,9 +52,6 @@ extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv gues
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
-
-extern s32 func_80012A60(s32 a0, s32 a1);
-
 
 void func_8017AE2C(s32 param_1) {
 
@@ -873,7 +863,6 @@ void func_8017BFEC(s32 a0) {
  * canonical engine_core.h form of func_8012BD14 is `void func_8012BD14(s32)`
  * (DEFINE_func_8012BD14), so it is declared void and the s32 return is taken
  * through a cast at the call site (idiom 9). */
-extern s32 func_80013328(s32 a0, s32 a1);
 
 void func_8017C378(s32 a0) {
 
@@ -1180,9 +1169,6 @@ void func_8017CD10(void *a0) {
            /* 0x34 */
 
             /* 0x20 */
-
-extern void guess_AddPolyG4(void *a0, void *a1);
-extern void func_80017DC4(void *a0, void *a1);
 
 void func_8017D030(Unkstruct_8011D030 *param_1)
 {
@@ -1795,8 +1781,6 @@ s32 func_8017E858(s32 a0) {
     return 0;
 }
 
-extern void func_800D0C48(s32 a0);
-
 #define SHARED_FN func_8017E898
 #include "../shared/multi/cls_b4142e5af3b1.h"
 #undef SHARED_FN
@@ -2377,8 +2361,6 @@ s32 func_8017F83C(void) {
  *    the HImode load (result is truncated), then the signed compare must materialize the
  *    sign extension of the just-stored register.
  */
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8017F844(void *a0) {
 

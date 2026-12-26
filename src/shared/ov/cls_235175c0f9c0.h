@@ -4,7 +4,6 @@
  * rank 3 src/ov_SC06_032/ov_SC06_032_jr_80182890.c:4271 rejected by type_census --check */
 void SHARED_FN(Unkstruct_801202A0 *a0)
 {
-    extern Blk20_8018AF88 D_800AE620;
     s32 c;
 
     if (a0->unk34.u == 0) {

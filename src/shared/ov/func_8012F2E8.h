@@ -1,6 +1,5 @@
 /* func_8012F2E8 — shared body (overlay slot 0x80128158, h_exact 9b145e50). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void ApplyTransposeMatrixLV(void *a0, void *a1, void *a2);
 void func_8012F2E8(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2) {
     SVECTOR *s0 = a2;
     s32 in[3];

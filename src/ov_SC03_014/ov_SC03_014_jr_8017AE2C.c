@@ -14,16 +14,12 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern void func_80147364(u16, s32);
-extern void func_80013F3C(s32 a0);
-extern s32 func_80012A60(s32 a0, s32 a1);
 extern void func_80147364(u16 a0, s32 a1);
 extern s16 D_80126B36;
 extern s16 D_80126B3A;
 extern s16 D_8011F9C8;
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-
-extern s32 func_80012A60(s32 a0, s32 a1);
 
 extern s16 D_801EAF98;
 
@@ -685,8 +681,6 @@ void func_8017C154(void *a0)
 /* 8, align 2 -> lwl/lwr/swl/swr struct copy */
 /* 4, align 1 -> lwl/lwr/swl/swr */
 
-extern void func_80013F3C(s32 a0);
-
 /* GTE VARIANT `gte_rtv0tr_m`: memory beyond Sony's `gte_rtv0tr` — a scheduling steer, its uses are marked (P36 T5) */
 
 
@@ -1299,8 +1293,6 @@ void func_8017D1E0(void *a0)
 /* provided by the TU (§100): typedef struct { s16 m[3][3]; s16 pad; s32 t[3]; } MATRIX_8017C290; */
 /* provided by the TU (§100): typedef struct { u16 vx, vy, vz, pad; } SVECTOR_8017C290; */
 /* provided by the TU (§100) at L3414: struct PW8017C290 { int w; } packed */
-
-extern void func_80013F3C(s32 a0);
 
 /* provided by the TU (§100): extern SVECTOR_8017C290 D_801EA8C0[4]; */
 /* provided by the TU (§100) at L3424: extern struct PW8017C290 D_801EA8E0; */

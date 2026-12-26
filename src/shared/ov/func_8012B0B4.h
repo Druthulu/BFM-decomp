@@ -1,7 +1,5 @@
 /* func_8012B0B4 — shared body (overlay slot 0x80128158, h_exact fcda221c). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern int rcos(int a0);
-extern int rsin(int a0);
 void func_8012B0B4(unsigned int *param_1, int param_2, int param_3)
 {
     int iVar1, iVar2;

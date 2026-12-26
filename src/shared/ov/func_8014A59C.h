@@ -1,6 +1,5 @@
 /* func_8014A59C — shared body (overlay slot 0x80128158, h_exact ab964bfa). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern u8 D_80078EBF;
 extern s32 guess_TestGameFlag(s32 arg);
 void func_8014A59C(Unkstruct_80126B58 *a0) {
     s32 r;

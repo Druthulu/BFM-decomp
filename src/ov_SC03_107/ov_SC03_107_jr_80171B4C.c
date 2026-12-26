@@ -17,7 +17,6 @@ extern M2C_UNK func_800153CC(M2C_UNK, u16, M2C_UNK, M2C_UNK, s32, s32);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 guess_TestGameFlag(s32 arg);
-extern void func_80013F3C(s32 a0);
 void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 s32 func_8012EF70(s32 a0, Vec3s *a1);
 extern s32 guess_TestGameFlag(s32 a0);

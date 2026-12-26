@@ -9,11 +9,8 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
-extern s32 func_80013294(void *a0, void *a1);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s32 guess_TestGameFlag(s32);
-extern s32 func_800D0F4C(s32 a0);
-extern void func_800D0C48(s32 a0);
 extern s32 D_80127058;
 extern int func_800D0F8C(int a0);
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
@@ -65,8 +62,6 @@ void func_8017D868(void *a0) {
 }
 
 #include "../shared/ov/func_8017D8A4__ffcc5558.h"
-
-extern void func_800D0C48(s32 a0);
 
 #define SHARED_FN func_8017D8E4
 #include "../shared/multi/cls_b4142e5af3b1.h"
@@ -195,8 +190,6 @@ void func_8017DCDC(s32 arg0)
 void func_8017DD5C(void *a0) {
     D_80184C64[((Unkstruct_80126B58 *)a0)->unk216]();
 }
-
-extern s32 func_800D0F4C(s32);
 
 void func_8017DD98(s32 a0) {
     s32 *ptr;
@@ -387,8 +380,6 @@ void func_8017E388(void *a0) {
 
 extern SVECTOR_8016E7C8 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 extern u16 D_80126942;
-
-extern s32 func_80013294(void *a0, void *a1);
 
 void func_8017E3C4(s32 arg0) {
     SVECTOR_8016E7C8 sp10;
@@ -808,7 +799,6 @@ void func_8017EF9C(void *a0) {
 
 
 extern s32 guess_TestGameFlag(s32 arg);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8017F0A0(void *a0)
 {

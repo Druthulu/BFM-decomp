@@ -14,10 +14,8 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern void func_80013F3C(s32 a0);
 extern u8 D_80126B5C;
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
-extern void func_800D0C48(s32 a0);
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
@@ -294,7 +292,6 @@ void func_8017D2B8(s32 param_1, s32 param_2, s16 *param_3) {
  * which is the cast-at-use-site form: an s32 parameter narrowed at the call.
  */
 
-extern void func_80013F3C(s32 a0);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_8017D76C(s32 a0, void *a1, void *a2) {
@@ -818,7 +815,6 @@ s32 func_8017E2F4(s32 a0, s32 a1) {
 /* --- callees (spelled from asm/ov_SC02_039/nonmatchings/.../func_8017E428.s;
  *      guess_AllocModelObject/CAE4/C810/AD50 reuse the verbatim decls from the
  *      func_8017DE84 block above) --- */
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 /* --- data (raw forms, cast at use site — law 4) --- */
 
@@ -1059,7 +1055,6 @@ void func_8017E910(void *a0)
 #include "common.h"
 
 /* --- callees (spelled from asm/ov_SC02_039/nonmatchings/.../func_8017EA20.s) --- */
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 /* --- data (raw forms, cast at use site — law 4) --- */
 

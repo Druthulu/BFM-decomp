@@ -10,16 +10,10 @@
      /* 0x20 */
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
-extern s32 func_80012A60(s32 a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern void func_800D0C48(s32 a0);
-extern void guess_AddPolyG4(void *a0, void *a1);
-extern void func_80017DC4(void *a0, void *a1);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-
-extern s32 func_80012A60(s32 a0, s32 a1);
 
 extern s16 D_80197CA8;
 
@@ -1352,8 +1346,6 @@ s32 func_80180A74(s32 a0) {
     return 0;
 }
 
-extern void func_800D0C48(s32 a0);
-
 #define SHARED_FN func_80180AB4
 #include "../shared/multi/cls_b4142e5af3b1.h"
 #undef SHARED_FN
@@ -1365,8 +1357,6 @@ extern void func_800D0C48(s32 a0);
 void func_80180B50(void *a0) {
     D_80186300[((Dst *)a0)->unk15]();
 }
-
-extern void func_800D0C48(s32 a0);
 
 s32 func_80180B8C(s32 a0) {
     s32 sp18 = guess_GetStoryProgress();
@@ -1569,10 +1559,6 @@ void func_80181204(s32 a0)
         func_8012C098((void *)a0);
     }
 }
-
-
-extern void guess_AddPolyG4(void *a0, void *a1);
-extern void func_80017DC4(void *a0, void *a1);
 
 void func_801812AC(s32 a0, void *a1, void *a2, s32 a3, s32 a4)
 {

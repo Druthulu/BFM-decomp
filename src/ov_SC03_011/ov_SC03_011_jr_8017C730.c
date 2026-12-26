@@ -15,8 +15,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern s32 func_800D0F4C(s32 a0);
-extern void func_800D0C48(s32 a0);
 extern s32 D_80127058;
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
@@ -470,8 +468,6 @@ s32 func_8017D848(s32 a0) {
     return 0;
 }
 
-extern void func_800D0C48(s32 a0);
-
 s32 func_8017D888(s32 a0) {
     s32 t;
 
@@ -499,7 +495,6 @@ void func_8017D930(void *a0) {
 
 
 extern s32 guess_TestGameFlag(s32 a0);
-extern void func_800D0C48(s32 a0);
 
 s32 func_8017D96C(s32 a0) {
     s32 t;
@@ -744,8 +739,6 @@ void func_8017E0EC(u8 *a0) {
     }
 }
 
-
-extern s32 func_800D0F4C(s32 arg);
     void func_8017E13C(void *a0) {
         func_800D0F4C(0x67);
         ((void (*)(void *))func_80171928)(a0);
@@ -917,8 +910,6 @@ void func_8017E5B8(void) {
 
 
 #include "common.h"
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8017E65C(s32 a0) {
     /* $zero handle: forces the s2 = s1 copy to survive optimize_reg_copy_1
@@ -1887,8 +1878,6 @@ s32 func_801801E0(void *a0, s32 *p) {
 
 #include "common.h"
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80180228(void *a0) {
     s32 s1;
     s32 v0;
@@ -1988,7 +1977,6 @@ void func_801804B8(void) {
 }
 
 extern s32 guess_TestGameFlag(s32 a0);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_801804C0(void *a0) {
     s32 v0;
@@ -2108,8 +2096,6 @@ void func_80180774(void *a0) {
 
 #include "common.h"
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80180830(void *a0) {
 
     void *s0 = a0;
@@ -2196,8 +2182,6 @@ void func_801809CC(void *a0) {
 
 
 #include "common.h"
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80180A10(void *a0) {
     s32 v0;

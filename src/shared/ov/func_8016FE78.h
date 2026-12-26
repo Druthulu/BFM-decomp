@@ -1,8 +1,5 @@
 /* func_8016FE78 — shared body (overlay slot 0x80128158, h_exact f7a5de7a). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void guess_SetVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
-extern s32 func_80171990(Unkstruct_80126B58 *a0);
-extern u16 D_8011F73E;
 s32 func_8016FE78(Unkstruct_80126B58 *a0) {
     { u16 *q = &a0->unkAA.u; *q |= 0x40; }
     if (D_8011F73E != 0) {

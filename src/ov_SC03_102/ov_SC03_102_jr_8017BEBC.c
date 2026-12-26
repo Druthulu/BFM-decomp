@@ -15,7 +15,6 @@ extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern u16 D_801270C0;
-extern void func_800D0C48(s32 a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
@@ -1037,8 +1036,6 @@ s32 func_801802A8(s32 a0) {
     ((Unkstruct_8017CB30 *)a0)->unk15 += 1;
     return 0;
 }
-
-extern void func_800D0C48(s32 a0);
 
 #define SHARED_FN func_801802E8
 #include "../shared/multi/cls_b4142e5af3b1.h"
@@ -2399,8 +2396,6 @@ void func_80182FB8(s32 a0) {
  *    the HImode load (result is truncated), then the signed compare must materialize the
  *    sign extension of the just-stored register.
  */
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80183090(void *a0) {
 

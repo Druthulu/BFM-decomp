@@ -7,12 +7,10 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern s32 func_800D0F4C(s32 a0);
 extern int func_800D0F8C(int a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8();
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void func_80178BF8(void);
 extern void func_80178BF8();   /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2541) */
 extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
@@ -1290,9 +1288,6 @@ void func_8018ACF0(void)
     }
 }
 
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
     void func_8018ADAC(void *a0) {
         s32 v0;
         u16 val;
@@ -1393,7 +1388,6 @@ void func_8018AE9C(u8 *arg0)
 #include "../shared/ov/cls_b0084cd9524d.h"
 #undef SHARED_FN
 
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
     void func_8018B088(s32 a0) {
         s32 v0;
         v0 = ((s32 (*)(void))guess_AllocModelObject)();
@@ -1430,8 +1424,6 @@ void func_8018B148(s32 a0) {
     ((Unkstruct_80126B58 *)a0)->unk2.u = 1;
     return;
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8018B1EC(void *a0) {
     s32 v0;
@@ -1909,8 +1901,6 @@ s32 func_8018BEE0(void *a0)
         ((void (*)(s32, s32))func_801849B8)((int)arg0, (int)&D_801E6968);
     }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_8018BF78(void *arg0) {
 
     void *s0 = arg0;
@@ -2100,7 +2090,6 @@ void func_8018C2AC(void * arg0) {
         guess_UpdateActorModelMatrix((s32)param_1);
     }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 arg);
 
 void func_8018C3C0(void *arg0) {
@@ -2198,8 +2187,6 @@ s32 aF8018CB18(void *a0)
     func_80178BF8();
     return (s32)func_80172710;
 }
-
-extern s32 func_800D0F4C(s32 a0);
 
 #define SHARED_FN func_8018C5E8
 #include "../shared/ov/cls_2f3c8c78b510.h"

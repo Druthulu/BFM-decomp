@@ -13,13 +13,9 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 extern u8 D_80126B5C;
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern s32 func_800D0F4C(s32 a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s32 func_800D0F4C(s32 arg);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 void func_80180358(Unkstruct_801202A0 *a0);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80180B68(void *a0) {
 
@@ -135,8 +131,6 @@ void func_80180E4C(void *arg0) {
     guess_g_PlayerModelPtr->head.unk10.w.unk12.s = guess_g_PlayerModelPtr->head.unk10.w.unk12.u + r;
 }
 
-extern s32 func_800D0F4C(s32);
-
 void func_80180EA8(void) {
     ((Unkstruct_801202A0 *)D_801A2284)->unkFC.s = 1;
     func_80029514(0x3F2);
@@ -207,8 +201,6 @@ void func_8018107C(s32 arg0) {
     ((Unkstruct_801202A0 *)s0)->unk34.u = ((Unkstruct_801202A0 *)s0)->unk34.u + 1;
     guess_HideObjectModel((u8 *)s0);
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_801810EC(void *a0) {
     s32 v0;

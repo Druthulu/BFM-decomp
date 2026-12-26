@@ -1,9 +1,5 @@
 /* func_80167714 — shared body (overlay slot 0x80128158, h_exact a7f0e3d6). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-extern void guess_PlaySoundUnlessSkipped(s32 arg0);
-extern void func_801670E4(Unkstruct_8011D030 *a0, s32 a1, s32 a2, s32 a3);
-extern s32 rand(void);
 void func_80167714(Unkstruct_8011D030 *param_1) {
     Ent_80164930_80164930 *psVar7;
     s32 iVar2;

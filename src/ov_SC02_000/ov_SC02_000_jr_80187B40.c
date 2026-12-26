@@ -6,17 +6,12 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void func_80017E68(void *a0, void *a1);
 extern void func_800D23D0(void *a0);
-extern void guess_AddPolyG4(void *a0, void *a1);
-extern void func_80017DC4(void *a0, void *a1);
 extern B16 D_800A5E98;
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern u16 D_800B99DC;
 extern u8  guess_g_CameraWsMatrix[]; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 #include "common.h"
 
@@ -437,8 +432,6 @@ s32 func_80188C0C(s32 a0, s16 a1)
 
 #include "common.h"
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80188D54(s32 param_1) {
     s32 v0;
     s32 iVar1;
@@ -763,7 +756,6 @@ void func_80189340(s32 p)
 
 void func_80189750(s32 param_1)
 {
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
     s32 p0;
     s32 iVar1;
     register s32 t __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-copy-merge
@@ -892,9 +884,6 @@ void func_80189A70(s32 *a0)
 #include "common.h"
 #include "../shared/engine_prelude.h"
 
-extern void guess_AddPolyG4(void *a0, void *a1);
-extern void func_80017DC4(void *a0, void *a1);
-
 void func_80189B1C(void *a0, Range_80189B1C *a1, void *a2, u32 a3) {
     MATRIX mtx;
     Src_80016C28 buf;
@@ -1014,8 +1003,6 @@ u32 func_80189DB8(u32 param_1, u32 param_2)
 //   `*(s32*)&in.lo = D_80126B60` then the high short RMW'd `in.hi -= 0x20` (memory lhu/sh, not reg);
 //   (4) order the three global assigns B60,B5C,B64 (B60 first → v0/v1/a2 alloc); (5) explicit
 //   `case 2: break;` after case 3 so gcc emits the `beq $v1,2` test with case1 falling into case3.
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80189E58(s32 param_1) {
 
@@ -1146,8 +1133,6 @@ void func_8018A128(int param_1)
 
 // @class: other
 // @unstuck(P36): none — MATCH (expected); 16-bit sh stores via short* casts, s0=param_1 call-crossing
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8018A244(int param_1)
 {
@@ -1322,8 +1307,6 @@ s32 func_8018A660(s32 a0, s32 a1) {
     return (s32)guess_SpawnActorNoArg(0x85, a0);
 }
 
-extern void func_80017DC4(void *a0, void *a1);
-extern void func_80017E68(void *a0, void *a1);
 extern void func_800D23D0(void *a0);
 
 // @class: regalloc-order
@@ -1389,9 +1372,6 @@ s32 func_8018A690(s32 param_1) {
     }
     ((Unkstruct_801202A0 *)param_1)->unk2.s = ((Unkstruct_801202A0 *)param_1)->unk2.s + 1;
 }
-
-
-extern void guess_AddPolyG4(void *a0, void *a1);
 
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (168 ins). Keys: (1) pin param->$s1 via `register int self __asm__("$17")=param_1`

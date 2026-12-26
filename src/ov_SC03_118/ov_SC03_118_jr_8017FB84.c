@@ -16,7 +16,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s32 guess_TestGameFlag(s32);
-extern void func_800D0C48(s32 a0);
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
@@ -747,8 +746,6 @@ s32 func_801818E8(s32 a0) {
     return 0;
 }
 
-extern void func_800D0C48(s32 a0);
-
 #define SHARED_FN func_80181928
 #include "../shared/multi/cls_b4142e5af3b1.h"
 #undef SHARED_FN
@@ -1186,8 +1183,6 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 #include "../shared/ov/cls_44c3d3f71117.h"
 #undef SHARED_FN
 
-
-extern void func_800D0C48(s32 arg);
 #define SHARED_FN func_801828E4
 #include "../shared/ov/cls_42ed21e35548.h"
 #undef SHARED_FN
@@ -1234,7 +1229,6 @@ void func_80182998(int param_1)
 #undef SHARED_FN
 
 extern s32 guess_TestGameFlag(s32 arg);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80182A34(a0)
 void *a0;

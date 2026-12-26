@@ -372,8 +372,6 @@ void func_801828B0(void *a0) {
     D_80199EF8[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_801828EC(s32 param_1)
 {
     s32 v0;
@@ -780,8 +778,6 @@ void func_801833F0(void *a0) {
  * — the same alternating pattern (-,-,+,-,-,+,+,+) as the sibling's mod-12/0x18
  * block, just re-keyed to mod-8/0x10.
  */
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8018342C(s32 param_1) {
 

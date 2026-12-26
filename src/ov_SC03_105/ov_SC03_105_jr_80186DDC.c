@@ -14,9 +14,7 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u8 D_8012694C;
 extern void RotTransSV(void *a0, void *a1, void *a2);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);    /* TU-authoritative */
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 extern u8 D_8018EDF4[];
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
@@ -303,8 +301,6 @@ void func_8018774C(void *a0) {
 #include "../shared/ov/cls_6ce6d659ba60.h"
 #undef SHARED_FN
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_801877C4(s32 a0) {
     s32 v0;
     v0 = ((s32 (*)(void))guess_AllocModelObject)();
@@ -327,8 +323,6 @@ void func_8018784C(void *a0) {
     D_8018F194[((Unkstruct_801202A0 *)a0)->unk2.u]();
     func_80187F7C();
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80187890(void *arg0) {
     s32 t;
@@ -580,8 +574,6 @@ void func_80187F7C(void) {
 void func_80188040(void *a0) {
     D_8018F19C[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8018807C(s32 a0) {
     s32 obj;
@@ -1281,8 +1273,6 @@ s32 func_80189308(void *a0, s32 *p) {
 
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80189350(int param_1)
 {

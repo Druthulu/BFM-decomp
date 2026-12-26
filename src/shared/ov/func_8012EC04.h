@@ -1,6 +1,5 @@
 /* func_8012EC04 — shared body (overlay slot 0x80128158, h_exact 32bb75a9). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, MATRIX *param_3)
 {
     struct { s16 h[8]; } buf;

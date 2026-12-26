@@ -15,14 +15,11 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern s32 func_80012A60(s32 a0, s32 a1);
 extern u8 D_80126B5C;
 extern s32 guess_TestGameFlag(s32 a0);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32);
 extern u16 D_801270C0;
-extern void func_80013E94(void *a0, void *a1);
-extern void func_800D0C48(s32 a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8();
@@ -460,8 +457,6 @@ s32 func_8017E558(s32 param_1)
 #define SHARED_FN func_8017E698
 #include "../shared/ov/cls_6cd03b3b44a9.h"
 #undef SHARED_FN
-
-extern void func_800D0C48(s32 a0);
 
 #define SHARED_FN func_8017E6EC
 #include "../shared/ov/cls_fe1bd6a0c89e.h"
@@ -973,7 +968,6 @@ void func_8017F818(void *a0, s32 a1, s32 a2, s32 a3) {
 
 
 extern void func_800139C8(s32 a0, void *a1, void *a2);
-extern void func_80013E94(void *a0, void *a1);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
 void func_8017F990(s32 arg0, s32 arg1) {
@@ -1197,8 +1191,6 @@ void func_801800B8(void *arg0) {
     func_80180220((s32)arg0, (s32)&D_801274E8);
 }
 
-extern s32 func_80012A60(s32 a0, s32 a1);
-
 void func_801800E0(void *a0, u8 *a1)
 {
 
@@ -1379,7 +1371,6 @@ void func_80180644(s32 arg0)
 
 
 void func_8018069C(s32 a0) {
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
     s32 s1;
     s32 t;
@@ -2003,7 +1994,6 @@ void func_80181840(void *arg0) {
 
 
 void func_801818D0(void *a0) {
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
     s32 t1;
     s32 t2;
@@ -2432,7 +2422,6 @@ void func_8018251C(void *param_1) {
 
 
 extern s32  guess_TestGameFlag(s32 a0);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_801825C8(void *arg0) {
 
@@ -3130,8 +3119,6 @@ void func_8018399C(void *a0) {
     D_801A1088[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_801839D8(s32 a0) {
 
     s32 v0;
@@ -3162,8 +3149,6 @@ void func_80183ABC(void) {
         guess_AllocRenderWorkRecord((s32)&D_801A1090);
     }
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80183AF8(void *a0) {
 
@@ -3430,8 +3415,6 @@ void func_80184118(void *a0) {
 #define SHARED_FN func_80184190
 #include "../shared/ov/cls_40942eba0168.h"
 #undef SHARED_FN
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 s32 func_801841A0(void *a0, void *a1) {
 
@@ -3875,7 +3858,6 @@ void func_80184C40(void) {
 /* §37 lever (A): conform to the TU's existing decl verbatim (TU lines 6430 /
  * 6862 both say `void`); the s32 return is recovered by a cast at the call
  * site below. Decl-only change => zero bytes move. */
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80184C48(s32 a0) {
 
@@ -3953,8 +3935,6 @@ void func_80184CD0(s32 a0) {
 
     D_801E0524[CAST_SIGN(u16, a0, 0x2)](a0);
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80184EA8(s32 a0) {
 

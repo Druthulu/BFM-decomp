@@ -16,19 +16,12 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern void func_80147364(u16, s32);
-extern void func_80013F3C(s32 a0);
 extern void func_80147364(u16 a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 a0);
-extern s32 func_80013328(s32 a0, s32 a1);
 /* canonical TU type (engine_core) — read via *(u16*) cast */
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32);
-extern void func_800D0C48(s32 a0);
-extern Unkstruct_800B5BD8 *func_800D21C4(void *a0, void *a1, s32 a2);
-extern void func_80017E68(void *a0, void *a1);
 extern void func_800D23D0(void *a0);
-extern void guess_AddPolyG4(void *a0, void *a1);
-extern void func_80017DC4(void *a0, void *a1);
 extern int func_800D0F8C(int a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
@@ -788,7 +781,6 @@ void func_8017D1E8(s32 a0) {
  * canonical engine_core.h form of func_8012BD14 is `void func_8012BD14(s32)`
  * (DEFINE_func_8012BD14), so it is declared void and the s32 return is taken
  * through a cast at the call site (idiom 9). */
-extern s32 func_80013328(s32 a0, s32 a1);
 
 void func_8017D574(s32 a0) {
 
@@ -976,7 +968,6 @@ void func_8017DAB4(void *a0) {
 #include "../shared/ov/cls_0dc7d970a3a5.h"
 #undef SHARED_FN
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void func_800D23D0(void *a0);
 
 void func_8017DCB0(s32 a0) {
@@ -1104,10 +1095,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
            /* 0x34 */
 
             /* 0x20 */
-
-extern void guess_AddPolyG4(void *a0, void *a1);
-extern void func_80017DC4(void *a0, void *a1);
-extern void func_80017E68(void *a0, void *a1);
 
 void func_8017E22C(Unkstruct_8011D030 *param_1)
 {
@@ -1332,9 +1319,6 @@ void func_8017EBBC(s32 param_1)
 void func_8017EC70(void *a0) {
     D_8018C074[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
-
-
-extern Unkstruct_800B5BD8 *func_800D21C4(void *a0, void *a1, s32 a2);
 
 void func_8017ECAC(s32 a0) {
     s32 a1;
@@ -1568,9 +1552,6 @@ void func_8017F534(s32 arg0) {
 
  /* 0x20 bytes, align 4 */
 
-extern void func_80017DC4(void *a0, void *a1);
-extern void func_80017E68(void *a0, void *a1);
-
 void func_8017F55C(s32 a0, s32 a1)
 {
     s32 p;
@@ -1719,8 +1700,6 @@ s32 func_8017F94C(s32 a0) {
     ((Unkstruct_8017CB30 *)a0)->unk15 += 1;
     return 0;
 }
-
-extern void func_800D0C48(s32 a0);
 
 #define SHARED_FN func_8017F98C
 #include "../shared/multi/cls_b4142e5af3b1.h"
@@ -2564,8 +2543,6 @@ void func_80180E88(s32 param_1) {
    /* 8, align 2 -> lwl/lwr copy */
   /* 0x20 */
     /* 4, align 1 -> lwl/lwr */
-
-extern void func_80013F3C(s32);
 
 void func_80180FEC(int a, s16 *b, M8_801312D0 *c, M8_801312D0 *d,
                    M8_801312D0 *e, M8_801312D0 *f, s16 *g, PW8017E6D8 *h)
@@ -3581,8 +3558,6 @@ void func_80182CBC(s32 a0, void *a1)
  *  guess_InitModelObject(v0, &D_global);" head shape. Cast-call style for guess_AllocModelObject/guess_InitModelObject
  * copied verbatim from those matched siblings. */
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80182D2C(s32 param_1) {
     s32 iVar1;
     s32 i;
@@ -4258,8 +4233,6 @@ void func_80183F24(s32 a0) {
 //   (4) order the three global assigns B60,B5C,B64 (B60 first → v0/v1/a2 alloc); (5) explicit
 //   `case 2: break;` after case 3 so gcc emits the `beq $v1,2` test with case1 falling into case3.
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80183FE8(s32 param_1) {
 
     extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
@@ -4392,8 +4365,6 @@ void func_801842B8(int param_1)
 
 // @class: other
 // @unstuck(P36): none — MATCH (expected); 16-bit sh stores via short* casts, s0=param_1 call-crossing
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_801843D4(int param_1)
 {
@@ -4671,8 +4642,6 @@ void func_80184AA8(void *a0) {
 
 #include "common.h"
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80184B30(s32 param_1) {
     s32 v0;
     s32 s0;
@@ -4817,8 +4786,6 @@ void func_80184E8C(s32 s0) {
     ((Unkstruct_801202A0 *)s0)->unk2.s = 1;
     guess_StartActorSequence(s0, &D_801B14A4);
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80184F44(int param_1)
 {
@@ -6062,8 +6029,6 @@ void func_8018710C(void *a0) {
     }
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80187174(s32 *s0)
 {
     s32 iVar2;
@@ -6163,7 +6128,6 @@ skip_update:
 
 void func_8018739C(s32 a0, void *a1, s32 a2)
 {
-    extern void guess_AddPolyG4(void *a0, void *a1);   /* canon, TU line 1761 */
     extern void func_801878B0(s32 a0, Rec_801AD1B8 *a1, s32 a2, MATRIX *a3);
     MATRIX m;               /* sp+0x10 */
     Src_80016C28 pkt;
@@ -6258,7 +6222,6 @@ void func_80187604(s32 a0, s32 a1, s32 a2)
          /* 0x34 */
 
     extern void func_801878B0(s32 a0, Rec_801AD1B8 *a1, s32 a2, void *a3);
-    extern void guess_AddPolyG4(void *a0, void *a1);
     extern u8 D_8018B4D8[];
 
     u8 mtx[0x20];

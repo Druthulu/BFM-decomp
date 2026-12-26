@@ -1,9 +1,5 @@
 /* func_80171FFC — shared body (overlay slot 0x80128158, h_exact 9aea5b9c). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 func_8017248C(Unkstruct_80126B58 *, SVECTOR *);
-extern s32 ratan2(s32, s32);
-extern void func_80172170(Unkstruct_80126B58 *a0, s32 a1);
-extern void guess_ClearMoveVector(void *);
 s32 func_80171FFC(Unkstruct_80126B58 *a0, short *a1, s32 a2)
 {
     s32 r;

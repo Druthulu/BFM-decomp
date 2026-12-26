@@ -18,7 +18,6 @@ s32 func_801439C0(Unkstruct_801202A0 *a0);
 void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 void guess_FreeActor(Unkstruct_801202A0 *a0);
 s32 func_8012C098(Unkstruct_801202A0 *param_1);
-extern void func_80013F3C(s32 a0);
 void func_8012F038(MATRIX *param_1, short *param_2, short *param_3);
 void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern s32 guess_TestGameFlag(s32 a0);
@@ -38,13 +37,9 @@ void guess_SpawnSmallObjectType2(void *a0, s32 a1);
 void func_80161D20(s32 a0, s32 a1);
 s32 func_801497A8(Unkstruct_80126B58 *a0);
 void func_80149864(void);
-extern void func_80017DC4(void *a0, void *a1);
 s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 void guess_AddVelocityToPos_4(void *a0);
-extern Unkstruct_800B5BD8 *func_800D21C4(void *a0, void *a1, s32 a2);
-extern void func_800D1FC8(s32 a0, s32 a1);
-extern void guess_AddPolyG4(void *a0, void *a1);
 extern void func_800D23D0(void *a0);
 void func_80168BDC(Unkstruct_8011D030 *param_1, s32 param_2, s32 param_3, s32 param_4);
 
@@ -503,8 +498,6 @@ void func_8016BFA8(s32 a0, s32 a1, s32 a2, s32 a3) {
     func_8016BFD0(a0, a1, a2, a3, &D_801C8A78);
 }
 
-extern void func_80013F3C(s32 a0);
-
 // @class: struct
 // @unstuck(P36): none — MATCH (95 ins). Keys: (1) 4-byte unaligned copies via `struct{char b[4];}`
 //   assignment -> lwl/lwr/swl/swr with reload; (2) 0x40-byte stack buffer `buf` (Mtx padded to
@@ -806,9 +799,6 @@ void func_8016C998(s32 param_1)
 #include "../shared/ov/cls_c2002c8cd1ca.h"
 #undef SHARED_FN
 
-
-
-extern void guess_AddPolyG4(void *a0, void *a1);
 short func_8016CBC0(void)
 {
 
@@ -1245,9 +1235,6 @@ s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 #include "../shared/ov/cls_389779e86bfc.h"
 #undef SHARED_FN
 
-
-extern void func_800D1FC8(s32 a0, s32 a1);
-extern Unkstruct_800B5BD8 *func_800D21C4(void *a0, void *a1, s32 a2);
 extern void func_800D23D0(void *a0);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
@@ -1466,10 +1453,6 @@ void func_8016E728(u8 *a0) {
 }
 
 #include "../shared/ov/func_8016E778.h"
-
-
-extern void func_80017DC4(void *a0, void *a1);
-
 
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (74 ins); register pin $s2 forces &prim into a saved reg (§17)

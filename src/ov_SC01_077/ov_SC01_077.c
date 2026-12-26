@@ -2204,7 +2204,6 @@ void func_80141874(void) {
 //       D_8011515C is `u8` (halfword store -> `*(u16*)&D_8011515C`), guess_TestGameFlag is `s32(s32)`. Do not
 //       redeclare these — the shared DEFINE macros already provide them (conflicting-types hard error).
 
-extern void func_800D24A0(int);
 extern u16 guess_g_MenuSwapSlot; // Names ledger: config/names.tsv guess_g_MenuSwapSlot
 extern void *D_801D95CC;
 

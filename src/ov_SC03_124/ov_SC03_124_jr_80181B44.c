@@ -11,7 +11,6 @@ extern int func_800D0F8C(int a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8();
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void func_80178BF8();      /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2539) */
 
 /* ov_SC04_018 :: func_80181B44  — actor state machine, jump-table switch on the
@@ -876,9 +875,6 @@ void func_801832A8(void)
     }
 }
 
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
     void func_80183364(void *a0) {
         s32 v0;
         u16 val;
@@ -979,7 +975,6 @@ void func_80183454(u8 *arg0)
 #include "../shared/ov/cls_b0084cd9524d.h"
 #undef SHARED_FN
 
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
     void func_80183640(s32 a0) {
         s32 v0;
         v0 = ((s32 (*)(void))guess_AllocModelObject)();
@@ -1020,8 +1015,6 @@ void func_80183700(s32 a0) {
     return;
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_801837A4(s32 a0) {
     s32 v0;
 
@@ -1043,8 +1036,6 @@ void func_801837A4(s32 a0) {
 void func_8018381C(void *a0) {
     D_80190700[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80183858(s32 arg0) {
     s32 v0 = ((s32 (*)(s32))guess_AllocModelObject)(arg0);
@@ -1336,8 +1327,6 @@ void func_80183E38(void)
 #define SHARED_FN func_80183ED4
 #include "../shared/ov/cls_40942eba0168.h"
 #undef SHARED_FN
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 s32 func_80183EE4(void *a0, void *a1) {
 
@@ -1778,7 +1767,6 @@ void func_80184984(void) {
 /* §37 lever (A): conform to the TU's existing decl verbatim (TU lines 6430 /
  * 6862 both say `void`); the s32 return is recovered by a cast at the call
  * site below. Decl-only change => zero bytes move. */
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8018498C(s32 a0) {
 
@@ -1856,8 +1844,6 @@ void func_80184A14(s32 a0) {
 
     D_801BC160[CAST_SIGN(u16, a0, 0x2)](a0);
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80184BEC(s32 a0) {
 

@@ -5,10 +5,7 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern void func_80013F3C(s32 a0);
-extern s32 func_80013294(void *a0, void *a1);
 extern s16 guess_g_BackgroundLayerPriority[]; // Names ledger: config/names.tsv guess_g_BackgroundLayerPriority
-extern void func_800D0C48(s32 a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_StoredViewPointX
@@ -801,7 +798,6 @@ void func_8017E97C(void *a0) {
  * engine_types.h, so the bank driver strips this local copy; match_one's standalone
  * compile cannot see that header, hence the restatement. */
 
-extern s32 func_80013294(void *a0, void *a1);
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_8017E9B8(void *a0) {
@@ -931,8 +927,6 @@ void func_8017ED28(void *a0) {
 
 #include "common.h"
 
-extern void func_80013F3C(s32 a0);
-
 void func_8017EDF8(s32 param_1, s32 param_2)
 {
     MTX_EDF8 mtx;
@@ -1017,8 +1011,6 @@ s32 func_8017F0FC(u8 *a0) {
         a0[0x15] += 1;
         return 0;
     }
-
-extern void func_800D0C48(s32 a0);
 
 s32 func_8017F118(void *a0) {
     s32 v0;
@@ -1932,9 +1924,6 @@ void func_80180D18(s32 a0) {
         ((Unkstruct_80126B58 *)s0)->unk214.u += 1;
     }
 }
-
-
-extern void func_800D0C48(s32 a0);
 
 void func_80180DB8(void *a0) {
     s32 v0;

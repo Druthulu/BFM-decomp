@@ -1,7 +1,5 @@
 /* func_8014A3E0 — shared body (overlay slot 0x80128158, h_exact 2b0c6f41). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern SVECTOR D_801152B0;
-extern s16 D_801152B4;
 s32 func_8014A3E0(Unkstruct_80126B58 *a0) {
     s32 sp[4];
     sp[0] = a0->unk10.s.hi * D_801152B0.vx;

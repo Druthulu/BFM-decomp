@@ -15,7 +15,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern void func_800D0C48(s32 a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
@@ -155,8 +154,6 @@ s32 func_8017EA48(s32 a0) {
     return 0;
 }
 
-extern void func_800D0C48(s32 a0);
-
 s32 func_8017EA88(a0)
 void *a0;
 {
@@ -185,8 +182,6 @@ void *a0;
 void func_8017EB34(void *a0) {
     D_8018F1B8[((Dst *)a0)->unk15]();
 }
-
-extern void func_800D0C48(s32 a0);
 
 #define SHARED_FN func_8017EB70
 #include "../shared/multi/cls_b4142e5af3b1.h"
@@ -223,8 +218,6 @@ s32 func_8017ED3C(s32 arg0)
 #include "../shared/multi/cls_af99c5b3dbef.h"
 #undef SHARED_FN
 
-extern void func_800D0C48(s32 a0);
-
 #define SHARED_FN func_8017ED80
 #include "../shared/ov/cls_30e9e720d3d3.h"
 #undef SHARED_FN
@@ -236,8 +229,6 @@ extern void func_800D0C48(s32 a0);
 void func_8017EE08(void *a0) {
     D_8018F1E0[((Dst *)a0)->unk15]();
 }
-
-extern void func_800D0C48(s32 a0);
 
 #define SHARED_FN func_8017EE44
 #include "../shared/ov/cls_f9ad7aa5085b.h"
@@ -767,7 +758,6 @@ s32 func_8017FFC8(void) {
  * hint only (law 1) — none of its per-location symbols are reused here. */
 
 extern s32 guess_TestGameFlag(s32 a0);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 /* idx = *(s16*)(a0+0x70): lhu direct load, 2-byte stride -> u16 table */
 
@@ -893,8 +883,6 @@ s32 func_8018030C(u8 *a0)
  * unaligned block-move path (cookbook §48-C2) for the 0x10..0x18 copy. */
 
 /* 16-byte stride table indexed by *(s16*)(obj+0x70) */
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8018034C(void *a0)
 {
@@ -1087,7 +1075,6 @@ void func_801808D0(s32 s0)
 
 void func_80180970(void *a0)
 {
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
     extern s32 guess_TestGameFlag(s32);
 
     s32 v0;
@@ -1359,8 +1346,6 @@ void func_80180E54(u8 *a0, u8 *a1, s32 a2)
  * site, matching the TU's own existing idiom for this exact callee.
  */
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80180F54(void *a0)
 {
     s32 v0;
@@ -1423,8 +1408,6 @@ void func_8018107C(s32 arg0) {
 
 void func_801810C8(s32 arg0) {
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_801810D0(void *a0)
 {
@@ -1798,7 +1781,6 @@ s32 func_80181B90(s32 *a0)
 
 #include "common.h"
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 a0);
 
 void func_80181BE4(void *a0) {

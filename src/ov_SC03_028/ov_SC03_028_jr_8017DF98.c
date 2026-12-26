@@ -7,13 +7,9 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
-extern s32 func_80013294(void *a0, void *a1);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32);
-extern void func_800D0C48(s32 a0);
-extern void func_800D1FC8(s32 a0, s32 a1);
-extern void func_80017DC4(void *a0, void *a1);
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
@@ -481,7 +477,6 @@ void func_8017EFA8(s32 param_1)
     }
 }
 
-extern void func_800D1FC8(s32 a0, s32 a1);
 #define SHARED_FN func_8017F04C
 #include "../shared/ov/cls_389779e86bfc.h"
 #undef SHARED_FN
@@ -588,7 +583,6 @@ void func_8017F278(void *arg0) {
 
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern void func_80017DC4(void *a0, void *a1);
 
 void func_8017F40C(s32 a0, s32 a1) {
     S16F18 prim;
@@ -697,7 +691,6 @@ s32 func_8017F7A4(s32 a0) {
 }
 
 extern s32 guess_TestGameFlag(s32 arg);
-extern void func_800D0C48(s32 a0);
 
 s32 func_8017F7E4(s32 a0) {
     ((void (*)(void))guess_GetStoryProgress)();
@@ -923,8 +916,6 @@ void func_8017FDC0(s32 param_1) {
 #include "common.h"
 
 extern s16 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
-
-extern s32 func_80013294(void*, void*);
 
 void func_8017FE18(s32 param_1) {
     extern SVECTOR aCameraFollowPos __asm__("guess_g_CameraFollowPos"); /* 8-byte copy unit held by the global (T18.c20) */

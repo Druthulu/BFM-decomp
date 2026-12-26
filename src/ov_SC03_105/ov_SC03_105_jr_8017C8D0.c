@@ -21,8 +21,6 @@ extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxH
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32);
-extern void func_800D0C48(s32 a0);
-extern void func_80017DC4(void *a0, void *a1);
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
@@ -185,7 +183,6 @@ void func_8017D994(void *arg0) {
 
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern void func_80017DC4(void *a0, void *a1);
 
 void func_8017DB28(s32 a0, s32 a1) {
 
@@ -950,7 +947,6 @@ void func_8017F1F8(void *a0) {
  *    in-place `w &= 1`, empty-asm fences, `w % 2`, u32 w, copy-in-both-arms, sinking the
  *    copy past the join) -- the fix was never a pin, it was the RTL SHAPE of the copy.
  */
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);    /* TU:4375 (TU-authoritative) */
 
 /* the guess_RotTransSVWithMatrix in/out vectors are read back with `lhu`, so u16 fields (an SVECTOR's
  * s16 vx would emit `lh` and miss by 3 instructions) */
@@ -1312,8 +1308,6 @@ void func_8017FC74(s32 a0) {
 #include "../shared/ov/cls_ea60c87e978a.h"
 #undef SHARED_FN
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_8017FD2C(s32 a0) {
     s32 v0;
     s32 v1;
@@ -1517,8 +1511,6 @@ void func_80180100(void *a0)
         func_80183F84(s0, (void *)D_801BA6AC);
     }
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);    /* TU-authoritative */
 
 void func_801801F8(s32 a0) {
     s32 obj;

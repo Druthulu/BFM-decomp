@@ -1,16 +1,5 @@
 /* func_801575E4 — shared body (overlay slot 0x80128158, h_exact 0e84cbe4). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
-extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
-extern void guess_PlaySoundUnlessSkipped(s32 a0);
-extern void guess_SetWaitTimer_2(void *a0, s32 a1);
-extern void func_80156648(Unkstruct_80126B58 *a0);
-extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32 a0, void *a1, s32 a2, s32 a3);
-extern void func_8014B768(s32 a0, s32 a1);
-extern void guess_PlaySound(u16 arg0);
-extern void guess_NextStep(void *a0);
-extern u8 D_800D4F14[];
-extern s32 D_8011F730;
 void func_801575E4(Unkstruct_80126B58 *a0) {
     s32 v;
     guess_SetTexAnim((s32)a0, 0x15);

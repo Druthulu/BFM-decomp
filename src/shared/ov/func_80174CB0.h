@@ -4,12 +4,6 @@ extern s16 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_Ca
 extern s16 D_80126942;
 extern s16 D_80126944;
 extern s32 func_80012ABC(s32 a0, s32 a1, s32 a2);
-extern s32 guess_EaseToward(s32 a0, s32 a1, s32 a2);
-extern void func_80013F3C(s32 a0);
-extern void func_800123F0(s32 a0, s32 a1);
-extern void func_80012558(s32 a0, s32 a1);
-extern void func_800126C4(s32 a0, s32 a1);
-extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 /* $v0 at exit: lh $v0, 0x3C($sp) at ov_MAIN_012:0x80174E74; no byte-neutral return: `return 0;` moved `lh v1,60(sp)` at +0x1C4, ov_MAIN_012 objdump */
 s32 func_80174CB0(Unkstruct_80126948 *param_1, s32 param_2)
 {

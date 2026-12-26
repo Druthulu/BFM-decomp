@@ -1532,8 +1532,6 @@ void func_80131FDC(void *a0) {
     D_8018380C[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 /* §37 asm-label aliases: D_801837AC is declared in this TU as `void (*[])(void)`
  * (func_80131EEC's dispatch table) — a conflicting type. The 20-byte-stride view
  * below is this function's own. D_801837B0 == D_801837AC + 4 is a SEPARATE
@@ -1566,8 +1564,6 @@ void func_80132018(int param_1)
 
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_801320D8(int param_1)
 {
@@ -1611,8 +1607,6 @@ s32 func_80132144(s32 param_1)
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_801321B0(int param_1)
 {
     int v0;
@@ -1633,8 +1627,6 @@ void func_801321B0(int param_1)
 
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8013221C(int param_1)
 {

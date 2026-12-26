@@ -1,26 +1,7 @@
 /* func_80153E00 — shared body (overlay slot 0x80128158, h_exact d8de78ab). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
-extern s32 D_80127518;
-extern s16 currentLocationId;
 extern s16 D_8011DB0C;
 extern u16 D_8011DB0C_r __asm__("D_8011DB0C");
-extern u16 D_8011F748;
-extern s16 D_8011DB1A;
-extern void func_80149020(Unkstruct_80126B58 *a0);
-extern u16 guess_GetPadPressed(Unkstruct_80126B58 *a0);
-extern s32 func_8014891C(Unkstruct_80126B58 *a0);
-extern s32 guess_IsDownHeld(Unkstruct_80126B58 *a0);
-extern s32 func_801489E8(Unkstruct_80126B58 *a0);
-extern s32 func_80148A48(Unkstruct_80126B58 *a0);
-extern void func_80153C18(void);
-extern void func_8015410C(s32 a0);
-extern void func_80159B3C(void *a0);
-extern void func_80165718(Unkstruct_80126B58 *a0);
-extern void func_8014BC44(Unkstruct_80126B58 *a0, s32 a1);
-extern void guess_SpawnSmallObjectType1DAbove(Unkstruct_80126B58 *a0, s32 a1, s32 a2);
-extern void func_8014B310(void);
-extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32 a0, void *a1, s32 a2, s32 a3);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 void func_80153E00(Unkstruct_80126B58 *param_1) {
     s32 b;

@@ -2,12 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8012CFA8(s32 arg0)
 {
-    extern s32 AddPrim(s32, void *);
     extern s32 RotTransPers(s32, s32 *, s32 *, s32 *);
-    extern void SetPolyF3(void *);
-    extern s32 func_80010A08(s32);
-    extern void SetRotMatrix(void *a0);
-    extern void SetTransMatrix(void *a0);
     extern OtPair_800A651C aD800A651C[] __asm__("D_800A651C");
     extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
     extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex

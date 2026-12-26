@@ -13,17 +13,11 @@ extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern s32 func_80012A60(s32 a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 a0);
-extern s32 func_80013328(s32 a0, s32 a1);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s32 guess_TestGameFlag(s32);
 extern u16 D_801270C0;
-extern void func_800D0C48(s32 a0);
-extern void func_80017E68(void *a0, void *a1);
 extern void func_800D23D0(void *a0);
-extern void guess_AddPolyG4(void *a0, void *a1);
-extern void func_80017DC4(void *a0, void *a1);
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
@@ -31,9 +25,6 @@ extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8();
-
-extern s32 func_80012A60(s32 a0, s32 a1);
-
 
 void func_8017AE2C(s32 param_1) {
 
@@ -941,7 +932,6 @@ void func_8017C3C4(s32 a0) {
  * canonical engine_core.h form of func_8012BD14 is `void func_8012BD14(s32)`
  * (DEFINE_func_8012BD14), so it is declared void and the s32 return is taken
  * through a cast at the call site (idiom 9). */
-extern s32 func_80013328(s32 a0, s32 a1);
 
 void func_8017C750(s32 a0) {
 
@@ -1131,7 +1121,6 @@ void func_8017CC90(void *a0) {
 #include "../shared/ov/cls_0dc7d970a3a5.h"
 #undef SHARED_FN
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void func_800D23D0(void *a0);
 
 void func_8017CE8C(s32 a0) {
@@ -1259,10 +1248,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
            /* 0x34 */
 
             /* 0x20 */
-
-extern void guess_AddPolyG4(void *a0, void *a1);
-extern void func_80017DC4(void *a0, void *a1);
-extern void func_80017E68(void *a0, void *a1);
 
 void func_8017D408(Unkstruct_8011D030 *param_1)
 {
@@ -2145,8 +2130,6 @@ s32 func_8017EDE0(void)
         }
     }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_8017EE6C(s32 a0) {
 
     extern s16 D_80190578;
@@ -2963,8 +2946,6 @@ s32 func_80180F04(s32 a0) {
     return 0;
 }
 
-extern void func_800D0C48(s32 a0);
-
 #define SHARED_FN func_80180F44
 #include "../shared/multi/cls_b4142e5af3b1.h"
 #undef SHARED_FN
@@ -2976,8 +2957,6 @@ extern void func_800D0C48(s32 a0);
 void func_80180FE0(void *a0) {
     D_801907E0[((Dst *)a0)->unk15]();
 }
-
-extern void func_800D0C48(s32 a0);
 
 #define SHARED_FN func_8018101C
 #include "../shared/ov/cls_15acfe8f7b80.h"
@@ -3082,8 +3061,6 @@ s32 func_80181228(s32 param_1)
 void func_80181418(void *a0) {
     D_80190824[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80181454(s32 p) {
     s32 v;
@@ -3318,8 +3295,6 @@ s32 func_80181B08(void *a0, s32 *p) {
 
 
 #include "common.h"
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80181B50(void *a0) {
     s32 s1;
@@ -4242,7 +4217,6 @@ void func_801834F0(s32 a0, void *a1, void *a2) {
 
 void func_80183564(void *arg0)
 {
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
     extern s32  guess_TestGameFlag(s32 arg);
 
     s32 v0;
@@ -4357,8 +4331,6 @@ void func_801837C4(s32 arg0) {
         break;
     }
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80183864(void *a0) {
     s32 v0;
@@ -6275,8 +6247,6 @@ void func_801865E8(void *a0) {
 
 #include "common.h"
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80186624(void *a0)
 {
     s32 buf[8];
@@ -6394,9 +6364,6 @@ void func_801868AC(s32 param_1)
     }
 }
 
-
-extern void guess_AddPolyG4(void *a0, void *a1);
-
           /* 0x08 */
           /* 0x10 */
  /* 0x20 */
@@ -6507,8 +6474,6 @@ void func_801869CC(void *a0)
 void func_80186D18(void *a0) {
     D_801C5C58[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80186D54(void *a0)
 {
@@ -9283,8 +9248,6 @@ void func_8018B740(s32 s0) {
         guess_StartActorSequence(s0, (void *)&D_801E8104);
     }
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8018B7F8(int param_1)
 {

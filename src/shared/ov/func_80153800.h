@@ -1,12 +1,9 @@
 /* func_80153800 — shared body (overlay slot 0x80128158, h_exact 22b73ecc). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void (*D_8011DB28)(s32 a0);
-extern u8 D_80126DB0[];
 extern u16 D_80126DB6;
 extern void func_80015954(SVECTOR *a0, s32 a1);
-extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
-extern s32 func_80153978(s32 a0, u16 *src);
 extern void *memcpy(void *dst, const void *src, u32 n);
 s32 func_80153800(s32 a0) {
     Unkstruct_80126B58 *s1 = (Unkstruct_80126B58 *)a0;

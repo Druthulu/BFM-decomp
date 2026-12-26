@@ -9,10 +9,8 @@ void SHARED_FN(Unkstruct_801202A0 *p)
      * `extern short guess_g_DoubleBufferIndex;` at line 2469 (unsigned access forced at use,
      * §8d sub-class (b)); guess_g_CameraWsMatrix is the project-wide `extern u8` spelling. */
     extern u8 *D_800A5E60;
-    extern u8 D_800A6610[];
     extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex");
-    extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 
    /* 0x20 */
 

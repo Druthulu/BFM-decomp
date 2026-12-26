@@ -18,10 +18,7 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern void func_80147364(u16, s32);
 extern void func_80147364(u16 a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 a0);
-extern void func_8001382C(s32 a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32);
-extern void func_800D0C48(s32 a0);
-extern Unkstruct_800B5BD8 *func_800D21C4(void *a0, void *a1, s32 a2);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
@@ -419,9 +416,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 #include "../shared/ov/cls_29f8286ddb37.h"
 #undef SHARED_FN
 
-
-
-extern Unkstruct_800B5BD8 *func_800D21C4(void *a0, void *a1, s32 a2);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 
@@ -1197,7 +1191,6 @@ s32 func_801801F0(s32 a0) {
 }
 
 extern s32 guess_TestGameFlag(s32 a0);
-extern void func_800D0C48(s32 a0);
 
 s32 func_80180230(s32 a0) {
     s32 v0, v1;
@@ -2137,8 +2130,6 @@ void func_80181D74(void *a0) {
  * the two-lw-reload block from law 23) is copied verbatim from the macro.
  */
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80181DB0(void *a0)
 {
     void *self = a0;
@@ -2599,7 +2590,6 @@ void func_801828C0(int param_1)
 #undef SHARED_FN
 
 extern s32 guess_TestGameFlag(s32 a0);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8018295C(void *a0)
 {

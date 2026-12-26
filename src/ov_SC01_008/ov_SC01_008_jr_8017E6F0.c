@@ -641,7 +641,6 @@ void func_8017F358(s32 a0) {
 
 void func_8017F380(int param_1)
 {
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
     int v0;
 
     v0 = ((int (*)(void))guess_AllocModelObject)();

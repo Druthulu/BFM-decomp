@@ -1,8 +1,5 @@
 /* func_801699D0 — shared body (overlay slot 0x80128158, h_exact 03cde581). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void func_80169A4C(void *a0, void *a1);
-extern void guess_AddVelocityToPos_4(void *a0);
-extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 void func_801699D0(Unkstruct_8011D030 *arg0) {
     s32 temp_v1;
     temp_v1 = arg0->unk1C.s;

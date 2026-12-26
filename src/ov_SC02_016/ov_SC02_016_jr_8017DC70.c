@@ -760,8 +760,6 @@ void func_8017F630(s32 param_1)
     ((Unkstruct_801202A0 *)param_1)->unk58.s = (s32)&D_80188104[v1 << 4];
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_8017F6A4(s32 param_1) {
     s32 v0;
     s32 inst;

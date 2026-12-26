@@ -17,13 +17,10 @@ extern SVECTOR D_80126BE0[];
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
-extern s32 func_80013294(void *a0, void *a1);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32);
 extern u16 D_801270C0;
-extern s32 func_800D0F4C(s32 a0);
-extern void func_800D0C48(s32 a0);
 extern int func_800D0F8C(int a0);
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
@@ -459,8 +456,6 @@ s32 func_8017EF74(s32 a0) {
     return 0;
 }
 
-extern void func_800D0C48(s32 a0);
-
 #define SHARED_FN func_8017EFB4
 #include "../shared/multi/cls_b4142e5af3b1.h"
 #undef SHARED_FN
@@ -496,8 +491,6 @@ void func_8017F160(void *a0) {
 #define SHARED_FN func_8017F19C
 #include "../shared/ov/cls_4e0fdb97b17b.h"
 #undef SHARED_FN
-
-extern void func_800D0C48(s32 a0);
 
 #define SHARED_FN func_8017F1B8
 #include "../shared/multi/cls_b4142e5af3b1.h"
@@ -665,7 +658,6 @@ void func_8017F72C(void *a0) {
    (src/ov_SC02_017/ov_SC02_017_jr_8017DF34.c lines 55/246/266/496/1543).
    func_8017F92C and func_801898A4 are DEFINED later in the same TU
    (lines 3506 / 6304) with exactly these signatures; forward-declared here. */
-extern s32 func_80013294(void *a0, void *a1);
 
 /* TU already declares guess_g_PlayerActor as scalar s32 (used elsewhere as &guess_g_PlayerActor) */
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
@@ -796,7 +788,6 @@ void func_8017FB00(void *a0) {
 /* Declarations conform to the TU's existing spellings for these callees
  * (src/ov_SC02_017/ov_SC02_017_jr_8017DF34.c lines 3806-3808, 2530, 61,
  * and the func_80188BB0/5651-5693 twin for guess_FreeActorDuringSpawn/guess_StartActorSequence). */
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 /* Not declared anywhere in this TU -- typed by access width (§ law 2 fallback). */
 /* DATA-SYMBOL ALIAS (§37/§124, applied P31 S55 recovery). The destination TU spells D_8018A800 as
@@ -911,8 +902,6 @@ void func_8017FCFC(void *a0) {
 void func_8017FE3C(void *a0) {
     D_8018E310[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 /* Not declared anywhere in this TU -- typed by access width (law 2 fallback). */
 
@@ -1177,8 +1166,6 @@ void func_8018068C(void *a0) {
 
 #include "common.h"
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 /* 12-byte record, three s32 fields, declared align-1/packed so gcc-2.7.2's
  * emit_block_move takes the unaligned lwl/lwr + swl/swr path on BOTH the
  * table read and the write into a0+0xFC (matching the target even though
@@ -1286,8 +1273,6 @@ void func_801809A8(void *arg0) {
 
 
 #include "common.h"
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 /* Not declared anywhere in this TU -- typed by access width (law 2 fallback). */
 
@@ -1474,8 +1459,6 @@ void func_80180EB0(void *a0) {
     func_801842E0();
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80180EF4(void *arg0) {
     s32 v0;
     s32 v1;
@@ -1542,7 +1525,6 @@ void func_801810D4(void *a0) {
 
 /* Declarations conform to the TU's existing spellings
  * (src/ov_SC02_017/ov_SC02_017_jr_8017DF34.c lines 3754-3759, 65). */
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 arg);
 
 /* Not declared anywhere in this TU -- typed by access width / fleet spelling. */
@@ -2148,8 +2130,6 @@ void func_801822A0(void *a0) {
     D_8018E5C4[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_801822DC(s32 arg0) {
     s32 v0 = ((s32 (*)(s32))guess_AllocModelObject)(arg0);
     ((Unkstruct_801202A0 *)arg0)->unk20.val = v0;
@@ -2170,8 +2150,6 @@ void func_80182354(void) {
 void func_8018235C(void *a0) {
     D_8018E5DC[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80182398(s32 arg0) {
     s32 v0 = ((s32 (*)(s32))guess_AllocModelObject)(arg0);
@@ -2288,8 +2266,6 @@ void func_80182678(int param_1)
 
 
 #include "common.h"
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 /* not declared anywhere in this TU -- typed by access width */
 
@@ -2608,7 +2584,6 @@ void func_80183168(u8 *a0, u8 *a1) {
     }
 }
 
-extern s32 func_80013294(void *a0, void *a1);
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_801831FC(s32 arg0) {
@@ -2690,7 +2665,6 @@ void func_801833FC(s32 arg0) {
     *(u16 *)((s32)arg0 + 0x2) -= 1;
 }
 
-extern s32 func_80013294(void *a0, void *a1);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
@@ -2872,8 +2846,6 @@ int func_80183984(void) {
     return (guess_TestGameFlag(232) & 0xFF) != 0;
 }
 
-extern s32 func_800D0F4C(s32 a0);
-
 void func_801839A8(void *arg0) {
     guess_SpawnActor(0x121, 0, (s32)arg0);
     guess_SpawnActor(0x121, 1, (s32)arg0);
@@ -2967,8 +2939,6 @@ void func_80183C30(void)
         func_8014CB68();
     }
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 /* Not declared anywhere in this TU -- typed by access width (law 2 fallback). */
 
@@ -3078,8 +3048,6 @@ void func_80183E70(s32 param_1) {
         }
     }
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80183FA8(int param_1) {
     extern s32 D_801EF9FC;
@@ -3363,8 +3331,6 @@ void func_8018467C(void *a0) {
 
 #include "common.h"
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 /* DATA-SYMBOL ALIAS (§37/§124): TU spells D_8018A800 as scalar extern s32; bind own name. */
 extern u8 D_8018A800[];
 
@@ -3431,7 +3397,6 @@ void func_801848B4(s32 param_1) {
     s32 v0;
     s32 v1;
 
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
     /* DATA-SYMBOL ALIAS (§37/§124): TU spells D_8018A800 as scalar extern s32; bind own name. */
     extern u8 D_8018A800[];
 

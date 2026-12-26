@@ -23,8 +23,6 @@ extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern void func_80013F3C(s32 a0);
-extern s32 func_80012A60(s32 a0, s32 a1);
 extern u8 D_80126B5C;
 s32 func_80135888(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
 extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
@@ -48,8 +46,6 @@ s32 guess_PostActorEvent(Unkstruct_801202A0 *a0, s32 a1, s32 a2, SVECTOR *a3, s3
 void guess_SetAnim(Unkstruct_80126B58 *a0, s32 a1);
 void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
 void guess_SetStep(void *a0, s16 a1);
-extern void func_800D0C48(s32 a0);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 M2C_UNK func_8001534C(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_800153CC(M2C_UNK, u16, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 extern void func_800D23D0(void *a0);
@@ -72,8 +68,6 @@ void func_80178CBC(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80178BF8(s32 _unused0, s32 _unused1);
 void func_80178D40(Unkstruct_801202A0 *arg0, s32 arg1);                    /* extern */
 extern void func_80178D40(Unkstruct_801202A0 *arg0, s32 arg1);
-
-extern s32 func_80012A60(s32 a0, s32 a1);
 
 extern s16 D_801DAA88;
 
@@ -1234,8 +1228,6 @@ s32 func_8017DACC(s32 a0) {
 //   Decls are the TU canon: u16 globals (s16 would be `conflicting types`), s32
 //   guess_EaseToward via the (s16 (*)()) call-site cast, s32 func_8017DAEC(s32).
 
-extern void func_80013F3C(s32 a0);
-
 /* $v0 at exit: lh $v0, 0x3C($sp) at ov_SC01_077:0x8017DC88; no byte-neutral return: `return 0;` moved `lh v1,60(sp)` at +0x19C, ov_SC01_077 objdump */
 s32 func_8017DAEC(s32 param_1)
 {
@@ -1311,8 +1303,6 @@ s32 func_8017DD9C(s32 param_1) {
     ((Dst *)param_1)->unk28 = 10;
     return 0;
 }
-
-extern void func_800D0C48(s32 a0);
 
 #define SHARED_FN func_8017DDE8
 #include "../shared/ov/cls_6a968000882a.h"
@@ -2334,7 +2324,6 @@ void func_8017FD14(void *a0)
 // @unstuck(P36): none — MATCH (73 ins). §18 array %lo-fold (u8 base[] + byte-offset cast) for the
 //   D_8018A940/942/944 indexed halfword reads; two-pseudo (arg=iVar3) hoists `move a0,v0`
 //   before the branch; dead int[4] local reserves the 0x28 frame (16 unused bytes).
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_801800F8(int param_1) {
     int iVar3;
@@ -2422,8 +2411,6 @@ void func_8018031C(int param_1)
 // @class: other
 // @unstuck(P36): none — MATCH expected; simple if/else, no call-crossing locals beyond param in $s0
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 extern M2C_UNK D_80186E48;
 
 void func_801803B0(int param_1)
@@ -2493,8 +2480,6 @@ void func_80180588(void) {
 
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (70 ins). Twin of matched func_801807B8 + 0x70==4 branching. Two §17 levers: (1) memory barrier between the 0x5c store and the *(p+0x20+0x10)=0 store stops gcc folding the if/else 0xc800 into the bne delay slot and keeps the merged value in $v0 (the missing-instruction class); (2) pin uVar3 (the D_8018A8x symbol selected by the branch, OR'd with 0x40000000 for the 0x58 store) to $v0 so the OR is `or $v0,$v0($v0=sym),$v1(const)` — natural alloc put the symbol in $v1.
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 extern M2C_UNK D_80186E48;
 
@@ -2574,8 +2559,6 @@ void func_801806D8(int param_1) {
 
 // @class: other
 // @unstuck(P36): none — straight if/else mirroring Ghidra-C; expect MATCH
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 extern M2C_UNK D_80186E48;
 

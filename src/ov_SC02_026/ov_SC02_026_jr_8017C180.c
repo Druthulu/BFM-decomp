@@ -16,7 +16,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern u8 D_80126B5C;
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern void func_800D0C48(s32 a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
@@ -102,8 +101,6 @@ s32 func_8017D1C0(s32 a0) {
     ((Unkstruct_8017CB30 *)a0)->unk15 += 1;
     return 0;
 }
-
-extern void func_800D0C48(s32 a0);
 
 #define SHARED_FN func_8017D200
 #include "../shared/multi/cls_b4142e5af3b1.h"
@@ -352,7 +349,6 @@ Lend:
  * hint only (law 1) — none of its per-location symbols are reused here. */
 
 extern s32 guess_TestGameFlag(s32 a0);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 /* idx = *(s16*)(a0+0x70): lhu direct load, 2-byte stride -> u16 table */
 
@@ -469,8 +465,6 @@ s32 func_8017DD84(s32 a0)
  * unaligned block-move path (cookbook §48-C2) for the 0x10..0x18 copy. */
 
 /* 16-byte stride table indexed by *(s16*)(obj+0x70) */
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8017DDC4(void *a0)
 {
@@ -1015,8 +1009,6 @@ void func_8017ED0C(s32 a0) {
 void func_8017ED80(void *a0) {
     D_801A5124[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8017EDBC(s32 a0)
 {
@@ -3201,8 +3193,6 @@ void func_80182E80(s32 *a0) {
  *    the HImode load (result is truncated), then the signed compare must materialize the
  *    sign extension of the just-stored register.
  */
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80182F00(void *a0) {
     u16 buf[8];

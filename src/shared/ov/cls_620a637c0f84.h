@@ -3,6 +3,5 @@
  * rank 1 src/ov_SC06_008/ov_SC06_008_after.c:2880 rejected by ov_SC02_031 */
 void SHARED_FN(s32 *a0) {
 
-    extern void (*D_801875F8[])(void);
     D_801875F8[CAST_SIGN(u16, (s32)a0, 0x2)]();
 }

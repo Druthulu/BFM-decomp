@@ -15,7 +15,6 @@ extern s32 guess_TestGameFlag(u32 arg0);
 extern s32 guess_TestGameFlag(u32 arg0);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s32 guess_TestGameFlag(u32 arg0);
-extern void func_800D0C48(s32 a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
@@ -73,8 +72,6 @@ void func_8017CE40(void *a0) {
 }
 
 #include "../shared/ov/func_8017CE7C__3970a19e.h"
-
-extern void func_800D0C48(s32 a0);
 
 #define SHARED_FN func_8017CEBC
 #include "../shared/ov/cls_158fa6122e85.h"
@@ -178,8 +175,6 @@ void func_8017D174(void)
 
     D_8019D068 -= 1;
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8017D25C(s32 arg0) {
     struct S8012C658 sp10;

@@ -38,15 +38,11 @@ s32 guess_PostActorEvent(Unkstruct_801202A0 *a0, s32 a1, s32 a2, SVECTOR *a3, s3
 void guess_SetAnim(Unkstruct_80126B58 *a0, s32 a1);
 void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
 void guess_SetStep(void *a0, s16 a1);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 M2C_UNK func_8001534C(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_800153CC(M2C_UNK, u16, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-extern void guess_AddPolyG4(void *a0, void *a1);
-extern void func_80017E68(void *a0, void *a1);
 extern void func_800D23D0(void *a0);
 s32 func_80166994(Unkstruct_8011D030 *param_1, int param_2, int param_3, int param_4);
 s32 func_80166690(s32 a0, s32 a1);
-extern void func_80017DC4(void *a0, void *a1);
 void func_8014706C(Unkstruct_80126B58 *arg0);
 void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 s32 func_80171990(Unkstruct_80126B58 *a0);
@@ -327,8 +323,6 @@ void func_801842C8(s32 a0) {
 
 // @class: other
 // @unstuck(P36): none — MATCH expected; mirrors matched sibling func_80185814 (s0=param_1 call-crossing, sh stores via short* casts, nested second guess_AllocModelObject)
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_801843C0(int param_1)
 {
@@ -646,8 +640,6 @@ void func_80184C0C(int param_1) {
 // @class: struct
 // @unstuck(P36): none — MATCH expected (folded %lo via extern array decay; a0 carries iVar2 into guess_InitModelObject)
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80184CCC(int param_1)
 {
     int iVar2;
@@ -927,7 +919,6 @@ s32 func_801853EC(s16 *a0) {
 //   (4) order the three global assigns B60,B5C,B64 (B60 first → v0/v1/a2 alloc); (5) explicit
 //   `case 2: break;` after case 3 so gcc emits the `beq $v1,2` test with case1 falling into case3.
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
 
 void func_80185428(s32 param_1) {
@@ -1065,8 +1056,6 @@ void func_801856F8(int param_1)
 
 // @class: other
 // @unstuck(P36): none — MATCH (expected); 16-bit sh stores via short* casts, s0=param_1 call-crossing
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80185814(int param_1)
 {
@@ -1392,8 +1381,6 @@ void func_80186078(s32 arg0) {
     }
 }
 
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern M2C_UNK D_80186E48[0];
 
 void func_80186330(void *arg0) {
@@ -1436,8 +1423,6 @@ void func_801863B4(int param_1) {
 // @unstuck(P36): none — MATCH (pending verify)
 
 #include "common.h"
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80186434(s32 arg0) {
     s32 param_1 = arg0;
@@ -1495,7 +1480,6 @@ void func_80186574(int param_1)
 
 
 /* Declarations copied verbatim from src/ov_SC01_080/ov_SC01_080_jr_8017AE2C.c (law 2) */
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 /* new to this TU */
 
@@ -1598,8 +1582,6 @@ void func_80186860(int param_1) {
 // @unstuck(P36): none — MATCH. Key idiom: D_801270C8 read+write via a pointer var (s32 *p = &D_801270C8; *p+=1; *p>=4) forces gcc to materialize the symbol address ONCE (lui+addiu %lo into one reg) and reuse it for both lw and sw, vs two separate %lo-folded lui's from `D_801270C8 += 1`. Also 0x34 field is lhu (u16) not lh.
 
 extern M2C_UNK D_80186E48[0];
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80186938(s32 arg0) {
     s32 temp;

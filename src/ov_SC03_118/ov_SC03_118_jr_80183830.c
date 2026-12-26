@@ -10,11 +10,8 @@ extern s32 guess_TestGameFlag(s32 a0);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s32 guess_TestGameFlag(s32);
 extern u16 D_801270C0;
-extern void func_800D0C48(s32 a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-extern void func_800D0C48(s32 arg);
 void func_801823F8(void *arg0);
 
 #include "../shared/ov/func_801838A4__fdb4a313.h"
@@ -64,8 +61,6 @@ s32 param_1;
 void func_80183A60(void *a0)
 {
 
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
     u32 t;
 
     t = ((u32 (*)(void))guess_GetStoryProgress)();
@@ -109,8 +104,6 @@ s32 func_80183B3C(void *a0, s32 *p) {
     }
     return p[1];
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80183B84(void *a0) {
     s32 s1;
@@ -183,7 +176,6 @@ void func_80183C94(s32 param_1)
 /* ---- integration surface: every decl below AGREES with the visible file-scope decl in
  * src/ov_SC03_118/ov_SC03_118_jr_8017FB84.c (the destination TU), lines noted. ---- */
 extern s32 guess_TestGameFlag(s32 arg);                         /* TU:65 */
-extern void func_800D0C48(s32 a0);                         /* TU:1469 */
 
 extern Unkstruct_80126948 guess_g_MainCamera[];                                    /* TU:667 */ // Names ledger: config/names.tsv guess_g_MainCamera
 
@@ -396,8 +388,6 @@ success:
     CAST_SIGN(u16, s0, 2) += 1;
 }
 
-extern void func_800D0C48(s32 a0);
-
 void func_80184540(s32 a0) {
     s32 s0 = a0;
     s32 v0 = func_801789AC(a0);
@@ -545,8 +535,6 @@ void func_8018490C(s32 arg0) {
 void func_80184940(void *a0) {
     D_8018EF74[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8018497C(void *a0)
 {
@@ -855,7 +843,6 @@ void func_8018523C(void *a0)
           /* 32B, align 4 */
  /* 8B, align 2 */
 
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
     extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
     Mat32_8018A390_8018523C m;               /* sp+0x10 */

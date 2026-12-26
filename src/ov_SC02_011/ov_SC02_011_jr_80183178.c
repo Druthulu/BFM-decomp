@@ -798,9 +798,6 @@ void func_8018490C(s32 *a0, s32 a1, s16 a2) {
         *(s16 *)((s32)a0 + 0x102) = a2;
     }
 
-
-extern void func_800D0C48(s32 a0);
-
 void func_80184918(s32 arg0, s32 arg1) {
     func_800D0C48(1);
     ((Unkstruct_801202A0 *)arg0)->extD.kSC02_011_80182D60.unk104 = 1;
@@ -869,8 +866,6 @@ void func_80184A54(void)
 void func_80184ACC(void *a0) {
     D_801957F8[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80184B08(s32 param_1) {
     extern s32 D_8019105C;
@@ -1502,8 +1497,6 @@ void func_801859E0(void *a0) {
     D_801958E8[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80185A1C(void *a0) {
     s32 ret;
 
@@ -1555,9 +1548,6 @@ void func_80185AAC(s32 arg0)
     }
 }
 
-
-extern void func_800D0C48(s32 a0);
-
 void func_80185BA4(s32 a0) {
     func_800D0C48(1);
     ((Unkstruct_801202A0 *)a0)->unk1C.s = 0x20;
@@ -1587,8 +1577,6 @@ void func_80185C40(void *a0) {
 
 
 #include "common.h"
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80185C7C(s32 a0) {
     s32 self = a0;
@@ -2170,7 +2158,6 @@ void func_80186C30(s32 a0) {
     s32 self = a0;
     s32 v0;
     extern s32 guess_TestGameFlag(s32);
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
     if ((guess_TestGameFlag(0x16) & 0xFF) != 0) {
         goto L88;
@@ -2507,8 +2494,6 @@ void func_801874A8(void *a0) {
     D_80195D58[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_801874E4(s32 a0)
 {
     s32 s1 = a0;
@@ -2606,8 +2591,6 @@ void func_801877C0(void) {
 #define SHARED_FN func_80187800
 #include "../shared/ov/cls_3958d867cae6.h"
 #undef SHARED_FN
-
-extern void func_800D0C48(s32 a0);
 
 void func_80187838(void) {
     s32 *s0;
@@ -2843,7 +2826,6 @@ void func_80187FA0(u8 *a0, u8 *a1) {
 #include "common.h"
 
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern s32 func_80013294(void *a0, void *a1);
 
 void func_80188034(s32 a0) {
     s32 idx;

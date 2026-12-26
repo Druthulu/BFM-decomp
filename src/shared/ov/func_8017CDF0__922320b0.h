@@ -3,11 +3,7 @@
 void func_8017CDF0(Unkstruct_8017FA5C *a0, ModelBlob_8013C0F8 *a1, s32 a2)
 {
 
-    extern s32 func_800491EC(void);
-    extern void func_800547D8(s32, MATRIX2_8017CDF0 *);
-    extern void func_80052E38(MATRIX2_8017CDF0 *);
     extern u8 *D_800A5E60;
-    extern u8 D_800A6610[];
 
     union { DVECTOR2_8017CDF0 v[4]; u32 w[4]; } tmpxy;
     SVECTOR2_8017CDF0 box[8];

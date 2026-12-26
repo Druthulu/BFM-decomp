@@ -9,7 +9,6 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
 extern void RotTransSV(void *a0, void *a1, void *a2);      /* TU:3119 verbatim */
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80181F94(s32 arg0)
 {
@@ -526,8 +525,6 @@ void func_80182BFC(s32 a0)
 
 // @class: struct
 // @unstuck(P36): none — MATCH expected (folded %lo via extern array decay; a0 carries iVar2 into guess_InitModelObject)
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80182D04(int param_1)
 {

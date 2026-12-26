@@ -1,6 +1,5 @@
 /* func_80156FA8 — shared body (overlay slot 0x80128158, h_exact a904aac1). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 func_80013294(void *a0, void *a1);
 void func_80156FA8(SVECTOR *param_1, s16 *param_2, s16 *param_3)
 {
     s16 d[3];

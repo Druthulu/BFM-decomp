@@ -3,6 +3,5 @@
  * rank 1 src/ov_SC01_009/ov_SC01_009_after.c:2808 rejected by ov_SC06_006 */
 void SHARED_FN(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_80184734[])(void);
     D_80184734[a0->unk2.u]();
 }

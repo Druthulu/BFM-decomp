@@ -11,7 +11,6 @@ extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8();
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 #include "common.h"
 
@@ -216,7 +215,6 @@ void func_80180380(s32 a0)
 
 void func_801803F4(void *a0)
 {
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
     if ((((Unkstruct_801202A0 *)a0)->unk20.p = ((s32 (*)(void))guess_AllocModelObject)()) == 0) {
         guess_FreeActorDuringSpawn(a0);
@@ -288,7 +286,6 @@ void func_80180614(int param_1)
 
 void func_8018066C(void *a0)
 {
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
     if ((((Unkstruct_801202A0 *)a0)->unk20.p = ((s32 (*)(void))guess_AllocModelObject)()) == 0) {
         guess_FreeActorDuringSpawn(a0);
@@ -450,8 +447,6 @@ s32 func_80180AE0(void *a0, s32 *p) {
 
 #include "common.h"
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80180B28(void *a0) {
     s32 s1;
     s32 v0;
@@ -490,7 +485,6 @@ void func_80180BF4(void) {
  * hint only (law 1) — none of its per-location symbols are reused here. */
 
 extern s32 guess_TestGameFlag(s32 a0);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 /* idx = *(s16*)(a0+0x70): lhu direct load, 2-byte stride -> u16 table */
 
@@ -611,8 +605,6 @@ s32 func_80180EC8(u8 *a0)
  * unaligned block-move path (cookbook §48-C2) for the 0x10..0x18 copy. */
 
 /* 16-byte stride table indexed by *(s16*)(obj+0x70) */
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80180F08(void *a0)
 {

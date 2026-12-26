@@ -1,7 +1,5 @@
 /* func_8012D098 — shared body (overlay slot 0x80128158, h_exact 182a812c). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
-extern void func_8012D3B4(s32 arg0, s32 arg1, s32 arg2);
 void func_8012D098(Unkstruct_801202A0 *param_1, Unkstruct_80135EB0 *param_2)
 {
     s32 bufA[2];

@@ -1,13 +1,5 @@
 /* func_8015B7B4 — shared body (overlay slot 0x80128158, h_exact 0c167617). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 guess_IsTrianglePressed(Unkstruct_80126B58 *arg0);
-extern void func_80156648(Unkstruct_80126B58 *a0);
-extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
-extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
-extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32 a0, void *a1, s32 a2, s32 a3);
-extern void guess_PlaySoundUnlessSkipped(s32 a0);
-extern void guess_PlaySound(u16 arg0);
-extern u8 D_800D4F8C[];
 s32 func_8015B7B4(s32 a0) {
     Unkstruct_80126B58 *s0 = a0;
     if (guess_IsTrianglePressed((s32 *)s0) != 0) {

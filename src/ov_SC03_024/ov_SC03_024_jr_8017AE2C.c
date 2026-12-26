@@ -14,16 +14,12 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern void func_80147364(u16, s32);
-extern void func_80013F3C(s32 a0);
-extern s32 func_80012A60(s32 a0, s32 a1);
 extern void func_80147364(u16 a0, s32 a1);
 extern s16 D_80126B36;
 extern s16 D_80126B3A;
 extern s16 D_8011F9C8;
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-
-extern s32 func_80012A60(s32 a0, s32 a1);
 
 extern s16 D_801C17A8;
 
@@ -688,8 +684,6 @@ void func_8017C0C8(void *a0) {
 /* 8, align 2 -> lwl/lwr/swl/swr struct copy */
 /* 4, align 1 -> lwl/lwr/swl/swr */
 
-extern void func_80013F3C(s32 a0);
-
 void func_8017C290(int a, s16 *b, SVECTOR_8017C290 *c, SVECTOR_8017C290 *d,
                    SVECTOR_8017C290 *e, SVECTOR_8017C290 *f, s16 *g)
 {
@@ -1226,9 +1220,6 @@ void func_8017D1E0(void *a0)
         ((void (*)(s32))guess_FreeSmallObject)((s32)a0);
     }
 }
-
-
-extern void func_80013F3C(s32 a0);
 
 void func_8017D318(int a0, SVECTOR_8017C290 *a1, SVECTOR_8017C290 *a2, s32 a3)
 {

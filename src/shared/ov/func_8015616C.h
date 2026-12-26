@@ -1,14 +1,6 @@
 /* func_8015616C — shared body (overlay slot 0x80128158, h_exact 9fff1f2f). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern S801563EC *func_801563EC(u16 idx);
-extern s32 func_80029B4C(s32 a0, s32 a1);
-extern s32 func_80029BC8(s32 a0, s32 a1);
-extern s32 func_80029C44(s32 a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 arg);
-extern s32 func_8015640C(s32 a0, s32 a1);
-extern s32 rand(void);
-extern u16 D_8012693A;
-extern u16 D_801152B8;
 u32 func_8015616C(s32 param_1, u16 param_2) {
     u16 *p;
     u16 uVar1, uVar2, uVar3, uVar4, uVar5, uVar7;

@@ -10,11 +10,8 @@
      /* 0x20 */
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern s32 func_80012A60(s32 a0, s32 a1);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-
-extern s32 func_80012A60(s32 a0, s32 a1);
 
 extern s16 D_801950B8;
 
@@ -1099,8 +1096,6 @@ void func_8017D888(void) {
 #include "../shared/ov/cls_3969b1f9b869.h"
 #undef SHARED_FN
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_8017D8CC(void *a0) {
     s32 s1;
     s32 cnt;
@@ -1189,7 +1184,6 @@ void func_8017DA80(s32 a0) {
 
 
 void func_8017DB28(void *param_1) {
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
     s16 val16;
     u16 val;
 

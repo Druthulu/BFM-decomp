@@ -1,9 +1,5 @@
 /* guess_InitActorModel — shared body (overlay slot 0x80128158, h_exact c3abcfd9). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void *func_8001CFDC(s32 a, s32 b);
-extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-extern u8 D_80078EAE;
 /* guess_InitActorModel: sets an actor up from descriptor a1: stores it at +0x78, copies two halfwords, allocates and maps its model when a1+4 is set
  * Confidence medium, xref chain: +0x78 = a1, +0x76 = a1[0] (x24/16 when D_80078EAE == 0), +0x5C = a1[1]; model: guess_AllocModelObject range + guess_InitModelObject
  * Names ledger: config/names.tsv guess_InitActorModel */

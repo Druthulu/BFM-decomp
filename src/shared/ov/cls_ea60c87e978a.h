@@ -2,6 +2,5 @@
  * exemplar src/ov_SC06_029/ov_SC06_029_after.c:2574 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0 */
 void SHARED_FN(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_8018E278[])(void);
     D_8018E278[a0->unk2.u]();
 }

@@ -36,7 +36,6 @@ s32 guess_PostActorEvent(Unkstruct_801202A0 *a0, s32 a1, s32 a2, SVECTOR *a3, s3
 void guess_SetAnim(Unkstruct_80126B58 *a0, s32 a1);
 void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
 void guess_SetStep(void *a0, s16 a1);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 M2C_UNK func_8001534C(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_800153CC(M2C_UNK, u16, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 s32 func_80166994(Unkstruct_8011D030 *param_1, int param_2, int param_3, int param_4);
@@ -72,7 +71,6 @@ extern u8 D_801AFD28;
  *   guess_UpdateActorModelMatrix  -> host:3053   guess_ClearVelocityAndSetGravity -> host:3054   guess_StartActorSequence -> host:3084
  *   func_80182968  -> host:3056 (void)  func_80182988 -> host:3063   rand -> host:3090
  *   func_80143970  -> shared DEFINE_func_80143970 canonical (engine_core.h:3881) s32(s32) */
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 extern u8 D_8018AA8C[];
 extern u8 D_801AFD28;   /* host:3092 scalar, not [] */

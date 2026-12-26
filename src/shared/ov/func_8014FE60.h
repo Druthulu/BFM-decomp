@@ -1,9 +1,6 @@
 /* func_8014FE60 — shared body (overlay slot 0x80128158, h_exact 70e7a6e1). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 func_8014FE60(Unkstruct_80126B58 *e) {
-    extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
-    extern s32 func_8014FFDC(s32 e, SVECTOR *a1, void *a2);
-    extern s32 func_80150150(s32 e, s32 a1);
     u16 a[4];
     u16 b[4];
     u16 out[4];

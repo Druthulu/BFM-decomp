@@ -1,12 +1,5 @@
 /* func_80164530 — shared body (overlay slot 0x80128158, h_exact 9aa82e98). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 func_8014C59C(Unkstruct_80126B58 *a0, Unkstruct_801202A0 *a1);
-extern s32 func_80012A60(s32 a0, s32 a1);
-extern s32 func_80012DBC(s32 a0, s32 a1, s32 a2, s32 a3);
-extern s32 func_80047D3C(s32 a0);
-extern s32 ratan2(s32 a0, s32 a1);
-extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 void func_80164530(Ent_80164930_80164930 *arg0) {
     Unkstruct_801202A0 *p;
     s32 s0;

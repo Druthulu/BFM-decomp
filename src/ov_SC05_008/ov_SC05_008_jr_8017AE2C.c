@@ -12,11 +12,8 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern SVECTOR D_80126BE0[];
 extern void func_80015954(SVECTOR *a0, s32 a1);
-extern s32 func_80012A60(s32 a0, s32 a1);
 extern u8 D_80126B5C;
-extern s32 func_80013328(s32 a0, s32 a1);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
-extern void func_800D0C48(s32 a0);
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
@@ -24,8 +21,6 @@ extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv
 extern u16 D_80126980[];
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-
-extern s32 func_80012A60(s32 a0, s32 a1);
 
 extern s16 D_801A1240;
 
@@ -606,8 +601,6 @@ void func_8017CE40(void *a0) {
 #include "../shared/ov/cls_4e0fdb97b17b.h"
 #undef SHARED_FN
 
-extern void func_800D0C48(s32 a0);
-
 s32 func_8017CE98(u8 *a0) {
     if (--(*(s32 *)(a0 + 0x28)) == -1) {
         guess_RequestSound(0x1C, 0);
@@ -1179,8 +1172,6 @@ void func_8017E318(void *a0) {
     D_8018653C[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_8017E354(s32 param_1) {
     s32 var_s0;
     s32 t0;
@@ -1509,8 +1500,6 @@ void func_8017EAE4(s32 arg0) {
 #include "../shared/ov/cls_957d84a89498.h"
 #undef SHARED_FN
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_8017EBB8(void *a0) {
     s32 s1;
     s32 s2;
@@ -1776,8 +1765,6 @@ done:
     } while (n >= 0);
 }
 
-extern s32 func_80013328(s32 a0, s32 a1);
-
 void func_8017F554(s32 *p) {
     extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *q;
@@ -1815,8 +1802,6 @@ void func_8017F6A4(void *a0) {
         guess_RequestSound(0xA76, 0);
     }
 }
-
-extern s32 func_80013328(s32 a0, s32 a1);
 
 void func_8017F724(s32 *p) {
     extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
@@ -1856,8 +1841,6 @@ void func_8017F874(void *a0) {
     }
 }
 
-extern s32 func_80013328(s32 a0, s32 a1);
-
 void func_8017F8F4(s32 *p) {
     extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *q;
@@ -1896,8 +1879,6 @@ void func_8017FA44(void *a0) {
     }
 }
 
-extern s32 func_80013328(s32 a0, s32 a1);
-
 void func_8017FAC4(s32 *p) {
     extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *q;
@@ -1935,8 +1916,6 @@ void func_8017FC14(void *a0) {
         guess_RequestSound(0xA76, 0);
     }
 }
-
-extern s32 func_80013328(s32 a0, s32 a1);
 
 void func_8017FC94(s32 *p) {
     extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
@@ -1977,8 +1956,6 @@ void func_8017FDE4(void *a0) {
         guess_RequestSound(0xA76, 0);
     }
 }
-
-extern s32 func_80013328(s32 a0, s32 a1);
 
 void func_8017FE64(s32 *p) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
@@ -2032,11 +2009,6 @@ void func_8017FF80(void *a0) {
     }
 }
 
-
-
-
-extern s32 func_80013328(s32 a0, s32 a1);
-
 void func_8018000C(s32 *p) {
 
     extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
@@ -2072,10 +2044,6 @@ void func_801800D8(s32 arg0) {
 #define SHARED_FN func_8018012C
 #include "../shared/ov/cls_90abd3ea8d74.h"
 #undef SHARED_FN
-
-
-
-extern s32 func_80013328(s32 a0, s32 a1);
 
 void func_80180164(s32 *p) {
 
@@ -2162,10 +2130,6 @@ void func_801802EC(void *param_1) {
     }
 }
 
-
-
-extern s32 func_80013328(s32 a0, s32 a1);
-
 void func_801803B8(s32 *p) {
 
     extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
@@ -2201,10 +2165,6 @@ void func_80180484(s32 arg0) {
 #define SHARED_FN func_801804D8
 #include "../shared/ov/cls_90abd3ea8d74.h"
 #undef SHARED_FN
-
-
-
-extern s32 func_80013328(s32 a0, s32 a1);
 
 void func_80180510(s32 *p) {
 
@@ -2291,10 +2251,6 @@ void func_80180698(void *param_1) {
     }
 }
 
-
-
-extern s32 func_80013328(s32 a0, s32 a1);
-
 void func_80180764(s32 *p) {
 
     extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
@@ -2332,10 +2288,6 @@ s32 arg0;
 #define SHARED_FN func_80180884
 #include "../shared/ov/cls_90abd3ea8d74.h"
 #undef SHARED_FN
-
-
-
-extern s32 func_80013328(s32 a0, s32 a1);
 
 void func_801808BC(s32 *p) {
 
@@ -2375,10 +2327,6 @@ void func_80180988(s32 arg0) {
 #define SHARED_FN func_801809DC
 #include "../shared/ov/cls_90abd3ea8d74.h"
 #undef SHARED_FN
-
-
-
-extern s32 func_80013328(s32 a0, s32 a1);
 
 void func_80180A14(s32 *p) {
 
@@ -2452,10 +2400,6 @@ void func_80180BD0(s32 arg0) {
     (((Unkstruct_801202A0 *)arg0)->extD.kcls_c30f155148f0.unk100)++;
 }
 
-
-
-extern s32 func_80013328(s32 a0, s32 a1);
-
 void func_80180CDC(s32 *p) {
 
     extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
@@ -2527,10 +2471,6 @@ void func_80180E84(s32 a0)
         ((void (*)(s32))func_8012C098)(s1);
     }
 }
-
-
-
-extern s32 func_80013328(s32 a0, s32 a1);
 
 void func_80180F84(s32 *p) {
 
@@ -2605,10 +2545,6 @@ void func_8018112C(s32 a0)
     }
 }
 
-
-
-extern s32 func_80013328(s32 a0, s32 a1);
-
 void func_8018122C(s32 *p) {
 
     extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
@@ -2682,10 +2618,6 @@ void func_801813D4(s32 a0)
     }
 }
 
-
-
-extern s32 func_80013328(s32 a0, s32 a1);
-
 void func_801814D4(s32 *p) {
 
     extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
@@ -2758,10 +2690,6 @@ void func_8018167C(s32 a0)
     }
 }
 
-
-
-extern s32 func_80013328(s32 a0, s32 a1);
-
 void func_8018177C(s32 *p) {
 
     extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
@@ -2822,10 +2750,6 @@ void func_80181928(s32 arg0) {
         ((void (*)(s32))func_8012C098)(arg0);
     }
 }
-
-
-
-extern s32 func_80013328(s32 a0, s32 a1);
 
 void func_801819D8(s32 *p) {
 
@@ -2889,10 +2813,6 @@ void func_80181B84(s32 arg0) {
     }
 }
 
-
-
-extern s32 func_80013328(s32 a0, s32 a1);
-
 void func_80181C38(s32 *p) {
 
     extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
@@ -2935,10 +2855,6 @@ void func_80181D4C(s32 arg0) {
         ((void (*)(s32))func_8012C098)(arg0);
     }
 }
-
-
-
-extern s32 func_80013328(s32 a0, s32 a1);
 
 void func_80181DBC(s32 *p) {
 
@@ -2984,10 +2900,6 @@ void func_80181ED0(s32 arg0) {
         ((void (*)(s32))func_8012C098)(arg0);
     }
 }
-
-
-
-extern s32 func_80013328(s32 a0, s32 a1);
 
 void func_80181F40(s32 *p) {
 
@@ -3035,10 +2947,6 @@ void func_80182054(void *a0) {
         }
     }
 }
-
-
-
-extern s32 func_80013328(s32 a0, s32 a1);
 
 void func_801820C0(s32 *p) {
 
@@ -3091,9 +2999,6 @@ void func_80182240(void *a0, void *a1) {
     func_8018227C(a0, a1);
     CAST_WIDTH(s32, (s32)s0, 4) |= 0x40;
 }
-
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8018227C(void *a0, void *a1) {
     s32 v0;
@@ -3201,9 +3106,6 @@ s32 func_801823B8(void *a0, s32 a1, void *a2) {
     s32 func_80182478(void) {
         return guess_g_ActiveCamera->unk38.u;
     }
-
-
-extern s32 func_80013328(s32 a0, s32 a1);
 
 void func_80182490(s32 *p) {
 
@@ -3327,8 +3229,6 @@ L8273C:
 void func_80182758(void *a0) {
     D_80186838[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80182794(s32 param_1, s32 param_2) {
     s32 obj;

@@ -11,8 +11,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern u8 D_80126B5C;
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern s32 func_800D0F4C(s32 a0);
-extern void func_800D0C48(s32 a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8();
@@ -60,7 +58,6 @@ L8018499C:
 #include "common.h"
 
 extern s32 guess_TestGameFlag(s32 arg);
-extern void func_800D0C48(s32 a0);
 
 void func_80184A08(s32 a0) {
     u16 t34;
@@ -191,9 +188,6 @@ void func_80184DF8(s32 param_1) {
 
 #include "../shared/ov/func_80184E4C__c7844ae0.h"
 
-extern void func_800D0C48(s32 a0);
-extern s32 func_800D0F4C(s32 a0);
-
 void func_80184F14(param_1)
 s32 param_1;
 {
@@ -264,8 +258,6 @@ s32 param_1;
 void func_80185144(void *a0) {
     D_80190008[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
-
-extern void func_800D0C48(s32 a0);
 
 void func_80185180(param_1)
 s32 param_1;
@@ -505,8 +497,6 @@ void *arg0;
         return func_80184868() != 0;
     }
 
-
-extern void func_800D0C48(int);
 #define SHARED_FN func_801857C4
 #include "../shared/ov/cls_42ed21e35548.h"
 #undef SHARED_FN
@@ -641,7 +631,6 @@ void func_80185A0C(s32 arg0)
  * func_80143970 / guess_InitModelObjectKind3 are not declared there at all.
  * None of the D_* globals are declared in the host TU.
  * -------------------------------------------------------------------- */
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80185B44(s32 a0) {
     u16 t;
@@ -1421,8 +1410,6 @@ void func_801874C0(s32 a0) {
     }
     guess_SpawnActor(0x3DE, 0, a0);
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80187884(s32 a0) {
     switch (((Unkstruct_801202A0 *)*(s32 *)(a0 + 0x64))->unkF8.val.s) {
@@ -2230,7 +2217,6 @@ void func_8018919C(int param_1)
 #undef SHARED_FN
 
 extern s32 guess_TestGameFlag(s32 arg);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80189238(param_1)
 s32 param_1;
@@ -2486,8 +2472,6 @@ s32 func_801899AC(void *a0, s32 *p) {
 
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_801899F4(int param_1)
 {
@@ -2908,7 +2892,6 @@ void func_8018A390(void *a0)
           /* 32B, align 4 */
  /* 8B, align 2 */
 
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
     extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
     Mat32_8018A390 m;               /* sp+0x10 */

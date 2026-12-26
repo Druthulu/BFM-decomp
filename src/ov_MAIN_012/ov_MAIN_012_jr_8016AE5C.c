@@ -15,7 +15,6 @@ extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: con
 void guess_RequestSound(s32 a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 arg);
 extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
-extern void func_80013F3C(s32 a0);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s16 g_PlayerHp;
 extern int func_800D0F8C(int a0);
@@ -24,10 +23,6 @@ extern void func_80015954(SVECTOR *a0, s32 a1);
 s32 func_801497A8(Unkstruct_80126B58 *a0);
 void func_801599A4(Unkstruct_80126B58 *a0);
 void func_80149864(void);
-extern void func_80017DC4(void *a0, void *a1);
-extern Unkstruct_800B5BD8 *func_800D21C4(void *a0, void *a1, s32 a2);
-extern void func_800D1FC8(s32 a0, s32 a1);
-extern void guess_AddPolyG4(void *a0, void *a1);
 
 #include "../shared/ov/func_8016AE5C__te4eb1475.h"
 
@@ -481,8 +476,6 @@ void func_8016BFA8(Unkstruct_8011D030 *a0, s32 a1, s32 a2, s32 a3) {
     func_8016BFD0(a0, a1, a2, a3, &D_80184780);
 }
 
-extern void func_80013F3C(s32 a0);
-
 // @class: struct
 // @unstuck(P36): none — MATCH (95 ins). Keys: (1) 4-byte unaligned copies via `struct{char b[4];}`
 //   assignment -> lwl/lwr/swl/swr with reload; (2) 0x40-byte stack buffer `buf` (Mtx padded to
@@ -783,9 +776,6 @@ void func_8016C998(Unkstruct_8011D030 *param_1)
 #include "../shared/ov/cls_a409cd3e6773.h"
 #undef SHARED_FN
 
-
-
-extern void guess_AddPolyG4(void *a0, void *a1);
 short func_8016CBC0(void)
 {
 
@@ -1216,9 +1206,6 @@ void func_8016DA7C(Unkstruct_8011D030 *param_1)
 #include "../shared/ov/cls_389779e86bfc.h"
 #undef SHARED_FN
 
-
-extern void func_800D1FC8(s32 a0, s32 a1);
-extern Unkstruct_800B5BD8 *func_800D21C4(void *a0, void *a1, s32 a2);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
 /* $v0 at exit: result of guess_FreeSmallObject or addiu $v0, $v0, 0x1 at ov_MAIN_012:0x8016DE70; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x264, ov_MAIN_012 objdump */
@@ -1434,10 +1421,6 @@ void func_8016E728(Unkstruct_8011D030 *a0) {
 }
 
 #include "../shared/ov/func_8016E778.h"
-
-
-extern void func_80017DC4(void *a0, void *a1);
-
 
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (74 ins); register pin $s2 forces &prim into a saved reg (§17)

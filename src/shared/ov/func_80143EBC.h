@@ -1,13 +1,8 @@
 /* func_80143EBC — shared body (overlay slot 0x80128158, h_exact 1f774dce). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void guess_ZeroMemory(void *a0, s32 a1);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-extern s32 func_80134510(SVECTOR *arg);
-extern s32 ratan2(s32 a0, s32 a1);
-extern s32 rsin(s32 a0);
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
-extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 void func_80143EBC(Unkstruct_801202A0 *a0) {
     Unkstruct_801202A0 *s1 = a0->unk64;
     Unkstruct_801202A0 *s0 = a0->unkCC.a;

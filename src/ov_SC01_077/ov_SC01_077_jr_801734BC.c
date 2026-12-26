@@ -22,7 +22,6 @@ typedef void (*Handler)(Entry_tag *);
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 guess_TestGameFlag(s32 arg);
 extern void func_80015954(SVECTOR *a0, s32 a1);
-extern void func_80013F3C(s32 a0);
 extern s32 guess_TestGameFlag(s32 a0);
 extern u16 D_80078EA6;
 extern s16 g_PlayerHp[];
@@ -364,7 +363,6 @@ void func_80174BF4(void * arg0)
 
 #include "../shared/ov/func_80174C80.h"
 
-extern void func_80013F3C(s32 a0);
 /* $v0 at exit: lh $v0, 0x3C($sp) at ov_MAIN_012:0x80174E74; no byte-neutral return: `return 0;` moved `lh v1,60(sp)` at +0x1C4, ov_SC01_077 objdump */
 s32 func_80174CB0(Unkstruct_80126948 *param_1, s32 param_2)
 {

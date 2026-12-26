@@ -1,6 +1,5 @@
 /* func_8012BB3C — shared body (overlay slot 0x80128158, h_exact d4f9dd59). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 ratan2(s32 a0, s32 a1);
 s32 func_8012BB3C(HiLo32 *arg0, HiLo32 *arg1, u32 arg2, s32 arg3) {
     s32 a;   /* $s1 */
     register s32 div __asm__("$16"); /* $s0 */  // !FAKE: pin $16 — NEEDED DIFFERS (P36 rung B headers1) wall:lreg-priority

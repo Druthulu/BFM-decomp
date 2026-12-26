@@ -10,14 +10,9 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern void func_80013F3C(s32 a0);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern Unkstruct_800B5BD8 *func_800D21C4(void *a0, void *a1, s32 a2);
-extern void func_800D1FC8(s32 a0, s32 a1);
 extern void func_800D23D0(void *a0);
-extern void guess_AddPolyG4(void *a0, void *a1);
-extern void func_80017DC4(void *a0, void *a1);
 
 /* func_8016AB6C (ov_SC01_077 jr family, 188 ins, jtbl_801D8BC8) — Phase 26 crack
  * PIN-FREE.  Status: **MATCH (188 ins)**, jtbl VERIFIED exact.
@@ -957,9 +952,6 @@ void func_8016C998(s32 param_1)
 #include "../shared/ov/cls_166634f54fe8.h"
 #undef SHARED_FN
 
-
-
-extern void guess_AddPolyG4(void *a0, void *a1);
 short func_8016CBC0(void)
 {
 
@@ -1346,8 +1338,6 @@ void func_8016DA7C(s32 param_1)
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_800D23D0(void *a0);
-extern Unkstruct_800B5BD8 *func_800D21C4(void *a0, void *a1, s32 a2);
-extern void func_800D1FC8(s32 a0, s32 a1);
 
 void func_8016DC20(s16 *param_1) {
 

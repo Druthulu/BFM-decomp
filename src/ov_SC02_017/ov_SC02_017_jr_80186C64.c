@@ -8,20 +8,14 @@ extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern void func_80013F3C(s32 a0);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern void func_80017E68(void *a0, void *a1);
 extern void func_800D23D0(void *a0);
-extern void guess_AddPolyG4(void *a0, void *a1);
-extern void func_80017DC4(void *a0, void *a1);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8();
 extern void RotTransSV(void *a0, void *a1, void *a2);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern u8 aD8018A800[] __asm__("D_8018A800");
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern s32 gVecX __asm__("D_80126B5C");
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern u8 D_80126B5C;
@@ -558,8 +552,6 @@ void func_80187A68(void *a0) {
 //   (4) order the three global assigns B60,B5C,B64 (B60 first → v0/v1/a2 alloc); (5) explicit
 //   `case 2: break;` after case 3 so gcc emits the `beq $v1,2` test with case1 falling into case3.
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80187AB0(s32 param_1) {
 
     extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
@@ -689,8 +681,6 @@ void func_80187D80(int param_1)
 
 // @class: other
 // @unstuck(P36): none — MATCH (expected); 16-bit sh stores via short* casts, s0=param_1 call-crossing
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80187E9C(int param_1)
 {
@@ -1130,8 +1120,6 @@ void func_801888BC(s32 s0) {
     }
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80188974(int param_1)
 {
     int v0;
@@ -1537,8 +1525,6 @@ s32 func_80189354(s32 a0, s32 a1) {
     return (s32)guess_SpawnActorNoArg(0x85, a0);
 }
 
-extern void func_80017DC4(void *a0, void *a1);
-extern void func_80017E68(void *a0, void *a1);
 extern void func_800D23D0(void *a0);
 
 // @class: regalloc-order
@@ -1606,9 +1592,6 @@ s32 func_80189384(s32 param_1) {
     }
     ((Unkstruct_801202A0 *)param_1)->unk2.s = ((Unkstruct_801202A0 *)param_1)->unk2.s + 1;
 }
-
-
-extern void guess_AddPolyG4(void *a0, void *a1);
 
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (168 ins). Keys: (1) pin param->$s1 via `register int self __asm__("$17")=param_1`
@@ -1729,7 +1712,6 @@ void func_80189868(void *a0) {
  * which is the cast-at-use-site form: an s32 parameter narrowed at the call.
  */
 
-extern void func_80013F3C(s32 a0);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_801898A4(s32 a0, void *a1, void *a2) {

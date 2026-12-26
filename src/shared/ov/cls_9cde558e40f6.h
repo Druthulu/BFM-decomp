@@ -4,6 +4,5 @@
  * rank 2 src/ov_SC03_126/ov_SC03_126_jr_8015C32C.c:2052 rejected by type_census --check */
 void SHARED_FN(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_80181CEC[])(void);
     D_80181CEC[a0->unk2.u]();
 }

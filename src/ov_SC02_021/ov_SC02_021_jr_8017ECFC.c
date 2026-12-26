@@ -5,7 +5,6 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern void func_80015954(SVECTOR *a0, s32 a1);
-extern s32 func_800D0F4C(s32 a0);
 extern u8 guess_g_ClockMinute; // Names ledger: config/names.tsv guess_g_ClockMinute
 extern int func_800D0F8C(int a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
@@ -100,8 +99,6 @@ void func_8017EF3C(s32 arg0) {
     func_801788B8(arg0, (s32)func_8017F1B4);
 }
 
-
-extern s32 func_800D0F4C(s32 arg);
 #define SHARED_FN func_8017EF90
 #include "../shared/ov/cls_ca28bbf00f4d.h"
 #undef SHARED_FN
@@ -135,8 +132,6 @@ void *arg0;
         guess_StartActorSequence((s32)arg0, (s32)&D_8018DC00);
     }
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8017F0C4(s32 param) {
     s32 x;

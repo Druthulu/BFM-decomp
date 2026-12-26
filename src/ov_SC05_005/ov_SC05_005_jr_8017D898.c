@@ -15,16 +15,11 @@ extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern void func_80013F3C(s32 a0);
-extern s32 func_80012A60(s32 a0, s32 a1);
 extern u8 D_80126B5C;
-extern s32 func_80013328(s32 a0, s32 a1);
 /* canonical TU type (engine_core) — read via *(u16*) cast */
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
-extern void func_800D0C48(s32 a0);
-extern void func_800D1FC8(s32 a0, s32 a1);
 extern s32  RotMatrixX(s32 a0, void *a1);
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
@@ -83,8 +78,6 @@ void func_8017E778(void *a0) {
 #undef SHARED_FN
 
 #include "../shared/ov/func_8017E81C__1834ba2f.h"
-
-extern void func_800D0C48(s32 a0);
 
 #define SHARED_FN func_8017E85C
 #include "../shared/multi/cls_b4142e5af3b1.h"
@@ -390,8 +383,6 @@ u32 func_8017F0AC(s16 *param_1, s16 *param_2, s16 *param_3) {
 #include "../shared/ov/cls_b6f074caa951.h"
 #undef SHARED_FN
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_8017F1F8(s32 arg0) {
     s32 v0 = ((s32 (*)(s32))guess_AllocModelObject)(arg0);
     ((Unkstruct_801202A0 *)arg0)->unk20.val = v0;
@@ -427,7 +418,6 @@ void func_8017F274(void) {
  * which is the cast-at-use-site form: an s32 parameter narrowed at the call.
  */
 
-extern void func_80013F3C(s32 a0);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_8017F284(s32 a0, void *a1, void *a2) {
@@ -1452,7 +1442,6 @@ void func_80181224(void *a0) {
 
 void func_801812F4(s32 a0) {
     extern u8 D_80126B5C;
-    extern s32 func_80013328(s32 a0, s32 a1);
     s16 t;
     s32 vec[4];
 
@@ -1877,7 +1866,6 @@ void func_80181F84(s32 a0) {
     guess_NextStep((void *)a0);
 }
 
-extern s32 func_80012A60(s32 a0, s32 a1);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
 void func_80181FCC(s32 a0)

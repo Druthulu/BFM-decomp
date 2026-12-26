@@ -1,6 +1,5 @@
 /* func_801298F4 — shared body (overlay slot 0x80128158, h_exact 66d5a6ea). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern unsigned short D_800B99F0;
 void func_801298F4(void *arg0) {
     register Ent_956C *a __asm__("$7");  // !FAKE: pin $7 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
     s32 base4C;

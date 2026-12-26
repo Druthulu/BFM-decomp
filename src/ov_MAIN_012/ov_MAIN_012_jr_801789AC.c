@@ -8,16 +8,12 @@ extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_800D24A0(s32 a0);
 extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
-extern void func_800D24A0(s32 arg);
 extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 extern unsigned short guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
-extern void func_800D24A0(int);
 void guess_RequestSound(s32 a0, s32 a1);
-extern s32 func_80012A60(s32 a0, s32 a1);
 s32 func_801497A8(Unkstruct_80126B58 *a0);
 void func_801599A4(Unkstruct_80126B58 *a0);
 void func_80149864(void);
@@ -1235,9 +1231,6 @@ void func_8017A4AC(void) {
 #include "../shared/ov/cls_823efd3d5ca7.h"
 #undef SHARED_FN
 
-extern s32 func_80012A60(s32 a0, s32 a1);
-
-
 void func_8017AE2C(s32 param_1) {
 
     Unkstruct_801202A0 *pv = param_1;
@@ -1859,8 +1852,6 @@ void func_8017C080(void) {
     guess_g_MenuFrameCounter++;
 }
 
-
-extern void func_800D24A0(s32);
 extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 
 void func_8017C0DC(void) {

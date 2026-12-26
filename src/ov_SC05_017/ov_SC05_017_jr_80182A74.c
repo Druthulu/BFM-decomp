@@ -10,7 +10,6 @@ extern s32 guess_TestGameFlag(s32);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8();
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void func_80178BF8(void);
 extern void func_80178BF8();   /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2541) */
 
@@ -944,8 +943,6 @@ s32 func_801843E0(void *a0)
 #include "../shared/ov/cls_40942eba0168.h"
 #undef SHARED_FN
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 s32 func_801844BC(void *a0, void *a1) {
 
     s32 v0;
@@ -1385,7 +1382,6 @@ void func_80184F5C(s32 arg0) {
 /* §37 lever (A): conform to the TU's existing decl verbatim (TU lines 6430 /
  * 6862 both say `void`); the s32 return is recovered by a cast at the call
  * site below. Decl-only change => zero bytes move. */
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80184F64(s32 a0) {
 
@@ -1463,8 +1459,6 @@ void func_80184FEC(s32 a0) {
 
     D_801B89D4[CAST_SIGN(u16, a0, 0x2)](a0);
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_801851C4(s32 a0) {
 

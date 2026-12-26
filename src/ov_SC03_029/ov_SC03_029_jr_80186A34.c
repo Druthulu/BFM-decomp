@@ -9,7 +9,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
  /* 0x20 */
            /* 0x38 */
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern void func_80013F3C(s32 a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void ApplyMatrixSV(void *m, void *vin, void *vout);
@@ -323,7 +322,6 @@ s32 func_80187118(s32 a0, s32 a1)
  * which is the cast-at-use-site form: an s32 parameter narrowed at the call.
  */
 
-extern void func_80013F3C(s32 a0);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_801872B4(s32 a0, void *a1, void *a2) {

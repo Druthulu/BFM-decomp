@@ -14,14 +14,11 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern s32 func_80012A60(s32 a0, s32 a1);
 extern u8 D_80126B5C;
 extern s32 guess_TestGameFlag(s32 a0);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32);
 extern u16 D_801270C0;
-extern void func_80013E94(void *a0, void *a1);
-extern void func_800D0C48(s32 a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8();
@@ -1108,7 +1105,6 @@ void func_8017F9D0(void *arg0)
 
 void func_8017FB24(s32 param_1)
 {
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
     s32 v0;
 
     if ((guess_TestGameFlag(0xF0) & 0xFF) == 0) {
@@ -1221,8 +1217,6 @@ s32 func_8017FDFC(s32 param_1)
     return 0;
 }
 
-extern void func_800D0C48(s32 a0);
-
 s32 func_8017FE6C(s32 a0) {
 
     s16 s0;
@@ -1248,8 +1242,6 @@ s32 func_8017FE6C(s32 a0) {
 #define SHARED_FN func_8017FF3C
 #include "../shared/ov/cls_6cd03b3b44a9.h"
 #undef SHARED_FN
-
-extern void func_800D0C48(s32 a0);
 
 #define SHARED_FN func_8017FF90
 #include "../shared/ov/cls_fe1bd6a0c89e.h"
@@ -1429,7 +1421,6 @@ void func_801805B0(s32 *a0, s32 a1) {
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
-extern void func_80013E94(void *a0, void *a1);
 
 void func_8018061C(param_1)
 int param_1;
@@ -1571,8 +1562,6 @@ void func_80180A38(void *arg0) {
     }
     func_80180C00((s32)arg0);
 }
-
-extern s32 func_80012A60(s32 a0, s32 a1);
 
 void func_80180AC0(void *a0, u8 *a1)
 {

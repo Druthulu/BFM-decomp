@@ -9,7 +9,6 @@ extern void func_800D23D0(void *a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80183BF8(s32 arg0) {
     s32 v1;
@@ -243,7 +242,6 @@ void func_80184040(s32 arg0) {
 
 void func_80184210(void *a0)
 {
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
     s32 v0;
     s32 p;
@@ -1014,7 +1012,6 @@ void func_80185730(void *a0)
 
     extern Rec8_8018A390_80185730 D_801B9330[];
 
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
     extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
     Mat32_8018A390_80185730 m;               /* sp+0x10 */
@@ -2033,7 +2030,6 @@ void func_80186A1C(void *a0) {
  */
 void func_80186A58(void *a0)
 {
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
     s32 *tbl;
     s32 v0;
@@ -2133,8 +2129,6 @@ void func_80186BE4(void *a0) {
 
 
 #include "common.h"
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80186D10(void *a0)
 {

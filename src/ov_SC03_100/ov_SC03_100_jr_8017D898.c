@@ -12,10 +12,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern void func_800D0C48(s32 a0);
-extern void func_80017E68(void *a0, void *a1);
-extern void guess_AddPolyG4(void *a0, void *a1);
-extern void func_80017DC4(void *a0, void *a1);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
@@ -100,8 +96,6 @@ s32 func_8017E89C(s32 a0) {
     ((Unkstruct_8017CB30 *)a0)->unk15 += 1;
     return 0;
 }
-
-extern void func_800D0C48(s32 a0);
 
 #define SHARED_FN func_8017E8DC
 #include "../shared/multi/cls_b4142e5af3b1.h"
@@ -1173,8 +1167,6 @@ void func_80180F64(s32 a0) {
  *    the HImode load (result is truncated), then the signed compare must materialize the
  *    sign extension of the just-stored register.
  */
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8018101C(void *a0) {
 
@@ -2797,9 +2789,6 @@ void func_801837FC(void *a0)
 
 
 void func_801838C8(void *a0) {
-    extern void func_80017DC4(void *a0, void *a1);
-    extern void func_80017E68(void *a0, void *a1);
-    extern void guess_AddPolyG4(void *a0, void *a1);
 
     u8 buf[0x60];
     u8 *p;

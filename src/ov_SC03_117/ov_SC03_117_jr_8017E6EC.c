@@ -10,7 +10,6 @@ extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 /* func_8017E6EC — ov_SC03_117 six-way state-machine dispatcher */
 
@@ -627,7 +626,6 @@ save:
 }
 
 extern s32 guess_TestGameFlag(s32 arg);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8017F894(void *a0) {
     s32 v0;
@@ -659,8 +657,6 @@ void func_8017F894(void *a0) {
 
 void func_8017F97C(void) {
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8017F984(void *a0) {
     s32 v0;
@@ -709,7 +705,6 @@ void func_8017FA90(s32 param_1) {
 
 void func_8017FB04(s32 s1)
 {
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
     s32 s0;
     u32 s2;
@@ -1229,8 +1224,6 @@ s32 func_80180AB4(s32 a0, s32 a1, s16 a2, s16 a3, s32 a4) {
 #define SHARED_FN func_80180B88
 #include "../shared/ov/cls_5892b1e3a142.h"
 #undef SHARED_FN
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80180BC4(void *a0)
 {

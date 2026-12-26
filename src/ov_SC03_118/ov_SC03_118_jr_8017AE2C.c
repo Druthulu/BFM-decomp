@@ -15,8 +15,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern void func_80147364(u16, s32);
-extern void func_80013F3C(s32 a0);
-extern s32 func_80012A60(s32 a0, s32 a1);
 extern void func_80147364(u16 a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
@@ -26,8 +24,6 @@ extern s16 D_80126B3A;
 extern s16 D_8011F9C8;
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-
-extern s32 func_80012A60(s32 a0, s32 a1);
 
 extern s16 D_801D47A8;
 
@@ -669,9 +665,6 @@ void func_8017C03C(void *a0) {
         }
     }
 
-
-extern void func_80013F3C(s32 a0);
-
 void func_8017C290(int a, s16 *b, SVECTOR_8017E72C *c, SVECTOR_8017E72C *d,
                    SVECTOR_8017E72C *e, SVECTOR_8017E72C *f, s16 *g)
 {
@@ -1209,9 +1202,6 @@ void func_8017D1E0(void *a0)
         ((void (*)(s32))guess_FreeSmallObject)((s32)a0);
     }
 }
-
-
-extern void func_80013F3C(s32 a0);
 
 void func_8017D318(int a0, SVECTOR_8017C290 *a1, SVECTOR_8017C290 *a2, s32 a3)
 {
@@ -2440,8 +2430,6 @@ s32 func_8017F4CC(void)
 
 
 #include "../shared/ov/func_8017F4F8__fb05278a.h"
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8017F558(s32 a0) {
 

@@ -7,14 +7,11 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern s32 func_800D0F4C(s32 a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8();
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void func_80178BF8(void);
 extern void func_80178BF8();   /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2541) */
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8018631C(s32 a0) {
     s32 idx;
@@ -291,8 +288,6 @@ void func_80186B54(unsigned int ent, unsigned int arg1) {
     }
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
     void func_80186BEC(void *a0) {
         s32 v0 = ((s32 (*)(void *))guess_AllocModelObject)(a0);
         ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
@@ -369,7 +364,6 @@ void func_80186DAC(void *arg0) {
     guess_UpdateActorModelMatrix((s32)arg0);
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 arg);
 
 void func_80186DDC(void *arg0) {
@@ -467,8 +461,6 @@ s32 aF8018CB18(void *a0)
     func_80178BF8();
     return (s32)func_80172710;
 }
-
-extern s32 func_800D0F4C(s32 a0);
 
 #define SHARED_FN func_80187004
 #include "../shared/ov/cls_2f3c8c78b510.h"

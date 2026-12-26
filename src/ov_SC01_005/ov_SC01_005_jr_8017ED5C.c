@@ -10,7 +10,6 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern void func_800D0C48(s32 a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
@@ -472,7 +471,6 @@ s32 func_8017F730(void) {
 
 
 extern B16_SC01_005_8017ED5C D_800A5E88, D_800A5E98, D_800A5EA8;
-extern void func_800D0C48(s32);
 
 s32 func_8017F790(s32 a0) {
     u8 c;
@@ -1154,8 +1152,6 @@ void func_80180B34(void *a0) {
         *(short *)(*(int *)((char *)a0 + 0xd0) + 0xfc) = 2;
     }
 
-
-extern void func_800D0C48(s32 arg);
 #define SHARED_FN func_80180B44
 #include "../shared/ov/cls_42ed21e35548.h"
 #undef SHARED_FN
@@ -1212,8 +1208,6 @@ s32 func_80180BDC(Unkstruct_801202A0 *a0) {
 
 #include "common.h"
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80180C98(s32 param_1) {
     s32 v0;
 
@@ -1265,8 +1259,6 @@ void func_80180D9C(s32 a0) {
     guess_StartActorSequence(a0, D_801BC78C[((Unkstruct_801202A0 *)a0)->unkFC.s]);
     ((Unkstruct_801202A0 *)a0)->unkFC.s = 0;
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80180E24(s32 param_1)
 {
@@ -1413,8 +1405,6 @@ s32 a0;
 
 
 #include "common.h"
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_801812B0(s32 a0) {
     s16 rect[4];
@@ -1617,8 +1607,6 @@ skip2:
     }
     
 }
-
-extern void func_800D0C48(s32 a0);
 
 void func_80181894(s32 a0) {
     s32 p1;

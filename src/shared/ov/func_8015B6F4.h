@@ -1,13 +1,5 @@
 /* func_8015B6F4 — shared body (overlay slot 0x80128158, h_exact f543534a). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 guess_IsSquarePressed(Unkstruct_80126B58 *a0);
-extern void func_80156648(Unkstruct_80126B58 *a0);
-extern void guess_SetAnim(Unkstruct_80126B58 *a0, s32 a1);
-extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
-extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32 a0, void *a1, s32 a2, s32 a3);
-extern void guess_PlaySoundUnlessSkipped(s32 arg0);
-extern void guess_PlaySound(u16 arg0);
-extern s32 D_800D4A9C;
 int func_8015B6F4(Unkstruct_80126B58 *param_1)
 {
     unsigned int f44;

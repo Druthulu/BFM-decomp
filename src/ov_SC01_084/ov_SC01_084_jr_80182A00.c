@@ -196,7 +196,6 @@ void func_80182DF8(void *a0) {
  *   func_80182F90  same-TU sibling defined later in this file (INCLUDE_ASM at
  *                  line 3923); forward-declared here.
  */
-extern s32 func_80013328(s32 a0, s32 a1);
 extern u8 D_80126B5C;
 
 void func_80182E14(s32 a0) {
@@ -355,7 +354,6 @@ void func_80183068(void *a0)
     }
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern s16 D_801C7748;
 
 void func_80183244(s32 param_1) {
@@ -1431,8 +1429,6 @@ void func_80184834(s32 param_1) {
     }
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 extern void (*D_8018A978[])(void);
 
 void func_80184908(s32 param_1)
@@ -1461,7 +1457,6 @@ void func_801849D8(void *a0) {
         M2C_FIELD(a0, s16 *, 0xA) = -0x4BD;
     }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern s32 D_80186B78[];
 extern s16 D_801C7748;
 
@@ -1589,8 +1584,6 @@ void func_80184CE8(s32 a0) {
 
 void func_80184D88(void) {
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80184D90(void *a0) {
     s32 v0;
@@ -1805,8 +1798,6 @@ void func_80185348(s32 param_1) {
 void func_801853C4(void) {
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_801853CC(s32 param_1) {
     s32 v0;
 
@@ -1870,8 +1861,6 @@ void func_80185528(void *arg0)
         func_8012C098(arg0);
     }
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_801855EC(s32 param_1)
 {
@@ -1940,8 +1929,6 @@ void func_801856D8(int param_1)
     }
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_801857BC(s32 param_1)
 {
     s32 iVar1;
@@ -1967,8 +1954,6 @@ void func_80185834(s32 param_1) {
     s32 v0;
     s32 a;
     s32 pad[2];
-
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
     (void)&pad;
     v0 = ((s32 (*)(void))guess_AllocModelObject)();
@@ -2281,8 +2266,6 @@ s32 func_80185E68(s32 a0, s32 a1) {
     return (s32)guess_SpawnActorNoArg(0x85, a0);
 }
 
-extern void func_80017DC4(void *a0, void *a1);
-extern void func_80017E68(void *a0, void *a1);
 extern void func_800D23D0(void *a0);
 
 // @class: regalloc-order
@@ -2350,9 +2333,6 @@ s32 func_80185E98(s32 param_1) {
     }
     ((Unkstruct_801202A0 *)param_1)->unk2.s = ((Unkstruct_801202A0 *)param_1)->unk2.s + 1;
 }
-
-
-extern void guess_AddPolyG4(void *a0, void *a1);
 
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (168 ins). Keys: (1) pin param->$s1 via `register int self __asm__("$17")=param_1`
@@ -2470,8 +2450,6 @@ void func_8018637C(void *a0) {
 //   `*(s32*)&in.lo = D_80126B60` then the high short RMW'd `in.hi -= 0x20` (memory lhu/sh, not reg);
 //   (4) order the three global assigns B60,B5C,B64 (B60 first → v0/v1/a2 alloc); (5) explicit
 //   `case 2: break;` after case 3 so gcc emits the `beq $v1,2` test with case1 falling into case3.
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_801863B8(s32 param_1) {
 
@@ -2602,8 +2580,6 @@ void func_80186688(int param_1)
 
 // @class: other
 // @unstuck(P36): none — MATCH (expected); 16-bit sh stores via short* casts, s0=param_1 call-crossing
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_801867A4(int param_1)
 {

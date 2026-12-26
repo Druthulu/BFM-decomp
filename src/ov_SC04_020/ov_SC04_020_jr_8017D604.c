@@ -13,11 +13,9 @@ typedef void (*Handler)(struct Entry_8016E95C *);
          /* 16-byte stride array element */
 extern s32 guess_TestGameFlag(s32 arg);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern s32 func_80012A60(s32 a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern u16 D_801270C0;
-extern void func_800D0C48(s32 a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8();
@@ -547,8 +545,6 @@ void func_8017EA04(void *a0) {
 #include "../shared/ov/cls_b79d8a2ab53c.h"
 #undef SHARED_FN
 
-extern s32 func_80012A60(s32 a0, s32 a1);
-
 void func_8017EA7C(void *a0, u8 *a1)
 {
 
@@ -842,7 +838,6 @@ s32 func_8017F320(void) {
 
 void func_8017F3C0(s32 a0) {
     extern s32 guess_TestGameFlag(s32 a0);
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
     s32 v0;
 
     if ((guess_TestGameFlag(0xF0) & 0xFF) == 0) {
@@ -1746,8 +1741,6 @@ void func_80180D84(void *a0) {
     D_801AA414[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80180DC0(void *param_1) {
     extern u8 D_801AA3EC;
     s32 v0;
@@ -1778,8 +1771,6 @@ void func_80180EA4(void) {
         guess_AllocRenderWorkRecord((s32)&D_801AA41C);
     }
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80180EE0(s32 a0) {
     extern void (*D_801AA3EC)(s32);
@@ -1817,8 +1808,6 @@ void func_80180EE0(s32 a0) {
 #define SHARED_FN func_80180F88
 #include "../shared/ov/cls_40942eba0168.h"
 #undef SHARED_FN
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 s32 func_80180F98(void *a0, void *a1) {
 
@@ -2259,7 +2248,6 @@ void func_80181A38(void) {
 /* §37 lever (A): conform to the TU's existing decl verbatim (TU lines 6430 /
  * 6862 both say `void`); the s32 return is recovered by a cast at the call
  * site below. Decl-only change => zero bytes move. */
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80181A40(s32 a0) {
 
@@ -2337,8 +2325,6 @@ void func_80181AC8(s32 a0) {
 
     D_801B618C[CAST_SIGN(u16, a0, 0x2)](a0);
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80181CA0(s32 a0) {
 

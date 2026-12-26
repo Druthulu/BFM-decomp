@@ -10,15 +10,12 @@ void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 guess_TestGameFlag(s32 arg);
-extern s32 func_80013294(void *a0, void *a1);
 extern u8 D_80078E50;
 void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 s32 func_8012EF70(s32 a0, Vec3s *a1);
 extern s32 guess_TestGameFlag(s32 a0);
-extern s32 func_80135260(s32 arg0, s32 arg1, s16 *arg2, s16 *arg3);
 extern s16 g_PlayerHp;
 extern void func_800139C8(s32 a0, void *a1, void *a2);
-extern void func_8001382C(s32 a0, void *a1, void *a2);
 extern s32 func_8014ED28(Unkstruct_80126B58 *a0);
 
 extern s32 guess_TestGameFlag(s32 arg);

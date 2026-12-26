@@ -3,8 +3,6 @@
  * rank 2 src/ov_SC06_018/ov_SC06_018_jr_80187AEC.c:4640 rejected by type_census --check */
 void SHARED_FN(Unkstruct_8011DB30 *param_1) {
 
-    extern u8 D_800D387C[];
-    extern u8 D_800D3888[];
     Unkstruct_800B5BD8 *t;
 
     param_1->unk20.spr->head.unk20.s = (u32)&D_800D387C;

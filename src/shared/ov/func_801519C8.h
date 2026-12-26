@@ -1,17 +1,6 @@
 /* func_801519C8 — shared body (overlay slot 0x80128158, h_exact 74a72f91). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern u8 D_80062BF4[];
 extern M2C_UNK D_800D5880;
-extern s32 D_800D58AC;
-extern void guess_StartPadVibration(void *a0);
-extern void guess_SpawnSmallObjectType1DAbove(Unkstruct_80126B58 *a0, s32 a1, s32 a2);
-extern int func_80151204(Unkstruct_80126B58 *a0, int a1);
-extern s32 func_80012A60(s32 a0, s32 a1);
-extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
-extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
-extern void func_80149020(Unkstruct_80126B58 *a0);
-extern void guess_PlaySoundUnlessSkipped(s32 arg0);
-extern void guess_NextStep(void *a0);
 void func_801519C8(Unkstruct_80126B58 *arg0) {
     s16 r;
     u8 v1;

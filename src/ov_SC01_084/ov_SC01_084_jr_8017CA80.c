@@ -11,9 +11,7 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
-extern void func_80013F3C(s32 a0);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
-extern void func_800D0C48(s32 a0);
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
@@ -265,7 +263,6 @@ void func_8017DE84(s32 param_1) {
        /* 0x08 */
 
 /* TU-verified declarations (src/ov_SC01_084/ov_SC01_084_jr_8017CA80.c) */
-extern void func_80013F3C(s32 a0);
 
 /* not present in the destination TU; sibling TU ov_SC01_084_jr_801789AC.c spells it this way */
 
@@ -338,8 +335,6 @@ s32 func_8017E0FC(s32 param_1)
 void func_8017E170(void *a0) {
     D_8018A300[((Dst *)a0)->unk15]();
 }
-
-extern void func_800D0C48(s32 a0);
 
 s32 func_8017E1AC(s32 param_1)
 {
@@ -956,8 +951,6 @@ void func_8017F308(void *a0)
 
 #include "common.h"
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_8017F378(s32 param_1)
 {
     s32 iVar1;
@@ -1019,8 +1012,6 @@ void func_8017F474(void *a0) {
 
 void func_8017F558(void) {
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8017F560(void *a0) {
     s32 v0;

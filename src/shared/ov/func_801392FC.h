@@ -1,7 +1,5 @@
 /* func_801392FC — shared body (overlay slot 0x80128158, h_exact f712e690). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern u16 GetTPage(s32 a0, s32 a1, s32 a2, s32 a3);
-extern s32 func_80052460(s32 a0, s32 a1, s32 a2);
 void func_801392FC(struct S8013A0A4 *arg0, s32 arg1, u8 *arg2)
 {
     Unkstruct_801397B0 buf; s32 tail[6];

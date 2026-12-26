@@ -3,7 +3,6 @@
 extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
-extern s32 func_80013294(void *a0, void *a1);
 int func_80144B14(Unkstruct_801202A0 *param_s0)
 {
     u16 local_buf1[3];

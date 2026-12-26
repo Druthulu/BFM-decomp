@@ -15,10 +15,8 @@
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
 extern void func_801577C8(s32 arg0);
-extern s32 func_80013294(void *a0, void *a1);
 s32 func_80135888(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
 extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
-extern void func_8001382C(s32 a0, void *a1, void *a2);
 s32 func_8014ED28(Unkstruct_80126B58 *a0);
 void guess_ClearMoveVector(void *a0);
 s32 func_8014CC28(Unkstruct_80126B58 *a0);
@@ -418,7 +416,6 @@ s32 arg0;
  */
 extern void (*D_801891B8[])(void *);
 
-extern s32 func_80013294(void*, void*);
 extern s32 guess_TestGameFlag(s32 a0);
 
 /* $v0 at exit: result of 0x800CCCC0 or result of guess_StartChargedSquareAction or result of guess_StartSquareAction or result of guess_StartTriangleAction or result of func_80159B70 or result of guess_EnterState11 or result of func_80161208 or result of func_80161B18 or result of func_80161CD0 or result of func_801725A4 or addiu $v0, $zero, 0x1 at ov_SC01_077:0x8015BB98 or negu $v0, $v0 at ov_SC01_077:0x8015BC34; no byte-neutral return: `return 0;` moved `bnez v0,<func_8015B950+0x424>` at +0x20, ov_SC01_077 objdump */
@@ -595,8 +592,6 @@ void func_8015BFF4(void *a0)
 #include "../shared/ov/func_8015C08C.h"
 
 #include "../shared/ov/func_8015C0C4.h"
-
-extern void func_8001382C(s32 a0, void *a1, void *a2);
 
 /* $v0 at exit: result of guess_NextStep or result of guess_TickWaitTimer_2 or result of func_8014F3E8 or result of func_8015BE94 or result of func_8015C0C4 or result of guess_EnterState9 or andi $v0, $a0, 0x4000 at ov_SC01_077:0x8015C284; no byte-neutral return: `return 0;` moved `beqz a0,<func_8015C128+0x1b0>` at +0x14C, ov_SC01_077 objdump */
 s32 func_8015C128(s32 param_1) {

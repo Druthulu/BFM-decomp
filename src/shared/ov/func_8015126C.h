@@ -2,39 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8015126C(Unkstruct_80126B58 *p)
 {
-    extern s32 D_80127078;
-    extern s32 D_80126AE4;
-    extern s32 D_801151FC;
-    extern s32 D_80127518;
     extern s32 D_800AE6A8;       /* +0x8 == guess_g_CurrentEvent (s32) */
-    extern Unkstruct_80078E78 guess_g_PlayerRecord;     /* +0x49 == D_80078EC1 (u8) */ // Names ledger: config/names.tsv guess_g_PlayerRecord
-    extern s32 func_801470A0(void *a0);
-    extern s32 func_8014A454(Unkstruct_80126B58 *a0);
-    extern void func_80160368(s32 *a0);
-    extern s32 func_801619D0(Unkstruct_80126B58 *a0);
-    extern s32 func_80151880(Unkstruct_80126B58 *a0);
-    extern void func_800CCF68(Unkstruct_80126B58 *);
-    extern s32 func_80161A00(Unkstruct_80126B58 *a0);
-    extern s32 func_801518D8(Unkstruct_80126B58 *a0);
-    extern void func_800CCF58(void *);
-    extern s32 func_80161A30(Unkstruct_80126B58 *a0);
-    extern s32 func_80161A60(Unkstruct_80126B58 *a0);
-    extern void func_801599A4(Unkstruct_80126B58 *);
-    extern void func_801607B8(s32 *a0);
-    extern void guess_ClearHideRequest221(Unkstruct_80126B58 *a0);
-    extern s32 func_80029D3C(s32 n);
-    extern s32 func_8014CB7C(void);
-    extern void func_80153C9C(void);
-    extern void func_8015173C(Unkstruct_80126B58 *a0);
-    extern s32 func_801725CC(Unkstruct_80126B58 *a0);
-    extern void func_8014B310(void);
-    extern void func_8014B4D4(Unkstruct_80126B58 *a0);
-    extern void func_8014B944(s32 a0, s32 a1, s32 a2);
-    extern void func_80146D80(Unkstruct_80126B58 *a0);
-    extern void guess_SetVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
-    extern void guess_PlaySoundUnlessSkipped(s32 arg0);
-    extern void func_8014BD24(s32 a0, s32 a1);
-    extern void guess_SpawnSmallObjectType1DAbove(Unkstruct_80126B58 *a0, s32 a1, s32 a2);
     u8  *r = &guess_g_PlayerRecord;     /* $s2 */
     s32 *q = &D_800AE6A8;   /* $s1 */
     register s32 sh16 __asm__("$2");                 /* $v0 */  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B t8_hdr1) wall:lreg-priority

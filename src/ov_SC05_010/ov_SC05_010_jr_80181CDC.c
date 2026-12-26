@@ -5,7 +5,6 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern void func_800D0C48(s32 a0);
 extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
@@ -816,7 +815,6 @@ void func_8018340C(void *a0)
  *  L165 func_8014704C, L1785 guess_g_PlayerPosZ, L3231 guess_FreeActor, L51 guess_RequestSound,
  *  L949 rand) — the `(void)`-declared callees are reached through the TU's own
  *  ((void (*)(s32))f)(x) cast idiom (func_801844AC L3710). */
-extern void func_800D0C48(s32 a0);
 extern s16  func_80174774(void);  /* TU decl says s16, but the target has NO
                                   * sll/sra extension before the beqz -> the call site
                                   * is reached through an s32-returning cast (below). */
@@ -1187,7 +1185,6 @@ void func_801843C4(s32 param_1)
 
 #include "common.h"
 
-extern void func_800D0C48(s32 a0);
 extern s32 D_8018C490;
 
 void func_801844AC(s32 param_1) {

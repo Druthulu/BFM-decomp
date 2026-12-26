@@ -8,9 +8,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
   /* == engine_types.h OtBlk */
           /* the guess_g_DoubleBufferIndex buffer index */
  /* libgpu P_TAG */
-extern void func_80017E68(void *a0, void *a1);
-extern void guess_AddPolyG4(void *a0, void *a1);
-extern void func_80017DC4(void *a0, void *a1);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
@@ -1581,9 +1578,6 @@ void func_8018AB34(void *a0)
 
 
 void func_8018AC00(void *a0) {
-    extern void func_80017DC4(void *a0, void *a1);
-    extern void func_80017E68(void *a0, void *a1);
-    extern void guess_AddPolyG4(void *a0, void *a1);
 
     u8 buf[0x60];
     u8 *p;

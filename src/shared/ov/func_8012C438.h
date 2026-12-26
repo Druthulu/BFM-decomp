@@ -1,9 +1,5 @@
 /* func_8012C438 — shared body (overlay slot 0x80128158, h_exact 26de808c). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void *func_8001CFDC(s32 a, s32 b);
-extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
-extern void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1);
-extern u8 D_80078EAE;
 s32 func_8012C438(Unkstruct_801202A0 *a0, Unkstruct_80186C30 *a1) {
     s32 v;
     CAST_ALIAS(Unkstruct_80186C30 *, (u8 *)a0, 0x78) = a1;

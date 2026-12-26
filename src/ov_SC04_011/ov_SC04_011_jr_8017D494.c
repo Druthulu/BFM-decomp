@@ -15,12 +15,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern u8 D_80126B5C;
-extern void func_8001382C(s32 a0, void *a1, void *a2);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
-extern void func_800D0C48(s32 a0);
-extern Unkstruct_800B5BD8 *func_800D21C4(void *a0, void *a1, s32 a2);
-extern void func_80017E68(void *a0, void *a1);
-extern void func_80017DC4(void *a0, void *a1);
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
@@ -532,7 +527,6 @@ void func_8017E558(void *arg0) {
 
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern void func_80017DC4(void *a0, void *a1);
 
 void func_8017E6EC(s32 a0, s32 a1) {
 
@@ -760,8 +754,6 @@ void func_8017EE14(void *a0) {
 
 
 #include "common.h"
-
-extern Unkstruct_800B5BD8 *func_800D21C4(void *a0, void *a1, s32 a2);
 
 void func_8017EE50(s32 a0) {
     s32 a1;
@@ -997,9 +989,6 @@ void func_8017F6D8(s32 arg0) {
     func_8017F700(arg0, &D_80193F64);
 }
 
-extern void func_80017DC4(void *a0, void *a1);
-extern void func_80017E68(void *a0, void *a1);
-
 void func_8017F700(s32 a0, s32 a1)
 {
     s32 p;
@@ -1129,8 +1118,6 @@ s32 func_8017FA68(s32 a0) {
     return 0;
 }
 
-extern void func_800D0C48(s32 a0);
-
 #define SHARED_FN func_8017FAA8
 #include "../shared/multi/cls_b4142e5af3b1.h"
 #undef SHARED_FN
@@ -1154,8 +1141,6 @@ s32 func_8017FB80(s32 arg0)
 #define SHARED_FN func_8017FBBC
 #include "../shared/multi/cls_af99c5b3dbef.h"
 #undef SHARED_FN
-
-extern void func_800D0C48(s32 a0);
 
 #define SHARED_FN func_8017FBC4
 #include "../shared/ov/cls_30e9e720d3d3.h"
@@ -2970,8 +2955,6 @@ L_end:
 
 #include "common.h"
 
-extern void func_800D0C48(s32 a0);
-
 void func_80182D34(s32 a0) {
     s32 s0 = a0;
     s32 v0;
@@ -3938,8 +3921,6 @@ void func_801840B8(void) {
 
 
 #include "common.h"
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_801840F8(void *a0) {
     void *ent = a0;
@@ -7039,8 +7020,6 @@ s32 func_80188E00(s32 a0, void *a1)
  *    target's `vars= 8` frame — there is no dead local here (§83c / §162i1).
  */
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80188E88(void *a0)
 {
     s32 ent = (s32)a0;
@@ -7261,8 +7240,6 @@ s32 func_80189478(s32 arg0)
 
 #include "common.h"
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_80189578(void *a0)
 {
     s32 v0;
@@ -7355,8 +7332,6 @@ void func_80189764(void *a0) {
     }
 }
 
-extern void func_80017DC4(void *a0, void *a1);
-
 s32 func_8018985C(void *a0, void *a1)
 {
     MATRIX_8018985C mtx;
@@ -7423,8 +7398,6 @@ void func_80189A98(void) {
 
 
 #include "common.h"
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80189AEC(void *a0) {
     s32 v0;
@@ -7682,7 +7655,6 @@ void func_8018A0E0(s32 arg0)
  *   typed by access width (lw -> s32 table; 12-byte stride record block -> u8[],
  *   spelled like the TU's neighbouring `extern u8 D_801E57F8[];` at L6244).
  */
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8018A1B4(void *a0) {
     s32 v0;
@@ -7796,8 +7768,6 @@ void func_8018A488(void *a0) {
  *    and the trailing 0x18 store is what cross_jump merges into the join block's
  *    `jal rand` delay slot. Do not pre-schedule for gcc.
  */
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8018A4C4(void *a0)
 {
@@ -7933,8 +7903,6 @@ void func_8018A7E8(s32 a0)
 
 
 #include "common.h"
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8018A8EC(void *a0)
 {
@@ -8134,8 +8102,6 @@ int func_8018AD3C(s16 *param_1, s32 *param_2, s32 param_3)
 
 
 #include "common.h"
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8018AEA8(void *a0)
 {
@@ -8891,8 +8857,6 @@ void func_8018BDCC(void *a0) {
 
 #include "common.h"
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_8018BE08(void *a0) {
     s32 v0;
 
@@ -8920,8 +8884,6 @@ void func_8018BE08(void *a0) {
 
 
 #include "common.h"
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8018BEEC(void *a0)
 {
@@ -8997,7 +8959,6 @@ void func_8018C07C(s32 arg0) {
 
 #include "common.h"
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* Second-pass repair notes (SCHEDULE-REORDER, sched2 LUID tie-break).
@@ -9334,8 +9295,6 @@ void func_8018C8D4(void *a0)
 
 #include "common.h"
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_8018C94C(void *a0) {
     s32 v0;
     s32 t0;
@@ -9402,8 +9361,6 @@ void func_8018CA04(s32 arg0) {
         guess_FreeActor((void *)arg0);
     }
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8018CA98(void *a0)
 {
@@ -9541,8 +9498,6 @@ void func_8018CCB8(s32 arg0) {
 
 
 #include "common.h"
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8018CD8C(void *a0) {
     s32 v0;
@@ -9927,8 +9882,6 @@ void func_8018D6C4(void *a0) {
 
 #include "common.h"
 
-extern void func_8001382C(s32 a0, void *a1, void *a2);
-
 void func_8018D7C8(int param_1, int param_2)
 {
     s16 dx;
@@ -10000,8 +9953,6 @@ void func_8018DA18(s32 a0, void *a1) {
  * confirmed via normalized asm diff (only the D_* data-symbol addresses and
  * instruction addresses differ).
  */
-
-extern void func_80017DC4(void *a0, void *a1);
 
 void func_8018DA64(void *a0, void *a1, SVECTOR_8018DA64 *a2, s32 *a3, SVECTOR_8018DA64 *a4) {
     S16F18 prim;

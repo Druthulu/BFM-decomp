@@ -1,10 +1,10 @@
 #include "common.h"
 #include "../shared/engine_prelude.h"
+#include "ov_SC07_010.h"
 
 
 void func_8013B568(s32 arg0) {
 
-    extern s32 D_80182714;
     D_80182714 = arg0;
 }
 
@@ -34,7 +34,6 @@ void func_8013B568(s32 arg0) {
  * 66/66 instructions byte-identical (match_one --o0).
  */
 void func_8013B598(s32 a0, u16 *a1) {
-    extern Spr_8013B598 D_801A9420[];
 
     D_801A9420[a0].f0 = 1;
     D_801A9420[a0].unk4 = ((Src_8013B598 *)a1)->x;
@@ -48,7 +47,6 @@ void func_8013B598(s32 a0, u16 *a1) {
 
 void func_8013B6A0(s32 idx, u16 *src, s32 val)
 {
-    extern Ent_8013B6A0 D_801A9420[];
 
     D_801A9420[idx].f0 = 1;
     D_801A9420[idx].unk4 = ((Src_8013B6A0 *)src)->x;
@@ -60,7 +58,6 @@ void func_8013B6A0(s32 idx, u16 *src, s32 val)
 
    /* sizeof 0x1C stride */
 void func_8013B7AC(int a0) {
-    extern E_3B7AC D_801A9420[];
  D_801A9420[a0].f0 = 0; }
 
 
@@ -68,26 +65,12 @@ void func_8013B7AC(int a0) {
 
 void func_8013B7F4(s32 a0, s32 a1) {
 
-    extern s32 D_801A953C;
     func_8013B83C(a0, a1, D_801A953C);
 }
-
-
-extern s32 D_801A94D8;
-extern s32 D_801A953C;
 
 void func_8013B83C(Unkstruct_8017FA5C_2 *a0, s32 a1, s32 a2) {
                        /* sizeof 0x1C */
     extern E_3B7AC_8013B7AC D_801DAA08_e[] __asm__("D_801A9420");
-    extern s32 D_801A94BC;
-    extern s32 D_801A94C0;
-    extern s32 D_801A94C4;
-    extern s32 D_801A94E8;
-    extern s32 D_801A9538;
-    extern s32 D_801A9540;
-    extern s16 D_800B9A0E;
-    extern void GsInitCoordinate2(s32 a0, void *a1);
-    extern void guess_InitPacketModel(Unkstruct_8017FA5C *a0, void *a1);
     s32 i;
 
     D_801A94D8 = 0;
@@ -171,7 +154,6 @@ void func_8013B83C(Unkstruct_8017FA5C_2 *a0, s32 a1, s32 a2) {
 
 void func_8013BC7C(void *arg0) {
 
-    extern void (*D_80181F78[])(void *);
     D_80181F78[((S_8013BC7C *)arg0)->unk68](arg0);
 }
 
@@ -186,7 +168,6 @@ void func_8013BC7C(void *arg0) {
  * zero body instructions. 22/22 byte-identical via rtu_match. */
 void func_8013BCDC(void) {
 
-    extern s32 D_80182714;
     s32 pad[4];
     if (D_80182714 != 0) {
         ((void (*)(void))D_80182714)();
@@ -197,16 +178,12 @@ void func_8013BCDC(void) {
 
 void func_8013BD34(s32 a0) {
 
-    extern s32 D_801A94D8;
     func_8013BD74(&D_801A94D8, a0);
 }
 
 
 
 extern s16 D_801A93E0;
-extern s16 D_801A93E2;
-extern s16 D_801A93E4;
-extern s16 D_801A93E6;
 
 void func_8013BD74(Unkstruct_8017FA5C *a0, Unkstruct_8017FA5C_2 *a1) {
     /* §100 draft-LOCAL types: file-scope typedefs are NOT carried by extract_unit/remap_hseq, so a
@@ -266,8 +243,6 @@ void func_8013BD74(Unkstruct_8017FA5C *a0, Unkstruct_8017FA5C_2 *a1) {
     }
 }
 
-
-extern void func_8013C0F8(ModelBlob_8013C0F8 *param_1);
 #include "../shared/ov/func_8013C08C.h"
 
 
@@ -284,7 +259,6 @@ extern void func_8013C0F8(ModelBlob_8013C0F8 *param_1);
 
 void func_8013C938(void) {
 
-    extern s32 D_801A94D8;
     D_801A94D8 = 1;
 }
 
@@ -292,7 +266,6 @@ void func_8013C938(void) {
 
 void func_8013C964(void) {
 
-    extern s32 D_801A94D8;
     D_801A94D8 = 0;
 }
 

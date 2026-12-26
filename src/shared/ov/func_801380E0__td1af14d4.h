@@ -2,23 +2,6 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 /* $v0 at exit: result of guess_CloseTextWindow or result of func_80139B18 or addiu $v0, $zero, 0xD at ov_SC01_000:0x8013812C or addiu $v0, $zero, 0xA at ov_SC01_000:0x80138750; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x6B0, ov_SC01_000 objdump */
 s32 func_801380E0(struct S8013A0A4 *arg0) {
-    extern void func_8001931C(void);
-    extern void func_8001AAD0(s32, s32);
-    extern s32 func_8001B22C(void);
-    extern void guess_SetGameFlag(s32, s32);
-    extern s32 func_800CF864(s32, s32);
-    extern void func_80138AB4(struct S8013A0A4 *a0, s32 arg1);
-    extern s32 func_80138C60(struct S8013A0A4 *, s32);
-    extern void func_80138D58(struct S8013A0A4 *a0, u16 a1);
-    extern s32 func_80138DE0(struct S8013A0A4 *arg0, u8 arg1, s32 arg2);
-    extern void func_801391F0(struct S8013A0A4 *a0, s32 arg1);
-    extern s32 func_80139220(struct S8013A0A4 *a0);
-    extern void func_80139788(s32);
-    extern void guess_CloseTextWindow(struct S8013A0A4 *arg0);
-    extern void func_80139A8C(struct S8013A0A4 *a0);
-    extern void func_80139B18(struct S8013A0A4 *a0);
-    extern s16 D_8012752C;
-    extern u8 *D_80127530[];
 
     u16 *p;
     TextAddr_801380E0 base;

@@ -1,29 +1,7 @@
 /* func_80155800 — shared body (overlay slot 0x80128158, h_exact ac3af9dd). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void func_8001382C(s32 a0, void *a1, void *a2);
-extern void guess_SetMoveVector(Unkstruct_80126B58 *a0, s32 *a1);
-extern s32 guess_TickWaitTimer_2(void *a0);
-extern void guess_ApplyVelocity(s32 *a0);
-extern void guess_SetVelocityFromMoveVector(Unkstruct_80126B58 *arg0);
-extern u16 guess_GetPadHeld(Unkstruct_80126B58 *a0);
-extern u16 guess_GetPadPressed(Unkstruct_80126B58 *a0);
-extern s32 guess_IsDirectionHeld(Unkstruct_80126B58 *a0);
-extern int func_80148AFC(void *a0);
-extern s32 guess_IsConfirmPressed(Unkstruct_80126B58 *a0);
-extern void guess_EnterJumpState(void);
-extern void guess_StartSquareAction(Unkstruct_80126B58 *a0);
-extern void func_80149B14(Unkstruct_80126B58 *a0);
-extern void func_80154134(Unkstruct_80126B58 *a0);
-extern void func_801599A4(Unkstruct_80126B58 *a0);
-extern void func_80159B3C(void *a0);
 /* $v0 at exit: result of guess_EnterJumpState or result of func_80149B14 or result of func_80155FF8 or result of func_80159B3C or result of func_8015A230 or result of func_80161208 or ori $v0, $v0, 0x3 at ov_MAIN_012:0x80155930; no byte-neutral return: `return 0;` moved `bnez v0,<func_80155800+0x234>` at +0x21C, ov_MAIN_012 objdump */
 s32 func_80155800(Unkstruct_80126B58 *arg0) {
-    extern s32 D_8011F730;
-    extern int func_80155A44(int);
-    extern s32 func_80155F80(Unkstruct_80126B58 *a0);
-    extern int func_80155FF8(Unkstruct_80126B58 *arg, int a1);
-    extern void func_8015A230(s32*);
-    extern s32 func_80161208(void *);
     struct { s16 a, b, c, d, e, f, g, h, i, j, k, l; } sp10;
     u8 temp_v0;
     u8 temp_v1;

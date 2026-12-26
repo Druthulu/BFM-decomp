@@ -10,20 +10,16 @@
      /* 0x20 */
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
-extern s32 func_80012A60(s32 a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 a0);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32);
-extern void func_800D0C48(s32 a0);
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-
-extern s32 func_80012A60(s32 a0, s32 a1);
 
 extern s16 D_80193198;
 
@@ -605,8 +601,6 @@ void func_8017CE68(void *a0) {
 #include "../shared/ov/cls_4e0fdb97b17b.h"
 #undef SHARED_FN
 
-extern void func_800D0C48(s32 a0);
-
 #define SHARED_FN func_8017CEC0
 #include "../shared/multi/cls_b4142e5af3b1.h"
 #undef SHARED_FN
@@ -771,7 +765,6 @@ void func_8017D3E0(s32 a0) {
  *    local across the join it becomes a GLOBAL allocno instead, local-alloc
  *    hands the constants $v0 first, and the whole chain comes out swapped.
  */
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_8017D4CC(s32 param_1) {
     s32 iVar2;

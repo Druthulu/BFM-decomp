@@ -1,12 +1,5 @@
 /* func_80152AC8 — shared body (overlay slot 0x80128158, h_exact 5dc4521e). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void func_8014BC44(Unkstruct_80126B58 *a0, s32 a1);
-extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
-extern void func_801553C0(Unkstruct_80126B58 *a0);
-extern void guess_ClearHideRequest222(Unkstruct_80126B58 *a0);
-extern void func_801472B4(Unkstruct_80126B58 *a0);
-extern void guess_SetVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
-extern void func_80153C18(void);
 void func_80152AC8(s32 a0) {
     Unkstruct_80126B58 *s0 = a0;
     func_8014BC44(s0, s0->unkF2.s);

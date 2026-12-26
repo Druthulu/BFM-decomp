@@ -1,14 +1,5 @@
 /* func_80145B24 — shared body (overlay slot 0x80128158, h_exact c2f43c61). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 guess_GetStoryProgress(void);
-extern s32 func_800291DC(s32);
-extern void func_800291C8(s32, s32);
-extern void func_80162120(void);
-extern void guess_SetGameFlag(s32, s32);
-extern s32 func_80165A50(s32);
-extern void func_80029514(s32);
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-extern u8 D_80078EC0;
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 void func_80145B24(void)
 {

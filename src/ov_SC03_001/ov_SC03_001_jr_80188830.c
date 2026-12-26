@@ -9,7 +9,6 @@ extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 extern s32 guess_TestGameFlag(s32 arg0);
 
@@ -142,8 +141,6 @@ void func_801889E0(void *a0) {
 void func_80188B44(void *a0) {
     D_801C0E1C[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80188B80(void *a0)
 {
@@ -395,7 +392,6 @@ void func_80188F6C(void) {
 
 
 void func_80188FDC(void) {
-    extern void func_800D24A0(s32 a0);
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
     extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 

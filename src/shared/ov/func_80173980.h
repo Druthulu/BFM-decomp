@@ -1,7 +1,5 @@
 /* func_80173980 — shared body (overlay slot 0x80128158, h_exact c0ab9406). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void func_80171A1C(Unkstruct_80126B58 *a0);
-extern SVECTOR D_80126B30;
 void func_80173980(Unkstruct_80126B58 *a0) {
     if (D_80126B30.vx == 0) {
         a0->unkAC.u |= 0x80;

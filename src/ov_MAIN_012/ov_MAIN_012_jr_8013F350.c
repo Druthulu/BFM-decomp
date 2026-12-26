@@ -8,21 +8,17 @@ extern s32 guess_TestGameFlag(s32);
 /* canonical (10 siblings): scalar s32 — store (s32)ptr */
 extern void *memcpy(void *, const void *, unsigned int);
 extern u16 D_801270C0;
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern s32 RotTransPers(s32, s32, s32 *, s32 *);
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 extern s32 RotTransPers(s32, s32, s32*, s32*);
 extern void *memcpy(void *, const void *, u32);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void *func_8005C324(int dst, int src, int n) __asm__("memcpy"); /* Phase-24: 0x8005C324 is named memcpy for overlays (whale needs it); keep the non-builtin C name here (else built-in codegen), emit via asm-label */
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
 extern void ApplyMatrixSV(void *m, Svec_801372B0 *in, Svec_801372B0 *out);
 extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_800D24A0(s32 a0);
 extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
-extern void func_800D24A0(s32 arg);
 extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 extern s16 D_8011514C;
 extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
@@ -987,8 +983,6 @@ void func_80141874(void) {
 //   (2) Reconcile with the TU/engine_core canonical types: guess_g_MenuPanelSizes is `u8[]` (decays -> `*(u16*)guess_g_MenuPanelSizes`),
 //       D_8011515C is `u8` (halfword store -> `*(u16*)&D_8011515C`), guess_TestGameFlag is `s32(s32)`. Do not
 //       redeclare these — the shared DEFINE macros already provide them (conflicting-types hard error).
-
-extern void func_800D24A0(int);
 
 /* $v0 at exit: addiu $v0, $v0, 0x1 at ov_MAIN_012:0x80141A44; no byte-neutral return: `return 0;` moved `li v1,1` at +0x114, ov_MAIN_012 objdump */
 s32 func_801418F8(void) {

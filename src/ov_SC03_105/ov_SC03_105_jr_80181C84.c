@@ -10,9 +10,6 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);    /* TU:4375 (TU-authoritative) */
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);    /* TU-authoritative */
 extern Unkstruct_80126B58 guess_g_PlayerActor;                        /* TU:7037 house spelling; base taken as (u8 *)& like TU:7059 */ // Names ledger: config/names.tsv guess_g_PlayerActor
 
 #include "common.h"
@@ -2324,8 +2321,6 @@ void func_80185FB4(s32 a0, s32 a1, s32 a2)
 
 
 #include "common.h"
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_801860D0(int param_1)
 {

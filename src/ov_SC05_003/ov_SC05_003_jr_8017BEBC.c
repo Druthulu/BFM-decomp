@@ -15,14 +15,11 @@ extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern void func_80013F3C(s32 a0);
 extern u8 D_80126B5C;
-extern s32 func_80013328(s32 a0, s32 a1);
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern u16 D_801270C0;
-extern void func_800D0C48(s32 a0);
 extern void func_800D23D0(void *a0);
 extern s32  RotMatrixX(s32 a0, void *a1);
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
@@ -464,8 +461,6 @@ s32 func_8017DE7C(s32 a0) {
     ((Unkstruct_8017CB30 *)a0)->unk15 += 1;
     return 0;
 }
-
-extern void func_800D0C48(s32 a0);
 
 #define SHARED_FN func_8017DEBC
 #include "../shared/multi/cls_b4142e5af3b1.h"
@@ -1996,8 +1991,6 @@ void func_80180CE8(s32 a0, s32 a1, s32 a2) {
     func_80180D70(a0, a0 + 0xE8);
 }
 
-
-extern void func_80013F3C(s32 a0);
 extern s32 RotMatrixX(s32, void *);
 
 #define SHARED_FN func_80180D70
@@ -2110,8 +2103,6 @@ void func_8018111C(s32 param_1)
 
 
 #include "common.h"
-
-extern s32  func_80013328(s32 a0, s32 a1);
 
 extern u8 D_80126B5C;
 

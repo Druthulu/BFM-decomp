@@ -1,14 +1,7 @@
 /* func_80156B74 — shared body (overlay slot 0x80128158, h_exact 892f5585). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80156B74(Unkstruct_80126B58 *param_1, u32 param_2, u8 *param_3) {
-    extern SVECTOR D_80126AF0[];
-    extern SVECTOR D_801270A8;
-    extern void guess_GetPlayerFramePointsA(s32 a0, s32 a1);
-    extern void func_801484E8(s32 a0, s32 a1);
-    extern void guess_GetPlayerFramePointsB(s32 a0, s32 a1);
-    extern void func_8014856C(s32 a0, s32 a1);
     extern void func_800139C8(s32 a0, void *a1, void *a2);
-    extern void func_80156ECC(s32 a0, void *a1, SVECTOR *a2, SVECTOR *a3, SVECTOR *a4);
     u16 local_28[3];
     Unkstruct_8013B83C auStack_20;
     RenderHead *v1 = param_1->unk20.h;

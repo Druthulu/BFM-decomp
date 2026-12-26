@@ -1,8 +1,5 @@
 /* func_8014462C — shared body (overlay slot 0x80128158, h_exact c5084991). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
-extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
-extern void guess_ZeroMemory(void *a0, s32 a1);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 void func_8014462C(Unkstruct_801202A0 *a0) {
     Unkstruct_800B5BD8 *s1 = (Unkstruct_800B5BD8 *)((u8 *)a0->unkCC.p);

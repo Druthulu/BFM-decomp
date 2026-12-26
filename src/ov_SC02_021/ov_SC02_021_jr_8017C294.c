@@ -11,7 +11,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
-extern void func_800D0C48(s32 a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
@@ -75,8 +74,6 @@ void func_8017D218(void *a0) {
 
 
 #include "../shared/ov/func_8017D254__aa2bf039.h"
-
-extern void func_800D0C48(s32 a0);
 
 s32 func_8017D294(u8 *a0) {
     if (--(((Dst *)a0)->unk28) == -1) {

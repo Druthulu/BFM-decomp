@@ -1,17 +1,6 @@
 /* func_80160410 — shared body (overlay slot 0x80128158, h_exact 6a51c7ff). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void guess_StartPadVibration(void *a0);
-extern void func_80149020(Unkstruct_80126B58 *a0);
-extern void func_80013E94(void *a0, void *a1);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void guess_PlaySoundUnlessSkipped(s32 arg0);
-extern void func_8001382C(s32 a0, void *a1, void *a2);
-extern void guess_SetMoveVector(Unkstruct_80126B58 *a0, s32 *a1);
-extern void guess_SetWaitTimer_2(void *a0, s32 a1);
-extern void func_801553A8(Unkstruct_80126B58 *a0);
-extern s32 guess_GetCameraRelativeYaw(Unkstruct_80126B58 *a0);
-extern void guess_NextStep(void *a0);
-extern u8 guess_g_RumblePatternShort; // Names ledger: config/names.tsv guess_g_RumblePatternShort
 extern s16 guess_g_CameraRelativeYaw; // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
 void func_80160410(Unkstruct_80126B58 *a0)
 {

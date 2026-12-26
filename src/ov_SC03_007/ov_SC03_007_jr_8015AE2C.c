@@ -5,8 +5,6 @@
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
 extern void func_801577C8(s32 arg0);
-extern s32 func_80013294(void *a0, void *a1);
-extern void func_8001382C(s32 a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32);
 extern void func_801577C8(s32 arg0);
 
@@ -392,7 +390,6 @@ s32 arg0;
  *    them as `goto` to a shared assignment, never as an if/else ladder.
  */
 
-extern s32 func_80013294(void*, void*);
 extern s32 guess_TestGameFlag(s32 a0);
 
 /* $v0 at exit: result of 0x800CCCC0 or result of guess_StartChargedSquareAction or result of guess_StartSquareAction or result of guess_StartTriangleAction or result of func_80159B70 or result of guess_EnterState11 or result of func_80161208 or result of func_80161B18 or result of func_80161CD0 or result of func_801725A4 or addiu $v0, $zero, 0x1 at ov_SC03_007:0x8015BB98 or negu $v0, $v0 at ov_SC03_007:0x8015BC34; no byte-neutral return: `return 0;` moved `bnez v0,<func_8015B950+0x424>` at +0x20, ov_SC03_007 objdump */

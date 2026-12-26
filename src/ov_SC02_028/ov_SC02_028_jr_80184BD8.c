@@ -963,7 +963,6 @@ void func_80186D94(void *a0) {
 
 void func_80186DD0(s32 param_1)
 {
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
     s32 v0;
 
     v0 = ((s32 (*)(void))guess_AllocModelObject)();
@@ -1777,8 +1776,6 @@ void func_80188300(void *a0) {
  *    the HImode load (result is truncated), then the signed compare must materialize the
  *    sign extension of the just-stored register.
  */
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80188354(void *a0) {
 

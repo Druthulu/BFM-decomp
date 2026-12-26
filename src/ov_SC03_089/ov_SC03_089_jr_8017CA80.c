@@ -13,7 +13,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
          /* 16-byte stride array element */
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern void func_800D0C48(s32 a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
@@ -727,8 +726,6 @@ s32 func_80180F68(s32 a0) {
     ((Unkstruct_8017CB30 *)a0)->unk15 += 1;
     return 0;
 }
-
-extern void func_800D0C48(s32 a0);
 
 #define SHARED_FN func_80180FA8
 #include "../shared/multi/cls_b4142e5af3b1.h"
@@ -2551,7 +2548,6 @@ void func_80184D40(void *a0) {
 
 void func_80184D7C(s32 param_1)
 {
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
     s32 obj;
     s32 sub;
@@ -2958,8 +2954,6 @@ void func_80185880(void *a0) {
  * block, just re-keyed to mod-8/0x10.
  */
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-
 void func_801858BC(s32 param_1) {
 
     s32 unused[2]; /* dead 8-byte local — frame padding (cookbook idiom 6) */
@@ -3128,8 +3122,6 @@ void func_80185C58(s32 param_1) {
  *    the HImode load (result is truncated), then the signed compare must materialize the
  *    sign extension of the just-stored register.
  */
-
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 void func_80185CCC(void *a0) {
 
