@@ -99,16 +99,14 @@ void func_801EF7A8(Unkstruct_80126B58 *a0) {
 
 #include "common.h"
 
-const Blk8_md_SC03_076 D_801EF474[3] = {
-    {-43, -130, -267, 0},
-    {8, 992, 0, 0},
-    {8, 992, 0, 0},
-};
+const Blk8 D_801EF474 = {-43, -130, -267, 0};
+const Blk8 D_801EF47C = {8, 992, 0, 0};
+const Blk8 D_801EF484 = {8, 992, 0, 0};
 
 void func_801EF804(u32 arg0) {
-    Blk8_md_SC03_076 buffer;
+    Blk8 buffer;
 
-    buffer = D_801EF474[0];
+    buffer = D_801EF474;
 
     if (func_80171D78(arg0, &buffer)) {
         ((void (*)(u32))func_80171A1C)(arg0);
