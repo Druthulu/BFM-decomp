@@ -6,7 +6,6 @@ u32 v;
 s16 idx;
 {
 
-    extern u8 D_80182A5C[];
     Sp_80175DA8 *r;
     u16 c;
     u16 flag;

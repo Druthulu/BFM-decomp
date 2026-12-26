@@ -2,8 +2,6 @@
  * exemplar src/ov_SC03_108/ov_SC03_108_jr_8017BEBC.c:4163 · rank 1/3 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0 */
 void SHARED_FN(Unkstruct_801202A0 *param_1)
 {
-    extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-    extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 
     guess_ClearVelocityAndSetGravity(param_1);
     guess_SetForwardVelocity(param_1, 0xFFFD8000);

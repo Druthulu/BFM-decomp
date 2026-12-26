@@ -1650,6 +1650,7 @@ extern void func_8001CA88(s32, s32);
 extern void func_8001CB00(Unkstruct_800B5BD8 *, void *, s32, s32);
 extern void func_8001CB6C(Unkstruct_800B5BD8 *, s32, s32, s32);
 extern void func_8001CC3C(Unkstruct_800B5BD8 *, void *, s32, s32);
+extern void func_8001CD04(struct Unkstruct_800B5BD8 *, s32);
 extern void func_8001CD50(Unkstruct_800B5BD8 *, s32);
 extern void guess_InitObjectKind6(Unkstruct_800B5BD8 *, s32);
 extern void func_8001CEC0(Unkstruct_800B5BD8 *, s32);

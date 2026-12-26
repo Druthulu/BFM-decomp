@@ -2,10 +2,6 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 /* $v0 at exit: result of guess_AllocSpriteObject or addiu $v0, $zero, 0x5 at ov_SC03_126:0x8016C648 or addiu $v0, $v0, 0x1 at ov_SC03_126:0x8016C71C; no byte-neutral return: `return 0;` moved `beqz s2,<func_8016C49C+0x28c>` at +0x1BC, ov_SC03_126 objdump */
 s32 func_8016C49C(Unkstruct_8011D030 *param_1_arg) {
-    extern s32 VectorNormalSS(void *, void *);
-    extern void guess_InitObjectKind6(Unkstruct_800B5BD8 *a0, s32 a1);
-    extern short func_8016CF04(Unkstruct_8011D030 *, s32);
-    extern u8 D_8018EDD8[];
     extern u8 D_8018EE98;
 
     Unkstruct_8011D030 *param_1 = ((u16 *)param_1_arg);

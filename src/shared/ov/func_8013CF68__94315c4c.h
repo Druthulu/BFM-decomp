@@ -2,21 +2,6 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8013CF68()
 {
-    extern void guess_SetFlatLightOrDefault(s32 a0, void *a1);
-    extern u8 D_800A5E94[];
-    extern s32 D_800A5E8C;
-    extern s32 D_800A5E90;
-    extern u8 D_800A5E95;
-    extern u8 D_800A5E96;
-    extern Rec9 D_8018F9D0;
-    extern u8 D_8018F9D1;
-    extern u8 D_8018F9D2;
-    extern u8 D_8018F9D3;
-    extern u8 D_8018F9D4;
-    extern u8 D_8018F9D5;
-    extern u8 D_8018F9D6;
-    extern u8 D_8018F9D7;
-    extern u8 D_8018F9D8;
 
     u8 t0, t1, t2;
     u8 *base;

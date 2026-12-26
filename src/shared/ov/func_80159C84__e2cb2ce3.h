@@ -3,11 +3,6 @@
 void func_80159C84(Unkstruct_80126B58 *p) {
 
     extern void (*D_80181914[])(void *);  /* canonical */
-    extern s32 D_800D5F04;
-    extern s32 D_800D5F14;
-    extern s32 D_800D5F34;
-    extern s32 D_800D5F44;
-    extern s32 D_800D49F4;
     s32 t;
 
     if (((s32 (*)(void))func_80149D9C)() != 0) {

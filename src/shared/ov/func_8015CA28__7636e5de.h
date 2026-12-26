@@ -3,7 +3,6 @@
 void func_8015CA28(Unkstruct_80126B58 *param_1) {
 
     extern void (*D_80181160[])(void*);
-    extern int D_80181104;
     ((void (*)(void))func_80149FB0)();
     if (((int (*)(void *))func_80161B18)(param_1) != 0) return;
     if (((int (*)(void *))func_80161B84)(param_1) != 0) return;

@@ -4,7 +4,6 @@ void func_8015C7E4(u16 *param_1)
 {
 
     extern void (*D_80181914[])(void*);
-    extern int D_801818B8;
     s32 iVar1;
     u32 uVar2;
 

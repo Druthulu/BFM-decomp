@@ -3,11 +3,6 @@
 /* $v0 at exit: result of func_8016BFA8; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x110, ov_SC03_126 objdump */
 s32 func_8016BD78(Unkstruct_8011D030 *param_1)
 {
-    extern void guess_UpdateAttachedPos(Unkstruct_8011D030 *param);
-    extern u8 D_8018EDBD;
-    extern u8 D_8018EDBE;
-    extern u8 D_8018EDC1;
-    extern u8 D_8018EDC2;
 
     Unkstruct_800B5BD8 *iVar2;
     u16 uVar1;

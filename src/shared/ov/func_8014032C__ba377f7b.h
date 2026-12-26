@@ -1,25 +1,7 @@
 /* func_8014032C — shared body (overlay slot 0x80128158, h_exact ba377f7b). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 func_8014032C(s32 param_1, s32 param_2) { extern s16 aMenuCategory_s __asm__("guess_g_MenuCategory");
-    extern int (*D_8018065C[])(void);
-    extern int (*D_8018064C[])(void);
-    extern void * D_80180368[];
-    extern void * D_80180398[];
-    extern void * D_801803A8[];
-    extern void * D_80180380[];
-    extern u8 D_80180338[];
-    extern void * D_801803C0[];
-    extern void * D_801803D8[];
-    extern void * D_801803EC[];
-    extern u8 D_8018033F[];
     extern u8 * D_8018E7C4;
-    extern u8 guess_g_EmptyText[]; // Names ledger: config/names.tsv guess_g_EmptyText
-    extern u8 D_801117B4[];
-    extern u8 D_80112BC8[];
-    extern u8 D_80112B58[];
-    extern u8 D_80112BA8[];
-    extern u8 D_80112B90[];
-
 
     int cVar1;
     unsigned int uVar3;

@@ -2,13 +2,8 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 /* $v0 at exit: result of guess_FreeSmallObject or addiu $v0, $v0, 0x1 at ov_SC03_126:0x8016AE34; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x2A4, ov_SC03_126 objdump */
 s32 func_8016AB6C(Unkstruct_8011D030 *arg0) {
-    extern u32 guess_IntToBcd(s32 a0, s32 a1);
     extern s32 guess_SjisToGlyphCodes(u8 *a0, u8 *a1);
     extern void func_8001CE28(Unkstruct_800B5BD8 *a0, u8 *a1);
-    extern u8 D_801823A4[];
-    extern u8 D_801823B4[];
-    extern u8 D_8018EC30[];
-    extern u8 D_8018EC58[];
 
     SVec_8016AB6C sp10;
     SVec_8016AB6C sp18;

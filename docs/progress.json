@@ -55,7 +55,7 @@
    "pins": 960,
    "asm_statements": 876,
    "bodies": 848,
-   "distinct_bodies": 435,
+   "distinct_bodies": 434,
    "marked_fake": 1836,
    "unmarked": 0,
    "volatile_sites": 1055,
@@ -112,7 +112,7 @@
     "census": "cache/census/P38/residue_census.json",
     "date": "2026-12-25",
     "head": "ffdb258e2e",
-    "gate_line": "check-casts: raw P=86558 I=34790 X=7614 M=3468 (uncovered P=0 I=0 X=0 M=0); macros CAST_ALIAS=3228 CAST_SIGN=11120 CAST_WIDTH=7566 CAST_MISALIGNED=1956 CAST_NONSTRUCT=633 LOBU=12 LOH=20 HIH=49 LOHU=254 HIHU=40 LOW=120 LOWU=681 RET_AS=1502 KR_AS=2247 (unbacked 772); lying=0 (ledgered 0)",
+    "gate_line": "check-casts: raw P=86558 I=34790 X=7614 M=3468 (uncovered P=0 I=0 X=0 M=0); macros CAST_ALIAS=3228 CAST_SIGN=11120 CAST_WIDTH=7566 CAST_MISALIGNED=1956 CAST_NONSTRUCT=633 LOBU=12 LOH=20 HIH=49 LOHU=254 HIHU=40 LOW=120 LOWU=681 RET_AS=1502 KR_AS=2247 (unbacked 973); lying=0 (ledgered 0)",
     "what": "type_census --check-casts --residue: raw dereference sites per form, split into covered (a rung-S RESIDUAL(<cause>) ledger entry) and uncovered; reinterpret-macro sites KEPT (backed by a rung-S KEPT entry) and unbacked; lying declarations ledgered",
     "raw": {
      "P": 86558,
@@ -133,7 +133,7 @@
      "M": 0
     },
     "macro_sites": 29428,
-    "macro_unbacked": 772,
+    "macro_unbacked": 973,
     "lying": 0,
     "lying_ledgered": 0
    }

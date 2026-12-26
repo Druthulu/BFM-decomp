@@ -3,7 +3,6 @@
 void func_8015FBE0(Unkstruct_80126B58 *param_1)
 {
 
-    extern u8 D_800B9A17;
     if (param_1->unk184.s < 0) {
         ((void (**)(s32 *))D_80181914)[param_1->unk0](param_1);
         ((void (*)(void *, s16))guess_SetState)(param_1, 0);

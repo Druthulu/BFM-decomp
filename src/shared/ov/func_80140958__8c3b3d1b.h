@@ -6,17 +6,7 @@ s16 i;
 s16 n;
 { extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex");
 
-    extern s16 D_8011514E;
     extern u8 guess_g_MenuPanelSizes[]; extern s8 aMenuPanelSizes_s[] __asm__("guess_g_MenuPanelSizes"); /* T22.c33: the signed view */ // Names ledger: config/names.tsv guess_g_MenuPanelSizes
-    extern Hw4 D_8011516A[];
-    extern Prim4 D_801800E8[];
-    extern Prim4 *D_801801DC[];
-    extern u8 D_80115143;
-    extern Prim4 D_80180098[];
-    extern s16 D_801805F8[];
-    extern s16 D_80180608[];
-    extern u16 D_80180118;
-    extern u16 D_8018011A;
   extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTables"); // Names ledger: config/names.tsv guess_g_FrontOrderingTables
   Prim4 *p;
   s16 t;

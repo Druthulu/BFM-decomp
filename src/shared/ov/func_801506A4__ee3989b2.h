@@ -2,10 +2,6 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_801506A4(s32 arg0, Unkstruct_801202A0 *arg1) { extern u16 ag_PlayerHp_u __asm__("g_PlayerHp");
     extern void func_80150820(int, unsigned short);
-    extern void func_8015086C(int);
-    extern unsigned short D_80180ED8[];
-    extern unsigned short D_80180EE0[];
-    extern unsigned short D_80180EE8[];
 
     int mode;
 

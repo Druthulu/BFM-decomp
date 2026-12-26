@@ -2,20 +2,8 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8013CB84(void) {
 
-    extern u8 guess_g_DayPeriod; // Names ledger: config/names.tsv guess_g_DayPeriod
-    extern s32 D_8018E78C;
-    extern s32 D_8018E798;
-    extern s32 D_8018E7A0;
     extern s32 D_8018FA98;
-    extern s32 D_8018FA18;
-    extern s32 D_8018FA0C[];
-    extern u8 D_8018F9D9;
-    extern u8 D_8018FB2C;
-    extern u8 D_8018FA94;
-    extern RecDA34 D_8017FBE0[];
-    extern Rec9 D_8017FBA8[];
 
-    extern Rec9 D_8018FA70;
     s32 loc = currentLocationId;
     s32 s0 = guess_g_DayPeriod;
     s32 ta, tb, tc, t;

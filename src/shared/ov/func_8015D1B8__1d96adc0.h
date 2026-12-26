@@ -3,10 +3,6 @@
 void func_8015D1B8(Unkstruct_80126B58 *a0)
 {
 
-    extern s32 D_80181340[][2];
-    extern s32 D_80181344[][2];
-    extern s32 D_80181388;
-    extern s32 D_800D4C14;
     s32 sum;
     s32 keep;
     RenderHead *obj;

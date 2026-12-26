@@ -9,8 +9,6 @@ s32 func_80135260(s32 arg0, s32 arg1, s16 *arg2, s16 *arg3)
     extern u16 *D_8017F808;
     extern u16 *D_8017F80C;
     extern u16 *D_8017F814;
-    extern s32 D_8018E6FC;
-    extern s32 D_8018E71C;
 
     u8 dead[56];
     s32 *p;

@@ -3,9 +3,6 @@
 void func_80161C24(Unkstruct_80126B58 *param_1, int param_2)
 {
 
-    extern unsigned short D_8018157C[];
-    extern unsigned short D_8018157E[];
-
     if ((unsigned int)param_2 < 8) {
         if (param_1->unkDA != 0) {
             guess_PlaySoundUnlessSkipped(D_8018157C[(unsigned int)param_2 * 2]);

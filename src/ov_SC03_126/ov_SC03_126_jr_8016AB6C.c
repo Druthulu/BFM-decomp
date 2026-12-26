@@ -13,7 +13,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern void func_80013F3C(s32 a0);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern void guess_BuildCircle12Points(void *, unsigned short);
 extern Unkstruct_800B5BD8 *func_800D21C4(void *a0, void *a1, s32 a2);
 extern void func_800D1FC8(s32 a0, s32 a1);
 extern void func_800D23D0(void *a0);
@@ -198,7 +197,6 @@ extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 // @class: schedule
 // @unstuck(P36): none — MATCH (statement order: compute puVar2 base before puVar3 table lookup so param*0x40+base schedule into prologue, leaving the 0x2c load-delay nop)
-extern void guess_BuildCircle12Points(void *, unsigned short);
 
 #include "../shared/ov/func_8016B834__95f24bc3.h"
 
@@ -347,7 +345,6 @@ extern void guess_AddPolyG4(void *a0, void *a1);
    /* 8 bytes */
                  /* 32 bytes */
 
-extern void guess_BuildCircle12Points(void*, unsigned short);
 extern void ApplyMatrixSV(void *a, void *b, void *c);
 
 #include "../shared/ov/func_8016D1D8__ba427904.h"
@@ -364,8 +361,6 @@ extern void ApplyMatrixSV(void *a, void *b, void *c);
 #include "../shared/ov/func_8016D5EC.h"
 
 #include "../shared/ov/func_8016D64C.h"
-
-extern void guess_BuildCircle12Points(void*, unsigned short);
 
 #include "../shared/ov/func_8016D688__58157d89.h"
 
@@ -416,8 +411,6 @@ extern void func_800D1FC8(s32 a0, s32 a1);
 #undef SHARED_FN
 
 #include "../shared/ov/func_8016DF20__8406ce2c.h"
-
-extern void guess_BuildCircle12Points(void *, unsigned short);
 
 #include "../shared/ov/func_8016DF5C__a8a4aea4.h"
 

@@ -2,9 +2,6 @@
  * exemplar src/ov_SC02_031/ov_SC02_031_jr_8017AE2C.c:3994 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 1, markers 0
  * rank 2 src/shared/ov/func_8017CBD4__6f36e213.h rejected by type_census --check */
 void SHARED_FN(Unkstruct_801202A0 *a0) {
-    extern void func_8002955C(void);
-    extern s32 func_8002953C(void);
-    extern void func_8002AC00(s32 arg0);
     u8 *p = a0->blkDC.f.unkDC.b;
 
     if (func_80178970() != 0) {

@@ -3,7 +3,6 @@
 void func_8013D8FC(void)
 {
 
-    extern s16 *D_8018E774;
     Cmd_8013D53C *p;
     s16 buf[4];
 

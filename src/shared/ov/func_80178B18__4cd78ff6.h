@@ -4,8 +4,6 @@
 s32 func_80178B18(Unkstruct_801202A0 *param_1, s32 param_2)
 {
     extern void func_80178BF8(void);
-    extern void func_80178CBC(Unkstruct_801202A0 *arg0, s32 arg1);
-    extern s32 D_80182400;
 
     s32 *p = &D_80182400;
     *p = ((int)param_2);

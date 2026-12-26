@@ -3,23 +3,7 @@
 extern s16 aMenuCategory_s __asm__("guess_g_MenuCategory");
 s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
 
-    extern u8  D_80180314[];
-    extern u8 D_8018032C[];
-    extern u8 D_80180338[];
-    extern u8  D_8018033F[];
-    extern u8 D_80180340[];
-    extern char *D_80180268[];
-    extern char *D_80180280[];
-    extern char *D_8018023C[];
-    extern char *D_80180250[];
-    extern char *D_801802C0;
-    extern s32 D_801802C4[];
-    extern char *D_801802D0[];
-    extern s32 guess_g_VillagerNames[]; // Names ledger: config/names.tsv guess_g_VillagerNames
-    extern s32 D_8010EDE8[];
-    extern u8  D_80115143;
     extern void * D_8018E7C4;
-    extern void * D_8018E7C0;
     s32 ret;
 
     *arg2 = 0x808080;

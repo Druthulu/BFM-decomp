@@ -3,11 +3,6 @@
 void func_80165240(void *param_1, void *param_2, CVECTOR *param_3)
 {
 
-    extern u8 D_801816F8[];
-    extern u32 D_80181718, D_8018171C, D_80181720, D_80181724;
-    extern u32 D_80181718, D_8018171C, D_80181720, D_80181724;
-    extern u32 D_80181718, D_8018171C, D_80181720, D_80181724;
-    extern u32 D_80181718, D_8018171C, D_80181720, D_80181724;
     S16F18 prim; s32 tail[1];   /* $sp+0x10 .. 0x50 */
     u8 mat[0x20];    /* $sp+0x50 .. 0x70 */
     S16F18 *p = &prim;

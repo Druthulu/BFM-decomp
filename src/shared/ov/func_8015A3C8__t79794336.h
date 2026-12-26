@@ -7,8 +7,6 @@ s32 func_8015A3C8(Unkstruct_80126B58 *arg0)
 
     extern void (*D_80181160[])(void *);
 
-    extern s32 D_800D5428;
-    extern u8 D_801810E4[];
     s32 min;
     s32 grav;
     s32 hi;

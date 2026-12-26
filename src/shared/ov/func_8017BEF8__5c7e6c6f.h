@@ -5,7 +5,6 @@ void func_8017BEF8(Unkstruct_8011D030 *param_1)
 {
     Unkstruct_800B5BD8 *s0;
     Unkstruct_8011D030 *s1;
-    extern u8 D_80182C64[];
     Unkstruct_800B5BD8 *v0;
 
     v0 = ((s32 (*)(void))guess_AllocSpriteObject)();

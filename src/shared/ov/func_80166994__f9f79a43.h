@@ -6,9 +6,7 @@ s32 func_80166994(param_1, param_2, param_3, param_4)
     s16 param_3;
     s16 param_4;
 {
-    extern Trail D_8018E9E0[];
     extern void RotTransSV(void *a0, void *a1, void *a2);
-    extern s32 VectorNormalSS(void *a0, void *a1);
 
     Trail *p = &D_8018E9E0[param_3];
     s32 uVar6 = param_1->unk34.val;

@@ -1,8 +1,6 @@
 /* func_8013E83C — shared body (overlay slot 0x80128158, h_exact 624fc4aa). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8013E83C() {
-    extern void func_80141C0C(int);
-    extern unsigned short guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
     extern unsigned short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
     extern unsigned short guess_g_MenuSwapSlot; // Names ledger: config/names.tsv guess_g_MenuSwapSlot
     extern unsigned int guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
@@ -12,13 +10,7 @@ void func_8013E83C() {
     extern unsigned short D_8011515E;
     extern unsigned short D_80115162;
     extern unsigned short D_80115166;
-    extern void * D_8018E7C0;
     extern void * D_8018E7C4;
-    extern unsigned char D_80180290;
-    extern unsigned char D_801802A8;
-    extern unsigned char D_8018031C;
-    extern unsigned char D_80180324;
-
 
     guess_g_MenuTransitionTimer = 0;
     guess_g_MenuHelpText = 0;

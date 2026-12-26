@@ -4,9 +4,6 @@
  * rank 2 src/ov_SC03_107/ov_SC03_107_jr_801789AC.c:8798 rejected by ov_SC03_111 */
 void SHARED_FN(void *a0)
 {
-    extern s32 func_8012BE54(s32 a0);
-    extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-    extern s32 rand(void);
 
     Unkstruct_801202A0 *e = (s32)a0;
     Unkstruct_801202A0 *o;

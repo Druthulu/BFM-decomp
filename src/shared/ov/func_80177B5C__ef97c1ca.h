@@ -7,7 +7,6 @@ s16 tbli;
 s16 x;
 s16 y;
 {
-    extern u8 D_80182A5C[];
     u32 *q;
     u32 v;
     u32 cl;

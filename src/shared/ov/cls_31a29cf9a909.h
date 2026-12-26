@@ -2,8 +2,6 @@
  * exemplar src/ov_SC03_108/ov_SC03_108_jr_8017F83C.c:3411 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 1, markers 0 */
 void SHARED_FN(Unkstruct_801202A0 *a0)
 {
-    extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
-    extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 
     Unkstruct_8001C9D0 *ptr;
 

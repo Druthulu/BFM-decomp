@@ -9,7 +9,6 @@ extern s32 func_80013294(void *a0, void *a1);
 extern void func_8001382C(s32 a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32);
 extern void func_801577C8(s32 arg0);
-extern void func_80161CD0(s32 a0, s32 a1);
 
 /* func_8015AE2C (ov_SC01_077_after, 562 ins, jtbl_801D8B54) — Phase 26 crack
  * Entity main-update dispatcher: 7-case switch (0/1/2/6 shared, 3/4/5 own, no default
@@ -138,7 +137,6 @@ extern void func_801577C8(s32 arg0);
 
 extern s32 func_80013294(void*, void*);
 extern s32 guess_TestGameFlag(s32 a0);
-extern void func_80161CD0(s32, s32);
 
 #include "../shared/ov/func_8015B950__efc7e09f.h"
 

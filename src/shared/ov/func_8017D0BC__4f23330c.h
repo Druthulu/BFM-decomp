@@ -2,13 +2,6 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8017D0BC(Unkstruct_801202A0 *a0) {
     extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-    extern s32  ratan2(s32 a0, s32 a1);
-    extern SVECTOR D_801152B0;
-    extern s16  D_801152B4;
-    extern s32  func_80133784(s32 a0, SVECTOR *a1, SVECTOR *a2);
-    extern s32  func_8012CEB0(SVECTOR *a0, SVECTOR *a1, s32 a2);
-    extern void RotMatrixY(s32 a0, void *a1);
-    extern Mtx8_8017DE10_8017D0BC D_800AE620;
     SVECTOR in;
     SVECTOR out;
     Mtx8_8017DE10_8017D0BC m;

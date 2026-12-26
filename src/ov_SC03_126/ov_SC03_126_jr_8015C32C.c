@@ -1149,8 +1149,6 @@ extern void *memcpy(void *dst, const void *src, unsigned int n);
 
 #include "../shared/ov/func_80164BA0__b49a1e16.h"
 
-extern void guess_BuildCircle12Points(void *, unsigned short);
-
 #include "../shared/ov/func_80164BDC__b9aaf8bd.h"
 
 

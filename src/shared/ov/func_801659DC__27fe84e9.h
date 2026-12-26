@@ -3,6 +3,5 @@
 /* $v0 at exit: result of an indirect call; no caller reads $v0 (census unused); void blocked: src/shared/ov/func_801554B8.h also declares it for ov_SC01_077 */
 s32 func_801659DC(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_801818A0[])(void);
     D_801818A0[a0->unk1A0]();
 }

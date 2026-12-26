@@ -2,7 +2,6 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 aF801848DC(Unkstruct_801202A0 *) __asm__("func_801848DC");
 extern void func_80178BF8();      /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2539) */
-extern void func_80172710(void); /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2231) */
 s32 func_8018C1E0(Unkstruct_801202A0 *a0) {
     if (a0->unk64->unk2.u != 3) {
         return 0;

@@ -2,21 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80178BF8()
 {
-    extern void func_8017B1D8(void);
-    extern short D_8018FB24;
-    extern int D_8018F918;
-    extern short D_8018F928;
-    extern short D_8018F924;
-    extern short D_8018F920;
-    extern short D_8018F91C;
-    extern int D_8018F9CC;
-    extern int D_8018F930;
     extern s16 D_8018F910[];
-    extern short D_8018F908;
-    extern short D_8018F90C;
-    extern WalkOrder_80178D40 D_8018FA80;
-    extern unsigned int D_8018F980;
-    extern unsigned short D_8018F906;
 
     unsigned short *puVar1;
     int iVar2;

@@ -3,9 +3,6 @@
 void func_8016E9EC(struct Entry_8016E95C *p)
 {
 
-    extern u8 *D_80181E60[];
-    extern u8 D_80181E78[];
-    extern u16 D_80181E7C[];
     s16 i;
     u8 *buf;
     u8 off;

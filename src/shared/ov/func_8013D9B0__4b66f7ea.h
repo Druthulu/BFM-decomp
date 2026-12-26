@@ -2,8 +2,6 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8013D9B0(int param_1)
 {
-    extern s16 *D_8018E774;
-    extern s32 D_8018E78C;
     s16 rect[4];    /* LoadImage rect: x, y, w, h */
     u32 gte[6];     /* [0] fog colour (RGB), [1] source pixel (IRGB), [2] DPCL result (ORGB); [3..5] unused (frame 0x48) */
     Cmd_8013D53C *p;

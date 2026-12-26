@@ -1,12 +1,9 @@
 /* func_80134C20 — shared body (overlay slot 0x80128158, h_exact b2c5a2f9). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 func_80134C20(s32 arg0, S0_801347A0 *arg1, s32 arg2, s32 *arg3) {
-    extern s32 guess_Vec3sDotAdd_3(SVECTOR *a0, SVECTOR *a1, s32 a2);
     extern SVECTOR * D_8017F808;
     extern SVECTOR * D_8017F80C;
-    extern SVECTOR * D_8017F810;
     extern SVECTOR * D_8017F814;
-    extern u16 D_8018E6F8;
 
     s32 temp_a3;
     s32 temp_s1;

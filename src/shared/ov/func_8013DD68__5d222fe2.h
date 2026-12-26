@@ -1,10 +1,6 @@
 /* func_8013DD68 — shared body (overlay slot 0x80128158, h_exact 5d222fe2). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8013DD68() {
-    extern void SetDrawEnv(void *p, void *env);
-    extern u16 D_800AF7B8;
-    extern u8 D_800BA0E4[];
-    extern u8 D_8017FC1C[];
 
     u32 *p;
     u16 uVar1;

@@ -2,7 +2,6 @@
  * exemplar src/ov_SC03_117/ov_SC03_117_jr_8017BEBC.c:3359 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 10, markers 0 */
 void SHARED_FN(Ent_80164930_80164930 *p) {
 
-    extern s16 D_80126B0C;
     RenderHead *o;
     s32 lim1, lim2;
     s16 t1, t2, lv1, lv2;

@@ -12,11 +12,6 @@ void func_801418F8(void)
     extern s16 D_8011515E;
     extern s16 D_80115162;
     extern s16 D_80115166;
-    extern u8  D_80180290;
-    extern u8  D_801802A8;
-    extern u8  D_8018031C;
-    extern u8  D_80180324;
-    extern void *D_8018E7C0;
     extern void *D_8018E7C4;
     u16 t;
 

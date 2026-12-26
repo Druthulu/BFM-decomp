@@ -3,7 +3,6 @@
 void func_80139BE0(struct S8013A0A4 *param_1)
 {
 
-    extern unsigned char D_8017F090[];
     int v;
 
     if (((unsigned int)param_1->field_8 & 0x2000) == 0) {

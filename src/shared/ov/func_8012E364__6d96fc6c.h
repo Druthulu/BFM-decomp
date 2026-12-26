@@ -4,8 +4,6 @@ void func_8012E364(s32 arg0_)
 {
 
     extern s16 D_80126CE0;
-    extern s32 D_8018E690;
-    extern s32 D_8018E694;
     Unkstruct_801202A0 *arg0;
     s32 prev;
     u16 flags;

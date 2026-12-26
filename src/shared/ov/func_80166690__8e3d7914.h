@@ -12,8 +12,6 @@
 s32 func_80166690(s32 param_1, s32 param_2)
 {
     extern void guess_AddPolyG4(void *a0, void *a1);
-    extern Blk20 D_800AE620;
-    extern Trail D_8018E9E0[];
 
     Src_80016C28 c;
     Blk20 blk;

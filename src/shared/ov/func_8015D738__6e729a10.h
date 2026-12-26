@@ -2,8 +2,6 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8015D738(Unkstruct_80126B58 *arg0) {
 
-    extern u8 D_801818D8[];
-    extern u8 D_801818E8[];
     u8 *p = &guess_g_PlayerRecord;
     Unkstruct_801202A0 *s1;
     ((void (*)(void))func_80148AFC)();

@@ -4,15 +4,6 @@ extern s16 aMenuCategory_s __asm__("guess_g_MenuCategory");
 extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex");
 void func_8013FAF8(s16 arg0, s16 arg1) {
 
-    extern Hw4    D_8011516A[];
-    extern GsOT  guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
-    extern Blk60  D_8017F4C4[];
-    extern Blk20  D_8017F7C4[];
-    extern Prim4  D_8017F8C4[];
-    extern Prim4  D_8017F934[];
-    extern Prim4 *D_8017FA28[];
-    extern s32    D_8017FA48[];
-    extern char *D_8017FA68[];
     u8 sp18[72];
     s32 sp60[2];
     s32 *ot;

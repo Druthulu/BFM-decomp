@@ -6,12 +6,6 @@ s32 func_8015AE2C(Unkstruct_80126B58 *arg0)
 {
     extern void (*D_80181160[])(void *);
     extern s16 guess_g_CameraRelativeYaw[]; extern u16 aCameraRelativeYaw_u __asm__("guess_g_CameraRelativeYaw"); // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
-    extern u8 D_800D4BE0[];
-    extern s32 D_800D4E94;
-    extern s32 D_800D4ED4;
-    extern u8 D_800D4F8C[];
-    extern s32 D_800D4A9C;
-    extern s32 D_800D4B48;
 
     s32 flag;
     s32 r;

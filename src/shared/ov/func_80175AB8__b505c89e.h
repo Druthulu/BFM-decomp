@@ -4,30 +4,14 @@ void func_80175AB8(param_1)
     s16 param_1;
 {
    /* size 0x0C */
-    extern VECTOR guess_g_PacketBufferUsed[]; // Names ledger: config/names.tsv guess_g_PacketBufferUsed
-    extern VECTOR guess_g_PacketBufferBase[]; // Names ledger: config/names.tsv guess_g_PacketBufferBase
 
-    extern u8  guess_g_HudPlayerRecord; // Names ledger: config/names.tsv guess_g_HudPlayerRecord
     extern u16 guess_g_HudHpPanelX; // Names ledger: config/names.tsv guess_g_HudHpPanelX
     extern u16 guess_g_HudHpPanelY; // Names ledger: config/names.tsv guess_g_HudHpPanelY
     extern s16 guess_g_HudGoldPanelX; extern u16 aHudGoldPanelX_u __asm__("guess_g_HudGoldPanelX"); // Names ledger: config/names.tsv guess_g_HudGoldPanelX
     extern s16 guess_g_HudGoldPanelY; extern u16 aHudGoldPanelY_u __asm__("guess_g_HudGoldPanelY"); // Names ledger: config/names.tsv guess_g_HudGoldPanelY
-    extern s32 D_8011F804;
-    extern u16 D_8011F80A;
-    extern u16 D_8011F824;
-    extern u8  D_8011F832;
-    extern u8  D_8011F83A;
-    extern u8 *D_80182998[];
 
-    extern u32 *func_80176D94(void *param_1, u32 param_2, s16 param_3_);
-    extern u32 *func_801770E0(void *param_1, u32 param_2, s16 param_3_);
-    extern u32  guess_IntToBcd(s32 a0, s32 a1);
-    extern u32 *func_80177EA4(u32 *param_1, s32 param_2, u32 param_3, s32 param_4);
     extern u32 *func_80177B5C(u32 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
-    extern u32 *func_80177940(u32 *p, u32 a_, u32 b_, u32 c_);
-    extern u32 *func_80178298(Sp_80175DA8 *param_1, u8 *param_2, short param_3, short param_4);
     extern s32 guess_SjisToGlyphCodes(u8*, u8*);
-    extern s32  func_8005A600(s32, s32, s32, s32, s32);
 
     u8 local[24];
     u8 *base;

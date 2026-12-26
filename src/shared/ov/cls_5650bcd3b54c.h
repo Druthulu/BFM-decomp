@@ -4,6 +4,5 @@
 /* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_SC01_005 objdump */
 s32 SHARED_FN(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_80184C84[])(void);
     D_80184C84[a0->unk2.u]();
 }

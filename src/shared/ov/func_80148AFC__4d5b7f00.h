@@ -2,8 +2,6 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 int func_80148AFC(void *a0) {
 
-    extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
-    extern s32 (*D_80180D70[])(void *, s32);
     Unkstruct_80126B58 *p = (s32)a0;
     RenderHead *iVar5 = p->unk20.h;
     s32 tmp = (ratan2(guess_g_ActiveCamera->unk3C.w.unk44 - guess_g_ActiveCamera->unk3C.w.unk50,

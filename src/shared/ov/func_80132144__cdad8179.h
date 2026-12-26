@@ -3,7 +3,6 @@
 /* $v0 at exit: result of guess_FreeActorDuringSpawn or addiu $v0, $v0, 0x1 at ov_SC04_008:0x80132194; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x28, ov_SC04_008 objdump */
 s32 func_80132144(Unkstruct_801202A0 *param_1)
 {
-    extern int D_8017F004;
 
     int v0;
 

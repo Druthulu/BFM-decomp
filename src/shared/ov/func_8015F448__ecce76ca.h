@@ -2,10 +2,6 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8015F448(Unkstruct_80126B58 *arg0) {
 
-    extern u8 guess_g_RumblePatternShort; // Names ledger: config/names.tsv guess_g_RumblePatternShort
-    extern s32 D_8018146C;
-    extern s32 D_8018147C;
-    extern s32 D_8018148C;
     s32 sp20[2];
     s32 sp28[2];
 

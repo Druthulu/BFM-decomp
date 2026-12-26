@@ -2,29 +2,8 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80176734(s32 param_1)
 {
-    extern Unkstruct_8011F7A8 guess_g_HudState;      /* st base  ($s3) */ // Names ledger: config/names.tsv guess_g_HudState
-    extern Unkstruct_80078E78 guess_g_PlayerRecord;    /* cur base ($s4) */ // Names ledger: config/names.tsv guess_g_PlayerRecord
-    extern s16 D_801152BA;
-    extern u8  D_8011F7B0;      /* == st->unk8, read absolutely (mixed addressing) */
-    extern u8  D_80115214;
-    extern u8  D_80182280[];
-    extern u16 D_801821D2[];
-    extern u16 D_801821E0;
-    extern u8  D_80182274[];
-    extern s32 D_8018228C[];
-    extern u8  D_800D43D4;
-    extern u8  D_800D4414;
-    extern u8  D_800D45D4;
-    extern u8  guess_g_ActiveMenu; // Names ledger: config/names.tsv guess_g_ActiveMenu
     extern s16 D_80126CE0; extern u16 aD80126CE0_u __asm__("D_80126CE0");
-    extern s16 D_80126D20;
     extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern s32 guess_AllocRenderWorkRecord(s32 a0);
-    extern s32 func_801619D0(Unkstruct_80126B58 *a0);
-    extern s32 func_80161A00(Unkstruct_80126B58 *a0);
-    extern s32 func_80161A30(Unkstruct_80126B58 *a0);
-    extern s32 func_80161A60(Unkstruct_80126B58 *a0);
-    extern void func_801775E0(s32 param_1, s32 param_2);
 
     Unkstruct_8011F7A8 *st;
     Unkstruct_80078E78 *cach;

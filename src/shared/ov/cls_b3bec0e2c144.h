@@ -2,6 +2,5 @@
  * exemplar src/ov_SC04_015/ov_SC04_015_jr_8017AE2C.c:6759 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0 */
 s32 SHARED_FN(s32 arg0, s32 arg1) {
 
-    extern u8 D_80078EB1;
     return (D_80078EB1 >= arg0) && (D_80078EB1 < arg1);
 }

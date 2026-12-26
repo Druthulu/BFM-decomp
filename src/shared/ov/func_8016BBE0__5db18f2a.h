@@ -2,15 +2,6 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 /* $v0 at exit: result of guess_FreeSmallObject or addiu $v0, $v0, 0x1 at ov_SC03_126:0x8016BC94; no byte-neutral return: `return 0;` moved `move v0,zero` at +0xC8, ov_SC03_126 objdump */
 s32 func_8016BBE0(Unkstruct_8011D030 *param_1) {
-    extern void func_8016BF34(Unkstruct_8011D030 *a0);
-    extern void guess_UpdateAttachedPos(Unkstruct_8011D030 *param);
-    extern void func_8001CF00(Unkstruct_800B5BD8 *);
-    extern CVECTOR D_8018EDBC;
-    extern u8 D_8018EDBD;
-    extern u8 D_8018EDBE;
-    extern CVECTOR D_8018EDC0;
-    extern u8 D_8018EDC1;
-    extern u8 D_8018EDC2;
 
     Unkstruct_800B5BD8 *iVar1;
     int temp;

@@ -1,7 +1,6 @@
 /* func_80131170 — shared body (overlay slot 0x80128158, h_exact c0c3e6c3). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80131170(Unkstruct_801202A0 *p, s32 b, s32 c) {
-    extern u8 D_8017EE28[];
 
     KR_AS(void, func_80131B14)();
     p->unkC2.u = 0;

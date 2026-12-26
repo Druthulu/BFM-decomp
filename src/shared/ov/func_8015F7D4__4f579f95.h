@@ -3,6 +3,5 @@
 /* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_SC04_008 objdump */
 s32 func_8015F7D4(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_8018149C[])(void);
     D_8018149C[a0->unk2.u]();
 }

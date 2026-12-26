@@ -4,20 +4,6 @@ void func_80175DA8(param_1)
     u16 param_1;
 {
 
-    extern u8  guess_g_HudPlayerRecord; // Names ledger: config/names.tsv guess_g_HudPlayerRecord
-    extern u8  guess_g_ActiveMenu; // Names ledger: config/names.tsv guess_g_ActiveMenu
-    extern VECTOR guess_g_PacketBufferUsed[]; // Names ledger: config/names.tsv guess_g_PacketBufferUsed
-    extern VECTOR guess_g_PacketBufferBase[]; // Names ledger: config/names.tsv guess_g_PacketBufferBase
-    extern u16 D_80182938[];
-    extern u16 D_80182988[];
-    extern u16 D_80182994;
-    extern u8  D_80182A14[];
-    extern u8  D_80182A28[];
-    extern s32 D_80182A40[];
-    extern u8  D_800D43D4;
-    extern u8  D_800D4414;
-    extern u8  D_800D45D4;
-
     Unkstruct_80078E78 *base = (Unkstruct_80078E78 *)(&guess_g_HudPlayerRecord);
     Unkstruct_8011F7A8 *s = (Unkstruct_8011F7A8 *)((u8 *)base - 0x48);
     u16 *src = D_80182938;

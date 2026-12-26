@@ -1,5 +1,6 @@
 #include "common.h"
 #include "../shared/engine_prelude.h"
+#include "ov_SC05_019.h"
 
 #include "../shared/ov/func_80128158.h"
 
@@ -13,9 +14,6 @@
 
 #include "../shared/ov/func_801281F8.h"
 
-
-extern s32 D_8018D4F8;
-
 #include "../shared/ov/func_80128218__a108f259.h"
 
 
@@ -25,10 +23,6 @@ extern s32 D_8018D4F8;
 
 #include "../shared/ov/func_80128268.h"
 
-
-extern u16 D_800B99F6;
-extern void (*D_8017F510[])(void);
-
 #include "../shared/ov/func_80128288__804a056f.h"
 
 
@@ -36,7 +30,6 @@ extern void (*D_8017F510[])(void);
 
 #include "../shared/ov/func_801282EC.h"
 
-extern s32 func_80128998(void);
 #include "../shared/ov/func_8012832C.h"
 
 #include "../shared/ov/func_80128420.h"
@@ -50,13 +43,6 @@ extern s32 func_80128998(void);
 #include "../shared/ov/func_80128564.h"
 
 #include "../shared/ov/func_801285D4.h"
-
-
-extern s32 func_800D18DC(void);
-extern void func_8014607C(void);
-extern void func_801287B8(void);
-extern void func_80011A3C(void);
-extern u8 D_8018E67C[];
 
 #define SHARED_FN func_801285E4
 #define SHARED_SLOT D_8018E67C
@@ -103,37 +89,8 @@ extern u8 D_8018E67C[];
 //   required — pin-alone folds, volatile-alone lands in v0.
 
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern s32 D_8018FAB8;
-extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
-extern u8 D_800B9A64;
-
-extern void guess_UpdateCamera(void);
-extern void func_8017849C(void);
-extern void func_8014FDF4(Unkstruct_80126B58 *a0);
-extern s32 func_801505FC(s32 a0);
-extern s32 func_801508B4(void *a0);
-extern void func_80165E90(void);
-extern void func_801627E8(void);
-extern void func_80162B1C(void);
-extern void func_80165CA0(void);
-extern void func_80129010(void);
-extern void func_8013CA14(void);
-extern void func_800190AC(void);
-extern void func_8012956C(void);
-extern void func_8016E95C(void);
-extern void func_801754A8(void);
-extern void func_8013BC7C(Unkstruct_8017FA5C *arg0);
-extern void func_8013BCDC(void);
-extern void func_801379FC(void);
-extern void func_8001212C(void);
 
 #include "../shared/ov/func_801287B8__96084aee.h"
-
-
-
-extern s32 guess_RequestResourceLoad(s32 a0, s32 a1, void *a2, s32 a3, s32 sp10);
-extern s32 D_8018D4F8;
-extern u8 D_800AEFD0;
 
 #include "../shared/ov/func_801288B0__8fa1b946.h"
 
@@ -141,14 +98,6 @@ extern u8 D_800AEFD0;
 
 // @class: remat
 // @stuck: none — MATCH. &guess_g_CdReadList CSE'd once via pointer local `p` so the same reg feeds the *p=0x60 store AND arg5; writing guess_g_CdReadList=0x60 directly would emit a 2nd address materialization (+1 ins). Mirrors matched sibling func_80128998.
-
-extern int guess_g_CdReadList; // Names ledger: config/names.tsv guess_g_CdReadList
-extern int *guess_g_CdReadListDest; // Names ledger: config/names.tsv guess_g_CdReadListDest
-extern int D_800A2E20;
-extern int D_800AF558;
-extern int D_8018D4F8;
-
-extern s32 guess_RequestResourceLoad(s32 a0, s32 a1, void *a2, s32 a3, s32 sp10);
 
 #include "../shared/ov/func_801288E8__d532bf22.h"
 
@@ -158,13 +107,6 @@ extern s32 guess_RequestResourceLoad(s32 a0, s32 a1, void *a2, s32 a3, s32 sp10)
 // @class: remat
 // @stuck: none — MATCH (pointer-var forces single materialization of &guess_g_CdReadList, reused as store base + arg5)
 
-extern s32 guess_RequestResourceLoad(s32 a0, s32 a1, void *a2, s32 a3, s32 sp10);
-extern int guess_g_CdReadList; // Names ledger: config/names.tsv guess_g_CdReadList
-extern int *guess_g_CdReadListDest; // Names ledger: config/names.tsv guess_g_CdReadListDest
-extern int D_800A2E20;
-extern u8 D_800AF560;
-extern s32 D_8018D4F8;
-
 #include "../shared/ov/func_80128940__6a0ce359.h"
 
 
@@ -173,57 +115,18 @@ extern s32 D_8018D4F8;
 // @class: remat
 // @stuck: none — MATCH. &guess_g_CdReadList must be CSE'd once (pointer local `p`) so the same reg feeds the *p=13 store AND arg5; writing guess_g_CdReadList=13 directly emits a 2nd address materialization (+1 ins).
 
-extern int guess_g_CdReadList; // Names ledger: config/names.tsv guess_g_CdReadList
-extern int *guess_g_CdReadListDest; // Names ledger: config/names.tsv guess_g_CdReadListDest
-extern int D_800A2E20;
-extern int D_800AECB0;
-extern s32 D_8018D4F8;
-
-extern s32 guess_RequestResourceLoad(s32 a0, s32 a1, void *a2, s32 a3, s32 sp10);
-
 #include "../shared/ov/func_80128998__cd2af414.h"
-
-
-
-extern s32 D_8018D4F8;
-extern u8 D_800AECB8;
-extern s32 guess_RequestResourceLoad(s32 a0, s32 a1, void *a2, s32 a3, s32 a4);
 
 #include "../shared/ov/func_801289F0__c6f52b06.h"
 
-
-extern void func_80011B7C(int);
-extern void func_80011C10(void);
-extern u16 D_800B99F6;
-extern s16 D_800B9A00;
-extern M2C_UNK (*D_8017F24C)();
-extern s16 (*D_8017F250)();
-
 #include "../shared/ov/func_80128A28__badd0159.h"
-
-
-extern u16 D_800B99F6;
-extern M2C_UNK (*D_8017F258)();
-extern s32 (*D_8017F25C)();
-extern s32 D_8018E678;
 
 #include "../shared/ov/func_80128AF4__79334e07.h"
 
 
 #include "../shared/ov/func_80128C14.h"
 
-
-
-extern CdFileLoc_80128C98 cdFileLocTable[];
-extern s32 guess_RequestResourceLoad(s32 a0, s32 a1, void *a2, s32 a3, s32 a4);
-
 #include "../shared/ov/func_80128C98__363b5a0e.h"
-
-
-
-
-extern Unkstruct_80180CD4 cdFileLocTable[];
-extern s32 guess_RequestResourceLoad(s32 a0, s32 a1, void *a2, s32 a3, s32 a4);
 
 #include "../shared/ov/func_80128CFC__120c5b53.h"
 
@@ -235,8 +138,6 @@ extern s32 guess_RequestResourceLoad(s32 a0, s32 a1, void *a2, s32 a3, s32 a4);
 #include "../shared/ov/func_80128EA8.h"
 
 #include "../shared/ov/func_80128ED8.h"
-
-extern M2C_UNK D_8018D4FC;
 
 #include "../shared/ov/func_80128FAC__205d953e.h"
 
@@ -273,16 +174,6 @@ extern M2C_UNK D_8018D4FC;
 
 #include "../shared/ov/func_8012944C.h"
 
-
-
-
-extern u8 D_8018E67C[];
-
-extern void func_801299C8(int arg0, int arg1, u8 * arg2);
-extern void func_80015B6C(s32, s16, s32, s16, s32, s32, s32, s32, s32, s32);
-extern void GsSortBg(GsBG *, void *, u16);
-extern void GsSortFastBg(GsBG *, void *, u16);
-
 #include "../shared/ov/func_8012956C__3fa9093d.h"
 
 
@@ -309,13 +200,6 @@ extern void GsSortFastBg(GsBG *, void *, u16);
 //     them hoist into $a0/$v1 at rows 0/1, and mis-schedules the D_8018F9B8 load.
 //  5. Shift signedness: `u32` component locals give `srl` for r*5>>3 and g*25>>1; an explicit
 //     `(s32)(x * 255) >> 4` gives `sra` for the *255 / *143 / *45 terms (mixed within one block).
-
-extern u8 D_8018FAB2;
-extern u8 D_8018F9DA;
-extern u8 D_8018F9B8;
-extern u8 D_8018E680[];
-extern u8 D_8018E681[];
-extern u8 D_8018E682[];
 
 #include "../shared/ov/func_801299C8__f9a41b0d.h"
 
@@ -382,7 +266,6 @@ extern u8 D_8018E682[];
 
 #include "../shared/ov/func_8012A4BC.h"
 
-extern void func_8012A598(void *a0);
 #include "../shared/ov/func_8012A568.h"
 
 
@@ -406,7 +289,6 @@ extern void func_8012A598(void *a0);
 
 #include "../shared/ov/func_8012A860.h"
 
-extern void func_8012AAAC(Unkstruct_801202A0 *arg0);
 #include "../shared/ov/func_8012A8B0.h"
 
 #include "../shared/ov/func_8012A8E8.h"
@@ -415,13 +297,6 @@ extern void func_8012AAAC(Unkstruct_801202A0 *arg0);
 
 #include "../shared/ov/func_8012A988.h"
 
-
-extern void func_8012AAAC(Unkstruct_801202A0 *arg0);
-
 #include "../shared/ov/func_8012AAAC__8ccde920.h"
-
-
-extern void func_8012AAAC(Unkstruct_801202A0 *arg0);
-extern Unkstruct_80185680_2 D_8017F5A4;
 
 #include "../shared/ov/func_8012ACA0__1d7a3eb2.h"

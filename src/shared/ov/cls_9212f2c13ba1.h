@@ -3,10 +3,6 @@
  * rank 2 src/ov_SC05_006/ov_SC05_006_jr_8017BEBC.c:4403 rejected by type_census --check */
 void SHARED_FN(Unkstruct_801202A0 *a0)
 {
-    extern MATRIX D_800AE620;
-    extern void RotMatrixY(s32 a0, void *a1);
-    extern void SetRotMatrix(void *a0);
-    extern void SetTransMatrix(void *a0);
     extern void RotTransSV(void *a0, void *a1, void *a2);
 
     Mat32_8017E2BC m;

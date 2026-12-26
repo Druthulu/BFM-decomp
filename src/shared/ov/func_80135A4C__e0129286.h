@@ -1,19 +1,9 @@
 /* func_80135A4C — shared body (overlay slot 0x80128158, h_exact e0129286). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3) {
-    extern s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, Vec3s *param_3, Vec3s *param_4);
-    extern s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1);
-    extern void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3);
-    extern s32 func_80133AB0(s16, s16, s16, s32);
     extern SVECTOR *D_8017F808;
     extern SVECTOR *D_8017F80C;
-    extern SVECTOR *D_8017F810;
     extern s16 D_8018E6F4;
-    extern u16 D_8018E6F8;
-    extern s32 D_8018E6FC;
-    extern s32 D_8018E71C;
-    extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
-    extern SVECTOR D_801152B0;
 
     s32 *p;
     s32 base;

@@ -3,21 +3,6 @@
 /* $v0 at exit: addiu $v0, $zero, 0x1E at ov_SC03_126:0x8017B5C0; no byte-neutral return: `return 30;` moved `li v0,30` at +0x13C, ov_SC03_126 objdump */
 s32 func_8017B490(s32 param)
 {
-    extern void func_8017BA3C(s32 param_1, Unkstruct_8017BB34 *param_2);
-    extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
-    extern SVECTOR D_8018F934;
-    extern SVECTOR D_8018F93C;
-    extern SVECTOR D_8018F98C;
-    extern SVECTOR D_8018F984;
-    extern SVECTOR D_80182BB8[][2];
-    extern s16 D_8018F914;
-    extern s16 D_8018FAB0;
-    extern s32 guess_g_MainCameraViewPointX; // Names ledger: config/names.tsv guess_g_MainCameraViewPointX
-    extern s32 guess_g_MainCameraViewPointY; // Names ledger: config/names.tsv guess_g_MainCameraViewPointY
-    extern s32 guess_g_MainCameraViewPointZ; // Names ledger: config/names.tsv guess_g_MainCameraViewPointZ
-    extern s32 guess_g_MainCameraRefPointX; // Names ledger: config/names.tsv guess_g_MainCameraRefPointX
-    extern s32 guess_g_MainCameraRefPointY; // Names ledger: config/names.tsv guess_g_MainCameraRefPointY
-    extern s32 guess_g_MainCameraRefPointZ; // Names ledger: config/names.tsv guess_g_MainCameraRefPointZ
 
     SV4_8017B368 loc0;
     SV4_8017B368 loc1;

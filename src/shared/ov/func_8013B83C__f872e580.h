@@ -3,15 +3,6 @@
 void func_8013B83C(Unkstruct_8017FA5C_2 *a0, s32 a1, s32 a2) {
                        /* sizeof 0x1C */
     extern E_3B7AC_8013B7AC D_801DAA08_e[] __asm__("D_8018FA00");
-    extern s32 D_8018FA9C;
-    extern s32 D_8018FAA0;
-    extern s32 D_8018FAA4;
-    extern s32 D_8018FAC8;
-    extern s32 D_8018FB18;
-    extern s32 D_8018FB20;
-    extern s16 D_800B9A0E;
-    extern void GsInitCoordinate2(s32 a0, void *a1);
-    extern void guess_InitPacketModel(Unkstruct_8017FA5C *a0, void *a1);
     s32 i;
 
     D_8018FAB8 = 0;

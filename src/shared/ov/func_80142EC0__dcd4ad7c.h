@@ -2,7 +2,6 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80142EC0(s32 param_1) {
 
-    extern s32 D_801800E8[];
     Unkstruct_801202A0 *d = param_1;
     Unkstruct_8001C9D0 *obj;
     Unkstruct_8001C9D0 *ret;

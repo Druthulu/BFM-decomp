@@ -3,7 +3,6 @@
 void func_8016D688(Unkstruct_8011D030 *param_1)
 {
 
-    extern unsigned char D_8018EE18[];
     Unkstruct_800B5BD8 *iVar2;
     Unkstruct_801202A0 *iVar3;
 

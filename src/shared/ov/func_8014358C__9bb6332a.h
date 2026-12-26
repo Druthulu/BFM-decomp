@@ -3,8 +3,6 @@
 void func_8014358C(Unkstruct_8011DB30 *param_1)
 {
 
-    extern u8 D_80180A84[];
-    extern u32 D_80180B80[];
     RenderHead *p;
     u16 v;
 

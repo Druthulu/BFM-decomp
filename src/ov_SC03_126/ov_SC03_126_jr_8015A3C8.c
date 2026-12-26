@@ -26,7 +26,6 @@ extern void guess_EnterState9(s32 *a0);
 
 // @class: plumbing
 // @stuck: none — MATCH (param held in $s0 across 3 calls; lhu 0x16E; &D_801818A8 arg)
-extern void func_80161CD0(s32 a0, s32 a1);
 
 #include "../shared/ov/func_8015AC48__55ac6c0c.h"
 

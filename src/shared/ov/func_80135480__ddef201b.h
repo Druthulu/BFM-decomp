@@ -7,15 +7,6 @@ s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, Vec3s *param_3, Vec3
        Declaration-only move (cookbook §100); the whole-binary byte-gate is the arbiter. */
     extern SVECTOR * D_8017F808;
     extern SVECTOR * D_8017F80C;
-        extern void func_80048EAC(void *m0, void *m1);
-    extern void SetRotMatrix(void *m);
-    extern void ApplyTransposeMatrixLV(void *m, void *in, void *out);
-    extern void ApplyRotMatrixLV(void *in, void *out);
-    extern void ApplyRotMatrix(void *in, void *out);
-    extern s32 D_8018E6FC, D_8018E700, D_8018E704, D_8018E708;
-    extern s16 D_8018E70C;
-    extern s32 D_8018E71C;
-    extern s16 D_8018E720, D_8018E722, D_8018E724, D_8018E726, D_8018E728, D_8018E72A;
 
     Blk16_956C in0, in1, rotout;
     Mat32 mat2;

@@ -324,8 +324,6 @@ extern u16 D_801270C0;
 
 extern void *memcpy(void *, const void *, u32);
 
-extern void guess_BuildCircle12Points(void *, unsigned short);
-
 #include "../shared/ov/func_801431E8__46c92f8f.h"
 
 
