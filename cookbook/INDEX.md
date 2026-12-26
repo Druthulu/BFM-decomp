@@ -1202,3 +1202,4 @@ C0749 | Unused externs go byte-free; what stops one header per binary (local typ
 C0750 | Moving a binary's externs into headers: judge the surviving declarations, definition's prototype first | declarations,header,extern,decl_headers,bytes,t33 | 2026-12-25 | 3.45/T33 | P3.45 T33.c1
 C0751 | Externs moved into headers: how censuses, ledgers and rungs keep their verdicts | declarations,header,type_census,sig_evidence,restruct,remap,ledger,t33 | 2026-12-25 | 3.45/T33 | P3.45 T33.c2,c5,c6
 C0752 | #line directives in a .c: cc1's code depends on them and they mislead line-mapping judges | line-directive,cc1,decl_headers,judge,t34 | 2026-12-26 | 3.45/T34 | P3.45 T34.c1
+C0753 | Share judge per class, text and member: compile one TU, one replacement; old refusals go stale | share,dedup,probe,judge,speed,t35 | 2026-12-26 | 3.45/T35 | P3.45 T35.c1
