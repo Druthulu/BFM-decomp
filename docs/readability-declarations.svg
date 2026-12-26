@@ -1,43 +1,52 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="930" viewBox="0 0 1000 930" font-family="sans-serif">
 <rect width="1000" height="930" fill="white"/>
 <text x="500" y="20" text-anchor="middle" font-size="14" font-weight="bold">BFM-decomp — declarations and private copies (from docs/readability-progress.tsv)</text>
-<text x="70" y="46" font-size="13" font-weight="bold">Declaration lines inside .c files</text><text x="70" y="62" font-size="11" fill="#555">5,551,366 of the 9,411,860 lines of src/ (59.0 %) at 6151e0a58</text>
+<text x="70" y="46" font-size="13" font-weight="bold">Declaration lines inside .c files</text><text x="70" y="62" font-size="11" fill="#555">5,515,155 of the 9,375,951 lines of src/ (58.8 %) at ffdb258e2</text>
 <line x1="70" y1="270.0" x2="980" y2="270.0" stroke="#ddd"/><text x="64" y="274.0" text-anchor="end" font-size="11" fill="#555">0</text>
 <line x1="70" y1="222.5" x2="980" y2="222.5" stroke="#ddd"/><text x="64" y="226.5" text-anchor="end" font-size="11" fill="#555">2,352,965</text>
 <line x1="70" y1="175.0" x2="980" y2="175.0" stroke="#ddd"/><text x="64" y="179.0" text-anchor="end" font-size="11" fill="#555">4,705,930</text>
 <line x1="70" y1="127.5" x2="980" y2="127.5" stroke="#ddd"/><text x="64" y="131.5" text-anchor="end" font-size="11" fill="#555">7,058,895</text>
 <line x1="70" y1="80.0" x2="980" y2="80.0" stroke="#ddd"/><text x="64" y="84.0" text-anchor="end" font-size="11" fill="#555">9,411,860</text>
-<line x1="525.0" y1="270" x2="525.0" y2="275" stroke="#888"/><text x="525.0" y="288" text-anchor="middle" font-size="10" fill="#333">2026-12-25 P3.45 T32</text>
-<polyline fill="none" stroke="#7f7f7f" stroke-width="2" points="525.0,80.0"/>
-<circle cx="525.0" cy="80.0" r="3" fill="#7f7f7f"/>
-<text x="730" y="46" font-size="12" fill="#7f7f7f">all lines of src/ (9,411,860)</text>
-<polyline fill="none" stroke="#d62728" stroke-width="2" points="525.0,157.9"/>
-<circle cx="525.0" cy="157.9" r="3" fill="#d62728"/>
-<text x="730" y="60" font-size="12" fill="#d62728">declarations in .c files (5,551,366)</text>
+<line x1="70.0" y1="270" x2="70.0" y2="275" stroke="#888"/><text x="70.0" y="288" text-anchor="middle" font-size="10" fill="#333">2026-12-25 P3.45 T32</text>
+<line x1="980.0" y1="270" x2="980.0" y2="275" stroke="#888"/><text x="980.0" y="288" text-anchor="middle" font-size="10" fill="#333">2026-12-25 P3.45 T33</text>
+<polyline fill="none" stroke="#7f7f7f" stroke-width="2" points="70.0,80.0 980.0,80.7"/>
+<circle cx="70.0" cy="80.0" r="3" fill="#7f7f7f"/>
+<circle cx="980.0" cy="80.7" r="3" fill="#7f7f7f"/>
+<text x="730" y="46" font-size="12" fill="#7f7f7f">all lines of src/ (9,375,951)</text>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="70.0,157.9 980.0,158.7"/>
+<circle cx="70.0" cy="157.9" r="3" fill="#d62728"/>
+<circle cx="980.0" cy="158.7" r="3" fill="#d62728"/>
+<text x="730" y="60" font-size="12" fill="#d62728">declarations in .c files (5,515,155)</text>
 <text x="70" y="346" font-size="13" font-weight="bold">Declaration lines in headers</text><text x="70" y="362" font-size="11" fill="#555">shared function bodies (src/shared); include/ and one header per binary (src/&lt;dir&gt;/&lt;dir&gt;.h)</text>
 <line x1="70" y1="570.0" x2="980" y2="570.0" stroke="#ddd"/><text x="64" y="574.0" text-anchor="end" font-size="11" fill="#555">0</text>
 <line x1="70" y1="522.5" x2="980" y2="522.5" stroke="#ddd"/><text x="64" y="526.5" text-anchor="end" font-size="11" fill="#555">3,470</text>
 <line x1="70" y1="475.0" x2="980" y2="475.0" stroke="#ddd"/><text x="64" y="479.0" text-anchor="end" font-size="11" fill="#555">6,939</text>
 <line x1="70" y1="427.5" x2="980" y2="427.5" stroke="#ddd"/><text x="64" y="431.5" text-anchor="end" font-size="11" fill="#555">10,408</text>
 <line x1="70" y1="380.0" x2="980" y2="380.0" stroke="#ddd"/><text x="64" y="384.0" text-anchor="end" font-size="11" fill="#555">13,878</text>
-<line x1="525.0" y1="570" x2="525.0" y2="575" stroke="#888"/><text x="525.0" y="588" text-anchor="middle" font-size="10" fill="#333">2026-12-25 P3.45 T32</text>
-<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="525.0,380.0"/>
-<circle cx="525.0" cy="380.0" r="3" fill="#1f77b4"/>
+<line x1="70.0" y1="570" x2="70.0" y2="575" stroke="#888"/><text x="70.0" y="588" text-anchor="middle" font-size="10" fill="#333">2026-12-25 P3.45 T32</text>
+<line x1="980.0" y1="570" x2="980.0" y2="575" stroke="#888"/><text x="980.0" y="588" text-anchor="middle" font-size="10" fill="#333">2026-12-25 P3.45 T33</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="70.0,380.0 980.0,380.0"/>
+<circle cx="70.0" cy="380.0" r="3" fill="#1f77b4"/>
+<circle cx="980.0" cy="380.0" r="3" fill="#1f77b4"/>
 <text x="730" y="346" font-size="12" fill="#1f77b4">in shared bodies (13,878)</text>
-<polyline fill="none" stroke="#2ca02c" stroke-width="2" points="525.0,570.0"/>
-<circle cx="525.0" cy="570.0" r="3" fill="#2ca02c"/>
-<text x="730" y="360" font-size="12" fill="#2ca02c">in include/ and binary headers (3)</text>
+<polyline fill="none" stroke="#2ca02c" stroke-width="2" points="70.0,570.0 980.0,510.1"/>
+<circle cx="70.0" cy="570.0" r="3" fill="#2ca02c"/>
+<circle cx="980.0" cy="510.1" r="3" fill="#2ca02c"/>
+<text x="730" y="360" font-size="12" fill="#2ca02c">in include/ and binary headers (4,374)</text>
 <text x="70" y="646" font-size="13" font-weight="bold">Private copies of duplicated functions</text><text x="70" y="662" font-size="11" fill="#555">functions that are the same bytes in several places but do not share one source (config/dedup_exceptions.tsv)</text>
 <line x1="70" y1="870.0" x2="980" y2="870.0" stroke="#ddd"/><text x="64" y="874.0" text-anchor="end" font-size="11" fill="#555">0</text>
 <line x1="70" y1="822.5" x2="980" y2="822.5" stroke="#ddd"/><text x="64" y="826.5" text-anchor="end" font-size="11" fill="#555">576</text>
 <line x1="70" y1="775.0" x2="980" y2="775.0" stroke="#ddd"/><text x="64" y="779.0" text-anchor="end" font-size="11" fill="#555">1,152</text>
 <line x1="70" y1="727.5" x2="980" y2="727.5" stroke="#ddd"/><text x="64" y="731.5" text-anchor="end" font-size="11" fill="#555">1,728</text>
 <line x1="70" y1="680.0" x2="980" y2="680.0" stroke="#ddd"/><text x="64" y="684.0" text-anchor="end" font-size="11" fill="#555">2,304</text>
-<line x1="525.0" y1="870" x2="525.0" y2="875" stroke="#888"/><text x="525.0" y="888" text-anchor="middle" font-size="10" fill="#333">2026-12-25 P3.45 T32</text>
-<polyline fill="none" stroke="#d62728" stroke-width="2" points="525.0,680.0"/>
-<circle cx="525.0" cy="680.0" r="3" fill="#d62728"/>
+<line x1="70.0" y1="870" x2="70.0" y2="875" stroke="#888"/><text x="70.0" y="888" text-anchor="middle" font-size="10" fill="#333">2026-12-25 P3.45 T32</text>
+<line x1="980.0" y1="870" x2="980.0" y2="875" stroke="#888"/><text x="980.0" y="888" text-anchor="middle" font-size="10" fill="#333">2026-12-25 P3.45 T33</text>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="70.0,680.0 980.0,680.0"/>
+<circle cx="70.0" cy="680.0" r="3" fill="#d62728"/>
+<circle cx="980.0" cy="680.0" r="3" fill="#d62728"/>
 <text x="730" y="646" font-size="12" fill="#d62728">private copies (2,304)</text>
-<polyline fill="none" stroke="#9467bd" stroke-width="2" points="525.0,819.3"/>
-<circle cx="525.0" cy="819.3" r="3" fill="#9467bd"/>
+<polyline fill="none" stroke="#9467bd" stroke-width="2" points="70.0,819.3 980.0,819.3"/>
+<circle cx="70.0" cy="819.3" r="3" fill="#9467bd"/>
+<circle cx="980.0" cy="819.3" r="3" fill="#9467bd"/>
 <text x="730" y="660" font-size="12" fill="#9467bd">functions copied (ledger rows) (615)</text>
 </svg>
