@@ -1683,8 +1683,10 @@ def extern_at(lines, i):
 
 
 class Lines:
-    """Where HEAD's lines are now. `declared`: {header: {name: line}} and `text(path)`: [line], both of the files at hand."""
-    def __init__(self, hunks, declared, text):
+    """Where HEAD's lines are now. `declared`: {header: {name: line}} and `text(path)`: [line], both of the files at hand; `carriers`:
+    {shared body: the dirs whose TUs include it}."""
+    def __init__(self, hunks, declared, text, carriers):
+        self.carriers = carriers
         self.hunks, self.declared, self.text = hunks, declared, functools.lru_cache(maxsize=None)(text)
         self.at, self.shift = {}, {}
         for f, hs in hunks.items():
@@ -1724,7 +1726,8 @@ class Lines:
         (_, old, _, _), i = self.hunk(f, n)[1]
         names = sorted(extern_at(old, i), key=lambda x: not re.search(rf"\b{re.escape(x)}\b", row))
         own = [] if f.startswith("src/shared/") else [header_of(posixpath.dirname(f))]
-        rest = [] if own else sorted(set(self.declared) - {GAME, OVERLAY}, key=lambda h: (posixpath.dirname(h) + "/" not in row, h))
+        # another dir may have an object of its own under this name: only the headers of dirs that include the body (3.45 T34.c4)
+        rest = [] if own else sorted((h for h in set(self.declared) - {GAME, OVERLAY} if posixpath.dirname(h) in self.carriers.get(f, ())), key=lambda h: (posixpath.dirname(h) + "/" not in row, h))
         for x in names:                                                    # a shared body: the dir the row names first
             for h in own + [GAME, OVERLAY] + rest:
                 if x in self.declared.get(h, ()):
@@ -1863,6 +1866,23 @@ def remap_kept(rows, lines, head, count, lost):
     return out
 
 
+def carriers_of(root):
+    """{shared body: the src dirs whose files include it, directly or through another body} of the files at hand."""
+    got = subprocess.run(["git", "grep", "--untracked", "-E", r'^[ \t]*#[ \t]*include[ \t]+"', "--", "src"], cwd=root, capture_output=True)
+    by, out = collections.defaultdict(set), {}
+    for x in got.stdout.decode("utf-8", "surrogateescape").splitlines():
+        f, _, inc = x.partition(":")
+        by[posixpath.normpath(posixpath.join(posixpath.dirname(f), inc.split('"')[1]))].add(f)
+    for body in [b for b in by if b.startswith("src/shared/")]:
+        seen, todo = {body}, [body]
+        while todo:
+            new = by.get(todo.pop(), set()) - seen
+            seen |= new
+            todo += [f for f in new if f.startswith("src/shared/")]
+        out[body] = {posixpath.dirname(f) for f in seen if not f.startswith("src/shared/")}
+    return out
+
+
 def run_remap(root, apply=False, say=print):
     """Every `file:line` cite under config/ and the restruct ledger's line-matched sites, from HEAD's lines to the lines at hand. A row that is
     not in HEAD's version of its ledger was written since, against these lines: it stays, so a second run changes nothing."""
@@ -1875,7 +1895,7 @@ def run_remap(root, apply=False, say=print):
     heads = [GAME, OVERLAY] + [header_of(p.relative_to(root).as_posix()) for p in [root / "src", *sorted((root / "src").iterdir())] if p.is_dir()]
     declared = {h: {k[0]: v[0] + 1 for k, v in header_lines(read(root, h)).items()} for h in heads if (root / h).is_file()}
     tracked = git("ls-tree", "-r", "--name-only", "HEAD", "--", "src", "include", "config").splitlines()
-    lines, files = Lines(hunks, declared, lambda f: read(root, f).split("\n") if (root / f).is_file() else []), Files([f for f in tracked if not f.startswith("config/")])
+    lines, files = Lines(hunks, declared, lambda f: read(root, f).split("\n") if (root / f).is_file() else [], carriers_of(root)), Files([f for f in tracked if not f.startswith("config/")])
     say(f"remap: {len(hunks)} files changed since HEAD, {len(declared)} declaration headers")
     lost, total = [], 0
     for rel in tracked:
@@ -2306,15 +2326,21 @@ def selftest():
                  "config/x.tsv": "\n".join((
                      f"K@{F}:6\t{F}:7-8 f; :10, then (jr_8.c:9) and src/ov_T1/../shared/ov/q.h:2; {F}:8 (lines 8-9)", f"D_2\t{F}:2-3,8 b; :9", f"r\t{F}:2-7 {F}:4-6",
                      f"D_3\t{F}:4", "n\ttools/a.c:7 :7 rekeyed :7 -> :8 " + F, f"q\t{F} lines 2 b, :7; {F}:7,2", "")), RESTRUCT: json.dumps(dict(kept, sites=[])) + "\n" + json.dumps(kept) + "\n"})
+        put(rm, {"src/shared/ov/w.h": "extern s32 D_9;\nint w;\n", "src/shared/ov/v.h": "extern s32 D_9;\nint v;\n", "src/ov_T1/w.c": '#include "../shared/ov/w.h"\n',
+                 "config/y.tsv": "a\tsrc/shared/ov/w.h:1 s\nb\tsrc/shared/ov/v.h:1 s\n"})
         gitr("init", "-q"), gitr("add", "-A"), gitr("commit", "-q", "-m", "x")
         ok("remap: nothing changed", run_remap(rm, True, hush) == 0)
         put(rm, {F: '#include "common.h"\n#include "ov_T1.h"\n\nvoid f(void) {\n    D_1 = 0;\n    D_2 = 1;\n}\nend\n', Q: "new\na\nb\n",
-                 GAME: "extern s32 D_1;\n", "src/ov_T1/ov_T1.h": "/* x */\nextern s32 D_2;\n"})
+                 GAME: "extern s32 D_1;\n", "src/ov_T1/ov_T1.h": "/* x */\nextern s32 D_2;\nextern s32 D_9;\n",
+                 "src/ov_T0/ov_T0.h": "extern void (*D_9[])(void);\n", "src/shared/ov/w.h": "int w;\n", "src/shared/ov/v.h": "int v;\n"})
         gitr("add", "-N", GAME)                                          # one new header in the diff, one not in it
         out, was = [], read(rm, "config/x.tsv")
         ok("remap: a dry run writes nothing", run_remap(rm, False, hush) == 1 and read(rm, "config/x.tsv") == was)
-        ok("remap: the unused extern's cite is listed", run_remap(rm, True, out.append) == 1 and
-           [x for x in out if "not carried:" in x] == [f"  not carried: config/x.tsv:4 | D_3 | {F}:4 | its line is gone, no header declares it"], out)
+        ok("remap: the unused extern's cite is listed, and one of a body that no dir with the header includes", run_remap(rm, True, out.append) == 1 and
+           [x for x in out if "not carried:" in x] == [f"  not carried: config/x.tsv:4 | D_3 | {F}:4 | its line is gone, no header declares it",
+                                                       "  not carried: config/y.tsv:2 | b | src/shared/ov/v.h:1 | its line is gone, no header declares it"], out)
+        ok("remap: a shared body's extern is cited in the header of a dir that includes the body", read(rm, "config/y.tsv") == "a\tsrc/ov_T1/ov_T1.h:3 s\nb\tsrc/shared/ov/v.h:1 s\n",
+           read(rm, "config/y.tsv"))
         got = read(rm, "config/x.tsv").split("\n")
         for i, want in enumerate((f"K@{F}:4\t{F}:5-6 f; :8, then (jr_8.c:7) and src/ov_T1/../shared/ov/q.h:3; {F}:6 (lines 6-7)",
                                   f"D_2\t{GAME}:1, src/ov_T1/ov_T1.h lines 2, {F} lines 6 b; :7", f"r\t{F}:4-5 {F}:4", f"D_3\t{F}:4", "n\ttools/a.c:7 :7 rekeyed :7 -> :8 " + F,
