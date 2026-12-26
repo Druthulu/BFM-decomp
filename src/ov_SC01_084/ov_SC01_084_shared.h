@@ -16,6 +16,5 @@
  * is a second thing to keep in sync). Decls emit no code => byte-neutral. */
 
 /* was: src/ov_SC01_084/ov_SC01_084_jr_8017F690.c (declared twice there, used in both halves) */
-extern void RotMatrixYXZ(void *a0, void *a1);
 
 #endif /* BFM_OV_SC01_084_SHARED_H */

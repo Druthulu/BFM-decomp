@@ -13,7 +13,6 @@ extern s32 D_800CB2D4;
 extern u16 D_800CC3C4;
 extern u8 D_8011F9D0[];
 
-extern s32 guess_AllocRenderWorkRecord(s32);
 extern void func_800CAEC0(Unkstruct_80126B58 *);
 extern void guess_FreeObjectAndSubObject_2(void);
 extern Unkstruct_8001C9D0 *func_8014659C(void);

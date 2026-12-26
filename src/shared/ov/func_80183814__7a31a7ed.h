@@ -1,19 +1,6 @@
 /* func_80183814 — shared body (overlay slot 0x80128158, h_exact 7a31a7ed). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 func_80012F74(s32 a0, s32 a1, s32 a2, s32 a3);
-extern s32 func_80171CC4(void *a0, void *a1);
-extern void func_80181D0C(void);
-extern void func_80181C10(void);
-extern void func_80175414(s32 _arg0);
-extern void func_801839C4(void *a0);
-extern void func_80183BA4(Unkstruct_80126B58 *arg0);
-extern void func_80183C9C(s32 a0);
-extern void func_800D1724(s32 a0);
 extern s16 guess_g_BackgroundLayerPriority[]; // Names ledger: config/names.tsv guess_g_BackgroundLayerPriority
-extern s16 D_801274E8;
-extern u8 D_8018EDC8[];
-extern u8 D_8018EA48[];
-extern s32 D_801E8770;
 void func_80183814(Unkstruct_80126B58 *a0_) {
     Unkstruct_80126B58 *a0 = a0_;
     s16 state;

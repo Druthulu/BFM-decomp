@@ -28,13 +28,9 @@ extern s16 D_80126B18;
 extern s16 D_80126B1A;
 extern s16 D_80126B1C;
 
-extern void func_800123F0(s32, s32);
-extern void func_80012558(s32, s32);
-extern void func_800126C4(s32, s32);
 extern void func_80013E94(u16 *, u32 *);
 extern void func_80013F3C(void *);
 extern void guess_ZeroMemory(void *, s32);
-extern s32 guess_AllocRenderWorkRecord(s32);
 extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *, void *);
 extern void func_8001CBDC(Unkstruct_800B5BD8 *, void *, s32, s32);
 extern void func_800CAED8(Unkstruct_80126B58 *);

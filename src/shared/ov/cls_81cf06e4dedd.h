@@ -2,7 +2,6 @@
  * exemplar src/ov_SC01_009/ov_SC01_009_jr_8018057C.c:3878 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0 */
 void SHARED_FN(void *a0) {
     extern s32 func_8017F2A0(void *a0);
-    extern s32 func_801439C0(Unkstruct_801202A0 *a0);
     extern void guess_FreeActor(Unkstruct_801202A0 *a0);
     u8 *p;
     if ((func_8017F2A0(a0) << 16) != 0)

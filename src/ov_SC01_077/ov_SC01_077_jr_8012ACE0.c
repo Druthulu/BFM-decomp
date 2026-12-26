@@ -1,5 +1,6 @@
 #include "common.h"
 #include "../shared/engine_prelude.h"
+#include "ov_SC01_077.h"
 
 /* ==== Phase-17 canonical-sig layer (tools/derive_canonical_sigs.py) ===================
  * ONE byte-neutral canonical signature per undeclared-stub conflict callee, so the parallel
@@ -9,282 +10,15 @@
  * read-before-write $a0-$a3 (agree on all 14 cached; 6 stubs call-site-validated). LOCAL to
  * this TU on purpose (reach-1 names like func_801809BC differ across overlays, so NOT in the
  * shared engine_core.h). Whole-binary harvest_verify byte-gate remains the sole arbiter (G3/P9). */
-extern void func_8016EC0C(s32 a0, s32 a1);                /* match-first, arity 2 */
-extern s32 func_8012B4B8(int param_1);                        /* match-first, arity 1 */
-extern void func_801670E4(Unkstruct_8011D030 *a0, s32 a1, s32 a2, s32 a3); /* derive-decl, arity 4 */
-extern void func_80169A4C(void *a0, void *a1);                /* match-first, arity 2 */
-extern void func_8016A8FC(Unkstruct_8011D030 *a0);                        /* match-first, arity 1 */
-extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);                /* match-first, arity 2 */
-extern s32 func_8015E1B8(Unkstruct_80126B58 *a0);                        /* match-first, arity 1 */
-extern s32 func_8015EE08(Unkstruct_80126B58 *a0);                        /* match-first, arity 1 */
-extern s32 func_8015F7D4(s32 a0);                        /* match-first, arity 1 */
-extern s32 func_80160B34(Unkstruct_80126B58 *a0);                        /* match-first, arity 1 */
-extern void func_80165140(s32 a0);                        /* match-first, arity 1 */
-extern void func_80161CD0(s32 a0, s32 a1);                /* match-first, arity 2 */
-extern s32 func_80175268(s32 a0);                        /* match-first, arity 1 */
-extern s32 func_8017EC7C(s32 a0);                        /* match-first, arity 1 */
-extern s32 func_801809BC(s32 a0, s32 a1);                /* match-first, arity 2 */
-extern s32 func_8012DE2C(s32 a0);                        /* derive-decl, arity 1 */
-extern s32 func_8012DDA4(void);                          /* derive-decl, arity 0 */
-extern s32 func_801759D8(void);                          /* derive-decl, arity 0 */
-extern void func_80175820(void);                          /* derive-decl, arity 0 */
-extern void func_801758FC(void);                          /* derive-decl, arity 0 */
 /* ==== end canonical-sig layer ==================================================== */
-extern void func_80128288(void);
-extern void func_80128158(void);
-extern void func_801285E4(void);
-extern void func_80128178(void);
-extern void func_80128678(void);
-extern void func_80128198(void);
-extern void func_80128714(void);
-extern void func_801281B8(void);
-extern void func_8013E67C(void);
-extern void func_801281D8(void);
-extern void func_8013E558(void);
-extern void func_801281F8(void);
-extern s32 D_801D7F90;
-extern s32 func_80128218(void);
-extern void func_80128A28(void);
-extern void func_80128228(void);
-extern void func_80128AF4(void);
-extern void func_80128248(void);
-extern void func_801282EC(void);
-extern void func_80128268(void);
-extern u16 D_800B99F6;
-extern void (*D_80186DB4[])(void);
-extern void func_80011B7C(int);
-extern void func_801282CC(void);
-extern void func_8001C0C8(void);
-extern void func_80015310(void);
-extern void func_80129258(void);
-extern void func_801378F0(void);
-extern void func_80010E14(void);
-extern s16 currentLocationId;
-extern s32 guess_GetStoryProgress(void);
-extern s32 func_800CF854(s32);
-extern s32 func_80128998(void);
-extern s32 func_801289F0(void);
-extern s32 func_801288E8(s32);
-extern s32 func_80128940(s32);
-extern s32 guess_TestGameFlag(s32);
-extern s32 func_801288B0(void);
-extern void func_80011C10(void);
-extern void func_8012832C(void);
-extern void func_80129220(void);
-extern void func_80011E24(void);
-extern void func_80128C14(void);
-extern void func_8002AEF8(void);
-extern void func_800CFBBC(void);
-extern void SsUtReverbOff(void);
-extern void func_8013C98C(void);
-extern void func_80129C40(s32 a0);
-extern void func_800D0630(void);
-extern s32 func_80145CEC(void);
-extern void func_80144B9C(void);
-extern u8 D_800B9A17;
-extern u8 D_800B9A10;
-extern void func_80128420(void);
-extern s32 func_800D0588(void);
-extern void func_801284B8(void);
-extern void func_80175308(void);
-extern void func_8016E8F0(void);
-extern void func_80175494(void);
-extern u8 D_800B9A64;
-extern void func_801284F0(void);
-extern void func_80146074(void);
-extern void func_8012853C(void);
-extern void func_80178608(void);
-extern void guess_RequestSound(s32 a0, s32 a1);
-extern void func_80011A3C(void);
-extern short currentLocationId;
-extern short D_800B99F2;
-extern void func_80128564(void);
-extern u8 D_800B9A11;
-extern void func_801285D4(void);
-extern s32 func_800D18DC(void);
-extern void func_8014607C(void);
-extern void func_801287B8(void);
-extern s32 D_801D9484;
-extern void func_80029444(void);
-extern void func_800D1754(void);
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern s32 D_801DAAC0;
-extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
-extern void guess_UpdateCamera(void);
-extern void func_8017849C(void);
-extern void func_8014FDF4(Unkstruct_80126B58 *a0);
-extern s32 func_801505FC(s32 a0);
-extern s32 func_801508B4(void *a0);
-extern void func_80165E90(void);
-extern void func_801627E8(void);
-extern void func_80162B1C(void);
-extern void func_80165CA0(void);
-extern void func_80129010(void);
-extern void func_8013CA14(void);
-extern void func_800190AC(void);
-extern void func_8012956C(void);
-extern void func_8016E95C(void);
-extern void func_801754A8(void);
-extern void func_8013BC7C(void *arg0);
-extern void func_8013BCDC(void);
-extern void func_801379FC(void);
-extern void func_8001212C(void);
-extern s32 guess_RequestResourceLoad(s32 a0, s32 a1, void *a2, s32 a3, s32 sp10);
-extern u8 D_800AEFD0;
-extern int guess_g_CdReadList; // Names ledger: config/names.tsv guess_g_CdReadList
-extern int *guess_g_CdReadListDest; // Names ledger: config/names.tsv guess_g_CdReadListDest
-extern int D_800A2E20;
-extern int D_800AF558;
-extern int D_801D7F90;
-extern int func_801288E8(int arg0);
-extern u8 D_800AF560;
-extern s32 func_80128940(s32 _arg0);
-extern int D_800AECB0;
-extern u8 D_800AECB8;
-extern s32 guess_RequestResourceLoad(s32 a0, s32 a1, void *a2, s32 a3, s32 a4);
 M2C_UNK func_80010DE0();                            /* extern */
-extern s16 D_800B9A00;
-extern M2C_UNK (*D_80186AF0)();
-extern s16 (*D_80186AF4)();
 s32 func_8002AF08();                                /* extern */
 s32 func_800CFBE8();                                /* extern */
-extern M2C_UNK (*D_80186AFC)();
-extern s32 (*D_80186B00)();
-extern s32 D_801D9480;
-extern void func_80010AE0(s32 a0);
-extern s32 func_80018450(RenderHead *a0, s32 a1);
-extern s32 guess_AllocRenderWorkRecord(s32 a0);
-extern void func_80128D60(s32 a0, PairSeqCur_80128D60 *a1, s32 *a2);
-extern s32 func_80128DB4(s32 a0, PairSeqCur_80128D60 *a1);
-extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, PairSeqEnt_80128EA8 *a2);
-extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 M2C_UNK func_8001534C(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_800153CC(M2C_UNK, u16, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-extern M2C_UNK D_801D7F94;
-extern void func_80128FAC(u16 *arg0);
-extern s16 D_8011DB2C;
-extern s16 D_8011DB30;
-extern s32 D_80126AEC;
-extern u8 *func_8012913C(s32 a0);
-extern u8 * func_801290DC(s32 a0, SVECTOR *a1);
-extern s32 func_8001D074(s32 a, s32 b);
-extern u8 *func_801291C0(void);
-extern void func_8001CC3C(Unkstruct_800B5BD8 *a0, void *a1, s32 a2, s32 a3);
-extern u8 * func_8012913C(s32 arg0);
-extern void guess_ZeroMemory(void *a0, s32 a1);
-extern u8 * func_801291C0(void);
-extern void func_80129248(s16 a0);
-extern void func_801292C8(Unkstruct_8011DB30 *a0);
-extern void func_8012927C(void);
-extern void guess_AddVelocityToPos(S800D22E4 *a0);
-extern void func_80129350(Unkstruct_8011DB30 *a0, S800D22E4 *a1);
-extern void func_80129374(Unkstruct_801202A0 *a0, Unkstruct_801202A0 *a1);
-extern s16 guess_g_BackgroundLayerPriority[]; // Names ledger: config/names.tsv guess_g_BackgroundLayerPriority
-extern s16 D_800B9AAE[];
-extern s16 D_800B9AB0[];
-extern s16 D_800B9AB2[];
-extern s16 D_800B9AB4[];
-extern s16 D_800B9AB6[];
-extern s16 D_800B9AB8[];
-extern s16 D_800B9ABA[];
-extern void func_80129398(void);
-extern s16 D_80114EE0;
-extern void func_80129428(void);
-extern void func_8012943C(void);
-extern s32 D_8005128C;
-extern u8 guess_g_BackgroundLayers; // Names ledger: config/names.tsv guess_g_BackgroundLayers
-extern void func_801298F4(void *arg0);
-extern void func_801299C8(s32 a, s32 b, s32 c);
-extern void func_8012944C(void);
-extern unsigned short D_800B99F0;
-extern void func_8012A328(void);
-extern void GsSetProjection(s32);
-extern s32 func_80012F74(s32, s32, s32, s32);  /* canonical s32 (engine_core); (s16)-cast the return for the sll/sra */
-extern void GsSetRefView2L(void *);
-extern s8 D_801150D6;            /* canonical (engine_core macro): s8 — access via *(u8*)& for lbu */
-extern u8 D_80127504;
-extern s32 D_80126E60[];
-extern s32 D_80126F04[];
-extern Unkstruct_80126948 guess_g_MainCamera[];          /* canonical (sibling): u8[] — cast (s32*) at use */ // Names ledger: config/names.tsv guess_g_MainCamera
-extern s32 D_80126FA8[];
-extern BigCopy D_80126DB8;/* canonical (engine_core macro): struct BigCopy — (s32*)& at use */
-extern Unkstruct_8012956C guess_g_RenderWork[];          /* canonical (sibling): u8[] — cast (s32*) at use */ // Names ledger: config/names.tsv guess_g_RenderWork
-extern MATRIX GsWSMATRIX[];
-extern Unkstruct_80126948 *guess_g_ActiveCamera;           /* canonical (10 siblings): scalar s32 — store (s32)ptr */ // Names ledger: config/names.tsv guess_g_ActiveCamera
-extern void guess_SetMainCameraHandler(s32 a, s32 b);
-extern void func_80129FF4(void);
-extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 s32 func_8012A048(Unkstruct_80126948 *a0, s32 a1, u8 a2);
-extern void guess_SetMainCameraHandler(s32 a0, s32 a1);
-extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
-extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
-extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
-extern s16 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
-extern s16 D_80126942;
-extern s16 D_80126944;
-extern s32 func_8012A048(Unkstruct_80126948 *a0, s32 a1, u8 a2);
 extern void *memcpy(void *, const void *, unsigned int);
-extern void func_8012A094(Unkstruct_80126948 *a0);
-extern void func_8012A100(s8 a0);
-extern void func_8012A0E0(void);
-extern s8 D_801150D6;
-extern s32 D_80120204;
-extern s32 D_80120200;
-extern s32 D_8012020C;
-extern s32 D_80120208;
-extern SVECTOR D_80120218;
-extern SVECTOR D_80120210;
-extern s16 D_8012021A;
-extern s16 D_80120212;
-extern s16 D_8012021C;
-extern s16 D_80120214;
-extern s16 D_80120226;
-extern s16 D_80120220;
-extern s16 D_80120228;
-extern s16 D_80120222;
-extern s16 D_8012022A;
-extern s16 D_80120224;
-extern s32 D_80120294;
-extern s16 D_80120298;
-extern s16 D_8012029A;
-extern void func_8012A110(void);
-extern s8 D_801152C0;
-extern void func_8012A2F4(void);
-extern s16 D_80127080;
-extern s16 D_801152C2;
-extern void func_8012A304(s32 a0, s32 a1);
-extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
-extern void func_8012A418(void);
-extern void func_8012A464(void);
-extern BigCopy D_80126DB8;
-extern BigCopy D_80114EE8;
-extern void guess_BlendToPresetCamera(void);
-extern void func_8012A598(void *a0);
-extern void func_8012A568(void (*a0)(void));
-extern void func_8012A62C(s32);
-extern void func_8012A5F8(void (*a0)(void), s32 a1);
-extern void func_8012A62C(s32 a0);
-extern void func_8012A7D4(SVECTOR *arg0, SVECTOR *arg1);
-extern s32 func_8012A6D0(void *a0, void *a1);
-extern s16 func_8012A68C(void);
-extern s16 func_8012A79C(s16 *a0, s16 *a1);
-extern s16 func_8012A758(void);
-extern s32 ratan2(s32 a0, s32 a1);
-extern void func_8012A7D4(SVECTOR *arg0, SVECTOR *arg1);
-extern void func_8012AAAC(Unkstruct_801202A0 *arg0);
-extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern int func_8012ACE0(Unkstruct_801202A0 *a0);
-extern void func_8012A860(Unkstruct_801202A0 *a0, int a1);
-extern void guess_StartActorSequence_2(Unkstruct_801202A0 *a0, s32 a1);
-extern void func_8012A8E8(void);
-extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
-extern u16 D_801270C0;
-extern void func_8012A988(Unkstruct_801202A0 *a0);
-extern void func_8012A908(void);
-extern s32 func_8012ACE0(Unkstruct_801202A0 *a0);
-extern M2C_UNK D_80186E48;
-extern void func_8012ACA0(void *arg0);
-
 
 // @class: iv-combine
 // @unstuck(P36): none — MATCH (25 ins). Array-subscript induction o->list[i] fixes preheader hoist order + loop-top load-delay nop; scattered case labels force the jump table (gcc merges contiguous same-target cases, so 6+ non-contiguous nodes needed for the density heuristic).
@@ -309,7 +43,6 @@ extern void func_8012ACA0(void *arg0);
 
 #include "../shared/ov/func_8012AE00.h"
 
-extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 func_800132BC(s32 a0, s32 a1);
 
 /* LOAD-BEARING: the 8-byte sp+0x18->sp+0x20 copy is an alignment-2 struct copy
@@ -318,7 +51,6 @@ extern s32 func_800132BC(s32 a0, s32 a1);
 
 #include "../shared/ov/func_8012AF0C.h"
 
-extern s32 func_80134510(SVECTOR *arg);
 #include "../shared/ov/func_8012B030.h"
 
 // @class: schedule
@@ -390,8 +122,6 @@ extern s32 func_80134510(SVECTOR *arg);
 
 
 /* canonical data externs (per pre-resolved sigs); asm loads them lh -> (s16) cast at use */
-extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
-extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 /* callee func_8004CFEC, linked as symbol "ratan2" (config/symbols.us.txt: 0x8004CFEC);
  * canonical s32(s32,s32) -- matches the banked sibling guess_TurnStepToTarget in engine_core.h */
 #include "../shared/ov/func_8012BA10.h"
@@ -504,11 +234,7 @@ extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerP
 //   schedules store-before-sll, no extra `move`). count is s16 so `count==0` -> `sll 16;bnez`.
 //   else-block obj must be a BLOCK-LOCAL (gcc then picks $a1, not the shared if-branch $a0).
 
-extern s32   D_8018A32C;
 extern s16 D_801270C4[];
-extern u16   D_801274E4[];
-extern s32   D_8011DB08;
-extern void  guess_ZeroMemory(void *a0, s32 a1);
 
 s32 func_8012C890(s32 a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2) {
     u8 *src = (u8 *)a0;
@@ -611,14 +337,7 @@ s32 func_8012C890(s32 a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2) {
 
 #include "../shared/ov/func_8012CB64.h"
 
-
-extern s32 func_8012CC88(Unkstruct_801202A0 *a0, s32 a1, SVECTOR *a2);
-extern u8 D_800D3918[];
-
 #include "../shared/ov/func_8012CBA4.h"
-
-extern s32 func_8012CC88(Unkstruct_801202A0 *a0, s32 a1, SVECTOR *a2);
-extern u8 D_800D3918[];
 
 #include "../shared/ov/func_8012CBCC.h"
 
@@ -633,8 +352,6 @@ extern u8 D_800D3918[];
 
 #include "../shared/ov/func_8012CC88.h"
 
-
-extern s32 func_80133784(s32 a0, SVECTOR *a1, SVECTOR *a2);
 #include "../shared/ov/func_8012CE2C.h"
 
 #include "../shared/ov/func_8012CEB0.h"
@@ -698,8 +415,6 @@ extern s32 func_80133784(s32 a0, SVECTOR *a1, SVECTOR *a2);
 
 
 int func_8012D664(int arg0, int arg1, int arg2) {
-    extern void guess_SetPlayerHit(s32 param_1, s32 param_2, s32 param_3, s32 param_4, s32 param_5, s32 param_6);
-    extern int D_80186E58;
 
     Vec3s s;
     int ret;
@@ -723,12 +438,6 @@ int func_8012D664(int arg0, int arg1, int arg2) {
 #include "common.h"
 
 #include "../shared/ov/func_8012D714.h"
-
-
-extern void guess_SetPlayerHit(s32 param_1, s32 param_2, s32 param_3, s32 param_4, s32 param_5, s32 param_6);
-extern void func_8014C978(void);
-extern M2C_UNK D_80186E60;
-extern M2C_UNK D_80186E68;
 
 /* $v0 at exit: result of guess_SetPlayerHit; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x40, ov_SC01_077 objdump */
 s32 func_8012DB84(void)
@@ -901,15 +610,11 @@ s32 func_8012DE2C(s32 a0) {
  *  because it costs nothing and documents the target's `addu $a2,$a0,$zero`.
  */
 extern s16 D_80126CE0;
-extern s32 D_801D9498;
-extern s32 D_801D949C;
 
 void func_8012E364(s32 arg0_)
 {
 
     extern s16 D_80126CE0;
-    extern s32 D_801D9498;
-    extern s32 D_801D949C;
     s32 arg0;
     s32 prev;
     u16 flags;
@@ -1005,11 +710,6 @@ void func_8012E364(s32 arg0_)
 // @class: other
 // @unstuck(P36): none — MATCH (branch-polarity invert: `0x78 != 0` puts compute block as fall-through)
 
-extern void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2);
-extern s32 guess_RespawnSmallObjectType1E(Unkstruct_801202A0 *a0);
-extern void guess_StartPadVibration(void *);
-extern int D_80186E70;
-
 void func_8012E9C0(int param_1)
 {
     int iVar1;
@@ -1042,9 +742,6 @@ void func_8012E9C0(int param_1)
 
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (93 ins)
-
-
-extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 
 /* Blk16 lifted to src/shared/engine_types.h (Phase 22). */
 
@@ -1086,7 +783,6 @@ extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
  * TWO pointers, so it conflicts on BOTH the return axis and the arity axis.
  * Aliasing the C name sidesteps both with no header edit and no codegen change.
  * This declaration MUST travel with the body. */
-extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
 
 #include "../shared/ov/func_8012EFB8.h"
 
@@ -1128,9 +824,6 @@ extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
  * that reason). No file-scope typedefs are used, so rule D is satisfied.
  */
 
-extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
-extern void SetRotMatrix(void *a0);
-extern void SetTransMatrix(void *a0);
 /* RECONCILE (§17a-1/§20/§8d): this TU already declares RotTransSV and
  * func_80015954 via DEFINE_func_* macro expansions out of src/shared/engine_core.h
  * (canonical: `void RotTransSV(s32, s32, void *)` and `void func_80015954(s32, s32)`).
@@ -1195,19 +888,12 @@ void func_8012F274(s32 a0, s32 a1) {
 
 #include "../shared/ov/func_8012F68C.h"
 
-
-extern void func_80131B14(u8 *a0v);
-extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
-
 #include "../shared/ov/func_8012F75C.h"
 
 #include "../shared/ov/func_8012F7B4.h"
 
 // @class: plumbing
 // @unstuck(P36): none — MATCH (pending gate)
-extern void func_80131170(Unkstruct_801202A0 *p, s32 b, s32 c);
-extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
-extern unsigned char D_80186E8C[];
 
 void func_8012F828(int param_1)
 {
@@ -1220,10 +906,6 @@ void func_8012F828(int param_1)
 
 
 #include "../shared/ov/func_8012F87C.h"
-
-extern void func_80131170(Unkstruct_801202A0 *p, s32 b, s32 c);
-extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
-extern u8 D_80186E98[];
 
 void func_8012F8C8(u8* arg0) {
     ((Unkstruct_801202A0 *)arg0)->unkC1.u = 7;
@@ -1266,13 +948,6 @@ void func_8012F8C8(u8* arg0) {
 //   re-derive the CALLEE ARITY from the asm — a spurious extra register arg that is live across the call is what
 //   blocks reorg from sharing a downstream constant into a branch delay slot.)
 
-extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
-extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
-extern void func_80131B14(u8 *a0v);
-extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
-extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
-extern int  D_80186EA4;
-
 void func_8012FCC4(int param_1) {
     int v1 = ((Unkstruct_801202A0 *)param_1)->unkC4;
     ((Unkstruct_801202A0 *)param_1)->unkC1.s = 8;
@@ -1308,11 +983,8 @@ void func_8012FCC4(int param_1) {
 // @class: other
 // @unstuck(P36): clean control-flow fn; expecting MATCH from direct structural reconstruction
 
-extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
-extern s32 func_8012CBF4(s32 a0);
 void func_801319E0(Unkstruct_801202A0 *arg0);
 void func_80131C78(Unkstruct_801202A0 *a0);
-extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
 
 #include "../shared/ov/func_8012FDA8.h"
 
@@ -1320,12 +992,10 @@ extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
 
 #include "../shared/ov/func_8012FE70.h"
 
-extern void func_80131340(Unkstruct_801202A0 *a0);
 #include "../shared/ov/func_8012FF00.h"
 
 #include "../shared/ov/func_8012FF4C.h"
 
-extern void func_80130D48(Unkstruct_801202A0 *a0);
 #include "../shared/ov/func_8012FF98.h"
 
 #include "../shared/ov/func_8013001C.h"
@@ -1341,11 +1011,6 @@ extern void func_80130D48(Unkstruct_801202A0 *a0);
 
 #include "../shared/ov/func_801301E8.h"
 
-
-
-
-
-extern void func_80131170(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 #include "../shared/ov/func_80130278.h"
 
 
@@ -1376,7 +1041,6 @@ extern void func_80131170(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 
 #include "../shared/ov/func_80130740.h"
 
-extern void func_801312D0(s32 a0, void *a1);
 #include "../shared/ov/func_801307B0.h"
 
 #include "../shared/ov/func_80130858.h"
@@ -1404,23 +1068,13 @@ extern void func_801312D0(s32 a0, void *a1);
 
 #include "../shared/ov/func_80130C08.h"
 
-extern void (*D_80186EAC[])(void);
-
 void func_80130D0C(Unkstruct_801202A0 *a0) {
     D_80186EAC[a0->unkC1.u]();
 }
 
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (266/266). Levers: pin pa=$s2 p=$s3, tbl=$s0 (NOT s1v — leave natural so switch-mask lands in $v1); tight-block pins for the table-addr temps `register s32 v1 __asm__("$3"); register s8 *bp __asm__("$2")` force offset=$v1/base=$v0 (else compute-into-dest $s0); inline offset `TABLE + s1v*2` (late) keeps the 2-sll delay-slot dup; 0x60000 reuses `tbl` (not a fresh `e`) so it stays $s0 and materializes after rand().
-extern s32 rand(void);
-extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
-extern u16 g_PlayerHpMax;
 extern u16 g_PlayerHp;
-extern s16 D_80186EFC[];
-extern s16 D_80186F2C[];
-extern s16 D_80186F8C[];
-extern s16 D_80186F94[];
-extern s16 D_80186FB4[];
 
 void func_80130D48(Unkstruct_801202A0 *arg0)
 {
@@ -1569,7 +1223,6 @@ void func_80130D48(Unkstruct_801202A0 *arg0)
 
 
 void func_80131170(Unkstruct_801202A0 *p, s32 b, s32 c) {
-    extern u8 D_80186E80[];
 
     KR_AS(void, func_80131B14)();
     p->unkC2.u = 0;
@@ -1620,8 +1273,6 @@ tail:
 
 void func_801312D0(s32 param_1, void *param_2)
 {
-    extern s32 guess_LookupIdValue(s32 *a0, s32 a1);
-    extern M8 D_80186FD4;
 
     int iVar5;
 
@@ -1713,34 +1364,18 @@ void func_801312D0(s32 param_1, void *param_2)
 //   - guess_LookupIdValue is declared 2-arg `(int,int)`, mirroring func_801312D0's already-matched
 //     block-scope decl at L1619 (the engine_core canonical 1-arg form is the stale one).
 
-extern void func_801319E0(Unkstruct_801202A0 *arg0);
-extern s32 func_8012DBD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern s32 func_8012CEB0(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern s32 func_8012CC64(s32 a0, s32 a1);
-extern int guess_HandleActorEventDefault(int, int);
-extern Unkstruct_801202A0 *guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
-extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-extern s32 func_8012CBA4(Unkstruct_801202A0 *a0);
-extern s32 func_8012CBF4(s32 a0);
-extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
-extern void func_80131C78(Unkstruct_801202A0 *a0);
-extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
-
-extern s32 D_801D94A8;
-extern s32 D_801D94AC;
 
 void func_80131340(Unkstruct_801202A0 *a0)
 {
     /* 8-byte, align-2 vector: align < 4 is what makes the assignments unaligned
      * (lwl/lwr + swl/swr) block moves. Block-scope so the body stays self-contained
      * for the dedup_propagate lift (§28-#1) and cannot collide with the TU's `M8`. */
-    extern V8_SC01_077_80131340 D_80186FD4;
     /* BLOCK-scope, mirroring the already-matched func_801312D0's decl at TU L1619: the
      * later DEFINE_func_80131AC8() (TU L1964, AFTER this slot) redeclares guess_LookupIdValue
      * with the stale 1-arg engine_core canonical. A file-scope `extern int
      * guess_LookupIdValue(int,int);` here is a HARD `conflicting types` against it (cc1 rc=33,
      * measured); block-scope goes out of scope before that macro and compiles clean. */
-    extern s32 guess_LookupIdValue(s32 *a0, s32 a1);
 
     V8_SC01_077_80131340 sp10;
     V8_SC01_077_80131340 sp18;
@@ -1997,9 +1632,6 @@ void func_80131340(Unkstruct_801202A0 *a0)
 
 void func_80131B14(u8 *a0v) {
     u8 *p = a0v;
-    extern void func_8002A520(Unkstruct_801202A0 *);
-    extern void func_8002A790(void *);
-    extern u8 D_80186FDC;
 
     s32 e = ((Unkstruct_801202A0 *)p)->unk5C.h.unk5E.b;
 
@@ -2073,8 +1705,6 @@ void func_80131B14(u8 *a0v) {
  * a full preprocess+cc1 of the spliced TU: diagnostic-free apart from
  * pre-existing warnings).
  */
-extern s32 guess_LookupIdValue(s32 *a0, s32 a1);
-
 
 #include "../shared/ov/func_80131CA8.h"
 
@@ -2112,9 +1742,6 @@ extern s32 guess_LookupIdValue(s32 *a0, s32 a1);
 
 #include "../shared/ov/func_80131D68.h"
 
-
-extern void (*D_80186FEC[])(Unkstruct_801202A0 *a0);
-
 void func_80131E00(Unkstruct_801202A0 *a0, s32 a1) {
     a0->extE.kSC01_000_80131E00.unkB0 = a1;
     D_80186FEC[a1](a0);
@@ -2133,25 +1760,17 @@ void func_80131EEC(void *a0) {
     D_80187044[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern void (*D_8018708C[])(void);
-
 #define SHARED_FN func_80131F28
 #include "../shared/ov/cls_ddd87022da29.h"
 #undef SHARED_FN
-
-extern void (*D_80187094[])(void);
 
 #define SHARED_FN func_80131F64
 #include "../shared/ov/cls_77aa16d3c904.h"
 #undef SHARED_FN
 
-extern s32 (*D_8018709C[])();
-
 s32 func_80131FA0(s16 *a0) {
     return D_8018709C[(u16)a0[1]]();
 }
-
-extern s32 (*D_801870A4[])();
 
 s32 func_80131FDC(s16 *a0) {
     return D_801870A4[(u16)a0[1]]();
@@ -2159,8 +1778,6 @@ s32 func_80131FDC(s16 *a0) {
 
 #include "common.h"
 
-extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 /* §37 asm-label aliases: D_80187044 is declared in this TU as `void (*[])(void)`
@@ -2194,10 +1811,7 @@ void func_80132018(int param_1)
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
 
-extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-extern int D_8018704C;
 
 void func_801320D8(int param_1)
 {
@@ -2215,11 +1829,7 @@ void func_801320D8(int param_1)
     }
 }
 
-
-extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-extern int D_8018705C;
 
 void func_80132144(int param_1)
 {
@@ -2241,10 +1851,7 @@ void func_80132144(int param_1)
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
 
-extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-extern int D_8018706C;
 
 void func_801321B0(int param_1)
 {
@@ -2267,10 +1874,7 @@ void func_801321B0(int param_1)
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
 
-extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-extern int D_8018707C;
 
 void func_8013221C(int param_1)
 {
@@ -2330,10 +1934,6 @@ void func_8013221C(int param_1)
 #include "../shared/ov/func_80132784.h"
 
 #include "../shared/ov/func_80132DC4.h"
-
-extern void Square0(s32 *a0, s32 *a1);
-extern s16 D_80126CAC;
-extern s16 D_80126CB0;
 
 #include "../shared/ov/func_80132E6C.h"
 
@@ -2457,11 +2057,6 @@ extern s16 D_80126CB0;
 // @class: plumbing
 // @unstuck(P36): none — MATCH
 
-extern s32 D_801D94F0;
-extern s32 D_801D94F4[];
-extern int D_801D94F8;
-extern void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
-
 void func_801336E8(void *a0, int a1, int a2) {
     if (a0 != 0) {
         (*(void * *)&D_801D94F0) = a0;
@@ -2470,11 +2065,6 @@ void func_801336E8(void *a0, int a1, int a2) {
     (*(int *)&D_801D94F4) = a1;
     D_801D94F8 = a2;
 }
-
-
-extern s32 D_801D94F4[];
-extern s32 D_801D94F0;
-extern void guess_RelocateHeaderOffsets(Map_80133AB0 *);
 
 void func_8013373C(s16 arg0) {
     s32 temp = D_801D94F4[arg0];
@@ -2491,12 +2081,9 @@ void func_8013373C(s16 arg0) {
 
 
 s32 func_80133784(s32 arg0, SVECTOR *arg1, SVECTOR *arg2) {
-    extern s32 func_80047D3C(s32);
-    extern s32 func_80133AB0(s16, s16, s16, s32);
     extern SVECTOR * D_801870AC;
     extern SVECTOR * D_801870B0;
     extern s16 D_801D94FC;
-    extern u16 D_801D9500;
 
     s32 flags;
     s16 same;
@@ -2610,9 +2197,7 @@ s32 func_80133AB0(s16 flag, s16 x, s16 y, s32 arg3)
     extern u8 D_801870B0;
     extern u8 D_801870AC;
     extern u8 D_801870B8;
-    extern u16 D_801D9500;
     extern s16 D_801D94FC;
-    extern s32 func_80133CD4(int arg0, s16 * cmd, s16 * base, s32 * arr);
 
     Map_80133AB0 *map = (Map_80133AB0 *)arg3;
     u16 *pA = (*(u16 * *)&D_801870B0);
@@ -2737,16 +2322,6 @@ s32 func_80133CD4(arg0, cmd, base, arr)
     extern u16 *D_801870AC;
     extern s16 *D_801870B8;
     extern s16 *D_801870B4;
-    extern s32 *D_801870C0;
-    extern s32 *D_801870C4;
-    extern u16 D_801D9500;
-    extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
-    extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
-    extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
-    extern u16 D_801152AE;
-    extern SVECTOR D_801152B0;
-    extern s32 guess_Vec3sDotAdd(Vec3s *a0, Vec3s *a1, s32 a2);
-    extern s32 guess_PlaneDistBelowLimit(s16 *a0, Vec3s *a1, s32 a2, s16 *a3);
 
     SVECTOR *s3 = &((ElemK *)base)[cmd[1]];
     s32 s6 = arr[cmd[2]];
@@ -2885,10 +2460,8 @@ ret1:
 
 s32 func_801343C4(s32 angle, s32 p1, s32 p2)
 {
-    extern s32 func_80133AB0(s16, s16, s16, s32);
     extern s16 * D_801870AC;
     extern s16 * D_801870B0;
-    extern u16 D_801D9500;
     extern u16 D_801D94FC;
 
     s16 *pac;
@@ -2939,12 +2512,9 @@ s32 func_801343C4(s32 angle, s32 p1, s32 p2)
 
 
 s32 func_80134510(SVECTOR *param) {
-    extern s32 func_801345F8(s32);
     extern Foo_80134510 * D_801870AC;
     extern Foo_80134510 * D_801870B0;
     extern Foo_80134510 * D_801870B4;
-    extern s32 D_801D94F0;
-    extern u16 D_801D9500;
 
     s32 ret = 0;
     Foo_80134510 *b0 = D_801870B0;
@@ -2986,9 +2556,7 @@ s32 func_80134510(SVECTOR *param) {
 
 s32 func_801345F8(s32 arg)
 {
-    extern int func_801347A0(short, u16 *, int, int);
     extern u16 * D_801870AC;
-    extern u16 D_801D9500;
 
     u16 *cc = D_801870AC;
     u16 *param_1 = ((u16 *)arg);
@@ -3048,7 +2616,6 @@ s32 func_801345F8(s32 arg)
 
 
 s32 func_801347A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    extern s32 guess_Vec3sDotAdd_2(SVECTOR *a0, SVECTOR *a1, s32 a2);
     extern s16 * D_801870B0;
     extern SVec * D_801870AC;
     extern SVec * D_801870B4;
@@ -3103,8 +2670,6 @@ s32 func_801347A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 int func_80134A74(int param_1, s16 param_2, s16 param_3, int param_4)
 {
-    extern u16 D_801D9500;
-    extern s32 func_80134C20(s32, s32, s32, s32);
 
     Map_80133AB0 *map = (Map_80133AB0 *)param_4;
     u32 X, Y;
@@ -3162,12 +2727,10 @@ int func_80134A74(int param_1, s16 param_2, s16 param_3, int param_4)
 
 
 s32 func_80134C20(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    extern s32 guess_Vec3sDotAdd_3(SVECTOR *a0, SVECTOR *a1, s32 a2);
     extern void * D_801870AC;
     extern void * D_801870B0;
     extern void * D_801870B4;
     extern void * D_801870B8;
-    extern u16 D_801D9500;
 
     s32 temp_a3;
     s32 temp_s1;
@@ -3253,12 +2816,10 @@ block_14:
 
 s32 func_80135004(s32 arg0, SVECTOR *p1, SVECTOR *p2)
 {
-    extern int func_80134A74(int, s16, s16, int);
     extern s16 * D_801870B0;
     extern s16 * D_801870AC;
     extern u8 D_801870B8;
     extern s16 *D_801870B4;
-    extern u16 D_801D9500;
 
     s16 *pb0;
     s16 *pac;
@@ -3307,17 +2868,9 @@ s32 func_80135004(s32 arg0, SVECTOR *p1, SVECTOR *p2)
 // @class: schedule
 // @unstuck(P36): none — MATCH (62 ins, relocation-masked)
 
-
-extern int D_801D94F0;
-extern u16 D_801D9500;
-
-extern int func_80134A74(int, s16, s16, int);
-
 int func_80135168(u16 arg0, u16 *p1, u16 *p2)
 {
     extern s16 *D_801870B4;
-    extern int D_801D94F0;
-    extern u16 D_801D9500;
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §100); the whole-binary byte-gate is the arbiter. */
@@ -3381,10 +2934,6 @@ int func_80135168(u16 arg0, u16 *p1, u16 *p2)
  *    is still live in $a1 from the 0xFF80 compare).
  *  - func_80135D20's §5a cross-jump barrier is NOT needed here (ablated: MATCH either way).
  */
-extern s16 func_80135480(void*, s32, s16*, s16*);
-extern s32 func_80135EB0(void *arg0, s32 arg1_);
-extern void func_80136A94(s32 a0, s32 a1, s32 a2, s32 a3);
-extern int func_80134A74(int, s16, s16, int);
 
 s32 func_80135260(s32 arg0, s32 arg1, s16 *arg2, s16 *arg3)
 {
@@ -3395,8 +2944,6 @@ s32 func_80135260(s32 arg0, s32 arg1, s16 *arg2, s16 *arg3)
     extern u16 *D_801870AC;
     extern u16 *D_801870B0;
     extern u16 *D_801870B8;
-    extern s32 D_801D9504;
-    extern s32 D_801D9524;
 
     u8 dead[56];
     s32 *p;
@@ -3516,15 +3063,6 @@ s16 func_80135480(void *param_1, s32 param_2, s16 *param_3, s16 *param_4)
     extern u8 D_801870AC;
     extern s16 *D_801870B4;
     extern u8 D_801870B8;
-        extern void func_80048EAC(void *m0, void *m1);
-    extern void SetRotMatrix(void *m);
-    extern void ApplyTransposeMatrixLV(void *m, void *in, void *out);
-    extern void ApplyRotMatrixLV(void *in, void *out);
-    extern void ApplyRotMatrix(void *in, void *out);
-    extern s32 D_801D9504, D_801D9508, D_801D950C, D_801D9510;
-    extern s16 D_801D9514;
-    extern s32 D_801D9524;
-    extern s16 D_801D9528, D_801D952A, D_801D952C, D_801D952E, D_801D9530, D_801D9532;
 
     Blk16_956C in0, in1, rotout;
     Mat32 mat2;

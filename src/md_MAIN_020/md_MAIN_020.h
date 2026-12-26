@@ -11,7 +11,6 @@ extern void (*D_800CB260[])(void);
 extern void (*D_800CB26C[])(void);
 extern s32 D_800CB294;
 
-extern s32 guess_AllocRenderWorkRecord(s32);
 extern void func_800CAEB0(Unkstruct_80126B58 *);
 extern void func_800CAFA0(Unkstruct_80126B58 *);
 extern void func_800CAFFC(void *);

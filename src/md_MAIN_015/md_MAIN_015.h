@@ -22,16 +22,12 @@ extern s16 D_80126B18[];
 extern s16 D_80126B1A[];
 extern s16 D_80126B1C;
 
-extern void func_800123F0(s32, s32);
-extern void func_80012558(s32, s32);
-extern void func_800126C4(s32, s32);
 extern s32 func_80012ABC(s32, s32, s32);
 extern void func_80013E94(u16 *, u32 *);
 extern void func_80013F3C(void *);
 extern void guess_AddPolyG4(void *, s32);
 extern void func_80017DC4(u16 *, MATRIX *);
 extern void func_80017E68(s16 *, s32 *);
-extern s32 guess_AllocRenderWorkRecord(s32);
 extern void RotMatrixYXZ(void *, void *);
 extern void func_800CAEC0(Unkstruct_80126B58 *);
 extern void guess_FreeObjectAndSubObject_8(void);

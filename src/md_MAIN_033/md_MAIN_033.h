@@ -32,7 +32,6 @@ extern void func_8001382C(s16, void *, void *);
 extern void func_800139C8(s16, void *, void *);
 extern void func_80013E94(u16 *, u32 *);
 extern void func_80015954(SVECTOR *, s32 *);
-extern s32 guess_AllocRenderWorkRecord(s32);
 extern void guess_BuildCircle12Points(struct Poly12Obj *, u16);
 extern MATRIX *RotMatrixZYX(s32, s32);
 extern void func_800CAED0(Unkstruct_80126B58 *);

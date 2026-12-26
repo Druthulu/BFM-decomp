@@ -15,9 +15,6 @@ extern void (*D_800CD6C4[])(void);
 extern s32 D_800CE048;
 extern s16 D_800CE050;
 
-extern void func_800123F0(s32, s32);
-extern void func_80012558(s32, s32);
-extern void func_800126C4(s32, s32);
 extern s32 func_80012ABC(s32, s32, s32);
 extern void func_800139C8(s16, void *, void *);
 extern void func_80013F3C(void *);

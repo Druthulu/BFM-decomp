@@ -1,9 +1,5 @@
 /* func_80186D88 — shared body (overlay slot 0x80128158, h_exact 6ce35974). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern Unkstruct_801202A0 *func_80143BDC(u16 *a0);
-extern void func_80187558(Unkstruct_801202A0 *arg0);
-extern void guess_RequestSound(s32 a0, s32 a1);
-extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 void func_80186D88(Unkstruct_801202A0 *s0) {
     Unkstruct_801202A0 *a0;
     s16 v0, v1;

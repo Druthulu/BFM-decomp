@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ov_SC01_077.h"
 
 /* Phase-19 T1: the -O0 cluster (16 contiguous fns vram 0x8013B568..0x8013C98C, prologue sig
  * 21F0A003 = -O0 frame pointer). Split into its own .c so the Makefile forces CC1FLAGS=-O0 on
@@ -15,9 +16,6 @@
  * %lo (lui;addu idx;sw %lo(sym)(reg), 1 ins shorter). That's gcc address-splitting behavior our cc1
  * reproduces differently at -O0; cracking it is gcc-source research (Phase-18 §17 / R17 territory),
  * not a C-form fix. The 6 matched below are scalar-store / pointer-loop / simple-call (no index). */
-extern s32 D_80187270;
-extern s32 D_801DAB24;
-extern s32 D_801DAAC0;
 
 void func_8013B83C(Unkstruct_8017FA5C_2 *a0, s32 a1, s32 a2);
 void func_8013BD74(Unkstruct_8017FA5C *a0, Unkstruct_8017FA5C_2 *a1);
@@ -50,7 +48,6 @@ void func_8013B568(s32 arg0) {
  * 66/66 instructions byte-identical (match_one --o0).
  */
 void func_8013B598(s32 a0, u16 *a1) {
-    extern Spr_8013B598 D_801DAA08[];
 
     D_801DAA08[a0].f0 = 1;
     D_801DAA08[a0].unk4 = ((Src_8013B598 *)a1)->x;
@@ -62,7 +59,6 @@ void func_8013B598(s32 a0, u16 *a1) {
 
 void func_8013B6A0(s32 idx, u16 *src, s32 val)
 {
-    extern Ent_8013B6A0 D_801DAA08[];
 
     D_801DAA08[idx].f0 = 1;
     D_801DAA08[idx].unk4 = ((Src_8013B6A0 *)src)->x;
@@ -74,7 +70,6 @@ void func_8013B6A0(s32 idx, u16 *src, s32 val)
 
 #include "common.h"
    /* sizeof 0x1C stride */
-extern E_3B7AC D_801DAA08[];
 void func_8013B7AC(int a0) { D_801DAA08[a0].f0 = 0; }
 
 
@@ -84,23 +79,11 @@ void func_8013B7F4(s32 a0, s32 a1) {
 
 #include "common.h"
 
-extern s32 D_801DAAC0;
-extern s32 D_801DAB24;
-
 void func_8013BD74(Unkstruct_8017FA5C *a0, Unkstruct_8017FA5C_2 *a1);
 
 void func_8013B83C(Unkstruct_8017FA5C_2 *a0, s32 a1, s32 a2) {
                        /* sizeof 0x1C */
     extern E_3B7AC_8013B7AC D_801DAA08_e[] __asm__("D_801DAA08");
-    extern s32 D_801DAAA4;
-    extern s32 D_801DAAA8;
-    extern s32 D_801DAAAC;
-    extern s32 D_801DAAD0;
-    extern s32 D_801DAB20;
-    extern s32 D_801DAB28;
-    extern s16 D_800B9A0E;
-    extern void GsInitCoordinate2(s32 a0, void *a1);
-    extern void guess_InitPacketModel(Unkstruct_8017FA5C *a0, void *a1);
     s32 i;
 
     D_801DAAC0 = 0;
@@ -179,10 +162,6 @@ void func_8013B83C(Unkstruct_8017FA5C_2 *a0, s32 a1, s32 a2) {
     }
 }
 
-
-
-extern void (*D_80186AD4[])(void *);
-
 void func_8013BC7C(void *arg0) {
     D_80186AD4[((S_8013BC7C *)arg0)->unk68](arg0);
 }
@@ -206,9 +185,6 @@ void func_8013BD34(s32 a0) {
 }
 
 extern s16 D_801DA9A0;
-extern s16 D_801DA9A2;
-extern s16 D_801DA9A4;
-extern s16 D_801DA9A6;
 
 void func_8013BD74(Unkstruct_8017FA5C *a0, Unkstruct_8017FA5C_2 *a1) {
     /* §100 draft-LOCAL types: file-scope typedefs are NOT carried by extract_unit/remap_hseq, so a
@@ -267,9 +243,6 @@ void func_8013BD74(Unkstruct_8017FA5C *a0, Unkstruct_8017FA5C_2 *a1) {
         *(&a1->unk0 + 4) = 1;
     }
 }
-
-
-extern void func_8013C0F8(ModelBlob_8013C0F8 *param_1);
 
 #include "../shared/ov/func_8013C08C.h"
 

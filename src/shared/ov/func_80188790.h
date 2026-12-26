@@ -1,9 +1,5 @@
 /* func_80188790 — shared body (overlay slot 0x80128158, h_exact 61b78167). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 rand(void);
-extern u8 *func_8012913C(s32 a0);
-extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 void func_80188790(Unkstruct_801202A0 *a0) {
     s32 kind;

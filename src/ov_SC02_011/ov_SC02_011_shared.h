@@ -13,6 +13,5 @@
 /* was: ov_SC02_011_jr_8017AE2C.c:2460 */
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 /* was: ov_SC02_011_jr_8017AE2C.c:1691 */
-extern void RotMatrixYXZ(void *a0, void *a1);
 
 #endif /* BFM_OV_SC02_011_SHARED_H */

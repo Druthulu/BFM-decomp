@@ -3,14 +3,7 @@
 #include "ov_SC02_005_shared.h"
 
 #include "common.h"
-
-extern void func_80187280(s32 a0, s32 a1);
-extern void func_80189F64(void *_arg0);
-extern void func_801876B0(s32 arg0);
-extern void func_80187664(s32 arg0);
-extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
-extern u16 D_801E4BBC;
-extern s32 D_801E43D0[];
+#include "ov_SC02_005.h"
 
 void func_80185060(s32 a0, s32 a1)
 {
@@ -63,9 +56,6 @@ void func_80185060(s32 a0, s32 a1)
     func_8012AD44((s32 *)a0, 2);
 }
 
-
-extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
-
 void func_801851E0(s32 a0)
 {
     ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val = 1;
@@ -104,17 +94,6 @@ void func_801851E0(s32 a0)
  *     `lhu 0x70` / `lh 0xE` up into the load-delay slots of block 1 and the
  *     whole tail drifts (20 ins wrong).  Zero bytes emitted.
  */
-
-extern s32 D_801E4474[];
-extern s32 D_801E4418[];
-extern u8 D_801E4AA0[];
-extern u8 D_801E4AA4[];
-extern u8 D_80063548[];
-
-extern void func_80132784(s32 a0, s32 a1, u32 a2);
-extern void func_8012B21C(Unkstruct_801202A0 *a0);
-extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
-extern void func_801853CC(s32 a0);
 
 void func_80185214(s32 arg0) {
     register s32 self __asm__("$16");  // !FAKE: pin $16 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-copy-merge
@@ -187,13 +166,6 @@ void func_801853CC(s32 a0) {
     func_8012AD44((s32 *)a0, 4);
 }
 
-
-extern void func_80186A04(s32 arg0);
-extern void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2);
-extern void func_80185060(s32 a0, s32 a1);
-extern void func_80186B08(s32 param_1);
-extern void guess_RequestSound(s32 a0, s32 a1);
-
 void func_801853EC(s32 arg0) {
     s32 s0;
     s32 r76;
@@ -228,11 +200,6 @@ void func_801853EC(s32 arg0) {
 
 #include "common.h"
 
-extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern void func_80186B08(s32 param_1);
-extern void func_80186424(s32 arg0);
-extern u16 D_801E43BC;
-
 void func_8018548C(void *a0)
 {
     u8 flags;
@@ -256,16 +223,7 @@ void func_8018548C(void *a0)
 
 #include "common.h"
 
-extern void (*D_801964A8[])(void);
-extern void func_80186424(s32 arg0);
-extern void func_80132F40(Unkstruct_801202A0 *arg0);
-extern void func_80186F60(s32 arg0);
-extern void func_801865D0(void *arg0);
 extern void func_80189E34(s32 arg0, s32 arg1);
-extern void func_8018A0E4(s32 arg0);
-extern u16 D_801E43BC;
-extern u16 D_801E4BBC;
-extern u16 D_800B99D8;
 
 void func_8018550C(void *a0)
 {
@@ -315,14 +273,6 @@ void func_8018550C(void *a0)
 
 #include "common.h"
 
-
-
-extern void func_801858C4(void);
-extern void func_80185858(s32 a0, void *a1, void *a2);
-
-extern Blk8 D_801E2E9C;
-extern Blk8 D_801E2EA4;
-
 void func_801856E4(void)
 {
     Blk8 blk1;
@@ -337,16 +287,6 @@ void func_801856E4(void)
 
 
 #include "common.h"
-
-
-
-extern void func_801858C4(void);
-extern void func_80185858(s32 a0, void *a1, void *a2);
-
-extern Blk8 D_801E2EAC;
-extern Blk8 D_801E2EB4;
-extern Blk8 D_801E2EBC;
-extern Blk8 D_801E2EC4;
 
 void func_80185764(void *a0)
 {
@@ -364,9 +304,6 @@ void func_80185764(void *a0)
     func_80185858(0xA, &blk1, &blk2);
 }
 
-
-extern s32 D_801E43C0;
-
 void func_80185858(s32 arg0, void *arg1, void *arg2) {
     extern Unkstruct_801202A0 *D_801E43CC[];
     s32 *p = &D_801E43C0;
@@ -379,10 +316,6 @@ void func_80185858(s32 arg0, void *arg1, void *arg2) {
 
 
 #include "common.h"
-
-extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-extern s32 D_801E43C0;
-extern s32 D_801E43C4;
 
 void func_801858C4(void) {
     s32 *ptr = &D_801E43C0;
@@ -400,15 +333,7 @@ void func_801858C4(void) {
 
 #include "common.h"
 
-extern u16 D_801E4BBC;
-extern u16 D_801E4398;
-extern u16 D_801E439C;
 extern s16 D_80195B24[];
-
-extern void func_8017BFF0(s32 a0, s32 a1, s32 a2);
-extern void guess_RequestSound(s32 a0, s32 a1);
-extern void func_801900E0(void);
-extern void func_8018AB84(void);
 
 void func_8018592C(u8 *arg0) {
     s16 val;
@@ -445,9 +370,6 @@ void func_8018592C(u8 *arg0) {
     }
 }
 
-
-extern s32 func_80185A88(s32 arg0, s32 arg1);
-
 void func_80185A04(s32 param_1, s32 param_2, s16 param_3) {
     s32 ret;
 
@@ -461,8 +383,6 @@ void func_80185A04(s32 param_1, s32 param_2, s16 param_3) {
     }
 }
 
-
-extern u16 D_801E4BBC;
 extern s16 D_80195B24[];
 
 s32 func_80185A88(s32 param_1, s32 param_2) {
@@ -489,18 +409,6 @@ RET:
 
 
 #include "common.h"
-
-
-
-
-
-extern RECT D_80195AF4[];
-extern RECT D_80195AF6[];
-extern s16 D_80126CB4;
-extern s16 D_80126CB8;
-extern s16 D_80195ACC;
-extern s16 D_801E43A8;
-extern s16 D_801E43B0;
 
 void func_80185B38(s32 a0)
 {
@@ -610,9 +518,6 @@ void func_80185DD0(s32 target, u16 *cur, s32 step)
 
 
 #include "common.h"
-
-extern u16 D_801E4BBC;
-extern s32 D_801959E0[];
 
 u16 func_80185E54(s32 arg0)
 {

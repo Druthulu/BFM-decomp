@@ -17,7 +17,6 @@ extern u8 D_800D3AEC[];
 extern u8 D_800D3B1C[];
 extern s32 D_800D3C0C;
 
-extern s32 guess_AllocRenderWorkRecord(s32);
 extern s32 guess_RequestResourceLoad(s32, s32, s32, s32, s32);
 extern void func_800CF114(void);
 extern void func_800CF180(void);

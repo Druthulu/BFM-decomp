@@ -32,7 +32,6 @@ extern void func_80015954(SVECTOR *, s32 *);
 extern void func_80017DC4(u16 *, MATRIX *);
 extern void func_80017DF8(s16 *, void *);
 extern void func_80017E68(s16 *, s32 *);
-extern s32 guess_AllocRenderWorkRecord(s32);
 extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *, void *);
 extern MATRIX *RotMatrixZYX(s32, s32);
 extern void func_800CAEE0(Unkstruct_80126B58 *);

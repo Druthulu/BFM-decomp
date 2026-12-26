@@ -1,26 +1,9 @@
 #include "common.h"
+#include "ov_SC02_000.h"
 
 
 void func_8017F950(s32 arg0)
 {
-    extern void guess_StartPadVibration(void *a0);
-    extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-    extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-    extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
-    extern void func_8012E9C0(s32 a0);
-    extern Unkstruct_801202A0 *guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
-    extern void func_8017FC9C(Unkstruct_801202A0 *a0);
-    extern void func_8017FCB0(s32 a0);
-    extern void func_8017FD2C(Unkstruct_801202A0 *a0);
-    extern void func_8017FD44(Unkstruct_801202A0 *a0);
-    extern void func_8017FD80(s32 a0);
-    extern void func_8017FDE8(s32 a0);
-    extern void func_8017FE68(s32 a0);
-    extern void func_801801EC(s32 a0);
-    extern void func_80180A64(s32 a0);
-    extern u8 D_80062BDC;
-    extern char D_801A681C[];
-    extern St801D9204 D_801E6A00;
     St801D9204 local = D_801E6A00;
 
     if (((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5E.b == 5) {

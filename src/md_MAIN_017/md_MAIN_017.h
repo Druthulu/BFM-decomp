@@ -13,7 +13,6 @@ extern void (*D_800CB350[])(void);
 extern s32 D_800CB37C[];
 extern s32 D_800CB3BC[];
 
-extern s32 guess_AllocRenderWorkRecord(s32);
 extern void func_800CAEC0(Unkstruct_80126B58 *);
 extern void guess_StartPairSequence(RenderHead *, PairSeqCur_80128D60 *, PairSeqEnt_80128EA8 *);
 extern s32 guess_StepPairSequence(RenderHead *, PairSeqCur_80128D60 *);

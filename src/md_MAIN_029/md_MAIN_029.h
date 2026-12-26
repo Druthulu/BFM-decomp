@@ -21,7 +21,6 @@ extern s16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerP
 extern s16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
 extern u16 D_80126BCA;
 
-extern s32 guess_AllocRenderWorkRecord(s32);
 extern void func_800CAEE0(Unkstruct_80126B58 *);
 extern void func_800CAF64(s32);
 extern void func_800CB2AC(Unkstruct_8011D030 *);

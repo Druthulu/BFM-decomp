@@ -5,11 +5,16 @@
 # kind `include`: name is a .c file of the dir that refused the #include of the header itself.
 scope	name	kind	cause	evidence
 game	func_800133E4	func	compile	src/800.c:465: too few arguments to function `func_800133E4'
+game	func_8002AC00	func	compile	src/ov_SC01_077/ov_SC01_077_jr_80183CF4.c:377: conflicting types for `func_8002AC00'
 game	func_80040DE8	func	def-conflict	src/sgap_4.c: func_8003DC90: or $2,$7,$2 -> or $17,$7,$2
 game	func_80041354	func	def-conflict	src/sgap_4.c: func_8003DC90: move $20,$7 -> move $19,$7
 game	func_800491EC	func	compile	src/800_b_o0a.c:94: too many arguments to function `func_800491EC'
+game	func_800D02D0	func	compile	src/ov_SC01_077/ov_SC01_077_jr_80154C24.c:86: conflicting types for `func_800D02D0'
 game	guess_BcdToDigitCodes	func	def-conflict	src/resident/resident_jr_800D128C.c:1803: argument `val' doesn't match prototype
 game	guess_g_MenuStep	data	asm	src/ov_MAIN_012/ov_MAIN_012_jr_8013F350.c: func_80141A60: li $3,0x0000fff8 # 65528 -> li $4,0x0000fff8 # 65528
+overlay	func_8012C098	func	compile	src/ov_SC01_077/ov_SC01_077_jr_80182268.c:77: too few arguments to function `func_8012C098'
+overlay	guess_FreeActor	func	compile	src/ov_SC01_009/ov_SC01_009_jr_8018057C.c:1048: too few arguments to function `guess_FreeActor'
+overlay	guess_TickWaitTimer	func	compile	src/ov_SC02_031/ov_SC02_031_jr_8017AE2C.c:3375: too few arguments to function `guess_TickWaitTimer'
 main	func_80040DE8	func	def-conflict	src/sgap_4.c: func_8003DC90: or $2,$7,$2 -> or $17,$7,$2
 main	func_80041354	func	def-conflict	src/sgap_4.c: func_8003DC90: move $20,$7 -> move $19,$7
 md_MAIN_007	func_800CF3B0	func	def-conflict	src/md_MAIN_007/md_MAIN_007.c:103: too few arguments to function `func_800CF3B0'
@@ -22,3 +27,133 @@ ov_SC01_000	func_800D29F8	func	def-conflict	src/ov_SC01_000/ov_SC01_000_jr_8013F
 ov_SC01_000	func_80161D88	func	def-conflict	src/ov_SC01_000/ov_SC01_000_after.c: src/ov_SC01_000/../shared/ov/func_801463A0.h:60: too many arguments to function `func_80161D88'
 ov_SC01_000	func_80177B5C	func	def-conflict	src/ov_SC01_000/ov_SC01_000_jr_801734BC.c:3730: argument `bits' doesn't match prototype
 ov_SC01_000	func_80178BF8	func	def-conflict	src/ov_SC01_000/ov_SC01_000_jr_801789AC.c: src/ov_SC01_000/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
+ov_SC01_001	func_800D27DC	func	def-conflict	src/ov_SC01_001/ov_SC01_001_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC01_001	func_800D29F8	func	def-conflict	src/ov_SC01_001/ov_SC01_001_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC01_001	func_80161D88	func	def-conflict	src/ov_SC01_001/ov_SC01_001_after.c: src/ov_SC01_001/../shared/ov/func_801463A0.h:60: too many arguments to function `func_80161D88'
+ov_SC01_001	func_80177B5C	func	def-conflict	src/ov_SC01_001/ov_SC01_001_jr_801734BC.c:3627: argument `bits' doesn't match prototype
+ov_SC01_001	func_80178BF8	func	def-conflict	src/ov_SC01_001/ov_SC01_001_jr_801789AC.c: src/ov_SC01_001/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
+ov_SC01_004	func_800D27DC	func	def-conflict	src/ov_SC01_004/ov_SC01_004_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC01_004	func_800D29F8	func	def-conflict	src/ov_SC01_004/ov_SC01_004_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC01_004	func_80161D88	func	def-conflict	src/ov_SC01_004/ov_SC01_004_after.c: src/ov_SC01_004/../shared/ov/func_801463A0.h:60: too many arguments to function `func_80161D88'
+ov_SC01_004	func_80177B5C	func	def-conflict	src/ov_SC01_004/ov_SC01_004_jr_801734BC.c:3621: argument `bits' doesn't match prototype
+ov_SC01_004	func_80178BF8	func	def-conflict	src/ov_SC01_004/ov_SC01_004_jr_801789AC.c: src/ov_SC01_004/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
+ov_SC01_005	func_800D27DC	func	def-conflict	src/ov_SC01_005/ov_SC01_005_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC01_005	func_800D29F8	func	def-conflict	src/ov_SC01_005/ov_SC01_005_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC01_005	func_80161D88	func	def-conflict	src/ov_SC01_005/ov_SC01_005_after.c: src/ov_SC01_005/../shared/ov/func_801463A0.h:60: too many arguments to function `func_80161D88'
+ov_SC01_005	func_80177B5C	func	def-conflict	src/ov_SC01_005/ov_SC01_005_jr_801734BC.c:3618: argument `bits' doesn't match prototype
+ov_SC01_005	func_80178BF8	func	def-conflict	src/ov_SC01_005/ov_SC01_005_jr_801789AC.c: src/ov_SC01_005/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
+ov_SC01_008	func_800D27DC	func	def-conflict	src/ov_SC01_008/ov_SC01_008_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC01_008	func_800D29F8	func	def-conflict	src/ov_SC01_008/ov_SC01_008_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC01_008	func_80161D88	func	def-conflict	src/ov_SC01_008/ov_SC01_008_after.c: src/ov_SC01_008/../shared/ov/func_801463A0.h:60: too many arguments to function `func_80161D88'
+ov_SC01_008	func_80177B5C	func	def-conflict	src/ov_SC01_008/ov_SC01_008_jr_801734BC.c:3627: argument `bits' doesn't match prototype
+ov_SC01_008	func_80178BF8	func	def-conflict	src/ov_SC01_008/ov_SC01_008_jr_801789AC.c: src/ov_SC01_008/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
+ov_SC01_009	func_800D27DC	func	def-conflict	src/ov_SC01_009/ov_SC01_009_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC01_009	func_800D29F8	func	def-conflict	src/ov_SC01_009/ov_SC01_009_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC01_009	func_80161D88	func	def-conflict	src/ov_SC01_009/ov_SC01_009_after.c: src/ov_SC01_009/../shared/ov/func_801463A0.h:60: too many arguments to function `func_80161D88'
+ov_SC01_009	func_80177B5C	func	def-conflict	src/ov_SC01_009/ov_SC01_009_jr_801734BC.c:3621: argument `bits' doesn't match prototype
+ov_SC01_009	func_80178BF8	func	def-conflict	src/ov_SC01_009/ov_SC01_009_jr_801789AC.c: src/ov_SC01_009/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
+ov_SC01_009	guess_FreeActor	func	compile	src/ov_SC01_009/ov_SC01_009_jr_8018057C.c:1048: too few arguments to function `guess_FreeActor'
+ov_SC01_074	func_800D27DC	func	def-conflict	src/ov_SC01_074/ov_SC01_074_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC01_074	func_800D29F8	func	def-conflict	src/ov_SC01_074/ov_SC01_074_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC01_074	func_80161D88	func	def-conflict	src/ov_SC01_074/ov_SC01_074_after.c: src/ov_SC01_074/../shared/ov/func_801463A0.h:60: too many arguments to function `func_80161D88'
+ov_SC01_074	func_80177B5C	func	def-conflict	src/ov_SC01_074/ov_SC01_074_jr_801734BC.c:3627: argument `bits' doesn't match prototype
+ov_SC01_074	func_80178BF8	func	def-conflict	src/ov_SC01_074/ov_SC01_074_jr_801789AC.c: src/ov_SC01_074/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
+ov_SC01_077	func_800D27DC	func	def-conflict	src/ov_SC01_077/ov_SC01_077.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC01_077	func_800D29F8	func	def-conflict	src/ov_SC01_077/ov_SC01_077.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC01_077	func_8012C098	func	compile	src/ov_SC01_077/ov_SC01_077_jr_80182268.c:77: too few arguments to function `func_8012C098'
+ov_SC01_077	func_80161D88	func	def-conflict	src/ov_SC01_077/ov_SC01_077_after.c: src/ov_SC01_077/../shared/ov/func_801463A0.h:60: too many arguments to function `func_80161D88'
+ov_SC01_077	func_80177B5C	func	def-conflict	src/ov_SC01_077/ov_SC01_077_jr_801734BC.c:4112: argument `bits' doesn't match prototype
+ov_SC01_077	func_80178D40	func	compile	src/ov_SC01_077/ov_SC01_077_jr_801789AC.c:279: conflicting types for `func_80178D40'
+ov_SC01_077	guess_g_MenuStep	data	asm	src/ov_SC01_077/ov_SC01_077.c: func_80141A60: li $3,0x0000fff8 # 65528 -> li $4,0x0000fff8 # 65528
+ov_SC01_080	func_800D27DC	func	def-conflict	src/ov_SC01_080/ov_SC01_080_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC01_080	func_800D29F8	func	def-conflict	src/ov_SC01_080/ov_SC01_080_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC01_080	func_80161D88	func	def-conflict	src/ov_SC01_080/ov_SC01_080_after.c: src/ov_SC01_080/../shared/ov/func_801463A0.h:60: too many arguments to function `func_80161D88'
+ov_SC01_080	func_80177B5C	func	def-conflict	src/ov_SC01_080/ov_SC01_080_jr_801734BC.c:3627: argument `bits' doesn't match prototype
+ov_SC01_080	func_80178BF8	func	def-conflict	src/ov_SC01_080/ov_SC01_080_jr_801789AC.c: src/ov_SC01_080/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
+ov_SC01_084	func_800D27DC	func	def-conflict	src/ov_SC01_084/ov_SC01_084_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC01_084	func_800D29F8	func	def-conflict	src/ov_SC01_084/ov_SC01_084_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC01_084	func_80161D88	func	def-conflict	src/ov_SC01_084/ov_SC01_084_after.c: src/ov_SC01_084/../shared/ov/func_801463A0.h:60: too many arguments to function `func_80161D88'
+ov_SC01_084	func_80177B5C	func	def-conflict	src/ov_SC01_084/ov_SC01_084_jr_801734BC.c:3628: argument `bits' doesn't match prototype
+ov_SC01_084	func_80178BF8	func	def-conflict	src/ov_SC01_084/ov_SC01_084_jr_801789AC.c: src/ov_SC01_084/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
+ov_SC02_000	func_800D27DC	func	def-conflict	src/ov_SC02_000/ov_SC02_000_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_000	func_800D29F8	func	def-conflict	src/ov_SC02_000/ov_SC02_000_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_000	func_80161D88	func	def-conflict	src/ov_SC02_000/ov_SC02_000_after.c: src/ov_SC02_000/../shared/ov/func_801463A0.h:60: too many arguments to function `func_80161D88'
+ov_SC02_000	func_80177B5C	func	def-conflict	src/ov_SC02_000/ov_SC02_000_jr_801734BC.c:3622: argument `bits' doesn't match prototype
+ov_SC02_000	func_80178BF8	func	def-conflict	src/ov_SC02_000/ov_SC02_000_jr_801789AC.c: src/ov_SC02_000/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
+ov_SC02_004	func_800D27DC	func	def-conflict	src/ov_SC02_004/ov_SC02_004_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_004	func_800D29F8	func	def-conflict	src/ov_SC02_004/ov_SC02_004_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_004	func_80161D88	func	def-conflict	src/ov_SC02_004/ov_SC02_004_after.c: src/ov_SC02_004/../shared/ov/func_801463A0.h:60: too many arguments to function `func_80161D88'
+ov_SC02_004	func_80177B5C	func	def-conflict	src/ov_SC02_004/ov_SC02_004_jr_801734BC.c:3621: argument `bits' doesn't match prototype
+ov_SC02_004	func_80178BF8	func	def-conflict	src/ov_SC02_004/ov_SC02_004_jr_801789AC.c: src/ov_SC02_004/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
+ov_SC02_004	guess_AddVelocityToPos	func	asm	src/ov_SC02_004/ov_SC02_004_jr_8017AE2C.c: func_8017DB2C: #nop -> .set noreorder
+ov_SC02_005	func_800D27DC	func	def-conflict	src/ov_SC02_005/ov_SC02_005_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_005	func_800D29F8	func	def-conflict	src/ov_SC02_005/ov_SC02_005_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_005	func_80161D88	func	def-conflict	src/ov_SC02_005/ov_SC02_005_after.c: src/ov_SC02_005/../shared/ov/func_801463A0.h:60: too many arguments to function `func_80161D88'
+ov_SC02_005	func_80177B5C	func	def-conflict	src/ov_SC02_005/ov_SC02_005_jr_801734BC.c:3629: argument `bits' doesn't match prototype
+ov_SC02_005	func_80178BF8	func	def-conflict	src/ov_SC02_005/ov_SC02_005_jr_801789AC.c: src/ov_SC02_005/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
+ov_SC02_005	func_80189E34	func	def-conflict	src/ov_SC02_005/ov_SC02_005_jr_80185060.c: func_8018550C: lhu $5,D_801E4BBC -> lh $5,D_801E4BBC
+ov_SC02_011	func_800D27DC	func	def-conflict	src/ov_SC02_011/ov_SC02_011_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_011	func_800D29F8	func	def-conflict	src/ov_SC02_011/ov_SC02_011_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_011	func_80161D88	func	def-conflict	src/ov_SC02_011/ov_SC02_011_after.c: src/ov_SC02_011/../shared/ov/func_801463A0.h:60: too many arguments to function `func_80161D88'
+ov_SC02_011	func_80177B5C	func	def-conflict	src/ov_SC02_011/ov_SC02_011_jr_801734BC.c:3627: argument `bits' doesn't match prototype
+ov_SC02_011	func_8018B058	func	def-conflict	src/ov_SC02_011/ov_SC02_011_jr_80188E3C.c: func_8018AEB8: sll $5,$17,16 -> move $5,$17
+ov_SC02_015	func_800D27DC	func	def-conflict	src/ov_SC02_015/ov_SC02_015_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_015	func_800D29F8	func	def-conflict	src/ov_SC02_015/ov_SC02_015_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_015	func_80161D88	func	def-conflict	src/ov_SC02_015/ov_SC02_015_after.c: src/ov_SC02_015/../shared/ov/func_801463A0.h:60: too many arguments to function `func_80161D88'
+ov_SC02_015	func_80177B5C	func	def-conflict	src/ov_SC02_015/ov_SC02_015_jr_801734BC.c:3616: argument `bits' doesn't match prototype
+ov_SC02_015	func_80178BF8	func	def-conflict	src/ov_SC02_015/ov_SC02_015_jr_801789AC.c: src/ov_SC02_015/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
+ov_SC02_016	func_800D27DC	func	def-conflict	src/ov_SC02_016/ov_SC02_016_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_016	func_800D29F8	func	def-conflict	src/ov_SC02_016/ov_SC02_016_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_016	func_80161D88	func	def-conflict	src/ov_SC02_016/ov_SC02_016_after.c: src/ov_SC02_016/../shared/ov/func_801463A0.h:60: too many arguments to function `func_80161D88'
+ov_SC02_016	func_80177B5C	func	def-conflict	src/ov_SC02_016/ov_SC02_016_jr_801734BC.c:3618: argument `bits' doesn't match prototype
+ov_SC02_017	func_800D27DC	func	def-conflict	src/ov_SC02_017/ov_SC02_017_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_017	func_800D29F8	func	def-conflict	src/ov_SC02_017/ov_SC02_017_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_017	func_80161D88	func	def-conflict	src/ov_SC02_017/ov_SC02_017_after.c: src/ov_SC02_017/../shared/ov/func_801463A0.h:60: too many arguments to function `func_80161D88'
+ov_SC02_017	func_80177B5C	func	def-conflict	src/ov_SC02_017/ov_SC02_017_jr_801734BC.c:3627: argument `bits' doesn't match prototype
+ov_SC02_021	func_800D27DC	func	def-conflict	src/ov_SC02_021/ov_SC02_021_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_021	func_800D29F8	func	def-conflict	src/ov_SC02_021/ov_SC02_021_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_021	func_80161D88	func	def-conflict	src/ov_SC02_021/ov_SC02_021_after.c: src/ov_SC02_021/../shared/ov/func_801463A0.h:60: too many arguments to function `func_80161D88'
+ov_SC02_021	func_80177B5C	func	def-conflict	src/ov_SC02_021/ov_SC02_021_jr_801734BC.c:3627: argument `bits' doesn't match prototype
+ov_SC02_026	func_8002D59C	func	def-conflict	src/ov_SC02_026/ov_SC02_026_jr_8017C180.c: func_8017F5DC: ori $5,$16,0x5000 -> lhu $6,260($17)
+ov_SC02_026	func_800D27DC	func	def-conflict	src/ov_SC02_026/ov_SC02_026_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_026	func_800D29F8	func	def-conflict	src/ov_SC02_026/ov_SC02_026_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_026	func_80161D88	func	def-conflict	src/ov_SC02_026/ov_SC02_026_after.c: src/ov_SC02_026/../shared/ov/func_801463A0.h:60: too many arguments to function `func_80161D88'
+ov_SC02_026	func_80177B5C	func	def-conflict	src/ov_SC02_026/ov_SC02_026_jr_801734BC.c:3627: argument `bits' doesn't match prototype
+ov_SC02_027	func_8002D59C	func	def-conflict	src/ov_SC02_027/ov_SC02_027_jr_8017D898.c: func_80183DD4: andi $5,$5,0xffff -> $L736:
+ov_SC02_027	func_800D27DC	func	def-conflict	src/ov_SC02_027/ov_SC02_027_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_027	func_800D29F8	func	def-conflict	src/ov_SC02_027/ov_SC02_027_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_027	func_80161D88	func	def-conflict	src/ov_SC02_027/ov_SC02_027_after.c: src/ov_SC02_027/../shared/ov/func_801463A0.h:60: too many arguments to function `func_80161D88'
+ov_SC02_027	func_80177B5C	func	def-conflict	src/ov_SC02_027/ov_SC02_027_jr_801734BC.c:3627: argument `bits' doesn't match prototype
+ov_SC02_028	func_8002D59C	func	def-conflict	src/ov_SC02_028/ov_SC02_028_jr_80184BD8.c: func_801875F0: ori $5,$16,0x5000 -> lhu $6,260($17)
+ov_SC02_028	func_800D27DC	func	def-conflict	src/ov_SC02_028/ov_SC02_028_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_028	func_800D29F8	func	def-conflict	src/ov_SC02_028/ov_SC02_028_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_028	func_80161D88	func	def-conflict	src/ov_SC02_028/ov_SC02_028_after.c: src/ov_SC02_028/../shared/ov/func_801463A0.h:60: too many arguments to function `func_80161D88'
+ov_SC02_028	func_80177B5C	func	def-conflict	src/ov_SC02_028/ov_SC02_028_jr_801734BC.c:3627: argument `bits' doesn't match prototype
+ov_SC02_028	func_80178BF8	func	def-conflict	src/ov_SC02_028/ov_SC02_028_jr_801789AC.c: src/ov_SC02_028/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
+ov_SC02_028	func_80184268	func	def-conflict	src/ov_SC02_028/ov_SC02_028_jr_8017D898.c: func_801840C8: sll $5,$17,16 -> move $5,$17
+ov_SC02_031	func_800D27DC	func	def-conflict	src/ov_SC02_031/ov_SC02_031_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_031	func_800D29F8	func	def-conflict	src/ov_SC02_031/ov_SC02_031_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_031	func_80161D88	func	def-conflict	src/ov_SC02_031/ov_SC02_031_after.c: src/ov_SC02_031/../shared/ov/func_801463A0.h:60: too many arguments to function `func_80161D88'
+ov_SC02_031	func_80177B5C	func	def-conflict	src/ov_SC02_031/ov_SC02_031_jr_801734BC.c:3621: argument `bits' doesn't match prototype
+ov_SC02_031	guess_TickWaitTimer	func	compile	src/ov_SC02_031/ov_SC02_031_jr_8017AE2C.c:3375: too few arguments to function `guess_TickWaitTimer'
+ov_SC02_035	func_8002D59C	func	def-conflict	src/ov_SC02_035/ov_SC02_035_jr_8017BEBC.c: func_8017D914: andi $5,$5,0xffff -> $L250:
+ov_SC02_035	func_800D27DC	func	def-conflict	src/ov_SC02_035/ov_SC02_035_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_035	func_800D29F8	func	def-conflict	src/ov_SC02_035/ov_SC02_035_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_035	func_80161D88	func	def-conflict	src/ov_SC02_035/ov_SC02_035_after.c: src/ov_SC02_035/../shared/ov/func_801463A0.h:60: too many arguments to function `func_80161D88'
+ov_SC02_035	func_80177B5C	func	def-conflict	src/ov_SC02_035/ov_SC02_035_jr_801734BC.c:3612: argument `bits' doesn't match prototype
+ov_SC02_035	func_80178BF8	func	def-conflict	src/ov_SC02_035/ov_SC02_035_jr_801789AC.c: src/ov_SC02_035/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
+ov_SC02_037	func_8002D59C	func	def-conflict	src/ov_SC02_037/ov_SC02_037_jr_8017AE2C.c: func_80181D48: andi $5,$5,0xffff -> $L721:
+ov_SC02_037	func_800D27DC	func	def-conflict	src/ov_SC02_037/ov_SC02_037_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_037	func_800D29F8	func	def-conflict	src/ov_SC02_037/ov_SC02_037_jr_8013F350.c: func_8013FAF8: sra $18,$2,16 -> sra $19,$2,16
+ov_SC02_037	func_80177B5C	func	def-conflict	src/ov_SC02_037/ov_SC02_037_jr_80171B4C.c:4909: argument `bits' doesn't match prototype
+ov_SC02_037	func_80178BF8	func	def-conflict	src/ov_SC02_037/ov_SC02_037_jr_801789AC.c:106: too few arguments to function `func_80178BF8'
+ov_SC02_037	guess_g_MenuStep	data	asm	src/ov_SC02_037/ov_SC02_037_jr_8013F350.c: func_80141A60: li $3,0x0000fff8 # 65528 -> li $4,0x0000fff8 # 65528
+ov_SC02_039	func_800D27DC	func	def-conflict	src/ov_SC02_039/ov_SC02_039_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_039	func_800D29F8	func	def-conflict	src/ov_SC02_039/ov_SC02_039_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_039	func_80161D88	func	def-conflict	src/ov_SC02_039/ov_SC02_039_after.c: src/ov_SC02_039/../shared/ov/func_801463A0.h:60: too many arguments to function `func_80161D88'
+ov_SC02_039	func_80177B5C	func	def-conflict	src/ov_SC02_039/ov_SC02_039_jr_801734BC.c:3628: argument `bits' doesn't match prototype
+ov_SC02_039	func_80178BF8	func	def-conflict	src/ov_SC02_039/ov_SC02_039_jr_801789AC.c: src/ov_SC02_039/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
+ov_SC02_041	func_800D27DC	func	def-conflict	src/ov_SC02_041/ov_SC02_041_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_041	func_800D29F8	func	def-conflict	src/ov_SC02_041/ov_SC02_041_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC02_041	func_80161D88	func	def-conflict	src/ov_SC02_041/ov_SC02_041_after.c: src/ov_SC02_041/../shared/ov/func_801463A0.h:60: too many arguments to function `func_80161D88'
+ov_SC02_041	func_80177B5C	func	def-conflict	src/ov_SC02_041/ov_SC02_041_jr_801734BC.c:3619: argument `bits' doesn't match prototype

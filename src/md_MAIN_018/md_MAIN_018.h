@@ -34,7 +34,6 @@ extern u16 D_80126BCA;
 extern u16 D_80126BCC;
 
 extern void guess_ZeroMemory(void *, s32);
-extern s32 guess_AllocRenderWorkRecord(s32);
 extern void guess_BuildCircle12Points(struct Poly12Obj *, u16);
 extern void func_800CAF30(Unkstruct_80126B58 *);
 extern void func_800CAFB4(void *);

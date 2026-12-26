@@ -21,7 +21,6 @@ extern s32 D_800D1370;
 extern s32 D_800D1374;
 
 extern void func_8001534C(s32, s32, s16, s16, u8, u8);
-extern s32 guess_AllocRenderWorkRecord(s32);
 extern void func_800CF408(s32, s32);
 extern void func_800CF6D0(s32, u32);
 

@@ -37,6 +37,7 @@ extern void guess_ZeroMemory(void *, s32);
 extern s32 CdReadRequest(s32 *, void *, s32, s32);
 extern s32 guess_RequestResourceLoad(s32, s32, s32, s32, s32);
 extern s32 guess_TestGameFlag(u32);
+extern s32 func_800D02D0(s32);
 extern s32 func_800D0488(s32);
 extern void func_800D0C48(u16);
 extern s32 func_800D0F8C(u8);

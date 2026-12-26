@@ -1,31 +1,10 @@
 /* func_8017ED5C — shared body (overlay slot 0x80128158, h_exact d800c6d0). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void *func_8017ED5C(s32 param_1, s32 param_2) {
-    extern u8 guess_g_EmptyText[]; // Names ledger: config/names.tsv guess_g_EmptyText
-    extern u8 D_80112B58[];
-    extern u8 D_80112B90[];
-    extern u8 D_80112BA8[];
     extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
     extern u8 D_80183478[];
-    extern u8 D_801BB920[];
-    extern s16 D_801BB948[][2];
-    extern void *D_801BB968[];
-    extern void *D_801BB984[];
-    extern u8 D_801C3A74[];
-    extern u8 D_801C3B38[];
-    extern u8 D_801C3B54[];
-    extern u8 D_801C3BC4[];
-    extern u8 D_801C3C50[];
-    extern u8 D_801C3D48[];
-    extern u8 D_801C3D80[];
-    extern u8 D_801C3DA8[];
-    extern u8 *D_801CD9A4;
     extern void *D_801CD9B0;
     extern s32 guess_TestGameFlag(s32 arg);
-    extern s32 guess_GetGameVarByte(s32 arg);
-    extern s32 guess_GetStoryProgress(void);
-    extern void func_80139A44(u8 *a0, u16 a1);
-    extern s32 func_8017F730(void);
     void *result;
     s16 sel;
     s16 idx;

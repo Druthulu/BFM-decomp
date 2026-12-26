@@ -38,7 +38,6 @@ extern void func_80015954(SVECTOR *, s32 *);
 extern void guess_AddPolyG4(void *, s32);
 extern void func_80017DC4(u16 *, MATRIX *);
 extern void func_80017DF8(s16 *, void *);
-extern s32 guess_AllocRenderWorkRecord(s32);
 extern void guess_BuildCircle12Points(struct Poly12Obj *, u16);
 extern void ApplyMatrixSV(void *, void *, void *);
 extern void RotMatrixYXZ(void *, void *);

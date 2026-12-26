@@ -13,7 +13,6 @@ extern s32 D_800CB570;
 extern void guess_AddPolyG4(void *, s32);
 extern void func_80017DC4(u16 *, MATRIX *);
 extern void func_80017E68(s16 *, s32 *);
-extern s32 guess_AllocRenderWorkRecord(s32);
 extern void RotMatrixYXZ(void *, void *);
 extern void func_800CAF84(Unkstruct_8011D030 *);
 extern void func_800D23D0(s16 *);

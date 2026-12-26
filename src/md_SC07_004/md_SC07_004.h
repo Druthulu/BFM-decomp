@@ -272,7 +272,6 @@ extern u16 D_801F8EB2[];
 extern Unkstruct_801AE734 D_801F8EB8[];
 
 extern void guess_ZeroMemory(void *, s32);
-extern s32 guess_AllocRenderWorkRecord(s32);
 extern void func_8001C1E4(Unkstruct_8001C9D0 *, s32);
 extern void guess_InitModelObject(Unkstruct_8001C9D0 *, s32 *);
 extern void func_8001C924(Unkstruct_8001C9D0 *, s32 *);
@@ -286,7 +285,6 @@ extern void GsMapModelingData(u32 *);
 extern void func_800599B8(void *, void *);
 extern void StoreImage(s32, void *);
 extern void func_800D0C48(u16);
-extern void func_800D1724(s32);
 extern void func_800D23D0(s16 *);
 extern void func_80128D60(s32, PairSeqCur_80128D60 *, s32 *);
 extern s32 func_80128DB4(s32, PairSeqCur_80128D60 *);

@@ -1,12 +1,5 @@
 /* func_801829F8 — shared body (overlay slot 0x80128158, h_exact d45e43ee). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void func_80182BD0(u8 *a0);
-extern void guess_PlaySoundUnlessSkipped(s32 a0);
-extern void func_80182CB4(s32 a0);
-extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
-extern void guess_SetTexAnimScript(Unkstruct_80126B58 *a0, s32 a1);
-extern u8 D_8018EC34[];
-extern u8 D_8018ED10[];
 void func_801829F8(Unkstruct_80126B58 *a0) {
     func_80182BD0(a0);
     if (a0->unkB8.u & 0x800) {

@@ -31,13 +31,13 @@ extern u16 D_80126C4E;
 extern u16 D_80126D10;
 extern u16 D_80126D12;
 
-extern void func_80012558(s32, s32);
 extern s16 func_8001311C(s16, s16, s16);
 extern s32 func_80013478(s16 *, s16 *);
 extern void func_80013F3C(void *);
 extern void guess_ZeroMemory(void *, s32);
 extern s32 guess_RequestResourceLoad(s32, s32, s32, s32, s32);
 extern s32 guess_TestGameFlag(u32);
+extern void func_8002AC00(s32);
 extern int func_80043830(int, u8 *, u8 *);
 extern void ApplyMatrixSV(void *, void *, void *);
 extern s32 RotTransPers4(void *, void *, void *, void *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *);
@@ -52,8 +52,8 @@ extern s32 func_80059CF4(s32);
 extern void func_800CAE80();
 extern void func_800CEDFC(void);
 extern void func_800CEE74(void);
-extern void func_800D1724(s32);
 extern void func_801281D8(void);
 extern void func_8016E918(s16, s16);
+extern void func_800468FC(void);
 
 #endif

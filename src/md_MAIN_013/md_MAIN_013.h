@@ -18,7 +18,6 @@ extern s32 D_800CB93C;
 extern s32 D_800CC57C;
 extern s32 D_800CC5BC;
 
-extern s32 guess_AllocRenderWorkRecord(s32);
 extern void ApplyMatrixSV();
 extern void RotMatrixYXZ(void *, s32);
 extern void func_800CAEE0(Unkstruct_80126B58 *);

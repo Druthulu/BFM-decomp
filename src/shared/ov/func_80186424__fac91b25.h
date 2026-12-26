@@ -1,19 +1,8 @@
 /* func_80186424 — shared body (overlay slot 0x80128158, h_exact fac91b25). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void RotMatrixYXZ(void *a0, void *a1);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern s32 D_801E8270;
-extern s32 D_801E8274;
-extern s32 D_801E8278;
-extern s32 D_801E8280;
-extern s32 D_801E8284;
-extern s32 D_801E8288;
-extern s32 D_801E8290;
-extern s32 D_801E8294;
-extern s32 D_801E8298;
 void func_80186424(Unkstruct_801202A0 *param_1)
 {
-    extern s32 rand(void);
     SV4_L_8017C294 vec;   /* sp+0x10 */
     MTX_L_8017C294 mtx;   /* sp+0x18 */
     RenderHead *prim;

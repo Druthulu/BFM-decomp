@@ -1,18 +1,14 @@
 #include "common.h"
 #include "../shared/engine_prelude.h"
+#include "ov_SC02_000.h"
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern void func_801506A4(s32 a0, s32 a1);
-extern void func_80161CD0(s32 a0, s32 a1);
 #include "../shared/ov/func_801808C4__088fcd06.h"
 
 
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected (param in $s0 across call, stores in source order)
-
-extern void func_80130740(void *a0, u16 *a1);
-extern unsigned char D_8018E78C[];
 
 void func_80180A18(int param)
 {
@@ -28,10 +24,6 @@ void func_80180A18(int param)
 
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected (simple struct-field init + two calls, natural schedule)
-
-extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void guess_RequestSound(s32, s32);
-extern unsigned char D_801A6F44;
 
 void func_80180A64(s32 param_1)
 {
@@ -49,22 +41,8 @@ void func_80180A64(s32 param_1)
 
 
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern s32 func_8012E544(s32 a0);
-extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void guess_RequestSound(s32 a0, s32 a1);
-extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
-extern Unkstruct_801202A0 *guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
-extern s32 func_8012CBA4(Unkstruct_801202A0 *a0);
-extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
-extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
-extern void func_801803B0(int arg0);
-extern s32 rand(void);
-extern s16 D_8018E794;
-extern s16 D_8018E796;
 extern unsigned char D_8018E68C[];
 extern unsigned char D_801A648C[];
-extern unsigned char D_801A6F44;
 
 void func_80180AD4(s32 param_1)
 {

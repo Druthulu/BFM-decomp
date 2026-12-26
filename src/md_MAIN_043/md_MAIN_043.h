@@ -12,9 +12,6 @@ extern u8 D_800CD744[];
 extern u8 D_800CD764[];
 extern u8 D_800CD964[];
 
-extern void func_800123F0(s32, s32);
-extern void func_80012558(s32, s32);
-extern void func_800126C4(s32, s32);
 extern void func_80013F3C(void *);
 extern void guess_BuildCircle12Points(struct Poly12Obj *, u16);
 extern s32 func_800CCEA0(Unkstruct_80126B58 *);

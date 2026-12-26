@@ -1,9 +1,5 @@
 /* func_80183A80 — shared body (overlay slot 0x80128158, h_exact ef4ae028). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s16 D_8018EDD0[];
-extern u8 D_801A7CB0;
-extern s32 guess_OpenTextWindow(s32 a0);
-extern void guess_PlaySoundUnlessSkipped(s32 a0);
 void func_80183A80(Unkstruct_80126B58 *a0) {
     s16 v;
     s16 d;

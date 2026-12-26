@@ -1,18 +1,6 @@
 /* func_8018512C — shared body (overlay slot 0x80128158, h_exact 7d4d544e). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 D_801E873C;
-extern s32 D_801E874C;
-extern s32 D_801E8010;
-extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
-extern u16 D_800B99D8;
-extern u8  D_8018B358[];
-extern void func_80185F8C(s32 a0);
-extern s32  func_8012DB84(void);
-extern s32  func_80185C48(s32 a0, s32 a1);
 extern void func_8013C9C4(s32);
-extern void func_8018623C(u16 arg0, u16 arg1);
-extern void func_80187354(Unkstruct_801202A0 *a0);
-extern s32  func_80185D58(s32 a0);
 void func_8018512C(Unkstruct_801202A0 *p) {
     s32 a0;
     {

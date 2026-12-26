@@ -1,18 +1,10 @@
 #include "common.h"
 #include "../shared/engine_prelude.h"
+#include "ov_SC02_000.h"
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern void func_801506A4(s32 a0, s32 a1);
-extern void func_80161CD0(s32 a0, s32 a1);
 #include "../shared/ov/func_80181538__27797037.h"
-
-
-extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
-extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
-extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-extern s32 D_801270CC;
 
 void func_801815F4(s32 param_1) {
     ((s32 (*)(s32))guess_ApplyAccelAndVelocity)(param_1);
