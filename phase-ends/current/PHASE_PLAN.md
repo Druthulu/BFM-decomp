@@ -267,3 +267,4 @@ Approved: 2026-12-02   Planner: claude-opus-5-5/medium   Plan-hash: 37c4e053df91
 - 2026-12-26 router: T35 next -> done
 - 2026-12-26 planner: added T41 — land T38's sign patch: actor fields as one plain type
 - 2026-12-26 router: T41 queued -> next
+- 2026-12-26 router: T38 review (developer 2026-12-26: plain fields, one shared actor struct): T41 lands the sign patch before T39 and T40. T23-T30: actor fields are plain, spell p->unk2, with (s16) or (u16) on a read that needs the other sign, add no sign union to a record before the plain type failed twice, handlers take Unkstruct_801202A0, no type per kind. T23 now waits for T40 only
