@@ -7,7 +7,7 @@ What exists: decl_census measures and projects, it writes nothing; family_remap 
 The delta: the writer, and its byte judge.
 
   decl_headers.py plan  --binary B [--binary B2 ...] | --all     # writes nothing: symbols per header, kept-local by cause, lines
-  decl_headers.py apply --binary B [...] | --all [--dry-run] [--out DIR] [--keep] [--retry] [-j 16]
+  decl_headers.py apply --binary B [...] | --all [--dry-run] [--out DIR] [--keep] [--retry] [--allow-shrink REASON] [-j 16]
   decl_headers.py --check [--binary B] [--write-ratchet [--raise REASON]] [-j 16]     # rc 1 when a declaration came back into a .c file
   decl_headers.py remap [--apply]                                # the ledgers' file:line cites, after apply or any edit of src/ (THE CITES)
   decl_headers.py --selftest
@@ -43,6 +43,10 @@ THE JUDGE. A TU's cc1 output (the build's own command, cut after cc1) from a scr
 symbols that compile errors name are refused together; what is left is bisected on the TU's preprocessed HEAD text, edited in memory.
 Results are kept in cache/decl_headers/judge by sha256 of tools, command and preprocessed text. The last round is always the real tree.
 
+THE GUARD. The judge cannot see a name that leaves game.h or overlay.h: the files just keep their externs. So before anything is written each leaver
+needs a reason found in the scans, not only the plan's word for it: a decl_local row, no use left, types that disagree, a binary with its own object,
+a type the header cannot show, too few overlays. One without a reason stops the run; so do more than 5% of a header without --allow-shrink REASON.
+
 THE CHECK. For the source dirs that have a header, from the files at hand: no census, only decl_census's scans (kept by content), the
 TU list of build/src/*.d, the #include lines and the ELFs' names. It fails on
   (a) a plain extern in a .c file for a symbol its header, game.h or overlay.h declares with an agreeing type
@@ -72,6 +76,7 @@ RATCHET = "config/decl_ratchet.tsv"
 PRELUDE = "src/shared/engine_prelude.h"
 CACHE = REPO / "cache/decl_headers"
 MIN_OVERLAYS = 100
+MAX_SHRINK = 0.05            # of game.h's or overlay.h's symbols, in one run without --allow-shrink
 COMMON = ("include_asm", "common", "gte_inline", "struct_types")      # common.h and what it brings
 MAX_ROUNDS = 40
 FN = {"func": 1, "data": 0}
@@ -483,6 +488,7 @@ class Plan:
                     self.over[k].append((d, x))
         self.over = {k: v for k, v in self.over.items() if sum(x.n_alias for _, x in v if x.use) >= MIN_OVERLAYS}
         self.old = {h: header_lines(read(w.root, h)) if (w.root / h).is_file() else {} for h in [GAME, OVERLAY] + [header_of(d) for d in self.D]}
+        self.seen = {k: tuple([(d, e[q]) for d, e in idx.items() if q in e] for q in (k, (k[0], OTHER[k[1]]))) for h in (GAME, OVERLAY) for k in self.old[h]}
         tu_d = {c for d in self.D for c in w.dir_tus[d]}
         self.closed = {h for h, cs in w.includers.items() if cs <= tu_d}
         self.dir_of = {c: d for d in self.D for c in w.dir_tus[d]}
@@ -510,6 +516,11 @@ class Plan:
         """What d's own header already says of the symbol, as a row for the vote on game.h and overlay.h."""
         t = x.hdr.get(header_of(d)) if x.use else None
         return [(t, False, False, False, ((D.render(t), 1),), True, ())] if t else []
+
+    def game_rows(self, k, votes):
+        """[(dir, row)] of the declarations that vote on game.h."""
+        return [(d, r) for d, x in votes for r in (self.surviving(d, k, x) if d in self.E else
+                                                   [r for r in x.rows if r[5] or any(u for _, u in r[6])]) + self.voted(d, x)]
 
     def fixed(self, x):
         return {r[0] for r in x.rows if not r[1] and any(h not in self.closed for h, _ in r[6])}
@@ -543,8 +554,7 @@ class Plan:
                 why = "asm-alias"
             got = None
             if not why:
-                rows = [r for d, x in votes for r in (self.surviving(d, k, x) if d in self.E else
-                                                      [r for r in x.rows if r[5] or any(u for _, u in r[6])]) + self.voted(d, x)]
+                rows = [r for _, r in self.game_rows(k, votes)]
                 defs = {t for d, x in votes if d in ("src", "src/resident") for t, _ in x.defs}
                 h = next((x.hdr[GAME] for _, x in votes if GAME in x.hdr), None)
                 got, why = choose(rows, h, defs, w.vis, any(x.led for x in fl), w.canon,
@@ -619,6 +629,53 @@ class Plan:
             out.update((k, ("overlay", v)) for k, v in self.overlay.items())
         out.update((k, (scope_of(d), v)) for k, v in self.own[d].items())
         return out
+
+    def leaver(self, h, k, was):
+        """(reason, detail) why k leaves h, from the scans; None when they do not bear out the plan's cause. was: the ledger before the run."""
+        scope, cause = ("game", self.game_no.get(k)) if h == GAME else ("overlay", self.overlay_no.get(k))
+        seen, other = self.seen[k]
+        fleet = ("src", "src/resident")
+        first = lambda xs: "; ".join(xs[:3]) + (f"; {len(xs) - 3} more" if len(xs) > 3 else "")
+        row = self.ledger.get((scope, *k))
+        if row:
+            return f"{'an old' if (scope, *k) in was else 'a new'} {LOCAL} row", f"{row[0]}: {row[1]}"
+        if not any(x.use for _, x in seen + other):
+            return "no .c of the fleet uses it", ""
+        if cause in (None, "data-and-function"):
+            at = [scope_of(d) for d, x in other if x.rows or x.own or set(x.hdr) - {GAME, OVERLAY}]
+            if at:
+                return "data in one binary, a function in another", f"{OTHER[k[1]]} in {first(at)}"
+        if scope == "game":
+            if cause in (None, "name-collision"):              # an onlooker is no witness: its ELF has no such name and its files do not use it
+                at = [f"{scope_of(d)} ({next((f'{a:#x}' for a in x.addrs if a is not None), 'defined there' if x.own else 'used there, no address')})"
+                      for d, x in seen if x.idt not in D.FLEET and (any(a is not None for a in x.addrs) or x.use or x.own and d not in fleet)]
+                return ("name-collision: a binary has its own object of this name", first(at)) if at else None
+            two = [x.names for _, x in seen if x.idt in D.FLEET and len(x.names) > 1]
+            if cause == "asm-alias" and two:
+                return "asm-alias: two names of one address", ", ".join(two[0])
+            rows, defs = self.game_rows(k, seen), [(t, f) for d, x in seen if d in fleet for t, f in x.defs]
+        else:
+            live = [(d, x) for d, x in seen if is_overlay(d) and x.idt not in D.FLEET and (x.use or x.own or self.surviving(d, k, x))]
+            n = sum(x.n_alias for d, x in seen if is_overlay(d) and x.use)
+            if cause is None:
+                return (f"used by fewer than {MIN_OVERLAYS} overlays", str(n)) if n < MIN_OVERLAYS else None
+            if cause == "address":
+                at = {a: d for d, x in live for a in x.addrs}
+                return ("not at one address", first([f"{'none' if a is None else hex(a)} in {scope_of(d)}" for a, d in at.items()])) if len(at) > 1 else None
+            if cause == "no-shared-body":
+                at = [scope_of(d) for d, x in live if not (x.defs and all(f.startswith("src/shared/") for _, f in x.defs))]
+                return ("no shared body in some overlay", first(at)) if at else None
+            rows, defs = [(d, r) for d, x in live for r in self.surviving(d, k, x) + self.voted(d, x)], [df for _, x in live for df in x.defs]
+        if cause in ("engine-type", "file-local-type"):
+            cand = [(D.render(t), t and reach(t, self.w.vis), at) for d, r in rows for at in (scope_of(d),)
+                    for t in [abstract(sp) for sp, _ in r[4]] + [written_out(r[0]) or r[0]]] \
+                + [(D.render(t), reach(written_out(t) or t, self.w.vis), f) for t, f in defs]
+            at = [f"{t} in {b}" for t, lv, b in cand if lv == (1 if cause == "engine-type" else None)]
+            return (f"{cause}: {posixpath.basename(h)} cannot show the type", first(list(dict.fromkeys(at)))) if at else None
+        types = {}
+        for t, at in [(r[0], scope_of(d)) for d, r in rows] + [(t, f"the definition in {f}") for t, f in defs]:
+            types.setdefault(D.render(t), at)
+        return (f"its declarations or definition disagree ({cause})", first([f"{t} in {at}" for t, at in types.items()])) if cause and len(types) > 1 else None
 
     # ---- the files
     def look(self, f):
@@ -1030,7 +1087,35 @@ def ledger_text(ledger):
     return LEDGER_HEAD + "".join("\t".join((*k, *ledger[k])) + "\n" for k in sorted(ledger, key=lambda k: (first.get(k[0], 2), k)))
 
 
-def run_apply(w, wanted, work, retry=False, say=print):
+def guard(plan, texts, was, allow=None, say=print):
+    """THE GUARD: prints what leaves game.h and overlay.h, by reason; SystemExit when a symbol has none, or when too many leave. was: the ledger before."""
+    size, out, stop = [], [], []
+    for h in (GAME, OVERLAY):
+        old = plan.old[h]
+        new = header_lines(texts[h]) if h in texts else old
+        names, by = {k[0] for k in new}, collections.defaultdict(list)
+        for k in sorted(old):
+            if k[0] not in names:
+                why, detail = plan.leaver(h, k, was) or ("NO REASON", f"the plan says {(plan.game_no if h == GAME else plan.overlay_no).get(k)}")
+                by[why].append(f"{k[0]}  {detail[:200]}".rstrip())
+        size.append(f"{posixpath.basename(h)} {len(old)} -> {len(new)}")
+        for why, ls in sorted(by.items()):
+            out += [f"leave {h}, {why}: {len(ls)}"] + [f"  {x}" for x in ls[:20]] + ([f"  and {len(ls) - 20} more"] if len(ls) > 20 else [])
+        n = sum(map(len, by.values()))
+        if "NO REASON" in by:
+            stop.append(f"{len(by['NO REASON'])} symbols leave {h} without a reason: a fault of this tool, or lines to delete by hand if they are wrong")
+        if n > MAX_SHRINK * len(old):
+            if allow:
+                out.append(f"{h} loses {n} of {len(old)}, allowed: {allow}")
+            else:
+                stop.append(f"{h} loses {n} of {len(old)} symbols, more than {MAX_SHRINK:.0%}: --allow-shrink REASON if that is meant")
+    for x in [", ".join(size)] + out:
+        say(x)
+    if stop:
+        raise SystemExit("decl_headers: stopped, nothing written:\n  " + "\n  ".join(stop))
+
+
+def run_apply(w, wanted, work, retry=False, say=print, allow=None):
     """Plan, edit a scratch tree, judge, refuse, again until every touched TU is HEAD's. ({file: new text}, ledger, report dict)."""
     t0 = time.time()
     ledger = read_ledger(w.root)
@@ -1078,6 +1163,7 @@ def run_apply(w, wanted, work, retry=False, say=print):
         ledger.update(fresh)
     else:
         raise SystemExit(f"decl_headers: still failing after {MAX_ROUNDS} rounds")
+    guard(plan, texts, read_ledger(w.root), allow, say)
     if ledger_text(ledger) != (read(w.root, LOCAL) if (w.root / LOCAL).is_file() else None) and (ledger or (w.root / LOCAL).is_file()):
         texts[LOCAL] = ledger_text(ledger)
     ratchet = {f: n for f, n in read_ratchet(w.root).items() if (w.root / f).is_file()}
@@ -1715,6 +1801,7 @@ def main():
     ap.add_argument("--out", help="where --dry-run leaves apply.patch (default .run/<phase>/decl_headers)")
     ap.add_argument("--keep", action="store_true", help="keep the scratch trees (base/, new/)")
     ap.add_argument("--retry", action="store_true", help="forget the ledger's refusals for game, overlay and the named binaries first")
+    ap.add_argument("--allow-shrink", metavar="REASON", help=f"let more than {MAX_SHRINK * 100:.0f}%% of game.h or overlay.h leave (THE GUARD)")
     ap.add_argument("-j", "--jobs", type=int, default=16)
     ap.add_argument("--check", action="store_true", help="rc 1 when a declaration came back into a .c file (THE CHECK)")
     ap.add_argument("--write-ratchet", action="store_true", help=f"with --check: write the counts to {RATCHET}; refuses to raise a row")
@@ -1730,6 +1817,8 @@ def main():
         return run_remap(REPO, a.apply)
     if (a.write_ratchet and not a.check) or (a.reason is not None and not (a.write_ratchet and a.reason.strip())):
         ap.error("--write-ratchet goes with --check, --raise REASON with --write-ratchet")
+    if a.allow_shrink is not None and not (a.cmd and a.allow_shrink.strip()):
+        ap.error("--allow-shrink REASON goes with plan or apply")
     if a.check:
         w = Here(a.jobs)
         bad = [b for b in a.binary if b not in w.aliases]
@@ -1748,13 +1837,14 @@ def main():
     if a.cmd == "plan":
         plan = G["plan"] = Plan(w, wanted, read_ledger(REPO)).build()
         print(report(plan, {f: st for f, _, st in pool_map(_edit_worker, plan.files(), a.jobs, "files")}))
+        guard(plan, headers(plan), read_ledger(REPO), a.allow_shrink)
         return 0
     out = pathlib.Path(a.out).resolve() if a.out else pathlib.Path(S.temp_root()).parent / "decl_headers"
     work = out / "w"
     shutil.rmtree(work, ignore_errors=True)
     work.mkdir(parents=True)
     try:
-        texts, ledger, r = run_apply(w, wanted, work, a.retry)
+        texts, ledger, r = run_apply(w, wanted, work, a.retry, allow=a.allow_shrink)
         print(report(r["plan"], r["stats"]))
         print(f"files written {len(texts)}; ledger rows {len(ledger)}; TUs judged {r['tus']}, cc1 runs {r['ran']}, `.extern` lines in them {r['externs']}; "
               f"{r['seconds']:.0f} s, {r['seconds'] / max(1, r['tus']):.2f} s per TU")
@@ -1880,7 +1970,7 @@ def selftest():
         with open(os.devnull, "w") as null:
             keep, sys.stdout = sys.stdout, null
             try:
-                return run_apply(Fixture(root), dirs, work, say=hush, **kw)
+                return run_apply(Fixture(root), dirs, work, **{"say": hush, **kw})
             finally:
                 sys.stdout = keep
 
@@ -1991,6 +2081,37 @@ def selftest():
         t6, led6, r6 = go(root, one, 6, retry=True)
         ok("--retry judges the refused names again, on top of the headers", not t6 and led6 == led4 and len(r6["rounds"]) > 1, (sorted(t6), sorted(led6), r6["rounds"]))
         ok("no .extern in cc1's output", r["externs"] == 0)
+        # the guard: 30 objects only ov_T2 uses, and one whose name ov_T2 takes for a type of its own
+        root, c, xs = tmp / "g", "src/ov_T2/c.c", [f"D_800111{i:02X}" for i in range(30)]
+        more = "".join(f"extern s32 {x};\n" for x in xs) + "s32 func_80120500(void) { return " + " + ".join(xs) + "; }\n"
+        put(root, {**FIXTURE, c: FIXTURE[c] + "typedef s32 D_80011020;\n" + more})
+
+        def guarded(what, n, stop, want, **kw):
+            """A run's texts; `stop`: parts of the message that ends it ("" = it passes); `want`: lines the guard prints."""
+            out, got, msg = [], None, ""
+            try:
+                got = go(root, {"src/ov_T2"}, n, say=out.append, **kw)[0]
+            except SystemExit as e:
+                msg = str(e.code)
+            ok(what, bool(msg) == bool(stop) and all(x in msg for x in stop) and all(any(x in ln for ln in out) for x in want), (msg, out))
+            return got
+        put(root, go(root, one, 7)[0])
+        n0 = len(header_lines(read(root, GAME)))
+        real, Plan.onlooker = Plan.onlooker, staticmethod(lambda x: False)
+        try:                                                             # T33.c8's fault: a name ov_T1 only sees in game.h taken for a collision
+            for i, kw in enumerate((dict(), dict(allow="x"))):
+                guarded("guard: names dropped by a fault stop the run, --allow-shrink or not", 8 + i, ["without a reason"],
+                        [f"game.h {n0} -> ", "NO REASON", "D_80011100  the plan says name-collision"], **kw)
+        finally:
+            Plan.onlooker = staticmethod(real)
+        t = guarded("guard: a refusal passes, printed with its row", 10, "", [f"game.h {n0} -> {n0 - 1}, overlay.h 1 -> 1", f"a new {LOCAL} row: 1", "D_80011020  compile: "])
+        ok("guard: the refused name goes to the dir header", t and "D_80011020" not in decls(t[GAME]) and "D_80011020" in decls(t["src/ov_T1/ov_T1.h"]), t and sorted(t))
+        src = read(root, c)
+        write(root, c, src.replace(xs[0] + " + ", "", 1).replace(f"extern s32 {xs[1]};", f"extern s16 {xs[1]};").replace("+ " + xs[2] + " ", ""))
+        write(root, "src/ov_T1/b.c", read(root, "src/ov_T1/b.c") + f"extern s32 {xs[1]};\ns32 func_80120600(void) {{ return {xs[1]}; }}\n")
+        want = ["no .c of the fleet uses it: 2", "disagree (width-sign): 1", f"{xs[1]}  s32 in ov_T1; s16 in ov_T2"]
+        guarded("guard: more than 5% stops the run, reasons or not", 11, [f"loses 4 of {n0}", "--allow-shrink"], want)
+        guarded("guard: --allow-shrink lets it pass", 12, "", want + ["allowed: why not"], allow="why not")
         # remap: a commit, an edit, the ledgers follow
         rm = tmp / "r"
         gitr = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", *a], cwd=rm, check=True, capture_output=True)
