@@ -4,7 +4,8 @@
 
     tools/share_census.py                      # the census: summary + controls to stdout; cache/census/share/{share_census.json,share_census.txt}
     tools/share_census.py --check              # S1: every same-address byte-identical class with >=2 instances shares ONE source,
-                                               #     is twin-covered, or is ledgered in config/dedup_exceptions.tsv -> exit 1 otherwise
+                                               #     is twin-covered, or is ledgered in config/dedup_exceptions.tsv -> exit 1 otherwise;
+                                               #     a ledger row no violation needs any more is STALE -> exit 1 too (stale_exceptions, 3.45 T35)
     tools/share_census.py --check --strict-macros --strict-text   # the post-conversion form of S1 (T7 wires it into tools-health)
     tools/share_census.py --selftest           # the R39 fixture: every verdict/flag exercised in memory, no tree needed
     tools/share_census.py --copies             # types masked: does a private copy differ from its class's text only in types? (3.45 T32)
@@ -588,12 +589,13 @@ def classify(sigs, forms, groups, spaces, dirs, twins, twin_of, verbatim, except
         band = "1-7" if nins < 8 else "8-15" if nins < 16 else "16-31" if nins < 32 else "32+"
         excepted = exceptions.get(h)
         deferred = ("E" in flags or "F" in flags) and scope != "all"
-        violation = (verdict != "A") and ("TWIN-COVERED" not in flags) and not deferred and not excepted
+        unshared = (verdict != "A") and ("TWIN-COVERED" not in flags)      # what an exceptions row excuses, at any scope
+        violation = unshared and not deferred and not excepted
         # copies = DISTINCT private-definition sites (a twin's instance resolves to its primary's TU — one source, not two)
         copies = len({i["tu"] for i in insts if i["form"] == "def" and i["tu"]})
         row = dict(h=h, verdict=verdict, flags=flags, nins=nins, band=band, instances=len(insts), copies=copies,
                    aliases=aliases, addrs=[f"0x{x:08X}" for x in addrs], forms=dict(forms_seen), detail=detail,
-                   excepted=(excepted or {}).get("reason"), deferred=deferred, violation=violation,
+                   excepted=(excepted or {}).get("reason"), deferred=deferred, unshared=unshared, violation=violation,
                    names=sorted({i["name"] for i in insts})[:4])
         if keep_instances:
             row["insts"] = insts                      # for share_body.py: the per-instance records (never written to classes.jsonl)
@@ -601,6 +603,21 @@ def classify(sigs, forms, groups, spaces, dirs, twins, twin_of, verbatim, except
         out.append(row)
     out.sort(key=lambda c: (-c["instances"] * c["nins"], c["h"]))
     return out, dict(instances=n_inst, classified=n_inst - len(unaccounted), unaccounted=unaccounted)
+
+
+def stale_exceptions(classes, exceptions):
+    """Pure (3.45 T35). [(h, why)] of the exception rows that excuse nothing: deleting one would raise no S1 violation. Judged on
+    `unshared`, the violation's own test without its scope, so a cross-address row stays live under --scope same-vram."""
+    by_h = {c["h"]: c for c in classes}
+    out = []
+    for h in sorted(exceptions):
+        c = by_h.get(h)
+        if c is None:
+            out.append((h, "the class no longer exists (no two instances have this h_exact)"))
+        elif not c["unshared"]:
+            out.append((h, f"all {c['instances']} instances share one source" if c["verdict"] == "A"
+                        else "one source: twin binaries compile the same files"))
+    return out
 
 
 def summarize(classes, cov, notes, aliases):
@@ -2308,6 +2325,11 @@ def selftest():
     viol_all = sorted(c["h"] for c in classes_all if c["violation"])
     if viol_all != ["h2", "h4", "h5", "h6", "h7"]:
         print(f"selftest: --scope all / exceptions wrong: {viol_all}"); ok -= 1
+    # stale rows: h1 shares, h8 is a singleton and hX is nowhere; h7 (a private copy beside a shared site) and h5 (deferred here) are live
+    exc = {h: dict(reason="TEST") for h in ("h1", "h5", "h7", "h8", "hX")}
+    stale = [h for h, _ in stale_exceptions(classify(sigs, forms, groups, spaces, dirs, twins, {}, set(), exc)[0], exc)]
+    if stale != ["h1", "h8", "hX"]:
+        print(f"selftest: stale exception rows wrong: {stale}"); ok -= 1
     # the masker + scanner on a synthetic TU
     tu = ('#include "common.h"\n#include "../shared/engine_core.h"\n\nDEFINE_func_80128158()  /* dedup: shared */\n'
           '/* void func_DEAD0001(void) { } */\n#if 0\nvoid func_DEAD0002(void) { }\n#endif\n'
@@ -2489,6 +2511,8 @@ def main():
             else:
                 print(f"share_census: S1 second oracle — 0 same-address definition texts duplicated across TUs (any-address duplicates "
                       f"{len(dup_text):,}, the names phase's)")
+        for h, why in stale_exceptions(classes, exceptions):
+            print(f"share_census: S1 — STALE row in {a.exceptions}: {h} ({exceptions[h]['reason']}): {why}; delete the row"); bad += 1
         exc = sum(1 for c in classes if c["excepted"])
         twinc = sum(1 for c in classes if "TWIN-COVERED" in c["flags"] and c["verdict"] != "A")
         print(f"S1: one source per unique function — {len(classes):,} classes, {len(classes) - len(v):,} satisfied "
