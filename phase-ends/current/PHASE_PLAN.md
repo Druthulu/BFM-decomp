@@ -278,3 +278,4 @@ Approved: 2026-12-02   Planner: claude-opus-5-5/medium   Plan-hash: 37c4e053df91
 - 2026-12-26 partner: T37 next -> queued — started ahead of T39 and T40 (R507, R521); it runs after both, with a fresh expert
 - 2026-12-26 partner: T39 queued -> next — T41 is done; T39 runs now, PROGRESS phase-ends/current/logs/T39.progress.md
 - 2026-12-26 partner: T40 queued -> next — runs right after T39 and before T37 (R521); T23 stays blocked until it is done
+- 2026-12-26 partner: Order from here: T39 (review), T40, T37, then T23. T36 ran before T39 because T39 and T40 were left queued while T36 and T37 were next; T36 stands and is not redone. T39 starts from phase-ends/current/logs/T39.progress.md on the current HEAD (T41 and T36 landed) and rechecks its draft pick of 24 there; it is a five-way test, A to E (R514, R515). T37 starts fresh after T40: it works by the method T39's review settles and finds its sites as T40 leaves them.
