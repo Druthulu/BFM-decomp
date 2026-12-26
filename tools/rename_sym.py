@@ -35,7 +35,7 @@ Per planned row:
      guess_. The row matched by (old, scope) is rewritten in place (a re-rename); else a row is appended.
      history gains `<old> (<phase> <task>)`, `; `-joined; phase from phase-ends/current/PHASE_PLAN.md line 1.
   4. restruct's name-keyed ledger (tools/restruct.py:107, ledgers/restruct.jsonl): rows whose
-     `fn` is old get new; the count is printed. Rows are scoped by their `tu` path like files; rows whose
+     `fn` is old get new; the count is printed; a file path inside `unit` stays. Rows are scoped by their `tu` path like files; rows whose
      withheld olds would change are counted `left`.
 Then prints the touched binaries (symbol-file owners, binaries of rewritten src/ files, binaries whose asm/
 mentions old), their tracked Ghidra programs (config/ghidra/ROSTER.md) and the regenerate commands.
@@ -430,10 +430,15 @@ LEDGER_NAME_KEYS = ("fn", "unit", "callee", "real")   # name fields of a restruc
 LEDGER_SITE_LISTS = ("sites", "bases")               # entries keyed `<bclass>:<base>` (restruct.residue_match)
 
 
+LEDGER_PATH = re.compile(r"((?:\w+/)+[\w.]+\.[ch]\b)")   # a source path inside a `unit`: `type:src/shared/ov/func_<ADDR>.h:...`
+
+
 def ledger_row_rename(r, rx, olds):
     """Pure. A restruct ledger row with every old name token in its name fields and its sites[]/bases[] `base` rewritten
-    (T7.c3, C0572: `fn` alone left `unit` and the residue keys on the old name). -> (row, changed)."""
-    sub = lambda v: rx.sub(lambda m: olds[m.group(0)], v) if isinstance(v, str) else v
+    (T7.c3, C0572: `fn` alone left `unit` and the residue keys on the old name). A path stays: this tool renames no
+    file (3.45 T35). -> (row, changed)."""
+    sub = lambda v: "".join(s if i % 2 else rx.sub(lambda m: olds[m.group(0)], s)
+                            for i, s in enumerate(LEDGER_PATH.split(v))) if isinstance(v, str) else v
     out, changed = dict(r), False
     for k in LEDGER_NAME_KEYS:
         if k in out and sub(out[k]) != out[k]:
