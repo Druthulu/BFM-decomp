@@ -1657,7 +1657,7 @@ s32 func_8014CF04(s32 param_1, void *param_2, void *param_3) {
             }
             p += 0x86;
             q += 0x10C;
-        } while (p < (u16 *)(guess_g_ObjectTable + 0x60));
+        } while (p < (u16 *)&guess_g_BoxHitCenterX);
     }
     return 0;
 }

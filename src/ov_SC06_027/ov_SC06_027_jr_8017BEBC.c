@@ -222,7 +222,7 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
  * the raw-word `extern s32 D_800A651C;` + &-arithmetic spelling costs the %lo fold
  * (lui $at/addu/lw %lo -> la + addu + lw) inside a loop. */
 
-extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
+extern OtPair_800A651C D_800A651C[];
 
 /*
  * func_8017D3A0 -- allocate a 0x30-byte prim pair, tint it from a0->field_0x1C, and
@@ -272,7 +272,7 @@ void func_8017D3A0(s32 a0)
     s32 tp;
     register s32 c1 __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B tus10) wall:lreg-priority
 
-    ot = ((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org);
+    ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a;
 
     p = (u8 *)func_80010A08(0x30);
     if (p != 0) {
