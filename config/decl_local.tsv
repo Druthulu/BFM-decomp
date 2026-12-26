@@ -2,6 +2,7 @@
 # scope: game (include/game.h), overlay (include/overlay.h) or a source dir. A game / overlay refusal sends the name to the dir headers;
 # a dir refusal leaves it in the files that use it. cause: compile | asm | def-conflict (the callers' type is not the C definition's).
 # evidence: the TU and its first error, or its function and first differing asm line. `unused in`: the unused extern cannot even go.
+# kind `include`: name is a .c file of the dir that refused the #include of the header itself.
 scope	name	kind	cause	evidence
 ov_SC01_000	func_800D27DC	func	def-conflict	src/ov_SC01_000/ov_SC01_000_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_000	func_800D29F8	func	def-conflict	src/ov_SC01_000/ov_SC01_000_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)

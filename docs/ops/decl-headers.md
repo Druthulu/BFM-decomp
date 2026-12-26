@@ -7,7 +7,8 @@ checks that they stay moved. Mechanism in full: the docstring. Techniques: cookb
 - `include/game.h`: objects of main and resident (and unowned ones) with one type over the whole fleet. Needs only `common.h`.
 - `include/overlay.h`: functions every overlay carries at one address from one shared body, used by 100+ overlays. After the engine types.
 - `src/<dir>/<dir>.h` (main: `src/main.h`): that dir's own symbols, fleet symbols whose type differs between binaries, and those that need
-  `src/shared/engine_types.h` or whose name another binary uses for its own object. It includes the other two; a .c includes only this one.
+  `src/shared/engine_types.h` or whose name another binary uses for its own object. It includes the other two. Every .c of the dir includes this one and only this one, also when
+  it uses no header symbol; the exceptions are the files whose bytes or compile refuse the include (`include` rows of `config/decl_local.tsv`).
 Order inside: by address, data first, then functions. No types in them: types stay in the type headers.
 
 ## A landing
@@ -33,11 +34,12 @@ Order inside: by address, data first, then functions. No types in them: types st
 - an agreeing extern in a .c file for a symbol its headers declare: delete the line;
 - a file whose count of declaration lines is not its row in `config/decl_ratchet.tsv` (no row = 0);
 - a header line no .c uses: delete the line;
+- a .c file without its dir's header and without an `include` row: add the #include after the prelude;
 - a `config/decl_local.tsv` row that no longer says anything true.
 Counts that went down: `--check --write-ratchet`. A count that must go up: `--check --write-ratchet --raise "<reason>"`; first try the
 header. `apply` writes the rows of a dir's first header and lowers others, never raises.
 `config/decl_local.tsv` = what the judge refused: `scope name kind cause evidence`. A refusal in `game` or `overlay` sends the name to the
-dir headers, one in a dir leaves it per file. Rows are not retried without `apply --retry`.
+dir headers, one in a dir leaves it per file; kind `include` = a .c file that refused the #include itself. Rows are not retried without `apply --retry`.
 
 ## By hand
 - Add: one line, `extern <type> <name>;`, in the header of the narrowest scope that fits the rules above, at its address. Not in the .c.
@@ -54,7 +56,8 @@ dir headers, one in a dir leaves it per file. Rows are not retried without `appl
 - `array-or-scalar`, `width-sign`, `qualifier`, `void-return`, `wave-type`, `kr-empty`: the files declare different types.
 - `ledgered-lie`: a declaration kept wrong on purpose, with a row in `config/lying_exceptions.tsv`.
 - `file-local-type`: its type is defined in that .c.
-- `includer-without-header` (shared bodies): some unit that includes the body has no dir header yet; goes when the last one lands.
+- `include-refused`: the file refused its header, so it keeps every declaration it uses.
+- `includer-without-header` (shared bodies): some unit that includes the body has no dir header (not landed yet, or refused).
 `plan` and `--check` print the counts by cause. Each is a real disagreement to settle (retype, then `apply` again), not a format matter.
 
 ## Traps

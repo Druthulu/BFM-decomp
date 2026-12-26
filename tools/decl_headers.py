@@ -18,7 +18,8 @@ run the census again before the next `apply` or `plan`.
 THE HEADERS
   include/game.h      objects of main and resident, and unowned ones, with one type over the whole fleet, used by some .c of the fleet
   include/overlay.h   engine functions used by 100+ overlays: one address, one type and a shared C body in every overlay that names them
-  src/<dir>/<dir>.h   (src/main.h) that dir's other symbols, and fleet objects whose type differs between binaries. A .c includes this one.
+  src/<dir>/<dir>.h   (src/main.h) that dir's other symbols, and fleet objects whose type differs between binaries. Every .c of the dir
+                      includes this one, also when it uses none of its symbols, unless the judge refuses the include.
 Only extern lines are managed. An existing header is edited line by line: a line stays as written while its type still agrees, comments,
 typedefs and hand-made order stay; a line goes when no .c of its scope uses the symbol any more. A declaration's trailing comment comes along
 only when it says what the object is (object_comment); a comment that is already in a header is never touched.
@@ -36,8 +37,10 @@ KEPT PER FILE, by cause: decl_census's causes, and
   compile | asm            refused by the judge (config/decl_local.tsv)
   includer-without-header  the extern of a shared body that some TU outside the applied dirs includes
   held                     other text on the declaration's lines
+  include-refused          the .c does not compile to HEAD's assembly with the header included
 config/decl_local.tsv: `scope name kind cause evidence`, scope game | overlay | <dir>. A refusal in game or overlay sends the name to the
 dir headers, one in a dir leaves it per file. Rows are never retried without --retry. Evidence `unused in ...`: even the deletion failed.
+Kind `include`: name is a .c file of the dir that refused the #include itself; it keeps every declaration it uses.
 
 THE JUDGE. A TU's cc1 output (the build's own command, cut after cc1) from a scratch tree against the one from HEAD's. All TUs at once; the
 symbols that compile errors name are refused together; what is left is bisected on the TU's preprocessed HEAD text, edited in memory.
@@ -53,7 +56,9 @@ TU list of build/src/*.d, the #include lines and the ELFs' names. It fails on
   (b) a .c file whose count of declaration lines is not its row in config/decl_ratchet.tsv (no row = 0), or a row whose file is gone
   (c) a header line whose symbol no .c uses (game.h, overlay.h: no .c of any binary); an extern of a shared body that every includer has from
       its header (with --binary only bodies that no other binary includes: the rest needs the full run)
-  (d) a config/decl_local.tsv row whose symbol its scope no longer declares, or whose header declares it after all
+  (d) a config/decl_local.tsv row whose symbol its scope no longer declares, or whose header declares it after all; an `include` row whose file
+      is gone or includes the header
+  (e) a .c file that does not include its dir's header and has no `include` row
 `apply` writes the ratchet rows of a dir that gets its first header and lowers the others; it never raises one.
 
 THE CITES. `remap`, before the commit: `git diff -U0 HEAD` of src/ and include/ says where each of HEAD's lines is now. It renumbers every cite of
@@ -92,6 +97,12 @@ def header_of(d):
 
 def scope_of(d):
     return "main" if d == "src" else posixpath.basename(d)
+
+
+def refused_files(ledger, dirs):
+    """The .c files of the dirs that the ledger leaves without their header (kind `include`)."""
+    at = {scope_of(d): d for d in dirs}
+    return {f"{at[s]}/{n}" for s, n, k in ledger if k == "include" and s in at}
 
 
 def is_overlay(d):
@@ -490,8 +501,23 @@ class Plan:
         self.old = {h: header_lines(read(w.root, h)) if (w.root / h).is_file() else {} for h in [GAME, OVERLAY] + [header_of(d) for d in self.D]}
         self.seen = {k: tuple([(d, e[q]) for d, e in idx.items() if q in e] for q in (k, (k[0], OTHER[k[1]]))) for h in (GAME, OVERLAY) for k in self.old[h]}
         tu_d = {c for d in self.D for c in w.dir_tus[d]}
-        self.closed = {h for h, cs in w.includers.items() if cs <= tu_d}
+        self.tu_d = tu_d
         self.dir_of = {c: d for d in self.D for c in w.dir_tus[d]}
+        self.without_refused()
+
+    def without_refused(self):
+        """refused: the files the ledger leaves without their header; closed: the headers that only files with a header include."""
+        self.refused = refused_files(self.ledger, self.D)
+        self.closed = {h for h, cs in self.w.includers.items() if cs <= self.tu_d - self.refused}
+
+    def lacks_header(self, f):
+        """f is a .c file of D that does not include its dir's header."""
+        return f in self.dir_of and header_of(self.dir_of[f]) not in self.w.dir_tus[self.dir_of[f]][f]
+
+    def needs_header(self, f):
+        """The .c file f uses a symbol that a header declares and a declaration of the files at hand does too."""
+        d = self.dir_of[f]
+        return any(x.rows and f in x.use and self.visible(d, k) for k, x in self.E[d].items())
 
     def used_by_includer(self, h, name, kind):
         for c in self.w.includers[h]:
@@ -539,6 +565,7 @@ class Plan:
         return Line((addr is None, addr or 0, k[0]), k[0], k[1], got[0], got[1], got[2], cm, got[3])
 
     def build(self):
+        self.without_refused()
         self.game, self.game_no = {}, {}
         w = self.w
         for k, votes in self.fleet.items():
@@ -690,7 +717,7 @@ class Plan:
                     return None
                 if keep(d, (n, k)):
                     return True, 2
-                return f in x.use, 0 if self.visible(d, (n, k)) else 2
+                return f in x.use, 0 if f not in self.refused and self.visible(d, (n, k)) else 2
             return one
 
         def body(n, k):
@@ -723,6 +750,8 @@ class Plan:
             for kk in (k, (k[0], OTHER[k[1]])):
                 if kk in self.local[d]:
                     return self.local[d][kk]
+        if f in self.refused:
+            return "include-refused"
         return "includer-without-header" if f not in self.dir_of and f not in self.closed else "other"
 
 
@@ -746,12 +775,9 @@ def edit(plan, f):
             r = "stays: " + {"label": "asm-alias"}.get(r, r)
         st[r] += b - a + 1
     at = None
-    if f in plan.dir_of:
-        d = plan.dir_of[f]
-        h = header_of(d)
-        # a name only a header declares is no reason: a file that needed it got the include when its declaration left
-        if h not in plan.w.dir_tus[d][f] and any(x.rows and f in x.use and plan.visible(d, k) for k, x in plan.E[d].items()):
-            at = D.include_line(raw)
+    if plan.lacks_header(f) and f not in plan.refused:
+        at = D.include_line(raw)
+        st["include"], st["only the include"] = 1, int(not gone)
     if not gone and at is None:
         st["lines after"] = len(kinds)
         return None, out, st
@@ -886,7 +912,7 @@ class Judge:
     def baseline(self, tus):
         todo = sorted(set(tus) - set(self.want))
         if todo:
-            self.want.update(self._each(lambda c: self.cc1(c, self.pp(self.base, c)), todo, "base-tus"))
+            self.want.update(self._each(lambda c: self.cc1(c, self.pp(self.base, c)), todo, "base-units"))
             bad = [c for c in todo if self.want[c]["rc"]]
             if bad:
                 sys.exit(f"decl_headers: HEAD's {bad[0]} does not compile: {(self.want[bad[0]]['err'] or ['?'])[0]}")
@@ -894,7 +920,7 @@ class Judge:
     def round(self, new, tus):
         """{c: result} of the TUs of the edited tree that are not HEAD's."""
         self.baseline(tus)
-        got = self._each(lambda c: self.cc1(c, self.pp(new, c)), sorted(tus), "tus")
+        got = self._each(lambda c: self.cc1(c, self.pp(new, c)), sorted(tus), "units")
         return {c: r for c, r in got.items() if r["rc"] or r["sha"] != self.want[c]["sha"]}
 
 
@@ -929,7 +955,7 @@ class Trial:
         for f in deps:
             if f.startswith("src/") and f not in D.CANON and f != header_of(self.d) and (f in plan.dir_of or f in plan.closed):
                 self.gone += [(f, a + 1, b + 1, names) for a, b, names in edit(plan, f)[1]]
-        self.new = plan.scope_lines(self.d)
+        self.new = {} if c in plan.refused else plan.scope_lines(self.d)
         mine = {k for *_, names in self.gone for k in names}
         words = {x.decode() for x in re.findall(rb"[A-Za-z_]\w*", pp)}         # any mention: a typedef or a local may collide too
         see = {k for k in self.new if k[0] in words}
@@ -950,11 +976,13 @@ class Trial:
         if hs:
             self.at = max(i for i, l in enumerate(self.lines) if l[0] in hs) + 1
         else:
-            self.at = next(i for i, l in enumerate(self.lines) if l[0] == c and l[1] >= after)
+            self.at = next((i for i, l in enumerate(self.lines) if l[0] == c and l[1] >= after), len(self.lines))
         self.back = self.lines[self.at][:2] if self.at < len(self.lines) and self.lines[self.at][0] else None
-        self.prelude = judge.prelude(c) if PRELUDE not in deps and (is_overlay(self.d) or any(l.reach for _, l in self.new.values())) else []
+        adds = self.new and (is_overlay(self.d) or any(l.reach for _, l in self.new.values()))
+        self.prelude = [t for f, t in judge.prelude(c) if f not in deps] if adds and PRELUDE not in deps else []
 
-    def text(self, moved):
+    def text(self, moved, bare=False):
+        """HEAD's text with the symbols moved; bare: their declarations go, and nothing of the header comes."""
         out_of = set(self.symbols) - set(moved)
         cut = collections.defaultdict(set)
         for f, a, b, names in self.gone:
@@ -963,13 +991,13 @@ class Trial:
         for f, i, k in self.drop:
             if k not in out_of:
                 cut[f].add(i)
-        ins = [f"extern {D.render(l.tree, k[0])};".encode() for k, (_, l) in self.new.items() if k not in out_of and k not in self.kept]
+        ins = [] if bare else [f"extern {D.render(l.tree, k[0])};".encode() for k, (_, l) in self.new.items() if k not in out_of and k not in self.kept]
         out = [b"" if f and n in cut.get(f, ()) else t for f, n, t in self.lines]
         back = [f'# {self.back[1]} "{self.back[0]}"'.encode()] if self.back else []
-        return b"\n".join(out[:self.at] + self.prelude + [b'# 1 "headers"'] + ins + back + out[self.at:])
+        return b"\n".join(out[:self.at] + (self.prelude if not bare else []) + [b'# 1 "headers"'] + ins + back + out[self.at:])
 
-    def bad(self, moved):
-        r = self.j.cc1(self.c, self.text(moved))
+    def bad(self, moved, bare=False):
+        r = self.j.cc1(self.c, self.text(moved, bare))
         return bool(r["rc"]) or r["sha"] != self.want
 
     def culprits(self):
@@ -989,18 +1017,21 @@ class Trial:
 
     def evidence(self, k, culprits):
         """(cause, evidence) of one refused symbol: it alone against HEAD, or with every innocent symbol when it takes company."""
-        for moved in ([k], [x for x in self.symbols if x == k or x not in culprits], self.symbols):
-            t = self.text(moved)
-            r = self.j.cc1(self.c, t)
-            if r["rc"]:
-                return "compile", (r["err"] or ["cc1 failed"])[0]
-            if r["sha"] != self.want:
-                a, b = (self.j.cc1(self.c, x, True).split("\n") for x in (self.text([]), t))
-                i = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
-                fn = next((l.split()[1] for l in reversed(a[:i + 1]) if l.startswith("\t.ent\t")), "?")
-                show = lambda s: " ".join(s[i].split()) if i < len(s) else "(end)"
-                return "asm", f"{fn}: {show(a)} -> {show(b)}"
-        return "asm", "?"
+        return next(filter(None, map(self.differs, ([k], [x for x in self.symbols if x == k or x not in culprits], self.symbols))), ("asm", "?"))
+
+    def differs(self, moved):
+        """(cause, evidence) of the TU with the symbols moved; None when it is HEAD's."""
+        t = self.text(moved)
+        r = self.j.cc1(self.c, t)
+        if r["rc"]:
+            return "compile", (r["err"] or ["cc1 failed"])[0]
+        if r["sha"] == self.want:
+            return None
+        a, b = (self.j.cc1(self.c, x, True).split("\n") for x in (self.text([], True), t))
+        i = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+        fn = next((l.split()[1] for l in reversed(a[:i + 1]) if l.startswith("\t.ent\t")), "?")
+        show = lambda s: " ".join(s[i].split()) if i < len(s) else "(end)"
+        return "asm", f"{fn}: {show(a)} -> {show(b)}"
 
 
 def header_of_scope(scope, d):
@@ -1008,12 +1039,12 @@ def header_of_scope(scope, d):
 
 
 def _prelude(self, c):
-    """The preprocessed lines the engine prelude adds after common.h."""
+    """[(file, line)]: the preprocessed lines the engine prelude adds after common.h."""
     if self.pre is None:
         cpp = self.cmds[c][0]
         r = subprocess.run(["bash", "-c", cpp[:cpp.rindex(" ")] + " -"], cwd=self.base, input=f'#include "common.h"\n#include "{PRELUDE}"\n'.encode(),
                            capture_output=True)
-        self.pre = [t for f, _, t in pp_lines(r.stdout) if f in (PRELUDE, *D.CANON)]
+        self.pre = [(f, t) for f, _, t in pp_lines(r.stdout) if f in (PRELUDE, *D.CANON)]
     return self.pre
 
 
@@ -1022,7 +1053,8 @@ NAMED = re.compile(r"`(\w+)'")
 
 
 def refusals(plan, judge, failed):
-    """{(scope, name, kind): (cause, evidence)} of one round's failing TUs: the symbols the compile errors name, else the bisected ones."""
+    """{(scope, name, kind): (cause, evidence)} of one round's failing TUs: the symbols the compile errors name, else the bisected ones.
+    (dir, file, "include") when the #include itself is at fault: always for a file that uses no header symbol, so that it moves no declaration."""
     out = {}
 
     def add(t_, c, k, cause, ev):
@@ -1036,9 +1068,20 @@ def refusals(plan, judge, failed):
         with judge.lock:
             out.setdefault((scope, *k), (cause, re.sub(r"\s+", " ", f"{pre}{c}: {ev}").replace(f"{c}: {c}:", f"{c}:")[:240]))
 
+    def no_include(t, c, got):
+        rc, err = failed[c]["rc"], failed[c]["err"]
+        cause, ev = got or (("compile", (err or ["cc1 failed"])[0]) if rc else t.differs(t.symbols) or ("asm", "?"))
+        with judge.lock:
+            out[scope_of(plan.dir_of[c]), posixpath.basename(c), "include"] = (cause, re.sub(r"\s+", " ", f"{c}: {ev}").replace(f"{c}: {c}:", f"{c}:")[:240])
+
     def one(c):
         t = Trial(plan, judge, c)
         syms = set(t.symbols)
+        added = plan.lacks_header(c) and c not in plan.refused
+        if added:
+            alone = plan.needs_header(c)                              # then only what the header brings besides the symbols counts
+            if t.prelude and t.bad([]) if alone else not t.bad(t.symbols, True):
+                return no_include(t, c, t.differs([]) if alone else None)
         if failed[c]["rc"]:
             named = {}
             for e in failed[c]["err"]:
@@ -1051,6 +1094,8 @@ def refusals(plan, judge, failed):
             if named:
                 return None
         cs = t.culprits()
+        if cs == [] and added:                                       # every symbol may move: a macro or the place of the include
+            return no_include(t, c, None)
         if not cs:
             return f"{c}: " + ("the TU fails with no symbol moved" if cs is None else "fails in the tree, not in the trial text") + \
                 f" | {(failed[c]['err'] or ['asm differs'])[0]}"
@@ -1068,6 +1113,7 @@ LEDGER_HEAD = """# Declarations tools/decl_headers.py leaves out of a header bec
 # scope: game (include/game.h), overlay (include/overlay.h) or a source dir. A game / overlay refusal sends the name to the dir headers;
 # a dir refusal leaves it in the files that use it. cause: compile | asm | def-conflict (the callers' type is not the C definition's).
 # evidence: the TU and its first error, or its function and first differing asm line. `unused in`: the unused extern cannot even go.
+# kind `include`: name is a .c file of the dir that refused the #include of the header itself.
 scope\tname\tkind\tcause\tevidence
 """
 
@@ -1154,7 +1200,8 @@ def run_apply(w, wanted, work, retry=False, say=print, allow=None):
         kinds = collections.Counter("compile" if r["rc"] else "asm" for r in failed.values())
         got, lost = refusals(plan, judge, failed) if failed else ({}, [])
         rounds.append((len(tus), kinds["compile"], kinds["asm"], len(got)))
-        say(f"round {n}: {len(tus)} TUs, {len(tus) - len(failed)} identical, {kinds['compile']} compile errors, {kinds['asm']} asm diffs; {len(got)} symbols refused")
+        say(f"round {n}: {len(tus)} TUs, {len(tus) - len(failed)} identical, {kinds['compile']} compile errors, {kinds['asm']} asm diffs; "
+            f"{sum(k[2] != 'include' for k in got)} symbols and {sum(k[2] == 'include' for k in got)} includes refused")
         if not failed:
             break
         fresh = {k: v for k, v in got.items() if k not in ledger}
@@ -1197,6 +1244,10 @@ def report(plan, stats, texts=None):
                 tot.update(st)
         out.append(f"{what}: lines {tot['lines before']} -> {tot['lines after']}; declaration lines: unused {tot['unused']}, moved {tot['moved']}, "
                    + ", ".join(f"{k} {n}" for k, n in tot.most_common() if k.startswith("stays")))
+    new = [st for f, st in stats.items() if f in plan.dir_of and st["include"]]
+    out.append(f"#include of the dir's header: added to {len(new)} .c files, {sum(st['only the include'] for st in new)} of them change nothing else; "
+               f"refused by {len(plan.refused)}")
+    out += [f"  {f}  " + ": ".join(plan.ledger[scope_of(posixpath.dirname(f)), posixpath.basename(f), "include"]) for f in sorted(plan.refused)]
     return "\n".join(out)
 
 
@@ -1342,7 +1393,11 @@ def _check_worker(d):
                 if h == own and (scope, name, kind) in ledger:
                     fails.append((LOCAL, G["ledger_at"][scope, name, kind], f"{name} was refused in {h}, which declares it (line {ln}): delete one of the two"))
     for s, n, k in ledger:
-        if s == scope and have.get((n, k), (0, 0))[1] != own and not ((n, k) in E and E[n, k].rows):
+        if s == scope and k == "include":
+            deps = w.dir_tus[d].get(f"{d}/{n}")
+            if deps is None or own in deps:
+                fails.append((LOCAL, G["ledger_at"][s, n, k], f"{d}/{n} " + ("is gone" if deps is None else f"includes {own}") + ": delete the row"))
+        elif s == scope and have.get((n, k), (0, 0))[1] != own and not ((n, k) in E and E[n, k].rows):
             fails.append((LOCAL, G["ledger_at"][s, n, k], f"no file of {scope} declares {n} any more: delete the row"))
     keep = lambda k: ledger.get((scope, *k), ("", ""))[1].startswith("unused ")
     stands = lambda k, r: r[5] or any(u or h not in G["closed"] for h, u in r[6])
@@ -1368,6 +1423,8 @@ def _check_worker(d):
         types = collections.defaultdict(dict)
         for name, _, kind, _, tree, _, _, ln in scans[f]["decls"]:
             types[name, kind].setdefault(late(tree, f), ln)
+        if own not in w.dir_tus[d][f] and f not in G["refused"]:
+            fails.append((f, 1, f'does not include "{posixpath.basename(own)}", the header of its dir: add the #include after the prelude'))
         _, groups = D.line_info(f, read(w.root, f))
         rows[f] = [ln + 1 for a, b, *_ in groups for ln in range(a, b + 1)]
         for g in groups:
@@ -1380,7 +1437,7 @@ def _check_worker(d):
 
             def look(n, kind):
                 k = n, kind
-                return None if k not in E else (True, 0) if agrees(k) and not keep(k) else (f in E[k].use or keep(k), 2)
+                return None if k not in E else (True, 0) if agrees(k) and not keep(k) and f not in G["refused"] else (f in E[k].use or keep(k), 2)
             r = D.judge([g], look, 0)[0]
             names = {(n, k) for ds in g[3] for n, k, _ in ds}
             if r == "moved":
@@ -1388,7 +1445,7 @@ def _check_worker(d):
                     fails.append((f, a + 1, f"{k[0]} is declared in {have[k][1]} with this type: delete the declaration"))
                 r = "in the header"
             elif r == "disagree":
-                r = group_cause({cause(k) for k in names if k in E and look(*k) == (True, 2)})
+                r = group_cause({"include-refused" if f in G["refused"] and agrees(k) else cause(k) for k in names if k in E and look(*k) == (True, 2)})
             causes[D.region_of_file(f), {"label": "asm-alias"}.get(r, r)] += b - a + 1
     bodies = {}
     for f in files:
@@ -1460,7 +1517,8 @@ def run_check(w, only=None, write_ratchet=False, reason=None, say=print):
                 fails.append((LOCAL, at[s, n, k], f"no file declares {n} any more: delete the row"))
     tu_d, gen = {c for d in dirs for c in w.dir_tus[d]}, {header_of(d) for d in w.dirs}
     bodies = {h: {} for h in w.includers if h.startswith("src/") and h not in D.CANON and h not in gen and w.includers[h] & tu_d}
-    G.update(fleet_defs=fleet_defs, bodies=bodies, closed={h for h in bodies if w.includers[h] <= tu_d})
+    refused = refused_files(ledger, w.dirs)
+    G.update(fleet_defs=fleet_defs, bodies=bodies, refused=refused, closed={h for h in bodies if w.includers[h] <= tu_d - refused})
     have, causes = {}, collections.Counter()
     for fl, rows, cs, bd in pool_map(_check_worker, sorted(dirs, key=lambda d: -len(w.dir_tus[d])), w.jobs):
         fails += fl
@@ -1919,7 +1977,7 @@ class Fixture(World):
     def __init__(self, root):
         self.root, self.jobs, self.cached = root, 4, False
         self.aliases = ["main", "ov_T1", "ov_T2"]
-        cs = {"main": ["src/m.c"], "ov_T1": ["src/ov_T1/a.c", "src/ov_T1/b.c"], "ov_T2": ["src/ov_T2/c.c"]}
+        cs = {a: sorted(p.relative_to(root).as_posix() for p in (root / d).glob("*.c")) for a, d in (("main", "src"), ("ov_T1", "src/ov_T1"), ("ov_T2", "src/ov_T2"))}
         self.tus = {a: [(c, self.closure(c)) for c in v] for a, v in cs.items()}
         inc = sorted(p.relative_to(root).as_posix() for p in (root / "include").glob("*.h")) + list(D.CANON)
         self.canon = D.canon_env({rel: read(root, rel) for rel in inc})
@@ -2112,6 +2170,41 @@ def selftest():
         want = ["no .c of the fleet uses it: 2", "disagree (width-sign): 1", f"{xs[1]}  s32 in ov_T1; s16 in ov_T2"]
         guarded("guard: more than 5% stops the run, reasons or not", 11, [f"loses 4 of {n0}", "--allow-shrink"], want)
         guarded("guard: --allow-shrink lets it pass", 12, "", want + ["allowed: why not"], allow="why not")
+        # every .c includes its header: d.c uses no header symbol, e.c has a type of its own under an engine type's name, f.c under a header symbol's
+        root, X = tmp / "i", {x: f"src/ov_T1/{x}.c" for x in "def"}
+        put(root, {**FIXTURE, X["d"]: '#include "common.h"\n\ns32 func_80120700(void) { return 1; }\n',
+                   X["e"]: '#include "common.h"\ntypedef struct { s32 z; } Eng;\nextern s32 D_80011000;\nextern s32 D_80011010;\n'
+                           "s32 func_80120800(void) { return D_80011000 + D_80011010; }\n",
+                   X["f"]: '#include "common.h"\ntypedef u8 D_80011018;\nextern s32 D_80011004;\nD_80011018 func_80120900(void) { return 1; }\n'})
+        every = {"src", "src/ov_T1", "src/ov_T2"}
+        t, led, r = go(root, every, 13)
+        ok("a file with no header symbol gets the include, after common.h", t.get(X["d"], "").startswith('#include "common.h"\n#include "ov_T1.h"\n\ns32'), t.get(X["d"]))
+        ok("a dir with no symbol of its own gets a header", '#include "game.h"' in t.get("src/main.h", "") and "extern" not in t["src/main.h"]
+           and '#include "main.h"' in t.get("src/m.c", ""), t.get("src/main.h"))
+        ok("a refused include is recorded, with its cause", {k: v[0] for k, v in led.items() if k[2] == "include"} == {("ov_T1", f"{x}.c", "include"): "compile" for x in "ef"}
+           and "`Eng'" in led["ov_T1", "e.c", "include"][1] and "`D_80011018'" in led["ov_T1", "f.c", "include"][1], led)
+        ok("a refused file keeps what it uses, loses what it does not, and refuses no symbol", X["e"] not in t and "include-refused" in str(r["stats"][X["e"]])
+           and "ov_T1.h" not in t[X["f"]] and "D_80011004" not in t[X["f"]] and "D_80011018" in decls(t[GAME]) and ("game", "D_80011018", "data") not in led, t.get(X["f"]))
+        txt = report(r["plan"], r["stats"])
+        ok("the report names the refused files", "refused by 2" in txt and all(f"  {X[x]}  compile: " in txt for x in "ef"), txt)
+        put(root, t)
+        out = check("--check passes with refused files", 0)
+        ok("and counts their declarations by that cause", any("include-refused 2" in x for x in out), out)
+        check("--check e: a file without the include", 1, [f"{X['d']}:1: does not include \"ov_T1.h\""], files={X["d"]: lambda x: x.replace('#include "ov_T1.h"\n', "")})
+        check("--check d: an include row whose file includes the header, or is gone", 1, [f"{X['d']} includes src/ov_T1/ov_T1.h", "src/ov_T1/z.c is gone"],
+              files={LOCAL: lambda x: row("ov_T1", "z.c", "include")(row("ov_T1", "d.c", "include")(x))})
+        t, led2, _ = go(root, every, 14)
+        ok("a second run with refused files changes nothing", not t and led2 == led, (sorted(t), led2))
+        # a shared body loses its externs when every includer has a header, and keeps them when one of them refused it
+        own = '#include "common.h"\n' + "typedef struct { s32 z; } Eng;\n" + '#include "../shared/ov/body.h"\n'
+        for i, (text, gone) in enumerate(((own.replace("Eng", "Mine"), True), (own, False))):
+            root = tmp / f"j{i}"
+            put(root, {**FIXTURE, X["e"]: text})
+            t, led, _ = go(root, every, 15 + i)
+            ok("a body with a refused includer keeps its externs", ("src/shared/ov/body.h" in t and "D_80011010;" not in t["src/shared/ov/body.h"]) == gone
+               and (("ov_T1", "e.c", "include") in led) != gone and not any(k[1] == "D_80011010" for k in led), (gone, sorted(t), led))
+            put(root, t)
+            check("--check passes on it", 0)
         # remap: a commit, an edit, the ledgers follow
         rm = tmp / "r"
         gitr = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", *a], cwd=rm, check=True, capture_output=True)
