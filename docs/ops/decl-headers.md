@@ -15,6 +15,7 @@ Order inside: by address, data first, then functions. No types in them: types st
 2. `PY tools/decl_headers.py plan --binary B`: counts only. `apply --binary B [--binary B2 ...] -j 16` (or `--all`): edits, once every
    touched TU compiles to HEAD's assembly. `--dry-run --out DIR` leaves a patch in DIR and the repo alone.
    Name all binaries in one run: the fixed cost is paid once, and a shared body loses an extern only when every includer has the header.
+   Pace: 16 ov_SC02 overlays, 490 units, 3 rounds: 76 s, 3.1 GB at -j 16. A second run on a landed binary writes 0 files.
 3. `PY tools/decl_headers.py remap --apply`, BEFORE the commit: it reads `git diff HEAD` and moves every `file:line` cite under `config/`
    and the line-matched rows of `ledgers/restruct.jsonl`. rc 1 = it lists cites it could not carry: settle each by hand.
 4. Drop the ledger rows whose only backing was a deleted unused extern: `PY tools/sig_evidence.py -j 16`, then `--check -j 16` names them

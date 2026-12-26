@@ -90,4 +90,4 @@ p345-t17-b5cb8-carry.tsv | 3.45 T17 — Unkstruct_800B5CB8 pointer sources wave 
 scratch-cites.md | `scratch:<path>` — a cite of a file that lived in deleted scratch (3.45 T31) | 19
 sig-evidence.md | sig-evidence — the asm signature census and its gate (3.44 T3-T9) | 345
 type-wave.md | type_wave.py — a stage's typing wave in a private tree: infer, plan, judge, respell, globals, kept rows, gates (3.45 T22.c91) | 58
-decl-headers.md | decl_headers.py — the declaration headers: landing, checking, editing by hand (3.45 T33) | 61
+decl-headers.md | decl_headers.py — the declaration headers: landing, checking, editing by hand (3.45 T33) | 62

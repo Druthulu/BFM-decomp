@@ -501,6 +501,11 @@ class Plan:
             return list(x.rows)
         return [r for r in x.rows if r[5] or any(h not in self.closed or self.used_by_includer(h, *k) for h, _ in r[6])]
 
+    @staticmethod
+    def onlooker(x):
+        """The binary only sees a declaration (a line of game.h, an unused extern): its ELF has no such name, so it has no object to disagree about."""
+        return x.idt == "noaddr" and not x.use
+
     def voted(self, d, x):
         """What d's own header already says of the symbol, as a row for the vote on game.h and overlay.h."""
         t = x.hdr.get(header_of(d)) if x.use else None
@@ -530,7 +535,7 @@ class Plan:
             if not fl or not any(x.use for x in fl):
                 continue
             why = self._ledger_cause("game", k)
-            if not why and any(x.idt not in D.FLEET and (x.idt or x.own and d not in ("src", "src/resident")) for d, x in votes):
+            if not why and any(x.idt not in D.FLEET and not self.onlooker(x) and (x.idt or x.own and d not in ("src", "src/resident")) for d, x in votes):
                 why = "name-collision"                             # an overlay or module has its own object of this name
             if not why and len(self.any_kind[k[0]]) > 1:
                 why = "data-and-function"
@@ -552,6 +557,7 @@ class Plan:
                 self.game_no[k] = why
         self.overlay, self.overlay_no = {}, {}
         for k, votes in self.over.items():
+            votes = [(d, x) for d, x in votes if not (self.onlooker(x) and not self.surviving(d, k, x))]
             why = self._ledger_cause("overlay", k)
             if not why and len({a for _, x in votes for a in x.addrs}) != 1:
                 why = "address"
@@ -710,8 +716,8 @@ TITLE = {GAME: ["Objects of the main executable and the resident module that eve
                    "Ordered by address. Included by the overlays' own headers, after the shared engine types."]}
 
 
-def header_text(path, old, lines, includes, title):
-    """The text of one header: a new one from the lines, an existing one edited in place."""
+def header_text(path, old, lines, includes, title, env):
+    """The text of one header: a new one from the lines, an existing one edited in place. env: the canonical types by name."""
     order = sorted(lines, key=lambda k: (FN[k[1]], lines[k].key))
     decl = lambda k, cm=None: f"extern {D.render(lines[k].tree, k[0])};" + (" " + (cm or lines[k].comment) if cm or lines[k].comment else "")
     if old is None:
@@ -723,12 +729,11 @@ def header_text(path, old, lines, includes, title):
             out += [""] + b if b else []
         return "\n".join(out + ["", "#endif", ""])
     L, have = old.split("\n"), header_lines(old)
-    env = D.G["canon"].get
     new, drop = {}, set()
     for k, (i, tree, cm) in have.items():
         if k not in lines:
             drop.add(i)
-        elif D.diff(D.resolve(tree, env), lines[k].resolved):
+        elif D.diff(D.resolve(tree, env.get), lines[k].resolved):
             new[i] = decl(k, cm)
     add = collections.defaultdict(list)                  # line index -> declarations that go before it
     at = {k: i for k, (i, _, _) in have.items()}
@@ -756,16 +761,16 @@ def headers(plan):
     """{path: text} of every generated header the plan's dirs need."""
     w, out = plan.w, {}
     old = lambda p: read(w.root, p) if (w.root / p).is_file() else None
-    out[GAME] = header_text(GAME, old(GAME), plan.game, ['#include "common.h"'], TITLE[GAME])
+    out[GAME] = header_text(GAME, old(GAME), plan.game, ['#include "common.h"'], TITLE[GAME], w.canon)
     if any(is_overlay(d) for d in plan.D):
-        out[OVERLAY] = header_text(OVERLAY, old(OVERLAY), plan.overlay, [], TITLE[OVERLAY])
+        out[OVERLAY] = header_text(OVERLAY, old(OVERLAY), plan.overlay, [], TITLE[OVERLAY], w.canon)
     for d in plan.D:
         h, ov = header_of(d), is_overlay(d)
         pre = ov or any(l.reach for l in plan.own[d].values())
         what = "the main executable" if d == "src" else " and ".join(w.dirs[d])
         out[h] = header_text(h, old(h), plan.own[d], [f'#include "../{PRELUDE[4:]}"'] * pre + ['#include "game.h"'] + ['#include "overlay.h"'] * ov,
                              [f"Symbols of {what}, and fleet symbols that other binaries declare differently.",
-                              "Ordered by address: data first, then functions."])
+                              "Ordered by address: data first, then functions."], w.canon)
     return out
 
 
@@ -1111,6 +1116,9 @@ def report(plan, stats, texts=None):
 
 def make_patch(texts, work, out):
     """A `git apply`-able patch of the texts against HEAD, without writing the repo or its object store."""
+    if not texts:                                                        # nothing left to move: an empty patch
+        pathlib.Path(out).write_bytes(b"")
+        return
     t = work / "patch"
     for f, x in texts.items():
         write(t, f, x)
@@ -1824,7 +1832,7 @@ class Fixture(World):
         cs = {"main": ["src/m.c"], "ov_T1": ["src/ov_T1/a.c", "src/ov_T1/b.c"], "ov_T2": ["src/ov_T2/c.c"]}
         self.tus = {a: [(c, self.closure(c)) for c in v] for a, v in cs.items()}
         inc = sorted(p.relative_to(root).as_posix() for p in (root / "include").glob("*.h")) + list(D.CANON)
-        self.canon = D.G["canon"] = D.canon_env({rel: read(root, rel) for rel in inc})
+        self.canon = D.canon_env({rel: read(root, rel) for rel in inc})
         self.vis = visibility(lambda rel: read(root, rel), [("include/common.h", 0)] + [(c, 1) for c in D.CANON])
         self.finish()
 
@@ -1842,8 +1850,9 @@ class Fixture(World):
         return D.scan_text(rel, read(self.root, rel), self.canon, canon=rel in D.CANON or rel.startswith("include/"))
 
     def records(self, a):
-        names = {m for v in self.tus.values() for _, deps in v for f in deps for m in re.findall(r"\b(?:D|func)_80\w+", read(self.root, f))}
-        ident = lambda ad: ("main", None) if ad < 0x80100000 else ("binary", "own")
+        # as in a linked ELF, a name that this binary only declares has no address
+        names = {m for _, deps in self.tus[a] for f in deps for ln in read(self.root, f).split("\n") for m in re.findall(r"\b(?:D|func)_80\w+", re.sub(r"extern [^;]*;", "", ln))}
+        ident = lambda ad: ("noaddr", None) if ad is None else ("main", None) if ad < 0x80100000 else ("binary", "own")
         return D.join_binary(a, self.tus[a], self.load, {n: int(n[-8:], 16) for n in names if n != "D_800110a0"}, ident, {})[0]
 
     def base_tree(self, path):
@@ -1962,6 +1971,8 @@ def selftest():
         ok("back to apply's text", read(root, RATCHET) == keep)
         t2, led2, _ = go(root, one, 2)
         ok("a second run changes nothing", not t2 and led2 == led, sorted(t2))
+        make_patch(t2, tmp, tmp / "none.patch")
+        ok("its patch is empty", (tmp / "none.patch").read_bytes() == b"")
         # a hand edit that still agrees stays; a hand-written line stays
         hand = read(root, h_ := "src/ov_T1/ov_T1.h").replace("extern s32 D_80200060;", "extern int D_80200060; /* mine */").replace("\n#endif", "\n/* note */\n#endif")
         write(root, h_, hand)
