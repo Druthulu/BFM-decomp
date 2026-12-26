@@ -272,3 +272,4 @@ Approved: 2026-12-02   Planner: claude-opus-5-5/medium   Plan-hash: 37c4e053df91
 - 2026-12-26 router: T30: replace two shared spellings T35 left that read worse than before, if the bytes allow: OtPair_800A651C D_800A651C[] back to the PsyQ type GsOT (ov_SC06_025, ov_SC06_027 and their siblings), and the end of guess_g_ObjectTable spelled as the address of guess_g_BoxHitCenterX (ov_SC07_006 and its siblings). Listed in phase-ends/current/tasks/T35.md
 - 2026-12-26 router: T39 next -> queued
 - 2026-12-26 router: T40 next -> queued
+- 2026-12-26 router: T39 waits for T41 (T38's plain actor fields) and comes back right after it, before T40. Its brief continues from phase-ends/current/logs/T39.progress.md: recheck the draft pick of 24 on the tree T41 leaves, build the checker and folders from that HEAD, then return a question to Claude for method D's leads and the number of coders at once, before any method attempt. The scratch in .run/3.45/t39/ stays
