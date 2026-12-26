@@ -1,0 +1,3 @@
+names 704 private defs 56141
+private bodies whose shape equals a shared body at the same address 28593 families 234 lines 849086 casts (lexical) 151324 of all overlay casts 463959
+families whose copies have one text once D_/func_ names are masked 88 bodies 9846
