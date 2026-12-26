@@ -142,6 +142,7 @@
 | 2026-12-25 | P3.45 T32: declaration columns | `6151e0a58` | 0 | 0 | 0 | 0 | 89240 | 616279 | **132436** | 260482 | 1121 (330 / 729) | 376 | 1 / 2 | 13032 (97.9 %) | 26 | 241 | 0 / 0 |
 | 2026-12-25 | P3.45 T33: header pilot | `ffdb258e2` | 0 | 0 | 0 | 0 | 89239 | 616279 | **132436** | 260482 | 1121 (330 / 729) | 376 | 1 / 2 | 13097 (97.9 %) | 26 | 241 | 0 / 0 |
 | 2026-12-26 | P3.45 T34: headers | `a9eaec2c5` | 0 | 0 | 0 | 0 | 89110 | 616268 | **132436** | 260482 | 1121 (330 / 729) | 376 | 1 / 2 | 12913 (97.9 %) | 23 | 103 | 0 / 0 |
+| 2026-12-26 | P3.45 T35: dedupe | `8e7c9228e` | 0 | 0 | 0 | 0 | 88289 | 611264 | **131573** | 257664 | 1115 (330 / 721) | 376 | 1 / 2 | 12733 (97.9 %) | 23 | 91 | 0 / 0 |
 
 **How to read it.** A *lying declaration* is a call site whose in-scope declaration names fewer parameters
 than the callee's own definition. It is not a style problem: on this processor an argument travels in a
@@ -166,6 +167,7 @@ because what a caller does with the return register is a caller byte fact (C0543
 | 2026-12-25 | P3.45 T32: declaration columns | `6151e0a58` | 92486 | 513 | 285 | 228 | 91460 | 98434 | 39 | 108 | 206 | 98081 |
 | 2026-12-25 | P3.45 T33: header pilot | `ffdb258e2` | 92486 | 513 | 285 | 228 | 91460 | 98434 | 39 | 108 | 206 | 98081 |
 | 2026-12-26 | P3.45 T34: headers | `a9eaec2c5` | 92486 | 513 | 285 | 228 | 91460 | 98434 | 39 | 108 | 206 | 98081 |
+| 2026-12-26 | P3.45 T35: dedupe | `8e7c9228e` | 92486 | 513 | 285 | 228 | 91460 | 98434 | 39 | 108 | 206 | 98081 |
 
 **How to read the names columns.** The units come from `docs/leverage.tsv` (`docs/leverage.md`), which
 `tools/leverage_rank.py` regenerates after names land; a row whose commit has no `leverage.tsv`, or where
@@ -195,6 +197,7 @@ does not ledger; the P3.42 row predates the ledger's rows, so its *other* also h
 | 2026-12-25 | P3.45 T32: declaration columns | `6151e0a58` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3011 | 24 | 297 |
 | 2026-12-25 | P3.45 T33: header pilot | `ffdb258e2` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3010 | 24 | 297 |
 | 2026-12-26 | P3.45 T34: headers | `a9eaec2c5` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2109 | 24 | 297 |
+| 2026-12-26 | P3.45 T35: dedupe | `8e7c9228e` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 759 | 24 | 297 |
 
 **How to read the signature columns.** `tools/sig_evidence.py` measures every function's calling contract from
 the original bytes and `--check` compares it with the C's declarations and definitions; the rules are the rule
@@ -220,6 +223,7 @@ To snapshot after a clean R22 (`make clean` empties `build/`), regenerate the si
 | 2026-12-25 | P3.45 T32: declaration columns | `6151e0a58` | 4165 | 369 | 477 | 674 | 2314 | 296 | 12 | 0 | 23 | 392918 | 260482 | 86563 | 34790 | 7614 | 3469 | 29442 | 0 | 0 | 392918 |
 | 2026-12-25 | P3.45 T33: header pilot | `ffdb258e2` | 4165 | 369 | 477 | 674 | 2314 | 296 | 12 | 0 | 23 | 392918 | 260482 | 86563 | 34790 | 7614 | 3469 | 29442 | 0 | 0 | 392918 |
 | 2026-12-26 | P3.45 T34: headers | `a9eaec2c5` | 4165 | 369 | 477 | 674 | 2314 | 296 | 12 | 0 | 23 | 392918 | 260482 | 86563 | 34790 | 7614 | 3469 | 29442 | 0 | 0 | 392918 |
+| 2026-12-26 | P3.45 T35: dedupe | `8e7c9228e` | 4165 | 369 | 477 | 674 | 2314 | 296 | 12 | 0 | 23 | 389237 | 257664 | 85742 | 34752 | 7610 | 3469 | 29185 | 0 | 0 | 389237 |
 
 **How to read the consolidation columns.** The first nine count the *placeholder* struct and union types (types
 the decompiler invented, not PsyQ's and not already ledgered: `tools/struct_twins.py --inventory`) through their
@@ -284,6 +288,7 @@ carry 4,112 placeholders all pending (T2's 202 folds were proposals, not yet app
 | 2026-12-25 | P3.45 T32: declaration columns | `6151e0a58` | 9411860 | 5551366 | 13878 | 3 | 2304 | 615 | 2169 |
 | 2026-12-25 | P3.45 T33: header pilot | `ffdb258e2` | 9375951 | 5515155 | 13878 | 4374 | 2304 | 615 | 2169 |
 | 2026-12-26 | P3.45 T34: headers | `a9eaec2c5` | 3951711 | 80962 | 1199 | 181782 | 2304 | 615 | 2169 |
+| 2026-12-26 | P3.45 T35: dedupe | `8e7c9228e` | 3968513 | 80713 | 1186 | 181929 | 2 | 2 | 2 |
 
 **How to read the declaration columns.** A declaration tells the compiler that a function or a variable exists
 somewhere else and what its type is. Normally a header says it once and every file includes the header; here the
@@ -298,34 +303,38 @@ somewhere else and what its type is. Normally a header says it once and every fi
 - *In include/ and binary headers* (`decl_header_lines`): the same lines in `include/` and in one header per source
   directory, `src/<dir>/<dir>.h`. The first header of that second kind came with P3.45 T33. This number
   should rise, by far less than the `.c` number falls, as declarations move to one place.
-- *Private copies* (`decl_copies`): some functions are byte for byte the same in several places and could share one
-  source text, but do not yet. Each `.c` file that holds its own text of such a function counts once per function.
+- *Private copies* (`decl_copies`): some functions are byte for byte the same in several places and should share one
+  source text. Each `.c` file that still holds its own text of such a function counts once per function. A file that
+  includes the shared text does not count, so a function that is shared everywhere but in one file counts 1.
   Copies at the same address and copies at different addresses are both counted.
 - *Copies at different addresses only* (`decl_copies_cross`): the part of the private copies whose function sits at more
   than one address. The rest have the same address in every binary. The graph draws the two counts as two lines.
-- *Functions copied* (`decl_families`): how many such functions there are, over both kinds. Since P3.42 each has one row
-  in `config/dedup_exceptions.tsv` with the reason it does not share its source.
+- *Functions copied* (`decl_families`): how many functions still have a private copy, over both kinds. Since P3.42 each
+  has one row in `config/dedup_exceptions.tsv` with the reason; since P3.45 T35 a row that is no longer needed fails the
+  check.
 
 **The steps in the graph.** The big fall in private copies is P3.42, which gave most functions copied at different
 addresses one shared source; the row *before the cross-address sharing* is the last state before it. Same-address
-copies had mostly been shared earlier, in Phase 35, before this series starts. The points are evenly spaced: the
-distance between two of them is not time.
+copies had mostly been shared earlier, in Phase 35, before this series starts. The fall to almost none is P3.45 T35: with
+the declarations in headers, nearly every function that had been refused before could take one text. The points are
+evenly spaced: the distance between two of them is not time.
 
 **What these numbers do not tell.** They count lines, not correctness: a repeated declaration can be true and a single
 one can be wrong (the *Signatures* section measures that for functions). They do not say whether two files declare the
 same thing differently, nor whether a file uses what it declares; `tools/decl_census.py` reports both. The line rule is
 simple: a declaration written over two lines counts once, a commented-out line that starts with `extern` counts, and a
 prototype without the word `extern`, or an `extern` in the middle of a line, does not. The few `extern` lines in the
-older `*_shared.h` headers inside overlay directories are in no column. Fewer private copies does not mean the rest
-can all be merged: the ledger's reasons say what stood in the way when each was tried.
+older `*_shared.h` headers inside overlay directories are in no column. The private copies cover only functions whose
+bytes are identical: functions that are alike but not the same are not counted. For each private copy that is left, the
+ledger says what refused the shared text and how a second attempt ended.
 
 The lines are counted by the rule of `tools/decl_census.py` and must equal its last census; the copies come from
 `tools/share_census.py --copies`. A snapshot refuses if either is missing or stale.
 
 The rows before P3.45 T32 were counted later (P3.45 T34, `--backfill-decl`), each in the sources of its own commit and
 by the same line rule. Their copies come from today's `tools/share_census.py` run over those sources without the
-exceptions ledger, because the ledger did not list the different-address copies before P3.42; at P3.45 T32 this gives
-the same 2,304 copies of 615 functions as the ledger does. A row that is not listed here was not counted, and nothing
+exceptions ledger, because the ledger did not list the different-address copies before P3.42; at P3.45 T32 this gave
+the same 2,304 copies of 615 functions as the ledger did. A row that is not listed here was not counted, and nothing
 was estimated. The commits of seven rows dated 2026-10-02 no longer exist (the history was rewritten), so P3.39 is
 counted at its milestone gate's present commit, in a row of its own.
 
