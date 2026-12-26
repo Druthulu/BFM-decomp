@@ -589,7 +589,7 @@ extern M2C_UNK D_8018394C;
 extern M2C_UNK D_80183B94;
 extern char D_80183F30[3]; /* SJIS full-width space + NUL, copied by 3-byte block moves */
 extern s32 D_801840B0;
-extern u8 D_801840B4[];
+extern s32 D_801840B4;
 extern u8 D_801840B5[];
 extern u8 D_801840B6[];
 extern u8 D_801840B8[];

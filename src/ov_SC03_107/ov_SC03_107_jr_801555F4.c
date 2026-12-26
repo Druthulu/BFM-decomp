@@ -70,7 +70,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 
 
-void func_80156044(int param_1, int param_2)
+void func_80156044(Unkstruct_80126B58 *param_1, int param_2)
 {
 
     u8 *puVar4;

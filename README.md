@@ -23,11 +23,11 @@ originals; nothing "functionally equivalent" counts. What the repository claims 
 | Distinct code byte-identical (each body once) | 5,820,205 | 5,820,205 | 100.0% |
 | Main executable game code (excl. Sony objects) | 45,150 | 45,150 | 100.0% |
 
-218 binaries rebuild byte-identical from source · 350,531 functions in C (266,600 of them shared bodies via 6,686 dedup groups) · 1,256 Sony PsyQ library functions linked from the SDK objects, not our C · 27 hand-written-assembly bodies kept verbatim · 8 Sony library routines carried as assembly where no SDK object matched · 0 assembly stubs left · 0 non-matching functions.
+218 binaries rebuild byte-identical from source · 350,531 functions in C (266,600 of them shared bodies via 6,686 dedup groups) · 1,256 Sony PsyQ library functions linked from the SDK objects, not our C · 1 hand-written-assembly body kept verbatim · 13 Sony library and startup routines carried as assembly · 0 assembly stubs left · 0 non-matching functions.
 
 One source per unique function (Phase 35): 90,645 function bodies written once in C (6,686 of them shared headers instantiated 278,454 times); 1 duplicate copy remains in 1 class (a file that cannot take the shared text unchanged; the measured reason of each is in `config/dedup_exceptions.tsv`); 58 functions whose bytes vary per binary share one text through the text tier (4,850 sites); 3 same-address copies of 1 tiny bodies inside the cross-address classes are deferred to the names phase.
 
-Levers off (Phase 36, snapshot 2026-12-26): 948 register pins and 875 asm statements remain in 839 functions (418 distinct bodies), 1,823 of them marked `// !FAKE:`; 1,054 volatile qualifiers and 50 bare `register` keywords are censused; 7,563 GTE coprocessor operations and 22 whole-body assembly routines kept inside C shells (22 sites; the original's scratchpad stack-switch trampolines, one copy per overlay, listed in the verbatim manifest) are not levers and are excluded.
+Levers off (Phase 36, snapshot 2026-12-26): 948 register pins and 874 asm statements remain in 838 functions (417 distinct bodies), 1,822 of them marked `// !FAKE:`; 1,054 volatile qualifiers and 50 bare `register` keywords are censused; 7,563 GTE coprocessor operations, 56 uses of the scratchpad stack-switch macros (`include/spad_stack.h`) in 22 C functions, and the whole-body assembly routines kept inside C shells (8 of Sony's and 1 hand-written, listed in the verbatim manifest) are not levers and are excluded.
 
 Types (snapshot P38, 2026-12-26): 131,573 raw pointer-cast dereferences remain in 22,776 functions (four forms; 257,664 typed cast-member accesses and 18,346 address-of casts counted apart); 1,115 struct definitions (330 in the canonical header, 265 in `include/`, 721 block-scope frames inside `.c` functions, 64 in per-function shared headers, 0 at `.c` file scope) over 334 names and 376 distinct layouts; 1 duplicate classes covering 2 names, 1 of them listed with a cause in `docs/struct-twins.md` (0 gating); 0 variant camps, 0 dead names (0 kept with a cause), 0 `pad<SIZE>` names, 0 parse-error declarations; 0 lying call declarations (an empty K&R list or a type narrower than the callee's definition) over 0 callees; the struct map clusters the cast sites into 12,722 types by evidence (97.9 % of sites assigned). The cast gate (`type_census --check-casts --residue`, 2026-12-26) finds 131,567 raw dereferences left: 85,737 pointer-arithmetic `*(T *)(…)`, 34,752 `*(T *)name`, 7,610 indexed `((T *)e)[i]` and 3,468 `M2C_FIELD`; per form, the sites covered by a ledger entry recording why each stays raw versus uncovered are P 85,737 / 0, I 34,752 / 0, X 7,610 / 0 and M 3,468 / 0; 29,171 more sites are spelled through the deliberate reinterpret macros and kept by ledger entry (0 unbacked); 0 lying declarations, 0 of them ledgered as known exceptions.
 
@@ -70,18 +70,17 @@ Two things in those binaries are deliberately **not** our C, and are stated as s
   libetc, libapi, libcard…). They link byte-identical from the SDK's own objects when you have the SDK, and are carried as
   assembly tiles taken from the disc when you do not — either way the executable is byte-identical. Reimplementing Sony's
   libraries is out of scope.
-- **The original's hand-written assembly routines are kept as verbatim `__asm__` bodies** — the five file-scope ones
-  (the boot code, two libgcc routines, two MDEC-side routines) and, since the Phase-36 census (2026-09-09), twenty-two
-  scratchpad stack-switch trampolines that every location overlay carries inside a C shell — all listed in
-  `config/verbatim_manifest.json` and audited by `tools/verbatim_check.py --strict`; the count in the block above is
-  generated from that manifest.
+- **Fourteen routines are kept as verbatim `__asm__` bodies.** Thirteen are Sony's too: eight libgs renderers, the three
+  routines of the startup object (`NOHEAP.OBJ`) and two of libpress (`VLC.OBJ`). One, `func_80020F34`, is hand-written GTE
+  code that the compiler does not produce from C. All are listed in `config/verbatim_manifest.json` and audited by
+  `tools/verbatim_check.py --strict`; the counts in the block above are generated from that manifest.
 
-Everything else is C that the pinned compiler turns into the original bytes — with one dated exception the Phase-36
-census (2026-09-09) surfaced: fourteen game functions (eight in the main executable) were still carried whole as
-assembly inside C shells, a form the earlier verbatim detector could not see. They are listed in the manifest as
-DECOMPILE-NOW or UNCERTAIN and are Phase 36's to decompile; the count of such bodies is published by the census until it
-is zero. Progress numbers are generated from the sources (`tools/progress.py`), never typed by hand; the full recipe to
-reproduce them is in [`docs/verification.md`](docs/verification.md).
+Everything else is C that the pinned compiler turns into the original bytes. In that C, 22 functions of the location overlays
+run a callee on a stack in the scratchpad. C cannot name `$sp`, so the switch itself is a small assembly macro
+(`include/spad_stack.h`), as the GTE operations are.
+
+Progress numbers are generated from the sources (`tools/progress.py`), never typed by hand; the full recipe to reproduce
+them is in [`docs/verification.md`](docs/verification.md).
 
 ## Build it from your own disc
 

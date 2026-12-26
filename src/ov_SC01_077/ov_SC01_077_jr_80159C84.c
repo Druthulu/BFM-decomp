@@ -23,7 +23,7 @@ void func_80154F9C(Unkstruct_80126B58 *a0);
 s32 func_800D02D0(u8);                              /* extern */
 extern s32 func_8014ED28(Unkstruct_80126B58 *a0);
 void func_80155E30(Unkstruct_80126B58 *a0);
-extern void func_80156044(int arg, int a1); int func_80155FF8(Unkstruct_80126B58 *arg, int a1);
+extern void func_80156044(Unkstruct_80126B58 *arg, int a1); void func_80155FF8(Unkstruct_80126B58 *arg, int a1);
 extern void (*D_801891B8[])(void *);
 
 // @class: other

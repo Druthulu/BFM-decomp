@@ -12,7 +12,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32, void *, s32, s32)
 extern void guess_PlaySoundUnlessSkipped(s32);
 extern void func_80149020(Unkstruct_80126B58 *);
 extern void guess_SetAnimScript(Unkstruct_80126B58 *, s32);
-extern s32 func_80155FB0(s32, s32);
+extern void func_80155FB0(Unkstruct_80126B58 *, s32);
 extern void func_80156648(Unkstruct_80126B58 *);
 extern void func_801599A4(Unkstruct_80126B58 *);
 extern void func_80159B3C(void *);

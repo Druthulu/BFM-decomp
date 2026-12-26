@@ -11,7 +11,8 @@
   "DECOMPILE-LOW-VALUE · UNCERTAIN · NOT-CODE · NOT-VERBATIM (detector false positive).",
   "RATIFIED 2026-09-05 (P31 S80, task #10): the five PERMANENT-VERBATIM rows are hand assembly that no C can reproduce and stay verbatim for the life of the project — main:start (crt0: trapping `addi`, `break 1`, the $gp load), main:__main + main:__do_global_dtors (libgcc2.c compiled -O2 inside the -O0 boot TU; gcc-2.7.2 has no per-function opt level), md_MAIN_003:func_800D3204 + func_800D3234 (trapping `add`/`addi`, `$at`, no frame — MDEC-side). The one GAME-C row (ov_SC03_107:func_8017D878) is decompiled in task #10.",
   "EXTENDED 2026-09-09 (P36 T1b, Drew: 'confirmed per your recommendations'): the IN-FUNCTION form of the lane — a C shell whose whole body is ONE __asm__ statement — was invisible to the file-scope detector and to the P31 S75 derivation. tools/lever_census.py found 23 such routines (2,683 sites: one private copy per overlay + a shared header each, three shared-only). 22 are the original's scratchpad stack-switch trampolines (PERMANENT-VERBATIM, form in-function, binary ov_* = every overlay and the shared headers); func_80184440 is -O0 compiler output and is DECOMPILE-NOW (a Phase-36 residue, counted as a lever). verbatim_check detects the in-function form structurally (the asm is the function's only statement) through lever_census.",
-  "2026-09-09 (P36 T1b, second pass): the structural detector found 21 more in-function bodies the §265 lane had banked as raw asm inside C shells and no census had listed: 8 Sony libgs GsTMDfast* renderers in main (SDK-VERBATIM — Sony's code carried as assembly where no SDK object matched), and 13 game bodies (main 8, modules 2, overlays 3) that are DECOMPILE-NOW when compiler-shaped and UNCERTAIN when they carry a hand-asm marker; both stay LEVERS in tools/lever_census.py until resolved."
+  "2026-09-09 (P36 T1b, second pass): the structural detector found 21 more in-function bodies the §265 lane had banked as raw asm inside C shells and no census had listed: 8 Sony libgs GsTMDfast* renderers in main (SDK-VERBATIM — Sony's code carried as assembly where no SDK object matched), and 13 game bodies (main 8, modules 2, overlays 3) that are DECOMPILE-NOW when compiler-shaped and UNCERTAIN when they carry a hand-asm marker; both stay LEVERS in tools/lever_census.py until resolved.",
+  "2026-12-26 (3.45 T36): the 22 scratchpad stack-switch trampolines (the binary ov_* rows) are C now, around the macros of include/spad_stack.h, and their rows are gone. The five file-scope bodies ratified above are Sony's, not hand-written game or libgcc code: start / __main / __do_global_dtors are NOHEAP.OBJ and md_MAIN_003's two are LIBPRESS VLC.OBJ (docs/evidence/3.45/t36/sdk_compare.txt), so they are SDK-VERBATIM. func_80020F34 is hand-written and the one PERMANENT-VERBATIM row."
  ],
  "generated": "P31 S75 from scratch:S75/triage/taxonomy.json; in-function rows P36 T1b (2026-09-09) from tools/lever_census.py --sites",
  "rows": [
@@ -20,500 +21,60 @@
    "fn": "__do_global_dtors",
    "addr": "0x80010110",
    "nins": 26,
-   "cls": "CRT-LIBGCC",
-   "disposition": "PERMANENT-VERBATIM",
+   "cls": "SDK-ASM",
+   "disposition": "SDK-VERBATIM",
    "unit_entry": "__do_global_dtors",
    "unit_nins": 26,
    "path": "src/boot.c",
-   "why": "libgcc2.c C compiled -O2 inside the -O0 boot TU (per src comment); gcc-2.7.2 has no per-function opt level"
+   "why": "Sony's startup object NOHEAP.OBJ (__do_global_dtors), the same file on the PsyQ 4.0 disc and in 4.6; every instruction equal with relocated fields masked: docs/evidence/3.45/t36/sdk_compare.txt"
   },
   {
    "binary": "main",
    "fn": "__main",
    "addr": "0x800100a0",
    "nins": 28,
-   "cls": "CRT-LIBGCC",
-   "disposition": "PERMANENT-VERBATIM",
+   "cls": "SDK-ASM",
+   "disposition": "SDK-VERBATIM",
    "unit_entry": "__main",
    "unit_nins": 28,
    "path": "src/boot.c",
-   "why": "libgcc2.c C compiled -O2 inside the -O0 boot TU (per src comment); gcc-2.7.2 has no per-function opt level"
+   "why": "Sony's startup object NOHEAP.OBJ (__main), the same file on the PsyQ 4.0 disc and in 4.6; every instruction equal with relocated fields masked: docs/evidence/3.45/t36/sdk_compare.txt"
   },
   {
    "binary": "main",
    "fn": "start",
    "addr": "0x80010000",
    "nins": 40,
-   "cls": "CRT-ASM",
-   "disposition": "PERMANENT-VERBATIM",
+   "cls": "SDK-ASM",
+   "disposition": "SDK-VERBATIM",
    "unit_entry": "start",
    "unit_nins": 40,
    "path": "src/boot.c",
-   "why": "crt0: `addi` (trapping add), break 1, $gp load; splat Handwritten"
+   "why": "Sony's startup object NOHEAP.OBJ (__SN_ENTRY_POINT), the same file on the PsyQ 4.0 disc and in 4.6; every instruction equal with relocated fields masked: docs/evidence/3.45/t36/sdk_compare.txt"
   },
   {
    "binary": "md_MAIN_003",
    "fn": "func_800D3204",
    "addr": "0x800d3204",
    "nins": 12,
-   "cls": "GAME-ASM",
-   "disposition": "PERMANENT-VERBATIM",
+   "cls": "SDK-ASM",
+   "disposition": "SDK-VERBATIM",
    "unit_entry": "func_800D3204",
    "unit_nins": 12,
    "path": "src/md_MAIN_003/md_MAIN_003_jr_800D1E18.c",
-   "why": "`addi $at,$a0,-1` — hand-written"
+   "why": "Sony's LIBPRESS VLC.OBJ of PsyQ 4.0 (DecDCTvlcSize); every instruction equal with relocated fields masked: docs/evidence/3.45/t36/sdk_compare.txt"
   },
   {
    "binary": "md_MAIN_003",
    "fn": "func_800D3234",
    "addr": "0x800d3234",
    "nins": 208,
-   "cls": "GAME-ASM",
-   "disposition": "PERMANENT-VERBATIM",
+   "cls": "SDK-ASM",
+   "disposition": "SDK-VERBATIM",
    "unit_entry": "func_800D3234",
    "unit_nins": 208,
    "path": "src/md_MAIN_003/md_MAIN_003_jr_800D1E18.c",
-   "why": "`add`/`addi` (trapping) arithmetic throughout, no frame, $at use — hand-written (MDEC-side)"
-  },
-  {
-   "binary": "ov_*",
-   "fn": "func_801285E4",
-   "addr": "0x801285e4",
-   "nins": 37,
-   "cls": "GAME-ASM",
-   "disposition": "PERMANENT-VERBATIM",
-   "form": "in-function",
-   "unit_entry": "func_801285E4",
-   "unit_nins": 37,
-   "path": "src/shared/ov/func_801285E4.h",
-   "copies": {
-    "private_tus": 0,
-    "shared_header": "src/shared/ov/func_801285E4.h",
-    "binaries": 141,
-    "distinct_h_exact": 134
-   },
-   "why": "scratchpad stack-switch trampoline: saves $sp at 0x1F8003FC and runs its callee on the scratchpad stack (`sw $sp,0($t0)` / `addu $sp,$t0,$zero`) — no compiler emits it; hand-written; bytes vary per overlay (each copy wraps its own callee)",
-   "ratified": "2026-09-09 (P36 T1b; Drew: confirmed per the recommendation)"
-  },
-  {
-   "binary": "ov_*",
-   "fn": "func_80128678",
-   "addr": "0x80128678",
-   "nins": 39,
-   "cls": "GAME-ASM",
-   "disposition": "PERMANENT-VERBATIM",
-   "form": "in-function",
-   "unit_entry": "func_80128678",
-   "unit_nins": 39,
-   "path": "src/shared/ov/func_80128678.h",
-   "copies": {
-    "private_tus": 0,
-    "shared_header": "src/shared/ov/func_80128678.h",
-    "binaries": 141,
-    "distinct_h_exact": 1
-   },
-   "why": "scratchpad stack-switch trampoline: saves $sp at 0x1F8003FC and runs its callee on the scratchpad stack (`sw $sp,0($t0)` / `addu $sp,$t0,$zero`) — no compiler emits it; hand-written; byte-identical fleet-wide",
-   "ratified": "2026-09-09 (P36 T1b; Drew: confirmed per the recommendation)"
-  },
-  {
-   "binary": "ov_*",
-   "fn": "func_80128714",
-   "addr": "0x80128714",
-   "nins": 41,
-   "cls": "GAME-ASM",
-   "disposition": "PERMANENT-VERBATIM",
-   "form": "in-function",
-   "unit_entry": "func_80128714",
-   "unit_nins": 41,
-   "path": "src/shared/ov/func_80128714.h",
-   "copies": {
-    "private_tus": 0,
-    "shared_header": "src/shared/ov/func_80128714.h",
-    "binaries": 141,
-    "distinct_h_exact": 134
-   },
-   "why": "scratchpad stack-switch trampoline: saves $sp at 0x1F8003FC and runs its callee on the scratchpad stack (`sw $sp,0($t0)` / `addu $sp,$t0,$zero`) — no compiler emits it; hand-written; bytes vary per overlay (each copy wraps its own callee)",
-   "ratified": "2026-09-09 (P36 T1b; Drew: confirmed per the recommendation)"
-  },
-  {
-   "binary": "ov_*",
-   "fn": "func_8014607C",
-   "addr": "0x8014607c",
-   "nins": 43,
-   "cls": "GAME-ASM",
-   "disposition": "PERMANENT-VERBATIM",
-   "form": "in-function",
-   "unit_entry": "func_8014607C",
-   "unit_nins": 43,
-   "path": "src/shared/ov/func_8014607C.h",
-   "copies": {
-    "private_tus": 0,
-    "shared_header": "src/shared/ov/func_8014607C.h",
-    "binaries": 141,
-    "distinct_h_exact": 134
-   },
-   "why": "scratchpad stack-switch trampoline: saves $sp at 0x1F8003FC and runs its callee on the scratchpad stack (`sw $sp,0($t0)` / `addu $sp,$t0,$zero`) — no compiler emits it; hand-written; bytes vary per overlay (each copy wraps its own callee)",
-   "ratified": "2026-09-09 (P36 T1b; Drew: confirmed per the recommendation)"
-  },
-  {
-   "binary": "ov_*",
-   "fn": "func_8014CCB4",
-   "addr": "0x8014ccb4",
-   "nins": 22,
-   "cls": "GAME-ASM",
-   "disposition": "PERMANENT-VERBATIM",
-   "form": "in-function",
-   "unit_entry": "func_8014CCB4",
-   "unit_nins": 22,
-   "path": "src/shared/ov/func_8014CCB4.h",
-   "copies": {
-    "private_tus": 0,
-    "shared_header": "src/shared/ov/func_8014CCB4.h",
-    "binaries": 141,
-    "distinct_h_exact": 134
-   },
-   "why": "scratchpad stack-switch trampoline: saves $sp at 0x1F8003FC and runs its callee on the scratchpad stack (`sw $sp,0($t0)` / `addu $sp,$t0,$zero`) — no compiler emits it; hand-written; bytes vary per overlay (each copy wraps its own callee)",
-   "ratified": "2026-09-09 (P36 T1b; Drew: confirmed per the recommendation)"
-  },
-  {
-   "binary": "ov_*",
-   "fn": "func_8014D04C",
-   "addr": "0x8014d04c",
-   "nins": 22,
-   "cls": "GAME-ASM",
-   "disposition": "PERMANENT-VERBATIM",
-   "form": "in-function",
-   "unit_entry": "func_8014D04C",
-   "unit_nins": 22,
-   "path": "src/shared/ov/func_8014D04C.h",
-   "copies": {
-    "private_tus": 0,
-    "shared_header": "src/shared/ov/func_8014D04C.h",
-    "binaries": 141,
-    "distinct_h_exact": 134
-   },
-   "why": "scratchpad stack-switch trampoline: saves $sp at 0x1F8003FC and runs its callee on the scratchpad stack (`sw $sp,0($t0)` / `addu $sp,$t0,$zero`) — no compiler emits it; hand-written; bytes vary per overlay (each copy wraps its own callee)",
-   "ratified": "2026-09-09 (P36 T1b; Drew: confirmed per the recommendation)"
-  },
-  {
-   "binary": "ov_*",
-   "fn": "func_8014D3E0",
-   "addr": "0x8014d3e0",
-   "nins": 22,
-   "cls": "GAME-ASM",
-   "disposition": "PERMANENT-VERBATIM",
-   "form": "in-function",
-   "unit_entry": "func_8014D3E0",
-   "unit_nins": 22,
-   "path": "src/shared/ov/func_8014D3E0.h",
-   "copies": {
-    "private_tus": 0,
-    "shared_header": "src/shared/ov/func_8014D3E0.h",
-    "binaries": 141,
-    "distinct_h_exact": 134
-   },
-   "why": "scratchpad stack-switch trampoline: saves $sp at 0x1F8003FC and runs its callee on the scratchpad stack (`sw $sp,0($t0)` / `addu $sp,$t0,$zero`) — no compiler emits it; hand-written; bytes vary per overlay (each copy wraps its own callee)",
-   "ratified": "2026-09-09 (P36 T1b; Drew: confirmed per the recommendation)"
-  },
-  {
-   "binary": "ov_*",
-   "fn": "func_8014D738",
-   "addr": "0x8014d738",
-   "nins": 22,
-   "cls": "GAME-ASM",
-   "disposition": "PERMANENT-VERBATIM",
-   "form": "in-function",
-   "unit_entry": "func_8014D738",
-   "unit_nins": 22,
-   "path": "src/shared/ov/func_8014D738.h",
-   "copies": {
-    "private_tus": 0,
-    "shared_header": "src/shared/ov/func_8014D738.h",
-    "binaries": 141,
-    "distinct_h_exact": 134
-   },
-   "why": "scratchpad stack-switch trampoline: saves $sp at 0x1F8003FC and runs its callee on the scratchpad stack (`sw $sp,0($t0)` / `addu $sp,$t0,$zero`) — no compiler emits it; hand-written; bytes vary per overlay (each copy wraps its own callee)",
-   "ratified": "2026-09-09 (P36 T1b; Drew: confirmed per the recommendation)"
-  },
-  {
-   "binary": "ov_*",
-   "fn": "func_8014DF3C",
-   "addr": "0x8014df3c",
-   "nins": 22,
-   "cls": "GAME-ASM",
-   "disposition": "PERMANENT-VERBATIM",
-   "form": "in-function",
-   "unit_entry": "func_8014DF3C",
-   "unit_nins": 22,
-   "path": "src/shared/ov/func_8014DF3C.h",
-   "copies": {
-    "private_tus": 0,
-    "shared_header": "src/shared/ov/func_8014DF3C.h",
-    "binaries": 141,
-    "distinct_h_exact": 134
-   },
-   "why": "scratchpad stack-switch trampoline: saves $sp at 0x1F8003FC and runs its callee on the scratchpad stack (`sw $sp,0($t0)` / `addu $sp,$t0,$zero`) — no compiler emits it; hand-written; bytes vary per overlay (each copy wraps its own callee)",
-   "ratified": "2026-09-09 (P36 T1b; Drew: confirmed per the recommendation)"
-  },
-  {
-   "binary": "ov_*",
-   "fn": "func_8014E434",
-   "addr": "0x8014e434",
-   "nins": 22,
-   "cls": "GAME-ASM",
-   "disposition": "PERMANENT-VERBATIM",
-   "form": "in-function",
-   "unit_entry": "func_8014E434",
-   "unit_nins": 22,
-   "path": "src/shared/ov/func_8014E434.h",
-   "copies": {
-    "private_tus": 0,
-    "shared_header": "src/shared/ov/func_8014E434.h",
-    "binaries": 141,
-    "distinct_h_exact": 134
-   },
-   "why": "scratchpad stack-switch trampoline: saves $sp at 0x1F8003FC and runs its callee on the scratchpad stack (`sw $sp,0($t0)` / `addu $sp,$t0,$zero`) — no compiler emits it; hand-written; bytes vary per overlay (each copy wraps its own callee)",
-   "ratified": "2026-09-09 (P36 T1b; Drew: confirmed per the recommendation)"
-  },
-  {
-   "binary": "ov_*",
-   "fn": "func_8014E6A0",
-   "addr": "0x8014e6a0",
-   "nins": 22,
-   "cls": "GAME-ASM",
-   "disposition": "PERMANENT-VERBATIM",
-   "form": "in-function",
-   "unit_entry": "func_8014E6A0",
-   "unit_nins": 22,
-   "path": "src/shared/ov/func_8014E6A0.h",
-   "copies": {
-    "private_tus": 0,
-    "shared_header": "src/shared/ov/func_8014E6A0.h",
-    "binaries": 141,
-    "distinct_h_exact": 134
-   },
-   "why": "scratchpad stack-switch trampoline: saves $sp at 0x1F8003FC and runs its callee on the scratchpad stack (`sw $sp,0($t0)` / `addu $sp,$t0,$zero`) — no compiler emits it; hand-written; bytes vary per overlay (each copy wraps its own callee)",
-   "ratified": "2026-09-09 (P36 T1b; Drew: confirmed per the recommendation)"
-  },
-  {
-   "binary": "ov_*",
-   "fn": "func_8014E934",
-   "addr": "0x8014e934",
-   "nins": 22,
-   "cls": "GAME-ASM",
-   "disposition": "PERMANENT-VERBATIM",
-   "form": "in-function",
-   "unit_entry": "func_8014E934",
-   "unit_nins": 22,
-   "path": "src/shared/ov/func_8014E934.h",
-   "copies": {
-    "private_tus": 0,
-    "shared_header": "src/shared/ov/func_8014E934.h",
-    "binaries": 141,
-    "distinct_h_exact": 134
-   },
-   "why": "scratchpad stack-switch trampoline: saves $sp at 0x1F8003FC and runs its callee on the scratchpad stack (`sw $sp,0($t0)` / `addu $sp,$t0,$zero`) — no compiler emits it; hand-written; bytes vary per overlay (each copy wraps its own callee)",
-   "ratified": "2026-09-09 (P36 T1b; Drew: confirmed per the recommendation)"
-  },
-  {
-   "binary": "ov_*",
-   "fn": "func_8014ED28",
-   "addr": "0x8014ed28",
-   "nins": 22,
-   "cls": "GAME-ASM",
-   "disposition": "PERMANENT-VERBATIM",
-   "form": "in-function",
-   "unit_entry": "func_8014ED28",
-   "unit_nins": 22,
-   "path": "src/shared/ov/func_8014ED28.h",
-   "copies": {
-    "private_tus": 0,
-    "shared_header": "src/shared/ov/func_8014ED28.h",
-    "binaries": 141,
-    "distinct_h_exact": 134
-   },
-   "why": "scratchpad stack-switch trampoline: saves $sp at 0x1F8003FC and runs its callee on the scratchpad stack (`sw $sp,0($t0)` / `addu $sp,$t0,$zero`) — no compiler emits it; hand-written; bytes vary per overlay (each copy wraps its own callee)",
-   "ratified": "2026-09-09 (P36 T1b; Drew: confirmed per the recommendation)"
-  },
-  {
-   "binary": "ov_*",
-   "fn": "func_8014F1F4",
-   "addr": "0x8014f1f4",
-   "nins": 22,
-   "cls": "GAME-ASM",
-   "disposition": "PERMANENT-VERBATIM",
-   "form": "in-function",
-   "unit_entry": "func_8014F1F4",
-   "unit_nins": 22,
-   "path": "src/shared/ov/func_8014F1F4.h",
-   "copies": {
-    "private_tus": 0,
-    "shared_header": "src/shared/ov/func_8014F1F4.h",
-    "binaries": 141,
-    "distinct_h_exact": 134
-   },
-   "why": "scratchpad stack-switch trampoline: saves $sp at 0x1F8003FC and runs its callee on the scratchpad stack (`sw $sp,0($t0)` / `addu $sp,$t0,$zero`) — no compiler emits it; hand-written; bytes vary per overlay (each copy wraps its own callee)",
-   "ratified": "2026-09-09 (P36 T1b; Drew: confirmed per the recommendation)"
-  },
-  {
-   "binary": "ov_*",
-   "fn": "func_8014F468",
-   "addr": "0x8014f468",
-   "nins": 22,
-   "cls": "GAME-ASM",
-   "disposition": "PERMANENT-VERBATIM",
-   "form": "in-function",
-   "unit_entry": "func_8014F468",
-   "unit_nins": 22,
-   "path": "src/shared/ov/func_8014F468.h",
-   "copies": {
-    "private_tus": 0,
-    "shared_header": "src/shared/ov/func_8014F468.h",
-    "binaries": 141,
-    "distinct_h_exact": 134
-   },
-   "why": "scratchpad stack-switch trampoline: saves $sp at 0x1F8003FC and runs its callee on the scratchpad stack (`sw $sp,0($t0)` / `addu $sp,$t0,$zero`) — no compiler emits it; hand-written; bytes vary per overlay (each copy wraps its own callee)",
-   "ratified": "2026-09-09 (P36 T1b; Drew: confirmed per the recommendation)"
-  },
-  {
-   "binary": "ov_*",
-   "fn": "func_8014F6F4",
-   "addr": "0x8014f6f4",
-   "nins": 22,
-   "cls": "GAME-ASM",
-   "disposition": "PERMANENT-VERBATIM",
-   "form": "in-function",
-   "unit_entry": "func_8014F6F4",
-   "unit_nins": 22,
-   "path": "src/shared/ov/func_8014F6F4.h",
-   "copies": {
-    "private_tus": 0,
-    "shared_header": "src/shared/ov/func_8014F6F4.h",
-    "binaries": 141,
-    "distinct_h_exact": 134
-   },
-   "why": "scratchpad stack-switch trampoline: saves $sp at 0x1F8003FC and runs its callee on the scratchpad stack (`sw $sp,0($t0)` / `addu $sp,$t0,$zero`) — no compiler emits it; hand-written; bytes vary per overlay (each copy wraps its own callee)",
-   "ratified": "2026-09-09 (P36 T1b; Drew: confirmed per the recommendation)"
-  },
-  {
-   "binary": "ov_*",
-   "fn": "func_8014FA04",
-   "addr": "0x8014fa04",
-   "nins": 27,
-   "cls": "GAME-ASM",
-   "disposition": "PERMANENT-VERBATIM",
-   "form": "in-function",
-   "unit_entry": "func_8014FA04",
-   "unit_nins": 27,
-   "path": "src/shared/ov/func_8014FA04.h",
-   "copies": {
-    "private_tus": 0,
-    "shared_header": "src/shared/ov/func_8014FA04.h",
-    "binaries": 141,
-    "distinct_h_exact": 134
-   },
-   "why": "scratchpad stack-switch trampoline: saves $sp at 0x1F8003FC and runs its callee on the scratchpad stack (`sw $sp,0($t0)` / `addu $sp,$t0,$zero`) — no compiler emits it; hand-written; bytes vary per overlay (each copy wraps its own callee)",
-   "ratified": "2026-09-09 (P36 T1b; Drew: confirmed per the recommendation)"
-  },
-  {
-   "binary": "ov_*",
-   "fn": "func_8014FBC0",
-   "addr": "0x8014fbc0",
-   "nins": 22,
-   "cls": "GAME-ASM",
-   "disposition": "PERMANENT-VERBATIM",
-   "form": "in-function",
-   "unit_entry": "func_8014FBC0",
-   "unit_nins": 22,
-   "path": "src/shared/ov/func_8014FBC0.h",
-   "copies": {
-    "private_tus": 0,
-    "shared_header": "src/shared/ov/func_8014FBC0.h",
-    "binaries": 141,
-    "distinct_h_exact": 134
-   },
-   "why": "scratchpad stack-switch trampoline: saves $sp at 0x1F8003FC and runs its callee on the scratchpad stack (`sw $sp,0($t0)` / `addu $sp,$t0,$zero`) — no compiler emits it; hand-written; bytes vary per overlay (each copy wraps its own callee)",
-   "ratified": "2026-09-09 (P36 T1b; Drew: confirmed per the recommendation)"
-  },
-  {
-   "binary": "ov_*",
-   "fn": "func_8014FCFC",
-   "addr": "0x8014fcfc",
-   "nins": 22,
-   "cls": "GAME-ASM",
-   "disposition": "PERMANENT-VERBATIM",
-   "form": "in-function",
-   "unit_entry": "func_8014FCFC",
-   "unit_nins": 22,
-   "path": "src/shared/ov/func_8014FCFC.h",
-   "copies": {
-    "private_tus": 0,
-    "shared_header": "src/shared/ov/func_8014FCFC.h",
-    "binaries": 141,
-    "distinct_h_exact": 134
-   },
-   "why": "scratchpad stack-switch trampoline: saves $sp at 0x1F8003FC and runs its callee on the scratchpad stack (`sw $sp,0($t0)` / `addu $sp,$t0,$zero`) — no compiler emits it; hand-written; bytes vary per overlay (each copy wraps its own callee)",
-   "ratified": "2026-09-09 (P36 T1b; Drew: confirmed per the recommendation)"
-  },
-  {
-   "binary": "ov_*",
-   "fn": "func_80150480",
-   "addr": "0x80150480",
-   "nins": 22,
-   "cls": "GAME-ASM",
-   "disposition": "PERMANENT-VERBATIM",
-   "form": "in-function",
-   "unit_entry": "func_80150480",
-   "unit_nins": 22,
-   "path": "src/shared/ov/func_80150480.h",
-   "copies": {
-    "private_tus": 0,
-    "shared_header": "src/shared/ov/func_80150480.h",
-    "binaries": 141,
-    "distinct_h_exact": 134
-   },
-   "why": "scratchpad stack-switch trampoline: saves $sp at 0x1F8003FC and runs its callee on the scratchpad stack (`sw $sp,0($t0)` / `addu $sp,$t0,$zero`) — no compiler emits it; hand-written; bytes vary per overlay (each copy wraps its own callee)",
-   "ratified": "2026-09-09 (P36 T1b; Drew: confirmed per the recommendation)"
-  },
-  {
-   "binary": "ov_*",
-   "fn": "func_80150A70",
-   "addr": "0x80150a70",
-   "nins": 46,
-   "cls": "GAME-ASM",
-   "disposition": "PERMANENT-VERBATIM",
-   "form": "in-function",
-   "unit_entry": "func_80150A70",
-   "unit_nins": 46,
-   "path": "src/shared/ov/func_80150A70.h",
-   "copies": {
-    "private_tus": 0,
-    "shared_header": "src/shared/ov/func_80150A70.h",
-    "binaries": 141,
-    "distinct_h_exact": 134
-   },
-   "why": "scratchpad stack-switch trampoline: saves $sp at 0x1F8003FC and runs its callee on the scratchpad stack (`sw $sp,0($t0)` / `addu $sp,$t0,$zero`) — no compiler emits it; hand-written; bytes vary per overlay (each copy wraps its own callee)",
-   "ratified": "2026-09-09 (P36 T1b; Drew: confirmed per the recommendation)"
-  },
-  {
-   "binary": "ov_*",
-   "fn": "func_80155FF8",
-   "addr": "0x80155ff8",
-   "nins": 19,
-   "cls": "GAME-ASM",
-   "disposition": "PERMANENT-VERBATIM",
-   "form": "in-function",
-   "unit_entry": "func_80155FF8",
-   "unit_nins": 19,
-   "path": "src/shared/ov/func_80155FF8.h",
-   "copies": {
-    "private_tus": 0,
-    "shared_header": "src/shared/ov/func_80155FF8.h",
-    "binaries": 141,
-    "distinct_h_exact": 1
-   },
-   "why": "scratchpad stack-switch trampoline: saves $sp at 0x1F8003FC and runs its callee on the scratchpad stack (`sw $sp,0($t0)` / `addu $sp,$t0,$zero`) — no compiler emits it; hand-written; byte-identical fleet-wide",
-   "ratified": "2026-09-09 (P36 T1b; Drew: confirmed per the recommendation)"
+   "why": "Sony's LIBPRESS VLC.OBJ of PsyQ 4.0 (DecDCTvlc); every instruction equal with relocated fields masked: docs/evidence/3.45/t36/sdk_compare.txt"
   },
   {
    "binary": "main",
@@ -632,14 +193,14 @@
    "fn": "func_80020F34",
    "addr": "0x80020f34",
    "nins": 53,
-   "cls": "GAME-C",
-   "disposition": "DECOMPILE-NOW",
+   "cls": "GAME-ASM",
+   "disposition": "PERMANENT-VERBATIM",
    "form": "in-function",
    "unit_entry": "func_80020F34",
    "unit_nins": 53,
    "path": "src/800.c",
-   "why": "in-function §265 body with a compiler-shaped prologue and no hand-asm marker — a function never decompiled; a Phase-36 residue (Drew: everything short of Sony objects and the original hand asm must be C)",
-   "ratified": "2026-09-09 (P36 T1b: listed by the structural detector; SDK rows and the DECOMPILE/UNCERTAIN split are the proposal for Drew)"
+   "why": "hand-written GTE code (wall `hand-asm` of config/lever_walls.tsv; 3.40 T8): no frame, fixed $t0-$t6 roles over 3 passes, loads hand-placed in the gpf..mfc2 GTE latency window; gcc does not emit it",
+   "ratified": "2026-12-26 (3.45 T36)"
   }
  ]
 }

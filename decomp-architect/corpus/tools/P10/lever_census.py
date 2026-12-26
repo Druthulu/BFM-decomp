@@ -20,7 +20,9 @@ WHAT A LEVER IS (Drew, gate 1 of Phase 36): any construct that exists only to fo
     E  asm-label aliases    `extern T name(...) __asm__("symbol");` — deferred to the types phase (censused, not a Phase-36 lever)
     F  builtins             `__builtin_memcpy`, `__builtin_abs` — deferred (censused)
     G  attributes           `__attribute__((...))` — deferred (censused)
-NOT levers (excluded by the manifest, never by a regex): the five hand-written 1998 assembly routines of config/verbatim_manifest.json.
+NOT levers: the routines config/verbatim_manifest.json lists as hand assembly (PERMANENT-VERBATIM) or Sony's (SDK-VERBATIM), excluded by the
+manifest, never by a regex; and the uses of the macros defined in include/spad_stack.h (kind spad-stack: the original runs a callee on a
+scratchpad stack, and C cannot name $sp). An inline $sp write, or a macro defined anywhere else, stays a lever.
 
 HOW IT COUNTS (R32/R33). Function bodies come from share_census.scan_text (the masked-text scanner the S1 gate trusts): comments
 become spaces, dead `#if 0` halves and `#define ... \\` continuation blocks are blanked, line numbers hold. Over the masked LIVE text
@@ -116,14 +118,15 @@ BUILTIN_KW = re.compile(r"__builtin_\w+")
 ATTR_KW = re.compile(r"__attribute__")
 TOKEN_CLASSES = {"asm": ASM_KW, "register": REGISTER_KW, "volatile": VOLATILE_KW, "builtin": BUILTIN_KW, "attribute": ATTR_KW}
 STRLIT = re.compile(r'"(?:\\.|[^"\\\n])*"')
-SHARED_STR_PART = re.compile(r"SHARED_STR\(\s*(\w+)\s*\)")
 MIPS_REG_NAMES = {"zero", "at", "v0", "v1", "a0", "a1", "a2", "a3", "t0", "t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8", "t9",
                   "s0", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "k0", "k1", "gp", "sp", "fp", "ra"}
 GTE_MNEMONICS = {"lwc2", "swc2", "mtc2", "mfc2", "ctc2", "cfc2", "cop2", "rtps", "rtpt", "nclip", "ncds", "nccs", "ncdt", "ncct",
                  "ncs", "nct", "cdp", "cc", "dpcs", "dpct", "dpcl", "intpl", "sqr", "op", "gpf", "gpl", "avsz3", "avsz4", "mvmva"}
 FAKE_MARK = "!FAKE:"
 C_FAKE_RX = re.compile(r"while\s*\(\s*0\s*\)|!FAKE:\s*(?:do-while|dead-init)")
-NON_LEVER_KINDS = {"gte", "verbatim-body", "gte-unsigned"}   # Sony's coprocessor idiom; a manifest-listed hand-asm routine — censused, never a lever
+SPAD_HEADER = "include/spad_stack.h"                 # the scratchpad stack switch: its macros are the only spelling of kind SPAD_KIND
+SPAD_KIND = "spad-stack"
+NON_LEVER_KINDS = {"gte", "verbatim-body", "gte-unsigned", SPAD_KIND}   # Sony's coprocessor idiom; a manifest-listed asm routine; the stack switch — censused, never a lever
 # Attribution (3.41 T6; was the P36 S105 scratch script scratch:P36/s105/attribution_check.py, temp): every counted class A/B site's
 # `// !FAKE:` text names the pass/instrument that judged it. One named form per phase that wrote markers; never a catch-all.
 INSTRUMENT_FORMS = (
@@ -235,11 +238,6 @@ def classify_asm_body(inner):
     while i < n:
         if s[i] in " \t\r\n":
             i += 1
-            continue
-        p = SHARED_STR_PART.match(s, i)                        # `SHARED_STR(SHARED_SLOT)` between literals (T7 trampoline headers)
-        if p:
-            tmpl_parts.append(p.group(1))
-            i = p.end()
             continue
         m = STRLIT.match(s, i)
         if not m:
@@ -455,7 +453,7 @@ def global_asm_macros(files):
     """name -> kind for every asm-bearing #define in the tree plus the GTE header and the prelude: a USE of a macro defined in another
     file (the prelude's ENGINE_SHB in a shared header; a unit's SHB in a header it includes) was invisible to the census, which only
     knew a file's own definitions — 7 launder levers uncounted, three live SHB definitions judged dead (the oracle refused). Kinds
-    disagreeing across definitions resolve to the majority."""
+    disagreeing across definitions resolve to the majority; SPAD_HEADER's macros are SPAD_KIND only while no other file defines the name."""
     kinds = collections.defaultdict(collections.Counter)
     for rel in list(files) + [GTE_HEADER_DEFAULT, PRELUDE]:
         p = REPO / rel
@@ -468,7 +466,14 @@ def global_asm_macros(files):
             k = macro_kind(body)
             if k:
                 kinds[name][k] += 1
-    return {n: c.most_common(1)[0][0] for n, c in kinds.items()}
+    out = {n: c.most_common(1)[0][0] for n, c in kinds.items()}
+    p = REPO / SPAD_HEADER
+    if p.exists():
+        for (l0, l1, name, body) in define_blocks(p.read_text(errors="surrogateescape")):
+            k = macro_kind(body)
+            if k:
+                out.setdefault(name, SPAD_KIND)
+    return out
 
 
 PRELUDE = "src/shared/engine_prelude.h"
@@ -1028,7 +1033,7 @@ def run_census(jobs, use_cache=True, out_dir=OUT_DIR_DEFAULT, want_sites=False, 
     verb = {(r["binary"], int(r["addr"], 16)) for r in rows
             if r.get("addr") and r["binary"] != "ov_*" and r.get("disposition") in ("PERMANENT-VERBATIM", "SDK-VERBATIM")}
     # the in-function rows: fn -> disposition (binary "ov_*" = every overlay and the shared headers)
-    # PERMANENT-VERBATIM (the original's hand asm) and SDK-VERBATIM (Sony's code carried as asm where no SDK object matched) are
+    # PERMANENT-VERBATIM (the original's hand asm) and SDK-VERBATIM (Sony's code carried as asm) are
     # not the project's C and not levers; every other disposition (DECOMPILE-*, UNCERTAIN, UNLISTED) is a lever until resolved
     perm_in_fn = {r["fn"] for r in rows if r.get("form") == "in-function" and r.get("disposition") in ("PERMANENT-VERBATIM", "SDK-VERBATIM")}
     listed_in_fn = {r["fn"]: r.get("disposition") for r in rows if r.get("form") == "in-function"}
@@ -1095,7 +1100,7 @@ def run_census(jobs, use_cache=True, out_dir=OUT_DIR_DEFAULT, want_sites=False, 
                     if gm.group(1) in vnames:
                         vfn = gm.group(1)
                         break
-            if s["fn"] in vnames or vfn:
+            if (s["fn"] in vnames or vfn) and not (s["kind"] == "asm-body" and s["fn"] in perm_in_fn):   # that one is counted below
                 verbatim_sites += 1
                 verbatim_fns.add((rel, s["fn"] or vfn))
                 continue
@@ -1191,8 +1196,12 @@ def run_census(jobs, use_cache=True, out_dir=OUT_DIR_DEFAULT, want_sites=False, 
                                   unlisted_routines=sorted({f"{s['fn']}:{s['disposition']}" for s in sites if s["kind"] == "asm-body"}),
                                   unlisted_sites=sum(1 for s in sites if s["kind"] == "asm-body"),
                                   what="whole routines written in assembly inside a C shell (the §265 lane's in-function form): the manifest's "
-                                       "PERMANENT-VERBATIM rows are hand asm and not levers; an asm-body the manifest does not list as permanent "
+                                       "PERMANENT-VERBATIM (hand asm) and SDK-VERBATIM (Sony's) rows are not levers; an asm-body it lists otherwise or not at all "
                                        "stays a lever (unlisted_routines names them with their disposition)"),
+        spad_stack=dict(sites=sum(1 for s in sites if s["kind"] == SPAD_KIND),
+                        routines=len({os.path.basename(s["tu"]).split(".")[0] if s["fn"] == "SHARED_FN" else s["fn"]
+                                      for s in sites if s["kind"] == SPAD_KIND}),
+                        what="uses of the scratchpad stack-switch macros (include/spad_stack.h) in C functions: $sp has no C spelling; not levers"),
         gte_levers=dict(sites=sum(1 for s in sites if s["kind"] == GTE_LEVER_KIND),
                         marked=sum(1 for s in sites if s["kind"] == GTE_LEVER_KIND and s["marked"]),
                         unmarked=sum(1 for s in sites if s["kind"] == GTE_LEVER_KIND and not s["marked"]),
@@ -1292,8 +1301,10 @@ def render(s):
     p = s["pins"]
     L.append(f"  pins: {p['sites']:,} · $0 {p['zero']:,} · $sp {p['sp']} · with initializer {p['init']:,} · volatile-qualified "
              f"{p['volatile_qualified']} · bare-name {p['bare_name']} · spellings {p['spelling']}")
+    ss = s["spad_stack"]
+    L.append(f"  scratchpad stack-switch macro uses ({SPAD_HEADER}, NOT levers): {ss['sites']:,} sites in {ss['routines']} C functions")
     vb = s["verbatim_in_function"]
-    L.append(f"  whole-body asm routines in C shells, manifest PERMANENT (hand asm, NOT levers): {vb['routines']} routines · {vb['sites']:,} sites "
+    L.append(f"  whole-body asm routines in C shells, manifest PERMANENT or SDK (NOT levers): {vb['routines']} routines · {vb['sites']:,} sites "
              f"({vb['private_copies']:,} private copies + {vb['shared_headers']} shared headers); asm-bodies NOT permanent (levers): "
              f"{vb['unlisted_sites']} site(s) {vb['unlisted_routines']}")
     L.append(f"  asm kinds: {s['asm']['kinds']}")
@@ -1737,6 +1748,16 @@ def selftest():
            hd.views("include/game.h", "D_1") != [("src/A/a.c", True), ("src/B/b.c", False)] or \
            hd.views("src/A/A.h", "f") != [("src/A/a.c", False)]:
             print(f"selftest: header includers {dict(gt)}, users {hd.uses}"); ok = False
+    # 3.45 T36: a use of a macro defined in SPAD_HEADER is spad-stack, no lever; the same $sp write inline, or in a macro another file defines, is one
+    sw = '__asm__ volatile("addiu $sp, $sp, 4\\n\\tlw $sp, 0($sp)" : : : "memory")'
+    use = "void f(void) {\n    g();\n    LEAVE();\n}\n"
+    with fixture_tree({SPAD_HEADER: f"#define LEAVE() {sw}\n", "src/A/a.c": use, "src/A/b.c": f"void f(void) {{\n    g();\n    {sw};\n}}\n",
+                       "src/A/c.c": f"#define LEAVE() {sw}\n{use}"}):
+        kinds_of = lambda f, g: [s["kind"] for s in walk_file((REPO / f).read_text(), f, False, global_names=g)["sites"] if s["cls"] == "B"]
+        g1, g2 = global_asm_macros(["src/A/a.c", "src/A/b.c"]), global_asm_macros(["src/A/a.c", "src/A/c.c"])
+        sk = [kinds_of("src/A/a.c", g1), kinds_of("src/A/b.c", g1), kinds_of("src/A/c.c", g2), kinds_of("src/A/a.c", g2)]
+    if sk != [[SPAD_KIND], ["instruction"], ["instruction"], ["instruction"]] or SPAD_KIND not in NON_LEVER_KINDS or "instruction" in NON_LEVER_KINDS:
+        print(f"selftest: stack-switch macro / inline / own macro / name defined twice {sk}"); ok = False
     # 3.41 T6 attribution: a marker without an instrument fails; a P36-form and a 3.40-form marker pass
     al = {"src/fx/a.c": ["register s32 a __asm__(\"$4\"); // !FAKE: pin $4 — NEEDED (P36 rung B t8_tus2)",
                          "// !FAKE: launder — pass: 3.40 T11 crack G23; instrument: delever_search",

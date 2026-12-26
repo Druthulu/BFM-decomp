@@ -34,8 +34,8 @@
   "real_c_functions": 350531,
   "dedup_shared_of_real": 266600,
   "linked_psyq_objects": 1256,
-  "verbatim_asm_bodies": 27,
-  "sdk_verbatim_bodies": 8,
+  "verbatim_asm_bodies": 1,
+  "sdk_verbatim_bodies": 13,
   "include_asm_stubs": 0,
   "non_matching": 0,
   "matchable": 363678,
@@ -50,23 +50,27 @@
   "deferred_same_address_copies": 3,
   "levers": {
    "date": "2026-12-26",
-   "what": "compiler-forcing constructs left in the C: register pins + asm statements (the classes Phase 36 drives to 0; GTE coprocessor ops and whole-body hand-asm routines excluded), with the volatile/register qualifiers censused",
-   "sites": 1823,
+   "what": "compiler-forcing constructs left in the C: register pins + asm statements (the classes Phase 36 drives to 0; GTE coprocessor ops, the scratchpad stack-switch macros and whole-body asm routines excluded), with the volatile/register qualifiers censused",
+   "sites": 1822,
    "pins": 948,
-   "asm_statements": 875,
-   "bodies": 839,
-   "distinct_bodies": 418,
-   "marked_fake": 1823,
+   "asm_statements": 874,
+   "bodies": 838,
+   "distinct_bodies": 417,
+   "marked_fake": 1822,
    "unmarked": 0,
    "volatile_sites": 1054,
    "register_keyword_sites": 50,
    "gte_sites": 7563,
-   "hand_asm_routines_in_c_shells": 22,
-   "hand_asm_routine_sites": 22
+   "asm_routines_in_c_shells": {
+    "PERMANENT-VERBATIM": 1,
+    "SDK-VERBATIM": 8
+   },
+   "spad_stack_sites": 56,
+   "spad_stack_functions": 22
   },
   "types": {
    "date": "2026-12-26",
-   "head": "2f590e21b4",
+   "head": "9d37608a9c",
    "snapshot": "P38",
    "census": "cache/census/P38/type_census.json",
    "what": "the structs phases' counters: raw pointer-cast dereferences in four forms (P *(T*)(\u2026), I *(T*)ident, X ((T*)e)[i], M M2C_FIELD), struct definitions and their duplicate classes, lying call declarations, and the struct map's types",
@@ -105,13 +109,13 @@
    "lying_declarations": 0,
    "lying_callees": 0,
    "asm_label_aliases": 5546,
-   "multi_spelled_callees": 944,
+   "multi_spelled_callees": 945,
    "struct_map_types": 12722,
    "struct_map_explained_pct": 97.9,
    "check_casts": {
     "census": "cache/census/P38/residue_census.json",
     "date": "2026-12-26",
-    "head": "2f590e21b4",
+    "head": "9d37608a9c",
     "gate_line": "check-casts: raw P=85737 I=34752 X=7610 M=3468 (uncovered P=0 I=0 X=0 M=0); macros CAST_ALIAS=3214 CAST_SIGN=11006 CAST_WIDTH=7530 CAST_MISALIGNED=1935 CAST_NONSTRUCT=632 LOBU=12 LOH=20 HIH=49 LOHU=253 HIHU=31 LOW=120 LOWU=669 RET_AS=1502 KR_AS=2198 (unbacked 0); lying=0 (ledgered 0)",
     "what": "type_census --check-casts --residue: raw dereference sites per form, split into covered (a rung-S RESIDUAL(<cause>) ledger entry) and uncovered; reinterpret-macro sites KEPT (backed by a rung-S KEPT entry) and unbacked; lying declarations ledgered",
     "raw": {
@@ -187,6 +191,14 @@
    "delta": 6717,
    "cause": "lever_census --strict now reads its own words: 6,717 direct GTE coprocessor asm statements in function bodies (Sony's idiom spelled inline instead of as the header's macro call; kinds gte/gte-unsigned, incl. func_8013D9B0's 268 unsigned respellings) are asm statements outside the GTE header \u2014 the P36 headline (--check, 4,010) keeps its definition for the series' continuity",
    "command": "tools/lever_census.py --check --strict"
+  },
+  {
+   "date": "2026-12-26",
+   "phase": "3.45 T36",
+   "metric": "counts.verbatim_asm_bodies",
+   "delta": -26,
+   "cause": "the 22 scratchpad stack-switch trampolines became C around the macros of include/spad_stack.h; five bodies are Sony's (LIBPRESS VLC.OBJ, NOHEAP.OBJ of PsyQ 4.0) and moved to counts.sdk_verbatim_bodies (8 -> 13); func_80020F34 is listed PERMANENT-VERBATIM (hand-written GTE code) instead of DECOMPILE-NOW",
+   "command": "tools/verbatim_check.py --strict; docs/evidence/3.45/t36/sdk_compare.txt"
   }
  ],
  "per_binary": [

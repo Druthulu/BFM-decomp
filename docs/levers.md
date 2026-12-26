@@ -26,6 +26,7 @@ This project's C is full of them because bytes were the only thing being optimis
 | **B3** keep-alive | `__asm__("" : : "r"(x));` | keep a dead value live |
 | **B4** hand-placed instruction | `__asm__("addu %0,%1,$zero" …)` | emit exactly this instruction |
 | **B5** GTE op | `__asm__("lwc2 …")` behind a per-TU macro | *not a lever* — Sony's coprocessor idiom; consolidated, not removed |
+| **B6** stack switch | `SPAD_STACK_ENTER(p);` from `include/spad_stack.h` | *not a lever* — C cannot name `$sp`; only that header's macros count here, an inline `$sp` write is B4 |
 | **C** volatile | `*(volatile s32 *)(p + 4)` | force a reload |
 | **D** bare `register` | `register int i;` | a hint gcc 2.7.2 at `-O2` ignores |
 | **E** asm-label alias | `extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex");` | a second typed view of one symbol |
@@ -665,3 +666,10 @@ The wall's meaning is that tag's row in `config/lever_walls.tsv`. A marker for a
 line, the tags must equal those of the residue rows whose sites use it. The gate fails on a missing marker, a marker with
 no wall, a wrong wall, or a stale wall on a site no row excuses, and it prints the expected tag. When a row is re-tagged
 or removed, edit the marker in the same change. At landing: 1,850 sites on 1,846 marker lines, 0 failures (C0578).
+
+**The scratchpad stack switches are C (Phase 3.45 T36, 2026-12-26).** The 22 overlay routines that run a callee on a stack in
+the scratchpad were whole-body asm, listed as hand assembly in the verbatim manifest. They are C functions now, and only the
+switch is asm, in the macros of `include/spad_stack.h`. `lever_census` counts their uses as kind `spad-stack` (56 sites in 22
+functions), beside the GTE operations and outside the lever count; the same write inline, or in a macro of another file, is
+still a lever. func_80020F34 is listed as hand-written (PERMANENT-VERBATIM), so its residue row left: asm 875 to 874, 1,164
+residue rows. Five bodies once listed as hand assembly are Sony's (`docs/evidence/3.45/t36/sdk_compare.txt`).

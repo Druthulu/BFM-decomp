@@ -167,7 +167,7 @@ void func_80155E30(Unkstruct_80126B58 *a0);
 //         `extern int func_80156044` -> `extern void func_80156044` (byte-neutral; wrapper is inline-asm).
 #include "common.h"
 
-void func_80156044(int param_1, int param_2) {
+void func_80156044(Unkstruct_80126B58 *param_1, int param_2) {
 
     u8 *puVar4;
     s32 uVar1;

@@ -53,12 +53,15 @@ leaves the previous binary in place — rule R53). `make help` lists every targe
 - **1,256 functions of the main executable are Sony's PsyQ library objects**, linked byte-identical from the SDK when you
   have it and represented by assembly fallback tiles when you do not (`src/lib*.c`, `src/apicard*.c` — `INCLUDE_ASM`
   stubs whose bytes come from the disc). Reimplementing Sony's libraries from source is out of scope.
-- **5 functions fleet-wide are hand-written assembly in the original** (`config/verbatim_manifest.json`, PERMANENT rows);
-  they are kept as verbatim `__asm__` bodies, audited by `tools/verbatim_check.py --strict`.
+- **13 more Sony routines are carried as verbatim `__asm__` bodies** (`config/verbatim_manifest.json`, SDK rows): eight libgs
+  renderers, the three of the startup object `NOHEAP.OBJ` and two of libpress `VLC.OBJ` (`docs/evidence/3.45/t36/sdk_compare.txt`).
+- **1 function is hand-written assembly in the original**, `func_80020F34` (the manifest's PERMANENT row), kept the same way.
+  `tools/verbatim_check.py --strict` audits all fourteen.
 - Everything else — every game-code function in all 218 binaries — is C. *Corrected 2026-09-09 (Phase 36 T1b): fourteen game
   functions (eight in the main executable, two in modules, four in overlays) were still whole-body assembly inside C shells, a form
-  the file-scope verbatim detector never saw; they are listed DECOMPILE-NOW / UNCERTAIN in `config/verbatim_manifest.json` and counted
-  by `tools/lever_census.py` until decompiled.*
+  the file-scope verbatim detector never saw; they were listed DECOMPILE-NOW / UNCERTAIN in `config/verbatim_manifest.json` and counted
+  by `tools/lever_census.py` until decompiled. Closed 2026-12-26 (3.45 T36): no such row is left. The 22 scratchpad stack-switch
+  functions of the overlays are C too; the switch is an assembly macro, `include/spad_stack.h`, because C cannot name `$sp`.*
 
 ## 2. The last recorded run
 

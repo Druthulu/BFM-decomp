@@ -1,0 +1,56 @@
+# 3.45 T36, 2026-12-26: five bodies we carry as assembly are Sony's
+
+func_800D3204 / func_800D3234 (md_MAIN_003) are DecDCTvlcSize / DecDCTvlc of LIBPRESS VLC.OBJ, PsyQ 4.0 (4.2 and 4.6 have another
+DecDCTvlc). start / __main / __do_global_dtors (main) are __SN_ENTRY_POINT / __main / __do_global_dtors of the startup object
+NOHEAP.OBJ; the 4.0 disc and the 4.6 archive hold the same file. The tool is sdk_compare.py beside this file.
+
+## Getting the objects (Sony's files are never committed)
+VLC.obj      python3 tools/psyq_lib_split.py tools/psyq/lib<40|42|46>/LIBPRESS.LIB <out>
+NOHEAP.OBJ   4.0: /PSX/LIB/NOHEAP.OBJ on track 1 of the Run-time Library 4.0 disc image in tools/psyq/, read with
+             Iso9660Image.find / extract_file of tools/bfm_extract/iso9660.py
+             4.6: "Psy-Q - 46/LIB/NOHEAP.OBJ" in tools/psyq/Psy-Q_46.zip
+
+## sha256
+fdc8a7e90efb2923749b4cb89c4ce18d13bbbd27f519665059415be1dac54c6a  VLC.obj 4.0
+a42340c71315e139999560ed448ba16317050b4a46363a15cc8ba4af14531920  VLC.obj 4.2
+a7d5a80cc832d92349d3add0ec8d07302358012a2f6179d2965d7e122ff2afd4  VLC.obj 4.6
+d429e72ab30f18df31e8df73230c30c11f1eefcfc4eb9385104ce9ebf73a0d02  NOHEAP.OBJ 4.0
+d429e72ab30f18df31e8df73230c30c11f1eefcfc4eb9385104ce9ebf73a0d02  NOHEAP.OBJ 4.6
+f78f42abbd8a21ef56f0f6bdfcc4f1b9f1b4b903dfd8c3ae3add6a7f355d8a6c  tools/psyq/lib40/LIBPRESS.LIB
+318ecc3ce69cebdc934434335f7ad77f1763999b00270b8c1ea9f1f7dec792b4  tools/psyq/lib42/LIBPRESS.LIB
+6ed87fda121f6dfa1a48de964599413cca3480cdb7b28cda438caef35055c159  tools/psyq/lib46/LIBPRESS.LIB
+7fc970ee17a0ec2f4def5cdda6fd06786e856657d5df5048bafaa41e20d425d0  extracted/retail/MAIN.CD.dir/FILE_003.dir/1.1
+66371c3a7517e9eabd7cb6cf0c5abffe7296bd4bac29c85b8bf7bb9db349714a  extracted/retail/SLUS_007.26
+
+## Runs
+$ python3 docs/evidence/3.45/t36/sdk_compare.py <PsyQ 4.0>/VLC.obj extracted/retail/MAIN.CD.dir/FILE_003.dir/1.1 0x800CEDF8 DecDCTvlcSize=800D3204:12 DecDCTvlc=800D3234:208
+VLC.obj: .text 0x398 bytes, exports {'DecDCTvlc': 52, 'DecDCTvlcSize': 4}
+  DecDCTvlcSize 0x800d3204: 12 instructions, 2 masked, 0 differ; at wrong addresses [12, 12, 12, 12] differ -> EQUAL
+  DecDCTvlc 0x800d3234: 208 instructions, 10 masked, 0 differ; at wrong addresses [208, 208, 208, 208] differ -> EQUAL
+exit 0
+
+$ python3 docs/evidence/3.45/t36/sdk_compare.py <PsyQ 4.2>/VLC.obj extracted/retail/MAIN.CD.dir/FILE_003.dir/1.1 0x800CEDF8 DecDCTvlcSize=800D3204:12 DecDCTvlc=800D3234:208
+VLC.obj: .text 0x3a0 bytes, exports {'DecDCTvlcSize': 0, 'DecDCTvlc': 48}
+  DecDCTvlcSize 0x800d3204: 12 instructions, 2 masked, 0 differ; at wrong addresses [12, 12, 12, 12] differ -> EQUAL
+  DecDCTvlc 0x800d3234: 208 instructions, 14 masked, 180 differ; at wrong addresses [207, 208, 196, 207] differ -> NOT EQUAL
+exit 1
+
+$ python3 docs/evidence/3.45/t36/sdk_compare.py <PsyQ 4.6>/VLC.obj extracted/retail/MAIN.CD.dir/FILE_003.dir/1.1 0x800CEDF8 DecDCTvlcSize=800D3204:12 DecDCTvlc=800D3234:208
+VLC.obj: .text 0x380 bytes, exports {'DecDCTvlcSize': 0, 'DecDCTvlc': 48}
+  DecDCTvlcSize 0x800d3204: 12 instructions, 2 masked, 0 differ; at wrong addresses [12, 12, 12, 12] differ -> EQUAL
+  DecDCTvlc 0x800d3234: 208 instructions, 14 masked, 180 differ; at wrong addresses [207, 208, 196, 207] differ -> NOT EQUAL
+exit 1
+
+$ python3 docs/evidence/3.45/t36/sdk_compare.py <PsyQ 4.0>/NOHEAP.OBJ extracted/retail/SLUS_007.26 0x8000F800 __SN_ENTRY_POINT=80010000:40 __main=800100A0:28 __do_global_dtors=80010110:26
+NOHEAP.OBJ: .text 0x178 bytes, exports {'__SN_ENTRY_POINT': 0, '__main': 160, '__do_global_dtors': 272}
+  __SN_ENTRY_POINT 0x80010000: 40 instructions, 21 masked, 0 differ; at wrong addresses [38, 40, 40, 38] differ -> EQUAL
+  __main 0x800100a0: 28 instructions, 8 masked, 0 differ; at wrong addresses [28, 28, 28, 28] differ -> EQUAL
+  __do_global_dtors 0x80010110: 26 instructions, 6 masked, 0 differ; at wrong addresses [26, 26, 26, 26] differ -> EQUAL
+exit 0
+
+$ python3 docs/evidence/3.45/t36/sdk_compare.py <PsyQ 4.6>/NOHEAP.OBJ extracted/retail/SLUS_007.26 0x8000F800 __SN_ENTRY_POINT=80010000:40 __main=800100A0:28 __do_global_dtors=80010110:26
+NOHEAP.OBJ: .text 0x178 bytes, exports {'__SN_ENTRY_POINT': 0, '__main': 160, '__do_global_dtors': 272}
+  __SN_ENTRY_POINT 0x80010000: 40 instructions, 21 masked, 0 differ; at wrong addresses [38, 40, 40, 38] differ -> EQUAL
+  __main 0x800100a0: 28 instructions, 8 masked, 0 differ; at wrong addresses [28, 28, 28, 28] differ -> EQUAL
+  __do_global_dtors 0x80010110: 26 instructions, 6 masked, 0 differ; at wrong addresses [26, 26, 26, 26] differ -> EQUAL
+exit 0

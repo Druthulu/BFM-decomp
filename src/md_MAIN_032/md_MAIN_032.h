@@ -26,7 +26,7 @@ extern void guess_SetVelocityFromMoveVector(Unkstruct_80126B58 *);
 extern void guess_AddVertSpeed(Unkstruct_80126B58 *, s32);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *, HiLo32 *);
 extern void guess_SetAnimScript(Unkstruct_80126B58 *, s32);
-extern s32 func_80155FD4(Unkstruct_80126B58 *, s32);
+extern void func_80155FD4(Unkstruct_80126B58 *, s32);
 extern void func_80156648(Unkstruct_80126B58 *);
 extern s32 func_80161104(void);
 extern s32 func_80161418(void *);

@@ -1,6 +1,6 @@
 /* func_8014FD54 — shared body (overlay slot 0x80128158, h_exact dd6c8313). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-int func_8014FD54(int param_1)
+int func_8014FD54(Unkstruct_80126B58 *param_1)
 {
     short buf1[3];
     short buf2[4];
@@ -9,11 +9,11 @@ int func_8014FD54(int param_1)
     buf1[0] = 0;
     buf1[1] = 0;
     buf1[2] = 7;
-    ((void (*)(int, void *, void *))func_80149290)(param_1, buf1, buf1);
+    ((void (*)(void *, void *, void *))func_80149290)(param_1, buf1, buf1);
     buf2[0] = 0;
     buf2[1] = 0;
     buf2[2] = (short)0xffe8;
-    ((void (*)(int, void *, void *))func_80149290)(param_1, buf2, buf2);
+    ((void (*)(void *, void *, void *))func_80149290)(param_1, buf2, buf2);
     ret = func_80133784(1, buf1, (int)buf2);
     if (ret != 0) {
         result = 0;

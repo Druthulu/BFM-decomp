@@ -653,8 +653,10 @@ s32 func_800D30D0(char *arg0)
 /* 0x800D3200 is NOT a function: a one-word data sentinel (0x00FFFFFF, an invalid opcode) sitting in
  * .text, which func_800D3204 / func_800D3234 materialise via lui/addiu and read/write (self-referencing
  * data-in-text; S45 pin in config/symbols.md_MAIN_003.txt). It was carried as an INCLUDE_ASM "stub" —
- * the census's H-VIRGIN phantom — until P31 S79 #6; the word is emitted here, inside the hand-written
- * asm island it belongs to, so the stub record is gone and the bytes are unchanged (byte-gated). */
+ * the census's H-VIRGIN phantom — until P31 S79 #6; the word is emitted here, inside the
+ * asm island it belongs to, so the stub record is gone and the bytes are unchanged (byte-gated).
+ * The two functions are Sony's: DecDCTvlcSize (func_800D3204) and DecDCTvlc (func_800D3234) of LIBPRESS VLC.OBJ,
+ * PsyQ 4.0 (docs/evidence/3.45/t36/sdk_compare.txt). */
 __asm__(".text\n.align 2\n.globl D_800D3200\nD_800D3200:\n.word 0x00FFFFFF\n"
 ".globl func_800D3204\n.ent\tfunc_800D3204\n"
 "func_800D3204:\n.frame $sp,0,$31\n.mask 0x00000000,0\n.fmask 0,0\n"

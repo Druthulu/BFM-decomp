@@ -7,7 +7,7 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
 extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 void guess_RequestSound(s32 a0, s32 a1);
 s16 func_8014C5D0(s32 a0, s32 a1);
-s32 func_8014E6A0(void);
+s32 func_8014E6A0(Unkstruct_80126B58 *);
 extern void func_80153C18(void);  /* fleet canon: K&R empty prototype (engine_core.h:75, :1682 defines it (void));
 extern void func_80151780(s32 a0);
 extern void func_801516F0(s32 *a0);

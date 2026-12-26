@@ -136,8 +136,8 @@ function's own name. That name becomes the parameter:
   (file, function), so the batch that moves a body re-keys them in the same commit. Otherwise tools-health turns red.
   A header definition is named by the `SHARED_FN` value at the site (type_census) or by the header's file stem
   (verbatim_check and lever_census for asm bodies).
-- **Asm families** that vary in one data symbol take a second parameter, `SHARED_SLOT`, stringified into the asm
-  template. The 20 scratchpad trampoline families, 141 copies each, are shared this way (C0559).
+- **Families that vary in one data symbol** take a second parameter, `SHARED_SLOT`. The 20 scratchpad stack-switch
+  families, 141 copies each, are shared this way (C0559); they were asm bodies until 3.45 T36 and are C since.
 - **The remainder** is ledgered, one row per class with its measured reason, in `config/dedup_exceptions.tsv`.
 
 Where it stands at 3.42 (`share_census.py --scope all`, the S1 line in tools-health): 3,214 cross-address classes

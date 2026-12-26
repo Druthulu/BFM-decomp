@@ -1146,7 +1146,7 @@ def fleet():
             vm = _json.loads(vp.read_text())
             _vrows = vm.get("rows", vm) if isinstance(vm, dict) else vm
             # the hand-asm bodies kept verbatim = the PERMANENT rows (P36 T1b: a DECOMPILE-* row is work, not a kept body); Sony's
-            # routines carried as asm where no SDK object matched are counted apart (SDK-VERBATIM)
+            # library and startup routines carried as asm are counted apart (SDK-VERBATIM)
             nverb = sum(1 for r in _vrows if r.get("disposition", "PERMANENT-VERBATIM") == "PERMANENT-VERBATIM")
             nsdkverb = sum(1 for r in _vrows if r.get("disposition") == "SDK-VERBATIM")
         except Exception:
@@ -1174,12 +1174,13 @@ def fleet():
             _ab, _cl, _vb = _ld["levers_AB"], _ld["classes"], _ld.get("verbatim_in_function", {})
             _lev = {"date": _ld.get("generated"),
                     "what": "compiler-forcing constructs left in the C: register pins + asm statements (the classes Phase 36 drives to 0; "
-                            "GTE coprocessor ops and whole-body hand-asm routines excluded), with the volatile/register qualifiers censused",
+                            "GTE coprocessor ops, the scratchpad stack-switch macros and whole-body asm routines excluded), with the volatile/register qualifiers censused",
                     "sites": _ab["sites"], "pins": _ab["pins"], "asm_statements": _ab["asm"], "bodies": _ab["bodies"],
                     "distinct_bodies": _ab["distinct_bodies"], "marked_fake": _ab["marked"], "unmarked": _ab["unmarked"],
                     "volatile_sites": _cl["C"]["sites"], "register_keyword_sites": _cl["D"]["sites"],
                     "gte_sites": _ld["asm"]["kinds"].get("gte/direct", 0) + _ld["asm"]["kinds"].get("gte/via-macro", 0),
-                    "hand_asm_routines_in_c_shells": _vb.get("routines"), "hand_asm_routine_sites": _vb.get("sites")}
+                    "asm_routines_in_c_shells": _vb.get("by_disposition"),
+                    "spad_stack_sites": _ld["spad_stack"]["sites"], "spad_stack_functions": _ld["spad_stack"]["routines"]}
     except Exception:
         _lev = None
     # Phase 37 T1: the type census (tools/type_census.py) — the struct debt, the declaration debt and the struct map, published until 0 (R75)
@@ -1286,7 +1287,9 @@ def fleet():
             {"date": "2026-09-12", "phase": "P37 T1", "metric": "counts.types.raw_cast_sites", "delta": 91166,
              "cause": "the readability series' regex counted one cast form (`*(T *)(`: 411,850 over raw text); the type census counts four dereference forms over comment-masked text — P 409,007 + I 60,666 (`*(T *)ident`, `*(T *)&D_x`) + X 13,800 (`((T *)e)[i]`) + M 19,543 (`M2C_FIELD`) = 503,016 — with a coverage assertion per form; 18,912 address-of casts and 36,681 typed cast-member accesses are counted apart", "command": "tools/type_census.py"},
             {"date": "2026-09-12", "phase": "P37 T1", "metric": "counts.levers (--strict)", "delta": 6717,
-             "cause": "lever_census --strict now reads its own words: 6,717 direct GTE coprocessor asm statements in function bodies (Sony's idiom spelled inline instead of as the header's macro call; kinds gte/gte-unsigned, incl. func_8013D9B0's 268 unsigned respellings) are asm statements outside the GTE header — the P36 headline (--check, 4,010) keeps its definition for the series' continuity", "command": "tools/lever_census.py --check --strict"}],
+             "cause": "lever_census --strict now reads its own words: 6,717 direct GTE coprocessor asm statements in function bodies (Sony's idiom spelled inline instead of as the header's macro call; kinds gte/gte-unsigned, incl. func_8013D9B0's 268 unsigned respellings) are asm statements outside the GTE header — the P36 headline (--check, 4,010) keeps its definition for the series' continuity", "command": "tools/lever_census.py --check --strict"},
+            {"date": "2026-12-26", "phase": "3.45 T36", "metric": "counts.verbatim_asm_bodies", "delta": -26,
+             "cause": "the 22 scratchpad stack-switch trampolines became C around the macros of include/spad_stack.h; five bodies are Sony's (LIBPRESS VLC.OBJ, NOHEAP.OBJ of PsyQ 4.0) and moved to counts.sdk_verbatim_bodies (8 -> 13); func_80020F34 is listed PERMANENT-VERBATIM (hand-written GTE code) instead of DECOMPILE-NOW", "command": "tools/verbatim_check.py --strict; docs/evidence/3.45/t36/sdk_compare.txt"}],
         "per_binary": [{"binary": r['binary'], "real": r['real'], "shared": r['shared'], "linked": r['linked'],
                         "byte_identical": r['byteident'], "matchable": r['matchable'],
                         "instr_matched": (wm['per_bin'].get(r['binary'], [None, None])[0] if wm else None),
@@ -1342,8 +1345,8 @@ def readme_block(d):
             f"{d['binaries']} binaries rebuild byte-identical from source · {c['real_c_functions']:,} functions in C "
             f"({c['dedup_shared_of_real']:,} of them shared bodies via {c['dedup_groups']:,} dedup groups) · "
             f"{c['linked_psyq_objects']:,} Sony PsyQ library functions linked from the SDK objects, not our C · "
-            f"{c['verbatim_asm_bodies']} hand-written-assembly bodies kept verbatim"
-            + (f" · {c['sdk_verbatim_bodies']} Sony library routines carried as assembly where no SDK object matched" if c.get('sdk_verbatim_bodies') else "")
+            f"{c['verbatim_asm_bodies']} hand-written-assembly {'body' if c['verbatim_asm_bodies'] == 1 else 'bodies'} kept verbatim"
+            + (f" · {c['sdk_verbatim_bodies']} Sony library and startup routines carried as assembly" if c.get('sdk_verbatim_bodies') else "")
             + f" · {c['include_asm_stubs']} assembly stubs left · "
             f"{c['non_matching']} non-matching functions.",
             "", (f"One source per unique function (Phase 35): {c['unique_function_bodies']:,} function bodies written once in C "
@@ -1359,9 +1362,11 @@ def readme_block(d):
                   f"asm statements remain in {c['levers']['bodies']:,} functions ({c['levers']['distinct_bodies']:,} distinct bodies), "
                   f"{c['levers']['marked_fake']:,} of them marked `// !FAKE:`; {c['levers']['volatile_sites']:,} volatile qualifiers and "
                   f"{c['levers']['register_keyword_sites']:,} bare `register` keywords are censused; {c['levers']['gte_sites']:,} GTE coprocessor "
-                  f"operations and {c['levers']['hand_asm_routines_in_c_shells']} whole-body assembly routines kept inside C shells "
-                  f"({c['levers']['hand_asm_routine_sites']:,} sites; the original's scratchpad stack-switch trampolines, one copy per "
-                  f"overlay, listed in the verbatim manifest) are not levers and are excluded."] if c.get("levers") else []) + ([f"", f"Types (snapshot {c['types'].get('snapshot', 'P37')}, {c['types']['date']}): {c['types']['raw_cast_sites']:,} raw pointer-cast dereferences remain in "
+                  f"operations, {c['levers']['spad_stack_sites']:,} uses of the scratchpad stack-switch macros (`include/spad_stack.h`) in "
+                  f"{c['levers']['spad_stack_functions']:,} C functions, and the whole-body assembly routines kept inside C shells "
+                  f"({c['levers']['asm_routines_in_c_shells']['SDK-VERBATIM']} of Sony's and "
+                  f"{c['levers']['asm_routines_in_c_shells']['PERMANENT-VERBATIM']} hand-written, listed in the verbatim manifest) "
+                  f"are not levers and are excluded."] if c.get("levers") else []) + ([f"", f"Types (snapshot {c['types'].get('snapshot', 'P37')}, {c['types']['date']}): {c['types']['raw_cast_sites']:,} raw pointer-cast dereferences remain in "
                   f"{c['types']['raw_cast_bodies']:,} functions (four forms; {c['types']['typed_cast_member_sites']:,} typed cast-member accesses and "
                   f"{c['types']['address_of_sites']:,} address-of casts counted apart); {c['types']['struct_definitions']:,} struct definitions "
                   f"({c['types']['canonical_definitions']:,} in the canonical header, {c['types']['definitions_include']:,} in `include/`, "

@@ -2,7 +2,9 @@
 #include "main.h"
 
 
-/* start (0x80010000) -- crt0 entry, HANDWRITTEN assembly (splat marks it
+/* start (0x80010000) -- the program entry, Sony's: __SN_ENTRY_POINT of the PsyQ
+ * 4.0 startup object NOHEAP.OBJ, which also holds __main and __do_global_dtors
+ * below (docs/evidence/3.45/t36/sdk_compare.txt). Assembly (splat marks it
  * "Handwritten function"; the body's `addi` is flagged "handwritten instruction"
  * -- gcc-2.7.2 never emits the trapping add -- and the 8-byte alignment is done
  * with an sll/srl roundabout). Semantics: zero the bss (D_80074750..D_800C7F08),
@@ -68,7 +70,7 @@ __asm__(".text\n"
 
 void start(void);
 
-/* __main (0x800100A0) -- crt0 constructor-runner, HANDWRITTEN assembly.
+/* __main (0x800100A0) -- the constructor-runner of Sony's NOHEAP.OBJ (see start).
  * Replaces the boot __main stub line in src/boot.c IN PLACE (order preserved:
  * lands right after the `start` artifact, before __do_global_dtors). Same
  * lane-2 file-scope __asm__ form already byte-gated in this TU for `start`,
@@ -78,7 +80,7 @@ void start(void);
  * decl for a crt-reserved name is pure conflict risk.
  *
  * WHY ASM, NOT C: this TU builds -O0 per-file (the boot.c precedent), but
- * __main's target bytes are -O2/handwritten-shaped code (loop state held in
+ * __main's bytes in Sony's object are not -O0 code (loop state held in
  * $s0/$s1 across the call, delay slots filled, zero local spill/reload) --
  * no C body in this TU can produce them (a C draft compiles to 47 spilled
  * -O0 insns).
@@ -139,6 +141,7 @@ __asm__(".text\n"
         ".set\treorder\n"
         ".end\t__main\n");
 
+/* __do_global_dtors (0x80010110) -- the destructor-runner of Sony's NOHEAP.OBJ (see start). */
 __asm__(".text\n"
         ".align 2\n"
         ".globl __do_global_dtors\n"

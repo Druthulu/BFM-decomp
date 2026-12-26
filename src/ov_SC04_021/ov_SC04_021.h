@@ -581,7 +581,7 @@ extern Blk8 D_8018E120;
 extern M2C_UNK D_8018E128;
 extern M2C_UNK D_8018E370;
 extern s32 D_8018E678;
-extern u8 D_8018E67C[];
+extern s32 D_8018E67C;
 extern u8 D_8018E67D[];
 extern u8 D_8018E67E[];
 extern u8 D_8018E680[];

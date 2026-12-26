@@ -20,7 +20,7 @@ fleet-wide (218 binaries). Every instance gets exactly ONE source form from the 
     param-include  #define SHARED_FN func_X / #include ../shared/<..>.h / #undef   (the cross-address form; clearTbl40 after T4)
     def            an inline C definition (a private copy)
     stub           INCLUDE_ASM(...)  (none left in game code; kept so the census can never mistake one for a copy)
-    asm-verbatim   the five PERMANENT hand-asm bodies of config/verbatim_manifest.json (the authoritative list, never a regex)
+    asm-verbatim   the assembly bodies config/verbatim_manifest.json lists (the authoritative list, never a regex): Sony's and one hand-written
 and a sig instance with ZERO or >=2 forms is a COVERAGE DEFECT that fails the run (R32) — a silent skip is exactly the defect class
 this project has paid for most often.
 

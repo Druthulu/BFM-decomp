@@ -22,7 +22,6 @@ src/800.c	func_8001DA34	pin	delever S+A P37-t5_main_S1	oracle DIFFERS on removal
 src/800.c	func_8001EFE0	barrier	T11 crack G31	delever_search --try best 6/35; T11 wall lreg-v0-local-first	singleton(barrier) wall:lreg-priority
 src/800.c	func_8001EFE0	keepalive	T11 crack G31	delever_search --try best 6/35; T11 wall lreg-v0-local-first	singleton(keepalive) wall:lreg-priority
 src/800.c	func_8001EFE0	pin	delever R t8_r2	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) wall:cse-const-fold
-src/800.c	func_80020F34	asm-body	delever - T8.c2	hand-written asm: no frame, fixed $t0-$t6 roles over 3 passes, loads hand-placed in the gpf..mfc2 GTE latency window (T8.c2)	asm-body-routine [3.40-agent] wall:hand-asm
 src/800.c	func_800215F4	pin	delever R t8_r2	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) wall:loop-iv
 src/800.c	func_800226C0	pin	delever R t8_r2	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) wall:loop-iv
 src/800.c	func_80023138	pin	delever R t8_r2	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) wall:greg-priority

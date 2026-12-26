@@ -37,8 +37,8 @@ object's symbols, asserted to tile the text exactly) — the Ghidra-derived boun
 3,616 instructions, discovered at the very end. Every number ships with its denominator (R41).
 
 **What is not our C, stated with the numbers:** 1,256 functions of the main executable are Sony's PsyQ objects (linked
-byte-identical when the SDK is present, carried as assembly tiles from the disc when it is not) and 5 functions
-fleet-wide are hand-written assembly in the original, kept verbatim and audited by
+byte-identical when the SDK is present, carried as assembly tiles from the disc when it is not). 13 more Sony routines are
+carried as assembly and 1 function is hand-written assembly in the original; these are kept verbatim and audited by
 [`tools/verbatim_check.py`](../../tools/verbatim_check.py) `--strict` against [`config/verbatim_manifest.json`](../../config/verbatim_manifest.json).
 Every other function in every binary is C.
 

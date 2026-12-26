@@ -6,9 +6,9 @@ s32 func_8014F3E8(Unkstruct_80126B58 *param_1)
         if ((param_1->unk4.i.hi.s == param_1->unk88.v.vx) &&
             (param_1->unk8.i.hi.s == param_1->unk88.v.vy) &&
             (param_1->unkC.i.hi.s == param_1->unk88.v.vz)) {
-            return ((s32 (*)(void))func_8014F468)();
+            return func_8014F468(param_1);
         } else {
-            return func_8014F6F4();
+            return func_8014F6F4(param_1);
         }
     }
     return 0;

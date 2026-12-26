@@ -149,7 +149,7 @@ void func_80155580(void *a0) {
 
 
 
-void func_80156044(int param_1, int param_2) {
+void func_80156044(Unkstruct_80126B58 *param_1, int param_2) {
 
     u8 *puVar4;
     s32 uVar1;

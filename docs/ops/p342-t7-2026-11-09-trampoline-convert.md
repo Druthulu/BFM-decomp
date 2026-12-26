@@ -3,6 +3,7 @@
 - What: T7.c1 turned the 20 trampoline families (config/verbatim_manifest.json PERMANENT in-function rows) into one parameterized header each, `src/shared/ov/func_<VRAM>.h` (SHARED_FN + SHARED_SLOT, stringified into the asm by SHARED_STR; cookbook C0559). Every header names this file as its generator.
 - One-shot: run once from the repo root on commit fefc443d16 (`analyze.py` writes `scratch:3.42/T7/insts.json`, then `convert.py` rewrites the sites and headers). The private copies it read are gone, so it cannot be rerun; kept verbatim as the provenance record (rule T3), not as a tool.
 - The headers are hand-maintained since T7.c1; edit them, never regenerate.
+- 2026-12-26, 3.45 T36: the asm bodies these scripts wrote are replaced by C around the macros of include/spad_stack.h.
 
 ## analyze.py
 

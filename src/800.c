@@ -10103,7 +10103,7 @@ void func_80020DA4(s32 a0, s32 a1) {
 
 void func_80020F34(s32 a0, s32 a1)
 {
-    __asm__ __volatile__(  // !FAKE: asm-body lh — DEFERRED T7 (P36 rung B tus9) wall:hand-asm
+    __asm__ __volatile__(
         "lh $8, 0(%1)\n"
         "lh $9, 0(%0)\n"
         "lh $10, 6(%0)\n"
