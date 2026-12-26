@@ -156,15 +156,10 @@ void func_80155E30(Unkstruct_80126B58 *a0);
 
 #include "../shared/ov/func_80155FD4.h"
 
-/* HANDWRITTEN scratchpad-stack-switch wrapper: temporarily repoints $sp into the
- * D-cache scratchpad stack held at *(0x1F8003FC), calls func_80156044, restores $sp.
- * Manipulating $sp is not expressible in C; full inline asm (manages its own frame).
- * Signature pinned by engine_core.h: int func_80155FF8(int arg, int a1). */
 #include "../shared/ov/func_80155FF8.h"
 
 // @class: schedule (delay-slot fill via void return type)
-// @unstuck(P36): none — MATCH (74 ins). Requires engine_core.h DEFINE_func_80155FF8 flip
-//         `extern int func_80156044` -> `extern void func_80156044` (byte-neutral; wrapper is inline-asm).
+// @unstuck(P36): none — MATCH (74 ins).
 #include "common.h"
 
 void func_80156044(Unkstruct_80126B58 *param_1, int param_2) {

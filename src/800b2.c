@@ -852,8 +852,7 @@ void *GsTMDfastF4GNL(void *prim, void *vert, void *norm, void *pkt, int n, int s
  *   - cop2 data-register traffic (lwc2/swc2 $0..$27), rtpt/rtps/nclip/avsz4/
  *     nccs, `cfc2 $t4,$31` flag reads and the mandatory cop2-latency `nop`s.
  * None of that is reachable from C, so the body is written as one full inline
- * asm block (cookbook: the func_801285E4 / func_80128714 full-inline-asm
- * handwritten-wrapper idiom, and the §"handwritten GTE sqr" note).
+ * asm block (cookbook: the §"handwritten GTE sqr" note).
  *
  * maspsx interaction (this is the whole trick):
  *   - the leading `.set<TAB>noreorder` is written with a TAB so maspsx's own

@@ -61,26 +61,6 @@ void func_80128288(void) {
 
 #include "../shared/ov/func_80128678.h"
 
-
-// @class: other
-// @unstuck(P36): none — MATCH (handwritten full inline-asm scratchpad-stack-switch wrapper w/ branch)
-/*
- * HANDWRITTEN scratchpad-stack-switch dispatcher (same idiom as func_80128564 /
- * the func_8014ED28 family): repoints $sp into the D-cache scratchpad stack held
- * at *(0x1F8003FC), calls func_800D19F0, stashes its $v0 result through D_801EE434,
- * restores $sp, then dispatches on the stored value:
- *   if (D_801EE434 != 0)  { func_8001903C(); func_80018FC8(); }
- *   else                  { func_8014607C(); <scratchpad-switch> func_801287B8(); }
- * Manipulating $sp is not expressible in C; full inline asm (manages its own frame).
- *
- * NOTE (maspsx --aspsx-version=2.56): the inline ".set noreorder" is written with a
- * SPACE, so maspsx's own is_reorder tracker stays True and it auto-fills EVERY
- * jal/j/branch delay slot with a nop (GNU as honors noreorder and adds none). So do
- * NOT write explicit delay-slot nops after jal/j/bne — that yields a double nop.
- * bnez is written as `bne $v0,$zero` so maspsx recognizes it (bnez isn't in its
- * branch set). The load-delay nop after `lw $v0,%lo(...)($v0)` is auto-inserted too.
- * %hi/%lo escaped as %%hi/%%lo (bare % is an operand placeholder).
- */
 #define SHARED_FN func_80128714
 #define SHARED_SLOT D_801EE434
 #include "../shared/ov/func_80128714.h"

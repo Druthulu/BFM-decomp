@@ -2138,13 +2138,6 @@ a0v = a0;
 //        ov_SC01_000_jr_8015C32C.c (both instantiate the return-casting macros
 //        DEFINE_func_80157580 / DEFINE_func_801612B8; the other two are DEFINE_func_80155D70 and
 //        DEFINE_func_80151AE4) -- `.text` cmp identical before/after.
-//
-// Callee decls are the TU/fleet canon VERBATIM:
-//   func_8014F468 is DEFINED in this same TU as `void func_8014F468(void)` (an inline-asm
-//   $sp-switch trampoline whose real result is left in $v0) -> keep `extern void ...(void)`
-//   and recover the value with the §17a-1 return-cast at the CALL SITE.
-//   func_8014F6F4 is fleet-canonical `extern int func_8014F6F4(void);` (e.g.
-//   src/ov_SC07_006/ov_SC07_006_jr_80159C84.c:622) and is INCLUDE_ASM in this TU, so no conflict.
 #include "common.h"
 
 #include "../shared/ov/func_8014F3E8.h"
@@ -2166,11 +2159,6 @@ a0v = a0;
 
 
 #include "../shared/ov/func_8014F74C.h"
-
-
-
-// @class: other
-// @unstuck(P36): none — MATCH (full inline-asm $sp-switch trampoline w/ 0x40000 guard, jal func_8014FA70, stash D_801F4EF4; maspsx auto-fills jal delay slot)
 
 #define SHARED_FN func_8014FA04
 #define SHARED_SLOT D_801F4EF4

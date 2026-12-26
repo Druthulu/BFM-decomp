@@ -1980,11 +1980,6 @@ a0v = a0;
 
 #include "../shared/ov/func_8014F74C.h"
 
-
-
-// @class: other
-// @unstuck(P36): none — MATCH (full inline-asm $sp-switch trampoline w/ 0x40000 guard, jal func_8014FA70, stash D_8018424C; maspsx auto-fills jal delay slot)
-
 #define SHARED_FN func_8014FA04
 #define SHARED_SLOT D_8018424C
 #include "../shared/ov/func_8014FA04.h"

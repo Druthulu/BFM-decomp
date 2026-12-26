@@ -212,8 +212,6 @@ void func_80145EE8(s32 param_1)
 #include "../shared/multi/cls_767854057419.h"
 #undef SHARED_FN
 
-// @class: other
-// @unstuck(P36): none — MATCH (handwritten scratchpad-stack-switch trampoline; 3 calls + a beqz guard. Direct sw $sp,0($t0) (no lw $t1 indirection); D_801D9610 stashed/tested. maspsx rules: no explicit jal-delay nop, no trailing .set reorder, %%hi/%%lo escaped.)
 #include "common.h"
 
 #define SHARED_FN func_8014607C
@@ -1455,8 +1453,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 #include "../shared/ov/func_8014CC28.h"
 
-// @class: other
-// @unstuck(P36): fully-handwritten scratchpad-stack-switch sequencer (manipulates $sp) — modeled on the byte-proven DEFINE_func_80128678 inline-asm precedent
 #include "common.h"
 
 #define SHARED_FN func_8014CCB4
@@ -1497,9 +1493,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 #include "../shared/ov/func_8014CF04.h"
 
-
-// @class: other
-// @unstuck(P36): none — MATCH (22 ins; handwritten scratchpad-stack-switch via *(0x1F8003FC); modeled on byte-proven sibling func_8014CCB4; omit explicit jal-delay nop — maspsx auto-inserts it)
 #include "common.h"
 
 #define SHARED_FN func_8014D04C
@@ -1533,9 +1526,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 #include "../shared/ov/func_8014D2A0.h"
 
-
-// @class: other
-// @unstuck(P36): none — MATCH (22 ins; handwritten scratchpad-stack-switch trampoline via *(0x1F8003FC); mechanical remap of byte-proven sibling func_8014D04C in this same overlay — same D_801D9618 stash, callee swapped to func_8014D438; omit explicit jal-delay nop, maspsx auto-inserts it)
 #include "common.h"
 
 #define SHARED_FN func_8014D3E0
@@ -1552,9 +1542,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 #include "../shared/ov/func_8014D610.h"
 
-
-// @class: other
-// @unstuck(P36): none — MATCH (handwritten scratchpad-stack-switch sequencer manipulating $sp; modeled on byte-proven func_8014CCB4. KEY: maspsx auto-fills the jal delay slot with a nop, so DO NOT write an explicit nop after `jal func_8014D790` — put `lui $at,%hi(D_801D9618)` directly after the jal and maspsx's auto-nop becomes the delay slot, yielding jal/nop/lui exactly as target)
 #include "common.h"
 
 #define SHARED_FN func_8014D738
@@ -1840,8 +1827,6 @@ a0v = a0;
 
 #include "../shared/ov/func_8014DD8C.h"
 
-// @class: other
-// @unstuck(P36): none — MATCH (fully-handwritten scratchpad-stack-switch sequencer; byte-proven sibling DEFINE precedent func_8014CCB4, same idiom, only the jal target differs)
 #include "common.h"
 
 #define SHARED_FN func_8014DF3C
@@ -1901,9 +1886,6 @@ a0v = a0;
 
 #include "../shared/ov/func_8014E284.h"
 
-
-// @class: other
-// @unstuck(P36): none — MATCH (hand-written scratchpad-stack-switch trampoline; inline-asm precedent func_8014CCB4, byte-proven)
 #include "common.h"
 
 #define SHARED_FN func_8014E434
@@ -1992,9 +1974,6 @@ a0v = a0;
 
 #include "../shared/ov/func_8014E5B4.h"
 
-
-// @class: other
-// @unstuck(P36): none — MATCH (handwritten scratchpad-stack-switch; exact sibling of byte-proven func_8014CCB4, only the jal callee differs)
 #include "common.h"
 
 #define SHARED_FN func_8014E6A0
@@ -2011,8 +1990,6 @@ s32 func_80135888(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
 
 #include "../shared/ov/func_8014E83C.h"
 
-// @class: other
-// @unstuck(P36): none — MATCH. Inline-asm scratchpad-stack-switch sequencer (manipulates $sp), modeled on func_8014CCB4 twin. KEY FIXES vs the existing precedent: (1) NO explicit nop after `jal` (maspsx auto-inserts exactly one delay-slot nop; an explicit one doubles it); (2) NO trailing `.set reorder` (it adds an extra trailing nop). Only the jal target differs (func_8014E98C vs func_8014CD0C).
 #include "common.h"
 
 #define SHARED_FN func_8014E934
@@ -2064,15 +2041,6 @@ s32 func_80135888(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
 //    "stripped" were wrong for these flags).
 
 #include "../shared/ov/func_8014EA4C.h"
-
-// @class: other
-// @unstuck(P36): none — MATCH (handwritten full inline-asm scratchpad-stack-switch wrapper; no trailing .set reorder — that adds a stray epilogue nop)
-/*
- * HANDWRITTEN scratchpad-stack-switch wrapper: temporarily repoints $sp into the
- * D-cache scratchpad stack held at *(0x1F8003FC), calls func_8014ED80, stashes the
- * return value through D_801D9618, restores $sp and returns it.
- * Manipulating $sp is not expressible in C; full inline asm (manages its own frame).
- */
 
 #define SHARED_FN func_8014ED28
 #define SHARED_SLOT D_801D9618
@@ -2130,8 +2098,6 @@ s32 func_80135888(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
 //   canonical (engine_core.h:11555), called through the §17a-1 fn-ptr cast idiom.
 #include "../shared/ov/func_8014EE14.h"
 
-// @class: other
-// @unstuck(P36): none — MATCH (fully-handwritten scratchpad-stack-switch sequencer; manipulates $sp; modeled byte-for-byte on the proven sibling func_8014CCB4 in ov_SC01_077.c)
 #include "common.h"
 
 #define SHARED_FN func_8014F1F4
@@ -2146,9 +2112,6 @@ s32 func_80135888(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
 
 #include "../shared/ov/func_8014F3E8.h"
 
-
-// @class: other
-// @unstuck(P36): none — MATCH (handwritten scratchpad-stack-switch sequencer; byte-proven DEFINE_func_8014CCB4 precedent. Do NOT write an explicit nop in the jal delay slot: maspsx 2.56 reorders the following lui %hi into the slot and re-emits the nop, so an explicit one is a redundant +1 ins.)
 #include "common.h"
 
 #define SHARED_FN func_8014F468
@@ -2181,14 +2144,7 @@ s32 func_80135888(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
  *
  * NOTE: func_8014F74C is called with NO argument — the asm has a bare `jal func_8014F74C; nop`
  * with no $a0 setup (it inherits the incoming $a0). Declared no-proto to stay compatible with
- * the DEFINE_func_8014F74C() def `int func_8014F74C(s32 arg0)` instantiated later in the TU.
- *
- * DEF-SIG / GATE NOTE: this TU already carries a file-scope `extern s32 func_8014F4C0(void);` at
- * ov_SC01_077_after.c:1898, written only so the inline-asm caller func_8014F468 has a name in
- * scope (its `jal` is inside __asm__, so the decl emits nothing and is byte-neutral). It
- * conflicts with this def's parameter. Return type is s32 and the param is s32 (promotion-safe),
- * so the §17a-3b no-proto rewrite `extern s32 func_8014F4C0();` (fix_arity_callers.py) resolves
- * it; deleting line 1898 outright is equally byte-neutral. */
+ * the DEFINE_func_8014F74C() def `int func_8014F74C(s32 arg0)` instantiated later in the TU. */
 
 #include "common.h"
 
@@ -2198,20 +2154,6 @@ s32 func_80135888(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
 #endif
 
 #include "../shared/ov/func_8014F4C0.h"
-
-
-// @class: plumbing
-// @unstuck(P36): none — MATCH (22 ins, relocation-masked). Handwritten scratchpad-stack-switch
-//         wrapper, full inline asm like DEFINE_func_80155FF8. NOTE: do NOT write an explicit
-//         "nop" after "jal func_8014F74C" — maspsx --aspsx-version=2.56 auto-fills the jal
-//         delay slot with a nop; an explicit one yields a double-nop (+1 ins). %hi/%lo must be
-//         escaped as %%hi/%%lo inside __asm__ (bare % is read as an operand placeholder).
-
-/* HANDWRITTEN scratchpad-stack-switch wrapper (same idiom as func_80155FF8 /
- * func_80128564): temporarily repoints $sp into the D-cache scratchpad stack held
- * at *(0x1F8003FC), calls func_8014F74C, stores its $v0 result to D_801D961C, then
- * restores $sp and returns the stored value. Manipulating $sp is not expressible in
- * C; full inline asm (manages its own frame). */
 
 #define SHARED_FN func_8014F6F4
 #define SHARED_SLOT D_801D961C
@@ -2226,9 +2168,6 @@ s32 func_80135888(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
 
 #include "../shared/ov/func_8014F74C.h"
 
-// @class: other
-// @unstuck(P36): none — MATCH (full inline-asm $sp-switch trampoline w/ 0x40000 guard, jal func_8014FA70, stash D_801D961C; maspsx auto-fills jal delay slot)
-
 #define SHARED_FN func_8014FA04
 #define SHARED_SLOT D_801D961C
 #include "../shared/ov/func_8014FA04.h"
@@ -2237,16 +2176,6 @@ s32 func_80135888(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
 
 #include "../shared/ov/func_8014FA70.h"
 
-// @class: other
-// @unstuck(P36): none — MATCH (22 ins, relocation-masked). Handwritten scratchpad-stack-switch
-//   trampoline: byte-identical to the matched in-TU sibling func_8014F6F4 (line ~2005),
-//   differing ONLY in the callee (func_8014FC18 vs func_8014F74C). Full inline asm manages
-//   its own frame; both the callee and the D_801D961C global live inside the asm, so NO C
-//   externs are declared — this sidesteps the canonical-sig-layer reconcile that CC1_FAILed
-//   the register-asm draft (func_8014FC18/D_801D961C are declared elsewhere in the TU).
-//   maspsx --aspsx-version=2.56 auto-fills the jal delay slot with a nop, so do NOT write an
-//   explicit nop after `jal` (double-nop = +1 ins); %hi/%lo escaped as %% inside __asm__.
-//   gcc emits only the `jr $ra; nop` epilogue (leaf, no locals it can see) → exactly 22 ins.
 #define SHARED_FN func_8014FBC0
 #define SHARED_SLOT D_801D961C
 #include "../shared/ov/func_8014FBC0.h"
@@ -2255,8 +2184,6 @@ s32 func_80135888(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
 
 #include "../shared/ov/func_8014FC18.h"
 
-// @class: other
-// @unstuck(P36): none — MATCH; handwritten scratchpad-stack-switch sequencer (manipulates $sp), modeled on byte-proven func_8014CCB4 precedent (identical body, callee swapped to func_8014FD54)
 #include "common.h"
 
 #define SHARED_FN func_8014FCFC
@@ -2295,8 +2222,6 @@ s32 func_80135888(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
 
 #include "../shared/ov/func_80150460.h"
 
-// @class: other
-// @unstuck(P36): none — MATCH (fully-handwritten scratchpad-stack-switch sequencer; manipulates $sp directly around a call — no normal C produces this; modeled verbatim on the byte-proven func_8014CCB4 inline-asm precedent in this same overlay)
 #include "common.h"
 
 #define SHARED_FN func_80150480
@@ -2398,24 +2323,6 @@ s32 func_8015094C(s32 param_1) {
     return 0;
 }
 
-// @class: other
-// @unstuck(P36): none — MATCH (46 ins)
-// Full inline-asm $sp-switch trampoline (same idiom as byte-proven sibling func_8014FA04):
-// 3x lh short-circuit guard (6/0x88, 0xA/0x8A, 0xE/0x8C) then a 0x40000 flag guard;
-// when the flag is clear, repoints $sp into the D-cache scratchpad stack held at
-// *(0x1F8003FC), calls func_8014FA70(s0) on that stack and stashes $v0 to D_801D961C,
-// then restores $sp; finally calls guess_CopyVec3HighHalves(s0+4, s0+0x88). Manipulating $sp is not
-// expressible in C, so this is full inline asm (manages its own frame).
-//
-// maspsx gotcha (the lever for this fn): match_one's maspsx STRIPS each inline-asm line, so
-// a space-form ".set noreorder" loses its tab and is NOT recognized (line 845 needs ".set\t")
-// -> is_reorder stays True -> maspsx auto-inserts a "nop  # branch/jump" after every `bne`/
-// `beq`/`jal` (clobbering the real delay-slot instrs in this fn). FIX: write ".set\tnoreorder"
-// with a literal TAB so maspsx honors it and inserts NO nops (we fill every delay slot by hand).
-// Then close with ".set\treorder" (tab) so maspsx re-pads the delay slot of cc1's epilogue
-// `j $31` -> yields the trailing `jr $ra; nop`. (NOTE: `bnez`/`beqz` are NOT in maspsx's
-// branch_mnemonics set, which is why the sibling's space-form ".set noreorder" happened to
-// work — it had no `bne`/`beq`; this fn does, so the tab form is required.)
 #include "common.h"
 
 #define SHARED_FN func_80150A70

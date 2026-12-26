@@ -61,18 +61,6 @@ void func_80128288(void) {
 
 #include "../shared/ov/func_801285D4.h"
 
-// @class: other
-// @unstuck(P36): none — MATCH (handwritten inline-asm scratchpad-stack-switch wrapper; manages its own frame, no trailing .set reorder)
-/*
- * HANDWRITTEN scratchpad-stack-switch wrapper (same idiom as the byte-proven
- * func_8014ED28 / func_8014F1F4 siblings). Temporarily repoints $sp into the
- * D-cache scratchpad stack based at 0x1F8003FC, calls func_800D18DC (stashing its
- * return through D_801D9484), then func_8014607C, then func_801287B8, restoring $sp
- * around each call; finally reloads D_801D9484 and calls func_80011A3C when nonzero.
- * This variant stores $sp DIRECTLY to 0x1F8003FC (no *(0x1F8003FC) indirection).
- * Manipulating $sp is not expressible in C -> full inline asm (manages its own frame);
- * no trailing ".set reorder" (that would add a stray epilogue nop).
- */
 #include "common.h"
 
 #define SHARED_FN func_801285E4
@@ -81,32 +69,8 @@ void func_80128288(void) {
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-
-/* HANDWRITTEN scratchpad-stack-switch sequencer: stores $sp at the scratchpad slot
- * 0x1F8003FC and repoints $sp into the D-cache scratchpad before each engine call,
- * restoring it after. Manipulating $sp is not expressible in C; full inline asm
- * (manages its own frame). Signature pinned by engine_core.h: void func_80128678(void). */
 #include "../shared/ov/func_80128678.h"
 
-// @class: other
-// @unstuck(P36): none — MATCH (handwritten full inline-asm scratchpad-stack-switch wrapper w/ branch)
-/*
- * HANDWRITTEN scratchpad-stack-switch dispatcher (same idiom as func_80128564 /
- * the func_8014ED28 family): repoints $sp into the D-cache scratchpad stack held
- * at *(0x1F8003FC), calls func_800D19F0, stashes its $v0 result through D_801D9484,
- * restores $sp, then dispatches on the stored value:
- *   if (D_801D9484 != 0)  { func_8001903C(); func_80018FC8(); }
- *   else                  { func_8014607C(); <scratchpad-switch> func_801287B8(); }
- * Manipulating $sp is not expressible in C; full inline asm (manages its own frame).
- *
- * NOTE (maspsx --aspsx-version=2.56): the inline ".set noreorder" is written with a
- * SPACE, so maspsx's own is_reorder tracker stays True and it auto-fills EVERY
- * jal/j/branch delay slot with a nop (GNU as honors noreorder and adds none). So do
- * NOT write explicit delay-slot nops after jal/j/bne — that yields a double nop.
- * bnez is written as `bne $v0,$zero` so maspsx recognizes it (bnez isn't in its
- * branch set). The load-delay nop after `lw $v0,%lo(...)($v0)` is auto-inserted too.
- * %hi/%lo escaped as %%hi/%%lo (bare % is an operand placeholder).
- */
 #define SHARED_FN func_80128714
 #define SHARED_SLOT D_801D9484
 #include "../shared/ov/func_80128714.h"
