@@ -18,7 +18,7 @@ Each row is dated and carries the commit it was taken at, so the chart is reprod
 (R75: a published number is generated). Append a row with `--snapshot "<label>"`; `--check` asserts the last row is
 this tree's.
 """
-import argparse, collections, datetime, json, pathlib, re, subprocess, sys
+import argparse, collections, datetime, json, pathlib, re, shutil, subprocess, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import argcheck
@@ -294,20 +294,16 @@ DECL_HOW = "/usr/bin/python3 tools/decl_census.py -j 16"
 COPIES_HOW = "/usr/bin/python3 tools/share_census.py --copies -j 16"
 
 
-def decl_counts():
-    """P3.45 T32: the declaration columns. The lines are counted here per file with decl_census's own file list and line rule (its
-    summary.json does not split .c from .h), then every directory's count must equal the census's; the copies are the distinct
-    (class, .c file) pairs of share_census --copies whose class has a ledger row. Missing or stale data refuses, naming the command."""
+def decl_lines(root):
+    """({line column: count}, extern lines by directory, raw lines, files, newest src/ mtime) of the tree at `root`, by decl_census's own
+    file list and line rule: this tree for a snapshot, a commit's extracted tree for --backfill-decl (P3.45 T34)."""
     import decl_census as dc
-    import share_census as sc
-    sj, cj = REPO / "cache/census/decls/summary.json", REPO / "cache/census/share/copies.jsonl"
-    for p, how in ((sj, DECL_HOW), (cj, COPIES_HOW)):
-        if not p.exists():
-            sys.exit(f"readability_progress: no {p.relative_to(REPO)} — run `{how}` first")
-    out = dict.fromkeys(DECL_COLS, 0)
-    dirs, raw_lines, files, newest = collections.Counter(), 0, dc.source_files(), 0
+    keep, dc.REPO = dc.REPO, root
+    files = dc.source_files()
+    dc.REPO = keep
+    out, dirs, raw_lines, newest = dict.fromkeys(DECL_COLS[:4], 0), collections.Counter(), 0, 0
     for rel in files:
-        p = REPO / rel
+        p = root / rel
         raw = p.read_bytes().decode("utf-8", "surrogateescape")
         ls = raw.split("\n")
         n = sum(1 for l in ls if "extern" in l and dc.EXT_LINE.match(l))
@@ -324,6 +320,19 @@ def decl_counts():
             out["decl_shared_lines"] += n
         elif rel.startswith("include/") or (d.count("/") == 1 and rel == f"{d}/{d.split('/')[1]}.h"):
             out["decl_header_lines"] += n
+    return out, dirs, raw_lines, files, newest
+
+
+def decl_counts():
+    """P3.45 T32: the declaration columns. The lines are counted here per file with decl_census's own file list and line rule (its
+    summary.json does not split .c from .h), then every directory's count must equal the census's; the copies are the distinct
+    (class, .c file) pairs of share_census --copies whose class has a ledger row. Missing or stale data refuses, naming the command."""
+    import share_census as sc
+    sj, cj = REPO / "cache/census/decls/summary.json", REPO / "cache/census/share/copies.jsonl"
+    for p, how in ((sj, DECL_HOW), (cj, COPIES_HOW)):
+        if not p.exists():
+            sys.exit(f"readability_progress: no {p.relative_to(REPO)} — run `{how}` first")
+    out, dirs, raw_lines, files, newest = decl_lines(REPO)
     s = json.loads(sj.read_text())
     if (+dirs != +collections.Counter(s["extern_lines_by_dir"]) or raw_lines != s["source_total"]["raw_lines"]
             or len(files) != sum(s["files"].values())):
@@ -332,12 +341,47 @@ def decl_counts():
     led = "config/dedup_exceptions.tsv"
     exc = sc.load_exceptions(led)
     recs = [json.loads(l) for l in cj.read_text().splitlines()]
-    copies = {(r["h"], r["tu"]) for r in recs if r["kind"] == "copy" and r["reason"] != "-"}
+    copies = {(r["h"], r["tu"]): "E" in r["flags"] for r in recs if r["kind"] == "copy" and r["reason"] != "-"}
     if (cj.stat().st_mtime_ns < max(newest, (REPO / led).stat().st_mtime_ns) or {r["h"] for r in recs if r["kind"] == "row"} != set(exc)
             or not all((REPO / tu).exists() for _, tu in copies)):
         sys.exit(f"readability_progress: {cj.relative_to(REPO)} is STALE (a source file or {led} changed after it) — rerun `{COPIES_HOW}`")
-    out["decl_copies"], out["decl_families"] = len(copies), len(exc)
+    out["decl_copies"], out["decl_families"], out["decl_copies_cross"] = len(copies), len(exc), sum(copies.values())
     return out
+
+
+def decl_counts_at(rev, tree):
+    """P3.45 T34: the declaration columns of commit `rev`, counted in its own src/, include/, config/ and Makefile extracted at `tree`
+    (removed again). Lines: decl_lines. Copies: this tree's share_census --scope all over the commit's sources and today's cache/sig.*.jsonl
+    (the original instruction bytes never change), with an empty exceptions ledger: a class that breaks "one source per function" is what
+    config/dedup_exceptions.tsv lists since P3.42, so the count is the ledger's where the ledger is complete (2,304 at T32) and does not
+    depend on a ledger that did not hold the cross-address classes yet. Refuses when the census leaves an instance without a source form."""
+    if tree.exists():
+        sys.exit(f"readability_progress --backfill-decl: {tree} exists; name a directory that does not")
+    (tree / "cache").mkdir(parents=True)
+    try:
+        tar = subprocess.Popen(["git", "archive", rev, "src", "include", "config", "Makefile"], cwd=REPO, stdout=subprocess.PIPE)
+        ok = subprocess.run(["tar", "-x", "-C", str(tree)], stdin=tar.stdout).returncode == 0
+        if tar.wait() or not ok:
+            sys.exit(f"readability_progress --backfill-decl: git archive {rev} failed")
+        shutil.copytree(REPO / "tools", tree / "tools", ignore=lambda d, names: [n for n in names if not n.endswith(".py")])
+        for p in REPO.glob("cache/sig.*.jsonl"):
+            shutil.copy2(p, tree / "cache")
+        out = decl_lines(tree)[0]
+        r = subprocess.run([sys.executable, "tools/share_census.py", "--scope", "all", "--exceptions", "/dev/null", "--no-cache", "--quiet",
+                            "-j", "4"], cwd=tree, capture_output=True, text=True)
+        if r.returncode:
+            sys.exit(f"readability_progress --backfill-decl: share_census at {rev} exited {r.returncode}:\n{(r.stdout + r.stderr)[-2000:]}")
+        n = collections.Counter()
+        with open(tree / "cache/census/share/classes.jsonl") as f:
+            for c in map(json.loads, f):
+                if c["violation"] and c["copies"]:
+                    n["all"] += c["copies"]
+                    n["families"] += 1
+                    n["cross"] += c["copies"] if "E" in c["flags"] else 0
+        out.update(decl_copies=n["all"], decl_families=n["families"], decl_copies_cross=n["cross"])
+        return out
+    finally:
+        shutil.rmtree(tree)
 
 
 COLS = ["date", "label", "commit", "definitions", "narrow_decls", "callees", "kr_empty", "narrow", "pinned_rows", "pinned_bodies",
@@ -360,7 +404,9 @@ COLS = ["date", "label", "commit", "definitions", "narrow_decls", "callees", "kr
         # P3.45 T32 (2026-12-25): declarations — lines of src/, extern lines by place, private copies and their ledger rows (blank on older rows)
         *DECL_COLS,
         # P3.45 T32: the `scalars` part struct_twins prints since T18.c22, an eighth consolidation part (blank on older rows: it did not exist)
-        "cons_scalar"]
+        "cons_scalar",
+        # P3.45 T34: the cross-address part of decl_copies, a scope of its own (the rest of decl_copies is at the same address)
+        "decl_copies_cross"]
 HEAD ="\t".join(COLS) + "\n"
 
 
@@ -378,10 +424,11 @@ def _esc(s):
     return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def _svg_lines(path, title, panels):
+def _svg_lines(path, title, panels, slant=False):
     """Write a stacked-panel line graph. panels: [{"title", "subtitle", "xlabels": [str], "series": [(label, color, [num])]}];
-    x = evenly spaced points (one per row), linear y from 0. Deterministic: same input, same bytes."""
-    W, PH, L, R, T, B = 1000, 300, 70, 20, 50, 60
+    x = evenly spaced points (one per row), linear y from 0; None is a gap in a line, not a zero. slant: the x labels stand at 60
+    degrees, for a long series. Deterministic: same input, same bytes."""
+    W, PH, L, R, T, B = (1000, 390, 70, 20, 64, 136) if slant else (1000, 300, 70, 20, 50, 60)
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{30 + PH * len(panels)}" '
            f'viewBox="0 0 {W} {30 + PH * len(panels)}" font-family="sans-serif">',
            f'<rect width="{W}" height="{30 + PH * len(panels)}" fill="white"/>',
@@ -390,7 +437,7 @@ def _svg_lines(path, title, panels):
         top = 30 + pi * PH
         n = len(p["xlabels"])
         x = lambda i: L + (W - L - R) * (0.5 if n == 1 else i / (n - 1))
-        vmax = max([v for _, _, vs in p["series"] for v in vs] + [1])
+        vmax = max([v for _, _, vs in p["series"] for v in vs if v is not None] + [1])
         y = lambda v: top + T + (1 - v / vmax) * (PH - T - B)
         out.append(f'<text x="{L}" y="{top + 16}" font-size="13" font-weight="bold">{_esc(p["title"])}</text>'
                    f'<text x="{L}" y="{top + 32}" font-size="11" fill="#555">{_esc(p["subtitle"])}</text>')
@@ -399,13 +446,22 @@ def _svg_lines(path, title, panels):
             out.append(f'<line x1="{L}" y1="{y(v):.1f}" x2="{W - R}" y2="{y(v):.1f}" stroke="#ddd"/>'
                        f'<text x="{L - 6}" y="{y(v) + 4:.1f}" text-anchor="end" font-size="11" fill="#555">{v:,.0f}</text>')
         for i, lab in enumerate(p["xlabels"]):
+            at = (f'x="{x(i) + 3:.1f}" y="{top + PH - B + 12}" text-anchor="end" transform="rotate(-60 {x(i) + 3:.1f} {top + PH - B + 12})"' if slant
+                  else f'x="{x(i):.1f}" y="{top + PH - B + 18}" text-anchor="middle"')
             out.append(f'<line x1="{x(i):.1f}" y1="{top + PH - B}" x2="{x(i):.1f}" y2="{top + PH - B + 5}" stroke="#888"/>'
-                       f'<text x="{x(i):.1f}" y="{top + PH - B + 18}" text-anchor="middle" font-size="10" fill="#333">{_esc(lab)}</text>')
+                       f'<text {at} font-size="10" fill="#333">{_esc(lab)}</text>')
         for si, (lab, color, vs) in enumerate(p["series"]):
-            pts = [(x(i), y(v)) for i, v in enumerate(vs)]
-            out.append(f'<polyline fill="none" stroke="{color}" stroke-width="2" points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in pts)}"/>')
+            pts = [(x(i), y(v)) for i, v in enumerate(vs) if v is not None]
+            runs = [[]]
+            for i, v in enumerate(vs):
+                if v is not None:
+                    runs[-1].append((x(i), y(v)))
+                elif runs[-1]:
+                    runs.append([])
+            out += [f'<polyline fill="none" stroke="{color}" stroke-width="2" points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in run)}"/>'
+                    for run in runs if run]
             out += [f'<circle cx="{a:.1f}" cy="{b:.1f}" r="3" fill="{color}"/>' for a, b in pts]
-            out.append(f'<text x="{W - R - 250}" y="{top + 16 + 14 * si}" font-size="12" fill="{color}">{_esc(lab)} ({vs[-1]:,})</text>')
+            out.append(f'<text x="{W - R - 250}" y="{top + 16 + 14 * si}" font-size="12" fill="{color}">{_esc(lab)} ({next((v for v in reversed(vs) if v is not None), 0):,})</text>')
     out.append("</svg>")
     path.write_text("\n".join(out) + "\n")
 
@@ -489,8 +545,8 @@ def render_decl_svg(rows):
     rows = [r for r in rows if r.get("decl_src_lines")]
     if not rows:
         return
-    xl = [f'{r["date"]} {r["label"].split(":")[0]}' for r in rows]
-    n = lambda c: [int(r[c]) for r in rows]
+    xl = [f'{r["date"]} {re.split(r":| — ", r["label"])[0]}' for r in rows]
+    n = lambda c: [int(r[c]) if r.get(c) else None for r in rows]           # blank = not counted: a gap in the line
     last = rows[-1]
     v = {c: int(last[c]) for c in DECL_COLS}
     panels = [{"title": "Declaration lines inside .c files",
@@ -505,11 +561,12 @@ def render_decl_svg(rows):
                "series": [("in shared bodies", "#1f77b4", n("decl_shared_lines")),
                           ("in include/ and binary headers", "#2ca02c", n("decl_header_lines"))]},
               {"title": "Private copies of duplicated functions",
-               "subtitle": "functions that are the same bytes in several places but do not share one source (config/dedup_exceptions.tsv)",
+               "subtitle": "functions that are the same bytes in several places but do not share one source text",
                "xlabels": xl,
-               "series": [("private copies", "#d62728", n("decl_copies")),
-                          ("functions copied (ledger rows)", "#9467bd", n("decl_families"))]}]
-    _svg_lines(DECL_SVG, "BFM-decomp — declarations and private copies (from docs/readability-progress.tsv)", panels)
+               "series": [("copies, any address", "#d62728", n("decl_copies")),
+                          ("copies, different addresses only", "#ff7f0e", n("decl_copies_cross")),
+                          ("functions copied, any address", "#9467bd", n("decl_families"))]}]
+    _svg_lines(DECL_SVG, "BFM-decomp — declarations and private copies (from docs/readability-progress.tsv)", panels, slant=True)
 
 
 def render():
@@ -526,6 +583,8 @@ def render():
            "| date | label | commit | lying declarations | of which `()` | of which `(void)` | in a pinned body | raw cast derefs (one form, raw text) | struct member reads | **raw derefs, four forms** | typed cast-member | struct defs (canonical / in .c) | layouts | duplicate classes / names | map types (% sites)  K&R sites (marked, apart) | cross-binary (apart) | return-type lies (functions / sites) |",
            "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---|---|---:|---:|---|"]
     for r in rows:
+        if not any(r.get(c) for c in COLS[3:] if c not in DECL_COLS + ["decl_copies_cross"]):
+            continue                                        # a row only the declaration columns have (P3.45 T34): its table is below
         defs = f"{g(r,'struct_defs')} ({g(r,'canon_defs')} / {g(r,'in_c_defs')})" if r.get("struct_defs") else "—"
         dups = f"{g(r,'dup_classes')} / {g(r,'dup_names')}" if r.get("dup_classes") else "—"
         mp = f"{g(r,'map_types')} ({g(r,'map_pct')} %)" if r.get("map_types") else "—"
@@ -633,11 +692,11 @@ def render():
             "![Declarations and private copies over time](readability-declarations.svg)",
             "",
             "| date | label | commit | lines of src/ | declaration lines in .c files | in shared bodies | in include/ and binary headers "
-            "| private copies | functions copied |",
-            "|---|---|---|" + "---:|" * len(DECL_COLS)]
+            "| private copies | functions copied | copies at different addresses only |",
+            "|---|---|---|" + "---:|" * (len(DECL_COLS) + 1)]
     for r in rows:
         if r.get("decl_src_lines"):
-            out.append(f"| {g(r,'date')} | {g(r,'label')} | `{r.get('commit', '')[:9]}` | " + " | ".join(g(r, c) for c in DECL_COLS) + " |")
+            out.append(f"| {g(r,'date')} | {g(r,'label')} | `{r.get('commit', '')[:9]}` | " + " | ".join(g(r, c) for c in DECL_COLS + ["decl_copies_cross"]) + " |")
     out += ["",
             "**How to read the declaration columns.** A declaration tells the compiler that a function or a variable exists",
             "somewhere else and what its type is. Normally a header says it once and every file includes the header; here the",
@@ -650,13 +709,20 @@ def render():
             "- *In shared bodies* (`decl_shared_lines`): the same lines inside the headers of `src/shared/`. Those headers hold",
             "  function bodies used by several binaries, and each brings the declarations its body needs.",
             "- *In include/ and binary headers* (`decl_header_lines`): the same lines in `include/` and in one header per source",
-            "  directory, `src/<dir>/<dir>.h`. No header of that second kind existed at the first row (P3.45 T32). This number",
+            "  directory, `src/<dir>/<dir>.h`. The first header of that second kind came with P3.45 T33. This number",
             "  should rise, by far less than the `.c` number falls, as declarations move to one place.",
             "- *Private copies* (`decl_copies`): some functions are byte for byte the same in several places and could share one",
             "  source text, but do not yet. Each `.c` file that holds its own text of such a function counts once per function.",
             "  Copies at the same address and copies at different addresses are both counted.",
-            "- *Functions copied* (`decl_families`): how many such functions there are, one row each in",
-            "  `config/dedup_exceptions.tsv` with the reason it does not share its source.",
+            "- *Copies at different addresses only* (`decl_copies_cross`): the part of the private copies whose function sits at more",
+            "  than one address. The rest have the same address in every binary. The graph draws the two counts as two lines.",
+            "- *Functions copied* (`decl_families`): how many such functions there are, over both kinds. Since P3.42 each has one row",
+            "  in `config/dedup_exceptions.tsv` with the reason it does not share its source.",
+            "",
+            "**The steps in the graph.** The big fall in private copies is P3.42, which gave most functions copied at different",
+            "addresses one shared source; the row *before the cross-address sharing* is the last state before it. Same-address",
+            "copies had mostly been shared earlier, in Phase 35, before this series starts. The points are evenly spaced: the",
+            "distance between two of them is not time.",
             "",
             "**What these numbers do not tell.** They count lines, not correctness: a repeated declaration can be true and a single",
             "one can be wrong (the *Signatures* section measures that for functions). They do not say whether two files declare the",
@@ -667,8 +733,14 @@ def render():
             "can all be merged: the ledger's reasons say what stood in the way when each was tried.",
             "",
             "The lines are counted by the rule of `tools/decl_census.py` and must equal its last census; the copies come from",
-            "`tools/share_census.py --copies`. A snapshot refuses if either is missing or stale. Rows before P3.45",
-            "T32 have no values here: they were not measured, and nothing was estimated.",
+            "`tools/share_census.py --copies`. A snapshot refuses if either is missing or stale.",
+            "",
+            "The rows before P3.45 T32 were counted later (P3.45 T34, `--backfill-decl`), each in the sources of its own commit and",
+            "by the same line rule. Their copies come from today's `tools/share_census.py` run over those sources without the",
+            "exceptions ledger, because the ledger did not list the different-address copies before P3.42; at P3.45 T32 this gives",
+            "the same 2,304 copies of 615 functions as the ledger does. A row that is not listed here was not counted, and nothing",
+            "was estimated. The commits of seven rows dated 2026-10-02 no longer exist (the history was rewritten), so P3.39 is",
+            "counted at its milestone gate's present commit, in a row of its own.",
             ""]
     DOC.write_text("\n".join(out) + "\n")
     render_names_svg(rows)
@@ -688,6 +760,10 @@ def main():
                          "signature columns; ledger columns counted at each commit; idempotent; renders")
     ap.add_argument("--backfill-cons", action="store_true",
                     help="append the P3.45 T1, T2, T14 consolidation rows (from task summaries) after the last row; idempotent; renders")
+    ap.add_argument("--backfill-decl", metavar="REV[=LABEL]", nargs="+",
+                    help="fill the blank declaration cells of the row at each commit, counted in that commit's sources; a commit without a row "
+                         "gets a dated one with LABEL; a filled cell is compared, never changed; needs --tree-dir; renders")
+    ap.add_argument("--tree-dir", metavar="DIR", help="with --backfill-decl: a directory that does not exist yet, for each commit's tree; removed again")
     a = ap.parse_args()
     head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO, capture_output=True, text=True).stdout.strip()
     if a.backfill_sig:
@@ -735,6 +811,34 @@ def main():
         TSV.write_text(HEAD + "".join(l + "\n" for l in lines))
         render()
         print(f"readability_progress --backfill-cons: {ins} row(s) inserted")
+        return 0
+    if a.backfill_decl:
+        if not a.tree_dir:
+            ap.error("--backfill-decl needs --tree-dir")
+        cols = DECL_COLS + ["decl_copies_cross"]
+        for k, spec in enumerate(a.backfill_decl):
+            rev, _, label = spec.partition("=")
+            full = _git("rev-parse", "--verify", rev + "^{commit}").stdout.strip()
+            lines = [l.split("\t") for l in TSV.read_text().splitlines()[1:] if l.strip()]
+            i = next((i for i, v in enumerate(lines) if v[2] == full), None)
+            if not full or (i is None and not label):
+                sys.exit(f"readability_progress --backfill-decl: {rev}: " + ("no row at this commit, and no =LABEL for a new one" if full else "no such commit"))
+            print(f"PROGRESS: commits {k}/{len(a.backfill_decl)}", flush=True)
+            c = decl_counts_at(full, pathlib.Path(a.tree_dir).resolve())
+            if i is None:
+                date = _git("log", "-1", "--format=%cd", "--date=short", full).stdout.strip()
+                i = sum(1 for v in lines if v[0] <= date)               # after the last row of its day
+                lines.insert(i, [date, label, full])
+            v = lines[i] = lines[i] + [""] * (len(COLS) - len(lines[i]))
+            for col in cols:
+                j = COLS.index(col)
+                if v[j] not in ("", str(c[col])):
+                    sys.exit(f"readability_progress --backfill-decl: {v[1]!r} has {col} {v[j]}, counted {c[col]} at {full[:9]}; nothing written for it")
+                v[j] = str(c[col])
+            TSV.write_text(HEAD + "".join("\t".join(v) + "\n" for v in lines))
+            print(f"readability_progress: {v[0]} {v[1]!r} at {full[:9]}: " + " ".join(f"{x[5:]} {c[x]}" for x in cols), flush=True)
+        print(f"PROGRESS: commits {len(a.backfill_decl)}/{len(a.backfill_decl)}")
+        render()
         return 0
     if a.backfill_names:
         lines = TSV.read_text().splitlines()

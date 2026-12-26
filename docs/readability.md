@@ -251,10 +251,34 @@ carry 4,112 placeholders all pending (T2's 202 folds were proposals, not yet app
 
 ![Declarations and private copies over time](readability-declarations.svg)
 
-| date | label | commit | lines of src/ | declaration lines in .c files | in shared bodies | in include/ and binary headers | private copies | functions copied |
-|---|---|---|---:|---:|---:|---:|---:|---:|
-| 2026-12-25 | P3.45 T32: declaration columns | `6151e0a58` | 9411860 | 5551366 | 13878 | 3 | 2304 | 615 |
-| 2026-12-25 | P3.45 T33: header pilot | `ffdb258e2` | 9375951 | 5515155 | 13878 | 4374 | 2304 | 615 |
+| date | label | commit | lines of src/ | declaration lines in .c files | in shared bodies | in include/ and binary headers | private copies | functions copied | copies at different addresses only |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 2026-09-10 | P36 S102 — after the 16,759 free declaration repairs | `51028a78d` | 9551501 | 5544165 | 13060 | 3 | 11488 | 3840 | 11328 |
+| 2026-09-11 | P36 close | `7a7f78e25` | 9509008 | 5542578 | 13052 | 3 | 11488 | 3840 | 11328 |
+| 2026-09-12 | t4-close | `bd7d32ec2` | 9485809 | 5542679 | 13037 | 3 | 11471 | 3834 | 11328 |
+| 2026-09-30 | P38 close | `c82a24899` | 9464739 | 5542678 | 13037 | 3 | 11467 | 3830 | 11328 |
+| 2026-10-02 | P3.39 T9: milestone gate | `884b091d9` | 9459323 | 5542678 | 13037 | 3 | 11467 | 3830 | 11328 |
+| 2026-10-15 | t2_S20 | `3f5f87dc7` | 9459323 | 5542678 | 13037 | 3 | 11467 | 3830 | 11328 |
+| 2026-10-15 | t2_S38 | `3d28d6cc4` | 9459323 | 5542678 | 13037 | 3 | 11467 | 3830 | 11328 |
+| 2026-10-15 | t2_rS20 | `ca8905984` | 9459323 | 5542678 | 13037 | 3 | 11467 | 3830 | 11328 |
+| 2026-10-16 | t4_S24 | `00919f625` | 9459323 | 5542678 | 13037 | 3 | 11467 | 3830 | 11328 |
+| 2026-10-16 | t5_main_S1 | `a308a3121` | 9459321 | 5542678 | 13037 | 3 | 11467 | 3830 | 11328 |
+| 2026-11-06 | P3.40 T12: uncovered series | `e56010d2b` | 9456577 | 5542699 | 13034 | 3 | 11463 | 3829 | 11328 |
+| 2026-11-07 | P3.40 close | `aace727c4` | 9456530 | 5542699 | 13034 | 3 | 11463 | 3829 | 11328 |
+| 2026-11-07 | P3.41 T3: return-type lie baseline (detector lands) | `233ab84eb` | 9456530 | 5542699 | 13034 | 3 | 11463 | 3829 | 11328 |
+| 2026-11-07 | P3.41 T13: return-type lies after T4 (19 ledgered) | `01d5b130e` | 9456530 | 5542699 | 13034 | 3 | 11463 | 3829 | 11328 |
+| 2026-11-08 | P3.41 T10: milestone gate | `f4b1fbad3` | 9456530 | 5542699 | 13034 | 3 | 11463 | 3829 | 11328 |
+| 2026-11-08 | P3.42 T3: before the cross-address sharing | `d516f891a` | 9456530 | 5542699 | 13034 | 3 | 11463 | 3829 | 11328 |
+| 2026-11-09 | P3.42 T5: sharing round 1 | `83fe05c5a` | 9454325 | 5542291 | 13203 | 3 | 6320 | 1681 | 6185 |
+| 2026-11-09 | P3.42 T6: sharing round 2 | `91bc3fdf7` | 9457948 | 5541205 | 13740 | 3 | 2701 | 769 | 2566 |
+| 2026-11-09 | P3.42 T6 close: sharing done | `986f52ffd` | 9458587 | 5541044 | 13893 | 3 | 2304 | 615 | 2169 |
+| 2026-11-10 | P3.42 T10: milestone gate | `2cb349305` | 9395211 | 5541011 | 13893 | 3 | 2304 | 615 | 2169 |
+| 2026-11-12 | P3.43 T15: milestone gate | `f88462baf` | 9396366 | 5541011 | 13893 | 3 | 2304 | 615 | 2169 |
+| 2026-11-13 | P3.44 T10: milestone gate | `8bac8eee3` | 9402459 | 5541011 | 13893 | 3 | 2304 | 615 | 2169 |
+| 2026-11-14 | P3.45 T14: source census (from summary) | `d6d319060` | 9402459 | 5541011 | 13893 | 3 | 2304 | 615 | 2169 |
+| 2026-11-14 | P3.45 T5: consolidation columns | `b39bed001` | 9402459 | 5541011 | 13893 | 3 | 2304 | 615 | 2169 |
+| 2026-12-25 | P3.45 T32: declaration columns | `6151e0a58` | 9411860 | 5551366 | 13878 | 3 | 2304 | 615 | 2169 |
+| 2026-12-25 | P3.45 T33: header pilot | `ffdb258e2` | 9375951 | 5515155 | 13878 | 4374 | 2304 | 615 | 2169 |
 
 **How to read the declaration columns.** A declaration tells the compiler that a function or a variable exists
 somewhere else and what its type is. Normally a header says it once and every file includes the header; here the
@@ -267,13 +291,20 @@ somewhere else and what its type is. Normally a header says it once and every fi
 - *In shared bodies* (`decl_shared_lines`): the same lines inside the headers of `src/shared/`. Those headers hold
   function bodies used by several binaries, and each brings the declarations its body needs.
 - *In include/ and binary headers* (`decl_header_lines`): the same lines in `include/` and in one header per source
-  directory, `src/<dir>/<dir>.h`. No header of that second kind existed at the first row (P3.45 T32). This number
+  directory, `src/<dir>/<dir>.h`. The first header of that second kind came with P3.45 T33. This number
   should rise, by far less than the `.c` number falls, as declarations move to one place.
 - *Private copies* (`decl_copies`): some functions are byte for byte the same in several places and could share one
   source text, but do not yet. Each `.c` file that holds its own text of such a function counts once per function.
   Copies at the same address and copies at different addresses are both counted.
-- *Functions copied* (`decl_families`): how many such functions there are, one row each in
-  `config/dedup_exceptions.tsv` with the reason it does not share its source.
+- *Copies at different addresses only* (`decl_copies_cross`): the part of the private copies whose function sits at more
+  than one address. The rest have the same address in every binary. The graph draws the two counts as two lines.
+- *Functions copied* (`decl_families`): how many such functions there are, over both kinds. Since P3.42 each has one row
+  in `config/dedup_exceptions.tsv` with the reason it does not share its source.
+
+**The steps in the graph.** The big fall in private copies is P3.42, which gave most functions copied at different
+addresses one shared source; the row *before the cross-address sharing* is the last state before it. Same-address
+copies had mostly been shared earlier, in Phase 35, before this series starts. The points are evenly spaced: the
+distance between two of them is not time.
 
 **What these numbers do not tell.** They count lines, not correctness: a repeated declaration can be true and a single
 one can be wrong (the *Signatures* section measures that for functions). They do not say whether two files declare the
@@ -284,6 +315,12 @@ older `*_shared.h` headers inside overlay directories are in no column. Fewer pr
 can all be merged: the ledger's reasons say what stood in the way when each was tried.
 
 The lines are counted by the rule of `tools/decl_census.py` and must equal its last census; the copies come from
-`tools/share_census.py --copies`. A snapshot refuses if either is missing or stale. Rows before P3.45
-T32 have no values here: they were not measured, and nothing was estimated.
+`tools/share_census.py --copies`. A snapshot refuses if either is missing or stale.
+
+The rows before P3.45 T32 were counted later (P3.45 T34, `--backfill-decl`), each in the sources of its own commit and
+by the same line rule. Their copies come from today's `tools/share_census.py` run over those sources without the
+exceptions ledger, because the ledger did not list the different-address copies before P3.42; at P3.45 T32 this gives
+the same 2,304 copies of 615 functions as the ledger does. A row that is not listed here was not counted, and nothing
+was estimated. The commits of seven rows dated 2026-10-02 no longer exist (the history was rewritten), so P3.39 is
+counted at its milestone gate's present commit, in a row of its own.
 
