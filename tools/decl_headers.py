@@ -942,13 +942,38 @@ def pp_lines(pp):
     return out
 
 
+LINE_DIRECTIVE = re.compile(rb"(?m)^[ \t]*#[ \t]*line\b.*$")
+
+
+def real_lines(judge, c, lines):
+    """pp_lines of a .c file with `#line` directives, at the places the source has: cpp numbers its lines by the directives. The directives stay in what
+    cc1 reads, its code depends on them (ov_SC07_002_jr_8017C8D0.c); a copy without them only gives the numbers."""
+    raw = (judge.base / c).read_bytes()
+    if not LINE_DIRECTIVE.search(raw):
+        return lines
+    flat = f"{c[:-2]}.{threading.get_ident()}.c"
+    (judge.base / flat).write_bytes(LINE_DIRECTIVE.sub(b"", raw))
+    cpp = judge.cmds[c][0]
+    r = subprocess.run(["bash", "-c", cpp[:cpp.rindex(" ") + 1] + flat], cwd=judge.base, capture_output=True, stdin=subprocess.DEVNULL)
+    (judge.base / flat).unlink()
+    text = lambda ls: [(i, l) for i, l in enumerate(ls) if l[0] and l[2].strip()]
+    at, was = text(lines), text(pp_lines(r.stdout))
+    if [l[2] for _, l in at] != [l[2] for _, l in was]:
+        sys.exit(f"decl_headers: {c}: its text differs without its #line directives (does it use __LINE__?), so its lines cannot be placed")
+    out = [(None, 0, t) for _, _, t in lines]
+    for (i, _), (_, (f, n, t)) in zip(at, was):
+        out[i] = (c if f == flat else f, n, t)
+    return out
+
+
 class Trial:
     """One failing TU: its HEAD preprocessed text, with any subset of its symbols moved."""
 
     def __init__(self, plan, judge, c):
         self.c, self.j, self.d = c, judge, plan.dir_of[c]
         pp = judge.pp(judge.base, c)
-        self.lines = pp_lines(pp)
+        cpp_lines = pp_lines(pp)
+        self.lines = real_lines(judge, c, cpp_lines)
         self.want = judge.want[c]["sha"]
         deps = plan.w.dir_tus[self.d][c]
         self.gone = []
@@ -977,7 +1002,7 @@ class Trial:
             self.at = max(i for i, l in enumerate(self.lines) if l[0] in hs) + 1
         else:
             self.at = next((i for i, l in enumerate(self.lines) if l[0] == c and l[1] >= after), len(self.lines))
-        self.back = self.lines[self.at][:2] if self.at < len(self.lines) and self.lines[self.at][0] else None
+        self.back = cpp_lines[self.at][:2] if self.at < len(self.lines) and cpp_lines[self.at][0] else None
         adds = self.new and (is_overlay(self.d) or any(l.reach for _, l in self.new.values()))
         self.prelude = [t for f, t in judge.prelude(c) if f not in deps] if adds and PRELUDE not in deps else []
 
@@ -1161,14 +1186,6 @@ def guard(plan, texts, was, allow=None, say=print):
         raise SystemExit("decl_headers: stopped, nothing written:\n  " + "\n  ".join(stop))
 
 
-def without_line_directives(tree):
-    """Blanks the `#line` directives of a scratch tree's src/: Trial finds a declaration by cpp's line numbers, cc1's assembly does not hold them."""
-    for p in (tree / "src").rglob("*.[ch]"):
-        raw = p.read_bytes()
-        if b"#line" in raw:
-            p.write_bytes(re.sub(rb"(?m)^[ \t]*#line\b.*$", b"", raw))
-
-
 def run_apply(w, wanted, work, retry=False, say=print, allow=None):
     """Plan, edit a scratch tree, judge, refuse, again until every touched TU is HEAD's. ({file: new text}, ledger, report dict)."""
     t0 = time.time()
@@ -1179,7 +1196,6 @@ def run_apply(w, wanted, work, retry=False, say=print, allow=None):
     base, new = work / "base", work / "new"
     w.base_tree(base)
     w.base_tree(new)
-    without_line_directives(base)
     judge = Judge(w, base)
     plan = Plan(w, wanted, ledger)
     judge.load(plan.D)
