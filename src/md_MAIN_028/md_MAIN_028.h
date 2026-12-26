@@ -16,9 +16,6 @@ extern void (*D_800CBEE0[])();
 extern s32 D_800CBF14;
 extern s32 D_800CBF54;
 
-extern void guess_AddPolyG4(void *, s32);
-extern void func_80017DC4(u16 *, MATRIX *);
-extern void func_80017E68(s16 *, s32 *);
 extern void RotMatrixYXZ(void *, void *);
 extern void func_800CAEC0(Unkstruct_80126B58 *);
 extern s32 guess_FreeObjectAndSubObject_13(void);

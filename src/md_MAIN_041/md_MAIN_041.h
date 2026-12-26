@@ -18,10 +18,6 @@ extern s16 D_80126B18;
 extern s16 D_80126B1A;
 extern s16 D_80126B1C;
 
-extern void func_80013E94(u16 *, u32 *);
-extern void guess_AddPolyG4(void *, s32);
-extern void func_80017E68(s16 *, s32 *);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *, s32 *);
 extern void RotMatrixYXZ(void *, void *);
 extern void func_800CAEC0(Unkstruct_80126B58 *);
 extern void guess_FreeObjectAndSubObject_3(void);

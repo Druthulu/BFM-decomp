@@ -24,8 +24,6 @@ extern s16 D_800CC29A;
 extern s16 D_800CC29C;
 
 extern void func_80015954(SVECTOR *, s32 *);
-extern void func_80017DC4(u16 *, MATRIX *);
-extern void guess_BuildCircle12Points(struct Poly12Obj *, u16);
 extern void func_800CAEC0(Unkstruct_80126B58 *);
 extern void func_800CAF5C(s32 *);
 extern void func_800CAF90(Unkstruct_80126B58 *);

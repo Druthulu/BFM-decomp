@@ -130,16 +130,13 @@ extern s32 D_801F44D0;
 
 extern s32 func_80013478(s16 *, s16 *);
 extern void guess_ZeroMemory(void *, s32);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *, s32 *);
 extern void func_8001C97C(s32 *);
 extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *, void *);
-extern void guess_BuildCircle12Points(struct Poly12Obj *, u16);
 extern void func_8002A790(u8 *);
 extern void RotTransSV(s32, s32, void *);
 extern MATRIX *RotMatrixZYX(SVECTOR *, MATRIX *);
 extern s32 RotMatrixX(s32, void *);
 extern void func_800599B8(u16 *, u16 *);
-extern void func_800D0C48(u16);
 extern s32 guess_StepPairSequence(RenderHead *, PairSeqCur_80128D60 *);
 extern u8 *func_8012913C(s32);
 extern void func_801292C8(u8 *);

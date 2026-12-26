@@ -35,10 +35,6 @@ extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerP
 extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
 
 extern void func_80015954(SVECTOR *, s32 *);
-extern void guess_AddPolyG4(void *, s32);
-extern void func_80017DC4(u16 *, MATRIX *);
-extern void func_80017DF8(s16 *, void *);
-extern void guess_BuildCircle12Points(struct Poly12Obj *, u16);
 extern void ApplyMatrixSV(void *, void *, void *);
 extern void RotMatrixYXZ(void *, void *);
 extern void func_800CAEB0(Unkstruct_80126B58 *);

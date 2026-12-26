@@ -17,8 +17,6 @@ extern u8 D_800CB55C;
 extern u8 D_800CB55D;
 extern u8 D_800CB55E;
 
-extern void func_80017DC4(u16 *, MATRIX *);
-extern void guess_BuildCircle12Points(struct Poly12Obj *, u16);
 extern void ApplyMatrixSV(void *, void *, void *);
 extern void RotMatrixYXZ(void *, void *);
 extern void func_800CAEB0(Unkstruct_80126B58 *);

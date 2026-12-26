@@ -25,7 +25,6 @@ extern s16 D_801F1480;
 extern s16 D_801F1482;
 
 extern s32 guess_TestGameFlag(u32);
-extern s32 func_800D0F4C(u8);
 extern s32 func_800D0F8C(u8);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *, s32);
 extern void guess_FreeActor(Unkstruct_801202A0 *);

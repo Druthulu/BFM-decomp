@@ -20,8 +20,6 @@ extern u8 D_800CD7A9;
 extern u8 D_800CD7AA;
 
 extern void guess_ZeroMemory(void *, s32);
-extern void guess_AddPolyG4(void *, s32);
-extern void guess_BuildCircle12Points(struct Poly12Obj *, u16);
 extern s32 VectorNormalSS(void *, void *);
 extern void RotTransSV(void *, void *, void *);
 extern s32 func_800CCBC0(void);

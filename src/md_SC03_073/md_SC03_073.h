@@ -34,9 +34,7 @@ extern s32 D_801F65F0;
 extern s32 D_801F661C;
 
 extern s32 func_80012ABC(s32, s32, s32);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *, s32 *);
 extern MATRIX *RotMatrixZYX(s32, s32);
-extern void func_800D0C48(u16);
 extern void guess_SetMainCameraHandler(s32, s32);
 extern void func_8012A094(Unkstruct_80126948 *);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *, s32);

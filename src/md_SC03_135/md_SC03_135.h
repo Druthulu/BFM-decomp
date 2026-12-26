@@ -93,12 +93,9 @@ extern s32 D_801EADF0;
 
 extern s32 func_80012ABC(s32, s32, s32);
 extern s32 guess_RequestResourceLoad(s32, s32, s32, s32, s32);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *, s32 *);
 extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 extern s32 guess_TestGameFlag(u32);
 extern MATRIX *RotMatrixZYX(s32, s32);
-extern void func_800D0C48(u16);
-extern void func_800D24A0(s16);
 extern u32 *func_800D2650(Unkstruct_8017DD28 *, u8 *, s16, s16, s32, u32);
 extern u8 *func_800D27DC(u32, POLY_FT4 *, u16 *, s16, u16);
 extern u32 *func_800D29F8(s16, u32 *, u16 *, s16, u16);

@@ -22,10 +22,7 @@ extern u8 D_80114EC8[];
 extern s16 D_80126B18[];
 
 extern s32 func_80012ABC(s32, s32, s32);
-extern void func_80013E94(u16 *, u32 *);
 extern void func_80013F3C(void *);
-extern void func_80017DC4(u16 *, MATRIX *);
-extern void func_80017E68(s16 *, s32 *);
 extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *, void *);
 extern void RotMatrixYXZ(void *, void *);
 extern void func_800CAED0(Unkstruct_80126B58 *);

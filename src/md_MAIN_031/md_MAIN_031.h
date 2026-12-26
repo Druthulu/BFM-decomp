@@ -25,7 +25,6 @@ extern u16 D_8011F9D0[];
 extern u16 D_801270C0;
 
 extern s32 func_80012ABC(s32, s32, s32);
-extern void func_80017DC4(u16 *, MATRIX *);
 extern s32 guess_TestGameFlag(u32);
 extern void func_800CAE74(Unkstruct_800CAE74 *, Unkstruct_800CAE74 *, s32 *);
 extern void func_800CAFE4(Unkstruct_80126B58 *);

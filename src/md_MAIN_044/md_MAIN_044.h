@@ -23,7 +23,6 @@ extern Poly12Obj D_800CEBF4[];
 
 extern void func_80013F3C(void *);
 extern void func_80015954(SVECTOR *, s32 *);
-extern void guess_BuildCircle12Points(struct Poly12Obj *, u16);
 extern void ApplyMatrixSV(void *, void *, void *);
 extern void RotMatrixYXZ(void *, void *);
 extern void guess_FreeObjectAndSubObject_21(void);
@@ -44,7 +43,6 @@ extern s32 func_800CD894(void *);
 extern void func_800CDDA8(void);
 extern void func_800CE004(Unkstruct_8011D030 *);
 extern void func_800CE134(s32);
-extern struct Unkstruct_800B5BD8 *func_800D21C4(void *, s32, s32);
 extern void func_800D23D0(s16 *);
 extern void guess_RotTransSVWithMatrix(s32, s32, s32);
 extern s32 func_80135168(u16, u16 *, u16 *);

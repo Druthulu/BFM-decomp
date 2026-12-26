@@ -31,7 +31,6 @@ extern u16 D_80126C4E;
 extern u16 D_80126D10;
 extern u16 D_80126D12;
 
-extern s16 func_8001311C(s16, s16, s16);
 extern s32 func_80013478(s16 *, s16 *);
 extern void func_80013F3C(void *);
 extern void guess_ZeroMemory(void *, s32);

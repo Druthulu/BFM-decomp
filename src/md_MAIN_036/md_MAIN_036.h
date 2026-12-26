@@ -29,9 +29,6 @@ extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 extern void func_80015954(SVECTOR *, s32 *);
-extern void func_80017DC4(u16 *, MATRIX *);
-extern void func_80017DF8(s16 *, void *);
-extern void func_80017E68(s16 *, s32 *);
 extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *, void *);
 extern MATRIX *RotMatrixZYX(s32, s32);
 extern void func_800CAEE0(Unkstruct_80126B58 *);

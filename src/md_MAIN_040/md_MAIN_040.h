@@ -16,7 +16,6 @@ extern s32 D_800CB9B4;
 extern s32 D_800CB9F4;
 extern s32 D_800CBD74;
 
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *, s32 *);
 extern MATRIX *RotMatrixZYX(s32, s32);
 extern void func_800CAED0(Unkstruct_80126B58 *);
 extern void guess_FreeObjectAndSubObject_6(void);

@@ -18,9 +18,7 @@ extern s32 D_800CE8CC;
 extern s16 D_800CE8D4;
 
 extern s32 func_80012ABC(s32, s32, s32);
-extern void func_8001382C(s16, void *, void *);
 extern void func_80015954(SVECTOR *, s32 *);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *, s32 *);
 extern void ApplyMatrixSV(void *, void *, void *);
 extern MATRIX *RotMatrixZYX(s32, s32);
 extern void func_800CCCF4(Unkstruct_80126B58 *);

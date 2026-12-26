@@ -5,6 +5,8 @@
 # kind `include`: name is a .c file of the dir that refused the #include of the header itself.
 scope	name	kind	cause	evidence
 game	func_800133E4	func	compile	src/800.c:465: too few arguments to function `func_800133E4'
+game	func_8001534C	func	compile	src/ov_SC01_077/ov_SC01_077_jr_80135888.c:21: conflicting types for `func_8001534C'
+game	func_8001C1E4	func	compile	src/ov_SC07_000/ov_SC07_000_jr_8017BEBC.c:987: incompatible type for argument 2 of `func_8001C1E4'
 game	func_8002AC00	func	compile	src/ov_SC01_077/ov_SC01_077_jr_80183CF4.c:371: conflicting types for `func_8002AC00'
 game	func_80040DE8	func	def-conflict	src/sgap_4.c: func_8003DC90: or $2,$7,$2 -> or $17,$7,$2
 game	func_80041354	func	def-conflict	src/sgap_4.c: func_8003DC90: move $20,$7 -> move $19,$7

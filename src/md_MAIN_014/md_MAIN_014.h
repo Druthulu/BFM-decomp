@@ -10,9 +10,6 @@ extern u8 D_800CB5C8[];
 extern void (*D_800CB5DC[])(void);
 extern s32 D_800CB610;
 
-extern void guess_AddPolyG4(void *, s32);
-extern void func_80017DC4(u16 *, MATRIX *);
-extern void func_80017E68(s16 *, s32 *);
 extern void RotMatrixYXZ(void *, void *);
 extern void func_800CAEB0(Unkstruct_80126B58 *);
 extern void func_800CAF90(Unkstruct_8011D030 *);
