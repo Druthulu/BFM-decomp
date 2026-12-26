@@ -1,0 +1,33 @@
+field	type	clean	reads_u	reads_s	reads_byte	writes_u	writes_s	writes_byte	writes_whole	compound_u	compound_s	addr_u	addr_s	sites	respelled_other_sign	value_conv_read	value_conv_store	s16_locals	byte_conv	ptr_casts	diff_1	diff_2	note
+unk2	u16	yes	1121	32	0	715	5258	0	0	182	14	5	1	7328	5305	29	0	0	0	1	0	-	
+unk34	u16	yes	1691	0	0	2516	324	0	0	294	0	3	0	4828	324	0	0	0	0	0	0	-	
+unk36	u16	yes	414	259	0	133	0	0	0	0	0	0	0	806	259	259	0	0	0	0	0	-	
+unk3A	u16	yes	226	7	0	137	0	0	0	0	0	0	0	370	7	7	0	0	0	0	0	-	
+unk3E	u16	yes	225	1	0	137	0	0	0	0	0	0	0	363	1	1	0	0	0	0	0	-	
+unk42	u16	yes	225	13	0	137	0	0	0	0	0	0	0	375	13	13	0	0	0	0	0	-	
+unk50	u16	yes	153	1	0	0	3	0	0	1	0	0	0	158	4	1	1	0	0	0	1	0	attempt 1: constant regrouped on narrowing to u16; cured by (s16)(value)
+unk52	u16	yes	160	2	0	12	21	0	0	1	0	0	0	196	23	2	1	5	0	0	10	0	attempt 1: -0x30 into u16 loads 0xffd0; cured by s16 local x5 + (s16)(value) x1; whole field s16 also IDENTICAL (159 read casts)
+unk54	u16	yes	153	2	0	12	4	0	0	1	0	0	0	172	6	2	1	0	0	0	1	0	as unk50
+unk5C	u16	yes	716	0	0	1277	829	0	0	261	0	0	2	3085	831	0	0	0	0	2	0	-	
+unk5E	u16	yes	123	0	306	98	17	0	0	0	0	0	1	545	18	0	0	0	306	1	0	-	byte arm dropped, (u8) at 306 reads
+unk86	u16	yes	69	0	0	18	1	0	0	33	0	0	0	121	1	0	0	0	0	0	0	-	
+unk88	u16	yes	151	2	0	172	8	0	0	0	0	0	0	333	10	2	0	0	0	0	0	-	
+unk8A	u16	yes	114	14	0	171	7	0	0	0	0	0	0	306	21	14	0	0	0	0	0	-	
+unk8C	u16	yes	123	4	0	164	15	0	0	0	0	0	0	306	19	4	0	0	0	0	0	-	
+unkC0	u8	yes	2	0	0	379	2	0	0	0	0	0	0	383	2	0	0	0	0	0	0	-	
+unkC1	u8	yes	146	0	0	205	547	0	0	0	0	0	0	898	547	0	0	0	0	0	0	-	
+unkC2	u8	yes	330	0	0	1615	6	0	0	10	0	0	0	1961	6	0	0	0	0	0	0	-	
+unk1C	s32	yes	2	3107	0	14	4766	0	0	0	1018	0	1	8908	16	2	0	0	0	0	0	-	
+unk58	s32	yes	9	954	0	3	1091	0	0	0	0	0	0	2057	12	9	0	0	0	0	0	-	
+unk60	s16	yes	5	799	0	11	42	0	0	0	0	0	1	858	16	4	0	0	0	0	0	-	
+unk70	s16	yes	536	3087	7	147	177	0	0	64	4	0	0	4022	747	535	0	0	7	0	0	-	byte arm dropped, (u8) at 7 reads
+unk76	s16	yes	10	884	0	20	315	0	0	1	4	0	0	1235	31	9	0	0	0	0	0	-	
+unk84	s16	yes	8	83	0	6	167	0	0	3	10	0	0	277	17	8	0	0	0	0	0	-	
+unk94	s32	yes	1	467	0	0	253	0	0	0	1	0	0	722	1	1	0	0	0	0	0	-	
+unk98	s16	yes	0	284	0	11	944	0	0	0	0	0	0	1239	11	0	0	0	0	0	0	-	
+unkB4	s32	yes	133	157	0	0	276	0	0	0	5	0	0	571	133	133	0	0	0	0	0	-	
+unkFC	s16	yes	209	1396	3	332	2360	3	0	18	46	1	1	4370	560	205	4	0	0	1	1	0	attempt 1: constant regrouped on narrowing to s16; cured by (u16)(value) x4; byte arm kept (3 byte writes)
+unkFE	s16	yes	141	893	2	208	1517	0	0	14	75	0	2	2852	363	140	0	0	0	0	1	0	byte arm dropped: 2 reads of the high byte (func_801A7604) load lbu, (x >> 8) gives lhu+srl; IDENTICAL with the byte arm kept
+unk10A	s16	yes	6	192	3	8	422	3	0	0	2	0	0	636	14	6	0	0	0	0	0	-	byte arm kept (3 byte writes)
+val	s32	yes	0	22	0	5	166	0	0	0	2	0	0	195	5	0	0	0	0	0	0	-	unkF8.val; the lo/hi and byte arms stay
+hi	u16	no	13411	2867	0	5772	2920	0	41	1147	43	273	13	26487	5843	2863	0	147	0	13	47	1	NOT CLEAN: 2 sites stay, ov_SC06_022_jr_8017BEBC.c:1899-1900 func_80180700 (s16 += grouping of -0x1F, REGALLOC); whole field s16: 49 DIFF

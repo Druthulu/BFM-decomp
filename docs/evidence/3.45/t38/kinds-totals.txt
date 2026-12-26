@@ -1,0 +1,19 @@
+overlays 136 with a kind table 135
+(overlay, kind number) rows 4029
+kind numbers in use 943
+distinct kinds by handler alone 213 one overlay 137 several 76
+distinct kinds by handler + direct callees and state functions [the definition] 909 one overlay 713 several 196
+distinct kinds by whole closure 942 one overlay 751 several 191
+private bodies that are asm only 0
+handler in the engine block: 20
+by kind number: one overlay 757 several 186
+several-overlay kinds outside the engine 176 function instances 7288 C bodies 6077 of them in src/shared 429 kinds with every body in src/shared 2
+kinds with 0 private functions 18
+private: function instances 12590 source bodies 11055 lines 294158
+  of them, source used by that kind only: bodies 10681 lines 291675
+closure nodes by status (instances) {'engine': 46228, 'private': 12592, 'kinds': 835, 'outside': 17}
+hand-off call sites from private bodies 20876 {'kinds': 1342, 'engine': 19494, 'outside': 40} through a table 4
+hand-offs by the helper's declared parameter {'integer': 2424, 'the slot type': 16774, 'another pointer': 145, '(none declared)': 729, 'void *': 555, '(main or no body)': 249}
+kinds using gap variants 333 kinds reading a common field both ways 79 both-sign fields [('unk8.i.hi', 20), ('unk70', 18), ('unkFC', 17), ('unkC.i.hi', 16), ('unk4.i.hi', 16), ('unkFE', 8), ('unk2', 5), ('unk76', 3), ('blkDC.f.unkDC.i.lo', 2), ('unk84', 2), ('blkDC.f.unkDC.i.hi', 1), ('unk5C.h.unk60', 1), ('unk88', 1), ('unk8C', 1)]
+size of kinds (private bodies) [('0', 18), ('1-4', 358), ('31+', 69), ('5-30', 464)]
+unions in the slot 143 in gap members {'extA': 1, 'extB': 1, 'extB4': 1, 'extB8': 1, 'extE': 3, 'extF': 1, 'blkDC': 35, 'extD': 58} in common 42 innermost by sort {('common', 'sign'): 29, ('common', 'view'): 1, ('gap', 'view'): 1, ('gap', 'sign'): 81}
