@@ -103,15 +103,9 @@ const Blk8 D_801EF474 = {-43, -130, -267, 0};
 const Blk8 D_801EF47C = {8, 992, 0, 0};
 const Blk8 D_801EF484 = {8, 992, 0, 0};
 
-void func_801EF804(u32 arg0) {
-    Blk8 buffer;
-
-    buffer = D_801EF474;
-
-    if (func_80171D78(arg0, &buffer)) {
-        ((void (*)(u32))func_80171A1C)(arg0);
-    }
-}
+#define SHARED_FN func_801EF804
+#include "../shared/slot_801EF468/cls_fabecac7ca9c.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_801EF86C

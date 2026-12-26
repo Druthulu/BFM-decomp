@@ -26,4 +26,4 @@ Traps: cookbook C0753 (the judge), C0754 (what moves besides the definition), C0
 ## The ledger
 A row = one class that does not share everywhere, with what refused it and how the second attempt ended. The check fails both ways: an
 unledgered copy is a violation, and a row nothing needs any more (its class is gone, or shares one source) is stale: delete it.
-2 rows are left of 615 (`fabecac7ca9c` in md_SC03_079, `ebc6c5b4bc44` in resident).
+1 row is left of 615 (`ebc6c5b4bc44` in resident).

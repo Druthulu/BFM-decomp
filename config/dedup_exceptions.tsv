@@ -14,7 +14,6 @@
 #   DEAD-TYPE    (3.42 T6.c4) a cross class whose texts leave a struct with no user (type_census dead), refused when the type is
 #                twin-listed or referenced elsewhere; cross TU-CONFLICT rows carry the rank-1 compiler line, the other texts' reasons in note
 # A row is evidence, not a shrug: note names the tool run, the file(s) that stay private with the message that refused the shared text,
-# the second attempt with its result, and how many sites share already. 3.45 T35 left 2 rows of 615 (docs/ops/share-route.md).
+# the second attempt with its result, and how many sites share already. 3.45 T35 left 1 row of 615 (docs/ops/share-route.md).
 h_exact	reason	nins	instances	note
-fabecac7ca9cbfcd6e104907f2c87aa45ef15cda	TU-CONFLICT	26	6	share_body t35c4: src/md_SC03_079/md_SC03_079.c: cls_fabecac7ca9c.h: incompatible types in assignment (`buffer = D_801EF474`: the file defines `const Blk8_md_SC03_076 D_801EF474[3]`); second attempt: the array split into Blk8 D_801EF474, D_801EF47C, D_801EF484: compiles, md_SC03_079 linked BYTE-IDENTICAL, not taken: it adds two symbols; 5 of 6 sites share
 ebc6c5b4bc44944971d1805bfd1b6c2170360ffd	TU-CONFLICT	21	5	share_body t35c4: src/resident/resident_jr_800D128C.c: relocation names `func_801399F0', `func_80139914' in HEAD, `guess_GetTextWindowResult', `guess_CloseTextWindow' in the text; second attempt: rename_sym in resident: resident BYTE-IDENTICAL, 142 overlays fail to extract (splat: Duplicate symbol detected! guess_CloseTextWindow; their symbol files stack on config/symbols.resident.txt); 4 of 5 sites share

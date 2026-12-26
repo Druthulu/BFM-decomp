@@ -76025,17 +76025,6 @@ groups:
       - { binary: ov_SC04_018, vram: 0x8018C3F0, name: func_8018C3F0 }
       - { binary: ov_SC04_019, vram: 0x8018C3F0, name: func_8018C3F0 }
       - { binary: ov_SC05_017, vram: 0x8018C0F0, name: func_8018C0F0 }
-  - id: X_fabecac7ca9c
-    tier: h_exact
-    hash: fabecac7ca9cbfcd6e104907f2c87aa45ef15cda
-    source: src/shared/slot_801EF468/cls_fabecac7ca9c.h
-    func: SHARED_FN
-    members:
-      - { binary: md_SC03_073, vram: 0x801EF7F4, name: func_801EF7F4 }
-      - { binary: md_SC03_074, vram: 0x801EF7F4, name: func_801EF7F4 }
-      - { binary: md_SC03_075, vram: 0x801EF7F4, name: func_801EF7F4 }
-      - { binary: md_SC03_077, vram: 0x801EF828, name: func_801EF828 }
-      - { binary: md_SC03_078, vram: 0x801EF7F4, name: func_801EF7F4 }
   - id: X_e4c5304f83a7
     tier: h_exact
     hash: e4c5304f83a7a21debb66351c984a7e5cb9cf8cc
@@ -78199,3 +78188,15 @@ groups:
     members:
       - { binary: md_MAIN_039, vram: 0x800CBC40, name: func_800CBC40 }
       - { binary: md_MAIN_040, vram: 0x800CB8A8, name: func_800CB8A8 }
+  - id: X_fabecac7ca9c
+    tier: h_exact
+    hash: fabecac7ca9cbfcd6e104907f2c87aa45ef15cda
+    source: src/shared/slot_801EF468/cls_fabecac7ca9c.h
+    func: SHARED_FN
+    members:
+      - { binary: md_SC03_073, vram: 0x801EF7F4, name: func_801EF7F4 }
+      - { binary: md_SC03_074, vram: 0x801EF7F4, name: func_801EF7F4 }
+      - { binary: md_SC03_075, vram: 0x801EF7F4, name: func_801EF7F4 }
+      - { binary: md_SC03_077, vram: 0x801EF828, name: func_801EF828 }
+      - { binary: md_SC03_078, vram: 0x801EF7F4, name: func_801EF7F4 }
+      - { binary: md_SC03_079, vram: 0x801EF804, name: func_801EF804 }
