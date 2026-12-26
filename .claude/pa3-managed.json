@@ -11,8 +11,8 @@
       "user": null
     },
     ".claude/agents/pa-claude.md": {
-      "base": "3.38.35",
-      "sha": "fd3e7e65ed05aeed06a06ba8c162c75477e60e2dc2df519698efa51108b5216d",
+      "base": "3.39.36",
+      "sha": "6c7d3b6de04ab05f47997c448d4c5edfcfb7fad4dbf1a84305827d9e1f2da92e",
       "user": null
     },
     ".claude/agents/pa-coder.md": {
@@ -217,7 +217,7 @@
     },
     "tools/bench.py": {
       "base": null,
-      "sha": "f00067e2cc0c8b5a44b9e1f80fea8c8c42c54d1c62741f59633b01e50806c329",
+      "sha": "29d3dfdb6e4021707be2a4a2b9714be9810874f1258a0edd4c87060fb4c3a2da",
       "user": null
     },
     "tools/card.py": {
@@ -357,9 +357,9 @@
     }
   },
   "format": 1,
-  "git": "a69db63c",
-  "installed": "2026-12-25T08:36:25Z",
+  "git": "fa165d80",
+  "installed": "2026-12-26T07:22:39Z",
   "package": null,
-  "phase": "3.38.1",
-  "upstream_version": "3.38.1"
+  "phase": "3.39.0",
+  "upstream_version": "3.39.0"
 }
