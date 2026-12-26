@@ -1,0 +1,26 @@
+# T39: the 24 functions of the method test, fixed 2026-12-26 at 472a18fa3a before any attempt. ins, jt (jump tables) and copies from build/; tu = the unit the test builds.
+id	func	group	lever	wall	ins	jt	copies	tu
+P1	func_801873C8	pin	pin	loop-iv	27	0	1	src/ov_SC03_105/ov_SC03_105_jr_80186DDC.c
+P2	func_8012B0B4	pin	instruction/pin	no-c-spelling	38	0	141	src/ov_SC03_099/ov_SC03_099_jr_8012ACE0.c
+P3	func_80182788	pin	pin	greg-priority	76	0	2	src/ov_SC03_091/ov_SC03_091_jr_80182268.c
+P4	func_80135004	pin	keepalive/pin	lreg-priority/sched1-birth-boost	89	0	141	src/ov_MAIN_012/ov_MAIN_012_jr_80131340.c
+P5	func_8017EC90	pin	pin	expand-hardreg-var	100	1	3	src/ov_SC03_007/ov_SC03_007_jr_8017AE2C.c
+P6	func_80017B98	pin	pin	cse-copy-merge	128	0	1	src/800.c
+P7	func_80184F08	pin	pin	combine-copy-merge	145	0	4	src/ov_SC01_077/ov_SC01_077_jr_80183CF4.c
+P8	func_80190D70	pin	pin	cse-const-addr	192	0	1	src/ov_SC06_032/ov_SC06_032_jr_801902EC.c
+O1	func_801A395C	other	keepalive	flow-unused-result	29	0	1	src/md_SC07_004/md_SC07_004.c
+O2	func_8013CF68	other	instruction	cse-const-addr	63	0	141	src/ov_MAIN_012/ov_MAIN_012_jr_8013C98C.c
+O3	func_80183ACC	other	barrier	dbr-delay-fill	75	0	2	src/ov_SC03_024/ov_SC03_024_jr_801830A8.c
+O4	func_8017D96C	other	launder	sched1-order	89	0	5	src/ov_SC03_108/ov_SC03_108_jr_8017BEBC.c
+O5	func_80182268	other	barrier	cse-value-forward	100	0	5	src/ov_SC07_006/ov_SC07_006_jr_8017BEBC.c
+O6	func_80180A38	other	barrier	jump2-crossjump	113	0	6	src/ov_SC03_102/ov_SC03_102_jr_8017BEBC.c
+O7	func_80181E08	other	launder	combine-copy-merge	162	0	2	src/ov_SC06_025/ov_SC06_025_jr_8017EEC4.c
+O8	func_8017EB08	other	launder	flow-known-value	279	1	3	src/ov_SC01_009/ov_SC01_009_jr_8017E590.c
+C1	func_80187EB4	clean	-	-	31	0	2	src/ov_SC02_000/ov_SC02_000_jr_80187B40.c
+C2	func_800CCF50	clean	-	-	65	0	1	src/md_MAIN_043/md_MAIN_043.c
+C3	func_801816F0	clean	-	-	70	0	2	src/ov_SC03_002/ov_SC03_002_jr_801815AC.c
+C4	func_8012CC88	clean	-	-	105	0	141	src/ov_SC03_099/ov_SC03_099_jr_8012ACE0.c
+C5	func_8017DBE0	clean	-	-	135	0	3	src/ov_SC06_020/ov_SC06_020_jr_8017C24C.c
+C6	func_801A0E28	clean	-	-	162	0	1	src/md_SC07_003/md_SC07_003.c
+C7	func_8017C8B0	clean	-	-	246	0	1	src/ov_SC02_005/ov_SC02_005_jr_8017AE2C.c
+C8	func_80182168	clean	-	-	299	1	3	src/ov_SC02_037/ov_SC02_037_jr_8017AE2C.c
