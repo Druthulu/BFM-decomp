@@ -313,8 +313,9 @@ void func_801822F0(s32 a0) {
 }
 
 
-void func_8018236C(void) {
-}
+#define SHARED_FN func_8018236C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80182374(s32 a0)
 {
@@ -498,8 +499,9 @@ void func_80182800(void *a0, void *a1, SVECTOR_80182800 *a2, s32 *a3, SVECTOR_80
 }
 
 
-void func_80182984(void) {
-}
+#define SHARED_FN func_80182984
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8018298C(s32 a0) {
     register s32 s1 __asm__("$17") = a0;  // !FAKE: pin $17 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-copy-merge
@@ -731,8 +733,9 @@ void func_80182DE8(s32 param_1) {
 #undef SHARED_FN
 
 
-void func_80182EE8(void) {
-}
+#define SHARED_FN func_80182EE8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     void func_80182EF0(void *a0) {
         *(short *)((char *)a0 + 0x2) = 0x4;

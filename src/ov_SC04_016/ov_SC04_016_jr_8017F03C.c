@@ -49,8 +49,9 @@ void func_8017F140(s32 param_1) {
 }
 
 
-void func_8017F1BC(void) {
-}
+#define SHARED_FN func_8017F1BC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017F1C4(int param_1)
 {
@@ -175,17 +176,9 @@ void func_8017F544(void *a0) {
 }
 
 
-void func_8017F5D0(void *a0, void *a1)
-{
-    s16 tmp;
-    s32 ret;
-
-    tmp = CAST_SIGN(u16, (s32)a0, 0xFC) + 0x2D;
-    ((Unkstruct_801202A0 *)a0)->unkFC.s = tmp;
-    ret = rsin(tmp);
-    *(s32 *)a1 = ((ret / 64) + 0x80) << 8;
-    *(s32 *)((s32)a1 + 4) = 0;
-}
+#define SHARED_FN func_8017F5D0
+#include "../shared/ov/cls_b621bc94ed34.h"
+#undef SHARED_FN
 
 void func_8017F62C(void *a0, s16 a1)
 {

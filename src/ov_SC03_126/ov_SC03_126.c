@@ -160,7 +160,9 @@ extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv
 
 #include "../shared/ov/func_801292C8.h"
 
-#include "../shared/ov/func_8012931C.h"
+#define SHARED_FN guess_AddVelocityToPos
+#include "../shared/multi/cls_194bedddb279.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80129350.h"
 

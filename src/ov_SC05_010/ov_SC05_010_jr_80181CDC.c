@@ -1118,18 +1118,13 @@ void func_801841A8(void *a0) {
 #include "../shared/ov/cls_6f0784d64fc8.h"
 #undef SHARED_FN
 
-    void func_80184214(void *a0) {
-        ((Unkstruct_80184214 *)a0)->unkFC.sb = 0x8;
-        ((void (*)(s32, s32))func_8012AD44)((s32)a0, 0x2);
-    }
+#define SHARED_FN func_80184214
+#include "../shared/multi/cls_006c69029647.h"
+#undef SHARED_FN
 
-void func_8018423C(void *arg0)
-{
-  int new_var;
-  ((void (*)(s32, s32)) func_8012AD44)(new_var, 3);
-  new_var = (unsigned int) 0x51AB;
- do { } while (0);
-}
+#define SHARED_FN func_8018423C
+#include "../shared/multi/cls_d46924f56257.h"
+#undef SHARED_FN
 
 void func_8018425C(void *a0) {
     D_80192DE8[((Unkstruct_80126B58 *)a0)->unk2.u]();

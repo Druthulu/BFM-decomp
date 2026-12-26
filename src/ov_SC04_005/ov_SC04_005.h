@@ -19,6 +19,7 @@ extern u8 D_800A5E96;
 extern u8 D_800A6610[];
 extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
 extern CdFileLoc_80128C98 cdFileLocTable[];
+extern Blk20 D_800AE620;
 extern u8 D_800AF560;
 extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
@@ -1182,6 +1183,7 @@ extern void func_8015E588(void);
 extern void func_8015E8E8(s32 *);
 extern s32 func_8015EE08(Unkstruct_80126B58 *);
 extern void func_8015EE7C(s32);
+extern void func_8015F00C(s32 *);
 extern void func_8015F324(s32 *);
 extern s32 func_8015F7D4(s32);
 extern void func_8015FAAC(s32 *);
@@ -1361,7 +1363,7 @@ extern void func_801870D4(s32);
 extern s32 func_80187250(s32);
 extern s32 func_801872E0(s32);
 extern s32 func_801873C4(s16 *, s16 *, s32);
-extern void func_8018741C(void *);
+extern void func_8018741C(s32);
 extern void func_80187548(s32, s32);
 extern void func_801876A4(s32, Unkstruct_801202A0 *);
 extern void func_80187714(s32);

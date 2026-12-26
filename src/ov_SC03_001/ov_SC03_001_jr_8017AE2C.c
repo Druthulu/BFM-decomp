@@ -1114,8 +1114,9 @@ void func_8017DB6C(s32 arg0) {
 }
 
 
-void func_8017DC48(void) {
-}
+#define SHARED_FN func_8017DC48
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017DC50
 #include "../shared/ov/cls_b0ef21e92162.h"
@@ -1181,7 +1182,9 @@ void func_8017DE28(s32 arg0) {
 }
 
 
-#include "../shared/ov/func_8017DEA4__76785405.h"
+#define SHARED_FN func_8017DEA4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017DEAC(void *a0) {
     D_801910A4[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -1734,31 +1737,9 @@ void func_8017EEA8(void *a0) {
 
 extern void func_80178BF8();
 
-    s32 func_8017EF30(a0)
-void *a0;
-{
-        s32 field;
-        s32 *p;
-        s32 v0;
-        field = ((Unkstruct_801202A0 *)a0)->unk64;
-        if (((Unkstruct_801202A0 *)field)->unk2.u != 2) {
-            return 0;
-        }
-        if (func_8012BD14(field) >= 0x6401) {
-            return 0;
-        }
-        if (*(s16 *)&guess_g_PlayerPosX >= 0x281) {
-            return 0;
-        }
-        if (*(s16 *)&guess_g_PlayerPosZ < -0x380) {
-            return 0;
-        }
-        p = CAST_SIGN(s32 *, (s32)a0, 0x64);
-        v0 = ((Unkstruct_801202A0 *)p)->unk2.u + 1;
-        ((Unkstruct_801202A0 *)p)->unk2.u = v0;
-        func_80178BF8();
-        return (s32)func_80172710;
-    }
+#define SHARED_FN func_8017EF30
+#include "../shared/ov/cls_52d19dc60744.h"
+#undef SHARED_FN
 
 void func_8017EFD4(void *a0) {
     s32 v1 = guess_GetStoryProgress();
@@ -2135,8 +2116,9 @@ void func_8017F9D4(void *a0) {
 }
 
 
-void func_8017FA10(void) {
-}
+#define SHARED_FN func_8017FA10
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017FA18(s32 param_1) {
     s32 speed;
@@ -2522,9 +2504,9 @@ s32 a0;
 }
 
 
-void func_801805EC(void *a0) {
-        ((Unkstruct_801202A0 *)a0)->unk2.s = 0x2;
-    }
+#define SHARED_FN func_801805EC
+#include "../shared/ov/cls_7c97457dadac.h"
+#undef SHARED_FN
 
 void func_801805F8(void *a0) {
     D_80191978[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -2586,9 +2568,9 @@ void func_80180728(void *a0) {
 }
 
 
-void func_80180770(void *a0) {
-        ((Unkstruct_801202A0 *)a0)->unk2.s = 0x2;
-    }
+#define SHARED_FN func_80180770
+#include "../shared/ov/cls_7c97457dadac.h"
+#undef SHARED_FN
 
 void func_8018077C(void *a0) {
     D_8019198C[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -2641,9 +2623,9 @@ void *a0;
     }
 
 
-void func_801808F0(void *a0) {
-        ((Unkstruct_801202A0 *)a0)->unk2.s = 0x2;
-    }
+#define SHARED_FN func_801808F0
+#include "../shared/ov/cls_7c97457dadac.h"
+#undef SHARED_FN
 
 void func_801808FC(void *a0) {
     D_801919A0[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -2891,9 +2873,9 @@ extern void func_80178BF8();
 #undef SHARED_FN
 
 
-void func_801810EC(void *a0) {
-        ((Unkstruct_801202A0 *)a0)->unk2.s = 0x2;
-    }
+#define SHARED_FN func_801810EC
+#include "../shared/ov/cls_7c97457dadac.h"
+#undef SHARED_FN
 
 void func_801810F8(void *a0) {
     D_80191B30[((Unkstruct_80126B58 *)a0)->unk2.u]();

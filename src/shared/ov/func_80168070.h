@@ -1,7 +1,5 @@
 /* guess_SetSegmentMatrixFacingCamera — shared body (overlay slot 0x80128158, h_exact 0d18ee0d). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void func_800D23D0(void *a0);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 /* guess_SetSegmentMatrixFacingCamera: builds matrix a3 for the segment a1-a2 of object a0: at the midpoint (moved toward the camera), along the segment, rolled to face the camera
  * Confidence medium, xref chain: mid via guess_ObjRotTransSV, func_800D20C0 toward camera, t = mid; dir = a2-a1 by ApplyMatrixSV, func_800D23D0 angles, RotMatrixYXZ; roll -ratan2
  * Names ledger: config/names.tsv guess_SetSegmentMatrixFacingCamera */

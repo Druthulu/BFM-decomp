@@ -555,13 +555,21 @@ void func_8017BE60(void *a0) {
 }
 
 
-#include "../shared/ov/func_8017BE9C__76785405.h"
+#define SHARED_FN func_8017BE9C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEA4.h"
+#define SHARED_FN func_8017BEA4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEAC.h"
+#define SHARED_FN func_8017BEAC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEB4.h"
+#define SHARED_FN func_8017BEB4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "common.h"
 
@@ -1089,8 +1097,9 @@ void func_8017D84C(void *a0) {
 }
 
 
-void func_8017D888(void) {
-}
+#define SHARED_FN func_8017D888
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017D890
 #include "../shared/ov/cls_3969b1f9b869.h"
@@ -1391,7 +1400,7 @@ void func_8017E008(s32 param_1)
     ((Unkstruct_8011DB30 *)param_1)->unk2.u = ((Unkstruct_8011DB30 *)param_1)->unk2.u + 1;
 }
 
-extern void guess_AddVelocityToPos(void *);
+extern void guess_AddVelocityToPos(S800D22E4 *);
 
 #define SHARED_FN func_8017E090
 #include "../shared/multi/cls_9d74594f1906.h"

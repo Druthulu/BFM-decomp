@@ -21,9 +21,9 @@ extern s16 D_80126B36;
 
 #include "../shared/ov/func_801734BC__0a1baba1.h"
 
-void func_80173544(Unkstruct_80126B58 *a0) {
-    D_8018285C[a0->unk214.u]();
-}
+#define SHARED_FN func_80173544
+#include "../shared/ov/cls_a8d9f0bba59c.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80173580.h"
@@ -34,7 +34,9 @@ void func_80173544(Unkstruct_80126B58 *a0) {
 
 #include "../shared/ov/func_80173648.h"
 
-#include "../shared/ov/func_801736A8.h"
+#define SHARED_FN func_801736A8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_801736B0.h"
 
@@ -47,7 +49,9 @@ void func_80173544(Unkstruct_80126B58 *a0) {
 
 #include "../shared/ov/func_80173770.h"
 
-#include "../shared/ov/func_801737B0.h"
+#define SHARED_FN func_801737B0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_801737B8.h"
 
@@ -60,7 +64,9 @@ void func_80173544(Unkstruct_80126B58 *a0) {
 
 #include "../shared/ov/func_8017385C.h"
 
-#include "../shared/ov/func_801738D4.h"
+#define SHARED_FN func_801738D4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_801738DC.h"
 
@@ -77,7 +83,9 @@ void func_80173544(Unkstruct_80126B58 *a0) {
 
 #include "../shared/ov/func_801739D8.h"
 
-#include "../shared/ov/func_80173A20.h"
+#define SHARED_FN func_80173A20
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80173A28.h"
 
@@ -108,7 +116,9 @@ void func_80173544(Unkstruct_80126B58 *a0) {
 
 #include "../shared/ov/func_801741EC.h"
 
-#include "../shared/ov/func_80174274.h"
+#define SHARED_FN func_80174274
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017427C.h"
 
@@ -121,7 +131,9 @@ void func_80173544(Unkstruct_80126B58 *a0) {
 
 #include "../shared/ov/func_80174318.h"
 
-#include "../shared/ov/func_80174354.h"
+#define SHARED_FN func_80174354
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017435C.h"
 
@@ -134,7 +146,9 @@ void func_80173544(Unkstruct_80126B58 *a0) {
 
 #include "../shared/ov/func_801743F0.h"
 
-#include "../shared/ov/func_80174430.h"
+#define SHARED_FN func_80174430
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80174438.h"
 
@@ -147,7 +161,9 @@ void func_80173544(Unkstruct_80126B58 *a0) {
 
 #include "../shared/ov/func_801744E0.h"
 
-#include "../shared/ov/func_80174524.h"
+#define SHARED_FN func_80174524
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017452C.h"
 
@@ -198,7 +214,9 @@ void func_80173544(Unkstruct_80126B58 *a0) {
 #include "../shared/multi/cls_0e3d12a08721.h"
 #undef SHARED_FN
 
-#include "../shared/ov/func_8017481C.h"
+#define SHARED_FN func_8017481C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80174824.h"
 
@@ -206,16 +224,16 @@ void func_80173544(Unkstruct_80126B58 *a0) {
 
 
 
-/* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_SC05_019 objdump */
-s32 func_80174888(void *a0) {
-
-    D_801828E4[((Unkstruct_80126B58 *)a0)->unk214.u]();
-}
+#define SHARED_FN func_80174888
+#include "../shared/ov/cls_65cea4ca73cc.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_801748C4.h"
 
-#include "../shared/ov/func_801748E4.h"
+#define SHARED_FN func_801748E4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_801748EC.h"
 
@@ -324,7 +342,9 @@ s32 func_80174888(void *a0) {
 
 #include "../shared/ov/func_801756E4.h"
 
-#include "../shared/ov/func_80175798.h"
+#define SHARED_FN func_80175798
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_801757A0.h"
 
@@ -571,7 +591,9 @@ extern s32   guess_SjisToGlyphCodes(u8 *, u8 *);
 
 #include "../shared/ov/func_80178298.h"
 
-#include "../shared/ov/func_801783D0.h"
+#define SHARED_FN guess_IntToBcd
+#include "../shared/multi/cls_7933fb568904.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80178438__f456cbc9.h"
 

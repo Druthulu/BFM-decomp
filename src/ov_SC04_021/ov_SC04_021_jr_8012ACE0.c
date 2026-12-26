@@ -190,13 +190,17 @@ extern s16 D_801270C4;
 
 #include "../shared/ov/func_8012D38C.h"
 
-#include "../shared/ov/func_8012D3AC.h"
+#define SHARED_FN func_8012D3AC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8012D3B4.h"
 
 #include "../shared/ov/func_8012D4B4.h"
 
-#include "../shared/ov/func_8012D5DC.h"
+#define SHARED_FN func_8012D5DC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8012D5E4.h"
 
@@ -242,7 +246,9 @@ extern s16 D_801270C4;
 
 #include "../shared/ov/func_8012DFBC.h"
 
-#include "../shared/ov/func_8012DFCC.h"
+#define SHARED_FN func_8012DFCC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8012DFD4.h"
 
@@ -256,7 +262,9 @@ extern s16 D_801270C4;
 #undef SHARED_FN
 
 
-#include "../shared/ov/func_8012E284.h"
+#define SHARED_FN func_8012E284
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8012E28C.h"
 
@@ -770,7 +778,9 @@ extern u16 g_PlayerHp;
 
 #include "../shared/ov/func_80131E7C.h"
 
-#include "../shared/ov/func_80131EE4.h"
+#define SHARED_FN func_80131EE4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 extern void (*D_8017F7A0[])(void);
@@ -793,7 +803,9 @@ extern void (*D_8017F7A0[])(void);
 #include "../shared/ov/func_80132018__d875a8f9.h"
 
 
-#include "../shared/ov/func_801320D0.h"
+#define SHARED_FN func_801320D0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 // @class: plumbing
@@ -827,7 +839,9 @@ extern void (*D_8017F7A0[])(void);
 
 #include "../shared/ov/func_801325B8.h"
 
-#include "../shared/ov/func_8013277C.h"
+#define SHARED_FN func_8013277C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80132784.h"
 

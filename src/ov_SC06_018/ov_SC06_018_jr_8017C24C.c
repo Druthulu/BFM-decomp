@@ -406,7 +406,9 @@ void func_8017DE64(s32 a0) {
 }
 
 
-#include "../shared/ov/func_8017DEA4__76785405.h"
+#define SHARED_FN func_8017DEA4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017DEAC(void *a0) {
 
@@ -716,8 +718,9 @@ void func_8017E524(s32 param) {
 }
 
 
-void func_8017E56C(s32 *arg0) {
-}
+#define SHARED_FN func_8017E56C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (89 ins). Blk8(align1) struct copies + array indexing (IV-base regalloc)
@@ -3441,8 +3444,9 @@ s32 a0;
 }
 
 
-void func_80183554(void) {
-}
+#define SHARED_FN func_80183554
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8018355C(s32 a0) {
     u16 cnt;
@@ -3552,8 +3556,9 @@ void func_80183730(s32 a0) {
 }
 
 
-void func_80183824(s32 arg0) {
-}
+#define SHARED_FN func_80183824
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8018382C(s32 a0) {
     s16 ang;

@@ -1213,8 +1213,9 @@ void func_80186DD8(s32 a0) {
 }
 
 
-void func_80186E30(void *arg0) {
-}
+#define SHARED_FN func_80186E30
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 void func_80186E38(s32 entity) {

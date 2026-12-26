@@ -1327,8 +1327,9 @@ void func_80187F58(void) {
 }
 
 
-void func_80187F88(void) {
-}
+#define SHARED_FN func_80187F88
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     void func_80187F90(void *a0) {
         if ((((s32 (*)(s32))func_8012CBF4)((s32)a0) & 0x2000) != 0) {
@@ -1440,8 +1441,9 @@ void func_801882A8(int param_1)
 }
 
 
-void func_801882E0(void) {
-}
+#define SHARED_FN func_801882E0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 
@@ -1587,8 +1589,9 @@ void func_80188690(void *a0) {
 }
 
 
-void func_801886BC(void) {
-}
+#define SHARED_FN func_801886BC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "common.h"
 
@@ -1732,9 +1735,9 @@ void *func_80188A10(void *a0) {
     return r;
 }
 
-    void func_80188A5C(void *arg0) {
-        ((void (*)(s32, s32))func_8012AD44)((s32)arg0, 1);
-    }
+#define SHARED_FN func_80188A5C
+#include "../shared/multi/cls_7a07049ae88a.h"
+#undef SHARED_FN
 
 
 #include "common.h"
@@ -2662,8 +2665,9 @@ void func_8018A6A0(s32 a0, u16 *a1)
 }
 
 
-void func_8018A7D0(void) {
-}
+#define SHARED_FN func_8018A7D0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "common.h"
 
@@ -3147,16 +3151,18 @@ void func_8018B368(void *a0) {
 }
 
 
-void func_8018B408(void) {
-}
+#define SHARED_FN func_8018B408
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     void func_8018B410(u8 *a0) {
         ((void (*)(u8 *, u8 *, u16))func_80132784)(a0, *(u8 **)(a0 + 0x64), ((Unkstruct_801202A0 *)a0)->unkFE.u);
     }
 
 
-void func_8018B438(void) {
-}
+#define SHARED_FN func_8018B438
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8018B440(s32 a0) {
     if (guess_TickWaitTimer(a0) != 0) {
@@ -3423,7 +3429,7 @@ void func_8018BAE4(s32 arg0) {
 }
 
 
-extern void guess_AddVelocityToPos(void *);
+extern void guess_AddVelocityToPos(S800D22E4 *);
 
 #define SHARED_FN func_8018BB58
 #include "../shared/multi/cls_9d74594f1906.h"
@@ -3468,7 +3474,7 @@ void func_8018BB9C(s32 param_1)
 }
 
 
-extern void guess_AddVelocityToPos(void *);
+extern void guess_AddVelocityToPos(S800D22E4 *);
 
 void func_8018BC48(s32 a0) {
     guess_AddVelocityToPos((void *)a0);
@@ -3585,9 +3591,9 @@ void func_8018BE88(s32 arg0) {
 
 
 
-void func_8018BFBC(s32 a0) {
-    func_8012AD44((s32 *)a0, 4);
-}
+#define SHARED_FN func_8018BFBC
+#include "../shared/multi/cls_edb931b64d8e.h"
+#undef SHARED_FN
 
     void func_8018BFDC(u8 *a0) {
         CAST_SIGN(u16, a0, 0x102) |= 0x1;
@@ -3748,10 +3754,9 @@ void func_8018C358(void *a0) {
 #include "../shared/ov/cls_6f0784d64fc8.h"
 #undef SHARED_FN
 
-    void func_8018C3C4(void * arg0) {
-        ((Unkstruct_801202A0 *)arg0)->unkFC.sb = 0x8;
-        ((void (*)(s32, s32))func_8012AD44)((int)arg0, 0x2);
-    }
+#define SHARED_FN func_8018C3C4
+#include "../shared/multi/cls_006c69029647.h"
+#undef SHARED_FN
 
 extern s32 D_801270C8[0];
 void func_8018C3EC(void)
@@ -4693,8 +4698,9 @@ void func_8018DA8C(void *a0) {
 }
 
 
-void func_8018DAD8(void) {
-}
+#define SHARED_FN func_8018DAD8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8018DAE0(void *a0) {
     D_80196C9C[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -4967,8 +4973,9 @@ void func_8018DFC4(void *a0) {
 }
 
 
-void func_8018E22C(void) {
-}
+#define SHARED_FN func_8018E22C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8018E234(void *a0) {
     s32 var;
@@ -5148,8 +5155,9 @@ nonzero:
 }
 
 
-void func_8018E6D4(void) {
-}
+#define SHARED_FN func_8018E6D4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8018E6DC(void *a0) {
     s32 var;

@@ -880,7 +880,9 @@ void func_8017D62C(s32 arg0) {
 }
 
 
-#include "../shared/ov/func_8017D6A8__76785405.h"
+#define SHARED_FN func_8017D6A8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017D6B0__03c35bc3.h"
 
@@ -2341,7 +2343,9 @@ void func_80180134(void) {
 }
 
 
-#include "../shared/ov/func_8018015C__76785405.h"
+#define SHARED_FN func_8018015C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     void func_80180164(void * arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk2.s = 3;

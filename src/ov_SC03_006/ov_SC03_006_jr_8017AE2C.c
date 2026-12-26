@@ -574,13 +574,21 @@ void func_8017BE60(void *a0) {
 }
 
 
-#include "../shared/ov/func_8017BE9C__76785405.h"
+#define SHARED_FN func_8017BE9C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEA4.h"
+#define SHARED_FN func_8017BEA4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEAC.h"
+#define SHARED_FN func_8017BEAC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEB4.h"
+#define SHARED_FN func_8017BEB4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017BEBC(void *a0) {
     D_8018FFE4[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -2056,8 +2064,9 @@ void func_8017EC94(s32 a0) {
 #undef SHARED_FN
 
 
-void func_8017EDB0(void) {
-}
+#define SHARED_FN func_8017EDB0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     void func_8017EDB8(void) {
         ((void (*)(void *, s32))guess_ReturnPlayerToStandingState)(&D_8019052C, 0x1000000);
@@ -3292,8 +3301,9 @@ void func_80181B50(void *a0) {
 }
 
 
-void func_80181C48(void) {
-}
+#define SHARED_FN func_80181C48
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 // @class: struct
@@ -3917,8 +3927,9 @@ void func_80182D54(s32 a0) {
 }
 
 
-void func_80182DB8(void) {
-}
+#define SHARED_FN func_80182DB8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80182DC0(s32 *a0)
 {
@@ -4637,8 +4648,9 @@ void func_80184034(s32 a0) {
 #undef SHARED_FN
 
 
-void func_801840D8(void) {
-}
+#define SHARED_FN func_801840D8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_801840E0(void *a0) {
     s16 sp10[3];
@@ -6497,8 +6509,9 @@ void func_80186E10(void *a0) {
 #undef SHARED_FN
 
 
-void func_80186F0C(void) {
-}
+#define SHARED_FN func_80186F0C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* Declarations copied VERBATIM from src/ov_SC03_014/ov_SC03_014_jr_801848E4.c
@@ -8944,10 +8957,9 @@ void func_8018B1B4(s32 param_1) {
 }
 
 
-void func_8018B210(void *a0) {
-        ((Unkstruct_801202A0 *)a0)->unk2.s = 0x5;
-        ((Unkstruct_801202A0 *)a0)->unk1C.s = 0x14;
-    }
+#define SHARED_FN func_8018B210
+#include "../shared/ov/cls_5ee52ebf13e5.h"
+#undef SHARED_FN
 
 /* $v0 at exit: addiu $v0, $zero, 0x3C at ov_SC03_006:0x8018B254; no byte-neutral return: `return 60;` moved `sw v0,28(s0)` at +0x34, ov_SC03_006 objdump */
 s32 func_8018B224(a0)
@@ -9438,8 +9450,9 @@ void func_8018C154(s32 *a0) {
 #undef SHARED_FN
 
 
-void func_8018C29C(void) {
-}
+#define SHARED_FN func_8018C29C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     void func_8018C2A4(void) {
         func_80174684(&func_8018C2CC);
@@ -9459,8 +9472,9 @@ void func_8018C2CC(void *a0)
 #undef SHARED_FN
 
 
-void func_8018C374(void) {
-}
+#define SHARED_FN func_8018C374
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     void func_8018C37C(void) {
         func_80174684((void *)func_8018C3A4);
@@ -9488,8 +9502,9 @@ void func_8018C3E0(s32 *a0) {
 #undef SHARED_FN
 
 
-void func_8018C48C(void) {
-}
+#define SHARED_FN func_8018C48C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     void func_8018C494(void) {
         func_80174684((void *)func_8018C4BC);
@@ -9516,8 +9531,9 @@ void func_8018C4F8(void *a0) {
 #undef SHARED_FN
 
 
-void func_8018C58C(void) {
-}
+#define SHARED_FN func_8018C58C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 

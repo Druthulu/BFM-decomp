@@ -486,22 +486,9 @@ void func_8017D730(void) {
 /* guess_IntToBcd_3: returns a0 as packed decimal digits (one per nibble, lowest digit in bits 0-3), shifted left by a1
  * Confidence high, code inference: while a2 >= 10: digit a2 - (a0/10)*10 is OR'ed in at shift a3, a3 += 4; the last digit closes it; returns t0 << a1
  * Names ledger: config/names.tsv guess_IntToBcd_3 */
-u32 guess_IntToBcd_3(s32 a0, s32 a1) {
-    s32 t0;
-    s32 a2;
-    s32 a3;
-    t0 = 0;
-    a2 = a0;
-    a3 = 0;
-    while (a2 >= 10) {
-        a0 = a0 / 10;
-        t0 = t0 | ((a2 - (a0 * 2 + a0 * 8)) << a3);
-        a2 = a0;
-        a3 += 4;
-    }
-    t0 = t0 | (a2 << a3);
-    return t0 << a1;
-}
+#define SHARED_FN guess_IntToBcd_3
+#include "../shared/multi/cls_7933fb568904.h"
+#undef SHARED_FN
 
 void func_8017DCB0(s32 val, s32 n, u16 *dst, s32 flag) {
     u32 d;

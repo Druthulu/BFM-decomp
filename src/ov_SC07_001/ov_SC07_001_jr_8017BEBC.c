@@ -1622,8 +1622,9 @@ void func_80180E78(void *a0) {
 }
 
 
-void func_80180F18(void) {
-}
+#define SHARED_FN func_80180F18
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80180F20(void *a0) {
     D_8018569C[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -1641,8 +1642,9 @@ void func_80180F7C(s32 a0) {
 }
 
 
-void func_80180FC8(void) {
-}
+#define SHARED_FN func_80180FC8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* func_80180FD0 — tiny matrix wrapper.

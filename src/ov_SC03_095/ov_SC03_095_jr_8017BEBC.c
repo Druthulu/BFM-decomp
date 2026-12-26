@@ -330,10 +330,9 @@ void func_8017D804(s32 a0) {
 #include "../shared/ov/cls_471b093346ac.h"
 #undef SHARED_FN
 
-    void func_8017D93C(u8 *a0) {
-        ((Unkstruct_801202A0 *)a0)->unkFC.s = 0;
-        ((void (*)(void *, s32))func_8012AD44)(a0, 0x1);
-    }
+#define SHARED_FN func_8017D93C
+#include "../shared/ov/cls_8e38eefefb27.h"
+#undef SHARED_FN
 
 void func_8017D960(void *a0) {
 
@@ -383,10 +382,9 @@ void func_8017D960(void *a0) {
     func_8017DD30(a0);
 }
 
-    void func_8017DB10(s32 a0) {
-        ((Unkstruct_801202A0 *)a0)->unkFC.s = 1;
-        ((void (*)(void *, s32))func_8012AD44)((void *)a0, 2);
-    }
+#define SHARED_FN func_8017DB10
+#include "../shared/ov/cls_966e4d16d3dc.h"
+#undef SHARED_FN
 
 void func_8017DB38(void *a0) {
 
@@ -1065,8 +1063,9 @@ void func_8017F3F0(s32 a0) {
 }
 
 
-void func_8017F4CC(void) {
-}
+#define SHARED_FN func_8017F4CC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* func_8017F4D4 — per-frame entity tick:
@@ -1382,8 +1381,9 @@ void func_8017FEB8(s32 a0) {
 }
 
 
-void func_8018014C(s32 arg0) {
-}
+#define SHARED_FN func_8018014C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80180154(void *arg0) {
     void *temp_a0;
@@ -1609,11 +1609,9 @@ s32 func_80180688(s32 a0)
 #undef SHARED_FN
 
 
-void func_8018070C(void *a0) {
-        if ((s32)a0 != 0) {
-            *(s32 *)((s32)a0 + 0x4) |= 0x80000000;
-        }
-    }
+#define SHARED_FN func_8018070C
+#include "../shared/ov/cls_ad7f692270b1.h"
+#undef SHARED_FN
 
 s32 func_8018072C(a0)
 s32 a0;

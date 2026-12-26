@@ -810,39 +810,9 @@ void func_8018A2C0(s32 param_1)
 
 #include "../shared/engine_prelude.h"  /* match_one-only: gives MATRIX/SVECTOR; the real TU already includes this */
 
-void func_8018A438(s32 param_1) {
-    MATRIX m1;
-    SVECTOR svec_in;
-    SVECTOR svec_out;
-    s16 *p;
-
-    *(s32 *)(param_1 + 0x8)  = (s16)guess_EaseToward((s32)*(s16 *)(param_1 + 0x8),  (s32)*(s16 *)(param_1 + 0xC),  4);
-    *(s32 *)(param_1 + 0x10) = (s16)guess_EaseToward((s32)*(s16 *)(param_1 + 0x10), (s32)*(s16 *)(param_1 + 0x14), 4);
-    *(s16 *)(param_1 + 0x18) = func_80012ABC((s32)*(s16 *)(param_1 + 0x18), (s32)*(s16 *)(param_1 + 0x20), 4);
-    *(s16 *)(param_1 + 0x1A) = func_80012ABC((s32)*(s16 *)(param_1 + 0x1A), (s32)*(s16 *)(param_1 + 0x22), 4);
-    *(s16 *)(param_1 + 0x1C) = func_80012ABC((s32)*(s16 *)(param_1 + 0x1C), (s32)*(s16 *)(param_1 + 0x24), 4);
-    *(s16 *)(param_1 + 0x28) = guess_EaseToward((s32)*(s16 *)(param_1 + 0x28), (s32)*(s16 *)(param_1 + 0x2E), 0x10);
-    *(s16 *)(param_1 + 0x2A) = guess_EaseToward((s32)*(s16 *)(param_1 + 0x2A), (s32)*(s16 *)(param_1 + 0x30), 0x10);
-    *(s16 *)(param_1 + 0x2C) = guess_EaseToward((s32)*(s16 *)(param_1 + 0x2C), (s32)*(s16 *)(param_1 + 0x32), 0x10);
-
-    p = &guess_g_CameraFollowPos;
-    *(s32 *)(param_1 + 0x48) = (s32)*(s16 *)(param_1 + 0x28) + (s32)*p;
-    *(s32 *)(param_1 + 0x4C) = (s32)*(s16 *)(param_1 + 0x2A) + (s32)D_80126942;
-    *(s32 *)(param_1 + 0x50) = (s32)*(s16 *)(param_1 + 0x2C) + (s32)D_80126944;
-    RotMatrixZYX(param_1 + 0x18, (s32)&m1);
-
-    m1.t[0] = *(s16 *)(param_1 + 0x28) + *p;
-    m1.t[1] = *(s16 *)(param_1 + 0x2A) + D_80126942;
-    m1.t[2] = *(s16 *)(param_1 + 0x2C) + D_80126944;
-    svec_in.vx = 0;
-    svec_in.vy = 0;
-    svec_in.vz = *(s32 *)(param_1 + 0x10);
-    ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)((s32)&m1, (s32)&svec_in, (s32)&svec_out);
-
-    *(s32 *)(param_1 + 0x3C) = (s32)svec_out.vx;
-    *(s32 *)(param_1 + 0x40) = (s32)svec_out.vy;
-    *(s32 *)(param_1 + 0x44) = (s32)svec_out.vz;
-}
+#define SHARED_FN func_8018A438
+#include "../shared/ov/cls_23e079374d27.h"
+#undef SHARED_FN
 
 void func_8018A5E4(void *a0) {
     D_801D626C[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -2116,10 +2086,9 @@ void func_8018BEF0(s32 param_1) {
 }
 
 
-void func_8018BF4C(void *a0) {
-        ((Unkstruct_801202A0 *)a0)->unk2.s = 5;
-        ((Unkstruct_801202A0 *)a0)->unk1C.s = 0x14;
-    }
+#define SHARED_FN func_8018BF4C
+#include "../shared/ov/cls_5ee52ebf13e5.h"
+#undef SHARED_FN
 
 /* $v0 at exit: addiu $v0, $zero, 0x3C at ov_SC02_011:0x8018BF90; no byte-neutral return: `return 60;` moved `sw v0,28(s0)` at +0x34, ov_SC02_011 objdump */
 s32 func_8018BF60(void *a0) {
@@ -4139,8 +4108,9 @@ void func_8018ECE4(void *a0) {
 #undef SHARED_FN
 
 
-void func_8018EDE0(void) {
-}
+#define SHARED_FN func_8018EDE0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* Declarations copied VERBATIM from src/ov_SC03_014/ov_SC03_014_jr_801848E4.c
@@ -4883,8 +4853,9 @@ void func_801901C0(s32 param_1) {
 #undef SHARED_FN
 
 
-void func_801902C0(void) {
-}
+#define SHARED_FN func_801902C0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     void func_801902C8(void * arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk2.s = 4;

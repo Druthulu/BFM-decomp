@@ -957,9 +957,9 @@ void func_8017FB54(void)
     D_801B4288 = D_801B4288 + 0x100;
 }
 
-void func_8017FBE0(void *a0) {
-    D_801884B0[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017FBE0
+#include "../shared/ov/cls_0bae30e547e8.h"
+#undef SHARED_FN
 
 void func_8017FC1C(s32 a0) {
     s32 idx;
@@ -1603,12 +1603,9 @@ void func_80180FE0(s32 a0)
         guess_StartActorSequence((int)arg0, (int)&D_801B03E4);
     }
 
-void func_80181054(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    ((Unkstruct_801202A0 *)arg0)->unk34.u = arg1;
-    ((Unkstruct_801202A0 *)arg0)->unk2.s = 4;
-    ((void (*)(s32, void *))guess_StartActorSequence)(arg0, arg3);
-    ((Unkstruct_801202A0 *)arg0)->unk1C.s = arg2;
-}
+#define SHARED_FN func_80181054
+#include "../shared/ov/cls_50cf54f9c5dd.h"
+#undef SHARED_FN
 
 void func_8018109C(int param_1, int param_2) {
     ((int (*)(int, int *, int *, int))func_8012D5E4)(param_1, &D_80188620, &D_80188620 + 8, param_2);

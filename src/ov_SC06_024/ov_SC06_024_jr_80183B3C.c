@@ -67,8 +67,9 @@ void func_80183C58(s32 *a0) {
 }
 
 
-void func_80183CA8(void) {
-}
+#define SHARED_FN func_80183CA8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "common.h"
 

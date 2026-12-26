@@ -666,7 +666,7 @@ void func_8017E3B8(s32 a0) {
     func_8012CBF4(a0);
     if (guess_TickWaitTimer(a0)) {
         if (CAST_WIDTH(s32, a0, 0xE0) == 0) {
-            if (((s32 (*)(s32))func_8017E9A8)(a0)) {
+            if (func_8017E9A8(a0)) {
                 ((Unkstruct_80126B58 *)a0)->unk1C = rand() % 30 + 30;
             } else {
                 ((Unkstruct_80126B58 *)a0)->unk2.u = 3;
@@ -850,9 +850,9 @@ void func_8017E8D8(s32 *a0, s32 a1, s32 a2) {
     __asm__ __volatile__("" : : "r" (rv));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-copy-pref
 }
 
-    s32 func_8017E9A8(void) {
-        return (D_80078EC1 ^ 0x15) == 0;
-    }
+#define SHARED_FN func_8017E9A8
+#include "../shared/ov/cls_163a3ca9b6f8.h"
+#undef SHARED_FN
 
 /* The `register ... __asm__("$4")` pin on the FIRST call argument is load-bearing.
  * The target sets $a0 = 0x6FE in the ENTRY block (dbr steals it into the `bnez`
@@ -963,11 +963,13 @@ void func_8017EBA0(void *param) {
 }
 
 
-void func_8017EC68(void) {
-}
+#define SHARED_FN func_8017EC68
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_8017EC70(void) {
-}
+#define SHARED_FN func_8017EC70
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017EC78(void *a0) {
     ((Unkstruct_800B5BD8 *)*(s32 *)(a0 + 0x20))->head.unk18.w.unk18.u = ((Unkstruct_800B5BD8 *)*(s32 *)(a0 + 0x20))->head.unk18.w.unk18.u - 0x100;

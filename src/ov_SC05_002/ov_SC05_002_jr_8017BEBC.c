@@ -524,9 +524,9 @@ void func_8017E100(void) {
     func_8017E1A0(((u8 *)guess_g_MainCamera));
 }
 
-void func_8017E1A0(void *a0) {
-    D_80184128[((Unkstruct_80126948 *)a0)->unk4]();
-}
+#define SHARED_FN func_8017E1A0
+#include "../shared/ov/cls_90722e3d6111.h"
+#undef SHARED_FN
 
 
 
@@ -651,7 +651,7 @@ void func_8017E724(s32 a0) {
     if ((CAST_SIGN(u16, a0, 0x70) & 2) == 0) {
         if (guess_TickWaitTimer(a0)) {
             if (CAST_WIDTH(s32, a0, 0xE0) == 0) {
-                if (((s32 (*)(s32))func_8017F17C)(a0)) {
+                if (func_8017F17C(a0)) {
                     if (CAST_SIGN(u16, a0, 0x70) & 1) {
                         ((Unkstruct_80126B58 *)a0)->unk1C = rand() % 0x708 + 0xE10;
                     } else {
@@ -946,9 +946,9 @@ void func_8017F0D0(s32 *a0, s32 a1, s32 a2) {
     __asm__ __volatile__("" : : "r" (rv));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B t8_tus2) wall:flow-unused-result
 }
 
-    s32 func_8017F17C(void) {
-        return (D_80078EC1 ^ 0x15) == 0;
-    }
+#define SHARED_FN func_8017F17C
+#include "../shared/ov/cls_163a3ca9b6f8.h"
+#undef SHARED_FN
 
 /* The `register ... __asm__("$4")` pin on the FIRST call argument is load-bearing.
  * The target sets $a0 = 0x6FE in the ENTRY block (dbr steals it into the `bnez`
@@ -1216,8 +1216,9 @@ void func_8017F770(void *a0) {
 }
 
 
-void func_8017F860(void) {
-}
+#define SHARED_FN func_8017F860
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 extern s32 guess_TestGameFlag(s32 arg);
 
@@ -1281,8 +1282,9 @@ void func_8017F940(void *a0) {
 }
 
 
-void func_8017F9F4(void) {
-}
+#define SHARED_FN func_8017F9F4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017F9FC(void *a0) {
     D_8019CD64[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -1344,8 +1346,9 @@ void func_8017FA38(void *a0) {
 #undef SHARED_FN
 
 
-void func_8017FB34(void) {
-}
+#define SHARED_FN func_8017FB34
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* Declarations copied VERBATIM from src/ov_SC03_014/ov_SC03_014_jr_801848E4.c

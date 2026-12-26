@@ -284,13 +284,17 @@ s32 func_8012C890(s32 a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2) {
 
 #include "../shared/ov/func_8012D38C.h"
 
-#include "../shared/ov/func_8012D3AC.h"
+#define SHARED_FN func_8012D3AC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8012D3B4.h"
 
 #include "../shared/ov/func_8012D4B4.h"
 
-#include "../shared/ov/func_8012D5DC.h"
+#define SHARED_FN func_8012D5DC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8012D5E4.h"
 
@@ -398,7 +402,9 @@ s32 func_8012DE2C(s32 a0) {
 
 #include "../shared/ov/func_8012DFBC.h"
 
-#include "../shared/ov/func_8012DFCC.h"
+#define SHARED_FN func_8012DFCC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8012DFD4.h"
 
@@ -412,7 +418,9 @@ s32 func_8012DE2C(s32 a0) {
 #undef SHARED_FN
 
 
-#include "../shared/ov/func_8012E284.h"
+#define SHARED_FN func_8012E284
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8012E28C.h"
 
@@ -1503,7 +1511,9 @@ void func_80131E00(Unkstruct_801202A0 *a0, s32 a1) {
 
 #include "../shared/ov/func_80131E7C.h"
 
-#include "../shared/ov/func_80131EE4.h"
+#define SHARED_FN func_80131EE4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 extern void (*D_80180F84[])(void);
@@ -1516,9 +1526,9 @@ void func_80131F28(void *a0) {
     D_80180FCC[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-void func_80131F64(void *a0) {
-    D_80180FD4[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80131F64
+#include "../shared/ov/cls_17bf7b2c1a48.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80131FA0
 #include "../shared/ov/cls_b205b61b0c4f.h"
@@ -1555,7 +1565,9 @@ void func_80132018(int param_1)
 }
 
 
-#include "../shared/ov/func_801320D0.h"
+#define SHARED_FN func_801320D0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 // @class: plumbing
@@ -1647,7 +1659,9 @@ void func_8013221C(int param_1)
 
 #include "../shared/ov/func_801325B8.h"
 
-#include "../shared/ov/func_8013277C.h"
+#define SHARED_FN func_8013277C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80132784.h"
 

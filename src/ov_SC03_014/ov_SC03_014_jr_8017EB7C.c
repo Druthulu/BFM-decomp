@@ -848,7 +848,9 @@ void func_8017FA5C(s32 arg0, s32 arg1, s32 arg2)
 #undef SHARED_FN
 
 
-#include "../shared/ov/func_80180714__76785405.h"
+#define SHARED_FN func_80180714
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8018071C__a19e9b10.h"
 

@@ -683,9 +683,9 @@ void func_8017ECD0(s32 a0) {
     func_8012AD44((s32 *)a0, 2);
 }
 
-    void func_8017ED40(s32 arg0) {
-        ((void (*)(s32, s32))func_8012AD44)(arg0, 0x3);
-    }
+#define SHARED_FN func_8017ED40
+#include "../shared/multi/cls_d46924f56257.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017ED60
 #include "../shared/ov/cls_2e7ca43d187a.h"

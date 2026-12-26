@@ -2,7 +2,6 @@
 #include "../shared/engine_prelude.h"
 #include "ov_SC07_010.h"
 
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 extern s16 D_8011514C;
 

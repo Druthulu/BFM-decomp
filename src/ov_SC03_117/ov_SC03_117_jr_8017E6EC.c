@@ -119,10 +119,9 @@ void func_8017E6EC(void *arg0) {
     }
 }
 
-void func_8017E99C(s32 a0)
-{
-    func_8012AD44((s32 *)a0, 3);
-}
+#define SHARED_FN func_8017E99C
+#include "../shared/multi/cls_d46924f56257.h"
+#undef SHARED_FN
 
 void func_8017E9BC(s32 s0) {
     typedef void (*FuncPtr)(void);
@@ -398,15 +397,9 @@ void func_8017F02C(s32 arg0) {
 
 
 
-void func_8017F298(void *a0, u16 a1, u16 a2) {
-    u16 buf[4];
-
-    buf[2] = 0x10;
-    buf[0] = a1;
-    buf[1] = a2;
-    buf[3] = 1;
-    StoreImage((s32)&buf, (void *)a0);
-}
+#define SHARED_FN func_8017F298
+#include "../shared/multi/cls_e5a0e95c5345.h"
+#undef SHARED_FN
 
 
 extern void func_800599B8(u16 *, s32 *);
@@ -655,8 +648,9 @@ void func_8017F894(void *a0) {
 }
 
 
-void func_8017F97C(void) {
-}
+#define SHARED_FN func_8017F97C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017F984(void *a0) {
     s32 v0;
@@ -1182,8 +1176,9 @@ void func_8018094C(s32 a0) {
 }
 
 
-void func_801809C0(void) {
-}
+#define SHARED_FN func_801809C0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_801809C8(s32 a0) {
     u16 t;
@@ -1251,8 +1246,9 @@ void func_80180C18(void *a0) {
 }
 
 
-void func_80180C68(s32 *arg0) {
-}
+#define SHARED_FN func_80180C68
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_80180C70
@@ -1339,7 +1335,7 @@ void func_80180F54(s32 a0) {
     if ((CAST_SIGN(u16, a0, 0x70) & 2) == 0) {
         if (guess_TickWaitTimer(a0)) {
             if (((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC02_035_80183258.unkE0 == 0) {
-                if (((s32 (*)(s32))func_801819AC)(a0)) {
+                if (func_801819AC(a0)) {
                     if (CAST_SIGN(u16, a0, 0x70) & 1) {
                         ((Unkstruct_801202A0 *)a0)->unk1C.s = rand() % 0x708 + 0xE10;
                     } else {
@@ -1624,9 +1620,9 @@ Rot1CDC func_80181900(s32 a1, s32 a2) {
     return ((Rot1CDC (*)(s32, s32))func_8012B77C)(a1 + 4, (s32)sp10);
 }
 
-    s32 func_801819AC(void) {
-        return (D_80078EC1 ^ 0x15) == 0;
-    }
+#define SHARED_FN func_801819AC
+#include "../shared/ov/cls_163a3ca9b6f8.h"
+#undef SHARED_FN
 
 /* The `register ... __asm__("$4")` pin on the FIRST call argument is load-bearing.
  * The target sets $a0 = 0x6FE in the ENTRY block (dbr steals it into the `bnez`

@@ -974,8 +974,9 @@ void func_8017EE60(s32 param_1) {
 #undef SHARED_FN
 
 
-void func_8017EF04(void) {
-}
+#define SHARED_FN func_8017EF04
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017EF0C(s32 a0) {
     s16 sp10[3];
@@ -1863,11 +1864,9 @@ void func_8018079C(s32 a0) {
         : 1;
 }
 
-void func_801807F8(s32 a0) {
-    func_8002AC00(0x19);
-    func_8002A04C(a0);
-    func_8012C098((void *)a0);
-}
+#define SHARED_FN func_801807F8
+#include "../shared/ov/cls_930dd93cc919.h"
+#undef SHARED_FN
 
 
 #include "common.h"
@@ -1960,27 +1959,9 @@ ret:
 #include "../shared/ov/cls_f6b5c26f40b2.h"
 #undef SHARED_FN
 
-s32 func_80180C44(Unkstruct_801202A0 *a0, void *a1, s32 a2) {
-    SVECTOR sp10;
-    SVECTOR sp18;
-    s32 v0;
-
-    sp10.vx = a0->unk4.i.hi.u;
-    sp10.vy = a0->unk8.i.hi.u;
-    sp10.vz = a0->unkC.i.hi.u;
-
-    sp18.vx = a0->unk4.i.hi.u;
-    sp18.vy = a0->unk8.i.hi.u;
-    sp18.vz = a0->unkC.i.hi.u;
-    sp18.vx += *(u16 *)(a1 + 0);
-    sp18.vy += *(u16 *)(a1 + 2);
-    sp18.vz += *(u16 *)(a1 + 4);
-
-    v0 = ((s32 (*)(s32, s32, s32))func_80133784)((s32)(s16)a2, (s32)&sp10, (s32)&sp18);
-
-    v0 |= *(u8 *)&sp18.pad;
-    return v0;
-}
+#define SHARED_FN func_80180C44
+#include "../shared/ov/cls_65510921b642.h"
+#undef SHARED_FN
 
 void func_80180CE8(s32 a0, s32 a1, s32 a2) {
     s32 s1;
@@ -1999,9 +1980,9 @@ extern s32 RotMatrixX(s32, void *);
 
 
     extern void ApplyMatrixSV(void*, void*, void*);
-    void func_80180E34(s32 arg0) {
-        ((void (*)())ApplyMatrixSV)(*(s32 *)(arg0 + 0x20) + 0x34);
-    }
+#define SHARED_FN func_80180E34
+#include "../shared/ov/cls_8bc87e72d16f.h"
+#undef SHARED_FN
 
 void func_80180E58(Unkstruct_801202A0 *a0) {
     s16 arr[8];

@@ -111,7 +111,9 @@ void func_80155580(void *a0) {
 
 #include "../shared/ov/func_80155EA4.h"
 
-#include "../shared/ov/func_80155F58.h"
+#define SHARED_FN func_80155F58
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80155F60.h"
 
@@ -550,7 +552,9 @@ LAB_80158528:
 #include "../shared/ov/func_80158638.h"
 
 
-#include "../shared/ov/func_80158794.h"
+#define SHARED_FN func_80158794
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 // @class: plumbing

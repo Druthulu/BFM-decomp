@@ -579,16 +579,9 @@ void func_8017DB58(s32 a0)
 
 
 
-void func_8017DCDC(s32 a0) {
-    s32 p;
-    CAST_WIDTH(s32, a0, 0x4) += ((Unkstruct_80126B58 *)a0)->unk10.val;
-    CAST_WIDTH(s32, a0, 0x8) += ((Unkstruct_80126B58 *)a0)->unk14;
-    CAST_WIDTH(s32, a0, 0xC) += ((Unkstruct_80126B58 *)a0)->unk18.val;
-    p = ((Unkstruct_80126B58 *)a0)->unk20.val;
-    ((Unkstruct_800B5BD8 *)p)->head.unk10.w.unk10.u += *(s32 *)(a0 + 0x4C);
-    ((Unkstruct_800B5BD8 *)p)->head.unk10.w.unk12.u += ((Unkstruct_80126B58 *)a0)->unk50;
-    CAST_WIDTH(u16, p, 0x14) += ((Unkstruct_80126B58 *)a0)->unk54;
-}
+#define SHARED_FN func_8017DCDC
+#include "../shared/multi/cls_e4c5304f83a7.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017DD50
@@ -1400,8 +1393,9 @@ void func_8017F160(s32 param) {
 }
 
 
-void func_8017F1A8(void) {
-}
+#define SHARED_FN func_8017F1A8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017F1B0(s32 param_1) {
 
@@ -1856,10 +1850,9 @@ void func_801801CC(s32 param_1) {
 }
 
 
-void func_80180228(s32 *a0) {
-        *(s16 *)((s32)a0 + 0x2) = 0x5;
-        *(s32 *)((s32)a0 + 0x1c) = 0x14;
-    }
+#define SHARED_FN func_80180228
+#include "../shared/ov/cls_5ee52ebf13e5.h"
+#undef SHARED_FN
 
 
    /*  8 bytes, align 2 */
@@ -2063,12 +2056,9 @@ void func_80180778(s32 a0)
     func_80180804(a0);
 }
 
-    void func_80180804(s32 param_1) {
-        s32 iVar1;
-        iVar1 = ((Unkstruct_801202A0 *)param_1)->unkCC.val;
-        ((void (*)(s32 *, s32))guess_ZeroMemory)((s32 *)iVar1, 0x38);
-        ((void (*)(s32))guess_FreeActor)(param_1);
-    }
+#define SHARED_FN func_80180804
+#include "../shared/ov/cls_46abbb513362.h"
+#undef SHARED_FN
 
 void func_8018083C(s32 a0) {
     s32 result;
@@ -2126,8 +2116,9 @@ void func_80180944(int param_1)
 }
 
 
-void func_8018099C(void) {
-}
+#define SHARED_FN func_8018099C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_801809A4(s32 s0) {
     s32 v0;
@@ -2456,8 +2447,9 @@ void func_80181360(void *a0) {
 #undef SHARED_FN
 
 
-void func_8018145C(void) {
-}
+#define SHARED_FN func_8018145C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* Declarations copied VERBATIM from src/ov_SC03_014/ov_SC03_014_jr_801848E4.c

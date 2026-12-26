@@ -162,9 +162,9 @@ void func_80185214(s32 arg0) {
 }
 
 
-void func_801853CC(s32 a0) {
-    func_8012AD44((s32 *)a0, 4);
-}
+#define SHARED_FN func_801853CC
+#include "../shared/multi/cls_edb931b64d8e.h"
+#undef SHARED_FN
 
 void func_801853EC(s32 arg0) {
     s32 s0;

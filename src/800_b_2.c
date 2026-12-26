@@ -643,8 +643,9 @@ void func_8002D6D8(u32 a0) {
     }
 }
 
-void func_8002D7F4(void) {
-}
+#define SHARED_FN func_8002D7F4
+#include "shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8002D7FC(s32 arg0) {
     D_800A4E7C = arg0;

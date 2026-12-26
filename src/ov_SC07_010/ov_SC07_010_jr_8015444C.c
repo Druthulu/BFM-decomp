@@ -3,7 +3,6 @@
 #include "ov_SC07_010.h"
 
    /* size 8, align 1 -> unaligned block move */
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 /* func_8015444C — ov_SC01_077 exemplar of a ~134-member per-location family.
  * 363-ins jump-table bytecode interpreter over arg0->unkB4 (s32 command words indexed

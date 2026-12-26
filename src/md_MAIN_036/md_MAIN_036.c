@@ -41,8 +41,9 @@ void func_800CAF4C(void *a0) {
 }
 
 
-void func_800CAFCC(void) {
-}
+#define SHARED_FN func_800CAFCC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_800CAFD4(Ent_80164930_80164930 *arg0) {
 
@@ -304,9 +305,9 @@ void func_800CB708(Unkstruct_80126B58 *arg0) {
 /* guess_FreeObjectAndSubObject_14: zeroes object a0 (0x68 bytes) and its +0x20 sub-object (0x84 bytes when that one's first halfword is 1, else 0x38)
  * Confidence medium, code inference: guess_ClearObjectAndSubObject(a0): p = +0x20; p -> guess_ZeroMemory(p, *p == 1 ? 0x84 : 0x38); guess_ZeroMemory(a0, 0x68); spawn steps call it when allocation fails
  * Names ledger: config/names.tsv guess_FreeObjectAndSubObject_14 */
-void guess_FreeObjectAndSubObject_14(void) {
-    KR_AS(void, guess_ClearObjectAndSubObject)();
-}
+#define SHARED_FN guess_FreeObjectAndSubObject_14
+#include "../shared/multi/cls_3baca933b06d.h"
+#undef SHARED_FN
 
 
 void func_800CB794(s32 arg0) {
@@ -509,16 +510,9 @@ void func_800CBD54(Unkstruct_8011D030 *param_1, S16F18 *param_2)
 
 
 
-void func_800CBEB0(Unkstruct_8011D030 *a0) {
-    RenderHead *p;
-    a0->unk4.val += a0->unk10.val;
-    a0->unk8.val += a0->unk14.val;
-    a0->unkC.val += a0->unk18.val;
-    p = a0->unk20.h;
-    p->unk10.w.unk10.u += a0->unk38.f.unk4C;
-    p->unk10.w.unk12.u += a0->unk38.f.unk50;
-    p->unk10.w.unk14.u += a0->unk38.f.unk54;
-}
+#define SHARED_FN func_800CBEB0
+#include "../shared/multi/cls_e4c5304f83a7.h"
+#undef SHARED_FN
 
 void func_800CBF24(void) {
     D_800CC010 = 0x40404040;

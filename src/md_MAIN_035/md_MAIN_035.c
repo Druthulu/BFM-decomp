@@ -32,8 +32,9 @@ void func_800CAEC4(void) {
 }
 
 
-void func_800CAED8(void) {
-}
+#define SHARED_FN func_800CAED8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_800CAEE0(s32 *a0) {
     guess_SetState(a0, 35);

@@ -1090,8 +1090,9 @@ void func_8017FE78(s32 a0)
 }
 
 
-void func_8017FED0(void) {
-}
+#define SHARED_FN func_8017FED0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 s32 func_8017FED8(s32 a0) {
     s16 i;

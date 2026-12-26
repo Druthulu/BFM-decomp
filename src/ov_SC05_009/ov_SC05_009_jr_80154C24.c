@@ -85,7 +85,9 @@ extern void func_800139C8(s32 a0, void *a1, void *a2);
 
 #include "../shared/ov/func_80155EA4.h"
 
-#include "../shared/ov/func_80155F58.h"
+#define SHARED_FN func_80155F58
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80155F60.h"
 
@@ -317,9 +319,9 @@ extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 
 #include "../shared/ov/func_80157F64.h"
 
-void func_80157FC4(void *a0) {
-    D_80180E18[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80157FC4
+#include "../shared/ov/cls_2ff7a000a000.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80158000.h"
 
@@ -389,7 +391,9 @@ void func_80157FC4(void *a0) {
 #include "../shared/ov/func_80158638.h"
 
 
-#include "../shared/ov/func_80158794.h"
+#define SHARED_FN func_80158794
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 // @class: plumbing

@@ -3024,10 +3024,9 @@ void func_801A5098(Unkstruct_801202A0 *a0) {
     guess_RequestSound(0xB58, 0);
 }
 
-    void func_801A50D4(Unkstruct_801202A0 *arg0) {
-        arg0->unkFC.sb = 0x8;
-        ((void (*)(s32, s32))func_8012AD44)((int)arg0, 0x2);
-    }
+#define SHARED_FN func_801A50D4
+#include "../shared/multi/cls_006c69029647.h"
+#undef SHARED_FN
 
 
 

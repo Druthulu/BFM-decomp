@@ -1452,8 +1452,9 @@ void func_8017F290(s32 a0) {
 }
 
 
-void func_8017F350(void) {
-}
+#define SHARED_FN func_8017F350
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017F358(void *arg0) {
     ((void (*)(void *, void *))func_80178CBC)(arg0, &D_8018B844);
@@ -1520,8 +1521,9 @@ void func_8017F4F8(s32 a0) {
 }
 
 
-void func_8017F560(void) {
-}
+#define SHARED_FN func_8017F560
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017F568(void *arg0) {
     ((void (*)(void *, void *))func_80178CBC)(arg0, &D_8018B908);
@@ -2112,8 +2114,9 @@ void func_80180250(s32 param) {
 }
 
 
-void func_80180298(void) {
-}
+#define SHARED_FN func_80180298
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_801802A0(s32 param_1) {
 
@@ -2402,9 +2405,9 @@ void func_801809B8(void *arg0) {
     ((void (*)(void *))func_80178970)(arg0);
 }
 
-    void func_80180B6C(void *arg0) {
-        ((void (*)(void *, int))func_8012AD44)(arg0, 0x3);
-    }
+#define SHARED_FN func_80180B6C
+#include "../shared/multi/cls_d46924f56257.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_80180B8C
@@ -2844,8 +2847,9 @@ void func_80181470(void *ent, void *spr, u32 *q, u32 *ot)
 }
 
 
-void func_80181990(void) {
-}
+#define SHARED_FN func_80181990
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80181998(void *arg0, s32 arg1) {
     u16 sp10[3];
@@ -3634,9 +3638,9 @@ void func_8018323C(s32 a0) {
 }
 
 
-void func_801832D8(s32 *a0) {
-    *(s16*)((s32)a0 + 0x2) = 0x2;
-}
+#define SHARED_FN func_801832D8
+#include "../shared/ov/cls_7c97457dadac.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_801832E4
@@ -3739,8 +3743,9 @@ void func_80183670(void *a0) {
 #undef SHARED_FN
 
 
-void func_8018376C(void) {
-}
+#define SHARED_FN func_8018376C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* Declarations copied VERBATIM from src/ov_SC03_014/ov_SC03_014_jr_801848E4.c
@@ -5620,10 +5625,9 @@ void func_80186FE4(s32 param_1)
 #include "../shared/ov/cls_c38bc40b159c.h"
 #undef SHARED_FN
 
-    void func_801870A0(s32 param_1) {
-        ((void (*)(s32))guess_ClearVelocityAndSetGravity)(param_1);
-        ((void (*)(s32, s32))func_8012AD44)(param_1, 1);
-    }
+#define SHARED_FN func_801870A0
+#include "../shared/ov/cls_87c28dc4d988.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_801870D4
 #include "../shared/ov/cls_78a8c6a24f9f.h"
@@ -5703,48 +5707,18 @@ s32 func_801872E0(s32 arg0) {
 }
 
 
-s32 func_801873C4(s16 *a0, s16 *a1, s32 a2) {
-    s32 d;
-
-    d = a1[1] - a0[3];
-    if (d < 0) {
-        d = -d;
-    }
-    if ((u16)a2 < d) {
-        return 0;
-    }
-    d = a1[5] - a0[7];
-    if (d < 0) {
-        d = -d;
-    }
-    return (u16)a2 >= d;
-}
+#define SHARED_FN func_801873C4
+#include "../shared/ov/cls_5f7b60c41051.h"
+#undef SHARED_FN
 
 
 #include "common.h"
 
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
-void func_8018741C(void *a0)
-{
-    extern Mat32_8018741C D_800AE620;
-    s16 out[4];
-    s16 in[4];
-    Mat32_8018741C mtx;
-    s32 t;
-
-    mtx = D_800AE620;
-    t = *(s16 *)(((Unkstruct_801202A0 *)a0)->unk20.val + 0x18) * 9 >> 9;
-    in[1] = 0;
-    in[0] = 0;
-    in[2] = -t;
-    RotMatrixY((s16)((s32 (*)(s16 *))func_8012B8A4)((s16 *)a0), &mtx);
-    ApplyMatrixSV(&mtx, in, out);
-    out[0] = out[0] + ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
-    out[1] = out[1] + (((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - t);
-    out[2] = out[2] + ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
-    guess_SetPlayerHit(1, 0x4002, 0, 0x14, (s32)out, (s32)&guess_g_BoxHitNormalX);
-}
+#define SHARED_FN func_8018741C
+#include "../shared/ov/cls_258b42413985.h"
+#undef SHARED_FN
 
 
 
@@ -5837,7 +5811,6 @@ void func_80187548(s32 arg0, s32 arg1) {
 
 
 
-extern Blk20_80187714 D_800AE620;
 
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
@@ -5939,8 +5912,9 @@ void func_80187928(s32 param_1) {
 }
 
 
-void func_801879DC(void) {
-}
+#define SHARED_FN func_801879DC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
  /* 0x20 bytes, align 4 */
 

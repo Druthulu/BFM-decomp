@@ -2,7 +2,6 @@
 #include "../shared/engine_prelude.h"
 #include "ov_SC07_010.h"
 
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32  guess_TestGameFlag(s32 a0);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
@@ -129,8 +128,9 @@ void func_80155580(void *a0) {
 #include "../shared/ov/func_80155EA4.h"
 
 
-void func_80155F58(void) {
-}
+#define SHARED_FN func_80155F58
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80155F60.h"
 
@@ -635,8 +635,9 @@ LAB_80158528:
 #include "../shared/ov/func_80158638.h"
 
 
-void func_80158794(void) {
-}
+#define SHARED_FN func_80158794
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 // @class: plumbing

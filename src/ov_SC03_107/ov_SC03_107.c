@@ -325,7 +325,9 @@ void func_80128FAC(u16 *arg0) {
 #include "../shared/ov/func_801292C8.h"
 
 
-#include "../shared/ov/func_8012931C.h"
+#define SHARED_FN guess_AddVelocityToPos
+#include "../shared/multi/cls_194bedddb279.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80129350.h"
@@ -975,8 +977,9 @@ s32 func_8012C890(s32 a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2) {
 #include "../shared/ov/func_8012D38C.h"
 
 
-void func_8012D3AC(void) {
-}
+#define SHARED_FN func_8012D3AC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8012D3B4.h"
 
@@ -984,8 +987,9 @@ void func_8012D3AC(void) {
 #include "../shared/ov/func_8012D4B4.h"
 
 
-void func_8012D5DC(void) {
-}
+#define SHARED_FN func_8012D5DC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8012D5E4.h"
 
@@ -1104,8 +1108,9 @@ s32 func_8012DE2C(s32 a0) {
 #include "../shared/ov/func_8012DFBC.h"
 
 
-void func_8012DFCC(void) {
-}
+#define SHARED_FN func_8012DFCC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8012DFD4.h"
 
@@ -1122,8 +1127,9 @@ void func_8012DFCC(void) {
 #undef SHARED_FN
 
 
-void func_8012E284(void) {
-}
+#define SHARED_FN func_8012E284
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8012E28C.h"
 

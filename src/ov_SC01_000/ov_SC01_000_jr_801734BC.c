@@ -34,7 +34,9 @@ extern s16 D_80126B36;
 
 #include "../shared/ov/func_80173648.h"
 
-#include "../shared/ov/func_801736A8.h"
+#define SHARED_FN func_801736A8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_801736B0.h"
 
@@ -51,7 +53,9 @@ s32 func_801736FC(void *a0) {
 
 #include "../shared/ov/func_80173770.h"
 
-#include "../shared/ov/func_801737B0.h"
+#define SHARED_FN func_801737B0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_801737B8.h"
 
@@ -66,7 +70,9 @@ s32 func_801736FC(void *a0) {
 
 #include "../shared/ov/func_8017385C.h"
 
-#include "../shared/ov/func_801738D4.h"
+#define SHARED_FN func_801738D4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_801738DC.h"
 
@@ -83,7 +89,9 @@ s32 func_801736FC(void *a0) {
 
 #include "../shared/ov/func_801739D8.h"
 
-#include "../shared/ov/func_80173A20.h"
+#define SHARED_FN func_80173A20
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80173A28.h"
 
@@ -116,7 +124,9 @@ void func_80173B4C(void *a0) {
 
 #include "../shared/ov/func_801741EC.h"
 
-#include "../shared/ov/func_80174274.h"
+#define SHARED_FN func_80174274
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017427C.h"
 
@@ -133,7 +143,9 @@ s32 func_801742A4(void *a0) {
 
 #include "../shared/ov/func_80174318.h"
 
-#include "../shared/ov/func_80174354.h"
+#define SHARED_FN func_80174354
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017435C.h"
 
@@ -150,7 +162,9 @@ s32 func_80174384(void *a0) {
 
 #include "../shared/ov/func_801743F0.h"
 
-#include "../shared/ov/func_80174430.h"
+#define SHARED_FN func_80174430
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80174438.h"
 
@@ -167,7 +181,9 @@ s32 func_80174474(void *a0) {
 
 #include "../shared/ov/func_801744E0.h"
 
-#include "../shared/ov/func_80174524.h"
+#define SHARED_FN func_80174524
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017452C.h"
 
@@ -221,7 +237,9 @@ s32 func_801747CC(void *a0) {
 #include "../shared/multi/cls_0e3d12a08721.h"
 #undef SHARED_FN
 
-#include "../shared/ov/func_8017481C.h"
+#define SHARED_FN func_8017481C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80174824.h"
 
@@ -238,7 +256,9 @@ s32 func_80174888(void *a0) {
 
 #include "../shared/ov/func_801748C4.h"
 
-#include "../shared/ov/func_801748E4.h"
+#define SHARED_FN func_801748E4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_801748EC.h"
 
@@ -261,42 +281,7 @@ s32 func_8017496C(void *a0) {
 //   sext at each USE — defeats gcc's lhu+sext->lh combine fold so lhu+sll+sra reappears;
 //   (4) inline `iVar5 = (s16)guess_g_PlayerPosX` into the f48 expression so the f28 operand loads first.
 
-/* $v0 at exit: lh $v0, 0x3C($sp) at ov_MAIN_012:0x80174B44; no byte-neutral return: `return 0;` moved `lh v1,60(sp)` at +0x17C, ov_SC01_000 objdump */
-s32 func_801749C8(s32 param_1)
-{
-    MATRIX m;
-    SVECTOR in;
-    SVECTOR out;
-    s32 iVar5;
-    u32 iVar4;
-
-    *(s32 *)(param_1 + 8) = (s16)((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)*(s16 *)(param_1 + 8), (s32)*(s16 *)(param_1 + 0xc), 4);
-    *(s32 *)(param_1 + 0x10) = (s16)((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)*(s16 *)(param_1 + 0x10), (s32)*(s16 *)(param_1 + 0x14), 4);
-    *(s16 *)(param_1 + 0x18) = func_80012ABC((s32)*(s16 *)(param_1 + 0x18), (s32)*(s16 *)(param_1 + 0x20), 4);
-    *(s16 *)(param_1 + 0x1a) = func_80012ABC((s32)*(s16 *)(param_1 + 0x1a), (s32)*(s16 *)(param_1 + 0x22), 4);
-    *(s16 *)(param_1 + 0x1c) = func_80012ABC((s32)*(s16 *)(param_1 + 0x1c), (s32)*(s16 *)(param_1 + 0x24), 4);
-    *(s16 *)(param_1 + 0x28) = ((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)*(s16 *)(param_1 + 0x28), (s32)*(s16 *)(param_1 + 0x2e), 0x10);
-    *(s16 *)(param_1 + 0x2a) = ((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)*(s16 *)(param_1 + 0x2a), (s32)*(s16 *)(param_1 + 0x30), 0x10);
-    *(s16 *)(param_1 + 0x2c) = ((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)*(s16 *)(param_1 + 0x2c), (s32)*(s16 *)(param_1 + 0x32), 0x10);
-
-    iVar4 = (u16)guess_g_PlayerPosZ;
-    *(s32 *)(param_1 + 0x48) = *(s16 *)(param_1 + 0x28) + (iVar5 = (s16)guess_g_PlayerPosX);
-    *(s32 *)(param_1 + 0x4c) = *(s16 *)(param_1 + 0x2a) + (s16)guess_g_PlayerPosY;
-    *(s32 *)(param_1 + 0x50) = *(s16 *)(param_1 + 0x2c) + (s16)iVar4;
-    RotMatrixZYX(param_1 + 0x18, (s32)&m);
-
-    m.t[0] = *(s16 *)(param_1 + 0x28) + iVar5;
-    m.t[1] = *(s16 *)(param_1 + 0x2a) + (s16)guess_g_PlayerPosY;
-    m.t[2] = *(s16 *)(param_1 + 0x2c) + (s16)iVar4;
-    in.vx = 0;
-    in.vy = 0;
-    in.vz = (s16)*(s32 *)(param_1 + 0x10);
-    ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)((s32)&m, (s32)&in, (s32)&out);
-
-    *(s32 *)(param_1 + 0x3c) = out.vx;
-    *(s32 *)(param_1 + 0x40) = out.vy;
-    *(s32 *)(param_1 + 0x44) = out.vz;
-}
+#include "../shared/ov/func_801749C8.h"
 
 #include "../shared/ov/func_80174B6C.h"
 
@@ -444,7 +429,9 @@ void func_80175690(s32 *param) {
 
 #include "../shared/ov/func_801756E4.h"
 
-#include "../shared/ov/func_80175798.h"
+#define SHARED_FN func_80175798
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_801757A0.h"
 
@@ -1412,7 +1399,9 @@ s16 idx;
 
 #include "../shared/ov/func_80178298.h"
 
-#include "../shared/ov/func_801783D0.h"
+#define SHARED_FN guess_IntToBcd
+#include "../shared/multi/cls_7933fb568904.h"
+#undef SHARED_FN
 
 /* guess_ShowEneLabelAndValue: posts the string "ENE" at screen (0x80, 0x88) and the u16 *a0 as 8 decimal digits at (0xA8, 0x88) to text slots 2 and 3, which are drawn every frame
  * Confidence medium, string: func_8001534C(2, "ENE", 0x80, 0x88) fills a type-1 (string) slot, func_800153CC(3, *a0, 0xA8, 0x88, 0x40) a type-2 (number, 0x40 = decimal) slot; func_80015498 draws both kinds

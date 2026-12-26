@@ -591,7 +591,9 @@ void func_8017BF00(s32 *a0) {
 #undef SHARED_FN
 
 
-#include "../shared/ov/func_8017C048__76785405.h"
+#define SHARED_FN func_8017C048
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     void func_8017C050(void) {
         func_80174684(&func_8017C078);
@@ -611,7 +613,9 @@ void func_8017C078(void *a0)
 #undef SHARED_FN
 
 
-#include "../shared/ov/func_8017C120__76785405.h"
+#define SHARED_FN func_8017C120
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     void func_8017C128(void) {
         func_80174684(&func_8017C150);
@@ -644,7 +648,9 @@ void func_8017C18C(s32 *a0) {
 #undef SHARED_FN
 
 
-#include "../shared/ov/func_8017C238.h"
+#define SHARED_FN func_8017C238
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     void func_8017C240(void) {
         func_80174684((void *)func_8017C268);
@@ -663,7 +669,7 @@ void func_8017C2A4(void *a0) {
     guess_SetAnim((s32)a0, 0x24);
     guess_SetTexAnim((s32)a0, 0x1D);
     func_80171A1C((u8 *)a0);
-    func_8017C338((s32)a0);
+    KR_AS(void, func_8017C338)((s32)a0);
 }
 
 #define SHARED_FN func_8017C2F4
@@ -671,5 +677,7 @@ void func_8017C2A4(void *a0) {
 #undef SHARED_FN
 
 
-#include "../shared/ov/func_8017C338__76785405.h"
+#define SHARED_FN func_8017C338
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 

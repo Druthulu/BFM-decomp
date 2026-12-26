@@ -567,13 +567,21 @@ void func_8017BE60(void *a0) {
 }
 
 
-#include "../shared/ov/func_8017BE9C__76785405.h"
+#define SHARED_FN func_8017BE9C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEA4.h"
+#define SHARED_FN func_8017BEA4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEAC.h"
+#define SHARED_FN func_8017BEAC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEB4.h"
+#define SHARED_FN func_8017BEB4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "common.h"
 
@@ -1139,8 +1147,9 @@ void func_8017D740(void) {
 }
 
 
-void func_8017D7E4(void) {
-}
+#define SHARED_FN func_8017D7E4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     extern u8 *D_801274C8;
     extern void *D_801274CC;
@@ -1646,8 +1655,9 @@ void func_8017E730(void *a0)
   *((short *) (((char *) a0) + 0xfe)) = 0;
 }
 
-void func_8017E748(void *arg0) {
-}
+#define SHARED_FN func_8017E748
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017E750(s32 a0) {
     s16 sp[3];
@@ -2760,7 +2770,7 @@ void func_801804DC(s32 a0)
 #include "common.h"
 
 extern u16 D_801270C0; extern s16 aD801270C0_s __asm__("D_801270C0");
-extern void guess_AddVelocityToPos(u8 *a0);
+extern void guess_AddVelocityToPos(S800D22E4 *);
 
 void func_80180598(void *a0)
 {
@@ -3564,8 +3574,9 @@ void func_80181C24(s32 a0)
 }
 
 
-void func_80181CB4(void) {
-}
+#define SHARED_FN func_80181CB4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80181CBC
 #include "../shared/ov/cls_e7a207b8e866.h"
@@ -3611,8 +3622,9 @@ L_setup:
 }
 
 
-void func_80181DB0(void) {
-}
+#define SHARED_FN func_80181DB0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     void func_80181DB8(int param_1) {
         int iVar1;

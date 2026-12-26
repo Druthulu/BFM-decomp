@@ -1117,8 +1117,9 @@ void func_80185278(void *a0) {
 #undef SHARED_FN
 
 
-void func_80185374(void) {
-}
+#define SHARED_FN func_80185374
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* Declarations copied VERBATIM from src/ov_SC03_014/ov_SC03_014_jr_801848E4.c

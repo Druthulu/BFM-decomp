@@ -1134,7 +1134,9 @@ void func_801825EC(s32 a0) {
 }
 
 
-#include "../shared/ov/func_80182704__1a763dd0.h"
+#define SHARED_FN func_80182704
+#include "../shared/ov/cls_1a763dd04ffe.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80182714
 #include "../shared/ov/cls_bb3564308720.h"
@@ -1188,9 +1190,13 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 #undef SHARED_FN
 
 
-#include "../shared/ov/func_80182904__7c97457d.h"
+#define SHARED_FN func_80182904
+#include "../shared/ov/cls_7c97457dadac.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_80182910__8917e2f1.h"
+#define SHARED_FN func_80182910
+#include "../shared/ov/cls_8917e2f1a95a.h"
+#undef SHARED_FN
 
 void func_8018291C(s32 arg0) {
     u8 *p;
@@ -1212,7 +1218,9 @@ void func_8018291C(s32 arg0) {
     }
 
 
-#include "../shared/ov/func_80182988__ce25fd3e.h"
+#define SHARED_FN func_80182988
+#include "../shared/ov/cls_ce25fd3e4ebd.h"
+#undef SHARED_FN
 
 
 // @class: struct
@@ -1252,9 +1260,13 @@ void *a0;
 }
 
 
-#include "../shared/ov/func_80182ADC.h"
+#define SHARED_FN func_80182ADC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_80182AE4__76785405.h"
+#define SHARED_FN func_80182AE4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     void func_80182AEC(void *arg0) {
         ((void (*)(s32 *, s32))guess_StepPairSequence)(*(s32 *)((s32)arg0 + 0xCC), &D_801D42F8);

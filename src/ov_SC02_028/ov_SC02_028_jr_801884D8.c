@@ -1218,8 +1218,9 @@ void func_8018A294(s32 a0) {
 }
 
 
-void func_8018A2EC(void) {
-}
+#define SHARED_FN func_8018A2EC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 void func_8018A2F4(s32 entity) {
@@ -1763,8 +1764,9 @@ void func_8018B29C(s32 a0) {
 }
 
 
-void func_8018B34C(void) {
-}
+#define SHARED_FN func_8018B34C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 extern Blk16_8018B29C D_800A5E88;
 

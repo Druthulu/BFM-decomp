@@ -1231,8 +1231,9 @@ void func_8017F3F4(s32 a0) {
 }
 
 
-void func_8017F458(void) {
-}
+#define SHARED_FN func_8017F458
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017F460(void * arg0) {
     ((void (*)(void *, void *))func_80178CBC)(arg0, &D_801896F0);

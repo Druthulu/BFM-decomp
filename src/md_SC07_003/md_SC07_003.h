@@ -140,7 +140,7 @@ extern void func_800599B8(u16 *, u16 *);
 extern s32 guess_StepPairSequence(RenderHead *, PairSeqCur_80128D60 *);
 extern u8 *func_8012913C(s32);
 extern void func_801292C8(u8 *);
-extern void guess_AddVelocityToPos(void *);
+extern void guess_AddVelocityToPos(S800D22E4 *);
 extern void func_8012A568(void *);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *, void *);
 extern void func_8012A8E8(void);

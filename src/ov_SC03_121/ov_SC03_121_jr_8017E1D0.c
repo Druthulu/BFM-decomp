@@ -933,8 +933,9 @@ void func_80180038(void *a0) {
 }
 
 
-void func_801800A8(void) {
-}
+#define SHARED_FN func_801800A8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "common.h"
 
@@ -1735,7 +1736,9 @@ void func_801819B8(s32 arg0) {
 }
 
 
-#include "../shared/ov/func_80181A98__76785405.h"
+#define SHARED_FN func_80181A98
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80181AA0(s32 arg0) {
     if ((((Unkstruct_801202A0 *)arg0)->unk1C.s -= 1) != 0) {

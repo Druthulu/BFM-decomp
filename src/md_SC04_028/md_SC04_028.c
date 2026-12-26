@@ -81,8 +81,9 @@ void func_801E7E1C(void *arg0) {
 }
 
 
-void func_801E7E74(void) {
-}
+#define SHARED_FN func_801E7E74
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 
@@ -104,8 +105,9 @@ const Blk8_md_SC03_076 D_801E7B34 = {-43, -130, -267, 0};
 #undef SHARED_FN
 
 
-void func_801E7F40(void) {
-}
+#define SHARED_FN func_801E7F40
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_801E7F48(void) {
 

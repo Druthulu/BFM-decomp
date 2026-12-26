@@ -939,8 +939,9 @@ void func_80189BF8(s32 a0) {
 }
 
 
-void func_80189C5C(void) {
-}
+#define SHARED_FN func_80189C5C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80189C64(s32 *a0)
 {
@@ -1290,8 +1291,9 @@ void func_8018A61C(s32 arg0)
 #include "../shared/ov/cls_0ac0e5e6754a.h"
 #undef SHARED_FN
 
-void func_8018A6B8(void) {
-}
+#define SHARED_FN func_8018A6B8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8018A6C0(s32 a0) {
     s32 v1 = ((Unkstruct_801202A0 *)a0)->unk20.p;

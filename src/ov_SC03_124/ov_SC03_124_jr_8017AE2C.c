@@ -1728,8 +1728,9 @@ void func_8017F054(void * param_1) {
 }
 
 
-void func_8017F09C(void) {
-}
+#define SHARED_FN func_8017F09C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017F0A4(void *arg0) {
 
@@ -1901,7 +1902,7 @@ void func_8017F5CC(void *a0) {
     D_8018FB8C[*(u16 *)((s32)a0 + 2)](a0);
 }
 
-extern void guess_AddVelocityToPos(void *a0);
+extern void guess_AddVelocityToPos(S800D22E4 *);
 
 void func_8017F63C(void *s1) {
     s32 base;
@@ -1986,8 +1987,9 @@ void func_8017F768(s32 a0v) {
 }
 
 
-void func_8017F840(void *arg0) {
-}
+#define SHARED_FN func_8017F840
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017F848(void *a0) {
     D_8018FBE4[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -2180,8 +2182,9 @@ void func_8017FD70(s32 arg0) {
 }
 
 
-void func_8017FE10(s32 arg0) {
-}
+#define SHARED_FN func_8017FE10
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     void func_8017FE18(u8 *a0) {
         ((void (*)(s32, s32))guess_SpawnActorNoArg)(0x3D7, (s32)a0);
@@ -2402,8 +2405,9 @@ void func_80180478(void * arg0) {
 }
 
 
-void func_801804B8(void) {
-}
+#define SHARED_FN func_801804B8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_801804C0(void *a0) {
     s32 v0;
@@ -2464,8 +2468,9 @@ void func_801805AC(void *a0) {
 }
 
 
-void func_80180684(void) {
-}
+#define SHARED_FN func_80180684
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8018068C(void *a0) {
     D_8018FDFC[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -2489,8 +2494,9 @@ void func_801806E0(void) {
     }
 
 
-void func_8018072C(void) {
-}
+#define SHARED_FN func_8018072C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 extern s32 guess_TestGameFlag(s32 arg);
 extern int func_800D0F8C(int a0);
@@ -2648,8 +2654,9 @@ init:
 #undef SHARED_FN
 
 
-void func_80180B7C(void) {
-}
+#define SHARED_FN func_80180B7C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     void func_80180B84(short *param_1) {
         *(short *)((char *)param_1 + 0x2) = 0x3;
@@ -3124,19 +3131,13 @@ s32 func_801816C8(void *a0)
 #include "../shared/ov/cls_c230e1f7e336.h"
 #undef SHARED_FN
 
-    void func_80181810(void * arg0) {
-        s32 *p = CAST_SIGN(s32 *, (char *)arg0, 0x20);
-        ((Unkstruct_801202A0 *)arg0)->unk2.s = 0x2;
-        *(short *)((char *)p + 0x12) = -0x600;
-        guess_UpdateActorModelMatrix((s32)arg0);
-    }
+#define SHARED_FN func_80181810
+#include "../shared/ov/cls_2f5d706d3024.h"
+#undef SHARED_FN
 
-void func_80181840(void *arg0) {
-    s32 *p = CAST_SIGN(s32 *, (char *)arg0, 0x20);
-    ((Unkstruct_801202A0 *)arg0)->unk2.s = 0x4;
-    *(short *)((char *)p + 0x12) = 0x600;
-    guess_UpdateActorModelMatrix((s32)arg0);
-}
+#define SHARED_FN func_80181840
+#include "../shared/ov/cls_1e4b7e74954a.h"
+#undef SHARED_FN
 
 extern s32 guess_TestGameFlag(s32 arg);
 

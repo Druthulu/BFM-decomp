@@ -49,8 +49,9 @@ extern s32 guess_TestGameFlag(s32 arg);
 #include "../shared/ov/func_80155EA4.h"
 
 
-void func_80155F58(void) {
-}
+#define SHARED_FN func_80155F58
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80155F60.h"
 
@@ -514,8 +515,9 @@ LAB_80158528:
 #include "../shared/ov/func_80158638.h"
 
 
-void func_80158794(void) {
-}
+#define SHARED_FN func_80158794
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 // @class: plumbing

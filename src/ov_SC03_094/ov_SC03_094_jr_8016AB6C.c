@@ -1504,9 +1504,9 @@ void func_8016DF5C(s32 param_1)
 #include "../shared/multi/cls_58c6901041b6.h"
 #undef SHARED_FN
 
-void func_8016E5B8(void *a0) {
-    D_8018AC60[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8016E5B8
+#include "../shared/ov/cls_8b142d5b3c59.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8016E5F4.h"
@@ -1890,7 +1890,9 @@ s32 func_8016F1C4(void) {
 #include "../shared/ov/cls_3b02d0dc1833.h"
 #undef SHARED_FN
 
-#include "../shared/ov/func_8016F4F4.h"
+#define SHARED_FN func_8016F4F4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8016F4FC.h"
 

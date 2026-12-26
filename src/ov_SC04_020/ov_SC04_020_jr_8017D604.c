@@ -477,9 +477,9 @@ void func_8017E7F8(void *a0) {
 #include "../shared/ov/cls_f5893a74f07a.h"
 #undef SHARED_FN
 
-void func_8017E848(void *a0) {
-    D_801871E4[((Unkstruct_80172CA0 *)a0)->unk214.u]();
-}
+#define SHARED_FN func_8017E848
+#include "../shared/ov/cls_51e2ee7a7ab1.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017E884
@@ -860,8 +860,9 @@ void func_8017F3C0(s32 a0) {
 }
 
 
-void func_8017F48C(s32 arg0) {
-}
+#define SHARED_FN func_8017F48C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017F494(void *arg0) {
     s32 a1;
@@ -1120,8 +1121,9 @@ void func_8017FF6C(s32 a0) {
 
 
 
-void func_80180020(s32 arg0) {
-}
+#define SHARED_FN func_80180020
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80180028
 #include "../shared/ov/cls_fc1e1b8b4104.h"
@@ -1851,8 +1853,9 @@ void func_80181308(void *a0) {
 }
 
 
-void func_80181344(int arg0) {
-}
+#define SHARED_FN func_80181344
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 
@@ -2096,21 +2099,25 @@ void func_80181990(void *a0) {
 }
 
 
-/* $v0 at exit: untouched (empty body); no byte-neutral return: `return 0;` puts `move v0,zero` in the jr delay slot +0x4 (was nop), ov_SC04_020 objdump */
-s32 func_801819CC(void) {
-}
+#define SHARED_FN func_801819CC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_801819D4(s32 arg0) {
-}
+#define SHARED_FN func_801819D4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_801819DC(s32 arg0) {
-}
+#define SHARED_FN func_801819DC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_801819E4(void) {
-}
+#define SHARED_FN func_801819E4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_801819EC(s32 arg0) {
-}
+#define SHARED_FN func_801819EC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_801819F4(void *a0) {
 
@@ -2120,8 +2127,9 @@ void func_801819F4(void *a0) {
 }
 
 
-void func_80181A38(void) {
-}
+#define SHARED_FN func_80181A38
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* §37 lever (A): conform to the TU's existing decl verbatim (TU lines 6430 /

@@ -228,10 +228,9 @@ void func_801861A0(void *a0) {
 #include "../shared/ov/cls_6f0784d64fc8.h"
 #undef SHARED_FN
 
-    void func_8018620C(u8 *a0) {
-        ((Unkstruct_801202A0 *)a0)->unkFC.sb = 0x8;
-        ((void (*)(s32, s32))func_8012AD44)((s32)a0, 0x2);
-    }
+#define SHARED_FN func_8018620C
+#include "../shared/multi/cls_006c69029647.h"
+#undef SHARED_FN
 
 extern volatile s32 D_801EC450;
 
@@ -907,8 +906,9 @@ void func_801873A8(s32 param_1) {
 }
 
 
-void func_80187414(void *arg0) {
-}
+#define SHARED_FN func_80187414
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "common.h"
 

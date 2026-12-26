@@ -99,9 +99,13 @@ void func_8018CD74(void *a0) {
 }
 
 
-#include "../shared/ov/func_8018CDDC.h"
+#define SHARED_FN func_8018CDDC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8018CDE4.h"
+#define SHARED_FN func_8018CDE4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 extern s16 D_8010EDEC;
 

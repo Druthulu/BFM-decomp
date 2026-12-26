@@ -553,8 +553,9 @@ void func_8017DAC8(s32 *a0) {
 }
 
 
-void func_8017DB20(void) {
-}
+#define SHARED_FN func_8017DB20
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017DB28(s32 *a0)
 {
@@ -984,8 +985,9 @@ void func_8017E65C(s32 a0) {
 }
 
 
-void func_8017E7C8(void) {
-}
+#define SHARED_FN func_8017E7C8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017E7D0(void *a0)
 {
@@ -1134,7 +1136,7 @@ void func_8017EA60(s32 param_1)
     ((Unkstruct_8011DB30 *)param_1)->unk18.val.u = 0;
 }
 
-extern void guess_AddVelocityToPos(void *);
+extern void guess_AddVelocityToPos(S800D22E4 *);
 
 #define SHARED_FN func_8017EAE0
 #include "../shared/multi/cls_9d74594f1906.h"
@@ -1209,7 +1211,7 @@ void func_8017EB88(s32 arg0) {
  * four separate `extern u16 D_8018.. []` arrays produce an ADDRESS giv for the first
  * access plus an inline `sll a0,i,3` for the rest (-1 ins, wrong preheader). */
 
-extern void guess_AddVelocityToPos(void *a0);
+extern void guess_AddVelocityToPos(S800D22E4 *);
 
 void func_8017ECD4(s32 a0) {
     Blk32_8017ECD4 m;   /* sp+0x10 */
@@ -1361,7 +1363,7 @@ save:
 
 #include "common.h"
 
-extern void guess_AddVelocityToPos(void *);
+extern void guess_AddVelocityToPos(S800D22E4 *);
 
 void func_8017F27C(s32 a0) {
     s32 s0 = a0;
@@ -1702,8 +1704,9 @@ void func_8017FC44(s32 a0)
 }
 
 
-void func_8017FD28(void) {
-}
+#define SHARED_FN func_8017FD28
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017FD30(s32 param_1)
 {
@@ -1920,8 +1923,9 @@ void func_80180228(void *a0) {
 }
 
 
-void func_80180324(void) {
-}
+#define SHARED_FN func_80180324
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 extern s32 func_80178BF8();
 
@@ -1952,8 +1956,9 @@ void func_801803B0(void) {
 }
 
 
-void func_80180414(void) {
-}
+#define SHARED_FN func_80180414
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8018041C(void *a0) {
     ((Unkstruct_801202A0 *)a0)->unk2.s = 3;
@@ -1973,8 +1978,9 @@ void func_80180470(void *a0) {
 }
 
 
-void func_801804B8(void) {
-}
+#define SHARED_FN func_801804B8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 extern s32 guess_TestGameFlag(s32 a0);
 

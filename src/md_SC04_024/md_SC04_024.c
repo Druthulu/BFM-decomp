@@ -76,8 +76,9 @@ void func_801E7E00(void *arg0) {
 }
 
 
-void func_801E7E58(void) {
-}
+#define SHARED_FN func_801E7E58
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 
@@ -95,8 +96,9 @@ void func_801E7E60(Unkstruct_80126B58 *a0) {
 #undef SHARED_FN
 
 
-void func_801E7F24(void) {
-}
+#define SHARED_FN func_801E7F24
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_801E7F2C(void) {
 

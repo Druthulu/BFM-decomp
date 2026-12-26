@@ -2,7 +2,6 @@
 #include "../shared/engine_prelude.h"
 #include "ov_SC07_010.h"
 
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32  guess_TestGameFlag(s32 a0);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
@@ -1760,8 +1759,9 @@ s32 func_8016F1C4(void) {
 #undef SHARED_FN
 
 
-void func_8016F4F4(void) {
-}
+#define SHARED_FN func_8016F4F4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8016F4FC.h"
 

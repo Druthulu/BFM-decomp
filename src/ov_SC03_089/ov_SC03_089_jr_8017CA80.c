@@ -807,8 +807,9 @@ void func_80181340(s32 a0) {
 }
 
 
-void func_80181388(s32 arg0) {
-}
+#define SHARED_FN func_80181388
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80181390
 #include "../shared/ov/cls_f20862023f44.h"
@@ -1066,8 +1067,9 @@ void func_80181B14(s32 param_1) {
 #undef SHARED_FN
 
 
-void func_80181D64(void) {
-}
+#define SHARED_FN func_80181D64
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 /* $v0 at exit: result of func_8013B7F4; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x24, ov_SC03_089 objdump */
 int func_80181D6C(int param_1)
@@ -1775,8 +1777,9 @@ void func_8018369C(s32 a0) {
 }
 
 
-void func_80183778(void *arg0) {
-}
+#define SHARED_FN func_80183778
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* func_80183780 — per-frame entity tick:
@@ -2008,8 +2011,9 @@ void func_80183F14(s32 a0, s32 a1) {
 #undef SHARED_FN
 
 
-void func_80183FE8(void) {
-}
+#define SHARED_FN func_80183FE8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80183FF0(void *a0) {
 
@@ -2503,9 +2507,9 @@ s32 * func_80184BAC(s32 *a0, s32 a1, s32 a2)
 #include "../shared/ov/cls_e050f0dc9442.h"
 #undef SHARED_FN
 
-    s32 func_80184D28(s32 arg0) {
-        return (D_80078EC1 ^ 0x15) == 0;
-    }
+#define SHARED_FN func_80184D28
+#include "../shared/ov/cls_163a3ca9b6f8.h"
+#undef SHARED_FN
 
 void func_80184D40(void *a0) {
     D_801A3B88[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -2632,12 +2636,9 @@ void func_80185098(void *a0)
     func_8018545C(a0);
 }
 
-    void func_80185144(s32 param_1) {
-        s32 iVar1;
-        iVar1 = ((Unkstruct_801202A0 *)param_1)->unkCC.val;
-        ((void (*)(s32 *, s32))guess_ZeroMemory)((s32 *)iVar1, 0x38);
-        ((void (*)(s32))guess_FreeActor)(param_1);
-    }
+#define SHARED_FN func_80185144
+#include "../shared/ov/cls_46abbb513362.h"
+#undef SHARED_FN
 
 void func_8018517C(void* arg0)
 {
@@ -2752,11 +2753,9 @@ void func_801851A8(Unkstruct_801202A0 *param_1)
 #undef SHARED_FN
 
 
-void func_801854BC(s32 arg0) {
-        if (arg0 != 0) {
-            ((Unkstruct_800B5BD8 *)arg0)->head.unk4.s |= 0x80000000;
-        }
-    }
+#define SHARED_FN func_801854BC
+#include "../shared/ov/cls_ad7f692270b1.h"
+#undef SHARED_FN
 
 void func_801854DC(arg0)
 s32 arg0;

@@ -397,8 +397,9 @@ void func_801843AC(s32 a0)
 #undef SHARED_FN
 
 
-void func_80184530(void) {
-}
+#define SHARED_FN func_80184530
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 void func_80184538(s32 a0)

@@ -1,7 +1,7 @@
 /* func_80168664 — shared body (overlay slot 0x80128158, h_exact b5c37d41). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern Blk20 D_800AE620;
-extern s32  RotMatrixX(s32 a0, void *a1);
+extern void RotMatrixX(s32 a0, void *a1);
 void func_80168664(Unkstruct_8011D030 *arg0) {
     Ent_80164930_80164930 *iVar3;
     void *blk;

@@ -287,8 +287,9 @@ void func_801815CC(s32 param_1) {
 }
 
 
-void func_8018165C(s32 arg0) {
-}
+#define SHARED_FN func_8018165C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80181664(s32 param_1)
 {
@@ -354,8 +355,9 @@ void func_80181780(s32 param_1)
 }
 
 
-void func_801817D0(void) {
-}
+#define SHARED_FN func_801817D0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* MATRIX / VECTOR: match_one only has -Iinclude, so these local typedefs mirror

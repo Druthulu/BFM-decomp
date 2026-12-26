@@ -622,8 +622,9 @@ skip:
 }
 
 
-void func_8017F1C8(void) {
-}
+#define SHARED_FN func_8017F1C8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 

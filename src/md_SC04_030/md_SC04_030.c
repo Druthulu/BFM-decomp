@@ -73,8 +73,9 @@ void func_801E7E08(void *arg0) {
 }
 
 
-void func_801E7E60(void) {
-}
+#define SHARED_FN func_801E7E60
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 
@@ -96,8 +97,9 @@ const Blk8_md_SC03_076 D_801E7B34 = {-43, -130, -267, 0};
 #undef SHARED_FN
 
 
-void func_801E7F2C(void) {
-}
+#define SHARED_FN func_801E7F2C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/slot_801E7B28/func_801E7F34.h"
 
@@ -169,11 +171,13 @@ u8 func_801E8254(u32 a0) {
 }
 
 
-void func_801E8284(void) {
-}
+#define SHARED_FN func_801E8284
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_801E828C(void) {
-}
+#define SHARED_FN func_801E828C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_801E8294(Unkstruct_801202A0 *a0) {
 

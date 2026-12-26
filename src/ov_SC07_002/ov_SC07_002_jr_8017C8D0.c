@@ -1018,8 +1018,9 @@ s32 func_8017EF74(void) {
 }
 
 
-void func_8017EFAC(void) {
-}
+#define SHARED_FN func_8017EFAC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017EFB4(void) {
     ((void (*)(void *, s32))guess_ReturnPlayerToStandingState)(&D_8018A2C8, 0x1000000);
@@ -2116,8 +2117,9 @@ s32 func_80181834(s32 arg0) {
 }
 
 
-void func_80181844(void) {
-}
+#define SHARED_FN func_80181844
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 extern s32 D_801A0048;
 
@@ -2179,16 +2181,17 @@ s32 func_8018184C(s32 arg0) {
 }
 
 
-void func_801819C4(void) {
-}
+#define SHARED_FN func_801819C4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 
 extern s32 guess_RequestResourceLoad(u32, u32, void *, u32, u32);
 
-void func_801819CC(void) {
+s32 func_801819CC(void) {
 
-    guess_RequestResourceLoad(0, 0, D_800AF568, 0, 0);
+    return guess_RequestResourceLoad(0, 0, D_800AF568, 0, 0);
 }
 
     void func_80181A00(void) {
@@ -2244,12 +2247,9 @@ void func_80181A14(int param_1)
     }
 }
 
-void func_80181BD8(void)
-{
-  int new_var;
-  ((void (*)(s32, s32)) func_8012AD44)(new_var, 1);
-  new_var = 0x10000;
-}
+#define SHARED_FN func_80181BD8
+#include "../shared/multi/cls_7a07049ae88a.h"
+#undef SHARED_FN
 
 void func_80181BF8(void) {
     KR_AS(s32, func_80128940)();
@@ -2287,10 +2287,9 @@ s32 a0;
     ((void (*)(void *, s32))func_8012AD44)((void *)a0, 2);
 }
 
-void func_80181CBC(s32 a0) {
-    func_80182940(a0);
-    ((void (*)(s32, s32))func_8012AD44)(a0, 0x3);
-}
+#define SHARED_FN func_80181CBC
+#include "../shared/ov/cls_c3066d8e2b1e.h"
+#undef SHARED_FN
 
 
 #include "common.h"
@@ -2372,14 +2371,9 @@ void func_80181ED8(s32 a0) {
 }
 
 
-void func_80181F98(s32 *a0, s32 *a1) {
-    ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = ((Rec_80166690_80166690 *)a1)->h[0];
-    ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = ((Rec_80166690_80166690 *)a1)->h[1];
-    ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = ((Rec_80166690_80166690 *)a1)->h[2];
-    ((RenderHead *)*(s32 *)((s32)a0 + 0x20))->unk10.w.unk10.u = ((Rec_80166690_80166690 *)a1)->h[3];
-    ((RenderHead *)*(s32 *)((s32)a0 + 0x20))->unk10.w.unk12.u = ((Rec_80166690_80166690 *)a1)->h[4];
-    ((RenderHead *)*(s32 *)((s32)a0 + 0x20))->unk10.w.unk14.u = ((Rec_80166690_80166690 *)a1)->h[5];
-}
+#define SHARED_FN func_80181F98
+#include "../shared/ov/cls_3af14b357f27.h"
+#undef SHARED_FN
 
 void func_80181FE8(void *arg0) {
     ((Unkstruct_801202A0 *)arg0)->unk1C.s = D_8018A438[((Unkstruct_801202A0 *)arg0)->unk70.s];
@@ -2387,10 +2381,9 @@ void func_80181FE8(void *arg0) {
     ((void (*)(void *, s32))func_8012AD44)((void *)arg0, 2);
 }
 
-    void func_80182038(s32 param_1) {
-        func_80182940(param_1);
-        ((void (*)(s32, s32))func_8012AD44)(param_1, 3);
-    }
+#define SHARED_FN func_80182038
+#include "../shared/ov/cls_c3066d8e2b1e.h"
+#undef SHARED_FN
 
 
 void func_8018206C(void *a0)
@@ -2564,10 +2557,9 @@ void func_8018260C(s32 a0) {
     ((void (*)(void *, s32))func_8012AD44)((void *)a0, 2);
 }
 
-void func_80182648(void *arg0) {
-    func_80182940((s32)arg0);
-    ((s32 (*)(s32, s32))func_8012AD44)((s32)arg0, 0x3);
-}
+#define SHARED_FN func_80182648
+#include "../shared/ov/cls_c3066d8e2b1e.h"
+#undef SHARED_FN
 
 
 #include "common.h"
@@ -2653,8 +2645,9 @@ void func_80182818(void *a0)
 }
 
 
-void func_801828FC(void) {
-}
+#define SHARED_FN func_801828FC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80182904(void *a0) {
     D_8018A4A0[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -3267,9 +3260,9 @@ kill:
     }
 }
 
-void func_80183A34(void *a0) {
-    D_8018A528[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80183A34
+#include "../shared/ov/cls_92f0584f0645.h"
+#undef SHARED_FN
 
 void func_80183A70(void *a0) {
     D_8018A53C[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -4953,9 +4946,9 @@ void func_801866D4(void)
     } while (i < 4);
 }
 
-    void func_8018672C(void *arg0) {
-        ((void (*)(s32, s32, s32, s32))guess_SpawnSmallObjectAtOrigin)(0x28, 0, arg0, 0);
-    }
+#define SHARED_FN func_8018672C
+#include "../shared/ov/cls_f9e9ba7876c4.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80186758
 #include "../shared/ov/cls_5cdf578fa304.h"

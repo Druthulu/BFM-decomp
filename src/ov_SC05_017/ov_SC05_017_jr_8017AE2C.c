@@ -880,7 +880,9 @@ void func_8017D62C(s32 arg0) {
 }
 
 
-#include "../shared/ov/func_8017D6A8__76785405.h"
+#define SHARED_FN func_8017D6A8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017D6B0(void *a0) {
     D_80190CE0[((Unkstruct_80126B58 *)a0)->unk2.u]();

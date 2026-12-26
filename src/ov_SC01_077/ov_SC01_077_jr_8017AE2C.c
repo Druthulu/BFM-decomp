@@ -587,13 +587,21 @@ s32 func_8017BE60(void *a0) {
     return D_8018A4FC[((Unkstruct_8017496C_2 *)a0)->unk4](a0);
 }
 
-#include "../shared/ov/func_8017BE9C__76785405.h"
+#define SHARED_FN func_8017BE9C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEA4.h"
+#define SHARED_FN func_8017BEA4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEAC.h"
+#define SHARED_FN func_8017BEAC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEB4.h"
+#define SHARED_FN func_8017BEB4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 s32 func_8017BEBC(void *a0) {
     return D_8018A520[*(u16 *)((s32)a0 + 0x2)](a0);
@@ -662,9 +670,9 @@ void func_8017BEF8(s32 param_1) {
 
 #include "../shared/ov/func_8017C0BC.h"
 
-s32 func_8017C150(void *a0) {
-    return D_8018A528[*(u16 *)((s32)a0 + 2)](a0);
-}
+#define SHARED_FN func_8017C150
+#include "../shared/ov/cls_92f0584f0645.h"
+#undef SHARED_FN
 
 // @class: plumbing
 // @unstuck(P36): none — MATCH (41 ins, relocation-masked); frame needed a 0x30 address-taken local
@@ -1561,12 +1569,9 @@ void func_8017E604(s32 a0) {
     }
 }
 
-void func_8017E668(u8 *a0) {
-    if (guess_GetTextWindowResult(((Unkstruct_80126B58 *)a0)->unk198) != 0) {
-        guess_CloseTextWindow(((Unkstruct_80126B58 *)a0)->unk198);
-        ((Unkstruct_80126B58 *)a0)->unk214.u = ((Unkstruct_80126B58 *)a0)->unk214.u + 1;
-    }
-}
+#define SHARED_FN func_8017E668
+#include "../shared/multi/cls_ebc6c5b4bc44.h"
+#undef SHARED_FN
 
 // @class: plumbing
 // @unstuck(P36): none — MATCH (expected)
@@ -1602,12 +1607,9 @@ void func_8017E784(void *arg0) {
     ((Unkstruct_80126B58 *)arg0)->unk214.u = (u8) (((Unkstruct_80126B58 *)arg0)->unk214.u + 1);
 }
 
-void func_8017E7DC(u8 *a0) {
-    if (guess_GetTextWindowResult(((Unkstruct_80126B58 *)a0)->unk198) != 0) {
-        guess_CloseTextWindow(((Unkstruct_80126B58 *)a0)->unk198);
-        ((Unkstruct_80126B58 *)a0)->unk214.u = ((Unkstruct_80126B58 *)a0)->unk214.u + 1;
-    }
-}
+#define SHARED_FN func_8017E7DC
+#include "../shared/multi/cls_ebc6c5b4bc44.h"
+#undef SHARED_FN
 
 // @class: plumbing
 // @unstuck(P36): none — MATCH (simple 3-call stub; param saved in $s0 across first call)
@@ -2471,8 +2473,9 @@ void func_8018047C(int param_1)
     }
 }
 
-void func_80180588(void) {
-}
+#define SHARED_FN func_80180588
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (70 ins). Twin of matched func_801807B8 + 0x70==4 branching. Two §17 levers: (1) memory barrier between the 0x5c store and the *(p+0x20+0x10)=0 store stops gcc folding the if/else 0xc800 into the bne delay slot and keeps the merged value in $v0 (the missing-instruction class); (2) pin uVar3 (the D_8018A8x symbol selected by the branch, OR'd with 0x40000000 for the 0x58 store) to $v0 so the OR is `or $v0,$v0($v0=sym),$v1(const)` — natural alloc put the symbol in $v1.

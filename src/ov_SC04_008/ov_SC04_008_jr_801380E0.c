@@ -167,7 +167,9 @@ extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_Or
 
 #include "../shared/ov/func_80139DC8.h"
 
-#include "../shared/ov/func_80139DEC.h"
+#define SHARED_FN func_80139DEC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80139DF4.h"
 
@@ -189,7 +191,9 @@ extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_Or
 
 #include "../shared/ov/func_8013A2BC.h"
 
-#include "../shared/ov/func_8013A378.h"
+#define SHARED_FN func_8013A378
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8013A380.h"
 

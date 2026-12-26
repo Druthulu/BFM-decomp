@@ -739,13 +739,21 @@ void func_8017BE60(void *a0) {
 }
 
 
-#include "../shared/ov/func_8017BE9C__76785405.h"
+#define SHARED_FN func_8017BE9C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEA4.h"
+#define SHARED_FN func_8017BEA4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEAC.h"
+#define SHARED_FN func_8017BEAC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEB4.h"
+#define SHARED_FN func_8017BEB4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
@@ -1475,8 +1483,9 @@ void func_8017DD54(s32 a0) {
 }
 
 
-void func_8017DD9C(s32 arg0) {
-}
+#define SHARED_FN func_8017DD9C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017DDA4(s32 arg0) {
     guess_SpawnSmallObjectAtOrigin(0x1A, arg0, 0x68E068F, 0);
@@ -1893,8 +1902,9 @@ s32 func_8017EDDC(void *a0)
 }
 
 
-void func_8017EE38(void) {
-}
+#define SHARED_FN func_8017EE38
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017EE40(s32 *a0)
 {
@@ -1962,12 +1972,9 @@ void func_8017F01C(s32 a0) {
     }
 }
 
-void func_8017F088(void)
-{
-  int new_var;
-  ((void (*)(s32, s32)) func_8012AD44)(new_var, 1);
-  new_var = 0x100000;
-}
+#define SHARED_FN func_8017F088
+#include "../shared/multi/cls_7a07049ae88a.h"
+#undef SHARED_FN
 
 void func_8017F0A8(s32 arg0)
 {
@@ -2043,9 +2050,9 @@ void func_8017F27C(void) {
     func_8017E6A0();
 }
 
-void func_8017F29C(void *arg0) {
-    ((void (*)(s32, s32))func_8012AD44)((s32)arg0, 0x3);
-}
+#define SHARED_FN func_8017F29C
+#include "../shared/multi/cls_d46924f56257.h"
+#undef SHARED_FN
 
 void func_8017F2BC(void *a0) {
     D_80188E48[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -2103,9 +2110,9 @@ void func_8017F2F8(void *a0)
     func_8012AD50((void *)a0);
 }
 
-void func_8017F49C(void *arg0) {
-    ((void (*)(s32, s32))func_8012AD44)((s32)arg0, 0x2);
-}
+#define SHARED_FN func_8017F49C
+#include "../shared/multi/cls_1fd8f71f4aed.h"
+#undef SHARED_FN
 
 void func_8017F4BC(s32 a0) {
     CAST_WIDTH(u32, *(u32 *)(a0 + 0x20), 4) |= 0x80000000;
@@ -2150,8 +2157,9 @@ void func_8017F5B8(s32 a0) {
 }
 
 
-void func_8017F5F8(void *arg0) {
-}
+#define SHARED_FN func_8017F5F8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017F600(s32 arg0)
 {

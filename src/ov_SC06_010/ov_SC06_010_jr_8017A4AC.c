@@ -725,13 +725,21 @@ void func_8017BE60(void *a0) {
 }
 
 
-#include "../shared/ov/func_8017BE9C__76785405.h"
+#define SHARED_FN func_8017BE9C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEA4.h"
+#define SHARED_FN func_8017BEA4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEAC.h"
+#define SHARED_FN func_8017BEAC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEB4.h"
+#define SHARED_FN func_8017BEB4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "common.h"
 
@@ -1809,8 +1817,9 @@ void func_8017DD18(s32 param) {
 }
 
 
-void func_8017DD60(void) {
-}
+#define SHARED_FN func_8017DD60
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017DD68(s32 param_1) {
 
@@ -2989,8 +2998,9 @@ void func_801804B0(s32 param_1)
 }
 
 
-void func_80180598(void) {
-}
+#define SHARED_FN func_80180598
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     void func_801805A0(s32 *a0) {
         ((Unkstruct_801202A0 *)a0)->unk2.s = 0x4;
@@ -5972,8 +5982,9 @@ void func_80185B0C(s32 a0) {
 }
 
 
-void func_80185BFC(void) {
-}
+#define SHARED_FN func_80185BFC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80185C04(s32 a0) {
     u16 cnt;
@@ -6082,8 +6093,9 @@ void func_80185DD8(s32 a0) {
 }
 
 
-void func_80185ECC(void) {
-}
+#define SHARED_FN func_80185ECC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80185ED4(s32 a0) {
     s16 ang;
@@ -6270,8 +6282,9 @@ void func_80186200(void *a0) {
 #undef SHARED_FN
 
 
-void func_801862FC(void) {
-}
+#define SHARED_FN func_801862FC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* Declarations copied VERBATIM from src/ov_SC03_014/ov_SC03_014_jr_801848E4.c

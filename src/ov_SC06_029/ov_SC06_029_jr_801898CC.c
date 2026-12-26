@@ -165,8 +165,9 @@ void func_80189BB4(void *a0) {
 }
 
 
-void func_80189CE4(void) {
-}
+#define SHARED_FN func_80189CE4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "common.h"
 
@@ -201,8 +202,9 @@ void func_80189CEC(void *a0)
 }
 
 
-void func_80189E10(void) {
-}
+#define SHARED_FN func_80189E10
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "common.h"
 
@@ -244,8 +246,9 @@ void func_80189E18(s32 param_1)
 }
 
 
-void func_80189F50(void) {
-}
+#define SHARED_FN func_80189F50
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "common.h"
 #include "../shared/engine_types.h"
@@ -279,8 +282,9 @@ void func_80189F58(s32 param_1)
 }
 
 
-void func_8018A07C(void) {
-}
+#define SHARED_FN func_8018A07C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "common.h"
 #include "../shared/engine_prelude.h"
@@ -489,8 +493,9 @@ void func_8018A41C(void *a0) {
 }
 
 
-void func_8018A564(void) {
-}
+#define SHARED_FN func_8018A564
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8018A56C(void *a0) {
     s32 v0;
@@ -511,8 +516,9 @@ void func_8018A56C(void *a0) {
 }
 
 
-void func_8018A5E8(void) {
-}
+#define SHARED_FN func_8018A5E8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8018A5F0(s32 a0)
 {
@@ -957,9 +963,9 @@ void func_8018B188(void) {
     } while (i < 4);
 }
 
-s32 func_8018B1E0(s32 a0) {
-    return guess_SpawnSmallObjectAtOrigin(0x28, 0, a0, 0);
-}
+#define SHARED_FN func_8018B1E0
+#include "../shared/ov/cls_f9e9ba7876c4.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8018B20C
 #include "../shared/ov/cls_5cdf578fa304.h"
@@ -1333,8 +1339,9 @@ void func_8018B8A8(s32 param) {
 }
 
 
-void func_8018B8F0(void) {
-}
+#define SHARED_FN func_8018B8F0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8018B8F8(s32 param_1) {
 

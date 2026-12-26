@@ -98,8 +98,9 @@ void func_801EF76C(void *arg0) {
 }
 
 
-void func_801EF7C4(void) {
-}
+#define SHARED_FN func_801EF7C4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 
@@ -119,19 +120,14 @@ void func_801EF7CC(Unkstruct_80126B58 *a0) {
 
 const Blk8_md_SC03_076 D_801EF474 = {-43, -130, -267, 0};
 
-void func_801EF828(u32 arg0) {
-    Blk8_md_SC03_076 buffer;
-
-    buffer = D_801EF474;
-
-    if (func_80171D78(arg0, &buffer)) {
-        ((void (*)(u32))func_80171A1C)(arg0);
-    }
-}
+#define SHARED_FN func_801EF828
+#include "../shared/slot_801EF468/cls_fabecac7ca9c.h"
+#undef SHARED_FN
 
 
-void func_801EF890(void) {
-}
+#define SHARED_FN func_801EF890
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_801EF898(void) {
 

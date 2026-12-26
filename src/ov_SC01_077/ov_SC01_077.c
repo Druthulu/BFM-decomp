@@ -2297,7 +2297,9 @@ s32 func_80141A60()
 
 #include "../shared/ov/func_80141B90.h"
 
-#include "../shared/ov/func_80141C04.h"
+#define SHARED_FN func_80141C04
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 // @class: struct
 // @unstuck(P36): none — MATCH expected (indexed u16 global: (s16)param_1*2 + guess_g_OpenMenuId, *2 array stride)
@@ -2408,9 +2410,13 @@ ad50:
 
 #include "../shared/ov/func_80142778.h"
 
-#include "../shared/ov/func_801427DC.h"
+#define SHARED_FN func_801427DC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_801427E4.h"
+#define SHARED_FN func_801427E4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 // @class: struct
 // @unstuck(P36): none — MATCH (array-of-fnptr %lo-fold + signed-halfword guard)
@@ -2512,7 +2518,9 @@ s32 func_80143994(Unkstruct_801202A0 *a0, s32 a1);
 
 #include "../shared/ov/func_80142BB4.h"
 
-#include "../shared/ov/func_80142C7C.h"
+#define SHARED_FN func_80142C7C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80142C84.h"
 
@@ -2745,10 +2753,9 @@ void func_8014358C(s32 param_1)
 // @unstuck(P36): none — MATCH (key: (s0+4)&=0x7FFFFFFF stmt placed AFTER the 3 sp[]->struct stores; §2-T2/§21 stmt-order)
 #include "../shared/ov/func_801439FC.h"
 
-void func_80143B30(void *a0)
-{
-    D_80188440[((Unkstruct_80126B58 *)a0)->unk2.u](a0);
-}
+#define SHARED_FN func_80143B30
+#include "../shared/ov/cls_176891a13ee9.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80143B6C.h"
 
@@ -2760,10 +2767,9 @@ void func_80143B30(void *a0)
 
 #include "../shared/ov/func_80143C74.h"
 
-void func_80143C98(void *a0)
-{
-    D_80188454[((Unkstruct_80126B58 *)a0)->unk2.u](a0);
-}
+#define SHARED_FN func_80143C98
+#include "../shared/ov/cls_81096effb592.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80143CD4.h"
 
@@ -2818,18 +2824,23 @@ void func_80143E68(void *a0)
     D_8018849C[((Unkstruct_80126B58 *)a0)->unk2.u](a0);
 }
 
-#include "../shared/ov/func_80143EA4.h"
+#define SHARED_FN func_80143EA4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_80143EAC.h"
+#define SHARED_FN func_80143EAC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_80143EB4.h"
+#define SHARED_FN func_80143EB4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80143EBC.h"
 
-void func_80144054(void *a0)
-{
-    D_801884B0[((Unkstruct_80126B58 *)a0)->unk2.u](a0);
-}
+#define SHARED_FN func_80144054
+#include "../shared/ov/cls_0bae30e547e8.h"
+#undef SHARED_FN
 
 // @class: regalloc-order
 // @unstuck(P36): 154/154 ins structural match (callees/consts/ctrl-flow/stack/GPU-packet all byte-correct); residual 25 = caller-saved temp-reg coalescing in the final ring-vertex block (target reuses dead $s0=iVar3 for iVar3-(iVar4>>6) subu where gcc reuses iVar4>>6's reg; iVar4 mflo -> $a3 vs target $v0) + 2-ins schedule swap of giv-increment vs iVar2*4 -> permuter grinder territory (§27 step-5)
@@ -3014,7 +3025,9 @@ void func_80144A2C(void *a0)
 
 #include "../shared/ov/func_80144A68.h"
 
-#include "../shared/ov/func_80144A90.h"
+#define SHARED_FN func_80144A90
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80144A98.h"
 

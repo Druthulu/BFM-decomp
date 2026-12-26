@@ -83,7 +83,9 @@ extern void func_800139C8(s32 a0, void *a1, void *a2);
 
 #include "../shared/ov/func_80155EA4.h"
 
-#include "../shared/ov/func_80155F58.h"
+#define SHARED_FN func_80155F58
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80155F60.h"
 
@@ -187,9 +189,9 @@ SVECTOR *aF80156600(void* _arg0) __asm__("func_80156600");
 
 #include "../shared/ov/func_80157510.h"
 
-void func_80157544(void *a0) {
-    D_8018155C[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80157544
+#include "../shared/ov/cls_17eb97e9e6d5.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80157580.h"
@@ -370,7 +372,9 @@ extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 #include "../shared/ov/func_80158638.h"
 
 
-#include "../shared/ov/func_80158794.h"
+#define SHARED_FN func_80158794
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 // @class: plumbing

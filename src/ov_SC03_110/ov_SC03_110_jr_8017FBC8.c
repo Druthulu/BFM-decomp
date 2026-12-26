@@ -855,7 +855,7 @@ void func_80181244(s32 a0) {
     if ((CAST_SIGN(u16, a0, 0x70) & 2) == 0) {
         if (guess_TickWaitTimer(a0)) {
             if (((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC02_035_80183258.unkE0 == 0) {
-                if (((s32 (*)(s32))func_80181C9C)(a0)) {
+                if (func_80181C9C(a0)) {
                     if (CAST_SIGN(u16, a0, 0x70) & 1) {
                         ((Unkstruct_801202A0 *)a0)->unk1C.s = rand() % 0x708 + 0xE10;
                     } else {
@@ -1146,9 +1146,9 @@ void func_80181BF0(s32 *a0, s32 a1, s32 a2) {
     __asm__ __volatile__("" : : "r" (rv));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B t8_tus2) wall:expand-void-return
 }
 
-    s32 func_80181C9C(void) {
-        return (D_80078EC1 ^ 0x15) == 0;
-    }
+#define SHARED_FN func_80181C9C
+#include "../shared/ov/cls_163a3ca9b6f8.h"
+#undef SHARED_FN
 
 /* The `register ... __asm__("$4")` pin on the FIRST call argument is load-bearing.
  * The target sets $a0 = 0x6FE in the ENTRY block (dbr steals it into the `bnez`

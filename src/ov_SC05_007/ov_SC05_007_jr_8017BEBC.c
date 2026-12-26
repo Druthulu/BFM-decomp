@@ -216,11 +216,13 @@ void func_8017D52C(s32 a0)
 }
 
 
-void func_8017D58C(void) {
-}
+#define SHARED_FN func_8017D58C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_8017D594(void) {
-}
+#define SHARED_FN func_8017D594
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 s32 func_8017D59C(void *a0) {
     extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
@@ -346,8 +348,9 @@ label:
 }
 
 
-void func_8017D8FC(void) {
-}
+#define SHARED_FN func_8017D8FC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017D904
 #include "../shared/ov/cls_cb2f38ba5185.h"
@@ -491,8 +494,9 @@ void func_8017DE1C(s32 *a0) {
 }
 
 
-void func_8017DE70(void) {
-}
+#define SHARED_FN func_8017DE70
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017DE78(s32 *a0) {
     guess_SetAnimScript(a0, (s32)&D_801909C0);
@@ -513,8 +517,9 @@ void func_8017DE78(s32 *a0) {
 #undef SHARED_FN
 
 
-void func_8017DFBC(void) {
-}
+#define SHARED_FN func_8017DFBC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017DFC4
 #include "../shared/ov/cls_094175bcc24c.h"
@@ -1385,7 +1390,7 @@ void func_8017F860(s32 a0) {
     if ((CAST_SIGN(u16, a0, 0x70) & 2) == 0) {
         if (guess_TickWaitTimer(a0)) {
             if (((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC02_035_80183258.unkE0 == 0) {
-                if (((s32 (*)(s32))func_801802B8)(a0)) {
+                if (func_801802B8(a0)) {
                     if (CAST_SIGN(u16, a0, 0x70) & 1) {
                         ((Unkstruct_801202A0 *)a0)->unk1C.s = rand() % 0x708 + 0xE10;
                     } else {
@@ -1671,9 +1676,9 @@ Rot1CDC func_8018020C(s32 a1, s32 a2) {
     return ((Rot1CDC (*)(s32, s32))func_8012B77C)(a1 + 4, (s32)sp10);
 }
 
-    s32 func_801802B8(void) {
-        return (D_80078EC1 ^ 0x15) == 0;
-    }
+#define SHARED_FN func_801802B8
+#include "../shared/ov/cls_163a3ca9b6f8.h"
+#undef SHARED_FN
 
 /* The `register ... __asm__("$4")` pin on the FIRST call argument is load-bearing.
  * The target sets $a0 = 0x6FE in the ENTRY block (dbr steals it into the `bnez`

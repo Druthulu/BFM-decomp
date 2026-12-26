@@ -932,7 +932,9 @@ void func_8018048C(s32 a0)
 #undef SHARED_FN
 
 
-#include "../shared/ov/func_801805A0__76785405.h"
+#define SHARED_FN func_801805A0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     void func_801805A8(void) {
         ((void (*)(s32, s32))func_8017DAAC)(0x3, 0);
@@ -1022,7 +1024,9 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 #include "../shared/ov/func_801807E8__e97c73bd.h"
 
 
-#include "../shared/ov/func_80180800__76785405.h"
+#define SHARED_FN func_80180800
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
@@ -1098,7 +1102,9 @@ void func_80180974(s32 a0)
 #undef SHARED_FN
 
 
-#include "../shared/ov/func_80180A30__76785405.h"
+#define SHARED_FN func_80180A30
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80180A38(s32 a0)
 {

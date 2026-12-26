@@ -368,8 +368,9 @@ void func_8017D8DC(void *a0) {
 }
 
 
-void func_8017D920(void) {
-}
+#define SHARED_FN func_8017D920
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 extern u8 D_801824A8[];
 
@@ -412,8 +413,9 @@ void func_8017D928(s32 p)
 }
 
 
-void func_8017DA28(void) {
-}
+#define SHARED_FN func_8017DA28
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017DA30(s32 a0) {
     s32 v0;
@@ -575,32 +577,9 @@ void func_8017DF88(s32 a0) {
     }
 }
 
-void func_8017E014(s32 a0, s32 a1)
-{
-    s32 v0;
-    s16 temp;
-
-    // Load u16 from a0 + 0xFC, add 0x2D, store back
-    temp = CAST_SIGN(u16, a0, 0xFC) + 0x2D;
-    ((Unkstruct_801202A0 *)a0)->unkFC.s = temp;
-
-    // Sign extend and call rsin
-    v0 = temp;
-    v0 = rsin(v0);
-
-    // If negative, add 0x3F
-    if (v0 < 0) {
-        v0 += 0x3F;
-    }
-
-    // Right shift by 6, add 0x80, left shift by 8
-    v0 = (v0 >> 6) + 0x80;
-    v0 = v0 << 8;
-
-    // Write results to a1
-    *(s32 *)a1 = v0;
-    *(s32 *)(a1 + 4) = 0;
-}
+#define SHARED_FN func_8017E014
+#include "../shared/ov/cls_b621bc94ed34.h"
+#undef SHARED_FN
 
 void func_8017E070(s32 param_1, s32 param_2)
 {

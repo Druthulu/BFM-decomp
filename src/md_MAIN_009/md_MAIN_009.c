@@ -104,8 +104,9 @@ void func_800CD614(void) {
 }
 
 
-void func_800CD66C(void) {
-}
+#define SHARED_FN func_800CD66C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 /* func_800CD674 - md_MAIN_009 (-O2). Builds four 0x18-byte "SPRT + own tpage"
  * primitives (a 2x2 grid of 0xA0 x 0x100 tiles, len = 5 words) at the

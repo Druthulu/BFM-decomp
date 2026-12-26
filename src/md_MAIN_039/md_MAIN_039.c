@@ -189,9 +189,9 @@ void func_800CB424(Unkstruct_80126B58 *a0)
 /* guess_FreeObjectAndSubObject_10: zeroes object a0 (0x68 bytes) and its +0x20 sub-object (0x84 bytes when that one's first halfword is 1, else 0x38)
  * Confidence medium, code inference: guess_ClearObjectAndSubObject(a0): p = +0x20; p -> guess_ZeroMemory(p, *p == 1 ? 0x84 : 0x38); guess_ZeroMemory(a0, 0x68); spawn steps call it when allocation fails
  * Names ledger: config/names.tsv guess_FreeObjectAndSubObject_10 */
-void guess_FreeObjectAndSubObject_10(void) {
-    KR_AS(void, guess_ClearObjectAndSubObject)();
-}
+#define SHARED_FN guess_FreeObjectAndSubObject_10
+#include "../shared/multi/cls_3baca933b06d.h"
+#undef SHARED_FN
 
 
 void func_800CB4CC(Unkstruct_80126B58 *a0)
@@ -395,11 +395,9 @@ s32 param_1;
 /* guess_AddVelocityToPos_5: adds the velocity words +0x10, +0x14, +0x18 of a0 to its position words +0x4, +0x8, +0xC
  * Confidence medium, xref chain: +0x4 += +0x10, +0x8 += +0x14, +0xC += +0x18; guess_SetVelocityXZFromLocal writes +0x10/+0x18
  * Names ledger: config/names.tsv guess_AddVelocityToPos_5 */
-void guess_AddVelocityToPos_5(Unkstruct_8011D030 *a0) {
-    a0->unk4.val += a0->unk10.val;
-    a0->unk8.val += a0->unk14.val;
-    a0->unkC.val += a0->unk18.val;
-}
+#define SHARED_FN guess_AddVelocityToPos_5
+#include "../shared/multi/cls_194bedddb279.h"
+#undef SHARED_FN
 
 
 void func_800CBC10(Unkstruct_8011D030 *arg0) {
@@ -411,12 +409,9 @@ void func_800CBC10(Unkstruct_8011D030 *arg0) {
 }
 
 
-void func_800CBC40(Unkstruct_8011D030 *arg0, s32 arg1) {
-    Unkstruct_800B5BD8 *v1 = arg0->unk20.s;
-    u16 v0 = v1->head.unk18.w.unk1A.u - arg1;
-    v1->head.unk18.w.unk1A.u = v0;
-    v1->head.unk18.w.unk18.u = v0;
-}
+#define SHARED_FN func_800CBC40
+#include "../shared/slot_800CAE08/cls_f95a88faed0a.h"
+#undef SHARED_FN
 
 void func_800CBC60(Unkstruct_8011D030 *arg0) {
 

@@ -640,7 +640,7 @@ extern void func_80162D88(s32 *);
 extern void func_80162F60(Ent_80164930_80164930 *, s32);
 extern void func_80162F80(Ent_80164930_80164930 *, s32);
 extern void func_80162FA0(Ent_80164930_80164930 *, s32);
-extern void guess_AddVelocityToPos_2(void *);
+extern void guess_AddVelocityToPos_2(S800D22E4 *);
 extern void func_801630C4(Ent_80164930_80164930 *, s32, s32, s32);
 extern void func_80163194(s32, s32, s32, s32, s32);
 extern void func_8016325C(Ent_80164930_80164930 *, s32, s32, s32);

@@ -2,7 +2,6 @@
 #include "../shared/engine_prelude.h"
 #include "ov_SC07_010.h"
 
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32  guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
@@ -269,10 +268,9 @@ void func_8015BE38(Unkstruct_80126B58 *a0) {
 
 
 
-void func_8015BFF4(void *a0) {
-
-    D_801847DC[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8015BFF4
+#include "../shared/ov/cls_672169c6a797.h"
+#undef SHARED_FN
 
 
 

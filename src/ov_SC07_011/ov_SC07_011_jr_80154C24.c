@@ -132,8 +132,9 @@ s32 func_80155458(s32 param_1)
 #include "../shared/ov/func_80155EA4.h"
 
 
-void func_80155F58(void) {
-}
+#define SHARED_FN func_80155F58
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80155F60.h"
 
@@ -294,10 +295,9 @@ void func_80156A1C(s32 param_1, s32 param_2)
 
 
 
-void func_80157544(void *a0) {
-
-    D_80180964[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80157544
+#include "../shared/ov/cls_d89c8c76469b.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80157580.h"
@@ -639,8 +639,9 @@ LAB_80158528:
 #include "../shared/ov/func_80158638.h"
 
 
-void func_80158794(void) {
-}
+#define SHARED_FN func_80158794
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 // @class: plumbing

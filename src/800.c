@@ -987,11 +987,13 @@ void func_800144D4(void)
     func_80053F6C(&guess_g_MainCameraViewPointX);
 }
 
-void func_80014554(void) {
-}
+#define SHARED_FN func_80014554
+#include "shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_8001455C(void) {
-}
+#define SHARED_FN func_8001455C
+#include "shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80014564(void *arg0) {
     func_8005C358(arg0, 0, 0x10);
@@ -1468,8 +1470,9 @@ void func_80015118(u16 *a0) {
     }
 }
 
-void func_8001513C(void) {
-}
+#define SHARED_FN func_8001513C
+#include "shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 s32 func_80015144(void) {
     Unkstruct_8012956C *base = ((u8 *)guess_g_RenderWork);
@@ -6026,8 +6029,9 @@ void func_8001AA88(s32 arg0) {
     cdReq_curSector = arg0;
 }
 
-void func_8001AA98(void *arg0) {
-}
+#define SHARED_FN func_8001AA98
+#include "shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 s32 func_8001AAA0(s32 arg0) {
     return guess_RequestResourceLoad(1, arg0, 0, 0, 0);
@@ -6085,8 +6089,9 @@ void func_8001AAD0(s32 arg0, s32 arg1) {
     guess_RequestResourceLoad(3, arg1, (s32)(&D_80062C38 + idx * 0x30), 0, 0);
 }
 
-void func_8001ABB4(void) {
-}
+#define SHARED_FN func_8001ABB4
+#include "shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 extern s16 resourceIdMap[][3];
 extern s16 D_8006313C[][3];
@@ -9196,8 +9201,9 @@ void func_8001F730(s32 a0, void *a1, void *a2)
     p->y3 = c[1] + out[3][1];
 }
 
-void func_8001F974(void) {
-}
+#define SHARED_FN func_8001F974
+#include "shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8001F97C(Unkstruct_8001C9D0 *a0)
 {
@@ -14299,27 +14305,13 @@ POLY_G4 *func_80027F4C(Face3 *f, SVEC2 *verts, SVEC2 *norms, POLY_G4 *prims,
 }
 
 
-void func_80028200(s32 a0, s32 a1, s32 a2, u32 *a3, s32 stack_arg) {
-    s32 mask;
-    s32 shifted_index;
-    s32 *array_ptr;
-    s32 loaded;
-    s32 masked_a3;
+#define SHARED_FN func_80028200
+#include "shared/multi/cls_03c70f80a05f.h"
+#undef SHARED_FN
 
-    mask = 0xFFFFFF;
-    shifted_index = (a1 >> a2) << 2;
-    array_ptr = (s32 *)(a0 + shifted_index);
-    loaded = *array_ptr;
-
-    loaded = (loaded & mask) | stack_arg;
-    *a3 = loaded;
-
-    masked_a3 = ((u32)a3 & mask);
-    *array_ptr = masked_a3;
-}
-
-void func_80028234(void) {
-}
+#define SHARED_FN func_80028234
+#include "shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8002823C(void) {
     s32 i;
@@ -14347,8 +14339,9 @@ void func_8002823C(void) {
     } while (i < 3);
 }
 
-void func_800282FC(void) {
-}
+#define SHARED_FN func_800282FC
+#include "shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80028304(s32 a0, s32 a1, s32 a2, s32 a3, u8 a4, u8 a5, u8 a6) {
     s32 offset;
@@ -14553,14 +14546,17 @@ skip2:
     }
 }
 
-void func_80028A30(void) {
-}
+#define SHARED_FN func_80028A30
+#include "shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_80028A38(void) {
-}
+#define SHARED_FN func_80028A38
+#include "shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_80028A40(void) {
-}
+#define SHARED_FN func_80028A40
+#include "shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 typedef void (*GsTMDfastFn)(void);
@@ -15639,8 +15635,9 @@ s32 func_8002AA3C(void) {
     return 0;
 }
 
-void func_8002AAAC(void) {
-}
+#define SHARED_FN func_8002AAAC
+#include "shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 s32 func_8002AAB4(void) {
     s32 a;

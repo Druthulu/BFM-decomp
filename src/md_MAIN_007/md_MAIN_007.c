@@ -77,7 +77,7 @@ INCLUDE_RODATA("asm/md_MAIN_007/nonmatchings/md_MAIN_007", D_800CEDF8);
 const char D_800CEDFC[] = "C:\\TIMPACK\\OPDEMO0.PAT";  /* §304: the stub .s was the only owner of this rodata block */
 
 void func_800CF068(void) {
-    func_8001AA98((void *)D_800CEDFC);
+    KR_AS(void, func_8001AA98)((void *)D_800CEDFC);
     D_800D1368 = 0;
     D_800D1370 = 0;
     D_800D1374 = 0;
@@ -126,7 +126,7 @@ void func_800CF1CC(void) {
 const char D_800CEE14[] = "C:\\TIMPACK\\OPDEMO1.PAT";
 
 void func_800CF220(void) {
-    func_8001AA98((void *)D_800CEE14);
+    KR_AS(void, func_8001AA98)((void *)D_800CEE14);
     func_800167B8(0);
     D_800D1374++;
 }

@@ -806,8 +806,9 @@ void func_80180508(s32 a0) {
 }
 
 
-void func_801805E4(void) {
-}
+#define SHARED_FN func_801805E4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* func_801805EC — per-frame entity tick:
@@ -2407,8 +2408,9 @@ void func_80182F5C(s32 a0) {
 }
 
 
-void func_80182FB4(void) {
-}
+#define SHARED_FN func_80182FB4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 void func_80182FBC(s32 entity) {

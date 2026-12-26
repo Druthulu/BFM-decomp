@@ -39,7 +39,6 @@ s32 func_801497A8(Unkstruct_80126B58 *a0);
 void func_80149864(void);
 s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-void guess_AddVelocityToPos_4(void *a0);
 extern void func_800D23D0(void *a0);
 void func_80168BDC(Unkstruct_8011D030 *param_1, s32 param_2, s32 param_3, s32 param_4);
 
@@ -1796,8 +1795,9 @@ s32 func_8016F1C4(void) {
 #undef SHARED_FN
 
 
-void func_8016F4F4(void) {
-}
+#define SHARED_FN func_8016F4F4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8016F4FC.h"
 

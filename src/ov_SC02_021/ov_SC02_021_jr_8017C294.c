@@ -127,9 +127,9 @@ void func_8017D440(void) {
 
 #include "../shared/ov/func_8017D468__f3b49c43.h"
 
-void func_8017D500(void *a0) {
-    D_8018356C[((Unkstruct_80126948 *)a0)->unk4]();
-}
+#define SHARED_FN func_8017D500
+#include "../shared/ov/cls_742293f25a9b.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8017D53C__94735cda.h"

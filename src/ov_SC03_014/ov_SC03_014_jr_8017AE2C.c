@@ -566,19 +566,27 @@ void func_8017BE60(void *a0) {
 }
 
 
-#include "../shared/ov/func_8017BE9C__76785405.h"
+#define SHARED_FN func_8017BE9C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEA4.h"
+#define SHARED_FN func_8017BEA4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEAC.h"
+#define SHARED_FN func_8017BEAC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEB4.h"
+#define SHARED_FN func_8017BEB4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017BEBC__1116e72d.h"
 
-void func_8017BEE4(void *a0) {
-    D_8018EF58[((Unkstruct_80172CA0 *)a0)->unk214.u]();
-}
+#define SHARED_FN func_8017BEE4
+#include "../shared/ov/cls_a5355383645c.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8017BF20.h"
@@ -594,13 +602,15 @@ void func_8017BF58(void *a0) {
 }
 
 
-#include "../shared/ov/func_8017BF98.h"
+#define SHARED_FN func_8017BF98
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017BFA0.h"
 
-void func_8017BFC8(void *a0) {
-    D_8018EF64[((Unkstruct_80172CA0 *)a0)->unk214.u]();
-}
+#define SHARED_FN func_8017BFC8
+#include "../shared/ov/cls_b991054fed76.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8017C004__c05880f4.h"
@@ -615,7 +625,9 @@ void func_8017C03C(void *a0) {
 }
 
 
-#include "../shared/ov/func_8017C07C.h"
+#define SHARED_FN func_8017C07C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017C084
 #include "../shared/ov/cls_b487987f8c10.h"
@@ -636,7 +648,9 @@ void func_8017C0C8(void *a0) {
 #include "../shared/ov/func_8017C12C.h"
 
 
-#include "../shared/ov/func_8017C14C.h"
+#define SHARED_FN func_8017C14C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017C154(void *a0)
 {
@@ -770,7 +784,9 @@ void func_8017C290(int a, s16 *b, SVECTOR_8017C290 *c, SVECTOR_8017C290 *d,
 }
 
 
-#include "../shared/ov/func_8017C624.h"
+#define SHARED_FN func_8017C624
+#include "../shared/ov/cls_0a1ec951b44a.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017C664
 #include "../shared/ov/cls_9220935bd997.h"
@@ -1604,7 +1620,9 @@ extern s16 D_80126B3A;
 #include "../shared/ov/func_8017DCC0__td9f46ebc.h"
 
 
-#include "../shared/ov/func_8017DD74__76785405.h"
+#define SHARED_FN func_8017DD74
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
@@ -1637,7 +1655,9 @@ extern s16 D_80126B3A;
 #include "../shared/ov/func_8017DE8C__t27b2d062.h"
 
 
-#include "../shared/ov/func_8017DF7C__76785405.h"
+#define SHARED_FN func_8017DF7C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 // @class: none (target)
 // @unstuck(P36): none — §136c SIBLING-FIRST.  Near-twin = the BANKED func_8017FA5C in

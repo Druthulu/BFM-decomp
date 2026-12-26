@@ -249,10 +249,9 @@ void func_801824FC(s32 param_1) {
 }
 
 
-void func_80182558(void *a0) {
-        *(s16 *)((s32)a0 + 0x2) = 0x5;
-        *(s32 *)((s32)a0 + 0x1C) = 0x14;
-    }
+#define SHARED_FN func_80182558
+#include "../shared/ov/cls_5ee52ebf13e5.h"
+#undef SHARED_FN
 
 
 #include "common.h"

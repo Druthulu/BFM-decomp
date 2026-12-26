@@ -2,7 +2,6 @@
 #include "../shared/engine_prelude.h"
 #include "ov_SC07_010.h"
 
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32  guess_TestGameFlag(s32 a0);
 extern void *memcpy(void *, const void *, u32);
@@ -12,8 +11,9 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 /* func_801457A4 (@0x801457A4) is an -O0 function; its definition lives in ov_SC07_010_o0c.c (the -O0
  * whale object). Mirrors ov_SC01_077 (rollout_o0, generalizing §116/T85). */
-void func_801458E0(void) {
-}
+#define SHARED_FN func_801458E0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_801458E8.h"
 
@@ -214,8 +214,9 @@ void func_80145EE8(s32 param_1)
 #include "../shared/ov/func_80146014.h"
 
 
-void func_80146074(void) {
-}
+#define SHARED_FN func_80146074
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8014607C
 #define SHARED_SLOT D_801A6B48
@@ -1000,8 +1001,9 @@ s32 func_80148E54(s32 arg0) {
 #include "../shared/ov/func_80149F2C.h"
 
 
-void func_80149FA8(void) {
-}
+#define SHARED_FN func_80149FA8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 // @class: regalloc-order
@@ -1261,8 +1263,9 @@ s32 func_80149FB0(s32 a0) {
 #include "../shared/ov/func_8014BDC8.h"
 
 
-void func_8014BDE0(void) {
-}
+#define SHARED_FN func_8014BDE0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8014BDE8.h"
 
@@ -2128,8 +2131,9 @@ void func_80150B28(int param_1) {
 }
 
 
-void func_80150B9C(void) {
-}
+#define SHARED_FN func_80150B9C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80150BA4.h"
 
@@ -2194,8 +2198,9 @@ void func_80150B9C(void) {
 #include "../shared/ov/func_80150EC4.h"
 
 
-void func_80150F78(void) {
-}
+#define SHARED_FN func_80150F78
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80150F80.h"
 
@@ -2218,11 +2223,13 @@ void func_80150F78(void) {
 #include "../shared/ov/func_80151094.h"
 
 
-void func_801510B8(void) {
-}
+#define SHARED_FN func_801510B8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_801510C0(void) {
-}
+#define SHARED_FN func_801510C0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_801510C8.h"
 
@@ -2233,8 +2240,9 @@ void func_801510C0(void) {
 #include "../shared/ov/func_80151110.h"
 
 
-void func_80151130(void) {
-}
+#define SHARED_FN func_80151130
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80151138.h"
 
@@ -2291,8 +2299,9 @@ extern void func_80153C18(void);  /* fleet canon: K&R empty prototype (engine_co
 #include "../shared/ov/func_80151780.h"
 
 
-void func_80151878(void) {
-}
+#define SHARED_FN func_80151878
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80151880.h"
 

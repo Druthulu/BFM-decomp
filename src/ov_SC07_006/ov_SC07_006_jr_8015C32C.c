@@ -15,7 +15,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 extern void *func_8005C324(int dst, int src, int n) __asm__("memcpy"); /* Phase-24: 0x8005C324 is named memcpy for overlays (whale needs it); keep the non-builtin C name here (else built-in codegen), emit via asm-label */
 extern M2C_UNK func_800153CC(M2C_UNK, u16, M2C_UNK, M2C_UNK, s32, s32);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void ApplyMatrixSV(void *m, Svec_801372B0 *in, Svec_801372B0 *out);
+extern void ApplyMatrixSV(void *, void *, void *);
 extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32  guess_TestGameFlag(s32 a0);
@@ -122,8 +122,9 @@ void func_8015C32C(s32 arg0) {
 }
 
 
-void func_8015C6A4(void) {
-}
+#define SHARED_FN func_8015C6A4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8015C6AC.h"
 
@@ -258,29 +259,37 @@ do161240:
 #include "../shared/ov/func_8015CB94.h"
 
 
-void func_8015CBCC(void) {
-}
+#define SHARED_FN func_8015CBCC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_8015CBD4(void) {
-}
+#define SHARED_FN func_8015CBD4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_8015CBDC(void) {
-}
+#define SHARED_FN func_8015CBDC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_8015CBE4(void) {
-}
+#define SHARED_FN func_8015CBE4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_8015CBEC(void) {
-}
+#define SHARED_FN func_8015CBEC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_8015CBF4(void) {
-}
+#define SHARED_FN func_8015CBF4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_8015CBFC(void) {
-}
+#define SHARED_FN func_8015CBFC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_8015CC04(void) {
-}
+#define SHARED_FN func_8015CC04
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8015CC0C.h"
 
@@ -508,7 +517,7 @@ void func_8015D1B8(s32 *a0)
 
 // @class: regalloc-order
 // @unstuck(P36): pinning a0->$s1 and buffer-ptr->$s0; body copy already matches
-extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
+extern void ApplyMatrixSV(void *, void *, void *);
 extern void *memcpy(void *dst, const void *src, u32 n);
 
 
@@ -555,11 +564,9 @@ void func_8015D414(int param_1)
 
 
 
-/* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_SC07_006 objdump */
-s32 func_8015D4E8(s16 *a0) {
-
-    D_8018CCE0[((Unkstruct_8015D4E8 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8015D4E8
+#include "../shared/ov/cls_4bba6bc76343.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8015D524
@@ -695,10 +702,9 @@ void func_8015D738(void *arg0) {
 
 
 
-void func_8015DAF8(Unkstruct_80126B58 *a0) {
-
-    D_8018CD20[a0->unk2.u]();
-}
+#define SHARED_FN func_8015DAF8
+#include "../shared/ov/cls_490d47fcd4b5.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8015DB34.h"
@@ -1066,8 +1072,9 @@ void func_8015EEE0(void *arg0)
 }
 
 
-void func_8015EF9C(void) {
-}
+#define SHARED_FN func_8015EF9C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8015EFA4.h"
 
@@ -1492,8 +1499,9 @@ void func_801602A4(s32 *a0) {
 }
 
 
-void func_8016032C(void) {
-}
+#define SHARED_FN func_8016032C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80160334.h"
 
@@ -1523,7 +1531,6 @@ void func_8016032C(void) {
 /* data */
 
 /* callees (engine_core.h canonical sigs) */
-extern void func_8015F00C(s32 *a0);
 
 void func_80160534(u8 *p) {
 
@@ -1748,8 +1755,9 @@ void func_80161034(void *a0)
 #include "../shared/ov/func_80161094.h"
 
 
-void func_801610FC(void) {
-}
+#define SHARED_FN func_801610FC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80161104.h"
 
@@ -2332,8 +2340,9 @@ void func_80162870(s32 param_1) {
 #include "../shared/ov/func_80162B1C.h"
 
 
-void func_80162CC4(void) {
-}
+#define SHARED_FN func_80162CC4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80162CCC.h"
 
@@ -2365,7 +2374,9 @@ void func_80162CC4(void) {
 #include "../shared/ov/func_80162FA0.h"
 
 
-#include "../shared/ov/func_80162FC0.h"
+#define SHARED_FN guess_AddVelocityToPos_2
+#include "../shared/multi/cls_194bedddb279.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80162FF4.h"
@@ -2604,8 +2615,9 @@ void func_80163EC8(s32 param_1)
 #include "../shared/ov/func_8016432C.h"
 
 
-void func_80164410(void) {
-}
+#define SHARED_FN func_80164410
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80164418.h"
 
@@ -2765,7 +2777,9 @@ void func_80164BDC(s32 param_1)
 #include "../shared/ov/func_80164D4C.h"
 
 
-#include "../shared/ov/func_80164DB0.h"
+#define SHARED_FN guess_FreeObjectAndSubObject
+#include "../shared/multi/cls_3baca933b06d.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80164DD0.h"
@@ -3084,8 +3098,9 @@ s32 func_801659DC(u8 *a0) {
 }
 
 
-void func_80165A18(void) {
-}
+#define SHARED_FN func_80165A18
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80165A20.h"
 
@@ -3104,17 +3119,21 @@ void func_80165AC8(void) {
 }
 
 
-void func_80165B08(void) {
-}
+#define SHARED_FN func_80165B08
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_80165B10(void) {
-}
+#define SHARED_FN func_80165B10
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_80165B18(void) {
-}
+#define SHARED_FN func_80165B18
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_80165B20(void) {
-}
+#define SHARED_FN func_80165B20
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 
@@ -3157,14 +3176,8 @@ void func_80165E2C(u16 *arg0) {
 
 #include "../shared/ov/func_80165E90.h"
 
-extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
-void func_80165FA4(s32 arg0, s32 arg1, s32 arg2) {
-    s32 buf[8];
-    func_80013F3C((s32)buf);
-    func_80020F34((s32)buf, ((Unkstruct_80126B58 *)arg0)->unk20.val + 0x18);
-    ((void (*)(void *, void *, void *))ApplyMatrixSV)(buf, arg1, arg1);
-    ((void (*)(void *, void *, void *))ApplyMatrixSV)(buf, arg2, arg2);
-}
+extern void ApplyMatrixSV(void *, void *, void *);
+#include "../shared/ov/func_80165FA4.h"
 
 
 
@@ -3668,8 +3681,9 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 #undef SHARED_FN
 
 
-void func_80167AD8(void) {
-}
+#define SHARED_FN func_80167AD8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80167AE0(s32 param_1, s32 param_2, s32 param_3) {
 
@@ -3852,34 +3866,11 @@ void func_80167DBC(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
-extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
+extern void ApplyMatrixSV(void *, void *, void *);
 /* guess_SetSegmentMatrixFacingCamera: builds matrix a3 for the segment a1-a2 of object a0: at the midpoint (moved toward the camera), along the segment, rolled to face the camera
  * Confidence medium, xref chain: mid via guess_ObjRotTransSV, func_800D20C0 toward camera, t = mid; dir = a2-a1 by ApplyMatrixSV, func_800D23D0 angles, RotMatrixYXZ; roll -ratan2
  * Names ledger: config/names.tsv guess_SetSegmentMatrixFacingCamera */
-void guess_SetSegmentMatrixFacingCamera(s32 param_1, s16 *param_2, s16 *param_3, void *param_4) {
-
-    s16 mid[3];
-    s16 dir[3];
-    s32 pos[3];
-    mid[0] = (param_2[0] + param_3[0]) >> 1;
-    mid[1] = (param_2[1] + param_3[1]) >> 1;
-    mid[2] = (param_2[2] + param_3[2]) >> 1;
-    ((void (*)(s32, void *, void *))guess_ObjRotTransSV)(param_1, mid, mid);
-    func_800D20C0(mid, dir, 8);
-    func_80017E68(mid, param_4);
-    dir[0] = (u16)param_3[0] - (u16)param_2[0];
-    dir[1] = (u16)param_3[1] - (u16)param_2[1];
-    dir[2] = (u16)param_3[2] - (u16)param_2[2];
-    ((void (*)(void *, void *, void *))ApplyMatrixSV)((void *)(((Unkstruct_80126B58 *)param_1)->unk20.val + 0x34), dir, dir);
-    func_800D23D0(dir);
-    RotMatrixYXZ(dir, param_4);
-    pos[0] = guess_g_MainCameraAppliedViewPointX - mid[0];
-    pos[1] = guess_g_MainCameraAppliedViewPointY - mid[1];
-    pos[2] = guess_g_MainCameraAppliedViewPointZ - mid[2];
-    ApplyTransposeMatrixLV(param_4, pos, pos);
-    dir[2] = -ratan2(pos[0], pos[1]);
-    RotMatrixYXZ(dir, param_4);
-}
+#include "../shared/ov/func_80168070.h"
 
 
 
@@ -4030,7 +4021,7 @@ void func_80168AA8(void *a0) {
 
 #include "../shared/ov/func_80168B70.h"
 
-extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
+extern void ApplyMatrixSV(void *, void *, void *);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 #include "../shared/ov/func_80168BDC.h"
 
@@ -4041,7 +4032,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 #include "../shared/ov/cls_683b0b56994c.h"
 #undef SHARED_FN
 
-extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
+extern void ApplyMatrixSV(void *, void *, void *);
 #include "../shared/ov/func_80168D94.h"
 
 #include "../shared/ov/func_80168EC4.h"
@@ -4056,7 +4047,7 @@ extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
 #include "../shared/ov/cls_3672a743c7cc.h"
 #undef SHARED_FN
 
-extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
+extern void ApplyMatrixSV(void *, void *, void *);
 #include "../shared/ov/func_80169058.h"
 
 #include "../shared/ov/func_801691B8.h"
@@ -4082,7 +4073,7 @@ extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
 #include "../shared/ov/cls_d595184abb27.h"
 #undef SHARED_FN
 
-extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
+extern void ApplyMatrixSV(void *, void *, void *);
 #include "../shared/ov/func_80169408.h"
 
 #include "../shared/ov/func_8016951C.h"
@@ -4101,7 +4092,7 @@ void func_80169830(void *a0) {
     D_8018D430[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
+extern void ApplyMatrixSV(void *, void *, void *);
 #include "../shared/ov/func_8016986C.h"
 
 #include "../shared/ov/func_801699D0.h"
@@ -4116,7 +4107,7 @@ extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
 #include "../shared/ov/cls_e8b38276a518.h"
 #undef SHARED_FN
 
-extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
+extern void ApplyMatrixSV(void *, void *, void *);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
 void func_80169BBC(s32 arg0) {

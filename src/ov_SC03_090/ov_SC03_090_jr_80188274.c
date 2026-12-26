@@ -1213,8 +1213,9 @@ void func_8018A030(s32 a0) {
 }
 
 
-void func_8018A088(void) {
-}
+#define SHARED_FN func_8018A088
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 void func_8018A090(s32 entity) {
@@ -1872,8 +1873,9 @@ void func_8018B028(void *ent, void *spr, u32 *q, u32 *ot)
 }
 
 
-void func_8018B548(void) {
-}
+#define SHARED_FN func_8018B548
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8018B550(void *a0) {
     D_801C9184[((Unkstruct_80126B58 *)a0)->unk2.u]();

@@ -1838,8 +1838,9 @@ void func_80181474(s32 *a0) {
 }
 
 
-void func_80181518(s32 arg0) {
-}
+#define SHARED_FN func_80181518
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 /* $v0 at exit: result of guess_SetObjectPosAndYaw; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x3C, ov_SC05_018 objdump */
 s32 func_80181520(void *arg0) {
@@ -2440,8 +2441,9 @@ void func_801825C8(void *arg0) {
 }
 
 
-void func_80182694(void) {
-}
+#define SHARED_FN func_80182694
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8018269C(void *a0) {
     void *tbl;
@@ -2711,8 +2713,9 @@ s32 a0;
 }
 
 
-void func_80183228(void *arg0) {
-}
+#define SHARED_FN func_80183228
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80183230(void *a0) {
     D_8018B1D0[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -3455,8 +3458,9 @@ void func_80184510(void *a0) {
 }
 
 
-void func_8018454C(s32 arg0) {
-}
+#define SHARED_FN func_8018454C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 
@@ -3702,20 +3706,25 @@ void func_80184B98(void *a0) {
 }
 
 
-void func_80184BD4(void) {
-}
+#define SHARED_FN func_80184BD4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_80184BDC(void) {
-}
+#define SHARED_FN func_80184BDC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_80184BE4(void *arg0) {
-}
+#define SHARED_FN func_80184BE4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_80184BEC(s32 arg0) {
-}
+#define SHARED_FN func_80184BEC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_80184BF4(void *arg0) {
-}
+#define SHARED_FN func_80184BF4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80184BFC(void *a0) {
 
@@ -3725,8 +3734,9 @@ void func_80184BFC(void *a0) {
 }
 
 
-void func_80184C40(void) {
-}
+#define SHARED_FN func_80184C40
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* §37 lever (A): conform to the TU's existing decl verbatim (TU lines 6430 /

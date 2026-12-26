@@ -420,8 +420,9 @@ void func_8017DB9C(int param_1)
 }
 
 
-void func_8017DC1C(void) {
-}
+#define SHARED_FN func_8017DC1C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 s32 func_8017DC24(void) {
         return 0x5C;

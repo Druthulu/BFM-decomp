@@ -12,10 +12,10 @@ extern u8 D_80126B5C;
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void ApplyMatrixSV(void *m, Svec_801372B0 *in, Svec_801372B0 *out);
+extern void ApplyMatrixSV(void *, void *, void *);
 extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 guess_TestGameFlag(s32 arg);
-extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
+extern void ApplyMatrixSV(void *, void *, void *);
 void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 s32 func_8012EF70(s32 a0, Vec3s *a1);
 extern s32 guess_TestGameFlag(s32 a0);
@@ -1787,17 +1787,21 @@ void func_8017BE60(void *a0) {
 }
 
 
-void func_8017BE9C(void) {
-}
+#define SHARED_FN func_8017BE9C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_8017BEA4(void) {
-}
+#define SHARED_FN func_8017BEA4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_8017BEAC(void) {
-}
+#define SHARED_FN func_8017BEAC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_8017BEB4(void) {
-}
+#define SHARED_FN func_8017BEB4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "common.h"
 
@@ -2269,10 +2273,9 @@ void func_8017CDD8(void) {
 
 
 
-void func_8017CF0C(void *a0) {
-
-    D_80185FEC[((Unkstruct_80126948 *)a0)->unk4]();
-}
+#define SHARED_FN func_8017CF0C
+#include "../shared/ov/cls_25bce3068684.h"
+#undef SHARED_FN
 
 
 #include "common.h"
@@ -2475,8 +2478,9 @@ void func_8017D5C4(void *a0) {
 }
 
 
-void func_8017D690(void) {
-}
+#define SHARED_FN func_8017D690
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "common.h"
 
@@ -2551,8 +2555,9 @@ void func_8017D76C(s32 a0) {
 }
 
 
-void func_8017D7D0(void) {
-}
+#define SHARED_FN func_8017D7D0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017D7D8(s32 a0) {
     s32 s0 = a0;
@@ -4322,8 +4327,9 @@ void func_801806F0(s32 a0)
 #undef SHARED_FN
 
 
-void func_80180874(void) {
-}
+#define SHARED_FN func_80180874
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 void func_8018087C(s32 a0)
@@ -4971,8 +4977,9 @@ void func_80181C1C(s32 a0) {
 #undef SHARED_FN
 
 
-void func_80181CB8(void) {
-}
+#define SHARED_FN func_80181CB8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80181CC0(void *a0) {
     s32 v1 = ((Unkstruct_801202A0 *)a0)->unk20.p;

@@ -1031,8 +1031,9 @@ void func_8017F5FC(s32 param_1)
 }
 
 
-void func_8017F68C(void *arg0) {
-}
+#define SHARED_FN func_8017F68C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "common.h"
 

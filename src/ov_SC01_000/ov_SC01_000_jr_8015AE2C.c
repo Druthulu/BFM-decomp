@@ -526,10 +526,9 @@ join:
 
 
 
-void func_8015BE38(Unkstruct_80126B58 *a0) {
-
-    D_80181418[((Unkstruct_8015BE38 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8015BE38
+#include "../shared/ov/cls_28e420086c96.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8015BE74.h"

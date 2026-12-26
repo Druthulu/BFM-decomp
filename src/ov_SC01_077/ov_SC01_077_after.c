@@ -15,7 +15,9 @@
 /* func_801457A4 (@0x801457A4) is an -O0 function; its def was moved to ov_SC01_077_o0b.c (the -O0
  * whale object, whose .text ends exactly at this address) so it compiles at -O0. See there. */
 
-#include "../shared/ov/func_801458E0.h"
+#define SHARED_FN func_801458E0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_801458E8.h"
 
@@ -206,7 +208,9 @@ void func_80145EE8(s32 param_1)
 
 #include "../shared/ov/func_80146014.h"
 
-#include "../shared/ov/func_80146074.h"
+#define SHARED_FN func_80146074
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 // @class: other
 // @unstuck(P36): none — MATCH (handwritten scratchpad-stack-switch trampoline; 3 calls + a beqz guard. Direct sw $sp,0($t0) (no lw $t1 indirection); D_801D9610 stashed/tested. maspsx rules: no explicit jal-delay nop, no trailing .set reorder, %%hi/%%lo escaped.)
@@ -955,7 +959,9 @@ s32 func_80148E54(s32 arg0) {
 #include "../shared/ov/func_80149F2C.h"
 
 
-#include "../shared/ov/func_80149FA8.h"
+#define SHARED_FN func_80149FA8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (38 ins)
@@ -1213,7 +1219,9 @@ s32 func_80149FB0(s32 a0) {
 
 #include "../shared/ov/func_8014BDC8.h"
 
-#include "../shared/ov/func_8014BDE0.h"
+#define SHARED_FN func_8014BDE0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8014BDE8.h"
 
@@ -2433,7 +2441,9 @@ void func_80150B28(int param_1) {
     *(u16 *)(param_1 + 0x16C) = 0;
 }
 
-#include "../shared/ov/func_80150B9C.h"
+#define SHARED_FN func_80150B9C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80150BA4.h"
 
@@ -2477,7 +2487,9 @@ void func_80150B28(int param_1) {
 
 #include "../shared/ov/func_80150EC4.h"
 
-#include "../shared/ov/func_80150F78.h"
+#define SHARED_FN func_80150F78
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80150F80.h"
 
@@ -2493,9 +2505,13 @@ void func_80150B28(int param_1) {
 
 #include "../shared/ov/func_80151094.h"
 
-#include "../shared/ov/func_801510B8.h"
+#define SHARED_FN func_801510B8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_801510C0.h"
+#define SHARED_FN func_801510C0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_801510C8.h"
 
@@ -2503,7 +2519,9 @@ void func_80150B28(int param_1) {
 
 #include "../shared/ov/func_80151110.h"
 
-#include "../shared/ov/func_80151130.h"
+#define SHARED_FN func_80151130
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80151138.h"
 
@@ -2550,7 +2568,9 @@ extern void func_80153C18(void);  /* fleet canon: K&R empty prototype (engine_co
 
 #include "../shared/ov/func_80151780.h"
 
-#include "../shared/ov/func_80151878.h"
+#define SHARED_FN func_80151878
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80151880.h"
 
@@ -2560,10 +2580,9 @@ extern void func_80153C18(void);  /* fleet canon: K&R empty prototype (engine_co
 
 
 
-void func_80151944(void *a0) {
-
-    D_8018882C[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80151944
+#include "../shared/ov/cls_7b47bfb17026.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80151980.h"
@@ -2598,10 +2617,9 @@ void func_80151944(void *a0) {
  * every engine-core caller passes it an argument the real definition ignores. */
 #include "../shared/ov/func_80151C54.h"
 
-void func_80151D24(void *a0)
-{
-    D_8018883C[((Unkstruct_80126B58 *)a0)->unk2.u](a0);
-}
+#define SHARED_FN func_80151D24
+#include "../shared/ov/cls_d20b20e27bfb.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80151D60.h"
 
@@ -2618,10 +2636,9 @@ void func_80151D24(void *a0)
 
 #include "../shared/ov/func_80151FB4.h"
 
-void func_80152058(void *a0)
-{
-    D_80188860[((Unkstruct_80126B58 *)a0)->unk2.u](a0);
-}
+#define SHARED_FN func_80152058
+#include "../shared/ov/cls_0b1801d39ad8.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80152094.h"
 
@@ -2749,10 +2766,9 @@ void func_801528B0(s32 arg0)
 
 #include "../shared/ov/func_80152C80.h"
 
-void func_80152D24(void *a0)
-{
-    D_801888D8[((Unkstruct_80126B58 *)a0)->unk2.u](a0);
-}
+#define SHARED_FN func_80152D24
+#include "../shared/ov/cls_d9d859c8861b.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80152D60.h"
 
@@ -2780,10 +2796,9 @@ void func_80152DA8(s32 arg0)
 
 #include "../shared/ov/func_80152FBC.h"
 
-void func_80153060(void *a0)
-{
-    D_801888EC[((Unkstruct_80126B58 *)a0)->unk2.u](a0);
-}
+#define SHARED_FN func_80153060
+#include "../shared/ov/cls_7383ed7c267b.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8015309C.h"
 
@@ -2797,10 +2812,9 @@ void func_80153060(void *a0)
 
 #include "../shared/ov/func_8015327C.h"
 
-void func_80153320(void *a0)
-{
-    D_80188900[((Unkstruct_80126B58 *)a0)->unk2.u](a0);
-}
+#define SHARED_FN func_80153320
+#include "../shared/ov/cls_78aec9107529.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8015335C.h"
 

@@ -792,8 +792,9 @@ void func_8017EADC(s32 a0) {
 }
 
 
-void func_8017EBB8(s32 arg0) {
-}
+#define SHARED_FN func_8017EBB8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* func_8017EBC0 — per-frame entity tick:
@@ -1162,7 +1163,7 @@ void func_8017F854(s32 a0) {
     if ((CAST_SIGN(u16, a0, 0x70) & 2) == 0) {
         if (guess_TickWaitTimer(a0)) {
             if (((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC02_035_80183258.unkE0 == 0) {
-                if (((s32 (*)(s32))func_801802AC)(a0)) {
+                if (func_801802AC(a0)) {
                     if (CAST_SIGN(u16, a0, 0x70) & 1) {
                         ((Unkstruct_801202A0 *)a0)->unk1C.s = rand() % 0x708 + 0xE10;
                     } else {
@@ -1447,9 +1448,9 @@ Rot1CDC func_80180200(s32 a1, s32 a2) {
     return ((Rot1CDC (*)(s32, s32))func_8012B77C)(a1 + 4, (s32)sp10);
 }
 
-    s32 func_801802AC(s32 _arg0) {
-        return (D_80078EC1 ^ 0x15) == 0;
-    }
+#define SHARED_FN func_801802AC
+#include "../shared/ov/cls_163a3ca9b6f8.h"
+#undef SHARED_FN
 
 /* The `register ... __asm__("$4")` pin on the FIRST call argument is load-bearing.
  * The target sets $a0 = 0x6FE in the ENTRY block (dbr steals it into the `bnez`
@@ -2759,8 +2760,9 @@ void func_80182270(s32 a0) {
 }
 
 
-void func_801822C8(void) {
-}
+#define SHARED_FN func_801822C8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 void func_801822D0(s32 entity) {

@@ -25,7 +25,7 @@ void func_801578C0(s32 a0);
 
 /* canonical sigs (engine_core.h); arity-mismatched call sites use a fn-ptr cast (§17a-1) */
 /* draft decl dropped — carried TU decl in scope (§8e splice reconcile) */
-extern int guess_TryStartCircleAction(void *a0);
+extern int guess_TryStartCircleAction(void *);
 
 void func_80159C84(u8 *p) {
 

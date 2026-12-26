@@ -306,8 +306,9 @@ void func_801397B0(s32 arg0)
 #include "../shared/ov/func_80139DC8.h"
 
 
-void func_80139DEC(void) {
-}
+#define SHARED_FN func_80139DEC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80139DF4.h"
 
@@ -339,8 +340,9 @@ void func_80139DEC(void) {
 #include "../shared/ov/func_8013A2BC.h"
 
 
-void func_8013A378(void) {
-}
+#define SHARED_FN func_8013A378
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8013A380.h"
 

@@ -405,8 +405,9 @@ void func_8017D964(s32 arg0) {
 }
 
 
-void func_8017D9E0(void) {
-}
+#define SHARED_FN func_8017D9E0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017D9E8
 #include "../shared/ov/cls_e84c333194e2.h"

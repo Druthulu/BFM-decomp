@@ -37,8 +37,9 @@ s32 func_800CAE8C(Unkstruct_80126B58 *arg0)
 #undef SHARED_FN
 
 
-void func_800CAF20(void) {
-}
+#define SHARED_FN func_800CAF20
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_800CAF28(Unkstruct_8011D030 *arg0) {
 

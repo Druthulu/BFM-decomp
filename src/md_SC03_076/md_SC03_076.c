@@ -1063,22 +1063,9 @@ void func_801F0F28(void) {
 /* guess_IntToBcd_7: returns a0 as packed decimal digits (one per nibble, lowest digit in bits 0-3), shifted left by a1
  * Confidence high, code inference: while a2 >= 10: digit a2 - (a0/10)*10 is OR'ed in at shift a3, a3 += 4; the last digit closes it; returns t0 << a1
  * Names ledger: config/names.tsv guess_IntToBcd_7 */
-u32 guess_IntToBcd_7(s32 a0, s32 a1) {
-    s32 t0;
-    s32 a2;
-    s32 a3;
-    t0 = 0;
-    a2 = a0;
-    a3 = 0;
-    while (a2 >= 10) {
-        a0 = a0 / 10;
-        t0 = t0 | ((a2 - (a0 * 2 + a0 * 8)) << a3);
-        a2 = a0;
-        a3 += 4;
-    }
-    t0 = t0 | (a2 << a3);
-    return t0 << a1;
-}
+#define SHARED_FN guess_IntToBcd_7
+#include "../shared/multi/cls_7933fb568904.h"
+#undef SHARED_FN
 
 
 void func_801F14A8(val, n, dst, flag)
@@ -1308,8 +1295,9 @@ void func_801F1D40(void *arg0) {
 }
 
 
-void func_801F1D98(void) {
-}
+#define SHARED_FN func_801F1D98
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 
@@ -1340,8 +1328,9 @@ void func_801F1DFC(u32 arg0) {
 }
 
 
-void func_801F1E64(void) {
-}
+#define SHARED_FN func_801F1E64
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_801F1E6C(void) {
 

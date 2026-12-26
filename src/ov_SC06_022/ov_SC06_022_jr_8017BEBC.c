@@ -691,8 +691,9 @@ void func_8017E104(s32 param_1) {
 }
 
 
-void func_8017E2A8(int arg0) {
-}
+#define SHARED_FN func_8017E2A8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* func_8017E2B0 — guard-then-free tail (cookbook §71 sibling shape:
@@ -1142,8 +1143,9 @@ void func_8017EBE8(s32 p) {
 }
 
 
-void func_8017EFD8(void *arg0) {
-}
+#define SHARED_FN func_8017EFD8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017EFE0(s32 arg0) {
     s32 i;
@@ -1334,8 +1336,9 @@ void func_8017F50C(s32 arg0) {
 }
 
 
-void func_8017F588(s32 arg0) {
-}
+#define SHARED_FN func_8017F588
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017F590
 #include "../shared/ov/cls_971f591d878b.h"
@@ -1428,8 +1431,9 @@ void func_8017F704(s32 arg0)
 }
 
 
-void func_8017F7FC(s32 arg0) {
-}
+#define SHARED_FN func_8017F7FC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 s32 func_8017F804(s16 *a0) {
     s32 diff;
@@ -1491,9 +1495,9 @@ void func_8017F85C(void *a0) {
     }
 }
 
-    void func_8017F9FC(void *arg0) {
-        ((void (*)(s32, s32))func_8012AD44)((s32)arg0, 1);
-    }
+#define SHARED_FN func_8017F9FC
+#include "../shared/multi/cls_7a07049ae88a.h"
+#undef SHARED_FN
 
 void func_8017FA1C(s32 arg0) {
     s32 temp;
@@ -1673,10 +1677,9 @@ void func_8017FB9C(s32 p) {
     ((Unkstruct_801202A0 *)p)->unk34.u = ((Unkstruct_801202A0 *)p)->unk34.u + 1;
 }
 
-    void func_8017FED0(s32 a0) {
-        *(s32 *)(a0 + 0x1c) = 0x20;
-        ((void (*)(void *, s32))func_8012AD44)((void *)a0, 0x4);
-    }
+#define SHARED_FN func_8017FED0
+#include "../shared/ov/cls_2bf292786f8a.h"
+#undef SHARED_FN
 
 
 
@@ -1963,12 +1966,9 @@ void func_80180838(void *a0)
     }
 }
 
-void func_801809D4(void)
-{
-  int new_var;
-  ((void (*)(s32, s32)) func_8012AD44)(new_var, 3);
-  new_var = 0x51AB;
-}
+#define SHARED_FN func_801809D4
+#include "../shared/multi/cls_d46924f56257.h"
+#undef SHARED_FN
 
 
 

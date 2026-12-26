@@ -1213,8 +1213,9 @@ void func_80184374(s32 a0) {
 }
 
 
-void func_801843CC(void) {
-}
+#define SHARED_FN func_801843CC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 void func_801843D4(s32 entity) {
@@ -1855,7 +1856,7 @@ void *a0;
 #include "../shared/ov/cls_d596d36c3d83.h"
 #undef SHARED_FN
 
-extern void guess_AddVelocityToPos(void *);
+extern void guess_AddVelocityToPos(S800D22E4 *);
 
 #define SHARED_FN func_8018591C
 #include "../shared/multi/cls_9d74594f1906.h"

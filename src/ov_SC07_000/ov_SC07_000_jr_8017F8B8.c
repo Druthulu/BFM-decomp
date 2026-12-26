@@ -447,14 +447,9 @@ void func_80180854(void)
 
 
 
-void func_8018091C(void *a0, void *a1) {
-    ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = *(u16 *)((s32)a1 + 0x0);
-    ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = *(u16 *)((s32)a1 + 0x2);
-    ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = *(u16 *)((s32)a1 + 0x4);
-    ((Unkstruct_8001C9D0 *)*(s32 *)((s32)a0 + 0x20))->head.unk10.w.unk10.u = *(u16 *)((s32)a1 + 0x6);
-    ((Unkstruct_8001C9D0 *)*(s32 *)((s32)a0 + 0x20))->head.unk10.w.unk12.u = *(u16 *)((s32)a1 + 0x8);
-    *(u16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x14) = *(u16 *)((s32)a1 + 0xA);
-}
+#define SHARED_FN func_8018091C
+#include "../shared/ov/cls_3af14b357f27.h"
+#undef SHARED_FN
 
 
 void func_8018096C(void *a0) {

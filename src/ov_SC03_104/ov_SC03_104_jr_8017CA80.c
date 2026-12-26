@@ -1020,8 +1020,9 @@ void func_80181A84(s32 a0, s32 a1) {
 #undef SHARED_FN
 
 
-void func_80181B58(int arg0) {
-}
+#define SHARED_FN func_80181B58
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80181B60(void *a0) {
 
@@ -1121,7 +1122,7 @@ void func_80181D58(s32 a0)
     guess_SetForwardVelocity(a0, ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_089_80183FF0.unkE0);
     func_8012CBF4(a0);
     if (guess_TickWaitTimer(a0)) {
-        if (KR_AS(s32, func_80182898)(a0) != 1) {
+        if (func_80182898(a0) != 1) {
             if (func_801827EC(a0) == 1) {
                 if (((s32 (*)(s32))func_8012BE54)(a0) <= 0x8000) {
                     ((Unkstruct_801202A0 *)a0)->unk2.s = 8;
@@ -1141,7 +1142,7 @@ extern s32 func_80013478(s32 a0, s32 a1);
 #undef SHARED_FN
 
 void func_80181EF4(s32 param_1) {
-    if (((s32 (*)(s32))func_8012BE54)(param_1) <= 0x40000 && D_80126CBA == 0 && KR_AS(s32, func_80182898)(param_1) == 0) {
+    if (((s32 (*)(s32))func_8012BE54)(param_1) <= 0x40000 && D_80126CBA == 0 && func_80182898(param_1) == 0) {
         ((Unkstruct_801202A0 *)param_1)->unk2.s = 5;
     }
 }

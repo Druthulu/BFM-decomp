@@ -143,8 +143,9 @@ s32 func_80180150(void *a0) {
 }
 
 
-void func_801801EC(int arg0) {
-}
+#define SHARED_FN func_801801EC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_801801F4
 #include "../shared/ov/cls_d08de23b789f.h"
@@ -473,8 +474,9 @@ void func_80180B28(void *a0) {
 }
 
 
-void func_80180BF4(void) {
-}
+#define SHARED_FN func_80180BF4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* Sibling shape in the SAME TU: func_80182244 (already banked, line ~3980)
@@ -582,20 +584,9 @@ void func_80180E50(s32 arg0) {
 
 
 
-/* $v0 at exit: result of an indirect call or lw $v0, 0xDC($a0) at ov_SC02_026:0x8017DD8C or lw $v0, 0xC($v0) at ov_SC02_026:0x8017DD9C; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x34, ov_SC03_092 objdump */
-s32 func_80180EC8(u8 *a0)
-{
-    s32 *p;
-    void (*fp)(u8 *, u8 *);
-
-    p = *(s32 **)(a0 + 0xDC);
-    if (p != 0) {
-        fp = (void (*)(u8 *, u8 *))p[3];
-        if (fp != 0) {
-            fp(a0, a0 + 0x24);
-        }
-    }
-}
+#define SHARED_FN func_80180EC8
+#include "../shared/ov/cls_4d6a124e7a31.h"
+#undef SHARED_FN
 
 
 
@@ -676,11 +667,13 @@ void func_80181124(void *a0) {
 }
 
 
-void func_80181160(void) {
-}
+#define SHARED_FN func_80181160
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_80181168(void *arg0) {
-}
+#define SHARED_FN func_80181168
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80181170(s32 arg0)
 {

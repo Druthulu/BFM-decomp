@@ -1212,8 +1212,9 @@ void func_80187C0C(s32 a0) {
 }
 
 
-void func_80187C64(void *arg0) {
-}
+#define SHARED_FN func_80187C64
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 void func_80187C6C(s32 entity) {
@@ -1883,8 +1884,9 @@ void func_80188C04(void *ent, void *spr, u32 *q, u32 *ot)
 }
 
 
-void func_80189124(void) {
-}
+#define SHARED_FN func_80189124
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8018912C
 #include "../shared/ov/cls_18ff90716f20.h"

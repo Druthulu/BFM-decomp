@@ -217,8 +217,9 @@ void func_8017D16C(void *a0) {
 }
 
 
-void func_8017D1B4(void *arg0) {
-}
+#define SHARED_FN func_8017D1B4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     void func_8017D1BC(void) {
         D_80078EC0 = (D_80078EC0 & 0x7F);

@@ -418,32 +418,9 @@ void func_80186994(s32 a0) {
  * add / dead-copy / call / subtract / store shape, adapted to a pointer
  * parameter instead of a local. */
 
-void func_80186D80(s32 a0, s32 a1)
-{
-
-    V8_SC06_018_80186D80 sp10;
-    V8_SC06_018_80186D80 sp18;
-    V8_SC06_018_80186D80 sp20;
-
-    sp10.unk0.v1.unk0 = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3A.u;
-    sp10.unk0.v1.unk2 = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3E.u;
-    sp10.unk0.v1.unk4 = ((Unkstruct_801202A0 *)a0)->unk38.h.unk42.u;
-    sp18 = sp10;
-    sp18.unk0.v1.unk0 += *(u16 *)(a1 + 0x0);
-    sp18.unk0.v1.unk2 += *(u16 *)(a1 + 0x2);
-    sp18.unk0.v1.unk4 += *(u16 *)(a1 + 0x4);
-    sp20 = sp18; /* load-bearing dead aggregate copy — gcc-2.7.2 has no aggregate DSE (§160e-family) */
-    func_8012CEB0(&sp10, &sp18, 1);
-    sp18.unk0.v1.unk0 -= *(u16 *)(a1 + 0x0);
-    sp18.unk0.v1.unk2 -= *(u16 *)(a1 + 0x2);
-    sp18.unk0.v1.unk4 -= *(u16 *)(a1 + 0x4);
-    ((Unkstruct_801202A0 *)a0)->unk38.h.unk3A.u = sp18.unk0.v1.unk0;
-    ((Unkstruct_801202A0 *)a0)->unk38.h.unk3E.u = sp18.unk0.v1.unk2;
-    ((Unkstruct_801202A0 *)a0)->unk38.h.unk42.u = sp18.unk0.v1.unk4;
-    ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = sp18.unk0.v1.unk0;
-    ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = sp18.unk0.v1.unk2;
-    ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = sp18.unk0.v1.unk4;
-}
+#define SHARED_FN func_80186D80
+#include "../shared/ov/cls_dd48d1b25c81.h"
+#undef SHARED_FN
 
     void func_80186ED4(s32 arg0) {
         ((s32 (*)())func_80189E60)(arg0, 0x9B7);

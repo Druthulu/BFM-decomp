@@ -4,7 +4,6 @@
 
    /* 8 bytes */
                  /* 32 bytes */
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32  guess_TestGameFlag(s32 a0);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
@@ -21,7 +20,6 @@ extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv gues
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 extern s16 D_801A94A0;
 
@@ -567,17 +565,21 @@ void func_8017BE60(void *a0) {
 }
 
 
-void func_8017BE9C(void) {
-}
+#define SHARED_FN func_8017BE9C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_8017BEA4(void) {
-}
+#define SHARED_FN func_8017BEA4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_8017BEAC(void) {
-}
+#define SHARED_FN func_8017BEAC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_8017BEB4(void) {
-}
+#define SHARED_FN func_8017BEB4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017BEBC__b0ea1ff1.h"
 
@@ -1379,8 +1381,9 @@ void func_8017E0C0(s32 a0)
 }
 
 
-void func_8017E168(void) {
-}
+#define SHARED_FN func_8017E168
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 
@@ -1422,8 +1425,9 @@ void func_8017E234(void *a0) {
 }
 
 
-void func_8017E290(void) {
-}
+#define SHARED_FN func_8017E290
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 
@@ -1524,7 +1528,9 @@ void func_8017E4D0(s32 a0) {
 }
 
 
-#include "../shared/ov/func_8017E518__76785405.h"
+#define SHARED_FN func_8017E518
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017E520(s32 a0) {
     s16 t;
@@ -3093,7 +3099,6 @@ void func_80181620(void *a0) {
     }
 }
 
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 void func_8018165C(void *a0) {
     u16 v;
@@ -3109,7 +3114,6 @@ void func_8018165C(void *a0) {
     }
 }
 
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 void func_801816D4(void *a0) {
     if ((func_80014D94(0) & 0xF0) != 0) {
@@ -3140,8 +3144,9 @@ void func_80181728(void *a0) {
 }
 
 
-void func_801817C8(void) {
-}
+#define SHARED_FN func_801817C8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "common.h"
 
@@ -3363,7 +3368,7 @@ void func_80181C54(void *a0)
 
 
 void func_80181CDC(void *a0) {
-    extern void guess_AddVelocityToPos(void *a0);
+    extern void guess_AddVelocityToPos(S800D22E4 *);
     u16 t;
     if ((CAST_ALIAS(s32, (s32)a0, 0x1C))-- == 0) {
         ((Unkstruct_8011DB30 *)a0)->unk10.val.s >>= 1;

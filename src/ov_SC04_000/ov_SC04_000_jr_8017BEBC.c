@@ -1204,8 +1204,9 @@ void func_8017EB98(s32 a0) {
 }
 
 
-void func_8017EBE0(void) {
-}
+#define SHARED_FN func_8017EBE0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017EBE8(s32 param_1) {
     s32 i;
@@ -1375,8 +1376,9 @@ void func_8017F224(s32 a0) {
 }
 
 
-void func_8017F2E4(void) {
-}
+#define SHARED_FN func_8017F2E4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017F2EC(void *arg0) {
 
@@ -2003,8 +2005,9 @@ void func_80180548(int param_1)
 }
 
 
-void func_801805A8(void *arg0) {
-}
+#define SHARED_FN func_801805A8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_801805B0(s32 param_1)
 {
@@ -2067,8 +2070,9 @@ s32 func_801806B8(void *a0)
 }
 
 
-void func_80180730(int arg0) {
-}
+#define SHARED_FN func_80180730
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80180738(void *a0)
 {
@@ -2148,8 +2152,9 @@ void func_80180818(void *a0) {
 #undef SHARED_FN
 
 
-void func_80180914(s32 arg0) {
-}
+#define SHARED_FN func_80180914
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* Declarations copied VERBATIM from src/ov_SC03_014/ov_SC03_014_jr_801848E4.c
@@ -2616,8 +2621,9 @@ void func_801814A8(s32 a0) {
 #undef SHARED_FN
 
 
-void func_80181554(void) {
-}
+#define SHARED_FN func_80181554
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8018155C(s32 param_1) {
     s16 buf[3];

@@ -391,8 +391,9 @@ void func_80185B8C(s32 a0) {
 }
 
 
-void func_80185C68(void) {
-}
+#define SHARED_FN func_80185C68
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* func_80185C70 — per-frame entity tick:
@@ -896,36 +897,9 @@ s32 func_80186C8C(s32 arg0)
 }
 
 
-void func_80186D20(s32 arg0) {
-    s32 a3;
-    u16 a1;
-    u16 b;
-    u16 c;
-    u16 d;
-    u16 flags;
-    s32 e;
-
-    a3 = arg0;
-    ((Unkstruct_801202A0 *)a3)->unk2.u = 1;
-    d = *(u16 *)((s32)((Unkstruct_801202A0 *)a3)->unk78 + 2);
-    a1 = ((Unkstruct_801202A0 *)a3)->unk88.u;
-    b = ((Unkstruct_801202A0 *)a3)->unk8A.u;
-    c = ((Unkstruct_801202A0 *)a3)->unk8C.u;
-    flags = ((Unkstruct_801202A0 *)a3)->unk70.u;
-    ((Unkstruct_801202A0 *)a3)->unk4.i.hi.u = a1;
-    ((Unkstruct_801202A0 *)a3)->unk8.i.hi.u = b;
-    ((Unkstruct_801202A0 *)a3)->unkC.i.hi.u = c;
-    ((Unkstruct_801202A0 *)a3)->unk5C.h.unk5C.u = d;
-    if (flags & 1) {
-        e = ((Unkstruct_801202A0 *)a3)->unk20.val;
-        ((Unkstruct_8001C9D0 *)e)->head.unk2C.u |= 0x10;
-        e = ((Unkstruct_801202A0 *)a3)->unk20.val;
-        ((Unkstruct_8001C9D0 *)e)->head.unk18.w.unk1C.u = 0x1666;
-        ((Unkstruct_8001C9D0 *)e)->head.unk18.w.unk1A.u = 0x1666;
-        ((Unkstruct_8001C9D0 *)e)->head.unk18.w.unk18.u = 0x1666;
-        ((Unkstruct_801202A0 *)a3)->extD.kSC02_026_8017E130.unk100.u = 0x1666;
-    }
-}
+#define SHARED_FN func_80186D20
+#include "../shared/ov/cls_8cd0aebfbf6a.h"
+#undef SHARED_FN
 
 void func_80186D94(void *a0) {
     D_801A973C[((Unkstruct_80126B58 *)a0)->unk2.u]();

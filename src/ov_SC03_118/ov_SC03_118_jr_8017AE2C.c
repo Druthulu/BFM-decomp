@@ -570,13 +570,21 @@ void func_8017BD50(int param_1)
 #undef SHARED_FN
 
 
-#include "../shared/ov/func_8017BE9C__76785405.h"
+#define SHARED_FN func_8017BE9C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEA4.h"
+#define SHARED_FN func_8017BEA4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEAC.h"
+#define SHARED_FN func_8017BEAC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEB4.h"
+#define SHARED_FN func_8017BEB4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017BEBC__1116e72d.h"
 
@@ -596,7 +604,9 @@ void func_8017BF58(void *a0) {
 }
 
 
-#include "../shared/ov/func_8017BF98.h"
+#define SHARED_FN func_8017BF98
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8017BFA0.h"
@@ -618,7 +628,9 @@ void func_8017C03C(void *a0) {
 }
 
 
-#include "../shared/ov/func_8017C07C.h"
+#define SHARED_FN func_8017C07C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017C084
 #include "../shared/ov/cls_b487987f8c10.h"
@@ -639,7 +651,9 @@ void func_8017C03C(void *a0) {
 #include "../shared/ov/func_8017C12C.h"
 
 
-#include "../shared/ov/func_8017C14C.h"
+#define SHARED_FN func_8017C14C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     void func_8017C154(void *a0)
     {
@@ -755,7 +769,9 @@ void func_8017C290(int a, s16 *b, SVECTOR_8017E72C *c, SVECTOR_8017E72C *d,
 }
 
 
-#include "../shared/ov/func_8017C624.h"
+#define SHARED_FN func_8017C624
+#include "../shared/ov/cls_0a1ec951b44a.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017C664
 #include "../shared/ov/cls_31653312224a.h"
@@ -1533,7 +1549,9 @@ u8 *a0;
 }
 
 
-#include "../shared/ov/func_8017DD74__76785405.h"
+#define SHARED_FN func_8017DD74
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
@@ -1566,7 +1584,9 @@ extern s16 D_80126B3A;
 #include "../shared/ov/func_8017DE8C__t27b2d062.h"
 
 
-#include "../shared/ov/func_8017DF7C__76785405.h"
+#define SHARED_FN func_8017DF7C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32  func_80143970(s32 a0);
@@ -2379,7 +2399,9 @@ void func_8017F380(s32 a0) {
 #undef SHARED_FN
 
 
-#include "../shared/ov/func_8017F49C__76785405.h"
+#define SHARED_FN func_8017F49C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017F4A4__092cef33.h"
 

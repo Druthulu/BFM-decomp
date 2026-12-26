@@ -691,8 +691,9 @@ s32 func_800D1DB0(void) {
     return 2;
 }
 
-void func_800D1E20(void) {
-}
+#define SHARED_FN func_800D1E20
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_800D1E28(void) {
     int result;
@@ -964,12 +965,9 @@ void *func_800D2294(void *arg0, void *arg1) {
 /* guess_AddVelocityToPos_4: adds the velocity words +0x10, +0x14, +0x18 of a0 to its position words +0x4, +0x8, +0xC
  * Confidence medium, xref chain: +0x4 += +0x10, +0x8 += +0x14, +0xC += +0x18; guess_SetVelocityXZFromLocal writes +0x10/+0x18
  * Names ledger: config/names.tsv guess_AddVelocityToPos_4 */
-void guess_AddVelocityToPos_4(void *a0) {
-    S800D22E4 *p = a0;
-    p->f4 += p->f10;
-    p->f8 += p->f14;
-    p->fC += p->f18;
-}
+#define SHARED_FN guess_AddVelocityToPos_4
+#include "../shared/multi/cls_194bedddb279.h"
+#undef SHARED_FN
 
 // ANALYSIS: leaf-ish fn taking a struct* (a0=s3). Loads s32 at +0x2C, masks
 // with 0x3FFFFFFF, extracts three signed bitfields via <<16>>19 / <<22>>19
@@ -1001,8 +999,9 @@ void func_800D23D0(s16 *p) {
     p[2] = 0;
 }
 
-void func_800D2460(void) {
-}
+#define SHARED_FN func_800D2460
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_800D2468(void) {
     guess_ZeroMemory(guess_g_OpenMenuId, 0xC4);
@@ -1439,20 +1438,9 @@ u32 *func_800D29F8(s16 hs, u32 *out, u16 *src, s16 n, u16 ofs)
 /* guess_IntToBcd_2: returns a0 as packed decimal digits (one per nibble, lowest digit in bits 0-3), shifted left by a1
  * Confidence high, code inference: while a2 >= 10: digit a2 - (a0/10)*10 is OR'ed in at shift a3, a3 += 4; the last digit closes it; returns t0 << a1
  * Names ledger: config/names.tsv guess_IntToBcd_2 */
-s32 guess_IntToBcd_2(s32 a0, s32 a1) {
-    s32 result = 0;
-    s32 cur = a0;
-    s32 shift = 0;
-
-    while (cur >= 10) {
-        a0 = a0 / 10;
-        result |= (cur - (a0 * 2 + a0 * 8)) << shift;
-        cur = a0;
-        shift += 4;
-    }
-    result |= cur << shift;
-    return result << a1;
-}
+#define SHARED_FN guess_IntToBcd_2
+#include "../shared/multi/cls_7933fb568904.h"
+#undef SHARED_FN
 
 /* guess_BcdToDigitCodes: writes the a1 top nibbles of a0 as halfword codes to a2 (*D_800D38D8[digit]), blanking leading zeros by a3 (index 10)
  * Confidence medium, code inference: per nibble from bit 28: *dst++ = *D_800D38D8[d]; a3 != 0 and d == 0 so far -> index 10 (a3 < 0 keeps the last digit 0)
@@ -1723,8 +1711,8 @@ void func_800D3274(Unkstruct_80126B58 *arg0) {
 }
 
 void func_800D32D4(Unkstruct_80126B58 *arg0) {
-    if (guess_GetTextWindowResult(arg0->unk198) != 0) {
-        guess_CloseTextWindow(arg0->unk198);
+    if (func_801399F0(arg0->unk198) != 0) {
+        func_80139914(arg0->unk198);
         arg0->unk214.u += 1;
     }
 }

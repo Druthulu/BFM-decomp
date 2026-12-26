@@ -586,11 +586,17 @@ void func_80136A94(s32 a0, s32 a1, s32 a2, s32 a3) {
 
 #include "../shared/ov/func_80136C1C.h"
 
-#include "../shared/ov/func_80136C3C.h"
+#define SHARED_FN func_80136C3C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_80136C44.h"
+#define SHARED_FN func_80136C44
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_80136C4C.h"
+#define SHARED_FN func_80136C4C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80136C54(void)
 {
@@ -612,7 +618,9 @@ s32 func_80136C90()
 }
 
 
-#include "../shared/ov/func_80136D00.h"
+#define SHARED_FN func_80136D00
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (61 ins). Modeled on byte-proven sibling func_8012D3B4. Key: precompute ((v0+v0_2)>>3)*4 into a separate statement before AddPrim so the guess_g_DoubleBufferIndex*0x14 array-index chain regallocs to $v1/$v0 (computing the index inline left lhu in $a0 / product in $v1 → 6-off).
@@ -623,7 +631,9 @@ s32 func_80136C90()
 #include "../shared/ov/func_80136DFC.h"
 
 
-#include "../shared/ov/func_80136EC4.h"
+#define SHARED_FN func_80136EC4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80136ECC.h"
 

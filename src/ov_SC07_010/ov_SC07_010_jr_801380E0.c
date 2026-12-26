@@ -5,10 +5,8 @@
 extern s32 guess_TestGameFlag(s32);
 extern void *memcpy(void *, const void *, unsigned int);
 extern s32 D_800A651C;
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void *memcpy(void *, const void *, u32);
 extern void *func_8005C324(int dst, int src, int n) __asm__("memcpy"); /* Phase-24: 0x8005C324 is named memcpy for overlays (whale needs it); keep the non-builtin C name here (else built-in codegen), emit via asm-label */
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
 extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
@@ -173,7 +171,6 @@ s32 func_80138C60(struct S8013A0A4 *arg0)
 
 void func_801397B0(s32 arg0)
 {
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
     u8 *e;
     s32 off;
@@ -319,8 +316,9 @@ void func_80139BE0(int param_1)
 #include "../shared/ov/func_80139DC8.h"
 
 
-void func_80139DEC(void) {
-}
+#define SHARED_FN func_80139DEC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80139DF4.h"
 
@@ -352,8 +350,9 @@ void func_80139DEC(void) {
 #include "../shared/ov/func_8013A2BC.h"
 
 
-void func_8013A378(void) {
-}
+#define SHARED_FN func_8013A378
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8013A380.h"
 

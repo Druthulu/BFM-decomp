@@ -185,11 +185,13 @@ void func_80181A64(void *a0) {
 }
 
 
-void func_80181B14(s32 arg0) {
-}
+#define SHARED_FN func_80181B14
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_80181B1C(void) {
-}
+#define SHARED_FN func_80181B1C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80181B24(s32 a0)
 {

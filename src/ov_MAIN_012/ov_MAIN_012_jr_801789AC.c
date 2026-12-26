@@ -1761,17 +1761,21 @@ void func_8017BE60(Unkstruct_80126948 *a0) {
 }
 
 
-void func_8017BE9C(void) {
-}
+#define SHARED_FN func_8017BE9C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_8017BEA4(void) {
-}
+#define SHARED_FN func_8017BEA4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_8017BEAC(void) {
-}
+#define SHARED_FN func_8017BEAC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_8017BEB4(void) {
-}
+#define SHARED_FN func_8017BEB4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017BEBC(void) {
     extern u16 D_801853F0;

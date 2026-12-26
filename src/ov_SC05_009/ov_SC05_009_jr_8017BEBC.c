@@ -380,8 +380,9 @@ void func_8017D8D4(int param_1)
 }
 
 
-void func_8017D90C(void) {
-}
+#define SHARED_FN func_8017D90C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017D914(s32 param_1)
 {
@@ -526,8 +527,9 @@ void func_8017DD8C(s32 *a0) {
 }
 
 
-void func_8017DDE0(void) {
-}
+#define SHARED_FN func_8017DDE0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017DDE8(s32 *a0) {
     guess_SetAnimScript(a0, (s32)D_80191A54);
@@ -548,8 +550,9 @@ void func_8017DDE8(s32 *a0) {
 #undef SHARED_FN
 
 
-void func_8017DF2C(void) {
-}
+#define SHARED_FN func_8017DF2C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017DF34
 #include "../shared/ov/cls_094175bcc24c.h"
@@ -838,8 +841,9 @@ void func_8017E598(s32 param_1) {
 #undef SHARED_FN
 
 
-void func_8017E698(void) {
-}
+#define SHARED_FN func_8017E698
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     void func_8017E6A0(void * arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk2.s = 4;

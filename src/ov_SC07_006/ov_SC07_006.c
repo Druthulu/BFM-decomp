@@ -333,7 +333,9 @@ void func_80128FAC(u16 *arg0) {
 #include "../shared/ov/func_801292C8.h"
 
 
-#include "../shared/ov/func_8012931C.h"
+#define SHARED_FN guess_AddVelocityToPos
+#include "../shared/multi/cls_194bedddb279.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80129350.h"
@@ -1006,58 +1008,27 @@ s32 func_8012C890(s32 a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2) {
 #include "../shared/ov/func_8012D38C.h"
 
 
-void func_8012D3AC(void) {
-}
+#define SHARED_FN func_8012D3AC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 /* de-macroized: per-overlay-local decl for guess_WorldToScreen (byte-true sig); do NOT re-macroize */
-    extern s32 RotTransPers(s32, s32*, s32*, s32*);
+    extern s32 RotTransPers(s32, s32, s32 *, s32 *);
     extern OtPair_800A651C D_800A651C[];
     extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-    void func_8012D3B4(s32 arg0, s32 arg1, s32 arg2) {
-        s32 sp10;
-        s32 sp14;
-        s32 temp_v0_2;
-        void *temp_v0;
-        temp_v0 = func_80010A08(0x10);
-        (*(s32 *)((s8*)(temp_v0)+(4))) = arg2;
-        SetLineF2(temp_v0);
-        SetRotMatrix(&guess_g_CameraWsMatrix);
-        SetTransMatrix(&guess_g_CameraWsMatrix);
-        temp_v0_2 = RotTransPers(arg0, temp_v0 + 8, &sp10, &sp14);
-        if ((temp_v0_2 > 0) && (sp14 >= 0) && (RotTransPers(arg1, temp_v0 + 0xC, &sp10, &sp14) > 0) && (sp14 >= 0)) {
-            AddPrim(D_800A651C[(u16)guess_g_DoubleBufferIndex].a + (temp_v0_2 * 4), temp_v0);
-        }
-    }  /* dedup: shared engine-core @0x8012d3b4 (src/shared) */
+#include "../shared/ov/func_8012D3B4.h"
 
 
 /* de-macroized: per-overlay-local decl for guess_WorldToScreen (byte-true sig); do NOT re-macroize */
-    extern s32 RotTransPers(s32, s32*, s32*, s32*);
+    extern s32 RotTransPers(s32, s32, s32 *, s32 *);
     extern OtPair_800A651C D_800A651C[];
     extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-    void func_8012D4B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-        s32 sp10[2];
-        s32 sp18[2];
-        s32 sp20;
-        s32 sp24;
-        s32 temp_v0_2;
-        void *temp_v0;
-        guess_RotTransSVWithObjMatrix(arg0, arg1, (s32)sp10);
-        guess_RotTransSVWithObjMatrix(arg0, arg2, (s32)sp18);
-        temp_v0 = func_80010A08(0x10);
-        (*(s32 *)((s8 *)(temp_v0) + (4))) = arg3;
-        SetLineF2(temp_v0);
-        SetRotMatrix(&guess_g_CameraWsMatrix);
-        SetTransMatrix(&guess_g_CameraWsMatrix);
-        temp_v0_2 = RotTransPers((s32)sp10, temp_v0 + 8, &sp20, &sp24);
-        if ((temp_v0_2 > 0) && (sp24 >= 0) &&
-            (RotTransPers((s32)sp18, temp_v0 + 0xC, &sp20, &sp24) > 0) && (sp24 >= 0)) {
-            AddPrim(D_800A651C[(u16)guess_g_DoubleBufferIndex].a + (temp_v0_2 * 4), temp_v0);
-        }
-    }  /* dedup: shared engine-core @0x8012d4b4 (src/shared) */
+#include "../shared/ov/func_8012D4B4.h"
 
 
-void func_8012D5DC(void) {
-}
+#define SHARED_FN func_8012D5DC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8012D5E4.h"
 
@@ -1174,8 +1145,9 @@ s32 func_8012DE2C(s32 a0) {
 #include "../shared/ov/func_8012DFBC.h"
 
 
-void func_8012DFCC(void) {
-}
+#define SHARED_FN func_8012DFCC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8012DFD4.h"
 
@@ -1196,8 +1168,9 @@ void func_8012DFCC(void) {
 #undef SHARED_FN
 
 
-void func_8012E284(void) {
-}
+#define SHARED_FN func_8012E284
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8012E28C.h"
 
@@ -1338,38 +1311,13 @@ void func_8012E364(s32 arg0_)
 
 
 /* de-macroized: per-overlay-local decl for guess_WorldToScreen (byte-true sig); do NOT re-macroize */
-    extern s32 RotTransPers(s32, s32*, s32*, s32*);
+    extern s32 RotTransPers(s32, s32, s32 *, s32 *);
 #include "../shared/ov/func_8012E5CC.h"
 
 
 /* de-macroized: per-overlay-local decl for guess_WorldToScreen (byte-true sig); do NOT re-macroize */
-    extern s32 RotTransPers(s32, s32*, s32*, s32*);
-    void func_8012E688(s32 param_1, u16 param_2, u16 param_3)
-    {
-        struct { short v[3]; short pad; short xy[2]; int sp1c; int flag; } f;
-        register void *p __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B tus9) wall:cse-const-addr
-        u16 a = param_2;
-        register u16 b __asm__("$17") = param_3;  // !FAKE: pin $17 — NEEDED DIFFERS (P36 rung B tus9) wall:cse-const-addr
-        if (((Unkstruct_801202A0 *)param_1)->unk20.val != 0) {
-            f.v[0] = (short)((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->unk34.f.unk48;
-            f.v[1] = (short)((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->unk34.f.unk4C;
-            f.v[2] = (short)((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->unk34.f.unk50;
-            p = &guess_g_CameraWsMatrix;
-            SetRotMatrix(p);
-            SetTransMatrix(&guess_g_CameraWsMatrix);
-            RotTransPers((s32)f.v, (s32)f.xy, &f.sp1c, &f.flag);
-            if (f.flag < 0) {
-                return;
-            }
-            if ((u16)(f.xy[0] + 199) >= 399) {
-                return;
-            }
-            if ((u16)(f.xy[1] + 0xA9) >= 0x153) {
-                return;
-            }
-        }
-        guess_RequestSound(a, b);
-    }  /* dedup: shared engine-core @0x8012e688 (src/shared) */
+    extern s32 RotTransPers(s32, s32, s32 *, s32 *);
+#include "../shared/ov/func_8012E688.h"
 
 
 
@@ -1486,40 +1434,15 @@ void func_8012E9C0(int param_1)
 // @class: remat
 // @unstuck(P36): none — MATCH
 
-extern s32 RotTransPers(s32 a0, s32 *a1, s32 *a2, s32 *a3);
+extern s32 RotTransPers(s32, s32, s32 *, s32 *);
 
 /* guess_WorldToScreen: projects world point param_2 to screen coordinates with the saved world-screen matrix; writes sxy (0 on a GTE error) to *param_1
  * Confidence medium, xref chain: loads guess_g_CameraWsMatrix with SetRotMatrix/SetTransMatrix, calls RotTransPers on param_2, stores sxy (0 when flag < 0) at *param_1
  * Names ledger: config/names.tsv guess_WorldToScreen */
 #include "../shared/ov/func_8012F40C.h"
 
-extern s32 RotTransPers(s32, s32*, s32*, s32*);
-s32 *func_8012F49C(s32 *param_1, s32 param_2, s32 param_3) {
-    extern u8 D_800AF648_b __asm__("guess_g_CameraWsMatrix"); // Names ledger: config/names.tsv guess_g_CameraWsMatrix
-    s16 sv[4];
-    s32 out[2];
-    s32 sxy, p, flag;
-    s32 m;
-    void *pv;
-    m = *(s32 *)(param_2 + 0x20) + 0x34;
-    ((void (*)(s32))SetRotMatrix)(m);
-    ((void (*)(s32))SetTransMatrix)(m);
-    pv = (void *)sv;
-    ((void (*)(s32, void *, s32 *))RotTransSV)(param_3, pv, &out[0]);
-    sxy = 0;
-    /* $a0-pinned scopes force the &guess_g_CameraWsMatrix constant to be rematerialized
-       (lui/addiu) before each call instead of CSE-hoisting it. */
-    { void *r4; r4 = &D_800AF648_b; SetRotMatrix(r4); }
-    { void *r4; r4 = &guess_g_CameraWsMatrix; SetTransMatrix(r4); }
-    ((s32 (*)(void *, s32 *, s32 *, s32 *))RotTransPers)(pv, &sxy, &p, &flag);
-    if (flag < 0) {
-        out[0] = sxy = 0;
-    } else {
-        out[0] = sxy;
-    }
-    *param_1 = out[0];
-    return param_1;
-}
+extern s32 RotTransPers(s32, s32, s32 *, s32 *);
+#include "../shared/ov/func_8012F49C.h"
 
 
 #include "../shared/ov/func_8012F568.h"

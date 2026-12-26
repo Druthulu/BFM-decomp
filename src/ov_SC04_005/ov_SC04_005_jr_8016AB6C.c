@@ -13,7 +13,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern void func_800D23D0(void *a0);
-extern Blk20 D_800AE620;
 
 /* func_8016AB6C (ov_SC01_077 jr family, 188 ins, jtbl_801D8BC8) — Phase 26 crack
  * PIN-FREE.  Status: **MATCH (188 ins)**, jtbl VERIFIED exact.
@@ -953,7 +952,6 @@ void func_8016CB84(void *a0) {
     D_8018AD64[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern Blk20 D_800AE620;
 short func_8016CBC0(void)
 {
 
@@ -1424,7 +1422,6 @@ void func_8016DF20(void *a0) {
 }
 
 
-extern Blk20 D_800AE620;
 
 void func_8016DF5C(s32 param_1)
 {
@@ -1895,7 +1892,9 @@ s32 func_8016F1C4(void) {
 #include "../shared/ov/cls_3b02d0dc1833.h"
 #undef SHARED_FN
 
-#include "../shared/ov/func_8016F4F4.h"
+#define SHARED_FN func_8016F4F4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8016F4FC.h"
 

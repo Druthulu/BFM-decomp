@@ -892,10 +892,9 @@ void func_80188330(s32 param_1) {
 }
 
 
-void func_8018838C(void *a0) {
-        ((Unkstruct_801202A0 *)a0)->unk2.s = 0x5;
-        ((Unkstruct_801202A0 *)a0)->unk1C.s = 0x14;
-    }
+#define SHARED_FN func_8018838C
+#include "../shared/ov/cls_5ee52ebf13e5.h"
+#undef SHARED_FN
 
 /* $v0 at exit: addiu $v0, $zero, 0x3C at ov_SC02_017:0x801883D0; no byte-neutral return: `return 60;` moved `sw v0,28(s0)` at +0x34, ov_SC02_017 objdump */
 s32 func_801883A0(a0)
@@ -1256,8 +1255,9 @@ void func_80188BB0(void *a0) {
 #undef SHARED_FN
 
 
-void func_80188CAC(void) {
-}
+#define SHARED_FN func_80188CAC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* Declarations copied VERBATIM from src/ov_SC03_014/ov_SC03_014_jr_801848E4.c

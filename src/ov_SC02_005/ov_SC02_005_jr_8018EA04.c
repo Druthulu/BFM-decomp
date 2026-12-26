@@ -10,7 +10,7 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 D_801270C8;
 extern s32 D_801270CC;
-extern void guess_AddVelocityToPos(void *);
+extern void guess_AddVelocityToPos(S800D22E4 *);
 
 void func_8018EA04(s32 param_1) {
     struct {
@@ -155,7 +155,7 @@ void func_8018ECF4(s32 arg0) {
 
 #include "common.h"
 
-extern void guess_AddVelocityToPos(void *);
+extern void guess_AddVelocityToPos(S800D22E4 *);
 
 void func_8018ED84(s32 arg0) {
     s32 v0;
@@ -984,9 +984,9 @@ void func_80190384(void) {
     } while (i < 4);
 }
 
-    void func_801903DC(void *arg0) {
-        ((void (*)(s32, s32, s32, s32))guess_SpawnSmallObjectAtOrigin)(0x28, 0, arg0, 0);
-    }
+#define SHARED_FN func_801903DC
+#include "../shared/ov/cls_f9e9ba7876c4.h"
+#undef SHARED_FN
 
 
 #include "common.h"

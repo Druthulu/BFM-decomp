@@ -10,7 +10,6 @@
  * Enumerated with `cdecl` (R33), not one build at a time: of the header's 94 symbols the layer
  * re-declared exactly 3, and only these two conflict. Decls emit no code => byte-neutral (§8c),
  * and byte-gated. If a future jr re-split regenerates this layer, the conflict returns here. */
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 #include "../shared/ov/func_80144B9C.h"
 

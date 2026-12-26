@@ -718,8 +718,9 @@ void func_8017E7F4(s32 a0) {
 }
 
 
-void func_8017E8D0(void) {
-}
+#define SHARED_FN func_8017E8D0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* func_8017E8D8 — per-frame entity tick:
@@ -845,10 +846,9 @@ void func_8017ECD4(s32 a0) {
 #include "../shared/ov/cls_471b093346ac.h"
 #undef SHARED_FN
 
-    void func_8017EE48(s32 a0) {
-        ((Unkstruct_801202A0 *)a0)->unkFC.s = 0;
-        ((void (*)(void *, s32))func_8012AD44)((void *)a0, 0x1);
-    }
+#define SHARED_FN func_8017EE48
+#include "../shared/ov/cls_8e38eefefb27.h"
+#undef SHARED_FN
 
 void func_8017EE6C(void *a0) {
 
@@ -898,10 +898,9 @@ void func_8017EE6C(void *a0) {
     func_8017F23C(a0);
 }
 
-    void func_8017F01C(s32 a0) {
-        ((Unkstruct_801202A0 *)a0)->unkFC.s = 1;
-        ((void (*)(void *, s32))func_8012AD44)((void *)a0, 2);
-    }
+#define SHARED_FN func_8017F01C
+#include "../shared/ov/cls_966e4d16d3dc.h"
+#undef SHARED_FN
 
 void func_8017F044(void *a0) {
 
@@ -1245,8 +1244,9 @@ void func_8017FA38(s32 a0) {
     }
 }
 
-void func_8017FCCC(void *arg0) {
-}
+#define SHARED_FN func_8017FCCC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017FCD4(void *arg0) {
     void *temp_a0;
@@ -1476,11 +1476,9 @@ s32 func_80180208(s32 a0)
 #undef SHARED_FN
 
 
-void func_8018028C(s32 arg0) {
-        if (arg0 != 0) {
-            ((Unkstruct_8018028C *)arg0)->head.unk4.s |= 0x80000000;
-        }
-    }
+#define SHARED_FN func_8018028C
+#include "../shared/ov/cls_ad7f692270b1.h"
+#undef SHARED_FN
 
 extern u16 guess_g_FrameCounter[0]; // Names ledger: config/names.tsv guess_g_FrameCounter
 

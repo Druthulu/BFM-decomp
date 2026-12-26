@@ -71,7 +71,7 @@ extern void func_801599A4(Unkstruct_80126B58 *);
 extern void func_80159B3C(void *);
 extern s32 func_801619D0(Unkstruct_80126B58 *);
 extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
-extern void guess_AddVelocityToPos_2(void *);
+extern void guess_AddVelocityToPos_2(S800D22E4 *);
 extern void func_80163194(s32, s32, s32, s32, s32);
 extern Unkstruct_801202A0 *func_801632E0(Ent_80164930_80164930 *);
 extern s32 func_801632F0(Ent_80164930_80164930 *);

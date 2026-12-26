@@ -1,8 +1,9 @@
 #include "common.h"
 #include "md_MAIN_046.h"
 
-void func_800CCB20(void) {
-}
+#define SHARED_FN func_800CCB20
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "common.h"
 
@@ -493,9 +494,9 @@ void func_800CD884(Unkstruct_80126B58 *arg0) {
 /* guess_FreeObjectAndSubObject_26: zeroes object a0 (0x68 bytes) and its +0x20 sub-object (0x84 bytes when that one's first halfword is 1, else 0x38)
  * Confidence medium, code inference: guess_ClearObjectAndSubObject(a0): p = +0x20; p -> guess_ZeroMemory(p, *p == 1 ? 0x84 : 0x38); guess_ZeroMemory(a0, 0x68); spawn steps call it when allocation fails
  * Names ledger: config/names.tsv guess_FreeObjectAndSubObject_26 */
-void guess_FreeObjectAndSubObject_26(void) {
-    KR_AS(void, guess_ClearObjectAndSubObject)();
-}
+#define SHARED_FN guess_FreeObjectAndSubObject_26
+#include "../shared/multi/cls_3baca933b06d.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_800CD96C
@@ -556,9 +557,9 @@ void func_800CDBA4(s32 a0) {
 /* guess_FreeObjectAndSubObject_27: zeroes object a0 (0x68 bytes) and its +0x20 sub-object (0x84 bytes when that one's first halfword is 1, else 0x38)
  * Confidence medium, code inference: guess_ClearObjectAndSubObject(a0): p = +0x20; p -> guess_ZeroMemory(p, *p == 1 ? 0x84 : 0x38); guess_ZeroMemory(a0, 0x68); spawn steps call it when allocation fails
  * Names ledger: config/names.tsv guess_FreeObjectAndSubObject_27 */
-void guess_FreeObjectAndSubObject_27(void) {
-    KR_AS(void, guess_ClearObjectAndSubObject)();
-}
+#define SHARED_FN guess_FreeObjectAndSubObject_27
+#include "../shared/multi/cls_3baca933b06d.h"
+#undef SHARED_FN
 
 void func_800CDBF4(Ent_80164930_80164930 *s0) {
     u16 sp10[3];
@@ -663,9 +664,9 @@ void func_800CDEB4(Ent_80164930_80164930 *arg0) {
 /* guess_FreeObjectAndSubObject_28: zeroes object a0 (0x68 bytes) and its +0x20 sub-object (0x84 bytes when that one's first halfword is 1, else 0x38)
  * Confidence medium, code inference: guess_ClearObjectAndSubObject(a0): p = +0x20; p -> guess_ZeroMemory(p, *p == 1 ? 0x84 : 0x38); guess_ZeroMemory(a0, 0x68); spawn steps call it when allocation fails
  * Names ledger: config/names.tsv guess_FreeObjectAndSubObject_28 */
-void guess_FreeObjectAndSubObject_28(void) {
-    KR_AS(void, guess_ClearObjectAndSubObject)();
-}
+#define SHARED_FN guess_FreeObjectAndSubObject_28
+#include "../shared/multi/cls_3baca933b06d.h"
+#undef SHARED_FN
 
 
 extern void func_80013F3C(s32 a0);

@@ -1,8 +1,9 @@
 #include "common.h"
 #include "md_MAIN_047.h"
 
-void func_800CCB20(void) {
-}
+#define SHARED_FN func_800CCB20
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "common.h"
 

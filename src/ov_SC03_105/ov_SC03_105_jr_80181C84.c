@@ -239,8 +239,9 @@ void func_8018226C(s32 arg0)
 }
 
 
-void func_80182334(void) {
-}
+#define SHARED_FN func_80182334
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "common.h"
 
@@ -1382,8 +1383,9 @@ void func_80184738(void)
 }
 
 
-void func_801847B0(void) {
-}
+#define SHARED_FN func_801847B0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_801847B8(void *a0) {
     s32 pad[4];
@@ -1865,11 +1867,9 @@ s32 func_801851E0(void) {
 /* guess_AddVelocityToPos_3: adds the velocity words +0x10, +0x14, +0x18 of a0 to its position words +0x4, +0x8, +0xC
  * Confidence medium, xref chain: +0x4 += +0x10, +0x8 += +0x14, +0xC += +0x18; guess_SetVelocityXZFromLocal writes +0x10/+0x18
  * Names ledger: config/names.tsv guess_AddVelocityToPos_3 */
-void guess_AddVelocityToPos_3(S800D22E4 *a0) {
-    a0->f4 += a0->f10;
-    a0->f8 += a0->f14;
-    a0->fC += a0->f18;
-}
+#define SHARED_FN guess_AddVelocityToPos_3
+#include "../shared/multi/cls_194bedddb279.h"
+#undef SHARED_FN
 
 
 #include "common.h"

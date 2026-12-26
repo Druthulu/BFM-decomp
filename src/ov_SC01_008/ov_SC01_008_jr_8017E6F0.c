@@ -601,8 +601,9 @@ void func_8017F1FC(s32 param_1) {
 #undef SHARED_FN
 
 
-void func_8017F28C(void) {
-}
+#define SHARED_FN func_8017F28C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     void func_8017F294(void) {
         func_8017D440(2, 0);
@@ -762,8 +763,9 @@ void func_8017F61C(s32 param_1) {
 #undef SHARED_FN
 
 
-void func_8017F6A8(void) {
-}
+#define SHARED_FN func_8017F6A8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     s32 func_8017F6B0(void) {
         return (u32)(D_801A3484 ^ 1) != 0;

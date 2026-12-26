@@ -5,7 +5,9 @@
 
 /* func_801457A4 (@0x801457A4) is an -O0 function; its definition lives in ov_SC04_021_o0b.c (the -O0
  * whale object, whose .text ends exactly at this address). Mirrors ov_SC01_077. §116 */
-#include "../shared/ov/func_801458E0.h"
+#define SHARED_FN func_801458E0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_801458E8.h"
 
@@ -50,7 +52,9 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 #include "../shared/ov/func_80146014.h"
 
-#include "../shared/ov/func_80146074.h"
+#define SHARED_FN func_80146074
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8014607C
 #define SHARED_SLOT D_8018E808
@@ -582,7 +586,9 @@ Unkstruct_8011D030 *aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s
 
 #include "../shared/ov/func_80149F2C.h"
 
-#include "../shared/ov/func_80149FA8.h"
+#define SHARED_FN func_80149FA8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 // @class: regalloc-order
@@ -758,7 +764,9 @@ Unkstruct_8011D030 *aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s
 
 #include "../shared/ov/func_8014BDC8.h"
 
-#include "../shared/ov/func_8014BDE0.h"
+#define SHARED_FN func_8014BDE0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8014BDE8.h"
 
@@ -1334,7 +1342,9 @@ extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.ts
 #include "../shared/ov/func_80150B28__f539b4e6.h"
 
 
-#include "../shared/ov/func_80150B9C.h"
+#define SHARED_FN func_80150B9C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80150BA4.h"
 
@@ -1378,7 +1388,9 @@ extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.ts
 
 #include "../shared/ov/func_80150EC4.h"
 
-#include "../shared/ov/func_80150F78.h"
+#define SHARED_FN func_80150F78
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80150F80.h"
 
@@ -1394,9 +1406,13 @@ extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.ts
 
 #include "../shared/ov/func_80151094.h"
 
-#include "../shared/ov/func_801510B8.h"
+#define SHARED_FN func_801510B8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_801510C0.h"
+#define SHARED_FN func_801510C0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_801510C8.h"
 
@@ -1404,7 +1420,9 @@ extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.ts
 
 #include "../shared/ov/func_80151110.h"
 
-#include "../shared/ov/func_80151130.h"
+#define SHARED_FN func_80151130
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80151138.h"
 
@@ -1448,7 +1466,9 @@ extern void func_80153C18(void);  /* fleet canon: K&R empty prototype (engine_co
 
 #include "../shared/ov/func_80151780.h"
 
-#include "../shared/ov/func_80151878.h"
+#define SHARED_FN func_80151878
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80151880.h"
 
@@ -1458,10 +1478,9 @@ extern void func_80153C18(void);  /* fleet canon: K&R empty prototype (engine_co
 
 
 
-void func_80151944(void *a0) {
-
-    D_80180F88[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80151944
+#include "../shared/ov/cls_1a2218559147.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80151980.h"

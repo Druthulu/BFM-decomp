@@ -557,13 +557,21 @@ void func_8017BE60(void *a0) {
 }
 
 
-#include "../shared/ov/func_8017BE9C__76785405.h"
+#define SHARED_FN func_8017BE9C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEA4.h"
+#define SHARED_FN func_8017BEA4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEAC.h"
+#define SHARED_FN func_8017BEAC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEB4.h"
+#define SHARED_FN func_8017BEB4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017BEBC(s32 arg0)
 {
@@ -1465,8 +1473,9 @@ void func_80180FBC(void *a0) {
     }
 
 
-void func_80181028(void) {
-}
+#define SHARED_FN func_80181028
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80181030(s32 a0)
 {
@@ -2081,8 +2090,9 @@ void func_8018213C(void *a0) {
 }
 
 
-void func_80182238(void) {
-}
+#define SHARED_FN func_80182238
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     void func_80182240(void) {
         func_80181954();
@@ -2231,8 +2241,9 @@ void func_80182708(void *a0) {
 }
 
 
-void func_801827B8(void) {
-}
+#define SHARED_FN func_801827B8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* §37 data asm-label alias: the TU already declares

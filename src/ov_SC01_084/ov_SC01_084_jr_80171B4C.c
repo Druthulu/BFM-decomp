@@ -103,18 +103,18 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 
 
 
-/* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_SC01_084 objdump */
-s32 func_801727D0(void *a0) {
-
-    D_80189DCC[((Unkstruct_80126B58 *)a0)->unk214.u]();
-}
+#define SHARED_FN func_801727D0
+#include "../shared/ov/cls_d772a3163357.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8017280C.h"
 
 #include "../shared/ov/func_80172844.h"
 
-#include "../shared/ov/func_8017288C.h"
+#define SHARED_FN func_8017288C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80172894.h"
 
@@ -131,7 +131,9 @@ s32 func_801728E4(void *a0) {
 
 #include "../shared/ov/func_80172958.h"
 
-#include "../shared/ov/func_801729A8.h"
+#define SHARED_FN func_801729A8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_801729B0.h"
 
@@ -150,7 +152,9 @@ s32 func_801729F0(void *a0) {
 
 #include "../shared/ov/func_80172ACC.h"
 
-#include "../shared/ov/func_80172B0C.h"
+#define SHARED_FN func_80172B0C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80172B14.h"
 
@@ -167,7 +171,9 @@ s32 func_80172B44(void *a0) {
 
 #include "../shared/ov/func_80172BC8.h"
 
-#include "../shared/ov/func_80172C48.h"
+#define SHARED_FN func_80172C48
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80172C50.h"
 
@@ -180,7 +186,9 @@ void func_80172CA0(void *a0) {
 
 #include "../shared/ov/func_80172D14.h"
 
-#include "../shared/ov/func_80172D60.h"
+#define SHARED_FN func_80172D60
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80172D68.h"
 
@@ -197,7 +205,9 @@ s32 func_80172DAC(void *a0) {
 
 #include "../shared/ov/func_80172E20.h"
 
-#include "../shared/ov/func_80172E8C.h"
+#define SHARED_FN func_80172E8C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80172E94.h"
 
@@ -228,7 +238,9 @@ s32 func_80173078(void *a0) {
 
 #include "../shared/ov/func_801730FC.h"
 
-#include "../shared/ov/func_8017316C.h"
+#define SHARED_FN func_8017316C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80173174.h"
 
@@ -255,7 +267,9 @@ void func_80173220(void * arg0)
 }
 
 
-#include "../shared/ov/func_80173294.h"
+#define SHARED_FN func_80173294
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017329C.h"
 

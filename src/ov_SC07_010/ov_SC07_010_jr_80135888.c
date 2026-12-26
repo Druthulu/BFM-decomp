@@ -3,7 +3,6 @@
 #include "ov_SC07_010.h"
 
    /* size 8, alignment 1 -> unaligned copy */
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 extern u8 D_80182550;
 extern u8 D_80182554;

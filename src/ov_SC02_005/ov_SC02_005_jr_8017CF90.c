@@ -744,24 +744,9 @@ void func_8017E798(void *a0) {
 }
 
 
-void func_8017E898(void)
-{
-    extern BigCopy aMainCamera __asm__("guess_g_MainCamera"); // Names ledger: config/names.tsv guess_g_MainCamera
-    extern BigCopy aD80126E60 __asm__("D_80126E60"); /* typed aliases: no cast (B5 first try `*(BigCopy *)X` raised casts_I +4) */
-    /* T22.c42 (j14:10): GCC's 0xA4 block move into the camera (was the 10 x Blk16_E898 + word tail
-     * loop, Blk16_E898 = Blk16_956C); precedent func_8012A418.h:6. Comment lines keep the file's line
-     * numbers (its REINTERP kept macros are backed by line).
-     *
-     *
-     *
-     *
-     *
-     *
-     *
-     *
-     */
-    aMainCamera = aD80126E60;
-}
+#define SHARED_FN func_8017E898
+#include "../shared/ov/cls_cdf718580b0f.h"
+#undef SHARED_FN
 
 void func_8017E8E4(void) {
 
@@ -849,8 +834,9 @@ void func_8017EAD4(void *param_1)
 }
 
 
-void func_8017EB30(void) {
-}
+#define SHARED_FN func_8017EB30
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017EB38(s32 a0) {
 

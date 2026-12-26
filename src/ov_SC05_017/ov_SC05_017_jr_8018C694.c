@@ -101,11 +101,13 @@ void func_8018C7C8(void *a0) {
 }
 
 
-void func_8018C830(void) {
-}
+#define SHARED_FN func_8018C830
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_8018C838(void) {
-}
+#define SHARED_FN func_8018C838
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8018C840(void *a0) {
     D_801E9A58[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -146,8 +148,9 @@ void func_8018C87C(s32 a0) {
 }
 
 
-void func_8018C8E0(void) {
-}
+#define SHARED_FN func_8018C8E0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8018C8E8(s32 *a0)
 {

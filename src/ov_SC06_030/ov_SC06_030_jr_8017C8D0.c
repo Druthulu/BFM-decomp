@@ -200,50 +200,9 @@ void func_8017DB94(s32 a0) {
 extern OtPair_800A651C D_800A651C[];
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
-/* $v0 at exit: result of func_80010A08 or result of AddPrim; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x14C, ov_SC06_030 objdump */
-s32 func_8017DE08(s32 a0)
-{
-    u8 *p;
-    s32 ot;
-    s32 tp;
-
-    ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a;
-
-    p = (u8 *)func_80010A08(0x30);
-    if (p != 0) {
-        tp = GetTPage(0, 1, 0, 0);
-        func_8005A600((s32)p, 0, 0, (u16)tp, 0);
-
-        /* r0,r1,r2,r3 then g0..g3 then b0..b3 -- one load each */
-        *(u8 *)(p + 0x10) = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        *(u8 *)(p + 0x18) = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        *(u8 *)(p + 0x20) = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        *(u8 *)(p + 0x28) = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        *(u8 *)(p + 0x11) = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        *(u8 *)(p + 0x19) = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        *(u8 *)(p + 0x21) = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        *(u8 *)(p + 0x29) = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        *(u8 *)(p + 0x12) = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        *(u8 *)(p + 0x1A) = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        *(u8 *)(p + 0x22) = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        *(u8 *)(p + 0x2A) = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-
-        *(u8 *)(p + 0xF) = 8;      /* tag len  */
-        *(u8 *)(p + 0x13) = 0x3A;  /* code     */
-
-        *(s16 *)(p + 0x14) = -0xA0;  /* x0 */
-        *(s16 *)(p + 0x1C) = 0xA0;   /* x1 */
-        *(s16 *)(p + 0x24) = -0xA0;  /* x2 */
-        *(s16 *)(p + 0x2C) = 0xA0;   /* x3 */
-        *(s16 *)(p + 0x16) = -0x78;  /* y0 */
-        *(s16 *)(p + 0x1E) = -0x78;  /* y1 */
-        *(s16 *)(p + 0x26) = 0x78;   /* y2 */
-        *(s16 *)(p + 0x2E) = 0x78;   /* y3 */
-
-        AddPrim(ot, p + 0xC);
-        AddPrim(ot, p);
-    }
-}
+#define SHARED_FN func_8017DE08
+#include "../shared/ov/cls_2fd7daec62e4.h"
+#undef SHARED_FN
 
 void func_8017DF70(s32 a0) {
     s32 e = ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5E.b;

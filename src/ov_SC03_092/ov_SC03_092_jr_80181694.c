@@ -396,8 +396,9 @@ void func_80182648(s32 a0) {
 }
 
 
-void func_80182724(void) {
-}
+#define SHARED_FN func_80182724
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* func_8018272C — per-frame entity tick:
@@ -636,8 +637,9 @@ void func_80182F90(void *a0) {
 }
 
 
-void func_80183040(void) {
-}
+#define SHARED_FN func_80183040
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* §37 data asm-label alias: the TU already declares
@@ -721,8 +723,9 @@ void func_80183128(void *a0) {
 #undef SHARED_FN
 
 
-void func_80183224(void) {
-}
+#define SHARED_FN func_80183224
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* Declarations copied VERBATIM from src/ov_SC03_014/ov_SC03_014_jr_801848E4.c
@@ -1017,8 +1020,9 @@ void func_80183908(s32 param_1) {
 #undef SHARED_FN
 
 
-void func_80183A08(void) {
-}
+#define SHARED_FN func_80183A08
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     void func_80183A10(void * arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk2.s = 4;
@@ -1610,8 +1614,9 @@ void func_8018478C(void *ent, void *spr, u32 *q, u32 *ot)
 }
 
 
-void func_80184CAC(void) {
-}
+#define SHARED_FN func_80184CAC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 

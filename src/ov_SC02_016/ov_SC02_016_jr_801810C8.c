@@ -534,8 +534,9 @@ void func_80181F54(s32 a0) {
 }
 
 
-void func_80181FB0(void) {
-}
+#define SHARED_FN func_80181FB0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80181FB8(s32 a0) {
     s32 s1;
@@ -975,8 +976,9 @@ void func_80182824(s32 param) {
 }
 
 
-void func_8018286C(void) {
-}
+#define SHARED_FN func_8018286C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80182874(s32 param_1) {
 
@@ -1191,40 +1193,9 @@ void func_80182E70(s32 param_1)
     func_80182FE8(param_1);
 }
 
-void func_80182FE8(s32 param_1) {
-
-    MATRIX m1;
-    SVECTOR svec_in;
-    SVECTOR svec_out;
-    s16 *p;
-
-    *(s32 *)(param_1 + 0x8)  = (s16)guess_EaseToward((s32)*(s16 *)(param_1 + 0x8),  (s32)*(s16 *)(param_1 + 0xC),  4);
-    *(s32 *)(param_1 + 0x10) = (s16)guess_EaseToward((s32)*(s16 *)(param_1 + 0x10), (s32)*(s16 *)(param_1 + 0x14), 4);
-    *(s16 *)(param_1 + 0x18) = func_80012ABC((s32)*(s16 *)(param_1 + 0x18), (s32)*(s16 *)(param_1 + 0x20), 4);
-    *(s16 *)(param_1 + 0x1A) = func_80012ABC((s32)*(s16 *)(param_1 + 0x1A), (s32)*(s16 *)(param_1 + 0x22), 4);
-    *(s16 *)(param_1 + 0x1C) = func_80012ABC((s32)*(s16 *)(param_1 + 0x1C), (s32)*(s16 *)(param_1 + 0x24), 4);
-    *(s16 *)(param_1 + 0x28) = guess_EaseToward((s32)*(s16 *)(param_1 + 0x28), (s32)*(s16 *)(param_1 + 0x2E), 0x10);
-    *(s16 *)(param_1 + 0x2A) = guess_EaseToward((s32)*(s16 *)(param_1 + 0x2A), (s32)*(s16 *)(param_1 + 0x30), 0x10);
-    *(s16 *)(param_1 + 0x2C) = guess_EaseToward((s32)*(s16 *)(param_1 + 0x2C), (s32)*(s16 *)(param_1 + 0x32), 0x10);
-
-    p = &guess_g_CameraFollowPos;
-    *(s32 *)(param_1 + 0x48) = (s32)*(s16 *)(param_1 + 0x28) + (s32)*p;
-    *(s32 *)(param_1 + 0x4C) = (s32)*(s16 *)(param_1 + 0x2A) + (s32)D_80126942;
-    *(s32 *)(param_1 + 0x50) = (s32)*(s16 *)(param_1 + 0x2C) + (s32)D_80126944;
-    RotMatrixZYX(param_1 + 0x18, (s32)&m1);
-
-    m1.t[0] = *(s16 *)(param_1 + 0x28) + *p;
-    m1.t[1] = *(s16 *)(param_1 + 0x2A) + D_80126942;
-    m1.t[2] = *(s16 *)(param_1 + 0x2C) + D_80126944;
-    svec_in.vx = 0;
-    svec_in.vy = 0;
-    svec_in.vz = *(s32 *)(param_1 + 0x10);
-    ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)((s32)&m1, (s32)&svec_in, (s32)&svec_out);
-
-    *(s32 *)(param_1 + 0x3C) = (s32)svec_out.vx;
-    *(s32 *)(param_1 + 0x40) = (s32)svec_out.vy;
-    *(s32 *)(param_1 + 0x44) = (s32)svec_out.vz;
-}
+#define SHARED_FN func_80182FE8
+#include "../shared/ov/cls_23e079374d27.h"
+#undef SHARED_FN
 
 void func_80183194(void *a0) {
     D_801A41D8[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -1320,8 +1291,9 @@ void func_801832F4(void *a0) {
 #undef SHARED_FN
 
 
-void func_801833F0(void) {
-}
+#define SHARED_FN func_801833F0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* Declarations copied VERBATIM from src/ov_SC03_014/ov_SC03_014_jr_801848E4.c

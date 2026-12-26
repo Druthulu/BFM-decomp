@@ -450,8 +450,9 @@ void func_8017DC50(s32 param_1) {
 }
 
 
-void func_8017DCA4(void) {
-}
+#define SHARED_FN func_8017DCA4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017DCAC
 #include "../shared/ov/cls_7996e15fd5d7.h"

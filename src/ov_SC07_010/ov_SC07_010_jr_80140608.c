@@ -463,8 +463,9 @@ void func_80141A60(void)
 
 #include "../shared/ov/func_80141B90.h"
 
-void func_80141C04(void) {
-}
+#define SHARED_FN func_80141C04
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 // @class: struct
@@ -589,11 +590,13 @@ ad50:
 #include "../shared/ov/func_80142778.h"
 
 
-void func_801427DC(void) {
-}
+#define SHARED_FN func_801427DC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_801427E4(void) {
-}
+#define SHARED_FN func_801427E4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 // @class: struct
@@ -715,8 +718,9 @@ void func_80142A80(void)
 #include "../shared/ov/func_80142BB4.h"
 
 
-void func_80142C7C(void) {
-}
+#define SHARED_FN func_80142C7C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80142C84.h"
 
@@ -923,7 +927,7 @@ void func_80143458(s32 param_1)
     ((Unkstruct_80143458_3 *)param_1)->unk2.u = ((Unkstruct_80143458_3 *)param_1)->unk2.u + 1;
 }
 
-extern void guess_AddVelocityToPos(S800D22E4 *a0);
+extern void guess_AddVelocityToPos(S800D22E4 *);
 #include "../shared/ov/func_8014350C.h"
 
 
@@ -1070,14 +1074,17 @@ void func_80143E68(void *a0) {
 }
 
 
-void func_80143EA4(void) {
-}
+#define SHARED_FN func_80143EA4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_80143EAC(void) {
-}
+#define SHARED_FN func_80143EAC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_80143EB4(void) {
-}
+#define SHARED_FN func_80143EB4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80143EBC.h"
 
@@ -1281,8 +1288,9 @@ void func_80144A2C(void *a0) {
 #include "../shared/ov/func_80144A68.h"
 
 
-void func_80144A90(void) {
-}
+#define SHARED_FN func_80144A90
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80144A98.h"
 

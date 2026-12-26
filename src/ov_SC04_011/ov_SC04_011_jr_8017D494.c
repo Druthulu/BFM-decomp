@@ -994,17 +994,9 @@ void func_8017F6D8(s32 arg0) {
 #undef SHARED_FN
 
 
-void func_8017F85C(s32 *a0) {
-    s32 *p;
-
-    a0[1] += a0[4];
-    a0[2] += a0[5];
-    a0[3] += a0[6];
-    p = (s32 *)a0[8];
-    ((RenderHead *)p)->unk10.w.unk10.u += (u16)a0[0x13];
-    ((RenderHead *)p)->unk10.w.unk12.u += (u16)a0[0x14];
-    ((RenderHead *)p)->unk10.w.unk14.u += (u16)a0[0x15];
-}
+#define SHARED_FN func_8017F85C
+#include "../shared/multi/cls_e4c5304f83a7.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017F8D0
@@ -1435,12 +1427,9 @@ void func_80180570(s32 arg0) {
     guess_g_MainCameraRefOffsetTargetZ = CAST_ALIAS(u16, (s32)arg0, 0x10);
 }
 
-void func_801805D8(void)
-{
-  int new_var;
-  ((void (*)(s32, s32)) func_8012AD44)(new_var, 1);
-  new_var = 0x100000;
-}
+#define SHARED_FN func_801805D8
+#include "../shared/multi/cls_7a07049ae88a.h"
+#undef SHARED_FN
 
     void func_801805F8(s32 param_1) {
         func_8018637C(param_1, &D_801DEC6C);
@@ -5917,12 +5906,13 @@ default_case:
 }
 
 
-void func_801873D0(void) {
-}
+#define SHARED_FN func_801873D0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_801873D8(s32 arg0) {
-    func_8012AD44((s32 *)arg0, 3);
-}
+#define SHARED_FN func_801873D8
+#include "../shared/multi/cls_d46924f56257.h"
+#undef SHARED_FN
 
 
 #include "common.h"
@@ -5996,16 +5986,9 @@ void func_80187574(void *param_1)
 
 
 
-void func_801875D8(void* a0, s32 a1, s32 a2)
-{
-    u16 buf[4];
-
-    buf[2] = 0x10;
-    buf[0] = a1;
-    buf[1] = a2;
-    buf[3] = 1;
-    StoreImage((s32)&buf, (void *)a0);
-}
+#define SHARED_FN func_801875D8
+#include "../shared/multi/cls_e5a0e95c5345.h"
+#undef SHARED_FN
 
 
 #include "common.h"
@@ -7687,14 +7670,9 @@ void func_8018A3F0(void *a0) {
 }
 
 
-void func_8018A42C(void *a0, void *a1) {
-    ((Unkstruct_80126B58 *)a0)->unk4.i.hi.s = *(u16 *)((s32)a1 + 0x0);
-    ((Unkstruct_80126B58 *)a0)->unk8.i.hi.s = *(u16 *)((s32)a1 + 0x2);
-    ((Unkstruct_80126B58 *)a0)->unkC.i.hi.s = *(u16 *)((s32)a1 + 0x4);
-    ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.w.unk10.u = *(u16 *)((s32)a1 + 0x6);
-    ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.w.unk12.u = *(u16 *)((s32)a1 + 0x8);
-    ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.w.unk14.u = *(u16 *)((s32)a1 + 0xA);
-}
+#define SHARED_FN func_8018A42C
+#include "../shared/ov/cls_3af14b357f27.h"
+#undef SHARED_FN
 
 
 void func_8018A47C(void *a0) {
@@ -9246,8 +9224,9 @@ void func_8018C838(s32 arg0) {
 }
 
 
-void func_8018C8CC(void) {
-}
+#define SHARED_FN func_8018C8CC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8018C8D4(void *a0)
 {
@@ -9301,8 +9280,9 @@ void func_8018C94C(void *a0) {
 }
 
 
-void func_8018C9FC(void) {
-}
+#define SHARED_FN func_8018C9FC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "common.h"
 
@@ -9406,8 +9386,9 @@ void func_8018CB68(s32 arg0) {
 }
 
 
-void func_8018CC1C(void) {
-}
+#define SHARED_FN func_8018CC1C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "common.h"
 
@@ -9766,8 +9747,9 @@ void func_8018D554(s32 a0) {
 }
 
 
-void func_8018D5D0(void) {
-}
+#define SHARED_FN func_8018D5D0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "common.h"
 
@@ -9963,8 +9945,9 @@ void func_8018DA64(void *a0, void *a1, SVECTOR_8018DA64 *a2, s32 *a3, SVECTOR_80
 }
 
 
-void func_8018DBE8(void) {
-}
+#define SHARED_FN func_8018DBE8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "common.h"
 
@@ -11409,9 +11392,9 @@ void func_8018FC00(void) {
     } while (i < 4);
 }
 
-    void func_8018FC58(void *a0) {
-        ((void (*)(s32, s32, s32, s32))guess_SpawnSmallObjectAtOrigin)(0x28, 0, a0, 0);
-    }
+#define SHARED_FN func_8018FC58
+#include "../shared/ov/cls_f9e9ba7876c4.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8018FC84
 #include "../shared/ov/cls_5cdf578fa304.h"

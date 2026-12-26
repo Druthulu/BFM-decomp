@@ -282,8 +282,9 @@ void func_8017D5B4(s32 a0) {
 }
 
 
-void func_8017D618(void) {
-}
+#define SHARED_FN func_8017D618
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017D620(void *arg0) {
     ((void (*)(void *, void *))func_80178CBC)(arg0, &D_80185CA4);
@@ -632,9 +633,9 @@ void func_8017DE58(void *arg0) {
     ((void (*)(void *))func_80178970)(arg0);
 }
 
-    void func_8017E00C(void *arg0) {
-        ((void (*)(void *, int))func_8012AD44)(arg0, 0x3);
-    }
+#define SHARED_FN func_8017E00C
+#include "../shared/multi/cls_d46924f56257.h"
+#undef SHARED_FN
 
 
 
@@ -1083,8 +1084,9 @@ void func_8017E910(void *ent, void *spr, u32 *q, u32 *ot)
 }
 
 
-void func_8017EE30(void) {
-}
+#define SHARED_FN func_8017EE30
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017EE38(s32 a0)
 {
@@ -1351,43 +1353,9 @@ void func_8017F6B0(void *arg0) {
 
 extern Blk20 D_800AE620;
 
-s32 func_8017F6F4(s32 a0)
-{
-    s16 *s1;
-    s16 rv[4];
-    s16 vec[4];
-    Blk20 m;
-    s16 out[4];
-
-    s1 = (s16 *)guess_SpawnActorNoArg(0x239, a0);
-    if (s1 != 0) {
-        m = D_800AE620;
-
-        vec[2] = 0x1800;
-        vec[1] = 0x1800;
-        vec[0] = 0x1800;
-
-        RotMatrixY(*(s16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x12), &m);
-
-        func_80020F34((s32)&m, (s32)vec);
-
-        SetRotMatrix(&m);
-
-        SetTransMatrix((void *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x34));
-
-        rv[1] = -0x200;
-        rv[0] = 0;
-        rv[2] = -0x48;
-        RotTransSV(rv, rv, out);
-
-        CAST_ALIAS(u16, (u8 *)s1, 0x6) = *(u16 *)&rv[0];
-        CAST_ALIAS(u16, (u8 *)s1, 0xA) = *(u16 *)&rv[1];
-        ((Unkstruct_801202A0 *)s1)->unkC.i.hi.u = *(u16 *)&rv[2];
-
-        ((Unkstruct_801202A0 *)a0)->unkCC.val = (s32)s1;
-    }
-    return s1;
-}
+#define SHARED_FN func_8017F6F4
+#include "../shared/ov/cls_03b488b0bf60.h"
+#undef SHARED_FN
 
 void func_8017F81C(s32 arg0) {
     ((void (*)(s32, s32))guess_StartActorSequence_2)(arg0, &D_80197974);
@@ -1734,16 +1702,9 @@ void func_8018018C(void *a0)
     }
 }
 
-void func_801801EC(s32 a0, s32 a1) {
-    if ((((Unkstruct_801202A0 *)a1)->unk5C.h.unk5C.u & 0x8000) != 0) {
-        if (CAST_WIDTH(u16, a1, 0x5E) != 0x1D) {
-            ((Unkstruct_801202A0 *)a1)->unk5C.h.unk5C.u = ((Unkstruct_801202A0 *)a1)->unk5C.h.unk5C.u | 1;
-            ((Unkstruct_801202A0 *)a1)->unk5C.h.unk60.s = 0xa;
-            ((Unkstruct_801202A0 *)a1)->unk5C.h.unk62 = func_8012B6D4((s16 *)(a1 + 4), (s16 *)(a0 + 4));
-            CAST_WIDTH(u16, a1, 0x5E) = 0x1D;
-        }
-    }
-}
+#define SHARED_FN func_801801EC
+#include "../shared/ov/cls_ebc2bc418f61.h"
+#undef SHARED_FN
 
 void func_8018025C(s32 param_1) {
     s32 iVar1;
@@ -2039,10 +2000,9 @@ void func_80180A78(s32 param_1) {
     }
 }
 
-    void func_80180B10(s32 param_1) {
-        guess_ClearVelocityAndSetGravity(param_1);
-        ((s32 (*)(s32, s32))func_8012AD44)(param_1, 1);
-    }
+#define SHARED_FN func_80180B10
+#include "../shared/ov/cls_87c28dc4d988.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80180B44
 #include "../shared/ov/cls_78a8c6a24f9f.h"
@@ -2126,42 +2086,18 @@ s32 func_80180D50(s32 arg0) {
 }
 
 
-s32 func_80180E34(s32 a0, s32 a1, u16 a2) {
-    s32 d = ((Unkstruct_80126B58 *)((s32)a1 - 4))->unk4.i.hi.s - CAST_SIGN(s16, a0, 6);
-    if (d < 0) d = -d;
-    if (a2 < d) return 0;
-    d = ((Unkstruct_80126B58 *)((s32)a1 - 4))->unkC.i.hi.s - CAST_SIGN(s16, a0, 0xE);
-    if (d < 0) d = -d;
-    return !(a2 < d);
-}
+#define SHARED_FN func_80180E34
+#include "../shared/ov/cls_5f7b60c41051.h"
+#undef SHARED_FN
 
 
 
 extern MATRIX aAE620_80180E8C[1] __asm__("D_800AE620");
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
-void func_80180E8C(u8 *a0)
-{
-    Vec_80180E8C out;
-    Vec_80180E8C sv;
-    MATRIX m;
-    s16 r;
-    s32 ang;
-    s32 t;
-
-    m = aAE620_80180E8C[0];
-    ang = CAST_SIGN(s16, *(u32 *)(a0 + 0x20), 0x18);
-    sv.vx = sv.vy = 0;
-    t = (ang * 9) >> 9;
-    sv.vz = -t;
-    r = func_8012B8A4(a0);
-    RotMatrixY(r, &m);
-    ApplyMatrixSV(&m, &sv, &out);
-    out.vx += ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
-    out.vy += ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - t;
-    out.vz += ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
-    guess_SetPlayerHit(1, 0x4002, 0, 0x14, (s32)&out, (s32)&guess_g_BoxHitNormalX);
-}
+#define SHARED_FN func_80180E8C
+#include "../shared/ov/cls_258b42413985.h"
+#undef SHARED_FN
 
 
 
@@ -2361,8 +2297,9 @@ void func_80181398(s32 param_1) {
 }
 
 
-void func_8018144C(void) {
-}
+#define SHARED_FN func_8018144C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80181454(s32 a0) {
     s16 field_a;
@@ -2609,7 +2546,9 @@ void func_8018199C(void *a0) {
 #undef SHARED_FN
 
 
-#include "../shared/ov/func_80181A98__76785405.h"
+#define SHARED_FN func_80181A98
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* Declarations copied VERBATIM from src/ov_SC03_014/ov_SC03_014_jr_801848E4.c

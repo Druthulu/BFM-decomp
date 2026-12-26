@@ -538,8 +538,9 @@ void func_80184E18(s32 a0) {
 }
 
 
-void func_80184E7C(void) {
-}
+#define SHARED_FN func_80184E7C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80184E84(s32 *a0)
 {
@@ -576,19 +577,13 @@ void *a0;
 #include "../shared/ov/cls_c230e1f7e336.h"
 #undef SHARED_FN
 
-    void func_80184FD0(void *arg0) {
-        s32 *p = CAST_SIGN(s32 *, (char *)arg0, 0x20);
-        ((Unkstruct_801202A0 *)arg0)->unk2.s = 2;
-        CAST_ALIAS(s16, (char *)p, 0x12) = -0x600;
-        guess_UpdateActorModelMatrix((s32)arg0);
-    }
+#define SHARED_FN func_80184FD0
+#include "../shared/ov/cls_2f5d706d3024.h"
+#undef SHARED_FN
 
-void func_80185000(void *arg0) {
-    s32 *p = CAST_SIGN(s32 *, (char *)arg0, 0x20);
-    ((Unkstruct_801202A0 *)arg0)->unk2.s = 4;
-    ((Unkstruct_8001C9D0 *)p)->head.unk10.w.unk12.u = 0x600;
-    guess_UpdateActorModelMatrix((s32)arg0);
-}
+#define SHARED_FN func_80185000
+#include "../shared/ov/cls_1e4b7e74954a.h"
+#undef SHARED_FN
 
 extern s32 guess_TestGameFlag(s32 arg);
 
@@ -795,11 +790,13 @@ void func_80185438(void *a0) {
 }
 
 
-void func_801854A0(void) {
-}
+#define SHARED_FN func_801854A0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_801854A8(void) {
-}
+#define SHARED_FN func_801854A8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 

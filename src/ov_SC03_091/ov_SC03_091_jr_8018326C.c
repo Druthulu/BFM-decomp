@@ -392,8 +392,9 @@ void func_80184220(s32 a0) {
 }
 
 
-void func_801842FC(void *arg0) {
-}
+#define SHARED_FN func_801842FC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* func_80184304 — per-frame entity tick:
@@ -631,8 +632,9 @@ void func_80184A98(s32 a0, s32 a1)
 #undef SHARED_FN
 
 
-void func_80184B6C(void *arg0) {
-}
+#define SHARED_FN func_80184B6C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80184B74(void *a0) {
 
@@ -727,7 +729,7 @@ void func_80184D6C(s32 a0)
     guess_SetForwardVelocity(a0, ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_089_80183FF0.unkE0);
     func_8012CBF4(a0);
     if (guess_TickWaitTimer(a0)) {
-        if (KR_AS(s32, func_801858AC)(a0) != 1) {
+        if (func_801858AC(a0) != 1) {
             if (func_80185800(a0) == 1) {
                 if (((s32 (*)(s32))func_8012BE54)(a0) <= 0x8000) {
                     ((Unkstruct_801202A0 *)a0)->unk2.s = 8;
@@ -748,7 +750,7 @@ void func_80184D6C(s32 a0)
 void func_80184F08(param_1)
 s32 param_1;
 {
-    if (((s32 (*)(s32))func_8012BE54)(param_1) <= 0x40000 && D_80126CBA == 0 && KR_AS(s32, func_801858AC)(param_1) == 0) {
+    if (((s32 (*)(s32))func_8012BE54)(param_1) <= 0x40000 && D_80126CBA == 0 && func_801858AC(param_1) == 0) {
         *(s16 *)(param_1 + 2) = 5;
     }
 }
@@ -1090,7 +1092,7 @@ s32 * func_80185730(s32 *a0, s32 a1, s32 a2)
 
     q = &D_80126CBA;
     if (*q == 0) {
-        if (KR_AS(s32, func_801858AC)(a1)) {
+        if (func_801858AC(a1)) {
             p = (u16 *)(a1 + 0x88);
             ((Unkstruct_801202A0 *)a1)->blkDC.f.unkDC.val = 1;
         } else {
@@ -1127,9 +1129,9 @@ s32 * func_80185730(s32 *a0, s32 a1, s32 a2)
 #include "../shared/ov/cls_e050f0dc9442.h"
 #undef SHARED_FN
 
-    s32 func_801858AC(void) {
-        return (D_80078EC1 ^ 0x15) == 0;
-    }
+#define SHARED_FN func_801858AC
+#include "../shared/ov/cls_163a3ca9b6f8.h"
+#undef SHARED_FN
 
 void func_801858C4(void *a0) {
     D_801A605C[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -1258,12 +1260,9 @@ void func_80185C1C(void *a0) {
     }
 }
 
-    void func_80185CC8(s32 param_1) {
-        s32 iVar1;
-        iVar1 = ((Unkstruct_801202A0 *)param_1)->unkCC.val;
-        ((void (*)(s32 *, s32))guess_ZeroMemory)((s32 *)iVar1, 0x38);
-        ((void (*)(s32))guess_FreeActor)(param_1);
-    }
+#define SHARED_FN func_80185CC8
+#include "../shared/ov/cls_46abbb513362.h"
+#undef SHARED_FN
 
     void func_80185D00(s32 arg0) {
         ((void (*)(void *, s32, s32, s32))func_8012D5E4)((void *)arg0, &D_801A6074, (s32)&D_801A6074 + 0x8, 0x5);
@@ -1379,11 +1378,9 @@ void func_80185D2C(s32 param_1)
 #undef SHARED_FN
 
 
-void func_80186040(s32 arg0) {
-        if (arg0 != 0) {
-            ((Unkstruct_8018028C *)arg0)->head.unk4.s |= 0x80000000;
-        }
-    }
+#define SHARED_FN func_80186040
+#include "../shared/ov/cls_ad7f692270b1.h"
+#undef SHARED_FN
 
 
 void func_80186060(s32 a0)
@@ -2856,8 +2853,9 @@ void func_80188660(s32 a0) {
 }
 
 
-void func_80188850(void) {
-}
+#define SHARED_FN func_80188850
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80188858
 #include "../shared/ov/cls_5b02b43a4a05.h"

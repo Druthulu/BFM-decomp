@@ -40,8 +40,9 @@ void func_800CAF38(void *a0) {
 }
 
 
-void func_800CAF8C(void) {
-}
+#define SHARED_FN func_800CAF8C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_800CAF94(Unkstruct_8011D030 *arg0) {
 

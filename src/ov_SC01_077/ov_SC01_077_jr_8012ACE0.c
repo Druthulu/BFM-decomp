@@ -391,7 +391,9 @@ s32 func_8012C890(s32 a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2) {
 
 #include "../shared/ov/func_8012D38C.h"
 
-#include "../shared/ov/func_8012D3AC.h"
+#define SHARED_FN func_8012D3AC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8012D3B4.h"
 
@@ -403,7 +405,9 @@ s32 func_8012C890(s32 a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2) {
 #include "../shared/ov/func_8012D4B4.h"
 
 
-#include "../shared/ov/func_8012D5DC.h"
+#define SHARED_FN func_8012D5DC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8012D5E4.h"
 
@@ -517,7 +521,9 @@ s32 func_8012DE2C(s32 a0) {
 
 #include "../shared/ov/func_8012DFBC.h"
 
-#include "../shared/ov/func_8012DFCC.h"
+#define SHARED_FN func_8012DFCC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8012DFD4.h"
 
@@ -532,7 +538,9 @@ s32 func_8012DE2C(s32 a0) {
 #include "../shared/ov/cls_98ab17e54d84.h"
 #undef SHARED_FN
 
-#include "../shared/ov/func_8012E284.h"
+#define SHARED_FN func_8012E284
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 // @class: struct
 // @stuck: none — MATCH (modeled on DEFINE_func_8012D3B4 sibling idiom: (s8*)&D_800A651C + (u16)guess_g_DoubleBufferIndex*0x14)
@@ -831,25 +839,7 @@ void func_8012E9C0(int param_1)
  * The declarations below are now BYTE-IDENTICAL to the canonical ones and every
  * use is cast to the pointer-taking shape at the call site, which is codegen-neutral
  * (same argument registers, same widths). match_one still prints MATCH. */
-extern void RotTransSV(s32 a0, s32 a1, void *a2);
-extern void func_80015954(SVECTOR *a0, s32 a1);
-
-static inline void tail_8012F274(s32 *in, s32 e) {
-    s32 out[2];
-    s32 flag[2];
-    ((void (*)(s32 *, s32 *, s32 *))RotTransSV)(in, out, flag);
-    ((void (*)(s32 *, s32))func_80015954)(out, e);
-}
-
-void func_8012F274(s32 a0, s32 a1) {
-    s32 v[2];
-    s32 p;
-    guess_CopyVec3HighHalves(a1, v);
-    p = *(s32 *)(a0 + 0x20) + 0x34;
-    SetRotMatrix((void *)p);
-    SetTransMatrix((void *)p);
-    tail_8012F274(v, a1);
-}
+#include "../shared/ov/func_8012F274.h"
 
 
 #include "../shared/ov/func_8012F2E8.h"
@@ -1752,7 +1742,9 @@ void func_80131E00(Unkstruct_801202A0 *a0, s32 a1) {
 
 #include "../shared/ov/func_80131E7C.h"
 
-#include "../shared/ov/func_80131EE4.h"
+#define SHARED_FN func_80131EE4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 extern void (*D_80187044[])(void);
 
@@ -1804,7 +1796,9 @@ void func_80132018(int param_1)
 }
 
 
-#include "../shared/ov/func_801320D0.h"
+#define SHARED_FN func_801320D0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
@@ -1918,7 +1912,9 @@ void func_8013221C(int param_1)
 #include "../shared/ov/func_801325B8.h"
 
 
-#include "../shared/ov/func_8013277C.h"
+#define SHARED_FN func_8013277C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80132784.h"

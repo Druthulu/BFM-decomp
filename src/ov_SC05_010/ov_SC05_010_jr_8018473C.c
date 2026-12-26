@@ -648,8 +648,9 @@ void func_80185570(s32 arg0) {
 }
 
 
-void func_80185684(void) {
-}
+#define SHARED_FN func_80185684
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 extern void (*D_80188CCC)(void);
 
@@ -896,8 +897,9 @@ void func_80185C80(s32 a0) {
 }
 
 
-void func_80185CF8(void) {
-}
+#define SHARED_FN func_80185CF8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80185D00(s32 a0) {
     extern void (*D_80188CCC)(void);
@@ -1404,8 +1406,9 @@ void func_80186C44(s32 a0)
 }
 
 
-void func_80186D38(void) {
-}
+#define SHARED_FN func_80186D38
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* ---- externs ------------------------------------------------------------ */
@@ -1867,9 +1870,9 @@ void func_80187B28(void) {
     } while (i < 4);
 }
 
-    void func_80187B80(void *arg0) {
-        ((void (*)(s32, s32, s32, s32))guess_SpawnSmallObjectAtOrigin)(0x28, 0, arg0, 0);
-    }
+#define SHARED_FN func_80187B80
+#include "../shared/ov/cls_f9e9ba7876c4.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80187BAC
 #include "../shared/ov/cls_5cdf578fa304.h"

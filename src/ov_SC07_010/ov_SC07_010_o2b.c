@@ -976,7 +976,6 @@ loop:
 
 void func_8013EB7C(void) {
 
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
     extern short guess_g_MenuCategory[0]; // Names ledger: config/names.tsv guess_g_MenuCategory
     extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
@@ -1043,7 +1042,6 @@ void func_8013EB7C(void) {
 /* $v0 at exit: addiu $v0, $v1, 0x1 at ov_SC07_010:0x8013EEF4 or addiu $v0, $v0, 0x1 at ov_SC07_010:0x8013EF6C; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x164, ov_SC07_010 objdump */
 s32 func_8013EE10() {
 
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern s16 D_8018333A[0];
     extern unsigned char D_8018333C[0];
     extern E4 guess_g_MenuPanelSlideStep[]; // Names ledger: config/names.tsv guess_g_MenuPanelSlideStep
@@ -1090,7 +1088,6 @@ void func_8013EF88(void)
 {
 
     extern u16 guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
-    extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern E4 guess_g_MenuPanelSlideStep[]; // Names ledger: config/names.tsv guess_g_MenuPanelSlideStep
     extern u16 D_80115124; extern s16 aD80115124_s __asm__("D_80115124");
     extern s16 D_8018333A[0];

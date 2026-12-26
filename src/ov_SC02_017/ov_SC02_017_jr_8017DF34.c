@@ -612,8 +612,9 @@ void *a0;
 }
 
 
-void func_8017F63C(void *arg0) {
-}
+#define SHARED_FN func_8017F63C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017F644(void) {
 
@@ -841,8 +842,9 @@ common:
 }
 
 
-void func_8017FC84(void) {
-}
+#define SHARED_FN func_8017FC84
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     void func_8017FC8C(void * arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk2.s = 3;
@@ -1868,8 +1870,9 @@ void func_801819B0(s32 s0)
 }
 
 
-void func_80181A54(void) {
-}
+#define SHARED_FN func_80181A54
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80181A5C(void *a0) {
     D_8018E534[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -2144,8 +2147,9 @@ void func_801822DC(s32 arg0) {
 }
 
 
-void func_80182354(void) {
-}
+#define SHARED_FN func_80182354
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8018235C(void *a0) {
     D_8018E5DC[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -2166,8 +2170,9 @@ void func_80182398(s32 arg0) {
 }
 
 
-void func_80182414(void *arg0) {
-}
+#define SHARED_FN func_80182414
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 // @class: struct
@@ -2248,8 +2253,9 @@ void func_801825F4(s32 arg0) {
 }
 
 
-void func_80182670(void *arg0) {
-}
+#define SHARED_FN func_80182670
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 // @class: struct
@@ -3262,8 +3268,9 @@ void func_80184474(s32 param_1)
 }
 
 
-void func_80184510(void) {
-}
+#define SHARED_FN func_80184510
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "common.h"
 
@@ -4664,12 +4671,9 @@ void func_80186B7C(s32 a0) {
         ((void (*)(s32, s32))guess_StartActorSequence)((int)arg0, (int)&D_801E1A04);
     }
 
-void func_80186BF0(s32 a0, s32 a1, s32 a2, s32 a3) {
-    ((Unkstruct_801202A0 *)a0)->unk34.u = a1;
-    ((Unkstruct_801202A0 *)a0)->unk2.s = 4;
-    guess_StartActorSequence(a0, (void *)a3);
-    ((Unkstruct_801202A0 *)a0)->unk1C.s = a2;
-}
+#define SHARED_FN func_80186BF0
+#include "../shared/ov/cls_50cf54f9c5dd.h"
+#undef SHARED_FN
 
 void func_80186C38(int param_1, int param_2) {
     ((int (*)(int, int *, int *, int))func_8012D5E4)(param_1, &D_801D61B0, &D_801D61B0 + 8, param_2);

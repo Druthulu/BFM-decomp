@@ -664,8 +664,9 @@ void func_8017D634(s32 param_1)
 }
 
 
-void func_8017D6CC(void) {
-}
+#define SHARED_FN func_8017D6CC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017D6D4(void) {
 
@@ -1046,8 +1047,9 @@ void func_8017E504(void *a0) {
 }
 
 
-void func_8017E54C(void) {
-}
+#define SHARED_FN func_8017E54C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 s32 func_8017E554(s32 arg0) {
     if (arg0 == 10) {

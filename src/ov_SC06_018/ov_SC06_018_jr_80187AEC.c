@@ -2745,8 +2745,9 @@ void func_8018C3F8(void)
 #undef SHARED_FN
 
 
-void func_8018C884(void) {
-}
+#define SHARED_FN func_8018C884
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 extern u16 guess_g_PlayerPosX[0]; // Names ledger: config/names.tsv guess_g_PlayerPosX
 

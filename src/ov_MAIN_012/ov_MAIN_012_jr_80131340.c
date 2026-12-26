@@ -477,8 +477,9 @@ void func_80131E00(Unkstruct_801202A0 *a0, s32 a1) {
 #include "../shared/ov/func_80131E7C.h"
 
 
-void func_80131EE4(void) {
-}
+#define SHARED_FN func_80131EE4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 
@@ -547,8 +548,9 @@ void func_80132018(Unkstruct_801202A0 *param_1)
 }
 
 
-void func_801320D0(void) {
-}
+#define SHARED_FN func_801320D0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 // @class: plumbing
@@ -647,8 +649,9 @@ void func_8013221C(Unkstruct_801202A0 *param_1)
 #include "../shared/ov/func_801325B8.h"
 
 
-void func_8013277C(void) {
-}
+#define SHARED_FN func_8013277C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80132784.h"
 

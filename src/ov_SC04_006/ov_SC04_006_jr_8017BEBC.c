@@ -698,8 +698,9 @@ void func_8017E0B0(void *a0) {
 #undef SHARED_FN
 
 
-void func_8017E1AC(void) {
-}
+#define SHARED_FN func_8017E1AC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* Declarations copied VERBATIM from src/ov_SC03_014/ov_SC03_014_jr_801848E4.c
@@ -1149,8 +1150,9 @@ void func_8017ED40(s32 a0) {
 #undef SHARED_FN
 
 
-void func_8017EDEC(void) {
-}
+#define SHARED_FN func_8017EDEC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 void func_8017EDF4(s32 param_1) {

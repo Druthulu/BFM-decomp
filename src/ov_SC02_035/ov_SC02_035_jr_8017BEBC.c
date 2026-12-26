@@ -883,8 +883,9 @@ void func_8017ECE8(s32 a0) {
 }
 
 
-void func_8017EDC4(void) {
-}
+#define SHARED_FN func_8017EDC4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* func_8017EDCC — per-frame entity tick:
@@ -3196,8 +3197,9 @@ void func_80182C94(s32 a0) {
 }
 
 
-void func_80182CEC(void) {
-}
+#define SHARED_FN func_80182CEC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 void func_80182CF4(s32 entity) {
@@ -3447,7 +3449,7 @@ void func_801834BC(s32 a0) {
     if ((CAST_SIGN(u16, a0, 0x70) & 2) == 0) {
         if (guess_TickWaitTimer(a0)) {
             if (((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC02_035_80183258.unkE0 == 0) {
-                if (((s32 (*)(s32))func_80183F14)(a0)) {
+                if (func_80183F14(a0)) {
                     if (CAST_SIGN(u16, a0, 0x70) & 1) {
                         ((Unkstruct_801202A0 *)a0)->unk1C.s = rand() % 0x708 + 0xE10;
                     } else {
@@ -3748,9 +3750,9 @@ void func_80183E68(s32 *a0, s32 a1, s32 a2) {
     __asm__ __volatile__("" : : "r" (rv));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-copy-pref
 }
 
-    s32 func_80183F14(void) {
-        return (D_80078EC1 ^ 0x15) == 0;
-    }
+#define SHARED_FN func_80183F14
+#include "../shared/ov/cls_163a3ca9b6f8.h"
+#undef SHARED_FN
 
 
 #include "common.h"

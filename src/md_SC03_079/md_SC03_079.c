@@ -81,8 +81,9 @@ void func_801EF748(void *arg0) {
 }
 
 
-void func_801EF7A0(void) {
-}
+#define SHARED_FN func_801EF7A0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 
@@ -115,8 +116,9 @@ void func_801EF804(u32 arg0) {
 }
 
 
-void func_801EF86C(void) {
-}
+#define SHARED_FN func_801EF86C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_801EF874(void) {
 

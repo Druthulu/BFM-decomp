@@ -1161,6 +1161,7 @@ extern void func_8015E588(void);
 extern void func_8015E8E8(s32 *);
 extern s32 func_8015EE08(Unkstruct_80126B58 *);
 extern void func_8015EE7C(s32);
+extern void func_8015F00C(s32 *);
 extern void func_8015F324(s32 *);
 extern s32 func_8015F7D4(s32);
 extern void func_8015FAAC(s32 *);

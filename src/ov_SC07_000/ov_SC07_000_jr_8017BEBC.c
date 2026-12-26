@@ -628,12 +628,9 @@ void func_8017DF94(s32 arg0, s16 *arg1, s32 arg2) {
 #include "../shared/ov/cls_579860921447.h"
 #undef SHARED_FN
 
-void func_8017DFFC(void *arg0)
-{
-  int new_var;
-  ((void (*)(s32, s32)) func_8012AD44)(new_var, 2);
-  new_var = 0x51AB;
-}
+#define SHARED_FN func_8017DFFC
+#include "../shared/multi/cls_1fd8f71f4aed.h"
+#undef SHARED_FN
 
 s32 func_8017E01C(s32 arg0) {
     return (s32)guess_SpawnActorNoArg(0x38D, arg0);
@@ -1040,5 +1037,6 @@ void func_8017EC00(s32 a0) {
 }
 
 
-void func_8017ECAC(void *arg0) {
-}
+#define SHARED_FN func_8017ECAC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN

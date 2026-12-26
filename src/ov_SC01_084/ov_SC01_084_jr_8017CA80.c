@@ -447,9 +447,9 @@ void func_8017E4E4(s32 arg0)
     ((void (*)())func_80175414)();
 }
 
-void func_8017E524(void *a0) {
-    D_8018A48C[((Unkstruct_80172CA0 *)a0)->unk214.u]();
-}
+#define SHARED_FN func_8017E524
+#include "../shared/ov/cls_5b6363ea4d63.h"
+#undef SHARED_FN
 
     void func_8017E560(u8 *a0) {
         u8 *p = a0;
@@ -491,8 +491,9 @@ void func_8017E6A8(s32 a0)
 }
 
 
-void func_8017E704(void) {
-}
+#define SHARED_FN func_8017E704
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     void func_8017E70C(void) {
         ((void (*)(s32, s32))func_8016EDEC)((s32)&func_8017E734, 0x5000000);
@@ -572,12 +573,9 @@ void func_8017E94C(u8 *a0) {
     }
 }
 
-void func_8017E9F8(u8 *a0) {
-    if (guess_GetTextWindowResult(((Unkstruct_80126B58 *)a0)->unk198) != 0) {
-        guess_CloseTextWindow(((Unkstruct_80126B58 *)a0)->unk198);
-        ((Unkstruct_80126B58 *)a0)->unk214.u = ((Unkstruct_80126B58 *)a0)->unk214.u + 1;
-    }
-}
+#define SHARED_FN func_8017E9F8
+#include "../shared/multi/cls_ebc6c5b4bc44.h"
+#undef SHARED_FN
 
 void func_8017EA4C(s32 param_1) {
     func_80175414(param_1);
@@ -1010,8 +1008,9 @@ void func_8017F474(void *a0) {
     }
 
 
-void func_8017F558(void) {
-}
+#define SHARED_FN func_8017F558
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017F560(void *a0) {
     s32 v0;

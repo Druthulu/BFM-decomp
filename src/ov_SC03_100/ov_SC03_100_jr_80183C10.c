@@ -118,8 +118,9 @@ void func_80183F64(void *a0) {
 }
 
 
-void func_80184014(void) {
-}
+#define SHARED_FN func_80184014
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* §37 data asm-label alias: the TU already declares
@@ -203,8 +204,9 @@ void func_801840FC(void *a0) {
 #undef SHARED_FN
 
 
-void func_801841F8(void) {
-}
+#define SHARED_FN func_801841F8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* Declarations copied VERBATIM from src/ov_SC03_014/ov_SC03_014_jr_801848E4.c

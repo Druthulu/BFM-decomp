@@ -1582,8 +1582,9 @@ void func_80184CE8(s32 a0) {
 }
 
 
-void func_80184D88(void) {
-}
+#define SHARED_FN func_80184D88
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80184D90(void *a0) {
     s32 v0;
@@ -1795,8 +1796,9 @@ void func_80185348(s32 param_1) {
 }
 
 
-void func_801853C4(void) {
-}
+#define SHARED_FN func_801853C4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_801853CC(s32 param_1) {
     s32 v0;

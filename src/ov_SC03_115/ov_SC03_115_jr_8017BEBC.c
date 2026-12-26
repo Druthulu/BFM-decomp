@@ -12,7 +12,7 @@ typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern u8 D_80078EC1[];
+extern u8 D_80078EC1;
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8();
@@ -520,8 +520,9 @@ void func_8017D234(void *a0) {
 }
 
 
-void func_8017D2B4(void) {
-}
+#define SHARED_FN func_8017D2B4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017D2BC(void) {
 
@@ -673,8 +674,9 @@ void func_8017D7CC(s32 a0) {
 }
 
 
-void func_8017D8C0(void) {
-}
+#define SHARED_FN func_8017D8C0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017D8C8(s32 a0) {
 
@@ -1573,7 +1575,7 @@ void func_8017F2B0(s32 a0) {
     if ((CAST_SIGN(u16, a0, 0x70) & 2) == 0) {
         if (guess_TickWaitTimer(a0)) {
             if (((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC02_035_80183258.unkE0 == 0) {
-                if (((s32 (*)(s32))func_8017FD08)(a0)) {
+                if (func_8017FD08(a0)) {
                     if (CAST_SIGN(u16, a0, 0x70) & 1) {
                         ((Unkstruct_801202A0 *)a0)->unk1C.s = rand() % 0x708 + 0xE10;
                     } else {
@@ -1863,10 +1865,10 @@ s32 *func_8017FC5C(s32 *a0, s32 a1, s32 a2) {
 }
 
 
-extern u8 D_80078EC1[0];
-    s32 func_8017FD08(void) {
-        return D_80078EC1[0] == 0x15;
-    }
+extern u8 D_80078EC1;
+#define SHARED_FN func_8017FD08
+#include "../shared/ov/cls_163a3ca9b6f8.h"
+#undef SHARED_FN
 
 /* The `register ... __asm__("$4")` pin on the FIRST call argument is load-bearing.
  * The target sets $a0 = 0x6FE in the ENTRY block (dbr steals it into the `bnez`

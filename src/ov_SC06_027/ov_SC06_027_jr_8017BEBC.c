@@ -265,51 +265,10 @@ extern OtPair_800A651C D_800A651C[];
  *    happens to hold). A zero-byte __asm__ re-tie also creates the live range but plants
  *    an APP block that eats the 9th load's delay slot -> 4 residual instructions.
  */
-void func_8017D3A0(s32 a0)
-{
-    u8 *p;
-    s32 ot;
-    s32 tp;
-    register s32 c1 __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B tus10) wall:lreg-priority
+#define SHARED_FN func_8017D3A0
+#include "../shared/ov/cls_2fd7daec62e4.h"
+#undef SHARED_FN
 
-    ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a;
-
-    p = (u8 *)func_80010A08(0x30);
-    if (p != 0) {
-        tp = GetTPage(0, 1, 0, 0);
-        func_8005A600((s32)p, 0, 0, (u16)tp, 0);
-
-        /* r0,r1,r2,r3 then g0..g3 then b0..b3 -- one load each */
-        ((Unkstruct_801813E8_2 *)p)->unk10 = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        ((Unkstruct_801813E8_2 *)p)->unk18 = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        ((Unkstruct_801813E8_2 *)p)->unk20 = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        ((Unkstruct_801813E8_2 *)p)->unk28 = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        ((Unkstruct_801813E8_2 *)p)->unk11 = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        ((Unkstruct_801813E8_2 *)p)->unk19 = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        ((Unkstruct_801813E8_2 *)p)->unk21 = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        ((Unkstruct_801813E8_2 *)p)->unk29 = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        ((Unkstruct_801813E8_2 *)p)->unk12 = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        ((Unkstruct_801813E8_2 *)p)->unk1A = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        ((Unkstruct_801813E8_2 *)p)->unk22 = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        ((Unkstruct_801813E8_2 *)p)->unk2A = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-
-        ((Unkstruct_801813E8_2 *)p)->unkF = 8;      /* tag len  */
-        ((Unkstruct_801813E8_2 *)p)->unk13 = 0x3A;  /* code     */
-
-        ((Unkstruct_801813E8_2 *)p)->unk1C = 0xA0;   /* x1 */
-        ((Unkstruct_801813E8_2 *)p)->unk2C = 0xA0;   /* x3 */
-        ((Unkstruct_801813E8_2 *)p)->unk16 = -0x78;  /* y0 */
-        ((Unkstruct_801813E8_2 *)p)->unk1E = -0x78;  /* y1 */
-        c1 = -0xA0;
-        ((Unkstruct_801813E8_2 *)p)->unk14 = c1;     /* x0 */
-        ((Unkstruct_801813E8_2 *)p)->unk24 = c1;     /* x2 */
-        ((Unkstruct_801813E8_2 *)p)->unk26 = 0x78;   /* y2 */
-        ((Unkstruct_801813E8_2 *)p)->unk2E = 0x78;   /* y3 */
-
-        AddPrim(ot, p + 0xC);
-        AddPrim(ot, p);
-    }
-}
 
 #define SHARED_FN func_8017D508
 #include "../shared/ov/cls_ffd29a8c26ea.h"
@@ -468,8 +427,9 @@ void func_8017D96C(s32 param_1)
 }
 
 
-void func_8017D9D8(void) {
-}
+#define SHARED_FN func_8017D9D8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017D9E0(void) {
     u8 *v1;

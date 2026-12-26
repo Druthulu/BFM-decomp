@@ -2,7 +2,6 @@
 #include "../shared/engine_prelude.h"
 #include "ov_SC07_010.h"
 
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 extern void (*D_8018465C[])(void *);
 
@@ -186,10 +185,9 @@ after_b4c:
 
 
 
-void func_8015A264(void *a0) {
-
-    D_801847AC[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8015A264
+#include "../shared/ov/cls_d2f16580f467.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8015A2A0.h"
 

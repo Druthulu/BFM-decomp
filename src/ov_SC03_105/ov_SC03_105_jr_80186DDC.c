@@ -97,8 +97,9 @@ void func_80186DDC(void *arg0)
 }
 
 
-void func_80187038(void) {
-}
+#define SHARED_FN func_80187038
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     void func_80187040(void) {
         func_801896EC(0x2);
@@ -316,8 +317,9 @@ void func_801877C4(s32 a0) {
 }
 
 
-void func_80187844(void) {
-}
+#define SHARED_FN func_80187844
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8018784C(void *a0) {
     D_8018F194[((Unkstruct_801202A0 *)a0)->unk2.u]();
@@ -782,10 +784,9 @@ void func_80188510(s32 a0)
     guess_RequestSound(0x72E, 0);
 }
 
-    void func_8018854C(u8 *a0) {
-        ((Unkstruct_801202A0 *)a0)->unkFC.sb = 0x8;
-        ((void (*)(s32, s32))func_8012AD44)((s32)a0, 0x2);
-    }
+#define SHARED_FN func_8018854C
+#include "../shared/multi/cls_006c69029647.h"
+#undef SHARED_FN
 
 void func_80188574(void *a0) {
     s32 p1;
@@ -1382,9 +1383,9 @@ void func_80189694(void)
 }
 
 
-s32 func_801896EC(s32 param_1) {
-    return guess_SpawnSmallObjectAtOrigin(0x28, 0, param_1, 0);
-}
+#define SHARED_FN func_801896EC
+#include "../shared/ov/cls_f9e9ba7876c4.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80189718
 #include "../shared/ov/cls_5cdf578fa304.h"

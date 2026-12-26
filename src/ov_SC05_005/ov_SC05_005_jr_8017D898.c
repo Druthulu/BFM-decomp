@@ -398,8 +398,9 @@ void func_8017F1F8(s32 arg0) {
 }
 
 
-void func_8017F274(void) {
-}
+#define SHARED_FN func_8017F274
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017F27C
@@ -1213,11 +1214,9 @@ void func_801808A4(s32 param_1)
     }
 }
 
-void func_80180900(u8 *a0) {
-    func_8002AC00(0x19);
-    ((s32 (*)(u8 *))func_8002A04C)(a0);
-    ((void (*)(u8 *))func_8012C098)(a0);
-}
+#define SHARED_FN func_80180900
+#include "../shared/ov/cls_930dd93cc919.h"
+#undef SHARED_FN
 
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 
@@ -1299,24 +1298,9 @@ done:
 #undef SHARED_FN
 
 
-s32 func_80180D4C(Unkstruct_801202A0 *a0, u8 *a1, s32 a2) {
-    u16 sp10[3];
-    u16 sp18[4];
-
-    sp10[0] = a0->unk4.i.hi.u;
-    sp10[1] = a0->unk8.i.hi.u;
-    sp10[2] = a0->unkC.i.hi.u;
-
-    sp18[0] = a0->unk4.i.hi.u;
-    sp18[1] = a0->unk8.i.hi.u;
-    sp18[2] = a0->unkC.i.hi.u;
-
-    sp18[0] += *(u16 *)(a1 + 0x0);
-    sp18[1] += *(u16 *)(a1 + 0x2);
-    sp18[2] += *(u16 *)(a1 + 0x4);
-
-    return func_80133784((s16)a2, sp10, sp18) | *(u8 *)((u8 *)sp18 + 6);
-}
+#define SHARED_FN func_80180D4C
+#include "../shared/ov/cls_65510921b642.h"
+#undef SHARED_FN
 
 void func_80180DF0(s32 a0, s32 a1, s32 a2) {
     s32 s1;
@@ -1334,9 +1318,9 @@ void func_80180DF0(s32 a0, s32 a1, s32 a2) {
 
 
 extern void ApplyMatrixSV(void*, void*, void*);
-    void func_80180F3C(void * arg0) {
-        ((void (*)(s32 *))ApplyMatrixSV)(*(void **)((char *)arg0 + 0x20) + 0x34);
-    }
+#define SHARED_FN func_80180F3C
+#include "../shared/ov/cls_8bc87e72d16f.h"
+#undef SHARED_FN
 
 
 void func_80180F60(Unkstruct_801202A0 *arg) {

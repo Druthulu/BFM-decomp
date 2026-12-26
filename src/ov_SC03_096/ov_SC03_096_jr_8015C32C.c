@@ -117,7 +117,9 @@ void func_8015C32C(s32 arg0) {
 }
 
 
-#include "../shared/ov/func_8015C6A4.h"
+#define SHARED_FN func_8015C6A4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8015C6AC.h"
 
@@ -245,21 +247,37 @@ do161240:
 
 #include "../shared/ov/func_8015CB94.h"
 
-#include "../shared/ov/func_8015CBCC.h"
+#define SHARED_FN func_8015CBCC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8015CBD4.h"
+#define SHARED_FN func_8015CBD4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8015CBDC.h"
+#define SHARED_FN func_8015CBDC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8015CBE4.h"
+#define SHARED_FN func_8015CBE4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8015CBEC.h"
+#define SHARED_FN func_8015CBEC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8015CBF4.h"
+#define SHARED_FN func_8015CBF4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8015CBFC.h"
+#define SHARED_FN func_8015CBFC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8015CC04.h"
+#define SHARED_FN func_8015CC04
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8015CC0C.h"
 
@@ -1012,7 +1030,9 @@ void func_8015EEE0(void *arg0)
 }
 
 
-#include "../shared/ov/func_8015EF9C.h"
+#define SHARED_FN func_8015EF9C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8015EFA4.h"
 
@@ -1170,11 +1190,9 @@ void func_8015F448(s32 arg0) {
 
 
 
-/* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_SC03_096 objdump */
-s32 func_8015F7D4(s32 a0) {
-
-    D_8018348C[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8015F7D4
+#include "../shared/ov/cls_731c678b1412.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8015F810.h"
@@ -1417,7 +1435,9 @@ void func_801602A4(s32 *a0) {
 }
 
 
-#include "../shared/ov/func_8016032C.h"
+#define SHARED_FN func_8016032C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80160334.h"
 
@@ -1445,7 +1465,6 @@ void func_8016039C(s32 *a0) {
 extern void (*D_80183150[])(void *);
 
 /* callees (engine_core.h canonical sigs) */
-extern void func_8015F00C(Unkstruct_80126B58 *a0);
 
 void func_80160534(u8 *p) {
 
@@ -1567,11 +1586,9 @@ void func_801609B8(u16 *param_1) {
 
 
 
-/* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_SC03_096 objdump */
-s32 func_80160B34(Unkstruct_80126B58 *a0) {
-
-    D_8018354C[a0->unk2.u]();
-}
+#define SHARED_FN func_80160B34
+#include "../shared/ov/cls_faba56c09323.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80160B70.h"
@@ -1649,7 +1666,9 @@ void func_80161034(void *a0)
 
 #include "../shared/ov/func_80161094.h"
 
-#include "../shared/ov/func_801610FC.h"
+#define SHARED_FN func_801610FC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80161104.h"
 
@@ -2223,7 +2242,9 @@ void func_80162870(s32 param_1) {
 
 #include "../shared/ov/func_80162B1C.h"
 
-#include "../shared/ov/func_80162CC4.h"
+#define SHARED_FN func_80162CC4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80162CCC.h"
 
@@ -2246,7 +2267,9 @@ void func_80162870(s32 param_1) {
 
 #include "../shared/ov/func_80162FA0.h"
 
-#include "../shared/ov/func_80162FC0.h"
+#define SHARED_FN guess_AddVelocityToPos_2
+#include "../shared/multi/cls_194bedddb279.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80162FF4.h"
 
@@ -2463,7 +2486,9 @@ void func_80163EC8(s32 param_1)
 
 #include "../shared/ov/func_8016432C.h"
 
-#include "../shared/ov/func_80164410.h"
+#define SHARED_FN func_80164410
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80164418.h"
 
@@ -2609,7 +2634,9 @@ void func_80164BDC(s32 param_1)
 
 #include "../shared/ov/func_80164D4C.h"
 
-#include "../shared/ov/func_80164DB0.h"
+#define SHARED_FN guess_FreeObjectAndSubObject
+#include "../shared/multi/cls_3baca933b06d.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80164DD0.h"
 
@@ -2866,7 +2893,9 @@ s32 func_801659DC(u8 *a0) {
 }
 
 
-#include "../shared/ov/func_80165A18.h"
+#define SHARED_FN func_80165A18
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80165A20.h"
 
@@ -2879,13 +2908,21 @@ void func_80165AC8(void) {
 }
 
 
-#include "../shared/ov/func_80165B08.h"
+#define SHARED_FN func_80165B08
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_80165B10.h"
+#define SHARED_FN func_80165B10
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_80165B18.h"
+#define SHARED_FN func_80165B18
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_80165B20.h"
+#define SHARED_FN func_80165B20
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80165B28(void *a0) {
     ((Unkstruct_80126B58 *)a0)->unk44.u |= 8;
@@ -3418,7 +3455,9 @@ void func_801670E4(Unkstruct_8011D030 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #undef SHARED_FN
 
 
-#include "../shared/ov/func_80167AD8.h"
+#define SHARED_FN func_80167AD8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH expected; mirrors already-matched sibling func_8016A290 (same 3-loop tail), swapping the inline matrix-setup for a guess_SetSegmentMatrixFacingCamera call + constant color block.

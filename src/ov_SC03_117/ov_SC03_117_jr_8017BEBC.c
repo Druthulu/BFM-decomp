@@ -434,8 +434,9 @@ void func_8017CDD8(s32 a0) {
 #undef SHARED_FN
 
 
-void func_8017CEF4(s32 arg0) {
-}
+#define SHARED_FN func_8017CEF4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017CEFC(void) {
 

@@ -198,8 +198,9 @@ void func_80181998(s32 param_1)
     }
 
 
-void func_80181B60(void *arg0) {
-}
+#define SHARED_FN func_80181B60
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 

@@ -111,8 +111,9 @@ void func_80185924(void *a0) {
 }
 
 
-void func_801859D4(void) {
-}
+#define SHARED_FN func_801859D4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* §37 data asm-label alias: the TU already declares

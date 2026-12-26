@@ -11,20 +11,21 @@ extern void func_8012E5CC(s32 param_1, u16 param_2, u16 param_3);
 extern void *memcpy(void *, const void *, u32);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void *func_8005C324(int dst, int src, int n) __asm__("memcpy"); /* Phase-24: 0x8005C324 is named memcpy for overlays (whale needs it); keep the non-builtin C name here (else built-in codegen), emit via asm-label */
-extern s16 D_80126CC4;
+extern u16 D_80126CC4;
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void ApplyMatrixSV(void *m, Svec_801372B0 *in, Svec_801372B0 *out);
+extern void ApplyMatrixSV(void *, void *, void *);
 extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32  guess_TestGameFlag(s32 a0);
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
-extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
+extern void ApplyMatrixSV(void *, void *, void *);
 
 /* func_801457A4 (@0x801457A4) is an -O0 function; its definition lives in ov_SC07_007_o0d.c (the -O0
  * whale object). Mirrors ov_SC01_077 (rollout_o0, generalizing §116/T85). */
-void func_801458E0(void) {
-}
+#define SHARED_FN func_801458E0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_801458E8.h"
 
@@ -225,8 +226,9 @@ void func_80145EE8(s32 param_1)
 #include "../shared/ov/func_80146014.h"
 
 
-void func_80146074(void) {
-}
+#define SHARED_FN func_80146074
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8014607C
 #define SHARED_SLOT D_801C6650
@@ -407,16 +409,8 @@ Unkstruct_8011D030 *aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s
 
 #include "../shared/ov/func_80146EC0.h"
 
-extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
-void func_80146F58(s32 a0, s32 a1) {
-    s16 vec[3];
-    u8 mat[0x20];
-    vec[0] = func_8012A68C();
-    vec[1] = func_8012A758();
-    vec[2] = 0;
-    func_8004978C(vec, mat);
-    ((void (*)(void *, void *, void *))ApplyMatrixSV)(mat, (void *)a0, (void *)a1);
-}
+extern void ApplyMatrixSV(void *, void *, void *);
+#include "../shared/ov/func_80146F58.h"
 
 
 #include "../shared/ov/func_80146FC4.h"
@@ -1036,8 +1030,9 @@ extern void func_8012E5CC(s32 param_1, u16 param_2, u16 param_3);
 #include "../shared/ov/func_80149F2C.h"
 
 
-void func_80149FA8(void) {
-}
+#define SHARED_FN func_80149FA8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 // @class: regalloc-order
@@ -1296,8 +1291,9 @@ s32 func_80149FB0(s32 a0) {
 #include "../shared/ov/func_8014BDC8.h"
 
 
-void func_8014BDE0(void) {
-}
+#define SHARED_FN func_8014BDE0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8014BDE8.h"
 
@@ -2166,8 +2162,9 @@ void func_80150B28(int param_1) {
 }
 
 
-void func_80150B9C(void) {
-}
+#define SHARED_FN func_80150B9C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80150BA4.h"
 
@@ -2232,8 +2229,9 @@ void func_80150B9C(void) {
 #include "../shared/ov/func_80150EC4.h"
 
 
-void func_80150F78(void) {
-}
+#define SHARED_FN func_80150F78
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80150F80.h"
 
@@ -2256,11 +2254,13 @@ void func_80150F78(void) {
 #include "../shared/ov/func_80151094.h"
 
 
-void func_801510B8(void) {
-}
+#define SHARED_FN func_801510B8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_801510C0(void) {
-}
+#define SHARED_FN func_801510C0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_801510C8.h"
 
@@ -2271,8 +2271,9 @@ void func_801510C0(void) {
 #include "../shared/ov/func_80151110.h"
 
 
-void func_80151130(void) {
-}
+#define SHARED_FN func_80151130
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80151138.h"
 
@@ -2329,8 +2330,9 @@ extern void func_80153C18(void);  /* fleet canon: K&R empty prototype (engine_co
 #include "../shared/ov/func_80151780.h"
 
 
-void func_80151878(void) {
-}
+#define SHARED_FN func_80151878
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80151880.h"
 
@@ -2590,10 +2592,9 @@ void func_80152DA8(s32 arg0)
 
 
 
-void func_80153060(void *a0) {
-
-    D_80184D00[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80153060
+#include "../shared/ov/cls_7ea3b641bcd6.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8015309C.h"

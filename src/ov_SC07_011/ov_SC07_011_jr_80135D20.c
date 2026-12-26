@@ -588,14 +588,17 @@ void func_80136A94(s32 a0, s32 a1, s32 a2, s32 a3) {
 #include "../shared/ov/func_80136C1C.h"
 
 
-void func_80136C3C(void) {
-}
+#define SHARED_FN func_80136C3C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_80136C44(void) {
-}
+#define SHARED_FN func_80136C44
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_80136C4C(void) {
-}
+#define SHARED_FN func_80136C4C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 
@@ -619,8 +622,9 @@ s32 func_80136C90()
 }
 
 
-void func_80136D00(void) {
-}
+#define SHARED_FN func_80136D00
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80136D08.h"
 
@@ -628,8 +632,9 @@ void func_80136D00(void) {
 #include "../shared/ov/func_80136DFC.h"
 
 
-void func_80136EC4(void) {
-}
+#define SHARED_FN func_80136EC4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80136ECC.h"
 

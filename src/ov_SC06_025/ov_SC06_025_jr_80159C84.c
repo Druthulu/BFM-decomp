@@ -178,9 +178,9 @@ after_b4c:
 
 #include "../shared/ov/func_8015A230.h"
 
-void func_8015A264(void *a0) {
-    D_80187480[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8015A264
+#include "../shared/ov/cls_aadb41197deb.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8015A2A0.h"
 

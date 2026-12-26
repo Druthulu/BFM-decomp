@@ -19,7 +19,7 @@ dedup_extend for the include-at-site form.
     tools/share_body.py --probe [--only H] [--out DIR]     # (3.45 T35) no edit: every excepted class x every distinct text x every member judged
                                                            # alone in a private HEAD tree (THE PROBE below) -> DIR/matrix.tsv, blockers.tsv,
                                                            # summary.txt (default cache/share/probe_out); --probe --selftest: planted cases
-    tools/share_body.py --land DIR [--only H] [--skip H] [--partial] [--label L]   # (3.45 T35) apply the texts a probe's matrix cleared, all classes
+    tools/share_body.py --land DIR [--only H] [--skip H] [--partial | --edited] [--label L]   # (3.45 T35) apply the texts a probe's matrix cleared, all classes
                                                            # in one pass (THE LANDING below); --dry-run: judge and report, no edit
 
 WHAT ONE SHARE IS. A class = one h_exact (the raw instruction bytes) at one vram, with >=2 instances across the fleet, some of which
@@ -61,6 +61,9 @@ that leaves a type dead only when drop_type_plan lets the type go. DIR/matrix.ts
 Every touched file is compiled once with all its classes in the private tree; in a refused file the classes are added one by one, a refused one moves
 to its next cleared text or is left out everywhere. Then the edits, the deletion of types without a user (type_census), scratch_cmp --full (red: stop,
 before any ledger), registry, ledger re-keys, residue (rule T2), the shared classes' rows dropped, and a fresh census that must agree with all three.
+`--edited` lands classes whose texts need other declarations: edit those in src/ and include/ first (uncommitted), name one text per class in
+DIR/picks.tsv (class, text_id, 1 = with cross_externs, files that stay private, comma-separated). One class judged alone would meet its neighbours' old
+copies beside the new declarations, so every file is judged once, with all its classes, against HEAD's object; one refusal stops the landing.
 `--partial` lands the classes WITHOUT such a text: the best text at the members that take it; the others stay private and unlisted, the class keeps
 its row, rewritten to say so. Lies are printed, not repaired: settle them before the commit (cookbook C0592), or rerun from HEAD with --skip.
 """
@@ -1671,10 +1674,11 @@ def first_diff(head, new):
 class Probe:
     """One private HEAD tree (`base`), the make commands of its files, and the verdict on one edited file."""
 
-    def __init__(self, base, cmds, jobs, memo):
+    def __init__(self, base, cmds, jobs, memo, head=None):
         import decl_headers as DH                    # heavy; only the probe needs it
         import scratch_cmp as S
         self.S, self.base, self.jobs, self.memo = S, pathlib.Path(base), jobs, pathlib.Path(memo)
+        self.head = pathlib.Path(head or base)       # HEAD's own text: another tree when `base` holds declaration edits (--edited)
         self.judge = DH.Judge(types.SimpleNamespace(jobs=jobs), self.base)
         self.judge.memo = self.memo / "cc1"
         # an include renumbers cc1's `.file N` lines and nothing else; they leave no byte in the object (95,603 of 95,603 objects equal, T35.c1)
@@ -1776,10 +1780,10 @@ class Probe:
         r = dict(rc=1, err=err.splitlines()) if err else self.judge.cc1(tu, pp)
         if r["rc"]:
             detail, sym, what = self.cause(tu, lines, {j["hdr"]: j["htext"] for j in jobs}, r["err"])
-            return dict(v="COMPILE", detail=detail, sym=sym, what=what), pp
+            return dict(v="COMPILE", detail=detail, sym=sym, what=what, err=r["err"]), pp
         note = ""
         if r["sha"] != self.judge.want[tu]["sha"]:
-            hp = self.judge.pp(self.base, tu)
+            hp = self.judge.pp(self.head, tu)
             p = self.memo / "diff" / hashlib.sha256(b"\0".join((self.judge.stamp.encode(), self.rest[tu].encode(), hp, pp))).hexdigest()
             try:
                 d = json.loads(p.read_text())
@@ -1809,7 +1813,7 @@ class Probe:
         proto = self.header_proto(tu, [job["own"], *job["names"]])
         if proto and (proto[1] != job["own"] or f'"{proto[0]}"'.encode() not in pp) and self.lies(tu, pp, job["own"], proto):
             says = f"{proto[2]} [{proto[0]}]"
-            if not self.lies(tu, self.judge.pp(self.base, tu), job["own"], proto):
+            if not self.lies(tu, self.judge.pp(self.head, tu), job["own"], proto):
                 return dict(v="LIE", detail=f"the header says: {says}", sym=proto[1], what=says)
             note = f"HEAD's own copy has the same lie: {says}"
         return dict(v="OK", detail=note, sym="", what="")
@@ -1927,8 +1931,9 @@ def probe_jobs(orc, pr, base, x, k, externs):
     return out
 
 
-def probe_tree(orc, cen, pool, jobs):
-    """(Probe on a fresh private HEAD tree, the tree, the view of every (class, cross?) of the pool), HEAD's side of every member's file compiled."""
+def probe_tree(orc, cen, pool, jobs, edited=False):
+    """(Probe on a fresh private HEAD tree, the tree, the view of every (class, cross?) of the pool), HEAD's side of every member's file compiled.
+    edited: the tree then takes the working tree's changed files, and HEAD's own text stays in a second tree."""
     import scratch_cmp as S
     base = RUN / "probe_tree"
     if base.exists():
@@ -1949,8 +1954,20 @@ def probe_tree(orc, cen, pool, jobs):
             if missing:
                 sys.exit(f"share_body: make has no command for {missing[0]} ({len(missing)} objects)")
             cmds.update((objs[o], cmd) for o, cmd in got)
-    pr = Probe(base, cmds, jobs, RUN / "probe")
+    head = RUN / "probe_head" if edited else base
+    if edited:
+        if head.exists():
+            shutil.rmtree(head)
+        S.make_base(str(head), "HEAD")
+    pr = Probe(base, cmds, jobs, RUN / "probe", head)
     pr.judge.baseline(tus)
+    if edited:
+        out = lambda *cmd: subprocess.run(["git", *cmd, "--", "src", "include"], cwd=REPO, capture_output=True, text=True, check=True).stdout.splitlines()
+        for f in sorted({*out("diff", "--name-only", "HEAD"), *out("ls-files", "-o", "--exclude-standard")}):
+            (base / f).unlink(missing_ok=True)
+            if (REPO / f).is_file():
+                (base / f).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(REPO / f, base / f)
     return pr, base, view
 
 
@@ -2087,6 +2104,36 @@ def land_texts(x, mat, ext, partial):
     return out, why
 
 
+def text_id(cd):
+    """A candidate text's name in picks.tsv: by content, so that an edit above the copy does not move it."""
+    return hashlib.sha1(cross_norm(cd["body"], "SHARED_FN").encode("utf-8", "surrogateescape")).hexdigest()[:12]
+
+
+def read_picks(path):
+    """{class prefix: (text id, needs cross_externs, {files that stay private})} of a picks.tsv."""
+    out = {}
+    for ln in path.read_text().splitlines()[1:]:
+        h, text, ext, private = ln.split("\t")
+        out[h] = (text, ext == "1", {f for f in private.split(",") if f})
+    return out
+
+
+def picked_text(x, pick):
+    """land_texts for --edited: the one text picks.tsv names."""
+    text, ext, private = pick
+    k = next((k for k, cd in enumerate(x["cands"]) if text_id(cd) == text), None)
+    if k is None:
+        return [], f"no copy has the text {text} of picks.tsv"
+    refused = {(s["tu"], s["line"]): "TU-CONFLICT: picks.tsv leaves it private" for s in x["sites"] if s["tu"] in private}
+    if any(not s["private"] for s in x["sites"] if (s["tu"], s["line"]) in refused) or len(refused) != len(private):
+        return [], "picks.tsv leaves a file private that has no private copy"
+    if x["cands"][k]["dead"] and not refused:
+        _plan, no = drop_type_plan(x["cands"][k]["dead_all"], x["copies"])
+        if no:
+            return [], f"{text} leaves a type dead that must stay: {no}"
+    return [dict(k=k, externs=ext, refused=refused)], None
+
+
 def land_group_refusal(x):
     """Why a cross class cannot take over its old same-address groups (add_cross_ranked's two membership rules), else None."""
     have, at = {(i["alias"], i["addr"]) for i in x["c"]["insts"]}, {(s["tu"], s["line"]) for s in x["sites"]}
@@ -2162,6 +2209,25 @@ def land_judge(orc, pr, base, view, texts, partial, left):
                 del pick[h]
 
 
+def land_picked(pr, base, view, texts, orc):
+    """land_judge for --edited: every member's file with all its classes at once, no second try. {h: (text, [(site, job)])}, or None when a file refuses."""
+    got, files, red = {}, collections.defaultdict(list), 0
+    for x in view:
+        t = texts[x["h"]][0]
+        got[x["h"]] = (t, [(s, j) for s, j in zip(x["sites"], probe_jobs(orc, pr, base, x, t["k"], t["externs"])) if (s["tu"], s["line"]) not in t["refused"]])
+        for _s, j in got[x["h"]][1]:
+            if j is not None:
+                files[j["tu"]].append(j)
+    with concurrent.futures.ThreadPoolExecutor(pr.jobs) as ex:
+        for n, (tu, r) in enumerate(zip(sorted(files), ex.map(lambda tu: pr.compiled(tu, files[tu])[0], sorted(files))), 1):
+            if r["v"] != "OK":
+                red += 1
+                log(f"  REFUSED {tu}: {r['v']}: {r['detail'][:200]} | {r['what'][:300]}")
+            if n % 200 == 0 or n == len(files):
+                log(f"PROGRESS: files {n}/{len(files)}")
+    return None if red else got
+
+
 def land_dead_types(label, names):
     """Delete every type the landing left without a user, until none dies: of `names` (what the removed copies used) those only their definition
     names now, and what type_census calls dead (struct bodies only: an unused alias `typedef MATRIX X;` is no finding there). drop_type_plan
@@ -2203,14 +2269,19 @@ def ledger_partial(h, reason, note):
 
 def run_land(orc, cen, a):
     label, src = a.label or "land", pathlib.Path(a.land)
-    if subprocess.run(["git", "status", "--porcelain", "--", "src", "include", "config"], cwd=REPO, capture_output=True, text=True, check=True).stdout:
+    if not a.edited and subprocess.run(["git", "status", "--porcelain", "--", "src", "include", "config"], cwd=REPO, capture_output=True, text=True, check=True).stdout:
         sys.exit("share_body: --land needs committed src/, include/ and config/")
-    mat, ext = read_matrix(src / "matrix.tsv")
+    mat, ext = ({}, set()) if a.edited else read_matrix(src / "matrix.tsv")
+    picks = read_picks(src / "picks.tsv") if a.edited else {}
     crossed = {c["h"] for c in cross_candidates(cen)[0]}
     skip = tuple(s for s in a.skip.split(",") if s)
     pool, left = [], {}
     for c in cen["classes"]:
         if not c["excepted"] or (a.only and not c["h"].startswith(tuple(a.only.split(",")))):
+            continue
+        if a.edited:
+            if c["h"][:12] in picks:
+                pool.append((c, c["h"] in crossed))
             continue
         if c["h"][:12] not in mat:
             sys.exit(f"share_body: the matrix has no class {c['h'][:12]}; run --probe again")
@@ -2219,17 +2290,21 @@ def run_land(orc, cen, a):
             left[c["h"]] = "--skip"
         elif whole != a.partial:
             pool.append((c, c["h"] in crossed))
-    pr, base, view = probe_tree(orc, cen, pool, a.jobs)
+    pr, base, view = probe_tree(orc, cen, pool, a.jobs, a.edited)
     texts = {}
     for x in view:
-        texts[x["h"]], why = land_texts(x, mat[x["h"][:12]], ext, a.partial)
+        texts[x["h"]], why = picked_text(x, picks[x["h"][:12]]) if a.edited else land_texts(x, mat[x["h"][:12]], ext, a.partial)
         why = (x["cross"] and land_group_refusal(x)) or (None if texts[x["h"]] else why)
         if why:
             left[x["h"]] = why
             del texts[x["h"]]
     log(f"  [{label}] {len(texts)} classes of {len(pool)} to judge together")
-    landed = land_judge(orc, pr, base, view, texts, a.partial, left)
-    shutil.rmtree(base)
+    landed = land_picked(pr, base, [x for x in view if x["h"] in texts], texts, orc) if a.edited else land_judge(orc, pr, base, view, texts, a.partial, left)
+    for d in {pr.base, pr.head}:
+        shutil.rmtree(d)
+    if landed is None:
+        log(f"  [{label}] nothing written: a file refuses its picked texts")
+        return False
     view = [x for x in view if x["h"] in landed]
     log(f"  [{label}] {len(landed)} classes land, {sum(s['private'] for _t, sj in landed.values() for s, _j in sj)} private copies go")
     for h, why in sorted(left.items()):
@@ -2406,6 +2481,8 @@ def main():
     ap.add_argument("--skip", default="", help="--land: h_exact prefixes to leave out")
     ap.add_argument("--partial", action="store_true", help="--land: the classes no text clears, shared at the members that take the best one")
     ap.add_argument("--dry-run", action="store_true", help="--land: judge the files and report, edit nothing")
+    ap.add_argument("--edited", action="store_true",
+                    help="--land: DIR/picks.tsv names each class's text; src/ and include/ hold uncommitted declaration edits, HEAD's objects judge them")
     ap.add_argument("--out", default="", help="--probe: the directory of matrix.tsv, blockers.tsv and summary.txt (default cache/share/probe_out)")
     ap.add_argument("--selftest", action="store_true", help="--probe: the planted OK / COMPILE / DIFF / LIE cases, then exit")
     ap.add_argument("-j", "--jobs", type=int, default=os.cpu_count() or 4)

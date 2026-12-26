@@ -661,8 +661,9 @@ void func_8017E274(s32 param) {
 }
 
 
-void func_8017E2BC(void *arg0) {
-}
+#define SHARED_FN func_8017E2BC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017E2C4(s32 param_1) {
 

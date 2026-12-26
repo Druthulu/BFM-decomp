@@ -457,7 +457,9 @@ void func_80184B2C(void *a0) {
 }
 
 
-#include "../shared/ov/func_80184B68__76785405.h"
+#define SHARED_FN func_80184B68
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80184B70(void *a0, s32 a1, s32 a2)
 {
@@ -701,15 +703,25 @@ void func_801851B4(void *a0) {
 }
 
 
-#include "../shared/ov/func_801851F0.h"
+#define SHARED_FN func_801851F0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_801851F8.h"
+#define SHARED_FN func_801851F8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_80185200__76785405.h"
+#define SHARED_FN func_80185200
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_80185208__76785405.h"
+#define SHARED_FN func_80185208
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_80185210.h"
+#define SHARED_FN func_80185210
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80185218(void *a0) {
     guess_ZeroMemory(&D_801E7A88, 0x14);
@@ -718,7 +730,9 @@ void func_80185218(void *a0) {
 }
 
 
-#include "../shared/ov/func_8018525C__76785405.h"
+#define SHARED_FN func_8018525C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "common.h"
 

@@ -1167,7 +1167,9 @@ void func_8018A94C(void *a0) {
 }
 
 
-#include "../shared/ov/func_8018A988__76785405.h"
+#define SHARED_FN func_8018A988
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8018A990(s32 param_1) {
     s32 speed;
@@ -1504,7 +1506,9 @@ void func_8018B4EC(void *a0) {
 }
 
 
-#include "../shared/ov/func_8018B564__7c97457d.h"
+#define SHARED_FN func_8018B564
+#include "../shared/ov/cls_7c97457dadac.h"
+#undef SHARED_FN
 
 void func_8018B570(void *a0) {
     D_801E056C[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -1551,7 +1555,9 @@ void func_8018B6A0(void *a0) {
 }
 
 
-#include "../shared/ov/func_8018B6E8__7c97457d.h"
+#define SHARED_FN func_8018B6E8
+#include "../shared/ov/cls_7c97457dadac.h"
+#undef SHARED_FN
 
 void func_8018B6F4(void *a0) {
     D_801E0580[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -1589,7 +1595,9 @@ void func_8018B798(void *a0) {
 #include "../shared/ov/func_8018B7FC.h"
 
 
-#include "../shared/ov/func_8018B868__7c97457d.h"
+#define SHARED_FN func_8018B868
+#include "../shared/ov/cls_7c97457dadac.h"
+#undef SHARED_FN
 
 void func_8018B874(void *a0) {
     D_801E0594[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -1641,7 +1649,9 @@ void func_8018B988(void *a0) {
 }
 
 
-#include "../shared/ov/func_8018B9D0.h"
+#define SHARED_FN func_8018B9D0
+#include "../shared/ov/cls_7c97457dadac.h"
+#undef SHARED_FN
 
 void func_8018B9DC(void *a0) {
     D_801E05A8[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -1977,7 +1987,9 @@ void func_8018C368(void *a0) {
 
 #include "common.h"
 
-#include "../shared/ov/func_8018C3F0__52d19dc6.h"
+#define SHARED_FN func_8018C3F0
+#include "../shared/ov/cls_52d19dc60744.h"
+#undef SHARED_FN
 
 
 
@@ -2097,7 +2109,9 @@ void func_8018C638(s32 a0) {
 }
 
 
-#include "../shared/ov/func_8018C69C.h"
+#define SHARED_FN func_8018C69C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8018C6A4(s32 *a0)
 {
@@ -2176,19 +2190,13 @@ extern u16 guess_g_PlayerPosY[0]; // Names ledger: config/names.tsv guess_g_Play
 #include "../shared/ov/cls_c230e1f7e336.h"
 #undef SHARED_FN
 
-    void func_8018C90C(void *arg0) {
-        s32 *p = CAST_SIGN(s32 *, (char *)arg0, 0x20);
-        ((Unkstruct_80126B58 *)arg0)->unk2.u = 2;
-        *(s16 *)((char *)p + 0x12) = -0x600;
-        guess_UpdateActorModelMatrix((s32)arg0);
-    }
+#define SHARED_FN func_8018C90C
+#include "../shared/ov/cls_2f5d706d3024.h"
+#undef SHARED_FN
 
-    void func_8018C93C(void *a0) {
-        s32 v1 = ((Unkstruct_80126B58 *)a0)->unk20.val;
-        ((Unkstruct_80126B58 *)a0)->unk2.u = 0x4;
-        *(s16 *)(v1 + 0x12) = 0x600;
-        guess_UpdateActorModelMatrix((s32)a0);
-    }
+#define SHARED_FN func_8018C93C
+#include "../shared/ov/cls_1e4b7e74954a.h"
+#undef SHARED_FN
 
 
 #include "common.h"

@@ -529,9 +529,9 @@ void func_8017E8B0(void *a0) {
     guess_SetGameFlag(0xE1, 1);
 }
 
-void func_8017E9EC(void *a0) {
-    D_80189308[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017E9EC
+#include "../shared/ov/cls_eac320413de7.h"
+#undef SHARED_FN
 
 
 void func_8017EA28(void *a0) {
@@ -826,8 +826,9 @@ void func_8017F500(s32 a0) {
 }
 
 
-void func_8017F5B4(s32 arg0) {
-}
+#define SHARED_FN func_8017F5B4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017F5BC
 #include "../shared/ov/cls_0dd0b24b66b2.h"
@@ -1069,8 +1070,9 @@ void func_8017FB24(s32 param_1)
 }
 
 
-void func_8017FBF0(void) {
-}
+#define SHARED_FN func_8017FBF0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017FBF8(arg0)
 void *arg0;

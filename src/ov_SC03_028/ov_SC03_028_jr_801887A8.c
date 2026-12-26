@@ -405,8 +405,9 @@ void func_8018911C(void *a0)
 }
 
 
-void func_80189234(void) {
-}
+#define SHARED_FN func_80189234
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8018923C(void *a0)
 {
@@ -1041,7 +1042,7 @@ void func_8018A618(s32 arg0) {
 #include "../shared/ov/cls_d596d36c3d83.h"
 #undef SHARED_FN
 
-extern void guess_AddVelocityToPos(void *);
+extern void guess_AddVelocityToPos(S800D22E4 *);
 
 #define SHARED_FN func_8018A6E0
 #include "../shared/multi/cls_9d74594f1906.h"
@@ -1444,10 +1445,9 @@ void aF8018B1DC(void)
     } while (i < 4);
 }
 
-void func_8018B234(s32 a0)
-{
-    ((void (*)(s32, s32, s32, s32))guess_SpawnSmallObjectAtOrigin)(0x28, 0, a0, 0);
-}
+#define SHARED_FN func_8018B234
+#include "../shared/ov/cls_f9e9ba7876c4.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8018B260
 #include "../shared/ov/cls_5cdf578fa304.h"

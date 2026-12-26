@@ -1000,8 +1000,9 @@ void func_8017F3E8(void)
 }
 
 
-void func_8017F4B8(void) {
-}
+#define SHARED_FN func_8017F4B8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017F4C0(void *arg0, u16 arg1, s32 arg2)
 {
@@ -1913,10 +1914,9 @@ void func_80181414(void) {
     } while (i < 4);
 }
 
-void func_8018146C(s32 a0)
-{
-    guess_SpawnSmallObjectAtOrigin(0x28, 0, a0, 0);
-}
+#define SHARED_FN func_8018146C
+#include "../shared/ov/cls_f9e9ba7876c4.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80181498
 #include "../shared/ov/cls_5cdf578fa304.h"

@@ -30,8 +30,9 @@ void func_800CAEE8(void *a0) {
 }
 
 
-void func_800CAF3C(void) {
-}
+#define SHARED_FN func_800CAF3C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_800CAF44(s32 *a0) {
     guess_SetState(a0, 34);
@@ -83,8 +84,9 @@ void func_800CB0B8(void *a0) {
 }
 
 
-void func_800CB104(void) {
-}
+#define SHARED_FN func_800CB104
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_800CB10C(Ent_80164930_80164930 *a0) {
 
@@ -183,9 +185,9 @@ void func_800CB354(Ent_80164930_80164930 *a0) {
 /* guess_FreeObjectAndSubObject_7: zeroes object a0 (0x68 bytes) and its +0x20 sub-object (0x84 bytes when that one's first halfword is 1, else 0x38)
  * Confidence medium, code inference: guess_ClearObjectAndSubObject(a0): p = +0x20; p -> guess_ZeroMemory(p, *p == 1 ? 0x84 : 0x38); guess_ZeroMemory(a0, 0x68); spawn steps call it when allocation fails
  * Names ledger: config/names.tsv guess_FreeObjectAndSubObject_7 */
-void guess_FreeObjectAndSubObject_7(void) {
-    KR_AS(void, guess_ClearObjectAndSubObject)();
-}
+#define SHARED_FN guess_FreeObjectAndSubObject_7
+#include "../shared/multi/cls_3baca933b06d.h"
+#undef SHARED_FN
 
 void func_800CB3F0(Ent_80164930_80164930 *a0) {
     MATRIX mat;

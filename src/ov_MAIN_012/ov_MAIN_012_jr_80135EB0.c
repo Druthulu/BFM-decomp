@@ -443,7 +443,7 @@ s32 func_80136824(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
 void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3) {
 
     extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
-    extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
+    extern void ApplyMatrixSV(void *, void *, void *);
     extern u16 guess_g_BoxHitCenterY; // Names ledger: config/names.tsv guess_g_BoxHitCenterY
     extern s16 guess_g_BoxHitCenterZ; // Names ledger: config/names.tsv guess_g_BoxHitCenterZ
     extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
@@ -478,14 +478,17 @@ void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3) {
 #include "../shared/ov/func_80136C1C.h"
 
 
-void func_80136C3C(void) {
-}
+#define SHARED_FN func_80136C3C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_80136C44(void) {
-}
+#define SHARED_FN func_80136C44
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_80136C4C(void) {
-}
+#define SHARED_FN func_80136C4C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 
@@ -507,8 +510,9 @@ s32 func_80136C90()
 }
 
 
-void func_80136D00(void) {
-}
+#define SHARED_FN func_80136D00
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80136D08.h"
 
@@ -516,8 +520,9 @@ void func_80136D00(void) {
 #include "../shared/ov/func_80136DFC.h"
 
 
-void func_80136EC4(void) {
-}
+#define SHARED_FN func_80136EC4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80136ECC.h"
 

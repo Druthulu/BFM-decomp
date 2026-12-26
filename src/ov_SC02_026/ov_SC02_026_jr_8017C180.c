@@ -443,17 +443,10 @@ void func_8017DD0C(s32 a0) {
 }
 
 
-/* $v0 at exit: result of an indirect call or lw $v0, 0xDC($a0) at ov_SC02_026:0x8017DD8C or lw $v0, 0xC($v0) at ov_SC02_026:0x8017DD9C; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x34, ov_SC02_026 objdump */
-s32 func_8017DD84(s32 a0)
-{
-    s32 v0 = *(s32 *)(a0 + 0xDC);
-    if (v0) {
-        v0 = *(s32 *)(v0 + 0xC);
-        if (v0) {
-            ((void (*)(s32, s32))v0)(a0, a0 + 0x24);
-        }
-    }
-}
+#define SHARED_FN func_8017DD84
+#include "../shared/ov/cls_4d6a124e7a31.h"
+#undef SHARED_FN
+
 
 
 #include "common.h"
@@ -534,11 +527,13 @@ void func_8017DFE0(void *a0) {
 }
 
 
-void func_8017E01C(void) {
-}
+#define SHARED_FN func_8017E01C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_8017E024(s32 arg0) {
-}
+#define SHARED_FN func_8017E024
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017E02C(s32 arg0)
 {
@@ -956,36 +951,9 @@ void func_8017EC78(void *arg0) {
 }
 
 
-void func_8017ED0C(s32 a0) {
-    s32 a3;
-    s32 e;
-    s32 e2;
-    u16 L1;
-    u16 a2b;
-    u16 f;
-    s16 t;
-
-    a3 = a0;
-    ((Unkstruct_801202A0 *)a3)->unk2.s = 1;
-    e = (s32)((Unkstruct_801202A0 *)a3)->unk78;
-    L1 = ((Unkstruct_801202A0 *)a3)->unk88.u;
-    a2b = *(u16 *)(e + 0x2);
-    f = ((Unkstruct_801202A0 *)a3)->unk70.u;
-    ((Unkstruct_801202A0 *)a3)->unk4.i.hi.s = L1;
-    ((Unkstruct_801202A0 *)a3)->unk8.i.hi.s = (((Unkstruct_801202A0 *)a3)->unk8A.u);
-    ((Unkstruct_801202A0 *)a3)->unkC.i.hi.s = (((Unkstruct_801202A0 *)a3)->unk8C.u);
-    ((Unkstruct_801202A0 *)a3)->unk5C.h.unk5C.s = a2b;
-    if ((f & 1) != 0) {
-        e2 = ((Unkstruct_801202A0 *)a3)->unk20.val;
-        ((Unkstruct_8001C9D0 *)e2)->head.unk2C.u = ((Unkstruct_8001C9D0 *)e2)->head.unk2C.u | 0x10;
-        e2 = ((Unkstruct_801202A0 *)a3)->unk20.val;
-        t = 0x1666;
-        ((Unkstruct_8001C9D0 *)e2)->head.unk18.w.unk1C.s = t;
-        ((Unkstruct_8001C9D0 *)e2)->head.unk18.w.unk1A.s = t;
-        ((Unkstruct_8001C9D0 *)e2)->head.unk18.w.unk18.s = t;
-        ((Unkstruct_801202A0 *)a3)->extD.kSC02_026_8017E130.unk100.s = t;
-    }
-}
+#define SHARED_FN func_8017ED0C
+#include "../shared/ov/cls_8cd0aebfbf6a.h"
+#undef SHARED_FN
 
 void func_8017ED80(void *a0) {
     D_801A5124[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -2056,8 +2024,9 @@ void func_80180E94(s32 a0) {
 }
 
 
-void func_80180F70(void) {
-}
+#define SHARED_FN func_80180F70
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "common.h"
 
@@ -4386,8 +4355,9 @@ void func_80184E40(s32 a0) {
 }
 
 
-void func_80184E98(void) {
-}
+#define SHARED_FN func_80184E98
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80184EA0(s32 entity) {
 

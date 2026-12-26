@@ -2508,9 +2508,9 @@ void func_801A4A18(Unkstruct_801202A0 *a0)
     func_8012AD44((s32 *)a0, 2);
 }
 
-void func_801A4AAC(void *a0) {
-    func_8012AD44((s32 *)a0, 3);
-}
+#define SHARED_FN func_801A4AAC
+#include "../shared/multi/cls_d46924f56257.h"
+#undef SHARED_FN
 
 
 #include "common.h"
@@ -2787,10 +2787,9 @@ void func_801A53B8(Unkstruct_80126B58 *a0) {
 }
 
 
-void func_801A53F4(Unkstruct_801202A0 *arg0)
-{
-    func_8012AD44(arg0, 1);
-}
+#define SHARED_FN func_801A53F4
+#include "../shared/multi/cls_7a07049ae88a.h"
+#undef SHARED_FN
 
 
 void func_801A5414(Unkstruct_801202A0 *param_1) {
@@ -2994,24 +2993,24 @@ void func_801A57E8(Unkstruct_801202A0 *a0) {
 }
 
 
-void func_801A5AA0(void *arg0) {
-    func_8012AD44((s32 *)arg0, 1);
-}
+#define SHARED_FN func_801A5AA0
+#include "../shared/multi/cls_7a07049ae88a.h"
+#undef SHARED_FN
 
 
-void func_801A5AC0(void *a0) {
-    func_8012AD44((s32 *)a0, 2);
-}
+#define SHARED_FN func_801A5AC0
+#include "../shared/multi/cls_1fd8f71f4aed.h"
+#undef SHARED_FN
 
 
-void func_801A5AE0(void *a0) {
-    func_8012AD44((s32 *)a0, 3);
-}
+#define SHARED_FN func_801A5AE0
+#include "../shared/multi/cls_d46924f56257.h"
+#undef SHARED_FN
 
 
-void func_801A5B00(Unkstruct_801202A0 *a0) {
-    func_8012AD44(a0, 4);
-}
+#define SHARED_FN func_801A5B00
+#include "../shared/multi/cls_edb931b64d8e.h"
+#undef SHARED_FN
 
 
 
@@ -3311,15 +3310,9 @@ void func_801A6428(Unkstruct_801202A0 *a0) {
 
 
 
-void func_801A649C(void *a0, u16 a1, u16 a2) {
-    u16 buf[4];
-
-    buf[2] = 0x10;
-    buf[0] = a1;
-    buf[1] = a2;
-    buf[3] = 1;
-    StoreImage((s32)&buf, (void *)a0);
-}
+#define SHARED_FN func_801A649C
+#include "../shared/multi/cls_e5a0e95c5345.h"
+#undef SHARED_FN
 
 void func_801A64DC(s32 arg0) {
     Unkstruct_801202A0 *var = D_801F871C;
@@ -5214,15 +5207,9 @@ void func_801A9B04(Unkstruct_80126B58 *a0) {
     D_801B0768[a0->unk2.u]();
 }
 
-void func_801A9B40(void *a0, u16 a1, u16 a2) {
-    u16 buf[4];
-
-    buf[2] = 0x10;
-    buf[0] = a1;
-    buf[1] = a2;
-    buf[3] = 1;
-    StoreImage((s32)&buf, (void *)a0);
-}
+#define SHARED_FN func_801A9B40
+#include "../shared/multi/cls_e5a0e95c5345.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_801A9B80
 #include "../shared/multi/cls_2cf5f2c729da.h"
@@ -5350,9 +5337,9 @@ void func_801A9F5C(Unkstruct_801202A0 *arg0) {
 }
 
 
-void func_801A9FA8(void *arg0) {
-    func_8012AD44((s32 *)arg0, 3);
-}
+#define SHARED_FN func_801A9FA8
+#include "../shared/multi/cls_d46924f56257.h"
+#undef SHARED_FN
 
 
 

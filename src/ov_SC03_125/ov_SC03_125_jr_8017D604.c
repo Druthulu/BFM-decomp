@@ -1354,8 +1354,9 @@ s32 a0;
 }
 
 
-void func_8018077C(int arg0) {
-}
+#define SHARED_FN func_8018077C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80180784
 #include "../shared/ov/cls_454865b53096.h"
@@ -1586,8 +1587,9 @@ s32 param_1;
 }
 
 
-void func_80180DB8(void *arg0) {
-}
+#define SHARED_FN func_80180DB8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80180DC0(arg0)
 void *arg0;
@@ -2025,8 +2027,9 @@ void func_8018195C(void *a0) {
 }
 
 
-void func_80181998(void) {
-}
+#define SHARED_FN func_80181998
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 
@@ -2270,20 +2273,25 @@ void func_80181FE4(void *a0) {
 }
 
 
-void func_80182020(void) {
-}
+#define SHARED_FN func_80182020
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_80182028(void *arg0) {
-}
+#define SHARED_FN func_80182028
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_80182030(void *arg0) {
-}
+#define SHARED_FN func_80182030
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_80182038(s32 arg0) {
-}
+#define SHARED_FN func_80182038
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_80182040(void) {
-}
+#define SHARED_FN func_80182040
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80182048(void *a0) {
 
@@ -2293,8 +2301,9 @@ void func_80182048(void *a0) {
 }
 
 
-void func_8018208C(s32 arg0) {
-}
+#define SHARED_FN func_8018208C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* §37 lever (A): conform to the TU's existing decl verbatim (TU lines 6430 /

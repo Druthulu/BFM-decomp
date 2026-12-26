@@ -1514,15 +1514,13 @@ void func_80185A1C(void *a0) {
 }
 
 
-void func_80185A84(void) {
-}
+#define SHARED_FN func_80185A84
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_80185A8C(void)
-{
-  int new_var;
-  ((void (*)(s32, s32)) func_8012AD44)(new_var, 1);
-  new_var = 0x100000;
-}
+#define SHARED_FN func_80185A8C
+#include "../shared/multi/cls_7a07049ae88a.h"
+#undef SHARED_FN
 
 void func_80185AAC(s32 arg0)
 {
@@ -1564,12 +1562,9 @@ u16 func_80185BF4(s32 *a0) {
         func_8001AAA0(0x2F);
     }
 
-void func_80185C20(void)
-{
-  int new_var;
-  ((void (*)(s32, s32)) func_8012AD44)(new_var, 3);
-  new_var = 0x51AB;
-}
+#define SHARED_FN func_80185C20
+#include "../shared/multi/cls_d46924f56257.h"
+#undef SHARED_FN
 
 void func_80185C40(void *a0) {
     D_80195948[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -1921,10 +1916,9 @@ end:
 }
 
 
-void func_80186548(s32 *a0) {
-        ((Unkstruct_801202A0 *)a0)->unk44.w.unk48 = 0x1400;
-        ((Unkstruct_801202A0 *)a0)->unk14.val = 0;
-    }
+#define SHARED_FN func_80186548
+#include "../shared/ov/cls_1a763dd04ffe.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_80186558
@@ -1988,14 +1982,14 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
     }
 
 
-void func_80186728(void *a0) {
-        ((Unkstruct_801202A0 *)a0)->unk2.s = 0x2;
-    }
+#define SHARED_FN func_80186728
+#include "../shared/ov/cls_7c97457dadac.h"
+#undef SHARED_FN
 
 
-void func_80186734(void *a0) {
-        ((Unkstruct_8011DB30 *)a0)->unk2.s = 0x3;
-    }
+#define SHARED_FN func_80186734
+#include "../shared/ov/cls_8917e2f1a95a.h"
+#undef SHARED_FN
 
 
 /* $v0 at exit: addiu $v0, $v1, 0x4 at ov_SC02_011:0x80186758 or addiu $v0, $v0, 0x4 at ov_SC02_011:0x80186770; no byte-neutral return: `return 0;` moved `beqz v0,<func_80186740+0x4c>` at +0x14, ov_SC02_011 objdump */
@@ -2017,10 +2011,9 @@ s32 func_80186740(void)
     }
 
 
-void func_801867BC(void *a0) {
-        ((Unkstruct_8011DB30 *)a0)->unk2.s = 0x5;
-        ((Unkstruct_8011DB30 *)a0)->unk1C.s = 0;
-    }
+#define SHARED_FN func_801867BC
+#include "../shared/ov/cls_ce25fd3e4ebd.h"
+#undef SHARED_FN
 
 
 
@@ -2205,11 +2198,13 @@ void func_80186CB4(s32 a0)
 }
 
 
-void func_80186D3C(void) {
-}
+#define SHARED_FN func_80186D3C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_80186D44(void) {
-}
+#define SHARED_FN func_80186D44
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     void func_80186D4C(void *arg0) {
         ((void (*)(s32, s32))guess_StepPairSequence)(((Unkstruct_801202A0 *)arg0)->unkCC.val, &D_801EB518);
@@ -2487,8 +2482,9 @@ void func_80187438(s32 a0) {
 }
 
 
-void func_801874A0(void) {
-}
+#define SHARED_FN func_801874A0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_801874A8(void *a0) {
     D_80195D58[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -2581,8 +2577,9 @@ void func_80187784(void *a0) {
 }
 
 
-void func_801877C0(void) {
-}
+#define SHARED_FN func_801877C0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_801877C8
 #include "../shared/ov/cls_3ec3edde387d.h"
@@ -3348,11 +3345,8 @@ void func_80188D80(s32 a0) {
         ((void (*)(s32, s32))guess_StartActorSequence)((int)arg0, (int)&D_801D458C);
     }
 
-void func_80188DF4(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    ((Unkstruct_801202A0 *)arg0)->unk34.u = arg1;
-    ((Unkstruct_801202A0 *)arg0)->unk2.s = 4;
-    guess_StartActorSequence(arg0, arg3);
-    ((Unkstruct_801202A0 *)arg0)->unk1C.s = arg2;
-}
+#define SHARED_FN func_80188DF4
+#include "../shared/ov/cls_50cf54f9c5dd.h"
+#undef SHARED_FN
 
 

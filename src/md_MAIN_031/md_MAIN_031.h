@@ -44,7 +44,7 @@ extern void guess_SetAnim(Unkstruct_80126B58 *, s32);
 extern s32 func_80161104(void);
 extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
 extern void func_80162F08(Ent_80164930_80164930 *, s32, s32, s32);
-extern void guess_AddVelocityToPos_2(void *);
+extern void guess_AddVelocityToPos_2(S800D22E4 *);
 extern void func_801655E4(void *);
 
 #endif

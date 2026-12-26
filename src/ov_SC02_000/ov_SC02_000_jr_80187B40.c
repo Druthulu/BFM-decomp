@@ -451,7 +451,9 @@ void func_80188D54(s32 param_1) {
 }
 
 
-#include "../shared/ov/func_80188DF0.h"
+#define SHARED_FN func_80188DF0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80188DF8(s32 param_1) {
     func_8018A3C8(D_801E8830);
@@ -818,7 +820,9 @@ void func_80189904(s32 param_1)
 }
 
 
-#include "../shared/ov/func_80189950.h"
+#define SHARED_FN func_80189950
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80189958(s32 param_1) {
     s16 *ptr = &D_8018F71E;
@@ -1202,20 +1206,9 @@ void func_8018A2A0(void) {
 
 
 
-void func_8018A3FC(Ctl_8018A550 *arg0) {
-    s32 i;
-    s16 *ptr;
-    arg0->f0.h.hi = 0;
-    arg0->f0.h.lo = 0;
-    for (i = 0; i < 8; i++) {
-        arg0->ids[i] = 0;
-        ptr = arg0->unk14.v1.unk0[i];
-        arg0->unk14.v1.unk0[i] = 0;
-        if (ptr != 0) {
-            *ptr = 0;
-        }
-    }
-}
+#define SHARED_FN func_8018A3FC
+#include "../shared/ov/cls_f5f609c89ef2.h"
+#undef SHARED_FN
 
 s32 func_8018A440(s16 id, void *rec, s16 x, s16 y, u8 p)
 {

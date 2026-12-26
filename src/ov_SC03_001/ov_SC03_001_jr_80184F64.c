@@ -576,8 +576,9 @@ void func_80185F3C(void *arg0) {
 }
 
 
-void func_80185F9C(void) {
-}
+#define SHARED_FN func_80185F9C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_80185FA4

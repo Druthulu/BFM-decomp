@@ -69,8 +69,9 @@ void func_8017ED8C(s32 arg0)
 }
 
 
-void func_8017EE38(void) {
-}
+#define SHARED_FN func_8017EE38
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017EE40(s32 a0) {
     s32 s0 = a0;
@@ -86,9 +87,9 @@ void func_8017EE40(s32 a0) {
     }
 
 
-void func_8017EEC0(s32 *a0) {
-    func_8012AD44(a0, 3);
-}
+#define SHARED_FN func_8017EEC0
+#include "../shared/multi/cls_d46924f56257.h"
+#undef SHARED_FN
 
 extern s16 D_801D0B7C;
 

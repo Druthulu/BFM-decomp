@@ -225,9 +225,9 @@ void func_800CD054(Unkstruct_80126B58 *a0) {
 /* guess_FreeObjectAndSubObject_23: zeroes object a0 (0x68 bytes) and its +0x20 sub-object (0x84 bytes when that one's first halfword is 1, else 0x38)
  * Confidence medium, code inference: guess_ClearObjectAndSubObject(a0): p = +0x20; p -> guess_ZeroMemory(p, *p == 1 ? 0x84 : 0x38); guess_ZeroMemory(a0, 0x68); spawn steps call it when allocation fails
  * Names ledger: config/names.tsv guess_FreeObjectAndSubObject_23 */
-void guess_FreeObjectAndSubObject_23(void) {
-    KR_AS(void, guess_ClearObjectAndSubObject)();
-}
+#define SHARED_FN guess_FreeObjectAndSubObject_23
+#include "../shared/multi/cls_3baca933b06d.h"
+#undef SHARED_FN
 
 void func_800CD1F4(Unkstruct_80126B58 *a0, void *a1) {
     Poly12Obj *s0;
@@ -388,9 +388,9 @@ void func_800CD57C(Unkstruct_80126B58 *arg0) {
 /* guess_FreeObjectAndSubObject_25: zeroes object a0 (0x68 bytes) and its +0x20 sub-object (0x84 bytes when that one's first halfword is 1, else 0x38)
  * Confidence medium, code inference: guess_ClearObjectAndSubObject(a0): p = +0x20; p -> guess_ZeroMemory(p, *p == 1 ? 0x84 : 0x38); guess_ZeroMemory(a0, 0x68); spawn steps call it when allocation fails
  * Names ledger: config/names.tsv guess_FreeObjectAndSubObject_25 */
-void guess_FreeObjectAndSubObject_25(void) {
-    KR_AS(void, guess_ClearObjectAndSubObject)();
-}
+#define SHARED_FN guess_FreeObjectAndSubObject_25
+#include "../shared/multi/cls_3baca933b06d.h"
+#undef SHARED_FN
 
 void func_800CD670(s32 arg0, Poly12Obj *arg1)
 {
@@ -407,7 +407,8 @@ void func_800CD670(s32 arg0, Poly12Obj *arg1)
 }
 
 
-void func_800CD6D4(void) {
-}
+#define SHARED_FN func_800CD6D4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 INCLUDE_RODATA("asm/md_MAIN_043/nonmatchings/md_MAIN_043", D_800CCB1C);

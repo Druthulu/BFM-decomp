@@ -921,8 +921,9 @@ void func_8017E810(void *a0) {
 #undef SHARED_FN
 
 
-void func_8017E888(void *arg0) {
-}
+#define SHARED_FN func_8017E888
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "common.h"
 
@@ -992,8 +993,9 @@ void func_8017EA74(void *a0) {
 }
 
 
-void func_8017EAE4(void) {
-}
+#define SHARED_FN func_8017EAE4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017EAEC(s32 a0) {
     extern u8 D_80187C00[];
@@ -1562,8 +1564,9 @@ void func_80180070(s32 a0) {
 }
 
 
-void func_8018014C(s32 arg0) {
-}
+#define SHARED_FN func_8018014C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* func_80180154 — per-frame entity tick:
@@ -2669,7 +2672,7 @@ void func_80182340(s32 a0) {
     if ((CAST_SIGN(u16, a0, 0x70) & 2) == 0) {
         if (guess_TickWaitTimer(a0)) {
             if (((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC02_035_80183258.unkE0 == 0) {
-                if (((s32 (*)(s32))func_80182D98)(a0)) {
+                if (func_80182D98(a0)) {
                     if (CAST_SIGN(u16, a0, 0x70) & 1) {
                         ((Unkstruct_801202A0 *)a0)->unk1C.s = rand() % 0x708 + 0xE10;
                     } else {
@@ -2954,9 +2957,9 @@ Rot1CDC func_80182CEC(s32 a1, s32 a2) {
     return ((Rot1CDC (*)(s32, s32))func_8012B77C)(a1 + 4, (s32)sp10);
 }
 
-    s32 func_80182D98(void) {
-        return (D_80078EC1 ^ 0x15) == 0;
-    }
+#define SHARED_FN func_80182D98
+#include "../shared/ov/cls_163a3ca9b6f8.h"
+#undef SHARED_FN
 
 /* The `register ... __asm__("$4")` pin on the FIRST call argument is load-bearing.
  * The target sets $a0 = 0x6FE in the ENTRY block (dbr steals it into the `bnez`
@@ -3174,8 +3177,9 @@ void func_8018332C(s32 a0) {
     }
 }
 
-void func_801835C0(void) {
-}
+#define SHARED_FN func_801835C0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_801835C8(void *arg0) {
     void *temp_a0;
@@ -3406,11 +3410,9 @@ s32 func_80183AFC(s32 a0)
 #undef SHARED_FN
 
 
-void func_80183B80(s32 arg0) {
-        if (arg0 != 0) {
-            *(s32 *)((char *)arg0 + 0x4) |= 0x80000000;
-        }
-    }
+#define SHARED_FN func_80183B80
+#include "../shared/ov/cls_ad7f692270b1.h"
+#undef SHARED_FN
 
 s32 func_80183BA0(s32 a0) {
     s16 sp10[3];

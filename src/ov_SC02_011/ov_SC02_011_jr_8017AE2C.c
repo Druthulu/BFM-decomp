@@ -583,13 +583,21 @@ void func_8017BE60(void *a0) {
 }
 
 
-#include "../shared/ov/func_8017BE9C__76785405.h"
+#define SHARED_FN func_8017BE9C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEA4.h"
+#define SHARED_FN func_8017BEA4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEAC.h"
+#define SHARED_FN func_8017BEAC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEB4.h"
+#define SHARED_FN func_8017BEB4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017BEBC(void *a0) {
     D_80194734[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -1983,8 +1991,9 @@ void func_8017E3F4(s32 a0) {
 }
 
 
-void func_8017E434(void) {
-}
+#define SHARED_FN func_8017E434
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     void func_8017E43C(void) {
         func_80174684(&func_8017E464);
@@ -2015,7 +2024,9 @@ void func_8017E4D8(s32 a0) {
 }
 
 
-#include "../shared/ov/func_8017E518__76785405.h"
+#define SHARED_FN func_8017E518
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
@@ -2037,8 +2048,9 @@ void func_8017E5C8(void) {
 }
 
 
-void func_8017E5E8(void) {
-}
+#define SHARED_FN func_8017E5E8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
     void func_8017E5F0(void *a0)
     {
@@ -2167,9 +2179,9 @@ void func_8017E72C(int a, s16 *b, SVECTOR_8017E72C *c, SVECTOR_8017E72C *d,
 }
 
 
-void func_8017EAC0(void *a0, s32 a1, s32 a2) {
-    guess_SpawnSmallObject(0x2C, a0, 0, (s16)a1, 0, a2, 0);
-}
+#define SHARED_FN func_8017EAC0
+#include "../shared/ov/cls_0a1ec951b44a.h"
+#undef SHARED_FN
 
 void func_8017EB00(void *a0) {
     D_80194C98[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -3013,7 +3025,9 @@ void func_8018015C(u8 *a0) {
 }
 
 
-#include "../shared/ov/func_80180210__76785405.h"
+#define SHARED_FN func_80180210
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
@@ -3088,8 +3102,9 @@ u8 *a0;
 }
 
 
-void func_80180418(void) {
-}
+#define SHARED_FN func_80180418
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 

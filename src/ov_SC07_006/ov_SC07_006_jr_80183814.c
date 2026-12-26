@@ -2786,8 +2786,9 @@ void func_8018A150(void *a0)
 }
 
 
-void func_8018A284(void) {
-}
+#define SHARED_FN func_8018A284
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 

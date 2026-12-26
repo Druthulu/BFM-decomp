@@ -955,8 +955,9 @@ void func_8018CF90(s32 a0) {
 }
 
 
-void func_8018CFF4(void) {
-}
+#define SHARED_FN func_8018CFF4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8018CFFC(s32 *a0)
 {

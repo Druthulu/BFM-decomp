@@ -40,7 +40,6 @@ s32 func_801497A8(Unkstruct_80126B58 *a0);
 void func_80149864(void);
 s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-void guess_AddVelocityToPos_4(void *a0);
 extern void func_800D23D0(void *a0);
 void func_80168BDC(Unkstruct_8011D030 *param_1, s32 param_2, s32 param_3, s32 param_4);
 extern B16 D_800A5E88;
@@ -595,17 +594,21 @@ void func_8017BE60(void *a0) {
 }
 
 
-void func_8017BE9C(void) {
-}
+#define SHARED_FN func_8017BE9C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_8017BEA4(void) {
-}
+#define SHARED_FN func_8017BEA4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_8017BEAC(void) {
-}
+#define SHARED_FN func_8017BEAC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_8017BEB4(void) {
-}
+#define SHARED_FN func_8017BEB4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 
@@ -1039,10 +1042,9 @@ void func_8017C738(s32 a0) {
 
 
 
-void func_8017C8B8(void *a0) {
-
-    D_80187708[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017C8B8
+#include "../shared/ov/cls_134202e56fce.h"
+#undef SHARED_FN
 
 
 
@@ -1331,7 +1333,6 @@ void func_8017D030(Unkstruct_8011D030 *param_1);
 #include "../shared/ov/func_8017D618__744f5451.h"
 
 
-void guess_AddVelocityToPos_4(void *a0);
 void func_8017D728(Unkstruct_8011D030 *a0);
 s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
@@ -3622,8 +3623,9 @@ void func_80181784(s32 a0) {
 }
 
 
-void func_801817DC(void) {
-}
+#define SHARED_FN func_801817DC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 void func_801817E4(s32 entity) {
@@ -4335,8 +4337,9 @@ void func_8018311C(s32 a0) {
 }
 
 
-void func_801831F8(void) {
-}
+#define SHARED_FN func_801831F8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* func_80183200 — per-frame entity tick:
@@ -4584,8 +4587,9 @@ void func_80183A64(void *a0) {
 }
 
 
-void func_80183B14(void) {
-}
+#define SHARED_FN func_80183B14
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* §37 data asm-label alias: the TU already declares

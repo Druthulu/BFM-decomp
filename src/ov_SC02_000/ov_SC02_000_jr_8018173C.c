@@ -149,7 +149,9 @@ void func_80181D68(s32 param_1)
 }
 
 
-#include "../shared/ov/func_80181DE0__76785405.h"
+#define SHARED_FN func_80181DE0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80181DE8(s32 param_1)
 {
@@ -335,7 +337,9 @@ void func_8018251C(s32 param_1) {
 }
 
 
-#include "../shared/ov/func_8018258C__76785405.h"
+#define SHARED_FN func_8018258C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80182594(void *a0) {
     guess_SpawnSmallObjectAtOrigin(0x1A, (s32)a0, 0x4CC04CD, 0);
@@ -528,24 +532,9 @@ void func_80182BD0(u8 *a0) {
 }
 
 
-void func_80182CB4(s32 _arg0)
-{
-    extern BigCopy aMainCamera __asm__("guess_g_MainCamera"); // Names ledger: config/names.tsv guess_g_MainCamera
-    extern BigCopy aD80126E60 __asm__("D_80126E60"); /* typed aliases: no cast (B5 first try `*(BigCopy *)X` raised casts_I +4) */
-    /* T22.c42 (j14:10): GCC's 0xA4 block move into the camera (was the 10 x Blk16_SC02_000_80182CB4 + word tail
-     * loop, Blk16_SC02_000_80182CB4 = Blk16_956C); precedent func_8012A418.h:6. Comment lines keep the file's line
-     * numbers (its REINTERP kept macros are backed by line).
-     *
-     *
-     *
-     *
-     *
-     *
-     *
-     *
-     */
-    aMainCamera = aD80126E60;
-}
+#define SHARED_FN func_80182CB4
+#include "../shared/ov/cls_cdf718580b0f.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80182D00__ed044b29.h"
@@ -632,7 +621,9 @@ void func_80182F78(s32 arg0)
 }
 
 
-#include "../shared/ov/func_80183010__76785405.h"
+#define SHARED_FN func_80183010
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80183018(u8 *a0) {
     guess_SpawnObject(3, (s32)a0, 0, 0, 0, 0, 0, 1);
@@ -1529,7 +1520,9 @@ void func_801852E4(s32 arg0)
 }
 
 
-#include "../shared/ov/func_8018535C__76785405.h"
+#define SHARED_FN func_8018535C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80185364__e0146320.h"
 
@@ -1599,7 +1592,9 @@ void func_8018545C(s32 a0) {
 }
 
 
-#include "../shared/ov/func_801854C4__76785405.h"
+#define SHARED_FN func_801854C4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "common.h"
 

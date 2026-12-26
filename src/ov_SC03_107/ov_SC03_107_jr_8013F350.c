@@ -18,7 +18,7 @@ extern void *func_8005C324(int dst, int src, int n) __asm__("memcpy"); /* Phase-
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
-extern void ApplyMatrixSV(void *m, Svec_801372B0 *in, Svec_801372B0 *out);
+extern void ApplyMatrixSV(void *, void *, void *);
 extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
@@ -1076,8 +1076,9 @@ s32 func_80141A60()
 #include "../shared/ov/func_80141B90.h"
 
 
-void func_80141C04(void) {
-}
+#define SHARED_FN func_80141C04
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 // @class: struct
@@ -1203,11 +1204,13 @@ ad50:
 #include "../shared/ov/func_80142778.h"
 
 
-void func_801427DC(void) {
-}
+#define SHARED_FN func_801427DC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_801427E4(void) {
-}
+#define SHARED_FN func_801427E4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 // @class: struct
@@ -1324,8 +1327,9 @@ void func_80142A80(void)
 #include "../shared/ov/func_80142BB4.h"
 
 
-void func_80142C7C(void) {
-}
+#define SHARED_FN func_80142C7C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80142C84.h"
 
@@ -1628,7 +1632,7 @@ void func_80143B30(void *a0) {
 
      /* size 0x0c */
 
-extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
+extern void ApplyMatrixSV(void *, void *, void *);
 
 void func_80143D28(s32 param_1) {
 
@@ -1676,14 +1680,17 @@ void func_80143E68(void *a0) {
 }
 
 
-void func_80143EA4(void) {
-}
+#define SHARED_FN func_80143EA4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_80143EAC(void) {
-}
+#define SHARED_FN func_80143EAC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-void func_80143EB4(void) {
-}
+#define SHARED_FN func_80143EB4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80143EBC.h"
 
@@ -1889,8 +1896,9 @@ void func_80144A2C(void *a0) {
 #include "../shared/ov/func_80144A68.h"
 
 
-void func_80144A90(void) {
-}
+#define SHARED_FN func_80144A90
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_80144A98.h"
 

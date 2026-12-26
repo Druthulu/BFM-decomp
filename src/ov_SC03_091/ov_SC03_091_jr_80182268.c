@@ -350,8 +350,9 @@ void func_80182A98(s32 a0) {
 #undef SHARED_FN
 
 
-void func_80182CE0(void *arg0) {
-}
+#define SHARED_FN func_80182CE0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80182CE8(s32 param_1)
 {

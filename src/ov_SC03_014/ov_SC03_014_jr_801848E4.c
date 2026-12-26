@@ -1799,7 +1799,9 @@ s32 a0;
 }
 
 
-#include "../shared/ov/func_80188470__76785405.h"
+#define SHARED_FN func_80188470
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "common.h"
 
@@ -2116,7 +2118,9 @@ void func_80188E00(s32 a0) {
 }
 
 
-#include "../shared/ov/func_80188F18.h"
+#define SHARED_FN func_80188F18
+#include "../shared/ov/cls_1a763dd04ffe.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80188F28
 #include "../shared/ov/cls_bb3564308720.h"
@@ -2180,9 +2184,13 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 #undef SHARED_FN
 
 
-#include "../shared/ov/func_801890F8__7c97457d.h"
+#define SHARED_FN func_801890F8
+#include "../shared/ov/cls_7c97457dadac.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_80189104.h"
+#define SHARED_FN func_80189104
+#include "../shared/ov/cls_8917e2f1a95a.h"
+#undef SHARED_FN
 
 /* $v0 at exit: addiu $v0, $v1, 0x4 at ov_SC03_014:0x80189128 or addiu $v0, $v0, 0x8 at ov_SC03_014:0x80189140; no byte-neutral return: `return 0;` moved `beqz v0,<func_80189110+0x4c>` at +0x14, ov_SC03_014 objdump */
 s32 func_80189110(void)
@@ -2201,7 +2209,9 @@ s32 func_80189110(void)
     }
 
 
-#include "../shared/ov/func_8018918C.h"
+#define SHARED_FN func_8018918C
+#include "../shared/ov/cls_ce25fd3e4ebd.h"
+#undef SHARED_FN
 
 
 
@@ -2243,9 +2253,13 @@ fail:
 }
 
 
-#include "../shared/ov/func_801892D4.h"
+#define SHARED_FN func_801892D4
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_801892DC.h"
+#define SHARED_FN func_801892DC
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_801892E4.h"
 
@@ -2578,7 +2592,9 @@ void func_80189B78(void *a0) {
 #undef SHARED_FN
 
 
-#include "../shared/ov/func_80189C74.h"
+#define SHARED_FN func_80189C74
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 /* Declarations copied VERBATIM from src/ov_SC03_014/ov_SC03_014_jr_801848E4.c
  * (guess_TestGameFlag @ line 58/3176, guess_SetGameFlag @ line 43/3253,

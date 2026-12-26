@@ -130,8 +130,9 @@ void func_80185794(void *a0) {
 }
 
 
-void func_80185844(void) {
-}
+#define SHARED_FN func_80185844
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 /* §37 data asm-label alias: the TU already declares
  *   extern struct B16_80185794 D_800A5E88;
@@ -215,8 +216,9 @@ void func_8018592C(void *a0) {
 #undef SHARED_FN
 
 
-void func_80185A28(void) {
-}
+#define SHARED_FN func_80185A28
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* Declarations copied VERBATIM from src/ov_SC03_014/ov_SC03_014_jr_801848E4.c

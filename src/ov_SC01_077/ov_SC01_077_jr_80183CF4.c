@@ -100,8 +100,9 @@ void func_80183CF4(int param_1) {
 }
 
 
-void func_80183DD8(void) {
-}
+#define SHARED_FN func_80183DD8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 
@@ -449,10 +450,9 @@ void func_8018469C(s32 param_1) {
     }
 }
 
-void func_801846F8(s32 a0) {
-    ((Unkstruct_801202A0 *)a0)->unk2.s = 5;
-    ((Unkstruct_801202A0 *)a0)->unk1C.s = 0x14;
-}
+#define SHARED_FN func_801846F8
+#include "../shared/ov/cls_5ee52ebf13e5.h"
+#undef SHARED_FN
 
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (97 ins, relocation-masked); $s0=&spr (call-crossing) + $s1=param_1 fell out naturally (no pins needed); frame 0x40 from svec(8)+spr(20)

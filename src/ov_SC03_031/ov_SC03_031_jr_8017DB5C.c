@@ -976,8 +976,9 @@ void func_8017FE54(void *arg)
 }
 
 
-void func_8017FF18(void) {
-}
+#define SHARED_FN func_8017FF18
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017FF20(void *a0) {
     u8 *p = guess_g_ObjectTable;
@@ -1443,8 +1444,9 @@ void func_80180DF8(s32 a0) {
 }
 
 
-void func_80180E54(void) {
-}
+#define SHARED_FN func_80180E54
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80180E5C
 #include "../shared/ov/cls_9dbe668f97c6.h"
@@ -1931,8 +1933,9 @@ void func_80181B78(void *a0) {
 #undef SHARED_FN
 
 
-void func_80181C74(void) {
-}
+#define SHARED_FN func_80181C74
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* Declarations copied VERBATIM from src/ov_SC03_014/ov_SC03_014_jr_801848E4.c

@@ -29,5 +29,6 @@ void func_800CAEF8(void *a0) {
 }
 
 
-void func_800CAF38(void) {
-}
+#define SHARED_FN func_800CAF38
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN

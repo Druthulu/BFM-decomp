@@ -1926,9 +1926,9 @@ void func_801803E0(s32 a0)
     }
 }
 
-void func_8018043C(void *a0) {
-    D_80188E00[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8018043C
+#include "../shared/ov/cls_c2631661af03.h"
+#undef SHARED_FN
 
 void func_80180478(s32 a0)
 {
@@ -2533,8 +2533,9 @@ void func_801817BC(int param_1)
 }
 
 
-void func_80181834(void) {
-}
+#define SHARED_FN func_80181834
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #include "common.h"
 
@@ -3492,8 +3493,9 @@ void func_801830A8(void *a0) {
 }
 
 
-void func_80183120(void) {
-}
+#define SHARED_FN func_80183120
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 s32 func_80183128(void *a0, s32 a1, s32 a2) {
     s16 arr1[3];

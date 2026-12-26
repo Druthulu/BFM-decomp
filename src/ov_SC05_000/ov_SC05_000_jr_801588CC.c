@@ -300,7 +300,9 @@ void func_801599A4(Unkstruct_80126B58 *a0) {
 
 #include "../shared/ov/func_801599E0.h"
 
-#include "../shared/ov/func_80159A18.h"
+#define SHARED_FN func_80159A18
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 // @class: struct
@@ -357,9 +359,9 @@ mask:
 
 #include "../shared/ov/func_80159B3C.h"
 
-void func_80159B70(Unkstruct_80126B58 *a0) {
-    D_80180A70[a0->unk2.u]();
-}
+#define SHARED_FN func_80159B70
+#include "../shared/ov/cls_3e9c91562d04.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80159BAC.h"

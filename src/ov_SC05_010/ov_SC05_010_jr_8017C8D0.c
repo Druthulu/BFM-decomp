@@ -81,8 +81,9 @@ void func_8017D7EC(s32 a0) {
 #undef SHARED_FN
 
 
-void func_8017D908(void *arg0) {
-}
+#define SHARED_FN func_8017D908
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017D910(void) {
 

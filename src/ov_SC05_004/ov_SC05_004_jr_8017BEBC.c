@@ -1441,8 +1441,9 @@ void func_8017EA18(s32 a0) {
 }
 
 
-void func_8017EA7C(void *arg0) {
-}
+#define SHARED_FN func_8017EA7C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_8017EA84(void *arg0) {
     ((void (*)(void *, void *))func_80178CBC)(arg0, &D_801854E0);
@@ -1466,21 +1467,17 @@ void *a0;
     return (s32)func_80172710;
 }
 
-void func_8017EB58(void *arg0)
-{
-  int new_var;
-  ((void (*)(s32, s32)) func_8012AD44)(new_var, 1);
-  new_var = 0x100000;
-}
+#define SHARED_FN func_8017EB58
+#include "../shared/multi/cls_7a07049ae88a.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017EB78
 #include "../shared/ov/cls_8b720904d1d1.h"
 #undef SHARED_FN
 
-    void func_8017EBA0(void *a0) {
-        ((Unkstruct_801202A0 *)a0)->unk1C.s = 0xc0;
-        ((void (*)(s32, s32))func_8012AD44)((s32)a0, 0x3);
-    }
+#define SHARED_FN func_8017EBA0
+#include "../shared/ov/cls_682ad43df8f9.h"
+#undef SHARED_FN
 
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 

@@ -214,9 +214,9 @@ void func_8017DF48(void *a0) {
     func_8017DFE0(((u8 *)guess_g_MainCamera));
 }
 
-void func_8017DFE0(void *a0) {
-    D_801873F4[((Unkstruct_80126948 *)a0)->unk4]();
-}
+#define SHARED_FN func_8017DFE0
+#include "../shared/ov/cls_ffbfdede6816.h"
+#undef SHARED_FN
 
 
 
@@ -847,8 +847,9 @@ void func_8017F8EC(s32 a0) {
 }
 
 
-void func_8017F9C8(void *arg0) {
-}
+#define SHARED_FN func_8017F9C8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 
 /* func_8017F9D0 — per-frame entity tick:
@@ -1326,10 +1327,9 @@ void func_801806B8(s32 a0) {
 #include "../shared/ov/cls_033644294f53.h"
 #undef SHARED_FN
 
-    void func_80180790(void *arg0) {
-        ((Unkstruct_801202A0 *)arg0)->unk1C.s = 0x20;
-        ((void (*)(s32, s32))func_8012AD44)((s32)arg0, 0x4);
-    }
+#define SHARED_FN func_80180790
+#include "../shared/ov/cls_2bf292786f8a.h"
+#undef SHARED_FN
 
 void func_801807B8(void *arg0) {
 
@@ -1379,20 +1379,9 @@ void func_80180918(s32 a0) {
     func_80182178();
 }
 
-/* $v0 at exit: result of func_801330E0 or entry $v0, unset; no byte-neutral return: `return 0;` moved `beqz v1,<func_8018095C+0x48>` at +0x10, ov_SC03_101 objdump */
-s32 func_8018095C(void *a0)
-{
-    void *v1 = ((Unkstruct_801202A0 *)a0)->unkCC.p;
-    s16 *dest;
-    if (v1 == NULL) {
-        return;
-    }
-    ((RenderHead *)v1)->unk8.w.unk8.u = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
-    ((RenderHead *)v1)->unk8.w.unkA.u = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
-    ((RenderHead *)v1)->unk8.w.unkC.u = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
-    dest = (s16 *)((s32)v1 + 0x8);
-    func_801330E0(dest, dest, -0x100);
-}
+#define SHARED_FN func_8018095C
+#include "../shared/ov/cls_49c7c560f5e3.h"
+#undef SHARED_FN
 
 
 
@@ -1580,8 +1569,9 @@ void func_80180E50(void *a0)
 }
 
 
-void func_80180ED8(void *arg0) {
-}
+#define SHARED_FN func_80180ED8
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80180EE0(void *a0)
 {
@@ -2020,8 +2010,9 @@ void func_80181914(void *ent, void *spr, u32 *q, u32 *ot)
 }
 
 
-void func_80181E34(void) {
-}
+#define SHARED_FN func_80181E34
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_80181E3C(void) {
 

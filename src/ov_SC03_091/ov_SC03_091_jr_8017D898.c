@@ -816,8 +816,9 @@ void func_80182198(s32 a0) {
 }
 
 
-void func_801821E0(void) {
-}
+#define SHARED_FN func_801821E0
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_801821E8
 #include "../shared/ov/cls_f20862023f44.h"

@@ -2974,8 +2974,9 @@ loop:
     if (i < 0x10) goto loop;
 }
 
-void func_80039300(void) {
-}
+#define SHARED_FN func_80039300
+#include "shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 /* func_80039308 (main, src/800_c.c, 518 ins) -- BANKED byte-identical, P32 T4c hand pass (S85, 2026-09-06),
  * ZERO register pins, zero fences, zero asm bodies.  Sequencer note-on / voice allocation: walks the track's

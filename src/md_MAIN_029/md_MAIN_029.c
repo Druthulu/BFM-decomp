@@ -35,8 +35,9 @@ void func_800CAEE0(Unkstruct_80126B58 *a0) {
 #undef SHARED_FN
 
 
-void func_800CAF5C(void) {
-}
+#define SHARED_FN func_800CAF5C
+#include "../shared/multi/cls_767854057419.h"
+#undef SHARED_FN
 
 void func_800CAF64(s32 a0) {
     guess_SpawnSmallObjectAtOrigin(0x38, a0, 0x8000, 0);
