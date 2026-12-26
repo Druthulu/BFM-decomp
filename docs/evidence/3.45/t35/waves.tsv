@@ -1,0 +1,14 @@
+# Cast sites per typing wave before (0846a0e639, T35 start) and after (459faa4afd) the dedupe; type_census --sites on both trees, the same tool.
+# C ((T *)b)->f; raw P I X M; K kept-cast macros (CAST_*, LO*/HI*, RET_AS, KR_AS). files: at least one site of C, P, I, X, M or K. T30 (residue) has no region of its own.
+region	before_struct_view_C	before_raw_PIXM	before_kept_macros_K	before_sites	before_files	before_files_without_K	after_struct_view_C	after_raw_PIXM	after_kept_macros_K	after_sites	after_files	after_files_without_K
+T23 ov_SC01, ov_SC07	32373	17560	3236	53169	482	480	31969	17417	3172	52558	482	480
+T24 ov_SC02	34386	17180	4173	55739	414	412	33791	17019	4135	54945	414	412
+T25 ov_SC04	28867	14815	2752	46434	405	405	28454	14677	2701	45832	396	396
+T26 ov_SC05	24758	12386	2409	39553	361	361	24495	12306	2400	39201	352	352
+T27 ov_SC06	42543	21811	5510	69864	505	505	42158	21564	5496	69218	505	505
+T28 ov_SC03_001-096	49939	24540	5306	79785	637	637	49403	24441	5262	79106	637	637
+T29 ov_SC03_097-126	47597	23993	4958	76548	634	634	46935	23872	4915	75722	627	627
+T23-T29 together	260463	132285	28344	421092	3438	3434	257205	131296	28081	416582	3413	3409
+main, resident, md_*, ov_MAIN	12	102	601	715	72	22	12	102	573	687	71	22
+src/shared	7	43	483	533	361	25	447	169	517	1133	587	246
+all	260482	132430	29428	422340	3871	3481	257664	131567	29171	418402	4071	3677
