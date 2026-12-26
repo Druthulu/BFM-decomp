@@ -104,7 +104,7 @@ Long gates go through `tools/run.sh` with a raised timeout, never a poll loop.
 - OS / shells: Linux / bash
 - Python: /usr/bin/python3 (3.12.3)
 - Pins: `docs/ops/version-pin-summary.md`; WSL disk capped at 75 GB (`docs/ops/wsl-disk-capped-75gb.md`)
-- Harness gotchas: `make tools-health` runs in the foreground (the low-memory guard kills it in background)
+- Harness gotchas: `make tools-health` takes over 600 s: run it as a background shell under `pa_guard.py`, exit code read directly, never through a pipe
 
 ## Docs map <!-- roles: expert coder planner review auditor curator -->
 - `docs/ops/INDEX.md` — setup, env, pins, per-topic ops notes

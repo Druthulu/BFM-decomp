@@ -122,11 +122,25 @@ def _git(*args):
     return subprocess.run(["git", *args], cwd=REPO, capture_output=True, text=True)
 
 
+def _names_facts(rev):
+    """What a ranking can depend on at `rev`: the symbol files, and config/names.tsv without its basis, evidence and citation text."""
+    syms = _git("ls-tree", rev, "config/").stdout.splitlines()
+    rows, drop = [], None
+    for ln in _git("show", f"{rev}:config/names.tsv").stdout.splitlines():
+        if ln.strip() and not ln.startswith("#"):
+            v = ln.split("\t")
+            if drop is None:
+                drop = {i for i, c in enumerate(v) if c in ("basis", "evidence", "citation")}
+            rows.append([x for i, x in enumerate(v) if i not in drop])
+    return [l for l in syms if "\tconfig/symbols" in l], rows
+
+
 def names_counts(rev):
     """P3.44 T13: the names columns at git rev `rev` from docs/leverage.tsv (the units) and config/names.tsv (the tiers).
     Per unit: placeholder if named != yes (partial = some binary still uses the placeholder); else guess if the name starts
     `guess_`; else cited if the ledger has that name at tier cited; else other (named outside the ledger: SDK names).
-    Blank (stderr says why) when the rev has no leverage.tsv, or names/symbols changed after leverage.tsv was regenerated."""
+    Blank (stderr says why) when the rev has no leverage.tsv, or names/symbols changed after leverage.tsv was regenerated
+    (a change to names.tsv's basis, evidence or citation text alone does not count)."""
     blank = {k: "" for k in NAMES_COLS}
     lev = _git("show", f"{rev}:docs/leverage.tsv")
     if lev.returncode:
@@ -135,6 +149,8 @@ def names_counts(rev):
     paths = ["config/names.tsv", "config/symbols*.txt"]
     last = _git("rev-list", "-1", rev, "--", "docs/leverage.tsv").stdout.strip()
     later = _git("rev-list", f"{last}..{rev}", "--", *paths).stdout.split()
+    if later and _names_facts(last) == _names_facts(rev):
+        later = []                                         # only cites moved (P3.45 T34: remap after the header landings)
     dirty = _git("status", "--porcelain", "--", *paths, "docs/leverage.tsv").stdout.strip() if rev == "HEAD" else ""
     if later or dirty:
         why = f"{len(later)} commit(s) after {last[:9]}" if later else "uncommitted edits"

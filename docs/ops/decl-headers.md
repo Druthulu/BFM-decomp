@@ -17,7 +17,8 @@ Order inside: by address, data first, then functions. No types in them: types st
    touched TU compiles to HEAD's assembly. `--dry-run --out DIR` leaves a patch in DIR and the repo alone.
    It lists what leaves game.h and overlay.h, by reason; no reason, or over 5% of one without `--allow-shrink REASON`: rc 1, nothing written.
    Name all binaries in one run: the fixed cost is paid once, and a shared body loses an extern only when every includer has the header.
-   Pace: 16 ov_SC02 overlays, 490 units, 3 rounds: 76 s, 3.1 GB at -j 16. A second run on a landed binary writes 0 files.
+   Pace: 16 ov_SC02 overlays, 490 units, 3 rounds: 76 s, 3.1 GB at -j 16; the whole fleet, 4,121 units: 3 min warm, 19 to 39 min
+   when many def-conflicts have to be isolated, up to 12.7 GB. A second run on a landed binary writes 0 files.
 3. `PY tools/decl_headers.py remap --apply`, BEFORE the commit: it reads `git diff HEAD` and moves every `file:line` cite under `config/`
    and the line-matched rows of `ledgers/restruct.jsonl`. rc 1 = it lists cites it could not carry: settle each by hand.
    A cited range keeps its surviving lines and gains the header line of each extern that left it (`a.c:9-20, a.h lines 3`; the header first
@@ -66,6 +67,8 @@ dir headers, one in a dir leaves it per file; kind `include` = a .c file that re
 `plan` and `--check` print the counts by cause. Each is a real disagreement to settle (retype, then `apply` again), not a format matter.
 
 ## Traps
+- `src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c` has 5 `#line` lines that change cc1's code: keep them (cookbook, tag line-directive).
+- When the last dir lands, names whose type is now the same everywhere move up to game.h and overlay.h: run `apply --all` until it writes 0.
 - A scratch tree whose `ledgers/` is a symlink writes the real ledgers.
 - `type_census` rewrites `docs/struct-map.md` of the tree it runs in, `--out-dir` or not.
 - `make clean` deletes the sig census (`build/sig_evidence/`): rerun `sig_evidence.py -j 16` before `--check` or `struct_twins`.
