@@ -23,3 +23,4 @@ T34 | done | headers for the whole fleet | - | tasks/T34.md | logs/T34.md | -
 T35 | done | engine dedupe retried: the exception families and private copies on the typed tree | - | tasks/T35.md | logs/T35.md | R3.45-015,R3.45-017,R3.45-018
 T38 | review | trial: one struct per actor kind and fewer sign unions, measured on a few kinds | - | tasks/T38.md | logs/T38.md | -
 T41 | done | land T38's sign patch: actor fields as one plain type | - | tasks/T41.md | logs/T41.md | -
+T36 | done | the verbatim asm bodies: trampolines to C, Sony pieces relabelled, one hand-asm routine | - | tasks/T36.md | logs/T36.md | -
