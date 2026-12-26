@@ -1,4 +1,5 @@
 #include "common.h"
+#include "main.h"
 
 INCLUDE_ASM("asm/nonmatchings/libc2_2", func_80061E90);
 

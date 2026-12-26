@@ -1,4 +1,5 @@
 #include "common.h"
+#include "main.h"
 
 /* libspu SpuWrite: clamp the transfer size to 0x7EFF0, hand off to the writer
  * func_8003AE14; if the transfer flag D_8006B584 is clear, clear the status
@@ -7,9 +8,6 @@ s32 SpuWrite(addr, size)
 s32 addr;
 s32 size;
 {
-    extern void func_8003AE14(s32 addr, s32 size);
-    extern s32 D_8006B584;
-    extern s32 D_8006B580;
 
     if ((u32)size > 0x7EFF0) {
         size = 0x7EFF0;

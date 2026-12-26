@@ -1,4 +1,5 @@
 #include "common.h"
+#include "main.h"
 
 /* SetRotMatrix: PsyQ libgte: loads a MATRIX's rotation part into the GTE rotation registers
  * Cited, library symbol: linked PsyQ symbol at this address (build/us/SLUS_007.26.map)

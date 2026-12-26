@@ -1,6 +1,5 @@
 #include "common.h"
-
-extern void SpuQuit(void);
+#include "main.h"
 
 void func_8003D630(void) {
     SpuQuit();

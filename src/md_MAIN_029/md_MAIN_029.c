@@ -1,11 +1,5 @@
 #include "common.h"
-
-extern s32 guess_AllocRenderWorkRecord(s32 a0);
-
-extern s32 D_800CB528;
-extern s32 D_800CB568;
-extern s32 D_800CB5A8;
-extern s32 D_800CB4E8;
+#include "md_MAIN_029.h"
 
 void func_800CAE0C(void) {
     guess_AllocRenderWorkRecord((s32) &D_800CB528);
@@ -19,22 +13,14 @@ void func_800CAE0C(void) {
 
 void func_800CAE64(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_800CB49C[])(void);
     a0->unk44.u |= 8;
     D_800CB49C[a0->unk197]();
 }
 
-
-extern void func_800CAEE0(Unkstruct_80126B58 *a0);
 void func_800CAEA8(Unkstruct_80126B58 *a0) {
     func_800CAEE0(a0);
     a0->unk197 += 1;
 }
-
-
-extern s32 func_80165910(void);
-extern void func_801655E4(void *a0);
-extern void func_800CAF64(s32 a0);
 
 void func_800CAEE0(Unkstruct_80126B58 *a0) {
     if (func_80165910() == 0) {
@@ -44,10 +30,6 @@ void func_800CAEE0(Unkstruct_80126B58 *a0) {
     a0->unk197 += 1;
 }
 
-
-extern s32 D_80078EC8;
-extern s32 func_80165A20(Unkstruct_80126B58 *a0);
-
 #define SHARED_FN func_800CAF30
 #include "../shared/slot_800CAE08/cls_a794c5bff4fe.h"
 #undef SHARED_FN
@@ -56,25 +38,14 @@ extern s32 func_80165A20(Unkstruct_80126B58 *a0);
 void func_800CAF5C(void) {
 }
 
-extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32 a0, void *a1, s32 a2, s32 a3);
-
 void func_800CAF64(s32 a0) {
     guess_SpawnSmallObjectAtOrigin(0x38, a0, 0x8000, 0);
 }
 
 
 void func_800CAF90(Unkstruct_8011D030 *a0) {
-    extern s16 D_800CB4A8[];
-    extern s16 D_800CB4AA[];
-    extern u8 D_800D387C[];
     extern u16 D_80126BC8;
-    extern u16 D_80126BCA;
     extern u16 D_80126BCC;
-    extern void *guess_AllocSpriteObject(void);
-    extern void func_800CB2AC(Unkstruct_8011D030 *a0);
-    extern void func_8001CC3C(Unkstruct_800B5BD8 *a0, void *a1, s32 a2, s32 a3);
-    extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    extern void guess_PlaySoundUnlessSkipped(s32 a0);
     s32 pad[2];
     s32 t;
     s32 angle;
@@ -105,13 +76,8 @@ void func_800CAF90(Unkstruct_8011D030 *a0) {
     guess_PlaySoundUnlessSkipped(0x8E9);
 }
 
-
-
-extern u8 D_80078EC1;
 extern s16 D_80126BCC;
-extern u16 D_80126BCA;
 extern s16 D_80126BC8;
-extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 
 s32 func_80146AB4(s32, void *, s32, s32, s32, s32, s32);
 s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
@@ -172,15 +138,6 @@ void func_800CB0D0(Unkstruct_8011D030 *arg0) {
 
 void func_800CB2AC(Unkstruct_8011D030 *a0)
 {
-    extern u8 D_80078EC1;
-    extern u16 D_800CB4B4[];
-    extern Blk20 D_800AE620;
-    extern s16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
-    extern s16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
-    extern s16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
-    extern void RotMatrixY(s32, void *);
-    extern void guess_RotTransSVWithMatrix(s32, s32, s32);
-    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
     Unkstruct_8011D030 *s1;
     Unkstruct_800B5BD8 *p;
@@ -220,7 +177,6 @@ void func_800CB2AC(Unkstruct_8011D030 *a0)
 
 void func_800CB460(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_800CB4BC[])(void);
     D_800CB4BC[a0->unk2.u]();
 }
 

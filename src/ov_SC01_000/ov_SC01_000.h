@@ -40,6 +40,7 @@ extern s32 D_80114EB0;
 extern s32 D_80114EC8;
 extern BigCopy D_80114EE8;
 extern u16 guess_g_OpenMenuId; // Names ledger: config/names.tsv guess_g_OpenMenuId
+extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 extern s16 guess_g_MenuExitRequest; // Names ledger: config/names.tsv guess_g_MenuExitRequest
 extern u8 guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
 extern s16 D_8011514E;
@@ -828,6 +829,7 @@ extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *, void *);
 extern void guess_BuildCircle12Points(struct Poly12Obj *, u16);
 extern void func_8002A790(u8 *);
 extern s32 VectorNormalSS(void *, void *);
+extern s32 func_800491EC(void);
 extern void RotMatrixYXZ(void *, void *);
 extern MATRIX *RotMatrixZYX(s32, s32);
 extern void GsInitCoordinate2(s32, void *);
@@ -850,6 +852,7 @@ extern void func_800CFBCC(u16);
 extern void func_800D1724(s32);
 extern struct Unkstruct_800B5BD8 *func_800D222C(void *, s32, s32);
 extern u32 *func_800D2650(Unkstruct_8017DD28 *, u8 *, s16, s16, s32, u32);
+extern void guess_BcdToDigitCodes(s32, s32, void *, s32);
 extern void func_80128288(void);
 extern s32 func_801288B0(void);
 extern s32 func_801288E8(s32);

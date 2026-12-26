@@ -1,4 +1,5 @@
 #include "common.h"
+#include "main.h"
 
 /* func_8003DC90 — main / src/sgap_4.c (191 ins).  Worked example: the SAME-TU neighbour
  * func_8003DF8C (§194-E) — same house style: `register s32 zr __asm__("$0")` + `i = arg0 + zr`

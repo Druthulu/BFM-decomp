@@ -1,4 +1,5 @@
 #include "common.h"
+#include "main.h"
 
 INCLUDE_ASM("asm/nonmatchings/snd6", _SsSeqPlay);
 

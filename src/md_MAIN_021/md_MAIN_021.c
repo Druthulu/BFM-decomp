@@ -1,9 +1,8 @@
 #include "common.h"
+#include "md_MAIN_021.h"
 
-extern s32 guess_AllocRenderWorkRecord(s32 *a0);
 void func_800CAE0C(void) {
 
-    extern s32 D_800CB538;
     guess_AllocRenderWorkRecord(&D_800CB538);
 }
 
@@ -12,22 +11,11 @@ void func_800CAE0C(void) {
 
 void func_800CAE34(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_800CB4FC[])(void);
     a0->unk44.u |= 8;
     D_800CB4FC[a0->unk197]();
 }
 
-
-extern void func_800CAEB0(Unkstruct_80126B58 *a0);
 #include "../shared/slot_800CAE08/func_800CAE78__3873a7ac.h"
-
-
-extern void func_801657A0(void);
-extern s32 func_80165910(void);
-extern void guess_PlaySoundUnlessSkipped(s32 arg0);
-extern void func_8014B944(s32 a0, s32 a1, s32 a2);
-extern void func_801655E4(void *a0);
-extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
 void func_800CAEB0(Unkstruct_80126B58 *a0) {
     KR_AS(void, func_801657A0)(a0);
@@ -43,11 +31,6 @@ void func_800CAEB0(Unkstruct_80126B58 *a0) {
 
 void func_800CAF38(void *a0) {
 
-    extern s32 D_80078EC8;
-    extern s32 D_80078EA4;
-    extern void func_80165840(void);
-    extern s32 func_80165A20(Unkstruct_80126B58 *);
-
     if (D_80078EC8 == 0) {
         func_80165840();
         func_80165A20((s32)a0);
@@ -61,16 +44,6 @@ void func_800CAF8C(void) {
 }
 
 void func_800CAF94(Unkstruct_8011D030 *arg0) {
-
-    extern u8   D_80078EC1;
-    extern u16  guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
-    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-    extern void func_80017DC4(void *a0, void *a1);
-    extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-    extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
-    extern void func_800D23D0(void *a0);
-    extern void RotMatrixYXZ(void *a0, void *a1);
-    extern void func_80048D9C(void *a0, void *a1);
 
     s16 sv[4];
     s16 rot[4];
@@ -121,21 +94,6 @@ void func_800CAF94(Unkstruct_8011D030 *arg0) {
 
 
 void func_800CB0C8(Unkstruct_8011D030 *arg0) {
-
-
-    extern u8   D_80078EC1;
-    extern u16  guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
-    extern Blk20 D_800AE620;
-    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-    extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    extern void func_80017DC4(void *a0, void *a1);
-    extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-    extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
-    extern void func_800D23D0(void *a0);
-    extern void RotMatrixYXZ(void *a0, void *a1);
-    extern void RotMatrixZ(s32 a0, void *a1);
-    extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-    extern void func_80048D9C(void *a0, void *a1);
 
     u16   vec[4];
     Blk20 blk;
@@ -203,24 +161,11 @@ void func_800CB0C8(Unkstruct_8011D030 *arg0) {
 
 void func_800CB33C(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_800CB508[])(void);
     D_800CB508[a0->unk2.u]();
 }
 
 
 void func_800CB378(Unkstruct_8011D030 *arg0) {
-
-    extern u8 D_80078EC1;
-    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-    extern void *guess_AllocSpriteObject(void);
-    extern void func_8001CD50(Unkstruct_800B5BD8 *a0, s32 a1);
-    extern void guess_BuildCircle12Points(void *a0, u16 a1);
-    extern u8 D_800CB558;
-    extern u8 D_800CB559;
-    extern u8 D_800CB55A;
-    extern u8 D_800CB55C;
-    extern u8 D_800CB55D;
-    extern u8 D_800CB55E;
 
     Unkstruct_800B5BD8 *s0;
     u8 *v1;
@@ -262,9 +207,6 @@ void func_800CB378(Unkstruct_8011D030 *arg0) {
 
 void func_800CB478(Unkstruct_8011D030 *param_1)
 {
-    extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-    extern u8 D_80078EC1;
     s32 a1;
     s32 counter;
 

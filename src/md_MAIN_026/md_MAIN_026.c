@@ -1,9 +1,5 @@
 #include "common.h"
-
-extern s32 guess_AllocRenderWorkRecord(s32 a0);
-
-extern s32 D_800CBBB8;
-extern s32 D_800CBB78;
+#include "md_MAIN_026.h"
 
 void func_800CAE0C(void)
 {
@@ -16,20 +12,14 @@ void func_800CAE0C(void)
 
 void func_800CAE44(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_800CBB10[])(void);
     a0->unk44.u |= 8;
     D_800CBB10[a0->unk197]();
 }
 
-
-extern void func_800CAEC0(Unkstruct_80126B58 *arg0);
 #include "../shared/slot_800CAE08/func_800CAE88__3eeb9c91.h"
 
 
 void func_800CAEC0(Unkstruct_80126B58 *arg0) {
-    extern s32 func_80165910(void);
-    extern void func_801655E4(void *arg0);
-    extern void guess_PlaySoundUnlessSkipped(s32 arg0);
 
     if (func_80165910() == 0) {
         func_801655E4((s32)arg0);
@@ -37,9 +27,6 @@ void func_800CAEC0(Unkstruct_80126B58 *arg0) {
     }
     arg0->unk197 += 1;
 }
-
-
-extern s32 guess_SpawnObject(s32, void *, s32, s32, s32, s32, s32, s32);
 
 void func_800CAF10(Unkstruct_80126B58 *arg0) {
     guess_SpawnObject(0xB, (s32)arg0, 0, 0, 0, 0, 0, 0);
@@ -49,11 +36,6 @@ void func_800CAF10(Unkstruct_80126B58 *arg0) {
 
 
 void func_800CAF68(Unkstruct_80126B58 *arg0) {
-    extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
-    extern Ent_80164930_80164930 *func_8014C088(void *a0, s32 a1);
-    extern s32 guess_SpawnObject(s32 a0, void *a1, s32 a2, s32 a3, s32 sp5, s32 sp6, s32 sp7, s32 sp8);
-    extern void guess_PlaySoundUnlessSkipped(s32 arg0);
-    extern void func_800CB098(Unkstruct_80126B58 *a0);
     Unkstruct_80078E78 *p = &guess_g_PlayerRecord;
 
     if (func_8014C088(arg0, 0xB) == 0 || arg0->unkBE != 0) {
@@ -67,11 +49,6 @@ void func_800CAF68(Unkstruct_80126B58 *arg0) {
     }
 }
 
-
-extern Ent_80164930_80164930 *func_8014C088(void *a0, s32 a1);
-extern s32 func_80165A20(Unkstruct_80126B58 *a0);
-extern void func_800CB108(s32 *arg0);
-
 void func_800CB010(Unkstruct_80126B58 *arg0) {
     if (func_8014C088((s32)arg0, 0xB) == 0) {
         arg0->unk197 += 1;
@@ -81,17 +58,12 @@ void func_800CB010(Unkstruct_80126B58 *arg0) {
     }
 }
 
-
-extern void func_800CB108(s32 *arg0);
 void func_800CB078(void) {
     KR_AS(void, func_800CB108)();
 }
 
 
 #include "common.h"
-
-extern Unkstruct_801202A0 *func_8014C168(s32 *arg0, s32 arg1);
-extern Ent_80164930_80164930 *func_8014C088(void *arg0, s32 arg1);
 
 void func_800CB098(Unkstruct_80126B58 *a0) {
     Unkstruct_801202A0 *s0;
@@ -108,9 +80,6 @@ void func_800CB098(Unkstruct_80126B58 *a0) {
     }
 }
 
-
-extern Unkstruct_801202A0 *func_8014C168(s32 *arg0, s32 arg1);
-
 void func_800CB108(s32 *arg0) {
     Unkstruct_801202A0 *s0;
 
@@ -120,14 +89,8 @@ void func_800CB108(s32 *arg0) {
     }
 }
 
-
-
-extern void guess_FreeObjectAndSubObject_12(void);
-
 void func_800CB134(Ent_80164930_80164930 *arg0) {
 
-    extern u8 D_80078EC1;
-    extern void (*D_800CBB24[])(void);
     if (D_80078EC1 == 0x16) {
         u16 v0 = arg0->unk2.u;
         D_800CBB24[v0]();
@@ -138,11 +101,6 @@ void func_800CB134(Ent_80164930_80164930 *arg0) {
 
 
 void func_800CB190(Ent_80164930_80164930 *arg0) {
-    extern void func_800CB5F4(Ent_80164930_80164930 *a0);
-    extern s32 guess_SpawnObject(s32, void *, s32, s32, s32, s32, s32, s32);
-    extern void guess_SetWaitTimer_2(void *, s32);
-    extern void guess_NextStep(void *);
-    extern s32 rand(void);
 
     s32 color;
     s32 tmp;
@@ -164,22 +122,6 @@ void func_800CB190(Ent_80164930_80164930 *arg0) {
 
 
 #include "common.h"
-
-extern s32 guess_TickWaitTimer_2(void *a0);
-extern s32 func_80146578(void);
-extern void guess_InitObjectKind6(Unkstruct_800B5BD8 *a0, s32 a1);
-extern void guess_BuildCircle12Points(void *, unsigned short);
-extern void guess_NextStep(void *a0);
-extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
-
-extern u8 D_800CBBD8;
-extern u8 D_800CBBD9;
-extern u8 D_800CBBDA;
-extern u8 D_800CBBDB;
-extern u8 D_800CBBDC;
-extern u8 D_800CBBDD;
-extern u8 D_800CBBDE;
-extern u8 D_800CBBDF;
 
 void func_800CB278(Unkstruct_80126B58 *param_1)
 { s32 *q_0;
@@ -228,8 +170,6 @@ void func_800CB278(Unkstruct_80126B58 *param_1)
 
 #include "common.h"
 
-extern void func_800CB5F4(Ent_80164930_80164930 *a0);
-
 void func_800CB3C0(Ent_80164930_80164930 *arg0) {
     RenderHead *s0;
     s16 w;
@@ -255,15 +195,6 @@ void func_800CB3C0(Ent_80164930_80164930 *arg0) {
 
 
 void func_800CB470(Ent_80164930_80164930 *arg0) { s32 *q_0;
-    extern void func_800CB5F4(Ent_80164930_80164930 *a0);
-    extern s32 func_80012F74(s32 a0, s32 a1, s32 a2, s32 a3);
-    extern void guess_NextStep(void *a0);
-    extern u8 D_800CBBD8;
-    extern u8 D_800CBBD9;
-    extern u8 D_800CBBDA;
-    extern u8 D_800CBBDC;
-    extern u8 D_800CBBDD;
-    extern u8 D_800CBBDE;
 
     Poly12Obj *base;
     RenderHead *s1;
@@ -290,8 +221,6 @@ void func_800CB470(Ent_80164930_80164930 *arg0) { s32 *q_0;
     }
 }
 
-
-extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
 /* guess_FreeObjectAndSubObject_12: zeroes object a0 (0x68 bytes) and its +0x20 sub-object (0x84 bytes when that one's first halfword is 1, else 0x38)
  * Confidence medium, code inference: guess_ClearObjectAndSubObject(a0): p = +0x20; p -> guess_ZeroMemory(p, *p == 1 ? 0x84 : 0x38); guess_ZeroMemory(a0, 0x68); spawn steps call it when allocation fails
  * Names ledger: config/names.tsv guess_FreeObjectAndSubObject_12 */
@@ -301,20 +230,11 @@ void guess_FreeObjectAndSubObject_12(void) {
 
 
 void func_800CB5F4(Ent_80164930_80164930 *a0) {
-    extern void func_80146EC0(s32 a0, s32 a1, s32 a2, s32 a3);
-    extern void (*D_800CBB38[])(void);
-    extern u8 D_800CBB40;
     func_80146EC0(a0->unk4C.val, &a0->unk4, (s32)&D_800CBB40, (s32)&D_800CBB38);
 }
 
-
-
-extern void guess_FreeObjectAndSubObject_15(void);
-
 void func_800CB62C(Ent_80164930_80164930 *arg0) {
 
-    extern u8 D_80078EC1;
-    extern void (*D_800CBB48[])(void);
     if (D_80078EC1 == 0x16) {
         u16 v0 = arg0->unk2.u;
         D_800CBB48[v0]();
@@ -322,9 +242,6 @@ void func_800CB62C(Ent_80164930_80164930 *arg0) {
         guess_FreeObjectAndSubObject_15();
     }
 }
-
-
-extern void guess_NextStep(void *arg0);
 
 void func_800CB688(Ent_80164930_80164930 *a0) {
     s32 v1 = -0x100;
@@ -345,11 +262,6 @@ void func_800CB688(Ent_80164930_80164930 *a0) {
     guess_NextStep(a0);
 }
 
-
-extern void guess_NextStep(void *a0);
-extern void func_800CB8C4(Unkstruct_801202A0 *a0, void *a1);
-extern void func_800CB900(void *arg0, SVECTOR *trns, u16 *vsrc, u16 *dsrc, u32 *oncep, u32 *twicep, s16 *angp);
-
 void func_800CB6E8(Unkstruct_801202A0 *arg0) {
     s16 w;
     s32 pad[2];
@@ -369,10 +281,6 @@ void func_800CB6E8(Unkstruct_801202A0 *arg0) {
 
 
 void func_800CB77C(Ent_80164930_80164930 *arg0) {
-    extern s32 func_80012F74(s32 a0, s32 a1, s32 a2, s32 a3);
-    extern void guess_NextStep(void *a0);
-    extern void func_800CB8C4(Unkstruct_801202A0 *a0, void *a1);
-    extern void func_800CB900(void *arg0, SVECTOR *trns, u16 *vsrc, u16 *dsrc, u32 *oncep, u32 *twicep, s16 *angp);
     s16 w;
     s32 pad[2];
 
@@ -394,18 +302,12 @@ void func_800CB77C(Ent_80164930_80164930 *arg0) {
                   (u8 *)arg0 + 0x58, (u8 *)arg0 + 0x5C, (u8 *)arg0 + 0x18);
 }
 
-
-extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
 /* guess_FreeObjectAndSubObject_15: zeroes object a0 (0x68 bytes) and its +0x20 sub-object (0x84 bytes when that one's first halfword is 1, else 0x38)
  * Confidence medium, code inference: guess_ClearObjectAndSubObject(a0): p = +0x20; p -> guess_ZeroMemory(p, *p == 1 ? 0x84 : 0x38); guess_ZeroMemory(a0, 0x68); spawn steps call it when allocation fails
  * Names ledger: config/names.tsv guess_FreeObjectAndSubObject_15 */
 void guess_FreeObjectAndSubObject_15(void) {
     KR_AS(void, guess_ClearObjectAndSubObject)();
 }
-
-
-extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
-extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
 
 void func_800CB8C4(Unkstruct_801202A0 *a0, void *a1) {
     guess_CopyVec3HighHalves(a0->unk4C + 4, (s32 *)a1);
@@ -414,7 +316,6 @@ void func_800CB8C4(Unkstruct_801202A0 *a0, void *a1) {
 
 
 void func_800CB900(void *arg0, SVECTOR *trns, u16 *vsrc, u16 *dsrc, u32 *oncep, u32 *twicep, s16 *angp) {
-    extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
     struct {
         s16 o1[4];
         s16 o2[4];

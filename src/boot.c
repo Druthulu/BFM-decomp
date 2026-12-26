@@ -1,4 +1,5 @@
 #include "common.h"
+#include "main.h"
 
 
 /* start (0x80010000) -- crt0 entry, HANDWRITTEN assembly (splat marks it
@@ -175,57 +176,12 @@ __asm__(".text\n"
         ".set\treorder\n"
         ".end\t__do_global_dtors\n");
 
-
-extern u8  D_800BA118;
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-extern s32 D_80074778;
-extern s32 D_800A2B7C;
-extern s32 D_800C7C70;
-extern s16 D_800C7C74;
 extern s32 D_800A5E60;
-extern u8  D_8007BA70[];
-extern u8  D_800A4F48[];
 extern OtPair_800A651C D_800A651C[];
-extern s32 D_800A6528[][5];
 extern u8  D_800A6610[];
-extern u8  D_800AA60C[];
 extern OtPair_800A651C guess_g_FrontOrderingTablesOrg[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
-extern s32 D_800AE7C8[][5];
-extern u8  D_800BA0D8[];
-extern u8  D_800BA0E4[];
 
-extern void func_80043060(s32);
-extern void func_800141F0(void);
-extern void func_8005FC68(s32);
-extern void func_8005FCB8(void);
-extern void func_80018918(void);
 extern s32  func_80043300(void);
-extern void func_8002C8F4(void);
-extern void LoaderInitFileTable(void);
-extern void func_80014238(void);
-extern void func_80014390(void);
-extern void func_800191A8(void);
-extern void func_80010A98(void);
-extern void func_800189A8(void);
-extern void func_80015208(void);
-extern void func_80059BFC(s32, s32);
-extern void GameModeDispatch(void);
-extern void func_80015498(void);
-extern void func_8001C00C(void);
-extern void func_800D25FC(void);
-extern void func_800184F0(void);
-extern void func_800596F4(s32);
-extern s32  VSync(s32);
-extern void func_80059FC0(u8 *);
-extern void func_80059D68(u8 *);
-extern void CatPrim(s32, s32);
-extern s32  func_80059CF4(s32);
-extern void func_8003500C(void);
-extern void func_8002D034(void);
-extern void func_8001AF34(void);
-extern void func_8001513C(void);
-extern void func_80042610(void (*)(void));
-
 
 // @class: other
 // @stuck: none -- MATCH (509 ins, -O0 boot object).
@@ -394,21 +350,14 @@ void main(void) {
 }
 
 void func_8001096C(void) {
-    extern void func_8002CDD8(void);
     func_8002CDD8();
 }
-
-
-extern s32 VSync(s32);
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-extern s32 D_800AE810[];
 
 void func_8001099C(void) {
     register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
     D_800AE810[p->unkA3D2] = VSync(1);
 }
 
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern s32 D_800A5E60;
 
 s32 func_80010A08(s32 arg0) {
@@ -424,9 +373,6 @@ s32 func_80010A08(s32 arg0) {
 }
 
 extern unsigned long DrawSyncCallback(void (*func)(void));
-extern void func_80042610(void (*func)(void));
-extern void func_8001099C(void);
-extern void func_8001096C(void);
 
 void func_80010A98(void) {
     DrawSyncCallback(func_8001099C);
@@ -434,12 +380,10 @@ void func_80010A98(void) {
 }
 
 void func_80010AE0(s32 arg0) {
-    extern s32 D_80074778;
     D_80074778 = arg0;
 }
 
 s32 func_80010B10(void) {
-    extern s32 D_80074778;
     return D_80074778;
 }
 
@@ -448,26 +392,10 @@ s32 func_80010B10(void) {
  * main state block. NOTE: `register` is REQUIRED to match — at -O0 (this module) it
  * keeps the struct base in a callee-saved reg with no stack spill, and the 0xA3AE
  * (>0x7FFF) member offset then assembles to the +0x10000/-0x5C52 split. */
-extern void (*gameModeHandlerTable[])(void);
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 void GameModeDispatch(void) {
     register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
     gameModeHandlerTable[p->unkA3AE]();
 }
-
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-extern void func_8001C044(void);
-extern void func_80015310(void);
-extern void func_80029690(void);
-extern void func_80018FC8(void);
-extern void func_8001903C(void);
-extern void func_80029274(void);
-extern void func_8002941C(void);
-extern void func_80010AE0(s32);
-extern void func_80011B7C(s32);
-extern void func_80011778(void);
-extern s16 D_801150D4;
-extern s32 D_80074784;
 
 void func_80010BB4(void) {
     register u8 *p = ((u8 *)guess_g_RenderWork);
@@ -490,8 +418,6 @@ void func_80010BB4(void) {
 }
 
 extern int CdReadRequest(void *dst, void *src, int arg2, int arg3);
-extern u8 D_800AE838;
-extern void *loadDestPtrTable;
 
 void func_80010C7C(void) {
     int iVar1;
@@ -502,12 +428,6 @@ void func_80010C7C(void) {
         func_80011778();
     }
 }
-
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-extern void func_800CEDFC(void);
-extern void func_8001C044(void);
-extern void func_80015310(void);
-extern void func_80011818(s32);
 
 void func_80010CEC(void) {
     register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
@@ -525,34 +445,22 @@ void func_80010D60(void) {
     func_80011818(5);
 }
 
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-extern void func_80011778(void);
-
 void func_80010DA0(void) {
     register u8 *p = ((u8 *)guess_g_RenderWork);
     func_80011778();
 }
 
-extern void func_80011818(s32);
-
 void func_80010DE0(void) {
     func_80011818(5);
 }
-
-extern void func_80011818(s32);
 
 void func_80010E14(void) {
     func_80011818(0xD);
 }
 
-extern void func_80011818(s32);
-
 void func_80010E48(void) {
     func_80011818(0xC);
 }
-
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-extern void guess_RequestSound(s32, s32);
 
 void func_80010E7C(void) {
     register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
@@ -561,18 +469,9 @@ void func_80010E7C(void) {
     p->unkA3D4 = 1;
 }
 
-extern s32 guess_g_CdReadList; // Names ledger: config/names.tsv guess_g_CdReadList
 extern void *guess_g_CdReadListDest; // Names ledger: config/names.tsv guess_g_CdReadListDest
 extern u8 D_800A2E20[];
-extern u8 D_800AE848[];
-extern void *loadDestPtrTable;
 extern int CdReadRequest(void *dst, void *src, int arg2, int arg3);
-extern void guess_RequestSound(s32, s32);
-extern void func_80010AE0(int);
-extern void func_80014338(void);
-extern void func_800116E0(void);
-extern void func_80011778(void);
-extern s16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 
 void func_80010ED4(void) {
     guess_g_CdReadList = 0x57;
@@ -586,17 +485,6 @@ void func_80010ED4(void) {
         func_80011778();
     }
 }
-
-
-extern void func_800CEEC8(void);
-extern void func_80011B7C(s32);
-extern void func_8001C044(void);
-extern void func_80015310(void);
-extern void func_80011818(s32);
-extern void func_80029514(s32);
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
-extern s32 D_800629C8;
 
 void func_80010F80(void) {
     register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
@@ -624,13 +512,7 @@ void func_80010F80(void) {
     (void)sp10;
 }
 
-extern void func_8001A9F8(int);
 extern int CdReadRequest(void *dst, void *src, int arg2, int arg3);
-extern void func_80010AE0(int);
-extern void func_80011778(void);
-extern void func_80015310(void);
-extern u8 D_800AE880;
-extern void *loadDestPtrTable;
 
 void func_800110CC(void) {
     int iVar1;
@@ -643,13 +525,7 @@ void func_800110CC(void) {
     (void)iVar1;
 }
 
-extern void func_8001A9F8(int);
 extern int CdReadRequest(void *dst, void *src, int arg2, int arg3);
-extern void func_80010AE0(int);
-extern void func_80011778(void);
-extern void func_80015310(void);
-extern u8 D_800AE888;
-extern void *loadDestPtrTable;
 /* gameMode 7 handler (gameModeHandlerTable[7]) — the TCRF L3 debug menu. Streams the
  * room-select overlay (cdFileLocTable[11] -> 0x800CEDF8) via CdReadRequest, then inits it
  * (func_80011778 / func_80015310). Retail: only room-select works. Phase 3 T8. */
@@ -666,10 +542,6 @@ void DebugMenuHandler(void) {
     (void)iVar1;
 }
 
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-extern void func_800CEE74(void);
-extern void func_80011818(s32);
-
 void func_800111BC(void) {
     register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
 
@@ -679,16 +551,10 @@ void func_800111BC(void) {
     }
 }
 
-extern void func_80011778(void);
-extern void func_80011B7C(s32);
-
 void func_80011220(void) {
     func_80011778();
     func_80011B7C(0);
 }
-
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-extern void func_800CEDFC(void);
 
 void func_8001125C(void) {
     register u8 *p = ((u8 *)guess_g_RenderWork);
@@ -702,9 +568,6 @@ void func_8001125C(void) {
 #undef SHARED_FN
 
 extern int CdReadRequest(void *dst, void *src, int arg2, int arg3);
-extern void func_80011778(void);
-extern u8 D_800AE870;
-extern void *loadDestPtrTable;
 
 void func_800112C8(void) {
     if (CdReadRequest(&D_800AE870, loadDestPtrTable, 0, 0) != 0) {
@@ -712,42 +575,13 @@ void func_800112C8(void) {
     }
 }
 
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-extern void func_800CEDFC(void);
-
 void func_80011320(void) {
     func_800CEDFC();
 }
 
-extern s32 D_80074784;
-
 s32 func_80011350(void) {
     return D_80074784;
 }
-
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-extern s32 D_80074784;
-extern s32 D_8007478C;
-extern u16 D_800B99E8;
-extern s32 D_800629D4[];
-extern u8 D_800629D6[];
-extern u16 D_800629E8[];
-extern u8 D_800D3A68[];
-extern s32 D_800AE6A8;
-
-extern void func_800295D4(void);
-extern void func_80029664(void);
-extern void func_80011DCC(void);
-extern void func_80011E24(void);
-extern void func_8005C4CC(s32);
-extern void guess_RequestSound(s32, s32);
-extern void func_80011B7C(s32);
-extern void func_800118AC(void);
-extern void func_80011EB4(void);
-extern void func_800CEDFC(void);
-extern s32 func_80014CAC(s32, s32);
-extern void func_80011DA0(void);
-extern void func_800D1724(s32);
 
 /* main:func_80011380 (-O0, boot.c) -- the cookbook §474 "PROVED C-level floor" row, cracked (T5x Fable agent).
  *
@@ -809,10 +643,6 @@ void func_80011380(void) {
     }
 }
 
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-extern void guess_RequestSound(s32, s32);
-extern void func_80011818(s32);
-
 void func_80011680(void) {
     register u8 *p = ((u8 *)guess_g_RenderWork);
 
@@ -820,11 +650,6 @@ void func_80011680(void) {
     guess_RequestSound(0x29, 0);
     func_80011818(5);
 }
-
-extern u8 func_80028FBC(void);
-extern u8 func_80029000(void);
-extern u8 func_80028D9C(void);
-extern void guess_RequestSound(s32, s32);
 
 void func_800116E0(void) {
     guess_RequestSound(0x21, (u16)RET_AS(s32, func_80028FBC, (void))());
@@ -835,8 +660,6 @@ void func_800116E0(void) {
         guess_RequestSound(0xB, 0);
     }
 }
-
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 void func_80011778(void) {
     register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
@@ -850,8 +673,6 @@ void func_80011778(void) {
     p->unkA3B6 = 0;
     p->unkA3BC = 0;
 }
-
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 void func_80011818(param_1)
 u16 param_1;
@@ -868,8 +689,6 @@ u16 param_1;
     p->unkA3BC = 0;
 }
 
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-
 void func_800118AC(void) {
     register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
 
@@ -879,8 +698,6 @@ void func_800118AC(void) {
     p->unkA3B6 = 0;
     p->unkA3BC = 0;
 }
-
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 void func_80011928(u16 arg0) {
     register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
@@ -892,23 +709,17 @@ void func_80011928(u16 arg0) {
     p->unkA3BC = 0;
 }
 
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-
 void func_80011998(void) {
     register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
     (p->unkA3BA)++;
     p->unkA3BC = 0;
 }
 
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-
 void func_800119F0(u16 arg0) {
     register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
     p->unkA3BA = arg0;
     p->unkA3BC = 0;
 }
-
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 void func_80011A3C(void) {
     register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
@@ -926,8 +737,6 @@ void func_80011A3C(void) {
     p->unkA3CE = 0;
 }
 
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-
 void func_80011ADC(void) {
     register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
 
@@ -940,8 +749,6 @@ void func_80011ADC(void) {
     p->unkA3C8 = 0;
     p->unkA3CE = 0;
 }
-
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 void func_80011B7C(arg0)
     u16 arg0;
@@ -957,8 +764,6 @@ void func_80011B7C(arg0)
     p->unkA3CE = 0;
 }
 
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-
 void func_80011C10(void) {
     register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
     register u16 gameMode;
@@ -972,8 +777,6 @@ void func_80011C10(void) {
     p->unkA3CE = 0;
 }
 
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-
 void func_80011C8C(u16 arg0) {
     register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
 
@@ -984,16 +787,12 @@ void func_80011C8C(u16 arg0) {
     p->unkA3CE = 0;
 }
 
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-
 void func_80011CFC(void) {
     register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
 
     (p->unkA3CC)++;
     p->unkA3CE = 0;
 }
-
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 void func_80011D54(u16 arg0) {
     register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
@@ -1002,31 +801,19 @@ void func_80011D54(u16 arg0) {
     p->unkA3CE = 0;
 }
 
-extern s32 D_80074780;
-
 void func_80011DA0(void) {
     D_80074780 = 1;
 }
-
-extern s32 D_80074780;
 
 void func_80011DCC(void) {
     D_80074780 = 0;
 }
 
-extern s32 D_80074780;
-
 s32 func_80011DF4(void) {
     return D_80074780;
 }
 
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-
 void func_80011E24(void) {
-    extern s32 D_80074788;
-    extern s32 D_800629D0;
-    extern u16 D_80074794;
-    extern u16 D_80074798;
     register u8 *p = ((u8 *)guess_g_RenderWork);
     long long pad;
 
@@ -1039,18 +826,10 @@ void func_80011E24(void) {
 }
 
 void func_80011E84(s32 a0) {
-    extern u16 *D_80074790;
     D_80074790 = a0;
 }
 #define PAD_LOG ((u16 *)0x80700000) /* fixed RAM buffer: pad words written in mode 0, read back in mode 2 */
 void func_80011EB4(void) {
-    extern s32 D_800629D0;
-    extern s32 D_80074788;
-    extern u16 *D_80074790;
-    extern u16 D_80074794;
-    extern u16 D_80074798;
-    extern s32 func_80014B10(s32 a0);
-    extern s32 func_800149E0(s32 a0);
     u16 local;
 
     switch (D_800629D0) {
@@ -1077,9 +856,6 @@ void func_80011EB4(void) {
         break;
     }
 }
-
-extern u16 D_80074794;
-extern u16 D_80074798;
 
 void func_800120DC(u16 *arg0, u16 *arg1) {
     *arg0 = D_80074794;
@@ -1111,7 +887,6 @@ void func_800120DC(u16 *arg0, u16 *arg1) {
  *    and 0xFFFFFF (extract) + and 0xFFFFFF (store mask) + and 0xFF000000 + or.
  */
 
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern s32 D_800A5E60;
 extern u8 D_800A6610[];
 

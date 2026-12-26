@@ -1,92 +1,17 @@
 #include "common.h"
+#include "md_MAIN_003.h"
 #include "psyq/libcd.h" /* CdlFILE: CdSearchFile returns the PsyQ 4.0 LIBCD.H type (3.44 T8.c5) */
 
-extern void (*D_800D3598[])(void);
-extern void func_800CEED0(void);
-extern u8 D_800B9A11;
-extern s32 D_800EC694;
-extern s32 D_800EC68C;
-extern s16 D_800EC678;
-extern s32 D_800EC67C;
-extern s32 D_800EC680;
-extern s32 D_800EC690;
-extern s32 D_800EC698;
-extern s32 D_800EC688;
-extern s32 D_800EC684;
-extern u8 D_800DA48C[];
-extern void func_8001C044(void);
-extern void func_80015310(void);
-extern int func_8002D858(void);
-extern s32 func_800D1E18(void);
-extern void func_800CFB3C(u16 *arg0);
-extern void func_800118AC(void);
-extern void func_800CEF04(void);
-extern void func_8001A9F8(s32 a0);
-extern s32 CdReadRequest(s32 *a0, void *a1, s32 a2, s32 a3);
-extern s32 D_800AE858;
-extern void func_800CEFBC(void);
-extern s32 D_800B9A18;
-extern s32 D_800EC6A0;
-extern s32 D_800EC6A4;
-extern unsigned char D_800DA48C[];
-extern void func_800D1E58(void);
-extern void func_800CFFEC(void);
-extern void func_800CF010(void);
-extern void func_800CF3E8(void);
-extern s32 func_800CFC1C(u16 *param_1);
-extern void func_800CF078(void);
-extern s32 func_800149E0(s32);
-extern s32 func_80014B10(s32);
-extern void guess_RequestSound(s32, s32);
-extern void func_800CFE00(void);
-extern void func_800CF104(void);
-extern void func_80059888(void *a0, s32 a1, s32 a2, s32 a3);
-extern void func_800CF300(void);
-extern void func_800146B0(s32);
-extern void func_800118AC(void);
-extern void func_800CF370(void);
-extern s8 D_800D52BC[];
-extern u16 D_800B99E6;
-extern u16 D_800B99E8;
-extern s32 guess_AllocRenderWorkRecord(s32 a0);
-extern void func_800CF3A4(void);
-extern s32 D_800EC69C;
 extern void func_800599B8();
-extern void func_800CFB3C(u16 *arg0);
-extern s32 func_800CFC1C(u16 *param_1);
 extern void func_800599B8(u16 *, u16 *);
-extern u16 guess_g_ScreenWidth; // Names ledger: config/names.tsv guess_g_ScreenWidth
-extern u16 guess_g_ScreenHeight; // Names ledger: config/names.tsv guess_g_ScreenHeight
-extern u16 D_800AF7C0;
-extern void GsInitGraph2(s32 w, s32 h, s32 mode, s32 a3, s32 st);
-extern void func_80053EEC(s32 a0, s32 a1, s32 a2, s32 a3);
-extern void func_80059234(s32 a0);
-extern void func_80053218(void);
-extern void func_800147B8(void);
-extern u8 D_800AF6DC;
-extern u8 D_800AF680;
-
-
 
  /* 0x20 bytes */
 
-extern Blk20_8016DF5C D_800D942C[];
-extern u8 D_800EC9FC[];
-
-extern s32 func_8001BFA0(void);
 extern CdlFILE *CdSearchFile(CdlFILE *fp, char *name);
 
 s32 func_800D1E18(void) {
     return CdSearchFile(D_800EC9FC, (void *) D_800D942C[func_8001BFA0()].unk0.v0.w[0]) != 0;
 }
-
-
-
-
-extern Blk20_8016DF5C D_800D942C[];
-extern s32 D_800EC9E0;
-extern void func_800D1E9C(void *arg0);
-extern void func_8001BFB0(void);
 
 void func_800D1E58(void) {
     D_800EC9E0 = 0;
@@ -97,44 +22,9 @@ void func_800D1E58(void) {
 
 #include "common.h"
 
-extern s32 D_800EC9A4[];
-extern s32 D_800EC9AC;
-extern s32 D_800EC9B8;
 extern s16 D_800EC9BC[];
-extern s16 D_800EC9BE[];
-extern s32 D_800EC9CC;
-extern s32 D_800EC9E0;
-extern s32 D_800EC9E4;
-extern s32 D_800EC9F0;
-extern s32 D_800EC9F4;
-extern s32 D_800EC9F8;
-extern u8 D_800EC9FC[];
 
 struct S_D2394;
-
-extern void func_800D2394(struct S_D2394 *t, s16 a1, s16 a2, s16 a3, s32 a4, Unkstruct_80180CD4 *a5);
-extern s32 func_800D2454(s32 a0, s32 a1, s32 *a2);
-extern void func_800D24D0(void);
-extern s32 func_800D2704(s32 a0, s32 a1);
-extern void func_800D298C(St *a0);
-extern void func_800D2AA0(u8 *a0);
-extern void func_800D2C0C(s32 *a0, s32 a1);
-extern void func_800D2C88(void);
-extern void func_800D2D44(s32 arg0);
-
-extern void func_800468FC(void);
-extern int func_8002D8D4(void);
-extern s32 func_8002D8A8(void);
-extern void func_8002D034(void);
-extern void func_800189A8(void);
-extern s32 func_80014CAC(s32 a0, s32 a1);
-extern void func_80043830(s32 a0, s32 a1, s32 a2);
-extern void func_80010A98(void);
-extern void func_80059658(s32 a0);
-extern void func_80059888(void *a0, s32 a1, s32 a2, s32 a3);
-extern void func_80059FC0(u8 *a0);
-extern s32 VSync(s32 a0);
-extern DISPENV *SetDefDispEnv(void *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 
 void func_800D1E9C(void *arg0) {
     struct { DISPENV disp; s32 pad14[25]; } sp18;
@@ -250,15 +140,6 @@ ret:
     __asm__ __volatile__("" : : "r"(v0r));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B tus9) wall:jump2-crossjump
 }
 
-
-extern s32 D_800D9470;
-extern s32 D_800D9474;
-extern s32 D_800D9478;
-extern s32 D_800D947C;
-extern s32 D_800D9480;
-
-
-
 void func_800D2394(S_D2394 *t, s16 a1, s16 a2, s16 a3, s32 a4, Unkstruct_80180CD4 *a5) {
     if (D_800D9480 == 1) {
         t->f8 = 0;
@@ -289,13 +170,6 @@ void func_800D2394(S_D2394 *t, s16 a1, s16 a2, s16 a3, s32 a4, Unkstruct_80180CD
 
 #include "common.h"
 
-extern void func_800D2AA0(u8 *a0);
-extern void func_800D2D44(s32 arg0);
-extern void StSetRing(s32 a0, s32 a1);
-extern void StSetStream(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern s32 D_800D946C;
-extern s32 func_800D2A24(s32 a0);
-
 s32 func_800D2454(s32 a0, s32 a1, s32 *a2) {
     func_800D2AA0(0);
     func_800D2D44(a1);
@@ -306,24 +180,9 @@ s32 func_800D2454(s32 a0, s32 a1, s32 *a2) {
 
 
 #include "common.h"
-extern s32 D_800EC9DC;
-extern s32 D_800A5F1C;
-extern void StCdInterrupt(void);
-extern s32 D_800EC9B0[];
-extern s32 D_800EC9A4[];
-extern s32 D_800EC9B8;
 extern s16 D_800EC9BC[];
-extern s16 D_800EC9BE[];
-extern s16 D_800EC9C0[];
-extern s32 D_800EC9CC;
 extern s16 D_800EC9D0;
-extern s16 D_800EC9D2;
-extern s16 D_800EC9D4;
-extern s16 D_800EC9D6;
-extern s32 D_800EC9D8;
-extern s32 D_800EC9F0;
 extern u16 aD_800EC9BC[][4] __asm__("D_800EC9BC");
-extern void func_800D2C88(void);
 extern void func_800599B8(u16 *, u16 *);
 
 void func_800D24D0(void) {
@@ -370,11 +229,6 @@ void func_800D24D0(void) {
     func_800599B8((u16 *)sp10, (u16 *)D_800EC9B0[s0]);
 }
 
-
-extern s32 func_800D27A0(S_D2394 *arg0, Blk20_8016DF5C* arg1);
-extern void func_800D3234(s32 a0, s32 a1);
-extern void StFreeRing(s32 a0);
-
 s32 func_800D2704(s32 a0, s32 a1) {
     s32 *ptr;
     s32 cnt;
@@ -396,13 +250,6 @@ s32 func_800D2704(s32 a0, s32 a1) {
     } while (cnt != 0);
     return 1;
 }
-
-
-extern s32 D_800EC9F4;
-extern s32 D_800EC9F8;
-extern s32 D_800D9484;
-extern s32 D_800D9488;
-
 
 s32 func_800D27A0(S_D2394 *arg0, Blk20_8016DF5C* arg1) {
     struct { u32 *addr; StHEADER *hdr; } st;
@@ -482,12 +329,6 @@ void func_800D298C(St *a0) {
     a0->f34 = 0;
 }
 
-
-extern u8 D_800EC9E8[4];
-
-extern s32 func_800435CC(s32 mode, void *buf, void *param);
-extern s32 CdRead2(s32 count);
-
 /* TU (src/md_MAIN_003/md_MAIN_003.c:1085) forward-declares this K&R-style as
  * `extern void func_800D2A24();` for its sole caller (func_800D2454, which
  * discards the return), so the definition here must be `void` to avoid
@@ -543,11 +384,6 @@ void func_800D2AA0(u8 *a0) {
     func_800D2D68(a0);
 }
 
-
-extern s32 D_800DB530[];
-extern s32 D_800DB570[];
-extern s32 D_800DB5B4[];
-
 void *func_800D2AD8(void *a0) {
     s32 i;
     s32 *d;
@@ -570,14 +406,6 @@ void *func_800D2AD8(void *a0) {
     }
     return a0;
 }
-
-
-extern s32 D_800DB530[];
-extern s32 D_800DB570[];
-extern s32 D_800DB52C;
-extern s32 D_800DB5B0;
-
-extern void func_800D2E64(s32 a0, s32 a1);
 
 void *func_800D2B64(s32 *arg0) {
     void *base;
@@ -611,9 +439,6 @@ u16 func_800D2C00(s32 *a0) {
     return *a0;
 }
 
-
-extern void func_800D2E64(s32 a0, s32 a1);
-
 void func_800D2C0C(s32 *a0, s32 a1) {
     if (a1 & 1) {
         *a0 &= 0xF7FFFFFF;
@@ -628,15 +453,9 @@ void func_800D2C0C(s32 *a0, s32 a1) {
     func_800D2E64(a0, (u16)*a0);
 }
 
-
-extern void func_800D2EF8(s32 a0, s32 a1);
 void func_800D2C88(void) {
     KR_AS(void, func_800D2EF8)();
 }
-
-
-extern u32 func_800D2F88(void);
-extern s32 func_800D30B8(void);
 
 s32 func_800D2CA8(s32 a0, s32 a1) {
     s32 var;
@@ -648,10 +467,6 @@ s32 func_800D2CA8(s32 a0, s32 a1) {
     return var;
 }
 
-
-extern u32 func_800D3020(void);
-extern s32 func_800D30B8(void);
-
 s32 func_800D2CE4(s32 *a0) {
     if (a0 != 0) {
         return (((u32 (*)(void))func_800D30B8)() >> 24) & 1;
@@ -660,15 +475,9 @@ s32 func_800D2CE4(s32 *a0) {
     }
 }
 
-
-extern void DMACallback(s32, s32);
-
 void func_800D2D20(s32 a0) {
     DMACallback(0, a0);
 }
-
-
-extern void DMACallback(s32 chan, s32 addr);
 
 void func_800D2D44(s32 arg0) {
     DMACallback(1, arg0);
@@ -687,14 +496,9 @@ __asm__(  // !FAKE: instruction .section — REFUSED asm-data: a `.section` bloc
     ".section .text\n"
 );
 
-extern void func_800D2E64(s32 a0, s32 a1);
-extern void func_8005C604();
 extern volatile s32 *aD800DB670 __asm__("D_800DB670");
 extern s32 *aD800DB644 __asm__("D_800DB644");
 extern volatile s32 *aD800DB650 __asm__("D_800DB650");
-extern s32 D_800DB52C;
-extern s32 D_800DB5B0;
-extern char D_800CEE1C[];
 
 void func_800D2D68(s32 arg0) {
     s32 dummy;
@@ -720,14 +524,6 @@ void func_800D2D68(s32 arg0) {
     }
 }
 
-
-extern s32 *D_800DB674;
-extern s32 *D_800DB63C;
-extern s32 *D_800DB640;
-extern s32 *D_800DB66C;
-extern s32 *D_800DB644;
-extern u32 func_800D2F88(void);
-
 void func_800D2E64(s32 a0, s32 a1) {
     u32 s0;
     s32 *s1;
@@ -742,12 +538,7 @@ void func_800D2E64(s32 a0, s32 a1) {
     *D_800DB644 = 0x1000201;
 }
 
-
-extern s32 *D_800DB674;
 extern s32 *D_800DB650;
-extern s32 *D_800DB648;
-extern s32 *D_800DB64C;
-extern u32 func_800D3020(void);
 
 void func_800D2EF8(s32 a0, s32 a1) {
     s32 s1;
@@ -765,7 +556,6 @@ void func_800D2EF8(s32 a0, s32 a1) {
 
 
 extern s32 *D_800DB670;
-extern s32 func_800D30D0(char *arg0);
 
 u32 func_800D2F88(void)
 {
@@ -781,7 +571,6 @@ u32 func_800D2F88(void)
 
 
 extern s32 *D_800DB650;
-extern s32 func_800D30D0(char *arg0);
 
 u32 func_800D3020(void)
 {
@@ -801,16 +590,8 @@ s32 func_800D30B8(void) {
     return *D_800DB670;
 }
 
-
-extern void func_8005C604();
 extern s32 *D_800DB670;
-extern s32 *D_800DB644;
 extern s32 *D_800DB650;
-extern s32 *D_800DB63C;
-extern s32 *D_800DB648;
-extern char D_800CEE58[];
-extern char D_800CEE80[];
-extern char D_800CEEB8[];
 
 /* §8-ADDENDUM: the strings migrated into func_800D30D0.s ride in on the
  * INCLUDE_ASM stub; banking the function drops them, shifting every later

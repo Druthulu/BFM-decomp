@@ -1,125 +1,5 @@
 #include "common.h"
-
-extern u16 D_800B99F0;
-extern void (*D_800D3430[])(void);
-extern void func_800CEDFC(void);
-extern u16 D_800B99F6;
-extern void (*D_800D3480[])(void);
-extern void func_800CEE40(void);
-extern s16 D_800B9A00;
-extern s32 D_80127084;
-extern s32 D_80114E78;
-extern void func_80029344(void);
-extern void func_8001B324(void);
-extern void func_8002AEF8(void);
-extern void func_80029254(void);
-extern void func_800CFBBC(void);
-extern void func_80011DCC(void);
-extern void func_80010AE0(s32);
-extern void func_80011C10(void);
-extern void func_800CEE84(void);
-extern s32 func_800D0488(s32 arg0);
-extern void func_80011A3C(void);
-extern void func_800CEF04(void);
-extern void func_800CEF34(void);
-extern void func_8001C0C8(void);
-extern u8  D_800B9A12;
-extern s8  D_800B9A10;
-extern u8  D_800B9A17;
-extern s16 D_800B9A0E;
-extern void func_800CEF5C(void);
-extern void func_800CEFB0(void);
-extern void func_800CEFD0(void);
-extern s32 D_80114E98;
-extern s32 D_80114E9C;
-extern void (*D_800D3488[])(void);
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-extern s32 D_800A651C[];
-extern void func_8001B85C(void);
-extern s32  func_8001B86C(s32);
-extern void func_80011B7C(s32);
-extern void func_800596F4(s32);
-extern s32 VSync(s32);
-extern s32  func_80059CF4(s32);
-extern void func_8001AF34(void);
-extern void func_800CF104(void);
-extern void func_80128158(void);
-extern s32 VSync(s32 arg0);
-extern void func_80011B7C(s32 arg0);
-extern void func_800596F4(s32 arg0);
-extern s32 func_80059CF4(s32 arg0);
-extern void func_800CF238(void);
-extern void func_8001A9F8(s32);
-extern void func_800CF370(void);
-extern void func_800CF398(void);
-extern void func_80015310(void);
-extern void func_800CF3B8(void);
-extern u8 D_800AF218;
-extern s32 guess_RequestResourceLoad(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4);
-extern void func_800CF47C(void);
-extern u16 D_800B99FC;
-extern void (*D_800D3490[])(void);
-extern void func_800CF4D4(void);
-extern u8 D_800B9A11;
-extern s16 D_801152BA;
-extern void func_80014928(void);
-extern void func_8001B384(void);
-extern void func_80011CFC(void);
-extern void func_80011D54(s32 arg0);
-extern void func_800CF510(void);
-extern u8 D_80078EC1;
-extern s32 func_800D02D0(s32 arg0);
-extern void func_800CF584(void);
-extern u8 D_80078EC0;
-extern void func_800CF5D4(void);
-extern s16 currentLocationId;
-extern s32 D_80114E94;
-extern s32 func_800CFC5C(s32 arg0);
-extern s32 func_800CFBF8(void);
-extern s32 func_800CFD68(s32 arg0);
-extern void func_800CF628(void);
-extern void func_800191A8(void);
-extern s32 func_800CFE60(void);
-extern void func_800CFDA4(void);
-extern void func_800CF714(void);
-extern s32 func_80128218(void);
-extern s32 func_800D0214(s32);
-extern void func_800CF764(void);
-extern s32 func_8001AF04(void);
-extern void func_800CF7A4(void);
-extern void func_800CF804(void);
-extern void func_800CF818(void);
-extern void func_800CF82C(void);
-extern void func_800CF840(void);
-extern u8 D_800AE6BF;
-extern s32 func_800CF854(s32 arg0);
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern s32 func_800CF8B4(void);
-extern s32 func_800CF864(s32 arg0, s32 arg1);
-extern s32 func_800CF8CC(void);
-extern s32 func_800D1714(void);
-extern void func_800CFDE8(s32 arg0);
-extern void func_800CF8E4(void);
-extern u8 D_800AE890;
-extern void *D_80072C74;
-extern int CdReadRequest(void *dst, void *src, int arg2, int arg3);
-extern void func_800CF94C(void);
-extern s16 D_80114E74;
-extern s16 D_800D3408[];
-extern Unkstruct_80180CD4 cdFileLocTable[];
-extern u16 D_800AF7B8;
-extern void func_800167B8(s32 arg0);
-extern void func_800CFAD0(void);
-extern s32 func_800167F0(s32 arg0);
-extern void func_800CF990(void);
-extern s16 D_80114E70;
-extern void func_800CFBCC(u16 arg0);
-extern s32 func_800CFBE8(void);
-extern s32 func_800CFC5C(s32);
-extern s32 D_800D34AC[];
-extern s32 func_800191D4(s32 arg0);
-extern void func_800191BC(s32 arg0);
-
+#include "resident.h"
 
 /* func_800D00E4 — BANKED (S74). SUPERSEDES the note that stood here, which read
  * "left as INCLUDE_ASM — genuine structural mismatch ... Recovering it needs the
@@ -130,22 +10,6 @@ extern void func_800191BC(s32 arg0);
  * accompanying #if 0 reference copy is dropped: the live body below is the same code.
  */
 void func_800D00E4(s32 arg0) {
-    extern u8 D_800CA23C;
-    extern u8 D_800C8448;
-    extern u8 D_800CA84C;
-    extern u8 D_800CA3E4;
-    extern u8 D_800CA344;
-    extern u8 D_800C83AC;
-    extern u8 D_800C9A30;
-    extern u8 D_800C9158;
-    extern u8 D_800C9310;
-    extern u8 D_800C83A0;
-    extern u8 D_800C8058;
-    extern u8 D_800CADE8;
-    extern u8 D_800C8500;
-    extern u8 D_800C8514;
-    extern u8 D_800C9140;
-    extern void func_8002F5C8(Unkstruct_8002F4E4 *a0);
     u8 *p;
     switch (arg0 - 1) {                                /* jtbl_80113ED8 */
     case 0:  p = &D_800CA23C; break;
@@ -172,14 +36,6 @@ void func_800D00E4(s32 arg0) {
 
 
 s32 func_800D0214(s32 arg0) {
-    extern s16 currentLocationId;
-    extern s32 guess_g_CdReadList; // Names ledger: config/names.tsv guess_g_CdReadList
-    extern s32 *guess_g_CdReadListDest; // Names ledger: config/names.tsv guess_g_CdReadListDest
-    extern s32 D_800A2E20;
-    extern s32 D_800D34AC[];
-    extern s16 D_800D34AE[];
-    extern Unkstruct_80180CD4 cdFileLocTable[];
-    extern s32 CdReadRequest(void *, void *, s32, s32);
 
     s32 mask = ~0xF000;
     s32 idx = currentLocationId & mask;
@@ -198,9 +54,6 @@ s32 func_800D0214(s32 arg0) {
     }
     return 1;
 }
-
-
-extern s32 (*D_800D375C)(s32);
 
 void func_800D02C0(s32 arg0) {
     D_800D375C = (s32 (*)(s32))arg0;
@@ -273,15 +126,6 @@ void func_800D02C0(s32 arg0) {
  * ============================================================================
  */
 s32 func_800D02D0(s32 arg0) {
-    extern Unkstruct_80180CD4 cdFileLocTable[];
-    extern Unkstruct_80180CD4 D_800D3768[];
-    extern Unkstruct_80180CD4 D_800D3764[];
-    extern s32 guess_g_CdReadList; // Names ledger: config/names.tsv guess_g_CdReadList
-    extern s32 *guess_g_CdReadListDest; // Names ledger: config/names.tsv guess_g_CdReadListDest
-    extern s32 D_80072C78;
-    extern s32 D_800A2E20;
-    extern s32 guess_RequestResourceLoad(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4);
-    extern void func_8001B384(void);
 
     register s32 *p __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B tus10) wall:lreg-priority
     s32 ret;
@@ -339,15 +183,6 @@ s32 func_800D02D0(s32 arg0) {
 /* draft's standalone `CdFileLoc` typedef STRIPPED in-TU (§321): resident.c already
  * provides it at file scope; a second definition is `conflicting types'. Byte-neutral. */
 s32 func_800D0488(s32 arg0) {
-    extern s32 guess_g_CdReadList; // Names ledger: config/names.tsv guess_g_CdReadList
-    extern s32 *guess_g_CdReadListDest; // Names ledger: config/names.tsv guess_g_CdReadListDest
-    extern s32 D_800A2E20;
-    extern s32 D_800D3850[];
-    extern s32 D_800D384C[];
-    extern s32 D_80072C7C;
-    extern Unkstruct_80180CD4 cdFileLocTable[];
-    extern s32 guess_RequestResourceLoad(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4);
-    extern void func_8001B384(void);
 
     s32 val;
     s32 res;
@@ -400,10 +235,6 @@ s32 func_800D0488(s32 arg0) {
 // in resident.c: s32 guess_RequestResourceLoad(s32, s32, u8 *, s32, s32). r passed as arg1 (s32).
 // currentLocationId is s16 (resident.c). func_800D05E8 result reused both as the
 // `beqz` test and as arg1 -> declare it s32-returning, arg s32.
-extern s16 currentLocationId;
-extern s32 func_800D05E8(s32 arg0);
-extern s32 guess_RequestResourceLoad(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4);
-extern s32 D_8012704C;
 
 s32 func_800D0588(void) {
     s32 r = func_800D05E8(currentLocationId);
@@ -430,8 +261,6 @@ s32 func_800D0588(void) {
  * `r = guess_GetStoryProgress();` and gate with `if (D_800D375C)` (implicit nonzero test) so
  * gcc-2.7.2 -O2 allocates `ret` to s0 and emits the s0 save/restore (matches D0CE0).
  */
-extern s32 guess_GetStoryProgress(void);
-extern s32 (*D_800D375C)(s32);
 
 s32 func_800D05E8(s32 arg0) {
     s32 ret = 0;
@@ -442,38 +271,18 @@ s32 func_800D05E8(s32 arg0) {
     return ret;
 }
 
-extern void func_800D065C(void);
-extern s32 D_8011529C;
-
 void func_800D0630(void) {
     func_800D065C();
     D_8011529C = -1;
 }
 
-extern s32 D_801151F8;
-extern s32 D_80126AE8;
-extern s32 D_80127500;
-extern s32 D_8012704C;
-extern s32 D_801201F0;
-extern s32 D_80127050;
-
 #define SHARED_FN func_800D065C
 #include "../shared/resident/cls_d51b07c61dc3.h"
 #undef SHARED_FN
 
-extern s32 D_801151F8;
-extern s32 D_80126AE8;
-extern s32 D_80127500;
-extern s32 D_8012704C;
-extern s32 D_801201F0;
-extern s32 D_80127050;
-
 #define SHARED_FN func_800D0694
 #include "../shared/resident/cls_d51b07c61dc3.h"
 #undef SHARED_FN
-
-extern s32 D_801151F8;
-extern s32 D_80127500;
 
 void func_800D06CC(void) {
     D_801151F8 = 3;
@@ -510,21 +319,6 @@ void func_800D06CC(void) {
  * only a pedwarn ("type mismatch with previous external decl") and compiles the real TU clean.
  * The local pointer `p = &guess_g_PlayerRecord` is what pins the address in the callee-saved $s2.
  */
-
-extern s16 currentLocationId;
-extern s32 guess_GetStoryProgress(void);
-extern void guess_RequestSound(s32 arg0, s32 arg1);
-extern s32 func_8001AAA0(s32 arg0);
-extern s32 D_800A2B70;
-extern s32 D_800BA0FC;
-extern s32 D_8011529C;
-extern s32 D_80114EA0;
-extern s32 D_801151F8;
-extern s32 D_801201F0;
-extern s32 D_80126AE8;
-extern s32 D_80127050;
-extern s32 D_80127500;
-extern s32 resLoad_lastId;
 
 void func_800D06E8(void) {
     extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
@@ -703,10 +497,6 @@ sw1_end:
     }
 }
 
-
-extern s32 resLoad_lastId;
-extern void guess_RequestSound(s32 arg0, s32 arg1);
-
 void func_800D0C48(u16 arg0) {
     guess_RequestSound(1, arg0);
     resLoad_lastId = 0;
@@ -720,8 +510,6 @@ void func_800D0C48(u16 arg0) {
 // FIX vs prior draft: declare guess_RequestSound as (s32,s32) and make the CALLER's
 // arg0 the u16 (the andi comes from truncating arg0 at the u16 param of THIS fn),
 // exactly like the already-matched func_800D0C48.
-extern void guess_RequestSound(s32 arg0, s32 arg1);
-extern void func_8001B34C(void);
 
 void func_800D0C74(u16 arg0) {
     guess_RequestSound(1, arg0);
@@ -735,11 +523,6 @@ void func_800D0C74(u16 arg0) {
 // i.e. guess_RequestSound(1, arg0). guess_RequestSound is declared as (s32,s32) in resident.c.
 // Passing the u16 param produces the andi a1,a0,0xFFFF zero-extension automatically.
 // Then resLoad_lastId=0; D_801151F8=3; D_80127500=3 (3 materialized once in v0).
-
-extern void guess_RequestSound(s32 arg0, s32 arg1);
-extern s32 resLoad_lastId;
-extern s32 D_801151F8;
-extern s32 D_80127500;
 
 void func_800D0CA0(u16 arg0) {
     guess_RequestSound(1, arg0);
@@ -778,16 +561,6 @@ void func_800D0CA0(u16 arg0) {
 //
 // D_800D375C is an s32(*)(s32) function pointer here (jalr after the lw); its arg is
 // guess_GetStoryProgress()'s return.  All cleared globals are s32 (proven in func_800D065C).
-extern s32 guess_GetStoryProgress(void);
-extern s32 (*D_800D375C)(s32);
-extern s32 func_8001AAA0(s32);
-extern s32 D_8012704C;
-extern s32 D_801151F8;
-extern s32 D_80126AE8;
-extern s32 D_80127500;
-extern s32 D_801201F0;
-extern s32 D_80127050;
-extern s32 resLoad_lastId;
 
 s32 func_800D0CE0(void) {
     s32 s0;
@@ -840,8 +613,6 @@ s32 func_800D0CE0(void) {
  *    compare to the else-label, which is what puts the 0x3C/0x18 arms second.
  */
 s32 func_800D0D7C(s32 arg0, s32 arg1) {
-    extern u8 guess_g_ClockMinute; // Names ledger: config/names.tsv guess_g_ClockMinute
-    extern u8 D_80078EB1;
     register s32 zr __asm__("$0");  // !FAKE: pin $0 — NEEDED DIFFERS (P36 rung B tus10) wall:cse-copy-merge
     u32 now;
     u32 r;
@@ -868,8 +639,6 @@ s32 func_800D0D7C(s32 arg0, s32 arg1) {
 
 
 s16 func_800D0E30(u8 *p) {
-    extern u8 guess_g_ClockMinute; // Names ledger: config/names.tsv guess_g_ClockMinute
-    extern u8 D_80078EB1;
     u8 dummy[16];
     u32 hi;
     u32 lo;
@@ -916,7 +685,6 @@ s16 func_800D0E30(u8 *p) {
 // at THIS call site it MUST be declared returning a type wider than u8 (s32) with an
 // explicit `& 0xFF`; declaring it u8 would let gcc drop the andi. (Matches the proven
 // pattern: guess_GetGameVarByte reads D_800BA1B8[a0] via lbu.)
-extern s32 guess_GetGameVarByte(s32 arg0);
 
 s32 func_800D0EC4(void) {
     s32 i;
@@ -929,10 +697,6 @@ s32 func_800D0EC4(void) {
     return 0;
 }
 
-extern s16 D_80078EAC;
-extern void func_800291A0(s32, s32);
-extern void func_800291C8(s32, s32);
-
 void func_800D0F0C(s32 arg0, s32 arg1) {
     func_800291A0(arg0, arg1 & 0xFF);
     func_800291C8((arg0 << 1) - 0x4A, D_80078EAC);
@@ -941,8 +705,6 @@ void func_800D0F0C(s32 arg0, s32 arg1) {
 // ANALYSIS: a0 masked to u8, passed to func_800D0F8C. Result in callee-saved s0
 // (live across 2nd call). If result != 0: call func_800D0FE0(result), return result.
 // Else return 0. beqz s0 with v0 preset to 0 in delay slot; nonzero path is fall-through.
-extern s32 func_800D0F8C(u8 arg0);
-extern void func_800D0FE0(s32 arg0);
 
 s32 func_800D0F4C(u8 arg0) {
     s32 v0 = func_800D0F8C(arg0);
@@ -957,7 +719,6 @@ s32 func_800D0F4C(u8 arg0) {
  * (guess_GetGameVarByte(i) & 0xFF) equals (arg0 & 0xFF); return 0 if none.
  * Loop counter is u32 so gcc emits sltiu (unsigned range test 0x3B).
  */
-extern s32 guess_GetGameVarByte(s32 arg0);
 
 s32 func_800D0F8C(u8 arg0) {
     u32 i;
@@ -969,13 +730,9 @@ s32 func_800D0F8C(u8 arg0) {
     return 0;
 }
 
-extern void func_800291A0(s32 arg0, s32 arg1);
-
 void func_800D0FE0(s32 arg0) {
     func_800291A0(arg0, 0);
 }
-
-extern s32 func_800291DC(s32);
 
 s16 func_800D1000(s32 arg0) {
     return func_800291DC(arg0 * 2 - 0x4A);
@@ -994,14 +751,10 @@ s16 func_800D1000(s32 arg0) {
 //   cast, function returns s32. (func_800D1078 is elsewhere matched as s16(u8),
 //   but at THIS call site we must locally over-declare its return width to s32 to
 //   force the visible sign-extension -- same trick as the func_800D2EE8 twin.)
-extern s32 guess_GetGameVarByte(s32 arg0);
-extern s32 func_800D1078(u8);
 
 s32 func_800D1028(void) {
     return (s16)func_800D1078(KR_AS(s32, guess_GetGameVarByte)() & 0xff);
 }
-
-extern s32 D_8010EDE8[];
 
 s32 func_800D1054(s32 arg0) {
     return D_8010EDE8[(arg0 & 0xFF) * 3];
@@ -1009,7 +762,6 @@ s32 func_800D1054(s32 arg0) {
 
 // ANALYSIS: andi a0,0xff (u8 idx); index = idx*0xC; return lh at D_8010EDEC + idx*0xC.
 // Array of 0xC-byte records, s16 field at offset 0.
-extern s16 D_8010EDEC[][6];
 
 s32 func_800D1078(u8 arg0) {
     return D_8010EDEC[arg0][0];
@@ -1018,8 +770,6 @@ s32 func_800D1078(u8 arg0) {
 // ANALYSIS: t = guess_GetGameVarByte(); return (s16)func_800D10C8(t & 0xff);
 // andi a0,v0,0xff lands in the jal delay slot (arg to func_800D10C8).
 // sll/sra 16 => sign-extend the s16 return to s32.
-extern s32 guess_GetGameVarByte(s32 arg0);
-extern s32 func_800D10C8(s32);
 
 s32 func_800D109C(void) {
     return (s16)func_800D10C8(KR_AS(s32, guess_GetGameVarByte)() & 0xff);
@@ -1038,8 +788,6 @@ s32 func_800D109C(void) {
 // The load is `lh` (s16, sign-extended); with no trailing sll16/sra16 the sign-extended
 // value is returned directly as s32. PRIOR DRAFT used a struct-array + s16 return; this
 // uses the proven byte-pointer idiom + the declared s32 return instead.
-
-extern s16 D_8010EDEE[][6];
 
 s32 func_800D10C8(s32 arg0) {
     return D_8010EDEE[(arg0 & 0xFF)][0];
@@ -1081,16 +829,8 @@ s32 func_800D10C8(s32 arg0) {
 //
 // guess_GetGameVarByte is K&R-called with an arg (asm passes s3) though resident.c:600 prototypes it
 // `(void)`; func_800291DC is the proven `s32 func_800291DC(s32)`.
-extern s32 guess_GetGameVarByte(s32 arg0);
-extern s32 func_800291DC(s32);
-extern void func_800291A0(s32, s32);
-extern void func_800291C8(s32, s32);
 
 extern Struct80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
-
-extern u8 D_8010EDF0;
-extern u8 D_8010EDF1;
-extern s16 D_80078EAC;
 
 void func_800D10EC(void) {
     s16 i;
@@ -1142,12 +882,6 @@ void func_800D10EC(void) {
  * The first call's arg (s1*2) is materialised in the bnez delay slot; the +0x14 in
  * the func_800291DC delay slot -- the single expression (s1*2 + 0x14) reproduces both.
  */
-
-extern s32 guess_GetGameVarByte(s32 arg0);
-extern s32 func_800291DC(s32 arg0);
-extern s16 D_80078EAC;
-extern s32 func_800D128C(s32 arg0, s32 arg1);
-extern void func_800291A0(s32 arg0, s32 arg1);
 
 s32 func_800D11F0(s32 arg0) {
     s32 s1 = arg0 & 0xFF;

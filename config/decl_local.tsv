@@ -4,6 +4,19 @@
 # evidence: the TU and its first error, or its function and first differing asm line. `unused in`: the unused extern cannot even go.
 # kind `include`: name is a .c file of the dir that refused the #include of the header itself.
 scope	name	kind	cause	evidence
+game	func_800133E4	func	compile	src/800.c:465: too few arguments to function `func_800133E4'
+game	func_80040DE8	func	def-conflict	src/sgap_4.c: func_8003DC90: or $2,$7,$2 -> or $17,$7,$2
+game	func_80041354	func	def-conflict	src/sgap_4.c: func_8003DC90: move $20,$7 -> move $19,$7
+game	func_800491EC	func	compile	src/800_b_o0a.c:94: too many arguments to function `func_800491EC'
+game	guess_BcdToDigitCodes	func	def-conflict	src/resident/resident_jr_800D128C.c:1803: argument `val' doesn't match prototype
+game	guess_g_MenuStep	data	asm	src/ov_MAIN_012/ov_MAIN_012_jr_8013F350.c: func_80141A60: li $3,0x0000fff8 # 65528 -> li $4,0x0000fff8 # 65528
+main	func_80040DE8	func	def-conflict	src/sgap_4.c: func_8003DC90: or $2,$7,$2 -> or $17,$7,$2
+main	func_80041354	func	def-conflict	src/sgap_4.c: func_8003DC90: move $20,$7 -> move $19,$7
+md_MAIN_007	func_800CF3B0	func	def-conflict	src/md_MAIN_007/md_MAIN_007.c:103: too few arguments to function `func_800CF3B0'
+ov_MAIN_012	func_80161D88	func	def-conflict	src/ov_MAIN_012/ov_MAIN_012_jr_801458E0.c: src/ov_MAIN_012/../shared/ov/func_801463A0.h:60: too many arguments to function `func_80161D88'
+ov_MAIN_012	func_80177B5C	func	def-conflict	src/ov_MAIN_012/ov_MAIN_012_jr_80171B4C.c:4848: argument `bits' doesn't match prototype
+ov_MAIN_012	func_80178BF8	func	def-conflict	src/ov_MAIN_012/ov_MAIN_012_jr_801789AC.c:90: too few arguments to function `func_80178BF8'
+ov_MAIN_012	guess_g_MenuStep	data	asm	src/ov_MAIN_012/ov_MAIN_012_jr_8013F350.c: func_80141A60: li $3,0x0000fff8 # 65528 -> li $4,0x0000fff8 # 65528
 ov_SC01_000	func_800D27DC	func	def-conflict	src/ov_SC01_000/ov_SC01_000_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_000	func_800D29F8	func	def-conflict	src/ov_SC01_000/ov_SC01_000_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_000	func_80161D88	func	def-conflict	src/ov_SC01_000/ov_SC01_000_after.c: src/ov_SC01_000/../shared/ov/func_801463A0.h:60: too many arguments to function `func_80161D88'

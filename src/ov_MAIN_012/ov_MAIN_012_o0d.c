@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ov_MAIN_012.h"
 #include "../shared/ov/func_80144B9C.h"
 
 /* func_801457A4 @ 0x801457A4 — an -O0 function stranded at the whale's end boundary (it is the

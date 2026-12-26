@@ -1,62 +1,9 @@
 #include "common.h"
+#include "md_SC03_136.h"
 
-extern u8 *D_80126B10;
-extern u8 D_801E3230[];
-extern void func_80175414(s32 _arg0);
 void func_800167B8(int);
-extern int func_801E2610(u8 *arg);
-extern s32 func_800167F0(s32 a0);
-extern s32 func_801E2668(void);
-extern void func_8016EDEC(s32 a0, s32 a1, s32 a2);
-extern void func_801E293C(Unkstruct_80126B58 *a0);
-extern s32 func_801E268C(Dst *param_1);
-extern void func_800D1E28(void);
-extern void guess_RequestSound(s32, s32);
-extern void func_8001BFD0(void);
-extern s32 guess_GetGameVarByte(s32);
-extern s32 func_80029524(void);
-extern void func_800D0C48(s32);
-extern s32 func_801E26D8(Dst *param_1);
-extern s32 func_800D1EBC(void);
-extern void func_801E2778(void);
-extern void func_801E2798(Dst *a0);
-extern void func_801E27D4(Dst *a0);
-extern void func_801E2810(Unkstruct_80126B58 *a0);
-extern void func_80171A1C(Unkstruct_80126B58 *);
-extern void func_801E284C(void);
-extern s32 func_80171D78(Unkstruct_80126B58 *, SVECTOR *);
-extern void func_801E2874(u32 arg0);
-extern s32 func_80014C54(s32, s32, s32);
-extern void func_800D1724(void *);
-extern void func_80171A1C(Unkstruct_80126B58 *);
-extern void func_801E28DC(void *arg0);
-extern void func_801E2934(void);
-extern void func_801E293C(Unkstruct_80126B58 *a0);
-extern void func_801E2978(void);
-extern void func_801E2998(u32 arg0);
-extern void func_801E2A00(void);
-extern void func_801E2ACC(Unkstruct_80126948 *a0);
-extern s32 func_80012ABC(s32 a0, s32 a1, s32 a2);
-extern s32 guess_EaseToward(s32 a0, s32 a1, s32 a2);
-extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
-extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-extern void func_801E2B30(Unkstruct_80126948 *param_1, s16 *param_2);
-extern s32 func_801E2CC8(void);
-
-
-extern s32 func_801789AC(Unkstruct_801202A0 *a0);
-extern void func_80178CBC(Unkstruct_801202A0 *a0, s32 a1);
-extern void func_80174438(s32 a0);
-extern void func_80185B88(s32 a0);
-extern s16 func_80185B78(void);
-extern u8 *D_80126B10;
 
 void func_801E2CD0(Unkstruct_801202A0 *param_1) {
-
-    extern s32 D_801E336C;
-    extern s32 D_801E3384;
-    extern s32 D_801E3308;
-    extern s32 D_801E3580[];
 
     switch (param_1->unk34.u) {
     case 0: {
@@ -110,7 +57,6 @@ void func_801E2CD0(Unkstruct_801202A0 *param_1) {
 
 void func_801E2E2C(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_801E3598[])(void);
     D_801E3598[a0->unk2.u]();
 }
 
@@ -118,7 +64,6 @@ void func_801E2E2C(Unkstruct_80126B58 *a0) {
 #include "common.h"
 
 void func_801E2E68(void) {
-    extern s32 D_801EA5AC;
     D_801EA5AC = 0;
 }
 
@@ -127,7 +72,6 @@ void func_801E2E68(void) {
 
 void func_801E2E78(void) {
 
-    extern s32 D_801EA5AC;
     D_801EA5AC = 1;
 }
 
@@ -136,32 +80,14 @@ void func_801E2E78(void) {
 
 s32 func_801E2E8C(void) {
 
-    extern s32 D_801EA5AC;
     return D_801EA5AC;
 }
 
-
-
-
-
-extern s32 guess_TestGameFlag(s32 arg);
-    extern void guess_SetGameFlag(s32, s32);
 #define SHARED_FN func_801E2E9C
 #include "../shared/multi/cls_842ac2428050.h"
 #undef SHARED_FN
 
-
-extern s32 guess_GetStoryProgress(void);
-extern s32 func_801844F8(void);
-extern s32 func_8018456C(void);
-extern void func_801845C8(void);
-
 void func_801E2ED8(Unkstruct_801202A0 *a0) {
-
-    extern s32 D_801EA5A4;
-    extern s32 D_801E3328[];
-    extern s32 D_801E333C[];
-    extern s32 D_801E3358[];
 
     s32 v1 = guess_GetStoryProgress();
 
@@ -190,26 +116,16 @@ void func_801E2ED8(Unkstruct_801202A0 *a0) {
     }
 }
 
-
-extern void func_80029514(int);
 #define SHARED_FN func_801E2FB4
 #include "../shared/multi/cls_72bf727d40d3.h"
 #undef SHARED_FN
 
-
-extern void func_8018A788(void);
 void func_801E2FD4(void) {
     func_8018A788();
 }
 
 
 #include "common.h"
-
-extern s16 D_801E2498;
-extern Cmd_80178D40 *D_801E256C;
-extern s32 D_801E3488;
-extern void *D_801E34C0[];
-extern void *D_801E34F4[];
 
 void func_801E2FF4(void) {
     switch (D_801E2498) {
@@ -227,28 +143,15 @@ void func_801E2FF4(void) {
 
 
 void func_801E3080(void) {
-    extern Cmd_80178D40 *D_801E256C;
-    extern s32 D_801E249C;
     D_801E256C->a.w = D_801E249C;
 }
 
 
 void func_801E3098(void) {
-    extern Cmd_80178D40 *D_801E256C;
-    extern s32 D_801E24A4;
-    extern s32 D_801E24A0;
-    extern s32 D_801E34F0;
 
     LOW(D_801E256C->a) = D_801E24A4;
     D_801E34F0 = D_801E24A0;
 }
-
-
-extern void func_8018A788(void);
-extern s16 D_801E2498;
-extern Cmd_80178D40 *D_801E256C;
-extern s32 D_801E3488;
-extern s32 D_801E34A8;
 
 void func_801E30C8(void) {
     func_8018A788();
@@ -259,28 +162,7 @@ void func_801E30C8(void) {
     }
 }
 
-
-extern s32 D_801BF4F0;
-extern s32 D_801E3280;
-extern s32 D_801E32B0;
-extern s32 D_801EA574;
-extern s32 D_801EA5A4;
-extern s32 D_801EA5A8;
-extern s32 guess_GetStoryProgress(void);
-extern s32 guess_AllocModelObject(void);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-extern void guess_StartActorSequence(Unkstruct_801202A0 *, s32);
-extern void guess_FreeActorDuringSpawn(void *);
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *, SVECTOR *);
-extern void func_80178B18(Unkstruct_801202A0 *, s32);
-
 void func_801E3124(Unkstruct_801202A0 *a0) {
-    extern s32 D_801EA574;
-    extern s32 D_801BF4F0;
-    extern s32 D_801E3280;
-    extern s32 D_801E32B0;
-    extern s32 D_801EA5A8;
-    extern s32 D_801EA5A4;
     s32 v0;
     struct S8012C658 *ptr;
 

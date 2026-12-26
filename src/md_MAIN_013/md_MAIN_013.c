@@ -1,11 +1,7 @@
 #include "common.h"
-
-extern s32 guess_AllocRenderWorkRecord(s32 a0);
+#include "md_MAIN_013.h"
 
 void func_800CAE0C(void) {
-    extern s32 D_800CC57C;
-    extern s32 D_800CC5BC;
-    extern s32 D_800CB93C;
 
     guess_AllocRenderWorkRecord((s32)&D_800CC57C);
     guess_AllocRenderWorkRecord((s32)&D_800CC5BC);
@@ -17,28 +13,13 @@ void func_800CAE0C(void) {
 
 void func_800CAE54(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_800CB880[])(void);
     a0->unk44.u |= 8;
     D_800CB880[a0->unk197]();
 }
 
-
-extern s32 func_80161104(void);
-extern void func_800CAEE0(Unkstruct_80126B58 *a0);
 #include "../shared/slot_800CAE08/func_800CAE98.h"
 
-
-extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, void *a1);
-extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
-extern void guess_PlaySoundUnlessSkipped(s32 a0);
-extern void func_801655E4(void *a0);
-extern void func_80156648(Unkstruct_80126B58 *a0);
-extern void func_800CB054(Unkstruct_80126B58 *a0);
-extern void guess_StartPadVibration(void *a0);
-
 void func_800CAEE0(Unkstruct_80126B58 *a0) {
-    extern u8 D_800CB830[];
-    extern u8 guess_g_RumblePatternShort; // Names ledger: config/names.tsv guess_g_RumblePatternShort
 
     guess_SetAnimScript(a0, D_800CB830);
     guess_SetTexAnim((s32)a0, 0x15);
@@ -52,13 +33,6 @@ void func_800CAEE0(Unkstruct_80126B58 *a0) {
     guess_StartPadVibration(&guess_g_RumblePatternShort);
     a0->unk197 = a0->unk197 + 1;
 }
-
-
-extern s32 func_80161208(void *a0);
-extern void func_800CB05C(Unkstruct_80126B58 *a0, s32 a1);
-extern void func_801599A4(Unkstruct_80126B58 *a0);
-extern void func_80159B3C(void *a0);
-extern s32 func_80155FD4(Unkstruct_80126B58 *a0, s32 a1);
 
 void func_800CAF68(Unkstruct_80126B58 *a0) {
     a0->unk44.u |= 2;
@@ -81,7 +55,6 @@ void func_800CAF68(Unkstruct_80126B58 *a0) {
 
 
 void func_800CB018(Unkstruct_80126B58 *a0) {
-    extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
     a0->unk1BA = 0x1000;
     a0->unk1B8 = 0x1000;
     a0->unk44.u = a0->unk44.u & ~2;
@@ -121,7 +94,6 @@ void func_800CB05C(Unkstruct_80126B58 *a0, s32 a1) {
 
 
 void func_800CB0E8(void *a0) {
-    extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32 a0, void *a1, s32 a2, s32 a3);
     Unkstruct_8011D030 *v1;
 
     v1 = guess_SpawnSmallObjectAtOrigin(0x15, (s32)a0, 0, 0);
@@ -134,22 +106,6 @@ void func_800CB0E8(void *a0) {
 #include "common.h"
 
 void func_800CB138(Unkstruct_8011D030 *arg0) {
-
-
-    extern Blk20 D_800AE620;
-    extern u8 D_800CB8FC[];
-    extern u8 D_800CB88C[];
-    extern s32 rand(void);
-    extern Unkstruct_800B5BD8 *func_800D222C(void *a0, s32 a1, s32 a2);
-    extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
-    extern void func_800D23D0(void *a0);
-    extern void RotMatrixYXZ(void *arg0, s32 arg1);
-    extern void RotMatrixZ(s32 a0, void *a1);
-    extern void ApplyMatrixSV();
-    extern void MulMatrix0(s32 a0, void *a1, s32 a2);
-    extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-    extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, PairSeqEnt_80128EA8 *a2);
-    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
     s16   sp10[4];
     s16   sp18[4];
@@ -225,14 +181,8 @@ void func_800CB138(Unkstruct_8011D030 *arg0) {
     }
 }
 
-
-
-extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-
 void func_800CB370(Unkstruct_8011D030 *arg0) {
 
-    extern u8 D_80078EC1;
-    extern void (*D_800CB908[])(void);
     if (D_80078EC1 == 0x7) {
         u16 v0 = arg0->unk2.u;
         D_800CB908[v0]();
@@ -243,15 +193,6 @@ void func_800CB370(Unkstruct_8011D030 *arg0) {
 
 
 void func_800CB3CC(Unkstruct_8011D030 *arg0) {
-    extern void func_800D2318(Unkstruct_8011D030 *p);
-    extern void RotMatrixYXZ(void *arg0, s32 arg1);
-    extern void ApplyMatrixSV();
-    extern void func_800D1FC8(void *arg0, int arg1);
-    extern Unkstruct_800B5BD8 * func_800D21C4(void *arg0, s32 arg1, s32 arg2);
-    extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, PairSeqEnt_80128EA8 *a2);
-    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-    extern u8 D_800CB8FC[];
-    extern u8 D_800CB8BC[];
     s16 sp10[8];
     s16 sp20[16];
     Unkstruct_800B5BD8 *p;
@@ -282,14 +223,8 @@ void func_800CB3CC(Unkstruct_8011D030 *arg0) {
     }
 }
 
-
-
-extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-
 void func_800CB510(Unkstruct_8011D030 *arg0) {
 
-    extern u8 D_80078EC1;
-    extern void (*D_800CB914[])(void);
     if (D_80078EC1 == 0x7) {
         u16 v0 = arg0->unk2.u;
         D_800CB914[v0]();
@@ -302,15 +237,6 @@ void func_800CB510(Unkstruct_8011D030 *arg0) {
 #include "common.h"
 
 void func_800CB56C(Unkstruct_8011D030 *arg0) {
-
-
-    extern Blk20 D_800AE620;
-    extern void RotMatrixZ(s32 a0, void *a1);
-    extern void ApplyMatrixSV();
-    extern void MulMatrix0(s32 a0, void *a1, s32 a2);
-    extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-    extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
-    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
     u16   vec[8];
     Blk20_8016DF5C blk;
@@ -365,8 +291,6 @@ void func_800CB56C(Unkstruct_8011D030 *arg0) {
 
 
 void func_800CB6E4(Unkstruct_8011D030 *arg0) {
-    extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32, void *, s32, s32, s32, s32, s32);
-    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
     Unkstruct_801202A0 *a0 = arg0->unk34.act;
     if (arg0->unk30.val.s == a0->unk36.s) {
         s16 var;
@@ -390,9 +314,6 @@ void func_800CB6E4(Unkstruct_8011D030 *arg0) {
     }
 }
 
-
-extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
-extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 #define SHARED_FN guess_StepPairSequenceAndFree
 #include "../shared/multi/cls_5d5ada925fc2.h"
 #undef SHARED_FN

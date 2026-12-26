@@ -5,6 +5,7 @@
  * banking is what proves the bounds are right. */
 #include "common.h"
 #include "800_shared.h"
+#include "main.h"
 
 /* P31 S72 — split out of src/800.c at the jtbl-span TU boundary (vram 0x8002B0B4-0x80035270).
  * This TU owns .rodata span B (0x80072E44-0x80073140); see config/splat.us.exe.yaml and cookbook §426.
@@ -47,50 +48,6 @@
            /* D_8007609C[port>>4], 8 bytes */
                       /* 0x98 bytes, word aligned */
 
-extern s32 D_800760AC;      /* state */
-extern s32 D_800760B0;      /* port (0x00 / 0x10) */
-extern s32 D_800760B4;
-extern s32 D_800760B8;
-extern u16 D_800760BC;
-extern u16 D_800760C0;
-extern u32 D_800760C4;
-extern CardSlot D_8007609C[];
-extern u8 D_80075840[];     /* memcard frame-0 header block (0x200) */
-extern u32 D_80075A40;      /* save data block (0x280); [0] = id word */
-extern u8 D_80075AC0[];     /* = D_80075A40 + 0x80: 4 x 0x80 slot records */
-extern u8 D_80075CC0[];     /* 0x300 game-state block */
-extern u8 D_80075FC0[];     /* 0x80 checksum block */
-extern u32 D_80076040;
-extern u8 D_80076044[];     /* 0x28-byte record per port */
-extern s32 D_80076094[];
-extern char D_80072DFC[];   /* "BASLUS-00726MUSASHI" */
-extern Blk41 D_80072E10[];     /* SJIS title, 41 bytes */
-extern char D_80072E3C[];   /* "*" */
-extern u8 D_80063AEC[];     /* icon source: clut @0, frames @0x2C / 0xEC / 0x1AC */
-extern u32 lzss_sectorStagingBuf[];
-
-extern s32 func_80061024(s32, s32 *, s32 *);
-extern void func_8005FD58(s32);
-extern s32 func_8006023C(s32 port, char *name, s32 mode);
-extern void func_80060404(void *buf, s32 off, s32 len);
-extern void func_800603BC(void);
-extern void func_80060AE0(s32 port, char *name, void *buf, s32 off, s32 len);
-extern void guess_ZeroMemory(void *, s32);
-extern void func_80060614(void *buf, s32 off, s32 len);
-extern s32 func_80061114(s32 port, char *name, s32 mode);
-extern s32 func_80061524(s32);
-extern void func_8005FFB4(s32 port);
-extern s32 func_80060D9C(s32 port, char *name, void *a2, void *a3, s32 a4, s32 a5);
-extern u16 func_8002B064(u8 *a0);
-extern u16 func_8002B08C(s32 a0);
-extern u32 func_8002C320(void);
-extern s32 func_8002C3B0(s32 count, DIRENTRY *arr);
-
-
-
-extern s16 D_800C5328[];
-extern s16 D_800C532A[];
-
 void func_8002C8BC(void) {
     s32 a0;
     s32 v1;
@@ -107,20 +64,6 @@ void func_8002C8BC(void) {
 
 
 /* ---- callees ---- */
-extern void func_8003A424(void);
-extern void func_8003D518(void);
-extern void func_8003C598(s32 *);
-extern void func_8003BE24(s32);
-extern void func_8002D1F0(s32);
-extern void func_8003B280(s32);
-extern void func_80037D98(void);
-extern void func_8002CC4C(void);
-extern void func_8002FAE0(void);
-extern void func_80037CC8(void);
-extern void func_8003BE74(s32, s32);
-extern void func_8003B1EC(s32 *);
-extern void func_80034C24(void);
-extern void func_80037004(void);
 
 /* src/800.c (func_80032048) already declares `extern Owner4EE8 *D_800A4EE8;`
  * where Owner4EE8 is `typedef struct Owner4EE8 {...} Owner4EE8;` defined later
@@ -129,75 +72,18 @@ extern void func_80037004(void);
  * the incomplete typedef is later completed by the TU's own full definition
  * (identical redeclaration is legal). This is a pointer-only use here, so the
  * type's spelling has no effect on codegen. */
-extern Unkstruct_8002F4E4 *D_800A4EE8;
 
 /* ---- data ---- */
-extern s32 D_800A4EA4;
-extern s16 D_800A4EA8;
-extern s16 D_800A4EAA;
-extern s16 D_800A4EAC;
-extern s16 D_800A4EAE;
-extern s16 D_800A4EB4;
-extern s16 D_800A4EB6;
-extern s32 D_800A4EB8;
-extern s32 D_800A4EBC;
-extern s32 D_800A4EC8;
-
-extern s32 D_800A4E68;
-extern s16 D_800A4E6C;
-extern s16 D_800A4E6E;
-extern u8  D_800A4E70;
-extern u8  D_800A4F18;
-extern u8  D_800A4F19;
-extern s16 D_800A4EF6;
 
 /* D_800A463C is reached as (&D_800A4638)[1]: src/800.c declares that symbol as
  * `extern Ent24 D_800A463C[];` (anonymous typedef, defined further down the TU),
  * so a scalar redeclaration here would conflict.  Byte-identical relocation. */
-extern s32 D_800A4638;
 
-extern u8  D_800A4E7A;
-extern u8  D_800A46E4;
-extern s32 D_800A4654;
-extern s32 D_800A466C;
-extern s32 D_800A4684;
-extern s32 D_800A469C;
-
-extern Timer_800A64B0 D_800A64B0[8];
-extern u8  D_800A4650[];
-extern s16 D_800A4644[];
-extern s16 D_800A4642[];
-extern u16 D_800A46E8[];
-
-extern u8  D_800A4988[];
-extern s32 D_800A4C68[];
-extern u8  D_800A4C6C[];
-extern u8  D_800A4C6D[];
-
-extern s16 D_800A4EF8;
-extern s16 D_800A4EFA;
-extern u8  D_800A4F1B;
-extern u8  D_800A46BA;
 extern s32 D_800A2B98;
 extern s32 D_800A2BA0;
 extern s32 D_800C7D20;
 extern s32 D_800C7D2C;
 extern s8  D_800A4F17;
-extern u16 D_800A4E8E;
-extern u16 D_800A4EA2;
-extern s16 D_800A4EF0;
-extern s16 D_800A4EFC;
-extern u16 D_800A4F20;
-extern u16 D_800A4F22;
-extern u8  D_800A4F1D;
-extern s32 D_800A4EEC;
-extern u8  D_800A4EE6;
-extern u16 D_800A4EE0;
-extern u16 D_800A4EE4;
-extern void (*D_800A4F24)(void);
-extern u8  D_800A4F16;
-extern u8  D_800A4F1C;
-extern u8  D_800A4F1E;
 
 void func_8002C8F4(void)
 {
@@ -316,10 +202,6 @@ void func_8002C8F4(void)
     func_80037004();
 }
 
-
-extern B12 *D_8006A970[];
-extern s32 D_80065504[];
-
 void func_8002CC4C(void) {
     B12 **pp;
     s32 *cnt;
@@ -348,13 +230,9 @@ void func_8002CC4C(void) {
     }
 }
 
-extern void guess_RequestSound(s32 a0, s32 a1);
-
 void func_8002CCB4(void) {
     guess_RequestSound(2, 0);
 }
-
-extern s32 D_800A4EA4;
 
 void func_8002CCD8(void)
 {
@@ -390,30 +268,7 @@ void func_8002CCD8(void)
     SpuQuit();
 }
 
-
-extern s32 D_800A4638;
-extern u16 D_800A4F22;
-extern s16 D_8006A990;
-extern u8  D_800A4EE6;
-extern u16 D_800A4EE0;
-extern u16 D_800A4EE2;
-extern u16 D_800A4EE4;
-extern u8  D_800A4F16;
-extern u8  D_800A4EFE[];
-extern u16 D_800A4E8E;
-extern s16 D_800A4E8A;
-extern s16 D_800A4E86;
 extern s8  D_800A4F17; extern u8 aD800A4F17_b __asm__("D_800A4F17");
-extern u8  D_800A4F18;
-extern u8  D_8006AEF4;
-
-extern void func_8002D904(s32);
-extern s32  func_8003D25C(s32, s32, u8 *);
-extern void func_80037FC4(void);
-extern void func_8002EC10(void);
-extern s32  func_8003836C(s32 a0);
-extern void func_8002CFE4(void);
-extern s32  func_8003C4F0(s32);
 
 void func_8002CDD8(void)
 {
@@ -484,12 +339,6 @@ void func_8002CDD8(void)
     }
 }
 
-extern void func_80030F80(void);
-extern void func_8002D320(void);
-extern void func_80031BE0(void);
-
-extern s16 D_800A4EFC;
-
 void func_8002CFE4(void) {
     s16 *ptr = &D_800A4EFC;
 
@@ -500,26 +349,6 @@ void func_8002CFE4(void) {
     func_8002D320();
     func_80031BE0();
 }
-
-extern u8 D_800A46BA;
-extern void func_8002D29C(void);
-
-extern Timer_800A64B0 D_800A64B0[8];
-
-extern u8 D_8006A980;
-extern void func_8002DF80(void);
-
-extern void (*D_800A4F24)(void);
-
-extern u8 D_800A4E70;
-extern s32 D_800A4E68;
-extern s16 D_800A4E6C;
-extern void func_8002D240(s32 a0);
-
-extern u8 D_800A4E7A;
-extern s16 D_800A4E76;
-extern u16 D_800A4E74;
-extern s16 D_800A4E78;
 
 void func_8002D034(void) {
     Timer_800A64B0 *ptr;
@@ -580,14 +409,6 @@ void func_8002D034(void) {
     }
 }
 
-
-extern void func_8003B45C(s32 *);
-
-extern s32 D_800A4ECC;
-extern s32 D_800A4ED0;
-extern u16 D_800A4ED4;
-extern u16 D_800A4ED6;
-
 void func_8002D1F0(s32 arg0) {
     s32 *v1 = &D_800A4ECC;
     *v1 = 1;
@@ -596,14 +417,6 @@ void func_8002D1F0(s32 arg0) {
     D_800A4ED6 = 0;
     func_8003B45C(v1);
 }
-
-
-extern s32 D_800A4ECC;
-extern u16 D_8006ADD8[];
-extern u16 D_800A4E74;
-extern u16 D_800A4ED4;
-extern u16 D_800A4ED6;
-extern void func_8003B45C(s32 *a0);
 
 void func_8002D240(s32 a0) {
     s32 index = (a0 << 16) >> 15;
@@ -617,14 +430,6 @@ void func_8002D240(s32 a0) {
 
     func_8003B45C(p);
 }
-
-extern s32 D_800A46B4;
-extern u16 D_800A46B8;
-extern u16 D_800A4EF4;
-extern u8 D_800A46BA;
-
-extern int func_8003EDE8(int a0, int a1, int a2);
-extern void func_8002EE90(void);
 
 void func_8002D29C(void) {
     s32 *s1;
@@ -646,7 +451,6 @@ void func_8002D29C(void) {
     *s1 = s0;
 }
 
-extern u8  D_800A4C6D[];
 extern s32 D_800A2B98; extern u16 aD800A2B98_u __asm__("D_800A2B98");
 extern s32 D_800A2BA0; extern u16 aD800A2BA0_u __asm__("D_800A2BA0");
 extern s32 D_800C7D20; extern u16 aD800C7D20_u __asm__("D_800C7D20");
@@ -655,11 +459,6 @@ extern s32 D_800C7D2C; extern u16 aD800C7D2C_u __asm__("D_800C7D2C");
 void func_8002D320(void)
 {
     /* TU-absent names, block scope */
-    extern Slot_800_shared D_800A4C28[];
-    extern void func_8003D3B4(s32, s32);
-    extern void func_8003C23C(s32, s32);
-    extern void func_8003BE74(s32, s32);
-    extern void func_8003B250(s32, void *);
 
     Slot_800_shared *s;
     s32 i;
@@ -704,20 +503,11 @@ void func_8002D320(void)
     }
 }
 
-extern u8 D_800A46BA;
 u8 func_8002D4B8(void) {
     return D_800A46BA;
 }
 
 extern s8 D_800A4F17;
-extern u8 D_800A4F18;
-extern s16 D_800A4EFC;
-extern void func_8002D904(s32);
-extern s32 func_8002DC68(u32 param_1, u32 param_2);    /* §376: def returns s32 and takes (u32, u32) */
-extern void func_8002E138(s32 a0, s32 a1, s32 a2);
-extern void func_80030F80(void);
-extern void func_8002D320(void);
-extern void func_80031BE0(void);
 
 /* guess_RequestSound: requests sound id a0 with argument a1: dispatches by id range, then flushes pending voice keys through func_8002D320 (libsnd)
  * Confidence medium, xref chain: the id dispatch, then func_8002D320's SpuSetKey/SpuNSetVoiceAttr flush (libsnd)
@@ -754,8 +544,6 @@ void guess_RequestSound(s32 arg0, s32 arg1) {
 }
 
 extern s8 D_800A4F17;
-extern u8 D_800A4F18;
-extern s16 D_800A4EFC;
 
 void func_8002D59C(s32 arg0, s32 arg1, s32 arg2) {
     u16 id;
@@ -793,7 +581,6 @@ void func_8002D59C(s32 arg0, s32 arg1, s32 arg2) {
 extern s8 D_800A4F17;
 
 s32 func_8002D678(s32 a0, s32 a1) {
-    extern s32 func_8002DC68(u32 param_1, u32 param_2);    /* §376: def returns s32 and takes (u32, u32) */
 
     u32 id;
     s32 ret;
@@ -810,17 +597,7 @@ s32 func_8002D678(s32 a0, s32 a1) {
     return 0;
 }
 
-
-extern u8 D_8006451C[];
 extern s8 D_800A4F17;
-extern u8 D_800A4F18;
-extern s16 D_800A4EFC;
-
-extern s32 func_8002F4E4(u8 *);
-extern void func_8003324C(s32);
-extern void func_80030F80(void);
-extern void func_8002D320(void);
-extern void func_80031BE0(void);
 
 void func_8002D6D8(u32 a0) {
     s32 id;
@@ -869,33 +646,22 @@ void func_8002D6D8(u32 a0) {
 void func_8002D7F4(void) {
 }
 
-extern s32 *D_800A4E7C;
 void func_8002D7FC(s32 arg0) {
     D_800A4E7C = arg0;
 }
-
-extern u16 D_800A4E8E;
-extern s16 D_8006A990;
 
 u16 func_8002D80C(void) {
     return (D_800A4E8E & 1) ? D_8006A990 : 0;
 }
 
-extern s16 D_8006A990;
 void func_8002D834(void) {
     D_8006A990 = 0;
 }
-
-extern s32 D_800760E0;
 
 s32 func_8002D844(s32 arg0) {
     D_800760E0 = arg0;
     return arg0;
 }
-
-extern s16 D_800760E4;
-extern void func_8003D650(int a0, int a1, int a2);
-extern int func_8003EDE8(int a0, int a1, int a2);
 
 int func_8002D858(void) {
     D_800760E4 = 100;
@@ -905,19 +671,12 @@ int func_8002D858(void) {
 }
 
 s32 func_8002D8A8(void) {
-    extern void (*D_800A4F24)(void);
-    extern s16 D_800760EC;
-    extern u16 D_800760E8;
-    extern void func_8002FA3C(void);
 
     D_800760EC = 6;
     D_800A4F24 = func_8002FA3C;
     D_800760E8 = 0;
     return 0x10;
 }
-
-extern void (*D_800A4F24)(void);
-extern int func_8003EDE8(int a0, int a1, int a2);
 
 int func_8002D8D4(void) {
     D_800A4F24 = NULL;
@@ -969,36 +728,6 @@ int func_8002D8D4(void) {
  * (§195-D: the 26-bit field is masked, so match_one cannot see them) — 0xf4 / 0xf0 / 0x328 /
  * 0x300, identical to the target's .L8002D9F8 / .L8002D9F4 / .L8002DC2C / .L8002DC04.
  */
-
-
-
-extern void func_8002EE64(void);
-extern s32  func_80038210(s32, s16, s32);
-extern void func_8003819C(s32 a0, s32 a1, s32 a2, s32 a3);
-extern void func_80038308(s32 arg0);
-extern void func_8003834C(s32, s16);
-extern void func_80038638(s32, s32);
-
-extern s16 D_800A4642[];
-extern s16 D_80068B5C[][8];
-extern u16 D_80068B5E[][8];
-extern s16 D_80068B60[][8];
-extern s16 D_80068B62[][8];
-extern u16 D_80068B66[][8];
-extern H2  D_80065438[];
-extern s32 D_800652F0[];
-extern s32 D_800760E0;
-extern s32 *D_800A4E7C;
-extern s16 D_800A4E84;
-extern s16 D_800A4E86;
-extern s16 D_800A4E8A;
-extern u16 D_800A4E8C;
-extern u16 D_800A4E8E;
-extern s16 D_800A4E9A;
-extern u16 D_800A4EA0;
-extern u16 D_800A4EA2;
-extern u8  D_800A4F1C;
-extern u8  D_800A4F1E;
 
 void func_8002D904(s32 arg0) {
     s32 i;
@@ -1123,23 +852,7 @@ void func_8002D904(s32 arg0) {
  * decls (lines 851, 928, 1249, 2007) plus call sites at 868, 905, 936 (already self-cast) and
  * inside func_8002F248.  This definition returns s32, so the §376/§378 chain
  * (fix_arity_callers --any-proto -> cast_self_callers) has to run before the whole-binary gate. */
-extern s16 D_800A4EFC;
-extern u8  D_8006451C[];
-extern u8  D_800A4F1B;
 extern s8  D_800A4F17;
-extern u8  D_8006A980;
-extern s16 D_8006A982;
-extern u8  D_8006A984;
-extern u8  D_8006A988[];
-
-extern s32  func_8002F4E4(u8 *);
-extern void func_8002F248(Unkstruct_8006451C *, s32);
-extern void func_8002F714(s32, s32);
-extern s32  func_80032048(u32, u8 *, u32);
-extern s32  func_800322A8(u32, u8 *, u32);
-extern s32  func_800324A4(u32, u8 *, u32, s32);
-extern s32  func_80032774(u32, u8 *, u32);
-extern s32  func_80034314(u32, u8 *, u32);
 
 s32 func_8002DC68(u32 param_1, u32 param_2) {
     u8 *p;
@@ -1233,19 +946,7 @@ s32 func_8002DC68(u32 param_1, u32 param_2) {
     return ret;
 }
 
-
-extern u8 D_8006A980;
-extern s16 D_8006A982;
-extern u8 D_8006A984;
 extern s8 D_800A4F17;
-extern u8 D_800A4F18;
-extern s16 D_800A4EFC;
-
-extern s32 func_8002DC68(u32 param_1, u32 param_2);    /* §376: def returns s32 and takes (u32, u32) */
-extern void func_8002E138(s32 a0, s32 a1, s32 a2);
-extern void func_80030F80(void);
-extern void func_8002D320(void);
-extern void func_80031BE0(void);
 
 void func_8002DF80(void) {
     u8 v1;
@@ -1310,54 +1011,6 @@ void func_8002DF80(void) {
         D_8006A980 &= 0xF7;
     }
 }
-
-extern s16 D_8006A982;
-extern u8  D_8006A96E;
-extern u8  D_8006A980;
-extern u8  D_8006A984;
-extern s16 D_8006A990;
-extern u8  D_8006A994[];
-extern s16 D_800A4E86;
-extern u16 D_800A4E8C;
-extern u16 D_800A4E8E;
-extern u16 D_800A4EE0;
-extern u8  D_800A4EE6;
-extern s16 D_800A4EF6;
-extern s16 D_800A4EF8;
-extern s16 D_800A4EFA;
-extern s16 D_800A4EFC;
-extern u8  D_800A4F16;
-extern u8  D_800A4F19;
-extern u8  D_800A4F1B;
-extern u8  D_800A4F1C;
-extern u8  D_800A4F1E;
-extern u16 D_800A4F20;
-
-extern void func_8002D904(s32);
-extern void func_8002E5BC(void);
-extern void func_8002E5F8(void);
-extern void func_8002E638(s32 a0);
-extern void func_8002E700(s32 a0);
-extern void func_8002E79C(s32 a0);
-extern void func_8002E818(s32 a0);
-extern void func_8002E8DC(s32 a0);
-extern void func_8002E94C(s32 a0);
-extern void func_8002EB10(void);
-extern void func_8002EBAC(void);
-extern void func_8002EC10(void);
-extern void func_8002EDE4(void);
-extern void func_8002EE90(void);
-extern void func_8002EEB8(void);
-extern void func_8002EED8(s32 a0);
-extern void func_8002EFD0(void);
-extern void func_8002F0D0(void);
-extern void func_80031CC8(void);
-extern void func_80031DEC(void);
-extern void func_80031E94(void);
-extern void func_80031F14(void);
-extern void func_80031FC8(void);
-extern void func_8003491C(s32 arg0);
-extern void func_80038668(s32 a0, s32 a1);
 
 void func_8002E138(s32 a0, s32 a1, s32 a2) {
     if ((u16)a0 == 0x7F) {
@@ -1530,9 +1183,6 @@ void func_8002E138(s32 a0, s32 a1, s32 a2) {
     }
 }
 
-extern u8 D_800A4F19;
-extern s32 CdMix(u8 *);
-
 void func_8002E5BC(void) {
     u8 sp10[4];
 
@@ -1543,9 +1193,6 @@ void func_8002E5BC(void) {
     CdMix(sp10);
     D_800A4F19 = 0;
 }
-
-extern u8 D_800A4F19;
-extern s32 CdMix(u8 *);
 
 void func_8002E5F8(void) {
     u8 sp10[4];
@@ -1558,19 +1205,7 @@ void func_8002E5F8(void) {
     D_800A4F19 = 1;
 }
 
-
-extern u16 D_800A4E8E;
-extern s16 D_800A4E86;
 extern s32 D_80078F10;
-extern u16 D_8006A99C[];
-extern u16 D_800A46B8;
-extern u8 D_8006AEEC;
-extern s32 D_800A46B4;
-extern u8 D_800A46BA;
-extern u16 D_800A4EF4;
-
-extern s32 func_8003836C(s32 a0);
-extern void func_8002E700(s32 a0);
 
 void func_8002E638(s32 a0) {
     s32 s0;
@@ -1607,16 +1242,6 @@ void func_8002E638(s32 a0) {
     D_800A4EF4 = v1;
 }
 
-
-extern u16 D_800A4E8E;
-extern s16 D_800A4E8A;
-extern s16 D_800A4E86;
-extern s16 D_8006A9BC[];
-extern u16 D_8006A9B0[];
-
-extern s32 func_8003836C(s32 a0);
-extern void func_8003819C(s32 a0, s32 a1, s32 a2, s32 a3);
-
 void func_8002E700(s32 a0)
 {
     u16 index;
@@ -1637,11 +1262,6 @@ void func_8002E700(s32 a0)
 
 void func_8002E79C(s32 a0)
 {
-    extern u8  D_800A4EE6;
-    extern u16 D_800A4EE0;
-    extern u16 D_800A4EE2;
-    extern u16 D_800A4EE4;
-    extern u16 D_8006A9C8[];
     u8 *fl;
     u16 v;
 
@@ -1663,14 +1283,6 @@ void func_8002E79C(s32 a0)
 
 void func_8002E818(s32 a0)
 {
-    extern u16 D_800A4E8E;
-    extern u16 D_800A4E8C;
-    extern u8  D_800A4EE6;
-    extern u16 D_800A4EE0;
-    extern u16 D_800A4EE2;
-    extern u16 D_800A4EE4;
-    extern u16 D_8006A9D4[];
-    extern void func_8002EA10(void);
     u8 *a1;
     u8 fl;
     u8 nw;
@@ -1700,10 +1312,6 @@ void func_8002E818(s32 a0)
 
 void func_8002E8DC(s32 a0)
 {
-    extern u8  D_800A4EE6;
-    extern u16 D_800A4EE2;
-    extern u16 D_800A4EE4;
-    extern u16 D_8006A9E0[];
     u8 *p;
     u8 fl;
     u8 nw;
@@ -1728,13 +1336,6 @@ void func_8002E8DC(s32 a0)
 
 void func_8002E94C(s32 a0)
 {
-    extern u16 D_800A4E8E;
-    extern u16 D_800A4E8C;
-    extern u8  D_800A4EE6;
-    extern u16 D_800A4EE4;
-    extern u16 D_800A4EE2;
-    extern u16 D_8006A9EC[];
-    extern void func_8002EAB0(void);
     u8 *a1;
     u8 fl;
     u8 clr;
@@ -1761,14 +1362,6 @@ void func_8002E94C(s32 a0)
     }
 }
 
-extern u16 D_800A4E8E;
-extern s16 D_800A4E86;
-
-extern s32  func_8003836C(s32 a0);
-extern s32  func_800381E4(s32 a0, s32 a1);
-extern void func_8002EC10(void);
-extern void func_800383A4(s16 a0);
-
 void func_8002EA10(void) {
     u16 *s0;
     u16 v0;
@@ -1789,11 +1382,6 @@ void func_8002EA10(void) {
     }
 }
 
-
-extern u16   D_800A4E8E;
-extern s16   D_800A4E86;
-extern void func_80038308(s32 arg0);
-
 void func_8002EAB0(void) {
     u16 *s0;
     u16 v0;
@@ -1807,15 +1395,6 @@ void func_8002EAB0(void) {
         *s0 = v0;
     }
 }
-
-extern u16 D_800A4E8E;
-extern s16 D_800A4E86;
-
-extern s32  func_8003836C(s32 a0);
-extern s32  func_800381E4(s32 a0, s32 a1);
-extern void func_8002EC10(void);
-extern void func_800383A4(s16 a0);
-extern void func_80036F18(void);
 
 void func_8002EB10(void) {
     u16 v0;
@@ -1836,12 +1415,6 @@ void func_8002EB10(void) {
     func_80036F18();
 }
 
-
-extern void func_80036D58(s16);
-extern void func_80038308(s32 arg0);
-extern u16 D_800A4E8E;
-extern s16 D_800A4E86;
-
 void func_8002EBAC(void) {
     u16 v0;
 
@@ -1856,23 +1429,6 @@ void func_8002EBAC(void) {
         D_800A4E8E = v0;
     }
 }
-
-
-extern u16 D_800A4E8E;
-extern s16 D_800A4E86;
-extern u16 D_800A4E8C;
-extern u16 D_800A4F20;
-extern u16 D_800A4F22;
-extern s16 D_800A4E8A;
-extern u16 D_80068B66[][8];
-extern u16 D_800A4EA2;
-extern s16 D_800A4E9A;
-extern u16 D_800A4EA0;
-
-extern s32 func_8003836C(s32 a0);
-extern void func_800383A4(s16 a0);
-extern void func_800384A8(s32 arg0);
-extern void func_800385C0(s32 a0);
 
 void func_8002EC10(void) {
     u16 v0;
@@ -1910,12 +1466,6 @@ void func_8002EC10(void) {
     }
 }
 
-
-extern void func_8002EC10(void);
-extern void func_800385C0(s32 a0);
-extern u16 D_800A4EA2;
-extern s16 D_800A4E9A;
-
 void func_8002ED90(void) {
     u16* ptr;
 
@@ -1927,15 +1477,6 @@ void func_8002ED90(void) {
         *ptr = 0;
     }
 }
-
-extern void func_8002EE90(void);
-extern void func_80031CC8(void);
-extern void func_8002EC10(void);
-extern void func_800385C0(s32 a0);
-extern u16 D_800A4EA2;
-extern s16 D_800A4E9A;
-extern u8  D_800A4EE6;
-extern s16 D_800A4EF6;
 
 void func_8002EDE4(void) {
     func_8002EE90();
@@ -1951,10 +1492,6 @@ void func_8002EDE4(void) {
     D_800A4EE6 &= 0xF9;
 }
 
-extern void func_80036EB4(void);
-extern void func_8002EC10(void);
-
-
 void func_8002EE64(void) {
     s32 g1, g2, g3, g4;
     W8_ b;
@@ -1963,10 +1500,6 @@ void func_8002EE64(void) {
     ((void (*)(s32, s32, s32, s32, W8_))func_80036EB4)(g1, g2, g3, g4, b);
     func_8002EC10();
 }
-
-
-extern void func_80036EE8(void);
-extern void func_8002EC10(void);
 
 void func_8002EE90(void) {
     func_80036EE8();
@@ -1977,13 +1510,7 @@ void func_8002EEB8(void) {
     func_80036EE8();
 }
 
-extern u8 D_8006451C[];
 extern s8 D_800A4F17;
-
-extern s32 func_8002F4E4(u8 *);
-extern void func_80033398(u32);
-extern void func_800346D0(s32);
-extern void func_8002F714(s32, s32);
 
 void func_8002EED8(s32 a0)
 { extern u8 aD800A4F17_ba[] __asm__("D_800A4F17");
@@ -2032,10 +1559,6 @@ void func_8002EED8(s32 a0)
 
     aD800A4F17_ba[0] = old;
 }
-
-
-extern void func_80034844(void);
-extern void func_80031B7C(void);
 
 void func_8002EFD0(void)
 {
@@ -2100,8 +1623,6 @@ void func_8002F064(s32 a0, s32 a1) {
     }
 }
 
-extern Timer_800A64B0 D_800A64B0[8];
-
 void func_8002F0D0(void) {
     s32 i = 0x54;
     do {
@@ -2109,9 +1630,6 @@ void func_8002F0D0(void) {
         i -= 0xC;
     } while (i >= 0);
 }
-
-
-extern Timer_800A64B0 D_800A64B0[8];
 
 void *func_8002F0F4(void) {
     Timer_800A64B0 *ptr = D_800A64B0;
@@ -2130,11 +1648,8 @@ void *func_8002F0F4(void) {
 }
 
 void func_8002F12C(s32 *a0) {
-    extern s32 func_8002DC68(u32 param_1, u32 param_2);    /* §376: def returns s32 and takes (u32, u32) */
     func_8002DC68(a0[1], 0);
 }
-
-extern u8 D_800A4694[];
 
 void func_8002F150(s32 arg0) {
 
@@ -2153,10 +1668,6 @@ void func_8002F150(s32 arg0) {
         }
     }
 }
-
-
-
-extern u8 D_800A4694[];
 
 void func_8002F1CC(s32 arg0) {
     Ent30D80 *sp = (Ent30D80 *)D_800A4694 + arg0;
@@ -2177,11 +1688,6 @@ void func_8002F1CC(s32 arg0) {
 
 
 void func_8002F248(Unkstruct_8006451C *arg0, s32 arg1) {
-    extern s32 D_800A4EEC;
-    extern u8 D_8006A9F8[];
-    extern u8 D_800A4694[];
-    extern s32 func_8002DC68(u32 param_1, u32 param_2);    /* §376: def returns s32 and takes (u32, u32) */
-    extern s32 func_800331D4(s32);
     s32 i;
     s32 idx;
     Ent30D80 *rec;
@@ -2310,11 +1816,7 @@ void func_8002F248(Unkstruct_8006451C *arg0, s32 arg1) {
  * offset (same pattern as func_80034314 / func_8002C8F4) rather than naming
  * a same-named struct with a conflicting layout. */
 
-extern s16 D_800A4EF0;
-
 s32 func_8002F4E4(u8 *a0) {
-    extern Rsc24 D_800A463C[];
-    extern Unkstruct_8002F4E4 *D_800A4EE8;
     Unkstruct_8002F4E4 *a2;
     s32 idx;
     s32 lvl;
@@ -2377,12 +1879,7 @@ s32 func_8002F4E4(u8 *a0) {
     return 0;
 }
 
-
-extern s16 D_800A4EF0;
-extern void func_8002F620(void);
-
 void func_8002F5C8(Unkstruct_8002F4E4 *a0) {
-    extern Unkstruct_8002F4E4 *D_800A4EE8;
     s16 *p = &D_800A4EF0;
     u16 temp;
 
@@ -2394,22 +1891,14 @@ void func_8002F5C8(Unkstruct_8002F4E4 *a0) {
     *p = temp;
 }
 
-
-extern s16 D_800A4EF0;
-extern void func_80031D70(void);
-
 void func_8002F620(void) {
     D_800A4EF0 = 0;
     func_80031D70();
 }
 
-extern s16 D_800A4EF0;
 s32 func_8002F648(void) {
     return D_800A4EF0;
 }
-
-extern u8  D_800A4698;
-extern s16 D_800A4688;
 
 s32 func_8002F658(void) {
     if (D_800A4698 != 0) {
@@ -2417,15 +1906,6 @@ s32 func_8002F658(void) {
     }
     return D_800A4688;
 }
-
-
-extern u8  D_800A4698;
-extern s16 D_800A4688;
-extern s16 D_800C5328[];
-extern s16 D_800A46A2;
-extern u8  D_800A46B0;
-
-extern void func_800415A8(s32);
 
 void func_8002F67C(void) {
     u8 *p = &D_800A4698;
@@ -2448,16 +1928,6 @@ void func_8002F67C(void) {
         D_800A46B0 = 1;
     }
 }
-
-
-extern u8 D_800760D0;
-extern u8 D_800760D4;
-extern u8 D_800760D8;
-extern u8 D_800760DC;
-extern u8 D_8006A96E;
-extern void (*D_800A4F24)(void);
-
-extern void func_8002F80C(void);
 
 void func_8002F714(s32 a0, s32 a1) {
     switch (a0 & 0xFFFF) {
@@ -2484,22 +1954,7 @@ void func_8002F714(s32 a0, s32 a1) {
     }
 }
 
-extern u8 D_8006A96E;
-extern s16 D_8006A96C;
-extern u8 D_800760D0;
-extern u8 D_800760D4;
-extern u8 D_800760D8;
-extern u8 D_800760DC;
 extern s8 D_800A4F17;
-extern u8 D_800A4F18;
-extern s16 D_800A4EFC;
-extern void (*D_800A4F24)(void);
-
-extern s32 func_8002DC68(u32 param_1, u32 param_2);    /* §376: def returns s32 and takes (u32, u32) */
-extern void func_8002E138(s32 a0, s32 a1, s32 a2);
-extern void func_80030F80(void);
-extern void func_8002D320(void);
-extern void func_80031BE0(void);
 
 void func_8002F80C(void) {
     u8 flag;
@@ -2595,11 +2050,6 @@ void func_8002F80C(void) {
 }
 
 void func_8002FA3C(void) {
-    extern u16 D_800760E8;
-    extern s16 D_800760E4;
-    extern s16 D_800760EC;
-    extern void (*D_800A4F24)(void);
-    extern int func_8003EDE8(int a0, int a1, int a2);
     u16 w;
     s16 t;
 
@@ -2617,34 +2067,10 @@ void func_8002FA3C(void) {
     D_800A4F24 = NULL;
 }
 
-
-extern s16 D_800A46CC;
-
 void func_8002FAE0(void) {
     D_800A46CC = 0;
     func_8002C8BC();
 }
-
-
-
-extern s32 func_800301A4(void);
-extern int  func_80037CD8(void *arg);
-extern void func_80031A98(void);
-extern void func_8002EC10(void);
-extern void func_800415A8(s32);
-
-
-
-extern struct Vec D_80064D49[];
-extern u8    D_80064D4D[];
-extern Rsc24 D_800A463C[];
-extern s16   D_800A4640[]; /* Rsc24.unk4 */
-extern s16   D_800A4642[];
-extern u8    D_800A4650[];
-extern s32   D_800A46C8;
-extern s16   D_800A46CC;
-extern s16   D_800C5328[];
-extern u8    D_8006AEF4;
 
 int func_8002FB08(int entry) {
     s32 idx12;
@@ -2686,14 +2112,6 @@ int func_8002FB08(int entry) {
     return 1;
 }
 
-
-extern s32  func_8003C4F0(s32);
-extern void func_8003C498(s32);
-extern s32 SpuWrite(s32, s32);
-extern void func_80037D74(void);
-extern u8   D_8006AEF4;
-extern s32  D_800A46C8;
-
 int   func_8002FC64(int nbytes, u32 *src);   /* stage/copy a payload run */
 int   func_8002FC64(int nbytes, u32 *src)
 {
@@ -2723,15 +2141,6 @@ int   func_8002FC64(int nbytes, u32 *src)
     return 0;
 }
 
-
-extern s16 D_800A46CC;
-extern u8  D_8006AEF4;
-
-extern void  func_80037D74(void);
-extern s32   func_8003C4F0(s32);
-extern s32   func_8002FF0C(s32, s32);
-extern void  func_8002D240(s32 a0);
-
 int func_8002FD14(int buf, int len) {
     s32 result;
     s32 temp;
@@ -2759,22 +2168,9 @@ int func_8002FD14(int buf, int len) {
     return 0;
 }
 
-extern void func_80037D74(void);
-
 void func_8002FDC8(void) {
     func_80037D74();
 }
-
-extern s32 D_800A469C;
-extern s16 D_800A46A0;
-extern s16 D_800A46A2;
-extern u8  D_800A46B0;
-extern s32 D_800652F0[];
-
-extern void func_8002ED90(void);
-extern void func_800415A8(s32);
-extern s16  func_80041A80(s32, s32, s32);
-extern s16  func_800419B0(s32);
 
 /* func_8002FDE8 -- start resource `idx` playing out of the buffer `data`.
  *
@@ -2860,30 +2256,7 @@ s32 func_8002FDE8(s32 idx, s32 data) {
 #ifndef BFM_800_SHARED_H
 #endif
 
-extern struct Vec D_80064D49[];
 extern u8    D_80064D4A[];
-extern u8    D_80064D4E[];
-extern Rsc24 D_800A463C[];
-extern s16   D_800A4640[]; /* Rsc24.unk4 */
-extern s16   D_800A4642[];
-extern s16   D_800A4644[];
-extern s16   D_800A4648[];
-extern s32   D_800A464C[];
-extern u8    D_800A4650[];
-extern s32   D_800A46BC;
-extern s16   D_800A46CC;
-extern s16   D_800A46CE[];
-extern s16   D_800A46D0;
-extern s16   D_800A4EF6;
-extern s16   D_800C5328[];
-extern s16   D_800C532A[];
-
-extern void func_80031A98(void);
-extern s16  func_80041A80(s32, s32, s32);
-extern s16  func_800419B0(s32);
-extern s32  func_80030730(void);
-extern s32  func_80030A14(void);
-extern void func_800415A8(s32);
 
 s32 func_8002FF0C(s32 a0, s32 a1) {
     extern s16 aD800A46D2 __asm__("D_800A46D2");  /* T20.c16: second declaration of the s16, read once below (was a {s16 h} struct view; bare D_800A46D2 differs: cse forwards the store) */
@@ -2966,9 +2339,6 @@ s32 func_8002FF0C(s32 a0, s32 a1) {
     return 0;
 }
 
-extern u8  D_8006AEF4;
-extern s16 D_800A46CC;
-
 s32 func_800301A4(void)
 {
     u8 t;
@@ -2990,33 +2360,9 @@ s32 func_800301A4(void)
 
 /* Every one of these is copied verbatim from src/800_b.c's own file-scope block (~L3489-3505,
  * above the stub), so the spliced draft re-declares nothing incompatibly. */
-extern struct Vec D_80064D49[];
 extern u8    D_80064D4A[];
-extern Rsc24 D_800A463C[];
-extern s16   D_800A4640[]; /* Rsc24.unk4 */
-extern s16   D_800A4642[];
-extern s16   D_800A4644[];
-extern s16   D_800A4648[];
-extern s32   D_800A464C[];
-extern u8    D_800A4650[];
-extern s32   D_800A46BC;
-extern s32   D_800A46C0;
-extern s32   D_800A46C4;
-extern s16   D_800A46CC;
-extern s16   D_800A46CE[];
-extern s16   D_800A46D0;
-extern s16   D_800C5328[];
-extern s16   D_800C532A[];
-extern u8    D_8006AEF4;
 
 /* not declared anywhere in src/800_b.c */
-extern s32 (*D_8006AA14[])(void);
-extern s32   SsVabOpenHeadSticky(s32 arg0, s32 arg1, s32 arg2);
-
-extern s32 func_800301A4(void);
-extern void func_80031A98(void);
-extern int  func_80037CD8(void *arg);
-extern void func_800415A8(s32);
 
 int func_800301C8(int entry, s32 a1, s32 a2) {
     /* block scope, exactly as func_8002FF0C does two functions up: src/800_b.c declares this
@@ -3111,11 +2457,6 @@ int func_800301C8(int entry, s32 a1, s32 a2) {
     }
 }
 
-extern s32 func_800301A4(void);
-extern s32 func_80037CD8(void *arg);
-extern s16 D_800A46CC;
-extern u8 D_8006AEF4;
-
 s32 func_80030470(void) {
     s16 *p;
 
@@ -3126,10 +2467,6 @@ s32 func_80030470(void) {
     }
     return 0;
 }
-
-extern u8  D_8006AEF4;
-extern s16 D_800A46CC;
-extern s32 func_8003C4F0(s32);
 
 s32 func_800304C8(void) {
     s16 *p;
@@ -3144,15 +2481,6 @@ s32 func_800304C8(void) {
     }
     return 0;
 }
-
-extern s16 D_800A46CC;
-extern u8  D_800A4650[];
-extern s16 D_800A4642[];
-extern s16 D_800A46CE[];
-extern s32 D_800A46C0;
-extern s32 D_800A46C4;
-
-extern s16 func_80042154();
 
 s32 func_80030538(void) {
     s32 idx;
@@ -3181,16 +2509,6 @@ s32 func_80030538(void) {
 L_zero:
     return 0;
 }
-
-extern s32 D_800A46C0;
-extern s32 D_800A46C4;
-extern s16 D_800A46CC;
-extern s16 D_800A46CE[];
-extern s16 D_800A4642[];
-extern u8  D_800A4650[];
-
-extern s16 func_80042374(s32);
-extern s16 func_80042154();
 
 s32 func_80030634(void) {
     s32 t;
@@ -3226,23 +2544,7 @@ s32 func_80030634(void) {
 
                        /* 0x20 */
 
-extern u8    D_8006AEF4;
-extern s16   D_800A46CC;
-extern s16   D_800A46CE[];
 extern s16   D_800A46D2[];
-extern Rsc24 D_800A463C[];
-extern A12   D_80064D44[];
-extern s32   D_80065504[];
-extern B12 *D_8006A970[];
-extern s32   D_800760F0;
-extern s32   D_800760F4;
-extern s16   D_800C5328[];
-extern s16   D_800C532A[];
-
-extern s16  func_80042374(s32);
-extern void func_80037D74(void);
-extern s16  func_8003F144(s32, s32, s32, VagAtr *);
-extern s32  func_8003F380(s32, s32);
 
 s32 func_80030730(void) {
     VagAtr sp10;
@@ -3325,28 +2627,7 @@ s32 func_80030730(void) {
 
 /* 0x18 scratch filled by func_8003F144 */
 
-extern s16 D_800A46CC;
-extern s16 D_800A46CE[];
-extern s16 D_800A46D0;
 extern s16 D_800A46D2[];
-
-extern s16 D_800A4644[];
-extern s16 D_800A4646[];
-extern s16 D_800A4648[];
-extern u8  D_800A4650[];
-
-extern s16 D_800C5328[];
-extern s16 D_800C532A[];
-
-extern A12  D_80064D44[];
-extern B12 *D_8006A970[];
-
-extern s32 D_800760F0;
-extern s32 D_800760F4;
-
-extern s16 func_80042374(s32);
-extern s16 func_8003F144(s32, s32, s32, VagAtr *);
-extern s32 func_8003F380(s32, s32);
 
 s32 func_80030A14(void) {
     VagAtr sp10;
@@ -3420,10 +2701,6 @@ s32 func_80030A14(void) {
  * (bestp is still plain u8 * everywhere else in this function).
  */
 
-extern u8 D_800A4988[];
-
-extern void func_80030D80(Ent30D80 *arg0, s16 arg1);
-
 s32 func_80030CA4(u16 arg0)
 {
     Ent30D80 *base;
@@ -3478,10 +2755,6 @@ s32 func_80030CA4(u16 arg0)
 extern s8 D_800A4F17;
 extern s32 D_800C7D20;
 extern s32 D_80073140[];
-extern Slot_800_shared D_800A4C28[]; /* T21.c19: was a 0x48 view based at D_800A4C2C (+0x4 into each voice slot) */
-
-extern void func_8002EFF8(s32 a0, s32 a1);
-extern void func_80031988(Ent30D80 *arg0);
 
 void func_80030D80(Ent30D80 *arg0, s16 arg1) { extern u8 aD800A4F17_ba[] __asm__("D_800A4F17");
     u8 old;
@@ -3619,21 +2892,8 @@ void func_80030D80(Ent30D80 *arg0, s16 arg1) { extern u8 aD800A4F17_ba[] __asm__
 
 struct Ent30D80;
 
-extern u8  D_800A4988[];
-extern u8  D_800A4F19;
 extern s32 D_80073140[];
-extern u16 D_8006AA30[];
-extern const u16 D_8007319E[];
-extern const u16 D_800731A0[];
-extern u16 D_8007321E;
-extern u8  D_800A4C6D[];
 extern s32 D_800C7D2C;
-
-extern void func_8002EFF8(s32 a0, s32 a1);
-extern void func_8003D3B4(s32, s32);
-extern void func_800314DC(Ent30D80 *);
-extern void func_800316F8(s32);   /* §376: the definition takes s32; cast at the use site */
-extern void func_80031988(struct Ent30D80 *);
 
  /* 0x48 */
 
@@ -3825,11 +3085,7 @@ void func_80030F80(void)
    (same name, same offsets/widths) since the destination TU already declares
    this struct and symbol. */
 
-extern Slot_800_shared D_800A4C28[];
 extern s32 D_80073140[];
-extern B12 *D_8006A970[];
-extern u16 D_8006AB30[];
-extern u16 D_8006AB32[];
 
 void func_800314DC(Ent30D80 *p) {
     Slot_800_shared *e;
@@ -4094,12 +3350,6 @@ void func_80031988(Ent30D80 *arg0) {
  * verbatim (field-for-field identical) for standalone compilation; do not
  * duplicate in the TU when banking (see func_8003324C's banking note). */
 
-extern s16 D_800C5328[];
-extern s16 D_800C532A[];
-extern u8  D_800A4988[];
-extern u8  D_800A46B0;
-extern void func_80030D80(Ent30D80 *arg0, s16 arg1);
-
 void func_80031A98(void)
 {
     Ent30D80 *p;
@@ -4128,9 +3378,6 @@ void func_80031A98(void)
     }
 }
 
-
-extern u8 D_800A49D2[];
-
 void func_80031B7C(void) {
     s32 i = 0;
     s32 one = 1;
@@ -4149,10 +3396,6 @@ loop:
 
 
 extern s8 D_800A4F17; extern u8 aD800A4F17_ba[] __asm__("D_800A4F17");
-extern u16 D_800A2BB0[];
-extern u16 D_800BA108[];
-
-extern void func_8003388C(Ent30D80 *arg, s32 arg1);   /* §376: def is (Ent388C *, s32); no-proto keeps the typedef out of scope here */
 
 void func_80031BE0(void)
 {
@@ -4188,9 +3431,6 @@ void func_80031BE0(void)
 }
 
 void func_80031CC8(void) {
-    extern u16 D_800A46E8[];
-    extern void func_8003350C(s32 a0, s32 a1);
-    extern void func_80034650(Ent30D80 *param_1, s32 param_2);
     Ent30D80 *p;
     s32 i;
 
@@ -4213,8 +3453,6 @@ void func_80031CC8(void) {
 }
 
 void func_80031D70(void) {
-    extern u16 D_800A46E8[];
-    extern void func_8003350C(s32 a0, s32 a1);
     u16 *p;
     s32 i;
 
@@ -4230,9 +3468,6 @@ void func_80031D70(void) {
 }
 
 void func_80031DEC(void) {
-    extern u16 D_800A46E8[];
-    extern void func_8003350C(s32 a0, s32 a1);
-    extern void func_80034A54(s32 a0);
     u16 *p;
     s32 i;
     p = D_800A46E8;
@@ -4254,8 +3489,6 @@ void func_80031DEC(void) {
 }
 
 void func_80031E94(void) {
-    extern u16 D_800A46E8[];
-    extern void func_80034A9C(void *a0);
     u16 *p;
     s32 i;
 
@@ -4269,10 +3502,6 @@ void func_80031E94(void) {
         p += 0x2A;
     } while (i < 8);
 }
-
-extern u16 D_800A46E8[];
-extern void func_8003350C(s32, s32);
-extern void func_80034AE0(Ent30D80 *a0);
 
 void func_80031F14(void) {
     Ent30D80 *p;
@@ -4297,8 +3526,6 @@ void func_80031F14(void) {
 }
 
 void func_80031FC8(void) {
-    extern u16 D_800A46E8[];
-    extern void func_80034B0C(Ent30D80 *a0);
     u16 *p;
     s32 i;
 
@@ -4323,18 +3550,7 @@ void func_80031FC8(void) {
 
 /* slot record inside D_800A46E8 (stride 0x54) */
 
-
-extern Rec14 *D_80068304[];
-extern Unkstruct_8002F4E4 *D_800A4EE8;
-extern s16 D_800A4EF0;
-extern u16 D_800A46E8[];
 extern s8 D_800A4F17;
-
-extern s32 func_800331D4(s32);
-extern s32 func_8003310C(s32);
-extern void func_800335B8(s32, s32);
-extern void func_8003324C(s32);
-extern void func_80032A74(Ent30D80 *, s32, Rec14 *, s32);
 
 s32 func_80032048(u32 arg0, u8 *p, u32 flags) { extern u8 aD800A4F17_ba[] __asm__("D_800A4F17");
     Rec14 *rec;
@@ -4445,17 +3661,7 @@ done:
 
 /* slot record inside D_800A46E8 (stride 0x54) */
 
-
-extern Rec14 *D_80068304[];
-extern Unkstruct_8002F4E4 *D_800A4EE8;
-extern s16 D_800A4EF0;
-extern u16 D_800A46E8[];
 extern s8 D_800A4F17; extern u8 aD800A4F17_ba[] __asm__("D_800A4F17");
-
-extern s32 func_800331D4(s32);
-extern s32 func_8003310C(s32);
-extern void func_8003324C(s32);
-extern void func_80032A74(Ent30D80 *, s32, Rec14 *, s32);
 
 /* The slot table base D_800A46E8 sits 0x82F bytes below the D_800A4F17 lock
  * byte and the original code derives one from the other (`addiu v1,s1,-0x82F`),
@@ -4629,11 +3835,6 @@ done:
 
 /* slot record inside D_800A46E8 (stride 0x54) */
 
-
-extern Rec14 *D_80068304[];
-extern Unkstruct_8002F4E4 *D_800A4EE8;
-extern s16 D_800A4EF0;
-extern u16 D_800A46E8[];
 extern s8 D_800A4F17;
 
 /* D_800A4F17 == (u8 *)D_800A46E8 + 0x82F.  Both the lock byte and the slot
@@ -4642,10 +3843,6 @@ extern s8 D_800A4F17;
  * D_800A4F17, so that is the base here. */
 #define LOCKBYTE LOBU(D_800A4F17)
 #define SLOTBASE ((u8 *)&D_800A4F17 - 0x82F)
-
-extern s32 func_8003310C(s32);
-extern void func_8003324C(s32);
-extern void func_80032A74(Ent30D80 *, s32, Rec14 *, s32);
 
 s32 func_800324A4(u32 arg0, u8 *p, u32 flags, s32 arg3) {
     Rec14 *rec;
@@ -4792,22 +3989,11 @@ done:
  * cast to `Slot54 *` only at the func_80032A74 call site. */
  /* 0x54 */
 
-
-extern Rec14 *D_80068304[];
-extern Unkstruct_8002F4E4 *D_800A4EE8;
-extern s16 D_800A4EF0;
-extern u16 D_800A46E8[];
-
 #define SLOTS ((Ent30D80 *)D_800A46E8)
 /* &D_800A4F17 expressed as an offset inside the D_800A46E8 object: the target
  * derives both loop pointers from this one materialised address
  * (addiu $a2,$v1,-0x82F / addiu $a1,$v1,-0x824). */
 #define PFLAG ((s8 *)((u8 *)D_800A46E8 + 0x82F))
-
-extern s32 func_8003310C(s32);
-extern void func_800335B8(s32, s32);
-extern void func_8003324C(s32);
-extern void func_80032A74(Ent30D80 *, s32, Rec14 *, s32);
 
 s32 func_80032774(u32 arg0, u8 *p, u32 flags)
 {
@@ -5148,33 +4334,7 @@ done:
 /* the 0x48 voice at D_800A4C28 (Slot, byte-resolved) */
  /* 0x48 */
 
-extern s16 D_800C5328[];
-extern s16 D_800C532A[];
-extern s16 D_800A4646[];
-extern A12   D_80064D44[];
-extern B12 *D_8006A970[];
-extern Slot_800_shared D_800A4C28[];
-extern u8 D_800A4988[];
 extern s32 D_80073140[];
-extern s16 D_800A46A2;
-extern s16 D_800A4EF6;
-extern s16 D_800A4EFA;
-extern u8 D_800A4F19;
-extern u8 D_800A4F1E;
-extern u16 D_8006AA30[];
-extern u16 D_8006AB30[];
-extern u16 D_8006AB32[];
-extern const u16 D_8007319E[];
-extern const u16 D_800731A0[];
-extern u16 D_8007321E;
-extern u8 D_8006AED8[];
-extern s16  func_8003F144(s32, s32, s32, VagAtr *);
-extern s32 func_8003F380(s32, s32);
-extern s32 func_80030CA4(u16);
-extern void func_8002EFF8(s32, s32);
-extern void func_8002F064(s32, s32);
-extern void func_800316F8(s32);
-extern void func_80033324(s32, s32);
 
 void func_80032A74(Ent30D80 *arg0, s32 arg1, Rec14 *arg2, s32 flags) {
 #define REQ (arg0)
@@ -5418,9 +4578,6 @@ void func_80032A74(Ent30D80 *arg0, s32 arg1, Rec14 *arg2, s32 flags) {
 #undef REQ
 #undef REC
 
-extern u16 D_800A46E8[];
-extern void func_8003324C(s32);
-
 s32 func_8003310C(s32 arg0) {
     struct {
         u8 found;
@@ -5460,8 +4617,6 @@ s32 func_8003310C(s32 arg0) {
     func_8003324C((u16)st.r);
     return st.r + 1;
 }
-
-extern u16 D_800A46E8[];
 
 s32 func_800331D4(s32 arg0) {
     u16 *p;
@@ -5524,12 +4679,6 @@ s32 func_800331D4(s32 arg0) {
  * `extern void func_8003324C(s32);` matches this definition's signature.
  */
 
-
-extern u16 D_800A46E8[];
-
-extern void func_80030D80(Ent30D80 *arg0, s16 arg1);
-extern void func_80034650(Ent30D80 *param_1, s32 param_2);
-
 void func_8003324C(s32 arg0) {
     u8 *base;
     Ent30D80 *e;
@@ -5561,8 +4710,6 @@ void func_8003324C(s32 arg0) {
     }
 }
 
-extern u16 D_800A46E8[];
-
 void func_80033324(s32 a0, s32 a1) {
     Ent30D80 *e = (Ent30D80 *)((u8 *)D_800A46E8 + a1 * 0x54);
     u16 t;
@@ -5588,12 +4735,8 @@ void func_80033324(s32 a0, s32 a1) {
  * definition and func_8003324C's banking note) — reproduced here verbatim
  * for standalone compilation. Do not duplicate in the TU when banking. */
 
-extern u16 D_800A46E8[];
-
-extern void func_80030D80(Ent30D80 *arg0, s16 arg1);
 /* TU already declares func_80034650 as (u8 *, s32) above func_8003324C
  * (src/800.c) — a `void *` redeclaration here would conflict with it. */
-extern void func_80034650(Ent30D80 *param_1, s32 param_2);
 
 void func_80033398(u32 arg0)
 {
@@ -5662,10 +4805,6 @@ void func_80033398(u32 arg0)
     }
 }
 
-
-extern u16 D_800A46E8[];
-extern void func_80030D80(Ent30D80 *arg0, s16 arg1);
-
 void func_8003350C(s32 arg0, s32 arg1) {
     u8 *base;
     Ent30D80 *e;
@@ -5691,7 +4830,6 @@ void func_8003350C(s32 arg0, s32 arg1) {
 
 
 /* TU decls (src/800.c): `extern u16 D_800A46E8[];`, `extern void func_800335B8(s32, s32);` */
-extern u16 D_800A46E8[];
 
 void func_800335B8(s32 a0, s32 flags) {
     Ent30D80 *e = (Ent30D80 *)((u8 *)D_800A46E8 + a0 * 0x54);
@@ -5769,13 +4907,7 @@ void func_800335B8(s32 a0, s32 flags) {
 
  /* size 0x48 */
 
-
-extern u8 D_800A4988[];
 extern s32 D_80073140[];
-extern u16 D_8006AA30[];
-extern const u16 D_8007319E[];
-extern u16 D_8007321E;
-extern u8 D_800A4F19;
 
 void func_800336A8(Ent30D80 *arg)
 {
@@ -5907,32 +5039,7 @@ void func_800336A8(Ent30D80 *arg)
 
  /* 0x48 */
 
-extern s16 D_800A4EF0;
-extern s16 D_800C5328[];
-extern s16 D_800A46A2;
-extern u8  D_800A4988[];
-extern B12 *D_8006A970[];
 extern s32 D_80073140[];
-extern u16 D_8006AB30[];
-extern u16 D_8006AB32[];
-extern u8  D_800A4F1E;
-extern u16 D_8006AA30[];
-extern s16 D_800A4EFA;
-extern u8  D_800A4F19;
-extern const u16 D_8007319E[];
-extern const u16 D_800731A0[];
-extern u16 D_8007321E;
-extern s16 D_800A4EF6;
-
-extern void func_80034650(Ent30D80 *param_1, s32 param_2);
-extern void func_800336A8(Ent30D80 *arg);
-extern s32  func_80030CA4(u16);
-extern s16  func_8003F144(s32, s32, s32, VagAtr *);
-extern s32  func_8003F380(s32, s32);
-extern void func_800316F8(s32);
-extern void func_8002F064(s32, s32);
-extern void func_8002EFF8(s32, s32);
-extern void func_800342E8(u8 *, s32);
 
 void func_8003388C(Ent30D80 *arg, s32 arg1)
 {
@@ -6369,8 +5476,6 @@ advance:
     e->unkC.v0.unkC.p = (u32 *)cmd;
 }
 
-extern u16 D_800A46E8[];
-
 void func_800342E8(u8 *a0, s32 a1) {
     u8 *t = (u8 *)(a1 * 84 + (u32)D_800A46E8);
     (t + (u32)a0)[0x3A] = 0;
@@ -6403,16 +5508,6 @@ void func_800342E8(u8 *a0, s32 a1) {
  * exactly so this local decl is droppable at bank time in favor of the TU's;
  * this function only pointer-casts through it (offset 0x18), never names a
  * field, so the incomplete type is sufficient and adds no struct layout. */
-
-extern Rec12_800_b_2 D_80068A54[];
-extern u8 D_8006AED8[];
-extern u16 D_800A46E8[];
-extern Unkstruct_8002F4E4 *D_800A4EE8;
-extern s16 D_800A4EF0;
-
-extern s32 func_8003310C(s32);
-extern s32 func_800348A8(u32);
-extern void func_80034650(Ent30D80 *param_1, s32 param_2);
 
 s32 func_80034314(u32 arg0, u8 *p, u32 arg2) {
     u32 flags;
@@ -6537,9 +5632,6 @@ s32 func_80034314(u32 arg0, u8 *p, u32 arg2) {
     return ret;
 }
 
-
-extern u8 D_800A4988[];
-
 void func_80030D80(Ent30D80 *arg0, s16 arg1);
 
 void func_80034650(Ent30D80 *param_1, s32 param_2)
@@ -6561,10 +5653,6 @@ void func_80034650(Ent30D80 *param_1, s32 param_2)
  * above this function's INCLUDE_ASM line (see func_8003324C / func_80033398
  * banking notes) — reproduced here verbatim for standalone compilation.
  * Do not duplicate in the TU when banking. */
-
-
-extern u16 D_800A46E8[];
-extern void func_80030D80(Ent30D80 *arg0, s16 arg1);
 
 void func_800346D0(s32 arg0) {
     Ent30D80 *p;
@@ -6603,8 +5691,6 @@ void func_800346D0(s32 arg0) {
 
                /* 0x54 */
 
-extern u16 D_800A46E8[];
-
 void func_800347C8(s32 arg0) {
     Ent30D80 *e;
     s32 i;
@@ -6617,9 +5703,6 @@ void func_800347C8(s32 arg0) {
         }
     }
 }
-
-
-extern u16 D_800A46E8[];
 
 void func_80034844(void)
 {
@@ -6634,8 +5717,6 @@ void func_80034844(void)
     }
 }
 
-extern u16 D_800A46E8[];
-
 s32 func_800348A8(u32 arg0) {
     u16 *p;
     s32 i;
@@ -6649,10 +5730,7 @@ s32 func_800348A8(u32 arg0) {
     return 0;
 }
 
-extern u8 D_8006451C[];
 extern s8 D_800A4F17; extern u8 aD800A4F17_ba[] __asm__("D_800A4F17");
-
-extern s32 func_8002F4E4(u8 *);
 
 void func_8003491C(s32 arg0)
 {
@@ -6766,10 +5844,6 @@ void func_80034B0C(Ent30D80 *a0) {
     *p = old;
 }
 
-extern s32 D_8006AEF8;
-extern s32 D_8006AEFC;
-extern u8 D_8007620C;
-
 s32 func_80034B3C(void)
 {
     u8 flags;
@@ -6788,10 +5862,6 @@ s32 func_80034B3C(void)
     return 0;
 }
 
-extern s32 D_8006AEF8;
-extern s32 D_8006AEFC;
-extern u8 D_80076214;
-extern u8 D_8007620C;
 /* CD read-queue status: head==tail (D_8006AEF8/FC equal) => idle; flags D_80076214 (a
  * pending/error byte) and D_8007620C (bit7/bit5) classify the busy/result state.
  * Returns 0=idle done, 8=had pending, 2/4/1=busy variants. */
@@ -6816,27 +5886,8 @@ s32 CdQueueBusy(void) {
     return 8;
 }
 
-
-extern s32 D_8006AEF8;
-extern s32 D_8006AEFC;
-extern u8 D_8006AEF4;
-extern u8 D_800A63E4;
-extern void *streamLoad_savedReadyCB;
-extern u8 streamLoad_cbActive;
-extern int streamLoad_state;
-extern int D_800A6544;
-extern s32 D_8006AEE8;
-extern s32 D_800A63E8;
-extern s32 D_8007610C;
-extern u8 D_8006AEF5;
-extern u8 D_8007620C;
-extern s32 D_80076114;
-extern u8 D_80076214;
 extern s32 D_80078F10;
 extern void D_800C7D30();
-extern int CdGetToc(void (*func)());
-extern s32 D_800A5BC8;
-extern s32 D_800C6D28;
 
 void func_80034C24(void) {
     s32 *p = &D_80078F10;
@@ -6865,12 +5916,6 @@ void func_80034C24(void) {
     D_800A5BC8 = CdGetToc(D_800C7D30);
     D_800C6D28 = 0;
 }
-
-
-extern u8 D_8006AEF5;
-extern s32 D_8006AEF8;
-extern s32 D_8006AEFC;
-extern u8 D_80076118[];
 
 s32 func_80034CF0(Unkstruct_80034DFC *p) {
     s32 idx = D_8006AEFC;
@@ -6919,11 +5964,6 @@ s32 func_80034CF0(Unkstruct_80034DFC *p) {
     self->unk2C = oldIdx;
     return ret;
 }
-
-extern u8 D_8006AEF5;
-extern s32 D_8006AEF8;
-extern s32 D_8006AEFC;
-extern u8 D_80076118[];
 
 void func_80034DFC(short arg0) {
     Unkstruct_80034DFC *cur;
@@ -6985,15 +6025,6 @@ void func_80034DFC(short arg0) {
     }
     D_8006AEF5 = saved;
 }
-
-
-extern u8 D_8006AEF5;
-extern s32 D_8006AEF8;
-extern s32 D_8006AEFC;
-extern u8 D_80076118[];
-extern s32 D_80076138[][12];
-extern s32 D_80076114;
-extern u8 D_8007620C;
 
 void func_8003500C(void) {
     if (D_8006AEF5 != 0) {
@@ -7062,19 +6093,11 @@ void func_8003500C(void) {
     }
 }
 
-extern s32 D_80076218;
-
 s32 func_800351E8(s32 arg0)
 {
     D_80076218 = arg0;
     return arg0 & -((u32)(arg0 - 0x1010) <= 0x7EFF0);
 }
-
-
-extern s32 D_80076218;
-
-extern void func_8003C498(s32);
-extern s32 SpuWrite(s32, s32);
 
 s32 func_80035210(s32 a0, s32 a1)
 {

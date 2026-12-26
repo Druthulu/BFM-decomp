@@ -1,16 +1,5 @@
 #include "common.h"
-
-extern s32 guess_AllocRenderWorkRecord(s32 a0);
-
-extern u8 D_800CB680[];
-extern u8 D_800CB6C0[];
-extern u8 D_800CB700[];
-extern u8 D_800CB740[];
-extern u8 D_800CB780[];
-extern u8 D_800CB7C0[];
-extern u8 D_800CB800[];
-extern u8 D_800CB840[];
-extern u8 D_800CB640[];
+#include "md_MAIN_018.h"
 
 void func_800CAE0C(void) {
     guess_AllocRenderWorkRecord((s32)D_800CB680);
@@ -29,22 +18,14 @@ void func_800CAE0C(void) {
 
 void func_800CAEB4(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_800CB5E8[])(void);
     a0->unk44.u |= 8;
     D_800CB5E8[a0->unk197]();
 }
 
-
-extern void func_800CAF30(Unkstruct_80126B58 *a0);
 void func_800CAEF8(Unkstruct_80126B58 *a0) {
     func_800CAF30(a0);
     a0->unk197 += 1;
 }
-
-
-extern s32 func_80165910(void);
-extern void func_801655E4(void *a0);
-extern void func_800CAFB4(void *arg);
 
 void func_800CAF30(Unkstruct_80126B58 *a0) {
     if (func_80165910() == 0) {
@@ -53,10 +34,6 @@ void func_800CAF30(Unkstruct_80126B58 *a0) {
     func_800CAFB4(a0);
     a0->unk197 = a0->unk197 + 1;
 }
-
-
-extern s32 D_80078EC8;
-extern s32 func_80165A20(Unkstruct_80126B58 *a0);
 
 #define SHARED_FN func_800CAF80
 #include "../shared/slot_800CAE08/cls_a794c5bff4fe.h"
@@ -67,25 +44,8 @@ void func_800CAFAC(void) {
 }
 
 void func_800CAFB4(void *arg) {
-    extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32 a0, void *a1, s32 a2, s32 a3);
     guess_SpawnSmallObjectAtOrigin(0x23, (s32)arg, 0x8000, 0);
 }
-
-
-extern u8 D_800CB860[];
-extern u8 D_800CB861;
-extern u8 D_800CB862;
-extern u8 D_800CB864;
-extern u8 D_800CB865;
-extern u8 D_800CB866;
-extern s16 D_800CB5F4[];
-extern s16 D_800CB5F6[];
-extern u8 D_800D387C[];
-extern void guess_BuildCircle12Points(void *, u16);
-extern void *guess_AllocSpriteObject(void);
-extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-extern void func_8001CC3C(Unkstruct_800B5BD8 *a0, void *a1, s32 a2, s32 a3);
-extern void guess_InitObjectKind6(Unkstruct_800B5BD8 *a0, s32 a1);
 
 void func_800CAFE0(Unkstruct_8011D030 *param_1) {
     s32 pad[2];
@@ -143,15 +103,6 @@ void func_800CAFE0(Unkstruct_8011D030 *param_1) {
 
 
 void func_800CB168(void *arg0) {
-    extern u8 D_80078EC1;
-    extern s32 rand(void);
-    extern s32 func_80146AB4(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s32 a6);
-    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-    extern void guess_RequestSound(s32 a0, s32 a1);
-    extern u16 D_80126BC8;
-    extern u16 D_80126BCA;
-    extern u16 D_80126BCC;
-    extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 
     Unkstruct_8011D030 *obj = (Unkstruct_8011D030 *)arg0;
     s16 *pb;
@@ -223,20 +174,6 @@ L288:
 
 void func_800CB328(void *a0) {
 
-    extern u8 D_80078EC1;
-    extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32, void *, s32, s32, s32, s32, s32);
-    extern void RotMatrixY(s32, void *);
-    extern void guess_RotTransSVWithMatrix(s32, s32, s32);
-    extern void guess_ZeroMemory(s8 *, s32);
-    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-    extern s16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
-    extern s16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
-    extern s16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
-    extern u16 D_80126BC8;
-    extern u16 D_80126BCA;
-    extern u16 D_80126BCC;
-    extern Mtx32b D_800AE620;
-
     Unkstruct_8011D030 *obj = a0;
     register Unkstruct_800B5BD8 *pf20 __asm__("$20");  // !FAKE: pin $20 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-priority
     Unkstruct_800B5BD8 *pf34;
@@ -306,7 +243,6 @@ void func_800CB328(void *a0) {
 
 void func_800CB5AC(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_800CB614[])(void);
     D_800CB614[a0->unk2.u]();
 }
 

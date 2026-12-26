@@ -1,14 +1,12 @@
 #include "common.h"
 
 #include "common.h"
-
-extern u8 D_801F00E8[];
+#include "md_SC03_077.h"
 
 void func_800167B8(int);
 void func_80175414(s32 _arg0);
 
 int func_801EF490(u8 *arg) {
-    extern u8 *D_80126B10;
     D_80126B10 = D_801F00E8;
     func_800167B8(0);
     ((void (*)(void))func_80175414)();
@@ -16,18 +14,9 @@ int func_801EF490(u8 *arg) {
     return 0;
 }
 
-
-
-extern s32 func_800167F0(s32 a0);
-
 #define SHARED_FN func_801EF4E8
 #include "../shared/multi/cls_511a8b68802b.h"
 #undef SHARED_FN
-
-
-
-extern void func_8016EDEC(s32 a0, s32 a1, s32 a2);
-extern void func_801EF7CC(Unkstruct_80126B58 *a0);
 
 s32 func_801EF50C(Dst *param_1) {
     ((void (*)(void *, s32))func_8016EDEC)((void *)func_801EF7CC, 0x1000000);
@@ -35,15 +24,6 @@ s32 func_801EF50C(Dst *param_1) {
     param_1->unk28 = 16;
     return 0;
 }
-
-
-extern void func_800D1E28(void);
-extern void guess_RequestSound(s32, s32);
-extern void func_8001BFD0(void);
-extern s32 guess_GetGameVarByte(s32);
-extern s32 guess_TestGameFlag(s32);
-extern void guess_SetGameFlag(s32, s32);
-extern void func_800D0C48(s32);
 
 s32 func_801EF558(Dst *param_1) {
     if ((param_1->unk28 = param_1->unk28 - 1) == -1) {
@@ -63,8 +43,6 @@ s32 func_801EF558(Dst *param_1) {
     return 0;
 }
 
-
-extern s32 func_800D1EBC(void);
 #define SHARED_FN func_801EF608
 #include "../shared/multi/cls_37f67f3adb2e.h"
 #undef SHARED_FN
@@ -74,7 +52,6 @@ extern s32 func_800D1EBC(void);
 
 void func_801EF628(Dst *a0) {
 
-    extern void (*D_801F008C[])(void);
     D_801F008C[a0->unk15]();
 }
 
@@ -83,7 +60,6 @@ void func_801EF628(Dst *a0) {
 
 void func_801EF664(Dst *a0) {
 
-    extern void (*D_801F0094[])(void);
     D_801F0094[a0->unk15]();
 }
 
@@ -92,13 +68,9 @@ void func_801EF664(Dst *a0) {
 
 void func_801EF6A0(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_801F0118[])(void);
     D_801F0118[a0->unk214.u]();
 }
 
-
-extern void func_80171A1C(Unkstruct_80126B58 *);
-extern void func_80175414(s32 _arg0);
 #define SHARED_FN func_801EF6DC
 #include "../shared/multi/cls_b9caea59f74f.h"
 #undef SHARED_FN
@@ -111,22 +83,12 @@ INCLUDE_RODATA("asm/md_SC03_077/nonmatchings/md_SC03_077", D_801EF468);
 
 const Blk8_md_SC03_076 D_801EF46C = {0, -130, 176, 0};
 
-extern s32 func_80171D78(Unkstruct_80126B58 *, SVECTOR *);
-extern void func_80171A1C(Unkstruct_80126B58 *);
-
 #define SHARED_FN func_801EF704
 #include "../shared/slot_801EF468/cls_a094f430e63a.h"
 #undef SHARED_FN
 
-
-
-extern s32 func_80014C54(s32, s32, s32);
-extern void func_800D1724(void *);
-extern void func_80171A1C(Unkstruct_80126B58 *);
-
 void func_801EF76C(void *arg0) {
 
-    extern u8 D_801F00E8[];
     s32 result;
     result = func_80014C54(0, 0, 0x80);
     if ((result << 16) != 0) {
@@ -143,12 +105,9 @@ void func_801EF7C4(void) {
 
 void func_801EF7CC(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_801F0128[])(void);
     D_801F0128[a0->unk214.u]();
 }
 
-
-extern void func_80171A1C(Unkstruct_80126B58 *);
 #define SHARED_FN func_801EF808
 #include "../shared/multi/cls_88741b5adb4e.h"
 #undef SHARED_FN
@@ -159,9 +118,6 @@ extern void func_80171A1C(Unkstruct_80126B58 *);
 
 
 const Blk8_md_SC03_076 D_801EF474 = {-43, -130, -267, 0};
-
-extern s32 func_80171D78(Unkstruct_80126B58 *, SVECTOR *);
-extern void func_80171A1C(Unkstruct_80126B58 *);
 
 void func_801EF828(u32 arg0) {
     Blk8_md_SC03_076 buffer;
@@ -178,22 +134,6 @@ void func_801EF890(void) {
 }
 
 void func_801EF898(void) {
-    extern void guess_SetMainCameraHandler(s32 a0, s32 a1);
-    extern void func_8012A094(Unkstruct_80126948 *a0);
-    extern void func_801EF95C(Unkstruct_80126948 *a0);
-    extern s32 D_80126950;
-    extern s32 D_80126954;
-    extern s32 D_8012695C;
-    extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
-    extern s16 guess_g_MainCameraYawTarget; // Names ledger: config/names.tsv guess_g_MainCameraYawTarget
-    extern s16 guess_g_MainCameraRollTarget; // Names ledger: config/names.tsv guess_g_MainCameraRollTarget
-    extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
-    extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
-    extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
-    extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
-    extern s16 D_801274E8;
-    extern s16 D_801274EA;
-    extern s16 D_801274EC;
 
     D_80126954 = 0x190;
     D_80126950 = 0x190;
@@ -217,23 +157,12 @@ void func_801EF898(void) {
 
 void func_801EF95C(Unkstruct_80126948 *a0) {
 
-    extern void (*D_801F0134[])(void);
     D_801F0134[a0->unk4]();
 }
 
-
-extern void func_801EF9C0(Unkstruct_80126948 *param_1, s16 *param_2);
-
 void func_801EF998(s32 param_1) {
-    extern s16 D_801274E8;
     func_801EF9C0(param_1, &D_801274E8);
 }
-
-
-extern s32 func_80012ABC(s32 a0, s32 a1, s32 a2);
-extern s32 guess_EaseToward(s32 a0, s32 a1, s32 a2);
-extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
-extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 
 #define SHARED_FN func_801EF9C0
 #include "../shared/multi/cls_89463c3facc6.h"

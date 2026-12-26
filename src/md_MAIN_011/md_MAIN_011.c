@@ -1,10 +1,7 @@
 #include "common.h"
 
 #include "common.h"
-
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-
-extern void (*D_800D4C54[][1])(void); /* T21.c19: was FnEntry {fn}[]; code-pointer table. The [1] row keeps -O0 folding the symbol into the load (`lw $17,D_800D4C54($2)`); a flat `void (*[])(void)` emits la+addu+lw 0 */
+#include "md_MAIN_011.h"
 
 void func_800CEE74(void) {
     register Unkstruct_8012956C *base = (u8 *)((u8 *)guess_g_RenderWork);
@@ -15,34 +12,7 @@ void func_800CEE74(void) {
 
 
 void func_800CEF00(void) {
-    extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-    extern u8 D_800D31FC[];
-    extern u8 D_800D31F8[];
-    extern u8 D_800D3248[];
-    extern u8 D_800D3208[];
-    extern u8 D_800D3214[];
-    extern u8 D_800D3220[];
-    extern u8 D_800D3228[];
-    extern u8 D_800D3230[];
-    extern u8 D_800D3238[];
-    extern u8 D_800D3250[];
-    extern u8 D_800D3258[];
-    extern u8 D_800D3264[];
-    extern u8 D_800D3278[];
-    extern u8 D_800D3284[];
-    extern s32 D_800D4C88;
-    extern s32 D_800D4C8C;
-    extern s32 D_800D4C90;
-    extern s32 D_800D4C94;
-    extern u8 D_800D4B64[];
-    extern S70 D_800D4B70[];
     extern u16 D_800D4C80;
-    extern s16 D_800D4C84;
-    extern u16 D_800D4CA4;
-    extern u16 D_800D4CA0;
-    extern u16 D_800D4C9C;
-    extern u16 D_800D4C98;
-    extern s32 D_800D3344;
     register u8 *v0 = ((u8 *)guess_g_RenderWork);
 
     v0[0xA3E1] = 1;
@@ -84,28 +54,7 @@ void func_800CEF00(void) {
 INCLUDE_RODATA("asm/md_MAIN_011/nonmatchings/md_MAIN_011", D_800CEDF8);
 
 void func_800CF28C(void) {
-    extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-    extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
-    extern u8 D_800D31F8[];
-    extern u8 D_800D3334[];
-    extern Vec3s D_800D4A5C[];
     extern s16 D_800D4C80;
-    extern u16 D_800D4C9C;
-    extern s32 D_800D4C90;
-    extern s32 D_800D4C94;
-    extern s32 D_800D3344;
-    extern s16 D_800D3348;
-    extern s16 D_800D334A;
-    extern void func_800D0858(void);
-    extern void func_8001534C(int, void *, int, int, int, int);
-    extern void func_80011928(s32);
-    extern void func_800167B8(s32);
-    extern void func_80029514(s32);
-    extern s32 guess_TestGameFlag(s32);
-    extern void guess_SetGameFlag(s32, s32);
-    extern void func_800D04F4(void);
-    extern void func_800CFBF0(void);
-    extern void func_800CFB88(void);
 
     register u8 *v0 = ((u8 *)guess_g_RenderWork);
     Unkstruct_80078E78 *sp18 = &guess_g_PlayerRecord;
@@ -267,21 +216,13 @@ void func_800CF28C(void) {
 }
 
 void func_800CFB88(void) {
-    extern s32 D_800D4C90;
-    extern void *D_800D32F8[];
-    extern void func_8001534C(int, void *, int, int, int, int);
     func_8001534C(0x1C, D_800D32F8[D_800D4C90], 0x78, 0x82, 0, 0);
 }
 
 
 void func_800CFBF0(void) {
-    extern s32 D_800D4C94;
-    extern s32 D_800D3314[];
     func_8001534C(0x1A, D_800D3314[D_800D4C94], 0x90, 0x9A, 0, 0);
 }
-
-
-extern s32 func_800167F0(s32 a0);
 
 void func_800CFC58(void) {
     if ((func_800167F0(4) & 0xffff) != 0) {
@@ -294,13 +235,6 @@ void func_800CFC58(void) {
 
 
 void func_800CFCBC(void) {
-    extern s32 D_800D4C94;
-    extern void func_800D0964(void);
-    extern void func_800D0BDC(void);
-    extern void func_800D1254(void);
-    extern void func_800D1B00(void);
-    extern void func_800D235C(void);
-    extern void func_800D2BC4(void);
 
     if (D_800D4C94 != 0) {
         if (D_800D4C94 > 0) {
@@ -327,33 +261,11 @@ void func_800CFCBC(void) {
 
 #include "common.h"
 
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
-
 /* rodata this function alone references (its .s carried this block; section 304: the C body must define it
  * at file scope, in address order, so the module island keeps its bytes when the .s goes away) */
 const char D_800CEE30[] = "(DISELECT)";
 
 void func_800CFDB4(void) {
-    extern s32 D_800D4C88;
-    extern s32 D_800D4C8C;
-    extern s16 D_800D4C84;
-    extern u16 D_800D4C9C;
-    extern u8 D_800D4B64[];
-    extern S70 D_800D4B70[];
-    extern S70 D_800D4B74[];
-    extern s32 D_800D3344;
-    extern s16 D_800D334A;
-    extern u8 D_800D31F8[];
-    extern s32 func_800D0828(s32);
-    extern void func_800D0858(void);
-    extern void func_800152F4(s32);
-    extern void func_800167B8(s32);
-    extern void func_800CFCBC(void);
-    extern s32 func_80014B10(s32);
-    extern void func_80029514(s32);
-    extern void func_80011928(s32);
-    extern void func_8001534C(int, void *, int, int, int, int);
 
     register u8 *v0 = ((u8 *)guess_g_RenderWork);
     Unkstruct_80078E78 *sp18 = &guess_g_PlayerRecord;
@@ -424,9 +336,6 @@ void func_800CFDB4(void) {
     func_8001534C(1, D_800D31F8, 0x68, (s16)(D_800D4C84 * 12 + 0x46), 0, 0);
 }
 
-
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-
 void func_800D03F8(void) {
     register Unkstruct_8012956C *v0 = ((u8 *)guess_g_RenderWork);
 
@@ -442,16 +351,12 @@ void func_800D03F8(void) {
 
 
 extern s16 D_800D4C80;
-extern void (*D_800D4C68[][1])(void); /* T21.c19: was FnEntry; [1] row: see D_800D4C54 */
 
 void func_800D0450(void) {
     if (D_800D4C80 < 5) {
         D_800D4C68[D_800D4C80][0]();
     }
 }
-
-
-extern void func_80136EC4(void);
 
 void func_800D04C4(void) {
     func_80136EC4();
@@ -468,14 +373,6 @@ const char D_800CEE54[] = "GET IN SEL";
 const u32 D_800CEE60[] = { 0x59414C50, 0x48205245, 0x45482050, 0x414E4152, 0x01000049 };
 
 void func_800D04F4(void) {
-    extern s32 guess_GetStoryProgress(void);
-    extern s32 D_800D3344;
-    extern s16 D_800D3348;
-    extern s16 D_800D334A;
-    extern Vec3s D_800D4A5C[];
-    extern s32 func_800153CC(int, int, int, int, int, int);
-    extern void func_8001534C(int, void *, int, int, int, int);
-    extern s32 guess_TestGameFlag(int);
     Vec3s *sp18;
 
     D_800D3344 = guess_GetStoryProgress();
@@ -500,12 +397,6 @@ s32 func_800D0828(s32 arg0) {
 
 
 void func_800D0858(void) {
-    extern s32 func_800149E0(s32 a0);
-    extern s32 func_80014B10(s32 a0);
-    extern u16 D_800D4C9C;
-    extern u16 D_800D4C98;
-    extern u16 D_800D4CA0;
-    extern u16 D_800D4CA4;
 
     D_800D4C9C = func_800149E0(0);
     D_800D4C98 = RET_AS(u16, func_80014B10, (s32))(0);
@@ -527,7 +418,6 @@ void func_800D0858(void) {
 
 
 void func_800D0964(void) {
-    extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
     Unkstruct_80078E78 *p = &guess_g_PlayerRecord;
 
     p->unk4.v1.unk0 = 0;
@@ -583,27 +473,6 @@ void func_800D0964(void) {
 
 
 void func_800D0BDC(void) {
-    extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
-    extern u8 D_8010F476;
-    extern u8 D_8010F47E;
-    extern u8 D_8010F486;
-    extern u8 D_8010F48E;
-    extern u8 D_8010F496;
-    extern u8 D_8010F49E;
-    extern u16 D_8010F474;
-    extern u16 D_8010F47C;
-    extern u16 D_8010F484;
-    extern u16 D_8010F48C;
-    extern u16 D_8010F494;
-    extern u16 D_8010F49C;
-    extern u16 D_800A6588;
-    extern u16 D_800A658A;
-    extern u16 D_800A658C;
-    extern u16 D_800A658E;
-    extern u16 D_800A6590;
-    extern u16 D_800A6592;
-    extern void guess_SetGameFlag(s32, s32);
-    extern void func_800291A0(s32, s32);
     Unkstruct_80078E78 *p = &guess_g_PlayerRecord;
 
     p->unk4.v2.unk0 = 0;
@@ -715,30 +584,6 @@ void func_800D0BDC(void) {
 
 
 void func_800D1254(void) {
-    extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
-    extern void guess_SetGameFlag(s32 a0, s32 a1);
-    extern void func_800291A0(s32 a0, s32 a1);
-    extern u8 D_8010F4A6;
-    extern u8 D_8010F4AE;
-    extern u8 D_8010F4B6;
-    extern u8 D_8010F4BE;
-    extern u8 D_8010F4C6;
-    extern u8 D_8010F59E;
-    extern u8 D_8010F4CE;
-    extern u16 D_8010F4A4;
-    extern u16 D_8010F4AC;
-    extern u16 D_8010F4B4;
-    extern u16 D_8010F4BC;
-    extern u16 D_8010F4C4;
-    extern u16 D_8010F59C;
-    extern u16 D_8010F4CC;
-    extern u16 D_800A6594;
-    extern u16 D_800A6596;
-    extern u16 D_800A6598;
-    extern u16 D_800A659A;
-    extern u16 D_800A659C;
-    extern u16 D_800A65D2;
-    extern u16 D_800A659E;
     Unkstruct_80078E78 *p = &guess_g_PlayerRecord;
 
     p->unk4.v2.unk0 = 0;
@@ -885,31 +730,6 @@ void func_800D1254(void) {
 
 #include "common.h"
 
-extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
-extern void guess_SetGameFlag(s32 a0, s32 a1);
-extern void func_800291A0(s32 a0, s32 a1);
-extern u8 D_8010F4D6;
-extern u8 D_8010F4DE;
-extern u8 D_8010F4EE;
-extern u8 D_8010F4E6;
-extern u8 D_8010F5AE;
-extern u8 D_8010F4F6;
-extern u8 D_8010F4FE;
-extern u16 D_8010F4D4;
-extern u16 D_8010F4DC;
-extern u16 D_8010F4EC;
-extern u16 D_8010F4E4;
-extern u16 D_8010F5AC;
-extern u16 D_8010F4F4;
-extern u16 D_8010F4FC;
-extern u16 D_800A65A0;
-extern u16 D_800A65A2;
-extern u16 D_800A65A6;
-extern u16 D_800A65A4;
-extern u16 D_800A65D6;
-extern u16 D_800A65A8;
-extern u16 D_800A65AA;
-
 void func_800D1B00(void) {
 
     Unkstruct_80078E78 *p = &guess_g_PlayerRecord;
@@ -1054,30 +874,6 @@ void func_800D1B00(void) {
     guess_SetGameFlag(0x104, 1);
     guess_SetGameFlag(0xB3, 1);
 }
-
-
-
-extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
-extern void guess_SetGameFlag(s32 arg0, s32 arg1);
-extern void func_800291A0(s32 arg0, s32 arg1);
-extern u16 D_8010F504;
-extern u16 D_8010F50C;
-extern u16 D_8010F514;
-extern u16 D_8010F51C;
-extern u16 D_8010F524;
-extern u16 D_8010F52C;
-extern u16 D_800A65AC;
-extern u16 D_800A65AE;
-extern u16 D_800A65B0;
-extern u16 D_800A65B2;
-extern u16 D_800A65B4;
-extern u16 D_800A65B6;
-extern u8 D_8010F506;
-extern u8 D_8010F50E;
-extern u8 D_8010F516;
-extern u8 D_8010F51E;
-extern u8 D_8010F526;
-extern u8 D_8010F52E;
 
 void func_800D235C(void) {
     Unkstruct_80078E78 *st;
@@ -1224,12 +1020,6 @@ void func_800D235C(void) {
 
 
 void func_800D2BC4(void) {
-    extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
-    extern void guess_SetGameFlag(s32, s32);
-    extern void func_800291A0(s32, s32);
-    extern u8 D_8010F536;
-    extern u16 D_8010F534;
-    extern u16 D_800A65B8;
     Unkstruct_80078E78 *p = &guess_g_PlayerRecord;
 
     p->unk4.v2.unk0 = 0;

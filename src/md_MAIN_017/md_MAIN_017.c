@@ -1,9 +1,5 @@
 #include "common.h"
-
-extern s32 guess_AllocRenderWorkRecord(s32 a0);
-
-extern s32 D_800CB3BC[];
-extern s32 D_800CB37C[];
+#include "md_MAIN_017.h"
 
 void func_800CAE0C(void) {
     guess_AllocRenderWorkRecord((s32)D_800CB3BC);
@@ -15,21 +11,11 @@ void func_800CAE0C(void) {
 
 void func_800CAE44(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_800CB318[])(void);
     a0->unk44.u |= 8;
     D_800CB318[a0->unk197]();
 }
 
-
-extern void func_800CAEC0(Unkstruct_80126B58 *a0);
 #include "../shared/slot_800CAE08/func_800CAE88__3eeb9c91.h"
-
-
-extern void func_801657A0(void);
-extern s32 func_80165910(void);
-extern void func_801655E4(void *a0);
-extern void guess_PlaySoundUnlessSkipped(s32 a0);
-extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32 a0, void *a1, s32 a2, s32 a3);
 
 void func_800CAEC0(Unkstruct_80126B58 *a0) {
     func_801657A0();
@@ -43,10 +29,6 @@ void func_800CAEC0(Unkstruct_80126B58 *a0) {
 
 
 void func_800CAF2C(u8 *a0) {
-    extern s32 D_80078EC8;
-    extern s32 D_80078EA4;
-    extern void func_80165840(void);
-    extern s32 func_80165A20(Unkstruct_80126B58 *);
 
     if (D_80078EC8 == 0) {
         func_80165840();
@@ -56,8 +38,6 @@ void func_800CAF2C(u8 *a0) {
     }
 }
 
-
-extern void func_80147364(s32 a, s32 b);
 void func_800CAF7C(void) {
     func_80147364(0x4, 0x47C);
 }
@@ -65,14 +45,6 @@ void func_800CAF7C(void) {
 
 
 void func_800CAFA0(Unkstruct_8011D030 *a0) {
-    extern u8 D_80078EC1;
-    extern Blk20 D_800AE620;
-    extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32, void *, s32, s32, s32, s32, s32);
-    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-    extern void RotMatrixY(s32, void *);
-    extern s32 rcos(s32);
-    extern void guess_RotTransSVWithMatrix(s32, s32, s32);
-    extern s32 guess_StepPairSequence(RenderHead *, PairSeqCur_80128D60 *);
 
     struct { s16 x, y, z; } sv;
     Blk20 m;
@@ -110,18 +82,11 @@ void func_800CAFA0(Unkstruct_8011D030 *a0) {
 
 void func_800CB190(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_800CB350[])(void);
     D_800CB350[a0->unk2.u]();
 }
 
 
 void func_800CB1CC(Unkstruct_8011D030 *arg0) {
-    extern void *guess_AllocSpriteObject(void);
-    extern s32 func_80146AB4(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s32 a6);
-    extern void func_8001CC3C(Unkstruct_800B5BD8 *a0, void *a1, s32 a2, s32 a3);
-    extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, PairSeqEnt_80128EA8 *a2);
-    extern u8 D_800CB324[];
-    extern u8 D_800CB330[];
 
     s32 pad[6];
     s16 i;
@@ -153,9 +118,6 @@ void func_800CB1CC(Unkstruct_8011D030 *arg0) {
 
 
 void func_800CB2CC(Unkstruct_8011D030 *a0) {
-    extern u8 D_80078EC1;
-    extern void func_801493D0(s32, s32, s32);
-    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
     s32 *s2 = (s32 *)a0->unk34.e;
     if (D_80078EC1 == 0x11) {

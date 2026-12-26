@@ -1,9 +1,8 @@
 #include "common.h"
+#include "md_MAIN_016.h"
 
-extern s32 guess_AllocRenderWorkRecord(s32 *a0);
 void func_800CAE0C(void) {
 
-    extern s32 D_800CB570;
     guess_AllocRenderWorkRecord(&D_800CB570);
 }
 
@@ -12,7 +11,6 @@ void func_800CAE0C(void) {
 
 void func_800CAE34(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_800CB51C[])(void);
     a0->unk44.u |= 8;
     D_800CB51C[a0->unk197]();
 }
@@ -21,11 +19,6 @@ void func_800CAE34(Unkstruct_80126B58 *a0) {
 #define SHARED_FN func_800CAE78
 #include "../shared/slot_800CAE08/cls_9bb33f742822.h"
 #undef SHARED_FN
-
-
-extern s32 func_80165910(void);
-extern void func_801655E4(void *a0);
-extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
 s32 func_800CAE8C(Unkstruct_80126B58 *arg0)
 {
@@ -39,10 +32,6 @@ s32 func_800CAE8C(Unkstruct_80126B58 *arg0)
     return v;
 }
 
-
-extern s32 D_80078EC8;
-extern s32 func_80165A20(Unkstruct_80126B58 *a0);
-
 #define SHARED_FN func_800CAEF4
 #include "../shared/slot_800CAE08/cls_a794c5bff4fe.h"
 #undef SHARED_FN
@@ -51,13 +40,8 @@ extern s32 func_80165A20(Unkstruct_80126B58 *a0);
 void func_800CAF20(void) {
 }
 
-
-extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-
 void func_800CAF28(Unkstruct_8011D030 *arg0) {
 
-    extern u8 D_80078EC1;
-    extern void (*D_800CB53C[])(void);
     if (D_80078EC1 == 0x1) {
         u16 v0 = arg0->unk2.u;
         D_800CB53C[v0]();
@@ -68,17 +52,6 @@ void func_800CAF28(Unkstruct_8011D030 *arg0) {
 
 
 #include "common.h"
-
-
-extern void func_80017DC4(void *a0, void *a1);
-extern void guess_RotTransSVWithMatrix(void *a0, void *a1, void *a2);
-extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
-extern void func_800D23D0(void *a0);
-extern void func_80017E68(void *a0, void *a1);
-extern void RotMatrixYXZ(void *a0, void *a1);
-extern void func_80048D9C(void *a0, void *a1);
-extern void guess_AddPolyG4(void *a0, void *a1);
-extern u8 D_800CB528[];
 
 void func_800CAF84(Unkstruct_8011D030 *arg0)
 {
@@ -126,9 +99,6 @@ void func_800CAF84(Unkstruct_8011D030 *arg0)
         guess_AddPolyG4(&prim, &m1);
     }
 }
-
-
-extern void func_800CAF84(Unkstruct_8011D030 *arg0);
 
 void func_800CB158(Unkstruct_8011D030 *arg0) {
     Unkstruct_80126B58 *a0;
@@ -194,8 +164,6 @@ void func_800CB228(s32 arg0) {
 
 
 void func_800CB304(s32 arg0) {
-    extern void func_800CAF84(Unkstruct_8011D030 *arg0);
-    extern s32 rand(void);
     Unkstruct_8011D030 *s0 = arg0;
     s32 v0;
     s32 t;
@@ -232,7 +200,6 @@ void func_800CB304(s32 arg0) {
 
 void func_800CB400(Unkstruct_8011D030 *a0)
 {
-    extern void func_800CAF84(Unkstruct_8011D030 *arg0);
     s16 var;
 
     var = a0->unk24.w.unk28.u - 0x100;
@@ -247,8 +214,6 @@ void func_800CB400(Unkstruct_8011D030 *a0)
 
 
 void func_800CB458(s32 arg0) {
-    extern void func_800CAF84(Unkstruct_8011D030 *arg0);
-    extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     Unkstruct_8011D030 *s0 = arg0;
     Unkstruct_80126B58 *s1;
     Unkstruct_8001C9D0 *v0; /* the model record (player unk20.m); was Blk16_956C * */

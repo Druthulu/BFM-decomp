@@ -1,14 +1,12 @@
 #include "common.h"
+#include "md_MAIN_020.h"
 
 /* S80 #10: the block-scope `extern s32 func_800CB17C(struct S *)` below (in func_800CAFFC) used to
  * declare a BLOCK-LOCAL `struct S` tag, so no file-scope definition of func_800CB17C could ever be
  * compatible with it ("conflicting types"). A file-scope tag makes both spellings the same type. */
 
-
-extern s32 guess_AllocRenderWorkRecord(s32 *a0);
 void func_800CAE0C(void) {
 
-    extern s32 D_800CB294;
     guess_AllocRenderWorkRecord(&D_800CB294);
 }
 
@@ -17,20 +15,12 @@ void func_800CAE0C(void) {
 
 void func_800CAE34(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_800CB260[])(void);
     a0->unk44.u |= 8;
     D_800CB260[a0->unk197]();
 }
 
-
-extern void func_800CAEB0(Unkstruct_80126B58 *a0);
 #include "../shared/slot_800CAE08/func_800CAE78__3873a7ac.h"
 
-
-extern void func_801599A4(Unkstruct_80126B58 *a0);
-extern s32 func_80165910(void);
-extern void func_801655E4(void *a0);
-extern void func_8016629C(void *a0);
 void func_800CAEB0(Unkstruct_80126B58 *a0) {
     func_801599A4(a0);
     func_800CAF6C(a0);
@@ -45,23 +35,15 @@ void func_800CAEB0(Unkstruct_80126B58 *a0) {
 void func_800CAF10(void) {
 }
 
-extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
-
 #define SHARED_FN func_800CAF18
 #include "../shared/multi/cls_a2d5f76b80ac.h"
 #undef SHARED_FN
 
-
-extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
-extern void func_800CAFFC(void *a0);
 void func_800CAF38(s32 *a0) {
     guess_SetState(a0, 31);
     ((void (*)(void *))func_800CAFFC)(a0);
 }
 
-
-extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
-extern void func_800CAFA0(Unkstruct_80126B58 *a0);
 void func_800CAF6C(Unkstruct_80126B58 *a0) {
     guess_SetState(a0, 31);
     func_800CAFA0(a0);
@@ -72,20 +54,13 @@ void func_800CAF6C(Unkstruct_80126B58 *a0) {
 
 void func_800CAFA0(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_800CB26C[])(void);
     D_800CB26C[a0->unk2.u]();
 }
 
-
-extern void func_800CAFFC(void *a0);
 void func_800CAFDC(void) {
     KR_AS(void, func_800CAFFC)();
 }
 
-
-    extern void guess_ClearTiltVectors(void *a0);
-    extern s32 func_800CB17C(Unkstruct_80126B58 *a0);
-    extern void guess_NextStep(void *a0);
     void func_800CAFFC(void *a0) {
         guess_ClearTiltVectors(a0);
         func_800CB17C((Unkstruct_80126B58 *)a0);
@@ -94,21 +69,6 @@ void func_800CAFDC(void) {
 
 
 void func_800CB034(Unkstruct_80126B58 *a0) {
-    extern u16 guess_GetPadPressed(Unkstruct_80126B58 *a0);
-    extern s32 func_80165A20(Unkstruct_80126B58 *a0);
-    extern void func_801599A4(Unkstruct_80126B58 *a0);
-    extern void func_80159B3C(void *a0);
-    extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
-    extern s32 func_80148AFC(void *a0);
-    extern void func_80146DE8(void *a0, s32 a1, s32 a2, s32 a3);
-    extern void guess_SetVelocityFromMoveVector(Unkstruct_80126B58 *a0);
-    extern void guess_ApplyVelocity(s32 *a0);
-    extern void guess_AddVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
-    extern void guess_ApplyVertSpeed(Unkstruct_80126B58 *a0);
-    extern s32 func_8016151C(void *a0);
-    extern s32 func_801615C4(Unkstruct_80126B58 *a0, s32 a1);
-    extern s32 D_80078EC8;
-    extern s32 D_800CB234[];
 
     Unkstruct_80126B58 *s0 = (s32)a0;
 
@@ -138,9 +98,6 @@ void func_800CB034(Unkstruct_80126B58 *a0) {
     func_800CB17C(s0);
 }
 
-
-extern void func_8012A2F4(void);
-extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
 void func_800CB148(s32 a0) {
     KR_AS(void, func_8012A2F4)(a0);
     guess_SetTexAnim(a0, 0x11);
@@ -158,15 +115,6 @@ void func_800CB148(s32 a0) {
  * an s32 function with no `return` compiles to. 0xFFE80000 is the `lui $a1,65512` literal. */
 /* $v0 at exit: result of guess_StartPadVibration; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x64, md_MAIN_020 objdump */
 s32 func_800CB17C(Unkstruct_80126B58 *a0) {
-    extern void func_8012A304(s32 a0, s32 a1);
-    extern void guess_SetVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
-    extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
-    extern void guess_PlaySoundUnlessSkipped(s32 a0);
-    extern void guess_SpawnSmallObjectType2(void *a0, s32 a1);
-    extern void guess_SaveGroundedPos(Unkstruct_80126B58 *a0);
-    extern void guess_StartPadVibration(void *a0);
-    extern s32 D_800CB1F4[];
-    extern u8 guess_g_RumblePatternShort[]; // Names ledger: config/names.tsv guess_g_RumblePatternShort
     Unkstruct_80126B58 *s0 = (s32)a0;
 
     func_8012A304(s0->unk8.i.hi.s, 0x80);

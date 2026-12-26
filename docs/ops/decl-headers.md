@@ -20,9 +20,10 @@ Order inside: by address, data first, then functions. No types in them: types st
    Pace: 16 ov_SC02 overlays, 490 units, 3 rounds: 76 s, 3.1 GB at -j 16. A second run on a landed binary writes 0 files.
 3. `PY tools/decl_headers.py remap --apply`, BEFORE the commit: it reads `git diff HEAD` and moves every `file:line` cite under `config/`
    and the line-matched rows of `ledgers/restruct.jsonl`. rc 1 = it lists cites it could not carry: settle each by hand.
-4. Drop the ledger rows whose only backing was a deleted unused extern: `PY tools/sig_evidence.py -j 16`, then `--check -j 16` names them
-   (`config/lying_exceptions.tsv`, DECL-EMPTY rows; the pilot had 1, func_80178BF8, which has one row per binary).
-5. `PY tools/scratch_cmp.py --full -j 16` (0 differ, 0 fail), then R22.
+4. `PY tools/scratch_cmp.py --full -j 16` (0 differ, 0 fail), then R22.
+5. After the rebuild, never before it (old .d files make live rows look unused: func_8016EE40): `PY tools/sig_evidence.py -j 16`, then
+   `--check -j 16`. It names the ledger rows without a use (`config/lying_exceptions.tsv`; the pilot had 1, func_80178BF8, which has one row
+   per binary). Drop one only when its unused extern was deleted, or the header's type, equal to the definition's, replaced the wrong extern.
 6. `type_census --check --check-structs --check-casts --residue --sites`, `restruct --rung S --residue [--restamp] --only <dir>` and
    `--check-residue --only <dir>` (rule T2; `--only` takes the dir's name, not a path), `struct_twins --write`, `ghidra_types --write`,
    `sig_evidence --check`, `lever_census --check --strict --residue`, `leverage_rank.py` (else the names columns go blank),

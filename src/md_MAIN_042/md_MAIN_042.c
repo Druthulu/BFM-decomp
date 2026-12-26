@@ -1,11 +1,5 @@
 #include "common.h"
-
-extern u8 D_800D5360[];
-extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
-extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32 a0, void *a1, s32 a2, s32 a3);
-extern void func_80156648(Unkstruct_80126B58 *a0);
-extern void guess_PlaySoundUnlessSkipped(s32 a0);
-extern void func_80149020(Unkstruct_80126B58 *a0);
+#include "md_MAIN_042.h"
 
 void func_800CCB20(s32 a0)
 {
@@ -29,10 +23,6 @@ void func_800CCB20(s32 a0)
     func_80149020((s32 *)s0);
 }
 
-
-extern void (*D_800CCD94[])(s32);
-extern void func_80149020(Unkstruct_80126B58 *a0);
-
 void func_800CCBA0(param_1)
 s32 param_1;
 {
@@ -45,13 +35,6 @@ s32 param_1;
 
 
 #include "common.h"
-
-extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
-extern void func_800CCD60(Unkstruct_80126B58 *);
-extern void func_801599A4(Unkstruct_80126B58 *a0);
-extern void func_80159B3C(void *a0);
-extern s32 func_80161208(void *a0);
-extern s32 func_80155FB0(s32 a0, s32 a1);
 
 void func_800CCBF0(Unkstruct_80126B58 *a0) {
     s32 dead[12];

@@ -1,71 +1,8 @@
 #include "common.h"
+#include "md_MAIN_003.h"
 
-extern void (*D_800D3598[])(void);
-extern void func_800CEED0(void);
-extern u8 D_800B9A11;
-extern s32 D_800EC694;
-extern s32 D_800EC68C;
-extern s16 D_800EC678;
-extern s32 D_800EC67C;
-extern s32 D_800EC680;
-extern s32 D_800EC690;
-extern s32 D_800EC698;
-extern s32 D_800EC688;
-extern s32 D_800EC684;
-extern u8 D_800DA48C[];
-extern void func_8001C044(void);
-extern void func_80015310(void);
-extern int func_8002D858(void);
-extern s32 func_800D1E18(void);
-extern void func_800CFB3C(u16 *arg0);
-extern void func_800118AC(void);
-extern void func_800CEF04(void);
-extern void func_8001A9F8(s32 a0);
-extern s32 CdReadRequest(s32 *a0, void *a1, s32 a2, s32 a3);
-extern s32 D_800AE858;
-extern void func_800CEFBC(void);
-extern s32 D_800B9A18;
-extern s32 D_800EC6A0;
-extern s32 D_800EC6A4;
-extern unsigned char D_800DA48C[];
-extern void func_800D1E58(void);
-extern void func_800CFFEC(void);
-extern void func_800CF010(void);
-extern void func_800CF3E8(void);
-extern s32 func_800CFC1C(u16 *param_1);
-extern void func_800CF078(void);
-extern s32 func_800149E0(s32);
-extern s32 func_80014B10(s32);
-extern void guess_RequestSound(s32, s32);
-extern void func_800CFE00(void);
-extern void func_800CF104(void);
-extern void func_80059888(void *a0, s32 a1, s32 a2, s32 a3);
-extern void func_800CF300(void);
-extern void func_800146B0(s32);
-extern void func_800118AC(void);
-extern void func_800CF370(void);
-extern s8 D_800D52BC[];
-extern u16 D_800B99E6;
-extern u16 D_800B99E8;
-extern s32 guess_AllocRenderWorkRecord(s32 a0);
-extern void func_800CF3A4(void);
-extern s32 D_800EC69C;
 extern void func_800599B8();
-extern void func_800CFB3C(u16 *arg0);
-extern s32 func_800CFC1C(u16 *param_1);
 extern void func_800599B8(u16 *, u16 *);
-extern s32 func_800CFEB4(u16 *arg0);
-extern u16 guess_g_ScreenWidth; // Names ledger: config/names.tsv guess_g_ScreenWidth
-extern u16 guess_g_ScreenHeight; // Names ledger: config/names.tsv guess_g_ScreenHeight
-extern u16 D_800AF7C0;
-extern void GsInitGraph2(s32 w, s32 h, s32 mode, s32 a3, s32 st);
-extern void func_80053EEC(s32 a0, s32 a1, s32 a2, s32 a3);
-extern void func_80059234(s32 a0);
-extern void func_80053218(void);
-extern void func_800147B8(void);
-extern u8 D_800AF6DC;
-extern u8 D_800AF680;
-
 
 /* func_800D0100 - VERBATIM-ASM BANK (cookbook sec 265, file-scope form #1).
  * -O0 body (addu $fp,$sp,$zero prologue, per-statement scheduling, every delay slot
@@ -90,26 +27,13 @@ extern u8 D_800AF680;
  * reproduces the target bytes regardless of the TU's compile flags. No C externs
  * shipped (link-time resolution).
  */
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-extern void (*D_800D363C[])(void);
 
 void func_800D0100(void) {
     register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
     D_800D363C[p->unkA3B4]();
 }
 
-
-
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-extern void func_8001C044(void);
-extern void func_80015310(void);
-extern int func_8002D858(void);
-extern u8 D_800D93FC[];
-extern s32 guess_AllocRenderWorkRecord(s32 a0);
 extern s16 D_800EC894[];
-extern s32 func_800D1E18(void);
-extern s32 D_800EC8B0;
-extern void func_800118AC(void);
 
 void func_800D0174(void) {
     register u8 *base = ((u8 *)guess_g_RenderWork);
@@ -124,13 +48,6 @@ void func_800D0174(void) {
     func_800118AC();
 }
 
-
-
-extern s32 D_800EC8B0;
-extern void func_800D1E58(void);
-extern void func_800D0D6C(void);
-extern void func_800118AC(void);
-
 void func_800D0204(void) {
     if (D_800EC8B0) {
         func_800D1E58();
@@ -141,15 +58,7 @@ void func_800D0204(void) {
     }
 }
 
-
-
-extern s32 func_800149E0(s32 arg0);
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-extern void guess_RequestSound(s32 arg0, s32 arg1);
 extern s16 D_800EC894[0];
-extern void func_800167B8(s32 arg0);
-extern void func_800118AC(void);
-extern void func_800D0D6C(void);
 
 void func_800D0268(void) {
     u16 sp10;
@@ -189,12 +98,7 @@ void func_800D0268(void) {
     func_800D0D6C();
 }
 
-
-extern s32 func_800167F0(s32 arg0);
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern s16 D_800EC894[0];
-extern void func_80059888(void *a0, s32 a1, s32 a2, s32 a3);
-extern void func_800D0D6C(void);
 
 void func_800D0440(void) {
     register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
@@ -253,17 +157,9 @@ void func_800D0440(void) {
  * resolution).
  */
 
-extern void func_80015310(void);
-extern void func_8001C044(void);
-extern void func_800118AC(void);
-extern s32 guess_AllocRenderWorkRecord(s32 a0);
-
 void func_800D05B4(void) {
 
-    extern s32 D_800D4E6C;
     extern u32 D_800EC890;
-    extern u32 D_800EC8A0;
-    extern s32 D_800EC88C[];
     int sp20;
     int sp1c;
     int sp18;
@@ -317,12 +213,6 @@ void func_800D05B4(void) {
  */
 #include "common.h"
 
-extern void func_80015310(void);
-extern s32 guess_AllocRenderWorkRecord(s32 a0);
-extern void func_800118AC(void);
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-extern u8 D_800D93FC[];
-
 void func_800D0664(void) {
     register u8 *base = ((u8 *)guess_g_RenderWork);
     s32 loc[2];
@@ -364,10 +254,7 @@ void func_800D0664(void) {
  * way; frame/mask (32/0xC0010000,-16) copied from it. All immediates decimal
  * (maspsx rejects hex in __asm__ strings). No C externs shipped (link-time resolution).
  */
-extern void func_800D12D0(void);
-extern void func_800118AC(void);
 extern s32 D_800EC890;
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 void func_800D06BC(void) {
     register u8 *base;
@@ -417,17 +304,7 @@ void func_800D06BC(void) {
  * unmasked against the objdump of the kept object.
  */
 
-extern u16 D_800EC888;
 extern s16 D_800EC894[0];
-extern s16 D_800EC898;
-extern s32 D_800EC88C[0];
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-
-extern void func_800D12D0(void);
-extern s32 func_800149E0(s32);
-extern void guess_RequestSound(s32, s32);
-extern void func_800167B8(s32);
-extern void func_800118AC(void);
 
 void func_800D0740(void) {
     register u8 *base = ((u8 *)guess_g_RenderWork);
@@ -478,13 +355,7 @@ void func_800D0740(void) {
     }
 }
 
-
-extern void func_800D12D0(void);
-extern s16 D_800EC898;
 extern s16 D_800EC894[0];
-extern void func_800D1D14(s32, s32);
-extern void func_800118AC(void);
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 void func_800D09A0(void) {
     register u8 *base = ((u8 *)guess_g_RenderWork);
@@ -523,11 +394,7 @@ void func_800D09A0(void) {
  * (maspsx rejects hex in __asm__ strings). No C externs shipped (link-time resolution).
  */
 void func_800D0A7C(void) {
-    extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
     extern s32 D_800EC890;
-    extern void func_800146B0(s32 a0);
-    extern void func_800118AC(void);
-    extern void func_800D12D0(void);
     register Unkstruct_8012956C *var_s0 = ((u8 *)guess_g_RenderWork);
 
     D_800EC890 = D_800EC890 - 4;
@@ -577,11 +444,7 @@ void func_800D0A7C(void) {
  * -23626, -0x5C48 = -23624, lui $at,(0x10000>>16) = lui $at,1. No C externs
  * shipped (link-time resolution, per sec 265 / sec 236-1).
  */
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-extern s32 D_800D4E6C;
 extern s16 D_800EC894[0];
-
-extern s32 guess_AllocRenderWorkRecord(s32 a0);
 
 void func_800D0B1C(void) {
     register Unkstruct_8012956C *s0 = ((u8 *)guess_g_RenderWork);
@@ -610,7 +473,6 @@ void func_800D0B1C(void) {
 
 extern s16 D_800EC894[0];
 extern void func_800599B8(u16 *, u16 *);
-extern void func_80011928(s32);
 
 void func_800D0C50(void) {
     s16 sp10[8];

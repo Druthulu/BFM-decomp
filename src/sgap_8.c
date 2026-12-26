@@ -1,21 +1,7 @@
 #include "common.h"
+#include "main.h"
 
 extern s32 D_800C73D8[];
-extern s16 D_800B9B36;
-extern u8 D_800AE614;
-extern s16 D_80079590[];
-extern u8 D_80079592[];
-extern s16 D_80079596[][26];
-extern s16 D_80079598[];
-extern s16 D_8007959A[];
-extern s16 D_8007959C[];
-extern s16 D_8007959E[];
-extern u8 *D_800A6578;
-extern u8 *D_800A6580;
-extern s32 D_800A6584;
-extern s16 D_800A6434;
-extern s16 D_800B9B58[];
-extern u8 D_800A4620[];
 s32 func_80040DE8(s32 param_1, u16 param_2, u16 param_3, s16 param_4)
 {
   s32 base;
@@ -137,7 +123,6 @@ s32 func_80040DE8(s32 param_1, u16 param_2, u16 param_3, s16 param_4)
 }
 
 extern s32 D_800C73D8[];
-extern s16 D_800B9B36;
 
 s32 func_80041354(s32 param_1, u16 *param_2, u16 *param_3)
 {
@@ -156,7 +141,6 @@ s32 func_80041354(s32 param_1, u16 *param_2, u16 *param_3)
 }
 
 extern s32 D_800C73D8[];
-extern s16 D_800B9B36;
 
 s32 func_800413B8(s32 param_1)
 {
@@ -172,7 +156,6 @@ s32 func_800413B8(s32 param_1)
 
 
 extern s32 D_800C73D8[];
-extern s16 D_800B9B36;
 
 s32 func_80041400(s32 param_1)
 {
@@ -185,12 +168,6 @@ s32 func_80041400(s32 param_1)
     base += vab;
     return (s16)base->unk5A;
 }
-
-
-extern u8   D_800AE614;
-extern s16  D_80079596[][26];
-extern u16  D_800B9B3A;
-extern void func_80040868(s32);
 
 void func_80041448(s16 param_1)
 {

@@ -6,17 +6,7 @@
  * provided", so the surviving definition must precede every use in the file. */
 
 #include "common.h"
-
-extern s16 D_800CC9E8;
-extern s16 D_800CC9EA;
-extern s16 D_800CC9F0;
-extern s16 D_800CC9F2;
-extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
-extern s32 D_800CC9EC;
-extern s32 D_800CC9F4;
-extern s32 D_800CCB18;
-extern s32 D_800A2B78;
-extern void func_800CB00C(GsDOBJ5 *arg0, GsOT *arg1, s32 arg2);
+#include "md_MAIN_034.h"
 
 /* func_800CAE88 -- two independent "blink" oscillators, then a tail call.
  *
@@ -91,13 +81,6 @@ void func_800CB00C(GsDOBJ5 *arg0, GsOT *arg1, s32 arg2)
      * before their typedefs exist.  gcc-2.7.2 demotes the same clash to a
      * warning when the forward declaration sits at BLOCK scope, and every call
      * is cast to the byte-target's own signature, so codegen is unchanged. */
-    extern F3_27058_t * func_800CB1F8(Face10_800CB1F8 *f, SVEC8_800CB1F8 *verts, SVEC8_800CB1F8 *norms, F3_27058_t *prims, s32 count, s32 shift, s32 ot);
-    extern POLY_F4 * func_800CB3C0(FaceF4_800CB3C0 *face, SVEC8_800CB3C0 *vtx, SVEC8_800CB3C0 *nrm, POLY_F4 *prims, s32 count, s32 shift, s32 ot);
-    extern POLY_FT4 * func_800CBA18(Face20_800CBA18 *f, SVEC8_800CBA18 *verts, SVEC8_800CBA18 *norms, POLY_FT4 *prims, s32 count, s32 shift, u32 *ot);
-    extern POLY_G3 * func_800CB5D0(Face14_800CB5D0 *f, SVEC8_800CB5D0 *verts, SVEC8_800CB5D0 *norms, POLY_G3 *prims, s32 count, s32 shift, s32 ot);
-    extern POLY_G4 * func_800CB7BC(FaceGT4_800CB7BC *face, SVEC8_800CB7BC *vtx, SVEC8_800CB7BC *nrm, POLY_G4 *prims, s32 count, s32 shift, s32 ot);
-    extern PolyGT3 * func_800CBC2C(FaceT3 *f, SVEC2 *verts, SVEC2 *norms, PolyGT3 *prims, s32 count, s32 shift, s32 ot);
-    extern PktGT4_800CBE28 * func_800CBE28(FaceGT4_800CBE28 *face, SVEC8_800CBE28 *vtx, SVEC8_800CBE28 *nrm, PktGT4_800CBE28 *arg3, s32 count, s32 shift, s32 ot);
 
     Unkstruct_800CB00C_2 *v0;
     Unkstruct_800CB00C_3 *a3;
@@ -190,12 +173,6 @@ void func_800CB00C(GsDOBJ5 *arg0, GsOT *arg1, s32 arg2)
 
                                            /* 0x14 */
 
-extern s16 D_800C7C74;      /* double-buffer parity index */
-extern u32 D_800CC9F8;      /* flat colour used when func_800CC0A0() says so */
-
-extern s32 func_800CC0A0(F3_27058_t *prim);
-extern void func_800CC110(s32 ot, s32 otz, s32 shift, F3_27058_t *prim, u32 code);
-
 F3_27058_t *func_800CB1F8(Face10_800CB1F8 *f, SVEC8_800CB1F8 *verts,
                             SVEC8_800CB1F8 *norms, F3_27058_t *prims,
                             s32 count, s32 shift, s32 ot)
@@ -269,12 +246,6 @@ F3_27058_t *func_800CB1F8(Face10_800CB1F8 *f, SVEC8_800CB1F8 *verts,
 
                                          /* 0x18 */
 
-extern s16 D_800C7C74;      /* double-buffer parity index */
-extern u32 D_800CC9FC;      /* flat colour used when func_800CC0A0() says so */
-
-extern s32 func_800CC0A0(F3_27058_t *prim);
-extern void func_800CC110(s32 ot, s32 otz, s32 shift, F3_27058_t *prim, u32 code);
-
 POLY_F4 *func_800CB3C0(FaceF4_800CB3C0 *face, SVEC8_800CB3C0 *vtx,
                               SVEC8_800CB3C0 *nrm, POLY_F4 *prims,
                               s32 count, s32 shift, s32 ot)
@@ -341,12 +312,6 @@ POLY_F4 *func_800CB3C0(FaceF4_800CB3C0 *face, SVEC8_800CB3C0 *vtx,
 
                                         /* 0x1C */
 
-extern s16 D_800C7C74;      /* double-buffer parity index */
-extern u32 D_800CCA08;      /* flat colour used when func_800CC0A0() says so */
-
-extern s32 func_800CC0A0(F3_27058_t *prim);
-extern void func_800CC110(s32 ot, s32 otz, s32 shift, F3_27058_t *prim, u32 code);
-
 POLY_G3 *func_800CB5D0(Face14_800CB5D0 *f, SVEC8_800CB5D0 *verts,
                                SVEC8_800CB5D0 *norms, POLY_G3 *prims,
                                s32 count, s32 shift, s32 ot)
@@ -402,12 +367,6 @@ POLY_G3 *func_800CB5D0(Face14_800CB5D0 *f, SVEC8_800CB5D0 *verts,
  /* 0x18 */
 
  /* 0x24 */
-
-extern s16 D_800C7C74;
-extern u32 D_800CCA0C;
-
-extern s32 func_800CC0A0(F3_27058_t *prim);
-extern void func_800CC110(s32 ot, s32 otz, s32 shift, F3_27058_t *prim, u32 code);
 
 POLY_G4 *func_800CB7BC(FaceGT4_800CB7BC *face, SVEC8_800CB7BC *vtx,
                                SVEC8_800CB7BC *nrm, POLY_G4 *prims,
@@ -502,13 +461,6 @@ POLY_G4 *func_800CB7BC(FaceGT4_800CB7BC *face, SVEC8_800CB7BC *vtx,
 
                                            /* 0x28 */
 
-extern s16 D_800C7C74;      /* double-buffer parity index */
-extern u32 D_80063880;      /* GTE RGB seed word */
-extern u32 D_800CCA04;      /* flat colour used when func_800CC0A0() says so */
-
-extern s32 func_800CC0A0(F3_27058_t *prim);
-extern void func_800CC110(s32 ot, s32 otz, s32 shift, F3_27058_t *prim, u32 code);
-
 POLY_FT4 *func_800CBA18(Face20_800CBA18 *f, SVEC8_800CBA18 *verts,
                             SVEC8_800CBA18 *norms, POLY_FT4 *prims,
                             s32 count, s32 shift, u32 *ot)
@@ -560,20 +512,6 @@ POLY_FT4 *func_800CBA18(Face20_800CBA18 *f, SVEC8_800CBA18 *verts,
 
 
 /* ---- PsyQ inline GTE macros (same spellings as the matched func_80027D20) ---- */
-
-
-
-
-
-
-
-
-
-extern s16 D_800C7C74;
-extern u32 D_80063884;
-extern u32 D_800CCA10;
-extern s32 func_800CC0A0(F3_27058_t *prim);
-extern void func_800CC110(s32 ot, s32 otz, s32 shift, F3_27058_t *prim, u32 code);
 
 PolyGT3 *func_800CBC2C(FaceT3 *f, SVEC2 *verts, SVEC2 *norms, PolyGT3 *prims,
                     s32 count, s32 shift, s32 ot)
@@ -630,15 +568,6 @@ PolyGT3 *func_800CBC2C(FaceT3 *f, SVEC2 *verts, SVEC2 *norms, PolyGT3 *prims,
 
           /* 0x08 */
 
-
-
-extern u32 D_80063888;
-extern s16 D_800C7C74;
-extern u32 D_800CCA14;
-
-extern s32 func_800CC0A0(F3_27058_t *prim);
-extern void func_800CC110(s32 ot, s32 otz, s32 shift, F3_27058_t *prim, u32 code);
-
 PktGT4_800CBE28 *func_800CBE28(FaceGT4_800CBE28 *face, SVEC8_800CBE28 *vtx,
                                SVEC8_800CBE28 *nrm, PktGT4_800CBE28 *arg3,
                                s32 count, s32 shift, s32 ot)
@@ -691,12 +620,6 @@ PktGT4_800CBE28 *func_800CBE28(FaceGT4_800CBE28 *face, SVEC8_800CBE28 *vtx,
     return pkt;
 }
 
-
-extern s16 D_800CC9E8;
-extern s16 D_800CC9EA;
-extern s16 D_800CC9F0;
-extern s16 D_800CC9F2;
-
 s32 func_800CC0A0(F3_27058_t *prim)
 {
     s32 val;
@@ -723,11 +646,8 @@ void func_800CC110(s32 ot, s32 otz, s32 shift, F3_27058_t *prim, u32 code)
     *entry = (s32)prim & 0xFFFFFF;
 }
 
-
-extern s32 guess_AllocRenderWorkRecord(s32 *a0);
 void func_800CC144(void) {
 
-    extern s32 D_800CCA7C;
     guess_AllocRenderWorkRecord(&D_800CCA7C);
 }
 
@@ -736,23 +656,14 @@ void func_800CC144(void) {
 
 void func_800CC16C(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_800CCA18[])(void);
     a0->unk44.u |= 8;
     D_800CCA18[a0->unk197]();
 }
 
-
-extern void func_800CC1E8(Unkstruct_80126B58 *arg0);
 void func_800CC1B0(Unkstruct_80126B58 *a0) {
     func_800CC1E8(a0);
     a0->unk197 += 1;
 }
-
-
-extern void func_801655E4(void *arg0);
-extern s32 guess_SpawnObject(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
-extern void guess_PlaySoundUnlessSkipped(s32 arg0);
-extern s32 D_80078EC8;
 
 void func_800CC1E8(Unkstruct_80126B58 *arg0) {
     func_801655E4(arg0);
@@ -762,9 +673,6 @@ void func_800CC1E8(Unkstruct_80126B58 *arg0) {
     arg0->unk197 += 1;
 }
 
-
-extern void func_801599A4();  // K&R: 0 of 1 args (P37 rung D t4_D58)
-extern void func_80159B3C(void * a0);
 void func_800CC260(s32 a0) {
     func_801599A4();
     ((void (*)(s32))func_80159B3C)(a0);
@@ -776,11 +684,6 @@ void func_800CC290(void) {
 
 void func_800CC298(Ent_80164930_80164930 *a0) {
 
-    extern u8 D_80078EC1;
-    extern void (*D_800CCA24[])(void *);
-    extern void guess_FreeObjectAndSubObject_19(void);
-    extern void func_800CC968(Ent_80164930_80164930 *a0);
-    extern void func_800CC9AC(void *a0);
     if (D_80078EC1 != 0x10) {
         guess_FreeObjectAndSubObject_19();
     } else {
@@ -803,21 +706,10 @@ void func_800CC298(Ent_80164930_80164930 *a0) {
  * word copy (fields are u8, so the struct's natural alignment is 1, matching the
  * "Quad" block-copy idiom noted on the seed_ref twin ov_SC02_011:func_8017FB14). */
 
-extern s32 func_80146578(void);
-extern void guess_InitObjectKind6(Unkstruct_800B5BD8 *a0, s32 a1);
-extern void guess_BuildCircle12Points(void *a0, u16 a1);
-extern void guess_NextStep(void *a0);
 extern void guess_FreeObjectAndSubObject_19(void);   /* TU later defines this void(void) at line 78; call with an
                                  * unspecified-arglist decl here (house style, see func_800CC1E8
                                  * above) avoids a 1-arg-vs-0-arg prototype conflict when this
                                  * function's INCLUDE_ASM slot (earlier in file) is replaced. */
-
-extern CVECTOR D_800CCAD0;   /* struct base passed to guess_InitObjectKind6; D_800CCAD4 below is its +4 quad */
-extern Quad4_800CCAD0 D_800CCAD4;
-extern CVECTOR D_800CCB14;
-extern u8 D_800CCB10;
-extern u8 D_800CCB11;
-extern u8 D_800CCB12;
 
 void func_800CC310(Ent_80164930_80164930 *a0)
 {
@@ -860,15 +752,6 @@ void func_800CC310(Ent_80164930_80164930 *a0)
     }
 }
 
-
-
-
-extern void func_800CC6C4(Ent_80164930_80164930 *a0, void *a1, void *a2, SVECTOR *a3);
-extern void guess_SetWaitTimer_2(void *a0, s32 a1);
-extern void guess_NextStep(void *a0);
-extern u8 D_800CCB10;
-extern CVECTOR D_800CCB14;
-
 void func_800CC424(Ent_80164930_80164930 *a0) {
     RenderHead *a2 = a0->unk20.h;
     a0->unk60.u += 0x60;
@@ -889,14 +772,6 @@ void func_800CC424(Ent_80164930_80164930 *a0) {
 
 
 #include "common.h"
-
-extern s32 guess_TickWaitTimer_2(void *a0);
-extern void guess_NextStep(void *a0);
-extern void func_800CC6C4(Ent_80164930_80164930 *a0, void *a1, void *a2, SVECTOR *a3);
-
-extern u8 D_800CCB10;
-
-extern CVECTOR D_800CCB14;
 
 void func_800CC4E8(Ent_80164930_80164930 *a0) {
     Unkstruct_800B5BD8 *s1;
@@ -975,8 +850,6 @@ void func_800CC658(Ent_80164930_80164930 *a0) {
     }
 }
 
-
-extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
 /* guess_FreeObjectAndSubObject_19: zeroes object a0 (0x68 bytes) and its +0x20 sub-object (0x84 bytes when that one's first halfword is 1, else 0x38)
  * Confidence medium, code inference: guess_ClearObjectAndSubObject(a0): p = +0x20; p -> guess_ZeroMemory(p, *p == 1 ? 0x84 : 0x38); guess_ZeroMemory(a0, 0x68); spawn steps call it when allocation fails
  * Names ledger: config/names.tsv guess_FreeObjectAndSubObject_19 */
@@ -987,10 +860,7 @@ void guess_FreeObjectAndSubObject_19(void) {
 
 #include "common.h"
 
-extern void func_800CC7FC(s32 a0, W *a1, W *a2, SVECTOR *a3, Src_80016C28 *a4);
-
 void func_800CC6C4(Ent_80164930_80164930 *a0, void *a1, void *a2, SVECTOR *a3) {
-    extern s32 D_800CCA9C;
     Unkstruct_800B5BD8 *v4;
 
     v4 = (Unkstruct_800B5BD8 *)((void *)a0->unk20.p);
@@ -1016,20 +886,7 @@ void func_800CC6C4(Ent_80164930_80164930 *a0, void *a1, void *a2, SVECTOR *a3) {
 
 #include "common.h"
 
-
-extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
-extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
-extern void func_80013F3C(s32 a0);
-extern void func_800123F0(s32 a0, s32 a1);
-extern void func_80020F34(s32 a0, s32 a1);
-extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-extern void func_80017714(void *arg0);
-
 void func_800CC7FC(s32 a0, W *a1, W *a2, SVECTOR *a3, Src_80016C28 *a4) {
-    extern s32 D_800CCA3C;
-    extern s32 D_800CCA44;
-    extern s32 D_800CCA4C;
-    extern s32 D_800CCA54;
 
     MATRIX buf;
     s32 rest[8]; /* T21.c18: frame tail of the 0x40 matrix buffer (never touched) */
@@ -1077,10 +934,6 @@ void func_800CC968(Ent_80164930_80164930 *a0) {
 
 
 void func_800CC9AC(void *a0) {
-    extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
-    extern CVECTOR D_800CCAD0;
-    extern u8 D_800CCAD1;
-    extern u8 D_800CCAD2;
     int col;
 
     col = guess_g_FrameCounter & 1;

@@ -1,7 +1,5 @@
 #include "common.h"
-
-
-extern void (*D_800CDD08[])(void);
+#include "md_MAIN_009.h"
 
 void func_800CD384(void) {
     s32 idx;
@@ -10,13 +8,6 @@ void func_800CD384(void) {
 
 
 INCLUDE_RODATA("asm/md_MAIN_009/nonmatchings/md_MAIN_009", D_800CD348);
-
-extern s32 func_8001B244(s32);
-extern void func_8001AD38(const char*);
-extern void func_800116A0(void);
-
-extern s32 D_800CDD2C;
-extern s32 D_800CDD34;
 
 const char D_800CD34C[] = "C:\\TIMPACK\\OPDEMO0.PAT";
 
@@ -30,13 +21,6 @@ void func_800CD3B8(void) {
     D_800CDD34 = 0;
     func_800116A0();
 }
-
-
-extern s32 D_800CDD2C;
-extern s32 D_800CDD34;
-
-extern void func_800CD674(s32, s32, s32);
-extern void func_800116A0(void);
 
 void func_800CD408(void) {
     s32 a1 = D_800CDD2C;
@@ -54,12 +38,6 @@ void func_800CD408(void) {
     }
 }
 
-
-extern s32 D_800CDD2C;
-extern s32 D_800CDD34;
-extern void func_800CD674(s32, s32, s32);
-extern void func_800116A0(void);
-
 void func_800CD464(void) {
     func_800CD674(0, D_800CDD2C, D_800CDD34);
     D_800CDD2C--;
@@ -69,10 +47,6 @@ void func_800CD464(void) {
     D_800CDD2C = -0x110;
     func_800116A0();
 }
-
-
-extern s32 D_800CDD2C;
-extern s32 D_800CDD34;
 
 void func_800CD674(s32, s32, s32);
 void func_800116A0(void);
@@ -90,20 +64,12 @@ void func_800CD4C8(void) {
 const u32 D_800CD364[] = { 0x545C3A43, 0x41504D49, 0x4F5C4B43, 0x4D454450, 0x502E314F, 0x65005441, 0x3C02800C, 0x9442AE04 };
 
 /* func_8001AD38 is declared by the TU at file scope as (const char*) — spelled like the TU (§376) */
-extern s32 D_800CDD34;
-extern void func_800116A0(void);
 
 void func_800CD520(void) {
     func_8001AD38((const char *)D_800CD364);
     D_800CDD34 = 0;
     func_800116A0();
 }
-
-
-extern s32 D_800CDD30;
-extern s32 D_800CDD34;
-extern void func_800CD92C(s32, s32, s32);
-extern void func_800116A0(void);
 
 void func_800CD558(void) {
     func_800CD92C(-0x400, 0, D_800CDD34);
@@ -114,12 +80,6 @@ void func_800CD558(void) {
     }
 }
 
-
-extern s32 D_800CDD30;
-extern s32 D_800CDD34;
-extern void func_800CD92C(s32 a0, s32 a1, s32 a2);
-extern void func_800116A0(void);
-
 void func_800CD5B8(void) {
     func_800CD92C(D_800CDD30, 0, D_800CDD34);
     D_800CDD30++;
@@ -127,10 +87,6 @@ void func_800CD5B8(void) {
         func_800116A0();
     }
 }
-
-
-extern s32 D_800CDD30;
-extern s32 D_800CDD34;
 
 void func_800CD92C(s32, s32, s32);
 void func_800116A0(void);
@@ -219,10 +175,6 @@ void func_800CD66C(void) {
  *   -fno-schedule-insns[2] attribution.  S83 hand probes: three fresh-temp
  *   shapes for prim 4 alone (31/44/44), permuter_ils plateau at the pair.
  */
-
-extern u8 *D_800A71D0;
-extern u32 D_800ABA24[];
-extern u16 D_800BAE22;
 
 void func_800CD674(s32 x, s32 y, s32 c) {
     Sprt24 *p;
@@ -375,10 +327,6 @@ void func_800CD674(s32 x, s32 y, s32 c) {
  *  goes through change_address -> memory_address -> force_reg (one shared
  *  `la`), which is not the target's 12 lui/lhu macro loads.
  */
-
-extern u8 *D_800A71D0;
-extern u32 D_800ABA24[];
-extern u16 D_800BAE22;
 
 void func_800CD92C(s32 x, s32 y, s32 c) {
     Sprt24 *p;

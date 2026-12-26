@@ -1,12 +1,9 @@
 #include "common.h"
 
 #include "common.h"
-
-extern s32 guess_AllocRenderWorkRecord(s32 *a0);
+#include "md_MAIN_033.h"
 
 void func_800CAE0C(void) {
-    extern s32 D_800CB964;
-    extern s32 D_800CB924;
 
     guess_AllocRenderWorkRecord(&D_800CB964);
     guess_AllocRenderWorkRecord(&D_800CB924);
@@ -17,21 +14,11 @@ void func_800CAE0C(void) {
 
 void func_800CAE44(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_800CB8A4[])(void);
     a0->unk44.u |= 8;
     D_800CB8A4[a0->unk197]();
 }
 
-
-extern s32 func_80161104(void);
-extern void func_800CAED0(Unkstruct_80126B58 *a0);
 #include "../shared/slot_800CAE08/func_800CAE88__34360208.h"
-
-
-extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
-extern void func_801655E4(void *a0);
-extern void func_80156648(Unkstruct_80126B58 *a0);
-extern u8 D_800CB858;
 
 void func_800CAED0(Unkstruct_80126B58 *a0) {
     guess_SetAnimScript((s32 *)a0, (s32)&D_800CB858);
@@ -43,11 +30,6 @@ void func_800CAED0(Unkstruct_80126B58 *a0) {
 
 
 void func_800CAF24(Unkstruct_80126B58 *a0) {
-    extern void func_801599A4(Unkstruct_80126B58 *a0);
-    extern void func_80159B3C(void *a0);
-    extern s32 func_80161208(void *a0);
-    extern s32 func_80155FF8(Unkstruct_80126B58 *a0, s32 a1);
-    extern s32 func_80146608(s32 a0, s32 a1, s32 a2, s32 a3, s16 a4, s32 a5, s32 a6, s32 a7, s32 a8);
     u16 flag;
     a0->unk44.s |= 2;
     flag = a0->unkB8.u;
@@ -73,10 +55,6 @@ void func_800CAF24(Unkstruct_80126B58 *a0) {
 
 void func_800CAFE8(Ent_80164930_80164930 *arg0) {
 
-    extern u8 D_80078EC1;
-    extern void (*D_800CB8BC[])(void);
-    extern void func_800CB3A4(Ent_80164930_80164930 *arg0);
-    extern void guess_FreeObjectAndSubObject_5(void);
     if (D_80078EC1 == 0xb) {
         D_800CB8BC[arg0->unk2.u]();
         ((void (*)(void *))func_800CB3A4)(arg0);
@@ -88,18 +66,6 @@ void func_800CAFE8(Ent_80164930_80164930 *arg0) {
 
 void func_800CB058(Ent_80164930_80164930 *arg0)
 {
-    extern u8 D_800CB8B0[];
-    extern s32 D_800CB984;
-    extern u8 D_800CB988[];
-    extern s32 func_80146578(void);
-    extern void guess_FreeObjectAndSubObject_5(void);
-    extern void func_8001CB6C(Unkstruct_800B5BD8 *a0, s32 a1, s32 a2, s32 a3);
-    extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
-    extern void func_80146DE8(void *a0, s32 a1, s32 a2, s32 a3);
-    extern void guess_SetWaitTimer_2(void *a0, s32 a1);
-    extern void guess_NextStep(void *a0);
-    extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    extern void guess_PlaySoundUnlessSkipped(s32 a0);
     Ent_80164930_80164930 *s1a;
     Unkstruct_80126B58 *s2a;
     Unkstruct_800B5BD8 *s0a;
@@ -142,13 +108,6 @@ fail:
 
 
 void func_800CB190(Ent_80164930_80164930 *arg0) {
-    extern void guess_PlaySoundUnlessSkipped(s32);
-    extern void guess_NextStep(void *);
-    extern s32 guess_TickWaitTimer_2(void *);
-    extern void func_8001382C(s32, void *, void *);
-    extern s32 func_80012ABC(s32, s32, s32);
-    extern void guess_AddVelocityToPos_2(void *);
-    extern u8 D_800CB8CC;
 
     RenderHead *p;
     Unkstruct_80126B58 *ptr;
@@ -203,10 +162,6 @@ void func_800CB190(Ent_80164930_80164930 *arg0) {
 
 
 void func_800CB2C8(Ent_80164930_80164930 *arg0) {
-    extern void guess_NextStep(void *);
-    extern s32 func_80012ABC(s32, s32, s32);
-    extern void func_8001382C(s32, void *, void *);
-    extern void guess_AddVelocityToPos_2(void *);
 
     RenderHead *s1;
     Unkstruct_80126B58 *p;
@@ -237,17 +192,12 @@ void func_800CB2C8(Ent_80164930_80164930 *arg0) {
     guess_AddVelocityToPos_2((s32 *)arg0);
 }
 
-
-extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
 /* guess_FreeObjectAndSubObject_5: zeroes object a0 (0x68 bytes) and its +0x20 sub-object (0x84 bytes when that one's first halfword is 1, else 0x38)
  * Confidence medium, code inference: guess_ClearObjectAndSubObject(a0): p = +0x20; p -> guess_ZeroMemory(p, *p == 1 ? 0x84 : 0x38); guess_ZeroMemory(a0, 0x68); spawn steps call it when allocation fails
  * Names ledger: config/names.tsv guess_FreeObjectAndSubObject_5 */
 void guess_FreeObjectAndSubObject_5(void) {
     KR_AS(void, guess_ClearObjectAndSubObject)();
 }
-
-
-extern MATRIX *RotMatrixZYX(s32 arg0, s32 arg1);
 
 void func_800CB3A4(Ent_80164930_80164930 *arg0) {
     Unkstruct_800B5BD8 *temp_v0 = arg0->unk20.s;
@@ -259,10 +209,6 @@ void func_800CB3A4(Ent_80164930_80164930 *arg0) {
 
 
 s32 func_800CB3D8(Ent_80164930_80164930 *arg0, s32 arg1) {
-    extern void guess_RotTransSVWithMatrix(s32, s32, s32);
-    extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
-    extern void func_80015954(SVECTOR *a0, s32 a1);
-    extern s32 func_800CB4EC(s32 a0);
 
     MATRIX st;
     s32 out1[2];
@@ -287,15 +233,6 @@ s32 func_800CB3D8(Ent_80164930_80164930 *arg0, s32 arg1) {
 
 
 s32 func_800CB4EC(s32 a0) {
-    extern s32 func_80163408(Ent_80164930_80164930 *a1, s32 a2, s32 a3, s32 a4);
-    extern void func_80163328(Ent_80164930_80164930 *arg0);
-    extern s32 func_801632F0(Ent_80164930_80164930 *arg0);
-    extern void func_80013E94(void *a1, void *a2);
-    extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    extern s16 D_80126B18[];
-    extern s16 D_80126B1A[];
-    extern s16 D_80126B1C[];
-    extern s32 D_80114EB0;
 
     s32 sp20;
     s32 ret;
@@ -312,14 +249,8 @@ s32 func_800CB4EC(s32 a0) {
     return ret;
 }
 
-
-
-extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-
 void func_800CB580(Unkstruct_8011D030 *arg0) {
 
-    extern u8 D_80078EC1;
-    extern void (*D_800CB8F0[])(void);
     if (D_80078EC1 == 0xb) {
         u16 v0 = arg0->unk2.u;
         D_800CB8F0[v0]();
@@ -328,20 +259,8 @@ void func_800CB580(Unkstruct_8011D030 *arg0) {
     }
 }
 
-
-extern void *guess_AllocSpriteObject(void);
-extern void func_8001CD50(Unkstruct_800B5BD8 *a0, s32 a1);
-extern void guess_BuildCircle12Points(void *a0, u16 a1);
-extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-
 void func_800CB5DC(Unkstruct_8011D030 *arg0) {
 
-    extern u8 D_800CBA88;
-    extern u8 D_800CBA89;
-    extern u8 D_800CBA8A;
-    extern u8 D_800CBA8C;
-    extern u8 D_800CBA8D;
-    extern u8 D_800CBA8E;
     Ent_80164930_80164930 *s3;
     Unkstruct_800B5BD8 *s1;
     Poly12Obj *s0;
@@ -379,7 +298,6 @@ void func_800CB5DC(Unkstruct_8011D030 *arg0) {
 
 void func_800CB6D4(Unkstruct_8011D030 *a0)
 {
-    extern void func_800CB76C(void *arg0);
 
     if (a0->unk34.e->f0 == 0) {
         a0->unk2.u = a0->unk2.u + 1;
@@ -387,9 +305,6 @@ void func_800CB6D4(Unkstruct_8011D030 *a0)
         func_800CB76C(a0);
     }
 }
-
-
-extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_800CB720(Unkstruct_8011D030 *arg0) {
     Unkstruct_800B5BD8 *p = (Unkstruct_800B5BD8 *)((u8 *)arg0->unk20.p);
@@ -403,9 +318,6 @@ void func_800CB720(Unkstruct_8011D030 *arg0) {
 
 
 void func_800CB76C(void *arg0) {
-    extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
-    extern void func_800139C8(s32 a0, void *a1, void *a2);
-    extern u8 D_800CB8FC[];
     Unkstruct_8011D030 *s2 = (s32)arg0;
     Ent_80164930_80164930 *s3;
     Unkstruct_800B5BD8 *s0;

@@ -1,6 +1,5 @@
 #include "common.h"
-
-extern void (*D_800D3598[])(void);
+#include "md_MAIN_003.h"
 
 void func_800CEED0(void) {
     s32 idx;
@@ -9,25 +8,6 @@ void func_800CEED0(void) {
 
 
 #include "common.h"
-
-extern u8 D_800B9A11;
-extern s32 D_800EC694;
-extern s32 D_800EC68C;
-extern s16 D_800EC678;
-extern s32 D_800EC67C;
-extern s32 D_800EC680;
-extern s32 D_800EC690;
-extern s32 D_800EC698;
-extern s32 D_800EC688;
-extern s32 D_800EC684;
-extern u8 D_800DA48C[];
-
-extern void func_8001C044(void);
-extern void func_80015310(void);
-extern int func_8002D858(void);
-extern s32 func_800D1E18(void);
-extern void func_800CFB3C(u16 *arg0);
-extern void func_800118AC(void);
 
 void func_800CEF04(void) {
     D_800B9A11 = 1;
@@ -48,13 +28,6 @@ void func_800CEF04(void) {
     func_800118AC();
 }
 
-
-extern void func_8001A9F8(s32 a0);
-extern s32 CdReadRequest(s32 *a0, void *a1, s32 a2, s32 a3);
-extern s32 D_800AE858;
-extern void func_80015310(void);
-extern void func_800118AC(void);
-
 void func_800CEFBC(void) {
     func_8001A9F8(0);
     if (CdReadRequest(&D_800AE858, (void *)0x80164E20, 0, 0)) {
@@ -62,18 +35,6 @@ void func_800CEFBC(void) {
         func_800118AC();
     }
 }
-
-
-extern s32 D_800EC684;
-extern s32 D_800B9A18;
-extern s32 D_800EC6A0;
-extern s32 D_800EC6A4;
-extern unsigned char D_800DA48C[];
-
-extern void func_800D1E58(void);
-extern void func_800CFFEC(void);
-extern void func_800CFB3C(u16 *arg0);
-extern void func_800118AC(void);
 
 void func_800CF010(void) {
     if (D_800EC684 != 0) {
@@ -86,15 +47,6 @@ void func_800CF010(void) {
     D_800EC6A4 = 1;
     func_800118AC();
 }
-
-
-extern s32 D_800EC6A0;
-extern s32 D_800EC6A4;
-extern s32 D_800EC690;
-extern u8 D_800DA48C[];
-extern void func_800CF3E8(void);
-extern s32 func_800CFC1C(u16 *param_1);
-extern void func_800118AC(void);
 
 void func_800CF078(void) {
     func_800CF3E8();
@@ -112,21 +64,6 @@ void func_800CF078(void) {
     D_800EC690 = 1;
     func_800118AC();
 }
-
-
-extern s16 D_800EC678;
-extern s32 D_800EC67C;
-extern s32 D_800EC680;
-extern s32 D_800EC690;
-extern s32 D_800EC694;
-extern s32 D_800EC698;
-
-extern s32 func_800149E0(s32);
-extern s32 func_80014B10(s32);
-extern void guess_RequestSound(s32, s32);
-extern void func_800CFE00(void);
-extern void func_800118AC(void);
-extern void func_800CF3E8(void);
 
 void func_800CF104(void) {
     s32 pad;
@@ -184,12 +121,6 @@ done:
     }
 }
 
-
-extern void func_800CF3E8(void);
-extern void func_80059888(void *a0, s32 a1, s32 a2, s32 a3);
-extern void func_800118AC(void);
-extern s32 D_800EC68C;
-
 void func_800CF300(void) {
     s16 sp10[4];
 
@@ -204,11 +135,6 @@ void func_800CF300(void) {
         func_800118AC();
     }
 }
-
-
-extern void func_800146B0(s32);
-extern void func_800118AC(void);
-extern s32 D_800B9A18;
 
 void func_800CF370(void) {
     func_800146B0(1);
@@ -228,26 +154,12 @@ void func_800CF370(void) {
 // both delay-slot nops, i.e. 15 real instructions. This draft transcribes that real,
 // on-disk function. See the STOPPING RULE report for the discrepancy.
 
-extern s8 D_800D52BC[];
-extern s32 D_800EC680;
-extern u16 D_800B99E6;
-extern u16 D_800B99E8;
-
-extern s32 guess_AllocRenderWorkRecord(s32 a0);
-
 void func_800CF3A4(void) {
     guess_AllocRenderWorkRecord((s32) &D_800D52BC);
     D_800B99E6 = 1;
     D_800B99E8 = (u16) D_800EC680;
 }
 
-
-
-
-extern s32 D_800EC690;
-extern s32 D_800EC694;
-extern s32 D_800EC68C;
-extern s16 D_800EC678;
 extern u16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u32 D_800AA60C[][0x1000];
 #define setaddr_(p, a) (((PTag_800CF3E8 *)(p))->b.addr = (u32)(a))
@@ -256,20 +168,6 @@ extern u32 D_800AA60C[][0x1000];
 
 extern S16_800CF3E8 sD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 #define OTIDX ((fr = sD800B9A02), fr.h)
-extern Sprt24 D_800EC7C8[];
-extern Sprt24 D_800EC7F8[];
-extern Sprt24 D_800EC828[];
-extern Sprt24 D_800EC858[];
-extern Sprt24 D_800EC6A8[];
-extern Sprt24 D_800EC6D8[];
-extern Sprt24 D_800EC708[];
-extern Sprt24 D_800EC738[];
-extern Sprt24 D_800EC768[];
-extern Sprt24 D_800EC798[];
-extern u16 D_800EC7DA[];
-extern u16 D_800EC80A[];
-extern u16 D_800EC83A[];
-extern u16 D_800EC86A[];
 
 #define OTG (*D_800AA60C[OTIDX])
 #define ADDPRIM(ot, p) \
@@ -471,8 +369,6 @@ final:
     ADDPRIMB(ot, p1)
 }
 
-
-extern s32 D_800EC69C;
 extern void func_800599B8();
 
 void func_800CFB3C(u16 *arg0)
@@ -532,7 +428,6 @@ extern void func_800599B8();
 
 s32 func_800CFC1C(u16 *param_1)
 {
-    extern s32 D_800EC69C;
 
     SVECTOR buf[2];
     register u16 *cursor __asm__("$18");  // !FAKE: pin $18 — NEEDED DIFFERS (P37 S+A t5_md_S1) wall:lreg-copy-pref
@@ -644,8 +539,6 @@ s32 func_800CFC1C(u16 *param_1)
     return (u16 *)uVar16;
 }
 
-
-extern s16 D_800EC678;
 extern void func_800599B8(u16 *, u16 *);
 
 void func_800CFE00(void) {
@@ -751,19 +644,6 @@ s32 func_800CFEB4(u16 *arg0)
     (void)&pad;
     return ret;
 }
-
-
-extern u16 guess_g_ScreenWidth; // Names ledger: config/names.tsv guess_g_ScreenWidth
-extern u16 guess_g_ScreenHeight; // Names ledger: config/names.tsv guess_g_ScreenHeight
-extern u16 D_800AF7C0;
-extern void GsInitGraph2(s32 w, s32 h, s32 mode, s32 a3, s32 st);
-extern void func_80053EEC(s32 a0, s32 a1, s32 a2, s32 a3);
-extern void func_80059234(s32 a0);
-extern void func_80053218(void);
-extern void func_800147B8(void);
-extern void func_80059888(void *a0, s32 a1, s32 a2, s32 a3);
-extern u8 D_800AF6DC;
-extern u8 D_800AF680;
 
 void func_800CFFEC(void) {
     s16 sp18[4];

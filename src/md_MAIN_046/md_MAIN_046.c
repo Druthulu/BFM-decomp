@@ -1,12 +1,10 @@
 #include "common.h"
+#include "md_MAIN_046.h"
 
 void func_800CCB20(void) {
 }
 
 #include "common.h"
-
-extern void func_80149020(Unkstruct_80126B58 *a0);
-extern void (*D_800CE040[])(Unkstruct_80126B58 *);
 
 void func_800CCB28(Unkstruct_80126B58 *param_1) {
     Unkstruct_80126B58 *s0;
@@ -17,13 +15,6 @@ void func_800CCB28(Unkstruct_80126B58 *param_1) {
     idx = s0->unk2.u - 2;
     D_800CE040[idx](s0);
 }
-
-
-extern void guess_PlaySoundUnlessSkipped(s32 a0);
-extern void func_8014B5C4(s32 *a0, s32 a1, s32 a2);
-extern s32 guess_SpawnObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-extern void func_801599A4(Unkstruct_80126B58 *a0);
-extern void func_80159B3C(void *a0);
 
 void func_800CCB78(Unkstruct_80126B58 *a0) {
     guess_PlaySoundUnlessSkipped(0x8E3);
@@ -38,17 +29,11 @@ void func_800CCB78(Unkstruct_80126B58 *a0) {
     func_80159B3C(a0);
 }
 
-
-extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
-extern void func_800CCD50(Unkstruct_80126B58 *a0);
 void func_800CCC8C(s32 *a0) {
     guess_SetState(a0, 33);
     ((void (*)(void *))func_800CCD50)(a0);
 }
 
-
-extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
-extern void func_800CCCF4(Unkstruct_80126B58 *a0);
 void func_800CCCC0(Unkstruct_80126B58 *a0) {
     guess_SetState(a0, 33);
     func_800CCCF4(a0);
@@ -59,22 +44,15 @@ void func_800CCCC0(Unkstruct_80126B58 *a0) {
 
 void func_800CCCF4(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_800CE044[])(void);
     D_800CE044[a0->unk2.u]();
 }
 
-
-extern void func_800CCD50(Unkstruct_80126B58 *a0);
 void func_800CCD30(void *a0) {
     func_800CCD50(a0);
 }
 
 
 void func_800CCD50(Unkstruct_80126B58 *a0) {
-    extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
-    extern void guess_ClearMoveVector(void *a0);
-    extern void func_800CCDB0(Unkstruct_80126B58 *a0);
-    extern M2C_UNK D_800CE010;
     Unkstruct_80126B58 *s0;
     Unkstruct_8001C9D0 *v0;
     u16 v1;
@@ -129,9 +107,6 @@ void func_800CCDC8(s32 *param_1)
     CAST_SIGN(s32, (u8 *)param_1, 0x44) |= 0x1000;
 }
 
-
-extern void guess_SetVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
-
 void func_800CCEB8(Unkstruct_80126B58 *arg0) {
     guess_SetVertSpeed((s32 *)arg0, 0xFFEA0000);
     arg0->unk2.u = 2;
@@ -139,12 +114,6 @@ void func_800CCEB8(Unkstruct_80126B58 *arg0) {
 
 
 #include "common.h"
-
-extern void guess_AddVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
-extern void guess_ApplyVertSpeed(Unkstruct_80126B58 *a0);
-extern s32 func_800CD494(void *a0);
-extern s32 func_800CD5CC(Unkstruct_80126B58 *a0);
-extern s32 func_8016151C(void *a0);
 
 void func_800CCEEC(Unkstruct_80126B58 *arg0) {
     s32 v1;
@@ -175,10 +144,6 @@ void func_800CCEEC(Unkstruct_80126B58 *arg0) {
     arg0->unk44.s |= 0x1000;
 }
 
-
-extern SVECTOR D_801152B0;
-extern s16 D_801152B4;
-
 void func_800CCFA8(Unkstruct_80126B58 *a0) {
     s32 t = D_801152B0.vx << 6;
     a0->unk238.val = 0x80000;
@@ -186,20 +151,6 @@ void func_800CCFA8(Unkstruct_80126B58 *a0) {
     a0->unk23C = D_801152B4 << 6;
     a0->unk2.u = 3;
 }
-
-
-extern void func_80146DE8(void *a0, s32 a1, s32 a2, s32 a3);
-extern void func_80147F50(s32 a0);
-extern void guess_ApplyVelocity(s32 *a0);
-extern void guess_AddVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
-extern void guess_ApplyVertSpeed(Unkstruct_80126B58 *a0);
-extern s32 func_800CD494(void *a0);
-extern s32 func_800CD5CC(Unkstruct_80126B58 *a0);
-extern s32 func_8016151C(void *a0);
-extern void guess_SetWaitTimer_2(void *a0, s32 a1);
-extern void guess_NextStep(void *a0);
-extern SVECTOR D_801152B0;
-extern s16 D_801152B4;
 
 void func_800CCFDC(Unkstruct_80126B58 *arg0) {
     s32 ret;
@@ -229,18 +180,6 @@ void func_800CCFDC(Unkstruct_80126B58 *arg0) {
         arg0->unk44.s |= 0x1000;
     }
 }
-
-
-extern void func_80146DE8(void *a0, s32 a1, s32 a2, s32 a3);
-extern void func_80147F50(s32 a0);
-extern void guess_ApplyVelocity(s32 *a0);
-extern s32 func_800CD494(void *a0);
-extern s32 func_800CD5CC(Unkstruct_80126B58 *a0);
-extern s32 func_801612B8(void *a0, s32 a1);
-extern s32 guess_TickWaitTimer_2(void *a0);
-extern void guess_SetVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
-extern SVECTOR D_801152B0;
-extern s16 D_801152B4;
 
 void func_800CD0DC(Unkstruct_80126B58 *arg0) {
     s32 ret;
@@ -276,21 +215,12 @@ void func_800CD0DC(Unkstruct_80126B58 *arg0) {
     }
 }
 
-
-extern void func_801553C0(Unkstruct_80126B58 *a0);
-extern void func_801553A8(s32 *a0);
-extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
-
 void func_800CD1F4(s32 *a0) {
     func_801553C0((s32)a0);
     func_801553A8(a0);
     guess_SetTexAnim((s32)a0, 0x11);
     CAST_SIGN(s32, (u8 *)a0, 0x44) &= ~0x1000;
 }
-
-
-extern void func_801599A4(Unkstruct_80126B58 *a0);
-extern void func_80159B3C(void *a0);
 
 s32 func_800CD240(Unkstruct_80126B58 *arg0) {
     Unkstruct_80126B58 *s0;
@@ -304,14 +234,6 @@ s32 func_800CD240(Unkstruct_80126B58 *arg0) {
     func_80159B3C((void *)s0);
     return 1;
 }
-
-
-extern s32 guess_IsDirectionHeld(u8 *a0);
-extern void guess_ClearMoveVector(void *arg0);
-extern s32 func_80148D44(void *arg0);
-extern void guess_AddMoveVectorThenSetVelocity(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void guess_ApplyVelocity(s32*);
-
 
 void func_800CD288(Unkstruct_80126B58 *arg0) {
     s32 pad00; s32 pad04; s32 pad08; s32 pad0C;
@@ -402,9 +324,6 @@ void func_800CD288(Unkstruct_80126B58 *arg0) {
     ((void (*)(void *))guess_ApplyVelocity)(arg0);
 }
 
-
-extern void func_800CDA14(Unkstruct_80126B58 *a0);
-
 /* $v0 at exit: addu $v0, $zero, $zero at md_MAIN_046:0x800CD59C or addiu $v0, $zero, 0x1 at md_MAIN_046:0x800CD5B0; asm body, no C return */
 s32 func_800CD494(void *a0) {
     s32 rv;
@@ -462,13 +381,6 @@ s32 func_800CD494(void *a0) {
     __asm__ __volatile__("" : : "r"(rv));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B t8_tus2) wall:expand-void-return
 }
 
-
-extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
-extern s32 func_8014C308(Unkstruct_80126B58 *a0, Unkstruct_801202A0 *a1, s32 a2, s32 a3);
-extern s32 func_8014C278(s32 a0, s32 a1, s32 a2);
-extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
-extern s32 func_8014C3A4(void *a0, s32 a1, s32 a2, s32 a3);
-
 /* $v0 at exit: addu $v0, $s2, $zero at md_MAIN_046:0x800CD67C; asm body, no C return */
 s32 func_800CD5CC(Unkstruct_80126B58 *arg0) {
     register s32 rv __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B tus10) wall:expand-void-return
@@ -495,11 +407,6 @@ s32 func_800CD5CC(Unkstruct_80126B58 *arg0) {
     __asm__ __volatile__("" : : "r"(rv));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B tus10) wall:expand-void-return
 }
 
-
-extern void func_8001382C(s32 a0, void *a1, void *a2);
-extern s32 func_8014C59C(void *a0, void *a1);
-extern s32 D_800CE058[3];
-
 void func_800CD6A4(Unkstruct_80126B58 *arg0, void *arg1) {
     s32 sp10[4];
     s32 ret;
@@ -510,14 +417,6 @@ void func_800CD6A4(Unkstruct_80126B58 *arg0, void *arg1) {
     arg0->unk238.val = sp10[1];
     arg0->unk23C = sp10[2];
 }
-
-
-extern s16 D_800CE8D4;
-extern void (*D_800CE080[])(void);
-extern s32 func_80012ABC(s32 a0, s32 a1, s32 a2);
-extern void func_8014ACC0(Unkstruct_80126B58 *a0, s32 a1);
-extern s32 func_80161A30(Unkstruct_80126B58 *a0);
-extern void guess_FreeObjectAndSubObject_26(void);
 
 void func_800CD708(Ent_80164930_80164930 *param_1)
 {
@@ -541,15 +440,6 @@ void func_800CD708(Ent_80164930_80164930 *param_1)
     ((void (*)(void *))guess_FreeObjectAndSubObject_26)(param_1);
 }
 
-
-extern Unkstruct_8001C9D0 *func_8014659C(void);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-extern void func_800CD96C(Ent_80164930_80164930 *param_1);
-extern void guess_NextStep(void *a0);
-extern s32 D_800CE8CC;
-extern s16 D_800CE8D4;
-extern void guess_FreeObjectAndSubObject_26(void);
-
 void func_800CD7D8(Ent_80164930_80164930 *a0) {
     Unkstruct_8001C9D0 *s0;
     Unkstruct_80126B58 *s2;
@@ -569,10 +459,6 @@ void func_800CD7D8(Ent_80164930_80164930 *a0) {
         ((void (*)(void *))guess_FreeObjectAndSubObject_26)(a0);
     }
 }
-
-
-extern s32 rand(void);
-extern void func_800CD96C(Ent_80164930_80164930 *param_1);
 
 void func_800CD884(Unkstruct_80126B58 *arg0) {
     RenderHead *s0;
@@ -604,8 +490,6 @@ void func_800CD884(Unkstruct_80126B58 *arg0) {
     func_800CD96C((s32)arg0);
 }
 
-
-extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
 /* guess_FreeObjectAndSubObject_26: zeroes object a0 (0x68 bytes) and its +0x20 sub-object (0x84 bytes when that one's first halfword is 1, else 0x38)
  * Confidence medium, code inference: guess_ClearObjectAndSubObject(a0): p = +0x20; p -> guess_ZeroMemory(p, *p == 1 ? 0x84 : 0x38); guess_ZeroMemory(a0, 0x68); spawn steps call it when allocation fails
  * Names ledger: config/names.tsv guess_FreeObjectAndSubObject_26 */
@@ -616,9 +500,6 @@ void guess_FreeObjectAndSubObject_26(void) {
 
 void func_800CD96C(Ent_80164930_80164930 *param_1) {
     extern void func_80013F3C(void *a0);
-    extern void RotMatrixY(s32 a0, void *a1);
-    extern void func_80048D9C(void *a0, void *a1);
-    extern void func_80020F34(s32 a0, s32 a1);
 
     Unkstruct_80126B58 *work;
     Unkstruct_8001C9D0 *hdr;
@@ -637,9 +518,6 @@ void func_800CD96C(Ent_80164930_80164930 *param_1) {
     model->unk2C.u |= 1;
 }
 
-
-extern Ent_80164930_80164930 *func_8014C088(void *a0, s32 a1);
-
 void func_800CDA14(Unkstruct_80126B58 *a0) {
     Ent_80164930_80164930 *v1;
 
@@ -654,11 +532,6 @@ void func_800CDA44(Unkstruct_80126B58 *a0) {
     a0->unk1C8.s = 0;
 }
 
-
-extern s32 func_80161A30(Unkstruct_80126B58 *a0);
-extern void (*D_800CE0AC[])(void);
-extern void guess_FreeObjectAndSubObject_27(void);
-
 void func_800CDA4C(Ent_80164930_80164930 *param_1)
 {
     s32 iVar1;
@@ -668,18 +541,6 @@ void func_800CDA4C(Ent_80164930_80164930 *param_1)
         ((void (*)(void *))guess_FreeObjectAndSubObject_27)(param_1);
     }
 }
-
-
-
-extern s32 func_80146578(void);
-extern void func_8001CC3C(Unkstruct_800B5BD8 *a0, void *a1, s32 a2, s32 a3);
-extern void guess_SetWaitTimer_2(void *a0, s32 a1);
-extern void guess_NextStep(void *a0);
-extern void guess_FreeObjectAndSubObject_27(void);
-extern void func_800CDBF4(Ent_80164930_80164930 *s0);
-
-extern u8 D_800CE068[];
-extern U8x D_800CE08C[];
 
 void func_800CDAB4(Unkstruct_80126B58 *param_1) {
     Unkstruct_800B5BD8 *s0;
@@ -703,28 +564,17 @@ void func_800CDAB4(Unkstruct_80126B58 *param_1) {
     }
 }
 
-
-extern void func_800CDBF4(Ent_80164930_80164930 *s0);
-extern void func_800CDCA8(Ent_80164930_80164930 *arg0);
 void func_800CDBA4(s32 a0) {
     KR_AS(void, func_800CDBF4)();
     ((void (*)(s32))func_800CDCA8)(a0);
 }
 
-
-extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
 /* guess_FreeObjectAndSubObject_27: zeroes object a0 (0x68 bytes) and its +0x20 sub-object (0x84 bytes when that one's first halfword is 1, else 0x38)
  * Confidence medium, code inference: guess_ClearObjectAndSubObject(a0): p = +0x20; p -> guess_ZeroMemory(p, *p == 1 ? 0x84 : 0x38); guess_ZeroMemory(a0, 0x68); spawn steps call it when allocation fails
  * Names ledger: config/names.tsv guess_FreeObjectAndSubObject_27 */
 void guess_FreeObjectAndSubObject_27(void) {
     KR_AS(void, guess_ClearObjectAndSubObject)();
 }
-
-
-extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
-extern void ApplyMatrixSV(void *m0, void *m1, void *m2);
-extern void func_80015954(SVECTOR *a0, s32 a1);
-extern s16 D_800CE0B8[4];
 
 void func_800CDBF4(Ent_80164930_80164930 *s0) {
     u16 sp10[3];
@@ -745,10 +595,6 @@ void func_800CDBF4(Ent_80164930_80164930 *s0) {
     func_80015954(sp10, (u8 *)s0 + 4);
 }
 
-
-extern void guess_SetWaitTimer_2(void *a0, s32 a1);
-extern s32 guess_TickWaitTimer_2(void *a0);
-
 void func_800CDCA8(Ent_80164930_80164930 *arg0) {
     RenderHead *ptr = (RenderHead *)((s16 *)arg0->unk20.p);
     s32 val;
@@ -766,11 +612,6 @@ void func_800CDCA8(Ent_80164930_80164930 *arg0) {
     ptr->unk10.w.unk12.u = val & 0xFFF;
 }
 
-
-extern s32 func_80161A30(Unkstruct_80126B58 *a0);
-extern void (*D_800CE0C0[])(void);
-extern void guess_FreeObjectAndSubObject_28(void);
-
 void func_800CDD34(Ent_80164930_80164930 *param_1)
 {
     s32 iVar1;
@@ -781,19 +622,7 @@ void func_800CDD34(Ent_80164930_80164930 *param_1)
     }
 }
 
-
-extern s32 func_80146578(void);
-extern void func_8001CC3C(Unkstruct_800B5BD8 *a0, void *a1, s32 a2, s32 a3);
-extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
-extern void func_80146DE8(void *a0, s32 a1, s32 a2, s32 a3);
-extern void guess_SetWaitTimer_2(void *a0, s32 a1);
-extern void guess_NextStep(void *a0);
-extern void func_8014ACC0(Unkstruct_80126B58 *a0, s32 a1);
-extern void guess_FreeObjectAndSubObject_28(void);
-
 void func_800CDD9C(Ent_80164930_80164930 *param_1) {
-    extern u8 D_800CE068[];
-    extern s16 D_800CE8D4;
     Unkstruct_80126B58 *iVar1;
     Unkstruct_800B5BD8 *iVar2;
     u16 d;
@@ -826,16 +655,6 @@ void func_800CDD9C(Ent_80164930_80164930 *param_1) {
     }
 }
 
-
-extern s32 guess_TickWaitTimer_2(void *a0);
-extern void guess_NextStep(void *a0);
-extern void func_800CDF84(Ent_80164930_80164930 *, s32);
-extern void func_80163194(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
-extern void guess_AddVelocityToPos_2(void *a0);
-extern s32 func_80163408(Ent_80164930_80164930 *a0, s32 a1, s32 a2, s32 a3);
-extern void func_80163328(Ent_80164930_80164930 *a0);
-extern s32 func_801632F0(Ent_80164930_80164930 *a0);
-
 void func_800CDEB4(Ent_80164930_80164930 *arg0) {
     RenderHead *s1;
     u16 var;
@@ -857,8 +676,6 @@ void func_800CDEB4(Ent_80164930_80164930 *arg0) {
     }
 }
 
-
-extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
 /* guess_FreeObjectAndSubObject_28: zeroes object a0 (0x68 bytes) and its +0x20 sub-object (0x84 bytes when that one's first halfword is 1, else 0x38)
  * Confidence medium, code inference: guess_ClearObjectAndSubObject(a0): p = +0x20; p -> guess_ZeroMemory(p, *p == 1 ? 0x84 : 0x38); guess_ZeroMemory(a0, 0x68); spawn steps call it when allocation fails
  * Names ledger: config/names.tsv guess_FreeObjectAndSubObject_28 */
@@ -868,9 +685,6 @@ void guess_FreeObjectAndSubObject_28(void) {
 
 
 extern void func_80013F3C(s32 a0);
-extern void func_800126C4(s32 a0, s32 a1);
-extern void func_80012558(s32 a0, s32 a1);
-extern void func_800123F0(s32 a0, s32 a1);
 
 #define SHARED_FN func_800CDF84
 #include "../shared/slot_800CCB1C/cls_4e89c09c258a.h"

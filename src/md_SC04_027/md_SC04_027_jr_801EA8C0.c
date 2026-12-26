@@ -1,118 +1,12 @@
 #include "common.h"
+#include "md_SC04_027.h"
 
-extern void func_801E7DA4(void);
-extern s32 func_801E7DCC(void);
-extern s32 guess_GetStoryProgress(void);
-extern void func_801E7E10(void);
-extern void func_801E7E9C(void);
-extern s16 func_801E7EB0(void);
-extern void func_801E7EC0(s32 a0, s32 a1);
-extern u16 guess_g_MenuFrameCounter; // Names ledger: config/names.tsv guess_g_MenuFrameCounter
-extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
-extern void (*D_801EBB38[])(void);
-extern void func_80141C04(void);
-extern void func_801E7F38(void);
-extern void func_801E7FD8(void);
-extern void func_801E8104(void);
-extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
-extern s32 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
-extern u8 D_800B9A15;
-extern s16 D_80115126;
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 D_801F2184;
-extern s16 D_801F2188;
-extern s32 D_801F2470;
-extern s32 D_801F2474;
-extern u8 D_801F2478[];
-extern s32 D_801F2488;
-extern s32 func_8002B0B4(s32, s32, void *);
-extern void func_801E8DF4(void);
-extern void func_801E915C(void);
-extern s32 func_801E8274(void);
-extern void func_801E88D0(void);
-extern void func_801E8120(void);
-extern void func_801E8200(void);
-extern void func_800D2624(void);
-extern void func_801E821C(void);
-extern s32 guess_SjisToGlyphCodes(u8 *, u8 *);
-extern u32 *func_800D2650(Unkstruct_8017DD28 *, u8 *, s16, s16, s32, s32);
-extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s16, s32);
-extern u32 *func_800D29F8(s32, u32 *, void *, s16, s32);
-extern s32 func_801E8D70(s32 *, s16, s16, s16, s32 *);
-extern s32 func_801E8A80(u32 *ot, Unkstruct_8017C120 *s, s16 c);
-extern u8 guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
-extern s32 func_801E8D70(s32 * arg0, s16 arg1, s16 arg2, s16 arg3, s32 *arg4);
-extern u32 guess_IntToBcd_5(s32 a0, s32 a1);
-extern void func_801E9B68(unsigned int val, short n, unsigned short *dst, short flag);
-extern void guess_ZeroMemory(s8 *a0, s32 a1);
-extern s8 D_801F2194;
-extern void func_801E9DD0(void);
-extern void func_801E9DF8(s32 arg0);
-extern void func_8014B00C(s32 arg0);
-extern void func_80029344(void);
-extern void func_801EA0E4(s32 arg0);
-extern u8 D_801EBBAC[];
 void func_800167B8(int);
 void func_80175414(s32 _arg0);
-extern int func_801EA10C(u8 *arg);
-extern s32 func_800167F0(s32 a0);
-extern s32 func_801EA164(void);
-extern void func_800D1E28(void);
-extern void guess_RequestSound(s32, s32);
-extern void func_8001BFD0(void);
-extern s32 guess_GetGameVarByte(s32);
-extern s32 func_80029524(void);
-extern void func_800D0C48(s32);
-extern s32 func_801EA1DC(Dst *param_1);
-extern s32 func_800D1EBC(void);
-extern void func_801EA27C(void);
-extern void func_801EA29C(Dst *a0);
-extern s32 func_801EA2D8(Dst *a0);
-extern void func_801EA344(Unkstruct_80126B58 *a0);
-extern void func_80171A1C(Unkstruct_80126B58 *);
-extern void func_80175414(s32 _arg0);
-extern void func_801EA380(void);
-extern s32 func_80171D78(Unkstruct_80126B58 *, SVECTOR *);
-extern void func_801EA3A8(u32 arg0);
-extern s32 func_80014C54(s32, s32, s32);
-extern void func_800D1724(void *);
-extern void func_80171A1C(Unkstruct_80126B58 *);
-extern void func_801EA410(void *arg0);
-extern void func_801EA468(void);
-extern void func_801EA470(Unkstruct_80126B58 *a0);
-extern void func_801EA4AC(void);
-extern void func_801EA4CC(u32 arg0);
-extern void func_801EA534(void);
-extern void guess_SetMainCameraHandler(s32 a0, s32 a1);
-extern void func_8012A094(Unkstruct_80126948 *a0);
-extern void func_801EA600(Unkstruct_80126948 *a0);
-extern void func_801EA53C(void);
-extern void func_801EA63C(s32 arg0);
-extern u16  guess_GetPadPressed(Unkstruct_80126B58 *a0);
-extern s32  guess_EaseToward(s32 a0, s32 a1, s32 a2);
-extern s32  func_80012ABC(s32 a0, s32 a1, s32 a2);
-extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
-extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-extern void func_801EA664(Unkstruct_80126948 *param_1, s16 *param_2);
-extern u8 func_801EA85C(u32 a0);
-extern s32 guess_RequestResourceLoad(u32, u32, void *, u32, u32);
-extern s32 func_801EA88C(void);
-
 
 #include "common.h"
 
-extern s32 func_801789AC(Unkstruct_801202A0 *a0);
-extern void func_80178CBC(Unkstruct_801202A0 *a0, s32 a1);
-extern void func_80174438(s32 a0);
-extern u8 *D_80126B10;
-extern s16 func_80186450(void);
-extern s32 func_80186460(s32 a0);
-
 void func_801EA8C0(Unkstruct_801202A0 *param_1) {
-
-    extern s32 D_801EBD00;
-    extern s32 D_801EBD18;
-    extern s32 D_801EBC94;
 
     switch (param_1->unk34.u) {
     case 0: {
@@ -164,7 +58,6 @@ void func_801EA8C0(Unkstruct_801202A0 *param_1) {
 
 void func_801EAA0C(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_801EBD48[])(void);
     D_801EBD48[a0->unk2.u]();
 }
 
@@ -172,7 +65,6 @@ void func_801EAA0C(Unkstruct_80126B58 *a0) {
 #include "common.h"
 
 void func_801EAA48(void) {
-    extern s32 D_801F24A0;
     D_801F24A0 = 0;
 }
 
@@ -181,7 +73,6 @@ void func_801EAA48(void) {
 
 void func_801EAA58(void) {
 
-    extern s32 D_801F24A0;
     D_801F24A0 = 1;
 }
 
@@ -190,17 +81,11 @@ void func_801EAA58(void) {
 
 s32 func_801EAA6C(void) {
 
-    extern s32 D_801F24A0;
     return D_801F24A0;
 }
 
 
 s32 func_801EAA7C(void) {
-    extern s32 guess_GetStoryProgress(void);
-    extern s32 guess_TestGameFlag(s32);
-    extern u8 D_801EBD50[];
-    extern u8 D_801EBD90[];
-    extern Cmd_80178D40 *D_801E7AAC;
     s32 x;
     s32 t;
     Cmd_80178D40 *p;
@@ -227,9 +112,6 @@ s32 func_801EAA7C(void) {
 
 
 void func_801EAB04(void) {
-    extern Cmd_80178D40 *D_801E7AAC;
-    extern s32 D_801EBE24;
-    extern s32 D_801EBE58;
     s32 r;
     s32 v;
 
@@ -248,27 +130,9 @@ void func_801EAB04(void) {
     }
 }
 
-
-extern s32 guess_GetStoryProgress(void);
-extern s32 guess_TestGameFlag(s32 arg);
-extern void guess_SetGameFlag(s32, s32);
-
 #define SHARED_FN func_801EAB8C
 #include "../shared/multi/cls_546048ffa222.h"
 #undef SHARED_FN
-
-
-extern s32 guess_GetStoryProgress(void);
-extern s32 guess_TestGameFlag(s32);
-extern s32 func_80184D00(s32 arg0);
-extern s32 func_80184DD0(void);
-extern s32 func_80184E44(void);
-extern void func_80184EA0(void);
-extern s32 D_801EBCBC[];
-extern s32 D_801EBCD0[];
-extern s32 D_801EBCEC[];
-extern s32 D_801EC35C;
-extern s32 D_801EC3A8;
 
 void func_801EAC10(Unkstruct_801202A0 *a0) {
     s32 v0, v1 = guess_GetStoryProgress();
@@ -301,20 +165,7 @@ void func_801EAC10(Unkstruct_801202A0 *a0) {
     }
 }
 
-
-
-extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, s32 a1);
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
-extern s32 func_80178B18(Unkstruct_801202A0 *a0, s32 a1);
-
 void func_801EAD2C(Unkstruct_801202A0 *a0) {
-    extern s32 D_801F1D5C;
-    extern s32 D_801B9A50;
-    extern s32 D_801EBC04;
-    extern s32 D_801EBC34;
     s32 v0;
     struct S8012C658 *ptr;
 
@@ -334,24 +185,7 @@ void func_801EAD2C(Unkstruct_801202A0 *a0) {
     }
 }
 
-
-extern void func_801EAFE4(void);
-extern s32 guess_GetStoryProgress(void);
-extern s32 func_801EAF84(s32, s32, s32);
-extern void func_801EAF9C(s32, s32, s32);
-extern void guess_SetGameFlag(s32, s32);
-extern void func_801EB064(void);
-extern void func_801EB0A4(void);
-extern void func_801EB014(void);
-
 s32 func_801EADC4(void) {
-
-    extern u8 D_80078EB1;
-    extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
-    extern u8 D_801EC1D0[];
-    extern u8 D_801EC2F4[];
-    extern s32 D_801F2624;
-    extern s32 D_801F24A4;
 
     u8 *p;
     s32 var;
@@ -391,12 +225,6 @@ M:
     return (s32)((u8 *)&D_801F24A4);
 }
 
-
-extern s32 D_801F24AC[][4];
-extern s32 D_801F24A8[][4];
-extern s32 D_801F2624;
-extern s32 func_801EADC4(void);
-
 s32 func_801EAF00(void *a0) {
     s32 n;
     s32 i;
@@ -424,10 +252,6 @@ s32 func_801EAF00(void *a0) {
 
 
 void func_801EAF9C(s32 arg0, s32 arg1, s32 arg2) {
-    extern s32 D_801F2624;
-    extern s32 D_801F24AC[][4];
-    extern s32 D_801F24A8[][4];
-    extern s32 D_801F24B0[];
     s32 i;
 
     i = D_801F2624;
@@ -436,11 +260,6 @@ void func_801EAF9C(s32 arg0, s32 arg1, s32 arg2) {
     D_801F24B0[i * 4] = arg2;
     D_801F2624 = i + 1;
 }
-
-
-extern s32 D_801F24A4;
-extern s32 D_801F2624;
-extern void guess_ZeroMemory(s8*, s32);
 
 void func_801EAFE4(void) {
     ((void (*)(void *, s32))guess_ZeroMemory)(&D_801F24A4, 0x180);
@@ -452,8 +271,6 @@ void func_801EAFE4(void) {
 
 void func_801EB014(void)
 {
-    extern s32 D_801F24A4;
-    extern s32 D_801F2624;
     Node_801F28E0 *p;
     s32 i;
 
@@ -465,19 +282,9 @@ void func_801EB014(void)
     }
 }
 
-
-extern s32 guess_GetStoryProgress(void);
-extern void guess_SetGameFlag(s32 a0, s32 a1);
-extern void func_80029514(s32 arg0);
-
 #define SHARED_FN func_801EB064
 #include "../shared/multi/cls_8287928f61de.h"
 #undef SHARED_FN
-
-
-extern s32 guess_GetStoryProgress(void);
-extern void guess_SetGameFlag(s32 a0, s32 a1);
-extern void func_80029514(s32 arg0);
 
 #define SHARED_FN func_801EB0A4
 #include "../shared/multi/cls_bfe826a314ed.h"

@@ -1,7 +1,7 @@
 #include "common.h"
+#include "md_SC03_076.h"
 
 void func_801EF6E4(void) {
-    extern void guess_ZeroMemory(void *a0, s32 a1);
     extern u16 D_801F96B8;
     guess_ZeroMemory(&D_801F96B8, 8);
 }
@@ -10,8 +10,6 @@ void func_801EF6E4(void) {
 s16 func_801EF70C(void)
 {
     extern s16 D_801F96B8;
-    extern s16 D_801F96BA;
-    extern void (*D_801F2A14[])(void);
     D_801F2A14[D_801F96B8]();
     return ((u32)D_801F96BA) >> 31;
 }
@@ -19,10 +17,7 @@ s16 func_801EF70C(void)
 
 void func_801EF750(void) {
 
-    extern s16 D_801F96C0;
     extern u16 D_801F96B8;
-    extern s32 guess_GetStoryProgress(void);
-    extern s32 func_801EF800(s32, s16);
     s32 v;
     u16 *p;
 
@@ -46,30 +41,17 @@ void func_801EF750(void) {
 
 void func_801EF7DC(void) {
 
-    extern s16 D_801F96BA;
     D_801F96BA = -1;
 }
 
 
 s16 func_801EF7F0(void) {
 
-    extern s16 D_801F9AB4;
     return D_801F9AB4;
 }
 
 
 s32 func_801EF800(s32 a0, s32 a1) {
-
-    extern u8 D_800B9A15;
-    extern unsigned char guess_g_ActiveMenu; // Names ledger: config/names.tsv guess_g_ActiveMenu
-    extern u16 guess_g_OpenMenuId; // Names ledger: config/names.tsv guess_g_OpenMenuId
-    extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
-    extern s16 D_80115126;
-    extern s16 D_801F9ABC;
-    extern s16 D_801F9AB8[];
-    extern void *D_8011DB24;
-    extern void guess_RequestSound(s32 a0, s32 a1);
-    extern void func_801EF878(void);
 
     void *func_ptr;
     D_800B9A15 = 1;
@@ -84,29 +66,14 @@ s32 func_801EF800(s32 a0, s32 a1) {
     return RET_AS(s32, guess_RequestSound, (s32, s32))(0x1E, 0);
 }
 
-
-extern u16 guess_g_MenuFrameCounter; // Names ledger: config/names.tsv guess_g_MenuFrameCounter
-extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
-extern void (*D_801F3468[])(void);
-extern void func_80141C04(void);
-
 void func_801EF878(void) {
 
-    extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
-    extern u16 guess_g_MenuFrameCounter; // Names ledger: config/names.tsv guess_g_MenuFrameCounter
-    extern void (*D_801F3468[])(void);
     u16 i;
     i = guess_g_MenuStep;
     D_801F3468[i]();
     func_80141C04();
     guess_g_MenuFrameCounter++;
 }
-
-
-extern void func_800D24A0(s32);
-extern void func_801EF918(void);
-extern void func_8002AF18(void);
-extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 
 void func_801EF8D4(void) {
     u16 *p = &guess_g_MenuStep;
@@ -119,20 +86,8 @@ void func_801EF8D4(void) {
 
 void func_801EF918(void) {
 
-    extern s16 D_801F9AB4;
-    extern s16 D_801F9AB8[0];
-    extern s16 D_801F9AC0;
-    extern s32 D_801F9DA0;
-    extern u8 D_801F9DB0[];
     extern s16 guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
-    extern s16 D_8011512C;
-    extern s16 D_80115126;
-    extern s32 D_801F3248;
-    extern s32 D_801F32E0;
-    extern Unkstruct_8017C120 *D_801F338C[];
     extern struct { s32 text; s16 unk4[18]; s16 unk28[6]; } guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
-    extern Unkstruct_8017C120 *D_80115134;
-    extern u8 D_80115138[];
 
     s16 i;
 
@@ -187,22 +142,7 @@ void func_801EF918(void) {
 void func_801EFA60(void)
 {
     extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-    extern s32 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
-    extern s16 D_80115126;
-    extern s32 D_801F9DA0;
-    extern s32 D_801F9DA4;
-    extern u8 D_801F9DA8[];
-    extern s32 D_801F9DB8;
-    extern s16 D_801F9AB8[0];
-    extern s16 D_801F9AB4;
-    extern u8 D_800B9A15;
-    extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
-    extern s32 func_8002B0B4(s32, s32, void *);
-    extern s32 func_801F0734(void);
-    extern void func_801F0A9C(void);
-    extern s32 func_801EFBB4(void);
-    extern void func_801F0210(void);
 
     u16 idx;
     u16 *p;
@@ -258,16 +198,9 @@ void func_801EFA60(void)
 #include "../shared/multi/cls_a05128332cc0.h"
 #undef SHARED_FN
 
-
-
-
-extern void func_800D2624(void);
-
 void func_801EFB5C(void) {
 
     extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-    extern u16 D_80115114;
-    extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
     u16 v0 = (aD800B9A02);
     u16 v1 = D_80115114;
 
@@ -286,29 +219,7 @@ INCLUDE_RODATA("asm/md_SC03_076/nonmatchings/md_SC03_076", D_801EF468);
 INCLUDE_RODATA("asm/md_SC03_076/nonmatchings/md_SC03_076", D_801EF540);
 
 s32 func_801EFBB4(void) {
-    extern s16 D_80115126;
-    extern s16 D_8011512C;
-    extern s16 D_801F9AB8[0];
-    extern s16 D_801F9ABC;
-    extern s16 D_801F9AC0;
-    extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
-    extern s32 D_801F3248;
-    extern s32 D_801F32E0;
-    extern s32 D_801F3380;
-    extern s32 D_801F9DA0;
-    extern s32 D_801F9DA4;
-    extern s32 func_80014ED4(s32);
-    extern s32 func_80015018(s32);
-    extern void func_8002AF18(void);
-    extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
     extern s16 guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
-    extern s32 D_801F9AC4;
-    extern u8 D_801F9DAB[];
-    extern u8 D_801F9DB1;
-    extern void func_8002AF70(GameState_80075CC0 *, u32);
-    extern void guess_RequestSound(s32, s32);
-    extern void func_801F1710(void);
-    extern void func_801F1738(s32);
 
     s32 *p;
     s32 *p2;
@@ -573,14 +484,8 @@ void func_801F0210(void) { extern u16 aB9A02[] __asm__("guess_g_DoubleBufferInde
                /* 0x20 stride */
 
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTablesOrg-4"); /* base by the Org symbol: this binary references no 0x800AE7B8 (splat undefined_syms) */ // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
-    extern s16 D_8011512C;
-    extern Unkstruct_8017C120 *D_80115134;
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-
-    extern s32 *func_801F1520(Unkstruct_8017DD28 *out);
-    extern s32 func_801F03C0(s32 ot, Unkstruct_8017C120 *s, s16 c);
-    extern s32 func_8005A600(s32, s32, s32, s32, s32);
 
     u8 *ot; DR_MODE *dm; /* ot: packet cursor; dm: the draw mode packet at its end */
     Unkstruct_8017C120 *s2;
@@ -670,18 +575,8 @@ void func_801F0210(void) { extern u16 aB9A02[] __asm__("guess_g_DoubleBufferInde
  *     gcc-2.7.2 emit `lhu`.
  */
 
-
-extern s32 guess_SjisToGlyphCodes(u8 *, u8 *);
-extern u32 *func_800D2650(Unkstruct_8017DD28 *, u8 *, s16, s16, s32, s32);
-extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s16, s32);
-extern u32 *func_800D29F8(s32, s32, void *, s16, s32);
-extern s32 func_801F06B0(s32 *, s16, s16, s16, s32 *);
-
 s32 func_801F03C0(s32 ot, Unkstruct_8017C120 *s, s16 c) {
 
-    extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
-    extern u8  D_801F341C[];
-    extern s32 *D_801F3394[];
     struct Sp18Sp60 { u8 text[72]; s32 poly[5]; } b; /* the text buffer and the quad behind it, one record: bp reaches over the text (T22.c86, c89) */
 
     s32 sp78[8];
@@ -761,7 +656,6 @@ s32 func_801F03C0(s32 ot, Unkstruct_8017C120 *s, s16 c) {
 
 
 s32 func_801F06B0(s32 * a0, s16 a1, s16 a2, s16 a3, s32 *p) {
-    extern u8 guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     s32 t0 = 0;
     *p = 0x808080;
     a2 = guess_g_MenuPanelSizes[(s16)a2 * 2];
@@ -786,34 +680,8 @@ s32 func_801F06B0(s32 * a0, s16 a1, s16 a2, s16 a3, s32 *p) {
 
 /* $v0 at exit: result of func_801F0F28 or addiu $v0, $zero, 0x4B at md_SC03_076:0x801F0818 or addiu $v0, $zero, 0x4 at md_SC03_076:0x801F0850 or addiu $v0, $zero, 0xA at md_SC03_076:0x801F085C or lbu $v0, -0x624F($v0) at md_SC03_076:0x801F0874 or sll $v0, $v1, 2 at md_SC03_076:0x801F08D4 or lw $v0, -0x9AC($at) at md_SC03_076:0x801F08E0 or addiu $v0, $zero, 0x8 at md_SC03_076:0x801F0928; no caller reads $v0 (census unused); void moved `beq v1,v0,<func_801F0734+0x340>` at +0x120 in func_801F0734, md_SC03_076 objdump */
 s32 func_801F0734(void) {
-    extern s32 D_801F9DB8;
-    extern s16 D_8011512C;
-    extern u8  D_801F9DA9;
-    extern void func_8002B00C(void *);
-    extern void func_801F1738(s32);
-    extern void func_80029774(s32);
     extern s16 guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
-    extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
-    extern s32 D_801F3380;
     extern s16 D_801150D4;
-    extern void guess_RequestSound(s32, s32);
-    extern s32 D_801F9DA0;
-    extern u8  D_801F9DB1;
-    extern u8  D_801F9DA8[];
-    extern u8  D_801F9DB0[];
-    extern s32 D_801F32E0;
-    extern s32 D_801F9AC4;
-    extern u8  D_801F9DAC[];
-    extern u8  D_801F9DAD;
-    extern u8  D_801F9DAE;
-    extern u8  D_801F9DAF;
-    extern u8 *func_8002AF48(s32);
-    extern u8 *D_801F9DBC[];
-    extern s32 D_801F9DC0;
-    extern s32 D_801F9DC4;
-    extern s32 D_801F9DC8;
-    extern s32 func_8002AF60(void);
-    extern void func_801F0F28(void);
 
     s32 ret;
     short i;
@@ -916,25 +784,8 @@ s32 func_801F0734(void) {
 
 
 void func_801F0A9C(void) {
-    extern s32 D_801F9DB8;
-    extern s32 D_801F9DA0;
-    extern u8 D_801F9DA8[];
-    extern u8 D_801F9DA9;
-    extern u8 D_801F9DAC[];
-    extern u8 D_801F9DB0[];
-    extern u8 D_801F9DB1;
-    extern u8 *D_801F9DBC[];
-    extern s16 D_8011512C;
     extern unsigned short guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
-    extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
     extern u16 D_801150D4;
-    extern s32 D_801F3380;
-    extern s32 D_801F32E0;
-    extern void func_80029774(s32 a0);
-    extern void guess_RequestSound(s32, s32);
-    extern u8 *func_8002AF48(s32 a0);
-    extern s32 func_8002AF60(void);
-    extern void func_801F0F28(void);
 
     s32 ret;
     s16 i;
@@ -1073,19 +924,6 @@ void func_801F0A9C(void) {
         D_801F32E0 = ret;
     }
 }
-
-
-extern char *strcpy(char *, const char *);
-extern u32 guess_IntToBcd_7(s32 a0, s32 a1);
-extern void func_801F14A8(unsigned int val, int n, unsigned short * dst, int flag);
-
-extern u8 *D_801F9DBC[]; /* status ptr per slot */
-extern void *D_801F32BC[]; /* HUD prim ptr array per slot */
-extern char *D_801F31C4[]; /* label strings */
-extern s32 D_801F3450[];   /* level thresholds */
-extern u16 *D_801F3228[];  /* icon tables */
-extern char *D_801F31E4;
-extern char D_801EF540[3]; /* T21.c19: SJIS full-width space + NUL, copied by 3-byte block moves */
 
 void func_801F0F28(void) {
     s16 k;
@@ -1249,7 +1087,6 @@ short n;
 unsigned short *dst;
 short flag;
 {
-    extern unsigned short *D_801F31E8[];
     unsigned int d;
     short i;
     u16 idx;
@@ -1277,12 +1114,6 @@ s32 *func_801F1520(Unkstruct_8017DD28 *out) {
 
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTablesOrg-4"); /* base by the Org symbol: this binary references no 0x800AE7B8 (splat undefined_syms) */ // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
     extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-    extern Unkstruct_8017C120 *D_80115134;
-    extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
-    extern s16 D_8011512C;
-    extern u16 guess_g_MenuFrameCounter; // Names ledger: config/names.tsv guess_g_MenuFrameCounter
-    extern u16 D_801F3440[];
-    extern s32 func_8005A600(s32, s32, s32, s32, s32);
 
     Prim4_801F1520 *q;
     volatile u16 *pb;
@@ -1331,10 +1162,6 @@ s32 *func_801F1520(Unkstruct_8017DD28 *out) {
     return (s32 *)out + 2;
 }
 
-
-extern void guess_ZeroMemory(void *a0, s32 a1);
-extern s32 D_801F9AC4;
-
 void func_801F1710(void) {
     guess_ZeroMemory(&D_801F9AC4, 0x2DC);
 }
@@ -1352,16 +1179,6 @@ void func_801F1710(void) {
  * 16-bit (`sll $a0,$a0,16 ; bnez`, no sra), so the truncation lives in the test instead. */
 void func_801F1738(s32 arg0) {
 
-    extern Unkstruct_80078E78 guess_g_PlayerRecord;   /* live: 152-byte block            (host TU declares this identically) */ // Names ledger: config/names.tsv guess_g_PlayerRecord
-    extern u16 D_800A6588[];   /* live: u16[64]                                                      */
-    extern u8  D_800AE648[];   /* live: u8[64]                                                       */
-    extern u8  D_800BA1B8[];   /* live: u8[256]                                                      */
-    extern struct packed_word D_800BA2B8[];   /* live: 4-byte struct[24], align 1                                   */
-    extern Unkstruct_80078E78 D_801F9AE8[];   /* shadow: +0x000 */
-    extern u16 D_801F9B80[];   /* shadow: +0x098 */
-    extern u8  D_801F9C00[];   /* shadow: +0x118 */
-    extern u8  D_801F9C40[];   /* shadow: +0x158 */
-    extern struct packed_word D_801F9D40[];   /* shadow: +0x258 */
     s16 i;
 
     if ((s16)arg0 == 0) {
@@ -1395,17 +1212,12 @@ void func_801F1738(s32 arg0) {
     }
 }
 
-
-extern void func_8014B00C(s32 arg0);
-extern void func_80029344(void);
 #define SHARED_FN func_801F1A24
 #include "../shared/multi/cls_2248c219e580.h"
 #undef SHARED_FN
 
 
 #include "common.h"
-
-extern u8 D_801F34DC[];
 
 void func_800167B8(int);
 void func_80175414(s32 _arg0);
@@ -1419,18 +1231,9 @@ int func_801F1A4C(u8 *arg) {
     return 0;
 }
 
-
-
-extern s32 func_800167F0(s32 a0);
-
 #define SHARED_FN func_801F1AA4
 #include "../shared/multi/cls_511a8b68802b.h"
 #undef SHARED_FN
-
-
-extern void func_8016EDEC(s32 a0, s32 a1, s32 a2);
-extern void func_801F1DA0(Unkstruct_80126B58 *a0);
-extern s32 D_801F9DCC;
 
 s32 func_801F1AC8(Dst *param_1) {
     D_801F9DCC = 0;
@@ -1440,12 +1243,6 @@ s32 func_801F1AC8(Dst *param_1) {
     return 0;
 }
 
-
-    extern void func_800D1E28(void);
-    extern void guess_RequestSound(s32, s32);
-    extern void func_8001BFD0(void);
-    extern s32 guess_GetGameVarByte(s32);
-    extern void func_800D0C48(s32);
     s32 func_801F1B1C(Dst *param_1) {
         if ((param_1->unk28 = param_1->unk28 - 1) == -1) {
             func_800D1E28();
@@ -1460,8 +1257,6 @@ s32 func_801F1AC8(Dst *param_1) {
         return 0;
     }
 
-
-extern s32 func_800D1EBC(void);
 #define SHARED_FN func_801F1BAC
 #include "../shared/multi/cls_37f67f3adb2e.h"
 #undef SHARED_FN
@@ -1471,15 +1266,11 @@ extern s32 func_800D1EBC(void);
 
 void func_801F1BCC(Dst *a0) {
 
-    extern void (*D_801F3480[])(void);
     D_801F3480[a0->unk15]();
 }
 
 
 s32 func_801F1C08(Dst *a0) {
-    extern s32 (*D_801F3488[])(void);
-    extern s32 D_801F9DCC;
-    extern s32 func_801F29E0(void);
 
     if (D_801F3488[a0->unk15]() != 0 && D_801F9DCC != 0) {
         return 1;
@@ -1493,13 +1284,9 @@ s32 func_801F1C08(Dst *a0) {
 
 void func_801F1C74(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_801F350C[])(void);
     D_801F350C[a0->unk214.u]();
 }
 
-
-extern void func_80171A1C(Unkstruct_80126B58 *);
-extern void func_80175414(s32 _arg0);
 #define SHARED_FN func_801F1CB0
 #include "../shared/multi/cls_b9caea59f74f.h"
 #undef SHARED_FN
@@ -1509,9 +1296,6 @@ extern void func_80175414(s32 _arg0);
 
 
 const Blk8_md_SC03_076 D_801EF6C0 = {0, -130, 176, 0};
-
-extern s32 func_80171D78(Unkstruct_80126B58 *, SVECTOR *);
-extern void func_80171A1C(Unkstruct_80126B58 *);
 
 void func_801F1CD8(u32 arg0) {
     Blk8_md_SC03_076 buffer;
@@ -1523,15 +1307,8 @@ void func_801F1CD8(u32 arg0) {
     }
 }
 
-
-
-extern s32 func_80014C54(s32, s32, s32);
-extern void func_800D1724(void *);
-extern void func_80171A1C(Unkstruct_80126B58 *);
-
 void func_801F1D40(void *arg0) {
 
-    extern u8 D_801F34DC[];
     s32 result;
     result = func_80014C54(0, 0, 0x80);
     if ((result << 16) != 0) {
@@ -1548,12 +1325,9 @@ void func_801F1D98(void) {
 
 void func_801F1DA0(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_801F351C[])(void);
     D_801F351C[a0->unk214.u]();
 }
 
-
-extern void func_80171A1C(Unkstruct_80126B58 *);
 #define SHARED_FN func_801F1DDC
 #include "../shared/multi/cls_88741b5adb4e.h"
 #undef SHARED_FN
@@ -1564,9 +1338,6 @@ extern void func_80171A1C(Unkstruct_80126B58 *);
 
 
 const Blk8_md_SC03_076 D_801EF6C8 = {-43, -130, -267, 0};
-
-extern s32 func_80171D78(Unkstruct_80126B58 *, SVECTOR *);
-extern void func_80171A1C(Unkstruct_80126B58 *);
 
 void func_801F1DFC(u32 arg0) {
     Blk8_md_SC03_076 buffer;
@@ -1582,26 +1353,7 @@ void func_801F1DFC(u32 arg0) {
 void func_801F1E64(void) {
 }
 
-
-extern void guess_SetMainCameraHandler(s32 a0, s32 a1);
-extern void func_8012A094(Unkstruct_80126948 *a0);
-extern void func_801F1F30(Unkstruct_80126948 *a0);
-
 void func_801F1E6C(void) {
-
-    extern s32 D_80126950;
-    extern s32 D_80126954;
-    extern s32 D_8012695C;
-    extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
-    extern s16 guess_g_MainCameraYawTarget; // Names ledger: config/names.tsv guess_g_MainCameraYawTarget
-    extern s16 guess_g_MainCameraRollTarget; // Names ledger: config/names.tsv guess_g_MainCameraRollTarget
-    extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
-    extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
-    extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
-    extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
-    extern s16 D_801274E8;
-    extern s16 D_801274EA;
-    extern s16 D_801274EC;
 
     D_80126954 = 0x190;
     D_80126950 = 0x190;
@@ -1625,15 +1377,10 @@ void func_801F1E6C(void) {
 
 void func_801F1F30(Unkstruct_80126948 *a0) {
 
-    extern void (*D_801F3528[])(void);
     D_801F3528[a0->unk4]();
 }
 
-
-extern void func_801F1F94(Unkstruct_80126948 *param_1, s16 *param_2);
-
 void func_801F1F6C(s32 param_1) {
-    extern s16 D_801274E8;
     func_801F1F94(param_1, &D_801274E8);
 }
 
@@ -1641,17 +1388,7 @@ void func_801F1F6C(s32 param_1) {
 
 /* MATRIX 0x20: short m[3][3] @0x00 (18B) + 2B pad, long t[3] @0x14  (PsyQ layout) */
 
-extern u16  guess_GetPadPressed(Unkstruct_80126B58 *a0);
-extern s32  guess_EaseToward(s32 a0, s32 a1, s32 a2);
-extern s32  func_80012ABC(s32 a0, s32 a1, s32 a2);
-extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
-extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-
 void func_801F1F94(Unkstruct_80126948 *param_1, s16 *param_2) {
-
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern s16 D_801F352C[];
-    extern u16 D_801F3530[];
 
     MATRIX_801EDED4_801F1F94  m1;
     SVECTOR_801EDED4_801F1F94 svec_in;

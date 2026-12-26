@@ -1,5 +1,6 @@
 #include "common.h"
 #include "800_shared.h"
+#include "main.h"
 
 /* P31 S72 — split out of src/800.c at the jtbl-span TU boundary (vram 0x8002B0B4-0x80035270).
  * This TU owns .rodata span B (0x80072E44-0x80073140); see config/splat.us.exe.yaml and cookbook §426.
@@ -42,44 +43,9 @@
            /* D_8007609C[port>>4], 8 bytes */
                       /* 0x98 bytes, word aligned */
 
-extern s32 D_800760AC;      /* state */
-extern s32 D_800760B0;      /* port (0x00 / 0x10) */
-extern s32 D_800760B4;
-extern s32 D_800760B8;
-extern u16 D_800760BC;
-extern u16 D_800760C0;
-extern u32 D_800760C4;
 extern CardSlot D_8007609C[];
-extern u8 D_80075840[];     /* memcard frame-0 header block (0x200) */
 extern u32 D_80075A40;      /* save data block (0x280); [0] = id word */
-extern u8 D_80075AC0[];     /* = D_80075A40 + 0x80: 4 x 0x80 slot records */
 extern u8 D_80075CC0[];     /* 0x300 game-state block */
-extern u8 D_80075FC0[];     /* 0x80 checksum block */
-extern u32 D_80076040;
-extern u8 D_80076044[];     /* 0x28-byte record per port */
-extern s32 D_80076094[];
-extern char D_80072DFC[];   /* "BASLUS-00726MUSASHI" */
-extern Blk41 D_80072E10[];     /* SJIS title, 41 bytes */
-extern char D_80072E3C[];   /* "*" */
-extern SaveIcon_80063AEC D_80063AEC;     /* icon source: clut @0, frames @0x2C / 0xEC / 0x1AC */
-extern u32 lzss_sectorStagingBuf[];
-
-extern s32 func_80061024(s32, s32 *, s32 *);
-extern void func_8005FD58(s32);
-extern s32 func_8006023C(s32 port, char *name, s32 mode);
-extern void func_80060404(void *buf, s32 off, s32 len);
-extern void func_800603BC(void);
-extern void func_80060AE0(s32 port, char *name, void *buf, s32 off, s32 len);
-extern void guess_ZeroMemory(void *, s32);
-extern void func_80060614(void *buf, s32 off, s32 len);
-extern s32 func_80061114(s32 port, char *name, s32 mode);
-extern s32 func_80061524(s32);
-extern void func_8005FFB4(s32 port);
-extern s32 func_80060D9C(s32 port, char *name, void *a2, void *a3, s32 a4, s32 a5);
-extern u16 func_8002B064(u8 *a0);
-extern u16 func_8002B08C(s32 a0);
-extern u32 func_8002C320(void);
-extern s32 func_8002C3B0(s32 count, DIRENTRY *arr);
 
 s32 func_8002B0B4(s32 sel, s32 idx, u8 *out) {
     s32 kind;
@@ -665,9 +631,6 @@ s32 func_8002B0B4(s32 sel, s32 idx, u8 *out) {
 
 /* The S73 verbatim-asm transcription of SaveLoadRoutine + its four re-emitted jump tables lived
  * here until S75 (cookbook S265 lane; see S434/S447 for the wall history).  Superseded by the C. */
-
-
-extern u8 D_80075AC0[];
 
 u32 func_8002C320(void) {
     u32 result = 0;

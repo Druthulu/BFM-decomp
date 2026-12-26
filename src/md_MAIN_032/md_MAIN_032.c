@@ -1,10 +1,9 @@
 #include "common.h"
 #include "../shared/engine_prelude.h"
+#include "md_MAIN_032.h"
 
-extern s32 guess_AllocRenderWorkRecord(s32 *a0);
 void func_800CAE0C(void) {
 
-    extern s32 D_800CB2D4;
     guess_AllocRenderWorkRecord(&D_800CB2D4);
 }
 
@@ -13,23 +12,11 @@ void func_800CAE0C(void) {
 
 void func_800CAE34(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_800CB29C[])(void);
     a0->unk44.u |= 8;
     D_800CB29C[a0->unk197]();
 }
 
-
-extern void func_800CAEC0(Unkstruct_80126B58 *a0);
 #include "../shared/slot_800CAE08/func_800CAE78__a79b87ee.h"
-
-
-extern M2C_UNK D_800CB26C;
-extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
-extern void func_80146DE8(void *a0, s32 a1, s32 a2, s32 a3);
-extern void guess_SetVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
-extern void func_801655E4(void *a0);
-extern void func_80156648(Unkstruct_80126B58 *a0);
-extern s32 guess_SpawnObject(s32 a0, void *a1, s32 a2, s32 a3, s32 sp5, s32 sp6, s32 sp7, s32 sp8);
 
 void func_800CAEC0(Unkstruct_80126B58 *a0) {
     guess_SetAnimScript((s32 *)a0, (s32)&D_800CB26C);
@@ -44,12 +31,6 @@ void func_800CAEC0(Unkstruct_80126B58 *a0) {
 
 
 void func_800CAF60(Unkstruct_80126B58 *a0) {
-    extern void guess_SetVelocityFromMoveVector(Unkstruct_80126B58 *a0);
-    extern void guess_ApplyVelocity(s32 *a0);
-    extern void guess_AddVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
-    extern void guess_ApplyVertSpeed(Unkstruct_80126B58 *a0);
-    extern s32  func_80161418(void *a0);
-    extern s32  func_80155FD4(Unkstruct_80126B58 *a0, s32 a1);
 
     a0->unk44.u |= 2;
     guess_SetVelocityFromMoveVector((s32)a0);
@@ -63,8 +44,6 @@ void func_800CAF60(Unkstruct_80126B58 *a0) {
 
 
 void func_800CAFD0(Unkstruct_80126B58 *a0) {
-    extern u8 D_8011F9D0[];
-    extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
     s32 i;
     Ent_80164930_80164930 *ptr;
 
@@ -78,14 +57,8 @@ void func_800CAFD0(Unkstruct_80126B58 *a0) {
     a0->unk44.u &= ~2;
 }
 
-
-
-extern void guess_FreeObjectAndSubObject_2(void);
-
 void func_800CB054(Ent_80164930_80164930 *arg0) {
 
-    extern u8 D_80078EC1;
-    extern void (*D_800CB2A8[])(void);
     if (D_80078EC1 == 0x9) {
         u16 v0 = arg0->unk2.u;
         D_800CB2A8[v0]();
@@ -97,15 +70,7 @@ void func_800CB054(Ent_80164930_80164930 *arg0) {
 
 #include "common.h"
 
-
-extern Unkstruct_8001C9D0 *func_8014659C(void);
-extern void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1);
-extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
-extern void guess_NextStep(void *a0);
-extern void guess_FreeObjectAndSubObject_2(void);
-
 void func_800CB0B0(Ent_80164930_80164930 *arg0) {
-    extern u16 D_800CC3C4;
     Unkstruct_8001C9D0 *s0;
     Unkstruct_80126B58 *s2;
     s32 flag;
@@ -132,11 +97,7 @@ void func_800CB0B0(Ent_80164930_80164930 *arg0) {
 
 #include "common.h"
 
-
-extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
-
 void func_800CB188(Ent_80164930_80164930 *arg0) {
-    extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
     Unkstruct_80126B58 *s0;
     Unkstruct_8001C9D0 *s1;
     Unkstruct_8001C9D0 *v0;
@@ -158,8 +119,6 @@ void func_800CB188(Ent_80164930_80164930 *arg0) {
     }
 }
 
-
-extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
 /* guess_FreeObjectAndSubObject_2: zeroes object a0 (0x68 bytes) and its +0x20 sub-object (0x84 bytes when that one's first halfword is 1, else 0x38)
  * Confidence medium, code inference: guess_ClearObjectAndSubObject(a0): p = +0x20; p -> guess_ZeroMemory(p, *p == 1 ? 0x84 : 0x38); guess_ZeroMemory(a0, 0x68); spawn steps call it when allocation fails
  * Names ledger: config/names.tsv guess_FreeObjectAndSubObject_2 */

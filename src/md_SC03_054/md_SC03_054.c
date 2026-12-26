@@ -1,22 +1,5 @@
 #include "common.h"
-
-extern s32 guess_GetStoryProgress(void);
-extern void guess_RequestSound(s32 a0, s32 a1);
-extern void func_80178CBC(Unkstruct_801202A0 *a0, s32 a1);
-extern void func_80029514(s32 a0);
-extern void guess_SetGameFlag(s32 a0, s32 a1);
-extern s32 guess_TestGameFlag(s32 a0);
-extern s32 func_8018766C(s32 a0, s32 a1);
-extern s32 func_800D0F4C(s32 a0);
-
-extern s16 D_801F1480;
-extern s16 D_801F1482;
-extern s32 D_801F10C0;
-extern s32 D_801F10E0;
-extern s32 D_801F10F8;
-extern s32 D_801F1118;
-extern s32 D_801F1138;
-extern s32 D_801F1158;
+#include "md_SC03_054.h"
 
 void func_801EF558(Unkstruct_801202A0 *param_1) {
     s16 step;
@@ -61,32 +44,6 @@ void func_801EF558(Unkstruct_801202A0 *param_1) {
 
 
 INCLUDE_RODATA("asm/md_SC03_054/nonmatchings/md_SC03_054", D_801EF468);
-
-extern s32 func_801789AC(Unkstruct_801202A0 *a0);
-extern s32 func_80178970(s32 a0);
-extern void func_80178D18(s32 a0);
-extern void func_80186890(s32 a0);
-extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-extern s32 func_800D0F8C(s32 a0);
-extern void func_800D0CA0(s32 a0);
-extern s32 func_800D0CE0(void);
-extern s32 func_8001AAA0(s32 a0);
-extern void guess_RequestSound(s32 a0, s32 a1);
-extern void func_80178CBC(Unkstruct_801202A0 *a0, s32 a1);
-extern void func_80029514(s32 a0);
-extern void guess_SetGameFlag(s32 a0, s32 a1);
-extern s32 func_800D0F4C(s32 a0);
-
-extern s16 D_801F1480;
-extern s32 D_801F11D0;
-extern s32 D_801F12A8;
-extern s32 D_801F12C0;
-extern s32 D_801F12E0;
-extern s32 D_801F1300;
-extern s32 D_801F1310;
-extern s32 D_801F1338;
-extern s32 D_801F13C8;
-extern s32 D_801F13F8;
 
 void func_801EF6D8(Unkstruct_801202A0 *a0) {
     s32 t0;
@@ -434,12 +391,6 @@ void func_801EF6D8(Unkstruct_801202A0 *a0) {
     }
 }
 
-
-extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, Unkstruct_801202A0 *a1);
-extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, s32 a1);
-extern s32 D_801EB318;
-extern s32 D_801F1468;
-
 void func_801F0048(Unkstruct_801202A0 *a0) {
     s32 v1;
     s32 v0;
@@ -453,21 +404,12 @@ void func_801F0048(Unkstruct_801202A0 *a0) {
     guess_StartActorSequence(a0, (s32)&D_801F1468);
 }
 
-
-
-
-extern s32 func_8012E544(s32 a0);
-
 void func_801F0098(void) {
     Unkstruct_801202A0 *v0 = (Unkstruct_801202A0 *)func_8012E544(0x11A);
     if (v0 != 0) {
         v0->unkFC.s = 1;
     }
 }
-
-
-extern s32 func_8012E544(s32 a0);
-extern void func_800291A0(s32 a0, s32 a1);
 
 void func_801F00C8(void) {
     Unkstruct_801202A0 *v0 = (Unkstruct_801202A0 *)func_8012E544(0x11A);
@@ -477,11 +419,6 @@ void func_801F00C8(void) {
     }
 }
 
-
-
-
-extern s32 func_8012E544(s32 a0);
-
 void func_801F0104(void) {
     Unkstruct_801202A0 *v0 = (Unkstruct_801202A0 *)func_8012E544(0x11A);
     if (v0 != 0) {
@@ -489,9 +426,6 @@ void func_801F0104(void) {
     }
 }
 
-
-
-extern s16 D_801F1480;
 void func_801F0134(void) {
     D_801F1480 = 1;
 }

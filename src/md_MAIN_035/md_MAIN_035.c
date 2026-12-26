@@ -1,9 +1,8 @@
 #include "common.h"
+#include "md_MAIN_035.h"
 
-extern s32 guess_AllocRenderWorkRecord(s32 *a0);
 void func_800CAE0C(void) {
 
-    extern s32 D_800CB2C8;
     guess_AllocRenderWorkRecord(&D_800CB2C8);
 }
 
@@ -12,7 +11,6 @@ void func_800CAE0C(void) {
 
 void func_800CAE34(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_800CB278[])(void);
     a0->unk44.u |= 8;
     D_800CB278[a0->unk197]();
 }
@@ -30,7 +28,6 @@ void func_800CAE34(Unkstruct_80126B58 *a0) {
 
 void func_800CAEC4(void) {
 
-    extern s32 D_80078EC8;
     D_80078EC8 = 1;
 }
 
@@ -38,16 +35,11 @@ void func_800CAEC4(void) {
 void func_800CAED8(void) {
 }
 
-extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
-extern void func_800CAFBC(s32 a0);
 void func_800CAEE0(s32 *a0) {
     guess_SetState(a0, 35);
     func_800CAFBC(a0);
 }
 
-
-extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
-extern void func_800CAF48(Unkstruct_80126B58 *a0);
 void func_800CAF14(s32 *a0) {
     guess_SetState(a0, 35);
     func_800CAF48(a0);
@@ -58,13 +50,9 @@ void func_800CAF14(s32 *a0) {
 
 void func_800CAF48(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_800CB284[])(void);
     D_800CB284[a0->unk2.u]();
 }
 
-
-extern s32 func_80161104(void);
-extern void func_800CAFBC(s32 a0);
 void func_800CAF84(int param_1)
 {
     if (((int (*)(void))func_80161104)() != 0) {
@@ -72,9 +60,6 @@ void func_800CAF84(int param_1)
     }
 }
 
-
-    extern void func_801655E4(void *a0);
-    extern void guess_NextStep(void *a0);
     void func_800CAFBC(s32 a0) {
         KR_AS(void, func_801655E4)();
         ((void (*)(s32))guess_NextStep)(a0);
@@ -82,14 +67,6 @@ void func_800CAF84(int param_1)
 
 
 void func_800CAFEC(s32 *a0) {
-    extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
-    extern s16 func_80171AB0(Unkstruct_80126B58 *a0, void *a1);
-    extern void guess_SetAnim(Unkstruct_80126B58 *a0, s32 a1);
-    extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s16 a1);
-    extern void func_800CB13C(Unkstruct_80126B58 *param_1);
-    extern void guess_PlaySoundUnlessSkipped(s32 a0);
-    extern void func_801553A8(s32 *a0);
-    extern void guess_NextStep(void *a0);
 
     s16 buf[3];
     s32 *p;
@@ -110,13 +87,6 @@ void func_800CAFEC(s32 *a0) {
     ((void (*)(s32))guess_NextStep)((s32)a0);
 }
 
-
-extern void func_800CB1F8(Unkstruct_80126B58 *a0);
-extern void func_800CB13C(Unkstruct_80126B58 *param_1);
-extern void func_801599A4(Unkstruct_80126B58 *a0);
-extern void func_80159B3C(void *a0);
-extern s32 func_80161208(void *a0);
-
 void func_800CB080(Unkstruct_80126B58 *arg0) {
     if (arg0->unkB8.u & 0x4000) {
         ((void (*)(void))func_800CB1F8)();
@@ -132,9 +102,6 @@ void func_800CB080(Unkstruct_80126B58 *arg0) {
     }
 }
 
-
-extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s16 a1);
-extern void func_800CB1F8(Unkstruct_80126B58 *a0);
 void func_800CB108(s32 *a0) {
     guess_SetTexAnim(a0, 17);
     func_800CB1F8(a0);
@@ -145,11 +112,8 @@ void func_800CB108(s32 *a0) {
 // @class: other
 // @unstuck(P36): none — MATCH (proxy gate)
 
-extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
-
 void func_800CB13C(Unkstruct_80126B58 *param_1) {
 
-    extern s8 D_800CB290[];
     s32 iVar1;
     Unkstruct_801202A0 *iVar2;
 
@@ -172,11 +136,6 @@ void func_800CB13C(Unkstruct_80126B58 *param_1) {
 
 
 void func_800CB1F8(Unkstruct_80126B58 *a0) {
-
-    extern void func_8014C1A0(Unkstruct_80126B58 *arg0, s32 arg1);
-    extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
-    extern u16 guess_RollActorEventValue(u16 a0);
-    extern s32 guess_PostActorEvent(Unkstruct_801202A0 *a0, s32 a1, s32 a2, SVECTOR *a3, s32 a4);
 
     s32 iVar1;
     u16 uVar2;

@@ -1,11 +1,10 @@
 #include "common.h"
+#include "md_MAIN_001.h"
 
 
 
 void func_800CEDFC(void) {
 
-    extern u16 D_800B99E4;
-    extern void (*D_800CF450[])(void);
     u32 v1;
     v1 = D_800B99E4;
     if (v1 < 8) {
@@ -16,25 +15,7 @@ void func_800CEDFC(void) {
 
 #include "common.h"
 
-extern u8 D_800B9A11;
-extern s32 D_800B9A18;
-extern u16 D_800B99E8;
-extern s32 D_800D3ABC;
-extern s32 D_800D3C0C;
 extern s32 D_800D3C10;
-
-extern void func_8001C044(void);
-extern void func_80015310(void);
-extern void func_800146B0(s32 a0);
-extern void func_80059658(s32 a0);
-extern s32 VSync(s32 a0);
-extern void func_800167B8(s32 a0);
-extern s32 guess_AllocRenderWorkRecord(s32 *a0);
-extern void func_800116E0(void);
-extern s32 func_8001BFE8(void);
-extern void func_80011928(s32 a0);
-extern s32 func_8001BFF8(void);
-extern void func_800118AC(void);
 
 void func_800CEE40(void) {
     D_800B9A11 = 1;
@@ -61,8 +42,6 @@ void func_800CEE40(void) {
 
 
 extern s32 D_800D3C10;
-extern void func_800118AC(void);
-extern void func_800CF290(void);
 
 void func_800CEF04(void) {
     D_800D3C10 += 0x10;
@@ -75,9 +54,6 @@ void func_800CEF04(void) {
 
 
 void func_800CEF54(void) {
-    extern u16 D_800B99EE;
-    extern void func_800CF290(void);
-    extern void func_800118AC(void);
 
     func_800CF290();
     D_800B99EE = D_800B99EE + 1;
@@ -88,8 +64,6 @@ void func_800CEF54(void) {
 
 
 extern s32 D_800D3C10;
-extern void func_800118AC(void);
-extern void func_800CF290(void);
 
 void func_800CEFA8(void) {
     D_800D3C10 -= 4;
@@ -102,10 +76,6 @@ void func_800CEFA8(void) {
 
 
 void func_800CEFF4(void) {
-    extern void func_800CF180(void);
-    extern void func_800CF114(void);
-    extern s32 func_800167F0(s32 arg0);
-    extern void func_800118AC(void);
 
     func_800CF180();
     func_800CF114();
@@ -116,13 +86,6 @@ void func_800CEFF4(void) {
 
 
 void func_800CF038(void) {
-    extern void func_800CF180(void);
-    extern void func_800CF114(void);
-    extern u16 D_800B99E8;
-    extern s32 func_800149E0(s32 a0);
-    extern s32 D_800D3C0C;
-    extern void func_800167B8(s32 a0);
-    extern void func_800118AC(void);
     s32 temp;
 
     func_800CF180();
@@ -139,11 +102,6 @@ void func_800CF038(void) {
 
 
 void func_800CF0C4(void) {
-    extern void func_800CF180(void);
-    extern s32 func_800167F0(s32 arg);
-    extern void func_800146B0(s32 arg);
-    extern u16 D_800B99E6;
-    extern s32 D_800B9A18;
 
     func_800CF180();
     if (func_800167F0(4) & 0xFFFF) {
@@ -152,14 +110,6 @@ void func_800CF0C4(void) {
         D_800B9A18 = 2;
     }
 }
-
-
-extern s32 guess_RequestResourceLoad(s32 arg0, s32 arg1, void *arg2, s32 arg3, s32 *arg4);
-extern s32 D_800D3C0C;
-extern s32 guess_g_CdReadList; // Names ledger: config/names.tsv guess_g_CdReadList
-extern s32 *guess_g_CdReadListDest; // Names ledger: config/names.tsv guess_g_CdReadListDest
-extern s32 D_800A2E20;
-extern u8 D_800AE840[];
 
 void func_800CF114(void) {
     if (D_800D3C0C == 0) {
@@ -175,10 +125,6 @@ void func_800CF114(void) {
 
 void func_800CF180(void)
 {
-    extern u16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-    extern u8 D_800CF3F0[];
-    extern u8 D_800CF420[];
-    extern u8 D_800AA60C[];
 
     register u32 m24 __asm__("$8");  // !FAKE: pin $8 — NEEDED DIFFERS (P36 rung B tus9) wall:lreg-priority
     register u32 mFF __asm__("$7");  // !FAKE: pin $7 — NEEDED DIFFERS (P36 rung B tus9) wall:lreg-priority
@@ -226,11 +172,7 @@ void func_800CF180(void)
 extern s32 D_800D3C10;
 
 void func_800CF290(void) {
-    extern u16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-    extern u8 D_800D3AEC[];
-    extern u8 D_800D3B1C[];
     extern u8 D_800D3C10_b __asm__("D_800D3C10");
-    extern u8 D_800AA60C[];
 
     s32 n = guess_g_DoubleBufferIndex;
     Sprt24 *p0;

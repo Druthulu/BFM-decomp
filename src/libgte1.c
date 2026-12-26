@@ -1,4 +1,5 @@
 #include "common.h"
+#include "main.h"
 
 /* rsin: PsyQ libgte: sine of a 12-bit angle (0x1000 = one turn) in 1.12 fixed point
  * Cited, library symbol: linked PsyQ symbol at this address (build/us/SLUS_007.26.map)

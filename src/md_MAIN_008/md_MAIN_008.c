@@ -1,23 +1,12 @@
 #include "common.h"
 
 #include "common.h"
-
-extern void func_800CEF50(void);
-extern u16 D_800B99E4;
-extern void (*D_800CF0FC[])(void);
+#include "md_MAIN_008.h"
 
 void func_800CEDFC(void) {
     func_800CEF50();
     D_800CF0FC[D_800B99E4]();
 }
-
-
-extern void func_8001C044(void);
-extern void func_80015310(void);
-extern u8 D_800B9A11;
-extern s32 D_800CF13C;
-extern void func_800167B8(s32);
-extern void func_800118AC(void);
 
 void func_800CEE44(void) {
     func_8001C044();
@@ -33,12 +22,6 @@ void func_800CEE44(void) {
 #include "../shared/resident/cls_657b2304ac49.h"
 #undef SHARED_FN
 
-
-extern s32 D_800CF13C;
-extern s32 func_800149E0(s32);
-extern void func_800167B8(s32);
-extern void func_800118AC(void);
-
 void func_800CEEC0(void) {
     s32 ret = func_800149E0(0);
     D_800CF13C++;
@@ -48,10 +31,6 @@ void func_800CEEC0(void) {
     }
 }
 
-
-extern s32 func_800167F0(s32 a0);
-extern void func_80011818(s32 arg0);
-
 void func_800CEF1C(void) {
     if (func_800167F0(4) & 0xFFFF) {
         func_80011818(12);
@@ -60,36 +39,6 @@ void func_800CEF1C(void) {
 
 
 void func_800CEF50(void) {
-    extern u8 D_800CF10C[3];
-    extern u8 D_800CF10F;
-    extern u32 D_800CF110;
-    extern u8 D_800CF114;
-    extern u8 D_800CF115;
-    extern u8 D_800CF116;
-    extern u8 D_800CF117;
-    extern s16 D_800CF118;
-    extern s16 D_800CF11A;
-    extern u8 D_800CF11C;
-    extern u8 D_800CF11D;
-    extern u16 D_800CF11E;
-    extern u16 D_800CF120;
-    extern u16 D_800CF122;
-    extern u8 D_800CF124[3];
-    extern u8 D_800CF127;
-    extern u32 D_800CF128;
-    extern u8 D_800CF12C;
-    extern u8 D_800CF12D;
-    extern u8 D_800CF12E;
-    extern u8 D_800CF12F;
-    extern u16 D_800CF130;
-    extern s16 D_800CF132;
-    extern u8 D_800CF134;
-    extern u8 D_800CF135;
-    extern u16 D_800CF136;
-    extern u16 D_800CF138;
-    extern u16 D_800CF13A;
-    extern u16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-    extern u8 D_800AA60C[];
 
     register s32 v __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B tus9) wall:sched1-order
     register s32 c __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B tus9) wall:sched1-order

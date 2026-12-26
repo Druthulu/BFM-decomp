@@ -1,13 +1,10 @@
 #include "common.h"
+#include "md_MAIN_047.h"
 
 void func_800CCB20(void) {
 }
 
 #include "common.h"
-
-extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32 a0, void *a1, s32 a2, s32 a3);
-extern void func_801599A4(Unkstruct_80126B58 *a0);
-extern void func_80159B3C(void *a0);
 
 void func_800CCB28(Unkstruct_80126B58 *a0) {
     Unkstruct_80126B58 *s0 = a0;
@@ -33,7 +30,6 @@ s32 func_800CCB78(Unkstruct_80126B58 *a0)
 
 void func_800CCB84(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_800CD6C8[])(void);
     D_800CD6C8[a0->unk2.u]();
 }
 
@@ -48,13 +44,6 @@ void func_800CCB84(Unkstruct_80126B58 *a0) {
 
 s32 func_800CCBC0(void)
 {
-
-    extern Blk20 D_800AE620;
-    extern u8 D_800CD6E0[];
-    extern u8 D_800CD6E1;
-    extern u8 D_800CD6E2;
-    extern u8 D_800CD6E3;
-    extern void guess_AddPolyG4(void *a0, void *a1);
 
     Src_80016C28 prim;
     Blk20 blk;
@@ -124,13 +113,6 @@ s32 func_800CCDE8(param_1, param_2, param_3, param_4)
     s16 param_3;
     s16 param_4;
 {
-    extern u8 D_800CD6E0[];
-    extern void guess_GetPlayerFramePointsB(s32 a0, s32 a1);
-    extern void func_80165FA4(Unkstruct_80126B58 *a0, s32 a1, s32 a2);
-    extern void guess_ObjRotTransSV(Unkstruct_80126B58 *a0);
-    extern void RotTransSV(void *a0, void *a1, void *a2);
-    extern s32 VectorNormalSS(void *a0, void *a1);
-
 
     Trail_md_MAIN_047_800CCDE8 *p = (Trail_md_MAIN_047_800CCDE8 *)D_800CD6E0;
     s32 node = param_1->unk34.val;
@@ -227,13 +209,6 @@ s32 func_800CCDE8(param_1, param_2, param_3, param_4)
 
 
 void func_800CD314(void *arg0) {
-    extern MATRIX D_8011F75C[];
-    extern Unkstruct_800B5BD8 *volatile D_8011F758;
-    extern u8 D_800CD7A4;
-    extern void guess_PlaySoundUnlessSkipped(s32 a0);
-    extern void guess_BuildCircle12Points(void *a0, u16 a1);
-    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-
 
     register Unkstruct_8011D030 *s0 __asm__("$16");  // !FAKE: pin $16 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-priority
     s32 t;
@@ -277,7 +252,6 @@ void func_800CD314(void *arg0) {
 
 void func_800CD458(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_800CD6D0[])(void);
     D_800CD6D0[a0->unk2.u]();
 }
 
@@ -286,16 +260,11 @@ void func_800CD458(Unkstruct_80126B58 *a0) {
 
 void func_800CD494(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_800CD6D8[])(void);
     D_800CD6D8[a0->unk2.u]();
 }
 
 
 void func_800CD4D0(Unkstruct_8011D030 *arg0) {
-    extern s32 guess_g_SmallObjectPool; // Names ledger: config/names.tsv guess_g_SmallObjectPool
-    extern u8 D_800CD6E0[];
-    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-    extern void guess_ZeroMemory(void *a0, s32 a1);
 
     unsigned short *p;
     short i;
@@ -322,9 +291,6 @@ void func_800CD4D0(Unkstruct_8011D030 *arg0) {
 
 
 void func_800CD58C(Unkstruct_8011D030 *arg0) {
-    extern u8 D_800CD6E0[];
-    extern void guess_ZeroMemory(void *a0, s32 a1);
-    extern s32 func_800CCBC0(void);
 
     if (arg0->unk2C.val.s != 0) {
         func_800CCDE8(arg0, 1, 0x37);
@@ -338,16 +304,6 @@ void func_800CD58C(Unkstruct_8011D030 *arg0) {
 
 
 void func_800CD5F8(Unkstruct_8011D030 *arg0) {
-    extern void *guess_AllocSpriteObject(void);
-    extern void func_8001CD50(Unkstruct_800B5BD8 *a0, s32 a1);
-    extern void func_800CD314(void *a0);
-    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-    extern u8 D_800CD7A4;
-    extern u8 D_800CD7A5;
-    extern u8 D_800CD7A6;
-    extern u8 D_800CD7A8;
-    extern u8 D_800CD7A9;
-    extern u8 D_800CD7AA;
 
     Unkstruct_800B5BD8 *s1;
     Poly12Obj *s0;
