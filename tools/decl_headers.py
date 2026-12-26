@@ -1161,6 +1161,14 @@ def guard(plan, texts, was, allow=None, say=print):
         raise SystemExit("decl_headers: stopped, nothing written:\n  " + "\n  ".join(stop))
 
 
+def without_line_directives(tree):
+    """Blanks the `#line` directives of a scratch tree's src/: Trial finds a declaration by cpp's line numbers, cc1's assembly does not hold them."""
+    for p in (tree / "src").rglob("*.[ch]"):
+        raw = p.read_bytes()
+        if b"#line" in raw:
+            p.write_bytes(re.sub(rb"(?m)^[ \t]*#line\b.*$", b"", raw))
+
+
 def run_apply(w, wanted, work, retry=False, say=print, allow=None):
     """Plan, edit a scratch tree, judge, refuse, again until every touched TU is HEAD's. ({file: new text}, ledger, report dict)."""
     t0 = time.time()
@@ -1171,6 +1179,7 @@ def run_apply(w, wanted, work, retry=False, say=print, allow=None):
     base, new = work / "base", work / "new"
     w.base_tree(base)
     w.base_tree(new)
+    without_line_directives(base)
     judge = Judge(w, base)
     plan = Plan(w, wanted, ledger)
     judge.load(plan.D)
@@ -2195,6 +2204,12 @@ def selftest():
               files={LOCAL: lambda x: row("ov_T1", "z.c", "include")(row("ov_T1", "d.c", "include")(x))})
         t, led2, _ = go(root, every, 14)
         ok("a second run with refused files changes nothing", not t and led2 == led, (sorted(t), led2))
+        # a `#line` left in a file does not lead the judge to other lines
+        root, LB = tmp / "l", "src/ov_T1/b.c"
+        put(root, {**FIXTURE, LB: FIXTURE[LB].replace("\ns32 func_80120200", '\n#line 3 "src/ov_T1/b.c"\ns32 func_80120200')})
+        t, led, _ = go(root, one, 20)
+        ok("#line directives do not mislead the judge", {k: v[0] for k, v in led.items()} == {("ov_T1", "D_80200010", "data"): "compile",
+           ("ov_T1", "func_80200100", "func"): "asm", ("ov_T1", "func_80200200", "func"): "def-conflict"} and '#line 3 "src' in t[LB], led)
         # a shared body loses its externs when every includer has a header, and keeps them when one of them refused it
         own = '#include "common.h"\n' + "typedef struct { s32 z; } Eng;\n" + '#include "../shared/ov/body.h"\n'
         for i, (text, gone) in enumerate(((own.replace("Eng", "Mine"), True), (own, False))):
