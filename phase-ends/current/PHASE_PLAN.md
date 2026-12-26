@@ -269,3 +269,4 @@ Approved: 2026-12-02   Planner: claude-opus-5-5/medium   Plan-hash: 37c4e053df91
 - 2026-12-26 router: T41 queued -> next
 - 2026-12-26 router: T38 review (developer 2026-12-26: plain fields, one shared actor struct): T41 lands the sign patch before T39 and T40. T23-T30: actor fields are plain, spell p->unk2, with (s16) or (u16) on a read that needs the other sign, add no sign union to a record before the plain type failed twice, handlers take Unkstruct_801202A0, no type per kind. T23 now waits for T40 only
 - 2026-12-26 router: T38 next -> done
+- 2026-12-26 router: T30: replace two shared spellings T35 left that read worse than before, if the bytes allow: OtPair_800A651C D_800A651C[] back to the PsyQ type GsOT (ov_SC06_025, ov_SC06_027 and their siblings), and the end of guess_g_ObjectTable spelled as the address of guess_g_BoxHitCenterX (ov_SC07_006 and its siblings). Listed in phase-ends/current/tasks/T35.md
