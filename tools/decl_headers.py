@@ -194,6 +194,11 @@ NOTE = re.compile(r"""\bTUs?\b | § | :\d | \bL\d{3} | K&R | INCLUDE_ASM | \bS\d
     | ^(?:was|live|shadow|case\ 0x\w+|set\ to)\b | ^==?\ \S+\ [+-]\ \w+$ | ^[\w.]+$""", re.X | re.I)
 
 
+# The mark of a byte-proven call through an empty parameter list. argcheck and type_census count such a `()` line apart from the lies, in a
+# header too, so it stays on it (3.45 T34.c3), without the task that wrote it.
+KR_MARK = re.compile(r"// K&R: [\d/]+ of \d+ args")
+
+
 @functools.lru_cache(maxsize=None)
 def object_comment(cm):
     """A declaration's trailing comment as its header line carries it: "" unless it tells a reader what the object is."""
@@ -556,10 +561,14 @@ class Plan:
         return r and r[0]
 
     def _line(self, k, got, addr, comments):
-        c = collections.Counter()
+        c, kr = collections.Counter(), collections.Counter()
         for x in comments:
             for t, n in x:
                 c[object_comment(t)] += n
+                if m := KR_MARK.match(t):
+                    kr[m[0]] += n
+        if kr and got[0][0] == "f" and got[0][1] is None:              # `()`: its mark says more than any other comment
+            c = kr
         c.pop("", None)
         cm = min(c, key=lambda t: (-c[t], t)) if c else ""
         return Line((addr is None, addr or 0, k[0]), k[0], k[1], got[0], got[1], got[2], cm, got[3])
@@ -1768,17 +1777,20 @@ def remap_row(row, lines, files, count, lost):
             if gone or (heads and ci == 0):                                # a key never changes its file
                 lost.append((m[0] if spelled else f"{here}{'' if m[0][0] == ':' else ' '}{m[0]}", "its line is gone, no header declares it" if gone else "a key's line went to a header"))
                 continue
+            stays = kept[0] is not None                                    # the first line, the one a gate checks, is still in the file
             if heads:
                 kept = [x for x in kept if x and x[0].isdigit()]
                 kept = [y for x in kept for y in (",", x)][1:]
             new = "".join(kept)
-            to = ", ".join(f"{h}:{','.join(str(n) for g, n in heads if g == h)}" for h in dict.fromkeys(h for h, _ in heads))
+            # struct_twins --gate checks the first line of every `path:line`: only what was one may come out as one (3.45 T34.c3)
+            at = lambda h, i: ":" if spelled and not i and not stays else " lines "
+            to = ", ".join(f"{h}{at(h, i)}{','.join(str(n) for g, n in heads if g == h)}" for i, h in enumerate(dict.fromkeys(h for h, _ in heads)))
             if new:
-                new = f"{spelled}:{new}" if spelled else f"{here}:{new}" if m["bare"] and wrote != here else f":{new}" if m["bare"] else m[0].split(" ")[0] + " " + new
+                new = f"{spelled}{':' if stays else ' lines '}{new}" if spelled else f"{here} lines {new}" if m["bare"] and wrote != here else f":{new}" if m["bare"] else m[0].split(" ")[0] + " " + new
                 wrote = here
             elif to:
                 wrote = None
-            new = ", ".join(x for x in (to, new) if x)
+            new = ", ".join(x for x in ((new, to) if spelled and stays else (to, new)) if x)
             count["to a header"] += bool(heads)
             count["shortened"] += bool(short)
             count["moved"] += new != m[0] and not heads
@@ -2068,6 +2080,10 @@ def selftest():
                                          "/* defined */", "/* CdFlush          */", "/* :1193 */", "// K&R: 0/2 of 2 args", "/* lhu */", "/* 0x800747A0 */"))):
         ok("a header line's comment", object_comment(cm) == (cm if want is None else want), (cm, object_comment(cm)))
     decls = lambda t: {k[0]: D.render(v[1]) for k, v in header_lines(t).items()}
+    kr = [collections.Counter({"// K&R: 0/2 of 2 args (P37 rung D t4_D1)": 1, "/* matrix pool end */": 5})]
+    for ps, want in ((None, "// K&R: 0/2 of 2 args"), ([], "/* matrix pool end */")):
+        tree = ("f", ps, ("b", "void", ""))
+        ok("a `()` header line keeps its K&R mark, a prototype has none", Plan._line(None, ("f", "func"), (tree, tree, False, 0), 1, [[*kr[0].items()]]).comment == want)
     try:
         root = tmp / "t"
         for f, t in FIXTURE.items():
@@ -2244,7 +2260,7 @@ def selftest():
         put(rm, {F: '#include "common.h"\nextern s32 D_1;\nextern s32 D_2;\nextern s32 D_3;\n\nvoid f(void) {\n    D_1 = 0;\n    D_2 = 1;\n}\nend\n', Q: "a\nb\n",
                  "config/x.tsv": "\n".join((
                      f"K@{F}:6\t{F}:7-8 f; :10, then (jr_8.c:9) and src/ov_T1/../shared/ov/q.h:2; {F}:8 (lines 8-9)", f"D_2\t{F}:2-3,8 b; :9", f"r\t{F}:2-7 {F}:4-6",
-                     f"D_3\t{F}:4", "n\ttools/a.c:7 :7 rekeyed :7 -> :8 " + F, "")), RESTRUCT: json.dumps(dict(kept, sites=[])) + "\n" + json.dumps(kept) + "\n"})
+                     f"D_3\t{F}:4", "n\ttools/a.c:7 :7 rekeyed :7 -> :8 " + F, f"q\t{F} lines 2 b, :7; {F}:7,2", "")), RESTRUCT: json.dumps(dict(kept, sites=[])) + "\n" + json.dumps(kept) + "\n"})
         gitr("init", "-q"), gitr("add", "-A"), gitr("commit", "-q", "-m", "x")
         ok("remap: nothing changed", run_remap(rm, True, hush) == 0)
         put(rm, {F: '#include "common.h"\n#include "ov_T1.h"\n\nvoid f(void) {\n    D_1 = 0;\n    D_2 = 1;\n}\nend\n', Q: "new\na\nb\n",
@@ -2256,7 +2272,8 @@ def selftest():
            [x for x in out if "not carried:" in x] == [f"  not carried: config/x.tsv:4 | D_3 | {F}:4 | its line is gone, no header declares it"], out)
         got = read(rm, "config/x.tsv").split("\n")
         for i, want in enumerate((f"K@{F}:4\t{F}:5-6 f; :8, then (jr_8.c:7) and src/ov_T1/../shared/ov/q.h:3; {F}:6 (lines 6-7)",
-                                  f"D_2\t{GAME}:1, src/ov_T1/ov_T1.h:2, {F}:6 b; :7", f"r\t{F}:4-5 {F}:4", f"D_3\t{F}:4", "n\ttools/a.c:7 :7 rekeyed :7 -> :8 " + F)):
+                                  f"D_2\t{GAME}:1, src/ov_T1/ov_T1.h lines 2, {F} lines 6 b; :7", f"r\t{F}:4-5 {F}:4", f"D_3\t{F}:4", "n\ttools/a.c:7 :7 rekeyed :7 -> :8 " + F,
+                                  f"q\t{F} {GAME} lines 1 b, {F} lines 5; {F}:5, {GAME} lines 1")):   # prose stays prose
             ok("remap: a row's cites", got[i] == want, (got[i], want))
         led = [json.loads(x) for x in read(rm, RESTRUCT).splitlines()]
         ok("remap: the latest kept row again, its lines moved", len(led) == 3 and [e["line"] for e in led[-1]["sites"]] == [6, 8] and led[-1]["verdict"] == "KEPT", led[2:])
