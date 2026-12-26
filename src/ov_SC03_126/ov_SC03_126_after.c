@@ -1,5 +1,6 @@
 #include "common.h"
 #include "../shared/engine_prelude.h"
+#include "ov_SC03_126.h"
 
 
 /* func_801457A4 (@0x801457A4) is an -O0 function; its definition lives in ov_SC03_126_o0b.c (the -O0
@@ -12,19 +13,6 @@
 // @class: schedule
 // @unstuck(P36): none — MATCH (else-if >= ladder + §5a cross-jump barrier in the first D_801817B0 block defeats the tail-merge of the two identical D_801817B0 loads; barrier emits zero bytes, load-bearing)
 
-extern s32 guess_GetStoryProgress(void);
-extern void func_800D185C(Blob36 *a0);
-extern void func_80145B24(void);
-
-extern u8 D_801817B0;
-extern u8 D_80181720;
-extern u8 D_801816FC;
-extern u8 D_801816D8;
-extern u8 D_8018178C;
-extern u8 D_80181768;
-extern u8 D_80181744;
-extern u8 D_801816B4;
-
 #include "../shared/ov/func_80145934__2d4ffe49.h"
 
 
@@ -32,19 +20,6 @@ extern u8 D_801816B4;
 
 // @class: other
 // @unstuck(P36): none — MATCH (62 ins). Sibling func_80145934 (byte-matched, same shape) is the template. Tail is default-then-conditional-override (matches asm .L80145AEC), and a §5a cross-jump barrier prevents the two identical D_80181840 loads (>=0x6A4 and >=0x384) from being tail-merged.
-
-extern s32 guess_GetStoryProgress(void);
-extern void func_800D185C(Blob36 *a0);
-extern void func_80145B24(void);
-
-extern u8 D_80181840;
-extern u8 D_80181720;
-extern u8 D_801816FC;
-extern u8 D_801816D8;
-extern u8 D_8018181C;
-extern u8 D_801817F8;
-extern u8 D_801816B4;
-extern u8 D_801817D4;
 
 #include "../shared/ov/func_80145A2C__77dd1dae.h"
 
@@ -69,13 +44,6 @@ extern u8 D_801817D4;
 // @unstuck(P36): branch layout — 3-way dispatch on param_1; trying switch form
 
 extern s32 guess_TestGameFlag(s32 arg);
-extern void guess_MoveImageList(s32 a0);
-
-extern unsigned char D_80180C38[];
-extern unsigned char D_80180C68[];
-extern unsigned char D_80180CB8[];
-extern unsigned char D_80180CE8[];
-extern unsigned char D_80180D18[];
 
 #include "../shared/ov/func_80145EE8__3ffe524b.h"
 
@@ -83,11 +51,6 @@ extern unsigned char D_80180D18[];
 #include "../shared/ov/func_80146014.h"
 
 #include "../shared/ov/func_80146074.h"
-
-
-extern s32 func_80146128(void);
-extern void func_80146360(void);
-extern void func_801463A0(void);
 
 #define SHARED_FN func_8014607C
 #define SHARED_SLOT D_8018E808
@@ -101,8 +64,6 @@ extern void func_801463A0(void);
 
 // @class: struct
 // @unstuck(P36): none — MATCH (fnptr-table idiom: D_80180D68[u8 idx](&arg))
-extern void (*D_80180D68[])(void *);
-extern u8 D_80126BA4;
 
 #include "../shared/ov/func_80146360__a68491b7.h"
 
@@ -148,14 +109,11 @@ extern u8 D_80126BA4;
 
 #include "../shared/ov/func_801469C8.h"
 
-extern s32 func_80146AFC(D_87298 *arg0);
 Unkstruct_8011D030 *aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s32 a6) __asm__("guess_SpawnSmallObject");
 #include "../shared/ov/func_80146A6C.h"
 
 
 #include "../shared/ov/func_80146AB4.h"
-
-extern s32 func_80146B9C(D_87298 *arg0);
 
 /* func_80146AFC — ASCENDING twin of the byte-proven DEFINE_func_80146B9C()
  * in src/shared/engine_core.h (cookbook §71: find the already-matched sibling first).
@@ -402,8 +360,6 @@ extern s32 func_80146B9C(D_87298 *arg0);
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (71 ins). switch binary-tree; s1 angle = pin-source-of-copy ($5 temp + retie); 2nd-block double-load + 0x80-clobber via $v1/$v0/$a0 pins + lazy hi-pin reusing dead c80 reg
 
-extern s32 ratan2(s32 a0, s32 a1);
-
 #include "../shared/ov/func_80148AFC__4d5b7f00.h"
 
 
@@ -452,13 +408,9 @@ extern s32 ratan2(s32 a0, s32 a1);
 
 // @class: schedule
 // @unstuck(P36): none — MATCH (68 ins)
-extern s32 ratan2(s32 a0, s32 a1);
 
 #include "../shared/ov/func_80148D44__77296bf7.h"
 
-
-
-extern s32 ratan2(s32, s32);
 /* derived from asm: lui/addu/lw %lo(D_80180DF0) indexed by (u16>>12)*4, then jalr, the handler taking the angle in $a0 as its first argument (P36 S103 agent c12: the missing copy was that argument);
  * the result is sign-extended from 16 bits => the table's functions return s16. */
 
@@ -622,7 +574,6 @@ extern s32 ratan2(s32, s32);
 
 #include "../shared/ov/func_80149D9C.h"
 
-extern s32 func_80149F2C(Unkstruct_80126B58 *a0, Unkstruct_801202A0 *a1);
 #include "../shared/ov/func_80149DD8.h"
 
 #include "../shared/ov/func_80149E94.h"
@@ -634,9 +585,6 @@ extern s32 func_80149F2C(Unkstruct_80126B58 *a0, Unkstruct_801202A0 *a1);
 
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (38 ins)
-extern s32 D_80180E30[];
-extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
-extern s16 currentLocationId;
 
 #include "../shared/ov/func_80149FB0__8c634086.h"
 
@@ -846,11 +794,6 @@ extern s16 currentLocationId;
 
 #include "../shared/ov/func_8014C168.h"
 
-
-
-extern void func_8014C1C8(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2);
-extern u8 D_80180EB8[];
-
 #include "../shared/ov/func_8014C1A0__6684567d.h"
 
 
@@ -882,10 +825,6 @@ s32 aF8014C4AC(Unkstruct_801202A0 *a0, s32 a1, s32 a2, SVECTOR *a3, s32 a4) __as
 
 
 #include "../shared/ov/func_8014C59C.h"
-
-
-extern u8 D_80180EC0;
-extern s32 func_8014C5FC(Unkstruct_80126B58 *a0, Unkstruct_801202A0 *a1, SVECTOR *a2);
 
 #include "../shared/ov/func_8014C5D0__d1a15967.h"
 
@@ -982,9 +921,6 @@ extern s32 func_8014C5FC(Unkstruct_80126B58 *a0, Unkstruct_801202A0 *a1, SVECTOR
 
 #include "../shared/ov/func_8014CC28.h"
 
-
-extern s32 func_8014CD0C(Unkstruct_80126B58 *a0);
-
 #define SHARED_FN func_8014CCB4
 #define SHARED_SLOT D_8018E810
 #include "../shared/ov/func_8014CCB4.h"
@@ -997,10 +933,6 @@ extern s32 func_8014CD0C(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_8014CD80.h"
 
 #include "../shared/ov/func_8014CF04.h"
-
-
-
-extern s32 func_8014D0A4(Unkstruct_80126B58 *a0);
 
 #define SHARED_FN func_8014D04C
 #define SHARED_SLOT D_8018E810
@@ -1018,10 +950,6 @@ extern s32 func_8014D0A4(Unkstruct_80126B58 *a0);
 
 #include "../shared/ov/func_8014D2A0.h"
 
-
-
-extern s32 func_8014D438(Unkstruct_80126B58 *a0);
-
 #define SHARED_FN func_8014D3E0
 #define SHARED_SLOT D_8018E810
 #include "../shared/ov/func_8014D3E0.h"
@@ -1036,10 +964,6 @@ extern s32 func_8014D438(Unkstruct_80126B58 *a0);
 
 #include "../shared/ov/func_8014D610.h"
 
-
-
-extern s32 func_8014D790(Unkstruct_80126B58 *a0);
-
 #define SHARED_FN func_8014D738
 #define SHARED_SLOT D_8018E810
 #include "../shared/ov/func_8014D738.h"
@@ -1048,8 +972,6 @@ extern s32 func_8014D790(Unkstruct_80126B58 *a0);
 
 
 #include "../shared/ov/func_8014D790.h"
-
-extern void func_8012AAAC(Unkstruct_801202A0 *arg0);
 
 // @class: schedule
 // @unstuck(P36): none — MATCH (304/304), symcheck SYMS-OK 12/12, and the whole-TU cc1 stage now compiles CLEAN
@@ -1138,23 +1060,8 @@ extern void func_8012AAAC(Unkstruct_801202A0 *arg0);
 // func_8014D820, so that macro in engine_core.h needs the §85 return-axis widen
 // (already applied). With the `Ent` collision gone the TU's cc1 stage is clean.
 
-
-
-
-
-
-
-
-
-
-extern s16 currentLocationId;
-extern s32 ratan2(s32 a0, s32 a1);
-extern s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3);
 extern s32 func_80012A60(s32 a0, s32 a1);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
-extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);
-extern s32 func_8014DCE0(Unkstruct_801202A0 *arg0, s32 arg1, s32 arg2);
-extern s32 func_80133784(s32 a0, SVECTOR *a1, SVECTOR *a2);
 #include "../shared/ov/func_8014D820__ce76d008.h"
 
 
@@ -1162,10 +1069,6 @@ extern s32 func_80133784(s32 a0, SVECTOR *a1, SVECTOR *a2);
 
 
 #include "../shared/ov/func_8014DD8C.h"
-
-
-
-extern s32 func_8014DF94(Unkstruct_80126B58 *arg0);
 
 #define SHARED_FN func_8014DF3C
 #define SHARED_SLOT D_8018E810
@@ -1179,9 +1082,6 @@ extern s32 func_8014DF94(Unkstruct_80126B58 *arg0);
 #include "../shared/ov/func_8014E048.h"
 
 #include "../shared/ov/func_8014E284.h"
-
-
-extern s32 func_8014E48C(Unkstruct_80126B58 *a0);
 
 #define SHARED_FN func_8014E434
 #define SHARED_SLOT D_8018E810
@@ -1226,18 +1126,11 @@ extern s32 func_8014E48C(Unkstruct_80126B58 *a0);
 // The func_80135888 decl below is byte-compatible with the one this TU already carries at
 // ov_SC01_077_after.c:2303, so it is not a second conflict axis.
 
-extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);
-
 /* §37/§124 asm-label alias: the fleet canon declares this `extern void` (engine_core.h:13392,
  * inside DEFINE_func_8014E48C()); the byte-true body must return s32. Aliasing the C name
  * sidesteps the RETURN-axis conflict with no header edit. This line MUST travel with the body. */
-extern s32 func_8014E5B4(Unkstruct_80126B58 *a0, void *a1, void *a2);
 
 #include "../shared/ov/func_8014E5B4.h"
-
-
-
-extern s32 func_8014E6F8(Unkstruct_80126B58 *a0);
 
 #define SHARED_FN func_8014E6A0
 #define SHARED_SLOT D_8018E810
@@ -1274,8 +1167,6 @@ extern s32 func_8014E6F8(Unkstruct_80126B58 *a0);
  * return value through D_8018E810, restores $sp and returns it.
  * Manipulating $sp is not expressible in C; full inline asm (manages its own frame).
  */
-extern s32 func_8014ED80(SubED80 *a0);
-extern int D_8018E810;
 
 #define SHARED_FN func_8014ED28
 #define SHARED_SLOT D_8018E810
@@ -1287,9 +1178,6 @@ extern int D_8018E810;
 #include "../shared/ov/func_8014ED80.h"
 
 #include "../shared/ov/func_8014EE14.h"
-
-
-extern s32 func_8014F24C(Unkstruct_80126B58 *a0);
 
 #define SHARED_FN func_8014F1F4
 #define SHARED_SLOT D_8018E810
@@ -1303,10 +1191,6 @@ extern s32 func_8014F24C(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_8014F2E0.h"
 
 #include "../shared/ov/func_8014F3E8.h"
-
-
-
-extern s32 func_8014F4C0(Unkstruct_80126B58 *arg0);
 
 #define SHARED_FN func_8014F468
 #define SHARED_SLOT D_8018E814
@@ -1331,8 +1215,6 @@ extern s32 func_8014F4C0(Unkstruct_80126B58 *arg0);
  * restores $sp and returns the stored value. Manipulating $sp is not expressible in
  * C; full inline asm (manages its own frame). */
 
-extern int func_8014F74C(Unkstruct_80126B58 *arg0);
-
 #define SHARED_FN func_8014F6F4
 #define SHARED_SLOT D_8018E814
 #include "../shared/ov/func_8014F6F4.h"
@@ -1346,9 +1228,6 @@ extern int func_8014F74C(Unkstruct_80126B58 *arg0);
 
 // @class: other
 // @unstuck(P36): none — MATCH (full inline-asm $sp-switch trampoline w/ 0x40000 guard, jal func_8014FA70, stash D_8018E814; maspsx auto-fills jal delay slot)
-
-extern s32 func_8014FA70(Unkstruct_80126B58 *a0);
-extern s32 D_8018E814;
 
 #define SHARED_FN func_8014FA04
 #define SHARED_SLOT D_8018E814
@@ -1379,9 +1258,6 @@ extern s32 D_8018E814;
 
 #include "../shared/ov/func_8014FC18.h"
 
-
-extern int func_8014FD54(int param_1);
-
 #define SHARED_FN func_8014FCFC
 #define SHARED_SLOT D_8018E810
 #include "../shared/ov/func_8014FCFC.h"
@@ -1411,9 +1287,6 @@ extern int func_8014FD54(int param_1);
 
 #include "../shared/ov/func_80150460.h"
 
-
-extern s32 func_801504D8(u16 *a0);
-
 #define SHARED_FN func_80150480
 #define SHARED_SLOT D_8018E810
 #include "../shared/ov/func_80150480.h"
@@ -1425,7 +1298,6 @@ extern s32 func_801504D8(u16 *a0);
 
 #include "../shared/ov/func_80150528.h"
 
-extern void func_801506A4(s32 arg0, Unkstruct_801202A0 *arg1);
 #include "../shared/ov/func_801505FC.h"
 
 
@@ -1440,24 +1312,11 @@ extern void func_801506A4(s32 arg0, Unkstruct_801202A0 *arg1);
 
 #include "../shared/ov/func_801508B4.h"
 
-extern s32 func_8015094C(Unkstruct_80126B58 *param_1);
 #include "../shared/ov/func_801508F8.h"
 
-
-extern S16 D_8018DE8C;
-extern s32 D_80180EF0;
-extern s32 guess_g_MainCameraRefPointX; // Names ledger: config/names.tsv guess_g_MainCameraRefPointX
-extern s32 guess_g_MainCameraRefPointY; // Names ledger: config/names.tsv guess_g_MainCameraRefPointY
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
-extern s32 func_80021174(s32 a0, s32 a1);
 
 #include "../shared/ov/func_8015094C__8e5120a6.h"
-
-
-
-extern s32 func_8014FA70(Unkstruct_80126B58 *a0);
-extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
-extern s32 D_8018E814;
 
 #define SHARED_FN func_80150A70
 #define SHARED_SLOT D_8018E814
@@ -1574,13 +1433,7 @@ extern s32 D_8018E814;
  * expands that macro (ov_SC01_077_after.c:3910 does).  Cookbook §73 PARAMS axis / §42:
  * keep the canonical (void) signature and read the incoming argument through a $a0 pin.
  * The decl below is reproduced verbatim so this file compiles the real conflict. */
-extern void func_80151664(s32 a0v);
 
-extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
-extern void func_801553C0(Unkstruct_80126B58 *a0);
-extern void guess_ClearHideRequest222(Unkstruct_80126B58 *a0);
-extern void func_801472B4(Unkstruct_80126B58 *a0);
-extern void guess_SetVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_80153C18(void);  /* fleet canon: K&R empty prototype (engine_core.h:75, :1682 defines it (void));
                                  * a prototyped (s32) decl is `conflicting types` in this TU. Arg still
                                  * passes in $a0 under default promotions -> codegen unchanged. */
@@ -1600,14 +1453,12 @@ extern void func_80153C18(void);  /* fleet canon: K&R empty prototype (engine_co
 
 #include "../shared/ov/func_801518D8.h"
 
-extern void func_80151944(void *a0);
 #include "../shared/ov/func_80151924.h"
 
 
 
 void func_80151944(void *a0) {
 
-    extern void (*D_80180F88[])(void);
     D_80180F88[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
@@ -1621,9 +1472,6 @@ void func_80151944(void *a0) {
 #include "../shared/ov/func_80151B98.h"
 
 #include "../shared/ov/func_80151C54.h"
-
-
-extern void (*D_80180F98[])(void);
 
 #define SHARED_FN func_80151D24
 #include "../shared/ov/cls_dd346f9037f4.h"
@@ -1642,31 +1490,13 @@ extern void (*D_80180F98[])(void);
 
 #include "../shared/ov/func_80151FB4.h"
 
-
-extern void (*D_80180FBC[])(void);
-
 #define SHARED_FN func_80152058
 #include "../shared/ov/cls_7e9847e67b8c.h"
 #undef SHARED_FN
 
-
-extern void func_801520DC(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80152094.h"
 
-
-extern void guess_StartPadVibration(void *a0);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void guess_NextStep(void *a0);
-extern void guess_SetMoveVector(Unkstruct_80126B58 *a0, s32 *a1);
-extern s32 func_801472C8(Unkstruct_80126B58 *a0);
-extern void guess_PlaySoundUnlessSkipped(s32 a0);
-extern void guess_ClearTiltVectors(Unkstruct_80126B58 *a0);
-extern void guess_SetVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
-extern void func_80149020(Unkstruct_80126B58 *a0);
-extern void guess_ClearStoodOnActor(Unkstruct_80126B58 *a0);
-extern int func_80151204(Unkstruct_80126B58 *a0, int a1);
-extern u8 guess_g_RumblePatternFade[]; // Names ledger: config/names.tsv guess_g_RumblePatternFade
-extern M2C_UNK D_80180FAC;
 
 #include "../shared/ov/func_801520DC__43573632.h"
 
@@ -1679,40 +1509,18 @@ extern M2C_UNK D_80180FAC;
 
 #include "../shared/ov/func_801522CC.h"
 
-
-
-extern void (*D_80180FD0[])(void);
-
 void func_80152370(void *a0) {
     D_80180FD0[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-
-extern void func_801523F4(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_801523AC.h"
 
 
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (67 ins)
 
-
-extern void guess_SetWaitTimer_2(void *a0, s32 a1);
-extern void guess_StartPadVibration(void *a0);
-extern int func_80151204(Unkstruct_80126B58 *a0, int a1);
 extern s32 func_80012A60(s32 a0, s32 a1);
-extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
-extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
-extern void func_80149020(Unkstruct_80126B58 *a0);
 extern void func_8001382C(s32 a0, void *a1, void *a2);
-extern void guess_SetMoveVector(Unkstruct_80126B58 *a0, s32 *a1);
-extern void guess_SetVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
-extern void guess_PlaySoundUnlessSkipped(s32 arg0);
-extern void guess_NextStep(void *a0);
-
-extern u8 guess_g_RumblePatternFade[]; // Names ledger: config/names.tsv guess_g_RumblePatternFade
-extern M2C_UNK D_800D5880;
-extern s32 D_800D58AC;
-extern u8 D_80180FDC[];
 
 #include "../shared/ov/func_801523F4__af97b7db.h"
 
@@ -1720,9 +1528,6 @@ extern u8 D_80180FDC[];
 #include "../shared/ov/func_80152500.h"
 
 #include "../shared/ov/func_801525F4.h"
-
-
-extern void (*D_80180FEC[])(void);
 
 #define SHARED_FN func_80152698
 #include "../shared/ov/cls_eb48214dd7f3.h"
@@ -1735,29 +1540,9 @@ extern void (*D_80180FEC[])(void);
 
 #include "../shared/ov/func_80152790.h"
 
-
-extern void (*D_80181004[])(void);
-
 #include "../shared/ov/func_8015282C__2a8c4620.h"
 
-
-extern void func_801528B0(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80152868.h"
-
-
-extern void guess_StartPadVibration(void *a0);
-extern void guess_NextStep(void *a0);
-extern void guess_SetMoveVector(Unkstruct_80126B58 *a0, s32 *a1);
-extern void guess_PlaySoundUnlessSkipped(s32 a0);
-extern void guess_ClearTiltVectors(Unkstruct_80126B58 *a0);
-extern void guess_SetVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
-extern void func_80149020(Unkstruct_80126B58 *a0);
-extern void guess_ClearStoodOnActor(Unkstruct_80126B58 *a0);
-extern int func_80151204(Unkstruct_80126B58 *a0, int a1);
-extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
-extern u8 guess_g_RumblePatternFade[]; // Names ledger: config/names.tsv guess_g_RumblePatternFade
-extern M2C_UNK D_800D5880;
-extern M2C_UNK D_80180FF4;
 
 #include "../shared/ov/func_801528B0__474ae4a5.h"
 
@@ -1769,9 +1554,6 @@ extern M2C_UNK D_80180FF4;
 #include "../shared/ov/func_80152A50.h"
 
 #include "../shared/ov/func_80152AC8.h"
-
-
-extern void (*D_80181018[])(void);
 
 #define SHARED_FN func_80152B6C
 #include "../shared/ov/cls_9b12834e8bcd.h"
@@ -1786,31 +1568,11 @@ extern void (*D_80181018[])(void);
 
 #include "../shared/ov/func_80152C80.h"
 
-
-extern void (*D_80181034[])(void);
-
 #define SHARED_FN func_80152D24
 #include "../shared/ov/cls_d7441c43b114.h"
 #undef SHARED_FN
 
-
-extern void func_80152DA8(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80152D60.h"
-
-
-extern void guess_StartPadVibration(void *a0);
-extern void guess_NextStep(void *a0);
-extern void guess_SetMoveVector(Unkstruct_80126B58 *a0, s32 *a1);
-extern void guess_PlaySoundUnlessSkipped(s32 a0);
-extern void guess_ClearTiltVectors(Unkstruct_80126B58 *a0);
-extern void guess_SetVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
-extern void func_80149020(Unkstruct_80126B58 *a0);
-extern void guess_ClearStoodOnActor(Unkstruct_80126B58 *a0);
-extern int func_80151204(Unkstruct_80126B58 *a0, int a1);
-extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
-extern s32 D_80062C14;
-extern M2C_UNK D_800D5880;
-extern M2C_UNK D_80181024;
 
 #include "../shared/ov/func_80152DA8__7ab61c2d.h"
 
@@ -1822,9 +1584,6 @@ extern M2C_UNK D_80181024;
 #include "../shared/ov/func_80152F44.h"
 
 #include "../shared/ov/func_80152FBC.h"
-
-
-extern void (*D_80181048[])(void);
 
 #define SHARED_FN func_80153060
 #include "../shared/ov/cls_ac51dc6e6b78.h"
@@ -1842,9 +1601,6 @@ extern void (*D_80181048[])(void);
 #include "../shared/ov/func_80153204.h"
 
 #include "../shared/ov/func_8015327C.h"
-
-
-extern void (*D_8018105C[])(void);
 
 #include "../shared/ov/func_80153320__137368b3.h"
 
@@ -1898,28 +1654,15 @@ extern void (*D_8018105C[])(void);
 
 // @class: struct
 // @stuck: none — MATCH (expected); dispatch-table %lo-fold via extern fn-ptr array, s0 holds param across both calls
-extern void guess_StartPadVibration(void *a0);
-extern s32 D_80181070;
-extern void (*D_80181098[])(void *a0);
 extern s16 D_8011DB0C;
-extern u16 D_8011F748;
 
 #include "../shared/ov/func_80153CCC__6f825b34.h"
 
-
-extern void func_80153D7C(Unkstruct_80126B58 *param_1);
 #include "../shared/ov/func_80153D34.h"
 
 
 // @class: regalloc-order
 // @stuck: none — MATCH (33/33)
-
-extern void guess_PlaySoundUnlessSkipped(s32 arg0);
-extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
-extern void func_80149020(Unkstruct_80126B58 *a0);
-extern void guess_NextStep(void *a0);
-extern s16 currentLocationId;
-extern u8 D_80181078;
 
 #include "../shared/ov/func_80153D7C__ab751e1b.h"
 

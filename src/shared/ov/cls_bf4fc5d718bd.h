@@ -2,6 +2,5 @@
  * exemplar src/ov_SC02_039/ov_SC02_039_jr_8015C32C.c:1619 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0 */
 void SHARED_FN(s32 *a0) {
 
-    extern void (*D_8018196C[])(void);
     D_8018196C[CAST_SIGN(u16, (s32)a0, 0x2)]();
 }

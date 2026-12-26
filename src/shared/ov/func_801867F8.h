@@ -1,20 +1,6 @@
 /* func_801867F8 — shared body (overlay slot 0x80128158, h_exact e9c8174e). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-extern s32 func_8012CBCC(s32 a0);
-extern s32 func_8012D5E4(Unkstruct_801202A0 *a0, s32 a1, s32 a2, s32 a3);
-extern u8 D_801907C8[];
-extern s16 D_801907D0;
-extern s16 D_801907D2;
-extern s16 D_801907D4;
-extern s16 D_801907D8;
-extern s16 D_801907DA;
-extern s16 D_801907DC;
-extern s16 D_801907E0;
-extern s16 D_801907E2;
-extern s16 D_801907E4;
 void func_801867F8(Unkstruct_801202A0 *a0) {
-    extern u16 D_80126B96;
     u16 *q;
     s32 r;
     s32 t;

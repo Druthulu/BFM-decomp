@@ -1,12 +1,5 @@
 /* func_80180B84 — shared body (overlay slot 0x80128158, h_exact 5c8b46bf). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern Unkstruct_8001C9D0 *func_8014659C(void);
-extern void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1);
-extern void guess_NextStep(void *a0);
-extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *a0);
-extern u16 D_800DF2E0;
-extern s32 D_8018F510;
-extern Unkstruct_8017D598_3 D_8018F56C[];
 void func_80180B84(Ent_80164930_80164930 *param_1) {
     Unkstruct_8001C9D0 *iVar1;
     iVar1 = func_8014659C();

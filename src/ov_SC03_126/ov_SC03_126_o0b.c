@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ov_SC03_126.h"
 #include "../shared/ov/func_80144B9C.h"
 
 
@@ -9,6 +10,5 @@
  * address with no linker/Makefile change. Its stub was removed from ov_SC01_077_after.c. Def sig
  * conformed byte-neutrally to func_80144B9C.h's decl `void *func_801457A4(s32)` (the whale calls it
  * that way); byte-proven at -O0 (match_one --o0 79/79) and by the whole-binary gate. Phase-29 bank. */
-extern int D_8017F22C;
 
 #include "../shared/ov/func_801457A4__b9863ee9.h"

@@ -2,8 +2,6 @@
 void SHARED_FN(Unkstruct_8011DB30 *param_1)
 {
 
-    extern u8 D_800D387C[];
-    extern u8 D_800D3888[];
     param_1->unk20.spr->head.unk20.u = (u32)&D_800D387C;
 
     param_1->unk20.spr->head.unk4.u |= 0x50000000;

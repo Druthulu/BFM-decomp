@@ -2,18 +2,6 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_801594E8(Unkstruct_80126B58 *param_1, s32 param_2)
 {
-    extern void func_80029274(void);
-    extern void func_80029044(void);
-    extern void func_8002906C(void);
-    extern void func_80029094(void);
-    extern void func_8002941C(void);
-    extern void func_8002AB64(void);
-    extern void func_800D1F90(void);
-    extern s32 D_80128150;
-    extern u8 D_800D3A44[];
-    extern u8 D_800D39FC[];
-    extern u8 D_800D3A20[];
-
 
     Unkstruct_80078E78 *p = &guess_g_PlayerRecord;
 

@@ -1,23 +1,6 @@
 /* func_80188670 — shared body (overlay slot 0x80128158, h_exact 9b98ab28). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
-extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
-extern void func_8001CB6C(Unkstruct_800B5BD8 *a0, s32 a1, s32 a2, s32 a3);
-extern void func_80188F80(void *a0);
-extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, PairSeqEnt_80128EA8 *a2);
-extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
-extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, s32 a1);
-extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
-extern u8 D_801E450C;
-extern u8 D_801918BC;
-extern s32 D_801EAC88;   /* engine_core.h DEFINE_func_801892E4() block-declares this as s32 in this very TU (L3861) -- MUST agree */
-extern u8 D_801918C8;
-extern u8 D_80191918;
-extern u8 D_801918F8;
-extern u8 D_801919F4;
 void func_80188670(void *a0)
 {
     Unkstruct_801202A0 *self = a0;

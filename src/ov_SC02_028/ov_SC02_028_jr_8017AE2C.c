@@ -958,11 +958,6 @@ void func_8017C5F0(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unk2.u += 1;
 }
 
-
-
-
-extern s32 func_80128CFC(u16 a0);
-
 void func_8017C738(s32 a0) {
     extern Rec_8017C738_8017C738 D_801CCFA8[];
 

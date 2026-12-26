@@ -3,9 +3,6 @@
  * rank 1 src/ov_SC03_097/ov_SC03_097_jr_8017D898.c:4409 rejected by ov_SC03_089 */
 s32 SHARED_FN(Unkstruct_801202A0 *a0, s32 a1)
 {
-    extern void Square0(s32 *a0, s32 *a1);
-    extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
-    extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
     extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
     s32 in[3];
     s32 out[3];

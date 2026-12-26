@@ -15,33 +15,10 @@
  * Contents are VERBATIM from the parent TU; only the INCLUDE_ASM subseg path changed. */
 
 #include "common.h"
+#include "ov_SC03_105.h"
 
-extern s32 rand(void);
-extern void guess_RequestSound(s32 a0, s32 a1);
-extern void func_8012A568(void (*a0)(void));
-extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern s32 func_8012C51C(void *a0, Unkstruct_801202A0 *a1);
-extern Unkstruct_801202A0 * guess_SpawnActorNoArg(s32 a0, Unkstruct_801202A0 *a1);
-extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-extern void func_8013C9C4(void *a0);
-extern s32 func_80147054(void *a0);
-extern s32 func_801789AC(Unkstruct_801202A0 *a0);
-extern void func_80178D18(void);
-extern void func_8017BF08(void *a0, void *a1, s32 a2, s32 a3);
-extern void func_8017E08C(void);
-extern void func_801870B4(void);
-extern void func_801871C0(void *a0, s32 a1, s32 a2);
-extern void func_801873C8(void);
-extern void func_80187434(void *a0);
-
-extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern u8 D_8018EDF4[];
-extern s16 D_8018EE00;
-extern u8 D_8018EE54[];
-extern u8 D_8018EE5C;
-extern u8 D_801B1DC8[];
-extern u8 D_801B2410[];
 
 /* func_8018624C — MATCH (269 ins). State machine on *(u16 *)(ent+0x34), dispatched
  * through jtbl_801B8240 (14 dense entries 0..13; the empty arms are what keeps the
@@ -186,14 +163,6 @@ void func_8018624C(void *arg0) {
 
 #include "common.h"
 
-extern s32 rand(void);
-extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void func_801871C0(void *a0, s32 a1, s32 a2);
-extern void guess_RequestSound(s32 a0, s32 a1);
-extern void (*D_8018E8E4[])(void);
-extern void (*D_8018E9CC[])(void);
-
 void func_80186680(s32 a0)
 {
     s32 v0;
@@ -216,12 +185,6 @@ void func_80186680(s32 a0)
     }
 }
 
-
-extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-extern u8 D_801B2A58[];
-extern u8 D_801B2C40[];
-
 void func_8018676C(s32 a0) {
     s32 s0;
 
@@ -243,21 +206,7 @@ void func_8018676C(s32 a0) {
  * true_dependence drop clause never fires, and the block costs two load-delay
  * nops (the whole function's LENGTH-DRIFT/2). */
 
-extern void func_8013C9C4(void *a0);
-extern void func_801871C0(void *a0, s32 a1, s32 a2);
-extern void guess_RequestSound(s32 a0, s32 a1);
-extern s32 func_8012E544(s32 a0);
-extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void func_80187434(void *a0);
-extern void func_801870B4(void);
-extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern s32 D_801BCBBC;
 extern u8 D_8018EDF4[];
-extern u8 D_8018AAA4[];
-extern u8 D_801B2E28[];
-extern u8 D_801B2FC0[];
-extern u8 D_8018EACC[];
-extern u8 D_8018EC24[];
 extern u8 D_8018E9BC[];
 extern u8 D_8018EAA4[];
 
@@ -345,13 +294,8 @@ void func_801867D0(s32 a0)
     }
 }
 
-
-
-extern s32 func_80178B18(Unkstruct_801202A0 *, s32);
-
 void func_80186AE8(void *arg0) {
 
-    extern M2C_UNK D_8018EFBC;
     ((void (*)(void *, void *))func_80178B18)(arg0, &D_8018EFBC);
     ((Unkstruct_801202A0 *)arg0)->unk2.s = 0x7;
     ((Unkstruct_801202A0 *)arg0)->unk34.s = 0;

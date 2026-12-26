@@ -1,9 +1,5 @@
 /* func_8017C940 — shared body (overlay slot 0x80128158, h_exact ac2eda3f). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 func_80128CFC(u16 a0);
-extern void func_8017BEBC(Unkstruct_801202A0 *a0, s32 a1);
-extern s32 rand(void);
-extern void guess_RequestSound(s32 a0, s32 a1);
 extern u16 D_801152BA;
 extern s16 D_80115214;
 void func_8017C940(Unkstruct_801202A0 *a0) {

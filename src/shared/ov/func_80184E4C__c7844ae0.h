@@ -1,7 +1,5 @@
 /* func_80184E4C — shared body (overlay slot 0x80128158, h_exact c7844ae0). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
-extern void func_8001CB6C(Unkstruct_800B5BD8 *a0, s32 a1, s32 a2, s32 a3);
 Unkstruct_800B5BD8 *func_80184E4C(Unkstruct_801202A0 *a0, s32 a1, s16 a2, s16 a3, s32 a4) {
     Unkstruct_800B5BD8 *obj;
     obj = guess_AllocSpriteObjectHigh();

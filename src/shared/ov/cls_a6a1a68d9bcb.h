@@ -3,6 +3,5 @@
  * rank 1 src/ov_SC03_109/ov_SC03_109_jr_8015C32C.c:1621 rejected by type_census --check */
 void SHARED_FN(s32 *a0) {
 
-    extern void (*D_80180BBC[])(void);
     D_80180BBC[CAST_SIGN(u16, (s32)a0, 0x2)]();
 }

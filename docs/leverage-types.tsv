@@ -1,6 +1,6 @@
 rank	type	file_line	reach	sites	holders
 1	Unkstruct_80126B58	include/struct_types.h:75	20036	71539	3
-2	Unkstruct_801202A0	include/struct_types.h:370	12567	79908	31
+2	Unkstruct_801202A0	include/struct_types.h:370	12567	79910	31
 3	Unkstruct_800B5BD8	include/struct_types.h:448	2455	10257	3
 4	Unkstruct_8011D030	include/struct_types.h:525	2152	19299	1
 5	Unkstruct_8001C9D0	include/struct_types.h:56	2075	7512	0
@@ -45,7 +45,7 @@ rank	type	file_line	reach	sites	holders
 44	Unkstruct_801397B0	include/struct_types.h:2297	130	2470	0
 45	Unkstruct_8013B274	include/struct_types.h:2371	130	2210	0
 46	Unkstruct_8016BFD0	include/struct_types.h:2417	123	615	0
-47	Unkstruct_801343C4	include/struct_types.h:14	109	550	0
+47	Unkstruct_801343C4	include/struct_types.h:14	107	548	0
 48	POLY_FT4	include/struct_types.h:1556	74	1157	0
 49	PolyFT3	include/struct_types.h:1496	72	1628	0
 50	Unkstruct_8018234C	include/struct_types.h:3245	63	939	1
