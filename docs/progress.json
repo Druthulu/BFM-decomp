@@ -66,7 +66,7 @@
   },
   "types": {
    "date": "2026-12-26",
-   "head": "beac76455b",
+   "head": "2f590e21b4",
    "snapshot": "P38",
    "census": "cache/census/P38/type_census.json",
    "what": "the structs phases' counters: raw pointer-cast dereferences in four forms (P *(T*)(\u2026), I *(T*)ident, X ((T*)e)[i], M M2C_FIELD), struct definitions and their duplicate classes, lying call declarations, and the struct map's types",
@@ -86,12 +86,12 @@
     "I": 34752,
     "X": 7610,
     "K": 29185,
-    "A": 18350,
+    "A": 18346,
     "C": 257664,
     "M": 3469
    },
    "raw_cast_bodies": 22776,
-   "address_of_sites": 18350,
+   "address_of_sites": 18346,
    "typed_cast_member_sites": 257664,
    "absolute_address_casts": 0,
    "struct_definitions": 1115,
@@ -106,12 +106,12 @@
    "lying_callees": 0,
    "asm_label_aliases": 5546,
    "multi_spelled_callees": 944,
-   "struct_map_types": 12733,
+   "struct_map_types": 12722,
    "struct_map_explained_pct": 97.9,
    "check_casts": {
     "census": "cache/census/P38/residue_census.json",
     "date": "2026-12-26",
-    "head": "beac76455b",
+    "head": "2f590e21b4",
     "gate_line": "check-casts: raw P=85737 I=34752 X=7610 M=3468 (uncovered P=0 I=0 X=0 M=0); macros CAST_ALIAS=3214 CAST_SIGN=11006 CAST_WIDTH=7530 CAST_MISALIGNED=1935 CAST_NONSTRUCT=632 LOBU=12 LOH=20 HIH=49 LOHU=253 HIHU=31 LOW=120 LOWU=669 RET_AS=1502 KR_AS=2198 (unbacked 0); lying=0 (ledgered 0)",
     "what": "type_census --check-casts --residue: raw dereference sites per form, split into covered (a rung-S RESIDUAL(<cause>) ledger entry) and uncovered; reinterpret-macro sites KEPT (backed by a rung-S KEPT entry) and unbacked; lying declarations ledgered",
     "raw": {
