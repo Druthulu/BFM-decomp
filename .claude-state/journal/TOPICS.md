@@ -1,5 +1,5 @@
 # Journal records -- rebuilt by tools/records.py index; one line per outcome
-# filed through: 2026-12-25T20:07:20.585Z
+# filed through: 2026-12-25T21:28:23.890Z
 # id | date | kind | status | topic | first sentence | entry
 R1 | 2026-11-05 | finding | in force | T11 coder routing: DeepSeek cracks, in-house banks | T11 banks run on one in-house coder, with every DeepSeek cracking lane idle until the bank commits. | .claude-state/journal/2026-11-05.md#183347-014r-claude-record
 R2 | 2026-11-05 | finding | in force | DeepSeek learning mode in T11 | DeepSeek's re-entry into learning mode is earned friction, not a PA3 bug. | .claude-state/journal/2026-11-05.md#195407-017r-claude-record
@@ -267,7 +267,7 @@ R263 | 2026-11-23 | finding | in force | Phase 3.45 absorption waves (2026-11-23
 R264 | 2026-11-23 | decision | in force | Phase 3.45 absorption waves (2026-11-23) | PA3 3.33's card lines were merged into HOW_WE_WORK.md ## Paths: the Scratch line now holds the 3.33… | .claude-state/journal/2026-11-23.md#173657-019r-claude-record
 R265 | 2026-11-23 | finding | in force | Phase 3.45 absorption waves (2026-11-23) | The 3.33 .run/ catch-up scan (tools/run_cleanup.py --cites, log .run/3.45/logs/cites.log): 2,674 tr… | .claude-state/journal/2026-11-23.md#173657-019r-claude-record
 R266 | 2026-11-23 | decision | in force | Phase 3.45 absorption waves (2026-11-23) | The catch-up becomes a plan task right after T21 on the developer's word. | .claude-state/journal/2026-11-23.md#173657-019r-claude-record
-R267 | 2026-11-23 | open | in force | Phase 3.45 absorption waves (2026-11-23) | Once T31 lands and runs, T22-T30's `files:` fields and T13 must be updated to the new home of .run/… | .claude-state/journal/2026-11-23.md#173657-019r-claude-record
+R267 | 2026-11-23 | open | superseded by R495 | Phase 3.45 absorption waves (2026-11-23) | Once T31 lands and runs, T22-T30's `files:` fields and T13 must be updated to the new home of .run/… | .claude-state/journal/2026-11-23.md#173657-019r-claude-record
 R268 | 2026-11-23 | open | in force | Phase 3.45 absorption waves (2026-11-23) | The INBOX line from 7fbb04b13f (the catch-up after the close) is superseded by T31 -> remove or mar… | .claude-state/journal/2026-11-23.md#173657-019r-claude-record
 R269 | 2026-11-24 | decision | in force | Data in C (data migration) | GENERATION_PLAN.md gains 3.47 Data in C after 3.46 names and before layout. | .claude-state/journal/2026-11-24.md#135703-045r-claude-record
 R270 | 2026-11-24 | decision | in force | Data in C (data migration) | The README now has a paragraph, "Data is not yet in C.", below the generated progress block. | .claude-state/journal/2026-11-24.md#135703-045r-claude-record
@@ -492,3 +492,8 @@ R488 | 2026-12-25 | finding | in force | Phase 3.45 T32 review: headers, unused 
 R489 | 2026-12-25 | decision | in force | README charts for tech debt and dedupe | T34 backfills decl_copies, decl_src_lines and decl_file_lines in docs/readability-progress.tsv with… | .claude-state/journal/2026-12-25/132236-025r-claude-record.md
 R490 | 2026-12-25 | finding | in force | README charts for tech debt and dedupe | The series has no row between P3.45 T5 (2026-11-14) and P3.45 T32 (2026-12-25), so the consolidatio… | .claude-state/journal/2026-12-25/132236-025r-claude-record.md
 R491 | 2026-12-25 | decision | in force | Phase 3.45 T22 typing wave B1 (2026-12-03) | guess_g_BoxHitCenterY and Z may be spelled as .vy and .vz of the one SVECTOR at 0x80126720, though… | .claude-state/journal/2026-12-25/132236-025r-claude-record.md
+R492 | 2026-12-25 | finding | in force | .run/ catch-up deletion after T31 | T31's list is deleted: 27,187 items, 13.66 GB, all inside .run/. | .claude-state/journal/2026-12-25/144403-032r-claude-record.md
+R493 | 2026-12-25 | finding | in force | .run/ catch-up deletion after T31 | What remains large is cache/ (11 GB, rebuildable tool data the tools use; left alone) and T33's own… | .claude-state/journal/2026-12-25/144403-032r-claude-record.md
+R494 | 2026-12-25 | finding | in force | .run/ catch-up deletion after T31 | T22's leftover patch for the box-hit centre survives the deletion at docs/evidence/3.45/t22/partB.p… | .claude-state/journal/2026-12-25/144403-032r-claude-record.md
+R495 | 2026-12-25 | open | in force | .run/ catch-up deletion after T31 | T23-T30's `files:` fields still name .run/P37/restruct/ledger.jsonl "until T31 names its home"; tha… | .claude-state/journal/2026-12-25/144403-032r-claude-record.md
+R496 | 2026-12-25 | open | in force | .run/ catch-up deletion after T31 | The two RAM captures in .run/ (ram_save1.bin and ram_savesel.bin, 2.1 MB each, not in dumps/): move… | .claude-state/journal/2026-12-25/144403-032r-claude-record.md
