@@ -435,18 +435,17 @@ def kr_prototype(w, f, name):
     A name-list extern becomes `()` in a header, which hides from the type gates that the parameters are known (3.45 T34.c4)."""
     raw, scan = read(w.root, f), w.load(f)
     t, starts = D.split_text(f, raw)[1:3]
-    names = {name, "SHARED_FN", *(n for n, label in scan["aliases"].items() if label == name)}
     own = {n: tr for n, tr, _, where in scan["typedefs"] if not where}
     out = set()
     for n, kind, tree, ln in scan["defs"]:
         if n not in (name, "SHARED_FN") or kind != "func" or tree[1] is not None:
             continue
-        m = re.compile(r"\b(\w+)\s*\(([\w\s,]*)\)([^{}()]*)\{").search(t, starts[ln - 1])
-        if not m or m[1] not in names or not m[2].strip():
+        m = re.compile(r"[^\n(){};]*\b\w+[ \t]*\(([\w\s,]*)\)([^{}()]*)\{").match(t, starts[ln - 1])   # its name may be an asm-label alias
+        if not m or not m[1].strip():
             return None
-        ps = dict.fromkeys(m[2].replace(",", " ").split(), ("b", "int", ""))      # an undeclared parameter is an int
+        ps = dict.fromkeys(m[1].replace(",", " ").split(), ("b", "int", ""))      # an undeclared parameter is an int
         try:
-            for x in m[3].split(";"):
+            for x in m[2].split(";"):
                 for pn, pt, _ in D.parse_decl(re.sub(r"\s+", " ", x).strip()) if x.strip() else ():
                     if pn not in ps:
                         return None
