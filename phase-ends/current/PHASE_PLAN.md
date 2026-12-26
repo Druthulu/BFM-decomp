@@ -251,3 +251,4 @@ Approved: 2026-12-02   Planner: claude-opus-5-5/medium   Plan-hash: 37c4e053df91
 - 2026-12-26 partner: T23-T30: read ledgers/restruct.jsonl wherever files: names .run/P37/restruct/ledger.jsonl; T31 moved the ledger there and the old copy was deleted 2026-12-25 (R495)
 - 2026-12-26 partner: added T38 — trial: one struct per actor kind and fewer sign unions, measured on a few kinds
 - 2026-12-26 partner: T38 queued -> next — runs right after T35, before T36; T23 stays blocked until the developer has reviewed T38
+- 2026-12-26 partner: T38: read docs/evidence/natural-c/README.md and x08.c, x03.c, h04.c there first (21 functions matched in plain C on 2026-12-22 against 5edd774cbb): one typed actor pointer with plain fields is reported to match on every actor function in that set, though each used a private struct; prefer kinds from that set for the trial and byte-check them on HEAD, on shared types only
