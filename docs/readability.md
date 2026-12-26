@@ -143,6 +143,7 @@
 | 2026-12-25 | P3.45 T33: header pilot | `ffdb258e2` | 0 | 0 | 0 | 0 | 89239 | 616279 | **132436** | 260482 | 1121 (330 / 729) | 376 | 1 / 2 | 13097 (97.9 %) | 26 | 241 | 0 / 0 |
 | 2026-12-26 | P3.45 T34: headers | `a9eaec2c5` | 0 | 0 | 0 | 0 | 89110 | 616268 | **132436** | 260482 | 1121 (330 / 729) | 376 | 1 / 2 | 12913 (97.9 %) | 23 | 103 | 0 / 0 |
 | 2026-12-26 | P3.45 T35: dedupe | `8e7c9228e` | 0 | 0 | 0 | 0 | 88289 | 611264 | **131573** | 257664 | 1115 (330 / 721) | 376 | 1 / 2 | 12733 (97.9 %) | 23 | 91 | 0 / 0 |
+| 2026-12-26 | P3.45 T35: dedupe, last copy | `beac76455` | 0 | 0 | 0 | 0 | 88289 | 611264 | **131573** | 257664 | 1115 (330 / 721) | 376 | 1 / 2 | 12733 (97.9 %) | 23 | 91 | 0 / 0 |
 
 **How to read it.** A *lying declaration* is a call site whose in-scope declaration names fewer parameters
 than the callee's own definition. It is not a style problem: on this processor an argument travels in a
@@ -168,6 +169,7 @@ because what a caller does with the return register is a caller byte fact (C0543
 | 2026-12-25 | P3.45 T33: header pilot | `ffdb258e2` | 92486 | 513 | 285 | 228 | 91460 | 98434 | 39 | 108 | 206 | 98081 |
 | 2026-12-26 | P3.45 T34: headers | `a9eaec2c5` | 92486 | 513 | 285 | 228 | 91460 | 98434 | 39 | 108 | 206 | 98081 |
 | 2026-12-26 | P3.45 T35: dedupe | `8e7c9228e` | 92486 | 513 | 285 | 228 | 91460 | 98434 | 39 | 108 | 206 | 98081 |
+| 2026-12-26 | P3.45 T35: dedupe, last copy | `beac76455` | 92486 | 513 | 285 | 228 | 91460 | 98434 | 39 | 108 | 206 | 98081 |
 
 **How to read the names columns.** The units come from `docs/leverage.tsv` (`docs/leverage.md`), which
 `tools/leverage_rank.py` regenerates after names land; a row whose commit has no `leverage.tsv`, or where
@@ -198,6 +200,7 @@ does not ledger; the P3.42 row predates the ledger's rows, so its *other* also h
 | 2026-12-25 | P3.45 T33: header pilot | `ffdb258e2` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3010 | 24 | 297 |
 | 2026-12-26 | P3.45 T34: headers | `a9eaec2c5` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2109 | 24 | 297 |
 | 2026-12-26 | P3.45 T35: dedupe | `8e7c9228e` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 759 | 24 | 297 |
+| 2026-12-26 | P3.45 T35: dedupe, last copy | `beac76455` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 759 | 24 | 297 |
 
 **How to read the signature columns.** `tools/sig_evidence.py` measures every function's calling contract from
 the original bytes and `--check` compares it with the C's declarations and definitions; the rules are the rule
@@ -224,6 +227,7 @@ To snapshot after a clean R22 (`make clean` empties `build/`), regenerate the si
 | 2026-12-25 | P3.45 T33: header pilot | `ffdb258e2` | 4165 | 369 | 477 | 674 | 2314 | 296 | 12 | 0 | 23 | 392918 | 260482 | 86563 | 34790 | 7614 | 3469 | 29442 | 0 | 0 | 392918 |
 | 2026-12-26 | P3.45 T34: headers | `a9eaec2c5` | 4165 | 369 | 477 | 674 | 2314 | 296 | 12 | 0 | 23 | 392918 | 260482 | 86563 | 34790 | 7614 | 3469 | 29442 | 0 | 0 | 392918 |
 | 2026-12-26 | P3.45 T35: dedupe | `8e7c9228e` | 4165 | 369 | 477 | 674 | 2314 | 296 | 12 | 0 | 23 | 389237 | 257664 | 85742 | 34752 | 7610 | 3469 | 29185 | 0 | 0 | 389237 |
+| 2026-12-26 | P3.45 T35: dedupe, last copy | `beac76455` | 4165 | 369 | 477 | 674 | 2314 | 296 | 12 | 0 | 23 | 389237 | 257664 | 85742 | 34752 | 7610 | 3469 | 29185 | 0 | 0 | 389237 |
 
 **How to read the consolidation columns.** The first nine count the *placeholder* struct and union types (types
 the decompiler invented, not PsyQ's and not already ledgered: `tools/struct_twins.py --inventory`) through their
@@ -289,6 +293,7 @@ carry 4,112 placeholders all pending (T2's 202 folds were proposals, not yet app
 | 2026-12-25 | P3.45 T33: header pilot | `ffdb258e2` | 9375951 | 5515155 | 13878 | 4374 | 2304 | 615 | 2169 |
 | 2026-12-26 | P3.45 T34: headers | `a9eaec2c5` | 3951711 | 80962 | 1199 | 181782 | 2304 | 615 | 2169 |
 | 2026-12-26 | P3.45 T35: dedupe | `8e7c9228e` | 3968513 | 80713 | 1186 | 181929 | 2 | 2 | 2 |
+| 2026-12-26 | P3.45 T35: dedupe, last copy | `beac76455` | 3968505 | 80713 | 1186 | 181929 | 1 | 1 | 1 |
 
 **How to read the declaration columns.** A declaration tells the compiler that a function or a variable exists
 somewhere else and what its type is. Normally a header says it once and every file includes the header; here the
