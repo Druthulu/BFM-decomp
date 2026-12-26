@@ -1206,3 +1206,5 @@ C0753 | Share judge per class, text and member: compile one TU, one replacement;
 C0754 | Landing hundreds of shares at once: comments, aliases, scopes and restruct rows that must move too | share,dedup,landing,ledger,rekey,sig_evidence,t35 | 2026-12-26 | 3.45/T35 | P3.45 T35.c2 c396df2289
 C0755 | Second attempt on refused shares: agree the declarations first, judge a file with all its classes | share,dedup,declarations,joint-judge,resident,symbols,t35 | 2026-12-26 | 3.45/T35 | P3.45 T35.c3-c4 459faa4afd
 C0756 | Sign unions to one plain type plus a value conversion; what moves bytes; per-kind structs cost a cast per helper call | struct,union,sign,actor,conversion,kind,macro,t38 | 2026-12-26 | 3.45/T38 | P3.45 T38.c2-c4
+C0757 | Scratchpad stack-switch trampolines are C around an sp macro; spell $sp, not $29 | trampoline,asm,verbatim,sp,maspsx,load-delay,nop,census,t36 | 2026-12-26 | 3.45/T36 | P3.45 T36
+C0758 | Is a verbatim asm body Sony's: compare it with the raw PsyQ object, startup objects included | psyq,sdk,verbatim,library,startup,noheap,libpress,t36 | 2026-12-26 | 3.45/T36 | P3.45 T36
