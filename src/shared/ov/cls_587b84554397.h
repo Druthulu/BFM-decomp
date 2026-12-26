@@ -6,8 +6,8 @@ void SHARED_FN(Unkstruct_801202A0 *arg0) {
     s32 p;
 
     p = arg0->unk64;
-    if (CAST_SIGN(s16, p, 0x36) == arg0->unk10A.s) {
-        func_8012EC04(p, arg0->unkFC.s, buf);
+    if (CAST_SIGN(s16, p, 0x36) == arg0->unk10A.h) {
+        func_8012EC04(p, arg0->unkFC.h, buf);
         ((void (*)(s32 *, s32, u16 *))guess_RotTransSVWithMatrix)(buf, (u8 *)arg0 + 0x88, out);
         arg0->unk4.i.hi = out[0];
         arg0->unk8.i.hi = out[1];

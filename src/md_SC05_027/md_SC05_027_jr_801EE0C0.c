@@ -5,21 +5,21 @@ void func_800167B8(int);
 
 void func_801EE0C0(Unkstruct_801202A0 *param_1) {
 
-    switch (param_1->unk34.u) {
+    switch (param_1->unk34) {
     case 0: {
         s32 v0 = func_801789AC((s32)param_1);
         switch (v0) {
         case 1:
-            param_1->unk34.u = 2;
+            param_1->unk34 = 2;
             func_80186160(2);
             break;
         case 2:
             func_80178CBC((s32)param_1, (s32)&D_801EE75C);
-            param_1->unk34.u = 0;
+            param_1->unk34 = 0;
             break;
         case 3:
             func_80178CBC((s32)param_1, (s32)&D_801EE774);
-            param_1->unk34.u = 3;
+            param_1->unk34 = 3;
             break;
         }
         break;
@@ -30,22 +30,22 @@ void func_801EE0C0(Unkstruct_801202A0 *param_1) {
         s16 v0 = func_80186150();
         if (v0 != 0) {
             func_80178CBC((s32)param_1, D_801EE970[v0]);
-            param_1->unk34.u = 4;
+            param_1->unk34 = 4;
         } else {
             func_80178CBC((s32)param_1, (s32)&D_801EE6F8);
-            param_1->unk34.u = 0;
+            param_1->unk34 = 0;
         }
         break;
     }
     case 3:
         if (func_801789AC((s32)param_1) != 0) {
             func_80174438((s32)D_80126B10);
-            param_1->unk34.u = 1;
+            param_1->unk34 = 1;
         }
         break;
     case 4:
         if (func_801789AC((s32)param_1) != 0) {
-            param_1->unk34.u = 2;
+            param_1->unk34 = 2;
             func_80186160(2);
         }
         break;
@@ -176,10 +176,10 @@ void func_801EE514(Unkstruct_801202A0 *a0) {
         ptr = a0->unk68;
         D_801F5998 = 0;
         ptr->unkC.s = 0x7FFF;
-        a0->unk2.s = 1;
+        a0->unk2 = 1;
         guess_StartActorSequence((s32)a0, (s32)&D_801BA404);
         guess_SetObjectPosAndYaw((s32)a0, (s32)&D_801EE670);
-        a0->unk34.u = 0;
+        a0->unk34 = 0;
         func_80178B18((s32)a0, (s32)&D_801EE6A0);
         v0 = guess_GetStoryProgress();
         D_801F5994 = v0;

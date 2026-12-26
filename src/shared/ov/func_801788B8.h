@@ -3,7 +3,7 @@
 s32 func_801788B8(Unkstruct_801202A0 *arg0, s32 arg1) {
     Unkstruct_801202A0 *iVar1;
     u16 buf[4];
-    iVar1 = (Unkstruct_801202A0 *)((s32)guess_SpawnActor(0x83, (s32)arg0->unk70.s, 0));
+    iVar1 = (Unkstruct_801202A0 *)((s32)guess_SpawnActor(0x83, (s32)arg0->unk70, 0));
     if (iVar1 == 0) {
         return 0;
     }

@@ -22,8 +22,8 @@ void func_80186424(Unkstruct_801202A0 *param_1)
     val = param_1->extD.kSC02_000_80186424.unk108 + 0x80;
     param_1->extD.kSC02_000_80186424.unk108 = val;
     vec.vx = val;
-    val = param_1->unk10A.u + 0x100;
-    param_1->unk10A.u = val;
+    val = (u16)param_1->unk10A.h + 0x100;
+    param_1->unk10A.h = val;
     vec.vy = val;
     vec.vz = 0;
     RotMatrixYXZ(&vec, &mtx);

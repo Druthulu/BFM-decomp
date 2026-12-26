@@ -14,7 +14,7 @@ void SHARED_FN(void *a0)
     cnt = 0;
     for (i = 0; i < 0x60; i++) {
         if (((Unkstruct_801202A0 *)p)->unk0 == 0x1EA) {
-            st = ((Unkstruct_801202A0 *)p)->unk70.s;
+            st = ((Unkstruct_801202A0 *)p)->unk70;
             if (st == 0 || st == 7 || st == 0xF) {
                 cnt++;
             }

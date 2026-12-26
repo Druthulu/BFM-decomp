@@ -2,9 +2,9 @@
  * exemplar src/ov_SC03_107/ov_SC03_107_jr_801789AC.c:2902 · rank 1/5 by (casts of every form + !FAKE markers + pins, lowest address): casts 0, markers 0 */
 void SHARED_FN(void *a0)
 {
-    if (((Unkstruct_801202A0 *)a0)->unk76.s <= 0) {
+    if (((Unkstruct_801202A0 *)a0)->unk76 <= 0) {
         ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val |= 0x2;
     }
     ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_107_8017D92C.unkE4 = 0;
-    ((Unkstruct_801202A0 *)a0)->unk50.w.unk52.s = -0x30;
+    { s16 v = -0x30; ((Unkstruct_801202A0 *)a0)->unk50.w.unk52 = v; }
 }

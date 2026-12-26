@@ -4,14 +4,14 @@ void SHARED_FN(Unkstruct_801202A0 *arg0) {
     s16 hval;
     s32 temp;
 
-    hval = arg0->unk10A.s;
+    hval = arg0->unk10A.h;
     if (hval & 0x8000) {
         arg0->unk20.m->head.unk10.w.unk12.u =
             func_80012ABC(arg0->unk20.m->head.unk10.w.unk12.s, hval & 0xFFF, 4);
     }
-    temp = arg0->unkF8.val.s;
+    temp = arg0->unkF8.val;
     if (temp != 0 && arg0->unk90 != temp) {
         ((void (*)(s32, s32))guess_StartActorSequence)((s32)arg0, temp);
-        arg0->unkF8.val.s = 0;
+        arg0->unkF8.val = 0;
     }
 }

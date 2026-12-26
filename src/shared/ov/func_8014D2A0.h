@@ -9,8 +9,8 @@ s32 func_8014D2A0(Unkstruct_80126B58 *arg0, void *a1, void *a2)
     p = guess_g_ObjectTable;
     if (p < p + 96) {
         do {
-            if ((p->unk0 != 0) && ((p->unk5C.h.unk5C.u & 0x400) != 0) &&
-                ((t = p->unk58.s) != 0) &&
+            if ((p->unk0 != 0) && ((p->unk5C.h.unk5C & 0x400) != 0) &&
+                ((t = p->unk58) != 0) &&
                 (p != arg0->unk178) && (p != arg0->unk170) &&
                 (p->unk8.i.hi.s >= arg0->unk8.i.hi.s) &&
                 (func_80135A4C(p->unk20.val, t, (s32 *)a1, (s32)arg2) != 0)) {

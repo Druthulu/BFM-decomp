@@ -4,22 +4,22 @@ void func_80187090(Unkstruct_801202A0 *a0) {
     Unkstruct_801202A0 *t;
     u16 sp10[3];
     func_8012CBCC(a0);
-    switch (a0->unk34.u) {
+    switch (a0->unk34) {
     case 0:
         a0->unk20.h->unk10.w.unk12.u += func_8012BA10(a0, 4);
         if (a0->unk72 & 0x4000) {
-            a0->unk34.u = 1;
+            a0->unk34 = 1;
             guess_StartActorSequence(a0, D_801E2910);
             guess_RequestSound(0xA82, 0);
         }
         break;
     case 1:
-        if (a0->unk94.s == 0x28 || a0->unk94.s == 0x2A ||
-            a0->unk94.s == 0x2C || a0->unk94.s == 0x2E) {
-            if (a0->unk94.s == 0x2E) {
-                a0->unk34.u = 2;
+        if (a0->unk94 == 0x28 || a0->unk94 == 0x2A ||
+            a0->unk94 == 0x2C || a0->unk94 == 0x2E) {
+            if (a0->unk94 == 0x2E) {
+                a0->unk34 = 2;
             }
-            if (a0->unk94.s == 0x28) {
+            if (a0->unk94 == 0x28) {
                 guess_RequestSound(0xA37, 0);
             }
             guess_RotTransSVWithMatrix(a0->unk20.val + 0x34, (s32)D_80190548,
@@ -36,20 +36,20 @@ void func_80187090(Unkstruct_801202A0 *a0) {
                 t->unk8.i.hi.u = sp10[1];
                 t->unkC.i.hi.u = sp10[2];
                 t->unk20.h->unk18.w.unk18.u =
-                    0x1000 - (((a0->unk94.s - 0x28) << 12) >> 3);
+                    0x1000 - (((a0->unk94 - 0x28) << 12) >> 3);
                 t->unk20.h->unk18.w.unk1A.u =
-                    0x1000 - (((a0->unk94.s - 0x28) << 12) >> 3);
+                    0x1000 - (((a0->unk94 - 0x28) << 12) >> 3);
                 t->unk20.h->unk18.w.unk1C.u =
-                    0x1000 - (((a0->unk94.s - 0x28) << 12) >> 3);
+                    0x1000 - (((a0->unk94 - 0x28) << 12) >> 3);
             }
         }
         break;
     case 2:
         if (a0->unk72 & 0x4000) {
-            a0->unkFC.u = 0x1E;
-            a0->unk2.u = 9;
+            a0->unkFC.h = 0x1E;
+            a0->unk2 = 9;
             guess_StartActorSequence(a0, D_801E2170);
-            a0->extE.kSC06_018_80183A00.unkAE.u = 0x2900;
+            a0->extE.kSC06_018_80183A00.unkAE = 0x2900;
         }
         break;
     }

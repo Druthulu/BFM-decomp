@@ -10,7 +10,7 @@ s32 func_8014A738(Unkstruct_80126B58 *arg0) {
     }
     base = guess_g_ObjectTable;
     for (i = 0; i < 0x60; i++) {
-        if (base[i].unkC1.u == 7) {
+        if (base[i].unkC1 == 7) {
             d.vx = arg0->unk4.i.hi.u - base[i].unk4.i.hi.u;
             d.vz = arg0->unkC.i.hi.u - base[i].unkC.i.hi.u;
             if (d.vx >= 0) {

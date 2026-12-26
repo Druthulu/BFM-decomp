@@ -5,11 +5,11 @@ s32 func_8014D610(Unkstruct_80126B58 *param_1, s32 param_2, u16 *param_3) {
     s32 iVar2;
     psVar4 = guess_g_ObjectTable;
     while (psVar4 < guess_g_ObjectTable + 0x60) {
-        if (psVar4->unk0 != 0 && (psVar4->unk5C.h.unk5C.u & 0x400) != 0 &&
-            psVar4->unk58.s != 0 &&
+        if (psVar4->unk0 != 0 && (psVar4->unk5C.h.unk5C & 0x400) != 0 &&
+            psVar4->unk58 != 0 &&
             psVar4->unk8.i.hi.s >= param_1->unk8.i.hi.s) {
             iVar2 = ((s32 (*)(s32, s32, s32, u16 *))func_80135A4C)(
-                psVar4->unk20.val, psVar4->unk58.s, param_2, param_3);
+                psVar4->unk20.val, psVar4->unk58, param_2, param_3);
             if (iVar2 != 0) {
                 param_1->unk174 = psVar4;
                 psVar4->unk74 = 1;

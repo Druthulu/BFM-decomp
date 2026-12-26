@@ -7,7 +7,7 @@ s32 func_801633A8(s32 arg0) {
     for (i = 0; i < 3; i++) {
         s32 v1 = q[i];
         if (v1 != 0) {
-            if ((p[i]->unk5C.h.unk5C.u & 0x400) == 0) {
+            if ((p[i]->unk5C.h.unk5C & 0x400) == 0) {
                 return v1;
             }
         }

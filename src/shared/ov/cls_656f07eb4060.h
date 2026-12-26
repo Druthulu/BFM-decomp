@@ -13,14 +13,14 @@ void SHARED_FN(void *a0)
     if (((s32 (*)(void *))func_8012BE54)(e) > 0x23FFFF) {
         return;
     }
-    if (--e->unk1C.s != 0) {
+    if (--e->unk1C != 0) {
         return;
     }
 
     o = guess_SpawnActor(0x1EA, 0xF, e);
     r = rand() & 0x1F;
-    st = e->unk70.s;
-    e->unk1C.s = r + 0x2D;
+    st = e->unk70;
+    e->unk1C = r + 0x2D;
     if (st == 0x18 && o != 0) {
         o->unk20.m->head.unk10.w.unk12.u = 0x400;
     }

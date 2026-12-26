@@ -2220,15 +2220,15 @@ void func_801816FC(Unkstruct_801202A0 *s0) {
     }
     a0r = 0xE000E0;
     v0 = 1;
-    ((Unkstruct_801202A0 *)s0)->unkC0.u = (u8)v0;
+    ((Unkstruct_801202A0 *)s0)->unkC0 = (u8)v0;
     v0 = (s32)D_80196218;
     ((Unkstruct_801202A0 *)s0)->unkBC = v0;
     v0 = 8;
     ((Unkstruct_801202A0 *)s0)->unk75 = (u8)v0;
     v0 = ((Unkstruct_801202A0 *)s0)->unkC4;
     v1 = ((Unkstruct_801202A0 *)s0)->unk20.p;
-    ((Unkstruct_801202A0 *)s0)->unkC1.s = 0;
-    ((Unkstruct_801202A0 *)s0)->unkB4.s = 0;
+    ((Unkstruct_801202A0 *)s0)->unkC1 = 0;
+    ((Unkstruct_801202A0 *)s0)->unkB4 = 0;
     ((Unkstruct_801202A0 *)s0)->unkC4 = v0 | 2;
     CAST_WIDTH(s32, v1, 0x28) = a0r;
     v1 = ((Unkstruct_801202A0 *)s0)->unk20.p;
@@ -2240,11 +2240,11 @@ void func_801816FC(Unkstruct_801202A0 *s0) {
     ((Unkstruct_8001C9D0 *)v1)->head.unk2C.u = v0 | 0x80;
     v1 = ((Unkstruct_801202A0 *)s0)->unk20.p;
     CAST_WIDTH(s32, v1, 0x80) = (s32)&D_801961B8;
-    ((Unkstruct_801202A0 *)s0)->unkFE.s = 0;
+    ((Unkstruct_801202A0 *)s0)->unkFE.h = 0;
     ((Unkstruct_801202A0 *)s0)->blkDC.f.extC.kSC02_005_801816FC.unkE8 = 1;
     v0 = D_80195B24[0];
-    ((Unkstruct_801202A0 *)s0)->unk5C.h.unk60.s = 0;
-    ((Unkstruct_801202A0 *)s0)->unkFC.s = 0;
+    ((Unkstruct_801202A0 *)s0)->unk5C.h.unk60 = 0;
+    ((Unkstruct_801202A0 *)s0)->unkFC.h = 0;
     CAST_ALIAS(u16, (s32)s0, 0x76) = v0;
     D_801E439C = v0;
     D_801E4398 = v0;
@@ -2275,12 +2275,12 @@ void func_80181900(s32 a0) {
     func_8012AD44((s32 *)a0, 3);
     func_80186304((u8 *)a0, 7, 2);
     if (CAST_WIDTH(s16, (s32)a0, 0xE0) >= 0) {
-        ((Unkstruct_801202A0 *)a0)->unk1C.s = 0x1F;
+        ((Unkstruct_801202A0 *)a0)->unk1C = 0x1F;
     } else {
-        ((Unkstruct_801202A0 *)a0)->unk1C.s = 0x2F;
+        ((Unkstruct_801202A0 *)a0)->unk1C = 0x2F;
     }
     if (((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC02_005_80181900.unkE8 & 0x2000) {
-        ((Unkstruct_801202A0 *)a0)->unk1C.s -= 0x10;
+        ((Unkstruct_801202A0 *)a0)->unk1C -= 0x10;
     }
     func_801844D4(((Unkstruct_801202A0 *)a0)->unkD0.val);
 }

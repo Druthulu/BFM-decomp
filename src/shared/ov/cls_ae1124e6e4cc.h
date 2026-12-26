@@ -24,12 +24,12 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     s1->head.unk18.w.unk1A.u += 0xCC;
     s1->head.unk18.w.unk18.u = s1->head.unk18.w.unk1A.u;
 
-    if ((a0->unk1C.s & 3) == 0) {
+    if ((a0->unk1C & 3) == 0) {
         guess_StepPairSequence(a0->unk20.p, (s32 *)((u8 *)a0 + 0x24));
     }
 
-    a0->unk1C.s -= 1;
-    if (a0->unk1C.s == -1) {
+    a0->unk1C -= 1;
+    if (a0->unk1C == -1) {
         func_801292C8((u8 *)a0);
     }
 }

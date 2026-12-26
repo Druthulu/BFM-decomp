@@ -14,18 +14,18 @@ void SHARED_FN(s32 a0)
         func_8005A600((s32)p, 0, 0, (u16)tp, 0);
 
         /* r0,r1,r2,r3 then g0..g3 then b0..b3 -- one load each */
-        ((Unkstruct_801813E8_2 *)p)->unk10 = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        ((Unkstruct_801813E8_2 *)p)->unk18 = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        ((Unkstruct_801813E8_2 *)p)->unk20 = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        ((Unkstruct_801813E8_2 *)p)->unk28 = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        ((Unkstruct_801813E8_2 *)p)->unk11 = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        ((Unkstruct_801813E8_2 *)p)->unk19 = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        ((Unkstruct_801813E8_2 *)p)->unk21 = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        ((Unkstruct_801813E8_2 *)p)->unk29 = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        ((Unkstruct_801813E8_2 *)p)->unk12 = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        ((Unkstruct_801813E8_2 *)p)->unk1A = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        ((Unkstruct_801813E8_2 *)p)->unk22 = ((Unkstruct_801202A0 *)a0)->unk1C.s;
-        ((Unkstruct_801813E8_2 *)p)->unk2A = ((Unkstruct_801202A0 *)a0)->unk1C.s;
+        ((Unkstruct_801813E8_2 *)p)->unk10 = ((Unkstruct_801202A0 *)a0)->unk1C;
+        ((Unkstruct_801813E8_2 *)p)->unk18 = ((Unkstruct_801202A0 *)a0)->unk1C;
+        ((Unkstruct_801813E8_2 *)p)->unk20 = ((Unkstruct_801202A0 *)a0)->unk1C;
+        ((Unkstruct_801813E8_2 *)p)->unk28 = ((Unkstruct_801202A0 *)a0)->unk1C;
+        ((Unkstruct_801813E8_2 *)p)->unk11 = ((Unkstruct_801202A0 *)a0)->unk1C;
+        ((Unkstruct_801813E8_2 *)p)->unk19 = ((Unkstruct_801202A0 *)a0)->unk1C;
+        ((Unkstruct_801813E8_2 *)p)->unk21 = ((Unkstruct_801202A0 *)a0)->unk1C;
+        ((Unkstruct_801813E8_2 *)p)->unk29 = ((Unkstruct_801202A0 *)a0)->unk1C;
+        ((Unkstruct_801813E8_2 *)p)->unk12 = ((Unkstruct_801202A0 *)a0)->unk1C;
+        ((Unkstruct_801813E8_2 *)p)->unk1A = ((Unkstruct_801202A0 *)a0)->unk1C;
+        ((Unkstruct_801813E8_2 *)p)->unk22 = ((Unkstruct_801202A0 *)a0)->unk1C;
+        ((Unkstruct_801813E8_2 *)p)->unk2A = ((Unkstruct_801202A0 *)a0)->unk1C;
 
         ((Unkstruct_801813E8_2 *)p)->unkF = 8;      /* tag len  */
         ((Unkstruct_801813E8_2 *)p)->unk13 = 0x3A;  /* code     */

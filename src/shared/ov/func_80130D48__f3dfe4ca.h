@@ -15,7 +15,7 @@ void func_80130D48(Unkstruct_801202A0 *arg0)
         return;
     }
 
-    if (arg0->unk5C.h.unk5E.b == 0xB) {
+    if ((u8)arg0->unk5C.h.unk5E == 0xB) {
         ret = (Unkstruct_801202A0 *)guess_SpawnActor(0x33, 0, arg0);
     } else {
         switch (val & 0xFFFF0000) {

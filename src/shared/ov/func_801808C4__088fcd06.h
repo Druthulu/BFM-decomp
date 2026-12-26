@@ -7,29 +7,29 @@ extern unsigned char D_8018E68C[];
 extern unsigned char D_801A648C[];
 void func_801808C4(Unkstruct_801202A0 *param_1)
 {
-    switch (param_1->unk34.u) {
+    switch (param_1->unk34) {
     case 0:
         if ((param_1->unk72 & 0x4000) != 0) {
-            param_1->unk34.u = 1;
+            param_1->unk34 = 1;
             ((s32 (*)(void *, void *))guess_StartActorSequence)(param_1, &D_801A629C);
-            param_1->unk1C.s = 10;
+            param_1->unk1C = 10;
         }
         break;
     case 1:
         if (guess_TickWaitTimer(param_1) != 0) {
-            param_1->unkC1.u = 0;
-            param_1->unk2.u = 1;
-            param_1->unk34.u = 0;
-            param_1->unk1C.s = (rand() & 0x1f) + 0x46;
+            param_1->unkC1 = 0;
+            param_1->unk2 = 1;
+            param_1->unk34 = 0;
+            param_1->unk1C = (rand() & 0x1f) + 0x46;
             param_1->blkDC.f.extC.kSC02_000_801808C4.unkE0 = 0;
             param_1->blkDC.f.extC.kSC02_000_801808C4.unkE2 = param_1->unk20.h->unk10.w.unk12.u;
-            switch ((s32)((u32)param_1->unk70.u << 0x10) >> 0x18) {
+            switch ((s32)((u32)(u16)param_1->unk70 << 0x10) >> 0x18) {
             case 0:
             case 1:
             case 2:
             case 3:
             case 7:
-                if ((param_1->unkFE.u & 2) != 0) {
+                if (((u16)param_1->unkFE.h & 2) != 0) {
                     param_1->blkDC.f.extC.kSC02_000_801808C4.unkE2 = 0;
                 }
                 goto seq;
@@ -41,8 +41,8 @@ void func_801808C4(Unkstruct_801202A0 *param_1)
             default:
             seq:
                 param_1->blkDC.f.extC.kSC02_000_801808C4.unkE4 = 0x1e;
-                param_1->unk5C.h.unk5E.u = 0;
-                param_1->unk5C.h.unk5C.u = 0xaa10;
+                param_1->unk5C.h.unk5E = 0;
+                param_1->unk5C.h.unk5C = 0xaa10;
                 guess_UpdateActorModelMatrix(param_1);
                 guess_ClearVelocityAndSetGravity(param_1);
                 ((void (*)(void *, void *))guess_SetLocalVelocity)(param_1, D_8018E68C);

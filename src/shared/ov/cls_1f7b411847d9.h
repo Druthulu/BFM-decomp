@@ -4,9 +4,9 @@ void SHARED_FN(int param_1)
 {
     int iVar1;
 
-    iVar1 = ((Unkstruct_801202A0 *)param_1)->unk1C.s - 1;
-    ((Unkstruct_801202A0 *)param_1)->unk1C.s = iVar1;
+    iVar1 = ((Unkstruct_801202A0 *)param_1)->unk1C - 1;
+    ((Unkstruct_801202A0 *)param_1)->unk1C = iVar1;
     if (iVar1 == 0) {
-        ((Unkstruct_801202A0 *)param_1)->unk2.s = *(unsigned short *)(param_1 + 0x34);
+        ((Unkstruct_801202A0 *)param_1)->unk2 = *(unsigned short *)(param_1 + 0x34);
     }
 }

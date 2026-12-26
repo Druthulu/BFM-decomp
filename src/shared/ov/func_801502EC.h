@@ -13,10 +13,10 @@ s32 func_801502EC(s32 e, SVECTOR *a1, void *a2) {
     if (p < p + 96) {
         do {
             if (p->unk0 != 0) {
-                if ((p->unk5C.h.unk5C.u & 0x400) != 0) {
-                    if (p->unk58.s != 0) {
+                if ((p->unk5C.h.unk5C & 0x400) != 0) {
+                    if (p->unk58 != 0) {
                         test = save;
-                        if (func_80135D20(p->unk20.val, p->unk58.s, &test) != 0) {
+                        if (func_80135D20(p->unk20.val, p->unk58, &test) != 0) {
                             found = 1;
                             if (test.vy < a1->vy) {
                                 __builtin_memcpy(a1, &test, 8);

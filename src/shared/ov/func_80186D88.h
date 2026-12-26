@@ -10,7 +10,7 @@ void func_80186D88(Unkstruct_801202A0 *s0) {
     v0 = a0->unkC.i.hi.s;
     v1 = s0->unkC.i.hi.s;
     if ((v0 - 0x80) < v1) {
-        a0->unkFE.s = 1;
+        a0->unkFE.h = 1;
         sp[0] = s0->unk4.i.hi.u;
         sp[1] = s0->unk8.i.hi.u - 0x40;
         sp[2] = s0->unkC.i.hi.u;

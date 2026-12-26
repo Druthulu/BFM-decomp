@@ -10,8 +10,8 @@ void func_8013221C(Unkstruct_801202A0 *param_1)
         ((void (*)(void *))guess_FreeActorDuringSpawn)(param_1);
     } else {
         guess_InitModelObject(v0, 0);
-        param_1->unk58.s = (int)&D_8017F7D8;
-        param_1->unk5C.h.unk5C.s = 0x80;
-        param_1->unk2.u += 1;
+        param_1->unk58 = (int)&D_8017F7D8;
+        param_1->unk5C.h.unk5C = 0x80;
+        param_1->unk2 += 1;
     }
 }

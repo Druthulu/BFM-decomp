@@ -30,8 +30,8 @@ s32 arg0;
         s0->unk8.val = v0;
         s0->unkC.val = v1;
     }
-    v0 = s0->unk1C.s - 1;
-    s0->unk1C.s = v0;
+    v0 = s0->unk1C - 1;
+    s0->unk1C = v0;
     if (v0 == 0) {
         guess_FreeActor((void *)s0);
     }

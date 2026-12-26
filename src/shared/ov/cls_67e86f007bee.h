@@ -2,7 +2,7 @@
 void SHARED_FN(Unkstruct_801202A0 *a0) {
     a0->extD.kSC02_027_8018339C.unk100 = 1;
     a0->unk20.m->head.unk18.w.unk1A.u = 0x100;
-    a0->unkFE.s = 1;
-    guess_SpawnActor(0x156, a0->unk70.s, (s32)a0);
+    a0->unkFE.h = 1;
+    guess_SpawnActor(0x156, a0->unk70, (s32)a0);
     func_8012AD44((s32 *)a0, 2);
 }

@@ -8,7 +8,7 @@ void SHARED_FN(Unkstruct_801202A0 *arg0) {
     }
 
     /* Check field at +0xC1 */
-    val = arg0->unkC1.u;
+    val = arg0->unkC1;
     if (val == 5 || val == 0xD || val == 0xB || val == 0xE) {
         func_8002AC00(0x7);
     }

@@ -4,7 +4,7 @@ void SHARED_FN() {
 
     v1 = (Unkstruct_801202A0 *)func_8012E544(0x19C);
     if (v1 != 0) {
-        v1->unkFC.s = 0;
+        v1->unkFC.h = 0;
     }
 
     v1 = (Unkstruct_801202A0 *)func_8012E544(0x29A);

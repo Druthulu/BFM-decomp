@@ -3,8 +3,8 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
 {
     s32 v0;
 
-    if (a0->unk5C.h.unk5E.b == 0x23) {
-        a0->extD.kSC02_035_80181E98.unk100.u |= 0x4000;
+    if ((u8)a0->unk5C.h.unk5E == 0x23) {
+        a0->extD.kSC02_035_80181E98.unk100 |= 0x4000;
     }
     v0 = func_80153BD8(a0);
     if (v0 != 0) {

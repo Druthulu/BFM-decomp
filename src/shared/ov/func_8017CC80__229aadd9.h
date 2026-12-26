@@ -7,5 +7,5 @@ void func_8017CC80(Unkstruct_801202A0 *a0) {
         return;
     }
     ((void (*)(void *))func_80178D18)(a0);
-    a0->unk2.s = 1;
+    a0->unk2 = 1;
 }

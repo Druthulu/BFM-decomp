@@ -15,7 +15,7 @@ void func_80187738(Unkstruct_801202A0 *param_1) {
         return;
     }
     a1 = &D_801E0CBC;
-    v1 = param_1->unk70.s;
+    v1 = param_1->unk70;
     if (v1 == 0) {
         a1 = &D_801E087C;
     } else if (v1 == 1) {
@@ -28,7 +28,7 @@ void func_80187738(Unkstruct_801202A0 *param_1) {
     { s32 *q = &param_1->unk18.val; *q = 0xFFDBC000; }
     { s32 *q = &param_1->unk14.val; *q = 0xFFF40000; }
     rng = D_800B99DC;
-    t2  = param_1->unk2.u;
+    t2  = param_1->unk2;
     t72 = (s16)param_1->unk72;
     param_1->unk44.w.unk44 = 0;
     param_1->unk44.w.unk48 = 0x80000;
@@ -37,5 +37,5 @@ void func_80187738(Unkstruct_801202A0 *param_1) {
     rng = rng & 0x1F;
     param_1->unk10.i.hi.s = 0xF - rng;
     param_1->unk44.w.unk48 = t72 + 0x80000;
-    param_1->unk2.s = t2;
+    param_1->unk2 = t2;
 }

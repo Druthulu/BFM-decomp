@@ -18,6 +18,6 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     }
 
     if (v0 != 0) {
-        a0->unk2.u += 1;
+        a0->unk2 += 1;
     }
 }

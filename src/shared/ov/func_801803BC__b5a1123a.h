@@ -3,7 +3,7 @@
 extern s32 D_801B9DF8;
 void func_801803BC(Unkstruct_801202A0 *arg0) {
     Unkstruct_801202A0 *s0 = (s32)arg0;
-    s0->unk2.s = 3;
+    s0->unk2 = 3;
     guess_ShowObjectModel(s0);
     guess_StartActorSequence((s32 *)s0, (s32)&D_801B9DF8);
     func_80184C90(s0);

@@ -282,9 +282,9 @@ void func_800CB758(Unkstruct_80126B58 *a0) {
 
 
 void func_800CB760(Unkstruct_801202A0 *a0, s16 a1) {
-    if (a0->unk5C.h.unk60.s != a1) {
+    if (a0->unk5C.h.unk60 != a1) {
         guess_PlaySoundUnlessSkipped((u16)a1);
-        a0->unk5C.h.unk60.s = a1;
+        a0->unk5C.h.unk60 = a1;
     }
 }
 

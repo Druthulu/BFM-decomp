@@ -9,6 +9,6 @@ void SHARED_FN(s32 a0)
     ((RenderHead *)*(s32 *)(a0 + 0x20))->unk10.w.unk12.u =
         ((RenderHead *)*(s32 *)(a0 + 0x20))->unk10.w.unk12.u & 0xFFF;
     if (d + 0x1F < 0x3F) {
-        ((Unkstruct_801202A0 *)a0)->unk2.s = 8;
+        ((Unkstruct_801202A0 *)a0)->unk2 = 8;
     }
 }

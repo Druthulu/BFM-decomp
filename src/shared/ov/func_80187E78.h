@@ -8,9 +8,9 @@ void func_80187E78(Unkstruct_801202A0 *a0)
     a0->unk4.val -= val << 8;
     val = rcos(a0->unk20.h->unk10.w.unk12.s);
     a0->unkC.val -= val << 8;
-    if (--a0->unkFE.s == 0) {
-        a0->unk2.s = 6;
+    if (--a0->unkFE.h == 0) {
+        a0->unk2 = 6;
         func_8012D5E4(a0, (s32)&D_801C6FB4, (s32)&D_801C6FBC, 0xF);
-        a0->unkFE.s = 8;
+        a0->unkFE.h = 8;
     }
 }

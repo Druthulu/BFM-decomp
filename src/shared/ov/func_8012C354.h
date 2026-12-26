@@ -11,8 +11,8 @@ s32 guess_InitActorModel(Unkstruct_801202A0 *a0, Unkstruct_80186C30 *a1) {
     } else {
         v = a1->unk0.u;
     }
-    a0->unk76.s = v;
-    a0->unk5C.h.unk5C.s = a1->unk2;
+    a0->unk76 = v;
+    a0->unk5C.h.unk5C = a1->unk2;
     if (a1->unk4 != 0) {
         a0->unk20.val = ((s32 (*)(s32, s32))func_8001CFDC)(0x26, 0x85);
         if (a0->unk20.val == 0) {
@@ -22,7 +22,7 @@ s32 guess_InitActorModel(Unkstruct_801202A0 *a0, Unkstruct_80186C30 *a1) {
         guess_InitModelObject(a0->unk20.val, a1->unk4);
     }
     if (a1->unk8 != 0) {
-        a0->unk58.s = a1->unk8 | 0x60000000;
+        a0->unk58 = a1->unk8 | 0x60000000;
     }
     return 1;
 }

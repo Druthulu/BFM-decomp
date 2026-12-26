@@ -41,22 +41,22 @@ void func_80131340(Unkstruct_801202A0 *a0)
                       a0->unk20.h->unk10.w.unk12.s + 0x800, 0x1D);
     }
 
-    switch (a0->unkC2.u) {
+    switch (a0->unkC2) {
     case 0:
     case 1:
         if (a0->unkC4 & 4) {
             a0->unk20.h->unk10.w.unk10.u -= 0x100;
         }
-        a0->unk1C.s += 1;
-        if (a0->unk1C.s >= 0x3D) {
+        a0->unk1C += 1;
+        if (a0->unk1C >= 0x3D) {
             func_80131E00(a0, 0xD);
             return;
         }
-        if (a0->unkC2.u == 0) {
-            a0->unkC2.u = 1;
-            sp18.unk0.v1.unk0 = a0->unk38.h.unk3A.u;
-            sp18.unk0.v1.unk2 = a0->unk38.h.unk3E.u;
-            sp18.unk0.v1.unk4 = a0->unk38.h.unk42.u;
+        if (a0->unkC2 == 0) {
+            a0->unkC2 = 1;
+            sp18.unk0.v1.unk0 = a0->unk38.h.unk3A;
+            sp18.unk0.v1.unk2 = a0->unk38.h.unk3E;
+            sp18.unk0.v1.unk4 = a0->unk38.h.unk42;
             sp20 = sp18;
             sp20.unk0.v1.unk0 += sp10.unk0.v1.unk0;
             sp20.unk0.v1.unk2 += sp10.unk0.v1.unk2;
@@ -66,9 +66,9 @@ void func_80131340(Unkstruct_801202A0 *a0)
             sp20.unk0.v1.unk0 -= sp10.unk0.v1.unk0;
             sp20.unk0.v1.unk2 -= sp10.unk0.v1.unk2;
             sp20.unk0.v1.unk4 -= sp10.unk0.v1.unk4;
-            a0->unk38.h.unk3A.u = sp20.unk0.v1.unk0;
-            a0->unk38.h.unk3E.u = sp20.unk0.v1.unk2;
-            a0->unk38.h.unk42.u = sp20.unk0.v1.unk4;
+            a0->unk38.h.unk3A = sp20.unk0.v1.unk0;
+            a0->unk38.h.unk3E = sp20.unk0.v1.unk2;
+            a0->unk38.h.unk42 = sp20.unk0.v1.unk4;
             a0->unk4.i.hi.u = sp20.unk0.v1.unk0;
             a0->unk8.i.hi.u = sp20.unk0.v1.unk2;
             a0->unkC.i.hi.u = sp20.unk0.v1.unk4;
@@ -80,18 +80,18 @@ void func_80131340(Unkstruct_801202A0 *a0)
         }
         if (D_8018E6A0 & 0x4000) {
             guess_ClearVelocityAndSetGravity(a0);
-            a0->unkC2.u = 4;
+            a0->unkC2 = 4;
         } else if (D_8018E6A0 & 0x2000) {
             if (guess_HandleActorEventDefault(a0, D_8018E6A0) == 1) {
                 return;
             }
-            a0->unkC2.u = 2;
+            a0->unkC2 = 2;
             guess_SpawnActorType1C(a0, 1);
             a0->unk14.val = 0xFFF30000;
-            a0->unk1C.s = 0;
+            a0->unk1C = 0;
         } else if (D_8018E6A0 & 0x8000) {
-            a0->unkC2.u = 2;
-            a0->unk1C.s = 0;
+            a0->unkC2 = 2;
+            a0->unk1C = 0;
             a0->unk18.val = 0;
             a0->unk10.val = 0;
         }
@@ -101,8 +101,8 @@ void func_80131340(Unkstruct_801202A0 *a0)
         if (a0->unkC4 & 4) {
             a0->unk20.h->unk10.w.unk10.u -= 0x100;
         }
-        a0->unk1C.s += 1;
-        if (a0->unk1C.s >= 0x3D) {
+        a0->unk1C += 1;
+        if (a0->unk1C >= 0x3D) {
             func_80131E00(a0, 0xD);
             return;
         }
@@ -114,7 +114,7 @@ void func_80131340(Unkstruct_801202A0 *a0)
         }
         if (D_8018E6A0 & 0x4000) {
             guess_ClearVelocityAndSetGravity(a0);
-            a0->unkC2.u = 4;
+            a0->unkC2 = 4;
         } else if (D_8018E6A0 & 0x2000) {
             if (guess_HandleActorEventDefault(a0, D_8018E6A0) == 1) {
                 return;
@@ -122,12 +122,12 @@ void func_80131340(Unkstruct_801202A0 *a0)
             guess_SpawnActorType1C(a0, 1);
             /* MUST precede the 0x1C/0xC2 stores — see the header note on the /3 block. */
             a0->unk14.val = (-D_8018E6A4) / 3;
-            a0->unk1C.s = 0;
-            a0->unkC2.u = 3;
+            a0->unk1C = 0;
+            a0->unkC2 = 3;
             a0->unk20.h->unk10.w.unk10.u = 0;
         } else if (D_8018E6A0 & 0x8000) {
-            a0->unkC2.u = 3;
-            a0->unk1C.s = 0;
+            a0->unkC2 = 3;
+            a0->unk1C = 0;
             a0->unk20.h->unk10.w.unk10.u = 0;
             a0->unk18.val = 0;
             a0->unk10.val = 0;
@@ -158,7 +158,7 @@ void func_80131340(Unkstruct_801202A0 *a0)
             }
             if (D_8018E6A0 & 0x4000) {
                 guess_ClearVelocityAndSetGravity(a0);
-                a0->unkC2.u = 4;
+                a0->unkC2 = 4;
                 break;
             } else if (D_8018E6A0 & 0x2000) {
                 if (guess_HandleActorEventDefault(a0, D_8018E6A0) == 1) {
@@ -170,11 +170,11 @@ void func_80131340(Unkstruct_801202A0 *a0)
                 a0->unk10.val = 0;
             }
         }
-        if ((a0->unk1C.s & 3) == 3) {
+        if ((a0->unk1C & 3) == 3) {
             guess_SpawnActorType1C(a0, 1);
         }
-        a0->unk1C.s += 1;
-        if (a0->unk1C.s < 0x11) {
+        a0->unk1C += 1;
+        if (a0->unk1C < 0x11) {
             break;
         }
         if (!(D_8018E6A0 & 0x6000)) {
@@ -182,7 +182,7 @@ void func_80131340(Unkstruct_801202A0 *a0)
             return;
         }
         /* polarity MUST match case 4's — see the cross-jump note in the header. */
-        if (a0->unk76.s <= 0) {
+        if (a0->unk76 <= 0) {
             func_80131E00(a0, 6);
         } else {
             func_80131C78(a0);
@@ -199,17 +199,17 @@ void func_80131340(Unkstruct_801202A0 *a0)
             if (guess_HandleActorEventDefault(a0, D_8018E6A0) == 1) {
                 return;
             }
-            if (a0->unk76.s <= 0) {
+            if (a0->unk76 <= 0) {
                 func_80131E00(a0, 6);
             } else {
                 func_80131C78(a0);
             }
         } else {
-            if ((a0->unk1C.s & 3) == 3) {
+            if ((a0->unk1C & 3) == 3) {
                 guess_SpawnActorType1C(a0, 1);
             }
-            a0->unk1C.s += 1;
-            if (a0->unk1C.s >= 0x3D) {
+            a0->unk1C += 1;
+            if (a0->unk1C >= 0x3D) {
                 func_80131E00(a0, 0xD);
                 return;
             }

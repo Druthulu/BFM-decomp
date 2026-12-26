@@ -2,7 +2,7 @@
  * exemplar src/ov_SC05_018/ov_SC05_018_jr_8017D604.c:3319 · rank 1/2 by (casts of every form + !FAKE markers + pins, lowest address): casts 2, markers 0 */
 s32 SHARED_FN(void *a0)
 {
-    if (((Unkstruct_801202A0 *)*(s32 *)((s32)a0 + 0x64))->unk2.u != 2) {
+    if (((Unkstruct_801202A0 *)*(s32 *)((s32)a0 + 0x64))->unk2 != 2) {
         return 0;
     }
 
@@ -14,9 +14,9 @@ s32 SHARED_FN(void *a0)
         s32 p;
         u16 st2;
         p = *(s32 *)((s32)a0 + 0x64);
-        st2 = ((Unkstruct_801202A0 *)p)->unk2.u;
+        st2 = ((Unkstruct_801202A0 *)p)->unk2;
         st2++;
-        ((Unkstruct_801202A0 *)p)->unk2.u = st2;
+        ((Unkstruct_801202A0 *)p)->unk2 = st2;
     }
     func_80178BF8();
     return (s32)func_80172710;

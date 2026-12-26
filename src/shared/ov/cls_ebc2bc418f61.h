@@ -2,12 +2,12 @@
  * exemplar src/ov_SC04_002/ov_SC04_002_jr_8017BEBC.c:3476 · rank 2/2 by (casts of every form + !FAKE markers + pins, lowest address): casts 0, markers 0 */
 void SHARED_FN(s32 a0, void *a1)
 {
-    if ((((Unkstruct_801202A0 *)a1)->unk5C.h.unk5C.u & 0x8000) != 0) {
-        if (((Unkstruct_801202A0 *)a1)->unk5C.h.unk5E.u != 0x1D) {
-            ((Unkstruct_801202A0 *)a1)->unk5C.h.unk5C.u = ((Unkstruct_801202A0 *)a1)->unk5C.h.unk5C.u | 1;
-            ((Unkstruct_801202A0 *)a1)->unk5C.h.unk60.u = 0xa;
+    if ((((Unkstruct_801202A0 *)a1)->unk5C.h.unk5C & 0x8000) != 0) {
+        if (((Unkstruct_801202A0 *)a1)->unk5C.h.unk5E != 0x1D) {
+            ((Unkstruct_801202A0 *)a1)->unk5C.h.unk5C = ((Unkstruct_801202A0 *)a1)->unk5C.h.unk5C | 1;
+            ((Unkstruct_801202A0 *)a1)->unk5C.h.unk60 = 0xa;
             ((Unkstruct_801202A0 *)a1)->unk5C.h.unk62 = func_8012B6D4((s16 *)(a1 + 4), (s16 *)(a0 + 4));
-            ((Unkstruct_801202A0 *)a1)->unk5C.h.unk5E.u = 0x1D;
+            ((Unkstruct_801202A0 *)a1)->unk5C.h.unk5E = 0x1D;
         }
     }
 }

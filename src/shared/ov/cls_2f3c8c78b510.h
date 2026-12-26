@@ -5,7 +5,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
 {
     s32 result;
 
-    a0->unk34.u = a0->unk34.u + 1;
+    a0->unk34 = a0->unk34 + 1;
 
     guess_RequestSound(0x7A0, 0);
     guess_SetGameFlag(0xF6, 1);

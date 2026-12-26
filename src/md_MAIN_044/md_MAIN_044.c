@@ -391,7 +391,7 @@ s32 func_800CD894(void *a0) {
     e = guess_g_ObjectTable;
 loop:
     if (e->unk0 == 0x200) {
-        s32 f58 = e->unk58.s;
+        s32 f58 = e->unk58;
         if (f58 != 0) {
             s32 f20 = e->unk20.val;
             if (f20 != 0 && func_80135260(f20, f58, sp10, &sp18) != 0) {

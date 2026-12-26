@@ -9,7 +9,7 @@ void func_80184B94(Unkstruct_801202A0 *s0) {
     guess_SetForwardVelocity(s0, 0xFFFA0000);
     guess_ApplyAccelAndVelocity(s0);
     if (guess_DistSqXZToPoint(s0, s1) < 0x41) {
-        s32 idx = s0->unk70.u;
+        s32 idx = (u16)s0->unk70;
         s32 tmp1;
         s32 tmp2;
         Unkstruct_801202A0 *base;
@@ -18,27 +18,27 @@ void func_80184B94(Unkstruct_801202A0 *s0) {
         tmp1 = s1[1];
         s0->unk8.i.hi.u = tmp1;
         tmp2 = s1[2];
-        s0->unk2.u = 1;
+        s0->unk2 = 1;
         s0->unkC.i.hi.u = tmp2;
         base = s0->unk64;
         base->blkDC.f.extC.kSC03_118_80184B94.unkE0 |= D_8018EF88[idx];
     }
     if (!(s0->blkDC.f.extC.kSC03_118_80184B94.unkE0 & 0x20000000)) {
-        if (!(s0->unk70.u & 1)) {
-            state = s0->unk94.s;
+        if (!((u16)s0->unk70 & 1)) {
+            state = s0->unk94;
             if (state == 9) {
                 guess_RequestSound(0x77E, 0);
-                state = s0->unk94.s;
+                state = s0->unk94;
             }
             if (state != 0xF) {
                 return;
             }
             msg = 0x77D;
         } else {
-            state = s0->unk94.s;
+            state = s0->unk94;
             if (state == 0xF) {
                 guess_RequestSound(0x781, 0);
-                state = s0->unk94.s;
+                state = s0->unk94;
             }
             if (state != 0x1B) {
                 return;

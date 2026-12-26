@@ -17,7 +17,7 @@ void func_80144558(Unkstruct_801202A0 *param_1) {
         s0->head.unk8.w.unk8.u = param_1->unk4.i.hi.u;
         s0->head.unk8.w.unkA.u = param_1->unk8.i.hi.u;
         s0->head.unk8.w.unkC.u = param_1->unkC.i.hi.u;
-        param_1->unk2.u = 1;
+        param_1->unk2 = 1;
         func_8012B200(param_1);
     }
 }

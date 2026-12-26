@@ -9,6 +9,6 @@ void SHARED_FN(s32 a0) {
 
     if (val < 0) {
         ((Unkstruct_800B5BD8 *)ptr)->head.unk0.s = 0;
-        ((Unkstruct_801202A0 *)a0)->unk2.u = ((Unkstruct_801202A0 *)a0)->unk2.u + 1;
+        ((Unkstruct_801202A0 *)a0)->unk2 = ((Unkstruct_801202A0 *)a0)->unk2 + 1;
     }
 }

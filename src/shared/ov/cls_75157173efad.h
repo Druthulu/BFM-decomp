@@ -6,6 +6,6 @@
 void SHARED_FN(Unkstruct_801202A0 *arg0)
 {
     if (arg0->unkCC.val != 0) {
-        arg0->unkCC.a->unkFC.u = 1;
+        arg0->unkCC.a->unkFC.h = 1;
     }
 }

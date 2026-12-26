@@ -10,13 +10,13 @@ void func_8012AAAC(Unkstruct_801202A0 *arg0) {
     s32 head;
 
     arg0->unk72 = (u16) (arg0->unk72 & 0xBFFF);
-    ptr = &arg0->unk90[arg0->unk94.s];
+    ptr = &arg0->unk90[arg0->unk94];
     if (ptr->unk4 < 0) {
         switch (ptr->unk4) {
         case -2:
             link = arg0->unk9C;
             if (link == 0) {
-                arg0->unk98.s = 0;
+                arg0->unk98 = 0;
                 break;
             }
             goto pop;
@@ -28,17 +28,17 @@ pop:
                 arg0->unk90 = link;
                 arg0->unk9C = 0;
                 arg0->unk9A = 0;
-                arg0->unk94.s = back;
+                arg0->unk94 = back;
                 func_8012AAAC(arg0);
                 break;
             }
-            arg0->unk94.s = 0;
+            arg0->unk94 = 0;
             func_8012AAAC(arg0);
             arg0->unk72 = (u16) (arg0->unk72 | 0x4000);
             break;
         case -4:
             head = ptr->unk0;
-            arg0->unk94.s = 0;
+            arg0->unk94 = 0;
             arg0->unk9C = 0;
             arg0->unk9A = 0;
             arg0->unk90 = head;
@@ -46,15 +46,15 @@ pop:
             func_8012AAAC(arg0);
             break;
         case -3:
-            cnt = arg0->unk94.s + 1;
-            arg0->unk94.s = cnt;
+            cnt = arg0->unk94 + 1;
+            arg0->unk94 = cnt;
             if (arg0->unk9C != 0) {
                 func_8012AAAC(arg0);
                 break;
             }
             saved = (s32)arg0->unk90;
             next = ptr->unk0;
-            arg0->unk94.s = 0;
+            arg0->unk94 = 0;
             arg0->unk9C = 0;
             arg0->unk9A = 0;
             arg0->unk90 = next;
@@ -64,18 +64,18 @@ pop:
             arg0->unk9A = (s16) cnt;
             break;
         case -50:
-            arg0->unk94.s = arg0->unk94.s + 1;
+            arg0->unk94 = arg0->unk94 + 1;
             func_8012AAAC(arg0);
             arg0->unk72 = (u16) (arg0->unk72 | 0x2000);
             break;
         case -5:
             arg0->unk72 = (u16) (arg0->unk72 | 0x400);
-            arg0->unk94.s = arg0->unk94.s - 1;
+            arg0->unk94 = arg0->unk94 - 1;
             func_8012AAAC(arg0);
             break;
         }
     } else {
         arg0->unk20.h->unk20.s = ptr->unk0;
-        arg0->unk98.s = ptr->unk4;
+        arg0->unk98 = ptr->unk4;
     }
 }

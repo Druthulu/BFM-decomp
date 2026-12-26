@@ -6,7 +6,7 @@ void func_80144458(Unkstruct_801202A0 *arg0) {
     RenderHead *temp_v0;
 
     temp_s2 = arg0->unkCC.s;
-    if (arg0->unk70.s == 0) {
+    if (arg0->unk70 == 0) {
         temp_v0 = arg0->unk64->unk20.h;
         if (((void *)temp_v0) != NULL) {
             temp_s0 = (temp_v0->unk10.w.unk12.s - 0x400) & 0xFFF;

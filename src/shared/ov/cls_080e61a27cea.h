@@ -5,9 +5,9 @@ void SHARED_FN(s32 a0) {
     s16 t;
 
     v1 = (s32)((Unkstruct_801202A0 *)a0)->unk78;
-    ((Unkstruct_801202A0 *)a0)->unk2.s = 1;
+    ((Unkstruct_801202A0 *)a0)->unk2 = 1;
     t = *(u16 *)(v1 + 2);
     v1 = ((Unkstruct_801202A0 *)a0)->unk20.val;
-    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.s = t;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = t;
     *(s16 *)(v1 + 0x18) = 0x1800;
 }

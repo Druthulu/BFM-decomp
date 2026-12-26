@@ -20,7 +20,7 @@ void func_8016D688(Unkstruct_8011D030 *param_1)
         iVar2->head.unk18.w.unk1A.u = 0x1400;
         iVar2->head.unk4.u = iVar2->head.unk4.u | 0x50000000;
         iVar3 = param_1->unk30.act;
-        param_1->unk24.w.unk28.u = iVar3->unk36.u;
+        param_1->unk24.w.unk28.u = iVar3->unk36;
         param_1->unk10.i.hi.u = iVar3->unk4.i.hi.u;
         param_1->unk14.i.hi.s = iVar3->unk8.i.hi.u - 0x28;
         param_1->unk18.i.hi.u = iVar3->unkC.i.hi.u;

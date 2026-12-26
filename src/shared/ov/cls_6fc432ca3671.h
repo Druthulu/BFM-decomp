@@ -4,11 +4,11 @@ void SHARED_FN(s32 a0) {
     s32 t;
 
     func_8012CBA4(a0);
-    t = ((Unkstruct_801202A0 *)a0)->unk1C.s - 1;
-    ((Unkstruct_801202A0 *)a0)->unk1C.s = t;
+    t = ((Unkstruct_801202A0 *)a0)->unk1C - 1;
+    ((Unkstruct_801202A0 *)a0)->unk1C = t;
     if (t == 0) {
-        ((Unkstruct_801202A0 *)a0)->unk1C.s = 0x6;
-        ((Unkstruct_801202A0 *)a0)->unk2.s = 0x2;
+        ((Unkstruct_801202A0 *)a0)->unk1C = 0x6;
+        ((Unkstruct_801202A0 *)a0)->unk2 = 0x2;
     }
     func_8012DFD4((u8 *)a0);
 }

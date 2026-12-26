@@ -9,17 +9,17 @@ void SHARED_FN(Unkstruct_801202A0 *arg0) {
     void *t;
     void *p;
 
-    arg0->unk2.u = 1;
+    arg0->unk2 = 1;
     t = arg0->unk78;
     a = *(u16 *)((u8 *)t + 2);
-    b = arg0->unk88.u;
-    c = arg0->unk8A.u;
-    d = arg0->unk8C.u;
-    e = arg0->unk70.u;
+    b = arg0->unk88;
+    c = arg0->unk8A;
+    d = arg0->unk8C;
+    e = (u16)arg0->unk70;
     arg0->unk4.i.hi.u = b;
     arg0->unk8.i.hi.u = c;
     arg0->unkC.i.hi.u = d;
-    arg0->unk5C.h.unk5C.u = a;
+    arg0->unk5C.h.unk5C = a;
     if (e & 1) {
         p = arg0->unk20.p;
         ((Unkstruct_8001C9D0 *)p)->head.unk2C.u |= 0x10;

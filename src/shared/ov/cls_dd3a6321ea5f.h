@@ -3,9 +3,9 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     s32 var_s0;
 
     var_s0 = 0x10000;
-    a0->unk5C.h.unk5C.s = 0;
-    a0->unk1C.s = 0x1E;
-    if ((a0->unk70.u & 1) == 0) {
+    a0->unk5C.h.unk5C = 0;
+    a0->unk1C = 0x1E;
+    if (((u16)a0->unk70 & 1) == 0) {
         var_s0 = 0x6400;
     }
     if (func_8012BD14(a0) < var_s0) {

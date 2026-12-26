@@ -15,10 +15,10 @@ s32 func_8014E284(Unkstruct_80126B58 *a0, s16 *arg1, s16 *arg2) {
     if ((s16)(dx | dz) != 0) {
         for (p = guess_g_ObjectTable; p < guess_g_ObjectTable + 96; p++) {
             if (p->unk0 == 0) continue;
-            if (p->unk58.s == 0) continue;
-            if ((p->unk5C.h.unk5C.u & 0x1000) == 0) continue;
+            if (p->unk58 == 0) continue;
+            if ((p->unk5C.h.unk5C & 0x1000) == 0) continue;
             /* §17a-1 fn-ptr cast: keep the canonical extern, call with the intended sig. */
-            if (((s32 (*)(s32, s32, u16 *, u16 *))func_80135A4C)(p->unk20.val, p->unk58.s, a1, a2) == 0) continue;
+            if (((s32 (*)(s32, s32, u16 *, u16 *))func_80135A4C)(p->unk20.val, p->unk58, a1, a2) == 0) continue;
             ax = p->unk4.i.hi.u - a0->unk4.i.hi.u;
             az = p->unkC.i.hi.u - a0->unkC.i.hi.u;
             r1 = (s16)ratan2(dz, dx);

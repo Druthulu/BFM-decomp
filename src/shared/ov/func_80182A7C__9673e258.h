@@ -3,7 +3,7 @@
 void func_80182A7C(Unkstruct_801202A0 *arg0) {
     if (func_80178970() != 0) {
         ((void (*)(s32))func_80178D18)((s32)arg0);
-        arg0->unk2.s = 5;
+        arg0->unk2 = 5;
         ((void (*)(s32, s32))func_80184CB8)((int)arg0, (int)&D_80191C08);
     }
 }

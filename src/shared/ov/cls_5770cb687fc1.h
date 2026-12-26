@@ -6,7 +6,7 @@ s32 SHARED_FN(void *a0)
     u16 v1;
 
     v0p = &s0->unk64;
-    v1 = (*v0p)->unk2.u;
+    v1 = (*v0p)->unk2;
     if (v1 != 0x5) {
         return 0;
     }
@@ -19,7 +19,7 @@ s32 SHARED_FN(void *a0)
         return 0;
     }
 
-    (*v0p)->unk2.u = 0x6;
+    (*v0p)->unk2 = 0x6;
     func_80178BF8();
 
     return (s32)func_80172710;

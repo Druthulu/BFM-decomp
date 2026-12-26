@@ -3,7 +3,7 @@
 void SHARED_FN(s32 arg0) {
     s32 temp;
     temp = ((Unkstruct_8018868C *)arg0)->unk64;
-    ((Unkstruct_8018868C *)arg0)->unk2.u = 6;
-    ((Unkstruct_8018868C *)arg0)->unk34.u = 0;
+    ((Unkstruct_8018868C *)arg0)->unk2 = 6;
+    ((Unkstruct_8018868C *)arg0)->unk34 = 0;
     *(u16 *)(((Unkstruct_8018868C *)arg0)->unk20.val + 0x12) = *(u16 *)(*(s32 *)(temp + 0x20) + 0x12);
 }

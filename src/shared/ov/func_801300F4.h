@@ -4,11 +4,11 @@ extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 void func_801300F4(Unkstruct_801202A0 *a0) {
     s32 done = 0;
     s32 r;
-    a0->unkC1.u = 0xD;
-    if ((a0->unkB4.u & 0x2000) != 0) {
-        a0->unk5C.h.unk5C.u = 0;
-        a0->unk1C.s = 0x1E;
-        a0->unk98.u = 0;
+    a0->unkC1 = 0xD;
+    if (((u32)a0->unkB4 & 0x2000) != 0) {
+        a0->unk5C.h.unk5C = 0;
+        a0->unk1C = 0x1E;
+        a0->unk98 = 0;
         a0->unk20.h->unk10.w.unk10.u = 0;
         r = guess_StartActorSequenceById(a0, 0x27);
         if (r != 0) {

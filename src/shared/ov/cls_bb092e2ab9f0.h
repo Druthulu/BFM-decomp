@@ -15,7 +15,7 @@ s32 SHARED_FN(Unkstruct_801202A0 *arg0) {
     pointB[2] = arg0->unkC.i.hi.u;
     pointA[1] = guess_g_PlayerPosY - 42;
 
-    addr = (Unkstruct_80135EB0 *)((arg0->unk58.s & 0xFFFFFFF) | 0x80000000);
+    addr = (Unkstruct_80135EB0 *)((arg0->unk58 & 0xFFFFFFF) | 0x80000000);
 
     if (((addr->unk4.s + pointB[0]) > pointA[0]) ||
         ((addr->unk6.s + pointB[0]) < pointA[0]) ||
@@ -31,6 +31,6 @@ s32 SHARED_FN(Unkstruct_801202A0 *arg0) {
     diff[2] = pointA[2] - pointB[2];
 
     ((void (*)(s16 *, s16 *))VectorNormalSS)(diff, diff);
-    guess_SetPlayerHit(1, 8193, arg0->blkDC.f.unkDC.i.lo.s, 14, (s32)pointA, (s32)diff);
+    guess_SetPlayerHit(1, 8193, arg0->blkDC.f.unkDC.i.lo, 14, (s32)pointA, (s32)diff);
     return 1;
 }

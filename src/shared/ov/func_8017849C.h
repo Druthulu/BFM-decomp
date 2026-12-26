@@ -15,19 +15,19 @@ void func_8017849C(void) {
             s32 tbl; s32 c6c;
             func_8017869C(p);
             p->unk38.w.w38 = p->unk4.val;
-            c6c = p->unkC0.u;
+            c6c = p->unkC0;
             p->unk38.w.w3C = p->unk8.val;
             tbl = D_8011DB08;
             p->unk38.w.w40 = p->unkC.val;
-            if (c6c != 0 && p->unkC1.u != 0) {
+            if (c6c != 0 && p->unkC1 != 0) {
                 func_80130D0C(p);
             } else {
                 (*(void (**)(s32))(tbl + p->unk0 * 4))((s32)p);
             }
             if (p->unk20.val != 0) {
-                p->unk20.h->unk8.w.unk8.s = p->unk4.i.hi.u + p->unk50.w.unk50.u;
-                p->unk20.h->unk8.w.unkA.s = p->unk8.i.hi.u + p->unk50.w.unk52.u;
-                p->unk20.h->unk8.w.unkC.s = p->unkC.i.hi.u + p->unk50.w.unk54.u;
+                p->unk20.h->unk8.w.unk8.s = p->unk4.i.hi.u + p->unk50.w.unk50;
+                p->unk20.h->unk8.w.unkA.s = p->unk8.i.hi.u + p->unk50.w.unk52;
+                p->unk20.h->unk8.w.unkC.s = p->unkC.i.hi.u + p->unk50.w.unk54;
             }
         }
         i++;

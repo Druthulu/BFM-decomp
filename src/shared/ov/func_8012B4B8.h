@@ -27,13 +27,13 @@ s32 func_8012B4B8(int param_1)
         RotMatrixY((int)obj->head.unk10.w.unk12.s, &m.m);
         obj->unk34.coord = m.m;
         o2 = self->unk20.m;
-        sVar1 = self->unk4.i.hi.u + self->unk50.w.unk50.u;
+        sVar1 = self->unk4.i.hi.u + self->unk50.w.unk50;
         o2->head.unk8.w.unk8.s = sVar1;
         o2->unk34.f.unk48 = (int)sVar1;
-        sVar1 = self->unk8.i.hi.u + self->unk50.w.unk52.u;
+        sVar1 = self->unk8.i.hi.u + self->unk50.w.unk52;
         o2->head.unk8.w.unkA.s = sVar1;
         o2->unk34.f.unk4C = (int)sVar1;
-        sVar1 = self->unkC.i.hi.u + self->unk50.w.unk54.u;
+        sVar1 = self->unkC.i.hi.u + self->unk50.w.unk54;
         o2->head.unk8.w.unkC.s = sVar1;
         o2->head.unk2C.u = o2->head.unk2C.u | 1;
         o2->unk34.f.unk50 = (int)sVar1;

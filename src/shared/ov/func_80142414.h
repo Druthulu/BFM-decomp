@@ -4,6 +4,6 @@ void func_80142414(s32 a0, s16 a1) {
     Unkstruct_801202A0 *v0;
     v0 = guess_SpawnActorNoArg(0x13, a0);
     if (v0 != 0) {
-        v0->unk50.w.unk52.s = a1;
+        v0->unk50.w.unk52 = a1;
     }
 }

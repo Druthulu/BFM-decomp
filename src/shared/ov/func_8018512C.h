@@ -17,7 +17,7 @@ void func_8018512C(Unkstruct_801202A0 *p) {
     ((void (*)(void *))func_80185F8C)(p);
     a0 = func_80185D58(p);
     if (a0 != 0) {
-        p->blkDC.f.unkDC.i.hi.s = a0;
+        p->blkDC.f.unkDC.i.hi = a0;
     }
     {
         s32 idx;
@@ -56,8 +56,8 @@ void func_8018512C(Unkstruct_801202A0 *p) {
         p->unk14.val = 0;
         q->head.unk10.w.unk14.s = -0x400;
         func_80187354(p);
-        func_8018623C((p->blkDC.f.unkDC.i.hi.s != 0x100) ? 0x4D7 : 0x4DE, 0);
+        func_8018623C((p->blkDC.f.unkDC.i.hi != 0x100) ? 0x4D7 : 0x4DE, 0);
         func_8018623C(0x4DF, 0x107F);
-        p->unk2.s = p->unk2.u - 1;
+        p->unk2 = p->unk2 - 1;
     }
 }

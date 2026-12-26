@@ -13,7 +13,7 @@ void func_80142E38(Unkstruct_801202A0 *param_1)
         sVar1 = (*(unsigned short *)((u8 *)param_1 + 0x70) & 0xf) * 0x600 + 0x1200;
         iVar2->head.unk18.w.unk1A.s = sVar1;
         iVar2->head.unk18.w.unk18.s = sVar1;
-        param_1->unkFC.s = 0;
+        param_1->unkFC.h = 0;
         ((void (*)(void *))func_80142B2C)(param_1);
     }
 }

@@ -7,13 +7,13 @@ void func_80130C08(Unkstruct_801202A0 *arg0) {
     u32 cond;
     flag = 0;
     if (!((u32)arg0->unkC4 & 2)) {
-        if (arg0->unkB4.u & 0x20000) {
-            if (arg0->unkB4.u & 1) {
+        if ((u32)arg0->unkB4 & 0x20000) {
+            if ((u32)arg0->unkB4 & 1) {
                 if ((u8)((s32 (*)(void *))func_8012CBCC)(arg0) == 2) {
                     ((void (*)(void *, s32))func_80131E00)((void *)arg0, 0x12);
                     return;
                 }
-                if (arg0->unkC2.u != 0) {
+                if (arg0->unkC2 != 0) {
                     cond = guess_TickWaitTimer(arg0);
                 } else {
                     cond = arg0->unk72 & 0x4000;

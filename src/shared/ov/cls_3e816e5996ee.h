@@ -4,8 +4,8 @@ void SHARED_FN(Unkstruct_801202A0 *arg0)
 {
     if (guess_TickWaitTimer(arg0) != 0) {
         if (((s32 (*)(void *))func_8012BE54)(arg0) <= 0x40000) {
-            arg0->unk2.s = 2;
-            arg0->unk1C.s = 0;
+            arg0->unk2 = 2;
+            arg0->unk1C = 0;
         }
     }
 }

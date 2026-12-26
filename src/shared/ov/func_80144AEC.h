@@ -5,6 +5,6 @@ void func_80144AEC(Unkstruct_801202A0 *a0) {
     old = a0->blkDC.f.unkDC.val;
     a0->blkDC.f.unkDC.val = (s32)&func_80144B14;
     a0->unk0 = 0x83;
-    a0->unk2.s = 1;
+    a0->unk2 = 1;
     a0->unkCC.val = old;
 }

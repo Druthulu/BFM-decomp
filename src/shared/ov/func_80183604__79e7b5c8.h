@@ -7,7 +7,7 @@ s32 func_80183604(Unkstruct_801202A0 *param_1) {
     Unkstruct_801202A0 *ptr2;
     s32 result;
     do { ptr = (Unkstruct_801202A0 *)(((s32)obj->unk64)); } while (0);
-    if (ptr->unk2.u != 6) {
+    if (ptr->unk2 != 6) {
         return 0;
     }
     result = func_8012BD14(ptr);
@@ -15,7 +15,7 @@ s32 func_80183604(Unkstruct_801202A0 *param_1) {
         return 0;
     }
     ptr2 = (Unkstruct_801202A0 *)(((s32)obj->unk64));
-    ptr2->unk2.u = 0xB;
+    ptr2->unk2 = 0xB;
     func_80178BF8();
     return (s32)func_80172710;
 }

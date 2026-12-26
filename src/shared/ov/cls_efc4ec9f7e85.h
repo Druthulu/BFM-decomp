@@ -13,13 +13,13 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     }
     guess_InitModelObject(v0, s0_ptr[1]);
     guess_StartActorSequence(a0, (void *)s0_ptr[2]);
-    a0->unk5C.h.unk5C.s = 0;
-    a0->unk58.s = 0;
+    a0->unk5C.h.unk5C = 0;
+    a0->unk58 = 0;
     sp[0] = a0->unk4.i.hi.u;
     sp[1] = a0->unk8.i.hi.u;
     sp[2] = a0->unkC.i.hi.u;
     func_800D20C0(&sp[0], &sp[4], 0);
     func_800D23D0(&sp[4]);
     a0->unk20.h->unk10.w.unk12.s = sp[5] + 0x800;
-    a0->unk2.u += 1;
+    a0->unk2 += 1;
 }

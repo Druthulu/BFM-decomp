@@ -11,8 +11,8 @@ void func_801898BC(Unkstruct_801202A0 *a0) {
     if (p->unk18.w.unk1A.s > 0x800) {
         p->unk18.w.unk1A.s = p->unk18.w.unk1A.s - 0x200;
     }
-    t = a0->unk1C.s + 1;
-    a0->unk1C.s = t;
+    t = a0->unk1C + 1;
+    a0->unk1C = t;
     if (t & 0x10) {
         v = ((t & 0xF) >> 1) + 9;
     } else {

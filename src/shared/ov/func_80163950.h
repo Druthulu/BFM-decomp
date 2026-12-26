@@ -12,9 +12,9 @@ s32 func_80163950(Ent_80164930_80164930 *a0) {
     sp18.vy = sp18.vy + 0x8;
     for (p = guess_g_ObjectTable; (s32)p < guess_g_ObjectTable + 0x60; p += 1) {
         if (p->unk0 == 0) continue;
-        if ((p->unk5C.h.unk5C.u & 0x400) == 0) continue;
-        if (p->unk58.s == 0) continue;
-        if (func_80135A4C(p->unk20.val, p->unk58.s, ((s32 *)&sp10), (s32)&sp18) != 0) {
+        if ((p->unk5C.h.unk5C & 0x400) == 0) continue;
+        if (p->unk58 == 0) continue;
+        if (func_80135A4C(p->unk20.val, p->unk58, ((s32 *)&sp10), (s32)&sp18) != 0) {
             func_80015954((s32)&sp18, (u8 *)a0 + 4);
             return 1;
         }

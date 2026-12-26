@@ -2,9 +2,9 @@
  * exemplar src/ov_SC03_091/ov_SC03_091_jr_8018326C.c:994 · rank 4/4 by (casts of every form + !FAKE markers + pins, lowest address): casts 1, markers 0 */
 void SHARED_FN(void *a0) {
     s32 v1 = ((Unkstruct_80185404 *)a0)->unkCC.val;
-    ((Unkstruct_80185404 *)a0)->unk2.s = 9;
-    ((Unkstruct_80185404 *)a0)->unk1C.s = 0x20;
-    ((Unkstruct_80185404 *)a0)->unk34.s = 0;
+    ((Unkstruct_80185404 *)a0)->unk2 = 9;
+    ((Unkstruct_80185404 *)a0)->unk1C = 0x20;
+    ((Unkstruct_80185404 *)a0)->unk34 = 0;
     if (v1 != 0) {
         *(s16 *)(v1 + 0xFC) = 1;
     }

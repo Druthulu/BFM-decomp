@@ -5,8 +5,8 @@ s32 func_8014E514(Unkstruct_80126B58 *a0, s32 a1, s32 a2) {
     s32 q;
     p = a0->unk17C;
     if (p->unk0 != 0 &&
-        (p->unk5C.h.unk5C.u & 0x40) != 0 &&
-        (q = p->unk58.s) != 0 &&
+        (p->unk5C.h.unk5C & 0x40) != 0 &&
+        (q = p->unk58) != 0 &&
         func_80135888(p->unk20.val, q, a1, a2) != 0) {
         goto success;
     }

@@ -7,5 +7,5 @@ void func_80180D48(Unkstruct_801202A0 *a0) {
         return;
     }
     guess_StartActorSequence(a0, &D_801BC508);
-    a0->unk2.u += 1;
+    a0->unk2 += 1;
 }

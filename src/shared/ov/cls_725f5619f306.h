@@ -3,9 +3,9 @@
 void SHARED_FN(Unkstruct_801202A0 *a0)
 {
     guess_ClearVelocityAndSetGravity(a0);
-    a0->unk1C.s = 0x40;
-    a0->unk2.s = 2;
-    a0->unk34.u = 0;
+    a0->unk1C = 0x40;
+    a0->unk2 = 2;
+    a0->unk34 = 0;
     a0->blkDC.f.extC.kcls_725f5619f306.unkE4 = 0;
     a0->blkDC.f.extC.kcls_725f5619f306.unkE8 = 0x40;
 }

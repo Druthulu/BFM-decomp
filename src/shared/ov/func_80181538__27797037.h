@@ -13,7 +13,7 @@ void func_80181538(Unkstruct_801202A0 *param_1) {
         return;
     }
     func_80130D48(param_1);
-    switch ((s32)((u32)param_1->unk70.u << 0x10) >> 0x18) {
+    switch ((s32)((u32)(u16)param_1->unk70 << 0x10) >> 0x18) {
     case 0:
     case 1:
     case 2:

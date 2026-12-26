@@ -2,11 +2,11 @@
  * exemplar src/ov_SC05_003/ov_SC05_003_jr_8017BEBC.c:4223 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0 */
 void SHARED_FN(Unkstruct_801202A0 *param_1)
 {
-    if ((param_1->unk70.u & 1) != 0) {
+    if (((u16)param_1->unk70 & 1) != 0) {
         return;
     }
     if (guess_DistSqXZToPoint((s32)param_1, (u16 *)&D_80126CB4) > 0x240000) {
         return;
     }
-    param_1->unk2.s = 0xC;
+    param_1->unk2 = 0xC;
 }

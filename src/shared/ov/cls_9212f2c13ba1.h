@@ -15,7 +15,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
 
     RotMatrixY(a0->unk20.h->unk10.w.unk12.s, mp);
 
-    m.t[0] = a0->unkFE.s;
+    m.t[0] = a0->unkFE.h;
     m.t[1] = a0->unk8.i.hi.s;
     m.t[2] = a0->extD.kcls_9212f2c13ba1.unk100;
 

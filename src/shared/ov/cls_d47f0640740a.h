@@ -7,8 +7,8 @@ void SHARED_FN(s32 a0)
     s0 = a0;
     v0 = ((s32 (*)(s32))func_8012CBCC)(a0);
     if (v0 != 0) {
-        s0->unkFC.s = -s0->unkFC.u;
-        s0->unkFE.s = -s0->unkFE.u;
+        s0->unkFC.h = -(u16)s0->unkFC.h;
+        s0->unkFE.h = -(u16)s0->unkFE.h;
         s0->extD.kcls_d47f0640740a.unk100 = -(u16)s0->extD.kcls_d47f0640740a.unk100;
         if (v0 & 0x8000) {
             s0->unk10.val = -s0->unk10.val;
@@ -19,13 +19,13 @@ void SHARED_FN(s32 a0)
         }
     }
 
-    s0->unk20.m->head.unk10.w.unk10.u += s0->unkFC.u;
-    s0->unk20.m->head.unk10.w.unk12.u += s0->unkFE.u;
+    s0->unk20.m->head.unk10.w.unk10.u += (u16)s0->unkFC.h;
+    s0->unk20.m->head.unk10.w.unk12.u += (u16)s0->unkFE.h;
     s0->unk20.m->head.unk10.w.unk14.u += (u16)s0->extD.kcls_d47f0640740a.unk100;
 
-    if (--s0->unk1C.s < 0x10) {
+    if (--s0->unk1C < 0x10) {
         s0->unk20.m->head.unk4.u ^= 0x80000000;
-        if (s0->unk1C.s == 0) {
+        if (s0->unk1C == 0) {
             guess_FreeActor((void *)s0);
         }
     }

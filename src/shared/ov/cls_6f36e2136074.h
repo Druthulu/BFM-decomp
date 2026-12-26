@@ -11,6 +11,6 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         if ((u32)func_8002953C() >= 0x23U) {
             func_8002AC00(0x25);
         }
-        a0->unk2.u += 1;
+        a0->unk2 += 1;
     }
 }

@@ -11,7 +11,7 @@ void func_8015D57C(Unkstruct_80126B58 *arg0)
     p = ((s16 *)arg0->unk178);
     if (p != 0) {
         if (p->unk0 == 0x1F8) {
-            p->unkFC.s = 1;
+            p->unkFC.h = 1;
             func_801746DC();
         }
     }

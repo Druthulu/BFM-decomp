@@ -8,6 +8,6 @@ void func_80186C44(Unkstruct_801202A0 *a0) {
     } else {
         ((void (*)(s32, u8 *))guess_InitModelObject)(v0, D_801DCA30);
         ((void (*)(void *, u8 *))guess_StartActorSequence)(a0, ((u8 *)&D_8018AF28));
-        a0->unk2.s = 1;
+        a0->unk2 = 1;
     }
 }

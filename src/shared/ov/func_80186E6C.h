@@ -12,17 +12,17 @@ void func_80186E6C(Unkstruct_801202A0 *param_1)
         return;
     }
     ((void (*)(s32, void *))guess_InitModelObject)(
-        v0, (param_1->unk70.s != 0) ? &D_801E2164 : &D_801E071C);
+        v0, (param_1->unk70 != 0) ? &D_801E2164 : &D_801E071C);
     func_8001D0E8(param_1->unk20.val, 0x140, 0xF0);
     addr = (s32)&D_8018F3B4;
-    param_1->unk58.s = addr | 0x40000000;
-    param_1->unk5C.h.unk5C.u |= 0xC00;
+    param_1->unk58 = addr | 0x40000000;
+    param_1->unk5C.h.unk5C |= 0xC00;
     guess_StartActorSequence(param_1, D_8018AF28);
     v2 = 4;
-    if (param_1->unk70.s != 0) {
+    if (param_1->unk70 != 0) {
         v2 = 1;
     }
     param_1->unk75 = v2;
     func_8012B200((u8 *)param_1);
-    param_1->unk2.u = param_1->unk2.u + 1;
+    param_1->unk2 = param_1->unk2 + 1;
 }

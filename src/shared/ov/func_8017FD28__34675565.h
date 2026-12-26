@@ -5,8 +5,8 @@ void func_8017FD28(Unkstruct_801202A0 *arg0) {
     s32 result = func_801789AC(arg0);
     if (result != 0) {
         ((void (*)(s32))func_80178D18)((s32)s0);
-        s0->unk2.s = 5;
-        s0->unk34.s = 1;
+        s0->unk2 = 5;
+        s0->unk34 = 1;
         guess_ShowObjectModel((s32)s0);
         guess_StartActorSequence((s32 *)s0, (s32)&D_801B99A8);
     }

@@ -37,7 +37,7 @@ s32 func_8014EE14(Unkstruct_80126B58 *arg0, s16 * arg1, s16 * arg2)
                 (s32)psVar4 != ((u16 *)arg0->unk174) &&
                 (piVar5[1] & 0x1800) != 0) {
                 guess_g_BoxHitFlags = 0;
-                iVar2 = ((s32 (*)(s32, s32, s32, void *))func_80135A4C)(piVar5[-0xe], psVar4->unk58.s, arg1, param_3);
+                iVar2 = ((s32 (*)(s32, s32, s32, void *))func_80135A4C)(piVar5[-0xe], psVar4->unk58, arg1, param_3);
                 if (iVar2 != 0) {
                     if ((guess_g_BoxHitFlags & 1) != 0) {
                         if (-1 < guess_g_BoxHitCenterX.vx - param_3->x)
@@ -68,7 +68,7 @@ s32 func_8014EE14(Unkstruct_80126B58 *arg0, s16 * arg1, s16 * arg2)
                 (s32)psVar4 != ((u16 *)arg0->unk174) &&
                 (piVar5[1] & 0x1800) != 0) {
                 guess_g_BoxHitFlags = 0;
-                iVar2 = ((s32 (*)(s32, s32, s32, void *))func_80135A4C)(piVar5[-0xe], psVar4->unk58.s, arg1, param_3);
+                iVar2 = ((s32 (*)(s32, s32, s32, void *))func_80135A4C)(piVar5[-0xe], psVar4->unk58, arg1, param_3);
                 if (iVar2 != 0) {
                     if ((guess_g_BoxHitFlags & 1) != 0) {
                         if (-1 < guess_g_BoxHitCenterX.vx - param_3->x)

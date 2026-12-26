@@ -5,6 +5,6 @@ void SHARED_FN(s32 a0) {
     for (i = 0; i < 3; i++) {
         func_8013B7AC(i);
     }
-    ((Unkstruct_801202A0 *)a0)->unk2.u += 1;
+    ((Unkstruct_801202A0 *)a0)->unk2 += 1;
     ((Unkstruct_801202A0 *)a0)->unkCC.val = 0;
 }

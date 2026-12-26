@@ -4,7 +4,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
 
     if ((u16)(a0->unk4.i.hi.u - guess_g_PlayerPosX + 0x80) < 0x101 &&
         (u16)(a0->unkC.i.hi.u - guess_g_PlayerPosZ + 0x80) < 0x101) {
-        a0->unk2.s = 4;
+        a0->unk2 = 4;
         guess_ClearVelocityAndSetGravity(a0);
     }
 }

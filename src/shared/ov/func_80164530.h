@@ -14,7 +14,7 @@ void func_80164530(Ent_80164930_80164930 *arg0) {
     p = guess_g_ObjectTable;
     iVar9 = arg0->unk20.h;
     for (; (s32)p < guess_g_ObjectTable + 0x60; p += 1) {
-        if ((p->unk5C.h.unk5C.u & 0x2000) != 0) {
+        if ((p->unk5C.h.unk5C & 0x2000) != 0) {
             s32 r2;
             s0 = func_8014C59C((void *)arg0, (void *)p);
             r2 = func_80012A60((s32)(s16)s0, (s32)iVar9->unk10.w.unk12.s);
@@ -29,7 +29,7 @@ void func_80164530(Ent_80164930_80164930 *arg0) {
         arg0->unk20.h->unk10.w.unk12.s =
             (s16)func_80012DBC((s32)iVar9->unk10.w.unk12.s, (s32)(s16)unaff_s6, 10, 1);
         if (base->unkA3D8 == 0x30A0) {
-            Unkstruct_80135EB0 *uVar7 = (Unkstruct_80135EB0 *)(unaff_s5->unk58.u & 0xFFFFFFF);
+            Unkstruct_80135EB0 *uVar7 = (Unkstruct_80135EB0 *)((u32)unaff_s5->unk58 & 0xFFFFFFF);
             if (uVar7 != 0) {
                 iy = (s32)((((u32)unaff_s5->unkC.i.hi.u +
                              ((s32)uVar7->unkC.s + (s32)uVar7->unkE.s) / 2) -

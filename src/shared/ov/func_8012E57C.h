@@ -8,7 +8,7 @@ s32 func_8012E57C(s32 a0, s32 a1) {
         s32 key = (s16)a1;
         do {
             if (p->unk0 == a0) {
-                if (p->unk70.s == key) {
+                if (p->unk70 == key) {
                     return (s32)p;
                 }
             }

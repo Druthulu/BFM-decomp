@@ -6,10 +6,10 @@ s32 func_8014C308(Unkstruct_80126B58 *arg0, Unkstruct_801202A0 *arg1, s32 arg2, 
     if (arg1->unk0 == 0) {
         return 0;
     }
-    if (arg1->unk58.s == 0) {
+    if (arg1->unk58 == 0) {
         return 0;
     }
-    if (arg1->unk5C.h.unk5E.u != arg2) {
+    if (arg1->unk5C.h.unk5E != arg2) {
         if ((arg1->unk5C.w.w5C & 0xC100) != 0x8000) {
             return 0;
         }

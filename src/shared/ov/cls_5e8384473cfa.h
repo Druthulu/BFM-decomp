@@ -3,6 +3,6 @@
  * rank 1 src/ov_SC02_028/ov_SC02_028_jr_8017D898.c:4745 rejected by ov_SC02_027 */
     void SHARED_FN(Unkstruct_801202A0 *a0) {
         a0->unk14.val = 0x80000;
-        a0->unk1C.s = 0x50;
+        a0->unk1C = 0x50;
         ((void (*)(void *, s32))func_8012AD44)((void *)a0, 2);
     }

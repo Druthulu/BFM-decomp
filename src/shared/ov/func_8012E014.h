@@ -26,13 +26,13 @@ void func_8012E014(Unkstruct_801202A0 *a0) {
     if (v != 0) {
         RotMatrixZYX(v + 0x10, v + 0x34);
         w = a0->unk20.m;
-        t = a0->unk4.i.hi.u + a0->unk50.w.unk50.u;
+        t = a0->unk4.i.hi.u + a0->unk50.w.unk50;
         w->head.unk8.w.unk8.s = t;
         w->unk34.f.unk48 = t;
-        t = a0->unk8.i.hi.u + a0->unk50.w.unk52.u;
+        t = a0->unk8.i.hi.u + a0->unk50.w.unk52;
         w->head.unk8.w.unkA.s = t;
         w->unk34.f.unk4C = t;
-        t = a0->unkC.i.hi.u + a0->unk50.w.unk54.u;
+        t = a0->unkC.i.hi.u + a0->unk50.w.unk54;
         w->head.unk8.w.unkC.s = t;
         w->head.unk2C.u |= 1;
         w->unk34.f.unk50 = t;

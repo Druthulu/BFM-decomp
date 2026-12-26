@@ -9,7 +9,7 @@ s32 func_8014C118(void * a0, s32 a1, s32 a2)
     p = guess_g_ObjectTable;
     do {
         if (p->unk0 == a1) {
-            if (p->unk70.s == a2) {
+            if (p->unk70 == a2) {
                 return (s32)p;
             }
         }

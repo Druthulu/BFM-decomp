@@ -20,8 +20,8 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     func_8012B200((u8 *)a0);
     guess_SetForwardVelocity(a0, 0xFFF00000);
 
-    { u16 *q = &a0->unk2.u; *q = 5; }
-    { u16 *q = &a0->unk34.u; *q = 0; }
-    { s32 *q = &a0->unk1C.s; *q = 0; }
-    a0->unkFE.s = guess_g_PlayerPosY - 96;
+    { u16 *q = &a0->unk2; *q = 5; }
+    { u16 *q = &a0->unk34; *q = 0; }
+    { s32 *q = &a0->unk1C; *q = 0; }
+    a0->unkFE.h = guess_g_PlayerPosY - 96;
 }

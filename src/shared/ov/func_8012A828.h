@@ -6,7 +6,7 @@
 void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1)
 {
     a0->unk90 = a1;
-    a0->unk94.s = 0;
+    a0->unk94 = 0;
     a0->unk9C = 0;
     a0->unk9A = 0;
     a0->unk72 = a0->unk72 & 0xF9FF;

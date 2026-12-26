@@ -4,13 +4,13 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     u16 h0;
     u16 h1;
 
-    h0 = a0->unkFC.u;
-    h1 = a0->unk70.u;
+    h0 = (u16)a0->unkFC.h;
+    h1 = (u16)a0->unk70;
     a0->blkDC.f.unkDC.val = 0;
     a0->blkDC.f.extC.kcls_e21d5c1a17d3.unkE0 = 0;
     a0->blkDC.f.extC.kcls_e21d5c1a17d3.unkE4 = 0;
     a0->extD.kcls_e21d5c1a17d3.unk100 = h0;
     a0->extD.kcls_e21d5c1a17d3.unk102 = h1;
-    a0->unkFE.s = (rand() & 0x1F) + (rand() & 0x1F) + 0x3C;
+    a0->unkFE.h = (rand() & 0x1F) + (rand() & 0x1F) + 0x3C;
     func_8012AD50((void *)a0);
 }

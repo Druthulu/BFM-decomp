@@ -7,7 +7,7 @@ s32 SHARED_FN(Unkstruct_801202A0 *a0)
     Unkstruct_801202A0 *p;
     s32 v0;
     field = a0->unk64;
-    if (field->unk2.u != 2) {
+    if (field->unk2 != 2) {
         return 0;
     }
     if (func_8012BD14(field) >= 0x6401) {
@@ -20,8 +20,8 @@ s32 SHARED_FN(Unkstruct_801202A0 *a0)
         return 0;
     }
     p = (Unkstruct_801202A0 *)(((s32 *)a0->unk64));
-    v0 = p->unk2.u + 1;
-    p->unk2.u = v0;
+    v0 = p->unk2 + 1;
+    p->unk2 = v0;
     func_80178BF8();
     return (s32)func_80172710;
 }

@@ -620,11 +620,11 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         break;
     case 0x2B:
         D_80185C7C = 3;
-        arg0->unk2.s = arg1->a.w;
+        arg0->unk2 = arg1->a.w;
         break;
     case 0x2C:
         D_80185C7C = 3;
-        arg0->unk34.s = arg1->a.w;
+        arg0->unk34 = arg1->a.w;
         break;
     case 0x2D:
         D_80185C7C = 3;
@@ -632,11 +632,11 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         break;
     case 0x2F:
         D_80185C7C = 3;
-        arg0->unk10A.s = arg1->a.w;
+        arg0->unk10A.h = arg1->a.w;
         break;
     case 0x2E:
         D_80185C7C = 3;
-        arg0->unkF8.val.s = arg1->a.w;
+        arg0->unkF8.val = arg1->a.w;
         break;
     case 0x11:
         func_8017A298();

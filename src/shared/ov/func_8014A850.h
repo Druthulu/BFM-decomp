@@ -13,8 +13,8 @@ s32 func_8014A850(Unkstruct_80126B58 *param_1) {
     i = 0;
     do {
         Unkstruct_801202A0 *e = (Unkstruct_801202A0 *)((s32)&guess_g_ObjectTable + i);
-        if (e->unk0 != 0 && e->unk58.s != 0 &&
-            (e->unk5C.h.unk5C.u & 0x8000) != 0 && e->unkC1.u == 7) {
+        if (e->unk0 != 0 && e->unk58 != 0 &&
+            (e->unk5C.h.unk5C & 0x8000) != 0 && e->unkC1 == 7) {
             x = param_1->unk4.i.hi.u - e->unk4.i.hi.u;
             buf[0] = x;
             buf[1] = param_1->unk8.i.hi.u - (e->unk8.i.hi.u + 0x40);

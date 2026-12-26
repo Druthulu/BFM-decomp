@@ -41,7 +41,7 @@ void func_80163C2C(Ent_80164930_80164930 *param_1) {
         obj = ((Unkstruct_801202A0 *(*)(void *))func_801632E0)(param_1);
         iVar4->unk184.s = (s32)obj;
         iVar4->unk44.u = iVar4->unk44.u | 0x20;
-        tmp = obj->unk36.u;
+        tmp = obj->unk36;
         iVar4->unk18A.s = 0;
         iVar4->unk188.s = 0;
         iVar4->unk194 = tmp;

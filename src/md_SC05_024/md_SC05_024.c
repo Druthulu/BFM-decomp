@@ -226,21 +226,21 @@ void func_801EE1F4(Unkstruct_801202A0 *a0) {
 
 void func_801EE2B0(Unkstruct_801202A0 *a0) {
 
-    switch (a0->unk34.u) {
+    switch (a0->unk34) {
     case 0: {
         s32 v0 = func_801789AC((s32)a0);
         switch (v0) {
         case 1:
-            a0->unk34.u = 2;
+            a0->unk34 = 2;
             func_80186160(1);
             break;
         case 2:
             func_80178CBC((s32)a0, (s32)&D_801EE630);
-            a0->unk34.u = 0;
+            a0->unk34 = 0;
             break;
         case 3:
             func_80178CBC((s32)a0, (s32)&D_801EE648);
-            a0->unk34.u = 3;
+            a0->unk34 = 3;
             break;
         }
         break;
@@ -249,12 +249,12 @@ void func_801EE2B0(Unkstruct_801202A0 *a0) {
         break;
     case 2:
         func_80178CBC((s32)a0, (s32)&D_801EE5CC);
-        a0->unk34.u = 0;
+        a0->unk34 = 0;
         break;
     case 3:
         if (func_801789AC((s32)a0) != 0) {
             func_80174438((s32)D_80126B10);
-            a0->unk34.u = 1;
+            a0->unk34 = 1;
         }
         break;
     }
@@ -276,9 +276,9 @@ void func_801EE3E4(Unkstruct_801202A0 *param_1)
         { s16 *q = &param_1->unk8.i.hi.s; *q = D_801EE546; }
         param_1->unkC.i.hi.u = D_801EE548;
         v1->unkC.s = 0x7FFF;
-        param_1->unk2.s = 1;
+        param_1->unk2 = 1;
         guess_StartActorSequence(param_1, &D_801B9B0C);
-        param_1->unk34.u = 0;
+        param_1->unk34 = 0;
         func_80178B18(param_1, (s32)D_801EE574);
     }
 }

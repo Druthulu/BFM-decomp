@@ -4,9 +4,9 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
     Unkstruct_8001C9D0 *v1;
 
     if ((((s32 (*)(void *))func_8012CBCC)(a0) & 0x2000) != 0) {
-        a0->unk2.s = 2;
-        a0->unk1C.s = 0x3C;
-        a0->unk98.s = 1;
+        a0->unk2 = 2;
+        a0->unk1C = 0x3C;
+        a0->unk98 = 1;
 
         v1 = a0->unk20.m;
         v1->head.unk2C.u |= 0x10;

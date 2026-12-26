@@ -23,7 +23,7 @@ s32 SHARED_FN(s32 a0, s32 a1)
         u16 roz;
         u16 riz;
 
-        rix = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3A.u;
+        rix = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3A;
         roy = *((u16 *)&pos[1] + 1);
         roz = *((u16 *)&pos[2] + 1);
         *(u16 *)(rotIn + 0) = rix;

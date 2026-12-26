@@ -9,6 +9,6 @@ void func_80144A98(Unkstruct_801202A0 *a0) {
         guess_FreeActorDuringSpawn(a0);
     } else {
         guess_InitModelObject(v0, 0);
-        a0->unk2.s = 1;
+        a0->unk2 = 1;
     }
 }

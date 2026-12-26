@@ -6,35 +6,35 @@ void func_8012A988(Unkstruct_801202A0 *a0) {
     u16 flags;
     a0->unk72 = a0->unk72 & 0x9FFF;
     if (a0->unk0 == 0) return;
-    if (a0->unkC1.u == 0x11) return;
-    t = a0->unk98.s;
+    if (a0->unkC1 == 0x11) return;
+    t = a0->unk98;
     if (t == 0) return;
     t = t - 1;
-    a0->unk98.s = t;
+    a0->unk98 = t;
     if (t > 0) return;
     if (a0->unk90 == 0) return;
     flags = a0->unk72;
     if (flags & 0x400) {
-        v0 = a0->unk94.s - 1;
-        a0->unk94.s = v0;
+        v0 = a0->unk94 - 1;
+        a0->unk94 = v0;
         if (v0 < 0) {
-            a0->unk94.s = 1;
+            a0->unk94 = 1;
             a0->unk72 = a0->unk72 & 0xFBFF;
         }
     } else if (flags & 0x200) {
-        v0 = a0->unk94.s - 1;
-        a0->unk94.s = v0;
+        v0 = a0->unk94 - 1;
+        a0->unk94 = v0;
         if (v0 < 0) {
             s32 idx = func_8012ACE0(a0);
             if (a0->unk90[idx].unk4 != -1) {
-                a0->unk94.s = 0;
-                a0->unk98.s = 0;
+                a0->unk94 = 0;
+                a0->unk98 = 0;
                 return;
             }
-            a0->unk94.s = idx - 1;
+            a0->unk94 = idx - 1;
         }
     } else {
-        a0->unk94.s = a0->unk94.s + 1;
+        a0->unk94 = a0->unk94 + 1;
     }
     ((void (*)(void *))func_8012AAAC)(a0);
 }

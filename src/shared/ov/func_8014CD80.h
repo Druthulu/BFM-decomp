@@ -8,8 +8,8 @@ int func_8014CD80(Unkstruct_80126B58 *param_1, unsigned short *param_2, unsigned
     unsigned short uVar2;
     psVar4 = ((short *)param_1->unk174);
     if (psVar4->unk0 == 0) goto LAB_ce00;
-    if (((psVar4->unk5C.h.unk5C.u & 0x400) == 0) ||
-        (psVar4->unk58.s == 0) ||
+    if (((psVar4->unk5C.h.unk5C & 0x400) == 0) ||
+        (psVar4->unk58 == 0) ||
         (psVar4->unk8.i.hi.s < param_1->unk8.i.hi.s)) {
         if (psVar4->unk0 != 0) {
             psVar4->unk74 = 0;
@@ -21,10 +21,10 @@ LAB_ce00:
     *param_2 = param_1->unk98.u.vx;
     param_2[1] = param_1->unk98.u.vy - 3;
     param_2[2] = param_1->unk98.u.vz;
-    if ((psVar4->unk5C.h.unk5C.u & 8) != 0) {
+    if ((psVar4->unk5C.h.unk5C & 8) != 0) {
         param_3[1] = param_2[1] + 0xc;
         iVar3 = func_80135A4C(psVar4->unk20.val,
-                              psVar4->unk58.s, param_2, param_3);
+                              psVar4->unk58, param_2, param_3);
         if (iVar3 == 0) goto LAB_cec4;
         uVar1 = param_3[0];
         param_1->unk78.i.lo = uVar1;
@@ -37,7 +37,7 @@ LAB_ce00:
         param_1->unkC.i.hi.u = uVar13;
     } else {
         iVar3 = func_80135888(psVar4->unk20.val,
-                              psVar4->unk58.s, param_2, param_3);
+                              psVar4->unk58, param_2, param_3);
     }
     if (iVar3 != 0) goto LAB_ced0;
 LAB_cec4:

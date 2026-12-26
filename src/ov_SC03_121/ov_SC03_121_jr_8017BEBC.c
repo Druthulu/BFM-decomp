@@ -562,14 +562,14 @@ void func_8017DC24(s32 a0) {
     func_8012CBCC(s0);
     if ((((Unkstruct_801202A0 *)s0)->unk72 & 0x4000) != 0) {
         iVar3 = (s16)(CAST_SIGN(u16, s0, 0xFC) + 1) % 6;
-        ((Unkstruct_801202A0 *)s0)->unkFC.s = iVar3;
+        ((Unkstruct_801202A0 *)s0)->unkFC.h = iVar3;
         guess_StartActorSequence(s0, D_80185C94[iVar3]);
         if (((Unkstruct_801202A0 *)s0)->unk90 != (s32)&D_8018D8AC) {
             guess_RequestSound(0x715, 0);
         }
     }
 
-    sVar1 = ((Unkstruct_801202A0 *)s0)->unk10A.s;
+    sVar1 = ((Unkstruct_801202A0 *)s0)->unk10A.h;
     if (sVar1 == 2) {
         goto LAB_8017DD78;
     }
@@ -591,7 +591,7 @@ LAB_8017DCE4:
     return;
 
 LAB_8017DD00:
-    ((Unkstruct_801202A0 *)s0)->unk2.s = 2;
+    ((Unkstruct_801202A0 *)s0)->unk2 = 2;
     guess_StartActorSequence(s0, (s32)D_8018E3F4);
     uVar2 = guess_YawToPoint((void *)(s0 + 4), (void *)D_80185CAC);
     v1 = ((Unkstruct_801202A0 *)s0)->unk20.p;
@@ -601,7 +601,7 @@ LAB_8017DD00:
     return;
 
 LAB_8017DD10:
-    ((Unkstruct_801202A0 *)s0)->unk2.s = 5;
+    ((Unkstruct_801202A0 *)s0)->unk2 = 5;
     guess_StartActorSequence(s0, (s32)D_8018E3F4);
     uVar2 = guess_YawToPoint((void *)(s0 + 4), (void *)D_80185CAC);
     v1 = ((Unkstruct_801202A0 *)s0)->unk20.p;
@@ -617,11 +617,11 @@ LAB_8017DD60:
     }
 
 LAB_8017DD78:
-    ((Unkstruct_801202A0 *)s0)->unk10A.s = 0;
+    ((Unkstruct_801202A0 *)s0)->unk10A.h = 0;
     return;
 
 LAB_8017DD80:
-    ((Unkstruct_801202A0 *)s0)->unk2.s = 7;
+    ((Unkstruct_801202A0 *)s0)->unk2 = 7;
     guess_StartActorSequence(s0, (s32)&D_8018DB6C);
     guess_RequestSound(0x713, 0);
 }
@@ -679,9 +679,9 @@ void func_8017DDB4(s32 a0) {
             guess_StartActorSequence(s0, (s32)D_8018E3F4);
             guess_SetLocalVelocity(s0, (s32)D_80185D98);
         } else {
-            ((Unkstruct_801202A0 *)s0)->unk2.s = 3;
+            ((Unkstruct_801202A0 *)s0)->unk2 = 3;
             guess_StartActorSequence(s0, (s32)D_8018D9F4);
-            ((Unkstruct_801202A0 *)s0)->unk34.u = 0;
+            ((Unkstruct_801202A0 *)s0)->unk34 = 0;
             guess_RequestSound(0x709, 0);
         }
     }

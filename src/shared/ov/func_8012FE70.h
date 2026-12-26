@@ -3,14 +3,14 @@
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 void func_8012FE70(Unkstruct_801202A0 *a0) {
     s32 v1 = a0->unkC4;
-    a0->unkC1.u = 9;
+    a0->unkC1 = 9;
     if (v1 & 2) {
-        a0->unkC1.u = 1;
+        a0->unkC1 = 1;
         KR_AS(s32, guess_CallActorEventHandler)(a0, 3);
     } else if (v1 & 1) {
         func_80131E00(a0, 1);
     } else {
-        if (a0->unkB4.s & 0x200) {
+        if (a0->unkB4 & 0x200) {
             func_80131170(a0, 0, 0);
         }
         KR_AS(s32, guess_CallActorEventHandler)(a0, 0x1E);

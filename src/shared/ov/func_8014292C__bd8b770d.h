@@ -4,6 +4,6 @@ extern s16 aD801270C0_s __asm__("D_801270C0");
 void func_8014292C(Unkstruct_801202A0 *param_1)
 {
     if (aD801270C0_s != 3) {
-        D_801806DC[param_1->unk2.u]();
+        D_801806DC[param_1->unk2]();
     }
 }

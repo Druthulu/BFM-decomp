@@ -6,7 +6,7 @@ void *a0;
     s32 r;
     s32 q;
 
-    ((Unkstruct_80183104 *)a0)->unk2.s = 4;
+    ((Unkstruct_80183104 *)a0)->unk2 = 4;
     r = rand();
     q = r % 64;
     ((Unkstruct_80183104 *)a0)->blkDC.f.extC.kSC03_093_801813E0.unkE8 = q + 64;

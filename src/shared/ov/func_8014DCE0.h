@@ -4,7 +4,7 @@ s32 func_8014DCE0(Unkstruct_801202A0 *arg0, s32 arg1, s32 arg2) {
     Blk16_956C buf;
     Blk16_956C *src; s32 i;
     s32 s0;
-    src = (Blk16_956C *)(arg0->unk58.u & 0xFFFFFFF); buf = *src;
+    src = (Blk16_956C *)((u32)arg0->unk58 & 0xFFFFFFF); buf = *src;
     i = 0;
     s0 = arg2;
     do {

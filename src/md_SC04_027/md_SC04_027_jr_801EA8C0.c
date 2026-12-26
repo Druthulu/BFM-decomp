@@ -8,21 +8,21 @@ void func_80175414(s32 _arg0);
 
 void func_801EA8C0(Unkstruct_801202A0 *param_1) {
 
-    switch (param_1->unk34.u) {
+    switch (param_1->unk34) {
     case 0: {
         s32 v0 = func_801789AC((s32)param_1);
         switch (v0) {
         case 1:
-            param_1->unk34.u = 2;
+            param_1->unk34 = 2;
             func_80186460(4);
             break;
         case 2:
             func_80178CBC((s32)param_1, (s32)&D_801EBD00);
-            param_1->unk34.u = 0;
+            param_1->unk34 = 0;
             break;
         case 3:
             func_80178CBC((s32)param_1, (s32)&D_801EBD18);
-            param_1->unk34.u = 3;
+            param_1->unk34 = 3;
             break;
         }
         break;
@@ -32,21 +32,21 @@ void func_801EA8C0(Unkstruct_801202A0 *param_1) {
     case 2:
         if (func_80186450() != 0) {
             func_801E7DA4();
-            param_1->unk34.u = 4;
+            param_1->unk34 = 4;
         } else {
             func_80178CBC((s32)param_1, (s32)&D_801EBC94);
-            param_1->unk34.u = 0;
+            param_1->unk34 = 0;
         }
         break;
     case 3:
         if (func_801789AC((s32)param_1) != 0) {
             func_80174438((s32)D_80126B10);
-            param_1->unk34.u = 1;
+            param_1->unk34 = 1;
         }
         break;
     case 4:
         if ((func_801E7DCC() << 16) != 0) {
-            param_1->unk34.u = 2;
+            param_1->unk34 = 2;
             func_80186460(4);
         }
         break;
@@ -177,10 +177,10 @@ void func_801EAD2C(Unkstruct_801202A0 *a0) {
         guess_InitModelObject(v0, (s32)&D_801F1D5C);
         ptr = a0->unk68;
         ptr->unkC.s = 0x7FFF;
-        a0->unk2.s = 1;
+        a0->unk2 = 1;
         guess_StartActorSequence((s32)a0, (s32)&D_801B9A50);
         guess_SetObjectPosAndYaw((s32)a0, (s32)&D_801EBC04);
-        a0->unk34.u = 0;
+        a0->unk34 = 0;
         func_80178B18((s32)a0, (s32)&D_801EBC34);
     }
 }

@@ -14,8 +14,8 @@ void SHARED_FN(void *arg0) {
     } sp;
     s32 var;
 
-    var = (((Unkstruct_801202A0 *)arg0)->unk1C.s)++;
-    if ((var % (s32)((Unkstruct_801202A0 *)arg0)->unkFC.s) != 0) {
+    var = (((Unkstruct_801202A0 *)arg0)->unk1C)++;
+    if ((var % (s32)((Unkstruct_801202A0 *)arg0)->unkFC.h) != 0) {
         return;
     }
     if (((s32 (*)(s32))func_8012BE54)((s32)arg0) <= 0x240000) {
@@ -23,7 +23,7 @@ void SHARED_FN(void *arg0) {
         sp.u0A = ((Unkstruct_801202A0 *)arg0)->unk8.i.hi.u;
         sp.u0E = ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u;
         sp.unk16 = 0x1FB;
-        sp.u70 = ((Unkstruct_801202A0 *)arg0)->unk70.u;
+        sp.u70 = (u16)((Unkstruct_801202A0 *)arg0)->unk70;
         sp.zero1A = 0;
         sp.unk1E = ((Unkstruct_801202A0 *)arg0)->unk68->unkC.u;
         sp.unk20 = ((Unkstruct_801202A0 *)arg0)->blkDC.w[0];

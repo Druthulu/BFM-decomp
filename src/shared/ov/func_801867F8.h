@@ -33,8 +33,8 @@ void func_801867F8(Unkstruct_801202A0 *a0) {
         q = &D_80126B96;
         *q |= 0x4200;
     }
-    t = a0->unk1C.s - 1;
-    a0->unk1C.s = t;
+    t = a0->unk1C - 1;
+    a0->unk1C = t;
     if (t > 0) {
         if (func_8012CBCC(a0) == 0) {
             return;

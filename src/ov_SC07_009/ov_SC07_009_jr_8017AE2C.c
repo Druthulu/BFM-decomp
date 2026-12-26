@@ -1027,7 +1027,7 @@ void func_8017DBCC(s32 param_1) {
         ((Unkstruct_800B5BD8 *)v0)->head.unk24.b.unk27.u = 0x3C;
         ((Unkstruct_800B5BD8 *)v0)->head.unk18.w.unk1A.u = 0x2000;
         ((Unkstruct_800B5BD8 *)v0)->head.unk18.w.unk18.u = 0x2000;
-        ((Unkstruct_801202A0 *)param_1)->unkFC.s = 0;
+        ((Unkstruct_801202A0 *)param_1)->unkFC.h = 0;
         func_8012AD50((void *)param_1);
     }
 }
@@ -1036,13 +1036,13 @@ void func_8017DC40(s32 param_1)
 {
     void *p;
 
-    p = &D_80181A00[((Unkstruct_801202A0 *)param_1)->unkFC.s * 8];
+    p = &D_80181A00[((Unkstruct_801202A0 *)param_1)->unkFC.h * 8];
     if (*(s16 *)p == 0) {
         p = D_80181A00;
-        ((Unkstruct_801202A0 *)param_1)->unkFC.s = 0;
+        ((Unkstruct_801202A0 *)param_1)->unkFC.h = 0;
     }
     MoveImage(p, 0x1E8, 0x190);
-    ((Unkstruct_801202A0 *)param_1)->unkFC.s = CAST_SIGN(u16, param_1, 0xFC) + 1;
+    ((Unkstruct_801202A0 *)param_1)->unkFC.h = CAST_SIGN(u16, param_1, 0xFC) + 1;
 }
 
 #define SHARED_FN func_8017DCA8

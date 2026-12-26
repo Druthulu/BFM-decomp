@@ -3,12 +3,12 @@
 void func_80188828(s32 a0) {
     Unkstruct_801202A0 *self;
     self = a0;
-    if (self->unk1C.s == 0x30) {
+    if (self->unk1C == 0x30) {
         func_8013CABC();
-    } else if (self->unk1C.s == 0x10) {
+    } else if (self->unk1C == 0x10) {
         func_801890F8((void *)self->unkD0.val);
     }
-    if (self->unk84.u & 1) {
+    if ((u16)self->unk84 & 1) {
         self->unk64->unk4.i.hi.u = self->unk64->unk4.i.hi.u - 3;
         self->unk64->unk20.h->unk8.w.unk8.u =
             self->unk64->unk20.h->unk8.w.unk8.u - 3;
@@ -22,7 +22,7 @@ void func_80188828(s32 a0) {
     {
         s32 t;
         t = D_801EAC90;
-        self->unk84.u = self->unk84.u + 1;
+        self->unk84 = (u16)self->unk84 + 1;
         if (t == 0) {
             D_801EAC90 = func_801846E4();
         }
@@ -30,8 +30,8 @@ void func_80188828(s32 a0) {
     if (guess_TickWaitTimer(self) && D_801EAC90) {
         func_80188A80(self);
     } else {
-        if (self->unk1C.s < 0x48) {
-            if ((self->unk84.u & 3) == 0) {
+        if (self->unk1C < 0x48) {
+            if (((u16)self->unk84 & 3) == 0) {
                 func_801889B4(self);
             }
         }

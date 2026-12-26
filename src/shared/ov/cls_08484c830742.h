@@ -2,12 +2,12 @@
  * exemplar src/ov_SC04_003/ov_SC04_003_jr_8017BEBC.c:5409 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0
  * rank 2 src/ov_SC04_004/ov_SC04_004_jr_8017AE2C.c:6940 rejected by type_census --check */
 void SHARED_FN(s32 a0, Unkstruct_801202A0 *a1) {
-    if ((a1->unk5C.h.unk5C.u & 0x8000) != 0) {
-        if (a1->unk5C.h.unk5E.u != 0x1D) {
-            a1->unk5C.h.unk5C.u = a1->unk5C.h.unk5C.u | 1;
-            a1->unk5C.h.unk60.u = 0x14;
+    if ((a1->unk5C.h.unk5C & 0x8000) != 0) {
+        if (a1->unk5C.h.unk5E != 0x1D) {
+            a1->unk5C.h.unk5C = a1->unk5C.h.unk5C | 1;
+            a1->unk5C.h.unk60 = 0x14;
             a1->unk5C.h.unk62 = func_8012B6D4((s16 *)((u8 *)a1 + 4), (s16 *)(a0 + 4));
-            a1->unk5C.h.unk5E.u = 0x1D;
+            a1->unk5C.h.unk5E = 0x1D;
         }
     }
 }

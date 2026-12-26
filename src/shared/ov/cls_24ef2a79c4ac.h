@@ -8,8 +8,8 @@ void SHARED_FN(Unkstruct_801202A0 *arg0)
     s32 q;
 
     sp20 = arg0->unk20.h;
-    temp = arg0->unkFC.u + 0x22;
-    arg0->unkFC.u = temp;
+    temp = (u16)arg0->unkFC.h + 0x22;
+    arg0->unkFC.h = temp;
     q = rsin(temp) / 0x100;
     arg0->unk8.i.hi.s = arg0->unk14.i.hi.u + q;
     sp20->unk10.w.unk12.u = sp20->unk10.w.unk12.u + 8;

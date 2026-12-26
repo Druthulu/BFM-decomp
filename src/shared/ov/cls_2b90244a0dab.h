@@ -9,6 +9,6 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     if (val < 0) {
         ptr1->head.unk0.s = 0;
         func_80178B18(a0, ptr2->unkC);
-        a0->unk2.u = a0->unk2.u + 1;
+        a0->unk2 = a0->unk2 + 1;
     }
 }

@@ -13,10 +13,10 @@ void func_80132018(Unkstruct_801202A0 *param_1)
         ((void (*)(void *))guess_FreeActorDuringSpawn)(param_1);
     } else {
         guess_InitModelObject(v0, 0);
-        param_1->unk5C.h.unk5C.s = 0x80;
-        param_1->unk2.u += 1;
-        param_1->unk58.s = (int)&tbl_D_80187048[param_1->unk70.u & 0xfff];
-        param_1->blkDC.f.unkDC.val = tbl_D_80187044[param_1->unk70.u & 0xfff][0];
-        param_1->unkFC.s = (param_1->unk70.u >> 12) << 9;
+        param_1->unk5C.h.unk5C = 0x80;
+        param_1->unk2 += 1;
+        param_1->unk58 = (int)&tbl_D_80187048[(u16)param_1->unk70 & 0xfff];
+        param_1->blkDC.f.unkDC.val = tbl_D_80187044[(u16)param_1->unk70 & 0xfff][0];
+        param_1->unkFC.h = ((u16)param_1->unk70 >> 12) << 9;
     }
 }

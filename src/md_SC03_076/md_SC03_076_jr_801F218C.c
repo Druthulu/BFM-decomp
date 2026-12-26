@@ -7,20 +7,20 @@ void func_80175414(s32 _arg0);
 extern s32 D_80126B10;
 
 void func_801F218C(Unkstruct_801202A0 *a0) {
-    switch (a0->unk34.u) {
+    switch (a0->unk34) {
     case 0:
         switch (func_801789AC(a0)) {
         case 2:
             func_80178CBC(a0, D_801F3630);
-            a0->unk34.u = 0;
+            a0->unk34 = 0;
             break;
         case 1:
-            a0->unk34.u = 2;
+            a0->unk34 = 2;
             func_80188F20(4);
             break;
         case 3:
             func_80178CBC(a0, D_801F3648);
-            a0->unk34.u = 3;
+            a0->unk34 = 3;
             break;
         }
         break;
@@ -29,21 +29,21 @@ void func_801F218C(Unkstruct_801202A0 *a0) {
     case 2:
         if (RET_AS(s16, func_80188F10, (void))() != 0) {
             func_801EF6E4();
-            a0->unk34.u = 4;
+            a0->unk34 = 4;
         } else {
             func_80178CBC(a0, D_801F35C4);
-            a0->unk34.u = 0;
+            a0->unk34 = 0;
         }
         break;
     case 3:
         if (func_801789AC(a0) != 0) {
             func_80174438(D_80126B10);
-            a0->unk34.u = 1;
+            a0->unk34 = 1;
         }
         break;
     case 4:
         if (func_801EF70C() != 0) {
-            a0->unk34.u = 2;
+            a0->unk34 = 2;
             func_80188F20(4);
         }
         break;
@@ -180,10 +180,10 @@ void func_801F25F8(Unkstruct_801202A0 *a0) {
         guess_InitModelObject(v0, (s32)&D_801F968C);
         ptr = a0->unk68;
         ptr->unkC.s = 0x7FFF;
-        a0->unk2.s = 1;
+        a0->unk2 = 1;
         guess_StartActorSequence((s32)a0, (s32)&D_801C3790);
         guess_SetObjectPosAndYaw((s32)a0, (s32)&D_801F3534);
-        a0->unk34.u = 0;
+        a0->unk34 = 0;
         func_80178B18((s32)a0, (s32)&D_801F3564);
     }
 }

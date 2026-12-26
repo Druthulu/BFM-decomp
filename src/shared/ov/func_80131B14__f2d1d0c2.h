@@ -4,9 +4,9 @@ void func_80131B14(u8 *a0v) {
     Unkstruct_801202A0 *p = a0v;
 
 
-    s32 e = p->unk5C.h.unk5E.b;
+    s32 e = (u8)p->unk5C.h.unk5E;
 
-    if (p->unk5C.h.unk60.s != 0) {
+    if (p->unk5C.h.unk60 != 0) {
         if (e == 0x1D) {
             p->unk7C.w.unk82 = 0;
             p->unk7C.w.unk7C = p->unk4.i.hi.u;
@@ -17,10 +17,10 @@ void func_80131B14(u8 *a0v) {
             s32 dec;
             Unkstruct_80186C30 *q = p->unk78;
             if (q != 0) {
-                dec = ((s32)p->unk5C.h.unk60.s * (s32)q->unk30) >> 12;
+                dec = ((s32)p->unk5C.h.unk60 * (s32)q->unk30) >> 12;
                 if (dec <= 0) dec = 1;
             }
-            p->unk76.u = p->unk76.u - dec;
+            p->unk76 = (u16)p->unk76 - dec;
         }
         ((void (*)(void *))func_8016AA50)(p);
         if (p->unk7C.sv.pad & 1) {
@@ -29,14 +29,14 @@ void func_80131B14(u8 *a0v) {
         }
     }
 
-    p->unk5C.h.unk5C.u = p->unk5C.h.unk5C.u & 0xFFFE;
+    p->unk5C.h.unk5C = p->unk5C.h.unk5C & 0xFFFE;
 
     if (e != 0x1D) {
         if (p->extF.kMAIN_func_8002A520.unkC8) func_8002A520(p);
         if (p->extF.kMAIN_012_80131B14.unkC9) func_8002A790(p);
     }
 
-    if (p->unk76.s <= 0) p->unk5C.h.unk5C.s = 0;
+    if (p->unk76 <= 0) p->unk5C.h.unk5C = 0;
 
     {
         RenderHead *r = p->unk20.h;

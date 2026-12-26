@@ -10,11 +10,11 @@ void func_801860C0(Unkstruct_801202A0 *a0)
         ((void (*)(void *))guess_FreeActorDuringSpawn)(a0);
     } else {
         ((void (*)(s32, s32))guess_InitModelObject)(v0, 0);
-        a0->unk58.s = (s32)&D_801B8A2C | 0x40000000;
-        v0_2 = a0->unk2.u;
-        a0->unk34.u = 0;
-        a0->unk1C.s = 0;
-        a0->unk5C.h.unk5C.u = 0x800;
-        a0->unk2.u = v0_2 + 1;
+        a0->unk58 = (s32)&D_801B8A2C | 0x40000000;
+        v0_2 = a0->unk2;
+        a0->unk34 = 0;
+        a0->unk1C = 0;
+        a0->unk5C.h.unk5C = 0x800;
+        a0->unk2 = v0_2 + 1;
     }
 }

@@ -3,7 +3,7 @@
 void SHARED_FN(s32 arg0)
 {
     if (((Unkstruct_801202A0 *)arg0)->unk74 != 0) {
-        ((Unkstruct_801202A0 *)arg0)->unk2.u = 1;
-        ((Unkstruct_801202A0 *)arg0)->unk1C.s = 1;
+        ((Unkstruct_801202A0 *)arg0)->unk2 = 1;
+        ((Unkstruct_801202A0 *)arg0)->unk1C = 1;
     }
 }

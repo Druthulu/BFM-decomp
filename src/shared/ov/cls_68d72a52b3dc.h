@@ -8,7 +8,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     a0->extD.kcls_68d72a52b3dc.unk108 = rand() & 0x1F0;
     a0->blkDC.f.extC.kcls_68d72a52b3dc.unkE6 = 8;
     {
-        s32 v = a0->unk70.s;
+        s32 v = a0->unk70;
         a0->blkDC.f.extC.kcls_68d72a52b3dc.unkE4 = v << 1;
     }
     ((void (*)(void *, s32))func_8012AD44)(a0, 1);

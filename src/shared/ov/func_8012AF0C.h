@@ -7,14 +7,14 @@ s32 func_8012AF0C(Unkstruct_801202A0 *a0, s32 a1) {
     SVECTOR spB;      /* sp+0x18 (src) */
     SVECTOR spC;      /* sp+0x20 (dst) */
     s16 spD[4];                /* sp+0x28 */
-    spA[0] = s1->unk38.h.unk3A.u;
-    spA[1] = s1->unk38.h.unk3E.u;
-    spA[2] = s1->unk38.h.unk42.u;
+    spA[0] = s1->unk38.h.unk3A;
+    spA[1] = s1->unk38.h.unk3E;
+    spA[2] = s1->unk38.h.unk42;
     spB.vx = s1->unk4.i.hi.u;
     spB.vy = s1->unk8.i.hi.u;
     spB.vz = s1->unkC.i.hi.u;
     spC = spB;
-    if (func_80135888(s2->unk20.val, s2->unk58.s, (s32)spA, (s32)&spC) != 0) {
+    if (func_80135888(s2->unk20.val, s2->unk58, (s32)spA, (s32)&spC) != 0) {
         s32 r0, r1;
         spD[0] = s2->unk4.i.hi.u;
         spD[1] = s2->unk8.i.hi.u;

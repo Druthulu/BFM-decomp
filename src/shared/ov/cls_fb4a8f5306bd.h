@@ -8,7 +8,7 @@ void SHARED_FN(Unkstruct_801202A0 *param_1)
         return;
     }
 
-    if (param_1->unk70.s == 4) {
+    if (param_1->unk70 == 4) {
         result = guess_SpawnActor(0x12C, 4, param_1);
         if (result != 0) {
             *(unsigned short *)(result + 0x6) = *(unsigned short *)((u8 *)param_1 + 0x88);

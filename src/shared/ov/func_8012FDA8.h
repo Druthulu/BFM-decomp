@@ -6,8 +6,8 @@ void func_8012FDA8(Unkstruct_801202A0 *param_1)
     int iVar1;
     unsigned int uVar2;
     if ((*(unsigned int *)((u8 *)param_1 + 0xb4) & 0x100) != 0) {
-        iVar1 = param_1->unk1C.s + 1;
-        param_1->unk1C.s = iVar1;
+        iVar1 = param_1->unk1C + 1;
+        param_1->unk1C = iVar1;
         if (0x14 < iVar1) {
             ((void (*)(void *, int))func_80131E00)(param_1, 0xd);
             return;

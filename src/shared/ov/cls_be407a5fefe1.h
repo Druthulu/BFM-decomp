@@ -5,12 +5,12 @@ void SHARED_FN(s32 a0) {
     s16 t;
 
     p = ((Unkstruct_801202A0 *)a0)->unk20.val;
-    t = rsin(((Unkstruct_801202A0 *)a0)->unk1C.s << 6);
+    t = rsin(((Unkstruct_801202A0 *)a0)->unk1C << 6);
     ((Unkstruct_8001C9D0 *)p)->head.unk18.w.unk1C.s = t;
     ((Unkstruct_8001C9D0 *)p)->head.unk18.w.unk1A.s = t;
     ((Unkstruct_8001C9D0 *)p)->head.unk18.w.unk18.s = t;
-    if (++((Unkstruct_801202A0 *)a0)->unk1C.s >= 0x11) {
-        ((Unkstruct_801202A0 *)a0)->unk2.s = 1;
-        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = *(u16 *)((u8 *)((Unkstruct_801202A0 *)a0)->unk78 + 2);
+    if (++((Unkstruct_801202A0 *)a0)->unk1C >= 0x11) {
+        ((Unkstruct_801202A0 *)a0)->unk2 = 1;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = *(u16 *)((u8 *)((Unkstruct_801202A0 *)a0)->unk78 + 2);
     }
 }

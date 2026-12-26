@@ -16,40 +16,40 @@ void func_801806F8(void *a0)
 
     a1 = a0;
 
-    if (--((Unkstruct_801202A0 *)a1)->unk1C.s == 0) {
+    if (--((Unkstruct_801202A0 *)a1)->unk1C == 0) {
         idx = ((s32)D_801AD3E4 + 1) % 6;
         D_801AD3E4 = (s16 *)idx;
         switch (D_801A52C8[idx]) {
         case 0:
-            ((Unkstruct_801202A0 *)a1)->unk1C.s = 1;
+            ((Unkstruct_801202A0 *)a1)->unk1C = 1;
             return;
         case 1:
-            ((Unkstruct_801202A0 *)a1)->unk2.s = 2;
+            ((Unkstruct_801202A0 *)a1)->unk2 = 2;
             ((Unkstruct_801202A0 *)a1)->blkDC.f.unkDC.val = 0;
             ((Unkstruct_801202A0 *)a1)->blkDC.f.extC.kSC03_010_8017F7E0.unkE2 = -0x16D;
             break;
         case 2:
-            ((Unkstruct_801202A0 *)a1)->unk2.s = 3;
+            ((Unkstruct_801202A0 *)a1)->unk2 = 3;
             ((Unkstruct_801202A0 *)a1)->blkDC.f.unkDC.val = 0;
             ((Unkstruct_801202A0 *)a1)->blkDC.f.extC.kSC03_010_8017F7E0.unkE2 = -0x361;
             break;
         case 3:
-            ((Unkstruct_801202A0 *)a1)->unk2.s = 4;
+            ((Unkstruct_801202A0 *)a1)->unk2 = 4;
             ((Unkstruct_801202A0 *)a1)->blkDC.f.unkDC.val = 0;
             ((Unkstruct_801202A0 *)a1)->blkDC.f.extC.kSC03_010_8017F7E0.unkE2 = -0x561;
             break;
         case 4:
-            ((Unkstruct_801202A0 *)a1)->unk2.s = 7;
+            ((Unkstruct_801202A0 *)a1)->unk2 = 7;
             ((Unkstruct_801202A0 *)a1)->blkDC.f.unkDC.val = 0x800;
             ((Unkstruct_801202A0 *)a1)->blkDC.f.extC.kSC03_010_8017F7E0.unkE2 = -0x16D;
             break;
         case 5:
-            ((Unkstruct_801202A0 *)a1)->unk2.s = 6;
+            ((Unkstruct_801202A0 *)a1)->unk2 = 6;
             ((Unkstruct_801202A0 *)a1)->blkDC.f.unkDC.val = 0x800;
             ((Unkstruct_801202A0 *)a1)->blkDC.f.extC.kSC03_010_8017F7E0.unkE2 = -0x361;
             break;
         case 6:
-            ((Unkstruct_801202A0 *)a1)->unk2.s = 5;
+            ((Unkstruct_801202A0 *)a1)->unk2 = 5;
             ((Unkstruct_801202A0 *)a1)->blkDC.f.unkDC.val = 0x800;
             ((Unkstruct_801202A0 *)a1)->blkDC.f.extC.kSC03_010_8017F7E0.unkE2 = -0x561;
             break;
@@ -125,17 +125,17 @@ void func_80180958(s32 a0) {
         func_8001C810(v0, D_801A52E8);
     }
     if (D_801A52EC != 0) {
-        ((Unkstruct_801202A0 *)a0)->unk58.s = D_801A52EC | 0x60000000;
+        ((Unkstruct_801202A0 *)a0)->unk58 = D_801A52EC | 0x60000000;
     }
 
     addr = ((Unkstruct_801202A0 *)a0)->unk20.p;
     *(s32 *)(addr + 0x4) |= 0x8040;
-    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0xCC00;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = 0xCC00;
     guess_StartActorSequence(a0, (void *)&D_801A5CF8);
 
-    ((Unkstruct_801202A0 *)a0)->unk34.u = 1;
-    ((Unkstruct_801202A0 *)a0)->unk2.s = 0xB;
-    ((Unkstruct_801202A0 *)a0)->unk1C.s = 0x3C;
+    ((Unkstruct_801202A0 *)a0)->unk34 = 1;
+    ((Unkstruct_801202A0 *)a0)->unk2 = 0xB;
+    ((Unkstruct_801202A0 *)a0)->unk1C = 0x3C;
     ((Unkstruct_801202A0 *)a0)->unk75 = 9;
     D_801AD3E4 = (s16 *)-1;
 }

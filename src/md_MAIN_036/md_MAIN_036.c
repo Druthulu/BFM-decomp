@@ -327,7 +327,7 @@ void func_800CB794(s32 arg0) {
                         if (p->unk0 == 0x219) {
                             ptr = (void *)p->unk78;
                             if (ptr != 0) {
-                                p->unk5C.h.unk60.s = p->unk76.s * 0x1000 /
+                                p->unk5C.h.unk60 = p->unk76 * 0x1000 /
                                                     ptr->unk30 + 1;
                             }
                         }

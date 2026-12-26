@@ -8,6 +8,6 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     val = ptr->unk4.s;
     val |= 0x80000000;
     ptr->unk4.s = val;
-    a0->unkFC.s = 0;
+    a0->unkFC.h = 0;
     func_8012AD44((s32 *)a0, 3);
 }

@@ -15,5 +15,5 @@ void func_8018B7FC(Unkstruct_801202A0 *a0) {
     } else {
         v0 = 2;
     }
-    a0->unk2.s = v0;
+    a0->unk2 = v0;
 }

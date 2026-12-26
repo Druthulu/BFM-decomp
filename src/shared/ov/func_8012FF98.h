@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 void func_8012FF98(Unkstruct_801202A0 *a0) {
-    if (a0->unkB4.s & 0x20) {
+    if (a0->unkB4 & 0x20) {
         RenderHead *p = a0->unk20.h;
         if (p != 0) {
             p->unk4.u ^= 0x80000000;

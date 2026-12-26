@@ -6,7 +6,7 @@ s32 func_801505FC(s32 a0) {
         u8 *end = guess_g_ObjectTable + 0x60;
         do {
             if (p->unk0 != 0) {
-                if (p->unk5C.h.unk5C.u & 0x100) {
+                if (p->unk5C.h.unk5C & 0x100) {
                     if (func_8014C278(a0, (s32)p, 0x30) != 0) {
                         func_801506A4(a0, (s32)p);
                         return 1;

@@ -9,8 +9,8 @@ void SHARED_FN(s32 arg0)
         return;
     }
 
-    ((Unkstruct_801202A0 *)arg0)->unk2.s = 2;
-    ((Unkstruct_801202A0 *)arg0)->unk1C.s = 0x10;
+    ((Unkstruct_801202A0 *)arg0)->unk2 = 2;
+    ((Unkstruct_801202A0 *)arg0)->unk1C = 0x10;
     ((Unkstruct_8001C9D0 *)*(s32 *)(arg0 + 0x20))->head.unk4.s &= 0x7FFFFFFF;
 
     ((Unkstruct_8001C9D0 *)*(s32 *)(arg0 + 0x20))->head.unk2C.s |= 0x10;
@@ -21,5 +21,5 @@ void SHARED_FN(s32 arg0)
     v = ((s32 (*)(s32))func_80143970)(arg0);
     p = (u16 *)((Unkstruct_801202A0 *)arg0)->unk78;
     ((Unkstruct_801202A0 *)arg0)->unkCC.val = v;
-    ((Unkstruct_801202A0 *)arg0)->unk76.u = *p;
+    ((Unkstruct_801202A0 *)arg0)->unk76 = *p;
 }

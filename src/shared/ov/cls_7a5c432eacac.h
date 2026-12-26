@@ -2,10 +2,10 @@
  * exemplar src/ov_SC04_002/ov_SC04_002_jr_8017BEBC.c:5402 · rank 1/4 by (casts of every form + !FAKE markers + pins, lowest address): casts 0, markers 0 */
 void SHARED_FN(void *a0) {
     if (((Unkstruct_801202A0 *)a0)->unkC4 & 4) {
-        ((Unkstruct_801202A0 *)a0)->unk2.s = 0x13;
+        ((Unkstruct_801202A0 *)a0)->unk2 = 0x13;
     } else {
-        ((Unkstruct_801202A0 *)a0)->unk2.s = 1;
+        ((Unkstruct_801202A0 *)a0)->unk2 = 1;
     }
-    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.s = *(unsigned short *)((s32)((Unkstruct_801202A0 *)a0)->unk78 + 2);
-    ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC02_041_80181B04.unkE0.s = 0;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = *(unsigned short *)((s32)((Unkstruct_801202A0 *)a0)->unk78 + 2);
+    ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC02_041_80181B04.unkE0 = 0;
 }

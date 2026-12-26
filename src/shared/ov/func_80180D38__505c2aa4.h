@@ -10,24 +10,24 @@ s32 func_80180D38(Unkstruct_801202A0 *a0)
         return 0;
     }
     p = (Unkstruct_801202A0 *)(((void *)a0->unk64));
-    st = p->unk2.u;
+    st = p->unk2;
     switch (st) {
     case 3:
-        p->unk2.s = 8;
+        p->unk2 = 8;
         break;
     case 2:
-        if (p->unk34.u != 1) {
+        if (p->unk34 != 1) {
             return 0;
         }
         goto hit;
     case 4:
-        if (p->unk34.u != 0) {
+        if (p->unk34 != 0) {
             return 0;
         }
     hit:
         D_801E7010 = st;
-        { u16 *q = &p->unk34.u; D_801E7012 = *q; }
-        CAST_ALIAS(Unkstruct_801202A0 *, (u8 *)a0, 0x64)->unk2.s = 10;
+        { u16 *q = &p->unk34; D_801E7012 = *q; }
+        CAST_ALIAS(Unkstruct_801202A0 *, (u8 *)a0, 0x64)->unk2 = 10;
         break;
     default:
         return 0;

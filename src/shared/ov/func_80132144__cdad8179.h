@@ -12,8 +12,8 @@ s32 func_80132144(Unkstruct_801202A0 *param_1)
         ((void (*)(int))guess_FreeActorDuringSpawn)(((int)param_1));
     } else {
         ((void(*)(int, int))guess_InitModelObject)(v0, 0);
-        param_1->unk58.s = (int)&D_8017F004;
-        param_1->unk5C.h.unk5C.s = 0x80;
-        param_1->unk2.u += 1;
+        param_1->unk58 = (int)&D_8017F004;
+        param_1->unk5C.h.unk5C = 0x80;
+        param_1->unk2 += 1;
     }
 }

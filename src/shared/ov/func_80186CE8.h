@@ -12,11 +12,11 @@ void func_80186CE8(Unkstruct_801202A0 *a0) {
     guess_InitModelObject(v0, (s32)D_801E0294);
     func_8001D0E8(a0->unk20.val, 0xDC, 0xB8);
     v1 = (s32)D_8018F39C;
-    a0->unk58.s = v1;
-    a0->unk5C.h.unk5C.u = (u16)((a0->unk5C.h.unk5C.u) | 0xC00);
+    a0->unk58 = v1;
+    a0->unk5C.h.unk5C = (u16)((a0->unk5C.h.unk5C) | 0xC00);
     guess_StartActorSequence(a0, D_8018AF28);
     func_8012B200((u8 *)a0);
-    v0 = a0->unk2.u;
+    v0 = a0->unk2;
     v0 = v0 + 1;
-    a0->unk2.u = (u16)v0;
+    a0->unk2 = (u16)v0;
 }

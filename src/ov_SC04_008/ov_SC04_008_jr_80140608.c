@@ -406,18 +406,18 @@ void func_801431E8(s32 param_1) {
         ((void (*)(s32))guess_FreeActorDuringSpawn)(param_1);
     } else {
         ((void (*)(s32, void *))func_8001CA88)(d, &D_80190D00);
-        uVar2 = ((Unkstruct_801202A0 *)param_1)->unk70.u;
+        uVar2 = (u16)((Unkstruct_801202A0 *)param_1)->unk70;
         ((Unkstruct_8001C9D0 *)d)->unk74.w.unk76 = -0x10;
         sVar4 = (uVar2 & 0xf) * 0x600 + 0xc00;
         ((Unkstruct_8001C9D0 *)d)->head.unk18.w.unk1A.s = sVar4;
         ((Unkstruct_8001C9D0 *)d)->head.unk18.w.unk18.s = sVar4;
         ((Unkstruct_8001C9D0 *)d)->head.unk4.u = ((Unkstruct_8001C9D0 *)d)->head.unk4.u | 0x50000000;
         if (func_8012E504(param_1, 0x33) == 0) {
-            ((Unkstruct_801202A0 *)param_1)->unkFC.s = 1;
+            ((Unkstruct_801202A0 *)param_1)->unkFC.h = 1;
             guess_BuildCircle12Points(&D_80190D00, 0x10);
             memcpy(&D_80190D04, buf, 4);
         } else {
-            ((Unkstruct_801202A0 *)param_1)->unkFC.s = 0;
+            ((Unkstruct_801202A0 *)param_1)->unkFC.h = 0;
         }
         ((void (*)(s32))func_80142B2C)(param_1);
     }

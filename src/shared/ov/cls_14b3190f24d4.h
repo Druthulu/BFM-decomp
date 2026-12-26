@@ -6,14 +6,14 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     p = a0->unk20.m;
     a0->unk4.i.hi.u = 0x7FFF;
     a0->unk8.i.hi.s = -0x1000;
-    a0->unk2.u = 5;
-    a0->unk34.u = 0;
-    a0->unk1C.s = 0x12C;
+    a0->unk2 = 5;
+    a0->unk34 = 0;
+    a0->unk1C = 0x12C;
     p->head.unk4.s |= 0x80000000;
     q = a0->unk20.m;
     q->head.unk18.w.unk1C.u = 0x1000;
     q->head.unk18.w.unk1A.u = 0x1000;
     q->head.unk18.w.unk18.u = 0x1000;
-    a0->unk76.u = 0x1E0;
-    a0->unk5C.h.unk5C.u = 0x8810;
+    a0->unk76 = 0x1E0;
+    a0->unk5C.h.unk5C = 0x8810;
 }

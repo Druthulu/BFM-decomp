@@ -4,7 +4,7 @@ void func_80142608(Unkstruct_801202A0 *param_1)
 {
     Unkstruct_8001C9D0 *iVar1;
 
-    if (param_1->unk70.s != 0) {
+    if (param_1->unk70 != 0) {
         iVar1 = ((Unkstruct_8001C9D0 *(*)(void))guess_AllocModelObject)();
     } else {
         iVar1 = (Unkstruct_8001C9D0 *)func_8012C1DC(param_1->unk64);
@@ -14,19 +14,19 @@ void func_80142608(Unkstruct_801202A0 *param_1)
         guess_InitModelObjectKind3((s32)iVar1, (s32)&D_8017FEDC);
         iVar1->head.unk18.w.unk1A.s = 0x200;
         iVar1->head.unk18.w.unk18.s = 0x200;
-        param_1->unkFC.s = 0x40;
-        if (param_1->unk70.s != 0) {
+        param_1->unkFC.h = 0x40;
+        if (param_1->unk70 != 0) {
             goto ad50;
         }
         if (param_1->unk64 != 0) {
-            param_1->unkFE.s = param_1->unk64->unk36.s;
+            param_1->unkFE.h = (s16)param_1->unk64->unk36;
             goto ad50;
         }
     }
     ((void (*)(void *))guess_FreeActorDuringSpawn)(param_1);
     return;
 ad50:
-    param_1->unk98.s = 0;
+    param_1->unk98 = 0;
     param_1->unk90 = 0;
     ((void (*)(void *))func_8012AD50)(param_1);
 }

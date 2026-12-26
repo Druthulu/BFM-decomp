@@ -37,17 +37,17 @@ void func_80144090(Unkstruct_801202A0 *param_1) {
             LOW(iVar1->r0) = 0xffffff;
             setlen(iVar1, 4);
             iVar1->code = 0x20;
-            if (param_1->unk1C.s - 6 < 1) {
+            if (param_1->unk1C - 6 < 1) {
                 iVar1->x0 = L.sxy[0];
                 iVar1->y0 = L.sxy[1];
             } else {
                 iVar5 = rsin(iVar6);
-                iVar1->x0 = L.sxy[0] + ((iVar5 * ((param_1->unk1C.s - 6) << 4)) >> 0xc);
+                iVar1->x0 = L.sxy[0] + ((iVar5 * ((param_1->unk1C - 6) << 4)) >> 0xc);
                 iVar5 = rcos(iVar6);
-                iVar1->y0 = L.sxy[1] + ((iVar5 * ((param_1->unk1C.s - 6) << 4)) >> 0xc);
+                iVar1->y0 = L.sxy[1] + ((iVar5 * ((param_1->unk1C - 6) << 4)) >> 0xc);
             }
-            iVar3 = rsin(iVar6) * (param_1->unk1C.s << 4);
-            iVar4 = rcos(iVar6) * (param_1->unk1C.s << 4);
+            iVar3 = rsin(iVar6) * (param_1->unk1C << 4);
+            iVar4 = rcos(iVar6) * (param_1->unk1C << 4);
             iVar6 = iVar6 + 0x100;
             iVar1->x2 = L.sxy[0] + ((iVar3 + (iVar4 >> 6)) >> 0xc);
             iVar1->y2 = L.sxy[1] + ((iVar4 + (iVar3 >> 6)) >> 0xc);

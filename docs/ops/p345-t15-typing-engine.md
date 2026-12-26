@@ -211,7 +211,7 @@ kept, wall, pending).
   width-view on `(u8 *)b`; a struct cast, a field / ret-of / global -> pending). A field key with no type whose member is already
   `T *` / `struct <tag> *` takes T. A field plan whose member keeps its type (already `T *`) no longer reads the member's other uses.
 - Not covered (judge rows `engine` left): local arrays keyed as globals (`not a symbol`), `CAST_SIGN(…)` as a field read, a tag-only
-  `struct S8013A0A4` as --type, cls_235175c0f9c0's line map, width-view picks (`unk64->`, `unk208.i.hi`, `unkC1.u`).
+  `struct S8013A0A4` as --type, cls_235175c0f9c0's line map, width-view picks (`unk64->`, `unk208.i.hi`).
 
 ## Plan memory and per-key types (T22.c9)
 - Per-key type: a batch line `<key>\t--type <T>` (a TAB, then `--type`; T may hold spaces) types that key with T in place of the

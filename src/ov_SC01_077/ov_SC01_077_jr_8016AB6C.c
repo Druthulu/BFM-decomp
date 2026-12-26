@@ -917,7 +917,7 @@ s32 func_8016C49C(s32 param_1_arg) {
 
     iVar5 = *(int *)(param_1 + 0x18);
     iVar6 = CAST_MISALIGNED(int, param_1, 0x1a);
-    param_1[0x14] = ((Unkstruct_801202A0 *)iVar5)->unk36.u;
+    param_1[0x14] = ((Unkstruct_801202A0 *)iVar5)->unk36;
     if ((CAST_MISALIGNED(u32, param_1, 0x16) & 0x8000) == 0) {
         short iVar4 = 0;
         u16 *psVar3 = (u16 *)&guess_g_SmallObjectPool;
@@ -1292,7 +1292,7 @@ void func_8016D1D8(int param_1) {
             *(short *)(iVar5 + 0x1a) = 0x1400;
             *(u32 *)(iVar5 + 4) |= 0x50000000;
             pp = *(int *)(param_1 + 0x30);
-            *(u16 *)(param_1 + 0x28) = ((Unkstruct_801202A0 *)pp)->unk36.u;
+            *(u16 *)(param_1 + 0x28) = ((Unkstruct_801202A0 *)pp)->unk36;
             *(u16 *)(param_1 + 0x12) = ((Unkstruct_801202A0 *)pp)->unk4.i.hi.u;
             *(short *)(param_1 + 0x16) = ((Unkstruct_801202A0 *)pp)->unk8.i.hi.u - 0x28;
             uVar1 = ((Unkstruct_801202A0 *)pp)->unkC.i.hi.u;

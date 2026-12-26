@@ -18,7 +18,7 @@ loop:
     if (p->unk0 == 0) {
         goto next;
     }
-    if (!(p->unk5C.h.unk5C.u & 0x80)) {
+    if (!(p->unk5C.h.unk5C & 0x80)) {
         goto next;
     }
     d = (s16)func_80013328((s32)arg0 + 4, (s32)p + 4);

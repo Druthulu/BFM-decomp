@@ -6,7 +6,7 @@ void func_8017F390(Unkstruct_801202A0 *a0)
     u16 state;
     u16 t;
     s32 v0;
-    state = a0->unk34.u;
+    state = a0->unk34;
     switch (state) {
     case 0:
         v0 = (s32) (s16)guess_g_PlayerPosZ - (s32) a0->unkC.i.hi.s;
@@ -15,25 +15,25 @@ void func_8017F390(Unkstruct_801202A0 *a0)
         }
         if (v0 < 0x171) {
             t = state + 1;
-            a0->unk34.u = t;
+            a0->unk34 = t;
             guess_StartActorSequence(a0, &D_801A7054);
-            a0->unk1C.s = 0x1E;
+            a0->unk1C = 0x1E;
         }
         return;
     case 1:
-        if (a0->unk1C.s == 0x14) {
+        if (a0->unk1C == 0x14) {
             D_801270C8 = 1;
         }
         if (guess_TickWaitTimer(a0) == 0) {
             return;
         }
-        t = a0->unk34.u + 1;
-        a0->unk34.u = t;
+        t = a0->unk34 + 1;
+        a0->unk34 = t;
         guess_StartActorSequence(a0, &D_801A6534);
-        a0->unk1C.s = 0;
+        a0->unk1C = 0;
         return;
     case 2:
-        a0->unk1C.s = a0->unk1C.s + 1;
+        a0->unk1C = a0->unk1C + 1;
         {
             RenderHead *p20 = a0->unk20.h;
             v0 = guess_GetAngleStepToward(p20->unk10.w.unk12.s, 0x800, 4);
@@ -42,7 +42,7 @@ void func_8017F390(Unkstruct_801202A0 *a0)
             RenderHead *p20b = a0->unk20.h;
             p20b->unk10.w.unk12.u = p20b->unk10.w.unk12.u + v0;
         }
-        if (a0->unk1C.s >= 8) {
+        if (a0->unk1C >= 8) {
             guess_SetLocalVelocity(a0, (s32) D_8018E6B0);
             v0 = ((s32 (*)(void *)) func_8012CBA4)(a0);
             D_801E8008 = v0;
@@ -52,9 +52,9 @@ void func_8017F390(Unkstruct_801202A0 *a0)
                 a0->unkC.val = a0->unk38.w.w40;
             }
         }
-        a0->unk1C.s = a0->unk1C.s + 1;
-        if (a0->unk1C.s >= 0x100) {
-            switch ((s32)((u32)a0->unk70.u << 0x10) >> 0x18) {
+        a0->unk1C = a0->unk1C + 1;
+        if (a0->unk1C >= 0x100) {
+            switch ((s32)((u32)(u16)a0->unk70 << 0x10) >> 0x18) {
             case 0:
             case 1:
             case 2:

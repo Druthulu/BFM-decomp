@@ -27,7 +27,7 @@ void func_8016D1D8(Unkstruct_8011D030 *param_1) {
             spr->head.unk18.w.unk1A.s = 0x1400;
             spr->head.unk4.u |= 0x50000000;
             pp = (Unkstruct_801202A0 *)param_1->unk30.val.s;
-            param_1->unk24.w.unk28.u = pp->unk36.u;
+            param_1->unk24.w.unk28.u = pp->unk36;
             param_1->unk10.i.hi.u = pp->unk4.i.hi.u;
             param_1->unk14.i.hi.s = pp->unk8.i.hi.u - 0x28;
             uVar1 = pp->unkC.i.hi.u;

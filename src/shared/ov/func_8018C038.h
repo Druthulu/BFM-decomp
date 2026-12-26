@@ -12,7 +12,7 @@ void func_8018C038(Unkstruct_801202A0 *arg0) {
         v1 = (v0 != 0) ? 2 : 0;
     }
     if (v1 != 2) {
-        s0->unk2.s = 1;
+        s0->unk2 = 1;
         func_80184CB8(s0, (s32)&D_801E05C4);
     }
 }

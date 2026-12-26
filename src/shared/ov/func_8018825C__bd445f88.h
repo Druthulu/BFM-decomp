@@ -11,13 +11,13 @@ void func_8018825C(Unkstruct_801202A0 *param_1) {
     if (v0 == 0) {
         param_1->unk4C = 0x4000;
     }
-    if (param_1->unkFC.s != 0) {
+    if (param_1->unkFC.h != 0) {
         entity = guess_SpawnActorNoArg(0x3F, param_1);
         if (entity != 0) {
-            param_1->unkFC.s = 0;
+            param_1->unkFC.h = 0;
             entity->unkC.i.hi.u -= 0x300;
             entity->blkDC.f.unkDC.val += 0x1E;
-            entity->unkFC.s = 0;
+            entity->unkFC.h = 0;
             entity->unk64 = param_1->unk64;
             guess_SnapActorToGround((u8 *)entity);
         }
@@ -30,7 +30,7 @@ void func_8018825C(Unkstruct_801202A0 *param_1) {
     }
     other = param_1->unk64;
     if (other->unkC.i.hi.s - 0x80 < param_1->unkC.i.hi.s) {
-        param_1->unk2.s = 5;
+        param_1->unk2 = 5;
         guess_ClearVelocityAndSetGravity(param_1);
         guess_StartActorSequence(param_1, &D_8018F498);
         param_1->unk18.val = 0xFFE30000;
@@ -46,7 +46,7 @@ void func_8018825C(Unkstruct_801202A0 *param_1) {
         param_1->unk44.w.unk44 = 0;
         param_1->unk44.w.unk48 = 0x40000;
         param_1->unk4C = 0;
-        param_1->unk2.u += 1;
+        param_1->unk2 += 1;
         guess_StartActorSequence(param_1, &D_8018F47C);
         return;
     }
@@ -56,7 +56,7 @@ void func_8018825C(Unkstruct_801202A0 *param_1) {
         param_1->unk44.w.unk48 = 0x40000;
         param_1->unk4C = 0;
         guess_StartActorSequence(param_1, &D_801A68A4);
-        param_1->unk2.s = 5;
+        param_1->unk2 = 5;
         param_1->blkDC.f.unkDC.val = 0x20;
     }
 }

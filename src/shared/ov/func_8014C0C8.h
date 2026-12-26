@@ -6,7 +6,7 @@ s32 func_8014C0C8(s32 a0_unused, s32 a1, s32 a2) {
     Unkstruct_801202A0 *p = guess_g_ObjectTable;
     do {
         if (p->unk0 == a1) {
-            if (p->unkFC.s == key) {
+            if (p->unkFC.h == key) {
                 return (s32)p;
             }
         }

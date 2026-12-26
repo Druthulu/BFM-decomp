@@ -292,10 +292,10 @@ void func_800CB56C(Unkstruct_8011D030 *arg0) {
 
 void func_800CB6E4(Unkstruct_8011D030 *arg0) {
     Unkstruct_801202A0 *a0 = arg0->unk34.act;
-    if (arg0->unk30.val.s == a0->unk36.s) {
+    if (arg0->unk30.val.s == (s16)a0->unk36) {
         s16 var;
-        if (a0->unk58.s < 0) {
-            DVECTOR *p = (DVECTOR *)(a0->unk58.s & (s32)0x8FFFFFFF);
+        if (a0->unk58 < 0) {
+            DVECTOR *p = (DVECTOR *)(a0->unk58 & (s32)0x8FFFFFFF);
             var = ((p[2].vx + p[2].vy) >> 1) - 0x10;
         } else {
             var = -0x30;

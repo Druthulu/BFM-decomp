@@ -13,7 +13,7 @@ s32 func_8016C49C(Unkstruct_8011D030 *param_1_arg) {
 
     iVar5 = (Unkstruct_801202A0 *)param_1->unk30.val.s;
     iVar6 = param_1->unk34.act;
-    param_1->unk24.w.unk28.u = iVar5->unk36.u;
+    param_1->unk24.w.unk28.u = iVar5->unk36;
     if ((param_1->unk2C.val.u & 0x8000) == 0) {
         short iVar4 = 0;
         u16 *psVar3 = (u16 *)&guess_g_SmallObjectPool;

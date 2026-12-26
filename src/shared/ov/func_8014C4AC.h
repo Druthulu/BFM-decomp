@@ -19,11 +19,11 @@ u16 a4;
         return 0;
     }
     if (a1 == 9 || a1 == 0x11 || a1 == 0x29 || a1 == 0xA || D_80126CD0 != (s32)a0) {
-        t = a0->unk5C.h.unk5C.u;
-        a0->unk5C.h.unk5E.u = a1;
+        t = a0->unk5C.h.unk5C;
+        a0->unk5C.h.unk5E = a1;
         a0->unk5C.h.unk62 = a4;
-        a0->unk5C.h.unk60.u = a2;
-        a0->unk5C.h.unk5C.u = t | 1;
+        a0->unk5C.h.unk60 = a2;
+        a0->unk5C.h.unk5C = t | 1;
         { a0->unk7C.sv = *a3; }
         a0->extF.raw[1] = D_8012693A;
         a0->extF.raw[0] = D_801152B8;

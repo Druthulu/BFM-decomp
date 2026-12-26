@@ -44,7 +44,7 @@ s32 func_80183228(void) {
 }
 
 void func_80183280(Unkstruct_801202A0 *arg) {
-    D_8018E14C[arg->unk2.u](arg);
+    D_8018E14C[arg->unk2](arg);
 }
 
 extern s32 guess_TestGameFlag(s32 arg0);
@@ -56,16 +56,16 @@ void func_801832E0(Unkstruct_801202A0 *work)
     extern s32 D_801B86B4;
     func_8013C0F8((s32)&D_801B5D38);
     func_8013C0F8((s32)&D_801B86B4);
-    work->blkDC.f.unkDC.i.lo.s = 0;
+    work->blkDC.f.unkDC.i.lo = 0;
     work->blkDC.f.extC.kSC03_118_80183280.unkE0.val = 0;
     work->blkDC.f.extC.kSC03_118_80183280.unkE4.val = 0;
     work->blkDC.f.extC.kSC03_118_80183280.unkE8 = 0;
     if ((guess_TestGameFlag(0xB8) & 0xFF) == 0) {
-        work->unk2.u++;
+        work->unk2++;
     } else {
         func_8013373C(0);
         work->blkDC.f.extC.kSC03_118_80183280.unkE0.i.hi = -0xF7;
-        work->unk2.u = 4;
+        work->unk2 = 4;
     }
 }
 
@@ -79,14 +79,14 @@ void func_801833C4(s32 arg0)
 
 #define P ((Unkstruct_801202A0 *)arg0)
 
-    func_80180A64(D_801D47E0, D_801B5D38, P->blkDC.f.unkDC.i.lo.s, P->blkDC.f.extC.kSC03_118_80183280.unkE0.i.hi);
-    func_80180A64(D_801D47E0, D_801B86B4, P->blkDC.f.unkDC.i.lo.s, P->blkDC.f.extC.kSC03_118_80183280.unkE4.i.hi);
-    P->blkDC.f.unkDC.i.lo.u = P->blkDC.f.unkDC.i.lo.u + 8;
+    func_80180A64(D_801D47E0, D_801B5D38, P->blkDC.f.unkDC.i.lo, P->blkDC.f.extC.kSC03_118_80183280.unkE0.i.hi);
+    func_80180A64(D_801D47E0, D_801B86B4, P->blkDC.f.unkDC.i.lo, P->blkDC.f.extC.kSC03_118_80183280.unkE4.i.hi);
+    P->blkDC.f.unkDC.i.lo = (u16)P->blkDC.f.unkDC.i.lo + 8;
     if (D_801270C8 != 0) {
         guess_RequestSound(0x77B, 0);
-        P->blkDC.f.extC.kSC03_118_80183280.unkEC.u = 1;
-        P->blkDC.f.extC.kSC03_118_80183280.unkEE.u = 0x3C;
-        P->unk2.u++;
+        P->blkDC.f.extC.kSC03_118_80183280.unkEC = 1;
+        P->blkDC.f.extC.kSC03_118_80183280.unkEE = 0x3C;
+        P->unk2++;
     }
 }
 
@@ -99,14 +99,14 @@ void func_801834DC(s32 arg0)
 
 #define P ((Unkstruct_801202A0 *)arg0)
 
-    func_80180A64(D_801D47E0, D_801B5D38, P->blkDC.f.unkDC.i.lo.s, P->blkDC.f.extC.kSC03_118_80183280.unkE0.i.hi);
-    func_80180A64(D_801D47E0, D_801B86B4, P->blkDC.f.unkDC.i.lo.s, P->blkDC.f.extC.kSC03_118_80183280.unkE4.i.hi);
-    if (--P->blkDC.f.extC.kSC03_118_80183280.unkEC.s == 0) {
+    func_80180A64(D_801D47E0, D_801B5D38, P->blkDC.f.unkDC.i.lo, P->blkDC.f.extC.kSC03_118_80183280.unkE0.i.hi);
+    func_80180A64(D_801D47E0, D_801B86B4, P->blkDC.f.unkDC.i.lo, P->blkDC.f.extC.kSC03_118_80183280.unkE4.i.hi);
+    if (--P->blkDC.f.extC.kSC03_118_80183280.unkEC == 0) {
         func_8013C9C4(D_8018A0C4);
-        P->blkDC.f.extC.kSC03_118_80183280.unkEC.s = (D_800B99DC & 7) + 3;
+        P->blkDC.f.extC.kSC03_118_80183280.unkEC = (D_800B99DC & 7) + 3;
     }
-    if (--P->blkDC.f.extC.kSC03_118_80183280.unkEE.s == 0) {
-        P->unk2.u++;
+    if (--P->blkDC.f.extC.kSC03_118_80183280.unkEE == 0) {
+        P->unk2++;
     }
 }
 
@@ -118,16 +118,16 @@ extern s32 D_801B86B4;
 
 void func_80183634(Unkstruct_801202A0 *work)
 {
-    func_80180A64(&D_801D47E0, &D_801B5D38, work->blkDC.f.unkDC.i.lo.s, work->blkDC.f.extC.kSC03_118_80183280.unkE0.i.hi);
-    func_80180A64(&D_801D47E0, &D_801B86B4, work->blkDC.f.unkDC.i.lo.s, work->blkDC.f.extC.kSC03_118_80183280.unkE4.i.hi);
+    func_80180A64(&D_801D47E0, &D_801B5D38, work->blkDC.f.unkDC.i.lo, work->blkDC.f.extC.kSC03_118_80183280.unkE0.i.hi);
+    func_80180A64(&D_801D47E0, &D_801B86B4, work->blkDC.f.unkDC.i.lo, work->blkDC.f.extC.kSC03_118_80183280.unkE4.i.hi);
     work->blkDC.f.extC.kSC03_118_80183280.unkE0.val = work->blkDC.f.extC.kSC03_118_80183280.unkE0.val + -0x252E5;
     work->blkDC.f.extC.kSC03_118_80183280.unkE4.val = work->blkDC.f.extC.kSC03_118_80183280.unkE4.val + 0x168D6;
-    work->blkDC.f.unkDC.i.lo.s = work->blkDC.f.unkDC.i.lo.s + 0xC;
+    work->blkDC.f.unkDC.i.lo = work->blkDC.f.unkDC.i.lo + 0xC;
     if ((s16)(++work->blkDC.f.extC.kSC03_118_80183280.unkE8) >= 0x6A) {
         guess_RequestSound(4, 0x77B);
         D_801270C8 = 2;
         func_8013373C(0);
-        ++work->unk2.u;
+        ++work->unk2;
     }
 }
 
@@ -141,9 +141,9 @@ void func_801837B0(s32 arg0)
     extern s32 D_801B5D38;
 
     func_80180A64(&D_801D47E0, &D_801B5D38,
-                  ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.i.lo.s,
+                  ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.i.lo,
                   ((Unkstruct_801202A0 *)arg0)->blkDC.f.extC.kSC03_118_80183280.unkE0.i.hi);
-    ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.i.lo.u += 7;
+    ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.i.lo += 7;
 }
 
 

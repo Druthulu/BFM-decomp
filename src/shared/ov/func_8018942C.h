@@ -3,14 +3,14 @@
 void func_8018942C(Unkstruct_801202A0 *arg0) {
     u16 val_34;
     s16 val_fe, val_a;
-    val_34 = arg0->unk34.u;
+    val_34 = arg0->unk34;
     if (val_34 == 0) {
         if (guess_TickWaitTimer(arg0) != 0) {
             arg0->unk14.val = 0x10000;
-            arg0->unk34.u = arg0->unk34.u + 1;
+            arg0->unk34 = arg0->unk34 + 1;
         }
     } else {
-        val_fe = arg0->unkFE.s;
+        val_fe = arg0->unkFE.h;
         val_a = arg0->unk8.i.hi.s;
         if (val_a < (val_fe - 0xA0)) {
             guess_ApplyAccelAndVelocity(arg0);

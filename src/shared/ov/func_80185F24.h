@@ -3,6 +3,6 @@
 void func_80185F24(void) {
     Unkstruct_801202A0 *v1 = func_8012E504(0, 0x29);
     if (v1 != 0) {
-        v1->unk2.s = 0xF;
+        v1->unk2 = 0xF;
     }
 }

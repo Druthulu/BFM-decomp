@@ -22,6 +22,6 @@ void func_801446A4(int param_1)
         iVar1->head.unk8.w.unk8.s = s1->unk4.i.hi.u;
         iVar1->head.unk8.w.unkA.s = s1->unk8.i.hi.u;
         iVar1->head.unk8.w.unkC.s = s1->unkC.i.hi.u;
-        s1->unk2.s = s1->unk2.s + 1;
+        s1->unk2 = (s16)s1->unk2 + 1;
     }
 }

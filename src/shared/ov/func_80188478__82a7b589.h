@@ -2,19 +2,19 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80188478(Unkstruct_801202A0 *a0) {
     s32 v1;
-    if (a0->unk34.u != 0) {
-        if (a0->unk34.u == 1) {
+    if (a0->unk34 != 0) {
+        if (a0->unk34 == 1) {
             if (func_8012BD14(a0) >= 0x4001) {
-                if (a0->unkFC.s == 0) {
+                if (a0->unkFC.h == 0) {
                     guess_StartActorSequence(a0, D_801E7BB8);
-                    a0->unkFC.u = a0->unkFC.u + 1;
+                    a0->unkFC.h = (u16)a0->unkFC.h + 1;
                 }
                 a0->unk10.val =
                     -(rsin(a0->unk20.h->unk10.w.unk12.s) << 7);
                 a0->unk18.val =
                     -(rcos(a0->unk20.h->unk10.w.unk12.s) << 7);
             } else {
-                a0->unkFC.s = 0;
+                a0->unkFC.h = 0;
                 a0->unk10.val = 0;
                 a0->unk18.val = 0;
             }

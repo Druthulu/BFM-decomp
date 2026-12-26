@@ -6,13 +6,13 @@ void func_80184A08(Unkstruct_801202A0 *p) {
     if (D_801E8754 == -1) {
         func_80036D58(2);
     }
-    t = p->blkDC.f.unkDC.i.hi.u - 1;
-    p->blkDC.f.unkDC.i.hi.s = t;
+    t = (u16)p->blkDC.f.unkDC.i.hi - 1;
+    p->blkDC.f.unkDC.i.hi = t;
     if (t == 0) {
         func_8018623C(0x4E1, 0);
     }
-    t = p->blkDC.f.unkDC.i.lo.u - 1;
-    p->blkDC.f.unkDC.i.lo.s = t;
+    t = (u16)p->blkDC.f.unkDC.i.lo - 1;
+    p->blkDC.f.unkDC.i.lo = t;
     if (t == 0) {
         func_80185E00();
         guess_StartActorSequence(p, D_8018EDDC);
@@ -23,7 +23,7 @@ void func_80184A08(Unkstruct_801202A0 *p) {
         p->unk8.i.hi.s = -0x3F4;
         p->unk4.i.hi.s = 0;
         p->unkC.i.hi.s = 0x3C98;
-        p->unk2.s = p->unk2.u + 1;
+        p->unk2 = p->unk2 + 1;
     } else {
         func_8018483C(p);
     }

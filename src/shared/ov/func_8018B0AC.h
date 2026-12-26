@@ -17,7 +17,7 @@ void func_8018B0AC(Unkstruct_801202A0 *a0) {
     guess_SpawnActorNoArg(0x335, 0);
     guess_SpawnActorNoArg(0x3D9, 0);
     val = a0->unk72;
-    a0->unk2.u = 1;
+    a0->unk2 = 1;
     val |= 0x1000;
     a0->unk72 = val;
     func_8018A0B4();

@@ -16,14 +16,14 @@ void SHARED_FN(s32 a0, s32 a1)
     func_80017168((void *)a1, &mtx);
 
     mtx.t[0] += ((Unkstruct_801202A0 *)a0)->unk38.h.unk38;
-    mtx.t[1] += ((Unkstruct_801202A0 *)a0)->unk38.h.unk3A.s;
+    mtx.t[1] += (s16)((Unkstruct_801202A0 *)a0)->unk38.h.unk3A;
     mtx.t[2] += ((Unkstruct_801202A0 *)a0)->unk38.h.unk3C;
     func_80017168((void *)a1, &mtx);
     func_80017E68((void *)buf, &mtx);
 
-    mtx.t[0] += ((Unkstruct_801202A0 *)a0)->unk38.h.unk3E.s;
+    mtx.t[0] += (s16)((Unkstruct_801202A0 *)a0)->unk38.h.unk3E;
     mtx.t[1] += ((Unkstruct_801202A0 *)a0)->unk38.h.unk40;
-    mtx.t[2] += ((Unkstruct_801202A0 *)a0)->unk38.h.unk42.s;
+    mtx.t[2] += (s16)((Unkstruct_801202A0 *)a0)->unk38.h.unk42;
     func_80017168((void *)a1, &mtx);
     func_80017E68((void *)buf, &mtx);
 

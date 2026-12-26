@@ -4,7 +4,7 @@ void func_801787D4(void) {
     Unkstruct_801202A0 *p = guess_g_ObjectTable;
     s32 i;
     for (i = 0; i < 0x60; i++) {
-        if (p->unk0 != 0 && p->unkC0.u != 0) {
+        if (p->unk0 != 0 && p->unkC0 != 0) {
             func_80178840(p);
         }
         p += 1;

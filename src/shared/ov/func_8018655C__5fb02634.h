@@ -9,8 +9,8 @@ void func_8018655C(Unkstruct_801202A0 *a0) {
     register Unkstruct_801202A0 *t __asm__("$18");  // !FAKE: pin $18 — NEEDED DIFFERS (P36 rung B headers2) wall:greg-priority
     s32 v;
     s32 w;
-    v = a0->unk1C.s - 1;
-    a0->unk1C.s = v;
+    v = a0->unk1C - 1;
+    a0->unk1C = v;
     if (v <= 0) {
         ((void (*)(void))guess_FreeActor)();
         return;
@@ -20,10 +20,10 @@ void func_8018655C(Unkstruct_801202A0 *a0) {
     sp10[2] = D_80126B64;
     func_8012B77C((s32)sp20, (u8 *)a0 + 4, (s32)sp10);
     w = sp20[0];
-    a0->unkFC.s += guess_GetAngleStepToward(a0->unkFC.s, (s16)sp20[0], 0xA);
-    a0->unkFE.s += guess_GetAngleStepToward(a0->unkFE.s, w >> 16, 0xA);
-    a0->unk20.h->unk10.w.unk10.s = a0->unkFC.u;
-    a0->unk20.h->unk10.w.unk12.s = a0->unkFE.u;
+    a0->unkFC.h += guess_GetAngleStepToward(a0->unkFC.h, (s16)sp20[0], 0xA);
+    a0->unkFE.h += guess_GetAngleStepToward(a0->unkFE.h, w >> 16, 0xA);
+    a0->unk20.h->unk10.w.unk10.s = (u16)a0->unkFC.h;
+    a0->unk20.h->unk10.w.unk12.s = (u16)a0->unkFE.h;
     a0->unk20.h->unk10.w.unk14.s = 0;
     func_8012B370(a0);
     guess_SetLocalVelocity(a0, (s32)D_801905C4);
@@ -33,9 +33,9 @@ void func_8018655C(Unkstruct_801202A0 *a0) {
             if (t != 0) {
                 r = rand() & 7;
                 t->unk10.val =
-                    (-rsin(a0->unkFE.s + i) * r) << 4;
+                    (-rsin(a0->unkFE.h + i) * r) << 4;
                 t->unk18.val =
-                    (-rcos(a0->unkFE.s + i) * r) << 4;
+                    (-rcos(a0->unkFE.h + i) * r) << 4;
             }
         }
         guess_FreeActor((void *)a0);
@@ -45,18 +45,18 @@ void func_8018655C(Unkstruct_801202A0 *a0) {
             if (t != 0) {
                 r = rand() & 7;
                 t->unk10.val =
-                    (-rsin(a0->unkFE.s + i) * r) << 4;
+                    (-rsin(a0->unkFE.h + i) * r) << 4;
                 t->unk18.val =
-                    (-rcos(a0->unkFE.s + i) * r) << 4;
+                    (-rcos(a0->unkFE.h + i) * r) << 4;
             }
         }
         guess_FreeActor((void *)a0);
     } else {
-        if ((a0->unk1C.s & 3) == 0) {
+        if ((a0->unk1C & 3) == 0) {
             guess_SpawnActor(0x265, 2, a0);
         }
         a0->unk20.h->unk10.w.unk10.s = 0;
         a0->unk20.h->unk10.w.unk12.s = 0;
-        a0->unk20.h->unk10.w.unk14.s = a0->unkFE.u + 0x200;
+        a0->unk20.h->unk10.w.unk14.s = (u16)a0->unkFE.h + 0x200;
     }
 }

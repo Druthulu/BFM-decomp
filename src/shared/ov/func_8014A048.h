@@ -30,11 +30,11 @@ s32 func_8014A048(Unkstruct_80126B58 *param_1) {
     while (1) {
         s0 = (Unkstruct_801202A0 *)((s32)guess_g_ObjectTable + s2);
         if ((s0->unk0 != 0) &&
-            (s0->unk58.s != 0) &&
+            (s0->unk58 != 0) &&
             (s0->unkAA == 0) &&
             (param_1->unk184.s != (s32)s0) &&
-            ((s0->unk5C.h.unk5C.u & 0x200) != 0) &&
-            (((s32 (*)(s32, s32, s32, s32))func_80135260)(s0->unk20.val, s0->unk58.s, (s32)&pos, (s32)&out) != 0)) {
+            ((s0->unk5C.h.unk5C & 0x200) != 0) &&
+            (((s32 (*)(s32, s32, s32, s32))func_80135260)(s0->unk20.val, s0->unk58, (s32)&pos, (s32)&out) != 0)) {
             break;
         }
         s3++;

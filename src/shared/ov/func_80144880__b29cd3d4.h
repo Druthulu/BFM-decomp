@@ -11,9 +11,9 @@ void func_80144880(s32 param_1)
     if (obj == 0) {
         ((void (*)(void *))guess_FreeActorDuringSpawn)(self);
     } else {
-        self->unkFC.u = self->unk64->unk36.u;
+        self->unkFC.h = self->unk64->unk36;
         self->unkCC.val = (s32)obj;
-        if (self->unk70.s == 1) {
+        if (self->unk70 == 1) {
             func_8001CB6C((u8 *)obj, (s32)&D_801803DC, 0x250, 0x1A0);
             b = 0x14;
         } else {
@@ -29,6 +29,6 @@ void func_80144880(s32 param_1)
         obj->head.unk18.w.unk1A.u = 0x4000;
         obj->head.unk18.w.unk18.u = 0x4000;
         obj->head.unk8.w.unkC.u = (u16)e;
-        self->unk2.s = self->unk2.s + 1;
+        self->unk2 = (s16)self->unk2 + 1;
     }
 }

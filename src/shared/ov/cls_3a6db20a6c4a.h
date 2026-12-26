@@ -3,10 +3,10 @@
 void SHARED_FN(Unkstruct_801202A0 *p)
 
 {
-    if (p->unk1C.s == 0xF) {
+    if (p->unk1C == 0xF) {
         func_80142414(p, -0x90);
     }
     if (guess_TickWaitTimer(p) != 0) {
-        p->unk2.s = 2;
+        p->unk2 = 2;
     }
 }

@@ -11,7 +11,7 @@ s32 SHARED_FN(void) {
     i = 0;
     e = guess_g_ObjectTable;
     for (; i < 0x60; i++, e++) {
-        if (e->unk0 == 0x17F && (e->unk70.s & 0xF) == 0) {
+        if (e->unk0 == 0x17F && (e->unk70 & 0xF) == 0) {
             count++;
         }
     }

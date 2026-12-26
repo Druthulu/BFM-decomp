@@ -384,10 +384,10 @@ void func_80182D9C(s32 param_1) {
             guess_FreeActorDuringSpawn((void *)param_1);
         } else {
             func_8001C2C4(iVar1);
-            ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.u = 0x40;
+            ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C = 0x40;
             ((Unkstruct_801202A0 *)param_1)->unk75 = 4;
-            ((Unkstruct_801202A0 *)param_1)->unk2.s = CAST_SIGN(u16, param_1, 2) + 1;
-            ((Unkstruct_801202A0 *)param_1)->unk58.s = (s32)&D_80190758 + (((Unkstruct_801202A0 *)param_1)->unk70.s * 0x10);
+            ((Unkstruct_801202A0 *)param_1)->unk2 = CAST_SIGN(u16, param_1, 2) + 1;
+            ((Unkstruct_801202A0 *)param_1)->unk58 = (s32)&D_80190758 + (((Unkstruct_801202A0 *)param_1)->unk70 * 0x10);
         }
     }
 }
@@ -467,12 +467,12 @@ void func_80182E4C(s32 a0) {
 
     ret = func_8012BD14(a0);
     if (ret > 0x3FFFF) {
-        ((Unkstruct_801202A0 *)a0)->unkFE.s = 1;
+        ((Unkstruct_801202A0 *)a0)->unkFE.h = 1;
         func_8002D59C(4, 0x609, CAST_SIGN(u16, a0, 0x70));
     } else {
-        ((Unkstruct_801202A0 *)a0)->unkFE.s = CAST_SIGN(u16, a0, 0xFE) - 1;
-        if (((Unkstruct_801202A0 *)a0)->unkFE.s == 0) {
-            ((Unkstruct_801202A0 *)a0)->unkFE.s = 4;
+        ((Unkstruct_801202A0 *)a0)->unkFE.h = CAST_SIGN(u16, a0, 0xFE) - 1;
+        if (((Unkstruct_801202A0 *)a0)->unkFE.h == 0) {
+            ((Unkstruct_801202A0 *)a0)->unkFE.h = 4;
             func_8002D59C(0x609, ((0x40000 - ret) * 127) / 0x40000 | 0x1000,
                           CAST_SIGN(u16, a0, 0x70));
         }
@@ -511,7 +511,7 @@ void func_801830E4(void *arg0) {
     s32 ang;
 
     p = (Ent_8017FD58_801830E4 *)arg0;
-    D_801A3C1C[p->unk2.u](p);
+    D_801A3C1C[p->unk2](p);
     e = (Ent_8017FD58_801830E4 *)guess_g_ObjectTable;
     for (i = 0; i < 0x60; i++, e++) {
         if (e->unk0 == 0x12C) {
@@ -519,7 +519,7 @@ void func_801830E4(void *arg0) {
             pos.vy = e->unk8.i.hi.u;
             pos.vz = e->unkC.i.hi.u;
             ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);
-            if (p->unk64->unkFC.s < 0) {
+            if (p->unk64->unkFC.h < 0) {
                 ang -= 0x400;
             } else {
                 ang += 0x400;
@@ -531,7 +531,7 @@ void func_801830E4(void *arg0) {
             tmp.vy = e->unk8.i.hi.u;
             tmp.vz = e->unkC.i.hi.u;
             dst = tmp;
-            if (func_80135888(p->unk20.val, p->unk58.s, (s32)&pos, (s32)&dst) != 0) {
+            if (func_80135888(p->unk20.val, p->unk58, (s32)&pos, (s32)&dst) != 0) {
                 e->unk4.i.hi.u = pos.vx;
                 e->unkC.i.hi.u = pos.vz;
             }

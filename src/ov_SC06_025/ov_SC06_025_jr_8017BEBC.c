@@ -826,7 +826,7 @@ void func_8017E230(s32 a0)
 
 void func_8017E290(void *a0) {
 
-    D_8018884C[((Unkstruct_801202A0 *)a0)->unk2.u]();
+    D_8018884C[((Unkstruct_801202A0 *)a0)->unk2]();
     if (((Unkstruct_801202A0 *)a0)->unk0 != 0) {
         func_8012DFD4(a0);
     }
@@ -859,13 +859,13 @@ s32 func_8017E2F0(s32 a0)
 void func_8017E3C0(s32 a0)
 {
     if (guess_InitActorModel(a0, (s32)D_80188804) != 0) {
-        ((Unkstruct_801202A0 *)a0)->unkC0.u = 1;
-        ((Unkstruct_801202A0 *)a0)->unkB4.s = -1;
+        ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
+        ((Unkstruct_801202A0 *)a0)->unkB4 = -1;
         ((Unkstruct_801202A0 *)a0)->extE.kSC06_025_8017E290.unkAE = -1;
-        ((Unkstruct_801202A0 *)a0)->unk2.s = 1;
+        ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unk75 = 0;
         guess_StartActorSequence(a0, &D_80188844);
-        ((Unkstruct_801202A0 *)a0)->unk1C.s = 0xA;
+        ((Unkstruct_801202A0 *)a0)->unk1C = 0xA;
     }
 }
 
@@ -955,11 +955,11 @@ void func_8017E648(void *a0)
 {
     switch (CAST_SIGN(u16, (s32)a0, 0x2)) {
     case 0:
-        ((Unkstruct_801202A0 *)a0)->unk1C.s = 0x7F;
-        ((Unkstruct_801202A0 *)a0)->unk2.s = 1;
+        ((Unkstruct_801202A0 *)a0)->unk1C = 0x7F;
+        ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         break;
     case 1:
-        if (--((Unkstruct_801202A0 *)a0)->unk1C.s > 0) {
+        if (--((Unkstruct_801202A0 *)a0)->unk1C > 0) {
             func_8017E4E0(a0);
         } else {
             guess_FreeActor(a0);

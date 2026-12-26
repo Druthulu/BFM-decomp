@@ -10,8 +10,8 @@ void func_8017869C(Unkstruct_801202A0 *a0) {
     v1 = a0->unkAA;
     if (v1 == 0) {
         a1 = 0x1000;
-        if (a0->unk5C.h.unk5E.u == 0x1E) {
-            a0->unk5C.h.unk5E.s = 0;
+        if (a0->unk5C.h.unk5E == 0x1E) {
+            a0->unk5C.h.unk5E = 0;
         }
     } else if (v1 >= 0xF1) {
         a1 = 0x1000 - (0x100 - v1) * 0x90;

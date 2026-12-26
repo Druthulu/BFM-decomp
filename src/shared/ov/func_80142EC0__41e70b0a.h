@@ -14,11 +14,11 @@ void func_80142EC0(s32 param_1) {
         ((void (*)(void *))guess_FreeActorDuringSpawn)(d);
     } else {
         guess_InitModelObjectKind3((s32)obj, 0);
-        sVar2 = (s16)((d->unk70.u & 0xf) * 0x600 + 0xc00);
+        sVar2 = (s16)(((u16)d->unk70 & 0xf) * 0x600 + 0xc00);
         obj->head.unk18.w.unk1A.s = sVar2;
         obj->head.unk18.w.unk18.s = sVar2;
-        d->unkFC.s = 0;
-        ((void (*)(void *, s32))guess_StartActorSequence)(d, D_8018089C[d->unk70.u & 0xf]);
+        d->unkFC.h = 0;
+        ((void (*)(void *, s32))guess_StartActorSequence)(d, D_8018089C[(u16)d->unk70 & 0xf]);
         ((void (*)(void *))func_80142B2C)(d);
     }
 }

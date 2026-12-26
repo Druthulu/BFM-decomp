@@ -11,23 +11,23 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 void func_80181BCC(void *a0) {
-    switch (((Unkstruct_801202A0 *)a0)->unk34.u) {
+    switch (((Unkstruct_801202A0 *)a0)->unk34) {
     case 0:
         func_801789AC((s32)a0);
         if (func_80128C98(3) != 0) {
-            (((Unkstruct_801202A0 *)a0)->unk34.u)++;
+            (((Unkstruct_801202A0 *)a0)->unk34)++;
         }
         break;
     case 1:
         if (func_801789AC((s32)a0) != 0) {
-            (((Unkstruct_801202A0 *)a0)->unk34.u) += 1;
+            (((Unkstruct_801202A0 *)a0)->unk34) += 1;
             func_80178CBC((s32)a0, (s32)&D_80189ADC);
         }
         break;
     case 2:
         ((s32 (*)(s32))func_80178970)((s32)a0);
         if ((guess_TestGameFlag(0x10A) & 0xFF) != 0) {
-            (((Unkstruct_801202A0 *)a0)->unk34.u)++;
+            (((Unkstruct_801202A0 *)a0)->unk34)++;
         }
         break;
     case 3:
@@ -40,20 +40,20 @@ void func_80181BCC(void *a0) {
         if (((s32 (*)(s32))func_80178970)((s32)a0) != 0) {
             func_80029514(0x87);
             func_800D0CA0(1);
-            ((Unkstruct_801202A0 *)a0)->unk1C.s = 0x1E;
-            (((Unkstruct_801202A0 *)a0)->unk34.u)++;
+            ((Unkstruct_801202A0 *)a0)->unk1C = 0x1E;
+            (((Unkstruct_801202A0 *)a0)->unk34)++;
         }
         break;
     case 5:
         if (guess_TickWaitTimer((s32)a0) != 0) {
-            (((Unkstruct_801202A0 *)a0)->unk34.u)++;
+            (((Unkstruct_801202A0 *)a0)->unk34)++;
         }
         break;
     case 6:
         if (func_800D0CE0() == 1) {
             ((void (*)(s32))func_80178D18)((s32)a0);
             func_80183264(a0, (s32)D_80189A40);
-            ((Unkstruct_801202A0 *)a0)->unk2.s = 4;
+            ((Unkstruct_801202A0 *)a0)->unk2 = 4;
         }
         break;
     }

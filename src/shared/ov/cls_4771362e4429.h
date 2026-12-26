@@ -8,6 +8,6 @@ void SHARED_FN(Unkstruct_801202A0 *a0, s16 a1, s16 a2) {
     a0->unk10.val = (s16)xz << 12;
     a0->unk18.val = ((s32)xz >> 16) << 12;
     if (a2 != 0) {
-        a0->unk1C.s = a2;
+        a0->unk1C = a2;
     }
 }

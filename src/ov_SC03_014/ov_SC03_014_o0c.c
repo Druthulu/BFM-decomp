@@ -13,7 +13,7 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
 #include "common.h"
 
 void func_80183CF0(Ent_80183CF0 *arg) {
-    D_8018FB30[arg->unk2.u](arg);
+    D_8018FB30[arg->unk2](arg);
 }
 
 
@@ -27,19 +27,19 @@ void func_80183D50(Unkstruct_801202A0 *arg) {
     func_8013C0F8(D_801B5864);
     func_8013C0F8(D_801B5E30);
     func_8013C0F8(D_801B75CC);
-    arg->blkDC.f.unkDC.i.lo.s = 0;
+    arg->blkDC.f.unkDC.i.lo = 0;
     arg->blkDC.f.extC.kSC03_014_80183CF0.unkE4 = 0;
     arg->blkDC.f.extC.kSC03_014_80183CF0.unkE8 = 1;
     arg->blkDC.f.extC.kSC03_014_80183CF0.unkEA = 0x3C;
     arg->blkDC.f.extC.kSC03_014_80183CF0.unkE0.i.hi = -0x3C0;
     func_80184440();
-    arg->unk2.u++;
+    arg->unk2++;
     if (guess_TestGameFlag(0xB9) & 0xFF) {
         func_8013373C(1);
         arg->blkDC.f.extC.kSC03_014_80183CF0.unkE0.i.hi = -0x68;
         arg->blkDC.f.extC.kSC03_014_80183CF0.unkE0.i.hi = 0;
         arg->blkDC.f.extC.kSC03_014_80183CF0.unkE4 = 0;
-        arg->unk2.u = 3;
+        arg->unk2 = 3;
     } else if (p->unk37 == 0 || p->unk37 == 3 || p->unk37 == 4) {
         arg->blkDC.f.extC.kSC03_014_80183CF0.unkE0.i.hi = -0x3C0;
         arg->blkDC.f.extC.kSC03_014_80183CF0.unkE0.i.hi = 0;
@@ -58,11 +58,11 @@ void func_80183D50(Unkstruct_801202A0 *arg) {
 extern s32 guess_TestGameFlag(s32 a0);
 
 void func_80183F28(Unkstruct_801202A0 *arg0) {
-    func_8017DF84(&D_801EAFD0, D_8018F858[arg0->blkDC.f.extC.kSC03_014_80183CF0.unkE4], arg0->blkDC.f.unkDC.i.lo.s, arg0->blkDC.f.extC.kSC03_014_80183CF0.unkE0.i.hi);
-    arg0->blkDC.f.unkDC.i.lo.s += 8;
+    func_8017DF84(&D_801EAFD0, D_8018F858[arg0->blkDC.f.extC.kSC03_014_80183CF0.unkE4], arg0->blkDC.f.unkDC.i.lo, arg0->blkDC.f.extC.kSC03_014_80183CF0.unkE0.i.hi);
+    arg0->blkDC.f.unkDC.i.lo += 8;
     if ((guess_TestGameFlag(0xB9) & 0xFF) == 0) {
         if (D_801270C8 != 0) {
-            ++arg0->unk2.s;
+            ++arg0->unk2;
         }
         arg0->blkDC.f.extC.kSC03_014_80183CF0.unkEA = 0x3C;
         func_80184354();
@@ -80,7 +80,7 @@ s32 func_80184028(void) {
  * unkE2 the rest of the function reads (little-endian overlay). */
 
 void func_80184058(Unkstruct_801202A0 *p) {
-    func_8017DF84(&D_801EAFD0, D_8018F858[p->blkDC.f.extC.kSC03_014_80183CF0.unkE4], p->blkDC.f.unkDC.i.lo.s, p->blkDC.f.extC.kSC03_014_80183CF0.unkE0.i.hi);
+    func_8017DF84(&D_801EAFD0, D_8018F858[p->blkDC.f.extC.kSC03_014_80183CF0.unkE4], p->blkDC.f.unkDC.i.lo, p->blkDC.f.extC.kSC03_014_80183CF0.unkE0.i.hi);
     func_80184354();
     if (p->blkDC.f.extC.kSC03_014_80183CF0.unkEA == 0) {
         ((Unkstruct_801202A0 *)p)->blkDC.f.extC.kSC03_014_80183CF0.unkE0.val += 0x5CCCC;
@@ -99,9 +99,9 @@ void func_80184058(Unkstruct_801202A0 *p) {
         p->blkDC.f.extC.kSC03_014_80183CF0.unkE4 = 0;
         func_8013373C(1);
         guess_RequestSound(4, 0x81E);
-        ++p->unk2.s;
+        ++p->unk2;
     }
-    p->blkDC.f.unkDC.i.lo.s += 8;
+    p->blkDC.f.unkDC.i.lo += 8;
 }
 
 

@@ -9,8 +9,8 @@ s32 func_8014CF04(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2) {
     if (p < p + 96) {
         do {
             if (p->unk0 != 0) {
-                if ((p->unk5C.h.unk5C.u & 0x400) != 0) {
-                    t = p->unk58.s;
+                if ((p->unk5C.h.unk5C & 0x400) != 0) {
+                    t = p->unk58;
                     if (t != 0) {
                         if (p != a0->unk178) {
                             if (p != a0->unk174) {

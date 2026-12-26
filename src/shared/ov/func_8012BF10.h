@@ -2,16 +2,16 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 func_8012BF10(Unkstruct_801202A0 *a0, s32 a1) {
     s32 v0;
-    v0 = a0->unk1C.s;
+    v0 = a0->unk1C;
     if (v0 == 0) {
         v0 = 1;
     } else {
         v0 -= 1;
-        a0->unk1C.s = v0;
+        a0->unk1C = v0;
         v0 = (u32)v0 < 1;
     }
     if (v0 != 0) {
-        a0->unk1C.s = a1;
+        a0->unk1C = a1;
         return 1;
     }
     return 0;

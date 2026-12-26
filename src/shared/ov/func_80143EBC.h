@@ -8,7 +8,7 @@ void func_80143EBC(Unkstruct_801202A0 *a0) {
     Unkstruct_801202A0 *s0 = a0->unkCC.a;
     s16 sp[3];
     RenderHead *v0;
-    if (s1->unk36.s != a0->unkFC.s) {
+    if ((s16)s1->unk36 != a0->unkFC.h) {
         if (a0 == 0) {
             return;
         }
@@ -27,7 +27,7 @@ void func_80143EBC(Unkstruct_801202A0 *a0) {
     s0->unk8.i.hi.s = sp[1];
     s0->unkC.i.lo = sp[2];
     s0->unk4.val = s0->unk4.val & 0x7FFFFFFF;
-    if (a0->unk70.s == 1) {
+    if (a0->unk70 == 1) {
         s0->unk10.i.lo = 0x400;
         s0->unk10.i.hi.s = 0;
     } else {

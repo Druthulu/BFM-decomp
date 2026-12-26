@@ -11,7 +11,7 @@ void SHARED_FN(Unkstruct_801202A0 *arg0) {
 
     cst = 0x1800;
     arg0->unkAA = 0;
-    arg0->unk5C.h.unk5C.u = 0;
+    arg0->unk5C.h.unk5C = 0;
     arg0->unk20.h->unk18.w.unk18.s = cst;
     base = arg0->unk20.h;
     base->unk18.w.unk1C.s = cst;
@@ -20,9 +20,9 @@ void SHARED_FN(Unkstruct_801202A0 *arg0) {
     b2->unk18.w.unk1A.s = c2;
     b2 = arg0->unk20.h;
     b2->unk2C.u |= 0x10;
-    arg0->unk34.u = 0;
-    arg0->unk1C.s = 0x1E;
-    arg0->unk98.s = 0;
+    arg0->unk34 = 0;
+    arg0->unk1C = 0x1E;
+    arg0->unk98 = 0;
     guess_RequestSound(0x526, 0);
     r6 = arg0->unk4.i.hi.u;
     rA = arg0->unk8.i.hi.u;

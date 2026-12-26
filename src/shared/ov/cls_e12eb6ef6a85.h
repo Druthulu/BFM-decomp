@@ -9,7 +9,7 @@ void SHARED_FN(void) {
     p = aGObjectTable;
     for (i = 0; i < 0x60; i++, p++) {
         if (p->unk0 == 0x1E1) {
-            p->unk70.u |= 0x1000;
+            p->unk70 |= 0x1000;
         }
     }
 }

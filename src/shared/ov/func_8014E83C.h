@@ -9,8 +9,8 @@ s32 func_8014E83C(Unkstruct_80126B58 *arg0, s16 * arg1, s16 * arg2)
     if ((u32)p < (u32)((u8 *)p + 0x6480)) {
         end = (u8 *)p + 0x6480;
         do {
-            if (p->unk0 != 0 && (p->unk5C.h.unk5C.u & 0x20) &&
-                (t = p->unk58.s, t != 0) &&
+            if (p->unk0 != 0 && (p->unk5C.h.unk5C & 0x20) &&
+                (t = p->unk58, t != 0) &&
                 func_80135888(p->unk20.val, t, arg1, arg2) != 0) {
                 arg0->unk180 = p;
                 arg0->unk4.i.hi.u = p->unk4.i.hi.u;

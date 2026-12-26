@@ -12,7 +12,7 @@ void func_80164ACC(s32 a0) {
                     guess_CopyVec3HighHalves((s32)((u8 *)p + 4), (s32 *)buf);
                     buf[3] = 0;
                     func_8014C3A4((void *)a0, (s32)p, 0xB, (s32)buf);
-                    p->unk5C.h.unk60.s = (s16)(p->unk5C.h.unk60.s) / 2;
+                    p->unk5C.h.unk60 = (s16)(p->unk5C.h.unk60) / 2;
                 }
             }
             p++;

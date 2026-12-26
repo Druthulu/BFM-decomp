@@ -8,5 +8,5 @@
  * Confidence high, xref chain: *(a0 + 0x1C) = a1; guess_TickWaitTimer counts that word down to 0
  * Names ledger: config/names.tsv guess_SetWaitTimer, guess_SetWaitTimer_2; REINTERP: every pool sets the s32 timer at +0x1C through this actor view, and md_MAIN_025 func_800CB300 passes an Ent_80164930_80164930 record (src/md_MAIN_025/md_MAIN_025.c:330-332, its own (s32 *) declaration) (was config/cast_views.tsv, P3.45 T20.c13; row retired by typing, T22.c15) */
 void SHARED_FN(void *a0, s32 a1) {
-    Unkstruct_801202A0 *p = a0; p->unk1C.s = a1; /* C01 (T22.c48): any pool's timer word +0x1C */
+    Unkstruct_801202A0 *p = a0; p->unk1C = a1; /* C01 (T22.c48): any pool's timer word +0x1C */
 }

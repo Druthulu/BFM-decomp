@@ -564,10 +564,10 @@ end:
 void func_8017F124(s32 a0) {
     void (*fn)(void);
 
-    if (((Unkstruct_801202A0 *)a0)->unk70.s == 0) {
-        fn = D_8019F2C4[((Unkstruct_801202A0 *)a0)->unk2.u];
+    if (((Unkstruct_801202A0 *)a0)->unk70 == 0) {
+        fn = D_8019F2C4[((Unkstruct_801202A0 *)a0)->unk2];
     } else {
-        fn = D_8019F2E4[((Unkstruct_801202A0 *)a0)->unk2.u];
+        fn = D_8019F2E4[((Unkstruct_801202A0 *)a0)->unk2];
     }
     fn();
 }
@@ -575,12 +575,12 @@ void func_8017F124(s32 a0) {
 void func_8017F190(a0)
 s32 a0;
 {
-    if (((Unkstruct_801202A0 *)a0)->unk1C.s != 0) {
-        ((Unkstruct_801202A0 *)a0)->unk1C.s -= 1;
+    if (((Unkstruct_801202A0 *)a0)->unk1C != 0) {
+        ((Unkstruct_801202A0 *)a0)->unk1C -= 1;
     } else {
         if (guess_GetPlayerControlScript() == 0) {
             func_80178B18(a0, &D_8019F498);
-            ((Unkstruct_801202A0 *)a0)->unk2.u += 1;
+            ((Unkstruct_801202A0 *)a0)->unk2 += 1;
         }
     }
 }
@@ -590,9 +590,9 @@ void func_8017F1FC(s32 param_1) {
     if (func_801789AC(param_1) != 0) {
         ((void (*)(s32))func_80178D18)(param_1);
         func_801746A4();
-        h = ((Unkstruct_801202A0 *)param_1)->unk2.s;
-        ((Unkstruct_801202A0 *)param_1)->unk1C.s = 0x10;
-        ((Unkstruct_801202A0 *)param_1)->unk2.s = h + 1;
+        h = (s16)((Unkstruct_801202A0 *)param_1)->unk2;
+        ((Unkstruct_801202A0 *)param_1)->unk1C = 0x10;
+        ((Unkstruct_801202A0 *)param_1)->unk2 = h + 1;
     }
 }
 
@@ -621,7 +621,7 @@ s32 func_8017F2DC(s32 param_1) {
     s32 ret;
 
     x = func_8017D430();
-    ((Unkstruct_801202A0 *)param_1)->unk10A.s = x;
+    ((Unkstruct_801202A0 *)param_1)->unk10A.h = x;
     if (x != 0) {
         type = x >> 8;
         v = (type - 1) * 5 - 1;
@@ -651,20 +651,20 @@ void func_8017F380(int param_1)
         guess_StartActorSequence(param_1, &D_8019F034);
         func_80143994(param_1, 0x3000);
         *(unsigned short *)(param_1 + 2) += 1;
-        ((Unkstruct_801202A0 *)param_1)->unk1C.s = 4;
+        ((Unkstruct_801202A0 *)param_1)->unk1C = 4;
         if ((u32)guess_GetStoryProgress() < 5) {
-            ((Unkstruct_801202A0 *)param_1)->unk70.s = 1;
+            ((Unkstruct_801202A0 *)param_1)->unk70 = 1;
         }
     }
 }
 
 void func_8017F404(s32 a0) {
-    if (((Unkstruct_8017F404 *)a0)->unk1C.s != 0) {
-        ((Unkstruct_8017F404 *)a0)->unk1C.s -= 1;
+    if (((Unkstruct_8017F404 *)a0)->unk1C != 0) {
+        ((Unkstruct_8017F404 *)a0)->unk1C -= 1;
     } else {
         if (guess_GetPlayerControlScript() == 0) {
             func_80178B18(a0, &D_8019F204);
-            ((Unkstruct_8017F404 *)a0)->unk2.u += 1;
+            ((Unkstruct_8017F404 *)a0)->unk2 += 1;
         }
     }
 }
@@ -698,7 +698,7 @@ void func_8017F470(s32 a0)
 
 case1:
     func_80178CBC(a0, (s32)D_8019F234);
-    result = ((Unkstruct_801202A0 *)a0)->unk2.u + 1;
+    result = ((Unkstruct_801202A0 *)a0)->unk2 + 1;
     goto store;
 
 case2:
@@ -721,7 +721,7 @@ case3:
     result = 5;
 
 store:
-    ((Unkstruct_801202A0 *)a0)->unk2.u = result;
+    ((Unkstruct_801202A0 *)a0)->unk2 = result;
 end:
     return;
 }
@@ -779,7 +779,7 @@ s32 func_8017F6C8(s32 param_1) {
     s32 ret;
 
     x = func_8017D430();
-    ((Unkstruct_801202A0 *)param_1)->unk10A.s = x;
+    ((Unkstruct_801202A0 *)param_1)->unk10A.h = x;
     if (x != 0) {
         type = x >> 8;
         v = (type - 1) * 5 - 1;

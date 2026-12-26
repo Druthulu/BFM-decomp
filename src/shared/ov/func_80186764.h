@@ -11,8 +11,8 @@ void func_80186764(Unkstruct_801202A0 *param_1)
         return;
     }
     ((void (*)(s32, void *))func_8001C810)(v0, &D_801DCED0);
-    param_1->unk58.s = (s32)&D_8018F304;
-    param_1->unk5C.h.unk5C.u = 0x800;
+    param_1->unk58 = (s32)&D_8018F304;
+    param_1->unk5C.h.unk5C = 0x800;
     param_1->unk20.m->head.unk4.s |= 0x40000000;
     func_8001D0E8(param_1->unk20.val, 0xDC, 0x98);
     param_1->unk20.m->head.unk2C.u |= 0x20;
@@ -32,7 +32,7 @@ void func_80186764(Unkstruct_801202A0 *param_1)
     s0->head.unk20.s = D_8018AF28[0];
     func_8001D0E8(s0, 0xDC, 0x98);
     ((void (*)(void *, void *))guess_StartActorSequence)(param_1, D_8018AF28);
-    { s16 *q_2 = &param_1->unk2.s; *q_2 = 1; }
-    { u16 *q_fc = &param_1->unkFC.u; *q_fc = 0x10; }
+    { s16 *q_2 = (s16 *)&param_1->unk2; *q_2 = 1; }
+    { u16 *q_fc = (u16 *)&param_1->unkFC.h; *q_fc = 0x10; }
     param_1->blkDC.f.unkDC.val = D_801270C8;
 }

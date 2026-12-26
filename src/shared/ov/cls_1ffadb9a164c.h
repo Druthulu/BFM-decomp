@@ -6,7 +6,7 @@ void SHARED_FN(s32 a0) {
     if (p == 0) {
         return;
     }
-    if (p->unk2.u == 0x4) {
+    if (p->unk2 == 0x4) {
         p->extE.kcls_1ffadb9a164c.unkB0 = 0x2;
     }
 }

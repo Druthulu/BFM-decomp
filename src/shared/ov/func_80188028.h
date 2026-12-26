@@ -12,11 +12,11 @@ void func_80188028(Unkstruct_801202A0 *a0) {
         guess_FreeActorDuringSpawn((void *)a0);
         return;
     }
-    if (a0->unk70.s == 0) {
+    if (a0->unk70 == 0) {
         guess_InitModelObject(v0, (s32)&D_80192D94);
     } else {
         guess_InitModelObject(v1, (s32)&D_80194294);
-        a0->unkFC.s = 1;
+        a0->unkFC.h = 1;
     }
     guess_StartActorSequence(a0, (void *)&D_801A7164);
     p = &D_800B99DC;
@@ -27,7 +27,7 @@ void func_80188028(Unkstruct_801202A0 *a0) {
     a0->blkDC.f.extC.kSC02_000_80188028.unkE8 = (*p & 0x1F) + 0xE0;
     a0->blkDC.f.extC.kSC02_000_80188028.unkE4 = 0;
     guess_RequestSound(0x6A9, 0);
-    a0->unk2.u += 1;
+    a0->unk2 += 1;
     func_80143970(a0);
     guess_ClearVelocityAndSetGravity(a0);
 }

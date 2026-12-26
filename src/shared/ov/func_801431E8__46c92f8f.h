@@ -15,18 +15,18 @@ void func_801431E8(Unkstruct_801202A0 *param_1) {
         ((void (*)(void *))guess_FreeActorDuringSpawn)(param_1);
     } else {
         ((void (*)(void *, void *))func_8001CA88)(d, &D_8018E7C8);
-        uVar2 = param_1->unk70.u;
+        uVar2 = (u16)param_1->unk70;
         d->unk74.w.unk76 = -0x10;
         sVar4 = (uVar2 & 0xf) * 0x600 + 0xc00;
         d->head.unk18.w.unk1A.s = sVar4;
         d->head.unk18.w.unk18.s = sVar4;
         d->head.unk4.u = d->head.unk4.u | 0x50000000;
         if (func_8012E504(param_1, 0x33) == 0) {
-            param_1->unkFC.s = 1;
+            param_1->unkFC.h = 1;
             guess_BuildCircle12Points(&D_8018E7C8, 0x10);
             memcpy(&D_8018E7CC, buf, 4);
         } else {
-            param_1->unkFC.s = 0;
+            param_1->unkFC.h = 0;
         }
         ((void (*)(void *))func_80142B2C)(param_1);
     }

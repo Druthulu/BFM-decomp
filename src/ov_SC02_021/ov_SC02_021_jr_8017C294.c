@@ -245,7 +245,7 @@ void func_8017D81C(void *a0)
         s1++;
         p += 0x40;
     } while (s1 < 0x20);
-    ((Unkstruct_801202A0 *)a0)->unk2.s = CAST_SIGN(u16, (s32)a0, 2) + 1;
+    ((Unkstruct_801202A0 *)a0)->unk2 = CAST_SIGN(u16, (s32)a0, 2) + 1;
 }
 
 

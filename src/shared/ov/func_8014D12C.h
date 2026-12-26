@@ -8,7 +8,7 @@ s32 func_8014D12C(Unkstruct_80126B58 *arg0, void *a1, void *a2)
     arg1[1] -= 3;
     arg2[1] += 8;
     e = arg0->unk174;
-    if ((e->unk0 == 0) || ((e->unk5C.h.unk5C.u & 0x400) == 0) || (e->unk58.s == 0) ||
+    if ((e->unk0 == 0) || ((e->unk5C.h.unk5C & 0x400) == 0) || (e->unk58 == 0) ||
         (e->unk8.i.hi.s < arg0->unk8.i.hi.s)) {
         if (e->unk0 != 0) {
             e->unk74 = 0;
@@ -19,10 +19,10 @@ s32 func_8014D12C(Unkstruct_80126B58 *arg0, void *a1, void *a2)
     arg1[0] = arg0->unk98.u.vx;
     arg1[1] = arg0->unk98.u.vy - 3;
     arg1[2] = arg0->unk98.u.vz;
-    if ((e->unk5C.h.unk5C.u & 8) != 0) {
+    if ((e->unk5C.h.unk5C & 8) != 0) {
         arg2[1] = arg1[1] + 0x18;
     }
-    if (func_80135A4C(e->unk20.val, e->unk58.s, (s32 *)arg1, (s32)arg2) != 0) {
+    if (func_80135A4C(e->unk20.val, e->unk58, (s32 *)arg1, (s32)arg2) != 0) {
         arg0->unk4.i.hi.u = arg2[0];
         arg0->unk8.i.hi.u = arg2[1];
         arg0->unkC.i.hi.u = arg2[2];

@@ -13,7 +13,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
         return;
     }
 
-    a0->unk34.s = 3;
-    a0->unk2.s = 1;
-    a0->unk1C.s = 0xA;
+    a0->unk34 = 3;
+    a0->unk2 = 1;
+    a0->unk1C = 0xA;
 }

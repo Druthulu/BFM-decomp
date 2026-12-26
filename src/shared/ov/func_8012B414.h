@@ -7,14 +7,14 @@ void func_8012B414(Unkstruct_801202A0 *a0) {
     if (q != 0) {
         func_8004978C((s16 *)(q + 0x10), (void *)(q + 0x34));
         p = a0->unk20.m;
-        p->head.unk8.w.unk8.s = a0->unk4.i.hi.u + a0->unk50.w.unk50.u;
+        p->head.unk8.w.unk8.s = a0->unk4.i.hi.u + a0->unk50.w.unk50;
         p->unk34.f.unk48 = p->head.unk8.w.unk8.s;
-        p->head.unk8.w.unkA.s = a0->unk8.i.hi.u + a0->unk50.w.unk52.u;
+        p->head.unk8.w.unkA.s = a0->unk8.i.hi.u + a0->unk50.w.unk52;
         p->unk34.f.unk4C = p->head.unk8.w.unkA.s;
         {
             u16 e = a0->unkC.i.hi.u;
             u16 t2c = p->head.unk2C.u | 0x1;
-            s16 sum = e + a0->unk50.w.unk54.u;
+            s16 sum = e + a0->unk50.w.unk54;
             p->head.unk8.w.unkC.s = sum;
             p->head.unk2C.u = t2c;
             p->unk34.f.unk50 = sum;

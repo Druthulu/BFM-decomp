@@ -17,7 +17,7 @@ void func_8017ECFC(void *a0) {
     s32 t;
     s32 v;
 
-    ((Unkstruct_801202A0 *)a0)->unk2.s = 2;
+    ((Unkstruct_801202A0 *)a0)->unk2 = 2;
     t = guess_GetStoryProgress();
     v = 0;
     if (t >= 0xF0) {
@@ -60,7 +60,7 @@ void func_8017EDE8(void *a0) {
 }
 
     void func_8017EE24(void * arg0) {
-        ((Unkstruct_801202A0 *)arg0)->unk2.s = 2;
+        ((Unkstruct_801202A0 *)arg0)->unk2 = 2;
         func_80178CBC((int)arg0, (int)&D_80183884);
     }
 
@@ -127,7 +127,7 @@ void *arg0;
 
     if (func_80178970() != 0) {
         ((void (*)(s32))func_80178D18)((s32)arg0);
-        ((Unkstruct_801202A0 *)arg0)->unk2.s = 1;
+        ((Unkstruct_801202A0 *)arg0)->unk2 = 1;
         guess_SetObjectPosAndYaw((s32)arg0, (s32)&D_801835A4);
         guess_StartActorSequence((s32)arg0, (s32)&D_8018DC00);
     }
@@ -153,7 +153,7 @@ chk:
         guess_FreeActorDuringSpawn((void *)param);
     }
     guess_InitModelObject(((Unkstruct_801202A0 *)param)->unk20.p, (s32)&D_801902A0);
-    ((Unkstruct_801202A0 *)param)->unk2.s = 1;
+    ((Unkstruct_801202A0 *)param)->unk2 = 1;
     guess_SetObjectPosAndYaw(param, (s32)&D_801835A4);
     guess_StartActorSequence(param, (void *)&D_8018DC00);
     ((Unkstruct_801202A0 *)param)->unk68->unkC.u = 0x7FFF;
@@ -196,7 +196,7 @@ void func_8017F264(s32 a0)
     s32 s2;
     s32 s0;
 
-    idx = ((Unkstruct_801202A0 *)a0)->unk70.s;
+    idx = ((Unkstruct_801202A0 *)a0)->unk70;
     s2 = D_80183938[idx];
     s0 = (s32)guess_AllocSpriteObjectHigh();
     if (s0 != 0) {

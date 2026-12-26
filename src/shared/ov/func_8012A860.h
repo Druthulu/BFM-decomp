@@ -7,7 +7,7 @@ void func_8012A860(Unkstruct_801202A0 *a0, int a1) {
     v0 = func_8012ACE0(a0);
     p = (char *)a0;
     p->unk72 = p->unk72 | 0x200;
-    p->unk94.s = v0 - 1;
+    p->unk94 = v0 - 1;
     p->unk9C = 0;
     p->unk9A = 0;
     KR_AS(void, func_8012AAAC)();

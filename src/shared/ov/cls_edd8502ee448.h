@@ -13,7 +13,7 @@ s32 SHARED_FN(Unkstruct_801202A0 *param_1) {
         param_1->unk44.w.unk48 = 0x80000;
         param_1->unk4C = 0;
         guess_SpawnActorType1C(param_1, 0);
-        param_1->unkFC.s = 0x40;
-        param_1->unk2.s = param_1->unk2.u + 1;
+        param_1->unkFC.h = 0x40;
+        param_1->unk2 = param_1->unk2 + 1;
     }
 }

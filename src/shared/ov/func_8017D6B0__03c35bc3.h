@@ -2,5 +2,5 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8017D6B0(Unkstruct_801202A0 *param_1)
 {
-    D_80190D1C[param_1->unk2.u]();
+    D_80190D1C[param_1->unk2]();
 }

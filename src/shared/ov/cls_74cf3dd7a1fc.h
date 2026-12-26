@@ -23,5 +23,5 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
 
     temp = result3[0];
     a0->unk14.val -= temp;
-    a0->unk2.s = 9;
+    a0->unk2 = 9;
 }

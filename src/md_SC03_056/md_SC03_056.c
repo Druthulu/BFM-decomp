@@ -2,7 +2,7 @@
 #include "md_SC03_056.h"
 
     void func_801CBB54(Unkstruct_801202A0 *arg0) {
-        arg0->unk2.s = 10;
+        arg0->unk2 = 10;
         ((void (*)(s32, s32))func_80178CBC)((int)arg0, (int)&D_801CC890);
     }
 
@@ -18,7 +18,7 @@ void func_801CBB80(u8 * a0)
 }
 
     void func_801CBBDC(Unkstruct_801202A0 *a0) {
-        a0->unk2.s = 0xE;
+        a0->unk2 = 0xE;
         func_80178CBC(a0, &D_801CC950);
     }
 

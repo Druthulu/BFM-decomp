@@ -4,6 +4,6 @@ void SHARED_FN(s32 arg0) {
     func_8012CBF4(arg0);
     if (func_80013478(arg0 + 4, arg0 + 0x88) < 0x101) {
         ((RenderHead *)*(s32 *)(arg0 + 0x20))->unk10.w.unk10.s = 0;
-        ((Unkstruct_801202A0 *)arg0)->unk2.s = 4;
+        ((Unkstruct_801202A0 *)arg0)->unk2 = 4;
     }
 }

@@ -11,7 +11,7 @@ void func_80188670(void *a0)
     if (h == 0) {
         goto L_fail;
     }
-    if (self->unk70.s != 0) {
+    if (self->unk70 != 0) {
         goto L_da8;
     }
     guess_InitModelObject(h, (s32)&D_801E450C);
@@ -33,18 +33,18 @@ L_ce4:
     obj->head.unk4.u |= 0x51000000;
     obj->head.unk24.b.unk27.u = 0xED;
     guess_StartPairSequence((s32)obj, (s32)&D_801EAC88, (s32)&D_801918C8);
-    self->unkC0.u = 1;
+    self->unkC0 = 1;
     self->unkBC = (s32)&D_80191918;
-    self->unk58.s = (s32)&D_801918F8 | 0x40000000;
-    self->unk5C.h.unk5C.u = 0x8000;
+    self->unk58 = (s32)&D_801918F8 | 0x40000000;
+    self->unk5C.h.unk5C = 0x8000;
     self->extE.kSC03_014_80188670.unkAE = -3;
     {
         s32 v0 = self->unkC4;
         u16 v1 = self->unk8.i.hi.u;
-        self->unkB4.s = 0;
-        self->unkC1.u = 0;
+        self->unkB4 = 0;
+        self->unkC1 = 0;
         self->unkC4 = v0 | 2;
-        self->unkFE.u = v1;
+        self->unkFE.h = v1;
     }
     func_8012AD50(self);
     return;
@@ -55,7 +55,7 @@ L_da8:
     self->unk20.h->unk4.u |= 0x71000000;
     self->unk14.val = 0xFFFE0000;
     self->unk18.val = 0xFFFD0000;
-    self->unkFC.u = 0;
+    self->unkFC.h = 0;
     guess_StartActorSequence((s32)self, &D_801919F4);
     func_8012AD44((s32 *)self, 9);
 }

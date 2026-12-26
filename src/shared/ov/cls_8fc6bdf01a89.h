@@ -4,9 +4,9 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     Unkstruct_8001C9D0 *v1;
 
     if (guess_TickWaitTimer(a0) != 0) {
-        a0->unk2.s = 6;
+        a0->unk2 = 6;
         v1 = a0->unk20.m;
-        a0->unk34.u = 0;
+        a0->unk34 = 0;
         v1->head.unk18.w.unk1C.u = 0x400;
         v1->head.unk18.w.unk18.u = 0x400;
         v1 = a0->unk20.m;

@@ -2,7 +2,7 @@
  * exemplar src/ov_SC05_018/ov_SC05_018_jr_80185754.c:585 · rank 6/9 by (casts of every form + !FAKE markers + pins, lowest address): casts 0, markers 0 */
     void SHARED_FN(void *a0) {
         s32 v1 = ((Unkstruct_801202A0 *)a0)->unk20.p;
-        ((Unkstruct_801202A0 *)a0)->unk2.s = 0x4;
+        ((Unkstruct_801202A0 *)a0)->unk2 = 0x4;
         ((Unkstruct_8001C9D0 *)v1)->head.unk10.w.unk12.u = 0x600;
         guess_UpdateActorModelMatrix((s32)a0);
     }

@@ -5,7 +5,7 @@ s32 func_8012D714(Unkstruct_801202A0 *param_1, u32 param_2) {
     u16 a[3];
     u16 b[3];
     Unkstruct_80135EB0 *base;
-    base = (Unkstruct_80135EB0 *)((param_1->unk58.u & 0xFFFFFFF) | 0x80000000);
+    base = (Unkstruct_80135EB0 *)(((u32)param_1->unk58 & 0xFFFFFFF) | 0x80000000);
     if (param_2 & 1) {
         a[0] = base->unk4.u;
         a[1] = base->unk8.u;

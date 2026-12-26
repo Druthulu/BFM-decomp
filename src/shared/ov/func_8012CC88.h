@@ -4,9 +4,9 @@ s32 func_8012CC88(Unkstruct_801202A0 *a0, s32 a1, SVECTOR *a2) {
     SV3_8012CC88 sp10;
     SV3_8012CC88 sp18;
     s32 v0;
-    sp10.vx = a0->unk38.h.unk3A.u;
-    sp10.vy = a0->unk38.h.unk3E.u;
-    sp10.vz = a0->unk38.h.unk42.u;
+    sp10.vx = a0->unk38.h.unk3A;
+    sp10.vy = a0->unk38.h.unk3E;
+    sp10.vz = a0->unk38.h.unk42;
     sp10.vx += (u16)a2->vx;
     sp10.vy += (u16)a2->vy;
     sp10.vz += (u16)a2->vz;

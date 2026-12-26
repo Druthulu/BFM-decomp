@@ -25,8 +25,8 @@ void func_8017C940(Unkstruct_801202A0 *a0) {
     tmp = s1->head.unk18.w.unk1A.u + 0x20;
     s1->head.unk18.w.unk1A.u = tmp;
     s1->head.unk18.w.unk18.u = tmp;
-    v0 = a0->unk1C.s - 1;
-    a0->unk1C.s = v0;
+    v0 = a0->unk1C - 1;
+    a0->unk1C = v0;
     if (v0 != -1) {
         rand_val = rand();
         func_8017BEBC((s32)a0, rand_val & 1);
@@ -35,7 +35,7 @@ void func_8017C940(Unkstruct_801202A0 *a0) {
         D_801152BA -= 1;
         guess_RequestSound(0x62E, 0);
         s2->unk0 = 0;
-        a0->unk2.u += 1;
-        a0->unk1C.s = 0x28;
+        a0->unk2 += 1;
+        a0->unk1C = 0x28;
     }
 }

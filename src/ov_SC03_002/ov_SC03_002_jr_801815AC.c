@@ -15,33 +15,33 @@ void func_801815AC(void *a0) {
     case 0:
         if (func_8018418C(1) != 0) {
             func_80183480(s0, (s32)&D_801A4288, 0, 0x40);
-            ((Unkstruct_801202A0 *)s0)->unk34.s = 1;
+            ((Unkstruct_801202A0 *)s0)->unk34 = 1;
         }
         return;
     case 1:
         func_8018418C(1);
         if (func_80183550(s0) != 0) {
             func_80183480(s0, (s32)&D_801A4294, 1, 0x40);
-            ((Unkstruct_801202A0 *)s0)->unk34.s = 2;
+            ((Unkstruct_801202A0 *)s0)->unk34 = 2;
             *(s16 *)(((Unkstruct_801202A0 *)s0)->unkCC.val + 0x108) = 0;
             *(s32 *)(((Unkstruct_801202A0 *)s0)->unkCC.val + 0xB0) = 2;
         }
         return;
     case 2:
         if (func_80183550(s0) != 0) {
-            ((Unkstruct_801202A0 *)s0)->unk34.s = 3;
+            ((Unkstruct_801202A0 *)s0)->unk34 = 3;
         }
         return;
     case 3:
         if (func_8018418C(1) != 0) {
-            ((Unkstruct_801202A0 *)s0)->unk34.s = 4;
+            ((Unkstruct_801202A0 *)s0)->unk34 = 4;
             func_80183480(s0, (s32)&D_801A4288, 1, 0x40);
         }
         return;
     case 4:
         func_8018418C(1);
         if (func_80183550(s0) != 0) {
-            ((Unkstruct_801202A0 *)s0)->unk2.s = 2;
+            ((Unkstruct_801202A0 *)s0)->unk2 = 2;
             func_80183264((void *)s0, (s32)&D_80189928);
         }
         return;
@@ -57,24 +57,24 @@ void func_801816F0(void *a0) {
     if (func_80182D68(s0, &D_80189938) != 0) {
         v1 = guess_GetStoryProgress();
         if (v1 < 0x64) {
-            s0->unk2.s = 2;
+            s0->unk2 = 2;
             func_80183264(s0, &D_80189928);
         } else if (v1 < 0x78) {
-            s0->unk2.s = 7;
+            s0->unk2 = 7;
             guess_ShowObjectModel((s32)s0);
             guess_StartActorSequence((s32)s0, (s32)&D_801AB098);
             func_8018323C((s32)s0);
             guess_SetObjectPosAndYaw((s32)s0, (s32)&D_80189930);
             func_80183480((s32)s0, (s32)&D_801A4304, 0x1, 0x70);
         } else if (v1 < 0x82) {
-            s0->unk2.s = 0xB;
+            s0->unk2 = 0xB;
             guess_ShowObjectModel((s32)s0);
             guess_StartActorSequence((s32)s0, (s32)&D_801AB098);
             func_8018323C((s32)s0);
             guess_SetObjectPosAndYaw((s32)s0, (s32)&D_80189930);
             func_80183480((s32)s0, (s32)&D_801A4304, 0x1, 0x70);
         } else {
-            s0->unk2.s = 2;
+            s0->unk2 = 2;
             func_80183264(s0, &D_80189928);
         }
 
@@ -95,8 +95,8 @@ void func_801816F0(void *a0) {
 #undef SHARED_FN
 
 void func_80181844(void *param) {
-    ((Unkstruct_801202A0 *)param)->unk2.u = 4;
-    ((Unkstruct_801202A0 *)param)->unk34.u = 0;
+    ((Unkstruct_801202A0 *)param)->unk2 = 4;
+    ((Unkstruct_801202A0 *)param)->unk34 = 0;
     if ((u32)guess_GetStoryProgress() < 0x82) {
         func_80178CBC((s32)param, (s32)&D_8018994C);
     }
@@ -139,9 +139,9 @@ s32 func_80181990(void *a0)
     s32 ptr;
     s32 ptr2;
     ptr = ((Unkstruct_801202A0 *)obj)->unk64;
-    if (((Unkstruct_801202A0 *)ptr)->unk2.u == 2 && KR_AS(s32, func_80182E88)() != 0 && func_80183158(7, 0x15) != 0) {
+    if (((Unkstruct_801202A0 *)ptr)->unk2 == 2 && KR_AS(s32, func_80182E88)() != 0 && func_80183158(7, 0x15) != 0) {
         ptr2 = ((Unkstruct_801202A0 *)obj)->unk64;
-        ((Unkstruct_801202A0 *)ptr2)->unk2.u = 3;
+        ((Unkstruct_801202A0 *)ptr2)->unk2 = 3;
     } else {
         return 0;
     }
@@ -164,11 +164,11 @@ void func_80181A64(void *a0) {
     s32 s0 = (s32)a0;
 
     if ((u32)guess_GetStoryProgress() >= 0x82) {
-        switch (((Unkstruct_801202A0 *)s0)->unk34.u) {
+        switch (((Unkstruct_801202A0 *)s0)->unk34) {
         case 0:
             if (func_80128C98(3) != 0) {
                 ((void (*)(s32 *, s32))func_80178CBC)((s32 *)s0, (s32)&D_80189974);
-                ((Unkstruct_801202A0 *)s0)->unk34.u = 1;
+                ((Unkstruct_801202A0 *)s0)->unk34 = 1;
             }
             return;
         case 1:
@@ -179,7 +179,7 @@ void func_80181A64(void *a0) {
     }
     if (((s32 (*)(s32))func_80178970)((s32)s0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)s0);
-        ((Unkstruct_801202A0 *)s0)->unk2.s = 2;
+        ((Unkstruct_801202A0 *)s0)->unk2 = 2;
         func_80183264((void *)s0, &D_80189928);
     }
 }

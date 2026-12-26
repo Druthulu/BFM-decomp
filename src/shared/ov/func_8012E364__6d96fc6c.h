@@ -16,14 +16,14 @@ void func_8012E364(s32 arg0_)
     RenderHead *e2;
 
     arg0 = arg0_;
-    { s16 *q = &arg0->unk5C.h.unk5C.s; *q = 0; }
+    { s16 *q = (s16 *)&arg0->unk5C.h.unk5C; *q = 0; }
     a = D_80126CE0;
     if (a == 0) {
         D_8018E690 = 0x1000;
         D_8018E694 = 0x1000;
     }
     a = ((0x90 - a) << 12) / 0x90;
-    arg0->unk1C.s += 1;
+    arg0->unk1C += 1;
     spd = 0x1000;
 
     diff = D_8018E690 - a;

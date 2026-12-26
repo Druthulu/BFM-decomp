@@ -2,11 +2,11 @@
 void SHARED_FN(Unkstruct_801202A0 *a0) {
     s32 i;
 
-    a0->unkFC.s = 0;
+    a0->unkFC.h = 0;
     for (i = 0; i < 10; i++) {
         if (guess_SpawnActor(0x16F, i, a0) != 0) {
-            (a0->unkFC.u)++;
+            (a0->unkFC.h)++;
         }
     }
-    a0->extD.kcls_6d2ffa14de65.unk106 = a0->unkFC.u;
+    a0->extD.kcls_6d2ffa14de65.unk106 = (u16)a0->unkFC.h;
 }

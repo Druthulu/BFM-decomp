@@ -51,15 +51,15 @@ a0v = a0;
   {
     goto fail;
   }
-  if ((ent->unk5C.h.unk5C.u & 0x1000) == 0)
+  if ((ent->unk5C.h.unk5C & 0x1000) == 0)
   {
     goto fail;
   }
-  if (ent->unk58.s == 0)
+  if (ent->unk58 == 0)
   {
     goto fail;
   }
-  if (func_80135A4C(ent->unk20.val, ent->unk58.s, (s32 *) a1, (s32) a2) == 0)
+  if (func_80135A4C(ent->unk20.val, ent->unk58, (s32 *) a1, (s32) a2) == 0)
   {
     goto fail;
   }
@@ -99,15 +99,15 @@ a0v = a0;
       {
         continue;
       }
-      if (p->unk5C.h.unk5C.u == 0)
+      if (p->unk5C.h.unk5C == 0)
       {
         continue;
       }
-      if (p->unk58.s == 0)
+      if (p->unk58 == 0)
       {
         continue;
       }
-      func_80135888(p->unk20.val, p->unk58.s, (s32) (&pos), (s32) (&desc));
+      func_80135888(p->unk20.val, p->unk58, (s32) (&pos), (s32) (&desc));
     }
 
   }
@@ -136,11 +136,11 @@ a0v = a0;
       {
         continue;
       }
-      if (p->unk5C.h.unk5C.u == 0)
+      if (p->unk5C.h.unk5C == 0)
       {
         continue;
       }
-      if (p->unk58.s == 0)
+      if (p->unk58 == 0)
       {
         continue;
       }

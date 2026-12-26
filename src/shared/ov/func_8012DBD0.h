@@ -18,10 +18,10 @@ s32 func_8012DBD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (iVar1 == 0) {
         return 0;
     }
-    if (param_1->unk58.u == 0) {
+    if ((u32)param_1->unk58 == 0) {
         iVar5 = 0x80;
     } else {
-        uVar3 = (s16 *)(param_1->unk58.u & 0xfffffff);
+        uVar3 = (s16 *)((u32)param_1->unk58 & 0xfffffff);
         t = uVar3[2];
         iVar4 = uVar3[3];
         iVar5 = t;
@@ -71,16 +71,16 @@ s32 func_8012DBD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     iVar5 = iVar5 * iVar5;
 LAB_8012dcf8:
     do {
-        u16 uVar6 = iVar1->unk5C.h.unk5C.u;
+        u16 uVar6 = iVar1->unk5C.h.unk5C;
         if ((uVar6 & 0x8000) != 0) {
             if ((uVar6 & 0x4000) == 0) {
-                if (iVar1->unk5C.h.unk5E.u != param_4) {
+                if (iVar1->unk5C.h.unk5E != param_4) {
                     if ((iVar1->extE.kMAIN_012_8012DBD0.unkAE & 1) == 0) {
                         if (((s32(*)(s32, s32))func_80013350)((u8 *)param_1 + 4, (s32)&iVar1->unk4) < iVar5) {
-                            iVar1->unk5C.h.unk60.u = param_2;
+                            iVar1->unk5C.h.unk60 = param_2;
                             iVar1->unk5C.h.unk62 = param_3;
-                            iVar1->unk5C.h.unk5E.u = param_4;
-                            iVar1->unk5C.h.unk5C.u = iVar1->unk5C.h.unk5C.u | 1;
+                            iVar1->unk5C.h.unk5E = param_4;
+                            iVar1->unk5C.h.unk5C = iVar1->unk5C.h.unk5C | 1;
                         }
                     }
                 }

@@ -3,12 +3,12 @@
 void SHARED_FN(Unkstruct_801202A0 *a0)
 {
     if (guess_TickWaitTimer(a0) != 0) {
-        a0->unk2.s = 1;
+        a0->unk2 = 1;
         guess_ShowObjectModel((u8 *)a0);
         {
             Unkstruct_801202A0 *t = a0->unkCC.a;
             if (t != 0) {
-                t->unkFC.s = 0;
+                t->unkFC.h = 0;
             }
         }
     }

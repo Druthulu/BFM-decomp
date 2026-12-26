@@ -11,5 +11,5 @@ void func_8018B388(Unkstruct_801202A0 *a0) {
     guess_InitModelObject(v0, (s32)D_801B6418);
     func_8001D0E8(a0->unk20.val, 0x7FFF, 0x7FFF);
     guess_SetObjectPosAndYaw(a0, (s32)D_801E052C);
-    a0->unk2.s = 1;
+    a0->unk2 = 1;
 }

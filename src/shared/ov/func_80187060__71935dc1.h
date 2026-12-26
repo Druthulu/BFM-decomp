@@ -6,8 +6,8 @@ void func_80187060(Unkstruct_801202A0 *param_1) {
         param_1->unk20.h->unk10.w.unk12.s + 0x100;
     param_1->unk20.h->unk10.w.unk14.s =
         param_1->unk20.h->unk10.w.unk14.s + 0x20;
-    v = param_1->unkFC.u - 1;
-    param_1->unkFC.s = v;
+    v = (u16)param_1->unkFC.h - 1;
+    param_1->unkFC.h = v;
     if (v == 0) {
         ((void (*)(void))guess_FreeActor)();
     } else {

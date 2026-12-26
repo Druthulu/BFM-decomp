@@ -3346,7 +3346,7 @@ void func_80163EC8(Ent_80164930_80164930 *param_1) {
         guess_NextStep((void *)param_1);
         return;
     }
-    if (psVar6->unk184.a->unk36.s == psVar6->unk194) {
+    if ((s16)psVar6->unk184.a->unk36 == psVar6->unk194) {
         goto LAB_matched;
     }
     psVar6->unk184.s = 0;
@@ -3409,8 +3409,8 @@ LAB_matched:
             buf[3] = 0;
             uVar4 = guess_RollActorEventValue(0x21);
             guess_PostActorEvent(iVar7, 0x21, uVar4, buf, iVar8->head.unk10.w.unk12.s);
-            if ((iVar7->unkB4.s & 0x40000) != 0) {
-                func_8014AD30(param_1, (u16 *)buf, 0, iVar7->unk5C.h.unk60.s);
+            if ((iVar7->unkB4 & 0x40000) != 0) {
+                func_8014AD30(param_1, (u16 *)buf, 0, iVar7->unk5C.h.unk60);
             }
         }
     }

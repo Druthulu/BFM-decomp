@@ -4,6 +4,6 @@ void SHARED_FN(Unkstruct_801202A0 *param_1)
 {
     guess_ClearVelocityAndSetGravity((void *)param_1);
     param_1->unk14.val = 0xFFD80000;
-    param_1->unk1C.s = 0x10;
+    param_1->unk1C = 0x10;
     func_8012AD44((s32 *)param_1, 4);
 }

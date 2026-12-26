@@ -10,7 +10,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         if (p->unk0 == 0x210) {
             if ((u16)(p->unk4.i.hi.u - a0->unk4.i.hi.u + 0x9F) < 0x13F) {
                 if ((u16)(p->unkC.i.hi.u - a0->unkC.i.hi.u + 0x9F) < 0x11F) {
-                    p->unkFE.u = 1;
+                    p->unkFE.h = 1;
                 }
             }
         }
@@ -18,18 +18,18 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
 
     if (a0->blkDC.f.unkDC.val != 0) {
         a0->blkDC.f.unkDC.val = a0->blkDC.f.unkDC.val - 0x8000;
-        w = a0->unkFC.u + 0x200;
-        a0->unkFC.s = w;
+        w = (u16)a0->unkFC.h + 0x200;
+        a0->unkFC.h = w;
         v = rsin((s16)w);
         if (v < 0) {
             v = -v;
         }
-        a0->unk50.w.unk52.s = -(s16)(v * a0->blkDC.f.unkDC.val >> 0x1C);
+        a0->unk50.w.unk52 = -(s16)(v * a0->blkDC.f.unkDC.val >> 0x1C);
     }
 
-    if (a0->unk98.s == 0) {
-        a0->unk2.s = 6;
+    if (a0->unk98 == 0) {
+        a0->unk2 = 6;
         func_8012B200((u8 *)a0);
-        a0->unk50.w.unk52.s = 0;
+        a0->unk50.w.unk52 = 0;
     }
 }

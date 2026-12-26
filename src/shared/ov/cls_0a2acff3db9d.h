@@ -5,9 +5,9 @@ s32 a0;
 {
     s16 t;
 
-    ((Unkstruct_8017F2A0_2 *)*(u32 *)(a0 + 0x20))->unk10.w.unk10.u += ((Unkstruct_8017F2A0 *)a0)->unkFE.u;
-    ((Unkstruct_8017F2A0_2 *)*(u32 *)(a0 + 0x20))->unk10.w.unk12.u += ((Unkstruct_8017F2A0 *)a0)->extD.kSC02_035_8017D548.unk100.u;
-    ((Unkstruct_8017F2A0_2 *)*(u32 *)(a0 + 0x20))->unk10.w.unk14.u += ((Unkstruct_8017F2A0 *)a0)->extD.kSC02_035_8017D548.unk102.u;
+    ((Unkstruct_8017F2A0_2 *)*(u32 *)(a0 + 0x20))->unk10.w.unk10.u += (u16)((Unkstruct_8017F2A0 *)a0)->unkFE.h;
+    ((Unkstruct_8017F2A0_2 *)*(u32 *)(a0 + 0x20))->unk10.w.unk12.u += ((Unkstruct_8017F2A0 *)a0)->extD.kSC02_035_8017D548.unk100;
+    ((Unkstruct_8017F2A0_2 *)*(u32 *)(a0 + 0x20))->unk10.w.unk14.u += ((Unkstruct_8017F2A0 *)a0)->extD.kSC02_035_8017D548.unk102;
 
     t = CAST_SIGN(s16, a0, 0x100);
     if (t != 0 && ((Unkstruct_8017F2A0 *)a0)->unk74 != 0) {

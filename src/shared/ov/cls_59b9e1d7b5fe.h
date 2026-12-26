@@ -12,13 +12,13 @@ void SHARED_FN(Unkstruct_801202A0 *p) {
     g10[0] = 0;
     g20[0] = 0x10;
     v = p->unk64->unk20.h->unk10.w.unk12.u +
-        p->unkFC.u;
+        (u16)p->unkFC.h;
     g20[1] = v;
-    p->unkFE.u = v;
+    p->unkFE.h = v;
     g20[2] = 0;
     ((void (*)(void *, void *))RotMatrixZYX)(g20, buf28);
     ((void (*)(void *, void *, s32))ApplyMatrixLV)(buf28, g10, (u8 *)p + 0x10);
-    p->unk2.u = 8;
-    p->unk1C.s = 0x40;
+    p->unk2 = 8;
+    p->unk1C = 0x40;
     ((void (*)(void *))func_8012B260)(p);
 }

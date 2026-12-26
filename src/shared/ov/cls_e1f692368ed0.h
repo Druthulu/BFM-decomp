@@ -5,7 +5,7 @@ s32 SHARED_FN(Unkstruct_801202A0 *a0)
     u16 st;
 
     ptr = (Unkstruct_801202A0 *)a0->unk64;
-    st = ptr->unk2.u;
+    st = ptr->unk2;
     if (st != 3) {
         return 0;
     }
@@ -18,9 +18,9 @@ s32 SHARED_FN(Unkstruct_801202A0 *a0)
         Unkstruct_801202A0 *p;
         u16 st2;
         p = a0->unk64;
-        st2 = p->unk2.u;
+        st2 = p->unk2;
         st2++;
-        p->unk2.u = st2;
+        p->unk2 = st2;
     }
     func_80178BF8();
     return (s32)func_80172710;

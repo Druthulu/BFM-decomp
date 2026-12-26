@@ -2,10 +2,10 @@
  * exemplar src/ov_SC03_095/ov_SC03_095_jr_8017BEBC.c:3290 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0 */
 void SHARED_FN(Unkstruct_801202A0 *a0) {
     s16 t;
-    if (a0->unkFE.s != 0) {
-        func_80016224(a0->unkFE.s & 0xFF, 4);
+    if (a0->unkFE.h != 0) {
+        func_80016224(a0->unkFE.h & 0xFF, 4);
         a0->extA.kcls_08c5824beac9.unk2A = -2;
-        t = 0x80 - a0->unkFE.s * 3;
+        t = 0x80 - a0->unkFE.h * 3;
         a0->extA.kcls_08c5824beac9.unk28 = t;
         a0->extA.kcls_08c5824beac9.unk26 = t;
         a0->extA.kcls_08c5824beac9.unk24 = t;

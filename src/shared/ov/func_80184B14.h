@@ -12,16 +12,16 @@ void func_80184B14(Unkstruct_801202A0 *a0) {
         func_801831F8();
         v1 = 0xFFF46667;
         a0->unk18.val = v1;
-        v1 = a0->unk2.u;
-        a0->blkDC.f.unkDC.i.lo.s = 0x10;
+        v1 = a0->unk2;
+        a0->blkDC.f.unkDC.i.lo = 0x10;
         D_801E874C = 0x20;
         a0->unk14.val = 0xFFF80000;
-        a0->blkDC.f.unkDC.i.hi.s = 0;
+        a0->blkDC.f.unkDC.i.hi = 0;
         D_801E873C = 0;
         a0->unk44.w.unk44 = 0;
         a0->unk44.w.unk48 = 0x8000;
         a0->unk4C = 0;
         v1 = v1 + 1;
-        a0->unk2.u = v1;
+        a0->unk2 = v1;
     }
 }

@@ -11,7 +11,7 @@ void func_80142DC4(Unkstruct_801202A0 *param_1)
         ((void (*)(void *, s32))guess_InitModelObjectKind3)(v0, (s32)&D_801806B4);
         v0->head.unk18.w.unk1A.s = 0x1800;
         v0->head.unk18.w.unk18.s = 0x1800;
-        param_1->unkFC.s = 0;
+        param_1->unkFC.h = 0;
         ((void (*)(void *))func_80142B2C)(param_1);
     }
 }

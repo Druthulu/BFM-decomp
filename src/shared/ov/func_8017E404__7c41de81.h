@@ -27,9 +27,9 @@ s32 func_8017E404(Unkstruct_801202A0 *param_1, Unkstruct_801202A0 *param_2)
     out.unk0.v1.unk4 = pz;
     out.unk0.v1.unk0 = px + d;
     out.unk0.v1.unk4 = pz + (d >> 16);
-    in.unk0.v1.unk0 = p1->unk38.h.unk3A.u;
-    in.unk0.v1.unk2 = p1->unk38.h.unk3E.u;
-    in.unk0.v1.unk4 = p1->unk38.h.unk42.u;
+    in.unk0.v1.unk0 = p1->unk38.h.unk3A;
+    in.unk0.v1.unk2 = p1->unk38.h.unk3E;
+    in.unk0.v1.unk4 = p1->unk38.h.unk42;
     if ((((s32 (*)(SVEC *, SVEC *, s32))func_8012CEB0)(&in, &out, 0) & 0x2000) == 0) {
         ((void (*)(void *))func_8012ADE4)(p1);
         return 1;

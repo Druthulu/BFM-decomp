@@ -18,7 +18,7 @@ void func_80142454(s32 a0) {
     *(s32 *)&st[8] = 0;
     ret = ((Unkstruct_801202A0 *(*)(void *, s32))func_8012C51C)(st, 0);
     if (ret != 0) {
-        ret->unk50.w.unk52.s = s0;
+        ret->unk50.w.unk52 = s0;
         ret->unk64 = (Unkstruct_801202A0 *)((s32)s1 - 6);
     }
 }

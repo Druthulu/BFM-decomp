@@ -2,6 +2,6 @@
 void SHARED_FN(Unkstruct_801202A0 *a0) {
     if (((int (*)(void))func_801789AC)() != 0) {
         ((void (*)(void *))func_80178D18)(a0);
-        a0->unk2.s = 2;
+        a0->unk2 = 2;
     }
 }

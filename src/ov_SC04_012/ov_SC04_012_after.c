@@ -1371,15 +1371,15 @@ a0v = a0;
   {
     goto fail;
   }
-  if ((ent->unk5C.h.unk5C.u & 0x1000) == 0)
+  if ((ent->unk5C.h.unk5C & 0x1000) == 0)
   {
     goto fail;
   }
-  if (ent->unk58.s == 0)
+  if (ent->unk58 == 0)
   {
     goto fail;
   }
-  if (func_80135A4C(ent->unk20.val, ent->unk58.s, (s32 *) a1, (s32) a2) == 0)
+  if (func_80135A4C(ent->unk20.val, ent->unk58, (s32 *) a1, (s32) a2) == 0)
   {
     goto fail;
   }
@@ -1419,15 +1419,15 @@ a0v = a0;
       {
         continue;
       }
-      if (p->unk5C.h.unk5C.u == 0)
+      if (p->unk5C.h.unk5C == 0)
       {
         continue;
       }
-      if (p->unk58.s == 0)
+      if (p->unk58 == 0)
       {
         continue;
       }
-      func_80135888(p->unk20.val, p->unk58.s, (s32) (&pos), (s32) (&desc));
+      func_80135888(p->unk20.val, p->unk58, (s32) (&pos), (s32) (&desc));
     }
 
   }
@@ -1456,11 +1456,11 @@ a0v = a0;
       {
         continue;
       }
-      if (p->unk5C.h.unk5C.u == 0)
+      if (p->unk5C.h.unk5C == 0)
       {
         continue;
       }
-      if (p->unk58.s == 0)
+      if (p->unk58 == 0)
       {
         continue;
       }
@@ -1743,23 +1743,23 @@ void func_801506A4(s32 arg0, s32 arg1) { extern u16 ag_PlayerHp_u __asm__("g_Pla
     int mode;
 
     mode = ((Unkstruct_801202A0 *)arg1)->unk0;
-    ((Unkstruct_801202A0 *)arg1)->unk5C.h.unk5C.u |= 1;
+    ((Unkstruct_801202A0 *)arg1)->unk5C.h.unk5C |= 1;
     switch (mode) {
     case 0x31:
         ((void(*)(int))guess_PlaySoundUnlessSkipped)(0x452);
-        ((void(*)(int, unsigned))func_8014ADA8)(((int)arg0), D_80180260[((Unkstruct_801202A0 *)arg1)->unk70.s]);
-        ((void(*)(int, int, unsigned))guess_SpawnSmallObjectType1DAbove)(((int)arg0), 3, D_80180260[((Unkstruct_801202A0 *)arg1)->unk70.s]);
+        ((void(*)(int, unsigned))func_8014ADA8)(((int)arg0), D_80180260[((Unkstruct_801202A0 *)arg1)->unk70]);
+        ((void(*)(int, int, unsigned))guess_SpawnSmallObjectType1DAbove)(((int)arg0), 3, D_80180260[((Unkstruct_801202A0 *)arg1)->unk70]);
         break;
     case 0x32:
         if ((ag_PlayerHp_u) != 0) {
             ((void(*)(int))guess_PlaySoundUnlessSkipped)(0x452);
-            ((void(*)(int, unsigned, int))func_8014BB24)(((int)arg0), D_80180268[((Unkstruct_801202A0 *)arg1)->unk70.s], 1);
-            ((void(*)(int, int, unsigned))guess_SpawnSmallObjectType1DAbove)(((int)arg0), 2, D_80180268[((Unkstruct_801202A0 *)arg1)->unk70.s]);
+            ((void(*)(int, unsigned, int))func_8014BB24)(((int)arg0), D_80180268[((Unkstruct_801202A0 *)arg1)->unk70], 1);
+            ((void(*)(int, int, unsigned))guess_SpawnSmallObjectType1DAbove)(((int)arg0), 2, D_80180268[((Unkstruct_801202A0 *)arg1)->unk70]);
         }
         break;
     case 0x33:
         ((void(*)(int))guess_PlaySoundUnlessSkipped)(0x452);
-        func_80150820(((int)arg0), D_80180270[((Unkstruct_801202A0 *)arg1)->unk70.s]);
+        func_80150820(((int)arg0), D_80180270[((Unkstruct_801202A0 *)arg1)->unk70]);
         break;
     case 0xC5:
     case 0x27B:

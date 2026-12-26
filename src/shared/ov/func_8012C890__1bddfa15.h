@@ -13,19 +13,19 @@ s32 func_8012C890(s32 a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2) {
     dst->unk0  = src->unk6.u;
     v2 = src->unk0.u;
     dst->unk4.i.hi.u  = v2;
-    dst->unk88.u = v2;
+    dst->unk88 = v2;
     v2 = src->unk2.u;
     dst->unk8.i.hi.u  = v2;
-    dst->unk8A.u = v2;
+    dst->unk8A = v2;
     v4 = src->unk4.u;
     dst->unkC.i.lo  = 0;
     dst->unk8.i.lo  = 0;
     dst->unk4.i.lo  = 0;
     dst->unkC.i.hi.u  = v4;
-    dst->unk8C.u = v4;
-    dst->unk70.u = src->unk8.u;
+    dst->unk8C = v4;
+    dst->unk70 = src->unk8.u;
     dst->unk72 = src->unkA.u & 0xF7FF;
-    dst->unkFC.u = src->unkE.u;
+    dst->unkFC.h = src->unkE.u;
     v10 = src->unk10;
     dst->unk78 = &D_80182A88;
     dst->blkDC.f.unkDC.val = v10;
@@ -33,7 +33,7 @@ s32 func_8012C890(s32 a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2) {
     {
         u16 *pc;
         pc = &aD801270C4_u;
-        dst->unk36.u = *pc;
+        dst->unk36 = *pc;
         count = *(volatile u16 *)pc + 1;
         *pc = count;
         if (count == 0) {
@@ -50,7 +50,7 @@ s32 func_8012C890(s32 a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2) {
     }
 
     src->unkA.u |= 0x8000;
-    dst->unk2.u = 0;
+    dst->unk2 = 0;
     d = D_801274E4;
     *d &= 0xFFFE;
     (*(void (**)(void *))(D_8011DB08 + dst->unk0 * 4))(dst);
@@ -89,9 +89,9 @@ s32 func_8012C890(s32 a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2) {
         }
     }
     if (dst->unk20.val != 0) {
-        dst->unk20.h->unk8.w.unk8.u = dst->unk4.i.hi.u + dst->unk50.w.unk50.u;
-        dst->unk20.h->unk8.w.unkA.u = dst->unk8.i.hi.u + dst->unk50.w.unk52.u;
-        dst->unk20.h->unk8.w.unkC.u = dst->unkC.i.hi.u + dst->unk50.w.unk54.u;
+        dst->unk20.h->unk8.w.unk8.u = dst->unk4.i.hi.u + dst->unk50.w.unk50;
+        dst->unk20.h->unk8.w.unkA.u = dst->unk8.i.hi.u + dst->unk50.w.unk52;
+        dst->unk20.h->unk8.w.unkC.u = dst->unkC.i.hi.u + dst->unk50.w.unk54;
     }
     return (s32)dst;
 }

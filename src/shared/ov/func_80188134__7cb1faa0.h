@@ -19,13 +19,13 @@ void func_80188134(Unkstruct_801202A0 *a0) {
         do { v1->unk10.w.unk12.s = v0; } while (0);
         guess_UpdateActorModelMatrix(s0);
         guess_SetLocalVelocity(s0, (s32)&D_8018F48C);
-        if (s0->unk70.s == 0) {
+        if (s0->unk70 == 0) {
             guess_StartActorSequence(s0, &D_801A7604);
         } else {
             guess_StartActorSequence(s0, &D_801A766C);
         }
         s0->blkDC.f.extC.kSC02_000_80188134.unkE4 = 4;
-        s0->unk2.u = s0->unk2.u + 1;
+        s0->unk2 = s0->unk2 + 1;
     }
     if (s0->blkDC.f.extC.kSC02_000_80188134.unkE4 == 0) {
         if (s0->unk64->unkC.i.hi.s < s0->unkC.i.hi.s + 0x220) {

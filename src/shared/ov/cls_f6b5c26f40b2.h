@@ -5,9 +5,9 @@ s32 SHARED_FN(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2) {
     SVECTOR sp18;
     s32 v0;
 
-    sp10.vx = a0->unk38.h.unk3A.u;
-    sp10.vy = a0->unk38.h.unk3E.u;
-    sp10.vz = a0->unk38.h.unk42.u;
+    sp10.vx = a0->unk38.h.unk3A;
+    sp10.vy = a0->unk38.h.unk3E;
+    sp10.vz = a0->unk38.h.unk42;
     sp10.vx += (u16)a1->vx;
     sp10.vy += (u16)a1->vy;
     sp10.vz += (u16)a1->vz;

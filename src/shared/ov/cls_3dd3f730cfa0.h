@@ -4,7 +4,7 @@ void SHARED_FN(param_1)
 s32 param_1;
 {
     ((Unkstruct_801202A0 *)param_1)->unk44.w.unk48 = 0x4000;
-    ((Unkstruct_801202A0 *)param_1)->unk2.s = 7;
-    ((Unkstruct_801202A0 *)param_1)->unk1C.s = 0x50;
+    ((Unkstruct_801202A0 *)param_1)->unk2 = 7;
+    ((Unkstruct_801202A0 *)param_1)->unk1C = 0x50;
     ((RenderHead *)*(s32 *)(param_1 + 0x20))->unk10.w.unk14.s = rand() % 0x1000;
 }

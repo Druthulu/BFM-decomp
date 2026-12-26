@@ -3,7 +3,7 @@
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 void func_80130974(Unkstruct_801202A0 *param_1) {
     short sVar1;
-    if ((param_1->unkB4.u & 0x8000) != 0) {
+    if (((u32)param_1->unkB4 & 0x8000) != 0) {
         sVar1 = param_1->unk20.h->unk18.w.unk18.s;
         if (sVar1 < 0x1000) {
             param_1->unk20.h->unk18.w.unk18.s = sVar1 + 0x400;

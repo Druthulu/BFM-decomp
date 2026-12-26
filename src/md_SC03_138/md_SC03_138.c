@@ -220,12 +220,12 @@ void func_801E2E00(Unkstruct_801202A0 *param_1) {
     extern u8 D_800D39CC[];
     s32 st;
 
-    st = param_1->unk34.u;
+    st = param_1->unk34;
     switch (st) {
     case 0:
         if (func_801789AC((s32)param_1) != 0) {
             func_80174438((s32)D_80126B10);
-            param_1->unk34.u = 2;
+            param_1->unk34 = 2;
         }
         break;
     case 1:
@@ -233,11 +233,11 @@ void func_801E2E00(Unkstruct_801202A0 *param_1) {
         case 1:
             func_800D1724(D_800D39CC);
             guess_SetGameFlag(0xFF, 1);
-            param_1->unk34.u = 2;
+            param_1->unk34 = 2;
             break;
         case 2:
             func_80174438((s32)D_80126B10);
-            param_1->unk34.u = 2;
+            param_1->unk34 = 2;
             break;
         }
         break;
@@ -261,17 +261,17 @@ void func_801E2EC4(Unkstruct_801202A0 *a0) {
     ptr = a0->unk68;
     ptr->unkC.s = 0x7FFF;
     flag = 1;
-    a0->unk2.s = flag;
+    a0->unk2 = flag;
     guess_SetObjectPosAndYaw(a0, (s32)&D_801E33A4);
     if (guess_GetStoryProgress() < 0x140) {
-        a0->unk34.u = 0;
+        a0->unk34 = 0;
         func_80178B18(a0, (s32)&D_801E33DC);
     } else {
         if ((guess_TestGameFlag(0xFF) & 0xFF) != 0) {
-            a0->unk34.u = flag;
+            a0->unk34 = flag;
             func_80178B18(a0, (s32)&D_801E342C);
         } else {
-            a0->unk34.u = flag;
+            a0->unk34 = flag;
             func_80178B18(a0, (s32)&D_801E33F4);
         }
     }
@@ -296,21 +296,21 @@ void func_801E2FB0(Unkstruct_801202A0 *param_1) {
 
     extern s32 D_800D39CC;
 
-    switch (param_1->unk34.u) {
+    switch (param_1->unk34) {
     case 0: {
         s32 v1 = func_801789AC((s32)param_1);
         switch (v1) {
         case 1:
-            param_1->unk34.u = 2;
+            param_1->unk34 = 2;
             func_80185B88(5);
             break;
         case 2:
             func_80178CBC((s32)param_1, (s32)&D_801E3560);
-            param_1->unk34.u = 0;
+            param_1->unk34 = 0;
             break;
         case 3:
             func_80178CBC((s32)param_1, (s32)&D_801E3578);
-            param_1->unk34.u = 3;
+            param_1->unk34 = 3;
             break;
         }
         break;
@@ -321,17 +321,17 @@ void func_801E2FB0(Unkstruct_801202A0 *param_1) {
         s32 v0 = func_80185B78();
         if (v0 != 0) {
             func_800D1724((void *)&D_800D39CC);
-            param_1->unk34.u = 1;
+            param_1->unk34 = 1;
         } else {
             func_80178CBC((s32)param_1, (s32)&D_801E34FC);
-            param_1->unk34.u = 0;
+            param_1->unk34 = 0;
         }
         break;
     }
     case 3:
         if (func_801789AC((s32)param_1) != 0) {
             func_80174438((s32)D_80126B10);
-            param_1->unk34.u = 1;
+            param_1->unk34 = 1;
         }
         break;
     }
@@ -400,10 +400,10 @@ void func_801E3258(Unkstruct_801202A0 *a0) {
         guess_InitModelObject(v0, (s32)&D_801EB4C0);
         ptr = a0->unk68;
         ptr->unkC.s = 0x7FFF;
-        a0->unk2.s = 1;
+        a0->unk2 = 1;
         guess_StartActorSequence((s32)a0, (s32)&D_801EC26C);
         guess_SetObjectPosAndYaw((s32)a0, (s32)&D_801E346C);
-        a0->unk34.u = 0;
+        a0->unk34 = 0;
         func_80178B18((s32)a0, (s32)&D_801E349C);
     }
 }

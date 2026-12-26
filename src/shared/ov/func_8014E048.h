@@ -36,10 +36,10 @@ s32 func_8014E048(Unkstruct_80126B58 *param_1, u16 * param_2, u16 * param_3)
         b[2] = -t2;
         psVar11 = p1->unk170;
         if (psVar11->unk0 != 0) {
-            if ((psVar11->unk5C.h.unk5C.u & 0x1000U) != 0) {
+            if ((psVar11->unk5C.h.unk5C & 0x1000U) != 0) {
                 sVar8 = (s16)dz;
-                if (psVar11->unk58.s != 0) {
-                    if (((s32 (*)(s32, s32, u16 *))func_80135A4C)(psVar11->unk20.val, psVar11->unk58.s, param_2) != 0) {
+                if (psVar11->unk58 != 0) {
+                    if (((s32 (*)(s32, s32, u16 *))func_80135A4C)(psVar11->unk20.val, psVar11->unk58, param_2) != 0) {
                         s32 ndz = psVar11->unk4.i.hi.u - p1->unk4.i.hi.u;
                         s32 ndx = psVar11->unkC.i.hi.u - p1->unkC.i.hi.u;
                         sVar7 = (s16)ratan2((s32)sVar8, (s32)(s16)dx);

@@ -19,10 +19,10 @@ void func_80132F40(Unkstruct_801202A0 *arg0)
     v[0].unk0.v1.unk2 = guess_g_PlayerPosY;
     v[0].unk0.v1.unk4 = guess_g_PlayerPosZ;
     v[1] = v[0];
-    if (func_80135888(arg0->unk20.val, arg0->unk58.s,
+    if (func_80135888(arg0->unk20.val, arg0->unk58,
                       (s32)D_80126BE0, (s32)q) != 0) {
         do { } while (0);
-        p = (s16 *)((arg0->unk58.s & 0x0FFFFFFF) | 0x80000000);
+        p = (s16 *)((arg0->unk58 & 0x0FFFFFFF) | 0x80000000);
         w = p[4];
         h = p[5];
         hh = h;

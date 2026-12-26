@@ -6,7 +6,7 @@ void SHARED_FN(void *a0, void *a1)
     s32 ret;
 
     tmp = CAST_SIGN(u16, (s32)a0, 0xFC) + 0x2D;
-    ((Unkstruct_801202A0 *)a0)->unkFC.s = tmp;
+    ((Unkstruct_801202A0 *)a0)->unkFC.h = tmp;
     ret = rsin(tmp);
     *(s32 *)a1 = ((ret / 64) + 0x80) << 8;
     *(s32 *)((s32)a1 + 4) = 0;

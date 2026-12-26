@@ -2,6 +2,6 @@
     void SHARED_FN(void) {
         Unkstruct_801202A0 *p = (Unkstruct_801202A0 *)func_8012E544(0x224);
         if (p != 0) {
-            p->unk34.u += 1;
+            p->unk34 += 1;
         }
     }

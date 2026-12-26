@@ -7,9 +7,9 @@ void SHARED_FN(Unkstruct_801202A0 *a0, s32 a1)
     V8_80181B24 sp18;
     V8_80181B24 sp20;
 
-    sp10.unk0.v1.unk0 = a0->unk38.h.unk3A.u;
-    sp10.unk0.v1.unk2 = a0->unk38.h.unk3E.u;
-    sp10.unk0.v1.unk4 = a0->unk38.h.unk42.u;
+    sp10.unk0.v1.unk0 = a0->unk38.h.unk3A;
+    sp10.unk0.v1.unk2 = a0->unk38.h.unk3E;
+    sp10.unk0.v1.unk4 = a0->unk38.h.unk42;
     sp18 = sp10;
     sp18.unk0.v1.unk0 += *(u16 *)(a1 + 0x0);
     sp18.unk0.v1.unk2 += *(u16 *)(a1 + 0x2);
@@ -19,9 +19,9 @@ void SHARED_FN(Unkstruct_801202A0 *a0, s32 a1)
     sp18.unk0.v1.unk0 -= *(u16 *)(a1 + 0x0);
     sp18.unk0.v1.unk2 -= *(u16 *)(a1 + 0x2);
     sp18.unk0.v1.unk4 -= *(u16 *)(a1 + 0x4);
-    a0->unk38.h.unk3A.u = sp18.unk0.v1.unk0;
-    a0->unk38.h.unk3E.u = sp18.unk0.v1.unk2;
-    a0->unk38.h.unk42.u = sp18.unk0.v1.unk4;
+    a0->unk38.h.unk3A = sp18.unk0.v1.unk0;
+    a0->unk38.h.unk3E = sp18.unk0.v1.unk2;
+    a0->unk38.h.unk42 = sp18.unk0.v1.unk4;
     a0->unk4.i.hi = sp18.unk0.v1.unk0;
     a0->unk8.i.hi = sp18.unk0.v1.unk2;
     a0->unkC.i.hi = sp18.unk0.v1.unk4;

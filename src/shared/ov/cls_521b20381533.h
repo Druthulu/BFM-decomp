@@ -2,7 +2,7 @@
 void SHARED_FN(Unkstruct_801202A0 *a0)
 {
     ((void (*)(void *))guess_HideObjectModel)(a0);
-    a0->unk1C.u = 0xA;
-    a0->unk5C.h.unk5C.u = 0;
-    a0->unk2.u = 0xA;
+    a0->unk1C = 0xA;
+    a0->unk5C.h.unk5C = 0;
+    a0->unk2 = 0xA;
 }

@@ -6,8 +6,8 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
 
     if (guess_TickWaitTimer(a0)) {
         if (func_8012BD14(a0) > 0x18FFF) {
-            a0->unk2.s = 6;
-            a0->unk1C.s = 0x20;
+            a0->unk2 = 6;
+            a0->unk1C = 0x20;
             a0->unk20.m->head.unk4.s &= 0x7FFFFFFF;
             a0->unk20.m->head.unk2C.u |= 0x10;
             v1 = a0->unk20.m;
