@@ -104,8 +104,14 @@ failure modes are different:
    between common fields (0x24-0x34, 0xA0-0xD4, 0xE0-0xF8, 0x100-0x10A), so each gap is a **named union of per-kind variant
    structs** (`extA`..`extD`; cc1 has no anonymous unions), one variant per kind, named by its owning handler
    (`kSC05_007_8017E7D0`), a copied body in several overlays sharing one variant; a view reading common fields only absorbs
-   at +0x0 with no variant. Access: `a0->extC.kSC02_005_80181BE8.unkE8`. A width or sign the kinds disagree on at a
-   common offset is a named union there (`unk2.u`/`.s`). Other pools follow the same shape (sprite record
+   at +0x0 with no variant. Access: `a0->extC.kSC02_005_80181BE8.unkE8`. A field has one plain type, the sign most
+   reads use tree-wide; a read that needs the other sign converts the value (`(s16)a0->unk36`), and a store is plain.
+   A union stays only where the shipped code reads the same bytes at another width or as another object (a fixed-point
+   word and its half, a word copy over halves, a pointer to a model or a sprite, a vector copy), or where the plain
+   type still changes bytes after two attempts; `HiLo32.i.hi` keeps `.u`/`.s` for that reason. A pointer cast never
+   replaces such a union. Handlers take the actor slot type, not a type per kind: shared helpers take the slot, and a
+   kind type would need a cast at each call.
+   Other pools follow the same shape (sprite record
    `Unkstruct_800B5BD8` 0x38 at RenderWork+0x65A8, model record `Unkstruct_8001C9D0` 0x84, fx `Unkstruct_8011DB30`, small
    object `Unkstruct_8011D030`); the player (`Unkstruct_80126B58`, 0x254 at 0x80126B58) is its own root object sharing only
    the 0x0-0x24 prefix layout. A placeholder named after an address is checked against the pools first: `Unkstruct_800B5CB8`
