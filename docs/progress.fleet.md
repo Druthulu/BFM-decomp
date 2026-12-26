@@ -10,7 +10,7 @@ FLEET distinct-code(uniq): 5820205 / 5820205 = 100.0%   (90984/90984 unique fns;
 MAIN game-code weighted  :   45150 / 45150 = 100.0%   (INCLUDED in the fleet numbers above since 2026-07-22 — roadmap §1 metrics contract; build-derived sig (make sig-main) dated 2026-12-26; boundaries INDEPENDENTLY VERIFIED since P31 S77 — `make sig-main-oracle` + `make audit-corpus`: 0 phantom, 0 truncated, 0 pad-tail)
   (fleet EXCLUDING main, for continuity with pre-2026-07-22 readings: 13446963 / 13446963 = 100.0%)
 
-FLEET REAL substantive   : 350531   (of which dedup-shared 266599 via 6686 groups / 278453 instances)
+FLEET REAL substantive   : 350531   (of which dedup-shared 266600 via 6686 groups / 278454 instances)
 FLEET LINKED PsyQ objs   :   1256
 FLEET NON_MATCHING       :      0   (0 in any default build — G4)
 FLEET INCLUDE_ASM stubs  :      0
@@ -71,7 +71,7 @@ FLEET matchable          : 363678
 | md_SC03_076 | 64 | 14 | 0 | 66 | 66 | 100.0% |
 | md_SC03_077 | 33 | 9 | 0 | 35 | 35 | 100.0% |
 | md_SC03_078 | 25 | 12 | 0 | 27 | 27 | 100.0% |
-| md_SC03_079 | 27 | 7 | 0 | 29 | 29 | 100.0% |
+| md_SC03_079 | 27 | 8 | 0 | 29 | 29 | 100.0% |
 | md_SC03_132 | 26 | 8 | 0 | 28 | 28 | 100.0% |
 | md_SC03_133 | 27 | 12 | 0 | 29 | 29 | 100.0% |
 | md_SC03_134 | 39 | 14 | 0 | 41 | 41 | 100.0% |

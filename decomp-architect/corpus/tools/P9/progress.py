@@ -1158,7 +1158,9 @@ def fleet():
         _cj = ROOT / "cache/census/share/share_census.json"
         if _need(_cj, "tools/share_census.py"):
             _cjd = _j.loads(_cj.read_text())
-            _census = _cjd.get("same_vram_unregistered", {})
+            # every private copy: the same-address classes plus the cross-address ones (3.45 T35; the series' decl_copies / decl_families)
+            _parts = [_cjd["same_vram_unregistered"], _cjd["cross_address_deferred"]]
+            _census = {k: sum(p[k] for p in _parts) for k in ("copies", "classes")}
             _census["deferred_texts"] = _cjd.get("same_address_text_duplicates_deferred", {})
     except Exception:
         _census = {}
@@ -1346,8 +1348,11 @@ def readme_block(d):
             f"{c['non_matching']} non-matching functions.",
             "", (f"One source per unique function (Phase 35): {c['unique_function_bodies']:,} function bodies written once in C "
                  f"({c['dedup_groups']:,} of them shared headers instantiated {c['dedup_instances']:,} times); "
-                 + (f"{c['duplicate_source_copies']:,} duplicate copies remain in {c['duplicate_source_classes']:,} ledgered classes "
-                    f"(declaration conflicts left for the types phase)" if c.get('duplicate_source_copies') is not None else "the duplicate-copy census was not available in this run")
+                 + ("the duplicate-copy census was not available in this run" if c.get('duplicate_source_copies') is None
+                    else "no duplicate copy remains" if not c['duplicate_source_copies']
+                    else f"{c['duplicate_source_copies']:,} duplicate {'copy remains' if c['duplicate_source_copies'] == 1 else 'copies remain'} in "
+                         f"{c['duplicate_source_classes']:,} {'class' if c['duplicate_source_classes'] == 1 else 'classes'} (a file that cannot take the shared "
+                         f"text unchanged; the measured reason of each is in `config/dedup_exceptions.tsv`)")
                  + (f"; {c['text_tier_groups']:,} functions whose bytes vary per binary share one text through the text tier ({c['text_tier_instances']:,} sites)" if c.get('text_tier_groups') else "")
                  + (f"; {c['deferred_same_address_copies']:,} same-address copies of {c['deferred_same_address_texts']:,} tiny bodies inside the cross-address classes are deferred to the names phase." if c.get('deferred_same_address_texts') is not None else ".")),
             ] + ([f"", f"Levers off (Phase 36, snapshot {c['levers']['date']}): {c['levers']['pins']:,} register pins and {c['levers']['asm_statements']:,} "

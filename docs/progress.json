@@ -32,7 +32,7 @@
  },
  "counts": {
   "real_c_functions": 350531,
-  "dedup_shared_of_real": 266599,
+  "dedup_shared_of_real": 266600,
   "linked_psyq_objects": 1256,
   "verbatim_asm_bodies": 27,
   "sdk_verbatim_bodies": 8,
@@ -40,10 +40,10 @@
   "non_matching": 0,
   "matchable": 363678,
   "dedup_groups": 6686,
-  "dedup_instances": 278453,
-  "unique_function_bodies": 90646,
-  "duplicate_source_copies": 0,
-  "duplicate_source_classes": 0,
+  "dedup_instances": 278454,
+  "unique_function_bodies": 90645,
+  "duplicate_source_copies": 1,
+  "duplicate_source_classes": 1,
   "text_tier_groups": 58,
   "text_tier_instances": 4850,
   "deferred_same_address_texts": 1,
@@ -66,7 +66,7 @@
   },
   "types": {
    "date": "2026-12-26",
-   "head": "8e7c9228eb",
+   "head": "42263ac69a",
    "snapshot": "P38",
    "census": "cache/census/P38/type_census.json",
    "what": "the structs phases' counters: raw pointer-cast dereferences in four forms (P *(T*)(\u2026), I *(T*)ident, X ((T*)e)[i], M M2C_FIELD), struct definitions and their duplicate classes, lying call declarations, and the struct map's types",
@@ -111,7 +111,7 @@
    "check_casts": {
     "census": "cache/census/P38/residue_census.json",
     "date": "2026-12-26",
-    "head": "8e7c9228eb",
+    "head": "42263ac69a",
     "gate_line": "check-casts: raw P=85737 I=34752 X=7610 M=3468 (uncovered P=0 I=0 X=0 M=0); macros CAST_ALIAS=3214 CAST_SIGN=11006 CAST_WIDTH=7530 CAST_MISALIGNED=1935 CAST_NONSTRUCT=632 LOBU=12 LOH=20 HIH=49 LOHU=253 HIHU=31 LOW=120 LOWU=669 RET_AS=1502 KR_AS=2198 (unbacked 0); lying=0 (ledgered 0)",
     "what": "type_census --check-casts --residue: raw dereference sites per form, split into covered (a rung-S RESIDUAL(<cause>) ledger entry) and uncovered; reinterpret-macro sites KEPT (backed by a rung-S KEPT entry) and unbacked; lying declarations ledgered",
     "raw": {
@@ -723,7 +723,7 @@
   {
    "binary": "md_SC03_079",
    "real": 27,
-   "shared": 7,
+   "shared": 8,
    "linked": 0,
    "byte_identical": 29,
    "matchable": 29,
