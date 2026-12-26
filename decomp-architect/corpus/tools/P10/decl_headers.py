@@ -427,6 +427,36 @@ def pool_map(fn, items, jobs, word=None):
 # ----------------------------------------------------------------------------------------------------------------------
 # stage 2: which header declares what
 # ----------------------------------------------------------------------------------------------------------------------
+NAME_LIST = re.compile(r"\(\w+(?:, \w+)*\)$")                          # `s32 (a0)`: the spelling of `extern s32 f(a0);`, whose type is `()`
+
+
+def kr_prototype(w, f, name):
+    """The type of the K&R definition of `name` in file f with its parameter declarations as the parameter list, or None when they do not say it.
+    A name-list extern becomes `()` in a header, which hides from the type gates that the parameters are known (3.45 T34.c4)."""
+    raw, scan = read(w.root, f), w.load(f)
+    t, starts = D.split_text(f, raw)[1:3]
+    names = {name, "SHARED_FN", *(n for n, label in scan["aliases"].items() if label == name)}
+    own = {n: tr for n, tr, _, where in scan["typedefs"] if not where}
+    out = set()
+    for n, kind, tree, ln in scan["defs"]:
+        if n not in (name, "SHARED_FN") or kind != "func" or tree[1] is not None:
+            continue
+        m = re.compile(r"\b(\w+)\s*\(([\w\s,]*)\)([^{}()]*)\{").search(t, starts[ln - 1])
+        if not m or m[1] not in names or not m[2].strip():
+            return None
+        ps = dict.fromkeys(m[2].replace(",", " ").split(), ("b", "int", ""))      # an undeclared parameter is an int
+        try:
+            for x in m[3].split(";"):
+                for pn, pt, _ in D.parse_decl(re.sub(r"\s+", " ", x).strip()) if x.strip() else ():
+                    if pn not in ps:
+                        return None
+                    ps[pn] = pt
+        except D.Unparsed:
+            return None
+        out.add(D.resolve(("f", tuple(ps.values()), tree[2]), lambda n: own.get(n) or w.canon.get(n)))
+    return out.pop() if len(out) == 1 else None
+
+
 Line = collections.namedtuple("Line", "key name kind tree resolved via_def comment reach")
 
 
@@ -642,6 +672,9 @@ class Plan:
                     if not rows and h is None:                     # used where it is defined, declared nowhere it is used
                         continue
                     defs = {t for t, _ in x.defs} or (fleet_defs.get(k, set()) if x.idt in D.FLEET else set())
+                    if rows and all(r[0][0] == "f" and r[0][1] is None and all(NAME_LIST.search(sp) for sp, _ in r[4]) for r in rows):
+                        protos = {kr_prototype(w, f, k[0]) if t[1] is None else t for t, f in x.defs}
+                        defs = defs if None in protos else protos or defs
                     got, why = choose(rows, h, defs, w.vis, x.led, w.canon, fixed=self.fixed(x))
                 if got:
                     own[k] = self._line(k, got, x.addrs[0] if x.addrs else None, [x.comments])
@@ -2242,6 +2275,19 @@ def selftest():
         t, led, _ = go(root, one, 20)
         ok("#line directives do not mislead the judge", {k: v[0] for k, v in led.items()} == {("ov_T1", "D_80200010", "data"): "compile",
            ("ov_T1", "func_80200100", "func"): "asm", ("ov_T1", "func_80200200", "func"): "def-conflict"} and '#line 3 "src' in t[LB], led)
+        # a K&R name list (`extern s32 f(a0);`) takes the parameter types of the K&R definition; a plain `()` stays what it is
+        root = tmp / "k"
+        put(root, {**FIXTURE, X["d"]: '#include "common.h"\n\ns32 func_80120A00(a0, a1)\nvoid *a0; /* { */\nVec *a1;\n{ return a1->x; }\n'
+                                      's32 aF1(void *) __asm__("func_80120B00");\ns32 aF1(p)\nvoid *p;\n{ return 2; }\ns32 func_80120C00(p)\nvoid *p;\n{ return 3; }\n',
+                   X["e"]: '#include "common.h"\nextern s32 func_80120A00(a0, a1);\nextern s32 func_80120B00(param_1);\nextern s32 func_80120C00();\n'
+                           "s32 func_80120D00(void *a, Vec *b) { return func_80120A00(a, b) + func_80120B00(a) + func_80120C00(a); }\n"})
+        t, led, _ = go(root, one, 21)
+        got = {n: x for n, x in decls(t["src/ov_T1/ov_T1.h"]).items() if n[:11] == "func_80120A" or n[:11] in ("func_80120B", "func_80120C")}
+        ok("a K&R name list takes the definition's parameter types, `()` does not", got == {"func_80120A00": "s32 (void *, Vec *)", "func_80120B00": "s32 (void *)",
+           "func_80120C00": "s32 ()"} and not any(k[1].startswith("func_80120") for k in led), (got, led))
+        put(root, t)
+        t, _, _ = go(root, one, 22)
+        ok("a second run leaves those lines alone", not t, sorted(t))
         # a shared body loses its externs when every includer has a header, and keeps them when one of them refused it
         own = '#include "common.h"\n' + "typedef struct { s32 z; } Eng;\n" + '#include "../shared/ov/body.h"\n'
         for i, (text, gone) in enumerate(((own.replace("Eng", "Mine"), True), (own, False))):
