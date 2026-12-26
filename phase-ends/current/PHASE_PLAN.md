@@ -256,3 +256,4 @@ Approved: 2026-12-02   Planner: claude-opus-5-5/medium   Plan-hash: 37c4e053df91
 - 2026-12-26 partner: Roadmap renumbered 2026-12-25 (developer): 3.47 is now Natural C; where this plan says 3.47 data read 3.48, and where it says 3.48 layout or file moves read 3.49
 - 2026-12-26 partner: added T39 — method test: the same 24 functions decompiled four ways, to see what gives natural C
 - 2026-12-26 partner: T39 queued -> next — runs right after T38, before T36
+- 2026-12-26 partner: T36 and T37 run after T39 and work by the method its review settles (phase-ends/current/tasks/T39.md): natural C first, the cookbook as T39 finds it helps
