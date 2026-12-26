@@ -1723,8 +1723,8 @@ void func_800D3274(Unkstruct_80126B58 *arg0) {
 }
 
 void func_800D32D4(Unkstruct_80126B58 *arg0) {
-    if (func_801399F0(arg0->unk198) != 0) {
-        func_80139914(arg0->unk198);
+    if (guess_GetTextWindowResult(arg0->unk198) != 0) {
+        guess_CloseTextWindow(arg0->unk198);
         arg0->unk214.u += 1;
     }
 }
