@@ -21,3 +21,4 @@ T32 | review | measure declarations and copies: extern agreement, type-only copi
 T33 | done | one header per binary and a shared header: the engine, its followers and the pilot | - | tasks/T33.md | logs/T33.md | R3.45-014,R3.45-016,R3.45-017,R3.45-018,R3.45-019
 T34 | done | headers for the whole fleet | - | tasks/T34.md | logs/T34.md | -
 T35 | done | engine dedupe retried: the exception families and private copies on the typed tree | - | tasks/T35.md | logs/T35.md | R3.45-015,R3.45-017,R3.45-018
+T38 | review | trial: one struct per actor kind and fewer sign unions, measured on a few kinds | - | tasks/T38.md | logs/T38.md | -
