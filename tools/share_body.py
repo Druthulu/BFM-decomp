@@ -16,6 +16,9 @@ dedup_extend for the include-at-site form.
                                                        # (T6.c2) after the gate, type_census --check: a class whose text raises an
                                                        # unledgered lie or a dead type is rejected like a gate red (next text); a class
                                                        # whose every text leaves a type dead deletes that unreferenced type (rank 1)
+    tools/share_body.py --probe [--only H] [--out DIR]     # (3.45 T35) no edit: every excepted class x every distinct text x every member judged
+                                                           # alone in a private HEAD tree (THE PROBE below) -> DIR/matrix.tsv, blockers.tsv,
+                                                           # summary.txt (default cache/share/probe_out); --probe --selftest: planted cases
 
 WHAT ONE SHARE IS. A class = one h_exact (the raw instruction bytes) at one vram, with >=2 instances across the fleet, some of which
 are still PRIVATE COPIES (a definition in that binary's own TU). Sharing it: the class's ONE body goes to (or already is) a plain-C
@@ -42,16 +45,30 @@ TU taken before the batch's edits — never `git checkout` (S94 run 2 lost ~50 k
 first `file:line: message` diagnostic that is not a warning (gcc 2.7.2 prints errors without the word "error"); the ledger's reason
 code is derived from it: SYMBOL-NAME (undefined reference), GATE-REJECT (bytes differ), PARSE-ERROR (a parse error at or near the
 site — replay it before believing the TU), TU-CONFLICT (a declaration conflict).
+
+THE PROBE (3.45 T35). The gate above costs hours per batch and can reject a class for a neighbour's error; `--probe` asks the same question
+per (class, text, member) without touching src/. One site of one HEAD file becomes what the landing writes there, the file goes through its
+own make command (scratch_cmp's reader, decl_headers' cc1 judge), and its assembly is compared with HEAD's; the whole object when that differs.
+OK · COMPILE (first real diagnostic) · DIFF (function + offset) · LIE (the text's type is not the one the binary's header declares, and the file
+does not show the compiler that line). A text that lacks a declaration is tried again with cross_externs, for ALL its members: a header is
+one text. A lie the member's own copy already tells is OK, with a note. Not judged: two classes of a batch in one file, the link, type_census.
+Verdicts are memoized by content in cache/share/probe/. Reads committed text only: stops when src/ or include/ is dirty.
 """
 import argparse
 import collections
+import concurrent.futures
+import hashlib
 import json
 import os
 import pathlib
 import re
+import shutil
+import struct
 import subprocess
 import sys
+import threading
 import time
+import types
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
@@ -219,7 +236,10 @@ def own_name(inst, text):
     if m:
         return m.group(0)
     m = re.search(rf"\baF{inst['addr']:08X}\b", text, re.I)
-    return m.group(0) if m else inst["name"]
+    if m:
+        return m.group(0)
+    defs = [x["name"] for x in sc.scan_text(text, inst.get("tu") or "", shared_defs=None) if x["form"] == "def"]
+    return defs[0] if len(defs) == 1 else inst["name"]              # a renamed function: the sig name is not in the text (3.45 T35)
 
 
 def def_head_name(inst, text):
@@ -696,8 +716,8 @@ class Batch:
         self.note_cross(h)
         return None
 
-    def cross_header(self, h):
-        """The D/B header text for the class's current candidate k; the provenance comment carries the rule: the chosen text, its rank,
+    def cross_header(self, h, externs=True):
+        """The D/B header text for the class's current candidate k (externs=False: without cross_externs' lines, --probe's first try); the provenance comment carries the rule: the chosen text, its rank,
         cast and marker counts, and the binary that rejected each earlier text."""
         x = self.cross[h]
         cd = x["cands"][x["k"]]
@@ -705,7 +725,7 @@ class Batch:
                  f" * exemplar {cd['src']} · rank {x['k'] + 1}/{len(x['cands'])} by (raw casts + !FAKE markers, lowest address): "
                  f"casts {cd['casts']}, markers {cd['fakes']}"]
         lines += [f" * rank {r['rank']} {r['src']} rejected by {r['binary']}" for r in sorted(x["rejects"], key=lambda r: r["rank"])]
-        text = "\n".join(lines) + " */\n" + "".join(e + "\n" for e in cross_externs(cd)) + cd["body"]
+        text = "\n".join(lines) + " */\n" + "".join(e + "\n" for e in (cross_externs(cd) if externs else [])) + cd["body"]
         return m2h.bind_alias_header(text, x["fn"])[0]
 
     def note_cross(self, h):
@@ -1588,6 +1608,444 @@ def rejected_in(b, h, cen):
 
 
 # ----------------------------------------------------------------------------------------------------------------------------
+# --probe (3.45 T35): every (class, text, member) judged alone, in a private tree (the module docstring, THE PROBE)
+# ----------------------------------------------------------------------------------------------------------------------------
+def elf_parts(data):
+    """({section: bytes}, {(section, offset): symbol} of its functions, {section: [(offset, type, symbol)]} of its relocations) of a 32-bit LE object."""
+    shoff, (shentsize, shnum, shstr) = struct.unpack_from("<I", data, 32)[0], struct.unpack_from("<3H", data, 46)
+    sh = [struct.unpack_from("<10I", data, shoff + k * shentsize) for k in range(shnum)]
+    cstr = lambda tab, o: data[sh[tab][4] + o:data.index(b"\0", sh[tab][4] + o)].decode("latin-1")
+    names = [cstr(shstr, x[0]) for x in sh]
+    secs = {n: data[x[4]:x[4] + x[5]] for n, x in zip(names, sh) if x[1] == 1}                      # SHT_PROGBITS
+    syms, funcs, rels = [], {}, {}
+    for x in (x for x in sh if x[1] == 2):                                                           # SHT_SYMTAB
+        for o in range(x[4], x[4] + x[5], 16):
+            nm, val, _size, info, _other, shndx = struct.unpack_from("<IIIBBH", data, o)
+            sec = names[shndx] if 0 < shndx < shnum else ""
+            syms.append(sec if info & 15 == 3 else cstr(x[6], nm))
+            if info & 15 == 2 or (sec == ".text" and info >> 4 == 1):
+                funcs[sec, val] = syms[-1]
+    for x in (x for x in sh if x[1] == 9):                                                           # SHT_REL
+        rels[names[x[7]]] = [(off, inf & 255, syms[inf >> 8]) for off, inf in struct.iter_unpack("<II", data[x[4]:x[4] + x[5]])]
+    return secs, funcs, rels
+
+
+def first_diff(head, new):
+    """Where two objects of one file first differ: `<function>+0x<offset>: …` (HEAD's symbols), relocations included."""
+    (hs, hf, hr), (ns, _nf, nr) = elf_parts(head), elf_parts(new)
+
+    def at(sec, off):
+        below = [o for s, o in hf if s == sec and o <= off]
+        return f"{hf[sec, max(below)]}+0x{off - max(below):x}" if below else f"{sec}+0x{off:x}"
+    for sec in sorted(set(hs) | set(ns), key=lambda s: (s != ".text", s == ".pdr", s)):
+        a, b = hs.get(sec, b""), ns.get(sec, b"")
+        w = next((o for o in range(0, min(len(a), len(b)), 4) if a[o:o + 4] != b[o:o + 4]), None)
+        ra, rb = hr.get(sec, []), nr.get(sec, [])
+        r = next(((x, y) for x, y in zip(ra, rb) if x != y), None)
+        if r and (w is None or r[0][0] <= w) and r[0][0] == r[1][0]:
+            return f"{at(sec, r[0][0])}: relocation names `{r[0][2]}' in HEAD, `{r[1][2]}' here"
+        if w is not None:
+            return f"{at(sec, w)}: {a[w:w + 4][::-1].hex()} in HEAD, {b[w:w + 4][::-1].hex()} here" + (f", size {len(a)} -> {len(b)}" if len(a) != len(b) else "")
+        if len(a) != len(b):
+            return f"{sec}: size {len(a)} -> {len(b)}"
+    return "only the symbol table differs"
+
+
+class Probe:
+    """One private HEAD tree (`base`), the make commands of its files, and the verdict on one edited file."""
+
+    def __init__(self, base, cmds, jobs, memo):
+        import decl_headers as DH                    # heavy; only the probe needs it
+        import scratch_cmp as S
+        self.S, self.base, self.jobs, self.memo = S, pathlib.Path(base), jobs, pathlib.Path(memo)
+        self.judge = DH.Judge(types.SimpleNamespace(jobs=jobs), self.base)
+        self.judge.memo = self.memo / "cc1"
+        # an include renumbers cc1's `.file N` lines and nothing else; they leave no byte in the object (95,603 of 95,603 objects equal, T35.c1)
+        self.judge.cmds = {tu: (cpp, f"set -o pipefail; {cc1} | sed '/^\\t\\.file\\t/d'") for tu, (cpp, cc1) in
+                           ((tu, DH.split(cmd)) for tu, cmd in cmds.items())}
+        self.rest = {tu: S.split_cmd(cmd)[1] for tu, cmd in cmds.items()}
+        self.lines, self.protos = {}, {}
+        (self.memo / "obj").mkdir(parents=True, exist_ok=True)
+
+    def text(self, rel):
+        """The lines of a file of the tree."""
+        if rel not in self.lines:
+            p = self.base / rel
+            self.lines[rel] = p.read_text(errors="surrogateescape").split("\n") if p.is_file() else []
+        return self.lines[rel]
+
+    def cpp(self, tu, text, alias):
+        """The preprocessed text of `tu` with another content, written beside it for its relative includes; alias: (probe name, landing name)
+        of the header, put back so that the memo key and the diagnostics hold no scratch name."""
+        tmp = f"{tu[:-2]}__p{threading.get_ident()}.c"
+        p = self.base / tmp
+        p.write_text(text, errors="surrogateescape")
+        cmd = self.judge.cmds[tu][0]
+        assert cmd.endswith(" " + tu), cmd
+        r = subprocess.run(["bash", "-c", cmd[:-len(tu)] + tmp], cwd=self.base, capture_output=True, stdin=subprocess.DEVNULL)
+        p.unlink()
+        clean = lambda b: b.replace(tmp.encode(), tu.encode()).replace(alias[0].encode(), alias[1].encode())
+        return clean(r.stdout), clean(r.stderr).decode("utf-8", "replace") if r.returncode else ""
+
+    def obj(self, tu, pp, keep):
+        """(object bytes or None, error text) of a preprocessed text through the rest of its make command; keep: memoized (HEAD's side)."""
+        key = self.S.cache_key(self.judge.stamp, self.rest[tu], pp, str(self.base)) if keep else None
+        p = self.memo / "obj" / f"{key}.o"
+        if key and p.is_file():
+            return p.read_bytes(), ""
+        out = self.memo / "obj" / f"tmp{threading.get_ident()}"
+        out.mkdir(exist_ok=True)
+        r = subprocess.run(["bash", "-c", "set -o pipefail; " + self.rest[tu].replace("OUTDIR", str(out))], cwd=self.base, input=pp, capture_output=True)
+        got = next(out.glob("*.o"), None)
+        data = got.read_bytes() if got and r.returncode == 0 else None
+        if key and data is not None:
+            os.replace(got, p)
+        shutil.rmtree(out)
+        return data, r.stderr.decode("utf-8", "replace")
+
+    def header_proto(self, tu, names):
+        """(header, declared name, its line without the comment) of the binary's header line for the first of `names` it declares, else None."""
+        d = os.path.dirname(tu)
+        if d not in self.protos:
+            got = {}
+            for rel in ("src/main.h" if d == "src" else f"{d}/{os.path.basename(d)}.h", "include/overlay.h", "include/game.h"):
+                for ln in self.text(rel):
+                    m = re.match(r"\s*extern\b[^;(]*?\b(\w+)\s*\([^;]*;", ln)
+                    if m:
+                        got.setdefault(m.group(1).lower(), (rel, m.group(1), m.group(0).strip()))
+            self.protos[d] = got                     # only when full: another thread reads it
+        return next((self.protos[d][n.lower()] for n in names if n.lower() in self.protos[d]), None)
+
+    def lies(self, tu, pp, own, proto):
+        """The compiler's answer to the header's own line put after the definition: True when it says `conflicting types`."""
+        line = re.sub(rf"\b{re.escape(proto[1])}\b", own, proto[2])
+        r = self.judge.cc1(tu, pp + f'\n# 1 "lie-check"\n{line}\n'.encode("utf-8", "surrogateescape"))
+        return any(f"conflicting types for `{own}'" in e for e in r["err"])
+
+    def cause(self, tu, lines, hdr, htext, err):
+        """(detail, blocking symbol, where and what) of a refused compile: the first real diagnostic, and for a conflict both declarations."""
+        first = failure_cause("\n".join(err))
+        m = DIAG.match(first)
+        q = re.search(r"`([^']*)'", first)
+        sym = q.group(1) if q else ""
+
+        def decl(loc):
+            f, n = os.path.normpath(loc.group(1)), loc.group(2)
+            src = lines if f == tu else htext.split("\n") if f == hdr else self.text(f)
+            ln = src[int(n) - 1] if n.isdigit() and 0 < int(n) <= len(src) else ""
+            kind = ("candidate text" if f == hdr else ("block scope" if ln[:1].isspace() else "file scope") if f == tu else
+                    "shared header" if f.startswith("src/shared/") else "binary header")
+            return f"{' '.join(re.sub(r'/[*].*?[*]/|//.*', '', ln).split())[:140]} [{kind}{'' if f in (hdr, tu) else ' ' + f}]"
+        if not m:
+            return first, sym, ""
+        what = decl(m)
+        if "conflicting types" in first or "redeclared" in first or "redefinition" in first or "implicit declaration" in first:
+            prev = next((DIAG.match(e) for e in err if DIAG.match(e) and "previous" in e and f"`{sym}'" in e), None)
+            what += " <> " + decl(prev) if prev else ""
+        return first, sym, what
+
+    def verdict(self, job):
+        """dict(v, detail, sym, what) of one job = dict(tu, line, end, own, names, new, hdr, probe, htext): `new` replaces the lines line..end."""
+        tu = job["tu"]
+        lines = list(self.text(tu))
+        lines[job["line"] - 1:job["end"]] = job["new"].split("\n")
+        pp, err = self.cpp(tu, "\n".join(lines), (os.path.basename(job["probe"]), os.path.basename(job["hdr"])))
+        r = dict(rc=1, err=err.splitlines()) if err else self.judge.cc1(tu, pp)
+        if r["rc"]:
+            detail, sym, what = self.cause(tu, lines, job["hdr"], job["htext"], r["err"])
+            return dict(v="COMPILE", detail=detail, sym=sym, what=what)
+        note = ""
+        if r["sha"] != self.judge.want[tu]["sha"]:
+            hp = self.judge.pp(self.base, tu)
+            p = self.memo / "diff" / hashlib.sha256(b"\0".join((self.judge.stamp.encode(), self.rest[tu].encode(), hp, pp))).hexdigest()
+            try:
+                d = json.loads(p.read_text())
+            except (OSError, ValueError):
+                head, e1 = self.obj(tu, hp, True)
+                if head is None:
+                    sys.exit(f"share_body: HEAD's {tu} does not assemble: {e1[:300]}")
+                new, e2 = self.obj(tu, pp, False)
+                d = [("COMPILE", failure_cause(e2)) if new is None else ("SAME", "") if new == head else ("DIFF", first_diff(head, new))]
+                p.parent.mkdir(parents=True, exist_ok=True)
+                t = p.with_name(f"{p.name}.{threading.get_ident()}")
+                t.write_text(json.dumps(d))
+                os.replace(t, p)
+            if d[0][0] != "SAME":
+                q = re.search(r"names `([^']*)' in HEAD", d[0][1])
+                return dict(v=d[0][0], detail=d[0][1], sym=q.group(1) if q else "", what="")
+            note = "assembly text differs, object equal"
+        proto = self.header_proto(tu, [job["own"], *job["names"]])
+        if proto and (proto[1] != job["own"] or f'"{proto[0]}"'.encode() not in pp) and self.lies(tu, pp, job["own"], proto):
+            says = f"{proto[2]} [{proto[0]}]"
+            if not self.lies(tu, self.judge.pp(self.base, tu), job["own"], proto):
+                return dict(v="LIE", detail=f"the header says: {says}", sym=proto[1], what=says)
+            note = f"HEAD's own copy has the same lie: {says}"
+        return dict(v="OK", detail=note, sym="", what="")
+
+    def run(self, jobs, word):
+        out, last = [], time.time()
+        with concurrent.futures.ThreadPoolExecutor(self.jobs) as ex:
+            for n, r in enumerate(ex.map(self.verdict, jobs), 1):
+                out.append(r)
+                if n == len(jobs) or time.time() - last >= 15:
+                    last = time.time()
+                    log(f"PROGRESS: {word} {n}/{len(jobs)}")
+        return out
+
+
+def probe_rank(text):
+    """The probe's rank key of a text: raw casts + struct-view casts + kept-cast macros + !FAKE markers + register pins."""
+    import type_census as tc
+    casts, fakes = rank_counts(text)
+    code = sc.mask_text(text)
+    return casts + len(tc.FORM_C.findall(code)) + len(tc.FORM_K.findall(code)) + fakes + len(sc.PIN_RE.findall(text))
+
+
+def probe_class(orc, c, cross):
+    """The probe's view of one class: its ranked texts and its sites (one per file and line: a twin's instance sits in its primary's file)."""
+    h, vram = c["h"], int(c["addrs"][0], 16)
+    groups = {g["source"]: g for g in c.get("groups") or []}
+    sites, old = {}, {}
+    for i in sorted((i for i in c["insts"] if i["form"] in ("def", "include")), key=lambda i: (i["tu"], i["line"], i["alias"], i["addr"])):
+        st = sites.setdefault((i["tu"], i["line"]), dict(tu=i["tu"], line=i["line"], end=i["end"] if i["form"] == "def" else i["line"],
+                                                         private=i["form"] == "def", insts=[]))
+        st["insts"].append(i)
+        if len(st["insts"]) > 1:
+            continue
+        if st["private"]:
+            st["own"] = def_head_name(i, def_text(dict(i, cross=True)))
+            continue
+        ln = _TU_LINES.setdefault(i["tu"], (REPO / i["tu"]).read_text(errors="surrogateescape").split("\n"))[i["line"] - 1]
+        m = re.match(r'\s*#\s*include\s+"([^"]+)"', ln)
+        src = os.path.normpath(os.path.join(os.path.dirname(i["tu"]), m.group(1))) if m else sys.exit(f"share_body: {i['tu']}:{i['line']} is no include: {ln}")
+        if src not in old:
+            t = (REPO / src).read_text(errors="surrogateescape")
+            defs = [n for n, _e in sc.header_defs(src)]
+            own = next((n for n in defs if n.lower() == i["name"].lower()), defs[0] if len(defs) == 1 else None)
+            if own is None:
+                sys.exit(f"share_body: {src} defines {defs[:4]}, none is {i['name']} ({i['tu']}:{i['line']})")
+            old[src] = (groups.get(src) or dict(source=src, vram=i["addr"]), own, t)
+        st["own"] = old[src][1]
+    cands = cross_texts(c, list(old.values()))
+    for x in cands:
+        x["n"] = probe_rank(x["body"])
+    cands.sort(key=lambda x: (x["n"], x["addr"], x["src"]))
+    lost_types(cands, "\n".join([def_text(dict(s["insts"][0], cross=True)) for s in sites.values() if s["private"]] + [t for _g, _o, t in old.values()]))
+    base = orc.bases[c["insts"][0]["alias"]]
+    if cross:
+        hdr = f"src/shared/{'multi' if 'F' in c['flags'] else orc.space_dir(base)}/cls_{h[:12]}.h"
+        fn = f"func_{vram:08X}"
+    elif len(old) > 1:
+        sys.exit(f"share_body: same-address class {h[:12]} is included from {sorted(old)}")
+    else:
+        hdr = next(iter(old), None) or orc.header_rel(base, vram, h)
+        fn = old[hdr][1] if hdr in old else f"func_{vram:08X}"
+    keep = cross_norm(strip_banner(old[hdr][2]), fn) if not cross and hdr in old else None
+    return dict(c=c, h=h, cross=cross, cands=cands, sites=list(sites.values()), hdr=hdr, fn=fn, base=base, keep=keep, vram=vram)
+
+
+def probe_jobs(orc, pr, base, x, k, externs):
+    """The jobs of one text of a class at every site, its header written to the tree under its own name; None for a site the landing leaves alone."""
+    cd = x["cands"][k]
+    unchanged = x["keep"] is not None and cross_norm(cd["body"], "SHARED_FN") == x["keep"]
+    probe = x["hdr"] if unchanged else f"{x['hdr'][:-2]}__p{k}{'x' if externs else ''}.h"
+    if unchanged:
+        htext = "\n".join(pr.text(x["hdr"]))
+    elif x["cross"]:
+        b = Batch(orc, None)
+        b.cross[x["h"]] = dict(cands=x["cands"], k=k, gid=f"X_{x['h'][:12]}", fn=x["fn"], rejects=[])
+        htext = b.cross_header(x["h"], externs)
+    else:
+        space = "overlay slot" if x["base"] == m2h.OV_BASE else orc.space_dir(x["base"])
+        htext = m2h.banner(x["fn"], x["base"], x["h"], space) + "".join(e + "\n" for e in (cross_externs(cd) if externs else [])) \
+            + re.sub(r"\bSHARED_FN\b", x["fn"], cd["body"])
+        htext = m2h.bind_alias_header(htext, f"func_{x['vram']:08X}")[0]
+    if not unchanged:
+        (base / probe).parent.mkdir(parents=True, exist_ok=True)
+        (base / probe).write_text(htext, errors="surrogateescape")
+    out = []
+    for s in x["sites"]:
+        inc = m2h.include_line(s["tu"], probe)
+        new = f"#define SHARED_FN {s['own']}\n{inc}\n#undef SHARED_FN" if x["cross"] else inc
+        out.append(None if unchanged and not s["private"] else
+                   dict(tu=s["tu"], line=s["line"], end=s["end"], own=s["own"], names=sorted({i["name"] for i in s["insts"]}), new=new, hdr=x["hdr"],
+                        probe=probe, htext=htext))
+    return out
+
+
+def run_probe(orc, cen, only, out, jobs):
+    """Every excepted class (or the `only` prefixes): judge, then write out/matrix.tsv, blockers.tsv, summary.txt."""
+    import scratch_cmp as S
+    if subprocess.run(["git", "status", "--porcelain", "--", "src", "include"], cwd=REPO, capture_output=True, text=True, check=True).stdout:
+        sys.exit("share_body: --probe judges against HEAD; commit or restore src/ and include/ first")
+    crossed = {c["h"] for c in cross_candidates(cen)[0]}
+    pool = [c for c in cen["classes"] if c["excepted"] and (not only or c["h"].startswith(tuple(only.split(","))))]
+    pool.sort(key=lambda c: (c["h"] in crossed, -c["instances"], -c["nins"], c["h"]))
+    base = RUN / "probe_tree"
+    if base.exists():
+        shutil.rmtree(base)
+    S.make_base(str(base), "HEAD")
+    probe_rank("")                                   # fill the lazy tables these two share before the threads read them
+    lost_types([dict(body="")], "")
+    with concurrent.futures.ThreadPoolExecutor(jobs) as ex:
+        view = list(ex.map(lambda c: probe_class(orc, c, c["h"] in crossed), pool))
+    prim, tus = {cen["dirs"][a].rstrip("/"): a for a in cen["aliases"] if a not in cen["twin_of"]}, {s["tu"] for x in view for s in x["sites"]}
+    objs = {f"build/src/{'' if (a := prim[os.path.dirname(t)]) == 'main' else a + '/'}{os.path.basename(t)[:-2]}.o": t for t in tus}
+    by = collections.defaultdict(list)
+    for o in sorted(objs):
+        by[S.binary_of(o)].append(o)
+    cmds = {}
+    with concurrent.futures.ThreadPoolExecutor(jobs) as ex:
+        for got, missing in ex.map(S.compile_cmds, by.values()):
+            if missing:
+                sys.exit(f"share_body: make has no command for {missing[0]} ({len(missing)} objects)")
+            cmds.update((objs[o], cmd) for o, cmd in got)
+    pr = Probe(base, cmds, jobs, RUN / "probe")
+    pr.judge.baseline(tus)
+    log(f"share_body: probe {len(view)} classes, {sum(len(x['cands']) for x in view)} texts, {sum(len(x['sites']) for x in view)} sites in {len(tus)} files")
+
+    def judge(keys, externs, word):
+        res, todo = {}, []
+        for x, k in keys:
+            js = probe_jobs(orc, pr, base, x, k, externs)
+            res[x["h"], k] = [dict(v="OK", detail="the header keeps its text", sym="", what="") if j is None else None for j in js]
+            todo += [(x["h"], k, n, j) for n, j in enumerate(js) if j is not None]
+        for (h, k, n, _j), r in zip(todo, pr.run([j for *_, j in todo], word)):
+            res[h, k][n] = r
+        return res
+    res = judge([(x, k) for x in view for k in range(len(x["cands"]))], False, "compiles")
+    again = [(x, k) for x in view for k, cd in enumerate(x["cands"])
+             if any(r["v"] == "COMPILE" and "undeclared" in r["detail"] for r in res[x["h"], k]) and cross_externs(cd)]
+    oks = lambda rs: sum(r["v"] == "OK" for r in rs)
+    helped = {}
+    for key, rs in (judge(again, True, "compiles-with-externs") if again else {}).items():
+        if oks(rs) > oks(res[key]):
+            res[key], helped[key] = rs, True
+    probe_report(view, res, helped, out)
+    shutil.rmtree(base)
+
+
+def probe_report(view, res, helped, out):
+    out.mkdir(parents=True, exist_ok=True)
+    rows, lines, block, left = [], [], {}, collections.Counter()
+    reasons, whole = collections.defaultdict(collections.Counter), []
+    for x in view:
+        best = None
+        for k, cd in enumerate(x["cands"]):
+            rs = res[x["h"], k]
+            ext = "needs externs; " if (x["h"], k) in helped else ""
+            for s, r in zip(x["sites"], rs):
+                d = " ".join((ext + r["detail"] + (" | " + r["what"] if r["what"] else "")).split())
+                rows += [(x["h"][:12], f"r{k + 1}/{len(x['cands'])} n{cd['n']} {cd['src']}",
+                          f"{i['alias']}/{i['name']}{'' if s['private'] else ' (shared)'} {s['tu']}:{s['line']}", r["v"], d) for i in s["insts"]]
+            key = (sum(r["v"] == "OK" for r in rs), not cd.get("dead"))
+            if best is None or key > best[0]:
+                best = (key, k, rs, cd)
+        _key, k, rs, cd = best
+        bad = [(s, r) for s, r in zip(x["sites"], rs) if r["v"] != "OK"]
+        state = "blocked" if bad else "all-OK but a dead type" if cd.get("dead") else "cleared"
+        reasons[x["c"]["excepted"]][state] += 1
+        npriv, rpriv = sum(s["private"] for s in x["sites"]), sum(s["private"] for s, _r in bad)
+        left["private"] += npriv
+        left["remain"] += rpriv
+        kind = "cross" if x["cross"] else "extend"
+        left[kind, state] += 1
+        by = collections.Counter(r["v"] for _s, r in bad)
+        tail = f"r{k + 1}/{len(x['cands'])} n{cd['n']} {cd['src']}" + ("; needs externs" if (x["h"], k) in helped else "") \
+            + (f"; leaves type {cd['dead']} dead" if cd.get("dead") else "")
+        if not bad:
+            whole.append(x["h"])
+        lines.append(f"{x['h'][:12]}\t{kind}\t{x['c']['excepted']}\t{state}\t{len(rs) - len(bad)}/{len(rs)}\t"
+                     f"{' '.join(f'{v}:{n}' for v, n in sorted(by.items())) or '-'}\t{npriv}\t{rpriv}\t{tail}")
+        for _s, r in bad:
+            msg = DIAG.match(r["detail"])
+            why = r["v"] + (": " + re.sub(r"`[^']*'", "`X'", msg.group(3)) if msg and r["v"] == "COMPILE" else "")
+            e = block.setdefault((why, r["sym"]), dict(classes=set(), sites=0, what=collections.Counter()))
+            e["classes"].add(x["h"][:12])
+            e["sites"] += 1
+            e["what"][r["what"] or r["detail"]] += 1
+    (out / "matrix.tsv").write_text("class\tcandidate\tmember\tverdict\tdetail\n" + "".join("\t".join(r) + "\n" for r in rows), errors="surrogateescape")
+    ranked = sorted(block.items(), key=lambda e: (-len(e[1]["classes"]), -e[1]["sites"], e[0]))
+    top = lambda e: sorted(e["what"].items(), key=lambda w: (-w[1], w[0]))
+    (out / "blockers.tsv").write_text("classes\tsites\twhy\tsymbol\tdeclarations (sites)\tclass list\n" + "".join(
+        f"{len(e['classes'])}\t{e['sites']}\t{why}\t{sym or '-'}\t{' || '.join(f'{w} ({n})' for w, n in top(e)[:6])}\t{','.join(sorted(e['classes']))}\n"
+        for (why, sym), e in ranked), errors="surrogateescape")
+    head = [f"classes {len(view)} · one text OK at every member: {len(whole)} (extend {sum(left['extend', s] for s in ('cleared', 'all-OK but a dead type'))}, "
+            f"cross {sum(left['cross', s] for s in ('cleared', 'all-OK but a dead type'))}) · of them leaving a type dead: "
+            f"{left['extend', 'all-OK but a dead type'] + left['cross', 'all-OK but a dead type']}",
+            f"private sites {left['private']} · remaining under each class's best text: {left['remain']}",
+            f"verdict rows {len(rows)}: " + " · ".join(f"{v} {n}" for v, n in sorted(collections.Counter(r[3] for r in rows).items())),
+            f"texts that need hand-carried externs: {len(helped)}"]
+    head += [f"old reason {rs}: " + " · ".join(f"{s} {n}" for s, n in sorted(cn.items())) for rs, cn in sorted(reasons.items())]
+    head += ["", "blockers of the best texts, by classes (all: blockers.tsv)"]
+    head += [f"  {len(e['classes'])} classes, {e['sites']} sites: {why} {sym or '-'}: {top(e)[0][0]}" for (why, sym), e in ranked[:25]]
+    (out / "summary.txt").write_text("\n".join(head) + "\n\nclass\tkind\told reason\tstate\tOK sites\trefused\tprivate\tremain\tbest text\n"
+                                     + "\n".join(lines) + "\n", errors="surrogateescape")
+    for ln in head:
+        log(ln[:300])
+
+
+def probe_selftest():
+    """Planted files under the real commands: one text, a member per verdict."""
+    import scratch_cmp as S
+    base, memo = RUN / "probe_selftest", RUN / "probe_selftest_memo"
+    for d in (base, memo):
+        if d.exists():
+            shutil.rmtree(d)
+    real = next(p for p in sorted((REPO / "build/src/ov_SC01_000").glob("*.o")))
+    (_o, cmd), = S.compile_cmds([str(real.relative_to(REPO))])[0]
+    cmd = re.sub(r"\| \S*python\S* tools/jtbl_rodata_pads\.py [^|]*", "", cmd)                       # its pads are another file's
+    (base / "src/t").mkdir(parents=True)
+    (base / "src/shared").mkdir()
+    for e in ("tools", "include", ".venv"):
+        os.symlink(REPO / e, base / e)
+    (base / "src/t/t.h").write_text("extern s32 D_1;\n" + "".join(f"extern void func_{n};\n" for n in ("ok(s32 a)", "diff(s32 a)", "liar(s32 a)"))
+                                    + "extern s32 func_lie(s32 a);\n")
+    inc, body = '#include "common.h"\n', "(s32 a) {\n    D_1 = a;\n}\n"
+    files = {"ok": f'{inc}#include "t.h"\nvoid func_ok{body}', "compile": f"{inc}extern u8 D_1[];\nvoid func_compile(s32 a) {{\n    *(s32 *)D_1 = a;\n}}\n",
+             "diff": f'{inc}#include "t.h"\nvoid func_first(void) {{\n}}\nvoid func_diff(s32 a) {{\n    D_1 = a + 1;\n}}\n',
+             "lie": f"{inc}extern s32 D_1;\ns32 func_lie{body}", "liar": f"{inc}extern s32 D_1;\ns32 func_liar{body}",
+             "undeclared": f"{inc}void func_undeclared(s32 a) {{\n    *(s32 *)0x80100000 = a;\n}}\n"}
+    # liar: HEAD's copy returns s32 where the header says void, and so does the text judged there
+    text = {n: ("s32" if n == "liar" else "void") + " SHARED_FN" + body for n in files}
+    text["compile"] = "extern s32 D_1;\n" + text["compile"]
+    want = {"ok": ("OK", ""), "compile": ("COMPILE", "conflicting types for `D_1'"), "diff": ("DIFF", "func_diff+0x"), "lie": ("LIE", "s32 func_lie"),
+            "liar": ("OK", "same lie"), "undeclared": ("COMPILE", "`D_1' undeclared")}
+    jobs, cmds = [], {}
+    for n, t in files.items():
+        tu = f"src/t/{n}.c"
+        (base / tu).write_text(t)
+        cmds[tu] = re.sub(r"src/ov_SC01_000/\w+\.c", tu, cmd)
+        (base / f"src/shared/cls_{n}__p0.h").write_text(text[n])
+        ls = t.split("\n")
+        at = next(k for k, ln in enumerate(ls, 1) if f"func_{n}(" in ln)
+        jobs.append(dict(tu=tu, line=at, end=at + 2, own=f"func_{n}", names=[f"func_{n}"], hdr=f"src/shared/cls_{n}.h", probe=f"src/shared/cls_{n}__p0.h",
+                         htext=text[n], new=f'#define SHARED_FN func_{n}\n#include "../shared/cls_{n}__p0.h"\n#undef SHARED_FN'))
+    good, total = int(def_head_name(dict(name="func_80100000", addr=0x80100000), "void guess_Renamed(s32 a) {\n    f(a);\n}\n") == "guess_Renamed"), 1
+    if not good:
+        log("  FAIL own name: a renamed function's copy is not read under its new name")
+    for turn in ("cold", "memo"):
+        pr = Probe(base, cmds, 4, memo)
+        pr.judge.baseline(cmds)
+        for (n, (v, d)), r in zip(want.items(), pr.run(jobs, "planted")):
+            ok = r["v"] == v and d in r["detail"] and "__p" not in json.dumps(r)
+            good, total = good + ok, total + 1
+            if not ok:
+                log(f"  FAIL {turn} {n}: want {v} `{d}`, got {r}")
+        if turn == "memo":
+            good, total = good + (pr.judge.ran == 0), total + 1
+            if pr.judge.ran:
+                log(f"  FAIL memo: {pr.judge.ran} compiles ran again")
+        elif "[candidate text]" not in str(pr.verdict(jobs[1])["what"]) or "[file scope]" not in pr.verdict(jobs[1])["what"]:
+            log(f"  FAIL conflict: {pr.verdict(jobs[1])}")
+            total += 1
+    for d in (base, memo):
+        shutil.rmtree(d)
+    log(f"share_body --probe --selftest: {good}/{total} OK")
+    return 0 if good == total else 1
+
+
+# ----------------------------------------------------------------------------------------------------------------------------
 def main():
     global RETRY_EXCEPTED
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
@@ -1607,6 +2065,10 @@ def main():
     ap.add_argument("--reexemplar", default="",
                     help="<h_exact prefix>: rewrite a registered class's header from the MAJORITY private text, re-gate its includers, "
                          "then share its private copies (the class's ledger row is dropped when anything shares)")
+    ap.add_argument("--probe", action="store_true",
+                    help="judge every text of every excepted class at every member in a private tree, no edit (3.45 T35; THE PROBE)")
+    ap.add_argument("--out", default="", help="--probe: the directory of matrix.tsv, blockers.tsv and summary.txt (default cache/share/probe_out)")
+    ap.add_argument("--selftest", action="store_true", help="--probe: the planted OK / COMPILE / DIFF / LIE cases, then exit")
     ap.add_argument("-j", "--jobs", type=int, default=os.cpu_count() or 4)
     ap.add_argument("--rekey-batch", default="", metavar="LABEL",
                     help="re-key the ledgers (restruct rung-S rows included) and re-run the residue steps for the committed cross batch "
@@ -1615,7 +2077,9 @@ def main():
     if a.rekey_batch:
         RUN.mkdir(parents=True, exist_ok=True)
         sys.exit(0 if rekey_batch(a.rekey_batch) else 1)
-    RETRY_EXCEPTED = bool(getattr(a, "retry_excepted", False))
+    if a.selftest:
+        sys.exit(probe_selftest())
+    RETRY_EXCEPTED = bool(getattr(a, "retry_excepted", False)) or a.probe
     RUN.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     cen = census(a.jobs)
@@ -1628,6 +2092,10 @@ def main():
         log(f"share_body: reexemplar done — {'all green' if ok else 'see the ledger'}; {time.time() - t0:.0f} s")
         return
     orc = m2h.Oracles()
+    if a.probe:
+        run_probe(orc, cen, a.only, pathlib.Path(a.out or RUN / "probe_out"), a.jobs)
+        log(f"share_body: probe done; {time.time() - t0:.0f} s")
+        return
     extend, new = candidates(cen)
     log(f"share_body: census {time.time() - t0:.0f} s · extend (registered-incomplete) {len(extend)} classes · new (unregistered same-vram) "
         f"{len(new)} classes / {sum(len([i for i in c['insts'] if i['form'] == 'def']) for c in new):,} private sites")
