@@ -1204,3 +1204,4 @@ C0751 | Externs moved into headers: how censuses, ledgers and rungs keep their v
 C0752 | #line directives in a .c: cc1's code depends on them and they mislead line-mapping judges | line-directive,cc1,decl_headers,judge,t34 | 2026-12-26 | 3.45/T34 | P3.45 T34.c1
 C0753 | Share judge per class, text and member: compile one TU, one replacement; old refusals go stale | share,dedup,probe,judge,speed,t35 | 2026-12-26 | 3.45/T35 | P3.45 T35.c1
 C0754 | Landing hundreds of shares at once: comments, aliases, scopes and restruct rows that must move too | share,dedup,landing,ledger,rekey,sig_evidence,t35 | 2026-12-26 | 3.45/T35 | P3.45 T35.c2 c396df2289
+C0755 | Second attempt on refused shares: agree the declarations first, judge a file with all its classes | share,dedup,declarations,joint-judge,resident,symbols,t35 | 2026-12-26 | 3.45/T35 | P3.45 T35.c3-c4 459faa4afd
