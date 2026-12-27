@@ -8,7 +8,7 @@ extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 
-#include "../shared/ov/func_80171B4C__tc692912b.h"
+#include "../shared/ov/func_80171B4C.h"
 
 #include "../shared/ov/func_80171C64.h"
 

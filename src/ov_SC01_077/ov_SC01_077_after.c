@@ -175,36 +175,7 @@ s32 func_80145CEC() {
 
 extern s32 guess_TestGameFlag(s32 arg);
 
-void func_80145EE8(s32 param_1)
-{
-    switch (param_1) {
-    case 0:
-        if (((unsigned char (*)(int))guess_TestGameFlag)(0x1F) != 0) {
-            ((void (*)(void *))guess_MoveImageList)(engData_801805C8);
-        }
-        if (((unsigned char (*)(int))guess_TestGameFlag)(0x21) != 0) {
-            ((void (*)(void *))guess_MoveImageList)(engData_801805F8);
-        }
-        if (((unsigned char (*)(int))guess_TestGameFlag)(0x1E) != 0) {
-            ((void (*)(void *))guess_MoveImageList)(engData_80180648);
-        }
-        if (((unsigned char (*)(int))guess_TestGameFlag)(0x1D) != 0) {
-            ((void (*)(void *))guess_MoveImageList)(engData_80180678);
-        }
-        if (((unsigned char (*)(int))guess_TestGameFlag)(0x20) == 0) {
-            return;
-        }
-        ((void (*)(void *))guess_MoveImageList)(engData_801806A8);
-        break;
-    case 1:
-        ((void (*)(void *))guess_MoveImageList)(engData_801805C8);
-        ((void (*)(void *))guess_MoveImageList)(engData_801805F8);
-        ((void (*)(void *))guess_MoveImageList)(engData_80180648);
-        ((void (*)(void *))guess_MoveImageList)(engData_80180678);
-        ((void (*)(void *))guess_MoveImageList)(engData_801806A8);
-        break;
-    }
-}
+#include "../shared/ov/func_80145EE8.h"
 
 #include "../shared/ov/func_80146014.h"
 
@@ -230,14 +201,7 @@ void func_80145EE8(s32 param_1)
 // @class: struct
 // @unstuck(P36): none — MATCH (fnptr-table idiom: engData_801806F8[u8 idx](&arg))
 
-void func_80146360(void)
-{
-    /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
-       LATER function in this TU, which blocks a byte-true decl of a different type.
-       Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    engData_801806F8[D_80126BA4](&guess_g_PlayerActor);
-}
+#include "../shared/ov/func_80146360.h"
 
 
 
@@ -696,43 +660,7 @@ int func_80148AFC(void *a0) {
 // @class: schedule
 // @stuck: none — MATCH (68 ins)
 
-s32 func_80148D44(void) {
-    s32 ang;
-    register s32 a __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_rj0) wall:cse-copy-merge
-    Unkstruct_80126948 *p;
-    s32 res;
-    s32 d;
-
-    p = guess_g_ActiveCamera;
-    a = (ratan2(p->unk3C.w.unk44 - p->unk3C.w.unk50,
-                  p->unk3C.w.unk48 - p->unk3C.w.unk3C) - 0x400) & 0xFFF;
-    d = (s32)D_80126C01;
-    ang = a;
-    if (d == 0x53) {
-        goto final;
-    }
-    if (d < 0x54) {
-        if (d == 0x41) {
-            goto call;
-        }
-        return 0x41;
-    }
-    if (d != 0x73) {
-        return 0x73;
-    }
-    goto final;
-call:
-    return (s32)(s16)((s16 (*)(s32))(engData_80180740[D_80126C02 >> 0xc]))(a);
-final:
-    {
-        u32 e = guess_g_PadLeftStick;
-        if (((e & 0xff) == 0x80) && ((e >> 8) == (e & 0xff))) {
-            return -1;
-        }
-        res = (ang + ratan2((guess_g_PadLeftStick & 0xff) - 0x80, 0x80 - (guess_g_PadLeftStick >> 8))) & 0xFFF;
-    }
-    return res;
-}
+#include "../shared/ov/func_80148D44.h"
 
 /* derived from asm: lui/addu/lw %lo(D_80188694) indexed by (u16>>12)*4, then jalr with no args;
  * the result is sign-extended from 16 bits => the table's functions return s16. */
@@ -1259,9 +1187,7 @@ s32 func_80149FB0(s32 a0) {
 
 #include "../shared/ov/func_8014C168.h"
 
-void func_8014C1A0(Unkstruct_80126B58 *arg0, s32 arg1) {
-    func_8014C1C8(arg0, arg1, engData_80180848);
-}
+#include "../shared/ov/func_8014C1A0.h"
 
 #include "../shared/ov/func_8014C1C8.h"
 
@@ -1355,9 +1281,7 @@ s32 aF8014C4AC(Unkstruct_801202A0 *a0, s32 a1, s32 a2, SVECTOR *a3, s32 a4) __as
 
 #include "../shared/ov/func_8014C59C.h"
 
-s16 func_8014C5D0(s32 a0, s32 a1) {
-    return func_8014C5FC(a0, a1, &engData_80180850);
-}
+#include "../shared/ov/func_8014C5D0.h"
 
 #include "../shared/ov/func_8014C5FC.h"
 
@@ -2526,12 +2450,7 @@ s32 func_8014FA04(Unkstruct_80126B58 *a0);
 // @unstuck(P36): none — MATCH (expected); dispatch-table %lo-fold via extern fn-ptr array, s0 holds param across both calls
 extern s16 D_8011DB0C;
 
-void func_80153CCC(DVECTOR *a0) {
-    ((s32 (*)(s32))guess_StartPadVibration)((s32)&engData_80180A00);
-    engData_80180A28[(u16)a0->vy](a0);
-    D_8011DB0C = 0;
-    D_8011F748 = 0;
-}
+#include "../shared/ov/func_80153CCC.h"
 
 #include "../shared/ov/func_80153D34.h"
 

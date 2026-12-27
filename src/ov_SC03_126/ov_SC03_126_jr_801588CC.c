@@ -58,11 +58,11 @@ extern s32 guess_TestGameFlag(s32);
 
 #include "../shared/ov/func_80159434.h"
 
-#include "../shared/ov/func_80159464__08b70f0d.h"
+#include "../shared/ov/func_80159464.h"
 
 extern s32 guess_TestGameFlag(s32);
 
-#include "../shared/ov/func_801594E8__ad1cbcc5.h"
+#include "../shared/ov/func_801594E8.h"
 
 #include "../shared/ov/func_80159698__2a780a02.h"
 

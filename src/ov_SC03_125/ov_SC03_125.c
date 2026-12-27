@@ -152,59 +152,9 @@ s32 func_801289F0(void) {
     return guess_RequestResourceLoad(0, 0, &D_800AECB8, D_801C1C0C, 0);
 }
 
-void func_80128A28(void) {
-    s16 temp_v0;
+#include "../shared/ov/func_80128A28.h"
 
-    switch (D_800B99F6) {                           /* irregular */
-    case 1:
-        engData_8017EBDC();
-        /* fallthrough */
-    case 0:
-        func_80011C10();
-        return;
-    case 2:
-        temp_v0 = engData_8017EBE0();
-        if (temp_v0 != 0) {
-            if (temp_v0 < 0) {
-                func_80011B7C(0);
-                D_800B9A00 = 1;
-                return;
-            }
-            func_80010DE0();
-        } else {
-            return;
-        }
-        break;
-    }
-}
-
-void func_80128AF4(void) {
-    switch (D_800B99F6) {                           /* irregular */
-    case 0:
-        engData_801A43D8 = func_8002AF08();
-        func_80011C10();
-        return;
-    case 1:
-        engData_8017EBE8();
-        func_80011C10();
-        return;
-    case 2:
-        if ((engData_8017EBEC() << 0x10) != 0) {
-            if (engData_801A43D8 == 1) {
-                if (func_800CFBE8() != 0) {
-                    func_800CFBBC();
-                    func_80011B7C(0x13);
-                } else {
-                    func_80011B7C(4);
-                }
-            } else {
-                func_80010DE0();
-            }
-            func_8002AEF8();
-        }
-        return;
-    }
-}
+#include "../shared/ov/func_80128AF4.h"
 
 
 #include "../shared/ov/func_80128C14.h"
@@ -240,10 +190,7 @@ s32 func_80128CFC(s32 arg0) {
 
 #include "../shared/ov/func_80128ED8.h"
 
-void func_80128FAC(u16 *arg0) {
-    func_8001534C(4, &engData_801A3238, 0x80, 0x90, 0, 0);
-    func_800153CC(5, *arg0, 0xA8, 0x90, 0x40, 0);
-}
+#include "../shared/ov/func_80128FAC.h"
 
 
 #include "../shared/ov/func_80129010.h"
@@ -521,7 +468,7 @@ u8 *arg2;
 
 #include "../shared/ov/func_8012A988.h"
 
-#include "../shared/ov/func_8012AAAC__t6631232b.h"
+#include "../shared/ov/func_8012AAAC.h"
 
 extern M2C_UNK D_801840AC;
 

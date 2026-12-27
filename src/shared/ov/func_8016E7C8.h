@@ -1,0 +1,32 @@
+/* func_8016E7C8: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
+void func_8016E7C8(Unkstruct_8011D030 *param_1, short *param_2, unsigned int *param_3)
+{
+    extern void RotTransSV(void *a0, void *a1, void *a2);
+
+    S16F18 prim;
+    s32 tail[1]; /* T21.c18: frame tail of the 0x40 request (never touched) */
+    MATRIX_8016E7C8 m;
+    SVECTOR_8016E7C8 tmp;
+    S16F18 *pp;   /* $s2 — force &prim into a saved reg */
+
+    ((void (*)(void *, void *))func_80017DC4)(param_2, &m);
+    m.t[0] = param_1->unk4.i.hi.s;
+    m.t[1] = param_1->unk8.i.hi.s;
+    m.t[2] = param_1->unkC.i.hi.s;
+    SetRotMatrix(&m);
+    SetTransMatrix(&m);
+    pp = &prim;
+    RotTransSV(&engData_80181F54[0], pp, &tmp);
+    RotTransSV(&engData_80181F54[1], &prim.v[1], &tmp);
+    RotTransSV(&engData_80181F54[2], &prim.v[2], &tmp);
+    RotTransSV(&engData_80181F54[3], &prim.v[3], &tmp);
+    prim.v[0].vz = 3;
+    prim.attr = 0x50000000;
+    prim.unk20.v1.unk0 = engData_80181F74;
+    prim.unk20.v1.unk4 = engData_80181F7C;
+    prim.unk20.v1.unk8 = engData_80181F84;
+    prim.unk20.v1.unkC = engData_80181F8C;
+    prim.unk30.v0.rgbc = *param_3;
+    prim.clut = 0x27;
+    func_80016ED4(pp);
+}

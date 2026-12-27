@@ -6,7 +6,7 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
-#include "../shared/ov/func_8013B568__c9b42778.h"
+#include "../shared/ov/func_8013B568.h"
 
 
 
@@ -155,14 +155,7 @@ void func_8013B83C(Unkstruct_8017FA5C_2 *a0, s32 a1, s32 a2) {
 
 
 
-/* func_8013BCDC (ov_SC01_077_o0, -O0): guarded indirect call through engData_8017F35C.
- * engData_8017F35C is declared `extern s32` in the TU (canonical-sig layer) and holds a
- * function pointer; read it as an s32, test non-null, cast to fn-ptr and call.
- * Frame residual: target frame is 0x30 (saves $ra/$fp/$s0 at 0x28/0x24/0x20) — 16
- * bytes of var_size above the minimal 0x20. At -O0 (no DCE) an unused 16-byte local
- * reserves exactly that var region (cookbook §42 lever 3, frame-pad induction) with
- * zero body instructions. 22/22 byte-identical via rtu_match. */
-#include "../shared/ov/func_8013BCDC__561ad169.h"
+#include "../shared/ov/func_8013BCDC.h"
 
 
 
@@ -238,7 +231,7 @@ void func_8013BD74(Unkstruct_8017FA5C *a0, Unkstruct_8017FA5C_2 *a1) {
 #include "../shared/ov/func_8013C360.h"
 
 
-#include "../shared/ov/func_8013C414__t0f8a552a.h"
+#include "../shared/ov/func_8013C414.h"
 
 
 

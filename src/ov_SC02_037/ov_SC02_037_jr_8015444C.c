@@ -172,6 +172,6 @@ extern s32 func_80154358(void * arg0);
  * A file-scope copy would be a hard gcc-2.7.2 redefinition (cc1 exit 33).
  */
 
-#include "../shared/ov/func_8015444C__t9f81a8d5.h"
+#include "../shared/ov/func_8015444C.h"
 
 

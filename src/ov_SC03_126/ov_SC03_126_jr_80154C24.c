@@ -13,7 +13,7 @@ extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_
 extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 
-#include "../shared/ov/func_80154C24__9e672a70.h"
+#include "../shared/ov/func_80154C24.h"
 
 
 #include "../shared/ov/func_80154ED8.h"
@@ -24,7 +24,7 @@ extern void func_800139C8(s32 a0, void *a1, void *a2);
 // @class: struct
 // @unstuck(P36): none — MATCH (array-of-struct stride-8 base materialize + addu, %lo folded into addiu)
 
-#include "../shared/ov/func_801550FC__1a1b2a6c.h"
+#include "../shared/ov/func_801550FC.h"
 
 
 #include "../shared/ov/func_80155150.h"
@@ -45,7 +45,7 @@ extern void func_800139C8(s32 a0, void *a1, void *a2);
 // @class: struct
 // @unstuck(P36): none — MATCH expected; decrement persists as separate addiu in delay slot
 
-#include "../shared/ov/func_80155458__1cc8391b.h"
+#include "../shared/ov/func_80155458.h"
 
 
 #include "../shared/ov/func_801554B8.h"
@@ -61,7 +61,7 @@ extern void func_800139C8(s32 a0, void *a1, void *a2);
 
 
 
-#include "../shared/ov/func_801555F4__84a82e59.h"
+#include "../shared/ov/func_801555F4.h"
 
 
 #include "../shared/ov/func_80155800.h"
@@ -100,14 +100,14 @@ extern void func_800139C8(s32 a0, void *a1, void *a2);
 #include "../shared/ov/func_80155FF8.h"
 
 
-#include "../shared/ov/func_80156044__949f6c5e.h"
+#include "../shared/ov/func_80156044.h"
 
 
 #include "../shared/ov/func_8015616C.h"
 
 #include "../shared/ov/func_80156370.h"
 
-#include "../shared/ov/func_801563EC__7a824842.h"
+#include "../shared/ov/func_801563EC.h"
 
 
 #include "../shared/ov/func_8015640C.h"
@@ -168,7 +168,7 @@ SVECTOR *aF80156600(void* _arg0) __asm__("func_80156600");
 // @class: struct
 // @unstuck(P36): none — MATCH expected; D_8011520C indexed by param_2 (byte) folds %lo; engData_80180EDC indexed halfword folds %lo
 
-#include "../shared/ov/func_80156A1C__6c509a1c.h"
+#include "../shared/ov/func_80156A1C.h"
 
 
 #include "../shared/ov/func_80156A88.h"
@@ -244,7 +244,7 @@ SVECTOR *aF80156600(void* _arg0) __asm__("func_80156600");
 
 extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 
-#include "../shared/ov/func_8015795C__cc9c4578.h"
+#include "../shared/ov/func_8015795C.h"
 
 
 #include "../shared/ov/func_80157A8C.h"
@@ -258,32 +258,7 @@ extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 #include "../shared/ov/func_80157CCC.h"
 
 
-/* func_80157D20 — 21-ins plumbing shim (×138 overlays).
- *
- * §71 sibling-first: the immediate neighbour func_801578C0 in this very TU
- * (src/ov_SC01_077/ov_SC01_077_jr_80154C24.c L1592) already matches with
- * `((void (*)(void))func_80156648)();` — the zero-argument call form.  The
- * target likewise sets up NO argument registers before `jal func_80156648`
- * ($a0/$a1 still carry this function's own incoming args), so the call is
- * argument-less here too.
- *
- * The `lhu %lo(engData_80180F44)($at)` with `sll $s0,$s0,1` => a plain u16 array
- * indexed by the second parameter, NOT hoisted into a pointer (§20: a pointer
- * var would keep one address register live across the call; the target rebuilds
- * the %hi/%lo pair inline after the call returns).
- *
- * §73 PARAMS axis / §42 lever 6 — the fleet canon for this symbol is
- * `extern void func_80157D20(void);` (this TU's carried decl layer, L399, and
- * every sibling overlay's).  A 2-param definition hard-errors with
- * `conflicting types` in the real TU (rtu_match, byte-verified), and the canon
- * cannot be widened from a draft (that is an R22 fleet edit).  So keep the
- * `(void)` signature and capture $a0/$a1 with register pins copied into NORMAL
- * pseudos — the copies are live across `jal func_80156648`, so they get the
- * callee-saved homes the target uses ($s1 = a0, $s0 = a1).  A direct
- * `register` use would leave the values in call-clobbered $a0/$a1.
- */
-
-#include "../shared/ov/func_80157D20__99380536.h"
+#include "../shared/ov/func_80157D20.h"
 
 #include "../shared/ov/func_80157D74.h"
 
@@ -330,7 +305,7 @@ extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 // @class: other
 // @stuck: none — MATCH (branch-polarity invert on both dispatch ifs + goto block-order to put the v1!=0/L508 paths as fallthrough; phantom 0x10 frame via address-taken frame_pad[4] + (void)& — zero code)
 
-#include "../shared/ov/func_80158434__b85d6f24.h"
+#include "../shared/ov/func_80158434.h"
 
 
 #include "../shared/ov/func_80158548.h"

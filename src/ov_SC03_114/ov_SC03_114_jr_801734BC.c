@@ -19,7 +19,7 @@ extern s32 guess_TestGameFlag(s32);
 extern u16 D_801270C0;
 extern s16 D_80126B36;
 
-#include "../shared/ov/func_801734BC__t834cdd6a.h"
+#include "../shared/ov/func_801734BC.h"
 
 void func_80173544(Unkstruct_80126B58 *a0) {
     D_80182024[a0->unk214.u]();
@@ -336,14 +336,7 @@ s32 func_80174F28(Unkstruct_80126948 *a0) {
 
 #include "../shared/ov/func_80175150.h"
 
-void func_80175184(Unkstruct_80126B58 *arg0) {
-    u16 v1 = arg0->unk2.u;
-    if (v1 < 2) {
-        engData_80182290[v1](arg0);
-    } else {
-        func_80175268((s32)arg0);
-    }
-}
+#include "../shared/ov/func_80175184.h"
 
 
 #include "../shared/ov/func_801751D8.h"
@@ -353,13 +346,7 @@ void func_80175184(Unkstruct_80126B58 *arg0) {
 // @unstuck(P36): none — MATCH (fn-ptr table indexed by D_80078EC0-1; param preserved in $s0 across 1st call)
 
 /* $v0 at exit: result of guess_NextStep; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x3C, ov_SC03_114 objdump */
-s32 func_80175218(void * param_1)
-{
-    s32 i = D_80078EC0 - 1;
-
-    engData_80182298[i](param_1);
-    ((void (*)(s32))guess_NextStep)(param_1);
-}
+#include "../shared/ov/func_80175218.h"
 
 /* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x48, ov_SC03_114 objdump */
 s32 func_80175268(s32 param_1)
@@ -384,19 +371,7 @@ s32 func_80175268(s32 param_1)
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (37 ins, relocation-masked proxy)
 
-void func_801754A8(void) {
-
-    u8 *p = &guess_g_HudState.unk0;
-    s32 r = guess_GetStoryProgress();
-    s32 flag = 0;
-
-    if (((guess_g_ActiveMenu == 0) && ((D_80126B9C & 0x80) == 0)) ||
-        (0x4AF < (u32)(r - 10))) {
-        flag = 1;
-    }
-    p[9] = flag;
-    engData_801823F4[p[0]]((void *)p);
-}
+#include "../shared/ov/func_801754A8.h"
 
 void func_8017553C(s32 *param) {
     D_80182238[((Unkstruct_8011F7A8 *)param)->unk1]();
@@ -1406,22 +1381,7 @@ void guess_ShowEneLabelAndValue(u16 *arg0) {
 // @class: regalloc-order
 // @unstuck(P36): sll $v0,$s1,2 must be recomputed AFTER the call (target nops the delay slot)
 
-void func_80178840(int param_1)
-{
-    int p;
-    int s1byte;
-    p = param_1;
-    if (((*((unsigned short *) (p + 0x5c))) & 1) != 0)
-    {
-        s1byte = *((unsigned char *) (p + 0x5e));
-        if (s1byte == 0xc)
-        {
-            ((void (*)(int)) guess_StartPadVibration)((int) (&engData_8018244C));
-        }
-        ((void (*)(int, int)) func_80131E00)(p, engData_80182458[s1byte]);
-        p = param_1;
-    }
-}
+#include "../shared/ov/func_80178840.h"
 
 
 #include "../shared/ov/func_801788B8.h"

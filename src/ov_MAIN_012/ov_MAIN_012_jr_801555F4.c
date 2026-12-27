@@ -17,7 +17,7 @@ extern void func_800139C8(s32 a0, void *a1, void *a2);
 
 extern s32 guess_TestGameFlag(s32 arg);
 
-#include "../shared/ov/func_801555F4__t8abffec1.h"
+#include "../shared/ov/func_801555F4.h"
 
 #include "../shared/ov/func_80155800.h"
 
@@ -67,33 +67,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 
 
-void func_80156044(Unkstruct_80126B58 *param_1, int param_2)
-{
-
-    Rec14_80156044 *puVar4;
-    s32 uVar1;
-
-    if (((u32)param_2) & 0x10000) {
-        puVar4 = (Rec14_80156044 *)((u8 *)(((((u32)param_2) & 0xffff) * 0x14) + ((s32)&engData_80180C30)));
-    } else if (((u32)param_2) & 0x20000) {
-        puVar4 = (Rec14_80156044 *)((u8 *)(((((u32)param_2) & 0xffff) * 0x14) + ((s32)&engData_80180C44)));
-    } else {
-        puVar4 = (Rec14_80156044 *)((u8 *)(((((u32)param_2) & 0xffff) * 0x14) + ((s32)&engData_80180AC8)));
-    }
-    uVar1 = func_8015616C(((s32)param_1), puVar4->unk0) & 0xffff;
-    if (param_1->unk1A8 != 0) {
-        ((void (*)(s32, s32, s32, s32, s32, s32))func_80156670)(((s32)param_1), LOW(puVar4->unk0), uVar1, puVar4->unk4,
-                      puVar4->unkA, puVar4->unk12);
-        if (puVar4->unk10 != 0) {
-            func_801567BC(((s32)param_1));
-        }
-        ((void (*)(s32, s32, s32))func_80156848)(((s32)param_1), (s32)puVar4, uVar1);
-        func_80156A88(((s32)param_1), (s32)puVar4);
-        if (((s32 (*)(s32))func_801565C0)(((s32)param_1)) != 0) {
-            param_1->unk1C0 = 1;
-        }
-    }
-}
+#include "../shared/ov/func_80156044.h"
 
 
 #include "../shared/ov/func_8015616C.h"
@@ -104,10 +78,7 @@ void func_80156044(Unkstruct_80126B58 *param_1, int param_2)
 
 
 
-S801563EC *func_801563EC(u16 idx) {
-
-    return &engData_80180C6C[idx];
-}
+#include "../shared/ov/func_801563EC.h"
 
 
 #include "../shared/ov/func_8015640C.h"
@@ -141,14 +112,7 @@ S801563EC *func_801563EC(u16 idx) {
 // @class: struct
 // @unstuck(P36): none — MATCH expected; D_8011520C indexed by param_2 (byte) folds %lo; engData_80180EDC indexed halfword folds %lo
 
-void func_80156A1C(s32 param_1, s32 param_2)
-{
-
-    if (*(unsigned char *)(param_1 + 0xDA) == 0) {
-        guess_PlaySoundUnlessSkipped(engData_80180EDC[D_8011520C[param_2]]);
-        *(unsigned char *)(param_1 + 0xDA) = *(unsigned char *)(param_1 + 0xDA) + 1;
-    }
-}
+#include "../shared/ov/func_80156A1C.h"
 
 
 #include "../shared/ov/func_80156A88.h"
@@ -257,45 +221,7 @@ void func_801578C0(Unkstruct_80126B58 *param_1)
 //   dead-strip an aggregate local even at -O2, so a dead `int frame_pad[4]` reproduces vars=16
 //   (.frame $sp,48: vars=16, regs=3, args=16) with zero body footprint. match_one => MATCH.
 
-void func_8015795C(Unkstruct_80126B58 *param_1)
-{
-
-    int frame_pad[4]; /* dead 16-byte local: forces target's 0x30 frame (vars=16); never referenced */
-    int iVar1;
-    unsigned int uVar2;
-
-    param_1->unk44.u = param_1->unk44.u | 2;
-    ((int (*)(void *, int))func_80147A10)(param_1, 0x400);
-    if (param_1->unk2C.val >= 0) {
-        param_1->unk2C.val = 0;
-    }
-    guess_SetVelocityFromMoveVector(param_1);
-    ((void (*)(void *))guess_ApplyVelocity)(param_1);
-    guess_AddVertSpeed(param_1, 0x1a000);
-    guess_ApplyVertSpeed(param_1);
-    iVar1 = ((int (*)(void *))func_8014ED28)(param_1);
-    if (iVar1 != 0) {
-        guess_ClearMoveVector(param_1);
-    }
-    uVar2 = ((int (*)(void *))func_80161450)(param_1);
-    if ((uVar2 & 5) != 0) {
-        func_80157A8C(param_1);
-        ((void (*)(void *, int))guess_SetWaitTimer_2)(param_1, 8);
-        ((void (*)(void *))guess_NextStep)(param_1);
-    }
-    if (uVar2 == 0) {
-        ((void (*)(void *, int))func_80155FF8)(param_1, param_1->unk1AA);
-        if (param_1->unk1C0 != 0) {
-            guess_SetTexAnim(param_1, 0x17);
-            ((void (*)(void *, void *))guess_SetAnimScript)(param_1, &D_800D5178);
-            ((void (*)(void *, void *))guess_SetMoveVector)(param_1, &engData_80180F04);
-            ((void (*)(void *, int))guess_SetVertSpeed)(param_1, 0xfff40000);
-            param_1->unk2.u = 4;
-        }
-        ((void (*)(void *))func_801725A4)(param_1);
-    }
-    return;
-}
+#include "../shared/ov/func_8015795C.h"
 
 
 #include "../shared/ov/func_80157A8C.h"
@@ -314,38 +240,7 @@ void func_8015795C(Unkstruct_80126B58 *param_1)
 
 
 
-/* func_80157D20 — 21-ins plumbing shim (×138 overlays).
- *
- * §71 sibling-first: the immediate neighbour func_801578C0 in this very TU
- * (src/ov_SC01_077/ov_SC01_077_jr_80154C24.c L1592) already matches with
- * `((void (*)(void))func_80156648)();` — the zero-argument call form.  The
- * target likewise sets up NO argument registers before `jal func_80156648`
- * ($a0/$a1 still carry this function's own incoming args), so the call is
- * argument-less here too.
- *
- * The `lhu %lo(engData_80180F44)($at)` with `sll $s0,$s0,1` => a plain u16 array
- * indexed by the second parameter, NOT hoisted into a pointer (§20: a pointer
- * var would keep one address register live across the call; the target rebuilds
- * the %hi/%lo pair inline after the call returns).
- *
- * §73 PARAMS axis / §42 lever 6 — the fleet canon for this symbol is
- * `extern void func_80157D20(void);` (this TU's carried decl layer, L399, and
- * every sibling overlay's).  A 2-param definition hard-errors with
- * `conflicting types` in the real TU (rtu_match, byte-verified), and the canon
- * cannot be widened from a draft (that is an R22 fleet edit).  So keep the
- * `(void)` signature and capture $a0/$a1 with register pins copied into NORMAL
- * pseudos — the copies are live across `jal func_80156648`, so they get the
- * callee-saved homes the target uses ($s1 = a0, $s0 = a1).  A direct
- * `register` use would leave the values in call-clobbered $a0/$a1.
- */
-
-void func_80157D20(void *param_1, s32 param_2)
-{
-
-    ((void (*)(void))func_80156648)();
-    ((void (*)(void *, s32))guess_SetState)(param_1, engData_80180F44[param_2]);
-    ((void (*)(void *))func_80157D74)(param_1);
-}
+#include "../shared/ov/func_80157D20.h"
 
 #include "../shared/ov/func_80157D74.h"
 
@@ -425,43 +320,7 @@ void func_8015824C(Unkstruct_80126B58 *a0) {
 // @class: other
 // @unstuck(P36): none — MATCH (branch-polarity invert on both dispatch ifs + goto block-order to put the v1!=0/L508 paths as fallthrough; phantom 0x10 frame via address-taken frame_pad[4] + (void)& — zero code)
 
-void func_80158434(Unkstruct_80126B58 *param_1)
-{
-
-    u32 uVar1;
-    u32 uVar2;
-    s32 frame_pad[4];
-    (void)&frame_pad;
-
-    param_1->unk44.u = param_1->unk44.u | 2;
-    if ((param_1->unkB8.u & 0x4000) != 0) {
-        param_1->unk234.val = param_1->unk234.val + 1;
-        ((s32 (*)(void))guess_ClearStoodOnActor)();
-        ((void (*)(void *))guess_ClearTiltVectors)(param_1);
-        ((void (*)(void *, s32))guess_SetVertSpeed)(param_1, 0xFFFA0000);
-        ((void (*)(void *, s32))guess_SetMoveVector)(param_1, (s32)&engData_80180F38);
-    }
-    if (param_1->unk234.val != 0) {
-        guess_AddVertSpeed(param_1, 0x10000);
-        guess_ApplyVertSpeed(param_1);
-        guess_AddMoveVectorThenSetVelocity(param_1, 0, 0, 0);
-        ((void (*)(void *))guess_ApplyVelocity)(param_1);
-    }
-    uVar1 = ((s32 (*)(void *, s32))func_801615C4)(param_1, 0);
-    if (uVar1 != 0) {
-        if (uVar1 == 1) goto LAB_80158508;
-        uVar2 = uVar1 & 0x2000;
-    } else {
-        uVar2 = guess_TickWaitTimer_2(param_1);
-    }
-    if (uVar2 == 0) goto LAB_80158528;
-LAB_80158508:
-    ((void (*)(void *, s32))guess_SetAnimScript)(param_1, (s32)&D_800D533C);
-    ((void (*)(void *))guess_NextStep)(param_1);
-    return;
-LAB_80158528:
-    ((void (*)(void *, s32))func_80155FF8)(param_1, param_1->unk1AA);
-}
+#include "../shared/ov/func_80158434.h"
 
 
 #include "../shared/ov/func_80158548.h"
@@ -742,24 +601,4 @@ void func_8015934C(Unkstruct_80126B58 *arg0) {
 
 #include "../shared/ov/func_80159434.h"
 
-s32 func_80159464(void) {
-
-    DVECTOR *e;
-
-    e = engData_80180FE0;
-    while (e->vx != 0) {
-        if (currentLocationId == e->vx) {
-            return e->vy;
-        }
-        e++;
-    }
-    if (func_80029A94(1) != 0) {
-        goto ret0;
-    }
-    if (func_80029A94(0) != 0) {
-        goto ret0;
-    }
-    return -1;
-ret0:
-    return 0;
-}
+#include "../shared/ov/func_80159464.h"

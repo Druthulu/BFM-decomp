@@ -1,0 +1,96 @@
+/* func_8012C890: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
+extern u16 aD801270C4_u __asm__("D_801270C4");
+s32 func_8012C890(s32 a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2) {
+    struct S8012C658 *src = (u8 *)a0;
+    Unkstruct_801202A0 *dst = (u8 *)a1;
+    u16 *d;
+    s16 count;
+    u16 v2, v4;
+    s32 v10;
+    RenderHead *obj;
+
+    dst->unk0  = src->unk6.u;
+    v2 = src->unk0.u;
+    dst->unk4.i.hi.u  = v2;
+    dst->unk88 = v2;
+    v2 = src->unk2.u;
+    dst->unk8.i.hi.u  = v2;
+    dst->unk8A = v2;
+    v4 = src->unk4.u;
+    dst->unkC.i.lo  = 0;
+    dst->unk8.i.lo  = 0;
+    dst->unk4.i.lo  = 0;
+    dst->unkC.i.hi.u  = v4;
+    dst->unk8C = v4;
+    dst->unk70 = src->unk8.u;
+    dst->unk72 = src->unkA.u & 0xF7FF;
+    dst->unkFC.h = src->unkE.u;
+    v10 = src->unk10;
+    dst->unk78 = &engData_80182418;
+    dst->blkDC.f.unkDC.val = v10;
+
+    {
+        u16 *pc;
+        pc = &aD801270C4_u;
+        dst->unk36 = *pc;
+        count = *(volatile u16 *)pc + 1;
+        *pc = count;
+        if (count == 0) {
+            *pc = 1;
+        }
+    }
+
+    if (a2 != 0) {
+        dst->unk64 = a2;
+        dst->unk68 = 0;
+    } else {
+        dst->unk64 = 0;
+        dst->unk68 = src;
+    }
+
+    src->unkA.u |= 0x8000;
+    dst->unk2 = 0;
+    d = D_801274E4;
+    *d &= 0xFFFE;
+    (*(void (**)(void *))(D_8011DB08 + dst->unk0 * 4))(dst);
+
+    if (*d & 1) {
+        s32 a1v;
+        obj = dst->unk20.h;
+        if (obj != 0) {
+            s32 t = obj->unk0.u;
+            if (t != 1) {
+                if (t != 2) {
+                    goto done;
+                }
+                a1v = 0x38;
+            } else {
+                a1v = 0x84;
+            }
+            guess_ZeroMemory(obj, a1v);
+        done:;
+        }
+        guess_ZeroMemory(dst, 0x10C);
+        src->unkA.u &= 0x7FFF;
+        return 0;
+    }
+
+    if (dst->unk64 == 0) {
+        RenderHead *o = dst->unk20.h;
+        if (o == 0) {
+            return (s32)dst;
+        }
+        if (o->unk0.u == 1) {
+            s16 c = src->unkC.s;
+            if (c != 0x7FFF) {
+                o->unk10.w.unk12.s = c;
+            }
+        }
+    }
+    if (dst->unk20.val != 0) {
+        dst->unk20.h->unk8.w.unk8.u = dst->unk4.i.hi.u + dst->unk50.w.unk50;
+        dst->unk20.h->unk8.w.unkA.u = dst->unk8.i.hi.u + dst->unk50.w.unk52;
+        dst->unk20.h->unk8.w.unkC.u = dst->unkC.i.hi.u + dst->unk50.w.unk54;
+    }
+    return (s32)dst;
+}

@@ -47,7 +47,7 @@ s32 func_80171990(Unkstruct_80126B58 *a0);
 void func_80170B90(Unkstruct_80126B58 *a0);
 void func_801719A4(Unkstruct_80126B58 *a0, int a1);
 
-#include "../shared/ov/func_80171B4C__tc692912b.h"
+#include "../shared/ov/func_80171B4C.h"
 
 
 // @class: regalloc-order

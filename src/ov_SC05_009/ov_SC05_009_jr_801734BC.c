@@ -19,7 +19,7 @@ extern s32 guess_TestGameFlag(s32);
 extern u16 D_801270C0;
 extern s16 D_80126B36;
 
-#include "../shared/ov/func_801734BC__t834cdd6a.h"
+#include "../shared/ov/func_801734BC.h"
 
 #define SHARED_FN func_80173544
 #include "../shared/ov/cls_1242f52b8ab0.h"
@@ -304,7 +304,7 @@ extern s16 D_80126B36;
 
 #include "../shared/ov/func_80175150.h"
 
-#include "../shared/ov/func_80175184__80d3516a.h"
+#include "../shared/ov/func_80175184.h"
 
 
 #include "../shared/ov/func_801751D8.h"
@@ -313,7 +313,7 @@ extern s16 D_80126B36;
 // @class: struct
 // @unstuck(P36): none — MATCH (fn-ptr table indexed by D_80078EC0-1; param preserved in $s0 across 1st call)
 
-#include "../shared/ov/func_80175218__dcb59088.h"
+#include "../shared/ov/func_80175218.h"
 
 #include "../shared/ov/func_80175268__2b45bc2a.h"
 
@@ -332,7 +332,7 @@ extern s16 D_80126B36;
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (37 ins, relocation-masked proxy)
 
-#include "../shared/ov/func_801754A8__ea8ccee4.h"
+#include "../shared/ov/func_801754A8.h"
 
 #include "../shared/ov/func_8017553C__641242df.h"
 
@@ -624,7 +624,7 @@ void guess_ShowEneLabelAndValue(u16 *arg0) {
 // @class: regalloc-order
 // @stuck: sll $v0,$s1,2 must be recomputed AFTER the call (target nops the delay slot)
 
-#include "../shared/ov/func_80178840__9f65edc8.h"
+#include "../shared/ov/func_80178840.h"
 
 
 #include "../shared/ov/func_801788B8.h"

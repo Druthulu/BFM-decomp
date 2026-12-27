@@ -1,0 +1,74 @@
+/* func_8013B274: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
+void func_8013B274(P_TAG *a0, s32 a1, DVECTOR *a2)
+{
+    POLY_FT4 *p;
+    Unkstruct_8013B274 L;
+    s16 sa;
+    s32 quot;
+    s16 ang;
+
+    p = (POLY_FT4 *)((u8 *)func_80010A08(0x28));
+    setlen(p, 9);
+    p->code = 0x2C;
+    p->r0 = 0x80;
+    p->g0 = 0x80;
+    p->b0 = 0x80;
+    p->tpage = 0x37;
+    p->clut = 0x6FD6;
+    p->u0 = 0xE0;
+    p->v0 = 0;
+    p->u1 = 0xEF;
+    p->v1 = 0;
+    p->u2 = 0xE0;
+    p->v2 = 0xF;
+    p->u3 = 0xEF;
+    p->v3 = 0xF;
+
+    sa = (s16)a1;
+    if (sa == 0) {
+        L.unk0 = 0;
+    } else {
+        quot = ((s32)sa << 12) / a2->vx;
+        ang = (s16)quot;
+        if (!(engData_8017F352 < ang)) goto outer_else;
+        if (!(ang < engData_8017F358)) goto inner_else;
+        if (ang < engData_8017F354) { L.unk0 = engData_8017F354; goto done; }
+        if (engData_8017F356 < ang) { L.unk0 = engData_8017F356; goto done; }
+        L.unk0 = quot;
+        goto done;
+    outer_else:
+        if (ang < engData_8017F350) { L.unk0 = engData_8017F350; goto done; }
+        L.unk0 = quot;
+        goto done;
+    inner_else:
+        if (engData_8017F35A < ang) { L.unk0 = engData_8017F35A; goto done; }
+        L.unk0 = quot;
+    done: ;
+    }
+    L.unk2 = D_800D45F6;
+
+    gte_ldv0(((s32 *)&L)); gte_rtv0tr();
+    gte_stlvnl((u8 *)((s32 *)&L) + 8);
+
+    if (a2->vy > 0)
+        L.unkC -= 1;
+    else
+        L.unkC += 2;
+
+    L.unk0 = 9;
+    L.unk2 = 9;
+    gte_ldv0(((s32 *)&L)); gte_rtv0();
+    gte_stlvnl((u8 *)((s32 *)&L) + 0x18);
+
+    p->x0 = L.unk8;
+    p->y0 = L.unkC;
+    { s16 *q = &p->x1; *q = *(volatile s32 *)((u8 *)((s32 *)&L) + 8) + L.unk18; }
+    { s16 *q = &p->y1; *q = *(volatile s32 *)((u8 *)((s32 *)&L) + 0xC); }
+    p->x2 = *(volatile s32 *)((u8 *)((s32 *)&L) + 8);
+    { s16 *q = &p->y2; *q = *(volatile s32 *)((u8 *)((s32 *)&L) + 0xC) + L.unk1C; }
+    { s16 *q = &p->x3; *q = *(volatile s32 *)((u8 *)((s32 *)&L) + 8) + *(volatile s32 *)((u8 *)((s32 *)&L) + 0x18); }
+    p->y3 = *(volatile s32 *)((u8 *)((s32 *)&L) + 0xC) + *(volatile s32 *)((u8 *)((s32 *)&L) + 0x1C);
+
+    setaddr(p, a0->addr);
+    a0->addr = (u32)p;
+}

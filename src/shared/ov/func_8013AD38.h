@@ -1,0 +1,29 @@
+/* func_8013AD38: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
+void func_8013AD38(DVECTOR *flag, s32 a1, DVECTOR *out2, s8 *out3)
+{
+
+    u8 *tbl;
+    s16 vec[4];
+    s32 res[3];
+    s32 i;
+
+    tbl = engData_8017F314;
+    if (((s16)a1) < 0xC00) {
+        tbl = engData_8017F2D8;
+    }
+
+    for (i = 0; i < 30; i++) {
+        vec[0] = D_800D45F4[2 * i]     + (((D_800D466C[2 * i]     - D_800D45F4[2 * i])     * ((s16)a1)) >> 12);
+        vec[1] = D_800D45F4[2 * i + 1] + (((D_800D466C[2 * i + 1] - D_800D45F4[2 * i + 1]) * ((s16)a1)) >> 12);
+        gte_ldv0(vec);
+        gte_rtv0tr();
+        gte_stlvnl(res);
+        out2[i].vx = res[0];
+        out2[i].vy = res[1];
+        if (flag->vx < 0) out3[2 * i]     = -tbl[2 * i];     else out3[2 * i]     = tbl[2 * i];
+        if (flag->vy < 0) out3[2 * i + 1] = -tbl[2 * i + 1]; else out3[2 * i + 1] = tbl[2 * i + 1];
+    }
+    out2[i] = out2[0];
+    if (flag->vx < 0) out3[2 * i]     = -tbl[0]; else out3[2 * i]     = tbl[0];
+    if (flag->vy < 0) out3[2 * i + 1] = -tbl[1]; else out3[2 * i + 1] = tbl[1];
+}

@@ -170,61 +170,9 @@ s32 func_801289F0(void) {
     return guess_RequestResourceLoad(0, 0, &D_800AECB8, D_801C7200, 0);
 }
 
-void func_80128A28(void) {
+#include "../shared/ov/func_80128A28.h"
 
-    s16 temp_v0;
-
-    switch (D_800B99F6) {                           /* irregular */
-    case 1:
-        engData_8017EBDC();
-        /* fallthrough */
-    case 0:
-        func_80011C10();
-        return;
-    case 2:
-        temp_v0 = engData_8017EBE0();
-        if (temp_v0 != 0) {
-            if (temp_v0 < 0) {
-                func_80011B7C(0);
-                D_800B9A00 = 1;
-                return;
-            }
-            func_80010DE0();
-        } else {
-            return;
-        }
-        break;
-    }
-}
-
-void func_80128AF4(void) {
-
-    switch (D_800B99F6) {                           /* irregular */
-    case 0:
-        engData_801A43D8 = func_8002AF08();
-        func_80011C10();
-        return;
-    case 1:
-        engData_8017EBE8();
-        func_80011C10();
-        return;
-    case 2:
-        if ((engData_8017EBEC() << 0x10) != 0) {
-            if (engData_801A43D8 == 1) {
-                if (func_800CFBE8() != 0) {
-                    func_800CFBBC();
-                    func_80011B7C(0x13);
-                } else {
-                    func_80011B7C(4);
-                }
-            } else {
-                func_80010DE0();
-            }
-            func_8002AEF8();
-        }
-        return;
-    }
-}
+#include "../shared/ov/func_80128AF4.h"
 
 
 #include "../shared/ov/func_80128C14.h"
@@ -265,11 +213,7 @@ s32 func_80128CFC(s32 arg0) {
 
 
 
-void func_80128FAC(u16 *arg0) {
-
-    func_8001534C(4, &engData_801A3238, 0x80, 0x90, 0, 0);
-    func_800153CC(5, *arg0, 0xA8, 0x90, 0x40, 0);
-}
+#include "../shared/ov/func_80128FAC.h"
 
 
 #include "../shared/ov/func_80129010.h"
@@ -585,7 +529,7 @@ u8 *arg2;
 
 #include "../shared/ov/func_8012A988.h"
 
-#include "../shared/ov/func_8012AAAC__t6631232b.h"
+#include "../shared/ov/func_8012AAAC.h"
 
 void func_8012ACA0(void *arg0) {
 
@@ -606,7 +550,7 @@ void func_8012ACA0(void *arg0) {
       /* 8-byte element, cmd @ +4 */
     /* list ptr @ +0x90 */
 
-#include "../shared/ov/func_8012ACE0__t7ff3c5c3.h"
+#include "../shared/ov/func_8012ACE0.h"
 
 #include "../shared/ov/func_8012AD44.h"
 
@@ -810,102 +754,7 @@ void func_8012ACA0(void *arg0) {
 //   schedules store-before-sll, no extra `move`). count is s16 so `count==0` -> `sll 16;bnez`.
 //   else-block obj must be a BLOCK-LOCAL (gcc then picks $a1, not the shared if-branch $a0).
 
-s32 func_8012C890(s32 a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2) {
-
-    extern s16 D_801270C4[];
-    u8 *src = (u8 *)a0;
-    u8 *dst = (u8 *)a1;
-    u16 *d;
-    s16 count;
-    u16 v2, v4;
-    s32 v10;
-    void *obj;
-
-    ((Unkstruct_8012C890_3 *)dst)->unk0  = ((Unkstruct_8012C890_4 *)src)->unk6.u;
-    v2 = ((Unkstruct_8012C890_4 *)src)->unk0.u;
-    ((Unkstruct_8012C890_3 *)dst)->unk4.i.hi.u  = v2;
-    ((Unkstruct_8012C890_3 *)dst)->unk88 = v2;
-    v2 = ((Unkstruct_8012C890_4 *)src)->unk2.u;
-    ((Unkstruct_8012C890_3 *)dst)->unk8.i.hi.u  = v2;
-    ((Unkstruct_8012C890_3 *)dst)->unk8A = v2;
-    v4 = ((Unkstruct_8012C890_4 *)src)->unk4.u;
-    ((Unkstruct_8012C890_3 *)dst)->unkC.i.lo  = 0;
-    ((Unkstruct_8012C890_3 *)dst)->unk8.i.lo  = 0;
-    ((Unkstruct_8012C890_3 *)dst)->unk4.i.lo  = 0;
-    ((Unkstruct_8012C890_3 *)dst)->unkC.i.hi.u  = v4;
-    ((Unkstruct_8012C890_3 *)dst)->unk8C = v4;
-    ((Unkstruct_8012C890_3 *)dst)->unk70 = ((Unkstruct_8012C890_4 *)src)->unk8.u;
-    ((Unkstruct_8012C890_3 *)dst)->unk72 = ((Unkstruct_8012C890_4 *)src)->unkA.u & 0xF7FF;
-    ((Unkstruct_8012C890_3 *)dst)->unkFC.h = ((Unkstruct_8012C890_4 *)src)->unkE.u;
-    v10 = ((Unkstruct_8012C890_4 *)src)->unk10;
-    ((Unkstruct_8012C890_3 *)dst)->unk78 = (s32)&engData_80182418;
-    ((Unkstruct_8012C890_3 *)dst)->blkDC.f.unkDC.val = v10;
-
-    {
-        u16 *pc;
-        pc = &(D_801270C4[0]);
-        ((Unkstruct_8012C890_3 *)dst)->unk36 = *(u16 *)pc;
-        count = *(volatile u16 *)pc + 1;
-        *pc = count;
-        if (count == 0) {
-            *pc = 1;
-        }
-    }
-
-    if (a2 != 0) {
-        ((Unkstruct_8012C890_3 *)dst)->unk64 = a2;
-        ((Unkstruct_8012C890_3 *)dst)->unk68 = 0;
-    } else {
-        ((Unkstruct_8012C890_3 *)dst)->unk64 = 0;
-        ((Unkstruct_8012C890_3 *)dst)->unk68 = (s32)src;
-    }
-
-    ((Unkstruct_8012C890_4 *)src)->unkA.u |= 0x8000;
-    ((Unkstruct_8012C890_3 *)dst)->unk2 = 0;
-    d = D_801274E4;
-    *d &= 0xFFFE;
-    (*(void (**)(void *))(D_8011DB08 + ((Unkstruct_8012C890_3 *)dst)->unk0 * 4))(dst);
-
-    if (*d & 1) {
-        s32 a1v;
-        obj = CAST_SIGN(void *, dst, 0x20);
-        if (obj != 0) {
-            s32 t = ((RenderHead *)obj)->unk0.u;
-            if (t != 1) {
-                if (t != 2) {
-                    goto done;
-                }
-                a1v = 0x38;
-            } else {
-                a1v = 0x84;
-            }
-            guess_ZeroMemory(obj, a1v);
-        done:;
-        }
-        guess_ZeroMemory(dst, 0x10C);
-        ((Unkstruct_8012C890_4 *)src)->unkA.u &= 0x7FFF;
-        return 0;
-    }
-
-    if (((Unkstruct_8012C890_3 *)dst)->unk64 == 0) {
-        void *o = CAST_SIGN(void *, dst, 0x20);
-        if (o == 0) {
-            return (s32)dst;
-        }
-        if (((RenderHead *)o)->unk0.u == 1) {
-            s16 c = ((Unkstruct_8012C890_4 *)src)->unkC.s;
-            if (c != 0x7FFF) {
-                ((RenderHead *)o)->unk10.w.unk12.s = c;
-            }
-        }
-    }
-    if (((Unkstruct_8012C890_3 *)dst)->unk20.val != 0) {
-        ((RenderHead *)*(s32 *)(dst + 0x20))->unk8.w.unk8.u = ((Unkstruct_8012C890_3 *)dst)->unk4.i.hi.u + ((Unkstruct_8012C890_3 *)dst)->unk50.w.unk50;
-        ((RenderHead *)*(s32 *)(dst + 0x20))->unk8.w.unkA.u = ((Unkstruct_8012C890_3 *)dst)->unk8.i.hi.u + ((Unkstruct_8012C890_3 *)dst)->unk50.w.unk52;
-        ((RenderHead *)*(s32 *)(dst + 0x20))->unk8.w.unkC.u = ((Unkstruct_8012C890_3 *)dst)->unkC.i.hi.u + ((Unkstruct_8012C890_3 *)dst)->unk50.w.unk54;
-    }
-    return (s32)dst;
-}
+#include "../shared/ov/func_8012C890.h"
 
 
 #include "../shared/ov/func_8012CAE4.h"
@@ -973,36 +822,13 @@ s32 func_8012C890(s32 a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2) {
 
 
 
-int func_8012D664(int arg0, int arg1, int arg2)
-{
-    extern s32 func_800132BC(s32 a0, s32 a1);
-
-    u16 s[3];
-    int ret;
-    int t;
-
-    s[0] = (*(unsigned short *)&guess_g_PlayerPosX);
-    s[1] = (*(unsigned short *)&guess_g_PlayerPosY) - 0x40;
-    s[2] = (*(unsigned short *)&guess_g_PlayerPosZ);
-    ret = ((int (*)())func_800132BC)(arg0, s);
-    t = arg1 + 0x20;
-    if (ret < t * t) {
-        guess_SetPlayerHit(1, 1, 0, arg2, arg0, &engData_8017EF44);
-        return 1;
-    }
-    return 0;
-}
+#include "../shared/ov/func_8012D664.h"
 
 
 #include "../shared/ov/func_8012D714.h"
 
 /* $v0 at exit: result of guess_SetPlayerHit; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x40, ov_SC02_037 objdump */
-s32 func_8012DB84(void)
-{
-
-    func_8014C978();
-    guess_SetPlayerHit(1, 0xC001, 0, 0x3E8, &engData_8017EF4C, &engData_8017EF54);
-}
+#include "../shared/ov/func_8012DB84.h"
 
 
 #include "../shared/ov/func_8012DBD0.h"
@@ -1016,27 +842,7 @@ s32 func_8012DB84(void)
 
 
 
-s32 func_8012DDA4()
-{
-
-    extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
-    extern Unkstruct_801202A0 * engData_801A43FC;
-    extern Unkstruct_801202A0 * engData_801A43F8;
-
-    Unkstruct_801202A0 *p;
-    Unkstruct_801202A0 *end = ((Unkstruct_801202A0 *)&guess_g_BoxHitCenterX);
-
-    while (engData_801A43FC != end) {
-        p = engData_801A43FC;
-        if (p->unk0 != 0 && p != engData_801A43F8) {
-            engData_801A43FC = p + 1;
-            return p;
-        }
-        engData_801A43FC++;
-    }
-    engData_801A43FC = 0;
-    return 0;
-}
+#include "../shared/ov/func_8012DDA4.h"
 
 
 
@@ -1045,31 +851,7 @@ s32 func_8012DDA4()
 // @unstuck(P36): none — MATCH (35/35 ins, relocation-masked)
 
 
-s32 func_8012DE2C(s32 a0) {
-
-    extern u8 * engData_801A43FC;
-    extern u8 * engData_801A43F8;
-
-    u8 *base;
-    u8 *end;
-    u8 *p;
-
-    base = guess_g_ObjectTable;
-    end = base + 0x6480;
-    engData_801A43FC = base;
-    engData_801A43F8 = ((u8 *)a0);
-
-    while (engData_801A43FC != end) {
-        p = engData_801A43FC;
-        if (*(u16 *)p != 0 && p != ((u8 *)a0)) {
-            engData_801A43FC = p + 0x10C;
-            return p;
-        }
-        engData_801A43FC += 0x10C;
-    }
-    engData_801A43FC = 0;
-    return 0;
-}
+#include "../shared/ov/func_8012DE2C.h"
 
 
 #include "../shared/ov/func_8012DEB8.h"
@@ -1111,120 +893,7 @@ s32 func_8012DE2C(s32 a0) {
 
 
 
-/* func_8012E364 (ov_SC01_077_jr_8012ACE0) — MATCH, 67/67 ins, 0 mismatched (reloc-masked).
- *
- * Verified:
- *   python3 tools/match_one.py func_8012E364 --c scratch:near6/wave23/func_8012E364.c \
- *       --asm-subdir asm/ov_SC01_077/nonmatchings/ov_SC01_077_jr_8012ACE0
- *   -> MATCH (67 ins)  func_8012E364
- *
- * Symbols: sig_hints listed no callees and no data decls for this fn, so the three externs below
- * are derived from the asm's %hi/%lo pairs:
- *   D_80126CE0  -> `lh`  (0x8012E370)  => s16
- *   engData_801A43F0  -> `lw`/`sw`           => s32
- *   engData_801A43F4  -> `lw`/`sw`           => s32
- * D_80126CE0 is already declared `extern s16 D_80126CE0;` inside ov_SC03_099_jr_8016AB6C.c etc.,
- * so the s16 typing is consistent with the rest of the tree.
- *
- * ---------------------------------------------------------------------------------------------
- * HOW THE LAST 7 SLOTS CAME OFF (wave22 plateaued here at closeness 7; that header's
- * "genuine regalloc hard tail / not C-expressible" verdict was WRONG on both clusters).
- *
- * CLUSTER B - idx 59-62 (`nop`/`negu $v1,$v1` vs `addu $v0,$v1,$zero`/`negu $v0,$v0`): 7 -> 3.
- *   NOT a delay-slot (dbr) residual at all. `mips.md:1526 abssi2` is a 3-instruction `multi`
- *   template that emits its OWN branch AND fills its OWN slot:
- *       REGNO(op0) == REGNO(op1):  "bgez %1,1f%#\n\tsubu %0,%z2,%0\n1:"     (slot -> maspsx nop)
- *       REGNO(op0) != REGNO(op1):  "%(bgez %1,1f\n\tmove %0,%1\n\tsubu %0,%z2,%0\n1:%)"
- *   The target IS the second form (`.set noreorder` + `move` in the slot). So the whole residual
- *   was one question: does the abs DEST get a different hard reg from its SOURCE?
- *   Two edits, both required:
- *     (a) spell the abs as `__builtin_abs(v)` so a real `(abs:SI ...)` insn exists. A hand-rolled
- *         `d = v; if (d<0) d = -d;` is equivalent (cse folds it to the same abs insn - the wave22
- *         draft was ALREADY going through abssi2, it just hit the dest==src arm), but a
- *         `(v<0) ? -v : v` ternary does NOT fold here: 68 ins, 19 off.
- *     (b) PIN the abs result to $2. Unpinned, local-alloc's combine_regs (K8) ties the abs dest
- *         into its dying input `v` -> REGNO(op0)==REGNO(op1) -> the nop form. Measured: the same
- *         file with `s32 d;` instead of the pin is 5 off; with the pin, 3 off.
- *   (Rejected on measurement: `d = v; asm("" :: "r"(v))` dead-read to break the tie = 68 ins/13;
- *    RC-12 `$0`-add opaque copy = 9; pinning d to $3 = 5.)
- *
- * CLUSTER A - idx 43-45 (the engData_801A43F4 load vs the 0x20($a2) load, swapped): 3 -> MATCH.
- *   Pure sched1 rank, and it IS steerable (sched.md S2, the birthing boost). The `.i.sched` dump
- *   of the wave22 draft says it outright:
- *       ;; insn[ 104]: priority = 1     (prev = engData_801A43F4)
- *       ;; insn[ 107]: priority = 1     (a    = *(arg0+0x20))
- *       ;; ready list at T-17: 107 (1) 104 (7f000001), now 104 107
- *   Equal base priority, but 104 carries the `adjust_priority`/`birthing_insn_p` boost
- *   (sched.c:2506/2469 - `reg_n_sets[dest] == 1`) and 107 does NOT, because wave22 reused ONE
- *   variable `a` for four roles (hint value, division result, both tail entity loads) -> 4 sets.
- *   Backward scheduling means picked-first = placed-LAST, so the boosted 104 got pushed BELOW 107.
- *   Fix: give each tail entity load its own single-set local (`e1`, `e2`). Now both loads are
- *   boosted, the rank falls through to `rank_for_schedule`'s LUID tie-break (sched.c:2427,
- *   "highest LUID first" = ascending source order forward) and the two loads come out in
- *   statement order = the target order.
- *   NB the wave22 header's claim "splitting `a` regresses 2 slots" only applies to splitting the
- *   FIRST two roles (hint value / division result) - those must stay one multi-set cross-block
- *   variable. Splitting only the TAIL roles is what pays.
- *
- * LOAD-BEARING constructs (do not "simplify"):
- *  1. `spd` - a local holding 0x1000 SET BEFORE the if/else chain, so the constant lives in a
- *     pseudo across the branch: `addiu $a3,$zero,0x1000` in the `blez` slot at 0x8012E3DC and the
- *     `sw $a3` / `addu $v1,$v1,$a3` forms at L8012E410.
- *  2. `a` reused for the D_80126CE0 value AND the division result (multi-set, cross-block) - that
- *     is what puts the quotient in $a0 (`subu $a0,$v0,$v1`) instead of coalescing into $v0.
- *  3. `flags` pinned to $2 (dropping it = 13 off) and `prev` pinned to $5 (dropping it = 6 off).
- *  4. `d` pinned to $2 - see CLUSTER B(b).
- *  5. `e1`/`e2` must be SEPARATE single-set locals - see CLUSTER A.
- *  The `arg0` $6 pin is NOT load-bearing any more (verified: still MATCH without it); it is kept
- *  because it costs nothing and documents the target's `addu $a2,$a0,$zero`.
- */
-
-void func_8012E364(s32 arg0_)
-{
-
-    extern s16 D_80126CE0;
-    s32 arg0;
-    s32 prev;
-    u16 flags;
-    s32 a;
-    s32 diff;
-    s32 v;
-    s16 d;
-    s32 spd;
-    s32 e1;
-    s32 e2;
-
-    arg0 = arg0_;
-    CAST_ALIAS(s16, arg0, 0x5C) = 0;
-    a = D_80126CE0;
-    if (a == 0) {
-        engData_801A43F0 = 0x1000;
-        engData_801A43F4 = 0x1000;
-    }
-    a = ((0x90 - a) << 12) / 0x90;
-    ((Unkstruct_801202A0 *)arg0)->unk1C += 1;
-    spd = 0x1000;
-
-    diff = engData_801A43F0 - a;
-    if (diff > 0) {
-        engData_801A43F0 -= diff >> 2;
-    } else if (diff < 0) {
-        engData_801A43F0 += (-diff) / 4;
-    }
-
-    prev = engData_801A43F4;
-    e1 = ((Unkstruct_801202A0 *)arg0)->unk20.val;
-    v = engData_801A43F0 - prev + spd;
-    engData_801A43F4 = spd;
-    flags = ((RenderHead *)e1)->unk2C.u;
-    engData_801A43F0 = v;
-    ((RenderHead *)e1)->unk2C.u = flags | 0x10;
-    e2 = ((Unkstruct_801202A0 *)arg0)->unk20.val;
-    d = abs(v);
-    ((RenderHead *)e2)->unk18.w.unk1C.s = d;
-    ((RenderHead *)e2)->unk18.w.unk18.s = d;
-    *(s16 *)(((Unkstruct_801202A0 *)arg0)->unk20.val + 0x1A) = 0x1000;
-}
+#include "../shared/ov/func_8012E364.h"
 
 
 #include "../shared/ov/func_8012E470.h"
@@ -1269,35 +938,7 @@ void func_8012E364(s32 arg0_)
 // @class: other
 // @unstuck(P36): none — MATCH (branch-polarity invert: `0x78 != 0` puts compute block as fall-through)
 
-void func_8012E9C0(int param_1)
-{
-
-    int iVar1;
-
-    if (((Unkstruct_801202A0 *)param_1)->unk5C.h.unk60 != 0) {
-        if (*(unsigned char *)(param_1 + 0x5e) == 0x1d) {
-            ((Unkstruct_801202A0 *)param_1)->unk7C.w.unk82 = 0;
-            ((Unkstruct_801202A0 *)param_1)->unk7C.w.unk7C = *(unsigned short *)(param_1 + 6);
-            ((Unkstruct_801202A0 *)param_1)->unk7C.w.unk7E = *(unsigned short *)(param_1 + 0xa);
-            ((Unkstruct_801202A0 *)param_1)->unk7C.w.unk80 = *(unsigned short *)(param_1 + 0xe);
-        }
-        if (((Unkstruct_801202A0 *)param_1)->unk78 != 0) {
-            iVar1 = ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk60 *
-                        *(short *)((u8 *)((Unkstruct_801202A0 *)param_1)->unk78 + 0x30) >> 0xc;
-            if (iVar1 < 1) {
-                iVar1 = 1;
-            }
-        } else {
-            iVar1 = ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk60;
-        }
-        func_8016AA50(param_1, iVar1);
-        if ((*(unsigned short *)(param_1 + 0x82) & 1) != 0) {
-            ((void (*)(int))guess_RespawnSmallObjectType1E)(param_1);
-            guess_StartPadVibration(&engData_8017EF5C);
-        }
-    }
-    return;
-}
+#include "../shared/ov/func_8012E9C0.h"
 
 
 #include "../shared/ov/func_8012EA90.h"
@@ -1382,15 +1023,7 @@ void func_8012E9C0(int param_1)
 // @class: plumbing
 // @unstuck(P36): none — MATCH (pending gate)
 
-void func_8012F828(int param_1)
-{
-
-    *(unsigned char *)(param_1 + 0xC1) = 4;
-    if (*(unsigned int *)(param_1 + 0xB4) & 8) {
-        func_80131170(param_1, engData_8017EF78, 0xB);
-    }
-    KR_AS(s32, guess_CallActorEventHandler)(param_1, 9);
-}
+#include "../shared/ov/func_8012F828.h"
 
 
 #include "../shared/ov/func_8012F87C.h"
@@ -1400,15 +1033,7 @@ void func_8012F828(int param_1)
 // @class: plumbing
 // @unstuck(P36): none — MATCH (pending gate)
 
-void func_8012F8C8(int param_1)
-{
-
-    *(unsigned char *)(param_1 + 0xC1) = 7;
-    if (*(unsigned int *)(param_1 + 0xB4) & 128) {
-        func_80131170(param_1, engData_8017EF84, 0xB);
-    }
-    KR_AS(s32, guess_CallActorEventHandler)(param_1, 22);
-}
+#include "../shared/ov/func_8012F8C8.h"
 
 
 #include "../shared/ov/func_8012F91C.h"
@@ -1443,38 +1068,7 @@ void func_8012F8C8(int param_1)
 //   re-derive the CALLEE ARITY from the asm — a spurious extra register arg that is live across the call is what
 //   blocks reorg from sharing a downstream constant into a branch delay slot.)
 
-void func_8012FCC4(int param_1) {
-
-    int v1 = ((Unkstruct_801202A0 *)param_1)->unkC4;
-    ((Unkstruct_801202A0 *)param_1)->unkC1 = 8;
-    if (v1 & 2) {
-        ((Unkstruct_801202A0 *)param_1)->unkC1 = 1;
-        KR_AS(s32, guess_CallActorEventHandler)(param_1, 3);
-        return;
-    }
-    if (v1 & 1) {
-        ((void (*)(int, int))func_80131E00)(param_1, 1);
-        return;
-    }
-    if (((Unkstruct_801202A0 *)param_1)->unkB4 & 0x100) {
-        ((void (*)(int))func_80131B14)(param_1);
-        if (((Unkstruct_801202A0 *)param_1)->unk76 <= 0) {
-            ((void (*)(int, int))func_80131E00)(param_1, 0xC);
-            return;
-        }
-        if (guess_StartActorSequenceById(param_1, 4) != 0) {
-            ((Unkstruct_801202A0 *)param_1)->unkC2 = 0;
-        } else {
-            ((Unkstruct_801202A0 *)param_1)->unk98 = 0;
-            ((Unkstruct_801202A0 *)param_1)->unkC2 = 1;
-        }
-        ((void (*)(int, void *))guess_SetLocalVelocity)(param_1, &engData_8017EF90);
-        ((Unkstruct_801202A0 *)param_1)->unk1C = 0;
-        KR_AS(s32, guess_CallActorEventHandler)(param_1, 0x1C);
-        return;
-    }
-    KR_AS(s32, guess_CallActorEventHandler)(param_1, 0x1C);
-}
+#include "../shared/ov/func_8012FCC4.h"
 
 
 #include "../shared/ov/func_8012FDA8.h"
@@ -1559,148 +1153,11 @@ void func_8012FCC4(int param_1) {
 
 
 
-void func_80130D0C(Unkstruct_801202A0 *a0) {
-
-    engData_8017EF98[a0->unkC1]();
-}
+#include "../shared/ov/func_80130D0C.h"
 
 extern u16 g_PlayerHp;
 
-void func_80130D48(Unkstruct_801202A0 *arg0)
-{
-    s16 *tbl;
-    u8 *p = &guess_g_PlayerRecord;
-    s32 val;
-    s32 i;
-    s32 j;
-    s32 r;
-    s32 ret;
-
-    val = guess_LookupIdValue(arg0->unkBC, 0x15);
-    if (val == 0) {
-        return;
-    }
-
-    if ((u8)arg0->unk5C.h.unk5E == 0xB) {
-        ret = guess_SpawnActor(0x33, 0, arg0);
-    } else {
-        switch (val & 0xFFFF0000) {
-        case 0x10000: {
-            u32 x = g_PlayerHp;
-            u32 y = g_PlayerHpMax;
-            u32 b;
-            u32 a;
-
-            val = 0;
-            if (x == y) {
-                val = 0xC;
-            } else if ((y >> 1) >= x) {
-                val = 3;
-            }
-
-            b = *(u16 *)(p + 0x40);
-            a = *(u16 *)(p + 0x3E);
-            if (b == a) {
-                val += 0x18;
-            } else if ((a >> 1) >= b) {
-                val += 6;
-            }
-            tbl = engData_8017F018 + val;
-
-            r = rand() % 100;
-            for (i = 0; i < 3; i++, tbl++) {
-                if (r < *tbl) {
-                    break;
-                }
-            }
-
-            val = 0;
-            switch (i) {
-            case 0:
-                tbl = engData_8017F078;
-                val = 0x31;
-                break;
-            case 1: {
-                s32 mx = *(u16 *)(p + 0x3A);
-                s32 cur = *(u16 *)(p + 0x3C);
-                if (((mx * 7) / 10) >= cur) {
-                    val = 4;
-                    if ((mx / 2) >= cur) {
-                        val = 8;
-                        if ((mx / 5) >= cur) {
-                            val = 0xC;
-                        }
-                    }
-                }
-                tbl = engData_8017F080 + val;
-                val = 0x32;
-                break;
-            }
-            case 2: {
-                s32 mx = *(u16 *)(p + 0x3E);
-                s32 cur = *(u16 *)(p + 0x40);
-                if (((mx * 7) / 10) >= cur) {
-                    val = 4;
-                    if ((mx / 2) >= cur) {
-                        val = 8;
-                        if ((mx / 5) >= cur) {
-                            val = 0xC;
-                        }
-                    }
-                }
-                tbl = engData_8017F0A0 + val;
-                val = 0x33;
-                break;
-            }
-            }
-
-            r = rand() % 100;
-            for (j = 0; j < 4; j++, tbl++) {
-                if (r < *tbl) {
-                    break;
-                }
-            }
-            ret = guess_SpawnActor(val, j, arg0);
-            break;
-        }
-        case 0x20000:
-            ret = guess_SpawnActor(0x33, 0, arg0);
-            break;
-        case 0x30000:
-            ret = guess_SpawnActor(0x31, 0, arg0);
-            break;
-        case 0x40000:
-            ret = guess_SpawnActor(0x32, 0, arg0);
-            break;
-        case 0x50000:
-            ret = guess_SpawnActor(0x33, 0, arg0);
-            break;
-        case 0x60000: {
-            s32 rr = rand() & 0xFF;
-            s32 id;
-            tbl = engData_8017EFE8;
-            while (rr >= *tbl) {
-                tbl += 3;
-            }
-            id = tbl[1];
-            if (*(u16 *)(p + 0x40) < 4U) {
-                id = 0x33;
-            }
-            ret = guess_SpawnActor(id, tbl[2], arg0);
-            break;
-        }
-        case 0x70000:
-            ret = guess_SpawnActor(0x27B, 0, arg0);
-            break;
-        default:
-            return;
-        }
-    }
-
-    if (ret != 0) {
-        ((Unkstruct_801202A0 *)ret)->unk8.i.hi.u -= 0x20;
-    }
-}
+#include "../shared/ov/func_80130D48.h"
 
 // @class: loop-guard
 // @unstuck(P36): none — MATCH (88 ins). Keys: duplicate the c!=0/c==0 bodies verbatim (gcc cross-jumps
@@ -1711,47 +1168,7 @@ void func_80130D48(Unkstruct_801202A0 *arg0)
 //   canonical (s32) [DEFINE macros], ((s32(*)())guess_PlayActorSound)() no-proto (compatible w/ later 1-arg DEFINE, 2-arg call).
 
 
-void func_80131170(Unkstruct_801202A0 *p, s32 b, s32 c) {
-
-    KR_AS(void, func_80131B14)();
-    p->unkC2 = 0;
-    p->unkC3 = 0;
-    p->unk98 = 0;
-    if (((u8 *)b) == 0) {
-        ((u8 *)b) = engData_8017EF6C;
-    }
-    guess_SetLocalVelocity((s32)((u8 *)p), (s32)((u8 *)b));
-    p->unk1C = 0;
-    if (c != 0) {
-        if (((s32(*)(s32, s32))guess_StartActorSequenceById)((s32)((u8 *)p), c) != 0) goto tail;
-        if (((s32(*)(s32, s32))guess_StartActorSequenceById)((s32)((u8 *)p), 0x24) != 0) goto tail;
-        p->unkC4 &= ~4;
-        if (((s32(*)(s32, s32))guess_StartActorSequenceById)((s32)((u8 *)p), 0x20) != 0) {
-            p->unkC4 |= 4;
-        } else {
-            p->unk98 = 0;
-        }
-    } else {
-        if (((s32(*)(s32, s32))guess_StartActorSequenceById)((s32)((u8 *)p), 0x24) != 0) goto tail;
-        p->unkC4 &= ~4;
-        if (((s32(*)(s32, s32))guess_StartActorSequenceById)((s32)((u8 *)p), 0x20) != 0) {
-            p->unkC4 |= 4;
-        } else {
-            p->unk98 = 0;
-        }
-    }
-tail:
-    if (p->unk76 > 0) {
-        return;
-    }
-    if (((s32(*)(s32))guess_DistSqToPlayer)((s32)((u8 *)p)) <= 0x8FFF) {
-        if (((s32(*)())guess_PlayActorSound)(((u8 *)p), 0x32) != 0) return;
-        ((s32(*)())guess_PlayActorSound)(((u8 *)p), 0x33);
-    } else {
-        if (((s32(*)())guess_PlayActorSound)(((u8 *)p), 0x33) != 0) return;
-        ((s32(*)())guess_PlayActorSound)(((u8 *)p), 0x32);
-    }
-}
+#include "../shared/ov/func_80131170.h"
 
 
 

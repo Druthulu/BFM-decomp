@@ -10,7 +10,7 @@ extern void *memcpy(void *, const void *, unsigned int);
       /* 8-byte element, cmd @ +4 */
     /* list ptr @ +0x90 */
 
-#include "../shared/ov/func_8012ACE0__t7b0c0681.h"
+#include "../shared/ov/func_8012ACE0.h"
 
 #include "../shared/ov/func_8012AD44.h"
 
@@ -158,7 +158,7 @@ extern void *memcpy(void *, const void *, unsigned int);
 
 extern s16 D_801270C4;
 
-#include "../shared/ov/func_8012C890__73f9080b.h"
+#include "../shared/ov/func_8012C890.h"
 
 
 #include "../shared/ov/func_8012CAE4.h"
@@ -211,13 +211,13 @@ extern s16 D_801270C4;
 
 
 
-#include "../shared/ov/func_8012D664__46ca4ffa.h"
+#include "../shared/ov/func_8012D664.h"
 
 
 
 #include "../shared/ov/func_8012D714.h"
 
-#include "../shared/ov/func_8012DB84__7e8c4bb6.h"
+#include "../shared/ov/func_8012DB84.h"
 
 
 #include "../shared/ov/func_8012DBD0.h"
@@ -228,25 +228,7 @@ extern s16 D_801270C4;
 
 
 
-s32 func_8012DDA4()
-{
-    extern Unkstruct_801202A0 * engData_801A43FC;
-    extern Unkstruct_801202A0 * engData_801A43F8;
-
-    Unkstruct_801202A0 *p;
-    Unkstruct_801202A0 *end = ((Unkstruct_801202A0 *)&guess_g_BoxHitCenterX);
-
-    while (engData_801A43FC != end) {
-        p = engData_801A43FC;
-        if (p->unk0 != 0 && p != engData_801A43F8) {
-            engData_801A43FC = p + 1;
-            return p;
-        }
-        engData_801A43FC++;
-    }
-    engData_801A43FC = 0;
-    return 0;
-}
+#include "../shared/ov/func_8012DDA4.h"
 
 
 
@@ -254,30 +236,7 @@ s32 func_8012DDA4()
 // @unstuck(P36): none — MATCH (35/35 ins, relocation-masked)
 
 
-s32 func_8012DE2C(s32 a0) {
-    extern u8 * engData_801A43FC;
-    extern u8 * engData_801A43F8;
-
-    u8 *base;
-    u8 *end;
-    u8 *p;
-
-    base = guess_g_ObjectTable;
-    end = base + 0x6480;
-    engData_801A43FC = base;
-    engData_801A43F8 = ((u8 *)a0);
-
-    while (engData_801A43FC != end) {
-        p = engData_801A43FC;
-        if (*(u16 *)p != 0 && p != ((u8 *)a0)) {
-            engData_801A43FC = p + 0x10C;
-            return p;
-        }
-        engData_801A43FC += 0x10C;
-    }
-    engData_801A43FC = 0;
-    return 0;
-}
+#include "../shared/ov/func_8012DE2C.h"
 
 
 
@@ -312,120 +271,7 @@ s32 func_8012DE2C(s32 a0) {
 #include "../shared/ov/func_8012E32C.h"
 
 
-/* func_8012E364 (ov_SC01_077_jr_8012ACE0) — MATCH, 67/67 ins, 0 mismatched (reloc-masked).
- *
- * Verified:
- *   python3 tools/match_one.py func_8012E364 --c scratch:near6/wave23/func_8012E364.c \
- *       --asm-subdir asm/ov_SC01_077/nonmatchings/ov_SC01_077_jr_8012ACE0
- *   -> MATCH (67 ins)  func_8012E364
- *
- * Symbols: sig_hints listed no callees and no data decls for this fn, so the three externs below
- * are derived from the asm's %hi/%lo pairs:
- *   D_80126CE0  -> `lh`  (0x8012E370)  => s16
- *   engData_801A43F0  -> `lw`/`sw`           => s32
- *   engData_801A43F4  -> `lw`/`sw`           => s32
- * D_80126CE0 is already declared `extern s16 D_80126CE0;` inside ov_SC03_099_jr_8016AB6C.c etc.,
- * so the s16 typing is consistent with the rest of the tree.
- *
- * ---------------------------------------------------------------------------------------------
- * HOW THE LAST 7 SLOTS CAME OFF (wave22 plateaued here at closeness 7; that header's
- * "genuine regalloc hard tail / not C-expressible" verdict was WRONG on both clusters).
- *
- * CLUSTER B - idx 59-62 (`nop`/`negu $v1,$v1` vs `addu $v0,$v1,$zero`/`negu $v0,$v0`): 7 -> 3.
- *   NOT a delay-slot (dbr) residual at all. `mips.md:1526 abssi2` is a 3-instruction `multi`
- *   template that emits its OWN branch AND fills its OWN slot:
- *       REGNO(op0) == REGNO(op1):  "bgez %1,1f%#\n\tsubu %0,%z2,%0\n1:"     (slot -> maspsx nop)
- *       REGNO(op0) != REGNO(op1):  "%(bgez %1,1f\n\tmove %0,%1\n\tsubu %0,%z2,%0\n1:%)"
- *   The target IS the second form (`.set noreorder` + `move` in the slot). So the whole residual
- *   was one question: does the abs DEST get a different hard reg from its SOURCE?
- *   Two edits, both required:
- *     (a) spell the abs as `__builtin_abs(v)` so a real `(abs:SI ...)` insn exists. A hand-rolled
- *         `d = v; if (d<0) d = -d;` is equivalent (cse folds it to the same abs insn - the wave22
- *         draft was ALREADY going through abssi2, it just hit the dest==src arm), but a
- *         `(v<0) ? -v : v` ternary does NOT fold here: 68 ins, 19 off.
- *     (b) PIN the abs result to $2. Unpinned, local-alloc's combine_regs (K8) ties the abs dest
- *         into its dying input `v` -> REGNO(op0)==REGNO(op1) -> the nop form. Measured: the same
- *         file with `s32 d;` instead of the pin is 5 off; with the pin, 3 off.
- *   (Rejected on measurement: `d = v; asm("" :: "r"(v))` dead-read to break the tie = 68 ins/13;
- *    RC-12 `$0`-add opaque copy = 9; pinning d to $3 = 5.)
- *
- * CLUSTER A - idx 43-45 (the engData_801A43F4 load vs the 0x20($a2) load, swapped): 3 -> MATCH.
- *   Pure sched1 rank, and it IS steerable (sched.md S2, the birthing boost). The `.i.sched` dump
- *   of the wave22 draft says it outright:
- *       ;; insn[ 104]: priority = 1     (prev = engData_801A43F4)
- *       ;; insn[ 107]: priority = 1     (a    = *(arg0+0x20))
- *       ;; ready list at T-17: 107 (1) 104 (7f000001), now 104 107
- *   Equal base priority, but 104 carries the `adjust_priority`/`birthing_insn_p` boost
- *   (sched.c:2506/2469 - `reg_n_sets[dest] == 1`) and 107 does NOT, because wave22 reused ONE
- *   variable `a` for four roles (hint value, division result, both tail entity loads) -> 4 sets.
- *   Backward scheduling means picked-first = placed-LAST, so the boosted 104 got pushed BELOW 107.
- *   Fix: give each tail entity load its own single-set local (`e1`, `e2`). Now both loads are
- *   boosted, the rank falls through to `rank_for_schedule`'s LUID tie-break (sched.c:2427,
- *   "highest LUID first" = ascending source order forward) and the two loads come out in
- *   statement order = the target order.
- *   NB the wave22 header's claim "splitting `a` regresses 2 slots" only applies to splitting the
- *   FIRST two roles (hint value / division result) - those must stay one multi-set cross-block
- *   variable. Splitting only the TAIL roles is what pays.
- *
- * LOAD-BEARING constructs (do not "simplify"):
- *  1. `spd` - a local holding 0x1000 SET BEFORE the if/else chain, so the constant lives in a
- *     pseudo across the branch: `addiu $a3,$zero,0x1000` in the `blez` slot at 0x8012E3DC and the
- *     `sw $a3` / `addu $v1,$v1,$a3` forms at L8012E410.
- *  2. `a` reused for the D_80126CE0 value AND the division result (multi-set, cross-block) - that
- *     is what puts the quotient in $a0 (`subu $a0,$v0,$v1`) instead of coalescing into $v0.
- *  3. `flags` pinned to $2 (dropping it = 13 off) and `prev` pinned to $5 (dropping it = 6 off).
- *  4. `d` pinned to $2 - see CLUSTER B(b).
- *  5. `e1`/`e2` must be SEPARATE single-set locals - see CLUSTER A.
- *  The `arg0` $6 pin is NOT load-bearing any more (verified: still MATCH without it); it is kept
- *  because it costs nothing and documents the target's `addu $a2,$a0,$zero`.
- */
-
-void func_8012E364(s32 arg0_)
-{
-
-    extern s16 D_80126CE0;
-    s32 arg0;
-    s32 prev;
-    u16 flags;
-    s32 a;
-    s32 diff;
-    s32 v;
-    s16 d;
-    s32 spd;
-    s32 e1;
-    s32 e2;
-
-    arg0 = arg0_;
-    CAST_ALIAS(s16, arg0, 0x5C) = 0;
-    a = D_80126CE0;
-    if (a == 0) {
-        engData_801A43F0 = 0x1000;
-        engData_801A43F4 = 0x1000;
-    }
-    a = ((0x90 - a) << 12) / 0x90;
-    ((Unkstruct_801202A0 *)arg0)->unk1C += 1;
-    spd = 0x1000;
-
-    diff = engData_801A43F0 - a;
-    if (diff > 0) {
-        engData_801A43F0 -= diff >> 2;
-    } else if (diff < 0) {
-        engData_801A43F0 += (-diff) / 4;
-    }
-
-    prev = engData_801A43F4;
-    e1 = ((Unkstruct_801202A0 *)arg0)->unk20.val;
-    v = engData_801A43F0 - prev + spd;
-    engData_801A43F4 = spd;
-    flags = ((RenderHead *)e1)->unk2C.u;
-    engData_801A43F0 = v;
-    ((RenderHead *)e1)->unk2C.u = flags | 0x10;
-    e2 = ((Unkstruct_801202A0 *)arg0)->unk20.val;
-    d = abs(v);
-    ((RenderHead *)e2)->unk18.w.unk1C.s = d;
-    ((RenderHead *)e2)->unk18.w.unk18.s = d;
-    *(s16 *)(((Unkstruct_801202A0 *)arg0)->unk20.val + 0x1A) = 0x1000;
-}
+#include "../shared/ov/func_8012E364.h"
 
 
 #include "../shared/ov/func_8012E470.h"
@@ -465,7 +311,7 @@ void func_8012E364(s32 arg0_)
 // @class: other
 // @unstuck(P36): none — MATCH (branch-polarity invert: `0x78 != 0` puts compute block as fall-through)
 
-#include "../shared/ov/func_8012E9C0__8974aa40.h"
+#include "../shared/ov/func_8012E9C0.h"
 
 
 
@@ -547,12 +393,12 @@ void func_8012E364(s32 arg0_)
 // @class: plumbing
 // @unstuck(P36): none — MATCH (pending gate)
 
-#include "../shared/ov/func_8012F828__ff091b76.h"
+#include "../shared/ov/func_8012F828.h"
 
 
 #include "../shared/ov/func_8012F87C.h"
 
-#include "../shared/ov/func_8012F8C8__9dff3451.h"
+#include "../shared/ov/func_8012F8C8.h"
 
 
 #include "../shared/ov/func_8012F91C.h"
@@ -582,7 +428,7 @@ void func_8012E364(s32 arg0_)
 //   blocks reorg from sharing a downstream constant into a branch delay slot.)
 
 
-#include "../shared/ov/func_8012FCC4__d6b9cb3f.h"
+#include "../shared/ov/func_8012FCC4.h"
 
 
 
@@ -642,7 +488,7 @@ void func_8012E364(s32 arg0_)
 
 #include "../shared/ov/func_80130C08.h"
 
-#include "../shared/ov/func_80130D0C__0ba44c04.h"
+#include "../shared/ov/func_80130D0C.h"
 
 
 
@@ -650,7 +496,7 @@ void func_8012E364(s32 arg0_)
 // @unstuck(P36): none — MATCH (266/266). Levers: pin pa=$s2 p=$s3, tbl=$s0 (NOT s1v — leave natural so switch-mask lands in $v1); tight-block pins for the table-addr temps `register s32 v1 __asm__("$3"); register s8 *bp __asm__("$2")` force offset=$v1/base=$v0 (else compute-into-dest $s0); inline offset `TABLE + s1v*2` (late) keeps the 2-sll delay-slot dup; 0x60000 reuses `tbl` (not a fresh `e`) so it stays $s0 and materializes after rand().
 extern u16 g_PlayerHp;
 
-#include "../shared/ov/func_80130D48__bbfb4341.h"
+#include "../shared/ov/func_80130D48.h"
 
 
 // @class: loop-guard
@@ -662,7 +508,7 @@ extern u16 g_PlayerHp;
 //   canonical (s32) [DEFINE macros], ((s32(*)())guess_PlayActorSound)() no-proto (compatible w/ later 1-arg DEFINE, 2-arg call).
 
 
-#include "../shared/ov/func_80131170__c0c3e6c3.h"
+#include "../shared/ov/func_80131170.h"
 
 
 
@@ -703,17 +549,7 @@ extern u16 g_PlayerHp;
 
 #include "../shared/ov/func_80131AC8.h"
 
-// @class: regalloc-order
-// @unstuck(P36): none — MATCH (89 ins). Reconcile: TU canonical decl is `void func_80131B14(void)`
-//   (ov_SC01_077_a.c L1676/L1756; callers cast to (void(*)(int)) when passing p), so the def MUST be
-//   (void) or cc1 hard-errors `conflicting types` (exit 33). §42c lever #6: capture incoming $a0 into a
-//   NORMAL pseudo (`register u8 *a0v __asm__("$4"); u8 *p = a0v;`) so p gets a callee-saved home ($s0).
-//   guess_UpdateActorModelMatrix/guess_ClearVelocityAndSetGravity are file-scope DEFINE'd here (split L740/L744) as void(s32) — do NOT redeclare;
-//   the (void(*)(void*)) cast on the bare name is byte-neutral. Body keys: e(0x5E) as s32 not u8 (kills the
-//   compare-time andi 0xff); f76 dual-width via per-access casts (lhu in the decrement, lh in the <=0 compare);
-//   the p->f20 reload split into TWO separate temps so the 2nd load takes $v0 not $v1.
-
-#include "../shared/ov/func_80131B14__c125ce4d.h"
+#include "../shared/ov/func_80131B14.h"
 
 
 
@@ -780,7 +616,7 @@ extern u16 g_PlayerHp;
 
 #include "../shared/ov/func_80131D68.h"
 
-#include "../shared/ov/func_80131E00__d95aba8f.h"
+#include "../shared/ov/func_80131E00.h"
 
 
 #include "../shared/ov/func_80131E38.h"
@@ -822,26 +658,26 @@ extern void (*D_8017EFEC[])(void);
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
 
-#include "../shared/ov/func_801320D8__6ed8414a.h"
+#include "../shared/ov/func_801320D8.h"
 
 
 
-#include "../shared/ov/func_80132144__cdad8179.h"
+#include "../shared/ov/func_80132144.h"
 
-
-
-
-// @class: plumbing
-// @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
-
-#include "../shared/ov/func_801321B0__6af661f5.h"
 
 
 
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
 
-#include "../shared/ov/func_8013221C__232d9d69.h"
+#include "../shared/ov/func_801321B0.h"
+
+
+
+// @class: plumbing
+// @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
+
+#include "../shared/ov/func_8013221C.h"
 
 
 #include "../shared/ov/func_80132288.h"

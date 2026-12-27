@@ -47,7 +47,7 @@
 
 extern s32 guess_TestGameFlag(s32 arg);
 
-#include "../shared/ov/func_80145EE8__5c0407d4.h"
+#include "../shared/ov/func_80145EE8.h"
 
 
 #include "../shared/ov/func_80146014.h"
@@ -69,7 +69,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 // @class: struct
 // @unstuck(P36): none — MATCH (fnptr-table idiom: engData_801806F8[u8 idx](&arg))
 
-#include "../shared/ov/func_80146360__5c8224f3.h"
+#include "../shared/ov/func_80146360.h"
 
 
 
@@ -415,7 +415,7 @@ Unkstruct_8011D030 *aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s
 // @class: schedule
 // @unstuck(P36): none — MATCH (68 ins)
 
-#include "../shared/ov/func_80148D44__667065fa.h"
+#include "../shared/ov/func_80148D44.h"
 
 /* derived from asm: lui/addu/lw %lo(D_8018063C) indexed by (u16>>12)*4, then jalr, the handler taking the angle in $a0 as its first argument (P36 S103 agent c12: the missing copy was that argument);
  * the result is sign-extended from 16 bits => the table's functions return s16. */
@@ -804,7 +804,7 @@ Unkstruct_8011D030 *aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s
 
 #include "../shared/ov/func_8014C168.h"
 
-#include "../shared/ov/func_8014C1A0__986f7935.h"
+#include "../shared/ov/func_8014C1A0.h"
 
 
 #include "../shared/ov/func_8014C1C8.h"
@@ -834,7 +834,7 @@ s32 aF8014C4AC(Unkstruct_801202A0 *a0, s32 a1, s32 a2, SVECTOR *a3, s32 a4) __as
 
 #include "../shared/ov/func_8014C59C.h"
 
-#include "../shared/ov/func_8014C5D0__fc041cf7.h"
+#include "../shared/ov/func_8014C5D0.h"
 
 
 #include "../shared/ov/func_8014C5FC.h"
@@ -1569,7 +1569,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 // @stuck: none — MATCH (expected); dispatch-table %lo-fold via extern fn-ptr array, s0 holds param across both calls
 extern s16 D_8011DB0C;
 
-#include "../shared/ov/func_80153CCC__7431009e.h"
+#include "../shared/ov/func_80153CCC.h"
 
 #include "../shared/ov/func_80153D34.h"
 

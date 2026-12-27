@@ -83,7 +83,7 @@ extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_
 #include "../shared/multi/cls_767854057419.h"
 #undef SHARED_FN
 
-#include "../shared/ov/func_80136C54__3a5c1b86.h"
+#include "../shared/ov/func_80136C54.h"
 
 
 // @class: struct
@@ -91,14 +91,7 @@ extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_
 
 
 /* $v0 at exit: result of func_8001534C; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x64, ov_SC04_008 objdump */
-s32 func_80136C90()
-{
-
-    char buf[10];
-
-    __builtin_memcpy(buf, engData_801A3488, 10);
-    func_8001534C(0, &buf, 0x78, 0x10, 0, 0);
-}
+#include "../shared/ov/func_80136C90.h"
 
 
 
@@ -217,7 +210,7 @@ s32 aF801376E8(int a0, int a1) __asm__("guess_OpenTextWindowCenteredAt");
 
 #include "../shared/ov/func_80137840.h"
 
-#include "../shared/ov/func_801378F0__b72a7b49.h"
+#include "../shared/ov/func_801378F0.h"
 
 
 #include "../shared/ov/func_801379D8.h"
@@ -240,7 +233,7 @@ s32 aF801376E8(int a0, int a1) __asm__("guess_OpenTextWindowCenteredAt");
 // @stuck: target CSEs &guess_g_TextBoxes once for load+call arg; force via local pointer
 extern struct S8013A0A4 guess_g_TextBoxes[]; // Names ledger: config/names.tsv guess_g_TextBoxes
 
-#include "../shared/ov/func_80137B80__df7a21cf.h"
+#include "../shared/ov/func_80137B80.h"
 
 
 #include "../shared/ov/func_80137BD8.h"
@@ -252,7 +245,7 @@ extern struct S8013A0A4 guess_g_TextBoxes[]; // Names ledger: config/names.tsv g
 extern int D_800A5E60;
 extern struct S8013A0A4 guess_g_TextBoxes[]; // Names ledger: config/names.tsv guess_g_TextBoxes
 
-#include "../shared/ov/func_80137D08__df67b9b0.h"
+#include "../shared/ov/func_80137D08.h"
 
 
 #include "../shared/ov/func_80137DD4.h"

@@ -21,7 +21,7 @@ s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3);
 void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 void func_801578C0(s32 a0);
 
-#include "../shared/ov/func_801594E8__t8b10eab6.h"
+#include "../shared/ov/func_801594E8.h"
 
 
 

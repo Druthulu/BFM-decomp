@@ -194,10 +194,8 @@ typedef struct {
         struct { Rec_8016CBC0 unk0[16]; } v1;
     } unk4;
 } Blk_8016CF04_8016CF04; /* size = 0xc4 */
-typedef Blk_8016CF04_8016CF04 Blk_8016CF04;
 typedef SVECTOR Box;
 typedef DVECTOR DVECTOR2;
-typedef Ent_80164930_80164930 Ent_80164930;
 typedef SVECTOR Foo_80134510;
 typedef SVECTOR Foo_80134510_80134510;
 typedef DVECTOR Hw4;

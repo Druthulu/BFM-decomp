@@ -180,11 +180,11 @@ void func_8015934C(void *arg0) {
 
 #include "../shared/ov/func_80159434.h"
 
-#include "../shared/ov/func_80159464__57e60f69.h"
+#include "../shared/ov/func_80159464.h"
 
 extern s32 guess_TestGameFlag(s32);
 
-#include "../shared/ov/func_801594E8__t60fbbea1.h"
+#include "../shared/ov/func_801594E8.h"
 
 #include "../shared/ov/func_80159698__195f30ee.h"
 

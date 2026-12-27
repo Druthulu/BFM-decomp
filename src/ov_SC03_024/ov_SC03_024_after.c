@@ -169,36 +169,7 @@ s32 func_80145CEC() {
 
 extern s32 guess_TestGameFlag(s32 arg);
 
-void func_80145EE8(s32 param_1)
-{
-    switch (param_1) {
-    case 0:
-        if (((unsigned char (*)(int))guess_TestGameFlag)(0x1F) != 0) {
-            ((void (*)(void *))guess_MoveImageList)(engData_801805C8);
-        }
-        if (((unsigned char (*)(int))guess_TestGameFlag)(0x21) != 0) {
-            ((void (*)(void *))guess_MoveImageList)(engData_801805F8);
-        }
-        if (((unsigned char (*)(int))guess_TestGameFlag)(0x1E) != 0) {
-            ((void (*)(void *))guess_MoveImageList)(engData_80180648);
-        }
-        if (((unsigned char (*)(int))guess_TestGameFlag)(0x1D) != 0) {
-            ((void (*)(void *))guess_MoveImageList)(engData_80180678);
-        }
-        if (((unsigned char (*)(int))guess_TestGameFlag)(0x20) == 0) {
-            return;
-        }
-        ((void (*)(void *))guess_MoveImageList)(engData_801806A8);
-        break;
-    case 1:
-        ((void (*)(void *))guess_MoveImageList)(engData_801805C8);
-        ((void (*)(void *))guess_MoveImageList)(engData_801805F8);
-        ((void (*)(void *))guess_MoveImageList)(engData_80180648);
-        ((void (*)(void *))guess_MoveImageList)(engData_80180678);
-        ((void (*)(void *))guess_MoveImageList)(engData_801806A8);
-        break;
-    }
-}
+#include "../shared/ov/func_80145EE8.h"
 
 
 #include "../shared/ov/func_80146014.h"
@@ -220,14 +191,7 @@ void func_80145EE8(s32 param_1)
 // @class: struct
 // @unstuck(P36): none — MATCH (fnptr-table idiom: engData_801806F8[u8 idx](&arg))
 
-void func_80146360(void)
-{
-    /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
-       LATER function in this TU, which blocks a byte-true decl of a different type.
-       Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    engData_801806F8[D_80126BA4](&guess_g_PlayerActor);
-}
+#include "../shared/ov/func_80146360.h"
 
 
 
@@ -593,25 +557,7 @@ int func_80148AFC(void *a0) {
 // @class: schedule
 // @unstuck(P36): none — MATCH (68 ins)
 
-s32 func_80148D44(void) {
-
-    Unkstruct_80126948 *p = guess_g_ActiveCamera;
-    s32 tmp = (ratan2(p->unk3C.w.unk44 - p->unk3C.w.unk50,
-                      p->unk3C.w.unk48 - p->unk3C.w.unk3C) - 0x400) & 0xFFF;
-    s32 ang = tmp;
-
-    switch (D_80126C01) {
-    case 0x41:
-        return engData_80180740[D_80126C02 >> 12](tmp);
-    case 0x53:
-    case 0x73:
-        if ((guess_g_PadLeftStick & 0xFF) == 0x80 && (guess_g_PadLeftStick >> 8) == 0x80) {
-            return -1;
-        }
-        tmp = ratan2((guess_g_PadLeftStick & 0xFF) - 0x80, 0x80 - (guess_g_PadLeftStick >> 8));
-        return (ang + tmp) & 0xFFF;
-    }
-}
+#include "../shared/ov/func_80148D44.h"
 
 /* derived from asm: lui/addu/lw %lo(D_80188A84) indexed by (u16>>12)*4, then jalr, the handler taking the angle in $a0 as its first argument (P36 S103 agent c12: the missing copy was that argument);
  * the result is sign-extended from 16 bits => the table's functions return s16. */
@@ -1049,9 +995,7 @@ s32 func_80149FB0(s32 a0) {
 
 #include "../shared/ov/func_8014C168.h"
 
-void func_8014C1A0(Unkstruct_80126B58 *arg0, s32 arg1) {
-    func_8014C1C8(arg0, arg1, engData_80180848);
-}
+#include "../shared/ov/func_8014C1A0.h"
 
 
 #include "../shared/ov/func_8014C1C8.h"
@@ -1083,9 +1027,7 @@ s32 aF8014C4AC(Unkstruct_801202A0 *a0, s32 a1, s32 a2, SVECTOR *a3, s32 a4) __as
 
 #include "../shared/ov/func_8014C59C.h"
 
-s16 func_8014C5D0(s32 a0, s32 a1) {
-    return func_8014C5FC(a0, a1, &engData_80180850);
-}
+#include "../shared/ov/func_8014C5D0.h"
 
 
 #include "../shared/ov/func_8014C5FC.h"
@@ -1949,12 +1891,7 @@ void func_80153320(void *a0) {
 // @unstuck(P36): none — MATCH (expected); dispatch-table %lo-fold via extern fn-ptr array, s0 holds param across both calls
 extern s16 D_8011DB0C;
 
-void func_80153CCC(DVECTOR *a0) {
-    ((s32 (*)(s32))guess_StartPadVibration)((s32)&engData_80180A00);
-    engData_80180A28[(u16)a0->vy](a0);
-    D_8011DB0C = 0;
-    D_8011F748 = 0;
-}
+#include "../shared/ov/func_80153CCC.h"
 
 #include "../shared/ov/func_80153D34.h"
 

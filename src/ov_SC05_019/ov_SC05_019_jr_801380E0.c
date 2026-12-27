@@ -17,53 +17,8 @@ extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: con
 extern struct S8013A0A4 guess_g_TextBoxes[]; // Names ledger: config/names.tsv guess_g_TextBoxes
 extern int D_800A5E60;
 
-/* func_801380E0 (ov_SC01_077_a, 438 ins, jtbl_801D81F0) — Phase 26 crack
- * Script-command interpreter: for(;;) fetch cmd byte, dispatch (>=0x20 -> extern
- * handler; ==0 -> END; else 25-case jump table), loop while `cont`.
- * PIN-FREE. Offset-pure (s32 arg0 + raw offsets) — x134 template-safe.
- *
- * match_one: MATCH (438 ins). jtbl VERIFIED: 25 entries, byte-identical offsets
- * (0x17C 0x184 0x220 0x218 0x20C 0x254 0x13C 0x168 0x404 0x118 0x268 0x3C0 0x3D0
- *  0x424 0x444 0x454 0x47C 0x494 0x4EC 0x544 0x58C 0x1F8 0x5B4 0x5C0 0x5E4);
- * bound `sltiu 0x19`; default -> +0x624; case 0 peel `beqz` -> +0x634; .text 0x6D8.
- *
- * FOUR levers made this land (all in the cookbook's §46/§47 family):
- *  L-A  s32 (NOT pointer) address arithmetic. `pc + base` vs `base + pc` is a real
- *       byte difference (`addu $v0,$v0,$s3` vs `addu $v0,$s3,$v0`): C's
- *       pointer_int_sum() canonicalises ptr-first and DESTROYS source operand order,
- *       so a `u8 *base` can never emit the idx-first form. Plain int + a cast at the
- *       deref keeps gcc's PLUS operand order == source order.
- *  L-B  `u32 cmd` — the `cmd >= 0x20` guard must be UNSIGNED (`sltiu`, not `slti`).
- *  L-C  THE $s5 HOIST (this is the crack). The target holds &D_8012752E in a
- *       callee-saved reg across the whole loop and reaches D_8012752C at -2($s5).
- *       gcc will NOT do this for a plain global (a symbolic address is a legitimate
- *       MIPS address — GO_IF_LEGITIMATE_ADDRESS/CONSTANT_ADDRESS_P), and a local
- *       `s16 *snd = &D_8012752E;` written INSIDE case 11 gets constant-folded straight
- *       back into `sh $x, %lo(D_8012752E)-2($at)` by cse's find_best_addr.
- *       §46-L2 is the fix: set the pointer at the LOOP TOP, so its def and its uses
- *       live in DIFFERENT extended basic blocks (the case-11 body is only reachable
- *       through the `jr` table, so cse starts a fresh hash table there and cannot
- *       fold). The `la` then survives cse, loop.c's move_movables hoists it into the
- *       PREHEADER (exactly .L80138138), and global-alloc gives it $s5.
- *       Case 25 deliberately keeps the PLAIN global (lui/lh) — matching the target.
- *  L-D  PER-CASE temps. Sharing one `q` across cases 18/19/20 makes the pseudo
- *       multi-block => it leaves local-alloc for global-alloc and both branches of
- *       case 18/19 land their result in $v0 — which lets the post-reload cross_jump
- *       tail-merge the `sh $v0,0($s0)` with the default block's store (2 ins short).
- *       Separate q18/q19/q20 keeps each block-local; the true-branch gets $v1, the
- *       false-branch $v0, and the tails stay APART (the §46-L5 register-divergence
- *       rule, here obtained for free by scoping rather than by pinning).
- *
- * Bonus (no lever needed, just don't fight it): the two out-of-line blocks at the top
- * of the function (guess_CloseTextWindow+return, and state=0xD+return) are loop.c
- * find_and_verify_loops (loop.c:2382) MOVING a loop-exiting block to the barrier
- * before the loop and inverting the branch around it. Writing the natural
- * `if (...) { call(); return; }` inside a real `for(;;)` reproduces it exactly.
 
- */
-
-
-#include "../shared/ov/func_801380E0__0f3b7f18.h"
+#include "../shared/ov/func_801380E0.h"
 
 
 #include "../shared/ov/func_801387B8.h"
@@ -80,7 +35,7 @@ extern int D_800A5E60;
 // @class: struct
 // @stuck: none — MATCH (match_one: MATCH 20 ins)
 
-#include "../shared/ov/func_80138BE0__70b09937.h"
+#include "../shared/ov/func_80138BE0.h"
 
 
 #include "../shared/ov/func_80138C30.h"
@@ -120,7 +75,7 @@ extern int D_800A5E60;
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
 
-#include "../shared/ov/func_801397B0__8593e641.h"
+#include "../shared/ov/func_801397B0.h"
 
 
 #include "../shared/ov/func_80139914.h"
@@ -228,7 +183,7 @@ extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_Or
 //   still merges the sb). out2[i]=out2[0] tail-copy of the align-2 Pair_8013AD38 emits lwl/lwr/swl/swr.
 #include "common.h"
 
-#include "../shared/ov/func_8013AD38__49b61a70.h"
+#include "../shared/ov/func_8013AD38.h"
 
 
 
@@ -236,4 +191,4 @@ extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_Or
 
 #include "../shared/ov/func_8013B204.h"
 
-#include "../shared/ov/func_8013B274__28562738.h"
+#include "../shared/ov/func_8013B274.h"

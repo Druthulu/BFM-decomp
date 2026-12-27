@@ -7,9 +7,7 @@ void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
-void func_8013B568(s32 arg0) {
-    engData_8017F35C = arg0;
-}
+#include "../shared/ov/func_8013B568.h"
 
 
                     /* size 0x14 */
@@ -154,12 +152,7 @@ void func_8013B83C(Unkstruct_8017FA5C_2 *a0, s32 a1, s32 a2) {
 
 #include "../shared/ov/func_8013BC7C.h"
 
-    void func_8013BCDC() {
-        s32 pad[4];
-        if (engData_8017F35C != 0) {
-            ((void (*)(void))engData_8017F35C)();
-        }
-    }
+#include "../shared/ov/func_8013BCDC.h"
 
 void func_8013BD34(s32 a0) {
     func_8013BD74(&D_801C9A78, a0);
@@ -276,80 +269,7 @@ int param_1;
 
 
 
-    void func_8013C414(param_1, param_2)
-s32 param_1;
-s32 param_2;
-{
-        s32 base10;      
-        s32 p;           
-        s32 q;           
-        s32 base4008;    
-        s32 lo;          
-        u32 i;           
-        s32 unused;      
-        s32 base8;       
-        Blk12 *r;      
-        Blk12 *s;      
-        if (CAST_ALIAS(s32, param_2, 4) == 0) {
-            base10 = param_2 + 0x10;
-            base4008 = param_1 + 0x4008;
-            lo = CAST_ALIAS(s32, param_2, 0xC) + base10;
-            base8 = param_1 + 8;
-            p = base10;
-            for (i = 0; i < CAST_ALIAS(u32, param_2, 8); i++) {
-                ((VECTOR *)p)->vx = ((VECTOR *)p)->vx + base8;
-                if (CAST_ALIAS(s32, p, 4) != 0) {
-                    CAST_ALIAS(s32, p, 4) = CAST_ALIAS(s32, p, 4) + base10;
-                    q = CAST_ALIAS(s32, p, 4);
-                    ((Unkstruct_8013C414_3 *)q)->unk0 = ((Unkstruct_8013C414_3 *)q)->unk0 + q;
-                    CAST_ALIAS(s32, q, 0x14) = CAST_ALIAS(s32, q, 0x14) + q;
-                    r = (Blk12 *)CAST_ALIAS(s32, q, 0x14);
-                    CAST_ALIAS(s32, q, 0x18) = CAST_ALIAS(s32, q, 0x18) * 0xC + CAST_ALIAS(s32, q, 0x14);
-                    s = (Blk12 *)CAST_ALIAS(s32, q, 0x18);
-                    while (r < s) {
-                        switch (r->unk0.v1.unk3) {
-                        case 0x24:
-                        case 0x2C:
-                        case 0x34:
-                        case 0x3C:
-                            if ((*(u32 *)r) & 0x800000) {
-                                (*(u32 *)r) = ((*(u32 *)r) & 0x7FFFFF) + lo;
-                            } else {
-                                (*(u32 *)r) = ((*(u32 *)r) & 0xFFFFFF) + base4008;
-                            }
-                            break;
-                        case 0x26:
-                        case 0x2E:
-                        case 0x36:
-                        case 0x3E:
-                            if ((*(u32 *)r) & 0x800000) {
-                                (*(u32 *)r) = ((*(u32 *)r) & 0x7FFFFF) + lo;
-                            } else {
-                                (*(u32 *)r) = ((*(u32 *)r) & 0xFFFFFF) + base4008;
-                            }
-                            break;
-                        }
-                        r++;
-                    }
-                }
-                p = p + 0xC;
-            }
-            CAST_ALIAS(s32, param_2, 4) = 1;
-            p = param_2 + 0x10;
-            for (i = 0; i < CAST_ALIAS(u32, param_2, 8); i++) {
-                if (CAST_ALIAS(s32, p, 8) == 0) {
-                    CAST_ALIAS(s32, p, 8) = *(s32 *)(((VECTOR *)p)->vx);
-                }
-                p = p + 0xC;
-            }
-        } else {
-            p = param_2 + 0x10;
-            for (i = 0; i < CAST_ALIAS(u32, param_2, 8); i++) {
-                *(s32 *)(((VECTOR *)p)->vx) = CAST_ALIAS(s32, p, 8);
-                p = p + 0xC;
-            }
-        }
-    }
+#include "../shared/ov/func_8013C414.h"
 
 void func_8013C938(void) {
     D_801C9A78 = 1;

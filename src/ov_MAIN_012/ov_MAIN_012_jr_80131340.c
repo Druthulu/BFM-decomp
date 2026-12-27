@@ -36,66 +36,7 @@ extern void *memcpy(void *, const void *, u32);
 
 #include "../shared/ov/func_80131AC8.h"
 
-// @class: regalloc-order
-// @unstuck(P36): none — MATCH (89 ins). Reconcile: TU canonical decl is `void func_80131B14(void)`
-//   (ov_SC01_077_a.c L1676/L1756; callers cast to (void(*)(int)) when passing p), so the def MUST be
-//   (void) or cc1 hard-errors `conflicting types` (exit 33). §42c lever #6: capture incoming $a0 into a
-//   NORMAL pseudo (`register u8 *a0v __asm__("$4"); u8 *p = a0v;`) so p gets a callee-saved home ($s0).
-//   guess_UpdateActorModelMatrix/guess_ClearVelocityAndSetGravity are file-scope DEFINE'd here (split L740/L744) as void(s32) — do NOT redeclare;
-//   the (void(*)(void*)) cast on the bare name is byte-neutral. Body keys: e(0x5E) as s32 not u8 (kills the
-//   compare-time andi 0xff); f76 dual-width via per-access casts (lhu in the decrement, lh in the <=0 compare);
-//   the p->f20 reload split into TWO separate temps so the 2nd load takes $v0 not $v1.
-
-void func_80131B14(u8 *a0v) {
-    Unkstruct_801202A0 *p = a0v;
-
-    s32 e = (u8)p->unk5C.h.unk5E;
-
-    if (p->unk5C.h.unk60 != 0) {
-        if (e == 0x1D) {
-            p->unk7C.w.unk82 = 0;
-            p->unk7C.w.unk7C = p->unk4.i.hi.u;
-            p->unk7C.w.unk7E = p->unk8.i.hi.u;
-            p->unk7C.w.unk80 = p->unkC.i.hi.u;
-        }
-        {
-            s32 dec;
-            Unkstruct_80186C30 *q = p->unk78;
-            if (q != 0) {
-                dec = ((s32)p->unk5C.h.unk60 * (s32)q->unk30) >> 12;
-                if (dec <= 0) dec = 1;
-            }
-            p->unk76 = (u16)p->unk76 - dec;
-        }
-        ((void (*)(void *))func_8016AA50)(p);
-        if (p->unk7C.sv.pad & 1) {
-            ((void (*)(void *))guess_RespawnSmallObjectType1E)(p);
-            ((void(*)(void *))guess_StartPadVibration)(&engData_8017F0C8);
-        }
-    }
-
-    p->unk5C.h.unk5C = p->unk5C.h.unk5C & 0xFFFE;
-
-    if (e != 0x1D) {
-        if (p->extF.kMAIN_012_80131B14.unkC8) func_8002A520(p);
-        if (p->extF.kMAIN_012_80131B14.unkC9) func_8002A790(p);
-    }
-
-    if (p->unk76 <= 0) p->unk5C.h.unk5C = 0;
-
-    {
-        Unkstruct_8001C9D0 *r = p->unk20.m;
-        r->head.unk10.w.unk12.u = (p->unk5C.h.unk62 + 0x800) & 0xFFF;
-        {
-            Unkstruct_8001C9D0 *r2 = p->unk20.m;
-            r2->head.unk10.w.unk14.s = 0;
-            r2->head.unk10.w.unk10.u = 0;
-        }
-    }
-
-    ((void (*)(void *))guess_UpdateActorModelMatrix)(p);
-    ((void (*)(void *))guess_ClearVelocityAndSetGravity)(p);
-}
+#include "../shared/ov/func_80131B14.h"
 
 
 #include "../shared/ov/func_80131C78.h"
@@ -166,11 +107,7 @@ void func_80131B14(u8 *a0v) {
 
 
 
-void func_80131E00(Unkstruct_801202A0 *a0, s32 a1) {
-
-    a0->extE.kSC01_000_80131E00.unkB0 = a1;
-    engData_8017F0D8[a1](a0);
-}
+#include "../shared/ov/func_80131E00.h"
 
 
 #include "../shared/ov/func_80131E38.h"
@@ -258,88 +195,28 @@ void func_80132018(Unkstruct_801202A0 *param_1)
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
 
-void func_801320D8(Unkstruct_801202A0 *param_1)
-{
-
-    int v0;
-
-    v0 = ((int (*)(void))guess_AllocModelObject)();
-    param_1->unk20.val = v0;
-    if (v0 == 0) {
-        ((void (*)(void *))guess_FreeActorDuringSpawn)(param_1);
-    } else {
-        guess_InitModelObject(v0, 0);
-        param_1->unk58 = (int)&engData_8017F138;
-        param_1->unk5C.h.unk5C = 0x80;
-        param_1->unk2 += 1;
-    }
-}
+#include "../shared/ov/func_801320D8.h"
 
 
 
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
 
-void func_80132144(Unkstruct_801202A0 *param_1)
-{
-
-    int v0;
-
-    v0 = ((int (*)(void))guess_AllocModelObject)();
-    param_1->unk20.val = v0;
-    if (v0 == 0) {
-        ((void (*)(void *))guess_FreeActorDuringSpawn)(param_1);
-    } else {
-        guess_InitModelObject(v0, 0);
-        param_1->unk58 = (int)&engData_8017F148;
-        param_1->unk5C.h.unk5C = 0x80;
-        param_1->unk2 += 1;
-    }
-}
+#include "../shared/ov/func_80132144.h"
 
 
 
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
 
-void func_801321B0(Unkstruct_801202A0 *param_1)
-{
-
-    int v0;
-
-    v0 = ((int (*)(void))guess_AllocModelObject)();
-    param_1->unk20.val = v0;
-    if (v0 == 0) {
-        ((void (*)(void *))guess_FreeActorDuringSpawn)(param_1);
-    } else {
-        guess_InitModelObject(v0, 0);
-        param_1->unk58 = (int)&engData_8017F158;
-        param_1->unk5C.h.unk5C = 0x80;
-        param_1->unk2 += 1;
-    }
-}
+#include "../shared/ov/func_801321B0.h"
 
 
 
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
 
-void func_8013221C(Unkstruct_801202A0 *param_1)
-{
-
-    int v0;
-
-    v0 = ((int (*)(void))guess_AllocModelObject)();
-    param_1->unk20.val = v0;
-    if (v0 == 0) {
-        ((void (*)(void *))guess_FreeActorDuringSpawn)(param_1);
-    } else {
-        guess_InitModelObject(v0, 0);
-        param_1->unk58 = (int)&engData_8017F168;
-        param_1->unk5C.h.unk5C = 0x80;
-        param_1->unk2 += 1;
-    }
-}
+#include "../shared/ov/func_8013221C.h"
 
 
 #include "../shared/ov/func_80132288.h"

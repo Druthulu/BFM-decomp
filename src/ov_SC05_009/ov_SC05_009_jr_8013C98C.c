@@ -775,7 +775,7 @@ s32 func_8013E054(void) {
 
 #include "../shared/ov/func_8013E588.h"
 
-#include "../shared/ov/func_8013E5E8__0b4494b1.h"
+#include "../shared/ov/func_8013E5E8.h"
 
 
 #include "../shared/ov/func_8013E67C.h"

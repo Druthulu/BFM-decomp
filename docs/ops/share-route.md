@@ -56,6 +56,9 @@ Traps:
   function each: table dispatchers of 3 lines). Cure: `--inline` for those functions; the landing then empties the bodies. 350 bodies also serve
   functions that are not core: they stay, with their `D_` name.
 - A `cls_` class that loses only some members to a landing fails `share_census --check --scope all`: its bytes then have a source without all sites
-  (T40.c5 pilot of 5 families: 98 classes, 130 sites left; batch 1: 1,493 classes, 1,903 sites). A class whose members all land passes, also over several families.
+  (T40.c5 pilot of 5 families: 98 classes, 130 sites left; batch 1: 1,493 classes, 1,903 sites). A class whose members all land passes, also over several families. Land the groups
+  with 0 in `cls_includes` (batches.tsv) by themselves: 146 families of batch 1 did, with no split class.
+- `--land` ends `NOT CLEAN` on a prototype that contradicts the one body (`LIE f`): correct the declaration it names, `scratch_cmp.py`, go on with step 5.
+- `--settle` writes `at commit` where no line survives; `struct_twins --gate` refuses that for an absorb row: cite the shared body's lines by hand.
 - splat refuses a second name for one address: the later family's site has `#define engData_A engData_B` (8017E338 in ov_MAIN_012).
 - After types were deleted, `remap` carries a range that ended on one to the file's end (`:1776-2088`): `--settle` works those out again.

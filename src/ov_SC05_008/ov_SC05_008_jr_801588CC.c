@@ -180,30 +180,11 @@ void func_8015934C(void *arg0) {
 
 #include "../shared/ov/func_80159434.h"
 
-s32 func_80159464(void) {
-    DVECTOR *e;
-
-    e = engData_80180FE0;
-    while (e->vx != 0) {
-        if (currentLocationId == e->vx) {
-            return e->vy;
-        }
-        e++;
-    }
-    if (func_80029A94(1) != 0) {
-        goto ret0;
-    }
-    if (func_80029A94(0) != 0) {
-        goto ret0;
-    }
-    return -1;
-ret0:
-    return 0;
-}
+#include "../shared/ov/func_80159464.h"
 
 extern s32 guess_TestGameFlag(s32);
 
-#include "../shared/ov/func_801594E8__t60fbbea1.h"
+#include "../shared/ov/func_801594E8.h"
 
 #define SHARED_FN func_80159698
 #include "../shared/ov/cls_a1b5c0a860b9.h"

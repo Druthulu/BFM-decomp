@@ -738,15 +738,31 @@ def run_sweep(fl, addrs, out, jobs):
 
 
 # ---------------------------------------------------------------- the landing
+def long_comments(lines):
+    """[(first, last)] 0-based lines of the /* */ comments of these lines; one still open at the end reaches the end."""
+    text = "\n".join(lines)
+    return [(text.count("\n", 0, m.start()), text.count("\n", 0, m.end()))
+            for m in re.finditer(r'"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|//[^\n]*|/\*.*?(?:\*/|\Z)', text, re.S) if m.group(0).startswith("/*")]
+
+
 def note_block(lines, masked, line, names):
     """(first, last) 0-based lines of the comment block that names the function, in the gap between the code before a site and the site: how the
-    copy was matched, written into every overlay. None when the gap has none; a comment about something else stays."""
+    copy was matched, written into every overlay. None when the gap has none; a comment about something else stays. Whole comments only: one with a
+    blank line inside is one block, and one that opens on a line of code stays (T40.c5: 143 files lost half a comment)."""
     k = line - 2
     while k >= 0 and not masked[k].startswith("}") and not re.match(r"\s*#\s*(include|define|undef)", masked[k]):
         if lines[k].strip() and not masked[k].strip():
             z = k
-            while k and lines[k - 1].strip() and not masked[k - 1].strip():
-                k -= 1
+            spans = long_comments(lines[:line - 1])
+            while k:
+                top = min([p for p, q in spans if p < k <= q], default=k)
+                if top == k and lines[k - 1].strip() and not masked[k - 1].strip():
+                    top = k - 1
+                if top == k:
+                    break
+                k = top
+            if any(masked[i].strip() for i in range(k, z + 1)):
+                return None                          # it opens on a line of code: what stands above is inside it or code
             if any(re.search(rf"\b{n}\b", ln) for ln in lines[k:z + 1] for n in names):
                 return k, z
         k -= 1
@@ -794,6 +810,50 @@ def drop_rows(keys):
     if out:
         p.write_text("\n".join(ln for ln in lines if ln not in set(out)))
     return out
+
+
+def kept_rows(rows, headers):
+    """The dropped rows whose lever the family's shared text still has, one per function and wall, under the header. headers = {function: (path, text)}.
+    A row's kind (`pin`) must stand in a !FAKE comment of the text."""
+    out, seen = [], set()
+    for ln in rows:
+        f = ln.split("\t")
+        path, text = headers.get(f[1], ("", ""))
+        if path and re.search(rf"!FAKE: {re.escape(f[2])}\b", text) and (path, f[2], f[-1]) not in seen:
+            seen.add((path, f[2], f[-1]))
+            out.append("\t".join([path] + f[1:]))
+    return out
+
+
+def moved_defs(text, homes):
+    """A signature ledger's text (callee, def_file, kind or view, ..) with the def_file of each callee in homes {callee: header} set to that header; the
+    rows of its copies become one, the first. -> (text, rows changed)"""
+    out, n, seen = [], 0, set()
+    for ln in text.split("\n"):
+        f = ln.split("\t")
+        if not ln.startswith("#") and len(f) > 2 and f[1].startswith("src/") and homes.get(f[0], f[1]) != f[1]:
+            f[1], n = homes[f[0]], n + 1
+            if tuple(f[:3]) in seen:
+                continue
+            seen.add(tuple(f[:3]))
+        out.append("\t".join(f))
+    return "\n".join(out), n
+
+
+def text_home(sites, want, head):
+    """(file, line of the definition) of the removed copy whose text is `want`: a private copy, else an old shared header; None when no text is.
+    head(path) -> HEAD's lines."""
+    norm = lambda t: sc._norm(sc.mask_text(t), [])
+    for s in sites:
+        if s["private"] and norm("\n".join(head(s["tu"])[s["line"] - 1:s["end"]])) == want:
+            return s["tu"], s["line"]
+    for h in sorted({s["header"] for s in sites if not s["private"]}):
+        text = "\n".join(head(h))
+        if norm(sb.strip_banner(text)) == want:
+            d = next((r for r in sc.scan_text(text, h, shared_defs=None) if r["form"] == "def" and r["name"] == sites[0]["own"]), None)
+            if d:
+                return h, d["line"]
+    return None
 
 
 def inlined(body, params, room):
@@ -912,18 +972,25 @@ def run_land(fl, d, out, jobs, label, dry):
         log("share_twins: scratch_cmp is red: src/ and the registry are edited, no other ledger is; restore src/ include/ config/")
         return False
     keys = {(s["tu"], x["own"]) for x in fams for s in x["sites"]} | {(h, x["own"]) for x in fams for h in x["old"]}
-    for row in drop_rows(keys):
+    rows = drop_rows(keys)
+    for row in rows:
         log(f"  lever_residue row dropped: {row}")
+    kept = kept_rows(rows, {x["own"]: (x["hdr"], headers[x["hdr"]]) for x in fams})
+    if kept:
+        p = REPO / "config/lever_residue.tsv"
+        p.write_text(p.read_text().rstrip("\n") + "\n" + "\n".join(kept) + "\n")
+        log(f"share_twins: {len(kept)} of them kept under the shared header, whose text has the lever")
+    for f in ("config/kr_view_casts.tsv", "config/ret_view_casts.tsv", "config/lying_exceptions.tsv"):
+        text, n = moved_defs((REPO / f).read_text(), {x["own"]: x["hdr"] for x in fams})
+        if n:
+            (REPO / f).write_text(text)
+            log(f"share_twins: {f}: {n} def_file cells name the shared header, one row per body")
     # restruct: a header takes over the row of a copy only when its text IS that copy's; otherwise the residue step writes it a row
-    norm = lambda t: sc._norm(sc.mask_text(t), [])
     moves = []
     for x in fams:
-        want = norm(picks[x["addr"]].read_text(errors="surrogateescape"))
-        for s in x["sites"] if any(1 for s in x["sites"] if s["private"]) else ():
-            old = subprocess.run(["git", "show", f"HEAD:{s['tu']}"], cwd=REPO, capture_output=True, text=True, errors="surrogateescape").stdout.split("\n") if s["private"] else []
-            if s["private"] and norm("\n".join(old[s["line"] - 1:s["end"]])) == want:
-                moves.append((f"T_{x['addr']:08X}", s["tu"], s["own"], x["hdr"], s["line"]))
-                break
+        at = text_home(x["sites"], sc._norm(sc.mask_text(picks[x["addr"]].read_text(errors="surrogateescape")), []), head_text)
+        if at:
+            moves.append((f"T_{x['addr']:08X}", at[0], x["own"], x["hdr"], at[1]))
     if moves:
         sb.rekey_restruct(moves, label)
     # the neighbours edits.tsv changed hold cast sites too: every source dir of the families, not the headers alone
@@ -1094,6 +1161,21 @@ def selftest():
     src = "int a;\n}\n\n// other note\n\n// func_80123456 matched\n// by hand\n\nextern int f();\nvoid func_80123456(void) {\n}\n"
     if note_block(src.split("\n"), sc.mask_text(src).split("\n"), 10, ["func_80123456"]) != (5, 6) or note_block(src.split("\n"), sc.mask_text(src).split("\n"), 10, ["func_9"]):
         bad.append("the comment block about the function, and only that one")
+    for src, want in (("int a;\n\n/* func_80123456 matched\n * by hand\n\n */\n\nvoid func_80123456(void) {\n}\n", (2, 5)),
+                      ("int a; /* open\nint b;\n\n/* func_80123456 matched\n */\n\nvoid func_80123456(void) {\n}\n", None)):
+        ls = src.split("\n")
+        if note_block(ls, sc.mask_text(src).split("\n"), ls.index("void func_80123456(void) {") + 1, ["func_80123456"]) != want:
+            bad.append(f"whole comments only: {want}")
+    row = "a.c\tf\tpin\tx\twall:w"
+    if kept_rows([row, row.replace("a.c", "b.c"), row.replace("\tf\t", "\tg\t")], {"f": ("h.h", "// !FAKE: pin $4"), "g": ("g.h", "")}) != [row.replace("a.c", "h.h")]:
+        bad.append("a residue row whose lever the shared text keeps")
+    if moved_defs("# f\tsrc/a.c\tw\nf\tsrc/a.c\tw\nf\tsrc/b.c\tw\ng\tsrc/a.c\tw", {"f": "src/h.h"}) != ("# f\tsrc/a.c\tw\nf\tsrc/h.h\tw\ng\tsrc/a.c\tw", 2):
+        bad.append("a view row's def_file")
+    olds = {"a.c": ["void f(void) {", "    g();", "}"], "o.h": ["/* banner */", "extern int k;", "void f(void) {", "    h();", "}"]}
+    two = [dict(private=True, tu="a.c", line=1, end=3, own="f"), dict(private=False, header="o.h", own="f", tu="b.c", line=1, end=1)]
+    say = lambda b: sc._norm(sc.mask_text(b), [])
+    if [text_home(two, say(b), olds.get) for b in ("void f(void) {\n    g();\n}", "extern int k;\nvoid f(void) {\n    h();\n}", "int z;")] != [("a.c", 1), ("o.h", 3), None]:
+        bad.append("the removed copy a text came from")
     left = []
     if list(name_objects([A, dict(A, ov_X=1)], {}, {}, left)) != ["engData_80180000"] or len(left) != 1:
         bad.append("a refused object is left out and listed")
@@ -1127,7 +1209,7 @@ def selftest():
         bad.append("a changed addend")
     if resolved(obj, lambda x: addr(x) + 4 if x == rel[1] else addr(x)) == resolved(obj, addr):
         bad.append("a wrong slot map")
-    print("share_twins --selftest: " + (f"FAILED: {bad}" if bad else "16 planted cases OK"))
+    print("share_twins --selftest: " + (f"FAILED: {bad}" if bad else "21 planted cases OK"))
     return 1 if bad else 0
 
 

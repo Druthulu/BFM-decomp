@@ -147,7 +147,7 @@ extern void guess_EnterState9(s32*);
 // @unstuck(P36): none — MATCH (uVar1 pinned $s3, uVar5 pinned $s1; param_1->s2, iVar4->s0 fall out)
 
 
-#include "../shared/ov/func_8015D01C__e5d73af4.h"
+#include "../shared/ov/func_8015D01C.h"
 
 
 
@@ -171,7 +171,7 @@ extern void (*D_80181914[])(void*);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern void *memcpy(void *dst, const void *src, u32 n);
 
-#include "../shared/ov/func_8015D380__95fbfaa8.h"
+#include "../shared/ov/func_8015D380.h"
 
 
 
@@ -324,9 +324,9 @@ extern void (*D_80181914[])(void*);
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
-#include "../shared/ov/func_8015E4B0__dee0300d.h"
+#include "../shared/ov/func_8015E4B0.h"
 
-#include "../shared/ov/func_8015E588__b0b4e285.h"
+#include "../shared/ov/func_8015E588.h"
 
 
 #include "../shared/ov/func_8015E5B0.h"
@@ -386,7 +386,7 @@ extern void (*D_80181914[])(void *);
 // @class: plumbing
 // @unstuck(P36): none — MATCH (straight STUB call sequence; param saved to $s0 across calls)
 
-#include "../shared/ov/func_8015EE7C__b34f471c.h"
+#include "../shared/ov/func_8015EE7C.h"
 
 
 
@@ -508,7 +508,7 @@ extern void (*D_80181914[])(void *);
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected; simple 3-call sequence with global table index
 
-#include "../shared/ov/func_8015FD74__012cd6bc.h"
+#include "../shared/ov/func_8015FD74.h"
 
 
 #include "../shared/ov/func_8015FDCC.h"
@@ -805,18 +805,14 @@ extern void func_80161D20(int param_1, u32 param_2);
 
 #include "../shared/ov/func_80161BE0.h"
 
-/* RECONCILE (§17a-1/§20): the TU already declares
- *   extern void func_80161C24(s32, s32);   (jr_8015C32C.c:1474 / :1417)
- * so the definition must use (int, int); the unsigned semantics of param_2
- * are restored by a cast at each use (codegen-neutral: sltiu + index math). */
-#include "../shared/ov/func_80161C24__38230eb9.h"
+#include "../shared/ov/func_80161C24.h"
 
 
 
 // @class: struct
 // @unstuck(P36): none — MATCH (indexed-global %lo-fold via extern u16 array, §18)
 
-#include "../shared/ov/func_80161C98__6735a841.h"
+#include "../shared/ov/func_80161C98.h"
 
 
 
@@ -874,7 +870,7 @@ extern void func_80161D20(int param_1, u32 param_2);
 extern s32 D_800AE6A8;
 extern s32 guess_TestGameFlag(s32 arg);
 
-#include "../shared/ov/func_80161D88__41d070a3.h"
+#include "../shared/ov/func_80161D88.h"
 
 
 // @class: regalloc-order
@@ -894,7 +890,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 
 
-#include "../shared/ov/func_80161E08__c58c620a.h"
+#include "../shared/ov/func_80161E08.h"
 
 
 
@@ -908,11 +904,11 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 extern int engData_801A45C8[];
 
-#include "../shared/ov/func_8016216C__8fca1d46.h"
+#include "../shared/ov/func_8016216C.h"
 
 extern u8 guess_g_ClockMinute; // Names ledger: config/names.tsv guess_g_ClockMinute
 
-#include "../shared/ov/func_801621CC__abdb90f8.h"
+#include "../shared/ov/func_801621CC.h"
 
 
 
@@ -921,7 +917,7 @@ extern u8 guess_g_ClockMinute; // Names ledger: config/names.tsv guess_g_ClockMi
 // @unstuck(P36): none — MATCH
 extern int engData_801A45C8[];
 
-#include "../shared/ov/func_801622C4__994a7377.h"
+#include "../shared/ov/func_801622C4.h"
 
 #include "../shared/ov/func_80162330__9950e1fa.h"
 
@@ -991,16 +987,16 @@ extern int engData_801A45C8[];
 //     -1*4 into a -4 load offset and drops the %lo fold (1 ins short, schedule off).
 
 
-#include "../shared/ov/func_801627E8__a1273625.h"
+#include "../shared/ov/func_801627E8.h"
 
-#include "../shared/ov/func_80162834__aeffcd8e.h"
+#include "../shared/ov/func_80162834.h"
 
 
 
 // @class: plumbing
 // @unstuck(P36): none — MATCH (stub: alloc + global init + two calls; $s0 holds param_1 across calls)
 
-#include "../shared/ov/func_80162870__de1c9bc5.h"
+#include "../shared/ov/func_80162870.h"
 
 
 #include "../shared/ov/func_801628F4.h"
@@ -1068,7 +1064,7 @@ extern int engData_801A45C8[];
 // @unstuck(P36): none — MATCH (21 ins, relocation-masked)
 
 
-#include "../shared/ov/func_80163408__aae3aabe.h"
+#include "../shared/ov/func_80163408.h"
 
 
 
@@ -1082,7 +1078,7 @@ extern char engData_801A3E54[8];
 
 extern void *memcpy(void *dst, const void *src, unsigned int n);
 
-#include "../shared/ov/func_801634D8__644087e9.h"
+#include "../shared/ov/func_801634D8.h"
 
 
 #include "../shared/ov/func_80163534.h"
@@ -1112,7 +1108,7 @@ extern void *memcpy(void *dst, const void *src, unsigned int n);
 #include "../shared/ov/func_80163C2C.h"
 
 
-#include "../shared/ov/func_80163EC8__070a59a1.h"
+#include "../shared/ov/func_80163EC8.h"
 
 
 #include "../shared/ov/func_80164270.h"
@@ -1133,7 +1129,7 @@ extern void *memcpy(void *dst, const void *src, unsigned int n);
 // @class: struct
 // @unstuck(P36): none — MATCH expected (fn-ptr table dispatch via u16 idx, $s0 holds *(s32*)(p+0x20) across the call)
 
-#include "../shared/ov/func_80164744__75842b8a.h"
+#include "../shared/ov/func_80164744.h"
 
 
 
@@ -1141,7 +1137,7 @@ extern void *memcpy(void *dst, const void *src, unsigned int n);
 // @class: other
 // @unstuck(P36): none — MATCH (relocation-masked); key was `if (iVar1 != 0) { big } else { func_80164930 }` (non-zero case first → beqz, not bnez)
 
-#include "../shared/ov/func_801647A4__1eeea95d.h"
+#include "../shared/ov/func_801647A4.h"
 
 
 #include "../shared/ov/func_80164864.h"
@@ -1153,7 +1149,7 @@ extern void *memcpy(void *dst, const void *src, unsigned int n);
 // byte-neutral to the only other user (func_801647A4 store-only) — and reference directly.
 
 
-#include "../shared/ov/func_80164930__98817909.h"
+#include "../shared/ov/func_80164930.h"
 
 
 
@@ -1163,7 +1159,7 @@ extern void *memcpy(void *dst, const void *src, unsigned int n);
 
 #include "../shared/ov/func_80164BA0__b49a1e16.h"
 
-#include "../shared/ov/func_80164BDC__b9aaf8bd.h"
+#include "../shared/ov/func_80164BDC.h"
 
 
 #include "../shared/ov/func_80164CD4.h"
@@ -1176,7 +1172,7 @@ extern void *memcpy(void *dst, const void *src, unsigned int n);
 
 #include "../shared/ov/func_80164DD0.h"
 
-#include "../shared/ov/func_80164E40__b458f4a1.h"
+#include "../shared/ov/func_80164E40.h"
 
 #define SHARED_FN func_80164EA4
 #include "../shared/ov/cls_8f691fecacda.h"
@@ -1189,7 +1185,7 @@ extern void *memcpy(void *dst, const void *src, unsigned int n);
 
   /* stride 0x10 */
 
-#include "../shared/ov/func_80164EE0__b6346974.h"
+#include "../shared/ov/func_80164EE0.h"
 
 #include "../shared/ov/func_80164F44.h"
 
@@ -1241,14 +1237,14 @@ extern s32 D_8018E960;
 // @class: struct
 // @unstuck(P36): none — MATCH (54 ins)
 
-#include "../shared/ov/func_801654A8__a242daaf.h"
+#include "../shared/ov/func_801654A8.h"
 
 
 
 // @class: struct
 // @unstuck(P36): none — MATCH (function-pointer-array dispatch; & 0x80 branch + & 0x7f index fold)
 
-#include "../shared/ov/func_80165580__7088316d.h"
+#include "../shared/ov/func_80165580.h"
 
 
 #include "../shared/ov/func_801655E4.h"
@@ -1257,7 +1253,7 @@ extern s32 D_8018E960;
 
 #include "../shared/ov/func_80165658__7d41d9cf.h"
 
-#include "../shared/ov/func_80165670__9b6d7eb9.h"
+#include "../shared/ov/func_80165670.h"
 
 
 #include "../shared/ov/func_80165694.h"
@@ -1318,7 +1314,7 @@ extern s32 D_8018E960;
 
 #include "../shared/ov/func_80165A78.h"
 
-#include "../shared/ov/func_80165AC8__f1ffda7f.h"
+#include "../shared/ov/func_80165AC8.h"
 
 
 #define SHARED_FN func_80165B08
@@ -1354,7 +1350,7 @@ extern s32 D_8018E960;
 
 #include "../shared/ov/func_80165CA0.h"
 
-#include "../shared/ov/func_80165E2C__1f54f802.h"
+#include "../shared/ov/func_80165E2C.h"
 
 #include "../shared/ov/func_80165E90.h"
 
@@ -1439,7 +1435,7 @@ extern s32 D_8018E960;
 
 extern void func_800D23D0(void *a0);
 
-#include "../shared/ov/func_801670E4__07fc245b.h"
+#include "../shared/ov/func_801670E4.h"
 
 
 
@@ -1488,7 +1484,7 @@ extern void func_800D23D0(void *a0);
 // @class: schedule
 // @unstuck(P36): none — MATCH. The between-loops f1/f2 store-swap (0x55/0x56) is fixed by writing f2's assign first, then the chained `buf[0x44] = buf[0x45] = buf[0x45] << 1;` — the chain keeps f1's read first (read order fixed by -0x12 in $v0) while emitting f2's store (0x56) ahead of the f1/f0 pair (0x55,0x54). 173/173.
 
-#include "../shared/ov/func_80167DBC__a1f70bee.h"
+#include "../shared/ov/func_80167DBC.h"
 
 
 #include "../shared/ov/func_80168070.h"
@@ -1496,7 +1492,7 @@ extern void func_800D23D0(void *a0);
 
 extern s32 guess_TestGameFlag(s32 arg);
 
-#include "../shared/ov/func_801681FC__9cf18f49.h"
+#include "../shared/ov/func_801681FC.h"
 
 
 #include "../shared/ov/func_8016829C.h"
@@ -1505,7 +1501,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 #include "../shared/ov/func_801683D8.h"
 
-#include "../shared/ov/func_80168430__64c1a81e.h"
+#include "../shared/ov/func_80168430.h"
 
 
 #include "../shared/ov/func_801684B4.h"
@@ -1545,7 +1541,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 
 
-#include "../shared/ov/func_80168828__46111998.h"
+#include "../shared/ov/func_80168828.h"
 
 #define SHARED_FN func_801689D8
 #include "../shared/ov/cls_907e09d381a0.h"
@@ -1633,7 +1629,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 // @class: plumbing
 // @unstuck(P36): none — MATCH (expected; simple straight-line + single branch, one call-crossing local in $s0)
 
-#include "../shared/ov/func_80169F3C__a4abc210.h"
+#include "../shared/ov/func_80169F3C.h"
 
 
 #define SHARED_FN guess_StepPairSequenceAndFree

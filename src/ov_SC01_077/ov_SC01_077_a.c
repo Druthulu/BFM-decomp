@@ -156,64 +156,14 @@ s32 func_801289F0(void) {
 
 M2C_UNK func_80010DE0();                            /* extern */
 
-void func_80128A28(void) {
-    s16 temp_v0;
-
-    switch (D_800B99F6) {                           /* irregular */
-    case 1:
-        engData_8017EBDC();
-        /* fallthrough */
-    case 0:
-        func_80011C10();
-        return;
-    case 2:
-        temp_v0 = engData_8017EBE0();
-        if (temp_v0 != 0) {
-            if (temp_v0 < 0) {
-                func_80011B7C(0);
-                D_800B9A00 = 1;
-                return;
-            }
-            func_80010DE0();
-        } else {
-            return;
-        }
-        break;
-    }
-}
+#include "../shared/ov/func_80128A28.h"
 
 
 M2C_UNK func_80010DE0();                            /* extern */
 s32 func_8002AF08();                                /* extern */
 s32 func_800CFBE8();                                /* extern */
 
-void func_80128AF4(void) {
-    switch (D_800B99F6) {                           /* irregular */
-    case 0:
-        engData_801A43D8 = func_8002AF08();
-        func_80011C10();
-        return;
-    case 1:
-        engData_8017EBE8();
-        func_80011C10();
-        return;
-    case 2:
-        if ((engData_8017EBEC() << 0x10) != 0) {
-            if (engData_801A43D8 == 1) {
-                if (func_800CFBE8() != 0) {
-                    func_800CFBBC();
-                    func_80011B7C(0x13);
-                } else {
-                    func_80011B7C(4);
-                }
-            } else {
-                func_80010DE0();
-            }
-            func_8002AEF8();
-        }
-        return;
-    }
-}
+#include "../shared/ov/func_80128AF4.h"
 
 
 #include "../shared/ov/func_80128C14.h"
@@ -265,10 +215,7 @@ s32 func_80128CFC(s32 arg0) {
 M2C_UNK func_8001534C(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_800153CC(M2C_UNK, u16, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 
-void func_80128FAC(u16 *arg0) {
-    func_8001534C(4, &engData_801A3238, 0x80, 0x90, 0, 0);
-    func_800153CC(5, *arg0, 0xA8, 0x90, 0x40, 0);
-}
+#include "../shared/ov/func_80128FAC.h"
 
 
 #include "../shared/ov/func_80129010.h"
@@ -680,7 +627,7 @@ s32 func_8012A048(Unkstruct_80126948 *a0, s32 a1, u8 a2);
  */
 #include "common.h"
 
-#include "../shared/ov/func_8012AAAC__t6631232b.h"
+#include "../shared/ov/func_8012AAAC.h"
 
 extern M2C_UNK D_80186E48;
 

@@ -2496,7 +2496,6 @@ typedef struct {
     /* 0x0012 */ u8 pad12[0x22];
 } Elem52_801B5094; /* size = 0x34 */
 
-typedef Unkstruct_801202A0 Unkstruct_80132144; /* size = 0x60 */
 
 /* T18.c17: DrawEnv_8013DD68 moved here from src/shared/engine_types.h (RenderWork member; byte-neutral) */
 typedef struct { u32 w[23]; } DrawEnv_8013DD68;
@@ -2557,7 +2556,6 @@ typedef struct {
 
 typedef Unkstruct_80126B58 Unkstruct_8015F448_2; /* size = 0x24c */
 
-typedef Unkstruct_801202A0 Unkstruct_8012C890_3; /* size = 0x100 */
 
 typedef Unkstruct_80126B58 Unkstruct_8016F6E0_2; /* size = 0x218 */
 
@@ -2576,9 +2574,7 @@ typedef struct {
 typedef Dst Unkstruct_8017CB30; /* size = 0x2c */
 
 
-typedef Unkstruct_80167DBC Unkstruct_80167DBC_2; /* size = 0x54 */
 
-typedef Unkstruct_801397B0 Unkstruct_801397B0_5; /* size = 0x24 */
 
 typedef Unkstruct_80126B58 Unkstruct_8015BE38; /* size = 0x4 */
 
@@ -2649,7 +2645,6 @@ typedef struct {
     /* 0x002c */ u8 pad2C[0x2c];
 } Unkstruct_80162870; /* size = 0x58; was 0xc. T18.c16: resident D_8011F750 control block, ZeroMemory 0x58 (func_801627C0.h:6) */
 
-typedef Unkstruct_8013B274 Unkstruct_8013B274_3; /* size = 0x20 */
 
 typedef Dst Unkstruct_8017CA8C; /* size = 0x18 */
 
@@ -2685,20 +2680,16 @@ typedef struct {
     /* 0x000d */ u8 unkD;
 } Unkstruct_80181970; /* size = 0xe */ /* T18.c17: was 0x10 (padE[2]); record stride 0xE in D_801EB6E4 (judge c8) */
 
-typedef Unkstruct_8011D030 Unkstruct_8016C998_2; /* size = 0x38 */
 
-typedef Unkstruct_8011D030 Unkstruct_8016C188_3; /* size = 0x38 */
 
 typedef Unkstruct_80126B58 Unkstruct_80172CA0_2; /* size = 0x218 */
 
 
 typedef Dst Unkstruct_80159698_2; /* size = 0x18 */
 
-typedef Unkstruct_801202A0 Unkstruct_801320D8_2; /* size = 0x60 */
 
 
 
-typedef struct S8012C658 Unkstruct_8012C890_4; /* size = 0x14 */
 
 typedef struct {
     /* Unkstruct_93fb8c48: P3.40 T3 band rank 298; 75 TNC sites in 3 bodies; struct map 75 sites; restruct.py --decide-band */
@@ -2726,11 +2717,9 @@ typedef struct {
 
 typedef Unkstruct_80126B58 Unkstruct_800CAE34; /* size = 0x198 */
 
-typedef Unkstruct_8011D030 Unkstruct_801681FC_2; /* size = 0x34 */
 
 typedef Unkstruct_80126948 Unkstruct_80174BF4_2; /* size = 0x58 */
 
-typedef struct S8013A0A4 Unkstruct_801397B0_6; /* size = 0x38 */
 
 
 typedef struct {
@@ -2764,9 +2753,7 @@ typedef Dst Unkstruct_8017CEBC; /* size = 0x2c */
 typedef Unkstruct_801202A0 Unkstruct_80183560; /* size = 0x10c */
 
 
-typedef Unkstruct_8011D030 Unkstruct_8016C2C4_3; /* size = 0x38 */
 
-typedef Unkstruct_8011D030 Unkstruct_80168430_2; /* size = 0x34 */
 
 
 typedef struct {
@@ -2805,7 +2792,6 @@ typedef struct {
 
 typedef Unkstruct_801202A0 Unkstruct_8012ACA0_2; /* size = 0xa0 */
 
-typedef Unkstruct_8001C9D0 Unkstruct_801647A4_4; /* size = 0x84 */
 
 
 typedef struct {
@@ -2824,7 +2810,6 @@ typedef struct {
 typedef Unkstruct_801202A0 Unkstruct_801825A4; /* size = 0x10c */
 
 
-typedef Unkstruct_800B5BD8 Unkstruct_8016BBE0_3; /* size = 0x1c */
 
 
 typedef struct {
@@ -2894,16 +2879,12 @@ typedef struct {
     /* 0x0026 */ u16 unk26;
 } Unkstruct_80182E70; /* size = 0x28 */
 
-typedef Ent_80164930_80164930 Unkstruct_801647A4_5; /* size = 0x64 */
 
-typedef Ent_80164930_80164930 Unkstruct_80164EE0_2; /* size = 0x68 */
 
-typedef Unkstruct_800B5BD8 Unkstruct_8016BD78_3; /* size = 0x1c */
 
 typedef Unkstruct_80126B58 Unkstruct_80158FA4_3; /* size = 0x19c */
 
 
-typedef Unkstruct_8001C9D0 Unkstruct_801431E8_3; /* size = 0x78 */
 
 
 typedef Dst Unkstruct_801596F0_2; /* size = 0x2c */
@@ -2927,9 +2908,7 @@ typedef Unkstruct_801202A0 Unkstruct_8017BEBC_2; /* size = 0x10c */
 
 typedef Unkstruct_801202A0 Unkstruct_801427EC_2; /* size = 0x4 */
 
-typedef Unkstruct_801202A0 Unkstruct_801431E8_4; /* size = 0x100 */
 
-typedef Unkstruct_800B5BD8 Unkstruct_80164BDC_3; /* size = 0x20 */
 
 typedef Unkstruct_80126B58 Unkstruct_8015FAE8_2; /* size = 0x188 */
 
@@ -2938,7 +2917,6 @@ typedef Unkstruct_80126B58 Unkstruct_8015C128_2; /* size = 0x240 */
 
 typedef Unkstruct_801202A0 Unkstruct_801824C8; /* size = 0x100 */
 
-typedef Unkstruct_8011D030 Unkstruct_8016DF5C_4; /* size = 0x38 */
 
 typedef struct Unkstruct_80180CCC_2 {
     /* Unkstruct_2054b96e: P3.40 T3 band rank 649; 27 TNC sites in 27 bodies; struct map 27 sites; restruct.py --decide-band */
@@ -3090,11 +3068,9 @@ typedef struct {
 typedef Unkstruct_8001C9D0 Unkstruct_8017ED80_2; /* size = 0x20 */
 
 
-typedef Elem52_801B5094 Unkstruct_8015E4B0_4; /* size = 0x14 */
 
 typedef Unkstruct_80126B58 Unkstruct_80149FB0_2; /* size = 0x1cc */
 
-typedef Unkstruct_8011D030 Unkstruct_8016BD78_4; /* size = 0x24 */
 
 typedef Unkstruct_80126B58 Unkstruct_8015C128_3; /* size = 0x240 */
 
@@ -3233,7 +3209,6 @@ typedef struct {
 
 typedef Unkstruct_8011D030 Unkstruct_8017C004_4; /* size = 0x38 */
 
-typedef Unkstruct_8011D030 Unkstruct_8016C998_3; /* size = 0x38 */
 
 typedef struct {
     /* Unkstruct_1a7cfd37: P3.40 T3 band rank 1163; 15 TNC sites in 1 bodies; struct map 15 sites; restruct.py --decide-band */
@@ -3281,25 +3256,17 @@ typedef Unkstruct_8018234C Unkstruct_801865DC; /* size = 0x14 */
 typedef Unkstruct_8018234C Unkstruct_801844D4; /* size = 0x14 */
 
 
-typedef Unkstruct_8001C9D0 Unkstruct_80142E38_3; /* size = 0x1c */
 
-typedef Unkstruct_8001C9D0 Unkstruct_80142DC4_3; /* size = 0x1c */
 
-typedef Unkstruct_801202A0 Unkstruct_80142A10_2; /* size = 0x100 */
 
 typedef Unkstruct_80126B58 Unkstruct_80173220_2; /* size = 0xbc */
 
 typedef Unkstruct_8001C9D0 Unkstruct_80158FA4_4; /* size = 0x14 */
 
-typedef Ent_80164930_80164930 Unkstruct_80164744_2; /* size = 0x24 */
 
-typedef Unkstruct_801202A0 Unkstruct_80142E38_4; /* size = 0x100 */
 
-typedef Unkstruct_801202A0 Unkstruct_80142DC4_4; /* size = 0x100 */
 
-typedef struct Entry_8016E95C Unkstruct_8016EBA8_2; /* size = 0x8 */
 
-typedef struct Entry_8016E95C Unkstruct_8016E9EC_2; /* size = 0x8 */
 
 
 
@@ -3432,7 +3399,6 @@ typedef struct {
 typedef Unkstruct_801202A0 Unkstruct_80182928; /* size = 0x60 */
 
 
-typedef Unkstruct_800B5BD8 Unkstruct_8016DF5C_7; /* size = 0x38 */
 
 
 
@@ -3466,7 +3432,6 @@ typedef Unkstruct_80126B58 Unkstruct_80184E84; /* size = 0xd0 */
 typedef Unkstruct_80126B58 Unkstruct_80185D2C; /* size = 0xd0 */
 
 
-typedef Unkstruct_8011D030 Unkstruct_801681FC_3; /* size = 0x34 */
 
 typedef Unkstruct_8011D030 Unkstruct_80180E74; /* size = 0x34 */
 
@@ -3711,9 +3676,7 @@ typedef struct Unkstruct_80180FE8 {
 
 typedef Unkstruct_80126B58 Unkstruct_80170C74_2; /* size = 0x218 */
 
-typedef Unkstruct_800B5BD8 Unkstruct_8016BEA0_3; /* size = 0x1c */
 
-typedef Unkstruct_80162870 Unkstruct_80162870_2; /* size = 0x58 */
 
 typedef Unkstruct_80126B58 Unkstruct_8015879C_2; /* size = 0xac */
 
@@ -3726,12 +3689,9 @@ typedef Unkstruct_80126B58 Unkstruct_8015E344_2; /* size = 0x238 */
 typedef Unkstruct_80126B58 Unkstruct_80158F00_2; /* size = 0x19c */
 
 
-typedef Unkstruct_80126B58 Unkstruct_8015FD74_2; /* size = 0x19c */
-
-typedef Unkstruct_8011D030 Unkstruct_8016BEA0_4; /* size = 0x24 */
 
 
-typedef Unkstruct_8011D030 Unkstruct_80168430_3; /* size = 0x34 */
+
 
 typedef struct {
     /* Unkstruct_111b9066: P3.40 T3 band rank 2374; 7 TNC sites in 1 bodies; struct map 7 sites; restruct.py --decide-band */
@@ -3820,7 +3780,6 @@ typedef struct Unkstruct_8017D598_3 {
 
 
 
-typedef Unkstruct_80126B58 Unkstruct_80156044_3; /* size = 0x1c4 */
 
 typedef RenderHead Unkstruct_8017F2A0_2; /* size = 0x18 */
 
@@ -3990,7 +3949,6 @@ typedef Unkstruct_8011D030 Unkstruct_8016D688_4; /* size = 0x34 */
 
 typedef Unkstruct_8001C9D0 Unkstruct_8018BC10_2; /* size = 0x20 */
 
-typedef Unkstruct_801202A0 Unkstruct_801424E4_3; /* size = 0x38 */
 
 
 
@@ -4005,7 +3963,6 @@ typedef Unkstruct_8011DB30 Unkstruct_801885D0_2; /* size = 0x30 */
 
 
 
-typedef Unkstruct_800B5BD8 Unkstruct_8016BD78_6; /* size = 0x1c */
 
 
 
@@ -4232,7 +4189,6 @@ typedef Unkstruct_8017FA5C Unkstruct_8017C340; /* size = 0x68 */
 
 typedef Unkstruct_8017FA5C Unkstruct_8017CD9C_5; /* size = 0x68 */
 
-typedef Unkstruct_801202A0 Unkstruct_80142EC0_4; /* size = 0x100 */
 
 typedef SVECTOR Unkstruct_801829F8_2; /* size = 0x8 */
 
@@ -4471,7 +4427,6 @@ typedef Unkstruct_800B5BD8 Unkstruct_8017CFBC_6; /* size = 0x1c */
 
 typedef Unkstruct_801202A0 Unkstruct_8017FCD0_3; /* size = 0x4 */
 
-typedef Unkstruct_8011D030 Unkstruct_8016BD78_7; /* size = 0x24 */
 
 typedef Unkstruct_801202A0 Unkstruct_8017F404; /* size = 0x20 */
 
@@ -4681,7 +4636,6 @@ typedef Unkstruct_801202A0 Unkstruct_801859F4_3; /* size = 0x38 */
 
 typedef Unkstruct_8017FA5C_2 Unkstruct_8017BEBC_26; /* size = 0x14 */
 
-typedef struct Entry_8016E95C Unkstruct_8016E9EC_4; /* size = 0x8 */
 
 typedef Unkstruct_8017FA5C_2 Unkstruct_8017EB7C_2; /* size = 0x14 */
 

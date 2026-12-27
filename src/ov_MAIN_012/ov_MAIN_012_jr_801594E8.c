@@ -12,7 +12,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 void guess_RequestSound(s32 a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 a0);
 
-#include "../shared/ov/func_801594E8__t8b10eab6.h"
+#include "../shared/ov/func_801594E8.h"
 
 
 

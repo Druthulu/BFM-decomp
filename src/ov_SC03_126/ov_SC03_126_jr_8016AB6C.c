@@ -118,7 +118,7 @@ extern void func_800D23D0(void *a0);
 
 #include "../shared/ov/func_8016AB6C__d9b480d3.h"
 
-#include "../shared/ov/func_8016AE5C__c96aae12.h"
+#include "../shared/ov/func_8016AE5C.h"
 
 #include "../shared/ov/func_8016AFB0.h"
 
@@ -126,7 +126,7 @@ extern void func_800D23D0(void *a0);
 
 extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
-#include "../shared/ov/func_8016B234__c187857f.h"
+#include "../shared/ov/func_8016B234.h"
 
 
 #include "../shared/ov/func_8016B3F4.h"
@@ -151,7 +151,7 @@ extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 // @class: schedule
 // @unstuck(P36): none — MATCH
 
-#include "../shared/ov/func_8016B5C0__02321b9f.h"
+#include "../shared/ov/func_8016B5C0.h"
 
 
 
@@ -229,9 +229,9 @@ extern void func_80015954(SVECTOR *a0, s32 a1);
 
 
 
-#include "../shared/ov/func_8016BBE0__5db18f2a.h"
+#include "../shared/ov/func_8016BBE0.h"
 
-#include "../shared/ov/func_8016BCC0__04061c8b.h"
+#include "../shared/ov/func_8016BCC0.h"
 
 
 // @class: struct
@@ -240,14 +240,14 @@ extern void func_80015954(SVECTOR *a0, s32 a1);
 
 
 
-#include "../shared/ov/func_8016BD78__d6afde15.h"
+#include "../shared/ov/func_8016BD78.h"
 
 
 
 // @class: plumbing
 // @unstuck(P36): none — MATCH
 
-#include "../shared/ov/func_8016BEA0__0a1f8b82.h"
+#include "../shared/ov/func_8016BEA0.h"
 
 
 
@@ -275,7 +275,7 @@ extern void func_80015954(SVECTOR *a0, s32 a1);
 
 #include "../shared/ov/func_8016C14C__9b2e0f09.h"
 
-#include "../shared/ov/func_8016C188__467ccd9e.h"
+#include "../shared/ov/func_8016C188.h"
 
 
 
@@ -287,7 +287,7 @@ extern void func_80015954(SVECTOR *a0, s32 a1);
 extern u8 engData_801A4B24[];
 extern u8 engData_801A4B2C[];
 
-#include "../shared/ov/func_8016C2C4__ee79a1cc.h"
+#include "../shared/ov/func_8016C2C4.h"
 
 
 #include "../shared/ov/func_8016C374.h"
@@ -297,7 +297,7 @@ extern u8 engData_801A4B2C[];
 
 
 
-#include "../shared/ov/func_8016C49C__0db10db0.h"
+#include "../shared/ov/func_8016C49C.h"
 
 
 
@@ -307,24 +307,16 @@ extern u8 engData_801A4B2C[];
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
-#include "../shared/ov/func_8016C998__1924d7c7.h"
+#include "../shared/ov/func_8016C998.h"
 
 #define SHARED_FN func_8016CB84
 #include "../shared/ov/cls_72eba7661150.h"
 #undef SHARED_FN
 
-#include "../shared/ov/func_8016CBC0__96ab648e.h"
+#include "../shared/ov/func_8016CBC0.h"
 
 
-/* func_8016CF04 returns short (case 2: 1 if the decremented f2 hit 0, else 0; all other
- * paths return 0 via the addu $v0,$zero,$zero at 0x8016D154). The TU/engine_core.h declare
- * it `void` in 4 DEFINE_ macros + one block-scope decl in func_8016C49C; the real apply is the
- * byte-neutral engine_core.h void->short flip (every caller discards or ptr-casts the return,
- * cf. func_8016D5EC's `(s16)(...)` cast). The //@EDIT lines above are the rtu_match proxy for
- * that flip. Body verified 166/166 in isolation AND in a whole-TU compile w/ the reconciled hdr. */
-                /* 4 + 16*12 = 0xC4 stride */
-
-#include "../shared/ov/func_8016CF04__6c10baf6.h"
+#include "../shared/ov/func_8016CF04.h"
 
 #include "../shared/ov/func_8016D19C__80eeafd3.h"
 
@@ -369,7 +361,7 @@ extern void ApplyMatrixSV(void *a, void *b, void *c);
 // @class: struct
 // @unstuck(P36): none — MATCH expected; param_1 survives jal in $s0, table fp-call with %lo-fold
 
-#include "../shared/ov/func_8016DA30__6b8ab40f.h"
+#include "../shared/ov/func_8016DA30.h"
 
 
 
@@ -377,7 +369,7 @@ extern void ApplyMatrixSV(void *a, void *b, void *c);
 // @class: plumbing
 // @unstuck(P36): none — MATCH (clean if/else, one call-crossing local; bnez polarity = if(iVar1==0) fall-through)
 
-#include "../shared/ov/func_8016DA7C__00aabb3f.h"
+#include "../shared/ov/func_8016DA7C.h"
 
 
 #include "../shared/ov/func_8016DB34.h"
@@ -389,7 +381,7 @@ extern void ApplyMatrixSV(void *a, void *b, void *c);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_800D23D0(void *a0);
 
-#include "../shared/ov/func_8016DC20__6e065158.h"
+#include "../shared/ov/func_8016DC20.h"
 
 #define SHARED_FN func_8016DEA4
 #include "../shared/ov/cls_c5a1b93d8f8e.h"
@@ -402,7 +394,7 @@ extern void func_800D23D0(void *a0);
 
 #include "../shared/ov/func_8016DF20__8406ce2c.h"
 
-#include "../shared/ov/func_8016DF5C__a8a4aea4.h"
+#include "../shared/ov/func_8016DF5C.h"
 
 
 #include "../shared/ov/func_8016E1CC.h"
@@ -442,7 +434,7 @@ extern void func_800D23D0(void *a0);
 
 
 
-#include "../shared/ov/func_8016E7C8__e806c2e1.h"
+#include "../shared/ov/func_8016E7C8.h"
 
 
 
@@ -458,7 +450,7 @@ extern void func_800D23D0(void *a0);
 typedef void (*Handler)(struct Entry_8016E95C *);
 
 
-#include "../shared/ov/func_8016E95C__11c325ba.h"
+#include "../shared/ov/func_8016E95C.h"
 
 
 
@@ -499,28 +491,28 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 
 extern s32 guess_SjisToGlyphCodes(void *a0, void *a1);
 
-#include "../shared/ov/func_8016E9EC__286b6760.h"
+#include "../shared/ov/func_8016E9EC.h"
 
 
 
 // @class: struct
 // @unstuck(P36): none — MATCH (31/31 ins, match_one verified)
 
-#include "../shared/ov/func_8016EAC0__8bfcb845.h"
+#include "../shared/ov/func_8016EAC0.h"
 
 
 
 // @class: loose-typing
 // @unstuck(P36): none — MATCH (u8 v + 0xFF emits addiu 0xFF; v-1 would emit -1/0xffff)
 
-#include "../shared/ov/func_8016EB3C__a0fff8a5.h"
+#include "../shared/ov/func_8016EB3C.h"
 
 
 
 // @class: struct
 // @unstuck(P36): none — MATCH (25 ins). %lo-fold via extern u16 engData_80181FC8[]; predecrement emitted as +0xFF (u8 promote→sb low byte), not -1.
 
-#include "../shared/ov/func_8016EBA8__e2a19108.h"
+#include "../shared/ov/func_8016EBA8.h"
 
 #include "../shared/ov/func_8016EC0C__2000830c.h"
 
@@ -592,7 +584,7 @@ extern s32 guess_SjisToGlyphCodes(void *a0, void *a1);
 
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
-#include "../shared/ov/func_8016F1C4__ba8761c6.h"
+#include "../shared/ov/func_8016F1C4.h"
 
 
 #include "../shared/ov/func_8016F250.h"

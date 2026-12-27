@@ -99,9 +99,9 @@ extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv
 
 #include "../shared/ov/func_801289F0__c6f52b06.h"
 
-#include "../shared/ov/func_80128A28__badd0159.h"
+#include "../shared/ov/func_80128A28.h"
 
-#include "../shared/ov/func_80128AF4__79334e07.h"
+#include "../shared/ov/func_80128AF4.h"
 
 
 #include "../shared/ov/func_80128C14.h"
@@ -119,7 +119,7 @@ extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv
 
 #include "../shared/ov/func_80128ED8.h"
 
-#include "../shared/ov/func_80128FAC__205d953e.h"
+#include "../shared/ov/func_80128FAC.h"
 
 
 #include "../shared/ov/func_80129010.h"
@@ -279,6 +279,6 @@ extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv
 
 #include "../shared/ov/func_8012A988.h"
 
-#include "../shared/ov/func_8012AAAC__8ccde920.h"
+#include "../shared/ov/func_8012AAAC.h"
 
 #include "../shared/ov/func_8012ACA0__1d7a3eb2.h"

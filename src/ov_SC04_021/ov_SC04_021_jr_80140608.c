@@ -27,7 +27,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 #include "common.h"
 
-#include "../shared/ov/func_80140608__2fb5c201.h"
+#include "../shared/ov/func_80140608.h"
 
 
 
@@ -67,7 +67,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 // @class: struct
 // @unstuck(P36): none — MATCH
 
-#include "../shared/ov/func_80140E6C__0b0f53ec.h"
+#include "../shared/ov/func_80140E6C.h"
 
 
 
@@ -86,7 +86,7 @@ extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_Men
 
 extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 
-#include "../shared/ov/func_80141100__bcd39052.h"
+#include "../shared/ov/func_80141100.h"
 
 
 #define addPrim_1412A8(ot, p) (setaddr_1412A8(p, getaddr_1412A8(ot)), setaddr_1412A8(ot, p))
@@ -109,7 +109,7 @@ extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_Men
 
 #include "../shared/ov/func_801416D4.h"
 
-#include "../shared/ov/func_80141788__48b23be8.h"
+#include "../shared/ov/func_80141788.h"
 
 
 #include "../shared/ov/func_801417C4.h"
@@ -176,7 +176,7 @@ extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuH
 //   __asm__ __volatile__("" : : "r"(a)) on the 0xA read so the pinned load is anchored AFTER it in the
 //   ==0 arm (matches the load2-reused-as-$v1 ordering).
 
-#include "../shared/ov/func_801424E4__3a797970.h"
+#include "../shared/ov/func_801424E4.h"
 
 #define SHARED_FN func_801425CC
 #include "../shared/ov/cls_cb4496eb4b67.h"
@@ -187,7 +187,7 @@ extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuH
 // @class: schedule
 // @unstuck(P36): none — MATCH expected; CAE4 block fallthrough, AD50 block goto-tail
 
-#include "../shared/ov/func_80142608__66c77755.h"
+#include "../shared/ov/func_80142608.h"
 
 
 #include "../shared/ov/func_801426D4.h"
@@ -254,14 +254,14 @@ extern u16 D_801270C0;
 //   Escape §17a-1/§20: conform the declaration to the TU's, cast at the use site
 //   (codegen-neutral: the argument still lands in $a0).
 
-#include "../shared/ov/func_80142A10__aae79a19.h"
+#include "../shared/ov/func_80142A10.h"
 
 
 
 // @class: struct
 // @unstuck(P36): none — MATCH (packed-word struct -> lwl/lwr unaligned copy; union byte[] -> $sp-direct lbu; branch-polarity invert -> beqz)
 
-#include "../shared/ov/func_80142A80__e460239a.h"
+#include "../shared/ov/func_80142A80.h"
 
 
 #include "../shared/ov/func_80142B2C.h"
@@ -285,7 +285,7 @@ extern u16 D_801270C0;
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (combined store-assign `*(p)=v0=call()` keeps test/store on $v0, copy to $s0 for the else)
 
-#include "../shared/ov/func_80142DC4__ca355465.h"
+#include "../shared/ov/func_80142DC4.h"
 
 
 
@@ -293,14 +293,14 @@ extern u16 D_801270C0;
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH
 
-#include "../shared/ov/func_80142E38__05b8b1d1.h"
+#include "../shared/ov/func_80142E38.h"
 
 
 
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH
 
-#include "../shared/ov/func_80142EC0__41e70b0a.h"
+#include "../shared/ov/func_80142EC0.h"
 
 
 #include "../shared/ov/func_80142F68.h"
@@ -313,7 +313,7 @@ extern u16 D_801270C0;
 //         survives across guess_InitModelObjectKind3 while $v0 serves the pre-call store/test;
 //         store BEFORE the s1 copy so the store keeps $v0 (not the saved copy).
 
-#include "../shared/ov/func_8014305C__bee6858a.h"
+#include "../shared/ov/func_8014305C.h"
 
 
 #include "../shared/ov/func_801430F4.h"
@@ -327,7 +327,7 @@ extern u16 D_801270C0;
 
 extern void *memcpy(void *, const void *, u32);
 
-#include "../shared/ov/func_801431E8__46c92f8f.h"
+#include "../shared/ov/func_801431E8.h"
 
 
 #include "../shared/ov/func_801432FC.h"
@@ -396,7 +396,7 @@ extern void *memcpy(void *, const void *, u32);
 
 extern void ApplyMatrixSV(void *, void *, void *);
 
-#include "../shared/ov/func_80143D28__ebe16725.h"
+#include "../shared/ov/func_80143D28.h"
 
 #define SHARED_FN func_80143E68
 #include "../shared/ov/cls_0c4fec3595b8.h"
@@ -431,11 +431,11 @@ extern void ApplyMatrixSV(void *, void *, void *);
 // @class: struct
 // @unstuck(P36): none — MATCH (relocation-masked match_one); fn-ptr dispatch table + 0x1c counter, sibling idiom (func_801427EC/func_80143B30)
 
-#include "../shared/ov/func_801442F8__bf05b1dc.h"
+#include "../shared/ov/func_801442F8.h"
 
-#include "../shared/ov/func_80144364__3c74c1b8.h"
+#include "../shared/ov/func_80144364.h"
 
-#include "../shared/ov/func_80144458__17656410.h"
+#include "../shared/ov/func_80144458.h"
 
 
 #include "../shared/ov/func_80144558.h"
@@ -449,9 +449,9 @@ extern void ApplyMatrixSV(void *, void *, void *);
 // @class: struct
 // @unstuck(P36): none — MATCH (65 ins, match_one). Levers: uVar2/$2 + addr/$3 pins; split (uVar2&0xFFFFFFF) into addr then (addr|0x80000000)+8 deref; %hi/%lo of 0x80000008 via plain 0x80000000+8 (match_one masks the target's D_80000008 reloc, real bytes identical); v1/3 magic-divide; gv+fv reassoc (field-0x30 in own temp) loads field first
 
-#include "../shared/ov/func_8014477C__aced5c11.h"
+#include "../shared/ov/func_8014477C.h"
 
-#include "../shared/ov/func_80144880__b53ddac4.h"
+#include "../shared/ov/func_80144880.h"
 
 
 #include "../shared/ov/func_80144988.h"

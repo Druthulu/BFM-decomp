@@ -76,10 +76,7 @@ extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_
 #include "../shared/multi/cls_767854057419.h"
 #undef SHARED_FN
 
-void func_80136C54(void)
-{
-    engData_8017F1B4[D_800B99F0]();
-}
+#include "../shared/ov/func_80136C54.h"
 
 
 // @class: struct
@@ -87,14 +84,7 @@ void func_80136C54(void)
 
 
 /* $v0 at exit: result of func_8001534C; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x64, ov_SC03_007 objdump */
-s32 func_80136C90()
-{
-
-    char buf[10];
-
-    __builtin_memcpy(buf, engData_801A3488, 10);
-    func_8001534C(0, &buf, 0x78, 0x10, 0, 0);
-}
+#include "../shared/ov/func_80136C90.h"
 
 
 
@@ -213,32 +203,7 @@ s32 aF801376E8(int a0, int a1) __asm__("guess_OpenTextWindowCenteredAt");
 
 #include "../shared/ov/func_80137840.h"
 
-void func_801378F0(void) {
-
-    extern u8 D_80127520[];
-    s32 i;
-    s32 si;
-    s32 di;
-    u8 *p;
-
-    guess_ZeroMemory(D_80127520, 0xBFC);
-    i = 0;
-    si = 0;
-    p = guess_g_TextBoxes;
-    di = 0;
-    do {
-        guess_ZeroMemory(p, 0x4C);
-        *(u16 *)&D_80126A28[di]     = *(u16 *)&engData_8017F1BC[si];
-        *(u16 *)&D_80126A28[di + 2] = *(u16 *)&engData_8017F1BC[si + 2];
-        *(u16 *)&D_80126A28[di + 4] = *(u16 *)&engData_8017F1BC[si + 4];
-        *(u16 *)&D_80126A28[di + 6] = *(u16 *)&engData_8017F1BC[si + 6];
-        p += 0x4C;
-        i += 1;
-        si += 8;
-        di += 0x4C;
-    } while (i < 3);
-    func_8013A860();
-}
+#include "../shared/ov/func_801378F0.h"
 
 
 #include "../shared/ov/func_801379D8.h"
@@ -260,14 +225,7 @@ void func_801378F0(void) {
 // @class: remat
 // @unstuck(P36): target CSEs &guess_g_TextBoxes once for load+call arg; force via local pointer
 
-void func_80137B80(void) {
-    int *p = &guess_g_TextBoxes[0].unk0.val;
-    (*(int *)&guess_g_GlyphUploadsLeft) = 0x24;
-    if (*p != 0) {
-        ((void (*)(int *))func_80138BE0)(p);
-    }
-    engData_8017F208 += 1;
-}
+#include "../shared/ov/func_80137B80.h"
 
 
 #include "../shared/ov/func_80137BD8.h"
@@ -278,25 +236,7 @@ void func_80137B80(void) {
 
 extern int D_800A5E60;
 
-int func_80137D08(int arg0, int arg1, short arg2)
-{
-    unsigned char buf[3];
-
-    D_800A5E60 = arg0;
-    D_80126A0A = arg2;
-    ((void (*)(void *, int, int))func_801392FC)(guess_g_TextBoxes, D_80126A0E, arg1);
-    if (D_801269F4[0][0] == 7) {
-        buf[0] = 0x39;
-        buf[1] = 0xFF;
-        buf[2] = 0x71;
-        ((void (*)(void *, void *, int))func_80137DD4)(guess_g_TextBoxes, buf, arg1);
-    } else if (D_801269F4[0][0] == 3) {
-        if (engData_8017F208 & 4) {
-            ((void (*)(void *, int))func_80139680)(guess_g_TextBoxes, arg1);
-        }
-    }
-    return D_800A5E60;
-}
+#include "../shared/ov/func_80137D08.h"
 
 
 #include "../shared/ov/func_80137DD4.h"

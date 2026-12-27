@@ -28,5 +28,5 @@
 // @class: other
 // @stuck: none — MATCH (60 ins). switch() gives signed slti pivot; per-case duplicated call gives per-case a0 setup + nop jal delay
 
-#include "../shared/ov/func_8015A2D8__fc50edf5.h"
+#include "../shared/ov/func_8015A2D8.h"
 

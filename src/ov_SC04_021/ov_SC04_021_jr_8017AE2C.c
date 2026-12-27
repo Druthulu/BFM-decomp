@@ -80,7 +80,7 @@ extern u8 D_8012694C;
 
 #include "../shared/ov/func_8017B7A8__ce4e45fe.h"
 
-#include "../shared/ov/func_8017B824__55afc799.h"
+#include "../shared/ov/func_8017B824.h"
 
 
 
@@ -89,7 +89,7 @@ extern u8 D_8012694C;
 
 extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_StoredViewPointX
 
-#include "../shared/ov/func_8017B880__dfc7ba70.h"
+#include "../shared/ov/func_8017B880.h"
 
 
 // @class: struct

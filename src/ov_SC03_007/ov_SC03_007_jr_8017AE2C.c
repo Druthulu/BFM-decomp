@@ -323,14 +323,7 @@ void func_8017B7A8(void *arg0)
     D_801E9CA8 = (s16) guess_g_StoredViewPointZ;
 }
 
-void func_8017B824(void) {
-    engData_801A5704 = (s16) guess_g_ActiveCamera->unk3C.w.unk48;
-    engData_801A5706 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x4C);
-    engData_801A5708 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x50);
-    engData_801A570C = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x3C);
-    engData_801A570E = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x40);
-    engData_801A5710 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x44);
-}
+#include "../shared/ov/func_8017B824.h"
 
 
 
@@ -339,15 +332,7 @@ void func_8017B824(void) {
 
 extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_StoredViewPointX
 
-void func_8017B880(void)
-{
-    guess_g_StoredRefPointX = engData_801A5704;
-    guess_g_StoredRefPointY = engData_801A5706;
-    guess_g_StoredRefPointZ = engData_801A5708;
-    guess_g_StoredViewPointX = engData_801A570C;
-    guess_g_StoredViewPointY = engData_801A570E;
-    guess_g_StoredViewPointZ = engData_801A5710;
-}
+#include "../shared/ov/func_8017B880.h"
 
 
 // @class: struct

@@ -162,7 +162,7 @@ extern s32 D_8018FA98;
 
 #include "../shared/ov/func_8013E588.h"
 
-#include "../shared/ov/func_8013E5E8__ae7678cf.h"
+#include "../shared/ov/func_8013E5E8.h"
 
 
 #include "../shared/ov/func_8013E67C.h"
