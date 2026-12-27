@@ -702,28 +702,9 @@ extern void func_800D23D0(void *a0);
 #include "../shared/ov/burst_at_camera_side.h"
 #undef SHARED_FN
 
-void func_80180FFC(u8 *p) {
-    u8 *q;
-    s32 t;
-    s32 b;
-    q = *(u8 **)(p + 0x20);
-    ((Unkstruct_8011D030 *)p)->unk14.i.hi.u = ((Unkstruct_8011D030 *)p)->unk14.i.hi.u + ((Unkstruct_8011D030 *)p)->unk14.i.lo;
-    if (((Unkstruct_8011D030 *)p)->unk1C.s < 8) {
-        ((Unkstruct_8011D030 *)p)->unk14.i.lo = ((Unkstruct_8011D030 *)p)->unk14.i.lo - 0x200;
-    } else {
-        ((Unkstruct_8011D030 *)p)->unk14.i.lo = ((Unkstruct_8011D030 *)p)->unk14.i.lo - 0x51;
-    }
-    b = ((Unkstruct_800B5BD8 *)q)->head.unk24.b.unk26 - 2;
-    ((Unkstruct_800B5BD8 *)q)->head.unk18.w.unk1A.s = ((Unkstruct_8011D030 *)p)->unk14.i.hi.u;
-    ((Unkstruct_800B5BD8 *)q)->head.unk24.b.unk26 = b;
-    ((Unkstruct_800B5BD8 *)q)->head.unk24.b.unk25.s = b;
-    ((Unkstruct_800B5BD8 *)q)->head.unk24.b.unk24.s = b;
-    t = ((Unkstruct_8011D030 *)p)->unk1C.s;
-    ((Unkstruct_8011D030 *)p)->unk1C.s = t + 1;
-    if (t >= 0x1E) {
-        ((void (*)(u8 *))guess_FreeSmallObject)(p);
-    }
-}
+#define SHARED_FN func_80180FFC
+#include "../shared/ov/sprite_stretch_and_darken_30.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80181090
 #define SHARED_SLOT D_8018F5B8
@@ -1154,68 +1135,9 @@ void func_801827CC(void *a0)
 
 
 
-/* func_80182930 — spawn/scatter tick for the +0x34 sub-object (state word @0x2).
- * MATCH (45 ins), match_one + rtu_match. Four levers, in the order they were found:
- *
- * 1. §71 sibling-first — same entity shape as func_8017C610 / func_8017C69C in this
- *    TU: sub-object pointer @0x34 read BEFORE the call (it lives in $s1 across the
- *    jal), state word @0x2 bumped last. §3-T4: `beqz $v1,else` => `if (p->f2C) {..}`.
- *    ONE rand() feeds three fields; the raw low 6 bits use a bare `andi` (no extend)
- *    while the >>12 / >>6 uses share one `sll $x,16` — that shared sign-extend is
- *    what forces `r` to be a `short` local rather than an int.
- *
- * 2. §5a CROSS-JUMP — both arms end in `sh ?,0xA($s0)`; gcc tail-merged them (23 off).
- *    They only stay separate because the loaded halfword lands in a DIFFERENT hard
- *    reg per arm, which needs (a) the load to be its own statement at the TOP of each
- *    arm and (b) a SEPARATE temp per arm (t / t2) — one shared temp is one pseudo,
- *    gets one register in both arms, and re-merges. 23 -> 10 -> 6.
- *
- * 3. +0x16 is SIGNED: the target materialises -0x20 as `addiu $v0,$zero,-0x20`, not
- *    `ori 0xffe0`, so that store must go through an s16.
- *
- * 4. §49 BIRTHING BOOST (the last 6 -> 2 -> 0). Residual was two ALU insns swapped
- *    with identical registers; source statement order does NOT flip it, because
- *    sched1's `adjust_priority`/`birthing_insn_p` hands every SET(REG,..) whose dest
- *    has REG_N_SETS==1 a 0x7f000001 priority, so it sinks to just before its consumer
- *    and fixes the .greg LUID order that sched2's tie-break then reads.
- *    THE DIAL: give the offending insn's dest a SECOND set so it loses the boost —
- *    here one `u16 d` reused by both tail statements. It must be a THIRD temp, not
- *    `c` itself: writing `c = c + 1;` also un-boosts c's LOAD, which then starves to
- *    the front of the block and swaps the two `lhu`s instead. Boost the loads, starve
- *    the arithmetic. */
-
-void func_80182930(void *a0)
-{
-    s32 p;
-    s32 obj;
-    short r;
-    u16 t;
-    u16 t2;
-    u16 e;
-    u16 c;
-    u16 d;
-
-    p = (s32)a0;
-    obj = ((Unkstruct_8011D030 *)p)->unk34.val;
-    r = rand();
-    ((Unkstruct_8011D030 *)p)->unk4.i.hi.u = ((Unkstruct_801202A0 *)obj)->unk4.i.hi.u + ((r & 0x3F) - 0x20);
-    if (((Unkstruct_8011D030 *)p)->unk2C.val.s != 0) {
-        t = ((Unkstruct_801202A0 *)obj)->unk8.i.hi.u;
-        ((Unkstruct_8011D030 *)p)->unk14.i.hi.s = 0x20;
-        ((Unkstruct_8011D030 *)p)->unk8.i.hi.u = t - 0x140;
-    } else {
-        t2 = ((Unkstruct_801202A0 *)obj)->unk8.i.hi.u;
-        ((Unkstruct_8011D030 *)p)->unk14.i.hi.s = -0x20;
-        ((Unkstruct_8011D030 *)p)->unk8.i.hi.u = t2;
-    }
-    e = ((Unkstruct_801202A0 *)obj)->unkC.i.hi.u;
-    c = ((Unkstruct_8011D030 *)p)->unk2.u;
-    ((Unkstruct_8011D030 *)p)->unk30.val.s = (r >> 12) & 3;
-    d = ((r >> 6) & 0x3F) - 0x20;
-    ((Unkstruct_8011D030 *)p)->unkC.i.hi.u = e + d;
-    d = c + 1;
-    ((Unkstruct_8011D030 *)p)->unk2.u = d;
-}
+#define SHARED_FN func_80182930
+#include "../shared/ov/streak_start_at_parent.h"
+#undef SHARED_FN
 
 void func_801829E4(void *a0)
 {
@@ -1233,55 +1155,9 @@ void func_801829E4(void *a0)
 
 
 
-void func_80182A40(void *a0)
-{
-    extern void aFunc80016A5C(void *arg0, void *arg1) __asm__("func_80016A5C");
-    Src_80016A7C prim;
-    s32 tail[1]; /* T21.c18: frame tail of the 0x20 request (never touched) */
-    Mtx8_8017C910_80182A40 mtx;
-    s32 p;
-
-    p = (s32)a0;
-    if (((Unkstruct_80182A40 *)p)->unk2C.val.s != 0) {
-        prim.unk0.v0.unk0.v0.v[0].vy = ((Unkstruct_80182A40 *)p)->unk8.i.hi.u - 0x20;
-        prim.unk0.v0.unk0.v0.v[1].vy = ((Unkstruct_80182A40 *)p)->unk8.i.hi.u + 0x20;
-    } else {
-        prim.unk0.v0.unk0.v0.v[0].vy = ((Unkstruct_80182A40 *)p)->unk8.i.hi.u + 0x20;
-        prim.unk0.v0.unk0.v0.v[1].vy = ((Unkstruct_80182A40 *)p)->unk8.i.hi.u - 0x20;
-    }
-    prim.unk0.v0.unk0.v0.v[0].vx = ((Unkstruct_80182A40 *)p)->unk4.i.hi.u;
-    prim.unk0.v0.unk0.v0.v[0].vz = ((Unkstruct_80182A40 *)p)->unkC.i.hi.u;
-    prim.unk0.v0.unk0.v0.v[1].vx = ((Unkstruct_80182A40 *)p)->unk4.i.hi.u;
-    prim.unk0.v0.unk0.v0.v[1].vz = ((Unkstruct_80182A40 *)p)->unkC.i.hi.u;
-    prim.unk10.v0.unk10.v1.unk2 = 0;
-    prim.unk10.v0.unk10.v1.unk1 = 0;
-    prim.unk10.v0.unk10.v1.unk0 = 0;
-    switch (((Unkstruct_80182A40 *)p)->unk30.val.u) {
-    case 0:
-        prim.unk14.v0.unk14.v1.unk0 = 0xFF;
-        prim.unk14.v0.unk14.v1.unk2 = 0;
-        prim.unk14.v0.unk14.v1.unk1 = 0;
-        break;
-    case 1:
-        prim.unk14.v0.unk14.v1.unk1 = 0xFF;
-        prim.unk14.v0.unk14.v1.unk2 = 0;
-        prim.unk14.v0.unk14.v1.unk0 = 0;
-        break;
-    case 2:
-        prim.unk14.v0.unk14.v1.unk2 = 0xFF;
-        prim.unk14.v0.unk14.v1.unk1 = 0;
-        prim.unk14.v0.unk14.v1.unk0 = 0;
-        break;
-    case 3:
-        prim.unk14.v0.unk14.v1.unk2 = 0xFF;
-        prim.unk14.v0.unk14.v1.unk1 = 0xFF;
-        prim.unk14.v0.unk14.v1.unk0 = 0xFF;
-        break;
-    }
-    mtx = D_800AE620;
-    prim.attr.s = 0x50000000;
-    aFunc80016A5C(&prim, &mtx);
-}
+#define SHARED_FN func_80182A40
+#include "../shared/ov/streak_draw_4_colors.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80182BB0__a88cb6e7.h"
@@ -1299,62 +1175,21 @@ void func_80182A40(void *a0)
 
 
 
-void func_80182CB0(s32 a0, s32 a1) {
-    u8 *p;
-    s16 i;
-
-    p = guess_g_ObjectTable;
-    for (i = 0; i < 0x60; i++) {
-        if (((Unkstruct_801202A0 *)p)->unk0 == 0x6B) {
-            ((Unkstruct_801202A0 *)p)->unkD4.p = a0;
-            ((Unkstruct_801202A0 *)p)->unkD8.val = a1;
-            return;
-        }
-        p += 0x10C;
-    }
-}
+#define SHARED_FN func_80182CB0
+#include "../shared/ov/actor_6B_set_unkD4_unkD8.h"
+#undef SHARED_FN
 
 
 
-void func_80182D04(s32 a0, s32 a1, s32 a2) {
-
-    u8 *p;
-    short i;
-
-    p = guess_g_ObjectTable;
-    for (i = 0; i < 0x60; i++) {
-        if (((Unkstruct_801202A0 *)p)->unk0 == 0x6B) {
-            ((Unkstruct_801202A0 *)p)->unk70 = a2;
-            ((Unkstruct_801202A0 *)p)->unkD4.p = a0;
-            ((Unkstruct_801202A0 *)p)->unkD8.val = a1;
-            return;
-        }
-        p += 0x10C;
-    }
-}
+#define SHARED_FN func_80182D04
+#include "../shared/ov/actor_6B_set_unk70_unkD4_unkD8.h"
+#undef SHARED_FN
 
 
 
-void func_80182D5C(void) {
-
-    u8 *p;
-    short i;
-
-    p = guess_g_ObjectTable;
-    for (i = 0; i < 0x60; i++) {
-        if (((Unkstruct_801202A0 *)p)->unk0 == 0x6B) {
-            if (((Unkstruct_801202A0 *)p)->unkCC.val != 0) {
-                guess_ZeroMemory(CAST_SIGN(void *, p, 0xCC), 0x38);
-            }
-            if (((Unkstruct_801202A0 *)p)->unkD0.val != 0) {
-                guess_ZeroMemory(CAST_SIGN(void *, p, 0xD0), 0x38);
-            }
-            guess_FreeActor(p);
-            return;
-        }
-        p += 0x10C;
-    }
-}
+#define SHARED_FN func_80182D5C
+#include "../shared/ov/actor_6B_free.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80182E08
 #define SHARED_SLOT D_8018F7AC

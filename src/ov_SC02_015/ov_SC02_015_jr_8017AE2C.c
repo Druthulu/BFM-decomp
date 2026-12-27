@@ -221,7 +221,9 @@ extern void func_800D23D0(void *a0);
 #undef SHARED_FN
 
 
-#include "../shared/ov/func_8017C0BC.h"
+#define SHARED_FN func_8017C0BC
+#include "../shared/ov/sprite_stretch_and_darken_30.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017C150
 #define SHARED_SLOT D_80181C50
@@ -236,7 +238,9 @@ extern void func_800D23D0(void *a0);
 #undef SHARED_FN
 
 
-#include "../shared/ov/func_8017C230.h"
+#define SHARED_FN func_8017C230
+#include "../shared/ov/sprite_grow_0x1E0_and_darken.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017C294

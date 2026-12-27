@@ -2340,7 +2340,9 @@ void func_80186F44(s32 a0) {
 
 #include "common.h"
 
-#include "../shared/ov/func_80187060__71935dc1.h"
+#define SHARED_FN func_80187060
+#include "../shared/ov/actor_spin_and_move_unkFC.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_801870DC
 #define SHARED_SLOT D_8018F3D4
@@ -2393,20 +2395,9 @@ void func_801871B8(s32 a0) {
 #include "../shared/ov/cls_edd8502ee448.h"
 #undef SHARED_FN
 
-void func_801872D8(int param_1) {
-    short v;
-    ((RenderHead *)*(int *)(param_1 + 0x20))->unk10.w.unk12.s =
-        ((RenderHead *)*(int *)(param_1 + 0x20))->unk10.w.unk12.s + 0x100;
-    ((RenderHead *)*(int *)(param_1 + 0x20))->unk10.w.unk14.s =
-        ((RenderHead *)*(int *)(param_1 + 0x20))->unk10.w.unk14.s + 0x20;
-    v = *(unsigned short *)(param_1 + 0xFC) - 1;
-    ((Unkstruct_801202A0 *)param_1)->unkFC.h = v;
-    if (v == 0) {
-        ((void (*)(void))guess_FreeActor)();
-    } else {
-        ((void (*)(void))guess_ApplyAccelAndVelocity)();
-    }
-}
+#define SHARED_FN func_801872D8
+#include "../shared/ov/actor_spin_and_move_unkFC.h"
+#undef SHARED_FN
 
 
 #include "common.h"
@@ -2585,20 +2576,9 @@ s32 func_80187834(s32 param_1) {
     }
 }
 
-void func_801878D0(int param_1) {
-    short v;
-    ((RenderHead *)*(int *)(param_1 + 0x20))->unk10.w.unk12.s =
-        ((RenderHead *)*(int *)(param_1 + 0x20))->unk10.w.unk12.s + 0x100;
-    ((RenderHead *)*(int *)(param_1 + 0x20))->unk10.w.unk14.s =
-        ((RenderHead *)*(int *)(param_1 + 0x20))->unk10.w.unk14.s + 0x20;
-    v = *(unsigned short *)(param_1 + 0xFC) - 1;
-    ((Unkstruct_801202A0 *)param_1)->unkFC.h = v;
-    if (v == 0) {
-        ((void (*)(void))guess_FreeActor)();
-    } else {
-        ((void (*)(void))guess_ApplyAccelAndVelocity)();
-    }
-}
+#define SHARED_FN func_801878D0
+#include "../shared/ov/actor_spin_and_move_unkFC.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8018794C
 #define SHARED_SLOT D_8018F46C

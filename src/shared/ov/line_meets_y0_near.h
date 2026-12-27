@@ -1,6 +1,5 @@
-/* func_8017C338 — shared body (overlay slot 0x80128158, h_exact ec532abc). ONE source: instantiated by #include at each
- * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-int func_8017C338(short *param_1, short *param_2, short *param_3, int param_4) {
+/* param_3 = where the line through param_1 and param_2 meets y = 0, kept within param_4 of param_1 in x and z; returns -1 when it had to be. The including site defines SHARED_FN. */
+int SHARED_FN(short *param_1, short *param_2, short *param_3, int param_4) {
     s16 i2o;
     int i4o;
     short sVar1; int rx, rz, uVar5;

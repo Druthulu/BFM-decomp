@@ -1,7 +1,6 @@
-/* func_80183604 — shared body (overlay slot 0x80128158, h_exact 79e7b5c8). ONE source: instantiated by #include at each
- * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
+/* sets the actor in +0x64 from state 6 to 0xB when it is near and returns func_80172710, else 0. The including site defines SHARED_FN. */
 extern void func_80178BF8();
-s32 func_80183604(Unkstruct_801202A0 *param_1) {
+s32 SHARED_FN(Unkstruct_801202A0 *param_1) {
     Unkstruct_801202A0 *obj = (s32)param_1;
     Unkstruct_801202A0 *ptr;
     Unkstruct_801202A0 *ptr2;

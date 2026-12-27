@@ -1,6 +1,5 @@
-/* func_8017C0BC — shared body (overlay slot 0x80128158, h_exact dacfc339). ONE source: instantiated by #include at each
- * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8017C0BC(Unkstruct_8011D030 *p) {
+/* the sprite's height follows +0x16, whose speed +0x14 falls fast for 8 frames and slower after; it darkens by 2 a frame and is freed after 30. The including site defines SHARED_FN. */
+void SHARED_FN(Unkstruct_8011D030 *p) {
     RenderHead *q;
     s32 t;
     s32 b;

@@ -198,62 +198,21 @@ void func_8017BE9C(s32 arg0, s32 arg1) {
 
 
 
-void func_8017BF9C(s32 a0, s32 a1) {
-    u8 *p;
-    s16 i;
-
-    p = guess_g_ObjectTable;
-    for (i = 0; i < 0x60; i++) {
-        if (((Unkstruct_801202A0 *)p)->unk0 == 0x6B) {
-            ((Unkstruct_801202A0 *)p)->unkD4.p = a0;
-            ((Unkstruct_801202A0 *)p)->unkD8.val = a1;
-            return;
-        }
-        p += 0x10C;
-    }
-}
+#define SHARED_FN func_8017BF9C
+#include "../shared/ov/actor_6B_set_unkD4_unkD8.h"
+#undef SHARED_FN
 
 
 
-void func_8017BFF0(s32 a0, s32 a1, s32 a2) {
-
-    u8 *p;
-    short i;
-
-    p = guess_g_ObjectTable;
-    for (i = 0; i < 0x60; i++) {
-        if (((Unkstruct_801202A0 *)p)->unk0 == 0x6B) {
-            ((Unkstruct_801202A0 *)p)->unk70 = a2;
-            ((Unkstruct_801202A0 *)p)->unkD4.p = a0;
-            ((Unkstruct_801202A0 *)p)->unkD8.val = a1;
-            return;
-        }
-        p += 0x10C;
-    }
-}
+#define SHARED_FN func_8017BFF0
+#include "../shared/ov/actor_6B_set_unk70_unkD4_unkD8.h"
+#undef SHARED_FN
 
 
 
-void func_8017C048(void) {
-
-    u8 *p;
-    short i;
-
-    p = guess_g_ObjectTable;
-    for (i = 0; i < 0x60; i++) {
-        if (((Unkstruct_801202A0 *)p)->unk0 == 0x6B) {
-            if (((Unkstruct_801202A0 *)p)->unkCC.val != 0) {
-                guess_ZeroMemory(CAST_SIGN(void *, p, 0xCC), 0x38);
-            }
-            if (((Unkstruct_801202A0 *)p)->unkD0.val != 0) {
-                guess_ZeroMemory(CAST_SIGN(void *, p, 0xD0), 0x38);
-            }
-            guess_FreeActor(p);
-            return;
-        }
-        p += 0x10C;
-    }
-}
+#define SHARED_FN func_8017C048
+#include "../shared/ov/actor_6B_free.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017C0F4
 #define SHARED_SLOT D_80194320
@@ -355,34 +314,9 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 #undef SHARED_FN
 
 
-int func_8017CD2C(short *param_1, short *param_2, short *param_3, int param_4) {
-    s16 i2o;
-    int i4o;
-    short sVar1; int rx, rz, uVar5;
-    i4o = param_2[1];
-    i2o = param_1[1]; uVar5 = 0;
-    if (i2o >= i4o) {
-        rx = param_1[0] - i2o * (param_2[0] - param_1[0]);
-        rz = param_1[2] - i2o * (param_2[2] - param_1[2]);
-    } else {
-        int den;
-        int p2x = param_2[0], p2z = param_2[2];
-        den = i2o - i4o;
-        rx = p2x + i4o * (p2x - param_1[0]) / den;
-        rz = p2z + i4o * (p2z - param_1[2]) / den;
-    }
-    if (rx >= -0x7fff) { i2o = 0x7fff; if (rx < 0x8000) i2o = rx; }
-    else i2o = -0x7fff;
-    *param_3 = (short)i2o;
-    if (rz >= -0x7fff) { i2o = 0x7fff; if (rz < 0x8000) i2o = rz; }
-    else i2o = -0x7fff;
-    param_3[2] = (short)i2o; param_3[1] = 0; sVar1 = (short)param_4;
-    if ((int)*param_3 < *param_1 - param_4) { uVar5 = 0xffffffff; *param_3 = *param_1 - sVar1; }
-    if (*param_1 + param_4 < (int)*param_3) { uVar5 = 0xffffffff; *param_3 = *param_1 + sVar1; }
-    if ((int)param_3[2] < param_1[2] - param_4) { uVar5 = 0xffffffff; param_3[2] = param_1[2] - sVar1; }
-    if (param_1[2] + param_4 < (int)param_3[2]) { uVar5 = 0xffffffff; param_3[2] = param_1[2] + sVar1; }
-    return uVar5;
-}
+#define SHARED_FN func_8017CD2C
+#include "../shared/ov/line_meets_y0_near.h"
+#undef SHARED_FN
 
 extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 #define SHARED_FN func_8017CF24

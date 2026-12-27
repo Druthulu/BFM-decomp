@@ -425,7 +425,9 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
-#include "../shared/ov/func_8016DB34.h"
+#define SHARED_FN func_8016DB34
+#include "../shared/ov/sprite_rise_and_shrink.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8016DBD8
@@ -1156,7 +1158,11 @@ extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 
 
 
-#include "../shared/ov/func_80170C74.h"
+#define SHARED_FN func_80170C74
+#define SHARED_SLOT engData_80182130
+#include "../shared/ov/dispatch_unk215.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80170CB0.h"

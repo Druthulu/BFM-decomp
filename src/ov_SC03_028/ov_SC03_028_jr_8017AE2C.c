@@ -218,13 +218,19 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 #undef SHARED_FN
 
 
-#include "../shared/ov/func_8017BFBC.h"
+#define SHARED_FN func_8017BFBC
+#include "../shared/ov/actor_6B_set_unkD4_unkD8.h"
+#undef SHARED_FN
 
 
-#include "../shared/ov/func_8017C010.h"
+#define SHARED_FN func_8017C010
+#include "../shared/ov/actor_6B_set_unk70_unkD4_unkD8.h"
+#undef SHARED_FN
 
 
-#include "../shared/ov/func_8017C068.h"
+#define SHARED_FN func_8017C068
+#include "../shared/ov/actor_6B_free.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017C114
 #define SHARED_SLOT D_8018F418
@@ -345,74 +351,10 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 
 
-/* func_8017D370 -- ov_SC02_011 / ov_SC02_011_jr_8017AE2C   [target: 133 ins]
- *
- * Structural twin of func_8017D0BC (ov_SC03_002/ov_SC03_002_jr_8017AE2C.c),
- * banked [MATCH, 133 ins] this session -- same jr_8017AE2C shared layout,
- * identical struct-offset chain (a0+0x6/0xA/0xE/0x10/0x12/0x16/0x18/0x1A) and
- * identical call sequence (func_80133784 -> ratan2 x2 -> angle-wrap ->
- * RotMatrixY -> ApplyMatrixSV -> func_8012CEB0). Reused verbatim per §136c
- * sibling-first (declaration + expression forms are already byte-proven for
- * this exact body).
- *
- * §136 L1/RC-5 note carried from the twin: `ang` (second ratan2 result) is a
- * GLOBAL allocno spanning the +/-0x480 arms, while the `ang - base` compare
- * temp is a LOCAL allocno in the same block; unpinned gcc hands the local
- * temp $v0 and pushes `ang` to $v1 (REGALLOC-PERM). Pinning `ang` to $v0
- * fixes the swap, and reusing the now-dead `ang` as the a0[0x6] scratch
- * (instead of a fresh local) avoids stealing back the $v0 slot.
- */
 
-
-void func_8017D370(s32 a0) {
-    extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
-    u8 in[8];
-    u8 out[8];
-    Mtx8_8017DE10_8017D370 m;
-    s32 base;
-    s32 ang;
-    s16 arg;
-    s32 d;
-
-    ((SVECTOR *)in)->vx = *(u16 *)(a0 + 0x6) + *(u16 *)(a0 + 0x12);
-    ((SVECTOR *)in)->vy = *(u16 *)(a0 + 0xA) + 8;
-    ((SVECTOR *)in)->vz = *(u16 *)(a0 + 0xE) + *(u16 *)(a0 + 0x1A);
-    ((SVECTOR *)out)->vx = *(u16 *)(a0 + 0x6);
-    ((SVECTOR *)out)->vy = *(u16 *)(a0 + 0xA) + 8;
-    ((SVECTOR *)out)->vz = *(u16 *)(a0 + 0xE);
-    if ((func_80133784(1, &in[0], (s32)&out[0]) & 0xC000) != 0) {
-        base = ratan2(D_801152B0.vx, D_801152B4) & 0xFFF;
-        ang = ratan2(*(s32 *)(a0 + 0x10), *(s32 *)(a0 + 0x18)) & 0xFFF;
-        d = ang - base;
-        d <<= 16;
-        if (d < 0) {
-            ang += 0x480;
-        } else {
-            ang -= 0x480;
-        }
-        arg = base - ang;
-        ang = *(u16 *)(a0 + 0x6);
-        ((SVECTOR *)in)->vx = ang;
-        ((SVECTOR *)in)->vy = *(u16 *)(a0 + 0xA);
-        ((SVECTOR *)in)->vz = *(u16 *)(a0 + 0xE);
-        m = D_800AE620;
-        RotMatrixY(arg, &m);
-        ((SVECTOR *)out)->vx = *(u16 *)(a0 + 0x12);
-        ((SVECTOR *)out)->vy = *(u16 *)(a0 + 0x16);
-        ((SVECTOR *)out)->vz = *(u16 *)(a0 + 0x1A);
-        ApplyMatrixSV(&m, &out[0], &out[0]);
-        ((SVECTOR *)out)->vx = *(u16 *)(a0 + 0x6) + ((s16)CAST_SIGN(u16, out, 0) >> 1);
-        ((SVECTOR *)out)->vy = *(u16 *)(a0 + 0xA) + ((s16)CAST_SIGN(u16, out, 2) >> 1);
-        d = (s16)CAST_SIGN(u16, out, 4) >> 1;
-        ((SVECTOR *)out)->vz = *(u16 *)(a0 + 0xE) + d;
-        if ((func_8012CEB0(&in[0], &out[0], 0) & 0x2000) != 0) {
-            *(s16 *)(a0 + 0x6) = CAST_SIGN(u16, out, 0);
-            *(s16 *)(a0 + 0xA) = CAST_SIGN(u16, out, 2);
-            *(s16 *)(a0 + 0xE) = CAST_SIGN(u16, out, 4);
-        }
-    }
-}
+#define SHARED_FN func_8017D370
+#include "../shared/ov/actor_step_along_wall.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017D584
 #include "../shared/ov/actor_hit_spawn_30_and_jump.h"
@@ -521,34 +463,9 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 #undef SHARED_FN
 
 
-int func_8017DD34(short *param_1, short *param_2, short *param_3, int param_4) {
-    s16 i2o;
-    int i4o;
-    short sVar1; int rx, rz, uVar5;
-    i4o = param_2[1];
-    i2o = param_1[1]; uVar5 = 0;
-    if (i2o >= i4o) {
-        rx = param_1[0] - i2o * (param_2[0] - param_1[0]);
-        rz = param_1[2] - i2o * (param_2[2] - param_1[2]);
-    } else {
-        int den;
-        int p2x = param_2[0], p2z = param_2[2];
-        den = i2o - i4o;
-        rx = p2x + i4o * (p2x - param_1[0]) / den;
-        rz = p2z + i4o * (p2z - param_1[2]) / den;
-    }
-    if (rx >= -0x7fff) { i2o = 0x7fff; if (rx < 0x8000) i2o = rx; }
-    else i2o = -0x7fff;
-    *param_3 = (short)i2o;
-    if (rz >= -0x7fff) { i2o = 0x7fff; if (rz < 0x8000) i2o = rz; }
-    else i2o = -0x7fff;
-    param_3[2] = (short)i2o; param_3[1] = 0; sVar1 = (short)param_4;
-    if ((int)*param_3 < *param_1 - param_4) { uVar5 = 0xffffffff; *param_3 = *param_1 - sVar1; }
-    if (*param_1 + param_4 < (int)*param_3) { uVar5 = 0xffffffff; *param_3 = *param_1 + sVar1; }
-    if ((int)param_3[2] < param_1[2] - param_4) { uVar5 = 0xffffffff; param_3[2] = param_1[2] - sVar1; }
-    if (param_1[2] + param_4 < (int)param_3[2]) { uVar5 = 0xffffffff; param_3[2] = param_1[2] + sVar1; }
-    return uVar5;
-}
+#define SHARED_FN func_8017DD34
+#include "../shared/ov/line_meets_y0_near.h"
+#undef SHARED_FN
 
 extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 #define SHARED_FN func_8017DF2C

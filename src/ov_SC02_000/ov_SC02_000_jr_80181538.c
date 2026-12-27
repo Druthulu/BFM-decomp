@@ -4,7 +4,9 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-#include "../shared/ov/func_80181538__27797037.h"
+#define SHARED_FN func_80181538
+#include "../shared/ov/actor_blink_then_free_by_unk70.h"
+#undef SHARED_FN
 
 void func_801815F4(s32 param_1) {
     ((s32 (*)(s32))guess_ApplyAccelAndVelocity)(param_1);

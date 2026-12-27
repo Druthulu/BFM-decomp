@@ -319,7 +319,9 @@ extern void func_800D23D0(void *a0);
 
 
 
-#include "../shared/ov/func_8017C710__t3f3d6beb.h"
+#define SHARED_FN func_8017C710
+#include "../shared/ov/model_parts_draw_depth_0x20.h"
+#undef SHARED_FN
 
 #include "common.h"
 #include "../shared/engine_prelude.h"
@@ -3970,26 +3972,9 @@ s32 func_80184350(void *arg0)
 
 extern void func_80178BF8(void);
 
-    s32 func_801843DC(param_1)
-s32 param_1;
-{
-        s32 obj = param_1;
-        s32 ptr;
-        s32 ptr2;
-        s32 result;
-        do { ptr = *(s32 *)((char *)obj + 0x64); } while (0);
-        if (*(u16 *)((char *)ptr + 0x2) != 6) {
-            return 0;
-        }
-        result = func_8012BD14(ptr);
-        if (result >= 0x2401) {
-            return 0;
-        }
-        ptr2 = *(s32 *)((char *)obj + 0x64);
-        *(u16 *)((char *)ptr2 + 0x2) = 0xB;
-        func_80178BF8();
-        return (s32)func_80172710;
-    }
+#define SHARED_FN func_801843DC
+#include "../shared/ov/target_state_6_to_B_near.h"
+#undef SHARED_FN
 
 void func_8018444C(void *arg0) {
     s32 v1;

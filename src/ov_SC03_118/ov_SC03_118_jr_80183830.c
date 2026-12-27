@@ -328,23 +328,9 @@ void func_801841C0(s32 param_1) {
     guess_AllocRenderWorkRecord((s32)&D_801C6CF8[D_8018EBA8[guess_g_FrameCounter & 0x1F] * 16]);
 }
 
-s32 func_80184214(s32 a0, s32 a1, s16 a2, s16 a3, s32 a4) {
-    s32 obj;
-
-    obj = (s32)guess_AllocSpriteObjectHigh();
-    if (obj == 0) {
-        return 0;
-    }
-    func_8001CB6C((u8 *)obj, a1, a2, a3);
-    ((Unkstruct_800B5BD8 *)obj)->head.unk10.w.unk10.u = 0xC00;
-    ((Unkstruct_800B5BD8 *)obj)->head.unk24.b.unk27.u = a4;
-    ((Unkstruct_800B5BD8 *)obj)->head.unk18.w.unk1A.u = 0x2D00;
-    ((Unkstruct_800B5BD8 *)obj)->head.unk18.w.unk18.u = 0x2D00;
-    ((Unkstruct_800B5BD8 *)obj)->head.unk8.w.unk8.u = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
-    ((Unkstruct_800B5BD8 *)obj)->head.unk8.w.unkA.u = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
-    ((Unkstruct_800B5BD8 *)obj)->head.unk8.w.unkC.u = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
-    return obj;
-}
+#define SHARED_FN func_80184214
+#include "../shared/ov/alloc_sprite_size_0x2D00.h"
+#undef SHARED_FN
 
 void func_801842DC(s32 arg0) {
     s16 *a;

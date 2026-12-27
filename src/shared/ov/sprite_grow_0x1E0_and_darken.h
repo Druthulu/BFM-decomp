@@ -1,6 +1,5 @@
-/* func_8017C230 — shared body (overlay slot 0x80128158, h_exact 0d563d45). ONE source: instantiated by #include at each
- * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8017C230(Unkstruct_8011D030 *a0) {
+/* the sprite grows by 0x1E0 and darkens by 3 a frame; after 31 frames the object is freed. The including site defines SHARED_FN. */
+void SHARED_FN(Unkstruct_8011D030 *a0) {
     int v0 = a0->unk1C.s;
     unsigned char *p;
     do { p = *(unsigned char **)((u8 *)a0 + 0x20); } while (0);

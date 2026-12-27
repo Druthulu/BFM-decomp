@@ -294,7 +294,9 @@ extern void func_800D23D0(void *a0);
 
 
 
-#include "../shared/ov/func_8017C710__t3f3d6beb.h"
+#define SHARED_FN func_8017C710
+#include "../shared/ov/model_parts_draw_depth_0x20.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017D5F0
 #define SHARED_SLOT D_80190CE4
@@ -3537,7 +3539,9 @@ s32 aF80184350(void *arg0)
 
 #include "common.h"
 
-#include "../shared/ov/func_80183604__79e7b5c8.h"
+#define SHARED_FN func_80183604
+#include "../shared/ov/target_state_6_to_B_near.h"
+#undef SHARED_FN
 
 void func_80183674(void *arg0) {
     s32 v1;

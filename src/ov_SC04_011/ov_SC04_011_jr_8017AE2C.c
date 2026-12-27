@@ -316,44 +316,18 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 
 
-/* func_8017C800 — spawn/scatter tick for the +0x34 sub-object (state word @0x2).
- * MATCH (45 ins), match_one + rtu_match. Four levers, in the order they were found:
- *
- * 1. §71 sibling-first — same entity shape as func_8017C610 / func_8017C69C in this
- *    TU: sub-object pointer @0x34 read BEFORE the call (it lives in $s1 across the
- *    jal), state word @0x2 bumped last. §3-T4: `beqz $v1,else` => `if (p->f2C) {..}`.
- *    ONE rand() feeds three fields; the raw low 6 bits use a bare `andi` (no extend)
- *    while the >>12 / >>6 uses share one `sll $x,16` — that shared sign-extend is
- *    what forces `r` to be a `short` local rather than an int.
- *
- * 2. §5a CROSS-JUMP — both arms end in `sh ?,0xA($s0)`; gcc tail-merged them (23 off).
- *    They only stay separate because the loaded halfword lands in a DIFFERENT hard
- *    reg per arm, which needs (a) the load to be its own statement at the TOP of each
- *    arm and (b) a SEPARATE temp per arm (t / t2) — one shared temp is one pseudo,
- *    gets one register in both arms, and re-merges. 23 -> 10 -> 6.
- *
- * 3. +0x16 is SIGNED: the target materialises -0x20 as `addiu $v0,$zero,-0x20`, not
- *    `ori 0xffe0`, so that store must go through an s16.
- *
- * 4. §49 BIRTHING BOOST (the last 6 -> 2 -> 0). Residual was two ALU insns swapped
- *    with identical registers; source statement order does NOT flip it, because
- *    sched1's `adjust_priority`/`birthing_insn_p` hands every SET(REG,..) whose dest
- *    has REG_N_SETS==1 a 0x7f000001 priority, so it sinks to just before its consumer
- *    and fixes the .greg LUID order that sched2's tie-break then reads.
- *    THE DIAL: give the offending insn's dest a SECOND set so it loses the boost —
- *    here one `u16 d` reused by both tail statements. It must be a THIRD temp, not
- *    `c` itself: writing `c = c + 1;` also un-boosts c's LOAD, which then starves to
- *    the front of the block and swaps the two `lhu`s instead. Boost the loads, starve
- *    the arithmetic. */
-
-#include "../shared/ov/func_8017C800.h"
+#define SHARED_FN func_8017C800
+#include "../shared/ov/streak_start_at_parent.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8017C8B4__3d8efbf9.h"
 
 
 
-#include "../shared/ov/func_8017C910.h"
+#define SHARED_FN func_8017C910
+#include "../shared/ov/streak_draw_4_colors.h"
+#undef SHARED_FN
 
 void func_8017CA80(s32 a0, s32 a1) {
     func_8017CAF8(a0, a1, 0xC, 0);
@@ -374,62 +348,21 @@ void func_8017CA80(s32 a0, s32 a1) {
 
 
 
-void func_8017CB80(s32 a0, s32 a1) {
-    u8 *p;
-    s16 i;
-
-    p = guess_g_ObjectTable;
-    for (i = 0; i < 0x60; i++) {
-        if (((Unkstruct_801202A0 *)p)->unk0 == 0x6B) {
-            ((Unkstruct_801202A0 *)p)->unkD4.p = a0;
-            ((Unkstruct_801202A0 *)p)->unkD8.val = a1;
-            return;
-        }
-        p += 0x10C;
-    }
-}
+#define SHARED_FN func_8017CB80
+#include "../shared/ov/actor_6B_set_unkD4_unkD8.h"
+#undef SHARED_FN
 
 
 
-void func_8017CBD4(s32 a0, s32 a1, s32 a2) {
-
-    u8 *p;
-    short i;
-
-    p = guess_g_ObjectTable;
-    for (i = 0; i < 0x60; i++) {
-        if (((Unkstruct_801202A0 *)p)->unk0 == 0x6B) {
-            ((Unkstruct_801202A0 *)p)->unk70 = a2;
-            ((Unkstruct_801202A0 *)p)->unkD4.p = a0;
-            ((Unkstruct_801202A0 *)p)->unkD8.val = a1;
-            return;
-        }
-        p += 0x10C;
-    }
-}
+#define SHARED_FN func_8017CBD4
+#include "../shared/ov/actor_6B_set_unk70_unkD4_unkD8.h"
+#undef SHARED_FN
 
 
 
-void func_8017CC2C(void) {
-
-    u8 *p;
-    short i;
-
-    p = guess_g_ObjectTable;
-    for (i = 0; i < 0x60; i++) {
-        if (((Unkstruct_801202A0 *)p)->unk0 == 0x6B) {
-            if (((Unkstruct_801202A0 *)p)->unkCC.val != 0) {
-                guess_ZeroMemory(CAST_SIGN(void *, p, 0xCC), 0x38);
-            }
-            if (((Unkstruct_801202A0 *)p)->unkD0.val != 0) {
-                guess_ZeroMemory(CAST_SIGN(void *, p, 0xD0), 0x38);
-            }
-            guess_FreeActor(p);
-            return;
-        }
-        p += 0x10C;
-    }
-}
+#define SHARED_FN func_8017CC2C
+#include "../shared/ov/actor_6B_free.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017CCD8
 #define SHARED_SLOT D_80193EC8

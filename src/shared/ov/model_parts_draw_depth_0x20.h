@@ -1,6 +1,5 @@
-/* func_8017C710 — shared body (overlay slot 0x80128158, h_text 3f3d6beb). ONE source: instantiated by #include at each
- * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8017C710(Unkstruct_8017FA5C *arg0)
+/* draws the parts of a model like model_parts_draw, with a depth offset of 0x20 in place of 0x200. The including site defines SHARED_FN. */
+void SHARED_FN(Unkstruct_8017FA5C *arg0)
 {
 
     extern u8 *D_800A5E60;

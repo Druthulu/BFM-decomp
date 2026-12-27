@@ -190,7 +190,9 @@ void func_80184DF8(s32 param_1) {
 }
 
 
-#include "../shared/ov/func_80184E4C__c7844ae0.h"
+#define SHARED_FN func_80184E4C
+#include "../shared/ov/alloc_sprite_size_0x2D00.h"
+#undef SHARED_FN
 
 void func_80184F14(param_1)
 s32 param_1;
@@ -2503,24 +2505,11 @@ s32 func_801899AC(void *a0, s32 *p) {
 
 
 
-// @class: plumbing
-// @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
-
-void func_801899F4(int param_1)
-{
-    int v0;
-
-    v0 = ((int (*)(void))guess_AllocModelObject)();
-    ((Unkstruct_801202A0 *)param_1)->unk20.val = v0;
-    if (v0 == 0) {
-        ((void (*)(int))guess_FreeActorDuringSpawn)(param_1);
-    } else {
-        guess_InitModelObject(v0, 0);
-        ((Unkstruct_801202A0 *)param_1)->unk58 = (int)&D_80191BFC;
-        ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C = 0x80;
-        *(unsigned short *)(param_1 + 2) += 1;
-    }
-}
+#define SHARED_FN func_801899F4
+#define SHARED_SLOT D_80191BFC
+#include "../shared/ov/alloc_model_unk5C_0x80.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 extern s32 guess_TestGameFlag(s32 arg);
 

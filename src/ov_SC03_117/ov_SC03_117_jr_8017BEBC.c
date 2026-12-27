@@ -337,21 +337,9 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
  * already uses exactly this func-ptr-cast form for guess_FreeSmallObject at line 3374.
  * Casts emit no code -- both calls remain direct `jal`. Byte-neutral. */
 
-void func_8017D840(void *a0)
-{
-    s32 val;
-
-    val = ((Unkstruct_8011D030 *)a0)->unk1C.s;
-    val--;
-    ((Unkstruct_8011D030 *)a0)->unk1C.s = val;
-
-    if (val != -1) {
-        guess_AddVelocityToPos_4((s32)a0);
-        ((Unkstruct_8011D030 *)a0)->unk14.val += 0x1A000;
-    } else {
-        ((void (*)(s32))guess_FreeSmallObject)((s32)a0);
-    }
-}
+#define SHARED_FN func_8017D840
+#include "../shared/ov/fall_while_countdown_unk1C.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017D8A0
 #define SHARED_SLOT D_8018841C
@@ -369,28 +357,9 @@ extern void func_800D23D0(void *a0);
 #include "../shared/ov/burst_at_camera_side.h"
 #undef SHARED_FN
 
-void func_8017DAA0(u8 *p) {
-    u8 *q;
-    s32 t;
-    s32 b;
-    q = *(u8 **)(p + 0x20);
-    ((Unkstruct_8011D030 *)p)->unk14.i.hi.u = ((Unkstruct_8011D030 *)p)->unk14.i.hi.u + ((Unkstruct_8011D030 *)p)->unk14.i.lo;
-    if (((Unkstruct_8011D030 *)p)->unk1C.s < 8) {
-        ((Unkstruct_8011D030 *)p)->unk14.i.lo = ((Unkstruct_8011D030 *)p)->unk14.i.lo - 0x200;
-    } else {
-        ((Unkstruct_8011D030 *)p)->unk14.i.lo = ((Unkstruct_8011D030 *)p)->unk14.i.lo - 0x51;
-    }
-    b = ((Unkstruct_800B5BD8 *)q)->head.unk24.b.unk26 - 2;
-    ((Unkstruct_800B5BD8 *)q)->head.unk18.w.unk1A.s = ((Unkstruct_8011D030 *)p)->unk14.i.hi.u;
-    ((Unkstruct_800B5BD8 *)q)->head.unk24.b.unk26 = b;
-    ((Unkstruct_800B5BD8 *)q)->head.unk24.b.unk25.s = b;
-    ((Unkstruct_800B5BD8 *)q)->head.unk24.b.unk24.s = b;
-    t = ((Unkstruct_8011D030 *)p)->unk1C.s;
-    ((Unkstruct_8011D030 *)p)->unk1C.s = t + 1;
-    if (t >= 0x1E) {
-        ((void (*)(u8 *))guess_FreeSmallObject)(p);
-    }
-}
+#define SHARED_FN func_8017DAA0
+#include "../shared/ov/sprite_stretch_and_darken_30.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017DB34
 #define SHARED_SLOT D_80188424
@@ -404,23 +373,9 @@ void func_8017DAA0(u8 *p) {
 #include "../shared/ov/alloc_sprite_size_0x3000.h"
 #undef SHARED_FN
 
-void func_8017DC14(int a0) {
-    int v0 = ((Unkstruct_8011D030 *)a0)->unk1C.s;
-    unsigned char *p;
-    do { p = *(unsigned char **)(a0 + 0x20); } while (0);
-    ((Unkstruct_8011D030 *)a0)->unk1C.s = v0 + 1;
-    if (v0 >= 0x1F) {
-        KR_AS(s32, guess_FreeSmallObject)();
-    } else {
-        unsigned short hv = *(unsigned short *)(p + 0x1A) + 0x1E0;
-        signed char bv = *(unsigned char *)(p + 0x26) - 3;
-        *(unsigned short *)(p + 0x1A) = hv;
-        *(unsigned short *)(p + 0x18) = hv;
-        *(signed char *)(p + 0x26) = bv;
-        *(signed char *)(p + 0x25) = bv;
-        *(signed char *)(p + 0x24) = bv;
-    }
-}
+#define SHARED_FN func_8017DC14
+#include "../shared/ov/sprite_grow_0x1E0_and_darken.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017DC78
 #define SHARED_SLOT D_8018847C

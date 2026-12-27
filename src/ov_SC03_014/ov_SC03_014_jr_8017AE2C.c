@@ -392,7 +392,9 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 
 
-#include "../shared/ov/func_8017CCC4.h"
+#define SHARED_FN func_8017CCC4
+#include "../shared/ov/sprite_blink_unk1C.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017CD10
 #define SHARED_SLOT func_8017CE10
@@ -669,7 +671,9 @@ extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv
 extern s16 D_8011F9C8;
 extern s16 D_80126B3A;
 
-#include "../shared/ov/func_8017DE8C__t27b2d062.h"
+#define SHARED_FN func_8017DE8C
+#include "../shared/ov/set_flag_16_to_1A_by_80126B3A.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017DF7C

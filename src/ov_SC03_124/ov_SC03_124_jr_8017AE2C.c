@@ -286,7 +286,9 @@ extern void func_800D23D0(void *a0);
 
 
 
-#include "../shared/ov/func_8017C710__t3f3d6beb.h"
+#define SHARED_FN func_8017C710
+#include "../shared/ov/model_parts_draw_depth_0x20.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017D5F0

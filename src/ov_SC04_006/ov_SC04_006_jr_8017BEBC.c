@@ -203,35 +203,35 @@ void func_8017D268(s32 a0) {
 #undef SHARED_FN
 
 
-void func_8017D3E4(s32 self, s16 *pos) {
+void func_8017D3E4(Unkstruct_80126948 *self, s16 *pos) {
     u16 sp10[16];
     u16 sp30[4];
     u16 sp38[3];
 
-    *(s32 *)(self + 0x8) = (s16)guess_EaseToward(*(s16 *)(self + 0x8), *(s16 *)(self + 0xC), 4);
-    *(s32 *)(self + 0x10) = (s16)guess_EaseToward(*(s16 *)(self + 0x10), *(s16 *)(self + 0x14), 4);
-    *(s16 *)(self + 0x18) = func_80012ABC(*(s16 *)(self + 0x18), *(s16 *)(self + 0x20), 4);
-    *(s16 *)(self + 0x1A) = func_80012ABC(*(s16 *)(self + 0x1A), *(s16 *)(self + 0x22), 4);
-    *(s16 *)(self + 0x1C) = func_80012ABC(*(s16 *)(self + 0x1C), *(s16 *)(self + 0x24), 4);
-    *(s16 *)(self + 0x28) = guess_EaseToward(*(s16 *)(self + 0x28), *(s16 *)(self + 0x2E), 0x10);
-    *(s16 *)(self + 0x2A) = guess_EaseToward(*(s16 *)(self + 0x2A), *(s16 *)(self + 0x30), 0x10);
-    *(s16 *)(self + 0x2C) = guess_EaseToward(*(s16 *)(self + 0x2C), *(s16 *)(self + 0x32), 0x10);
+    self->unk8.v0.unk8 = (s16)guess_EaseToward(self->unk8.v1.unk0, self->unkC.v0.unkC.i.lo, 4);
+    self->unk10.val = (s16)guess_EaseToward(self->unk10.i.lo, self->unk14.v1.unk0, 4);
+    self->unk18.s = func_80012ABC(self->unk18.s, self->unk20.s, 4);
+    self->unk1A.s = func_80012ABC(self->unk1A.s, self->unk22.s, 4);
+    self->unk1C.s = func_80012ABC(self->unk1C.s, self->unk24.s, 4);
+    self->unk28 = guess_EaseToward(self->unk28, self->unk2E, 0x10);
+    self->unk2A = guess_EaseToward(self->unk2A, self->unk30, 0x10);
+    self->unk2C = guess_EaseToward(self->unk2C, self->unk32, 0x10);
 
-    *(s32 *)(self + 0x48) = *(s16 *)(self + 0x28) + pos[0];
-    *(s32 *)(self + 0x4C) = *(s16 *)(self + 0x2A) + pos[1];
-    *(s32 *)(self + 0x50) = *(s16 *)(self + 0x2C) + pos[2];
+    self->unk3C.w.unk48 = self->unk28 + pos[0];
+    self->unk3C.w.unk4C = self->unk2A + pos[1];
+    self->unk3C.w.unk50 = self->unk2C + pos[2];
 
-    func_8017DD28((u16 *)(self + 0x18), (s16 *)sp10);
+    func_8017DD28(&self->unk18.u, (s16 *)sp10);
 
     sp30[0] = 0;
     sp30[1] = 0;
-    sp30[2] = *(s32 *)(self + 0x10);
+    sp30[2] = self->unk10.val;
 
     ApplyMatrixSV(sp10, sp30, sp38);
 
-    *(s32 *)(self + 0x3C) = (((s32)sp38[0] << 16) >> 19) + *(s16 *)(self + 0x28) + pos[0];
-    *(s32 *)(self + 0x40) = (((s32)sp38[1] << 16) >> 19) + *(s16 *)(self + 0x2A) + pos[1];
-    *(s32 *)(self + 0x44) = (((s32)sp38[2] << 16) >> 19) + *(s16 *)(self + 0x2C) + pos[2];
+    self->unk3C.w.unk3C = (((s32)sp38[0] << 16) >> 19) + self->unk28 + pos[0];
+    self->unk3C.w.unk40 = (((s32)sp38[1] << 16) >> 19) + self->unk2A + pos[1];
+    self->unk3C.w.unk44 = (((s32)sp38[2] << 16) >> 19) + self->unk2C + pos[2];
 }
 
 /* $v0 at exit: result of func_8013B7F4; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x24, ov_SC04_006 objdump */

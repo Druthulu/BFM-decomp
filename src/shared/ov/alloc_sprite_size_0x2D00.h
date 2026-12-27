@@ -1,6 +1,5 @@
-/* func_80184E4C — shared body (overlay slot 0x80128158, h_exact c7844ae0). ONE source: instantiated by #include at each
- * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-Unkstruct_800B5BD8 *func_80184E4C(Unkstruct_801202A0 *a0, s32 a1, s16 a2, s16 a3, s32 a4) {
+/* allocates a sprite of the image a1, a2, a3, 0x2D00 wide and high, at the actor's position; returns it, or 0 without one. The including site defines SHARED_FN. */
+Unkstruct_800B5BD8 *SHARED_FN(Unkstruct_801202A0 *a0, s32 a1, s16 a2, s16 a3, s32 a4) {
     Unkstruct_800B5BD8 *obj;
     obj = guess_AllocSpriteObjectHigh();
     if (obj == 0) {

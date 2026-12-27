@@ -206,7 +206,9 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 #undef SHARED_FN
 
 
-#include "../shared/ov/func_8017C338__ec532abc.h"
+#define SHARED_FN func_8017C338
+#include "../shared/ov/line_meets_y0_near.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017C530

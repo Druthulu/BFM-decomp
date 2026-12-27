@@ -1,6 +1,5 @@
-/* func_8017DE8C — shared body (overlay slot 0x80128158, h_text 27b2d062). ONE source: instantiated by #include at each
- * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8017DE8C(Unkstruct_80126B58 *a0)
+/* sets one of the game flags 0x16 to 0x1A, chosen by D_80126B3A, when bit 15 of +0xB8 is set; bit 14 only plays a sound. The including site defines SHARED_FN. */
+void SHARED_FN(Unkstruct_80126B58 *a0)
 { extern u16 aD80126B3A_u __asm__("D_80126B3A"); extern s32 aD8011F9C8_w __asm__("D_8011F9C8");
     u16 flags = a0->unkB8.u;
 

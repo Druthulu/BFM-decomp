@@ -75,20 +75,9 @@ void func_80187B40(s32 p) {
 
 #include "../shared/ov/func_80187DB8.h"
 
-void func_80187EB4(int param_1) {
-    short v;
-    ((RenderHead *)*(int *)(param_1 + 0x20))->unk10.w.unk12.s =
-        ((RenderHead *)*(int *)(param_1 + 0x20))->unk10.w.unk12.s + 0x100;
-    ((RenderHead *)*(int *)(param_1 + 0x20))->unk10.w.unk14.s =
-        ((RenderHead *)*(int *)(param_1 + 0x20))->unk10.w.unk14.s + 0x20;
-    v = *(unsigned short *)(param_1 + 0xFC) - 1;
-    ((Unkstruct_801202A0 *)param_1)->unkFC.h = v;
-    if (v == 0) {
-        ((void (*)(void))guess_FreeActor)();
-    } else {
-        ((void (*)(void))guess_ApplyAccelAndVelocity)();
-    }
-}
+#define SHARED_FN func_80187EB4
+#include "../shared/ov/actor_spin_and_move_unkFC.h"
+#undef SHARED_FN
 
 
 #include "common.h"

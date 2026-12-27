@@ -1,6 +1,5 @@
-/* func_8016DB34 — shared body (overlay slot 0x80128158, h_exact 5e5b0146). ONE source: instantiated by #include at each
- * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8016DB34(Unkstruct_8011D030 *param_1)
+/* the sprite rises faster and faster and gets smaller until its sequence ends, then the object is freed. The including site defines SHARED_FN. */
+void SHARED_FN(Unkstruct_8011D030 *param_1)
 {
     Unkstruct_800B5BD8 *iVar2;
     iVar2 = param_1->unk20.s;

@@ -244,7 +244,9 @@ extern void func_800D23D0(void *a0);
 #undef SHARED_FN
 
 
-#include "../shared/ov/func_8017C0BC.h"
+#define SHARED_FN func_8017C0BC
+#include "../shared/ov/sprite_stretch_and_darken_30.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017C150
 #define SHARED_SLOT D_8018A528
@@ -256,7 +258,9 @@ extern void func_800D23D0(void *a0);
 #include "../shared/ov/alloc_sprite_size_0x3000.h"
 #undef SHARED_FN
 
-#include "../shared/ov/func_8017C230.h"
+#define SHARED_FN func_8017C230
+#include "../shared/ov/sprite_grow_0x1E0_and_darken.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017C294__720317ef.h"
 
@@ -1813,50 +1817,11 @@ void func_80180910(void) {
 #include "../shared/ov/cycle_palette_16.h"
 #undef SHARED_FN
 
-// @class: regalloc-order
-// @unstuck(P36): none — MATCH (relocation-masked, 70 ins). pins $s0/$s1 + precomputed a0v anchored in a zero-byte barrier fix the prologue schedule.
-
 extern void func_8012B0B4(SVEC *, s32, s32);
 
-s32 func_801809BC(s32 param_1, s32 param_2)
-{
-    s32 p1 = param_1;
-    s32 p2 = param_2;
-    SVEC in;
-    SVEC out;
-    SVEC buf;
-    s32 d;
-    s32 ang;
-    u16 px, pz;
-    s32 a0v;
-
-    a0v = p1 + 4;
-    if (((s32 (*)(s32, s32))func_8012BC60)(a0v, p2 + 4) >= 0x1000) {
-        return 0;
-    }
-    ang = ratan2((s32)((Unkstruct_801202A0 *)p1)->unkC.i.hi.s - (s32)((Unkstruct_801202A0 *)p2)->unkC.i.hi.s,
-                 (s32)((Unkstruct_801202A0 *)p2)->unk4.i.hi.s - (s32)((Unkstruct_801202A0 *)p1)->unk4.i.hi.s);
-    func_8012B0B4(&buf, (ang - 0x400) & 0xfff, 0x41);
-    d = *(s32 *)&buf;
-    px = CAST_SIGN(u16, p2, 6);
-    out.unk0.v1.unk0 = px;
-    out.unk0.v1.unk2 = ((Unkstruct_801202A0 *)p2)->unk8.i.hi.u;
-    pz = CAST_SIGN(u16, p2, 0xe);
-    out.unk0.v1.unk4 = pz;
-    out.unk0.v1.unk0 = px + d;
-    out.unk0.v1.unk4 = pz + (d >> 16);
-    in.unk0.v1.unk0 = ((Unkstruct_801202A0 *)p1)->unk38.h.unk3A;
-    in.unk0.v1.unk2 = ((Unkstruct_801202A0 *)p1)->unk38.h.unk3E;
-    in.unk0.v1.unk4 = ((Unkstruct_801202A0 *)p1)->unk38.h.unk42;
-    if ((((s32 (*)(SVEC *, SVEC *, s32))func_8012CEB0)(&in, &out, 0) & 0x2000) == 0) {
-        ((void (*)(s32))func_8012ADE4)(p1);
-        return 1;
-    }
-    ((Unkstruct_801202A0 *)p1)->unk4.i.hi.s = out.unk0.v1.unk0;
-    ((Unkstruct_801202A0 *)p1)->unk8.i.hi.s = out.unk0.v1.unk2;
-    ((Unkstruct_801202A0 *)p1)->unkC.i.hi.s = out.unk0.v1.unk4;
-    return 1;
-}
+#define SHARED_FN func_801809BC
+#include "../shared/ov/actor_keep_0x41_from_actor.h"
+#undef SHARED_FN
 
 // @class: struct
 // @unstuck(P36): none — MATCH expected (modeled on byte-proven DEFINE_func_8012E504 idiom: guess_g_ObjectTable base, 0x6480 end, 0x10C stride for-loop)

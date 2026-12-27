@@ -232,7 +232,9 @@ extern void func_800D23D0(void *a0);
 #undef SHARED_FN
 
 
-#include "../shared/ov/func_8017C0BC.h"
+#define SHARED_FN func_8017C0BC
+#include "../shared/ov/sprite_stretch_and_darken_30.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017C150
 #define SHARED_SLOT D_8019473C
@@ -247,7 +249,9 @@ extern void func_800D23D0(void *a0);
 #undef SHARED_FN
 
 
-#include "../shared/ov/func_8017C230.h"
+#define SHARED_FN func_8017C230
+#include "../shared/ov/sprite_grow_0x1E0_and_darken.h"
+#undef SHARED_FN
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
@@ -288,21 +292,9 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
  * already uses exactly this func-ptr-cast form for guess_FreeSmallObject at line 3374.
  * Casts emit no code -- both calls remain direct `jal`. Byte-neutral. */
 
-void func_8017C4F8(void *a0)
-{
-    s32 val;
-
-    val = ((Unkstruct_8011D030 *)a0)->unk1C.s;
-    val--;
-    ((Unkstruct_8011D030 *)a0)->unk1C.s = val;
-
-    if (val != -1) {
-        guess_AddVelocityToPos_4((s32)a0);
-        ((Unkstruct_8011D030 *)a0)->unk14.val += 0x1A000;
-    } else {
-        ((void (*)(s32))guess_FreeSmallObject)((s32)a0);
-    }
-}
+#define SHARED_FN func_8017C4F8
+#include "../shared/ov/fall_while_countdown_unk1C.h"
+#undef SHARED_FN
 
 
 
@@ -553,74 +545,10 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 #undef SHARED_FN
 
 
-/* func_8017DE10 -- ov_SC02_011 / ov_SC02_011_jr_8017AE2C   [target: 133 ins]
- *
- * Structural twin of func_8017D0BC (ov_SC03_002/ov_SC03_002_jr_8017AE2C.c),
- * banked [MATCH, 133 ins] this session -- same jr_8017AE2C shared layout,
- * identical struct-offset chain (a0+0x6/0xA/0xE/0x10/0x12/0x16/0x18/0x1A) and
- * identical call sequence (func_80133784 -> ratan2 x2 -> angle-wrap ->
- * RotMatrixY -> ApplyMatrixSV -> func_8012CEB0). Reused verbatim per §136c
- * sibling-first (declaration + expression forms are already byte-proven for
- * this exact body).
- *
- * §136 L1/RC-5 note carried from the twin: `ang` (second ratan2 result) is a
- * GLOBAL allocno spanning the +/-0x480 arms, while the `ang - base` compare
- * temp is a LOCAL allocno in the same block; unpinned gcc hands the local
- * temp $v0 and pushes `ang` to $v1 (REGALLOC-PERM). Pinning `ang` to $v0
- * fixes the swap, and reusing the now-dead `ang` as the a0[0x6] scratch
- * (instead of a fresh local) avoids stealing back the $v0 slot.
- */
 
-
-void func_8017DE10(s32 a0) {
-    extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
-    u8 in[8];
-    u8 out[8];
-    Mtx8_8017DE10 m;
-    s32 base;
-    s32 ang;
-    s16 arg;
-    s32 d;
-
-    *(s16 *)(in + 0) = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + ((Unkstruct_801202A0 *)a0)->unk10.i.hi.u;
-    *(s16 *)(in + 2) = CAST_ALIAS(u16, a0, 0xA) + 8;
-    *(s16 *)(in + 4) = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u + CAST_ALIAS(u16, a0, 0x1A);
-    *(s16 *)(out + 0) = CAST_ALIAS(u16, a0, 0x6);
-    *(s16 *)(out + 2) = CAST_ALIAS(u16, a0, 0xA) + 8;
-    *(s16 *)(out + 4) = CAST_ALIAS(u16, a0, 0xE);
-    if ((func_80133784(1, &in[0], (s32)&out[0]) & 0xC000) != 0) {
-        base = ratan2(D_801152B0.vx, D_801152B4) & 0xFFF;
-        ang = ratan2(CAST_WIDTH(s32, a0, 0x10), CAST_WIDTH(s32, a0, 0x18)) & 0xFFF;
-        d = ang - base;
-        d <<= 16;
-        if (d < 0) {
-            ang += 0x480;
-        } else {
-            ang -= 0x480;
-        }
-        arg = base - ang;
-        ang = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
-        *(s16 *)(in + 0) = ang;
-        *(s16 *)(in + 2) = CAST_ALIAS(u16, a0, 0xA);
-        *(s16 *)(in + 4) = CAST_ALIAS(u16, a0, 0xE);
-        m = D_800AE620;
-        RotMatrixY(arg, &m);
-        *(s16 *)(out + 0) = ((Unkstruct_801202A0 *)a0)->unk10.i.hi.u;
-        *(s16 *)(out + 2) = *(u16 *)(a0 + 0x16);
-        *(s16 *)(out + 4) = CAST_ALIAS(u16, a0, 0x1A);
-        ApplyMatrixSV(&m, &out[0], &out[0]);
-        *(s16 *)(out + 0) = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + ((s16)*(u16 *)(out + 0) >> 1);
-        *(s16 *)(out + 2) = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u + ((s16)*(u16 *)(out + 2) >> 1);
-        d = (s16)*(u16 *)(out + 4) >> 1;
-        *(s16 *)(out + 4) = CAST_ALIAS(u16, a0, 0xE) + d;
-        if ((func_8012CEB0(&in[0], &out[0], 0) & 0x2000) != 0) {
-            CAST_ALIAS(s16, a0, 0x6) = *(u16 *)(out + 0);
-            CAST_ALIAS(s16, a0, 0xA) = *(u16 *)(out + 2);
-            ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = *(u16 *)(out + 4);
-        }
-    }
-}
+#define SHARED_FN func_8017DE10
+#include "../shared/ov/actor_step_along_wall.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017E024
 #include "../shared/ov/actor_hit_spawn_30_and_jump.h"
@@ -862,20 +790,9 @@ void func_8017F0E0(void *a0)
 }
 
 
-void func_8017F160(s32 *a0)
-{
-    s32 *ptr = (s32 *)a0[8];
-
-    if (a0[7] & 1) {
-        ptr[1] |= 0x80000000;
-    } else {
-        ptr[1] &= 0x7FFFFFFF;
-    }
-
-    *(s16 *)&a0[9] = 3;
-
-    a0[7] += 1;
-}
+#define SHARED_FN func_8017F160
+#include "../shared/ov/sprite_blink_unk1C.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017F1AC
 #define SHARED_SLOT func_8017F2AC
@@ -1110,41 +1027,9 @@ extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv
 extern s16 D_8011F9C8; extern s32 aD8011F9C8_w __asm__("D_8011F9C8");
 extern s16 D_80126B3A;
 
-void func_80180328(a0)
-u8 *a0;
-{
-    u16 flags = *(u16 *)(a0 + 0xB8);
-
-    if (flags & 0x4000) {
-        guess_PlaySoundUnlessSkipped(0x445);
-        return;
-    }
-    if (!(flags & 0x8000)) {
-        return;
-    }
-    func_80147060(a0);
-    switch ((s16)(aD80126B3A_u - 2)) {
-    case 0:
-        guess_SetGameFlag(0x16, 1);
-        func_80029514(0x85);
-        break;
-    case 1:
-        guess_SetGameFlag(0x17, 1);
-        break;
-    case 2:
-        guess_SetGameFlag(0x18, 1);
-        break;
-    case 3:
-        guess_SetGameFlag(0x19, 1);
-        break;
-    case 4:
-        guess_SetGameFlag(0x1A, 1);
-        break;
-    }
-    (aD8011F9C8_w) = 1;
-    func_80174650((s32)a0);
-    func_80171A1C(a0);
-}
+#define SHARED_FN func_80180328
+#include "../shared/ov/set_flag_16_to_1A_by_80126B3A.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_80180418
@@ -1432,68 +1317,9 @@ void func_80180CD4(void *a0)
 
 
 
-/* func_80180D64 — spawn/scatter tick for the +0x34 sub-object (state word @0x2).
- * MATCH (45 ins), match_one + rtu_match. Four levers, in the order they were found:
- *
- * 1. §71 sibling-first — same entity shape as func_8017C610 / func_8017C69C in this
- *    TU: sub-object pointer @0x34 read BEFORE the call (it lives in $s1 across the
- *    jal), state word @0x2 bumped last. §3-T4: `beqz $v1,else` => `if (p->f2C) {..}`.
- *    ONE rand() feeds three fields; the raw low 6 bits use a bare `andi` (no extend)
- *    while the >>12 / >>6 uses share one `sll $x,16` — that shared sign-extend is
- *    what forces `r` to be a `short` local rather than an int.
- *
- * 2. §5a CROSS-JUMP — both arms end in `sh ?,0xA($s0)`; gcc tail-merged them (23 off).
- *    They only stay separate because the loaded halfword lands in a DIFFERENT hard
- *    reg per arm, which needs (a) the load to be its own statement at the TOP of each
- *    arm and (b) a SEPARATE temp per arm (t / t2) — one shared temp is one pseudo,
- *    gets one register in both arms, and re-merges. 23 -> 10 -> 6.
- *
- * 3. +0x16 is SIGNED: the target materialises -0x20 as `addiu $v0,$zero,-0x20`, not
- *    `ori 0xffe0`, so that store must go through an s16.
- *
- * 4. §49 BIRTHING BOOST (the last 6 -> 2 -> 0). Residual was two ALU insns swapped
- *    with identical registers; source statement order does NOT flip it, because
- *    sched1's `adjust_priority`/`birthing_insn_p` hands every SET(REG,..) whose dest
- *    has REG_N_SETS==1 a 0x7f000001 priority, so it sinks to just before its consumer
- *    and fixes the .greg LUID order that sched2's tie-break then reads.
- *    THE DIAL: give the offending insn's dest a SECOND set so it loses the boost —
- *    here one `u16 d` reused by both tail statements. It must be a THIRD temp, not
- *    `c` itself: writing `c = c + 1;` also un-boosts c's LOAD, which then starves to
- *    the front of the block and swaps the two `lhu`s instead. Boost the loads, starve
- *    the arithmetic. */
-
-void func_80180D64(void *a0)
-{
-    s32 p;
-    s32 obj;
-    short r;
-    u16 t;
-    u16 t2;
-    u16 e;
-    u16 c;
-    u16 d;
-
-    p = (s32)a0;
-    obj = ((Unkstruct_8011D030 *)p)->unk34.val;
-    r = rand();
-    ((Unkstruct_8011D030 *)p)->unk4.i.hi.u = ((Unkstruct_801202A0 *)obj)->unk4.i.hi.u + ((r & 0x3F) - 0x20);
-    if (((Unkstruct_8011D030 *)p)->unk2C.val.s != 0) {
-        t = ((Unkstruct_801202A0 *)obj)->unk8.i.hi.u;
-        ((Unkstruct_8011D030 *)p)->unk14.i.hi.s = 0x20;
-        ((Unkstruct_8011D030 *)p)->unk8.i.hi.u = t - 0x140;
-    } else {
-        t2 = ((Unkstruct_801202A0 *)obj)->unk8.i.hi.u;
-        ((Unkstruct_8011D030 *)p)->unk14.i.hi.s = -0x20;
-        ((Unkstruct_8011D030 *)p)->unk8.i.hi.u = t2;
-    }
-    e = ((Unkstruct_801202A0 *)obj)->unkC.i.hi.u;
-    c = ((Unkstruct_8011D030 *)p)->unk2.u;
-    ((Unkstruct_8011D030 *)p)->unk30.val.s = (r >> 12) & 3;
-    d = ((r >> 6) & 0x3F) - 0x20;
-    ((Unkstruct_8011D030 *)p)->unkC.i.hi.u = e + d;
-    d = c + 1;
-    ((Unkstruct_8011D030 *)p)->unk2.u = d;
-}
+#define SHARED_FN func_80180D64
+#include "../shared/ov/streak_start_at_parent.h"
+#undef SHARED_FN
 
 void func_80180E18(void *a0)
 {
@@ -1511,55 +1337,9 @@ void func_80180E18(void *a0)
 
 
 
-void func_80180E74(void *a0)
-{
-    extern void aFunc80016A5C(void *arg0, void *arg1) __asm__("func_80016A5C");
-    Src_80016A7C prim;
-    s32 tail[1]; /* T21.c18: frame tail of the 0x20 request (never touched) */
-    Mtx8_8017C910_80180E74 mtx;
-    s32 p;
-
-    p = (s32)a0;
-    if (((Unkstruct_80180E74 *)p)->unk2C.val.s != 0) {
-        prim.unk0.v0.unk0.v0.v[0].vy = ((Unkstruct_80180E74 *)p)->unk8.i.hi.u - 0x20;
-        prim.unk0.v0.unk0.v0.v[1].vy = ((Unkstruct_80180E74 *)p)->unk8.i.hi.u + 0x20;
-    } else {
-        prim.unk0.v0.unk0.v0.v[0].vy = ((Unkstruct_80180E74 *)p)->unk8.i.hi.u + 0x20;
-        prim.unk0.v0.unk0.v0.v[1].vy = ((Unkstruct_80180E74 *)p)->unk8.i.hi.u - 0x20;
-    }
-    prim.unk0.v0.unk0.v0.v[0].vx = ((Unkstruct_80180E74 *)p)->unk4.i.hi.u;
-    prim.unk0.v0.unk0.v0.v[0].vz = ((Unkstruct_80180E74 *)p)->unkC.i.hi.u;
-    prim.unk0.v0.unk0.v0.v[1].vx = ((Unkstruct_80180E74 *)p)->unk4.i.hi.u;
-    prim.unk0.v0.unk0.v0.v[1].vz = ((Unkstruct_80180E74 *)p)->unkC.i.hi.u;
-    prim.unk10.v0.unk10.v1.unk2 = 0;
-    prim.unk10.v0.unk10.v1.unk1 = 0;
-    prim.unk10.v0.unk10.v1.unk0 = 0;
-    switch (((Unkstruct_80180E74 *)p)->unk30.val.u) {
-    case 0:
-        prim.unk14.v0.unk14.v1.unk0 = 0xFF;
-        prim.unk14.v0.unk14.v1.unk2 = 0;
-        prim.unk14.v0.unk14.v1.unk1 = 0;
-        break;
-    case 1:
-        prim.unk14.v0.unk14.v1.unk1 = 0xFF;
-        prim.unk14.v0.unk14.v1.unk2 = 0;
-        prim.unk14.v0.unk14.v1.unk0 = 0;
-        break;
-    case 2:
-        prim.unk14.v0.unk14.v1.unk2 = 0xFF;
-        prim.unk14.v0.unk14.v1.unk1 = 0;
-        prim.unk14.v0.unk14.v1.unk0 = 0;
-        break;
-    case 3:
-        prim.unk14.v0.unk14.v1.unk2 = 0xFF;
-        prim.unk14.v0.unk14.v1.unk1 = 0xFF;
-        prim.unk14.v0.unk14.v1.unk0 = 0xFF;
-        break;
-    }
-    mtx = D_800AE620;
-    prim.attr.s = 0x50000000;
-    aFunc80016A5C(&prim, &mtx);
-}
+#define SHARED_FN func_80180E74
+#include "../shared/ov/streak_draw_4_colors.h"
+#undef SHARED_FN
 
 
 #include "common.h"

@@ -233,94 +233,13 @@ s32 func_8017EE64(u8 *param_1, s16 *param_2, s16 *param_3, u32 a3) {
 
 
 
-/* func_8017EFF4 — ov_SC02_039 / ov_SC02_039_jr_8017BEBC   (46 ins, MATCH)
- *
- * 2D bounding-box reject on the segment (param_1 -> param_2) against the query
- * point param_3 (x at [0], y at [2]), then a GTE cross-product sign test:
- * func_800495EC is the handwritten `mtc2 SXY0/SXY1/SXY2` NCLIP wrapper at
- * 0x800495EC, so each argument is a packed (u16)x | (y << 16) screen point.
- * Returns 1 when the point is on the "reject" side of a bbox edge, 0 when it is
- * outside the span, else the sign of the NCLIP result (~r >> 31 == r >= 0).
- *
- * LOAD-BEARING CONSTRUCTS — do not "clean up" without re-running match_one:
- *  - three register unions {struct{s16 x,y} v; s32 sxy} a,b,c: the field
- *    stores a.v.x = ax .. become the andi/sll/or packing, and the unions give
- *    the target's 0x50 frame; `return func_800495EC(a.sxy, b.sxy, c.sxy) >= 0;`.
- *    func_8017F0AC below uses the same spelling (P40 T10: replaced its pins
- *    $8/$7/$3, two keepalives, `s32 pad[2]` and do-while(0); lever-free).
- */
+#define SHARED_FN func_8017EFF4
+#include "../shared/ov/point_past_falling_edge.h"
+#undef SHARED_FN
 
-u32 func_8017EFF4(s16 *param_1, s16 *param_2, s16 *param_3) {
-    union {
-        struct {
-            s16 x, y;
-        } v;
-        s32 sxy;
-    } a, b, c;
-    s16 ax, ay, bx, by, cx, cy;
-
-    ax = param_1[0];
-    cx = param_3[0];
-    if (cx < ax) {
-        return 0;
-    }
-    bx = param_2[0];
-    if (bx < cx) {
-        return 1;
-    }
-    by = param_2[1];
-    cy = param_3[2];
-    if (cy < by) {
-        return 0;
-    }
-    ay = param_1[1];
-    if (ay >= cy) {
-        a.v.x = ax;
-        a.v.y = ay;
-        b.v.x = bx;
-        b.v.y = by;
-        c.v.x = cx;
-        c.v.y = cy;
-        return func_800495EC(a.sxy, b.sxy, c.sxy) >= 0;
-    }
-    return 1;
-}
-
-u32 func_8017F0AC(s16 *param_1, s16 *param_2, s16 *param_3) {
-    union {
-        struct {
-            s16 x, y;
-        } v;
-        s32 sxy;
-    } a, b, c;
-    s16 ax, ay, bx, by, cx, cy;
-
-    cx = param_3[0];
-    bx = param_2[0];
-    if (cx < bx) {
-        return 0;
-    }
-    ax = param_1[0];
-    if (ax < cx) {
-        return 1;
-    }
-    cy = param_3[2];
-    ay = param_1[1];
-    if (cy > ay) {
-        return 0;
-    }
-    by = param_2[1];
-    if (cy >= by) {
-        a.v.x = ax;
-        a.v.y = ay;
-        b.v.x = bx;
-        b.v.y = by;
-        c.v.x = cx;
-        c.v.y = cy;
-        return func_800495EC(a.sxy, b.sxy, c.sxy) >= 0;
-    }
-    return 1;
-}
+#define SHARED_FN func_8017F0AC
+#include "../shared/ov/point_past_rising_edge.h"
+#undef SHARED_FN
 
 
 

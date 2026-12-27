@@ -49,7 +49,7 @@ and elf; a stale object, sig row or relocation stops the run with the command th
     object   varying slots joined by address per overlay (twin_objects); conflicts.tsv lists what one name per object cannot cover:
              two-names (two objects, one address in one overlay), constant, space-mix, names-differ / named-in-some, near (one struct?)
 
---check-twins (3.45 T40; not in tools-health yet: 4 copies wait for a decision, T40.c18) reads the same objects and writes no report. A private copy = one source site; it fails in either unit
+--check-twins (3.45 T40; in tools-health) reads the same objects and writes no report. A private copy = one source site; it fails in either unit
 unless a row of config/twin_exceptions.tsv lists it (family address, file), and a row that lists no such copy is stale and fails too:
     family   a family of --twins with more than one h_exact (its data or callees differ by overlay) and at least one private member
     moved    the function's shape (instruction count, masked bytes with its own jump targets relative to its start, relocations, contents of its

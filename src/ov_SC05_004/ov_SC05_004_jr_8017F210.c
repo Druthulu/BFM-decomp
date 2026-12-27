@@ -950,14 +950,9 @@ void func_80180D70(s32 a0)
 #include "../shared/ov/cls_44425dd55bc2.h"
 #undef SHARED_FN
 
-    void func_80180EB8(s32 a0) {
-        s16 v = ((Unkstruct_801202A0 *)a0)->unkFC.h;
-        if (v != 0) {
-            ((Unkstruct_801202A0 *)a0)->unkFC.h = v - 1;
-        } else if (guess_DistSqToPlayer(a0) <= 0xFFFFF) {
-            ((Unkstruct_801202A0 *)a0)->unk2 = 0x9;
-        }
-    }
+#define SHARED_FN func_80180EB8
+#include "../shared/ov/countdown_unkFC_then_state_9_near.h"
+#undef SHARED_FN
 
 void func_80180F18(void *a0) {
     extern u8 D_80126B5C;

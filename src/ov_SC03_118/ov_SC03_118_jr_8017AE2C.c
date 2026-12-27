@@ -371,7 +371,9 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 
 
-#include "../shared/ov/func_8017CCC4.h"
+#define SHARED_FN func_8017CCC4
+#include "../shared/ov/sprite_blink_unk1C.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017CD10
 #define SHARED_SLOT func_8017CE10
@@ -580,7 +582,9 @@ extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv
 extern s16 D_8011F9C8;
 extern s16 D_80126B3A;
 
-#include "../shared/ov/func_8017DE8C__t27b2d062.h"
+#define SHARED_FN func_8017DE8C
+#include "../shared/ov/set_flag_16_to_1A_by_80126B3A.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017DF7C
@@ -691,74 +695,10 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 
 
-/* func_8017EA24 -- ov_SC02_011 / ov_SC02_011_jr_8017AE2C   [target: 133 ins]
- *
- * Structural twin of func_8017D0BC (ov_SC03_002/ov_SC03_002_jr_8017AE2C.c),
- * banked [MATCH, 133 ins] this session -- same jr_8017AE2C shared layout,
- * identical struct-offset chain (a0+0x6/0xA/0xE/0x10/0x12/0x16/0x18/0x1A) and
- * identical call sequence (func_80133784 -> ratan2 x2 -> angle-wrap ->
- * RotMatrixY -> ApplyMatrixSV -> func_8012CEB0). Reused verbatim per §136c
- * sibling-first (declaration + expression forms are already byte-proven for
- * this exact body).
- *
- * §136 L1/RC-5 note carried from the twin: `ang` (second ratan2 result) is a
- * GLOBAL allocno spanning the +/-0x480 arms, while the `ang - base` compare
- * temp is a LOCAL allocno in the same block; unpinned gcc hands the local
- * temp $v0 and pushes `ang` to $v1 (REGALLOC-PERM). Pinning `ang` to $v0
- * fixes the swap, and reusing the now-dead `ang` as the a0[0x6] scratch
- * (instead of a fresh local) avoids stealing back the $v0 slot.
- */
 
-
-void func_8017EA24(s32 a0) {
-    extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
-    u8 in[8];
-    u8 out[8];
-    Mtx8_8017DE10_8017EA24 m;
-    s32 base;
-    s32 ang;
-    s16 arg;
-    s32 d;
-
-    *(s16 *)(in + 0) = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + ((Unkstruct_801202A0 *)a0)->unk10.i.hi.u;
-    *(s16 *)(in + 2) = CAST_ALIAS(u16, a0, 0xA) + 8;
-    *(s16 *)(in + 4) = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u + CAST_ALIAS(u16, a0, 0x1A);
-    *(s16 *)(out + 0) = CAST_ALIAS(u16, a0, 0x6);
-    *(s16 *)(out + 2) = CAST_ALIAS(u16, a0, 0xA) + 8;
-    *(s16 *)(out + 4) = CAST_ALIAS(u16, a0, 0xE);
-    if ((func_80133784(1, &in[0], (s32)&out[0]) & 0xC000) != 0) {
-        base = ratan2(D_801152B0.vx, D_801152B4) & 0xFFF;
-        ang = ratan2(CAST_WIDTH(s32, a0, 0x10), CAST_WIDTH(s32, a0, 0x18)) & 0xFFF;
-        d = ang - base;
-        d <<= 16;
-        if (d < 0) {
-            ang += 0x480;
-        } else {
-            ang -= 0x480;
-        }
-        arg = base - ang;
-        ang = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
-        *(s16 *)(in + 0) = ang;
-        *(s16 *)(in + 2) = CAST_ALIAS(u16, a0, 0xA);
-        *(s16 *)(in + 4) = CAST_ALIAS(u16, a0, 0xE);
-        m = D_800AE620;
-        RotMatrixY(arg, &m);
-        *(s16 *)(out + 0) = ((Unkstruct_801202A0 *)a0)->unk10.i.hi.u;
-        *(s16 *)(out + 2) = *(u16 *)(a0 + 0x16);
-        *(s16 *)(out + 4) = CAST_ALIAS(u16, a0, 0x1A);
-        ApplyMatrixSV(&m, &out[0], &out[0]);
-        *(s16 *)(out + 0) = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + ((s16)*(u16 *)(out + 0) >> 1);
-        *(s16 *)(out + 2) = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u + ((s16)*(u16 *)(out + 2) >> 1);
-        d = (s16)*(u16 *)(out + 4) >> 1;
-        *(s16 *)(out + 4) = CAST_ALIAS(u16, a0, 0xE) + d;
-        if ((func_8012CEB0(&in[0], &out[0], 0) & 0x2000) != 0) {
-            CAST_ALIAS(s16, a0, 0x6) = *(u16 *)(out + 0);
-            CAST_ALIAS(s16, a0, 0xA) = *(u16 *)(out + 2);
-            ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = *(u16 *)(out + 4);
-        }
-    }
-}
+#define SHARED_FN func_8017EA24
+#include "../shared/ov/actor_step_along_wall.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017EC38
 #include "../shared/ov/actor_hit_spawn_30_and_jump.h"
@@ -800,28 +740,9 @@ extern void func_800D23D0(void *a0);
 #include "../shared/ov/burst_at_camera_side.h"
 #undef SHARED_FN
 
-void func_8017F16C(u8 *p) {
-    u8 *q;
-    s32 t;
-    s32 b;
-    q = *(u8 **)(p + 0x20);
-    ((Unkstruct_8011D030 *)p)->unk14.i.hi.u = ((Unkstruct_8011D030 *)p)->unk14.i.hi.u + ((Unkstruct_8011D030 *)p)->unk14.i.lo;
-    if (((Unkstruct_8011D030 *)p)->unk1C.s < 8) {
-        ((Unkstruct_8011D030 *)p)->unk14.i.lo = ((Unkstruct_8011D030 *)p)->unk14.i.lo - 0x200;
-    } else {
-        ((Unkstruct_8011D030 *)p)->unk14.i.lo = ((Unkstruct_8011D030 *)p)->unk14.i.lo - 0x51;
-    }
-    b = ((Unkstruct_800B5BD8 *)q)->head.unk24.b.unk26 - 2;
-    ((Unkstruct_800B5BD8 *)q)->head.unk18.w.unk1A.s = ((Unkstruct_8011D030 *)p)->unk14.i.hi.u;
-    ((Unkstruct_800B5BD8 *)q)->head.unk24.b.unk26 = b;
-    ((Unkstruct_800B5BD8 *)q)->head.unk24.b.unk25.s = b;
-    ((Unkstruct_800B5BD8 *)q)->head.unk24.b.unk24.s = b;
-    t = ((Unkstruct_8011D030 *)p)->unk1C.s;
-    ((Unkstruct_8011D030 *)p)->unk1C.s = t + 1;
-    if (t >= 0x1E) {
-        ((void (*)(u8 *))guess_FreeSmallObject)(p);
-    }
-}
+#define SHARED_FN func_8017F16C
+#include "../shared/ov/sprite_stretch_and_darken_30.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017F200
 #define SHARED_SLOT D_8018D964
@@ -835,23 +756,9 @@ void func_8017F16C(u8 *p) {
 #include "../shared/ov/alloc_sprite_size_0x3000.h"
 #undef SHARED_FN
 
-void func_8017F2E0(int a0) {
-    int v0 = ((Unkstruct_8011D030 *)a0)->unk1C.s;
-    unsigned char *p;
-    do { p = *(unsigned char **)(a0 + 0x20); } while (0);
-    ((Unkstruct_8011D030 *)a0)->unk1C.s = v0 + 1;
-    if (v0 >= 0x1F) {
-        KR_AS(s32, guess_FreeSmallObject)();
-    } else {
-        unsigned short hv = *(unsigned short *)(p + 0x1A) + 0x1E0;
-        signed char bv = *(unsigned char *)(p + 0x26) - 3;
-        *(unsigned short *)(p + 0x1A) = hv;
-        *(unsigned short *)(p + 0x18) = hv;
-        *(signed char *)(p + 0x26) = bv;
-        *(signed char *)(p + 0x25) = bv;
-        *(signed char *)(p + 0x24) = bv;
-    }
-}
+#define SHARED_FN func_8017F2E0
+#include "../shared/ov/sprite_grow_0x1E0_and_darken.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017F344
 #define SHARED_SLOT D_8018DA1C

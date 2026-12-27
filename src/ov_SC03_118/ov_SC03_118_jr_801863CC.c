@@ -1029,7 +1029,9 @@ void func_80187F2C(s32 a0)
 #undef SHARED_FN
 
 
-#include "../shared/ov/func_80188074.h"
+#define SHARED_FN func_80188074
+#include "../shared/ov/countdown_unkFC_then_state_9_near.h"
+#undef SHARED_FN
 
 
 void func_801880D4(s32 a0)

@@ -1,6 +1,5 @@
-/* func_8017D0BC — shared body (overlay slot 0x80128158, h_exact 4f23330c). ONE source: instantiated by #include at each
- * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8017D0BC(Unkstruct_801202A0 *a0) {
+/* when the actor's step is blocked (func_80133784), moves it half a step turned along the surface, unless that is blocked too. The including site defines SHARED_FN. */
+void SHARED_FN(Unkstruct_801202A0 *a0) {
     extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
     SVECTOR in;
     SVECTOR out;

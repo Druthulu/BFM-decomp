@@ -1356,7 +1356,7 @@ extern void func_8017DB74(u8 *);
 extern void func_8017DD7C(void);
 extern void func_8017FA78(Unkstruct_801202A0 *, s16, s16);
 extern void func_8017FAEC(Unkstruct_801202A0 *);
-extern void func_8017FBC8(s32);
+extern void func_8017FBC8(Unkstruct_801202A0 *);
 extern void func_80180368(void);
 extern void func_80180390(void);
 extern void func_801803B8(void);

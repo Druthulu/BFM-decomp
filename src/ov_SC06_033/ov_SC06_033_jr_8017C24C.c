@@ -82,21 +82,9 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
  * already uses exactly this func-ptr-cast form for guess_FreeSmallObject at line 3374.
  * Casts emit no code -- both calls remain direct `jal`. Byte-neutral. */
 
-void func_8017D390(void *a0)
-{
-    s32 val;
-
-    val = ((Unkstruct_8011D030 *)a0)->unk1C.s;
-    val--;
-    ((Unkstruct_8011D030 *)a0)->unk1C.s = val;
-
-    if (val != -1) {
-        guess_AddVelocityToPos_4((s32)a0);
-        ((Unkstruct_8011D030 *)a0)->unk14.val += 0x1A000;
-    } else {
-        ((void (*)(s32))guess_FreeSmallObject)((s32)a0);
-    }
-}
+#define SHARED_FN func_8017D390
+#include "../shared/ov/fall_while_countdown_unk1C.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017D3F0
 #include "../shared/ov/cls_7f3d0ea0cfdf.h"

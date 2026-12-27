@@ -595,7 +595,7 @@ extern void (*D_80189648[])(void);
 extern void (*D_80189654[])(void);
 extern s16 D_80189664[][4];
 extern s16 D_80189668[][4];
-extern void (*D_80189690[])(void);
+extern void (*D_80189690[])(Unkstruct_80126B58 *);
 extern void *D_80189694;
 extern u8 D_80189974;
 extern u8 D_80189975;

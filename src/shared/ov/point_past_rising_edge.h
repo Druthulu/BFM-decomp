@@ -1,6 +1,5 @@
-/* func_8017D6AC — shared body (overlay slot 0x80128158, h_exact 703b5fd0). ONE source: instantiated by #include at each
- * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-u32 func_8017D6AC(s16 *param_1, s16 *param_2, s16 *param_3) {
+/* 1 when the point param_3 (x, z) is on the +x side of the edge from param_2 up to param_1, else 0. The including site defines SHARED_FN. */
+u32 SHARED_FN(s16 *param_1, s16 *param_2, s16 *param_3) {
     union {
         struct {
             s16 x, y;

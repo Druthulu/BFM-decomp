@@ -32,20 +32,20 @@
  },
  "counts": {
   "real_c_functions": 350531,
-  "dedup_shared_of_real": 330653,
+  "dedup_shared_of_real": 330744,
   "linked_psyq_objects": 1256,
   "verbatim_asm_bodies": 1,
   "sdk_verbatim_bodies": 13,
   "include_asm_stubs": 0,
   "non_matching": 0,
   "matchable": 363678,
-  "dedup_groups": 3189,
-  "dedup_instances": 342507,
-  "unique_function_bodies": 23095,
+  "dedup_groups": 3186,
+  "dedup_instances": 342598,
+  "unique_function_bodies": 23001,
   "duplicate_source_copies": 1,
   "duplicate_source_classes": 1,
-  "text_tier_groups": 490,
-  "text_tier_instances": 78303,
+  "text_tier_groups": 507,
+  "text_tier_instances": 78642,
   "deferred_same_address_texts": 0,
   "deferred_same_address_copies": 0,
   "levers": {
@@ -60,7 +60,7 @@
    "unmarked": 0,
    "volatile_sites": 121,
    "register_keyword_sites": 50,
-   "gte_sites": 3939,
+   "gte_sites": 3905,
    "asm_routines_in_c_shells": {
     "PERMANENT-VERBATIM": 1,
     "SDK-VERBATIM": 8
@@ -116,7 +116,7 @@
     "census": "cache/census/P38/residue_census.json",
     "date": "2026-12-26",
     "head": "9d37608a9c",
-    "gate_line": "check-casts: raw P=85737 I=34752 X=7610 M=3468 (uncovered P=0 I=0 X=0 M=0); macros CAST_ALIAS=3214 CAST_SIGN=11006 CAST_WIDTH=7530 CAST_MISALIGNED=1935 CAST_NONSTRUCT=632 LOBU=12 LOH=20 HIH=49 LOHU=253 HIHU=31 LOW=120 LOWU=669 RET_AS=1502 KR_AS=2198 (unbacked 858); lying=0 (ledgered 0)",
+    "gate_line": "check-casts: raw P=85737 I=34752 X=7610 M=3468 (uncovered P=0 I=0 X=0 M=0); macros CAST_ALIAS=3214 CAST_SIGN=11006 CAST_WIDTH=7530 CAST_MISALIGNED=1935 CAST_NONSTRUCT=632 LOBU=12 LOH=20 HIH=49 LOHU=253 HIHU=31 LOW=120 LOWU=669 RET_AS=1502 KR_AS=2198 (unbacked 876); lying=0 (ledgered 0)",
     "what": "type_census --check-casts --residue: raw dereference sites per form, split into covered (a rung-S RESIDUAL(<cause>) ledger entry) and uncovered; reinterpret-macro sites KEPT (backed by a rung-S KEPT entry) and unbacked; lying declarations ledgered",
     "raw": {
      "P": 85737,
@@ -137,7 +137,7 @@
      "M": 0
     },
     "macro_sites": 29171,
-    "macro_unbacked": 858,
+    "macro_unbacked": 876,
     "lying": 0,
     "lying_ledgered": 0
    }
@@ -1065,7 +1065,7 @@
   {
    "binary": "ov_SC01_077",
    "real": 2504,
-   "shared": 2339,
+   "shared": 2341,
    "linked": 0,
    "byte_identical": 2585,
    "matchable": 2585,
@@ -1075,7 +1075,7 @@
   {
    "binary": "ov_SC01_080",
    "real": 2435,
-   "shared": 2315,
+   "shared": 2316,
    "linked": 0,
    "byte_identical": 2514,
    "matchable": 2514,
@@ -1095,7 +1095,7 @@
   {
    "binary": "ov_SC02_000",
    "real": 2597,
-   "shared": 2414,
+   "shared": 2418,
    "linked": 0,
    "byte_identical": 2683,
    "matchable": 2683,
@@ -1105,7 +1105,7 @@
   {
    "binary": "ov_SC02_003",
    "real": 2597,
-   "shared": 2414,
+   "shared": 2418,
    "linked": 0,
    "byte_identical": 2683,
    "matchable": 2683,
@@ -1125,7 +1125,7 @@
   {
    "binary": "ov_SC02_005",
    "real": 2843,
-   "shared": 2357,
+   "shared": 2361,
    "linked": 0,
    "byte_identical": 2928,
    "matchable": 2928,
@@ -1135,7 +1135,7 @@
   {
    "binary": "ov_SC02_011",
    "real": 2804,
-   "shared": 2461,
+   "shared": 2467,
    "linked": 0,
    "byte_identical": 2895,
    "matchable": 2895,
@@ -1165,7 +1165,7 @@
   {
    "binary": "ov_SC02_017",
    "real": 2647,
-   "shared": 2405,
+   "shared": 2406,
    "linked": 0,
    "byte_identical": 2734,
    "matchable": 2734,
@@ -1215,7 +1215,7 @@
   {
    "binary": "ov_SC02_031",
    "real": 2479,
-   "shared": 2382,
+   "shared": 2385,
    "linked": 0,
    "byte_identical": 2564,
    "matchable": 2564,
@@ -1265,7 +1265,7 @@
   {
    "binary": "ov_SC03_001",
    "real": 2776,
-   "shared": 2414,
+   "shared": 2415,
    "linked": 0,
    "byte_identical": 2869,
    "matchable": 2869,
@@ -1295,7 +1295,7 @@
   {
    "binary": "ov_SC03_006",
    "real": 2679,
-   "shared": 2429,
+   "shared": 2431,
    "linked": 0,
    "byte_identical": 2767,
    "matchable": 2767,
@@ -1355,7 +1355,7 @@
   {
    "binary": "ov_SC03_014",
    "real": 2598,
-   "shared": 2436,
+   "shared": 2443,
    "linked": 0,
    "byte_identical": 2687,
    "matchable": 2687,
@@ -1365,7 +1365,7 @@
   {
    "binary": "ov_SC03_015",
    "real": 2598,
-   "shared": 2436,
+   "shared": 2443,
    "linked": 0,
    "byte_identical": 2687,
    "matchable": 2687,
@@ -1385,7 +1385,7 @@
   {
    "binary": "ov_SC03_024",
    "real": 2552,
-   "shared": 2409,
+   "shared": 2411,
    "linked": 0,
    "byte_identical": 2643,
    "matchable": 2643,
@@ -1395,7 +1395,7 @@
   {
    "binary": "ov_SC03_028",
    "real": 2583,
-   "shared": 2348,
+   "shared": 2352,
    "linked": 0,
    "byte_identical": 2666,
    "matchable": 2666,
@@ -1595,7 +1595,7 @@
   {
    "binary": "ov_SC03_105",
    "real": 2513,
-   "shared": 2326,
+   "shared": 2327,
    "linked": 0,
    "byte_identical": 2599,
    "matchable": 2599,
@@ -1605,7 +1605,7 @@
   {
    "binary": "ov_SC03_107",
    "real": 2414,
-   "shared": 2317,
+   "shared": 2318,
    "linked": 0,
    "byte_identical": 2497,
    "matchable": 2497,
@@ -1645,7 +1645,7 @@
   {
    "binary": "ov_SC03_111",
    "real": 2430,
-   "shared": 2342,
+   "shared": 2348,
    "linked": 0,
    "byte_identical": 2512,
    "matchable": 2512,
@@ -1655,7 +1655,7 @@
   {
    "binary": "ov_SC03_112",
    "real": 2447,
-   "shared": 2329,
+   "shared": 2332,
    "linked": 0,
    "byte_identical": 2528,
    "matchable": 2528,
@@ -1665,7 +1665,7 @@
   {
    "binary": "ov_SC03_113",
    "real": 2388,
-   "shared": 2324,
+   "shared": 2326,
    "linked": 0,
    "byte_identical": 2470,
    "matchable": 2470,
@@ -1705,7 +1705,7 @@
   {
    "binary": "ov_SC03_117",
    "real": 2474,
-   "shared": 2350,
+   "shared": 2354,
    "linked": 0,
    "byte_identical": 2559,
    "matchable": 2559,
@@ -1715,7 +1715,7 @@
   {
    "binary": "ov_SC03_118",
    "real": 2595,
-   "shared": 2428,
+   "shared": 2432,
    "linked": 0,
    "byte_identical": 2687,
    "matchable": 2687,
@@ -1725,7 +1725,7 @@
   {
    "binary": "ov_SC03_119",
    "real": 2595,
-   "shared": 2428,
+   "shared": 2432,
    "linked": 0,
    "byte_identical": 2687,
    "matchable": 2687,
@@ -1875,7 +1875,7 @@
   {
    "binary": "ov_SC04_011",
    "real": 2720,
-   "shared": 2367,
+   "shared": 2370,
    "linked": 0,
    "byte_identical": 2805,
    "matchable": 2805,
@@ -1895,7 +1895,7 @@
   {
    "binary": "ov_SC04_015",
    "real": 2522,
-   "shared": 2364,
+   "shared": 2367,
    "linked": 0,
    "byte_identical": 2613,
    "matchable": 2613,
@@ -1965,7 +1965,7 @@
   {
    "binary": "ov_SC05_001",
    "real": 2492,
-   "shared": 2366,
+   "shared": 2368,
    "linked": 0,
    "byte_identical": 2576,
    "matchable": 2576,
@@ -1995,7 +1995,7 @@
   {
    "binary": "ov_SC05_004",
    "real": 2385,
-   "shared": 2324,
+   "shared": 2326,
    "linked": 0,
    "byte_identical": 2466,
    "matchable": 2466,
@@ -2005,7 +2005,7 @@
   {
    "binary": "ov_SC05_005",
    "real": 2413,
-   "shared": 2342,
+   "shared": 2344,
    "linked": 0,
    "byte_identical": 2493,
    "matchable": 2493,
@@ -2055,7 +2055,7 @@
   {
    "binary": "ov_SC05_010",
    "real": 2507,
-   "shared": 2340,
+   "shared": 2341,
    "linked": 0,
    "byte_identical": 2590,
    "matchable": 2590,
@@ -2105,7 +2105,7 @@
   {
    "binary": "ov_SC06_000",
    "real": 2604,
-   "shared": 2396,
+   "shared": 2400,
    "linked": 0,
    "byte_identical": 2691,
    "matchable": 2691,
@@ -2285,7 +2285,7 @@
   {
    "binary": "ov_SC06_033",
    "real": 2546,
-   "shared": 2340,
+   "shared": 2341,
    "linked": 0,
    "byte_identical": 2632,
    "matchable": 2632,

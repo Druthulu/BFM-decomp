@@ -1,6 +1,5 @@
-/* func_8017C910 — shared body (overlay slot 0x80128158, h_exact 78b65cae). ONE source: instantiated by #include at each
- * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8017C910(Unkstruct_8011D030 *a0)
+/* draws the streak, 0x40 high, black at one end and in one of 4 colors (+0x30) at the other. The including site defines SHARED_FN. */
+void SHARED_FN(Unkstruct_8011D030 *a0)
 {
     extern Mtx8_8017C910 aD800AE620 __asm__("D_800AE620");
     extern void aFunc80016A5C(void *arg0, void *arg1) __asm__("func_80016A5C");

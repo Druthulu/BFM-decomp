@@ -215,7 +215,9 @@ extern void func_800D23D0(void *a0);
 #undef SHARED_FN
 
 
-#include "../shared/ov/func_8017C0BC.h"
+#define SHARED_FN func_8017C0BC
+#include "../shared/ov/sprite_stretch_and_darken_30.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017C150
 #define SHARED_SLOT D_8018DEE0
@@ -230,7 +232,9 @@ extern void func_800D23D0(void *a0);
 #undef SHARED_FN
 
 
-#include "../shared/ov/func_8017C230.h"
+#define SHARED_FN func_8017C230
+#include "../shared/ov/sprite_grow_0x1E0_and_darken.h"
+#undef SHARED_FN
 
 
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
@@ -524,20 +528,8 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
  * already uses exactly this func-ptr-cast form for guess_FreeSmallObject at line 3374.
  * Casts emit no code -- both calls remain direct `jal`. Byte-neutral. */
 
-void func_8017DED4(void *a0)
-{
-    s32 val;
-
-    val = ((Unkstruct_8011D030 *)a0)->unk1C.s;
-    val--;
-    ((Unkstruct_8011D030 *)a0)->unk1C.s = val;
-
-    if (val != -1) {
-        guess_AddVelocityToPos_4((s32)a0);
-        ((Unkstruct_8011D030 *)a0)->unk14.val += 0x1A000;
-    } else {
-        ((void (*)(s32))guess_FreeSmallObject)((s32)a0);
-    }
-}
+#define SHARED_FN func_8017DED4
+#include "../shared/ov/fall_while_countdown_unk1C.h"
+#undef SHARED_FN
 
 

@@ -149,74 +149,10 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 
 
-/* func_8017E878 -- ov_SC02_011 / ov_SC02_011_jr_8017AE2C   [target: 133 ins]
- *
- * Structural twin of func_8017D0BC (ov_SC03_002/ov_SC03_002_jr_8017AE2C.c),
- * banked [MATCH, 133 ins] this session -- same jr_8017AE2C shared layout,
- * identical struct-offset chain (a0+0x6/0xA/0xE/0x10/0x12/0x16/0x18/0x1A) and
- * identical call sequence (func_80133784 -> ratan2 x2 -> angle-wrap ->
- * RotMatrixY -> ApplyMatrixSV -> func_8012CEB0). Reused verbatim per §136c
- * sibling-first (declaration + expression forms are already byte-proven for
- * this exact body).
- *
- * §136 L1/RC-5 note carried from the twin: `ang` (second ratan2 result) is a
- * GLOBAL allocno spanning the +/-0x480 arms, while the `ang - base` compare
- * temp is a LOCAL allocno in the same block; unpinned gcc hands the local
- * temp $v0 and pushes `ang` to $v1 (REGALLOC-PERM). Pinning `ang` to $v0
- * fixes the swap, and reusing the now-dead `ang` as the a0[0x6] scratch
- * (instead of a fresh local) avoids stealing back the $v0 slot.
- */
 
-
-void func_8017E878(s32 a0) {
-    extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
-    u8 in[8];
-    u8 out[8];
-    Mtx8_8017DE10_8017E878 m;
-    s32 base;
-    s32 ang;
-    s16 arg;
-    s32 d;
-
-    ((Unkstruct_8017E878_2 *)in)->vx = *(u16 *)(a0 + 0x6) + *(u16 *)(a0 + 0x12);
-    ((Unkstruct_8017E878_2 *)in)->vy = *(u16 *)(a0 + 0xA) + 8;
-    ((Unkstruct_8017E878_2 *)in)->vz = *(u16 *)(a0 + 0xE) + *(u16 *)(a0 + 0x1A);
-    ((Unkstruct_8017E878 *)out)->vx = *(u16 *)(a0 + 0x6);
-    ((Unkstruct_8017E878 *)out)->vy = *(u16 *)(a0 + 0xA) + 8;
-    ((Unkstruct_8017E878 *)out)->vz = *(u16 *)(a0 + 0xE);
-    if ((func_80133784(1, &in[0], (s32)&out[0]) & 0xC000) != 0) {
-        base = ratan2(D_801152B0.vx, D_801152B4) & 0xFFF;
-        ang = ratan2(*(s32 *)(a0 + 0x10), *(s32 *)(a0 + 0x18)) & 0xFFF;
-        d = ang - base;
-        d <<= 16;
-        if (d < 0) {
-            ang += 0x480;
-        } else {
-            ang -= 0x480;
-        }
-        arg = base - ang;
-        ang = *(u16 *)(a0 + 0x6);
-        ((Unkstruct_8017E878_2 *)in)->vx = ang;
-        ((Unkstruct_8017E878_2 *)in)->vy = *(u16 *)(a0 + 0xA);
-        ((Unkstruct_8017E878_2 *)in)->vz = *(u16 *)(a0 + 0xE);
-        m = D_800AE620;
-        RotMatrixY(arg, &m);
-        ((Unkstruct_8017E878 *)out)->vx = *(u16 *)(a0 + 0x12);
-        ((Unkstruct_8017E878 *)out)->vy = *(u16 *)(a0 + 0x16);
-        ((Unkstruct_8017E878 *)out)->vz = *(u16 *)(a0 + 0x1A);
-        ApplyMatrixSV(&m, &out[0], &out[0]);
-        ((Unkstruct_8017E878 *)out)->vx = *(u16 *)(a0 + 0x6) + ((s16)CAST_SIGN(u16, out, 0) >> 1);
-        ((Unkstruct_8017E878 *)out)->vy = *(u16 *)(a0 + 0xA) + ((s16)CAST_SIGN(u16, out, 2) >> 1);
-        d = (s16)CAST_SIGN(u16, out, 4) >> 1;
-        ((Unkstruct_8017E878 *)out)->vz = *(u16 *)(a0 + 0xE) + d;
-        if ((func_8012CEB0(&in[0], &out[0], 0) & 0x2000) != 0) {
-            *(s16 *)(a0 + 0x6) = CAST_SIGN(u16, out, 0);
-            *(s16 *)(a0 + 0xA) = CAST_SIGN(u16, out, 2);
-            *(s16 *)(a0 + 0xE) = CAST_SIGN(u16, out, 4);
-        }
-    }
-}
+#define SHARED_FN func_8017E878
+#include "../shared/ov/actor_step_along_wall.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017EA8C
 #include "../shared/ov/actor_hit_spawn_30_and_jump.h"
@@ -2003,14 +1939,9 @@ void func_801824DC(s32 a0)
 #include "../shared/ov/cls_44425dd55bc2.h"
 #undef SHARED_FN
 
-    void func_80182624(s32 a0) {
-        s16 v = ((Unkstruct_801202A0 *)a0)->unkFC.h;
-        if (v != 0) {
-            ((Unkstruct_801202A0 *)a0)->unkFC.h = v - 1;
-        } else if (guess_DistSqToPlayer(a0) <= 0xFFFFF) {
-            ((Unkstruct_801202A0 *)a0)->unk2 = 0x9;
-        }
-    }
+#define SHARED_FN func_80182624
+#include "../shared/ov/countdown_unkFC_then_state_9_near.h"
+#undef SHARED_FN
 
 
 void func_80182684(s32 a0) {

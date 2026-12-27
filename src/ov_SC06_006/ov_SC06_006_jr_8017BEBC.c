@@ -179,8 +179,6 @@ void func_8017D0FC(void) {
 
 #include "common.h"
 
-/* decl_prior: TU declares func_8017D278(s32 param_1, s16 *param_2) at
-   src/ov_SC06_006/ov_SC06_006_jr_8017BEBC.c:3275 (law 3 — adopted verbatim). */
 
 /* TU-existing declarations (law 2), copied verbatim: */
 
@@ -196,40 +194,40 @@ void func_8017D0FC(void) {
    /* 0x20; .t @ +0x14 */
       /* 0x08 */
 
-void func_8017D278(s32 param_1, s16 *param_2)
+void func_8017D278(Unkstruct_80126948 *param_1, s16 *param_2)
 {
     Mtx_8017D278 mtx;    /* sp+0x10 */
     Sv_8017D278 vec;     /* sp+0x30 */
     Sv_8017D278 out;     /* sp+0x38 */
 
-    *(s32 *)(param_1 + 8) = D_801F8AEC;
-    *(s32 *)(param_1 + 0x10) = (s16)guess_EaseToward((s32)*(s16 *)(param_1 + 0x10), (s32)*(s16 *)(param_1 + 0x14), 4);
-    *(s16 *)(param_1 + 0x18) = func_80012ABC((s32)*(s16 *)(param_1 + 0x18), (s32)*(s16 *)(param_1 + 0x20), 4);
-    *(s16 *)(param_1 + 0x1a) = func_80012ABC((s32)*(s16 *)(param_1 + 0x1a), (s32)*(s16 *)(param_1 + 0x22), 4);
-    *(s16 *)(param_1 + 0x1c) = func_80012ABC((s32)*(s16 *)(param_1 + 0x1c), (s32)*(s16 *)(param_1 + 0x24), 4);
-    *(s16 *)(param_1 + 0x28) = guess_EaseToward((s32)*(s16 *)(param_1 + 0x28), (s32)*(s16 *)(param_1 + 0x2e), 0x10);
-    *(s16 *)(param_1 + 0x2a) = guess_EaseToward((s32)*(s16 *)(param_1 + 0x2a), (s32)*(s16 *)(param_1 + 0x30), 0x10);
-    *(s16 *)(param_1 + 0x2c) = guess_EaseToward((s32)*(s16 *)(param_1 + 0x2c), (s32)*(s16 *)(param_1 + 0x32), 0x10);
+    param_1->unk8.v0.unk8 = D_801F8AEC;
+    param_1->unk10.val = (s16)guess_EaseToward((s32)param_1->unk10.i.lo, (s32)param_1->unk14.v1.unk0, 4);
+    param_1->unk18.s = func_80012ABC((s32)param_1->unk18.s, (s32)param_1->unk20.s, 4);
+    param_1->unk1A.s = func_80012ABC((s32)param_1->unk1A.s, (s32)param_1->unk22.s, 4);
+    param_1->unk1C.s = func_80012ABC((s32)param_1->unk1C.s, (s32)param_1->unk24.s, 4);
+    param_1->unk28 = guess_EaseToward((s32)param_1->unk28, (s32)param_1->unk2E, 0x10);
+    param_1->unk2A = guess_EaseToward((s32)param_1->unk2A, (s32)param_1->unk30, 0x10);
+    param_1->unk2C = guess_EaseToward((s32)param_1->unk2C, (s32)param_1->unk32, 0x10);
 
-    *(s32 *)(param_1 + 0x48) = (s32)*(s16 *)(param_1 + 0x28) + (s32)param_2[0];
-    *(s32 *)(param_1 + 0x4c) = (s32)*(s16 *)(param_1 + 0x2a) + (s32)param_2[1];
-    *(s32 *)(param_1 + 0x50) = (s32)*(s16 *)(param_1 + 0x2c) + (s32)param_2[2];
+    param_1->unk3C.w.unk48 = (s32)param_1->unk28 + (s32)param_2[0];
+    param_1->unk3C.w.unk4C = (s32)param_1->unk2A + (s32)param_2[1];
+    param_1->unk3C.w.unk50 = (s32)param_1->unk2C + (s32)param_2[2];
 
-    RotMatrixZYX(param_1 + 0x18, (s32)&mtx);
+    RotMatrixZYX(&param_1->unk18, (s32)&mtx);
 
-    mtx.t[0] = (s32)*(s16 *)(param_1 + 0x28) + (s32)param_2[0];
-    mtx.t[1] = (s32)*(s16 *)(param_1 + 0x2a) + (s32)param_2[1];
-    mtx.t[2] = (s32)*(s16 *)(param_1 + 0x2c) + (s32)param_2[2];
+    mtx.t[0] = (s32)param_1->unk28 + (s32)param_2[0];
+    mtx.t[1] = (s32)param_1->unk2A + (s32)param_2[1];
+    mtx.t[2] = (s32)param_1->unk2C + (s32)param_2[2];
 
     vec.vx = 0;
     vec.vy = 0;
-    vec.vz = (s16)*(s32 *)(param_1 + 0x10);
+    vec.vz = (s16)param_1->unk10.val;
 
     guess_RotTransSVWithMatrix((s32)&mtx, (s32)&vec, (s32)&out);
 
-    *(s32 *)(param_1 + 0x3c) = (s32)out.vx;
-    *(s32 *)(param_1 + 0x40) = (s32)out.vy;
-    *(s32 *)(param_1 + 0x44) = (s32)out.vz;
+    param_1->unk3C.w.unk3C = (s32)out.vx;
+    param_1->unk3C.w.unk40 = (s32)out.vy;
+    param_1->unk3C.w.unk44 = (s32)out.vz;
 }
 
 void func_8017D400(void) {

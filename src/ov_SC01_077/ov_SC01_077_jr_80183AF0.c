@@ -54,39 +54,10 @@ M2C_UNK func_8017D900();                            /* extern */
 void func_8017D98C();                            /* extern */
 void func_8017F240();                            /* extern */
 
-// @class: regalloc-order
-// @unstuck(P36): none — MATCH (mask pinned $a1/$5 + p pinned $v0/$2; switch w/ distributed guess_FreeActor tail via dup calls + cross-jump merge)
-
 extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
-void func_80183AF0(s32 param_1) {
-    s32 *p;
-    s32 mask;
-
-    mask = 0x80000000;
-    p = CAST_SIGN(s32 *, param_1, 0x20);
-    p[1] ^= mask;
-    if (((s32 (*)(s32 a0))guess_TickWaitTimer)(param_1) == 0) {
-        return;
-    }
-    func_80130D48(param_1);
-    switch ((s32)((u32)CAST_SIGN(u16, param_1, 0x70) << 0x10) >> 0x18) {
-    case 0:
-    case 1:
-    case 2:
-    case 5:
-    case 6:
-        ((void (*)(s32))func_8012C098)(param_1);
-        return;
-    case 3:
-    case 7:
-        ((void (*)(s32))guess_FreeActor)(param_1);
-        return;
-    case 4:
-        D_801270CC = D_801270CC - 1;
-        ((void (*)(s32))guess_FreeActor)(param_1);
-        return;
-    }
-}
+#define SHARED_FN func_80183AF0
+#include "../shared/ov/actor_blink_then_free_by_unk70.h"
+#undef SHARED_FN
 
 

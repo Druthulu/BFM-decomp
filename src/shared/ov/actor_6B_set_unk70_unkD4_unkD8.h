@@ -1,6 +1,5 @@
-/* func_8017C010 — shared body (overlay slot 0x80128158, h_exact 60e98391). ONE source: instantiated by #include at each
- * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8017C010(s32 a0, s32 a1, s32 a2) {
+/* stores a2, a0 and a1 in +0x70, +0xD4 and +0xD8 of the first actor of kind 0x6B. The including site defines SHARED_FN. */
+void SHARED_FN(s32 a0, s32 a1, s32 a2) {
     Unkstruct_801202A0 *p;
     short i;
     p = guess_g_ObjectTable;

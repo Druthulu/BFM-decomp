@@ -1,7 +1,6 @@
-/* func_8017E404 — shared body (overlay slot 0x80128158, h_exact 7c41de81). ONE source: instantiated by #include at each
- * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
+/* when the two actors are near, puts param_1 at the distance 0x41 from param_2 unless the way is blocked; returns whether they were near. The including site defines SHARED_FN. */
 extern void func_8012B0B4(SVEC *, s32, s32);
-s32 func_8017E404(Unkstruct_801202A0 *param_1, Unkstruct_801202A0 *param_2)
+s32 SHARED_FN(Unkstruct_801202A0 *param_1, Unkstruct_801202A0 *param_2)
 {
     Unkstruct_801202A0 *p1 = param_1;
     Unkstruct_801202A0 *p2 = param_2;

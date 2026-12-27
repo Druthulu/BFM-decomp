@@ -239,7 +239,9 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
  * already uses exactly this func-ptr-cast form for guess_FreeSmallObject at line 3374.
  * Casts emit no code -- both calls remain direct `jal`. Byte-neutral. */
 
-#include "../shared/ov/func_8017C120__c2ebbc57.h"
+#define SHARED_FN func_8017C120
+#include "../shared/ov/fall_while_countdown_unk1C.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017C180
 #define SHARED_SLOT D_80186DE0
@@ -412,26 +414,10 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 
 
-/* func_8017D0BC -- ov_SC02_011 / ov_SC02_011_jr_8017AE2C   [target: 133 ins]
- *
- * Structural twin of func_8017D0BC (ov_SC03_002/ov_SC03_002_jr_8017AE2C.c),
- * banked [MATCH, 133 ins] this session -- same jr_8017AE2C shared layout,
- * identical struct-offset chain (a0+0x6/0xA/0xE/0x10/0x12/0x16/0x18/0x1A) and
- * identical call sequence (func_80133784 -> ratan2 x2 -> angle-wrap ->
- * RotMatrixY -> ApplyMatrixSV -> func_8012CEB0). Reused verbatim per §136c
- * sibling-first (declaration + expression forms are already byte-proven for
- * this exact body).
- *
- * §136 L1/RC-5 note carried from the twin: `ang` (second ratan2 result) is a
- * GLOBAL allocno spanning the +/-0x480 arms, while the `ang - base` compare
- * temp is a LOCAL allocno in the same block; unpinned gcc hands the local
- * temp $v0 and pushes `ang` to $v1 (REGALLOC-PERM). Pinning `ang` to $v0
- * fixes the swap, and reusing the now-dead `ang` as the a0[0x6] scratch
- * (instead of a fresh local) avoids stealing back the $v0 slot.
- */
 
-
-#include "../shared/ov/func_8017D0BC__4f23330c.h"
+#define SHARED_FN func_8017D0BC
+#include "../shared/ov/actor_step_along_wall.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017D2D0
 #include "../shared/ov/actor_hit_spawn_30_and_jump.h"

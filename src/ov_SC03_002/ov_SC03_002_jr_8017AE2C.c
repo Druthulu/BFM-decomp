@@ -240,7 +240,9 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
  * already uses exactly this func-ptr-cast form for guess_FreeSmallObject at line 3374.
  * Casts emit no code -- both calls remain direct `jal`. Byte-neutral. */
 
-#include "../shared/ov/func_8017C120__c2ebbc57.h"
+#define SHARED_FN func_8017C120
+#include "../shared/ov/fall_while_countdown_unk1C.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017C180
 #define SHARED_SLOT D_80188F90
@@ -454,35 +456,13 @@ extern u8 D_80126B5C; extern s16 aD80126B5C_s __asm__("D_80126B5C");   /* TU lin
 #undef SHARED_FN
 
 
-/* func_8017D0BC -- ov_SC03_002 / ov_SC03_002_jr_8017AE2C   [MATCH, 133 ins]
- *
- * Entity "turn toward the target, then step" tick.
- *   in[]  (sp+0x10)  -- SVECTOR probe source
- *   out[] (sp+0x18)  -- SVECTOR probe result / motion delta
- *   m     (sp+0x20)  -- 8-word matrix copied from D_800AE620
- * §136 L5: local stack slots are assigned in DECLARATION order from 0x10, so the
- * declaration order in/out/m IS the 0x10/0x18/0x20 layout.  The u8[8] + `*(s16 *)`
- * access form is taken from the byte-proven twin DEFINE_func_8014FA70 (engine_core.h
- * 15801): it is what produces `lhu` reads and `sh` writes on the same slots.
- *
- * §136 L1/RC-5 note on the ONE pin.  `ang` (the second ratan2 result) is a GLOBAL
- * allocno -- it spans the +/-0x480 arms -- while the `ang - base` compare temp is a
- * LOCAL allocno inside the same block.  local_alloc runs BEFORE global_alloc and hands
- * the local temp the lowest free scratch, so unpinned gcc always gives the temp $v0 and
- * pushes `ang` to $v1 (REGALLOC-PERM/$v0>$v1>$v0, 7 mismatches; density levers L1-L5,
- * a re-tie barrier, ternary/arm-splitting and declaration reordering were all tried and
- * none can outrank a local allocno).  Pinning `ang` to $v0 fixes that, but per RC-5 the
- * pin also keeps $v0 reserved where `ang` is already dead, which stole the `in[0]`
- * scratch (2 mismatches).  Reusing the dead `ang` AS that scratch releases it -- hence
- * the `ang = *(u16 *)(a0 + 0x6);` line.  `arg` must be an s16 local assigned right after
- * the arms (not an inline cast at the call) so the sign-extension lands in $a0.
- */
-
 /* 8-word matrix block. Uniquely named so it can never collide with the TU's own types;
    identical layout to engine_types.h's Blk20 / Mtx8_8016CBC0. */
 
 /* --- forms taken VERBATIM from the TU (src/ov_SC03_002/ov_SC03_002_jr_8017AE2C.c) --- */
-#include "../shared/ov/func_8017D0BC__4f23330c.h"
+#define SHARED_FN func_8017D0BC
+#include "../shared/ov/actor_step_along_wall.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017D2D0
 #include "../shared/ov/actor_hit_spawn_30_and_jump.h"

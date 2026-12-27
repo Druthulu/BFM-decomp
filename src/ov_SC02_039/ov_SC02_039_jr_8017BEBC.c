@@ -142,36 +142,9 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 #include "../shared/ov/func_8017D484__c0e31b07.h"
 
 
-/* func_8017D5F4 — ov_SC02_039 / ov_SC02_039_jr_8017BEBC   (46 ins, MATCH)
- *
- * 2D bounding-box reject on the segment (param_1 -> param_2) against the query
- * point param_3 (x at [0], y at [2]), then a GTE cross-product sign test:
- * func_800495EC is the handwritten `mtc2 SXY0/SXY1/SXY2` NCLIP wrapper at
- * 0x800495EC, so each argument is a packed (u16)x | (y << 16) screen point.
- * Returns 1 when the point is on the "reject" side of a bbox edge, 0 when it is
- * outside the span, else the sign of the NCLIP result (~r >> 31 == r >= 0).
- *
- * LOAD-BEARING CONSTRUCTS — do not "clean up" without re-running match_one:
- *  - s16 locals assigned from the s16 loads: store_expr into a PROMOTE_MODE
- *    pseudo emits `lh <temp>` + `addu <var>,<temp>,$zero`; the compares use the
- *    temp, the packing uses the copy. That copy pair is 6 of the 46 insns.
- *  - `(u16)ay << 16` (not `(s32)ay << 16`): the unsigned conversion of a signed
- *    promoted short forces the widening copy for the y terms too; the signed
- *    form lets combine fold it into the sll and loses 3 insns.
- *  - `do { ... } while (0)` around the tail: the loop note bumps loop_depth, so
- *    flow.c's `reg_n_refs += loop_depth` reweights the K2 density priorities.
- *    A bare `{ ... }` block instead permutes $t1..$t4 (11 mismatches).
- *  - the two zero-byte `__asm__` re-ties (cookbook §30 / gcc-2.7.2-map regalloc):
- *    the first makes the pinned $t0/$a3/$v1 conflict with the cx load temp
- *    (pushing it to $t1); the second keeps the ax/bx/cx copies live past their
- *    own `andi` so the mask does not reuse the dying source register.
- *    They emit no instructions; they only move the allocation.
- *  - the $8/$7/$3 pins on la/lb/lc (cookbook §17): local-alloc otherwise hands
- *    the three masks $v0/$v1/$a3 and the whole global assignment shifts down.
- *  - `s32 pad[2]`: dead locals for the target's 0x50 frame (vars=56).
- */
-
-#include "../shared/ov/func_8017D5F4__014cbc20.h"
+#define SHARED_FN func_8017D5F4
+#include "../shared/ov/point_past_falling_edge.h"
+#undef SHARED_FN
 
 
 
@@ -181,7 +154,9 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 
 
-#include "../shared/ov/func_8017D6AC__703b5fd0.h"
+#define SHARED_FN func_8017D6AC
+#include "../shared/ov/point_past_rising_edge.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017D764
 #include "../shared/ov/cls_92b955ce5d93.h"

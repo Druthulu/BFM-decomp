@@ -1336,24 +1336,11 @@ s32 func_8018AE50(void *a0, s32 *p) {
 
 
 
-// @class: plumbing
-// @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
-
-void func_8018AE98(int param_1)
-{
-    int v0;
-
-    v0 = ((int (*)(void))guess_AllocModelObject)();
-    ((Unkstruct_801202A0 *)param_1)->unk20.val = v0;
-    if (v0 == 0) {
-        ((void (*)(int))guess_FreeActorDuringSpawn)(param_1);
-    } else {
-        guess_InitModelObject(v0, 0);
-        ((Unkstruct_801202A0 *)param_1)->unk58 = (int)&D_80190C9C;
-        ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C = 0x80;
-        *(unsigned short *)(param_1 + 2) += 1;
-    }
-}
+#define SHARED_FN func_8018AE98
+#define SHARED_SLOT D_80190C9C
+#include "../shared/ov/alloc_model_unk5C_0x80.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 extern s32 guess_TestGameFlag(s32);
 

@@ -1946,14 +1946,9 @@ void func_80183844(s32 a0)
 #include "../shared/ov/cls_44425dd55bc2.h"
 #undef SHARED_FN
 
-    void func_8018398C(s32 a0) {
-        s16 v = ((Unkstruct_801202A0 *)a0)->unkFC.h;
-        if (v != 0) {
-            ((Unkstruct_801202A0 *)a0)->unkFC.h = v - 1;
-        } else if (guess_DistSqToPlayer(a0) <= 0xFFFFF) {
-            ((Unkstruct_801202A0 *)a0)->unk2 = 0x9;
-        }
-    }
+#define SHARED_FN func_8018398C
+#include "../shared/ov/countdown_unkFC_then_state_9_near.h"
+#undef SHARED_FN
 
 
 void func_801839EC(void *a0) {

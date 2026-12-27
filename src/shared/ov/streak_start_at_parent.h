@@ -1,6 +1,5 @@
-/* func_8017C800 — shared body (overlay slot 0x80128158, h_exact 82e4577a). ONE source: instantiated by #include at each
- * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8017C800(Unkstruct_8011D030 *a0)
+/* places a streak at random up to 0x20 beside the actor in +0x34, above it and moving down or at it and moving up (+0x2C), with a random color. The including site defines SHARED_FN. */
+void SHARED_FN(Unkstruct_8011D030 *a0)
 {
     Unkstruct_8011D030 *p;
     Unkstruct_80126B58 *obj;

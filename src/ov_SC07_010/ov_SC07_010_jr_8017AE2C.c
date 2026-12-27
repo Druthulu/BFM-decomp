@@ -195,7 +195,9 @@ extern void RotTransSV(void *a0, void *a1, void *a2);
 #undef SHARED_FN
 
 
-#include "../shared/ov/func_8017C338__ec532abc.h"
+#define SHARED_FN func_8017C338
+#include "../shared/ov/line_meets_y0_near.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017C530

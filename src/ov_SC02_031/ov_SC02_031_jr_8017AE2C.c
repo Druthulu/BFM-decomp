@@ -246,7 +246,9 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
  * already uses exactly this func-ptr-cast form for guess_FreeSmallObject at line 3374.
  * Casts emit no code -- both calls remain direct `jal`. Byte-neutral. */
 
-#include "../shared/ov/func_8017C120__c2ebbc57.h"
+#define SHARED_FN func_8017C120
+#include "../shared/ov/fall_while_countdown_unk1C.h"
+#undef SHARED_FN
 
 
 
@@ -855,74 +857,10 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 
 
-/* func_8017EE3C -- ov_SC02_011 / ov_SC02_011_jr_8017AE2C   [target: 133 ins]
- *
- * Structural twin of func_8017D0BC (ov_SC03_002/ov_SC03_002_jr_8017AE2C.c),
- * banked [MATCH, 133 ins] this session -- same jr_8017AE2C shared layout,
- * identical struct-offset chain (a0+0x6/0xA/0xE/0x10/0x12/0x16/0x18/0x1A) and
- * identical call sequence (func_80133784 -> ratan2 x2 -> angle-wrap ->
- * RotMatrixY -> ApplyMatrixSV -> func_8012CEB0). Reused verbatim per §136c
- * sibling-first (declaration + expression forms are already byte-proven for
- * this exact body).
- *
- * §136 L1/RC-5 note carried from the twin: `ang` (second ratan2 result) is a
- * GLOBAL allocno spanning the +/-0x480 arms, while the `ang - base` compare
- * temp is a LOCAL allocno in the same block; unpinned gcc hands the local
- * temp $v0 and pushes `ang` to $v1 (REGALLOC-PERM). Pinning `ang` to $v0
- * fixes the swap, and reusing the now-dead `ang` as the a0[0x6] scratch
- * (instead of a fresh local) avoids stealing back the $v0 slot.
- */
 
-
-void func_8017EE3C(s32 a0) {
-    extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
-    u8 in[8];
-    u8 out[8];
-    Mtx8_8017DE10_8017EE3C m;
-    s32 base;
-    s32 ang;
-    s16 arg;
-    s32 d;
-
-    *(s16 *)(in + 0) = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + ((Unkstruct_801202A0 *)a0)->unk10.i.hi.u;
-    *(s16 *)(in + 2) = CAST_ALIAS(u16, a0, 0xA) + 8;
-    *(s16 *)(in + 4) = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u + CAST_ALIAS(u16, a0, 0x1A);
-    *(s16 *)(out + 0) = CAST_ALIAS(u16, a0, 0x6);
-    *(s16 *)(out + 2) = CAST_ALIAS(u16, a0, 0xA) + 8;
-    *(s16 *)(out + 4) = CAST_ALIAS(u16, a0, 0xE);
-    if ((func_80133784(1, &in[0], (s32)&out[0]) & 0xC000) != 0) {
-        base = ratan2(D_801152B0.vx, D_801152B4) & 0xFFF;
-        ang = ratan2(CAST_WIDTH(s32, a0, 0x10), CAST_WIDTH(s32, a0, 0x18)) & 0xFFF;
-        d = ang - base;
-        d <<= 16;
-        if (d < 0) {
-            ang += 0x480;
-        } else {
-            ang -= 0x480;
-        }
-        arg = base - ang;
-        ang = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
-        *(s16 *)(in + 0) = ang;
-        *(s16 *)(in + 2) = CAST_ALIAS(u16, a0, 0xA);
-        *(s16 *)(in + 4) = CAST_ALIAS(u16, a0, 0xE);
-        m = D_800AE620;
-        RotMatrixY(arg, &m);
-        *(s16 *)(out + 0) = ((Unkstruct_801202A0 *)a0)->unk10.i.hi.u;
-        *(s16 *)(out + 2) = *(u16 *)(a0 + 0x16);
-        *(s16 *)(out + 4) = CAST_ALIAS(u16, a0, 0x1A);
-        ApplyMatrixSV(&m, &out[0], &out[0]);
-        *(s16 *)(out + 0) = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + ((s16)*(u16 *)(out + 0) >> 1);
-        *(s16 *)(out + 2) = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u + ((s16)*(u16 *)(out + 2) >> 1);
-        d = (s16)*(u16 *)(out + 4) >> 1;
-        *(s16 *)(out + 4) = CAST_ALIAS(u16, a0, 0xE) + d;
-        if ((func_8012CEB0(&in[0], &out[0], 0) & 0x2000) != 0) {
-            CAST_ALIAS(s16, a0, 0x6) = *(u16 *)(out + 0);
-            CAST_ALIAS(s16, a0, 0xA) = *(u16 *)(out + 2);
-            ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = *(u16 *)(out + 4);
-        }
-    }
-}
+#define SHARED_FN func_8017EE3C
+#include "../shared/ov/actor_step_along_wall.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017F050
 #include "../shared/ov/actor_hit_spawn_30_and_jump.h"
@@ -2419,23 +2357,9 @@ void func_80183098(s32 param_1) {
     guess_AllocRenderWorkRecord((s32)&D_801ABB28[D_80189008[guess_g_FrameCounter & 0x1F] * 16]);
 }
 
-s32 func_801830EC(s32 a0, s32 a1, s16 a2, s16 a3, s32 a4) {
-    s32 obj;
-
-    obj = (s32)guess_AllocSpriteObjectHigh();
-    if (obj == 0) {
-        return 0;
-    }
-    func_8001CB6C((u8 *)obj, a1, a2, a3);
-    ((Unkstruct_800B5BD8 *)obj)->head.unk10.w.unk10.u = 0xC00;
-    ((Unkstruct_800B5BD8 *)obj)->head.unk24.b.unk27.u = a4;
-    ((Unkstruct_800B5BD8 *)obj)->head.unk18.w.unk1A.u = 0x2D00;
-    ((Unkstruct_800B5BD8 *)obj)->head.unk18.w.unk18.u = 0x2D00;
-    ((Unkstruct_800B5BD8 *)obj)->head.unk8.w.unk8.u = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
-    ((Unkstruct_800B5BD8 *)obj)->head.unk8.w.unkA.u = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
-    ((Unkstruct_800B5BD8 *)obj)->head.unk8.w.unkC.u = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
-    return obj;
-}
+#define SHARED_FN func_801830EC
+#include "../shared/ov/alloc_sprite_size_0x2D00.h"
+#undef SHARED_FN
 
 
 #include "common.h"
@@ -2751,23 +2675,9 @@ void func_80183A74(s32 param_1) {
     guess_AllocRenderWorkRecord((s32)&D_801B4944[D_80189354[guess_g_FrameCounter & 0x1F] * 16]);
 }
 
-s32 func_80183AC8(s32 a0, s32 a1, s16 a2, s16 a3, s32 a4) {
-    s32 obj;
-
-    obj = (s32)guess_AllocSpriteObjectHigh();
-    if (obj == 0) {
-        return 0;
-    }
-    func_8001CB6C((u8 *)obj, a1, a2, a3);
-    ((Unkstruct_800B5BD8 *)obj)->head.unk10.w.unk10.u = 0xC00;
-    ((Unkstruct_800B5BD8 *)obj)->head.unk24.b.unk27.u = a4;
-    ((Unkstruct_800B5BD8 *)obj)->head.unk18.w.unk1A.u = 0x2D00;
-    ((Unkstruct_800B5BD8 *)obj)->head.unk18.w.unk18.u = 0x2D00;
-    ((Unkstruct_800B5BD8 *)obj)->head.unk8.w.unk8.u = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
-    ((Unkstruct_800B5BD8 *)obj)->head.unk8.w.unkA.u = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
-    ((Unkstruct_800B5BD8 *)obj)->head.unk8.w.unkC.u = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
-    return obj;
-}
+#define SHARED_FN func_80183AC8
+#include "../shared/ov/alloc_sprite_size_0x2D00.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_80183B90
 #include "../shared/ov/cls_bf5ac5f6f5c3.h"

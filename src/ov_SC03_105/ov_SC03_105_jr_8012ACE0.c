@@ -673,30 +673,36 @@ extern u16 g_PlayerHp;
 #undef SHARED_FN
 
 
-// @class: plumbing
-// @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
-
-#include "../shared/ov/func_801320D8.h"
-
-
-
-/* $v0 at exit: result of guess_FreeActorDuringSpawn or addiu $v0, $v0, 0x1 at ov_SC03_105:0x80132194; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x28, ov_SC03_105 objdump */
-#include "../shared/ov/func_80132144.h"
+#define SHARED_FN func_801320D8
+#define SHARED_SLOT engData_8017F138
+#include "../shared/ov/alloc_model_unk5C_0x80.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 
+#define SHARED_FN func_80132144
+#define SHARED_SLOT engData_8017F148
+#include "../shared/ov/alloc_model_unk5C_0x80.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-// @class: plumbing
-// @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
-
-#include "../shared/ov/func_801321B0.h"
 
 
 
-// @class: plumbing
-// @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
+#define SHARED_FN func_801321B0
+#define SHARED_SLOT engData_8017F158
+#include "../shared/ov/alloc_model_unk5C_0x80.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-#include "../shared/ov/func_8013221C.h"
+
+
+#define SHARED_FN func_8013221C
+#define SHARED_SLOT engData_8017F168
+#include "../shared/ov/alloc_model_unk5C_0x80.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80132288.h"

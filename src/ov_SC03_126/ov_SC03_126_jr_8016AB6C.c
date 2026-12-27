@@ -287,7 +287,9 @@ extern void ApplyMatrixSV(void *a, void *b, void *c);
 #include "../shared/ov/func_8016DA7C.h"
 
 
-#include "../shared/ov/func_8016DB34.h"
+#define SHARED_FN func_8016DB34
+#include "../shared/ov/sprite_rise_and_shrink.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8016DBD8
 #include "../shared/ov/cls_389779e86bfc.h"
@@ -861,7 +863,11 @@ extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv
 
 #include "../shared/ov/func_80170C44.h"
 
-#include "../shared/ov/func_80170C74.h"
+#define SHARED_FN func_80170C74
+#define SHARED_SLOT engData_80182130
+#include "../shared/ov/dispatch_unk215.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80170CB0.h"
