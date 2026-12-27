@@ -634,8 +634,8 @@ extern u16 g_PlayerHp;
 //   - Two SEPARATE locals for the two guess_LookupIdValue results. Reusing one `temp` lets gcc
 //     coalesce it into $a1 for the second call and emits an extra `move a1,v0` up at the
 //     FIRST call site (+1 ins, whole-function cascade).
-//   - The /3 store block: `*(s32*)(a0+0x14) = (-D_8018E6A4)/3;` must come FIRST (before the
-//     0x1C/0xC2 stores). Written after them, gcc will not hoist the D_8018E6A4 load above
+//   - The /3 store block: `*(s32*)(a0+0x14) = (-engData_801A4404)/3;` must come FIRST (before the
+//     0x1C/0xC2 stores). Written after them, gcc will not hoist the engData_801A4404 load above
 //     `sw zero,0x1C($s0)` and the mult-latency slots fill differently (9 ins reordered).
 //   - sp10/18/20/28 are four 8-byte, 2-byte-aligned vectors. `sp28 = sp20` is a DEAD
 //     aggregate copy that gcc-2.7.2 KEEPS (no aggregate DSE) — it is load-bearing, not dead
@@ -648,7 +648,7 @@ extern u16 g_PlayerHp;
 //     it 0-arg to "explain" the nop would be wrong (canonical is 1-arg) — just call it.
 //   - `*(s32*)(a0+0x10) = *(s32*)(a0+0x10) * 15 / 16;` -> (x<<4)-x then the bgez/+0xF/sra-4
 //     signed-div-by-16 fixup. `>>4` would drop the fixup.
-//   - guess_HandleActorEventDefault is 2-arg here — (a0, D_8018E6A0); a1 is reloaded from the global before
+//   - guess_HandleActorEventDefault is 2-arg here — (a0, engData_801A4400); a1 is reloaded from the global before
 //     all 5 of its call sites (the value is NOT cached in a callee reg: gcc-2.7.2's cse is
 //     extended-basic-block-local, so each join point reloads).
 //
@@ -1044,7 +1044,7 @@ extern void (*D_8017F7A0[])(void);
 #include "../shared/ov/func_80134FB8.h"
 
 // @class: plumbing
-// @stuck: MATCH (89 ins). To BANK: retype D_8017F80C + D_8017F808 (u8 -> s16*) in sibling func_80135168's externs (src/ov_SC01_077/ov_SC01_077_a.c ~L1879); they hold pointers double-referenced across a call, so only a 4-byte/pointer decl folds %lo (u8 &-cast CSE's the address into a saved reg). Retype is byte-NEUTRAL for the sibling (verified: identical objdump bytes u8 vs s16*).
+// @stuck: MATCH (89 ins). To BANK: retype engData_8017F19C + engData_8017F198 (u8 -> s16*) in sibling func_80135168's externs (src/ov_SC01_077/ov_SC01_077_a.c ~L1879); they hold pointers double-referenced across a call, so only a 4-byte/pointer decl folds %lo (u8 &-cast CSE's the address into a saved reg). Retype is byte-NEUTRAL for the sibling (verified: identical objdump bytes u8 vs s16*).
 
 
 
@@ -1074,12 +1074,12 @@ extern void (*D_8017F7A0[])(void);
  *    `s32 (*)(...)` cast is REQUIRED: the target does NOT re-extend the callee result before the
  *    switch (`addu $v1,$v0,$zero` only); a plain s16-returning call costs an extra `sll/sra 16`.
  *    The cast is call-site-local, so func_80135480's own definition is untouched (no //@EDIT).
- *  - D_8017F808 / D_8017F80C / D_8017F814 MUST be declared as 4-byte POINTERS
+ *  - engData_8017F198 / engData_8017F19C / engData_8017F1A4 MUST be declared as 4-byte POINTERS
  *    (`extern u16 *D_801870Bx;`), not the canonical `extern u8` + `(*(u16**)&sym)` cast. With the
  *    u8 form gcc CSEs `&sym` into two callee-saved regs ($s1/$s5), which costs a 7th saved
  *    register ($s6 for arg3) and 3 extra instructions. This is exactly the retype already
  *    documented in this TU's @stuck note at L3127. The decls are BLOCK-SCOPE-compatible with the
- *    TU's other `extern u8 D_8017F808;` bodies (the TU already mixes both forms: L2461 vs L2587).
+ *    TU's other `extern u8 engData_8017F198;` bodies (the TU already mixes both forms: L2461 vs L2587).
  *  - `u8 dead[56];` is a DEAD local that only sets the frame: without it the frame is 0x30, the
  *    target's is 0x68 (gcc-2.7.2 assign_stack_local runs at expand time, so an unreferenced
  *    aggregate still owns its slot). Body bytes are already exact at 136/136 without it — the 16
@@ -1104,7 +1104,7 @@ extern void (*D_8017F7A0[])(void);
  * src/include, so the s16 return type is free (no void->s32 flip, no engine_core.h edit).
  *
  * THE CRACK (residual class = §31 regalloc/schedule, RC-4/RC-2 in gcc-2.7.2-map/regalloc.md):
- * the two output buffers D_8017F808 / D_8017F80C are written through a pointer in each of the two
+ * the two output buffers engData_8017F198 / engData_8017F19C are written through a pointer in each of the two
  * return tails (mode!=0 and mode==0). A single function-scope `s16 *tmp` reused across both tails is a
  * GLOBAL allocno (used in 2 blocks, dies 4x) -> forced onto one hard reg ($a1), which is WRONG and also
  * perturbs the switch's first-`beq` delay-slot fill (extra nop). The target instead allocates each
@@ -1118,7 +1118,7 @@ extern void (*D_8017F7A0[])(void);
  * per RC-5). NOTE: the block-scope `s16 *p` intentionally shadows the function-scope `s32 p` (the
  * case-0x20000000 pointer base); scopes never overlap — legal and byte-verified.
  *
- * Zero file-scope footprint (block-scoped typedefs + externs; D_8017F808/B0 read via the ambient
+ * Zero file-scope footprint (block-scoped typedefs + externs; engData_8017F198/B0 read via the ambient
  * `extern u8` + `*(s16**)&` §30 anon-cast, matching neighbor func_80135168) -> ×134-clean for
  * family_sweep --edit-remap with no cc1 crash.
  *

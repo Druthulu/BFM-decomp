@@ -68,12 +68,12 @@ s32 func_80135D20(s32 arg0, s32 arg1, u16 *arg2)
         break;
     case 3:
         q = arg0 + 0x34;
-        p = &D_801A6A5C;
+        p = &engData_801A447C;
         flag = 0;
         break;
     case 4:
-        q = (s32)&D_801A6A3C;
-        p = &D_801A6A5C;
+        q = (s32)&engData_801A445C;
+        p = &engData_801A447C;
         flag = 1;
         break;
     }
@@ -114,8 +114,8 @@ elsepath:
 // func_80135EB0 — h_seq family exemplar (x138 across the overlay fleet). Levers that made it:
 //  1. m2 (the y-axis mask) MUST be the if/else form, NOT `m2=0x10; if (a8<=t3) m2=...`.
 //     Both emit the same compact `bnez; li $s2,0x10` pair, but the pre-init form lets CSE carry
-//     the D_80182550 pointer load into the (m1|m2)==0 block; the if/else form ends the CSE
-//     extended-BB so the block reloads `lui/lw D_80182550` (target does). Worth 2 ins + the whole
+//     the engData_8017F198 pointer load into the (m1|m2)==0 block; the if/else form ends the CSE
+//     extended-BB so the block reloads `lui/lw engData_8017F198` (target does). Worth 2 ins + the whole
 //     big-block register assignment.
 //  2. Zero-byte `__asm__ __volatile__("")` fences in case 1 and case 2 (DIFFERENT templates, "" vs " ")
 //     block gcc-2.7.2 cross_jump from folding those two bodies into case 6's second-call tail
@@ -135,10 +135,10 @@ elsepath:
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 
 s32 func_80135EB0(void *arg0, s32 arg1) {
-    extern u8 D_80182550;
-    extern u8 D_80182554;
-    extern s16 *D_80182558;
-    extern u8 D_8018255C;
+    extern u8 engData_8017F198;
+    extern u8 engData_8017F19C;
+    extern s16 *engData_8017F1A0;
+    extern u8 engData_8017F1A4;
     extern s16 guess_g_BoxHitNormalY[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
     extern s16 guess_g_BoxHitNormalZ[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
     extern s16 guess_g_BoxHitCenterY[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterY
@@ -155,19 +155,19 @@ s32 func_80135EB0(void *arg0, s32 arg1) {
     s32 n2;
     s32 r;
 
-    t1 = (*(s16 **)&D_80182550)[0];
+    t1 = (*(s16 **)&engData_8017F198)[0];
     if (t1 < ((Unkstruct_80135EB0_2 *)arg0)->unk4.s) {
         m1 = 1;
     } else {
         m1 = (((Unkstruct_80135EB0_2 *)arg0)->unk6.s < t1) << 1;
     }
-    t2 = (*(s16 **)&D_80182550)[2];
+    t2 = (*(s16 **)&engData_8017F198)[2];
     if (t2 < ((Unkstruct_80135EB0_2 *)arg0)->unkC.s) {
         m1 |= 4;
     } else if (((Unkstruct_80135EB0_2 *)arg0)->unkE.s < t2) {
         m1 |= 8;
     }
-    t3 = (*(s16 **)&D_80182550)[1];
+    t3 = (*(s16 **)&engData_8017F198)[1];
     /* The do-while(0) is NOT inert: flow.c counts every ref inside it at loop depth 2 (flow.c:2067), which
      * lifts m2 to 11 refs and ranks it above arg1 in global.c allocno_compare -> m2 $s2, arg1 $s3. */
     do {
@@ -186,8 +186,8 @@ s32 func_80135EB0(void *arg0, s32 arg1) {
         s32 h0;
         s32 h1;
 
-        ac = *(u16 **)&D_80182550;
-        b4 = D_80182558;
+        ac = *(u16 **)&engData_8017F198;
+        b4 = engData_8017F1A0;
         c0 = ac[0];
         b4[0] = c0;
         h0 = (((Unkstruct_80135EB0_2 *)arg0)->unk4.s + ((Unkstruct_80135EB0_2 *)arg0)->unk6.s) >> 1;
@@ -206,19 +206,19 @@ s32 func_80135EB0(void *arg0, s32 arg1) {
         return 1;
     }
 
-    t4 = (*(s16 **)&D_80182554)[0];
+    t4 = (*(s16 **)&engData_8017F19C)[0];
     if (t4 < ((Unkstruct_80135EB0_2 *)arg0)->unk4.s) {
         n1 = 1;
     } else {
         n1 = (((Unkstruct_80135EB0_2 *)arg0)->unk6.s < t4) << 1;
     }
-    t5 = (*(s16 **)&D_80182554)[2];
+    t5 = (*(s16 **)&engData_8017F19C)[2];
     if (t5 < ((Unkstruct_80135EB0_2 *)arg0)->unkC.s) {
         n1 |= 4;
     } else if (((Unkstruct_80135EB0_2 *)arg0)->unkE.s < t5) {
         n1 |= 8;
     }
-    t6 = (*(s16 **)&D_80182554)[1];
+    t6 = (*(s16 **)&engData_8017F19C)[1];
     if (t6 < ((Unkstruct_80135EB0_2 *)arg0)->unk8.s) {
         n2 = 0x10;
     } else {
@@ -228,9 +228,9 @@ s32 func_80135EB0(void *arg0, s32 arg1) {
         goto ret0;
     }
     {
-        u16 *b0 = *(u16 **)&D_80182554;
-        u16 *ac = *(u16 **)&D_80182550;
-        s16 *b8 = *(s16 **)&D_8018255C;
+        u16 *b0 = *(u16 **)&engData_8017F19C;
+        u16 *ac = *(u16 **)&engData_8017F198;
+        s16 *b8 = *(s16 **)&engData_8017F1A4;
 
         b8[0] = b0[0] - ac[0];
         b8[1] = b0[1] - ac[1];
@@ -293,10 +293,10 @@ ret1:
 
 s32 func_80136334(void *arg0, s32 arg1, s32 arg2) {
     extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
-    extern SVECTOR * D_80182550;
-    extern SVECTOR * D_80182554;
-    extern s16 *D_80182558;
-    extern u8 D_8018255C;
+    extern SVECTOR * engData_8017F198;
+    extern SVECTOR * engData_8017F19C;
+    extern s16 *engData_8017F1A0;
+    extern u8 engData_8017F1A4;
     extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
     extern s16 guess_g_BoxHitNormalZ[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
     extern s16 guess_g_BoxHitCenterY; // Names ledger: config/names.tsv guess_g_BoxHitCenterY
@@ -315,19 +315,19 @@ s32 func_80136334(void *arg0, s32 arg1, s32 arg2) {
     a2v = arg2;
 
     if (!(a1v & 1)) {
-        dx = a2v - (*(s16 **)&D_80182550)[2];
+        dx = a2v - (*(s16 **)&engData_8017F198)[2];
         d = dx;
-        denom = -(*(s16 **)&D_8018255C)[2];
+        denom = -(*(s16 **)&engData_8017F1A4)[2];
     } else {
-        denom = (*(s16 **)&D_8018255C)[2];
-        d = (*(s16 **)&D_80182550)[2] - a2v;
+        denom = (*(s16 **)&engData_8017F1A4)[2];
+        d = (*(s16 **)&engData_8017F198)[2] - a2v;
         dx = -d;
     }
     n = -d;
     {
-        s16 *b8 = *(s16 **)&D_8018255C;
-        u16 *ac = *(u16 **)&D_80182550;
-        b4 = D_80182558;
+        s16 *b8 = *(s16 **)&engData_8017F1A4;
+        u16 *ac = *(u16 **)&engData_8017F198;
+        b4 = engData_8017F1A0;
         b4[0] = ac[0] + n * b8[0] / denom;
         b4[1] = ac[1] + n * b8[1] / denom;
         b4[2] = ac[2] + dx;
@@ -338,18 +338,18 @@ s32 func_80136334(void *arg0, s32 arg1, s32 arg2) {
     if (b4[1] < ((Unkstruct_80135EB0_2 *)arg0)->unk8.s) return 0;
     if (((Unkstruct_80135EB0_2 *)arg0)->unkA.s < b4[1]) return 0;
     if (a1v & 0x8000) {
-        u16 *b0 = *(u16 **)&D_80182554;
+        u16 *b0 = *(u16 **)&engData_8017F19C;
         b4[0] = b0[0];
         b4[1] = b0[1];
     }
     guess_g_BoxHitNormalY = 0;
     guess_g_BoxHitNormalX.vx = 0;
     if (a1v & 1) {
-        D_80182558[2] = a2v + 2;
+        engData_8017F1A0[2] = a2v + 2;
         guess_g_BoxHitNormalZ[0] = 0xFFF;
     } else {
         guess_g_BoxHitNormalZ[0] = -0xFFF;
-        D_80182558[2] = a2v - 2;
+        engData_8017F1A0[2] = a2v - 2;
     }
     guess_g_BoxHitCenterX.vx = (((Unkstruct_80135EB0_2 *)arg0)->unk4.s + ((Unkstruct_80135EB0_2 *)arg0)->unk6.s) >> 1;
     guess_g_BoxHitCenterY = (((Unkstruct_80135EB0_2 *)arg0)->unk8.s + M2C_FIELD(arg0, s16 *, 0xA)) >> 1;
@@ -361,16 +361,16 @@ s32 func_80136334(void *arg0, s32 arg1, s32 arg2) {
 
 
 // @class: regalloc-order — F-band exemplar func_801365B8 (x134). Real-TU reconciled (rtu_match).
-// D_80182550/B0/B8 file-scope `extern u8` holding pointers -> read via *(T**)&sym (§42c-2).
-// D_80182558 file-scope `extern s16*` -> use directly. guess_g_BoxHitCenterX file-scope `extern SVECTOR`
+// engData_8017F198/B0/B8 file-scope `extern u8` holding pointers -> read via *(T**)&sym (§42c-2).
+// engData_8017F1A0 file-scope `extern s16*` -> use directly. guess_g_BoxHitCenterX file-scope `extern SVECTOR`
 // -> single store via guess_g_BoxHitCenterX.vx. guess_g_BoxHitNormalX/AA/AC, guess_g_BoxHitCenterY/24 block-scope externs
 // (siblings use block-scope; gcc-2.7.2 does not cross-conflict block-scope externs).
 s32 func_801365B8(void *arg0, s32 arg1, s32 arg2) {
     extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
-    extern SVECTOR * D_80182550;
-    extern SVECTOR * D_80182554;
-    extern s16 *D_80182558;
-    extern u8 D_8018255C;
+    extern SVECTOR * engData_8017F198;
+    extern SVECTOR * engData_8017F19C;
+    extern s16 *engData_8017F1A0;
+    extern u8 engData_8017F1A4;
     extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
     extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
     extern s16 guess_g_BoxHitCenterY; // Names ledger: config/names.tsv guess_g_BoxHitCenterY
@@ -391,17 +391,17 @@ s32 func_801365B8(void *arg0, s32 arg1, s32 arg2) {
     a1c = arg1;
     a2c = arg2 + 0;
     if (!(arg1 & 1)) {
-        var_v1 = (s16) arg2 - (*(s16 **)&D_80182550)[0];
+        var_v1 = (s16) arg2 - (*(s16 **)&engData_8017F198)[0];
         var_a1 = var_v1;
-        var_a3 = -(*(s16 **)&D_8018255C)[0];
+        var_a3 = -(*(s16 **)&engData_8017F1A4)[0];
     } else {
-        var_a3 = (*(s16 **)&D_8018255C)[0];
-        var_v1 = (*(s16 **)&D_80182550)[0] - (s16) arg2;
+        var_a3 = (*(s16 **)&engData_8017F1A4)[0];
+        var_v1 = (*(s16 **)&engData_8017F198)[0] - (s16) arg2;
         var_a1 = -var_v1;
     }
-    ac = *(u16 **)&D_80182550;
-    b4 = D_80182558;
-    b8 = *(s16 **)&D_8018255C;
+    ac = *(u16 **)&engData_8017F198;
+    b4 = engData_8017F1A0;
+    b8 = *(s16 **)&engData_8017F1A4;
     b4[0] = ac[0] + var_a1;
     temp_a1 = -var_v1;
     b4[1] = ac[1] + (temp_a1 * b8[1]) / var_a3;
@@ -422,17 +422,17 @@ s32 func_801365B8(void *arg0, s32 arg1, s32 arg2) {
         return var_v0;
     }
     if (a1c & 0x8000) {
-        b4[1] = (s16) (*(u16 **)&D_80182554)[1];
-        b4[2] = (s16) (*(u16 **)&D_80182554)[2];
+        b4[1] = (s16) (*(u16 **)&engData_8017F19C)[1];
+        b4[2] = (s16) (*(u16 **)&engData_8017F19C)[2];
     }
     guess_g_BoxHitNormalZ = 0;
     guess_g_BoxHitNormalY = 0;
     if ((a1c & 1) != 0) {
         guess_g_BoxHitNormalX.vx = 0xFFF;
-        M2C_FIELD(D_80182558, s16 *, 0) = a2c + 2;
+        M2C_FIELD(engData_8017F1A0, s16 *, 0) = a2c + 2;
     } else {
         guess_g_BoxHitNormalX.vx = -0xFFF;
-        M2C_FIELD(D_80182558, s16 *, 0) = a2c - 2;
+        M2C_FIELD(engData_8017F1A0, s16 *, 0) = a2c - 2;
     }
     guess_g_BoxHitCenterX.vx = (s16) ((s32) (((Unkstruct_80135EB0_2 *)arg0)->unk4.s + ((Unkstruct_80135EB0_2 *)arg0)->unk6.s) >> 1);
     guess_g_BoxHitCenterY = (s16) ((s32) (((Unkstruct_80135EB0_2 *)arg0)->unk8.s + M2C_FIELD(arg0, s16 *, 0xA)) >> 1);
@@ -443,19 +443,19 @@ s32 func_801365B8(void *arg0, s32 arg1, s32 arg2) {
 
 
 // @class: pointer-type — pointer-vs-array reconcile for func_80136824 (ov_SC01_077_a)
-// D_80182550/B0/B8 are file-scope `extern u8`, D_80182558 is `extern s32 []`; each HOLDS a
+// engData_8017F198/B0/B8 are file-scope `extern u8`, engData_8017F1A0 is `extern s32 []`; each HOLDS a
 // pointer value that the target loads via lw then derefs. Read as pointer via *(T**)&sym.
-// D_80182558 must be a SCALAR pointer (not s32[]) — as an array it decays and gcc CSEs the
+// engData_8017F1A0 must be a SCALAR pointer (not s32[]) — as an array it decays and gcc CSEs the
 // base address into a held reg (lui;addiu;lw 0(reg)) across the 3 reloads; as a scalar
 // pointer it folds %lo (lui;lw %lo). Retype all 3 file-TU occurrences (byte-neutral: the
 // siblings read it once via *(u16**)&sym == direct lw either way).
 
 s32 func_80136824(s32 arg0, s32 arg1, s32 arg2) {
     extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
-    extern SVECTOR * D_80182550;
-    extern SVECTOR * D_80182554;
-    extern s16 *D_80182558;
-    extern u8 D_8018255C;
+    extern SVECTOR * engData_8017F198;
+    extern SVECTOR * engData_8017F19C;
+    extern s16 *engData_8017F1A0;
+    extern u8 engData_8017F1A4;
     extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
     extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
     extern s16 guess_g_BoxHitCenterY; // Names ledger: config/names.tsv guess_g_BoxHitCenterY
@@ -479,17 +479,17 @@ s32 func_80136824(s32 arg0, s32 arg1, s32 arg2) {
     a1v = arg1;
     pos = arg2;
     if (!(arg1 & 1)) {
-        var_t0 = (s16) arg2 - (*(s16 **)&D_80182550)[1];
+        var_t0 = (s16) arg2 - (*(s16 **)&engData_8017F198)[1];
         var_v1 = var_t0;
-        var_a3 = -(*(s16 **)&D_8018255C)[1];
+        var_a3 = -(*(s16 **)&engData_8017F1A4)[1];
     } else {
-        var_a3 = (*(s16 **)&D_8018255C)[1];
-        var_v1 = (*(s16 **)&D_80182550)[1] - (s16) arg2;
+        var_a3 = (*(s16 **)&engData_8017F1A4)[1];
+        var_v1 = (*(s16 **)&engData_8017F198)[1] - (s16) arg2;
         var_t0 = -var_v1;
     }
-    b8 = (*(s16 **)&D_8018255C);
-    ac = (*(u16 **)&D_80182550);
-    b4 = D_80182558;
+    b8 = (*(s16 **)&engData_8017F1A4);
+    ac = (*(u16 **)&engData_8017F198);
+    b4 = engData_8017F1A0;
     temp_a1 = -var_v1;
     r = (temp_a1 * b8[0]) / var_a3;
     b4[0] = ac[0] + r;
@@ -511,18 +511,18 @@ s32 func_80136824(s32 arg0, s32 arg1, s32 arg2) {
         return 0;
     }
     if (a1v & 0x8000) {
-        p = (*(u16 **)&D_80182554);
+        p = (*(u16 **)&engData_8017F19C);
         b4[0] = (s16) p[0];
         b4[2] = (s16) p[2];
     }
     guess_g_BoxHitNormalZ = 0;
     guess_g_BoxHitNormalX.vx = 0;
     if (a1v & 1) {
-        b4b = D_80182558;
+        b4b = engData_8017F1A0;
         guess_g_BoxHitNormalY = 0xFFF;
         b4b[1] = pos + 2;
     } else {
-        b4b = D_80182558;
+        b4b = engData_8017F1A0;
         guess_g_BoxHitNormalY = -0xFFF;
         b4b[1] = pos - 2;
     }
@@ -550,7 +550,7 @@ s32 func_80136824(s32 arg0, s32 arg1, s32 arg2) {
 void func_80136A94(s32 a0, s32 a1, s32 a2, s32 a3) {
 
     extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
-    extern s16 *D_80182558;   /* holds a pointer value (*(u16**)&D_80182558) */
+    extern s16 *engData_8017F1A0;   /* holds a pointer value (*(u16**)&engData_8017F1A0) */
     extern void ApplyMatrixSV(void *m, void *v0, void *v1);
     extern u16 guess_g_BoxHitCenterY; // Names ledger: config/names.tsv guess_g_BoxHitCenterY
     extern s16 guess_g_BoxHitCenterZ; // Names ledger: config/names.tsv guess_g_BoxHitCenterZ
@@ -561,7 +561,7 @@ void func_80136A94(s32 a0, s32 a1, s32 a2, s32 a3) {
     u16 *pb4;
 
     if (a0) {
-        ApplyMatrixSV((void *)a3, *(void **)&D_80182558, *(void **)&D_80182558);
+        ApplyMatrixSV((void *)a3, *(void **)&engData_8017F1A0, *(void **)&engData_8017F1A0);
         ApplyMatrixSV((void *)a3, &guess_g_BoxHitCenterX, &guess_g_BoxHitCenterX);
         ApplyRotMatrix((void *)&guess_g_BoxHitNormalX, (void *)out);
         guess_g_BoxHitNormalX.vx = out[0];
@@ -569,7 +569,7 @@ void func_80136A94(s32 a0, s32 a1, s32 a2, s32 a3) {
         guess_g_BoxHitNormalZ = out[2];
     }
 
-    pb4 = *(u16 **)&D_80182558;
+    pb4 = *(u16 **)&engData_8017F1A0;
     ((Vec3s *)a2)->x     = pb4[0] + *(s32 *)(a1 + 0x48);
     ((Vec3s *)a2)->y = pb4[1] + *(s32 *)(a1 + 0x4C);
     ((Vec3s *)a2)->z = pb4[2] + *(s32 *)(a1 + 0x50);

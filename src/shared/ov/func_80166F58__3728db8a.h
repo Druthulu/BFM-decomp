@@ -32,5 +32,5 @@ void func_80166F58(Unkstruct_8011D030 *param_1, s32 param_2, s32 param_3, s32 pa
         iVar2 = iVar2 + 1;
         puVar1 = (Unkstruct_8011D030 *)((unsigned short *)puVar1 + 0x2c);
     } while (iVar2 < 0x1e);
-    ((void(*)(void *, int))guess_ZeroMemory)(&D_8018E9E0[(short)param_4], 0xc4);
+    ((void(*)(void *, int))guess_ZeroMemory)(&engData_801A4740[(short)param_4], 0xc4);
 }

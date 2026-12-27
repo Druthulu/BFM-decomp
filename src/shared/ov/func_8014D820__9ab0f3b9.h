@@ -114,9 +114,9 @@ a0v = a0;
   else
   {
     ang = ratan2(((s16) x0) - ((s16) tx), ((s16) z0) - ((s16) tz)) & 0xFFF;
-    func_800139C8(ang, D_80180714, &out[0]);
-    func_800139C8((s16) (ang - 0x155), D_80180714, &out[1]);
-    func_800139C8((s16) (ang + 0x155), D_80180714, &out[2]);
+    func_800139C8(ang, engData_80180858, &out[0]);
+    func_800139C8((s16) (ang - 0x155), engData_80180858, &out[1]);
+    func_800139C8((s16) (ang + 0x155), engData_80180858, &out[2]);
     out[0].vx += pos.vx;
     out[0].vy = pos.vy;
     out[0].vz += pos.vz;

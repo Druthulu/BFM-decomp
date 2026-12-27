@@ -720,8 +720,8 @@ extern u16 g_PlayerHp;
 //   - Two SEPARATE locals for the two guess_LookupIdValue results. Reusing one `temp` lets gcc
 //     coalesce it into $a1 for the second call and emits an extra `move a1,v0` up at the
 //     FIRST call site (+1 ins, whole-function cascade).
-//   - The /3 store block: `*(s32*)(a0+0x14) = (-D_80190BDC)/3;` must come FIRST (before the
-//     0x1C/0xC2 stores). Written after them, gcc will not hoist the D_80190BDC load above
+//   - The /3 store block: `*(s32*)(a0+0x14) = (-engData_801A4404)/3;` must come FIRST (before the
+//     0x1C/0xC2 stores). Written after them, gcc will not hoist the engData_801A4404 load above
 //     `sw zero,0x1C($s0)` and the mult-latency slots fill differently (9 ins reordered).
 //   - sp10/18/20/28 are four 8-byte, 2-byte-aligned vectors. `sp28 = sp20` is a DEAD
 //     aggregate copy that gcc-2.7.2 KEEPS (no aggregate DSE) — it is load-bearing, not dead
@@ -734,7 +734,7 @@ extern u16 g_PlayerHp;
 //     it 0-arg to "explain" the nop would be wrong (canonical is 1-arg) — just call it.
 //   - `*(s32*)(a0+0x10) = *(s32*)(a0+0x10) * 15 / 16;` -> (x<<4)-x then the bgez/+0xF/sra-4
 //     signed-div-by-16 fixup. `>>4` would drop the fixup.
-//   - guess_HandleActorEventDefault is 2-arg here — (a0, D_80190BD8); a1 is reloaded from the global before
+//   - guess_HandleActorEventDefault is 2-arg here — (a0, engData_801A4400); a1 is reloaded from the global before
 //     all 5 of its call sites (the value is NOT cached in a callee reg: gcc-2.7.2's cse is
 //     extended-basic-block-local, so each join point reloads).
 //
@@ -782,7 +782,7 @@ void func_80131340(Unkstruct_801202A0 *a0)
         sp10.unk0.v1.unk0 = 0;
         sp10.unk0.v1.unk2 = temp;
     } else {
-        sp10 = D_8017EF7C;
+        sp10 = engData_8017F0C0;
     }
 
     if (a0->unk10.val != 0 || a0->unk18.val != 0) {
@@ -826,23 +826,23 @@ void func_80131340(Unkstruct_801202A0 *a0)
             a0->unk8.i.hi.u = sp20.unk0.v1.unk2;
             a0->unkC.i.hi.u = sp20.unk0.v1.unk4;
         }
-        D_80190BD8 = ((s32 (*)(void *, s32))func_8012CC64)(a0, (s32)&sp10);
-        if (D_80190BD8 & 0x8000) {
+        engData_801A4400 = ((s32 (*)(void *, s32))func_8012CC64)(a0, (s32)&sp10);
+        if (engData_801A4400 & 0x8000) {
             a0->unk18.val = 0;
             a0->unk10.val = 0;
         }
-        if (D_80190BD8 & 0x4000) {
+        if (engData_801A4400 & 0x4000) {
             guess_ClearVelocityAndSetGravity(a0);
             a0->unkC2 = 4;
-        } else if (D_80190BD8 & 0x2000) {
-            if (guess_HandleActorEventDefault(a0, D_80190BD8) == 1) {
+        } else if (engData_801A4400 & 0x2000) {
+            if (guess_HandleActorEventDefault(a0, engData_801A4400) == 1) {
                 return;
             }
             a0->unkC2 = 2;
             guess_SpawnActorType1C(a0, 1);
             a0->unk14.val = 0xFFF30000;
             a0->unk1C = 0;
-        } else if (D_80190BD8 & 0x8000) {
+        } else if (engData_801A4400 & 0x8000) {
             a0->unkC2 = 2;
             a0->unk1C = 0;
             a0->unk18.val = 0;
@@ -859,26 +859,26 @@ void func_80131340(Unkstruct_801202A0 *a0)
             func_80131E00(a0, 0xD);
             return;
         }
-        D_80190BDC = a0->unk14.val;
-        D_80190BD8 = ((s32 (*)(void *, s32))func_8012CC64)(a0, (s32)&sp10);
-        if (D_80190BD8 & 0x8000) {
+        engData_801A4404 = a0->unk14.val;
+        engData_801A4400 = ((s32 (*)(void *, s32))func_8012CC64)(a0, (s32)&sp10);
+        if (engData_801A4400 & 0x8000) {
             a0->unk18.val = 0;
             a0->unk10.val = 0;
         }
-        if (D_80190BD8 & 0x4000) {
+        if (engData_801A4400 & 0x4000) {
             guess_ClearVelocityAndSetGravity(a0);
             a0->unkC2 = 4;
-        } else if (D_80190BD8 & 0x2000) {
-            if (guess_HandleActorEventDefault(a0, D_80190BD8) == 1) {
+        } else if (engData_801A4400 & 0x2000) {
+            if (guess_HandleActorEventDefault(a0, engData_801A4400) == 1) {
                 return;
             }
             guess_SpawnActorType1C(a0, 1);
             /* MUST precede the 0x1C/0xC2 stores — see the header note on the /3 block. */
-            a0->unk14.val = (-D_80190BDC) / 3;
+            a0->unk14.val = (-engData_801A4404) / 3;
             a0->unk1C = 0;
             a0->unkC2 = 3;
             ((Unkstruct_8001C9D0 *)a0->unk20.val)->head.unk10.w.unk10.u = 0;
-        } else if (D_80190BD8 & 0x8000) {
+        } else if (engData_801A4400 & 0x8000) {
             a0->unkC2 = 3;
             a0->unk1C = 0;
             ((Unkstruct_8001C9D0 *)a0->unk20.val)->head.unk10.w.unk10.u = 0;
@@ -891,34 +891,34 @@ void func_80131340(Unkstruct_801202A0 *a0)
         a0->unk10.val = a0->unk10.val * 15 / 16;
         a0->unk18.val = a0->unk18.val * 15 / 16;
         if (a0->unkC3 & 1) {
-            D_80190BD8 = ((s32 (*)(void *))func_8012CBA4)(a0);
-            if (D_80190BD8 & 0x8000) {
+            engData_801A4400 = ((s32 (*)(void *))func_8012CBA4)(a0);
+            if (engData_801A4400 & 0x8000) {
                 a0->unk18.val = 0;
                 a0->unk10.val = 0;
             }
-            if (guess_HandleActorEventDefault(a0, D_80190BD8) == 1) {
+            if (guess_HandleActorEventDefault(a0, engData_801A4400) == 1) {
                 return;
             }
-            if (!(D_80190BD8 & 0x6000)) {
+            if (!(engData_801A4400 & 0x6000)) {
                 func_80131E00(a0, 0xD);
                 return;
             }
         } else {
-            D_80190BD8 = ((s32 (*)(void *))func_8012CBF4)(a0);
-            if (D_80190BD8 & 0x8000) {
+            engData_801A4400 = ((s32 (*)(void *))func_8012CBF4)(a0);
+            if (engData_801A4400 & 0x8000) {
                 a0->unk18.val = 0;
                 a0->unk10.val = 0;
             }
-            if (D_80190BD8 & 0x4000) {
+            if (engData_801A4400 & 0x4000) {
                 guess_ClearVelocityAndSetGravity(a0);
                 a0->unkC2 = 4;
                 break;
-            } else if (D_80190BD8 & 0x2000) {
-                if (guess_HandleActorEventDefault(a0, D_80190BD8) == 1) {
+            } else if (engData_801A4400 & 0x2000) {
+                if (guess_HandleActorEventDefault(a0, engData_801A4400) == 1) {
                     return;
                 }
                 a0->unkC3 |= 1;
-            } else if (D_80190BD8 & 0x8000) {
+            } else if (engData_801A4400 & 0x8000) {
                 a0->unk18.val = 0;
                 a0->unk10.val = 0;
             }
@@ -930,7 +930,7 @@ void func_80131340(Unkstruct_801202A0 *a0)
         if (a0->unk1C < 0x11) {
             break;
         }
-        if (!(D_80190BD8 & 0x6000)) {
+        if (!(engData_801A4400 & 0x6000)) {
             func_80131E00(a0, 0xD);
             return;
         }
@@ -943,13 +943,13 @@ void func_80131340(Unkstruct_801202A0 *a0)
         break;
 
     case 4:
-        D_80190BD8 = ((s32 (*)(void *))func_8012CBA4)(a0);
-        if (D_80190BD8 & 0x8000) {
+        engData_801A4400 = ((s32 (*)(void *))func_8012CBA4)(a0);
+        if (engData_801A4400 & 0x8000) {
             a0->unk18.val = 0;
             a0->unk10.val = 0;
         }
-        if (D_80190BD8 & 0x2000) {
-            if (guess_HandleActorEventDefault(a0, D_80190BD8) == 1) {
+        if (engData_801A4400 & 0x2000) {
+            if (guess_HandleActorEventDefault(a0, engData_801A4400) == 1) {
                 return;
             }
             if (a0->unk76 <= 0) {
@@ -1289,8 +1289,8 @@ void func_8013373C(s16 arg0) {
 
 
 s32 func_80133784(s32 arg0, SVECTOR *arg1, SVECTOR *arg2) {
-    extern SVECTOR * D_8017F054;
-    extern SVECTOR * D_8017F058;
+    extern SVECTOR * engData_8017F198;
+    extern SVECTOR * engData_8017F19C;
     extern s16 D_80190C2C;
 
     s32 flags;
@@ -1304,13 +1304,13 @@ s32 func_80133784(s32 arg0, SVECTOR *arg1, SVECTOR *arg2) {
     tries = 0;
     hits = 0;
     same = 0;
-    D_8017F054->pad = -0x7FFF;
-    D_8017F058->pad = 0x7FFF;
-    D_8017F054->vx = arg1->vx;
-    D_8017F054->vz = arg1->vz;
-    D_8017F058->vx = arg2->vx;
-    D_8017F058->vz = arg2->vz;
-    D_80190C30 = 0;
+    engData_8017F198->pad = -0x7FFF;
+    engData_8017F19C->pad = 0x7FFF;
+    engData_8017F198->vx = arg1->vx;
+    engData_8017F198->vz = arg1->vz;
+    engData_8017F19C->vx = arg2->vx;
+    engData_8017F19C->vz = arg2->vz;
+    engData_801A4458 = 0;
     D_80190C2C = 0;
 
     if (mode == 0) {
@@ -1320,42 +1320,42 @@ s32 func_80133784(s32 arg0, SVECTOR *arg1, SVECTOR *arg2) {
         if (dx == 0 && dy == 0) {
             same = (dz == 0);
         }
-        D_8017F054->vy = arg1->vy - 4;
+        engData_8017F198->vy = arg1->vy - 4;
         r = func_80047D3C(dx * dx + dz * dz);
         if (r < 3) {
             r = 4;
         } else if (r < 5) {
             r += 1;
         }
-        D_8017F058->vy = arg2->vy + r + 1;
+        engData_8017F19C->vy = arg2->vy + r + 1;
     } else {
-        D_8017F054->vy = arg1->vy;
+        engData_8017F198->vy = arg1->vy;
         if (mode == 2) {
-            D_8017F058->vx = D_8017F054->vx;
-            D_8017F058->vy = D_8017F054->vy + 6;
+            engData_8017F19C->vx = engData_8017F198->vx;
+            engData_8017F19C->vy = engData_8017F198->vy + 6;
             same = 1;
-            D_8017F058->vz = D_8017F054->vz;
+            engData_8017F19C->vz = engData_8017F198->vz;
         } else {
-            D_8017F058->vy = arg2->vy;
+            engData_8017F19C->vy = arg2->vy;
         }
     }
 
     while (1) {
-        r = func_80133AB0(mode, D_8017F054->vx, D_8017F054->vz, D_80190C20);
+        r = func_80133AB0(mode, engData_8017F198->vx, engData_8017F198->vz, D_80190C20);
         if (r == 0) break;
         hits |= r;
         if (same) break;
         if (tries++ >= 5) {
-            D_8017F058->vx = D_8017F054->vx;
-            D_8017F058->vy = D_8017F054->vy;
+            engData_8017F19C->vx = engData_8017F198->vx;
+            engData_8017F19C->vy = engData_8017F198->vy;
             flags = 0x2000;
-            D_8017F058->vz = D_8017F054->vz;
+            engData_8017F19C->vz = engData_8017F198->vz;
             goto store_out;
         }
     }
 
     if ((s16)hits != 0 || D_80190C2C != 0) {
-        s16 t = D_8017F054->pad;
+        s16 t = engData_8017F198->pad;
         if (t >= -0xBCB) {
             if (t < -0x578) {
                 flags |= 0x4000;
@@ -1363,17 +1363,17 @@ s32 func_80133784(s32 arg0, SVECTOR *arg1, SVECTOR *arg2) {
                 flags |= 0x8000;
             }
         }
-        if (D_8017F058->pad < -0xBCB) {
+        if (engData_8017F19C->pad < -0xBCB) {
             flags |= 0x2000;
         }
     store_out:
-        arg2->vx = D_8017F058->vx;
-        arg2->vy = D_8017F058->vy;
-        arg2->vz = D_8017F058->vz;
-        arg2->pad = D_80190C30;
+        arg2->vx = engData_8017F19C->vx;
+        arg2->vy = engData_8017F19C->vy;
+        arg2->vz = engData_8017F19C->vz;
+        arg2->pad = engData_801A4458;
         return flags & 0xFFFF;
     }
-    arg2->pad = D_80190C30;
+    arg2->pad = engData_801A4458;
     return 0;
 }
 
@@ -1383,15 +1383,15 @@ s32 func_80133784(s32 arg0, SVECTOR *arg1, SVECTOR *arg2) {
 
 s32 func_80133AB0(s16 flag, s16 x, s16 y, s32 arg3)
 {
-    extern SVECTOR *D_8017F058;
-    extern SVECTOR *D_8017F054;
-    extern SVECTOR *D_8017F060;
+    extern SVECTOR *engData_8017F19C;
+    extern SVECTOR *engData_8017F198;
+    extern SVECTOR *engData_8017F1A4;
     extern s16 D_80190C2C;
 
     Map_80133AB0 *map = (Map_80133AB0 *)arg3;
-    u16 *pA = ((u16 *)D_8017F058);
-    u16 *pB = ((u16 *)D_8017F054);
-    u16 *pC = ((u16 *)D_8017F060);
+    u16 *pA = ((u16 *)engData_8017F19C);
+    u16 *pB = ((u16 *)engData_8017F198);
+    u16 *pC = ((u16 *)engData_8017F1A4);
     u32 X, Y, cell;
     u16 Xc, Yc;
     u16 k, off;
@@ -1444,12 +1444,12 @@ s32 func_80133AB0(s16 flag, s16 x, s16 y, s32 arg3)
         ret = (s16)func_80133CD4((s16)(harg | flag), s0, p10, p0C);
         if (ret != 0) {
             if (ret > 0)
-                D_80190C30 = *(u16 *)s0;
+                engData_801A4458 = *(u16 *)s0;
             return 1;
         }
         lst++;
         if (D_80190C2C != 0) {
-            D_80190C30 = *(u16 *)s0;
+            engData_801A4458 = *(u16 *)s0;
             return 0;
         }
     }
@@ -1465,9 +1465,9 @@ s32 func_80133CD4(arg0, cmd, base, arr)
     s32 *arr;
 {
 
-    extern u16 *D_8017F058;
-    extern u16 *D_8017F054;
-    extern s16 *D_8017F060;
+    extern u16 *engData_8017F19C;
+    extern u16 *engData_8017F198;
+    extern s16 *engData_8017F1A4;
 
     SVECTOR *s3 = &((ElemK *)base)[cmd[1]];
     s32 s6 = arr[cmd[2]];
@@ -1475,18 +1475,18 @@ s32 func_80133CD4(arg0, cmd, base, arr)
     s32 s2a;
     s16 y;
 
-    if (guess_Vec3sDotAdd(s3, D_8017F058, s6) >= 0)
+    if (guess_Vec3sDotAdd(s3, engData_8017F19C, s6) >= 0)
         return 0;
 
-    s1var = guess_Vec3sDotAdd(s3, D_8017F054, s6);
+    s1var = guess_Vec3sDotAdd(s3, engData_8017F198, s6);
     if (s1var < 0)
         return 0;
 
-    s0var = guess_Vec3sDotAdd(s3, D_8017F060, 0);
+    s0var = guess_Vec3sDotAdd(s3, engData_8017F1A4, 0);
     {
-        u16 *pac = D_8017F054;
-        s16 *pb8 = D_8017F060;
-        SVECTOR *pb4 = D_8017F05C;
+        u16 *pac = engData_8017F198;
+        s16 *pb8 = engData_8017F1A4;
+        SVECTOR *pb4 = engData_8017F1A0;
         s32 neg = -s1var;
         pb4->vx = pac[0] + neg * pb8[0] / s0var;
         pb4->vy = pac[1] + neg * pb8[1] / s0var;
@@ -1494,12 +1494,12 @@ s32 func_80133CD4(arg0, cmd, base, arr)
         if (guess_PlaneDistBelowLimit(&((ElemK *)base)[cmd[3]].vx, pb4, arr[cmd[4]], s3))
             return 0;
     }
-    if (guess_PlaneDistBelowLimit(&((ElemK *)base)[cmd[5]].vx, D_8017F05C, arr[cmd[6]], s3))
+    if (guess_PlaneDistBelowLimit(&((ElemK *)base)[cmd[5]].vx, engData_8017F1A0, arr[cmd[6]], s3))
         return 0;
-    if (guess_PlaneDistBelowLimit(&((ElemK *)base)[cmd[7]].vx, D_8017F05C, arr[cmd[8]], s3))
+    if (guess_PlaneDistBelowLimit(&((ElemK *)base)[cmd[7]].vx, engData_8017F1A0, arr[cmd[8]], s3))
         return 0;
     if (arg0 < 0) {
-        if (guess_PlaneDistBelowLimit(&((ElemK *)base)[cmd[9]].vx, D_8017F05C, arr[cmd[10]], s3))
+        if (guess_PlaneDistBelowLimit(&((ElemK *)base)[cmd[9]].vx, engData_8017F1A0, arr[cmd[10]], s3))
             return 0;
     }
     if (arg0 & 0x10) {
@@ -1507,32 +1507,32 @@ s32 func_80133CD4(arg0, cmd, base, arr)
             return 0;
     }
     if (*(u16 *)cmd & 0x200) {
-        D_80190C30 = *(u16 *)cmd;
+        engData_801A4458 = *(u16 *)cmd;
         return 0;
     }
 
     {
-        s32 ret = guess_Vec3sDotAdd(s3, D_8017F058, s6);
+        s32 ret = guess_Vec3sDotAdd(s3, engData_8017F19C, s6);
         s32 *pc0;
         s32 *pc4;
         u16 *pb0;
         s32 t0, t1, t2, o2;
 
         {
-            s32 *pw = D_8017F068;
+            s32 *pw = engData_8017F1AC;
             ((VECTOR *)pw)->vx = s3->vx;
             pw[1] = s3->vy;
             pw[2] = s3->vz;
         }
         s1var = -ret;
 
-        gte_lwc2x3_sqr_e416(D_8017F068);
-        gte_stlvnl(D_8017F06C);
+        gte_lwc2x3_sqr_e416(engData_8017F1AC);
+        gte_stlvnl(engData_8017F1B0);
 
-        pc0 = D_8017F068;
-        pc4 = D_8017F06C;
+        pc0 = engData_8017F1AC;
+        pc4 = engData_8017F1B0;
         s0var = pc4[0] + pc4[1] + pc4[2];
-        pb0 = D_8017F058;
+        pb0 = engData_8017F19C;
         pb0[0] += s1var * pc0[0] / s0var;
         pb0[1] += s1var * pc0[1] / s0var;
         pb0[2] += s1var * pc0[2] / s0var;
@@ -1555,12 +1555,12 @@ s32 func_80133CD4(arg0, cmd, base, arr)
         s0var += pc0[1] << 1;
 
         do {
-            s32 *pl = D_8017F068;
+            s32 *pl = engData_8017F1AC;
             u16 *pb;
             s1var += pl[0];
             s0var += pl[1];
             s2a += pl[2];
-            pb = D_8017F058;
+            pb = engData_8017F19C;
             pb[0] = s1var >> 16;
             pb[1] = s0var >> 16;
             pb[2] = s2a >> 16;
@@ -1570,7 +1570,7 @@ s32 func_80133CD4(arg0, cmd, base, arr)
 
     y = s3->vy;
     if (y >= -0xBCB) {
-        D_8017F054[3] = y;
+        engData_8017F198[3] = y;
         {
             D_801152B0 = *s3;
         }
@@ -1580,7 +1580,7 @@ s32 func_80133CD4(arg0, cmd, base, arr)
     }
     {
         u16 *s3u = (u16 *)s3;
-        u16 *bp = D_8017F058;
+        u16 *bp = engData_8017F19C;
         u16 w;
         guess_g_BoxHitNormalX.vx = s3u[0];
         w = s3u[1];
@@ -1609,8 +1609,8 @@ ret1:
 
 s32 func_801343C4(s32 angle, s32 p1, s32 p2)
 {
-    extern s16 * D_8017F054;
-    extern s16 * D_8017F058;
+    extern s16 * engData_8017F198;
+    extern s16 * engData_8017F19C;
     extern u16 D_80190C2C;
 
     s16 *pac;
@@ -1620,9 +1620,9 @@ s32 func_801343C4(s32 angle, s32 p1, s32 p2)
     int a1v, a2v, d94, b0;
     int sangle = ((s16)angle);
 
-    pac = D_8017F054;
+    pac = engData_8017F198;
     d94 = D_80190C20;
-    pb0 = D_8017F058;
+    pb0 = engData_8017F19C;
     pac[0] = ((u16 *)p1)[0];
     pac[1] = ((u16 *)p1)[1];
     pac[2] = ((u16 *)p1)[2];
@@ -1631,20 +1631,20 @@ s32 func_801343C4(s32 angle, s32 p1, s32 p2)
     pb0[2] = ((SVECTOR *)p2)->vz;
 
     a1v = pac[0]; a2v = pac[2];
-    D_80190C30 = 0;
+    engData_801A4458 = 0;
     D_80190C2C = 0;
     if (((int (*)(int, s16, s16, int))func_80133AB0)(sangle, a1v, a2v, d94)) {
     setdst:
-        pb0u = (u16 *)D_8017F058;
+        pb0u = (u16 *)engData_8017F19C;
         ((SVECTOR *)p2)->vx = pb0u[0];
         ((SVECTOR *)p2)->vy = pb0u[1];
         ((SVECTOR *)p2)->vz = pb0u[2];
-        ((SVECTOR *)p2)->pad = D_80190C30;
+        ((SVECTOR *)p2)->pad = engData_801A4458;
         return 1;
     }
 
-    pacs = D_8017F054;
-    pb0s = D_8017F058;
+    pacs = engData_8017F198;
+    pb0s = engData_8017F19C;
     b0 = pb0s[0];
     if ((pacs[0] & 0xFF80) == (b0 & 0xFF80) &&
         (pacs[2] & 0xFF80) == (pb0s[2] & 0xFF80)) {
@@ -1662,12 +1662,12 @@ s32 func_801343C4(s32 angle, s32 p1, s32 p2)
 
 
 s32 func_80134510(SVECTOR *param) {
-    extern Foo_80134510_80134510 * D_8017F054;
-    extern Foo_80134510_80134510 * D_8017F058;
+    extern Foo_80134510_80134510 * engData_8017F198;
+    extern Foo_80134510_80134510 * engData_8017F19C;
 
     s32 ret = 0;
-    Foo_80134510_80134510 *b0 = D_8017F058;
-    Foo_80134510_80134510 *ac = D_8017F054;
+    Foo_80134510_80134510 *b0 = engData_8017F19C;
+    Foo_80134510_80134510 *ac = engData_8017F198;
     u16 t0 = (u16)param->vx;
     u16 t2, t4;
 
@@ -1683,8 +1683,8 @@ s32 func_80134510(SVECTOR *param) {
 
     if (func_801345F8((*(s32*)&D_80190C20)) != 0) {
         s16 x;
-        param->vy = D_8017F05C->vy - 2;
-        x = D_8017F054->pad;
+        param->vy = engData_8017F1A0->vy - 2;
+        x = engData_8017F198->pad;
         if (x >= -3019) {
             if (x < -1400) {
                 ret = 0x4000;
@@ -1694,7 +1694,7 @@ s32 func_80134510(SVECTOR *param) {
         } else {
             ret = 0x2000;
         }
-        D_8017F054->pad = D_80190C30;
+        engData_8017F198->pad = engData_801A4458;
     }
     return ret;
 }
@@ -1707,9 +1707,9 @@ s32 func_80134510(SVECTOR *param) {
 
 s32 func_801345F8(s32 arg)
 {
-    extern u16 * D_8017F054;
+    extern u16 * engData_8017F198;
 
-    u16 *cc = D_8017F054;
+    u16 *cc = engData_8017F198;
     u16 *param_1 = ((u16 *)arg);
     u32 c1, c2, cnt, v14;
     u16 uVar6, uVar2, rem;
@@ -1725,7 +1725,7 @@ s32 func_801345F8(s32 arg)
             goto do_mult;
         return 0;
       found:
-        D_80190C30 = *puVar7;
+        engData_801A4458 = *puVar7;
         return 1;
       do_mult:
         tbl = *(int *)(param_1 + 4);
@@ -1821,7 +1821,7 @@ int func_80134A74(int param_1, s16 param_2, s16 param_3, int param_4)
             lst--;
         }
         if (func_80134C20((s16)(harg | param_1), (s32)s0, (s32)p10, (s32)p0C) != 0) {
-            D_80190C30 = *(u16 *)s0;
+            engData_801A4458 = *(u16 *)s0;
             return 1;
         }
     }
@@ -1834,9 +1834,9 @@ int func_80134A74(int param_1, s16 param_2, s16 param_3, int param_4)
 
 
 s32 func_80134C20(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    extern void * D_8017F054;
-    extern void * D_8017F058;
-    extern void * D_8017F060;
+    extern void * engData_8017F198;
+    extern void * engData_8017F19C;
+    extern void * engData_8017F1A4;
 
     s32 temp_a3;
     s32 temp_s1;
@@ -1850,19 +1850,19 @@ s32 func_80134C20(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     temp_s4 = arg2 + (((S0_801347A0 *)arg1)->f2 * 8);
     temp_s1 = *(s32 *)(arg3 + (((S0_801347A0 *)arg1)->f4 * 4));
     var_v0 = 0;
-    if (guess_Vec3sDotAdd_3(temp_s4, (s32) D_8017F058, temp_s1) >= 0) {
+    if (guess_Vec3sDotAdd_3(temp_s4, (s32) engData_8017F19C, temp_s1) >= 0) {
         return var_v0;
     }
-    temp_v0 = guess_Vec3sDotAdd_3(temp_s4, (s32) D_8017F054, temp_s1);
+    temp_v0 = guess_Vec3sDotAdd_3(temp_s4, (s32) engData_8017F198, temp_s1);
     if (temp_v0 < 0) {
         goto block_13;
     }
-    temp_v0_2 = guess_Vec3sDotAdd_3(temp_s4, (s32) D_8017F060, 0);
+    temp_v0_2 = guess_Vec3sDotAdd_3(temp_s4, (s32) engData_8017F1A4, 0);
     temp_a3 = -temp_v0;
     {
-        SVECTOR *pB4 = D_8017F05C;
-        u16 *pAC = (u16 *)D_8017F054;
-        s16 *pB8 = (s16 *)D_8017F060;
+        SVECTOR *pB4 = engData_8017F1A0;
+        u16 *pAC = (u16 *)engData_8017F198;
+        s16 *pB8 = (s16 *)engData_8017F1A4;
         pB4->vx = pAC[0] + (temp_a3 * pB8[0]) / temp_v0_2;
         pB4->vy = pAC[1] + (temp_a3 * pB8[1]) / temp_v0_2;
         pB4->vz = pAC[2] + (temp_a3 * pB8[2]) / temp_v0_2;
@@ -1872,16 +1872,16 @@ s32 func_80134C20(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         }
     }
     var_v0 = 0;
-    if (guess_Vec3sDotAdd_3(arg2 + (((S0_801347A0 *)arg1)->fa * 8), D_8017F05C, *(s32 *)(arg3 + (((S0_801347A0 *)arg1)->fc * 4))) < -0x2F00) {
+    if (guess_Vec3sDotAdd_3(arg2 + (((S0_801347A0 *)arg1)->fa * 8), engData_8017F1A0, *(s32 *)(arg3 + (((S0_801347A0 *)arg1)->fc * 4))) < -0x2F00) {
         return var_v0;
     }
     var_v0 = 0;
-    if (guess_Vec3sDotAdd_3(arg2 + (((S0_801347A0 *)arg1)->fe * 8), D_8017F05C, *(s32 *)(arg3 + (((S0_801347A0 *)arg1)->f10 * 4))) < -0x2F00) {
+    if (guess_Vec3sDotAdd_3(arg2 + (((S0_801347A0 *)arg1)->fe * 8), engData_8017F1A0, *(s32 *)(arg3 + (((S0_801347A0 *)arg1)->f10 * 4))) < -0x2F00) {
         return var_v0;
     }
     if ((arg0 << 16) < 0) {
         var_v0 = 0;
-        if (guess_Vec3sDotAdd_3(arg2 + (((S0_801347A0 *)arg1)->f12 * 8), D_8017F05C, *(s32 *)(arg3 + (((S0_801347A0 *)arg1)->f14 * 4))) < -0x2F00) {
+        if (guess_Vec3sDotAdd_3(arg2 + (((S0_801347A0 *)arg1)->f12 * 8), engData_8017F1A0, *(s32 *)(arg3 + (((S0_801347A0 *)arg1)->f14 * 4))) < -0x2F00) {
             return var_v0;
         }
     }
@@ -1895,15 +1895,15 @@ s32 func_80134C20(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (!(temp_a1 & 0x200)) {
         goto block_14;
     }
-    D_80190C30 = temp_a1;
+    engData_801A4458 = temp_a1;
 block_13:
     return 0;
 block_14:
     __builtin_memcpy(&guess_g_BoxHitNormalX, (void *)temp_s4, 8);
-    VectorNormalSS(D_8017F060, D_8017F060);
+    VectorNormalSS(engData_8017F1A4, engData_8017F1A4);
     {
-        u16 *pB8 = (u16 *)D_8017F060;
-        SVECTOR *pB4b = D_8017F05C;
+        u16 *pB8 = (u16 *)engData_8017F1A4;
+        SVECTOR *pB4b = engData_8017F1A0;
         pB4b->vx = pB4b->vx - ((pB8[0] << 0x10) >> 0x1B);
         pB4b->vy = pB4b->vy - ((pB8[1] << 0x10) >> 0x1B);
         pB4b->vz = pB4b->vz - ((pB8[2] << 0x10) >> 0x1B);
@@ -1916,16 +1916,16 @@ block_14:
 #include "../shared/ov/func_80134FB8.h"
 
 // @class: plumbing
-// @unstuck(P36): MATCH (89 ins). To BANK: retype D_8017F058 + D_8017F054 (u8 -> s16*) in sibling func_80135168's externs (src/ov_SC01_077/ov_SC01_077_a.c ~L1879); they hold pointers double-referenced across a call, so only a 4-byte/pointer decl folds %lo (u8 &-cast CSE's the address into a saved reg). Retype is byte-NEUTRAL for the sibling (verified: identical objdump bytes u8 vs s16*).
+// @unstuck(P36): MATCH (89 ins). To BANK: retype engData_8017F19C + engData_8017F198 (u8 -> s16*) in sibling func_80135168's externs (src/ov_SC01_077/ov_SC01_077_a.c ~L1879); they hold pointers double-referenced across a call, so only a 4-byte/pointer decl folds %lo (u8 &-cast CSE's the address into a saved reg). Retype is byte-NEUTRAL for the sibling (verified: identical objdump bytes u8 vs s16*).
 
 
 
 
 s32 func_80135004(s32 arg0, SVECTOR *p1, SVECTOR *p2)
 {
-    extern s16 * D_8017F058;
-    extern s16 * D_8017F054;
-    extern SVECTOR *D_8017F060;
+    extern s16 * engData_8017F19C;
+    extern s16 * engData_8017F198;
+    extern SVECTOR *engData_8017F1A4;
 
     s16 *pb0;
     s16 *pac;
@@ -1935,31 +1935,31 @@ s32 func_80135004(s32 arg0, SVECTOR *p1, SVECTOR *p2)
     int id;
     int a1v, a2v;
 
-    pb0 = D_8017F058;
+    pb0 = engData_8017F19C;
 
-    ax = p2->vx; pac = D_8017F054; pb0[0] = ax; bx = p1->vx; pb8 = ((s16 *)D_8017F060); pac[0] = bx; pb8[0] = ax - bx;
+    ax = p2->vx; pac = engData_8017F198; pb0[0] = ax; bx = p1->vx; pb8 = ((s16 *)engData_8017F1A4); pac[0] = bx; pb8[0] = ax - bx;
     ay = p2->vy; pb0[1] = ay; by = p1->vy; pac[1] = by; pb8[1] = ay - by;
     az = p2->vz; pb0[2] = az; bz = p1->vz; pac[2] = bz; pb8[2] = az - bz;
 
     id = ((int)arg0) & 0xFFFF;
     a1v = pac[0]; a2v = pac[2];
-    D_80190C30 = 0;
+    engData_801A4458 = 0;
 
     if (func_80134A74(id, a1v, a2v, D_80190C20)) {
     found:
-        pb4 = D_8017F05C;
+        pb4 = engData_8017F1A0;
         p2->vx = pb4->vx;
         p2->vy = pb4->vy;
         p2->vz = pb4->vz;
-        p2->pad = D_80190C30;
+        p2->pad = engData_801A4458;
         return 1;
     }
     {
-        u16 *qb;   /* D_8017F054 -> $a0 (reloaded) */
-        int qa0;   /* D_8017F058[0], kept in $a1 for the 2nd-call arg */
-        u16 *qa;   /* D_8017F058 -> $a2 (reloaded) */
-        qb = (u16 *)D_8017F054;
-        qa = (u16 *)D_8017F058;
+        u16 *qb;   /* engData_8017F198 -> $a0 (reloaded) */
+        int qa0;   /* engData_8017F19C[0], kept in $a1 for the 2nd-call arg */
+        u16 *qa;   /* engData_8017F19C -> $a2 (reloaded) */
+        qb = (u16 *)engData_8017F198;
+        qa = (u16 *)engData_8017F19C;
         qa0 = qa[0];
         if (((qb[0] & 0xFF80) == (qa0 & 0xFF80)) &&
             ((qb[2] & 0xFF80) == (qa[2] & 0xFF80)))
@@ -1981,9 +1981,9 @@ int func_80135168(u16 arg0, u16 *p1, u16 *p2)
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §100); the whole-binary byte-gate is the arbiter. */
-    extern SVECTOR *D_8017F054;
-    extern SVECTOR *D_8017F058;
-    extern SVECTOR *D_8017F060;
+    extern SVECTOR *engData_8017F198;
+    extern SVECTOR *engData_8017F19C;
+    extern SVECTOR *engData_8017F1A4;
     s16 *pb0;
     s16 *pac;
     s16 *pb8;
@@ -1991,20 +1991,20 @@ int func_80135168(u16 arg0, u16 *p1, u16 *p2)
     u16 ax, bx, ay, by, az, bz;
     int a1v, a2v, d94;
 
-    pb0 = ((s16 *)D_8017F058);
+    pb0 = ((s16 *)engData_8017F19C);
 
-    ax = p2[0]; pac = ((s16 *)D_8017F054); pb0[0] = ax; bx = p1[0]; pb8 = ((s16 *)D_8017F060); pac[0] = bx; pb8[0] = ax - bx;
+    ax = p2[0]; pac = ((s16 *)engData_8017F198); pb0[0] = ax; bx = p1[0]; pb8 = ((s16 *)engData_8017F1A4); pac[0] = bx; pb8[0] = ax - bx;
     ay = p2[1]; pb0[1] = ay; by = p1[1]; pac[1] = by; pb8[1] = ay - by;
     az = p2[2]; pb0[2] = az; bz = p1[2]; pac[2] = bz; pb8[2] = az - bz;
 
     a1v = pac[0]; a2v = pac[2]; d94 = D_80190C20;
-    ((H16 *)&D_80190C30)->h = 0;
+    ((H16 *)&engData_801A4458)->h = 0;
     if (func_80134A74(arg0, a1v, a2v, d94)) {
-        pb4 = D_8017F05C;
+        pb4 = engData_8017F1A0;
         p2[0] = pb4->vx;
         p2[1] = pb4->vy;
         p2[2] = pb4->vz;
-        p2[3] = D_80190C30;
+        p2[3] = engData_801A4458;
         return 1;
     }
     return 0;
@@ -2025,12 +2025,12 @@ int func_80135168(u16 arg0, u16 *p1, u16 *p2)
  *    `s32 (*)(...)` cast is REQUIRED: the target does NOT re-extend the callee result before the
  *    switch (`addu $v1,$v0,$zero` only); a plain s16-returning call costs an extra `sll/sra 16`.
  *    The cast is call-site-local, so func_80135480's own definition is untouched (no //@EDIT).
- *  - D_8017F054 / D_8017F058 / D_8017F060 MUST be declared as 4-byte POINTERS
+ *  - engData_8017F198 / engData_8017F19C / engData_8017F1A4 MUST be declared as 4-byte POINTERS
  *    (`extern u16 *D_801870Bx;`), not the canonical `extern u8` + `(*(u16**)&sym)` cast. With the
  *    u8 form gcc CSEs `&sym` into two callee-saved regs ($s1/$s5), which costs a 7th saved
  *    register ($s6 for arg3) and 3 extra instructions. This is exactly the retype already
  *    documented in this TU's @stuck note at L3127. The decls are BLOCK-SCOPE-compatible with the
- *    TU's other `extern u8 D_8017F054;` bodies (the TU already mixes both forms: L2461 vs L2587).
+ *    TU's other `extern u8 engData_8017F198;` bodies (the TU already mixes both forms: L2461 vs L2587).
  *  - `u8 dead[56];` is a DEAD local that only sets the frame: without it the frame is 0x30, the
  *    target's is 0x68 (gcc-2.7.2 assign_stack_local runs at expand time, so an unreferenced
  *    aggregate still owns its slot). Body bytes are already exact at 136/136 without it — the 16
@@ -2046,13 +2046,13 @@ int func_80135168(u16 arg0, u16 *p1, u16 *p2)
 
 s32 func_80135260(s32 arg0, s32 arg1, s16 *arg2, s16 *arg3)
 {
-    /* BLOCK scope on purpose: this TU already declares D_8017F054/B0/B8 as `extern u8` inside
+    /* BLOCK scope on purpose: this TU already declares engData_8017F198/B0/B8 as `extern u8` inside
      * other function bodies (L2461-2463) and as `extern u16 *` inside others (L2587-2589).
      * A FILE-scope pointer decl here would make those inner `extern u8` decls conflicting-types.
-     * The same reason keeps D_80190C34/D_80190C54 local (cf. the TU's own L3268-3270). */
-    extern u16 *D_8017F054;
-    extern u16 *D_8017F058;
-    extern u16 *D_8017F060;
+     * The same reason keeps engData_801A445C/engData_801A447C local (cf. the TU's own L3268-3270). */
+    extern u16 *engData_8017F198;
+    extern u16 *engData_8017F19C;
+    extern u16 *engData_8017F1A4;
 
     u8 dead[56];
     s32 *p;
@@ -2080,12 +2080,12 @@ s32 func_80135260(s32 arg0, s32 arg1, s16 *arg2, s16 *arg3)
         break;
     case 3:
         q = arg0 + 0x34;
-        p = &D_80190C54;
+        p = &engData_801A447C;
         flag = 0;
         break;
     case 4:
-        q = (s32)&D_80190C34;
-        p = &D_80190C54;
+        q = (s32)&engData_801A445C;
+        p = &engData_801A447C;
         flag = 1;
         break;
     }
@@ -2113,17 +2113,17 @@ body:
     }
     return 0;
 elsepath:
-    pa = D_8017F058;
-    pb = D_8017F054;
-    pc = D_8017F060;
+    pa = engData_8017F19C;
+    pb = engData_8017F198;
+    pc = engData_8017F1A4;
     pc[0] = pa[0] - pb[0];
     pc[1] = pa[1] - pb[1];
     pc[2] = pa[2] - pb[2];
     if (func_80134A74(0, (s16)pb[0], (s16)pb[2], (int)p) != 0) {
         goto hit;
     }
-    pd = D_8017F054;
-    pe = D_8017F058;
+    pd = engData_8017F198;
+    pe = engData_8017F19C;
     t = pe[0];
     if (((pd[0] & 0xFF80) == (t & 0xFF80)) && ((pd[2] & 0xFF80) == (pe[2] & 0xFF80))) {
         return 0;
@@ -2143,7 +2143,7 @@ elsepath:
  * src/include, so the s16 return type is free (no void->s32 flip, no engine_core.h edit).
  *
  * THE CRACK (residual class = §31 regalloc/schedule, RC-4/RC-2 in gcc-2.7.2-map/regalloc.md):
- * the two output buffers D_8017F054 / D_8017F058 are written through a pointer in each of the two
+ * the two output buffers engData_8017F198 / engData_8017F19C are written through a pointer in each of the two
  * return tails (mode!=0 and mode==0). A single function-scope `s16 *tmp` reused across both tails is a
  * GLOBAL allocno (used in 2 blocks, dies 4x) -> forced onto one hard reg ($a1), which is WRONG and also
  * perturbs the switch's first-`beq` delay-slot fill (extra nop). The target instead allocates each
@@ -2157,7 +2157,7 @@ elsepath:
  * per RC-5). NOTE: the block-scope `s16 *p` intentionally shadows the function-scope `s32 p` (the
  * case-0x20000000 pointer base); scopes never overlap — legal and byte-verified.
  *
- * Zero file-scope footprint (block-scoped typedefs + externs; D_8017F054/B0 read via the ambient
+ * Zero file-scope footprint (block-scoped typedefs + externs; engData_8017F198/B0 read via the ambient
  * `extern u8` + `*(s16**)&` §30 anon-cast, matching neighbor func_80135168) -> ×134-clean for
  * family_sweep --edit-remap with no cc1 crash.
  *
@@ -2168,8 +2168,8 @@ s16 func_80135480(void *param_1, s32 param_2, s16 *param_3, s16 *param_4)
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §100); the whole-binary byte-gate is the arbiter. */
-    extern SVECTOR *D_8017F054;
-    extern SVECTOR *D_8017F058;
+    extern SVECTOR *engData_8017F198;
+    extern SVECTOR *engData_8017F19C;
 
     Blk16_956C in0, in1, rotout;
     Mat32 mat2;
@@ -2200,7 +2200,7 @@ s16 func_80135480(void *param_1, s32 param_2, s16 *param_3, s16 *param_4)
         in1.c = param_4[2] - ((Unkstruct_8001C9D0 *)param_1)->unk34.f.unk50;
         switch (mode) {
         case 0x60000000:
-            m = &D_80190C34;
+            m = &engData_801A445C;
             *m = 0x1000000 / ((Unkstruct_8001C9D0 *)param_1)->head.unk18.w.unk18.s;
             q1 = 0x1000000 / ((Unkstruct_8001C9D0 *)param_1)->head.unk18.w.unk1A.s;
             q2 = 0x1000000 / ((Unkstruct_8001C9D0 *)param_1)->head.unk18.w.unk1C.s;
@@ -2235,7 +2235,7 @@ s16 func_80135480(void *param_1, s32 param_2, s16 *param_3, s16 *param_4)
             vecin.vy = *(u16 *)(p + 0xA);
             vecin.vz = *(u16 *)(p + 0xE);
             ApplyRotMatrix(&vecin, &rotout);
-            D_80190C54 = 0;
+            engData_801A447C = 0;
             D_80190C5A = rotout.a;
             D_80190C5E = rotout.b;
             D_80190C62 = rotout.c;
@@ -2248,13 +2248,13 @@ s16 func_80135480(void *param_1, s32 param_2, s16 *param_3, s16 *param_4)
             break;
         }
         {
-            s16 *p = ((s16 *)D_8017F054);
+            s16 *p = ((s16 *)engData_8017F198);
             p[0] = in0.a;
             p[1] = in0.b;
             p[2] = in0.c;
         }
         {
-            s16 *p = ((s16 *)D_8017F058);
+            s16 *p = ((s16 *)engData_8017F19C);
             p[0] = in1.a;
             p[1] = in1.b;
             p[2] = in1.c;
@@ -2262,13 +2262,13 @@ s16 func_80135480(void *param_1, s32 param_2, s16 *param_3, s16 *param_4)
         return result;
     }
     {
-        s16 *p = ((s16 *)D_8017F054);
+        s16 *p = ((s16 *)engData_8017F198);
         p[0] = in0.a;
         p[1] = ((u16 *)param_3)[1] - ((Unkstruct_8001C9D0 *)param_1)->unk34.f.unk4C;
         p[2] = in0.c;
     }
     {
-        s16 *p = ((s16 *)D_8017F058);
+        s16 *p = ((s16 *)engData_8017F19C);
         p[0] = ((u16 *)param_4)[0] - ((Unkstruct_8001C9D0 *)param_1)->unk34.f.unk48;
         p[1] = ((u16 *)param_4)[1] - ((Unkstruct_8001C9D0 *)param_1)->unk34.f.unk4C;
         p[2] = ((u16 *)param_4)[2] - ((Unkstruct_8001C9D0 *)param_1)->unk34.f.unk50;

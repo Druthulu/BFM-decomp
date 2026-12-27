@@ -29,7 +29,7 @@ void func_80128288(void) {
     u32 v1;
     v1 = D_800B99F6;
     if (v1 < 9) {
-        D_8017E03C[v1]();
+        engData_8017EEA0[v1]();
     }
 }
 

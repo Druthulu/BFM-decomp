@@ -6,9 +6,9 @@
     /* list ptr @ +0x90 */
    /* size 8, alignment 1 -> unaligned copy */
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern u8 D_80193B68;
-extern u8 D_80193B64;
-extern u8 D_80193B70;
+extern u8 engData_8017F19C;
+extern u8 engData_8017F198;
+extern u8 engData_8017F1A4;
 
 // @class: regalloc-order
 // @unstuck(P36): none -- MATCH (113 ins, relocation-masked)
@@ -32,9 +32,9 @@ extern u8 D_80193B70;
 //    block and the peel disappears (113 -> 110 ins).
 #include "common.h"
 
-extern u8 D_80193B64;
-extern u8 D_80193B68;
-extern u8 D_80193B70;
+extern u8 engData_8017F198;
+extern u8 engData_8017F19C;
+extern u8 engData_8017F1A4;
 
 s32 func_80135888(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 pad_[8];
@@ -64,12 +64,12 @@ s32 func_80135888(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         break;
     case 3:
         base = p0 + 0x34;
-        sp = (s32)&D_801D3C7C;
+        sp = (s32)&engData_801A447C;
         mode = 0;
         break;
     case 4:
-        base = (s32)&D_801D3C5C;
-        sp = (s32)&D_801D3C7C;
+        base = (s32)&engData_801A445C;
+        sp = (s32)&engData_801A447C;
         mode = 1;
         break;
     }
@@ -93,9 +93,9 @@ hit:
         return 0;
     }
     {
-        u16 *pb = (*(u16 * *)&D_80193B68);
-        u16 *pa = (*(u16 * *)&D_80193B64);
-        s16 *pc = (*(s16 * *)&D_80193B70);
+        u16 *pb = (*(u16 * *)&engData_8017F19C);
+        u16 *pa = (*(u16 * *)&engData_8017F198);
+        s16 *pc = (*(s16 * *)&engData_8017F1A4);
         pc[0] = pb[0] - pa[0];
         pc[1] = pb[1] - pa[1];
         pc[2] = pb[2] - pa[2];

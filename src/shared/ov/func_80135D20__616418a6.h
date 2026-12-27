@@ -26,12 +26,12 @@ s32 func_80135D20(s32 arg0, s32 arg1, u16 *arg2)
         break;
     case 3:
         q = arg0 + 0x34;
-        p = &D_8018E71C;
+        p = &engData_801A447C;
         flag = 0;
         break;
     case 4:
-        q = (s32)&D_8018E6FC;
-        p = &D_8018E71C;
+        q = (s32)&engData_801A445C;
+        p = &engData_801A447C;
         flag = 1;
         break;
     }

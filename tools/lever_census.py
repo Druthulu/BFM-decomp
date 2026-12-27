@@ -52,6 +52,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
+import lint_symbol_refs as lsr  # noqa: E402  (engine_data)
 import share_census as sc  # noqa: E402  (mask_text, scan_text, fleet_and_dirs, twin_of_map, verbatim_instances, curated_names)
 
 OUT_DIR_DEFAULT = "cache/census/levers"
@@ -86,11 +87,13 @@ def _renamed_placeholders():
         m = re.match(r"((?:D|func)_80[0-9A-Fa-f]{6})\b", r.get("history", ""))
         if m and r.get("name") and r["name"] != m.group(1):
             out[r["name"]] = min(out.get(r["name"], m.group(1)), m.group(1))
+    for n, at in lsr.engine_data().items():      # T40: an engData name stands for a D_ in every overlay; spelled here with ov_SC01_000's address, else the first's
+        out[n] = f"D_{at['ov_SC01_000' if 'ov_SC01_000' in at else min(at)]:08X}"
     return out
 
 
 RENAMED = _renamed_placeholders()
-_RENAMED_ALT = "|".join(sorted(map(re.escape, RENAMED), key=lambda n: (-len(n), n)))
+_RENAMED_ALT = "|".join([lsr.ENG_DATA] + sorted((re.escape(n) for n in RENAMED if not lsr.ENG_DATA_RE.match(n)), key=lambda n: (-len(n), n)))
 RENAMED_RX = re.compile(r"\b(?:%s)\b" % _RENAMED_ALT) if RENAMED else None
 
 
@@ -101,7 +104,7 @@ def placeholder(name):
 
 def placeholder_text(text):
     """text with every renamed name respelled as its placeholder."""
-    return RENAMED_RX.sub(lambda m: RENAMED[m.group(0)], text) if RENAMED_RX else text
+    return RENAMED_RX.sub(lambda m: placeholder(m.group(0)), text) if RENAMED_RX else text
 
 
 TOOL_STAMP = (hashlib.sha1(pathlib.Path(__file__).read_bytes()).hexdigest()[:10] + "-" + _tables_stamp()   # the walker's text + its tables: the cache key

@@ -5,8 +5,8 @@ s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, Vec3s *param_3, Vec3
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §100); the whole-binary byte-gate is the arbiter. */
-    extern SVECTOR * D_8017F808;
-    extern SVECTOR * D_8017F80C;
+    extern SVECTOR * engData_8017F198;
+    extern SVECTOR * engData_8017F19C;
 
     Blk16_956C in0, in1, rotout;
     Mat32 mat2;
@@ -37,7 +37,7 @@ s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, Vec3s *param_3, Vec3
         in1.c = param_4->z - param_1->unk34.f.unk50;
         switch (mode) {
         case 0x60000000:
-            m = &D_8018E6FC;
+            m = &engData_801A445C;
             *m = 0x1000000 / param_1->head.unk18.w.unk18.s;
             q1 = 0x1000000 / param_1->head.unk18.w.unk1A.s;
             q2 = 0x1000000 / param_1->head.unk18.w.unk1C.s;
@@ -72,7 +72,7 @@ s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, Vec3s *param_3, Vec3
             vecin.vy = p->unkA.u;
             vecin.vz = p->unkE.u;
             ApplyRotMatrix(&vecin, &rotout);
-            D_8018E71C = 0;
+            engData_801A447C = 0;
             D_8018E722 = rotout.a;
             D_8018E726 = rotout.b;
             D_8018E72A = rotout.c;
@@ -85,13 +85,13 @@ s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, Vec3s *param_3, Vec3
             break;
         }
         {
-            SVECTOR *p = D_8017F808;
+            SVECTOR *p = engData_8017F198;
             p->vx = in0.a;
             p->vy = in0.b;
             p->vz = in0.c;
         }
         {
-            SVECTOR *p = D_8017F80C;
+            SVECTOR *p = engData_8017F19C;
             p->vx = in1.a;
             p->vy = in1.b;
             p->vz = in1.c;
@@ -99,13 +99,13 @@ s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, Vec3s *param_3, Vec3
         return result;
     }
     {
-        SVECTOR *p = D_8017F808;
+        SVECTOR *p = engData_8017F198;
         p->vx = in0.a;
         p->vy = (u16)param_3->y - param_1->unk34.f.unk4C;
         p->vz = in0.c;
     }
     {
-        SVECTOR *p = D_8017F80C;
+        SVECTOR *p = engData_8017F19C;
         p->vx = (u16)param_4->x - param_1->unk34.f.unk48;
         p->vy = (u16)param_4->y - param_1->unk34.f.unk4C;
         p->vz = (u16)param_4->z - param_1->unk34.f.unk50;

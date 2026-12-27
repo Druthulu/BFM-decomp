@@ -16,8 +16,8 @@ extern s32 RotTransPers(s32, s32, s32*, s32*);
 // func_80135EB0 — h_seq family exemplar (x138 across the overlay fleet). Levers that made it:
 //  1. m2 (the y-axis mask) MUST be the if/else form, NOT `m2=0x10; if (a8<=t3) m2=...`.
 //     Both emit the same compact `bnez; li $s2,0x10` pair, but the pre-init form lets CSE carry
-//     the D_8017E910 pointer load into the (m1|m2)==0 block; the if/else form ends the CSE
-//     extended-BB so the block reloads `lui/lw D_8017E910` (target does). Worth 2 ins + the whole
+//     the engData_8017F198 pointer load into the (m1|m2)==0 block; the if/else form ends the CSE
+//     extended-BB so the block reloads `lui/lw engData_8017F198` (target does). Worth 2 ins + the whole
 //     big-block register assignment.
 //  2. Zero-byte `__asm__ __volatile__("")` fences in case 1 and case 2 (DIFFERENT templates, "" vs " ")
 //     block gcc-2.7.2 cross_jump from folding those two bodies into case 6's second-call tail
@@ -53,19 +53,19 @@ s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1) {
     s32 n2;
     s32 r;
 
-    t1 = D_8017E910->vx;
+    t1 = engData_8017F198->vx;
     if (t1 < arg0->unk4.s) {
         m1 = 1;
     } else {
         m1 = (arg0->unk6.s < t1) << 1;
     }
-    t2 = D_8017E910->vz;
+    t2 = engData_8017F198->vz;
     if (t2 < arg0->unkC.s) {
         m1 |= 4;
     } else if (arg0->unkE.s < t2) {
         m1 |= 8;
     }
-    t3 = D_8017E910->vy;
+    t3 = engData_8017F198->vy;
     /* The do-while(0) is NOT inert: flow.c counts every ref inside it at loop depth 2 (flow.c:2067), which
      * lifts m2 to 11 refs and ranks it above arg1 in global.c allocno_compare -> m2 $s2, arg1 $s3. */
     do {
@@ -84,8 +84,8 @@ s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1) {
         s32 h0;
         s32 h1;
 
-        ac = D_8017E910;
-        b4 = D_8017E918;
+        ac = engData_8017F198;
+        b4 = engData_8017F1A0;
         c0 = ac->vx;
         b4->vx = c0;
         h0 = (arg0->unk4.s + arg0->unk6.s) >> 1;
@@ -104,19 +104,19 @@ s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1) {
         return 1;
     }
 
-    t4 = D_8017E914->vx;
+    t4 = engData_8017F19C->vx;
     if (t4 < arg0->unk4.s) {
         n1 = 1;
     } else {
         n1 = (arg0->unk6.s < t4) << 1;
     }
-    t5 = D_8017E914->vz;
+    t5 = engData_8017F19C->vz;
     if (t5 < arg0->unkC.s) {
         n1 |= 4;
     } else if (arg0->unkE.s < t5) {
         n1 |= 8;
     }
-    t6 = D_8017E914->vy;
+    t6 = engData_8017F19C->vy;
     if (t6 < arg0->unk8.s) {
         n2 = 0x10;
     } else {
@@ -126,9 +126,9 @@ s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1) {
         goto ret0;
     }
     {
-        SVECTOR *b0 = D_8017E914;
-        SVECTOR *ac = D_8017E910;
-        SVECTOR *b8 = D_8017E91C;
+        SVECTOR *b0 = engData_8017F19C;
+        SVECTOR *ac = engData_8017F198;
+        SVECTOR *b8 = engData_8017F1A4;
 
         b8->vx = b0->vx - ac->vx;
         b8->vy = b0->vy - ac->vy;
@@ -210,19 +210,19 @@ s32 func_80136334(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
     a2v = arg2;
 
     if (!(a1v & 1)) {
-        dx = a2v - D_8017E910->vz;
+        dx = a2v - engData_8017F198->vz;
         d = dx;
-        denom = -D_8017E91C->vz;
+        denom = -engData_8017F1A4->vz;
     } else {
-        denom = D_8017E91C->vz;
-        d = D_8017E910->vz - a2v;
+        denom = engData_8017F1A4->vz;
+        d = engData_8017F198->vz - a2v;
         dx = -d;
     }
     n = -d;
     {
-        SVECTOR *b8 = D_8017E91C;
-        SVECTOR *ac = D_8017E910;
-        b4 = D_8017E918;
+        SVECTOR *b8 = engData_8017F1A4;
+        SVECTOR *ac = engData_8017F198;
+        b4 = engData_8017F1A0;
         b4->vx = ac->vx + n * b8->vx / denom;
         b4->vy = ac->vy + n * b8->vy / denom;
         b4->vz = ac->vz + dx;
@@ -233,18 +233,18 @@ s32 func_80136334(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
     if (b4->vy < arg0->unk8.s) return 0;
     if (arg0->unkA.s < b4->vy) return 0;
     if (a1v & 0x8000) {
-        SVECTOR *b0 = D_8017E914;
+        SVECTOR *b0 = engData_8017F19C;
         b4->vx = b0->vx;
         b4->vy = b0->vy;
     }
     guess_g_BoxHitNormalY = 0;
     guess_g_BoxHitNormalX.vx = 0;
     if (a1v & 1) {
-        D_8017E918->vz = a2v + 2;
+        engData_8017F1A0->vz = a2v + 2;
         guess_g_BoxHitNormalZ[0] = 0xFFF;
     } else {
         guess_g_BoxHitNormalZ[0] = -0xFFF;
-        D_8017E918->vz = a2v - 2;
+        engData_8017F1A0->vz = a2v - 2;
     }
     guess_g_BoxHitCenterX.vx = (arg0->unk4.s + arg0->unk6.s) >> 1;
     guess_g_BoxHitCenterY = (arg0->unk8.s + arg0->unkA.s) >> 1;
@@ -256,8 +256,8 @@ s32 func_80136334(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
 
 
 // @class: regalloc-order — F-band exemplar func_801365B8 (x134). Real-TU reconciled (rtu_match).
-// D_8017E910/B0/B8 file-scope `extern u8` holding pointers -> read via *(T**)&sym (§42c-2).
-// D_8017E918 file-scope `extern s16*` -> use directly. guess_g_BoxHitCenterX file-scope `extern SVECTOR`
+// engData_8017F198/B0/B8 file-scope `extern u8` holding pointers -> read via *(T**)&sym (§42c-2).
+// engData_8017F1A0 file-scope `extern s16*` -> use directly. guess_g_BoxHitCenterX file-scope `extern SVECTOR`
 // -> single store via guess_g_BoxHitCenterX.vx. guess_g_BoxHitNormalX/AA/AC, guess_g_BoxHitCenterY/24 block-scope externs
 // (siblings use block-scope; gcc-2.7.2 does not cross-conflict block-scope externs).
 s32 func_801365B8(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
@@ -282,17 +282,17 @@ s32 func_801365B8(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
     a1c = arg1;
     a2c = arg2 + 0;
     if (!(arg1 & 1)) {
-        var_v1 = (s16) arg2 - D_8017E910->vx;
+        var_v1 = (s16) arg2 - engData_8017F198->vx;
         var_a1 = var_v1;
-        var_a3 = -D_8017E91C->vx;
+        var_a3 = -engData_8017F1A4->vx;
     } else {
-        var_a3 = D_8017E91C->vx;
-        var_v1 = D_8017E910->vx - (s16) arg2;
+        var_a3 = engData_8017F1A4->vx;
+        var_v1 = engData_8017F198->vx - (s16) arg2;
         var_a1 = -var_v1;
     }
-    ac = D_8017E910;
-    b4 = D_8017E918;
-    b8 = D_8017E91C;
+    ac = engData_8017F198;
+    b4 = engData_8017F1A0;
+    b8 = engData_8017F1A4;
     b4->vx = ac->vx + var_a1;
     temp_a1 = -var_v1;
     b4->vy = ac->vy + (temp_a1 * b8->vy) / var_a3;
@@ -313,17 +313,17 @@ s32 func_801365B8(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
         return var_v0;
     }
     if (a1c & 0x8000) {
-        b4->vy = (s16) D_8017E914->vy;
-        b4->vz = (s16) D_8017E914->vz;
+        b4->vy = (s16) engData_8017F19C->vy;
+        b4->vz = (s16) engData_8017F19C->vz;
     }
     guess_g_BoxHitNormalZ = 0;
     guess_g_BoxHitNormalY = 0;
     if ((a1c & 1) != 0) {
         guess_g_BoxHitNormalX.vx = 0xFFF;
-        D_8017E918->vx = a2c + 2;
+        engData_8017F1A0->vx = a2c + 2;
     } else {
         guess_g_BoxHitNormalX.vx = -0xFFF;
-        D_8017E918->vx = a2c - 2;
+        engData_8017F1A0->vx = a2c - 2;
     }
     guess_g_BoxHitCenterX.vx = (s16) ((s32) (arg0->unk4.s + arg0->unk6.s) >> 1);
     guess_g_BoxHitCenterY = (s16) ((s32) (arg0->unk8.s + arg0->unkA.s) >> 1);
@@ -334,9 +334,9 @@ s32 func_801365B8(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
 
 
 // @class: pointer-type — pointer-vs-array reconcile for func_80136824 (ov_SC01_077_a)
-// D_8017E910/B0/B8 are file-scope `extern u8`, D_8017E918 is `extern s32 []`; each HOLDS a
+// engData_8017F198/B0/B8 are file-scope `extern u8`, engData_8017F1A0 is `extern s32 []`; each HOLDS a
 // pointer value that the target loads via lw then derefs. Read as pointer via *(T**)&sym.
-// D_8017E918 must be a SCALAR pointer (not s32[]) — as an array it decays and gcc CSEs the
+// engData_8017F1A0 must be a SCALAR pointer (not s32[]) — as an array it decays and gcc CSEs the
 // base address into a held reg (lui;addiu;lw 0(reg)) across the 3 reloads; as a scalar
 // pointer it folds %lo (lui;lw %lo). Retype all 3 file-TU occurrences (byte-neutral: the
 // siblings read it once via *(u16**)&sym == direct lw either way).
@@ -368,17 +368,17 @@ s32 func_80136824(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
     __asm__ ("" : "=r"(a1v) : "0"(arg1));  // !FAKE: launder — NEEDED DIFFERS (P36 rung B t8_rj1) wall:jump2-crossjump
     pos = arg2;
     if (!(a1v & 1)) {
-        var_t0 = (s16) arg2 - D_8017E910->vy;
+        var_t0 = (s16) arg2 - engData_8017F198->vy;
         var_v1 = var_t0;
-        var_a3 = -D_8017E91C->vy;
+        var_a3 = -engData_8017F1A4->vy;
     } else {
-        var_a3 = D_8017E91C->vy;
-        var_v1 = D_8017E910->vy - (s16) arg2;
+        var_a3 = engData_8017F1A4->vy;
+        var_v1 = engData_8017F198->vy - (s16) arg2;
         var_t0 = -var_v1;
     }
-    b8 = D_8017E91C;
-    ac = D_8017E910;
-    b4 = D_8017E918;
+    b8 = engData_8017F1A4;
+    ac = engData_8017F198;
+    b4 = engData_8017F1A0;
     temp_a1 = -var_v1;
     r = (temp_a1 * b8->vx) / var_a3;
     b4->vx = ac->vx + r;
@@ -400,19 +400,19 @@ s32 func_80136824(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
         return 0;
     }
     if (arg1 & 0x8000) {
-        p = D_8017E914;
+        p = engData_8017F19C;
         b4->vx = (s16) p->vx;
         b4->vz = (s16) p->vz;
     }
     guess_g_BoxHitNormalZ = 0;
     guess_g_BoxHitNormalX.vx = 0;
     if (arg1 & 1) {
-        b4b = D_8017E918;
+        b4b = engData_8017F1A0;
         guess_g_BoxHitNormalY = 0xFFF;
         __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B t8_rj1) wall:jump2-crossjump
         var_v0_3 = pos + 2;
     } else {
-        b4b = D_8017E918;
+        b4b = engData_8017F1A0;
         guess_g_BoxHitNormalY = -0xFFF;
         __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B t8_rj1) wall:jump2-crossjump
         var_v0_3 = pos - 2;
@@ -453,7 +453,7 @@ void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3) {
     SVECTOR *pb4;
 
     if (a0) {
-        ((void (*)(void *, void *, void *))ApplyMatrixSV)((void *)a3, D_8017E918, D_8017E918);
+        ((void (*)(void *, void *, void *))ApplyMatrixSV)((void *)a3, engData_8017F1A0, engData_8017F1A0);
         ((void (*)(void *, void *, void *))ApplyMatrixSV)((void *)a3, &guess_g_BoxHitCenterX, &guess_g_BoxHitCenterX);
         ApplyRotMatrix((void *)&guess_g_BoxHitNormalX, (void *)out);
         guess_g_BoxHitNormalX.vx = out[0];
@@ -461,7 +461,7 @@ void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3) {
         guess_g_BoxHitNormalZ = out[2];
     }
 
-    pb4 = D_8017E918;
+    pb4 = engData_8017F1A0;
     a2->x     = pb4->vx + a1->unk34.f.unk48;
     a2->y = pb4->vy + a1->unk34.f.unk4C;
     a2->z = pb4->vz + a1->unk34.f.unk50;

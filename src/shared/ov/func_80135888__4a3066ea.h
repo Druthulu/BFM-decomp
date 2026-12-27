@@ -28,12 +28,12 @@ s32 func_80135888(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         break;
     case 3:
         base = p0 + 0x34;
-        sp = (s32)&D_8018E71C;
+        sp = (s32)&engData_801A447C;
         mode = 0;
         break;
     case 4:
-        base = (s32)&D_8018E6FC;
-        sp = (s32)&D_8018E71C;
+        base = (s32)&engData_801A445C;
+        sp = (s32)&engData_801A447C;
         mode = 1;
         break;
     }
@@ -57,9 +57,9 @@ hit:
         return 0;
     }
     {
-        SVECTOR *pb = D_8017F80C;
-        SVECTOR *pa = D_8017F808;
-        SVECTOR *pc = D_8017F814;
+        SVECTOR *pb = engData_8017F19C;
+        SVECTOR *pa = engData_8017F198;
+        SVECTOR *pc = engData_8017F1A4;
         pc->vx = pb->vx - pa->vx;
         pc->vy = pb->vy - pa->vy;
         pc->vz = pb->vz - pa->vz;

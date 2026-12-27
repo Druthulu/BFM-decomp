@@ -43,6 +43,23 @@ def iter_symbol_defs(text):
         yield m.group(1), m.group(2).lower()
 
 
+# 3.45 T40: `engData_<8 hex>` = one object of the shared engine, whose address differs per overlay (tools/share_twins.py). A placeholder like
+# D_<addr>, but the hex is its address in ONE overlay: the address in a binary is the one its own symbol file gives, never the spelling's.
+ENG_DATA = r"engData_[0-9A-F]{8}"
+ENG_DATA_RE = re.compile("^" + ENG_DATA + "$")
+
+
+def engine_data():
+    """{engData name: {overlay alias: address}} from the overlays' symbol files."""
+    out = {}
+    for p in _symbol_files():
+        t = open(p).read()
+        for nm, a in iter_symbol_defs(t) if "engData_" in t else ():
+            if ENG_DATA_RE.match(nm):
+                out.setdefault(nm, {})[os.path.basename(p)[len("symbols."):-len(".txt")]] = int(a, 16)
+    return out
+
+
 def load_symbols():
     """addr(lower hex) -> curated name (excludes the func_<ADDR>/D_<ADDR> auto-names); and the set
     of addresses that DO have a literal auto-name symbol (those resolve under func_/D_ as written).
@@ -52,7 +69,7 @@ def load_symbols():
         for nm, a in iter_symbol_defs(open(p).read()):
             if nm.lower() in ("func_" + a[2:], "d_" + a[2:]):
                 autosym.add(a)
-            else:
+            elif not ENG_DATA_RE.match(nm):                 # one overlay's address for a shared object says nothing about another binary's D_ there
                 curated.setdefault(a, nm)
     return curated, autosym
 

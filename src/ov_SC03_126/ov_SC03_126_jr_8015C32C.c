@@ -1408,7 +1408,7 @@ extern s32 D_8018E960;
 
 
 
-/* func_80166994 — trail/afterimage ring recorder (0xC4-stride Trail records at D_8018E9E0).
+/* func_80166994 — trail/afterimage ring recorder (0xC4-stride Trail records at engData_801A4740).
  * param_2: 0=init, 1=advance(record), 2=fadeout; param_3: trail index (s16); param_4: divisor (s16).
  *
  * K&R definition: true s16 params => callee-side lazy per-use narrow/extend with raw pseudos

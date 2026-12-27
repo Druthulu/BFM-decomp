@@ -153,7 +153,7 @@ void func_8013B83C(Unkstruct_8017FA5C_2 *a0, s32 a1, s32 a2) {
 }
 
 void func_8013BC7C(void *arg0) {
-    D_80182460[((S_8013BC7C *)arg0)->unk68](arg0);
+    engData_8017EBC0[((S_8013BC7C *)arg0)->unk68](arg0);
 }
 
                     /* size 0x14 */

@@ -44,7 +44,7 @@ void func_80128288(void) {
     u32 v1;
     v1 = D_800B99F6;
     if (v1 < 9) {
-        D_8017E618[v1]();
+        engData_8017EEA0[v1]();
     }
 }
 
@@ -1778,7 +1778,7 @@ tail:
 
 void func_801312D0(Unkstruct_801202A0 *param_1, SVECTOR *param_2)
 {
-    extern SVECTOR D_8017E838;
+    extern SVECTOR engData_8017F0C0;
 
     int iVar5;
 
@@ -1788,6 +1788,6 @@ void func_801312D0(Unkstruct_801202A0 *param_1, SVECTOR *param_2)
         param_2->vx = 0;
         param_2->vy = (short)iVar5;
     } else {
-        *param_2 = D_8017E838;
+        *param_2 = engData_8017F0C0;
     }
 }

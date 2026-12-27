@@ -2,9 +2,9 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 func_801345F8(s32 arg)
 {
-    extern u16 * D_8017F808;
+    extern u16 * engData_8017F198;
 
-    u16 *cc = D_8017F808;
+    u16 *cc = engData_8017F198;
     Map_80133AB0 *param_1 = ((u16 *)arg);
     u32 c1, c2, cnt, v14;
     u16 uVar6, uVar2, rem;
@@ -20,7 +20,7 @@ s32 func_801345F8(s32 arg)
             goto do_mult;
         return 0;
       found:
-        D_8018E6F8 = *puVar7;
+        engData_801A4458 = *puVar7;
         return 1;
       do_mult:
         tbl = ((int)param_1->cells);

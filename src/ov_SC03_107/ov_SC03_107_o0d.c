@@ -9,7 +9,7 @@
  * true address with no linker/Makefile change. Def sig conformed byte-neutrally to
  * func_80144B9C.h's decl `void *func_801457A4(s32)` (the whale calls it that way).
  * Remapped from ov_SC01_077_o0b.c: the ONLY per-overlay difference in this function's 79
- * instructions is the data symbol (ov_SC01_077 D_80186AD0 -> ov_SC03_107 D_8018245C).
+ * instructions is the data symbol (ov_SC01_077 D_80186AD0 -> ov_SC03_107 engData_8017EBBC).
  * P31 S68 whale carve. */
 
 void *func_801457A4(s32 param_1) {
@@ -23,9 +23,9 @@ void *func_801457A4(s32 param_1) {
     case 0x2055 ... 0x205b:
     case 0x207a ... 0x2080:
     case 0x2097 ... 0x209d:
-        return (void *)(&D_8018245C)[param_1 & 0xffff0fff];
+        return (void *)(&engData_8017EBBC)[param_1 & 0xffff0fff];
     default:
-        return (void *)D_8018245C;
+        return (void *)engData_8017EBBC;
         break;
     }
 }

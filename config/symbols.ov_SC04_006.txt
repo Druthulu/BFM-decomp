@@ -1,6 +1,7 @@
 // config/symbols.ov_SC04_006.txt — overlay SC04/FILE_006 local symbols (Phase 13+)
 // R13/R15: overlay-REGION ONLY (vram 0x80128158..0x8019DDCF); NEVER merged into config/symbols.us.txt.
-// count=152
+// count=169
+// engData_<hex>: data every overlay has at its own address, named by its address in ov_SC01_000. The address here is the one on its line.
 guess_StartPairSequence          = 0x80128EA8; // func
 guess_StepPairSequence           = 0x80128ED8; // func
 guess_AddVelocityToPos           = 0x8012931C; // func
@@ -153,5 +154,22 @@ guess_GetPlayerControlScript     = 0x8016F1AC; // func
 guess_SetMainCameraDefaults      = 0x801748EC; // func
 guess_IntToBcd                   = 0x801783D0; // func
 guess_CloseTextWindowIfOpen      = 0x80179B28; // func
+engData_8017EBBC                 = 0x8017FB88; // data
+engData_8017EBC0                 = 0x8017FB8C; // data
+engData_8017EEA0                 = 0x8017FE6C; // data
+engData_8017F0C0                 = 0x8018008C; // data
+engData_8017F198                 = 0x80180164; // data
+engData_8017F19C                 = 0x80180168; // data
+engData_8017F1A0                 = 0x8018016C; // data
+engData_8017F1A4                 = 0x80180170; // data
+engData_8017F1AC                 = 0x80180178; // data
+engData_8017F1B0                 = 0x8018017C; // data
+engData_80180858                 = 0x80181824; // data
+engData_801A4400                 = 0x8019C948; // data
+engData_801A4404                 = 0x8019C94C; // data
+engData_801A4458                 = 0x8019C9A0; // data
+engData_801A445C                 = 0x8019C9A4; // data
+engData_801A447C                 = 0x8019C9C4; // data
+engData_801A4740                 = 0x8019CC88; // data
 D_8019D0C0 = 0x8019D0C0; // type:u8 (Phase-29 func_8016D1D8/688 buf1 base)
 D_8019D100 = 0x8019D100; // type:u8 (Phase-29 func_8016D1D8 buf2 base)

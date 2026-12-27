@@ -2,13 +2,13 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 func_80135260(s32 arg0, s32 arg1, s16 *arg2, s16 *arg3)
 {
-    /* BLOCK scope on purpose: this TU already declares D_8017F808/B0/B8 as `extern u8` inside
+    /* BLOCK scope on purpose: this TU already declares engData_8017F198/B0/B8 as `extern u8` inside
      * other function bodies (L2461-2463) and as `extern u16 *` inside others (L2587-2589).
      * A FILE-scope pointer decl here would make those inner `extern u8` decls conflicting-types.
-     * The same reason keeps D_8018E6FC/D_8018E71C local (cf. the TU's own L3268-3270). */
-    extern u16 *D_8017F808;
-    extern u16 *D_8017F80C;
-    extern u16 *D_8017F814;
+     * The same reason keeps engData_801A445C/engData_801A447C local (cf. the TU's own L3268-3270). */
+    extern u16 *engData_8017F198;
+    extern u16 *engData_8017F19C;
+    extern u16 *engData_8017F1A4;
 
     u8 dead[56];
     s32 *p;
@@ -36,12 +36,12 @@ s32 func_80135260(s32 arg0, s32 arg1, s16 *arg2, s16 *arg3)
         break;
     case 3:
         q = arg0 + 0x34;
-        p = &D_8018E71C;
+        p = &engData_801A447C;
         flag = 0;
         break;
     case 4:
-        q = (s32)&D_8018E6FC;
-        p = &D_8018E71C;
+        q = (s32)&engData_801A445C;
+        p = &engData_801A447C;
         flag = 1;
         break;
     }
@@ -69,17 +69,17 @@ body:
     }
     return 0;
 elsepath:
-    pa = D_8017F80C;
-    pb = D_8017F808;
-    pc = D_8017F814;
+    pa = engData_8017F19C;
+    pb = engData_8017F198;
+    pc = engData_8017F1A4;
     pc[0] = pa[0] - pb[0];
     pc[1] = pa[1] - pb[1];
     pc[2] = pa[2] - pb[2];
     if (func_80134A74(0, (s16)pb[0], (s16)pb[2], (int)p) != 0) {
         goto hit;
     }
-    pd = D_8017F808;
-    pe = D_8017F80C;
+    pd = engData_8017F198;
+    pe = engData_8017F19C;
     t = pe[0];
     if (((pd[0] & 0xFF80) == (t & 0xFF80)) && ((pd[2] & 0xFF80) == (pe[2] & 0xFF80))) {
         return 0;

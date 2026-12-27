@@ -1,7 +1,7 @@
 /* func_80136824 — shared body (overlay slot 0x80128158, h_exact 39ec06c3). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 func_80136824(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
-    extern SVECTOR *D_8017F810; extern SVECTOR guess_g_BoxHitCenterX; extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+    extern SVECTOR *engData_8017F1A0; extern SVECTOR guess_g_BoxHitCenterX; extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
     extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
     extern s16 guess_g_BoxHitCenterY; // Names ledger: config/names.tsv guess_g_BoxHitCenterY
@@ -25,17 +25,17 @@ s32 func_80136824(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
     a1v = arg1;
     pos = arg2;
     if (!(arg1 & 1)) {
-        var_t0 = (s16) arg2 - D_8017F808->vy;
+        var_t0 = (s16) arg2 - engData_8017F198->vy;
         var_v1 = var_t0;
-        var_a3 = -D_8017F814->vy;
+        var_a3 = -engData_8017F1A4->vy;
     } else {
-        var_a3 = D_8017F814->vy;
-        var_v1 = D_8017F808->vy - (s16) arg2;
+        var_a3 = engData_8017F1A4->vy;
+        var_v1 = engData_8017F198->vy - (s16) arg2;
         var_t0 = -var_v1;
     }
-    b8 = D_8017F814;
-    ac = D_8017F808;
-    b4 = D_8017F810;
+    b8 = engData_8017F1A4;
+    ac = engData_8017F198;
+    b4 = engData_8017F1A0;
     temp_a1 = -var_v1;
     r = (temp_a1 * b8->vx) / var_a3;
     b4->vx = ac->vx + r;
@@ -57,18 +57,18 @@ s32 func_80136824(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
         return 0;
     }
     if (a1v & 0x8000) {
-        p = D_8017F80C;
+        p = engData_8017F19C;
         b4->vx = (s16) p->vx;
         b4->vz = (s16) p->vz;
     }
     guess_g_BoxHitNormalZ = 0;
     guess_g_BoxHitNormalX.vx = 0;
     if (a1v & 1) {
-        b4b = D_8017F810;
+        b4b = engData_8017F1A0;
         guess_g_BoxHitNormalY = 0xFFF;
         b4b->vy = pos + 2;
     } else {
-        b4b = D_8017F810;
+        b4b = engData_8017F1A0;
         guess_g_BoxHitNormalY = -0xFFF;
         b4b->vy = pos - 2;
     }

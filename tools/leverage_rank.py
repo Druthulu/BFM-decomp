@@ -30,6 +30,7 @@ from concurrent.futures import ThreadPoolExecutor
 from multiprocessing import get_context
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lint_symbol_refs as lsr  # noqa: E402
 import share_census as sc  # noqa: E402
 
 
@@ -46,7 +47,7 @@ TEXT_SECS = {".text"}
 DATA_SECS = {".data", ".rodata", ".sdata", ".sbss", ".bss"}
 R_32, R_26, R_HI16, R_LO16, R_PC16 = 2, 4, 5, 6, 10
 RNAME = {R_32: "R_MIPS_32", R_26: "R_MIPS_26", R_HI16: "R_MIPS_HI16", R_LO16: "R_MIPS_LO16", R_PC16: "R_MIPS_PC16"}
-PLACEHOLDER = re.compile(r"^(func|D|jtbl|L|sym|jpt|lbl)_[0-9A-Fa-f]{6,8}$")
+PLACEHOLDER = re.compile(r"^((func|D|jtbl|L|sym|jpt|lbl)_[0-9A-Fa-f]{6,8}|%s)$" % lsr.ENG_DATA)   # engData_: its address is the ELF's / the symbol file's
 SHN_UNDEF, SHN_ABS, SHN_COMMON = 0, 0xFFF1, 0xFFF2
 STT_OBJECT, STT_FUNC, STT_SECTION, STT_FILE = 1, 2, 3, 4
 SEC_IN = re.compile(r"^ (\S+)\s+0x([0-9a-f]+)\s+0x([0-9a-f]+)\s+(\S+\.o)$")

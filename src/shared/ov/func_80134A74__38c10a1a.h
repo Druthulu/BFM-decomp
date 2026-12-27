@@ -47,7 +47,7 @@ int func_80134A74(int param_1, s16 param_2, s16 param_3, int param_4)
             lst--;
         }
         if (func_80134C20((s16)(harg | param_1), s0, (s32)p10, p0C) != 0) {
-            D_8018E6F8 = s0->f0.u;
+            engData_801A4458 = s0->f0.u;
             return 1;
         }
     }

@@ -22,9 +22,9 @@ void *func_801457A4(s32 param_1) {
     case 0x2055 ... 0x205b:
     case 0x207a ... 0x2080:
     case 0x2097 ... 0x209d:
-        return (void *)(&D_80182140)[param_1 & 0xffff0fff];
+        return (void *)(&engData_8017EBBC)[param_1 & 0xffff0fff];
     default:
-        return (void *)D_80182140;
+        return (void *)engData_8017EBBC;
         break;
     }
 }

@@ -6,12 +6,12 @@
     /* list ptr @ +0x90 */
    /* size 8, alignment 1 -> unaligned copy */
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern SVECTOR *D_8017F058;
-extern SVECTOR *D_8017F054;
+extern SVECTOR *engData_8017F19C;
+extern SVECTOR *engData_8017F198;
 
 s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3) {
-    extern SVECTOR *D_8017F054;
-    extern SVECTOR *D_8017F058;
+    extern SVECTOR *engData_8017F198;
+    extern SVECTOR *engData_8017F19C;
     extern s16 D_80190C2C;
 
     s32 *p;
@@ -39,12 +39,12 @@ s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3) {
         break;
     case 3:
         base = a0 + 0x34;
-        p = (s32 *)&D_80190C54;
+        p = (s32 *)&engData_801A447C;
         flag = 0;
         break;
     case 4:
-        base = (s32)&D_80190C34;
-        p = (s32 *)&D_80190C54;
+        base = (s32)&engData_801A445C;
+        p = (s32 *)&engData_801A447C;
         flag = 1;
         break;
     }
@@ -63,14 +63,14 @@ docall:
     } else {
         acc = 0;
         i = 0;
-        D_8017F054->pad = -0x7FFF;
-        D_8017F058->pad = 0x7FFF;
-        D_80190C30 = 0;
+        engData_8017F198->pad = -0x7FFF;
+        engData_8017F19C->pad = 0x7FFF;
+        engData_801A4458 = 0;
         D_80190C2C = 0;
         eq = a2->x == a3->x && a2->y == a3->y && a2->z == a3->z;
 
         while (1) {
-            ret = func_80133AB0(0, (s16)(u16)D_8017F054->vx, (s16)(u16)D_8017F054->vz, (s32)p);
+            ret = func_80133AB0(0, (s16)(u16)engData_8017F198->vx, (s16)(u16)engData_8017F198->vz, (s32)p);
             if (ret == 0) break;
             acc |= ret;
             if (eq != 0) break;
@@ -78,12 +78,12 @@ docall:
         }
 
         if ((s16)acc != 0 || D_80190C2C != 0) {
-            if (D_8017F054->pad >= -0xBCB) {
+            if (engData_8017F198->pad >= -0xBCB) {
                 guess_g_BoxHitNormalX = D_801152B0;
             }
-            D_8017F05C->vx = D_8017F058->vx;
-            D_8017F05C->vy = D_8017F058->vy;
-            D_8017F05C->vz = D_8017F058->vz;
+            engData_8017F1A0->vx = engData_8017F19C->vx;
+            engData_8017F1A0->vy = engData_8017F19C->vy;
+            engData_8017F1A0->vz = engData_8017F19C->vz;
             goto docall;
         }
     }

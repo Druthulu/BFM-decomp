@@ -22,8 +22,10 @@ P3.45 T22.c14 (cookbook C0695):
   (cache/scratch_cmp_cache/<key>.o; --no-cache: off) keyed by sha256 of the pipeline tools (cc1, maspsx, jtbl_rodata_pads, as), the post-cpp
   command, the .i, every file it `.include`s / `.incbin`s (nested), and for `--derive` the splat yaml and its target; a key input not
   found -> no cache for that object. A miss compiles and stores.
+- --renamed MAP (T40.c3): the judge of a symbol rename. HEAD's object and the new one must be the same but for the names MAP gives, per binary
+  (renamed_verdict): same section bytes, relocations, addends, .pdr and symbol table order. An object equal only once linked is a difference.
 """
-import argparse, collections, difflib, filecmp, glob, hashlib, os, re, shlex, shutil, subprocess, sys, threading, time
+import argparse, collections, difflib, filecmp, glob, hashlib, os, re, shlex, shutil, struct, subprocess, sys, threading, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -484,6 +486,108 @@ def first_err(tmp, side, o):
     return (" | " + hit[:200]) if hit else ""
 
 
+# ---------------------------------------------------------------- --renamed: the same object under other symbol names (3.45 T40.c3)
+class MapError(Exception):
+    """A rename map that is not one to one inside a binary."""
+
+
+def read_map(text):
+    """(pure) A rename map (TSV `overlay old new address`, # comments; rename_sym --bulk reads the same file) -> {binary: {old: new}}. Two olds to
+    one new, or one old with two news, in one binary raise MapError."""
+    out, back = collections.defaultdict(dict), collections.defaultdict(dict)
+    for n, ln in enumerate(text.splitlines(), 1):
+        if not ln.strip() or ln.startswith("#"):
+            continue
+        f = ln.split("\t")
+        if len(f) != 4:
+            raise MapError(f"line {n}: {len(f)} fields, not `overlay old new address`")
+        b, old, new = f[:3]
+        if out[b].setdefault(old, new) != new:
+            raise MapError(f"{b}: {old} -> {out[b][old]} and {new}")
+        if back[b].setdefault(new, old) != old:
+            raise MapError(f"{b}: {back[b][new]} and {old} -> {new}: two objects would get one name")
+    return dict(out)
+
+
+def elf_view(data):
+    """(pure) A 32-bit LE object -> ([(section name, type, flags, size, link, info, align, entsize)], [section bytes], [(name, value, size, info,
+    other, section)] of its symbol table in order, [(section, [(offset, type, symbol)])] of its relocations). The string tables' own bytes and
+    sizes and the symbols' offsets into them are left out: names are compared as names."""
+    shoff, (shentsize, shnum, shstr) = struct.unpack_from("<I", data, 32)[0], struct.unpack_from("<3H", data, 46)
+    sh = [struct.unpack_from("<10I", data, shoff + k * shentsize) for k in range(shnum)]
+    cstr = lambda tab, o: data[sh[tab][4] + o:data.index(b"\0", sh[tab][4] + o)].decode("latin-1")
+    names = [cstr(shstr, x[0]) for x in sh]
+    heads, blobs, syms = [], [], []
+    for n, x in zip(names, sh):
+        text = x[1] == 3                                                     # SHT_STRTAB
+        heads.append((n, x[1], x[2], 0 if text else x[5], x[6], x[7], x[8], x[9]))
+        blobs.append(b"" if text or x[1] in (2, 8) else data[x[4]:x[4] + x[5]])   # SHT_SYMTAB is compared entry by entry; SHT_NOBITS has no bytes
+        if x[1] == 2:
+            syms = [(cstr(x[6], nm), *rest) for nm, *rest in struct.iter_unpack("<IIIBBH", data[x[4]:x[4] + x[5]])]
+    rels = [(names[x[7]], [(o, i & 255, syms[i >> 8][0]) for o, i in struct.iter_unpack("<II", data[x[4]:x[4] + x[5]])]) for x in sh if x[1] == 9]
+    return heads, blobs, syms, rels
+
+
+def renamed_verdict(old, new, names):
+    """(pure) IDENTICAL, IDENTICAL-RENAMED, or `DIFFER <why>` of two objects; names = {old name: new name} of their binary. Renamed means: every
+    section has the same bytes (code, data, .pdr, relocations: an addend is in the code bytes, a relocation names its symbol by table index), and
+    symbol table entry k is the same symbol on both sides, its name the map's, or unchanged where the map has none."""
+    if old == new:
+        return "IDENTICAL"
+    (ho, bo, so, ro), (hn, bn, sn, rn) = elf_view(old), elf_view(new)
+    if [h[0] for h in ho] != [h[0] for h in hn]:
+        return "DIFFER sections " + " ".join(sorted({h[0] for h in ho} ^ {h[0] for h in hn}) or ["in another order"])
+    for a, b in zip(so, sn):                                                 # names first: they say most
+        if names.get(a[0], a[0]) != b[0]:
+            return f"DIFFER symbol {a[0]} is {b[0]}, the map says {names.get(a[0], 'nothing (unmapped)')}"
+        if a[1:] != b[1:]:
+            return f"DIFFER symbol {a[0]}: value, size, binding or section changed"
+    if len(so) != len(sn):
+        return f"DIFFER {len(so)} symbols, now {len(sn)}"
+    for (sec, x), (_s, y) in zip(ro, rn):
+        d = next(((a, b) for a, b in zip(x, y) if (a[0], a[1], names.get(a[2], a[2])) != b), None)
+        if d or len(x) != len(y):
+            return f"DIFFER relocations of {sec}" + (f" at 0x{d[0][0]:X}: {d[0][2]} is {d[1][2]}" if d else f": {len(x)}, now {len(y)}")
+    for h, k, x, y in zip(ho, hn, bo, bn):
+        if x != y or h != k:
+            at = next((i for i, (p, q) in enumerate(zip(x, y)) if p != q), min(len(x), len(y)))
+            return f"DIFFER {h[0]}+0x{at:X}"
+    return "IDENTICAL-RENAMED"
+
+
+def renamed_checks(tmp):
+    """The planted cases of --renamed on two small assembled objects -> [(what, passed)]."""
+    asm = (".text\n.globl f\n.ent f\nf:\n.frame $sp,0,$31\nlui $2,%hi(D_1+{0})\nlw $3,%lo(D_1+{0})($2)\nlui $2,%hi(D_2)\nlw $4,%lo(D_2)($2)\njal g\n.end f\n")
+
+    def obj(k, text):
+        p = os.path.join(tmp, f"r{k}")
+        open(p + ".s", "w").write(".set noreorder\n.set noat\n" + text)
+        subprocess.run(["mipsel-linux-gnu-as", "-EL", "-mips1", "-o", p + ".o", p + ".s"], check=True, stdin=subprocess.DEVNULL, capture_output=True)
+        return open(p + ".o", "rb").read()
+    base = asm.format(0)
+    head, two = obj(0, base), base.replace("D_1", "engData_1").replace("D_2", "engData_2")
+    good, m = obj(1, two), {"D_1": "engData_1", "D_2": "engData_2"}
+    v = lambda new, names=m, old=head: renamed_verdict(old, new, names)
+
+    def bad_map(text):
+        try:
+            read_map(text)
+        except MapError:
+            return True
+        return False
+    return [("renamed: the same object", v(head) == "IDENTICAL"),
+            ("renamed: two mapped names", v(good) == "IDENTICAL-RENAMED"),
+            ("renamed: a wrong map (the names crossed)", v(good, {"D_1": "engData_2", "D_2": "engData_1"}).startswith("DIFFER symbol D_1")),
+            ("renamed: an unmapped name change", v(good, {"D_1": "engData_1"}).startswith("DIFFER symbol D_2")),
+            ("renamed: a mapped name left as it was", v(obj(2, base.replace("D_1", "engData_1"))).startswith("DIFFER symbol D_2")),
+            ("renamed: an addend changed", v(obj(3, two.replace("engData_1+0", "engData_1+4"))).startswith("DIFFER .text")),
+            ("renamed: two objects under one name", v(obj(4, two.replace("engData_2", "engData_1"))).startswith("DIFFER")),
+            ("renamed: symbol order changed", v(obj(5, ".extern engData_2,4\n.globl engData_2\n" + two)).startswith("DIFFER")),
+            ("map: two olds to one new in one binary is refused", bad_map("ov_A\tD_1\tX\t1\nov_A\tD_2\tX\t2\n")),
+            ("map: one old to two news is refused", bad_map("ov_A\tD_1\tX\t1\nov_A\tD_1\tY\t1\n")),
+            ("map: one name in two binaries is not", not bad_map("ov_A\tD_1\tX\t1\nov_B\tD_2\tX\t2\n"))]
+
+
 def selftest():
     """(T22.c14) The affected set and the cache on planted inputs; prints `scratch_cmp --selftest: n/m OK`; rc 0 when all pass."""
     checks = []
@@ -573,6 +677,7 @@ def selftest():
                                                                      pp=run_cpp(tmp, os.path.join(tmp, "ih"), hang, 2))), daemon=True)
         th.start(); th.join(30)
         checks.append(("a pipeline with no input file fails fast, never waits on stdin", not th.is_alive() and "build/src/y.o" in res.get("f", ())))
+        checks += renamed_checks(tmp)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     bad = [n for n, ok in checks if not ok]
@@ -590,11 +695,17 @@ def main():
     ap.add_argument("--keep", action="store_true", help="keep the temp folder")
     ap.add_argument("--full", action="store_true", help="every object the edit's files reach (no affected-set narrowing, T22.c14)")
     ap.add_argument("--no-cache", action="store_true", help="compile the REV side without the object cache (T22.c14)")
+    ap.add_argument("--renamed", default="", metavar="MAP", help="a rename map (TSV overlay old new address): an object may differ from REV's in exactly these "
+                    "symbol names, IDENTICAL-RENAMED; the rest is a difference (T40.c3)")
     ap.add_argument("--selftest", action="store_true", help="the affected set and the cache on planted inputs (T22.c14)")
     a = ap.parse_args()
     if a.selftest:
         return selftest()
 
+    try:
+        names = read_map(open(a.renamed).read()) if a.renamed else {}
+    except MapError as e:
+        sys.exit("scratch_cmp: --renamed: %s" % e)
     edited, deps = edited_files(a.rev, a.files), {}
     objs = object_set(edited, deps)
     if a.list:
@@ -630,18 +741,22 @@ def main():
         fn = run_side(ROOT, os.path.join(tmp, "newo"), cmds, jobs, pp=ppn) | set(missing)
         print("affected %d of %d (narrowed headers %d: %s); base cache hit %d miss %d"
               % (len(objs), n0, len(plan), ",".join(sorted(plan))[:120] or "-", st["hit"], st["miss"]))
-        same, diff, bsame = 0, [], 0
+        same, diff, bsame, ren = 0, [], 0, 0
         for o in objs:
             if o in fb or o in fn:
                 continue
             n = o.replace("/", "__")
             bo, no = os.path.join(tmp, "baseo", n), os.path.join(tmp, "newo", n)
             if filecmp.cmp(bo, no, shallow=False): same += 1
-            else: diff.append(o)
+            elif not a.renamed: diff.append(o)
+            else:
+                v = renamed_verdict(open(bo, "rb").read(), open(no, "rb").read(), names.get(binary_of(o), {}))
+                if v == "IDENTICAL-RENAMED": ren += 1
+                else: diff.append(o + "  " + v)
             if os.path.isfile(os.path.join(ROOT, o)) and filecmp.cmp(bo, os.path.join(ROOT, o), shallow=False):
                 bsame += 1
-        print("objects %d identical %d differ %d fail base %d new %d base==build/ %d"
-              % (len(objs), same, len(diff), len(fb), len(fn), bsame))
+        print("objects %d identical %d%s differ %d fail base %d new %d base==build/ %d"
+              % (len(objs), same, " IDENTICAL-RENAMED %d" % ren if a.renamed else "", len(diff), len(fb), len(fn), bsame))
         for o in diff: print("DIFF " + o)
         for o in sorted(fb): print("FAIL base " + o + (" (no make line)" if o in missing else first_err(tmp, "baseo", o)))
         for o in sorted(fn): print("FAIL new " + o + (" (no make line)" if o in missing else first_err(tmp, "newo", o)))

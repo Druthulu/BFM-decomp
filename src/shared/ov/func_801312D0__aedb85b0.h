@@ -11,6 +11,6 @@ void func_801312D0(Unkstruct_801202A0 *param_1, M8_801312D0 *param_2)
         param_2->unk0.v1.unk0 = 0;
         param_2->unk0.v1.unk2 = (short)iVar5;
     } else {
-        *param_2 = D_8017EF7C;
+        *param_2 = engData_8017F0C0;
     }
 }

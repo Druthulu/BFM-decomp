@@ -6,14 +6,14 @@
     /* list ptr @ +0x90 */
    /* size 8, alignment 1 -> unaligned copy */
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern u8 D_801938B8;
-extern u8 D_801938B4;
-extern s16 *D_801938BC;
+extern u8 engData_8017F19C;
+extern u8 engData_8017F198;
+extern s16 *engData_8017F1A0;
 
 s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3) {
-    extern u8 D_801938B4;
-    extern u8 D_801938B8;
-    extern s16 *D_801938BC;
+    extern u8 engData_8017F198;
+    extern u8 engData_8017F19C;
+    extern s16 *engData_8017F1A0;
     extern s16 D_801CF224;
 
     s32 *p;
@@ -41,12 +41,12 @@ s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3) {
         break;
     case 3:
         base = a0 + 0x34;
-        p = (s32 *)&D_801CF24C;
+        p = (s32 *)&engData_801A447C;
         flag = 0;
         break;
     case 4:
-        base = (s32)&D_801CF22C;
-        p = (s32 *)&D_801CF24C;
+        base = (s32)&engData_801A445C;
+        p = (s32 *)&engData_801A447C;
         flag = 1;
         break;
     }
@@ -65,14 +65,14 @@ docall:
     } else {
         acc = 0;
         i = 0;
-        *(s16 *)((*(u8 **)&D_801938B4) + 6) = -0x7FFF;
-        *(s16 *)((*(u8 **)&D_801938B8) + 6) = 0x7FFF;
-        D_801CF228 = 0;
+        *(s16 *)((*(u8 **)&engData_8017F198) + 6) = -0x7FFF;
+        *(s16 *)((*(u8 **)&engData_8017F19C) + 6) = 0x7FFF;
+        engData_801A4458 = 0;
         D_801CF224 = 0;
         eq = a2->x == a3->x && a2->y == a3->y && a2->z == a3->z;
 
         while (1) {
-            ret = func_80133AB0(0, (s16)(u16)(*(Box **)&D_801938B4)->vx, (s16)(u16)(*(Box **)&D_801938B4)->vz, (s32)p);
+            ret = func_80133AB0(0, (s16)(u16)(*(Box **)&engData_8017F198)->vx, (s16)(u16)(*(Box **)&engData_8017F198)->vz, (s32)p);
             if (ret == 0) break;
             acc |= ret;
             if (eq != 0) break;
@@ -80,12 +80,12 @@ docall:
         }
 
         if ((s16)acc != 0 || D_801CF224 != 0) {
-            if ((*(Box **)&D_801938B4)->pad >= -0xBCB) {
+            if ((*(Box **)&engData_8017F198)->pad >= -0xBCB) {
                 guess_g_BoxHitNormalX = D_801152B0;
             }
-            (*(Box **)&D_801938BC)->vx = (u16)(*(Box **)&D_801938B8)->vx;
-            (*(Box **)&D_801938BC)->vy = (u16)(*(Box **)&D_801938B8)->vy;
-            (*(Box **)&D_801938BC)->vz = (u16)(*(Box **)&D_801938B8)->vz;
+            (*(Box **)&engData_8017F1A0)->vx = (u16)(*(Box **)&engData_8017F19C)->vx;
+            (*(Box **)&engData_8017F1A0)->vy = (u16)(*(Box **)&engData_8017F19C)->vy;
+            (*(Box **)&engData_8017F1A0)->vz = (u16)(*(Box **)&engData_8017F19C)->vz;
             goto docall;
         }
     }

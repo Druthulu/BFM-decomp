@@ -29,7 +29,7 @@ s32 func_80166690(s32 param_1, s32 param_2)
     blk = D_800AE620;
     i6 = (short)param_1;
     c.flags.s = 0x50000000;
-    rec = &D_8018E9E0[i6];
+    rec = &engData_801A4740[i6];
     sVar10 = 0;
     if (rec->flag == 0) {
         return 0;

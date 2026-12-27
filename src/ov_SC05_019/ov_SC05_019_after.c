@@ -1058,7 +1058,7 @@ s32 aF8014C4AC(Unkstruct_801202A0 *a0, s32 a1, s32 a2, SVECTOR *a3, s32 a4) __as
 //
 // SYMBOLS (§58 rule 1/2): all five data externs use the canonical splat spelling and
 // the engine_core.h type — `u8 guess_g_ObjectTable[]`, `u8 guess_g_BoxHitNormalX[]`, `s16 guess_g_BoxHitNormalZ`,
-// `u8 D_80180EC8[]`, `s16 currentLocationId`. symcheck: SYMS-OK, 12 symbols agree.
+// `u8 engData_80180858[]`, `s16 currentLocationId`. symcheck: SYMS-OK, 12 symbols agree.
 //
 // The one deliberate divergence (§27 step 2 / rule 3): func_80135A4C's canonical
 // extern is 4-arg but this call site sets only $a0-$a2, so the canonical decl is

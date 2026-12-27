@@ -1307,7 +1307,7 @@ s16 func_8014C5D0(s32 a0, s32 a1) {
 //
 // SYMBOLS (§58 rule 1/2): all five data externs use the canonical splat spelling and
 // the engine_core.h type — `u8 guess_g_ObjectTable[]`, `u8 guess_g_BoxHitNormalX[]`, `s16 guess_g_BoxHitNormalZ`,
-// `u8 D_80180740[]`, `s16 currentLocationId`. symcheck: SYMS-OK, 12 symbols agree.
+// `u8 engData_80180858[]`, `s16 currentLocationId`. symcheck: SYMS-OK, 12 symbols agree.
 //
 // The one deliberate divergence (§27 step 2 / rule 3): func_80135A4C's canonical
 // extern is 4-arg but this call site sets only $a0-$a2, so the canonical decl is
@@ -1434,9 +1434,9 @@ a0v = a0;
   else
   {
     ang = ratan2(((s16) x0) - ((s16) tx), ((s16) z0) - ((s16) tz)) & 0xFFF;
-    func_800139C8(ang, D_80180740, &out[0]);
-    func_800139C8((s16) (ang - 0x155), D_80180740, &out[1]);
-    func_800139C8((s16) (ang + 0x155), D_80180740, &out[2]);
+    func_800139C8(ang, engData_80180858, &out[0]);
+    func_800139C8((s16) (ang - 0x155), engData_80180858, &out[1]);
+    func_800139C8((s16) (ang + 0x155), engData_80180858, &out[2]);
     out[0].vx += pos.vx;
     out[0].vy = pos.vy;
     out[0].vz += pos.vz;

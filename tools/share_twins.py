@@ -64,28 +64,37 @@ def object_name(m):
     return f"engData_{m[FIRST] if FIRST in m else m[min(m)]:08X}"
 
 
-def name_objects(objs, stacked, real):
+def name_objects(objs, stacked, real, refused=None):
     """{name: {overlay: address}} of the objects [{overlay: address}]. stacked = {overlay: {name: address}} of its symbol files; real = {(overlay,
-    address): real name}. Raises Refused on a name for two objects, a name another address has, an object that already has a real name."""
+    address): real name}. Raises Refused on a name for two objects, a name another address has, an object that already has a real name; with a list
+    `refused`, such an object is left out and its reason appended."""
     out = {}
     for m in objs:
         n = object_name(m)
-        if out.get(n, m) != m:
-            raise Refused(f"{n} would name two objects")
-        out[n] = m
+        why = f"{n} would name two objects" if out.get(n, m) != m else None
         for ov, t in m.items():
             had = stacked.get(ov, {}).get(n, t)
             if had != t:
-                raise Refused(f"{n} needs two addresses in {ov}: {had:08X} in its symbol files, {t:08X} here")
+                why = why or f"{n} needs two addresses in {ov}: {had:08X} in its symbol files, {t:08X} here"
             if real.get((ov, t), n) != n:
-                raise Refused(f"{n}: {ov} already calls {t:08X} {real[ov, t]}")
+                why = why or f"{n}: {ov} already calls {t:08X} {real[ov, t]}"
+        if why and refused is None:
+            raise Refused(why)
+        if why:
+            refused.append(why)
+        else:
+            out[n] = m
     return out
 
 
 def rename_map(named, today):
     """({(overlay, old): (new, address)}, {(overlay, name): the name that holds its address there}). named = {name: {overlay: address}} in landing order;
-    today(overlay, address) -> its present symbol."""
+    today(overlay, address) -> its present symbol. A neutral name an address has already stays its name, whatever the order."""
     out, alias, at = {}, {}, {}
+    for m in named.values():
+        for ov, t in m.items():
+            if NAME.fullmatch(today(ov, t)):
+                at[ov, t] = today(ov, t)
     for n, m in named.items():
         for ov, t in m.items():
             first = at.setdefault((ov, t), n)
@@ -370,6 +379,11 @@ def read_picks(d):
     return {int(a, 16): pathlib.Path(f) for a, f in (ln.split("\t")[:2] for ln in (d / "picks.tsv").read_text().splitlines() if ln and ln[0] != "#")}
 
 
+def picked_objects(fl, d):
+    """The objects DIR's picked texts name, in the order of picks.tsv."""
+    return objects_of(fl, [(None, None, [dict(body=sc.mask_text(f.read_text(errors="surrogateescape")), src=str(f))]) for f in read_picks(d).values()])
+
+
 def run_joint(fl, d, out, jobs):
     """--joint: every site's file compiled once with ALL picked texts, decls.tsv and edits.tsv (C0755: judged alone, a family meets its neighbours'
     old copies beside the new declarations). -> the number of refused files; OUT/joint.tsv."""
@@ -460,6 +474,21 @@ def run_probe(fl, addrs, extra, out, jobs):
         shutil.rmtree(d)
 
 
+def write_map(fl, objs, path):
+    """The rename map (TSV `overlay old new address`) of these objects for rename_sym --bulk and scratch_cmp --renamed. -> (pairs, aliases, refusals)"""
+    refused = []
+    named = name_objects(objs, fl.stacked, fl.real, refused)
+    ren, alias = rename_map(named, fl.today)
+    path.write_text("# overlay\told\tnew\taddress (tools/share_twins.py --map)\n"
+                    + "".join(f"{ov}\t{old}\t{new}\t{t:08X}\n" for (ov, old), (new, t) in sorted(ren.items())))
+    log(f"share_twins: map {path}: {len(named)} objects, {len(ren)} names to change in {len({ov for ov, _o in ren})} overlays, {len(refused)} objects refused")
+    for (ov, n), first in sorted(alias.items()):
+        log(f"  one address, two objects: {ov}: {n} is called {first}")
+    for why in refused:
+        log(f"  refused: {why}")
+    return ren, alias, refused
+
+
 def selftest():
     """Planted maps and one real object with a changed addend and a wrong slot map; each must be refused."""
     bad = []
@@ -479,6 +508,12 @@ def selftest():
     ren, alias = rename_map(name_objects([A, B], {}, {}), lambda _ov, t: f"D_{t:08X}")
     if ren["ov_X", "D_80190000"][0] != "engData_80180000" or alias != {("ov_X", "engData_80180004"): "engData_80180000"}:
         bad.append("the clash: one name for the address, the other an alias")
+    ren, alias = rename_map(name_objects([A, B], {}, {}), lambda ov, t: "engData_80180004" if ov == "ov_X" else f"D_{t:08X}")
+    if any(ov == "ov_X" for ov, _o in ren) or alias != {("ov_X", "engData_80180000"): "engData_80180004"}:
+        bad.append("an address that has a neutral name keeps it")
+    left = []
+    if list(name_objects([A, dict(A, ov_X=1)], {}, {}, left)) != ["engData_80180000"] or len(left) != 1:
+        bad.append("a refused object is left out and listed")
     obj = (REPO / "build/src/ov_SC01_000/ov_SC01_000.o").read_bytes()
     rel = next((o, n) for o, t, n in sb.elf_parts(obj)[2][".text"] if t == 6 and n.startswith("D_801"))
     at = obj.index(sb.elf_parts(obj)[0][".text"]) + rel[0]
@@ -488,7 +523,7 @@ def selftest():
         bad.append("a changed addend")
     if resolved(obj, lambda x: addr(x) + 4 if x == rel[1] else addr(x)) == resolved(obj, addr):
         bad.append("a wrong slot map")
-    print("share_twins --selftest: " + (f"FAILED: {bad}" if bad else "7 planted cases OK"))
+    print("share_twins --selftest: " + (f"FAILED: {bad}" if bad else "9 planted cases OK"))
     return 1 if bad else 0
 
 
@@ -496,6 +531,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--probe", action="store_true", help="judge every text of the families at every member; edit nothing")
     ap.add_argument("--joint", default="", metavar="DIR", help="judge DIR/picks.tsv, decls.tsv and edits.tsv together, each file once; edit nothing")
+    ap.add_argument("--map", default="", metavar="FILE", help="write the rename map of --joint/--land's objects, or with --core of every object all overlays have; edit nothing")
+    ap.add_argument("--core", action="store_true", help="--map: every object that varies and is in all overlays")
     ap.add_argument("--only", default="", help="--probe: function addresses, comma-separated")
     ap.add_argument("--texts", default="", metavar="DIR", help="--probe: more texts (<addr>__<label>.c, neutral names) and decls.tsv")
     ap.add_argument("--out", default="", metavar="DIR", help="--probe: where twins.tsv, picks.tsv, texts/ and summary.txt go (default cache/share_twins/out)")
@@ -510,6 +547,12 @@ def main():
         log(f"share_twins: census {time.time() - t0:.0f} s")
         run_probe(fl, [int(x, 16) for x in a.only.split(",") if x], pathlib.Path(a.texts) if a.texts else None, pathlib.Path(a.out or RUN / "out"), a.jobs)
         log(f"share_twins: probe done; {time.time() - t0:.0f} s")
+    if a.map:
+        fl = Fleet(a.jobs)
+        objs = [m for m in fl.objs if len(m) == len(fl.ovs)] if a.core else picked_objects(fl, pathlib.Path(a.joint)) if a.joint else sys.exit("share_twins: --map needs --core or --joint DIR")
+        refused = write_map(fl, objs, pathlib.Path(a.map))[2]
+        log(f"share_twins: {time.time() - t0:.0f} s")
+        sys.exit(1 if refused else 0)
     if a.joint:
         bad = run_joint(Fleet(a.jobs), pathlib.Path(a.joint), pathlib.Path(a.out or RUN / "out"), a.jobs)
         log(f"share_twins: joint done; {time.time() - t0:.0f} s")

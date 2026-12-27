@@ -1,7 +1,7 @@
 /* func_801365B8 — shared body (overlay slot 0x80128158, h_exact e5db37c5). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 func_801365B8(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
-    extern SVECTOR *D_8017F810; extern SVECTOR guess_g_BoxHitCenterX; extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+    extern SVECTOR *engData_8017F1A0; extern SVECTOR guess_g_BoxHitCenterX; extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
     extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
     SVECTOR *ac;
@@ -22,17 +22,17 @@ s32 func_801365B8(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
     a1c = arg1;
     a2c = arg2 + 0;
     if (!(arg1 & 1)) {
-        var_v1 = (s16) arg2 - D_8017F808->vx;
+        var_v1 = (s16) arg2 - engData_8017F198->vx;
         var_a1 = var_v1;
-        var_a3 = -D_8017F814->vx;
+        var_a3 = -engData_8017F1A4->vx;
     } else {
-        var_a3 = D_8017F814->vx;
-        var_v1 = D_8017F808->vx - (s16) arg2;
+        var_a3 = engData_8017F1A4->vx;
+        var_v1 = engData_8017F198->vx - (s16) arg2;
         var_a1 = -var_v1;
     }
-    ac = D_8017F808;
-    b4 = D_8017F810;
-    b8 = D_8017F814;
+    ac = engData_8017F198;
+    b4 = engData_8017F1A0;
+    b8 = engData_8017F1A4;
     b4->vx = ac->vx + var_a1;
     temp_a1 = -var_v1;
     b4->vy = ac->vy + (temp_a1 * b8->vy) / var_a3;
@@ -53,17 +53,17 @@ s32 func_801365B8(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
         return var_v0;
     }
     if (a1c & 0x8000) {
-        b4->vy = D_8017F80C->vy;
-        b4->vz = D_8017F80C->vz;
+        b4->vy = engData_8017F19C->vy;
+        b4->vz = engData_8017F19C->vz;
     }
     guess_g_BoxHitNormalZ = 0;
     guess_g_BoxHitNormalY = 0;
     if ((a1c & 1) != 0) {
         guess_g_BoxHitNormalX.vx = 0xFFF;
-        D_8017F810->vx = a2c + 2;
+        engData_8017F1A0->vx = a2c + 2;
     } else {
         guess_g_BoxHitNormalX.vx = -0xFFF;
-        D_8017F810->vx = a2c - 2;
+        engData_8017F1A0->vx = a2c - 2;
     }
     guess_g_BoxHitCenterX.vx = (s16) ((s32) (arg0->unk4.s + arg0->unk6.s) >> 1);
     guess_g_BoxHitCenterY = (s16) ((s32) (arg0->unk8.s + arg0->unkA.s) >> 1);

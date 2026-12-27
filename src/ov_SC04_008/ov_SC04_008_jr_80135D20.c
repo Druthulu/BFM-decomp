@@ -11,9 +11,9 @@ extern s32 RotTransPers(s32, s32, s32 *, s32 *);
 extern s32 D_800A651C;
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
-extern SVECTOR *D_8017F058;
-extern SVECTOR *D_8017F054;
-extern SVECTOR *D_8017F060;
+extern SVECTOR *engData_8017F19C;
+extern SVECTOR *engData_8017F198;
+extern SVECTOR *engData_8017F1A4;
 
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (match_one 100/100 + rtu_match real-TU); needs the PAIRED //@EDIT on ((s32 (*)(void *, s32, s16 *, s16 *))func_80135480)(return s16->s32 + `s32 result;`->`s16 result;`, whole-TU byte-neutral, verified) + one $s1 pin on `flag`
@@ -74,12 +74,12 @@ s32 func_80135D20(s32 arg0, s32 arg1, u16 *arg2)
         break;
     case 3:
         q = arg0 + 0x34;
-        p = &D_80190C54;
+        p = &engData_801A447C;
         flag = 0;
         break;
     case 4:
-        q = (s32)&D_80190C34;
-        p = &D_80190C54;
+        q = (s32)&engData_801A445C;
+        p = &engData_801A447C;
         flag = 1;
         break;
     }
@@ -120,8 +120,8 @@ elsepath:
 // func_80135EB0 — h_seq family exemplar (x138 across the overlay fleet). Levers that made it:
 //  1. m2 (the y-axis mask) MUST be the if/else form, NOT `m2=0x10; if (a8<=t3) m2=...`.
 //     Both emit the same compact `bnez; li $s2,0x10` pair, but the pre-init form lets CSE carry
-//     the D_8017F054 pointer load into the (m1|m2)==0 block; the if/else form ends the CSE
-//     extended-BB so the block reloads `lui/lw D_8017F054` (target does). Worth 2 ins + the whole
+//     the engData_8017F198 pointer load into the (m1|m2)==0 block; the if/else form ends the CSE
+//     extended-BB so the block reloads `lui/lw engData_8017F198` (target does). Worth 2 ins + the whole
 //     big-block register assignment.
 //  2. Zero-byte `__asm__ __volatile__("")` fences in case 1 and case 2 (DIFFERENT templates, "" vs " ")
 //     block gcc-2.7.2 cross_jump from folding those two bodies into case 6's second-call tail
@@ -138,9 +138,9 @@ elsepath:
 //  7. `ret0:` sits between case 8 and case 10 and `done:`/`case 0:` after case 10 — that is the
 //     target's basic-block order; reorg then produces the inline `move $v0,$zero` delay slots.
 
-extern SVECTOR *D_8017F054;
-extern SVECTOR *D_8017F058;
-extern SVECTOR *D_8017F060;
+extern SVECTOR *engData_8017F198;
+extern SVECTOR *engData_8017F19C;
+extern SVECTOR *engData_8017F1A4;
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 
 #include "../shared/ov/func_80135EB0__t82164aab.h"
@@ -154,13 +154,13 @@ extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_
 // @class: regalloc-order — per-location family member of ov_SC01_077 exemplar func_801365B8 (x134).
 // @unstuck(P36): none — MATCH expected; identical structure, only the 4 data ptrs differ (AC/B0/B4/B8 -> B64/68/6C/70).
 
-// D_8017F054/68/70 file-scope `extern u8` holding pointers -> read via *(T**)&sym (§42c-2).
-// D_8017F05C file-scope `extern SVECTOR *` -> use directly. guess_g_BoxHitCenterX file-scope `extern SVECTOR`
+// engData_8017F198/68/70 file-scope `extern u8` holding pointers -> read via *(T**)&sym (§42c-2).
+// engData_8017F1A0 file-scope `extern SVECTOR *` -> use directly. guess_g_BoxHitCenterX file-scope `extern SVECTOR`
 // -> single store via guess_g_BoxHitCenterX.vx. guess_g_BoxHitNormalX/AA/AC, guess_g_BoxHitCenterY/24 block-scope externs
 // (siblings use block-scope; gcc-2.7.2 does not cross-conflict block-scope externs).
-extern SVECTOR *D_8017F058;
-extern SVECTOR *D_8017F054;
-extern SVECTOR *D_8017F060;
+extern SVECTOR *engData_8017F19C;
+extern SVECTOR *engData_8017F198;
+extern SVECTOR *engData_8017F1A4;
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 
 #include "../shared/ov/func_801365B8__e5c67c7d.h"
@@ -168,9 +168,9 @@ extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_
 
 
 // @class: pointer-type — pointer-vs-array reconcile for func_80136824 (ov_SC01_077_a)
-// D_8017F054/B0/B8 are file-scope `extern u8`, D_8017F05C is `extern s32 []`; each HOLDS a
+// engData_8017F198/B0/B8 are file-scope `extern u8`, engData_8017F1A0 is `extern s32 []`; each HOLDS a
 // pointer value that the target loads via lw then derefs. Read as pointer via *(T**)&sym.
-// D_8017F05C must be a SCALAR pointer (not s32[]) — as an array it decays and gcc CSEs the
+// engData_8017F1A0 must be a SCALAR pointer (not s32[]) — as an array it decays and gcc CSEs the
 // base address into a held reg (lui;addiu;lw 0(reg)) across the 3 reloads; as a scalar
 // pointer it folds %lo (lui;lw %lo). Retype all 3 file-TU occurrences (byte-neutral: the
 // siblings read it once via *(u16**)&sym == direct lw either way).

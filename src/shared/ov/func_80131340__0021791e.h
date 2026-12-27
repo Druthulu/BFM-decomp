@@ -29,7 +29,7 @@ void func_80131340(Unkstruct_801202A0 *a0)
         sp10.unk0.v1.unk0 = 0;
         sp10.unk0.v1.unk2 = temp;
     } else {
-        sp10 = D_8017F730;
+        sp10 = engData_8017F0C0;
     }
 
     if (a0->unk10.val != 0 || a0->unk18.val != 0) {
@@ -73,23 +73,23 @@ void func_80131340(Unkstruct_801202A0 *a0)
             a0->unk8.i.hi.u = sp20.unk0.v1.unk2;
             a0->unkC.i.hi.u = sp20.unk0.v1.unk4;
         }
-        D_8018E6A0 = ((s32 (*)(void *, s32))func_8012CC64)(a0, (s32)&sp10);
-        if (D_8018E6A0 & 0x8000) {
+        engData_801A4400 = ((s32 (*)(void *, s32))func_8012CC64)(a0, (s32)&sp10);
+        if (engData_801A4400 & 0x8000) {
             a0->unk18.val = 0;
             a0->unk10.val = 0;
         }
-        if (D_8018E6A0 & 0x4000) {
+        if (engData_801A4400 & 0x4000) {
             guess_ClearVelocityAndSetGravity(a0);
             a0->unkC2 = 4;
-        } else if (D_8018E6A0 & 0x2000) {
-            if (guess_HandleActorEventDefault(a0, D_8018E6A0) == 1) {
+        } else if (engData_801A4400 & 0x2000) {
+            if (guess_HandleActorEventDefault(a0, engData_801A4400) == 1) {
                 return;
             }
             a0->unkC2 = 2;
             guess_SpawnActorType1C(a0, 1);
             a0->unk14.val = 0xFFF30000;
             a0->unk1C = 0;
-        } else if (D_8018E6A0 & 0x8000) {
+        } else if (engData_801A4400 & 0x8000) {
             a0->unkC2 = 2;
             a0->unk1C = 0;
             a0->unk18.val = 0;
@@ -106,26 +106,26 @@ void func_80131340(Unkstruct_801202A0 *a0)
             func_80131E00(a0, 0xD);
             return;
         }
-        D_8018E6A4 = a0->unk14.val;
-        D_8018E6A0 = ((s32 (*)(void *, s32))func_8012CC64)(a0, (s32)&sp10);
-        if (D_8018E6A0 & 0x8000) {
+        engData_801A4404 = a0->unk14.val;
+        engData_801A4400 = ((s32 (*)(void *, s32))func_8012CC64)(a0, (s32)&sp10);
+        if (engData_801A4400 & 0x8000) {
             a0->unk18.val = 0;
             a0->unk10.val = 0;
         }
-        if (D_8018E6A0 & 0x4000) {
+        if (engData_801A4400 & 0x4000) {
             guess_ClearVelocityAndSetGravity(a0);
             a0->unkC2 = 4;
-        } else if (D_8018E6A0 & 0x2000) {
-            if (guess_HandleActorEventDefault(a0, D_8018E6A0) == 1) {
+        } else if (engData_801A4400 & 0x2000) {
+            if (guess_HandleActorEventDefault(a0, engData_801A4400) == 1) {
                 return;
             }
             guess_SpawnActorType1C(a0, 1);
             /* MUST precede the 0x1C/0xC2 stores — see the header note on the /3 block. */
-            a0->unk14.val = (-D_8018E6A4) / 3;
+            a0->unk14.val = (-engData_801A4404) / 3;
             a0->unk1C = 0;
             a0->unkC2 = 3;
             a0->unk20.h->unk10.w.unk10.u = 0;
-        } else if (D_8018E6A0 & 0x8000) {
+        } else if (engData_801A4400 & 0x8000) {
             a0->unkC2 = 3;
             a0->unk1C = 0;
             a0->unk20.h->unk10.w.unk10.u = 0;
@@ -138,34 +138,34 @@ void func_80131340(Unkstruct_801202A0 *a0)
         a0->unk10.val = a0->unk10.val * 15 / 16;
         a0->unk18.val = a0->unk18.val * 15 / 16;
         if (a0->unkC3 & 1) {
-            D_8018E6A0 = ((s32 (*)(void *))func_8012CBA4)(a0);
-            if (D_8018E6A0 & 0x8000) {
+            engData_801A4400 = ((s32 (*)(void *))func_8012CBA4)(a0);
+            if (engData_801A4400 & 0x8000) {
                 a0->unk18.val = 0;
                 a0->unk10.val = 0;
             }
-            if (guess_HandleActorEventDefault(a0, D_8018E6A0) == 1) {
+            if (guess_HandleActorEventDefault(a0, engData_801A4400) == 1) {
                 return;
             }
-            if (!(D_8018E6A0 & 0x6000)) {
+            if (!(engData_801A4400 & 0x6000)) {
                 func_80131E00(a0, 0xD);
                 return;
             }
         } else {
-            D_8018E6A0 = ((s32 (*)(void *))func_8012CBF4)(a0);
-            if (D_8018E6A0 & 0x8000) {
+            engData_801A4400 = ((s32 (*)(void *))func_8012CBF4)(a0);
+            if (engData_801A4400 & 0x8000) {
                 a0->unk18.val = 0;
                 a0->unk10.val = 0;
             }
-            if (D_8018E6A0 & 0x4000) {
+            if (engData_801A4400 & 0x4000) {
                 guess_ClearVelocityAndSetGravity(a0);
                 a0->unkC2 = 4;
                 break;
-            } else if (D_8018E6A0 & 0x2000) {
-                if (guess_HandleActorEventDefault(a0, D_8018E6A0) == 1) {
+            } else if (engData_801A4400 & 0x2000) {
+                if (guess_HandleActorEventDefault(a0, engData_801A4400) == 1) {
                     return;
                 }
                 a0->unkC3 |= 1;
-            } else if (D_8018E6A0 & 0x8000) {
+            } else if (engData_801A4400 & 0x8000) {
                 a0->unk18.val = 0;
                 a0->unk10.val = 0;
             }
@@ -177,7 +177,7 @@ void func_80131340(Unkstruct_801202A0 *a0)
         if (a0->unk1C < 0x11) {
             break;
         }
-        if (!(D_8018E6A0 & 0x6000)) {
+        if (!(engData_801A4400 & 0x6000)) {
             func_80131E00(a0, 0xD);
             return;
         }
@@ -190,13 +190,13 @@ void func_80131340(Unkstruct_801202A0 *a0)
         break;
 
     case 4:
-        D_8018E6A0 = ((s32 (*)(void *))func_8012CBA4)(a0);
-        if (D_8018E6A0 & 0x8000) {
+        engData_801A4400 = ((s32 (*)(void *))func_8012CBA4)(a0);
+        if (engData_801A4400 & 0x8000) {
             a0->unk18.val = 0;
             a0->unk10.val = 0;
         }
-        if (D_8018E6A0 & 0x2000) {
-            if (guess_HandleActorEventDefault(a0, D_8018E6A0) == 1) {
+        if (engData_801A4400 & 0x2000) {
+            if (guess_HandleActorEventDefault(a0, engData_801A4400) == 1) {
                 return;
             }
             if (a0->unk76 <= 0) {

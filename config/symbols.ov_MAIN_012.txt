@@ -1,6 +1,7 @@
 // config/symbols.ov_MAIN_012.txt — location overlay ov_MAIN_012 local symbols
 // R13/R15: this binary's REGION ONLY (vram 0x80128158..0x80185C7F); NEVER merged into config/symbols.us.txt.
-// count=153
+// count=169
+// engData_<hex>: data every overlay has at its own address, named by its address in ov_SC01_000. The address here is the one on its line.
 
 guess_StartPairSequence          = 0x80128EA8; // func
 guess_StepPairSequence           = 0x80128ED8; // func
@@ -155,3 +156,19 @@ guess_SetMainCameraDefaults      = 0x801748EC; // func
 guess_IntToBcd                   = 0x801783D0; // func
 guess_CloseTextWindowIfOpen      = 0x80179B28; // func
 guess_IntToBcd_3                 = 0x8017DC48; // func
+engData_8017EBC0                 = 0x8017E338; // data
+engData_8017EEA0                 = 0x8017E618; // data
+engData_8017F0C0                 = 0x8017E838; // data
+engData_8017F198                 = 0x8017E910; // data
+engData_8017F19C                 = 0x8017E914; // data
+engData_8017F1A0                 = 0x8017E918; // data
+engData_8017F1A4                 = 0x8017E91C; // data
+engData_8017F1AC                 = 0x8017E924; // data
+engData_8017F1B0                 = 0x8017E928; // data
+engData_80180858                 = 0x8017FFD0; // data
+engData_801A4400                 = 0x801840D8; // data
+engData_801A4404                 = 0x801840DC; // data
+engData_801A4458                 = 0x80184130; // data
+engData_801A445C                 = 0x80184134; // data
+engData_801A447C                 = 0x80184154; // data
+engData_801A4740                 = 0x80184418; // data

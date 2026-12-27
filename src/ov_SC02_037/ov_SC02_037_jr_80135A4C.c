@@ -6,9 +6,9 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 
 s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3) {
-    extern u8 D_8018419C;
-    extern u8 D_801841A0;
-    extern s16 *D_801841A4;
+    extern u8 engData_8017F198;
+    extern u8 engData_8017F19C;
+    extern s16 *engData_8017F1A0;
     extern s16 D_801C8424;
 
     s32 *p;
@@ -36,12 +36,12 @@ s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3) {
         break;
     case 3:
         base = a0 + 0x34;
-        p = (s32 *)&D_801C844C;
+        p = (s32 *)&engData_801A447C;
         flag = 0;
         break;
     case 4:
-        base = (s32)&D_801C842C;
-        p = (s32 *)&D_801C844C;
+        base = (s32)&engData_801A445C;
+        p = (s32 *)&engData_801A447C;
         flag = 1;
         break;
     }
@@ -60,14 +60,14 @@ docall:
     } else {
         acc = 0;
         i = 0;
-        CAST_NONSTRUCT(s16, (*(u8 **)&D_8018419C), 6) = -0x7FFF;
-        CAST_NONSTRUCT(s16, (*(u8 **)&D_801841A0), 6) = 0x7FFF;
-        D_801C8428 = 0;
+        CAST_NONSTRUCT(s16, (*(u8 **)&engData_8017F198), 6) = -0x7FFF;
+        CAST_NONSTRUCT(s16, (*(u8 **)&engData_8017F19C), 6) = 0x7FFF;
+        engData_801A4458 = 0;
         D_801C8424 = 0;
         eq = a2->x == a3->x && a2->y == a3->y && a2->z == a3->z;
 
         while (1) {
-            ret = func_80133AB0(0, (s16)(u16)(*(Box **)&D_8018419C)->vx, (s16)(u16)(*(Box **)&D_8018419C)->vz, (s32)p);
+            ret = func_80133AB0(0, (s16)(u16)(*(Box **)&engData_8017F198)->vx, (s16)(u16)(*(Box **)&engData_8017F198)->vz, (s32)p);
             if (ret == 0) break;
             acc |= ret;
             if (eq != 0) break;
@@ -75,12 +75,12 @@ docall:
         }
 
         if ((s16)acc != 0 || D_801C8424 != 0) {
-            if ((*(Box **)&D_8018419C)->pad >= -0xBCB) {
+            if ((*(Box **)&engData_8017F198)->pad >= -0xBCB) {
                 guess_g_BoxHitNormalX = D_801152B0;
             }
-            (*(Box **)&D_801841A4)->vx = (u16)(*(Box **)&D_801841A0)->vx;
-            (*(Box **)&D_801841A4)->vy = (u16)(*(Box **)&D_801841A0)->vy;
-            (*(Box **)&D_801841A4)->vz = (u16)(*(Box **)&D_801841A0)->vz;
+            (*(Box **)&engData_8017F1A0)->vx = (u16)(*(Box **)&engData_8017F19C)->vx;
+            (*(Box **)&engData_8017F1A0)->vy = (u16)(*(Box **)&engData_8017F19C)->vy;
+            (*(Box **)&engData_8017F1A0)->vz = (u16)(*(Box **)&engData_8017F19C)->vz;
             goto docall;
         }
     }
@@ -149,12 +149,12 @@ s32 func_80135D20(s32 arg0, s32 arg1, u16 *arg2)
         break;
     case 3:
         q = arg0 + 0x34;
-        p = &D_801C844C;
+        p = &engData_801A447C;
         flag = 0;
         break;
     case 4:
-        q = (s32)&D_801C842C;
-        p = &D_801C844C;
+        q = (s32)&engData_801A445C;
+        p = &engData_801A447C;
         flag = 1;
         break;
     }

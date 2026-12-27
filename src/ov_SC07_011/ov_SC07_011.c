@@ -44,7 +44,7 @@ void func_80128288(void) {
     u32 v1;
     v1 = D_800B99F6;
     if (v1 < 9) {
-        D_8017E918[v1]();
+        engData_8017EEA0[v1]();
     }
 }
 
@@ -1794,6 +1794,6 @@ void func_801312D0(s32 param_1, void *param_2)
         ((Unkstruct_801312D0_3 *)param_2)->vx = 0;
         ((Unkstruct_801312D0_3 *)param_2)->vy = (short)iVar5;
     } else {
-        *(M8 *)((short *)param_2) = D_8017EB38;
+        *(M8 *)((short *)param_2) = engData_8017F0C0;
     }
 }

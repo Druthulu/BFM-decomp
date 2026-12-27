@@ -4090,7 +4090,7 @@ s32 func_80166690(s32 param_1, s32 param_2)
     blk = aD800AE620;
     i6 = (short)param_1;
     c.flags.s = 0x50000000;
-    rec = &D_80184418[i6];
+    rec = &engData_801A4740[i6];
     sVar10 = 0;
     if (rec->flag == 0) {
         return 0;
@@ -4175,7 +4175,7 @@ s32 func_80166690(s32 param_1, s32 param_2)
     return (short)sVar10;
 }
 
-/* func_80166994 — trail/afterimage ring recorder (0xC4-stride Trail records at D_80184418).
+/* func_80166994 — trail/afterimage ring recorder (0xC4-stride Trail records at engData_801A4740).
  * param_2: 0=init, 1=advance(record), 2=fadeout; param_3: trail index (s16); param_4: divisor (s16).
  *
  * K&R definition: true s16 params => callee-side lazy per-use narrow/extend with raw pseudos
@@ -4198,7 +4198,7 @@ s32 func_80166994(param_1, param_2, param_3, param_4)
     s16 param_4;
 {
 
-    Trail *p = &D_80184418[param_3];
+    Trail *p = &engData_801A4740[param_3];
     s32 uVar6 = param_1->unk34.val;
     s16 v10[4];
     s16 v18[4];
@@ -4324,7 +4324,7 @@ void func_80166F58(Unkstruct_8011D030 *param_1, s32 param_2, s32 param_3, s32 pa
         iVar2 = iVar2 + 1;
         puVar1 = (Unkstruct_8011D030 *)((unsigned short *)puVar1 + 0x2c);
     } while (iVar2 < 0x1e);
-    ((void(*)(void *, int))guess_ZeroMemory)(&D_80184418[(short)param_4], 0xc4);
+    ((void(*)(void *, int))guess_ZeroMemory)(&engData_801A4740[(short)param_4], 0xc4);
 }
 
 #include "../shared/ov/func_8016706C.h"
