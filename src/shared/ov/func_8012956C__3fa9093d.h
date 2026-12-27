@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8012956C(void) {
 
-    extern u8 D_8018FA98;
+    extern u8 engData_801A5858;
     extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
     GsBG *sp10;
     Unkstruct_8012956C *afbase;
@@ -25,28 +25,28 @@ void func_8012956C(void) {
             break;
         case 0x7FFD:
             if (i == 0) {
-                func_801299C8(D_8018FA98, 1, base);
+                func_801299C8(engData_801A5858, 1, base);
             }
             func_80015B6C(-0xA0, -0x74, 0x140, 0x8C,
-                          D_8018E680[0], D_8018E680[1], D_8018E680[2],
-                          D_8018E680[4], D_8018E680[5], D_8018E680[6]);
+                          engData_801A43E0[0], engData_801A43E0[1], engData_801A43E0[2],
+                          engData_801A43E0[4], engData_801A43E0[5], engData_801A43E0[6]);
             func_80015B6C(-0xA0, 0x18, 0x140, 0x3C,
-                          D_8018E680[4], D_8018E680[5], D_8018E680[6],
-                          D_8018E680[8], D_8018E680[9], D_8018E680[0xA]);
+                          engData_801A43E0[4], engData_801A43E0[5], engData_801A43E0[6],
+                          engData_801A43E0[8], engData_801A43E0[9], engData_801A43E0[0xA]);
             func_80015B6C(-0xA0, 0x54, 0x140, 0x28,
-                          D_8018E680[8], D_8018E680[9], D_8018E680[0xA],
-                          D_8018E680[0xC], D_8018E680[0xD], D_8018E680[0xE]);
+                          engData_801A43E0[8], engData_801A43E0[9], engData_801A43E0[0xA],
+                          engData_801A43E0[0xC], engData_801A43E0[0xD], engData_801A43E0[0xE]);
             break;
         case 0x7FFE:
-            func_801299C8(D_8018FA98, (s16)(i * 2), base);
+            func_801299C8(engData_801A5858, (s16)(i * 2), base);
             func_80015B6C(-0xA0, base->f3A.s, 0x140, base->f3E,
-                          D_8018E680[idx - 4], D_8018E67D[idx], D_8018E67E[idx],
-                          D_8018E680[idx], D_8018E681[idx], D_8018E682[idx]);
+                          engData_801A43E0[idx - 4], D_8018E67D[idx], D_8018E67E[idx],
+                          engData_801A43E0[idx], D_8018E681[idx], D_8018E682[idx]);
             break;
         default:
             base->bg.scrollx = base->f40 + base->f38;
             base->bg.scrolly = base->f42 + base->f3A.u;
-            func_801299C8(D_8018FA98, (s16)(i + 3), base);
+            func_801299C8(engData_801A5858, (s16)(i + 3), base);
             *sp0 = base->map;
             {
                 *sp10 = base->bg;

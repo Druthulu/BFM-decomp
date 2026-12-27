@@ -8,7 +8,7 @@ void func_8013CF68()
     __asm__("la %0, D_800A5E94" : "=r"(base));  // !FAKE: instruction la — NEEDED DIFFERS (P36 rung B t8_hdr1) wall:cse-const-addr
 
     *(s32 *)(base - 0xC) = 0;
-    t0 = D_8018F9D0.c[0]; t1 = D_8018F9D1; t2 = D_8018F9D2;
+    t0 = engData_801A5790.c[0]; t1 = D_8018F9D1; t2 = D_8018F9D2;
     D_800A5E8C = 0x1E;
     D_800A5E90 = 0;
     base[0] = t0; D_800A5E95 = t1; D_800A5E96 = t2;

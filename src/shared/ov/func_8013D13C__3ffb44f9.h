@@ -2,5 +2,5 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 func_8013D13C(void) {
     KR_AS(void, func_8013D9B0)();
-    return D_8018E784;
+    return engData_801A44E4;
 }

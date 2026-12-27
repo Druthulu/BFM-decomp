@@ -85,7 +85,7 @@ extern s32 D_800A5E60;
 // @class: other
 // @stuck: none — MATCH (three step-toward-target byte clamps + word store)
 
-extern s32 D_8018FA98;
+extern s32 engData_801A5858;
 
 #include "../shared/ov/func_8013D330__3ba2802e.h"
 
@@ -101,7 +101,7 @@ extern s32 D_8018FA98;
 
    /* 9-byte, align-1 -> unaligned block copy */
 
-extern s32 D_8018FA98;
+extern s32 engData_801A5858;
 
 #include "../shared/ov/func_8013D53C__93ed5239.h"
 
@@ -113,7 +113,7 @@ extern s32 D_8018FA98;
 
 // @class: struct
 // @stuck: none — MATCH (match_one 97/97). Two levers: (1) offset-first pointer arith
-//   `(int*)(param_1*12 + (int)D_8018E770)` makes the addu `offset+base` (dest=v0) so x/y/z
+//   `(int*)(param_1*12 + (int)engData_801A44D0)` makes the addu `offset+base` (dest=v0) so x/y/z
 //   load into a0/a1/a2 and each global loads LATE into v1 (base-first gave addu dest=v1 →
 //   global hoisted into a0, shifting x/y/z to a1/a2/a3). (2) the clamp must be NESTED
 //   if/else (slti dup'd inside each <,>= branch), NOT a merged `if(diff<5)` after the
@@ -136,7 +136,7 @@ extern s32 D_8018FA98;
 #include "../shared/ov/func_8013DD68__5d222fe2.h"
 
 #define SHARED_FN func_8013E054
-#define SHARED_SLOT D_8018E78C
+#define SHARED_SLOT engData_801A44EC
 #include "../shared/ov/return_word.h"
 #undef SHARED_SLOT
 #undef SHARED_FN

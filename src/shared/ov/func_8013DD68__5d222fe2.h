@@ -17,7 +17,7 @@ void func_8013DD68() {
 
 
     pbase = ((u8 *)guess_g_RenderWork);
-    puVar16 = (*(u16 * *)&D_8018E774);
+    puVar16 = (*(u16 * *)&engData_801A44D4);
     p = (*(u32 * *)&D_800A5E60);
     uVar1 = *puVar16;
     puVar16 = puVar16 + 1;
@@ -37,9 +37,9 @@ void func_8013DD68() {
             setlen(&puVar10[-1], c5);
             uVar2 = q[-6];
             puVar10[-1].code = 100;
-            puVar10[-1].r0 = (u8)D_8018E7A4;
-            puVar10[-1].g0 = (u8)D_8018E7A8;
-            uVar5 = D_8018E7AC;
+            puVar10[-1].r0 = (u8)engData_801A4504;
+            puVar10[-1].g0 = (u8)engData_801A4508;
+            uVar5 = engData_801A450C;
             puVar10[-1].tpage = uVar2 & 0x9ff | 0xe1000400;
             puVar10[-1].b0 = (u8)uVar5;
             puVar10[-1].x0 = q[-4];
@@ -58,7 +58,7 @@ void func_8013DD68() {
             q = q + 8;
         } while (iVar14 < (int)(u32)uVar1);
     }
-    SetDrawEnv(p, D_8017FC1C);
+    SetDrawEnv(p, engData_8017F5AC);
     setaddr(p, LOWU(*OTE));
     OTE->addr = (u32)p;
     p = p + 0x10;

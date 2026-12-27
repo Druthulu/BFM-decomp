@@ -2,8 +2,8 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8013CB20(void)
 {
-    D_8018E7B0 = D_8018E788;
-    D_8018E7B4 = D_8018E784;
-    D_8018E788 = 1;
-    D_8018E784 = 0;
+    engData_801A4510 = engData_801A44E8;
+    engData_801A4514 = engData_801A44E4;
+    engData_801A44E8 = 1;
+    engData_801A44E4 = 0;
 }

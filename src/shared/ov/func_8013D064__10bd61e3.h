@@ -2,20 +2,20 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8013D064(void)
 {
-    if (D_8018E790 != 0) {
-        if (D_8018E790 != 2) {
-            if (((D_8018E790 < 3) && (D_8018E790 == 1)) &&
-                (D_8018E794 = D_8018E794 + 1, 0x23a < D_8018E794)) {
-                D_8018E778 = D_8018E790;
-                D_8018E790 = 2;
+    if (engData_801A44F0 != 0) {
+        if (engData_801A44F0 != 2) {
+            if (((engData_801A44F0 < 3) && (engData_801A44F0 == 1)) &&
+                (engData_801A44F4 = engData_801A44F4 + 1, 0x23a < engData_801A44F4)) {
+                engData_801A44D8 = engData_801A44F0;
+                engData_801A44F0 = 2;
             }
         } else {
-            D_8018E778 = D_8018E778 + -1;
-            if (D_8018E778 == 0) {
-                D_8018E778 = D_8018E790;
+            engData_801A44D8 = engData_801A44D8 + -1;
+            if (engData_801A44D8 == 0) {
+                engData_801A44D8 = engData_801A44F0;
                 ((void (*)(s32))func_8013D9B0)(2);
-                if (D_8018E784 == 0) {
-                    D_8018E790 = D_8018E790 + 1;
+                if (engData_801A44E4 == 0) {
+                    engData_801A44F0 = engData_801A44F0 + 1;
                 }
             }
         }

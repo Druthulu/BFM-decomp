@@ -6,7 +6,7 @@ void func_8013D8FC(void)
     Cmd_8013D53C *p;
     s16 buf[4];
 
-    p = (Cmd_8013D53C *)D_8018E774;
+    p = (Cmd_8013D53C *)engData_801A44D4;
     if (p != 0) {
         while (p->cmd != 0xff) {
             if (p->cmd == 9) {

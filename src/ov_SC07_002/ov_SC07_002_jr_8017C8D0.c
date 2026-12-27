@@ -2114,7 +2114,7 @@ s32 func_80181834(s32 arg0) {
 #include "../shared/multi/cls_767854057419.h"
 #undef SHARED_FN
 
-extern s32 D_801A0048;
+extern s32 engData_801A5858;
 
 s32 func_8018184C(s32 arg0) {
     s32 var_a1;
@@ -2123,52 +2123,52 @@ s32 func_8018184C(s32 arg0) {
     var_a1 = 0;
     switch (arg0) {
     case 1:
-        D_801A00D6 = 0x10;
-        D_801A0044 = 0x10;
-        D_8019FF89 = 0x10;
+        engData_801A58E6 = 0x10;
+        engData_801A5854 = 0x10;
+        engData_801A5799 = 0x10;
         break;
     case 7:
-        D_801A00D6 = 0x10;
-        D_801A0044 = 4;
-        D_8019FF89 = 2;
+        engData_801A58E6 = 0x10;
+        engData_801A5854 = 4;
+        engData_801A5799 = 2;
         break;
     case 8:
-        D_801A00D6 = 2;
-        D_801A0044 = 0xA;
-        D_8019FF89 = 0x10;
+        engData_801A58E6 = 2;
+        engData_801A5854 = 0xA;
+        engData_801A5799 = 0x10;
         break;
     case 9:
-        D_801A00D6 = 8;
-        D_801A0044 = 7;
-        D_8019FF89 = 7;
+        engData_801A58E6 = 8;
+        engData_801A5854 = 7;
+        engData_801A5799 = 7;
         break;
     }
 
-    temp = D_801A0062;
-    if (temp != D_801A00D6) {
-        temp = (temp < D_801A00D6) ? temp + 1 : temp - 1;
-        D_801A0062 = temp;
+    temp = engData_801A5872;
+    if (temp != engData_801A58E6) {
+        temp = (temp < engData_801A58E6) ? temp + 1 : temp - 1;
+        engData_801A5872 = temp;
         var_a1 = 1;
     }
 
-    temp = D_8019FF8C;
-    if (temp != D_801A0044) {
-        temp = (temp < D_801A0044) ? temp + 1 : temp - 1;
-        D_8019FF8C = temp;
+    temp = engData_801A579A;
+    if (temp != engData_801A5854) {
+        temp = (temp < engData_801A5854) ? temp + 1 : temp - 1;
+        engData_801A579A = temp;
         var_a1 = 1;
     }
 
-    temp = D_8019FF68;
-    if (temp != D_8019FF89) {
-        temp = (temp < D_8019FF89) ? temp + 1 : temp - 1;
-        D_8019FF68 = temp;
+    temp = engData_801A5778;
+    if (temp != engData_801A5799) {
+        temp = (temp < engData_801A5799) ? temp + 1 : temp - 1;
+        engData_801A5778 = temp;
         var_a1 = 1;
     }
 
     if (var_a1 != 0) {
-        D_801A0048 = 1;
+        engData_801A5858 = 1;
     } else {
-        D_801A0048 = 0;
+        engData_801A5858 = 0;
     }
     return var_a1;
 }

@@ -20,11 +20,11 @@ void func_8013D9B0(int param_1)
     u32 out;
     u32 result;
 
-    p = (Cmd_8013D53C *)D_8018E774;
+    p = (Cmd_8013D53C *)engData_801A44D4;
     if (p != 0) {
         cmd = p->cmd;
-        gte[0] = D_8018E76C[param_1];
-        D_8018E78C = -1;
+        gte[0] = engData_801A44CC[param_1];
+        engData_801A44EC = -1;
         any = 0;
         if (cmd != 0xff) {
             fc = gte;
@@ -85,6 +85,6 @@ void func_8013D9B0(int param_1)
                 cmd = p->cmd;
             } while (cmd != 0xff);
         }
-        D_8018E784 = any;
+        engData_801A44E4 = any;
     }
 }

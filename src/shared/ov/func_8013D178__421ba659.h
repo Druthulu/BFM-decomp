@@ -3,8 +3,8 @@
 void func_8013D178(void) {
 
     {
-        u8 *p = D_8018F9D0.c;
-        u8 v = *p, t = D_8018FA70.c[0];
+        u8 *p = engData_801A5790.c;
+        u8 v = *p, t = engData_801A5830.c[0];
         if (v != t) { if (v < t) *p = v + 8; else *p = v - 8; }
     }
     {

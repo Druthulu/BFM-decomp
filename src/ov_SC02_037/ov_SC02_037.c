@@ -193,7 +193,7 @@
 
 void func_8012956C(void) {
 
-    extern u8 D_801C9A58;
+    extern u8 engData_801A5858;
     extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
     GsBG *sp10;
     u8 *afbase;
@@ -216,28 +216,28 @@ void func_8012956C(void) {
             break;
         case 0x7FFD:
             if (i == 0) {
-                func_801299C8(D_801C9A58, 1, base);
+                func_801299C8(engData_801A5858, 1, base);
             }
             func_80015B6C(-0xA0, -0x74, 0x140, 0x8C,
-                          D_801C83B0[0], D_801C83B0[1], D_801C83B0[2],
-                          D_801C83B0[4], D_801C83B0[5], D_801C83B0[6]);
+                          engData_801A43E0[0], engData_801A43E0[1], engData_801A43E0[2],
+                          engData_801A43E0[4], engData_801A43E0[5], engData_801A43E0[6]);
             func_80015B6C(-0xA0, 0x18, 0x140, 0x3C,
-                          D_801C83B0[4], D_801C83B0[5], D_801C83B0[6],
-                          D_801C83B0[8], D_801C83B0[9], D_801C83B0[0xA]);
+                          engData_801A43E0[4], engData_801A43E0[5], engData_801A43E0[6],
+                          engData_801A43E0[8], engData_801A43E0[9], engData_801A43E0[0xA]);
             func_80015B6C(-0xA0, 0x54, 0x140, 0x28,
-                          D_801C83B0[8], D_801C83B0[9], D_801C83B0[0xA],
-                          D_801C83B0[0xC], D_801C83B0[0xD], D_801C83B0[0xE]);
+                          engData_801A43E0[8], engData_801A43E0[9], engData_801A43E0[0xA],
+                          engData_801A43E0[0xC], engData_801A43E0[0xD], engData_801A43E0[0xE]);
             break;
         case 0x7FFE:
-            func_801299C8(D_801C9A58, (s16)(i * 2), base);
+            func_801299C8(engData_801A5858, (s16)(i * 2), base);
             func_80015B6C(-0xA0, *(s16 *)&base->f3A.u, 0x140, base->f3E,
                           ((u8 *)&D_801C83AC)[idx], D_801C83AD[idx], D_801C83AE[idx],
-                          D_801C83B0[idx], D_801C83B1[idx], D_801C83B2[idx]);
+                          engData_801A43E0[idx], D_801C83B1[idx], D_801C83B2[idx]);
             break;
         default:
             base->bg.scrollx = base->f40 + base->f38;
             base->bg.scrolly = base->f42 + base->f3A.u;
-            func_801299C8(D_801C9A58, (s16)(i + 3), base);
+            func_801299C8(engData_801A5858, (s16)(i + 3), base);
             *sp0 = base->map;
             {
                 *sp10 = base->bg;
@@ -277,7 +277,7 @@ void func_8012956C(void) {
 //  1. §43 K&R s16-param definition: `void f(a0,a1,a2) s16 a0; s16 a1; u8 *a2;` reproduces the
 //     in-place `sll $a0,$a0,16` zero-test on the arg reg + the raw-$a1 copy (`addu $a3,$a1,$zero`)
 //     stashed in the jtbl branch delay slot and RE-extended per use in the case body.
-//  2. §18 array-of-struct %lo-fold: three sibling extern arrays D_801C83B0/1/2[] (a 4-row x 3-comp
+//  2. §18 array-of-struct %lo-fold: three sibling extern arrays engData_801A43E0/1/2[] (a 4-row x 3-comp
 //     RGB gradient table, stride 4) give `lui $at,%hi(sym); addu $at,$at,idx4; sb $v0,%lo(sym)($at)`
 //     for the indexed case and plain `lui/sb %lo(sym+k)` for the constant-index case.
 //  3. Switch CASE-ORDER = source order: the jump table dispatches case 1 to the FIRST emitted block,
@@ -287,7 +287,7 @@ void func_8012956C(void) {
 //     the stores itself (BE0,BE1,BE5,BE8,BE4,BEC,BE9,BED,BE2,BE6,BEA,BEE) because the three arrays
 //     are distinct declarations => provably non-aliasing. Writing the source in the target's STORE
 //     order is the trap: it pins the b*255 / r*143 CSEs at their late store sites instead of letting
-//     them hoist into $a0/$v1 at rows 0/1, and mis-schedules the D_801C9978 load.
+//     them hoist into $a0/$v1 at rows 0/1, and mis-schedules the engData_801A5778 load.
 //  5. Shift signedness: `u32` component locals give `srl` for r*5>>3 and g*25>>1; an explicit
 //     `(s32)(x * 255) >> 4` gives `sra` for the *255 / *143 / *45 terms (mixed within one block).
 
@@ -304,38 +304,38 @@ u8 *arg2;
     if (arg0 != 0) {
         switch (arg1) {
         case 1:
-            r = D_801C9A72;
-            g = D_801C999A;
-            b = D_801C9978;
-            D_801C83B0[0] = r * 5 >> 3;
+            r = engData_801A5872;
+            g = engData_801A579A;
+            b = engData_801A5778;
+            engData_801A43E0[0] = r * 5 >> 3;
             D_801C83B1[0] = g << 3;
             D_801C83B2[0] = (s32)(b * 255) >> 4;
-            D_801C83B0[4] = (s32)(r * 143) >> 4;
+            engData_801A43E0[4] = (s32)(r * 143) >> 4;
             D_801C83B1[4] = g * 25 >> 1;
             D_801C83B2[4] = (s32)(b * 255) >> 4;
-            D_801C83B0[8] = (s32)(r * 255) >> 4;
+            engData_801A43E0[8] = (s32)(r * 255) >> 4;
             D_801C83B1[8] = (s32)(g * 255) >> 4;
             D_801C83B2[8] = (s32)(b * 255) >> 4;
-            D_801C83B0[12] = (s32)(r * 143) >> 4;
+            engData_801A43E0[12] = (s32)(r * 143) >> 4;
             D_801C83B1[12] = (s32)(g * 255) >> 4;
             D_801C83B2[12] = (s32)(b * 45) >> 2;
             break;
         case 0:
         case 2:
             i = arg1 * 4;
-            D_801C83B0[i] = arg2[0x44] * D_801C9A72 >> 4;
-            D_801C83B1[i] = arg2[0x45] * D_801C999A >> 4;
-            D_801C83B2[i] = arg2[0x46] * D_801C9978 >> 4;
+            engData_801A43E0[i] = arg2[0x44] * engData_801A5872 >> 4;
+            D_801C83B1[i] = arg2[0x45] * engData_801A579A >> 4;
+            D_801C83B2[i] = arg2[0x46] * engData_801A5778 >> 4;
             i = (arg1 + 1) * 4;
-            D_801C83B0[i] = arg2[0x47] * D_801C9A72 >> 4;
-            D_801C83B1[i] = arg2[0x48] * D_801C999A >> 4;
-            D_801C83B2[i] = arg2[0x49] * D_801C9978 >> 4;
+            engData_801A43E0[i] = arg2[0x47] * engData_801A5872 >> 4;
+            D_801C83B1[i] = arg2[0x48] * engData_801A579A >> 4;
+            D_801C83B2[i] = arg2[0x49] * engData_801A5778 >> 4;
             break;
         case 3:
         case 4:
-            arg2[0x20] = D_801C9A72 << 3;
-            arg2[0x21] = D_801C999A << 3;
-            arg2[0x22] = D_801C9978 << 3;
+            arg2[0x20] = engData_801A5872 << 3;
+            arg2[0x21] = engData_801A579A << 3;
+            arg2[0x22] = engData_801A5778 << 3;
             break;
         }
     }

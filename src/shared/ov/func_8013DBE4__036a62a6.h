@@ -6,64 +6,64 @@ void func_8013DBE4(int param_1)
     int x, y, z;
     int flag;
 
-    if (D_8018E774 != 0) {
-        D_8018E784 = 0;
-        p = (int *)(param_1 * 12 + (int)D_8018E770);
+    if (engData_801A44D4 != 0) {
+        engData_801A44E4 = 0;
+        p = (int *)(param_1 * 12 + (int)engData_801A44D0);
         x = p[0];
         y = p[1];
         z = p[2];
         flag = 0;
-        if (D_8018E7A4 != x) {
+        if (engData_801A4504 != x) {
             flag = 1;
-            if (D_8018E7A4 < x) {
-                if (x - D_8018E7A4 < 5) {
-                    D_8018E7A4 = x;
+            if (engData_801A4504 < x) {
+                if (x - engData_801A4504 < 5) {
+                    engData_801A4504 = x;
                 } else {
-                    D_8018E7A4 = D_8018E7A4 + 4;
+                    engData_801A4504 = engData_801A4504 + 4;
                 }
             } else {
-                if (D_8018E7A4 - x < 5) {
-                    D_8018E7A4 = x;
+                if (engData_801A4504 - x < 5) {
+                    engData_801A4504 = x;
                 } else {
-                    D_8018E7A4 = D_8018E7A4 - 4;
+                    engData_801A4504 = engData_801A4504 - 4;
                 }
             }
         }
-        if (D_8018E7A8 != y) {
+        if (engData_801A4508 != y) {
             flag = 1;
-            if (D_8018E7A8 < y) {
-                if (y - D_8018E7A8 < 5) {
-                    D_8018E7A8 = y;
+            if (engData_801A4508 < y) {
+                if (y - engData_801A4508 < 5) {
+                    engData_801A4508 = y;
                 } else {
-                    D_8018E7A8 = D_8018E7A8 + 4;
+                    engData_801A4508 = engData_801A4508 + 4;
                 }
             } else {
-                if (D_8018E7A8 - y < 5) {
-                    D_8018E7A8 = y;
+                if (engData_801A4508 - y < 5) {
+                    engData_801A4508 = y;
                 } else {
-                    D_8018E7A8 = D_8018E7A8 - 4;
+                    engData_801A4508 = engData_801A4508 - 4;
                 }
             }
         }
-        if (D_8018E7AC != z) {
+        if (engData_801A450C != z) {
             flag = 1;
-            if (D_8018E7AC < z) {
-                if (z - D_8018E7AC < 5) {
-                    D_8018E7AC = z;
+            if (engData_801A450C < z) {
+                if (z - engData_801A450C < 5) {
+                    engData_801A450C = z;
                 } else {
-                    D_8018E7AC = D_8018E7AC + 4;
+                    engData_801A450C = engData_801A450C + 4;
                 }
             } else {
-                if (D_8018E7AC - z < 5) {
-                    D_8018E7AC = z;
+                if (engData_801A450C - z < 5) {
+                    engData_801A450C = z;
                 } else {
-                    D_8018E7AC = D_8018E7AC - 4;
+                    engData_801A450C = engData_801A450C - 4;
                 }
             }
         }
         if (flag != 0) {
             func_8013DD68();
         }
-        D_8018E784 = flag;
+        engData_801A44E4 = flag;
     }
 }

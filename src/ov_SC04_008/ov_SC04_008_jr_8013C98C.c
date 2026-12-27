@@ -28,75 +28,75 @@ extern s32 D_800A5E60;
 #include "../shared/ov/func_8013CA14.h"
 
 void func_8013CABC(void) {
-    D_80190CBC = 1;
-    D_80190CB0 = 1;
-    D_80190CB4 = 0;
-    D_80190CC0 = 1;
+    engData_801A44E4 = 1;
+    engData_801A44D8 = 1;
+    engData_801A44DC = 0;
+    engData_801A44E8 = 1;
 }
 
 void func_8013CAE8(void) {
-    D_80190CB0 = 1;
-    D_80190CBC = 0;
-    D_80190CB4 = 0;
-    D_80190CB8 = -1;
-    D_80190CC0 = 0;
+    engData_801A44D8 = 1;
+    engData_801A44E4 = 0;
+    engData_801A44DC = 0;
+    engData_801A44E0 = -1;
+    engData_801A44E8 = 0;
 }
 
 void func_8013CB20(void)
 {
-    D_80190CE8 = D_80190CC0;
-    D_80190CEC = D_80190CBC;
-    D_80190CC0 = 1;
-    D_80190CBC = 0;
+    engData_801A4510 = engData_801A44E8;
+    engData_801A4514 = engData_801A44E4;
+    engData_801A44E8 = 1;
+    engData_801A44E4 = 0;
 }
 
 void func_8013CB5C(void) {
-    D_80190CC0 = D_80190CE8;
-    D_80190CBC = D_80190CEC;
+    engData_801A44E8 = engData_801A4510;
+    engData_801A44E4 = engData_801A4514;
 }
 
 void func_8013CB84(void) {
 
-    extern s32 D_80193430;
+    extern s32 engData_801A5858;
     s32 loc = currentLocationId;
     s32 s0 = guess_g_DayPeriod;
     s32 ta, tb, tc, t;
 
-    D_80193430 = 0;
-    if (D_80190CC0 == 0 && s0 != D_80190CB8) {
-        ta = D_8017F42C[s0].unk0.v1.unk0;
-        tb = D_8017F42C[s0].unk4.v1.unk0;
-        tc = D_8017F42C[s0].unk8.v1.unk0;
-        D_80190CB8 = s0;
-        D_80193371 = tc;
-        D_801934BE = ta;
-        D_8019342C = tb;
-        *(Rec9 *)&D_80193408 = D_8017F3F4[s0];
-        D_80190CBC = 1;
-        D_80190CB0 = 1;
-        if (D_80190CD0 & 2) {
+    engData_801A5858 = 0;
+    if (engData_801A44E8 == 0 && s0 != engData_801A44E0) {
+        ta = engData_8017F570[s0].unk0.v1.unk0;
+        tb = engData_8017F570[s0].unk4.v1.unk0;
+        tc = engData_8017F570[s0].unk8.v1.unk0;
+        engData_801A44E0 = s0;
+        engData_801A5799 = tc;
+        engData_801A58E6 = ta;
+        engData_801A5854 = tb;
+        *(Rec9 *)&engData_801A5830 = engData_8017F538[s0];
+        engData_801A44E4 = 1;
+        engData_801A44D8 = 1;
+        if (engData_801A44F8 & 2) {
             if (s0 == 4) { engData_801A57CC[0] = 0x100; D_801933B0 = 0x80; }
             if (s0 == 0) { engData_801A57CC[0] = 0x100; D_801933B0 = 0; }
         }
     }
-    if (D_80190CBC != 0) {
-        t = D_80190CB0 - 1;
-        D_80190CB0 = t;
+    if (engData_801A44E4 != 0) {
+        t = engData_801A44D8 - 1;
+        engData_801A44D8 = t;
         if (t == 0) {
-            if (D_80190CC0 == 0) {
-                if ((D_80190CD0 & 2) && s0 == 4) {
-                    if (D_80190CD8 != 0) func_8013DBE4(6);
+            if (engData_801A44E8 == 0) {
+                if ((engData_801A44F8 & 2) && s0 == 4) {
+                    if (engData_801A4500 != 0) func_8013DBE4(6);
                     else func_8013D9B0(6);
                 } else {
-                    if (D_80190CD8 != 0) func_8013DBE4(s0);
+                    if (engData_801A4500 != 0) func_8013DBE4(s0);
                     else func_8013D9B0(s0);
                 }
                 func_8013D330();
                 func_8013D178();
                 func_8013CF68();
-                D_80190CB0 = 2;
-                if (D_80190CBC != 0) {
-                    if (D_80190CD0 & 2) {
+                engData_801A44D8 = 2;
+                if (engData_801A44E4 != 0) {
+                    if (engData_801A44F8 & 2) {
                         if (s0 == 4) {
                             s32 *p = &D_801933B0;
                             t = *p - 8;
@@ -109,25 +109,25 @@ void func_8013CB84(void) {
                             if (t >= 0x81) *p = 0x80;
                         }
                     }
-                } else if (D_80190CD0 & 2) {
+                } else if (engData_801A44F8 & 2) {
                     if (s0 == 4) D_801933B0 = 0;
                     if (s0 == 0) D_801933B0 = 0x80;
                 }
             } else {
-                if (D_80190CD8 != 0) func_8013DBE4(5);
+                if (engData_801A4500 != 0) func_8013DBE4(5);
                 else func_8013D9B0(5);
-                D_80190CB0 = 1;
+                engData_801A44D8 = 1;
             }
         }
     }
-    D_80190CC4 = 0;
+    engData_801A44EC = 0;
     if (loc == 0x1010) {
         if (s0 == 3) {
-            if (D_80190CBC != 0) D_80190CC4 = D_80190CB4;
-            else D_80190CC4 = 0x1F;
+            if (engData_801A44E4 != 0) engData_801A44EC = engData_801A44DC;
+            else engData_801A44EC = 0x1F;
         } else if (s0 == 4) {
-            if (D_80190CBC != 0) D_80190CC4 = 0x1F - D_80190CB4;
-            else D_80190CC4 = 0;
+            if (engData_801A44E4 != 0) engData_801A44EC = 0x1F - engData_801A44DC;
+            else engData_801A44EC = 0;
         }
     }
 }
@@ -166,7 +166,7 @@ void func_8013CF68()
     __asm__("la %0, D_800A5E94" : "=r"(base));  // !FAKE: instruction la — NEEDED DIFFERS (P36 rung B t8_tus1) wall:cse-const-addr
 
     *(s32 *)(base - 0xC) = 0;
-    t0 = D_80193368; t1 = D_80193369; t2 = D_8019336A;
+    t0 = engData_801A5790; t1 = D_80193369; t2 = D_8019336A;
     D_800A5E8C = 0x1E;
     D_800A5E90 = 0;
     base[0] = t0; D_800A5E95 = t1; D_800A5E96 = t2;
@@ -194,20 +194,20 @@ void func_8013CF68()
 
 void func_8013D064(void)
 {
-    if (D_80190CC8 != 0) {
-        if (D_80190CC8 != 2) {
-            if (((D_80190CC8 < 3) && (D_80190CC8 == 1)) &&
-                (D_80190CCC = D_80190CCC + 1, 0x23a < D_80190CCC)) {
-                D_80190CB0 = D_80190CC8;
-                D_80190CC8 = 2;
+    if (engData_801A44F0 != 0) {
+        if (engData_801A44F0 != 2) {
+            if (((engData_801A44F0 < 3) && (engData_801A44F0 == 1)) &&
+                (engData_801A44F4 = engData_801A44F4 + 1, 0x23a < engData_801A44F4)) {
+                engData_801A44D8 = engData_801A44F0;
+                engData_801A44F0 = 2;
             }
         } else {
-            D_80190CB0 = D_80190CB0 + -1;
-            if (D_80190CB0 == 0) {
-                D_80190CB0 = D_80190CC8;
+            engData_801A44D8 = engData_801A44D8 + -1;
+            if (engData_801A44D8 == 0) {
+                engData_801A44D8 = engData_801A44F0;
                 ((void (*)(s32))func_8013D9B0)(2);
-                if (D_80190CBC == 0) {
-                    D_80190CC8 = D_80190CC8 + 1;
+                if (engData_801A44E4 == 0) {
+                    engData_801A44F0 = engData_801A44F0 + 1;
                 }
             }
         }
@@ -217,11 +217,11 @@ void func_8013D064(void)
 
 s32 func_8013D13C(void) {
     KR_AS(void, func_8013D9B0)();
-    return D_80190CBC;
+    return engData_801A44E4;
 }
 
 void func_8013D164(void) {
-    D_80190CC8 = 1;
+    engData_801A44F0 = 1;
 }
 
 
@@ -229,8 +229,8 @@ void func_8013D164(void) {
 void func_8013D178(void) {
 
     {
-        u8 *p = &D_80193368;
-        u8 v = *p, t = D_80193408;
+        u8 *p = &engData_801A5790;
+        u8 v = *p, t = engData_801A5830;
         if (v != t) { if (v < t) *p = v + 8; else *p = v - 8; }
     }
     {
@@ -280,19 +280,19 @@ void func_8013D178(void) {
 // @class: other
 // @unstuck(P36): none — MATCH (three step-toward-target byte clamps + word store)
 
-extern s32 D_80193430;
+extern s32 engData_801A5858;
 
 void func_8013D330(void) {
-    if ((D_8019344A & 0xff) != D_801934BE) {
-        D_8019344A = ((D_8019344A & 0xff) < D_801934BE) ? (D_8019344A + 1) : (D_8019344A - 1);
+    if ((engData_801A5872 & 0xff) != engData_801A58E6) {
+        engData_801A5872 = ((engData_801A5872 & 0xff) < engData_801A58E6) ? (engData_801A5872 + 1) : (engData_801A5872 - 1);
     }
-    if ((D_80193372 & 0xff) != D_8019342C) {
-        D_80193372 = ((D_80193372 & 0xff) < D_8019342C) ? (D_80193372 + 1) : (D_80193372 - 1);
+    if ((engData_801A579A & 0xff) != engData_801A5854) {
+        engData_801A579A = ((engData_801A579A & 0xff) < engData_801A5854) ? (engData_801A579A + 1) : (engData_801A579A - 1);
     }
-    if ((D_80193350 & 0xff) != D_80193371) {
-        D_80193350 = ((D_80193350 & 0xff) < D_80193371) ? (D_80193350 + 1) : (D_80193350 - 1);
+    if ((engData_801A5778 & 0xff) != engData_801A5799) {
+        engData_801A5778 = ((engData_801A5778 & 0xff) < engData_801A5799) ? (engData_801A5778 + 1) : (engData_801A5778 - 1);
     }
-    D_80193430 = 1;
+    engData_801A5858 = 1;
 }
 
 
@@ -305,27 +305,27 @@ void func_8013D3D4(int param_1, int param_2)
 {
     u8 *p = &guess_g_PlayerRecord;
 
-    D_80190CD0 = param_2;
-    D_80190CD4 = (param_2 >> 2) & 3;
-    D_80190CD8 = (param_2 >> 4) & 1;
+    engData_801A44F8 = param_2;
+    engData_801A44FC = (param_2 >> 2) & 3;
+    engData_801A4500 = (param_2 >> 4) & 1;
     if (((param_2 >> 2) & 3) == 0) {
-        D_80190CA0 = D_8017F304;
-        D_80190CA4 = D_8017F3AC;
-        D_80190CA8 = D_8017F25C;
+        engData_801A44C8 = engData_8017F448;
+        engData_801A44CC = engData_8017F4F0;
+        engData_801A44D0 = engData_8017F3A0;
     } else {
-        D_80190CA0 = D_8017F358;
-        D_80190CA4 = D_8017F3D8;
-        D_80190CA8 = D_8017F2B0;
+        engData_801A44C8 = engData_8017F49C;
+        engData_801A44CC = engData_8017F51C;
+        engData_801A44D0 = engData_8017F3F4;
     }
     KR_AS(void, func_8013D53C)();
     if ((param_2 & 1) != 0) {
-        if (D_80190CD8 != 0) {
+        if (engData_801A4500 != 0) {
             func_8013DD68();
         } else {
             func_8013D8FC();
         }
         func_8013CF68();
-        if ((D_80190CD0 & 2) != 0) {
+        if ((engData_801A44F8 & 2) != 0) {
             engData_801A57CC[0] = 0x140;
             engData_801A57CC[3] = 0x80;
             if (p[0x37] == 4) {
@@ -344,7 +344,7 @@ void func_8013D3D4(int param_1, int param_2)
 
    /* 9-byte, align-1 -> unaligned block copy */
 
-extern s32 D_80193430;
+extern s32 engData_801A5858;
 
 void func_8013D53C(void *arg0v) {
 
@@ -356,51 +356,51 @@ void func_8013D53C(void *arg0v) {
     u8 b0, b1, b2;
     u8 pad[8];   /* dead BLKmode local: frame 0x10 -> 0x18, zero code */
 
-    if (!(D_80190CD0 & 1)) {
-        D_80190CB8 = 1;
+    if (!(engData_801A44F8 & 1)) {
+        engData_801A44E0 = 1;
     } else {
-        D_80190CB8 = guess_g_DayPeriod;
+        engData_801A44E0 = guess_g_DayPeriod;
     }
 
-    b0 = ((u8 *)D_8017F42C)[D_80190CB8 * 12];
-    D_8019344A = b0;
-    D_801934BE = b0;
-    b1 = D_8017F430[D_80190CB8 * 12];
-    D_80193372 = b1;
-    D_8019342C = b1;
-    b2 = D_8017F434[D_80190CB8 * 12];
-    D_80193350 = b2;
-    D_80193371 = b2;
+    b0 = ((u8 *)engData_8017F570)[engData_801A44E0 * 12];
+    engData_801A5872 = b0;
+    engData_801A58E6 = b0;
+    b1 = D_8017F430[engData_801A44E0 * 12];
+    engData_801A579A = b1;
+    engData_801A5854 = b1;
+    b2 = D_8017F434[engData_801A44E0 * 12];
+    engData_801A5778 = b2;
+    engData_801A5799 = b2;
 
-    (*(Rec9 *)&D_80193368) = ((Rec9 *)D_8017F3F4)[D_80190CB8];
-    (*(Rec9 *)&D_80193408) = *(Rec9 *)(&D_80193350 + 0x18);  /* same addr as (*(S9 *)&D_80193368); distinct sym defeats cse, keeps %hi/%lo */
+    (*(Rec9 *)&engData_801A5790) = ((Rec9 *)engData_8017F538)[engData_801A44E0];
+    (*(Rec9 *)&engData_801A5830) = *(Rec9 *)(&engData_801A5778 + 0x18);  /* same addr as (*(S9 *)&engData_801A5790); distinct sym defeats cse, keeps %hi/%lo */
 
-    D_80193430 = 1;
-    D_80190CCC = -1;
-    D_80190CC8 = 0;
-    D_80190CC4 = -1;
-    D_80190CB0 = 0;
-    D_80190CBC = 0;
-    D_80190CC0 = 0;
+    engData_801A5858 = 1;
+    engData_801A44F4 = -1;
+    engData_801A44F0 = 0;
+    engData_801A44EC = -1;
+    engData_801A44D8 = 0;
+    engData_801A44E4 = 0;
+    engData_801A44E8 = 0;
 
-    if ((D_80190CD0 & 2) && (D_80190CB8 == 4)) {
-        s0v = (*(s32 * *)&D_80190CA0)[18];
-        t9v = (*(s32 * *)&D_80190CA0)[19];
-        t8v = (*(s32 * *)&D_80190CA0)[20];
+    if ((engData_801A44F8 & 2) && (engData_801A44E0 == 4)) {
+        s0v = (*(s32 * *)&engData_801A44C8)[18];
+        t9v = (*(s32 * *)&engData_801A44C8)[19];
+        t8v = (*(s32 * *)&engData_801A44C8)[20];
     } else {
-        s32 *p = (s32 *)(D_80190CB8 * 12 + (s32) (*(s32 * *)&D_80190CA0));  /* block-local: local-alloc ties sum into mul chain */
+        s32 *p = (s32 *)(engData_801A44E0 * 12 + (s32) (*(s32 * *)&engData_801A44C8));  /* block-local: local-alloc ties sum into mul chain */
         s0v = p[0];
         t9v = p[1];
         t8v = p[2];
     }
 
-    (*(Cmd_8013D53C * *)&D_80190CAC) = arg0;
+    (*(Cmd_8013D53C * *)&engData_801A44D4) = arg0;
     if (arg0 != 0) {
-        if (D_80190CD8 != 0) {
-            s32 *p = (s32 *)(D_80190CB8 * 12 + (s32) (*(s32 * *)&D_80190CA8));
-            D_80190CDC = p[0];
-            D_80190CE0 = p[1];
-            D_80190CE4 = p[2];
+        if (engData_801A4500 != 0) {
+            s32 *p = (s32 *)(engData_801A44E0 * 12 + (s32) (*(s32 * *)&engData_801A44D0));
+            engData_801A4504 = p[0];
+            engData_801A4508 = p[1];
+            engData_801A450C = p[2];
         } else {
             while ((arg0->cmd & 0xFFFF) != 0xFF) {
                 if ((arg0->cmd & 0xFFFF) == 9) {
@@ -452,7 +452,7 @@ void func_8013D8FC(void)
     Cmd_8013D53C *p;
     s16 buf[4];
 
-    p = (Cmd_8013D53C *)D_80190CAC;
+    p = (Cmd_8013D53C *)engData_801A44D4;
     if (p != 0) {
         while (p->cmd != 0xff) {
             if (p->cmd == 9) {
@@ -490,11 +490,11 @@ void func_8013D9B0(int param_1)
     u32 out;
     u32 result;
 
-    p = (Cmd_8013D53C *)D_80190CAC;
+    p = (Cmd_8013D53C *)engData_801A44D4;
     if (p != 0) {
         cmd = p->cmd;
-        gte[0] = (*(u32 **)&D_80190CA4)[param_1];
-        D_80190CC4 = -1;
+        gte[0] = (*(u32 **)&engData_801A44CC)[param_1];
+        engData_801A44EC = -1;
         any = 0;
         if (cmd != 0xff) {
             fc = gte;
@@ -555,7 +555,7 @@ void func_8013D9B0(int param_1)
                 cmd = p->cmd;
             } while (cmd != 0xff);
         }
-        D_80190CBC = any;
+        engData_801A44E4 = any;
     }
 }
 
@@ -563,7 +563,7 @@ void func_8013D9B0(int param_1)
 
 // @class: struct
 // @unstuck(P36): none — MATCH (match_one 97/97). Two levers: (1) offset-first pointer arith
-//   `(int*)(param_1*12 + (int)D_80190CA8)` makes the addu `offset+base` (dest=v0) so x/y/z
+//   `(int*)(param_1*12 + (int)engData_801A44D0)` makes the addu `offset+base` (dest=v0) so x/y/z
 //   load into a0/a1/a2 and each global loads LATE into v1 (base-first gave addu dest=v1 →
 //   global hoisted into a0, shifting x/y/z to a1/a2/a3). (2) the clamp must be NESTED
 //   if/else (slti dup'd inside each <,>= branch), NOT a merged `if(diff<5)` after the
@@ -576,65 +576,65 @@ void func_8013DBE4(int param_1)
     int x, y, z;
     int flag;
 
-    if (D_80190CAC != 0) {
-        D_80190CBC = 0;
-        p = (int *)(param_1 * 12 + (int)D_80190CA8);
+    if (engData_801A44D4 != 0) {
+        engData_801A44E4 = 0;
+        p = (int *)(param_1 * 12 + (int)engData_801A44D0);
         x = p[0];
         y = p[1];
         z = p[2];
         flag = 0;
-        if (D_80190CDC != x) {
+        if (engData_801A4504 != x) {
             flag = 1;
-            if (D_80190CDC < x) {
-                if (x - D_80190CDC < 5) {
-                    D_80190CDC = x;
+            if (engData_801A4504 < x) {
+                if (x - engData_801A4504 < 5) {
+                    engData_801A4504 = x;
                 } else {
-                    D_80190CDC = D_80190CDC + 4;
+                    engData_801A4504 = engData_801A4504 + 4;
                 }
             } else {
-                if (D_80190CDC - x < 5) {
-                    D_80190CDC = x;
+                if (engData_801A4504 - x < 5) {
+                    engData_801A4504 = x;
                 } else {
-                    D_80190CDC = D_80190CDC - 4;
+                    engData_801A4504 = engData_801A4504 - 4;
                 }
             }
         }
-        if (D_80190CE0 != y) {
+        if (engData_801A4508 != y) {
             flag = 1;
-            if (D_80190CE0 < y) {
-                if (y - D_80190CE0 < 5) {
-                    D_80190CE0 = y;
+            if (engData_801A4508 < y) {
+                if (y - engData_801A4508 < 5) {
+                    engData_801A4508 = y;
                 } else {
-                    D_80190CE0 = D_80190CE0 + 4;
+                    engData_801A4508 = engData_801A4508 + 4;
                 }
             } else {
-                if (D_80190CE0 - y < 5) {
-                    D_80190CE0 = y;
+                if (engData_801A4508 - y < 5) {
+                    engData_801A4508 = y;
                 } else {
-                    D_80190CE0 = D_80190CE0 - 4;
+                    engData_801A4508 = engData_801A4508 - 4;
                 }
             }
         }
-        if (D_80190CE4 != z) {
+        if (engData_801A450C != z) {
             flag = 1;
-            if (D_80190CE4 < z) {
-                if (z - D_80190CE4 < 5) {
-                    D_80190CE4 = z;
+            if (engData_801A450C < z) {
+                if (z - engData_801A450C < 5) {
+                    engData_801A450C = z;
                 } else {
-                    D_80190CE4 = D_80190CE4 + 4;
+                    engData_801A450C = engData_801A450C + 4;
                 }
             } else {
-                if (D_80190CE4 - z < 5) {
-                    D_80190CE4 = z;
+                if (engData_801A450C - z < 5) {
+                    engData_801A450C = z;
                 } else {
-                    D_80190CE4 = D_80190CE4 - 4;
+                    engData_801A450C = engData_801A450C - 4;
                 }
             }
         }
         if (flag != 0) {
             func_8013DD68();
         }
-        D_80190CBC = flag;
+        engData_801A44E4 = flag;
     }
 }
 
@@ -666,7 +666,7 @@ void func_8013DD68() {
     u8 *base;
 
     pbase = ((u8 *)guess_g_RenderWork);
-    puVar16 = (*(u16 * *)&D_80190CAC);
+    puVar16 = (*(u16 * *)&engData_801A44D4);
     p = (*(u32 * *)&D_800A5E60);
     uVar1 = *puVar16;
     puVar16 = puVar16 + 1;
@@ -686,9 +686,9 @@ void func_8013DD68() {
             *(u8 *)((int)puVar10 + -0x15) = c5;
             uVar2 = q[-6];
             *(u8 *)((int)puVar10 + -0xd) = 100;
-            *(u8 *)((int)puVar10 + -0x10) = (u8)(*(int*)&D_80190CDC);
-            *(u8 *)((int)puVar10 + -0xf) = (u8)(*(int*)&D_80190CE0);
-            uVar5 = (*(int*)&D_80190CE4);
+            *(u8 *)((int)puVar10 + -0x10) = (u8)(*(int*)&engData_801A4504);
+            *(u8 *)((int)puVar10 + -0xf) = (u8)(*(int*)&engData_801A4508);
+            uVar5 = (*(int*)&engData_801A450C);
             *(u32 *)((int)puVar10 + -0x14) = uVar2 & 0x9ff | 0xe1000400;
             *(u8 *)((int)puVar10 + -0xe) = (u8)uVar5;
             *(u16 *)((int)puVar10 + -0xc) = q[-4];
@@ -707,7 +707,7 @@ void func_8013DD68() {
             q = q + 8;
         } while (iVar14 < (int)(u32)uVar1);
     }
-    SetDrawEnv(p, D_8017F468);
+    SetDrawEnv(p, engData_8017F5AC);
     ((P_TAG_8013DD68 *)p)->addr = *(u32 *)OTE;
     OTE->addr = (u32)p;
     p = p + 0x10;
@@ -716,7 +716,7 @@ void func_8013DD68() {
 }
 
 #define SHARED_FN func_8013E054
-#define SHARED_SLOT D_80190CC4
+#define SHARED_SLOT engData_801A44EC
 #include "../shared/ov/return_word.h"
 #undef SHARED_SLOT
 #undef SHARED_FN
