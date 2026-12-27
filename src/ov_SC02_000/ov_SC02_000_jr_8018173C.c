@@ -330,9 +330,11 @@ s32 func_80182450(s32 param_1) {
 #include "../shared/multi/cls_511a8b68802b.h"
 #undef SHARED_FN
 
-void func_801824CC(void) {
-    D_801E8770 = 1;
-}
+#define SHARED_FN func_801824CC
+#define SHARED_SLOT D_801E8770
+#include "../shared/ov/set_slot_to_1.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_801824E0
 #define SHARED_SLOT D_8018ED20

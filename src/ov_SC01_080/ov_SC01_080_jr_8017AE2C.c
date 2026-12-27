@@ -1739,9 +1739,11 @@ void func_801800F4(s32 param_1)
     }
 }
 
-void func_80180174(void) {
-    D_801C7EC0 = 1;
-}
+#define SHARED_FN func_80180174
+#define SHARED_SLOT D_801C7EC0
+#include "../shared/ov/set_slot_to_1.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_80180188(s32 param_1)
 {

@@ -269,10 +269,9 @@ extern void func_800D23D0(void *a0);
 #include "../shared/ov/cls_dc415768c81a.h"
 #undef SHARED_FN
 
-// @class: regalloc-order
-// @unstuck(P36): none — MATCH (126 ins)
-
-#include "../shared/ov/func_8017C710__e2fbbbec.h"
+#define SHARED_FN func_8017C710
+#include "../shared/ov/line_meets_y0_near.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017C908

@@ -460,9 +460,11 @@ void func_8017F570(void *a0) {
     func_8017F768(a0);
 }
 
-    void func_8017F708(void) {
-        D_801CC560 = 1;
-    }
+#define SHARED_FN func_8017F708
+#define SHARED_SLOT D_801CC560
+#include "../shared/ov/set_slot_to_1.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
     void func_8017F71C(void) {
         D_801CC560 = 0;

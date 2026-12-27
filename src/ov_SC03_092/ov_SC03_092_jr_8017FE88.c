@@ -50,9 +50,11 @@ void func_8017FE88(s32 a0)
         func_80029514(0x14A);
     }
 
-void func_8017FF54(void) {
-    D_801B2E70 = 1;
-}
+#define SHARED_FN func_8017FF54
+#define SHARED_SLOT D_801B2E70
+#include "../shared/ov/set_slot_to_1.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_8017FF68(void) {
     D_801B2E70 = 2;

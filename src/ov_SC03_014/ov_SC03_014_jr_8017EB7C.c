@@ -719,7 +719,9 @@ extern void func_800D23D0(void *a0);
 #undef SHARED_FN
 
 
-#include "../shared/ov/func_80181170__7a7ab4e9.h"
+#define SHARED_FN func_80181170
+#include "../shared/ov/sprite_grow_0x1E0_and_darken.h"
+#undef SHARED_FN
 
 
 

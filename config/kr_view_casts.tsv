@@ -2,7 +2,6 @@
 callee	def_file	cause	task	cites
 func_8017E358	src/ov_SC02_031/ov_SC02_031_jr_8017AE2C.c	KR-VIEW: def void (s32) via SHARED_FN bind of src/shared/ov/cls_71b73fe196bb.h; callee reads $a0 (census arity_lb 1, read [0]); shipped caller func_8017E0C0 passes 0 args (its own $a0 flows through); 1 call KR_AS(void, …)	T6	ov_SC02_031:0x8017E358 lw $v1, 0x4C($a0); ov_SC02_031:0x8017E0CC jal func_8017E358
 DsMix	src/resident/resident_jr_800D128C.c	KR-OVER: 1 of 1 KR_AS calls; def s32 (void); KR_AS calls pass 1 args	T6	resident:0x800D1BA4 addu $a0, $s0, $zero; resident:0x800D1BBC jal func_800D1BD8
-func_80016A5C	src/800.c	KR-OVER: 7 of 7 KR_AS calls; def void (void); KR_AS calls pass 2 args	T6	md_SC07_003:0x801A5844 addiu $a1, $a1, 0x34; md_SC07_003:0x801A5840 jal func_80016A5C
 func_80021050	src/800.c	KR-OVER: 1 of 1 KR_AS calls; def void (void); KR_AS calls pass 1 args	T6	main:0x80020208 lw $a0, 0xD0($sp); main:0x8002020C jal func_80021050
 func_80027BF0	src/800.c	KR-OVER: 1 of 1 KR_AS calls; def void (void); KR_AS calls pass 3 args	T6	main:0x80020164 addu $a2, $zero, $zero; main:0x80020160 jal func_80027BF0
 func_800361CC	src/800_c.c	KR-OVER: 1 of 1 KR_AS calls; def void (void); KR_AS calls pass 1 args	T6	main:0x80035DEC addiu $a0, $a0, 0x6130; main:0x80035DF0 jal func_800361CC

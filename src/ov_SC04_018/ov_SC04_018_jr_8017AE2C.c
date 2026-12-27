@@ -275,7 +275,9 @@ extern void func_800D23D0(void *a0);
 #include "../shared/ov/burst_at_camera_side.h"
 #undef SHARED_FN
 
-#include "../shared/ov/func_8017C538.h"
+#define SHARED_FN func_8017C538
+#include "../shared/ov/sprite_stretch_and_darken_30.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017C5CC
@@ -290,7 +292,9 @@ extern void func_800D23D0(void *a0);
 #include "../shared/ov/alloc_sprite_size_0x3000.h"
 #undef SHARED_FN
 
-#include "../shared/ov/func_8017C6AC.h"
+#define SHARED_FN func_8017C6AC
+#include "../shared/ov/sprite_grow_0x1E0_and_darken.h"
+#undef SHARED_FN
 
 
 

@@ -49,7 +49,11 @@ extern s32 D_800A5E60;
 
 #include "../shared/ov/func_8013D13C.h"
 
-#include "../shared/ov/func_8013D164.h"
+#define SHARED_FN func_8013D164
+#define SHARED_SLOT engData_801A44F0
+#include "../shared/ov/set_slot_to_1.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 

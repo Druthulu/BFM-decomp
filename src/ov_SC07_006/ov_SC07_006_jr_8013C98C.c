@@ -53,7 +53,11 @@ extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: con
 
 
 
-#include "../shared/ov/func_8013D164.h"
+#define SHARED_FN func_8013D164
+#define SHARED_SLOT engData_801A44F0
+#include "../shared/ov/set_slot_to_1.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 

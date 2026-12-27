@@ -1770,6 +1770,8 @@ void func_80182FE0(void *a0) {
     D_801C135E = v * 6;
 }
 
-void func_80183094(void) {
-    D_801C13A0 = 1;
-}
+#define SHARED_FN func_80183094
+#define SHARED_SLOT D_801C13A0
+#include "../shared/ov/set_slot_to_1.h"
+#undef SHARED_SLOT
+#undef SHARED_FN

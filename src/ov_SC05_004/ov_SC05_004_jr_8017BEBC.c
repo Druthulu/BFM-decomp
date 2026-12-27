@@ -80,7 +80,9 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
  * already uses exactly this func-ptr-cast form for guess_FreeSmallObject at line 3374.
  * Casts emit no code -- both calls remain direct `jal`. Byte-neutral. */
 
-#include "../shared/ov/func_8017D000__4c5825a8.h"
+#define SHARED_FN func_8017D000
+#include "../shared/ov/fall_while_countdown_unk1C.h"
+#undef SHARED_FN
 
 
 extern s32 guess_TestGameFlag(s32 arg);
