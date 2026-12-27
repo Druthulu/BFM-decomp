@@ -27,7 +27,7 @@ extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* func_8017BEBC — ov_SC01_000_after — TMD-style model renderer (952 ins, jr-function).
@@ -744,7 +744,7 @@ void func_8017D258(s32 a0) {
                 return;
             }
         }
-        func_80178B18(a0, (s32)D_80186D30);
+        func_80178B18(a0, D_80186D30);
         ((Unkstruct_801202A0 *)a0)->unk10A.h = 1;
         ((Unkstruct_801202A0 *)a0)->unk2 = 0xA;
     } else {
@@ -1380,12 +1380,12 @@ void func_8017F224(s32 a0) {
 
 void func_8017F2EC(void *arg0) {
 
-    ((void (*)(void *, void *))func_80178CBC)(arg0, &D_80187040);
+    func_80178CBC(arg0, &D_80187040);
     *(s16 *)((u8 *)arg0 + 0x2) = 0x3;
 }
 
 void func_8017F324(s32 arg0) {
-    if (func_80178970() != 0) {
+    if (func_80178970(arg0) != 0) {
         ((void (*)(s32))func_80178D18)(arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 1;
         if (((Unkstruct_801202A0 *)arg0)->unk34 != 0) {
@@ -1406,7 +1406,7 @@ void func_8017F324(s32 arg0) {
     }
 }
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 func_8017F3F4(void *a0)
 {
@@ -1919,7 +1919,7 @@ void func_80180020(s32 a0) {
         break;
     }
 
-    if (((int (*)(s32))func_80178970)(a0) != 0) {
+    if (func_80178970(a0) != 0) {
         ((void (*)(s32))func_80178D18)(a0);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         if (((Unkstruct_801202A0 *)a0)->unk34 != 0) {
@@ -1972,7 +1972,7 @@ void func_801804B4(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unk1C = t;
     if (t == 0) {
         ((Unkstruct_801202A0 *)a0)->unk2 += 1;
-        func_80178B18(a0, (s32)D_80199618);
+        func_80178B18(a0, D_80199618);
         ((Unkstruct_801202A0 *)a0)->unk1C = 5;
     }
 }
@@ -2035,7 +2035,7 @@ void func_80180604(int param_1)
     *(unsigned short *)(param_1 + 0x5C) = 0x8800;
     *(unsigned char *)(param_1 + 0xC1) = 0;
     if (v1 == 0x24 && (unsigned int)guess_GetStoryProgress() < 0x302) {
-        func_80178B18(param_1, (s32)D_8019979C);
+        func_80178B18(param_1, D_8019979C);
         *(short *)(param_1 + 2) = 3;
     }
 }
@@ -2055,7 +2055,7 @@ s32 func_8018066C(void) {
 }
 
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 func_801806B8(void *a0)
 {
@@ -2080,10 +2080,10 @@ void func_80180738(void *a0)
     s32 v0;
 
     if ((u32)guess_GetStoryProgress() >= 0x302) {
-        func_80178CBC((s32 *)a0, &D_80199868);
+        func_80178CBC(a0, &D_80199868);
         v0 = 4;
     } else {
-        func_80178CBC((s32 *)a0, &D_80199830);
+        func_80178CBC(a0, &D_80199830);
         v0 = 3;
     }
     *(s16 *)(a0 + 2) = v0;
@@ -2197,11 +2197,11 @@ void func_8018091C(void *a0) {
             D_8019D250 = D_8019D144[v0];
         }
 
-        ((void (*)(s32, s32))func_80178CBC)((s32)a0, (s32)&D_8019D278);
+        func_80178CBC(a0, &D_8019D278);
     } else {
         p = &D_8019D2E4;
         *p = ((Unkstruct_8017DF78 *)s0)->unk0;
-        ((void (*)(s32, s32))func_80178CBC)((s32)a0, (s32)(p - 7));
+        func_80178CBC(a0, (s32)(p - 7));
     }
 
     ((Unkstruct_801202A0 *)a0)->unk2 = 4;
@@ -2222,7 +2222,7 @@ void func_80180A68(void *arg0) {
 
     ptr = ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val;
 
-    if (func_801789AC((s32)arg0) != 0) {
+    if (func_801789AC(arg0) != 0) {
         ((void (*)(void *))func_80178D18)(arg0);
 
         if ((u8)guess_TestGameFlag(D_8019D080[((Unkstruct_8017DF78 *)ptr)->unkA]) != 0) {
@@ -2373,7 +2373,7 @@ void func_80180E54(void *a0) {
     }
 }
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 aF8018A224(void *) __asm__("func_80180EC4");
 

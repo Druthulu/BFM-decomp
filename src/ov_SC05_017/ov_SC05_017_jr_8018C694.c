@@ -7,10 +7,10 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern int func_800D0F8C(int a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
 extern void func_80178BF8(void);
-extern void func_80178BF8();   /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2541) */
-extern void func_80178BF8();      /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2539) */
+extern void func_80178BF8(void);
+extern void func_80178BF8(void);   /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2541) */
+extern void func_80178BF8(void);      /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2539) */
 
 /* ov_SC04_018 :: func_8018C694  — actor state machine, jump-table switch on the
  * u16 state word at +0x34.  Jump table = jtbl_801E59F8 (6 entries, index 0..5).
@@ -51,18 +51,18 @@ void func_8018C694(void *a0)
         }
         break;
     case 2:
-        if (((s32 (*)(s32))func_80178970)(a0) != 0) {
+        if (func_80178970(a0) != 0) {
             ((void (*)(s32))func_80178D18)(a0);
             ((Unkstruct_801202A0 *)a0)->unk2 = 1;
             ((Unkstruct_801202A0 *)a0)->unk34 = 0;
         }
         break;
     case 3:
-        ((s32 (*)(s32))func_80178970)(a0);
+        func_80178970(a0);
         ((Unkstruct_801202A0 *)a0)->unk1C = 0;
         break;
     case 4:
-        ((s32 (*)(s32))func_80178970)(a0);
+        func_80178970(a0);
         p = CAST_SIGN(s32 *, (char *)a0, 0x20);
         *(u16 *)((char *)p + 0x12) = *(u16 *)((char *)p + 0x12) - 0x20;
         t = ((Unkstruct_801202A0 *)a0)->unk1C + 1;
@@ -72,7 +72,7 @@ void func_8018C694(void *a0)
         }
         break;
     case 5:
-        if (((s32 (*)(s32))func_80178970)(a0) != 0) {
+        if (func_80178970(a0) != 0) {
             ((void (*)(s32))func_80178D18)(a0);
             func_8018C360(a0);
         }
@@ -158,7 +158,7 @@ void func_8018C8E8(s32 *a0)
 
     v0 = ((Unkstruct_801202A0 *)a0)->unk70;
     v0 = v0 * 4;
-    ((void (*)(s32 *, s32))func_80178CBC)(a0, *(s32 *)((s32)D_801E9A34 + v0));
+    func_80178CBC(a0, *(s32 *)((s32)D_801E9A34 + v0));
     ((Unkstruct_801202A0 *)a0)->unk2 = 0x3;
 }
 
@@ -166,7 +166,7 @@ void func_8018C8E8(s32 *a0)
 #include "../shared/ov/cls_af195cefe97a.h"
 #undef SHARED_FN
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 func_8018C974(a0)
 void *a0;

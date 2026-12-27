@@ -18,5 +18,5 @@ void func_8018942C(Unkstruct_801202A0 *arg0) {
             func_80188C60(arg0);
         }
     }
-    ((void (*)(void *))func_80178970)(arg0);
+    func_80178970(arg0);
 }

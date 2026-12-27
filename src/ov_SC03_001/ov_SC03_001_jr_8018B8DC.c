@@ -10,10 +10,10 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern int func_800D0F8C(int a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
 extern void func_80178BF8(void);
-extern void func_80178BF8();   /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2541) */
-extern void func_80178BF8();      /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2539) */
+extern void func_80178BF8(void);
+extern void func_80178BF8(void);   /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2541) */
+extern void func_80178BF8(void);      /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2539) */
 extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 extern u16 D_801EF1EC;
 extern s16 D_801EF1F0;
@@ -973,7 +973,7 @@ void func_8018CFFC(s32 *a0)
 #include "../shared/ov/cls_af195cefe97a.h"
 #undef SHARED_FN
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 func_8018D088(void *a0)
 {

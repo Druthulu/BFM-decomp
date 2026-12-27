@@ -11,7 +11,7 @@ extern s32 guess_TestGameFlag(s32);
 extern u16 D_801270C0;
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
 void func_8017FF7C(s32 a0in) {
@@ -519,14 +519,14 @@ void func_80180D3C(s32 arg0) {
         break;
     case 1:
         if (((s32 (*)(s32))func_8012BD14)((s32)arg0) < 0x1001) {
-            func_80178B18((s32)arg0, (s32)&D_8018B878);
+            func_80178B18(arg0, &D_8018B878);
             func_801746DC();
             ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)arg0)->unk20.p)->head.unk10.w.unk12.u = func_8012B8A4((s16 *)arg0);
             ((Unkstruct_801202A0 *)arg0)->unk10A.h = 2;
         }
         break;
     case 2:
-        if (func_801789AC((s32)arg0) == 1) {
+        if (func_801789AC(arg0) == 1) {
             ((void (*)(s32))func_80178D18)((s32)arg0);
             ((Unkstruct_801202A0 *)arg0)->unk10A.h = 0;
             ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C |= 0x200;
@@ -1366,7 +1366,7 @@ void func_80182744(void *a0) {
 
     void func_80182860(void * arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk2 = 2;
-        ((void (*)(s32, s32))func_80178B18)((int)arg0, (int)&D_8018BD1C);
+        func_80178B18(arg0, &D_8018BD1C);
     }
 
 void func_8018288C(void *a0) {
@@ -1382,7 +1382,7 @@ void func_801828C8(void) {
 
 void func_801828F8(void *arg0) {
 
-    if (func_80178970() != 0) {
+    if (func_80178970(arg0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 1;
         guess_SetObjectPosAndYaw((s32)arg0, (s32)&D_8018BD04);
@@ -1459,7 +1459,7 @@ void func_80182A50(s32 a0) {
 #undef SHARED_FN
 
 void func_80182ABC(void *a0) {
-    func_80178CBC((s32)a0, (s32)&D_8018BDEC);
+    func_80178CBC(a0, &D_8018BDEC);
     *(short *)((char *)a0 + 2) = 0x3;
 }
 
@@ -1467,7 +1467,7 @@ void func_80182ABC(void *a0) {
 #include "../shared/ov/cls_af195cefe97a.h"
 #undef SHARED_FN
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 func_80182B34(void *a0)
 {
@@ -3226,11 +3226,11 @@ void func_80185538(void *a0) {
             D_801C88F4 = D_801C87E8[v0];
         }
 
-        func_80178CBC((s32)a0, (s32)&D_801C891C);
+        func_80178CBC(a0, &D_801C891C);
     } else {
         p = &D_801C8988;
         *p = ((Unkstruct_8017DF78 *)s0)->unk0;
-        func_80178CBC((s32)a0, (s32)(p - 7));
+        func_80178CBC(a0, (s32)(p - 7));
     }
 
     ((Unkstruct_801202A0 *)a0)->unk2 = 4;
@@ -3251,7 +3251,7 @@ void func_80185684(void *arg0) {
 
     ptr = ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val;
 
-    if (func_801789AC((s32)arg0) != 0) {
+    if (func_801789AC(arg0) != 0) {
         ((void (*)(void *))func_80178D18)(arg0);
 
         if ((u8)guess_TestGameFlag(D_801C8724[((Unkstruct_8017DF78 *)ptr)->unkA]) != 0) {
@@ -3407,7 +3407,7 @@ void func_80185A70(void *a0) {
 
 
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 aF8018A224(void *) __asm__("func_80185AE0");
 

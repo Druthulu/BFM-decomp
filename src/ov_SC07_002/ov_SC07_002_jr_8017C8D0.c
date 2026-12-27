@@ -2774,7 +2774,7 @@ void func_80182B10(s32 arg0) {
         if (x < 2) {
             if (x == 0) {
                 if (((Unkstruct_801202A0 *)s0)->unk70 == 0 && D_8019F070 != 0) {
-                    func_80178B18(arg0, (s32)&D_8018A418);
+                    func_80178B18(arg0, &D_8018A418);
                     *(s16 *)(s0 + 0xF6) = 0xFF;
                     func_80016450(0xFF, 1);
                     func_80184C70();
@@ -2783,7 +2783,7 @@ void func_80182B10(s32 arg0) {
             }
         }
     } else {
-        if (((s32 (*)(s32))func_80178970)(s0) != 0) {
+        if (func_80178970(s0) != 0) {
             ((void (*)(s32))func_80178D18)(s0);
             ((Unkstruct_801202A0 *)s0)->unk34 = ((Unkstruct_801202A0 *)s0)->unk34 + 1;
             func_80181C18(s0);

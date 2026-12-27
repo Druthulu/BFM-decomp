@@ -859,7 +859,7 @@ void func_80180304(s32 arg0) {
     func_801819D0(s0 + 4);
     ((Unkstruct_801202A0 *)s0)->unkFC.h = 0;
     ((Unkstruct_801202A0 *)s0)->unk1C = 0x40;
-    func_80178B18(s0, (s32)&D_8019AEC4);
+    func_80178B18(s0, &D_8019AEC4);
     func_8012AD44((s32 *)s0, 2);
     guess_RequestSound(0x700, 0);
 }
@@ -1025,7 +1025,7 @@ void func_80180758(void *a0) {
 }
 
 void func_80180864(void *a0) {
-    if (func_80178970() != 0) {
+    if (func_80178970(a0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)a0);
         func_80180294(a0);
     }
@@ -1248,7 +1248,7 @@ void func_80180E64(void *a0)
 void func_80180F4C(s32 param) {
     s32 local;
 
-    if (((s32 (*)(s32))func_80178970)(param) != 0) {
+    if (func_80178970(param) != 0) {
         ((void (*)(s32))func_80178D18)(param);
         local = ((Unkstruct_801202A0 *)param)->blkDC.f.unkDC.val;
         func_800D1724(local);

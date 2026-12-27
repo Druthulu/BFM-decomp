@@ -3,11 +3,11 @@
 /* guess_CloseTextWindowIfOpen (0x80179B28), guess_CloseTextWindowIfOpen_2 (0x801823FC): frees the text window record a0 (guess_CloseTextWindow) unless a0, its text (+0) or its state (+4: 0, 0xE) shows it already closed
  * Confidence medium, xref chain: a0 == 0, +0 == 0, +4 == 0 or 0xE -> return; else guess_CloseTextWindow(a0): +4 = 0, +0 = 0
  * Names ledger: config/names.tsv guess_CloseTextWindowIfOpen, guess_CloseTextWindowIfOpen_2 */
-void SHARED_FN(s32 a0) {
+void SHARED_FN(struct S8013A0A4 *a0) {
     s32 v1;
     if (a0 == 0) return;
-    if (*(s32 *)a0 == 0) return;
-    v1 = ((struct S8013A0A4 *)a0)->field_4;
+    if (a0->unk0.val == 0) return;
+    v1 = a0->field_4;
     if (v1 == 0) return;
     if (v1 == 0xE) return;
     guess_CloseTextWindow(a0);

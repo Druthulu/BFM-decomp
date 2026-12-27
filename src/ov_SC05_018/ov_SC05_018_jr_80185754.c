@@ -10,7 +10,7 @@ extern s32 guess_TestGameFlag(s32);
 extern int func_800D0F8C(int a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 extern s32 guess_TestGameFlag(s32 arg0);
 
@@ -67,7 +67,7 @@ void func_80185754(void *a0) {
         }
         break;
     }
-    ((void (*)(s32, s32))func_80178CBC)((s32)s2, (s32)s0);
+    func_80178CBC(s2, s0);
 }
 
 
@@ -349,18 +349,17 @@ s32 func_80185D98(s32 a0) {
 
 void func_80185DF4(void) {
 
-    extern s32 engData_801A586C[];
     s32 a0;
     u16 buffer[4];
     s32 val;
-    s32 *p;
+
 
     guess_RotTransSVWithObjMatrix(a0, (s32)&D_801E02E4, (s32)buffer);
 
     val = buffer[0] | (((s16)buffer[2]) << 16);
 
-    p = engData_801A586C[0];
-    p[1] = val;
+    engData_801A586C->a.w = val;
+
 }
 
 void func_80185E34(void *a0) {
@@ -412,7 +411,7 @@ void func_80185EDC(s32 *a0)
 
     v0 = ((Unkstruct_801202A0 *)a0)->unk70;
     v0 = v0 * 4;
-    ((void (*)(s32 *, s32))func_80178CBC)(a0, *(s32 *)((s32)D_801E343C + v0));
+    func_80178CBC(a0, *(s32 *)((s32)D_801E343C + v0));
     ((Unkstruct_801202A0 *)a0)->unk2 = 0x3;
 }
 
@@ -420,7 +419,7 @@ void func_80185EDC(s32 *a0)
 #include "../shared/ov/cls_af195cefe97a.h"
 #undef SHARED_FN
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 func_80185F68(a0)
 void *a0;
@@ -661,7 +660,7 @@ void func_801865D8(void *a0) {
  *           --asm-subdir asm/ov_SC04_018/nonmatchings/ov_SC04_018_jr_8017AE2C  -> MATCH (31 ins)
  */
 
-extern void func_80178BF8();      /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2539) */
+extern void func_80178BF8(void);      /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2539) */
 
 s32 aF8018CB18(void *a0) __asm__("func_80186614");
 
@@ -739,18 +738,18 @@ void func_8018673C(void *a0)
         }
         break;
     case 2:
-        if (((s32 (*)(s32))func_80178970)(a0) != 0) {
+        if (func_80178970(a0) != 0) {
             ((void (*)(s32))func_80178D18)(a0);
             ((Unkstruct_801202A0 *)a0)->unk2 = 1;
             ((Unkstruct_801202A0 *)a0)->unk34 = 0;
         }
         break;
     case 3:
-        ((s32 (*)(s32))func_80178970)(a0);
+        func_80178970(a0);
         ((Unkstruct_801202A0 *)a0)->unk1C = 0;
         break;
     case 4:
-        ((s32 (*)(s32))func_80178970)(a0);
+        func_80178970(a0);
         p = CAST_SIGN(s32 *, (char *)a0, 0x20);
         ((Unkstruct_8001C9D0 *)p)->head.unk10.w.unk12.u = ((Unkstruct_8001C9D0 *)p)->head.unk10.w.unk12.u - 0x20;
         t = ((Unkstruct_801202A0 *)a0)->unk1C + 1;
@@ -760,7 +759,7 @@ void func_8018673C(void *a0)
         }
         break;
     case 5:
-        if (((s32 (*)(s32))func_80178970)(a0) != 0) {
+        if (func_80178970(a0) != 0) {
             ((void (*)(s32))func_80178D18)(a0);
             func_80186408(a0);
         }

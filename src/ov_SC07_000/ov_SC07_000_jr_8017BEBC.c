@@ -706,7 +706,7 @@ void func_8017E20C(void *a0) {
     func_800D0C48(1);
     func_8017E7E8(a0);
     ((Unkstruct_801202A0 *)a0)->unk1C = 0x20;
-    func_80178B18((s32)a0, (s32)D_801863A0);
+    func_80178B18(a0, D_801863A0);
     ((Unkstruct_801202A0 *)a0)->extD.kcls_d736d5fea74c.unk100 = 0;
     func_8012AD44((s32 *)a0, 4);
 }
@@ -757,7 +757,7 @@ void func_8017E268(s32 a0)
     case 6:
         break;
     }
-    if (((s32 (*)(s32))func_80178970)(a0) == 0) {
+    if (func_80178970(a0) == 0) {
         return;
     }
     ((void (*)(s32))func_80178D18)(a0);

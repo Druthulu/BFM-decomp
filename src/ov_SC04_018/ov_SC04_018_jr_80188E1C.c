@@ -12,9 +12,9 @@ extern u8 guess_g_ClockMinute; // Names ledger: config/names.tsv guess_g_ClockMi
 extern int func_800D0F8C(int a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
 extern void func_80178BF8(void);
-extern void func_80178BF8();   /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2541) */
+extern void func_80178BF8(void);
+extern void func_80178BF8(void);   /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2541) */
 extern u16 guess_g_PlayerPosY[]; // Names ledger: config/names.tsv guess_g_PlayerPosY
 extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
 
@@ -1825,7 +1825,7 @@ void func_8018BE74(s32 a0) {
     void func_8018BF34(short *a0) {
         ((Unkstruct_801202A0 *)a0)->unk2 = 0x5;
         ((Unkstruct_801202A0 *)a0)->unk34 = 0;
-        func_80178CBC((s32 *)a0, (s32)&D_801E0648);
+        func_80178CBC(a0, &D_801E0648);
     }
 
 void func_8018BF64(void *arg0) {
@@ -1869,7 +1869,7 @@ void func_8018BFCC(void *arg0) {
 void func_8018C0B0(void * arg0) {
 
     if (*(u16 *)((char *)arg0 + 0x34) == 0) {
-        if (func_80178970() != 0) {
+        if (func_80178970(arg0) != 0) {
             ((void (*)(s32))func_80178D18)((s32)arg0);
             *(short *)((char *)arg0 + 0x2) = 3;
             ((void (*)(s32, s32))func_80184CB8)((int)arg0, (int)&D_801E05C4);
@@ -1977,7 +1977,7 @@ void func_8018C368(void *a0) {
 
     void func_8018C3A4(void * arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk2 = 4;
-        ((void (*)(s32, s32))func_80178CBC)((int)arg0, (int)&D_801E070C);
+        func_80178CBC(arg0, &D_801E070C);
     }
 
 #define SHARED_FN func_8018C3D0
@@ -2065,7 +2065,7 @@ void func_8018C518(void *a0) {
 
 void func_8018C5AC(void * arg0) {
 
-    if (func_80178970() != 0) {
+    if (func_80178970(arg0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 2;
         ((void (*)(s32, s32))func_80184CB8)((int)arg0, (int)&D_801E06A8);
@@ -2126,7 +2126,7 @@ void func_8018C6A4(s32 *a0)
 #include "../shared/ov/cls_af195cefe97a.h"
 #undef SHARED_FN
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 void func_8018C730(s32 a0r)
 {
@@ -2275,7 +2275,7 @@ void func_8018CADC(void *a0) {
  *           --asm-subdir asm/ov_SC04_018/nonmatchings/ov_SC04_018_jr_8017AE2C  -> MATCH (31 ins)
  */
 
-extern void func_80178BF8();      /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2539) */
+extern void func_80178BF8(void);      /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2539) */
 
 s32 aF8018CB18(void *a0) __asm__("func_8018CB18");
 

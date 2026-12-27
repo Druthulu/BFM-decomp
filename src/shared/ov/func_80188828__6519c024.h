@@ -36,5 +36,5 @@ void func_80188828(s32 a0) {
             }
         }
     }
-    ((void (*)(void *))func_80178970)(self);
+    func_80178970(self);
 }

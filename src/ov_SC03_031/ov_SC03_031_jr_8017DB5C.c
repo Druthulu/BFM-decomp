@@ -23,7 +23,7 @@ extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* func_8017DB5C — ov_SC01_000_after — TMD-style model renderer (952 ins, jr-function).
@@ -1060,7 +1060,7 @@ void func_801801C0(s32 param_1)
 {
     if ((*(s16 *)&guess_g_PlayerPosZ) >= 0x800) {
         *(s16 *)(param_1 + 2) = 3;
-        func_80178B18(param_1, (s32)&D_8018634C);
+        func_80178B18(param_1, &D_8018634C);
         func_801746DC();
     }
 }
@@ -1088,7 +1088,7 @@ void func_80180204(void *arg0) {
     }
     ((Unkstruct_801202A0 *)arg0)->unkF8.val = 0;
 
-    if (func_801789AC((s32)arg0) == 1) {
+    if (func_801789AC(arg0) == 1) {
         func_80029514(0xA0);
         ((void (*)(void *))func_80178D18)(arg0);
         guess_FreeActor(arg0);
@@ -1982,11 +1982,11 @@ void func_80181C7C(void *a0) {
             D_801BFA9C = D_801BF990[v0];
         }
 
-        func_80178CBC((s32)a0, (s32)&D_801BFAC4);
+        func_80178CBC(a0, &D_801BFAC4);
     } else {
         p = &D_801BFB30;
         *p = ((Unkstruct_8017DF78 *)s0)->unk0;
-        func_80178CBC((s32)a0, (s32)(p - 7));
+        func_80178CBC(a0, (s32)(p - 7));
     }
 
     ((Unkstruct_801202A0 *)a0)->unk2 = 4;
@@ -2007,7 +2007,7 @@ void func_80181DC8(void *arg0) {
 
     ptr = ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val;
 
-    if (func_801789AC((s32)arg0) != 0) {
+    if (func_801789AC(arg0) != 0) {
         ((void (*)(void *))func_80178D18)(arg0);
 
         if ((u8)guess_TestGameFlag(D_801BF8CC[((Unkstruct_8017DF78 *)ptr)->unkA]) != 0) {
@@ -2163,7 +2163,7 @@ void func_801821B4(void *a0) {
 
 
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 aF8018A224(void *) __asm__("func_80182224");
 

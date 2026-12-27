@@ -9,7 +9,7 @@ extern u8 guess_g_ClockMinute; // Names ledger: config/names.tsv guess_g_ClockMi
 extern int func_800D0F8C(int a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 extern int func_800D0F8C(int a0);
 
@@ -39,17 +39,17 @@ void func_8017ECFC(void *a0) {
     default:
         return;
     case 1:
-        func_80178B18((s32)a0, (s32)D_801836A4);
+        func_80178B18(a0, D_801836A4);
         break;
     case 2:
-        func_80178B18((s32)a0, (s32)D_801836EC);
+        func_80178B18(a0, D_801836EC);
         break;
     case 3:
     case 4:
         if (func_800D0F8C(0x57) != 0) {
-            func_80178B18((s32)a0, (s32)D_8018385C);
+            func_80178B18(a0, D_8018385C);
         } else {
-            func_80178B18((s32)a0, (s32)D_8018371C);
+            func_80178B18(a0, D_8018371C);
         }
         break;
     }
@@ -61,7 +61,7 @@ void func_8017EDE8(void *a0) {
 
     void func_8017EE24(void * arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk2 = 2;
-        func_80178CBC((int)arg0, (int)&D_80183884);
+        func_80178CBC(arg0, &D_80183884);
     }
 
 
@@ -125,7 +125,7 @@ void func_8017F064(arg0)
 void *arg0;
 {
 
-    if (func_80178970() != 0) {
+    if (func_80178970(arg0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 1;
         guess_SetObjectPosAndYaw((s32)arg0, (s32)&D_801835A4);
@@ -159,7 +159,7 @@ chk:
     ((Unkstruct_801202A0 *)param)->unk68->unkC.u = 0x7FFF;
 }
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 func_8017F1B4(s32 param_1) {
     s32 obj = param_1;

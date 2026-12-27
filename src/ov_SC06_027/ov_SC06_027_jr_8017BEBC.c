@@ -295,7 +295,7 @@ void func_8017D5BC(void *a0) {
     case 1:
         if (--((Unkstruct_801202A0 *)a0)->unk1C == 0) {
             ((Unkstruct_801202A0 *)a0)->unk1C = 0x7F;
-            func_80178B18((s32)a0, (s32)D_80181AB0);
+            func_80178B18(a0, D_80181AB0);
             ((Unkstruct_801202A0 *)a0)->unk2 = CAST_SIGN(u16, (s32)a0, 0x2) + 1;
         }
         break;
@@ -304,7 +304,7 @@ void func_8017D5BC(void *a0) {
     default:
         return;
     }
-    if (((s32 (*)(s32))func_80178970)((s32)a0) != 0) {
+    if (func_80178970(a0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)a0);
         guess_FreeActor(a0);
     }

@@ -1490,7 +1490,7 @@ void func_80181690(s32 a0) {
                 return;
             }
         }
-        func_80178B18(a0, (s32)D_8018F680);
+        func_80178B18(a0, D_8018F680);
         ((Unkstruct_801202A0 *)a0)->unk10A.h = 1;
         ((Unkstruct_801202A0 *)a0)->unk2 = 0xA;
     } else {
@@ -1671,7 +1671,7 @@ void func_80181F98(s32 a0) {
     s32 rand_val = rand();
 
     func_801811D4(a0, rand_val & 0xF);
-    if (((s32 (*)(s32))func_80178970)(a0) == 0) {
+    if (func_80178970(a0) == 0) {
         return;
     }
     ((void (*)(s32))func_80178D18)(a0);

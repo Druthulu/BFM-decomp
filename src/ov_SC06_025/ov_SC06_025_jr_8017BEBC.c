@@ -872,7 +872,7 @@ void func_8017E3C0(s32 a0)
 void func_8017E430(s32 *a0)
 {
     if (--a0[7] == 0) {
-        func_80178B18((s32)a0, (s32)&D_801887C4);
+        func_80178B18(a0, &D_801887C4);
         *(u16 *)((s32)a0 + 2) = 2;
         guess_RequestSound(0xC0C, 0);
     }
@@ -880,7 +880,7 @@ void func_8017E430(s32 *a0)
 
 void func_8017E48C(s32 *param_1)
 {
-    if (func_80178970() != 0) {
+    if (func_80178970(param_1) != 0) {
         ((void (*)(s32 *))func_80178D18)(param_1);
         *(u16 *)((s32)param_1 + 2) = 3;
         guess_RequestSound(0xC11, 0);

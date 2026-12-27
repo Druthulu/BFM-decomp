@@ -87,7 +87,7 @@ void func_8017FAA8(s32 param_1) {
         }
         break;
     }
-    if (((s32 (*)(s32))func_80178970)(param_1) != 0) {
+    if (func_80178970(param_1) != 0) {
         ((void (*)(s32))func_80178D18)(param_1);
         func_80029514(0x3d4);
         guess_FreeActor((void *)param_1);
@@ -124,7 +124,7 @@ void func_8017FE88(s32 arg0)
 void func_8017FF28(s32 a0) {
     if (--*(s32 *)(a0 + 0x1C) == 0) {
         *(u16 *)(a0 + 2) += 1;
-        func_80178B18(a0, (s32)&D_80184FB0);
+        func_80178B18(a0, &D_80184FB0);
     }
 }
 

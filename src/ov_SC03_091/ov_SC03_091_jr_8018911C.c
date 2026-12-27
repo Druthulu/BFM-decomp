@@ -1477,7 +1477,7 @@ void func_8018B49C(void *a0)
 void func_8018B6F4(void *arg0) {
     s32 *ptr = &D_801CC0B0;
     *ptr = ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u | (CAST_SIGN(s16, (s32)arg0, 0xE) << 16);
-    ((void (*)(s32, s32))func_80178B18)((s32)arg0, (s32)ptr - 4);
+    func_80178B18(arg0, (s32)ptr - 4);
     func_8012AD44(arg0, 2);
 }
 
@@ -1570,7 +1570,7 @@ void func_8018B980(void *a0)
 void func_8018BA68(s32 param) {
     s32 local;
 
-    if (((s32 (*)(s32))func_80178970)(param) != 0) {
+    if (func_80178970(param) != 0) {
         ((void (*)(s32))func_80178D18)(param);
         local = ((Unkstruct_801202A0 *)param)->blkDC.f.unkDC.val;
         func_800D1724(local);

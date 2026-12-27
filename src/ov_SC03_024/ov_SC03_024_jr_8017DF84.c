@@ -821,7 +821,7 @@ void func_8017F8BC(s32 a0) {
     s32 v0;
     s32 p;
 
-    func_80178970();
+    func_80178970(a0);
 
     if (CAST_SIGN(s16, a0, 0x108) < 0x10) {
         if (((Unkstruct_801202A0 *)a0)->unkFE.h != 0) {
@@ -1025,7 +1025,7 @@ void func_8017FDDC(s32 a0) {
     u16 v;
     s32 sp10[3];
 
-    func_80178970();
+    func_80178970(a0);
 
     v = CAST_WIDTH(u16, a0, 0x5E);
     if ((v == 0x9) | (v == 0x11)) {
@@ -1059,7 +1059,7 @@ void func_8017FEB0(s32 a0) {
     s32 v0, v1;
     s32 stack[3];
 
-    func_80178970();
+    func_80178970(a0);
 
     v0 = ((Unkstruct_801202A0 *)a0)->unk1C;
     v1 = -1;
@@ -1096,7 +1096,7 @@ void func_8017FEB0(s32 a0) {
 void func_8017FF80(s32 a0)
 {
 
-    if (func_80178970() == 0) return;
+    if (func_80178970(a0) == 0) return;
 
     ((void (*)(s32))func_80178D18)(a0);
 
@@ -1119,7 +1119,7 @@ void func_8017FFD8(s32 a0)
         goto L_8017D524;
     }
 
-    func_80178B18(s0, (s32)&D_8018AEA8);
+    func_80178B18(s0, &D_8018AEA8);
     ((Unkstruct_801202A0 *)s0)->extD.kSC03_002_8017CF30.unk100 = 1;
     ((Unkstruct_801202A0 *)s0)->unk2 = 8;
     return;
@@ -2207,7 +2207,7 @@ void func_80181F7C(s32 a0) {
             }
         }
     }
-    ((void (*)(s32))func_80178970)(self);
+    func_80178970(self);
 }
 
 void func_80182108(s32 arg0)
@@ -2432,7 +2432,7 @@ void func_80182534(s32 a0) {
                 *(u16 *)(obj + 0xE) = val2;
             }
 
-            func_80178B18(a0, (s32)&D_8018B318);
+            func_80178B18(a0, &D_8018B318);
 
             ((Unkstruct_801202A0 *)a0)->unkC1 = 0;
             ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = 0;
@@ -2619,7 +2619,7 @@ void func_80182A34(s32 *a0) {
             func_8018265C((s32)a0);
         }
     }
-    ((int (*)(s32))func_80178970)((s32)a0);
+    func_80178970(a0);
     func_801864C8();
 }
 
@@ -2632,7 +2632,7 @@ void func_80182AE0(s32 arg0) {
     if (*(s16 *)(self + 0x98) == 0) {
         func_80182360(self);
     }
-    ((void (*)(s32))func_80178970)(self);
+    func_80178970(self);
 }
 
     void func_80182B50(s32 arg0) {
@@ -2653,12 +2653,12 @@ void func_80182AE0(s32 arg0) {
                 func_801823B4(arg0);
             }
         }
-        ((void (*)(s32))func_80178970)(arg0);
+        func_80178970(arg0);
     }
 
     void func_80182BE0(int param_1)
     {
-        ((void (*)(void))func_80178970)();
+        func_80178970(param_1);
         func_8018265C(param_1);
         if (func_801826E8(param_1, (void *)&D_8018B164) != 0) {
             func_80182408(param_1);
@@ -2702,13 +2702,13 @@ void func_80182C30(s32 a0) {
         func_801824B8((void *)a0);
     }
 
-    ((void (*)(s32))func_80178970)(a0);
+    func_80178970(a0);
 }
 
 void func_80182CE0(void *a0) {
     s32 s0 = (s32)a0;
     if (*(u16 *)(s0 + 0x34) != 0) return;
-    if (func_80178970() == 0) return;
+    if (func_80178970(a0) == 0) return;
     if (engData_801A5870 != 0) return;
     ((void (*)(s32))func_80178D18)(s0);
     *(u16 *)(s0 + 0x34) += 1;

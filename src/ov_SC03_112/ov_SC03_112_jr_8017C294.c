@@ -22,7 +22,7 @@ extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 /* func_8017C294 — ov_SC01_000_after — TMD-style model renderer (952 ins, jr-function).
  * Outer loop: per-part bbox -> RTPT/RTPS projection -> g.otz + screen cull.
@@ -1239,7 +1239,7 @@ void func_8017F3F4(s32 a0) {
 #undef SHARED_FN
 
 void func_8017F460(void * arg0) {
-    ((void (*)(void *, void *))func_80178CBC)(arg0, &D_801896F0);
+    func_80178CBC(arg0, &D_801896F0);
     *(s16 *)((char *)arg0 + 0x2) = 0x3;
 }
 
@@ -1247,7 +1247,7 @@ void func_8017F460(void * arg0) {
 #include "../shared/ov/cls_af195cefe97a.h"
 #undef SHARED_FN
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 func_8017F4D8(a0)
 void *a0;

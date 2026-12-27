@@ -1177,7 +1177,7 @@ void func_8017EBC4(Unkstruct_801202A0 *a0) {
 void func_8017EDA8(s32 param_1) {
     if (guess_GetPlayerControlScript() == 0) {
         func_801746DC();
-        func_80178B18(param_1, (s32)&D_80190534);
+        func_80178B18(param_1, &D_80190534);
         ((Unkstruct_801202A0 *)param_1)->unk2 = 2;
         ((Unkstruct_801202A0 *)param_1)->unk34 = 0;
         ((Unkstruct_801202A0 *)param_1)->unk1C = 3;
@@ -2103,7 +2103,7 @@ void func_801809D4(s32 param_1) {
     } else {
         D_80190680 = D_80190510;
     }
-    func_80178B18(param_1, (s32)D_8019060C);
+    func_80178B18(param_1, D_8019060C);
 }
 
 
@@ -5447,7 +5447,7 @@ void func_801866B0(s32 param_1) {
         D_801DFF80 = (s32)guess_SpawnActor(0x38B, 0, param_1);
         D_801DFF84 = (s32)guess_SpawnActor(0x38B, 1, param_1);
         D_801DFF88 = (s32)guess_SpawnActorNoArg(0x39A, param_1);
-        func_80178B18(param_1, (s32)&D_80191474);
+        func_80178B18(param_1, &D_80191474);
 
         v1 = CAST_SIGN(u16, param_1, 0x2);
         CAST_ALIAS(s16, param_1, 0xA) = -0x102;

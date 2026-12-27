@@ -1273,7 +1273,7 @@ void func_8017FFA8(s32 param_1)
         if (!found) {
             break;
         }
-        func_80178B18(param_1, (s32)&D_8019231C);
+        func_80178B18(param_1, &D_8019231C);
         func_801746DC();
         goto tail_inc;
     case 4:
@@ -1288,7 +1288,7 @@ void func_8017FFA8(s32 param_1)
     case 5:
         break;
     }
-    if (((s32 (*)(s32))func_80178970)(param_1)) {
+    if (func_80178970(param_1)) {
         ((void (*)(s32))func_80178D18)(param_1);
         CAST_ALIAS(u16, param_1, 2) = 1;
         CAST_ALIAS(u16, param_1, 0x34) = 0;

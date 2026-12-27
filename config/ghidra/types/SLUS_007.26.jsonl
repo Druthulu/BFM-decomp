@@ -677,6 +677,7 @@
 {"k":"type","kind":"typedef","path":"/bfm/MB_8018562C","base":"/bfm/MATRIX"}
 {"k":"type","kind":"typedef","path":"/bfm/MB_80185764","base":"/bfm/MATRIX"}
 {"k":"type","kind":"typedef","path":"/bfm/MB_80185B04","base":"/bfm/MATRIX"}
+{"k":"type","kind":"typedef","path":"/bfm/MTX","base":"/bfm/MATRIX"}
 {"k":"type","kind":"typedef","path":"/bfm/MTX80180FE4","base":"/bfm/MATRIX"}
 {"k":"type","kind":"typedef","path":"/bfm/MTX_139C8","base":"/bfm/MATRIX"}
 {"k":"type","kind":"typedef","path":"/bfm/MTX_1A30","base":"/bfm/MATRIX"}
@@ -1408,6 +1409,7 @@
 {"k":"type","kind":"union","path":"/bfm/S8013A0A4__unk48","size":2,"packed":false,"fields":[{"len":2,"name":"u","type":"/bfm/u16","comment":null},{"len":2,"name":"s","type":"/bfm/s16","comment":null}]}
 {"k":"type","kind":"union","path":"/bfm/S8013A0A4__unk4A","size":2,"packed":false,"fields":[{"len":2,"name":"s","type":"/bfm/s16","comment":null},{"len":2,"name":"u","type":"/bfm/u16","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/S80190C84","base":"/bfm/S8012C658"}
+{"k":"type","kind":"typedef","path":"/bfm/S8_8017B8E8","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/S8_FF34","base":"/bfm/ElemK"}
 {"k":"type","kind":"struct","path":"/bfm/SC05_FBB0_Rec","size":12,"packed":false,"fields":[{"off":0,"len":2,"name":"f0","type":"/bfm/s16","comment":null},{"off":2,"len":1,"name":"f2","type":"/bfm/u8","comment":null},{"off":3,"len":1,"name":"f3","type":"/bfm/u8","comment":null},{"off":4,"len":2,"name":"f4","type":"/bfm/s16","comment":null},{"off":6,"len":2,"name":"f6","type":"/bfm/s16","comment":null},{"off":8,"len":2,"name":"f8","type":"/bfm/s16","comment":null},{"off":10,"len":2,"name":"fA","type":"/bfm/s16","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/SIn_8017E95C","base":"/bfm/SVECTOR"}
@@ -1427,6 +1429,7 @@
 {"k":"type","kind":"typedef","path":"/bfm/SV3x_80184B30_80184E54","base":"/bfm/Vec3s"}
 {"k":"type","kind":"typedef","path":"/bfm/SV3x_80184B30_801859D8","base":"/bfm/Vec3s"}
 {"k":"type","kind":"typedef","path":"/bfm/SV4R_801AAA6C","base":"/bfm/SVECTOR"}
+{"k":"type","kind":"typedef","path":"/bfm/SV4_8017B368","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/SV4_8017E2BC","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/SV4_L","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/SV4_L_8017C180","base":"/bfm/SVECTOR"}
@@ -3124,11 +3127,6 @@
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_80172CA0_2","base":"/bfm/Unkstruct_80126B58"}
 {"k":"type","kind":"struct","path":"/bfm/Unkstruct_80175AB8_2","size":32,"packed":false,"fields":[{"off":0,"len":24,"name":"unk0","type":"/bfm/SVECTOR[3]","comment":null},{"off":24,"len":4,"name":"unk18","type":"/bfm/u32","comment":null},{"off":28,"len":4,"name":"unk1C","type":"/bfm/Unkstruct_80175AB8_2__unk1C","comment":null}]}
 {"k":"type","kind":"union","path":"/bfm/Unkstruct_80175AB8_2__unk1C","size":4,"packed":false,"fields":[{"len":4,"name":"s","type":"/bfm/s32","comment":null},{"len":4,"name":"u","type":"/bfm/u32","comment":null}]}
-{"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017BA3C_2","base":"/bfm/Unkstruct_8017BB34"}
-{"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017BA3C_3","base":"/bfm/Unkstruct_8017BB34"}
-{"k":"type","kind":"struct","path":"/bfm/Unkstruct_8017BB34","size":16,"packed":false,"fields":[{"off":0,"len":8,"name":"unk0","type":"/bfm/SVECTOR","comment":"the pose position (struct_dispositions survivor row; T22.c42 j15:50)"},{"off":8,"len":2,"name":"unk8","type":"/bfm/u16","comment":null},{"off":10,"len":2,"name":"unkA","type":"/bfm/s16","comment":null},{"off":12,"len":2,"name":"unkC","type":"/bfm/s16","comment":null},{"off":14,"len":2,"name":"padE","type":"/bfm/u8[2]","comment":null}]}
-{"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017BB34_2","base":"/bfm/Unkstruct_8017BB34"}
-{"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017BB34_3","base":"/bfm/Unkstruct_8017BB34"}
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017BE9C_2","base":"/bfm/Unkstruct_8017FA5C"}
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017BE9C_3","base":"/bfm/Unkstruct_8017FA5C"}
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017BE9C_4","base":"/bfm/Unkstruct_8017FA5C"}
@@ -3834,7 +3832,6 @@
 {"k":"type","kind":"typedef","path":"/bfm/W_8018BCD4","base":"/bfm/PrimTag"}
 {"k":"type","kind":"typedef","path":"/bfm/W_S40_8018B238_80188478","base":"/bfm/PrimTag"}
 {"k":"type","kind":"typedef","path":"/bfm/W_S40_8018B238_80188778","base":"/bfm/PrimTag"}
-{"k":"type","kind":"struct","path":"/bfm/WalkOrder_80178D40","size":20,"packed":false,"fields":[{"off":0,"len":2,"name":"kind","type":"/bfm/s16","comment":"0 none, 1 turn to yaw, 2 walk ahead, 3 walk to target, 4 coast"},{"off":2,"len":2,"name":"timer","type":"/bfm/s16","comment":null},{"off":4,"len":2,"name":"yaw","type":"/bfm/s16","comment":null},{"off":6,"len":2,"name":"turnStep","type":"/bfm/s16","comment":null},{"off":8,"len":2,"name":"speed","type":"/bfm/s16","comment":null},{"off":10,"len":2,"name":"walk","type":"/bfm/s16","comment":null},{"off":12,"len":8,"name":"target","type":"/bfm/SVECTOR","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/Work_8017E550","base":"/bfm/Pair16"}
 {"k":"type","kind":"typedef","path":"/bfm/Work_8017E878","base":"/bfm/Pair16"}
 {"k":"type","kind":"typedef","path":"/bfm/XDV2","base":"/bfm/DVECTOR"}

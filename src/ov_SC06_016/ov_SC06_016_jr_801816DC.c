@@ -218,7 +218,7 @@ void func_80181B68(s32 arg0) {
     switch (*(u16 *)(s0 + 0x34)) {
     case 0:
         if (((Unkstruct_80126B58 *)a0)->unkC.i.hi.s >= 0x81) {
-            func_80178B18(s0, (s32)&D_80188AC4);
+            func_80178B18(s0, &D_80188AC4);
             *(u16 *)(s0 + 0x34) = *(u16 *)(s0 + 0x34) + 1;
         }
         return;
@@ -227,7 +227,7 @@ void func_80181B68(s32 arg0) {
         *(u16 *)(s0 + 0x34) = *(u16 *)(s0 + 0x34) + 1;
         /* fall through */
     case 2:
-        if (((s32 (*)(s32))func_80178970)(s0) == 0) {
+        if (func_80178970(s0) == 0) {
             return;
         }
         ((void (*)(s32))func_80178D18)(s0);
@@ -410,7 +410,7 @@ void func_801820E0(s32 a0) {
         ((Unkstruct_801202A0 *)a0)->unk34 = var + 1;
         break;
     case 1:
-        if (((s32 (*)(s32))func_80178970)(a0) != 0) {
+        if (func_80178970(a0) != 0) {
             ((void (*)(s32))func_80178D18)(a0);
             ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val = 0;
             ((Unkstruct_801202A0 *)a0)->unk34 = ((Unkstruct_801202A0 *)a0)->unk34 + 1;

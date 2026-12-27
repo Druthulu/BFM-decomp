@@ -932,7 +932,7 @@ void func_801A1E94(s32 a0)
     p->unk8.i.hi.s = -0x240;
     p->unkC.i.hi.s = 0x30;
     p->unkD4.fx = func_801A8528(p);
-    func_80178B18(p, (s32)&D_801AFCF8);
+    func_80178B18(p, &D_801AFCF8);
     p->unk1C = 0x60;
     p->extD.kSC07_004_801A2D78.unk100.s = 0xFF;
     p->unk84 = 0;
@@ -971,7 +971,7 @@ INCLUDE_RODATA("asm/md_SC07_004/nonmatchings/md_SC07_004", D_801A0168);
 
 /* 4-byte, alignment-1 rodata blob -> lwl/lwr + swl/swr block move */
 
-extern s32 func_80178970(s32 a0);
+extern int func_80178970(Unkstruct_801202A0 *);
 
 void func_801A1F3C(Unkstruct_801202A0 *s0)
 {
@@ -1100,7 +1100,7 @@ void func_801A2364(Unkstruct_801202A0 *a0)
 {
     s32 flag;
 
-    func_80178B18(a0, (s32)&D_801AFD8C);
+    func_80178B18(a0, &D_801AFD8C);
     flag = a0->unkD4.p;
     a0->unk1C = 0x20;
     D_801F8868 = 0;
@@ -1140,7 +1140,7 @@ void func_801A2364(Unkstruct_801202A0 *a0)
 /* --- declarations copied verbatim from this TU's own spellings ------------- */
 /* defined later in this TU — spellings copied from the definitions */
 /* not in this TU — card signatures */
-extern s32 func_80178970();
+extern int func_80178970(Unkstruct_801202A0 *);
 
 void func_801A2400(Unkstruct_801202A0 *arg0) {
     /* D_800AE620 at BLOCK scope exactly as func_801A3180 (:931): the file-scope

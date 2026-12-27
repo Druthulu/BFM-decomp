@@ -1,6 +1,6 @@
 /* guess_WorldToScreen — shared body (overlay slot 0x80128158, h_exact d63a10fa). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-s32 *guess_WorldToScreen(s32 *param_1, s32 param_2) {
+s32 *guess_WorldToScreen(s32 *param_1, SVECTOR *param_2) {
     extern u8 D_800AF648_b __asm__("guess_g_CameraWsMatrix"); // Names ledger: config/names.tsv guess_g_CameraWsMatrix
     s32 sxy, p, flag;
 

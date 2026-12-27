@@ -973,7 +973,7 @@ void func_8017DE1C(s32 a0) {
                 return;
             }
         }
-        func_80178B18(a0, (s32)D_80182F68);
+        func_80178B18(a0, D_80182F68);
         ((Unkstruct_801202A0 *)a0)->unk10A.h = 1;
         ((Unkstruct_801202A0 *)a0)->unk2 = 0xA;
     } else {

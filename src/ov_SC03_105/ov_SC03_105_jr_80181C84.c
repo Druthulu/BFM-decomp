@@ -2364,7 +2364,7 @@ void func_801861DC(void *a0)
 {
     if ((u32)guess_GetStoryProgress() < 0x258u) {
         *(u16 *)((s32)a0 + 2) = 2;
-        func_80178B18((s32)a0, (s32)D_8018EEB4);
+        func_80178B18(a0, D_8018EEB4);
     } else if (guess_GetPlayerControlScript() == 0) {
         *(u16 *)((s32)a0 + 2) = 10;
         func_8014704C(&guess_g_PlayerActor);

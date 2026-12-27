@@ -192,11 +192,11 @@ void func_80183D68(s32 a0) {
         case 0:
             if ((guess_TestGameFlag(0x8B) & 0xFF) == 0) {
                 func_801746DC();
-                func_80178B18(a0, (s32)D_8018EBE8);
+                func_80178B18(a0, D_8018EBE8);
                 ((Unkstruct_801202A0 *)a0)->unk34 = 2;
             } else {
                 func_801746DC();
-                func_80178B18(a0, (s32)D_8018EBF8);
+                func_80178B18(a0, D_8018EBF8);
                 ((Unkstruct_801202A0 *)a0)->unk34 = ((Unkstruct_801202A0 *)a0)->unk34 + 1;
             }
             break;
@@ -389,7 +389,7 @@ void func_801844A8(void *param_1)
     guess_FreeActorDuringSpawn(param_1);
     return;
 success:
-    func_80178B18((s32)param_1, (s32)D_8018EC98);
+    func_80178B18(param_1, D_8018EC98);
     CAST_SIGN(u16, s0, 2) += 1;
 }
 

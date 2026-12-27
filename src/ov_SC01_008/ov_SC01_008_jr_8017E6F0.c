@@ -699,7 +699,7 @@ void func_8017F470(s32 a0)
     goto end;
 
 case1:
-    func_80178CBC(a0, (s32)D_8019F234);
+    func_80178CBC(a0, D_8019F234);
     result = ((Unkstruct_801202A0 *)a0)->unk2 + 1;
     goto store;
 
@@ -714,12 +714,12 @@ case2:
         }
         func_800291A0(0xDF, mode & 0xFF);
     }
-    func_80178CBC(a0, (s32)D_8019F264);
+    func_80178CBC(a0, D_8019F264);
     result = 4;
     goto store;
 
 case3:
-    func_80178CBC(a0, (s32)D_8019F284);
+    func_80178CBC(a0, D_8019F284);
     result = 5;
 
 store:
@@ -733,11 +733,11 @@ void func_8017F560(s32 a0)
 
     if (func_801789AC(a0) != 0) {
         if (*(s16 *)(a0 + 0x10A) == 0) {
-            func_80178CBC(a0, (s32)&D_8019F2A4);
+            func_80178CBC(a0, &D_8019F2A4);
             *(s16 *)(a0 + 2) = 2;
         } else {
             func_8017D440(2, 2);
-            func_80178CBC(a0, (s32)&D_8019F23C);
+            func_80178CBC(a0, &D_8019F23C);
         }
     }
 }
@@ -746,7 +746,7 @@ void func_8017F5D4(s32 a0)
 {
 
     if (func_801789AC(a0) != 0) {
-        func_80178CBC(a0, (s32)&D_8019F2A4);
+        func_80178CBC(a0, &D_8019F2A4);
         *(s16 *)(a0 + 0x2) = 2;
     }
 }

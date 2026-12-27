@@ -166,7 +166,7 @@ void func_801A04D4(s32 arg0) {
     Unkstruct_801202A0 *s0 = arg0;
 
     if (guess_GetPlayerControlScript() == 0) {
-        func_80178B18((s32)s0, (s32)&D_801A698C);
+        func_80178B18(s0, &D_801A698C);
         s0->unk2 = 2;
         s0->unk34 = 0;
         s0->unk1C = 0;
@@ -181,7 +181,7 @@ void func_801A0524(Unkstruct_801202A0 *a0) {
     s32 *p;
 
     s0 = (s32)a0;
-    if (func_801789AC() == 1) {
+    if (func_801789AC(a0) == 1) {
         func_80178D18(s0);
         func_8017BF08((void *)((u8 *)s0 + 0x76), (void *)((s32)s0->unk78), 0xA, 0x120);
         s0->unk2 = 3;
@@ -1242,7 +1242,7 @@ void func_801A1F38(s32 arg0) {
 
     { RenderHead **q = &s0->unk20.h; D_801A696C = (*q)->unk10.w.unk12.u & 0xFFF; }
 
-    func_80178B18((s32)s0, (s32)&D_801A6AE4);
+    func_80178B18(s0, &D_801A6AE4);
 
     s0->unk2 = 0x18;
     s0->unk34 = 0;

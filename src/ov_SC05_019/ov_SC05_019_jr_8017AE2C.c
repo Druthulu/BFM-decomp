@@ -13,19 +13,16 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
-#include "../shared/ov/func_8017AE2C__4b146efb.h"
+#include "../shared/ov/func_8017AE2C.h"
 
 // @class: plumbing
 // @unstuck(P36): none — MATCH
 
 
-#include "../shared/ov/func_8017B0E4__af5363b2.h"
+#include "../shared/ov/func_8017B0E4.h"
 
-extern u16 engData_801A56F4;
-extern u16 engData_801A56F6;
-extern u16 engData_801A56F8;
 
-#include "../shared/ov/func_8017B1D8__5e0dca10.h"
+#include "../shared/ov/func_8017B1D8.h"
 
 
 // @class: regalloc-order — simplified sibling of matched func_8017B614.
@@ -35,7 +32,7 @@ extern u16 engData_801A56F8;
 // $16 pin + in-place re-tie keeps param_2 in $a1 until the >=0xB branch, then $s0 for loads.
 
 
-#include "../shared/ov/func_8017B238__de082e57.h"
+#include "../shared/ov/func_8017B238.h"
 
 
 
@@ -47,13 +44,13 @@ extern u16 engData_801A56F8;
 
 
 
-#include "../shared/ov/func_8017B368__baab5d39.h"
+#include "../shared/ov/func_8017B368.h"
 
 
 
 
 
-#include "../shared/ov/func_8017B490__b7e0e84d.h"
+#include "../shared/ov/func_8017B490.h"
 
 
 // @class: regalloc-order + T1 memcpy-builtin→call re-crack
@@ -66,7 +63,7 @@ extern u16 engData_801A56F8;
 
 
 
-#include "../shared/ov/func_8017B614__2d7795bc.h"
+#include "../shared/ov/func_8017B614.h"
 
 
 
@@ -76,9 +73,8 @@ extern u16 engData_801A56F8;
 
 extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_StoredViewPointX
 
-extern u8 D_8012694C;
 
-#include "../shared/ov/func_8017B7A8__ce4e45fe.h"
+#include "../shared/ov/func_8017B7A8.h"
 
 #include "../shared/ov/func_8017B824.h"
 
@@ -101,7 +97,7 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 
 
 
-#include "../shared/ov/func_8017B8E8__4c4ff515.h"
+#include "../shared/ov/func_8017B8E8.h"
 
 
 
@@ -109,15 +105,11 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 // @class: struct
 // @unstuck(P36): none — MATCH (63 ins)
 
-extern u16 engData_801A56F4;
-extern u16 engData_801A56F6;
-extern u16 engData_801A56F8;
 
 extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_StoredViewPointX
 
-extern u8  D_8012694C;
 
-#include "../shared/ov/func_8017B940__1c4da687.h"
+#include "../shared/ov/func_8017B940.h"
 
 
 
@@ -130,7 +122,7 @@ extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* PSX MATRIX_L48: 3x3 short rotation + pad + 3 long translation (offset 0x14) */
 
-#include "../shared/ov/func_8017BA3C__51c4b47c.h"
+#include "../shared/ov/func_8017BA3C.h"
 
 
 // @class: struct
@@ -140,7 +132,7 @@ extern void RotTransSV(void *a0, void *a1, void *a2);
 
 
 
-#include "../shared/ov/func_8017BB34__09e14634.h"
+#include "../shared/ov/func_8017BB34.h"
 
 
 
@@ -148,9 +140,8 @@ extern void RotTransSV(void *a0, void *a1, void *a2);
 // @class: regalloc-order
 // @unstuck(P36): pending self-check — register order param=$s2 counter=$s1 ptr=$s0
 
-extern void (*engData_801A56BC[10])(int);
 
-#include "../shared/ov/func_8017BC38__6ac69b9e.h"
+#include "../shared/ov/func_8017BC38.h"
 
 
 
@@ -158,7 +149,7 @@ extern void (*engData_801A56BC[10])(int);
 // @class: plumbing
 // @unstuck(P36): none — MATCH (expected); short-typed global increment + signed compare, store-2 on overflow
 
-#include "../shared/ov/func_8017BCA0__62e61bf8.h"
+#include "../shared/ov/func_8017BCA0.h"
 
 
 
@@ -166,7 +157,7 @@ extern void (*engData_801A56BC[10])(int);
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected (simple short-increment + guarded call)
 
-#include "../shared/ov/func_8017BCF4__4979313f.h"
+#include "../shared/ov/func_8017BCF4.h"
 
 
 
@@ -174,11 +165,10 @@ extern void (*engData_801A56BC[10])(int);
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (branch-polarity invert: fn-ptr non-zero call is the fall-through arm)
 
-extern void (*engData_801A56B8)(void);
 
 extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_StoredViewPointX
 
-#include "../shared/ov/func_8017BD50__46531362.h"
+#include "../shared/ov/func_8017BD50.h"
 
 #define SHARED_FN func_8017BE60
 #define SHARED_SLOT D_80182C58

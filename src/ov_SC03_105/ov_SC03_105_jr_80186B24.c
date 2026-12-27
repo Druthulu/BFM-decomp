@@ -91,7 +91,7 @@ void func_80186D54(s32 param_1)
     s32 *iVar2;
 
     iVar2 = *(s32 **)(param_1 + 0xCC);
-    func_80178B18(param_1, (s32)&D_8018F04C);
+    func_80178B18(param_1, &D_8018F04C);
     ((Unkstruct_801202A0 *)param_1)->unk2 = 9;
     ((Unkstruct_801202A0 *)param_1)->unk34 = 0;
     iVar1 = *(s32 **)((s32)iVar2 + 0x20);

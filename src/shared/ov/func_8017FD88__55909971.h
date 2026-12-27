@@ -1,7 +1,7 @@
 /* func_8017FD88 — shared body (overlay slot 0x80128158, h_exact 55909971). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8017FD88(Unkstruct_801202A0 *arg0) {
-    if (func_801789AC((s32)arg0) != 0) {
+    if (func_801789AC(arg0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)arg0);
         arg0->unk2 = 0xB;
         arg0->unk34 = 0;

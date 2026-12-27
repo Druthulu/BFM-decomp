@@ -10,18 +10,18 @@ void func_801EA8C0(Unkstruct_801202A0 *param_1) {
 
     switch (param_1->unk34) {
     case 0: {
-        s32 v0 = func_801789AC((s32)param_1);
+        s32 v0 = func_801789AC(param_1);
         switch (v0) {
         case 1:
             param_1->unk34 = 2;
             func_80186460(4);
             break;
         case 2:
-            func_80178CBC((s32)param_1, (s32)&D_801EBD00);
+            func_80178CBC(param_1, &D_801EBD00);
             param_1->unk34 = 0;
             break;
         case 3:
-            func_80178CBC((s32)param_1, (s32)&D_801EBD18);
+            func_80178CBC(param_1, &D_801EBD18);
             param_1->unk34 = 3;
             break;
         }
@@ -34,12 +34,12 @@ void func_801EA8C0(Unkstruct_801202A0 *param_1) {
             func_801E7DA4();
             param_1->unk34 = 4;
         } else {
-            func_80178CBC((s32)param_1, (s32)&D_801EBC94);
+            func_80178CBC(param_1, &D_801EBC94);
             param_1->unk34 = 0;
         }
         break;
     case 3:
-        if (func_801789AC((s32)param_1) != 0) {
+        if (func_801789AC(param_1) != 0) {
             func_80174438((s32)D_80126B10);
             param_1->unk34 = 1;
         }
@@ -181,7 +181,7 @@ void func_801EAD2C(Unkstruct_801202A0 *a0) {
         guess_StartActorSequence((s32)a0, (s32)&D_801B9A50);
         guess_SetObjectPosAndYaw((s32)a0, (s32)&D_801EBC04);
         a0->unk34 = 0;
-        func_80178B18((s32)a0, (s32)&D_801EBC34);
+        func_80178B18(a0, &D_801EBC34);
     }
 }
 

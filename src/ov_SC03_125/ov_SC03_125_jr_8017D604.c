@@ -19,7 +19,7 @@ extern u16 D_801270C0;
 extern int func_800D0F8C(int a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 /* func_8017D604 — ov_SC01_000_after — TMD-style model renderer (952 ins, jr-function).
  * Outer loop: per-part bbox -> RTPT/RTPS projection -> g.otz + screen cull.
@@ -681,7 +681,7 @@ void func_8017EE2C(void) {
 void func_8017EE5C(void *a0) {
     if ((D_80126B9C & 0x8000000) != 0) {
         ((Unkstruct_801202A0 *)a0)->unk2 = 2;
-        func_80178B18((s32)a0, (s32)&D_80187CE4);
+        func_80178B18(a0, &D_80187CE4);
     }
 }
 
@@ -745,7 +745,7 @@ s32 a0;
         }
         break;
     case 1:
-        if (((s32 (*)(s32))func_80178970)(a0) != 0) {
+        if (func_80178970(a0) != 0) {
             ((void (*)(s32))func_80178D18)(a0);
             ((Unkstruct_801202A0 *)a0)->unk34 = ((Unkstruct_801202A0 *)a0)->unk34 + 1;
         }
@@ -787,11 +787,11 @@ void *a0;
     case 0:
         if ((D_80126B9C & 0x8000000) != 0) {
             ((Unkstruct_801202A0 *)a0)->unk34 = 1;
-            func_80178B18((s32)a0, (s32)&D_80187FB8);
+            func_80178B18(a0, &D_80187FB8);
         }
         break;
     case 1:
-        if (((s32 (*)(s32))func_80178970)((s32)a0) != 0) {
+        if (func_80178970(a0) != 0) {
             ((void (*)(s32))func_80178D18)((s32)a0);
             guess_SetGameFlag(0xF4, 1);
             guess_FreeActor(a0);
@@ -941,10 +941,10 @@ void func_8017F62C(void *arg0) {
     guess_SetObjectPosAndYaw((s32)arg0, (s32)&D_80188030);
     guess_ShowObjectModel((s32)arg0);
     ((void (*)(s32 *, s32))guess_StartActorSequence)((s32 *)arg0, (s32)&D_801BBFF8);
-    ((void (*)(s32 *, s32))func_80178CBC)((s32 *)arg0, (s32)&D_80188084);
+    func_80178CBC(arg0, &D_80188084);
 }
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 #define SHARED_FN func_8017F68C
 #include "../shared/ov/cls_cb7f2447f20c.h"
@@ -979,7 +979,7 @@ void func_8017F740(void *arg0) {
 }
 
 void func_8017F780(void *a0) {
-    if (func_80178970() != 0) {
+    if (func_80178970(a0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)a0);
         ((Unkstruct_801202A0 *)a0)->unk2 = 2;
         guess_StartActorSequence((s32)a0, (s32)&D_801BB7A8);
@@ -1619,7 +1619,7 @@ void *arg0;
     } else {
         a1 = (s32)&D_80188420;
     }
-    func_80178CBC((s32)arg0, a1);
+    func_80178CBC(arg0, a1);
     ((Unkstruct_801202A0 *)arg0)->unk2 += 1;
 }
 
@@ -1627,7 +1627,7 @@ void *arg0;
 #include "../shared/ov/cls_af195cefe97a.h"
 #undef SHARED_FN
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 #define SHARED_FN func_80180E98
 #include "../shared/ov/cls_15340afa69be.h"
@@ -1983,7 +1983,7 @@ s32 aF801848DC(Unkstruct_801202A0 *a0) __asm__("func_8018170C");
 s32 func_80181790(s32 a0) {
     extern s32 aD_801C43B0[] __asm__("engData_801A5788"); /* one-word view without a struct cast (T18.c20, was E4) */
 
-    extern s32 engData_801A5788;
+
     u8 *p;
     s32 s0;
     s32 t;
@@ -2452,7 +2452,7 @@ void func_80182494(void *a0) {
         ((Unkstruct_801202A0 *)a0)->unk34 = 2;
         break;
     case 2:
-        if (((s32 (*)(s32))func_80178970)((s32)a0) != 0) {
+        if (func_80178970(a0) != 0) {
             ((void (*)(s32))func_80178D18)((s32)a0);
             ((Unkstruct_801202A0 *)a0)->unk34 = 0;
         }
@@ -2657,7 +2657,7 @@ s32 func_80182A10(s32 a0) {
     }
 }
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 void *func_80182A9C(void *a0) {
     if (currentLocationId == 0x3069) {

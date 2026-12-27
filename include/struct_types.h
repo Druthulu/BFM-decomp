@@ -2901,7 +2901,7 @@ typedef struct {
         s32 w;
         void *p;
         s16 h[2];
-        u16 uh[2]; SVECTOR *v;
+        u16 uh[2]; SVECTOR *v; s32 (*test)(Unkstruct_801202A0 *); void (*call)(Unkstruct_801202A0 *); void (*done)(void); /* functions the script names */
     } a;
 } Cmd_80178D40;
 
@@ -3099,7 +3099,6 @@ typedef Unkstruct_800B5BD8 Unkstruct_8017C004_3; /* size = 0x30 */
 
 typedef Unkstruct_801202A0 Unkstruct_801831C8; /* size = 0x100 */
 
-typedef Unkstruct_8017BB34 Unkstruct_8017BA3C_2; /* size = 0x10 */
 
 typedef struct Unkstruct_801AE734 {
     /* Unkstruct_ae0e4ff1: P3.40 T3 band rank 1002; 17 TNC sites in 3 bodies; struct map 17 sites; restruct.py --decide-band */
@@ -3118,7 +3117,6 @@ typedef struct Unkstruct_801AE734 {
 
 
 
-typedef Unkstruct_8017BB34 Unkstruct_8017BB34_2; /* size = 0x10 */
 
 
 typedef Unkstruct_801202A0 Unkstruct_8017F2A0; /* size = 0x10c */
@@ -3287,7 +3285,6 @@ typedef struct { u32 id, flags; u32 clutLen; RECT clutRect; Blk32u clut; u32 ima
 typedef struct { Blk32u clut; u32 imageLen; RECT imageRect; Blk128u image; SaveIconTim frame1; SaveIconTim frame2; } SaveIcon_80063AEC; /* D_80063AEC: the memory-card icon, three TIM files; the symbol stands at the first one's CLUT, 0x14 into the file at 0x80063AD8 (T22.c90) */
 
 
-typedef Unkstruct_8017BB34 Unkstruct_8017BB34_3; /* size = 0x10 */
 
 
 
@@ -4287,7 +4284,6 @@ typedef struct {
     /* 0x0006 */ u16 unk6;
 } Unkstruct_801813F8; /* size = 0x8 */
 
-typedef Unkstruct_8017BB34 Unkstruct_8017BA3C_3; /* size = 0x10 */
 
 
 

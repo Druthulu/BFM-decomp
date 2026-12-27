@@ -289,7 +289,7 @@ void func_8017D588(void *a0) {
 
     if (!((func_800149E0(0) & 0x840) && func_800CF8B4())) {
         if (guess_TestGameFlag(0x125) & 0xFF) {
-            ((s32 (*)(s32, s32))func_8017B368)((s32)a0, (s32)&D_8018492C);
+            func_8017B368(a0, &D_8018492C);
         }
         if (guess_TestGameFlag(0x126) & 0xFF) {
             guess_SetGameFlag(0x126, 0);
@@ -308,7 +308,7 @@ void func_8017D588(void *a0) {
             guess_SetGameFlag(0x133, 0);
             ((void (*)(s32, s32))guess_StartActorSequence)(((Unkstruct_801202A0 *)a0)->unkD4.val, &D_8018458C);
         }
-        if (func_801789AC((s32)a0)) {
+        if (func_801789AC(a0)) {
             ((void (*)(void *))func_80178D18)(a0);
         } else {
             return;
@@ -1080,7 +1080,7 @@ void func_8017EE78(void *a0) {
         guess_SetGameFlag(0x130, 0);
         guess_SetGameFlag(0x131, 0);
         guess_SetGameFlag(0x133, 0);
-        func_80178B18((s32)a0, (s32)&D_80184A0C);
+        func_80178B18(a0, &D_80184A0C);
         ((Unkstruct_801202A0 *)a0)->unk2 = ((Unkstruct_801202A0 *)a0)->unk2 + 1;
     }
 }

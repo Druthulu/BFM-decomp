@@ -2661,7 +2661,7 @@ void func_801834E8(void *a0)
             D_801AB73C[((Unkstruct_801202A0 *)a0)->unk70][0];
 
         if (((Unkstruct_801202A0 *)a0)->unk64->extD.kSC02_027_8018339C.unk100 == 0) {
-            func_80178B18((s32)a0, (s32)&D_801AB758);
+            func_80178B18(a0, &D_801AB758);
             ((Unkstruct_801202A0 *)a0)->unkFE.h = 1;
             *(s16 *)((s32)((Unkstruct_801202A0 *)a0)->unk64 + 0xFE) = 2;
             func_80183658(a0);
@@ -2765,7 +2765,7 @@ L801837DC:
 
 L8018382C:
     ((Unkstruct_801202A0 *)a0)->unk34 = ((Unkstruct_801202A0 *)a0)->unk34 + 1;
-    func_80178B18((s32)a0, (s32)&D_801AB760);
+    func_80178B18(a0, &D_801AB760);
     return;
 
 L8018384C:
@@ -2775,7 +2775,7 @@ L8018384C:
      * pointer.  Same resolution already banked in the sibling overlay
      * (src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c:4104/4107, func_8017D058):
      * keep the TU's declaration and cast AT THE USE (law 4 / §181.4). */
-    if (((s32 (*)(s32))func_80178970)((s32)a0) == 0) {
+    if (func_80178970(a0) == 0) {
         return;
     }
     ((void (*)(s32))func_80178D18)((s32)a0);

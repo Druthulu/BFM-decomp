@@ -290,15 +290,15 @@ void func_8017D518(void *a0)
         ent = ((Unkstruct_801202A0 *)a0)->unkCC.val;
         if ((u8)guess_TestGameFlag(0x125) != 0) {
             guess_SetGameFlag(0x125, 0);
-            ((void (*)(s32, void *))func_8017B368)(((Unkstruct_801202A0 *)a0)->unkCC.val, D_801830F0);
+            func_8017B368(((Unkstruct_801202A0 *)a0)->unkCC.val, D_801830F0);
         }
         if ((u8)guess_TestGameFlag(0x126) != 0) {
             guess_SetGameFlag(0x126, 0);
-            ((void (*)(s32, void *))func_8017B368)(((Unkstruct_801202A0 *)a0)->unkCC.val, D_80183110);
+            func_8017B368(((Unkstruct_801202A0 *)a0)->unkCC.val, D_80183110);
         }
         if ((u8)guess_TestGameFlag(0x127) != 0) {
             guess_SetGameFlag(0x127, 0);
-            ((void (*)(s32, void *))func_8017B490)(((Unkstruct_801202A0 *)a0)->unkCC.val, D_80183120);
+            func_8017B490(((Unkstruct_801202A0 *)a0)->unkCC.val, D_80183120);
         }
         if ((u8)guess_TestGameFlag(0x128) != 0) {
             guess_SetGameFlag(0x128, 0);
@@ -359,7 +359,7 @@ void func_8017D814(void *param_1)
         guess_SetGameFlag(0x12B, 0);
         guess_SetGameFlag(0x12C, 0);
         guess_SetGameFlag(0x130, 0);
-        func_80178B18((s32)param_1, (s32)D_80183140);
+        func_80178B18(param_1, D_80183140);
         ((Unkstruct_801202A0 *)param_1)->unk2 += 1;
     }
 }

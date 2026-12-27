@@ -1089,20 +1089,20 @@ void func_8017E498(s32 a0) {
         if (func_8012BE54(a0) < 0x1900) {
             if ((u32)(*mode - 2) >= 2) {
                 if ((guess_TestGameFlag(0x8C) & 0xFF) == 0) {
-                    func_80178B18(a0, (s32)D_8018865C);
+                    func_80178B18(a0, D_8018865C);
                     /* LOAD-BEARING (§5a cross-jump barrier, zero bytes): without it
                        jump2 tail-merges the two identical [set $a0][jal] arms into one
                        shared call site and the function comes out 2 instructions short. */
                     ((Unkstruct_801202A0 *)a0)->unk34 += 1;
                 } else {
-                    func_80178B18(a0, (s32)D_8018866C);
+                    func_80178B18(a0, D_8018866C);
                     ((Unkstruct_801202A0 *)a0)->unk34 += 1;
                 }
             }
         }
         break;
     case 1:
-        if (((s32 (*)(s32))func_80178970)(a0) != 0) {
+        if (func_80178970(a0) != 0) {
             ((void (*)(s32))func_80178D18)(a0);
             ((Unkstruct_801202A0 *)a0)->unk34 = 3;
             if ((guess_TestGameFlag(0x8C) & 0xFF) == 0) {

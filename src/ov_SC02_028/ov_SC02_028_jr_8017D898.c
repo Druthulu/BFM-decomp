@@ -1576,7 +1576,7 @@ void func_801815F0(void *a0)
             D_801A4DD8[((Unkstruct_801202A0 *)a0)->unk70][0];
 
         if (((Unkstruct_801202A0 *)*(s32 *)((s32)a0 + 0x64))->extD.kSC02_027_8018339C.unk100 == 0) {
-            ((s32 (*)(s32, s32))func_80178B18)((s32)a0, (s32)&D_801A4DF4);
+            func_80178B18(a0, &D_801A4DF4);
             ((Unkstruct_801202A0 *)a0)->unkFE.h = 1;
             ((Unkstruct_801202A0 *)*(s32 *)((s32)a0 + 0x64))->unkFE.h = 2;
             func_80181760(a0);
@@ -1680,7 +1680,7 @@ L801837DC:
 
 L8018382C:
     ((Unkstruct_801202A0 *)a0)->unk34 = ((Unkstruct_801202A0 *)a0)->unk34 + 1;
-    ((s32 (*)(s32, s32))func_80178B18)((s32)a0, (s32)&D_801A4DFC);
+    func_80178B18(a0, &D_801A4DFC);
     return;
 
 L8018384C:
@@ -1690,7 +1690,7 @@ L8018384C:
      * pointer.  Same resolution already banked in the sibling overlay
      * (src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c:4104/4107, func_8017D058):
      * keep the TU's declaration and cast AT THE USE (law 4 / §181.4). */
-    if (((s32 (*)(s32))func_80178970)((s32)a0) == 0) {
+    if (func_80178970(a0) == 0) {
         return;
     }
     ((void (*)(s32))func_80178D18)((s32)a0);
@@ -2054,7 +2054,7 @@ void func_80182194(s32 a0) {
 #undef SHARED_FN
 
 void func_80182294(void *arg0) {
-    func_80178B18((s32)arg0, (s32)&D_801A4E88);
+    func_80178B18(arg0, &D_801A4E88);
     ((void (*)(s32, s32))func_8012AD44)((s32)arg0, 0x5);
 }
 
@@ -2089,7 +2089,7 @@ void func_80182340(void *arg0)
     func_80183A0C(s0 + 4);
     ((Unkstruct_801202A0 *)s0)->unkFC.h = 0;
     ((Unkstruct_801202A0 *)s0)->unk1C = 0x40;
-    func_80178B18(s0, (s32)&D_801A4E80);
+    func_80178B18(s0, &D_801A4E80);
     func_8012AD44((s32 *)s0, 2);
     guess_RequestSound(0x700, 0);
 }
@@ -2262,7 +2262,7 @@ void func_80182794(void *a0) {
 }
 
 void func_801828A0(void *a0) {
-    if (((s32 (*)(s32))func_80178970)((s32)a0) != 0) {
+    if (func_80178970(a0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)a0);
         func_801822D0(a0);
     }
@@ -2396,7 +2396,7 @@ void func_80182C14(void *arg0) {
     s32 *base = &D_801A4F90;
     s32 v = (u32)((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u | ((s32)CAST_SIGN(s16, (s32)arg0, 0xE) << 16);
     *base = v;
-    func_80178B18((s32)arg0, (s32)base - 4);
+    func_80178B18(arg0, (s32)base - 4);
     ((void (*)(s32, s32))func_8012AD44)((s32)arg0, 0x2);
 }
 
@@ -2492,7 +2492,7 @@ void func_800D1724(s32);
 void func_80182F88(s32 param) {
     s32 local;
 
-    if (((s32 (*)(s32))func_80178970)(param) != 0) {
+    if (func_80178970(param) != 0) {
         ((void (*)(s32))func_80178D18)(param);
         local = ((Unkstruct_801202A0 *)param)->blkDC.f.unkDC.val;
         func_800D1724(local);

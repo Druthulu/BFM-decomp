@@ -333,7 +333,7 @@ extern void func_8014CBD8(void);
 extern void func_8016AA50(Unkstruct_801202A0 *, s32);
 extern void func_8016B3F4(void *);
 extern s32 func_8017267C(s32 *);
-extern void func_80178B18(Unkstruct_801202A0 *, s32);
+extern void func_80178B18(Unkstruct_801202A0 *, Cmd_80178D40 *);
 extern void func_80178D18(s32);
 extern void func_8017BF08(void *, void *, s32, s32);
 extern void func_8017C068(void);

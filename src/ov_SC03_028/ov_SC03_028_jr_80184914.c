@@ -59,7 +59,7 @@ void func_80184914(void *a0) {
     }
     ((Unkstruct_801202A0 *)a0)->unkF8.val = 0;
 tail:
-    if (func_801789AC((s32)a0) != 0) {
+    if (func_801789AC(a0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)a0);
         ((Unkstruct_801202A0 *)a0)->unk2 = ((Unkstruct_801202A0 *)a0)->unk2 - 1;
     }

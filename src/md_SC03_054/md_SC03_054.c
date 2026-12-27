@@ -12,31 +12,31 @@ void func_801EF558(Unkstruct_801202A0 *param_1) {
     v0 = guess_GetStoryProgress();
     if (v0 < 0x28) {
         guess_RequestSound(0x12, 0);
-        func_80178CBC((s32)param_1, (s32)&D_801F10C0);
+        func_80178CBC(param_1, &D_801F10C0);
         func_80029514(0x28);
         guess_SetGameFlag(0xE3, 1);
         param_1->unk34 = 0;
     } else if (v0 < 0x32) {
         guess_RequestSound(0x12, 0);
-        func_80178CBC((s32)param_1, (s32)&D_801F10E0);
+        func_80178CBC(param_1, &D_801F10E0);
         param_1->unk34 = 1;
     } else if ((u8)guess_TestGameFlag(0xE4) != 0) {
         guess_RequestSound(0x12, 0);
-        func_80178CBC((s32)param_1, (s32)&D_801F10F8);
+        func_80178CBC(param_1, &D_801F10F8);
         param_1->unk34 = 5;
     } else if (v0 < 0x3C) {
         guess_RequestSound(0x12, 0);
-        func_80178CBC((s32)param_1, (s32)&D_801F1118);
+        func_80178CBC(param_1, &D_801F1118);
         param_1->unk34 = 2;
     } else if (v0 < 0x46) {
         if (func_8018766C(0, 5) != 0) {
             guess_RequestSound(0x12, 0);
-            func_80178CBC((s32)param_1, (s32)&D_801F1158);
+            func_80178CBC(param_1, &D_801F1158);
             func_800D0F4C(0x4D);
             param_1->unk34 = step;
         } else {
             guess_RequestSound(0x12, 0);
-            func_80178CBC((s32)param_1, (s32)&D_801F1138);
+            func_80178CBC(param_1, &D_801F1138);
             param_1->unk34 = 2;
         }
     }
@@ -66,18 +66,18 @@ void func_801EF6D8(Unkstruct_801202A0 *a0) {
             u0 = func_800D0F8C(0x4C);
             if (t0) {
                 if (u0) {
-                    func_80178CBC(a0, (s32)&D_801F1300);
+                    func_80178CBC(a0, &D_801F1300);
                     a0->unk34 = 3;
                 } else {
-                    func_80178CBC(a0, (s32)&D_801F12E0);
+                    func_80178CBC(a0, &D_801F12E0);
                     a0->unk34 = 2;
                 }
             } else {
                 if (u0) {
-                    func_80178CBC(a0, (s32)&D_801F12C0);
+                    func_80178CBC(a0, &D_801F12C0);
                     a0->unk34 = 2;
                 } else {
-                    func_80178CBC(a0, (s32)&D_801F12A8);
+                    func_80178CBC(a0, &D_801F12A8);
                     a0->unk34 = 2;
                 }
             }
@@ -93,18 +93,18 @@ void func_801EF6D8(Unkstruct_801202A0 *a0) {
             u1 = func_800D0F8C(0x4C);
             if (t1) {
                 if (u1) {
-                    func_80178CBC(a0, (s32)&D_801F1300);
+                    func_80178CBC(a0, &D_801F1300);
                     a0->unk34 = 3;
                 } else {
-                    func_80178CBC(a0, (s32)&D_801F12E0);
+                    func_80178CBC(a0, &D_801F12E0);
                     a0->unk34 = 2;
                 }
             } else {
                 if (u1) {
-                    func_80178CBC(a0, (s32)&D_801F12C0);
+                    func_80178CBC(a0, &D_801F12C0);
                     a0->unk34 = 2;
                 } else {
-                    func_80178CBC(a0, (s32)&D_801F12A8);
+                    func_80178CBC(a0, &D_801F12A8);
                     a0->unk34 = 2;
                 }
             }
@@ -121,10 +121,10 @@ void func_801EF6D8(Unkstruct_801202A0 *a0) {
         t3 = func_801789AC(a0);
         if (t3) {
             if (t3 == 2) {
-                func_80178CBC(a0, (s32)&D_801F1310);
+                func_80178CBC(a0, &D_801F1310);
                 a0->unk34 = 2;
             } else {
-                func_80178CBC(a0, (s32)&D_801F1338);
+                func_80178CBC(a0, &D_801F1338);
                 a0->unk34 = 5;
                 if (func_800D0F8C(0xD)) {
                     t3b = 0xD;
@@ -150,13 +150,13 @@ void func_801EF6D8(Unkstruct_801202A0 *a0) {
                 func_80029514(0x32);
                 guess_SetGameFlag(0xE4, 1);
                 guess_SetGameFlag(0xE5, 0);
-                func_80178CBC(a0, (s32)&D_801F13C8);
+                func_80178CBC(a0, &D_801F13C8);
                 a0->unk34 = 2;
             } else {
                 func_80029514(0x32);
                 guess_SetGameFlag(0xE4, 0);
                 guess_SetGameFlag(0xE5, 1);
-                func_80178CBC(a0, (s32)&D_801F13F8);
+                func_80178CBC(a0, &D_801F13F8);
                 a0->unk34 = 2;
             }
         }
@@ -232,7 +232,7 @@ void func_801EF6D8(Unkstruct_801202A0 *a0) {
             break;
         }
         if (D_801F1480 == 3) {
-            func_80178CBC(a0, (s32)&D_801F11D0);
+            func_80178CBC(a0, &D_801F11D0);
             a0->unk34 = 8;
         }
         break;

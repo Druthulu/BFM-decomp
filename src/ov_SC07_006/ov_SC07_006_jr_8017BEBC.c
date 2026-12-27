@@ -1360,12 +1360,12 @@ void func_80183374(s32 a0)
     if (((Unkstruct_801202A0 *)a0)->unk34 != 0) {
         CAST_WIDTH(s32, a0, 0x8) = (CAST_SIGN(s16, a0, 0x8A) << 16) + (rsin(((Unkstruct_801202A0 *)a0)->extD.kSC07_006_80189098.unk104) << 7);
         CAST_SIGN(u16, a0, 0x104) += 0x40;
-        ((s32 (*)(s32))func_80178970)(a0);
+        func_80178970(a0);
     }
     switch (((Unkstruct_801202A0 *)a0)->unk34) {
     case 0:
         if (--((Unkstruct_801202A0 *)a0)->unk1C == 0) {
-            func_80178B18(a0, (s32)D_8018E7A0);
+            func_80178B18(a0, D_8018E7A0);
             guess_StartActorSequence(a0, D_801F2608);
             ((Unkstruct_801202A0 *)a0)->unk98 = 0;
             ((Unkstruct_801202A0 *)a0)->unk34 = 1;

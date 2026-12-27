@@ -664,7 +664,7 @@ void func_8017E56C(s32 a0) {
     s32 v0;
     s32 p;
 
-    func_80178970();
+    func_80178970(a0);
 
     if (CAST_SIGN(s16, a0, 0x108) < 0x10) {
         if (((Unkstruct_801202A0 *)a0)->unkFE.h != 0) {
@@ -870,7 +870,7 @@ void func_8017EA8C(s32 a0) {
     u16 v;
     s32 sp10[3];
 
-    func_80178970();
+    func_80178970(a0);
 
     v = CAST_WIDTH(u16, a0, 0x5E);
     if ((v == 0x9) | (v == 0x11)) {
@@ -904,7 +904,7 @@ void func_8017EB60(s32 a0) {
     s32 v0, v1;
     s32 stack[3];
 
-    func_80178970();
+    func_80178970(a0);
 
     v0 = ((Unkstruct_801202A0 *)a0)->unk1C;
     v1 = -1;
@@ -941,7 +941,7 @@ void func_8017EB60(s32 a0) {
 void func_8017EC30(s32 a0)
 {
 
-    if (func_80178970() == 0) return;
+    if (func_80178970(a0) == 0) return;
 
     ((void (*)(s32))func_80178D18)(a0);
 
@@ -964,7 +964,7 @@ void func_8017EC88(s32 a0)
         goto L_8017D524;
     }
 
-    func_80178B18(s0, (s32)&D_80186E90);
+    func_80178B18(s0, &D_80186E90);
     ((Unkstruct_801202A0 *)s0)->extD.kSC03_002_8017CF30.unk100 = 1;
     ((Unkstruct_801202A0 *)s0)->unk2 = 8;
     return;

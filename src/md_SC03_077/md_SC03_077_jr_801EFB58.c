@@ -10,18 +10,18 @@ void func_801EFB58(Unkstruct_801202A0 *param_1) {
 
     switch (param_1->unk34) {
     case 0: {
-        s32 v0 = func_801789AC((s32)param_1);
+        s32 v0 = func_801789AC(param_1);
         switch (v0) {
         case 1:
             param_1->unk34 = 2;
             func_80188F20(2);
             break;
         case 2:
-            func_80178CBC((s32)param_1, (s32)&D_801F0224);
+            func_80178CBC(param_1, &D_801F0224);
             param_1->unk34 = 0;
             break;
         case 3:
-            func_80178CBC((s32)param_1, (s32)&D_801F023C);
+            func_80178CBC(param_1, &D_801F023C);
             param_1->unk34 = 3;
             break;
         }
@@ -32,22 +32,22 @@ void func_801EFB58(Unkstruct_801202A0 *param_1) {
     case 2: {
         s32 v0 = (s16)func_80188F10();
         if (v0 != 0) {
-            func_80178CBC((s32)param_1, (s32)D_801F0438[v0]);
+            func_80178CBC(param_1, D_801F0438[v0]);
             param_1->unk34 = 4;
         } else {
-            func_80178CBC((s32)param_1, (s32)&D_801F01C0);
+            func_80178CBC(param_1, &D_801F01C0);
             param_1->unk34 = 0;
         }
         break;
     }
     case 3:
-        if (func_801789AC((s32)param_1) != 0) {
+        if (func_801789AC(param_1) != 0) {
             func_80174438((s32)D_80126B10);
             param_1->unk34 = 1;
         }
         break;
     case 4:
-        if (func_801789AC((s32)param_1) != 0) {
+        if (func_801789AC(param_1) != 0) {
             param_1->unk34 = 2;
             func_80188F20(2);
         }
@@ -185,7 +185,7 @@ void func_801EFFAC(Unkstruct_801202A0 *a0) {
         guess_StartActorSequence((s32)a0, (s32)&D_801C4188);
         guess_SetObjectPosAndYaw((s32)a0, (s32)&D_801F0138);
         a0->unk34 = 0;
-        func_80178B18((s32)a0, (s32)&D_801F0168);
+        func_80178B18(a0, &D_801F0168);
         v0 = guess_GetStoryProgress();
         D_801F745C = v0;
     }

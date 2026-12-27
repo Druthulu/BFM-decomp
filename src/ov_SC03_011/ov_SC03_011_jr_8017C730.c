@@ -18,7 +18,7 @@ extern s32 guess_TestGameFlag(s32);
 extern s32 D_80127058;
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s32 func_80178BF8();
+extern void func_80178BF8(void);
 
 /* func_8017C730 — ov_SC01_000_after — TMD-style model renderer (952 ins, jr-function).
  * Outer loop: per-part bbox -> RTPT/RTPS projection -> g.otz + screen cull.
@@ -1941,7 +1941,7 @@ void func_80180228(void *a0) {
 #include "../shared/multi/cls_767854057419.h"
 #undef SHARED_FN
 
-extern s32 func_80178BF8();
+extern void func_80178BF8(void);
 
 void func_8018032C(void) {
     s32 v0 = func_8012E544(0x106);
@@ -1980,13 +1980,13 @@ void func_8018041C(void *a0) {
     ((Unkstruct_801202A0 *)a0)->unk2 = 3;
     guess_ShowObjectModel((u8 *)a0);
     guess_StartActorSequence((s32)a0, *(void **)((u8 *)((Unkstruct_801202A0 *)a0)->unkD0.val + 8));
-    func_80178CBC((s32)a0, (s32)&D_8018570C);
+    func_80178CBC(a0, &D_8018570C);
 }
 
 void func_80180358(Unkstruct_801202A0 *a0);
 
 void func_80180470(void *a0) {
-    if (func_80178970() != 0) {
+    if (func_80178970(a0) != 0) {
         guess_SetGameFlag(0xF2, 1);
         ((void (*)(s32))func_80178D18)(a0);
         func_80180358(a0);
@@ -2039,7 +2039,7 @@ void func_801805A0(void *a0) {
     guess_ShowObjectModel((u8 *)a0);
     guess_StartActorSequence((s32)a0, *(void **)((u8 *)((Unkstruct_801202A0 *)a0)->unkD0.val + 8));
     guess_SetObjectPosAndYaw((s32)a0, (s32)&D_80185818);
-    func_80178B18((s32)a0, (s32)&D_80185870);
+    func_80178B18(a0, &D_80185870);
 }
 
 void func_80180604(void *a0) {
@@ -2090,7 +2090,7 @@ void func_801806D4(void *a0) {
 }
 
 void func_80180734(void *arg0) {
-    if (func_80178970()) {
+    if (func_80178970(arg0)) {
         ((void (*)(void *))func_80178D18)(arg0);
         func_80180604(arg0);
     }
@@ -2101,11 +2101,11 @@ void func_80180774(void *a0) {
     case 0:
         break;
     case 1:
-        func_80178CBC((s32)a0, (s32)&D_80185948);
+        func_80178CBC(a0, &D_80185948);
         ((Unkstruct_801202A0 *)a0)->unk34 = (s16)(((Unkstruct_801202A0 *)a0)->unk34 + 1);
         break;
     case 2:
-        if (((s32 (*)(s32))func_80178970)((s32)a0) != 0) {
+        if (func_80178970(a0) != 0) {
             ((void (*)(s32))func_80178D18)((s32)a0);
             ((Unkstruct_801202A0 *)a0)->unk2 = 4;
             ((Unkstruct_801202A0 *)a0)->unk34 = 0;
@@ -2168,7 +2168,7 @@ void func_80180830(void *a0) {
 
 s32 func_8018094C(s32 s0)
 {
-    extern s32 func_80178BF8();
+    extern void func_80178BF8(void);
 
     s32 ptr;
     u16 st;
@@ -2201,7 +2201,7 @@ void func_801809CC(void *a0) {
     ((Unkstruct_801202A0 *)a0)->unk2 = 3;
     ((Unkstruct_801202A0 *)a0)->unk34 = 0;
     guess_ShowObjectModel((u8 *)a0);
-    func_80178B18((s32)a0, (s32)&D_80185BDC);
+    func_80178B18(a0, &D_80185BDC);
 }
 
 

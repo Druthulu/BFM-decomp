@@ -66,7 +66,7 @@ void func_80188830(void *a0) {
         }
         break;
     }
-    ((void (*)(s32, s32))func_80178CBC)((s32)s2, (s32)s0);
+    func_80178CBC(s2, s0);
 }
 
 

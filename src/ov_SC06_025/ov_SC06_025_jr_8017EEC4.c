@@ -13,7 +13,7 @@ extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 extern void RotTransSV(void *a0, void *a1, void *a2);
 extern s32 D_801270C8;
 extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
@@ -810,7 +810,7 @@ void func_80180300(void *arg0)
     if (D_801B1710 >= 4) {
         func_80180D84((void *)arg0);
     } else {
-        func_80178B18(arg0, (s32)&D_80188E40);
+        func_80178B18(arg0, &D_80188E40);
         func_8016F388();
         D_801270C8 = 2;
     }
@@ -898,8 +898,8 @@ void func_80180520(void *arg0) {
     *(s16 *)((char *)arg0 + 0xDE) = 0;
     D_801B1724 = 0;
     D_801270C8 = 1;
-    func_801789AC((s32)arg0);
-    func_80178CBC((s32)arg0, (s32)&D_80188E84);
+    func_801789AC(arg0);
+    func_80178CBC(arg0, &D_80188E84);
     func_8016F388();
 }
 
@@ -953,7 +953,7 @@ void func_801805BC(void *arg0) {
     s32 r;
     s32 r2;
 
-    func_801789AC((s32)arg0);
+    func_801789AC(arg0);
 
     v = p->unk34;   /* HImode local -> lives in $a0; `andi 0xffff` re-extends it
                      * for the switch, which is why the field is u16 and not s16 */
@@ -1275,7 +1275,7 @@ void func_80180D84(void *arg0) {
     guess_ZeroMemory(((Obj80180D84 *)D_801B12F0), 0x410);
     func_80178BF8();
     func_801746A4();
-    func_80178CBC((s32)arg0, (s32)&D_80188F18);
+    func_80178CBC(arg0, &D_80188F18);
 }
 
 void func_80180E30(void *a0) {
@@ -2092,7 +2092,7 @@ void func_801824A0(void) {
  * own delay slot cannot be a hoisted argument for the *later* func_80178D18
  * call ($a0 is caller-saved and the intervening call clobbers it) — so
  * func_80178970 genuinely TAKES the object pointer.  The TU declares it
- * `extern int func_80178970(void);` (line 2536), so the arity is recovered by
+ * `extern int func_80178970(Unkstruct_801202A0 *);` (line 2536), so the arity is recovered by
  * a cast at the use site, exactly as this TU's own func_801846F4 (line 4716)
  * does for func_80178D18.
  *
@@ -2123,7 +2123,7 @@ void func_801824B4(void *a0)
 
     switch (v1) {
     case 0:
-        func_80178B18((s32)s0, (s32)&D_80188D50);
+        func_80178B18(s0, &D_80188D50);
 
         /* tail duplicated in case 0 and case 1; cross_jump merges the two
          * scheduled suffixes into the single physical block .L80182564 (§193-C
@@ -2138,7 +2138,7 @@ void func_801824B4(void *a0)
             func_80181C74((s32 *)s0, (s32)&D_801A249C);
         }
 
-        if (((s32 (*)(void *))func_80178970)(s0) == 0) {
+        if (func_80178970(s0) == 0) {
             return;
         }
         ((void (*)(void *))func_80178D18)(s0);
@@ -2204,7 +2204,7 @@ void func_801825EC(s32 param_1)
         if (D_801B1710 >= 4) {
             func_80180D84((void *)param_1);
         } else {
-            func_80178B18(param_1, (s32)&D_80188E40);
+            func_80178B18(param_1, &D_80188E40);
             func_8016F388();
             D_801270C8 = 2;
         }
@@ -2240,7 +2240,7 @@ void func_80182720(s32 arg0) {
             if (D_801B1710 >= 4) {
                 func_80180D84((void *)arg0);
             } else {
-                func_80178B18(arg0, (s32)&D_80188E40);
+                func_80178B18(arg0, &D_80188E40);
                 func_8016F388();
                 D_801270C8 = 2;
             }
@@ -2313,7 +2313,7 @@ void func_801829B4(void *a0)
         return;
 
     case 1:
-        if (((s32 (*)(void *))func_80178970)(s0) == 0) {
+        if (func_80178970(s0) == 0) {
             return;
         }
         ((void (*)(void *))func_80178D18)(s0);
@@ -2608,7 +2608,7 @@ void func_80183228(void *a0) {
     ((RenderHead *)v0)->unk18.w.unk1A.u = 0xC00;
     ((RenderHead *)v0)->unk18.w.unk18.u = 0xC00;
     if (((s32 (*)(s32))func_8012BE54)(a0) < 0x6401) {
-        func_80178B18((s32)a0, (s32)&D_801892CC);
+        func_80178B18(a0, &D_801892CC);
         ((Unkstruct_801202A0 *)a0)->unk2 = 2;
         ((Unkstruct_801202A0 *)a0)->unk34 = 0;
         guess_RequestSound(0xB01, 0);
@@ -2632,11 +2632,11 @@ void func_80183298(void *a0)
 
     switch (state) {
     case 0:
-        ((void (*)(void *))func_80178970)(s0);
+        func_80178970(s0);
         break;
 
     case 1:
-        if (((s32 (*)(void *))func_80178970)(s0) == 0) {
+        if (func_80178970(s0) == 0) {
             break;
         }
         ((void (*)(void *))func_80178D18)(s0);
@@ -3445,11 +3445,11 @@ void func_801845A8(void *a0) {
             D_801AE0B0 = D_801ADFA4[v0];
         }
 
-        func_80178CBC((s32)a0, (s32)&D_801AE0D8);
+        func_80178CBC(a0, &D_801AE0D8);
     } else {
         p = &D_801AE144;
         *p = ((Unkstruct_8017DF78 *)s0)->unk0;
-        func_80178CBC((s32)a0, (s32)(p - 7));
+        func_80178CBC(a0, (s32)(p - 7));
     }
 
     ((Unkstruct_801202A0 *)a0)->unk2 = 4;
@@ -3470,7 +3470,7 @@ void func_801846F4(void *arg0) {
 
     ptr = ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val;
 
-    if (func_801789AC((s32)arg0) != 0) {
+    if (func_801789AC(arg0) != 0) {
         ((void (*)(void *))func_80178D18)(arg0);
 
         if ((u8)guess_TestGameFlag(D_801ADEE0[((Unkstruct_8017DF78 *)ptr)->unkA]) != 0) {
@@ -3623,7 +3623,7 @@ void func_80184AE0(void *a0) {
 
 
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 aF8018A224(void *) __asm__("func_80184B50");
 

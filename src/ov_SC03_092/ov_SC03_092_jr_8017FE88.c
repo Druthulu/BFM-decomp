@@ -10,7 +10,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 #include "common.h"
 
@@ -36,7 +36,7 @@ void func_8017FE88(s32 a0)
 
     switch (idx) {
     case 2:
-        func_80178CBC(a0, (s32)&D_8018910C);
+        func_80178CBC(a0, &D_8018910C);
         break;
     case 0:
     case 1:
@@ -122,7 +122,7 @@ void func_801800DC(void *a0) {
         guess_SetGameFlag(0x105, 1);
     }
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 func_80180150(void *a0) {
     if (((Unkstruct_801202A0 *)*(s32 *)((s32)a0 + 0x64))->unk2 != 1) {
@@ -180,9 +180,9 @@ void func_80180230(void *a0)
 
 void func_80180298(u8 *a0) {
     if ((u16)((Unkstruct_801202A0 *)a0)->unk70 & 1) {
-        ((Cmd_80178D40 *)engData_801A586C)->a.w = ((((Unkstruct_801202A0 *)a0)->unk4.i.hi.s - 0x40) & 0xFFFF) | (((Unkstruct_801202A0 *)a0)->unkC.i.hi.s << 16);
+        engData_801A586C->a.w = ((((Unkstruct_801202A0 *)a0)->unk4.i.hi.s - 0x40) & 0xFFFF) | (((Unkstruct_801202A0 *)a0)->unkC.i.hi.s << 16);
     } else {
-        ((Cmd_80178D40 *)engData_801A586C)->a.w = ((((Unkstruct_801202A0 *)a0)->unk4.i.hi.s + 0x40) & 0xFFFF) | (((Unkstruct_801202A0 *)a0)->unkC.i.hi.s << 16);
+        engData_801A586C->a.w = ((((Unkstruct_801202A0 *)a0)->unk4.i.hi.s + 0x40) & 0xFFFF) | (((Unkstruct_801202A0 *)a0)->unkC.i.hi.s << 16);
     }
 }
 
@@ -195,7 +195,7 @@ void func_801802EC(s32 a0) {
             if ((D_80126B9C & 0x8000000) != 0) {
                 if (func_8012BD14(a0) < 0x2401) {
                     ((Unkstruct_801202A0 *)a0)->unk2 = 2;
-                    func_80178B18(a0, (s32)&D_801893D4);
+                    func_80178B18(a0, &D_801893D4);
                 }
             }
         }
@@ -206,7 +206,7 @@ void func_801802EC(s32 a0) {
 void func_80180380(s32 a0)
 {
 
-    if (func_80178970() != 0) {
+    if (func_80178970(a0) != 0) {
         ((void (*)(s32))func_80178D18)(a0);
         guess_SetGameFlag(0x100, 1);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;

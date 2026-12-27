@@ -66,7 +66,7 @@ void func_80185A70(void *a0) {
         }
         break;
     }
-    ((void (*)(s32, s32))func_80178CBC)((s32)s2, (s32)s0);
+    func_80178CBC(s2, s0);
 }
 
 
@@ -348,18 +348,17 @@ s32 func_801860B4(s32 a0) {
 
 void func_80186110(void) {
 
-    extern s32 engData_801A586C[];
     s32 a0;
     u16 buffer[4];
     s32 val;
-    s32 *p;
+
 
     guess_RotTransSVWithObjMatrix(a0, (s32)&D_801B8794, (s32)buffer);
 
     val = buffer[0] | (((s16)buffer[2]) << 16);
 
-    p = engData_801A586C[0];
-    p[1] = val;
+    engData_801A586C->a.w = val;
+
 }
 
     s32 func_80186150(void) {

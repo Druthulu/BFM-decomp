@@ -25,7 +25,7 @@ extern void func_800D23D0(void *a0);
 extern int func_800D0F8C(int a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* func_8017BEBC — ov_SC01_000_after — TMD-style model renderer (952 ins, jr-function).
@@ -855,7 +855,7 @@ void func_8017D574(s32 a0) {
                 return;
             }
         }
-        func_80178B18(a0, (s32)D_8018BF40);
+        func_80178B18(a0, D_8018BF40);
         ((Unkstruct_801202A0 *)a0)->unk10A.h = 1;
         ((Unkstruct_801202A0 *)a0)->unk2 = 0xA;
     } else {
@@ -1840,12 +1840,12 @@ void func_80180090(s32 a0) {
 #undef SHARED_FN
 
 void func_80180158(void *arg0) {
-    func_80178CBC((s32)arg0, (s32)&D_8018C4F0);
+    func_80178CBC(arg0, &D_8018C4F0);
     *(s16 *)((s32)arg0 + 0x2) = 0x3;
 }
 
 void func_80180190(void *a0) {
-    if (func_80178970() != 0) {
+    if (func_80178970(a0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)a0);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         if (((Unkstruct_801202A0 *)a0)->unk34 != 0) {
@@ -1866,7 +1866,7 @@ void func_80180190(void *a0) {
     }
 }
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 func_80180258(void *a0)
 {

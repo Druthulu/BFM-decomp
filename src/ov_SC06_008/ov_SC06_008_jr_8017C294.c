@@ -24,7 +24,7 @@ extern u16 D_801270C0;
 extern void func_800D23D0(void *a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* func_8017C294 — ov_SC01_000_after — TMD-style model renderer (952 ins, jr-function).
@@ -4368,7 +4368,7 @@ void func_80184B98(s32 param_1) {
 
     void func_80184CA0(void * arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk2 = 4;
-        func_80178CBC((int)arg0, (int)&D_801A6B60);
+        func_80178CBC(arg0, &D_801A6B60);
     }
 
 #define SHARED_FN func_80184CCC
@@ -4436,7 +4436,7 @@ s32 func_80184E58(void) {
 #include "../shared/ov/cls_07edf16b34a0.h"
 #undef SHARED_FN
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 /* §71 sibling: identical shape to func_8018F390 (same TU, this file, guess_g_PlayerModelPtr/RotTransSV/
  * func_80135888/func_8012BDBC/func_80178BF8/func_80172710 idiom) already MATCHED -- only the
@@ -4583,11 +4583,11 @@ void func_80185128(void *a0) {
             D_801A74F8 = D_801A73EC[v0];
         }
 
-        func_80178CBC((s32)a0, (s32)&D_801A7520);
+        func_80178CBC(a0, &D_801A7520);
     } else {
         p = &D_801A758C;
         *p = ((Unkstruct_8017DF78 *)s0)->unk0;
-        func_80178CBC((s32)a0, (s32)(p - 7));
+        func_80178CBC(a0, (s32)(p - 7));
     }
 
     ((Unkstruct_801202A0 *)a0)->unk2 = 4;
@@ -4608,7 +4608,7 @@ void func_80185274(void *arg0) {
 
     ptr = ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val;
 
-    if (func_801789AC((s32)arg0) != 0) {
+    if (func_801789AC(arg0) != 0) {
         ((void (*)(void *))func_80178D18)(arg0);
 
         if ((u8)guess_TestGameFlag(D_801A7328[((Unkstruct_8017DF78 *)ptr)->unkA]) != 0) {
@@ -4761,7 +4761,7 @@ void func_80185660(void *a0) {
 
 
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 aF8018A224(void *) __asm__("func_801856D0");
 

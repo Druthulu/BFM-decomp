@@ -20,7 +20,7 @@ extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* func_8017BEBC — ov_SC01_000_after — TMD-style model renderer (952 ins, jr-function).
@@ -359,13 +359,13 @@ void func_8017D840(s32 a0) {
     s32 s0 = a0;
 
     if (guess_GetPlayerControlScript() == 0) {
-        func_80178B18(s0, (s32)&D_80182594);
+        func_80178B18(s0, &D_80182594);
         func_8012AD50((void *)s0);
     }
 }
 
 void func_8017D888(s32 a0) {
-    if (func_80178970() != 0) {
+    if (func_80178970(a0) != 0) {
         ((void (*)(s32))func_80178D18)(a0);
         guess_SetWaitTimer_2((s32 *)a0, 1);
         func_8012AD50((void *)a0);
@@ -851,7 +851,7 @@ void func_8017E598(s32 param_1) {
 
     void func_8017E6A0(void * arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk2 = 4;
-        func_80178CBC((int)arg0, (int)&D_80193974);
+        func_80178CBC(arg0, &D_80193974);
     }
 
 #define SHARED_FN func_8017E6CC
@@ -911,7 +911,7 @@ s32 func_8017E858(void) {
 #include "../shared/ov/cls_07edf16b34a0.h"
 #undef SHARED_FN
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 /* §71 sibling: identical shape to func_8018F390 (same TU, this file, guess_g_PlayerModelPtr/RotTransSV/
  * func_80135888/func_8012BDBC/func_80178BF8/func_80172710 idiom) already MATCHED -- only the

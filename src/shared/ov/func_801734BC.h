@@ -1,5 +1,5 @@
 /* func_801734BC: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
-void func_801734BC(s32 arg0, SVECTOR *_unused1) {
+void func_801734BC(s32 arg0) {
 
     s16 temp;
     switch (((u32)arg0)) {

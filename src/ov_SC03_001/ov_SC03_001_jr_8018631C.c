@@ -9,9 +9,9 @@ extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
 extern void func_80178BF8(void);
-extern void func_80178BF8();   /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2541) */
+extern void func_80178BF8(void);
+extern void func_80178BF8(void);   /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2541) */
 
 void func_8018631C(s32 a0) {
     s32 idx;
@@ -72,7 +72,7 @@ void func_8018644C(void *arg0)
 
 void func_80186498(void * arg0) {
 
-    if (func_80178970() != 0) {
+    if (func_80178970(arg0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 2;
         ((void (*)(s32, s32))func_80187778)((int)arg0, (int)&D_80192970);
@@ -116,7 +116,7 @@ extern void func_80178BF8(void);
 
     void func_80186648(short *param) {
         param[1] = 0x4;
-        ((void (*)(s32, s32))func_80178CBC)((int)param, (int)&D_80192A18);
+        func_80178CBC(param, &D_80192A18);
     }
 
 void func_80186674(s32 a0) {
@@ -143,7 +143,7 @@ void func_80186700(s32 *a0) {
 
 void func_80186758(void * arg0) {
 
-    if (func_80178970() != 0) {
+    if (func_80178970(arg0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 2;
         ((void (*)(s32, s32))func_80187778)((int)arg0, (int)&D_801929E8);
@@ -164,7 +164,7 @@ void func_801867A8(void *a0) {
     }
 }
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 
 s32 func_80186828(void *a0)
@@ -208,7 +208,7 @@ void func_8018691C(void *a0) {
 
 void func_80186958(short *param) {
     param[1] = 0x3;
-    ((void (*)(s32, s32))func_80178CBC)((int)param, (int)&D_80192AC8);
+    func_80178CBC(param, &D_80192AC8);
 }
 
 
@@ -226,7 +226,7 @@ void func_80186984(void *a0) {
     }
 
 void func_80186A04(void *arg0) {
-    if (func_80178970() != 0) {
+    if (func_80178970(arg0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 1;
         guess_SetObjectPosAndYaw((s32)arg0, (s32)&D_80192A64);
@@ -306,7 +306,7 @@ void func_80186B54(unsigned int ent, unsigned int arg1) {
         }
     }
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 func_80186C54(void *a0)
 {
@@ -442,7 +442,7 @@ void func_80186F4C(void *a0) {
  *           --asm-subdir asm/ov_SC04_018/nonmatchings/ov_SC04_018_jr_8017AE2C  -> MATCH (31 ins)
  */
 
-extern void func_80178BF8();      /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2539) */
+extern void func_80178BF8(void);      /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2539) */
 
 s32 aF8018CB18(void *a0) __asm__("func_80186F88");
 

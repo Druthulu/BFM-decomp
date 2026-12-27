@@ -4,7 +4,7 @@ extern void RotTransSV(void *a0, void *a1, void *a2);
 /* guess_RotTransSVWithObjMatrix: loads the matrix of object a0 (at +0x34 of the struct its +0x20 points to) into the GTE, then RotTransSV a1 into a2
  * Confidence medium, xref chain: the same three library calls as guess_RotTransSVWithMatrix, with the matrix at +0x34 of the struct a0+0x20 points to
  * Names ledger: config/names.tsv guess_RotTransSVWithObjMatrix */
-void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2) {
+void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, SVECTOR *a1, SVECTOR *a2) {
     s32 *p = (s32 *)(a0->unk20.val + 0x34);
     s32 buf[2];
     SetRotMatrix(p);

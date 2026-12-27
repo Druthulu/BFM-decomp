@@ -3,7 +3,7 @@
 void func_8017CC80(Unkstruct_801202A0 *a0) {
     s32 rand_val = rand();
     func_8017BEBC(a0, rand_val & 0xF);
-    if (((s32 (*)(void *))func_80178970)(a0) == 0) {
+    if (func_80178970(a0) == 0) {
         return;
     }
     ((void (*)(void *))func_80178D18)(a0);

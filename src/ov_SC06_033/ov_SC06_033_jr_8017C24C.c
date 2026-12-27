@@ -732,12 +732,12 @@ void func_8017E69C(s32 a0) {
         break;
     case 1:
         if (((s32 (*)(s32))func_8012BE54)(a0) < 0x7901 && ((Unkstruct_801202A0 *)a0)->unk74 != 0) {
-            func_80178B18(a0, (s32)&D_80195360);
+            func_80178B18(a0, &D_80195360);
             ((Unkstruct_801202A0 *)a0)->unk34 = 2;
         }
         break;
     case 2:
-        ((int (*)(s32))func_80178970)(a0);
+        func_80178970(a0);
         break;
     }
 }

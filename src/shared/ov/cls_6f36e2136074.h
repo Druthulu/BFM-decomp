@@ -4,7 +4,7 @@
 void SHARED_FN(Unkstruct_801202A0 *a0) {
     u8 *p = a0->blkDC.f.unkDC.b;
 
-    if (func_80178970() != 0) {
+    if (func_80178970(a0) != 0) {
         ((void (*)(void *))func_80178D18)(a0);
         func_800291A0(*p + 0x3A, 1);
         func_8002955C();

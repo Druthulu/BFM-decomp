@@ -19,7 +19,7 @@ extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 /* func_8017BEBC — ov_SC01_000_after — TMD-style model renderer (952 ins, jr-function).
  * Outer loop: per-part bbox -> RTPT/RTPS projection -> g.otz + screen cull.
@@ -737,12 +737,12 @@ void func_8017D918(s32 a0) {
         break;
     case 1:
         if (*(s16 *)&guess_g_PlayerPosX >= 0x181 && (*(s16 *)&guess_g_PlayerPosZ >= -0x7F || *(s16 *)&guess_g_PlayerPosZ < 0x80)) {
-            func_80178B18(a0, (s32)D_80181EC0);
+            func_80178B18(a0, D_80181EC0);
             ((Unkstruct_801202A0 *)a0)->unk2 = 2;
         }
         break;
     case 2:
-        if (((s32 (*)(s32))func_80178970)(a0) != 0) {
+        if (func_80178970(a0) != 0) {
             ((void (*)(s32))func_80178D18)(a0);
             ((Unkstruct_801202A0 *)a0)->unk2 = 3;
         }
@@ -843,7 +843,7 @@ void func_8017DCD8(s32 a0) {
 #undef SHARED_FN
 
 void func_8017DD44(void *arg0) {
-    ((void (*)(void *, void *))func_80178CBC)(arg0, &D_80181EA8);
+    func_80178CBC(arg0, &D_80181EA8);
     ((Unkstruct_801202A0 *)arg0)->unk2 = 0x3;
 }
 
@@ -874,7 +874,7 @@ void func_8017DDBC(s32 param_1)
     }
 }
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 func_8017DE70(a0)
 void *a0;

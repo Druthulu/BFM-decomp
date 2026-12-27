@@ -184,7 +184,7 @@ void func_801F25F8(Unkstruct_801202A0 *a0) {
         guess_StartActorSequence((s32)a0, (s32)&D_801C3790);
         guess_SetObjectPosAndYaw((s32)a0, (s32)&D_801F3534);
         a0->unk34 = 0;
-        func_80178B18((s32)a0, (s32)&D_801F3564);
+        func_80178B18(a0, &D_801F3564);
     }
 }
 

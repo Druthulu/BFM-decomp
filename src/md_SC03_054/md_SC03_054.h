@@ -30,7 +30,7 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *, s32);
 extern void guess_FreeActor(Unkstruct_801202A0 *);
 extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32, Unkstruct_801202A0 *);
 extern s32 func_8012E544(s32);
-extern s32 func_80178970(s32);
+extern int func_80178970(Unkstruct_801202A0 *);
 extern s32 func_801789AC(Unkstruct_801202A0 *);
 extern void func_80178CBC(Unkstruct_801202A0 *, s32);
 extern void func_80178D18(s32);

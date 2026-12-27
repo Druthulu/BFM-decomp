@@ -2157,10 +2157,10 @@ void func_801869CC(s32 arg0)
     case 0:
         if (D_801E8018 == 0)
             return;
-        func_80178B18(arg0, (s32)&D_8018F33C);
+        func_80178B18(arg0, &D_8018F33C);
         break;
     case 1:
-        if (((int (*)(s32))func_80178970)(arg0) == 0)
+        if (func_80178970(arg0) == 0)
             return;
         ((void (*)(s32))func_80178D18)(arg0);
         break;

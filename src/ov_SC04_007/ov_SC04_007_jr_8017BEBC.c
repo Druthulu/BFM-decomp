@@ -24,7 +24,7 @@ extern s32 guess_TestGameFlag(s32);
 extern void func_800D23D0(void *a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* func_8017BEBC — ov_SC01_000_after — TMD-style model renderer (952 ins, jr-function).
@@ -741,7 +741,7 @@ void func_8017D258(s32 a0) {
                 return;
             }
         }
-        func_80178B18(a0, (s32)D_80189638);
+        func_80178B18(a0, D_80189638);
         ((Unkstruct_801202A0 *)a0)->unk10A.h = 1;
         ((Unkstruct_801202A0 *)a0)->unk2 = 0xA;
     } else {
@@ -1333,7 +1333,7 @@ void func_8017EF38(s32 a0) {
 #undef SHARED_FN
 
 void func_8017EFA4(void *arg0) {
-    ((void (*)(void *, s32))func_80178CBC)(arg0, &D_80189838);
+    func_80178CBC(arg0, &D_80189838);
     *(s16 *)((s32)arg0 + 0x2) = 0x3;
 }
 
@@ -1341,7 +1341,7 @@ void func_8017EFA4(void *arg0) {
 #include "../shared/ov/cls_af195cefe97a.h"
 #undef SHARED_FN
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 func_8017D698_x(Unkstruct_801202A0 *a0) __asm__("func_8017F01C");
 
@@ -1632,7 +1632,7 @@ void func_8017F7F0(s32 arg0) {
     func_8012AD44((s32 *)arg0, 2);
     guess_SetGameFlag(D_80197F70[CAST_SIGN(s16, (u8 *)arg0, 0x108)], 1);
     D_80197FC4[0] = D_80197FAC[CAST_SIGN(s16, (u8 *)arg0, 0x108)];
-    func_80178B18((s32)arg0, (s32)&D_80197FC4 - 0xC);
+    func_80178B18(arg0, (s32)&D_80197FC4 - 0xC);
 }
 
 void func_8017F86C(void *arg0) {
@@ -1693,7 +1693,7 @@ void func_8017F86C(void *arg0) {
 
     func_8017FF08(s1, s2);
     guess_UpdateActorModelMatrix((s32)arg0);
-    ((void (*)(void *))func_80178970)(arg0);
+    func_80178970(arg0);
 }
 
 #define SHARED_FN func_8017FA20
@@ -4175,11 +4175,11 @@ void func_80184918(void *a0) {
             D_801AF304 = D_801AF1F8[v0];
         }
 
-        func_80178CBC((s32)a0, (s32)&D_801AF32C);
+        func_80178CBC(a0, &D_801AF32C);
     } else {
         p = &D_801AF398;
         *p = ((Unkstruct_8017DF78 *)s0)->unk0;
-        func_80178CBC((s32)a0, (s32)(p - 7));
+        func_80178CBC(a0, (s32)(p - 7));
     }
 
     ((Unkstruct_801202A0 *)a0)->unk2 = 4;
@@ -4200,7 +4200,7 @@ void func_80184A64(void *arg0) {
 
     ptr = ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val;
 
-    if (func_801789AC((s32)arg0) != 0) {
+    if (func_801789AC(arg0) != 0) {
         ((void (*)(void *))func_80178D18)(arg0);
 
         if ((u8)guess_TestGameFlag(D_801AF134[((Unkstruct_8017DF78 *)ptr)->unkA]) != 0) {
@@ -4356,7 +4356,7 @@ void func_80184E50(void *a0) {
 
 
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 aF8018A224(void *) __asm__("func_80184EC0");
 

@@ -243,7 +243,7 @@ void func_8017D560(s32 a0) {
     if (((Unkstruct_801202A0 *)a0)->unkCC.val != 0) {
         guess_ZeroMemory((void *)((Unkstruct_801202A0 *)a0)->unkCC.val, 0x38);
     }
-    func_80178B18(a0, (s32)D_80181D00);
+    func_80178B18(a0, D_80181D00);
     func_8012AD44((s32 *)a0, 2);
     guess_RequestSound(0xAAF, 0);
 }

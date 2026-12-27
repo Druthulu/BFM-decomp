@@ -22,7 +22,7 @@ extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* func_8017C8D0 — ov_SC01_000_after — TMD-style model renderer (952 ins, jr-function).
@@ -292,7 +292,7 @@ void func_8017E074(s32 a0)
     if (v0 < 0x6401) {
         v0 = func_80181B50();
         if (v0 == 1) {
-            func_80178B18(a0, (s32)&D_80188974);
+            func_80178B18(a0, &D_80188974);
             *(s16 *)(a0 + 2) = 2;
         }
     }
@@ -649,7 +649,7 @@ void func_8017EBB8(void *a0)
     func_800D0C48(1);
     func_80178BF8();
     func_801746A4();
-    func_80178CBC(s0, (s32)&D_80188BFC);
+    func_80178CBC(s0, &D_80188BFC);
 }
 
 void func_8017EC50(void *a0) {

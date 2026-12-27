@@ -4151,11 +4151,11 @@ void func_8018EDE8(void *a0) {
             D_801E3300 = D_801E31F4[v0];
         }
 
-        func_80178CBC((s32)a0, (s32)&D_801E3328);
+        func_80178CBC(a0, &D_801E3328);
     } else {
         p = &D_801E3394;
         *p = ((Unkstruct_8017DF78 *)s0)->unk0;
-        func_80178CBC((s32)a0, (s32)(p - 7));
+        func_80178CBC(a0, (s32)(p - 7));
     }
 
     ((Unkstruct_801202A0 *)a0)->unk2 = 4;
@@ -4176,7 +4176,7 @@ void func_8018EF34(void *arg0) {
 
     ptr = ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val;
 
-    if (func_801789AC((s32)arg0) != 0) {
+    if (func_801789AC(arg0) != 0) {
         ((void (*)(void *))func_80178D18)(arg0);
 
         if ((u8)guess_TestGameFlag(D_801E3130[((Unkstruct_8017DF78 *)ptr)->unkA]) != 0) {
@@ -4332,7 +4332,7 @@ void func_8018F320(void *a0) {
 
 
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 aF8018A224(void *) __asm__("func_8018F390");
 
@@ -4856,7 +4856,7 @@ void func_801901C0(s32 param_1) {
 
     void func_801902C8(void * arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk2 = 4;
-        func_80178CBC((int)arg0, (int)&D_801E8604);
+        func_80178CBC(arg0, &D_801E8604);
     }
 
 #define SHARED_FN func_801902F4
@@ -4925,7 +4925,7 @@ s32 func_80190480(void) {
 #include "common.h"
 
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* local copy of src/shared/engine_types.h's MATRIX (short m[3][3]; long t[3];) --

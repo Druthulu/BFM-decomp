@@ -2,7 +2,7 @@
  * exemplar src/ov_SC03_111/ov_SC03_111_jr_8017AE2C.c:4077 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0
  * rank 2 src/shared/ov/func_8017D5C4__cfafd700.h rejected by type_census --check */
 void SHARED_FN(Unkstruct_801202A0 *a0) {
-    if (func_80178970() != 0) {
+    if (func_80178970(a0) != 0) {
         ((void (*)(void *))func_80178D18)(a0);
         a0->unk2 = 7;
     }

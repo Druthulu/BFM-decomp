@@ -6,7 +6,7 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 void func_801815AC(void *a0) {
     s32 s0 = (s32)a0;
@@ -100,7 +100,7 @@ void func_80181844(void *param) {
     ((Unkstruct_801202A0 *)param)->unk2 = 4;
     ((Unkstruct_801202A0 *)param)->unk34 = 0;
     if ((u32)guess_GetStoryProgress() < 0x82) {
-        func_80178CBC((s32)param, (s32)&D_8018994C);
+        func_80178CBC(param, &D_8018994C);
     }
 }
 
@@ -118,14 +118,14 @@ void func_80181844(void *param) {
 
     void func_8018190C(short *param) {
         param[1] = 0x12;
-        func_80178CBC((int)param, (int)&D_801899A4);
+        func_80178CBC(param, &D_801899A4);
     }
 
 void func_80181938(arg0)
 void *arg0;
 {
 
-    if (func_80178970() != 0) {
+    if (func_80178970(arg0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)arg0);
         *(short *)((char *)arg0 + 0x2) = 16;
         *(short *)((char *)arg0 + 0x34) = 2;
@@ -133,7 +133,7 @@ void *arg0;
     }
 }
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 func_80181990(void *a0)
 {
@@ -169,7 +169,7 @@ void func_80181A64(void *a0) {
         switch (((Unkstruct_801202A0 *)s0)->unk34) {
         case 0:
             if (func_80128C98(3) != 0) {
-                ((void (*)(s32 *, s32))func_80178CBC)((s32 *)s0, (s32)&D_80189974);
+                func_80178CBC(s0, &D_80189974);
                 ((Unkstruct_801202A0 *)s0)->unk34 = 1;
             }
             return;
@@ -179,7 +179,7 @@ void func_80181A64(void *a0) {
             return;
         }
     }
-    if (((s32 (*)(s32))func_80178970)((s32)s0) != 0) {
+    if (func_80178970(s0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)s0);
         ((Unkstruct_801202A0 *)s0)->unk2 = 2;
         func_80183264((void *)s0, &D_80189928);

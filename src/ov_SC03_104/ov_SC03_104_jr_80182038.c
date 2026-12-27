@@ -1059,7 +1059,7 @@ void func_80183AF4(void *a0) {
 #undef SHARED_FN
 
 void func_80183BF4(void * arg0) {
-    func_80178B18((s32)arg0, (s32)&D_8019C9F8);
+    func_80178B18(arg0, &D_8019C9F8);
     ((void (*)(s32, s32))func_8012AD44)(arg0, 5);
 }
 
@@ -1093,7 +1093,7 @@ void func_80183CA0(s32 a0) {
     func_8018536C(s0 + 4);
     ((Unkstruct_801202A0 *)s0)->unkFC.h = 0;
     ((Unkstruct_801202A0 *)s0)->unk1C = 0x40;
-    func_80178B18(s0, (s32)&D_8019C9F0);
+    func_80178B18(s0, &D_8019C9F0);
     ((void (*)(s32, s32))func_8012AD44)(s0, 2);
     guess_RequestSound(0x700, 0);
 }
@@ -1259,7 +1259,7 @@ void func_801840F4(void *a0) {
 
 void func_80184200(u8 * a0)
 {
-    if (((s32 (*)(s32 *))func_80178970)(a0)) {
+    if (func_80178970(a0)) {
         ((void (*)(u8 *))func_80178D18)((u8 *)a0);
         ((s32 (*)(s32))func_80183C30)((s32)a0);
     }
@@ -1390,7 +1390,7 @@ void func_8018431C(void *a0)
 void func_80184574(s32 *arg0) {
     s32 *ptr = &D_8019CB00;
     *ptr = (((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u) | ((CAST_SIGN(s16, (char *)arg0, 0xE)) << 16);
-    func_80178B18((s32)arg0, ((s32)ptr) - 4);
+    func_80178B18(arg0, ((s32)ptr) - 4);
     func_8012AD44(arg0, 2);
 }
 
@@ -1482,7 +1482,7 @@ void func_80184800(void *a0)
 void func_801848E8(s32 param) {
     s32 local;
 
-    if (((s32 (*)(s32))func_80178970)(param) != 0) {
+    if (func_80178970(param) != 0) {
         ((void (*)(s32))func_80178D18)(param);
         local = ((Unkstruct_801202A0 *)param)->blkDC.f.unkDC.val;
         func_800D1724(local);

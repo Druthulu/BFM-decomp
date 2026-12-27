@@ -48,11 +48,8 @@ void func_801719A4(Unkstruct_80126B58 *a0, int a1);
 void func_80174684(void *);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-void func_80178BF8(s32 a0, s32 a1);
-void func_80178CBC(Unkstruct_801202A0 *a0, s32 a1);
-extern void func_80178BF8(s32 _unused0, s32 _unused1);
-void func_80178D40(Unkstruct_801202A0 *arg0, s32 arg1);                    /* extern */
-extern void func_80178D40(Unkstruct_801202A0 *arg0, s32 arg1);
+extern void func_80178BF8(void);
+
 void func_8012A418(void);                           /* extern (Phase-18 reconciled) */
 M2C_UNK func_8017D900();                            /* extern */
 void func_8017D98C();                            /* extern */

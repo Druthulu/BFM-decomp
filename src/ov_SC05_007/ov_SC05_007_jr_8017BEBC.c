@@ -200,7 +200,7 @@ void func_8017D490(void *a0) {
     sp18[1] = 0;
     sp10[1] = 0;
     if (func_80013294(sp10, sp18) < 0x80 && guess_g_PlayerPosY < -0x1BF) {
-        func_80178B18((s32)a0, (s32)&D_801845DC);
+        func_80178B18(a0, &D_801845DC);
         func_8012AD50(a0);
     }
 }
@@ -209,7 +209,7 @@ void func_8017D52C(s32 a0)
 {
     extern s16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
 
-    if (func_80178970() != 0 || guess_g_PlayerPosY >= -447) {
+    if (func_80178970(a0) != 0 || guess_g_PlayerPosY >= -447) {
         ((void (*)(s32))func_80178D18)(a0);
         *(u16 *)(a0 + 2) -= 1;
     }

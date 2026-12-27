@@ -454,7 +454,7 @@ void func_801848F4(int param_1)
 
     if (((s32 (*)(s32))func_8001AAA0)(0x69) != 0) {
         *(unsigned short *)(param_1 + 2) = *(unsigned short *)(param_1 + 2) + 1;
-        func_80178B18(param_1, (s32)&D_8018B458);
+        func_80178B18(param_1, &D_8018B458);
     }
     return;
 }

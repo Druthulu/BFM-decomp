@@ -13,7 +13,7 @@ extern s32 guess_TestGameFlag(s32);
 extern void func_800D23D0(void *a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 extern void RotTransSV(void *a0, void *a1, void *a2);
 extern u8 aD8018A800[] __asm__("engData_8017EF34");
 extern s32 gVecX __asm__("D_80126B5C");
@@ -1299,11 +1299,11 @@ void func_80188CB4(void *a0) {
             D_801EADA4 = D_801EAC98[v0];
         }
 
-        func_80178CBC((s32)a0, (s32)&D_801EADCC);
+        func_80178CBC(a0, &D_801EADCC);
     } else {
         p = &D_801EAE38;
         *p = ((Unkstruct_8017DF78 *)s0)->unk0;
-        func_80178CBC((s32)a0, (s32)(p - 7));
+        func_80178CBC(a0, (s32)(p - 7));
     }
 
     ((Unkstruct_801202A0 *)a0)->unk2 = 4;
@@ -1324,7 +1324,7 @@ void func_80188E00(void *arg0) {
 
     ptr = ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val;
 
-    if (func_801789AC((s32)arg0) != 0) {
+    if (func_801789AC(arg0) != 0) {
         ((void (*)(void *))func_80178D18)(arg0);
 
         if ((u8)guess_TestGameFlag(D_801EABD4[((Unkstruct_8017DF78 *)ptr)->unkA]) != 0) {
@@ -1480,7 +1480,7 @@ void func_801891EC(void *a0) {
 
 
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 aF8018A224(void *) __asm__("func_8018925C");
 

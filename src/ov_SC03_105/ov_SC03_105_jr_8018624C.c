@@ -296,7 +296,7 @@ void func_801867D0(s32 a0)
 
 void func_80186AE8(void *arg0) {
 
-    ((void (*)(void *, void *))func_80178B18)(arg0, &D_8018EFBC);
+    func_80178B18(arg0, &D_8018EFBC);
     ((Unkstruct_801202A0 *)arg0)->unk2 = 0x7;
     ((Unkstruct_801202A0 *)arg0)->unk34 = 0;
 }

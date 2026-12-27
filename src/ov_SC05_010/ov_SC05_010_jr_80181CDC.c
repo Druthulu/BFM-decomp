@@ -833,7 +833,7 @@ void func_8018388C(s32 param_1) {
 
     switch (CAST_WIDTH(u16, param_1, 0x34)) {
     case 0:
-        func_80178B18(param_1, (s32)D_801923C4);
+        func_80178B18(param_1, D_801923C4);
         func_801746DC();
         ((Unkstruct_80126B58 *)param_1)->unk1C = 0x80;
         CAST_WIDTH(u16, param_1, 0x34) = CAST_WIDTH(u16, param_1, 0x34) + 1;
@@ -945,7 +945,7 @@ void func_8018388C(s32 param_1) {
         break;
     }
 
-    if (((s32 (*)(s32))func_80178970)(param_1) != 0) {
+    if (func_80178970(param_1) != 0) {
         ((void (*)(s32))func_80178D18)(param_1);
         ((Unkstruct_80126B58 *)param_1)->unk2.u = 6;
     }
@@ -1189,7 +1189,7 @@ void func_801844AC(s32 param_1) {
         switch (((Unkstruct_801202A0 *)param_1)->unk34) {
         case 0:
             func_801746DC();
-            func_80178B18(param_1, (s32)D_80194234);
+            func_80178B18(param_1, D_80194234);
             ((Unkstruct_801202A0 *)param_1)->unk34 = ((Unkstruct_801202A0 *)param_1)->unk34 + 1;
             break;
         case 1:
@@ -1245,7 +1245,7 @@ void func_801844AC(s32 param_1) {
         ((Unkstruct_801202A0 *)param_1)->unk34 = 0;
         ((Unkstruct_800B5BD8 *)*(s32 *)(param_1 + 0xCC))->head.unk24.b.unk27.u = 0xA1;
         ((Unkstruct_801844AC_6 *)*(s32 *)(param_1 + 0xD0))->head.unk24.b.unk27.u = 0xA2;
-        func_80178B18(param_1, (s32)D_80194244);
+        func_80178B18(param_1, D_80194244);
         ((Unkstruct_801202A0 *)param_1)->extD.kSC05_010_80184388.unk102 = 0xA;
         ((Unkstruct_801202A0 *)param_1)->unk1C = 0;
         ((Unkstruct_801202A0 *)param_1)->extD.kSC05_010_80184388.unk104 = 0xAF;

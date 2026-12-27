@@ -13,7 +13,7 @@ extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
 #include "../shared/ov/func_801848E4__dac153f2.h"
@@ -66,10 +66,10 @@ void func_80184A08(s32 a0) {
         switch (((Unkstruct_801202A0 *)a0)->unk34) {
         case 0:
             if ((guess_TestGameFlag(0x8B) & 0xFF) == 0) {
-                func_80178B18(a0, (s32)&D_8018FE60);
+                func_80178B18(a0, &D_8018FE60);
                 ((Unkstruct_801202A0 *)a0)->unk34 = 2;
             } else {
-                func_80178B18(a0, (s32)&D_8018FE70);
+                func_80178B18(a0, &D_8018FE70);
                 ((Unkstruct_801202A0 *)a0)->unk34 = ((Unkstruct_801202A0 *)a0)->unk34 + 1;
             }
             break;
@@ -193,7 +193,7 @@ s32 param_1;
 {
     s32 ret;
 
-    if (func_80178970() != 0) {
+    if (func_80178970(param_1) != 0) {
         ((void (*)(void *))func_80178D18)((void *)param_1);
         if (((Unkstruct_801202A0 *)param_1)->unk34 >= 6) {
             func_80029514(0x2C6);
@@ -318,10 +318,10 @@ s32 param_1;
         ((Unkstruct_8001C9D0 *)*(s32 *)(s0 + 0x20))->head.unk10.w.unk12.u = 0x900;
         ((Unkstruct_801202A0 *)param_1)->unkD8.val = s0;
         ((Unkstruct_801202A0 *)param_1)->unk34 += 1;
-        func_80178B18(param_1, (s32)&D_80190078);
+        func_80178B18(param_1, &D_80190078);
         break;
     case 5:
-        if (((s32 (*)(s32))func_80178970)(param_1) != 0) {
+        if (func_80178970(param_1) != 0) {
             ((void (*)(s32))func_80178D18)(param_1);
             ((Unkstruct_801202A0 *)param_1)->unk34 = 0;
             CAST_SIGN(u16, param_1, 2) += 1;
@@ -469,12 +469,12 @@ void *arg0;
 
     s0 = (s32)arg0;
     if ((u32)guess_GetStoryProgress() < 0x2BC) {
-        func_80178CBC(s0, (s32)D_8018FEE0);
+        func_80178CBC(s0, D_8018FEE0);
     } else {
         if (*(s16 *)(s0 + 0x10A) != 0) {
-            func_80178CBC(s0, (s32)D_8018FFA0);
+            func_80178CBC(s0, D_8018FFA0);
         } else {
-            func_80178CBC(s0, (s32)D_8018FF38);
+            func_80178CBC(s0, D_8018FF38);
         }
     }
     *(s16 *)(s0 + 0x2) = 3;
@@ -552,7 +552,7 @@ void func_801858D4(s32 a0) {
         }
     }
 
-extern void func_80178BF8();   /* TU-canonical (ov_SC03_014_jr_801848E4.c L2534) */
+extern void func_80178BF8(void);   /* TU-canonical (ov_SC03_014_jr_801848E4.c L2534) */
 
 s32 func_801859B0(void *a0)
 {
@@ -2097,7 +2097,7 @@ void func_80188E00(s32 a0) {
                 *(u16 *)(obj + 0xE) = val2;
             }
 
-            func_80178B18(a0, (s32)D_80191ABC);
+            func_80178B18(a0, D_80191ABC);
 
             /* Source order here IS the emitted order: gcc's delay-slot filler
              * sinks the LAST store before the call into the jal's slot.
@@ -2278,7 +2278,7 @@ void func_80189310(s32 *a0) {
             func_80188F28((s32)a0);
         }
     }
-    ((int (*)(s32))func_80178970)((s32)a0);
+    func_80178970(a0);
     func_8018B128();
 }
 
@@ -2293,7 +2293,7 @@ s32 a0;
     if (((Unkstruct_801202A0 *)a0)->unk98 == 0) {
         func_80188C0C(a0);
     }
-    ((s32 (*)(s32))func_80178970)(a0);
+    func_80178970(a0);
 }
 
 
@@ -2341,7 +2341,7 @@ void func_8018950C(s32 a0) {
         func_80188D64(a0);
     }
 
-    ((void (*)(s32))func_80178970)(a0);
+    func_80178970(a0);
 }
 
 void func_801895BC(arg0)
@@ -2350,7 +2350,7 @@ void *arg0;
     if (((Unkstruct_801202A0 *)arg0)->unk34 != 0) {
         return;
     }
-    if (func_80178970() == 0) {
+    if (func_80178970(arg0) == 0) {
         return;
     }
     if (engData_801A5870 != 0) {
@@ -2633,11 +2633,11 @@ void func_80189C7C(void *a0) {
             D_801E31C0 = D_801E30B4[v0];
         }
 
-        func_80178CBC((s32)a0, (s32)&D_801E31E8);
+        func_80178CBC(a0, &D_801E31E8);
     } else {
         p = &D_801E3254;
         *p = ((Unkstruct_80189C7C *)s0)->unk0;
-        func_80178CBC((s32)a0, (s32)(p - 7));
+        func_80178CBC(a0, (s32)(p - 7));
     }
 
     ((Unkstruct_80189C7C_2 *)a0)->unk2 = 4;
@@ -2655,7 +2655,7 @@ void func_80189DC8(void *arg0) {
 
     ptr = ((Unkstruct_80189DC8 *)arg0)->blkDC.f.unkDC.val;
 
-    if (func_801789AC((s32)arg0) != 0) {
+    if (func_801789AC(arg0) != 0) {
         ((void (*)(void *))func_80178D18)(arg0);
 
         if ((u8)guess_TestGameFlag(D_801E2FF0[((Unkstruct_80189DC8_2 *)ptr)->unkA]) != 0) {
@@ -2811,7 +2811,7 @@ void func_8018A0F4(void *a0) {
  * so the def carries its own name (make check ov_SC03_014 rc=0).
  */
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr;                                         /* TU L72 */ // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern void func_80178BF8();                                      /* TU L2534 */
+extern void func_80178BF8(void);                                      /* TU L2534 */
 extern void RotTransSV(void *a0, void *a1, void *a2);            /* TU L2640 */
 
 s32 func_8018A224(param_1)

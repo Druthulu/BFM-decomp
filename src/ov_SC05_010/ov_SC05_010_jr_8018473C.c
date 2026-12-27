@@ -112,7 +112,7 @@ void func_8018473C(void *a0) {
         CAST_WIDTH(s32, wk, 8) += -0x300000;
         break;
     }
-    v = func_801789AC((s32)a0);
+    v = func_801789AC(a0);
     if (v == 1) {
         ((void (*)(s32))func_80178D18)((s32)a0);
     }

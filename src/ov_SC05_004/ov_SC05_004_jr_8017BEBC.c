@@ -20,7 +20,7 @@ extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 /* func_8017BEBC — ov_SC01_000_after — TMD-style model renderer (952 ins, jr-function).
  * Outer loop: per-part bbox -> RTPT/RTPS projection -> g.otz + screen cull.
@@ -809,7 +809,7 @@ void func_8017D7F4(s32 a0) {
     s32 v0;
     s32 p;
 
-    func_80178970();
+    func_80178970(a0);
 
     if (CAST_SIGN(s16, a0, 0x108) < 0x10) {
         if (((Unkstruct_801202A0 *)a0)->unkFE.h != 0) {
@@ -1013,7 +1013,7 @@ void func_8017DD14(s32 a0) {
     u16 v;
     s32 sp10[3];
 
-    func_80178970();
+    func_80178970(a0);
 
     v = CAST_WIDTH(u16, a0, 0x5E);
     if ((v == 0x9) | (v == 0x11)) {
@@ -1047,7 +1047,7 @@ void func_8017DDE8(s32 a0) {
     s32 v0, v1;
     s32 stack[3];
 
-    func_80178970();
+    func_80178970(a0);
 
     v0 = ((Unkstruct_801202A0 *)a0)->unk1C;
     v1 = -1;
@@ -1084,7 +1084,7 @@ void func_8017DDE8(s32 a0) {
 void func_8017DEB8(s32 a0)
 {
 
-    if (func_80178970() == 0) return;
+    if (func_80178970(a0) == 0) return;
 
     ((void (*)(s32))func_80178D18)(a0);
 
@@ -1107,7 +1107,7 @@ void func_8017DF10(s32 a0)
         goto L_8017D524;
     }
 
-    func_80178B18(s0, (s32)&D_80185310);
+    func_80178B18(s0, &D_80185310);
     ((Unkstruct_801202A0 *)s0)->extD.kSC03_002_8017CF30.unk100 = 1;
     ((Unkstruct_801202A0 *)s0)->unk2 = 8;
     return;
@@ -1367,7 +1367,7 @@ s32 func_8017E808(u8 *a0) {
 
 
 extern s32 guess_TestGameFlag(s32 arg);
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 void func_8017E91C(s32 a0)
 {
@@ -1385,10 +1385,10 @@ void func_8017E91C(s32 a0)
         }
         func_80178BF8();
         func_801746A4();
-        func_80178CBC(a0, (s32)&D_80185428);
+        func_80178CBC(a0, &D_80185428);
         break;
     case 1:
-        if (((s32 (*)(s32))func_80178970)(a0) == 0) {
+        if (func_80178970(a0) == 0) {
             return;
         }
         ((void (*)(s32))func_80178D18)(a0);
@@ -1449,7 +1449,7 @@ void func_8017EA18(s32 a0) {
 #undef SHARED_FN
 
 void func_8017EA84(void *arg0) {
-    ((void (*)(void *, void *))func_80178CBC)(arg0, &D_801854E0);
+    func_80178CBC(arg0, &D_801854E0);
     ((Unkstruct_801202A0 *)arg0)->unk2 = 0x3;
 }
 
@@ -1457,7 +1457,7 @@ void func_8017EA84(void *arg0) {
 #include "../shared/ov/cls_af195cefe97a.h"
 #undef SHARED_FN
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 func_8017EAFC(a0)
 void *a0;

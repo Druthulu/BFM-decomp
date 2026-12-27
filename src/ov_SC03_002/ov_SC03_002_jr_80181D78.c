@@ -9,7 +9,7 @@ extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 void func_80181D78(s32 a0) {
     s32 r;
@@ -183,7 +183,7 @@ void func_801822C8(void) {
     void func_8018232C(short *a0) {
         ((Unkstruct_801202A0 *)a0)->unk2 = 0x3;
         ((Unkstruct_801202A0 *)a0)->unk34 = 0;
-        ((void (*)(s32 *, s32))func_80178CBC)((s32 *)a0, (s32)&D_80189A6C);
+        func_80178CBC(a0, &D_80189A6C);
     }
 
 void func_8018235C(void *arg0) {
@@ -232,7 +232,7 @@ void func_80182418(void *a0)
 }
 
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 void *func_80182498(void *a0) {
     a0 = (void *)((Unkstruct_801202A0 *)a0)->unk64;
@@ -414,11 +414,11 @@ void func_801828C0(void *a0) {
     case 0:
         if ((D_80126B9C & 0x8000000) != 0) {
             ((Unkstruct_801202A0 *)a0)->unk34 = 1;
-            func_80178B18((s32)a0, (s32)&D_80189D4C);
+            func_80178B18(a0, &D_80189D4C);
         }
         break;
     case 1:
-        if (((s32 (*)(s32))func_80178970)((s32)a0) != 0) {
+        if (func_80178970(a0) != 0) {
             ((void (*)(s32))func_80178D18)((s32)a0);
             guess_SetGameFlag(0x10B, 1);
             guess_FreeActor(a0);
@@ -661,7 +661,7 @@ s32 aF801848DC(Unkstruct_801202A0 *a0) __asm__("func_80182E88");
 s32 func_80182F0C(s32 a0) {
     extern s32 aD_801CB9C0[] __asm__("engData_801A5788"); /* one-word view without a struct cast (T18.c20, was E4) */
 
-    extern s32 engData_801A5788;
+
     u8 *p;
     s32 s0;
     s32 t;
@@ -1130,7 +1130,7 @@ void func_80183C10(void *a0) {
         ((Unkstruct_801202A0 *)a0)->unk34 = 2;
         break;
     case 2:
-        if (((s32 (*)(s32))func_80178970)((s32)a0) != 0) {
+        if (func_80178970(a0) != 0) {
             ((void (*)(s32))func_80178D18)((s32)a0);
             ((Unkstruct_801202A0 *)a0)->unk34 = 0;
         }
@@ -1335,7 +1335,7 @@ s32 func_8018418C(s32 a0) {
     }
 }
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 void *func_80184218(void *a0) {
     if (currentLocationId == 0x3069) {

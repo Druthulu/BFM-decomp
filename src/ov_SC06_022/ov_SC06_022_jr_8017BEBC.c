@@ -1393,7 +1393,7 @@ void func_8017F684(s32 param_1)
         guess_g_PlayerPosX = ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u;
         guess_g_PlayerPosY = CAST_ALIAS(u16, param_1, 0xA) - 0x30;
         guess_g_PlayerPosZ = CAST_ALIAS(u16, param_1, 0xE);
-        func_80178B18(param_1, (s32)&D_801910D0);
+        func_80178B18(param_1, &D_801910D0);
         guess_RequestSound(0xB01, 0);
     }
 }
@@ -1424,7 +1424,7 @@ void func_8017F704(s32 arg0)
         break;
     }
 
-    if (((int (*)(s32))func_80178970)(arg0) != 0) {
+    if (func_80178970(arg0) != 0) {
         ((void (*)(s32))func_80178D18)(arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = ((Unkstruct_801202A0 *)arg0)->unk2 + 1;
     }

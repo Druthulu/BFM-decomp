@@ -3,12 +3,12 @@
 
     void func_801CBB54(Unkstruct_801202A0 *arg0) {
         arg0->unk2 = 10;
-        ((void (*)(s32, s32))func_80178CBC)((int)arg0, (int)&D_801CC890);
+        func_80178CBC(arg0, &D_801CC890);
     }
 
 void func_801CBB80(u8 * a0)
 {
-    if (func_80178970((s32 *)a0)) {
+    if (func_80178970(a0)) {
         func_80029514(0x78);
         guess_SetGameFlag(0xED, 1);
         func_80178D18((u8 *)a0);

@@ -32,7 +32,7 @@ extern void (*D_801E8664[])(void);
 
 extern s32 func_80012ABC(s32, s32, s32);
 extern MATRIX *RotMatrixZYX(s32, s32);
-extern void guess_SetMainCameraHandler(s32, s32);
+extern void guess_SetMainCameraHandler(void (*)(Unkstruct_80126948 *), s32);
 extern void func_8012A094(Unkstruct_80126948 *);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *, void *);
 extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *, SVECTOR *);
@@ -46,7 +46,7 @@ extern s32 func_80171D78(Unkstruct_80126B58 *, SVECTOR *);
 extern void func_80174438(s32);
 extern void func_80175414(s32);
 extern s32 func_801789AC(); // K&R: 0/1 of 1 args
-extern s32 func_80178B18(Unkstruct_801202A0 *, s32);
+extern void func_80178B18(Unkstruct_801202A0 *, Cmd_80178D40 *);
 extern void func_80178CBC(Unkstruct_801202A0 *, s32);
 extern s32 func_801847BC(void *, void *);
 extern s32 func_80184D00(s32);

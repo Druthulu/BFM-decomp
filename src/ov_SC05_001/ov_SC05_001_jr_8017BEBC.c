@@ -977,7 +977,7 @@ void func_8017DE1C(s32 a0) {
                 return;
             }
         }
-        func_80178B18(a0, (s32)D_80189570);
+        func_80178B18(a0, D_80189570);
         ((Unkstruct_801202A0 *)a0)->unk10A.h = 1;
         ((Unkstruct_801202A0 *)a0)->unk2 = 0xA;
     } else {
@@ -1456,7 +1456,7 @@ void func_8017F268(s32 a0) {
     case 0:
         if ((u16)(guess_g_PlayerPosX - ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + 0x17F) < 0xFF) {
             if ((func_8014CB2C() & 0x7FFFFFFF) == 2) {
-                func_80178B18(a0, (s32)D_80189728);
+                func_80178B18(a0, D_80189728);
                 ((Unkstruct_801202A0 *)a0)->unkFE.h = 1;
                 ((Unkstruct_801202A0 *)a0)->unk1C = 0x30;
                 ((Unkstruct_801202A0 *)a0)->unk34 = ((Unkstruct_801202A0 *)a0)->unk34 + 1;
@@ -1470,7 +1470,7 @@ void func_8017F268(s32 a0) {
          * source passed the object pointer. Same resolution already banked in
          * src/ov_SC02_027/ov_SC02_027_jr_8017D898.c:4859 (law 4 / §181.4): keep the
          * TU's raw declaration, cast at the use site. */
-        ((s32 (*)(s32))func_80178970)(a0);
+        func_80178970(a0);
         if ((((Unkstruct_801202A0 *)a0)->unk1C & 0xF) == 0) {
             func_8013C9C4(&D_801861E8);
         }
@@ -2135,7 +2135,7 @@ void func_80180034(s32 a0) {
  * declarations in this same TU. */
 
 void func_8018029C(s32 param_1) {
-    func_80178B18(param_1, (s32)D_80189B10);
+    func_80178B18(param_1, D_80189B10);
     func_8016F2A8();
     func_8016F2EC();
     ((Unkstruct_801202A0 *)param_1)->unkFE.h = 0x14;

@@ -2004,7 +2004,7 @@ void func_80183814(void *a0) {
         break;
     }
 
-    if (((s32 (*)(s32))func_80178970)((s32)a0) != 0) {
+    if (func_80178970(a0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)a0);
         ((Unkstruct_801202A0 *)a0)->unk2 = 3;
     }

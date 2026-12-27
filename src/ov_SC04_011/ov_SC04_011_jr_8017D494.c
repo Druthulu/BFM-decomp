@@ -2970,7 +2970,7 @@ void func_80182DCC(s32 a0) {
         func_8018637C(a0, *(s32 *)((s32)&D_80194554 + v0));
         ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC04_011_801832DC.unkF2 = 0;
         ((Unkstruct_801202A0 *)a0)->unk10A.h = 0;
-        func_80178B18(a0, (s32)&D_801945A4);
+        func_80178B18(a0, &D_801945A4);
         ((Unkstruct_801202A0 *)a0)->unk34 = ((Unkstruct_801202A0 *)a0)->unk34 + 1;
         break;
     case 1:
@@ -3026,7 +3026,7 @@ void func_80182DCC(s32 a0) {
     case 7:
         break;
     }
-    ((void (*)(s32))func_80178970)(a0);
+    func_80178970(a0);
 }
 
 
@@ -5790,13 +5790,13 @@ void func_80187068(s32 a0) {
         }
         func_80139A68(4, 0);
         func_80139A68(0xC, 1);
-        func_80178B18(a0, (s32)D_80194378);
+        func_80178B18(a0, D_80194378);
         state = ((Unkstruct_801202A0 *)a0)->unk34;
         ((Unkstruct_801202A0 *)a0)->unk10A.h = 0;
         ((Unkstruct_801202A0 *)a0)->unk34 = state + 1;
         break;
     case 1:
-        if (((s32 (*)(s32))func_80178970)(a0) == 0) {
+        if (func_80178970(a0) == 0) {
             return;
         }
         ((void (*)(s32))func_80178D18)(a0);
@@ -9094,11 +9094,11 @@ void func_8018C4BC(s32 arg0)
             return;
         if ((u16)(guess_g_PlayerActor.unk0 - 2) < 2)
             return;
-        func_80178B18(arg0, (s32)&D_801948A8);
+        func_80178B18(arg0, &D_801948A8);
         ((Unkstruct_801202A0 *)arg0)->unk34 = ((Unkstruct_801202A0 *)arg0)->unk34 + 1;
         break;
     case 1:
-        if (((int (*)(s32))func_80178970)(arg0) == 0)
+        if (func_80178970(arg0) == 0)
             return;
         ((void (*)(s32))func_80178D18)(arg0);
         ((Unkstruct_801202A0 *)arg0)->unk34 = ((Unkstruct_801202A0 *)arg0)->unk34 + 1;

@@ -414,7 +414,7 @@ void func_8017DA68(void *a0)
         guess_SetGameFlag(0x130, 0);
         guess_SetGameFlag(0x131, 0);
         guess_SetGameFlag(0x133, 0);
-        func_80178B18((s32)a0, (s32)D_80182230);
+        func_80178B18(a0, D_80182230);
         ((Unkstruct_801202A0 *)a0)->unk2 += 1;
     }
 }
@@ -426,10 +426,10 @@ void func_8017DB54(int param_1)
 
     if ((func_800149E0(0) & 0x840) == 0 || func_800CF8B4() == 0) {
         if ((u8)guess_TestGameFlag(0x125) != 0) {
-            ((void (*)(s32, void *))func_8017B490)(param_1, &D_801821D0);
+            func_8017B490(param_1, &D_801821D0);
         }
         if ((u8)guess_TestGameFlag(0x126) != 0) {
-            ((void (*)(s32, void *))func_8017B490)(param_1, &D_801821E0);
+            func_8017B490(param_1, &D_801821E0);
         }
         if ((u8)guess_TestGameFlag(0x12B) != 0) {
             guess_SetGameFlag(0x12B, 0);

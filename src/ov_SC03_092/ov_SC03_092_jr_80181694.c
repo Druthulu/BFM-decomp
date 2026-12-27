@@ -10,7 +10,7 @@ extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
 #include "common.h"
@@ -764,11 +764,11 @@ void func_8018322C(void *a0) {
             D_801B0110 = D_801B0004[v0];
         }
 
-        func_80178CBC((s32)a0, (s32)&D_801B0138);
+        func_80178CBC(a0, &D_801B0138);
     } else {
         p = &D_801B01A4;
         *p = ((Unkstruct_8017DF78 *)s0)->unk0;
-        func_80178CBC((s32)a0, (s32)(p - 7));
+        func_80178CBC(a0, (s32)(p - 7));
     }
 
     ((Unkstruct_801202A0 *)a0)->unk2 = 4;
@@ -789,7 +789,7 @@ void func_80183378(void *arg0) {
 
     ptr = ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val;
 
-    if (func_801789AC((s32)arg0) != 0) {
+    if (func_801789AC(arg0) != 0) {
         ((void (*)(void *))func_80178D18)(arg0);
 
         if ((u8)guess_TestGameFlag(D_801AFF40[((Unkstruct_8017DF78 *)ptr)->unkA]) != 0) {
@@ -943,7 +943,7 @@ void func_80183764(void *a0) {
     }
 }
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 aF8018A224(void *) __asm__("func_801837D4");
 
@@ -1022,7 +1022,7 @@ void func_80183908(s32 param_1) {
 
     void func_80183A10(void * arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk2 = 4;
-        func_80178CBC((int)arg0, (int)&D_801B02EC);
+        func_80178CBC(arg0, &D_801B02EC);
     }
 
 #define SHARED_FN func_80183A3C
@@ -1088,7 +1088,7 @@ s32 func_80183BC8(void) {
 #include "../shared/ov/cls_07edf16b34a0.h"
 #undef SHARED_FN
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 /* §71 sibling: identical shape to func_8018F390 (same TU, this file, guess_g_PlayerModelPtr/RotTransSV/
  * func_80135888/func_8012BDBC/func_80178BF8/func_80172710 idiom) already MATCHED -- only the
@@ -1224,7 +1224,7 @@ void func_80183FB0(void *a0)
 
     ptr = &D_801B03F0;
     *ptr = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u | (CAST_SIGN(s16, (s32)a0, 0xE) << 16);
-    func_80178B18((s32)a0, (s32)(ptr - 1));
+    func_80178B18(a0, (s32)(ptr - 1));
     func_8012AD44((s32 *)a0, 2);
 }
 
@@ -1318,7 +1318,7 @@ void func_8018423C(void *a0)
 void func_80184324(s32 param) {
     s32 local;
 
-    if (((s32 (*)(s32))func_80178970)(param) != 0) {
+    if (func_80178970(param) != 0) {
         ((void (*)(s32))func_80178D18)(param);
         local = ((Unkstruct_801202A0 *)param)->blkDC.f.unkDC.val;
         func_800D1724(local);

@@ -9,9 +9,9 @@ extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
 extern void func_80178BF8(void);
-extern void func_80178BF8();   /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2541) */
+extern void func_80178BF8(void);
+extern void func_80178BF8(void);   /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2541) */
 
 void func_801808D4(void *arg0)
 {
@@ -265,12 +265,12 @@ join:
         arg = D_80191868[((s32 (*)(void))func_80184B44)()];
     }
 
-    ((void (*)(s32, s32))func_80178CBC)((s32)a0, arg);
+    func_80178CBC(a0, arg);
 }
 
     void func_80180ED0(short *a0) {
         ((Unkstruct_801202A0 *)a0)->unk2 = 0x7;
-        func_80178CBC((s32 *)a0, (s32)&D_80191568);
+        func_80178CBC(a0, &D_80191568);
     }
 
 void func_80180EFC(s32 a0) {
@@ -303,7 +303,7 @@ extern void func_80178BF8(void);
  *     gcc-2.7.2 CSE invalidates memory on the global store, so re-express both
  */
 
-extern void func_80178BF8();   /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2541) */
+extern void func_80178BF8(void);   /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2541) */
 
 s32 func_80180FB4(void *a0)
 {
@@ -419,7 +419,7 @@ void func_801811D8(void *a0)
 
 void func_80181268(void *a0) {
 
-    if (func_80178970() != 0) {
+    if (func_80178970(a0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)a0);
         ((Unkstruct_801202A0 *)a0)->unk2 = 3;
         guess_SetObjectPosAndYaw((s32)a0, (s32)&D_80191538);
@@ -485,7 +485,7 @@ void func_80181414(arg0)
 void * arg0;
 {
 
-    if (func_80178970() != 0) {
+    if (func_80178970(arg0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 5;
         ((void (*)(s32, s32))func_801849B8)((int)arg0, (int)&D_80191530);
@@ -494,14 +494,14 @@ void * arg0;
 
     void func_80181464(void * arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk2 = 11;
-        func_80178CBC((int)arg0, (int)&D_80191840);
+        func_80178CBC(arg0, &D_80191840);
     }
 
 void func_80181490(void *arg0)
 {
     extern short D_801B9A64;
 
-    if (func_80178970() != 0) {
+    if (func_80178970(arg0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)arg0);
         CAST_ALIAS(short, (char *)arg0, 0x2) = D_801ECE78;
         ((Unkstruct_801202A0 *)arg0)->unk34 = D_801ECE7A;
@@ -559,7 +559,7 @@ void func_8018166C(void *arg0) {
     guess_SetObjectPosAndYaw((s32)arg0, (s32)&D_801918B4);
     guess_ShowObjectModel((s32)arg0);
     ((void (*)(s32 *, s32))guess_StartActorSequence)((s32 *)arg0, (s32)&D_801B9A0C);
-    ((void (*)(s32 *, s32))func_80178CBC)((s32 *)arg0, (s32)&D_80191910);
+    func_80178CBC(arg0, &D_80191910);
 }
 
 
@@ -624,7 +624,7 @@ void func_801817F0(void *arg0) {
 void func_80181830(void *a0) {
 
     extern short D_801918B4;
-    if (func_80178970() != 0) {
+    if (func_80178970(a0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)a0);
         ((Unkstruct_801202A0 *)a0)->unk2 = 3;
         guess_SetObjectPosAndYaw((s32)a0, (s32)&D_801918B4);
@@ -685,7 +685,7 @@ void func_8018193C(void *a0) {
     ((Unkstruct_801202A0 *)a0)->unkD4.p = func_801788B8((s32)a0, (s32)&func_80181A4C);
 }
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 func_80181A4C(void *a0)
 {
@@ -735,7 +735,7 @@ void func_80181B30(void *a0) {
 
     void func_80181B6C(void * arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk2 = 4;
-        func_80178CBC((int)arg0, (int)&D_80191A54);
+        func_80178CBC(arg0, &D_80191A54);
     }
 
 void func_80181B98(s32 a0) {
@@ -765,13 +765,12 @@ void func_80181C1C(void)
     guess_SetGameFlag(0x124, 1);
 }
 
-extern s32 engData_801A586C;
 
 void func_80181C60(void) {
     if (((s32 (*)(void))func_80184B44)() > 0) {
-        CAST_WIDTH(s32, engData_801A586C, 4) = 0x10;
+        engData_801A586C->a.w = 0x10;
     } else {
-        CAST_WIDTH(s32, engData_801A586C, 4) = 0x11;
+        engData_801A586C->a.w = 0x11;
     }
 }
 
@@ -793,7 +792,7 @@ void func_80181CA4(void *arg0) {
 
 void func_80181D00(void * arg0) {
 
-    if (func_80178970() != 0) {
+    if (func_80178970(arg0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 2;
         ((void (*)(s32, s32))func_801849B8)((int)arg0, (int)&D_801919AC);
@@ -967,7 +966,7 @@ void func_80182234(void *a0) {
 
     void func_80182270(void * arg0) {
         *(short *)((char *)arg0 + 0x2) = 5;
-        func_80178CBC((int)arg0, (int)&D_80191B18);
+        func_80178CBC(arg0, &D_80191B18);
     }
 
 void func_8018229C(s32 a0) {
@@ -983,7 +982,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 #include "../shared/ov/cls_ab45ab3cffb2.h"
 #undef SHARED_FN
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 extern s32 func_80182318_def(void *a0) __asm__("func_80182318");
 
@@ -1067,7 +1066,7 @@ void * arg0;
 {
 
     extern s32 D_801B9C0C;
-    if (func_80178970() != 0) {
+    if (func_80178970(arg0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 3;
         ((void (*)(s32, s32))guess_StartActorSequence)((int)arg0, (int)&(*(short *)&D_801B9C0C));
@@ -1102,11 +1101,11 @@ void func_80182564(s32 a0) {
         break;
     }
     case 1:
-        func_80178CBC(a0, (s32)&D_80191BA8);
+        func_80178CBC(a0, &D_80191BA8);
         ((Unkstruct_801202A0 *)a0)->unk34 = ((Unkstruct_801202A0 *)a0)->unk34 + 1;
         break;
     case 2: {
-        if (((s32 (*)(s32))func_80178970)(a0) == 0) {
+        if (func_80178970(a0) == 0) {
             break;
         }
         ((void (*)(s32))func_80178D18)(a0);

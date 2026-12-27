@@ -748,7 +748,7 @@ void func_80180010(s32 param_1)
             guess_SetGameFlag(0x128, 0);
             *(u16 *)(param_1 + 0xDE) = 0;
             *(u16 *)(param_1 + 0xDC) = 0;
-            func_80178B18(param_1, (s32)D_801BBE98);
+            func_80178B18(param_1, D_801BBE98);
             *(s32 *)(param_1 + 0x1C) = 0;
             *(u16 *)(param_1 + 2) = *(u16 *)(param_1 + 2) + 1;
         }
@@ -883,7 +883,7 @@ void func_8018041C(s32 param_1)
         (*(s32 *)(param_1 + 0x1C))--;
     } else {
         if (guess_GetPlayerControlScript() == 0) {
-            func_80178B18(param_1, (s32)D_801BC348);
+            func_80178B18(param_1, D_801BC348);
             *(u16 *)(param_1 + 2) = *(u16 *)(param_1 + 2) + 1;
         }
     }

@@ -21,7 +21,7 @@ extern s32 guess_TestGameFlag(s32);
 extern u16 D_801270C0;
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 /* func_8017D604 — ov_SC01_000_after — TMD-style model renderer (952 ins, jr-function).
  * Outer loop: per-part bbox -> RTPT/RTPS projection -> g.otz + screen cull.
@@ -1098,7 +1098,7 @@ void *arg0;
     } else {
         a1 = (s32)&D_80189614;
     }
-    func_80178CBC((s32)arg0, a1);
+    func_80178CBC(arg0, a1);
     ((Unkstruct_801202A0 *)arg0)->unk2 += 1;
 }
 
@@ -1106,7 +1106,7 @@ void *arg0;
 #include "../shared/ov/cls_af195cefe97a.h"
 #undef SHARED_FN
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 #define SHARED_FN func_8017FCD0
 #include "../shared/ov/cls_15340afa69be.h"
@@ -1703,10 +1703,10 @@ void func_8018112C(void *arg0) {
     guess_SetObjectPosAndYaw((s32)arg0, (s32)&D_80189850);
     guess_ShowObjectModel((s32)arg0);
     ((void (*)(s32 *, s32))guess_StartActorSequence)((s32 *)arg0, (s32)&D_801BDBB8);
-    ((void (*)(s32 *, s32))func_80178CBC)((s32 *)arg0, (s32)&D_801898A4);
+    func_80178CBC(arg0, &D_801898A4);
 }
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 #define SHARED_FN func_8018118C
 #include "../shared/ov/cls_cb7f2447f20c.h"
@@ -1748,7 +1748,7 @@ void func_80181280(void *a0) {
     extern s32 D_80189850;
     extern u8 D_80189874[];
 
-    if (func_80178970() != 0) {
+    if (func_80178970(a0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)a0);
         ((Unkstruct_801202A0 *)a0)->unk2 = 2;
         guess_StartActorSequence((s32)a0, (s32)&D_801BD368);
@@ -1793,7 +1793,7 @@ void func_8018137C(void *a0) {
 
 
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 func_801813E4(void *a0)
 {

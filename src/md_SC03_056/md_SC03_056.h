@@ -8,7 +8,7 @@ extern short D_801CC890;
 extern short D_801CC950;
 
 extern void func_80162120(void);
-extern s32 func_80178970(s32 *);
+extern int func_80178970(Unkstruct_801202A0 *);
 extern void func_80178CBC(Unkstruct_801202A0 *, s32);
 extern void func_80178D18(u8 *);
 extern s32 func_8018151C(s32);

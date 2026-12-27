@@ -769,7 +769,7 @@ void func_80187084(void *a0)
     s32 m;
     s32 v1;
 
-    func_801789AC((s32)a0);
+    func_801789AC(a0);
 
     *(u16 *)((s32)a0 + 0xA) ^= 2;
     cnt = *(s32 *)((s32)a0 + 0x1C) - 1;
@@ -1067,7 +1067,7 @@ void func_80187730(s32 a0) {
 
 void func_80187860(void *arg0) {
 
-    func_80178B18((s32)arg0, (s32)&D_8018FB48);
+    func_80178B18(arg0, &D_8018FB48);
     func_801746DC();
     *(s16 *)((u8 *)arg0 + 0x2) = 0x21;
     *(s32 *)((u8 *)arg0 + 0x1C) = 0x80;
@@ -1597,7 +1597,7 @@ void func_8018870C(s32 a0)
         return;
     }
 
-    func_80178B18(a0, (s32)&D_8018FCB8);
+    func_80178B18(a0, &D_8018FCB8);
     func_801746DC();
 
     ((Unkstruct_801202A0 *)a0)->unk2 = 6;

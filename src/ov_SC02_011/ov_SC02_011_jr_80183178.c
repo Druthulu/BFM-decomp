@@ -14,7 +14,7 @@
 void func_80183178(s32 a0) {
 
     extern short D_801F3EA4;
-    extern s16 engData_801A58E4;
+
     s32 s0 = a0;
 
     switch (((Unkstruct_801202A0 *)s0)->unk34) {
@@ -529,7 +529,6 @@ void func_80184134(s32 param_1) {
  * vs. duplicated in the source is a REGALLOC dial, not just a jump dial.) */
 
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern s16 engData_801A58E4;
 
 void func_8018418C(s32 a0) {
     s32 s0 = a0;
@@ -1550,7 +1549,7 @@ void func_80185AAC(s32 arg0)
 void func_80185BA4(s32 a0) {
     func_800D0C48(1);
     ((Unkstruct_801202A0 *)a0)->unk1C = 0x20;
-    func_80178B18(a0, (s32) D_80195910);
+    func_80178B18(a0, D_80195910);
     func_8012AD44((s32 *)a0, 2);
 }
 
@@ -1686,7 +1685,7 @@ void func_80185E20(s32 a0) {
             func_80185FA0(a0);
         }
     }
-    ((s32 (*)(s32))func_80178970)(a0);
+    func_80178970(a0);
 }
 
 void func_80185FA0(s32 param_1)
@@ -1902,7 +1901,7 @@ void func_80186430(s32 a0) {
                 *(u16 *)(t1 + 0xE) = vE;
             }
 
-            func_80178B18(self, (s32) D_80195B5C);
+            func_80178B18(self, D_80195B5C);
 
             ((Unkstruct_801202A0 *)self)->unkC1 = 0;
             ((Unkstruct_801202A0 *)self)->unk5C.h.unk5C = 0;
@@ -2182,7 +2181,7 @@ void func_80186CB4(s32 a0)
 {
 
     s32 s0 = a0;
-    s32 ret = func_80178970();
+    s32 ret = func_80178970(a0);
 
     switch (*(u16 *)(s0 + 0x34)) {
     case 0:
@@ -2232,7 +2231,7 @@ void func_80186D78(s32 *a0) {
             func_80186558((s32)a0);
         }
     }
-    ((int (*)(s32))func_80178970)((s32)a0);
+    func_80178970(a0);
     func_8018B1B0();
 }
 
@@ -2245,7 +2244,7 @@ void func_80186E24(s32 a0) {
     if (((Unkstruct_801202A0 *)a0)->unk98 == 0) {
         func_801861FC(a0);
     }
-    ((s32 (*)(s32))func_80178970)(a0);
+    func_80178970(a0);
 }
 
     void func_80186E94(s32 arg0) {
@@ -2266,13 +2265,13 @@ void func_80186E24(s32 a0) {
                 func_80186250(arg0);
             }
         }
-        ((void (*)(s32))func_80178970)(arg0);
+        func_80178970(arg0);
     }
 
     extern char D_801959A8[];
     void func_80186F24(int param_1)
     {
-        ((void (*)(void))func_80178970)();
+        func_80178970(param_1);
         func_80186558(param_1);
         if (func_801865E4(param_1, (void *)&D_801959A8) != 0) {
             func_801862A4(param_1);
@@ -2317,7 +2316,7 @@ void func_80186F74(s32 a0) {
         }
     }
 
-    ((void (*)(s32))func_80178970)(a0);
+    func_80178970(a0);
 }
 
 
@@ -2327,7 +2326,7 @@ void func_80187018(s32 a0)
 {
     s32 s0 = a0;
 
-    func_80178970();
+    func_80178970(a0);
     if ((*(u32 *)(s0 + 0x1C) & 0xF) == 0) {
         func_8013C9C4(&D_80195CAC);
     }
@@ -2339,7 +2338,7 @@ void func_80187018(s32 a0)
 void func_8018707C(s32 a0)
 {
 
-    if (func_80178970() == 0) return;
+    if (func_80178970(a0) == 0) return;
     if (engData_801A5870 != 0) return;
     ((void (*)(s32))func_80178D18)(a0);
     ((void (*)(s32))guess_FreeActor)(a0);

@@ -18,7 +18,7 @@ extern s32 guess_TestGameFlag(s32);
 extern u16 D_801270C0;
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 /* func_8017D604 — ov_SC01_000_after — TMD-style model renderer (952 ins, jr-function).
  * Outer loop: per-part bbox -> RTPT/RTPS projection -> g.otz + screen cull.
@@ -706,7 +706,7 @@ void func_8017EE50(s32 obj) {
         break;
     case 5:
         ((Unkstruct_801202A0 *)obj)->unk34 = ((Unkstruct_801202A0 *)obj)->unk34 + 1;
-        ((void (*)(s32 *, s32))func_80178CBC)((s32 *)obj, (s32)&D_80187270);
+        func_80178CBC(obj, &D_80187270);
         break;
     case 6:
         if (func_801789AC(obj) != 0) {
@@ -726,13 +726,12 @@ void func_8017EE50(s32 obj) {
 #undef SHARED_FN
 
 
-extern s32 engData_801A586C;
 
 void func_8017F030(void) {
     s32 iVar1;
 
     iVar1 = func_801815AC();
-    *(void **)(engData_801A586C + 4) = (void *)D_8018721C[iVar1];
+    engData_801A586C->a.p = (void *)D_8018721C[iVar1];
 }
 
 void func_8017F068(s32 obj) {
@@ -755,10 +754,10 @@ void func_8017F0DC(s32 obj) {
         break;
     case 1:
         ((Unkstruct_801202A0 *)obj)->unk34 = ((Unkstruct_801202A0 *)obj)->unk34 + 1;
-        ((void (*)(s32 *, s32))func_80178CBC)((s32 *)obj, (s32)&D_80187238);
+        func_80178CBC(obj, &D_80187238);
         break;
     case 2:
-        if (((s32 (*)(s32))func_80178970)(obj) != 0) {
+        if (func_80178970(obj) != 0) {
             ((void (*)(s32))func_80178D18)(obj);
             ((Unkstruct_801202A0 *)obj)->unk2 = 2;
             ((Unkstruct_801202A0 *)obj)->unk34 = 0;
@@ -780,7 +779,7 @@ void func_8017F1D4(void *arg0) {
     }
 }
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 func_8017F24C(void *a0)
 {
@@ -882,7 +881,7 @@ void func_8017F494(void *arg0) {
     } else {
         a1 = (s32)&D_80187484;
     }
-    func_80178CBC((s32)arg0, a1);
+    func_80178CBC(arg0, a1);
     ((Unkstruct_8017F494 *)arg0)->unk2 += 1;
 }
 
@@ -890,7 +889,7 @@ void func_8017F494(void *arg0) {
 #include "../shared/ov/cls_af195cefe97a.h"
 #undef SHARED_FN
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 #define SHARED_FN func_8017F56C
 #include "../shared/ov/cls_15340afa69be.h"
@@ -1468,10 +1467,10 @@ void func_80180918(void *arg0) {
     guess_SetObjectPosAndYaw((s32)arg0, (s32)&D_801875D8);
     guess_ShowObjectModel((s32)arg0);
     ((void (*)(s32 *, s32))guess_StartActorSequence)((s32 *)arg0, (s32)&D_801A8A0C);
-    ((void (*)(s32 *, s32))func_80178CBC)((s32 *)arg0, (s32)&D_8018762C);
+    func_80178CBC(arg0, &D_8018762C);
 }
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 #define SHARED_FN func_80180978
 #include "../shared/ov/cls_cb7f2447f20c.h"
@@ -1511,7 +1510,7 @@ void func_80180A6C(void *a0) {
     extern s32 D_801875D8;
     extern u8 D_801875FC[];
 
-    if (func_80178970() != 0) {
+    if (func_80178970(a0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)a0);
         ((Unkstruct_801202A0 *)a0)->unk2 = 2;
         guess_StartActorSequence((s32)a0, (s32)&D_801A81BC);
@@ -1807,7 +1806,7 @@ s32 aF801848DC(Unkstruct_801202A0 *a0) __asm__("func_801810B8");
 s32 func_8018113C(s32 a0) {
     extern s32 aD_801BC620[] __asm__("engData_801A5788"); /* one-word view without a struct cast (T18.c20, was E4) */
 
-    extern s32 engData_801A5788;
+
     u8 *p;
     s32 s0;
     s32 t;
@@ -2276,7 +2275,7 @@ void func_80181E40(void *a0) {
         ((Unkstruct_801202A0 *)a0)->unk34 = 2;
         break;
     case 2:
-        if (((s32 (*)(s32))func_80178970)((s32)a0) != 0) {
+        if (func_80178970(a0) != 0) {
             ((void (*)(s32))func_80178D18)((s32)a0);
             ((Unkstruct_801202A0 *)a0)->unk34 = 0;
         }
@@ -2481,7 +2480,7 @@ s32 func_801823BC(s32 a0) {
     }
 }
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 void *func_80182448(void *a0) {
     if (currentLocationId == 0x3069) {

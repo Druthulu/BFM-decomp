@@ -377,7 +377,6 @@ s32 func_80012B04(s32 a0, s32 a1, s32 a2);
 
 #include "../shared/ov/func_801733CC.h"
 
-void func_801734BC(s32 a0, SVECTOR *a1);
 
 
 #include "../shared/ov/func_801733FC.h"
@@ -1015,12 +1014,7 @@ void guess_ShowEneLabelAndValue(u16 *arg0) {
 // @class: regalloc-order
 // @stuck: none — MATCH (result pinned to $v0 forces call-result copy to $v1 + delay-slot zero)
 
-int func_80178970(void)
-{
-    if (((s32 (*)(void))func_801789AC)() && !engData_801A5870)
-        return 1;
-    return 0;
-}
+#include "../shared/ov/func_80178970.h"
 
 
 

@@ -9,9 +9,9 @@ extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
 extern void func_80178BF8(void);
-extern void func_80178BF8();   /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2541) */
+extern void func_80178BF8(void);
+extern void func_80178BF8(void);   /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2541) */
 extern short D_801C37E8;
 
 #include "common.h"
@@ -91,25 +91,25 @@ extern s32 guess_TestGameFlag(s32 arg);
     void func_801851D8(short *a0) {
         ((Unkstruct_801202A0 *)a0)->unk2 = 0x8;
         ((Unkstruct_801202A0 *)a0)->unk34 = 0;
-        func_80178CBC((s32 *)a0, (s32)&D_801926F8);
+        func_80178CBC(a0, &D_801926F8);
     }
 
 void func_80185208(void *a0) {
     *(short *)((char *)a0 + 0x2) = 0xe;
     *(short *)((char *)a0 + 0x34) = 0;
-    ((void (*)(int, int))func_80178CBC)((int)a0, (int)&D_80192740);
+    func_80178CBC(a0, &D_80192740);
 }
 
     void func_80185238(short *a0) {
         ((Unkstruct_801202A0 *)a0)->unk2 = 0x4;
         ((Unkstruct_801202A0 *)a0)->unk34 = 0;
-        func_80178CBC((s32 *)a0, (s32)&D_80192748);
+        func_80178CBC(a0, &D_80192748);
     }
 
 void func_80185268(short *a0) {
     *(short *)((char *)a0 + 0x2) = 0xB;
     *(short *)((char *)a0 + 0x34) = 0;
-    ((void (*)(void *, s32))func_80178CBC)(a0, &D_801927B8);
+    func_80178CBC(a0, &D_801927B8);
 }
 
 void func_80185298(s32 *a0) {
@@ -125,7 +125,7 @@ void func_80185298(s32 *a0) {
 
 void func_801852E4(void * arg0) {
 
-    if (func_80178970() != 0) {
+    if (func_80178970(arg0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)arg0);
         *(short *)((char *)arg0 + 0x2) = 6;
         ((void (*)(s32, s32))func_80187778)((int)arg0, (int)&D_80192640);
@@ -145,7 +145,7 @@ void func_80185334(s32 *a0) {
 
 void func_80185380(void * arg0) {
 
-    if (func_80178970() != 0) {
+    if (func_80178970(arg0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)arg0);
         *(short *)((char *)arg0 + 0x2) = 0xC;
         ((void (*)(s32, s32))func_80187778)((int)arg0, (int)&D_80192640);
@@ -173,7 +173,7 @@ void func_801853D0(void *arg0) {
 
 void func_80185474(void *arg0) {
 
-    if (func_80178970() != 0) {
+    if (func_80178970(arg0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)arg0);
         ((Unkstruct_80185474 *)arg0)->unk2 = 2;
         ((void (*)(s32, s32))guess_StartActorSequence)((int)arg0, (int)&D_801C36E8);
@@ -182,7 +182,7 @@ void func_80185474(void *arg0) {
 }
 
 void func_801854D0(void *arg0) {
-    if (func_80178970() != 0) {
+    if (func_80178970(arg0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)arg0);
         ((Unkstruct_801854D0 *)arg0)->unk2 = 9;
         ((void (*)(s32, s32))guess_StartActorSequence)((s32)arg0, (s32)&D_801C36E8);
@@ -221,7 +221,7 @@ void *arg0;
     }
 }
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 func_801855CC(void *a0)
 {
@@ -255,7 +255,7 @@ s32 func_801855CC(void *a0)
     return (s32)func_80172710;
 }
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 /* ROOT CAUSE (found round 21, after 21 MATCH-without-bank rounds): this TU
  * carries a FILE-SCOPE `extern void func_801856A8();` (L3345, load-bearing for
@@ -603,13 +603,13 @@ void func_80186064(void *a0) {
 
     void func_801860A0(short *param_1) {
         param_1[1] = 0x1d;
-        ((void (*)(s32, s32))func_80178CBC)((int)param_1, (int)&D_80192888);
+        func_80178CBC(param_1, &D_80192888);
     }
 
 
 void func_801860CC(void *arg0) {
 
-    if (func_80178970() != 0) {
+    if (func_80178970(arg0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 27;
         ((Unkstruct_801202A0 *)arg0)->unk34 = 2;
@@ -676,5 +676,5 @@ void func_801862B4(void *a0) {
 
     void func_801862F0(void * arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk2 = 4;
-        ((void (*)(s32, s32))func_80178CBC)((int)arg0, (int)&D_8019299C);
+        func_80178CBC(arg0, &D_8019299C);
     }

@@ -491,7 +491,7 @@ void func_8017E64C(s32 arg0) {
 }
 
 void func_8017E6EC(void *arg0) {
-    if (func_80178970() == 1) {
+    if (func_80178970(arg0) == 1) {
         ((void (*)(void *))func_80178D18)(arg0);
         *(u16 *)((s32)arg0 + 2) = 3;
         func_8017E2B0();
@@ -654,7 +654,7 @@ void func_8017EBE8(s32 a0)
         if (func_80172658(&guess_g_PlayerActor) != 0) {
             int v = func_8012E544(0x3BC);
             if (v == 0 || func_8012BE54(v) <= 0x10000) {
-                func_80178B18(a0, (s32)&D_801851F4);
+                func_80178B18(a0, &D_801851F4);
                 ((Unkstruct_801202A0 *)a0)->unk2 = 0xA;
                 ((Unkstruct_801202A0 *)a0)->unk34 = 0;
                 ((Unkstruct_801202A0 *)a0)->unkD8.val = (s32)guess_SpawnActorNoArg(0x3A8, a0);

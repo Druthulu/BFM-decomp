@@ -24,7 +24,7 @@ extern s32 guess_TestGameFlag(u32);
 extern s32 func_8012E544(s32);
 extern void guess_ShowObjectModel(Unkstruct_801202A0 *);
 extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *, SVECTOR *);
-extern s32 func_80178970(s32 *);
+extern int func_80178970(Unkstruct_801202A0 *);
 extern s32 func_801789AC(Unkstruct_801202A0 *);
 extern void func_80178CBC(Unkstruct_801202A0 *, s32);
 extern void func_80178D18(u8 *);

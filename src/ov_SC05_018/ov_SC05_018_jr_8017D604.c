@@ -22,7 +22,7 @@ extern s32 guess_TestGameFlag(s32);
 extern u16 D_801270C0;
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 /* func_8017D604 — ov_SC01_000_after — TMD-style model renderer (952 ins, jr-function).
  * Outer loop: per-part bbox -> RTPT/RTPS projection -> g.otz + screen cull.
@@ -1859,7 +1859,7 @@ void func_80181570(void *a0) {
     D_8018AB24[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 func_801815AC(void *arg)
 {
@@ -1948,12 +1948,12 @@ void func_80181760(void *arg0)
     v1 = ((Unkstruct_801202A0 *)arg0)->unk34;
     switch (v1) {
     case 0:
-        func_80178CBC((s32)arg0, (s32)&D_8018AA6C);
+        func_80178CBC(arg0, &D_8018AA6C);
         ((Unkstruct_801202A0 *)arg0)->unk34 = 1;
         return;
 
     case 1:
-        if (((s32 (*)(s32))func_80178970)((s32)arg0) == 0) {
+        if (func_80178970(arg0) == 0) {
             return;
         }
         ((void (*)(s32))func_80178D18)((s32)arg0);
@@ -1975,11 +1975,11 @@ void func_80181840(void *arg0) {
 
     switch (((Unkstruct_801202A0 *)arg0)->unk34) {
     case 0:
-        func_80178CBC((s32)arg0, (s32)&D_8018AAE4);
+        func_80178CBC(arg0, &D_8018AAE4);
         ((Unkstruct_801202A0 *)arg0)->unk34 = 1;
         break;
     case 1:
-        if (((s32 (*)(s32))func_80178970)((s32)arg0) != 0) {
+        if (func_80178970(arg0) != 0) {
             ((void (*)(s32))func_80178D18)((s32)arg0);
             ((Unkstruct_801202A0 *)arg0)->unk2 = 1;
             func_8018469C(arg0, &D_8018AA24);
@@ -2071,7 +2071,7 @@ void func_80181B44(void *a0) {
     D_8018AD74[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 func_80181B80(void *a0)
 {
@@ -2119,11 +2119,11 @@ void func_80181BF4(void *arg0)
             pos.f2 = guess_g_PlayerPosZ;
             if (func_8012CB64((s32)&pos, -0x380, -0x180, 0x40D, 0x60D) != 0) {
                 ((Unkstruct_801202A0 *)arg0)->unk34 += 1;
-                func_80178B18((s32)arg0, (s32)&D_8018AB74);
+                func_80178B18(arg0, &D_8018AB74);
             }
         }
     } else {
-        if (((s32 (*)(s32))func_80178970)((s32)arg0) != 0) {
+        if (func_80178970(arg0) != 0) {
             ((void (*)(s32))func_80178D18)((s32)arg0);
             func_80029514(0x47E);
             func_801819B0(arg0);
@@ -2138,11 +2138,11 @@ void func_80181CC4(void *arg0) {
     case 0:
         break;
     case 1:
-        func_80178CBC((s32)arg0, (s32)&D_8018AC14);
+        func_80178CBC(arg0, &D_8018AC14);
         ((Unkstruct_801202A0 *)arg0)->unk34 = ((Unkstruct_801202A0 *)arg0)->unk34 + 1;
         break;
     case 2:
-        if (((s32 (*)(s32))func_80178970)((s32)arg0) != 0) {
+        if (func_80178970(arg0) != 0) {
             ((void (*)(s32))func_80178D18)((s32)arg0);
             ((Unkstruct_801202A0 *)arg0)->unk2 = 2;
             ((Unkstruct_801202A0 *)arg0)->unk34 = 0;
@@ -2172,12 +2172,12 @@ void func_80181DCC(void *arg0)
         break;
 
     case 1:
-        func_80178B18((s32)arg0, (s32)&D_8018ACBC);
+        func_80178B18(arg0, &D_8018ACBC);
         ((Unkstruct_801202A0 *)arg0)->unk34 = ((Unkstruct_801202A0 *)arg0)->unk34 + 1;
         break;
 
     case 2:
-        if (((s32 (*)(s32))func_80178970)((s32)arg0) != 0) {
+        if (func_80178970(arg0) != 0) {
             ((void (*)(s32))func_80178D18)((s32)arg0);
             func_8017FB8C();
             guess_UpdateCamera();
@@ -2206,7 +2206,7 @@ s32 func_80181E78(void) {
     return 0x10;
 }
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 func_80181EEC(void *a0)
 {
@@ -2316,10 +2316,10 @@ void func_801820E8(void *a0)
         return;
     case 5:
         (((Unkstruct_801202A0 *)a0)->unk34)++;
-        func_80178CBC((s32)a0, (s32)&D_8018ADF4);
+        func_80178CBC(a0, &D_8018ADF4);
         break;
     case 6:
-        if (func_801789AC((s32)a0) == 0) {
+        if (func_801789AC(a0) == 0) {
             return;
         }
         ((void (*)(s32))func_80178D18)((s32)a0);
@@ -2335,13 +2335,12 @@ void func_80182290(void *a0) {
 }
 
 
-extern s32 engData_801A586C;
 
 void func_801822CC() {
     s32 iVar1;
 
     iVar1 = func_80184828();
-    *(void **)(engData_801A586C + 4) = (void *)D_8018ADA8[iVar1];
+    engData_801A586C->a.p = (void *)D_8018ADA8[iVar1];
 }
 
 void func_80182304(void *arg0) {
@@ -2360,11 +2359,11 @@ void func_80182384(void *arg0) {
 
     switch (((Unkstruct_801202A0 *)arg0)->unk34) {
     case 0:
-        func_80178CBC((s32)arg0, (s32)&D_8018AE34);
+        func_80178CBC(arg0, &D_8018AE34);
         ((Unkstruct_801202A0 *)arg0)->unk34 = ((Unkstruct_801202A0 *)arg0)->unk34 + 1;
         break;
     case 1:
-        if (((s32 (*)(s32))func_80178970)((s32)arg0) != 0) {
+        if (func_80178970(arg0) != 0) {
             ((void (*)(s32))func_80178D18)((s32)arg0);
             ((Unkstruct_801202A0 *)arg0)->unk2 = 1;
             ((Unkstruct_801202A0 *)arg0)->unk34 = 0;
@@ -2386,10 +2385,10 @@ void func_80182420(void *arg0) {
         break;
     case 1:
         ((Unkstruct_801202A0 *)arg0)->unk34 = ((Unkstruct_801202A0 *)arg0)->unk34 + 1;
-        func_80178CBC((s32)arg0, (s32)&D_8018ADBC);
+        func_80178CBC(arg0, &D_8018ADBC);
         break;
     case 2:
-        if (((s32 (*)(s32))func_80178970)((s32)arg0) != 0) {
+        if (func_80178970(arg0) != 0) {
             ((void (*)(s32))func_80178D18)((s32)arg0);
             ((Unkstruct_801202A0 *)arg0)->unk2 = 2;
             ((Unkstruct_801202A0 *)arg0)->unk34 = 0;
@@ -2463,7 +2462,7 @@ void func_8018269C(void *a0) {
     } else {
         tbl = D_8018B084;
     }
-    func_80178CBC((s32)a0, (s32)tbl);
+    func_80178CBC(a0, tbl);
     ((Unkstruct_801202A0 *)a0)->unk2 += 1;
 }
 
@@ -2471,7 +2470,7 @@ void func_8018269C(void *a0) {
 #include "../shared/ov/cls_af195cefe97a.h"
 #undef SHARED_FN
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 func_80182774_body(void *a0) __asm__("func_80182774");
 
@@ -3226,10 +3225,10 @@ void func_80183EC8(void *arg0) {
     guess_SetObjectPosAndYaw((s32)arg0, (s32)&D_801A10B0);
     guess_ShowObjectModel((s32)arg0);
     ((void (*)(s32 *, s32))guess_StartActorSequence)((s32 *)arg0, (s32)&D_801DAC10);
-    ((void (*)(s32 *, s32))func_80178CBC)((s32 *)arg0, (s32)&D_801A1104);
+    func_80178CBC(arg0, &D_801A1104);
 }
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 func_80183F28_body(void *a0) __asm__("func_80183F28");
 
@@ -3267,7 +3266,7 @@ void func_80183FDC(void *arg0) {
 
 void func_8018401C(void *a0) {
 
-    if (func_80178970() != 0) {
+    if (func_80178970(a0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)a0);
         ((Unkstruct_801202A0 *)a0)->unk2 = 2;
         ((void (*)(s32, s32))guess_StartActorSequence)((s32)a0, (s32)&D_801DA3C0);
@@ -3404,7 +3403,7 @@ s32 aF801848DC(Unkstruct_801202A0 *a0) __asm__("func_801842C0");
 s32 func_80184344(s32 a0) {
     extern s32 aD_801E66F8[] __asm__("engData_801A5788"); /* one-word view without a struct cast (T18.c20, was E4) */
 
-    extern s32 engData_801A5788;
+
     u8 *p;
     s32 s0;
     s32 t;
@@ -3877,7 +3876,7 @@ void func_80185048(void *a0) {
         ((Unkstruct_801202A0 *)a0)->unk34 = 2;
         break;
     case 2:
-        if (((s32 (*)(s32))func_80178970)((s32)a0) != 0) {
+        if (func_80178970(a0) != 0) {
             ((void (*)(s32))func_80178D18)((s32)a0);
             ((Unkstruct_801202A0 *)a0)->unk34 = 0;
         }
@@ -4078,7 +4077,7 @@ s32 func_801855C4(s32 a0) {
     }
 }
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 void *func_80185650(void *a0) {
     if (currentLocationId == 0x3069) {

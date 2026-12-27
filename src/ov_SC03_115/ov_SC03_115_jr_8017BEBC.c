@@ -15,7 +15,7 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 extern u8 D_80078EC1;
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 /* func_8017BEBC — ov_SC01_000_after — TMD-style model renderer (952 ins, jr-function).
  * Outer loop: per-part bbox -> RTPT/RTPS projection -> g.otz + screen cull.
@@ -681,18 +681,18 @@ void func_8017D7CC(s32 a0) {
 void func_8017D8C8(s32 a0) {
 
     if ((u32)guess_GetStoryProgress() < 0x28A) {
-        func_80178CBC(a0, (s32)D_80183F98);
+        func_80178CBC(a0, D_80183F98);
     } else if (guess_GetGameVarByte(0xDE) & 0xFF) {
-        func_80178CBC(a0, (s32)&D_801840B0);
+        func_80178CBC(a0, &D_801840B0);
     } else {
-        func_80178CBC(a0, (s32)&D_80184010);
+        func_80178CBC(a0, &D_80184010);
     }
     *(s16 *)(a0 + 0x2) = 3;
 }
 
 
 void func_8017D948(s32 s0) {
-    if (func_80178970() == 0) {
+    if (func_80178970(s0) == 0) {
         return;
     }
     ((void (*)(s32))func_80178D18)(s0);
@@ -704,7 +704,7 @@ void func_8017D948(s32 s0) {
     }
 }
 
-extern void func_80178BF8();
+extern void func_80178BF8(void);
 
 s32 func_8017D9C4(void *a0)
 {

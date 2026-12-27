@@ -177,11 +177,9 @@ typedef P_TAG P_TAG_80137DD4;
 /* --- lift_types.py fleet lift --- */
 typedef struct Entry_8016E95C Entry_tag;
 typedef struct packed_word PW8017E6D8;
-typedef Unkstruct_80126B58 S126B58;
 struct S734 { s32 unk0; s32 unk4; s32 unk8; s32 unkC; u8 unk10[8]; s32 unk18;
               void (*unk1C)(s32, void *, s32); };
 typedef struct { u8 d[0x60]; } Blk60;
-typedef Unkstruct_8013B83C Blk8_8017B238;
 /* T7.c11: moved up from below so the C13 fold target (next) can name Rec_8016CBC0 */
 typedef Rec_80166690_80166690 Rec_8016CBC0;
 typedef struct {
@@ -201,7 +199,6 @@ typedef MATRIX MATRIX2;
 typedef MATRIX MATRIX_8016E7C8;
 typedef MATRIX MATRIX_8017E6D8;
 typedef MATRIX MTX_801749C8;
-typedef MATRIX MTX_8017BB34;
 typedef struct Map_80133AB0 {
     u16 ox;       /* 0x00 */
     u16 oy;       /* 0x02 */
@@ -228,10 +225,7 @@ typedef struct {
     int            arrB0[128];/* 0xB0 */
 } S115118;
 typedef SVECTOR S8_8017B8E8;
-typedef SVECTOR SV3_80178D40;
 typedef SVECTOR SV4_8017B368;
-typedef Pair16 Pair16_8017B368;
-typedef SVECTOR SV4_8017BB34;
 typedef SVECTOR SVECTOR2;
 typedef SVECTOR SVECTOR_8016E7C8;
 typedef SVECTOR SVECTOR_80184F08;

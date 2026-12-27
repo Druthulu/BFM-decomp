@@ -618,4 +618,4 @@ extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 // @class: regalloc-order
 // @stuck: none — MATCH (result pinned to $v0 forces call-result copy to $v1 + delay-slot zero)
 
-#include "../shared/ov/func_80178970__467e8747.h"
+#include "../shared/ov/func_80178970.h"
