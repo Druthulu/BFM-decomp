@@ -8,7 +8,7 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern int D_800A5E60;
-extern void func_800599B8(u16 *);
+extern void func_800599B8(RECT *, void *);
 extern s32 D_800A5E60;
 
 /* ==== Phase-17 canonical-sig layer (tools/derive_canonical_sigs.py) ===================
@@ -444,7 +444,7 @@ void func_8013D53C(void *arg0v) {
 
 
 
-extern void func_800599B8(u16*);
+extern void func_800599B8(RECT *, void *);
 
 void func_8013D8FC(void)
 {
@@ -468,7 +468,7 @@ void func_8013D8FC(void)
     }
 }
 
-extern void func_800599B8(u16*);
+extern void func_800599B8(RECT *, void *);
 
 void func_8013D9B0(int param_1)
 {

@@ -1,6 +1,6 @@
 /* func_80138ED0 — shared body (overlay slot 0x80128158, h_exact 241c3964). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void func_800599B8(u16 *);
+extern void func_800599B8(RECT *, void *);
 s32 func_80138ED0(struct S8013A0A4 *param_1, u32 param_2, u8 *param_3)
 {
     u16 local[4];
@@ -90,11 +90,10 @@ s32 func_80138ED0(struct S8013A0A4 *param_1, u32 param_2, u8 *param_3)
         u16 *src = base;
         s32 dcount;
         s32 df;
-        s32 decoy;
         s32 c36;
         u16 tv;
-        register s32 *dp __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B headers1) wall:sched1-hoist-sink
-        register u16 *ba __asm__("$5");  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B headers1) wall:sched1-hoist-sink
+        s32 *dp;
+        u16 *ba;
         dp = guess_g_GlyphUploadsLeft;
         dcount = *dp;
         c36 = 0x24;
@@ -104,8 +103,6 @@ s32 func_80138ED0(struct S8013A0A4 *param_1, u32 param_2, u8 *param_3)
         tmp = tmp << 4;
         dp = dp + 1;
         ba = (u16 *)(tmp + (u8 *)dp);
-        __asm__ ("" : "=r"(decoy) : "r"(ba));  // !FAKE: launder out-only — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
-        __asm__ ("" : : "r"(decoy));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
         {
             register u16 *dst __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B headers1) wall:sched1-hoist-sink
             dst = ba;
@@ -117,9 +114,9 @@ s32 func_80138ED0(struct S8013A0A4 *param_1, u32 param_2, u8 *param_3)
                 iVar2++;
             } while (iVar2 < 0xc);
         }
+        local[2] = 2;
+        local[3] = 0xc;
+        func_800599B8((RECT *)local, ba);
     }
-    local[2] = 2;
-    local[3] = 0xc;
-    func_800599B8(local);
     return 0;
 }

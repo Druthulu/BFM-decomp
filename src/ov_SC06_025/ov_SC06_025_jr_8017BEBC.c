@@ -512,8 +512,7 @@ void func_8017DB6C(s32 a0) {
  *
  * Only relocation in the target is `jal func_800599B8`; there are no data
  * symbols, and every load/store below goes through a0 or $sp (law 1c
- * re-walked against the .s).  func_800599B8 is spelled with the fleet-modal
- * `void func_800599B8(u16 *)` (n=1066); the TU does not declare it.
+ * re-walked against the .s).  func_800599B8 is LoadImage(RECT *, void *).
  * ------------------------------------------------------------------------- */
 
 #define REC8017DB98 ((Rec8017DB98 *)a0)
@@ -523,9 +522,9 @@ s32 func_8017DB98(s32 a0, s32 a1)
     u16 buf[8];                              /* sp+0x10 header for func_800599B8 */
     u16 *src;
     u16 *dst;
-    register u16 *bp __asm__("$3");          /* lw   $v1, 4($s0)  — record base   */  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B tus9) wall:greg-priority
-    register s32 kk __asm__("$2");           /* sll  $v0, $a0, 2  — n*4 bytes     */  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B tus9) wall:greg-priority
-    register u16 *pal __asm__("$5");         /* addu $a1, $v1, $v0 — dst base     */  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B tus9) wall:greg-priority
+    u16 *bp;          /* lw   $v1, 4($s0)  — record base   */
+    s32 kk;           /* sll  $v0, $a0, 2  — n*4 bytes     */
+    u16 *pal;         /* addu $a1, $v1, $v0 — dst base     */
     s32 i;
     s32 flag;
     s32 any;
@@ -590,10 +589,9 @@ s32 func_8017DB98(s32 a0, s32 a1)
                         i++;
                         src++;
                     } while (i < REC8017DB98->n);
-                    __asm__("" :: "r"(pal));        /* zero bytes: keeps pal live */  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B tus9) wall:lreg-hardreg-conflict
                 }
                 if (flag) {
-                    func_800599B8(buf);
+                    func_800599B8((RECT *)buf, pal);
                 }
                 any |= flag;
             }
@@ -615,9 +613,9 @@ void func_8017DD80(s16 *param_1)
     s16 uVar2;
     register s16 *puVar3 __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B tus9) wall:sched1-order
     s16 *puVar4;
-    register s16 *puVar7 __asm__("$5");  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B tus9) wall:sched1-order
+    s16 *puVar7;
     s32 iVar5;
-    register s32 iOff __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B tus9) wall:sched1-order
+    s32 iOff;
     s16 stackBuf[8];
 
     if (param_1 != (s16 *)0x0) {
@@ -643,7 +641,7 @@ void func_8017DD80(s16 *param_1)
                 stackBuf[1] = param_1[3];
                 stackBuf[2] = param_1[4];
                 stackBuf[3] = param_1[5];
-                func_800599B8((u16 *)stackBuf);
+                func_800599B8((RECT *)stackBuf, puVar7);
             }
             param_1 = param_1 + 8;
             sVar1 = *param_1;
