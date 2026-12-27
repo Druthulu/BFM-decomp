@@ -2894,7 +2894,7 @@ s32 func_80188168(void)
 // @class: remat
 // @unstuck(P36): none — MATCH. &guess_g_CdReadList CSE'd once via pointer local `p` so the same reg feeds the *p=0x18 store AND arg5; writing guess_g_CdReadList=0x18 directly would emit a 2nd address materialization (+1 ins). Mirrors matched sibling func_80128998.
 
-int func_801881BC(int arg0)
+s32 func_801881BC(void)
 {
     int *p = &guess_g_CdReadList;
     *p = 0x18;

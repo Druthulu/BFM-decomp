@@ -34,6 +34,11 @@ unledgered copy is a violation, and a row nothing needs any more (its class is g
 per overlay), conflicts, groups, summary. Terms: the docstring. `h_norm` is no substitute: it keeps an indexed access (`lui at` / `addu at` /
 `lw lo(at)`) unmasked and misses more than half of the twins.
 
+### The gate (T40.c18)
+`PY tools/share_census.py --check-twins -j 16` (10 s, needs a current build; not in tools-health yet, 4 copies fail): a private copy of a twin without a row in `config/twin_exceptions.tsv`
+fails, and so does a row nothing needs. It also finds a copy at another address (own `j` targets made relative) when a shared body with varying symbols
+fits it as it is. A copy that would need one more slot is not found: a one-call function has the shape of every other one. A row comes after two failed attempts.
+
 ### Slot body or engData_ body (T40.c6)
 - Slot body (`dispatch_unk2.h`: SHARED_FN + SHARED_SLOT, both #defined at the site): the text serves functions at MORE than one address, as a byte-identical
   class that runs across addresses does. Short bodies: table dispatchers, getters. The site says today's symbol; no rename needed first.

@@ -32,7 +32,7 @@
  },
  "counts": {
   "real_c_functions": 350531,
-  "dedup_shared_of_real": 330643,
+  "dedup_shared_of_real": 330653,
   "linked_psyq_objects": 1256,
   "verbatim_asm_bodies": 1,
   "sdk_verbatim_bodies": 13,
@@ -40,12 +40,12 @@
   "non_matching": 0,
   "matchable": 363678,
   "dedup_groups": 3189,
-  "dedup_instances": 342497,
-  "unique_function_bodies": 23105,
+  "dedup_instances": 342507,
+  "unique_function_bodies": 23095,
   "duplicate_source_copies": 1,
   "duplicate_source_classes": 1,
   "text_tier_groups": 490,
-  "text_tier_instances": 78293,
+  "text_tier_instances": 78303,
   "deferred_same_address_texts": 0,
   "deferred_same_address_copies": 0,
   "levers": {
@@ -116,7 +116,7 @@
     "census": "cache/census/P38/residue_census.json",
     "date": "2026-12-26",
     "head": "9d37608a9c",
-    "gate_line": "check-casts: raw P=85737 I=34752 X=7610 M=3468 (uncovered P=0 I=0 X=0 M=0); macros CAST_ALIAS=3214 CAST_SIGN=11006 CAST_WIDTH=7530 CAST_MISALIGNED=1935 CAST_NONSTRUCT=632 LOBU=12 LOH=20 HIH=49 LOHU=253 HIHU=31 LOW=120 LOWU=669 RET_AS=1502 KR_AS=2198 (unbacked 849); lying=0 (ledgered 0)",
+    "gate_line": "check-casts: raw P=85737 I=34752 X=7610 M=3468 (uncovered P=0 I=0 X=0 M=0); macros CAST_ALIAS=3214 CAST_SIGN=11006 CAST_WIDTH=7530 CAST_MISALIGNED=1935 CAST_NONSTRUCT=632 LOBU=12 LOH=20 HIH=49 LOHU=253 HIHU=31 LOW=120 LOWU=669 RET_AS=1502 KR_AS=2198 (unbacked 858); lying=0 (ledgered 0)",
     "what": "type_census --check-casts --residue: raw dereference sites per form, split into covered (a rung-S RESIDUAL(<cause>) ledger entry) and uncovered; reinterpret-macro sites KEPT (backed by a rung-S KEPT entry) and unbacked; lying declarations ledgered",
     "raw": {
      "P": 85737,
@@ -137,7 +137,7 @@
      "M": 0
     },
     "macro_sites": 29171,
-    "macro_unbacked": 849,
+    "macro_unbacked": 858,
     "lying": 0,
     "lying_ledgered": 0
    }
@@ -1135,7 +1135,7 @@
   {
    "binary": "ov_SC02_011",
    "real": 2804,
-   "shared": 2459,
+   "shared": 2461,
    "linked": 0,
    "byte_identical": 2895,
    "matchable": 2895,
@@ -1295,7 +1295,7 @@
   {
    "binary": "ov_SC03_006",
    "real": 2679,
-   "shared": 2428,
+   "shared": 2429,
    "linked": 0,
    "byte_identical": 2767,
    "matchable": 2767,
@@ -1325,7 +1325,7 @@
   {
    "binary": "ov_SC03_011",
    "real": 2444,
-   "shared": 2320,
+   "shared": 2321,
    "linked": 0,
    "byte_identical": 2529,
    "matchable": 2529,
@@ -1415,7 +1415,7 @@
   {
    "binary": "ov_SC03_030",
    "real": 2416,
-   "shared": 2312,
+   "shared": 2313,
    "linked": 0,
    "byte_identical": 2497,
    "matchable": 2497,
@@ -1575,7 +1575,7 @@
   {
    "binary": "ov_SC03_103",
    "real": 2430,
-   "shared": 2327,
+   "shared": 2328,
    "linked": 0,
    "byte_identical": 2512,
    "matchable": 2512,
@@ -1675,7 +1675,7 @@
   {
    "binary": "ov_SC03_114",
    "real": 2336,
-   "shared": 2295,
+   "shared": 2296,
    "linked": 0,
    "byte_identical": 2417,
    "matchable": 2417,
@@ -1825,7 +1825,7 @@
   {
    "binary": "ov_SC04_006",
    "real": 2375,
-   "shared": 2315,
+   "shared": 2316,
    "linked": 0,
    "byte_identical": 2456,
    "matchable": 2456,
@@ -2115,7 +2115,7 @@
   {
    "binary": "ov_SC06_006",
    "real": 2433,
-   "shared": 2309,
+   "shared": 2310,
    "linked": 0,
    "byte_identical": 2513,
    "matchable": 2513,
@@ -2315,7 +2315,7 @@
   {
    "binary": "ov_SC07_002",
    "real": 2498,
-   "shared": 2326,
+   "shared": 2327,
    "linked": 0,
    "byte_identical": 2581,
    "matchable": 2581,

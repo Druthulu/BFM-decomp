@@ -2005,87 +2005,13 @@ void func_80181C9C(void *arg0)
     }
 }
 
-/* 0x24-stride record at engData_801EE888 (4 entries; asm/ov_SC03_006/data/tail18.data.s).
- * Byte-proven twin layout: cookbook sibling func_8017D77C (ov_SC04_018_jr_8017AE2C.c,
- * same jr TU family) uses this exact shape for its D_801E6F58 table; only the fields this
- * function actually names differ (unk1C is the only member accessed via `.`, everything
- * else goes through raw casts, matching the sibling verbatim). */
-
-void func_80181D38(s32 *arg0)
-{
-    /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
-       LATER function in this TU, which blocks a byte-true decl of a different type.
-       Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    u8 *m = ((u8 *)guess_g_RenderWork);
-    u8 *q = &guess_g_PlayerRecord;
-    Ent_8017D6EC *p;
-    Ent_8017D6EC *r;
-    s32 i;
-    s32 j;
-    s32 n;
-    s32 h;
-    s32 c;
-    s32 e;
-
-    if (D_80078EB1 >= 9) {
-        n = 0;
-        for (j = 0; j < 4; j++) {
-            r = &engData_801EE888[j];
-            if (r->unk1C == 0) {
-                n++;
-            }
-        }
-        if (n == 0) {
-            func_8012AD44(arg0, 0);
-            return;
-        }
-    }
-
-    i = 0;
-    do {
-        p = (Ent_8017D6EC *)((s32)engData_801EE888 + i * 0x24);
-        if (p->unk1C == 0) {
-            if (((Unkstruct_80181D38 *)p)->unkC > 0x400) {
-                if (((Unkstruct_80181D38 *)p)->unk18 != 0) {
-                    ((Unkstruct_80181D38 *)p)->unk18 = ((Unkstruct_80181D38 *)p)->unk18 - 1;
-                } else {
-                    ((Unkstruct_80181D38 *)p)->unkC = ((Unkstruct_80181D38 *)p)->unkC + 11;
-                }
-            } else {
-                ((Unkstruct_80181D38 *)p)->unkC = ((Unkstruct_80181D38 *)p)->unkC + 11;
-            }
-            if (((Unkstruct_80181D38 *)p)->unkC > 0x800) {
-                ((Unkstruct_80181D38 *)p)->unkC = 0;
-            }
-            c = (rsin(((Unkstruct_80181D38 *)p)->unkC) / 64) & 0xFF;
-            c = c | ((c << 16) | (c << 8));
-            ((Unkstruct_80181D38 *)p)->unk4 = c;
-            c = (rsin(((Unkstruct_80181D38 *)p)->unkC) / 256) & 0xFF;
-            c = c | ((c << 16) | (c << 8));
-            ((Unkstruct_80181D38 *)p)->unk8 = c;
-            if ((((Unkstruct_8012956C *)m)->unkA3AA & 1) == 0) {
-                e = ((Unkstruct_80181D38 *)p)->unkE.u + 1;
-                ((Unkstruct_80181D38 *)p)->unkE.u = e;
-                if ((s16)e >= 0x40) {
-                    ((Unkstruct_80181D38 *)p)->unkE.u = 0;
-                }
-            }
-            h = ((Unkstruct_80181D38 *)p)->unkC;
-            if (h == 0) {
-                p->unk1C = 1;
-            } else if (h > 0x555) {
-                if (((Unkstruct_80181D38 *)p)->unk20 == 0) {
-                    ((Unkstruct_80181D38 *)p)->unk20 = 1;
-                    if (q[0x39] < 9) {
-                        KR_AS(void, func_80181F74)(p);
-                    }
-                }
-            }
-            func_80182080(p);
-        }
-        i++;
-    } while (i < 4);
-}
+#define SHARED_FN func_80181D38
+#define SHARED_SLOT func_80181F74
+#define SHARED_SLOT_B func_80182080
+#include "../shared/ov/entries4_update.h"
+#undef SHARED_SLOT_B
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 

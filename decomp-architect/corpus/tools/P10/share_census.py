@@ -10,6 +10,7 @@
     tools/share_census.py --selftest           # the R39 fixture: every verdict/flag exercised in memory, no tree needed
     tools/share_census.py --copies             # types masked: does a private copy differ from its class's text only in types? (3.45 T32)
     tools/share_census.py --twins              # shape twins: same-address functions that differ only in the symbols they name (3.45 T40)
+    tools/share_census.py --check-twins        # the gate of the shape twins: a private copy without a row in config/twin_exceptions.tsv -> exit 1 (3.45 T40)
     tools/share_census.py --scope all          # count the deferred cross-address / cross-space classes as violations too
 
 WHAT IT MEASURES (keyed by h_exact = SHA1 of the raw instruction bytes, tools/sig_image.py; relocated immediates INCLUDED, so two
@@ -47,6 +48,14 @@ and elf; a stale object, sig row or relocation stops the run with the command th
              some members only) / plain-constant (immediates only) / code; list t35 = one h_norm, opcodes = the ones h_norm keeps apart
     object   varying slots joined by address per overlay (twin_objects); conflicts.tsv lists what one name per object cannot cover:
              two-names (two objects, one address in one overlay), constant, space-mix, names-differ / named-in-some, near (one struct?)
+
+--check-twins (3.45 T40; not in tools-health yet: 4 copies wait for a decision, T40.c18) reads the same objects and writes no report. A private copy = one source site; it fails in either unit
+unless a row of config/twin_exceptions.tsv lists it (family address, file), and a row that lists no such copy is stale and fails too:
+    family   a family of --twins with more than one h_exact (its data or callees differ by overlay) and at least one private member
+    moved    the function's shape (instruction count, masked bytes with its own jump targets relative to its start, relocations, contents of its
+             jump tables and unnamed constants) is that of a shared body with varying symbols at another address, and that body FITS: the copy has
+             the body's target at every relocation the body's sites agree on, and one target wherever they have one. A body that would need one
+             more slot does not fit and is no failure: a function of a single call has the shape of every other one.
 
 VERDICT per class      A  registered (config/dedup.us.yaml) and every instance is a member whose site is a shared form
                        B  registered but an instance is missing from the group, or a member's site is still a private copy
@@ -2300,6 +2309,23 @@ class TwinError(Exception):
     """An input --twins cannot trust; raised in workers, printed by the parent."""
 
 
+def _obj_current(obj, elf_t, mtimes):
+    """Raises TwinError unless the object exists, is newer than every file its .d names and not newer than its elf (mtime elf_t)."""
+    if not (REPO / obj).exists():
+        raise TwinError(f"{obj} is missing: run `make check-all JOBS=16`")
+    ot = os.stat(REPO / obj).st_mtime
+    dep = (REPO / obj).with_suffix(".d")
+    deps = dep.read_text().replace("\\\n", " ").split(":", 1)[1].split("\n", 1)[0].split() if dep.exists() else []
+    for f in deps:
+        if f not in mtimes:
+            p = REPO / f
+            mtimes[f] = p.stat().st_mtime if p.exists() else float("inf")
+    late = [f for f in deps if mtimes[f] > ot]
+    if late or not deps or ot > elf_t:
+        raise TwinError(f"{obj} is not current ({late[0] + ' is newer' if late else 'no .d file' if not deps else 'newer than its elf'}): "
+                        f"run `make check-all JOBS=16`")
+
+
 def _obj_relocs(path, memo, lr):
     """The .text relocations of one object, HI16/LO16 taken together, memoized by the object's content:
     [(offsets, type, symbol index, addend)] and the symbols they use {index: (name, value, bind, section or None)}."""
@@ -2358,6 +2384,8 @@ def _twins_worker(alias):
     for ext in (".map", ".elf", ".ld"):
         if not (REPO / (base + ext)).exists():
             raise TwinError(f"{base + ext} is missing: run `make check-all JOBS=16`")
+    if not (REPO / f"cache/sig.{alias}.jsonl").exists():
+        raise TwinError(f"cache/sig.{alias}.jsonl is missing: run `make sig-overlays`")
     b = lr.load_bin(alias)
     d, secs = lr.read_elf(str(REPO / (base + ".elf")))
     img = {s[0]: (s[3], d[s[4]:s[4] + s[5]]) for s in secs if s[1] == 1 and s[2] & 2}
@@ -2378,17 +2406,7 @@ def _twins_worker(alias):
         at = b.place.get((obj, ".text"))
         if at is None or not obj.startswith("build/src/"):
             continue
-        ot = os.stat(REPO / obj).st_mtime
-        dep = (REPO / obj).with_suffix(".d")
-        deps = dep.read_text().replace("\\\n", " ").split(":", 1)[1].split("\n", 1)[0].split() if dep.exists() else []
-        for f in deps:
-            if f not in mtimes:
-                p = REPO / f
-                mtimes[f] = p.stat().st_mtime if p.exists() else float("inf")
-        late = [f for f in deps if mtimes[f] > ot]
-        if late or not deps or ot > elf_t:
-            raise TwinError(f"{obj} is not current ({late[0] + ' is newer' if late else 'no .d file' if not deps else 'newer than its elf'}): "
-                            f"run `make check-all JOBS=16`")
+        _obj_current(obj, elf_t, mtimes)
         _sha, rel, names = keep[obj] = _obj_relocs(obj, memo, lr)
         sym_at = {}
         for si, (name, value, is_sec, sec, shndx) in names.items():
@@ -2723,6 +2741,8 @@ def twin_records(aliases, jobs, out_dir, use_cache=True):
         sys.exit("share_census --twins: the overlays do not share one VRAM base")
     ends = {}
     for a in (x for x in aliases if x not in ovs):
+        if not (REPO / (lr.build_base(a) + ".elf")).exists():
+            sys.exit(f"share_census --twins: {lr.build_base(a)}.elf is missing: run `make check-all JOBS=16`")
         _d, secs = lr.read_elf(str(REPO / (lr.build_base(a) + ".elf")))
         ends[a] = max(s[3] + s[5] for s in secs if s[2] & 2 and s[5])
     slots_md = {}
@@ -2836,6 +2856,136 @@ def run_twins(aliases, dirs, twins, jobs, out_dir, use_cache=True):
         (out / name).write_text("".join("\t".join(str(x) for x in r) + "\n" for r in rows))
     (out / "summary.txt").write_text(txt + "\n")
     return txt
+
+
+TWIN_EXCEPTIONS = "config/twin_exceptions.tsv"
+TWIN_COLUMNS = ["family", "name", "overlay_file", "cause", "attempt1", "attempt2", "first_difference", "task"]
+TWIN_PENDING = "LINKED-ONLY-PENDING"                                         # the one cause whose row may cover several files, or `*`: every member
+TWIN_CAUSES = {"CALLEE-APART", "CALLEE-REFUSED", TWIN_PENDING}
+
+
+def load_twin_exceptions(text):
+    """Pure. ([dict(addr, name, files, cause, line)], [what is wrong with a row]) of config/twin_exceptions.tsv."""
+    rows, bad, seen = [], [], set()
+    for n, ln in enumerate(text.splitlines(), 1):
+        if not ln.strip() or ln.startswith("#") or ln.startswith("family\t"):
+            continue
+        c = ln.split("\t")
+        if len(c) != len(TWIN_COLUMNS) or not all(x.strip() for x in c) or not re.fullmatch(r"[0-9A-F]{8}", c[0]):
+            bad.append(f"line {n}: needs {len(TWIN_COLUMNS)} filled columns ({' '.join(TWIN_COLUMNS)}), the first an address")
+            continue
+        files = c[2].split(",")
+        if c[3] not in TWIN_CAUSES:
+            bad.append(f"line {n}: cause {c[3]} is not in the closed list ({', '.join(sorted(TWIN_CAUSES))})")
+        elif c[3] != TWIN_PENDING and (len(files) > 1 or "*" in files):
+            bad.append(f"line {n}: a {c[3]} row names one file")
+        for f in files:
+            if (c[0], f) in seen:
+                bad.append(f"line {n}: {c[0]} {f} is listed twice")
+            seen.add((c[0], f))
+        rows.append(dict(addr=int(c[0], 16), name=c[1], files=files, cause=c[3], line=n))
+    return rows, bad
+
+
+def twin_shape(addr, rec):
+    """What is left of a function when its address and its symbols are taken out: (count, masked bytes with its own `j` targets relative to its
+    start, relocations, jump tables, unnamed constants). One function linked at two addresses has one shape (3.45 T40.c14)."""
+    import struct
+    words = list(struct.unpack(f"<{rec[0]}I", rec[4]))
+    masked = {o // 4 for offs, _t in rec[5] for o in offs}
+    for k, w in enumerate(words):
+        t = (addr & 0xF0000000) | (w & 0x3FFFFFF) << 2
+        if w >> 26 in (2, 3) and k not in masked and addr <= t < addr + 4 * rec[0]:
+            words[k] = (w & 0xFC000000) | (t - addr) >> 2
+    return rec[0], struct.pack(f"<{rec[0]}I", *words), rec[5], tuple(t[1] for t in rec[7]), tuple(r[1] for r in rec[8])
+
+
+def private_twins(fns, forms):
+    """Pure. ({(address, file): dict(name, line, overlays, why)} of the private copies --check-twins must find a row for, varying families)."""
+    rec_of = lambda a, addr: forms[a].get(addr) or dict(form="none")
+    found = {}
+
+    def add(a, addr, why):
+        rec = rec_of(a, addr)
+        found.setdefault((addr, rec["tu"]), dict(name=rec["name"], line=rec["line"], overlays=[], why=why))["overlays"].append(a)
+    varying = [f for f in twin_families(fns) if len({fns[a][f[0]][1] for a in f[4]}) > 1]
+    judged = set()
+    for addr, _n, _m, _p, members in varying:
+        judged |= {(a, addr) for a in members}
+        hs = sorted({rec_of(a, addr)["header"] for a in members if rec_of(a, addr).get("header")})
+        for a in members:
+            if rec_of(a, addr)["form"] == "def":
+                add(a, addr, f"a family of {len(members)} overlays; shared body: {', '.join(hs[:3]) or 'none'}")
+    shapes = collections.defaultdict(list)
+    for a in sorted(fns):
+        for addr, r in fns[a].items():
+            shapes[twin_shape(addr, r)].append((a, addr))
+    targets = lambda m: [x[0] for x in fns[m[0]][m[1]][6]]
+    for ms in shapes.values():
+        private = [m for m in ms if m not in judged and rec_of(*m)["form"] == "def"]
+        bodies = collections.defaultdict(list)
+        for m in ms if private else ():
+            if rec_of(*m)["form"] in SHARED_FORMS and rec_of(*m).get("header"):
+                bodies[rec_of(*m)["header"]].append(m)
+        for h, users in sorted(bodies.items()):
+            kinds = [x[1] for x in fns[users[0][0]][users[0][1]][6]]
+            cols = [c for c, k in zip(zip(*map(targets, users)), kinds) if k in ("data", "func")]
+            if all(len(set(c)) == 1 for c in cols):
+                continue                                                     # one set of symbols everywhere: no twin body
+            for m in private:
+                t = [x for x, k in zip(targets(m), kinds) if k in ("data", "func")]
+                one = {}
+                if all(len(set(c)) > 1 or c[0] == x for c, x in zip(cols, t)) and all(one.setdefault(c, x) == x for c, x in zip(cols, t)):
+                    if (m[1], rec_of(*m)["tu"]) not in found or m[0] not in found[(m[1], rec_of(*m)["tu"])]["overlays"]:
+                        add(*m, f"the function of {h} at another address")
+    return found, len(varying)
+
+
+def judge_twins(found, rows):
+    """Pure. (copies no row lists [(key, info)], [(row, why it is stale)], {(address, cause): copies held by a row})."""
+    by = {}
+    for r in rows:
+        for f in r["files"]:
+            by[(r["addr"], f)] = r
+    held, used, new = collections.Counter(), set(), []
+    for (addr, tu), i in sorted(found.items()):
+        f = tu if (addr, tu) in by else "*"
+        r = by.get((addr, f))
+        if r is None:
+            new.append(((addr, tu), i))
+            continue
+        held[(addr, r["cause"])] += 1
+        used.add((addr, f))
+        if r["name"] != i["name"]:
+            used.discard((addr, f))
+    stale = [(r, f) for r in rows for f in r["files"] if (r["addr"], f) not in used]
+    return new, stale, held
+
+
+def check_twins(aliases, dirs, jobs, out_dir, use_cache=True):
+    """The --check-twins gate (docstring): prints the verdict, returns the exit code."""
+    p = REPO / TWIN_EXCEPTIONS
+    if not p.exists():
+        sys.exit(f"share_census --check-twins: {TWIN_EXCEPTIONS} is missing: restore it with git")
+    rows, bad = load_twin_exceptions(p.read_text())
+    _ovs, fns, _names, _n = twin_records(aliases, jobs, out_dir, use_cache)
+    forms, _notes = build_forms(aliases, dirs, jobs, use_cache=use_cache, out_dir=out_dir)
+    found, n_var = private_twins(fns, forms)
+    new, stale, held = judge_twins(found, rows)
+    for x in bad:
+        print(f"share_census: TWINS: {TWIN_EXCEPTIONS} {x}")
+    for (addr, tu), i in new:
+        print(f"share_census: TWINS: private copy without a row: {addr:08X} {i['name']} at {tu}:{i['line']} ({', '.join(i['overlays'][:3])}): {i['why']}")
+    if new:
+        print('  give it the shared body (docs/ops/share-route.md "Shape twins"); only after two failed attempts a row')
+    for r, f in stale:
+        print(f"share_census: TWINS: STALE row, {TWIN_EXCEPTIONS} line {r['line']}: {r['addr']:08X} {r['name']} {f} ({r['cause']}): no private copy of that name there; delete it")
+    for (addr, cause), n in sorted(held.items()):
+        print(f"  held by a row: {addr:08X} {cause}, {n} private cop{'y' if n == 1 else 'ies'}")
+    rc = 1 if bad or new or stale else 0
+    print(f"TWINS: {n_var:,} varying families, {len(found):,} private copies, {sum(held.values()):,} held by a row in {len(held)} families, {len(new):,} without a row, "
+          f"{len(stale):,} stale row(s), {len(bad):,} bad row(s) — {'FAIL' if rc else 'OK'}")
+    return rc
 
 
 def _twin_family_rows(fams, fam_slots, slots, fns, rec_of, dirs, payload, texts, varying, groups):
@@ -3100,6 +3250,8 @@ def selftest():
             print("selftest: the alias-form def lost its PINS/ALIAS flags"); ok -= 1
     if not selftest_copies():
         ok -= 1
+    if not selftest_check_twins():
+        ok -= 1
     if not selftest_twins():
         ok -= 1
     total = len(exp)
@@ -3200,6 +3352,62 @@ def selftest_twins():
 
 
 # ----------------------------------------------------------------------------------------------------------------------
+def selftest_check_twins():
+    """--check-twins: planted copies of one shared body, its ledger rows and a missing object."""
+    import struct
+    A, B, C = "ov_A", "ov_B", "ov_C"
+    lui, load, addiu, jr, j = 0x3C020000, 0x8C420000, 0x24420000, 0x03E00008, 0x08000000
+
+    def rec(addr, target, const=1, callee=0x8001F000):                       # a load of target, a call, a jump to its own second word, a constant
+        words = [lui, load, 0x0C000000, j | (addr + 4 & 0xFFFFFFF) >> 2, addiu | const, jr]
+        return (6, f"{words}{target}{callee}", "h", "ops", struct.pack("<6I", *words), (((0, 4), "HL"), ((8,), "J")),
+                ((target, "data", "overlay", f"D_{target:08X}", 0), (callee, "func", "main", "f", 0)), (), ())
+    inc = lambda: dict(form="include", name="f1", tu="s.c", line=1, header="body.h")
+    prv = lambda name, tu: dict(form="def", name=name, tu=tu, line=7)
+    base = {A: {0x80140000: rec(0x80140000, 0x80180010)}, B: {0x80140000: rec(0x80140000, 0x80180110)}, C: {}}
+    forms = {A: {0x80140000: inc()}, B: {0x80140000: inc()}, C: {}}
+
+    def run(more, rows=""):
+        fns, fo = {a: dict(x) for a, x in base.items()}, {a: dict(x) for a, x in forms.items()}
+        for a, addr, r, f in more:
+            fns[a][addr], fo[a][addr] = r, f
+        ls, bad = load_twin_exceptions(rows)
+        new, stale, held = judge_twins(private_twins(fns, fo)[0], ls)
+        return [k for k, _i in new], [r["line"] for r, _f in stale], sum(held.values()), len(bad)
+    row = lambda addr, name, f, cause="CALLEE-APART": "\t".join([addr, name, f, cause, "a", "b", "c", "T0"]) + "\n"
+    good = True
+
+    def expect(what, got, want):
+        nonlocal good
+        if got != want:
+            print(f"selftest: --check-twins: {what}: got {got} expected {want}")
+            good = False
+    twin = (C, 0x80140000, rec(0x80140000, 0x80180210), prv("f1", "c.c"))
+    moved = (C, 0x80150000, rec(0x80150000, 0x80180210), prv("f2", "c.c"))
+    expect("nothing private", run([]), ([], [], 0, 0))
+    expect("a new copy without a row", run([twin]), ([(0x80140000, "c.c")], [], 0, 0))
+    expect("a listed copy", run([twin], row("80140000", "f1", "c.c")), ([], [], 1, 0))
+    expect("a row for another file", run([twin], row("80140000", "f1", "b.c")), ([(0x80140000, "c.c")], [1], 0, 0))
+    expect("a stale row", run([], row("80140000", "f1", "c.c")), ([], [1], 0, 0))
+    expect("a stale row for every member", run([], row("80140000", "f1", "*", TWIN_PENDING)), ([], [1], 0, 0))
+    expect("a row for every member", run([twin], row("80140000", "f1", "*", TWIN_PENDING)), ([], [], 1, 0))
+    expect("`*` under another cause", run([twin], row("80140000", "f1", "*"))[3], 1)
+    expect("a cause outside the list", run([twin], row("80140000", "f1", "c.c", "HARD"))[3], 1)
+    expect("a private copy at another address", run([moved]), ([(0x80150000, "c.c")], [], 0, 0))
+    expect("a listed copy at another address", run([moved], row("80150000", "f2", "c.c")), ([], [], 1, 0))
+    expect("another address, another plain constant", run([(C, 0x80150000, rec(0x80150000, 0x80180210, const=2), prv("f2", "c.c"))]), ([], [], 0, 0))
+    expect("another address, a callee the body writes out", run([(C, 0x80150000, rec(0x80150000, 0x80180210, callee=0x8001F100), prv("f2", "c.c"))]), ([], [], 0, 0))
+    expect("same address, another plain constant", run([(C, 0x80140000, rec(0x80140000, 0x80180210, const=2), prv("f1", "c.c"))]), ([], [], 0, 0))
+    try:
+        _obj_current("build/src/no_such_overlay/no_such.o", 0, {})
+        got = "no error"
+    except TwinError as e:
+        got = str(e)
+    expect("a missing object", got, "build/src/no_such_overlay/no_such.o is missing: run `make check-all JOBS=16`")
+    print(f"selftest: --check-twins planted cases {'OK' if good else 'FAIL'}")
+    return good
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true", help="the S1 invariant; exit 1 on any violation")
@@ -3214,6 +3422,7 @@ def main():
     ap.add_argument("--quiet", action="store_true")
     ap.add_argument("--copies", action="store_true", help="compare every private copy with its class's text, types masked; writes copies.jsonl/.txt only")
     ap.add_argument("--twins", action="store_true", help="same-address functions equal but for their relocated fields: families, slots, objects; writes twins/* only")
+    ap.add_argument("--check-twins", action="store_true", help=f"the gate of the shape twins: private copies against {TWIN_EXCEPTIONS}; needs a current build")
     a = ap.parse_args()
     if a.selftest:
         sys.exit(0 if selftest() else 1)
@@ -3224,6 +3433,8 @@ def main():
     if missing_space:
         sys.exit(f"share_census: no _VRAM_BASE for {missing_space[:5]} (R32)")
     twins = twin_sets(aliases)
+    if a.check_twins:
+        sys.exit(check_twins(aliases, dirs, a.jobs, a.out_dir, use_cache=not a.no_cache))
     if a.twins:
         print(run_twins(aliases, dirs, twins, a.jobs, a.out_dir, use_cache=not a.no_cache))
         print(f"share_census --twins: {a.out_dir}/twins/ {{families,slots,objects,conflicts,groups}}.tsv, summary.txt; {time.time() - t0:.0f} s")

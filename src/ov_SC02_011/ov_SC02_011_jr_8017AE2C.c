@@ -665,13 +665,11 @@ s32 func_8017E358(void)
         ((void (*)(s32))func_8017E3F4)(s0);
     }
 
-void func_8017E3F4(s32 a0) {
-    s32 s0 = a0;
-    if (func_801881BC(a0) != 0) {
-        func_80171A1C((u8 *)s0);
-        func_80174650(s0);
-    }
-}
+#define SHARED_FN func_8017E3F4
+#define SHARED_SLOT func_801881BC
+#include "../shared/ov/when_slot_func_80171A1C.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017E434
@@ -698,13 +696,11 @@ void func_8017E3F4(s32 a0) {
         ((void (*)(s32))func_8017E4D8)(s0);
     }
 
-void func_8017E4D8(s32 a0) {
-    s32 s0 = a0;
-    if (func_80188168() != 0) {
-        func_80171A1C((u8 *)s0);
-        func_80174650(s0);
-    }
-}
+#define SHARED_FN func_8017E4D8
+#define SHARED_SLOT func_80188168
+#include "../shared/ov/when_slot_func_80171A1C.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017E518

@@ -194,22 +194,13 @@ void func_8017D268(s32 a0) {
 
 
 
-/* 8 bytes, align 2 -> lwl/lwr/swl/swr copy (cookbook §48-C2) */
-
-void func_8017D344(s32 a0) {
-
-    extern Blk8_80126940_8017D344 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
-    Blk8_80126940_8017D344 sp10;
-    u8 t;
-
-    if (guess_GetPadPressed(&guess_g_PlayerActor) & 3) {
-        t = (*(u8 *)(a0 + 5) + 1) & 1;
-        *(u8 *)(a0 + 5) = t;
-        *(s32 *)(a0 + 0x14) = D_801836EC[t];
-    }
-    sp10 = guess_g_CameraFollowPos;
-    func_8017D3E4(a0, &sp10.vx);
-}
+#define SHARED_FN func_8017D344
+#define SHARED_SLOT D_801836EC
+#define SHARED_SLOT_B func_8017D3E4
+#include "../shared/ov/camera_pair_unk5_follow.h"
+#undef SHARED_SLOT_B
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 void func_8017D3E4(s32 self, s16 *pos) {

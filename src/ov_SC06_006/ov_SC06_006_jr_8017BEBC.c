@@ -168,23 +168,13 @@ void func_8017D0FC(void) {
 
 
 
-/* 8 bytes, align 2 -> lwl/lwr/swl/swr copy (cookbook §48-C2) */
-
-void func_8017D1D8(s32 a0) {
-
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017D1D8 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
-    Blk8_80126940_8017D1D8 sp10;
-    u8 t;
-
-    if (guess_GetPadPressed(&guess_g_PlayerActor) & 3) {
-        t = (*(u8 *)(a0 + 5) + 1) & 1;
-        *(u8 *)(a0 + 5) = t;
-        *(s32 *)(a0 + 0x14) = D_80185814[t];
-    }
-    sp10 = guess_g_CameraFollowPos;
-    func_8017D278(a0, &sp10.vx);
-}
+#define SHARED_FN func_8017D1D8
+#define SHARED_SLOT D_80185814
+#define SHARED_SLOT_B func_8017D278
+#include "../shared/ov/camera_pair_unk5_follow.h"
+#undef SHARED_SLOT_B
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "common.h"

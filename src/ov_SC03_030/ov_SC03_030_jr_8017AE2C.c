@@ -288,12 +288,11 @@ extern void func_800D23D0(void *a0);
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-s32 func_8017D87C(s32 a0) {
-    func_8017D9FC();
-    func_800167B8(0);
-    ((Unkstruct_8017CA8C *)a0)->unk15 += 1;
-    return 0;
-}
+#define SHARED_FN func_8017D87C
+#define SHARED_SLOT func_8017D9FC
+#include "../shared/ov/call_then_next_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_8017D8C0
 #include "../shared/multi/cls_511a8b68802b.h"

@@ -2551,7 +2551,6 @@ typedef struct {
 
 
 
-typedef Dst Unkstruct_8017CB30; /* size = 0x2c */
 
 
 
@@ -2624,7 +2623,6 @@ typedef struct {
 } Unkstruct_80162870; /* size = 0x58; was 0xc. T18.c16: resident D_8011F750 control block, ZeroMemory 0x58 (func_801627C0.h:6) */
 
 
-typedef Dst Unkstruct_8017CA8C; /* size = 0x18 */
 
 typedef struct {
     /* 0x0000 */ union {
@@ -3084,7 +3082,6 @@ typedef Unkstruct_801202A0 Unkstruct_80182C98; /* size = 0x104 */
 
 
 
-typedef Ent_8017D6EC Unkstruct_80181D38; /* size = 0x24 */
 
 
 

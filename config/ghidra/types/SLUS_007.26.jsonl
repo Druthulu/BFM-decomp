@@ -147,11 +147,9 @@
 {"k":"type","kind":"typedef","path":"/bfm/Blk80182634","base":"/bfm/S8012C658"}
 {"k":"type","kind":"typedef","path":"/bfm/Blk8L_SC06_027_8017D104","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/Blk8U","base":"/bfm/SVECTOR"}
-{"k":"type","kind":"typedef","path":"/bfm/Blk8_80126940_8017D044","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/Blk8_80126940_8017D130","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/Blk8_80126940_8017D168","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/Blk8_80126940_8017D1AC","base":"/bfm/SVECTOR"}
-{"k":"type","kind":"typedef","path":"/bfm/Blk8_80126940_8017D1D8","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/Blk8_80126940_8017D208","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/Blk8_80126940_8017D20C","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/Blk8_80126940_8017D210","base":"/bfm/SVECTOR"}
@@ -192,7 +190,6 @@
 {"k":"type","kind":"typedef","path":"/bfm/Blk8_80126940_8017E130","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/Blk8_80126940_8017E218","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/Blk8_80126940_8017E2B8","base":"/bfm/SVECTOR"}
-{"k":"type","kind":"typedef","path":"/bfm/Blk8_80126940_8017E2CC","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/Blk8_80126940_8017E3A8","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/Blk8_80126940_8017E54C","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/Blk8_80126940_8017E8DC","base":"/bfm/SVECTOR"}
@@ -2929,8 +2926,6 @@
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017C730_3","base":"/bfm/Unkstruct_8017FA5C"}
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017C8B0_2","base":"/bfm/RECT"}
 {"k":"type","kind":"struct","path":"/bfm/Unkstruct_8017CA80","size":88,"packed":false,"fields":[{"off":0,"len":24,"name":"pad0","type":"/bfm/u8[24]","comment":null},{"off":24,"len":4,"name":"unk18","type":"/bfm/s32","comment":null},{"off":28,"len":4,"name":"unk1C","type":"/bfm/s32","comment":null},{"off":32,"len":4,"name":"unk20","type":"/bfm/s32","comment":null},{"off":36,"len":44,"name":"pad24","type":"/bfm/u8[44]","comment":null},{"off":80,"len":2,"name":"unk50","type":"/bfm/s16","comment":null},{"off":82,"len":2,"name":"unk52","type":"/bfm/s16","comment":null},{"off":84,"len":2,"name":"unk54","type":"/bfm/s16","comment":null},{"off":86,"len":2,"name":"pad56","type":"/bfm/u8[2]","comment":null}]}
-{"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017CA8C","base":"/bfm/Dst"}
-{"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017CB30","base":"/bfm/Dst"}
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017CDD8_2","base":"/bfm/Dst"}
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017CE7C_3","base":"/bfm/Dst"}
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017CEBC","base":"/bfm/Dst"}
@@ -3059,7 +3054,6 @@
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_80181B14_3","base":"/bfm/VECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_80181CF4","base":"/bfm/Unkstruct_80181970"}
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_80181CF4_3","base":"/bfm/VECTOR"}
-{"k":"type","kind":"typedef","path":"/bfm/Unkstruct_80181D38","base":"/bfm/Ent_8017D6EC"}
 {"k":"type","kind":"struct","path":"/bfm/Unkstruct_80181E08","size":260,"packed":false,"fields":[{"off":0,"len":2,"name":"unk0","type":"/bfm/s16","comment":null},{"off":2,"len":4,"name":"pad2","type":"/bfm/u8[4]","comment":null},{"off":6,"len":2,"name":"unk6","type":"/bfm/s16","comment":null},{"off":8,"len":228,"name":"pad8","type":"/bfm/u8[228]","comment":null},{"off":236,"len":4,"name":"unkEC","type":"/bfm/s32","comment":null},{"off":240,"len":4,"name":"unkF0","type":"/bfm/s32","comment":null},{"off":244,"len":16,"name":"padF4","type":"/bfm/u8[16]","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_80181E30","base":"/bfm/Unkstruct_801202A0"}
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_80181E30_2","base":"/bfm/Unkstruct_801202A0"}

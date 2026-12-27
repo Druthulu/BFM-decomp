@@ -45,12 +45,11 @@ extern void func_80178BF8(void);
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-s32 func_8017D64C(s32 a0) {
-    func_8017DD30();
-    func_800167B8(0);
-    ((Unkstruct_8017CA8C *)a0)->unk15 += 1;
-    return 0;
-}
+#define SHARED_FN func_8017D64C
+#define SHARED_SLOT func_8017DD30
+#include "../shared/ov/call_then_next_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_8017D690
 #define SHARED_SLOT D_80184EB8
