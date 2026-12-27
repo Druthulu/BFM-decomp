@@ -1209,3 +1209,4 @@ C0756 | Sign unions to one plain type plus a value conversion; what moves bytes;
 C0757 | Scratchpad stack-switch trampolines are C around an sp macro; spell $sp, not $29 | trampoline,asm,verbatim,sp,maspsx,load-delay,nop,census,t36 | 2026-12-26 | 3.45/T36 | P3.45 T36
 C0758 | Is a verbatim asm body Sony's: compare it with the raw PsyQ object, startup objects included | psyq,sdk,verbatim,library,startup,noheap,libpress,t36 | 2026-12-26 | 3.45/T36 | P3.45 T36
 C0759 | One address loaded again before a second call: a static inline helper, not a fence or a dead store | cse,cse-const-addr,inline,natural-c,lever,t39 | 2026-12-26 | 3.45/T39 | P3.45 T39 P8
+C0760 | Shape twins: one body for copies that differ in overlay data addresses, by shared symbol names | share,dedup,twins,symbols,rename,overlay,t40 | 2026-12-26 | 3.45/T40 | P3.45 T40.c1-c3 f139091b09
