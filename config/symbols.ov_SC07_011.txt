@@ -1,6 +1,6 @@
 // config/symbols.ov_SC07_011.txt — overlay SC07/FILE_011 local symbols (Phase 13+)
 // R13/R15: overlay-REGION ONLY (vram 0x80128158..0x801904FF); NEVER merged into config/symbols.us.txt.
-// count=174
+// count=170
 // engData_<hex>: data every overlay has at its own address, named by its address in ov_SC01_000. The address here is the one on its line.
 guess_StartPairSequence          = 0x80128EA8; // func
 guess_StepPairSequence           = 0x80128ED8; // func
@@ -166,10 +166,6 @@ engData_8017F1A4                 = 0x8017EC1C; // data
 engData_8017F1AC                 = 0x8017EC24; // data
 engData_8017F1B0                 = 0x8017EC28; // data
 engData_80180858                 = 0x801802D0; // data
-engData_80181524                 = 0x80180F9C; // data
-engData_801819C4                 = 0x8018143C; // data
-engData_80181E78                 = 0x801818F0; // data
-engData_801820F0                 = 0x80181B68; // data
 engData_801A4400                 = 0x8018F078; // data
 engData_801A4404                 = 0x8018F07C; // data
 engData_801A4458                 = 0x8018F0D0; // data

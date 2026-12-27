@@ -948,11 +948,9 @@ void func_8016C998(s32 param_1)
     }
 }
 
-/* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_SC01_074 objdump */
-s32 func_8016CB84(Unkstruct_80126B58 *a0) {
-
-    engData_80181E78[a0->unk2.u]();
-}
+#define SHARED_FN func_8016CB84
+#include "../shared/ov/cls_e6a1052a811e.h"
+#undef SHARED_FN
 
 short func_8016CBC0(void)
 {
@@ -2070,7 +2068,7 @@ void func_801703E0(void *a0) {
 #include "../shared/ov/func_8017044C.h"
 
 void func_801704B0(void *a0) {
-    engData_801820F0[((Unkstruct_80126B58 *)a0)->unk216]();
+    D_801811C4[((Unkstruct_80126B58 *)a0)->unk216]();
 }
 
 

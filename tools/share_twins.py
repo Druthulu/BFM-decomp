@@ -5,7 +5,7 @@
     tools/share_twins.py --sweep [--only ..] --out DIR -j 16                                   # the same for all core families, each text only until it refuses
     tools/share_twins.py --propose DIR --sweeps OUT[,OUT2] --only ..                            # DIR for --joint from sweeps: texts, prototypes, declarations
     tools/share_twins.py --joint DIR -j 16                                                     # judge DIR's picked texts, declarations and edits together
-    tools/share_twins.py --inline --only ..                                                    # before --map: cls_ includes of these families become copies
+    tools/share_twins.py --inline --only ..                                                    # after --map, before rename_sym --bulk: cls_ includes of these families become copies
     tools/share_twins.py --map FILE (--core | --joint DIR)                                     # the rename map, for rename_sym --bulk
     tools/share_twins.py --land DIR [--dry-run] --label L -j 16                                # one body per family
     tools/share_twins.py --settle LOG                                                          # after decl_headers.py remap --apply: the cites it lists in LOG
@@ -1139,7 +1139,7 @@ def main():
     ap.add_argument("--sweeps", default="", metavar="DIR[,DIR]", help="--propose: output directories of --sweep; the later one wins")
     ap.add_argument("--joint", default="", metavar="DIR", help="judge DIR/picks.tsv, decls.tsv and edits.tsv together, each file once; edit nothing")
     ap.add_argument("--land", default="", metavar="DIR", help="land DIR (as for --joint) after its objects are renamed, built and committed")
-    ap.add_argument("--inline", action="store_true", help="write the parameterised (cls_) includes of --only out as copies, before --map and rename_sym.py --bulk")
+    ap.add_argument("--inline", action="store_true", help="write the parameterised (cls_) includes of --only out as copies, after --map and before rename_sym.py --bulk")
     ap.add_argument("--settle", default="", metavar="LOG", help="carry the cites `decl_headers.py remap --apply` lists in LOG; once, before the commit")
     ap.add_argument("--dry-run", action="store_true", help="--land: judge and count, write nothing")
     ap.add_argument("--label", default="twins", help="--land: the label in the restruct ledger and the logs")

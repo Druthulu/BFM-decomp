@@ -41,7 +41,8 @@ DIR holds `picks.tsv`, `decls.tsv`, `edits.tsv` and the texts (share_twins docst
 0. `share_twins.py --sweep --out OUT` judges all core families without one body (517 families, 2,042 texts: 31 min). A batch = whole groups of families
    joined by the objects they use, plus the families of fewer overlays whose objects all get names.
 1. `share_twins.py --propose DIR --sweeps OUT --only ..`, then `--joint DIR`, until every file is OK. Texts by hand: `--probe`. Copy `ledgers/restruct.jsonl`.
-   `--inline --only ..` when a family has `cls_*.h` includes, before `--map` (same commit as the names; `remap` before it when bodies outgrow their block).
+   `--inline --only ..` when a family has `cls_*.h` includes, after `--map` (which needs a current build) and before `rename_sym` (same commit as the names;
+   `remap --apply` between the two when bodies outgrow their block).
    `--propose` declares what most headers say; a refusal it can't explain goes into DIR/decls.tsv or edits.tsv by hand. Then `--joint` again.
 2. `share_twins.py --map MAP --joint DIR` (or `--core`), `rename_sym.py --bulk MAP --dry-run`, then without `--dry-run` (7 s). A refusal writes nothing.
 3. `scratch_cmp.py --full --renamed MAP -j 16` (2 min): only IDENTICAL and IDENTICAL-RENAMED. Then R22, commit.
@@ -54,5 +55,7 @@ Traps:
 - `rename_sym --bulk` refuses a `cls_*.h` body whose includers mean different objects by one `D_` name (2,970 bodies, 148 objects, one core
   function each: table dispatchers of 3 lines). Cure: `--inline` for those functions; the landing then empties the bodies. 350 bodies also serve
   functions that are not core: they stay, with their `D_` name.
+- A `cls_` class that loses only some members to a landing fails `share_census --check --scope all`: its bytes then have a source without all sites
+  (T40.c5 pilot of 5 families: 98 classes, 130 sites left; batch 1: 1,493 classes, 1,903 sites). A class whose members all land passes, also over several families.
 - splat refuses a second name for one address: the later family's site has `#define engData_A engData_B` (8017E338 in ov_MAIN_012).
 - After types were deleted, `remap` carries a range that ended on one to the file's end (`:1776-2088`): `--settle` works those out again.
