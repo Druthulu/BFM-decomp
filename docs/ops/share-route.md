@@ -67,8 +67,9 @@ Traps:
 - A `cls_` class that loses only some members to a landing fails `share_census --check --scope all`: its bytes then have a source without all sites
   (T40.c5 pilot of 5 families: 98 classes, 130 sites left; batch 1: 1,493 classes, 1,903 sites). A class whose members all land passes, also over several families. Land the groups
   with 0 in `cls_includes` (batches.tsv) by themselves: 146 families of batch 1 did, with no split class.
-- `--joint` compiles only files with a site. A retyped object or prototype can break the other files (T40.c8: 112 of 2,579): compile them all under DIR's
-  decls.tsv and edits.tsv (`probe_setup`, then `compiled(tu, [])`) before the rename commit.
+- A retyped object or prototype can break files without a site (T40.c8: 112 of 2,579). `--joint` compiles them too (T40.c9; joint.tsv says `no site`): run it
+  to 0 refused before the rename commit. It does not compile `src/md_*`: a retyped player function can be called there and in `src/shared/slot_*`. Apply
+  DIR's rows for those files to the tree, `scratch_cmp.py -j 16`, `git checkout -- src`.
 - A landed body that keeps a `LOWU`-type macro needs its rung-S ledger row; when `type_census --check-casts` says `unbacked`, run
   `share_body.rekey_restruct` with the old header as the copy.
 - `--land` ends `NOT CLEAN` on a prototype that contradicts the one body (`LIE f`): correct the declaration it names, `scratch_cmp.py`, go on with step 5.

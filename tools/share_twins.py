@@ -38,7 +38,8 @@ of its definition; an object of a refused text whose header lines differ between
 what it has no rule for (a type, a function of another file) is listed, for DIR/decls.tsv and DIR/edits.tsv by hand.
 
 THE JOINT JUDGE. `--joint DIR`: DIR/picks.tsv (addr, text file), decls.tsv and edits.tsv (file glob, regex, replacement in neutral names) together, each
-file compiled once with all its families: alone, a family meets its neighbours' old copies beside the new declarations (cookbook C0755).
+file compiled once with all its families: alone, a family meets its neighbours' old copies beside the new declarations (cookbook C0755). The overlay files
+without a site are compiled too when DIR declares or edits anything: one that declares or uses a retyped object breaks on it (T40.c8: 112 files). 100 s.
 
 TWO STEPS, TWO COMMITS (3.45 T40.c3; docs/ops/share-route.md, Shape twins): first the names (--map, rename_sym.py --bulk, scratch_cmp.py --renamed,
 rebuild), then the bodies. A wrong map and a wrong text can't hide behind each other, and at the landing every object must equal HEAD's byte for byte.
@@ -521,9 +522,29 @@ def slot_home(sites, body, head):
     return None
 
 
+def siteless(fl, d, have):
+    """The overlay files without a site (have = those with one) that DIR's decls.tsv and edits.tsv can reach: all of them, a dir header is in every file; none when DIR has neither."""
+    if not read_decls(d) and not read_edits(d):
+        return []
+    dirs = {fl.dirs[a] for a in fl.ovs if a not in fl.twin_of}
+    return sorted(f"{x}/{p.name}" for x in dirs for p in (REPO / x).glob("*.c") if f"{x}/{p.name}" not in have)
+
+
+def judge_joint(pr, work, jobs):
+    """[(file, its header's name or `no site`, result)] of the files [(file, jobs)], each compiled once."""
+    out, last = [], time.time()
+    with concurrent.futures.ThreadPoolExecutor(jobs) as ex:
+        for (t, js), r in zip(work, ex.map(lambda w: pr.compiled(*w)[0], work)):
+            out.append((t, os.path.basename(js[0]["hdr"]) if js else "no site", r))
+            if len(out) == len(work) or time.time() - last >= 15:
+                last = time.time()
+                log(f"PROGRESS: files {len(out)}/{len(work)}")
+    return out
+
+
 def run_joint(fl, d, out, jobs):
     """--joint: every site's file compiled once with ALL picked texts, decls.tsv and edits.tsv (C0755: judged alone, a family meets its neighbours'
-    old copies beside the new declarations). -> the number of refused files; OUT/joint.tsv."""
+    old copies beside the new declarations), and the files without a site under the same declarations. -> the number of refused files; OUT/joint.tsv."""
     picks, per, by = read_picks(d), collections.defaultdict(list), {}
     for a, f in sorted(picks.items()):
         fam = fl.family(a)
@@ -537,7 +558,8 @@ def run_joint(fl, d, out, jobs):
         by[f"src/shared/ov/{b}__pick.h"] = (d / f"{b}.h").read_text(errors="surrogateescape")
         for s in ss:
             per[s["tu"]].append((s, f"src/shared/ov/{b}__pick.h", None))
-    pr, base, head = probe_setup(fl, set(per), d, jobs)
+    rest = siteless(fl, d, set(per))
+    pr, base, head = probe_setup(fl, set(per) | set(rest), d, jobs)
     for hdr, body in by.items():
         (base / hdr).write_text(body, errors="surrogateescape")
     work = []
@@ -554,13 +576,11 @@ def run_joint(fl, d, out, jobs):
             new = "\n".join([f"#define {n} {v}" for n, v in macros if n != v] + [m2h.include_line(tu, hdr)] + [f"#undef {n}" for n, v in macros if n != v])
             js.append(dict(tu=tu, line=s["line"], end=s["end"], own=s["own"], names=[s["own"]], new=new, hdr=hdr, probe=hdr, htext=by[hdr]))
         work.append((tu, js))
-    with concurrent.futures.ThreadPoolExecutor(jobs) as ex:
-        res = list(ex.map(lambda w: pr.compiled(*w)[0], work))
+    res = judge_joint(pr, work + [(t, []) for t in rest], jobs)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "joint.tsv").write_text("".join(f"{os.path.basename(j[0]['hdr'])}\t-\t{t}\t-\t{r['v']}\t{' '.join((r['detail'] + ' | ' + r['what']).split())}\n"
-                                           for (t, j), r in zip(work, res)), errors="surrogateescape")
-    bad = [(t, r) for (t, _j), r in zip(work, res) if r["v"] != "OK"]
-    log(f"share_twins: joint: {len(work)} files with {len(picks)} families and {len(slots)} slot bodies: {len(work) - len(bad)} OK, {len(bad)} refused")
+    (out / "joint.tsv").write_text("".join(f"{h}\t-\t{t}\t-\t{r['v']}\t{' '.join((r['detail'] + ' | ' + r['what']).split())}\n" for t, h, r in res), errors="surrogateescape")
+    bad = [(t, r) for t, _h, r in res if r["v"] != "OK"]
+    log(f"share_twins: joint: {len(work)} files with {len(picks)} families and {len(slots)} slot bodies, {len(rest)} without a site: {len(res) - len(bad)} OK, {len(bad)} refused")
     for t, r in bad[:12]:
         log(f"  {t}: {r['v']} {r['detail'][:200]} | {r['what'][:200]}")
     for x in (base, head):
@@ -1343,6 +1363,19 @@ def selftest():
     after = [dict(id="S_b", source="b.h", members=[dict(binary=b, vram=v, name=n) for b, v, n in (("ov_A", 1, "f"), ("ov_B", 2, "g"), ("ov_C", 3, "h"))])]
     if new_homes(before, after) != {"c.h": "b.h", ("ov_A", "f"): "b.h", ("ov_B", "g"): "b.h", ("ov_C", "h"): "b.h"}:
         bad.append("where a cited line of an old header went")
+    import tempfile
+    with tempfile.TemporaryDirectory(dir=REPO / "cache") as td:          # a file without a site that a retyped object breaks
+        d, fl = pathlib.Path(td), types.SimpleNamespace(ovs=[FIRST], dirs={FIRST: f"src/{FIRST}"}, twin_of={})
+        every = {f"src/{FIRST}/{p.name}" for p in (REPO / "src" / FIRST).glob("*.c")}
+        have = {min(every)}
+        if siteless(fl, d, have):
+            bad.append("no declaration and no edit: no file without a site to compile")
+        (d / "decls.tsv").write_text("engData_80180000\textern s32 engData_80180000[];\n")
+        rest = siteless(fl, d, have)
+        broken = types.SimpleNamespace(compiled=lambda t, js: (dict(v="COMPILE" if t == rest[-1] and not js else "OK"), b""))
+        res = judge_joint(broken, [(min(every), [dict(hdr="x.h")])] + [(t, []) for t in rest], 2)
+        if set(rest) != every - have or [(t, h) for t, h, r in res if r["v"] != "OK"] != [(rest[-1], "no site")] or res[0][1] != "x.h":
+            bad.append("a file without a site that a retyped object breaks")
     obj = (REPO / "build/src/ov_SC01_000/ov_SC01_000.o").read_bytes()
     rel = next((o, n) for o, t, n in sb.elf_parts(obj)[2][".text"] if t == 6 and n.startswith("D_801"))
     at = obj.index(sb.elf_parts(obj)[0][".text"]) + rel[0]
@@ -1352,7 +1385,7 @@ def selftest():
         bad.append("a changed addend")
     if resolved(obj, lambda x: addr(x) + 4 if x == rel[1] else addr(x)) == resolved(obj, addr):
         bad.append("a wrong slot map")
-    print("share_twins --selftest: " + (f"FAILED: {bad}" if bad else "27 planted cases OK"))
+    print("share_twins --selftest: " + (f"FAILED: {bad}" if bad else "28 planted cases OK"))
     return 1 if bad else 0
 
 
