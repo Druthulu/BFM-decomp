@@ -169,33 +169,11 @@ extern s32 guess_TestGameFlag(s32 arg);
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected (scalar global store + two sequential calls, param_1 saved across)
 
-void func_80157788(int param_1)
-{
+#include "../shared/ov/func_80157788.h"
 
-    engData_801A45A8 = 300;
-    ((void (*)(int, int))guess_SetState)(param_1, 7);
-    func_801578C0(param_1);
-}
+#include "../shared/ov/func_801577C8.h"
 
-void func_801577C8(s32 *a0)
-{
-    /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
-       LATER function in this TU, which blocks a byte-true decl of a different type.
-       Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    engData_801A45A8 = 0x12C;
-    guess_SetState(a0, 0x7);
-    func_80157808(a0);
-}
-
-    void func_80157808(void *param_1)
-    {
-        engData_80180F14[*(unsigned short *)((char *)param_1 + 2)]();
-        engData_801A45A8 = engData_801A45A8 - 1;
-        if (engData_801A45A8 == -1) {
-            func_801599A4(param_1);
-            func_80159B3C(param_1);
-        }
-    }
+#include "../shared/ov/func_80157808.h"
 
 
 #include "../shared/ov/func_80157880.h"
@@ -205,20 +183,7 @@ void func_801577C8(s32 *a0)
 // @class: plumbing
 // @unstuck(P36): none — MATCH (expected); STUB: param_1 held in $s0 across calls, u8 store of 9 before guess_SetAnimScript
 
-void func_801578C0(s32 param_1)
-{
-
-    ((void (*)(void))func_80156648)();
-    ((Unkstruct_80126B58 *)param_1)->unk1AA = 9;
-    guess_SetAnimScript((s32 *)param_1, (s32)&D_800D5128);
-    ((void (*)(s32 *, s32))guess_SetTexAnim)((s32 *)param_1, 0x15);
-    guess_PlaySoundUnlessSkipped(0xC20);
-    ((void (*)(s32 *, s32))guess_SetMoveVector)((s32 *)param_1, (s32)&engData_80180EF4);
-    ((void (*)(s32, s32 *, s32, s32))guess_SpawnSmallObjectAtOrigin)(4, (s32 *)param_1, 7, 0);
-    ((void (*)(s32, s32 *, s32, s32))guess_SpawnSmallObjectAtOrigin)(5, (s32 *)param_1, 9, 0);
-    ((void (*)(s32 *))guess_NextStep)((s32 *)param_1);
-    ((void (*)(s32 *))func_801725A4)((s32 *)param_1);
-}
+#include "../shared/ov/func_801578C0.h"
 
 
 
@@ -291,18 +256,7 @@ extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 // @class: plumbing
 // @unstuck(P36): none — MATCH (expected); straight-line call sequence with two stores scheduled into jal delay slots
 
-void func_80158038(void * param)
-{
-
-    ((Unkstruct_80126B58 *)param)->unk1AA = 0xe;
-    guess_SetAnimScript((s32 *)param, (s32)&D_800D51E0);
-    guess_SetTexAnim(param, 0x15);
-    guess_SetMoveVector((s32 *)param, &engData_80180F28);
-    ((Unkstruct_80126B58 *)param)->unk234.val = 0;
-    guess_SpawnSmallObjectAtOrigin(5, param, 0xc, 0);
-    guess_PlaySoundUnlessSkipped(0x455);
-    guess_NextStep((void *)param);
-}
+#include "../shared/ov/func_80158038.h"
 
 
 #include "../shared/ov/func_801580B4.h"
@@ -387,108 +341,19 @@ void func_80158038(void * param)
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected (3 scalar global stores + byte store + 6 calls, source order)
 
-void func_8015879C(s32 param_1) {
-
-    engData_801A45B0 = 0;
-    engData_801A45BC = 1;
-    engData_801A45C0 = 0;
-    ((Unkstruct_8015879C_2 *)param_1)->unkA8.u = 0;
-    ((void (*)(void))guess_ClearHideRequest221)();
-    ((void (*)(s32))guess_ClearHideRequest220)(param_1);
-    ((void (*)(s32))guess_ClearHideRequest222)(param_1);
-    ((void (*)(s32, s32))guess_SetState)(param_1, 0x1a);
-    ((void (*)(s32, s32))guess_SetStep)(param_1, 1);
-    ((void (*)(s32))func_80158880)(param_1);
-}
+#include "../shared/ov/func_8015879C.h"
 
 
 
 // @class: plumbing
 // @unstuck(P36): none — MATCH (STUB: 3 global stores + byte store + 5 calls in source order)
 
-void func_80158814(void *arg0) {
+#include "../shared/ov/func_80158814.h"
 
-    engData_801A45B0 = 0;
-    engData_801A45BC = 1;
-    engData_801A45C0 = 0;
-    ((Unkstruct_80158814_2 *)arg0)->unkA8.s = 0;
-    ((void (*)(void))guess_ClearHideRequest221)();
-    ((void (*)(void *))guess_ClearHideRequest220)(arg0);
-    ((void (*)(void *))guess_ClearHideRequest222)(arg0);
-    ((void (*)(void *, s32))guess_SetState)(arg0, 0x1A);
-    ((void (*)(void *))func_80158880)(arg0);
-}
-
-void func_80158880(s32 *param) {
-
-    func_80149020(param);
-    engData_80180FA4[((Unkstruct_80126B58 *)param)->unk4F](param);
-}
+#include "../shared/ov/func_80158880.h"
 
 
-void func_801588CC(int param_1) {
-
-    short sVar1;
-
-    engData_80180FA8[*(unsigned short *)(param_1 + 2)]();
-    switch (engData_801A45B0) {
-    case 0:
-        break;
-    case 1:
-        func_800D0CA0(2);
-        engData_801A45B8 = 0;
-        engData_801A45B4 = 0x46;
-        engData_801A45B0 += 1;
-        break;
-    case 2:
-        if (engData_801A45B4 == 0) {
-            if (SsGetMute() == 0) {
-                engData_801A45B0 += 1;
-            }
-        } else {
-            engData_801A45B4 -= 1;
-        }
-        break;
-    case 3:
-        if (func_8001AAA0(0x83) != 0) {
-            engData_801A45B0 += 1;
-        }
-        break;
-    case 4:
-        engData_801A45BC = 0;
-        sVar1 = ((int (*)(int))func_80159464)(param_1);
-        if (sVar1 != 0) {
-            engData_801A45B4 = 0xd2;
-        } else {
-            engData_801A45B4 = 1;
-        }
-        break;
-    case 5:
-        engData_801A45B4 -= 1;
-        if (engData_801A45B4 == -1 || engData_801A45C0 != 0) {
-            engData_801A45B4 = 0;
-            engData_801A45B0 += 1;
-        }
-        break;
-    case 6:
-        func_800D0CA0(1);
-        engData_801A45B4 = 0x28;
-        engData_801A45B0 += 1;
-        break;
-    case 7:
-        if (engData_801A45B4 == 0) {
-            if (SsGetMute() == 0) {
-                engData_801A45B0 += 1;
-            }
-        } else {
-            engData_801A45B4 -= 1;
-        }
-        break;
-    case 8:
-        engData_801A45B8 = 1;
-        break;
-    }
-}
+#include "../shared/ov/func_801588CC.h"
 
 
 #include "../shared/ov/func_80158AB4.h"
@@ -496,21 +361,7 @@ void func_801588CC(int param_1) {
 
 #include "../shared/ov/func_80158AE4.h"
 
-void func_80158BB0(void *arg0) {
-
-    if (engData_801A45B0 == 0) {
-        engData_801A45B0 = 1;
-    }
-    guess_PlaySoundUnlessSkipped(0x456);
-    guess_SetAnimScript(arg0, &D_800D58D8);
-    guess_SetTexAnim(arg0, 0x16);
-    ((Unkstruct_80126B58 *)arg0)->unk234.val = 0xE30000;
-    ((Unkstruct_8001C9D0 *)M2C_FIELD(arg0, void **, 0x20))->head.unk10.w.unk10.u = 0;
-    guess_ClearTiltVectors(arg0);
-    func_801474D8(arg0);
-    func_801472C8(arg0);
-    guess_NextStep(arg0);
-}
+#include "../shared/ov/func_80158BB0.h"
 
 
 #include "../shared/ov/func_80158C40.h"
@@ -529,20 +380,7 @@ void func_80158BB0(void *arg0) {
 // @class: other
 // @unstuck(P36): none — MATCH (signed %11 magic + word-array %lo fold; ((void (*)(int))guess_NextStep)(param_1) reuses $a0 for the 0x198 store in its jal delay slot)
 
-void func_80158F00(int param_1) {
-
-    int *self = (int *)param_1;
-    Unkstruct_8001C9D0 *act = (Unkstruct_8001C9D0 *)self[0x20 / 4];
-    int gate = engData_801A45BC;
-
-    act->head.unk10.w.unk12.u = (u16)((act->head.unk10.w.unk12.u + 0x16) & 0xfff);
-
-    if (gate == 0) {
-        s32 r = rand();
-        ((Unkstruct_80158F00_2 *)param_1)->unk198 = guess_OpenTextWindow(engData_80180F78[r % 0xb]);
-        ((void (*)(int))guess_NextStep)(param_1);
-    }
-}
+#include "../shared/ov/func_80158F00.h"
 
 
 
@@ -553,30 +391,7 @@ void func_80158F00(int param_1) {
 //        -> sll;beqz otherwise). Also: branch-polarity invert (!=0 -> 594E8 fall-through, else 767C);
 //        guess_OpenTextWindow arg is &(*(u8 *)&guess_g_StartPromptText) (lui%hi+addiu%lo, not a literal). Ghidra missed the 2nd arg.
 
-void func_80158FA4(s32 param_1)
-{
-
-    s32 v0;
-    s16 sVar1;
-
-    v0 = ((Unkstruct_80158FA4_3 *)param_1)->unk20.val;
-    ((Unkstruct_80158FA4_4 *)v0)->head.unk10.w.unk12.u = (((Unkstruct_80158FA4_4 *)v0)->head.unk10.w.unk12.u + 0x16) & 0xfff;
-    if (((s32 (*)(void))guess_GetPadPressed)() & 0xf0) {
-        engData_801A45C0 = 1;
-    }
-    if (guess_GetTextWindowResult(((Unkstruct_80158FA4_3 *)param_1)->unk198) != 0) {
-        guess_CloseTextWindow(((Unkstruct_80158FA4_3 *)param_1)->unk198);
-        ((Unkstruct_80158FA4_3 *)param_1)->unk198 = 0;
-        sVar1 = ((s32 (*)(s32))func_80159464)(param_1);
-        if (sVar1 != 0) {
-            func_801594E8(param_1, sVar1);
-            ((void (*)(s32, s32))guess_SetStep)(param_1, 0xc);
-        } else {
-            ((Unkstruct_80158FA4_3 *)param_1)->unk198 = ((s32 (*)(u8 *))guess_OpenTextWindow)(&(*(u8 *)&guess_g_StartPromptText));
-            ((void (*)(s32))guess_NextStep)(param_1);
-        }
-    }
-}
+#include "../shared/ov/func_80158FA4.h"
 
 
 #include "../shared/ov/func_80159070.h"
@@ -587,21 +402,7 @@ void func_80158FA4(s32 param_1)
 
 #include "../shared/ov/func_801592CC.h"
 
-void func_8015934C(void *arg0) {
-
-    void *temp_v1;
-
-    if (engData_801A45B0 == 4) {
-        engData_801A45B0 = 5;
-    }
-    if (engData_801A45B8 != 0) {
-        func_80145BF8();
-        guess_NextStep(arg0);
-        guess_g_EventSubStep += 1;
-    }
-    temp_v1 = M2C_FIELD(arg0, void **, 0x20);
-    ((Unkstruct_8001C9D0 *)temp_v1)->head.unk10.w.unk12.u = (u16) ((((Unkstruct_8001C9D0 *)temp_v1)->head.unk10.w.unk12.u + 0x16) & 0xFFF);
-}
+#include "../shared/ov/func_8015934C.h"
 
 
 #include "../shared/ov/func_801593E4.h"

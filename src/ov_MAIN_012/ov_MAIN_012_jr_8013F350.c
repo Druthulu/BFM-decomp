@@ -1264,33 +1264,7 @@ extern void *memcpy(void *, const void *, u32);
 // @class: plumbing
 // @unstuck(P36): none — MATCH (pending gate)
 
-void func_80143458(Unkstruct_8011DB30 *param_1)
-{
-
-    Unkstruct_800B5BD8 *p;
-    u16 v;
-
-    param_1->unk20.spr->head.unk20.s = (u32)&D_800D387C;
-
-    p = param_1->unk20.spr;
-    if (p->head.unk4.s == 0) {
-        p->head.unk4.s = 0x50000000;
-    }
-
-    param_1->unk20.spr->head.unk24.b.unk27.u = 0x9c;
-
-    v = param_1->unk34.i.lo.u & 0x7fff;
-    if (v != 0) {
-        p = param_1->unk20.spr;
-        p->head.unk18.w.unk1A.u = v;
-        p->head.unk18.w.unk18.u = v;
-    }
-
-    guess_StartPairSequence((u32)param_1->unk20.val, (u8 *)param_1 + 0x24,
-                  engData_80180404[param_1->unk34.i.lo.u & 3]);
-
-    param_1->unk2.u = param_1->unk2.u + 1;
-}
+#include "../shared/ov/func_80143458.h"
 
 #include "../shared/ov/func_8014350C.h"
 
@@ -1299,33 +1273,7 @@ void func_80143458(Unkstruct_8011DB30 *param_1)
 // @class: plumbing
 // @unstuck(P36): none — MATCH (pending gate)
 
-void func_8014358C(Unkstruct_8011DB30 *param_1)
-{
-
-    Unkstruct_800B5BD8 *p;
-    u16 v;
-
-    param_1->unk20.spr->head.unk20.s = (u32)&engData_80180414;
-
-    p = param_1->unk20.spr;
-    if (p->head.unk4.s == 0) {
-        p->head.unk4.s = 0x50000000;
-    }
-
-    param_1->unk20.spr->head.unk24.b.unk27.u = 0x90;
-
-    v = param_1->unk34.i.lo.u & 0x7fff;
-    if (v != 0) {
-        p = param_1->unk20.spr;
-        p->head.unk18.w.unk1A.u = v;
-        p->head.unk18.w.unk18.u = v;
-    }
-
-    guess_StartPairSequence((u32)param_1->unk20.val, (u8 *)param_1 + 0x24,
-                  engData_80180510[param_1->unk34.i.lo.u & 3]);
-
-    param_1->unk2.u = param_1->unk2.u + 1;
-}
+#include "../shared/ov/func_8014358C.h"
 
 
 #include "../shared/ov/func_80143640.h"

@@ -106,22 +106,14 @@ void func_801287B8(void) {
     }
 }
 
-s32 func_801288B0(void) {
-    return guess_RequestResourceLoad(0, 0, &D_800AEFD0, engData_801A3234, 0);
-}
+#include "../shared/ov/func_801288B0.h"
 
 
 
 // @class: remat
 // @unstuck(P36): none — MATCH. &guess_g_CdReadList CSE'd once via pointer local `p` so the same reg feeds the *p=0x60 store AND arg5; writing guess_g_CdReadList=0x60 directly would emit a 2nd address materialization (+1 ins). Mirrors matched sibling func_80128998.
 
-int func_801288E8(int arg0)
-{
-    int *p = &guess_g_CdReadList;
-    *p = 0x60;
-    guess_g_CdReadListDest = &D_800A2E20;
-    return ((int (*)(int, int, int *, int, int *))guess_RequestResourceLoad)(0, 0, &D_800AF558, engData_801A3234, p);
-}
+#include "../shared/ov/func_801288E8.h"
 
 
 
@@ -129,13 +121,7 @@ int func_801288E8(int arg0)
 // @class: remat
 // @unstuck(P36): none — MATCH (pointer-var forces single materialization of &guess_g_CdReadList, reused as store base + arg5)
 
-s32 func_80128940(s32 _arg0)
-{
-    s32 *p = &guess_g_CdReadList;
-    *p = 0x5E;
-    guess_g_CdReadListDest = &D_800A2E20;
-    return ((int (*)(s32, s32, void *, s32, void *))guess_RequestResourceLoad)(0, 0, &D_800AF560, engData_801A3234, p);
-}
+#include "../shared/ov/func_80128940.h"
 
 
 
@@ -143,17 +129,9 @@ s32 func_80128940(s32 _arg0)
 // @class: remat
 // @unstuck(P36): none — MATCH. &guess_g_CdReadList must be CSE'd once (pointer local `p`) so the same reg feeds the *p=13 store AND arg5; writing guess_g_CdReadList=13 directly emits a 2nd address materialization (+1 ins).
 
-s32 func_80128998(void)
-{
-    int *p = &guess_g_CdReadList;
-    *p = 13;
-    guess_g_CdReadListDest = &D_800A2E20;
-    return ((int (*)(int, int, int *, int, int *))guess_RequestResourceLoad)(0, 0, &D_800AECB0, engData_801A3234, p);
-}
+#include "../shared/ov/func_80128998.h"
 
-s32 func_801289F0(void) {
-    return guess_RequestResourceLoad(0, 0, &D_800AECB8, engData_801A3234, 0);
-}
+#include "../shared/ov/func_801289F0.h"
 
 #include "../shared/ov/func_80128A28.h"
 
@@ -162,27 +140,9 @@ s32 func_801289F0(void) {
 
 #include "../shared/ov/func_80128C14.h"
 
-s32 func_80128C98(s32 arg0) {
+#include "../shared/ov/func_80128C98.h"
 
-    s16 idx = engData_8017EEB8[arg0];
-
-    if (idx >= 0) {
-        guess_RequestResourceLoad(0, 0, (u8 *)&cdFileLocTable[idx], engData_801A3234, 0);
-    } else {
-        return 1;
-    }
-}
-
-s32 func_80128CFC(s32 arg0) {
-
-    s16 idx = engData_8017EEC8[arg0];
-
-    if (idx >= 0) {
-        guess_RequestResourceLoad(0, 0, (u8 *)&cdFileLocTable[idx], engData_801A3234, 0);
-    } else {
-        return 1;
-    }
-}
+#include "../shared/ov/func_80128CFC.h"
 
 
 #include "../shared/ov/func_80128D60.h"

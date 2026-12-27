@@ -1,6 +1,6 @@
 /* func_801554B8 — shared body (overlay slot 0x80128158, h_exact 935863b1). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 func_801659DC();
+extern void func_801659DC(Unkstruct_80126B58 *);
 s32 func_801554B8(Unkstruct_80126B58 *arg0) {
     s32 var_v0;
     u8 temp_a0;

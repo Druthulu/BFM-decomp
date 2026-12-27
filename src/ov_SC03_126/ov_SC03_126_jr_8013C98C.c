@@ -20,11 +20,11 @@ extern s32 D_800A5E60;
  * shared engine_core.h). Whole-binary harvest_verify byte-gate remains the sole arbiter (G3/P9). */
 /* ==== end canonical-sig layer ==================================================== */
 
-#include "../shared/ov/func_8013C98C__baeed09f.h"
+#include "../shared/ov/func_8013C98C.h"
 
-#include "../shared/ov/func_8013C9C4__564fe0e7.h"
+#include "../shared/ov/func_8013C9C4.h"
 
-#include "../shared/ov/func_8013CA14__83788c45.h"
+#include "../shared/ov/func_8013CA14.h"
 
 #include "../shared/ov/func_8013CABC__f4f19b4f.h"
 

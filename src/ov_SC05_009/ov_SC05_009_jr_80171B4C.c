@@ -258,7 +258,7 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 
 #include "../shared/ov/func_801731D8.h"
 
-#include "../shared/ov/func_80173220__c4bf7af4.h"
+#include "../shared/ov/func_80173220.h"
 
 
 #define SHARED_FN func_80173294

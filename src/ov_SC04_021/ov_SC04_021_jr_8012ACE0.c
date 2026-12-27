@@ -930,32 +930,4 @@ extern void (*D_8017F7A0[])(void);
 #include "../shared/ov/func_80135260.h"
 
 
-/* func_80135480 — cull + coordinate-transform emitter (258 ins, ov_SC01_077 split _a, ×134 family).
- *
- * NOT a §43 s16-param giant. Params are (void*, s32, s16*, s16*); the sole `sll/sra 16` is the s16
- * RETURN narrowing on $s3 (result), not an in-place arg-reg narrow. So §43's K&R-s16-param map does
- * not apply here — no //@EDIT, no ec_edit. func_80135480 has NO ambient prototype/caller anywhere in
- * src/include, so the s16 return type is free (no void->s32 flip, no engine_core.h edit).
- *
- * THE CRACK (residual class = §31 regalloc/schedule, RC-4/RC-2 in gcc-2.7.2-map/regalloc.md):
- * the two output buffers engData_8017F198 / engData_8017F19C are written through a pointer in each of the two
- * return tails (mode!=0 and mode==0). A single function-scope `s16 *tmp` reused across both tails is a
- * GLOBAL allocno (used in 2 blocks, dies 4x) -> forced onto one hard reg ($a1), which is WRONG and also
- * perturbs the switch's first-`beq` delay-slot fill (extra nop). The target instead allocates each
- * store-group's pointer as a LOCAL-ALLOC pseudo (set once, used 3x, dies once, single block) that picks
- * the lowest-free scratch over its OWN window:
- *     mode!=0 tail:  p_AC -> $v1,  p_B0 -> $v1 (reused, $v0 = the load temp)
- *     mode==0 tail:  p_AC -> $v1,  p_B0 -> $a0 (the sub-scratch occupies $v1, so $v1 is unavailable)
- * Reproduced by giving each of the four store-groups its OWN block-scoped pointer. With the tail
- * allocation correct, the whole schedule (incl. the beq delay slot) re-derives to byte-identical.
- * No register pins (§17 caveat: don't pin $v1 — the target reuses it for the cull; a pin cascades
- * per RC-5). NOTE: the block-scope `s16 *p` intentionally shadows the function-scope `s32 p` (the
- * case-0x20000000 pointer base); scopes never overlap — legal and byte-verified.
- *
- * Zero file-scope footprint (block-scoped typedefs + externs; engData_8017F198/B0 read via the ambient
- * `extern u8` + `*(s16**)&` §30 anon-cast, matching neighbor func_80135168) -> ×134-clean for
- * family_sweep --edit-remap with no cc1 crash.
- *
- * VERIFIED: tools/rtu_match.py func_80135480 --split ov_SC01_077_a  ->  MATCH (258 ins), 3x stable.
- */
-#include "../shared/ov/func_80135480__ddef201b.h"
+#include "../shared/ov/func_80135480.h"

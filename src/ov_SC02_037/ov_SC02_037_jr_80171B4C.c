@@ -27,7 +27,6 @@ extern u16 D_80078EA6;
 extern s16 g_PlayerHp[];
 s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3);
 void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
-void func_801578C0(s32 a0);
 void guess_SetAnim(Unkstruct_80126B58 *a0, s32 a1);
 void guess_SetMoveVector(Unkstruct_80126B58 *a0, s32 *a1);
 void func_801599A4(Unkstruct_80126B58 *a0);
@@ -35,7 +34,6 @@ void func_8015BDD0(Unkstruct_80126B58 *a0);
 void func_8015BF48(s32 *a0);
 void func_80015954(SVECTOR *a0, s32 a1);
 void guess_SpawnSmallObjectType2(void *a0, s32 a1);
-void func_80161D20(s32 a0, s32 a1);
 s32 func_801497A8(Unkstruct_80126B58 *a0);
 void func_80149864(void);
 s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
@@ -350,18 +348,7 @@ s32 func_80012B04(s32 a0, s32 a1, s32 a2);
 
 #include "../shared/ov/func_801731D8.h"
 
-void func_80173220(void * arg0)
-{
-
-    if (((Unkstruct_80173220_2 *)arg0)->unkB8.u & 0x4000) {
-        guess_PlaySoundUnlessSkipped(0x516);
-        guess_StartPadVibration(&engData_80182180);
-    }
-    if (((Unkstruct_80173220_2 *)arg0)->unkB8.u & 0x8000) {
-        func_80171A1C(arg0);
-        func_80174650(arg0);
-    }
-}
+#include "../shared/ov/func_80173220.h"
 
 
 #define SHARED_FN func_80173294
@@ -720,20 +707,7 @@ void func_801734BC(s32 a0, SVECTOR *a1);
 // @unstuck(P36): none — MATCH (27 ins) via func-ptr array fold extern void(*engData_80182280[])()
 
 
-void func_80174BF4(void * arg0)
-{
-
-    ((Unkstruct_80174BF4_2 *)arg0)->unkC.v0.unkC.val = 0x12C;
-    ((Unkstruct_80174BF4_2 *)arg0)->unk14.v0.unk14 = 0x12C;
-    ((Unkstruct_80174BF4_2 *)arg0)->unk20.s = 0x155;
-    ((Unkstruct_80174BF4_2 *)arg0)->unk22.s = 0x800;
-    ((Unkstruct_80174BF4_2 *)arg0)->unk24.s = 0;
-    ((Unkstruct_80174BF4_2 *)arg0)->unk2E = 0;
-    ((Unkstruct_80174BF4_2 *)arg0)->unk30 = -0x28;
-    ((Unkstruct_80174BF4_2 *)arg0)->unk32 = 0;
-    ((Unkstruct_80174BF4_2 *)arg0)->unk3C.w.unk54 = 0;
-    engData_80182280[((Unkstruct_80174BF4_2 *)arg0)->unk4]();
-}
+#include "../shared/ov/func_80174BF4.h"
 
 
 #include "../shared/ov/func_80174C60.h"
@@ -796,12 +770,7 @@ void func_80174BF4(void * arg0)
 
 
 /* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x48, ov_SC02_037 objdump */
-s32 func_80175268(s32 param_1)
-{
-
-    CAST_ALIAS(u32, param_1, 0x44) |= 2;
-    (*(VoidFn *)((s32)engData_801822B0 + ((D_80078EC0 - 1) << 2)))();
-}
+#include "../shared/ov/func_80175268.h"
 
 
 #include "../shared/ov/func_801752BC.h"

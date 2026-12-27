@@ -20,9 +20,9 @@ extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_
 extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 extern void func_80150820(s32 a0, s32 a1);
 extern s32 guess_TestGameFlag(s32);
-extern s32 func_801659DC(Unkstruct_80126B58 *a0);
+extern void func_801659DC(Unkstruct_80126B58 *);
 extern s32 func_8014ED28(Unkstruct_80126B58 *a0);
-extern void func_80161D20(int param_1, u32 param_2);
+extern void func_80161D20(Unkstruct_80126B58 *, u32);
 extern u16 D_801270C0;
 
 extern void guess_EnterState9(s32*);
@@ -185,9 +185,8 @@ extern void *memcpy(void *dst, const void *src, u32 n);
 // @class: plumbing
 // @unstuck(P36): none — MATCH
 
-extern unsigned char engData_801805B8[];
 
-#include "../shared/ov/func_8015D414__15eb5ba2.h"
+#include "../shared/ov/func_8015D414.h"
 
 
 #include "../shared/ov/func_8015D480.h"
@@ -804,11 +803,11 @@ s32 aF80161208(void *a0) __asm__("func_80161208");
 
 // @class: other
 // @unstuck(P36): first draft — plain if-chain over the flag bits
-extern void func_80161D20(int param_1, u32 param_2);
+extern void func_80161D20(Unkstruct_80126B58 *, u32);
 
 #include "../shared/ov/func_8016163C.h"
 
-extern void func_80161D20(int param_1, u32 param_2);
+extern void func_80161D20(Unkstruct_80126B58 *, u32);
 
 #include "../shared/ov/func_80161774.h"
 
@@ -856,49 +855,14 @@ extern void func_80161D20(int param_1, u32 param_2);
 
 
 
-// @class: plumbing
-// @unstuck(P36): none — MATCH (20 ins)
-// DECAY AXIS: return type. The stored draft declared `s32 func_80161CD0(...)` with no
-// return statement. That kept $v0 live-out at the epilogue, so gcc-2.7.2's delayed-branch
-// pass refused to speculatively fill the second `beqz $v0` delay slot from the fall-through
-// with `sll $v0, $s0, 1` — costing one extra nop (21 vs 20 ins) and shifting both branch
-// displacements. Declaring the function `void` makes $v0 dead at the return and the fill
-// happens. Same return-type axis as the wave, opposite direction (s32 -> void).
-// param_2 must be UNSIGNED: the guard assembles as `sltiu $v0, $s0, 0x8`.
-//
-// RECONCILE (§37/§124 asm-label alias) — the ONLY change vs the uc2 draft; the body is
-// byte-identical and untouched.
-//   The real TU src/ov_SC01_077/ov_SC01_077_jr_8015C32C.c already carries the m2c canonical
-//   declaration
-//       :23   extern s32 func_80161CD0(s32 a0, s32 a1);   /* match-first, arity 2 */
-//       :1207 extern s32 func_80161CD0(s32 a0, s32 a1);
-//   so a plain `void func_80161CD0(int, unsigned int)` definition dies with
-//       conflicting types for `func_80161CD0' / previous declaration ... (rtu_match CC1 FAIL).
-//   This is the RETURN axis (s32 vs void) plus the param-2 signedness axis, and BOTH spellings
-//   are load-bearing for the 20-instruction codegen — conforming the definition to the
-//   declaration (escape #1) would perturb bytes, so it is not available here.
-//   The alias fixes it at T0: the C identifier is aF80161CD0 (no declaration to collide with)
-//   while the EMITTED SYMBOL is func_80161CD0. In-TU callers keep using the `extern s32`
-//   spelling and are byte-unaffected (they discard the return). Zero tracked files touched;
-//   no header edit is even possible/needed — grep shows func_80161CD0 has NO declaration in
-//   include/ or src/shared/, the conflict is purely TU-local m2c boilerplate.
-//   Exactly the pattern already banked at src/ov_SC03_099/ov_SC03_099_jr_8015C32C.c:3503
-//   for the sibling func_8016191C.
-//
-//   NOTE on the third gate diagnostic (`:5223 note: location of previous definition`): that is
-//   a RED HERRING, unrelated to this function. It is the pre-existing CPP note paired with
-//   `:5533 warning: "SHB" redefined` — the TU defines the SHB scheduling-barrier macro twice
-//   (post-splice :5222 with __volatile__, :5533 without). It is a warning, present with or
-//   without this draft, and it does not fail cc1.
-
-#include "../shared/ov/func_80161CD0__591d568e.h"
+#include "../shared/ov/func_80161CD0.h"
 
 
 
 // @class: struct
 // @unstuck(P36): none — MATCH (indexed-global %lo-fold via extern u16 array, §18)
 
-#include "../shared/ov/func_80161D20__c54665f2.h"
+#include "../shared/ov/func_80161D20.h"
 
 
 #include "../shared/ov/func_80161D58.h"
@@ -1262,7 +1226,7 @@ extern void *memcpy(void *dst, const void *src, unsigned int n);
 
 
 
-#include "../shared/ov/func_80165140__2718b2e5.h"
+#include "../shared/ov/func_80165140.h"
 
 
 
@@ -1270,11 +1234,10 @@ extern void *memcpy(void *dst, const void *src, unsigned int n);
 // @class: schedule
 // @unstuck(P36): none — MATCH (pins $s2/$s1/$s0 + zero-code barrier hoists $a0 copy into beqz delay slot)
 
-extern s32 engData_801A46C0;
 
-#include "../shared/ov/func_801651B8__b905c751.h"
+#include "../shared/ov/func_801651B8.h"
 
-#include "../shared/ov/func_80165240__2568f863.h"
+#include "../shared/ov/func_80165240.h"
 
 
 #include "../shared/ov/func_8016533C.h"
@@ -1369,7 +1332,7 @@ extern s32 engData_801A46C0;
 
 
 
-#include "../shared/ov/func_801659DC__0d9631e7.h"
+#include "../shared/ov/func_801659DC.h"
 
 
 #define SHARED_FN func_80165A18
@@ -1401,7 +1364,7 @@ extern s32 engData_801A46C0;
 #include "../shared/multi/cls_767854057419.h"
 #undef SHARED_FN
 
-#include "../shared/ov/func_80165B28__c7b72cf4.h"
+#include "../shared/ov/func_80165B28.h"
 
 
 #include "../shared/ov/func_80165B6C.h"
@@ -1558,7 +1521,7 @@ extern void func_800D23D0(void *a0);
 
 
 
-#include "../shared/ov/func_80167AE0__7a5ad569.h"
+#include "../shared/ov/func_80167AE0.h"
 
 
 
@@ -1766,7 +1729,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 
 
-#include "../shared/ov/func_8016A290__8947ff46.h"
+#include "../shared/ov/func_8016A290.h"
 
 #define SHARED_FN func_8016A700
 #define SHARED_SLOT D_8018239C

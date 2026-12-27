@@ -100,66 +100,7 @@ void func_80145A2C(void) {
 
 
 /* $v0 at exit: result of func_800290BC or sltiu $v0, $v0, 0xA at ov_SC03_103:0x80145EC0; no caller reads $v0 (census unused); void blocked: src/shared/ov/func_80128420.h also declares it for ov_MAIN_012 (+6 binaries) */
-s32 func_80145CEC() {
-    extern s32 guess_g_PlayerModelObject; // Names ledger: config/names.tsv guess_g_PlayerModelObject
-    extern s32 guess_g_PlayerTmdList; // Names ledger: config/names.tsv guess_g_PlayerTmdList
-    extern s32 engData_801805B8;
-    extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr[1]; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-    extern s32 D_8012707C;
-    extern s32 D_8011DB10;
-
-    unsigned int uVar1;
-    s32 pad[2];
-    (void)&pad;
-
-    guess_ZeroMemory(&guess_g_PlayerActor, 0x254);
-    guess_g_PlayerModelPtr[0] = (Unkstruct_8001C9D0 *)&guess_g_PlayerModelObject;
-    D_800AF7C8 = (s32 *)&D_801152C8;
-    func_8001C320(&guess_g_PlayerModelObject, &guess_g_PlayerTmdList);
-    *(s32 *)((s32)guess_g_PlayerModelPtr[0] + 0x28) = 0x7fff7fff;
-    D_80126B90 = (s32 *)&engData_801805B8;
-    *(u16 *)((s32)guess_g_PlayerModelPtr[0] + 0x18) = 0x1000;
-    D_80126BC8 = 0x1000;
-    D_80126BC0 = 0x1000;
-    D_80126BB8 = 0x1000;
-    *(u16 *)((s32)guess_g_PlayerModelPtr[0] + 0x1a) = 0x1000;
-    D_80126BCA = 0x1000;
-    D_80126BC2 = 0x1000;
-    D_80126BBA = 0x1000;
-    *(u16 *)((s32)guess_g_PlayerModelPtr[0] + 0x1c) = 0x1000;
-    D_80126BCC = 0x1000;
-    D_80126BC4 = 0x1000;
-    D_80126BBC = 0x1000;
-    D_80126D12 = 0x1000;
-    D_80126D10 = 0x1000;
-    D_80126C4E = 0x1000;
-    func_801552F4(&guess_g_PlayerActor);
-    guess_ClearHideRequest221(&guess_g_PlayerActor);
-    guess_ClearHideRequest220(&guess_g_PlayerActor);
-    guess_ClearHideRequest222(&guess_g_PlayerActor);
-    guess_g_PlayerModelPtr[0]->head.unk2C.u = guess_g_PlayerModelPtr[0]->head.unk2C.u | 0x50;
-    func_80149210(&guess_g_PlayerActor, 8);
-    func_8014BE9C();
-    func_8016533C();
-    func_801627C0();
-    func_80162AF4();
-    func_80165C78();
-    func_801468C8(&guess_g_PlayerActor, 1);
-    if (currentLocationId != 0x30a2 && currentLocationId != 0x30a5) {
-        func_80145EE8(0);
-    }
-    func_8014C968();
-    func_8014C6D0();
-    D_8011F9C4 = 0;
-    func_80165938();
-    func_80153C8C();
-    D_8012707C = 0;
-    D_8011DB10 = 0;
-    uVar1 = ((int(*)())guess_GetStoryProgress)();
-    if (uVar1 >= 10) {
-        func_800290BC();
-    }
-}
+#include "../shared/ov/func_80145CEC.h"
 
 
 
@@ -562,25 +503,7 @@ int func_80148AFC(void *a0) {
 /* derived from asm: lui/addu/lw %lo(engData_80180780) indexed by (u16>>12)*4, then jalr, the handler taking the angle in $a0 as its first argument (P36 S103 agent c12: the missing copy was that argument);
  * the result is sign-extended from 16 bits => the table's functions return s16. */
 
-s32 func_80148E54(s32 arg0) {
-
-    s32 tmp = (ratan2(guess_g_ActiveCamera->unk3C.w.unk44 - guess_g_ActiveCamera->unk3C.w.unk50,
-                      guess_g_ActiveCamera->unk3C.w.unk48 - guess_g_ActiveCamera->unk3C.w.unk3C) - 0x400) & 0xFFF;
-    s32 ang = tmp;
-
-    switch (*(u8 *)(arg0 + 0xA9)) {
-    case 0x41:
-        return engData_80180780[*(u16 *)(arg0 + 0xAA) >> 12](tmp);
-    case 0x53:
-    case 0x73:
-        if ((*(u16 *)(arg0 + 0xAE) & 0xFF) == 0x80 && (*(u16 *)(arg0 + 0xAE) >> 8) == 0x80) {
-            return -1;
-        }
-        tmp = ratan2((*(u16 *)(arg0 + 0xAE) & 0xFF) - 0x80,
-                             0x80 - (*(u16 *)(arg0 + 0xAE) >> 8));
-        return (ang + tmp) & 0xFFF;
-    }
-}
+#include "../shared/ov/func_80148E54.h"
 
 
 #define SHARED_FN func_80148F60
@@ -754,38 +677,7 @@ s32 func_80148E54(s32 arg0) {
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (38 ins)
 
-s32 func_80149FB0(s32 a0) {
-    s32 *p = &engData_801807C0[0];
-    s32 v = *p;
-    u8 *q = &guess_g_PlayerRecord;
-    s32 loc;
-
-    if (v != 0) {
-        loc = currentLocationId;
-        p = p + 1;
-        do {
-            if (loc == v) {
-                goto ret0;
-            }
-            v = *p;
-            p = p + 1;
-        } while (v != 0);
-    }
-
-    if ((((Unkstruct_80126B58 *)a0)->unk44.u & 0x400) != 0) {
-        return 0;
-    }
-    if (((Unkstruct_80126B58 *)a0)->unk1C8.s != 0) {
-        return 0;
-    }
-    if ((((Unkstruct_80126B58 *)a0)->unkAC.u & 0x100) == 0) {
-    ret0:
-        return 0;
-    }
-    v = q[0x48];
-    q[0x48] = v ^ 0x80;
-    return 1;
-}
+#include "../shared/ov/func_80149FB0.h"
 
 
 
@@ -1419,40 +1311,7 @@ void func_801506A4(s32 arg0, s32 arg1) { extern u16 ag_PlayerHp_u __asm__("g_Pla
 
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 
-s32 func_8015094C(s32 param_1) {
-    struct { s32 x, mid, y; s32 _pad[9]; } arg;   /* 0x30 @ 0x10 */
-    S16 local;                                     /* 0x10 @ 0x40 */
-    s32 pad1[4];                                    /* 0x10 @ 0x50 */
-    u8 *cam = ((u8 *)guess_g_MainCamera);
-    s32 ret;
-
-    local = engData_801A3BC8;
-    arg.x = *(short *)(param_1 + 6);
-    arg.mid = guess_g_MainCameraRefPointY;
-    arg.y = *(short *)(param_1 + 0xe);
-    ret = func_80021174(engData_80180880, (s32)&arg);
-    if (ret == 0) {
-        {
-            short cur = *(short *)(param_1 + 6);
-            s32 diff = guess_g_MainCameraRefPointX - cur;
-            s32 av = (diff < 0) ? -diff : diff;
-            if (av >= 5) {
-                *(short *)(param_1 + 6) = (diff >= 0) ? cur + 4 : cur - 4;
-            }
-        }
-        {
-            short cur = *(short *)(param_1 + 0xe);
-            s32 diff = ((Unkstruct_80126948 *)cam)->unk3C.w.unk50 - cur;
-            s32 av = (diff < 0) ? -diff : diff;
-            if (av >= 5) {
-                *(short *)(param_1 + 0xe) = (diff >= 0) ? cur + 4 : cur - 4;
-            }
-        }
-        (void)&pad1;
-        return 1;
-    }
-    return 0;
-}
+#include "../shared/ov/func_8015094C.h"
 
 #define SHARED_FN func_80150A70
 #define SHARED_SLOT D_801C3974
@@ -1466,20 +1325,7 @@ s32 func_8015094C(s32 param_1) {
 // @unstuck(P36): none — MATCH (fn-ptr table; split idx-1 into a $v0-pinned temp to stop (idx-1)*4 strength-reducing into a -4 load offset AND land the subtract in $v0)
 
 
-void func_80150B28(int param_1) {
-
-    u32 idx;
-    u32 sub;
-
-    if ((guess_g_CurrentEvent & 0x80FFFFFF) == 0) {
-        idx = ((Unkstruct_80126B58 *)param_1)->unk16C;
-        if (idx != 0 && idx < 0x26) {
-            sub = idx - 1;
-            engData_80180884[sub]();
-        }
-    }
-    ((Unkstruct_80126B58 *)param_1)->unk16C = 0;
-}
+#include "../shared/ov/func_80150B28.h"
 
 
 #define SHARED_FN func_80150B9C
@@ -1664,21 +1510,7 @@ extern void func_80153C18(void);  /* fleet canon: K&R empty prototype (engine_co
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
-void func_801520DC(s32 arg0)
-{
-    guess_StartPadVibration(&guess_g_RumblePatternFade);
-    func_80151204(arg0, ((Unkstruct_80126B58 *)arg0)->unkF2.s);
-    func_80149020(arg0);
-    func_801472C8(arg0);
-    ((Unkstruct_80126B58 *)arg0)->unkDE.s = 0x10;
-    guess_SetMoveVector(arg0, &engData_8018093C);
-    guess_SetVertSpeed(arg0, 0x40000);
-    guess_ClearStoodOnActor(arg0);
-    guess_ClearTiltVectors(arg0);
-    guess_SpawnSmallObject(0x10, arg0, ((Unkstruct_80126B58 *)arg0)->unk4.i.hi.s, ((Unkstruct_80126B58 *)arg0)->unk8.i.hi.s, (s32) ((Unkstruct_80126B58 *)arg0)->unkC.i.hi.s, 0, 0);
-    guess_PlaySoundUnlessSkipped(0x441);
-    guess_NextStep(arg0);
-}
+#include "../shared/ov/func_801520DC.h"
 
 
 #include "../shared/ov/func_80152194.h"
@@ -1701,33 +1533,7 @@ void func_801520DC(s32 arg0)
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (67 ins)
 
-void func_801523F4(s32 arg0)
-{
-    s32 pad[4];
-    s32 buf[4];
-    s32 s0a;                    /* $s0 = buf */
-    s32 s2a = (s32)&engData_8018096C; /* $s2 = &engData_8018096C */
-
-    ((void (*)(s32, s32))guess_SetWaitTimer_2)(arg0, 0);
-    guess_StartPadVibration(&guess_g_RumblePatternFade);
-    ((void (*)(s32, s32))func_80151204)(arg0, ((Unkstruct_80126B58 *)arg0)->unkF2.s);
-    if ((s16)func_80012A60((s32)((Unkstruct_80126B58 *)arg0)->unk20.m->head.unk10.w.unk12.s,
-                           (s32)((Unkstruct_80126B58 *)arg0)->unkF4.s) >= 0x401) {
-        ((void (*)(s32, s32))guess_SetAnimScript)(arg0, (s32)&D_800D5880);
-    } else {
-        ((void (*)(s32, s32))guess_SetAnimScript)(arg0, (s32)&D_800D58AC);
-    }
-    guess_SetTexAnim(arg0, 0x16);
-    ((void (*)(s32))func_80149020)(arg0);
-    s0a = (s32)buf;
-    ((void (*)(s32, s32, s32))func_8001382C)((CAST_SIGN(u16, arg0, 0xF4) - ((Unkstruct_8001C9D0 *)*(s32 *)(arg0 + 0x20))->head.unk10.w.unk12.u) & 0xFFF,
-                  s2a, s0a);
-    ((void (*)(s32, s32))guess_SetMoveVector)(arg0, s0a);
-    ((void (*)(s32, s32))guess_SetVertSpeed)(arg0, *(s32 *)(s2a + 0xC));
-    guess_PlaySoundUnlessSkipped(0x451);
-    ((void (*)(s32))guess_NextStep)(arg0);
-    (void)pad;
-}
+#include "../shared/ov/func_801523F4.h"
 
 
 #include "../shared/ov/func_80152500.h"
@@ -1755,20 +1561,7 @@ void func_801523F4(s32 arg0)
 
 #include "../shared/ov/func_80152868.h"
 
-void func_801528B0(s32 arg0)
-{
-    guess_StartPadVibration(&guess_g_RumblePatternFade);
-    func_80151204(arg0, ((Unkstruct_80126B58 *)arg0)->unkF2.s);
-    func_80149020(arg0);
-    guess_SetAnimScript(arg0, &D_800D5880);
-    guess_PlaySoundUnlessSkipped(0x451);
-    ((Unkstruct_80126B58 *)arg0)->unkDE.s = 0x10;
-    guess_SetMoveVector(arg0, &engData_80180984);
-    guess_SetVertSpeed(arg0, 0xFFF00000);
-    guess_ClearStoodOnActor(arg0);
-    guess_ClearTiltVectors(arg0);
-    guess_NextStep(arg0);
-}
+#include "../shared/ov/func_801528B0.h"
 
 
 #include "../shared/ov/func_8015294C.h"
@@ -1802,21 +1595,7 @@ void func_801528B0(s32 arg0)
 
 #include "../shared/ov/func_80152D60.h"
 
-void func_80152DA8(s32 arg0)
-{
-    guess_StartPadVibration(&D_80062C14);
-    func_80151204(arg0, ((Unkstruct_80126B58 *)arg0)->unkF2.s);
-    func_80149020(arg0);
-    guess_SetAnimScript(arg0, &D_800D5880);
-    guess_PlaySoundUnlessSkipped(0x451);
-    ((Unkstruct_80126B58 *)arg0)->unkDE.s = 0x10;
-    ((Unkstruct_80126B58 *)arg0)->unkDF = 8;
-    guess_SetMoveVector(arg0, &engData_801809B4);
-    guess_SetVertSpeed(arg0, 0xFFE40000);
-    guess_ClearStoodOnActor(arg0);
-    guess_ClearTiltVectors(arg0);
-    guess_NextStep(arg0);
-}
+#include "../shared/ov/func_80152DA8.h"
 
 
 #include "../shared/ov/func_80152E4C.h"
@@ -1912,19 +1691,7 @@ extern s16 D_8011DB0C;
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (33/33)
 
-void func_80153D7C(s32 param_1)
-{
-    guess_PlaySoundUnlessSkipped(0x451);
-    guess_SetAnimScript((s32 *)param_1, (s32)&engData_80180A08);
-    func_80149020((s32 *)param_1);
-    CAST_ALIAS(u16, param_1, 0x244) = CAST_SIGN(u16, param_1, 6);
-    ((Unkstruct_80126B58 *)param_1)->unk246.u = CAST_SIGN(u16, param_1, 10);
-    CAST_ALIAS(u16, param_1, 0x248) = CAST_SIGN(u16, param_1, 0xe);
-    if (currentLocationId == 0x3075) ((Unkstruct_80126B58 *)param_1)->unkDE.s = 0x14;
-    else ((Unkstruct_80126B58 *)param_1)->unkDE.s = 10;
-    ((Unkstruct_80126B58 *)param_1)->unkDF = 0;
-    guess_NextStep((void *)param_1);
-}
+#include "../shared/ov/func_80153D7C.h"
 
 
 #include "../shared/ov/func_80153E00.h"

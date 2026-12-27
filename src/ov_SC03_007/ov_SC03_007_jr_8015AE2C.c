@@ -4,9 +4,9 @@
 
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
-extern void func_801577C8(s32 arg0);
+extern void func_801577C8(Unkstruct_80126B58 *);
 extern s32 guess_TestGameFlag(s32);
-extern void func_801577C8(s32 arg0);
+extern void func_801577C8(Unkstruct_80126B58 *);
 
 /* func_8015AE2C (ov_SC01_077_after, 562 ins, jtbl_801D8B54) — Phase 26 crack
  * Entity main-update dispatcher: 7-case switch (0/1/2/6 shared, 3/4/5 own, no default
@@ -28,7 +28,7 @@ extern void func_801577C8(s32 arg0);
  * intra-TU `.align 3` pad between consecutive jtbls (B34/B54/B74 chain) — the compiled
  * object emits exactly 28 B; the pad must stay in the raw post-carve data piece.
  */
-extern void func_801577C8(s32 arg0);
+extern void func_801577C8(Unkstruct_80126B58 *);
 
 /* $v0 at exit: result of 0x800CCCC0 or result of guess_NextStep or result of func_801577C8 or result of func_8015CC40 or result of func_8015CF8C or result of func_801725A4 or andi $v0, $s1, 0x5 at ov_SC03_007:0x8015B5D4; no byte-neutral return: `return 0;` moved `bnez s1,<func_8015AE2C+0x8b4>` at +0x7F8, ov_SC03_007 objdump */
 s32 func_8015AE2C(arg0)

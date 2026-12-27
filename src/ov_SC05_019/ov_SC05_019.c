@@ -76,14 +76,14 @@ extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv
 
 #include "../shared/ov/func_801287B8__96084aee.h"
 
-#include "../shared/ov/func_801288B0__8fa1b946.h"
+#include "../shared/ov/func_801288B0.h"
 
 
 
 // @class: remat
 // @stuck: none — MATCH. &guess_g_CdReadList CSE'd once via pointer local `p` so the same reg feeds the *p=0x60 store AND arg5; writing guess_g_CdReadList=0x60 directly would emit a 2nd address materialization (+1 ins). Mirrors matched sibling func_80128998.
 
-#include "../shared/ov/func_801288E8__d532bf22.h"
+#include "../shared/ov/func_801288E8.h"
 
 
 
@@ -91,7 +91,7 @@ extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv
 // @class: remat
 // @stuck: none — MATCH (pointer-var forces single materialization of &guess_g_CdReadList, reused as store base + arg5)
 
-#include "../shared/ov/func_80128940__6a0ce359.h"
+#include "../shared/ov/func_80128940.h"
 
 
 
@@ -99,9 +99,9 @@ extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv
 // @class: remat
 // @stuck: none — MATCH. &guess_g_CdReadList must be CSE'd once (pointer local `p`) so the same reg feeds the *p=13 store AND arg5; writing guess_g_CdReadList=13 directly emits a 2nd address materialization (+1 ins).
 
-#include "../shared/ov/func_80128998__cd2af414.h"
+#include "../shared/ov/func_80128998.h"
 
-#include "../shared/ov/func_801289F0__c6f52b06.h"
+#include "../shared/ov/func_801289F0.h"
 
 #include "../shared/ov/func_80128A28.h"
 
@@ -110,9 +110,9 @@ extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv
 
 #include "../shared/ov/func_80128C14.h"
 
-#include "../shared/ov/func_80128C98__363b5a0e.h"
+#include "../shared/ov/func_80128C98.h"
 
-#include "../shared/ov/func_80128CFC__120c5b53.h"
+#include "../shared/ov/func_80128CFC.h"
 
 
 #include "../shared/ov/func_80128D60.h"

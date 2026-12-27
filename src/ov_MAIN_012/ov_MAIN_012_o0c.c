@@ -233,7 +233,7 @@ void func_8013BD74(Unkstruct_8017FA5C *a0, Unkstruct_8017FA5C_2 *a1) {
 
                     /* size 0xc */
 
-#include "../shared/ov/func_8013C0F8__t95d2c582.h"
+#include "../shared/ov/func_8013C0F8.h"
 
 
 

@@ -40,7 +40,7 @@ extern int D_800A5E60;
 
 #include "../shared/ov/func_80138C30.h"
 
-#include "../shared/ov/func_80138C60__03a681ed.h"
+#include "../shared/ov/func_80138C60.h"
 
 
 #include "../shared/ov/func_80138D58.h"
@@ -97,23 +97,7 @@ extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_Or
 #include "../shared/ov/func_80139B18.h"
 
 
-/* func_80139BE0 — ov_SC01_077 / ov_SC01_077_jr_801380E0, 39 ins, MATCH.
- *
- * REDRAFT of the decayed backlog draft: the stored draft was -1 instruction
- * (LENGTH-DRIFT) because the target keeps a QI->SI zero-extend of the masked
- * byte (`andi $a1,$v0,0xFF` after `andi $v0,$v0,0x60`) that gcc-2.7.2 folds
- * away: combine proves nonzero_bits(x & 0x60) <= 0xff and simplifies the
- * extend to nothing.  No pure-C spelling survives that fold when the def and
- * the extend sit in the SAME basic block (verified: u8 local, (u8) cast at
- * the use, `& 0xff` at the use, u8-via-int, u16 hold, hard-register pins) —
- * a cross-BB def keeps it but lands the andi in the wrong block.
- * The opacity idiom (already used in src/ov_SC03_099) makes the value's range
- * unprovable in place, so the extend survives at its original position.
- * cookbook §1/I2 ("masked andi survives only if the value's range is
- * unprovable"), §17 (pins/barriers).
- */
-
-#include "../shared/ov/func_80139BE0__561c5286.h"
+#include "../shared/ov/func_80139BE0.h"
 
 
 #include "../shared/ov/func_80139C7C.h"

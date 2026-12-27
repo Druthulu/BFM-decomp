@@ -300,7 +300,7 @@ extern s16 D_80126B36;
 // @class: struct
 // @stuck: none — MATCH (27 ins) via func-ptr array fold extern void(*engData_80182280[])()
 
-#include "../shared/ov/func_80174BF4__7354cf5d.h"
+#include "../shared/ov/func_80174BF4.h"
 
 
 #include "../shared/ov/func_80174C60.h"
@@ -351,7 +351,7 @@ extern s16 D_80126B36;
 
 #include "../shared/ov/func_80175218.h"
 
-#include "../shared/ov/func_80175268__bbb0b733.h"
+#include "../shared/ov/func_80175268.h"
 
 
 #include "../shared/ov/func_801752BC.h"

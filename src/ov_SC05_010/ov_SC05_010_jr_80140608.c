@@ -651,32 +651,7 @@ extern s32 guess_AllocModelObject(void);
 // @class: plumbing
 // @unstuck(P36): none — MATCH (pending gate)
 
-void func_80143458(s32 param_1)
-{
-    s32 p;
-    u16 v;
-
-    *(u32 *)(((Unkstruct_8011DB30 *)param_1)->unk20.val + 0x20) = (u32)&D_800D387C;
-
-    p = ((Unkstruct_8011DB30 *)param_1)->unk20.val;
-    if (*(s32 *)(p + 4) == 0) {
-        *(s32 *)(p + 4) = 0x50000000;
-    }
-
-    *(u8 *)(((Unkstruct_8011DB30 *)param_1)->unk20.val + 0x27) = 0x9c;
-
-    v = ((Unkstruct_8011DB30 *)param_1)->unk34.i.lo.u & 0x7fff;
-    if (v != 0) {
-        p = ((Unkstruct_8011DB30 *)param_1)->unk20.val;
-        *(u16 *)(p + 0x1a) = v;
-        *(u16 *)(p + 0x18) = v;
-    }
-
-    guess_StartPairSequence(CAST_SIGN(u32, param_1, 0x20), param_1 + 0x24,
-                  engData_80180404[((Unkstruct_8011DB30 *)param_1)->unk34.i.lo.u & 3]);
-
-    ((Unkstruct_8011DB30 *)param_1)->unk2.u = ((Unkstruct_8011DB30 *)param_1)->unk2.u + 1;
-}
+#include "../shared/ov/func_80143458.h"
 
 #include "../shared/ov/func_8014350C.h"
 
@@ -684,33 +659,7 @@ void func_80143458(s32 param_1)
 // @class: plumbing
 // @unstuck(P36): none — MATCH (pending gate)
 
-void func_8014358C(s32 param_1)
-{
-
-    s32 p;
-    u16 v;
-
-    ((Unkstruct_800B5BD8 *)*(s32 *)(param_1 + 0x20))->head.unk20.s = (u32)&engData_80180414;
-
-    p = ((Unkstruct_8011DB30 *)param_1)->unk20.val;
-    if (((Unkstruct_800B5BD8 *)p)->head.unk4.s == 0) {
-        ((Unkstruct_800B5BD8 *)p)->head.unk4.s = 0x50000000;
-    }
-
-    ((Unkstruct_800B5BD8 *)*(s32 *)(param_1 + 0x20))->head.unk24.b.unk27.u = 0x90;
-
-    v = ((Unkstruct_8011DB30 *)param_1)->unk34.i.lo.u & 0x7fff;
-    if (v != 0) {
-        p = ((Unkstruct_8011DB30 *)param_1)->unk20.val;
-        ((Unkstruct_800B5BD8 *)p)->head.unk18.w.unk1A.u = v;
-        ((Unkstruct_800B5BD8 *)p)->head.unk18.w.unk18.u = v;
-    }
-
-    guess_StartPairSequence(CAST_SIGN(u32, param_1, 0x20), param_1 + 0x24,
-                  engData_80180510[((Unkstruct_8011DB30 *)param_1)->unk34.i.lo.u & 3]);
-
-    ((Unkstruct_8011DB30 *)param_1)->unk2.u = ((Unkstruct_8011DB30 *)param_1)->unk2.u + 1;
-}
+#include "../shared/ov/func_8014358C.h"
 
 
 #include "../shared/ov/func_80143640.h"

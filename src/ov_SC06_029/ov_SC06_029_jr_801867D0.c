@@ -32,8 +32,6 @@ extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv
 
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern void func_800D23D0(void *a0);
-extern signed char engData_80181CF0[];
-extern signed char engData_80181D04[];
 
 
             /* 0x58 */

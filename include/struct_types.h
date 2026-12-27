@@ -2413,20 +2413,6 @@ typedef struct {
     /* 0x0050 */ s32 unk50;
 } Unkstruct_80167DBC; /* size = 0x54 */
 
-typedef struct {
-    /* Unkstruct_4857195e: P37 struct map 1107 sites in 123 bodies; evidence {'PV': 1, 'P': 1, 'L': 1}; type_folds.tsv evidence single-fn; P3.40 T2 */
-    /* 0x0000 */ u8 pad0[0x4];
-    /* 0x0004 */ s16 unk4;
-    /* 0x0006 */ u8 pad6[0x6];
-    /* 0x000c */ s16 unkC;
-    /* 0x000e */ u8 padE[0x4];
-    /* 0x0012 */ s16 unk12;
-    /* 0x0014 */ s16 unk14;
-    /* 0x0016 */ u8 pad16[0x6];
-    /* 0x001c */ s16 unk1C;
-    /* 0x001e */ u8 pad1E[0x12];
-    /* 0x0030 */ u32 unk30;
-} Unkstruct_8016BFD0; /* size = 0x34 */
 
 /* provenance (restruct-band): T3 (P3.40) band defs by tools/restruct.py --decide-band --write, ordered by band rank, last ran at 3cf41bbd60 (P3.40 T3.c3, --ranks 1835-6676); generator retired P3.45 T6; hand-edited since */
 
@@ -2713,10 +2699,8 @@ typedef struct {
     /* 0x0040 */ u8 pad40[0x4]; /* RotTransPers out (buf+0x40) */
 } Unkstruct_8017D8AC; /* size = 0x44 */
 
-typedef Unkstruct_80126B58 Unkstruct_800CAE34; /* size = 0x198 */
 
 
-typedef Unkstruct_80126948 Unkstruct_80174BF4_2; /* size = 0x58 */
 
 
 
@@ -2736,11 +2720,8 @@ typedef struct {
     /* 0x001a */ u8 pad1A[0x2];
 } Unkstruct_8017E520; /* size = 0x1c */
 
-typedef Unkstruct_8001C9D0 Unkstruct_80135480_4; /* size = 0x54 */
 
-typedef Unkstruct_8001C9D0 Unkstruct_80135480_5; /* size = 0x54 */
 
-typedef Unkstruct_8011DB30 Unkstruct_80143458_3; /* size = 0x38 */
 
 
 
@@ -2880,7 +2861,6 @@ typedef struct {
 
 
 
-typedef Unkstruct_80126B58 Unkstruct_80158FA4_3; /* size = 0x19c */
 
 
 
@@ -2986,7 +2966,6 @@ typedef struct {
 
 
 
-typedef Unkstruct_80135EB0 Unkstruct_80135480_7; /* size = 0x10 */
 
 typedef struct {
     /* Unkstruct_c7b1d556: P3.40 T3 band rank 3477; 5 TNC sites in 1 bodies; struct map 5 sites; restruct.py --decide-band */
@@ -3066,14 +3045,12 @@ typedef Unkstruct_8001C9D0 Unkstruct_8017ED80_2; /* size = 0x20 */
 
 
 
-typedef Unkstruct_80126B58 Unkstruct_80149FB0_2; /* size = 0x1cc */
 
 
 typedef Unkstruct_80126B58 Unkstruct_8015C128_3; /* size = 0x240 */
 
 
 
-typedef S16F18 Unkstruct_80165240_2; /* size = 0x38 */
 
 typedef struct {
     /* Unkstruct_581ad46c: P3.40 T3 band rank 843; 21 TNC sites in 1 bodies; struct map 21 sites; restruct.py --decide-band */
@@ -3254,9 +3231,7 @@ typedef Unkstruct_8018234C Unkstruct_801844D4; /* size = 0x14 */
 
 
 
-typedef Unkstruct_80126B58 Unkstruct_80173220_2; /* size = 0xbc */
 
-typedef Unkstruct_8001C9D0 Unkstruct_80158FA4_4; /* size = 0x14 */
 
 
 
@@ -3444,7 +3419,6 @@ typedef struct {
     /* 0x0018 */ Rec12_800_b_2 *unk18; /* T22.c53 (j18): was void *; 12-byte records indexed by p[3] (src/800_b_2.c:6444) */
 } Unkstruct_8002F4E4; /* size = 0x1c */
 
-typedef struct Entry_8016E95C Unkstruct_8016EC0C_2; /* size = 0x8 */
 
 
 
@@ -3671,15 +3645,12 @@ typedef Unkstruct_80126B58 Unkstruct_80170C74_2; /* size = 0x218 */
 
 
 
-typedef Unkstruct_80126B58 Unkstruct_8015879C_2; /* size = 0xac */
 
-typedef Unkstruct_80126B58 Unkstruct_80158814_2; /* size = 0xac */
 
 typedef Unkstruct_80126B58 Unkstruct_80159968_2; /* size = 0x50 */
 
 typedef Unkstruct_80126B58 Unkstruct_8015E344_2; /* size = 0x238 */
 
-typedef Unkstruct_80126B58 Unkstruct_80158F00_2; /* size = 0x19c */
 
 
 
@@ -3743,7 +3714,6 @@ typedef struct {
 
 typedef Unkstruct_8011DB30 Unkstruct_8018A724; /* size = 0x30 */
 
-typedef S16F18 Unkstruct_80165240_3; /* size = 0x38 */
 
 typedef struct {
     /* Unkstruct_c77ae9f2: P3.40 T3 band rank 2526; 7 TNC sites in 1 bodies; struct map 7 sites; restruct.py --decide-band */

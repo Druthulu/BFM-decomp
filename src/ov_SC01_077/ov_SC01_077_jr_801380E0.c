@@ -84,44 +84,7 @@ extern int D_800A5E60;
 
 #include "../shared/ov/func_80138C30.h"
 
-s32 func_80138C60(struct S8013A0A4 *arg0)
-{
-    u16 t;
-    u8 b;
-    s32 f;
-    s32 idx;
-
-    if (arg0->field_8 & 0x2000) {
-        return 1;
-    }
-
-    t = arg0->unk22 & 7;
-    arg0->unk18.s = t;
-    if (t < 2) {
-        arg0->unk20 = 0;
-    }
-
-    f = arg0->field_8;
-    if (f & 0x40) {
-        arg0->unk22 = (arg0->unk22 & 0x67) | (f & ~0x67);
-    }
-
-    b = arg0->unk22;
-    if (b & 0x80) {
-        idx = (b & 0x18) >> 3;
-    } else {
-        idx = (b & 0x78) >> 3;
-        if (b & 0x60) {
-            arg0->unk1C = 0;
-        }
-    }
-
-    arg0->unk24.v = engData_8017F1D8[idx];
-
-    func_80139BE0(arg0);
-    func_80139C7C((u8 *)arg0);
-    return func_8013A8FC(arg0);
-}
+#include "../shared/ov/func_80138C60.h"
 
 
 #include "../shared/ov/func_80138D58.h"
@@ -293,49 +256,7 @@ extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_Or
 
 #include "../shared/ov/func_80139B18.h"
 
-/* func_80139BE0 — ov_SC01_077 / ov_SC01_077_jr_801380E0, 39 ins, MATCH.
- *
- * REDRAFT of the decayed backlog draft: the stored draft was -1 instruction
- * (LENGTH-DRIFT) because the target keeps a QI->SI zero-extend of the masked
- * byte (`andi $a1,$v0,0xFF` after `andi $v0,$v0,0x60`) that gcc-2.7.2 folds
- * away: combine proves nonzero_bits(x & 0x60) <= 0xff and simplifies the
- * extend to nothing.  No pure-C spelling survives that fold when the def and
- * the extend sit in the SAME basic block (verified: u8 local, (u8) cast at
- * the use, `& 0xff` at the use, u8-via-int, u16 hold, hard-register pins) —
- * a cross-BB def keeps it but lands the andi in the wrong block.
- * The opacity idiom (already used in src/ov_SC03_099) makes the value's range
- * unprovable in place, so the extend survives at its original position.
- * cookbook §1/I2 ("masked andi survives only if the value's range is
- * unprovable"), §17 (pins/barriers).
- */
-
-void func_80139BE0(int param_1)
-{
-
-    int v;
-
-    if ((*(unsigned int *)(param_1 + 8) & 0x2000) == 0) {
-        short t = *(unsigned char *)(param_1 + 0x22) & 0x60;
-        int h = *(unsigned short *)(param_1 + 0x18);
-
-        if (h < 7) {
-            if (h >= 2) {
-                v = engData_8017F1D4[((unsigned char)t) >> 5];
-            } else {
-                v = engData_8017F1D4[0];
-            }
-        } else {
-            v = engData_8017F1D4[0];
-        }
-        ((struct S8013A0A4 *)param_1)->field_2E.s = 3;
-        ((struct S8013A0A4 *)param_1)->unk2C = v;
-    }
-    ((struct S8013A0A4 *)param_1)->unk34.s = ((struct S8013A0A4 *)param_1)->unk2C * 6;
-    {
-        int x = ((struct S8013A0A4 *)param_1)->field_2E.s;
-        ((struct S8013A0A4 *)param_1)->unk36.s = x * 12 + (x - 1) * 2;
-    }
-}
+#include "../shared/ov/func_80139BE0.h"
 
 
 #include "../shared/ov/func_80139C7C.h"

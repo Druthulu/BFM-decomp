@@ -30,11 +30,11 @@ extern s32 D_80127090;
 extern s32 D_80127094;
 extern s32 D_80127098;
 extern s32 guess_TestGameFlag(s32 a0);
-extern void func_801577C8(s32 *a0);
+extern void func_801577C8(Unkstruct_80126B58 *);
 extern s16 D_80078EB8;
-extern s32 func_801659DC(Unkstruct_80126B58 *a0);
-extern void func_801577C8(s32 *a0);
-extern void func_80161D20(int param_1, u32 param_2);
+extern void func_801659DC(Unkstruct_80126B58 *);
+extern void func_801577C8(Unkstruct_80126B58 *);
+extern void func_80161D20(Unkstruct_80126B58 *, u32);
 
 /* func_8015A3C8 (ov_SC01_077_after, 493 ins, jtbl_801D8B34) — Phase 26 crack
  * Entity air/fall update: 7-case switch (0/1/2/6 shared, 3/4/5 own, no default block),
@@ -326,7 +326,7 @@ void func_8015AC48(Unkstruct_80126B58 *arg0)
  * object emits exactly 28 B; the pad must stay in the raw post-carve data piece.
  */
 extern void (*D_80180A1C[])(void *);
-extern void func_801577C8(s32 *a0);
+extern void func_801577C8(Unkstruct_80126B58 *);
 
 /* $v0 at exit: result of 0x800CCCC0 or result of guess_NextStep or result of func_801577C8 or result of func_8015CC40 or result of func_8015CF8C or result of func_801725A4 or andi $v0, $s1, 0x5 at ov_MAIN_012:0x8015B5D4; no byte-neutral return: `return 0;` moved `bnez s1,<func_8015AE2C+0x8b4>` at +0x7F8, ov_MAIN_012 objdump */
 s32 func_8015AE2C(Unkstruct_80126B58 *arg0)
@@ -1411,21 +1411,7 @@ extern void *memcpy(void *dst, const void *src, u32 n);
 // @class: plumbing
 // @unstuck(P36): none — MATCH
 
-void func_8015D414(Unkstruct_80126B58 *param_1)
-{
-
-    extern unsigned char engData_801805B8[];
-    param_1->unk1BD = 8;
-    param_1->unk38 = engData_801805B8;
-    param_1->unk138 = 0;
-    param_1->unk13A = 0;
-    param_1->unk13C = 0;
-    param_1->unk13E = 0;
-    param_1->unk8.i.hi.s = param_1->unk8.i.hi.s + 0x48;
-    param_1->unk20.m->head.unk10.w.unk10.s = 0;
-    ((void (*)(void))func_801553C0)();
-    guess_SetTexAnim(param_1, 0x11);
-}
+#include "../shared/ov/func_8015D414.h"
 
 
 #include "../shared/ov/func_8015D480.h"
@@ -2726,58 +2712,9 @@ void func_80149864(void);
 
 
 
-// @class: plumbing
-// @unstuck(P36): none — MATCH (20 ins)
-// DECAY AXIS: return type. The stored draft declared `s32 func_80161CD0(...)` with no
-// return statement. That kept $v0 live-out at the epilogue, so gcc-2.7.2's delayed-branch
-// pass refused to speculatively fill the second `beqz $v0` delay slot from the fall-through
-// with `sll $v0, $s0, 1` — costing one extra nop (21 vs 20 ins) and shifting both branch
-// displacements. Declaring the function `void` makes $v0 dead at the return and the fill
-// happens. Same return-type axis as the wave, opposite direction (s32 -> void).
-// param_2 must be UNSIGNED: the guard assembles as `sltiu $v0, $s0, 0x8`.
-//
-// RECONCILE (§37/§124 asm-label alias) — the ONLY change vs the uc2 draft; the body is
-// byte-identical and untouched.
-//   The real TU src/ov_SC01_077/ov_SC01_077_jr_8015C32C.c already carries the m2c canonical
-//   declaration
-//       :23   extern s32 func_80161CD0(s32 a0, s32 a1);   /* match-first, arity 2 */
-//       :1207 extern s32 func_80161CD0(s32 a0, s32 a1);
-//   so a plain `void func_80161CD0(int, unsigned int)` definition dies with
-//       conflicting types for `func_80161CD0' / previous declaration ... (rtu_match CC1 FAIL).
-//   This is the RETURN axis (s32 vs void) plus the param-2 signedness axis, and BOTH spellings
-//   are load-bearing for the 20-instruction codegen — conforming the definition to the
-//   declaration (escape #1) would perturb bytes, so it is not available here.
-//   The alias fixes it at T0: the C identifier is aF80161CD0 (no declaration to collide with)
-//   while the EMITTED SYMBOL is func_80161CD0. In-TU callers keep using the `extern s32`
-//   spelling and are byte-unaffected (they discard the return). Zero tracked files touched;
-//   no header edit is even possible/needed — grep shows func_80161CD0 has NO declaration in
-//   include/ or src/shared/, the conflict is purely TU-local m2c boilerplate.
-//   Exactly the pattern already banked at src/ov_SC03_099/ov_SC03_099_jr_8015C32C.c:3503
-//   for the sibling func_8016191C.
-//
-//   NOTE on the third gate diagnostic (`:5223 note: location of previous definition`): that is
-//   a RED HERRING, unrelated to this function. It is the pre-existing CPP note paired with
-//   `:5533 warning: "SHB" redefined` — the TU defines the SHB scheduling-barrier macro twice
-//   (post-splice :5222 with __volatile__, :5533 without). It is a warning, present with or
-//   without this draft, and it does not fail cc1.
+#include "../shared/ov/func_80161CD0.h"
 
-void func_80161CD0(Unkstruct_80126B58 *param_1, unsigned int param_2)
-{
-
-    if (param_2 < 8) {
-        if (func_800CF8B4() != 0) {
-            guess_PlaySoundUnlessSkipped((&engData_801816F0)[param_2]);
-        }
-    }
-}
-
-    void func_80161D20(int param_1, u32 param_2)
-    {
-        if (param_2 < 8) {
-            guess_PlaySoundUnlessSkipped(engData_80181700[param_2]);
-        }
-        return;
-    }
+#include "../shared/ov/func_80161D20.h"
 
 
 #include "../shared/ov/func_80161D58.h"
@@ -3217,21 +3154,7 @@ extern void *memcpy(void *, const void *, u32);
 
 
 
-void func_80165140(Ent_80164930_80164930 *param_1) {
-    extern Slot engData_801A46C0[8];
-
-    int i;
-    Slot *p;
-    for (i = 0; i < 8; i++) {
-        p = &engData_801A46C0[i];
-        if (p->used == 0) {
-            p->used = 8;
-            p->a = param_1->unk24.m.unk2C;
-            p->b = param_1->f50.c;
-            return;
-        }
-    }
-}
+#include "../shared/ov/func_80165140.h"
 
 
 
@@ -3239,49 +3162,11 @@ void func_80165140(Ent_80164930_80164930 *param_1) {
 // @class: schedule
 // @unstuck(P36): none — MATCH (pins $s2/$s1/$s0 + zero-code barrier hoists $a0 copy into beqz delay slot)
 
-void func_801651B8(void * param_1)
-{
-    extern s32 engData_801A46C0;
-    Slot_80165140 *tbl = (Slot_80165140 *)&engData_801A46C0;
-    Slot_80165140 *p;
-    int i;
-
-    func_80165240(param_1, (u8 *)param_1 + 0x2c, (u8 *)param_1 + 0x50);
-    for (i = 0; i < 8; i++) {
-        p = &tbl[i];
-        if (p->used != 0) {
-            func_80165240(param_1, p, &p->b);
-            p->used--;
-        }
-    }
-}
+#include "../shared/ov/func_801651B8.h"
 
 extern void ApplyMatrixSV(void *, void *, void *);
 
-void func_80165240(void *param_1, void *param_2, CVECTOR *param_3)
-{
-
-    S16F18 prim;   /* $sp+0x10 .. 0x50 */
-    u8 mat[0x20];    /* $sp+0x50 .. 0x70 */
-    u8 *p = (u8 *)&prim;
-
-    func_80017DC4(param_2, mat);
-    ((void (*)(void *, void *, void *))ApplyMatrixSV)(mat, &engData_8018183C[0x00], p);
-    ((void (*)(void *, void *, void *))ApplyMatrixSV)(mat, &engData_8018183C[0x08], &prim.v[1]);
-    ((void (*)(void *, void *, void *))ApplyMatrixSV)(mat, &engData_8018183C[0x10], &prim.v[2]);
-    ((void (*)(void *, void *, void *))ApplyMatrixSV)(mat, &engData_8018183C[0x18], &prim.v[3]);
-
-    prim.v[0].vz = 3;
-    prim.clut = 0x2c;
-    prim.unk20.v1.unk0 = engData_80181864;
-    prim.unk20.v1.unk4 = engData_8018185C;
-    prim.unk20.v1.unk8 = engData_80181868;
-    prim.unk20.v1.unkC = engData_80181860;
-    prim.unk30.c = *param_3;
-    prim.attr = 0x50000000;
-
-    func_80016ED4(p);
-}
+#include "../shared/ov/func_80165240.h"
 
 
 #include "../shared/ov/func_8016533C.h"
@@ -3412,10 +3297,7 @@ void func_80165240(void *param_1, void *param_2, CVECTOR *param_3)
 
 
 /* $v0 at exit: result of an indirect call; no caller reads $v0 (census unused); void blocked: src/shared/ov/func_801554B8.h also declares it for ov_SC01_077 */
-s32 func_801659DC(Unkstruct_80126B58 *a0) {
-
-    engData_801819E4[a0->unk1A0]();
-}
+#include "../shared/ov/func_801659DC.h"
 
 
 #define SHARED_FN func_80165A18
@@ -3454,11 +3336,7 @@ s32 func_801659DC(Unkstruct_80126B58 *a0) {
 
 
 
-void func_80165B28(Unkstruct_80126B58 *a0) {
-
-    a0->unk44.u |= 8;
-    engData_80181ADC[a0->unk197]();
-}
+#include "../shared/ov/func_80165B28.h"
 
 
 #include "../shared/ov/func_80165B6C.h"
@@ -3622,99 +3500,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 
 
-void func_80167AE0(s32 param_1, s32 param_2, s32 param_3) {
-
-    MATRIX m;
-    Src_80016C28 req;
-    u8 *p;
-    u16 i;
-    u16 t;
-    s32 flags;
-
-    guess_SetSegmentMatrixFacingCamera(param_1, ((s16 *)param_2), ((s16 *)param_3), &m);
-
-    req.unk0.v0.v[3].vz = 0;
-    req.unk0.v0.v[2].vz = 0;
-    req.unk0.v0.v[0].vz = 0;
-    req.unk0.v0.v[1].vz = 0;
-    req.unk0.v0.v[1].vy = 0;
-    req.unk0.v0.v[1].vx = 0;
-    flags = guess_g_FrameCounter;
-    if (flags & 1) {
-        req.unk20.v1.unk0[1].r = 0xa0;
-    } else if (flags & 2) {
-        req.unk20.v1.unk0[1].r = 0xc0;
-    } else {
-        req.unk20.v1.unk0[1].r = 0x80;
-    }
-
-    p = ((u8 *)&engData_80181CF0);
-    req.unk20.v1.unk0[0].b = 0;
-    req.unk20.v1.unk0[0].g = 0;
-    req.unk20.v1.unk0[0].r = 0;
-    req.unk20.v1.unk0[2].b = 0;
-    req.unk20.v1.unk0[2].g = 0;
-    req.unk20.v1.unk0[2].r = 0;
-    req.unk20.v1.unk0[3].b = 0;
-    req.unk20.v1.unk0[3].g = 0;
-    req.unk20.v1.unk0[3].r = 0;
-    req.flags.u = 0x50000000;
-    req.unk20.v1.unk0[1].b = req.unk20.v1.unk0[1].r >> 2;
-    req.unk20.v1.unk0[1].g = req.unk20.v1.unk0[1].r >> 2;
-    i = 0;
-L1:
-        req.unk0.v0.v[0].vx = (s8)*p++;
-        req.unk0.v0.v[0].vy = (s8)*p++;
-        req.unk0.v0.v[2].vx = (s8)*p++;
-        req.unk0.v0.v[2].vy = (s8)*p++;
-        req.unk0.v0.v[3].vx = (s8)*p++;
-        req.unk0.v0.v[3].vy = (s8)*p--;
-        guess_AddPolyG4(&req, &m);
-        t = i + 1;
-        i = t + 0;
-        if ((s16)t < 4) goto L1;
-
-    req.unk0.v0.v[3].vy = 0;
-    req.unk0.v0.v[2].vy = 0;
-    req.unk0.v0.v[0].vy = 0;
-    req.unk0.v0.v[1].vy = 0;
-    req.unk0.v0.v[1].vx = 0;
-    req.unk0.v0.v[1].vz = -0x20;
-    p = engData_80181D04;
-    i = 0;
-L2:
-        req.unk0.v0.v[0].vx = (s8)*p++;
-        req.unk0.v0.v[0].vz = (s8)*p++;
-        req.unk0.v0.v[2].vx = (s8)*p++;
-        req.unk0.v0.v[2].vz = (s8)*p++;
-        req.unk0.v0.v[3].vx = (s8)*p++;
-        req.unk0.v0.v[3].vz = (s8)*p--;
-        guess_AddPolyG4(&req, &m);
-        if ((s16)i == 1) {
-            req.unk0.v0.v[1].vz = 0x20;
-            p += 2;
-        }
-        t = i + 1;
-        i = t + 0;
-        if ((s16)t < 4) goto L2;
-
-    p += 2;
-    req.unk0.v0.v[0].vx = 0;
-    req.unk0.v0.v[0].vz = -0x20;
-    req.unk20.v1.unk0[0].r = req.unk20.v1.unk0[1].r;
-    req.unk20.v1.unk0[0].b = req.unk20.v1.unk0[1].g;
-    req.unk20.v1.unk0[0].g = req.unk20.v1.unk0[1].g;
-    i = 0;
-L3:
-        req.unk0.v0.v[2].vx = (s8)*p++;
-        req.unk0.v0.v[2].vz = (s8)*p++;
-        req.unk0.v0.v[3].vx = (s8)*p++;
-        req.unk0.v0.v[3].vz = (s8)*p++;
-        guess_AddPolyG4(&req, &m);
-        t = i + 1;
-        i = t + 0;
-        if ((s16)t < 2) goto L3;
-}
+#include "../shared/ov/func_80167AE0.h"
 
 extern s32 guess_TestGameFlag(s32 arg);
 
@@ -3994,129 +3780,7 @@ void func_80169BBC(Unkstruct_8011D030 *arg0) {
 
 #include "../shared/ov/func_8016A1CC.h"
 
-void func_8016A290(Unkstruct_8011D030 *param_1, SVECTOR *param_2, SVECTOR *param_3) {
-
-    SVECTOR center;
-    SVECTOR diff;
-    VECTOR pos;
-    MATRIX mtx;
-    s32 rest[8]; /* frame slot only */
-    Src_80016C28 req;
-    u8 *p;
-    short i;
-    short t;
-    s32 flags;
-    Unkstruct_80126B58 *iVar3;
-
-    iVar3 = param_1->unk34.pl;
-
-    center.vx = (param_2->vx + param_3->vx) >> 1;
-    center.vy = (param_2->vy + param_3->vy) >> 1;
-    center.vz = (param_2->vz + param_3->vz) >> 1;
-    ((void(*)(void *, void *, void *))guess_ObjRotTransSV)(iVar3, &center, &center);
-
-    param_1->unk4.i.hi.u = center.vx;
-    param_1->unk8.i.hi.u = center.vy;
-    param_1->unkC.i.hi.u = center.vz;
-    func_800D20C0(&center, &diff, 8);
-    func_80017E68(&center, &mtx);
-
-    diff.vx = param_3->vx - param_2->vx;
-    diff.vy = param_3->vy - param_2->vy;
-    diff.vz = param_3->vz - param_2->vz;
-    ((void(*)(s32, void *, void *))ApplyMatrixSV)(iVar3->unk20.val + 0x34, &diff, &diff);
-    func_800D23D0(&diff);
-    RotMatrixYXZ(&diff, &mtx);
-
-    pos.vx = guess_g_MainCameraAppliedViewPointX - center.vx;
-    pos.vy = guess_g_MainCameraAppliedViewPointY - center.vy;
-    pos.vz = guess_g_MainCameraAppliedViewPointZ - center.vz;
-    ApplyTransposeMatrixLV(&mtx, &pos, &pos);
-    diff.vz = -((s32(*)(s32, s32))ratan2)(pos.vx, pos.vy);
-    RotMatrixYXZ(&diff, &mtx);
-
-    req.unk0.v0.v[3].vz = 0;
-    req.unk0.v0.v[2].vz = 0;
-    req.unk0.v0.v[0].vz = 0;
-    req.unk0.v0.v[1].vz = 0;
-    req.unk0.v0.v[1].vy = 0;
-    req.unk0.v0.v[1].vx = 0;
-    flags = guess_g_FrameCounter;
-    if (flags & 1) {
-        req.unk20.v1.unk0[1].r = param_1->unk30.val.s + 0x20;
-    } else if (flags & 2) {
-        req.unk20.v1.unk0[1].r = param_1->unk30.val.s + 0x40;
-    } else {
-        req.unk20.v1.unk0[1].r = param_1->unk30.val.s;
-    }
-
-    p = ((u8 *)&engData_80181CF0);
-    req.unk20.v1.unk0[0].b = 0;
-    req.unk20.v1.unk0[0].g = 0;
-    req.unk20.v1.unk0[0].r = 0;
-    req.unk20.v1.unk0[2].b = 0;
-    req.unk20.v1.unk0[2].g = 0;
-    req.unk20.v1.unk0[2].r = 0;
-    req.unk20.v1.unk0[3].b = 0;
-    req.unk20.v1.unk0[3].g = 0;
-    req.unk20.v1.unk0[3].r = 0;
-    req.flags.u = 0x50000000;
-    req.unk20.v1.unk0[1].b = req.unk20.v1.unk0[1].r >> 3;
-    req.unk20.v1.unk0[1].g = req.unk20.v1.unk0[1].r >> 3;
-    i = 0;
-L1:
-        req.unk0.v0.v[0].vx = (s8)*p++;
-        req.unk0.v0.v[0].vy = (s8)*p++;
-        req.unk0.v0.v[2].vx = (s8)*p++;
-        req.unk0.v0.v[2].vy = (s8)*p++;
-        req.unk0.v0.v[3].vx = (s8)*p++;
-        req.unk0.v0.v[3].vy = (s8)*p--;
-        guess_AddPolyG4(&req, &mtx);
-        t = i + 1;
-        i = t + 0;
-        if ((s16)t < 4) goto L1;
-
-    req.unk0.v0.v[3].vy = 0;
-    req.unk0.v0.v[2].vy = 0;
-    req.unk0.v0.v[0].vy = 0;
-    req.unk0.v0.v[1].vy = 0;
-    req.unk0.v0.v[1].vx = 0;
-    req.unk0.v0.v[1].vz = -0x20;
-    p = engData_80181D04;
-    i = 0;
-L2:
-        req.unk0.v0.v[0].vx = (s8)*p++;
-        req.unk0.v0.v[0].vz = (s8)*p++;
-        req.unk0.v0.v[2].vx = (s8)*p++;
-        req.unk0.v0.v[2].vz = (s8)*p++;
-        req.unk0.v0.v[3].vx = (s8)*p++;
-        req.unk0.v0.v[3].vz = (s8)*p--;
-        guess_AddPolyG4(&req, &mtx);
-        if ((s16)i == 1) {
-            req.unk0.v0.v[1].vz = 0x20;
-            p += 2;
-        }
-        t = i + 1;
-        i = t + 0;
-        if ((s16)t < 4) goto L2;
-
-    p += 2;
-    req.unk0.v0.v[0].vx = 0;
-    req.unk0.v0.v[0].vz = -0x20;
-    req.unk20.v1.unk0[0].r = req.unk20.v1.unk0[1].r;
-    req.unk20.v1.unk0[0].b = req.unk20.v1.unk0[1].g;
-    req.unk20.v1.unk0[0].g = req.unk20.v1.unk0[1].g;
-    i = 0;
-L3:
-        req.unk0.v0.v[2].vx = (s8)*p++;
-        req.unk0.v0.v[2].vz = (s8)*p++;
-        req.unk0.v0.v[3].vx = (s8)*p++;
-        req.unk0.v0.v[3].vz = (s8)*p++;
-        guess_AddPolyG4(&req, &mtx);
-        t = i + 1;
-        i = t + 0;
-        if ((s16)t < 2) goto L3;
-}
+#include "../shared/ov/func_8016A290.h"
 
 
 

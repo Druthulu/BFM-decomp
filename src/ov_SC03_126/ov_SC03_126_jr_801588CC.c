@@ -7,14 +7,14 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 
-#include "../shared/ov/func_801588CC__7b0e7bcb.h"
+#include "../shared/ov/func_801588CC.h"
 
 
 #include "../shared/ov/func_80158AB4.h"
 
 #include "../shared/ov/func_80158AE4.h"
 
-#include "../shared/ov/func_80158BB0__5d09eea9.h"
+#include "../shared/ov/func_80158BB0.h"
 
 
 #include "../shared/ov/func_80158C40.h"
@@ -29,7 +29,7 @@ extern s32 guess_TestGameFlag(s32);
 // @class: other
 // @unstuck(P36): none — MATCH (signed %11 magic + word-array %lo fold; ((void (*)(int))guess_NextStep)(param_1) reuses $a0 for the 0x198 store in its jal delay slot)
 
-#include "../shared/ov/func_80158F00__6450992e.h"
+#include "../shared/ov/func_80158F00.h"
 
 
 
@@ -40,7 +40,7 @@ extern s32 guess_TestGameFlag(s32);
 //        -> sll;beqz otherwise). Also: branch-polarity invert (!=0 -> 594E8 fall-through, else 767C);
 //        guess_OpenTextWindow arg is &(*(u8 *)&guess_g_StartPromptText) (lui%hi+addiu%lo, not a literal). Ghidra missed the 2nd arg.
 
-#include "../shared/ov/func_80158FA4__1e7a4e71.h"
+#include "../shared/ov/func_80158FA4.h"
 
 
 #include "../shared/ov/func_80159070.h"
@@ -49,7 +49,7 @@ extern s32 guess_TestGameFlag(s32);
 
 #include "../shared/ov/func_801592CC.h"
 
-#include "../shared/ov/func_8015934C__8531ecc4.h"
+#include "../shared/ov/func_8015934C.h"
 
 
 #include "../shared/ov/func_801593E4.h"
@@ -130,7 +130,7 @@ extern u32 guess_g_PlayerModelObject[]; // Names ledger: config/names.tsv guess_
 // forward beq-target block — matching the target block order.
 // Typedefs are BLOCK-SCOPE so the match travels to the sibling overlays.
 
-#include "../shared/ov/func_80159A20__e36724ea.h"
+#include "../shared/ov/func_80159A20.h"
 
 #include "../shared/ov/func_80159B08.h"
 

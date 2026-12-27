@@ -214,20 +214,20 @@ SVECTOR *aF80156600(void* _arg0) __asm__("func_80156600");
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected (scalar global store + two sequential calls, param_1 saved across)
 
-#include "../shared/ov/func_80157788__8503ac15.h"
+#include "../shared/ov/func_80157788.h"
 
 
 
 
 
-#include "../shared/ov/func_801577C8__e5eaf64b.h"
+#include "../shared/ov/func_801577C8.h"
 
 
 
 // @class: struct
 // @unstuck(P36): none — MATCH expected (fnptr-table %lo-fold via extern array + global counter decrement + two saved-param calls)
 
-#include "../shared/ov/func_80157808__9833c197.h"
+#include "../shared/ov/func_80157808.h"
 
 
 #include "../shared/ov/func_80157880.h"
@@ -236,7 +236,7 @@ SVECTOR *aF80156600(void* _arg0) __asm__("func_80156600");
 // @class: plumbing
 // @unstuck(P36): none — MATCH (expected); STUB: param_1 held in $s0 across calls, u8 store of 9 before guess_SetAnimScript
 
-#include "../shared/ov/func_801578C0__69854285.h"
+#include "../shared/ov/func_801578C0.h"
 
 
 
@@ -295,7 +295,7 @@ extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 // @class: plumbing
 // @unstuck(P36): none — MATCH (expected); straight-line call sequence with two stores scheduled into jal delay slots
 
-#include "../shared/ov/func_80158038__2062f4e0.h"
+#include "../shared/ov/func_80158038.h"
 
 
 #include "../shared/ov/func_801580B4.h"
@@ -369,7 +369,7 @@ extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 // @class: plumbing
 // @stuck: none — MATCH expected (3 scalar global stores + byte store + 6 calls, source order)
 
-#include "../shared/ov/func_8015879C__b6505b9b.h"
+#include "../shared/ov/func_8015879C.h"
 
 
 
@@ -377,6 +377,6 @@ extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 // @class: plumbing
 // @stuck: none — MATCH (STUB: 3 global stores + byte store + 5 calls in source order)
 
-#include "../shared/ov/func_80158814__b665efef.h"
+#include "../shared/ov/func_80158814.h"
 
-#include "../shared/ov/func_80158880__36bef1e6.h"
+#include "../shared/ov/func_80158880.h"

@@ -2,8 +2,8 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern u8 D_80078EC1;
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern s32 func_801659DC();
+extern void func_801659DC(Unkstruct_80126B58 *);
 void func_8016533C(void) {
     D_80126CF8 = D_80078EC1;
-    func_801659DC((u8 *)&guess_g_PlayerActor);
+    func_801659DC(&guess_g_PlayerActor);
 }

@@ -300,19 +300,7 @@ extern s16 D_80126B36;
 // @class: struct
 // @unstuck(P36): none — MATCH (27 ins) via func-ptr array fold extern void(*engData_80182280[])()
 
-void func_80174BF4(void * arg0)
-{
-    ((Unkstruct_80126948 *)arg0)->unkC.v0.unkC.val = 0x12C;
-    ((Unkstruct_80126948 *)arg0)->unk14.v0.unk14 = 0x12C;
-    ((Unkstruct_80126948 *)arg0)->unk20.s = 0x155;
-    ((Unkstruct_80126948 *)arg0)->unk22.s = 0x800;
-    ((Unkstruct_80126948 *)arg0)->unk24.s = 0;
-    ((Unkstruct_80126948 *)arg0)->unk2E = 0;
-    ((Unkstruct_80126948 *)arg0)->unk30 = -0x28;
-    ((Unkstruct_80126948 *)arg0)->unk32 = 0;
-    ((Unkstruct_80126948 *)arg0)->unk3C.w.unk54 = 0;
-    engData_80182280[((Unkstruct_80126948 *)arg0)->unk4]();
-}
+#include "../shared/ov/func_80174BF4.h"
 
 
 #include "../shared/ov/func_80174C60.h"
@@ -365,12 +353,7 @@ void func_80174BF4(void * arg0)
 #include "../shared/ov/func_80175218.h"
 
 /* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x48, ov_SC03_003 objdump */
-s32 func_80175268(s32 param_1)
-{
-
-    *(u32 *)(param_1 + 0x44) |= 2;
-    (*(VoidFn *)((s32)engData_801822B0 + ((D_80078EC0 - 1) << 2)))();
-}
+#include "../shared/ov/func_80175268.h"
 
 
 #include "../shared/ov/func_801752BC.h"

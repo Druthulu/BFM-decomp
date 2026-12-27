@@ -1,7 +1,7 @@
 /* func_80157BC8 — shared body (overlay slot 0x80128158, h_exact 1769ca41). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 func_8014ED28(Unkstruct_80126B58 *);
-extern void func_80161D20();
+extern void func_80161D20(Unkstruct_80126B58 *, u32);
 void func_80157BC8(Unkstruct_80126B58 *a0) {
     s32 s1;
     guess_AddMoveVectorThenSetVelocity(a0, 0, 0, 0x10000);

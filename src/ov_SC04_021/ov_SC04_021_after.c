@@ -37,7 +37,7 @@
 
 
 
-#include "../shared/ov/func_80145CEC__786de7de.h"
+#include "../shared/ov/func_80145CEC.h"
 
 
 
@@ -420,7 +420,7 @@ Unkstruct_8011D030 *aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s
 /* derived from asm: lui/addu/lw %lo(engData_80180780) indexed by (u16>>12)*4, then jalr, the handler taking the angle in $a0 as its first argument (P36 S103 agent c12: the missing copy was that argument);
  * the result is sign-extended from 16 bits => the table's functions return s16. */
 
-#include "../shared/ov/func_80148E54__52af9a5c.h"
+#include "../shared/ov/func_80148E54.h"
 
 
 #define SHARED_FN func_80148F60
@@ -594,7 +594,7 @@ Unkstruct_8011D030 *aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (38 ins)
 
-#include "../shared/ov/func_80149FB0__8c634086.h"
+#include "../shared/ov/func_80149FB0.h"
 
 
 
@@ -1198,7 +1198,7 @@ extern void func_800139C8(s32 a0, void *a1, void *a2);
 
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 
-#include "../shared/ov/func_8015094C__8e5120a6.h"
+#include "../shared/ov/func_8015094C.h"
 
 #define SHARED_FN func_80150A70
 #define SHARED_SLOT D_8018E814
@@ -1212,7 +1212,7 @@ extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.ts
 // @unstuck(P36): none — MATCH (fn-ptr table; split idx-1 into a $v0-pinned temp to stop (idx-1)*4 strength-reducing into a -4 load offset AND land the subtract in $v0)
 
 
-#include "../shared/ov/func_80150B28__f539b4e6.h"
+#include "../shared/ov/func_80150B28.h"
 
 
 #define SHARED_FN func_80150B9C
@@ -1397,7 +1397,7 @@ extern void func_80153C18(void);  /* fleet canon: K&R empty prototype (engine_co
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
-#include "../shared/ov/func_801520DC__43573632.h"
+#include "../shared/ov/func_801520DC.h"
 
 
 #include "../shared/ov/func_80152194.h"
@@ -1420,7 +1420,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (67 ins)
 
-#include "../shared/ov/func_801523F4__af97b7db.h"
+#include "../shared/ov/func_801523F4.h"
 
 
 #include "../shared/ov/func_80152500.h"
@@ -1448,7 +1448,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 #include "../shared/ov/func_80152868.h"
 
-#include "../shared/ov/func_801528B0__474ae4a5.h"
+#include "../shared/ov/func_801528B0.h"
 
 
 #include "../shared/ov/func_8015294C.h"
@@ -1482,7 +1482,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 #include "../shared/ov/func_80152D60.h"
 
-#include "../shared/ov/func_80152DA8__7ab61c2d.h"
+#include "../shared/ov/func_80152DA8.h"
 
 
 #include "../shared/ov/func_80152E4C.h"
@@ -1578,7 +1578,7 @@ extern s16 D_8011DB0C;
 // @class: regalloc-order
 // @stuck: none — MATCH (33/33)
 
-#include "../shared/ov/func_80153D7C__ab751e1b.h"
+#include "../shared/ov/func_80153D7C.h"
 
 
 #include "../shared/ov/func_80153E00.h"

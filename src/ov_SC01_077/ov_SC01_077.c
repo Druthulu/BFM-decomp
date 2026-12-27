@@ -12,56 +12,13 @@
  * shared engine_core.h). Whole-binary harvest_verify byte-gate remains the sole arbiter (G3/P9). */
 /* ==== end canonical-sig layer ==================================================== */
 
-void func_8013C98C(void) {
-    guess_ZeroMemory(&engData_801A44C0, 8);
-    guess_g_MainCameraRefShakeY = 0;
-    guess_g_MainCameraViewShakeY = 0;
-}
+#include "../shared/ov/func_8013C98C.h"
 
 s32 func_80019198();                                /* extern */
 
-void func_8013C9C4(void * arg0)
-{
-    engData_801A44C0 = arg0;
-    engData_801A44C4 = 0;
-    engData_801A44C5 = 0;
-    if (func_80019198() == 0) {
-        guess_StartPadVibration(&D_80062BC0);
-    }
-}
+#include "../shared/ov/func_8013C9C4.h"
 
-void func_8013CA14(void)
-{
-  int *base = &engData_801A44C0;
-  signed char *p;
-  unsigned char c;
-  int t;
-  if ((*base) != 0)
-  {
-    c = engData_801A44C5;
-    if (c == 0)
-    {
-      p = (signed char *) ((((unsigned int) ((unsigned char) engData_801A44C4)) * 2) + engData_801A44C0);
-      t = (int) (*p);
-      guess_g_MainCameraRefShakeY = t;
-      guess_g_MainCameraViewShakeY = t;
-      engData_801A44C5 = (unsigned char) p[1];
-      engData_801A44C4 = engData_801A44C4 + 1;
-      if (engData_801A44C5 == 0)
-      {
-        guess_g_MainCameraRefShakeY = 0;
-        guess_g_MainCameraViewShakeY = 0;
-        engData_801A44C4 = 0;
-        *base = 0;
-      }
-    }
-    else
-    {
-      engData_801A44C5 = c - 1;
-    }
-  }
-  return;
-}
+#include "../shared/ov/func_8013CA14.h"
 
 void func_8013CABC(void) {
     D_801D958C = 1;
@@ -2431,32 +2388,7 @@ extern void *memcpy(void *, const void *, u32);
 // @class: plumbing
 // @unstuck(P36): none — MATCH (pending gate)
 
-void func_80143458(s32 param_1)
-{
-    s32 p;
-    u16 v;
-
-    *(u32 *)(((Unkstruct_8011DB30 *)param_1)->unk20.val + 0x20) = (u32)&D_800D387C;
-
-    p = ((Unkstruct_8011DB30 *)param_1)->unk20.val;
-    if (*(s32 *)(p + 4) == 0) {
-        *(s32 *)(p + 4) = 0x50000000;
-    }
-
-    *(u8 *)(((Unkstruct_8011DB30 *)param_1)->unk20.val + 0x27) = 0x9c;
-
-    v = ((Unkstruct_8011DB30 *)param_1)->unk34.i.lo.u & 0x7fff;
-    if (v != 0) {
-        p = ((Unkstruct_8011DB30 *)param_1)->unk20.val;
-        *(u16 *)(p + 0x1a) = v;
-        *(u16 *)(p + 0x18) = v;
-    }
-
-    guess_StartPairSequence(CAST_SIGN(u32, param_1, 0x20), param_1 + 0x24,
-                  engData_80180404[((Unkstruct_8011DB30 *)param_1)->unk34.i.lo.u & 3]);
-
-    ((Unkstruct_8011DB30 *)param_1)->unk2.u = ((Unkstruct_8011DB30 *)param_1)->unk2.u + 1;
-}
+#include "../shared/ov/func_80143458.h"
 
 #include "../shared/ov/func_8014350C.h"
 
@@ -2464,33 +2396,7 @@ void func_80143458(s32 param_1)
 // @class: plumbing
 // @unstuck(P36): none — MATCH (pending gate)
 
-void func_8014358C(s32 param_1)
-{
-
-    s32 p;
-    u16 v;
-
-    ((Unkstruct_800B5BD8 *)*(s32 *)(param_1 + 0x20))->head.unk20.s = (u32)&engData_80180414;
-
-    p = ((Unkstruct_8011DB30 *)param_1)->unk20.val;
-    if (((Unkstruct_800B5BD8 *)p)->head.unk4.s == 0) {
-        ((Unkstruct_800B5BD8 *)p)->head.unk4.s = 0x50000000;
-    }
-
-    ((Unkstruct_800B5BD8 *)*(s32 *)(param_1 + 0x20))->head.unk24.b.unk27.u = 0x90;
-
-    v = ((Unkstruct_8011DB30 *)param_1)->unk34.i.lo.u & 0x7fff;
-    if (v != 0) {
-        p = ((Unkstruct_8011DB30 *)param_1)->unk20.val;
-        ((Unkstruct_800B5BD8 *)p)->head.unk18.w.unk1A.u = v;
-        ((Unkstruct_800B5BD8 *)p)->head.unk18.w.unk18.u = v;
-    }
-
-    guess_StartPairSequence(CAST_SIGN(u32, param_1, 0x20), param_1 + 0x24,
-                  engData_80180510[((Unkstruct_8011DB30 *)param_1)->unk34.i.lo.u & 3]);
-
-    ((Unkstruct_8011DB30 *)param_1)->unk2.u = ((Unkstruct_8011DB30 *)param_1)->unk2.u + 1;
-}
+#include "../shared/ov/func_8014358C.h"
 
 
 #include "../shared/ov/func_80143640.h"

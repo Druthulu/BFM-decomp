@@ -251,44 +251,7 @@ extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 // @class: struct
 // @unstuck(P36): none — MATCH
 
-void func_8016B4F8(int param_1)
-{
-    int iVar1;
-    int uVar2;
-    int buf[2];
-
-    ((void (*)(int, void *))guess_CopyVec3HighHalves)(param_1 + 4, &engData_801A49E0);
-    if (func_8016B9F8(param_1) == 0) {
-        *(int *)(param_1 + 0x18) = 0;
-        *(int *)(param_1 + 0x14) = 0;
-        *(int *)(param_1 + 0x10) = 0;
-        iVar1 = func_8016B834(param_1, 0);
-        *(int *)(param_1 + 0x10) = iVar1;
-        if (iVar1 != 0) {
-            iVar1 = func_8016B834(param_1, 1);
-            *(int *)(param_1 + 0x14) = iVar1;
-            if (iVar1 != 0) {
-                iVar1 = func_8016B834(param_1, 2);
-                *(int *)(param_1 + 0x18) = iVar1;
-                if (iVar1 != 0) goto success;
-            }
-        }
-    }
-    ((void (*)(int))guess_FreeSmallObjectAndParts)(param_1);
-    return;
-success:
-    func_8016B91C(param_1);
-    uVar2 = *(int *)(param_1 + 0x2c);
-    if (uVar2 == 0) {
-        uVar2 = 0xf0;
-    } else {
-        uVar2 = 0x2d0;
-    }
-    *(int *)(param_1 + 0x1c) = uVar2;
-    uVar2 = *(unsigned short *)(param_1 + 2);
-    uVar2 = uVar2 + 1;
-    *(unsigned short *)(param_1 + 2) = uVar2;
-}
+#include "../shared/ov/func_8016B4F8.h"
 
 
 
@@ -337,24 +300,7 @@ success:
 // @class: schedule
 // @unstuck(P36): none — MATCH (statement order: compute puVar2 base before puVar3 table lookup so param*0x40+base schedule into prologue, leaving the 0x2c load-delay nop)
 
-int func_8016B834(int param_1, int param_2) {
-    int *puVar3;
-    int *puVar2;
-    int iVar1;
-
-    puVar2 = (int *)(engData_801A49E8 + param_2 * 0x40);
-    puVar3 = engData_80181E28[*(int *)(param_1 + 0x2c)];
-    iVar1 = ((int (*)(void))guess_AllocSpriteObject)();
-    if (iVar1 != 0) {
-        guess_InitObjectKind6(iVar1, puVar2);
-        guess_BuildCircle12Points(puVar2, engData_80181E30[param_2]);
-        puVar2[0] = *(int *)((int)puVar3 + param_2 * 8);
-        puVar2[1] = *(int *)((int)puVar3 + param_2 * 8 + 4);
-        *(unsigned int *)(iVar1 + 4) = *(unsigned int *)(iVar1 + 4) | 0x50040000;
-        *(short *)(iVar1 + 0x1e) = engData_80181E38[param_2];
-    }
-    return iVar1;
-}
+#include "../shared/ov/func_8016B834.h"
 
 
 #include "../shared/ov/func_8016B91C.h"
@@ -369,15 +315,7 @@ int func_8016B834(int param_1, int param_2) {
 
 extern void func_80015954(SVECTOR *a0, s32 a1);
 
-s32 func_8016B9F8(s32 param_1)
-{
-    s32 buf[2];
-    u32 v;
-
-    v = ((u32 (*)(s32 *, s32 *))guess_WorldToScreenFlag)(&engData_801A49E0, buf);
-    ((void (*)(s32 *, s32 *))func_80015954)(buf, (s32 *)(param_1 + 4));
-    return (v & 0xffffefff) != 0;
-}
+#include "../shared/ov/func_8016B9F8.h"
 
 
 #include "../shared/ov/func_8016BA48.h"
@@ -432,9 +370,7 @@ s32 func_8016B9F8(s32 param_1)
 
 #include "../shared/ov/func_8016BF50.h"
 
-void func_8016BFA8(s32 a0, s32 a1, s32 a2, s32 a3) {
-    func_8016BFD0(a0, a1, a2, a3, &engData_801A4AA8);
-}
+#include "../shared/ov/func_8016BFA8.h"
 
 
 // @class: struct
@@ -446,7 +382,7 @@ void func_8016BFA8(s32 a0, s32 a1, s32 a2, s32 a3) {
 
 
 
-#include "../shared/ov/func_8016BFD0__97557651.h"
+#include "../shared/ov/func_8016BFD0.h"
 
 #define SHARED_FN func_8016C14C
 #define SHARED_SLOT D_80181D2C
@@ -809,7 +745,7 @@ extern s32 guess_SjisToGlyphCodes(void *a0, void *a1);
 
 #include "../shared/ov/func_8016EBA8.h"
 
-#include "../shared/ov/func_8016EC0C__a3cedccb.h"
+#include "../shared/ov/func_8016EC0C.h"
 
 
 #define SHARED_FN func_8016ED6C

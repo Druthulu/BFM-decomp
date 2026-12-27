@@ -258,17 +258,7 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 
 #include "../shared/ov/func_801731D8.h"
 
-void func_80173220(void * arg0)
-{
-    if (((Unkstruct_80126B58 *)arg0)->unkB8.u & 0x4000) {
-        guess_PlaySoundUnlessSkipped(0x516);
-        guess_StartPadVibration(&engData_80182180);
-    }
-    if (((Unkstruct_80126B58 *)arg0)->unkB8.u & 0x8000) {
-        func_80171A1C(arg0);
-        func_80174650(arg0);
-    }
-}
+#include "../shared/ov/func_80173220.h"
 
 
 #define SHARED_FN func_80173294

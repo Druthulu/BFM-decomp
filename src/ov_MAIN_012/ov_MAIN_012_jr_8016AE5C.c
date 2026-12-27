@@ -58,45 +58,7 @@ extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 // @class: struct
 // @unstuck(P36): none — MATCH
 
-void func_8016B4F8(Unkstruct_8011D030 *param_1)
-{
-
-    int iVar1;
-    int uVar2;
-    int buf[2];
-
-    ((void (*)(int, void *))guess_CopyVec3HighHalves)((u8 *)param_1 + 4, &engData_801A49E0);
-    if (func_8016B9F8(param_1) == 0) {
-        param_1->unk18.val = 0;
-        param_1->unk14.val = 0;
-        param_1->unk10.val = 0;
-        iVar1 = func_8016B834(param_1, 0);
-        param_1->unk10.val = iVar1;
-        if (iVar1 != 0) {
-            iVar1 = func_8016B834(param_1, 1);
-            param_1->unk14.val = iVar1;
-            if (iVar1 != 0) {
-                iVar1 = func_8016B834(param_1, 2);
-                param_1->unk18.val = iVar1;
-                if (iVar1 != 0) goto success;
-            }
-        }
-    }
-    ((void (*)(void *))guess_FreeSmallObjectAndParts)(param_1);
-    return;
-success:
-    func_8016B91C(param_1);
-    uVar2 = param_1->unk2C.val.s;
-    if (uVar2 == 0) {
-        uVar2 = 0xf0;
-    } else {
-        uVar2 = 0x2d0;
-    }
-    param_1->unk1C.s = uVar2;
-    uVar2 = param_1->unk2.u;
-    uVar2 = uVar2 + 1;
-    param_1->unk2.u = uVar2;
-}
+#include "../shared/ov/func_8016B4F8.h"
 
 
 
@@ -185,25 +147,7 @@ void func_8016B6BC(Unkstruct_8011D030 *param_1, s32 param_2, s32 param_3, s32 pa
 // @class: schedule
 // @unstuck(P36): none — MATCH (statement order: compute puVar2 base before puVar3 table lookup so param*0x40+base schedule into prologue, leaving the 0x2c load-delay nop)
 
-int func_8016B834(Unkstruct_8011D030 *param_1, int param_2) {
-
-    int *puVar3;
-    int *puVar2;
-    Unkstruct_800B5BD8 *iVar1;
-
-    puVar2 = (int *)(engData_801A49E8 + param_2 * 0x40);
-    puVar3 = engData_80181E28[param_1->unk2C.val.s];
-    iVar1 = ((int (*)(void))guess_AllocSpriteObject)();
-    if (iVar1 != 0) {
-        guess_InitObjectKind6(iVar1, puVar2);
-        guess_BuildCircle12Points(puVar2, engData_80181E30[param_2]);
-        puVar2[0] = puVar3[param_2 * 2];
-        puVar2[1] = puVar3[param_2 * 2 + 1];
-        iVar1->head.unk4.u = iVar1->head.unk4.u | 0x50040000;
-        iVar1->head.unk18.w.unk1E.s = engData_80181E38[param_2];
-    }
-    return (s32)iVar1;
-}
+#include "../shared/ov/func_8016B834.h"
 
 
 #include "../shared/ov/func_8016B91C.h"
@@ -221,16 +165,7 @@ int func_8016B834(Unkstruct_8011D030 *param_1, int param_2) {
 
 extern void func_80015954(SVECTOR *a0, s32 a1);
 
-s32 func_8016B9F8(s32 param_1)
-{
-
-    s32 buf[2];
-    u32 v;
-
-    v = ((u32 (*)(s32 *, s32 *))guess_WorldToScreenFlag)(&engData_801A49E0, buf);
-    ((void (*)(s32 *, s32 *))func_80015954)(buf, (s32 *)(param_1 + 4));
-    return (v & 0xffffefff) != 0;
-}
+#include "../shared/ov/func_8016B9F8.h"
 
 
 #include "../shared/ov/func_8016BA48.h"
@@ -285,10 +220,7 @@ s32 func_8016B9F8(s32 param_1)
 
 #include "../shared/ov/func_8016BF50.h"
 
-void func_8016BFA8(Unkstruct_8011D030 *a0, s32 a1, s32 a2, s32 a3) {
-
-    func_8016BFD0(a0, a1, a2, a3, &engData_801A4AA8);
-}
+#include "../shared/ov/func_8016BFA8.h"
 
 // @class: struct
 // @unstuck(P36): none — MATCH (95 ins). Keys: (1) 4-byte unaligned copies via `struct{char b[4];}`
@@ -299,46 +231,7 @@ void func_8016BFA8(Unkstruct_8011D030 *a0, s32 a1, s32 a2, s32 a3) {
 
 
 
-void func_8016BFD0(Unkstruct_8011D030 *a0, CVECTOR *a1, CVECTOR *a2, SVECTOR *a3, Src_80016C28 *a4) {
-
-    MATRIX buf;
-    s32 rest[8]; /* T21.c18: frame tail of the 0x40 matrix buffer (never touched) */
-    Vec3_8016BFD0 v1;
-    Vec3_8016BFD0 v2;
-    Unkstruct_800B5BD8 *iVar5 = a0->unk20.s;
-
-    a4->flags.u = 0x50000000;
-    a4->unk20.v1.unk0[0] = *a1;
-    a4->unk20.v1.unk0[1] = *a1;
-    a4->unk20.v1.unk0[2] = *a2;
-    a4->unk20.v1.unk0[3] = *a2;
-
-    v1.x = a0->unk4.i.hi.u;
-    v1.y = a0->unk8.i.hi.u;
-    v1.z = a0->unkC.i.hi.u;
-    ((void(*)())guess_WorldToScreenFlag)(&v1, &v1);
-    ((void(*)())func_80013F3C)(&buf);
-    ((void(*)())func_800123F0)(&buf, (s32)iVar5->head.unk10.w.unk12.s);
-
-    v2.x = a3->vx;
-    v2.y = a3->vy;
-    v2.z = a3->vz;
-    ((void(*)())func_80020F34)(&buf, &v2);
-
-    buf.t[0] = v1.x;
-    buf.t[1] = v1.y;
-    buf.t[2] = v1.z;
-    ((void(*)())guess_RotTransSVWithMatrix)(&buf, &engData_80181E50, (s32)a4);
-    ((void(*)())guess_RotTransSVWithMatrix)(&buf, &engData_80181E58, (s32)a4 + 8);
-    ((void(*)())guess_RotTransSVWithMatrix)(&buf, &engData_80181E60, (s32)a4 + 0x10);
-    ((void(*)())guess_RotTransSVWithMatrix)(&buf, &engData_80181E68, (s32)a4 + 0x18);
-
-    a4->unk0.v1.unk0.v0.v0.vz = 0;
-    a4->unk0.v1.unk0.v0.v1.vz = 0;
-    a4->unk0.v1.unk0.v0.v2.vz = 0;
-    a4->unk0.v1.unk0.v0.v3.vz = 0;
-    func_80017714(a4);
-}
+#include "../shared/ov/func_8016BFD0.h"
 
 
 
@@ -722,59 +615,7 @@ extern s32 guess_SjisToGlyphCodes(u8*, u8*);
 
 #include "../shared/ov/func_8016EBA8.h"
 
-void func_8016EC0C(struct Entry_8016E95C *a0, s32 a1)
-{
-
-    /* §100 draft-LOCAL type: a file-scope typedef is an EXEMPLAR-ONLY bank — extract_unit/
-       remap_hseq carry only the BODY, so every sibling fails `T8016EC0C undeclared`
-       (measured on ov_SC01_000). Block scope travels with the body; byte-neutral. */
- /* 0x1C */
-    Src_80017B98 s;
-    u16 *p;
-    s32 x;
-    s32 y;
-    s32 v;
-
-    s.r = s.g = s.b = a1;
-    s.tp = engData_80181FB4[a0->unk3];
-    s.u.s = 0x640;
-    s.v.s = 0x1C8;
-    s.flags.s = 0;
-    s.w.s = 0x28;
-    s.h.s = 8;
-    x = a0->unk4.u;
-    s.x.s = x + 0x10;
-    y = a0->unk6;
-    s.otz = 0x10;
-    s.y.s = y;
-    func_80017B98(&s);
-    s.w.s = 8;
-    y += 0xA;
-    p = (u16 *)((u8 *)a0 + 8);
-    while (*p != 0xFFFF) {
-        v = *p;
-        switch (v) {
-        case 0x1850:
-        case 0x1858:
-            s.x.s = x + 4;
-            s.y.s = y - 7;
-            break;
-        case 0x3872:
-            x += 2;
-            p++;
-            continue;
-        default:
-            s.x.s = x;
-            s.y.s = y;
-            x += 8;
-            break;
-        }
-        s.u.s = (u8)*p + 0x500;
-        s.v.s = (*p >> 8) + 0x100;
-        p++;
-        func_80017B98(&s);
-    }
-}
+#include "../shared/ov/func_8016EC0C.h"
 
 #define SHARED_FN func_8016ED6C
 #include "../shared/ov/cls_e5d62a31b595.h"

@@ -9,9 +9,9 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
 extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32  guess_TestGameFlag(s32 a0);
-extern void func_801577C8(int param_1);
+extern void func_801577C8(Unkstruct_80126B58 *);
 extern s32 func_8014ED28(Unkstruct_80126B58 *a0);
-extern void func_801577C8(int param_1);
+extern void func_801577C8(Unkstruct_80126B58 *);
 
 /* func_8015A3C8 (ov_SC01_077_after, 493 ins, jtbl_801D8B34) — Phase 26 crack
  * Entity air/fall update: 7-case switch (0/1/2/6 shared, 3/4/5 own, no default block),
@@ -299,7 +299,7 @@ void func_8015AC48(s32 arg0)
  * object emits exactly 28 B; the pad must stay in the raw post-carve data piece.
  */
 extern void (*D_80180D1C[])(void *);
-extern void func_801577C8(int param_1);
+extern void func_801577C8(Unkstruct_80126B58 *);
 extern s16 guess_g_CameraRelativeYaw; extern u16 aCameraRelativeYaw_u __asm__("guess_g_CameraRelativeYaw"); // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
 
 /* $v0 at exit: result of 0x800CCCC0 or result of guess_NextStep or result of func_801577C8 or result of func_8015CC40 or result of func_8015CF8C or result of func_801725A4 or andi $v0, $s1, 0x5 at ov_SC07_011:0x8015B5D4; no byte-neutral return: `return 0;` moved `bnez s1,<func_8015AE2C+0x8b4>` at +0x7F8, ov_SC07_011 objdump */

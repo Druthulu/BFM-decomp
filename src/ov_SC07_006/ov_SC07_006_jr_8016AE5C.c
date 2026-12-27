@@ -50,45 +50,7 @@ extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 // @class: struct
 // @unstuck(P36): none — MATCH
 
-void func_8016B4F8(int param_1)
-{
-
-    int iVar1;
-    int uVar2;
-    int buf[2];
-
-    ((void (*)(int, void *))guess_CopyVec3HighHalves)(param_1 + 4, &engData_801A49E0);
-    if (func_8016B9F8(param_1) == 0) {
-        *(int *)(param_1 + 0x18) = 0;
-        *(int *)(param_1 + 0x14) = 0;
-        *(int *)(param_1 + 0x10) = 0;
-        iVar1 = func_8016B834(param_1, 0);
-        *(int *)(param_1 + 0x10) = iVar1;
-        if (iVar1 != 0) {
-            iVar1 = func_8016B834(param_1, 1);
-            *(int *)(param_1 + 0x14) = iVar1;
-            if (iVar1 != 0) {
-                iVar1 = func_8016B834(param_1, 2);
-                *(int *)(param_1 + 0x18) = iVar1;
-                if (iVar1 != 0) goto success;
-            }
-        }
-    }
-    ((void (*)(int))guess_FreeSmallObjectAndParts)(param_1);
-    return;
-success:
-    func_8016B91C(param_1);
-    uVar2 = *(int *)(param_1 + 0x2c);
-    if (uVar2 == 0) {
-        uVar2 = 0xf0;
-    } else {
-        uVar2 = 0x2d0;
-    }
-    *(int *)(param_1 + 0x1c) = uVar2;
-    uVar2 = *(unsigned short *)(param_1 + 2);
-    uVar2 = uVar2 + 1;
-    *(unsigned short *)(param_1 + 2) = uVar2;
-}
+#include "../shared/ov/func_8016B4F8.h"
 
 
 
@@ -176,25 +138,7 @@ void func_8016B6BC(s32 param_1, s32 param_2, s32 param_3, s32 param_4) {
 // @class: schedule
 // @unstuck(P36): none — MATCH (statement order: compute puVar2 base before puVar3 table lookup so param*0x40+base schedule into prologue, leaving the 0x2c load-delay nop)
 
-int func_8016B834(int param_1, int param_2) {
-
-    int *puVar3;
-    int *puVar2;
-    int iVar1;
-
-    puVar2 = (int *)(engData_801A49E8 + param_2 * 0x40);
-    puVar3 = engData_80181E28[*(int *)(param_1 + 0x2c)];
-    iVar1 = ((int (*)(void))guess_AllocSpriteObject)();
-    if (iVar1 != 0) {
-        guess_InitObjectKind6(iVar1, puVar2);
-        guess_BuildCircle12Points(puVar2, engData_80181E30[param_2]);
-        puVar2[0] = *(int *)((int)puVar3 + param_2 * 8);
-        puVar2[1] = *(int *)((int)puVar3 + param_2 * 8 + 4);
-        *(unsigned int *)(iVar1 + 4) = *(unsigned int *)(iVar1 + 4) | 0x50040000;
-        *(short *)(iVar1 + 0x1e) = engData_80181E38[param_2];
-    }
-    return iVar1;
-}
+#include "../shared/ov/func_8016B834.h"
 
 
 #include "../shared/ov/func_8016B91C.h"
@@ -211,16 +155,7 @@ int func_8016B834(int param_1, int param_2) {
 
 extern void func_80015954(SVECTOR *a0, s32 a1);
 
-s32 func_8016B9F8(s32 param_1)
-{
-
-    s32 buf[2];
-    u32 v;
-
-    v = ((u32 (*)(s32 *, s32 *))guess_WorldToScreenFlag)(&engData_801A49E0, buf);
-    ((void (*)(s32 *, s32 *))func_80015954)(buf, (s32 *)(param_1 + 4));
-    return (v & 0xffffefff) != 0;
-}
+#include "../shared/ov/func_8016B9F8.h"
 
 
 #include "../shared/ov/func_8016BA48.h"
@@ -278,10 +213,7 @@ extern void func_80015954(SVECTOR *a0, s32 a1);
 void aF8016BF50(Unkstruct_8011D030 *param) __asm__("guess_UpdateAttachedPos");
 #include "../shared/ov/func_8016BF50.h"
 
-void func_8016BFA8(s32 a0, s32 a1, s32 a2, s32 a3) {
-
-    func_8016BFD0(a0, a1, a2, a3, &engData_801A4AA8);
-}
+#include "../shared/ov/func_8016BFA8.h"
 
 //   assignment -> lwl/lwr/swl/swr with reload; (2) 0x40-byte stack buffer `buf` (Mtx padded to
 //   0x40, not 0x20) sets the frame to 0x70 and lands v1/v2 at sp+0x50/0x58; (3) func_80017714(a4)
@@ -290,46 +222,7 @@ void func_8016BFA8(s32 a0, s32 a1, s32 a2, s32 a3) {
 
 
 
-void func_8016BFD0(s32 a0, s32 a1, s32 a2, s32 a3, void *a4) {
-
-    MATRIX buf;
-    s32 rest[8]; /* T21.c18: frame tail of the 0x40 matrix buffer (never touched) */
-    Vec3_8016BFD0 v1;
-    Vec3_8016BFD0 v2;
-    s32 iVar5 = *(s32 *)(a0 + 0x20);
-
-    *(u32 *)((s32)a4 + 0x30) = 0x50000000;
-    *(W *)((s32)a4 + 0x20) = *(W *)a1;
-    *(W *)((s32)a4 + 0x24) = *(W *)a1;
-    *(W *)((s32)a4 + 0x28) = *(W *)a2;
-    *(W *)((s32)a4 + 0x2c) = *(W *)a2;
-
-    v1.x = *(u16 *)(a0 + 6);
-    v1.y = *(u16 *)(a0 + 0xa);
-    v1.z = *(u16 *)(a0 + 0xe);
-    ((void(*)())guess_WorldToScreenFlag)(&v1, &v1);
-    ((void(*)())func_80013F3C)(&buf);
-    ((void(*)())func_800123F0)(&buf, (s32)*(s16 *)(iVar5 + 0x12));
-
-    v2.x = *(u16 *)(a3 + 0);
-    v2.y = *(u16 *)(a3 + 2);
-    v2.z = *(u16 *)(a3 + 4);
-    ((void(*)())func_80020F34)(&buf, &v2);
-
-    buf.t[0] = v1.x;
-    buf.t[1] = v1.y;
-    buf.t[2] = v1.z;
-    ((void(*)())guess_RotTransSVWithMatrix)(&buf, &engData_80181E50, (s32)a4);
-    ((void(*)())guess_RotTransSVWithMatrix)(&buf, &engData_80181E58, (s32)a4 + 8);
-    ((void(*)())guess_RotTransSVWithMatrix)(&buf, &engData_80181E60, (s32)a4 + 0x10);
-    ((void(*)())guess_RotTransSVWithMatrix)(&buf, &engData_80181E68, (s32)a4 + 0x18);
-
-    *(s16 *)((s32)a4 + 4) = 0;
-    *(s16 *)((s32)a4 + 0xc) = 0;
-    *(s16 *)((s32)a4 + 0x14) = 0;
-    *(s16 *)((s32)a4 + 0x1c) = 0;
-    func_80017714(a4);
-}
+#include "../shared/ov/func_8016BFD0.h"
 
 
 
@@ -713,58 +606,7 @@ typedef void (*Handler)(Entry_tag *);
 
 #include "../shared/ov/func_8016EBA8.h"
 
-void func_8016EC0C(s32 a0, s32 a1)
-{
-    /* §100 draft-LOCAL type: a file-scope typedef is an EXEMPLAR-ONLY bank — extract_unit/
-       remap_hseq carry only the BODY, so every sibling fails `T8016EC0C undeclared`
-       (measured on ov_SC01_000). Block scope travels with the body; byte-neutral. */
- /* 0x1C */
-    Src_80017B98 s;
-    u16 *p;
-    s32 x;
-    s32 y;
-    s32 v;
-
-    s.r = s.g = s.b = a1;
-    s.tp = engData_80181FB4[((struct Entry_8016E95C *)a0)->unk3];
-    s.u.s = 0x640;
-    s.v.s = 0x1C8;
-    s.flags.s = 0;
-    s.w.s = 0x28;
-    s.h.s = 8;
-    x = ((struct Entry_8016E95C *)a0)->unk4.u;
-    s.x.s = x + 0x10;
-    y = ((struct Entry_8016E95C *)a0)->unk6;
-    s.otz = 0x10;
-    s.y.s = y;
-    func_80017B98(&s);
-    s.w.s = 8;
-    y += 0xA;
-    p = (u16 *)(a0 + 8);
-    while (*p != 0xFFFF) {
-        v = *p;
-        switch (v) {
-        case 0x1850:
-        case 0x1858:
-            s.x.s = x + 4;
-            s.y.s = y - 7;
-            break;
-        case 0x3872:
-            x += 2;
-            p++;
-            continue;
-        default:
-            s.x.s = x;
-            s.y.s = y;
-            x += 8;
-            break;
-        }
-        s.u.s = *(u8 *)p + 0x500;
-        s.v.s = (*p >> 8) + 0x100;
-        p++;
-        func_80017B98(&s);
-    }
-}
+#include "../shared/ov/func_8016EC0C.h"
 
 #define SHARED_FN func_8016ED6C
 #include "../shared/ov/cls_e5d62a31b595.h"

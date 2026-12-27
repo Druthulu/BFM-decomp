@@ -3539,7 +3539,6 @@ void func_80183040(s32 a0, s32 a1, s32 a2)
          /* 0x34 */
 
     extern void func_801832EC(s32 a0, Rec_801AD1B8 *a1, s32 a2, void *a3);
-    extern u8 engData_80181CF0[];
 
     u8 mtx[0x20];
     Prim_80183FE0_80183040 p;

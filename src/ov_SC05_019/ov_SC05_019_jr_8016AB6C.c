@@ -146,7 +146,7 @@ extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 // @class: struct
 // @unstuck(P36): none — MATCH
 
-#include "../shared/ov/func_8016B4F8__0b2cc462.h"
+#include "../shared/ov/func_8016B4F8.h"
 
 
 
@@ -195,7 +195,7 @@ extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 // @class: schedule
 // @unstuck(P36): none — MATCH (statement order: compute puVar2 base before puVar3 table lookup so param*0x40+base schedule into prologue, leaving the 0x2c load-delay nop)
 
-#include "../shared/ov/func_8016B834__95f24bc3.h"
+#include "../shared/ov/func_8016B834.h"
 
 
 #include "../shared/ov/func_8016B91C.h"
@@ -210,7 +210,7 @@ extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 extern void func_80015954(SVECTOR *a0, s32 a1);
 
-#include "../shared/ov/func_8016B9F8__32a9602d.h"
+#include "../shared/ov/func_8016B9F8.h"
 
 
 #include "../shared/ov/func_8016BA48.h"
@@ -263,7 +263,7 @@ extern void func_80015954(SVECTOR *a0, s32 a1);
 
 #include "../shared/ov/func_8016BF50.h"
 
-#include "../shared/ov/func_8016BFA8__8fca9ba6.h"
+#include "../shared/ov/func_8016BFA8.h"
 
 
 // @class: struct
@@ -275,7 +275,7 @@ extern void func_80015954(SVECTOR *a0, s32 a1);
 
 
 
-#include "../shared/ov/func_8016BFD0__33acecf2.h"
+#include "../shared/ov/func_8016BFD0.h"
 
 #define SHARED_FN func_8016C14C
 #define SHARED_SLOT D_801824E0
@@ -540,7 +540,7 @@ extern s32 guess_SjisToGlyphCodes(void *a0, void *a1);
 
 #include "../shared/ov/func_8016EBA8.h"
 
-#include "../shared/ov/func_8016EC0C__2000830c.h"
+#include "../shared/ov/func_8016EC0C.h"
 
 
 #define SHARED_FN func_8016ED6C

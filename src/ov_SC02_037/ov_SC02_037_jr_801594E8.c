@@ -19,7 +19,6 @@ void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern s32 guess_TestGameFlag(s32 a0);
 s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3);
 void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
-void func_801578C0(s32 a0);
 
 #include "../shared/ov/func_801594E8.h"
 
@@ -148,43 +147,7 @@ void func_801599A4(Unkstruct_80126B58 *a0) {
 // forward beq-target block — matching the target block order.
 // Typedefs are BLOCK-SCOPE so the match travels to the sibling overlays.
 
-void func_80159A20(unsigned char *param_1)
-{
-
-    typedef unsigned short u16;
-    typedef unsigned int u32;
-    typedef int s32;
-    typedef unsigned char u8;
-
-    ((s32 (*)(void))func_80150B28)();
-    ((void (*)(unsigned char *))func_80158638)(param_1);
-    ((void (*)(u8 *))func_8015126C)(param_1);
-    ((void (*)(u8 *))func_8014900C)(param_1);
-    engData_80181348[((Unkstruct_80126B58 *)param_1)->unk0 & 0x7fff](param_1);
-    ((Unkstruct_80126B58 *)param_1)->unk44.u |= 0x8000000;
-    switch (((Unkstruct_80126B58 *)param_1)->unk0) {
-    case 2:
-    case 3:
-    case 0xb:
-    case 0xc:
-        goto mask;
-    default:
-        return;
-    case 0x19:
-        if (param_1[0xdd] != 1) {
-            if (param_1[0xdd] == 4) {
-                goto mask;
-            }
-            return;
-        }
-        if (((Unkstruct_80126B58 *)param_1)->unk2.u == 3) {
-            goto mask;
-        }
-        return;
-    }
-mask:
-    ((Unkstruct_80126B58 *)param_1)->unk44.u &= 0xf7ffffff;
-}
+#include "../shared/ov/func_80159A20.h"
 
 #include "../shared/ov/func_80159B08.h"
 

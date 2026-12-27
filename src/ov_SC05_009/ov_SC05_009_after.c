@@ -37,7 +37,7 @@
 
 
 
-#include "../shared/ov/func_80145CEC__05c7cfc4.h"
+#include "../shared/ov/func_80145CEC.h"
 
 
 
@@ -420,7 +420,7 @@ Unkstruct_8011D030 *aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s
 /* derived from asm: lui/addu/lw %lo(engData_80180780) indexed by (u16>>12)*4, then jalr, the handler taking the angle in $a0 as its first argument (P36 S103 agent c12: the missing copy was that argument);
  * the result is sign-extended from 16 bits => the table's functions return s16. */
 
-#include "../shared/ov/func_80148E54__261f84a2.h"
+#include "../shared/ov/func_80148E54.h"
 
 
 #define SHARED_FN func_80148F60
@@ -594,7 +594,7 @@ Unkstruct_8011D030 *aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (38 ins)
 
-#include "../shared/ov/func_80149FB0__04a5edb8.h"
+#include "../shared/ov/func_80149FB0.h"
 
 
 
@@ -1196,40 +1196,7 @@ extern void func_800139C8(s32 a0, void *a1, void *a2);
 
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 
-s32 func_8015094C(s32 param_1) {
-    struct { s32 x, mid, y; s32 _pad[9]; } arg;   /* 0x30 @ 0x10 */
-    S16 local;                                     /* 0x10 @ 0x40 */
-    s32 pad1[4];                                    /* 0x10 @ 0x50 */
-    u8 *cam = ((u8 *)guess_g_MainCamera);
-    s32 ret;
-
-    local = engData_801A3BC8;
-    arg.x = *(short *)(param_1 + 6);
-    arg.mid = guess_g_MainCameraRefPointY;
-    arg.y = *(short *)(param_1 + 0xe);
-    ret = func_80021174(engData_80180880, (s32)&arg);
-    if (ret == 0) {
-        {
-            short cur = *(short *)(param_1 + 6);
-            s32 diff = guess_g_MainCameraRefPointX - cur;
-            s32 av = (diff < 0) ? -diff : diff;
-            if (av >= 5) {
-                *(short *)(param_1 + 6) = (diff >= 0) ? cur + 4 : cur - 4;
-            }
-        }
-        {
-            short cur = *(short *)(param_1 + 0xe);
-            s32 diff = ((Unkstruct_80126948 *)cam)->unk3C.w.unk50 - cur;
-            s32 av = (diff < 0) ? -diff : diff;
-            if (av >= 5) {
-                *(short *)(param_1 + 0xe) = (diff >= 0) ? cur + 4 : cur - 4;
-            }
-        }
-        (void)&pad1;
-        return 1;
-    }
-    return 0;
-}
+#include "../shared/ov/func_8015094C.h"
 
 #define SHARED_FN func_80150A70
 #define SHARED_SLOT D_801958EC
@@ -1243,7 +1210,7 @@ s32 func_8015094C(s32 param_1) {
 // @unstuck(P36): none — MATCH (fn-ptr table; split idx-1 into a $v0-pinned temp to stop (idx-1)*4 strength-reducing into a -4 load offset AND land the subtract in $v0)
 
 
-#include "../shared/ov/func_80150B28__74650617.h"
+#include "../shared/ov/func_80150B28.h"
 
 
 #define SHARED_FN func_80150B9C
@@ -1428,7 +1395,7 @@ extern void func_80153C18(void);  /* fleet canon: K&R empty prototype (engine_co
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
-#include "../shared/ov/func_801520DC__30d82d53.h"
+#include "../shared/ov/func_801520DC.h"
 
 
 #include "../shared/ov/func_80152194.h"
@@ -1451,7 +1418,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (67 ins)
 
-#include "../shared/ov/func_801523F4__5af4bf3f.h"
+#include "../shared/ov/func_801523F4.h"
 
 
 #include "../shared/ov/func_80152500.h"
@@ -1479,7 +1446,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 #include "../shared/ov/func_80152868.h"
 
-#include "../shared/ov/func_801528B0__b4d639af.h"
+#include "../shared/ov/func_801528B0.h"
 
 
 #include "../shared/ov/func_8015294C.h"
@@ -1513,7 +1480,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 #include "../shared/ov/func_80152D60.h"
 
-#include "../shared/ov/func_80152DA8__2ce5055c.h"
+#include "../shared/ov/func_80152DA8.h"
 
 
 #include "../shared/ov/func_80152E4C.h"
@@ -1609,7 +1576,7 @@ extern s16 D_8011DB0C;
 // @class: regalloc-order
 // @stuck: none — MATCH (33/33)
 
-#include "../shared/ov/func_80153D7C__04630c30.h"
+#include "../shared/ov/func_80153D7C.h"
 
 
 #include "../shared/ov/func_80153E00.h"

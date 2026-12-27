@@ -267,42 +267,21 @@ SVECTOR *aF80156600(void* _arg0) __asm__("func_80156600");
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected (scalar global store + two sequential calls, param_1 saved across)
 
-void func_80157788(int param_1)
-{
-
-    engData_801A45A8 = 300;
-    ((void (*)(int, int))guess_SetState)(param_1, 7);
-    func_801578C0(param_1);
-}
+#include "../shared/ov/func_80157788.h"
 
 
 
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected (scalar global store + two sequential calls, param_1 saved across)
 
-void func_801577C8(int param_1)
-{
-
-    engData_801A45A8 = 300;
-    ((void (*)(int, int))guess_SetState)(param_1, 7);
-    ((void (*)(s32))func_80157808)(param_1);
-}
+#include "../shared/ov/func_801577C8.h"
 
 
 
 // @class: struct
 // @unstuck(P36): none — MATCH expected (fnptr-table %lo-fold via extern array + global counter decrement + two saved-param calls)
 
-void func_80157808(void *param_1)
-{
-
-    engData_80180F14[*(unsigned short *)((char *)param_1 + 2)]();
-    engData_801A45A8 = engData_801A45A8 - 1;
-    if (engData_801A45A8 == -1) {
-        func_801599A4(param_1);
-        func_80159B3C(param_1);
-    }
-}
+#include "../shared/ov/func_80157808.h"
 
 
 #include "../shared/ov/func_80157880.h"
@@ -312,20 +291,7 @@ void func_80157808(void *param_1)
 // @class: plumbing
 // @unstuck(P36): none — MATCH (expected); STUB: param_1 held in $s0 across calls, u8 store of 9 before guess_SetAnimScript
 
-void func_801578C0(s32 param_1)
-{
-
-    ((void (*)(void))func_80156648)();
-    ((Unkstruct_80126B58 *)param_1)->unk1AA = 9;
-    guess_SetAnimScript((s32 *)param_1, (s32)&D_800D5128);
-    ((void (*)(s32 *, s32))guess_SetTexAnim)((s32 *)param_1, 0x15);
-    guess_PlaySoundUnlessSkipped(0xC20);
-    ((void (*)(s32 *, s32))guess_SetMoveVector)((s32 *)param_1, (s32)&engData_80180EF4);
-    ((void (*)(s32, s32 *, s32, s32))guess_SpawnSmallObjectAtOrigin)(4, (s32 *)param_1, 7, 0);
-    ((void (*)(s32, s32 *, s32, s32))guess_SpawnSmallObjectAtOrigin)(5, (s32 *)param_1, 9, 0);
-    ((void (*)(s32 *))guess_NextStep)((s32 *)param_1);
-    ((void (*)(s32 *))func_801725A4)((s32 *)param_1);
-}
+#include "../shared/ov/func_801578C0.h"
 
 
 
@@ -398,18 +364,7 @@ extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 // @class: plumbing
 // @unstuck(P36): none — MATCH (expected); straight-line call sequence with two stores scheduled into jal delay slots
 
-void func_80158038(void * param)
-{
-
-    ((Unkstruct_80126B58 *)param)->unk1AA = 0xe;
-    guess_SetAnimScript((s32 *)param, (s32)&D_800D51E0);
-    guess_SetTexAnim(param, 0x15);
-    guess_SetMoveVector((s32 *)param, &engData_80180F28);
-    ((Unkstruct_80126B58 *)param)->unk234.val = 0;
-    guess_SpawnSmallObjectAtOrigin(5, param, 0xc, 0);
-    guess_PlaySoundUnlessSkipped(0x455);
-    guess_NextStep((void *)param);
-}
+#include "../shared/ov/func_80158038.h"
 
 
 #include "../shared/ov/func_801580B4.h"
@@ -494,40 +449,13 @@ void func_80158038(void * param)
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected (3 scalar global stores + byte store + 6 calls, source order)
 
-void func_8015879C(s32 param_1) {
-
-    engData_801A45B0 = 0;
-    engData_801A45BC = 1;
-    engData_801A45C0 = 0;
-    ((Unkstruct_8015879C_2 *)param_1)->unkA8.u = 0;
-    ((void (*)(void))guess_ClearHideRequest221)();
-    ((void (*)(s32))guess_ClearHideRequest220)(param_1);
-    ((void (*)(s32))guess_ClearHideRequest222)(param_1);
-    ((void (*)(s32, s32))guess_SetState)(param_1, 0x1a);
-    ((void (*)(s32, s32))guess_SetStep)(param_1, 1);
-    ((void (*)(s32))func_80158880)(param_1);
-}
+#include "../shared/ov/func_8015879C.h"
 
 
 
 // @class: plumbing
 // @unstuck(P36): none — MATCH (STUB: 3 global stores + byte store + 5 calls in source order)
 
-void func_80158814(void *arg0) {
+#include "../shared/ov/func_80158814.h"
 
-    engData_801A45B0 = 0;
-    engData_801A45BC = 1;
-    engData_801A45C0 = 0;
-    ((Unkstruct_80158814_2 *)arg0)->unkA8.s = 0;
-    ((void (*)(void))guess_ClearHideRequest221)();
-    ((void (*)(void *))guess_ClearHideRequest220)(arg0);
-    ((void (*)(void *))guess_ClearHideRequest222)(arg0);
-    ((void (*)(void *, s32))guess_SetState)(arg0, 0x1A);
-    ((void (*)(void *))func_80158880)(arg0);
-}
-
-void func_80158880(s32 *param) {
-
-    func_80149020(param);
-    engData_80180FA4[((Unkstruct_80126B58 *)param)->unk4F](param);
-}
+#include "../shared/ov/func_80158880.h"

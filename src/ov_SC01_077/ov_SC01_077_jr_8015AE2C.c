@@ -14,7 +14,7 @@
 
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
-extern void func_801577C8(s32 arg0);
+extern void func_801577C8(Unkstruct_80126B58 *);
 s32 func_80135888(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
 extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 s32 func_8014ED28(Unkstruct_80126B58 *a0);
@@ -27,7 +27,7 @@ extern s32 guess_TestGameFlag(s32);
 s32 func_800D02D0(u8);                              /* extern */
 extern s32 func_8014ED28(Unkstruct_80126B58 *a0);
 void func_80155E30(Unkstruct_80126B58 *a0);
-extern void func_801577C8(s32 arg0);
+extern void func_801577C8(Unkstruct_80126B58 *);
 extern void (*D_801891B8[])(void *);
 
 /* func_8015AE2C (ov_SC01_077_after, 562 ins, jtbl_801D8B54) — Phase 26 crack
@@ -51,7 +51,7 @@ extern void (*D_801891B8[])(void *);
  * object emits exactly 28 B; the pad must stay in the raw post-carve data piece.
  */
 extern void (*D_801891B8[])(void *);
-extern void func_801577C8(s32 arg0);
+extern void func_801577C8(Unkstruct_80126B58 *);
 extern s16 guess_g_CameraRelativeYaw; extern u16 aCameraRelativeYaw_u __asm__("guess_g_CameraRelativeYaw"); // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
 
 /* $v0 at exit: result of 0x800CCCC0 or result of guess_NextStep or result of func_801577C8 or result of func_8015CC40 or result of func_8015CF8C or result of func_801725A4 or andi $v0, $s1, 0x5 at ov_SC01_077:0x8015B5D4; no byte-neutral return: `return 0;` moved `bnez s1,<func_8015AE2C+0x8b4>` at +0x7F8, ov_SC01_077 objdump */

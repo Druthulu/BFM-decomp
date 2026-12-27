@@ -346,7 +346,7 @@ extern void *memcpy(void *, const void *, u32);
 // @class: plumbing
 // @unstuck(P36): none — MATCH (pending gate)
 
-#include "../shared/ov/func_80143458__4deffe40.h"
+#include "../shared/ov/func_80143458.h"
 
 #include "../shared/ov/func_8014350C.h"
 
@@ -354,7 +354,7 @@ extern void *memcpy(void *, const void *, u32);
 // @class: plumbing
 // @unstuck(P36): none — MATCH (pending gate)
 
-#include "../shared/ov/func_8014358C__9bb6332a.h"
+#include "../shared/ov/func_8014358C.h"
 
 
 #include "../shared/ov/func_80143640.h"
