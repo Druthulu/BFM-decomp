@@ -1,11 +1,8 @@
-/* func_8014D820 — shared body (overlay slot 0x80128158, h_exact ce76d008). ONE source: instantiated by #include at each
- * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
+/* func_8014D820: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 s32 func_8014D820(s32 a0, u16 *a1, u16 *a2)
 {
 
     extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
-  /* BLOCK-SCOPE types — see the header note. `Ent` at file scope collides with
-     src/shared/engine_types.h:434 and kills the TU's cc1 stage (exit 33). */
   int new_var2;
   s16 new_var3;
   V4 out[3];

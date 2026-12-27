@@ -25,7 +25,7 @@ s32 func_80128218(void) {
 
 #include "../shared/ov/func_80128268.h"
 
-#include "../shared/ov/func_80128288__74f3f7d7.h"
+#include "../shared/ov/func_80128288.h"
 
 
 #include "../shared/ov/func_801282CC.h"

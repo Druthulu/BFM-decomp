@@ -151,7 +151,7 @@ void func_8013B83C(Unkstruct_8017FA5C_2 *a0, s32 a1, s32 a2) {
 
 
 
-#include "../shared/ov/func_8013BC7C__422ac822.h"
+#include "../shared/ov/func_8013BC7C.h"
 
 
 

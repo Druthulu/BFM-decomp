@@ -162,9 +162,7 @@ void func_8013B83C(Unkstruct_8017FA5C_2 *a0, s32 a1, s32 a2) {
     }
 }
 
-void func_8013BC7C(void *arg0) {
-    engData_8017EBC0[((S_8013BC7C *)arg0)->unk68](arg0);
-}
+#include "../shared/ov/func_8013BC7C.h"
 
 /* func_8013BCDC (ov_SC01_077_o0, -O0): guarded indirect call through D_80187270.
  * D_80187270 is declared `extern s32` in the TU (canonical-sig layer) and holds a

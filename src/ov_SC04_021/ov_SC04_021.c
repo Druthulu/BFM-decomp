@@ -23,7 +23,7 @@
 
 #include "../shared/ov/func_80128268.h"
 
-#include "../shared/ov/func_80128288__804a056f.h"
+#include "../shared/ov/func_80128288.h"
 
 
 #include "../shared/ov/func_801282CC.h"

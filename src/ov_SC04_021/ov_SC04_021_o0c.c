@@ -54,7 +54,7 @@ extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: con
 
 
 
-#include "../shared/ov/func_8013BC7C__8042ae05.h"
+#include "../shared/ov/func_8013BC7C.h"
 
 
 

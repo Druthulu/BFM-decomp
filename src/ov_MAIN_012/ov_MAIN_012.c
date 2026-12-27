@@ -39,14 +39,7 @@ s32 func_80128218(void) {
 
 
 
-void func_80128288(void) {
-
-    u32 v1;
-    v1 = D_800B99F6;
-    if (v1 < 9) {
-        engData_8017EEA0[v1]();
-    }
-}
+#include "../shared/ov/func_80128288.h"
 
 
 #include "../shared/ov/func_801282CC.h"
@@ -1778,7 +1771,6 @@ tail:
 
 void func_801312D0(Unkstruct_801202A0 *param_1, SVECTOR *param_2)
 {
-    extern SVECTOR engData_8017F0C0;
 
     int iVar5;
 

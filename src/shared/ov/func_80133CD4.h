@@ -1,5 +1,4 @@
-/* func_80133CD4 — shared body (overlay slot 0x80128158, h_exact de6ea26c). ONE source: instantiated by #include at each
- * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
+/* func_80133CD4: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 s32 func_80133CD4(arg0, cmd, base, arr)
     s16 arg0;
     S0_801347A0 *cmd;
@@ -7,9 +6,10 @@ s32 func_80133CD4(arg0, cmd, base, arr)
     s32 *arr;
 {
 
-    extern SVECTOR * engData_8017F19C;
-    extern SVECTOR * engData_8017F198;
-    extern SVECTOR * engData_8017F1A4;
+    extern SVECTOR *engData_8017F19C;
+    extern SVECTOR *engData_8017F198;
+    extern SVECTOR *engData_8017F1A4;
+    extern SVECTOR *engData_8017F1A0;
 
     SVECTOR *s3 = &base[cmd->f2];
     s32 s6 = arr[cmd->f4];
@@ -55,13 +55,13 @@ s32 func_80133CD4(arg0, cmd, base, arr)
 
     {
         s32 ret = guess_Vec3sDotAdd(s3, engData_8017F19C, s6);
-        s32 *pc0;
-        s32 *pc4;
+        VECTOR *pc0;
+        VECTOR *pc4;
         SVECTOR *pb0;
         s32 t0, t1, t2, o2;
 
         {
-            VECTOR *pw = (VECTOR *)engData_8017F1AC;
+            VECTOR *pw = engData_8017F1AC;
             pw->vx = s3->vx;
             pw->vy = s3->vy;
             pw->vz = s3->vz;
@@ -73,35 +73,35 @@ s32 func_80133CD4(arg0, cmd, base, arr)
 
         pc0 = engData_8017F1AC;
         pc4 = engData_8017F1B0;
-        s0var = pc4[0] + pc4[1] + pc4[2];
+        s0var = pc4->vx + pc4->vy + pc4->vz;
         pb0 = engData_8017F19C;
-        pb0->vx += s1var * pc0[0] / s0var;
-        pb0->vy += s1var * pc0[1] / s0var;
-        pb0->vz += s1var * pc0[2] / s0var;
+        pb0->vx += s1var * pc0->vx / s0var;
+        pb0->vy += s1var * pc0->vy / s0var;
+        pb0->vz += s1var * pc0->vz / s0var;
         s1var = (s16)pb0->vx << 16;
         s0var = (s16)pb0->vy << 16;
         s2a = (s16)pb0->vz << 16;
 
-        t0 = pc0[0] << 4;
-        pc0[0] = t0;
+        t0 = pc0->vx << 4;
+        pc0->vx = t0;
         if (t0 < 0) s1var |= 0xFFFF;
-        t1 = pc0[1] << 4;
-        pc0[1] = t1;
+        t1 = pc0->vy << 4;
+        pc0->vy = t1;
         if (t1 < 0) s0var |= 0xFFFF;
-        o2 = pc0[2];
+        o2 = pc0->vz;
         t2 = o2 << 4;
-        pc0[2] = t2;
+        pc0->vz = t2;
         if (t2 < 0) s2a |= 0xFFFF;
         s2a += o2 << 5;
-        s1var += pc0[0] << 1;
-        s0var += pc0[1] << 1;
+        s1var += pc0->vx << 1;
+        s0var += pc0->vy << 1;
 
         do {
-            s32 *pl = engData_8017F1AC;
+            VECTOR *pl = engData_8017F1AC;
             SVECTOR *pb;
-            s1var += pl[0];
-            s0var += pl[1];
-            s2a += pl[2];
+            s1var += pl->vx;
+            s0var += pl->vy;
+            s2a += pl->vz;
             pb = engData_8017F19C;
             pb->vx = s1var >> 16;
             pb->vy = s0var >> 16;

@@ -13984,33 +13984,12 @@ groups:
     func: func_801380E0
     vram: 0x801380E0
     binaries: [ov_SC03_126, ov_SC04_021, ov_SC05_019]
-  - id: S_func_80131340
-    tier: h_exact
-    hash: 0021791e915ae0b95cd6be46b7453a3b18fe4bd8
-    source: src/shared/ov/func_80131340__0021791e.h
-    func: func_80131340
-    vram: 0x80131340
-    binaries: [ov_SC03_126, ov_SC04_021, ov_SC05_019]
-  - id: S_func_80133CD4
-    tier: h_exact
-    hash: de6ea26c03bf7d9f1f78299984bdcdcf6d2390b2
-    source: src/shared/ov/func_80133CD4__de6ea26c.h
-    func: func_80133CD4
-    vram: 0x80133CD4
-    binaries: [ov_SC03_126, ov_SC04_021, ov_SC05_019]
   - id: S_func_80176734
     tier: h_exact
     hash: 6bc421127a8df3fdacd8b2eee790a85d1cc53aee
     source: src/shared/ov/func_80176734__6bc42112.h
     func: func_80176734
     vram: 0x80176734
-    binaries: [ov_SC03_126, ov_SC04_021, ov_SC05_019]
-  - id: S_func_80166994
-    tier: h_exact
-    hash: f9f79a43c5329507173debdfad74d678077671f1
-    source: src/shared/ov/func_80166994__f9f79a43.h
-    func: func_80166994
-    vram: 0x80166994
     binaries: [ov_SC03_126, ov_SC04_021, ov_SC05_019]
   - id: S_func_8015444C
     tier: h_exact
@@ -14046,13 +14025,6 @@ groups:
     source: src/shared/ov/func_8013FAF8__d2e6da01.h
     func: func_8013FAF8
     vram: 0x8013FAF8
-    binaries: [ov_SC03_126, ov_SC04_021, ov_SC05_019]
-  - id: S_func_8014D820
-    tier: h_exact
-    hash: ce76d0081149bb62811703cc6c638d30ff28e29a
-    source: src/shared/ov/func_8014D820__ce76d008.h
-    func: func_8014D820
-    vram: 0x8014D820
     binaries: [ov_SC03_126, ov_SC04_021, ov_SC05_019]
   - id: S_func_80135EB0
     tier: h_exact
@@ -14509,13 +14481,6 @@ groups:
     func: func_8015D1B8
     vram: 0x8015D1B8
     binaries: [ov_SC03_126, ov_SC04_021, ov_SC05_019]
-  - id: S_func_80135888
-    tier: h_exact
-    hash: 4a3066ea19134eac142a11e4050ac3509cb6c1b5
-    source: src/shared/ov/func_80135888__4a3066ea.h
-    func: func_80135888
-    vram: 0x80135888
-    binaries: [ov_SC03_126, ov_SC04_021, ov_SC05_019]
   - id: S_func_8016B234
     tier: h_exact
     hash: c187857f9ddf1ca4434d096048e4962231d66fba
@@ -14788,13 +14753,6 @@ groups:
     source: src/shared/ov/func_8016C188__467ccd9e.h
     func: func_8016C188
     vram: 0x8016C188
-    binaries: [ov_SC03_126, ov_SC04_021, ov_SC05_019]
-  - id: S_func_801457A4
-    tier: h_exact
-    hash: b9863ee91d6ca708f8163153395ca5f47b7d8a53
-    source: src/shared/ov/func_801457A4__b9863ee9.h
-    func: func_801457A4
-    vram: 0x801457A4
     binaries: [ov_SC03_126, ov_SC04_021, ov_SC05_019]
   - id: S_func_80141A60
     tier: h_exact
@@ -16867,13 +16825,6 @@ groups:
     source: src/shared/ov/func_80164744__75842b8a.h
     func: func_80164744
     vram: 0x80164744
-    binaries: [ov_SC03_126, ov_SC04_021, ov_SC05_019]
-  - id: S_func_8013BC7C
-    tier: h_exact
-    hash: 8042ae05eea59dfb249b1e483f19196a5fd6d7fd
-    source: src/shared/ov/func_8013BC7C__8042ae05.h
-    func: func_8013BC7C
-    vram: 0x8013BC7C
     binaries: [ov_SC03_126, ov_SC04_021, ov_SC05_019]
   - id: S_func_8016216C
     tier: h_exact
@@ -19479,13 +19430,6 @@ groups:
     func: func_8017CDD8
     vram: 0x8017CDD8
     binaries: [ov_SC03_114, ov_SC04_016, ov_SC05_011]
-  - id: S_func_80128288
-    tier: h_exact
-    hash: 804a056f4257148d24eb2ae586583be47e553d70
-    source: src/shared/ov/func_80128288__804a056f.h
-    func: func_80128288
-    vram: 0x80128288
-    binaries: [ov_SC03_126, ov_SC04_021, ov_SC05_019]
   - id: S_func_8017E4A0
     tier: h_exact
     hash: ac5217e1a32549676d6c15d773fcf8e955ab8a09
@@ -20396,13 +20340,6 @@ groups:
     func: func_8013FAF8
     vram: 0x8013FAF8
     binaries: [ov_SC04_008, ov_SC05_009]
-  - id: S_func_8014D820
-    tier: h_exact
-    hash: 9ab0f3b9b77ee92baea5f4d7c3ec2f8674e4f22c
-    source: src/shared/ov/func_8014D820__9ab0f3b9.h
-    func: func_8014D820
-    vram: 0x8014D820
-    binaries: [ov_SC04_008, ov_SC05_009]
   - id: S_func_8016A290
     tier: h_exact
     hash: 54fb93a3d8bd6fee422896c85e72695218353b15
@@ -20780,13 +20717,6 @@ groups:
     source: src/shared/ov/func_80143D28__b958d830.h
     func: func_80143D28
     vram: 0x80143D28
-    binaries: [ov_SC04_008, ov_SC05_009]
-  - id: S_func_801457A4
-    tier: h_exact
-    hash: 0870f61f9f734c9e296ba881dcb6917e27d0f69f
-    source: src/shared/ov/func_801457A4__0870f61f.h
-    func: func_801457A4
-    vram: 0x801457A4
     binaries: [ov_SC04_008, ov_SC05_009]
   - id: S_func_8015795C
     tier: h_exact
@@ -21684,13 +21614,6 @@ groups:
     func: func_80164744
     vram: 0x80164744
     binaries: [ov_SC04_008, ov_SC05_009]
-  - id: S_func_8013BC7C
-    tier: h_exact
-    hash: 422ac8220ecc980515df6dc0f8512abe80a92fbe
-    source: src/shared/ov/func_8013BC7C__422ac822.h
-    func: func_8013BC7C
-    vram: 0x8013BC7C
-    binaries: [ov_SC04_008, ov_SC05_009]
   - id: S_func_8017D000
     tier: h_exact
     hash: 4c5825a8d3b58414e2bc73092adeb9bf99c9fc6b
@@ -22027,13 +21950,6 @@ groups:
     func: func_8017E894
     vram: 0x8017E894
     binaries: [ov_SC04_004, ov_SC04_007]
-  - id: S_func_80128288
-    tier: h_exact
-    hash: 74f3f7d7923d64026a9dece0c2941f599a10e700
-    source: src/shared/ov/func_80128288__74f3f7d7.h
-    func: func_80128288
-    vram: 0x80128288
-    binaries: [ov_SC04_008, ov_SC05_009]
   - id: S_func_80141C0C
     tier: h_exact
     hash: 80e53220fe1f38564881c4dda205e3d032a0ea43
@@ -78200,3 +78116,1179 @@ groups:
       - { binary: md_SC03_077, vram: 0x801EF828, name: func_801EF828 }
       - { binary: md_SC03_078, vram: 0x801EF7F4, name: func_801EF7F4 }
       - { binary: md_SC03_079, vram: 0x801EF804, name: func_801EF804 }
+  - id: T_func_8014D820
+    tier: h_text
+    hash: 17a6c1320d9661b0b6d8ae2cc33bc9478678a6d4
+    source: src/shared/ov/func_8014D820.h
+    func: func_8014D820
+    members:
+      - { binary: ov_MAIN_012, vram: 0x8014D820, name: func_8014D820, h_exact: cb68add5cff5fe5986f823aae50937151a19ca9e }
+      - { binary: ov_SC01_000, vram: 0x8014D820, name: func_8014D820, h_exact: 4a0a497971f03005e52a5ca9dc6d1648dcef243b }
+      - { binary: ov_SC01_001, vram: 0x8014D820, name: func_8014D820, h_exact: 26e4b13f9d39565746a78431436eb384877fe62c }
+      - { binary: ov_SC01_004, vram: 0x8014D820, name: func_8014D820, h_exact: dac9b00d9a08ebc1b9ae0ea6ccd81fb90a32b3b5 }
+      - { binary: ov_SC01_005, vram: 0x8014D820, name: func_8014D820, h_exact: 707ee085649ae6a1497387495003b4a05fb380fc }
+      - { binary: ov_SC01_006, vram: 0x8014D820, name: func_8014D820, h_exact: 707ee085649ae6a1497387495003b4a05fb380fc }
+      - { binary: ov_SC01_008, vram: 0x8014D820, name: func_8014D820, h_exact: 5eae1d06c861cbc1413b7d7fc39a2df048276f23 }
+      - { binary: ov_SC01_009, vram: 0x8014D820, name: func_8014D820, h_exact: e5e7f75985dc23ff75249f065ef36e9ffc3975cb }
+      - { binary: ov_SC01_074, vram: 0x8014D820, name: func_8014D820, h_exact: ac7de8c96ff8f744c6970179ceef2a6d48b1a743 }
+      - { binary: ov_SC01_077, vram: 0x8014D820, name: func_8014D820, h_exact: 98f3fba945d457737554e0c026966ce4731068d3 }
+      - { binary: ov_SC01_080, vram: 0x8014D820, name: func_8014D820, h_exact: 367b1a3f13463b85d83582aa8e2cc4cbca257749 }
+      - { binary: ov_SC01_084, vram: 0x8014D820, name: func_8014D820, h_exact: ba296ee01bf0564b014d6c695157d4055a86835a }
+      - { binary: ov_SC02_000, vram: 0x8014D820, name: func_8014D820, h_exact: dc91fddb060d3b2050ef19ff0e0dc8332f0eded3 }
+      - { binary: ov_SC02_003, vram: 0x8014D820, name: func_8014D820, h_exact: dc91fddb060d3b2050ef19ff0e0dc8332f0eded3 }
+      - { binary: ov_SC02_004, vram: 0x8014D820, name: func_8014D820, h_exact: 3acbbd968055df3f849c67ce3fa30d5bcd0e4d6b }
+      - { binary: ov_SC02_005, vram: 0x8014D820, name: func_8014D820, h_exact: 11465a3ebc93ad12c2f29a8d6b0baf267ae6eb98 }
+      - { binary: ov_SC02_011, vram: 0x8014D820, name: func_8014D820, h_exact: d7d65d29e396094475521a2e19250e5d00a4c3f4 }
+      - { binary: ov_SC02_015, vram: 0x8014D820, name: func_8014D820, h_exact: c7d984dbb0f6c0e908da7c8d809b7f45021c589e }
+      - { binary: ov_SC02_016, vram: 0x8014D820, name: func_8014D820, h_exact: a15c490cd78523973aa68dbb3e0c8c7bd78b94d9 }
+      - { binary: ov_SC02_017, vram: 0x8014D820, name: func_8014D820, h_exact: fd8915e2a26f667e8616e2a033d226af38be8833 }
+      - { binary: ov_SC02_021, vram: 0x8014D820, name: func_8014D820, h_exact: a27a6196e4784fcb194cfde712abdad2602ac02a }
+      - { binary: ov_SC02_026, vram: 0x8014D820, name: func_8014D820, h_exact: a4d6b24dc27a8fe623ed7a7c34ff2c1764df616b }
+      - { binary: ov_SC02_027, vram: 0x8014D820, name: func_8014D820, h_exact: 58f7e37fa70c93c1c23303c2acd2f5b535eb08b7 }
+      - { binary: ov_SC02_028, vram: 0x8014D820, name: func_8014D820, h_exact: 07f81ecc5e9ca6237d82c88f10610399f58a69d6 }
+      - { binary: ov_SC02_031, vram: 0x8014D820, name: func_8014D820, h_exact: 7d69caa43c3d80054f4e554b2922c6b317e63af2 }
+      - { binary: ov_SC02_035, vram: 0x8014D820, name: func_8014D820, h_exact: 789e5574b9deabbe5399f78f62d7d2be449bdae1 }
+      - { binary: ov_SC02_037, vram: 0x8014D820, name: func_8014D820, h_exact: b77cdb466c94d8734edf717ae64e36215239dec8 }
+      - { binary: ov_SC02_039, vram: 0x8014D820, name: func_8014D820, h_exact: 0269df20fcf5762bc894590d01921146abf703b2 }
+      - { binary: ov_SC02_041, vram: 0x8014D820, name: func_8014D820, h_exact: d244db18c5f4e59efae9450c75833f1450108715 }
+      - { binary: ov_SC03_001, vram: 0x8014D820, name: func_8014D820, h_exact: 448f2aeabf2d1133b276f005102d600290fe3844 }
+      - { binary: ov_SC03_002, vram: 0x8014D820, name: func_8014D820, h_exact: 088800235aa13bee215bcd65f64566ea2987f36b }
+      - { binary: ov_SC03_003, vram: 0x8014D820, name: func_8014D820, h_exact: 4f3e1e70f3549e4a8b7faab4a10041038a2bb923 }
+      - { binary: ov_SC03_006, vram: 0x8014D820, name: func_8014D820, h_exact: 9a1910f37e6a3a061b7e7b387fb1bca605636fea }
+      - { binary: ov_SC03_007, vram: 0x8014D820, name: func_8014D820, h_exact: 917699d31dce9d00c743868ee0a12dc22c54b8a0 }
+      - { binary: ov_SC03_010, vram: 0x8014D820, name: func_8014D820, h_exact: 152e7b5ff51512029b344e5c386ed56553ce6fd1 }
+      - { binary: ov_SC03_011, vram: 0x8014D820, name: func_8014D820, h_exact: 6d42e5cfded81ac48df73f89bb9e9c0595c28abe }
+      - { binary: ov_SC03_012, vram: 0x8014D820, name: func_8014D820, h_exact: c755c638d98ea3a201eba3c4c16b689481eb9469 }
+      - { binary: ov_SC03_013, vram: 0x8014D820, name: func_8014D820, h_exact: b264d3287eb03df9f43480c250ca514155c74170 }
+      - { binary: ov_SC03_014, vram: 0x8014D820, name: func_8014D820, h_exact: 8e618d6b8a60ed599170f9261d34a394824d130e }
+      - { binary: ov_SC03_015, vram: 0x8014D820, name: func_8014D820, h_exact: 8e618d6b8a60ed599170f9261d34a394824d130e }
+      - { binary: ov_SC03_023, vram: 0x8014D820, name: func_8014D820, h_exact: 7682056a11a5499f74ca0775983ff414b6650bec }
+      - { binary: ov_SC03_024, vram: 0x8014D820, name: func_8014D820, h_exact: 290ba6cf81c948ee97c0cfdbfdd45456abbfc0f1 }
+      - { binary: ov_SC03_028, vram: 0x8014D820, name: func_8014D820, h_exact: 271ccce85604b26d3a52f57820edf96db2fab43d }
+      - { binary: ov_SC03_029, vram: 0x8014D820, name: func_8014D820, h_exact: ca55bf510b81a2284f1513369fa5a826aa2856cc }
+      - { binary: ov_SC03_030, vram: 0x8014D820, name: func_8014D820, h_exact: b4c4211ae485d20372e850121e47d8e0f2744533 }
+      - { binary: ov_SC03_031, vram: 0x8014D820, name: func_8014D820, h_exact: 3f1c545b48cb63f8d5c2ec9f64ff0bda3d34eb4a }
+      - { binary: ov_SC03_089, vram: 0x8014D820, name: func_8014D820, h_exact: 23b7ce6d18987c9405f3337d5a4d97caf4a42f60 }
+      - { binary: ov_SC03_090, vram: 0x8014D820, name: func_8014D820, h_exact: 4e383fca3119b8012f00a7692cdd2ea7c34ff77d }
+      - { binary: ov_SC03_091, vram: 0x8014D820, name: func_8014D820, h_exact: cc31e6896e9238de56d01605a1cf8d1d8c777649 }
+      - { binary: ov_SC03_092, vram: 0x8014D820, name: func_8014D820, h_exact: 5d9462f36db0d7a271f179653988920de84b3c3c }
+      - { binary: ov_SC03_093, vram: 0x8014D820, name: func_8014D820, h_exact: 96304a6aff760115319a56b7adeedba29b2d860d }
+      - { binary: ov_SC03_094, vram: 0x8014D820, name: func_8014D820, h_exact: 506dc48d97ba99367788724248c920fd6c80dbb8 }
+      - { binary: ov_SC03_095, vram: 0x8014D820, name: func_8014D820, h_exact: 902d8ecec77aef8e7e5ea3713b0855d21b2b35c4 }
+      - { binary: ov_SC03_096, vram: 0x8014D820, name: func_8014D820, h_exact: 4b5cf9c52572fa4a5505c3dab830342adb130c0f }
+      - { binary: ov_SC03_097, vram: 0x8014D820, name: func_8014D820, h_exact: 0e2b44d58f7a8f4c6bfc8dff596761f80143345b }
+      - { binary: ov_SC03_098, vram: 0x8014D820, name: func_8014D820, h_exact: a7d685948aa4101911c5efdeb080be0949c2758f }
+      - { binary: ov_SC03_099, vram: 0x8014D820, name: func_8014D820, h_exact: 79b723f670c1371521fb410491dfe365a659be14 }
+      - { binary: ov_SC03_100, vram: 0x8014D820, name: func_8014D820, h_exact: cefd3cc5b0b3af2d2ebe7d1dc684fda02306e191 }
+      - { binary: ov_SC03_101, vram: 0x8014D820, name: func_8014D820, h_exact: fbf71c4995f00e91c2f6ee6c6681527e3716b99d }
+      - { binary: ov_SC03_102, vram: 0x8014D820, name: func_8014D820, h_exact: 38b58ca762e79d87ba1c61fe41d88ae0da84862d }
+      - { binary: ov_SC03_103, vram: 0x8014D820, name: func_8014D820, h_exact: 2a59e31e51f745c7bfeb82d661fad8bb9ad18149 }
+      - { binary: ov_SC03_104, vram: 0x8014D820, name: func_8014D820, h_exact: 18c1c7b0d871249eb1e377def57c807d790c6741 }
+      - { binary: ov_SC03_105, vram: 0x8014D820, name: func_8014D820, h_exact: 1d7de25eb6395d6343d12e10a2198818a61283fa }
+      - { binary: ov_SC03_107, vram: 0x8014D820, name: func_8014D820, h_exact: 75e69840048f35f7833fde1785ca07156240df52 }
+      - { binary: ov_SC03_108, vram: 0x8014D820, name: func_8014D820, h_exact: d22cc6d139eb045d7b2f5d5265385b5cdbb1a2c3 }
+      - { binary: ov_SC03_109, vram: 0x8014D820, name: func_8014D820, h_exact: f7ae631bc76816c3432c346061aa46e4516f3d4f }
+      - { binary: ov_SC03_110, vram: 0x8014D820, name: func_8014D820, h_exact: a0746876b6a741dba77ddb1654858808bc68eb8f }
+      - { binary: ov_SC03_111, vram: 0x8014D820, name: func_8014D820, h_exact: 62d164e0d32bd3c77d3e35af101ce99dee4f1a02 }
+      - { binary: ov_SC03_112, vram: 0x8014D820, name: func_8014D820, h_exact: 41d6870763fea4f7a3e376f3e5acbedf03bf2e30 }
+      - { binary: ov_SC03_113, vram: 0x8014D820, name: func_8014D820, h_exact: 420709742ee054ee563259f4494e42ba48fc15ed }
+      - { binary: ov_SC03_114, vram: 0x8014D820, name: func_8014D820, h_exact: ad1c838f6e20ddbf92d66b88f6b51968543e82d4 }
+      - { binary: ov_SC03_115, vram: 0x8014D820, name: func_8014D820, h_exact: c91eb3bea5c99b6345300d7765d681f4ee1d5545 }
+      - { binary: ov_SC03_116, vram: 0x8014D820, name: func_8014D820, h_exact: 8a12f26b235d012bb2b88acbff26fa5363757614 }
+      - { binary: ov_SC03_117, vram: 0x8014D820, name: func_8014D820, h_exact: 5d2000f3b06de57da991d80a5fb12065632c0147 }
+      - { binary: ov_SC03_118, vram: 0x8014D820, name: func_8014D820, h_exact: cb4f4d5ef5c9cf10a983d92b9ede7c547ba464a0 }
+      - { binary: ov_SC03_119, vram: 0x8014D820, name: func_8014D820, h_exact: cb4f4d5ef5c9cf10a983d92b9ede7c547ba464a0 }
+      - { binary: ov_SC03_121, vram: 0x8014D820, name: func_8014D820, h_exact: d360bdb37037fcbb6899f6684688bae15ad21032 }
+      - { binary: ov_SC03_124, vram: 0x8014D820, name: func_8014D820, h_exact: af501e9406619719c77a61269022fdb0aeb6bbd3 }
+      - { binary: ov_SC03_125, vram: 0x8014D820, name: func_8014D820, h_exact: c333b7534d891c620b2181103dd40cf15aa8e0ec }
+      - { binary: ov_SC03_126, vram: 0x8014D820, name: func_8014D820, h_exact: ce76d0081149bb62811703cc6c638d30ff28e29a }
+      - { binary: ov_SC04_000, vram: 0x8014D820, name: func_8014D820, h_exact: 6f71ed3caa954e38c924fb80953a761aca3bcbd7 }
+      - { binary: ov_SC04_002, vram: 0x8014D820, name: func_8014D820, h_exact: 2e4b8fda0a06ef91d09d5b69e986ccd4c6000c44 }
+      - { binary: ov_SC04_003, vram: 0x8014D820, name: func_8014D820, h_exact: 4779d4655ca6ae4983d6f1caa86ed02c46eaa05c }
+      - { binary: ov_SC04_004, vram: 0x8014D820, name: func_8014D820, h_exact: e86232a6ac61f433937a159bbd59420e3961ab8e }
+      - { binary: ov_SC04_005, vram: 0x8014D820, name: func_8014D820, h_exact: 0d198b3a9ef781ed7c441012696f299925c70f8d }
+      - { binary: ov_SC04_006, vram: 0x8014D820, name: func_8014D820, h_exact: 508ab3dd024c6bf2c8b9244e2de1a2ceb088abc6 }
+      - { binary: ov_SC04_007, vram: 0x8014D820, name: func_8014D820, h_exact: 27ab8b6c38811ff68b852bcd638b54aa6e2db1d9 }
+      - { binary: ov_SC04_008, vram: 0x8014D820, name: func_8014D820, h_exact: 9ab0f3b9b77ee92baea5f4d7c3ec2f8674e4f22c }
+      - { binary: ov_SC04_009, vram: 0x8014D820, name: func_8014D820, h_exact: 363513eacf34286134bcb84e182b9e1ebe92a9c2 }
+      - { binary: ov_SC04_010, vram: 0x8014D820, name: func_8014D820, h_exact: 8ba8ea8247243be00e3509dc9696fb52275a72f7 }
+      - { binary: ov_SC04_011, vram: 0x8014D820, name: func_8014D820, h_exact: c9bdaf7da2b05f5b0a878882d6ca7438bba15e73 }
+      - { binary: ov_SC04_012, vram: 0x8014D820, name: func_8014D820, h_exact: 2bf84520796a5d1d74bfbc83caf8555bffae0b0b }
+      - { binary: ov_SC04_015, vram: 0x8014D820, name: func_8014D820, h_exact: b7495da43f1c6e38c814375d8f61b09297899931 }
+      - { binary: ov_SC04_016, vram: 0x8014D820, name: func_8014D820, h_exact: dd70b5a8f13c32f78757324f469799d053fb64f6 }
+      - { binary: ov_SC04_018, vram: 0x8014D820, name: func_8014D820, h_exact: 20eecfc40ddd6644d46f6c4a83b01c7dcf4b6ea6 }
+      - { binary: ov_SC04_019, vram: 0x8014D820, name: func_8014D820, h_exact: 20eecfc40ddd6644d46f6c4a83b01c7dcf4b6ea6 }
+      - { binary: ov_SC04_020, vram: 0x8014D820, name: func_8014D820, h_exact: d4bb4c6b1db38c085db875b4cfb5182c435f2153 }
+      - { binary: ov_SC04_021, vram: 0x8014D820, name: func_8014D820, h_exact: ce76d0081149bb62811703cc6c638d30ff28e29a }
+      - { binary: ov_SC05_000, vram: 0x8014D820, name: func_8014D820, h_exact: 80c3c75bdd5b44c3b0f6ead933bb3a28cd7ca8cb }
+      - { binary: ov_SC05_001, vram: 0x8014D820, name: func_8014D820, h_exact: 0ef11572f17849b0c89388a890749b4f00f5b9e3 }
+      - { binary: ov_SC05_002, vram: 0x8014D820, name: func_8014D820, h_exact: 77d84fc512c455d8eb0af1895475279491194c3c }
+      - { binary: ov_SC05_003, vram: 0x8014D820, name: func_8014D820, h_exact: b0786332ccdc20ef4b3592938d0b60e6baa76044 }
+      - { binary: ov_SC05_004, vram: 0x8014D820, name: func_8014D820, h_exact: 63a0a9617c270e54ba48efd7a13aebd3ec60d5bc }
+      - { binary: ov_SC05_005, vram: 0x8014D820, name: func_8014D820, h_exact: f59a49f875d6f9090a56588ce76b1bf84ebdbb1c }
+      - { binary: ov_SC05_006, vram: 0x8014D820, name: func_8014D820, h_exact: e433d7a5d73648894c2d8a27fd1bc4dc7065cc73 }
+      - { binary: ov_SC05_007, vram: 0x8014D820, name: func_8014D820, h_exact: 1579cd1256b0877bc60ec16d4632e5b6777de359 }
+      - { binary: ov_SC05_008, vram: 0x8014D820, name: func_8014D820, h_exact: 2b56d2a0a821e5c674d2c963eef7f4ea1ea3bd0f }
+      - { binary: ov_SC05_009, vram: 0x8014D820, name: func_8014D820, h_exact: 9ab0f3b9b77ee92baea5f4d7c3ec2f8674e4f22c }
+      - { binary: ov_SC05_010, vram: 0x8014D820, name: func_8014D820, h_exact: b1f9b34bf25c561216e728f4f1396d5997aeae38 }
+      - { binary: ov_SC05_011, vram: 0x8014D820, name: func_8014D820, h_exact: b0d7f5c289f04213ab95727b6ee9d01068c3dc8b }
+      - { binary: ov_SC05_017, vram: 0x8014D820, name: func_8014D820, h_exact: bd73056c52d7b8c57524bae2c2c9e4ca6d288869 }
+      - { binary: ov_SC05_018, vram: 0x8014D820, name: func_8014D820, h_exact: 1abb23233dbebec88fe661adb9410451f29531ba }
+      - { binary: ov_SC05_019, vram: 0x8014D820, name: func_8014D820, h_exact: ce76d0081149bb62811703cc6c638d30ff28e29a }
+      - { binary: ov_SC06_000, vram: 0x8014D820, name: func_8014D820, h_exact: 870a68c1b9e910fec4ec94217048463e1db55fa0 }
+      - { binary: ov_SC06_006, vram: 0x8014D820, name: func_8014D820, h_exact: c6ba037ba9ad4920faa0386d64dba8c94e0d488c }
+      - { binary: ov_SC06_008, vram: 0x8014D820, name: func_8014D820, h_exact: 1091f230d225e617194305d53bf077d1665af2c5 }
+      - { binary: ov_SC06_010, vram: 0x8014D820, name: func_8014D820, h_exact: ce7f30d161c3f3679a4958c5b8ffa58322b4dd77 }
+      - { binary: ov_SC06_011, vram: 0x8014D820, name: func_8014D820, h_exact: 03a2a34534142d52fc5c1190148bbaee973d4a0f }
+      - { binary: ov_SC06_013, vram: 0x8014D820, name: func_8014D820, h_exact: e6ad36f61c1deb24228e3d45f93926a636a807d5 }
+      - { binary: ov_SC06_014, vram: 0x8014D820, name: func_8014D820, h_exact: c444894d99687aaee9d84dd9bbbf7438949f252c }
+      - { binary: ov_SC06_015, vram: 0x8014D820, name: func_8014D820, h_exact: e8192e4fcda3a5b303ebc5624dc1d8a297115aa7 }
+      - { binary: ov_SC06_016, vram: 0x8014D820, name: func_8014D820, h_exact: f341c87c06eb5df6fed76075dfc31baf93896b3f }
+      - { binary: ov_SC06_018, vram: 0x8014D820, name: func_8014D820, h_exact: 8a446b476d1d15f143e87b75e35433f33754fa07 }
+      - { binary: ov_SC06_020, vram: 0x8014D820, name: func_8014D820, h_exact: 91c1e57d46fb0f38c7081eaa5f2768f583083182 }
+      - { binary: ov_SC06_022, vram: 0x8014D820, name: func_8014D820, h_exact: 5a8440c2d29f60afdb90757189f988d39d07e5a1 }
+      - { binary: ov_SC06_024, vram: 0x8014D820, name: func_8014D820, h_exact: 5734bd32e32472c37aeccb1d864777d0a0c46ff0 }
+      - { binary: ov_SC06_025, vram: 0x8014D820, name: func_8014D820, h_exact: 007a352526a87135752d53707ff6aff56f4476e5 }
+      - { binary: ov_SC06_027, vram: 0x8014D820, name: func_8014D820, h_exact: 185bba3692e9d82e8db82d3994eb447dc827b3d3 }
+      - { binary: ov_SC06_029, vram: 0x8014D820, name: func_8014D820, h_exact: d1ae737f84443e75a448dcaeee4ea244b2142d6d }
+      - { binary: ov_SC06_030, vram: 0x8014D820, name: func_8014D820, h_exact: 8b8ad47b0a154ed498a58711ddb1c208f1b09e87 }
+      - { binary: ov_SC06_032, vram: 0x8014D820, name: func_8014D820, h_exact: 70584efa2fb04fed0d520d374a1f82d5fa3edee2 }
+      - { binary: ov_SC06_033, vram: 0x8014D820, name: func_8014D820, h_exact: e942b093054ce5afd2c1504b075824a69a9093ad }
+      - { binary: ov_SC07_000, vram: 0x8014D820, name: func_8014D820, h_exact: 0fc44d2b3941e2ababf566074ef938916af3449f }
+      - { binary: ov_SC07_001, vram: 0x8014D820, name: func_8014D820, h_exact: ec0151abb095b856a8a09ff267740a96249d6018 }
+      - { binary: ov_SC07_002, vram: 0x8014D820, name: func_8014D820, h_exact: 34f4068d3b1cf8148fd24450e3a346c7f0f79678 }
+      - { binary: ov_SC07_006, vram: 0x8014D820, name: func_8014D820, h_exact: 1893824fcaf5b1a73b30681477a16d9d60f334cd }
+      - { binary: ov_SC07_007, vram: 0x8014D820, name: func_8014D820, h_exact: 468c37ed6daa2d701d441a48e6d39758cc004af3 }
+      - { binary: ov_SC07_008, vram: 0x8014D820, name: func_8014D820, h_exact: 9286f063cb1541d4212cb8ef82382a9a610e2b4e }
+      - { binary: ov_SC07_009, vram: 0x8014D820, name: func_8014D820, h_exact: 8ad32b2807050be09b00b2f7a6814d52913f4877 }
+      - { binary: ov_SC07_010, vram: 0x8014D820, name: func_8014D820, h_exact: 5d7d487569438fecde531f2af20e294844555900 }
+      - { binary: ov_SC07_011, vram: 0x8014D820, name: func_8014D820, h_exact: 5b5c38e03c4df3459cdce45a502a987668cbef55 }
+  - id: T_func_80128288
+    tier: h_text
+    hash: 3c57229b9db1b28673b76c5671d39e6633eda1dc
+    source: src/shared/ov/func_80128288.h
+    func: func_80128288
+    members:
+      - { binary: ov_MAIN_012, vram: 0x80128288, name: func_80128288, h_exact: d453a19966e848677a05914b2c43082664f61e35 }
+      - { binary: ov_SC01_000, vram: 0x80128288, name: func_80128288, h_exact: c41fde3ac984fc414c81522bc1c9c973c442e2f6 }
+      - { binary: ov_SC01_001, vram: 0x80128288, name: func_80128288, h_exact: 48aeab3099430490f35da55fdda3be489be89dd7 }
+      - { binary: ov_SC01_004, vram: 0x80128288, name: func_80128288, h_exact: 389cca21a574a264c37e94ed11839247952851a4 }
+      - { binary: ov_SC01_005, vram: 0x80128288, name: func_80128288, h_exact: 799c538cb7512280cbaab24512b14d7a2a26d57b }
+      - { binary: ov_SC01_006, vram: 0x80128288, name: func_80128288, h_exact: 799c538cb7512280cbaab24512b14d7a2a26d57b }
+      - { binary: ov_SC01_008, vram: 0x80128288, name: func_80128288, h_exact: c3196f4daabddc02aa36d40b1298be86dc3faf26 }
+      - { binary: ov_SC01_009, vram: 0x80128288, name: func_80128288, h_exact: a5c0cbc467516c8b541141f46db2f8790653f39e }
+      - { binary: ov_SC01_074, vram: 0x80128288, name: func_80128288, h_exact: 33a9bcf09db69e0caec97cbc9a926095674196c9 }
+      - { binary: ov_SC01_077, vram: 0x80128288, name: func_80128288, h_exact: 9dfe654d5572ae3e73ca181a777a14b3354ce26e }
+      - { binary: ov_SC01_080, vram: 0x80128288, name: func_80128288, h_exact: 8ba44c92fc4c434f603d7f03147150e488645107 }
+      - { binary: ov_SC01_084, vram: 0x80128288, name: func_80128288, h_exact: 4e3f4e3710593c8a7ebdce5fd1cfe5e9207c77b9 }
+      - { binary: ov_SC02_000, vram: 0x80128288, name: func_80128288, h_exact: 5f5bf2f4fbed84cbcae81ca0cbba33c9a34011ed }
+      - { binary: ov_SC02_003, vram: 0x80128288, name: func_80128288, h_exact: 5f5bf2f4fbed84cbcae81ca0cbba33c9a34011ed }
+      - { binary: ov_SC02_004, vram: 0x80128288, name: func_80128288, h_exact: 5bd079bfa5b0ee970442e3a6b509d0276926d059 }
+      - { binary: ov_SC02_005, vram: 0x80128288, name: func_80128288, h_exact: e41fffbff2c199958761544019d9adc170c10804 }
+      - { binary: ov_SC02_011, vram: 0x80128288, name: func_80128288, h_exact: 683afc085e1a1e5f26a1bc5e48d5442c48538263 }
+      - { binary: ov_SC02_015, vram: 0x80128288, name: func_80128288, h_exact: 09edb9916b6fa796aba63b4b2b07801513e5f41a }
+      - { binary: ov_SC02_016, vram: 0x80128288, name: func_80128288, h_exact: c4cd8296ac1017d2b8246c36e1ff2a15ee141893 }
+      - { binary: ov_SC02_017, vram: 0x80128288, name: func_80128288, h_exact: d96808588ddf0d1d9900a4d6f71e7be2f2f0162d }
+      - { binary: ov_SC02_021, vram: 0x80128288, name: func_80128288, h_exact: 9bf965fec69b9881cc4dd9b05b39c033369232f1 }
+      - { binary: ov_SC02_026, vram: 0x80128288, name: func_80128288, h_exact: cf54321f7f3e4beabc87d48a00df077464e583c8 }
+      - { binary: ov_SC02_027, vram: 0x80128288, name: func_80128288, h_exact: 980f73cd46084768008c3da6e804ca9b84b8fba0 }
+      - { binary: ov_SC02_028, vram: 0x80128288, name: func_80128288, h_exact: 09ea7264cc34c301632cdb3cf3dfd7eca9484eb5 }
+      - { binary: ov_SC02_031, vram: 0x80128288, name: func_80128288, h_exact: 905772fd5e2f4b11609d0851417878e67fd3edb4 }
+      - { binary: ov_SC02_035, vram: 0x80128288, name: func_80128288, h_exact: 448ccf5a6230e24fd1266a3395acd70af83b157d }
+      - { binary: ov_SC02_037, vram: 0x80128288, name: func_80128288, h_exact: e28b3472d6f7836c5bef6bbad1d1f6cc251196a7 }
+      - { binary: ov_SC02_039, vram: 0x80128288, name: func_80128288, h_exact: 0e0838cca0a2455c4d119da5c632d7bcd6959a9e }
+      - { binary: ov_SC02_041, vram: 0x80128288, name: func_80128288, h_exact: 68070aad4e112fa02ec521c5ff4c457edbe4ffcb }
+      - { binary: ov_SC03_001, vram: 0x80128288, name: func_80128288, h_exact: b437a69b8116a55ef05e068ebc5e9ad24edee679 }
+      - { binary: ov_SC03_002, vram: 0x80128288, name: func_80128288, h_exact: 5448f0a3acff29f02b500179db9ee312539b6715 }
+      - { binary: ov_SC03_003, vram: 0x80128288, name: func_80128288, h_exact: f1f9178c32597897ed52a87e2861798f3a328778 }
+      - { binary: ov_SC03_006, vram: 0x80128288, name: func_80128288, h_exact: 675dc88e5cb15d676d1e8b64a4fd91fef544dab8 }
+      - { binary: ov_SC03_007, vram: 0x80128288, name: func_80128288, h_exact: 3941f4d1692a55acd62a656f4bf98cba3d7d39a8 }
+      - { binary: ov_SC03_010, vram: 0x80128288, name: func_80128288, h_exact: 22974b322b26185b40b34db0f4c8355892b51f71 }
+      - { binary: ov_SC03_011, vram: 0x80128288, name: func_80128288, h_exact: b421d8fd142fd3f17bed79bcf1bdec74fcbec61a }
+      - { binary: ov_SC03_012, vram: 0x80128288, name: func_80128288, h_exact: 3475fce40d0248d10a65e6ccfb59f386c657d0de }
+      - { binary: ov_SC03_013, vram: 0x80128288, name: func_80128288, h_exact: 13bc0d0e82c931c9b6fbe7df4e0a46dd9c1f7a9a }
+      - { binary: ov_SC03_014, vram: 0x80128288, name: func_80128288, h_exact: 9b88560a4fa1260e7de6ddbb1020ba0f1febe05e }
+      - { binary: ov_SC03_015, vram: 0x80128288, name: func_80128288, h_exact: 9b88560a4fa1260e7de6ddbb1020ba0f1febe05e }
+      - { binary: ov_SC03_023, vram: 0x80128288, name: func_80128288, h_exact: 9d135218a35ab948abac6feb8168f1660bad9ac4 }
+      - { binary: ov_SC03_024, vram: 0x80128288, name: func_80128288, h_exact: 79859855eb94fa7b3b90a9c55751d243bed03c44 }
+      - { binary: ov_SC03_028, vram: 0x80128288, name: func_80128288, h_exact: 719d89a8ac6eed37627d3eebe4f6d363f006f3c0 }
+      - { binary: ov_SC03_029, vram: 0x80128288, name: func_80128288, h_exact: b5838c3d03ec018bc4767cfefa8e45cced5310a5 }
+      - { binary: ov_SC03_030, vram: 0x80128288, name: func_80128288, h_exact: 5f0a68c5ddc23472cab37cbd0f992b2d481c84d4 }
+      - { binary: ov_SC03_031, vram: 0x80128288, name: func_80128288, h_exact: 31eb5cd2ccc08d366e87644f49c3be81640bb268 }
+      - { binary: ov_SC03_089, vram: 0x80128288, name: func_80128288, h_exact: de559eaf464c0f182ca1cd9f933a414546758ace }
+      - { binary: ov_SC03_090, vram: 0x80128288, name: func_80128288, h_exact: 6448ffe52a002bc7e7442979614a71f3d86a9361 }
+      - { binary: ov_SC03_091, vram: 0x80128288, name: func_80128288, h_exact: d626a3733994aa8fd967f841de08a1f3824d68df }
+      - { binary: ov_SC03_092, vram: 0x80128288, name: func_80128288, h_exact: 764daecca6778f4f9fc55898156823390ae6aabf }
+      - { binary: ov_SC03_093, vram: 0x80128288, name: func_80128288, h_exact: 3ca8fb6c0a2cecb9e2652b908251f65c2438948f }
+      - { binary: ov_SC03_094, vram: 0x80128288, name: func_80128288, h_exact: e4384da1632ccd9ed5111a6125bf4220245b75e2 }
+      - { binary: ov_SC03_095, vram: 0x80128288, name: func_80128288, h_exact: d06e58360bb2b3e88e44b84a9cafd0fe628bc036 }
+      - { binary: ov_SC03_096, vram: 0x80128288, name: func_80128288, h_exact: 78bbb0b3a512ae74db6f4bdff32678d44a713964 }
+      - { binary: ov_SC03_097, vram: 0x80128288, name: func_80128288, h_exact: 5f0bdf5aa8db3185f926b191a1e9b47f302df641 }
+      - { binary: ov_SC03_098, vram: 0x80128288, name: func_80128288, h_exact: a9003dbba8a6b7e9e40998b315ce8b480bc3bbba }
+      - { binary: ov_SC03_099, vram: 0x80128288, name: func_80128288, h_exact: 3712b8d60986902fc19cf68fd1ab2fafb6084823 }
+      - { binary: ov_SC03_100, vram: 0x80128288, name: func_80128288, h_exact: e27b7e8008ef95e9ab9eeddf67e8e98418f418c4 }
+      - { binary: ov_SC03_101, vram: 0x80128288, name: func_80128288, h_exact: 675f566989c945b2fcafb22fffd0e695e2e01b93 }
+      - { binary: ov_SC03_102, vram: 0x80128288, name: func_80128288, h_exact: a373669a1c754d606f5bdd68d239fb7c5c7332fe }
+      - { binary: ov_SC03_103, vram: 0x80128288, name: func_80128288, h_exact: ea7c2b835963440ba3ecfd8f18040b5b98de2f61 }
+      - { binary: ov_SC03_104, vram: 0x80128288, name: func_80128288, h_exact: ac93da560e3842223e744910456eb9c9e060d9d5 }
+      - { binary: ov_SC03_105, vram: 0x80128288, name: func_80128288, h_exact: 7f48549b9c715a2ead31da138b2b02f167acaac7 }
+      - { binary: ov_SC03_107, vram: 0x80128288, name: func_80128288, h_exact: c765892c08ba1fd4e6b5c77793bd23f33e6e1d56 }
+      - { binary: ov_SC03_108, vram: 0x80128288, name: func_80128288, h_exact: d123f72dc3281d5d3661fd4a1e831996a3209517 }
+      - { binary: ov_SC03_109, vram: 0x80128288, name: func_80128288, h_exact: dc0c3e7216bcd022552ab516b933d7fab7d9bd85 }
+      - { binary: ov_SC03_110, vram: 0x80128288, name: func_80128288, h_exact: e817daf83d74dc327d8e8c08291f8e13012acc91 }
+      - { binary: ov_SC03_111, vram: 0x80128288, name: func_80128288, h_exact: 1f1231ba9f72ee7389e5fee9775443e55d5387b3 }
+      - { binary: ov_SC03_112, vram: 0x80128288, name: func_80128288, h_exact: 892e0625ee74ac619c3237bd2f0ceebaf18fa864 }
+      - { binary: ov_SC03_113, vram: 0x80128288, name: func_80128288, h_exact: 5d076ab0d59c239e45937f1ed3f352c54a80a07f }
+      - { binary: ov_SC03_114, vram: 0x80128288, name: func_80128288, h_exact: b8211573f365d3274ae2b5e2a54fcc2426ecb454 }
+      - { binary: ov_SC03_115, vram: 0x80128288, name: func_80128288, h_exact: 80e8b80415f358a3076339e598d794c4230b5d8c }
+      - { binary: ov_SC03_116, vram: 0x80128288, name: func_80128288, h_exact: 95d0b99459050454e5e54ef4a74f080431d44b17 }
+      - { binary: ov_SC03_117, vram: 0x80128288, name: func_80128288, h_exact: b33c3c311599e22e0c2871b46100f5cae0a5de4a }
+      - { binary: ov_SC03_118, vram: 0x80128288, name: func_80128288, h_exact: 3f6cf80118d9432bff84c4809bb0cb5c6a3e5f61 }
+      - { binary: ov_SC03_119, vram: 0x80128288, name: func_80128288, h_exact: 3f6cf80118d9432bff84c4809bb0cb5c6a3e5f61 }
+      - { binary: ov_SC03_121, vram: 0x80128288, name: func_80128288, h_exact: b8c7080fbca23abf91413aab1b4967ef72f4e840 }
+      - { binary: ov_SC03_124, vram: 0x80128288, name: func_80128288, h_exact: 8dcd6582a2e415ba93705cdd177c607aa8d7ecc5 }
+      - { binary: ov_SC03_125, vram: 0x80128288, name: func_80128288, h_exact: e984df9f233d23ca5be87cc2378e544f9f985217 }
+      - { binary: ov_SC03_126, vram: 0x80128288, name: func_80128288, h_exact: 804a056f4257148d24eb2ae586583be47e553d70 }
+      - { binary: ov_SC04_000, vram: 0x80128288, name: func_80128288, h_exact: f613c99b7c338a7e2da7d04c999fedbf318c922c }
+      - { binary: ov_SC04_002, vram: 0x80128288, name: func_80128288, h_exact: 4465e94a65bd7fcfc68daab8dfec5f2d4acf2300 }
+      - { binary: ov_SC04_003, vram: 0x80128288, name: func_80128288, h_exact: 9fe309d6cfeb054e2270435a47b0da7bebe1874e }
+      - { binary: ov_SC04_004, vram: 0x80128288, name: func_80128288, h_exact: 84db733fc99625b6e7f5b3a069aff1c1e0edb9c4 }
+      - { binary: ov_SC04_005, vram: 0x80128288, name: func_80128288, h_exact: 877e8aee31383b7779aecdb901f5189fa5e593e2 }
+      - { binary: ov_SC04_006, vram: 0x80128288, name: func_80128288, h_exact: f52f64dce294c01a468451df76e7850c3bb0f9be }
+      - { binary: ov_SC04_007, vram: 0x80128288, name: func_80128288, h_exact: aa53062500b068d56811a5f02d014cfb496ca8e4 }
+      - { binary: ov_SC04_008, vram: 0x80128288, name: func_80128288, h_exact: 74f3f7d7923d64026a9dece0c2941f599a10e700 }
+      - { binary: ov_SC04_009, vram: 0x80128288, name: func_80128288, h_exact: a057ed1878e71107e9f9fe40247785df90057357 }
+      - { binary: ov_SC04_010, vram: 0x80128288, name: func_80128288, h_exact: 779161145b8236ae0609cad3f1d46a3e7d87e8d6 }
+      - { binary: ov_SC04_011, vram: 0x80128288, name: func_80128288, h_exact: c7d5ed0692c429234461a186a5d3b2387084bb22 }
+      - { binary: ov_SC04_012, vram: 0x80128288, name: func_80128288, h_exact: 2441223819608658d56e38ac3313a722fe5b752d }
+      - { binary: ov_SC04_015, vram: 0x80128288, name: func_80128288, h_exact: e3c8f84dc287153458b2787763f4852c952fa3ec }
+      - { binary: ov_SC04_016, vram: 0x80128288, name: func_80128288, h_exact: 626b82293835d96b30a3751fb717f72b56f03037 }
+      - { binary: ov_SC04_018, vram: 0x80128288, name: func_80128288, h_exact: 218c0d800861f83d278b04771cd900c92b456e03 }
+      - { binary: ov_SC04_019, vram: 0x80128288, name: func_80128288, h_exact: 218c0d800861f83d278b04771cd900c92b456e03 }
+      - { binary: ov_SC04_020, vram: 0x80128288, name: func_80128288, h_exact: 92bd799df9ce0f877739af805b5e279d650a916d }
+      - { binary: ov_SC04_021, vram: 0x80128288, name: func_80128288, h_exact: 804a056f4257148d24eb2ae586583be47e553d70 }
+      - { binary: ov_SC05_000, vram: 0x80128288, name: func_80128288, h_exact: ef0911bf4c547cc919a8b1b663dc4b4cf3a5998b }
+      - { binary: ov_SC05_001, vram: 0x80128288, name: func_80128288, h_exact: a487d7deb33f00508238a39334b895bb49015336 }
+      - { binary: ov_SC05_002, vram: 0x80128288, name: func_80128288, h_exact: 367b2d97e883c01d32b630e803dd073f66af43a9 }
+      - { binary: ov_SC05_003, vram: 0x80128288, name: func_80128288, h_exact: ec88448e938e0f3e761ab4d1b336659b1662ce59 }
+      - { binary: ov_SC05_004, vram: 0x80128288, name: func_80128288, h_exact: 0f531ecba8c2ce4e12b5d60200446adfa2257b92 }
+      - { binary: ov_SC05_005, vram: 0x80128288, name: func_80128288, h_exact: bbcc6f2272af923bb97ad83200f3c902b5c00b6b }
+      - { binary: ov_SC05_006, vram: 0x80128288, name: func_80128288, h_exact: ed2bba3d48bb16bcf735ad9dc565b0d99c2cb897 }
+      - { binary: ov_SC05_007, vram: 0x80128288, name: func_80128288, h_exact: 60e9905dc3bf6da1ee87a16403711b4ef863b78f }
+      - { binary: ov_SC05_008, vram: 0x80128288, name: func_80128288, h_exact: 6af94016d4722224489f1babd8749a0abec6d497 }
+      - { binary: ov_SC05_009, vram: 0x80128288, name: func_80128288, h_exact: 74f3f7d7923d64026a9dece0c2941f599a10e700 }
+      - { binary: ov_SC05_010, vram: 0x80128288, name: func_80128288, h_exact: e35e7642aeb4b2a6dfc9fd1e80e8e3e13785cac0 }
+      - { binary: ov_SC05_011, vram: 0x80128288, name: func_80128288, h_exact: 04f8ce663a2be1621176ef5d630f89e31fb212bc }
+      - { binary: ov_SC05_017, vram: 0x80128288, name: func_80128288, h_exact: 18bf5871a8f6fb5505f49e877cd152c082cbf8cc }
+      - { binary: ov_SC05_018, vram: 0x80128288, name: func_80128288, h_exact: c7304ce2ac99656ace55522d08a307f24b69b87d }
+      - { binary: ov_SC05_019, vram: 0x80128288, name: func_80128288, h_exact: 804a056f4257148d24eb2ae586583be47e553d70 }
+      - { binary: ov_SC06_000, vram: 0x80128288, name: func_80128288, h_exact: e9cb4b835b827934936723ac9f9562c4f0cb7630 }
+      - { binary: ov_SC06_006, vram: 0x80128288, name: func_80128288, h_exact: e71bc9868c3f4f558094cda7468f0c0c58ca4565 }
+      - { binary: ov_SC06_008, vram: 0x80128288, name: func_80128288, h_exact: 437d19dd1140398396d9c44a31ee2c55437f78d7 }
+      - { binary: ov_SC06_010, vram: 0x80128288, name: func_80128288, h_exact: 32d6e38be09d0a7b4d7688dc40c4bf79f5405c7e }
+      - { binary: ov_SC06_011, vram: 0x80128288, name: func_80128288, h_exact: b5d5a8bac7cf8b06634fe2c43a1f323a6b6c88b9 }
+      - { binary: ov_SC06_013, vram: 0x80128288, name: func_80128288, h_exact: b141d9aef4bbc4040fcc15a5be627d81befa0d38 }
+      - { binary: ov_SC06_014, vram: 0x80128288, name: func_80128288, h_exact: 93ec8cc40b276a58e40ab5a34a2de042fa6cc410 }
+      - { binary: ov_SC06_015, vram: 0x80128288, name: func_80128288, h_exact: 67caafaf614cc5216dbd0c3455e9d0c4f56ae7e8 }
+      - { binary: ov_SC06_016, vram: 0x80128288, name: func_80128288, h_exact: cd761338ba176c9a7f87ea4deb3436028b039080 }
+      - { binary: ov_SC06_018, vram: 0x80128288, name: func_80128288, h_exact: 07ff01feb8f996623df011c4a805e536fde4b365 }
+      - { binary: ov_SC06_020, vram: 0x80128288, name: func_80128288, h_exact: 003caaa78af30c02901ad74420fdd692bc89796b }
+      - { binary: ov_SC06_022, vram: 0x80128288, name: func_80128288, h_exact: 5aca97a11435d3ebe36fffd22df72ba794b433c1 }
+      - { binary: ov_SC06_024, vram: 0x80128288, name: func_80128288, h_exact: 06aa15d3d8cf7800e4ef15baf11436c357d1893d }
+      - { binary: ov_SC06_025, vram: 0x80128288, name: func_80128288, h_exact: 4042ec53c26e5f5304e8633bb8e98e648677bd1c }
+      - { binary: ov_SC06_027, vram: 0x80128288, name: func_80128288, h_exact: 8fbbef8d22ba202f8fcece9bb309c1f5933d9e01 }
+      - { binary: ov_SC06_029, vram: 0x80128288, name: func_80128288, h_exact: 242a99198c6b556426aba541fc4e753e6b15f2b8 }
+      - { binary: ov_SC06_030, vram: 0x80128288, name: func_80128288, h_exact: 8d86268f7995424528279de9f6393ad4aae0fd92 }
+      - { binary: ov_SC06_032, vram: 0x80128288, name: func_80128288, h_exact: 9bc4a83f43c889b1f760521868920b57704c77ae }
+      - { binary: ov_SC06_033, vram: 0x80128288, name: func_80128288, h_exact: a694d4582827f8f5632bced5a3e97080812ac680 }
+      - { binary: ov_SC07_000, vram: 0x80128288, name: func_80128288, h_exact: 31fda1d1447e25879ef59d325f56aadecec21f2b }
+      - { binary: ov_SC07_001, vram: 0x80128288, name: func_80128288, h_exact: 503ff77c44273261d9f883b883849f492fc27ae9 }
+      - { binary: ov_SC07_002, vram: 0x80128288, name: func_80128288, h_exact: 2a8f9afe1edada4d983c2f517ee602fc60dc6f90 }
+      - { binary: ov_SC07_006, vram: 0x80128288, name: func_80128288, h_exact: 9fbaabe8de450511736853edb65c0f95057d6ad9 }
+      - { binary: ov_SC07_007, vram: 0x80128288, name: func_80128288, h_exact: 46bbf94b26e69f97a54a840381df372a23a0518b }
+      - { binary: ov_SC07_008, vram: 0x80128288, name: func_80128288, h_exact: 6fe35c5ac151f5cd98412ab496cd08a9e2c81973 }
+      - { binary: ov_SC07_009, vram: 0x80128288, name: func_80128288, h_exact: ee3914642a1f78c73861d299a99f865f691305a2 }
+      - { binary: ov_SC07_010, vram: 0x80128288, name: func_80128288, h_exact: 278b1f4f470c38d4fa5490446f9fc64199cbcf78 }
+      - { binary: ov_SC07_011, vram: 0x80128288, name: func_80128288, h_exact: 2494d1357b6221cc701f59daae04432abc8ee19e }
+  - id: T_func_80166994
+    tier: h_text
+    hash: 101a8b9faeb5ac57aea94291637b37d1ff18c4f8
+    source: src/shared/ov/func_80166994.h
+    func: func_80166994
+    members:
+      - { binary: ov_MAIN_012, vram: 0x80166994, name: func_80166994, h_exact: 8d051362e66d7cb3a274da20e5de199ebbc47cbd }
+      - { binary: ov_SC01_000, vram: 0x80166994, name: func_80166994, h_exact: 9edaf8011dedfc88d2c5f9adefccf9f77079e25e }
+      - { binary: ov_SC01_001, vram: 0x80166994, name: func_80166994, h_exact: c0b291bcc7394143b3ad53873947432c14acd7b0 }
+      - { binary: ov_SC01_004, vram: 0x80166994, name: func_80166994, h_exact: 827f4d02905438a423d2c3f0f079589001c4e800 }
+      - { binary: ov_SC01_005, vram: 0x80166994, name: func_80166994, h_exact: 0d7829bf50e18af1a6babb2d8a87a2520490ec36 }
+      - { binary: ov_SC01_006, vram: 0x80166994, name: func_80166994, h_exact: 0d7829bf50e18af1a6babb2d8a87a2520490ec36 }
+      - { binary: ov_SC01_008, vram: 0x80166994, name: func_80166994, h_exact: 0e3030e26650ca372bc25f2a041d3a2f72661234 }
+      - { binary: ov_SC01_009, vram: 0x80166994, name: func_80166994, h_exact: c301039e5694a4125d422d4cc5c8742d9fa8c1d4 }
+      - { binary: ov_SC01_074, vram: 0x80166994, name: func_80166994, h_exact: 391acad00694ccacb01c586e7a26128a2c7e4e49 }
+      - { binary: ov_SC01_077, vram: 0x80166994, name: func_80166994, h_exact: e5bd7fae1892982b990497fab2bafede5966ca51 }
+      - { binary: ov_SC01_080, vram: 0x80166994, name: func_80166994, h_exact: a1a0ede37df73b02030428262f0d9281ed0efa25 }
+      - { binary: ov_SC01_084, vram: 0x80166994, name: func_80166994, h_exact: 72aaa6bdbaaaa96796511bfc3ae726abee2dc6e9 }
+      - { binary: ov_SC02_000, vram: 0x80166994, name: func_80166994, h_exact: 50133f31ade74929f2042ba46db0a9fe1ca9a33f }
+      - { binary: ov_SC02_003, vram: 0x80166994, name: func_80166994, h_exact: 50133f31ade74929f2042ba46db0a9fe1ca9a33f }
+      - { binary: ov_SC02_004, vram: 0x80166994, name: func_80166994, h_exact: 6f1d01f51a554c0315c2f363362f248dcbe8f140 }
+      - { binary: ov_SC02_005, vram: 0x80166994, name: func_80166994, h_exact: 0a95555fa30248766643f79bafe9379fc16082bc }
+      - { binary: ov_SC02_011, vram: 0x80166994, name: func_80166994, h_exact: 79776ea3940c5d16e72893c4e81f619bc12c527e }
+      - { binary: ov_SC02_015, vram: 0x80166994, name: func_80166994, h_exact: 401733b9de8054be221742e42c5e4ff3e346325d }
+      - { binary: ov_SC02_016, vram: 0x80166994, name: func_80166994, h_exact: ccdc99d683c096a31b48b96724625507d3969123 }
+      - { binary: ov_SC02_017, vram: 0x80166994, name: func_80166994, h_exact: e14d8af72edc07082af0e7c95ab12ff5eb13810f }
+      - { binary: ov_SC02_021, vram: 0x80166994, name: func_80166994, h_exact: 309606be7acf9592cd4b72db32ebdb811df27c6f }
+      - { binary: ov_SC02_026, vram: 0x80166994, name: func_80166994, h_exact: 47af706c49b11a9325a0bfd2e5de764f4db75e5f }
+      - { binary: ov_SC02_027, vram: 0x80166994, name: func_80166994, h_exact: d4b9f8e21a299689c5cabebdad146abb5c771bf0 }
+      - { binary: ov_SC02_028, vram: 0x80166994, name: func_80166994, h_exact: c6824e614a8d5275b8a894537cbdb2dd479225e4 }
+      - { binary: ov_SC02_031, vram: 0x80166994, name: func_80166994, h_exact: bf3ee77a696329a447c6d1801de60519b71a1e5c }
+      - { binary: ov_SC02_035, vram: 0x80166994, name: func_80166994, h_exact: b83ebfaeb2de1c16c817627c5598cc0b6742979a }
+      - { binary: ov_SC02_037, vram: 0x80166994, name: func_80166994, h_exact: dbcca9c795acfacf2f4a71dab785fedfbdd2cd57 }
+      - { binary: ov_SC02_039, vram: 0x80166994, name: func_80166994, h_exact: 32bd0030ee1376515d11bf3e6ccf4dee762c83d0 }
+      - { binary: ov_SC02_041, vram: 0x80166994, name: func_80166994, h_exact: 28d443d6d47cb7e5b79d3df4ba7538ef16c30c04 }
+      - { binary: ov_SC03_001, vram: 0x80166994, name: func_80166994, h_exact: cd08c03785a3db9e465d2278364d0ef013d3f1e4 }
+      - { binary: ov_SC03_002, vram: 0x80166994, name: func_80166994, h_exact: 09f600e1458abcceab1ff5cf44b96dd52632a168 }
+      - { binary: ov_SC03_003, vram: 0x80166994, name: func_80166994, h_exact: 70a8928b68f74125c78b19849cc42fc0b399b4e6 }
+      - { binary: ov_SC03_006, vram: 0x80166994, name: func_80166994, h_exact: 0a281a77999eed74ef022b442692f19d6eb4c325 }
+      - { binary: ov_SC03_007, vram: 0x80166994, name: func_80166994, h_exact: 99f7644c61d4870795bf972058483e4a8c07960c }
+      - { binary: ov_SC03_010, vram: 0x80166994, name: func_80166994, h_exact: 40011c926e15470d4a385ead54ebb39d3646db52 }
+      - { binary: ov_SC03_011, vram: 0x80166994, name: func_80166994, h_exact: 9a268530a4cea1b98b3f4dba395f8cb38f3a95e6 }
+      - { binary: ov_SC03_012, vram: 0x80166994, name: func_80166994, h_exact: c137d7c74f97f296d88d1f560e70468d4160bf51 }
+      - { binary: ov_SC03_013, vram: 0x80166994, name: func_80166994, h_exact: b134e947651fe1e2c1421fb042e6b50c01acafb4 }
+      - { binary: ov_SC03_014, vram: 0x80166994, name: func_80166994, h_exact: aa5e7e4be3b83b900a3b4c9c6e46eb9a78674c2e }
+      - { binary: ov_SC03_015, vram: 0x80166994, name: func_80166994, h_exact: aa5e7e4be3b83b900a3b4c9c6e46eb9a78674c2e }
+      - { binary: ov_SC03_023, vram: 0x80166994, name: func_80166994, h_exact: 33ee3112a992fe664034f6ffac1c5000a37b6928 }
+      - { binary: ov_SC03_024, vram: 0x80166994, name: func_80166994, h_exact: 2e15680456c6fbc0cde4dd5789bf45d9a726f367 }
+      - { binary: ov_SC03_028, vram: 0x80166994, name: func_80166994, h_exact: ab59ac2bb0227febde53ea73cda8d6ea2af77a09 }
+      - { binary: ov_SC03_029, vram: 0x80166994, name: func_80166994, h_exact: 57e032b0229f66c6e44acf6885a23eb4f434966a }
+      - { binary: ov_SC03_030, vram: 0x80166994, name: func_80166994, h_exact: d3b7ffcbd49709414e46a3c156c8f7451a2e5c8f }
+      - { binary: ov_SC03_031, vram: 0x80166994, name: func_80166994, h_exact: 372f844c4868744ae3fd4206d57cc229ac5f88e8 }
+      - { binary: ov_SC03_089, vram: 0x80166994, name: func_80166994, h_exact: 174c41b20e430f3f361b3777267124014e801978 }
+      - { binary: ov_SC03_090, vram: 0x80166994, name: func_80166994, h_exact: 30279c9281c5f46564926945a706d0b6cdebb87b }
+      - { binary: ov_SC03_091, vram: 0x80166994, name: func_80166994, h_exact: c026b33c87b2dbc63633744af8d95400de8aac50 }
+      - { binary: ov_SC03_092, vram: 0x80166994, name: func_80166994, h_exact: d740cdb57ad46cb28ba5318ac68aad8103f158f1 }
+      - { binary: ov_SC03_093, vram: 0x80166994, name: func_80166994, h_exact: b8fc96a4e15b7e433cd41de8b83152685e82eb94 }
+      - { binary: ov_SC03_094, vram: 0x80166994, name: func_80166994, h_exact: 821e3d78b3c8e3b5910d3e892117f2c265f16d64 }
+      - { binary: ov_SC03_095, vram: 0x80166994, name: func_80166994, h_exact: 0c9ab1c48b76475b8064b88a1a0661c56495f654 }
+      - { binary: ov_SC03_096, vram: 0x80166994, name: func_80166994, h_exact: e3cd637f571646eddfa9e5313b59924ac13f9392 }
+      - { binary: ov_SC03_097, vram: 0x80166994, name: func_80166994, h_exact: a00b9080e1187b39965d44b79c938fa5ffa5d87c }
+      - { binary: ov_SC03_098, vram: 0x80166994, name: func_80166994, h_exact: 5609ed6f44ab49389a1f09693d0ce91c456906d0 }
+      - { binary: ov_SC03_099, vram: 0x80166994, name: func_80166994, h_exact: a65912f365d7d969a2242fdc9ff7559b193d42bf }
+      - { binary: ov_SC03_100, vram: 0x80166994, name: func_80166994, h_exact: df859f82726267758e2ba925a0ce258004a20e56 }
+      - { binary: ov_SC03_101, vram: 0x80166994, name: func_80166994, h_exact: faa52a7db99b663973abf96c30d316164b7bbe55 }
+      - { binary: ov_SC03_102, vram: 0x80166994, name: func_80166994, h_exact: 808a696bdbb649d4773086acac341365913a8f1b }
+      - { binary: ov_SC03_103, vram: 0x80166994, name: func_80166994, h_exact: 46bf3199624fb4fef4b593359a3278796958f3fa }
+      - { binary: ov_SC03_104, vram: 0x80166994, name: func_80166994, h_exact: 35e3139542bf19d559874457d9f3f739269990c0 }
+      - { binary: ov_SC03_105, vram: 0x80166994, name: func_80166994, h_exact: c41be5f048f363861bb7c97868e0bdafdd081fc7 }
+      - { binary: ov_SC03_107, vram: 0x80166994, name: func_80166994, h_exact: 0f81cd311298b5e23e85fbc77151a4e50687de81 }
+      - { binary: ov_SC03_108, vram: 0x80166994, name: func_80166994, h_exact: 7f531928eeeb907c1561176a000309be0e813cd4 }
+      - { binary: ov_SC03_109, vram: 0x80166994, name: func_80166994, h_exact: d51fcc40d7547c8b5766752451f83912ca22ba63 }
+      - { binary: ov_SC03_110, vram: 0x80166994, name: func_80166994, h_exact: fd1e5b9441ec8a90c9ee7c477a6c11c21222fa97 }
+      - { binary: ov_SC03_111, vram: 0x80166994, name: func_80166994, h_exact: d9e05eb31c73799c9b5eb9c7e9761fe5e805df25 }
+      - { binary: ov_SC03_112, vram: 0x80166994, name: func_80166994, h_exact: a4ed0dbc68120586e4653078033201f6a4d6188c }
+      - { binary: ov_SC03_113, vram: 0x80166994, name: func_80166994, h_exact: f70a68d0205018d79697732a0aad9ca7af0d72b5 }
+      - { binary: ov_SC03_114, vram: 0x80166994, name: func_80166994, h_exact: bb8f78ff9736e45118b8df6c7fbd5a479a1512d5 }
+      - { binary: ov_SC03_115, vram: 0x80166994, name: func_80166994, h_exact: 3af05287d59a194c58af48098d3c099ce340e6b6 }
+      - { binary: ov_SC03_116, vram: 0x80166994, name: func_80166994, h_exact: 0c149fb7c45eaa74e5af2d70c1f6122d549e4506 }
+      - { binary: ov_SC03_117, vram: 0x80166994, name: func_80166994, h_exact: 20be2d9dcd9a3e7cfd619e6cd9804bd65ed570c3 }
+      - { binary: ov_SC03_118, vram: 0x80166994, name: func_80166994, h_exact: 3dc9b9a18a8998730f92cdf339b6b5d69ea236aa }
+      - { binary: ov_SC03_119, vram: 0x80166994, name: func_80166994, h_exact: 3dc9b9a18a8998730f92cdf339b6b5d69ea236aa }
+      - { binary: ov_SC03_121, vram: 0x80166994, name: func_80166994, h_exact: 0a6421197665b8042e639750ddbe9491ccaccbd6 }
+      - { binary: ov_SC03_124, vram: 0x80166994, name: func_80166994, h_exact: dbdc79a3c8bdc5ba689aa9e4610f2965e8e3692a }
+      - { binary: ov_SC03_125, vram: 0x80166994, name: func_80166994, h_exact: 3933f9338e349c085739a536283efe92a2c379ab }
+      - { binary: ov_SC03_126, vram: 0x80166994, name: func_80166994, h_exact: f9f79a43c5329507173debdfad74d678077671f1 }
+      - { binary: ov_SC04_000, vram: 0x80166994, name: func_80166994, h_exact: b50b0ede3ad7b8a09dde598d78d959ea5f49e042 }
+      - { binary: ov_SC04_002, vram: 0x80166994, name: func_80166994, h_exact: b122a56a52913971de0962c316ddd53dcfb0c441 }
+      - { binary: ov_SC04_003, vram: 0x80166994, name: func_80166994, h_exact: 2475e4045c4d2552f6032cc5385ae57e3b453f39 }
+      - { binary: ov_SC04_004, vram: 0x80166994, name: func_80166994, h_exact: 301c2747cca0cde012c7efd340f5585ea3b28365 }
+      - { binary: ov_SC04_005, vram: 0x80166994, name: func_80166994, h_exact: 2a39428695b96f933c7c241dbf817b77853dd090 }
+      - { binary: ov_SC04_006, vram: 0x80166994, name: func_80166994, h_exact: 928d006720768a353b805ed598a66afb170ab3f7 }
+      - { binary: ov_SC04_007, vram: 0x80166994, name: func_80166994, h_exact: 0a3733eaa15c20aeba86d993d8f49d8fb44bde99 }
+      - { binary: ov_SC04_008, vram: 0x80166994, name: func_80166994, h_exact: c88152e2ff384a0589772f7499a6a854d8f144e4 }
+      - { binary: ov_SC04_009, vram: 0x80166994, name: func_80166994, h_exact: a050c4c9ba1370ce6e6dbc42c8275efdff6dc174 }
+      - { binary: ov_SC04_010, vram: 0x80166994, name: func_80166994, h_exact: fc756da8b6db4ad7f207f6c094644ce72b0d4cd4 }
+      - { binary: ov_SC04_011, vram: 0x80166994, name: func_80166994, h_exact: bbd4bb4ac0e658937094b74cf1afc126703f65ca }
+      - { binary: ov_SC04_012, vram: 0x80166994, name: func_80166994, h_exact: 2d9a418d1fa9b41fd62133842417355b51d2ec0e }
+      - { binary: ov_SC04_015, vram: 0x80166994, name: func_80166994, h_exact: d062e6fe5053fa3562cac3752ebe262baefca859 }
+      - { binary: ov_SC04_016, vram: 0x80166994, name: func_80166994, h_exact: ddd4aa5fbb9057ec3310e315d2a90a5e584700c6 }
+      - { binary: ov_SC04_018, vram: 0x80166994, name: func_80166994, h_exact: c4cf3fd320c3a6eb2606763981cf4c94b061294a }
+      - { binary: ov_SC04_019, vram: 0x80166994, name: func_80166994, h_exact: c4cf3fd320c3a6eb2606763981cf4c94b061294a }
+      - { binary: ov_SC04_020, vram: 0x80166994, name: func_80166994, h_exact: 26344ab198733358aacf5251daa7edb3df4b6709 }
+      - { binary: ov_SC04_021, vram: 0x80166994, name: func_80166994, h_exact: f9f79a43c5329507173debdfad74d678077671f1 }
+      - { binary: ov_SC05_000, vram: 0x80166994, name: func_80166994, h_exact: 439675ffb73d5447dff1d95e4fadb0fab6101b97 }
+      - { binary: ov_SC05_001, vram: 0x80166994, name: func_80166994, h_exact: bd1c8557811bd6abfb6b4e41506af4be59f2c530 }
+      - { binary: ov_SC05_002, vram: 0x80166994, name: func_80166994, h_exact: 509334b2e24a405345c1c019e658f9cb459793a1 }
+      - { binary: ov_SC05_003, vram: 0x80166994, name: func_80166994, h_exact: 140af8c334ac72be61a1dc0adc150d7844155762 }
+      - { binary: ov_SC05_004, vram: 0x80166994, name: func_80166994, h_exact: 87f452b0732cf2aba5af8453f01558839d3bc1c8 }
+      - { binary: ov_SC05_005, vram: 0x80166994, name: func_80166994, h_exact: 0b0d2c5cf704e7ef880ba12327e86127df6be897 }
+      - { binary: ov_SC05_006, vram: 0x80166994, name: func_80166994, h_exact: 290236cd20ef0e9941c1e8611d325fbe49b3def9 }
+      - { binary: ov_SC05_007, vram: 0x80166994, name: func_80166994, h_exact: 2a41cd9b2788fab524849b0092488244c431c7ff }
+      - { binary: ov_SC05_008, vram: 0x80166994, name: func_80166994, h_exact: 27500fa595464bd94ec8751dc6cba94decdaee45 }
+      - { binary: ov_SC05_009, vram: 0x80166994, name: func_80166994, h_exact: 27359619469d1ee7e2dfa28d17bd6d50026a80f2 }
+      - { binary: ov_SC05_010, vram: 0x80166994, name: func_80166994, h_exact: 1a0f2297b2567118235e268e3bd090e59db0c4c4 }
+      - { binary: ov_SC05_011, vram: 0x80166994, name: func_80166994, h_exact: 76ff00e6ff56ade8fe09b358e78d0434fc177788 }
+      - { binary: ov_SC05_017, vram: 0x80166994, name: func_80166994, h_exact: 82ebffe0e7d6a435706de936ebf65d53af21cd8a }
+      - { binary: ov_SC05_018, vram: 0x80166994, name: func_80166994, h_exact: 991db9df00d16e04e04fbdcab589e3303c26c770 }
+      - { binary: ov_SC05_019, vram: 0x80166994, name: func_80166994, h_exact: f9f79a43c5329507173debdfad74d678077671f1 }
+      - { binary: ov_SC06_000, vram: 0x80166994, name: func_80166994, h_exact: 7fed5afe89a3ddadc356332f83a43068f746f6ea }
+      - { binary: ov_SC06_006, vram: 0x80166994, name: func_80166994, h_exact: fecada890a96833489315c55ddfca3bdf153721c }
+      - { binary: ov_SC06_008, vram: 0x80166994, name: func_80166994, h_exact: c08e9b87c6a78b5b41ddcc609eef7c6a79a35ecc }
+      - { binary: ov_SC06_010, vram: 0x80166994, name: func_80166994, h_exact: a96bf141ade31e1335b4dc081ae565eb3e8e35b2 }
+      - { binary: ov_SC06_011, vram: 0x80166994, name: func_80166994, h_exact: 67723f8f465ab62412e4debdb0258597d1a459af }
+      - { binary: ov_SC06_013, vram: 0x80166994, name: func_80166994, h_exact: 7eff9f647283991112fbe90643e3b45a2e5dbd96 }
+      - { binary: ov_SC06_014, vram: 0x80166994, name: func_80166994, h_exact: f43128c341e8431da4b5c507b82475ca8e45ff09 }
+      - { binary: ov_SC06_015, vram: 0x80166994, name: func_80166994, h_exact: c37fc677bebe397a8490b2bc22b4ceff9751d8bd }
+      - { binary: ov_SC06_016, vram: 0x80166994, name: func_80166994, h_exact: 611ea1bf98eb9d6df302a48eef528c1dd43e6c1d }
+      - { binary: ov_SC06_018, vram: 0x80166994, name: func_80166994, h_exact: bdcc4a015af153f3efda8455b27d653c76336619 }
+      - { binary: ov_SC06_020, vram: 0x80166994, name: func_80166994, h_exact: f32418d81d30c9cf9d08a6033924135db2c275e2 }
+      - { binary: ov_SC06_022, vram: 0x80166994, name: func_80166994, h_exact: 5a224ca998a0ef6644f6eab8545137d2416eee62 }
+      - { binary: ov_SC06_024, vram: 0x80166994, name: func_80166994, h_exact: d555beb2568ef0122484582ebc67188650f5f117 }
+      - { binary: ov_SC06_025, vram: 0x80166994, name: func_80166994, h_exact: a6259617138db4be09b790fcda0db7e88eb06805 }
+      - { binary: ov_SC06_027, vram: 0x80166994, name: func_80166994, h_exact: efbbdca872b138cb29004bbddb7a41d900c99d7e }
+      - { binary: ov_SC06_029, vram: 0x80166994, name: func_80166994, h_exact: 390e1aa64f8ece4ea6593384ff37c6b90b5b5599 }
+      - { binary: ov_SC06_030, vram: 0x80166994, name: func_80166994, h_exact: 60dcbd2c57028803947482b1350898cbd5a80325 }
+      - { binary: ov_SC06_032, vram: 0x80166994, name: func_80166994, h_exact: 0d35105998ca08910d9d5ae66b47b3f038475b19 }
+      - { binary: ov_SC06_033, vram: 0x80166994, name: func_80166994, h_exact: 82788363ffb9cb22db2eee0188fc7a6869872b2d }
+      - { binary: ov_SC07_000, vram: 0x80166994, name: func_80166994, h_exact: 4a420ab8695829d96878b5341d0dbebf8b655828 }
+      - { binary: ov_SC07_001, vram: 0x80166994, name: func_80166994, h_exact: 98db33f9d7c9721997a01a1a27477c624a5ceb87 }
+      - { binary: ov_SC07_002, vram: 0x80166994, name: func_80166994, h_exact: 58815f92482641de7d82dda419ff96d4da9da371 }
+      - { binary: ov_SC07_006, vram: 0x80166994, name: func_80166994, h_exact: 14d691fc383fcc810839f49b3c8f858af771da9d }
+      - { binary: ov_SC07_007, vram: 0x80166994, name: func_80166994, h_exact: e8e2900f004b127bf5700b7d40045a428c4bacc6 }
+      - { binary: ov_SC07_008, vram: 0x80166994, name: func_80166994, h_exact: 22729e11a577e34db898782fc5aa5fb723cc3da0 }
+      - { binary: ov_SC07_009, vram: 0x80166994, name: func_80166994, h_exact: 099aac3729b5e8bc70dbedf82f930b3ebc8d2479 }
+      - { binary: ov_SC07_010, vram: 0x80166994, name: func_80166994, h_exact: 4abd2b6317b02b8dc8bf0c4c53bc14ad96cdb79a }
+      - { binary: ov_SC07_011, vram: 0x80166994, name: func_80166994, h_exact: 866aa584485e583445b242a2d4ec12fe83a75f44 }
+  - id: T_func_80135888
+    tier: h_text
+    hash: 988adbd39ea03adeb3935d7182a6f6c3a9e820f1
+    source: src/shared/ov/func_80135888.h
+    func: func_80135888
+    members:
+      - { binary: ov_MAIN_012, vram: 0x80135888, name: func_80135888, h_exact: 7c0a02a42990a61ee9ad6a66732eac5e5f438797 }
+      - { binary: ov_SC01_000, vram: 0x80135888, name: func_80135888, h_exact: 293693446e0d1576389dbeeadaf4793cde607ef7 }
+      - { binary: ov_SC01_001, vram: 0x80135888, name: func_80135888, h_exact: 4e99af97ca0d006e45ee66512e11dd8dee6876b5 }
+      - { binary: ov_SC01_004, vram: 0x80135888, name: func_80135888, h_exact: bce83f71b25a84ba7a006f71a2b9f0b2c7ac6dd5 }
+      - { binary: ov_SC01_005, vram: 0x80135888, name: func_80135888, h_exact: 150abc5c778f495eabe75816c2c6c50138ef65ac }
+      - { binary: ov_SC01_006, vram: 0x80135888, name: func_80135888, h_exact: 150abc5c778f495eabe75816c2c6c50138ef65ac }
+      - { binary: ov_SC01_008, vram: 0x80135888, name: func_80135888, h_exact: 76521f493d864ac2b8b245dbbbc34b5c22487ed1 }
+      - { binary: ov_SC01_009, vram: 0x80135888, name: func_80135888, h_exact: 07b433a2e3edfc9304ecfccbd5de3be521bc4748 }
+      - { binary: ov_SC01_074, vram: 0x80135888, name: func_80135888, h_exact: 0ed747fb9bde343e31f81cabfeee3c2a51b717fc }
+      - { binary: ov_SC01_077, vram: 0x80135888, name: func_80135888, h_exact: 39b8fdc72ada4a70036ee85bb4096d06ebc2641c }
+      - { binary: ov_SC01_080, vram: 0x80135888, name: func_80135888, h_exact: e29ce292cb7d22a02a5935afd89d29fc468c92fc }
+      - { binary: ov_SC01_084, vram: 0x80135888, name: func_80135888, h_exact: 8e46280ece4908448406c3d6a115d5eb9c513053 }
+      - { binary: ov_SC02_000, vram: 0x80135888, name: func_80135888, h_exact: 893388932acaed6eed63245e1f88ea6dc19689e4 }
+      - { binary: ov_SC02_003, vram: 0x80135888, name: func_80135888, h_exact: 893388932acaed6eed63245e1f88ea6dc19689e4 }
+      - { binary: ov_SC02_004, vram: 0x80135888, name: func_80135888, h_exact: 4de0ca23ef61a1ecaa294b8e21db81fb4855fdf0 }
+      - { binary: ov_SC02_005, vram: 0x80135888, name: func_80135888, h_exact: 082c99739800d82c2ed97f41c8258326d16d2aac }
+      - { binary: ov_SC02_011, vram: 0x80135888, name: func_80135888, h_exact: a06668854ad869aee2ebfb23e585cdf7aa522940 }
+      - { binary: ov_SC02_015, vram: 0x80135888, name: func_80135888, h_exact: 56387767bd4ee57b95a89b1ca57e569dbf04b909 }
+      - { binary: ov_SC02_016, vram: 0x80135888, name: func_80135888, h_exact: cc077e7374ff916ed5f9e1192815a5f50121dc5e }
+      - { binary: ov_SC02_017, vram: 0x80135888, name: func_80135888, h_exact: 010ac35a65f61fe556fa6db58e76bea01693df32 }
+      - { binary: ov_SC02_021, vram: 0x80135888, name: func_80135888, h_exact: eeb2a52414b46a557b32f4f51a89c5829aa3184a }
+      - { binary: ov_SC02_026, vram: 0x80135888, name: func_80135888, h_exact: 73ca21d233efb97e6635c9e7f2d20f9e675c1f46 }
+      - { binary: ov_SC02_027, vram: 0x80135888, name: func_80135888, h_exact: 380dc6725f16ddf2f54124dc0fa4b186867dee2e }
+      - { binary: ov_SC02_028, vram: 0x80135888, name: func_80135888, h_exact: 1f80c8d57c2bd2ad912d87991ebe56b3da8ec6d1 }
+      - { binary: ov_SC02_031, vram: 0x80135888, name: func_80135888, h_exact: 1d1ed5e709b5c8ae36cf24b508305c260de3f3af }
+      - { binary: ov_SC02_035, vram: 0x80135888, name: func_80135888, h_exact: 969433ec92b61b823202fe3c3d9d4b188138b477 }
+      - { binary: ov_SC02_037, vram: 0x80135888, name: func_80135888, h_exact: 194772482e6e80260bf1f6227681303819a01e7c }
+      - { binary: ov_SC02_039, vram: 0x80135888, name: func_80135888, h_exact: 2e84ac6cc6e6a27dbd7cdbd03c0b0055f68738a5 }
+      - { binary: ov_SC02_041, vram: 0x80135888, name: func_80135888, h_exact: 74f549225ad5b6711c1e2b5f91fbb25fab037b99 }
+      - { binary: ov_SC03_001, vram: 0x80135888, name: func_80135888, h_exact: 5927e4ffcb5bfc8992969492b584b48898d71a0e }
+      - { binary: ov_SC03_002, vram: 0x80135888, name: func_80135888, h_exact: 615ea88dcd9e11244f2b869550ff75e74c9a8f6b }
+      - { binary: ov_SC03_003, vram: 0x80135888, name: func_80135888, h_exact: 26bfdb6f495f9fc4a63072cf343e581e9317692d }
+      - { binary: ov_SC03_006, vram: 0x80135888, name: func_80135888, h_exact: c9f1a8b5cdc409cb7b70a982603303b6105c6214 }
+      - { binary: ov_SC03_007, vram: 0x80135888, name: func_80135888, h_exact: ad1c9115553914f306a2597cd2c0fcea86c29f0d }
+      - { binary: ov_SC03_010, vram: 0x80135888, name: func_80135888, h_exact: f7e30d970742d10d831f78fb002ab1e7e6f21f84 }
+      - { binary: ov_SC03_011, vram: 0x80135888, name: func_80135888, h_exact: 56b8bd8d1a42fc7f7896009911904858562b632f }
+      - { binary: ov_SC03_012, vram: 0x80135888, name: func_80135888, h_exact: 17b7d5dbc73d74155d8c4b5a6c474a104e0869e4 }
+      - { binary: ov_SC03_013, vram: 0x80135888, name: func_80135888, h_exact: a7f8c7a67046fd27735498a718d52f79b23906b6 }
+      - { binary: ov_SC03_014, vram: 0x80135888, name: func_80135888, h_exact: aaa196ca7413f4110c224c162e452704882f129f }
+      - { binary: ov_SC03_015, vram: 0x80135888, name: func_80135888, h_exact: aaa196ca7413f4110c224c162e452704882f129f }
+      - { binary: ov_SC03_023, vram: 0x80135888, name: func_80135888, h_exact: a65dc277e6e9d12d94203fbdacb195df0e90a22c }
+      - { binary: ov_SC03_024, vram: 0x80135888, name: func_80135888, h_exact: e114ea1368d595e400c25d35f2d0b1fb3a82356c }
+      - { binary: ov_SC03_028, vram: 0x80135888, name: func_80135888, h_exact: b37a2e49bbb7333ce5512043e05549aeec620795 }
+      - { binary: ov_SC03_029, vram: 0x80135888, name: func_80135888, h_exact: 944be5e12237cd53702033e49ffcc3e8dd4130c2 }
+      - { binary: ov_SC03_030, vram: 0x80135888, name: func_80135888, h_exact: 237ce9d8f74ecab494039a59fe2d4d76fdf05301 }
+      - { binary: ov_SC03_031, vram: 0x80135888, name: func_80135888, h_exact: 2ebc19964d5d5b3c251afb66e3a8595ce23916b8 }
+      - { binary: ov_SC03_089, vram: 0x80135888, name: func_80135888, h_exact: b1b3c8b28b253a3ba4913969d61227485cdbf495 }
+      - { binary: ov_SC03_090, vram: 0x80135888, name: func_80135888, h_exact: 5c9b94eccee3a2cab9e1bdcd7eb4b652841ca97b }
+      - { binary: ov_SC03_091, vram: 0x80135888, name: func_80135888, h_exact: e7f02c4eafc97e3adec2541972114e2eaef9953f }
+      - { binary: ov_SC03_092, vram: 0x80135888, name: func_80135888, h_exact: 9b72683bd81c54424392fe27f47d2494630d3dd2 }
+      - { binary: ov_SC03_093, vram: 0x80135888, name: func_80135888, h_exact: 663160ef543ba9a09a9962869584c427486e9c3a }
+      - { binary: ov_SC03_094, vram: 0x80135888, name: func_80135888, h_exact: 8b38eaf55b731b6712ee73cae9102cefed593c6d }
+      - { binary: ov_SC03_095, vram: 0x80135888, name: func_80135888, h_exact: a88f55a12ac04bdf25c42b6d1dcfa3199544ae8a }
+      - { binary: ov_SC03_096, vram: 0x80135888, name: func_80135888, h_exact: 8c11ef2fd33fdb671d1eb54582f1a121483f5440 }
+      - { binary: ov_SC03_097, vram: 0x80135888, name: func_80135888, h_exact: 28d8318f3d5a0bb8561bcfc03c43efd07b311add }
+      - { binary: ov_SC03_098, vram: 0x80135888, name: func_80135888, h_exact: bb5fb9b75fbaedd44427194c635784b6b2526f4d }
+      - { binary: ov_SC03_099, vram: 0x80135888, name: func_80135888, h_exact: 0c55975d080d37d46ab4823bd07c7a6683721ce8 }
+      - { binary: ov_SC03_100, vram: 0x80135888, name: func_80135888, h_exact: bc63eda395fea956160c2d553e4b4c8e83c2e35c }
+      - { binary: ov_SC03_101, vram: 0x80135888, name: func_80135888, h_exact: 888551e4b15db8d144807c9e9f30596de92245ac }
+      - { binary: ov_SC03_102, vram: 0x80135888, name: func_80135888, h_exact: d639b7e03dbeb8351da519cc93bed4b64abb3e56 }
+      - { binary: ov_SC03_103, vram: 0x80135888, name: func_80135888, h_exact: 236acaef3244bc95550407348eb2102f61d9f2f8 }
+      - { binary: ov_SC03_104, vram: 0x80135888, name: func_80135888, h_exact: a8d19109e79f3dc147f522de0c55c1e37c5eff71 }
+      - { binary: ov_SC03_105, vram: 0x80135888, name: func_80135888, h_exact: cc57b8779dfe341c0a46dce132062ccdb67b6cd4 }
+      - { binary: ov_SC03_107, vram: 0x80135888, name: func_80135888, h_exact: e58dc77dc538921975062e91be3b055fdaed81ff }
+      - { binary: ov_SC03_108, vram: 0x80135888, name: func_80135888, h_exact: 6cb9cb110a275dbf6ffc8ba24cbc94bf35a9c12e }
+      - { binary: ov_SC03_109, vram: 0x80135888, name: func_80135888, h_exact: 2afba7428c2a4c3cc6ac989af6a6e8a1a9c543c8 }
+      - { binary: ov_SC03_110, vram: 0x80135888, name: func_80135888, h_exact: 782bed57197123d0f3b8ea7c3c2313a1a547129f }
+      - { binary: ov_SC03_111, vram: 0x80135888, name: func_80135888, h_exact: c32b8d7c99c43b56461b64dfffe31c5c71445c7e }
+      - { binary: ov_SC03_112, vram: 0x80135888, name: func_80135888, h_exact: a65e12e94242a3b37b71a2e6c6d92e6897021552 }
+      - { binary: ov_SC03_113, vram: 0x80135888, name: func_80135888, h_exact: c6311c5db57de57823eb3f48560f3bd4b8ec4379 }
+      - { binary: ov_SC03_114, vram: 0x80135888, name: func_80135888, h_exact: 0f3e5ffc0e1574b4580f7db7d05b8b6be4d5eef4 }
+      - { binary: ov_SC03_115, vram: 0x80135888, name: func_80135888, h_exact: 283c14c8d52110d7285b137f40bad66d966c1fb5 }
+      - { binary: ov_SC03_116, vram: 0x80135888, name: func_80135888, h_exact: 1fa0c12d1362ffee6906a9689eef17b04bb70616 }
+      - { binary: ov_SC03_117, vram: 0x80135888, name: func_80135888, h_exact: c474665dc5b1b1bb47c547799adb5a9e46444452 }
+      - { binary: ov_SC03_118, vram: 0x80135888, name: func_80135888, h_exact: f7617ee75f16a618d7176cc5d5f75ed3a7e46980 }
+      - { binary: ov_SC03_119, vram: 0x80135888, name: func_80135888, h_exact: f7617ee75f16a618d7176cc5d5f75ed3a7e46980 }
+      - { binary: ov_SC03_121, vram: 0x80135888, name: func_80135888, h_exact: ae2d0276701416a106e154db87120aebd1d4f525 }
+      - { binary: ov_SC03_124, vram: 0x80135888, name: func_80135888, h_exact: 2fb1ee812a3e40b657f2948d8c2e5ddf659f0d53 }
+      - { binary: ov_SC03_125, vram: 0x80135888, name: func_80135888, h_exact: dd6936683c8be0b94b71df63b72a74e9a4cd55bf }
+      - { binary: ov_SC03_126, vram: 0x80135888, name: func_80135888, h_exact: 4a3066ea19134eac142a11e4050ac3509cb6c1b5 }
+      - { binary: ov_SC04_000, vram: 0x80135888, name: func_80135888, h_exact: 3c7e65d7307d6f9f78f7f45e7694431dac9e7857 }
+      - { binary: ov_SC04_002, vram: 0x80135888, name: func_80135888, h_exact: c3ae206f865222571e720289080a1d1ec55d7e80 }
+      - { binary: ov_SC04_003, vram: 0x80135888, name: func_80135888, h_exact: 899408fc508e66662f7f08cc3b72427e55a9e843 }
+      - { binary: ov_SC04_004, vram: 0x80135888, name: func_80135888, h_exact: b63a85e29369bb8a43dc962a5e8aaf259cebf967 }
+      - { binary: ov_SC04_005, vram: 0x80135888, name: func_80135888, h_exact: cec74beaa36faa4b8395ba19f98fd1b2adab3ed5 }
+      - { binary: ov_SC04_006, vram: 0x80135888, name: func_80135888, h_exact: 707c427825d2963977c7eea55f2f7bfdcafa60d4 }
+      - { binary: ov_SC04_007, vram: 0x80135888, name: func_80135888, h_exact: 174c1b1cb331e9f8b3411b3f9ec6c7b3e9211cd3 }
+      - { binary: ov_SC04_008, vram: 0x80135888, name: func_80135888, h_exact: 17fff2025c8eafee4218e1ab4ca39648c3cc339d }
+      - { binary: ov_SC04_009, vram: 0x80135888, name: func_80135888, h_exact: b0fb406927c8ebe518d2b7fad209ff4db66120f8 }
+      - { binary: ov_SC04_010, vram: 0x80135888, name: func_80135888, h_exact: 0489f6202a286bf980d1abae4d49433dd7a7de05 }
+      - { binary: ov_SC04_011, vram: 0x80135888, name: func_80135888, h_exact: 29aadeca1d60262e2ce1c5500cd93fe469d615fc }
+      - { binary: ov_SC04_012, vram: 0x80135888, name: func_80135888, h_exact: 7789674025ce3b5464729b1fd8888677822529f3 }
+      - { binary: ov_SC04_015, vram: 0x80135888, name: func_80135888, h_exact: f4f566a1c41badb387657b911b25f6f271ce84fd }
+      - { binary: ov_SC04_016, vram: 0x80135888, name: func_80135888, h_exact: e08748287d04a69244eb4bcaa44a6989f796bb12 }
+      - { binary: ov_SC04_018, vram: 0x80135888, name: func_80135888, h_exact: 14970957e9d95623413cf937aff9e920cd0bf29a }
+      - { binary: ov_SC04_019, vram: 0x80135888, name: func_80135888, h_exact: 14970957e9d95623413cf937aff9e920cd0bf29a }
+      - { binary: ov_SC04_020, vram: 0x80135888, name: func_80135888, h_exact: 5cf685e955b46b5f492f060495c1165bf31b1319 }
+      - { binary: ov_SC04_021, vram: 0x80135888, name: func_80135888, h_exact: 4a3066ea19134eac142a11e4050ac3509cb6c1b5 }
+      - { binary: ov_SC05_000, vram: 0x80135888, name: func_80135888, h_exact: 6a181b63ed8bc32fdaddb607a99226591db144bc }
+      - { binary: ov_SC05_001, vram: 0x80135888, name: func_80135888, h_exact: e209bee741b20e5cc349ba9fe7dd5d80cabbbe9b }
+      - { binary: ov_SC05_002, vram: 0x80135888, name: func_80135888, h_exact: 6745ebefb59b6b54d47e647de0a935f453ce6f8e }
+      - { binary: ov_SC05_003, vram: 0x80135888, name: func_80135888, h_exact: 5a8fdc28f88848ba2cbb71fa4957e480d4f9bdb0 }
+      - { binary: ov_SC05_004, vram: 0x80135888, name: func_80135888, h_exact: ff281a6505f09e235e132a9cdec9082c62a49748 }
+      - { binary: ov_SC05_005, vram: 0x80135888, name: func_80135888, h_exact: 7e467b6a67d016c29b4c16116ad7d73c1d3b7ed0 }
+      - { binary: ov_SC05_006, vram: 0x80135888, name: func_80135888, h_exact: 977a87703bc244119f17712dd7ce1a5491bacbc7 }
+      - { binary: ov_SC05_007, vram: 0x80135888, name: func_80135888, h_exact: aaff72943a9f19f784407caf0f9c5070a5545d5c }
+      - { binary: ov_SC05_008, vram: 0x80135888, name: func_80135888, h_exact: 8cb23ffb5d1b63e4b93467a5d8e5b79b4e40c006 }
+      - { binary: ov_SC05_009, vram: 0x80135888, name: func_80135888, h_exact: f7fdaf835c59e6b722f9f4ea4740a79b26736ead }
+      - { binary: ov_SC05_010, vram: 0x80135888, name: func_80135888, h_exact: ef999598a567156e8ccefb8c23d9c837b80d2f2a }
+      - { binary: ov_SC05_011, vram: 0x80135888, name: func_80135888, h_exact: e2e4d8641edeca204e555d8770b2a60fbfb2c785 }
+      - { binary: ov_SC05_017, vram: 0x80135888, name: func_80135888, h_exact: 3c847dc0d2e725ae9d99239baa692256f3684208 }
+      - { binary: ov_SC05_018, vram: 0x80135888, name: func_80135888, h_exact: f440c5e54f1228111c29f55fc30c2ecb6308c59c }
+      - { binary: ov_SC05_019, vram: 0x80135888, name: func_80135888, h_exact: 4a3066ea19134eac142a11e4050ac3509cb6c1b5 }
+      - { binary: ov_SC06_000, vram: 0x80135888, name: func_80135888, h_exact: ac5ff62fce96e15e3b4d48f7c218ef7214a4aef6 }
+      - { binary: ov_SC06_006, vram: 0x80135888, name: func_80135888, h_exact: 30ad4fc9ab3c561d882ca1c7bb12f013ec612bab }
+      - { binary: ov_SC06_008, vram: 0x80135888, name: func_80135888, h_exact: 723c817994e022c5954eebbb7ca8f66bb1ebfc67 }
+      - { binary: ov_SC06_010, vram: 0x80135888, name: func_80135888, h_exact: 4c3bf29b8fc968938d2545455d028b6614b1b668 }
+      - { binary: ov_SC06_011, vram: 0x80135888, name: func_80135888, h_exact: da21b10bd6a80b0a4f1197b53e59597e8da18cf6 }
+      - { binary: ov_SC06_013, vram: 0x80135888, name: func_80135888, h_exact: 3c2f9771947061ef14badca277b3595b9f73d37d }
+      - { binary: ov_SC06_014, vram: 0x80135888, name: func_80135888, h_exact: 707e7849c0ac693566dc7f531870b990a105541a }
+      - { binary: ov_SC06_015, vram: 0x80135888, name: func_80135888, h_exact: 1c6aa60679a15f8d29b8ff786676c6398b49542a }
+      - { binary: ov_SC06_016, vram: 0x80135888, name: func_80135888, h_exact: 1b398bdaabccb2bb81326aa06d699a7364391f16 }
+      - { binary: ov_SC06_018, vram: 0x80135888, name: func_80135888, h_exact: cf30150b530c2f7391e2dd57d4ebddbe60d85b44 }
+      - { binary: ov_SC06_020, vram: 0x80135888, name: func_80135888, h_exact: bcf7839d9a49fca86e5e343d38d549be46847509 }
+      - { binary: ov_SC06_022, vram: 0x80135888, name: func_80135888, h_exact: 1867aef3ec9f9e57232bc0551c6aac5d2c4d63b3 }
+      - { binary: ov_SC06_024, vram: 0x80135888, name: func_80135888, h_exact: f652af376ece166c968d925efa07b0a7a419c03b }
+      - { binary: ov_SC06_025, vram: 0x80135888, name: func_80135888, h_exact: 0a6748e49bbc4e1f2054b96c6e577a724275f77e }
+      - { binary: ov_SC06_027, vram: 0x80135888, name: func_80135888, h_exact: 56bdc15d9fc23ea37b7625f80d443e8616ac3665 }
+      - { binary: ov_SC06_029, vram: 0x80135888, name: func_80135888, h_exact: dab499ae3a178eadbaa855f60be4a902f2132522 }
+      - { binary: ov_SC06_030, vram: 0x80135888, name: func_80135888, h_exact: 00dcc1f69c951dfbab8dbec9f12621a7cf6ab471 }
+      - { binary: ov_SC06_032, vram: 0x80135888, name: func_80135888, h_exact: dc07ec52d77eed2e36486bef324451840a518c33 }
+      - { binary: ov_SC06_033, vram: 0x80135888, name: func_80135888, h_exact: d06492984aa767fcb39589274aef21d7f3cbefff }
+      - { binary: ov_SC07_000, vram: 0x80135888, name: func_80135888, h_exact: 5c5e8b579fff01be7f7cb92f6206e6a2146c2671 }
+      - { binary: ov_SC07_001, vram: 0x80135888, name: func_80135888, h_exact: e543e48e1c171f0d13bb83520f06596b56fd43e4 }
+      - { binary: ov_SC07_002, vram: 0x80135888, name: func_80135888, h_exact: e173d1d8fe283376d8a7781fdbba9ccc1a4edc2f }
+      - { binary: ov_SC07_006, vram: 0x80135888, name: func_80135888, h_exact: f3ae536e9f723cfa0de2fac79ed84ea9ff9123de }
+      - { binary: ov_SC07_007, vram: 0x80135888, name: func_80135888, h_exact: 3e9f006119f36a3f7eb5ce252d1de9b7dc9e87f9 }
+      - { binary: ov_SC07_008, vram: 0x80135888, name: func_80135888, h_exact: 57c02c09a9df1e5e21b9042602975d0fe83ead1d }
+      - { binary: ov_SC07_009, vram: 0x80135888, name: func_80135888, h_exact: e5b304f1a027d8160ffd45ac4ea9597ecdcf67d3 }
+      - { binary: ov_SC07_010, vram: 0x80135888, name: func_80135888, h_exact: db30ad99ad4727fc266874250c43e9807ec583b7 }
+      - { binary: ov_SC07_011, vram: 0x80135888, name: func_80135888, h_exact: d5a63e5fcd93dce84bca11928e1a8841d7238125 }
+  - id: T_func_80133CD4
+    tier: h_text
+    hash: ace2eaaa55898a2cbcdd7fdeaed442d5fa62d4b4
+    source: src/shared/ov/func_80133CD4.h
+    func: func_80133CD4
+    members:
+      - { binary: ov_MAIN_012, vram: 0x80133CD4, name: func_80133CD4, h_exact: f3187a0f5bbedc29f43196426c043b1ff34b7484 }
+      - { binary: ov_SC01_000, vram: 0x80133CD4, name: func_80133CD4, h_exact: bbc2d81d023bc771b284f9edf85d4395feceaaf1 }
+      - { binary: ov_SC01_001, vram: 0x80133CD4, name: func_80133CD4, h_exact: 89a0b0f9d8800b17852c0107dc3b8a301801b520 }
+      - { binary: ov_SC01_004, vram: 0x80133CD4, name: func_80133CD4, h_exact: 668346b9a4335da39c3bc50881861fe07c20c243 }
+      - { binary: ov_SC01_005, vram: 0x80133CD4, name: func_80133CD4, h_exact: 9d00d39e74c8fd38c462609cceff511b2ad74b9d }
+      - { binary: ov_SC01_006, vram: 0x80133CD4, name: func_80133CD4, h_exact: 9d00d39e74c8fd38c462609cceff511b2ad74b9d }
+      - { binary: ov_SC01_008, vram: 0x80133CD4, name: func_80133CD4, h_exact: b4991639e1736623aa7ba220c7818e5f73644a15 }
+      - { binary: ov_SC01_009, vram: 0x80133CD4, name: func_80133CD4, h_exact: e87ae9f039c2956ff9a3d9b95fd0e0949e38852f }
+      - { binary: ov_SC01_074, vram: 0x80133CD4, name: func_80133CD4, h_exact: fd5c09851091b160a3fa4b4d902ff887fb00a70f }
+      - { binary: ov_SC01_077, vram: 0x80133CD4, name: func_80133CD4, h_exact: 0dc43cace7d107a7270629e1a5e823af286308c4 }
+      - { binary: ov_SC01_080, vram: 0x80133CD4, name: func_80133CD4, h_exact: 87e056385284df75642920c42e879cb176eb9e05 }
+      - { binary: ov_SC01_084, vram: 0x80133CD4, name: func_80133CD4, h_exact: 4073343dba1f36e0fb00d6db46d794192632858d }
+      - { binary: ov_SC02_000, vram: 0x80133CD4, name: func_80133CD4, h_exact: 25953750c35e836c743e9a2678745b6e73963d8f }
+      - { binary: ov_SC02_003, vram: 0x80133CD4, name: func_80133CD4, h_exact: 25953750c35e836c743e9a2678745b6e73963d8f }
+      - { binary: ov_SC02_004, vram: 0x80133CD4, name: func_80133CD4, h_exact: fc433dec984d06c444a41aab7a93db1c0c3ec9a5 }
+      - { binary: ov_SC02_005, vram: 0x80133CD4, name: func_80133CD4, h_exact: ca38221a7d5225985763dffe3eb4bc2c6e3f902a }
+      - { binary: ov_SC02_011, vram: 0x80133CD4, name: func_80133CD4, h_exact: 11fafd8498a5df35fd1895d83d9e1275f968fd64 }
+      - { binary: ov_SC02_015, vram: 0x80133CD4, name: func_80133CD4, h_exact: 86c9d24c435cffda3552428b26e915407ed174c8 }
+      - { binary: ov_SC02_016, vram: 0x80133CD4, name: func_80133CD4, h_exact: 61ae7e4d966eee277b09305192ea0adcca37cb5d }
+      - { binary: ov_SC02_017, vram: 0x80133CD4, name: func_80133CD4, h_exact: acf0193fb23990bc146a84b6e1f7cd88f33af483 }
+      - { binary: ov_SC02_021, vram: 0x80133CD4, name: func_80133CD4, h_exact: 4f3216bc37b19ae14bd3259b7a658070b80164be }
+      - { binary: ov_SC02_026, vram: 0x80133CD4, name: func_80133CD4, h_exact: 6b52b92026f2fe06555a0bcd221eb79dde34477f }
+      - { binary: ov_SC02_027, vram: 0x80133CD4, name: func_80133CD4, h_exact: 78766f3716100b2664c43a19188ba87522bdcb8f }
+      - { binary: ov_SC02_028, vram: 0x80133CD4, name: func_80133CD4, h_exact: 407d22315b81d6a926d60b1d667896245618398d }
+      - { binary: ov_SC02_031, vram: 0x80133CD4, name: func_80133CD4, h_exact: 125992ed17a8cfa7b9f146235a8ac356a1142c8a }
+      - { binary: ov_SC02_035, vram: 0x80133CD4, name: func_80133CD4, h_exact: c43eaeb5423a32a84817dbde75b080cf81169163 }
+      - { binary: ov_SC02_037, vram: 0x80133CD4, name: func_80133CD4, h_exact: 044c997cfe5f55ab35c26d5a822c0c4b13b058b5 }
+      - { binary: ov_SC02_039, vram: 0x80133CD4, name: func_80133CD4, h_exact: f5ebc51bdd2df801c97c5224d72ec7051434fd5e }
+      - { binary: ov_SC02_041, vram: 0x80133CD4, name: func_80133CD4, h_exact: e3dd7d6302cd105c591e24ab2b1dc9e260ca3948 }
+      - { binary: ov_SC03_001, vram: 0x80133CD4, name: func_80133CD4, h_exact: c7a557ed7fdcacc0cdef51f559745902e18989f9 }
+      - { binary: ov_SC03_002, vram: 0x80133CD4, name: func_80133CD4, h_exact: f162817bd5fb004f277654c503031b3590718f45 }
+      - { binary: ov_SC03_003, vram: 0x80133CD4, name: func_80133CD4, h_exact: 7f0385acef6671ecbd6c506a613606f5a2dab500 }
+      - { binary: ov_SC03_006, vram: 0x80133CD4, name: func_80133CD4, h_exact: ce246f8c34307125f6757d8f184a0f3633367a0f }
+      - { binary: ov_SC03_007, vram: 0x80133CD4, name: func_80133CD4, h_exact: bb2a5d18917354ebef979447002f59600bcddac7 }
+      - { binary: ov_SC03_010, vram: 0x80133CD4, name: func_80133CD4, h_exact: 9880e537f9b4e4fe0f6da732e35d5ecb42811176 }
+      - { binary: ov_SC03_011, vram: 0x80133CD4, name: func_80133CD4, h_exact: 376fa83cd180e423b60909fa9f32413ffebab0d8 }
+      - { binary: ov_SC03_012, vram: 0x80133CD4, name: func_80133CD4, h_exact: 672542b47c67c497c10e59f41c449d3e30f09bd5 }
+      - { binary: ov_SC03_013, vram: 0x80133CD4, name: func_80133CD4, h_exact: 9e34be8a81664c99fbe7f3f6cdf1f609f127f426 }
+      - { binary: ov_SC03_014, vram: 0x80133CD4, name: func_80133CD4, h_exact: cabf34486d20fc53f095a04292943c9515ffa2f2 }
+      - { binary: ov_SC03_015, vram: 0x80133CD4, name: func_80133CD4, h_exact: cabf34486d20fc53f095a04292943c9515ffa2f2 }
+      - { binary: ov_SC03_023, vram: 0x80133CD4, name: func_80133CD4, h_exact: 6432b404c08dc7861dfd9a2af1b0386673fbfb85 }
+      - { binary: ov_SC03_024, vram: 0x80133CD4, name: func_80133CD4, h_exact: 358eb762ce77ef378ade802db617b4096d0a2104 }
+      - { binary: ov_SC03_028, vram: 0x80133CD4, name: func_80133CD4, h_exact: bd9c7a847b3b321948fdaa1e7a20a9bf3bd7c8d6 }
+      - { binary: ov_SC03_029, vram: 0x80133CD4, name: func_80133CD4, h_exact: 9da3c01fcdcb58b61fc519f62160e8f5a5fd5415 }
+      - { binary: ov_SC03_030, vram: 0x80133CD4, name: func_80133CD4, h_exact: 2d76af9d63f1271a8274f291e66e13a19f8cafd2 }
+      - { binary: ov_SC03_031, vram: 0x80133CD4, name: func_80133CD4, h_exact: fc4612c0c45422aea3f064f7d47beeedc97b19c1 }
+      - { binary: ov_SC03_089, vram: 0x80133CD4, name: func_80133CD4, h_exact: 4bae5883336ac4606a94957b66f4413cb8bdf55c }
+      - { binary: ov_SC03_090, vram: 0x80133CD4, name: func_80133CD4, h_exact: f4d51cc0402ebacc41bb4d549d2f1217c4b1ad48 }
+      - { binary: ov_SC03_091, vram: 0x80133CD4, name: func_80133CD4, h_exact: 01d7571a030f22997af1ebb1c52ae4b75aa3b003 }
+      - { binary: ov_SC03_092, vram: 0x80133CD4, name: func_80133CD4, h_exact: edd16e3b0c5295a9d9c5a47dd83ff775f92b9d70 }
+      - { binary: ov_SC03_093, vram: 0x80133CD4, name: func_80133CD4, h_exact: ae9be13989f83c3ea4b1260db30dab52e2275bad }
+      - { binary: ov_SC03_094, vram: 0x80133CD4, name: func_80133CD4, h_exact: 0785c4adf973e659abf119d3a0e0e56f58913863 }
+      - { binary: ov_SC03_095, vram: 0x80133CD4, name: func_80133CD4, h_exact: 60e7362b1d1a9d54b209941d19ed7d527d82e940 }
+      - { binary: ov_SC03_096, vram: 0x80133CD4, name: func_80133CD4, h_exact: 8c938d4aa2624042e486d0344b8d6b03231878a9 }
+      - { binary: ov_SC03_097, vram: 0x80133CD4, name: func_80133CD4, h_exact: ce549334ab5af1339ea257eeee3c4b9205156e29 }
+      - { binary: ov_SC03_098, vram: 0x80133CD4, name: func_80133CD4, h_exact: 80ef15b9cc19bdf2332fefb5d44b69946641aaf2 }
+      - { binary: ov_SC03_099, vram: 0x80133CD4, name: func_80133CD4, h_exact: 01cea8734b8a71d91d880b8132d43eff44c90b21 }
+      - { binary: ov_SC03_100, vram: 0x80133CD4, name: func_80133CD4, h_exact: e5a0ed473028c016f69ba7584d4228ee5cad5dc3 }
+      - { binary: ov_SC03_101, vram: 0x80133CD4, name: func_80133CD4, h_exact: 351d5138dc9d68534e9383394f886035b7b7eedd }
+      - { binary: ov_SC03_102, vram: 0x80133CD4, name: func_80133CD4, h_exact: 75b12b8719f02e1dd96094827df8aed98938c22a }
+      - { binary: ov_SC03_103, vram: 0x80133CD4, name: func_80133CD4, h_exact: 70a30b0625f1a097fc09ea280b66cbd127d1486f }
+      - { binary: ov_SC03_104, vram: 0x80133CD4, name: func_80133CD4, h_exact: 1e364652c61463c228350e7a1d2de106a342a722 }
+      - { binary: ov_SC03_105, vram: 0x80133CD4, name: func_80133CD4, h_exact: 2c60ff298b868f9f4750e493f2a971f5d8169238 }
+      - { binary: ov_SC03_107, vram: 0x80133CD4, name: func_80133CD4, h_exact: 399ff860f6cd96c3d23a21479dfede4604b75b61 }
+      - { binary: ov_SC03_108, vram: 0x80133CD4, name: func_80133CD4, h_exact: 550efa77908e43b5b41385bac6d2b4e4929a21c7 }
+      - { binary: ov_SC03_109, vram: 0x80133CD4, name: func_80133CD4, h_exact: 292cc576e09796f81d8e858a18fe2a55169c2fdc }
+      - { binary: ov_SC03_110, vram: 0x80133CD4, name: func_80133CD4, h_exact: 3658dca87ea0dc03125f66d1526122b1b1d0e8b3 }
+      - { binary: ov_SC03_111, vram: 0x80133CD4, name: func_80133CD4, h_exact: dadde4bc7731c6f0f72893e047f2bebbc47e8dff }
+      - { binary: ov_SC03_112, vram: 0x80133CD4, name: func_80133CD4, h_exact: 3afe2de4c6be595d805a6711bf5c91b5d72f08c7 }
+      - { binary: ov_SC03_113, vram: 0x80133CD4, name: func_80133CD4, h_exact: 76d8e4a2e2362d2331ad4dcfbacbe287473f56f0 }
+      - { binary: ov_SC03_114, vram: 0x80133CD4, name: func_80133CD4, h_exact: f818e04d3d995e15b9d3098aab7b46e306f3e89c }
+      - { binary: ov_SC03_115, vram: 0x80133CD4, name: func_80133CD4, h_exact: d245719f66e72c3390c825f40ef5ee87065ba46f }
+      - { binary: ov_SC03_116, vram: 0x80133CD4, name: func_80133CD4, h_exact: fb0b6ec7c67cee6aaaaf8203e3def596528d1777 }
+      - { binary: ov_SC03_117, vram: 0x80133CD4, name: func_80133CD4, h_exact: 2e6b72d055f78e4c8e7db404ea3fc39bb3b4d37b }
+      - { binary: ov_SC03_118, vram: 0x80133CD4, name: func_80133CD4, h_exact: 8744df3be4ab3218cae465a2c09357f69b28f077 }
+      - { binary: ov_SC03_119, vram: 0x80133CD4, name: func_80133CD4, h_exact: 8744df3be4ab3218cae465a2c09357f69b28f077 }
+      - { binary: ov_SC03_121, vram: 0x80133CD4, name: func_80133CD4, h_exact: 55325b85e4afba6532555b07d7f7cb9fda4378f5 }
+      - { binary: ov_SC03_124, vram: 0x80133CD4, name: func_80133CD4, h_exact: ece1700d25f2ea82c957dba340d5df21d9392f10 }
+      - { binary: ov_SC03_125, vram: 0x80133CD4, name: func_80133CD4, h_exact: 69dbe53ca2857ddb4fd5565ad71f5ac3577924cc }
+      - { binary: ov_SC03_126, vram: 0x80133CD4, name: func_80133CD4, h_exact: de6ea26c03bf7d9f1f78299984bdcdcf6d2390b2 }
+      - { binary: ov_SC04_000, vram: 0x80133CD4, name: func_80133CD4, h_exact: 70f8baca9782e71f9541e426730aaf500bfda124 }
+      - { binary: ov_SC04_002, vram: 0x80133CD4, name: func_80133CD4, h_exact: c5b04834e1776183321c7a6e0796422a1bd64466 }
+      - { binary: ov_SC04_003, vram: 0x80133CD4, name: func_80133CD4, h_exact: 2718ae3c9be09bda589f29990ab0ec96c49011c1 }
+      - { binary: ov_SC04_004, vram: 0x80133CD4, name: func_80133CD4, h_exact: f0b141c11c380f46684c7b0d4e375138b0904e33 }
+      - { binary: ov_SC04_005, vram: 0x80133CD4, name: func_80133CD4, h_exact: 9baeb65b1081bff9668f80416a70fcf7fb864b4b }
+      - { binary: ov_SC04_006, vram: 0x80133CD4, name: func_80133CD4, h_exact: dc3ad6c4c50a71b27ff73b33be05d56e6e0f9643 }
+      - { binary: ov_SC04_007, vram: 0x80133CD4, name: func_80133CD4, h_exact: 9c5ceb3c7ab0f580443e60d69bf1a1496a0a80a9 }
+      - { binary: ov_SC04_008, vram: 0x80133CD4, name: func_80133CD4, h_exact: e65ad009a854ce7154f2b5be111ce6ba7964b204 }
+      - { binary: ov_SC04_009, vram: 0x80133CD4, name: func_80133CD4, h_exact: 7e4163e8a0178ac5ae5f3ea40156b4d2d2a2b08f }
+      - { binary: ov_SC04_010, vram: 0x80133CD4, name: func_80133CD4, h_exact: 488b379914b9a931fbe6079a917cd9dee6c6bfc9 }
+      - { binary: ov_SC04_011, vram: 0x80133CD4, name: func_80133CD4, h_exact: 47c63fb489f03572e415e63f5f4647f6ce4b4caa }
+      - { binary: ov_SC04_012, vram: 0x80133CD4, name: func_80133CD4, h_exact: da7d21f965cce695e9359b27833d8d7a87162a17 }
+      - { binary: ov_SC04_015, vram: 0x80133CD4, name: func_80133CD4, h_exact: 4de38d615f82f00e1c7e741ce19595ac7b01afef }
+      - { binary: ov_SC04_016, vram: 0x80133CD4, name: func_80133CD4, h_exact: 6f575085807378c2fe6f99c0b60aeadb892689b5 }
+      - { binary: ov_SC04_018, vram: 0x80133CD4, name: func_80133CD4, h_exact: 496f0dda75d5a03112ba7028f45b0fa4b93f2385 }
+      - { binary: ov_SC04_019, vram: 0x80133CD4, name: func_80133CD4, h_exact: 496f0dda75d5a03112ba7028f45b0fa4b93f2385 }
+      - { binary: ov_SC04_020, vram: 0x80133CD4, name: func_80133CD4, h_exact: e54b5fdbad57055d3628564de6f77237a3ad3af8 }
+      - { binary: ov_SC04_021, vram: 0x80133CD4, name: func_80133CD4, h_exact: de6ea26c03bf7d9f1f78299984bdcdcf6d2390b2 }
+      - { binary: ov_SC05_000, vram: 0x80133CD4, name: func_80133CD4, h_exact: 7660fb3c12aae4e79090dfe075c305670da904b5 }
+      - { binary: ov_SC05_001, vram: 0x80133CD4, name: func_80133CD4, h_exact: fb1704ebf865b079b50127d52f8445124e03cabc }
+      - { binary: ov_SC05_002, vram: 0x80133CD4, name: func_80133CD4, h_exact: 24eb01f2f06ccac88fbab91c2bdb6c42edd547d9 }
+      - { binary: ov_SC05_003, vram: 0x80133CD4, name: func_80133CD4, h_exact: 614841fa5db1bfbc99a8a9e61bb161fc64c66814 }
+      - { binary: ov_SC05_004, vram: 0x80133CD4, name: func_80133CD4, h_exact: 53ee98fb3e327ce05e98f796dfaeecc289a74762 }
+      - { binary: ov_SC05_005, vram: 0x80133CD4, name: func_80133CD4, h_exact: f68a7a3cda3684457a1881762b23bcee5bdb041f }
+      - { binary: ov_SC05_006, vram: 0x80133CD4, name: func_80133CD4, h_exact: b9261b0e8c759b70530768beb8592bbb627e8aa6 }
+      - { binary: ov_SC05_007, vram: 0x80133CD4, name: func_80133CD4, h_exact: c00beb9cdecf38da273564d65a6cdcff8cba2847 }
+      - { binary: ov_SC05_008, vram: 0x80133CD4, name: func_80133CD4, h_exact: f9420bb4c18ccc87a85deda556f0e30a88bb675a }
+      - { binary: ov_SC05_009, vram: 0x80133CD4, name: func_80133CD4, h_exact: 8d20e30497a6c5e1cc4847e01864fb1b04f097a5 }
+      - { binary: ov_SC05_010, vram: 0x80133CD4, name: func_80133CD4, h_exact: ed15f14ba27c6381e8c964dd69edff8263e1d4d5 }
+      - { binary: ov_SC05_011, vram: 0x80133CD4, name: func_80133CD4, h_exact: 1318d5fb8335f8a5ddcbc5b2786264621abc652d }
+      - { binary: ov_SC05_017, vram: 0x80133CD4, name: func_80133CD4, h_exact: e083c6dc19c15f6525a1cbd146a4fd34046aa573 }
+      - { binary: ov_SC05_018, vram: 0x80133CD4, name: func_80133CD4, h_exact: cac25a4c81cb80388ce41b0026e3259175fa6657 }
+      - { binary: ov_SC05_019, vram: 0x80133CD4, name: func_80133CD4, h_exact: de6ea26c03bf7d9f1f78299984bdcdcf6d2390b2 }
+      - { binary: ov_SC06_000, vram: 0x80133CD4, name: func_80133CD4, h_exact: 91a19551d913bc60714c205eb5896a5e16caa949 }
+      - { binary: ov_SC06_006, vram: 0x80133CD4, name: func_80133CD4, h_exact: a15d374f929ff8e04a0af8e68c525e624ef60b49 }
+      - { binary: ov_SC06_008, vram: 0x80133CD4, name: func_80133CD4, h_exact: 142672638369a0b960bf835c24fb35767d8ea435 }
+      - { binary: ov_SC06_010, vram: 0x80133CD4, name: func_80133CD4, h_exact: 41bcd4cfa45fa2baf42b64eb5458c7c96a38f697 }
+      - { binary: ov_SC06_011, vram: 0x80133CD4, name: func_80133CD4, h_exact: 64bb29ef222739d3c9daf3b1dc2b1d8db7e86c7b }
+      - { binary: ov_SC06_013, vram: 0x80133CD4, name: func_80133CD4, h_exact: c456af322548c99cc0e3ffd70ef115aeb1fa0aff }
+      - { binary: ov_SC06_014, vram: 0x80133CD4, name: func_80133CD4, h_exact: 33c9f6a9f76d9c09018a0748ce35e548855366c0 }
+      - { binary: ov_SC06_015, vram: 0x80133CD4, name: func_80133CD4, h_exact: b14919f990ff1ba72d4f75da77c07a2224212b8b }
+      - { binary: ov_SC06_016, vram: 0x80133CD4, name: func_80133CD4, h_exact: 4e7551e0ea3c5bc189d809acc63fd59b6fb9379c }
+      - { binary: ov_SC06_018, vram: 0x80133CD4, name: func_80133CD4, h_exact: 6863d7077a4113528fb787db210ff4164615c6af }
+      - { binary: ov_SC06_020, vram: 0x80133CD4, name: func_80133CD4, h_exact: 19c8aa56822236c50e6d6a36c302ae3679ae472f }
+      - { binary: ov_SC06_022, vram: 0x80133CD4, name: func_80133CD4, h_exact: 853ad10849078404f640dccdbe6979cc1d61c71b }
+      - { binary: ov_SC06_024, vram: 0x80133CD4, name: func_80133CD4, h_exact: e1157f9059e80be2ff325d14770e136a6e3f57aa }
+      - { binary: ov_SC06_025, vram: 0x80133CD4, name: func_80133CD4, h_exact: 8b55b650c628f3c58233a8d8a36e40bfb8d4830e }
+      - { binary: ov_SC06_027, vram: 0x80133CD4, name: func_80133CD4, h_exact: 4ab77043e91f5b1a2079f09d6985f5840a384851 }
+      - { binary: ov_SC06_029, vram: 0x80133CD4, name: func_80133CD4, h_exact: f9a23867c4158393df6c40e8a26afddfea5c55ec }
+      - { binary: ov_SC06_030, vram: 0x80133CD4, name: func_80133CD4, h_exact: 00f9ad94104faa04123137e4fa7b9ec132c450ba }
+      - { binary: ov_SC06_032, vram: 0x80133CD4, name: func_80133CD4, h_exact: 0b470b4c0e1c7e8b7e7b916147fd849f11d649f9 }
+      - { binary: ov_SC06_033, vram: 0x80133CD4, name: func_80133CD4, h_exact: 2b7a48ef8ea44845233ffed4d303d078f211e123 }
+      - { binary: ov_SC07_000, vram: 0x80133CD4, name: func_80133CD4, h_exact: e02dc8dabd08727b74bcb1c7cf7b9ce74870b8d0 }
+      - { binary: ov_SC07_001, vram: 0x80133CD4, name: func_80133CD4, h_exact: 2ef2625f1e899cfbdc98e883624fef19af28e8eb }
+      - { binary: ov_SC07_002, vram: 0x80133CD4, name: func_80133CD4, h_exact: 2043cc8bd33e17432efc87805b63858ec65ce581 }
+      - { binary: ov_SC07_006, vram: 0x80133CD4, name: func_80133CD4, h_exact: 60aa3472680bf4805e4d17142812f8908a96c996 }
+      - { binary: ov_SC07_007, vram: 0x80133CD4, name: func_80133CD4, h_exact: a3332439afd740d460238aa08b7e495a4b72aa6b }
+      - { binary: ov_SC07_008, vram: 0x80133CD4, name: func_80133CD4, h_exact: 6b9a7ea131605e12357e4d2de97ba3521f7c4267 }
+      - { binary: ov_SC07_009, vram: 0x80133CD4, name: func_80133CD4, h_exact: 392a0973355f72ba482bc2a6752eec87aae560fc }
+      - { binary: ov_SC07_010, vram: 0x80133CD4, name: func_80133CD4, h_exact: 23746cf0e1d09e49a1c341815ca64757ae3dcd59 }
+      - { binary: ov_SC07_011, vram: 0x80133CD4, name: func_80133CD4, h_exact: 5e8dba467bb6af1144a3829cfdb5033b7f85db08 }
+  - id: T_func_80131340
+    tier: h_text
+    hash: 83b8bf6eebdb29019e136439684ea3b0aa76c0e8
+    source: src/shared/ov/func_80131340.h
+    func: func_80131340
+    members:
+      - { binary: ov_MAIN_012, vram: 0x80131340, name: func_80131340, h_exact: 76a7088bbb8c7b330d4eb15a9ab0e38a7658b9ef }
+      - { binary: ov_SC01_000, vram: 0x80131340, name: func_80131340, h_exact: 14366d698e316a4c336299f8c5b1cc89889fdc6b }
+      - { binary: ov_SC01_001, vram: 0x80131340, name: func_80131340, h_exact: 909fdf53e48dad1a89c51212fa792b22bfd85fbe }
+      - { binary: ov_SC01_004, vram: 0x80131340, name: func_80131340, h_exact: 22f7b49d5f44b3c05dd5b0f62e19b4a3a0c59b99 }
+      - { binary: ov_SC01_005, vram: 0x80131340, name: func_80131340, h_exact: 3eaf22162343fe45cbb069c2e54394ca8265571c }
+      - { binary: ov_SC01_006, vram: 0x80131340, name: func_80131340, h_exact: 3eaf22162343fe45cbb069c2e54394ca8265571c }
+      - { binary: ov_SC01_008, vram: 0x80131340, name: func_80131340, h_exact: ac2ee34dc96e5f0f4b8e1b28742cd395a70201d8 }
+      - { binary: ov_SC01_009, vram: 0x80131340, name: func_80131340, h_exact: ed2def5271013dfd883063a28ef03ac300844094 }
+      - { binary: ov_SC01_074, vram: 0x80131340, name: func_80131340, h_exact: 1575bb5cacea7f1309862ca82eac53ce2be0205a }
+      - { binary: ov_SC01_077, vram: 0x80131340, name: func_80131340, h_exact: cbe048b48ffe5a1f25dbdfcaa6fa6b7f4dfc33b1 }
+      - { binary: ov_SC01_080, vram: 0x80131340, name: func_80131340, h_exact: 144a7db8ba8a1e6f590a05c35ac519af020f8266 }
+      - { binary: ov_SC01_084, vram: 0x80131340, name: func_80131340, h_exact: c9741472ad4f02de12b777f14c0e61798690d821 }
+      - { binary: ov_SC02_000, vram: 0x80131340, name: func_80131340, h_exact: 458f6839f9da5537d383d4db85e6b8295e8734a2 }
+      - { binary: ov_SC02_003, vram: 0x80131340, name: func_80131340, h_exact: 458f6839f9da5537d383d4db85e6b8295e8734a2 }
+      - { binary: ov_SC02_004, vram: 0x80131340, name: func_80131340, h_exact: fd25b26c481a70063be291f73052abca93be1202 }
+      - { binary: ov_SC02_005, vram: 0x80131340, name: func_80131340, h_exact: 84b4a4ce5c1baf9a0e5a4f8e63a696359f814723 }
+      - { binary: ov_SC02_011, vram: 0x80131340, name: func_80131340, h_exact: fd7c1559172a418fba64cfeb3b4ad365bf0b2381 }
+      - { binary: ov_SC02_015, vram: 0x80131340, name: func_80131340, h_exact: 216705fc9f13612edb6083b59b27922e3cc825f6 }
+      - { binary: ov_SC02_016, vram: 0x80131340, name: func_80131340, h_exact: 452f41165ab3ac12019a3a30bf5a41fca5915acb }
+      - { binary: ov_SC02_017, vram: 0x80131340, name: func_80131340, h_exact: f9a35a822cbb988c750d94bec4b97f09a2192649 }
+      - { binary: ov_SC02_021, vram: 0x80131340, name: func_80131340, h_exact: 6bacb65055b214fddfd5f9fde0fc0794de612e06 }
+      - { binary: ov_SC02_026, vram: 0x80131340, name: func_80131340, h_exact: eeb5205da38c252aec852ce7f1159d5c7820965d }
+      - { binary: ov_SC02_027, vram: 0x80131340, name: func_80131340, h_exact: b71ada129c27fc6fbd5412a5eeda9526bb55d6bc }
+      - { binary: ov_SC02_028, vram: 0x80131340, name: func_80131340, h_exact: 63ed05f86b1ddc5b2e8246bd7b9a5fdf374a3f16 }
+      - { binary: ov_SC02_031, vram: 0x80131340, name: func_80131340, h_exact: 7640cb1eb0cc02fef22983cc22b26374f26b765b }
+      - { binary: ov_SC02_035, vram: 0x80131340, name: func_80131340, h_exact: 9d25d22e89148bdfb784dfd29bc0685700a03bce }
+      - { binary: ov_SC02_037, vram: 0x80131340, name: func_80131340, h_exact: 26cfe4b1ec396d83e4beca4e3da8a90b714b8abf }
+      - { binary: ov_SC02_039, vram: 0x80131340, name: func_80131340, h_exact: 986396b9cc01c127ff2b9c4b333c741a2aaeb44f }
+      - { binary: ov_SC02_041, vram: 0x80131340, name: func_80131340, h_exact: f708f17910c498085dd3811b9cb27b647af8aa73 }
+      - { binary: ov_SC03_001, vram: 0x80131340, name: func_80131340, h_exact: 7c7f1f823f0c5959da2ec84465406488a63609c3 }
+      - { binary: ov_SC03_002, vram: 0x80131340, name: func_80131340, h_exact: d58562f980504cff0bbf94853fbbec7953fe4c2d }
+      - { binary: ov_SC03_003, vram: 0x80131340, name: func_80131340, h_exact: aa431e1b05585ae388908653378d51c02300d850 }
+      - { binary: ov_SC03_006, vram: 0x80131340, name: func_80131340, h_exact: bed3884db3b7d373a72007a7eef6977fa6c67bc4 }
+      - { binary: ov_SC03_007, vram: 0x80131340, name: func_80131340, h_exact: 094c4fc1208826d3d48d30721d18c7c7d397238f }
+      - { binary: ov_SC03_010, vram: 0x80131340, name: func_80131340, h_exact: 49a6067d81f76c4246b5eb34da860cf3c24ea5ff }
+      - { binary: ov_SC03_011, vram: 0x80131340, name: func_80131340, h_exact: 02439f88156373aa08ed0bba80b5c8317c62611c }
+      - { binary: ov_SC03_012, vram: 0x80131340, name: func_80131340, h_exact: 8dd9b77d0d489815901f8f984878eaa4c5e059fc }
+      - { binary: ov_SC03_013, vram: 0x80131340, name: func_80131340, h_exact: 3ff936dc9efda59a2d0630773354d1caefd30788 }
+      - { binary: ov_SC03_014, vram: 0x80131340, name: func_80131340, h_exact: 7d7449755293629985e54a1dd58eac7b75d47a82 }
+      - { binary: ov_SC03_015, vram: 0x80131340, name: func_80131340, h_exact: 7d7449755293629985e54a1dd58eac7b75d47a82 }
+      - { binary: ov_SC03_023, vram: 0x80131340, name: func_80131340, h_exact: 615ca309ae0948b80a8c21cfb8049f3e4d26bc12 }
+      - { binary: ov_SC03_024, vram: 0x80131340, name: func_80131340, h_exact: 6c5d4810253fa8e56f39e25035b6aabb07baea57 }
+      - { binary: ov_SC03_028, vram: 0x80131340, name: func_80131340, h_exact: 2748712de1856c0dfd3fddc65426c3d261e2a509 }
+      - { binary: ov_SC03_029, vram: 0x80131340, name: func_80131340, h_exact: e9416e3df77b38e1124d3a949200d7d92a6715ea }
+      - { binary: ov_SC03_030, vram: 0x80131340, name: func_80131340, h_exact: c3c0359deb688b50aef4c293c1dd56703ec74df1 }
+      - { binary: ov_SC03_031, vram: 0x80131340, name: func_80131340, h_exact: 41748b47fcf37bb10a74de208908e894af681936 }
+      - { binary: ov_SC03_089, vram: 0x80131340, name: func_80131340, h_exact: 74c8da1298a58155f2453dece15111ad75a80a7b }
+      - { binary: ov_SC03_090, vram: 0x80131340, name: func_80131340, h_exact: 7c0b8ea485f75fd19f86d03060efe1e71533cb06 }
+      - { binary: ov_SC03_091, vram: 0x80131340, name: func_80131340, h_exact: ff91eed506bc131fd7c051934daedc1405a4f661 }
+      - { binary: ov_SC03_092, vram: 0x80131340, name: func_80131340, h_exact: 4eb60102f87893c8c63f223ae9a442da3dbd790a }
+      - { binary: ov_SC03_093, vram: 0x80131340, name: func_80131340, h_exact: ccfe103cd0dd6a2e0a3639c560e754e3e86111b1 }
+      - { binary: ov_SC03_094, vram: 0x80131340, name: func_80131340, h_exact: 2f7c6bcb1abd2242c64c13aaca8511db9cffacc1 }
+      - { binary: ov_SC03_095, vram: 0x80131340, name: func_80131340, h_exact: 62a4b8276353d74eefc29dc9b77423e2cf502311 }
+      - { binary: ov_SC03_096, vram: 0x80131340, name: func_80131340, h_exact: a62ee8068a9823328b777f9f0383a7886b45fcc6 }
+      - { binary: ov_SC03_097, vram: 0x80131340, name: func_80131340, h_exact: 129765488d3048f677d46cc1c60a42e6a8a69bf2 }
+      - { binary: ov_SC03_098, vram: 0x80131340, name: func_80131340, h_exact: 02c9420601dac760080d1ed0876c08410b4ce0dc }
+      - { binary: ov_SC03_099, vram: 0x80131340, name: func_80131340, h_exact: c125b8321cf4140b94d675fb85bc94c2d6d9471f }
+      - { binary: ov_SC03_100, vram: 0x80131340, name: func_80131340, h_exact: 6516ff1352a85b596d45e0efdddc03d4bc6dc0b6 }
+      - { binary: ov_SC03_101, vram: 0x80131340, name: func_80131340, h_exact: eca5977a8252fa5317973bafa76e03be3a50bafc }
+      - { binary: ov_SC03_102, vram: 0x80131340, name: func_80131340, h_exact: e209afe354f0c89e9b7e348cba901f0610f7e472 }
+      - { binary: ov_SC03_103, vram: 0x80131340, name: func_80131340, h_exact: 6f1ec80572c0c055a540b0b33ef09c64026edb82 }
+      - { binary: ov_SC03_104, vram: 0x80131340, name: func_80131340, h_exact: 6944c7749ad2b2d31c083d8cc81445f611ae9beb }
+      - { binary: ov_SC03_105, vram: 0x80131340, name: func_80131340, h_exact: b8ec468af5333c99dcfb3de9fd434874a8b4e149 }
+      - { binary: ov_SC03_107, vram: 0x80131340, name: func_80131340, h_exact: 374d12264f46a4d7d25705861243421e16733583 }
+      - { binary: ov_SC03_108, vram: 0x80131340, name: func_80131340, h_exact: b0b72ecfe6b55bc216bbde4b0e7d98e4343e8af7 }
+      - { binary: ov_SC03_109, vram: 0x80131340, name: func_80131340, h_exact: 623437d04900bec78d9533bf384eaba0c332e571 }
+      - { binary: ov_SC03_110, vram: 0x80131340, name: func_80131340, h_exact: a42f719130bdbfdad710eac359233fa396ac5a88 }
+      - { binary: ov_SC03_111, vram: 0x80131340, name: func_80131340, h_exact: b31e9f8cad52138cb15a6eadef5288e05275acea }
+      - { binary: ov_SC03_112, vram: 0x80131340, name: func_80131340, h_exact: 2c3e6a5a1061ffebf934c6105660b5a3436a00b1 }
+      - { binary: ov_SC03_113, vram: 0x80131340, name: func_80131340, h_exact: a2946172cd3a3c0bf82050c912eb04ec7f0a3ff2 }
+      - { binary: ov_SC03_114, vram: 0x80131340, name: func_80131340, h_exact: 0eca7507144c9ec176c8d14f8b3004b2c87095b8 }
+      - { binary: ov_SC03_115, vram: 0x80131340, name: func_80131340, h_exact: c1e84b73b721172ad493f109f1b1c6fa8ee2c6f0 }
+      - { binary: ov_SC03_116, vram: 0x80131340, name: func_80131340, h_exact: 347da6bbdb93ecc46e8328b8bbde19eeee804300 }
+      - { binary: ov_SC03_117, vram: 0x80131340, name: func_80131340, h_exact: 1e332ecc51bac433d94b8bd10e6edcd87ef98016 }
+      - { binary: ov_SC03_118, vram: 0x80131340, name: func_80131340, h_exact: 14f8562c05ed40ffb1aa8ea6aff3b7b1614d7e64 }
+      - { binary: ov_SC03_119, vram: 0x80131340, name: func_80131340, h_exact: 14f8562c05ed40ffb1aa8ea6aff3b7b1614d7e64 }
+      - { binary: ov_SC03_121, vram: 0x80131340, name: func_80131340, h_exact: f9e8c9387abbc74f7236758dfa522d384ed2eda0 }
+      - { binary: ov_SC03_124, vram: 0x80131340, name: func_80131340, h_exact: 9c51003ac14acdcf428ad7029d794b5c20a8876c }
+      - { binary: ov_SC03_125, vram: 0x80131340, name: func_80131340, h_exact: 341e6241c2549de99cb17903928447acd83d8d62 }
+      - { binary: ov_SC03_126, vram: 0x80131340, name: func_80131340, h_exact: 0021791e915ae0b95cd6be46b7453a3b18fe4bd8 }
+      - { binary: ov_SC04_000, vram: 0x80131340, name: func_80131340, h_exact: 263250c0f585333fa4adecdc9e71a897cc63d270 }
+      - { binary: ov_SC04_002, vram: 0x80131340, name: func_80131340, h_exact: 6551b864f93447009b6000daa7bcd1554dfae9c1 }
+      - { binary: ov_SC04_003, vram: 0x80131340, name: func_80131340, h_exact: 265fb69de4577ea6be065f16bfead242b6e93468 }
+      - { binary: ov_SC04_004, vram: 0x80131340, name: func_80131340, h_exact: 0b4912b6a811651e5de9af87d613450ae2d15423 }
+      - { binary: ov_SC04_005, vram: 0x80131340, name: func_80131340, h_exact: cc5fc79b2222fc9b814da769d90e81b2e0416f00 }
+      - { binary: ov_SC04_006, vram: 0x80131340, name: func_80131340, h_exact: 8601882076686d3863cea06964965bcb1c35f2e2 }
+      - { binary: ov_SC04_007, vram: 0x80131340, name: func_80131340, h_exact: 5f60bc0292240f6dab65df144fd318cb164aa654 }
+      - { binary: ov_SC04_008, vram: 0x80131340, name: func_80131340, h_exact: 1a77bd5ea69238cd7259157736bf6e80cd3cbb92 }
+      - { binary: ov_SC04_009, vram: 0x80131340, name: func_80131340, h_exact: 32f7d4534f3de0cc3a620a03979e531fbc2aab3a }
+      - { binary: ov_SC04_010, vram: 0x80131340, name: func_80131340, h_exact: 6379fe7c43f436e7e650d943146c5bfb1dd3b91b }
+      - { binary: ov_SC04_011, vram: 0x80131340, name: func_80131340, h_exact: 1fd16e12f0c2731121521235eaa3287e8bf4df71 }
+      - { binary: ov_SC04_012, vram: 0x80131340, name: func_80131340, h_exact: bbea6793d95495544a0e73ef53ae931ae49ab04d }
+      - { binary: ov_SC04_015, vram: 0x80131340, name: func_80131340, h_exact: 77a79d668ba7bbbc6225653d995827a80fb25c65 }
+      - { binary: ov_SC04_016, vram: 0x80131340, name: func_80131340, h_exact: f5bc51660c2b1f7b50656e8ebdc6d2f1f9c7225e }
+      - { binary: ov_SC04_018, vram: 0x80131340, name: func_80131340, h_exact: b6eca51125daa1e017200b4cfd722769bce128e4 }
+      - { binary: ov_SC04_019, vram: 0x80131340, name: func_80131340, h_exact: b6eca51125daa1e017200b4cfd722769bce128e4 }
+      - { binary: ov_SC04_020, vram: 0x80131340, name: func_80131340, h_exact: fcb08f11654024d2c61dd4ee967dafa81517a189 }
+      - { binary: ov_SC04_021, vram: 0x80131340, name: func_80131340, h_exact: 0021791e915ae0b95cd6be46b7453a3b18fe4bd8 }
+      - { binary: ov_SC05_000, vram: 0x80131340, name: func_80131340, h_exact: 71002a384a35aa1e2bef6e8902c40bddb2380856 }
+      - { binary: ov_SC05_001, vram: 0x80131340, name: func_80131340, h_exact: d68f97a57a4a278646e5944f3bd09cd23ce8ee37 }
+      - { binary: ov_SC05_002, vram: 0x80131340, name: func_80131340, h_exact: 0123aa964d25560d0dda518fd2380b265b1ca18f }
+      - { binary: ov_SC05_003, vram: 0x80131340, name: func_80131340, h_exact: 733bcdba40f81032fc74715be7540858ca385b2d }
+      - { binary: ov_SC05_004, vram: 0x80131340, name: func_80131340, h_exact: 5f289f9a386464f4c5d22ca28974fed58d21a07e }
+      - { binary: ov_SC05_005, vram: 0x80131340, name: func_80131340, h_exact: 624d48b976b31660feb58f628bb42ab89ae86f48 }
+      - { binary: ov_SC05_006, vram: 0x80131340, name: func_80131340, h_exact: bbbb7273d53b1567d786622dc3b8deb9cf78ff4f }
+      - { binary: ov_SC05_007, vram: 0x80131340, name: func_80131340, h_exact: b169f6e5ae9b57b669be7803bf6d4b30d7d6ccfc }
+      - { binary: ov_SC05_008, vram: 0x80131340, name: func_80131340, h_exact: c68f82b672cc33abeeebc2ad6f391ab633c9702c }
+      - { binary: ov_SC05_009, vram: 0x80131340, name: func_80131340, h_exact: 0d6a9382eb18e0988958aa4123946e653afc326d }
+      - { binary: ov_SC05_010, vram: 0x80131340, name: func_80131340, h_exact: e9c2a91670ff5d3601d2130b0c28e1c0b6188aa2 }
+      - { binary: ov_SC05_011, vram: 0x80131340, name: func_80131340, h_exact: 0e3aaa5f4bcd01060bb02b946c1999945e51891e }
+      - { binary: ov_SC05_017, vram: 0x80131340, name: func_80131340, h_exact: 0594de111f029afd477d584c4d746d8e69254866 }
+      - { binary: ov_SC05_018, vram: 0x80131340, name: func_80131340, h_exact: 2e9d06fed339febae78142b9acdb48f1ad98885f }
+      - { binary: ov_SC05_019, vram: 0x80131340, name: func_80131340, h_exact: 0021791e915ae0b95cd6be46b7453a3b18fe4bd8 }
+      - { binary: ov_SC06_000, vram: 0x80131340, name: func_80131340, h_exact: fc577045b028332b02038abd78a3057b52d2dfb6 }
+      - { binary: ov_SC06_006, vram: 0x80131340, name: func_80131340, h_exact: 691070fb0b731ac21ab1ecba20e6cd36ff321d6a }
+      - { binary: ov_SC06_008, vram: 0x80131340, name: func_80131340, h_exact: a86c9d8d637c09c097529b4fec42e8574e65dd30 }
+      - { binary: ov_SC06_010, vram: 0x80131340, name: func_80131340, h_exact: f5b6339a0eca0dc3a0ffef41c8d5902b2dc4b6fb }
+      - { binary: ov_SC06_011, vram: 0x80131340, name: func_80131340, h_exact: cab483bd6e6c0d012cfe03a8e4815b3287be123c }
+      - { binary: ov_SC06_013, vram: 0x80131340, name: func_80131340, h_exact: f793c89e9982268ce0aae66dfe017ce6744cd80a }
+      - { binary: ov_SC06_014, vram: 0x80131340, name: func_80131340, h_exact: a40344416151f2555787d58c2d7b24b5ceaac53d }
+      - { binary: ov_SC06_015, vram: 0x80131340, name: func_80131340, h_exact: d91a4dbb2beb40f7d7fbd8fd799e1d5a231bcf1e }
+      - { binary: ov_SC06_016, vram: 0x80131340, name: func_80131340, h_exact: 887c26b7e73cdbab36150b8180c19184b442c0e9 }
+      - { binary: ov_SC06_018, vram: 0x80131340, name: func_80131340, h_exact: 87a0b9b58920a89494daca15f66f788533fa6f55 }
+      - { binary: ov_SC06_020, vram: 0x80131340, name: func_80131340, h_exact: 3aff03b5970c9c213da368895bda729aaed44989 }
+      - { binary: ov_SC06_022, vram: 0x80131340, name: func_80131340, h_exact: 478cee42a67072ec32ce8cf99fd635d3bcbef6bf }
+      - { binary: ov_SC06_024, vram: 0x80131340, name: func_80131340, h_exact: 074c34e5ceeeae811fa9234d88a296229aba0ca7 }
+      - { binary: ov_SC06_025, vram: 0x80131340, name: func_80131340, h_exact: 482962ac61b03eecfa62f90e50d3eff542099172 }
+      - { binary: ov_SC06_027, vram: 0x80131340, name: func_80131340, h_exact: 9221308d3776920615cd1879c735914030cc8ecf }
+      - { binary: ov_SC06_029, vram: 0x80131340, name: func_80131340, h_exact: 9fd89d6fc83e76906e76ad58b38470064c9e316f }
+      - { binary: ov_SC06_030, vram: 0x80131340, name: func_80131340, h_exact: 16c37c39374cc6adae7bb6194d0c5d4034939fe9 }
+      - { binary: ov_SC06_032, vram: 0x80131340, name: func_80131340, h_exact: 4176d85d98233d93415b703a23b224862a7f0551 }
+      - { binary: ov_SC06_033, vram: 0x80131340, name: func_80131340, h_exact: a8c8667b508d15b3cc04d77d01050157cf9e5065 }
+      - { binary: ov_SC07_000, vram: 0x80131340, name: func_80131340, h_exact: beb63f6a5364043cd012c308794e536ff73450e3 }
+      - { binary: ov_SC07_001, vram: 0x80131340, name: func_80131340, h_exact: 702dca6a509f6b36b1bac69d8e9e1c304dcf72e5 }
+      - { binary: ov_SC07_002, vram: 0x80131340, name: func_80131340, h_exact: 996613b3261222cdc9ab26b1c1ef18ddea867895 }
+      - { binary: ov_SC07_006, vram: 0x80131340, name: func_80131340, h_exact: e1c164ce7e1acda86c87b7d8e0ad037e7de94414 }
+      - { binary: ov_SC07_007, vram: 0x80131340, name: func_80131340, h_exact: ee4bd997f2596829f3bf7cfca6b35334ac65168a }
+      - { binary: ov_SC07_008, vram: 0x80131340, name: func_80131340, h_exact: a8c7222a9c3ccaa360bcdae7fd708921eb057748 }
+      - { binary: ov_SC07_009, vram: 0x80131340, name: func_80131340, h_exact: 6cd1a5189b5942b2421ceef7a940a6bcaf5cfcfe }
+      - { binary: ov_SC07_010, vram: 0x80131340, name: func_80131340, h_exact: 4e87836eacb900847c10dcb66403edc407adb55b }
+      - { binary: ov_SC07_011, vram: 0x80131340, name: func_80131340, h_exact: e532524e698fa62aedaefd9e2eeee469c28b8584 }
+  - id: T_func_8013BC7C
+    tier: h_text
+    hash: 4ce8eaf331727c4ed41e64159ea985a445a23ac7
+    source: src/shared/ov/func_8013BC7C.h
+    func: func_8013BC7C
+    members:
+      - { binary: ov_MAIN_012, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 3742199566180b98503e260e17b62b3b3c87ae55 }
+      - { binary: ov_SC01_000, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 069f13d0a687f65f77224e540fabf677c893b4fb }
+      - { binary: ov_SC01_001, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: e2eaebbf4e19e4c59245d1c1c295fed0a07e120c }
+      - { binary: ov_SC01_004, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 8867e08668c137f6077e5c0450d6f1dd64cbe39c }
+      - { binary: ov_SC01_005, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 30b2331e633649fa07be854ee235453f2c3837d9 }
+      - { binary: ov_SC01_006, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 30b2331e633649fa07be854ee235453f2c3837d9 }
+      - { binary: ov_SC01_008, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: c3b5f65f1915832981d3a07a0ac4e7196c0902da }
+      - { binary: ov_SC01_009, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 5f14e7a78db98782c1bb94e7d9097dfd795ac216 }
+      - { binary: ov_SC01_074, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 810a47e7f9e350253134c5a8cfe49310536cead4 }
+      - { binary: ov_SC01_077, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 13f29a9ff17cd72af92b0c828430d88ee2ac378f }
+      - { binary: ov_SC01_080, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 88419f0a8a05030fb573758ed5c79edadee8fc2c }
+      - { binary: ov_SC01_084, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 3b618d15fb743245b1fe9c00bf2d81cacbbd4fe3 }
+      - { binary: ov_SC02_000, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 9c15b1c00fe1ed35e3d57fafc4ee56611cd96fa3 }
+      - { binary: ov_SC02_003, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 9c15b1c00fe1ed35e3d57fafc4ee56611cd96fa3 }
+      - { binary: ov_SC02_004, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 2ea140ec529de0a95eea60b09ac69bc8821da4a3 }
+      - { binary: ov_SC02_005, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 467f28ec47755b62e108c5da033534a47b6198aa }
+      - { binary: ov_SC02_011, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: bef2e34115ae1d449dbe1200229086ddc09074fc }
+      - { binary: ov_SC02_015, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: f7a2492e1d06c89fda5c7f1921a9804a99865fad }
+      - { binary: ov_SC02_016, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 047b4cb21752b6480fb8808099ffad204d0c3287 }
+      - { binary: ov_SC02_017, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 4aea876c06a10de71c785dd3f3c98f909c7992dd }
+      - { binary: ov_SC02_021, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 16ad124a6e9a0df3aa3bfc2e2b3a8f487d7d6dec }
+      - { binary: ov_SC02_026, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: a9a590644b782159f630c955ae1e01979651e72d }
+      - { binary: ov_SC02_027, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 0552060e5c37b97ff4d69511435f80f5db698125 }
+      - { binary: ov_SC02_028, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 58604522a7f85ffdc728490f1104f73ce92e7257 }
+      - { binary: ov_SC02_031, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 3d16a5bedc8ebac05112552ba44421c493e5f91f }
+      - { binary: ov_SC02_035, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: dd06d96720f153d14d1d0866975f5aef80f8ebda }
+      - { binary: ov_SC02_037, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 9baad20215c87156c91fc6d8e09816292c10f7e1 }
+      - { binary: ov_SC02_039, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: dda0b17cfd13af21b6978360c10cd8d22f67f33c }
+      - { binary: ov_SC02_041, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 618a1bbb66c582077bc9024475a6b13bec091926 }
+      - { binary: ov_SC03_001, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 18d42834721b0e1f39261c731aa809b31ae7ffbe }
+      - { binary: ov_SC03_002, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 013c3e23929d4c1adeea4dde0c467a557923595e }
+      - { binary: ov_SC03_003, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 65a1c5853c87b5fb87a34fd2568359991741b99c }
+      - { binary: ov_SC03_006, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 5b869e7bdb7c422ee54084c5f0eba81cb927845f }
+      - { binary: ov_SC03_007, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 62ba91aa27d576a4b3155d72a15a24009bd6c1cc }
+      - { binary: ov_SC03_010, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: f43b7849ed54b428e75af9b6dd78c7dbe351feef }
+      - { binary: ov_SC03_011, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 049d663d8606808827d67e2418934b4b54c6b92f }
+      - { binary: ov_SC03_012, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 58d0147c26d8f5703f3acdb1992e26609da1ef75 }
+      - { binary: ov_SC03_013, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 359fdd4c69b44042528aee8c5ba003b5fd2d4b1c }
+      - { binary: ov_SC03_014, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 0cc6dd4c87cc5105324944a1fba8ba3c1c3d2828 }
+      - { binary: ov_SC03_015, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 0cc6dd4c87cc5105324944a1fba8ba3c1c3d2828 }
+      - { binary: ov_SC03_023, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 870ffcdcecb4d129de86d1ae195b6a8f1e97ae60 }
+      - { binary: ov_SC03_024, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 089bf6fdb26c12b53502168b49ca77a66f71ce6d }
+      - { binary: ov_SC03_028, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 35ac64ee27b29bbf242b32b954b38e156c8504c6 }
+      - { binary: ov_SC03_029, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 48b0bc434ab26672fb63c2f4e3221a60d7828be7 }
+      - { binary: ov_SC03_030, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 4521769f61fa4771412aff8d5e4e0c0a92853ae9 }
+      - { binary: ov_SC03_031, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 86f7a1e472884c03c5d1ca0d4810ae95f27ad69e }
+      - { binary: ov_SC03_089, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 954276a31947488817122a68e11e6b3d6fc77fc2 }
+      - { binary: ov_SC03_090, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: fb20e9495d511fba1a9d1e03995fbf6be7b0fa74 }
+      - { binary: ov_SC03_091, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 263f526892029ef7f3eb7a61ece49ecf2ea6e534 }
+      - { binary: ov_SC03_092, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 3f9e23d4e049884a3fa3406814b9af9be5303b47 }
+      - { binary: ov_SC03_093, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 2ed263998890ec218cf969674458824d194a6354 }
+      - { binary: ov_SC03_094, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: cd577d9f04e55a79b5b0093f8e18c81283ca658b }
+      - { binary: ov_SC03_095, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 7879e3d75e8ec1453788e55def8d8cc707a5bda1 }
+      - { binary: ov_SC03_096, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: d56afc42cb3e157b7b5b259d804b64d3109fe8bd }
+      - { binary: ov_SC03_097, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 4ccb958106cc96d86ced4acd5aa1c681fe83d1c8 }
+      - { binary: ov_SC03_098, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 8aca745ebe514e8725b7d091fb29081eac63dabf }
+      - { binary: ov_SC03_099, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 7284e9769414803520cdefe00d89ae35c65d1c26 }
+      - { binary: ov_SC03_100, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 5b0bcb99215c4eb811ab7194e14fb6dcca48d27e }
+      - { binary: ov_SC03_101, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 7e8f4ca0a7aa81486132b0c0c0dfedb1f3b35a7e }
+      - { binary: ov_SC03_102, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 25622cdf1c28b8d2befd2fa3562eba0bb5be4c6c }
+      - { binary: ov_SC03_103, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 12d44c8a2731e839715e9c5bc21c51276c860b0b }
+      - { binary: ov_SC03_104, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 26bab0c6d5f4a14246b133a8cbeb0f4b7ea14ad1 }
+      - { binary: ov_SC03_105, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 028131670cf7aeef01dd9392edf72bf1ae76f6ee }
+      - { binary: ov_SC03_107, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: ffe6e2cac8c063e0a0033159e9815ecab9a4e34c }
+      - { binary: ov_SC03_108, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: bc6ad99f8dc1e81e1f47c3bcb2c94e79dce73078 }
+      - { binary: ov_SC03_109, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: fe1f2356f7a53ee73aea5f318e8e2986f212ca8e }
+      - { binary: ov_SC03_110, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: cd31b29a365db20421970090bebdc6125ac7dfa9 }
+      - { binary: ov_SC03_111, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 3ab4641701895ab93a6e8546a8d5840b86bfb1a2 }
+      - { binary: ov_SC03_112, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 3764d9946b08b63eb0bce19493b713685dd33ca8 }
+      - { binary: ov_SC03_113, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 350185afb1960258cb3df12b05e2e21c75d33ad2 }
+      - { binary: ov_SC03_114, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: b1e7932b8ed76382b8acef7090abe4f39053e625 }
+      - { binary: ov_SC03_115, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: d7066e418cb0e78c8ab8197c56b82ad97ada74b9 }
+      - { binary: ov_SC03_116, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: de29ff73821748f45f2463a20fad6a7c41fd1edd }
+      - { binary: ov_SC03_117, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 19919b8dd7db3f799f523746de23818b934b7b62 }
+      - { binary: ov_SC03_118, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 3b1bcf0a8fdb7097ac8d523ab9a72749350e0cb7 }
+      - { binary: ov_SC03_119, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 3b1bcf0a8fdb7097ac8d523ab9a72749350e0cb7 }
+      - { binary: ov_SC03_121, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 0184cfdfee7aa5fc48b702427f1cf067e6294d2b }
+      - { binary: ov_SC03_124, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 9110e54bf0d4edf131282a98358a8375c019cb4c }
+      - { binary: ov_SC03_125, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: bb14c93a3ef8a7db990e497056596cad2306c02e }
+      - { binary: ov_SC03_126, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 8042ae05eea59dfb249b1e483f19196a5fd6d7fd }
+      - { binary: ov_SC04_000, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: f15c6b0efd1945fb81521b3fc782fc26f4d9fc90 }
+      - { binary: ov_SC04_002, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 46c01fa5d066b7042125d86b183972a09e05dd7c }
+      - { binary: ov_SC04_003, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: b800ba0f160ceda51a932b52e18d1f7995b0d528 }
+      - { binary: ov_SC04_004, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 9bbfa196b7e4381ce81375544a834758b0cc36bf }
+      - { binary: ov_SC04_005, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 37c1422dd3e50ab5bd45107ef7d3f16854bceb1e }
+      - { binary: ov_SC04_006, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: dfc8d32f6ac6c0e6475121310f96524b16b63afd }
+      - { binary: ov_SC04_007, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: db34d0b768d6f3831ad1709f260565ee6a5f1770 }
+      - { binary: ov_SC04_008, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 422ac8220ecc980515df6dc0f8512abe80a92fbe }
+      - { binary: ov_SC04_009, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 0f739d059b9949c0561116bdaf335bc756d82abb }
+      - { binary: ov_SC04_010, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 1e8ad0726683173d41b2a52af16ed5e472ae2f0e }
+      - { binary: ov_SC04_011, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 947dabc8ad5fe5dca77d81487d04ea571a4113f0 }
+      - { binary: ov_SC04_012, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 5647350a25c5bd1092e4eb614e5b6933cf8b1d22 }
+      - { binary: ov_SC04_015, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: a22affa525d98c336db8dc3c3811cc6a9c34a972 }
+      - { binary: ov_SC04_016, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 2f56b57d1f227ee611036dff190b3fd517c14a4a }
+      - { binary: ov_SC04_018, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: f7ec1bbcfb88ee9b4d955dcab336ae4a5abe9665 }
+      - { binary: ov_SC04_019, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: f7ec1bbcfb88ee9b4d955dcab336ae4a5abe9665 }
+      - { binary: ov_SC04_020, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: d2cd8c3006c674a7112818aef2b2a57bf46da737 }
+      - { binary: ov_SC04_021, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 8042ae05eea59dfb249b1e483f19196a5fd6d7fd }
+      - { binary: ov_SC05_000, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: db2bbb1a847bdf9a5a17fc52a8ed51bc891cb05b }
+      - { binary: ov_SC05_001, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: b76834ea6dd87b55c9aec50db35804393bcc3153 }
+      - { binary: ov_SC05_002, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: f7ba0544d6cdab4f56851db6dec9fa35ec4b8130 }
+      - { binary: ov_SC05_003, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 524ff3a3ec4c252cdec8e90356aac0aad1a0ef89 }
+      - { binary: ov_SC05_004, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: b2442d3d4c9a884f4bfd6a44ba2a75f46ea61f81 }
+      - { binary: ov_SC05_005, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 2d21bb51def9b1937c690e95eb502fcb4a2e96b3 }
+      - { binary: ov_SC05_006, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 98082e0be78c0be946adbafc3ae89503f035985b }
+      - { binary: ov_SC05_007, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 92a8567c485f2dbe40d799fcd6db4a6d0800ea50 }
+      - { binary: ov_SC05_008, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: bea4c86b6e0e82d97c6f176bd25a1a6ef0313c40 }
+      - { binary: ov_SC05_009, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 422ac8220ecc980515df6dc0f8512abe80a92fbe }
+      - { binary: ov_SC05_010, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: c3c9659a9615b7f14ba9237e9b209fde33a1ddfb }
+      - { binary: ov_SC05_011, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 4c84a13d2256413c3e866de55db551a349d66026 }
+      - { binary: ov_SC05_017, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: bc8c591acae05420e5e2b8d67386e097766bfb8c }
+      - { binary: ov_SC05_018, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: b5b6d585df43114aff044bc58a3945a5960c1836 }
+      - { binary: ov_SC05_019, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 8042ae05eea59dfb249b1e483f19196a5fd6d7fd }
+      - { binary: ov_SC06_000, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: df7b2f8820c4cc3dba305bdf13ae8f262c283f3b }
+      - { binary: ov_SC06_006, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 15e14dca3b57b44828fabd4c62d76283ce3cf2b3 }
+      - { binary: ov_SC06_008, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 319e55df533783f1d48326ce093a8dc291b4eac1 }
+      - { binary: ov_SC06_010, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 456b7035a6ce09a2dae757e02af9cc6a95234f58 }
+      - { binary: ov_SC06_011, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: df7bad346315b3f992cc86408f2d71cbffa87def }
+      - { binary: ov_SC06_013, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 21bc2f527f8f8757cbc693131659584c0b534162 }
+      - { binary: ov_SC06_014, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 4b1400ad9ae091924d9e986160c4d77cf1fb4f30 }
+      - { binary: ov_SC06_015, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 6fec34442f63ff35af2a10442a11675e97cc10da }
+      - { binary: ov_SC06_016, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 087d59603740eb667c8825b70d20673967c75988 }
+      - { binary: ov_SC06_018, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 48e291036bfbce7da94b827072604fec83f6554b }
+      - { binary: ov_SC06_020, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 1a109dc4ce700881667ab6a19c11831683dad80e }
+      - { binary: ov_SC06_022, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 41acfe5983cb21995df02bf50098a011d9c463bc }
+      - { binary: ov_SC06_024, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 5579d6d036e60479bc1dcd944e8c11b717206882 }
+      - { binary: ov_SC06_025, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: f929dc0bc3a28b35c6d5e74e5f9e3c6ea62efab8 }
+      - { binary: ov_SC06_027, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: a62689ad7a2a16ab52ea9e89849cb6fce80b316b }
+      - { binary: ov_SC06_029, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 9c57c62f4eab9d736bb7750cc13c824a5be878c9 }
+      - { binary: ov_SC06_030, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 8980b179f5c3136c0e7f76085a1133c03a54abb0 }
+      - { binary: ov_SC06_032, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 90ba60b3017066ce6e1af80374594eb4d8dda5f0 }
+      - { binary: ov_SC06_033, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 0580176a3b691da37bcd8e21720066b9a463623f }
+      - { binary: ov_SC07_000, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: deef96fcae0f30d632b1bbebca44ad53fb0df39d }
+      - { binary: ov_SC07_001, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 6ef89cf60b047cfe72c9eb702073debedf812352 }
+      - { binary: ov_SC07_002, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 76762fa0a2e27a5e5a7901b646b56a0f222a1923 }
+      - { binary: ov_SC07_006, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 9854a2fce9aa7c0817c87b28a337e94ffcdccee8 }
+      - { binary: ov_SC07_007, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 2b7c253c6f931ad9bf568bf50de8e57d7421ec23 }
+      - { binary: ov_SC07_008, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 82ae73809f494f817f038c697a3ccc5224e8a8fc }
+      - { binary: ov_SC07_009, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: f2505f8cf89b08abbe5c92d7975587f90f845b93 }
+      - { binary: ov_SC07_010, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 995e15f618bf3a3a2d849c9797eb7bf5d7c78428 }
+      - { binary: ov_SC07_011, vram: 0x8013BC7C, name: func_8013BC7C, h_exact: 4d37338b09a32afc227fc2fdb77d1b7a5013075b }
+  - id: T_func_801457A4
+    tier: h_text
+    hash: 6b182a20618efe6cae4391c9a4fb99cbf7ba1d25
+    source: src/shared/ov/func_801457A4.h
+    func: func_801457A4
+    members:
+      - { binary: ov_MAIN_012, vram: 0x801457A4, name: func_801457A4, h_exact: 7260cd8c3d32c937d2c17c7fa9460c89dd52b961 }
+      - { binary: ov_SC01_000, vram: 0x801457A4, name: func_801457A4, h_exact: fef4b4d8a0b52d32ac4fed4d70f4071540742571 }
+      - { binary: ov_SC01_001, vram: 0x801457A4, name: func_801457A4, h_exact: 5b4f0d38fb92e67ec898b7558ddcc7fdb9a3bada }
+      - { binary: ov_SC01_004, vram: 0x801457A4, name: func_801457A4, h_exact: b490594a0e800606a9845cb061e1be1fbf5ff927 }
+      - { binary: ov_SC01_005, vram: 0x801457A4, name: func_801457A4, h_exact: 738db5d81c11ecdf4e2cc0de2c593840c7ba445b }
+      - { binary: ov_SC01_006, vram: 0x801457A4, name: func_801457A4, h_exact: 738db5d81c11ecdf4e2cc0de2c593840c7ba445b }
+      - { binary: ov_SC01_008, vram: 0x801457A4, name: func_801457A4, h_exact: 8b11cb72870e13893d0c55434dc6ea30935640d4 }
+      - { binary: ov_SC01_009, vram: 0x801457A4, name: func_801457A4, h_exact: 66cc6dfa27af382290055876b7a0b1f5552d9a52 }
+      - { binary: ov_SC01_074, vram: 0x801457A4, name: func_801457A4, h_exact: 92d05414f4524ced655ebc5fdf832f46b32c8b31 }
+      - { binary: ov_SC01_077, vram: 0x801457A4, name: func_801457A4, h_exact: edc3a0aa5f176fed90aada6bb7571347b1675385 }
+      - { binary: ov_SC01_080, vram: 0x801457A4, name: func_801457A4, h_exact: 3b6c918046c1287cd021ce098bc8dd49e470e6e4 }
+      - { binary: ov_SC01_084, vram: 0x801457A4, name: func_801457A4, h_exact: 34a13c2b54414d463478dbde9eca1f26fbcb8ab3 }
+      - { binary: ov_SC02_000, vram: 0x801457A4, name: func_801457A4, h_exact: 0e15a3c952198e0cdd66e9d06f277151dbd99f71 }
+      - { binary: ov_SC02_003, vram: 0x801457A4, name: func_801457A4, h_exact: 0e15a3c952198e0cdd66e9d06f277151dbd99f71 }
+      - { binary: ov_SC02_004, vram: 0x801457A4, name: func_801457A4, h_exact: adea391d0f1e524d524f20a0f4e6867f5b880d46 }
+      - { binary: ov_SC02_005, vram: 0x801457A4, name: func_801457A4, h_exact: 92cd4a8f64f9af9c2a19736ed55be210772455fe }
+      - { binary: ov_SC02_011, vram: 0x801457A4, name: func_801457A4, h_exact: 87eca926e3399dce157a0824957a03dd4afc4969 }
+      - { binary: ov_SC02_015, vram: 0x801457A4, name: func_801457A4, h_exact: 4ad744a2eb9420ebe027749e393ec997d4600c72 }
+      - { binary: ov_SC02_016, vram: 0x801457A4, name: func_801457A4, h_exact: ac9b7dcee0108f7f0d79249e1d36e409d3afdf94 }
+      - { binary: ov_SC02_017, vram: 0x801457A4, name: func_801457A4, h_exact: a7220e72c7f7203616bbc7128a0ad89bf070a815 }
+      - { binary: ov_SC02_021, vram: 0x801457A4, name: func_801457A4, h_exact: 5c9d61cf6c52c4bd421ce2dda418735396eed3aa }
+      - { binary: ov_SC02_026, vram: 0x801457A4, name: func_801457A4, h_exact: 91b29de1265f3b4f887fccb4e1bcf213737c5907 }
+      - { binary: ov_SC02_027, vram: 0x801457A4, name: func_801457A4, h_exact: b0758365353e585247763e7cf995a4e52f829ea8 }
+      - { binary: ov_SC02_028, vram: 0x801457A4, name: func_801457A4, h_exact: 765b138e045b980a811916b15ccf64a49d770a14 }
+      - { binary: ov_SC02_031, vram: 0x801457A4, name: func_801457A4, h_exact: c669b77a0eba097c0710c109adf07ff66fad83f0 }
+      - { binary: ov_SC02_035, vram: 0x801457A4, name: func_801457A4, h_exact: df9fb36fd817bb7c07e044fbe055150035b7a78f }
+      - { binary: ov_SC02_037, vram: 0x801457A4, name: func_801457A4, h_exact: faf0462b8e5367aa54d4367f779f9e1d2bb5f066 }
+      - { binary: ov_SC02_039, vram: 0x801457A4, name: func_801457A4, h_exact: b1568de756acf6335c69ad1ddbc0f2de2b18193e }
+      - { binary: ov_SC02_041, vram: 0x801457A4, name: func_801457A4, h_exact: ef7236a8ea1431d21be50d0ec70841049ad77018 }
+      - { binary: ov_SC03_001, vram: 0x801457A4, name: func_801457A4, h_exact: 483ed7eb0554a587f2222fab8d1f86ba363013d7 }
+      - { binary: ov_SC03_002, vram: 0x801457A4, name: func_801457A4, h_exact: b5940b9df6c816bc4d3439d53bb4b5f1fb11db03 }
+      - { binary: ov_SC03_003, vram: 0x801457A4, name: func_801457A4, h_exact: 914422ab0940b1a90e624671fc60d02456b25b01 }
+      - { binary: ov_SC03_006, vram: 0x801457A4, name: func_801457A4, h_exact: 85428cb77e5805ceb954f7d189490337576bf711 }
+      - { binary: ov_SC03_007, vram: 0x801457A4, name: func_801457A4, h_exact: e7ba7a4e9702966e4712faed7caeb729b6a08bf9 }
+      - { binary: ov_SC03_010, vram: 0x801457A4, name: func_801457A4, h_exact: 1eb411a6fc47d28e3fed408ce1e92c7bebaf7756 }
+      - { binary: ov_SC03_011, vram: 0x801457A4, name: func_801457A4, h_exact: c2040bd443bd6bcc415eefa237893f1c9f580c35 }
+      - { binary: ov_SC03_012, vram: 0x801457A4, name: func_801457A4, h_exact: bb3a0b27b64694fa1c6f53c7188a8650c99fe127 }
+      - { binary: ov_SC03_013, vram: 0x801457A4, name: func_801457A4, h_exact: bed6ece6f37bc31772a4ac7adb15c0689f01f0a7 }
+      - { binary: ov_SC03_014, vram: 0x801457A4, name: func_801457A4, h_exact: 1ca42e77fcca4aae27912c2aebceb1b4c971ac94 }
+      - { binary: ov_SC03_015, vram: 0x801457A4, name: func_801457A4, h_exact: 1ca42e77fcca4aae27912c2aebceb1b4c971ac94 }
+      - { binary: ov_SC03_023, vram: 0x801457A4, name: func_801457A4, h_exact: 8ab4649d66793d9261e216d74aca47bd122f6a51 }
+      - { binary: ov_SC03_024, vram: 0x801457A4, name: func_801457A4, h_exact: 248090fff13cd93117019930910d90b4e175f8b0 }
+      - { binary: ov_SC03_028, vram: 0x801457A4, name: func_801457A4, h_exact: ecd1ddc90b572d14fe976a1f2f6bec08e93931c0 }
+      - { binary: ov_SC03_029, vram: 0x801457A4, name: func_801457A4, h_exact: 41b0263a7215f29f85b1d5ec3db4bfc365e0d471 }
+      - { binary: ov_SC03_030, vram: 0x801457A4, name: func_801457A4, h_exact: 0051609a048df6d064e8bc9823e24a931ddeff4e }
+      - { binary: ov_SC03_031, vram: 0x801457A4, name: func_801457A4, h_exact: 8a63103c34de2d8805073d4293f26cb9570ce82b }
+      - { binary: ov_SC03_089, vram: 0x801457A4, name: func_801457A4, h_exact: bf3166a8e7f5b6a809ab4f7b6464c58365308496 }
+      - { binary: ov_SC03_090, vram: 0x801457A4, name: func_801457A4, h_exact: e1fe05b9c011ec18bcff519256a21fb3fdc34b02 }
+      - { binary: ov_SC03_091, vram: 0x801457A4, name: func_801457A4, h_exact: e1c2606b0407b698cdf38e5f468fe416c92b6500 }
+      - { binary: ov_SC03_092, vram: 0x801457A4, name: func_801457A4, h_exact: 89cc8e3183024f49cb5c95f52e4a168e665a1552 }
+      - { binary: ov_SC03_093, vram: 0x801457A4, name: func_801457A4, h_exact: ebdbb28eec5d70e2890dd6ae6498895e6d8602b5 }
+      - { binary: ov_SC03_094, vram: 0x801457A4, name: func_801457A4, h_exact: 7d171a99cb8898092fd84a9036145af1324df671 }
+      - { binary: ov_SC03_095, vram: 0x801457A4, name: func_801457A4, h_exact: 8ffabc9fe7da275730e21ee8a5511b050ac1b8ba }
+      - { binary: ov_SC03_096, vram: 0x801457A4, name: func_801457A4, h_exact: 444f19f09f1199cb6d91353356784b3f43edd36a }
+      - { binary: ov_SC03_097, vram: 0x801457A4, name: func_801457A4, h_exact: 337e9280a5af9c54daafd553cc31902e02a6f587 }
+      - { binary: ov_SC03_098, vram: 0x801457A4, name: func_801457A4, h_exact: fdb6e791d8edc28279457a3da19aa4c783b0faf0 }
+      - { binary: ov_SC03_099, vram: 0x801457A4, name: func_801457A4, h_exact: 50d890d8cf13331094915f860897c3fad0be7e57 }
+      - { binary: ov_SC03_100, vram: 0x801457A4, name: func_801457A4, h_exact: 05321f9eb26fd8e0be0159251e20adcf0f91a7c5 }
+      - { binary: ov_SC03_101, vram: 0x801457A4, name: func_801457A4, h_exact: a67d359e51815f0722df0165e87151528639ec8c }
+      - { binary: ov_SC03_102, vram: 0x801457A4, name: func_801457A4, h_exact: 40f9f2cb97969a07cee746caa3ce5d64e12b189f }
+      - { binary: ov_SC03_103, vram: 0x801457A4, name: func_801457A4, h_exact: ac82ab145c3659e0ec9050bc4fbcfbcdb79acf2c }
+      - { binary: ov_SC03_104, vram: 0x801457A4, name: func_801457A4, h_exact: 03d0ff003be05106ace87b3e8d75536ccf2d6295 }
+      - { binary: ov_SC03_105, vram: 0x801457A4, name: func_801457A4, h_exact: 91a573eb9093ab42bb10b04f298445db7f2e83e2 }
+      - { binary: ov_SC03_107, vram: 0x801457A4, name: func_801457A4, h_exact: 6766e6eeaffaa02582780a1aa4977a349dda10f9 }
+      - { binary: ov_SC03_108, vram: 0x801457A4, name: func_801457A4, h_exact: 1c6a86b977e68faa38b6e5cfe5fda324e0e18a25 }
+      - { binary: ov_SC03_109, vram: 0x801457A4, name: func_801457A4, h_exact: 73856986888d0a96d753693838dd57ff2e5cb55f }
+      - { binary: ov_SC03_110, vram: 0x801457A4, name: func_801457A4, h_exact: 39e4f6c924b80e298932157e8933393a476d76f5 }
+      - { binary: ov_SC03_111, vram: 0x801457A4, name: func_801457A4, h_exact: c42ac096ac9f119a516eec767fa531582fc7323c }
+      - { binary: ov_SC03_112, vram: 0x801457A4, name: func_801457A4, h_exact: 4efec549478cf31bf697806631acb7fafcbd4b70 }
+      - { binary: ov_SC03_113, vram: 0x801457A4, name: func_801457A4, h_exact: 41b9b01929fa4cf771e116decc9f2e542c60b7a4 }
+      - { binary: ov_SC03_114, vram: 0x801457A4, name: func_801457A4, h_exact: ffc1510d24c4a2ac0e757cf472d2599bc3f9f6ad }
+      - { binary: ov_SC03_115, vram: 0x801457A4, name: func_801457A4, h_exact: 64006b68b419247ae2f180609d3b62b2f99a7039 }
+      - { binary: ov_SC03_116, vram: 0x801457A4, name: func_801457A4, h_exact: ea90f3829b47932d3cb832b483dfc9fa3040309e }
+      - { binary: ov_SC03_117, vram: 0x801457A4, name: func_801457A4, h_exact: c7f4ab197bf9e347f62fe284ce404795938b1c46 }
+      - { binary: ov_SC03_118, vram: 0x801457A4, name: func_801457A4, h_exact: 7a8539c31297009967a7e615e5f7206eb9f9e807 }
+      - { binary: ov_SC03_119, vram: 0x801457A4, name: func_801457A4, h_exact: 7a8539c31297009967a7e615e5f7206eb9f9e807 }
+      - { binary: ov_SC03_121, vram: 0x801457A4, name: func_801457A4, h_exact: 655326325d732162b9948de1794abed427e59896 }
+      - { binary: ov_SC03_124, vram: 0x801457A4, name: func_801457A4, h_exact: 0857ca1202c7e8a0279f64fddd9eae85c0cd8657 }
+      - { binary: ov_SC03_125, vram: 0x801457A4, name: func_801457A4, h_exact: 7dedae57a4c0b2363beb6abe9dfa966ab289402e }
+      - { binary: ov_SC03_126, vram: 0x801457A4, name: func_801457A4, h_exact: b9863ee91d6ca708f8163153395ca5f47b7d8a53 }
+      - { binary: ov_SC04_000, vram: 0x801457A4, name: func_801457A4, h_exact: 6aed415556521449f6f0bd52f102037ad125cb7e }
+      - { binary: ov_SC04_002, vram: 0x801457A4, name: func_801457A4, h_exact: 0592a698c2f28b8bc7ae65a466461dd55176ed45 }
+      - { binary: ov_SC04_003, vram: 0x801457A4, name: func_801457A4, h_exact: 2f35348d2388aad586bff818e4920b500a2a59de }
+      - { binary: ov_SC04_004, vram: 0x801457A4, name: func_801457A4, h_exact: 8df9c2881f96fabbd7315f079f653e5b61a120c6 }
+      - { binary: ov_SC04_005, vram: 0x801457A4, name: func_801457A4, h_exact: 35a943c41043ff379d0b92266351314c71b9e17b }
+      - { binary: ov_SC04_006, vram: 0x801457A4, name: func_801457A4, h_exact: 1a9090aa754d962c31040baace403fbe57ae9645 }
+      - { binary: ov_SC04_007, vram: 0x801457A4, name: func_801457A4, h_exact: 0b25e0fd4b458fdc822cca0bbf1d6a01d5b41cd7 }
+      - { binary: ov_SC04_008, vram: 0x801457A4, name: func_801457A4, h_exact: 0870f61f9f734c9e296ba881dcb6917e27d0f69f }
+      - { binary: ov_SC04_009, vram: 0x801457A4, name: func_801457A4, h_exact: 0c9b1abed40f6249e53cafd260359230eb7b3d80 }
+      - { binary: ov_SC04_010, vram: 0x801457A4, name: func_801457A4, h_exact: 0813830f5287671e806a643c516155caa0de921e }
+      - { binary: ov_SC04_011, vram: 0x801457A4, name: func_801457A4, h_exact: dc01ca268b66101d89dad7c19e42a873856f3c4f }
+      - { binary: ov_SC04_012, vram: 0x801457A4, name: func_801457A4, h_exact: 669636c159ce1f62b9b20ea23f52b0b4fd2f1e30 }
+      - { binary: ov_SC04_015, vram: 0x801457A4, name: func_801457A4, h_exact: b409c1eff300937952ffeb0b3fd748ecbfd13e80 }
+      - { binary: ov_SC04_016, vram: 0x801457A4, name: func_801457A4, h_exact: 0373f957787f1b7f804f63ffd2da120bb65a37c0 }
+      - { binary: ov_SC04_018, vram: 0x801457A4, name: func_801457A4, h_exact: e0f52a3dc424094d9c0c41d5c8c517786e42d954 }
+      - { binary: ov_SC04_019, vram: 0x801457A4, name: func_801457A4, h_exact: e0f52a3dc424094d9c0c41d5c8c517786e42d954 }
+      - { binary: ov_SC04_020, vram: 0x801457A4, name: func_801457A4, h_exact: 0783b6655fd338b30b80110c369f47a750791314 }
+      - { binary: ov_SC04_021, vram: 0x801457A4, name: func_801457A4, h_exact: b9863ee91d6ca708f8163153395ca5f47b7d8a53 }
+      - { binary: ov_SC05_000, vram: 0x801457A4, name: func_801457A4, h_exact: b56d441a9da8fb6f06e63c2e48089919a1ddec74 }
+      - { binary: ov_SC05_001, vram: 0x801457A4, name: func_801457A4, h_exact: fcba5fe8dbd09dfa16c911caf4ff54c3e00b9617 }
+      - { binary: ov_SC05_002, vram: 0x801457A4, name: func_801457A4, h_exact: 447c67df55f8717462d96e584b896229b61033b0 }
+      - { binary: ov_SC05_003, vram: 0x801457A4, name: func_801457A4, h_exact: 4fa574c0df82d17cea3d8a07bed15d22238a9d3f }
+      - { binary: ov_SC05_004, vram: 0x801457A4, name: func_801457A4, h_exact: ee8f92763af83cb61ea8cf5435c253fa87bc5c3f }
+      - { binary: ov_SC05_005, vram: 0x801457A4, name: func_801457A4, h_exact: 7ce02d1ae07170251e5d51250297376388cc81f5 }
+      - { binary: ov_SC05_006, vram: 0x801457A4, name: func_801457A4, h_exact: ea01784ee12b3234b2f144e78a52489426affb44 }
+      - { binary: ov_SC05_007, vram: 0x801457A4, name: func_801457A4, h_exact: b00b9b8c39f4a8d6339b6207f6fb0f67306a1b93 }
+      - { binary: ov_SC05_008, vram: 0x801457A4, name: func_801457A4, h_exact: fab4501347862f04f59943937c50904b89ec650e }
+      - { binary: ov_SC05_009, vram: 0x801457A4, name: func_801457A4, h_exact: 0870f61f9f734c9e296ba881dcb6917e27d0f69f }
+      - { binary: ov_SC05_010, vram: 0x801457A4, name: func_801457A4, h_exact: 169791ff97fdfed1aa18d3deba871185a6d2ffa6 }
+      - { binary: ov_SC05_011, vram: 0x801457A4, name: func_801457A4, h_exact: 74def151658719bcc08c061b0196d7283d0dc4b2 }
+      - { binary: ov_SC05_017, vram: 0x801457A4, name: func_801457A4, h_exact: c5a6e09fd7298b4bf3751fc7b5c68bf9cc60c3ed }
+      - { binary: ov_SC05_018, vram: 0x801457A4, name: func_801457A4, h_exact: 49591d55c2beb64afa688dcbb9139daa0c848775 }
+      - { binary: ov_SC05_019, vram: 0x801457A4, name: func_801457A4, h_exact: b9863ee91d6ca708f8163153395ca5f47b7d8a53 }
+      - { binary: ov_SC06_000, vram: 0x801457A4, name: func_801457A4, h_exact: 817c3fc8ff5b0e4e87db60436eac33e3152882f1 }
+      - { binary: ov_SC06_006, vram: 0x801457A4, name: func_801457A4, h_exact: 55d42956af181047aa366b67390796768fd1381e }
+      - { binary: ov_SC06_008, vram: 0x801457A4, name: func_801457A4, h_exact: fb38dad4620fa7580ceda436350d67362cdbe6bb }
+      - { binary: ov_SC06_010, vram: 0x801457A4, name: func_801457A4, h_exact: f147048989ba90061e459364059ad1cb560bd6ce }
+      - { binary: ov_SC06_011, vram: 0x801457A4, name: func_801457A4, h_exact: dbee56cbad9b0e0f7be7bc45b99a289299b4800f }
+      - { binary: ov_SC06_013, vram: 0x801457A4, name: func_801457A4, h_exact: 58b52fd64da81318520c2939a3bcd5c8c1b0cf24 }
+      - { binary: ov_SC06_014, vram: 0x801457A4, name: func_801457A4, h_exact: 39ec39507978c7a6b81410caa0214bb1d4b41570 }
+      - { binary: ov_SC06_015, vram: 0x801457A4, name: func_801457A4, h_exact: ec411df9558b5f1a2f990a08f6efce3cc41b994d }
+      - { binary: ov_SC06_016, vram: 0x801457A4, name: func_801457A4, h_exact: 1be47afda68401d41b0cc31e29860c5252f2d4e5 }
+      - { binary: ov_SC06_018, vram: 0x801457A4, name: func_801457A4, h_exact: 90177943b21139dc464d1890c4ffc0814bdb910a }
+      - { binary: ov_SC06_020, vram: 0x801457A4, name: func_801457A4, h_exact: 7e62b0181cee88bd9c4a6e1eb240b36f19b9ace4 }
+      - { binary: ov_SC06_022, vram: 0x801457A4, name: func_801457A4, h_exact: 473076336ceee6b5c3659bf0aff67ed46e8fbd5d }
+      - { binary: ov_SC06_024, vram: 0x801457A4, name: func_801457A4, h_exact: 697c379837dbfdbf752a55f18cd133467debd09f }
+      - { binary: ov_SC06_025, vram: 0x801457A4, name: func_801457A4, h_exact: 46d9ac4d8e3406c00179ac0ec139bcf0cdbbf189 }
+      - { binary: ov_SC06_027, vram: 0x801457A4, name: func_801457A4, h_exact: 187081eacd86101fc02a207f770e0e2f0fac0dd8 }
+      - { binary: ov_SC06_029, vram: 0x801457A4, name: func_801457A4, h_exact: 771f60e08e0a271f1086170aea11963160d2b2e0 }
+      - { binary: ov_SC06_030, vram: 0x801457A4, name: func_801457A4, h_exact: 6d763c34247cf9133e154fea3dd98bd01f658a73 }
+      - { binary: ov_SC06_032, vram: 0x801457A4, name: func_801457A4, h_exact: 50524c25afd14a4fa1b63f31057b016ce9b72ef8 }
+      - { binary: ov_SC06_033, vram: 0x801457A4, name: func_801457A4, h_exact: 3ad3eb23a2ef4b1c4a089f6d656aa89eb763dbd5 }
+      - { binary: ov_SC07_000, vram: 0x801457A4, name: func_801457A4, h_exact: c8491bd9d198aae6e1d23b5f61f2a091f12f956c }
+      - { binary: ov_SC07_001, vram: 0x801457A4, name: func_801457A4, h_exact: f43eef886f226f500353e9feee684f3f075a253d }
+      - { binary: ov_SC07_002, vram: 0x801457A4, name: func_801457A4, h_exact: 79a886855de330462cf1199a77b20b8e75c82174 }
+      - { binary: ov_SC07_006, vram: 0x801457A4, name: func_801457A4, h_exact: cb1394866b1d74b2bfb8ebd82fb79dd3fe31072d }
+      - { binary: ov_SC07_007, vram: 0x801457A4, name: func_801457A4, h_exact: eb7914d4ef142d2f12fb14d8caea064a3b42dadc }
+      - { binary: ov_SC07_008, vram: 0x801457A4, name: func_801457A4, h_exact: c00b802a975b3025397db34b36daf5a2dec47bca }
+      - { binary: ov_SC07_009, vram: 0x801457A4, name: func_801457A4, h_exact: 4c98bd6d31e9274d17ee9dc0d1f510ac1d9e6ad1 }
+      - { binary: ov_SC07_010, vram: 0x801457A4, name: func_801457A4, h_exact: 5791dda6b9d3f73662a0194728e2097fd3bdb6c8 }
+      - { binary: ov_SC07_011, vram: 0x801457A4, name: func_801457A4, h_exact: 9460a6294017c0feb7a38383538acddd8a66d86f }

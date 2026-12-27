@@ -25,13 +25,7 @@ s32 func_80128218(void) {
 
 #include "../shared/ov/func_80128268.h"
 
-void func_80128288(void) {
-    u32 v1;
-    v1 = D_800B99F6;
-    if (v1 < 9) {
-        engData_8017EEA0[v1]();
-    }
-}
+#include "../shared/ov/func_80128288.h"
 
 
 #include "../shared/ov/func_801282CC.h"

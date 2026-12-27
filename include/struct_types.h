@@ -841,7 +841,6 @@ typedef struct {
     /* 0x0064 */ s32 unk64;
     /* 0x0068 */ s32 unk68;
 } Unkstruct_8017FA5C; /* size = 0x6c */
-typedef Unkstruct_8017FA5C S_8013BC7C;
 typedef struct { s16 x, y, z; } Vec3s;
 typedef struct packed_word W; /* T18.c19: was W_8016BFD0 (char b[4], folded onto packed_word) */
 typedef void (*code)(unsigned short *);

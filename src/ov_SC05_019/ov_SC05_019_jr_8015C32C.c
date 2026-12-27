@@ -1408,23 +1408,7 @@ extern s32 D_8018E960;
 
 
 
-/* func_80166994 — trail/afterimage ring recorder (0xC4-stride Trail records at engData_801A4740).
- * param_2: 0=init, 1=advance(record), 2=fadeout; param_3: trail index (s16); param_4: divisor (s16).
- *
- * K&R definition: true s16 params => callee-side lazy per-use narrow/extend with raw pseudos
- * (s3/t0/s4 hold raw a1/a2/a3; first-use extension allocates IN PLACE into the arg reg), while
- * the promoted K&R type (int x4) stays compatible with the canon-sig s32 prototype in the TU.
- * Returns s32 (v0=1 when the fadeout completes, else 0) => the //@EDIT above flips the split's
- * canon-sig prototype return type, AND engine_core.h needs the once-global ec_edit (all 5 sites,
- * byte-neutral: every caller discards the result):
- *   ec_edit old: "extern void func_80166994(s32 a0, s32 a1, s32 a2, s32 a3); \"
- *   ec_edit new: "extern s32 func_80166994(s32 a0, s32 a1, s32 a2, s32 a3); \"
- * Without the ec_edit, cc1 hard-errors (conflicting types vs the void decls in DEFINE_ macros).
- *
- * Fully block-scoped (typedefs + externs inside the body) so the crack propagates ×134 via
- * family_remap with zero file-scope footprint. No register pins.
- */
-#include "../shared/ov/func_80166994__f9f79a43.h"
+#include "../shared/ov/func_80166994.h"
 
 
 // @class: regalloc-order

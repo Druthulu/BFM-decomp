@@ -590,84 +590,7 @@ extern u16 g_PlayerHp;
 
 
 
-// @class: plumbing
-// @stuck: none — MATCH (424/424). Verified TWICE: match_one 424/424 standalone AND 424/424
-//   relocation-masked through the REAL src/ov_SC01_077/ov_SC01_077_jr_8012ACE0.c at the
-//   func_80131340 slot (L1635) with every DEFINE_ macro expanded (cpp -> cc1 -> maspsx
-//   --expand-div -> as, exit 0, zero `conflicting types`).
-//
-// ---------------------------------------------------------------------------------------
-// THE TWO LEVERS THAT CRACKED IT (both byte-proven; do not "clean up"):
-//
-// (1) `case 0: case 1:` SHARE one block. jtbl_801D8144 (read from the sibling overlay data,
-//     asm/ov_SC03_099/data/tail2.data.s @801BCE68) is
-//       [0]=0x80131440 [1]=0x80131440 [2]=0x80131634 [3]=0x8013174C [4]=0x801318F4
-//     — two entries point at the SAME block. That is the ONLY reason the shared block
-//     re-tests `*(u8*)(a0+0xC2) == 0` to gate its vector-init half (gcc-2.7.2 has no VRP,
-//     so the switch value is not propagated into the case body).
-//
-// (2) CROSS-JUMP POLARITY (§5a, the 4-instruction shortfall). The `lh 0x76` / E00-vs-C78
-//     if-else appears TWICE (case 3's tail @801318DC and case 4 @80131944). Both arms must
-//     be written `if (x <= 0) E00(a0,6); else C78(a0);` — the SAME polarity in BOTH sites.
-//     Writing case 3 as the "natural" `if (x > 0) C78 else E00` compiles 4 ins SHORT: gcc
-//     merges case 3's ENTIRE tail into case 4's (`j` straight to the shared `lh`).
-//     Why (ground-truthed against tools/reference/gcc-2.7.2/jump.c):
-//       - jump.c:1969 `find_cross_jump(insn, target, 2, ...)` pairs each `j Lend` with every
-//         OTHER jump to Lend (the jump_chain) and merges BACKWARD while
-//         `rtx_renumbered_equal_p` holds. The forward walk hits the LOWER address first, so
-//         case 3 is always e1 (deleted/redirected) and case 4 is e2 (kept) — hence the
-//         surviving .L80131954/.L80131964 bodies physically live in case 4.
-//       - With the matching polarity, case 3's FIRST `j` is the E00 body -> it merges into
-//         .L80131954, leaving `bgtz -> Lelse; j .L80131954; Lelse:`. Lelse now sits directly
-//         after the `j`, so jump.c's conditional-jump-around-an-unconditional-jump transform
-//         fires and INVERTS it to `blez -> .L80131954`; the C78 body then merges into
-//         .L80131964, giving exactly `blez .L80131954 / j .L80131964`. The two sites are now
-//         textually different (blez+j vs bgtz+fallthru), so find_cross_jump stops at the
-//         branch and both `lh` blocks survive. That asymmetric-looking output is EMITTED BY
-//         symmetric source — the inversion is what creates the asymmetry.
-//       - With the opposite polarity in case 3, the C78 body merges FIRST, the inversion
-//         fires the other way, and case 3 becomes byte-identical to case 4 -> fully merged.
-//     NOTE: the §5a volatile-asm barrier is the WRONG tool here — it would also un-merge the
-//     .L80131954/.L80131964 call bodies (+8 ins). The fix is polarity, not a barrier.
-//
-// OTHER BYTE-PROVEN KEYS:
-//   - Two SEPARATE locals for the two guess_LookupIdValue results. Reusing one `temp` lets gcc
-//     coalesce it into $a1 for the second call and emits an extra `move a1,v0` up at the
-//     FIRST call site (+1 ins, whole-function cascade).
-//   - The /3 store block: `*(s32*)(a0+0x14) = (-engData_801A4404)/3;` must come FIRST (before the
-//     0x1C/0xC2 stores). Written after them, gcc will not hoist the engData_801A4404 load above
-//     `sw zero,0x1C($s0)` and the mult-latency slots fill differently (9 ins reordered).
-//   - sp10/18/20/28 are four 8-byte, 2-byte-aligned vectors. `sp28 = sp20` is a DEAD
-//     aggregate copy that gcc-2.7.2 KEEPS (no aggregate DSE) — it is load-bearing, not dead
-//     code. align(2) < 4 is what makes the copies lwl/lwr + swl/swr (cf. the TU's own `M8`
-//     align-1 idiom at L1614, used by func_801312D0 directly above this slot).
-//   - Every vector field read is `lhu` -> the fields are u16. Contrast `lh 0xA($s0)`,
-//     `lh 0x76($s0)`, `lh 0x12($v0)`, which are genuinely signed (s16 casts).
-//   - `func_801319E0(a0)` gets a NOP delay slot, not `addu $a0,$s0,$zero`: cse-2.7.2 deletes
-//     the redundant arg copy because $a0 still holds the param at the first call. Declaring
-//     it 0-arg to "explain" the nop would be wrong (canonical is 1-arg) — just call it.
-//   - `*(s32*)(a0+0x10) = *(s32*)(a0+0x10) * 15 / 16;` -> (x<<4)-x then the bgez/+0xF/sra-4
-//     signed-div-by-16 fixup. `>>4` would drop the fixup.
-//   - guess_HandleActorEventDefault is 2-arg here — (a0, engData_801A4400); a1 is reloaded from the global before
-//     all 5 of its call sites (the value is NOT cached in a callee reg: gcc-2.7.2's cse is
-//     extended-basic-block-local, so each join point reloads).
-//
-// DECL RECONCILE (§17a-1) — the TU declares these at FILE scope BEFORE this slot (L1635),
-// so they are HARD `conflicting types` if redeclared differently. Sigs below are byte-copies
-// of the canonical set; where the canonical return is `void` but the asm USES $v0, the read
-// is done with a call-site cast (the codebase's own idiom, engine_core.h L17026) — which is
-// codegen-neutral:
-//   - func_8012CBF4 / func_8012CBA4 / func_8012CC64: canonical `void`, $v0 used -> cast.
-//   - func_80131E00: canonical takes `struct S80131E00 *` -> declared K&R no-proto here
-//     (compatible with the prototyped decl at L1250; params are promotion-safe: ptr + s32),
-//     matching the TU's own precedent `extern void guess_CallActorEventHandler();` at L1189.
-//   - guess_ClearVelocityAndSetGravity / func_8012CC64 / func_8012CEB0 / func_8012DBD0 / func_8012CBF4 are
-//     DEFINE_-instantiated ABOVE this slot — the decls here are exact-identical
-//     redeclarations (legal C), not new sigs.
-//   - guess_LookupIdValue is declared 2-arg `(int,int)`, mirroring func_801312D0's already-matched
-//     block-scope decl at L1619 (the engine_core canonical 1-arg form is the stale one).
-
-#include "../shared/ov/func_80131340__0021791e.h"
+#include "../shared/ov/func_80131340.h"
 
 
 #include "../shared/ov/func_801319E0.h"
@@ -979,7 +902,7 @@ extern void (*D_8017F7A0[])(void);
 
 
 
-#include "../shared/ov/func_80133CD4__de6ea26c.h"
+#include "../shared/ov/func_80133CD4.h"
 
 
 

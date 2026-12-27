@@ -152,10 +152,7 @@ void func_8013B83C(Unkstruct_8017FA5C_2 *a0, s32 a1, s32 a2) {
 
 
 
-void func_8013BC7C(void *arg0) {
-
-    engData_8017EBC0[((S_8013BC7C *)arg0)->unk68](arg0);
-}
+#include "../shared/ov/func_8013BC7C.h"
 
 
 

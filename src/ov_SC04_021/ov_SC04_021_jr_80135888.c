@@ -14,5 +14,5 @@ extern SVECTOR *engData_8017F198;
 extern SVECTOR *engData_8017F19C;
 extern SVECTOR *engData_8017F1A4;
 
-#include "../shared/ov/func_80135888__4a3066ea.h"
+#include "../shared/ov/func_80135888.h"
 

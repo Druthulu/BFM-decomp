@@ -39,14 +39,7 @@ s32 func_80128218(void) {
 
 
 
-void func_80128288(void) {
-
-    u32 v1;
-    v1 = D_800B99F6;
-    if (v1 < 9) {
-        engData_8017EEA0[v1]();
-    }
-}
+#include "../shared/ov/func_80128288.h"
 
 
 #include "../shared/ov/func_801282CC.h"
@@ -1850,6 +1843,6 @@ void func_801312D0(s32 param_1, void *param_2)
         ((Unkstruct_801312D0_3 *)param_2)->vx = 0;
         ((Unkstruct_801312D0_3 *)param_2)->vy = (short)iVar5;
     } else {
-        *(M8 *)((short *)param_2) = engData_8017F0C0;
+        *(SVECTOR *)param_2 = engData_8017F0C0;
     }
 }

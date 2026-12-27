@@ -1,5 +1,6 @@
-/* func_80166994 — shared body (overlay slot 0x80128158, h_exact f9f79a43). ONE source: instantiated by #include at each
- * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
+/* func_80166994: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
+/* Trail/afterimage recorder: one step of the point-pair ring in engData_801A4740[param_3]. param_2: 0 = init, 1 = advance and record,
+ * 2 = fade out; param_4 divides the smoothed pair's direction. Returns 1 when the fade-out is over, else 0. */
 s32 func_80166994(param_1, param_2, param_3, param_4)
     Unkstruct_8011D030 *param_1;
     s16 param_2;
