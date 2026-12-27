@@ -14,7 +14,7 @@ void func_8013E6AC(void) {
         s32 *ep;
         s32 *fp;
         fp = (s32 *)&guess_g_OpenMenuId;
-        ep = D_8017FE64;
+        ep = engData_8017FFA8;
         for (i = 0; i < 5; i++) {
             s32 *fa;
             s32 v;
@@ -23,14 +23,14 @@ void func_8013E6AC(void) {
             fa[0x16] = v;
             *(s32 *)((char *)&guess_g_MenuPanelSlideStep + (i << 2)) = v;
         }
-        D_8017FE3C = 2;
-        D_8017FE3E = 1;
+        engData_8017FF80 = 2;
+        engData_8017FF82 = 1;
         { u16 *q = &guess_g_MenuStep; *q += 1; }
     } else {
         func_8013E83C();
         guess_g_MenuPanel = 7;
-        D_8017FE3E = 0;
-        D_8017FE3C = 0;
+        engData_8017FF82 = 0;
+        engData_8017FF80 = 0;
         guess_g_MenuStep = 6;
     }
 }

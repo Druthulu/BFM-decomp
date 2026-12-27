@@ -47,7 +47,7 @@ s32 func_8013F350(void) {
 
     i = 0;
     do {
-        if ((guess_TestGameFlag(D_8017FB60[i]) & 0xFF) == 0) {
+        if ((guess_TestGameFlag(engData_8017FCA4[i]) & 0xFF) == 0) {
             break;
         }
         i = i + 1;
@@ -58,7 +58,7 @@ s32 func_8013F350(void) {
     case 0:
         r = ((s32 (*)(s32))guess_GetMenuPanelCursorIndex)(0);
         rs = (s16)r;
-        if ((guess_TestGameFlag(D_8017FB60[rs]) & 0xFF) != 0 && (guess_g_MenuPadPressed & 0x40) != 0) {
+        if ((guess_TestGameFlag(engData_8017FCA4[rs]) & 0xFF) != 0 && (guess_g_MenuPadPressed & 0x40) != 0) {
             func_8014AA04((r + 1) & 0xFF);
             if (rs != 0) {
                 guess_RequestSound(0x461, 0);
@@ -87,7 +87,7 @@ s32 func_8013F350(void) {
             pf = &guess_g_MenuPadPressed;
             if ((*pf & 0x40) != 0) {
                 if (aMenuSwapSlot_s == 0) {
-                    if ((guess_GetGameVarByte(D_8017FB78[(s16)r]) & 0xFF) != 0 && (*pf & 0x40) != 0) {
+                    if ((guess_GetGameVarByte(engData_8017FCBC[(s16)r]) & 0xFF) != 0 && (*pf & 0x40) != 0) {
                         guess_g_MenuPanel = 5;
                         aD80115152_s = 0;
                         func_80141C0C(3);
@@ -237,7 +237,7 @@ s32 func_8013F350(void) {
                 D_8011514C = 0;
             }
         }
-        aD8011515C_u = D_8017FA7C[guess_g_MenuCategory];
+        aD8011515C_u = engData_8017FBC0[guess_g_MenuCategory];
         if ((chg << 0x10) != 0) {
             func_80141C0C(1);
         }

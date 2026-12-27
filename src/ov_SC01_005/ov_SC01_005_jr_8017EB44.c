@@ -72,11 +72,11 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
  *   - AGREE with existing block-scope decls in the TU: guess_g_MenuPanelSizes[] (u8, lines
  *     3412/3921), D_80115142 (u8 scalar, line 3695), D_801CD9A4 (u8 *, line
  *     3580), D_801CD9B4[] (u8, lines 3424/3581).
- *   - NEW to this TU: D_80115141, D_80115159, D_80183478, guess_g_VillagerNames.  None is
+ *   - NEW to this TU: D_80115141, D_80115159, engData_8017FCD0, guess_g_VillagerNames.  None is
  *     declared at file scope in this TU, so no conflict.  Types agree with the
  *     project consensus elsewhere: D_80115159[] u8 (5 files), guess_g_VillagerNames[] s32
  *     (140 files), D_801CD9A4 u8* (4 files).  CAUTION for the sibling remap:
- *     16 OTHER overlays declare D_80183478 as `extern void (*D_80183478[])(void);`
+ *     16 OTHER overlays declare engData_8017FCD0 as `extern void (*engData_8017FCD0[])(void);`
  *     — that is a different overlay's data at the same address; here it is a u8
  *     table (`lbu`), and it must stay block-scope so the two never meet.
  *   - The .s defines no data (§160c) — jtbl_801CC4B4 stays in the overlay's
@@ -85,7 +85,7 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
 
 s32 func_8017EB44(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     extern u8  guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
-    extern u8  D_80183478[];
+    extern u8  engData_8017FCD0[];
 
     s32 *p = (s32 *)arg0;
     s32 ret;
@@ -103,7 +103,7 @@ s32 func_8017EB44(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
             s16 s0 = t;
             if (s0 < (s16)lim) {
                 s32 idx;
-                if ((guess_GetGameVarByte(D_80183478[s0]) & 0xFF) == 0) {
+                if ((guess_GetGameVarByte(engData_8017FCD0[s0]) & 0xFF) == 0) {
                     *arg4 = 0x804040;
                 }
                 idx = s0 + 1;

@@ -746,7 +746,7 @@ void func_8013DD68() {
 extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 extern u16 D_80115124; extern s16 aD80115124_s __asm__("D_80115124");
 extern s32 guess_g_MenuPanelSlideStep[]; // Names ledger: config/names.tsv guess_g_MenuPanelSlideStep
-extern s16 D_8018C7BE[];
+extern s16 engData_8017FF82[];
 
 void func_8013E6AC(void) {
     short i;
@@ -762,7 +762,7 @@ void func_8013E6AC(void) {
         s32 *ep;
         s32 *fp;
         fp = (s32 *)&guess_g_OpenMenuId;
-        ep = (s32 *)&D_8018C7E4;
+        ep = (s32 *)&engData_8017FFA8;
         for (i = 0; i < 5; i++) {
             s32 *fa;
             s32 v;
@@ -771,14 +771,14 @@ void func_8013E6AC(void) {
             fa[0x16] = v;
             *(s32 *)((char *)&guess_g_MenuPanelSlideStep + (i << 2)) = v;
         }
-        D_8018C7BC = 2;
-        D_8018C7BE[0] = 1;
+        engData_8017FF80 = 2;
+        engData_8017FF82[0] = 1;
         { u16 *q = &guess_g_MenuStep; *q += 1; }
     } else {
         func_8013E83C();
         guess_g_MenuPanel = 7;
-        D_8018C7BE[0] = 0;
-        D_8018C7BC = 0;
+        engData_8017FF82[0] = 0;
+        engData_8017FF80 = 0;
         guess_g_MenuStep = 6;
     }
 }
@@ -800,7 +800,7 @@ void func_8013E83C() {
     extern unsigned short D_8011515E;
     extern unsigned short D_80115162;
     extern unsigned short D_80115166;
-    extern void * D_801D1C3C;
+    extern void * engData_801A4524;
 
     guess_g_MenuTransitionTimer = 0;
     guess_g_MenuHelpText = 0;
@@ -810,11 +810,11 @@ void func_8013E83C() {
     guess_g_MenuPanelSizes = 0x106;
 
     if ((((int(*)(int))guess_TestGameFlag)(0x1c) & 0xFF) == 0) {
-        D_801D1C38 = &D_8018C45C;
-        D_801D1C3C = &D_8018C4E8;
+        engData_801A4520 = &engData_8017FC20;
+        engData_801A4524 = &engData_8017FCAC;
     } else {
-        D_801D1C38 = &D_8018C474;
-        D_801D1C3C = &D_8018C4F0;
+        engData_801A4520 = &engData_8017FC38;
+        engData_801A4524 = &engData_8017FCB4;
     }
 
     D_8011515A = 0x104;
@@ -837,10 +837,10 @@ void func_8013E83C() {
 // @class: schedule
 // @unstuck(P36): none — MATCH (63 ins). The idx-32+ residual was a THIRD held base pointer for the
 // guess_g_MenuPanelSlideStep store: the draft's `((Cell*)&guess_g_MenuPanelSlideStep)[i].v = v` allocates a pointer, so gcc kept
-// three bases (guess_g_OpenMenuId/D_8018C7E4/guess_g_MenuPanelSlideStep) and buried the branch-delay `sll` (i<<16 carry)
+// three bases (guess_g_OpenMenuId/engData_8017FFA8/guess_g_MenuPanelSlideStep) and buried the branch-delay `sll` (i<<16 carry)
 // under the extra store. Switching to the sibling func_8013E6AC's relocation-masked form
 // `*(s32*)((char*)&guess_g_MenuPanelSlideStep + (i<<2))` recomputes that address via per-iteration %hi/%lo, leaving
-// only TWO held pointers (fp=&guess_g_OpenMenuId -> $t0, ep=&D_8018C7E4 -> $a3) and freeing the delay slot
+// only TWO held pointers (fp=&guess_g_OpenMenuId -> $t0, ep=&engData_8017FFA8 -> $a3) and freeing the delay slot
 // to carry `i<<16` in $a0 exactly as the target does. Head (idx 0-31) already matched; i naturally
 // lands in $a2 from the goto-loop delay slots, driving the fp/ep/fa=$8/$7/$5 alloc with no pins.
 
@@ -868,7 +868,7 @@ void func_8013E958()
 loop:
     for (i = 0; i < 5; i++) {
         s32 *q = &((s32 *)&guess_g_OpenMenuId)[i];
-        v = ((s32 *)&D_8018C7E4)[i] >> 6;
+        v = ((s32 *)&engData_8017FFA8)[i] >> 6;
         q[0x16] = v;
         *(s32 *)((char *)&guess_g_MenuPanelSlideStep + (i << 2)) = v;
     }
@@ -888,7 +888,7 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
 extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 extern short guess_g_MenuCategory[0]; // Names ledger: config/names.tsv guess_g_MenuCategory
 extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
-extern unsigned char D_8018C7C0[];
+extern unsigned char engData_8017FF84[];
 
 void func_8013EB7C(void) {
     s32 sp10[2];
@@ -912,7 +912,7 @@ void func_8013EB7C(void) {
             if (iVar4 != *p130) {
                 *p130 = iVar4;
                 guess_CloseTextWindow0();
-                guess_OpenTextWindowCenteredAt(iVar4, (s32)&(D_8018C7C0[0]));
+                guess_OpenTextWindowCenteredAt(iVar4, (s32)&(engData_8017FF84[0]));
             }
         }
         func_80137B80();
@@ -920,7 +920,7 @@ void func_8013EB7C(void) {
             (guess_g_MenuCategory[0]) = 0;
             guess_RequestSound(0x466, 0);
             if (guess_g_MenuPanel != 4) {
-                guess_OpenTextWindowCenteredAt((s32)((s32 (*)(void))guess_GetStoryGoalText)(), (s32)&(*(u8 *)D_8018C7C0));
+                guess_OpenTextWindowCenteredAt((s32)((s32 (*)(void))guess_GetStoryGoalText)(), (s32)&(*(u8 *)engData_8017FF84));
             }
             (*(unsigned short *)&guess_g_MenuStep) -= 1;
         } else {
@@ -936,20 +936,20 @@ void func_8013EB7C(void) {
 #include "../shared/ov/func_8013ED6C.h"
 
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 D_8018C7BE[0];
-extern unsigned char D_8018C7C0[0];
+extern s16 engData_8017FF82[0];
+extern unsigned char engData_8017FF84[0];
 
 // @class: struct
 // @unstuck(P36): none — MATCH (94 ins, relocation-masked). Keys: (1) §18 array-of-STRUCT fold
 //   `typedef struct{s32 f0;} E4; extern E4 arr[]; arr[i].f0` defeats gcc's base-CSE/loop-hoist so each
 //   global-array access stays a per-access `lui %hi; addu idx; lw/sw %lo(sym)($at)` (a plain `s32 arr[];
-//   arr[i]` HOISTS the base into a reg → wrong). (2) §21 global-RMW: the conditional `D_8018C7BE` bump and
+//   arr[i]` HOISTS the base into a reg → wrong). (2) §21 global-RMW: the conditional `engData_8017FF82` bump and
 //   the `guess_g_MenuStep` increment keep the address in ONE reg → access via a pointer var, not the bare global.
 //   (3) the 2nd-loop base `q = p-8` (=&guess_g_MenuTransitionTimer kept in $s0 across the calls) is declared INSIDE the loop
 //   so loop.c hoists it to the preheader slot AFTER `i=0` (an explicit pre-loop `q=` emits it BEFORE i=0,
 //   +2 off). (4) dead `s32 sp10[2];(void)sp10;` reserves the extra 8 frame bytes (0x28, not 0x20).
 //   Conflict-safe externs: asm-alias `aD80115188` (file-scope decl is scalar `s32 guess_g_MenuPanelSlideStep`); `(u16)`
-//   cast on the `s16 D_8018C7BC` read for the `lhu`; `guess_g_MenuPanelSlide` is undeclared elsewhere in the TU.
+//   cast on the `s16 engData_8017FF80` read for the `lhu`; `guess_g_MenuPanelSlide` is undeclared elsewhere in the TU.
 
 
 
@@ -973,16 +973,16 @@ s32 func_8013EE10() {
         aD80115188[i].f0 = t;
         guess_g_MenuPanelSlide[i].f0 = guess_g_MenuPanelSlide[i].f0 - t;
     }
-    r = D_8018C7BE;
+    r = engData_8017FF82;
     if (*r < 3) {
         *r = *r + 1;
     }
-    D_8018C7BC = (u16)D_8018C7BC + 2;
+    engData_8017FF80 = (u16)engData_8017FF80 + 2;
     p = &guess_g_MenuTransitionTimer;
     old = *p;
     *p = old + 1;
     if (old >= 5) {
-        ((void (*)(int, unsigned char *))guess_OpenTextWindowCenteredAt)((int)guess_GetStoryGoalText(), D_8018C7C0);
+        ((void (*)(int, unsigned char *))guess_OpenTextWindowCenteredAt)((int)guess_GetStoryGoalText(), engData_8017FF84);
         for (i = 0; i < 5; i++) {
             s32 *q = (s32 *)((char *)p - 8);
             *(s32 *)((char *)&q[i] + 0x78) = 0;
@@ -1007,7 +1007,7 @@ s32 func_8013EE10() {
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern E4  aD80115188[] __asm__("guess_g_MenuPanelSlideStep"); // Names ledger: config/names.tsv guess_g_MenuPanelSlideStep
 extern u16 D_80115124;
-extern s16 D_8018C7BE[0];
+extern s16 engData_8017FF82[0];
 
 extern s32  func_800D0488(s16 a0);
 
@@ -1031,11 +1031,11 @@ void func_8013EF88(void)
                 guess_g_MenuPanelSlide[i].f0 = guess_g_MenuPanelSlide[i].f0 + t;
             }
             if (guess_g_MenuTransitionTimer < 3) {
-                u16 *s = &(D_8018C7BE[0]);
+                u16 *s = &(engData_8017FF82[0]);
                 *s -= 1;
             }
             {
-                u16 *w = &(*(u16 *)&D_8018C7BC);
+                u16 *w = &(*(u16 *)&engData_8017FF80);
                 *w -= 2;
                 if ((s16)*w < 0) {
                     *w = 0;
@@ -1068,14 +1068,14 @@ void func_8013EF88(void)
 
 
 extern unsigned short guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
-extern unsigned char D_8018C7C0[0];
+extern unsigned char engData_8017FF84[0];
 
 void func_8013F138(void) {
     u16 *p = &guess_g_MenuTransitionTimer;
     *p += 0x10;
     if ((u16)*p >= 0x40) {
         if (guess_g_OpenMenuId == 0) {
-            ((void (*)(int, unsigned char *))guess_OpenTextWindowCenteredAt)((int)guess_GetStoryGoalText(), D_8018C7C0);
+            ((void (*)(int, unsigned char *))guess_OpenTextWindowCenteredAt)((int)guess_GetStoryGoalText(), engData_8017FF84);
         }
         guess_g_MenuStep += 1;
     }

@@ -17,7 +17,7 @@ extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
  * Modelled on the ALREADY-MATCHED structural twin in the same overlay,
  * src/ov_SC04_018/ov_SC04_018_jr_8013FFD8.c:1065 `func_8014032C` — same family:
  *   `result = guess_g_EmptyText;` default, `switch ((short)param_1)`, `((short)param_2)` at every use,
- *   `guess_GetGameVarByte(D_8018BC64[...]) & 0xFF` -> `result = D_8018BD24[uVar3];`.
+ *   `guess_GetGameVarByte(engData_8017FCBC[...]) & 0xFF` -> `result = engData_8017FD7C[uVar3];`.
  * Case bodies are emitted in SOURCE order, so the source order here is 10,7,8,13,14,11,default
  * (read off the block order after the jr: 80188E70, 80188EB8, 80188F28, 80189004, 80189044,
  * 80189108, 801891E0).
@@ -45,7 +45,7 @@ extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
 
 
 s32 func_80188544(s32 param_1, s32 param_2) {
-    extern u8 D_8018BC64[];
+    extern u8 engData_8017FCBC[];
     extern void * D_801DE844[];
     extern s32 * D_801E23CC[];
 
@@ -57,14 +57,14 @@ s32 func_80188544(s32 param_1, s32 param_2) {
     switch ((short)param_1) {
     case 10:
         if (D_80115126 != 5) {
-            result = D_8018BD24[D_801E234C[(short)param_2]];
+            result = engData_8017FD7C[D_801E234C[(short)param_2]];
         } else {
             result = D_801BCB1C[(short)param_2];
         }
         break;
 
     case 7: {
-        s32 t = guess_GetGameVarByte(D_8018BC64[(short)param_2]) & 0xFF;
+        s32 t = guess_GetGameVarByte(engData_8017FCBC[(short)param_2]) & 0xFF;
         if (t != 0) {
             s32 idx = t * 0xC;
             if (*(s16 *)((u8 *)&D_8010EDEE + idx) != 0 &&
@@ -80,7 +80,7 @@ s32 func_80188544(s32 param_1, s32 param_2) {
 
     case 8:
         if (guess_g_MenuPanelCursors[0] != 0) {
-            s32 t = guess_GetGameVarByte(D_8018BC64[(short)param_2]) & 0xFF;
+            s32 t = guess_GetGameVarByte(engData_8017FCBC[(short)param_2]) & 0xFF;
             if (t != 0) {
                 s32 idx = t * 0xC;
                 if (*(s16 *)((u8 *)&D_8010EDEE + idx) != 0 &&
@@ -92,9 +92,9 @@ s32 func_80188544(s32 param_1, s32 param_2) {
                 }
             }
         } else {
-            s32 t = guess_GetGameVarByte(D_8018BC64[(short)param_2]) & 0xFF;
+            s32 t = guess_GetGameVarByte(engData_8017FCBC[(short)param_2]) & 0xFF;
             if (t != 0) {
-                result = D_8018BD24[t];
+                result = engData_8017FD7C[t];
             }
         }
         break;

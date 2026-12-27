@@ -20,7 +20,7 @@ void func_80141A60(void)
     if (iVar1 != 0 && iVar1 != guess_g_MenuHelpText) {
         guess_g_MenuHelpText = iVar1;
         guess_CloseTextWindow0();
-        guess_OpenTextWindowCenteredAt(iVar1, (int)&D_801805F4);
+        guess_OpenTextWindowCenteredAt(iVar1, (int)&engData_8017FF84);
     }
     func_80137B80();
     iVar1 = func_800D0EC4();

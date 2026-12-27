@@ -18,16 +18,16 @@ s32 func_8013EE10() {
         aD80115188[i].f0 = t;
         guess_g_MenuPanelSlide[i].f0 = guess_g_MenuPanelSlide[i].f0 - t;
     }
-    r = &D_801805F2;
+    r = &engData_8017FF82;
     if (*r < 3) {
         *r = *r + 1;
     }
-    D_801805F0 = D_801805F0 + 2;
+    engData_8017FF80 = engData_8017FF80 + 2;
     p = &guess_g_MenuTransitionTimer;
     old = *p;
     *p = old + 1;
     if (old >= 5) {
-        ((void (*)(int, unsigned char *))guess_OpenTextWindowCenteredAt)((int)guess_GetStoryGoalText(), &D_801805F4);
+        ((void (*)(int, unsigned char *))guess_OpenTextWindowCenteredAt)((int)guess_GetStoryGoalText(), &engData_8017FF84);
         for (i = 0; i < 5; i++) {
             s32 *q = (s32 *)((char *)p - 8);
             q[i + 30] = 0;

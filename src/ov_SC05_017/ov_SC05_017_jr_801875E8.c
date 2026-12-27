@@ -814,7 +814,7 @@ s32 func_80188884(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     case 8: {
         s16 v1 = (s16)arg3;
         if (v1 < 0xC) {
-            s32 t = guess_GetGameVarByte(D_8018E28C[v1]) & 0xFF;
+            s32 t = guess_GetGameVarByte(engData_8017FCBC[v1]) & 0xFF;
             if (t == 0) {
                 return 1;
             }

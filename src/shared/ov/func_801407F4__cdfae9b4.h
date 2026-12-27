@@ -6,28 +6,28 @@ void func_801407F4(void)
     s32 iVar2;
     u16 *puVar3;
 
-    puVar1 = D_8017FB1C;
+    puVar1 = engData_8017FC60;
     iVar2 = func_80028D58();
-    puVar3 = D_8017FB30[iVar2];
+    puVar3 = engData_8017FC74[iVar2];
     puVar1[11] = *puVar3++;
     puVar1[12] = *puVar3++;
     puVar1[13] = *puVar3++;
 
-    puVar1 = D_8017FB20;
+    puVar1 = engData_8017FC64;
     iVar2 = func_80028DE0();
-    puVar3 = D_8017FB30[iVar2];
+    puVar3 = engData_8017FC74[iVar2];
     puVar1[11] = *puVar3++;
     puVar1[12] = *puVar3++;
     puVar1[13] = *puVar3++;
 
     iVar2 = RET_AS(s32, func_80028FBC, (void))();
-    D_8017FB24[0xC] = *D_8017FB38[iVar2];
+    engData_8017FC68[0xC] = *engData_8017FC7C[iVar2];
     iVar2 = RET_AS(s32, func_80029000, (void))();
-    *(s16 *)(D_8017FB28 + 0x18) = *D_8017FB38[iVar2];
+    *(s16 *)(engData_8017FC6C + 0x18) = *engData_8017FC7C[iVar2];
 
-    puVar1 = D_8017FB2C;
+    puVar1 = engData_8017FC70;
     iVar2 = RET_AS(s32, func_80028D9C, (void))();
-    puVar3 = D_8017FB58[iVar2];
+    puVar3 = engData_8017FC9C[iVar2];
     puVar1[9] = *puVar3++;
     puVar1[10] = *puVar3++;
     puVar1[11] = *puVar3++;

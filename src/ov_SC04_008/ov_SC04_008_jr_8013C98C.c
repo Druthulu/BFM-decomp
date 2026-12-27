@@ -778,7 +778,7 @@ void func_8013E83C() {
     extern unsigned short D_8011515E;
     extern unsigned short D_80115162;
     extern unsigned short D_80115166;
-    extern void * D_80190CFC;
+    extern void * engData_801A4524;
 
     guess_g_MenuTransitionTimer = 0;
     guess_g_MenuHelpText = 0;
@@ -788,11 +788,11 @@ void func_8013E83C() {
     guess_g_MenuPanelSizes = 0x106;
 
     if ((((int(*)(int))guess_TestGameFlag)(0x1c) & 0xFF) == 0) {
-        D_80190CF8 = &D_8017FADC;
-        D_80190CFC = &D_8017FB68;
+        engData_801A4520 = &engData_8017FC20;
+        engData_801A4524 = &engData_8017FCAC;
     } else {
-        D_80190CF8 = &D_8017FAF4;
-        D_80190CFC = &D_8017FB70;
+        engData_801A4520 = &engData_8017FC38;
+        engData_801A4524 = &engData_8017FCB4;
     }
 
     D_8011515A = 0x104;
@@ -815,10 +815,10 @@ void func_8013E83C() {
 // @class: schedule
 // @stuck: none — MATCH (63 ins). The idx-32+ residual was a THIRD held base pointer for the
 // guess_g_MenuPanelSlideStep store: the draft's `((Cell*)&guess_g_MenuPanelSlideStep)[i].v = v` allocates a pointer, so gcc kept
-// three bases (guess_g_OpenMenuId/D_8017FE64/guess_g_MenuPanelSlideStep) and buried the branch-delay `sll` (i<<16 carry)
+// three bases (guess_g_OpenMenuId/engData_8017FFA8/guess_g_MenuPanelSlideStep) and buried the branch-delay `sll` (i<<16 carry)
 // under the extra store. Switching to the sibling func_8013E6AC's relocation-masked form
 // `*(s32*)((char*)&guess_g_MenuPanelSlideStep + (i<<2))` recomputes that address via per-iteration %hi/%lo, leaving
-// only TWO held pointers (fp=&guess_g_OpenMenuId -> $t0, ep=&D_8017FE64 -> $a3) and freeing the delay slot
+// only TWO held pointers (fp=&guess_g_OpenMenuId -> $t0, ep=&engData_8017FFA8 -> $a3) and freeing the delay slot
 // to carry `i<<16` in $a0 exactly as the target does. Head (idx 0-31) already matched; i naturally
 // lands in $a2 from the goto-loop delay slots, driving the fp/ep/fa=$8/$7/$5 alloc with no pins.
 
@@ -848,13 +848,13 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
 // @stuck: none — MATCH (94 ins, relocation-masked). Keys: (1) §18 array-of-STRUCT fold
 //   `typedef struct{s32 f0;} E4; extern E4 arr[]; arr[i].f0` defeats gcc's base-CSE/loop-hoist so each
 //   global-array access stays a per-access `lui %hi; addu idx; lw/sw %lo(sym)($at)` (a plain `s32 arr[];
-//   arr[i]` HOISTS the base into a reg → wrong). (2) §21 global-RMW: the conditional `D_8017FE3E` bump and
+//   arr[i]` HOISTS the base into a reg → wrong). (2) §21 global-RMW: the conditional `engData_8017FF82` bump and
 //   the `guess_g_MenuStep` increment keep the address in ONE reg → access via a pointer var, not the bare global.
 //   (3) the 2nd-loop base `q = p-8` (=&guess_g_MenuTransitionTimer kept in $s0 across the calls) is declared INSIDE the loop
 //   so loop.c hoists it to the preheader slot AFTER `i=0` (an explicit pre-loop `q=` emits it BEFORE i=0,
 //   +2 off). (4) dead `s32 sp10[2];(void)sp10;` reserves the extra 8 frame bytes (0x28, not 0x20).
 //   Conflict-safe externs: asm-alias `aD80115188` (file-scope decl is scalar `s32 guess_g_MenuPanelSlideStep`); `(u16)`
-//   cast on the `s16 D_8017FE3C` read for the `lhu`; `guess_g_MenuPanelSlide` is undeclared elsewhere in the TU.
+//   cast on the `s16 engData_8017FF80` read for the `lhu`; `guess_g_MenuPanelSlide` is undeclared elsewhere in the TU.
 
 
 

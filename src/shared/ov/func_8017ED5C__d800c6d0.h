@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void *func_8017ED5C(s32 param_1, s32 param_2) {
     extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
-    extern u8 D_80183478[];
+    extern u8 engData_8017FCD0[];
     extern void *D_801CD9B0;
     extern s32 guess_TestGameFlag(s32 arg);
     void *result;
@@ -48,7 +48,7 @@ void *func_8017ED5C(s32 param_1, s32 param_2) {
             s16 j;
             s32 v;
             j = (s16)param_2;
-            v = guess_GetGameVarByte(D_80183478[j]) & 0xFF;
+            v = guess_GetGameVarByte(engData_8017FCD0[j]) & 0xFF;
             if (v == 0) {
                 result = D_80112B58;
             } else if (v == 1) {

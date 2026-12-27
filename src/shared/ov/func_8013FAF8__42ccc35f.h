@@ -30,12 +30,12 @@ void func_8013FAF8(s16 arg0, s16 arg1) {
         } else {
             flag = 0xFF;
         }
-        p = &D_8017F8C4[i];
+        p = &engData_8017FA08[i];
         if (i != 5) {
             if (i == 2) {
-                addr = (s32)D_8017FA68[aMenuCategory_s];
+                addr = (s32)engData_8017FBAC[aMenuCategory_s];
             } else {
-                addr = D_8017FA48[i];
+                addr = engData_8017FB8C[i];
             }
         } else {
             addr = func_8013FFD8(2, guess_GetMenuPanelCursorIndex(2), sp60);
@@ -43,11 +43,11 @@ void func_8013FAF8(s16 arg0, s16 arg1) {
         guess_SjisToGlyphCodes(addr, sp18);
         ot = func_800D2650(ot, sp18, (s16)(p->dist + (u16)D_8011516A[i].vx), p->kind, 1,
                            flag != 0 ? 0x585858 : 0x808080);
-        p = D_8017FA28[i];
+        p = engData_8017FB6C[i];
         j = 0;
         if (p != 0) {
             if (i == 2 && aMenuCategory_s != 0) {
-                p = D_8017F934;
+                p = engData_8017FA78;
             }
             flag2 = flag;
             for (;;) {
@@ -76,14 +76,14 @@ void func_8013FAF8(s16 arg0, s16 arg1) {
         guess_g_FrontOrderingTables[aD800B9A02].unk4.v1.unk0[2] =
             (guess_g_FrontOrderingTables[aD800B9A02].unk4.v1.unk0[2] & 0xFF000000) | ((u32)ot & 0xFFFFFF);
         ot = func_800D29F8(flag3,
-                           func_800D27DC(flag3 != 0, ot + 10, &D_8017F4C4[i], 8, D_8011516A[i].vx),
-                           &D_8017F7C4[i], 2, D_8011516A[i].vx);
+                           func_800D27DC(flag3 != 0, ot + 10, &engData_8017F608[i], 8, D_8011516A[i].vx),
+                           &engData_8017F908[i], 2, D_8011516A[i].vx);
     }
-    pp = &D_8017FE3C;
+    pp = &engData_8017FF80;
     if (*pp == 0xE) {
         ot = func_80137D08(ot, &guess_g_FrontOrderingTables[aD800B9A02], 2);
     }
-    if (*pp != 0 && D_8017FE3E != 0) {
+    if (*pp != 0 && engData_8017FF82 != 0) {
         ot = func_8013AB54(ot, guess_g_FrontOrderingTables[aD800B9A02].unk4.v1.unk0 + 2, (s32)(pp - 2), 0x8000);
     }
     guess_g_MenuPacketPtr = (s32)ot;

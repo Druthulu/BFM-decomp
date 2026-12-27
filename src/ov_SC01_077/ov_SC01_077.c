@@ -794,7 +794,7 @@ void func_8013E6AC(void) {
         s32 *ep;
         s32 *fp;
         fp = (s32 *)&guess_g_OpenMenuId;
-        ep = (s32 *)&D_80187EBC;
+        ep = (s32 *)&engData_8017FFA8;
         for (i = 0; i < 5; i++) {
             s32 *fa;
             s32 v;
@@ -803,14 +803,14 @@ void func_8013E6AC(void) {
             fa[0x16] = v;
             *(s32 *)((char *)&guess_g_MenuPanelSlideStep + (i << 2)) = v;
         }
-        D_80187E94 = 2;
-        D_80187E96 = 1;
+        engData_8017FF80 = 2;
+        engData_8017FF82 = 1;
         { u16 *q = &guess_g_MenuStep; *q += 1; }
     } else {
         func_8013E83C();
         guess_g_MenuPanel = 7;
-        D_80187E96 = 0;
-        D_80187E94 = 0;
+        engData_8017FF82 = 0;
+        engData_8017FF80 = 0;
         guess_g_MenuStep = 6;
     }
 }
@@ -828,7 +828,7 @@ void func_8013E83C() {
     extern unsigned int guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
     extern unsigned short guess_g_MenuPanelSizes; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     extern unsigned short D_8011515C;
-    extern void * D_801D95CC;
+    extern void * engData_801A4524;
 
     guess_g_MenuTransitionTimer = 0;
     guess_g_MenuHelpText = 0;
@@ -838,11 +838,11 @@ void func_8013E83C() {
     guess_g_MenuPanelSizes = 0x106;
 
     if ((guess_TestGameFlag(0x1c) & 0xFF) == 0) {
-        D_801D95C8 = &D_80187B34;
-        D_801D95CC = &D_80187BC0;
+        engData_801A4520 = &engData_8017FC20;
+        engData_801A4524 = &engData_8017FCAC;
     } else {
-        D_801D95C8 = &D_80187B4C;
-        D_801D95CC = &D_80187BC8;
+        engData_801A4520 = &engData_8017FC38;
+        engData_801A4524 = &engData_8017FCB4;
     }
 
     D_8011515A = 0x104;
@@ -863,10 +863,10 @@ void func_8013E83C() {
 // @class: schedule
 // @unstuck(P36): none — MATCH (63 ins). The idx-32+ residual was a THIRD held base pointer for the
 // guess_g_MenuPanelSlideStep store: the draft's `((Cell*)&guess_g_MenuPanelSlideStep)[i].v = v` allocates a pointer, so gcc kept
-// three bases (guess_g_OpenMenuId/D_80187EBC/guess_g_MenuPanelSlideStep) and buried the branch-delay `sll` (i<<16 carry)
+// three bases (guess_g_OpenMenuId/engData_8017FFA8/guess_g_MenuPanelSlideStep) and buried the branch-delay `sll` (i<<16 carry)
 // under the extra store. Switching to the sibling func_8013E6AC's relocation-masked form
 // `*(s32*)((char*)&guess_g_MenuPanelSlideStep + (i<<2))` recomputes that address via per-iteration %hi/%lo, leaving
-// only TWO held pointers (fp=&guess_g_OpenMenuId -> $t0, ep=&D_80187EBC -> $a3) and freeing the delay slot
+// only TWO held pointers (fp=&guess_g_OpenMenuId -> $t0, ep=&engData_8017FFA8 -> $a3) and freeing the delay slot
 // to carry `i<<16` in $a0 exactly as the target does. Head (idx 0-31) already matched; i naturally
 // lands in $a2 from the goto-loop delay slots, driving the fp/ep/fa=$8/$7/$5 alloc with no pins.
 
@@ -893,7 +893,7 @@ void func_8013E958()
 loop:
     for (i = 0; i < 5; i++) {
         s32 *q = &((s32 *)&guess_g_OpenMenuId)[i];
-        v = ((s32 *)&D_80187EBC)[i] >> 6;
+        v = ((s32 *)&engData_8017FFA8)[i] >> 6;
         q[0x16] = v;
         *(s32 *)((char *)&guess_g_MenuPanelSlideStep + (i << 2)) = v;
     }
@@ -936,7 +936,7 @@ void func_8013EB7C(void) {
             if (iVar4 != *p130) {
                 *p130 = iVar4;
                 guess_CloseTextWindow0();
-                guess_OpenTextWindowCenteredAt(iVar4, (s32)&(*(u8 *)&D_80187E98));
+                guess_OpenTextWindowCenteredAt(iVar4, (s32)&(*(u8 *)&engData_8017FF84));
             }
         }
         func_80137B80();
@@ -944,7 +944,7 @@ void func_8013EB7C(void) {
             (guess_g_MenuCategory) = 0;
             guess_RequestSound(0x466, 0);
             if (guess_g_MenuPanel != 4) {
-                guess_OpenTextWindowCenteredAt((s32)((s32 (*)(void))guess_GetStoryGoalText)(), (s32)&(*(u8 *)&D_80187E98));
+                guess_OpenTextWindowCenteredAt((s32)((s32 (*)(void))guess_GetStoryGoalText)(), (s32)&(*(u8 *)&engData_8017FF84));
             }
             (*(unsigned short *)&guess_g_MenuStep) -= 1;
         } else {
@@ -963,13 +963,13 @@ void func_8013EB7C(void) {
 // @unstuck(P36): none — MATCH (94 ins, relocation-masked). Keys: (1) §18 array-of-STRUCT fold
 //   `typedef struct{s32 f0;} E4; extern E4 arr[]; arr[i].f0` defeats gcc's base-CSE/loop-hoist so each
 //   global-array access stays a per-access `lui %hi; addu idx; lw/sw %lo(sym)($at)` (a plain `s32 arr[];
-//   arr[i]` HOISTS the base into a reg → wrong). (2) §21 global-RMW: the conditional `D_80187E96` bump and
+//   arr[i]` HOISTS the base into a reg → wrong). (2) §21 global-RMW: the conditional `engData_8017FF82` bump and
 //   the `guess_g_MenuStep` increment keep the address in ONE reg → access via a pointer var, not the bare global.
 //   (3) the 2nd-loop base `q = p-8` (=&guess_g_MenuTransitionTimer kept in $s0 across the calls) is declared INSIDE the loop
 //   so loop.c hoists it to the preheader slot AFTER `i=0` (an explicit pre-loop `q=` emits it BEFORE i=0,
 //   +2 off). (4) dead `s32 sp10[2];(void)sp10;` reserves the extra 8 frame bytes (0x28, not 0x20).
 //   Conflict-safe externs: asm-alias `aD80115188` (file-scope decl is scalar `s32 guess_g_MenuPanelSlideStep`); `(u16)`
-//   cast on the `s16 D_80187E94` read for the `lhu`; `guess_g_MenuPanelSlide` is undeclared elsewhere in the TU.
+//   cast on the `s16 engData_8017FF80` read for the `lhu`; `guess_g_MenuPanelSlide` is undeclared elsewhere in the TU.
 
 
 
@@ -994,16 +994,16 @@ s32 func_8013EE10() {
         aD80115188[i].f0 = t;
         guess_g_MenuPanelSlide[i].f0 = guess_g_MenuPanelSlide[i].f0 - t;
     }
-    r = &D_80187E96;
+    r = &engData_8017FF82;
     if (*r < 3) {
         *r = *r + 1;
     }
-    D_80187E94 = (u16)D_80187E94 + 2;
+    engData_8017FF80 = (u16)engData_8017FF80 + 2;
     p = &guess_g_MenuTransitionTimer;
     old = *p;
     *p = old + 1;
     if (old >= 5) {
-        ((void (*)(int, unsigned char *))guess_OpenTextWindowCenteredAt)((int)guess_GetStoryGoalText(), &D_80187E98);
+        ((void (*)(int, unsigned char *))guess_OpenTextWindowCenteredAt)((int)guess_GetStoryGoalText(), &engData_8017FF84);
         for (i = 0; i < 5; i++) {
             s32 *q = (s32 *)((char *)p - 8);
             *(s32 *)((char *)&q[i] + 0x78) = 0;
@@ -1047,11 +1047,11 @@ s32 func_8013EF88() {
                 *(int *)((char *)&guess_g_MenuPanelSlide + (i << 2)) = b + w;
             }
             if (guess_g_MenuTransitionTimer.field0 < 3) {
-                unsigned short *p96 = &(*(unsigned short*)&D_80187E96);
+                unsigned short *p96 = &(*(unsigned short*)&engData_8017FF82);
                 *p96 = *p96 - 1;
             }
             {
-                unsigned short *p94 = &(*(unsigned short*)&D_80187E94);
+                unsigned short *p94 = &(*(unsigned short*)&engData_8017FF80);
                 short t = *p94 - 2;
                 *p94 = t;
                 if (t < 0) *p94 = 0;
@@ -1087,7 +1087,7 @@ void func_8013F138(void) {
     *p += 0x10;
     if ((u16)*p >= 0x40) {
         if (guess_g_OpenMenuId == 0) {
-            ((void (*)(int, unsigned char *))guess_OpenTextWindowCenteredAt)((int)guess_GetStoryGoalText(), &D_80187E98);
+            ((void (*)(int, unsigned char *))guess_OpenTextWindowCenteredAt)((int)guess_GetStoryGoalText(), &engData_8017FF84);
         }
         guess_g_MenuStep += 1;
     }
@@ -1191,7 +1191,7 @@ s32 func_8013F350(void) {
 
     i = 0;
     do {
-        if ((guess_TestGameFlag(D_80187BB8[i]) & 0xFF) == 0) {
+        if ((guess_TestGameFlag(engData_8017FCA4[i]) & 0xFF) == 0) {
             break;
         }
         i = i + 1;
@@ -1202,7 +1202,7 @@ s32 func_8013F350(void) {
     case 0:
         r = ((s32 (*)(s32))guess_GetMenuPanelCursorIndex)(0);
         rs = (s16)r;
-        if ((guess_TestGameFlag(D_80187BB8[rs]) & 0xFF) != 0 && (guess_g_MenuPadPressed & 0x40) != 0) {
+        if ((guess_TestGameFlag(engData_8017FCA4[rs]) & 0xFF) != 0 && (guess_g_MenuPadPressed & 0x40) != 0) {
             func_8014AA04((r + 1) & 0xFF);
             if (rs != 0) {
                 guess_RequestSound(0x461, 0);
@@ -1231,7 +1231,7 @@ s32 func_8013F350(void) {
             pf = &guess_g_MenuPadPressed;
             if ((*pf & 0x40) != 0) {
                 if ((aMenuSwapSlot_s) == 0) {
-                    if ((guess_GetGameVarByte(D_80187BD0[(s16)r]) & 0xFF) != 0 && (*pf & 0x40) != 0) {
+                    if ((guess_GetGameVarByte(engData_8017FCBC[(s16)r]) & 0xFF) != 0 && (*pf & 0x40) != 0) {
                         guess_g_MenuPanel = 5;
                         aD80115152_s = 0;
                         func_80141C0C(3);
@@ -1381,7 +1381,7 @@ s32 func_8013F350(void) {
                 D_8011514C = 0;
             }
         }
-        aD8011515C_u = D_80187AD4[guess_g_MenuCategory];
+        aD8011515C_u = engData_8017FBC0[guess_g_MenuCategory];
         if ((chg << 0x10) != 0) {
             func_80141C0C(1);
         }
@@ -1429,12 +1429,12 @@ void func_8013FAF8(s16 arg0, s16 arg1) {
         } else {
             flag = 0xFF;
         }
-        p = &D_8018791C[i];
+        p = &engData_8017FA08[i];
         if (i != 5) {
             if (i == 2) {
-                addr = ((s32 *)&D_80187AC0)[guess_g_MenuCategory];
+                addr = ((s32 *)&engData_8017FBAC)[guess_g_MenuCategory];
             } else {
-                addr = D_80187AA0[i];
+                addr = engData_8017FB8C[i];
             }
         } else {
             addr = func_8013FFD8(2, guess_GetMenuPanelCursorIndex(2), sp60);
@@ -1442,11 +1442,11 @@ void func_8013FAF8(s16 arg0, s16 arg1) {
         guess_SjisToGlyphCodes(addr, sp18);
         ot = func_800D2650(ot, sp18, (s16)(p->dist + (u16)D_8011516A[i].vx), p->kind, 1,
                            flag != 0 ? 0x585858 : 0x808080);
-        p = D_80187A80[i];
+        p = engData_8017FB6C[i];
         j = 0;
         if (p != 0) {
             if (i == 2 && guess_g_MenuCategory != 0) {
-                p = D_8018798C;
+                p = engData_8017FA78;
             }
             flag2 = flag;
             for (;;) {
@@ -1475,14 +1475,14 @@ void func_8013FAF8(s16 arg0, s16 arg1) {
         guess_g_FrontOrderingTables[aD800B9A02].unk4.v1.unk0[2] =
             (guess_g_FrontOrderingTables[aD800B9A02].unk4.v1.unk0[2] & 0xFF000000) | ((u32)ot & 0xFFFFFF);
         ot = func_800D29F8(flag3,
-                           func_800D27DC(flag3 != 0, ot + 10, &D_8018751C[i], 8, D_8011516A[i].vx),
-                           &D_8018781C[i], 2, D_8011516A[i].vx);
+                           func_800D27DC(flag3 != 0, ot + 10, &engData_8017F608[i], 8, D_8011516A[i].vx),
+                           &engData_8017F908[i], 2, D_8011516A[i].vx);
     }
-    pp = &D_80187E94;
+    pp = &engData_8017FF80;
     if (*pp == 0xE) {
         ot = func_80137D08(ot, &guess_g_FrontOrderingTables[aD800B9A02], 2);
     }
-    if (*pp != 0 && D_80187E96 != 0) {
+    if (*pp != 0 && engData_8017FF82 != 0) {
         ot = func_8013AB54(ot, guess_g_FrontOrderingTables[aD800B9A02].unk4.v1.unk0 + 2, (s32)(pp - 2), 0x8000);
     }
     guess_g_MenuPacketPtr = (s32)ot;
@@ -1498,7 +1498,7 @@ extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_Men
 s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
 
     /* block decl dropped — file-scope array decl covers (§8e) */
-    extern void * D_801D95CC;
+    extern void * engData_801A4524;
     s32 ret;
 
     *arg2 = 0x808080;
@@ -1508,17 +1508,17 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
     case 0: {
         s16 s0 = (s16) arg1;
         if (s0 < 6) {
-            if ((((s32 (*)(u8))guess_TestGameFlag)(D_80187BB8[s0]) & 0xFF) == 0) {
+            if ((((s32 (*)(u8))guess_TestGameFlag)(engData_8017FCA4[s0]) & 0xFF) == 0) {
                 return 1;
             }
-            ret = ((s32 *)&D_80187B0C)[s0];
+            ret = ((s32 *)&engData_8017FBF8)[s0];
         }
         break;
     }
     case 1: {
         s16 v1 = (s16) arg1;
         if (v1 < 4) {
-            ret = D_80187B24[v1];
+            ret = engData_8017FC10[v1];
         }
         break;
     }
@@ -1527,14 +1527,14 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
         case 0: {
             s16 v1 = (s16) arg1;
             if (v1 < 5) {
-                ret = ((s32 *)&D_80187AE0)[v1];
+                ret = ((s32 *)&engData_8017FBCC)[v1];
             }
             break;
         }
         case 1: {
             s16 v1 = (s16) arg1;
             if (v1 < 0xC) {
-                s32 v3 = ((s32 (*)(u8, s32))guess_GetGameVarByte)(((u8 *)&D_80187BD0)[v1], arg1) & 0xFF;
+                s32 v3 = ((s32 (*)(u8, s32))guess_GetGameVarByte)(((u8 *)&engData_8017FCBC)[v1], arg1) & 0xFF;
                 if (v3 == 0) {
                     return 1;
                 }
@@ -1545,27 +1545,27 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
         case 2: {
             s16 s0 = (s16) arg1;
             if (s0 < 6) {
-                if ((((s32 (*)(u8))guess_TestGameFlag)((*(u8 * *)&D_801D95CC)[s0]) & 0xFF) == 0) {
+                if ((((s32 (*)(u8))guess_TestGameFlag)((*(u8 * *)&engData_801A4524)[s0]) & 0xFF) == 0) {
                     return 1;
                 }
-                ret = (*(s32 * *)&D_801D95C8)[s0];
+                ret = (*(s32 * *)&engData_801A4520)[s0];
             }
             break;
         }
         case 3: {
             s16 s0 = (s16) arg1;
             if (s0 < 6) {
-                if ((((s32 (*)(u8))guess_TestGameFlag)(D_80187BDC[s0]) & 0xFF) == 0) {
+                if ((((s32 (*)(u8))guess_TestGameFlag)(engData_8017FCC8[s0]) & 0xFF) == 0) {
                     return 1;
                 }
-                ret = ((s32 *)D_80187AF4)[s0];
+                ret = ((s32 *)engData_8017FBE0)[s0];
             }
             break;
         }
         case 4: {
             s16 v1 = (s16) arg1;
             if (v1 < 5) {
-                ret = ((s32 *)&D_80187B74)[v1];
+                ret = ((s32 *)&engData_8017FC60)[v1];
             }
             break;
         }
@@ -1576,12 +1576,12 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
         if (t <= 0) {
             s16 s0 = t + D_80115143;
             if (s0 != 0) {
-                if ((((s32 (*)(u8, s32))guess_GetGameVarByte)(D_80187BE3[s0], arg1) & 0xFF) == 0) {
+                if ((((s32 (*)(u8, s32))guess_GetGameVarByte)(engData_8017FCCF[s0], arg1) & 0xFF) == 0) {
                     *arg2 = 0x804040;
                 }
                 ret = guess_g_VillagerNames[s0];
             } else {
-                ret = (*(s32 *)&D_80187B64);
+                ret = (*(s32 *)&engData_8017FC50);
             }
         }
         break;
@@ -1589,7 +1589,7 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
     case 5: {
         s16 v1 = (s16) arg1;
         if (v1 < 3) {
-            ret = ((s32 *)&D_80187B68)[v1];
+            ret = ((s32 *)&engData_8017FC54)[v1];
         }
         break;
     }
@@ -1597,7 +1597,7 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
         s16 s0 = (s16) arg1;
         if (s0 < 0x28) {
             s32 idx;
-            if ((((s32 (*)(u8, s32))guess_GetGameVarByte)(D_80187BE4[s0], arg1) & 0xFF) == 0) {
+            if ((((s32 (*)(u8, s32))guess_GetGameVarByte)(engData_8017FCD0[s0], arg1) & 0xFF) == 0) {
                 *arg2 = 0x804040;
             }
             idx = s0 + 1;
@@ -1608,7 +1608,7 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
     case 7: {
         s16 v1 = (s16) arg1;
         if (v1 < 5) {
-            ret = ((s32 *)&D_80187B74)[v1];
+            ret = ((s32 *)&engData_8017FC60)[v1];
         }
         break;
     }
@@ -1625,7 +1625,7 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
 /* address-return symbols (main RAM) */
 
 s32 func_8014032C(s32 param_1, s32 param_2) {
-    extern u8 * D_801D95CC;
+    extern u8 * engData_801A4524;
 
     int cVar1;
     unsigned int uVar3;
@@ -1634,54 +1634,54 @@ s32 func_8014032C(s32 param_1, s32 param_2) {
     result = guess_g_EmptyText;
     switch (((short)param_1)) {
     case 0:
-        if (((s32(*)(s32))guess_TestGameFlag)(D_80187BB8[((short)param_2)]) & 0xFF) {
-            result = D_80187C0C[((short)param_2)];
+        if (((s32(*)(s32))guess_TestGameFlag)(engData_8017FCA4[((short)param_2)]) & 0xFF) {
+            result = engData_8017FCF8[((short)param_2)];
         }
         break;
     case 1:
-        result = D_80187C3C[((short)param_2)];
+        result = engData_8017FD28[((short)param_2)];
         break;
     case 2:
         switch ((guess_g_MenuCategory)) {
         case 0:
-            if (D_80187F00[((short)param_2)]() == 0) {
+            if (engData_8017FFEC[((short)param_2)]() == 0) {
                 ((short)param_2) = 5;
-            } else if (D_80187EF0[((short)param_2)]() != 0) {
+            } else if (engData_8017FFDC[((short)param_2)]() != 0) {
                 ((short)param_2) = 4;
             }
-            result = D_80187C4C[((short)param_2)];
+            result = engData_8017FD38[((short)param_2)];
             break;
         case 1:
             goto case5;
         case 2:
-            if (((s32(*)(s32))guess_TestGameFlag)(D_801D95CC[((short)param_2)]) & 0xFF) {
+            if (((s32(*)(s32))guess_TestGameFlag)(engData_801A4524[((short)param_2)]) & 0xFF) {
                 if (((short)param_2) == 5 && (((s32(*)(s32))guess_TestGameFlag)(0x1C) & 0xFF)) {
                     result = D_801117B4;
                 } else {
-                    result = D_80187C24[((short)param_2)];
+                    result = engData_8017FD10[((short)param_2)];
                 }
             }
             break;
         case 3:
-            if (((s32(*)(s32))guess_TestGameFlag)(D_80187BDC[((short)param_2)]) & 0xFF) {
-                result = D_80187C64[((short)param_2)];
+            if (((s32(*)(s32))guess_TestGameFlag)(engData_8017FCC8[((short)param_2)]) & 0xFF) {
+                result = engData_8017FD50[((short)param_2)];
             }
             break;
         case 4:
-            result = D_80187C7C[((short)param_2)];
+            result = engData_8017FD68[((short)param_2)];
             break;
         }
         break;
     case 5:
     case5:
-        uVar3 = ((s32(*)(s32))guess_GetGameVarByte)(D_80187BD0[((short)param_2)]) & 0xFF;
+        uVar3 = ((s32(*)(s32))guess_GetGameVarByte)(engData_8017FCBC[((short)param_2)]) & 0xFF;
         if (uVar3 != 0) {
-            result = D_80187C90[uVar3];
+            result = engData_8017FD7C[uVar3];
         }
         break;
     case 3:
         if (((short)param_2) != 0) {
-            cVar1 = ((s32(*)(s32))guess_GetGameVarByte)(D_80187BE3[((short)param_2)]) & 0xFF;
+            cVar1 = ((s32(*)(s32))guess_GetGameVarByte)(engData_8017FCCF[((short)param_2)]) & 0xFF;
             if (cVar1 == 0) {
                 result = D_80112B58;
             } else {
@@ -1721,28 +1721,28 @@ void func_801407F4(void)
     s32 iVar2;
     u16 *puVar3;
 
-    puVar1 = (u16 *)D_80187B74;
+    puVar1 = (u16 *)engData_8017FC60;
     iVar2 = func_80028D58();
-    puVar3 = D_80187B88[iVar2];
+    puVar3 = engData_8017FC74[iVar2];
     puVar1[0xB] = *puVar3++;
     puVar1[0xC] = *puVar3++;
     puVar1[0xD] = *puVar3++;
 
-    puVar1 = (u16 *)D_80187B78;
+    puVar1 = (u16 *)engData_8017FC64;
     iVar2 = func_80028DE0();
-    puVar3 = D_80187B88[iVar2];
+    puVar3 = engData_8017FC74[iVar2];
     puVar1[0xB] = *puVar3++;
     puVar1[0xC] = *puVar3++;
     puVar1[0xD] = *puVar3++;
 
     iVar2 = RET_AS(s32, func_80028FBC, (void))();
-    *(s16 *)(D_80187B7C + 0x18) = *D_80187B90[iVar2];
+    *(s16 *)(engData_8017FC68 + 0x18) = *engData_8017FC7C[iVar2];
     iVar2 = RET_AS(s32, func_80029000, (void))();
-    *(s16 *)(D_80187B80 + 0x18) = *D_80187B90[iVar2];
+    *(s16 *)(engData_8017FC6C + 0x18) = *engData_8017FC7C[iVar2];
 
-    puVar1 = (u16 *)D_80187B84;
+    puVar1 = (u16 *)engData_8017FC70;
     iVar2 = RET_AS(s32, func_80028D9C, (void))();
-    puVar3 = D_80187BB0[iVar2];
+    puVar3 = engData_8017FC9C[iVar2];
     puVar1[9] = *puVar3++;
     puVar1[0xA] = *puVar3++;
     puVar1[0xB] = *puVar3++;
@@ -1792,24 +1792,24 @@ u32 mhi;
     a = &guess_g_OpenMenuId;
     b = a + 5;
     c = a + 3;
-    e = &D_801879BE;
+    e = &engData_8017FAAA;
     do
     {
       if (((a[0] == 0) && (a[1] != c3)) && (a[1] < 6))
       {
         if (i == a[5])
         {
-          ot = func_80140D68(ot, &D_8018793C[i], i, D_80187E9C[a[3] & 7], 0);
+          ot = func_80140D68(ot, &engData_8017FA28[i], i, engData_8017FF88[a[3] & 7], 0);
         }
       }
       else
       {
-        p = D_80187A80[i];
+        p = engData_8017FB6C[i];
         if (((p != 0) && (i == b[0])) && (i != 6))
         {
           if ((i == 2) && ((*((s16 *) (b + 7))) != 0))
           {
-            p = D_8018798C;
+            p = engData_8017FA78;
           }
           if (i != c3)
           {
@@ -1819,7 +1819,7 @@ u32 mhi;
           {
             t = ((*((u8 *) (&D_8011514E))) - D_80115143) * 2;
           }
-          ot = func_80140D68(ot, p, i, D_80187EAC[c[0] & 7], t);
+          ot = func_80140D68(ot, p, i, engData_8017FF98[c[0] & 7], t);
           if (((i == 2) && ((*((s16 *) (c + 9))) == 1)) && ((*((s16 *) (c + 12))) != 0))
           {
             ot = func_80140D68(ot, p, 2, 8, ((*((s16 *) (c + 12))) & 0xF) * 2);
@@ -1868,7 +1868,7 @@ u32 mhi;
             q[-8] = 0x78;
             *((u32 *) (q - 0x10)) = 0x64808080;
             *((s16 *) (q - 6)) = 0x4056;
-            *((s16 *) (q - 0xC)) = (D_801879BC + ((u16) *((u16 *) (((u8 *) D_8011516A) + t3v)))) + 0x4A;
+            *((s16 *) (q - 0xC)) = (engData_8017FAA8 + ((u16) *((u16 *) (((u8 *) D_8011516A) + t3v)))) + 0x4A;
             size = 8;
             *((s16 *) (q - 2)) = size;
             *((s16 *) (q - 4)) = size;
@@ -2001,36 +2001,36 @@ void func_80140F00(void) {
     int r;
 
     if (guess_g_MenuCategory == 0) {
-        p = (*(char * *)&D_80187AC0);
+        p = (*(char * *)&engData_8017FBAC);
         r = guess_IntToBcd_2(func_80029FE4() + 1, 0x18);
         guess_BcdToDigitCodes(r, 2, p + 4, 1);
         strcpy(p + 0xA, func_8002AAB4());
 
-        p = D_80187AE0;
+        p = engData_8017FBCC;
         r = guess_IntToBcd_2(func_8002A26C() + 1, 0x18);
         guess_BcdToDigitCodes(r, 2, p + 0x12, 1);
         r = guess_IntToBcd_2(func_8002A2B0(), 0x18);
         guess_BcdToDigitCodes(r, 2, p + 0x22, -1);
 
-        p = D_80187AE4;
+        p = engData_8017FBD0;
         r = guess_IntToBcd_2(func_8002A4B8() + 1, 0x18);
         guess_BcdToDigitCodes(r, 2, p + 0x12, 1);
         r = guess_IntToBcd_2(((int (*)(void))func_8002A4FC)(), 0x18);
         guess_BcdToDigitCodes(r, 2, p + 0x22, -1);
 
-        p = D_80187AE8;
+        p = engData_8017FBD4;
         r = guess_IntToBcd_2(func_8002A998() + 1, 0x18);
         guess_BcdToDigitCodes(r, 2, p + 0x12, 1);
         r = guess_IntToBcd_2(func_8002A9DC(), 0x18);
         guess_BcdToDigitCodes(r, 2, p + 0x22, -1);
 
-        p = D_80187AEC;
+        p = engData_8017FBD8;
         r = guess_IntToBcd_2(func_8002A728() + 1, 0x18);
         guess_BcdToDigitCodes(r, 2, p + 0x12, 1);
         r = guess_IntToBcd_2(func_8002A76C(), 0x18);
         guess_BcdToDigitCodes(r, 2, p + 0x22, -1);
 
-        p = D_80187AF0;
+        p = engData_8017FBDC;
         r = guess_IntToBcd_2(func_80029FD4(), 4);
         guess_BcdToDigitCodes(r, 7, p + 0x18, -1);
     }
@@ -2109,7 +2109,7 @@ extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_
 //       redeclare these — the shared DEFINE macros already provide them (conflicting-types hard error).
 
 extern u16 guess_g_MenuSwapSlot; // Names ledger: config/names.tsv guess_g_MenuSwapSlot
-extern void *D_801D95CC;
+extern void *engData_801A4524;
 
 /* $v0 at exit: addiu $v0, $v0, 0x1 at ov_SC01_077:0x80141A44; no byte-neutral return: `return 0;` moved `li v1,1` at +0x114, ov_SC01_077 objdump */
 s32 func_801418F8(void) {
@@ -2127,11 +2127,11 @@ s32 func_801418F8(void) {
     }
     aMenuPanelSizes_h = 0x106;
     if ((guess_TestGameFlag(0x1C) & 0xFF) == 0) {
-        D_801D95C8 = &D_80187B34;
-        D_801D95CC = &D_80187BC0;
+        engData_801A4520 = &engData_8017FC20;
+        engData_801A4524 = &engData_8017FCAC;
     } else {
-        D_801D95C8 = &D_80187B4C;
-        D_801D95CC = &D_80187BC8;
+        engData_801A4520 = &engData_8017FC38;
+        engData_801A4524 = &engData_8017FCB4;
     }
     D_8011515A = 0x104;
     aD8011515C_u = 0x104;
@@ -2146,8 +2146,8 @@ s32 func_801418F8(void) {
         func_80141C0C(0);
     }
     guess_g_MenuCategory = 1;
-    D_80187E94 = 0xE;
-    D_80187E96 = 3;
+    engData_8017FF80 = 0xE;
+    engData_8017FF82 = 3;
     guess_g_MenuStep += 1;
 }
 
@@ -2173,7 +2173,7 @@ s32 func_80141A60()
     if (v != 0 && v != guess_g_MenuHelpText) {
         guess_g_MenuHelpText = v;
         guess_CloseTextWindow0();
-        ((void (*)(int, void *))guess_OpenTextWindowCenteredAt)(v, &(*(int *)&D_80187E98));
+        ((void (*)(int, void *))guess_OpenTextWindowCenteredAt)(v, &(*(int *)&engData_8017FF84));
     }
     func_80137B80();
     if (func_800D0EC4() != 0) {

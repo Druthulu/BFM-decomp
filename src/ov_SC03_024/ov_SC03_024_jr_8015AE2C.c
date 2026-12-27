@@ -63,7 +63,7 @@ extern void func_801577C8(Unkstruct_80126B58 *);
  *               callee set; only THREE names vary per overlay — the two data labels and the jtbl:
  *                 ov_SC01_077  engData_80181238 / engData_801812A4 / jtbl_801D8B74
  *                 ov_SC03_099  D_80185A50 / D_80185ABC / jtbl_801BD898
- *                 ov_SC06_008  D_80187E44 / D_80187EB0 / jtbl_801A8734
+ *                 ov_SC06_008  D_80187E44 / engData_8017FBAC / jtbl_801A8734
  *               The pair is always +0x6C apart, and NO literal in this draft encodes that distance
  *               (both labels are referenced by name), so there is no §84 derived-offset hazard.
  *               D_8011F9C4 is fleet-constant (main-EXE data) and must NOT be remapped.

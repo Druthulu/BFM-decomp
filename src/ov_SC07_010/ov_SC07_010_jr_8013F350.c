@@ -96,7 +96,7 @@ s32 func_8013F350(void) {
 
     i = 0;
     do {
-        if ((guess_TestGameFlag(D_8018305C[i]) & 0xFF) == 0) {
+        if ((guess_TestGameFlag(engData_8017FCA4[i]) & 0xFF) == 0) {
             break;
         }
         i = i + 1;
@@ -107,7 +107,7 @@ s32 func_8013F350(void) {
     case 0:
         r = ((s32 (*)(s32))guess_GetMenuPanelCursorIndex)(0);
         rs = (s16)r;
-        if ((guess_TestGameFlag(D_8018305C[rs]) & 0xFF) != 0 && (guess_g_MenuPadPressed & 0x40) != 0) {
+        if ((guess_TestGameFlag(engData_8017FCA4[rs]) & 0xFF) != 0 && (guess_g_MenuPadPressed & 0x40) != 0) {
             func_8014AA04((r + 1) & 0xFF);
             if (rs != 0) {
                 guess_RequestSound(0x461, 0);
@@ -136,7 +136,7 @@ s32 func_8013F350(void) {
             pf = &guess_g_MenuPadPressed;
             if ((*pf & 0x40) != 0) {
                 if ((aMenuSwapSlot_s) == 0) {
-                    if ((guess_GetGameVarByte(D_80183074[(s16)r]) & 0xFF) != 0 && (*pf & 0x40) != 0) {
+                    if ((guess_GetGameVarByte(engData_8017FCBC[(s16)r]) & 0xFF) != 0 && (*pf & 0x40) != 0) {
                         guess_g_MenuPanel = 5;
                         aD80115152_s = 0;
                         func_80141C0C(3);
@@ -286,7 +286,7 @@ s32 func_8013F350(void) {
                 D_8011514C = 0;
             }
         }
-        aD8011515C_u = D_80182F78[guess_g_MenuCategory];
+        aD8011515C_u = engData_8017FBC0[guess_g_MenuCategory];
         if ((chg << 0x10) != 0) {
             func_80141C0C(1);
         }
@@ -307,7 +307,7 @@ void func_8013FAF8(s16 arg0, s16 arg1) {
     extern u16    guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
     extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
     extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-    extern s16    D_8018333A;
+    extern s16    engData_8017FF82;
     u8 sp18[72];
     s32 sp60[2];
     s32 *ot;
@@ -334,12 +334,12 @@ void func_8013FAF8(s16 arg0, s16 arg1) {
         } else {
             flag = 0xFF;
         }
-        p = &D_80182DC0[i];
+        p = &engData_8017FA08[i];
         if (i != 5) {
             if (i == 2) {
-                addr = ((s32 *)&D_80182F64)[guess_g_MenuCategory];
+                addr = ((s32 *)&engData_8017FBAC)[guess_g_MenuCategory];
             } else {
-                addr = D_80182F44[i];
+                addr = engData_8017FB8C[i];
             }
         } else {
             addr = func_8013FFD8(2, guess_GetMenuPanelCursorIndex(2), sp60);
@@ -347,11 +347,11 @@ void func_8013FAF8(s16 arg0, s16 arg1) {
         guess_SjisToGlyphCodes(addr, sp18);
         ot = func_800D2650(ot, sp18, (s16)(p->dist + (u16)D_8011516A[i].vx), p->kind, 1,
                            flag != 0 ? 0x585858 : 0x808080);
-        p = D_80182F24[i];
+        p = engData_8017FB6C[i];
         j = 0;
         if (p != 0) {
             if (i == 2 && guess_g_MenuCategory != 0) {
-                p = D_80182E30;
+                p = engData_8017FA78;
             }
             flag2 = flag;
             for (;;) {
@@ -380,14 +380,14 @@ void func_8013FAF8(s16 arg0, s16 arg1) {
         guess_g_FrontOrderingTables[aD800B9A02].unk4.v1.unk0[2] =
             (guess_g_FrontOrderingTables[aD800B9A02].unk4.v1.unk0[2] & 0xFF000000) | ((u32)ot & 0xFFFFFF);
         ot = func_800D29F8(flag3,
-                           func_800D27DC(flag3 != 0, ot + 10, &D_801829C0[i], 8, D_8011516A[i].vx),
-                           &D_80182CC0[i], 2, D_8011516A[i].vx);
+                           func_800D27DC(flag3 != 0, ot + 10, &engData_8017F608[i], 8, D_8011516A[i].vx),
+                           &engData_8017F908[i], 2, D_8011516A[i].vx);
     }
-    pp = &D_80183338;
+    pp = &engData_8017FF80;
     if (*pp == 0xE) {
         ot = func_80137D08(ot, &guess_g_FrontOrderingTables[aD800B9A02], 2);
     }
-    if (*pp != 0 && D_8018333A != 0) {
+    if (*pp != 0 && engData_8017FF82 != 0) {
         ot = func_8013AB54(ot, guess_g_FrontOrderingTables[aD800B9A02].unk4.v1.unk0 + 2, (s32)(pp - 2), 0x8000);
     }
     guess_g_MenuPacketPtr = (s32)ot;
@@ -401,7 +401,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
 
     extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
-    extern void * D_801A6B04;
+    extern void * engData_801A4524;
     s32 ret;
 
     *arg2 = 0x808080;
@@ -411,17 +411,17 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
     case 0: {
         s16 s0 = (s16) arg1;
         if (s0 < 6) {
-            if ((((s32 (*)(u8))guess_TestGameFlag)(D_8018305C[s0]) & 0xFF) == 0) {
+            if ((((s32 (*)(u8))guess_TestGameFlag)(engData_8017FCA4[s0]) & 0xFF) == 0) {
                 return 1;
             }
-            ret = ((s32 *)&D_80182FB0)[s0];
+            ret = ((s32 *)&engData_8017FBF8)[s0];
         }
         break;
     }
     case 1: {
         s16 v1 = (s16) arg1;
         if (v1 < 4) {
-            ret = D_80182FC8[v1];
+            ret = engData_8017FC10[v1];
         }
         break;
     }
@@ -430,14 +430,14 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
         case 0: {
             s16 v1 = (s16) arg1;
             if (v1 < 5) {
-                ret = ((s32 *)&D_80182F84)[v1];
+                ret = ((s32 *)&engData_8017FBCC)[v1];
             }
             break;
         }
         case 1: {
             s16 v1 = (s16) arg1;
             if (v1 < 0xC) {
-                s32 v3 = ((s32 (*)(u8, s32))guess_GetGameVarByte)(((u8 *)&D_80183074)[v1], arg1) & 0xFF;
+                s32 v3 = ((s32 (*)(u8, s32))guess_GetGameVarByte)(((u8 *)&engData_8017FCBC)[v1], arg1) & 0xFF;
                 if (v3 == 0) {
                     return 1;
                 }
@@ -448,27 +448,27 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
         case 2: {
             s16 s0 = (s16) arg1;
             if (s0 < 6) {
-                if ((((s32 (*)(u8))guess_TestGameFlag)((*(u8 * *)&D_801A6B04)[s0]) & 0xFF) == 0) {
+                if ((((s32 (*)(u8))guess_TestGameFlag)((*(u8 * *)&engData_801A4524)[s0]) & 0xFF) == 0) {
                     return 1;
                 }
-                ret = (*(s32 * *)&D_801A6B00)[s0];
+                ret = (*(s32 * *)&engData_801A4520)[s0];
             }
             break;
         }
         case 3: {
             s16 s0 = (s16) arg1;
             if (s0 < 6) {
-                if ((((s32 (*)(u8))guess_TestGameFlag)(D_80183080[s0]) & 0xFF) == 0) {
+                if ((((s32 (*)(u8))guess_TestGameFlag)(engData_8017FCC8[s0]) & 0xFF) == 0) {
                     return 1;
                 }
-                ret = ((s32 *)D_80182F98)[s0];
+                ret = ((s32 *)engData_8017FBE0)[s0];
             }
             break;
         }
         case 4: {
             s16 v1 = (s16) arg1;
             if (v1 < 5) {
-                ret = ((s32 *)&D_80183018)[v1];
+                ret = ((s32 *)&engData_8017FC60)[v1];
             }
             break;
         }
@@ -479,12 +479,12 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
         if (t <= 0) {
             s16 s0 = t + D_80115143;
             if (s0 != 0) {
-                if ((((s32 (*)(u8, s32))guess_GetGameVarByte)(D_80183087[s0], arg1) & 0xFF) == 0) {
+                if ((((s32 (*)(u8, s32))guess_GetGameVarByte)(engData_8017FCCF[s0], arg1) & 0xFF) == 0) {
                     *arg2 = 0x804040;
                 }
                 ret = guess_g_VillagerNames[s0];
             } else {
-                ret = (*(s32 *)&D_80183008);
+                ret = (*(s32 *)&engData_8017FC50);
             }
         }
         break;
@@ -492,7 +492,7 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
     case 5: {
         s16 v1 = (s16) arg1;
         if (v1 < 3) {
-            ret = ((s32 *)&D_8018300C)[v1];
+            ret = ((s32 *)&engData_8017FC54)[v1];
         }
         break;
     }
@@ -500,7 +500,7 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
         s16 s0 = (s16) arg1;
         if (s0 < 0x28) {
             s32 idx;
-            if ((((s32 (*)(u8, s32))guess_GetGameVarByte)(D_80183088[s0], arg1) & 0xFF) == 0) {
+            if ((((s32 (*)(u8, s32))guess_GetGameVarByte)(engData_8017FCD0[s0], arg1) & 0xFF) == 0) {
                 *arg2 = 0x804040;
             }
             idx = s0 + 1;
@@ -511,7 +511,7 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
     case 7: {
         s16 v1 = (s16) arg1;
         if (v1 < 5) {
-            ret = ((s32 *)&D_80183018)[v1];
+            ret = ((s32 *)&engData_8017FC60)[v1];
         }
         break;
     }

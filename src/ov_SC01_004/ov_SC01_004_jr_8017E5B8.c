@@ -70,7 +70,7 @@ extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
  */
 s32 func_8017E5B8(s32 param_1, s32 param_2) {
     extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
-    extern u8 D_801802E4[];
+    extern u8 engData_8017FCD0[];
 
     void *result;
     s16 sel;
@@ -117,7 +117,7 @@ s32 func_8017E5B8(s32 param_1, s32 param_2) {
             s32 v;
 
             j = (s16)param_2;
-            v = guess_GetGameVarByte(D_801802E4[j]) & 0xFF;
+            v = guess_GetGameVarByte(engData_8017FCD0[j]) & 0xFF;
             if (v == 0) {
                 result = D_80112B58;
             } else if (v == 1) {
@@ -366,7 +366,7 @@ s32 func_8017EB30(s32 a0, s32 a1) {
     extern u16 D_8011514A;
     extern s16 D_8011514C[];
     extern s16 D_8011515A;
-    extern u8  D_801802E4[];
+    extern u8  engData_8017FCD0[];
 
     extern s16  guess_GetMenuPanelCursorIndex(s16 a0);
 
@@ -452,7 +452,7 @@ s32 func_8017EB30(s32 a0, s32 a1) {
             sel = (u32)&D_8018C560;
             goto set_sel;
         }
-        if ((guess_GetGameVarByte(D_801802E4[t]) & 0xFF) == 0) {
+        if ((guess_GetGameVarByte(engData_8017FCD0[t]) & 0xFF) == 0) {
             goto call_45F;
         }
         if ((u32)(mode - 0x294) < 0xF0) {
@@ -547,7 +547,7 @@ s32 func_8017EB30(s32 a0, s32 a1) {
 
 
 s16 func_8017EF8C(void) {
-    extern u8 D_801802E4[];
+    extern u8 engData_8017FCD0[];
 
     s32 result;
     s16 idx;
@@ -557,7 +557,7 @@ s16 func_8017EF8C(void) {
         goto end;
     }
     idx = guess_GetMenuPanelCursorIndex(1);
-    result = (guess_GetGameVarByte(D_801802E4[idx]) & 0xFF) == 0;
+    result = (guess_GetGameVarByte(engData_8017FCD0[idx]) & 0xFF) == 0;
 end:
     return result;
 }

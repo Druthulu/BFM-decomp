@@ -115,7 +115,7 @@ s32 func_8017E6F0(s32 param_1, s32 param_2) {
             s32 v;
 
             j = (s16)param_2;
-            v = guess_GetGameVarByte(D_80180858[j]) & 0xFF;
+            v = guess_GetGameVarByte(engData_8017FCD0[j]) & 0xFF;
             if (v == 0) {
                 result = D_80112B58;
             } else if (v == 1) {
@@ -450,7 +450,7 @@ s32 func_8017EC68(s32 a0, s32 a1) {
             sel = (u32)&D_8019F770;
             goto set_sel;
         }
-        if ((guess_GetGameVarByte(D_80180858[t]) & 0xFF) == 0) {
+        if ((guess_GetGameVarByte(engData_8017FCD0[t]) & 0xFF) == 0) {
             goto call_45F;
         }
         if ((u32)(mode - 0x294) < 0xF0) {
@@ -556,7 +556,7 @@ s16 func_8017F0C4() {
         goto end;
     }
     idx = guess_GetMenuPanelCursorIndex(1);
-    result = (guess_GetGameVarByte(D_80180858[idx]) & 0xFF) == 0;
+    result = (guess_GetGameVarByte(engData_8017FCD0[idx]) & 0xFF) == 0;
 end:
     return result;
 }

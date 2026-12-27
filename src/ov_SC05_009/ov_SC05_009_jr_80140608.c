@@ -77,7 +77,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 // @unstuck(P36): none — MATCH (128/128 ins, match_one confirmed)
 
 extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
-extern char *D_8017FA88;
+extern char *engData_8017FBCC;
 
 #include "../shared/ov/func_80140F00__815fad8a.h"
 
@@ -137,7 +137,7 @@ void func_801418F8(void)
     extern s16 D_8011515E;
     extern s16 D_80115162;
     extern s16 D_80115166;
-    extern void *D_8019589C;
+    extern void *engData_801A4524;
     u16 t;
 
     func_800D24A0(1);
@@ -150,11 +150,11 @@ void func_801418F8(void)
     }
     (aMenuPanelSizes_hs) = 0x106;
     if ((guess_TestGameFlag(0x1C) & 0xFF) == 0) {
-        D_80195898 = &D_8017FADC;
-        D_8019589C = &D_8017FB68;
+        engData_801A4520 = &engData_8017FC20;
+        engData_801A4524 = &engData_8017FCAC;
     } else {
-        D_80195898 = &D_8017FAF4;
-        D_8019589C = &D_8017FB70;
+        engData_801A4520 = &engData_8017FC38;
+        engData_801A4524 = &engData_8017FCB4;
     }
     D_8011515A = 0x104;
     (aD8011515C_s) = 0x104;
@@ -169,8 +169,8 @@ void func_801418F8(void)
         func_80141C0C(0);
     }
     guess_g_MenuCategory = 1;
-    D_8017FE3C = 0xE;
-    D_8017FE3E = 3;
+    engData_8017FF80 = 0xE;
+    engData_8017FF82 = 3;
     guess_g_MenuStep = guess_g_MenuStep + 1;
 }
 
@@ -180,7 +180,7 @@ void func_801418F8(void)
  * ((s32 *)guess_g_MenuPacketBases)[]: word (s32) table indexed by (u16)(*(u16 *)&guess_g_DoubleBufferIndex) -> guess_g_MenuPacketPtr.
  * guess_g_MenuPanel: u16, unsigned compare vs 4 (sltiu).
  * (*(u8 *)&D_8011514C)/4D/5C: u8 fields; a1 = (s16)((*(u8 *)&D_8011514C) + D_8011514D*D_8011515C).
- * guess_g_MenuHelpText: cached s32 handle. D_8017FE40: address-taken arg to guess_OpenTextWindowCenteredAt.
+ * guess_g_MenuHelpText: cached s32 handle. engData_8017FF84: address-taken arg to guess_OpenTextWindowCenteredAt.
  * guess_g_MenuFrameCounter: s16 <- 0xfff8 (ori, positive const). guess_g_MenuStep: u16 counter.
  */
 

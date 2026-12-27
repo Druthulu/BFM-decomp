@@ -132,7 +132,7 @@ extern s32  guess_TestGameFlag(s32 a0);
  * ((s32 *)guess_g_MenuPacketBases)[]: word (s32) table indexed by (u16)(*(u16 *)&guess_g_DoubleBufferIndex) -> guess_g_MenuPacketPtr.
  * guess_g_MenuPanel: u16, unsigned compare vs 4 (sltiu).
  * (*(u8 *)&D_8011514C)/4D/5C: u8 fields; a1 = (s16)((*(u8 *)&D_8011514C) + D_8011514D*D_8011515C).
- * guess_g_MenuHelpText: cached s32 handle. D_801805F4: address-taken arg to guess_OpenTextWindowCenteredAt.
+ * guess_g_MenuHelpText: cached s32 handle. engData_8017FF84: address-taken arg to guess_OpenTextWindowCenteredAt.
  * guess_g_MenuFrameCounter: s16 <- 0xfff8 (ori, positive const). guess_g_MenuStep: u16 counter.
  */
 

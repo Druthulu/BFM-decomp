@@ -70,7 +70,7 @@ extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_Dou
 s32 func_8017E590(s32 param_1, s32 param_2) {
     extern void func_80139A44(u8 *a0, u16 a1);
     extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
-    extern u8 D_80183A40[];
+    extern u8 engData_8017FCD0[];
     extern void * D_801F32C0;
 
     void *result;
@@ -118,7 +118,7 @@ s32 func_8017E590(s32 param_1, s32 param_2) {
             s32 v;
 
             j = (s16)param_2;
-            v = ((s32(*)(s32))guess_GetGameVarByte)(D_80183A40[j]) & 0xFF;
+            v = ((s32(*)(s32))guess_GetGameVarByte)(engData_8017FCD0[j]) & 0xFF;
             if (v == 0) {
                 result = D_80112B58;
             } else if (v == 1) {
@@ -365,7 +365,7 @@ s32 func_8017EB08(s32 a0, s32 a1) {
     extern u16 D_8011514A;
     extern s16 D_8011514C[];
     extern s16 D_8011515A;
-    extern u8  D_80183A40[];
+    extern u8  engData_8017FCD0[];
 
     s32 mode;
     s16 idx;
@@ -449,7 +449,7 @@ s32 func_8017EB08(s32 a0, s32 a1) {
             sel = (u32)&D_801EF094;
             goto set_sel;
         }
-        if ((guess_GetGameVarByte(D_80183A40[t]) & 0xFF) == 0) {
+        if ((guess_GetGameVarByte(engData_8017FCD0[t]) & 0xFF) == 0) {
             goto call_45F;
         }
         if ((u32)(mode - 0x294) < 0xF0) {
@@ -544,10 +544,10 @@ s32 func_8017EB08(s32 a0, s32 a1) {
 
 
 s16 func_8017EF64(void) {
-    extern u8 D_80183A40[];
+    extern u8 engData_8017FCD0[];
 
     if ((guess_GetGameVarByte(D_80183A46) & 0xFF) != 0) {
-        return (guess_GetGameVarByte(D_80183A40[guess_GetMenuPanelCursorIndex(1)]) & 0xFF) == 0;
+        return (guess_GetGameVarByte(engData_8017FCD0[guess_GetMenuPanelCursorIndex(1)]) & 0xFF) == 0;
     }
     return 0;
 }
@@ -836,13 +836,13 @@ s32 func_8017F7D8(void) {
 
 void func_8017F7F0(void) {
     extern void func_80139A68(s32 a0, u16 a1);
-    extern u8 D_80183A40[];
+    extern u8 engData_8017FCD0[];
 
     s16 count = 0;
     s16 i = 5;
 
     do {
-        if ((guess_GetGameVarByte(D_80183A40[i]) & 0xFF) != 0) {
+        if ((guess_GetGameVarByte(engData_8017FCD0[i]) & 0xFF) != 0) {
             count += 1;
         }
         i = i + 1;
@@ -1149,7 +1149,7 @@ s32 func_8017FFD0(s32 param_1)
      * through a cast function pointer exactly as that neighbour does for guess_AllocModelObject. */
     extern u8 D_801EB39C[];
     extern u8 D_801ED25C[];
-    extern u8 D_80183A40[];
+    extern u8 engData_8017FCD0[];
     extern u16 D_801F32D0;
     extern s32 D_801F32DC;
     extern s32 *D_801F32E8;
@@ -1247,7 +1247,7 @@ s32 func_8017FFD0(s32 param_1)
     D_801F32DC = tmp1;
     D_801F32E0 = tmp2;
     ((Unkstruct_801202A0 *)param_1)->extD.kSC01_009_8017FFD0.unk108 =
-        (guess_GetGameVarByte(D_80183A40[i70b]) & 0xFF) - 1;
+        (guess_GetGameVarByte(engData_8017FCD0[i70b]) & 0xFF) - 1;
     func_8001C2C4(((Unkstruct_801202A0 *)param_1)->unk20.p);
     if (CAST_SIGN(s16, param_1, 0x108) == 0) {
         D_801ED8D8 = (u8 *)D_8018670C;

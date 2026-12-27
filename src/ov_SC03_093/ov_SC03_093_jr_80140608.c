@@ -21,11 +21,11 @@ extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_Or
 extern void ApplyMatrixSV(void *, void *, void *);
 extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
-extern s16 D_80187252;
+extern s16 engData_8017FF82;
 extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 extern s16 D_8011514C;
 extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
-extern unsigned char D_80187254;
+extern unsigned char engData_8017FF84;
 extern unsigned short guess_g_MenuTransitionTimer[]; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
 extern s32 guess_TestGameFlag(s32 arg);
 
@@ -41,7 +41,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 //         the pointer, so use post-increment `*p++` for EVERY field (gcc drops the dead
 //         final increment, yielding the "increment N-2 then offset 0/2" tail).
 
-extern u8 *D_80186F30;
+extern u8 *engData_8017FC60;
 
 void func_801407F4(void)
 {
@@ -49,28 +49,28 @@ void func_801407F4(void)
     s32 iVar2;
     u16 *puVar3;
 
-    puVar1 = D_80186F30;
+    puVar1 = engData_8017FC60;
     iVar2 = func_80028D58();
-    puVar3 = D_80186F44[iVar2];
+    puVar3 = engData_8017FC74[iVar2];
     *(s16 *)(puVar1 + 0x16) = *puVar3++;
     *(s16 *)(puVar1 + 0x18) = *puVar3++;
     *(s16 *)(puVar1 + 0x1a) = *puVar3++;
 
-    puVar1 = D_80186F34;
+    puVar1 = engData_8017FC64;
     iVar2 = func_80028DE0();
-    puVar3 = D_80186F44[iVar2];
+    puVar3 = engData_8017FC74[iVar2];
     *(s16 *)(puVar1 + 0x16) = *puVar3++;
     *(s16 *)(puVar1 + 0x18) = *puVar3++;
     *(s16 *)(puVar1 + 0x1a) = *puVar3++;
 
     iVar2 = RET_AS(s32, func_80028FBC, (void))();
-    *(s16 *)(D_80186F38 + 0x18) = *D_80186F4C[iVar2];
+    *(s16 *)(engData_8017FC68 + 0x18) = *engData_8017FC7C[iVar2];
     iVar2 = RET_AS(s32, func_80029000, (void))();
-    CAST_ALIAS(s16, D_80186F3C, 0x18) = *D_80186F4C[iVar2];
+    CAST_ALIAS(s16, engData_8017FC6C, 0x18) = *engData_8017FC7C[iVar2];
 
-    puVar1 = D_80186F40;
+    puVar1 = engData_8017FC70;
     iVar2 = RET_AS(s32, func_80028D9C, (void))();
-    puVar3 = D_80186F6C[iVar2];
+    puVar3 = engData_8017FC9C[iVar2];
     *(s16 *)(puVar1 + 0x12) = *puVar3++;
     *(s16 *)(puVar1 + 0x14) = *puVar3++;
     *(s16 *)(puVar1 + 0x16) = *puVar3++;
@@ -118,24 +118,24 @@ u32 mhi;
     a = &guess_g_OpenMenuId;
     b = a + 5;
     c = a + 3;
-    e = &D_80186D7A;
+    e = &engData_8017FAAA;
     do
     {
       if (((a[0] == 0) && (a[1] != c3)) && (a[1] < 6))
       {
         if (i == a[5])
         {
-          ot = func_80140D68(ot, &D_80186CF8[i], i, D_80187258[a[3] & 7], 0);
+          ot = func_80140D68(ot, &engData_8017FA28[i], i, engData_8017FF88[a[3] & 7], 0);
         }
       }
       else
       {
-        p = D_80186E3C[i];
+        p = engData_8017FB6C[i];
         if (((p != 0) && (i == b[0])) && (i != 6))
         {
           if ((i == 2) && ((*((s16 *) (b + 7))) != 0))
           {
-            p = D_80186D48;
+            p = engData_8017FA78;
           }
           if (i != c3)
           {
@@ -145,7 +145,7 @@ u32 mhi;
           {
             t = ((*((u8 *) (&D_8011514E))) - D_80115143) * 2;
           }
-          ot = func_80140D68(ot, p, i, D_80187268[c[0] & 7], t);
+          ot = func_80140D68(ot, p, i, engData_8017FF98[c[0] & 7], t);
           if (((i == 2) && ((*((s16 *) (c + 9))) == 1)) && ((*((s16 *) (c + 12))) != 0))
           {
             ot = func_80140D68(ot, p, 2, 8, ((*((s16 *) (c + 12))) & 0xF) * 2);
@@ -194,7 +194,7 @@ u32 mhi;
             q[-8] = 0x78;
             *((u32 *) (q - 0x10)) = 0x64808080;
             *((s16 *) (q - 6)) = 0x4056;
-            *((s16 *) (q - 0xC)) = (D_80186D78 + ((u16) *((u16 *) (((u8 *) D_8011516A) + t3v)))) + 0x4A;
+            *((s16 *) (q - 0xC)) = (engData_8017FAA8 + ((u16) *((u16 *) (((u8 *) D_8011516A) + t3v)))) + 0x4A;
             size = 8;
             *((s16 *) (q - 2)) = size;
             *((s16 *) (q - 4)) = size;
@@ -242,43 +242,43 @@ u32 w;
 // @unstuck(P36): none — MATCH (128/128 ins, match_one confirmed)
 
 extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
-extern char *D_80186E9C;
+extern char *engData_8017FBCC;
 
 void func_80140F00(void) {
     char *p;
     int r;
 
     if (guess_g_MenuCategory == 0) {
-        p = (*(char * *)&D_80186E7C);
+        p = (*(char * *)&engData_8017FBAC);
         r = guess_IntToBcd_2(func_80029FE4() + 1, 0x18);
         guess_BcdToDigitCodes(r, 2, p + 4, 1);
         strcpy(p + 0xA, func_8002AAB4());
 
-        p = D_80186E9C;
+        p = engData_8017FBCC;
         r = guess_IntToBcd_2(func_8002A26C() + 1, 0x18);
         guess_BcdToDigitCodes(r, 2, p + 0x12, 1);
         r = guess_IntToBcd_2(func_8002A2B0(), 0x18);
         guess_BcdToDigitCodes(r, 2, p + 0x22, -1);
 
-        p = D_80186EA0;
+        p = engData_8017FBD0;
         r = guess_IntToBcd_2(func_8002A4B8() + 1, 0x18);
         guess_BcdToDigitCodes(r, 2, p + 0x12, 1);
         r = guess_IntToBcd_2(((int (*)(void))func_8002A4FC)(), 0x18);
         guess_BcdToDigitCodes(r, 2, p + 0x22, -1);
 
-        p = D_80186EA4;
+        p = engData_8017FBD4;
         r = guess_IntToBcd_2(func_8002A998() + 1, 0x18);
         guess_BcdToDigitCodes(r, 2, p + 0x12, 1);
         r = guess_IntToBcd_2(func_8002A9DC(), 0x18);
         guess_BcdToDigitCodes(r, 2, p + 0x22, -1);
 
-        p = D_80186EA8;
+        p = engData_8017FBD8;
         r = guess_IntToBcd_2(func_8002A728() + 1, 0x18);
         guess_BcdToDigitCodes(r, 2, p + 0x12, 1);
         r = guess_IntToBcd_2(func_8002A76C(), 0x18);
         guess_BcdToDigitCodes(r, 2, p + 0x22, -1);
 
-        p = D_80186EAC;
+        p = engData_8017FBDC;
         r = guess_IntToBcd_2(func_80029FD4(), 4);
         guess_BcdToDigitCodes(r, 7, p + 0x18, -1);
     }
@@ -327,7 +327,7 @@ extern unsigned short guess_g_MenuTransitionTimer[0]; // Names ledger: config/na
 extern volatile u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 extern s16 guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
-extern s16 D_80187252;
+extern s16 engData_8017FF82;
 
 extern s32  guess_TestGameFlag(s32 a0);
 
@@ -341,7 +341,7 @@ void func_801418F8(void)
     extern s16 D_8011515E;
     extern s16 D_80115162;
     extern s16 D_80115166;
-    extern void *D_801CB0EC;
+    extern void *engData_801A4524;
     u16 t;
 
     func_800D24A0(1);
@@ -354,11 +354,11 @@ void func_801418F8(void)
     }
     (aMenuPanelSizes_hs) = 0x106;
     if ((guess_TestGameFlag(0x1C) & 0xFF) == 0) {
-        D_801CB0E8 = &D_80186EF0;
-        D_801CB0EC = &D_80186F7C;
+        engData_801A4520 = &engData_8017FC20;
+        engData_801A4524 = &engData_8017FCAC;
     } else {
-        D_801CB0E8 = &D_80186F08;
-        D_801CB0EC = &D_80186F84;
+        engData_801A4520 = &engData_8017FC38;
+        engData_801A4524 = &engData_8017FCB4;
     }
     D_8011515A = 0x104;
     (aD8011515C_s) = 0x104;
@@ -373,8 +373,8 @@ void func_801418F8(void)
         func_80141C0C(0);
     }
     guess_g_MenuCategory = 1;
-    D_80187250 = 0xE;
-    D_80187252 = 3;
+    engData_8017FF80 = 0xE;
+    engData_8017FF82 = 3;
     guess_g_MenuStep = guess_g_MenuStep + 1;
 }
 
@@ -384,7 +384,7 @@ void func_801418F8(void)
  * ((s32 *)guess_g_MenuPacketBases)[]: word (s32) table indexed by (u16)(*(u16 *)&guess_g_DoubleBufferIndex) -> guess_g_MenuPacketPtr.
  * guess_g_MenuPanel: u16, unsigned compare vs 4 (sltiu).
  * (*(u8 *)&D_8011514C)/4D/5C: u8 fields; a1 = (s16)((*(u8 *)&D_8011514C) + D_8011514D*D_8011515C).
- * guess_g_MenuHelpText: cached s32 handle. D_80187254: address-taken arg to guess_OpenTextWindowCenteredAt.
+ * guess_g_MenuHelpText: cached s32 handle. engData_8017FF84: address-taken arg to guess_OpenTextWindowCenteredAt.
  * guess_g_MenuFrameCounter: s16 <- 0xfff8 (ori, positive const). guess_g_MenuStep: u16 counter.
  */
 
@@ -394,7 +394,7 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
  * one load (matches the single-load target). */
 extern s16 D_8011514C; extern u8 aD8011514C_b __asm__("D_8011514C");
 extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
-extern u8  D_80187254;
+extern u8  engData_8017FF84;
 
 void func_80141A60(void)
 {
@@ -414,7 +414,7 @@ void func_80141A60(void)
     if (iVar1 != 0 && iVar1 != guess_g_MenuHelpText) {
         guess_g_MenuHelpText = iVar1;
         guess_CloseTextWindow0();
-        guess_OpenTextWindowCenteredAt(iVar1, (int)&D_80187254);
+        guess_OpenTextWindowCenteredAt(iVar1, (int)&engData_8017FF84);
     }
     func_80137B80();
     iVar1 = func_800D0EC4();

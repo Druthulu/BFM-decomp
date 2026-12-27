@@ -760,7 +760,7 @@ void func_8013E6AC(void) {
         s32 *ep;
         s32 *fp;
         fp = (s32 *)&guess_g_OpenMenuId;
-        ep = (s32 *)&D_80183848;
+        ep = (s32 *)&engData_8017FFA8;
         for (i = 0; i < 5; i++) {
             s32 *fa;
             s32 v;
@@ -769,14 +769,14 @@ void func_8013E6AC(void) {
             fa[0x16] = v;
             *(s32 *)((char *)&guess_g_MenuPanelSlideStep + (i << 2)) = v;
         }
-        D_80183820 = 2;
-        D_80183822 = 1;
+        engData_8017FF80 = 2;
+        engData_8017FF82 = 1;
         { u16 *q = &guess_g_MenuStep; *q += 1; }
     } else {
         func_8013E83C();
         guess_g_MenuPanel = 7;
-        D_80183822 = 0;
-        D_80183820 = 0;
+        engData_8017FF82 = 0;
+        engData_8017FF80 = 0;
         guess_g_MenuStep = 6;
     }
 }
@@ -799,7 +799,7 @@ void func_8013E83C() {
     extern unsigned int guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
     extern unsigned short guess_g_MenuPanelSizes; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     extern unsigned short D_8011515C;
-    extern void * D_8019A854;
+    extern void * engData_801A4524;
 
     guess_g_MenuTransitionTimer = 0;
     guess_g_MenuHelpText = 0;
@@ -809,11 +809,11 @@ void func_8013E83C() {
     guess_g_MenuPanelSizes = 0x106;
 
     if ((guess_TestGameFlag(0x1c) & 0xFF) == 0) {
-        D_8019A850 = &D_801834C0;
-        D_8019A854 = &D_8018354C;
+        engData_801A4520 = &engData_8017FC20;
+        engData_801A4524 = &engData_8017FCAC;
     } else {
-        D_8019A850 = &D_801834D8;
-        D_8019A854 = &D_80183554;
+        engData_801A4520 = &engData_8017FC38;
+        engData_801A4524 = &engData_8017FCB4;
     }
 
     D_8011515A = 0x104;
@@ -836,10 +836,10 @@ void func_8013E83C() {
 // @class: schedule
 // @unstuck(P36): none — MATCH (63 ins). The idx-32+ residual was a THIRD held base pointer for the
 // guess_g_MenuPanelSlideStep store: the draft's `((Cell*)&guess_g_MenuPanelSlideStep)[i].v = v` allocates a pointer, so gcc kept
-// three bases (guess_g_OpenMenuId/D_80183848/guess_g_MenuPanelSlideStep) and buried the branch-delay `sll` (i<<16 carry)
+// three bases (guess_g_OpenMenuId/engData_8017FFA8/guess_g_MenuPanelSlideStep) and buried the branch-delay `sll` (i<<16 carry)
 // under the extra store. Switching to the sibling func_8013E6AC's relocation-masked form
 // `*(s32*)((char*)&guess_g_MenuPanelSlideStep + (i<<2))` recomputes that address via per-iteration %hi/%lo, leaving
-// only TWO held pointers (fp=&guess_g_OpenMenuId -> $t0, ep=&D_80183848 -> $a3) and freeing the delay slot
+// only TWO held pointers (fp=&guess_g_OpenMenuId -> $t0, ep=&engData_8017FFA8 -> $a3) and freeing the delay slot
 // to carry `i<<16` in $a0 exactly as the target does. Head (idx 0-31) already matched; i naturally
 // lands in $a2 from the goto-loop delay slots, driving the fp/ep/fa=$8/$7/$5 alloc with no pins.
 
@@ -870,7 +870,7 @@ void func_8013E958()
 loop:
     for (i = 0; i < 5; i++) {
         s32 *q = &((s32 *)&guess_g_OpenMenuId)[i];
-        v = ((s32 *)&D_80183848)[i] >> 6;
+        v = ((s32 *)&engData_8017FFA8)[i] >> 6;
         q[0x16] = v;
         *(s32 *)((char *)&guess_g_MenuPanelSlideStep + (i << 2)) = v;
     }
@@ -893,7 +893,7 @@ void func_8013EB7C(void) {
     extern short guess_g_MenuCategory[0]; // Names ledger: config/names.tsv guess_g_MenuCategory
     extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
     extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
-    extern unsigned char D_80183824[];
+    extern unsigned char engData_8017FF84[];
     s32 sp10[2];
     short sVar1;
     s32 iVar4;
@@ -915,7 +915,7 @@ void func_8013EB7C(void) {
             if (iVar4 != *p130) {
                 *p130 = iVar4;
                 guess_CloseTextWindow0();
-                guess_OpenTextWindowCenteredAt(iVar4, (s32)&(D_80183824[0]));
+                guess_OpenTextWindowCenteredAt(iVar4, (s32)&(engData_8017FF84[0]));
             }
         }
         func_80137B80();
@@ -923,7 +923,7 @@ void func_8013EB7C(void) {
             (guess_g_MenuCategory[0]) = 0;
             guess_RequestSound(0x466, 0);
             if (guess_g_MenuPanel != 4) {
-                guess_OpenTextWindowCenteredAt((s32)((s32 (*)(void))guess_GetStoryGoalText)(), (s32)&(*(u8 *)D_80183824));
+                guess_OpenTextWindowCenteredAt((s32)((s32 (*)(void))guess_GetStoryGoalText)(), (s32)&(*(u8 *)engData_8017FF84));
             }
             (*(unsigned short *)&guess_g_MenuStep) -= 1;
         } else {
@@ -949,7 +949,7 @@ s32 func_8013EE10() {
     extern E4 guess_g_MenuPanelSlide[]; // Names ledger: config/names.tsv guess_g_MenuPanelSlide
     extern unsigned short guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
     extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-    extern unsigned char D_80183824[0];
+    extern unsigned char engData_8017FF84[0];
     extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 
     short i;
@@ -966,16 +966,16 @@ s32 func_8013EE10() {
         guess_g_MenuPanelSlideStep[i].f0 = t;
         guess_g_MenuPanelSlide[i].f0 = guess_g_MenuPanelSlide[i].f0 - t;
     }
-    r = &D_80183822;
+    r = &engData_8017FF82;
     if (*r < 3) {
         *r = *r + 1;
     }
-    D_80183820 = (u16)D_80183820 + 2;
+    engData_8017FF80 = (u16)engData_8017FF80 + 2;
     p = &guess_g_MenuTransitionTimer;
     old = *p;
     *p = old + 1;
     if (old >= 5) {
-        ((void (*)(int, unsigned char *))guess_OpenTextWindowCenteredAt)((int)guess_GetStoryGoalText(), D_80183824);
+        ((void (*)(int, unsigned char *))guess_OpenTextWindowCenteredAt)((int)guess_GetStoryGoalText(), engData_8017FF84);
         for (i = 0; i < 5; i++) {
             s32 *q = (s32 *)((char *)p - 8);
             *(s32 *)((char *)&q[i] + 0x78) = 0;
@@ -1023,11 +1023,11 @@ s32 func_8013EF88() {
                 *(int *)((char *)&guess_g_MenuPanelSlide + (i << 2)) = b + w;
             }
             if (guess_g_MenuTransitionTimer.field0 < 3) {
-                unsigned short *p96 = &(*(unsigned short*)&D_80183822);
+                unsigned short *p96 = &(*(unsigned short*)&engData_8017FF82);
                 *p96 = *p96 - 1;
             }
             {
-                unsigned short *p94 = &(*(unsigned short*)&D_80183820);
+                unsigned short *p94 = &(*(unsigned short*)&engData_8017FF80);
                 short t = *p94 - 2;
                 *p94 = t;
                 if (t < 0) *p94 = 0;
@@ -1061,12 +1061,12 @@ void func_8013F138(void) {
 
     extern unsigned short guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
     extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
-    extern unsigned char D_80183824[0];
+    extern unsigned char engData_8017FF84[0];
     u16 *p = &guess_g_MenuTransitionTimer;
     *p += 0x10;
     if ((u16)*p >= 0x40) {
         if (guess_g_OpenMenuId == 0) {
-            ((void (*)(int, unsigned char *))guess_OpenTextWindowCenteredAt)((int)guess_GetStoryGoalText(), D_80183824);
+            ((void (*)(int, unsigned char *))guess_OpenTextWindowCenteredAt)((int)guess_GetStoryGoalText(), engData_8017FF84);
         }
         guess_g_MenuStep += 1;
     }

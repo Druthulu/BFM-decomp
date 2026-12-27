@@ -10,7 +10,7 @@ void func_8013E83C() {
     extern unsigned short D_8011515E;
     extern unsigned short D_80115162;
     extern unsigned short D_80115166;
-    extern void * D_8018E7C4;
+    extern void * engData_801A4524;
 
     guess_g_MenuTransitionTimer = 0;
     guess_g_MenuHelpText = 0;
@@ -20,11 +20,11 @@ void func_8013E83C() {
     guess_g_MenuPanelSizes = 0x106;
 
     if ((((int(*)(int))guess_TestGameFlag)(0x1c) & 0xFF) == 0) {
-        D_8018E7C0 = &D_80180290;
-        D_8018E7C4 = &D_8018031C;
+        engData_801A4520 = &engData_8017FC20;
+        engData_801A4524 = &engData_8017FCAC;
     } else {
-        D_8018E7C0 = &D_801802A8;
-        D_8018E7C4 = &D_80180324;
+        engData_801A4520 = &engData_8017FC38;
+        engData_801A4524 = &engData_8017FCB4;
     }
 
     D_8011515A = 0x104;

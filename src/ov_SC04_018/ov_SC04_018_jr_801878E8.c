@@ -772,7 +772,7 @@ s32 *func_801889B8(s32 *ot, Panel_8017E978_801889B8 *w0, s16 idx) {
 s32 func_80188B84(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
 
     extern u8  guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
-    extern u8  D_8018E2C8[];
+    extern u8  engData_8017FCBC[];
     extern s32 D_8010EDE8[];
     extern s32 D_8010F468[];
 
@@ -809,7 +809,7 @@ s32 func_80188B84(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     case 8: {
         s16 v1 = (s16)arg3;
         if (v1 < 0xC) {
-            s32 t = guess_GetGameVarByte(D_8018E2C8[v1]) & 0xFF;
+            s32 t = guess_GetGameVarByte(engData_8017FCBC[v1]) & 0xFF;
             if (t == 0) {
                 return 1;
             }
