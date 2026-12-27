@@ -63,6 +63,7 @@ import re
 import shutil
 import subprocess
 import sys
+import textwrap
 import time
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
@@ -204,6 +205,14 @@ class Fleet:
             self._lines[tu] = (REPO / tu).read_text(errors="surrogateescape").split("\n")
         return self._lines[tu]
 
+    def learn(self, fam, text):
+        """The object map knows every neutral name the text says: an object no joined slot shows is made from the family's own references."""
+        names = set(NAME.findall(sc.mask_text(text)))
+        for m in fam[4]:
+            if names <= self.by_name().keys():
+                break
+            self.bases(fam, m)
+
     def sites(self, fam):
         """One entry per source site of a family: dict(tu, line, end, own, private, header, members)."""
         out = {}
@@ -251,6 +260,8 @@ def candidates(fl, fam, sites, extra):
             body, src = sb.strip_banner((REPO / s["header"]).read_text(errors="surrogateescape")), s["header"]
             body = re.sub(r"\bSHARED_\w+\b", lambda m: s["params"].get(m.group(0), m.group(0)), body)
         sub = {n: object_name(o) for n, o in fl.bases(fam, a).items()}
+        if re.match(r"[ \t]+\w", next((x for x in sc.mask_text(body).split("\n") if x.strip()), "")):
+            body = textwrap.dedent(body)             # a copy that stood indented in its file
         body = PER_OVERLAY_TYPE.sub(r"\1\2", WORD.sub(lambda m: sub.get(m.group(0), m.group(0)), body))
         key = sc._norm(sc.mask_text(body), [])
         c = out.setdefault(key, dict(body=body, src=src, n=rank(body), sites=0, variant=variant))
@@ -289,7 +300,7 @@ def read_decls(d):
 
 def apply_decls(fl, decls, root, spell):
     """The dir headers under root (and the files decls names): the lines as decls says; spell(overlay, name) -> the symbol that tree uses. -> files changed."""
-    by, done = {object_name(m): m for m in fl.objs}, []
+    by, done = fl.by_name(), []
     own = {f for _n, _d, f in decls if f}
     for d in sorted({fl.dirs[a] for a in fl.ovs}):
         a = next(a for a in fl.ovs if fl.dirs[a] == d and a not in fl.twin_of)
@@ -305,7 +316,7 @@ def apply_decls(fl, decls, root, spell):
                     continue
                 if n not in by:
                     sys.exit(f"share_twins: decls.tsv: no object {n}")
-                if a not in by[n] or (not only and len(fl.site[a, by[n][a]]) > 1):
+                if a not in by[n] or (not only and len({object_name(fl.objs[k]) for k in fl.site[a, by[n][a]]}) > 1):
                     continue
                 order = lambda x: int(x[2:], 16) if re.fullmatch(r"D_[0-9A-F]{8}", x) else fl.stacked[a].get(x) or by.get(x, {}).get(a)
                 new = edit_header(new, n, by[n][a], re.sub(rf"\b{n}\b", spell(a, n), decl), fl.today(a, by[n][a]), order)
@@ -439,6 +450,8 @@ def read_picks(d):
 
 def picked_objects(fl, d):
     """The objects DIR's picked texts name, in the order of picks.tsv."""
+    for a, f in read_picks(d).items():
+        fl.learn(fl.family(a), f.read_text(errors="surrogateescape"))
     return objects_of(fl, [(None, None, [dict(body=sc.mask_text(f.read_text(errors="surrogateescape")), src=str(f))]) for f in read_picks(d).values()])
 
 
@@ -449,6 +462,7 @@ def run_joint(fl, d, out, jobs):
     for a, f in sorted(picks.items()):
         fam = fl.family(a)
         body, hdr = f.read_text(errors="surrogateescape"), f"src/shared/ov/func_{a:08X}__pick.h"
+        fl.learn(fam, body)
         by[hdr] = body
         for s in fl.sites(fam):
             per[s["tu"]].append((s, hdr, sorted(set(NAME.findall(sc.mask_text(body))))))
@@ -574,8 +588,8 @@ def prototype(text, name):
     out = []
     for q in m.group(2).split(","):
         x = re.fullmatch(r"\s*((?:\w+\s+)*?\w+)\s*(\**)\s*(\w+)\s*(\[\d*\])?\s*", q)
-        if q.strip() in ("void", "..."):
-            out.append(q.strip())
+        if q.strip() in ("", "void", "..."):
+            out.append(q.strip() or "void")
         elif x:
             stars = x.group(2) + ("*" if x.group(4) else "")
             out.append(x.group(1) + (f" {stars}" if stars else ""))
@@ -609,7 +623,12 @@ def run_propose(fl, d, sweeps, addrs):
     for a in addrs:
         x = rows.get(a) or sys.exit(f"share_twins: {a:08X} is in no sweep")
         body = x["file"].read_text(errors="surrogateescape")
+        if re.match(r"[ \t]+\w", next((q for q in sc.mask_text(body).split("\n") if q.strip()), "")):
+            body, x["file"] = textwrap.dedent(body), d.resolve() / x["file"].name
+            d.mkdir(parents=True, exist_ok=True)
+            x["file"].write_text(body, errors="surrogateescape")
         picks.append(f"{a:08X}\t{x['file']}\n")
+        fl.learn(fl.family(a), body)
         ref = no[x["dir"], a, x["text"]] if x["verdict"] != "holds" else []
         own = fl.sites(fl.family(a))[0]["own"]
         todo = [q for q in ref if not (q["symbol"] == own and "conflicting types" in q["detail"])]
@@ -620,10 +639,11 @@ def run_propose(fl, d, sweeps, addrs):
             else:
                 todo = ref
         found = 0
-        for n in sorted(set(NAME.findall(sc.mask_text(body)))) if todo else []:
+        for n in sorted(set(NAME.findall(sc.mask_text(body)))) if ref else []:      # also beside a wrong prototype: a compiler names only the first error
             forms = header_forms(fl, fl.by_name()[n])
             best = next((f for f, _k in forms.most_common() if f), None)
-            if best and len(forms) > 1:
+            bare = 2 * forms[None] > sum(forms.values()) and not any("undeclared" in q["detail"] for q in ref)
+            if best and len(forms) > 1 and not bare:  # bare: its users declare it in their blocks, most headers do not
                 decls[n], found = best, found + 1
         if todo and not found:
             hand.append((a, x["verdict"], todo[0]["detail"]))
@@ -739,6 +759,7 @@ def land_edits(fl, picks):
     edits, headers, fams, gone, notes = collections.defaultdict(list), {}, [], [], 0
     for a, f in picks.items():
         fam, body = fl.family(a), f.read_text(errors="surrogateescape")
+        fl.learn(fam, body)
         sites, hdr = fl.sites(fam), f"src/shared/ov/func_{a:08X}.h"
         names, own = sorted(set(NAME.findall(sc.mask_text(body)))), sites[0]["own"]
         headers[hdr] = f"/* {own}: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */\n" + body
@@ -1013,7 +1034,7 @@ def run_settle(path):
             continue                                 # the same cite twice in one row: settled with the first
         got = target(rel, int(re.match(r"\d+", spec).group(0)))
         lines = got and carry(spec, got[1])
-        to = f"{got[0]}{sep}{lines}" if lines else f"{rel} at commit {at} lines {spec}"
+        to = f"{got[0]}{sep}{lines}" if lines else f"{rel} at commit {at} line{'s' if re.search('[,-]', spec) else ''} {spec}"
         done["shared body" if lines and got[0] != rel else "surviving lines" if lines else "at commit"] += 1
         rows[row] = cite.sub(lambda _m: to, rows[row])
     # remap sends a range whose end was deleted to the file's end: every range of a type header is worked out again from HEAD's row
@@ -1079,7 +1100,7 @@ def selftest():
     site = ["", "#define SHARED_FN f", "#define SHARED_SLOT D_80190000", '#include "x.h"', "#undef SHARED_SLOT", "#undef SHARED_FN", ""]
     if param_block(site, 4) != (2, 6, {"SHARED_FN": "f", "SHARED_SLOT": "D_80190000"}):
         bad.append("the block of a parameterised include")
-    if prototype("s16 * f(u8 a, Foo *b, int c[4], unsigned int d)\n{\n}\n", "f") != "extern s16 *f(u8, Foo *, int *, unsigned int);" or prototype("int f(a)\nint a;\n{\n}\n", "f"):
+    if prototype("s16 * f(u8 a, Foo *b, int c[4], unsigned int d)\n{\n}\n", "f") != "extern s16 *f(u8, Foo *, int *, unsigned int);" or prototype("int f(a)\nint a;\n{\n}\n", "f") or prototype("int f()\n{\n}\n", "f") != "extern int f(void);":
         bad.append("a definition's prototype")
     if inlined("/* banner */\nint SHARED_FN(void) {\n    return SHARED_SLOT;\n}\n", {"SHARED_FN": "f", "SHARED_SLOT": "D_1"}, 5) != ["int f(void) {", "    return D_1;", "}", "", ""]:
         bad.append("a parameterised body written out")

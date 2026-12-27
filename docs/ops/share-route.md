@@ -41,7 +41,8 @@ DIR holds `picks.tsv`, `decls.tsv`, `edits.tsv` and the texts (share_twins docst
 0. `share_twins.py --sweep --out OUT` judges all core families without one body (517 families, 2,042 texts: 31 min). A batch = whole groups of families
    joined by the objects they use, plus the families of fewer overlays whose objects all get names.
 1. `share_twins.py --propose DIR --sweeps OUT --only ..`, then `--joint DIR`, until every file is OK. Texts by hand: `--probe`. Copy `ledgers/restruct.jsonl`.
-   `--inline --only ..` when a family has `cls_*.h` includes (same commit as the names).
+   `--inline --only ..` when a family has `cls_*.h` includes, before `--map` (same commit as the names; `remap` before it when bodies outgrow their block).
+   `--propose` declares what most headers say; a refusal it can't explain goes into DIR/decls.tsv or edits.tsv by hand. Then `--joint` again.
 2. `share_twins.py --map MAP --joint DIR` (or `--core`), `rename_sym.py --bulk MAP --dry-run`, then without `--dry-run` (7 s). A refusal writes nothing.
 3. `scratch_cmp.py --full --renamed MAP -j 16` (2 min): only IDENTICAL and IDENTICAL-RENAMED. Then R22, commit.
 4. `share_twins.py --land DIR --label L` (8 min) on that committed, built tree: every object must equal HEAD's.
