@@ -106,7 +106,7 @@ NAMES_FROM_VRAM = {
 }
 VRAM_NAME = re.compile(r'\b(?:func|D)_[0-9A-Fa-f]{6,8}\b')
 HEADER_TOKEN = re.compile(r'\b(?:func|D)_[0-9A-Fa-f]{6,8}(?:__\w+)?\.h\b')   # share headers: named by vram
-PLACEHOLDER = re.compile(r'^(?:func|D|jtbl|L|sym|jpt|lbl)_[0-9A-Fa-f]{6,8}$')
+PLACEHOLDER = re.compile(r'^(?:(?:func|D|jtbl|L|sym|jpt|lbl)_[0-9A-Fa-f]{6,8}|%s)$' % lsr.ENG_DATA)   # engData_: an overlay's address for it is its symbol file's
 GUESS_TOKEN = re.compile(r'\bguess_\w+')
 
 

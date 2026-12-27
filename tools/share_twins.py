@@ -3,6 +3,8 @@
 
     tools/share_twins.py --probe --only 8014D820,80135888 [--texts DIR] [--out DIR] -j 16     # judge every text at every member, edit nothing
     tools/share_twins.py --joint DIR -j 16                                                     # judge DIR's picked texts, declarations and edits together
+    tools/share_twins.py --map FILE (--core | --joint DIR)                                     # the rename map, for rename_sym --bulk
+    tools/share_twins.py --land DIR [--dry-run] --label L -j 16                                # one body per family
     tools/share_twins.py --selftest
 
 Beside share_body.py: that one is keyed by h_exact, one class = one byte string; a twin family has one h_exact per overlay, so what it needs on top is
@@ -26,7 +28,13 @@ Verdict LINKED-ONLY: .text agrees with every relocation resolved, but the member
 THE JOINT JUDGE. `--joint DIR`: DIR/picks.tsv (addr, text file), decls.tsv and edits.tsv (file glob, regex, replacement in neutral names) together, each
 file compiled once with all its families: alone, a family meets its neighbours' old copies beside the new declarations (cookbook C0755).
 
-NOT BUILT YET (T40.c2 stopped at its context limit): the landing (bulk rename, registry tier h_text, ledger rows) and the judge of a renamed tree.
+TWO STEPS, TWO COMMITS (3.45 T40.c3; docs/ops/share-route.md, Shape twins): first the names (--map, rename_sym.py --bulk, scratch_cmp.py --renamed,
+rebuild), then the bodies. A wrong map and a wrong text can't hide behind each other, and at the landing every object must equal HEAD's byte for byte.
+
+THE LANDING. `--land DIR`: on the renamed, committed, built tree. The joint judge first, one refusal stops it. Then src/shared/ov/func_<ADDR>.h (DIR's text
+under a one-line banner), an #include at every site, the comment block that names the function above each site out, decls.tsv, edits.tsv, the family's old
+headers and groups out and one h_text group in, types without a user out, scratch_cmp --full (all identical), lever_residue rows of the removed bodies
+out, restruct residue. Copy ledgers/restruct.jsonl before: git does not hold it.
 """
 import argparse
 import collections
@@ -265,8 +273,10 @@ def read_edits(d):
     return [tuple(ln.split("\t")) for ln in p.read_text().splitlines() if ln and ln[0] != "#"] if p and p.is_file() else []
 
 
-def apply_edits(fl, edits, root, spell):
-    """edits.tsv on every overlay file its glob names. Each rule prints its count; one that changes nothing is an error. -> files changed."""
+def apply_edits(fl, edits, root, spell, landing=False):
+    """edits.tsv on every overlay file its glob names. Each rule prints its count; one that changes nothing is an error. landing: a rule with an
+    empty replacement takes its line out (the probe blanks it, the sites' line numbers must hold), and a rule may find its lines gone already with
+    the copies. -> files changed."""
     done, by = set(), {object_name(m): m for m in fl.objs}
     dirs = {fl.dirs[a]: a for a in fl.ovs if a not in fl.twin_of}
     for glob, rx, new in edits:
@@ -279,7 +289,7 @@ def apply_edits(fl, edits, root, spell):
             files = 1
         for d, a in sorted(dirs.items()) if "/" not in glob else ():
             here = lambda t: NAME.sub(lambda m: spell(a, m.group(0)) if a in by.get(m.group(0), {}) else m.group(0), t)
-            pat = re.compile(here(rx), re.M)
+            pat = re.compile(here(rx) + (r"\n" if landing and not new and rx[:1] == "^" and rx[-1:] == "$" else ""), re.M)
             for p in sorted((root / d).glob(glob)):
                 text = p.read_text(errors="surrogateescape")
                 out, k = pat.subn(here(new).replace("\\n", "\n"), text)
@@ -288,7 +298,7 @@ def apply_edits(fl, edits, root, spell):
                     done.add(f"{d}/{p.name}")
                     n, files = n + k, files + 1
         log(f"share_twins: edit {glob} {rx[:70]!r}: {n} places in {files} files")
-        if not n:
+        if not n and not landing:
             sys.exit("share_twins: an edits.tsv rule matches nothing")
     return sorted(done)
 
@@ -474,6 +484,132 @@ def run_probe(fl, addrs, extra, out, jobs):
         shutil.rmtree(d)
 
 
+# ---------------------------------------------------------------- the landing
+def note_block(lines, masked, line, names):
+    """(first, last) 0-based lines of the comment block that names the function, in the gap between the code before a site and the site: how the
+    copy was matched, written into every overlay. None when the gap has none; a comment about something else stays."""
+    k = line - 2
+    while k >= 0 and not masked[k].startswith("}") and not re.match(r"\s*#\s*(include|define|undef)", masked[k]):
+        if lines[k].strip() and not masked[k].strip():
+            z = k
+            while k and lines[k - 1].strip() and not masked[k - 1].strip():
+                k -= 1
+            if any(re.search(rf"\b{n}\b", ln) for ln in lines[k:z + 1] for n in names):
+                return k, z
+        k -= 1
+    return None
+
+
+def land_edits(fl, picks):
+    """The site edits of a landing. -> (edits {file: [(first line, last line, new lines)]}, headers {path: text}, families [dict(addr, fam, sites, hdr,
+    own, old headers)], text of the private copies that go, comment lines that go)."""
+    edits, headers, fams, gone, notes = collections.defaultdict(list), {}, [], [], 0
+    for a, f in picks.items():
+        fam, body = fl.family(a), f.read_text(errors="surrogateescape")
+        sites, hdr = fl.sites(fam), f"src/shared/ov/func_{a:08X}.h"
+        names, own = sorted(set(NAME.findall(sc.mask_text(body)))), sites[0]["own"]
+        headers[hdr] = f"/* {own}: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */\n" + body
+        for s in sites:
+            macros, miss = site_macros(fl, s, names)
+            if miss:
+                sys.exit(f"share_twins: {s['tu']}: no {miss}")
+            text = (REPO / s["tu"]).read_text(errors="surrogateescape")
+            lines, masked = text.split("\n"), sc.mask_text(text).split("\n")
+            ren = [(n, v) for n, v in macros if n != v]
+            if any(not NAME.fullmatch(v) for _n, v in ren):
+                sys.exit(f"share_twins: {s['tu']}: {ren[0][1]} is not renamed: --map FILE --joint DIR, then rename_sym.py --bulk FILE, build, commit")
+            new = [f"#define {n} {v}" for n, v in ren] + [m2h.include_line(s["tu"], hdr)] + [f"#undef {n}" for n, _v in ren]
+            edits[s["tu"]].append((s["line"], s["end"], new))
+            if s["private"]:
+                gone.append("\n".join(lines[s["line"] - 1:s["end"]]))
+            at = note_block(lines, masked, s["line"], [own, f"func_{a:08X}"])
+            if at:
+                z = at[1] + (at[1] + 1 < s["line"] - 1 and not lines[at[1] + 1].strip() and (not at[0] or not lines[at[0] - 1].strip()))
+                edits[s["tu"]].append((at[0] + 1, z + 1, []))
+                notes += at[1] - at[0] + 1
+        fams.append(dict(addr=a, fam=fam, sites=sites, hdr=hdr, own=own, old={s["header"] for s in sites if not s["private"]}))
+    return edits, headers, fams, "\n".join(gone), notes
+
+
+def drop_rows(keys):
+    """The rows of config/lever_residue.tsv whose (file, function) is in keys: their body is gone. A lever the shared text still has shows up in
+    lever_census --check --strict and needs its own row. -> the rows"""
+    p = REPO / "config/lever_residue.tsv"
+    lines = p.read_text().split("\n")
+    out = [ln for ln in lines if not ln.startswith("#") and tuple(ln.split("\t")[:2]) in keys]
+    if out:
+        p.write_text("\n".join(ln for ln in lines if ln not in set(out)))
+    return out
+
+
+def run_land(fl, d, out, jobs, label, dry):
+    """--land DIR (docstring, THE LANDING). -> True when everything holds"""
+    import types
+    import yaml
+    dirty = subprocess.run(["git", "status", "--porcelain", "--", "src", "include", "config"], cwd=REPO, capture_output=True, text=True, check=True).stdout
+    if dirty:
+        sys.exit("share_twins: --land judges against HEAD; commit or restore src/, include/ and config/ first")
+    picks = read_picks(d)
+    edits, headers, fams, gone, notes = land_edits(fl, picks)
+    if run_joint(fl, d, out, jobs):
+        log("share_twins: nothing written: a file refuses the texts")
+        return False
+    log(f"share_twins: {len(picks)} families, {sum(len(x['sites']) for x in fams)} sites in {len(edits)} files; {notes} comment lines about the matching go")
+    if dry:
+        return True
+    for f, eds in edits.items():
+        lines = (REPO / f).read_text(errors="surrogateescape").split("\n")
+        for a, z, new in sorted(eds, reverse=True):
+            lines[a - 1:z] = new
+        (REPO / f).write_text("\n".join(lines), errors="surrogateescape")
+    for f, text in headers.items():
+        (REPO / f).write_text(text, errors="surrogateescape")
+    by = {object_name(m): m for m in fl.objs}
+    spell = lambda a, n: fl.today(a, by[n][a])
+    apply_decls(fl, read_decls(d), REPO, spell)
+    apply_edits(fl, read_edits(d), REPO, spell, landing=True)
+    # the registry: the family's old groups out, one h_text group in
+    groups, cross, new_groups = yaml.safe_load((REPO / "config/dedup.us.yaml").read_text())["groups"], {}, []
+    for x in fams:
+        own_groups = [g["id"] for g in groups if g.get("source") in x["old"] | {x["hdr"]}]
+        cross[x["hdr"]] = dict(gid=f"T_func_{x['addr']:08X}", old_groups=own_groups, old_headers=sorted(x["old"] - {x["hdr"]}))
+        rec = next(r for r in sc.scan_text(headers[x["hdr"]], x["hdr"], shared_defs=None) if r["form"] == "def" and r["name"] == x["own"])
+        new_groups.append((cross[x["hdr"]]["gid"], rec["text_hash"], x["hdr"], x["own"],
+                           [(m, x["addr"], x["own"], fl.fns[m][x["addr"]][1]) for m in sorted(x["fam"][4])]))
+    clash = [g["id"] for g in groups if g["id"] in {n[0] for n in new_groups}]
+    if clash:
+        sys.exit(f"share_twins: the registry has {clash} already")
+    sb.registry_merge(types.SimpleNamespace(cross=cross), set(cross), label)
+    sb.registry_append_text(new_groups)
+    # types only the removed copies used
+    sb.lost_types([dict(body="")], "")
+    dead, stay, lies = sb.land_dead_types(label, set(WORD.findall(sc.mask_text(gone))) & sb._TYPE_NAMES)
+    log(f"share_twins: {len(dead)} types without a user deleted" + (f"; dead but referenced: {stay}" if stay else ""))
+    if subprocess.run([sys.executable, str(REPO / "tools/scratch_cmp.py"), "--full", "-j", str(jobs)], cwd=REPO).returncode:
+        log("share_twins: scratch_cmp is red: src/ and the registry are edited, no other ledger is; restore src/ include/ config/")
+        return False
+    keys = {(s["tu"], x["own"]) for x in fams for s in x["sites"]} | {(h, x["own"]) for x in fams for h in x["old"]}
+    for row in drop_rows(keys):
+        log(f"  lever_residue row dropped: {row}")
+    # restruct: a header takes over the row of a copy only when its text IS that copy's; otherwise the residue step writes it a row
+    norm = lambda t: sc._norm(sc.mask_text(t), [])
+    moves = []
+    for x in fams:
+        want = norm(picks[x["addr"]].read_text(errors="surrogateescape"))
+        for s in x["sites"] if any(1 for s in x["sites"] if s["private"]) else ():
+            old = subprocess.run(["git", "show", f"HEAD:{s['tu']}"], cwd=REPO, capture_output=True, text=True, errors="surrogateescape").stdout.split("\n") if s["private"] else []
+            if s["private"] and norm("\n".join(old[s["line"] - 1:s["end"]])) == want:
+                moves.append((f"T_{x['addr']:08X}", s["tu"], s["own"], x["hdr"], s["line"]))
+                break
+    if moves:
+        sb.rekey_restruct(moves, label)
+    # the neighbours edits.tsv changed hold cast sites too: every source dir of the families, not the headers alone
+    ok = sb.restamp_residue(sorted({s["members"][0] for x in fams for s in x["sites"]}) + sorted(x["hdr"] for x in fams), label)
+    for r in lies:
+        log(f"  LIE {r['callee']} ({r['kind']}, def {r.get('defined_in')})")
+    return ok and not lies and not stay
+
+
 def write_map(fl, objs, path):
     """The rename map (TSV `overlay old new address`) of these objects for rename_sym --bulk and scratch_cmp --renamed. -> (pairs, aliases, refusals)"""
     refused = []
@@ -511,6 +647,9 @@ def selftest():
     ren, alias = rename_map(name_objects([A, B], {}, {}), lambda ov, t: "engData_80180004" if ov == "ov_X" else f"D_{t:08X}")
     if any(ov == "ov_X" for ov, _o in ren) or alias != {("ov_X", "engData_80180000"): "engData_80180004"}:
         bad.append("an address that has a neutral name keeps it")
+    src = "int a;\n}\n\n// other note\n\n// func_80123456 matched\n// by hand\n\nextern int f();\nvoid func_80123456(void) {\n}\n"
+    if note_block(src.split("\n"), sc.mask_text(src).split("\n"), 10, ["func_80123456"]) != (5, 6) or note_block(src.split("\n"), sc.mask_text(src).split("\n"), 10, ["func_9"]):
+        bad.append("the comment block about the function, and only that one")
     left = []
     if list(name_objects([A, dict(A, ov_X=1)], {}, {}, left)) != ["engData_80180000"] or len(left) != 1:
         bad.append("a refused object is left out and listed")
@@ -523,7 +662,7 @@ def selftest():
         bad.append("a changed addend")
     if resolved(obj, lambda x: addr(x) + 4 if x == rel[1] else addr(x)) == resolved(obj, addr):
         bad.append("a wrong slot map")
-    print("share_twins --selftest: " + (f"FAILED: {bad}" if bad else "9 planted cases OK"))
+    print("share_twins --selftest: " + (f"FAILED: {bad}" if bad else "10 planted cases OK"))
     return 1 if bad else 0
 
 
@@ -531,6 +670,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--probe", action="store_true", help="judge every text of the families at every member; edit nothing")
     ap.add_argument("--joint", default="", metavar="DIR", help="judge DIR/picks.tsv, decls.tsv and edits.tsv together, each file once; edit nothing")
+    ap.add_argument("--land", default="", metavar="DIR", help="land DIR (as for --joint) after its objects are renamed, built and committed")
+    ap.add_argument("--dry-run", action="store_true", help="--land: judge and count, write nothing")
+    ap.add_argument("--label", default="twins", help="--land: the label in the restruct ledger and the logs")
     ap.add_argument("--map", default="", metavar="FILE", help="write the rename map of --joint/--land's objects, or with --core of every object all overlays have; edit nothing")
     ap.add_argument("--core", action="store_true", help="--map: every object that varies and is in all overlays")
     ap.add_argument("--only", default="", help="--probe: function addresses, comma-separated")
@@ -553,6 +695,10 @@ def main():
         refused = write_map(fl, objs, pathlib.Path(a.map))[2]
         log(f"share_twins: {time.time() - t0:.0f} s")
         sys.exit(1 if refused else 0)
+    if a.land:
+        done = run_land(Fleet(a.jobs), pathlib.Path(a.land), pathlib.Path(a.out or RUN / "out"), a.jobs, a.label, a.dry_run)
+        log(f"share_twins: landing {'done' if done else 'NOT CLEAN'}; {time.time() - t0:.0f} s")
+        sys.exit(0 if done else 1)
     if a.joint:
         bad = run_joint(Fleet(a.jobs), pathlib.Path(a.joint), pathlib.Path(a.out or RUN / "out"), a.jobs)
         log(f"share_twins: joint done; {time.time() - t0:.0f} s")

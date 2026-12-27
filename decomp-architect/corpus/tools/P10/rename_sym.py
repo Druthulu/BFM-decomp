@@ -2,6 +2,14 @@
 """rename_sym.py — apply symbol renames: symbol files, token rewrite, names ledger row (P3.42 T3).
 
   rename_sym.py --spec TSV --task T<n> [--dry-run]
+  rename_sym.py --bulk MAP [--dry-run] [-j 16]      # placeholders to placeholders, per overlay, all in one pass (3.45 T40)
+  rename_sym.py --selftest                          # --bulk's planted cases
+
+--bulk MAP: TSV `overlay old new address` (tools/share_twins.py --map writes it). One pass per source dir with a dictionary, so the cost is the
+tree's size, not the number of pairs. The same D_ name is another object in another overlay: each dir gets its own overlay's names; a file under
+src/shared or include/ gets a name only when all binaries that include it (fleet headers: that use the name from it) agree, else it is refused, and
+a refusal writes nothing. Also: symbol files (line, count, one note on the prefix), config/ ledgers by the overlay a line names (what stays is
+listed), ledgers/restruct.jsonl by `tu`. Not: names.tsv (an engData name is a placeholder, no curated name), docs, cookbook, logs.
 
 Spec TSV (tab, header line): old new addr binary kind basis confidence evidence conflict citation.
   binary  an alias (main, resident, ov_SC01_077, ...) or `class:<config/dedup.us.yaml id>`: one row per
@@ -43,7 +51,7 @@ Verify with tools/rename_scan.py --spec TSV after `make extract` + gates. --dry-
 The planner (parse_spec, expand, edit_symbols, plan, update_names, prepare, regen_cmd, groups_from_registry,
 stackers_of, pair_scope, scope_decide) is pure; rename_scan --selftest covers it.
 """
-import argparse, json, os, re, subprocess, sys
+import argparse, json, os, re, shutil, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lint_symbol_refs as lsr      # the ONE symbol-file parser
@@ -491,12 +499,373 @@ def restruct_ledger(scope, holders, where, dry):
     return "%d; left (unscoped/straddling/ambiguous tu) %d" % (n, left)
 
 
+# ---------------------------------------------------------------- --bulk: placeholders of many overlays in one pass (3.45 T40.c3)
+BULK_TOKEN = re.compile(r"(?:(?<!\w)|(?<=\\t)|(?<=\\n))(?:func|D|jtbl|L|sym|jpt|lbl|engData)_[0-9A-Fa-f]{6,8}\b(?!\.h\b)")    # `\tD_X` in an asm body too
+BULK_CONFIG_SKIP = ("config/symbols", "config/splat.", "config/ghidra/", "config/gte/", "config/names")    # written apart, build recipes, exports, history
+BULK_NOTE = "// engData_<hex>: data every overlay has at its own address, named by its address in ov_SC01_000. The address here is the one on its line."
+_BULK = {}                                          # the workers' inputs, inherited through fork
+
+
+class _Same(dict):
+    """{old: new}; a name it lacks stands for itself."""
+    def __missing__(self, k):
+        return k
+
+
+def read_bulk(text):
+    """Pure. A rename map (TSV `overlay old new address`; scratch_cmp --renamed reads the same) -> {overlay: {old: (new, address)}}."""
+    out = {}
+    for n, ln in enumerate(text.splitlines(), 1):
+        if ln.strip() and not ln.startswith("#"):
+            f = ln.split("\t")
+            if len(f) != 4:
+                raise ValueError("--bulk line %d: %d fields, not `overlay old new address`" % (n, len(f)))
+            if out.setdefault(f[0], {}).setdefault(f[1], (f[2], int(f[3], 16))) != (f[2], int(f[3], 16)):
+                raise ValueError("--bulk line %d: %s %s has two news" % (n, f[0], f[1]))
+    return out
+
+
+def bulk_refusals(per, stacked, dirs):
+    """Pure. Why a map cannot be applied: [(overlay, old, new, why)]. stacked = {overlay: {name: address}} of its symbol files."""
+    out, of_dir = [], {}
+    for b, m in sorted(per.items()):
+        st, back = stacked.get(b, {}), {}
+        at = {}
+        for nm, a in st.items():
+            at.setdefault(a, set()).add(nm)
+        for old, (new, a) in sorted(m.items()):
+            why = None
+            if back.setdefault(new, old) != old:
+                why = "%s gets the same name: two objects under one name" % back[new]
+            elif not rs.PLACEHOLDER.match(old):
+                why = "the old name is no placeholder"
+            elif st.get(new, a) != a:
+                why = "the new name is 0x%08X there" % st[new]
+            elif at.get(a, set()) - {old, new}:
+                why = "the address already has the name %s" % " ".join(sorted(at[a] - {old, new}))
+            elif re.fullmatch(r"D_[0-9A-F]{8}", old) and int(old[2:], 16) != a:
+                why = "the address given is not the old name's"
+            if why:
+                out.append((b, old, new, why))
+        d = dirs.get(b)
+        if d is None:
+            out.append((b, "-", "-", "no source dir"))
+        elif of_dir.setdefault(d, (b, m))[1] != m:
+            out.append((b, "-", "-", "%s builds the same source dir with another map" % of_dir[d][0]))
+    return out
+
+
+def shared_names(tokens, includers, per):
+    """Pure. tokens of a shared file, the overlays (or other binaries) that include it -> ({old: new}, [(token, why)]): a token takes the one new
+    name ALL its includers give it; none of them renames it: it stays; anything else is refused."""
+    out, bad = {}, []
+    for t in sorted(tokens):
+        news = {b: per.get(b, {}).get(t, (None,))[0] for b in includers}
+        kinds = {}
+        for b, n in sorted(news.items()):
+            kinds.setdefault(n, []).append(b)
+        if set(kinds) <= {None}:
+            continue
+        if len(kinds) == 1:
+            out[t] = next(iter(kinds))
+        else:
+            bad.append((t, "its includers disagree: " + "; ".join("%s in %d (%s)" % (n or "keeps its name", len(bs), " ".join(bs[:3]))
+                                                                for n, bs in sorted(kinds.items(), key=lambda x: str(x[0])))))
+    return out, bad
+
+
+def bulk_symbols(text, pairs):
+    """Pure. A symbol file with pairs {old: (new, address)} applied: old's own line renamed, else a line at its address; count and note kept right."""
+    lines, left, out = text.split("\n"), {o: x for o, x in pairs.items()}, []
+    defs = [next(iter(lsr.iter_symbol_defs(ln)), None) for ln in lines]
+    have = {d[0] for d in defs if d}
+    for i, d in enumerate(defs):
+        if d and d[0] in left:
+            lines[i] = re.sub(r"^%s\s*=" % re.escape(d[0]), "%-32s =" % left.pop(d[0])[0], lines[i])
+    todo = sorted((a, n) for n, a in left.values() if n not in have)
+    added, last = len(todo), max((i for i, d in enumerate(defs) if d), default=len(lines) - 1)
+    for i, ln in enumerate(lines):
+        while todo and defs[i] and int(defs[i][1], 16) > todo[0][0]:
+            out.append("%-32s = 0x%08X; // data" % (todo[0][1], todo.pop(0)[0]))
+        m = re.match(r"^(//\s*count=)(\d+)\s*$", ln)
+        out.append("%s%d" % (m.group(1), int(m.group(2)) + added) if m else ln)
+        if m and BULK_NOTE not in lines:
+            out.append(BULK_NOTE)
+        if i == last:
+            out += ["%-32s = 0x%08X; // data" % (n, a) for a, n in todo]
+            todo = []
+    return "\n".join(out)
+
+
+def _bulk_read(rel):
+    with open(os.path.join(REPO, rel), encoding="utf-8", errors="surrogateescape", newline="") as f:
+        return f.read()
+
+
+def _bulk_write(rel, text):
+    with open(os.path.join(REPO, rel), "w", encoding="utf-8", errors="surrogateescape", newline="") as f:
+        f.write(text)
+
+
+def _bulk_sub(text, names):
+    """(text with every whole token in names replaced, how many)"""
+    n = 0
+
+    def one(m):
+        nonlocal n
+        new = names.get(m.group(0))
+        n += new is not None
+        return new or m.group(0)
+    return BULK_TOKEN.sub(one, text), n
+
+
+def _bulk_dir(d):
+    """One source dir -> (d, [(file, new text or None on a dry run, tokens)], the olds of any overlay its files name, those its header declares,
+    identifiers that contain an old name and stay)."""
+    names, olds, dry = _BULK["dirs"].get(d, {}), _BULK["olds"], _BULK["dry"]
+    out, seen, own, inside = [], set(), set(), 0
+    for p in sorted(os.listdir(os.path.join(REPO, d))):
+        if not p.endswith((".c", ".h")):
+            continue
+        rel = "%s/%s" % (d, p)
+        text = _bulk_read(rel)
+        here = set(BULK_TOKEN.findall(text)) & olds
+        seen |= here
+        if p == os.path.basename(d) + ".h":
+            own = {t for ln in text.split("\n") if ln.startswith("extern") for t in BULK_TOKEN.findall(ln)} & olds
+        if here & names.keys():
+            new, n = _bulk_sub(text, names)
+            inside += sum(1 for m in re.finditer(r"\w*D_([0-9A-F]{8})\w*", new) if len(m.group(0)) > 10 and "D_" + m.group(1) in names)
+            out.append((rel, None if dry else new, n))
+    return d, out, seen, own, inside
+
+
+def _bulk_shared(rel):
+    return rel, set(BULK_TOKEN.findall(_bulk_read(rel))) & _BULK["olds"]
+
+
+def _bulk_ledger(job):
+    """One byte range of the restruct ledger (whole lines) -> its rows rewritten into a part file; (rows changed, rows of a shared file that disagree)."""
+    lo, hi, part = job
+    n, held = 0, 0
+    with open(os.path.join(REPO, RESTRUCT_LEDGER), "rb") as f, (open(os.devnull, "wb") if _BULK["dry"] else open(part, "wb")) as g:
+        f.seek(lo)
+        while f.tell() < hi:
+            ln = f.readline()
+            toks = set(BULK_TOKEN.findall(ln.decode("utf-8", "surrogateescape"))) & _BULK["olds"]
+            if toks:
+                r = json.loads(ln)
+                tu = r.get("tu") if isinstance(r.get("tu"), str) else ""
+                names, bad = _BULK["dirs"].get(os.path.dirname(tu)), []
+                if names is None:
+                    names, bad = shared_names(toks, _BULK["inc"].get(tu, ()), _BULK["per"])
+                held += bool(bad)
+                if names.keys() & toks:
+                    r, changed = ledger_row_rename(r, BULK_TOKEN, _Same(names))
+                    if changed:
+                        ln = (json.dumps(r) + "\n").encode()
+                        n += 1
+            g.write(ln)
+    return n, held
+
+
+def _bulk_ranges(path, k):
+    """k byte ranges of a file that begin and end at line ends."""
+    size = os.path.getsize(path)
+    cuts = [0]
+    with open(path, "rb") as f:
+        for i in range(1, k):
+            f.seek(size * i // k)
+            f.readline()
+            cuts.append(max(cuts[-1], f.tell()))
+    return [(a, b) for a, b in zip(cuts, cuts[1:] + [size]) if a < b]
+
+
+def bulk_config(text, per, dirs, inc):
+    """Pure. A ledger's text -> (new text, tokens rewritten, [(line, tokens left)]). A line belongs to the binaries it names (alias, source path,
+    `NAME@alias`) and the includers of the shared files it names; a token they do not agree on, or a line that names nobody, stays and is listed."""
+    of_dir = {}
+    for b, d in dirs.items():
+        of_dir.setdefault(d.rstrip("/").split("/")[-1], set()).add(b)
+    olds, lines, n, left = {o for m in per.values() for o in m}, text.split("\n"), 0, []
+    for i, ln in enumerate(lines):
+        toks = set(BULK_TOKEN.findall(ln)) & olds if not ln.startswith("#") else set()
+        if not toks:
+            continue
+        who = set().union(*(of_dir.get(a, set()) for a in re.findall(r"\b(?:ov|md)_[A-Z]+\d*_\d{3}\b", ln)),
+                          *(inc.get(h, ()) for h in re.findall(r"src/shared/[\w/.]+\.h", ln)))
+        names, bad = shared_names(toks, who, per)
+        lines[i], k = _bulk_sub(ln, names)
+        n += k
+        if bad or not who:
+            left.append((i + 1, sorted(t for t, _w in bad) or sorted(toks)))
+    return "\n".join(lines), n, left
+
+
+def bulk(a):
+    """--bulk MAP: every pair of the map in one pass over the tree (module docstring). -> rc"""
+    import time
+    from concurrent.futures import ProcessPoolExecutor
+    import compile_only
+    t0, tick = time.time(), lambda what: print("[rename_sym] %5.1f s  %s" % (time.time() - t0, what), flush=True)
+    per = read_bulk(open(a.bulk).read())
+    dirs = {b: d.rstrip("/") for b, d in compile_only.src_dirs().items()}
+    files = {rs._alias(p): {n: int(x, 16) for n, x in lsr.iter_symbol_defs(open(p).read())} for p in lsr._symbol_files()}
+    stacked = {b: {n: x for f in reversed(st) for n, x in files.get(f, {}).items()} for b, st in rs.symbol_stacks().items()}
+    errors = ["%s %s -> %s: %s" % e for e in bulk_refusals(per, stacked, dirs)]
+    names = {}
+    for b, m in per.items():
+        names.setdefault(dirs.get(b), {o: n for o, (n, _a) in m.items()})
+    _BULK.update(per=per, dirs=names, olds={o for m in per.values() for o in m}, dry=a.dry_run, inc={})
+    tracked = _git("ls-files", "src", "include", "config").split()
+    shared = [p for p in tracked if p.startswith(("src/shared/", "include/")) and p.endswith((".h", ".c", ".inc")) and os.path.isfile(os.path.join(REPO, p))]
+    where, writes, tokens = {}, {}, 0
+    for b, d in dirs.items():
+        where.setdefault(d, set()).add(b)
+    with ProcessPoolExecutor(a.jobs) as ex:
+        naming, own, inside = {}, {}, 0
+        for k, (d, out, seen, decl, ins) in enumerate(ex.map(_bulk_dir, sorted(where)), 1):
+            writes.update((rel, text) for rel, text, _n in out)
+            tokens += sum(n for _r, _t, n in out)
+            inside += ins
+            for t in seen:
+                naming.setdefault(t, set()).update(where[d])
+            for t in decl:
+                own.setdefault(t, set()).update(where[d])
+            if k % 40 == 0:
+                print("PROGRESS: dirs %d/%d" % (k, len(where)), flush=True)
+        n_dir = len(writes)
+        tick("%d tokens in %d files of %d dirs; %d longer identifiers contain an old name and stay" % (tokens, n_dir, len(names), inside))
+        # shared files: by who includes them; a fleet header's line belongs to the binaries that use the name from it
+        has = {rel: t for rel, t in ex.map(_bulk_shared, shared, chunksize=64) if t}
+    back = {}
+    for f, hs in include_map().items():
+        for h in hs:
+            back.setdefault(h, set()).add(f)
+    inc = {}
+    for h in shared:
+        out, todo = set(), [h]
+        while todo:
+            new = back.get(todo.pop(), set()) - out
+            out |= new
+            todo += [f for f in new if f.endswith(".h")]
+        inc[h] = set().union(*(where.get(os.path.dirname(f), set()) for f in out)) if out else set()
+    for h, toks in has.items():
+        for t in toks if h.startswith("src/shared/") else ():
+            naming.setdefault(t, set()).update(inc[h])
+    n_sh, straddle, notes = 0, [], []
+    for h, toks in sorted(has.items()):
+        if h in FLEET_HEADERS:
+            new, bad = {}, []
+            for t in sorted(toks):
+                x, y = shared_names({t}, fleet_binaries(t, inc[h], naming, own), per)
+                new.update(x)
+                bad += y
+        else:
+            new, bad = shared_names(toks, inc[h], per)
+        if bad:                                          # a comment that names one overlay's object is no code: it stays as written
+            code = set(BULK_TOKEN.findall(re.sub(r"/\*.*?\*/|//[^\n]*", " ", _bulk_read(h), flags=re.S)))
+            notes += [(h, t) for t, _why in bad if t not in code]
+            bad = [(t, why) for t, why in bad if t in code]
+        straddle += [(h, t, why) for t, why in bad]
+        if new:
+            text, n = _bulk_sub(_bulk_read(h), new)
+            writes[h], n_sh = text, n_sh + n
+    errors += ["%s %s: %s" % x for x in straddle]
+    tick("%d tokens in %d shared files of %d that hold an old name; %d names in their comments stay, their includers disagree"
+         % (n_sh, len(writes) - n_dir, len(has), len(notes)))
+    n_cfg, left = 0, []
+    for p in tracked:
+        if p.startswith("config/") and p.endswith((".tsv", ".json", ".txt", ".jsonl")) and not p.startswith(BULK_CONFIG_SKIP):
+            text, n, lf = bulk_config(_bulk_read(p), per, dirs, inc)
+            left += [(p, *x) for x in lf]
+            if n:
+                writes[p], n_cfg = text, n_cfg + n
+    for b, m in sorted(per.items()):
+        p = symbol_file(b)
+        if not os.path.exists(os.path.join(REPO, p)):
+            errors.append("%s: no symbol file %s" % (b, p))
+        else:
+            writes[p] = bulk_symbols(_bulk_read(p), m)
+    tick("%d tokens in config ledgers; %d symbol files" % (n_cfg, len(per)))
+    for p, i, toks in left:
+        print("  left by hand: %s:%d %s" % (p, i, " ".join(toks)))
+    _BULK["inc"] = inc
+    led = os.path.join(REPO, RESTRUCT_LEDGER)
+    go = not errors and not a.dry_run
+    if os.path.exists(led) and (go or a.dry_run):                                  # part files first: the ledger is replaced only when all are written
+        jobs = [(lo, hi, "%s.bulk%d" % (led, k)) for k, (lo, hi) in enumerate(_bulk_ranges(led, 4 * a.jobs))]
+        with ProcessPoolExecutor(a.jobs) as ex:
+            got = list(ex.map(_bulk_ledger, jobs))
+        if go:
+            with open(led + ".bulk", "wb") as g:
+                for _lo, _hi, part in jobs:
+                    with open(part, "rb") as f:
+                        shutil.copyfileobj(f, g, 1 << 24)
+                    os.remove(part)
+            os.replace(led + ".bulk", led)
+        tick("%d restruct rows; %d rows of shared files whose includers disagree stay" % (sum(x for x, _h in got), sum(h for _x, h in got)))
+    if go:
+        for p, t in writes.items():
+            _bulk_write(p, t)
+    for e in errors:
+        print("[rename_sym] refused: " + e)
+    n_pairs = sum(map(len, per.values()))
+    tick("%s: %d pairs in %d overlays, %d files, %d refused" % ("written" if go else "dry run" if a.dry_run else "NOTHING WRITTEN", n_pairs, len(per), len(writes), len(errors)))
+    if go:
+        print("  regenerate: make extract BINARY=<each overlay>; judge first: tools/scratch_cmp.py --full --renamed %s" % a.bulk)
+    return 1 if errors else 0
+
+
+def bulk_selftest():
+    """Planted maps and texts for --bulk; prints `rename_sym --selftest: n/m OK`."""
+    per = {"ov_A": {"D_80180000": ("engData_80170000", 0x80180000)}, "ov_B": {"D_80190000": ("engData_80170000", 0x80190000)}}
+    dirs = {"ov_A": "src/ov_A", "ov_B": "src/ov_B", "ov_C": "src/ov_A"}
+    two = {"ov_A": dict(per["ov_A"], D_80180004=("engData_80170000", 0x80180004))}
+    why = lambda p, st={}: [e[3] for e in bulk_refusals(p, st, dirs)]
+    sym = "// count=2\ng_One = 0x80170000; // func\ng_Two = 0x80200000; // data\n// tail\n"
+    got = bulk_symbols(sym, per["ov_A"])
+    lpath = {"ov_SC01_000": {"D_80180000": ("engData_80170000", 0x80180000)}, "ov_SC01_001": {}}
+    ld = {b: "src/" + b for b in lpath}
+    cfg = lambda s: bulk_config(s, lpath, ld, {"src/shared/ov/x.h": {"ov_SC01_000", "ov_SC01_001"}})
+    checks = [
+        ("a sound map", why(per) == []),
+        ("two objects under one name", "two objects under one name" in why(two)[0]),
+        ("a real name", "no placeholder" in why({"ov_A": {"g_X": ("engData_80170000", 1)}})[0]),
+        ("the new name is another address", "0x80180008" in why(per, {"ov_A": {"engData_80170000": 0x80180008}})[0]),
+        ("the address has a name", "g_X" in why(per, {"ov_A": {"g_X": 0x80180000}})[0]),
+        ("an address that is not the old name's", len(why({"ov_A": {"D_80180000": ("engData_80170000", 0x80180004)}})) == 1),
+        ("one dir, two maps", len(why({**per, "ov_C": {}})) == 1),
+        ("a shared file: all agree", shared_names({"D_80180000"}, {"ov_A"}, per) == ({"D_80180000": "engData_80170000"}, [])),
+        ("a shared file: one includer keeps the name", len(shared_names({"D_80180000"}, {"ov_A", "ov_B"}, per)[1]) == 1),
+        ("a shared file nobody renames in", shared_names({"D_80180000"}, {"ov_B"}, per) == ({}, [])),
+        ("tokens: whole names, asm escapes; no longer identifier, no header file name",
+         _bulk_sub('D_80180000+4 aD_80180000 D_80180000_e "\\tD_80180000" D_80180000.h', {"D_80180000": "N"}) == ('N+4 aD_80180000 D_80180000_e "\\tN" D_80180000.h', 2)),
+        ("symbol file: at its address, counted, one note", got.split("\n")[0] == "// count=3" and got.split("\n")[3].startswith("engData_80170000 ") and got.count(BULK_NOTE) == 1
+         and bulk_symbols(got, per["ov_A"]) == got.replace("count=3", "count=3")),
+        ("symbol file: an existing line is renamed", "engData_80170000                 = 0x80180000; // type:u8" in bulk_symbols("// count=1\nD_80180000 = 0x80180000; // type:u8\n", per["ov_A"])),
+        ("ledger line: its own overlay", cfg("D_80180000@ov_SC01_000\tx")[0].startswith("engData_80170000@") and cfg("D_80180000@ov_SC01_001\tx")[1:] == (0, [])),
+        ("ledger line: overlays that disagree, nobody named", cfg("src/shared/ov/x.h D_80180000")[2] == [(1, ["D_80180000"])] and len(cfg("D_80180000")[2]) == 1)]
+    bad = [w for w, ok in checks if not ok]
+    print("rename_sym --selftest: %d/%d OK%s" % (len(checks) - len(bad), len(checks), "".join("\n   FAIL " + w for w in bad)))
+    return 1 if bad else 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--spec", required=True, metavar="TSV")
-    ap.add_argument("--task", required=True, metavar="T<n>", help="the task id stamped into names.tsv history")
+    ap.add_argument("--bulk", default="", metavar="MAP", help="rename the placeholders of MAP (TSV overlay old new address) in one pass")
+    ap.add_argument("-j", "--jobs", type=int, default=16, help="--bulk: processes")
+    ap.add_argument("--selftest", action="store_true", help="--bulk's planted cases")
+    ap.add_argument("--spec", metavar="TSV")
+    ap.add_argument("--task", metavar="T<n>", help="the task id stamped into names.tsv history")
     ap.add_argument("--dry-run", action="store_true", help="plan and report; write nothing")
     a = ap.parse_args()
+    if a.selftest:
+        return bulk_selftest()
+    if a.bulk:
+        return bulk(a)
+    if not a.spec or not a.task:
+        ap.error("--spec and --task, or --bulk MAP")
     if not re.match(r"^T\d+$", a.task):
         raise ValueError("--task must be T<n>, got %r" % a.task)
     stamp = "%s %s" % (phase_of(open(os.path.join(REPO, PHASE_PLAN)).readline()), a.task)

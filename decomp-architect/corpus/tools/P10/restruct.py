@@ -2833,7 +2833,7 @@ def work_file_D(tu, label, calib_id, log, pool=None, callees=None, done=frozense
     return out
 
 
-def _ordered_syms(text, rx=re.compile(r"\bD_[0-9A-F]{8}\w*")):
+def _ordered_syms(text, rx=re.compile(r"\b(?:D|engData)_[0-9A-F]{8}\w*")):
     out = []
     for m in rx.finditer(text):
         if m.group(0) not in out:
@@ -8218,7 +8218,7 @@ def decide_band(band, smap, tnc, latest, can, folds, decl, idents, addr_of=None,
                          note=f"the flat def would form a tier-1 dup class with canonical {tw}; no fold (G62: layout identity is no entity evidence)")
             else:
                 own = sorted((addr_of(s.get("fn"), s["tu"]), s.get("fn") or "") for s in ss if addr_of(s.get("fn"), s["tu"]) is not None)
-                gad = sorted(int(m.group(1), 16) for g in rec.get("globals_at") or [] for m in [re.match(r"D_([0-9A-Fa-f]{8})", g)] if m)
+                gad = sorted(int(m.group(1), 16) for g in rec.get("globals_at") or [] for m in [re.match(r"D_([0-9A-Fa-f]{8})", tc._ph(g))] if m)
                 base = f"Unkstruct_{own[0][0]:08X}" if own else f"Unkstruct_{gad[0]:08X}" if gad else t
                 tgt, k = base, 1
                 while tgt in taken:
@@ -9154,7 +9154,7 @@ def t_kind(masked, d, fn, base, params_of, s0, s1):
             kinds.add("ret-of")
         elif "->" in r or r.startswith("*") or r.startswith("M2C_FIELD") or re.search(r"\)\s*\.\s*\w+$|\]\s*$", r):
             kinds.add("field")
-        elif re.match(r"^&?\s*D_\w+$", r):
+        elif re.match(r"^&?\s*(?:D|engData)_\w+$", r):
             kinds.add("global")
         elif re.search(r"[-+<>&|]", r):
             kinds.add("arith")

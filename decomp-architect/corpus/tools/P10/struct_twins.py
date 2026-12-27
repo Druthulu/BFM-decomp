@@ -82,6 +82,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
+import lint_symbol_refs as lsr   # noqa: E402
 import type_census as tc   # noqa: E402
 from struct_layout import UNK_RX, PAD_RX   # noqa: E402  (3.45 T1: the inventory's unk / pad field counts)
 from struct_layout import field_offsets, scalar_of   # noqa: E402  (3.45 T2 --links: member offsets and widths)
@@ -100,7 +101,8 @@ SndVolume SndVolume2 SndRegisterAttr VabHdr ProgAtr VagAtr DIRENTRY EXEC XF_HDR 
 TOK = re.compile(r"[A-Za-z_]\w*|0x[0-9A-Fa-f]+|\d+|\S")
 COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*|\"(?:\\.|[^\"\\\n])*\"|'(?:\\.|[^'\\\n])*'", re.S)
 HEX8 = re.compile(r"(80[0-9A-Fa-f]{6})$")
-DSYM = re.compile(r"^D_([0-9A-Fa-f]{8})$")
+DSYM = re.compile(r"^(?:D_[0-9A-Fa-f]{8}|%s)$" % lsr.ENG_DATA)      # a placeholder data symbol; its address: data_addr
+ENG_AT = {}               # engData name -> {overlay: address} (the symbol files), filled at first use
 NORM = re.compile(r"(?:_?[0-9A-Fa-f]{8}|_(?:SC\d\d|MAIN)_\d{3}|_md)+")   # lifted-name suffixes (address / overlay)
 SHARED_FN = "SHARED_FN"   # cross-header body name, `#define SHARED_FN <own>` per includer (docs/ops/sig-evidence.md:189): per header
 SHARED_INC = {}           # header rel -> its lowest includer's address (`#define SHARED_FN func_X` + `#include`): its cites' address
@@ -577,6 +579,16 @@ def addr_of(fn):
     return "0x" + m.group(1).upper() if m else fn
 
 
+def data_addr(sym, binary):
+    """The address a data placeholder is cited by: D_'s own; an engData name's from binary's symbol file, in a shared file the lowest of any overlay."""
+    if sym.startswith("D_"):
+        return "0x" + sym[2:].upper()
+    if not ENG_AT:
+        ENG_AT.update(lsr.engine_data() or {"": {}})
+    at = ENG_AT.get(sym, {})
+    return f"0x{at.get(binary) or min(at.values()):08X}" if at else sym
+
+
 def shared_includers(files):
     """header rel -> lowest address among the functions that `#define SHARED_FN <own>` and then `#include` it (P3.45 T6.c3)"""
     out = {}
@@ -736,7 +748,7 @@ def scan_file(rel, text, wanted, sink, detail=None):
                 detail[len(sink)] = dict(form="cast", ident=op, stars=stars, arr=False, ext=False, amp="&" in toks[j + 1:m],
                                          line=lines[i], fn=fn, tail=tuple(toks[m + 1:m + 4]))
             if DSYM.match(op):
-                sink.append((t, ("G", op), "0x" + op[2:].upper(), where))
+                sink.append((t, ("G", op), data_addr(op, binary), where))
             elif fn and re.match(r"[A-Za-z_]\w*$", op):
                 fnpend.append(len(sink))
                 sink.append((t, ("L", rel, fn, op), f"{binary}/{addr_fn(fn)}:{op}", where))
@@ -758,7 +770,7 @@ def scan_file(rel, text, wanted, sink, detail=None):
                 hdrpend.append(len(sink))
                 sink.append((t, ("P", own_of(knr[0]), knr[0], ix), f"{addr_fn(knr[0])}(arg{ix})", where))
             elif DSYM.match(nxt):
-                sink.append((t, ("G", nxt), "0x" + nxt[2:].upper(), where))
+                sink.append((t, ("G", nxt), data_addr(nxt, binary), where))
             elif fn:
                 fnpend.append(len(sink))
                 sink.append((t, ("L", rel, fn, nxt), f"{binary}/{addr_fn(fn)}:{nxt}", where))
@@ -968,7 +980,7 @@ POINTER_SUBS = ("decl", "arg", "arg-eff", "ret", "ret-of", "assign", "field", "s
 POLICIES = ("typed", "effective", "views")   # T2.c2: typed slots; + arg-eff (the --propose default); + local views
 HUB_TYPE_SUBS = ("arg", "arg-eff", "eff-flow", "assign", "field", "ret", "ret-of", "store-global", "view")   # T2.c4: a hub type's refused links
 EFF_SUBS = ("arg-eff", "eff-flow", "body-view")   # sub-kinds resting on effective types / masked copies: not in policy typed (T2.c3)
-ADDR_NAME = re.compile(r"^(?:func|D)_[0-9A-Fa-f]{6,8}")   # body-view: address names are relocations (h_exact equal), masked too
+ADDR_NAME = re.compile(r"^(?:func|D|engData)_[0-9A-Fa-f]{6,8}")   # body-view: address names are relocations (h_exact equal), masked too
 TOK_RX = re.compile(r"[A-Za-z_]\w*|0[xX][0-9A-Fa-f]+[uUlL]*|\d+[uUlL]*|->|<<=|>>=|\+\+|--|&&|\|\||[-+*/%&|^<>=!]=|<<|>>|\S")
 DECL_RX = re.compile(r"(?:^|(?<=[;{}]))[ \t]*(?:(?:register|static|volatile|const)\s+)*((?:(?:unsigned|signed)\s+)?(?:void|char|s8|u8|s16|u16|s32"
                      r"|u32|int|short|long)\b(?:\s+(?:int|long|char|short)\b)?|unsigned\b|signed\b)([^;{}]*);", re.M)
