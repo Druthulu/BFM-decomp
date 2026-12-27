@@ -99,6 +99,9 @@ Long gates go through `tools/run.sh` with a raised timeout, never a poll loop.
 ## Conventions & house style <!-- roles: claude expert coder planner review auditor curator -->
 - One commit per task; the developer pushes; no co-author or Claude-Session trailer; no tags or releases at closes.
 - Third-party tools (maspsx, asm-differ, m2c, decomp-permuter) are git submodules, never vendored.
+- Writing or rewriting C (T39): work from the assembly and headers; a byte match is not the finish, the finish is matching C a Square
+  programmer would plausibly have written in 1998. Brief coders with the full text in `docs/evidence/3.45/t39/README.md`, Recommendations 1.
+  Never imitate neighbouring code's casts; search the cookbook only after a stall; trick cures (fence, dead store, equal arms) come last.
 <!-- project-specific only; the general house style is in the project-architect skill -->
 
 ## Environment <!-- roles: claude expert coder planner review auditor curator -->
