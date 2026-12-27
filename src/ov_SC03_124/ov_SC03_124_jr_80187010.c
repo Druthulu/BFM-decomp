@@ -777,7 +777,6 @@ s32 *func_801880E0(s32 *ot, Panel_8017E978_801880E0 *w0, s16 idx) {
 s32 func_801882AC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
 
     extern u8  guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
-    extern u8  engData_8017FCBC[];
     extern s32 D_8010EDE8[];
     extern s32 D_8010F468[];
 

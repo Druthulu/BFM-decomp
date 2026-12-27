@@ -45,7 +45,6 @@ extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
 
 
 s32 func_80188544(s32 param_1, s32 param_2) {
-    extern u8 engData_8017FCBC[];
     extern void * D_801DE844[];
     extern s32 * D_801E23CC[];
 

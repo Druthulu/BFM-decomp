@@ -561,7 +561,6 @@ s16 func_801816FC(s32 arg) {
 
 #include "common.h"
 
-extern u8 engData_8017FCD0[];
 
 void func_80181724(s32 a0, s32 a1) {
     func_800291A0(engData_8017FCD0[(s16)a0], a1 & 0xFF);

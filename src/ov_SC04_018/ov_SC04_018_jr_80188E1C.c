@@ -54,7 +54,6 @@ extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
 
 s32 func_80188E1C(s32 param_1, s32 param_2) {
     /* [T51] scoped in: these must not constrain the rest of the TU (cookbook §103). */
-    extern u8 engData_8017FCBC[];
     extern void *D_801E3D58[];
     extern s32 *D_801E7774[];
 

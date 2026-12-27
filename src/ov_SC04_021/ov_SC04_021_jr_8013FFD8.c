@@ -13,13 +13,11 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
 extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 
-/* func_8013FFD8 — 213 ins, double jump-table, per-location family (134 members). */
-
 extern s32 guess_TestGameFlag(s32 arg);
 
 extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 
-#include "../shared/ov/func_8013FFD8__59084898.h"
+#include "../shared/ov/func_8013FFD8.h"
 
 
 extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
@@ -30,4 +28,4 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 /* address-return symbols (main RAM) */
 
-#include "../shared/ov/func_8014032C__ba377f7b.h"
+#include "../shared/ov/func_8014032C.h"

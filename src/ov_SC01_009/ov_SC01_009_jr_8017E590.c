@@ -70,7 +70,6 @@ extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_Dou
 s32 func_8017E590(s32 param_1, s32 param_2) {
     extern void func_80139A44(u8 *a0, u16 a1);
     extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
-    extern u8 engData_8017FCD0[];
     extern void * D_801F32C0;
 
     void *result;
@@ -365,7 +364,6 @@ s32 func_8017EB08(s32 a0, s32 a1) {
     extern u16 D_8011514A;
     extern s16 D_8011514C[];
     extern s16 D_8011515A;
-    extern u8  engData_8017FCD0[];
 
     s32 mode;
     s16 idx;
@@ -544,7 +542,6 @@ s32 func_8017EB08(s32 a0, s32 a1) {
 
 
 s16 func_8017EF64(void) {
-    extern u8 engData_8017FCD0[];
 
     if ((guess_GetGameVarByte(D_80183A46) & 0xFF) != 0) {
         return (guess_GetGameVarByte(engData_8017FCD0[guess_GetMenuPanelCursorIndex(1)]) & 0xFF) == 0;
@@ -836,7 +833,6 @@ s32 func_8017F7D8(void) {
 
 void func_8017F7F0(void) {
     extern void func_80139A68(s32 a0, u16 a1);
-    extern u8 engData_8017FCD0[];
 
     s16 count = 0;
     s16 i = 5;
@@ -1149,7 +1145,6 @@ s32 func_8017FFD0(s32 param_1)
      * through a cast function pointer exactly as that neighbour does for guess_AllocModelObject. */
     extern u8 D_801EB39C[];
     extern u8 D_801ED25C[];
-    extern u8 engData_8017FCD0[];
     extern u16 D_801F32D0;
     extern s32 D_801F32DC;
     extern s32 *D_801F32E8;

@@ -176,10 +176,8 @@ extern s32 D_8018FA98;
 // @stuck: none — MATCH (90 ins, relocation-masked)
 
 extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
-extern u16 D_80115124;
-extern s32 guess_g_MenuPanelSlideStep[]; // Names ledger: config/names.tsv guess_g_MenuPanelSlideStep
 
-#include "../shared/ov/func_8013E6AC__e4884635.h"
+#include "../shared/ov/func_8013E6AC.h"
 
 
 #include "../shared/ov/func_8013E814.h"
@@ -187,7 +185,7 @@ extern s32 guess_g_MenuPanelSlideStep[]; // Names ledger: config/names.tsv guess
 // @class: plumbing
 // @stuck: none — MATCH (direct u16 global reads fold to lui/lhu; scheduler hoists the guess_g_MenuPanel read above the prologue, reproduced by -O2)
 
-#include "../shared/ov/func_8013E83C__624fc4aa.h"
+#include "../shared/ov/func_8013E83C.h"
 
 
 
@@ -201,7 +199,7 @@ extern s32 guess_g_MenuPanelSlideStep[]; // Names ledger: config/names.tsv guess
 // to carry `i<<16` in $a0 exactly as the target does. Head (idx 0-31) already matched; i naturally
 // lands in $a2 from the goto-loop delay slots, driving the fp/ep/fa=$8/$7/$5 alloc with no pins.
 
-#include "../shared/ov/func_8013E958__fb86651d.h"
+#include "../shared/ov/func_8013E958.h"
 
 
 
@@ -216,7 +214,7 @@ extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPane
 extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 
-#include "../shared/ov/func_8013EB7C__5c31e6e7.h"
+#include "../shared/ov/func_8013EB7C.h"
 
 
 #include "../shared/ov/func_8013ED6C.h"
@@ -238,7 +236,7 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
 
 
 
-#include "../shared/ov/func_8013EE10__dc80305f.h"
+#include "../shared/ov/func_8013EE10.h"
 
 
 
@@ -251,19 +249,16 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
 
 
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern E4  aD80115188[] __asm__("guess_g_MenuPanelSlideStep"); // Names ledger: config/names.tsv guess_g_MenuPanelSlideStep
-extern u16 D_80115124;
 
-extern s32  func_800D0488(s16 a0);
 
-#include "../shared/ov/func_8013EF88__48bc7f10.h"
+#include "../shared/ov/func_8013EF88.h"
 
 
 
 // @class: struct
 // @stuck: none — MATCH expected (u16* base materialization for read+write, %lo-folded single-access globals)
 
-#include "../shared/ov/func_8013F138__67cef5a4.h"
+#include "../shared/ov/func_8013F138.h"
 
 
 #include "../shared/ov/func_8013F1BC.h"

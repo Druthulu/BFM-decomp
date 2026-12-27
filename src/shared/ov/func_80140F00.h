@@ -1,16 +1,16 @@
-/* func_80140F00 — shared body (overlay slot 0x80128158, h_exact 815fad8a). ONE source: instantiated by #include at each
- * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
+/* func_80140F00: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 void func_80140F00(void) {
+    extern s16 guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
     char *p;
-    int r;
+    s32 r;
 
     if (guess_g_MenuCategory == 0) {
         p = engData_8017FBAC[0];
         r = guess_IntToBcd_2(func_80029FE4() + 1, 0x18);
         guess_BcdToDigitCodes(r, 2, p + 4, 1);
-        strcpy(p + 0xA, func_8002AAB4());
+        strcpy(p + 0xA, (char *)func_8002AAB4());
 
-        p = engData_8017FBCC;
+        p = engData_8017FBCC[0];
         r = guess_IntToBcd_2(func_8002A26C() + 1, 0x18);
         guess_BcdToDigitCodes(r, 2, p + 0x12, 1);
         r = guess_IntToBcd_2(func_8002A2B0(), 0x18);
@@ -19,7 +19,7 @@ void func_80140F00(void) {
         p = engData_8017FBD0;
         r = guess_IntToBcd_2(func_8002A4B8() + 1, 0x18);
         guess_BcdToDigitCodes(r, 2, p + 0x12, 1);
-        r = guess_IntToBcd_2(((int (*)(void))func_8002A4FC)(), 0x18);
+        r = guess_IntToBcd_2(((s32 (*)(void))func_8002A4FC)(), 0x18);
         guess_BcdToDigitCodes(r, 2, p + 0x22, -1);
 
         p = engData_8017FBD4;

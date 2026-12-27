@@ -23,7 +23,6 @@ extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPane
 extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 extern s16 D_8011514C;
 extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
-extern unsigned short guess_g_MenuTransitionTimer[]; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
 extern s32 guess_TestGameFlag(s32 arg);
 
 #include "common.h"
@@ -38,24 +37,9 @@ extern s32 guess_TestGameFlag(s32 arg);
 //         the pointer, so use post-increment `*p++` for EVERY field (gcc drops the dead
 //         final increment, yielding the "increment N-2 then offset 0/2" tail).
 
-#include "../shared/ov/func_801407F4__cdfae9b4.h"
+#include "../shared/ov/func_801407F4.h"
 
-/* func_80140958 -- MATCH (260 ins), verified by
- *   python3 tools/match_one.py func_80140958 --c scratch:near6/wave23/func_80140958.c \
- *       --asm-subdir asm/ov_SC01_077/nonmatchings/ov_SC01_077
- *
- * Three levers took the seed from 6 -> 0 (see the numbered notes in the inner block):
- *   [L1] `m == i` (not `m == 3`)  -- keeps b[0] a RUNTIME value; `m == 3` let gcc
- *        const-fold it and materialise `li a3,3` / `li t3,12` instead of
- *        `addu a3,v1,zero` / `sll t3,v1,2`.
- *   [L2] one dead `__asm__ volatile("" :: "r"(j))` -- +1 weighted REG_N_REFS on j so
- *        global.c:594 allocno_compare ranks j above k (j -> $a2, k -> $a3).
- *   [L3] `t3v = m * 4` as an EXPLICIT preheader statement (instead of letting loop.c
- *        hoist D_8011516A[m]'s index) -- gives it a LUID *below* the three constant
- *        assignments, which is what puts `move a3,v1 / sll t3,v1,2` ahead of them in
- *        sched1's backward LUID tie-break.
- */
-#include "../shared/ov/func_80140958__e2790db1.h"
+#include "../shared/ov/func_80140958.h"
 
 
 
@@ -77,9 +61,8 @@ extern s32 guess_TestGameFlag(s32 arg);
 // @unstuck(P36): none — MATCH (128/128 ins, match_one confirmed)
 
 extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
-extern char *engData_8017FBCC;
 
-#include "../shared/ov/func_80140F00__815fad8a.h"
+#include "../shared/ov/func_80140F00.h"
 
 
 
@@ -120,69 +103,13 @@ extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_Men
 
 #include "../shared/ov/func_80141874.h"
 
-extern unsigned short guess_g_MenuTransitionTimer[0]; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
-extern volatile u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 extern s16 guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 
 extern s32  guess_TestGameFlag(s32 a0);
 
-void func_801418F8(void)
-{
+#include "../shared/ov/func_801418F8.h"
 
-    extern s16 guess_g_MenuSwapSlot; // Names ledger: config/names.tsv guess_g_MenuSwapSlot
-    extern u8 guess_g_MenuPanelSizes[]; extern s16 aMenuPanelSizes_hs __asm__("guess_g_MenuPanelSizes"); // Names ledger: config/names.tsv guess_g_MenuPanelSizes
-    extern s16 D_8011515A;
-    extern u8 D_8011515C; extern s16 aD8011515C_s __asm__("D_8011515C");
-    extern s16 D_8011515E;
-    extern s16 D_80115162;
-    extern s16 D_80115166;
-    extern void *engData_801A4524;
-    u16 t;
-
-    func_800D24A0(1);
-    guess_g_MenuPanel = 2;
-    t = guess_g_MenuPanel;
-    (guess_g_MenuTransitionTimer[0]) = 0;
-    guess_g_MenuHelpText = 0;
-    if (t >= 4) {
-        guess_g_MenuPanel = t - 3;
-    }
-    (aMenuPanelSizes_hs) = 0x106;
-    if ((guess_TestGameFlag(0x1C) & 0xFF) == 0) {
-        engData_801A4520 = &engData_8017FC20;
-        engData_801A4524 = &engData_8017FCAC;
-    } else {
-        engData_801A4520 = &engData_8017FC38;
-        engData_801A4524 = &engData_8017FCB4;
-    }
-    D_8011515A = 0x104;
-    (aD8011515C_s) = 0x104;
-    D_8011515E = 0x129;
-    D_80115162 = 0x103;
-    D_80115166 = 0x105;
-    guess_g_MenuCategory = 0;
-    guess_g_MenuSwapSlot = 0;
-    if (guess_g_OpenMenuId == 3) {
-        guess_RequestSound(0x46E, 0);
-    } else {
-        func_80141C0C(0);
-    }
-    guess_g_MenuCategory = 1;
-    engData_8017FF80 = 0xE;
-    engData_8017FF82 = 3;
-    guess_g_MenuStep = guess_g_MenuStep + 1;
-}
-
-
-/* func_80141A60 @ 0x80141A60 (0x130, 76 ins) -- ov_SC01_000 shared engine fn.
- *
- * ((s32 *)guess_g_MenuPacketBases)[]: word (s32) table indexed by (u16)(*(u16 *)&guess_g_DoubleBufferIndex) -> guess_g_MenuPacketPtr.
- * guess_g_MenuPanel: u16, unsigned compare vs 4 (sltiu).
- * (*(u8 *)&D_8011514C)/4D/5C: u8 fields; a1 = (s16)((*(u8 *)&D_8011514C) + D_8011514D*D_8011515C).
- * guess_g_MenuHelpText: cached s32 handle. engData_8017FF84: address-taken arg to guess_OpenTextWindowCenteredAt.
- * guess_g_MenuFrameCounter: s16 <- 0xfff8 (ori, positive const). guess_g_MenuStep: u16 counter.
- */
 
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 /* guess_g_MenuPanel: this TU declares it volatile at file scope -> a direct read reloads on every
@@ -191,7 +118,7 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
 extern s16 D_8011514C;
 extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 
-#include "../shared/ov/func_80141A60__74c515f5.h"
+#include "../shared/ov/func_80141A60.h"
 
 
 #include "../shared/ov/func_80141B90.h"

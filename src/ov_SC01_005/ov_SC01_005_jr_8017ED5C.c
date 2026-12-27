@@ -282,7 +282,6 @@ s32 func_8017F2D4(s32 a0, s32 a1) {
     extern u16 D_8011514A;
     extern s16 D_8011514C[];
     extern s16 D_8011515A;
-    extern u8  engData_8017FCD0[];
 
     s32 mode;
     s16 idx;
@@ -461,7 +460,6 @@ s32 func_8017F2D4(s32 a0, s32 a1) {
 
 
 s32 func_8017F730(void) {
-    extern u8 engData_8017FCD0[];
 
     if ((guess_GetGameVarByte(D_8018347E) & 0xFF) != 0) {
         return (guess_GetGameVarByte(engData_8017FCD0[guess_GetMenuPanelCursorIndex(1)]) & 0xFF) == 0;

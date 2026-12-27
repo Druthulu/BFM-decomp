@@ -756,10 +756,8 @@ void func_8013DD68() {
 // @unstuck(P36): none — MATCH (90 ins, relocation-masked)
 
 extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
-extern u16 D_80115124;
-extern s32 guess_g_MenuPanelSlideStep[]; // Names ledger: config/names.tsv guess_g_MenuPanelSlideStep
 
-#include "../shared/ov/func_8013E6AC__55bb00e6.h"
+#include "../shared/ov/func_8013E6AC.h"
 
 
 #include "../shared/ov/func_8013E814.h"
@@ -767,48 +765,7 @@ extern s32 guess_g_MenuPanelSlideStep[]; // Names ledger: config/names.tsv guess
 // @class: plumbing
 // @unstuck(P36): none — MATCH (direct u16 global reads fold to lui/lhu; scheduler hoists the guess_g_MenuPanel read above the prologue, reproduced by -O2)
 
-void func_8013E83C() {
-    extern unsigned short guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
-    extern unsigned short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
-    extern unsigned short guess_g_MenuSwapSlot; // Names ledger: config/names.tsv guess_g_MenuSwapSlot
-    extern unsigned int guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
-    extern unsigned short guess_g_MenuPanelSizes; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
-    extern unsigned short D_8011515A;
-    extern unsigned short D_8011515C;
-    extern unsigned short D_8011515E;
-    extern unsigned short D_80115162;
-    extern unsigned short D_80115166;
-    extern void * engData_801A4524;
-
-    guess_g_MenuTransitionTimer = 0;
-    guess_g_MenuHelpText = 0;
-    if (guess_g_MenuPanel >= 4) {
-        guess_g_MenuPanel = guess_g_MenuPanel - 3;
-    }
-    guess_g_MenuPanelSizes = 0x106;
-
-    if ((((int(*)(int))guess_TestGameFlag)(0x1c) & 0xFF) == 0) {
-        engData_801A4520 = &engData_8017FC20;
-        engData_801A4524 = &engData_8017FCAC;
-    } else {
-        engData_801A4520 = &engData_8017FC38;
-        engData_801A4524 = &engData_8017FCB4;
-    }
-
-    D_8011515A = 0x104;
-    D_8011515C = 0x104;
-    D_8011515E = 0x129;
-    D_80115162 = 0x103;
-    D_80115166 = 0x105;
-    guess_g_MenuCategory = 0;
-    guess_g_MenuSwapSlot = 0;
-
-    if (guess_g_OpenMenuId == 3) {
-        ((void(*)(int, int))guess_RequestSound)(0x46e, 0);
-    } else {
-        func_80141C0C(0);
-    }
-}
+#include "../shared/ov/func_8013E83C.h"
 
 
 
@@ -822,7 +779,7 @@ void func_8013E83C() {
 // to carry `i<<16` in $a0 exactly as the target does. Head (idx 0-31) already matched; i naturally
 // lands in $a2 from the goto-loop delay slots, driving the fp/ep/fa=$8/$7/$5 alloc with no pins.
 
-#include "../shared/ov/func_8013E958__10b2e065.h"
+#include "../shared/ov/func_8013E958.h"
 
 
 
@@ -837,7 +794,7 @@ extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPane
 extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 
-#include "../shared/ov/func_8013EB7C__c502c10e.h"
+#include "../shared/ov/func_8013EB7C.h"
 
 
 #include "../shared/ov/func_8013ED6C.h"
@@ -859,7 +816,7 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
 
 
 
-#include "../shared/ov/func_8013EE10__1b85d9be.h"
+#include "../shared/ov/func_8013EE10.h"
 
 
 
@@ -872,12 +829,9 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
 
 
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern E4  aD80115188[] __asm__("guess_g_MenuPanelSlideStep"); // Names ledger: config/names.tsv guess_g_MenuPanelSlideStep
-extern u16 D_80115124;
 
-extern s32  func_800D0488(s16 a0);
 
-#include "../shared/ov/func_8013EF88__bc5ad667.h"
+#include "../shared/ov/func_8013EF88.h"
 
 
 
@@ -887,7 +841,7 @@ extern s32  func_800D0488(s16 a0);
 
 extern unsigned short guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
 
-#include "../shared/ov/func_8013F138__6cd0b346.h"
+#include "../shared/ov/func_8013F138.h"
 
 
 #include "../shared/ov/func_8013F1BC.h"

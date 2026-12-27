@@ -85,7 +85,6 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
 
 s32 func_8017EB44(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     extern u8  guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
-    extern u8  engData_8017FCD0[];
 
     s32 *p = (s32 *)arg0;
     s32 ret;

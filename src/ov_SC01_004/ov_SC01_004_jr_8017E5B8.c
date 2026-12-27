@@ -70,7 +70,6 @@ extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
  */
 s32 func_8017E5B8(s32 param_1, s32 param_2) {
     extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
-    extern u8 engData_8017FCD0[];
 
     void *result;
     s16 sel;
@@ -366,7 +365,6 @@ s32 func_8017EB30(s32 a0, s32 a1) {
     extern u16 D_8011514A;
     extern s16 D_8011514C[];
     extern s16 D_8011515A;
-    extern u8  engData_8017FCD0[];
 
     extern s16  guess_GetMenuPanelCursorIndex(s16 a0);
 
@@ -547,7 +545,6 @@ s32 func_8017EB30(s32 a0, s32 a1) {
 
 
 s16 func_8017EF8C(void) {
-    extern u8 engData_8017FCD0[];
 
     s32 result;
     s16 idx;
