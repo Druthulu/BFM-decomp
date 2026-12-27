@@ -3,8 +3,8 @@
 void func_80132018(Unkstruct_801202A0 *param_1)
 {
 
-    extern int tbl_D_80187044[][5] __asm__("D_8017EFEC");
-    extern int tbl_D_80187048[][5] __asm__("D_8017EFF0");
+    extern int tbl_D_80187044[][5] __asm__("engData_8017F130");
+    extern int tbl_D_80187048[][5] __asm__("engData_8017F134");
     int v0;
 
     v0 = ((int (*)(void))guess_AllocModelObject)();

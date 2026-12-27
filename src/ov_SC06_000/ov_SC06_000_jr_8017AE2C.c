@@ -3801,16 +3801,16 @@ void func_80181F78(void) {
     }
     guess_AllocRenderWorkRecord((s32)D_8018C518);
     D_801AE6F0 -= 0x100;
-    if (D_801B20C4 == 0)
+    if (engData_801A585C == 0)
         goto Lcase0;
-    if (D_801B20C4 == 1)
+    if (engData_801A585C == 1)
         goto Lcase1;
     goto Lend;
 Lcase0:
     D_801AE6F4 = 1;
     D_801AE6F8 = 0;
     guess_RequestSound(0xB39, 0);
-    D_801B20C4 += 1;
+    engData_801A585C += 1;
     goto Lend;
 Lcase1:
     if (--D_801AE6F4 != 0)
@@ -3843,7 +3843,7 @@ s32 a1;
     D_801AEB1C = (s16)a1;
     r = (s32 *)((s32)q - 82);
     *r = 0;
-    func_8017EF68((s32)&D_801B20E0, (s32)&D_801A158C, (s32)r);
+    func_8017EF68((s32)&engData_801A5878, (s32)&D_801A158C, (s32)r);
 }
 
     void func_8018242C(void) {
@@ -3863,7 +3863,7 @@ void func_80182464(s32 a0, s32 a1)
     D_801AEB74 = (s16)a1;
     r = (s32 *)((s32)q - 82);
     *r = 0;
-    func_8017EF68((s32)&D_801B20E0, (s32)&D_801A3A0C, (s32)r);
+    func_8017EF68((s32)&engData_801A5878, (s32)&D_801A3A0C, (s32)r);
 }
 
 void func_801824D4(void *a0) {
@@ -3888,7 +3888,7 @@ void func_80182560(void *arg0)
 
     *q = 0;
     *p = D_801AEAFE;
-    func_8017EF68((s32)&D_801B20E0, (s32)&D_8019FD8C, (s32)q);
+    func_8017EF68((s32)&engData_801A5878, (s32)&D_8019FD8C, (s32)q);
     if (D_801AEC60 != 0) {
         ((Unkstruct_801202A0 *)arg0)->unk2 += 1;
     }
@@ -3930,7 +3930,7 @@ void func_80182614(void *a0) {
         func_8013C9C4(&D_801889E4);
         ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC06_000_80182348.unkE0 = (D_800B99DC & 7) + 3;
     }
-    base = (s32)&D_801B20E0;
+    base = (s32)&engData_801A5878;
     q = &D_801AEBCC;
     r = q - 7;
     *r = 0;
@@ -3949,8 +3949,8 @@ void func_8018270C(void) {
 
     *q = 0;
     *p = D_801AEAFE;
-    func_8017EF68((s32)&D_801B20E0, (s32)&D_8019FD8C, (s32)q);
-    func_8017EF68((s32)&D_801B20E0, (s32)&D_80197B60, (s32)&D_801AEC08);
+    func_8017EF68((s32)&engData_801A5878, (s32)&D_8019FD8C, (s32)q);
+    func_8017EF68((s32)&engData_801A5878, (s32)&D_80197B60, (s32)&D_801AEC08);
     D_801AEC60 = 2;
     func_8013373C(0);
 }

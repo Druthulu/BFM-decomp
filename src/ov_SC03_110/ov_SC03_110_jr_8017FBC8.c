@@ -652,12 +652,12 @@ LAB_80180740:
 #include "../shared/ov/cls_31a29cf9a909.h"
 #undef SHARED_FN
 
-extern void (*D_80182098[])(void);
+extern void (*engData_8017EF34[])(void);
 
 void func_80180B54(void *arg0) {
     ((Unkstruct_801202A0 *)arg0)->unk2 = 1;
     ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C = *(u16 *)((u8 *)((Unkstruct_801202A0 *)arg0)->unk78 + 0x2);
-    guess_StartActorSequence(arg0, D_80182098);
+    guess_StartActorSequence(arg0, engData_8017EF34);
     guess_SnapActorToGround(arg0);
 }
 

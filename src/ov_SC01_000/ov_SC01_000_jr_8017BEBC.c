@@ -246,8 +246,8 @@ s32 func_8017D488(void) {
  * none change semantics):
  *
  *  1. register pin `v` to $2.  The func_800149E0 result must survive in $v0
- *     while D_801A585C is loaded into $v1; without the pin gcc gives the
- *     D_801A585C temp $v0 and emits an extra `move $v1,$v0` after the jal.
+ *     while engData_801A585C is loaded into $v1; without the pin gcc gives the
+ *     engData_801A585C temp $v0 and emits an extra `move $v1,$v0` after the jal.
  *
  *  2. The s16 halves at +2 (D_801A5722/574E/5752/575E/5762) are spelled as
  *     offsets INTO their containing s32 (macros below), not as independent
@@ -293,12 +293,12 @@ void func_8017D490(void)
 
     p = ((u8 *)guess_g_MainCamera);
     v = func_800149E0(0);
-    if ((D_801A585C < 0xE) && (v & 0x840)) {
+    if ((engData_801A585C < 0xE) && (v & 0x840)) {
         func_800D1724((s32)D_8018263C);
-        D_801A585C = 0xF;
+        engData_801A585C = 0xF;
     }
 
-    switch (D_801A585C) {
+    switch (engData_801A585C) {
     case 0:
         q0 = &D_801A5724;
         q1 = &D_801A572C;
@@ -318,12 +318,12 @@ void func_8017D490(void)
         D_801A5738 = 0x3C;
         D_801A5740 = 0;
         guess_RequestSound(0xB5B, 0);
-        D_801A585C++;
+        engData_801A585C++;
         break;
     case 1:
         func_8017DD04(0, D_801A5722);
         if (--D_801A5738 == 0) {
-            D_801A585C++;
+            engData_801A585C++;
         }
         break;
     case 2:
@@ -332,14 +332,14 @@ void func_8017D490(void)
         D_801A5740 += 8;
         if (D_801A5740 >= 0x80) {
             D_801A5738 = 0x1E;
-            D_801A585C++;
+            engData_801A585C++;
         }
         break;
     case 3:
         func_8017DD04(0, D_801A5722);
         func_8017E210(D_801A5740);
         if (--D_801A5738 == 0) {
-            D_801A585C++;
+            engData_801A585C++;
         }
         break;
     case 4:
@@ -347,7 +347,7 @@ void func_8017D490(void)
         D_801A5740 -= 8;
         if (D_801A5740 <= 0) {
             D_801A5740 = 0;
-            D_801A585C++;
+            engData_801A585C++;
         }
         func_8017E210(D_801A5740);
         break;
@@ -365,7 +365,7 @@ void func_8017D490(void)
             D_801A5768 = 0x10;
             D_801A5764 = 0xFFE00000;
             D_801A576C = 0x10;
-            D_801A585C++;
+            engData_801A585C++;
         }
         break;
     case 6:
@@ -384,7 +384,7 @@ void func_8017D490(void)
         *r3 -= 0xC0000;
         if (D_801A5762 < -0x7F) {
             D_801A5762 = -0x80;
-            D_801A585C++;
+            engData_801A585C++;
         }
         func_8017E3A0(D_801A575E, D_801A5768, D_801A5762, D_801A5768, D_801A576C, 1);
         D_801A576C += 0x10;
@@ -396,7 +396,7 @@ void func_8017D490(void)
             D_801A576C = 0xFF;
             D_801A5770 = 0;
             D_801A5748 = 0x80;
-            D_801A585C++;
+            engData_801A585C++;
         }
         func_8017E3A0(D_801A574E, D_801A5758, D_801A5752, D_801A5758, D_801A576C, 0);
         func_8017E3A0(D_801A575E, D_801A5768, D_801A5762, D_801A5768, D_801A576C, 1);
@@ -409,14 +409,14 @@ void func_8017D490(void)
         D_801A5770++;
         if (D_801A5770 >= 0x10) {
             D_801A5738 = 0x3C;
-            D_801A585C++;
+            engData_801A585C++;
         }
         break;
     case 9:
         func_8017DD04(0, D_801A5722);
         ((void (*)(s32, s32, s32, s32))func_8017E594)(D_801A5770, -0x10, 0x10, D_801A5748);
         if (--D_801A5738 == 0) {
-            D_801A585C++;
+            engData_801A585C++;
         }
         break;
     case 10:
@@ -425,7 +425,7 @@ void func_8017D490(void)
             D_801A5748 -= 8;
             if (D_801A5748 <= 0) {
                 D_801A5748 = 0;
-                D_801A585C++;
+                engData_801A585C++;
                 func_80174E9C((s32)D_801A1E94);
                 D_801A5744 = 0;
                 D_801A573C = 0;
@@ -441,7 +441,7 @@ void func_8017D490(void)
         }
         if ((s16)func_80174ED4() != 0) {
             D_801A5738 = 0x3C;
-            D_801A585C++;
+            engData_801A585C++;
         }
         break;
     case 12:
@@ -450,14 +450,14 @@ void func_8017D490(void)
         if (--D_801A5738 == 0) {
             func_80174E9C((s32)D_801A2770);
             D_801A5738 = 0x2C;
-            D_801A585C++;
+            engData_801A585C++;
         }
         break;
     case 13:
         func_8017DD04(0, D_801A5722);
         if (((s16)func_80174ED4() != 0) || (--D_801A5738 == 0)) {
             func_800D1724((s32)D_80182618);
-            D_801A585C++;
+            engData_801A585C++;
         }
         break;
     case 14:

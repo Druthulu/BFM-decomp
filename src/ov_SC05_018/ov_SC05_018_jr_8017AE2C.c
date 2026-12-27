@@ -792,7 +792,7 @@ void func_8017C490(s32 param_1)
 void func_8017C4D0(s32 a0)
 {
 
-    extern u8 D_80186C60[];
+    extern u8 engData_8017EF34[];
     s32 s0;
 
     s0 = ((s32 (*)(void))guess_AllocModelObject)();
@@ -802,7 +802,7 @@ void func_8017C4D0(s32 a0)
     }
 
     func_8001C810(s0, (s32)D_8018A3B0);
-    ((void (*)(s32, s32))guess_StartActorSequence)(a0, (s32)D_80186C60);
+    ((void (*)(s32, s32))guess_StartActorSequence)(a0, (s32)engData_8017EF34);
 
     *(s32 *)(a0 + 0x20) = s0;
     ((Unkstruct_8001C9D0 *)s0)->head.unk18.w.unk1A.u = 0x3C00;

@@ -817,14 +817,14 @@ void func_8017FC50(void *param_1) {
 
 extern s32 guess_TestGameFlag(s32 arg);
 
-extern u8 D_80187B3C[];
+extern u8 engData_8017EF34[];
 
 void func_8017FCE0(void *a0) {
     if ((func_8012E504((s32)a0, 0x95) != 0) || ((guess_TestGameFlag(0x9D) & 0xFF) != 0)) {
         guess_FreeActorDuringSpawn(a0);
     } else if (guess_InitActorModel((s32)a0, (s32)D_8018B720) != 0) {
         func_80143970((s32)a0);
-        guess_StartActorSequence((s32)a0, D_80187B3C);
+        guess_StartActorSequence((s32)a0, engData_8017EF34);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unk34 = 0;
     }

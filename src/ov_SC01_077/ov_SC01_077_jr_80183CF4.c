@@ -60,7 +60,7 @@ extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 M2C_UNK func_8017D900();                            /* extern */
 void func_8017D98C();                            /* extern */
 void func_8017F240();                            /* extern */
-extern M2C_UNK D_80186E48[];
+extern M2C_UNK engData_8017EF34[];
 extern void func_8012B0B4(unsigned int *param_1, int param_2, int param_3);
 extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
@@ -750,7 +750,7 @@ s32 func_80184F08(s32 param_1) {
     if (((s32 (*)(s32, void *))guess_InitActorModel)(param_1, &D_8019918C) == 0) {
         ((void (*)(s32))guess_FreeActor)(param_1);
     }
-    ((void(*)(s32, void *))guess_StartActorSequence)(param_1, &(D_80186E48[0]));
+    ((void(*)(s32, void *))guess_StartActorSequence)(param_1, &(engData_8017EF34[0]));
     iVar5 = ((Unkstruct_801202A0 *)param_1)->unk20.p;
     ((Unkstruct_801202A0 *)param_1)->unk70 = 0x80;
     *(s32 *)(iVar5 + 4) |= 0x50000040;
@@ -1383,13 +1383,13 @@ void func_80186078(s32 arg0) {
     }
 }
 
-extern M2C_UNK D_80186E48[0];
+extern M2C_UNK engData_8017EF34[0];
 
 void func_80186330(void *arg0) {
     void *temp_v1;
 
     guess_InitModelObject(M2C_FIELD(arg0, void **, 0x20), &D_801D77A8);
-    guess_StartActorSequence(arg0, D_80186E48);
+    guess_StartActorSequence(arg0, engData_8017EF34);
     ((Unkstruct_801202A0 *)arg0)->unk2 = 3;
     ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u = (u16) M2C_FIELD(arg0, u16 *, 0xDC);
     temp_v1 = M2C_FIELD(arg0, void **, 0x20);
@@ -1402,12 +1402,12 @@ void func_80186330(void *arg0) {
 // @class: schedule
 // @unstuck(P36): none — MATCH (pending byte-gate); pure store sequence, gcc -O2 schedules a0/a1 materialization
 
-extern M2C_UNK D_80186E48[0];
+extern M2C_UNK engData_8017EF34[0];
 
 void func_801863B4(int param_1) {
     unsigned short uVar1;
 
-    guess_StartActorSequence(param_1, D_80186E48);
+    guess_StartActorSequence(param_1, engData_8017EF34);
     ((Unkstruct_801202A0 *)param_1)->unk2 = 4;
     ((Unkstruct_801202A0 *)param_1)->unk34 = 0;
     ((Unkstruct_801202A0 *)param_1)->unk1C = 0x1e;
@@ -1517,7 +1517,7 @@ void func_801865EC(s32 arg0) {
         CAST_WIDTH(u16, obj, 0x1C) = 0x2000;
         ((Unkstruct_8001C9D0 *)obj)->head.unk18.w.unk1A.u = 0x2000;
         ((Unkstruct_8001C9D0 *)obj)->head.unk18.w.unk18.u = 0x2000;
-        guess_StartActorSequence(arg0, D_80186E48);
+        guess_StartActorSequence(arg0, engData_8017EF34);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 1;
         func_8012B21C((void *)arg0);
         ((Unkstruct_801202A0 *)arg0)->unk44.w.unk48 = 0x18000;
@@ -1583,7 +1583,7 @@ void func_80186860(int param_1) {
 // @class: remat
 // @unstuck(P36): none — MATCH. Key idiom: D_801270C8 read+write via a pointer var (s32 *p = &D_801270C8; *p+=1; *p>=4) forces gcc to materialize the symbol address ONCE (lui+addiu %lo into one reg) and reuse it for both lw and sw, vs two separate %lo-folded lui's from `D_801270C8 += 1`. Also 0x34 field is lhu (u16) not lh.
 
-extern M2C_UNK D_80186E48[0];
+extern M2C_UNK engData_8017EF34[0];
 
 void func_80186938(s32 arg0) {
     s32 temp;
@@ -1598,7 +1598,7 @@ void func_80186938(s32 arg0) {
         if (((s32 (*)(void *))guess_TickWaitTimer)((void *)arg0) != 0) {
             *(s16 *)(arg0 + 0x34) = 1;
             ((void (*)(s32, void *))guess_InitModelObject)(*(s32 *)(arg0 + 0x20), &D_801D7A4C);
-            ((void (*)(void *, void *))guess_StartActorSequence)((void *)arg0, D_80186E48);
+            ((void (*)(void *, void *))guess_StartActorSequence)((void *)arg0, engData_8017EF34);
             ((void (*)(void))func_801747AC)();
             p = &D_801270C8;
             *p += 1;

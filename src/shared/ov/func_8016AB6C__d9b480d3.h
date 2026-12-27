@@ -76,11 +76,11 @@ lout:
         arg0->unk8.i.hi.u = sp10.vy;
         arg0->unkC.i.hi.u = sp10.vz;
         if (arg0->unk2C.val.s == 6) {
-            var_s3 = guess_SjisToGlyphCodes(D_801823A4, D_8018EC30) + 3;
-            func_8001CE28(obj, D_8018EC30);
+            var_s3 = guess_SjisToGlyphCodes(engData_80181D34, engData_801A4990) + 3;
+            func_8001CE28(obj, engData_801A4990);
         } else {
-            var_s3 = guess_SjisToGlyphCodes(D_801823B4, D_8018EC58) + 9;
-            func_8001CE28(obj, D_8018EC58);
+            var_s3 = guess_SjisToGlyphCodes(engData_80181D44, engData_801A49B8) + 9;
+            func_8001CE28(obj, engData_801A49B8);
         }
         obj->head.unk8.w.unkE.s = var_s3;
         obj->head.unk4.s |= 0x04000000;

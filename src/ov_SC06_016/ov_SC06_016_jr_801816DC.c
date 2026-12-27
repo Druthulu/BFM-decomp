@@ -1123,7 +1123,7 @@ void func_8018384C(void *a0) {
 
 void func_80183888(void *a0) {
 
-    extern u8 D_801851C4[];
+    extern u8 engData_8017EF34[];
     if (guess_InitActorModel((s32)a0, (s32)D_8019A53C) != 0) {
         u16 v1 = CAST_SIGN(u16, (s32)a0, 0x70);
 
@@ -1151,7 +1151,7 @@ void func_80183888(void *a0) {
         CAST_WIDTH(u8, (s32)a0, 0xC0) = 1;
         ((Unkstruct_80126B58 *)a0)->unkB4.val = -1;
         *(u8 *)((s32)a0 + 0x75) = 8;
-        guess_StartActorSequence((s32 *)a0, (s32)D_801851C4);
+        guess_StartActorSequence((s32 *)a0, (s32)engData_8017EF34);
 
         ((Unkstruct_80126B58 *)a0)->unk2.u = ((Unkstruct_80126B58 *)a0)->unk2.u + 1;
         guess_ClearVelocityAndSetGravity(a0);

@@ -104,11 +104,11 @@ lout:
         ((Unkstruct_8011D030 *)arg0)->unk8.i.hi.u = sp10.vy;
         ((Unkstruct_8011D030 *)arg0)->unkC.i.hi.u = sp10.vz;
         if (((Unkstruct_8011D030 *)arg0)->unk2C.val.s == 6) {
-            var_s3 = guess_SjisToGlyphCodes(D_80186D38, D_801C8960) + 3;
-            func_8001CE28(obj, D_801C8960);
+            var_s3 = guess_SjisToGlyphCodes(engData_80181D34, engData_801A4990) + 3;
+            func_8001CE28(obj, engData_801A4990);
         } else {
-            var_s3 = guess_SjisToGlyphCodes(D_80186D48, D_801C8988) + 9;
-            func_8001CE28(obj, D_801C8988);
+            var_s3 = guess_SjisToGlyphCodes(engData_80181D44, engData_801A49B8) + 9;
+            func_8001CE28(obj, engData_801A49B8);
         }
         obj->head.unk8.w.unkE.s = var_s3;
         obj->head.unk4.s |= 0x04000000;

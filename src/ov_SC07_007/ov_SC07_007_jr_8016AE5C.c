@@ -1165,7 +1165,7 @@ typedef void (*Handler)(Entry_tag *);
 
 void func_80170C74(void *a0) {
 
-    D_80186458[((Unkstruct_80170C74_2 *)a0)->unk215.u]();
+    engData_80182130[((Unkstruct_80170C74_2 *)a0)->unk215.u]();
 }
 
 

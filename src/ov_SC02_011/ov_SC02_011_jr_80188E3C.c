@@ -468,7 +468,7 @@ void func_801899B4(void) {
     func_8013CB84();
     func_80189A50();
 
-    v1 = D_801EB9F8;
+    v1 = engData_801A5860;
 
     if (v1 == 1) goto L_handle_v0_1;
 
@@ -482,24 +482,24 @@ void func_801899B4(void) {
 
     // v1 == 0
     guess_RequestSound(0x5E4, 0);
-    v0 = D_801EB9F8;
+    v0 = engData_801A5860;
     v0++;
-    D_801EB9F8 = v0;
+    engData_801A5860 = v0;
     return;
 
 L_handle_v0_1:
-    v0 = D_801EB9F4;
+    v0 = engData_801A585C;
     v0++;
-    D_801EB9F4 = v0;
+    engData_801A585C = v0;
 
     if (v0 < 0x97) {
         return;
     }
 
     guess_RequestSound(0xD, 0x5E4);
-    v0 = D_801EB9F8;
+    v0 = engData_801A5860;
     v0++;
-    D_801EB9F8 = v0;
+    engData_801A5860 = v0;
 }
 
 
@@ -532,7 +532,7 @@ void func_80189B28(void *a0) {
 extern s32 guess_TestGameFlag(s32 arg);
 
 void func_80189B64(s32 a0) {
-    extern u8 D_8019105C[];
+    extern u8 engData_8017EF34[];
     s32 h;
     if ((guess_TestGameFlag(0x9F) & 0xFF) != 0) {
         guess_FreeActorDuringSpawn((void *)a0);
@@ -551,7 +551,7 @@ void func_80189B64(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unk75 = 1;
     ((Unkstruct_801202A0 *)a0)->unk2 = 1;
     ((Unkstruct_801202A0 *)a0)->unk1C = 0x1F;
-    guess_StartActorSequence(a0, (void *)D_8019105C);
+    guess_StartActorSequence(a0, (void *)engData_8017EF34);
 }
 
 
@@ -4063,7 +4063,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 void func_8018ECE4(void *a0) {
 
-    extern u8 D_8019105C[];
+    extern u8 engData_8017EF34[];
     s32 res1, res2, arr_elem;
     void *ptr;
     u16 idx;
@@ -4095,7 +4095,7 @@ void func_8018ECE4(void *a0) {
     if (res2 == 0) {
         guess_FreeActorDuringSpawn(a0);
     } else {
-        guess_StartActorSequence((s32)a0, D_8019105C);
+        guess_StartActorSequence((s32)a0, engData_8017EF34);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
     }
 }
@@ -4383,7 +4383,7 @@ extern void func_800D23D0(void *a0);
 /* $v0 at exit: addiu $v0, $v0, 0x1 at ov_SC02_011:0x8018F6CC; no byte-neutral return: `return 0;` moved `lhu v1,2(s3)` at +0x20C, ov_SC02_011 objdump */
 s32 func_8018F4B8(s32 param_1) {
 
-    extern M2C_UNK D_8019105C;
+    extern M2C_UNK engData_8017EF34;
 
     Unkstruct_8013B83C s60;
     SVECTOR_80184F08 sStack_58;
@@ -4396,7 +4396,7 @@ s32 func_8018F4B8(s32 param_1) {
     if (((s32 (*)(s32, void *))guess_InitActorModel)(param_1, &D_801E3AE4) == 0) {
         ((void (*)(s32))guess_FreeActor)(param_1);
     }
-    ((void(*)(s32, void *))guess_StartActorSequence)(param_1, &(*(s32 *)&D_8019105C));
+    ((void(*)(s32, void *))guess_StartActorSequence)(param_1, &(*(s32 *)&engData_8017EF34));
     iVar5 = ((Unkstruct_801202A0 *)param_1)->unk20.p;
     ((Unkstruct_801202A0 *)param_1)->unk70 = 0x80;
     ((Unkstruct_8001C9D0 *)iVar5)->head.unk4.s |= 0x50000040;

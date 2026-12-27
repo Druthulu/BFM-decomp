@@ -2354,7 +2354,7 @@ void func_8017F590(void *a0) {
                                       /* 0x34 */
 
 /* ---- the single light-volume descriptor ---------------------------------- */
-extern s32 D_801B79E8;
+extern s32 engData_801A57C0;
 extern s32 D_801B79F4;
 
 void func_8017F5B4(s32 arg0, s32 arg1, s32 arg2)
@@ -2414,7 +2414,7 @@ void func_8017F5B4(s32 arg0, s32 arg1, s32 arg2)
     func_800547D8(arg2, &mtx);
     func_80052E38(&mtx);
 
-    if (D_801B79E8) {
+    if (engData_801A57C0) {
         cx = D_801B79EC;
         cy = D_801B79EE;
         r = D_801B79F4;
@@ -3778,7 +3778,7 @@ void func_801831B4(void) {
     sp10[2] = guess_g_PlayerPosZ;
     func_8013B598(0, sp10);
 
-    switch (D_801B7A84) {
+    switch (engData_801A585C) {
     case 0:
         {
             s32 *p;
@@ -3790,7 +3790,7 @@ void func_801831B4(void) {
             p = &D_801B7930;
 
             func_8017F53C((s32)p);
-            val = D_801B7A84;
+            val = engData_801A585C;
 
             do { // !FAKE: do-while
                 D_801B7948 = 0;
@@ -3800,12 +3800,12 @@ void func_801831B4(void) {
             } while (0);
 
             D_801B7988 = one;
-            D_801B7A84 = val + 1;
+            engData_801A585C = val + 1;
         }
         break;
     case 1:
         if (D_801B7988 != 0) {
-            func_8017F5B4((s32)&D_801B7AA0, (s32)&D_801A64C8, (s32)&D_801B7930);
+            func_8017F5B4((s32)&engData_801A5878, (s32)&D_801A64C8, (s32)&D_801B7930);
         }
         break;
     }
@@ -4334,8 +4334,8 @@ void func_80184238(void *a0) {
  *                   L6479 / L6504 / L6529.  The draft's `(s32, s32)` form caused
  *                   the 7697-vs-6529 conflict.  Conformed here; the type
  *                   disagreement is pushed to a cast at the call site.
- *   D_80184F9C    : TU declares `extern u8 D_80184F9C[];` (block scope, L3467).
- *                   Conformed; `(s32)D_80184F9C` == `(s32)&D_80184F9C`.
+ *   engData_8017EF34    : TU declares `extern u8 engData_8017EF34[];` (block scope, L3467).
+ *                   Conformed; `(s32)engData_8017EF34` == `(s32)&engData_8017EF34`.
  *   func_801788B8 : verbatim from TU L2532 / L7756 (below the splice point).
  *   guess_InitActorModel, D_80189450, func_80184358, func_80184274 : no other
  *                   declaration anywhere in the TU (func_80184358 / func_80184274
@@ -4349,12 +4349,12 @@ void func_80184238(void *a0) {
 
 void func_80184274(s32 a0) {
 
-    extern u8 D_80184F9C[];
+    extern u8 engData_8017EF34[];
     s32 s0 = a0;
     if (guess_InitActorModel(a0, (s32)&D_80189450)) {
         ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
         ((Unkstruct_801202A0 *)s0)->unk2 = 1;
-        ((void (*)(s32*, s32))guess_StartActorSequence)((s32 *)s0, (s32)D_80184F9C);
+        ((void (*)(s32*, s32))guess_StartActorSequence)((s32 *)s0, (s32)engData_8017EF34);
         func_801788B8(s0, (s32)func_80184358);
     }
 }
@@ -4400,7 +4400,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 void func_801843F0(void *a0) {
 
-    extern u8 D_80184F9C[];
+    extern u8 engData_8017EF34[];
     s32 res1, res2, arr_elem;
     void *ptr;
     u16 idx;
@@ -4432,7 +4432,7 @@ void func_801843F0(void *a0) {
     if (res2 == 0) {
         guess_FreeActorDuringSpawn(a0);
     } else {
-        guess_StartActorSequence((s32)a0, D_80184F9C);
+        guess_StartActorSequence((s32)a0, engData_8017EF34);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
     }
 }

@@ -240,7 +240,7 @@ void func_801870A4(s32 a0) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern u8 D_8018AFEC[];
+    extern u8 engData_8017EF34[];
     s32 t;
 
     if (guess_InitActorModel(a0, (s32)D_8019D1C0) != 0) {
@@ -250,7 +250,7 @@ void func_801870A4(s32 a0) {
         ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_8019D1A0;
         ((Unkstruct_801202A0 *)a0)->unkC4 = t | 0x2;
 
-        ((void (*)(s32, s32))guess_StartActorSequence)(a0, (s32)D_8018AFEC);
+        ((void (*)(s32, s32))guess_StartActorSequence)(a0, (s32)engData_8017EF34);
 
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unk75 = 0;
@@ -269,7 +269,7 @@ void func_801870A4(s32 a0) {
 
 void func_80187164(void *a0) {
 
-    extern u8 D_8018AFEC[];
+    extern u8 engData_8017EF34[];
     if (guess_InitActorModel((s32)a0, (s32)D_8019D284) != 0) {
         void *a2 = CAST_SIGN(void *, (char *)a0, 0x20);
 
@@ -279,7 +279,7 @@ void func_80187164(void *a0) {
         ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_8019D1A0;
         ((Unkstruct_801202A0 *)a0)->unkC4 |= 0x2;
 
-        ((void (*)(s32, s32))guess_StartActorSequence)((s32)a0, (s32)D_8018AFEC);
+        ((void (*)(s32, s32))guess_StartActorSequence)((s32)a0, (s32)engData_8017EF34);
 
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unk75 = 0;
@@ -414,9 +414,9 @@ void func_801874EC(s32 a0) {
 
 void func_80187688(s32 a0) {
 
-    extern u8 D_8018AFEC[];
+    extern u8 engData_8017EF34[];
     if (guess_InitActorModel(a0, (s32)D_8019D618) != 0) {
-        ((void (*)(s32, s32))guess_StartActorSequence)(a0, (s32)D_8018AFEC);
+        ((void (*)(s32, s32))guess_StartActorSequence)(a0, (s32)engData_8017EF34);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unk75 = 0;
         ((Unkstruct_801202A0 *)a0)->unk10.i.hi.u = D_8019D64C[((Unkstruct_801202A0 *)a0)->unkFC.h * 4];

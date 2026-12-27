@@ -239,7 +239,7 @@ void func_80185744(s32 a0) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern u8 D_8018B770[];
+    extern u8 engData_8017EF34[];
     s32 t;
 
     if (guess_InitActorModel(a0, (s32)D_801A7180) != 0) {
@@ -249,7 +249,7 @@ void func_80185744(s32 a0) {
         ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_801A7160;
         ((Unkstruct_801202A0 *)a0)->unkC4 = t | 0x2;
 
-        guess_StartActorSequence(a0, (s32)D_8018B770);
+        guess_StartActorSequence(a0, (s32)engData_8017EF34);
 
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unk75 = 0;
@@ -268,7 +268,7 @@ void func_80185744(s32 a0) {
 
 void func_80185804(void *a0) {
 
-    extern u8 D_8018B770[];
+    extern u8 engData_8017EF34[];
     if (guess_InitActorModel((s32)a0, (s32)D_801A7244) != 0) {
         void *a2 = CAST_SIGN(void *, (char *)a0, 0x20);
 
@@ -278,7 +278,7 @@ void func_80185804(void *a0) {
         ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_801A7160;
         ((Unkstruct_801202A0 *)a0)->unkC4 |= 0x2;
 
-        guess_StartActorSequence((s32)a0, (s32)D_8018B770);
+        guess_StartActorSequence((s32)a0, (s32)engData_8017EF34);
 
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unk75 = 0;
@@ -413,9 +413,9 @@ void func_80185B8C(s32 a0) {
 
 void func_80185D28(s32 a0) {
 
-    extern u8 D_8018B770[];
+    extern u8 engData_8017EF34[];
     if (guess_InitActorModel(a0, (s32)D_801A75D8) != 0) {
-        guess_StartActorSequence(a0, (s32)D_8018B770);
+        guess_StartActorSequence(a0, (s32)engData_8017EF34);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unk75 = 0;
         ((Unkstruct_801202A0 *)a0)->unk10.i.hi.u = D_801A760C[((Unkstruct_801202A0 *)a0)->unkFC.h * 4];
@@ -1648,7 +1648,7 @@ void func_801881C8(void *a0) {
     D_801AE45C[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern u8 D_8018B770[];
+extern u8 engData_8017EF34[];
 
 void func_80188204(s32 a0)
 {
@@ -1670,7 +1670,7 @@ void func_80188204(s32 a0)
     ((Unkstruct_801202A0 *)a0)->unkC2 = 0;
     ((Unkstruct_801202A0 *)a0)->unk1C = 0;
 
-    guess_StartActorSequence(a0, (s32)D_8018B770);
+    guess_StartActorSequence(a0, (s32)engData_8017EF34);
 
     if (((Unkstruct_801202A0 *)a0)->unkC3 == 0) {
         ((Unkstruct_801202A0 *)a0)->unkC3 = 1;

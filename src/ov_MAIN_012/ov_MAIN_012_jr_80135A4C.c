@@ -5,7 +5,7 @@
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3) {
-    extern s16 D_8018412C;
+    extern s16 engData_801A4454;
 
     s32 *p;
     s32 base;
@@ -59,7 +59,7 @@ docall:
         engData_8017F198->pad = -0x7FFF;
         engData_8017F19C->pad = 0x7FFF;
         engData_801A4458 = 0;
-        D_8018412C = 0;
+        engData_801A4454 = 0;
         eq = a2->x == a3->x && a2->y == a3->y && a2->z == a3->z;
 
         while (1) {
@@ -70,7 +70,7 @@ docall:
             if (i++ >= 5) return 0;
         }
 
-        if ((s16)acc != 0 || D_8018412C != 0) {
+        if ((s16)acc != 0 || engData_801A4454 != 0) {
             if (engData_8017F198->pad >= -0xBCB) {
                 guess_g_BoxHitNormalX = D_801152B0;
             }

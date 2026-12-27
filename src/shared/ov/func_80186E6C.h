@@ -17,7 +17,7 @@ void func_80186E6C(Unkstruct_801202A0 *param_1)
     addr = (s32)&D_8018F3B4;
     param_1->unk58 = addr | 0x40000000;
     param_1->unk5C.h.unk5C |= 0xC00;
-    guess_StartActorSequence(param_1, D_8018AF28);
+    guess_StartActorSequence(param_1, engData_8017EF34);
     v2 = 4;
     if (param_1->unk70 != 0) {
         v2 = 1;

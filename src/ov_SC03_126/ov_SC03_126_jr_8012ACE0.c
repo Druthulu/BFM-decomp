@@ -628,10 +628,10 @@ extern u16 g_PlayerHp;
 #undef SHARED_FN
 
 
-extern void (*D_8017F7A0[])(void);
+extern void (*engData_8017F130[])(void);
 
 #define SHARED_FN func_80131EEC
-#define SHARED_SLOT D_8017F7A0
+#define SHARED_SLOT engData_8017F130
 #include "../shared/ov/dispatch_unk2.h"
 #undef SHARED_SLOT
 #undef SHARED_FN
@@ -660,9 +660,9 @@ extern void (*D_8017F7A0[])(void);
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-/* §37 asm-label aliases: D_8017F7A0 is declared in this TU as `void (*[])(void)`
+/* §37 asm-label aliases: engData_8017F130 is declared in this TU as `void (*[])(void)`
  * (func_80131EEC's dispatch table) — a conflicting type. The 20-byte-stride view
- * below is this function's own. D_8017F7A4 == D_8017F7A0 + 4 is a SEPARATE
+ * below is this function's own. engData_8017F134 == engData_8017F130 + 4 is a SEPARATE
  * per-overlay symbol and is referenced BY NAME, never as base+literal (§84). */
 
 #include "../shared/ov/func_80132018__d875a8f9.h"

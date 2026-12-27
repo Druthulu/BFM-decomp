@@ -623,7 +623,7 @@ void func_8017BEBC(s32 arg0)
  *              unlike func_8017D960 where the unlit colour is plain black.
  *
  * THE FOUR LIGHT BOXES  (stride 0x1C, {s32 enable; u16 cx,cy,cz; s32 range})
- *   D_80197C28 / D_80197C44 / D_80197C60 / D_80197C7C.
+ *   engData_801A57C0 / D_80197C44 / D_80197C60 / D_80197C7C.
  *   Falloff geometry differs from the 3-box sibling: RLO = R - 0x200 (not
  *   -0x80) and the ramp is ((R - d) / 4) (not (R - d)), so the 0x80 ceiling is
  *   reached over a 0x200-wide band instead of 0x80.  The `/ 4` is a SIGNED
@@ -785,7 +785,7 @@ void func_8017BEBC(s32 arg0)
 
 
 /* ---- the four light-volume descriptors (stride 0x1C) --------------------- */
-extern s32 D_80197C28;
+extern s32 engData_801A57C0;
 extern s32 D_80197C34;
 
 /* ---- the box-containment test for one vertex against one light box ------- */
@@ -900,7 +900,7 @@ void func_8017BF14(s32 arg0, s32 lim)
     r1 = 0;
     r0 = 0;
 
-    if (D_80197C28) {
+    if (engData_801A57C0) {
         cx0 = D_80197C2C;
         cy0 = D_80197C2E;
         r0lo = D_80197C34 - 0x200;
@@ -2099,12 +2099,12 @@ void func_8018213C(void *a0) {
 
 void func_801822A0(void) {
 
-    if (D_80197CC4 == 0) {
+    if (engData_801A585C == 0) {
         func_8013B6A0(0, (s32)&D_80186588[0], 0x2E0);
         func_8013B6A0(1, (s32)&D_80186588[8], 0x2E0);
         func_8013B6A0(2, (s32)&D_80186588[16], 0x2E0);
         func_8013B6A0(3, (s32)&D_80186588[24], 0x2E0);
-        D_80197CC4 += 1;
+        engData_801A585C += 1;
     }
 }
 

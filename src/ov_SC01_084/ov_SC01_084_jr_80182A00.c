@@ -1459,7 +1459,7 @@ void func_801849D8(void *a0) {
         M2C_FIELD(a0, s16 *, 0xA) = -0x4BD;
     }
 
-extern s32 D_80186B78[];
+extern s32 engData_8017EF34[];
 extern s16 D_801C7748;
 
 void func_801849E4(s32 param_1) {
@@ -1477,7 +1477,7 @@ void func_801849E4(s32 param_1) {
     ((Unkstruct_801202A0 *)param_1)->unk58 = (s32)D_8018A9C0;
     CAST_ALIAS(u16, param_1, 0x5C) |= 0x8000;
     D_8018A91A = -1;
-    guess_StartActorSequence(param_1, D_80186B78);
+    guess_StartActorSequence(param_1, engData_8017EF34);
     ((Unkstruct_801202A0 *)param_1)->unk2 = 1;
     ((Unkstruct_801202A0 *)param_1)->unk1C = 0x14;
     ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC01_084_801814E8.unkE0 = 0;
@@ -2281,7 +2281,7 @@ extern void func_800D23D0(void *a0);
 /* $v0 at exit: addiu $v0, $v0, 0x1 at ov_SC01_084:0x801860AC; no byte-neutral return: `return 0;` moved `lhu v1,2(s3)` at +0x20C, ov_SC01_084 objdump */
 s32 func_80185E98(s32 param_1) {
 
-    extern M2C_UNK D_80186B78[0];
+    extern M2C_UNK engData_8017EF34[0];
 
     Unkstruct_8013B83C s60;
     SVECTOR_80184F08 sStack_58;
@@ -2294,7 +2294,7 @@ s32 func_80185E98(s32 param_1) {
     if (((s32 (*)(s32, void *))guess_InitActorModel)(param_1, &D_8018AC84) == 0) {
         ((void (*)(s32))guess_FreeActor)(param_1);
     }
-    ((void(*)(s32, void *))guess_StartActorSequence)(param_1, &(D_80186B78[0]));
+    ((void(*)(s32, void *))guess_StartActorSequence)(param_1, &(engData_8017EF34[0]));
     iVar5 = ((Unkstruct_801202A0 *)param_1)->unk20.p;
     ((Unkstruct_801202A0 *)param_1)->unk70 = 0x80;
     ((Unkstruct_8001C9D0 *)iVar5)->head.unk4.s |= 0x50000040;

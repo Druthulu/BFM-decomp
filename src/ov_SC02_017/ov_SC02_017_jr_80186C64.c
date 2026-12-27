@@ -15,7 +15,7 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8();
 extern void RotTransSV(void *a0, void *a1, void *a2);
-extern u8 aD8018A800[] __asm__("D_8018A800");
+extern u8 aD8018A800[] __asm__("engData_8017EF34");
 extern s32 gVecX __asm__("D_80126B5C");
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern u8 D_80126B5C;
@@ -1210,7 +1210,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 void func_80188BB0(void *a0) {
 
-    extern u8 D_8018A800[];
+    extern u8 engData_8017EF34[];
     s32 res1, res2, arr_elem;
     void *ptr;
     u16 idx;
@@ -1242,7 +1242,7 @@ void func_80188BB0(void *a0) {
     if (res2 == 0) {
         guess_FreeActorDuringSpawn(a0);
     } else {
-        guess_StartActorSequence((s32)a0, D_8018A800);
+        guess_StartActorSequence((s32)a0, engData_8017EF34);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
     }
 }
@@ -1530,7 +1530,7 @@ extern void func_800D23D0(void *a0);
 /* $v0 at exit: addiu $v0, $v0, 0x1 at ov_SC02_017:0x80189598; no byte-neutral return: `return 0;` moved `lhu v1,2(s3)` at +0x20C, ov_SC02_017 objdump */
 s32 func_80189384(s32 param_1) {
 
-    extern M2C_UNK D_8018A800;
+    extern M2C_UNK engData_8017EF34;
 
     Unkstruct_8013B83C s60;
     SVECTOR_80184F08 sStack_58;
@@ -1543,7 +1543,7 @@ s32 func_80189384(s32 param_1) {
     if (((s32 (*)(s32, void *))guess_InitActorModel)(param_1, &D_801EB588) == 0) {
         ((void (*)(s32))guess_FreeActor)(param_1);
     }
-    ((void(*)(s32, void *))guess_StartActorSequence)(param_1, &(*(s32 *)&D_8018A800));
+    ((void(*)(s32, void *))guess_StartActorSequence)(param_1, &(*(s32 *)&engData_8017EF34));
     iVar5 = ((Unkstruct_801202A0 *)param_1)->unk20.p;
     ((Unkstruct_801202A0 *)param_1)->unk70 = 0x80;
     ((Unkstruct_8001C9D0 *)iVar5)->head.unk4.s |= 0x50000040;

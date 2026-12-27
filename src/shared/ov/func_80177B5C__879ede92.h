@@ -42,7 +42,7 @@ s16 y;
     t = x + 0xE;
     flag = 0x1000000;
     i = 0;
-    v = D_801822A8[tbli];
+    v = engData_801823EC[tbli];
     gg = ((u32)(p - 5)) & mk1;
     ca = 0x3000000;
     p[0] = gg | ca;

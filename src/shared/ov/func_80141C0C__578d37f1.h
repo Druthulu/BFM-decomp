@@ -2,5 +2,5 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80141C0C(s32 param_1)
 {
-    guess_RequestSound(D_801805CC[((param_1 << 16) >> 15) + (u32)guess_g_OpenMenuId], 0);
+    guess_RequestSound(engData_8017FF5C[((param_1 << 16) >> 15) + (u32)guess_g_OpenMenuId], 0);
 }

@@ -1448,14 +1448,14 @@ void func_8017FAD4(void *a0)
 void func_8017FB98(void)
 {
 
-    switch (D_801A5C64) {
+    switch (engData_801A585C) {
     case 0:
         func_8013C0F8((s32)&D_801994F4);
         D_801A59F8 = 0;
-        D_801A5C64 = D_801A5C64 + 1;
+        engData_801A585C = engData_801A585C + 1;
         break;
     case 1:
-        func_8017D174((s32)&D_801A5C80, (s32)&D_801994F4, D_801A59F8, 0);
+        func_8017D174((s32)&engData_801A5878, (s32)&D_801994F4, D_801A59F8, 0);
         D_801A59F8 = D_801A59F8 + 0x14;
         break;
     }

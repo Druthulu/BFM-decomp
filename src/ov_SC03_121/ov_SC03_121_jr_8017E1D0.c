@@ -588,8 +588,8 @@ void func_8017F4C8(s32 *a0) {
 
 /* decl_prior (card): tu spellings adopted verbatim where present, fleet-modal
    spelling adopted where the TU is silent (guess_ClearVelocityAndSetGravity: 1674 hits for
-   ('void', ('s32',)) vs 165/42 rivals). D_801824B0 reuses the exact spelling
-   and &(*(s32*)&D_801824B0) idiom already used for this symbol by the TU's
+   ('void', ('s32',)) vs 165/42 rivals). engData_8017EF34 reuses the exact spelling
+   and &(*(s32*)&engData_8017EF34) idiom already used for this symbol by the TU's
    neighbour func_80181C18 (same overlay struct field). */
 
 void func_8017F578(s32 param_1) {
@@ -597,7 +597,7 @@ void func_8017F578(s32 param_1) {
         return;
     }
     ((Unkstruct_801202A0 *)param_1)->unkC0 = 1;
-    ((void (*)(s32, void *))guess_StartActorSequence)(param_1, &(*(s32 *)&D_801824B0));
+    ((void (*)(s32, void *))guess_StartActorSequence)(param_1, &(*(s32 *)&engData_8017EF34));
     ((Unkstruct_801202A0 *)param_1)->unk2 = 1;
 
     ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk2C.u |= 0x10;
@@ -1812,7 +1812,7 @@ s32 func_80181C18(s32 param_1) {
     if (((s32 (*)(s32, void *))guess_InitActorModel)(param_1, &D_801ABC80) == 0) {
         ((void (*)(s32))guess_FreeActor)(param_1);
     }
-    ((void(*)(s32, void *))guess_StartActorSequence)(param_1, &(*(s32 *)&D_801824B0));
+    ((void(*)(s32, void *))guess_StartActorSequence)(param_1, &(*(s32 *)&engData_8017EF34));
     iVar5 = ((Unkstruct_801202A0 *)param_1)->unk20.p;
     ((Unkstruct_801202A0 *)param_1)->unk70 = 0x80;
     ((Unkstruct_8001C9D0 *)iVar5)->head.unk4.s |= 0x50000040;

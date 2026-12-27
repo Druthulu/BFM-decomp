@@ -16,7 +16,7 @@ void func_80184A08(Unkstruct_801202A0 *p) {
     if (t == 0) {
         func_80185E00();
         guess_StartActorSequence(p, D_8018EDDC);
-        D_801E8820 = 0x3E8;
+        engData_801A58D8 = 0x3E8;
         func_80181934();
         p->unk20.h->unk10.w.unk14.s = -0x400;
         ((void (*)(void *))func_8018621C)(&D_801B9230);

@@ -82,7 +82,7 @@ L3E8:
         cc = cach->bp_current.u;
         pp = st->unk28[(s16)param_1];
         if (cc < 100)
-            pp[4].uv.t.v0 = D_80182260[cc / 5];
+            pp[4].uv.t.v0 = engData_801823A4[cc / 5];
         else
             pp[4].uv.t.v0 = 0;
     }
@@ -169,7 +169,7 @@ L63C:
         flag->unk4A = 0;
     }
     {
-        u8 *arg = D_801821E4[cach->unk4A];
+        u8 *arg = engData_80182328[cach->unk4A];
         u32 *p = &st->unk18[(s16)param_1][45].tag;
         guess_SjisToGlyphCodes(arg, buf);
         p = ((u32 * (*)(u32 *, u8 *, s32, s32))func_80178298)(p, buf,

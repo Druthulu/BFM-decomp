@@ -2,9 +2,9 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8013B598(s32 a0, Vec3s *a1) {
 
-    D_8018FA00[a0].f0 = 1;
-    D_8018FA00[a0].unk4 = a1->x;
-    D_8018FA00[a0].unk6 = a1->y;
-    D_8018FA00[a0].unk8 = a1->z;
-    D_8018FA00[a0].unkC = 0x100;
+    engData_801A57C0[a0].f0 = 1;
+    engData_801A57C0[a0].unk4 = a1->x;
+    engData_801A57C0[a0].unk6 = a1->y;
+    engData_801A57C0[a0].unk8 = a1->z;
+    engData_801A57C0[a0].unkC = 0x100;
 }

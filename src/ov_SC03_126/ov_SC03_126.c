@@ -67,7 +67,7 @@
 
 
 // @class: remat
-// @stuck: none — MATCH (62 ins). D_8018FAB8 read needed the address REMATERIALIZED
+// @stuck: none — MATCH (62 ins). engData_801A5878 read needed the address REMATERIALIZED
 //   (lui;addiu;lw 0(reg), not the folded lui;lw %lo) AND pinned to $a0. volatile forces the
 //   remat; register __asm__("$4") forces the a0 allocation (gcc otherwise picks v0). Both levers
 //   required — pin-alone folds, volatile-alone lands in v0.

@@ -22,7 +22,7 @@ void func_80183A74(s32 arg0) {
     }
     ((Unkstruct_801202A0 *)arg0)->unkC0 = 1;
     ((Unkstruct_801202A0 *)arg0)->unkB4 = 1;
-    guess_StartActorSequence(arg0, (void *)&D_8018BD04);
+    guess_StartActorSequence(arg0, (void *)&engData_8017EF34);
     ((Unkstruct_801202A0 *)arg0)->unk2 = 1;
     guess_ClearVelocityAndSetGravity(arg0);
 

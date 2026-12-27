@@ -24,7 +24,7 @@ s32 func_80135004(s32 arg0, SVECTOR *p1, SVECTOR *p2)
     a1v = pac[0]; a2v = pac[2];
     engData_801A4458 = 0;
 
-    if (func_80134A74(id, a1v, a2v, D_8018E6E8)) {
+    if (func_80134A74(id, a1v, a2v, engData_801A4448)) {
     found:
         pb4 = engData_8017F1A0;
         p2->vx = pb4->vx;
@@ -43,7 +43,7 @@ s32 func_80135004(s32 arg0, SVECTOR *p1, SVECTOR *p2)
         if ((((u16)qb->vx & 0xFF80) == (qa0 & 0xFF80)) &&
             (((u16)qb->vz & 0xFF80) == ((u16)qa->vz & 0xFF80)))
             return 0;
-        if (func_80134A74(id, (s16)qa0, (s16)qa->vz, D_8018E6E8))
+        if (func_80134A74(id, (s16)qa0, (s16)qa->vz, engData_801A4448))
             goto found;
         return 0;
     }

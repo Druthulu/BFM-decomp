@@ -162,7 +162,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 void func_801856A4(void *a0) {
 
-    extern u8 D_801861C0[];
+    extern u8 engData_8017EF34[];
     s32 res1, res2, arr_elem;
     void *ptr;
     u16 idx;
@@ -194,7 +194,7 @@ void func_801856A4(void *a0) {
     if (res2 == 0) {
         guess_FreeActorDuringSpawn(a0);
     } else {
-        guess_StartActorSequence((s32)a0, D_801861C0);
+        guess_StartActorSequence((s32)a0, engData_8017EF34);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
     }
 }

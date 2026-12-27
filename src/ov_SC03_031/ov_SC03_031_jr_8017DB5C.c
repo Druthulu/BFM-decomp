@@ -585,7 +585,7 @@ void func_8017F074(void *a0) {
 
 void func_8017F0B0(s32 param_1) {
     extern void (*D_801860AC[])(void);
-    extern u8 D_80182694[];
+    extern u8 engData_8017EF34[];
     extern s32 guess_TestGameFlag(s32 arg);
     s32 idx;
     s32 v;
@@ -609,7 +609,7 @@ void func_8017F0B0(s32 param_1) {
     ((Unkstruct_801202A0 *)param_1)->unk2 = v;
 end:
     ((Unkstruct_801202A0 *)param_1)->unk75 = 1;
-    ((void (*)(s32 *, s32))guess_StartActorSequence)((s32 *)param_1, (s32)D_80182694);
+    ((void (*)(s32 *, s32))guess_StartActorSequence)((s32 *)param_1, (s32)engData_8017EF34);
     guess_UpdateActorModelMatrix(param_1);
 }
 
@@ -891,7 +891,7 @@ void func_8017FB84(void *a0) {
 #undef SHARED_FN
 
 void func_8017FC24(void *a0) {
-    extern u8 D_80182694[];
+    extern u8 engData_8017EF34[];
     s32 v0;
     s32 ptr;
 
@@ -909,7 +909,7 @@ void func_8017FC24(void *a0) {
         ((Unkstruct_801202A0 *)a0)->unk75 = 1;
         func_8001D0E8(((Unkstruct_801202A0 *)a0)->unk20.p, 0x280, 0x1E0);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
-        ((void (*)(s32 *, s32))guess_StartActorSequence)((s32 *)a0, (s32)D_80182694);
+        ((void (*)(s32 *, s32))guess_StartActorSequence)((s32 *)a0, (s32)engData_8017EF34);
     }
 }
 
@@ -1440,13 +1440,13 @@ void func_80180D40(void *a0)
 
 void func_80180DF8(s32 a0) {
 
-    extern u8 D_80182694[];
+    extern u8 engData_8017EF34[];
     s32 s0 = a0;
 
     if (guess_InitActorModel(a0, (s32)D_801865E4)) {
         ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
         ((Unkstruct_801202A0 *)s0)->unkB4 = 1;
-        guess_StartActorSequence((s32 *)s0, (s32)D_80182694);
+        guess_StartActorSequence((s32 *)s0, (s32)engData_8017EF34);
         ((Unkstruct_801202A0 *)s0)->unk2 = 1;
     }
 }
@@ -1896,7 +1896,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 void func_80181B78(void *a0) {
 
-    extern u8 D_80182694[];
+    extern u8 engData_8017EF34[];
     s32 res1, res2, arr_elem;
     void *ptr;
     u16 idx;
@@ -1928,7 +1928,7 @@ void func_80181B78(void *a0) {
     if (res2 == 0) {
         guess_FreeActorDuringSpawn(a0);
     } else {
-        ((void (*)(s32, void *))guess_StartActorSequence)((s32)a0, D_80182694);
+        ((void (*)(s32, void *))guess_StartActorSequence)((s32)a0, engData_8017EF34);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
     }
 }

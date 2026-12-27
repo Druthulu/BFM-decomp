@@ -960,7 +960,7 @@ void func_80181054(void *a0) {
     D_80188B60[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern u8 D_80184C4C[];
+extern u8 engData_8017EF34[];
 
 void func_80181090(void *a0) {
     s32 r;
@@ -980,10 +980,10 @@ void func_80181090(void *a0) {
     ((Unkstruct_801202A0 *)a0)->unkCC.val = r;
     guess_InitModelObject(r, (s32)D_801B0D1C);
 
-    v1 = *(s32 *)D_80184C4C;
+    v1 = *(s32 *)engData_8017EF34;
     ((Unkstruct_8001C9D0 *)r)->head.unk10.w.unk12.u = 0x800;
     ((Unkstruct_8001C9D0 *)r)->head.unk20.s = v1;
-    guess_StartActorSequence((s32)a0, D_80184C4C);
+    guess_StartActorSequence((s32)a0, engData_8017EF34);
 
     ((Unkstruct_801202A0 *)a0)->unk2 = 1;
     ((Unkstruct_801202A0 *)a0)->unk75 = 0xE;
@@ -1002,12 +1002,12 @@ void func_80181090(void *a0) {
 
 void func_80181178(void *a0)
 {
-    extern u8 D_80184C4C[];
+    extern u8 engData_8017EF34[];
     s32 e;
 
     e = (s32)a0;
     if (guess_InitActorModel(e, (s32)&D_80188B2C) != 0) {
-        guess_StartActorSequence(e, D_80184C4C);
+        guess_StartActorSequence(e, engData_8017EF34);
         ((Unkstruct_801202A0 *)e)->unk2 = 1;
         ((Unkstruct_801202A0 *)e)->unk75 = 2;
         guess_SpawnActor(0x1C4, 1, e);
@@ -1057,11 +1057,11 @@ s32 func_801812B4(void *arg0) {
 
 void func_80181344(void) {
     s32 temp;
-    switch (D_801B9AFC) {
+    switch (engData_801A585C) {
     case 0:
         D_801B9888 = 1;
         D_801B988C = 0;
-        D_801B9AFC = 1;
+        engData_801A585C = 1;
         break;
     case 1:
         if (--D_801B9888 == 0) {
@@ -2581,7 +2581,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 void func_80184130(void *a0) {
 
-    extern u8 D_80184C4C[];
+    extern u8 engData_8017EF34[];
     s32 res1, res2, arr_elem;
     void *ptr;
     u16 idx;
@@ -2613,7 +2613,7 @@ void func_80184130(void *a0) {
     if (res2 == 0) {
         guess_FreeActorDuringSpawn(a0);
     } else {
-        guess_StartActorSequence((s32)a0, D_80184C4C);
+        guess_StartActorSequence((s32)a0, engData_8017EF34);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
     }
 }

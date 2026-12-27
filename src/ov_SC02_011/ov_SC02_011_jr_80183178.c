@@ -868,7 +868,7 @@ void func_80184ACC(void *a0) {
 }
 
 void func_80184B08(s32 param_1) {
-    extern s32 D_8019105C;
+    extern s32 engData_8017EF34;
     extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
     s32 v0;
 
@@ -885,7 +885,7 @@ void func_80184B08(s32 param_1) {
         if ((CAST_SIGN(u16, param_1, 0x70) & 1) != 0) {
             ((Unkstruct_801202A0 *)param_1)->unk2 = 2;
             ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C |= 0x200;
-            guess_StartActorSequence(param_1, (void *)&D_8019105C);
+            guess_StartActorSequence(param_1, (void *)&engData_8017EF34);
             CAST_WIDTH(s32, param_1, 4) = aD80126B5C_w;
             CAST_WIDTH(s32, param_1, 8) = D_80126B60;
             CAST_WIDTH(s32, param_1, 0xC) = D_80126B64;
@@ -2897,11 +2897,11 @@ int func_801881BC(int arg0)
 #undef SHARED_FN
 
 void func_80188228(void) {
-    D_801EBA74 = 640;
+    engData_801A58DC = 640;
 }
 
 void func_8018823C(void) {
-    D_801EBA74 = 272;
+    engData_801A58DC = 272;
 }
 
 

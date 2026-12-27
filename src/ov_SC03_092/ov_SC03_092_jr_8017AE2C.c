@@ -1730,7 +1730,7 @@ void func_8017E754(void) {
  *
  *  1) The three "* D_80188B66[i]" multiplier loads are spelled through DIFFERENT base
  *     symbols that resolve to the SAME address 0x80188B66:
- *         (u8 *)D_80188B90 - 0x2A   (u8 *)D_80188BA0 - 0x3A   (u8 *)D_80188410 + 0x756
+ *         (u8 *)D_80188B90 - 0x2A   (u8 *)D_80188BA0 - 0x3A   (u8 *)engData_80182318 + 0x756
  *     Reason (cookbook §165-03 / §167-06 / §172 orphan-slot mechanism): four references to
  *     ONE symbol inside one basic block make cse share a single symbol-address pseudo; combine
  *     then folds each MEM back to the `lhu $r,SYM($idx)` macro form but strands the surviving
@@ -1749,7 +1749,7 @@ void func_8017E754(void) {
  */
 extern s32  guess_TestGameFlag(s32 a0);
 
-extern u8   D_8018502C[];
+extern u8   engData_8017EF34[];
 
 void func_8017E780(void *arg0) {
     u8 *p;
@@ -1759,7 +1759,7 @@ void func_8017E780(void *arg0) {
         return;
     }
     CAST_WIDTH(u32, *(u32 *)(p + 0x20), 4) |= 0x1000000;
-    guess_StartActorSequence((s32)p, D_8018502C);
+    guess_StartActorSequence((s32)p, engData_8017EF34);
     if ((CAST_SIGN(u16, p, 0x70) & 0xF0) != 0) {
         ((Unkstruct_80126B58 *)p)->unk2.u = 2;
         if ((guess_TestGameFlag(0xB3) & 0xFF) != 0) {
@@ -1774,7 +1774,7 @@ void func_8017E780(void *arg0) {
                 * *(u16 *)((u8 *)D_80188BA0 - 0x3A + (CAST_SIGN(u16, p, 0x70) & 0xF) * 8);
             ((Unkstruct_80126B58 *)p)->unkC.i.hi.s = CAST_SIGN(u16, p, 0xE)
                 + *(u16 *)((u8 *)D_80188B64 + (CAST_SIGN(u16, p, 0x70) & 0xF) * 8)
-                * *(u16 *)((u8 *)D_80188410 + 0x756 + (CAST_SIGN(u16, p, 0x70) & 0xF) * 8);
+                * *(u16 *)((u8 *)engData_80182318 + 0x756 + (CAST_SIGN(u16, p, 0x70) & 0xF) * 8);
         }
         {
             s32 t;
@@ -1803,7 +1803,7 @@ void func_8017E780(void *arg0) {
             * *(u16 *)((u8 *)D_80188BA0 - 0x3A + ((Unkstruct_80126B58 *)p)->unk70 * 8);
         ((Unkstruct_80126B58 *)p)->unkC.i.hi.s = CAST_SIGN(u16, p, 0xE)
             + *(u16 *)((u8 *)D_80188B64 + ((Unkstruct_80126B58 *)p)->unk70 * 8)
-            * *(u16 *)((u8 *)D_80188410 + 0x756 + ((Unkstruct_80126B58 *)p)->unk70 * 8);
+            * *(u16 *)((u8 *)engData_80182318 + 0x756 + ((Unkstruct_80126B58 *)p)->unk70 * 8);
         ((Unkstruct_80126B58 *)p)->unk2.u = 5;
     } else {
         func_801788B8((s32)p, (s32)func_8017EDDC);

@@ -787,11 +787,11 @@ void func_80189750(s32 param_1)
 }
 
 void func_801897E8(void) {
-    if (D_801E8778 == 0 && D_800B9A0E == 0) {
-        D_801E877C++;
-        if (D_801E877C >= 0x10) {
+    if (engData_801A585C == 0 && D_800B9A0E == 0) {
+        engData_801A5860++;
+        if (engData_801A5860 >= 0x10) {
             guess_RequestSound(0x106, 0);
-            D_801E8778 = 1;
+            engData_801A585C = 1;
         }
     }
 }
@@ -1298,7 +1298,7 @@ s32 func_8018A690(s32 param_1) {
     if (((s32 (*)(s32, void *))guess_InitActorModel)(param_1, &D_801A7AF0) == 0) {
         ((void (*)(s32))guess_FreeActor)(param_1);
     }
-    ((void(*)(s32, void *))guess_StartActorSequence)(param_1, &(D_8018AF28[0]));
+    ((void(*)(s32, void *))guess_StartActorSequence)(param_1, &(engData_8017EF34[0]));
     iVar5 = ((Unkstruct_801202A0 *)param_1)->unk20.p;
     ((Unkstruct_801202A0 *)param_1)->unk70 = 0x80;
     ((Unkstruct_8001C9D0 *)iVar5)->head.unk4.s |= 0x50000040;

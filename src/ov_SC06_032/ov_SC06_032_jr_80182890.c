@@ -1391,7 +1391,7 @@ extern void func_800D23D0(void *a0);
 /* $v0 at exit: addiu $v0, $v0, 0x1 at ov_SC06_032:0x80185158; no byte-neutral return: `return 0;` moved `lhu v1,2(s3)` at +0x20C, ov_SC06_032 objdump */
 s32 func_80184F44(s32 param_1) {
 
-    extern M2C_UNK D_80193650;
+    extern M2C_UNK engData_8017EF34;
 
     Unkstruct_8013B83C s60;
     SVECTOR_80184F08 sStack_58;
@@ -1404,7 +1404,7 @@ s32 func_80184F44(s32 param_1) {
     if (((s32 (*)(s32, void *))guess_InitActorModel)(param_1, &D_801BE844) == 0) {
         ((void (*)(s32))guess_FreeActor)(param_1);
     }
-    ((void(*)(s32, void *))guess_StartActorSequence)(param_1, &(*(s32 *)&D_80193650));
+    ((void(*)(s32, void *))guess_StartActorSequence)(param_1, &(*(s32 *)&engData_8017EF34));
     iVar5 = ((Unkstruct_801202A0 *)param_1)->unk20.p;
     ((Unkstruct_801202A0 *)param_1)->unk70 = 0x80;
     ((Unkstruct_8001C9D0 *)iVar5)->head.unk4.s |= 0x50000040;
@@ -5364,7 +5364,7 @@ void func_8018CA6C(s32 a0) {
 
 void func_8018CAF8(s32 a0) {
 
-    extern u8 D_80193650[];
+    extern u8 engData_8017EF34[];
 
     s32 s0;
     u16 t;
@@ -5387,7 +5387,7 @@ void func_8018CAF8(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unkCC.val = s0;
     guess_InitModelObject(s0, (s32)D_801CC1D8);
     t = ((Unkstruct_8001C9D0 *)s0)->head.unk2C.u | 0x10;
-    ((Unkstruct_8001C9D0 *)s0)->head.unk20.s = *(s32 *)D_80193650;
+    ((Unkstruct_8001C9D0 *)s0)->head.unk20.s = *(s32 *)engData_8017EF34;
     ((Unkstruct_8001C9D0 *)s0)->head.unk2C.u = t;
 
     s0 = ((s32 (*)(void))guess_AllocModelObject)();
@@ -5400,7 +5400,7 @@ fail:
     ((Unkstruct_801202A0 *)a0)->unkD0.val = s0;
     guess_InitModelObject(s0, (s32)D_801CC4B0);
     t = ((Unkstruct_8001C9D0 *)s0)->head.unk2C.u | 0x10;
-    ((Unkstruct_8001C9D0 *)s0)->head.unk20.s = *(s32 *)D_80193650;
+    ((Unkstruct_8001C9D0 *)s0)->head.unk20.s = *(s32 *)engData_8017EF34;
     ((Unkstruct_8001C9D0 *)s0)->head.unk2C.u = t;
     ((Unkstruct_801202A0 *)a0)->extD.kSC06_008_8017F9FC.unk100 = 0x3C;
     ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val = 0xFFFC0000;
@@ -5455,7 +5455,7 @@ void func_8018CC20(s32 a0)
 
 void func_8018CDB4(s32 param_1)
 {
-    extern u8 D_80193650[];
+    extern u8 engData_8017EF34[];
 
     s32 v0;
 
@@ -5465,7 +5465,7 @@ void func_8018CDB4(s32 param_1)
         ((void (*)(void *))guess_FreeActorDuringSpawn)((void *)param_1);
     } else {
         guess_InitModelObject(v0, (s32)D_801CC5A8);
-        guess_StartActorSequence(param_1, (void *)D_80193650);
+        guess_StartActorSequence(param_1, (void *)engData_8017EF34);
         ((Unkstruct_801202A0 *)param_1)->unk2 = 1;
         ((Unkstruct_801202A0 *)param_1)->unk1C = 0x40;
         ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk10.u =

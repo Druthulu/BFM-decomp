@@ -187,9 +187,9 @@ void func_8017D5C8(s32 param_1, s16 *param_2) {
 }
 
 void func_8017D7A4(void) {
-    if (D_80193818 == 0) {
+    if (engData_801A5860 == 0) {
         guess_RequestSound(0x1F, 0);
-        D_80193818 = 1;
+        engData_801A5860 = 1;
     }
 }
 

@@ -6,7 +6,7 @@ void func_80175DA8(param_1)
 
     Unkstruct_80078E78 *base = (Unkstruct_80078E78 *)(&guess_g_HudPlayerRecord);
     Unkstruct_8011F7A8 *s = (Unkstruct_8011F7A8 *)((u8 *)base - 0x48);
-    u16 *src = D_80182938;
+    u16 *src = engData_801822C8;
     Sp_80175DA8 *p;
     s16 i;
     s32 arg;
@@ -64,17 +64,17 @@ void func_80175DA8(param_1)
         Sp_80175DA8 *q1 = s->unk28[(s16)param_1];
         q1[1].uv.t.clut = 0x6CD6;
         if (base->unk48 & 0x80) {
-            q1[1].uv.tile.w = D_80182994;
+            q1[1].uv.tile.w = engData_80182324;
             arg = (s32)&D_800D45D4;
         } else {
-            u16 *tt = D_80182988;
+            u16 *tt = engData_80182318;
             s32 k = base->unk48;
             if (k != 0) {
                 k--;
                 tt += k;
             }
             q1[1].uv.tile.w = *tt;
-            arg = D_80182A40[base->unk48];
+            arg = engData_801823D0[base->unk48];
         }
     }
     guess_AllocRenderWorkRecord(arg);
@@ -83,7 +83,7 @@ void func_80175DA8(param_1)
         Sp_80175DA8 *q2 = s->unk28[(s16)param_1];
         t = (s32)(base->unk2C.v0.tiredness_raw.i.hi << 16);
         if (t != 0) {
-            q2[3].uv.t.v0 = D_80182A28[t >> 20];
+            q2[3].uv.t.v0 = engData_801823B8[t >> 20];
         } else {
             q2[3].uv.t.v0 = 0xA0;
         }
@@ -93,7 +93,7 @@ void func_80175DA8(param_1)
         Sp_80175DA8 *q3 = s->unk28[(s16)param_1];
         v = base->bp_current.u;
         if (v < 100) {
-            q3[4].uv.t.v0 = D_80182A14[v / 5];
+            q3[4].uv.t.v0 = engData_801823A4[v / 5];
         } else {
             q3[4].uv.t.v0 = 0;
         }

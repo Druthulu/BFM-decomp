@@ -1149,7 +1149,7 @@ s32 func_8017FFD0(s32 param_1)
      * through a cast function pointer exactly as that neighbour does for guess_AllocModelObject. */
     extern u8 D_801EB39C[];
     extern u8 D_801ED25C[];
-    extern void (*D_80182CA4[])(void *);
+    extern void (*engData_8017EF34[])(void *);
     extern u8 D_80183A40[];
     extern u16 D_801F32D0;
     extern s32 D_801F32DC;
@@ -1195,7 +1195,7 @@ s32 func_8017FFD0(s32 param_1)
         if (((Unkstruct_801202A0 *)param_1)->unk70 == 0x2A) {
             func_8001C1E4((void *)((Unkstruct_801202A0 *)param_1)->unk20.p,
                           (s32)((Unkstruct_801202A0 *)param_1)->unk64->unk20.p);
-            guess_StartActorSequence(param_1, D_80182CA4);
+            guess_StartActorSequence(param_1, engData_8017EF34);
             *(s32 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 4) = 0x80000000;
             __asm__ volatile("");  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B t8_tus2) wall:expand-ret-entry-live
             ret = 0x16;
@@ -1209,7 +1209,7 @@ s32 func_8017FFD0(s32 param_1)
             goto STORE;
         }
         if (((Unkstruct_801202A0 *)param_1)->unk70 == 0x2C) {
-            guess_StartActorSequence(param_1, &D_80182CA4[0]);
+            guess_StartActorSequence(param_1, &engData_8017EF34[0]);
             ((Unkstruct_801202A0 *)param_1)->unk1C = 0x5A;
             ((Unkstruct_801202A0 *)param_1)->unkD8.val = ((s32 (*)(s32, s32))func_80143994)(param_1, 0x1800);
             ret = 0x1C;

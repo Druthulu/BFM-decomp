@@ -581,13 +581,13 @@ void func_8017DBA0(s32 param_1) {
 #include "../shared/ov/cls_001ead61eeb5.h"
 #undef SHARED_FN
 
-extern s32 D_801D0C78[];
+extern s32 engData_801A5878[];
 
 void func_8017DE00(void)
 {
     s32 i;
 
-    switch (D_801D0C5C) {
+    switch (engData_801A585C) {
     case 0:
         for (i = 0; i < 30; i++) {
             func_8013C0F8(D_801860D8[i]);
@@ -597,17 +597,17 @@ void func_8017DE00(void)
         D_801D0598 = 1;
         func_8013C0F8((s32)&D_801A3560);
         func_8017CD9C((s32)&D_801D0540);
-        D_801D0C5C = D_801D0C5C + 1;
+        engData_801A585C = engData_801A585C + 1;
         break;
 
     case 1:
         for (i = 0; i < 30; i++) {
             if (D_801861C8[i] != 0) {
-                func_8017CDF0((s32)D_801D0C78, D_801860D8[i], D_80186150[i]);
+                func_8017CDF0((s32)engData_801A5878, D_801860D8[i], D_80186150[i]);
             }
         }
         if (D_801D0598 != 0) {
-            func_8017CDF0((s32)D_801D0C78, (s32)&D_801A3560, (s32)&D_801D0540);
+            func_8017CDF0((s32)engData_801A5878, (s32)&D_801A3560, (s32)&D_801D0540);
         }
         break;
     }

@@ -573,14 +573,14 @@ void func_8017E1DC(s32 a0) {
 
 void func_8017E41C(void)
 {
-    switch (D_8019FF34) {
+    switch (engData_801A585C) {
     case 0:
         func_8013C0F8(&D_80196B4C);
         D_8019FE48 = 0;
-        D_8019FF34 = D_8019FF34 + 1;
+        engData_801A585C = engData_801A585C + 1;
         break;
     case 1:
-        func_8017CD9C(&D_8019FF50, &D_80196B4C, D_8019FE48, 0);
+        func_8017CD9C(&engData_801A5878, &D_80196B4C, D_8019FE48, 0);
         D_8019FE48 = D_8019FE48 + 0x14;
         break;
     }
@@ -1305,7 +1305,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 void func_8017FA38(void *a0) {
 
-    extern u8 D_80180554[];
+    extern u8 engData_8017EF34[];
     s32 res1, res2, arr_elem;
     void *ptr;
     u16 idx;
@@ -1337,7 +1337,7 @@ void func_8017FA38(void *a0) {
     if (res2 == 0) {
         guess_FreeActorDuringSpawn(a0);
     } else {
-        ((void (*)(s32, void *))guess_StartActorSequence)((s32)a0, D_80180554);
+        ((void (*)(s32, void *))guess_StartActorSequence)((s32)a0, engData_8017EF34);
         ((Unkstruct_80126B58 *)a0)->unk2.u = 1;
     }
 }

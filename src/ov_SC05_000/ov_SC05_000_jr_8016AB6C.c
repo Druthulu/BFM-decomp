@@ -192,11 +192,11 @@ lout:
         ((Unkstruct_8011D030 *)arg0)->unk8.i.hi.u = sp10.vy;
         ((Unkstruct_8011D030 *)arg0)->unkC.i.hi.u = sp10.vz;
         if (((Unkstruct_8011D030 *)arg0)->unk2C.val.s == 6) {
-            var_s3 = guess_SjisToGlyphCodes(D_801813B8, D_80199D60) + 3;
-            func_8001CE28(obj, D_80199D60);
+            var_s3 = guess_SjisToGlyphCodes(engData_80181D34, engData_801A4990) + 3;
+            func_8001CE28(obj, engData_801A4990);
         } else {
-            var_s3 = guess_SjisToGlyphCodes(D_801813C8, D_80199D88) + 9;
-            func_8001CE28(obj, D_80199D88);
+            var_s3 = guess_SjisToGlyphCodes(engData_80181D44, engData_801A49B8) + 9;
+            func_8001CE28(obj, engData_801A49B8);
         }
         obj->head.unk8.w.unkE.s = var_s3;
         obj->head.unk4.s |= 0x04000000;
@@ -1206,7 +1206,7 @@ extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv
 #include "../shared/ov/func_80170C44.h"
 
 void func_80170C74(void *a0) {
-    D_801817B4[((Unkstruct_80126B58 *)a0)->unk215.u]();
+    engData_80182130[((Unkstruct_80126B58 *)a0)->unk215.u]();
 }
 
 

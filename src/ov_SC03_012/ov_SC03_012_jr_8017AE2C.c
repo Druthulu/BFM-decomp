@@ -1150,7 +1150,7 @@ void func_8017D8CC(void *a0) {
         ((Unkstruct_801202A0 *)a0)->unk2 = cnt;
         break;
     }
-    guess_StartActorSequence(a0, &D_8017E474);
+    guess_StartActorSequence(a0, &engData_8017EF34);
 }
 
 

@@ -433,9 +433,9 @@ int func_8017DAF0(int param_1)
 
 void func_8017DB20(void) {
 
-    if (D_801B21FC == 0) {
+    if (engData_801A585C == 0) {
         func_8017DD80(&D_801AC714);
-        D_801B21FC = D_801B21FC + 1;
+        engData_801A585C = engData_801A585C + 1;
     }
 }
 

@@ -613,7 +613,7 @@ int func_80148AFC(void *a0) {
 
     switch (((Unkstruct_80126B58 *)p)->unkA9) {
     case 0x41:
-        return D_8018BF04[((Unkstruct_80126B58 *)p)->unkAA.u >> 12](a0, tmp) & 0xFF;
+        return engData_80180700[((Unkstruct_80126B58 *)p)->unkAA.u >> 12](a0, tmp) & 0xFF;
     case 0x53:
     case 0x73:
         if ((((Unkstruct_80126B58 *)p)->unkAE & 0xFF) == 0x80 && (((Unkstruct_80126B58 *)p)->unkAE >> 8) == 0x80) {
@@ -1801,19 +1801,19 @@ void func_801506A4(s32 arg0, s32 arg1) {
     switch (mode) {
     case 0x31:
         ((void(*)(int))guess_PlaySoundUnlessSkipped)(0x452);
-        ((void(*)(int, unsigned))func_8014ADA8)(((int)arg0), D_8018C06C[((Unkstruct_801202A0 *)arg1)->unk70]);
-        ((void(*)(int, int, unsigned))guess_SpawnSmallObjectType1DAbove)(((int)arg0), 3, D_8018C06C[((Unkstruct_801202A0 *)arg1)->unk70]);
+        ((void(*)(int, unsigned))func_8014ADA8)(((int)arg0), engData_80180868[((Unkstruct_801202A0 *)arg1)->unk70]);
+        ((void(*)(int, int, unsigned))guess_SpawnSmallObjectType1DAbove)(((int)arg0), 3, engData_80180868[((Unkstruct_801202A0 *)arg1)->unk70]);
         break;
     case 0x32:
         if ((*(unsigned short*)&aD80078EB4) != 0) {
             ((void(*)(int))guess_PlaySoundUnlessSkipped)(0x452);
-            ((void(*)(int, unsigned, int))func_8014BB24)(((int)arg0), D_8018C074[((Unkstruct_801202A0 *)arg1)->unk70], 1);
-            ((void(*)(int, int, unsigned))guess_SpawnSmallObjectType1DAbove)(((int)arg0), 2, D_8018C074[((Unkstruct_801202A0 *)arg1)->unk70]);
+            ((void(*)(int, unsigned, int))func_8014BB24)(((int)arg0), engData_80180870[((Unkstruct_801202A0 *)arg1)->unk70], 1);
+            ((void(*)(int, int, unsigned))guess_SpawnSmallObjectType1DAbove)(((int)arg0), 2, engData_80180870[((Unkstruct_801202A0 *)arg1)->unk70]);
         }
         break;
     case 0x33:
         ((void(*)(int))guess_PlaySoundUnlessSkipped)(0x452);
-        ((void (*)(int, unsigned))func_80150820)(((int)arg0), D_8018C07C[((Unkstruct_801202A0 *)arg1)->unk70]);
+        ((void (*)(int, unsigned))func_80150820)(((int)arg0), engData_80180878[((Unkstruct_801202A0 *)arg1)->unk70]);
         break;
     case 0xC5:
     case 0x27B:

@@ -1280,11 +1280,11 @@ void func_80180C18(void *a0) {
 #undef SHARED_FN
 
 void func_80180C98(void) {
-    if (D_801CE8BC == 0) {
+    if (engData_801A585C == 0) {
         if ((guess_TestGameFlag(0xBB) & 0xFF) != 0) {
             func_8013373C(0);
         }
-        D_801CE8BC += 1;
+        engData_801A585C += 1;
     }
 }
 

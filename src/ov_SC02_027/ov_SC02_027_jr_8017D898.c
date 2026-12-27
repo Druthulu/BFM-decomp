@@ -715,7 +715,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 /* $v0 at exit: addiu $v0, $zero, 0x1 at ov_SC02_027:0x8017FCC4 or addiu $v0, $v0, 0x1 at ov_SC02_027:0x8017FD54 or addiu $v0, $v0, -0x1 at ov_SC02_027:0x8017FE60 or andi $v0, $v0, 0xF at ov_SC02_027:0x8017FEB4; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x20, ov_SC02_027 objdump */
 s32 func_8017FCAC(void)
 {
-    switch (D_801DA9B4) {
+    switch (engData_801A585C) {
     case 0:
         D_801DA12C = 0;
         D_801DA110 = 1;
@@ -729,7 +729,7 @@ s32 func_8017FCAC(void)
             ((void (*)(s32, s32))func_8017FED4)(&(*(s32 *)D_801A9564), 0x36);
             D_801DA128 = 1;
         }
-        D_801DA9B4++;
+        engData_801A585C++;
         break;
     case 1:
         if (D_801DA128 == 0 && --D_801DA120 == 0) {
@@ -3310,7 +3310,7 @@ void func_80184D60(s32 a0) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern u8 D_8018B56C[];
+    extern u8 engData_8017EF34[];
     s32 t;
 
     if (guess_InitActorModel(a0, (s32)D_801AD2E0) != 0) {
@@ -3320,7 +3320,7 @@ void func_80184D60(s32 a0) {
         ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_801AD2C0;
         ((Unkstruct_801202A0 *)a0)->unkC4 = t | 0x2;
 
-        guess_StartActorSequence(a0, (s32)D_8018B56C);
+        guess_StartActorSequence(a0, (s32)engData_8017EF34);
 
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unk75 = 0;
@@ -3339,7 +3339,7 @@ void func_80184D60(s32 a0) {
 
 void func_80184E20(void *a0) {
 
-    extern u8 D_8018B56C[];
+    extern u8 engData_8017EF34[];
     if (guess_InitActorModel((s32)a0, (s32)D_801AD3A4) != 0) {
         void *a2 = CAST_SIGN(void *, (char *)a0, 0x20);
 
@@ -3349,7 +3349,7 @@ void func_80184E20(void *a0) {
         ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_801AD2C0;
         ((Unkstruct_801202A0 *)a0)->unkC4 |= 0x2;
 
-        guess_StartActorSequence((s32)a0, (s32)D_8018B56C);
+        guess_StartActorSequence((s32)a0, (s32)engData_8017EF34);
 
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unk75 = 0;
@@ -3484,9 +3484,9 @@ void func_801851A8(s32 a0) {
 
 void func_80185344(s32 a0) {
 
-    extern u8 D_8018B56C[];
+    extern u8 engData_8017EF34[];
     if (guess_InitActorModel(a0, (s32)D_801AD738) != 0) {
-        guess_StartActorSequence(a0, (s32)D_8018B56C);
+        guess_StartActorSequence(a0, (s32)engData_8017EF34);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unk75 = 0;
         ((Unkstruct_801202A0 *)a0)->unk10.i.hi.u = D_801AD76C[((Unkstruct_801202A0 *)a0)->unkFC.h * 4];
@@ -4745,11 +4745,11 @@ void func_801877E4(void *a0) {
  * func_80187400 in this TU (siblings share the field layout: +0x2 state,
  * +0x5C flags, +0xC2 substate, +0xFE/+0x100 velocity deltas, +0x10/+0x18
  * velocity, +0x1C frame counter, +0x20 -> sub-struct with +0x10/+0x12/+0x14).
- * TU-local convention for guess_StartActorSequence/D_8018B56C copied verbatim from
+ * TU-local convention for guess_StartActorSequence/engData_8017EF34 copied verbatim from
  * func_80184D60 / func_80184E20 in this same file (both a few hundred lines
  * above this function). */
 
-extern u8 D_8018B56C[];
+extern u8 engData_8017EF34[];
 
 void func_80187820(s32 a0)
 {
@@ -4771,7 +4771,7 @@ void func_80187820(s32 a0)
     ((Unkstruct_801202A0 *)a0)->unkC2 = 0;
     ((Unkstruct_801202A0 *)a0)->unk1C = 0;
 
-    guess_StartActorSequence(a0, (s32)D_8018B56C);
+    guess_StartActorSequence(a0, (s32)engData_8017EF34);
 
     if (((Unkstruct_801202A0 *)a0)->unkC3 == 0) {
         ((Unkstruct_801202A0 *)a0)->unkC3 = 1;

@@ -5,7 +5,7 @@ s32 func_80133AB0(s16 flag, s16 x, s16 y, s32 arg3)
     extern SVECTOR * engData_8017F19C;
     extern SVECTOR * engData_8017F198;
     extern SVECTOR * engData_8017F1A4;
-    extern s16 D_8018E6F4;
+    extern s16 engData_801A4454;
 
     Map_80133AB0 *map = (Map_80133AB0 *)arg3;
     SVECTOR *pA = engData_8017F19C;
@@ -67,7 +67,7 @@ s32 func_80133AB0(s16 flag, s16 x, s16 y, s32 arg3)
             return 1;
         }
         lst++;
-        if (D_8018E6F4 != 0) {
+        if (engData_801A4454 != 0) {
             engData_801A4458 = s0->f0.u;
             return 0;
         }

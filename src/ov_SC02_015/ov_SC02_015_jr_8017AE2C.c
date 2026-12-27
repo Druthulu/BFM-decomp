@@ -1086,9 +1086,9 @@ void func_8017DF44(void *a0) {
 }
 
 void func_8017DFF8(void) {
-    if (D_80190618 == 0) {
+    if (engData_801A5860 == 0) {
         guess_RequestSound(0x1F, 0);
-        D_80190618 = 1;
+        engData_801A5860 = 1;
     }
 }
 

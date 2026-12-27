@@ -946,7 +946,7 @@ extern int engData_801A45C8[];
 //   the base lui/addiu. (4) THE MOVE: each block's `addu $s1,$v0,$zero` = compute `base+off` into a
 //   $v0-PINNED temp `t`, then `item = t`. Two distinct hard regs ($v0 vs $s1) can't coalesce, forcing
 //   the exact `addiu $v0,$s2,off ; addu $s1,$v0` pair the target emits (plain `item=base+off` coalesces
-//   into one `addiu $s1` — 3 ins short). (5) store D_8018E8C0[i] via `extern int D_8018E8C0[]` (folds
+//   into one `addiu $s1` — 3 ins short). (5) store engData_801A4620[i] via `extern int engData_801A4620[]` (folds
 //   %lo, consistent with func_80162760). Coord = (s16)(-D_800AF7Bx / 2 + K) (negu; srl 31; addu; sra 1).
 
 #include "common.h"

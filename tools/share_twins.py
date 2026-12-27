@@ -351,15 +351,16 @@ def apply_edits(fl, edits, root, spell, landing=False):
     dirs = {fl.dirs[a]: a for a in fl.ovs if a not in fl.twin_of}
     for glob, rx, new in edits:
         n = files = 0
+        gone = r"\n" if landing and not new and rx[:1] == "^" and rx[-1:] == "$" else ""
         if "/" in glob:                              # one named file of every overlay (src/shared/): no neutral name in it
             p = root / glob
-            text, n = re.subn(rx, lambda _m: new, p.read_text(errors="surrogateescape"), flags=re.M)
+            text, n = re.subn(rx + gone, lambda _m: new, p.read_text(errors="surrogateescape"), flags=re.M)
             p.write_text(text, errors="surrogateescape")
             done.add(glob)
             files = 1
         for d, a in sorted(dirs.items()) if "/" not in glob else ():
             here = lambda t: NAME.sub(lambda m: spell(a, m.group(0)) if a in by.get(m.group(0), {}) else m.group(0), t)
-            pat = re.compile(here(rx) + (r"\n" if landing and not new and rx[:1] == "^" and rx[-1:] == "$" else ""), re.M)
+            pat = re.compile(here(rx) + gone, re.M)
             for p in sorted((root / d).glob(glob)):
                 text = p.read_text(errors="surrogateescape")
                 out, k = pat.subn(here(new).replace("\\n", "\n"), text)

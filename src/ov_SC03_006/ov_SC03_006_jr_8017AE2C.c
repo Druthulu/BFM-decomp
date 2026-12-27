@@ -2279,7 +2279,7 @@ void func_8017F220(int param_1) {
  *   - 3 args (arg0 = actor, arg1 = model = *(arg0+8), arg2 = arg0+0x10).
  *   - early-out `if (*(s32 *)arg0) return;` BEFORE the 3-call prologue.
  *   - Part[] lives INLINE at arg1 + 0x14 (not *(arg0+0xC)).
- *   - ONE light descriptor at D_801F7790 {s32 enable; u16 cx,cy,cz; pad;
+ *   - ONE light descriptor at engData_801A57C0 {s32 enable; u16 cx,cy,cz; pad;
  *     s32 range; ...; s32 ambient@+0x18}; defaults cx=cy=cz=0x6000,
  *     r=0x100, rlo=0x80, amb=0, col=0 when disabled.
  *   - per vertex: atten (x,z,y separable falloff) + amb, clamped to 0x80.
@@ -2440,7 +2440,7 @@ void func_8017F220(int param_1) {
                                       /* 0x34 */
 
 /* ---- the single light-volume descriptor ---------------------------------- */
-extern s32 D_801F7790;
+extern s32 engData_801A57C0;
 extern s32 D_801F779C;
 
 /* ---- the box-containment test for one vertex ----------------------------- */
@@ -2518,7 +2518,7 @@ void func_8017F510(s32 arg0, s32 arg1, s32 arg2)
     func_800547D8(arg2, &mtx);
     func_80052E38(&mtx);
 
-    if (D_801F7790) {
+    if (engData_801A57C0) {
         cx = D_801F7794;
         cy = D_801F7796;
         r = D_801F779C;
@@ -3723,12 +3723,12 @@ void func_801828B0(s32 a0) {
 
 s32 func_801829FC(void)
 {
-    if (D_801F782C == 2) {
+    if (engData_801A585C == 2) {
         if (D_801F76CC == 2) {
             return 1;
         }
     } else {
-        D_801F782C = 2;
+        engData_801A585C = 2;
         D_801F76CC = 0;
     }
     return 0;
@@ -3739,7 +3739,7 @@ s32 func_801829FC(void)
  *
  * The per-frame tick of the SC03_006 sequence: pushes the current camera triple
  * (guess_g_PlayerPosX/62/66) through func_8013B598, then runs a 3-state machine on
- * D_801F782C (0 = init, 1 = draw-only, 2 = animate+draw).
+ * engData_801A585C (0 = init, 1 = draw-only, 2 = animate+draw).
  *
  * ===== THE TWO LEVERS (each byte-measured with tools/match_one.py) =====
  *
@@ -3754,7 +3754,7 @@ s32 func_801829FC(void)
  *     out longhand as nested `if`s reproduces the tree exactly.  Cf. §222-2,
  *     which uses an EMPTY leading case to buy the median split at THREE nodes;
  *     at two nodes there is no case-label spelling that reaches this shape.
- *     (The OUTER switch on D_801F782C is a real 3-node switch — i == 3 takes
+ *     (The OUTER switch on engData_801A585C is a real 3-node switch — i == 3 takes
  *     stmt.c's `npp = &(*npp)->right` middle-split, root = 1, hence
  *     `beq $v1,$a0` first and the `.L80182AA8` right-subtree block.)
  *
@@ -3777,7 +3777,7 @@ s32 func_801829FC(void)
  *     func_8017F510 call; gcc cross-jumps them into the shared .L80182C44, so
  *     write both longhand and let the compiler merge (§88a/§162).
  *
- * Declarations follow the destination TU: D_801F782C/D_801F76CC as `s32`
+ * Declarations follow the destination TU: engData_801A585C/D_801F76CC as `s32`
  * (L7468-7469), D_801F76A8 as `u32` (L7491 — a differing file-scope decl would
  * conflict on splice), func_8017F498/func_8017F510 verbatim from L5833/L5847,
  * func_8013C9C4 from L1299, guess_g_PlayerPosX/62/66 as `u16` from L1782/L2722/L2734.
@@ -3800,17 +3800,17 @@ void func_80182A44(void) {
     sp10[2] = guess_g_PlayerPosZ;
     func_8013B598(0, sp10);
 
-    switch (D_801F782C) {
+    switch (engData_801A585C) {
     case 0:
         func_8013C0F8((s32)&D_801BA07C);
         func_8017F498((s32)&D_801F76D8);
-        D_801F782C = D_801F782C + 1;
+        engData_801A585C = engData_801A585C + 1;
         if ((guess_TestGameFlag(0x121) & 0xFF) != 0) {
-            D_801F782C = 3;
+            engData_801A585C = 3;
         }
         break;
     case 1:
-        func_8017F510((s32)&D_801F7848, (s32)&D_801BA07C, (s32)&D_801F76D8);
+        func_8017F510((s32)&engData_801A5878, (s32)&D_801BA07C, (s32)&D_801F76D8);
         break;
     case 2:
         if (D_801F76CC != 1) {
@@ -3844,7 +3844,7 @@ void func_80182A44(void) {
                 D_801F76CC = D_801F76CC + 1;
             }
         }
-        func_8017F510((s32)&D_801F7848, (s32)&D_801BA07C, (s32)&D_801F76D8);
+        func_8017F510((s32)&engData_801A5878, (s32)&D_801BA07C, (s32)&D_801F76D8);
         break;
     }
     func_8013CB84();
@@ -3890,8 +3890,8 @@ void func_80182D18(void *a0) {
  *                   L6479 / L6504 / L6529.  The draft's `(s32, s32)` form caused
  *                   the 7697-vs-6529 conflict.  Conformed here; the type
  *                   disagreement is pushed to a cast at the call site.
- *   D_8018C90C    : TU declares `extern u8 D_8018C90C[];` (block scope, L3467).
- *                   Conformed; `(s32)D_8018C90C` == `(s32)&D_8018C90C`.
+ *   engData_8017EF34    : TU declares `extern u8 engData_8017EF34[];` (block scope, L3467).
+ *                   Conformed; `(s32)engData_8017EF34` == `(s32)&engData_8017EF34`.
  *   func_801788B8 : verbatim from TU L2532 / L7756 (below the splice point).
  *   guess_InitActorModel, D_80190CAC, func_80182E4C, func_80182D54 : no other
  *                   declaration anywhere in the TU (func_80182E4C / func_80182D54
@@ -3905,12 +3905,12 @@ void func_80182D18(void *a0) {
 
 void func_80182D54(s32 a0) {
 
-    extern u8 D_8018C90C[];
+    extern u8 engData_8017EF34[];
     s32 s0 = a0;
     if (guess_InitActorModel(a0, (s32)&D_80190CAC)) {
         ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
         ((Unkstruct_801202A0 *)s0)->unk2 = 1;
-        ((void (*)(s32*, s32))guess_StartActorSequence)((s32 *)s0, (s32)D_8018C90C);
+        ((void (*)(s32*, s32))guess_StartActorSequence)((s32 *)s0, (s32)engData_8017EF34);
         func_801788B8(s0, (s32)func_80182E4C);
     }
 }
@@ -6453,7 +6453,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 void func_80186E10(void *a0) {
 
-    extern u8 D_8018C90C[];
+    extern u8 engData_8017EF34[];
     s32 res1, res2, arr_elem;
     void *ptr;
     u16 idx;
@@ -6485,7 +6485,7 @@ void func_80186E10(void *a0) {
     if (res2 == 0) {
         guess_FreeActorDuringSpawn(a0);
     } else {
-        guess_StartActorSequence((s32)a0, D_8018C90C);
+        guess_StartActorSequence((s32)a0, engData_8017EF34);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
     }
 }
@@ -6782,7 +6782,7 @@ void func_801875B4(s32 a0) {
 
 #include "common.h"
 
-extern u8 D_8018C90C[];
+extern u8 engData_8017EF34[];
 
 void func_80187628(s32 a0) {
     s32 s0;
@@ -6807,7 +6807,7 @@ void func_80187628(s32 a0) {
     ((Unkstruct_801202A0 *)s0)->unkC4 = v0 | 0x2;
 
     func_80143970(s0);
-    guess_StartActorSequence(s0, D_8018C90C);
+    guess_StartActorSequence(s0, engData_8017EF34);
     func_8018893C(s0);
     guess_ClearVelocityAndSetGravity(s0);
 }
@@ -7409,9 +7409,9 @@ void func_80188738(void)
 }
 
 void func_8018876C(s32 a0) {
-    extern u8 D_8018C90C[];
+    extern u8 engData_8017EF34[];
     ((Unkstruct_801202A0 *)a0)->unk2 = 1;
-    guess_StartActorSequence(a0, (void *)D_8018C90C);
+    guess_StartActorSequence(a0, (void *)engData_8017EF34);
     ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = 0xAA10;
     *(s16 *)(a0 + 0xEA) = 0;
 }

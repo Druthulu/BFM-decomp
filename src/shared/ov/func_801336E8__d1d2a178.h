@@ -2,9 +2,9 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_801336E8(void *a0, int a1, int a2) {
     if (a0 != 0) {
-        D_8018E6E8 = a0;
+        engData_801A4448 = a0;
         ((void (*)(void))guess_RelocateHeaderOffsets)();
     }
-    D_8018E6EC[0] = a1;
-    D_8018E6F0 = a2;
+    engData_801A444C[0] = a1;
+    engData_801A4450 = a2;
 }

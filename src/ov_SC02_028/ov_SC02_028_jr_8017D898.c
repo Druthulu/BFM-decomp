@@ -678,7 +678,7 @@ s32 func_8017FBDC(void) {
 extern s32 guess_TestGameFlag(s32 a0);
 
 void func_8017FD30(void) {
-    switch (D_801D35B4) {
+    switch (engData_801A585C) {
     case 0:
         D_801D30CC = 0;
         D_801D30B0 = 1;
@@ -694,7 +694,7 @@ void func_8017FD30(void) {
             func_8017FF68(D_801A4B6C, 0x36);
             D_801D30C8 = 1;
         }
-        D_801D35B4 = D_801D35B4 + 1;
+        engData_801A585C = engData_801A585C + 1;
         break;
 
     case 1:

@@ -405,12 +405,12 @@ s32 func_8017F2F8(void)
     s32 count;
     s32 off;
 
-    state = D_801A2454;
+    state = engData_801A585C;
     switch (state) {
     case 0:
         D_801A2368 = 1;
         D_801A236C = 0;
-        D_801A2454 = 1;
+        engData_801A585C = 1;
         break;
     case 1:
         count = D_801A2368 - 1;

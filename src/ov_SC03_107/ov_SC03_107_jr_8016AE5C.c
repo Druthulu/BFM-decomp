@@ -1179,7 +1179,7 @@ extern s32 guess_SjisToGlyphCodes(u8*, u8*);
 
 void func_80170C74(void *a0) {
 
-    D_801859D0[((Unkstruct_80170C74_2 *)a0)->unk215.u]();
+    engData_80182130[((Unkstruct_80170C74_2 *)a0)->unk215.u]();
 }
 
 

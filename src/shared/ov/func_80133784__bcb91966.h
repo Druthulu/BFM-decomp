@@ -3,7 +3,7 @@
 s32 func_80133784(s32 arg0, SVECTOR *arg1, SVECTOR *arg2) {
     extern SVECTOR * engData_8017F198;
     extern SVECTOR * engData_8017F19C;
-    extern s16 D_8018E6F4;
+    extern s16 engData_801A4454;
 
     s32 flags;
     s16 same;
@@ -23,7 +23,7 @@ s32 func_80133784(s32 arg0, SVECTOR *arg1, SVECTOR *arg2) {
     engData_8017F19C->vx = arg2->vx;
     engData_8017F19C->vz = arg2->vz;
     engData_801A4458 = 0;
-    D_8018E6F4 = 0;
+    engData_801A4454 = 0;
 
     if (mode == 0) {
         s16 dx = arg2->vx - arg1->vx;
@@ -53,7 +53,7 @@ s32 func_80133784(s32 arg0, SVECTOR *arg1, SVECTOR *arg2) {
     }
 
     while (1) {
-        r = func_80133AB0(mode, engData_8017F198->vx, engData_8017F198->vz, D_8018E6E8);
+        r = func_80133AB0(mode, engData_8017F198->vx, engData_8017F198->vz, engData_801A4448);
         if (r == 0) break;
         hits |= r;
         if (same) break;
@@ -66,7 +66,7 @@ s32 func_80133784(s32 arg0, SVECTOR *arg1, SVECTOR *arg2) {
         }
     }
 
-    if ((s16)hits != 0 || D_8018E6F4 != 0) {
+    if ((s16)hits != 0 || engData_801A4454 != 0) {
         s16 t = engData_8017F198->pad;
         if (t >= -0xBCB) {
             if (t < -0x578) {

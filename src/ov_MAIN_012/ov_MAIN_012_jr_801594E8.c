@@ -77,9 +77,9 @@ s32 func_801596F0(Dst *param_1) {
         func_8013CB20();
         func_8013C98C();
         func_8002850C(0x800, 0x800, 0x800);
-        guess_SetFlatLightOrDefault(0, &D_8018078C[0]);
-        guess_SetFlatLightOrDefault(1, &D_8018078C[1]);
-        guess_SetFlatLightOrDefault(2, &D_8018078C[2]);
+        guess_SetFlatLightOrDefault(0, &engData_80181014[0]);
+        guess_SetFlatLightOrDefault(1, &engData_80181014[1]);
+        guess_SetFlatLightOrDefault(2, &engData_80181014[2]);
         param_1->unk28 = 0xff;
         param_1->unk15 = param_1->unk15 + 1;
     }
@@ -106,7 +106,7 @@ s32 func_801596F0(Dst *param_1) {
 
 void func_80159968(Unkstruct_80126B58 *a0) {
 
-    D_80180A10[a0->unk4D]();
+    engData_80181298[a0->unk4D]();
 }
 
 

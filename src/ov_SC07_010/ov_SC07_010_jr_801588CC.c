@@ -137,9 +137,9 @@ s32 func_801596F0(s32 param_1) {
         func_8013CB20();
         func_8013C98C();
         func_8002850C(0x800, 0x800, 0x800);
-        guess_SetFlatLightOrDefault(0, &(*(u8 *)&D_801843CC));
-        guess_SetFlatLightOrDefault(1, &(*(u8 *)&D_801843CC) + 0x10);
-        guess_SetFlatLightOrDefault(2, &(*(u8 *)&D_801843CC) + 0x20);
+        guess_SetFlatLightOrDefault(0, &(*(u8 *)&engData_80181014));
+        guess_SetFlatLightOrDefault(1, &(*(u8 *)&engData_80181014) + 0x10);
+        guess_SetFlatLightOrDefault(2, &(*(u8 *)&engData_80181014) + 0x20);
         ((Unkstruct_801596F0_4 *)param_1)->unk28 = 0xff;
         ((Unkstruct_801596F0_4 *)param_1)->unk15 = ((Unkstruct_801596F0_4 *)param_1)->unk15 + 1;
     }
@@ -166,7 +166,7 @@ s32 func_801596F0(s32 param_1) {
 
 void func_80159968(void *a0) {
 
-    D_80184650[((Unkstruct_80159968_2 *)a0)->unk4D]();
+    engData_80181298[((Unkstruct_80159968_2 *)a0)->unk4D]();
 }
 
 

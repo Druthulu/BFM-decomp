@@ -6,7 +6,7 @@ void func_80141874(void) {
     func_801754A8();
     guess_g_MenuPadPressed = func_80014ED4(0);
     guess_g_MenuPadHeld[0] = func_80015018(0);
-    D_8017FEC4[guess_g_MenuStep]();
+    engData_80180008[guess_g_MenuStep]();
     func_80141C04();
     guess_g_MenuFrameCounter += 1;
 }

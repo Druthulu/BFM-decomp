@@ -1057,7 +1057,7 @@ void func_80183FC8(s32 param_1) {
     } else if (v1 == 1) {
         func_80181934();
         *(s16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x14) = -0x400;
-        D_801E8820 = 1000;
+        engData_801A58D8 = 1000;
         CAST_ALIAS(s16, param_1, 0xA) = -0x3F4;
         ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u = 0x3C98;
         ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u = 0;
@@ -1065,7 +1065,7 @@ void func_80183FC8(s32 param_1) {
     } else {
         func_80181B4C();
         *(s16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x14) = -0x400;
-        D_801E8820 = 1000;
+        engData_801A58D8 = 1000;
         CAST_ALIAS(s16, param_1, 0xA) = -0x573;
         ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u = 0x1C59;
         CAST_WIDTH(s16, param_1, 0xDC) = 0x10;
@@ -2319,7 +2319,7 @@ void func_80187118(s32 param_1) {
     }
     ((void (*)(s32, void *))guess_InitModelObject)(v0, a1);
     func_8001D0E8(((Unkstruct_801202A0 *)param_1)->unk20.p, 0x140, 0xF0);
-    ((void (*)(s32, void *))guess_StartActorSequence)(param_1, D_8018AF28);
+    ((void (*)(s32, void *))guess_StartActorSequence)(param_1, engData_8017EF34);
     func_8012B200((u8 *)param_1);
     ((Unkstruct_801202A0 *)param_1)->unk2 = CAST_SIGN(u16, param_1, 2) + 1;
 }
@@ -2580,7 +2580,7 @@ void func_80187988(s32 param_1) {
     }
     ((void (*)(s32, void *))guess_InitModelObject)(((Unkstruct_801202A0 *)param_1)->unk20.p, a1);
     func_8001D0E8(((Unkstruct_801202A0 *)param_1)->unk20.p, 0x140, 0xF0);
-    ((void (*)(s32, void *))guess_StartActorSequence)(param_1, D_8018AF28);
+    ((void (*)(s32, void *))guess_StartActorSequence)(param_1, engData_8017EF34);
     func_8012B21C((void *)param_1);
     r = rand();
     nudge = r << 4;

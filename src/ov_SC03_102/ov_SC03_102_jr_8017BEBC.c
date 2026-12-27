@@ -436,7 +436,7 @@ void func_8017BEBC(s32 arg0)
  *       (the untextured F3/F4 cases of the sibling).
  *     - screen Y clip is -0x6E..0x6F (not -0x78..0x79).
  *     - no `code&1 ? +0x200` OT bias.
- *     - THE ADDED WORK: 3 axis-aligned "light boxes" read out of D_801B9B00 /
+ *     - THE ADDED WORK: 3 axis-aligned "light boxes" read out of engData_801A57C0 /
  *       D_801B9B1C / D_801B9B38 ({s32 enable; u16 cx,cy,cz; s32 range}).  Per
  *       prim, each vertex is range-tested against all 3 boxes (OR-accumulated
  *       into 3 flags); then per vertex a 0..0x80 attenuation is computed per
@@ -523,7 +523,7 @@ void func_8017BEBC(s32 arg0)
  * light-descriptor symbols change):
  *   func_8017D960 @ ov_SC03_089, ov_SC03_104
  *   func_8017E778 @ ov_SC03_091 (D_801D25B8 / D_801D25D4 / D_801D25F0)
- *   func_8017CD9C @ ov_SC03_102 (D_801B9B00 / D_801B9B1C / D_801B9B38)
+ *   func_8017CD9C @ ov_SC03_102 (engData_801A57C0 / D_801B9B1C / D_801B9B38)
  * =========================================================================== */
 
 
@@ -544,7 +544,7 @@ void func_8017BEBC(s32 arg0)
                                       /* 0x34 */
 
 /* ---- the three light-volume descriptors ---------------------------------- */
-extern s32 D_801B9B00;
+extern s32 engData_801A57C0;
 extern s32 D_801B9B0C;
 
 /* ---- the box-containment test for one vertex against one light box ------- */
@@ -631,7 +631,7 @@ void func_8017CD9C(s32 arg0)
     r1 = 0;
     r0 = 0;
 
-    if (D_801B9B00) {
+    if (engData_801A57C0) {
         cx0 = D_801B9B04;
         cy0 = D_801B9B06;
         r0lo = D_801B9B0C - 0x80;
@@ -1156,13 +1156,13 @@ int func_801807C0(int param_1)
 
 void func_80180810(s32 arg)
 {
-    switch (D_801B9B9C) {
+    switch (engData_801A585C) {
     case 0:
         D_801B9960 = 1;
         D_801B9964 = 0;
         D_801B9968 = 1;
         D_801B996C = 0;
-        D_801B9B9C = 1;
+        engData_801A585C = 1;
         break;
     case 1:
         if (--D_801B9960 == 0) {
@@ -2084,7 +2084,7 @@ void func_80182690(s32 a0) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern u8 D_801864AC[];
+    extern u8 engData_8017EF34[];
     s32 t;
 
     if (guess_InitActorModel(a0, (s32)D_80197480) != 0) {
@@ -2094,7 +2094,7 @@ void func_80182690(s32 a0) {
         ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_80197460;
         ((Unkstruct_801202A0 *)a0)->unkC4 = t | 0x2;
 
-        guess_StartActorSequence(a0, (s32)D_801864AC);
+        guess_StartActorSequence(a0, (s32)engData_8017EF34);
 
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unk75 = 0;
@@ -2113,7 +2113,7 @@ void func_80182690(s32 a0) {
 
 void func_80182750(void *a0) {
 
-    extern u8 D_801864AC[];
+    extern u8 engData_8017EF34[];
     if (guess_InitActorModel((s32)a0, (s32)D_80197544) != 0) {
         void *a2 = CAST_SIGN(void *, (char *)a0, 0x20);
 
@@ -2123,7 +2123,7 @@ void func_80182750(void *a0) {
         ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_80197460;
         ((Unkstruct_801202A0 *)a0)->unkC4 |= 0x2;
 
-        guess_StartActorSequence((s32)a0, (s32)D_801864AC);
+        guess_StartActorSequence((s32)a0, (s32)engData_8017EF34);
 
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unk75 = 0;
@@ -2258,9 +2258,9 @@ void func_80182AD8(s32 a0) {
 
 void func_80182C74(s32 a0) {
 
-    extern u8 D_801864AC[];
+    extern u8 engData_8017EF34[];
     if (guess_InitActorModel(a0, (s32)D_801978D8) != 0) {
-        guess_StartActorSequence(a0, (s32)D_801864AC);
+        guess_StartActorSequence(a0, (s32)engData_8017EF34);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unk75 = 0;
         ((Unkstruct_801202A0 *)a0)->unk10.i.hi.u = D_8019790C[((Unkstruct_801202A0 *)a0)->unkFC.h * 4];

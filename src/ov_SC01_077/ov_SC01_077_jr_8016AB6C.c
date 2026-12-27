@@ -228,11 +228,11 @@ lout:
         ((Unkstruct_8011D030 *)arg0)->unk8.i.hi.u = sp10.vy;
         ((Unkstruct_8011D030 *)arg0)->unkC.i.hi.u = sp10.vz;
         if (((Unkstruct_8011D030 *)arg0)->unk2C.val.s == 6) {
-            var_s3 = guess_SjisToGlyphCodes(D_80189C48, D_801D9A38) + 3;
-            func_8001CE28(obj, D_801D9A38);
+            var_s3 = guess_SjisToGlyphCodes(engData_80181D34, engData_801A4990) + 3;
+            func_8001CE28(obj, engData_801A4990);
         } else {
-            var_s3 = guess_SjisToGlyphCodes(D_80189C58, D_801D9A60) + 9;
-            func_8001CE28(obj, D_801D9A60);
+            var_s3 = guess_SjisToGlyphCodes(engData_80181D44, engData_801A49B8) + 9;
+            func_8001CE28(obj, engData_801A49B8);
         }
         obj->head.unk8.w.unkE.s = var_s3;
         obj->head.unk4.s |= 0x04000000;
@@ -1346,7 +1346,7 @@ void func_80170B90(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80170C44.h"
 
 void func_80170C74(void *a0) {
-    D_8018A044[*(u8 *)((s32)a0 + 0x215)](a0);
+    engData_80182130[*(u8 *)((s32)a0 + 0x215)](a0);
 }
 
 #include "../shared/ov/func_80170CB0.h"

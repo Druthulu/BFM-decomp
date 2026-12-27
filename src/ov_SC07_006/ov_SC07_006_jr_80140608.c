@@ -329,7 +329,7 @@ void func_80141874(void) {
     func_801754A8();
     guess_g_MenuPadPressed = func_80014ED4(0);
     guess_g_MenuPadHeld = func_80015018(0);
-    slot = &D_8018B80C[guess_g_MenuStep];
+    slot = &engData_80180008[guess_g_MenuStep];
     fp = *slot;
     fp();
     func_80141C04();
@@ -451,7 +451,7 @@ void func_80141A60(void)
 void func_80141C0C(s32 param_1)
 {
 
-    guess_RequestSound(*(u16 *)(&D_8018B760 + (((param_1 << 16) >> 15) + (u32)guess_g_OpenMenuId) * 2), 0);
+    guess_RequestSound(*(u16 *)(&engData_8017FF5C + (((param_1 << 16) >> 15) + (u32)guess_g_OpenMenuId) * 2), 0);
 }
 
 

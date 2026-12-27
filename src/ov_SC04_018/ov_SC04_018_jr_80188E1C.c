@@ -2083,8 +2083,8 @@ void func_8018C5FC(void *a0) {
  *                   L6479 / L6504 / L6529.  The draft's `(s32, s32)` form caused
  *                   the 7697-vs-6529 conflict.  Conformed here; the type
  *                   disagreement is pushed to a cast at the call site.
- *   D_8018D540    : TU declares `extern u8 D_8018D540[];` (block scope, L3467).
- *                   Conformed; `(s32)D_8018D540` == `(s32)&D_8018D540`.
+ *   engData_8017EF34    : TU declares `extern u8 engData_8017EF34[];` (block scope, L3467).
+ *                   Conformed; `(s32)engData_8017EF34` == `(s32)&engData_8017EF34`.
  *   func_801788B8 : verbatim from TU L2532 / L7756 (below the splice point).
  *   guess_InitActorModel, D_801E39E0, func_8018C730, func_8018C638 : no other
  *                   declaration anywhere in the TU (func_8018C730 / func_8018C638
@@ -2096,14 +2096,14 @@ void func_8018C5FC(void *a0) {
  * giving a 6-instruction ADDRESSING/cse diff.  Moved above the call; both stores
  * now retire off $s0 and the sh lands in the jal delay slot, as in the target. */
 
-extern u8 D_8018D540[];
+extern u8 engData_8017EF34[];
 
 void func_8018C638(s32 a0) {
     s32 s0 = a0;
     if (guess_InitActorModel(a0, (s32)&D_801E39E0)) {
         CAST_WIDTH(u8, s0, 0xC0) = 1;
         ((Unkstruct_80126B58 *)s0)->unk2.u = 1;
-        guess_StartActorSequence((s32 *)s0, (s32)D_8018D540);
+        guess_StartActorSequence((s32 *)s0, (s32)engData_8017EF34);
         func_801788B8(s0, (s32)func_8018C730);
     }
 }

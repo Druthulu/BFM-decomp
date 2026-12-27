@@ -11,14 +11,14 @@ extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: con
 
 
 /* func_8013B598 (ov_SC01_077_o0, -O0): fills entry a0 of the 0x1C-stride table at
- * D_801C7E28 from a 3-halfword source record.
+ * engData_801A57C0 from a 3-halfword source record.
  *
  * -O0 CONSTANT-OFFSET FOLD (the quirk that stalled this -O0 cluster in Phase 19):
  * at -O0 gcc-2.7.2 folds a constant offset into the memory operand ONLY through a
  * COMPONENT_REF / a real ARRAY_REF on an array-typed DECL:
- *     D_801C7E28[a0].f4 = ...   ->  lui $at,%hi(sym); addu $at,$at,idx; sh %lo(sym+4)($at)
+ *     engData_801A57C0[a0].f4 = ...   ->  lui $at,%hi(sym); addu $at,$at,idx; sh %lo(sym+4)($at)
  * A CAST base defeats it (NOP_EXPR over the ADDR_EXPR), and so does pointer indexing:
- *     ((S *)D_801C7E28)[a0].f4  ->  lui;addiu;addu;sh 4(reg)      (+2 ins per store)
+ *     ((S *)engData_801A57C0)[a0].f4  ->  lui;addiu;addu;sh 4(reg)      (+2 ins per store)
  *     a1[1]                     ->  addiu $v1,$a0,2; lhu 0($v1)   (+1 ins per load)
  * So the table extern must carry the FULL struct type (not the pad-only canonical
  * E_3B7AC), and the source record must be read as ->field, not as a[i]. Casting the
@@ -27,19 +27,19 @@ extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: con
  * Both types are body-scoped (cookbook §100) and the extern is declared inside the body,
  * matching the established -O0 sibling pattern in src/ov_SC07_010/ov_SC07_010_o0.c
  * (func_8013B7AC: `extern E_3B7AC D_801A9420[];` in-body). NOTE FOR BANKING: the canonical
- * sig-layer decl `extern E_3B7AC D_801C7E28[];` (f0 + pad only) CANNOT be used here — it has
+ * sig-layer decl `extern E_3B7AC engData_801A57C0[];` (f0 + pad only) CANNOT be used here — it has
  * no f4/f6/f8/fC members. The in-body decl below must be the one that survives; do not also
- * emit a file-scope E_3B7AC decl for D_801C7E28 (conflicting types).
+ * emit a file-scope E_3B7AC decl for engData_801A57C0 (conflicting types).
  *
  * 66/66 instructions byte-identical (match_one --o0).
  */
 void func_8013B598(s32 a0, u16 *a1) {
 
-    D_801C7E28[a0].f0 = 1;
-    D_801C7E28[a0].unk4 = ((Vec3s *)a1)->x;
-    D_801C7E28[a0].unk6 = ((Vec3s *)a1)->y;
-    D_801C7E28[a0].unk8 = ((Vec3s *)a1)->z;
-    D_801C7E28[a0].unkC = 0x100;
+    engData_801A57C0[a0].f0 = 1;
+    engData_801A57C0[a0].unk4 = ((Vec3s *)a1)->x;
+    engData_801A57C0[a0].unk6 = ((Vec3s *)a1)->y;
+    engData_801A57C0[a0].unk8 = ((Vec3s *)a1)->z;
+    engData_801A57C0[a0].unkC = 0x100;
 }
 
 
@@ -48,102 +48,102 @@ void func_8013B598(s32 a0, u16 *a1) {
 void func_8013B6A0(s32 idx, u16 *src, s32 val)
 {
 
-    D_801C7E28[idx].f0 = 1;
-    D_801C7E28[idx].unk4 = ((Vec3s *)src)->x;
-    D_801C7E28[idx].unk6 = ((Vec3s *)src)->y;
-    D_801C7E28[idx].unk8 = ((Vec3s *)src)->z;
-    D_801C7E28[idx].unkC = val;
+    engData_801A57C0[idx].f0 = 1;
+    engData_801A57C0[idx].unk4 = ((Vec3s *)src)->x;
+    engData_801A57C0[idx].unk6 = ((Vec3s *)src)->y;
+    engData_801A57C0[idx].unk8 = ((Vec3s *)src)->z;
+    engData_801A57C0[idx].unkC = val;
 }
 
 
    /* sizeof 0x1C stride */
 void func_8013B7AC(int a0) {
- D_801C7E28[a0].f0 = 0; }
+ engData_801A57C0[a0].f0 = 0; }
 
 
 
 
 void func_8013B7F4(s32 a0, s32 a1) {
 
-    func_8013B83C(a0, a1, D_801C7F44);
+    func_8013B83C(a0, a1, engData_801A58DC);
 }
 
 void func_8013B83C(Unkstruct_8017FA5C_2 *a0, s32 a1, s32 a2) {
                        /* sizeof 0x1C */
     s32 i;
 
-    D_801C7EE0 = 0;
-    D_801C7ED0 = 0;
-    D_801C7ECC = 0;
-    D_801C7EC8 = 0;
-    GsInitCoordinate2(0, &D_801C7EF0);
+    engData_801A5878 = 0;
+    engData_801A5864 = 0;
+    engData_801A5860 = 0;
+    engData_801A585C = 0;
+    GsInitCoordinate2(0, &engData_801A5888);
     if (a0 == 0) {
         return;
     }
-    D_801C7F40 = a2 + 500;
-    D_801C7F44 = a2;
+    engData_801A58D8 = a2 + 500;
+    engData_801A58DC = a2;
     for (i = 0; i < 4; i++) {
-        D_801C7E28[i].f0 = 0;
-        D_801C7E28[i].unk4 = D_801C7E28[i].unk6 = D_801C7E28[i].unk8 = 0x6000;
-        D_801C7E28[i].unkC = 0x100;
-        D_801C7E28[i].unk18 = 0;
+        engData_801A57C0[i].f0 = 0;
+        engData_801A57C0[i].unk4 = engData_801A57C0[i].unk6 = engData_801A57C0[i].unk8 = 0x6000;
+        engData_801A57C0[i].unkC = 0x100;
+        engData_801A57C0[i].unk18 = 0;
     }
     switch (a0->unk0) {
     case 0x42:
         if (D_800B9A0E == 0) {
-            func_8013BD74(&D_801C7EE0, a0);
+            func_8013BD74(&engData_801A5878, a0);
         } else {
-            func_8013BD74(&D_801C7EE0, a1);
+            func_8013BD74(&engData_801A5878, a1);
         }
-        D_801C7F48 = 0;
+        engData_801A58E0 = 0;
         break;
     case 0x43:
-        guess_InitPacketModel(&D_801C7EE0, a0);
-        D_801C7F48 = 1;
+        guess_InitPacketModel(&engData_801A5878, a0);
+        engData_801A58E0 = 1;
         break;
     case 0x44:
-        guess_InitPacketModel(&D_801C7EE0, a0);
-        D_801C7F48 = 2;
+        guess_InitPacketModel(&engData_801A5878, a0);
+        engData_801A58E0 = 2;
         break;
     case 0x45:
-        guess_InitPacketModel(&D_801C7EE0, a0);
-        D_801C7F48 = 3;
+        guess_InitPacketModel(&engData_801A5878, a0);
+        engData_801A58E0 = 3;
         break;
     case 0x46:
-        guess_InitPacketModel(&D_801C7EE0, a0);
-        D_801C7F48 = 4;
+        guess_InitPacketModel(&engData_801A5878, a0);
+        engData_801A58E0 = 4;
         break;
     case 0x47:
-        guess_InitPacketModel(&D_801C7EE0, a0);
-        D_801C7F48 = 5;
+        guess_InitPacketModel(&engData_801A5878, a0);
+        engData_801A58E0 = 5;
         break;
     case 0x48:
-        guess_InitPacketModel(&D_801C7EE0, a0);
-        D_801C7F48 = 6;
+        guess_InitPacketModel(&engData_801A5878, a0);
+        engData_801A58E0 = 6;
         break;
     case 0x49:
-        guess_InitPacketModel(&D_801C7EE0, a0);
-        D_801C7F48 = 9;
+        guess_InitPacketModel(&engData_801A5878, a0);
+        engData_801A58E0 = 9;
         break;
     case 0x4A:
-        guess_InitPacketModel(&D_801C7EE0, a0);
-        D_801C7F48 = 0xC;
+        guess_InitPacketModel(&engData_801A5878, a0);
+        engData_801A58E0 = 0xC;
         break;
     case 0x4B:
-        guess_InitPacketModel(&D_801C7EE0, a0);
-        D_801C7F48 = 0xD;
+        guess_InitPacketModel(&engData_801A5878, a0);
+        engData_801A58E0 = 0xD;
         break;
     case 0x4C:
-        guess_InitPacketModel(&D_801C7EE0, a0);
-        D_801C7F48 = 0xE;
+        guess_InitPacketModel(&engData_801A5878, a0);
+        engData_801A58E0 = 0xE;
         break;
     case 0x4D:
-        guess_InitPacketModel(&D_801C7EE0, a0);
-        D_801C7F48 = 0xF;
+        guess_InitPacketModel(&engData_801A5878, a0);
+        engData_801A58E0 = 0xF;
         break;
     case 0x4E:
-        guess_InitPacketModel(&D_801C7EE0, a0);
-        D_801C7F48 = 0x10;
+        guess_InitPacketModel(&engData_801A5878, a0);
+        engData_801A58E0 = 0x10;
         break;
     }
 }
@@ -161,7 +161,7 @@ void func_8013B83C(Unkstruct_8017FA5C_2 *a0, s32 a1, s32 a2) {
 
 void func_8013BD34(s32 a0) {
 
-    func_8013BD74(&D_801C7EE0, a0);
+    func_8013BD74(&engData_801A5878, a0);
 }
 
 
@@ -241,13 +241,13 @@ void func_8013BD74(Unkstruct_8017FA5C *a0, Unkstruct_8017FA5C_2 *a1) {
 
 void func_8013C938(void) {
 
-    D_801C7EE0 = 1;
+    engData_801A5878 = 1;
 }
 
 
 
 void func_8013C964(void) {
 
-    D_801C7EE0 = 0;
+    engData_801A5878 = 0;
 }
 

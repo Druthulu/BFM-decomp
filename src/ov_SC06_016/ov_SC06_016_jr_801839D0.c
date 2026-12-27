@@ -76,7 +76,7 @@ void func_80183BBC(void *a0) {
     D_8019A5DC[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern u8 D_801851C4[];
+extern u8 engData_8017EF34[];
 
 void func_80183BF8(a0)
 void *a0;
@@ -84,7 +84,7 @@ void *a0;
     if (guess_InitActorModel((s32)a0, (s32)&D_8019A4F0) != 0) {
         ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
         ((Unkstruct_801202A0 *)a0)->extE.kSC06_013_8017E534.unkAE = -1;
-        guess_StartActorSequence((s32 *)a0, (s32)D_801851C4);
+        guess_StartActorSequence((s32 *)a0, (s32)engData_8017EF34);
         ((Unkstruct_801202A0 *)a0)->unk2 = CAST_SIGN(u16, (s32)a0, 0x2) + 1;
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk2C.u |= 0x10;
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk18.w.unk18.u = 0xE00;
@@ -95,7 +95,7 @@ void *a0;
     }
 }
 
-extern u8 D_801851C4[];
+extern u8 engData_8017EF34[];
 
 void func_80183CA0(arg0)
 s32 arg0;
@@ -105,7 +105,7 @@ s32 arg0;
 
     if (guess_InitActorModel(s0, (s32)D_8019A5A8) != 0) {
         ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
-        guess_StartActorSequence((s32 *)s0, (s32)D_801851C4);
+        guess_StartActorSequence((s32 *)s0, (s32)engData_8017EF34);
         ((Unkstruct_801202A0 *)s0)->unk2 = CAST_SIGN(u16, s0, 2) + 1;
         ((Unkstruct_8001C9D0 *)*(s32 *)(s0 + 0x20))->head.unk2C.u = ((Unkstruct_8001C9D0 *)*(s32 *)(s0 + 0x20))->head.unk2C.u | 0x10;
         ((Unkstruct_8001C9D0 *)*(s32 *)(s0 + 0x20))->head.unk18.w.unk18.u = 0xAAA;

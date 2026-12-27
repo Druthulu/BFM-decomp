@@ -11,14 +11,14 @@ extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: con
 
 
 /* func_8013B598 (ov_SC01_077_o0, -O0): fills entry a0 of the 0x1C-stride table at
- * D_8018FA00 from a 3-halfword source record.
+ * engData_801A57C0 from a 3-halfword source record.
  *
  * -O0 CONSTANT-OFFSET FOLD (the quirk that stalled this -O0 cluster in Phase 19):
  * at -O0 gcc-2.7.2 folds a constant offset into the memory operand ONLY through a
  * COMPONENT_REF / a real ARRAY_REF on an array-typed DECL:
- *     D_8018FA00[a0].f4 = ...   ->  lui $at,%hi(sym); addu $at,$at,idx; sh %lo(sym+4)($at)
+ *     engData_801A57C0[a0].f4 = ...   ->  lui $at,%hi(sym); addu $at,$at,idx; sh %lo(sym+4)($at)
  * A CAST base defeats it (NOP_EXPR over the ADDR_EXPR), and so does pointer indexing:
- *     ((S *)D_8018FA00)[a0].f4  ->  lui;addiu;addu;sh 4(reg)      (+2 ins per store)
+ *     ((S *)engData_801A57C0)[a0].f4  ->  lui;addiu;addu;sh 4(reg)      (+2 ins per store)
  *     a1[1]                     ->  addiu $v1,$a0,2; lhu 0($v1)   (+1 ins per load)
  * So the table extern must carry the FULL struct type (not the pad-only canonical
  * E_3B7AC), and the source record must be read as ->field, not as a[i]. Casting the
@@ -27,9 +27,9 @@ extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: con
  * Both types are body-scoped (cookbook §100) and the extern is declared inside the body,
  * matching the established -O0 sibling pattern in src/ov_SC07_010/ov_SC07_010_o0.c
  * (func_8013B7AC: `extern E_3B7AC D_801A9420[];` in-body). NOTE FOR BANKING: the canonical
- * sig-layer decl `extern E_3B7AC D_8018FA00[];` (f0 + pad only) CANNOT be used here — it has
+ * sig-layer decl `extern E_3B7AC engData_801A57C0[];` (f0 + pad only) CANNOT be used here — it has
  * no f4/f6/f8/fC members. The in-body decl below must be the one that survives; do not also
- * emit a file-scope E_3B7AC decl for D_8018FA00 (conflicting types).
+ * emit a file-scope E_3B7AC decl for engData_801A57C0 (conflicting types).
  *
  * 66/66 instructions byte-identical (match_one --o0).
  */

@@ -1805,13 +1805,13 @@ void func_80185720(void *a0) {
 
 void func_8018575C(s32 a0) {
 
-    extern u8 D_80186204[];
+    extern u8 engData_8017EF34[];
 
     s32 s0 = a0;
 
     if (guess_InitActorModel(a0, (s32)&D_801C5E34) != 0) {
         ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
-        guess_StartActorSequence(s0, (s32)D_80186204);
+        guess_StartActorSequence(s0, (s32)engData_8017EF34);
         ((Unkstruct_801202A0 *)s0)->unk75 = 0;
         guess_ClearVelocityAndSetGravity((void *)s0);
         if (((Unkstruct_801202A0 *)s0)->unk70 == 0) {

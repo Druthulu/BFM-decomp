@@ -3045,7 +3045,7 @@ void func_801831FC(s32 param_1)
         }
         guess_InitModelObject(o, (s32)&D_80197DCC);
         func_8001D0E8(((Unkstruct_801202A0 *)param_1)->unk20.p, 0x7FFF, 0x7FFF);
-        guess_StartActorSequence(param_1, &D_80186B14);
+        guess_StartActorSequence(param_1, &engData_8017EF34);
         ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk2C.u |= 0xA0;
         *(s32 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x80) =
             (s32)&D_8019F0F0[((Unkstruct_801202A0 *)param_1)->unkFC.h * 0x38];

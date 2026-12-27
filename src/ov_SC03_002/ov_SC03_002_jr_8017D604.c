@@ -550,12 +550,12 @@ void func_8017EA28(void *a0) {
 void func_8017EAE8(void) {
     s32 temp = guess_GetStoryProgress();
 
-    switch (D_801CBAC4) {
+    switch (engData_801A585C) {
     case 0:
         if ((u32)(temp - 0x85) < 2U) {
             func_800D06CC();
         }
-        D_801CBAC4++;
+        engData_801A585C++;
         break;
     case 1:
         func_8013CB84();

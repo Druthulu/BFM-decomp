@@ -46,7 +46,7 @@ void func_80176734(s32 param_1)
     /* ---- block B: 0x48 animation already running ---- */
     if (flag->unk48 != 0) {
         p = st->unk28[(s16)pv];
-        p->uv.t.v0 = D_80182A34[flag->unk48];
+        p->uv.t.v0 = engData_801823C4[flag->unk48];
         if (flag->unk48 < 4) {
             flag->unk48 = flag->unk48 + 1;
         } else {
@@ -54,11 +54,11 @@ void func_80176734(s32 param_1)
             s32 arg;
             p = st->unk28[(s16)pv];
             if (c & 0x80) {
-                p[1].uv.tile.w = D_80182994;
+                p[1].uv.tile.w = engData_80182324;
                 arg = (s32)&D_800D45D4;
             } else if (c != 0) {
-                p[1].uv.tile.w = D_80182986[c];
-                arg = D_80182A40[cach->unk48];
+                p[1].uv.tile.w = engData_80182316[c];
+                arg = engData_801823D0[cach->unk48];
             } else {
                 goto Lskip;
             }
@@ -84,7 +84,7 @@ void func_80176734(s32 param_1)
         p = st->unk28[(s16)pv];
         k = flag->unk48;
         flag->unk48 = k + 1;
-        p->uv.t.v0 = D_80182A34[k];
+        p->uv.t.v0 = engData_801823C4[k];
     }
 
     /* ---- block D: field 0x2E (equality-first: the ne-arm must be out of line) ---- */
@@ -98,7 +98,7 @@ void func_80176734(s32 param_1)
     {
         Sp_80175DA8 *pp = st->unk28[(s16)pv];
         s32 t = (s32)(cach->unk2C.v0.tiredness_raw.i.hi << 16);
-        if (t != 0) pp[3].uv.t.v0 = D_80182A28[t >> 20];
+        if (t != 0) pp[3].uv.t.v0 = engData_801823B8[t >> 20];
         else        pp[3].uv.t.v0 = 0xA0;
     }
 L9C0:

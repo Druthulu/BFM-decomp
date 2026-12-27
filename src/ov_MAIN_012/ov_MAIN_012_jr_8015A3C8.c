@@ -2783,35 +2783,35 @@ s32 func_80162438(s32 _unused0) {
     uVar2 = func_800291DC(0x12);
     if ((uVar2 & 0x8000) != 0) {
         if (guess_g_TargetTimeLabel1 == 0) {
-            D_801842F8[0] = (s32)(base + 0x65A8);
+            engData_801A4620[0] = (s32)(base + 0x65A8);
             item = base + 0x65A8;
-            guess_SjisToGlyphCodes(D_80180EEC, D_80184304);
-            func_8001CE28(item, D_80184304);
+            guess_SjisToGlyphCodes(engData_80181774, engData_801A462C);
+            func_8001CE28(item, engData_801A462C);
             D_800B5C04 = 1;
             D_800B5BFF = 1;
             guess_g_TargetTimeLabel1X = -guess_g_ScreenWidth / 2 + 0xD0;
             guess_g_TargetTimeLabel1Y = -guess_g_ScreenHeight / 2 + 0x28;
         }
         if (guess_g_TargetTimeLabel2 == 0) {
-            D_801842F8[1] = (s32)(base + 0x65E0);
+            engData_801A4620[1] = (s32)(base + 0x65E0);
             item = base + 0x65E0;
-            guess_SjisToGlyphCodes(((u8 *)&D_80180F04), D_8018432C);
-            func_8001CE28(item, D_8018432C);
+            guess_SjisToGlyphCodes(((u8 *)&engData_8018178C), engData_801A4654);
+            func_8001CE28(item, engData_801A4654);
             D_800B5C3C = 1;
             D_800B5C37 = 1;
             guess_g_TargetTimeLabel2X = -guess_g_ScreenWidth / 2 + 0xD0;
             guess_g_TargetTimeLabel2Y = -guess_g_ScreenHeight / 2 + 0x30;
         }
         if (guess_g_TargetTimeDigits == 0) {
-            D_801842F8[2] = (s32)(base + 0x6618);
+            engData_801A4620[2] = (s32)(base + 0x6618);
             item = base + 0x6618;
-            func_800242D0((s16)guess_GetTimeUntilGameVar12(), D_80184348, 0x84);
-            func_8001CE68(item, D_80184348);
+            func_800242D0((s16)guess_GetTimeUntilGameVar12(), engData_801A4670, 0x84);
+            func_8001CE68(item, engData_801A4670);
             D_800B5C74 = 1;
             guess_g_TargetTimeDigitsX = -guess_g_ScreenWidth / 2 + 0xD0;
             guess_g_TargetTimeDigitsY = -guess_g_ScreenHeight / 2 + 0x10;
         }
-        func_800242D0((s16)guess_GetTimeUntilGameVar12(), D_80184348, 0x84);
+        func_800242D0((s16)guess_GetTimeUntilGameVar12(), engData_801A4670, 0x84);
         if ((uVar2 & 0x7FFF) == (s32)(aClockMinute_s)) {
             func_80162760();
         }
@@ -2837,7 +2837,7 @@ void func_80162760(void)
 
     func_800291C8(18, 0);
     i = 0;
-    p = D_801842F8;
+    p = engData_801A4620;
     do {
         int v = *p;
         ((void (*)(int, int))guess_ZeroMemory)(v, 0x38);

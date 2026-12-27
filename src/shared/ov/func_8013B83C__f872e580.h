@@ -2,19 +2,19 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8013B83C(Unkstruct_8017FA5C_2 *a0, s32 a1, s32 a2) {
                        /* sizeof 0x1C */
-    extern E_3B7AC_8013B7AC D_801DAA08_e[] __asm__("D_8018FA00");
+    extern E_3B7AC_8013B7AC D_801DAA08_e[] __asm__("engData_801A57C0");
     s32 i;
 
-    D_8018FAB8 = 0;
-    D_8018FAA4 = 0;
-    D_8018FAA0 = 0;
-    D_8018FA9C = 0;
-    GsInitCoordinate2(0, &D_8018FAC8);
+    engData_801A5878 = 0;
+    engData_801A5864 = 0;
+    engData_801A5860 = 0;
+    engData_801A585C = 0;
+    GsInitCoordinate2(0, &engData_801A5888);
     if (a0 == 0) {
         return;
     }
-    D_8018FB18 = a2 + 500;
-    D_8018FB1C = a2;
+    engData_801A58D8 = a2 + 500;
+    engData_801A58DC = a2;
     for (i = 0; i < 4; i++) {
         D_801DAA08_e[i].f0 = 0;
         D_801DAA08_e[i].unk4 = D_801DAA08_e[i].unk6 = D_801DAA08_e[i].unk8 = 0x6000;
@@ -24,59 +24,59 @@ void func_8013B83C(Unkstruct_8017FA5C_2 *a0, s32 a1, s32 a2) {
     switch (a0->unk0) {
     case 0x42:
         if (D_800B9A0E == 0) {
-            func_8013BD74(&D_8018FAB8, a0);
+            func_8013BD74(&engData_801A5878, a0);
         } else {
-            func_8013BD74(&D_8018FAB8, a1);
+            func_8013BD74(&engData_801A5878, a1);
         }
-        D_8018FB20 = 0;
+        engData_801A58E0 = 0;
         break;
     case 0x43:
-        guess_InitPacketModel(&D_8018FAB8, a0);
-        D_8018FB20 = 1;
+        guess_InitPacketModel(&engData_801A5878, a0);
+        engData_801A58E0 = 1;
         break;
     case 0x44:
-        guess_InitPacketModel(&D_8018FAB8, a0);
-        D_8018FB20 = 2;
+        guess_InitPacketModel(&engData_801A5878, a0);
+        engData_801A58E0 = 2;
         break;
     case 0x45:
-        guess_InitPacketModel(&D_8018FAB8, a0);
-        D_8018FB20 = 3;
+        guess_InitPacketModel(&engData_801A5878, a0);
+        engData_801A58E0 = 3;
         break;
     case 0x46:
-        guess_InitPacketModel(&D_8018FAB8, a0);
-        D_8018FB20 = 4;
+        guess_InitPacketModel(&engData_801A5878, a0);
+        engData_801A58E0 = 4;
         break;
     case 0x47:
-        guess_InitPacketModel(&D_8018FAB8, a0);
-        D_8018FB20 = 5;
+        guess_InitPacketModel(&engData_801A5878, a0);
+        engData_801A58E0 = 5;
         break;
     case 0x48:
-        guess_InitPacketModel(&D_8018FAB8, a0);
-        D_8018FB20 = 6;
+        guess_InitPacketModel(&engData_801A5878, a0);
+        engData_801A58E0 = 6;
         break;
     case 0x49:
-        guess_InitPacketModel(&D_8018FAB8, a0);
-        D_8018FB20 = 9;
+        guess_InitPacketModel(&engData_801A5878, a0);
+        engData_801A58E0 = 9;
         break;
     case 0x4A:
-        guess_InitPacketModel(&D_8018FAB8, a0);
-        D_8018FB20 = 0xC;
+        guess_InitPacketModel(&engData_801A5878, a0);
+        engData_801A58E0 = 0xC;
         break;
     case 0x4B:
-        guess_InitPacketModel(&D_8018FAB8, a0);
-        D_8018FB20 = 0xD;
+        guess_InitPacketModel(&engData_801A5878, a0);
+        engData_801A58E0 = 0xD;
         break;
     case 0x4C:
-        guess_InitPacketModel(&D_8018FAB8, a0);
-        D_8018FB20 = 0xE;
+        guess_InitPacketModel(&engData_801A5878, a0);
+        engData_801A58E0 = 0xE;
         break;
     case 0x4D:
-        guess_InitPacketModel(&D_8018FAB8, a0);
-        D_8018FB20 = 0xF;
+        guess_InitPacketModel(&engData_801A5878, a0);
+        engData_801A58E0 = 0xF;
         break;
     case 0x4E:
-        guess_InitPacketModel(&D_8018FAB8, a0);
-        D_8018FB20 = 0x10;
+        guess_InitPacketModel(&engData_801A5878, a0);
+        engData_801A58E0 = 0x10;
         break;
     }
 }

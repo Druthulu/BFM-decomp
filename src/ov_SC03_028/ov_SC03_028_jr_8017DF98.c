@@ -2687,7 +2687,7 @@ void func_801838B0(s32 a0)
     s16 buf2[4];
 
     ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
-    guess_StartActorSequence(s0, &D_8018BD04);
+    guess_StartActorSequence(s0, &engData_8017EF34);
 
     v0 = rand();
     i = 0;

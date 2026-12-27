@@ -2085,7 +2085,7 @@ void func_8017F694(void *arg0) {
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern M2C_UNK D_80186E48;
+extern M2C_UNK engData_8017EF34;
 
 void func_8017F714_impl(int param_1) __asm__("func_8017F714");
 
@@ -2093,7 +2093,7 @@ void func_8017F714_impl(int param_1)
 {
     int iVar1;
 
-    guess_StartActorSequence(param_1, &D_80186E48);
+    guess_StartActorSequence(param_1, &engData_8017EF34);
     CAST_NONSTRUCT(short, param_1, 2) = 2;
     CAST_NONSTRUCT(short, param_1, 0x34) = 0;
     guess_ClearVelocityAndSetGravity(param_1);
@@ -2402,7 +2402,7 @@ void func_8018031C(int param_1)
 // @class: other
 // @unstuck(P36): none — MATCH expected; simple if/else, no call-crossing locals beyond param in $s0
 
-extern M2C_UNK D_80186E48;
+extern M2C_UNK engData_8017EF34;
 
 void func_801803B0(int param_1)
 {
@@ -2421,7 +2421,7 @@ void func_801803B0(int param_1)
         ((Unkstruct_801202A0 *)param_1)->unk1C = 0x80;
         *(unsigned short *)(param_1 + 0x5c) = *(unsigned short *)(param_1 + 0x5c) | 0xD010;
         ((void (*)(int))func_8012B200)(param_1);
-        guess_StartActorSequence(param_1, ((unsigned char *)&D_80186E48));
+        guess_StartActorSequence(param_1, ((unsigned char *)&engData_8017EF34));
         ((Unkstruct_801202A0 *)param_1)->unk2 = 1;
         ((Unkstruct_801202A0 *)param_1)->unk84 = 0x10;
         CAST_WIDTH(short, param_1, 0xDC) = CAST_SIGN(short, param_1, 6);
@@ -2473,7 +2473,7 @@ void func_8018047C(int param_1)
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (70 ins). Twin of matched func_801807B8 + 0x70==4 branching. Two §17 levers: (1) memory barrier between the 0x5c store and the *(p+0x20+0x10)=0 store stops gcc folding the if/else 0xc800 into the bne delay slot and keeps the merged value in $v0 (the missing-instruction class); (2) pin uVar3 (the D_8018A8x symbol selected by the branch, OR'd with 0x40000000 for the 0x58 store) to $v0 so the OR is `or $v0,$v0($v0=sym),$v1(const)` — natural alloc put the symbol in $v1.
 
-extern M2C_UNK D_80186E48;
+extern M2C_UNK engData_8017EF34;
 
 void func_80180590(int param_1)
 {
@@ -2499,7 +2499,7 @@ void func_80180590(int param_1)
         }
         ((Unkstruct_801202A0 *)param_1)->unk78 = (int)&D_8018A8C4;
         ((Unkstruct_801202A0 *)param_1)->unk75 = 4;
-        guess_StartActorSequence(param_1, &D_80186E48);
+        guess_StartActorSequence(param_1, &engData_8017EF34);
         ((Unkstruct_801202A0 *)param_1)->unk2 = 1;
         if (CAST_WIDTH(char, param_1, 0x70) == 4) {
             *(unsigned short *)(param_1 + 0x5c) |= 0x8000;
@@ -2552,7 +2552,7 @@ void func_801806D8(int param_1) {
 // @class: other
 // @unstuck(P36): none — straight if/else mirroring Ghidra-C; expect MATCH
 
-extern M2C_UNK D_80186E48;
+extern M2C_UNK engData_8017EF34;
 
 void func_801807B8(int param_1) {
     int iVar1;
@@ -2569,7 +2569,7 @@ void func_801807B8(int param_1) {
         ((int (*)(int))guess_SnapActorToGround)(param_1);
         CAST_WIDTH(int, param_1, 8) = CAST_WIDTH(int, param_1, 8) - 0x200000;
         CAST_WIDTH(int, param_1, 0xC) = CAST_WIDTH(int, param_1, 0xC) - 0x200000;
-        guess_StartActorSequence(param_1, &D_80186E48);
+        guess_StartActorSequence(param_1, &engData_8017EF34);
         ((Unkstruct_801202A0 *)param_1)->unk2 = 1;
         ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk10.w.unk10.u = 0;
         ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk10.w.unk12.u = 0;

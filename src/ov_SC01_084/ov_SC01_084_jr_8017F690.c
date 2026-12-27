@@ -868,11 +868,11 @@ void func_801809C4(Obj_801809C4 *obj) {
 
 
 void func_80180CBC(s32 param_1) {
-    extern s32 D_80186B78;
+    extern s32 engData_8017EF34;
 
     s32 ptr;
 
-    guess_StartActorSequence(param_1, &D_80186B78);
+    guess_StartActorSequence(param_1, &engData_8017EF34);
     CAST_ALIAS(s16, param_1, 2) = 2;
     CAST_ALIAS(s32, param_1, 0xDC) = D_8018A9D0;
     ptr = ((Unkstruct_801202A0 *)param_1)->unk20.p;
@@ -889,7 +889,7 @@ void func_80180CBC(s32 param_1) {
 
 void func_80180D38(s32 param_1) {
 
-    extern M2C_UNK D_80186B78;
+    extern M2C_UNK engData_8017EF34;
 
     s32 v0, v1;
     register s32 a0v __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-priority
@@ -927,7 +927,7 @@ void func_80180D38(s32 param_1) {
         if (v0 + 3 <= 0) goto tail;
     }
 
-    guess_StartActorSequence(param_1, &D_80186B78);
+    guess_StartActorSequence(param_1, &engData_8017EF34);
     CAST_ALIAS(s16, param_1, 0x2) = 2;
     CAST_ALIAS(s32, param_1, 0xDC) = D_8018A9D0;
     CAST_ALIAS(s32, param_1, 0xE0) = D_8018A9D2;

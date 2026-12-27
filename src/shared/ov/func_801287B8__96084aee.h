@@ -17,7 +17,7 @@ void func_801287B8(void) {
     func_8016E95C();
     func_801754A8();
     {
-        s32 *p = &D_8018FAB8;
+        s32 *p = &engData_801A5878;
 
         if (*p == 0) {
             ((void (*)(void *))func_8013BC7C)(p);

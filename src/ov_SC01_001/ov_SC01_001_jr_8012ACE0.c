@@ -625,10 +625,10 @@ extern u16 g_PlayerHp;
 #undef SHARED_FN
 
 
-extern void (*D_80183D80[])(void);
+extern void (*engData_8017F130[])(void);
 
 #define SHARED_FN func_80131EEC
-#define SHARED_SLOT D_80183D80
+#define SHARED_SLOT engData_8017F130
 #include "../shared/ov/dispatch_unk2.h"
 #undef SHARED_SLOT
 #undef SHARED_FN
@@ -657,16 +657,16 @@ extern void (*D_80183D80[])(void);
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-/* §37 asm-label aliases: D_80183D80 is declared in this TU as `void (*[])(void)`
+/* §37 asm-label aliases: engData_8017F130 is declared in this TU as `void (*[])(void)`
  * (func_80131EEC's dispatch table) — a conflicting type. The 20-byte-stride view
- * below is this function's own. D_80183D84 == D_80183D80 + 4 is a SEPARATE
+ * below is this function's own. engData_8017F134 == engData_8017F130 + 4 is a SEPARATE
  * per-overlay symbol and is referenced BY NAME, never as base+literal (§84). */
 
 void func_80132018(int param_1)
 {
 
-    extern int tbl_D_80187044[][5] __asm__("D_80183D80");
-    extern int tbl_D_80187048[][5] __asm__("D_80183D84");
+    extern int tbl_D_80187044[][5] __asm__("engData_8017F130");
+    extern int tbl_D_80187048[][5] __asm__("engData_8017F134");
     int v0;
 
     v0 = ((int (*)(void))guess_AllocModelObject)();
@@ -843,17 +843,17 @@ void func_80132018(int param_1)
 
 void func_801336E8(void *a0, int a1, int a2) {
     if (a0 != 0) {
-        (*(void * *)&D_801EC6D8) = a0;
+        (*(void * *)&engData_801A4448) = a0;
         ((void (*)(void))guess_RelocateHeaderOffsets)();
     }
-    (*(int *)&D_801EC6DC) = a1;
-    D_801EC6E0 = a2;
+    (*(int *)&engData_801A444C) = a1;
+    engData_801A4450 = a2;
 }
 
 void func_8013373C(s16 arg0) {
-    s32 temp = D_801EC6DC[arg0];
+    s32 temp = engData_801A444C[arg0];
     if (temp != 0) {
-        D_801EC6D8 = temp;
+        engData_801A4448 = temp;
         guess_RelocateHeaderOffsets(temp);
     }
 }
@@ -867,7 +867,7 @@ void func_8013373C(s16 arg0) {
 s32 func_80133784(s32 arg0, SVECTOR *arg1, SVECTOR *arg2) {
     extern SVECTOR * engData_8017F198;
     extern SVECTOR * engData_8017F19C;
-    extern s16 D_801EC6E4;
+    extern s16 engData_801A4454;
 
     s32 flags;
     s16 same;
@@ -887,7 +887,7 @@ s32 func_80133784(s32 arg0, SVECTOR *arg1, SVECTOR *arg2) {
     engData_8017F19C->vx = arg2->vx;
     engData_8017F19C->vz = arg2->vz;
     engData_801A4458 = 0;
-    D_801EC6E4 = 0;
+    engData_801A4454 = 0;
 
     if (mode == 0) {
         s16 dx = arg2->vx - arg1->vx;
@@ -917,7 +917,7 @@ s32 func_80133784(s32 arg0, SVECTOR *arg1, SVECTOR *arg2) {
     }
 
     while (1) {
-        r = func_80133AB0(mode, engData_8017F198->vx, engData_8017F198->vz, D_801EC6D8);
+        r = func_80133AB0(mode, engData_8017F198->vx, engData_8017F198->vz, engData_801A4448);
         if (r == 0) break;
         hits |= r;
         if (same) break;
@@ -930,7 +930,7 @@ s32 func_80133784(s32 arg0, SVECTOR *arg1, SVECTOR *arg2) {
         }
     }
 
-    if ((s16)hits != 0 || D_801EC6E4 != 0) {
+    if ((s16)hits != 0 || engData_801A4454 != 0) {
         s16 t = engData_8017F198->pad;
         if (t >= -0xBCB) {
             if (t < -0x578) {
@@ -962,7 +962,7 @@ s32 func_80133AB0(s16 flag, s16 x, s16 y, s32 arg3)
     extern u8 engData_8017F19C;
     extern u8 engData_8017F198;
     extern u8 engData_8017F1A4;
-    extern s16 D_801EC6E4;
+    extern s16 engData_801A4454;
 
     Map_80133AB0 *map = (Map_80133AB0 *)arg3;
     u16 *pA = (*(u16 * *)&engData_8017F19C);
@@ -1024,7 +1024,7 @@ s32 func_80133AB0(s16 flag, s16 x, s16 y, s32 arg3)
             return 1;
         }
         lst++;
-        if (D_801EC6E4 != 0) {
+        if (engData_801A4454 != 0) {
             engData_801A4458 = *(u16 *)s0;
             return 0;
         }
@@ -1054,7 +1054,7 @@ s32 func_801343C4(s32 angle, s32 p1, s32 p2)
 {
     extern s16 * engData_8017F198;
     extern s16 * engData_8017F19C;
-    extern u16 D_801EC6E4;
+    extern u16 engData_801A4454;
 
     s16 *pac;
     s16 *pb0;
@@ -1064,7 +1064,7 @@ s32 func_801343C4(s32 angle, s32 p1, s32 p2)
     int sangle = ((s16)angle);
 
     pac = engData_8017F198;
-    d94 = D_801EC6D8;
+    d94 = engData_801A4448;
     pb0 = engData_8017F19C;
     pac[0] = ((u16 *)p1)[0];
     pac[1] = ((u16 *)p1)[1];
@@ -1075,7 +1075,7 @@ s32 func_801343C4(s32 angle, s32 p1, s32 p2)
 
     a1v = pac[0]; a2v = pac[2];
     engData_801A4458 = 0;
-    D_801EC6E4 = 0;
+    engData_801A4454 = 0;
     if (((int (*)(int, s16, s16, int))func_80133AB0)(sangle, a1v, a2v, d94)) {
     setdst:
         pb0u = (u16 *)engData_8017F19C;
@@ -1093,7 +1093,7 @@ s32 func_801343C4(s32 angle, s32 p1, s32 p2)
         (pacs[2] & 0xFF80) == (pb0s[2] & 0xFF80)) {
         return 0;
     }
-    if (((int (*)(int, s16, s16, int))func_80133AB0)(sangle, b0, pb0s[2], D_801EC6D8)) {
+    if (((int (*)(int, s16, s16, int))func_80133AB0)(sangle, b0, pb0s[2], engData_801A4448)) {
         goto setdst;
     }
     return 0;
@@ -1125,7 +1125,7 @@ s32 func_80134510(SVECTOR *param) {
     ac->vz = t4;
     b0->vz = t4;
 
-    if (func_801345F8((*(s32*)&D_801EC6D8)) != 0) {
+    if (func_801345F8((*(s32*)&engData_801A4448)) != 0) {
         s16 x;
         param->vy = engData_8017F1A0->vy - 2;
         x = engData_8017F198->pad;
@@ -1213,7 +1213,7 @@ s32 func_80135004(s32 arg0, SVECTOR *p1, SVECTOR *p2)
     a1v = pac[0]; a2v = pac[2];
     engData_801A4458 = 0;
 
-    if (func_80134A74(id, a1v, a2v, D_801EC6D8)) {
+    if (func_80134A74(id, a1v, a2v, engData_801A4448)) {
     found:
         pb4 = (*(u16 * *)&engData_8017F1A0);
         p2->vx = pb4[0];
@@ -1232,7 +1232,7 @@ s32 func_80135004(s32 arg0, SVECTOR *p1, SVECTOR *p2)
         if (((qb[0] & 0xFF80) == (qa0 & 0xFF80)) &&
             ((qb[2] & 0xFF80) == (qa[2] & 0xFF80)))
             return 0;
-        if (func_80134A74(id, (s16)qa0, (s16)qa[2], D_801EC6D8))
+        if (func_80134A74(id, (s16)qa0, (s16)qa[2], engData_801A4448))
             goto found;
         return 0;
     }
@@ -1268,7 +1268,7 @@ int func_80135168(u16 arg0, u16 *p1, u16 *p2)
     ay = p2[1]; pb0[1] = ay; by = p1[1]; pac[1] = by; pb8[1] = ay - by;
     az = p2[2]; pb0[2] = az; bz = p1[2]; pac[2] = bz; pb8[2] = az - bz;
 
-    a1v = pac[0]; a2v = pac[2]; d94 = D_801EC6D8;
+    a1v = pac[0]; a2v = pac[2]; d94 = engData_801A4448;
     ((H16 *)&engData_801A4458)->h = 0;
     if (func_80134A74(arg0, a1v, a2v, d94)) {
         pb4 = (*(u16 * *)&engData_8017F1A0);

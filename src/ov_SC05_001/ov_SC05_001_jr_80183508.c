@@ -702,7 +702,7 @@ LAB_80180740:
 
 void func_80184494(void *a0) {
 
-    extern u8 D_80185D94[];
+    extern u8 engData_8017EF34[];
     s32 ptr;
     u16 val;
 
@@ -710,7 +710,7 @@ void func_80184494(void *a0) {
     ptr = (void *)((Unkstruct_801202A0 *)a0)->unk78;
     val = *(u16 *)(ptr + 2);
     ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = val;
-    ((void (*)(s32, void *))guess_StartActorSequence)((s32)a0, D_80185D94);
+    ((void (*)(s32, void *))guess_StartActorSequence)((s32)a0, engData_8017EF34);
     guess_SnapActorToGround((u8 *)a0);
 }
 
@@ -1072,7 +1072,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 void func_80185278(void *a0) {
 
-    extern u8 D_80185D94[];
+    extern u8 engData_8017EF34[];
     s32 res1, res2, arr_elem;
     void *ptr;
     u16 idx;
@@ -1104,7 +1104,7 @@ void func_80185278(void *a0) {
     if (res2 == 0) {
         guess_FreeActorDuringSpawn(a0);
     } else {
-        ((void (*)(s32, void *))guess_StartActorSequence)((s32)a0, D_80185D94);
+        ((void (*)(s32, void *))guess_StartActorSequence)((s32)a0, engData_8017EF34);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
     }
 }

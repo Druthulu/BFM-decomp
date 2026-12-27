@@ -237,7 +237,7 @@ void func_8017D118(s32 a0) {
             break;
         case 4:
             p3 = (s32)&D_801A33C0;
-            p2 = (s32)&D_80180328;
+            p2 = (s32)&engData_8017EF34;
             val = 0xC00;
             func_8001C810(((Unkstruct_801202A0 *)a0)->unk20.p, p3);
             *(s32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 4) |= 0x70000000;
@@ -691,7 +691,7 @@ void func_8017DF8C(void *a0)
 
 
 
-extern u8 D_801AC280[];
+extern u8 engData_801A5888[];
 extern u32 D_800A6610[];
 extern Line_8017E26C_t *D_800A5E60;
 extern void func_800547D8(void *a0, MATRIX *a1);
@@ -709,7 +709,7 @@ void func_8017E26C(void)
     u32 *ot;
     Line_8017E26C_t *p;
 
-    func_800547D8(D_801AC280, &m);
+    func_800547D8(engData_801A5888, &m);
     func_80052E38(&m);
     ot = &D_800A6610[aD800B9A02 << 12];
     p = D_800A5E60;

@@ -14,7 +14,7 @@ void func_80186CE8(Unkstruct_801202A0 *a0) {
     v1 = (s32)D_8018F39C;
     a0->unk58 = v1;
     a0->unk5C.h.unk5C = (u16)((a0->unk5C.h.unk5C) | 0xC00);
-    guess_StartActorSequence(a0, D_8018AF28);
+    guess_StartActorSequence(a0, engData_8017EF34);
     func_8012B200((u8 *)a0);
     v0 = a0->unk2;
     v0 = v0 + 1;

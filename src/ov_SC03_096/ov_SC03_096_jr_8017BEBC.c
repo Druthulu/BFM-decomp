@@ -567,7 +567,7 @@ void func_8017E3AC(s32 a0) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern u8 D_80180DE0[];
+    extern u8 engData_8017EF34[];
     s32 t;
 
     if (guess_InitActorModel(a0, (s32)D_80190474) != 0) {
@@ -577,7 +577,7 @@ void func_8017E3AC(s32 a0) {
         ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_80190454;
         ((Unkstruct_801202A0 *)a0)->unkC4 = t | 0x2;
 
-        guess_StartActorSequence(a0, (s32)D_80180DE0);
+        guess_StartActorSequence(a0, (s32)engData_8017EF34);
 
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unk75 = 0;
@@ -597,7 +597,7 @@ void func_8017E3AC(s32 a0) {
 
 void func_8017E46C(void *a0) {
 
-    extern u8 D_80180DE0[];
+    extern u8 engData_8017EF34[];
     if (guess_InitActorModel((s32)a0, (s32)D_80190538) != 0) {
         void *a2 = CAST_SIGN(void *, (char *)a0, 0x20);
 
@@ -607,7 +607,7 @@ void func_8017E46C(void *a0) {
         ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_80190454;
         ((Unkstruct_801202A0 *)a0)->unkC4 |= 0x2;
 
-        guess_StartActorSequence((s32)a0, (s32)D_80180DE0);
+        guess_StartActorSequence((s32)a0, (s32)engData_8017EF34);
 
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unk75 = 0;
@@ -742,9 +742,9 @@ void func_8017E7F4(s32 a0) {
 
 void func_8017E990(s32 a0) {
 
-    extern u8 D_80180DE0[];
+    extern u8 engData_8017EF34[];
     if (guess_InitActorModel(a0, (s32)D_801908CC) != 0) {
-        guess_StartActorSequence(a0, (s32)D_80180DE0);
+        guess_StartActorSequence(a0, (s32)engData_8017EF34);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unk75 = 0;
         ((Unkstruct_801202A0 *)a0)->unk10.i.hi.u = D_80190900[((Unkstruct_801202A0 *)a0)->unkFC.h * 4];

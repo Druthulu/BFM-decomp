@@ -696,7 +696,7 @@ void func_8017C1AC(s32 param_1)
 void func_8017C1EC(s32 a0)
 {
 
-    extern u8 D_8018D504[];
+    extern u8 engData_8017EF34[];
     s32 s0;
 
     s0 = ((s32 (*)(void))guess_AllocModelObject)();
@@ -706,7 +706,7 @@ void func_8017C1EC(s32 a0)
     }
 
     func_8001C810(s0, (s32)D_80190C40);
-    guess_StartActorSequence(a0, (s32)D_8018D504);
+    guess_StartActorSequence(a0, (s32)engData_8017EF34);
 
     ((Unkstruct_801202A0 *)a0)->unk20.p = s0;
     *(s16 *)(s0 + 0x1A) = 0x3C00;

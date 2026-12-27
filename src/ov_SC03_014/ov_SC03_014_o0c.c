@@ -58,7 +58,7 @@ void func_80183D50(Unkstruct_801202A0 *arg) {
 extern s32 guess_TestGameFlag(s32 a0);
 
 void func_80183F28(Unkstruct_801202A0 *arg0) {
-    func_8017DF84(&D_801EAFD0, D_8018F858[arg0->blkDC.f.extC.kSC03_014_80183CF0.unkE4], arg0->blkDC.f.unkDC.i.lo, arg0->blkDC.f.extC.kSC03_014_80183CF0.unkE0.i.hi);
+    func_8017DF84(&engData_801A5878, D_8018F858[arg0->blkDC.f.extC.kSC03_014_80183CF0.unkE4], arg0->blkDC.f.unkDC.i.lo, arg0->blkDC.f.extC.kSC03_014_80183CF0.unkE0.i.hi);
     arg0->blkDC.f.unkDC.i.lo += 8;
     if ((guess_TestGameFlag(0xB9) & 0xFF) == 0) {
         if (D_801270C8 != 0) {
@@ -80,7 +80,7 @@ s32 func_80184028(void) {
  * unkE2 the rest of the function reads (little-endian overlay). */
 
 void func_80184058(Unkstruct_801202A0 *p) {
-    func_8017DF84(&D_801EAFD0, D_8018F858[p->blkDC.f.extC.kSC03_014_80183CF0.unkE4], p->blkDC.f.unkDC.i.lo, p->blkDC.f.extC.kSC03_014_80183CF0.unkE0.i.hi);
+    func_8017DF84(&engData_801A5878, D_8018F858[p->blkDC.f.extC.kSC03_014_80183CF0.unkE4], p->blkDC.f.unkDC.i.lo, p->blkDC.f.extC.kSC03_014_80183CF0.unkE0.i.hi);
     func_80184354();
     if (p->blkDC.f.extC.kSC03_014_80183CF0.unkEA == 0) {
         ((Unkstruct_801202A0 *)p)->blkDC.f.extC.kSC03_014_80183CF0.unkE0.val += 0x5CCCC;
@@ -108,7 +108,7 @@ void func_80184058(Unkstruct_801202A0 *p) {
 #include "common.h"
 
 void func_80184264(Unkstruct_801202A0 *param_1) {
-    func_8017FA5C((s32)&D_801EAFD0, D_8018F858[param_1->blkDC.f.extC.kSC03_014_80183CF0.unkE4], param_1->blkDC.f.extC.kSC03_014_80183CF0.unkE0.i.hi);
+    func_8017FA5C((s32)&engData_801A5878, D_8018F858[param_1->blkDC.f.extC.kSC03_014_80183CF0.unkE4], param_1->blkDC.f.extC.kSC03_014_80183CF0.unkE0.i.hi);
     func_80184474();
 }
 

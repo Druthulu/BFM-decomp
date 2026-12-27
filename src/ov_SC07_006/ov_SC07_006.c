@@ -88,7 +88,7 @@
 
 
 // @class: remat
-// @unstuck(P36): none — MATCH (62 ins). D_801F6300 read needed the address REMATERIALIZED
+// @unstuck(P36): none — MATCH (62 ins). engData_801A5878 read needed the address REMATERIALIZED
 //   (lui;addiu;lw 0(reg), not the folded lui;lw %lo) AND pinned to $a0. volatile forces the
 //   remat; register __asm__("$4") forces the a0 allocation (gcc otherwise picks v0). Both levers
 //   required — pin-alone folds, volatile-alone lands in v0.
@@ -111,7 +111,7 @@ void func_801287B8(void) {
     func_8016E95C();
     func_801754A8();
     {
-        s32 *p = &D_801F6300;
+        s32 *p = &engData_801A5878;
 
         if (*p == 0) {
             ((void (*)(void *))func_8013BC7C)(p);
@@ -489,7 +489,7 @@ u8 *arg2;
 
 void func_8012ACA0(void *arg0) {
 
-    M2C_FIELD(arg0, M2C_UNK **, 0x90) = &D_8018A738;
+    M2C_FIELD(arg0, M2C_UNK **, 0x90) = &engData_8017EF34;
     ((Unkstruct_8012ACA0_2 *)arg0)->unk94 = 0;
     ((Unkstruct_8012ACA0_2 *)arg0)->unk9C = 0;
     ((Unkstruct_8012ACA0_2 *)arg0)->unk9A = 0;

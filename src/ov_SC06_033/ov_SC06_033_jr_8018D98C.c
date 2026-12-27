@@ -1544,7 +1544,7 @@ void func_8019070C(s32 a0) {
 
 void func_80190798(s32 a0)
 {
-    extern s32 D_80191B60[];
+    extern s32 engData_8017EF34[];
 
     s32 s0;
     u16 t;
@@ -1567,7 +1567,7 @@ void func_80190798(s32 a0)
     ((Unkstruct_801202A0 *)a0)->unkCC.val = s0;
     guess_InitModelObject(s0, (s32)D_801CAEF0);
     t = *(u16 *)(s0 + 0x2C) | 0x10;
-    *(s32 *)(s0 + 0x20) = *(s32 *)D_80191B60;
+    *(s32 *)(s0 + 0x20) = *(s32 *)engData_8017EF34;
     *(u16 *)(s0 + 0x2C) = t;
 
     s0 = ((s32 (*)(void))guess_AllocModelObject)();
@@ -1580,7 +1580,7 @@ fail:
     ((Unkstruct_801202A0 *)a0)->unkD0.val = s0;
     guess_InitModelObject(s0, (s32)D_801CB1C8);
     t = *(u16 *)(s0 + 0x2C) | 0x10;
-    *(s32 *)(s0 + 0x20) = *(s32 *)D_80191B60;
+    *(s32 *)(s0 + 0x20) = *(s32 *)engData_8017EF34;
     *(u16 *)(s0 + 0x2C) = t;
     ((Unkstruct_801202A0 *)a0)->extD.kSC06_008_8017F9FC.unk100 = 0x3C;
     ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val = 0xFFFC0000;
@@ -1630,7 +1630,7 @@ void func_801908C0(s32 a0)
 #include "../shared/ov/cls_14b3190f24d4.h"
 #undef SHARED_FN
 
-extern s32 D_80191B60[];
+extern s32 engData_8017EF34[];
 
 void func_80190A54(s32 param_1)
 {
@@ -1644,7 +1644,7 @@ void func_80190A54(s32 param_1)
         guess_FreeActorDuringSpawn(param_1);
     } else {
         guess_InitModelObject(v0, (s32)D_801CB2C0);
-        guess_StartActorSequence(param_1, D_80191B60);
+        guess_StartActorSequence(param_1, engData_8017EF34);
         v1 = ((Unkstruct_801202A0 *)param_1)->unk64;
         ((Unkstruct_801202A0 *)param_1)->unk2 = 1;
         ((Unkstruct_801202A0 *)param_1)->unk1C = 0x40;

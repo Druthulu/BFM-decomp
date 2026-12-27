@@ -340,7 +340,7 @@ void func_8017E2D0(void) {
 
     s32 i;
 
-    switch (D_801AAE84) {
+    switch (engData_801A585C) {
     case 0: {
         s32 *r;
         s32 *q;
@@ -355,7 +355,7 @@ void func_8017E2D0(void) {
             func_8017CD9C(*q++);
             *r++ = 0;
         }
-        D_801AAE84 = D_801AAE84 + 1;
+        engData_801A585C = engData_801A585C + 1;
         break;
     }
     case 1: {
@@ -369,7 +369,7 @@ void func_8017E2D0(void) {
         r = D_80184FBC;
         for (; i < 5; i++) {
             if (*r != 0) {
-                func_8017CDF0(&D_801AAEA0, *p, *q);
+                func_8017CDF0(&engData_801A5878, *p, *q);
             }
             q++;
             p++;

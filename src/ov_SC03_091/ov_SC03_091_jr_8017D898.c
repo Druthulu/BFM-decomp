@@ -81,7 +81,7 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
  *       (the untextured F3/F4 cases of the sibling).
  *     - screen Y clip is -0x6E..0x6F (not -0x78..0x79).
  *     - no `code&1 ? +0x200` OT bias.
- *     - THE ADDED WORK: 3 axis-aligned "light boxes" read out of D_801D25B8 /
+ *     - THE ADDED WORK: 3 axis-aligned "light boxes" read out of engData_801A57C0 /
  *       D_801D25D4 / D_801D25F0 ({s32 enable; u16 cx,cy,cz; s32 range}).  Per
  *       prim, each vertex is range-tested against all 3 boxes (OR-accumulated
  *       into 3 flags); then per vertex a 0..0x80 attenuation is computed per
@@ -167,7 +167,7 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
  * TEMPLATES TO (all 3,338 ins, identical global-symbol shape; only the three
  * light-descriptor symbols change):
  *   func_8017D960 @ ov_SC03_089, ov_SC03_104
- *   func_8017E778 @ ov_SC03_091 (D_801D25B8 / D_801D25D4 / D_801D25F0)
+ *   func_8017E778 @ ov_SC03_091 (engData_801A57C0 / D_801D25D4 / D_801D25F0)
  *   func_8017CD9C @ ov_SC03_102 (D_801B9B00 / D_801B9B1C / D_801B9B38)
  * =========================================================================== */
 
@@ -189,7 +189,7 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
                                       /* 0x34 */
 
 /* ---- the three light-volume descriptors ---------------------------------- */
-extern s32 D_801D25B8;
+extern s32 engData_801A57C0;
 extern s32 D_801D25C4;
 
 /* ---- the box-containment test for one vertex against one light box ------- */
@@ -276,7 +276,7 @@ void func_8017E778(s32 arg0)
     r1 = 0;
     r0 = 0;
 
-    if (D_801D25B8) {
+    if (engData_801A57C0) {
         cx0 = D_801D25BC;
         cy0 = D_801D25BE;
         r0lo = D_801D25C4 - 0x80;

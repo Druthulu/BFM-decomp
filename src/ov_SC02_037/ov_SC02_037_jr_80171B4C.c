@@ -892,7 +892,7 @@ void func_80175AB8(param_1)
             (s16)(((Unkstruct_8011F7A8 *)arr)->unk16 + 0x65));
     idx = D_8011F83A & 0x7F;
     D_8011F83A = idx;
-    guess_SjisToGlyphCodes(*(u8 **)((u8 *)D_8018732C + idx * 4), local);
+    guess_SjisToGlyphCodes(*(u8 **)((u8 *)engData_80182328 + idx * 4), local);
     p = func_80178298(p, local,
                       (s16)(((Unkstruct_8011F7A8 *)arr)->unk14 + 0x39),
                       (s16)(((Unkstruct_8011F7A8 *)arr)->unk16 + 0x5B));
@@ -915,7 +915,7 @@ void func_80175DA8(param_1)
 
     u8 *base = &guess_g_HudPlayerRecord;
     u8 *s = base - 0x48;
-    u16 *src = D_801872CC;
+    u16 *src = engData_801822C8;
     Sp_80175DA8 *p;
     s16 i;
     s32 arg;
@@ -973,17 +973,17 @@ void func_80175DA8(param_1)
         u8 *q1 = *(u8 **)(s + (s16)param_1 * 4 + 0x28);
         *(u16 *)(q1 + 0x22) = 0x6CD6;
         if (base[0x48] & 0x80) {
-            *(u16 *)(q1 + 0x20) = D_80187328;
+            *(u16 *)(q1 + 0x20) = engData_80182324;
             arg = (s32)&D_800D45D4;
         } else {
-            u16 *tt = D_8018731C;
+            u16 *tt = engData_80182318;
             s32 k = base[0x48];
             if (k != 0) {
                 k--;
                 tt += k;
             }
             *(u16 *)(q1 + 0x20) = *tt;
-            arg = D_801873D4[base[0x48]];
+            arg = engData_801823D0[base[0x48]];
         }
     }
     guess_AllocRenderWorkRecord(arg);
@@ -992,7 +992,7 @@ void func_80175DA8(param_1)
         u8 *q2 = *(u8 **)(s + (s16)param_1 * 4 + 0x28);
         t = (s32)(*(u16 *)(base + 0x2E) << 16);
         if (t != 0) {
-            q2[0x49] = D_801873BC[t >> 20];
+            q2[0x49] = engData_801823B8[t >> 20];
         } else {
             q2[0x49] = 0xA0;
         }
@@ -1002,7 +1002,7 @@ void func_80175DA8(param_1)
         u8 *q3 = *(u8 **)(s + (s16)param_1 * 4 + 0x28);
         v = *(u16 *)(base + 0x40);
         if (v < 100) {
-            q3[0x5D] = D_801873A8[v / 5];
+            q3[0x5D] = engData_801823A4[v / 5];
         } else {
             q3[0x5D] = 0;
         }
@@ -1140,7 +1140,7 @@ L3E8:
         cc = *(u16 *)(cach + 0x40);
         pp = *(s32 *)(s0b + 0x28);
         if (cc < 100)
-            *(u8 *)(pp + 0x5D) = D_801873A8[cc / 5];
+            *(u8 *)(pp + 0x5D) = engData_801823A4[cc / 5];
         else
             *(u8 *)(pp + 0x5D) = 0;
     }
@@ -1228,7 +1228,7 @@ L63C:
     }
     {
         s32 s0b = ((param_1 << 16) >> 14) + st;
-        u8 *arg = D_8018732C[*(u8 *)(cach + 0x4A)];
+        u8 *arg = engData_80182328[*(u8 *)(cach + 0x4A)];
         u32 *p = (u32 *)(*(s32 *)(s0b + 0x18) + 900);
         guess_SjisToGlyphCodes(arg, buf);
         p = ((u32 * (*)(u32 *, u8 *, s32, s32))func_80178298)(p, buf,
@@ -1287,7 +1287,7 @@ void func_80176734(s32 param_1)
     /* ---- block B: 0x48 animation already running ---- */
     if (((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48 != 0) {
         p = *(s32 *)(((pv << 16) >> 14) + st + 0x28);
-        *(u8 *)(p + 0xD) = D_801873C8[((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48];
+        *(u8 *)(p + 0xD) = engData_801823C4[((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48];
         if (((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48 < 4) {
             ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48 = ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48 + 1;
         } else {
@@ -1295,11 +1295,11 @@ void func_80176734(s32 param_1)
             s32 arg;
             p = *(s32 *)(((pv << 16) >> 14) + st + 0x28);
             if (c & 0x80) {
-                *(u16 *)(p + 0x20) = D_80187328;
+                *(u16 *)(p + 0x20) = engData_80182324;
                 arg = (s32)&D_800D45D4;
             } else if (c != 0) {
-                *(u16 *)(p + 0x20) = D_8018731A[c];
-                arg = D_801873D4[((Unkstruct_80078E78 *)cach)->unk48];
+                *(u16 *)(p + 0x20) = engData_80182316[c];
+                arg = engData_801823D0[((Unkstruct_80078E78 *)cach)->unk48];
             } else {
                 goto Lskip;
             }
@@ -1325,7 +1325,7 @@ void func_80176734(s32 param_1)
         p = *(s32 *)(((pv << 16) >> 14) + st + 0x28);
         k = ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48;
         ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48 = k + 1;
-        *(u8 *)(p + 0xD) = D_801873C8[k];
+        *(u8 *)(p + 0xD) = engData_801823C4[k];
     }
 
     /* ---- block D: field 0x2E (equality-first: the ne-arm must be out of line) ---- */
@@ -1339,7 +1339,7 @@ void func_80176734(s32 param_1)
     {
         s32 pp = *(s32 *)(((pv << 16) >> 14) + st + 0x28);
         s32 t = (s32)(*(u16 *)(cach + 0x2E) << 16);
-        if (t != 0) *(u8 *)(pp + 0x49) = D_801873BC[t >> 20];
+        if (t != 0) *(u8 *)(pp + 0x49) = engData_801823B8[t >> 20];
         else        *(u8 *)(pp + 0x49) = 0xA0;
     }
 L9C0:
@@ -1599,7 +1599,7 @@ s16 y;
     t = x + 0xE;
     flag = 0x1000000;
     i = 0;
-    v = D_801873F0[tbli];
+    v = engData_801823EC[tbli];
     gg = ((u32)(p - 5)) & mk1;
     ca = 0x3000000;
     p[0] = gg | ca;
@@ -1684,7 +1684,7 @@ s16 idx;
 
     flag = 0x100;
     i = 0;
-    t = D_801873F0[idx];
+    t = engData_801823EC[idx];
     c = (t << 6) | 0x4016;
     *(u16 *)(p + 0xE) = c;
     p += 0x14;

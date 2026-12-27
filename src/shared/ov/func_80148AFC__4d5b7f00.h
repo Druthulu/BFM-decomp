@@ -10,7 +10,7 @@ int func_80148AFC(void *a0) {
 
     switch (p->unkA9) {
     case 0x41:
-        return D_80180D70[p->unkAA.u >> 12](a0, tmp) & 0xFF;
+        return engData_80180700[p->unkAA.u >> 12](a0, tmp) & 0xFF;
     case 0x53:
     case 0x73:
         if ((p->unkAE & 0xFF) == 0x80 && (p->unkAE >> 8) == 0x80) {

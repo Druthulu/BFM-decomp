@@ -3,9 +3,9 @@
 void func_8013B6A0(s32 idx, Vec3s *src, s32 val)
 {
 
-    D_8018FA00[idx].f0 = 1;
-    D_8018FA00[idx].unk4 = src->x;
-    D_8018FA00[idx].unk6 = src->y;
-    D_8018FA00[idx].unk8 = src->z;
-    D_8018FA00[idx].unkC = val;
+    engData_801A57C0[idx].f0 = 1;
+    engData_801A57C0[idx].unk4 = src->x;
+    engData_801A57C0[idx].unk6 = src->y;
+    engData_801A57C0[idx].unk8 = src->z;
+    engData_801A57C0[idx].unkC = val;
 }

@@ -20,7 +20,7 @@ s32 func_80134510(SVECTOR *param) {
     ac->vz = t4;
     b0->vz = t4;
 
-    if (func_801345F8(D_8018E6E8) != 0) {
+    if (func_801345F8(engData_801A4448) != 0) {
         s16 x;
         param->vy = engData_8017F1A0->vy - 2;
         x = engData_8017F198->pad;

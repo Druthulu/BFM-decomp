@@ -20,7 +20,7 @@ s16 idx;
 
     flag = 0x100;
     i = 0;
-    t = D_801822A8[idx];
+    t = engData_801823EC[idx];
     c = (t << 6) | 0x4016;
     p->uv.tile.h = c;
     p += 1;

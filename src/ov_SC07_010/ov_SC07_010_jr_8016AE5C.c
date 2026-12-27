@@ -1172,7 +1172,7 @@ s32 aF8016F0AC(void) __asm__("func_8016F0AC");
 
 void func_80170C74(void *a0) {
 
-    D_801854E8[((Unkstruct_80170C74_2 *)a0)->unk215.u]();
+    engData_80182130[((Unkstruct_80170C74_2 *)a0)->unk215.u]();
 }
 
 

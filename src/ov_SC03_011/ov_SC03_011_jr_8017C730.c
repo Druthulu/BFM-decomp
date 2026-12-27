@@ -984,7 +984,7 @@ void func_8017E65C(s32 a0) {
 
         CAST_WIDTH(s16, a0, 0xE0) = 3;
         *(s16 *)(a0 + 0xE2) = 1;
-        guess_StartActorSequence(a0, (void *)&D_80181594);
+        guess_StartActorSequence(a0, (void *)&engData_8017EF34);
     }
 }
 
@@ -1642,7 +1642,7 @@ void func_8017F9CC(s32 a0) {
     *(s32 *)(addr + 0x4) |= 0x8040;
     ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
     ((Unkstruct_801202A0 *)a0)->unkB4 = 1;
-    guess_StartActorSequence(a0, (void *)&D_80181594);
+    guess_StartActorSequence(a0, (void *)&engData_8017EF34);
 
     ((Unkstruct_801202A0 *)a0)->unk2 = 1;
     ((Unkstruct_801202A0 *)a0)->unk75 = 8;

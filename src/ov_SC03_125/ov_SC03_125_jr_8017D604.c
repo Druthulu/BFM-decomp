@@ -1113,12 +1113,12 @@ big:
 
 void func_8017FCB0(void) {
     u32 v = guess_GetStoryProgress();
-    switch (D_801C44B4) {
+    switch (engData_801A585C) {
     case 0:
         if (v - 0x85 < 2) {
             func_800D06CC();
         }
-        D_801C44B4 += 1;
+        engData_801A585C += 1;
         break;
     case 1:
         func_8013CB84();

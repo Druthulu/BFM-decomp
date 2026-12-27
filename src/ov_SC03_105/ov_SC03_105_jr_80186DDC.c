@@ -1186,13 +1186,13 @@ void func_801890F8(void) {
 #include "common.h"
 
 void func_80189118(void) {
-    switch (D_801BCC94) {
+    switch (engData_801A585C) {
     case 0:
         D_801BCA50 = 1;
         D_801BCA54 = 0;
         D_801BCA58 = 1;
         D_801BCA5C = 1;
-        D_801BCC94 = 1;
+        engData_801A585C = 1;
         break;
     case 1:
         if (--D_801BCA50 == 0) {

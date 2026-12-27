@@ -720,7 +720,7 @@ void func_8017C1CC(s32 param_1)
 void func_8017C20C(s32 a0)
 {
 
-    extern u8 D_80184864[];
+    extern u8 engData_8017EF34[];
     s32 s0;
 
     s0 = ((s32 (*)(void))guess_AllocModelObject)();
@@ -730,7 +730,7 @@ void func_8017C20C(s32 a0)
     }
 
     func_8001C810(s0, (s32)D_80187FA0);
-    ((void (*)(s32, s32))guess_StartActorSequence)(a0, (s32)D_80184864);
+    ((void (*)(s32, s32))guess_StartActorSequence)(a0, (s32)engData_8017EF34);
 
     *(s32 *)(a0 + 0x20) = s0;
     ((Unkstruct_8001C9D0 *)s0)->head.unk18.w.unk1A.u = 0x3C00;
@@ -2719,8 +2719,8 @@ void func_80180170(void *a0) {
  *                   L6479 / L6504 / L6529.  The draft's `(s32, s32)` form caused
  *                   the 7697-vs-6529 conflict.  Conformed here; the type
  *                   disagreement is pushed to a cast at the call site.
- *   D_80184864    : TU declares `extern u8 D_80184864[];` (block scope, L3467).
- *                   Conformed; `(s32)D_80184864` == `(s32)&D_80184864`.
+ *   engData_8017EF34    : TU declares `extern u8 engData_8017EF34[];` (block scope, L3467).
+ *                   Conformed; `(s32)engData_8017EF34` == `(s32)&engData_8017EF34`.
  *   func_801788B8 : verbatim from TU L2532 / L7756 (below the splice point).
  *   guess_InitActorModel, D_80188B28, func_80180290, func_801801AC : no other
  *                   declaration anywhere in the TU (func_80180290 / func_801801AC
@@ -2734,12 +2734,12 @@ void func_80180170(void *a0) {
 
 void func_801801AC(s32 a0) {
 
-    extern u8 D_80184864[];
+    extern u8 engData_8017EF34[];
     s32 s0 = a0;
     if (guess_InitActorModel(a0, (s32)&D_80188B28)) {
         ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
         ((Unkstruct_801202A0 *)s0)->unk2 = 1;
-        guess_StartActorSequence((s32 *)s0, (s32)D_80184864);
+        guess_StartActorSequence((s32 *)s0, (s32)engData_8017EF34);
         func_801788B8(s0, (s32)func_80180290);
     }
 }

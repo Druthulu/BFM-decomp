@@ -194,7 +194,7 @@ void func_8018EE34(s32 param_1)
     if (guess_InitActorModel(param_1, (s32)(pb - 1)) == 0) {
         return;
     }
-    guess_StartActorSequence(param_1, (void *)&D_80190C0C);
+    guess_StartActorSequence(param_1, (void *)&engData_8017EF34);
     ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk12.u = CAST_SIGN(u16, param_1, 0x70) * 0x200;
     guess_UpdateActorModelMatrix(param_1);
     sp10[0] = 0;
@@ -247,7 +247,7 @@ void func_8018EFEC(s32 param_1)
     pb = &D_80196BBC;
     pb[0] = (s32)&D_801D91CC;
     if (guess_InitActorModel(param_1, (s32)(pb - 1)) != 0) {
-        guess_StartActorSequence(param_1, (void *)&D_80190C0C);
+        guess_StartActorSequence(param_1, (void *)&engData_8017EF34);
         ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk12.u = CAST_SIGN(u16, param_1, 0x70) * 0x200;
         guess_UpdateActorModelMatrix(param_1);
         sp10[0] = 0;
@@ -893,11 +893,11 @@ s32 func_801900B0(void) {
 }
 
 void func_801900E0(void) {
-    D_801E4C40 = 1280;
+    engData_801A58D8 = 1280;
 }
 
 void func_801900F4(void) {
-    D_801E4C40 = 3796;
+    engData_801A58D8 = 3796;
 }
 
 void func_80190108(void *a0) {

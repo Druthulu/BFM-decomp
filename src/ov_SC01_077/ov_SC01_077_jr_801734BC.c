@@ -563,7 +563,7 @@ void func_80175AB8(param_1)
             (s16)(((Unkstruct_8011F7A8 *)arr)->unk16 + 0x65));
     idx = D_8011F83A & 0x7F;
     D_8011F83A = idx;
-    guess_SjisToGlyphCodes(*(u8 **)((u8 *)D_8018A23C + idx * 4), local);
+    guess_SjisToGlyphCodes(*(u8 **)((u8 *)engData_80182328 + idx * 4), local);
     p = func_80178298(p, local,
                       (s16)(((Unkstruct_8011F7A8 *)arr)->unk14 + 0x39),
                       (s16)(((Unkstruct_8011F7A8 *)arr)->unk16 + 0x5B));
@@ -589,7 +589,7 @@ void func_80175DA8(param_1)
 
     u8 *base = &guess_g_HudPlayerRecord;
     u8 *s = base - 0x48;
-    u16 *src = D_8018A1DC;
+    u16 *src = engData_801822C8;
     Sp_80175DA8 *p;
     s16 i;
     s32 arg;
@@ -647,17 +647,17 @@ void func_80175DA8(param_1)
         Sp_80175DA8 *q1 = *(Sp_80175DA8 **)(s + (s16)param_1 * 4 + 0x28); /* the 5 x 0x14 sprite packets (T20.c10) */
         HIHU(q1[1].uv) = 0x6CD6;
         if (base[0x48] & 0x80) {
-            LOHU(q1[1].uv) = D_8018A238;
+            LOHU(q1[1].uv) = engData_80182324;
             arg = (s32)&D_800D45D4;
         } else {
-            u16 *tt = D_8018A22C;
+            u16 *tt = engData_80182318;
             s32 k = base[0x48];
             if (k != 0) {
                 k--;
                 tt += k;
             }
             LOHU(q1[1].uv) = *tt;
-            arg = D_8018A2E4[base[0x48]];
+            arg = engData_801823D0[base[0x48]];
         }
     }
     guess_AllocRenderWorkRecord(arg);
@@ -666,7 +666,7 @@ void func_80175DA8(param_1)
         u8 *q2 = *(u8 **)(s + (s16)param_1 * 4 + 0x28);
         t = (s32)(((Unkstruct_80078E78 *)base)->unk2C.v0.tiredness_raw.i.hi << 16);
         if (t != 0) {
-            q2[0x49] = D_8018A2CC[t >> 20];
+            q2[0x49] = engData_801823B8[t >> 20];
         } else {
             q2[0x49] = 0xA0;
         }
@@ -676,7 +676,7 @@ void func_80175DA8(param_1)
         u8 *q3 = *(u8 **)(s + (s16)param_1 * 4 + 0x28);
         v = ((Unkstruct_80078E78 *)base)->bp_current.u;
         if (v < 100) {
-            q3[0x5D] = D_8018A2B8[v / 5];
+            q3[0x5D] = engData_801823A4[v / 5];
         } else {
             q3[0x5D] = 0;
         }
@@ -855,7 +855,7 @@ L3E8:
         cc = *(u16 *)(cach + 0x40);
         pp = *(s32 *)(s0b + 0x28);
         if (cc < 100)
-            *(u8 *)(pp + 0x5D) = D_8018A2B8[cc / 5];
+            *(u8 *)(pp + 0x5D) = engData_801823A4[cc / 5];
         else
             *(u8 *)(pp + 0x5D) = 0;
     }
@@ -943,7 +943,7 @@ L63C:
     }
     {
         s32 s0b = ((param_1 << 16) >> 14) + st;
-        u8 *arg = D_8018A23C[*(u8 *)(cach + 0x4A)];
+        u8 *arg = engData_80182328[*(u8 *)(cach + 0x4A)];
         u32 *p = (u32 *)(*(s32 *)(s0b + 0x18) + 900);
         guess_SjisToGlyphCodes(arg, buf);
         p = ((u32 * (*)(u32 *, u8 *, s32, s32))func_80178298)(p, buf,
@@ -1034,7 +1034,7 @@ L63C:
 //
 // Declaration environment: every extern is block-scoped (§28/§43 zero file-scope footprint).
 // The types match the decls already at file scope in ov_SC01_077_jr_801734BC.c
-// (guess_g_HudState u8, guess_g_PlayerRecord u8[], D_8018A238 u16, D_8018A2CC u8[], D_8018A2E4 s32[],
+// (guess_g_HudState u8, guess_g_PlayerRecord u8[], engData_80182324 u16, engData_801823B8 u8[], engData_801823D0 s32[],
 //  D_800D43D4/4414/45D4 u8, guess_g_ActiveMenu u8, D_80126D20 s16, guess_g_PlayerActor s32,
 //  guess_AllocRenderWorkRecord(s32), func_801619D0(void*), func_80161A00/30/60(s32)); func_801775E0 is the
 // shared engine-core DEFINE later in the same TU, so it needs the forward decl below.
@@ -1084,7 +1084,7 @@ void func_80176734(s32 param_1)
     /* ---- block B: 0x48 animation already running ---- */
     if (((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48 != 0) {
         p = *(s32 *)(((pv << 16) >> 14) + st + 0x28);
-        *(u8 *)(p + 0xD) = D_8018A2D8[((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48];
+        *(u8 *)(p + 0xD) = engData_801823C4[((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48];
         if (((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48 < 4) {
             ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48 = ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48 + 1;
         } else {
@@ -1092,11 +1092,11 @@ void func_80176734(s32 param_1)
             s32 arg;
             p = *(s32 *)(((pv << 16) >> 14) + st + 0x28);
             if (c & 0x80) {
-                *(u16 *)(p + 0x20) = D_8018A238;
+                *(u16 *)(p + 0x20) = engData_80182324;
                 arg = (s32)&D_800D45D4;
             } else if (c != 0) {
-                *(u16 *)(p + 0x20) = D_8018A22A[c];
-                arg = D_8018A2E4[((Unkstruct_80078E78 *)cach)->unk48];
+                *(u16 *)(p + 0x20) = engData_80182316[c];
+                arg = engData_801823D0[((Unkstruct_80078E78 *)cach)->unk48];
             } else {
                 goto Lskip;
             }
@@ -1122,7 +1122,7 @@ void func_80176734(s32 param_1)
         p = *(s32 *)(((pv << 16) >> 14) + st + 0x28);
         k = ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48;
         ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48 = k + 1;
-        *(u8 *)(p + 0xD) = D_8018A2D8[k];
+        *(u8 *)(p + 0xD) = engData_801823C4[k];
     }
 
     /* ---- block D: field 0x2E (equality-first: the ne-arm must be out of line) ---- */
@@ -1136,7 +1136,7 @@ void func_80176734(s32 param_1)
     {
         s32 pp = *(s32 *)(((pv << 16) >> 14) + st + 0x28);
         s32 t = (s32)(*(u16 *)(cach + 0x2E) << 16);
-        if (t != 0) *(u8 *)(pp + 0x49) = D_8018A2CC[t >> 20];
+        if (t != 0) *(u8 *)(pp + 0x49) = engData_801823B8[t >> 20];
         else        *(u8 *)(pp + 0x49) = 0xA0;
     }
 L9C0:
@@ -1491,7 +1491,7 @@ s16 y;
     t = x + 0xE;
     flag = 0x1000000;
     i = 0;
-    v = D_8018A300[tbli];
+    v = engData_801823EC[tbli];
     gg = ((u32)(p - 5)) & mk1;
     ca = 0x3000000;
     p[0] = gg | ca;
@@ -1572,7 +1572,7 @@ s16 idx;
 
     flag = 0x100;
     i = 0;
-    t = D_8018A300[idx];
+    t = engData_801823EC[idx];
     c = (t << 6) | 0x4016;
     *(u16 *)(p + 0xE) = c;
     p += 0x14;

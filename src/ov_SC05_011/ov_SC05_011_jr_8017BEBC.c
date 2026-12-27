@@ -134,10 +134,10 @@ void func_8017D0EC(s32 param_1, s16 *param_2) {
 
 void func_8017D118(void)
 {
-    switch (D_8019D154) {
+    switch (engData_801A585C) {
     case 0:
         D_8019D068 = 0;
-        D_8019D154 = 1;
+        engData_801A585C = 1;
         break;
     case 1:
         func_8017D174();

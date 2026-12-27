@@ -232,13 +232,13 @@ int func_8017D4FC(int param_1)
 /* $v0 at exit: addiu $v0, $zero, 0x1 at ov_SC03_099:0x8017D560 or addiu $v0, $v0, -0x1 at ov_SC03_099:0x8017D618 or andi $v0, $v0, 0xF at ov_SC03_099:0x8017D66C; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x130, ov_SC03_099 objdump */
 s32 func_8017D54C(void)
 {
-    switch (D_801BF3D4) {
+    switch (engData_801A585C) {
     case 0:
         D_801BF198 = 1;
         D_801BF19C = 0;
         D_801BF1A0 = 1;
         D_801BF1A4 = 1;
-        D_801BF3D4 = 1;
+        engData_801A585C = 1;
         break;
     case 1:
         if (--D_801BF198 == 0) {
@@ -640,7 +640,7 @@ void func_8017E694(s32 a0) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern u8 D_8018374C[];
+    extern u8 engData_8017EF34[];
     s32 t;
 
     if (guess_InitActorModel(a0, (s32)D_8019850C) != 0) {
@@ -650,7 +650,7 @@ void func_8017E694(s32 a0) {
         ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_801984EC;
         ((Unkstruct_801202A0 *)a0)->unkC4 = t | 0x2;
 
-        ((void (*)(s32, s32))guess_StartActorSequence)(a0, (s32)D_8018374C);
+        ((void (*)(s32, s32))guess_StartActorSequence)(a0, (s32)engData_8017EF34);
 
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unk75 = 0;
@@ -669,7 +669,7 @@ void func_8017E694(s32 a0) {
 
 void func_8017E754(void *a0) {
 
-    extern u8 D_8018374C[];
+    extern u8 engData_8017EF34[];
     if (guess_InitActorModel((s32)a0, (s32)D_801985D0) != 0) {
         void *a2 = CAST_SIGN(void *, (char *)a0, 0x20);
 
@@ -679,7 +679,7 @@ void func_8017E754(void *a0) {
         ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_801984EC;
         ((Unkstruct_801202A0 *)a0)->unkC4 |= 0x2;
 
-        ((void (*)(s32, s32))guess_StartActorSequence)((s32)a0, (s32)D_8018374C);
+        ((void (*)(s32, s32))guess_StartActorSequence)((s32)a0, (s32)engData_8017EF34);
 
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unk75 = 0;
@@ -814,9 +814,9 @@ void func_8017EADC(s32 a0) {
 
 void func_8017EC78(s32 a0) {
 
-    extern u8 D_8018374C[];
+    extern u8 engData_8017EF34[];
     if (guess_InitActorModel(a0, (s32)D_80198964) != 0) {
-        ((void (*)(s32, s32))guess_StartActorSequence)(a0, (s32)D_8018374C);
+        ((void (*)(s32, s32))guess_StartActorSequence)(a0, (s32)engData_8017EF34);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unk75 = 0;
         ((Unkstruct_801202A0 *)a0)->unk10.i.hi.u = D_80198998[((Unkstruct_801202A0 *)a0)->unkFC.h * 4];
@@ -921,13 +921,13 @@ void func_8017F094(void *a0) {
 }
 
 void func_8017F0D0(s32 a0) {
-    extern u8 D_8018374C[];
+    extern u8 engData_8017EF34[];
 
     s32 v0 = CAST_SIGN(u16, a0, 0x70) & 0xF;
     u16 flag;
 
     if (func_8012C438(a0, (s32)(D_8019A9C8 + v0 * 52)) != 0) {
-        ((void (*)(s32, s32))guess_StartActorSequence)(a0, (s32)D_8018374C);
+        ((void (*)(s32, s32))guess_StartActorSequence)(a0, (s32)engData_8017EF34);
         ((Unkstruct_801202A0 *)a0)->unk75 = 0;
         *(u32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x4) |= 0x8040;
 
@@ -965,16 +965,16 @@ void func_8017F224(int param_1)
     return;
 }
 
-extern u8 D_8018374C[];
+extern u8 engData_8017EF34[];
 
 void func_8017F274(a0)
 s32 a0;
 {
-    extern u8 D_8018374C[];
+    extern u8 engData_8017EF34[];
     u16 old_fc;
 
     if (guess_InitActorModel(a0, (s32)D_8019A91C) != 0) {
-        ((void (*)(s32, s32))guess_StartActorSequence)(a0, (s32)D_8018374C);
+        ((void (*)(s32, s32))guess_StartActorSequence)(a0, (s32)engData_8017EF34);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unk75 = 8;
         func_8001D0E8(((Unkstruct_801202A0 *)a0)->unk20.p, 0x104, 0xDC);

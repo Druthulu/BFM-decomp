@@ -21,7 +21,7 @@ int func_80135168(u16 arg0, u16 *p1, u16 *p2)
     ay = p2[1]; pb0->vy = ay; by = p1[1]; pac->vy = by; pb8->vy = ay - by;
     az = p2[2]; pb0->vz = az; bz = p1[2]; pac->vz = bz; pb8->vz = az - bz;
 
-    a1v = pac->vx; a2v = pac->vz; d94 = D_8018E6E8;
+    a1v = pac->vx; a2v = pac->vz; d94 = engData_801A4448;
     engData_801A4458 = 0;
     if (func_80134A74(arg0, a1v, a2v, d94)) {
         pb4 = engData_8017F1A0;

@@ -3573,7 +3573,7 @@ void func_80181C24(s32 a0)
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern u8 D_80187704[];
+extern u8 engData_8017EF34[];
 
 void func_80181CF8(s32 a0)
 {
@@ -3608,7 +3608,7 @@ L_cae4:
 L_setup:
     ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
     ((Unkstruct_801202A0 *)s0)->unk2 = 1;
-    guess_StartActorSequence(s0, (s32)D_80187704);
+    guess_StartActorSequence(s0, (s32)engData_8017EF34);
     func_801788B8(s0, (s32)func_80181E30);
 }
 
