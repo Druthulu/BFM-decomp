@@ -64,7 +64,11 @@ extern s32 guess_TestGameFlag(s32);
 
 #include "../shared/ov/func_801594E8.h"
 
-#include "../shared/ov/func_80159698__2a780a02.h"
+#define SHARED_FN func_80159698
+#define SHARED_SLOT D_80181864
+#include "../shared/ov/dispatch_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_801596D4.h"

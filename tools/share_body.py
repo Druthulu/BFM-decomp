@@ -943,11 +943,16 @@ def registry_merge(b, green, label):
     if found != set(drop):
         sys.exit(f"share_body: registry_merge: groups not found in config/dedup.us.yaml: {sorted(set(drop) - found)[:5]} (R43)")
     p.write_text("".join(kept))
+    r = subprocess.run(["git", "grep", "--untracked", "-E", r'^[ \t]*#[ \t]*include[ \t]+"', "--", "src"], cwd=REPO, capture_output=True, text=True,
+                       errors="surrogateescape", check=True)     # one pass: a landing can empty thousands of headers (T40.c6)
+    includers = collections.defaultdict(list)
+    for ln in r.stdout.splitlines():
+        f, _, text = ln.partition(":")
+        includers[os.path.basename(text.split('"')[1])].append(f)
     for h in sorted(g for g in green if b.cross[g]["old_groups"]):
         gone, left = [], []
         for hdr in b.cross[h]["old_headers"]:
-            r = subprocess.run(["git", "grep", "-l", "-F", f"/{os.path.basename(hdr)}\"", "--", "src"], cwd=REPO, capture_output=True, text=True)
-            users = [u for u in r.stdout.split() if u != hdr]
+            users = sorted({u for u in includers[os.path.basename(hdr)] if u != hdr})
             if users:
                 left.append((hdr, users[:3]))
                 continue

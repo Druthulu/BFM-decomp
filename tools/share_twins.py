@@ -48,6 +48,11 @@ another object at each: rename_sym --bulk refuses it. --inline writes the body o
 rename, same line count where the body fits the block); the landing replaces the copies, takes the members out of the cls_ group, and deletes a cls_
 header nobody includes any more. The sites of other functions keep the header and its D_ name.
 
+SLOT BODIES (T40.c6). DIR/slots.tsv (body, file, line of the site as the census has it, the site's symbols) lands DIR/<body>.h as src/shared/ov/<body>.h:
+the function is SHARED_FN and its data SHARED_SLOT (SHARED_SLOT_B, ..), both #defined at the include site with the names the overlay has today. One body
+then serves functions of any address, so a byte-identical class that runs across addresses keeps one source, and no rename is needed. --joint and --land
+take it beside picks.tsv or alone (picks.tsv may be empty). Its registry group is `S_<body>`; a later landing of the same body adds its members to it.
+
 THE LANDING. `--land DIR`: on the renamed, committed, built tree. The joint judge first, one refusal stops it. Then src/shared/ov/func_<ADDR>.h (DIR's text
 under a one-line banner), an #include at every site, the comment block that names the function above each site out, decls.tsv, edits.tsv, the family's old
 headers and groups out and one h_text group in, types without a user out, scratch_cmp --full (all identical), lever_residue rows of the removed bodies
@@ -293,7 +298,8 @@ def edit_header(text, name, addr, decl, old, order):
 
 def read_decls(d):
     """[(name, declaration, file or "")] of DIR/decls.tsv. name = an object's neutral name, or a function's (its line is rewritten where a dir header
-    has one). A row with a file rewrites that file's own line: for an address two objects share, whose types cannot both stand in the dir header."""
+    has one). A row with a file rewrites that file's own line: for an address two objects share, whose types cannot both stand in the dir header, and for
+    a function or a D_ symbol that means something else in other overlays."""
     p = d and d / "decls.tsv"
     return [tuple((ln + "\t").split("\t")[:3]) for ln in p.read_text().splitlines() if ln and ln[0] != "#"] if p and p.is_file() else []
 
@@ -310,6 +316,11 @@ def apply_decls(fl, decls, root, spell):
             text = new = p.read_text(errors="surrogateescape")
             for n, decl, only in sorted(decls):
                 if f != (only or header):
+                    continue
+                if only and not NAME.fullmatch(n):    # one file's own line, function or data, under the name it has today
+                    new, k = re.subn(rf"(?m)^extern\b[^;]*\b{re.escape(n)}\b[^;]*;", lambda _m: decl, new)
+                    if not k and re.fullmatch(r"D_[0-9A-F]{8}", n):
+                        new = edit_header(new, n, int(n[2:], 16), decl, n, lambda x: int(x[2:], 16) if re.fullmatch(r"D_[0-9A-F]{8}", x) else fl.stacked[a].get(x))
                     continue
                 if not NAME.fullmatch(n):
                     new = re.sub(rf"(?m)^extern\b[^;]*\b{re.escape(n)}\([^;]*;", lambda _m: decl, new)
@@ -455,6 +466,60 @@ def picked_objects(fl, d):
     return objects_of(fl, [(None, None, [dict(body=sc.mask_text(f.read_text(errors="surrogateescape")), src=str(f))]) for f in read_picks(d).values()])
 
 
+COPY_NOTES = ["byte-neutral return", "unstuck"]      # words of comments about how a private copy was matched that don't name the function
+SLOTS = ("SHARED_SLOT", "SHARED_SLOT_B", "SHARED_SLOT_C")
+
+
+def read_slots(d):
+    """{body: {(file, line): [symbols]}} of DIR/slots.tsv."""
+    out, p = {}, d / "slots.tsv"
+    for ln in p.read_text().splitlines() if p.is_file() else ():
+        if ln and ln[0] != "#":
+            body, tu, line, syms = ln.split("\t")
+            out.setdefault(body, {})[tu, int(line)] = syms.split(",")
+    return out
+
+
+def slot_block(own, syms, include):
+    """The lines of a slot body's site."""
+    par = [("SHARED_FN", own)] + list(zip(SLOTS, syms))
+    return [f"#define {n} {v}" for n, v in par] + [include] + [f"#undef {n}" for n, _v in reversed(par)]
+
+
+def slot_sites(fl, slots):
+    """{body: [site]}: as Fleet.sites, with `syms` and `at` = [(overlay, address)]: a slot body's sites have many addresses."""
+    want = {k: (body, syms) for body, rows in slots.items() for k, syms in rows.items()}
+    if len(want) != sum(map(len, slots.values())):
+        sys.exit("share_twins: slots.tsv names a site twice")
+    out, seen = {b: {} for b in slots}, set()
+    for a in sorted(fl.forms):
+        for addr, r in sorted(fl.forms[a].items()):
+            k = (r.get("tu"), r.get("line"))
+            if k not in want or r["form"] not in ("def", "include", "param-include"):
+                continue
+            z, e, par = r["line"], r["end"] if r["form"] == "def" else r["line"], {}
+            if r["form"] == "param-include":
+                z, e, par = param_block(fl.lines(r["tu"]), r["line"])
+            seen.add(k)
+            out[want[k][0]].setdefault(k, dict(tu=r["tu"], line=z, end=e, own=r["name"], private=r["form"] == "def", header=r.get("header"), params=par,
+                                               syms=want[k][1], members=[], at=[]))
+            out[want[k][0]][k]["members"].append(a)
+            out[want[k][0]][k]["at"].append((a, addr))
+    if set(want) - seen:
+        sys.exit(f"share_twins: slots.tsv: no function at {sorted(set(want) - seen)[:3]}")
+    return {b: list(x.values()) for b, x in out.items()}
+
+
+def slot_home(sites, body, head):
+    """(old header, line of its definition) of a parameterised header whose text is the slot body with the site's own symbols; None when no text is."""
+    norm = lambda t: sc._norm(sc.mask_text(t), [])
+    for h, s in sorted({s["header"]: s for s in sites if s["params"]}.items()):
+        text, sub = "\n".join(head(h)), dict(zip(s["syms"], SLOTS))
+        if norm(re.sub(r"\b\w+\b", lambda m: sub.get(m.group(0), m.group(0)), sb.strip_banner(text))) == norm(body):
+            return h, next(r for r in sc.scan_text(text, h, shared_defs=None) if r["form"] == "def" and r["name"] == "SHARED_FN")["line"]
+    return None
+
+
 def run_joint(fl, d, out, jobs):
     """--joint: every site's file compiled once with ALL picked texts, decls.tsv and edits.tsv (C0755: judged alone, a family meets its neighbours'
     old copies beside the new declarations). -> the number of refused files; OUT/joint.tsv."""
@@ -466,6 +531,11 @@ def run_joint(fl, d, out, jobs):
         by[hdr] = body
         for s in fl.sites(fam):
             per[s["tu"]].append((s, hdr, sorted(set(NAME.findall(sc.mask_text(body))))))
+    slots = read_slots(d)
+    for b, ss in slot_sites(fl, slots).items():
+        by[f"src/shared/ov/{b}__pick.h"] = (d / f"{b}.h").read_text(errors="surrogateescape")
+        for s in ss:
+            per[s["tu"]].append((s, f"src/shared/ov/{b}__pick.h", None))
     pr, base, head = probe_setup(fl, set(per), d, jobs)
     for hdr, body in by.items():
         (base / hdr).write_text(body, errors="surrogateescape")
@@ -473,6 +543,10 @@ def run_joint(fl, d, out, jobs):
     for tu, ss in sorted(per.items()):
         js = []
         for s, hdr, names in ss:
+            if names is None:
+                js.append(dict(tu=tu, line=s["line"], end=s["end"], own=s["own"], names=[s["own"]], new="\n".join(slot_block(s["own"], s["syms"], m2h.include_line(tu, hdr))),
+                               hdr=hdr, probe=hdr, htext=by[hdr]))
+                continue
             macros, miss = site_macros(fl, s, names)
             if miss:
                 sys.exit(f"share_twins: {tu}: {s['members'][0]} has no {miss}")
@@ -485,7 +559,7 @@ def run_joint(fl, d, out, jobs):
     (out / "joint.tsv").write_text("".join(f"{os.path.basename(j[0]['hdr'])}\t-\t{t}\t-\t{r['v']}\t{' '.join((r['detail'] + ' | ' + r['what']).split())}\n"
                                            for (t, j), r in zip(work, res)), errors="surrogateescape")
     bad = [(t, r) for (t, _j), r in zip(work, res) if r["v"] != "OK"]
-    log(f"share_twins: joint: {len(work)} files with {len(picks)} families: {len(work) - len(bad)} OK, {len(bad)} refused")
+    log(f"share_twins: joint: {len(work)} files with {len(picks)} families and {len(slots)} slot bodies: {len(work) - len(bad)} OK, {len(bad)} refused")
     for t, r in bad[:12]:
         log(f"  {t}: {r['v']} {r['detail'][:200]} | {r['what'][:200]}")
     for x in (base, head):
@@ -769,10 +843,20 @@ def note_block(lines, masked, line, names):
     return None
 
 
-def land_edits(fl, picks):
-    """The site edits of a landing. -> (edits {file: [(first line, last line, new lines)]}, headers {path: text}, families [dict(addr, fam, sites, hdr,
-    own, old headers)], text of the private copies that go, comment lines that go)."""
+def land_edits(fl, picks, d):
+    """The site edits of a landing. -> (edits {file: [(first line, last line, new lines)]}, headers {path: text}, bodies [dict(gid, sites, hdr, unit = the
+    name the header defines, members = {(overlay, address): name}, old headers)], text of the private copies that go, comment lines that go)."""
     edits, headers, fams, gone, notes = collections.defaultdict(list), {}, [], [], 0
+
+    def private_copy(s, lines, masked, names):
+        nonlocal notes
+        if s["private"]:
+            gone.append("\n".join(lines[s["line"] - 1:s["end"]]))
+        at = note_block(lines, masked, s["line"], names)
+        if at:
+            z = at[1] + (at[1] + 1 < s["line"] - 1 and not lines[at[1] + 1].strip() and (not at[0] or not lines[at[0] - 1].strip()))
+            edits[s["tu"]].append((at[0] + 1, z + 1, []))
+            notes += at[1] - at[0] + 1
     for a, f in picks.items():
         fam, body = fl.family(a), f.read_text(errors="surrogateescape")
         fl.learn(fam, body)
@@ -790,14 +874,20 @@ def land_edits(fl, picks):
                 sys.exit(f"share_twins: {s['tu']}: {ren[0][1]} is not renamed: --map FILE --joint DIR, then rename_sym.py --bulk FILE, build, commit")
             new = [f"#define {n} {v}" for n, v in ren] + [m2h.include_line(s["tu"], hdr)] + [f"#undef {n}" for n, _v in ren]
             edits[s["tu"]].append((s["line"], s["end"], new))
-            if s["private"]:
-                gone.append("\n".join(lines[s["line"] - 1:s["end"]]))
-            at = note_block(lines, masked, s["line"], [own, f"func_{a:08X}"])
-            if at:
-                z = at[1] + (at[1] + 1 < s["line"] - 1 and not lines[at[1] + 1].strip() and (not at[0] or not lines[at[0] - 1].strip()))
-                edits[s["tu"]].append((at[0] + 1, z + 1, []))
-                notes += at[1] - at[0] + 1
-        fams.append(dict(addr=a, fam=fam, sites=sites, hdr=hdr, own=own, old={s["header"] for s in sites if not s["private"]}))
+            private_copy(s, lines, masked, [own, f"func_{a:08X}"])
+        fams.append(dict(gid=f"T_func_{a:08X}", sites=sites, hdr=hdr, unit=own, slot=False, members={(m, a): own for m in fam[4]},
+                         old={s["header"] for s in sites if not s["private"]}))
+    masks = {}
+    for b, sites in slot_sites(fl, read_slots(d)).items():
+        hdr = f"src/shared/ov/{b}.h"
+        headers[hdr] = (d / f"{b}.h").read_text(errors="surrogateescape")
+        for s in sites:
+            if s["tu"] not in masks:
+                masks[s["tu"]] = sc.mask_text("\n".join(fl.lines(s["tu"]))).split("\n")
+            edits[s["tu"]].append((s["line"], s["end"], slot_block(s["own"], s["syms"], m2h.include_line(s["tu"], hdr))))
+            private_copy(s, fl.lines(s["tu"]), masks[s["tu"]], sorted({s["own"], *(f"func_{t:08X}" for _a, t in s["at"])}) + COPY_NOTES)
+        fams.append(dict(gid=f"S_{b}", sites=sites, hdr=hdr, unit="SHARED_FN", slot=True, members={x: s["own"] for s in sites for x in s["at"]},
+                         old={s["header"] for s in sites if not s["private"]}))
     return edits, headers, fams, "\n".join(gone), notes
 
 
@@ -884,10 +974,10 @@ def run_inline(fl, addrs):
 
 def split_groups(groups, fams):
     """What a landing does to the old registry groups. A cls_ header serves other functions too, so its group only loses the landed members.
-    fams = [(address, members, {old header})]. -> ([[ids that go] per family], {id: {(binary, vram)} that leave a group which stays}); each id once."""
+    fams = [({(binary, vram)}, {old header})]. -> ([[ids that go] per family], {id: {(binary, vram)} that leave a group which stays}); each id once."""
     out, partial, taken = [], {}, set()
-    landed = {(m, a) for a, mem, _old in fams for m in mem}
-    for a, _mem, old in fams:
+    landed = {x for mem, _old in fams for x in mem}
+    for _mem, old in fams:
         gone = []
         for g in groups:
             if g.get("source") not in old or g["id"] in taken:
@@ -925,23 +1015,24 @@ def run_land(fl, d, out, jobs, label, dry):
     if dirty:
         sys.exit("share_twins: --land judges against HEAD; commit or restore src/, include/ and config/ first")
     picks = read_picks(d)
-    edits, headers, fams, gone, notes = land_edits(fl, picks)
+    edits, headers, fams, gone, notes = land_edits(fl, picks, d)
     if run_joint(fl, d, out, jobs):
         log("share_twins: nothing written: a file refuses the texts")
         return False
-    log(f"share_twins: {len(picks)} families, {sum(len(x['sites']) for x in fams)} sites in {len(edits)} files; {notes} comment lines about the matching go")
+    log(f"share_twins: {len(fams)} bodies, {sum(len(x['sites']) for x in fams)} sites in {len(edits)} files; {notes} comment lines about the matching go")
     # the registry, worked out before the first write: the family's old groups out, one h_text group in
     groups, cross, new_groups = yaml.safe_load((REPO / "config/dedup.us.yaml").read_text())["groups"], {}, []
     for x in fams:                                   # --inline took the include away, the registry still has the member
-        x["old"] |= {g["source"] for g in groups if any(m.get("vram") == x["addr"] and m.get("binary") in x["fam"][4] for m in g.get("members") or [] if isinstance(m, dict))}
-    gone_ids, partial = split_groups(groups, [(x["addr"], x["fam"][4], x["old"] | {x["hdr"]}) for x in fams])
+        if x["slot"]:                                # an earlier landing's members of the same body stay with it
+            x["members"] = {(m["binary"], m["vram"]): m["name"] for g in groups if g.get("source") == x["hdr"] for m in g["members"]} | x["members"]
+        x["old"] |= {g["source"] for g in groups if any((m.get("binary"), m.get("vram")) in x["members"] for m in g.get("members") or [] if isinstance(m, dict))}
+    gone_ids, partial = split_groups(groups, [(set(x["members"]), x["old"] | {x["hdr"]}) for x in fams])
     taken = set()
     for x, own_groups in zip(fams, gone_ids):
-        cross[x["hdr"]] = dict(gid=f"T_func_{x['addr']:08X}", old_groups=own_groups, old_headers=sorted(x["old"] - {x["hdr"]} - taken))
+        cross[x["hdr"]] = dict(gid=x["gid"], old_groups=own_groups, old_headers=sorted(x["old"] - {x["hdr"]} - taken))
         taken |= x["old"]
-        rec = next(r for r in sc.scan_text(headers[x["hdr"]], x["hdr"], shared_defs=None) if r["form"] == "def" and r["name"] == x["own"])
-        new_groups.append((cross[x["hdr"]]["gid"], rec["text_hash"], x["hdr"], x["own"],
-                           [(m, x["addr"], x["own"], fl.fns[m][x["addr"]][1]) for m in sorted(x["fam"][4])]))
+        rec = next(r for r in sc.scan_text(headers[x["hdr"]], x["hdr"], shared_defs=None) if r["form"] == "def" and r["name"] == x["unit"])
+        new_groups.append((x["gid"], rec["text_hash"], x["hdr"], x["unit"], [(m, t, nm, fl.fns[m][t][1]) for (m, t), nm in sorted(x["members"].items())]))
     clash = [g["id"] for g in groups if g["id"] in {n[0] for n in new_groups} - {i for ids in gone_ids for i in ids}]
     if clash:
         sys.exit(f"share_twins: the registry has {clash} already")
@@ -971,26 +1062,29 @@ def run_land(fl, d, out, jobs, label, dry):
     if subprocess.run([sys.executable, str(REPO / "tools/scratch_cmp.py"), "--full", "-j", str(jobs)], cwd=REPO).returncode:
         log("share_twins: scratch_cmp is red: src/ and the registry are edited, no other ledger is; restore src/ include/ config/")
         return False
-    keys = {(s["tu"], x["own"]) for x in fams for s in x["sites"]} | {(h, x["own"]) for x in fams for h in x["old"]}
+    keys = {(s["tu"], s["own"]) for x in fams for s in x["sites"]} | {(h, x["unit"]) for x in fams for h in x["old"] - {x["hdr"]}}
     rows = drop_rows(keys)
     for row in rows:
         log(f"  lever_residue row dropped: {row}")
-    kept = kept_rows(rows, {x["own"]: (x["hdr"], headers[x["hdr"]]) for x in fams})
+    twins = {x["unit"]: x["hdr"] for x in fams if not x["slot"]}   # a slot body's functions have other names at other sites: their rows are the gates' to list
+    kept = kept_rows(rows, {n: (h, headers[h]) for n, h in twins.items()})
     if kept:
         p = REPO / "config/lever_residue.tsv"
         p.write_text(p.read_text().rstrip("\n") + "\n" + "\n".join(kept) + "\n")
         log(f"share_twins: {len(kept)} of them kept under the shared header, whose text has the lever")
     for f in ("config/kr_view_casts.tsv", "config/ret_view_casts.tsv", "config/lying_exceptions.tsv"):
-        text, n = moved_defs((REPO / f).read_text(), {x["own"]: x["hdr"] for x in fams})
+        text, n = moved_defs((REPO / f).read_text(), twins)
         if n:
             (REPO / f).write_text(text)
             log(f"share_twins: {f}: {n} def_file cells name the shared header, one row per body")
     # restruct: a header takes over the row of a copy only when its text IS that copy's; otherwise the residue step writes it a row
     moves = []
     for x in fams:
-        at = text_home(x["sites"], sc._norm(sc.mask_text(picks[x["addr"]].read_text(errors="surrogateescape")), []), head_text)
+        text = headers[x["hdr"]]
+        at = (slot_home(x["sites"], sb.strip_banner(text), head_text) if x["slot"] else
+              text_home(x["sites"], sc._norm(sc.mask_text(sb.strip_banner(text)), []), head_text))
         if at:
-            moves.append((f"T_{x['addr']:08X}", at[0], x["own"], x["hdr"], at[1]))
+            moves.append((x["gid"], at[0], x["unit"], x["hdr"], at[1]))
     if moves:
         sb.rekey_restruct(moves, label)
     # the neighbours edits.tsv changed hold cast sites too: every source dir of the families, not the headers alone
@@ -1057,10 +1151,28 @@ def deletions(old, new):
     return out if j == len(new) else None
 
 
+def new_homes(old_groups, new_groups):
+    """{old header, or (binary, function name): slot body} from the registry before and after a landing: where a member's text went."""
+    at = {(m["binary"], m["vram"]): (g["source"], m["name"]) for g in new_groups if g["id"].startswith("S_") for m in g.get("members") or [] if isinstance(m, dict)}
+    out = {(b, nm): src for (b, _v), (src, nm) in at.items()}
+    for g in old_groups:
+        for m in g.get("members") or []:
+            if isinstance(m, dict) and at.get((m.get("binary"), m.get("vram")), (g["source"],))[0] != g["source"]:
+                out[g["source"]] = at[m["binary"], m["vram"]][0]
+                break
+    return out
+
+
 def run_settle(path):
     """--settle LOG (docstring, THE LANDING). -> the number of cites it could not place"""
     at = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=REPO, capture_output=True, text=True).stdout.strip()
     maps, texts, todo, done = {}, {}, [], collections.Counter()
+    import yaml
+    load = lambda t: yaml.load(t, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))["groups"]
+    slot = new_homes(load("\n".join(head_text("config/dedup.us.yaml"))), load((REPO / "config/dedup.us.yaml").read_text()))
+    binaries = collections.defaultdict(list)
+    for a, d in sc.fleet_and_dirs()[1].items():
+        binaries[d.rstrip("/")].append(a)
 
     def target(rel, line):
         """(file, line map) that carries this line of HEAD's file: the file itself, or the shared body of the function that stood there."""
@@ -1079,11 +1191,17 @@ def run_settle(path):
         for h in new_headers if fn else ():
             if re.search(rf"^[A-Za-z_][^;\n]*\b{fn[2]}\s*\(", new_headers[h], re.M):
                 hdr = h
+        top = 0                                      # a slot body: the old function's lines against the new function's, whose heads differ
+        if fn and not hdr:
+            hdr = slot.get(rel) or next((slot[a, fn[2]] for a in binaries[os.path.dirname(rel)] if (a, fn[2]) in slot), None)
+            if hdr:
+                new_headers.setdefault(hdr, (REPO / hdr).read_text(errors="surrogateescape"))
+                top = next(r for r in sc.scan_text(new_headers[hdr], hdr, shared_defs=None) if r["form"] == "def")["line"] - 1
         if not hdr:
             return None
         if (rel, fn) not in maps:
-            body = line_map(old[fn[0] - 1:fn[1]], new_headers[hdr].split("\n"))
-            maps[rel, fn] = [(None, False)] * (fn[0] - 1) + body
+            body = line_map(old[fn[0] - 1:fn[1]], new_headers[hdr].split("\n")[top:])
+            maps[rel, fn] = [(None, False)] * (fn[0] - 1) + [(n and n + top, x) for n, x in body]
         return hdr, maps[rel, fn]
     new = subprocess.run(["git", "status", "--porcelain", "-uall", "--", "src/shared/ov"], cwd=REPO, capture_output=True, text=True, check=True).stdout
     new_headers = {ln[3:]: (REPO / ln[3:]).read_text(errors="surrogateescape") for ln in new.splitlines() if re.search(r"/func_[0-9A-F]{8}\.h$", ln) and "D" not in ln[:2]}
@@ -1197,9 +1315,33 @@ def selftest():
     mem = lambda *x: [dict(binary=b, vram=v) for b, v in x]
     went, part = split_groups([dict(id="X_1", source="c.h", members=mem(("ov_A", 1), ("ov_B", 2))), dict(id="X_2", source="d.h", members=mem(("ov_A", 1))),
                                dict(id="X_3", source="d.h", binaries=["ov_A"])],
-                              [(1, ["ov_A", "ov_B"], {"c.h", "d.h"})])
+                              [({("ov_A", 1), ("ov_B", 1)}, {"c.h", "d.h"})])
     if went != [["X_2", "X_3"]] or part != {"X_1": {("ov_A", 1)}} or strip_members(text, part) != text.replace(row("ov_A", 1), "", 1):
         bad.append("a cls_ group keeps the members of other functions")
+    if slot_block("f", ["D_1", "D_2"], '#include "x.h"') != ["#define SHARED_FN f", "#define SHARED_SLOT D_1", "#define SHARED_SLOT_B D_2", '#include "x.h"',
+                                                            "#undef SHARED_SLOT_B", "#undef SHARED_SLOT", "#undef SHARED_FN"]:
+        bad.append("a slot body's site")
+    import types
+    rows = {"ov_A": {1: dict(form="def", name="f", tu="a.c", line=1, end=3)}, "ov_A2": {1: dict(form="def", name="f", tu="a.c", line=1, end=3)},
+            "ov_B": {2: dict(form="param-include", name="g", tu="b.c", line=2, header="c.h")}}
+    fl = types.SimpleNamespace(forms=rows, lines=lambda _tu: ["#define SHARED_FN g", '#include "c.h"', "#undef SHARED_FN"])
+    got = slot_sites(fl, {"b": {("a.c", 1): ["D_1"], ("b.c", 2): ["D_2"]}})["b"]
+    if [(x["line"], x["end"], x["own"], x["at"], x["private"]) for x in got] != [(1, 3, "f", [("ov_A", 1), ("ov_A2", 1)], True), (1, 3, "g", [("ov_B", 2)], False)]:
+        bad.append("the sites of a slot body, at many addresses")
+    try:
+        slot_sites(fl, {"b": {("a.c", 2): ["D_1"]}})
+        bad.append("a slots.tsv row where no function is")
+    except SystemExit:
+        pass
+    old = {"c.h": ["/* banner */", "void SHARED_FN(void) {", "    D_2();", "}"]}
+    if slot_home(got, "void SHARED_FN(void)\n{\n    SHARED_SLOT();\n}\n", old.get) != ("c.h", 2):
+        bad.append("the cls_ header a slot body came from")
+    if slot_home(got, "void SHARED_FN(void)\n{\n    SHARED_SLOT(1);\n}\n", old.get):
+        bad.append("a cls_ header with another text")
+    before = [dict(id="X_1", source="c.h", members=mem(("ov_A", 1), ("ov_B", 2))), dict(id="S_b", source="b.h", members=mem(("ov_C", 3)))]
+    after = [dict(id="S_b", source="b.h", members=[dict(binary=b, vram=v, name=n) for b, v, n in (("ov_A", 1, "f"), ("ov_B", 2, "g"), ("ov_C", 3, "h"))])]
+    if new_homes(before, after) != {"c.h": "b.h", ("ov_A", "f"): "b.h", ("ov_B", "g"): "b.h", ("ov_C", "h"): "b.h"}:
+        bad.append("where a cited line of an old header went")
     obj = (REPO / "build/src/ov_SC01_000/ov_SC01_000.o").read_bytes()
     rel = next((o, n) for o, t, n in sb.elf_parts(obj)[2][".text"] if t == 6 and n.startswith("D_801"))
     at = obj.index(sb.elf_parts(obj)[0][".text"]) + rel[0]
@@ -1209,7 +1351,7 @@ def selftest():
         bad.append("a changed addend")
     if resolved(obj, lambda x: addr(x) + 4 if x == rel[1] else addr(x)) == resolved(obj, addr):
         bad.append("a wrong slot map")
-    print("share_twins --selftest: " + (f"FAILED: {bad}" if bad else "21 planted cases OK"))
+    print("share_twins --selftest: " + (f"FAILED: {bad}" if bad else "27 planted cases OK"))
     return 1 if bad else 0
 
 

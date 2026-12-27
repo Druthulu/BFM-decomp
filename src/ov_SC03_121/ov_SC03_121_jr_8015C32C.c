@@ -1840,9 +1840,11 @@ extern int engData_801A45C8[];
 
 #include "../shared/ov/func_801622C4.h"
 
-void func_80162330(void *a0) {
-    D_80184CE4[((Dst *)a0)->unk15]();
-}
+#define SHARED_FN func_80162330
+#define SHARED_SLOT D_80184CE4
+#include "../shared/ov/dispatch_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8016236C.h"

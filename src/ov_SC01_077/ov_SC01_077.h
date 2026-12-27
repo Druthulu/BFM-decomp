@@ -317,7 +317,7 @@ extern u8 D_80189078;
 extern u8 D_8018909C;
 extern u8 D_801890C0;
 extern u8 D_801890E4;
-extern void (*D_80189108[])(void *);
+extern void (*D_80189108[])(void);
 extern unsigned char D_8018911C;
 extern int engData_80181218;
 extern u8 D_8018913C[];

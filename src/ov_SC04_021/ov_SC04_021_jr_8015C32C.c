@@ -919,7 +919,11 @@ extern int engData_801A45C8[];
 
 #include "../shared/ov/func_801622C4.h"
 
-#include "../shared/ov/func_80162330__9950e1fa.h"
+#define SHARED_FN func_80162330
+#define SHARED_SLOT D_80181DD8
+#include "../shared/ov/dispatch_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8016236C.h"

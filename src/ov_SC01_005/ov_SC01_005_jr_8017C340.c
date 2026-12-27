@@ -420,7 +420,9 @@ void func_8017D220(void) {
 }
 
 #define SHARED_FN func_8017D26C
-#include "../shared/ov/cls_84b37d513a1c.h"
+#define SHARED_SLOT D_80185EAC
+#include "../shared/ov/dispatch_unk15.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 s32 func_8017D2A8(s32 a0) {
@@ -435,7 +437,9 @@ s32 func_8017D2A8(s32 a0) {
 #undef SHARED_FN
 
 #define SHARED_FN func_8017D310
-#include "../shared/ov/cls_e2e1ece8afbe.h"
+#define SHARED_SLOT D_80185EB4
+#include "../shared/ov/dispatch_unk15.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 s32 func_8017D34C(s32 a0) {

@@ -1112,7 +1112,9 @@ extern void func_800D23D0(void *a0);
 #include "../shared/ov/func_8017E724__aa7171c4.h"
 
 #define SHARED_FN func_8017E778
-#include "../shared/ov/cls_249250d08a19.h"
+#define SHARED_SLOT D_8018963C
+#include "../shared/ov/dispatch_unk15.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #include "../shared/ov/func_8017E7B4__db514c4d.h"

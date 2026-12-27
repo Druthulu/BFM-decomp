@@ -474,7 +474,9 @@ void func_8017BEBC(s32 arg0)
 #undef SHARED_FN
 
 #define SHARED_FN func_8017D8E4
-#include "../shared/ov/cls_9240f5792daa.h"
+#define SHARED_SLOT D_801860B8
+#include "../shared/ov/dispatch_unk15.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 s32 func_8017D920(s32 a0) {

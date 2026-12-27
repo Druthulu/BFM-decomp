@@ -77,7 +77,9 @@ void func_8017D0A0(void)
 }
 
 #define SHARED_FN func_8017D0E0
-#include "../shared/ov/cls_6e53c7792347.h"
+#define SHARED_SLOT D_80189BBC
+#include "../shared/ov/dispatch_unk15.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 s32 func_8017D11C(s32 a0) {
@@ -111,7 +113,9 @@ s32 func_8017D1C0(s32 a0) {
 #undef SHARED_FN
 
 #define SHARED_FN func_8017D29C
-#include "../shared/ov/cls_dd2e53a39dfa.h"
+#define SHARED_SLOT D_80189BD0
+#include "../shared/ov/dispatch_unk15.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #define SHARED_FN func_8017D2D8

@@ -208,10 +208,11 @@ extern s32 guess_TestGameFlag(s32);
 
 
 
-void func_80159698(void *a0) {
-
-    D_8018C9F8[((Unkstruct_80159698_2 *)a0)->unk15]();
-}
+#define SHARED_FN func_80159698
+#define SHARED_SLOT D_8018C9F8
+#include "../shared/ov/dispatch_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_801596D4.h"

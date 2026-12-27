@@ -665,7 +665,9 @@ void func_8017F40C(s32 a0, s32 a1) {
 }
 
 #define SHARED_FN func_8017F6C4
-#include "../shared/ov/cls_cdb8ba3f7f6b.h"
+#define SHARED_SLOT D_8018F818
+#include "../shared/ov/dispatch_unk15.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 s32 func_8017F700(s32 a0) {

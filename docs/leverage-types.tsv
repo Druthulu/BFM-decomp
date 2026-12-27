@@ -4,9 +4,9 @@ rank	type	file_line	reach	sites	holders
 3	SVECTOR	include/struct_types.h:8	1423	6778	946
 4	Unkstruct_800B5BD8	include/struct_types.h:448	1267	3495	3
 5	Unkstruct_8001C9D0	include/struct_types.h:56	1069	4434	0
-6	Dst	include/struct_types.h:1475	1003	1697	0
-7	Unkstruct_8011D030	include/struct_types.h:525	917	8648	0
-8	Unkstruct_80126948	include/struct_types.h:1973	817	2917	2
+6	Unkstruct_8011D030	include/struct_types.h:525	917	8648	0
+7	Unkstruct_80126948	include/struct_types.h:1973	817	2917	2
+8	Dst	include/struct_types.h:1475	760	1454	0
 9	Unkstruct_8011F7A8	include/struct_types.h:2226	760	3280	0
 10	Unkstruct_8011DB30	include/struct_types.h:467	679	3689	0
 11	Unkstruct_80078E78	include/struct_types.h:579	383	8855	1

@@ -6,7 +6,7 @@
 scope	name	kind	cause	evidence
 game	func_800133E4	func	compile	src/800.c:465: too few arguments to function `func_800133E4'
 game	func_8001534C	func	compile	src/ov_SC01_077/ov_SC01_077_jr_80135888.c:21: conflicting types for `func_8001534C'
-game	func_8001C1E4	func	compile	src/ov_SC07_000/ov_SC07_000_jr_8017BEBC.c:984: incompatible type for argument 2 of `func_8001C1E4'
+game	func_8001C1E4	func	compile	src/ov_SC07_000/ov_SC07_000_jr_8017BEBC.c:986: incompatible type for argument 2 of `func_8001C1E4'
 game	func_8002AC00	func	compile	src/ov_SC01_077/ov_SC01_077_jr_80183CF4.c:372: conflicting types for `func_8002AC00'
 game	func_80040DE8	func	def-conflict	src/sgap_4.c: func_8003DC90: or $2,$7,$2 -> or $17,$7,$2
 game	func_80041354	func	def-conflict	src/sgap_4.c: func_8003DC90: move $20,$7 -> move $19,$7
@@ -917,7 +917,7 @@ ov_SC03_109	func_80161D88	func	def-conflict	src/ov_SC03_109/ov_SC03_109_after.c:
 ov_SC03_109	func_80177B5C	func	def-conflict	src/ov_SC03_109/ov_SC03_109_jr_801734BC.c:3613: argument `bits' doesn't match prototype
 ov_SC03_109	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_109/ov_SC03_109_jr_8017AE2C.c: func_8017BEBC: lh $3,36($sp) -> lhu $3,36($sp)
 ov_SC03_109	guess_TestGameFlag	func	def-conflict	src/ov_SC03_109/ov_SC03_109.c: src/ov_SC03_109/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_109	guess_TickWaitTimer	func	compile	src/ov_SC03_109/ov_SC03_109_jr_8017C180.c:284: too few arguments to function `guess_TickWaitTimer'
+ov_SC03_109	guess_TickWaitTimer	func	compile	src/ov_SC03_109/ov_SC03_109_jr_8017C180.c:286: too few arguments to function `guess_TickWaitTimer'
 ov_SC03_110	func_800132BC	func	def-conflict	src/ov_SC03_110/ov_SC03_110_jr_8013C98C.c: src/ov_SC03_110/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
 ov_SC03_110	func_80013478	func	def-conflict	src/ov_SC03_110/ov_SC03_110_jr_8012ACE0.c: src/ov_SC03_110/../shared/ov/func_8012AE00.h:5: conflicting types for `func_80013478'
 ov_SC03_110	func_800139C8	func	def-conflict	src/ov_SC03_110/ov_SC03_110_jr_80154C24.c: src/ov_SC03_110/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'

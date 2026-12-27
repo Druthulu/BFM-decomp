@@ -1841,7 +1841,9 @@ extern int engData_801A45C8[];
 #include "../shared/ov/func_801622C4.h"
 
 #define SHARED_FN func_80162330
-#include "../shared/ov/cls_9240f5792daa.h"
+#define SHARED_SLOT D_801860B8
+#include "../shared/ov/dispatch_unk15.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
