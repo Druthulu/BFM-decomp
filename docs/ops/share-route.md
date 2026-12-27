@@ -27,3 +27,9 @@ Traps: cookbook C0753 (the judge), C0754 (what moves besides the definition), C0
 A row = one class that does not share everywhere, with what refused it and how the second attempt ended. The check fails both ways: an
 unledgered copy is a violation, and a row nothing needs any more (its class is gone, or shares one source) is stale: delete it.
 1 row is left of 615 (`ebc6c5b4bc44` in resident).
+
+## Shape twins: one text, another address per overlay (3.45 T40)
+`PY tools/share_census.py --twins -j 16` (16 s, needs a current build) measures them from the objects' relocations and writes
+`cache/census/share/twins/`: families, slots (relocations with one target per member), objects (slots joined over all families by address
+per overlay), conflicts, groups, summary. Terms: the docstring. `h_norm` is no substitute: it keeps an indexed access (`lui at` / `addu at` /
+`lw lo(at)`) unmasked and misses more than half of the twins.

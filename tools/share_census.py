@@ -9,6 +9,7 @@
     tools/share_census.py --check --strict-macros --strict-text   # the post-conversion form of S1 (T7 wires it into tools-health)
     tools/share_census.py --selftest           # the R39 fixture: every verdict/flag exercised in memory, no tree needed
     tools/share_census.py --copies             # types masked: does a private copy differ from its class's text only in types? (3.45 T32)
+    tools/share_census.py --twins              # shape twins: same-address functions that differ only in the symbols they name (3.45 T40)
     tools/share_census.py --scope all          # count the deferred cross-address / cross-space classes as violations too
 
 WHAT IT MEASURES (keyed by h_exact = SHA1 of the raw instruction bytes, tools/sig_image.py; relocated immediates INCLUDED, so two
@@ -35,6 +36,17 @@ All members of a class hold the same instruction bytes, so `type-only` means "on
 byte gate decides. Masked casts include value casts ((s16)x). A renamed local is `differs in local-names`, never type-only. The
 declarations a copy carries are no body text: decl_conflicts lists those cc1 would refuse beside the text's (cdecl.compatible).
 One `row` record per exception row: reproduces / cleared / not-checkable / class-gone, whether its reason still holds at HEAD.
+
+--twins (3.45 T40) writes cache/census/share/twins/ and nothing else, from the placed objects (build/src/**/*.o) and each overlay's map
+and elf; a stale object, sig row or relocation stops the run with the command that rebuilds it.
+    family   one address, one instruction count, one byte string with the relocated fields zeroed, in 2 or more overlays (ov_* only)
+    slot     the relocation positions of a family that hold one target in every member; HI16/LO16 = one position; varying or constant.
+             A jump inside the function stays in the bytes. A jump table (words that point inside the function) and an unnamed constant
+             of the file are no slot: their contents are compared (tables_equal, rodata_equal)
+    group    same address, count and opcodes: symbol-only (one byte string) / plain-address (an address spelled as a number, or relocated in
+             some members only) / plain-constant (immediates only) / code; list t35 = one h_norm, opcodes = the ones h_norm keeps apart
+    object   varying slots joined by address per overlay (twin_objects); conflicts.tsv lists what one name per object cannot cover:
+             two-names (two objects, one address in one overlay), constant, space-mix, names-differ / named-in-some, near (one struct?)
 
 VERDICT per class      A  registered (config/dedup.us.yaml) and every instance is a member whose site is a shared form
                        B  registered but an instance is missing from the group, or a member's site is still a private copy
@@ -2269,6 +2281,723 @@ def _render_copies(classes, picked, recs, rows, other, exc, refs):
 
 
 # ----------------------------------------------------------------------------------------------------------------------
+# --twins (3.45 T40): functions at one address in several overlays that are equal once their relocated fields are masked
+# ----------------------------------------------------------------------------------------------------------------------
+TWINS_MEMO_V = 1                                                             # raise when _obj_relocs changes what it returns
+T35_CAST = re.compile(r'\(\(\s*\w+\s*\*+\s*\)|\*\s*\(\s*(?:volatile )?\w+\s*\*+\s*\)')      # docs/evidence/3.45/t35/shape_twins.py
+_TW = {}                                                                     # what the forked workers read: spaces, other images
+
+
+class TwinError(Exception):
+    """An input --twins cannot trust; raised in workers, printed by the parent."""
+
+
+def _obj_relocs(path, memo, lr):
+    """The .text relocations of one object, HI16/LO16 taken together, memoized by the object's content:
+    [(offsets, type, symbol index, addend)] and the symbols they use {index: (name, value, bind, section or None)}."""
+    data = (REPO / path).read_bytes()
+    sha = hashlib.sha1(data).hexdigest()
+    if path in memo and memo[path][0] == sha:
+        return memo[path]
+    secs, syms, rels = lr.parse_obj(str(REPO / path))
+    out = []
+    for tsec, _flags, ents in rels:
+        if tsec != ".text":
+            continue
+        hi = {}                                                              # symbol index -> (offset, imm) of its last HI16
+        for i, (off, rt, si, word) in enumerate(ents):
+            if rt == lr.R_HI16:
+                hi[si] = (off, word & 0xFFFF)
+                if not any(e[1] == lr.R_LO16 and e[2] == si for e in ents[i + 1:i + 40]):
+                    raise TwinError(f"{path}: HI16 at {off:#x} has no LO16 of its symbol after it")
+            elif rt == lr.R_LO16:
+                if si not in hi:
+                    raise TwinError(f"{path}: LO16 at {off:#x} has no HI16 of its symbol before it")
+                out.append(((hi[si][0], off), "HL", si, (hi[si][1] << 16) + lr.sext16(word & 0xFFFF)))
+            elif rt == lr.R_26:
+                out.append(((off,), "J", si, (word & 0x3FFFFFF) << 2))
+            elif rt == lr.R_PC16:
+                out.append(((off,), "PC", si, (lr.sext16(word & 0xFFFF) << 2) + 4))
+            else:
+                raise TwinError(f"{path}: relocation type {rt} in .text at {off:#x} is not handled")
+    used = {r[2] for r in out}
+    names = {}
+    for si in used:
+        name, value, _size, typ, bind, shndx = syms[si]
+        names[si] = (name, value, typ == lr.STT_SECTION, secs[shndx][0] if 0 < shndx < len(secs) else None, shndx)
+    memo[path] = (sha, out, names)
+    return memo[path]
+
+
+def _space_of(t, own_lo, own_hi, spaces):
+    if own_lo <= t < own_hi:
+        return "overlay"
+    for nm, lo, hi in spaces:
+        if lo <= t < hi:
+            return nm
+    return "abs"
+
+
+def _twins_worker(alias):
+    """One overlay: {addr: (nins, h_exact, h_norm, h_seq, masked bytes, positions, refs, tables, rodata)}, {target: its symbol}, notes.
+    positions = ((instruction offsets), type) per relocation; refs = (target, kind, space, symbol, addend) beside each."""
+    import bisect
+    import pickle
+    import struct
+    import leverage_rank as lr
+    lr.VB = _TW["vb"]
+    base = lr.build_base(alias)
+    for ext in (".map", ".elf", ".ld"):
+        if not (REPO / (base + ext)).exists():
+            raise TwinError(f"{base + ext} is missing: run `make check-all JOBS=16`")
+    b = lr.load_bin(alias)
+    d, secs = lr.read_elf(str(REPO / (base + ".elf")))
+    img = {s[0]: (s[3], d[s[4]:s[4] + s[5]]) for s in secs if s[1] == 1 and s[2] & 2}
+    lo, image = max(img.values(), key=lambda x: len(x[1]))
+    word_at = lambda t: struct.unpack_from("<I", image, t - lo)[0]
+    inside = lambda t: lo <= t <= lo + len(image) - 4
+    elf_t = os.stat(REPO / (base + ".elf")).st_mtime
+    memo_p = REPO / _TW["memo"] / f"{alias}.pickle"
+    memo = {}
+    try:
+        v, memo = pickle.loads(memo_p.read_bytes())
+        memo = memo if v == TWINS_MEMO_V else {}
+    except (OSError, ValueError, EOFError, pickle.UnpicklingError):
+        pass
+    mtimes = {}
+    rows, keep = [], {}
+    for obj in b.objs:
+        at = b.place.get((obj, ".text"))
+        if at is None or not obj.startswith("build/src/"):
+            continue
+        ot = os.stat(REPO / obj).st_mtime
+        dep = (REPO / obj).with_suffix(".d")
+        deps = dep.read_text().replace("\\\n", " ").split(":", 1)[1].split("\n", 1)[0].split() if dep.exists() else []
+        for f in deps:
+            if f not in mtimes:
+                p = REPO / f
+                mtimes[f] = p.stat().st_mtime if p.exists() else float("inf")
+        late = [f for f in deps if mtimes[f] > ot]
+        if late or not deps or ot > elf_t:
+            raise TwinError(f"{obj} is not current ({late[0] + ' is newer' if late else 'no .d file' if not deps else 'newer than its elf'}): "
+                            f"run `make check-all JOBS=16`")
+        _sha, rel, names = keep[obj] = _obj_relocs(obj, memo, lr)
+        sym_at = {}
+        for si, (name, value, is_sec, sec, shndx) in names.items():
+            if shndx == lr.SHN_ABS:
+                sym_at[si] = value
+            elif sec is not None:
+                sym_at[si] = b.place[(obj, sec)] + value if (obj, sec) in b.place else None
+            else:
+                v = b.glob.get(name)
+                sym_at[si] = v if v is not None else (b.loc.get(name) or [None])[0]
+            if sym_at[si] is None:
+                raise TwinError(f"{obj}: symbol {name} has no address in {base}.elf")
+        for offs, typ, si, add in rel:
+            name, _v, is_sec, sec, _x = names[si]
+            t = (sym_at[si] + add) & 0xFFFFFFFF
+            for k, o in enumerate(offs):                                     # the linked word must hold what we resolved
+                w = word_at(at + o)
+                want = ((t >> 2) & 0x3FFFFFF if typ == "J" else ((t - at - o - 4) >> 2) & 0xFFFF if typ == "PC"
+                        else ((t + 0x8000) >> 16) & 0xFFFF if k == 0 else t & 0xFFFF)
+                if w & (0x3FFFFFF if typ == "J" else 0xFFFF) != want:
+                    raise TwinError(f"{obj}+{o:#x}: relocation against {name} resolves to {t:08X}, the linked word is {w:08X}")
+            rows.append((at + offs[-1], tuple(at + o for o in offs), typ, t, None if is_sec else name, add, sec if is_sec else None))
+    memo_p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = memo_p.with_suffix(".tmp")
+    tmp.write_bytes(pickle.dumps((TWINS_MEMO_V, keep)))
+    tmp.replace(memo_p)
+    rows.sort()
+    ro_starts = sorted({r[3] for r in rows if r[6] and r[6] != ".text"})      # every anonymous rodata/data target of the binary
+    own_starts = {r[0] for r in b.sig}
+    image_text = lambda t: b.cls_at(t)[0] == "text"
+    out = {}
+    keys = [r[0] for r in rows]
+    names_at = {}
+    for r in [json.loads(x) for x in (REPO / f"cache/sig.{alias}.jsonl").read_text().splitlines() if x.strip()]:
+        a, n = int(r["addr"], 16), int(r["nins"])
+        end = a + 4 * n
+        raw = image[a - lo:end - lo]
+        if hashlib.sha1(raw).hexdigest() != r["h_exact"]:
+            raise TwinError(f"cache/sig.{alias}.jsonl: {r['addr']} is not what {base}.elf holds: run `make sig-overlays`")
+        words = list(struct.unpack(f"<{n}I", raw))
+        mine = rows[bisect.bisect_left(keys, a):bisect.bisect_left(keys, end)]
+        pos, refs, tables, rodata = [], [], [], []
+        hl = [x[3] for x in mine if x[2] == "HL"]
+        for _k, offs, typ, t, name, add, sec in mine:
+            if typ in ("J", "PC") and a <= t < end:
+                continue                                                     # a jump inside the function: its target stays in the bytes
+            if offs[0] < a:
+                raise TwinError(f"{alias}: the HI16 of {offs[-1]:08X} lies outside the function {a:08X}")
+            for o in offs:
+                words[(o - a) // 4] &= 0xFC000000 if typ == "J" else 0xFFFF0000
+            space = _space_of(t, b.vbase, b.end, _TW["spaces"])
+            kind = None
+            if typ == "HL" and space == "overlay" and t % 4 == 0 and inside(t) and not image_text(t) and a < word_at(t) < end:
+                kind, tab, q = "jtbl", [], t                                  # a table of addresses inside this function
+                while inside(q) and a < word_at(q) < end and (q == t or q not in hl):
+                    tab.append(word_at(q) - a)
+                    q += 4
+                tables.append((tuple(o - a for o in offs), tuple(tab)))
+            elif sec and sec != ".text":
+                kind = "rodata"                                              # an unnamed constant of this file: compare what it holds
+                j = bisect.bisect_right(ro_starts, t)
+                stop = min([ro_starts[j]] if j < len(ro_starts) else [t + 64], default=t + 64)
+                rodata.append((tuple(o - a for o in offs), image[t - lo:min(stop, t + 64) - lo]))
+            elif typ != "HL" or t in _TW["funcs"] or t in own_starts or (space == "overlay" and image_text(t)):
+                kind = "func"
+            else:
+                kind = "data"
+            if name is None:
+                name, add = b.cur.get(t) or (sorted(b.at.get(t, [])) or [f"{sec}@{t:08X}"])[0], 0
+            pos.append((tuple(o - a for o in offs), typ))
+            refs.append((t, kind, space, name, add))
+            if kind in ("data", "func") and not names_at.get(t):
+                real = next((x for x in sorted(b.at.get(t, [])) if not lr.PLACEHOLDER.match(x) and "." not in x), None)      # a dot: splat's size markers
+                names_at[t] = b.cur.get(t) or real or (name if add == 0 else None)
+        out[a] = (n, r["h_exact"], r["h_norm"], r["h_seq"], struct.pack(f"<{n}I", *words), tuple(pos), tuple(refs), tuple(tables), tuple(rodata))
+    return alias, out, names_at, len(rows)
+
+
+def twin_families(fns):
+    """[(addr, nins, masked, positions, members)] for 2 or more overlays, in address order. fns: {alias: {addr: record}}."""
+    fam = collections.defaultdict(list)
+    for a in sorted(fns):
+        for addr, r in fns[a].items():
+            fam[(addr, r[0], r[4], r[5])].append(a)
+    return [(k[0], k[1], k[2], k[3], m) for k, m in sorted(fam.items()) if len(m) > 1]
+
+
+def twin_slots(fam, fns):
+    """The slots of one family: positions whose targets are equal in every member. Tables and unnamed constants are none."""
+    addr, _n, _m, pos, members = fam
+    cols = collections.OrderedDict()
+    recs = [fns[a][addr][6] for a in members]
+    for i, p in enumerate(pos):
+        kinds = {r[i][1] for r in recs}
+        if kinds <= {"jtbl", "rodata"}:
+            continue
+        cols.setdefault(tuple(r[i][0] for r in recs), []).append(i)
+    out = []
+    for vec, idx in cols.items():
+        spell = [sorted({(r[i][3], r[i][4]) for i in idx}) for r in recs]
+        adds = {tuple(sorted({x[1] for x in s})) for s in spell}
+        out.append(dict(vec=dict(zip(members, vec)), idx=idx, varying=len(set(vec)) > 1,
+                        kind="|".join(sorted({r[i][1] for r in recs for i in idx})),
+                        spaces=sorted({r[i][2] for r in recs for i in idx}), spell=spell,
+                        addend_diff=len(adds) > 1 or any(len(x) > 1 for x in adds), addend_only=all(x[1] for s in spell for x in s)))
+    return out
+
+
+_LOADS = set(range(0x20, 0x27)) | set(range(0x28, 0x2C)) | {0x2E, 0x31, 0x32, 0x39, 0x3A}
+
+
+def _full_values(masked, relocated):
+    """{instruction offset: the 32-bit number} for every plain lui and the addiu/ori/load that completes it."""
+    import struct
+    hi, out = {}, {}
+    for k, (w,) in enumerate(struct.iter_unpack("<I", masked)):
+        op, rs, rt, imm = w >> 26, w >> 21 & 31, w >> 16 & 31, w & 0xFFFF
+        if op == 0x0F and 4 * k not in relocated:
+            hi[rt] = (4 * k, imm << 16)
+            out[4 * k] = imm << 16
+            continue
+        if rs in hi and 4 * k not in relocated and (op in (0x09, 0x0D) or op in _LOADS):
+            v = (hi[rs][1] | imm) if op == 0x0D else hi[rs][1] + (imm - 0x10000 if imm & 0x8000 else imm)
+            out[4 * k] = out[hi[rs][0]] = v & 0xFFFFFFFF
+        if op == 0:
+            hi.pop(w >> 11 & 31, None)
+        elif op not in _LOADS or op < 0x28:
+            hi.pop(rt, None)
+    return out
+
+
+def twin_split(variants):
+    """What the variants [(masked, positions)] of one address and opcode sequence differ in:
+    (class, [(offset, what, [value per variant])]). class: symbol-only | plain-address | plain-constant | code."""
+    import struct
+    if len(variants) == 1:
+        return "symbol-only", []
+    ws = [[w for (w,) in struct.iter_unpack("<I", m)] for m, _p in variants]
+    rel = [{o for offs, _t in p for o in offs} for _m, p in variants]
+    full = [_full_values(m, r) for (m, _p), r in zip(variants, rel)]
+    diffs, code, addr = [], False, False
+    ram = lambda v: 0x80010000 <= v < 0x80200000
+    for k in range(len(ws[0])):
+        o, col = 4 * k, [w[k] for w in ws]
+        r = [o in x for x in rel]
+        if len(set(col)) == 1 and len(set(r)) == 1:
+            continue
+        op = col[0] >> 26
+        if op == 0 and col[0] & 0x3F in (0, 2, 3) and len({w & ~0x7C0 for w in col}) == 1:
+            diffs.append((o, "shift", [w >> 6 & 31 for w in col]))
+        elif len({w & 0xFFFF0000 for w in col}) == 1 and op >= 8 and op not in range(0x10, 0x18):
+            vals = ["reloc" if q else f[o] if o in f else w & 0xFFFF for q, f, w in zip(r, full, col)]
+            is_addr = any(q == "reloc" for q in vals) or any(o in f and ram(f[o]) for f in full)
+            addr |= is_addr
+            what = "address" if is_addr else "offset" if op in _LOADS else "immediate"
+            diffs.append((o, what, vals))
+        else:
+            code = True
+            diffs.append((o, "code", col))
+    if not diffs:
+        return "code", [(0, "positions", [])]
+    return ("code" if code else "plain-address" if addr else "plain-constant"), diffs
+
+
+def twin_objects(slots, payload):
+    """Join slots into objects by address per overlay. slots: [dict(vec, varying, ...)]; payload: overlay -> its payload's id.
+    Two varying slots that hold one address in one overlay join when they agree in EVERY overlay both occur in; the strongest evidence
+    joins first (most payloads in common), and a join that would give an object two addresses in one overlay is refused. One common
+    overlay is enough: one address there is one symbol. Then the constant slots in overlay space: they extend an object they agree with.
+    -> (objects [dict(map, slots, const)], joins Counter(payloads in common), refused [(a, b, why)], const refused, bridged)."""
+    vecs = collections.OrderedDict()                                         # distinct varying target maps -> the slots that have them
+    for i, s in enumerate(slots):
+        if s["varying"]:
+            vecs.setdefault(tuple(sorted(s["vec"].items())), []).append(i)
+    maps = [dict(v) for v in vecs]
+    owners = list(vecs.values())
+    at = collections.defaultdict(list)
+    for u, m in enumerate(maps):
+        for site in m.items():
+            at[site].append(u)
+    pairs = set()
+    for us in at.values():
+        pairs.update((x, y) for i, x in enumerate(us) for y in us[i + 1:])
+    edges, split = [], []
+    for x, y in pairs:
+        common = maps[x].keys() & maps[y].keys()
+        eq = [o for o in common if maps[x][o] == maps[y][o]]
+        if len(eq) == len(common):
+            edges.append((-len({payload[o] for o in eq}), -len(eq), x, y))
+        else:
+            split.append((x, y))
+    par = list(range(len(maps)))
+    cur = [dict(m) for m in maps]
+
+    def find(x):
+        while par[x] != x:
+            par[x] = par[par[x]]
+            x = par[x]
+        return x
+
+    def fits(p, q):
+        p, q = (p, q) if len(p) <= len(q) else (q, p)
+        return all(q.get(o, t) == t for o, t in p.items())
+    joins, refused = collections.Counter(), []
+    for w, _n, x, y in sorted(edges):
+        rx, ry = sorted((find(x), find(y)))
+        if rx == ry:
+            continue
+        if not fits(cur[rx], cur[ry]):
+            refused.append((x, y))
+            continue
+        joins[-w] += 1
+        par[ry] = rx
+        cur[rx].update(cur[ry])
+    roots = sorted({find(u) for u in range(len(maps))})
+    objs = {r: dict(map=dict(cur[r]), slots=[], const=[], more={}) for r in roots}
+    for u, own in enumerate(owners):
+        objs[find(u)]["slots"] += own
+    clash = {}
+    for why, ps in (("split", split), ("transitive", refused)):
+        for x, y in ps:
+            k = tuple(sorted((find(x), find(y))))
+            if k[0] != k[1]:
+                clash.setdefault(k, collections.Counter())[why] += 1
+    # constant slots in the overlay's own space, first joined per address where their overlays overlap
+    by_addr = collections.defaultdict(list)
+    for i, s in enumerate(slots):
+        if not s["varying"] and s["spaces"] == ["overlay"]:
+            t = next(iter(s["vec"].values()))
+            by_addr[t].append((set(s["vec"]), [i]))
+    groups = []
+    for t, items in sorted(by_addr.items()):
+        done = []
+        for dom, ids in items:
+            touch = [g for g in done if g[0] & dom]
+            done = [g for g in done if not g[0] & dom] + [(set().union(dom, *(g[0] for g in touch)), sorted(ids + [i for g in touch for i in g[1]]))]
+        groups += [(t, dom, ids) for dom, ids in done]
+    site = collections.defaultdict(set)
+    for r in roots:
+        for x in objs[r]["map"].items():
+            site[x].add(r)
+    const_clash = []
+    todo = list(groups)
+    while todo:                                                              # an object that grew can meet further constant slots
+        rest, moved = [], False
+        for t, dom, ids in todo:
+            hit = sorted(set().union(*(site.get((o, t), set()) for o in dom)))
+            if not hit:
+                rest.append((t, dom, ids))
+                continue
+            moved = True
+            for r in hit:
+                full = {**objs[r]["map"], **objs[r]["more"]}
+                bad = sorted(o for o in dom if full.get(o, t) != t)
+                if bad:
+                    const_clash.append((r, t, len(dom), sorted(o for o in dom if full.get(o) == t), bad, ids))
+                    continue
+                for o in dom:
+                    if o not in full:
+                        objs[r]["more"][o] = t
+                        site[(o, t)].add(r)
+                objs[r]["const"] += ids
+        todo = rest if moved else []
+    return [dict(objs[r], id=n) for n, r in enumerate(roots)], joins, clash, const_clash, {r: n for n, r in enumerate(roots)}, len(split)
+
+
+def near_objects(objs, payload, limit=0x1000):
+    """Groups of data objects that keep one distance to each other in every overlay both occur in (2 or more payloads, and the pair
+    moves: 2 or more addresses). Neighbours only (adjacent in some overlay, at most `limit` apart). -> [[(object, distance)]]"""
+    by_ov = collections.defaultdict(list)
+    for k, o in enumerate(objs):
+        if o["kind"] == "data":
+            for ov, t in o["map"].items():
+                by_ov[ov].append((t, k))
+    cand = set()
+    for ov, xs in by_ov.items():
+        xs.sort()
+        cand.update((a[1], b[1]) for a, b in zip(xs, xs[1:]) if 0 < b[0] - a[0] <= limit)
+    link = collections.defaultdict(list)
+    for a, b in sorted(cand):
+        ma, mb = objs[a]["map"], objs[b]["map"]
+        com = ma.keys() & mb.keys()
+        d = {mb[o] - ma[o] for o in com}
+        if len(d) == 1 and len({payload[o] for o in com}) > 1 and len({ma[o] for o in com}) > 1:
+            link[a].append((b, min(d)))
+            link[b].append((a, -min(d)))
+    seen, out = set(), []
+    for k in sorted(link):
+        if k in seen:
+            continue
+        grp, stack = {k: 0}, [k]
+        while stack:
+            x = stack.pop()
+            for y, d in link[x]:
+                if y not in grp:
+                    grp[y] = grp[x] + d
+                    stack.append(y)
+        seen |= set(grp)
+        m = min(grp.values())
+        out.append(sorted(((o, d - m) for o, d in grp.items()), key=lambda x: (x[1], x[0])))
+    return out
+
+
+def _twin_text_worker(job):
+    """(tu, [(key, line, end, own name, {symbol: token})]) -> [(key, text hash with the names masked by slot, lines, casts)]"""
+    tu, items = job
+    raw = (REPO / tu).read_text(errors="surrogateescape")
+    lines, masked = raw.split("\n"), mask_text(raw).split("\n")
+    out = []
+    for key, line, end, own, subst in items:
+        body = "\n".join(masked[line - 1:end])
+        body = re.sub(r"\b[A-Za-z_]\w*\b", lambda m: subst.get(m.group(0), m.group(0)), body)
+        src = "\n".join(lines[line - 1:end])
+        out.append((key, _norm(body, [own]), end - line + 1, len(T35_CAST.findall(src))))
+    return out
+
+
+def _by_target(vec):
+    """`ADDR=ov,ov;ADDR=ov` of one slot or object, the ov_ prefix dropped."""
+    g = collections.defaultdict(list)
+    for o in sorted(vec):
+        g[vec[o]].append(o.removeprefix("ov_"))
+    return ";".join(f"{t:08X}={','.join(v)}" for t, v in sorted(g.items(), key=lambda x: x[1]))
+
+
+def run_twins(aliases, dirs, twins, jobs, out_dir, use_cache=True):
+    """The --twins report (docstring): writes <out_dir>/twins/*, returns the summary text."""
+    import leverage_rank as lr
+    ovs = [a for a in aliases if a.startswith("ov_")]
+    vb = vram_bases()
+    if len({vb[a] for a in ovs}) != 1:
+        sys.exit("share_census --twins: the overlays do not share one VRAM base")
+    ends = {}
+    for a in (x for x in aliases if x not in ovs):
+        _d, secs = lr.read_elf(str(REPO / (lr.build_base(a) + ".elf")))
+        ends[a] = max(s[3] + s[5] for s in secs if s[2] & 2 and s[5])
+    slots_md = {}
+    for a in ends:
+        if a not in ("main", "resident"):
+            slots_md[vb[a]] = max(slots_md.get(vb[a], 0), ends[a])
+    _TW.update(vb=vb, memo=f"{out_dir}/cache/twins_obj", funcs={r[0] for a in ("main", "resident") for r in sig_rows(a)},
+               spaces=[("main", vb["main"], ends["main"]), ("resident", vb["resident"], ends["resident"])] +
+                      [("module", b0, e0) for b0, e0 in sorted(slots_md.items())])
+    if not use_cache:
+        import shutil
+        shutil.rmtree(REPO / _TW["memo"], ignore_errors=True)
+    fns, names_at, n_rel = {}, {}, 0
+    try:
+        with ProcessPoolExecutor(max_workers=jobs) as ex:
+            for n, (a, recs, nm, k) in enumerate(ex.map(_twins_worker, ovs), 1):
+                fns[a], names_at[a] = recs, nm
+                n_rel += k
+                if n % 20 == 0 or n == len(ovs):
+                    print(f"PROGRESS: overlays {n}/{len(ovs)}", flush=True)
+    except (TwinError, lr.Fail) as e:
+        sys.exit(f"share_census --twins: {e}")
+    forms, _notes = build_forms(aliases, dirs, jobs, use_cache=use_cache, out_dir=out_dir)
+    payload = {a: twins.get(a, (a,))[0] for a in ovs}
+    fams = twin_families(fns)
+    # the groups of one address, count and opcode sequence; T35's twins are those of one h_norm with more than one h_exact
+    fam_id = {}
+    for n, f in enumerate(fams):
+        for a in f[4]:
+            fam_id[(a, f[0])] = n
+    t35, seq = collections.defaultdict(list), collections.defaultdict(list)
+    for a in ovs:
+        for addr, r in fns[a].items():
+            t35[(addr, r[0], r[2])].append(a)
+            seq[(addr, r[0], r[3])].append(a)
+    exacts = lambda k, ms: len({fns[a][k[0]][1] for a in ms})
+    groups, left = [], 0
+    for src, d in (("t35", t35), ("opcodes", seq)):
+        for k, ms in sorted(d.items()):
+            if len(ms) < 2 or exacts(k, ms) < 2:
+                continue
+            if src == "opcodes" and len({fns[a][k[0]][2] for a in ms}) == 1:
+                continue                                                     # one h_norm: the T35 list has it
+            var = collections.OrderedDict()
+            for a in ms:
+                var.setdefault(fns[a][k[0]][4:6], []).append(a)
+            cls, diffs = twin_split(list(var))
+            if src == "opcodes":
+                left += sum(1 for a in ms if exacts((k[0], k[1], fns[a][k[0]][2]), t35[(k[0], k[1], fns[a][k[0]][2])]) < 2)
+            groups.append(dict(src=src, addr=k[0], nins=k[1], members=ms, variants=list(var.values()), cls=cls, diffs=diffs))
+    # slots
+    slots, fam_slots = [], []
+    for n, f in enumerate(fams):
+        ss = twin_slots(f, fns)
+        for s in ss:
+            s["fam"] = n
+        fam_slots.append(range(len(slots), len(slots) + len(ss)))
+        slots += ss
+    print(f"PROGRESS: families {len(fams)}/{len(fams)}", flush=True)
+    # texts of the private copies, one per source site
+    rec_of = lambda a, addr: forms[a].get(addr) or dict(form="none", tu=None, line=None)
+    work = collections.defaultdict(dict)
+    varying = [n for n, f in enumerate(fams) if len({fns[a][f[0]][1] for a in f[4]}) > 1]
+    for n in varying:
+        addr, members = fams[n][0], fams[n][4]
+        for a in members:
+            rec = rec_of(a, addr)
+            if rec["form"] != "def":
+                continue
+            subst = {}
+            for i, (_t, _k, _s, name, _add) in enumerate(fns[a][addr][6]):
+                subst.setdefault(name, f"@S{i}@")
+            work[rec["tu"]].setdefault((n, rec["tu"], rec["line"]), (rec["line"], rec["end"], rec["name"], subst))
+    texts = collections.defaultdict(list)
+    with ProcessPoolExecutor(max_workers=jobs) as ex:
+        for res in ex.map(_twin_text_worker, [(tu, [(k, *v) for k, v in it.items()]) for tu, it in sorted(work.items())], chunksize=4):
+            for key, h, nl, c in res:
+                texts[key[0]].append((h, nl, c))
+    print(f"PROGRESS: texts {len(work)}/{len(work)}", flush=True)
+    objs, joins, clash, const_clash, num, n_split = twin_objects(slots, payload)
+    placeholder = lr.PLACEHOLDER
+    slot_obj = {}
+    for o in objs:
+        for i in o["slots"] + o["const"]:
+            slot_obj.setdefault(i, o["id"])
+        o["kind"] = "|".join(sorted({k for i in o["slots"] for k in slots[i]["kind"].split("|")}))
+        o["spaces"] = {}
+        for i in o["slots"]:
+            f = fams[slots[i]["fam"]]
+            for a in f[4]:
+                o["spaces"][a] = fns[a][f[0]][6][slots[i]["idx"][0]][2]
+        o["names"] = {a: names_at[a].get(t) for a, t in o["map"].items()}
+        o["real"] = {a: x for a, x in o["names"].items() if x and not placeholder.match(x)}
+        o["fams"] = sorted({slots[i]["fam"] for i in o["slots"]})
+        o["addend_only"] = all(slots[i]["addend_only"] for i in o["slots"])
+    near = near_objects(objs, payload)
+    near_of = {o: (g, d) for g, grp in enumerate(near) for o, d in grp}
+    fams_info = _twin_family_rows(fams, fam_slots, slots, fns, rec_of, dirs, payload, texts, varying, groups)
+    files = _twin_tables(fams, fams_info, slots, slot_obj, objs, near, near_of, clash, const_clash, num, groups)
+    txt = _twin_summary(ovs, dirs, payload, fns, n_rel, fams, fams_info, varying, groups, left, slots, objs, joins, clash, const_clash, n_split, near)
+    out = REPO / out_dir / "twins"
+    out.mkdir(parents=True, exist_ok=True)
+    for name, rows in files.items():
+        (out / name).write_text("".join("\t".join(str(x) for x in r) + "\n" for r in rows))
+    (out / "summary.txt").write_text(txt + "\n")
+    return txt
+
+
+def _twin_family_rows(fams, fam_slots, slots, fns, rec_of, dirs, payload, texts, varying, groups):
+    vset, info = set(varying), []
+    cls_of = {}
+    for g in groups:
+        for ms in g["variants"]:
+            for a in ms:
+                cls_of.setdefault((a, g["addr"]), f"{g['src']}:{g['cls']}")
+    for n, (addr, nins, _m, _p, members) in enumerate(fams):
+        recs = {a: rec_of(a, addr) for a in members}
+        ss = [slots[i] for i in fam_slots[n]]
+        cnt = lambda v, k: sum(1 for s in ss if s["varying"] == v and (s["kind"] == k))
+        shared = [a for a in members if recs[a]["form"] in SHARED_FORMS]
+        priv = [a for a in members if recs[a]["form"] == "def"]
+        tx = texts.get(n, [])
+        info.append(dict(id=n, addr=addr, nins=nins, members=members, exact=len({fns[a][addr][1] for a in members}), varying=n in vset,
+                         src=len({dirs[a] for a in members}), payloads=len({payload[a] for a in members}), cls=cls_of.get((members[0], addr), "-"),
+                         headers=sorted({recs[a]["header"] for a in shared if recs[a].get("header")}), shared=len(shared), private=len(priv),
+                         sites=len({(recs[a]["tu"], recs[a]["line"]) for a in priv}), texts=len({t[0] for t in tx}), lines=sum(t[1] for t in tx),
+                         casts=sum(t[2] for t in tx), cd=cnt(False, "data"), cf=cnt(False, "func"), vd=cnt(True, "data"), vf=cnt(True, "func"),
+                         mixed=sum(1 for s in ss if "|" in s["kind"]), tables=len(fns[members[0]][addr][7]),
+                         tables_equal=len({fns[a][addr][7] for a in members}) == 1, ro_equal=len({fns[a][addr][8] for a in members}) == 1,
+                         rodata=len(fns[members[0]][addr][8]), asm=sum(1 for a in members if recs[a]["form"] not in SHARED_FORMS | {"def"}),
+                         names=sorted({recs[a]["name"] for a in members if recs[a].get("name")})))
+    return info
+
+
+def _twin_tables(fams, info, slots, slot_obj, objs, near, near_of, clash, const_clash, num, groups):
+    short = lambda xs: ",".join(x.removeprefix("ov_") for x in xs)
+    yn = lambda b: "yes" if b else "NO"
+    fam = [["family", "addr", "nins", "name", "varying", "class", "overlays", "source_dirs", "payloads", "h_exact", "shared_members", "private_members",
+            "asm_members", "private_sites", "private_texts", "private_lines", "private_casts", "const_data", "const_func", "var_data", "var_func",
+            "tables", "tables_equal", "rodata", "rodata_equal", "shared_headers", "members"]]
+    for i in info:
+        fam.append([f"F{i['id']}", f"{i['addr']:08X}", i["nins"], "|".join(i["names"]) or "-", "yes" if i["varying"] else "no", i["cls"], len(i["members"]),
+                    i["src"], i["payloads"], i["exact"], i["shared"], i["private"], i["asm"], i["sites"], i["texts"] if i["varying"] else "-",
+                    i["lines"] if i["varying"] else "-", i["casts"] if i["varying"] else "-", i["cd"], i["cf"], i["vd"], i["vf"], i["tables"],
+                    yn(i["tables_equal"]), i["rodata"], yn(i["ro_equal"]), ",".join(os.path.basename(h) for h in i["headers"]) or "-", short(i["members"])])
+    sl = [["slot", "family", "addr", "kind", "varying", "object", "spaces", "positions", "addend_diff", "names", "targets"]]
+    for k, s in enumerate(slots):
+        pos = fams[s["fam"]][3]
+        nm = collections.Counter(f"{n}{'+%#x' % (a & 0xFFFFFFFF) if a else ''}" for sp in s["spell"] for n, a in sp)
+        nm = sorted(nm.items(), key=lambda x: (-x[1], x[0]))
+        tgt = _by_target(s["vec"]) if s["varying"] else f"{next(iter(s['vec'].values())):08X}"
+        sl.append([f"S{k}", f"F{s['fam']}", f"{fams[s['fam']][0]:08X}", s["kind"], "yes" if s["varying"] else "no",
+                   f"O{slot_obj[k]}" if k in slot_obj else "-", ",".join(s["spaces"]), ",".join("/".join(f"{o:X}" for o in pos[i][0]) for i in s["idx"]),
+                   "yes" if s["addend_diff"] else "no", "|".join(f"{n}*{c}" for n, c in nm[:8]) + (f"|+{len(nm) - 8}" if len(nm) > 8 else ""), tgt])
+    ob = [["object", "kind", "overlays", "addresses", "families", "slots", "constant_slots", "more_overlays", "spaces", "addend_only", "real_names",
+           "near_group", "near_offset", "targets", "more_targets"]]
+    for o in objs:
+        rn = collections.Counter(o["real"].values())
+        ob.append([f"O{o['id']}", o["kind"], len(o["map"]), len(set(o["map"].values())), len(o["fams"]), len(o["slots"]), len(o["const"]), len(o["more"]),
+                   ",".join(f"{k}*{v}" for k, v in sorted(collections.Counter(o["spaces"].values()).items())), "yes" if o["addend_only"] else "no",
+                   "|".join(f"{n}*{c}" for n, c in sorted(rn.items())) or "-", f"N{near_of[o['id']][0]}" if o["id"] in near_of else "-",
+                   f"{near_of[o['id']][1]:#x}" if o["id"] in near_of else "-", _by_target(o["map"]), _by_target(o["more"]) or "-"])
+    cf = [["conflict", "object_a", "object_b", "kind", "overlays_equal", "overlays_differ", "equal_in", "differ_in", "families_a", "families_b", "note"]]
+    rows = []
+    fl = lambda o: ",".join(f"F{x}" for x in o["fams"][:6]) + (f",+{len(o['fams']) - 6}" if len(o["fams"]) > 6 else "")
+    for (x, y), why in clash.items():
+        a, b = objs[num[x]], objs[num[y]]
+        com = a["map"].keys() & b["map"].keys()
+        eq = sorted(o for o in com if a["map"][o] == b["map"][o])
+        df = sorted(com - set(eq))
+        rows.append(["two-names", f"O{a['id']}", f"O{b['id']}", a["kind"] if a["kind"] == b["kind"] else f"{a['kind']}/{b['kind']}", len(eq), len(df),
+                     short(eq), short(df), fl(a), fl(b), ";".join(f"{k}*{v}" for k, v in sorted(why.items()))])
+    rows.sort(key=lambda r: (-(r[4] + r[5]), int(r[1][1:]), int(r[2][1:])))
+    cf += rows
+    rows = [["constant", f"O{num[r]}", "-", objs[num[r]]["kind"], len(eq), len(bad), short(eq), short(bad), fl(objs[num[r]]),
+             ",".join(sorted({f"F{slots[i]['fam']}" for i in ids}, key=lambda x: int(x[1:]))[:6]), f"{t:08X} in all {n} overlays of the constant slot"]
+            for r, t, n, eq, bad, ids in const_clash]
+    cf += sorted(rows, key=lambda r: (-(r[4] + r[5]), int(r[1][1:]), r[10], r[9]))
+    for o in objs:
+        sp = collections.defaultdict(list)
+        for a, s in sorted(o["spaces"].items()):
+            sp[s].append(a)
+        if len(sp) > 1:
+            cf.append(["space-mix", f"O{o['id']}", "-", o["kind"], "-", "-", "-", "-", fl(o), "-", "; ".join(f"{s}: {short(v)}" for s, v in sorted(sp.items()))])
+    for o in objs:
+        rn = collections.Counter(o["real"].values())
+        if rn:
+            state = "names-differ" if len(rn) > 1 else "named-everywhere" if len(o["real"]) == len(o["map"]) else "named-in-some"
+            cf.append([state, f"O{o['id']}", "-", o["kind"], len(o["real"]), len(o["map"]) - len(o["real"]), "-", "-", fl(o), "-",
+                       "|".join(f"{n}*{c}" for n, c in sorted(rn.items()))])
+    for g, grp in enumerate(near):
+        cf.append(["near", f"O{grp[0][0]}", "-", "data", "-", "-", "-", "-", "-", "-", f"N{g}: " + " ".join(f"O{o}+{d:#x}" for o, d in grp)])
+    gr = [["list", "addr", "nins", "class", "overlays", "variants", "largest_variant", "differences"]]
+    hexv = lambda v: v if isinstance(v, str) else f"{v:#x}"
+    for g in groups:
+        ds = [f"{o:X}:{w}:{'/'.join(dict.fromkeys(hexv(x) for x in vs))}" for o, w, vs in g["diffs"]]
+        gr.append([g["src"], f"{g['addr']:08X}", g["nins"], g["cls"], len(g["members"]), len(g["variants"]), max(map(len, g["variants"])),
+                   "; ".join(ds[:40]) + (f"; +{len(ds) - 40}" if len(ds) > 40 else "") or "-"])
+    return {"families.tsv": fam, "slots.tsv": sl, "objects.tsv": ob, "conflicts.tsv": cf, "groups.tsv": gr}
+
+
+def _twin_summary(ovs, dirs, payload, fns, n_rel, fams, info, varying, groups, left, slots, objs, joins, clash, const_clash, n_split, near):
+    L = []
+    say = L.append
+    S = lambda k, xs: sum(x[k] for x in xs)
+    say(f"--twins: {len(ovs)} overlays, {len({dirs[a] for a in ovs})} source dirs, {len(set(payload.values()))} distinct payloads; "
+        f"{sum(map(len, fns.values())):,} functions, {n_rel:,} relocations (HI16/LO16 = one), each checked against the linked word")
+    v = [info[n] for n in varying]
+    say(f"families (one address, count, masked bytes; 2+ overlays): {len(fams):,}; {len(fams) - len(v):,} byte-identical, {len(v):,} varying "
+        f"(more than one h_exact) with {sum(len(i['members']) for i in v):,} bodies")
+    say("")
+    say("3. THE SPLIT (groups of one address and instruction count; bodies = one per binary; sources = one per source dir)")
+    for src, what in (("t35", "one h_norm, several h_exact (T35's twins)"), ("opcodes", "equal opcodes, several h_norm (left out by T35)")):
+        gs = [g for g in groups if g["src"] == src]
+        say(f"  {what}: {len(gs):,} groups, {sum(len(g['members']) for g in gs):,} bodies")
+        for c in ("symbol-only", "plain-address", "plain-constant", "code"):
+            x = [g for g in gs if g["cls"] == c]
+            say(f"    {c:15} {len(x):6,} groups {sum(len(g['members']) for g in x):8,} bodies {sum(len({dirs[a] for a in g['members']}) for g in x):8,} sources; "
+                f"{sum(1 for g in x for m in g['variants'] if len(m) > 1):,} variants of 2+ overlays")
+    say(f"  the two lists overlap: {left:,} bodies of the second are in no group of the first")
+    say("  a varying family is one variant of a group: masked bytes equal, only symbols differ")
+    for nm, xs in (("varying families", v), ("  with a shared body", [i for i in v if i["shared"]]), ("  without one", [i for i in v if not i["shared"]]),
+                   ("  with a shared body and private copies", [i for i in v if i["shared"] and i["private"]])):
+        say(f"  {nm}: {len(xs):,}; members {sum(len(i['members']) for i in xs):,} = shared {S('shared', xs):,} + private {S('private', xs):,} + asm {S('asm', xs):,}; "
+            f"private source sites {S('sites', xs):,}, texts {S('texts', xs):,}, lines {S('lines', xs):,}, casts {S('casts', xs):,}")
+    one = [i for i in v if i["private"] and i["texts"] == 1]
+    say(f"  varying families whose private copies are one text with names masked by slot: {len(one):,} ({S('sites', one):,} sites)")
+    say(f"  families in one source dir only: {sum(1 for i in v if i['src'] == 1):,}; in one payload only: {sum(1 for i in v if i['payloads'] == 1):,}")
+    tb = [i for i in info if i["tables"]]
+    say(f"  jump tables: {len(tb):,} families have one ({sum(1 for i in tb if i['varying']):,} varying); contents differ in {sum(1 for i in tb if not i['tables_equal']):,}. "
+        f"Unnamed constants: {sum(1 for i in info if i['rodata']):,} families, contents differ in {sum(1 for i in info if not i['ro_equal']):,}")
+    say("")
+    say("2. SLOTS")
+    for k in ("data", "func"):
+        x = [s for s in slots if s["kind"] == k]
+        say(f"  {k}: {sum(1 for s in x if s['varying']):,} varying, {sum(1 for s in x if not s['varying']):,} constant")
+    say(f"  mixed kind: {sum(1 for s in slots if '|' in s['kind']):,}; varying slots with addend spelling differences: "
+        f"{sum(1 for s in slots if s['varying'] and s['addend_diff']):,}; always spelled symbol+addend: {sum(1 for s in slots if s['varying'] and s['addend_only']):,}")
+    hist = lambda f: " ".join(f"{k}:{c}" for k, c in sorted(collections.Counter(map(f, v)).items()))
+    say(f"  varying slots per varying family, data: {hist(lambda i: i['vd'])}")
+    say(f"  varying slots per varying family, func: {hist(lambda i: i['vf'])}")
+    few = [i for i in v if i["vd"] <= 3 and not i["vf"] and not i["mixed"]]
+    say(f"  families with at most 3 varying slots, all data: {len(few):,} ({S('sites', few):,} private sites); at most 3 of any kind: "
+        f"{sum(1 for i in v if i['vd'] + i['vf'] + i['mixed'] <= 3):,}")
+    say("")
+    say("4. OBJECTS (varying slots joined by address per overlay; a join needs 1 common overlay and no disagreement)")
+    for k in sorted({o["kind"] for o in objs}):
+        x = [o for o in objs if o["kind"] == k]
+        ren = lambda xs: sum(len(o["map"]) for o in xs)
+        src = sum(len({(dirs[a], t) for a, t in o["map"].items()}) for o in x)
+        need = sum(len(o["map"]) - len(o["real"]) for o in x)
+        say(f"  {k}: {len(x):,} objects, {ren(x):,} (object, overlay) pairs = {src:,} per source dir; {need:,} pairs have no real name yet; "
+            f"{sum(1 for o in x if o['addend_only']):,} objects only ever spelled symbol+addend")
+    bands = ((1, 2), (3, 5), (6, 20), (21, 100), (101, 140), (141, 999))
+    say("  objects by overlays covered: " + "; ".join(f"{k} " + " ".join(f"{lo}-{hi}:{n}" for lo, hi in bands if (n := sum(
+        1 for o in objs if o["kind"] == k and lo <= len(o["map"]) <= hi))) for k in ("data", "func")))
+    n_vec = len({tuple(sorted(s["vec"].items())) for s in slots if s["varying"]})
+    say(f"  {sum(1 for s in slots if s['varying']):,} varying slots hold {n_vec:,} distinct overlay-to-address maps; those with one map are one object")
+    say(f"  joins of distinct maps by distinct payloads in common: 1: {joins[1]:,}, 2: {joins[2]:,}, 3-5: {sum(joins[k] for k in (3, 4, 5)):,}, "
+        f"6+: {sum(c for k, c in joins.items() if k > 5):,}")
+    say(f"  constant slots in overlay space extend {sum(1 for o in objs if o['more']):,} objects by {sum(len(o['more']) for o in objs):,} (object, overlay) pairs")
+    say("  conflicts")
+    say(f"    slot pairs equal in some overlays and different in others: {n_split:,}")
+    say(f"    two objects at one address in one overlay (two names for it): {len(clash):,} object pairs, "
+        f"{len({x for k in clash for x in k}):,} objects; {sum(1 for w in clash.values() if w['split']):,} by a split slot pair, "
+        f"{sum(1 for w in clash.values() if not w['split']):,} only through other joins")
+    say(f"    constant slot against an object: {len(const_clash):,} ({len({c[0] for c in const_clash}):,} objects)")
+    mix = [o for o in objs if len(set(o["spaces"].values())) > 1]
+    say(f"    target in different spaces: {len(mix):,} objects: " + (", ".join(f"{k} {c}" for k, c in sorted(collections.Counter(
+        "+".join(sorted(set(o['spaces'].values()))) for o in mix).items())) or "none"))
+    rn = [o for o in objs if o["real"]]
+    say(f"    already a real name: {len(rn):,} objects; everywhere one name {sum(1 for o in rn if len(set(o['real'].values())) == 1 and len(o['real']) == len(o['map'])):,}, "
+        f"in some overlays {sum(1 for o in rn if len(set(o['real'].values())) == 1 and len(o['real']) < len(o['map'])):,}, different names {sum(1 for o in rn if len(set(o['real'].values())) > 1):,}")
+    same = collections.defaultdict(set)
+    for o in objs:
+        for x in set(o["real"].values()):
+            same[x].add(o["id"])
+    say(f"    one real name on several objects: {sum(1 for x in same.values() if len(x) > 1):,}")
+    say(f"    near: {sum(map(len, near)):,} data objects in {len(near):,} groups keep a constant distance to a neighbour (at most 0x1000)")
+    return "\n".join(L)
+
+
+# ----------------------------------------------------------------------------------------------------------------------
 # self-test fixture (R39): every verdict and flag, in memory
 # ----------------------------------------------------------------------------------------------------------------------
 def selftest():
@@ -2351,6 +3080,8 @@ def selftest():
             print("selftest: the alias-form def lost its PINS/ALIAS flags"); ok -= 1
     if not selftest_copies():
         ok -= 1
+    if not selftest_twins():
+        ok -= 1
     total = len(exp)
     print(f"selftest: {ok}/{total} verdicts correct" + ("" if ok == total else " — FAIL"))
     return ok == total
@@ -2394,6 +3125,60 @@ def selftest_copies():
     return good
 
 
+def selftest_twins():
+    """--twins: planted families of three overlays, each record as _twins_worker makes it."""
+    import struct
+    A, B, C = "ov_A", "ov_B", "ov_C"
+    lui, load, addiu, jr = 0x3C020000, 0x8C420000, 0x24420000, 0x03E00008
+    pay = {A: A, B: B, C: C}
+
+    def rec(words, targets, space="overlay", h="n"):                         # targets: [(target, kind, addend)], a lui/lw pair each
+        pos = tuple(((8 * i, 8 * i + 4), "HL") for i in range(len(targets)))
+        refs = tuple((t, k, space, f"D_{t - a:08X}", a) for t, k, a in targets)
+        return (len(words), f"{words}{targets}", h, "ops", struct.pack(f"<{len(words)}I", *words), pos, refs, (), ())
+
+    w2, w4 = [lui, load, jr, 0], [lui, load, lui, load, jr, 0]
+    d = lambda *ts: [(t, "data", 0) for t in ts]
+    fns = {
+        A: {0x100: rec(w2, d(0x80180010)), 0x200: rec([addiu | 4, jr], []), 0x300: rec([lui | 0x8018, addiu | 0x10, jr, 0], []),
+            0x400: rec([addiu, jr], []), 0x500: rec(w4, d(0x80180010, 0x80180020)), 0x600: rec(w4, d(0x80190000, 0x80190000)),
+            0x700: rec([lui, addiu, jr, 0], d(0x80180010))},
+        B: {0x100: rec(w2, d(0x80180110)), 0x200: rec([addiu | 8, jr], []), 0x300: rec(w2[:1] + [addiu, jr, 0], d(0x80180010)),
+            0x400: rec([addiu | 1 << 21, jr], []), 0x500: rec(w4, d(0x80180110, 0x80180120)), 0x600: rec(w4, d(0x80190100, 0x80190100)),
+            0x700: rec([lui, addiu, jr, 0], d(0x80180110))},
+        C: {0x100: rec(w2, d(0x80180210)), 0x200: rec([addiu | 4, jr], []), 0x500: rec(w4, d(0x80180210, 0x80180220)),
+            0x600: rec(w4, d(0x80190200, 0x80190300))},
+    }
+    good = True
+
+    def expect(what, got, want):
+        nonlocal good
+        if got != want:
+            print(f"selftest: --twins: {what}: got {got} expected {want}")
+            good = False
+    split = lambda addr: twin_split(list(dict.fromkeys(fns[a][addr][4:6] for a in (A, B, C) if addr in fns[a])))
+    expect("symbol-only", split(0x100), ("symbol-only", []))
+    expect("plain constant", split(0x200), ("plain-constant", [(0, "immediate", [4, 8])]))
+    expect("address as a plain number", split(0x300), ("plain-address", [(0, "address", [0x80180010, "reloc"]), (4, "address", [0x80180010, "reloc"])]))
+    expect("code", split(0x400)[0], "code")
+    fams = twin_families(fns)
+    expect("families", [(f[0], f[4]) for f in fams], [(0x100, [A, B, C]), (0x200, [A, C]), (0x500, [A, B, C]), (0x600, [A, B, C]), (0x700, [A, B])])
+    slots = [dict(s, fam=n) for n, f in enumerate(fams) for s in twin_slots(f, fns)]
+    expect("slots", [(s["fam"], s["varying"], len(s["idx"])) for s in slots], [(0, True, 1), (2, True, 1), (2, True, 1), (3, True, 1), (3, True, 1), (4, True, 1)])
+    objs, joins, clash, const_clash, num, n_split = twin_objects(slots, pay)
+    # families 0x100, 0x500 and 0x700 name one object; 0x600 holds one address in A and B and two in C: two names for one address
+    expect("objects", [(o["slots"], len(o["map"])) for o in objs], [([0, 1, 5], 3), ([2], 3), ([3], 3), ([4], 3)])
+    expect("joins", dict(joins), {2: 1})
+    expect("two names for one address", ([(num[a], num[b], dict(w)) for (a, b), w in clash.items()], n_split), ([(2, 3, {"split": 1})], 1))
+    for o in objs:
+        o["kind"] = "data"
+    expect("near objects", near_objects(objs, pay), [[(0, 0), (1, 0x10)]])
+    const = dict(vec={A: 0x80180010, B: 0x80180010}, varying=False, spaces=["overlay"], idx=[0])
+    expect("constant slot against an object", [(c[1], c[3], c[4]) for c in twin_objects(slots + [const], pay)[3]], [(0x80180010, [A], [B])])
+    print(f"selftest: --twins planted cases {'OK' if good else 'FAIL'}")
+    return good
+
+
 # ----------------------------------------------------------------------------------------------------------------------
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
@@ -2408,6 +3193,7 @@ def main():
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--quiet", action="store_true")
     ap.add_argument("--copies", action="store_true", help="compare every private copy with its class's text, types masked; writes copies.jsonl/.txt only")
+    ap.add_argument("--twins", action="store_true", help="same-address functions equal but for their relocated fields: families, slots, objects; writes twins/* only")
     a = ap.parse_args()
     if a.selftest:
         sys.exit(0 if selftest() else 1)
@@ -2418,6 +3204,10 @@ def main():
     if missing_space:
         sys.exit(f"share_census: no _VRAM_BASE for {missing_space[:5]} (R32)")
     twins = twin_sets(aliases)
+    if a.twins:
+        print(run_twins(aliases, dirs, twins, a.jobs, a.out_dir, use_cache=not a.no_cache))
+        print(f"share_census --twins: {a.out_dir}/twins/ {{families,slots,objects,conflicts,groups}}.tsv, summary.txt; {time.time() - t0:.0f} s")
+        sys.exit(0)
     twin_of = twin_of_map()
     sigs = {x: sig_rows(x) for x in aliases}
     forms, notes = build_forms(aliases, dirs, a.jobs, use_cache=not a.no_cache, out_dir=a.out_dir)
