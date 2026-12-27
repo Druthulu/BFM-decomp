@@ -11,8 +11,8 @@
       "user": null
     },
     ".claude/agents/pa-claude.md": {
-      "base": "3.39.36",
-      "sha": "6c7d3b6de04ab05f47997c448d4c5edfcfb7fad4dbf1a84305827d9e1f2da92e",
+      "base": "3.39.37",
+      "sha": "1edade0907468ad0ee7cf60dbe8b9c97feb9dd90290c34b4cb1fc583efa1d48a",
       "user": null
     },
     ".claude/agents/pa-coder.md": {
@@ -142,7 +142,7 @@
     },
     "templates/PHASE_PLAN.template.md": {
       "base": null,
-      "sha": "17389809784d3199445170cd5fa48b7c496bf16652e1775997de3f0aa57085b9",
+      "sha": "ed6992bde03e210b70e102a72478cb5d89e82a3ae11ee37bc8be6e4970d7ff48",
       "user": null
     },
     "templates/PROJECT_CONTEXT.skeleton.md": {
@@ -307,7 +307,7 @@
     },
     "tools/plan_edit.py": {
       "base": null,
-      "sha": "2a05cc8e74fb2852d259493695690140c3f773b8a4a102807f008c234f04eb96",
+      "sha": "1f475a1ee03402ef61c103f64cefa756cd8f7115f4684b699ba8de1a3fc30768",
       "user": null
     },
     "tools/records.py": {
@@ -357,9 +357,9 @@
     }
   },
   "format": 1,
-  "git": "c9e63c23",
-  "installed": "2026-12-27T04:54:08Z",
+  "git": "544e05da",
+  "installed": "2026-12-27T06:24:56Z",
   "package": null,
-  "phase": "3.39.2",
-  "upstream_version": "3.39.2"
+  "phase": "3.39.3",
+  "upstream_version": "3.39.3"
 }
