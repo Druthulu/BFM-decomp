@@ -58,17 +58,27 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
 #include "../shared/ov/cls_79ff94814358.h"
 #undef SHARED_FN
 
-void func_8017D14C(void *a0) {
-    D_80188AD0[((Dst *)a0)->unk15]();
-}
+#define SHARED_FN func_8017D14C
+#define SHARED_SLOT D_80188AD0
+#include "../shared/ov/dispatch_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017D188__2574ede0.h"
+#define SHARED_FN func_8017D188
+#define SHARED_SLOT func_8017D37C
+#include "../shared/ov/call_then_next_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_8017D1CC
 #include "../shared/multi/cls_511a8b68802b.h"
 #undef SHARED_FN
 
-#include "../shared/ov/func_8017D1F0__46f6d8eb.h"
+#define SHARED_FN func_8017D1F0
+#define SHARED_SLOT func_8017D3A4
+#include "../shared/ov/call_then_next_unk15_unk28_10.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_8017D230
 #include "../shared/multi/cls_b4142e5af3b1.h"
@@ -78,22 +88,27 @@ void func_8017D14C(void *a0) {
 #include "../shared/multi/cls_37f67f3adb2e.h"
 #undef SHARED_FN
 
-void func_8017D2CC(void *a0) {
-    D_80188AE4[((Dst *)a0)->unk15]();
-}
+#define SHARED_FN func_8017D2CC
+#define SHARED_SLOT D_80188AE4
+#include "../shared/ov/dispatch_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_8017D308
 #include "../shared/ov/cls_46004117858e.h"
 #undef SHARED_FN
 
-void func_8017D37C(void) {
-    ((void (*)(void *, s32))guess_ReturnPlayerToStandingState)(&D_80188AF0, 0x1000000);
-}
+#define SHARED_FN func_8017D37C
+#define SHARED_SLOT D_80188AF0
+#include "../shared/ov/player_to_standing.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-void func_8017D3A4(void) {
-
-    ((void (*)(void *, s32))guess_ReturnPlayerToStandingState)((void *)D_80188AFC, 0x1000000);
-}
+#define SHARED_FN func_8017D3A4
+#define SHARED_SLOT D_80188AFC
+#include "../shared/ov/player_to_standing.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_8017D3CC(void) {
 

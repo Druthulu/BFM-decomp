@@ -242,9 +242,11 @@ void func_8017BF34(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #include "../shared/ov/func_8017C068.h"
 
-void func_8017C114(void *a0) {
-    D_8018F418[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017C114
+#define SHARED_SLOT D_8018F418
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 /* func_8017C150 — spawn + arm the SC03_028 HUD gauge prim bank.
@@ -882,9 +884,11 @@ void func_8017D064(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unk2 = 6;
 }
 
-void func_8017D1E4(void *a0) {
-    D_8018F6F4[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017D1E4
+#define SHARED_SLOT D_8018F6F4
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 
@@ -1104,16 +1108,11 @@ void func_8017D658(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unk2 = 5;
 }
 
-void func_8017D728(s32 a0)
-{
-
-    if (func_80178970(a0) == 0) return;
-
-    ((void (*)(s32))func_80178D18)(a0);
-
-    guess_SetGameFlag((s32)D_8018F6E4[((Unkstruct_801202A0 *)a0)->unk70], 1);
-    ((void (*)(s32))guess_FreeActor)(a0);
-}
+#define SHARED_FN func_8017D728
+#define SHARED_SLOT D_8018F6E4
+#include "../shared/ov/free_actor_set_flag_unk70.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_8017D780(s32 a0)
 {

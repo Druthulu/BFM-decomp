@@ -1316,7 +1316,7 @@ extern void func_8017C530(s32, s32);
 extern void func_8017D4C4(void);
 extern void func_8017DBB4(void);
 extern void func_8017DBDC(void);
-extern void func_8017DDE4(void *);
+extern void func_8017DDE4(Unkstruct_80126948 *);
 extern void func_8017DE40(s32);
 extern s32 func_8017E83C(s32);
 extern s32 func_8017EA04(s32);

@@ -156,9 +156,11 @@ void func_8018584C(void *a0) {
     guess_SetFlatLightOrDefault(0, &D_800A5E88);
 }
 
-void func_801858F0(void *a0) {
-    D_801CCFF8[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_801858F0
+#define SHARED_SLOT D_801CCFF8
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 
@@ -360,9 +362,11 @@ s32 func_80185D80(void) {
     return 1;
 }
 
-void func_80185DE4(void *a0) {
-    D_801CD020[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80185DE4
+#define SHARED_SLOT D_801CD020
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_80185E20(void *a0) {
 

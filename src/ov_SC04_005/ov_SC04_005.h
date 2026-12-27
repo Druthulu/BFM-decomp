@@ -1344,7 +1344,7 @@ extern void func_8017E22C(Unkstruct_8011D030 *);
 extern void func_8017E924(Unkstruct_8011D030 *);
 extern void func_8017EDA4(void);
 extern void func_8017EDCC(void);
-extern void func_8017EF24(void *);
+extern void func_8017EF24(Unkstruct_80126948 *);
 extern void func_8017F048(Unkstruct_80126948 *, s16 *);
 extern int func_8017F1E0(int);
 extern s32 func_8017F458(s16 *);

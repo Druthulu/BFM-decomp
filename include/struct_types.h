@@ -2466,7 +2466,6 @@ typedef struct {
     /* 0x000e */ u8 padE[0x2];
 } Unkstruct_8017BB34; /* size = 0x10 */
 
-typedef Unkstruct_80126B58 Unkstruct_80172CA0; /* size = 0x218 */
 
 typedef struct {
     /* T21.c15: view fields of Unkstruct_8015E4B0 (+0xC/+0xE/+0x10), Unkstruct_8017E654_4 / Unkstruct_80180EAC_2 (+0x2) */
@@ -2539,7 +2538,6 @@ typedef struct {
 
 
 
-typedef Unkstruct_80126B58 Unkstruct_8016F6E0_2; /* size = 0x218 */
 
 typedef struct {
     /* Unkstruct_a82a43aa: P3.40 T3 band rank 136; 224 TNC sites in 28 bodies; struct map 224 sites; restruct.py --decide-band */
@@ -2662,10 +2660,8 @@ typedef struct {
 
 
 
-typedef Unkstruct_80126B58 Unkstruct_80172CA0_2; /* size = 0x218 */
 
 
-typedef Dst Unkstruct_80159698_2; /* size = 0x18 */
 
 
 

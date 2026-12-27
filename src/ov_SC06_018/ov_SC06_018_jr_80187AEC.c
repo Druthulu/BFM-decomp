@@ -251,9 +251,11 @@ void func_80187DD0(s32 param_1)
     }
 }
 
-void func_80188088(void *a0) {
-    D_801B554C[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80188088
+#define SHARED_SLOT D_801B554C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "common.h"
@@ -1010,9 +1012,11 @@ s32 func_8018944C(s32 param_1, s32 a1, s32 a2)
     return 0;
 }
 
-void func_801894B4(void *a0) {
-    D_801B5580[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_801894B4
+#define SHARED_SLOT D_801B5580
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_801894F0(s32 param_1) {
     s32 unused[2]; /* dead 8-byte local — frame padding (cookbook idiom 6) */
@@ -1151,9 +1155,11 @@ void func_80189954(s32 param_1) {
     }
 }
 
-void func_801899F8(void *a0) {
-    D_801B55A0[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_801899F8
+#define SHARED_SLOT D_801B55A0
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 /* func_80189A34 (ov_SC06_018, TU ov_SC06_018_jr_8017C24C) -- 125 ins, match_one MATCH.
@@ -1431,9 +1437,11 @@ s32 func_80189E60(s32 arg0, u16 arg1) {
     return 1;
 }
 
-void func_80189FCC(void *a0) {
-    D_801B55AC[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80189FCC
+#define SHARED_SLOT D_801B55AC
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "common.h"
@@ -2202,9 +2210,11 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 #include "../shared/ov/cls_7c7851413170.h"
 #undef SHARED_FN
 
-void func_8018B65C(void *a0) {
-    D_801CD4B0[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8018B65C
+#define SHARED_SLOT D_801CD4B0
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_8018B698(s32 arg0)
 {

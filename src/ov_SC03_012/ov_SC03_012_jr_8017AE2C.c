@@ -240,24 +240,27 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-void func_8017D468(void *a0) {
-    D_80181B84[((Dst *)a0)->unk15]();
-}
+#define SHARED_FN func_8017D468
+#define SHARED_SLOT D_80181B84
+#include "../shared/ov/dispatch_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-s32 func_8017D4A4(s32 a0) {
-    func_8017D664();
-    func_800167B8(0);
-    ((Unkstruct_8017CA8C *)a0)->unk15 += 1;
-    return 0;
-}
+#define SHARED_FN func_8017D4A4
+#define SHARED_SLOT func_8017D664
+#include "../shared/ov/call_then_next_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_8017D4E8
 #include "../shared/multi/cls_511a8b68802b.h"
 #undef SHARED_FN
 
-void func_8017D50C(void *a0) {
-    D_80181B8C[((Dst *)a0)->unk15]();
-}
+#define SHARED_FN func_8017D50C
+#define SHARED_SLOT D_80181B8C
+#include "../shared/ov/dispatch_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 s32 func_8017D548(s32 arg0) {
@@ -282,15 +285,17 @@ s32 func_8017D548(s32 arg0) {
 #include "../shared/multi/cls_37f67f3adb2e.h"
 #undef SHARED_FN
 
-void func_8017D664(void) {
+#define SHARED_FN func_8017D664
+#define SHARED_SLOT D_80181B98
+#include "../shared/ov/player_to_standing.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-    ((void (*)(void *, s32))guess_ReturnPlayerToStandingState)((void *)D_80181B98, 0x1000000);
-}
-
-void func_8017D68C(void) {
-
-    ((void (*)(void *, s32))guess_ReturnPlayerToStandingState)((void *)D_80181BA4, 0x1000000);
-}
+#define SHARED_FN func_8017D68C
+#define SHARED_SLOT D_80181BA4
+#include "../shared/ov/player_to_standing.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 
@@ -336,9 +341,11 @@ void func_8017D780(void)
     guess_SetMainCameraHandler((s32)func_8017D84C, 0);
 }
 
-void func_8017D84C(void *a0) {
-    D_80181BB8[((Unkstruct_80126948 *)a0)->unk4]();
-}
+#define SHARED_FN func_8017D84C
+#define SHARED_SLOT D_80181BB8
+#include "../shared/ov/dispatch_unk4.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017D888

@@ -559,9 +559,11 @@ end:
     return result;
 }
 
-void func_8017EFEC(void *a0) {
-    D_8018C2EC[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017EFEC
+#define SHARED_SLOT D_8018C2EC
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 void func_8017F028(s32 param_1) {

@@ -417,9 +417,11 @@ void func_8018283C(s32 *self)
     *(s32 *)(((Unkstruct_801202A0 *)self)->unk20.p + 0x4) &= 0x7FFFFFFF;
 }
 
-void func_801829DC(void *a0) {
-    D_8018C37C[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_801829DC
+#define SHARED_SLOT D_8018C37C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 void func_80182A18(int param_1) {

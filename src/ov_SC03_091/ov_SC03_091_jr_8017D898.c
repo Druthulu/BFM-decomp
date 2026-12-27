@@ -650,53 +650,45 @@ void func_8017E778(s32 arg0)
     D_800A5E60 = pkt;
 }
 
-void func_80181BA0(void) {
+#define SHARED_FN func_80181BA0
+#define SHARED_SLOT D_80190944
+#define SHARED_SLOT_B D_80190A48
+#define SHARED_SLOT_C func_80182CE8
+#include "../shared/ov/set_801274C8_pair_0.h"
+#undef SHARED_SLOT_C
+#undef SHARED_SLOT_B
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
-    D_801274C8 = (u8 *)&D_80190944;
-    D_801274CC = (void *)&D_80190A48;
-    func_80182CE8(0);
-}
+#define SHARED_FN func_80181BE0
+#define SHARED_SLOT D_80190A5C
+#define SHARED_SLOT_B D_80190B4C
+#define SHARED_SLOT_C func_80182CE8
+#include "../shared/ov/set_801274C8_pair_1.h"
+#undef SHARED_SLOT_C
+#undef SHARED_SLOT_B
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-void func_80181BE0(void)
-{
+#define SHARED_FN func_80181C20
+#define SHARED_SLOT D_80190B60
+#define SHARED_SLOT_B D_80190C00
+#define SHARED_SLOT_C func_80182CE8
+#include "../shared/ov/set_801274C8_pair_2.h"
+#undef SHARED_SLOT_C
+#undef SHARED_SLOT_B
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-    /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
-       LATER function in this TU, which blocks a byte-true decl of a different type.
-       Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
-    D_801274C8 = D_80190A5C;
-    D_801274CC = D_80190B4C;
-    func_80182CE8(1);
-}
-
-void func_80181C20(void)
-{
-
-    /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
-       LATER function in this TU, which blocks a byte-true decl of a different type.
-       Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
-    D_801274C8 = D_80190B60;
-    D_801274CC = D_80190C00;
-    func_80182CE8(2);
-}
-
-void func_80181C60(void)
-{
-
-    /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
-       LATER function in this TU, which blocks a byte-true decl of a different type.
-       Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
-    D_801274C8 = D_80190C14;
-    D_801274CC = D_80190D54;
-    func_80182CE8(3);
-}
+#define SHARED_FN func_80181C60
+#define SHARED_SLOT D_80190C14
+#define SHARED_SLOT_B D_80190D54
+#define SHARED_SLOT_C func_80182CE8
+#include "../shared/ov/set_801274C8_pair_3.h"
+#undef SHARED_SLOT_C
+#undef SHARED_SLOT_B
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_80181CA0(void)
 {
@@ -711,31 +703,33 @@ void func_80181CA0(void)
     func_80182CE8(4);
 }
 
-void func_80181CE0(void *a0) {
-    D_8019068C[((Dst *)a0)->unk15]();
-}
+#define SHARED_FN func_80181CE0
+#define SHARED_SLOT D_8019068C
+#include "../shared/ov/dispatch_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-s32 func_80181D1C(s32 a0) {
-    func_8018210C();
-    func_800167B8(0);
-    ((Unkstruct_8017CA8C *)a0)->unk15 += 1;
-    return 0;
-}
+#define SHARED_FN func_80181D1C
+#define SHARED_SLOT func_8018210C
+#include "../shared/ov/call_then_next_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_80181D60
 #include "../shared/multi/cls_511a8b68802b.h"
 #undef SHARED_FN
 
-void func_80181D84(void *a0) {
-    D_80190694[((Dst *)a0)->unk15]();
-}
+#define SHARED_FN func_80181D84
+#define SHARED_SLOT D_80190694
+#include "../shared/ov/dispatch_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-s32 func_80181DC0(s32 a0) {
-    func_80182134();
-    ((Unkstruct_8017CB30 *)a0)->unk28 = 10;
-    ((Unkstruct_8017CB30 *)a0)->unk15 += 1;
-    return 0;
-}
+#define SHARED_FN func_80181DC0
+#define SHARED_SLOT func_80182134
+#include "../shared/ov/call_then_next_unk15_unk28_10.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_80181E00
 #include "../shared/multi/cls_b4142e5af3b1.h"
@@ -745,24 +739,27 @@ s32 func_80181DC0(s32 a0) {
 #include "../shared/multi/cls_37f67f3adb2e.h"
 #undef SHARED_FN
 
-void func_80181E9C(void *a0) {
-    D_801906A0[((Dst *)a0)->unk15]();
-}
+#define SHARED_FN func_80181E9C
+#define SHARED_SLOT D_801906A0
+#include "../shared/ov/dispatch_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_80181ED8
 #include "../shared/ov/cls_46004117858e.h"
 #undef SHARED_FN
 
-void func_80181F4C(void *a0) {
-    D_801906AC[((Dst *)a0)->unk15]();
-}
+#define SHARED_FN func_80181F4C
+#define SHARED_SLOT D_801906AC
+#include "../shared/ov/dispatch_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-s32 func_80181F88(s32 a0) {
-    func_80182268();
-    func_800167B8(0);
-    ((Unkstruct_8017CA8C *)a0)->unk15 += 1;
-    return 0;
-}
+#define SHARED_FN func_80181F88
+#define SHARED_SLOT func_80182268
+#include "../shared/ov/call_then_next_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
@@ -770,9 +767,11 @@ extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv
 #include "../shared/ov/cls_0af86c3955a3.h"
 #undef SHARED_FN
 
-void func_8018200C(void *a0) {
-    D_801906B4[((Dst *)a0)->unk15]();
-}
+#define SHARED_FN func_8018200C
+#define SHARED_SLOT D_801906B4
+#include "../shared/ov/dispatch_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 s32 func_80182048(s32 arg0)
 {
@@ -794,13 +793,17 @@ s32 func_80182048(s32 arg0)
 #include "../shared/multi/cls_37f67f3adb2e.h"
 #undef SHARED_FN
 
-void func_8018210C(void) {
-    ((void (*)(void *, s32))guess_ReturnPlayerToStandingState)(&D_801906C4, 0x1000000);
-}
+#define SHARED_FN func_8018210C
+#define SHARED_SLOT D_801906C4
+#include "../shared/ov/player_to_standing.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-    void func_80182134(void) {
-        ((void (*)(void *, s32))guess_ReturnPlayerToStandingState)(&D_801906C8, 0x1000000);
-    }
+#define SHARED_FN func_80182134
+#define SHARED_SLOT D_801906C8
+#include "../shared/ov/player_to_standing.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_8018215C
 #define SHARED_SLOT D_801906DC

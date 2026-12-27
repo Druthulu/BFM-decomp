@@ -8,7 +8,7 @@ extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerP
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
-void func_8017D34C(void *a0);
+void func_8017D34C(Unkstruct_80126948 *a0);
 
 void func_80181D34(void *a0) {
     s32 v0;
@@ -359,9 +359,11 @@ void func_801825A4(s32 a0) {
     }
 }
 
-void func_801827E8(void *a0) {
-    D_801AC4F8[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_801827E8
+#define SHARED_SLOT D_801AC4F8
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_80182824(s32 self)
 {
@@ -711,9 +713,11 @@ void func_801831A8(s32 s0)
     ((void (*)(s32, s32))func_8012AD44)((void *)a0, a1);
 }
 
-void func_8018337C(void *a0) {
-    D_801AC564[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8018337C
+#define SHARED_SLOT D_801AC564
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_801833B8(Unkstruct_801202A0 *a0) {
     s32 p = a0->unkCC.val;
@@ -774,9 +778,11 @@ extern void RotTransSV(void *a0, void *a1, void *a2);
 #include "../shared/ov/cls_9b9f6fec2556.h"
 #undef SHARED_FN
 
-void func_80183640(void *a0) {
-    D_801AC590[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80183640
+#define SHARED_SLOT D_801AC590
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "common.h"

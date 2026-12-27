@@ -855,9 +855,11 @@ s32 func_801862CC(s32 a0, s32 a1) {
     return r != 0x2000;
 }
 
-void func_801863AC(void *a0) {
-    D_801AFC18[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_801863AC
+#define SHARED_SLOT D_801AFC18
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 

@@ -1267,14 +1267,14 @@ extern void func_8017DBF4(void *);
 extern void func_8017DC78(int);
 extern void func_8017E448(s32);
 extern void func_8017E4F4(void);
-extern void func_8017E578(void *);
+extern void func_8017E578(Unkstruct_80126948 *);
 extern void func_8017E8A0(s32, s32);
 extern void func_8017EA68(s32);
 extern s32 func_8017EC48(s32);
-extern void func_8017EEE0(void *);
-extern void func_8017F184(void *);
+extern void func_8017EEE0(Unkstruct_80126B58 *);
+extern void func_8017F184(Unkstruct_80126B58 *);
 extern void func_8017F204(s32);
-extern void func_8017F268(void *);
+extern void func_8017F268(Unkstruct_80126B58 *);
 extern void func_8017F458(void);
 extern void func_80180174(void);
 extern void func_80180188(s32);
@@ -1289,7 +1289,7 @@ extern void func_80182CB8(void *, Unkstruct_8013B83C *, Unkstruct_8013B83C *, s1
 extern void func_80182EF8(u8 *);
 extern void func_80183258(s32 *);
 extern void func_80183278(s32 *);
-extern void func_801832C0(void *);
+extern void func_801832C0(Unkstruct_80126B58 *);
 extern s32 D_80189684(void *);
 
 #endif

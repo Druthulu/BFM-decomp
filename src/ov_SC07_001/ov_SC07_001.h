@@ -1177,7 +1177,7 @@ extern void func_8017CD9C(Unkstruct_8017CA80 *);
 extern void func_8017CDF0(Unkstruct_8017FA5C *, ModelBlob_8013C0F8 *, s32);
 extern void func_8017DA7C(void);
 extern void func_8017DB70(void);
-extern void func_8017DC40(void *);
+extern void func_8017DC40(Unkstruct_80126948 *);
 extern void func_8017DF14(s32, s16 *);
 extern void func_8017E0AC(s32, s16 *, s32);
 extern void func_8017E278(s32, s32);

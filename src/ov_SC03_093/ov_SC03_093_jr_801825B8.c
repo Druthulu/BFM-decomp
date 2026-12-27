@@ -1794,13 +1794,17 @@ void func_8018547C(s32 a0) {
     }
 }
 
-void func_801856E4(void *a0) {
-    D_801C5EE8[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_801856E4
+#define SHARED_SLOT D_801C5EE8
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-void func_80185720(void *a0) {
-    D_801C5EFC[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80185720
+#define SHARED_SLOT D_801C5EFC
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 void func_8018575C(s32 a0) {
@@ -1869,7 +1873,9 @@ extern void guess_AddVelocityToPos(S800D22E4 *);
         func_8017F71C();
     }
 
-void func_801859A0(void *a0) {
-    D_801C987C[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_801859A0
+#define SHARED_SLOT D_801C987C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 

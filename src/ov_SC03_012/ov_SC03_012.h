@@ -1135,7 +1135,7 @@ extern int func_8017C338(short *, short *, short *, int);
 extern void func_8017C530(s32, s32);
 extern void func_8017D664(void);
 extern void func_8017D6B4(void);
-extern void func_8017D84C(void *);
+extern void func_8017D84C(Unkstruct_80126948 *);
 extern void func_8017DCB4(s32);
 extern s32 D_80181B98(void *);
 extern s32 D_80181BA4(void *);

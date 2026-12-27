@@ -1362,9 +1362,11 @@ void func_801841E0(void *a0) {
     }
 }
 
-void func_8018431C(void *a0) {
-    D_801963E8[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8018431C
+#define SHARED_SLOT D_801963E8
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_80184358(u8 *arg0) {
     register u8 *a0 __asm__("$4") = arg0;  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B tus9) wall:cse-copy-merge
@@ -1795,9 +1797,11 @@ void func_80184CA4(void *arg0)
         ((void (*)(s32, s32))func_8012AD44)((s32)arg0, 0x7);
     }
 
-void func_80184D44(void *a0) {
-    D_80196470[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80184D44
+#define SHARED_SLOT D_80196470
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 

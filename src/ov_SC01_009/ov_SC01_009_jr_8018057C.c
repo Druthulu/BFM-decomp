@@ -603,10 +603,11 @@ void func_8018178C(void *a0) {
 
 
 
-s32 func_801817DC(void) {
-
-    return !(engData_801A578C ^ 1);
-}
+#define SHARED_FN func_801817DC
+#define SHARED_SLOT engData_801A578C
+#include "../shared/ov/return_is_1.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_801817F4(void) {
 

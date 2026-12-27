@@ -242,30 +242,29 @@ void func_8017D468(void) {
     D_80126950 = 0x1F4;
 }
 
-void func_8017D49C(void *a0) {
-    D_80181718[((Dst *)a0)->unk15]();
-}
+#define SHARED_FN func_8017D49C
+#define SHARED_SLOT D_80181718
+#include "../shared/ov/dispatch_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 
-// @class: plumbing
-// @unstuck(P36): none — MATCH (simple two-call wrapper, $s0 holds param across calls by default regalloc)
-
-s32 func_8017D4D8(s32 param_1)
-{
-    ((void (*)(void *, s32))func_8016EDEC)(func_8017D670, 0x1000000);
-    func_800167B8(0);
-    ((Dst *)param_1)->unk15 = ((Dst *)param_1)->unk15 + 1;
-    return 0;
-}
+#define SHARED_FN func_8017D4D8
+#define SHARED_SLOT func_8017D670
+#include "../shared/ov/func_8016EDEC_slot_then_next_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_8017D528
 #include "../shared/multi/cls_511a8b68802b.h"
 #undef SHARED_FN
 
-void func_8017D54C(void *a0) {
-    D_80181720[((Dst *)a0)->unk15]();
-}
+#define SHARED_FN func_8017D54C
+#define SHARED_SLOT D_80181720
+#include "../shared/ov/dispatch_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 s32 func_8017D588(s32 param_1) {
     ((void (*)(void *, s32))func_8016EDEC)((void *)func_8017D804, 0x1000000);
@@ -330,9 +329,11 @@ void *a0;
     }
 }
 
-void func_8017D804(void *a0) {
-    D_8018173C[((Unkstruct_80172CA0 *)a0)->unk214.u]();
-}
+#define SHARED_FN func_8017D804
+#define SHARED_SLOT D_8018173C
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017D840
@@ -343,9 +344,11 @@ void func_8017D804(void *a0) {
 #include "../shared/multi/cls_5211f6f7586b.h"
 #undef SHARED_FN
 
-void func_8017D874(void *a0) {
-    D_801817F8[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017D874
+#define SHARED_SLOT D_801817F8
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_8017D8B0(void *a0) {
 
@@ -462,9 +465,11 @@ void func_8017DB2C(s32 a0) {
     }
 }
 
-void func_8017DC54(void *a0) {
-    D_80181804[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017DC54
+#define SHARED_SLOT D_80181804
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 

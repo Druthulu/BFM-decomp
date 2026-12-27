@@ -55,9 +55,11 @@ void func_8017ECFC(void *a0) {
     }
 }
 
-void func_8017EDE8(void *a0) {
-    D_8018389C[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017EDE8
+#define SHARED_SLOT D_8018389C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
     void func_8017EE24(void * arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk2 = 2;
@@ -68,10 +70,11 @@ void func_8017EDE8(void *a0) {
 
 
 
-s32 func_8017EE50(void) {
-
-    return !(engData_801A578C ^ 1);
-}
+#define SHARED_FN func_8017EE50
+#define SHARED_SLOT engData_801A578C
+#include "../shared/ov/return_is_1.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 extern u8 guess_g_ClockMinute; // Names ledger: config/names.tsv guess_g_ClockMinute
 
@@ -366,9 +369,11 @@ void func_8017F6A8(s32 arg0)
     }
 }
 
-void func_8017F8C8(void *a0) {
-    D_80183970[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017F8C8
+#define SHARED_SLOT D_80183970
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_8017F904(void *a0)
 {

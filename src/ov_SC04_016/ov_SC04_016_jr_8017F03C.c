@@ -97,9 +97,11 @@ void func_8017F2AC(int param_1)
     }
 }
 
-void func_8017F320(void *a0) {
-    D_801A35AC[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017F320
+#define SHARED_SLOT D_801A35AC
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_8017F35C(s32 s1)
 {
@@ -125,9 +127,11 @@ void func_8017F35C(s32 s1)
 #include "../shared/ov/cls_24ef2a79c4ac.h"
 #undef SHARED_FN
 
-void func_8017F464(void *a0) {
-    D_801A35BC[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017F464
+#define SHARED_SLOT D_801A35BC
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_8017F4A0(void *a0) {
     register s32 s1 __asm__("$17") = a0;  // !FAKE: pin $17 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-copy-merge

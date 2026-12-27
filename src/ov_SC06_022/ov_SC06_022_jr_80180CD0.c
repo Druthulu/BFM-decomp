@@ -92,9 +92,11 @@ void func_80180CD0(s32 s0)
     ((void (*)(s32, s32))func_8012AD44)((void *)a0, a1);
 }
 
-void func_80180EA4(void *a0) {
-    D_801AD420[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80180EA4
+#define SHARED_SLOT D_801AD420
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 void func_80180EE0(Unkstruct_801202A0 *a0) {
@@ -151,9 +153,11 @@ void func_80180F30(s32 target, u16 *cur, s32 step)
 #include "../shared/ov/cls_9b9f6fec2556.h"
 #undef SHARED_FN
 
-void func_80181168(void *a0) {
-    D_801AD44C[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80181168
+#define SHARED_SLOT D_801AD44C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_801811A4(s32 param_1) {
     /* The four u16 tables all share one 8-byte stride -- they are the four

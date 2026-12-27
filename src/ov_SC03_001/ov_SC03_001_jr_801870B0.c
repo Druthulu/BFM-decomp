@@ -262,9 +262,11 @@ void func_80187550(void *a0) {
 #include "../shared/ov/cls_f64608ff4b63.h"
 #undef SHARED_FN
 
-void func_801875EC(void *a0) {
-    D_801C0B00[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_801875EC
+#define SHARED_SLOT D_801C0B00
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #define SHARED_FN func_80187628
@@ -509,9 +511,11 @@ s32 func_80187C2C(s32 a0) {
     return 1;
 }
 
-void func_80187C74(void *a0) {
-    D_801C0B20[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80187C74
+#define SHARED_SLOT D_801C0B20
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #define SHARED_FN func_80187CB0

@@ -830,9 +830,11 @@ L_state1:
     ((Unkstruct_801202A0 *)arg0)->unk34 = ((Unkstruct_801202A0 *)arg0)->unk34 + 1;
 }
 
-void func_8017FE68(void *a0) {
-    D_801887DC[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017FE68
+#define SHARED_SLOT D_801887DC
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_8017FEA4
 #include "../shared/ov/cls_85117b5492a4.h"

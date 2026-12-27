@@ -82,9 +82,11 @@ void func_80183A74(s32 arg0) {
     ((Unkstruct_801202A0 *)arg0)->unkFC.h = 0x3C;
 }
 
-void func_80183DC8(void *a0) {
-    D_801902C0[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80183DC8
+#define SHARED_SLOT D_801902C0
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "common.h"
@@ -312,18 +314,22 @@ void func_8018449C(s32 param_1) {
     ((Unkstruct_8011DB30 *)param_1)->unk2C.val.s += 0x20;
 }
 
-void func_80184524(void *a0) {
-    D_80190400[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80184524
+#define SHARED_SLOT D_80190400
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #define SHARED_FN func_80184560
 #include "../shared/multi/cls_767854057419.h"
 #undef SHARED_FN
 
-void func_80184568(void *a0) {
-    D_8019040C[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80184568
+#define SHARED_SLOT D_8019040C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 extern s32 D_801EC44C;

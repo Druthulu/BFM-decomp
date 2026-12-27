@@ -14,9 +14,11 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
-void func_80182268(void) {
-    ((void (*)(void *, s32))guess_ReturnPlayerToStandingState)(&D_801906D4, 0x1000000);
-}
+#define SHARED_FN func_80182268
+#define SHARED_SLOT D_801906D4
+#include "../shared/ov/player_to_standing.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_80182290
 #define SHARED_SLOT D_801906F4
@@ -34,9 +36,11 @@ void func_801822CC(void *a0) {
 #include "../shared/ov/cls_52eb9cc0e478.h"
 #undef SHARED_FN
 
-    void func_80182368(void) {
-        ((void (*)(void *, s32))guess_ReturnPlayerToStandingState)(&D_801906EC, 0x1000000);
-    }
+#define SHARED_FN func_80182368
+#define SHARED_SLOT D_801906EC
+#include "../shared/ov/player_to_standing.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "common.h"
@@ -146,9 +150,11 @@ void func_801825F4(void) {
     func_8018268C(((u8 *)guess_g_MainCamera));
 }
 
-void func_8018268C(void *a0) {
-    D_801906FC[((Unkstruct_80126948 *)a0)->unk4]();
-}
+#define SHARED_FN func_8018268C
+#define SHARED_SLOT D_801906FC
+#include "../shared/ov/dispatch_unk4.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "common.h"

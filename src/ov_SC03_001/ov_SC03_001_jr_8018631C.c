@@ -198,13 +198,17 @@ void func_80186890(s32 a0) {
     guess_StartActorSequence(a0, (s32)&D_801C3C90);
 }
 
-void func_801868E0(void *a0) {
-    D_80192AE8[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_801868E0
+#define SHARED_SLOT D_80192AE8
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-void func_8018691C(void *a0) {
-    D_80192B10[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8018691C
+#define SHARED_SLOT D_80192B10
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_80186958(short *param) {
     param[1] = 0x3;
@@ -412,9 +416,11 @@ void func_80186DDC(void *arg0) {
     }
 }
 
-void func_80186F4C(void *a0) {
-    D_801C063C[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80186F4C
+#define SHARED_SLOT D_801C063C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 

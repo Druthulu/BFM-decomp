@@ -198,9 +198,11 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 #include "../shared/multi/cls_767854057419.h"
 #undef SHARED_FN
 
-void func_8017BEBC(void *a0) {
-    D_8018B214[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017BEBC
+#define SHARED_SLOT D_8018B214
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 
@@ -264,9 +266,11 @@ void func_8017BEF8(s32 param_1) {
 
 #include "../shared/ov/func_8017C0BC.h"
 
-void func_8017C150(void *a0) {
-    D_8018B21C[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017C150
+#define SHARED_SLOT D_8018B21C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 
@@ -721,9 +725,11 @@ void func_8017CB10(s32 a0) {
     }
 }
 
-void func_8017CC90(void *a0) {
-    D_8018B334[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017CC90
+#define SHARED_SLOT D_8018B334
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_8017CCCC
 #include "../shared/ov/cls_c080143662be.h"
@@ -767,9 +773,11 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 #include "../shared/ov/cls_17211c2c3e65.h"
 #undef SHARED_FN
 
-void func_8017D0E8(void *a0) {
-    D_8018B38C[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017D0E8
+#define SHARED_SLOT D_8018B38C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_8017D124
 #include "../shared/ov/cls_952c5c0012f6.h"
@@ -951,9 +959,11 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 #include "../shared/ov/func_8017D960__c5477afd.h"
 
-void func_8017D9B4(void *a0) {
-    D_8018B3B4[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017D9B4
+#define SHARED_SLOT D_8018B3B4
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 

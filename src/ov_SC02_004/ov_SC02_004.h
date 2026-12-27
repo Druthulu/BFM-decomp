@@ -1129,7 +1129,7 @@ extern void func_8017C294(u16 *, void *);
 extern int func_8017C338(short *, short *, short *, int);
 extern void func_8017C530(s32, s32);
 extern void func_8017D670(Unkstruct_80126B58 *);
-extern void func_8017D804(void *);
+extern void func_8017D804(Unkstruct_80126B58 *);
 extern void func_8017D9C4(void *);
 
 #endif

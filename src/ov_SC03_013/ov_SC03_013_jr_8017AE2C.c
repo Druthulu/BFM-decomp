@@ -388,12 +388,11 @@ void func_8017C234(s32 arg0) {
     D_8018499C = c + (u8)D_801AD2C0;
 }
 
-void func_8017C404(int param_1)
-{
-    D_80184A48[*(unsigned char *)(param_1 + 0x216)]();
-    ((void (*)(int))func_80148634)(param_1);
-    return;
-}
+#define SHARED_FN func_8017C404
+#define SHARED_SLOT D_80184A48
+#include "../shared/ov/dispatch_unk216_then_func_80148634.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017C454.h"
 
@@ -410,46 +409,18 @@ extern s32 D_80127058;
 
 #include "../shared/ov/func_8017C670.h"
 
-void func_8017C6B8(s32 arg0, s32 arg1) {
-    s16 temp;
-
-    temp = CAST_SIGN(u16, arg0, 0x20E) + D_80184A60[arg1];
-    ((Unkstruct_80126B58 *)arg0)->unk20E.s = temp;
-    if (temp > 0x60) {
-        ((Unkstruct_80126B58 *)arg0)->unk20E.s = 0;
-    }
-}
+#define SHARED_FN func_8017C6B8
+#define SHARED_SLOT D_80184A60
+#include "../shared/ov/add_table_to_unk20E.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 
-/* func_8017C6F4 — 15 ins, ov_SC03_010 / ov_SC03_011 / ov_SC03_013
- * (jr_8017AE2C switch-case body: "stat bump + clamp to 0x60")
- *
- * NOTE ON DISPATCH: the tier-2 brief named ov_SC05_017 / 548 ins / an asm path
- * that does not exist. That tuple is not real (see report). This is the ONLY
- * unmatched func_8017C6F4 in the tree — the 15-ins body — cracked here.
- *
- * Codegen shape (why this exact C):
- *   lbu  $v1, %lo(D_80184A68)($at)   -> D_80184A68 is u8[]  (zero-extending byte load)
- *   lhu  $v0, 0x20C($a0)             -> the field is read as u16 (zero-extending)
- *   addu / sh                        -> sum stored back truncated
- *   sll 16 / sra 16 / slti 0x61      -> the SAME $v0 is then sign-extended for the
- *                                       compare, i.e. the sum lives in an s16 local
- *                                       that is stored FIRST and compared AFTER.
- * So: u16 field read, s16 local, store, then `if (local > 0x60)` re-store 0x60.
- * The store-before-compare order is load-bearing; hoisting the clamp above the
- * store re-orders sh/sll and breaks the match.
- */
 
-
-void func_8017C6F4(Unkstruct_80126B58 *arg0, s32 arg1) {
-
-    s16 temp;
-
-    temp = arg0->unk20C.u + D_80184A68[arg1];
-    arg0->unk20C.s = temp;
-    if (temp > 0x60) {
-        arg0->unk20C.s = 0x60;
-    }
-}
+#define SHARED_FN func_8017C6F4
+#define SHARED_SLOT D_80184A68
+#include "../shared/ov/add_table_to_unk20C.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 

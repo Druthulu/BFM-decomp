@@ -206,9 +206,11 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 
 #include "../shared/ov/func_8017BEBC__1116e72d.h"
 
-void func_8017BEE4(void *a0) {
-    D_8018A8F8[((Unkstruct_80172CA0 *)a0)->unk214.u]();
-}
+#define SHARED_FN func_8017BEE4
+#define SHARED_SLOT D_8018A8F8
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8017BF20.h"
@@ -230,9 +232,11 @@ void func_8017BF58(void *a0) {
 
 #include "../shared/ov/func_8017BFA0.h"
 
-void func_8017BFC8(void *a0) {
-    D_8018A904[((Unkstruct_80172CA0 *)a0)->unk214.u]();
-}
+#define SHARED_FN func_8017BFC8
+#define SHARED_SLOT D_8018A904
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8017C004__c05880f4.h"
@@ -255,9 +259,11 @@ void func_8017C03C(void *a0) {
 #include "../shared/ov/cls_b487987f8c10.h"
 #undef SHARED_FN
 
-void func_8017C0C8(void *a0) {
-    D_8018A9C4[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017C0C8
+#define SHARED_SLOT D_8018A9C4
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 
@@ -413,9 +419,11 @@ void func_8017C290(int a, s16 *b, SVECTOR_8017C290 *c, SVECTOR_8017C290 *d,
 #include "../shared/ov/cls_0a1ec951b44a.h"
 #undef SHARED_FN
 
-void func_8017C664(void *a0) {
-    D_8018AA04[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017C664
+#define SHARED_SLOT D_8018AA04
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 /* MATCH (match_one, 93/93). ov_SC03_014_jr_8017AE2C, family reach x7 (zero-crack exemplar; see
  * asm/ov_SC03_0{14,15,24,118,119}/... and ov_SC06_000, all still INCLUDE_ASM as of this crack).
@@ -795,9 +803,11 @@ void func_8017CFBC(void *a0)
 #include "../shared/ov/cls_3292d1a8f773.h"
 #undef SHARED_FN
 
-void func_8017D0DC(void *a0) {
-    D_8018AA34[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017D0DC
+#define SHARED_SLOT D_8018AA34
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017D118
@@ -1132,9 +1142,11 @@ extern s16 D_8011F9C8;
 
 #include "../shared/ov/func_8017DA98.h"
 
-void func_8017DB00(void *a0) {
-    D_8018ABC4[((Unkstruct_80172CA0 *)a0)->unk214.u]();
-}
+#define SHARED_FN func_8017DB00
+#define SHARED_SLOT D_8018ABC4
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8017DB3C__ba932e26.h"
@@ -1155,42 +1167,20 @@ void func_8017DB00(void *a0) {
 #include "../shared/ov/cls_3e3c23006639.h"
 #undef SHARED_FN
 
-    void func_8017DC4C(s32 *a0) {
-        s32 v0 = a0[0x80];
-        s32 v1;
-        v1 = v0 - 1;
-        a0[0x80] = v1;
-        if (v1 != -1) {
-            return;
-        }
-        func_8014706C(a0);
-        guess_SetAnimScript(a0, (s32)&D_8018AA5C);
-        func_8013C938();
-        D_800B9A11 = 0xC0;
-        func_8012943C();
-        func_80171A1C((u8 *)a0);
-    }
+#define SHARED_FN func_8017DC4C
+#define SHARED_SLOT D_8018AA5C
+#include "../shared/ov/countdown_unk200_then_anim_8013C938.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 extern s16 D_80126B3A; extern u16 aD80126B3A_u __asm__("D_80126B3A");
 
-void func_8017DCC0(a0)
-u8 *a0;
-{
-    s32 v;
-    if (((Unkstruct_80126B58 *)a0)->unkB8.u & 0x8000) {
-        switch ((s16)(aD80126B3A_u - 2)) {
-        case 0: v = 0; break;
-        case 1: v = 1; break;
-        case 2: v = 2; break;
-        case 3: v = 3; break;
-        case 4: v = 4; break;
-        }
-        D_80126B3C = v;
-        func_8017C624(a0, -0x60, v);
-        func_80171A1C(a0);
-    }
-}
+#define SHARED_FN func_8017DCC0
+#define SHARED_SLOT func_8017C624
+#include "../shared/ov/step_80126B3A_to_80126B3C.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017DD74
@@ -1206,20 +1196,11 @@ extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv
 
 #include "../shared/ov/func_8017DDBC__de40f942.h"
 
-void func_8017DE24(s32 *a0) {
-    s32 v0 = a0[0x80];
-    s32 v1;
-    v1 = v0 - 1;
-    a0[0x80] = v1;
-    if (v1 != -1) {
-        return;
-    }
-    guess_SetAnimScript(a0, (s32)&D_8018AB00);
-    func_8013C964();
-    D_800B9A11 = 0;
-    func_80129428();
-    func_80171A1C((u8 *)a0);
-}
+#define SHARED_FN func_8017DE24
+#define SHARED_SLOT D_8018AB00
+#include "../shared/ov/countdown_unk200_then_anim_8013C964.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 extern s16 D_80126B3A;
 extern s16 D_8011F9C8;

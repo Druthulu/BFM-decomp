@@ -1323,7 +1323,7 @@ extern void func_8017D030(Unkstruct_8011D030 *);
 extern void func_8017D728(Unkstruct_8011D030 *);
 extern void func_8017EAA4(void);
 extern void func_8017EACC(void);
-extern void func_8017ECBC(void *);
+extern void func_8017ECBC(Unkstruct_80126948 *);
 extern void func_8017EF20(Unkstruct_80126948 *, s16 *);
 extern int func_8017F0B8(int);
 extern void func_8017F2D8(void *, Vec3s *, s32);

@@ -59,17 +59,17 @@ extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv
 
 
 
-void func_8017CDBC(void *a0) {
+#define SHARED_FN func_8017CDBC
+#define SHARED_SLOT D_8018DE48
+#include "../shared/ov/dispatch_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-    D_8018DE48[((Unkstruct_80159698_2 *)a0)->unk15]();
-}
-
-s32 func_8017CDF8(s32 a0) {
-    func_8017CF54();
-    func_800167B8(0);
-    ((Unkstruct_8017CA8C *)a0)->unk15 += 1;
-    return 0;
-}
+#define SHARED_FN func_8017CDF8
+#define SHARED_SLOT func_8017CF54
+#include "../shared/ov/call_then_next_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_8017CE3C
 #include "../shared/multi/cls_511a8b68802b.h"
@@ -78,10 +78,11 @@ s32 func_8017CDF8(s32 a0) {
 
 
 
-void func_8017CE60(void *a0) {
-
-    D_8018DE50[((Unkstruct_80159698_2 *)a0)->unk15]();
-}
+#define SHARED_FN func_8017CE60
+#define SHARED_SLOT D_8018DE50
+#include "../shared/ov/dispatch_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017CE9C
@@ -96,22 +97,24 @@ void func_8017CE60(void *a0) {
 #include "../shared/multi/cls_37f67f3adb2e.h"
 #undef SHARED_FN
 
-void func_8017CF54(void) {
+#define SHARED_FN func_8017CF54
+#define SHARED_SLOT D_8018DE5C
+#include "../shared/ov/player_to_standing.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-    ((void (*)(void *, s32))guess_ReturnPlayerToStandingState)((void *)D_8018DE5C, 0x1000000);
-}
-
-void func_8017CF7C(void) {
-
-    ((void (*)(void *, s32))guess_ReturnPlayerToStandingState)((void *)D_8018DE60, 0x1000000);
-}
+#define SHARED_FN func_8017CF7C
+#define SHARED_SLOT D_8018DE60
+#include "../shared/ov/player_to_standing.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
-void func_8017D0F4(void *a0);
+void func_8017D0F4(Unkstruct_80126948 *a0);
 
 #define SHARED_FN func_8017CFA4
 #include "../shared/ov/cls_365899ba70f7.h"
@@ -123,7 +126,7 @@ extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
 extern s16 D_801269E8;
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
-void func_8017D0F4(void *a0);
+void func_8017D0F4(Unkstruct_80126948 *a0);
 
 void func_8017D040(s32 arg0) {
     s32 t;
@@ -154,30 +157,23 @@ void func_8017D040(s32 arg0) {
 
 
 
-void func_8017D0F4(void *a0) {
-
-    D_8018DF04[((Unkstruct_80126948 *)a0)->unk4]();
-}
+#define SHARED_FN func_8017D0F4
+#define SHARED_SLOT D_8018DF04
+#include "../shared/ov/dispatch_unk4.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 
 /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy (cookbook §48-C2) */
 
-void func_8017D130(s32 a0) {
-
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017D130 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
-    Blk8_80126940_8017D130 sp10;
-    u8 t;
-
-    if (guess_GetPadPressed(&guess_g_PlayerActor) & 3) {
-        t = (((Unkstruct_80126948 *)a0)->unk5 + 1) & 1;
-        ((Unkstruct_80126948 *)a0)->unk5 = t;
-        ((Unkstruct_80126948 *)a0)->unk14.v0.unk14 = D_8018DF0C[t];
-    }
-    sp10 = guess_g_CameraFollowPos;
-    func_8017D4E4(a0, &sp10.vx);
-}
+#define SHARED_FN func_8017D130
+#define SHARED_SLOT D_8018DF0C
+#define SHARED_SLOT_B func_8017D4E4
+#include "../shared/ov/camera_pair_unk5_follow.h"
+#undef SHARED_SLOT_B
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_8017D1D0(s32 param_1) {
     s16 sp10[3];

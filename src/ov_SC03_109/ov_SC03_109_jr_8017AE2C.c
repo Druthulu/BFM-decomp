@@ -253,9 +253,11 @@ void func_8017BF88(s32 a0) {
     *(u16 *)(a0 + 0x2) = c;
 }
 
-void func_8017C0E4(void *a0) {
-    D_80181D44[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017C0E4
+#define SHARED_SLOT D_80181D44
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 

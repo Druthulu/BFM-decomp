@@ -1356,9 +1356,11 @@ void func_80184604(s32 arg0) {
     }
 }
 
-void func_8018465C(void *a0) {
-    D_8018E8DC[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8018465C
+#define SHARED_SLOT D_8018E8DC
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_80184698(s32 *a0) {
     guess_ZeroMemory(&D_801BA734, 0x2280);

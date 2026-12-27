@@ -137,9 +137,11 @@ void func_80185648(void *a0) {
 #include "../shared/ov/cls_c50592996110.h"
 #undef SHARED_FN
 
-void func_801857AC(void *a0) {
-    D_801BC184[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_801857AC
+#define SHARED_SLOT D_801BC184
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_801857E8(void *a0)
 {

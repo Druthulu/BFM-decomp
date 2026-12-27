@@ -1154,7 +1154,7 @@ extern void func_8017D698(void);
 extern void func_8017D6C0(void);
 extern s32 func_8017D774(s32);
 extern void func_8017D828(s32);
-extern void func_8017DB48(void *);
+extern void func_8017DB48(Unkstruct_80126948 *);
 extern void func_8017DBC4(int, short *);
 extern s32 D_80182910(void *);
 extern s32 D_8018291C(void *);

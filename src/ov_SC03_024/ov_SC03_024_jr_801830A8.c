@@ -234,9 +234,11 @@ void func_801830A8(s32 a0)
     }
 }
 
-void func_80183890(void *a0) {
-    D_8018B740[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80183890
+#define SHARED_SLOT D_8018B740
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 extern s32 D_800A651C;
 extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex

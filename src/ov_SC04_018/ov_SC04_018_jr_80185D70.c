@@ -137,7 +137,11 @@ void func_80185F20(void *a0) {
 #undef SHARED_FN
 
 
-#include "../shared/ov/func_80186084.h"
+#define SHARED_FN func_80186084
+#define SHARED_SLOT D_801B8A3C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #include "../shared/ov/func_801860C0__e5cac5b3.h"
 

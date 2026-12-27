@@ -43,9 +43,11 @@ void func_8017F690(s32 param_1)
     }
 }
 
-void func_8017F768(void *a0) {
-    D_8018A8A0[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017F768
+#define SHARED_SLOT D_8018A8A0
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_8017F7A4(s32 arg0) {
     s32 s0;
@@ -65,9 +67,11 @@ void func_8017F7A4(s32 arg0) {
 #include "../shared/ov/cls_c38bc40b159c.h"
 #undef SHARED_FN
 
-void func_8017F87C(void *a0) {
-    D_8018A8E4[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017F87C
+#define SHARED_SLOT D_8018A8E4
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "common.h"
@@ -168,9 +172,11 @@ void func_8017F9F4(void *a0) {
     }
 }
 
-void func_8017FBD4(void *a0) {
-    D_8018A8EC[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017FBD4
+#define SHARED_SLOT D_8018A8EC
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "common.h"
@@ -223,9 +229,11 @@ void func_8017FC10(void *a0)
 #include "../shared/multi/cls_767854057419.h"
 #undef SHARED_FN
 
-void func_8017FD2C(void *a0) {
-    D_8018A8F4[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017FD2C
+#define SHARED_SLOT D_8018A8F4
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_8017FD68(param_1)
 void *param_1;
@@ -248,9 +256,11 @@ void func_8017FDB0(void) {
     }
 }
 
-void func_8017FDE0(void *a0) {
-    D_8018A8FC[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017FDE0
+#define SHARED_SLOT D_8018A8FC
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_8017FE1C(void *param_1) {
     s32 obj;
@@ -412,9 +422,11 @@ void func_80180000(s32 param_1) {
     }
 }
 
-void func_801801BC(void *a0) {
-    D_8018A90C[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_801801BC
+#define SHARED_SLOT D_8018A90C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 extern s16 D_801C7748;
@@ -606,9 +618,11 @@ void func_80180300(s32 arg0) {
  * The lever is the SET COUNT of the negation's destination, nothing else.
  */
 
-void func_80180614(void *a0) {
-    D_8018A990[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80180614
+#define SHARED_SLOT D_8018A990
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 void func_80180650(s32 a0, s32 out) {
@@ -1284,9 +1298,11 @@ void func_801819D0(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unkFC.h = 0;
 }
 
-void func_80181A40(void *a0) {
-    D_8018AA50[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80181A40
+#define SHARED_SLOT D_8018AA50
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 extern s16  D_801C7748;
 

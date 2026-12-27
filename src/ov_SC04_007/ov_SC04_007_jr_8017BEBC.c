@@ -840,9 +840,11 @@ void func_8017D618(s32 a0) {
     }
 }
 
-void func_8017D798(void *a0) {
-    D_80189688[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017D798
+#define SHARED_SLOT D_80189688
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_8017D7D4
 #include "../shared/ov/cls_c080143662be.h"
@@ -884,9 +886,11 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 #include "../shared/ov/cls_17211c2c3e65.h"
 #undef SHARED_FN
 
-void func_8017DBF0(void *a0) {
-    D_801896E0[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017DBF0
+#define SHARED_SLOT D_801896E0
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_8017DC2C
 #include "../shared/ov/cls_952c5c0012f6.h"
@@ -1026,9 +1030,11 @@ void func_8017DF10(Unkstruct_8011D030 *param_1)
     }
 }
 
-void func_8017E21C(void *a0) {
-    D_801896F4[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017E21C
+#define SHARED_SLOT D_801896F4
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_8017E258
 #include "../shared/ov/cls_f93a4aa39125.h"
@@ -1144,17 +1150,27 @@ void func_8017E7E8(void)
     ((void (*)(s32))func_8017EEC4)(1);
 }
 
-void func_8017E858(void *a0) {
-    D_801897B0[((Dst *)a0)->unk15]();
-}
+#define SHARED_FN func_8017E858
+#define SHARED_SLOT D_801897B0
+#include "../shared/ov/dispatch_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017E894__6ec6dd5b.h"
+#define SHARED_FN func_8017E894
+#define SHARED_SLOT func_8017EA88
+#include "../shared/ov/call_then_next_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_8017E8D8
 #include "../shared/multi/cls_511a8b68802b.h"
 #undef SHARED_FN
 
-#include "../shared/ov/func_8017E8FC__3bd480aa.h"
+#define SHARED_FN func_8017E8FC
+#define SHARED_SLOT func_8017EAB0
+#include "../shared/ov/call_then_next_unk15_unk28_10.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_8017E93C
 #include "../shared/multi/cls_b4142e5af3b1.h"
@@ -1164,23 +1180,27 @@ void func_8017E858(void *a0) {
 #include "../shared/multi/cls_37f67f3adb2e.h"
 #undef SHARED_FN
 
-void func_8017E9D8(void *a0) {
-    D_801897C4[((Dst *)a0)->unk15]();
-}
+#define SHARED_FN func_8017E9D8
+#define SHARED_SLOT D_801897C4
+#include "../shared/ov/dispatch_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_8017EA14
 #include "../shared/ov/cls_46004117858e.h"
 #undef SHARED_FN
 
-void func_8017EA88(void) {
+#define SHARED_FN func_8017EA88
+#define SHARED_SLOT D_801897D0
+#include "../shared/ov/player_to_standing.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-    ((void (*)(void *, s32))guess_ReturnPlayerToStandingState)((void *)D_801897D0, 0x1000000);
-}
-
-void func_8017EAB0(void) {
-
-    ((void (*)(void *, s32))guess_ReturnPlayerToStandingState)((void *)D_801897D4, 0x1000000);
-}
+#define SHARED_FN func_8017EAB0
+#define SHARED_SLOT D_801897D4
+#include "../shared/ov/player_to_standing.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_8017EAD8(void) {
 
@@ -1222,9 +1242,11 @@ void func_8017EB70(void) {
     func_8017EC08(((u8 *)guess_g_MainCamera));
 }
 
-void func_8017EC08(void *a0) {
-    D_801897E0[((Unkstruct_80126948 *)a0)->unk4]();
-}
+#define SHARED_FN func_8017EC08
+#define SHARED_SLOT D_801897E0
+#include "../shared/ov/dispatch_unk4.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 
@@ -1244,20 +1266,13 @@ void func_8017EC44(s32 a0) {
 
 /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy (cookbook §48-C2) */
 
-void func_8017EC8C(s32 a0) {
-
-    extern Blk8_80126940_8017EC8C guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
-    Blk8_80126940_8017EC8C sp10;
-    u8 t;
-
-    if (guess_GetPadPressed(&guess_g_PlayerActor) & 3) {
-        t = (((Unkstruct_80126948 *)a0)->unk5 + 1) & 1;
-        ((Unkstruct_80126948 *)a0)->unk5 = t;
-        ((Unkstruct_80126948 *)a0)->unk14.v0.unk14 = D_801897E8[t];
-    }
-    sp10 = guess_g_CameraFollowPos;
-    func_8017ED2C(a0, &sp10.vx);
-}
+#define SHARED_FN func_8017EC8C
+#define SHARED_SLOT D_801897E8
+#define SHARED_SLOT_B func_8017ED2C
+#include "../shared/ov/camera_pair_unk5_follow.h"
+#undef SHARED_SLOT_B
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 
@@ -1705,9 +1720,11 @@ void func_8017F86C(void *arg0) {
 #include "../shared/ov/cls_dc3e37c5bb23.h"
 #undef SHARED_FN
 
-void func_8017FA54(void *a0) {
-    D_80197FF8[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017FA54
+#define SHARED_SLOT D_80197FF8
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 void func_8017FA90(void *a0, s32 a1) {
@@ -3126,9 +3143,11 @@ s32 func_80182358(s32 a0, u16 a1) {
     return 1;
 }
 
-void func_80182514(void *a0) {
-    D_8019823C[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80182514
+#define SHARED_SLOT D_8019823C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 
@@ -3629,9 +3648,11 @@ void func_80183040(s32 a0, s32 a1, s32 a2)
 #include "../shared/ov/cls_4a1438a03200.h"
 #undef SHARED_FN
 
-void func_80183614(void *a0) {
-    D_80198294[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80183614
+#define SHARED_SLOT D_80198294
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_80183650(s32 param_1)
 {
@@ -3996,9 +4017,11 @@ void func_80183FF8(s32 a0) {
 #include "../shared/ov/cls_eec87233d414.h"
 #undef SHARED_FN
 
-void func_80184358(void *a0) {
-    D_801AC550[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80184358
+#define SHARED_SLOT D_801AC550
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_80184394
 #include "../shared/ov/cls_4fccf14e5b80.h"
@@ -4071,9 +4094,11 @@ void func_80184708(s32 a0)
     }
 }
 
-void func_801847D8(void *a0) {
-    D_801AF3DC[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_801847D8
+#define SHARED_SLOT D_801AF3DC
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 
@@ -4276,9 +4301,11 @@ s32 func_80184C68(void) {
     return 1;
 }
 
-void func_80184CCC(void *a0) {
-    D_801AF404[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80184CCC
+#define SHARED_SLOT D_801AF404
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_80184D08(void *a0) {
 
@@ -4389,11 +4416,13 @@ s32 aF8018A224(param_1)
     return (s32)func_80172710;
 }
 
-void func_80184FB8(void *a0) {
-
-    guess_StartPadVibration(&D_801B2660);
-    D_801B2688[((Unkstruct_80126B58 *)a0)->unk2.u](a0);
-}
+#define SHARED_FN func_80184FB8
+#define SHARED_SLOT D_801B2660
+#define SHARED_SLOT_B D_801B2688
+#include "../shared/ov/pad_vibration_then_dispatch_unk2.h"
+#undef SHARED_SLOT_B
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_80185010(s32 a0)
 {
@@ -4609,9 +4638,11 @@ done:
     return ret;
 }
 
-void func_801852DC(void *a0) {
-    D_801B2694[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_801852DC
+#define SHARED_SLOT D_801B2694
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 
@@ -4740,9 +4771,11 @@ s32 func_80185520(s32 *a0, s32 a1) {
     return ret;
 }
 
-void func_80185588(void *a0) {
-    D_801B26CC[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80185588
+#define SHARED_SLOT D_801B26CC
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_801855C4
 #include "../shared/ov/cls_25521a8fc415.h"

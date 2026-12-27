@@ -497,13 +497,17 @@ void func_8018470C(s32 param_1)
     }
 }
 
-s32 func_80184890(s16 *a0) {
-    return D_8018AF90[(u16)a0[1]]();
-}
+#define SHARED_FN func_80184890
+#define SHARED_SLOT D_8018AF90
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-s32 func_801848CC(s16 *a0) {
-    return D_8018AFB8[(u16)a0[1]]();
-}
+#define SHARED_FN func_801848CC
+#define SHARED_SLOT D_8018AFB8
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_80184908
 #define SHARED_SLOT D_8018B000
@@ -905,9 +909,11 @@ s32 func_8018514C(s32 param_1) {
     }
 }
 
-s32 func_801853EC(s16 *a0) {
-    return D_801991C4[(u16)a0[1]]();
-}
+#define SHARED_FN func_801853EC
+#define SHARED_SLOT D_801991C4
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 // @class: struct
 // @unstuck(P36): none — MATCH (94 ins). Keys: (1) cache out[0] in a local `o` before the switch so gcc
@@ -971,19 +977,17 @@ void func_80185428(s32 param_1) {
 }
 
 
-// @class: struct
-// @unstuck(P36): none — MATCH (established no-arg function-pointer table dispatch idiom)
+#define SHARED_FN func_801855A0
+#define SHARED_SLOT D_801B12A4
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-void func_801855A0(void *a0) {
-    D_801B12A4[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
-
-// @class: struct
-// @unstuck(P36): none — MATCH expected (indexed function-pointer table tail-call)
-
-void func_801855DC(short *param_1) {
-    D_801B12B8[(unsigned short)param_1[1]]();
-}
+#define SHARED_FN func_801855DC
+#define SHARED_SLOT D_801B12B8
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 // @class: plumbing
 // @unstuck(P36): none — MATCH (56 ins, relocation-masked); branch-polarity invert (§3-T4) put the guess_SpawnSmallObject block as fall-through
@@ -1074,9 +1078,11 @@ void func_80185814(int param_1)
 // @unstuck(P36): none — MATCH (table-dispatch idiom, twin of matched func_801425CC)
 #include "common.h"
 
-s32 func_80185870(s16 *a0) {
-    return D_801B1588[(u16)a0[1]]();
-}
+#define SHARED_FN func_80185870
+#define SHARED_SLOT D_801B1588
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 // @class: iv-combine
 // @unstuck(P36): none — MATCH (49 ins). gcc folds (v0+0x1800)-0x1000 -> v0+0x800; re-tie barrier on the WORKING reg v0 (NOT a saved local) forces the target chain v0=base+0x1800; s2=copy; v0-=0x1000; s1=v0<<5. NO register pins (pins re-trigger the lhu/lh dual-load CSE collapse and shrink the frame; natural alloc gives s0-s3 + frame 0x38).
@@ -1108,12 +1114,11 @@ void func_801858AC(s32 param_1, s32 param_2)
     }
 }
 
-// @class: struct
-// @unstuck(P36): none — MATCH (mirrors matched sibling func_801853EC: table[(u16)a0[1]]())
-
-s32 func_80185970(s16 *a0) {
-    return D_801B159C[(u16)a0[1]]();
-}
+#define SHARED_FN func_80185970
+#define SHARED_SLOT D_801B159C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH
@@ -1535,12 +1540,11 @@ void func_801865EC(s32 arg0) {
 }
 
 
-// @class: struct
-// @unstuck(P36): none — MATCH expected (fn-pointer-table dispatch, lhu+2 index, %lo-folded lw)
-
-void func_801867E0(short *arg0) {
-    D_801D564C[*(unsigned short *)((char *)arg0 + 2)]();
-}
+#define SHARED_FN func_801867E0
+#define SHARED_SLOT D_801D564C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_8018681C(s32 a0) {
     if (((Unkstruct_801202A0 *)a0)->unk70 == 4) {

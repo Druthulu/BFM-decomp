@@ -856,9 +856,11 @@ s32 func_80187844(s32 a0, s32 a1) {
     return r != 0x2000;
 }
 
-void func_80187924(void *a0) {
-    D_801B53F4[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80187924
+#define SHARED_SLOT D_801B53F4
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "common.h"

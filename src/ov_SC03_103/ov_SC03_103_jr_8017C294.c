@@ -398,27 +398,25 @@ void func_8017D174(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     D_800A5E60 = pkt;
 }
 
-void func_8017DDD8(void) {
+#define SHARED_FN func_8017DDD8
+#define SHARED_SLOT D_801881A4
+#define SHARED_SLOT_B D_80188258
+#define SHARED_SLOT_C func_8017E6D0
+#include "../shared/ov/set_801274C8_pair_0.h"
+#undef SHARED_SLOT_C
+#undef SHARED_SLOT_B
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
-    D_801274C8 = (u8 *)&D_801881A4;
-    D_801274CC = (void *)&D_80188258;
-    func_8017E6D0(0);
-}
-
-void func_8017DE18(void)
-{
-
-    /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
-       LATER function in this TU, which blocks a byte-true decl of a different type.
-       Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
-    D_801274C8 = D_8018826C;
-    D_801274CC = D_801884C4;
-    func_8017E6D0(1);
-}
+#define SHARED_FN func_8017DE18
+#define SHARED_SLOT D_8018826C
+#define SHARED_SLOT_B D_801884C4
+#define SHARED_SLOT_C func_8017E6D0
+#include "../shared/ov/set_801274C8_pair_1.h"
+#undef SHARED_SLOT_C
+#undef SHARED_SLOT_B
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_8017DE58(void)
 {
@@ -431,31 +429,33 @@ void func_8017DE58(void)
     D_8012704C = 1;
 }
 
-void func_8017DEA4(void *a0) {
-    D_80188034[((Dst *)a0)->unk15]();
-}
+#define SHARED_FN func_8017DEA4
+#define SHARED_SLOT D_80188034
+#include "../shared/ov/dispatch_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-s32 func_8017DEE0(s32 a0) {
-    func_8017E110();
-    func_800167B8(0);
-    ((Unkstruct_8017CA8C *)a0)->unk15 += 1;
-    return 0;
-}
+#define SHARED_FN func_8017DEE0
+#define SHARED_SLOT func_8017E110
+#include "../shared/ov/call_then_next_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_8017DF24
 #include "../shared/multi/cls_511a8b68802b.h"
 #undef SHARED_FN
 
-void func_8017DF48(void *a0) {
-    D_8018803C[((Dst *)a0)->unk15]();
-}
+#define SHARED_FN func_8017DF48
+#define SHARED_SLOT D_8018803C
+#include "../shared/ov/dispatch_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-s32 func_8017DF84(s32 a0) {
-    func_8017E138();
-    ((Unkstruct_8017CB30 *)a0)->unk28 = 10;
-    ((Unkstruct_8017CB30 *)a0)->unk15 += 1;
-    return 0;
-}
+#define SHARED_FN func_8017DF84
+#define SHARED_SLOT func_8017E138
+#include "../shared/ov/call_then_next_unk15_unk28_10.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_8017DFC4
 #include "../shared/multi/cls_b4142e5af3b1.h"
@@ -465,23 +465,27 @@ s32 func_8017DF84(s32 a0) {
 #include "../shared/multi/cls_37f67f3adb2e.h"
 #undef SHARED_FN
 
-void func_8017E060(void *a0) {
-    D_80188048[((Dst *)a0)->unk15]();
-}
+#define SHARED_FN func_8017E060
+#define SHARED_SLOT D_80188048
+#include "../shared/ov/dispatch_unk15.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_8017E09C
 #include "../shared/ov/cls_46004117858e.h"
 #undef SHARED_FN
 
-void func_8017E110(void) {
+#define SHARED_FN func_8017E110
+#define SHARED_SLOT D_80188054
+#include "../shared/ov/player_to_standing.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-    ((void (*)(void *, s32))guess_ReturnPlayerToStandingState)((void *)D_80188054, 0x1000000);
-}
-
-void func_8017E138(void) {
-
-    ((void (*)(void *, s32))guess_ReturnPlayerToStandingState)((void *)D_80188058, 0x1000000);
-}
+#define SHARED_FN func_8017E138
+#define SHARED_SLOT D_80188058
+#include "../shared/ov/player_to_standing.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_8017E160(void) {
 
@@ -523,9 +527,11 @@ void func_8017E1F8(void) {
     func_8017E290(((u8 *)guess_g_MainCamera));
 }
 
-void func_8017E290(void *a0) {
-    D_8018805C[((Unkstruct_80126948 *)a0)->unk4]();
-}
+#define SHARED_FN func_8017E290
+#define SHARED_SLOT D_8018805C
+#include "../shared/ov/dispatch_unk4.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 
@@ -551,21 +557,13 @@ void func_8017E2CC(s32 a0) {
 
 /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy (cookbook §48-C2) */
 
-void func_8017E36C(s32 a0) {
-
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017E36C guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
-    Blk8_80126940_8017E36C sp10;
-    u8 t;
-
-    if (guess_GetPadPressed(&guess_g_PlayerActor) & 3) {
-        t = (((Unkstruct_80126948 *)a0)->unk5 + 1) & 1;
-        ((Unkstruct_80126948 *)a0)->unk5 = t;
-        ((Unkstruct_80126948 *)a0)->unk14.v0.unk14 = D_80188068[t];
-    }
-    sp10 = guess_g_CameraFollowPos;
-    func_8017E40C(a0, &sp10.vx);
-}
+#define SHARED_FN func_8017E36C
+#define SHARED_SLOT D_80188068
+#define SHARED_SLOT_B func_8017E40C
+#include "../shared/ov/camera_pair_unk5_follow.h"
+#undef SHARED_SLOT_B
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 
@@ -1034,13 +1032,17 @@ void func_8017F784(void *a0) {
     }
 }
 
-void func_8017F870(void *a0) {
-    D_801A0444[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017F870
+#define SHARED_SLOT D_801A0444
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-void func_8017F8AC(void *a0) {
-    D_801A04F8[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8017F8AC
+#define SHARED_SLOT D_801A04F8
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 
@@ -3168,9 +3170,11 @@ void func_80183394(s32 a0)
 #include "../shared/ov/cls_1a082f147b71.h"
 #undef SHARED_FN
 
-void func_80183544(void *a0) {
-    D_801C1F98[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80183544
+#define SHARED_SLOT D_801C1F98
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_80183580(void *a0)
 {
@@ -3420,6 +3424,8 @@ s32 a0;
     return v1;
 }
 
-void func_80183BF8(void *a0) {
-    D_801C20DC[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80183BF8
+#define SHARED_SLOT D_801C20DC
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN

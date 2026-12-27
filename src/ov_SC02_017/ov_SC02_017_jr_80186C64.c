@@ -605,13 +605,17 @@ void func_80187AB0(s32 param_1) {
     ((void (*)(s32, s32))guess_SpawnActorNoArg)(0xBC, param_1);
 }
 
-void func_80187C28(void *a0) {
-    D_801E1D78[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80187C28
+#define SHARED_SLOT D_801E1D78
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-void func_80187C64(void *a0) {
-    D_801E1D8C[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80187C64
+#define SHARED_SLOT D_801E1D8C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
@@ -935,13 +939,17 @@ void func_801883FC(u16 *s0)
     }
 }
 
-void func_80188480(void *a0) {
-    D_801E2150[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80188480
+#define SHARED_SLOT D_801E2150
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-void func_801884BC(void *a0) {
-    D_801E2198[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_801884BC
+#define SHARED_SLOT D_801E2198
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 
@@ -1195,9 +1203,11 @@ void func_801889E4(s32 *self)
         *(s32 *)(((Unkstruct_801202A0 *)tgt)->unk20.p + 0x4);
 }
 
-void func_80188B74(void *a0) {
-    D_801EAE7C[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80188B74
+#define SHARED_SLOT D_801EAE7C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 
@@ -1400,9 +1410,11 @@ s32 func_80189004(void) {
     return 1;
 }
 
-void func_80189068(void *a0) {
-    D_801EAEA4[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80189068
+#define SHARED_SLOT D_801EAEA4
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_801890A4(void *a0) {
 
@@ -1688,9 +1700,11 @@ s32 func_801895C8(s32 param_1) {
     }
 }
 
-void func_80189868(void *a0) {
-    D_801EB5C0[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80189868
+#define SHARED_SLOT D_801EB5C0
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 
@@ -1870,9 +1884,11 @@ s32 func_80189D08(u32 a0v)
      * the beqz delay slot, and the 0 the caller sees is the sltiu result. */
 }
 
-void func_80189DB4(void *a0) {
-    D_801ECD34[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80189DB4
+#define SHARED_SLOT D_801ECD34
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_80189DF0(s32 a0) {
     s32 s0;
