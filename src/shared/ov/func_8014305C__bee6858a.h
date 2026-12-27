@@ -13,12 +13,12 @@ void func_8014305C(int param_1)
     if (iVar2 == 0) {
         ((void (*)(void *))guess_FreeActorDuringSpawn)(s0_param);
     } else {
-        ((void (*)(void *, void *))guess_InitModelObjectKind3)(s1_copy, D_801808BC);
+        ((void (*)(void *, void *))guess_InitModelObjectKind3)(s1_copy, engData_8018024C);
         sVar1 = ((u16)s0_param->unk70 & 0xf) * 0x600 + 0xc00;
         s1_copy->head.unk18.w.unk1A.s = sVar1;
         s1_copy->head.unk18.w.unk18.s = sVar1;
         s0_param->unkFC.h = 0;
-        guess_StartActorSequence(s0_param, D_8018091C);
+        guess_StartActorSequence(s0_param, engData_801802AC);
         ((void (*)(void *))func_80142B2C)(s0_param);
     }
 }

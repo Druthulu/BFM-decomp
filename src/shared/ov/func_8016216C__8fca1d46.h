@@ -7,7 +7,7 @@ void func_8016216C(void)
 
     func_800291C8(8, 0);
     i = 0;
-    p = D_8018E868;
+    p = engData_801A45C8;
     do {
         int v = *p;
         ((void (*)(int, int))guess_ZeroMemory)(v, 0x38);

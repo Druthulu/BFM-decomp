@@ -5,5 +5,5 @@ void func_80138BE0(struct S8013A0A4 *p)
     if (p->unkE != 0) {
         p->unkE -= 1;
     }
-    D_8017F0C8[p->field_4]();
+    engData_8017F20C[p->field_4]();
 }

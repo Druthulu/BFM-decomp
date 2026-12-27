@@ -22,13 +22,13 @@ void func_8016DF5C(Unkstruct_8011D030 *param_1)
         if (iNew == 0) {
             return;
         }
-        base = (Poly12Obj *)((s32)&D_8018F4C0);
-        D_8018F4C2 = 0xc0;
+        base = (Poly12Obj *)((s32)&engData_801A5220);
+        engData_801A5222 = 0xc0;
         base->c0.r = 0xc0;
-        D_8018F4C1 = 0;
-        D_8018F4C6 = 0;
-        D_8018F4C5 = 0;
-        D_8018F4C4 = 0;
+        engData_801A5221 = 0;
+        engData_801A5226 = 0;
+        engData_801A5225 = 0;
+        engData_801A5224 = 0;
         ((void(*)(void *, unsigned short))guess_BuildCircle12Points)((void *)base, 0x40);
         func_8001CD50(iNew, base);
         iNew->unk34.s = (s32)((u8 *)((void *)param_1) + 0x38);

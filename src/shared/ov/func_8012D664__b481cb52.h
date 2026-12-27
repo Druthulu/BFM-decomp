@@ -12,7 +12,7 @@ int func_8012D664(int arg0, int arg1, int arg2) {
     ret = ((int(*)())func_800132BC)(arg0, &s);
     t = arg1 + 0x20;
     if (ret < t * t) {
-        guess_SetPlayerHit(1, 1, 0, arg2, arg0, &D_8017F5B4);
+        guess_SetPlayerHit(1, 1, 0, arg2, arg0, &engData_8017EF44);
         return 1;
     }
     return 0;

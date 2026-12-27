@@ -351,7 +351,7 @@ s32 func_80174F28(Unkstruct_80126948 *a0) {
 void func_80175184(Unkstruct_80126B58 *arg0) {
     u16 v1 = arg0->unk2.u;
     if (v1 < 2) {
-        D_80184CF4[v1](arg0);
+        engData_80182290[v1](arg0);
     } else {
         func_80175268((s32)arg0);
     }
@@ -369,7 +369,7 @@ s32 func_80175218(void * param_1)
 {
     s32 i = D_80078EC0 - 1;
 
-    D_80184CFC[i](param_1);
+    engData_80182298[i](param_1);
     ((void (*)(s32))guess_NextStep)(param_1);
 }
 
@@ -407,7 +407,7 @@ void func_801754A8(void) {
         flag = 1;
     }
     p[9] = flag;
-    D_80184E58[p[0]]((void *)p);
+    engData_801823F4[p[0]]((void *)p);
 }
 
 void func_8017553C(s32 *param) {
@@ -1428,9 +1428,9 @@ void func_80178840(int param_1)
         s1byte = *((unsigned char *) (p + 0x5e));
         if (s1byte == 0xc)
         {
-            ((void (*)(int)) guess_StartPadVibration)((int) (&D_80184EB0));
+            ((void (*)(int)) guess_StartPadVibration)((int) (&engData_8018244C));
         }
-        ((void (*)(int, int)) func_80131E00)(p, D_80184EBC[s1byte]);
+        ((void (*)(int, int)) func_80131E00)(p, engData_80182458[s1byte]);
         p = param_1;
     }
 }

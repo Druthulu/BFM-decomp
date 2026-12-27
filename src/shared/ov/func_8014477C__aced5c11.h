@@ -14,7 +14,7 @@ void func_8014477C(Unkstruct_801202A0 *param_1) {
         guess_FreeActorDuringSpawn(param_1);
         return;
     }
-    ((void (*)(s32, void *))guess_InitModelObjectKind3)(v0, &D_80180BB8);
+    ((void (*)(s32, void *))guess_InitModelObjectKind3)(v0, &engData_80180548);
     if (param_1->unk64->unk0 != 0) {
         param_1->unkFC.h = param_1->unk64->unk36;
         uVar2 = param_1->unk64->unk58;
@@ -27,7 +27,7 @@ void func_8014477C(Unkstruct_801202A0 *param_1) {
             param_1->unk8.i.hi.u = param_1->unk8.i.hi.u - 0x60;
         }
     }
-    ((void (*)(void *, void *))guess_StartActorSequence)(param_1, &D_80180BC4);
+    ((void (*)(void *, void *))guess_StartActorSequence)(param_1, &engData_80180554);
     v1 = (s32)param_1->unk70 << 0xC;
     param_1->unk2 = 1;
     param_1->unk20.h->unk10.w.unk12.s = v1 / 3;

@@ -39,7 +39,7 @@ void func_80130D48(Unkstruct_801202A0 *arg0)
             } else if ((a >> 1) >= b) {
                 val += 6;
             }
-            tbl = D_8017EED4 + val;
+            tbl = engData_8017F018 + val;
 
             r = rand() % 100;
             for (i = 0; i < 3; i++, tbl++) {
@@ -51,7 +51,7 @@ void func_80130D48(Unkstruct_801202A0 *arg0)
             val = 0;
             switch (i) {
             case 0:
-                tbl = D_8017EF34;
+                tbl = engData_8017F078;
                 val = 0x31;
                 break;
             case 1: {
@@ -66,7 +66,7 @@ void func_80130D48(Unkstruct_801202A0 *arg0)
                         }
                     }
                 }
-                tbl = D_8017EF3C + val;
+                tbl = engData_8017F080 + val;
                 val = 0x32;
                 break;
             }
@@ -82,7 +82,7 @@ void func_80130D48(Unkstruct_801202A0 *arg0)
                         }
                     }
                 }
-                tbl = D_8017EF5C + val;
+                tbl = engData_8017F0A0 + val;
                 val = 0x33;
                 break;
             }
@@ -112,7 +112,7 @@ void func_80130D48(Unkstruct_801202A0 *arg0)
         case 0x60000: {
             s32 rr = rand() & 0xFF;
             s32 id;
-            tbl = D_8017EEA4;
+            tbl = engData_8017EFE8;
             while (rr >= *tbl) {
                 tbl += 3;
             }

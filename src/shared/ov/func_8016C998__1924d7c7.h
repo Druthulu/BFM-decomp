@@ -7,7 +7,7 @@ void func_8016C998(Unkstruct_8011D030 *param_1)
     u16 *psVar7;
     Unkstruct_8011D030 *r;
     short i;
-    extern Blk_8016CF04_8016CF04 D_8018EE98[];
+    extern Blk_8016CF04_8016CF04 engData_801A4BF8[];
 
     psVar7 = (u16 *)param_1->unk34.e;
     if (*psVar7 != 1) {
@@ -25,7 +25,7 @@ void func_8016C998(Unkstruct_8011D030 *param_1)
         param_1->unk10.i.hi.s = D_80126CE0;
         i = 0;
         do {
-            if (D_8018EE98[i].f0 == 0) {
+            if (engData_801A4BF8[i].f0 == 0) {
                 goto found;
             }
             i++;
@@ -38,7 +38,7 @@ void func_8016C998(Unkstruct_8011D030 *param_1)
         if (r == 0) {
             return;
         }
-        D_8018EE98[i].f0 = 1;
+        engData_801A4BF8[i].f0 = 1;
         r->unk38.mat = param_1->unk38.mat;
         r->unk24.w.unk2A.s = i;
         r->unk4.i.hi.s = param_1->unk4.i.hi.s;

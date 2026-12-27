@@ -9,6 +9,6 @@ void func_801627E8(void)
     idx = *p;
     if (idx != 0) {
         idx = idx - 1;
-        D_80181668[idx](p);
+        engData_801817AC[idx](p);
     }
 }

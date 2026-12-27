@@ -4,6 +4,6 @@ void func_80157D20(void *param_1, s32 param_2)
 {
 
     ((void (*)(void))func_80156648)();
-    ((void (*)(void *, s32))guess_SetState)(param_1, D_80180E00[param_2]);
+    ((void (*)(void *, s32))guess_SetState)(param_1, engData_80180F44[param_2]);
     ((void (*)(void *))func_80157D74)(param_1);
 }

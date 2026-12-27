@@ -2,20 +2,20 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 func_8012DDA4()
 {
-    extern Unkstruct_801202A0 * D_8018E69C;
-    extern Unkstruct_801202A0 * D_8018E698;
+    extern Unkstruct_801202A0 * engData_801A43FC;
+    extern Unkstruct_801202A0 * engData_801A43F8;
 
     Unkstruct_801202A0 *p;
     Unkstruct_801202A0 *end = ((Unkstruct_801202A0 *)&guess_g_BoxHitCenterX);
 
-    while (D_8018E69C != end) {
-        p = D_8018E69C;
-        if (p->unk0 != 0 && p != D_8018E698) {
-            D_8018E69C = p + 1;
+    while (engData_801A43FC != end) {
+        p = engData_801A43FC;
+        if (p->unk0 != 0 && p != engData_801A43F8) {
+            engData_801A43FC = p + 1;
             return p;
         }
-        D_8018E69C++;
+        engData_801A43FC++;
     }
-    D_8018E69C = 0;
+    engData_801A43FC = 0;
     return 0;
 }

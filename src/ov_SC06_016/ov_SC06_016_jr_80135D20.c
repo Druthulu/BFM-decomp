@@ -78,12 +78,12 @@ extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_
 
 void func_80136C54(void)
 {
-    D_80185444[D_800B99F0]();
+    engData_8017F1B4[D_800B99F0]();
 }
 
 
 // @class: struct
-// @unstuck(P36): none — MATCH (28 ins). 10-byte 1-aligned struct copy (S10_80136C90{char s[10]}) from global D_8019D244 into a stack buffer, then func_8001534C(0,&buf,0x78,0x10,0,0). gcc emits the block move as 2 unaligned words (lwl/lwr+swl/swr) + 2 bytes (lb/sb).
+// @unstuck(P36): none — MATCH (28 ins). 10-byte 1-aligned struct copy (S10_80136C90{char s[10]}) from global engData_801A3488 into a stack buffer, then func_8001534C(0,&buf,0x78,0x10,0,0). gcc emits the block move as 2 unaligned words (lwl/lwr+swl/swr) + 2 bytes (lb/sb).
 
 
 /* $v0 at exit: result of func_8001534C; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x64, ov_SC06_016 objdump */
@@ -92,7 +92,7 @@ s32 func_80136C90()
 
     char buf[10];
 
-    __builtin_memcpy(buf, D_8019D244, 10);
+    __builtin_memcpy(buf, engData_801A3488, 10);
     func_8001534C(0, &buf, 0x78, 0x10, 0, 0);
 }
 
@@ -228,10 +228,10 @@ void func_801378F0(void) {
     di = 0;
     do {
         guess_ZeroMemory(p, 0x4C);
-        *(u16 *)&D_80126A28[di]     = *(u16 *)&D_8018544C[si];
-        *(u16 *)&D_80126A28[di + 2] = *(u16 *)&D_8018544C[si + 2];
-        *(u16 *)&D_80126A28[di + 4] = *(u16 *)&D_8018544C[si + 4];
-        *(u16 *)&D_80126A28[di + 6] = *(u16 *)&D_8018544C[si + 6];
+        *(u16 *)&D_80126A28[di]     = *(u16 *)&engData_8017F1BC[si];
+        *(u16 *)&D_80126A28[di + 2] = *(u16 *)&engData_8017F1BC[si + 2];
+        *(u16 *)&D_80126A28[di + 4] = *(u16 *)&engData_8017F1BC[si + 4];
+        *(u16 *)&D_80126A28[di + 6] = *(u16 *)&engData_8017F1BC[si + 6];
         p += 0x4C;
         i += 1;
         si += 8;
@@ -266,7 +266,7 @@ void func_80137B80(void) {
     if (*p != 0) {
         ((void (*)(int *))func_80138BE0)(p);
     }
-    D_80185498 += 1;
+    engData_8017F208 += 1;
 }
 
 
@@ -291,7 +291,7 @@ int func_80137D08(int arg0, int arg1, short arg2)
         buf[2] = 0x71;
         ((void (*)(void *, void *, int))func_80137DD4)(guess_g_TextBoxes, buf, arg1);
     } else if (D_801269F4[0][0] == 3) {
-        if (D_80185498 & 4) {
+        if (engData_8017F208 & 4) {
             ((void (*)(void *, int))func_80139680)(guess_g_TextBoxes, arg1);
         }
     }

@@ -3332,7 +3332,7 @@ void func_8018B7F8(s32 param_1)
 
 void func_8018B8CC(s32 param_1)
 {
-    func_8001CB6C((u8 *)((Unkstruct_8011DB30 *)param_1)->unk20.val, (s32)&D_801921F8, 0x250, 0x1A0);
+    func_8001CB6C((u8 *)((Unkstruct_8011DB30 *)param_1)->unk20.val, (s32)&engData_80180520, 0x250, 0x1A0);
     ((Unkstruct_800B5BD8 *)*(s32 *)(param_1 + 0x20))->head.unk4.s = 0x60000000;
     ((Unkstruct_800B5BD8 *)*(s32 *)(param_1 + 0x20))->head.unk24.b.unk27.u = 0x14;
     ((Unkstruct_800B5BD8 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk10.u = 0x400;

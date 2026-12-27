@@ -16,7 +16,7 @@ void func_801397B0(s32 arg0)
     s32 vv;
 
     e = (u8 *)arg0;
-    b164 = (DVECTOR *)((u8 *)&D_8017F8C0);
+    b164 = (DVECTOR *)((u8 *)&engData_8017F250);
     off = ((s32)e->unk20 - 1) << 2;
     b164 = (DVECTOR *)(off + (s32)b164);
 
@@ -28,7 +28,7 @@ void func_801397B0(s32 arg0)
     lo = ((t0 & 0x3C0) >> 6) | 0x20;
     buf.s.unkC = hi | lo | ((t2 & 0x200) << 2);
 
-    b1A8 = (DVECTOR *)((u8 *)&D_8017F904 + off);
+    b1A8 = (DVECTOR *)((u8 *)&engData_8017F294 + off);
     do {
         buf.s.unk10 = b1A8->vx;
         buf.s.unk12 = b1A8->vy;

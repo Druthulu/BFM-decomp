@@ -6,7 +6,7 @@ void func_801424E4(Unkstruct_801202A0 *param_1) {
     Unkstruct_801202A0 *iVar2;
     unsigned short t;
 
-    (*D_8018069C[(unsigned short)param_1->unk2])();
+    (*engData_8018002C[(unsigned short)param_1->unk2])();
     if (*(unsigned short *)param_1 != 0) {
         if (param_1->unk70 != 0) {
             iVar2 = param_1->unk64;

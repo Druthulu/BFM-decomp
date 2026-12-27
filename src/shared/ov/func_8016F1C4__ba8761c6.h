@@ -7,7 +7,7 @@ s32 func_8016F1C4(void) {
     s32 v;
     s32 *base = &guess_g_PlayerActor;
 
-    p = &D_80182654;
+    p = &engData_80181FE4;
     cur = *p;
     if (cur != 0) {
         loc = currentLocationId;

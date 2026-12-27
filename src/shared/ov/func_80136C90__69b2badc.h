@@ -6,6 +6,6 @@ s32 func_80136C90()
 
     char buf[10];
 
-    __builtin_memcpy(buf, D_8018D74C, 10);
+    __builtin_memcpy(buf, engData_801A3488, 10);
     func_8001534C(0, &buf, 0x78, 0x10, 0, 0);
 }

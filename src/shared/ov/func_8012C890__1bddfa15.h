@@ -27,7 +27,7 @@ s32 func_8012C890(s32 a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2) {
     dst->unk72 = src->unkA.u & 0xF7FF;
     dst->unkFC.h = src->unkE.u;
     v10 = src->unk10;
-    dst->unk78 = &D_80182A88;
+    dst->unk78 = &engData_80182418;
     dst->blkDC.f.unkDC.val = v10;
 
     {

@@ -5,7 +5,7 @@ void func_80164EE0(Ent_80164930_80164930 *param_1)
     int i;
 
     for (i = 7; i >= 0; i--) {
-        D_8018E96C[i].a = 0;
+        engData_801A46CC[i].a = 0;
     }
     param_1->unk24.h.unk2E = 0x4000;
     param_1->unk24.h.unk2C = 0x4000;

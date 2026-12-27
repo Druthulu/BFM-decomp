@@ -3,7 +3,7 @@
 void func_8013BCDC(void) {
 
     s32 pad[4];
-    if (D_8017F9CC != 0) {
-        ((void (*)(void))D_8017F9CC)();
+    if (engData_8017F35C != 0) {
+        ((void (*)(void))engData_8017F35C)();
     }
 }

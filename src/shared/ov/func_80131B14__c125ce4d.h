@@ -25,7 +25,7 @@ void func_80131B14(u8 *a0v) {
         ((void (*)(void *))func_8016AA50)(p);
         if (p->unk7C.sv.pad & 1) {
             ((void (*)(void *))guess_RespawnSmallObjectType1E)(p);
-            ((void(*)(void *))guess_StartPadVibration)(&D_8017EF84);
+            ((void(*)(void *))guess_StartPadVibration)(&engData_8017F0C8);
         }
     }
 

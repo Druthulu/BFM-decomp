@@ -230,21 +230,21 @@ extern s16 D_801270C4;
 
 s32 func_8012DDA4()
 {
-    extern Unkstruct_801202A0 * D_80190BD4;
-    extern Unkstruct_801202A0 * D_80190BD0;
+    extern Unkstruct_801202A0 * engData_801A43FC;
+    extern Unkstruct_801202A0 * engData_801A43F8;
 
     Unkstruct_801202A0 *p;
     Unkstruct_801202A0 *end = ((Unkstruct_801202A0 *)&guess_g_BoxHitCenterX);
 
-    while (D_80190BD4 != end) {
-        p = D_80190BD4;
-        if (p->unk0 != 0 && p != D_80190BD0) {
-            D_80190BD4 = p + 1;
+    while (engData_801A43FC != end) {
+        p = engData_801A43FC;
+        if (p->unk0 != 0 && p != engData_801A43F8) {
+            engData_801A43FC = p + 1;
             return p;
         }
-        D_80190BD4++;
+        engData_801A43FC++;
     }
-    D_80190BD4 = 0;
+    engData_801A43FC = 0;
     return 0;
 }
 
@@ -255,8 +255,8 @@ s32 func_8012DDA4()
 
 
 s32 func_8012DE2C(s32 a0) {
-    extern u8 * D_80190BD4;
-    extern u8 * D_80190BD0;
+    extern u8 * engData_801A43FC;
+    extern u8 * engData_801A43F8;
 
     u8 *base;
     u8 *end;
@@ -264,18 +264,18 @@ s32 func_8012DE2C(s32 a0) {
 
     base = guess_g_ObjectTable;
     end = base + 0x6480;
-    D_80190BD4 = base;
-    D_80190BD0 = ((u8 *)a0);
+    engData_801A43FC = base;
+    engData_801A43F8 = ((u8 *)a0);
 
-    while (D_80190BD4 != end) {
-        p = D_80190BD4;
+    while (engData_801A43FC != end) {
+        p = engData_801A43FC;
         if (*(u16 *)p != 0 && p != ((u8 *)a0)) {
-            D_80190BD4 = p + 0x10C;
+            engData_801A43FC = p + 0x10C;
             return p;
         }
-        D_80190BD4 += 0x10C;
+        engData_801A43FC += 0x10C;
     }
-    D_80190BD4 = 0;
+    engData_801A43FC = 0;
     return 0;
 }
 
@@ -322,8 +322,8 @@ s32 func_8012DE2C(s32 a0) {
  * Symbols: sig_hints listed no callees and no data decls for this fn, so the three externs below
  * are derived from the asm's %hi/%lo pairs:
  *   D_80126CE0  -> `lh`  (0x8012E370)  => s16
- *   D_80190BC8  -> `lw`/`sw`           => s32
- *   D_80190BCC  -> `lw`/`sw`           => s32
+ *   engData_801A43F0  -> `lw`/`sw`           => s32
+ *   engData_801A43F4  -> `lw`/`sw`           => s32
  * D_80126CE0 is already declared `extern s16 D_80126CE0;` inside ov_SC03_099_jr_8016AB6C.c etc.,
  * so the s16 typing is consistent with the rest of the tree.
  *
@@ -349,10 +349,10 @@ s32 func_8012DE2C(s32 a0) {
  *   (Rejected on measurement: `d = v; asm("" :: "r"(v))` dead-read to break the tie = 68 ins/13;
  *    RC-12 `$0`-add opaque copy = 9; pinning d to $3 = 5.)
  *
- * CLUSTER A - idx 43-45 (the D_80190BCC load vs the 0x20($a2) load, swapped): 3 -> MATCH.
+ * CLUSTER A - idx 43-45 (the engData_801A43F4 load vs the 0x20($a2) load, swapped): 3 -> MATCH.
  *   Pure sched1 rank, and it IS steerable (sched.md S2, the birthing boost). The `.i.sched` dump
  *   of the wave22 draft says it outright:
- *       ;; insn[ 104]: priority = 1     (prev = D_80190BCC)
+ *       ;; insn[ 104]: priority = 1     (prev = engData_801A43F4)
  *       ;; insn[ 107]: priority = 1     (a    = *(arg0+0x20))
  *       ;; ready list at T-17: 107 (1) 104 (7f000001), now 104 107
  *   Equal base priority, but 104 carries the `adjust_priority`/`birthing_insn_p` boost
@@ -399,26 +399,26 @@ void func_8012E364(s32 arg0_)
     CAST_ALIAS(s16, arg0, 0x5C) = 0;
     a = D_80126CE0;
     if (a == 0) {
-        D_80190BC8 = 0x1000;
-        D_80190BCC = 0x1000;
+        engData_801A43F0 = 0x1000;
+        engData_801A43F4 = 0x1000;
     }
     a = ((0x90 - a) << 12) / 0x90;
     ((Unkstruct_801202A0 *)arg0)->unk1C += 1;
     spd = 0x1000;
 
-    diff = D_80190BC8 - a;
+    diff = engData_801A43F0 - a;
     if (diff > 0) {
-        D_80190BC8 -= diff >> 2;
+        engData_801A43F0 -= diff >> 2;
     } else if (diff < 0) {
-        D_80190BC8 += (-diff) / 4;
+        engData_801A43F0 += (-diff) / 4;
     }
 
-    prev = D_80190BCC;
+    prev = engData_801A43F4;
     e1 = ((Unkstruct_801202A0 *)arg0)->unk20.val;
-    v = D_80190BC8 - prev + spd;
-    D_80190BCC = spd;
+    v = engData_801A43F0 - prev + spd;
+    engData_801A43F4 = spd;
     flags = ((RenderHead *)e1)->unk2C.u;
-    D_80190BC8 = v;
+    engData_801A43F0 = v;
     ((RenderHead *)e1)->unk2C.u = flags | 0x10;
     e2 = ((Unkstruct_801202A0 *)arg0)->unk20.val;
     d = abs(v);

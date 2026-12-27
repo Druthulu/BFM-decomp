@@ -10,9 +10,9 @@ void func_80178840(int param_1)
         s1byte = *((unsigned char *) (p + 0x5e));
         if (s1byte == 0xc)
         {
-            ((void (*)(int)) guess_StartPadVibration)((int) (&D_80182308));
+            ((void (*)(int)) guess_StartPadVibration)((int) (&engData_8018244C));
         }
-        ((void (*)(int, int)) func_80131E00)(p, D_80182314[s1byte]);
+        ((void (*)(int, int)) func_80131E00)(p, engData_80182458[s1byte]);
         p = param_1;
     }
 }

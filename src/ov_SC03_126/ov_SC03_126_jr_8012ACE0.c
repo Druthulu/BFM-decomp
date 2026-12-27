@@ -281,8 +281,8 @@ extern s16 D_801270C4;
  * Symbols: sig_hints listed no callees and no data decls for this fn, so the three externs below
  * are derived from the asm's %hi/%lo pairs:
  *   D_80126CE0  -> `lh`  (0x8012E370)  => s16
- *   D_8018E690  -> `lw`/`sw`           => s32
- *   D_8018E694  -> `lw`/`sw`           => s32
+ *   engData_801A43F0  -> `lw`/`sw`           => s32
+ *   engData_801A43F4  -> `lw`/`sw`           => s32
  * D_80126CE0 is already declared `extern s16 D_80126CE0;` inside ov_SC03_099_jr_8016AB6C.c etc.,
  * so the s16 typing is consistent with the rest of the tree.
  *
@@ -308,10 +308,10 @@ extern s16 D_801270C4;
  *   (Rejected on measurement: `d = v; asm("" :: "r"(v))` dead-read to break the tie = 68 ins/13;
  *    RC-12 `$0`-add opaque copy = 9; pinning d to $3 = 5.)
  *
- * CLUSTER A - idx 43-45 (the D_8018E694 load vs the 0x20($a2) load, swapped): 3 -> MATCH.
+ * CLUSTER A - idx 43-45 (the engData_801A43F4 load vs the 0x20($a2) load, swapped): 3 -> MATCH.
  *   Pure sched1 rank, and it IS steerable (sched.md S2, the birthing boost). The `.i.sched` dump
  *   of the wave22 draft says it outright:
- *       ;; insn[ 104]: priority = 1     (prev = D_8018E694)
+ *       ;; insn[ 104]: priority = 1     (prev = engData_801A43F4)
  *       ;; insn[ 107]: priority = 1     (a    = *(arg0+0x20))
  *       ;; ready list at T-17: 107 (1) 104 (7f000001), now 104 107
  *   Equal base priority, but 104 carries the `adjust_priority`/`birthing_insn_p` boost

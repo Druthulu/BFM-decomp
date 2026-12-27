@@ -50,17 +50,17 @@ void func_8016DC20(Unkstruct_8011D030 *param_1) {
     } while (i < 3);
     goto end;
 ddb0:
-    if (((D_8018F4B8 != iVar4->unk4.i.hi.s) || (D_8018F4BC != iVar4->unkC.i.hi.s)) &&
-        (iVar2 = func_800D21C4((s32)param_1, D_8018257C, 0x18), iVar2 != 0)) {
-        D_8018F4B8 = iVar4->unk4.i.hi.u;
-        { u16 *q = &iVar4->unkC.i.hi.u; D_8018F4BC = *q; }
+    if (((engData_801A5218 != iVar4->unk4.i.hi.s) || (engData_801A521C != iVar4->unkC.i.hi.s)) &&
+        (iVar2 = func_800D21C4((s32)param_1, engData_80181F0C, 0x18), iVar2 != 0)) {
+        engData_801A5218 = iVar4->unk4.i.hi.u;
+        { u16 *q = &iVar4->unkC.i.hi.u; engData_801A521C = *q; }
         func_800D1FC8((s32)param_1, 7);
         param_1->unk20.s = iVar2;
         iVar2->head.unk18.w.unk1A.u = 0x3000;
         iVar2->head.unk18.w.unk18.u = 0x3000;
         iVar2->head.unk24.b.unk26 = 0xff;
         iVar2->head.unk4.u = iVar2->head.unk4.u | 0x50000000;
-        guess_StartPairSequence(iVar2, (s32)param_1 + 0x24, (s32)D_80182588);
+        guess_StartPairSequence(iVar2, (s32)param_1 + 0x24, (s32)engData_80181F18);
         guess_StepPairSequence((void *)iVar2, (void *)((s32)param_1 + 0x24));
         param_1->unk2.u = param_1->unk2.u + 1;
         return;

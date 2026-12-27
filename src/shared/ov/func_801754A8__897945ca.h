@@ -11,5 +11,5 @@ void func_801754A8(void) {
         flag = 1;
     }
     p[9] = flag;
-    D_80182A64[p[0]]((void *)p);
+    engData_801823F4[p[0]]((void *)p);
 }

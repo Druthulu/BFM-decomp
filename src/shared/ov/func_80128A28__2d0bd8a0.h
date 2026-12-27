@@ -5,13 +5,13 @@ void func_80128A28(void) {
 
     switch (D_800B99F6) {                           /* irregular */
     case 1:
-        D_8017EA98();
+        engData_8017EBDC();
         /* fallthrough */
     case 0:
         func_80011C10();
         return;
     case 2:
-        temp_v0 = D_8017EA9C();
+        temp_v0 = engData_8017EBE0();
         if (temp_v0 != 0) {
             if (temp_v0 < 0) {
                 func_80011B7C(0);

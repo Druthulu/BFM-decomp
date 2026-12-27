@@ -8,9 +8,9 @@ void func_8013AD38(DVECTOR *flag, s32 a1, DVECTOR *out2, s8 *out3)
     s32 res[3];
     s32 i;
 
-    tbl = D_8017F1D0;
+    tbl = engData_8017F314;
     if (((s16)a1) < 0xC00) {
-        tbl = D_8017F194;
+        tbl = engData_8017F2D8;
     }
 
     for (i = 0; i < 30; i++) {

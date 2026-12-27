@@ -12,7 +12,7 @@ void func_80144364(Unkstruct_801202A0 *param_1) {
         uVar2 = param_1->unk64->unk36;
         param_1->unkCC.val = (s32)iVar3;
         param_1->unkFC.h = uVar2;
-        func_8001CB6C((u8 *)iVar3, (s32)&D_801803DC, 0x250, 0x1A0);
+        func_8001CB6C((u8 *)iVar3, (s32)&engData_80180520, 0x250, 0x1A0);
         iVar3->head.unk4.s = 0x60000000;
         iVar3->head.unk24.b.unk27.u = 0x14;
         iVar3->head.unk10.w.unk10.u = 0x400;

@@ -11,7 +11,7 @@ void func_80163EC8(s32 param_1)
     s32 uVar5;
     u16 uVar4;
     u8 uVar3;
-    in = D_8018E120;
+    in = engData_801A3E5C;
     psVar6 = *((s32 *) (param_1 + 0x4c));
     iVar8 = *((s32 *) (param_1 + 0x20));
     func_80162D88((s32 *) param_1);

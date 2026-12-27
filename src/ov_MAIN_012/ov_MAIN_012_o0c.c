@@ -7,7 +7,7 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
 extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 void func_8013B568(s32 arg0) {
-    D_8017EAD4 = arg0;
+    engData_8017F35C = arg0;
 }
 
 
@@ -162,8 +162,8 @@ extern void (*engData_8017EBC0[])(void *);
 
                     /* size 0x14 */
 
-/* func_8013BCDC (ov_SC01_077_o0, -O0): guarded indirect call through D_8017EAD4.
- * D_8017EAD4 is declared `extern s32` in the TU (canonical-sig layer) and holds a
+/* func_8013BCDC (ov_SC01_077_o0, -O0): guarded indirect call through engData_8017F35C.
+ * engData_8017F35C is declared `extern s32` in the TU (canonical-sig layer) and holds a
  * function pointer; read it as an s32, test non-null, cast to fn-ptr and call.
  * Frame residual: target frame is 0x30 (saves $ra/$fp/$s0 at 0x28/0x24/0x20) — 16
  * bytes of var_size above the minimal 0x20. At -O0 (no DCE) an unused 16-byte local
@@ -171,8 +171,8 @@ extern void (*engData_8017EBC0[])(void *);
  * zero body instructions. 22/22 byte-identical via rtu_match. */
 void func_8013BCDC(void) {
     s32 pad[4];
-    if (D_8017EAD4 != 0) {
-        ((void (*)(void))D_8017EAD4)();
+    if (engData_8017F35C != 0) {
+        ((void (*)(void))engData_8017F35C)();
     }
 }
 

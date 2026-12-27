@@ -30,7 +30,7 @@ void func_8015795C(Unkstruct_80126B58 *param_1)
         if (param_1->unk1C0 != 0) {
             guess_SetTexAnim(param_1, 0x17);
             ((void (*)(void *, void *))guess_SetAnimScript)(param_1, &D_800D5178);
-            ((void (*)(void *, void *))guess_SetMoveVector)(param_1, &D_80180DC0);
+            ((void (*)(void *, void *))guess_SetMoveVector)(param_1, &engData_80180F04);
             ((void (*)(void *, int))guess_SetVertSpeed)(param_1, 0xfff40000);
             param_1->unk2.s = 4;
         }

@@ -3,7 +3,7 @@
 void func_80175184(Unkstruct_80126B58 *arg0) {
     u16 v1 = arg0->unk2.u;
     if (v1 < 2) {
-        D_80182900[v1](arg0);
+        engData_80182290[v1](arg0);
     } else {
         func_80175268((s32)arg0);
     }

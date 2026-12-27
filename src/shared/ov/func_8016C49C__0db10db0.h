@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 /* $v0 at exit: result of guess_AllocSpriteObject or addiu $v0, $zero, 0x5 at ov_SC03_126:0x8016C648 or addiu $v0, $v0, 0x1 at ov_SC03_126:0x8016C71C; no byte-neutral return: `return 0;` moved `beqz s2,<func_8016C49C+0x28c>` at +0x1BC, ov_SC03_126 objdump */
 s32 func_8016C49C(Unkstruct_8011D030 *param_1_arg) {
-    extern u8 D_8018EE98;
+    extern u8 engData_801A4BF8;
 
     Unkstruct_8011D030 *param_1 = ((u16 *)param_1_arg);
     Unkstruct_801202A0 *iVar5;
@@ -24,13 +24,13 @@ s32 func_8016C49C(Unkstruct_8011D030 *param_1_arg) {
             iVar4 = iVar4 + 1;
             psVar3 = psVar3 + 0x2c;
         } while (iVar4 < 0x1e);
-        D_8018EDD8[1] = 0xff;
-        D_8018EDD8[2] = 0x10;
-        D_8018EDD8[0] = 0x10;
-        D_8018EDD8[6] = 0;
-        D_8018EDD8[5] = 0;
-        D_8018EDD8[4] = 0;
-        ((void(*)(void *, s32))guess_BuildCircle12Points)(D_8018EDD8, 10);
+        engData_801A4B38[1] = 0xff;
+        engData_801A4B38[2] = 0x10;
+        engData_801A4B38[0] = 0x10;
+        engData_801A4B38[6] = 0;
+        engData_801A4B38[5] = 0;
+        engData_801A4B38[4] = 0;
+        ((void(*)(void *, s32))guess_BuildCircle12Points)(engData_801A4B38, 10);
         sv[0] = iVar5->unk4.i.hi.u - iVar6->unk4.i.hi.u;
         {
             int t = iVar6->unk8.i.hi.u + 0x28;
@@ -44,7 +44,7 @@ s32 func_8016C49C(Unkstruct_8011D030 *param_1_arg) {
         ((void(*)(void *))func_800D23D0)(sv);
         sv[0] = 0;
         ((void(*)(void *, void *))RotMatrixYXZ)(sv, (u16 *)param_1 + 0x1c);
-        ((void(*)(void *, s32))guess_ZeroMemory)(&D_8018EE98, 0x620);
+        ((void(*)(void *, s32))guess_ZeroMemory)(&engData_801A4BF8, 0x620);
         ((s32(*)(s32, void *, s32, s32, s32, s32, s32))guess_SpawnSmallObject)(0x32, param_1, 0, 0, 0, 0, param_1->unk30.val.s);
         sVar1 = 5;
     } else {
@@ -53,7 +53,7 @@ s32 func_8016C49C(Unkstruct_8011D030 *param_1_arg) {
         if (iVar5b == 0) {
             return;
         }
-        guess_InitObjectKind6(iVar5b, D_8018EDD8);
+        guess_InitObjectKind6(iVar5b, engData_801A4B38);
         iVar5b->head.unk4.u |= 0x50000000;
         uVar2 = ((int(*)())rand)();
         sv[0] = (uVar2 & 0x7f) * 8 - 0x80;

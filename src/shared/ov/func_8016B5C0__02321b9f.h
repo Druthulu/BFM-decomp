@@ -30,7 +30,7 @@ L984:
     return;
 LOOP:
     i = 0;
-    psVar5 = D_80182454;
+    psVar5 = engData_80181DE4;
     do {
         func_8016B6BC(param_1, iVar2, (s32)*psVar5, (s32)(s16)i);
         psVar5 = psVar5 + 1;

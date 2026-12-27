@@ -5,7 +5,7 @@ void func_8016E95C() {
     struct Entry_8016E95C *p;
     for (p = D_80115218; p < &D_80115218[4]; p++) {
         if (p->f0 != 0) {
-            D_80181E90[p->f1](p);
+            engData_80181FD4[p->f1](p);
         }
     }
 }

@@ -888,7 +888,7 @@ void func_80161E08(s32 param_1) {
     extern s32 guess_SjisToGlyphCodes(void *a0, void *a1);
     extern void func_8001CE28(Unkstruct_800B5BD8 *a0, void *a1);
     extern s16 guess_g_ClockMinute; // Names ledger: config/names.tsv guess_g_ClockMinute
-    extern u8 * D_80195940[];
+    extern u8 * engData_801A45C8[];
 
     u8 *base = &(guess_g_RenderWork->unk0);
     u8 *p;
@@ -902,9 +902,9 @@ void func_80161E08(s32 param_1) {
         ((a2 = func_800291DC(8)) & 0x8000) != 0) {
 
         if (guess_g_TargetTimeLabel1 == 0) {
-            p = D_80195940[0] = base + 0x65A8;
-            guess_SjisToGlyphCodes(&D_801815CC, &D_8019594C);
-            func_8001CE28(p, &D_8019594C);
+            p = engData_801A45C8[0] = base + 0x65A8;
+            guess_SjisToGlyphCodes(&engData_80181710, &engData_801A45D4);
+            func_8001CE28(p, &engData_801A45D4);
             D_800B5C04 = 1;
             D_800B5BFF = 1;
             guess_g_TargetTimeLabel1X = -(s32)(u16)guess_g_ScreenWidth / 2 + 0xD0;
@@ -912,9 +912,9 @@ void func_80161E08(s32 param_1) {
         }
 
         if (guess_g_TargetTimeLabel2 == 0) {
-            p = D_80195940[1] = base + 0x65E0;
-            guess_SjisToGlyphCodes(&D_801815EC, &D_80195974);
-            func_8001CE28(p, &D_80195974);
+            p = engData_801A45C8[1] = base + 0x65E0;
+            guess_SjisToGlyphCodes(&engData_80181730, &engData_801A45FC);
+            func_8001CE28(p, &engData_801A45FC);
             D_800B5C3C = 1;
             D_800B5C37 = 1;
             guess_g_TargetTimeLabel2X = -(s32)(u16)guess_g_ScreenWidth / 2 + 0xD0;
@@ -922,15 +922,15 @@ void func_80161E08(s32 param_1) {
         }
 
         if (guess_g_TargetTimeDigits == 0) {
-            p = D_80195940[2] = base + 0x6618;
-            func_800242D0((s16)guess_GetTimeUntilGameVar08(), &D_8019598C, 0x84);
-            func_8001CE68(p, &D_8019598C);
+            p = engData_801A45C8[2] = base + 0x6618;
+            func_800242D0((s16)guess_GetTimeUntilGameVar08(), &engData_801A4614, 0x84);
+            func_8001CE68(p, &engData_801A4614);
             D_800B5C74 = 1;
             guess_g_TargetTimeDigitsX = -(s32)(u16)guess_g_ScreenWidth / 2 + 0xD0;
             guess_g_TargetTimeDigitsY = -(s32)(u16)guess_g_ScreenHeight / 2 + 0x10;
         }
 
-        func_800242D0((s16)guess_GetTimeUntilGameVar08(), &D_8019598C, 0x84);
+        func_800242D0((s16)guess_GetTimeUntilGameVar08(), &engData_801A4614, 0x84);
         if ((a2 & 0x7FFF) == (s32)guess_g_ClockMinute) {
             func_801622C4();
         }
@@ -947,7 +947,7 @@ void func_80161E08(s32 param_1) {
 // @class: schedule
 // @unstuck(P36): none — MATCH (do-while scan over 3-entry global; increments placed AFTER the call so p++ schedules between load and jal, i++ into the delay slot)
 
-extern int D_80195940[];
+extern int engData_801A45C8[];
 
 void func_8016216C(void)
 {
@@ -956,7 +956,7 @@ void func_8016216C(void)
 
     func_800291C8(8, 0);
     i = 0;
-    p = D_80195940;
+    p = engData_801A45C8;
     do {
         int v = *p;
         ((void (*)(int, int))guess_ZeroMemory)(v, 0x38);
@@ -974,7 +974,7 @@ extern u8 guess_g_ClockMinute; extern s16 aClockMinute_s __asm__("guess_g_ClockM
 
 // @class: schedule
 // @unstuck(P36): none — MATCH
-extern int D_80195940[];
+extern int engData_801A45C8[];
 
 void func_801622C4(void)
 {
@@ -984,7 +984,7 @@ void func_801622C4(void)
     ((int (*)(int, int))guess_SetGameFlag)(0x141, 1);
     ((int (*)(int, int))func_800291C8)(8, 0);
     i = 0;
-    p = &D_80195940;
+    p = &engData_801A45C8;
     do {
         ((int (*)(int, int))guess_ZeroMemory)(*p, 0x38);
         p = p + 1;
@@ -1106,7 +1106,7 @@ void func_80162760(void)
 //
 // Tiny dispatcher: byte count at D_8011F750 (offset 0 of a 0x58-byte ctl struct;
 // cf. func_801627C0 which calls guess_ZeroMemory(&D_8011F750, 0x58)). If nonzero,
-// call D_80181668[count - 1]() through a word-stride fn-pointer table.
+// call engData_801817AC[count - 1]() through a word-stride fn-pointer table.
 //
 // Two idioms combined to match gcc-2.7.2 -O2:
 //  1. The target MATERIALIZES &D_8011F750 (lui;addiu %lo) into $a0 before the lbu
@@ -1114,8 +1114,8 @@ void func_80162760(void)
 //     %lo-folds (lui;lbu %lo), so force the full-address materialization with the
 //     §21 re-tie barrier __asm__ __volatile__("":"=r"(p):"0"(p)) and pin the
 //     pointer to $a0 with register __asm__("$4") to get the exact register.
-//  2. Writing `idx = idx - 1;` as its OWN statement (not inline D_80181668[count-1])
-//     keeps the array index/decrement separate so %lo(D_80181668) folds into the
+//  2. Writing `idx = idx - 1;` as its OWN statement (not inline engData_801817AC[count-1])
+//     keeps the array index/decrement separate so %lo(engData_801817AC) folds into the
 //     dispatch load (lw %lo(...)($at)) — the inline form instead constant-folds the
 //     -1*4 into a -4 load offset and drops the %lo fold (1 ins short, schedule off).
 
@@ -1198,10 +1198,10 @@ void func_80162760(void)
 
 
 s32 func_80163408(Ent_80164930_80164930 *param_1, s32 param_2, s32 param_3, s32 param_4) {
-    extern unsigned char D_80195210[8];
+    extern unsigned char engData_801A3E54[8];
 
     unsigned char sp18[8];
-    memcpy(sp18, D_80195210, 8);
+    memcpy(sp18, engData_801A3E54, 8);
     return func_8016345C(param_1, ((int)param_2), ((int)param_3), ((int)param_4), sp18);
 }
 
@@ -1213,7 +1213,7 @@ s32 func_80163408(Ent_80164930_80164930 *param_1, s32 param_2, s32 param_3, s32 
 // @class: struct
 // @unstuck(P36): none — MATCH (unaligned 8-byte memcpy from global into stack buffer, then forward to callee)
 
-extern char D_80195210[8];
+extern char engData_801A3E54[8];
 
 extern void *memcpy(void *dst, const void *src, unsigned int n);
 
@@ -1221,7 +1221,7 @@ void func_801634D8(s32 param_1, u16 param_2, u16 param_3, s32 param_4, u16 param
 {
     char buf[8];
 
-    memcpy(buf, D_80195210, 8);
+    memcpy(buf, engData_801A3E54, 8);
     ((void (*)(s32, u16, u16, s32, u16, s32))func_80163534)(param_1, param_2, param_3, param_4, param_5, (s32)buf);
 }
 
@@ -1264,7 +1264,7 @@ void func_80163EC8(s32 param_1)
     s32 uVar5;
     u16 uVar4;
     u8 uVar3;
-    in = D_80195218;
+    in = engData_801A3E5C;
     psVar6 = *((s32 *) (param_1 + 0x4c));
     iVar8 = *((s32 *) (param_1 + 0x20));
     func_80162D88((s32 *) param_1);
@@ -1415,7 +1415,7 @@ void func_80163EC8(s32 param_1)
 #include "../shared/ov/func_80164864.h"
 
 // @class: regalloc-order — wave-3 real-TU crack (§42a); cracked at Max.
-// Fix: D_801816C4 read needs direct-addressed `lhu` (u16). Cannot use `*(u16*)&D_801816C4`
+// Fix: engData_80181808 read needs direct-addressed `lhu` (u16). Cannot use `*(u16*)&engData_80181808`
 // (forces &sym into a held reg -> drift) NOR a block-scoped `extern u16` (conflicting-types
 // ERROR vs the ambient s16, cc1 exit 33). Solution: flip the file-scope decl (5802) to u16 —
 // byte-neutral to the only other user (func_801647A4 store-only) — and reference directly.
@@ -1440,20 +1440,20 @@ void func_80164BDC(s32 param_1)
     s32 base;  /* $s2 */
 
     iVar1 = ((s32 (*)(void))func_80146578)();
-    base = (s32)&D_801959F8;
+    base = (s32)&engData_801A4680;
     *(s32 *)(param_1 + 0x20) = iVar1;
     if (iVar1 != 0) {
         func_8001CD50(iVar1, base);
         ((void (*)(s32, s32))guess_BuildCircle12Points)(base, 0x60);
         CAST_ALIAS(u32, iVar1, 4) = ((Unkstruct_800B5BD8 *)iVar1)->head.unk4.u | 0x50000000;
-        D_801959F9 = 0xf0;
+        engData_801A4681 = 0xf0;
         *(u8 *)base = 0xf0;
-        D_801959FA = 0xc0;
-        D_801959FE = 0;
-        D_801959FD = 0;
-        D_801959FC = 0;
-        D_801959FF = 0;
-        D_801959FB = 0;
+        engData_801A4682 = 0xc0;
+        engData_801A4686 = 0;
+        engData_801A4685 = 0;
+        engData_801A4684 = 0;
+        engData_801A4687 = 0;
+        engData_801A4683 = 0;
         CAST_ALIAS(s16, iVar1, 0x1e) = 0xccc;
         ((Unkstruct_800B5BD8 *)iVar1)->head.unk10.w.unk10.s = 0x400;
         *(s16 *)(param_1 + 0x60) = 0x700;
@@ -1477,15 +1477,15 @@ void func_80164BDC(s32 param_1)
 #include "../shared/ov/func_80164DD0.h"
 
 s32 func_80164E40(void) {
-    u8 *p = &D_801959F8;
+    u8 *p = &engData_801A4680;
     if (*p != 0) {
         *p -= 0x10;
     }
-    if (D_801959F9 != 0) {
-        D_801959F9 -= 0x10;
+    if (engData_801A4681 != 0) {
+        engData_801A4681 -= 0x10;
     }
-    if (D_801959FA != 0) {
-        D_801959FA -= 0x10;
+    if (engData_801A4682 != 0) {
+        engData_801A4682 -= 0x10;
     }
     return *(s32 *)p == 0;
 }
@@ -1504,7 +1504,7 @@ void func_80164EE0(int param_1)
     int i;
 
     for (i = 7; i >= 0; i--) {
-        D_80195A44[i].a = 0;
+        engData_801A46CC[i].a = 0;
     }
     ((Ent_80164930_80164930 *)param_1)->unk24.h.unk2E = 0x4000;
     ((Ent_80164930_80164930 *)param_1)->unk24.h.unk2C = 0x4000;
@@ -1707,7 +1707,7 @@ void func_801651B8(void * param_1)
 #include "../shared/ov/func_80165CA0.h"
 
 void func_80165E2C(u16 *arg0) {
-    func_8001534C(0, &D_80195220, 0x80, 0x80, 0, 0);
+    func_8001534C(0, &engData_801A3E64, 0x80, 0x80, 0, 0);
     func_800153CC(1, *arg0, 0xA8, 0x80, 0x40, 0);
 }
 
@@ -1905,7 +1905,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 //   call-clobbered $a0 → 100-off). With this reconcile, gcc's natural schedule places the CSE'd
 //   `li $v1,0x40` at idx15 with ZERO extra levers — the §42a lever-4 consumer-block reorder was
 //   never needed. The $v1 pin (register c40 __asm__("$3")) is still load-bearing (else 0x40 folds
-//   to a $v0 immediate). 134-overlay family exemplar: only D_80181AA8 differs -> banks x134.
+//   to a $v0 immediate). 134-overlay family exemplar: only engData_80181BEC differs -> banks x134.
 #include "common.h"
 
 

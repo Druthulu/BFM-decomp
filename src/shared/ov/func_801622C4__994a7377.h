@@ -8,7 +8,7 @@ void func_801622C4(void)
     ((int (*)(int, int))guess_SetGameFlag)(0x141, 1);
     ((int (*)(int, int))func_800291C8)(8, 0);
     i = 0;
-    p = &D_8018E868;
+    p = &engData_801A45C8;
     do {
         ((int (*)(int, int))guess_ZeroMemory)(*p, 0x38);
         p = p + 1;

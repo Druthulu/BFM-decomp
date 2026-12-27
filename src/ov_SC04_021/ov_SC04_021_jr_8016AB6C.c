@@ -284,8 +284,8 @@ extern void func_80015954(SVECTOR *a0, s32 a1);
 
 extern void func_80015954(SVECTOR *a0, s32 a1);
 
-extern u8 D_8018EDC4[];
-extern u8 D_8018EDCC[];
+extern u8 engData_801A4B24[];
+extern u8 engData_801A4B2C[];
 
 #include "../shared/ov/func_8016C2C4__ee79a1cc.h"
 
@@ -486,14 +486,14 @@ typedef void (*Handler)(struct Entry_8016E95C *);
  *
  * 2. Free-floating load temp for a scheduler hoist (§52a-adjacent, idiom 7).
  *    With the p+6 store written as one statement the sched2 list scheduler hoists
- *    `lbu $v0,1($a0)` ahead of `sb $s4,3($a0)` and sinks the D_80182630 lui/addu/lhu
+ *    `lbu $v0,1($a0)` ahead of `sb $s4,3($a0)` and sinks the engData_80181FC0 lui/addu/lhu
  *    chain (8 mismatched, same 53-ins multiset). Splitting the load into its own
- *    statement `h = D_80182630[i];` placed BEFORE `p[2] = 0` (exactly what the Ghidra
+ *    statement `h = engData_80181FC0[i];` placed BEFORE `p[2] = 0` (exactly what the Ghidra
  *    seed showed) puts the lhu chain right after `sh $v0,4($a0)` → 0.
  *
- * Data typing: D_80182614 is a WORD array (`sll $v0,$s0,2`; its element is dereferenced
- * as a buffer by guess_SjisToGlyphCodes) => u8 *[]. D_8018262C is byte-indexed (`lbu`, no shift)
- * => u8[]. D_80182630 is halfword-indexed (`sll $s0,$s0,1` + `lhu`) => u16[].
+ * Data typing: engData_80181FA4 is a WORD array (`sll $v0,$s0,2`; its element is dereferenced
+ * as a buffer by guess_SjisToGlyphCodes) => u8 *[]. engData_80181FBC is byte-indexed (`lbu`, no shift)
+ * => u8[]. engData_80181FC0 is halfword-indexed (`sll $s0,$s0,1` + `lhu`) => u16[].
  * `*(s16 *)(p + 4) = -0xD7` emits `addiu $v0,$zero,-0xD7`; 0xFF29 as a u16 would not.
  */
 
@@ -518,7 +518,7 @@ extern s32 guess_SjisToGlyphCodes(void *a0, void *a1);
 
 
 // @class: struct
-// @unstuck(P36): none — MATCH (25 ins). %lo-fold via extern u16 D_80182638[]; predecrement emitted as +0xFF (u8 promote→sb low byte), not -1.
+// @unstuck(P36): none — MATCH (25 ins). %lo-fold via extern u16 engData_80181FC8[]; predecrement emitted as +0xFF (u8 promote→sb low byte), not -1.
 
 #include "../shared/ov/func_8016EBA8__e2a19108.h"
 

@@ -3,7 +3,7 @@
 s32 func_80159464(void) {
     DVECTOR *e;
 
-    e = D_80180E9C;
+    e = engData_80180FE0;
     while (e->vx != 0) {
         if (currentLocationId == e->vx) {
             return e->vy;

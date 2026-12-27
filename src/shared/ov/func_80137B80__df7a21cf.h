@@ -6,5 +6,5 @@ void func_80137B80(void) {
     if (*p != 0) {
         ((void (*)(int *))func_80138BE0)(p);
     }
-    D_8017F0C4 += 1;
+    engData_8017F208 += 1;
 }

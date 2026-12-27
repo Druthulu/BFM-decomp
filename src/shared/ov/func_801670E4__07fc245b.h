@@ -58,7 +58,7 @@ void func_801670E4(Unkstruct_8011D030 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_80017E68(&pos, &m1);
     func_800D23D0(&rot);
     RotMatrixYXZ(&rot, &m1);
-    p = D_8018217C;
+    p = engData_80181B0C;
     i = 0;
 
     do {
@@ -71,7 +71,7 @@ void func_801670E4(Unkstruct_8011D030 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         guess_AddPolyG4(&req, &m1);
     } while ((i = i + 1) < 4);
 
-    p = D_80182168;
+    p = engData_80181AF8;
     i = 0;
     req.unk0.v0.v[3].vy = 0;
     req.unk0.v0.v[2].vy = 0;
@@ -118,7 +118,7 @@ void func_801670E4(Unkstruct_8011D030 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         req.unk20.v1.unk0[2].g = 0;
         req.unk20.v1.unk0[0].g = 0;
         req.unk20.v1.unk0[1].g = cv2 + 0x60;
-        p = D_80182190;
+        p = engData_80181B20;
         i = 0;
         do {
             req.unk0.v0.v[0].vx = (s8)*p++;

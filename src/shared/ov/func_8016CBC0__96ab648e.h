@@ -3,7 +3,7 @@
 short func_8016CBC0(void)
 {
 
-    extern Blk_8016CF04_8016CF04 D_8018EE98[];
+    extern Blk_8016CF04_8016CF04 engData_801A4BF8[];
   Src_80016C28 p0;
   Src_80016C28 p1;
   Mtx8_8016CBC0 mtx;
@@ -38,7 +38,7 @@ short func_8016CBC0(void)
   p0.unk20.v2.unk0.v1.unk0[0].r = 0;
   for (i = 0; i < 8; i++)
   {
-    blk = &D_8018EE98[i];
+    blk = &engData_801A4BF8[i];
     if (blk->f0 != 0)
     {
       sub = blk->unk4.v1.unk0;

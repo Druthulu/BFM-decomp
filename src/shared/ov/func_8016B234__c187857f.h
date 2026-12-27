@@ -35,7 +35,7 @@ void func_8016B234(Unkstruct_8011D030 *param_1) {
         prim.unk20.v2.v2 = prim.unk20.v2.v3 = 0x1d8;
         prim.v[2].vy = prim.v[3].vy = uVar1 + hh;
         prim.unk30.v1.r = prim.unk30.v1.g = prim.unk30.v1.b = param_1->unk24.w.unk24.b;
-        prim.clut = (&D_801823DC)[param_1->unk2C.val.s];
+        prim.clut = (&engData_80181D6C)[param_1->unk2C.val.s];
         if (param_1->unk24.w.unk26.s < 5) {
             prim.attr = 0;
         } else {

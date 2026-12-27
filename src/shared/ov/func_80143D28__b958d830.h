@@ -3,7 +3,7 @@
 void func_80143D28(Unkstruct_801202A0 *param_1) {
 
     Unkstruct_801202A0 *iVar2 = param_1->unk64; /* $s1 */
-    MatEntry *p = &D_80180420[param_1->unk70];
+    MatEntry *p = &engData_80180564[param_1->unk70];
     u16 uVar5 = p->f8;
     RenderHead *iVar3 = param_1->unk20.h;
     s32 sVar4;

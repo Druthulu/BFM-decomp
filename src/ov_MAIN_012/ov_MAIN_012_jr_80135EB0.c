@@ -67,7 +67,7 @@ extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_
 void func_80136C54(void)
 {
 
-    D_8017E92C[D_800B99F0]();
+    engData_8017F1B4[D_800B99F0]();
 }
 
 
@@ -77,7 +77,7 @@ void func_80136C54(void)
 s32 func_80136C90()
 {
     char buf[10];
-    __builtin_memcpy(buf, D_80182F70, 10);
+    __builtin_memcpy(buf, engData_801A3488, 10);
     func_8001534C(0, &buf, 0x78, 0x10, 0, 0);
 }
 
@@ -222,10 +222,10 @@ void func_801378F0(void) {
     di = 0;
     do {
         guess_ZeroMemory(p, 0x4C);
-        *(u16 *)&D_80126A28[di]     = *(u16 *)&D_8017E934[si];
-        *(u16 *)&D_80126A28[di + 2] = *(u16 *)&D_8017E934[si + 2];
-        *(u16 *)&D_80126A28[di + 4] = *(u16 *)&D_8017E934[si + 4];
-        *(u16 *)&D_80126A28[di + 6] = *(u16 *)&D_8017E934[si + 6];
+        *(u16 *)&D_80126A28[di]     = *(u16 *)&engData_8017F1BC[si];
+        *(u16 *)&D_80126A28[di + 2] = *(u16 *)&engData_8017F1BC[si + 2];
+        *(u16 *)&D_80126A28[di + 4] = *(u16 *)&engData_8017F1BC[si + 4];
+        *(u16 *)&D_80126A28[di + 6] = *(u16 *)&engData_8017F1BC[si + 6];
         p += 0x4C;
         i += 1;
         si += 8;
@@ -256,7 +256,7 @@ void func_80137B80(void) {
     if (*p != 0) {
         ((void (*)(int *))func_80138BE0)(p);
     }
-    D_8017E980 += 1;
+    engData_8017F208 += 1;
 }
 
 
@@ -281,7 +281,7 @@ int func_80137D08(int arg0, int arg1, short arg2)
         buf[2] = 0x71;
         ((void (*)(void *, void *, int))func_80137DD4)(guess_g_TextBoxes, buf, arg1);
     } else if (D_801269F4[0][0] == 3) {
-        if (D_8017E980 & 4) {
+        if (engData_8017F208 & 4) {
             ((void (*)(void *, int))func_80139680)(guess_g_TextBoxes, arg1);
         }
     }

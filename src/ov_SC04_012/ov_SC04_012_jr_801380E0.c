@@ -84,7 +84,7 @@ void func_80138BE0(struct S8013A0A4 *p)
     if (*(unsigned short *)((u8 *)p + 0xe) != 0) {
         *(unsigned short *)((u8 *)p + 0xe) -= 1;
     }
-    D_8017EC04[p->field_4]();
+    engData_8017F20C[p->field_4]();
 }
 
 
@@ -178,7 +178,7 @@ void func_801397B0(s32 arg0)
     s32 vv;
 
     e = (u8 *)arg0;
-    b164 = (u8 *)&D_8017EC48;
+    b164 = (u8 *)&engData_8017F250;
     off = ((s32)((struct S8013A0A4 *)e)->unk20 - 1) << 2;
     b164 = off + b164;
 
@@ -190,7 +190,7 @@ void func_801397B0(s32 arg0)
     lo = ((t0 & 0x3C0) >> 6) | 0x20;
     ((Unkstruct_801397B0 *)buf)->unkC = hi | lo | ((t2 & 0x200) << 2);
 
-    b1A8 = (u8 *)&D_8017EC8C + off;
+    b1A8 = (u8 *)&engData_8017F294 + off;
     do {
         ((Unkstruct_801397B0 *)buf)->unk10 = *(u16 *)(b1A8 + 0);
         ((Unkstruct_801397B0 *)buf)->unk12 = *(u16 *)(b1A8 + 2);
@@ -368,9 +368,9 @@ void func_8013AD38(DVECTOR *flag, s32 a1, DVECTOR *out2, s8 *out3)
     s32 res[3];
     s32 i;
 
-    tbl = D_8017ED0C;
+    tbl = engData_8017F314;
     if (((s16)a1) < 0xC00) {
-        tbl = D_8017ECD0;
+        tbl = engData_8017F2D8;
     }
 
     for (i = 0; i < 30; i++) {
@@ -426,18 +426,18 @@ void func_8013B274(P_TAG *a0, s32 a1, DVECTOR *a2)
     } else {
         quot = ((s32)sa << 12) / a2->vx;
         ang = (s16)quot;
-        if (!(D_8017ED4A < ang)) goto outer_else;
-        if (!(ang < D_8017ED50)) goto inner_else;
-        if (ang < D_8017ED4C) { ((Unkstruct_8013B274 *)L)->unk0 = D_8017ED4C; goto done; }
-        if (D_8017ED4E < ang) { ((Unkstruct_8013B274 *)L)->unk0 = D_8017ED4E; goto done; }
+        if (!(engData_8017F352 < ang)) goto outer_else;
+        if (!(ang < engData_8017F358)) goto inner_else;
+        if (ang < engData_8017F354) { ((Unkstruct_8013B274 *)L)->unk0 = engData_8017F354; goto done; }
+        if (engData_8017F356 < ang) { ((Unkstruct_8013B274 *)L)->unk0 = engData_8017F356; goto done; }
         ((Unkstruct_8013B274 *)L)->unk0 = quot;
         goto done;
     outer_else:
-        if (ang < D_8017ED48) { ((Unkstruct_8013B274 *)L)->unk0 = D_8017ED48; goto done; }
+        if (ang < engData_8017F350) { ((Unkstruct_8013B274 *)L)->unk0 = engData_8017F350; goto done; }
         ((Unkstruct_8013B274 *)L)->unk0 = quot;
         goto done;
     inner_else:
-        if (D_8017ED52 < ang) { ((Unkstruct_8013B274 *)L)->unk0 = D_8017ED52; goto done; }
+        if (engData_8017F35A < ang) { ((Unkstruct_8013B274 *)L)->unk0 = engData_8017F35A; goto done; }
         ((Unkstruct_8013B274 *)L)->unk0 = quot;
     done: ;
     }

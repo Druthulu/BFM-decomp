@@ -3,7 +3,7 @@
 void func_801550FC(s32 arg0)
 {
     if (arg0 & 0x40000000) {
-        MoveImage(&D_801810A4[arg0 & 0xFF], 0x200, 0x100);
+        MoveImage(&engData_80180A34[arg0 & 0xFF], 0x200, 0x100);
     } else {
         ((void (*)(void))guess_AllocRenderWorkRecord)();
     }

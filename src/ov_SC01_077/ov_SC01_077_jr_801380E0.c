@@ -129,7 +129,7 @@ void func_80138BE0(struct S8013A0A4 *p)
     if (*(unsigned short *)((u8 *)p + 0xe) != 0) {
         *(unsigned short *)((u8 *)p + 0xe) -= 1;
     }
-    D_80187120[p->field_4]();
+    engData_8017F20C[p->field_4]();
 }
 
 
@@ -308,7 +308,7 @@ s32 func_80138C60(struct S8013A0A4 *arg0)
 
 // @class: struct
 // @unstuck(P36): none — MATCH (89 ins). GsSPRITE build (twin func_80139680). Levers: (1) two loads per
-// D_80187164 addr — signed *(s16*) for tpage, unsigned *(u16*) for u/v — placed at their natural
+// engData_8017F250 addr — signed *(s16*) for tpage, unsigned *(u16*) for u/v — placed at their natural
 // program points (buf stores interposed) so gcc can't CSE-merge them; (2) s32 temps t2/t0 force lh
 // (defeat mask-driven lh->lhu narrow that would srl-reassociate the shift); (3) hi/lo temps pin the
 // tpage OR structure so `|0x20` binds the middle term (else fold hoists it onto the first term);
@@ -337,7 +337,7 @@ void func_801397B0(s32 arg0)
     s32 vv;
 
     e = (u8 *)arg0;
-    b164 = (u8 *)&D_80187164;
+    b164 = (u8 *)&engData_8017F250;
     off = ((s32)((struct S8013A0A4 *)e)->unk20 - 1) << 2;
     b164 = off + b164;
 
@@ -349,7 +349,7 @@ void func_801397B0(s32 arg0)
     lo = ((t0 & 0x3C0) >> 6) | 0x20;
     ((Unkstruct_801397B0 *)buf)->unkC = hi | lo | ((t2 & 0x200) << 2);
 
-    b1A8 = (u8 *)&D_801871A8 + off;
+    b1A8 = (u8 *)&engData_8017F294 + off;
     do {
         ((Unkstruct_801397B0 *)buf)->unk10 = *(u16 *)(b1A8 + 0);
         ((Unkstruct_801397B0 *)buf)->unk12 = *(u16 *)(b1A8 + 2);
@@ -587,9 +587,9 @@ void func_8013AD38(DVECTOR *flag, s32 a1, DVECTOR *out2, s8 *out3)
     s32 res[3];
     s32 i;
 
-    tbl = D_80187228;
+    tbl = engData_8017F314;
     if (((s16)a1) < 0xC00) {
-        tbl = D_801871EC;
+        tbl = engData_8017F2D8;
     }
 
     for (i = 0; i < 30; i++) {
@@ -687,18 +687,18 @@ void func_8013B274(P_TAG *a0, s32 a1, DVECTOR *a2)
     } else {
         quot = ((s32)sa << 12) / a2->vx;
         ang = (s16)quot;
-        if (!(D_80187266 < ang)) goto outer_else;
-        if (!(ang < D_8018726C)) goto inner_else;
-        if (ang < D_80187268) { ((Unkstruct_8013B274 *)L)->unk0 = D_80187268; goto done; }
-        if (D_8018726A < ang) { ((Unkstruct_8013B274 *)L)->unk0 = D_8018726A; goto done; }
+        if (!(engData_8017F352 < ang)) goto outer_else;
+        if (!(ang < engData_8017F358)) goto inner_else;
+        if (ang < engData_8017F354) { ((Unkstruct_8013B274 *)L)->unk0 = engData_8017F354; goto done; }
+        if (engData_8017F356 < ang) { ((Unkstruct_8013B274 *)L)->unk0 = engData_8017F356; goto done; }
         ((Unkstruct_8013B274 *)L)->unk0 = quot;
         goto done;
     outer_else:
-        if (ang < D_80187264) { ((Unkstruct_8013B274 *)L)->unk0 = D_80187264; goto done; }
+        if (ang < engData_8017F350) { ((Unkstruct_8013B274 *)L)->unk0 = engData_8017F350; goto done; }
         ((Unkstruct_8013B274 *)L)->unk0 = quot;
         goto done;
     inner_else:
-        if (D_8018726E < ang) { ((Unkstruct_8013B274 *)L)->unk0 = D_8018726E; goto done; }
+        if (engData_8017F35A < ang) { ((Unkstruct_8013B274 *)L)->unk0 = engData_8017F35A; goto done; }
         ((Unkstruct_8013B274 *)L)->unk0 = quot;
     done: ;
     }

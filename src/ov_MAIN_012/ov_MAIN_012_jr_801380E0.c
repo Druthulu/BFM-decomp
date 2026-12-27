@@ -89,7 +89,7 @@ void func_80138BE0(struct S8013A0A4 *p)
     if (p->unkE != 0) {
         p->unkE -= 1;
     }
-    D_8017E984[p->field_4]();
+    engData_8017F20C[p->field_4]();
 }
 
 
@@ -193,7 +193,7 @@ void func_801397B0(s32 arg0)
     s32 vv;
 
     e = (u8 *)arg0;
-    b164 = (DVECTOR *)((u8 *)&D_8017E9C8);
+    b164 = (DVECTOR *)((u8 *)&engData_8017F250);
     off = ((s32)e->unk20 - 1) << 2;
     b164 = (DVECTOR *)(off + (s32)b164);
 
@@ -205,7 +205,7 @@ void func_801397B0(s32 arg0)
     lo = ((t0 & 0x3C0) >> 6) | 0x20;
     buf.s.unkC = hi | lo | ((t2 & 0x200) << 2);
 
-    b1A8 = (DVECTOR *)((u8 *)&D_8017EA0C + off);
+    b1A8 = (DVECTOR *)((u8 *)&engData_8017F294 + off);
     do {
         buf.s.unk10 = b1A8->vx;
         buf.s.unk12 = b1A8->vy;
@@ -388,9 +388,9 @@ void func_8013AD38(DVECTOR *flag, s32 a1, DVECTOR *out2, s8 *out3)
     s32 res[3];
     s32 i;
 
-    tbl = D_8017EA8C;
+    tbl = engData_8017F314;
     if (((s16)a1) < 0xC00) {
-        tbl = D_8017EA50;
+        tbl = engData_8017F2D8;
     }
 
     for (i = 0; i < 30; i++) {
@@ -447,18 +447,18 @@ void func_8013B274(P_TAG *a0, s32 a1, DVECTOR *a2)
     } else {
         quot = ((s32)sa << 12) / a2->vx;
         ang = (s16)quot;
-        if (!(D_8017EACA < ang)) goto outer_else;
-        if (!(ang < D_8017EAD0)) goto inner_else;
-        if (ang < D_8017EACC) { L.unk0 = D_8017EACC; goto done; }
-        if (D_8017EACE < ang) { L.unk0 = D_8017EACE; goto done; }
+        if (!(engData_8017F352 < ang)) goto outer_else;
+        if (!(ang < engData_8017F358)) goto inner_else;
+        if (ang < engData_8017F354) { L.unk0 = engData_8017F354; goto done; }
+        if (engData_8017F356 < ang) { L.unk0 = engData_8017F356; goto done; }
         L.unk0 = quot;
         goto done;
     outer_else:
-        if (ang < D_8017EAC8) { L.unk0 = D_8017EAC8; goto done; }
+        if (ang < engData_8017F350) { L.unk0 = engData_8017F350; goto done; }
         L.unk0 = quot;
         goto done;
     inner_else:
-        if (D_8017EAD2 < ang) { L.unk0 = D_8017EAD2; goto done; }
+        if (engData_8017F35A < ang) { L.unk0 = engData_8017F35A; goto done; }
         L.unk0 = quot;
     done: ;
     }

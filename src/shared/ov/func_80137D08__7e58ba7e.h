@@ -13,7 +13,7 @@ int func_80137D08(int arg0, int arg1, short arg2)
         buf[2] = 0x71;
         ((void (*)(void *, void *, int))func_80137DD4)(guess_g_TextBoxes, buf, arg1);
     } else if (D_801269F4[0][0] == 3) {
-        if (D_8017F878 & 4) {
+        if (engData_8017F208 & 4) {
             ((void (*)(void *, int))func_80139680)(guess_g_TextBoxes, arg1);
         }
     }

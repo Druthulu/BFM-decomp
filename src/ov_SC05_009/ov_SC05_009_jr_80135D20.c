@@ -87,7 +87,7 @@ extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_
 
 
 // @class: struct
-// @unstuck(P36): none — MATCH (28 ins). 10-byte 1-aligned struct copy (S10_80136C90{char s[10]}) from global D_80194844 into a stack buffer, then func_8001534C(0,&buf,0x78,0x10,0,0). gcc emits the block move as 2 unaligned words (lwl/lwr+swl/swr) + 2 bytes (lb/sb).
+// @unstuck(P36): none — MATCH (28 ins). 10-byte 1-aligned struct copy (S10_80136C90{char s[10]}) from global engData_801A3488 into a stack buffer, then func_8001534C(0,&buf,0x78,0x10,0,0). gcc emits the block move as 2 unaligned words (lwl/lwr+swl/swr) + 2 bytes (lb/sb).
 
 
 /* $v0 at exit: result of func_8001534C; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x64, ov_SC05_009 objdump */
@@ -96,7 +96,7 @@ s32 func_80136C90()
 
     char buf[10];
 
-    __builtin_memcpy(buf, D_80194844, 10);
+    __builtin_memcpy(buf, engData_801A3488, 10);
     func_8001534C(0, &buf, 0x78, 0x10, 0, 0);
 }
 

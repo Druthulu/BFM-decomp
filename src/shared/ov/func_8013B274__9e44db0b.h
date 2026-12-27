@@ -31,18 +31,18 @@ void func_8013B274(P_TAG *a0, s32 a1, DVECTOR *a2)
     } else {
         quot = ((s32)sa << 12) / a2->vx;
         ang = (s16)quot;
-        if (!(D_8017F20E < ang)) goto outer_else;
-        if (!(ang < D_8017F214)) goto inner_else;
-        if (ang < D_8017F210) { L.unk0 = D_8017F210; goto done; }
-        if (D_8017F212 < ang) { L.unk0 = D_8017F212; goto done; }
+        if (!(engData_8017F352 < ang)) goto outer_else;
+        if (!(ang < engData_8017F358)) goto inner_else;
+        if (ang < engData_8017F354) { L.unk0 = engData_8017F354; goto done; }
+        if (engData_8017F356 < ang) { L.unk0 = engData_8017F356; goto done; }
         L.unk0 = quot;
         goto done;
     outer_else:
-        if (ang < D_8017F20C) { L.unk0 = D_8017F20C; goto done; }
+        if (ang < engData_8017F350) { L.unk0 = engData_8017F350; goto done; }
         L.unk0 = quot;
         goto done;
     inner_else:
-        if (D_8017F216 < ang) { L.unk0 = D_8017F216; goto done; }
+        if (engData_8017F35A < ang) { L.unk0 = engData_8017F35A; goto done; }
         L.unk0 = quot;
     done: ;
     }

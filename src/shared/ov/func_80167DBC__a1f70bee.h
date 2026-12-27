@@ -25,7 +25,7 @@ void func_80167DBC(s32 arg0, s32 arg1, s32 arg2) {
         req.unk20.v1.unk0[1].b = req.unk20.v1.unk0[1].b >> 1;
     }
 
-    p = D_801821B4;
+    p = engData_80181B44;
     req.unk20.v1.unk0[0].b = 0;
     req.unk20.v1.unk0[0].g = 0;
     req.unk20.v1.unk0[0].r = 0;
@@ -47,7 +47,7 @@ void func_80167DBC(s32 arg0, s32 arg1, s32 arg2) {
         guess_AddPolyG4(&req, &m);
     }
 
-    p = D_801821C8;
+    p = engData_80181B58;
     req.unk0.v0.v[1].vz = -0x12;
     req.unk0.v0.v[3].vy = 0;
     req.unk0.v0.v[2].vy = 0;

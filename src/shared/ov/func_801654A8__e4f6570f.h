@@ -10,7 +10,7 @@ void func_801654A8(Unkstruct_80126B58 *arg0)
     if (arg0->unk0 != 0x1A) {
         if ((arg0->unk1F8.s & 0x80FFFFFF) == 0) {
             if (func_80165658(arg0, D_80078EC1) & 0x80) {
-                ((void (*)(s32))D_80181728[D_80078EC1 & 0x7F])(arg0);
+                ((void (*)(s32))engData_8018186C[D_80078EC1 & 0x7F])(arg0);
             }
         }
     }

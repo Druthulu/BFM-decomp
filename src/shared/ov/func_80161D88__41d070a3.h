@@ -5,6 +5,6 @@ void func_80161D88(void) {
         (guess_TestGameFlag(0x141) & 0xFF) != 0) {
         guess_SetGameFlag(0x141, 0);
         guess_SetGameFlag(0x95, 1);
-        func_800D1734(&D_80181DB4);
+        func_800D1734(&engData_80181744);
     }
 }

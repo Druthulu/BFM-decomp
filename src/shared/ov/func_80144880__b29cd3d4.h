@@ -14,10 +14,10 @@ void func_80144880(s32 param_1)
         self->unkFC.h = self->unk64->unk36;
         self->unkCC.val = (s32)obj;
         if (self->unk70 == 1) {
-            func_8001CB6C((u8 *)obj, (s32)&D_801803DC, 0x250, 0x1A0);
+            func_8001CB6C((u8 *)obj, (s32)&engData_80180520, 0x250, 0x1A0);
             b = 0x14;
         } else {
-            func_8001CB6C((u8 *)obj, (s32)&D_8018044C, 0x300, 0x1D0);
+            func_8001CB6C((u8 *)obj, (s32)&engData_80180590, 0x300, 0x1D0);
             b = 0x6A;
         }
         obj->head.unk24.b.unk27.u = (u8)b;

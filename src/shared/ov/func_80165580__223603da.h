@@ -5,6 +5,6 @@ void func_80165580(s32 _arg0)
     if (D_80078EC5 & 0x80) {
         ((void (*)(void))func_80165B28)();
     } else {
-        D_80181728[D_80078EC1 & 0x7F]();
+        engData_8018186C[D_80078EC1 & 0x7F]();
     }
 }

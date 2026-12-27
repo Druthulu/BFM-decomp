@@ -1464,7 +1464,7 @@ void func_80180030(s32 arg0)
     s32 temp;
 
     temp = ((Unkstruct_8011DB30 *)arg0)->unk20.val;
-    ((Unkstruct_800B5BD8 *)temp)->head.unk20.s = (s32)D_8018D3D8;
+    ((Unkstruct_800B5BD8 *)temp)->head.unk20.s = (s32)engData_80181C98;
     ((Unkstruct_800B5BD8 *)temp)->head.unk24.b.unk27.u = 0x16;
     ((Unkstruct_800B5BD8 *)temp)->head.unk18.w.unk1A.u = 0x6000;
     ((Unkstruct_800B5BD8 *)temp)->head.unk18.w.unk18.u = 0x6000;
@@ -1472,7 +1472,7 @@ void func_80180030(s32 arg0)
     ((Unkstruct_800B5BD8 *)temp)->head.unk24.b.unk25.u = 0x60;
     ((Unkstruct_800B5BD8 *)temp)->head.unk24.b.unk24.u = 0x60;
     ((Unkstruct_800B5BD8 *)temp)->head.unk4.s |= 0x50000000;
-    guess_StartPairSequence(((Unkstruct_8011DB30 *)arg0)->unk20.val, arg0 + 0x24, (s32)D_8018D398);
+    guess_StartPairSequence(((Unkstruct_8011DB30 *)arg0)->unk20.val, arg0 + 0x24, (s32)engData_80181C58);
     ((Unkstruct_8011DB30 *)arg0)->unk2.u += 1;
 }
 

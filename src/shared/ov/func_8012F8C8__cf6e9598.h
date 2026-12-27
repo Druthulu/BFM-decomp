@@ -3,7 +3,7 @@
 void func_8012F8C8(Unkstruct_801202A0 *arg0) {
     arg0->unkC1 = 7;
     if ((u32)arg0->unkB4 & 0x80) {
-        ((void (*)(void*, void*, s32))func_80131170)(arg0, D_8017F5F4, 0xB);
+        ((void (*)(void*, void*, s32))func_80131170)(arg0, engData_8017EF84, 0xB);
     }
     ((void (*)(void*, s32))guess_CallActorEventHandler)(arg0, 0x16);
 }

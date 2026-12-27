@@ -15,7 +15,7 @@ s32 func_801621CC(s32 arg0) {
     }
     a2 &= 0x7FFF;
     if (((a2 >> 8) == D_80078EB1) && ((a2 & 0xFF) <= (u32)guess_g_ClockMinute)) {
-        return (s32)&D_80181DB4;
+        return (s32)&engData_80181744;
     }
     d = s1[0x39] - 1;
     i = 0;
@@ -32,11 +32,11 @@ s32 func_801621CC(s32 arg0) {
         v = (s8)d;
         if (hi == v) {
             if (i != last) {
-                return (s32)&D_80181DB4;
+                return (s32)&engData_80181744;
             }
             i++;
             if ((u32)s1[0x38] < (u32)lo) {
-                return (s32)&D_80181DB4;
+                return (s32)&engData_80181744;
             }
             goto bot;
         }

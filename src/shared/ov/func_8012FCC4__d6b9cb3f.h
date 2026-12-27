@@ -26,7 +26,7 @@ s32 func_8012FCC4(Unkstruct_801202A0 *param_1) {
             param_1->unk98 = 0;
             param_1->unkC2 = 1;
         }
-        ((void (*)(int, void *))guess_SetLocalVelocity)(((int)param_1), &D_8017EE4C);
+        ((void (*)(int, void *))guess_SetLocalVelocity)(((int)param_1), &engData_8017EF90);
         param_1->unk1C = 0;
         KR_AS(s32, guess_CallActorEventHandler)(((int)param_1), 0x1C);
         return;

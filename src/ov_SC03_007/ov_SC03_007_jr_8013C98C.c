@@ -784,7 +784,7 @@ void func_8013E5E8(void)
     func_801754A8();
     guess_g_MenuPadPressed = func_80014ED4(0);
     guess_g_MenuPadHeld = func_80015018(0);
-    new_var = &D_8018878C[guess_g_MenuStep];
+    new_var = &engData_8017FFBC[guess_g_MenuStep];
     fp = *new_var;
     fp();
     func_800190AC();

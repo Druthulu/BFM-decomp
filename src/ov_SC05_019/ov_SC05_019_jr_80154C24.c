@@ -166,7 +166,7 @@ SVECTOR *aF80156600(void* _arg0) __asm__("func_80156600");
 
 
 // @class: struct
-// @unstuck(P36): none — MATCH expected; D_8011520C indexed by param_2 (byte) folds %lo; D_8018154C indexed halfword folds %lo
+// @unstuck(P36): none — MATCH expected; D_8011520C indexed by param_2 (byte) folds %lo; engData_80180EDC indexed halfword folds %lo
 
 #include "../shared/ov/func_80156A1C__6c509a1c.h"
 
@@ -267,7 +267,7 @@ extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
  * ($a0/$a1 still carry this function's own incoming args), so the call is
  * argument-less here too.
  *
- * The `lhu %lo(D_801815B4)($at)` with `sll $s0,$s0,1` => a plain u16 array
+ * The `lhu %lo(engData_80180F44)($at)` with `sll $s0,$s0,1` => a plain u16 array
  * indexed by the second parameter, NOT hoisted into a pointer (§20: a pointer
  * var would keep one address register live across the call; the target rebuilds
  * the %hi/%lo pair inline after the call returns).

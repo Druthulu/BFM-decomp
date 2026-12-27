@@ -11,8 +11,8 @@ void func_8016C188(s32 param)
     s32 t34;
 
     extern void func_80015954(SVECTOR *a0, s32 a1);
-    extern s16 D_8018EDC4;
-    extern s16 D_8018EDCC;
+    extern s16 engData_801A4B24;
+    extern s16 engData_801A4B2C;
     s32 param2;
     param2 = param;
 
@@ -29,7 +29,7 @@ void func_8016C188(s32 param)
         buf[2] = s1->unk18.i.hi.u;
         ((void (*)(s32, void *, void *))guess_ObjRotTransSV)(t34, buf, buf);
         ((void (*)(void *, s32))func_80015954)(buf, (u8 *)s1 + 4);
-        s0 = D_8018ED7C;
+        s0 = engData_801A4ADC;
         ((void (*)(void *, void *))guess_InitObjectKind6)(s2, s0);
         s2->head.unk18.w.unk1E.s = 0xCCC;
         s2->head.unk4.s = s2->head.unk4.s | 0x50000000;
@@ -37,14 +37,14 @@ void func_8016C188(s32 param)
         s2->head.unk18.w.unk1A.s = 0;
         s2->head.unk18.w.unk18.s = 0;
         s1->unk10.i.lo.s = 0;
-        pBCC = &D_8018EDC4;
-        pBD4 = &D_8018EDCC;
+        pBCC = &engData_801A4B24;
+        pBD4 = &engData_801A4B2C;
         *pBCC = 0x20;
-        D_8018EDC6 = 0x20;
-        D_8018EDC8 = 0;
+        engData_801A4B26 = 0x20;
+        engData_801A4B28 = 0;
         *pBD4 = 0xC0;
-        D_8018EDCE = 0xC0;
-        D_8018EDD0 = 0;
+        engData_801A4B2E = 0xC0;
+        engData_801A4B30 = 0;
         ((s32 (*)(void *, void *, void *, void *))guess_FadeOutColorPair)(s1, pBCC, pBD4, s0);
         s1->unk2.u = s1->unk2.u + 1;
     } else {

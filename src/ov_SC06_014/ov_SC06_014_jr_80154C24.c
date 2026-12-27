@@ -27,7 +27,7 @@ extern void func_800139C8(s32 a0, void *a1, void *a2);
 void func_801550FC(s32 arg0)
 {
     if (arg0 & 0x40000000) {
-        MoveImage(&D_80181D5C[arg0 & 0xFF], 0x200, 0x100);
+        MoveImage(&engData_80180A34[arg0 & 0xFF], 0x200, 0x100);
     } else {
         ((void (*)(void))guess_AllocRenderWorkRecord)();
     }
@@ -59,7 +59,7 @@ s32 func_80155458(s32 param_1)
     idx = *(unsigned char *)(param_1 + 0x4e);
     if (idx != 0) {
         idx = idx - 1;
-        if ((*D_80181D9C[idx])() == 0) {
+        if ((*engData_80180A74[idx])() == 0) {
             *(unsigned char *)(param_1 + 0x4e) = 0;
         }
     }
@@ -127,11 +127,11 @@ void func_80156044(Unkstruct_80126B58 *param_1, int param_2) {
     s32 uVar1;
 
     if (((u32)param_2) & 0x10000) {
-        puVar4 = &D_80181F58 + (((u32)param_2) & 0xffff) * 0x14;
+        puVar4 = &engData_80180C30 + (((u32)param_2) & 0xffff) * 0x14;
     } else if (((u32)param_2) & 0x20000) {
-        puVar4 = &D_80181F6C + (((u32)param_2) & 0xffff) * 0x14;
+        puVar4 = &engData_80180C44 + (((u32)param_2) & 0xffff) * 0x14;
     } else {
-        puVar4 = &D_80181DF0 + (((u32)param_2) & 0xffff) * 0x14;
+        puVar4 = &engData_80180AC8 + (((u32)param_2) & 0xffff) * 0x14;
     }
     uVar1 = func_8015616C(((s32)param_1), *(u16 *)puVar4) & 0xffff;
     if (((Unkstruct_80126B58 *)param_1)->unk1A8 != 0) {
@@ -154,7 +154,7 @@ void func_80156044(Unkstruct_80126B58 *param_1, int param_2) {
 #include "../shared/ov/func_80156370.h"
 
 S801563EC *func_801563EC(u16 idx) {
-    return &D_80181F94[idx];
+    return &engData_80180C6C[idx];
 }
 
 
@@ -214,12 +214,12 @@ SVECTOR *aF80156600(void* _arg0) __asm__("func_80156600");
 
 
 // @class: struct
-// @unstuck(P36): none — MATCH expected; D_8011520C indexed by param_2 (byte) folds %lo; D_80182204 indexed halfword folds %lo
+// @unstuck(P36): none — MATCH expected; D_8011520C indexed by param_2 (byte) folds %lo; engData_80180EDC indexed halfword folds %lo
 
 void func_80156A1C(s32 param_1, s32 param_2)
 {
     if (*(unsigned char *)(param_1 + 0xDA) == 0) {
-        guess_PlaySoundUnlessSkipped(D_80182204[D_8011520C[param_2]]);
+        guess_PlaySoundUnlessSkipped(engData_80180EDC[D_8011520C[param_2]]);
         *(unsigned char *)(param_1 + 0xDA) = *(unsigned char *)(param_1 + 0xDA) + 1;
     }
 }
@@ -357,7 +357,7 @@ void func_8015795C(int param_1)
         if (*(unsigned char *)(param_1 + 0x1c0) != 0) {
             guess_SetTexAnim(param_1, 0x17);
             ((void (*)(int, void *))guess_SetAnimScript)(param_1, &D_800D5178);
-            ((void (*)(int, void *))guess_SetMoveVector)(param_1, &D_8018222C);
+            ((void (*)(int, void *))guess_SetMoveVector)(param_1, &engData_80180F04);
             ((void (*)(int, int))guess_SetVertSpeed)(param_1, 0xfff40000);
             ((Unkstruct_80126B58 *)param_1)->unk2.u = 4;
         }
@@ -387,7 +387,7 @@ void func_8015795C(int param_1)
  * ($a0/$a1 still carry this function's own incoming args), so the call is
  * argument-less here too.
  *
- * The `lhu %lo(D_8018226C)($at)` with `sll $s0,$s0,1` => a plain u16 array
+ * The `lhu %lo(engData_80180F44)($at)` with `sll $s0,$s0,1` => a plain u16 array
  * indexed by the second parameter, NOT hoisted into a pointer (§20: a pointer
  * var would keep one address register live across the call; the target rebuilds
  * the %hi/%lo pair inline after the call returns).
@@ -407,7 +407,7 @@ void func_80157D20(void *param_1, s32 param_2)
 {
 
     ((void (*)(void))func_80156648)();
-    ((void (*)(void *, s32))guess_SetState)(param_1, D_8018226C[param_2]);
+    ((void (*)(void *, s32))guess_SetState)(param_1, engData_80180F44[param_2]);
     ((void (*)(void *))func_80157D74)(param_1);
 }
 
@@ -481,7 +481,7 @@ void func_80158434(s32 param_1)
         ((s32 (*)(void))guess_ClearStoodOnActor)();
         ((void (*)(s32))guess_ClearTiltVectors)(param_1);
         ((void (*)(s32, s32))guess_SetVertSpeed)(param_1, 0xFFFA0000);
-        ((void (*)(s32, s32))guess_SetMoveVector)(param_1, (s32)&D_80182260);
+        ((void (*)(s32, s32))guess_SetMoveVector)(param_1, (s32)&engData_80180F38);
     }
     if (((Unkstruct_80126B58 *)param_1)->unk234.val != 0) {
         guess_AddVertSpeed(param_1, 0x10000);

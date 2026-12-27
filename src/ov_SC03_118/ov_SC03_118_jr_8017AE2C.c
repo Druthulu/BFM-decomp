@@ -327,12 +327,12 @@ void func_8017B824(void) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    D_801D4214 = (s16) guess_g_ActiveCamera->unk3C.w.unk48;
-    D_801D4216 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x4C);
-    D_801D4218 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x50);
-    D_801D421C = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x3C);
-    D_801D421E = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x40);
-    D_801D4220 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x44);
+    engData_801A5704 = (s16) guess_g_ActiveCamera->unk3C.w.unk48;
+    engData_801A5706 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x4C);
+    engData_801A5708 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x50);
+    engData_801A570C = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x3C);
+    engData_801A570E = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x40);
+    engData_801A5710 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x44);
 }
 
 
@@ -344,12 +344,12 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 
 void func_8017B880(void)
 {
-    guess_g_StoredRefPointX = D_801D4214;
-    guess_g_StoredRefPointY = D_801D4216;
-    guess_g_StoredRefPointZ = D_801D4218;
-    guess_g_StoredViewPointX = D_801D421C;
-    guess_g_StoredViewPointY = D_801D421E;
-    guess_g_StoredViewPointZ = D_801D4220;
+    guess_g_StoredRefPointX = engData_801A5704;
+    guess_g_StoredRefPointY = engData_801A5706;
+    guess_g_StoredRefPointZ = engData_801A5708;
+    guess_g_StoredViewPointX = engData_801A570C;
+    guess_g_StoredViewPointY = engData_801A570E;
+    guess_g_StoredViewPointZ = engData_801A5710;
 }
 
 

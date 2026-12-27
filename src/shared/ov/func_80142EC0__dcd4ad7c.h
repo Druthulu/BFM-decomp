@@ -18,7 +18,7 @@ void func_80142EC0(s32 param_1) {
         obj->head.unk18.w.unk1A.s = sVar2;
         obj->head.unk18.w.unk18.s = sVar2;
         d->unkFC.h = 0;
-        ((void (*)(void *, s32))guess_StartActorSequence)(d, D_801800E8[(u16)d->unk70 & 0xf]);
+        ((void (*)(void *, s32))guess_StartActorSequence)(d, engData_8018022C[(u16)d->unk70 & 0xf]);
         ((void (*)(void *))func_80142B2C)(d);
     }
 }

@@ -7,7 +7,7 @@ void func_80131170(Unkstruct_801202A0 *p, s32 b, s32 c) {
     p->unkC3 = 0;
     p->unk98 = 0;
     if (((u8 *)b) == 0) {
-        ((u8 *)b) = D_8017F5DC;
+        ((u8 *)b) = engData_8017EF6C;
     }
     guess_SetLocalVelocity((s32)((u8 *)p), (s32)((u8 *)b));
     p->unk1C = 0;

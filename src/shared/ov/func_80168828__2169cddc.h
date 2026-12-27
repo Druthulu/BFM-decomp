@@ -46,7 +46,7 @@ void func_80168828(Unkstruct_8011D030 *param_1)
     func_80048EAC(matA, matB);
 
     svec[1] = 0;
-    p = D_80181AA8;
+    p = engData_80181BEC;
     for (i = 0; i < 4; i++) {
         svec[0] = *p++;
         svec[2] = *p++;

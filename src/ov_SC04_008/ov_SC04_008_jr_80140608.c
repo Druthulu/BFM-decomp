@@ -314,7 +314,7 @@ void func_80142A80(void)
     s32 mul;
 
     flags = D_800B99D8;
-    local = D_801903DC;
+    local = engData_801A3BC4;
 
     if (flags & 0x10) {
         mul = (s8)((flags & 0xf) >> 1) + 9;
@@ -322,9 +322,9 @@ void func_80142A80(void)
         mul = 0x10 - (s8)((flags & 0xf) >> 1);
     }
 
-    D_80190D00 = mul * (local.r >> 4);
-    D_80190D01 = mul * (local.g >> 4);
-    D_80190D02 = mul * (local.b >> 4);
+    engData_801A4528 = mul * (local.r >> 4);
+    engData_801A4529 = mul * (local.g >> 4);
+    engData_801A452A = mul * (local.b >> 4);
 }
 
 
@@ -398,14 +398,14 @@ void func_801431E8(s32 param_1) {
     s16 sVar4;
 
     s32 d;
-    memcpy(buf, &D_801903D8, 4);
+    memcpy(buf, &engData_801A3BC0, 4);
     iVar5 = ((s32 (*)(void))guess_AllocModelObject)();
     d = iVar5;
     ((Unkstruct_801202A0 *)param_1)->unk20.val = iVar5;
     if (iVar5 == 0) {
         ((void (*)(s32))guess_FreeActorDuringSpawn)(param_1);
     } else {
-        ((void (*)(s32, void *))func_8001CA88)(d, &D_80190D00);
+        ((void (*)(s32, void *))func_8001CA88)(d, &engData_801A4528);
         uVar2 = (u16)((Unkstruct_801202A0 *)param_1)->unk70;
         ((Unkstruct_8001C9D0 *)d)->unk74.w.unk76 = -0x10;
         sVar4 = (uVar2 & 0xf) * 0x600 + 0xc00;
@@ -414,8 +414,8 @@ void func_801431E8(s32 param_1) {
         ((Unkstruct_8001C9D0 *)d)->head.unk4.u = ((Unkstruct_8001C9D0 *)d)->head.unk4.u | 0x50000000;
         if (func_8012E504(param_1, 0x33) == 0) {
             ((Unkstruct_801202A0 *)param_1)->unkFC.h = 1;
-            guess_BuildCircle12Points(&D_80190D00, 0x10);
-            memcpy(&D_80190D04, buf, 4);
+            guess_BuildCircle12Points(&engData_801A4528, 0x10);
+            memcpy(&engData_801A452C, buf, 4);
         } else {
             ((Unkstruct_801202A0 *)param_1)->unkFC.h = 0;
         }

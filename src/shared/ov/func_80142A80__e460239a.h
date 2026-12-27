@@ -7,7 +7,7 @@ void func_80142A80(void)
     s32 mul;
 
     flags = D_800B99D8;
-    local = D_8018DE88;
+    local = engData_801A3BC4;
 
     if (flags & 0x10) {
         mul = (s8)((flags & 0xf) >> 1) + 9;
@@ -15,7 +15,7 @@ void func_80142A80(void)
         mul = 0x10 - (s8)((flags & 0xf) >> 1);
     }
 
-    D_8018E7C8 = mul * (local.r >> 4);
-    D_8018E7C9 = mul * (local.g >> 4);
-    D_8018E7CA = mul * (local.b >> 4);
+    engData_801A4528 = mul * (local.r >> 4);
+    engData_801A4529 = mul * (local.g >> 4);
+    engData_801A452A = mul * (local.b >> 4);
 }

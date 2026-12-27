@@ -67,7 +67,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 
 // @class: struct
-// @unstuck(P36): none — MATCH (fnptr-table idiom: D_80180D68[u8 idx](&arg))
+// @unstuck(P36): none — MATCH (fnptr-table idiom: engData_801806F8[u8 idx](&arg))
 
 #include "../shared/ov/func_80146360__a68491b7.h"
 

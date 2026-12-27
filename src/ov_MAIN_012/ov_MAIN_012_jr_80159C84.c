@@ -207,7 +207,7 @@ void func_8015A2D8(Unkstruct_80126B58 *param_1)
 
     unsigned char bVar1;
 
-    ((void (*)(void *, int *))guess_SetMoveVector)(param_1, &D_80180990);
+    ((void (*)(void *, int *))guess_SetMoveVector)(param_1, &engData_80181218);
     if ((param_1->unk44.u & 0x200) != 0) {
         guess_SetAnim(param_1, 10);
         guess_SetTexAnim(param_1, 0x1c);

@@ -312,12 +312,12 @@ void func_8017B7A8(void *arg0)
 }
 
 void func_8017B824(void) {
-    D_801C009C = (s16) guess_g_ActiveCamera->unk3C.w.unk48;
-    D_801C009E = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x4C);
-    D_801C00A0 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x50);
-    D_801C00A4 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x3C);
-    D_801C00A6 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x40);
-    D_801C00A8 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x44);
+    engData_801A5704 = (s16) guess_g_ActiveCamera->unk3C.w.unk48;
+    engData_801A5706 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x4C);
+    engData_801A5708 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x50);
+    engData_801A570C = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x3C);
+    engData_801A570E = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x40);
+    engData_801A5710 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x44);
 }
 
 
@@ -329,12 +329,12 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 
 void func_8017B880(void)
 {
-    guess_g_StoredRefPointX = D_801C009C;
-    guess_g_StoredRefPointY = D_801C009E;
-    guess_g_StoredRefPointZ = D_801C00A0;
-    guess_g_StoredViewPointX = D_801C00A4;
-    guess_g_StoredViewPointY = D_801C00A6;
-    guess_g_StoredViewPointZ = D_801C00A8;
+    guess_g_StoredRefPointX = engData_801A5704;
+    guess_g_StoredRefPointY = engData_801A5706;
+    guess_g_StoredRefPointZ = engData_801A5708;
+    guess_g_StoredViewPointX = engData_801A570C;
+    guess_g_StoredViewPointY = engData_801A570E;
+    guess_g_StoredViewPointZ = engData_801A5710;
 }
 
 

@@ -906,7 +906,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 // @class: schedule
 // @unstuck(P36): none — MATCH (do-while scan over 3-entry global; increments placed AFTER the call so p++ schedules between load and jal, i++ into the delay slot)
 
-extern int D_8018E868[];
+extern int engData_801A45C8[];
 
 #include "../shared/ov/func_8016216C__8fca1d46.h"
 
@@ -919,7 +919,7 @@ extern u8 guess_g_ClockMinute; // Names ledger: config/names.tsv guess_g_ClockMi
 
 // @class: schedule
 // @unstuck(P36): none — MATCH
-extern int D_8018E868[];
+extern int engData_801A45C8[];
 
 #include "../shared/ov/func_801622C4__994a7377.h"
 
@@ -977,7 +977,7 @@ extern int D_8018E868[];
 //
 // Tiny dispatcher: byte count at D_8011F750 (offset 0 of a 0x58-byte ctl struct;
 // cf. func_801627C0 which calls guess_ZeroMemory(&D_8011F750, 0x58)). If nonzero,
-// call D_80181E1C[count - 1]() through a word-stride fn-pointer table.
+// call engData_801817AC[count - 1]() through a word-stride fn-pointer table.
 //
 // Two idioms combined to match gcc-2.7.2 -O2:
 //  1. The target MATERIALIZES &D_8011F750 (lui;addiu %lo) into $a0 before the lbu
@@ -985,8 +985,8 @@ extern int D_8018E868[];
 //     %lo-folds (lui;lbu %lo), so force the full-address materialization with the
 //     §21 re-tie barrier __asm__ __volatile__("":"=r"(p):"0"(p)) and pin the
 //     pointer to $a0 with register __asm__("$4") to get the exact register.
-//  2. Writing `idx = idx - 1;` as its OWN statement (not inline D_80181E1C[count-1])
-//     keeps the array index/decrement separate so %lo(D_80181E1C) folds into the
+//  2. Writing `idx = idx - 1;` as its OWN statement (not inline engData_801817AC[count-1])
+//     keeps the array index/decrement separate so %lo(engData_801817AC) folds into the
 //     dispatch load (lw %lo(...)($at)) — the inline form instead constant-folds the
 //     -1*4 into a -4 load offset and drops the %lo fold (1 ins short, schedule off).
 
@@ -1078,7 +1078,7 @@ extern int D_8018E868[];
 // @class: struct
 // @unstuck(P36): none — MATCH (unaligned 8-byte memcpy from global into stack buffer, then forward to callee)
 
-extern char D_8018E118[8];
+extern char engData_801A3E54[8];
 
 extern void *memcpy(void *dst, const void *src, unsigned int n);
 
@@ -1147,7 +1147,7 @@ extern void *memcpy(void *dst, const void *src, unsigned int n);
 #include "../shared/ov/func_80164864.h"
 
 // @class: regalloc-order — wave-3 real-TU crack (§42a); cracked at Max.
-// Fix: D_80181E78 read needs direct-addressed `lhu` (u16). Cannot use `*(u16*)&D_80181E78`
+// Fix: engData_80181808 read needs direct-addressed `lhu` (u16). Cannot use `*(u16*)&engData_80181808`
 // (forces &sym into a held reg -> drift) NOR a block-scoped `extern u16` (conflicting-types
 // ERROR vs the ambient s16, cc1 exit 33). Solution: flip the file-scope decl (5802) to u16 —
 // byte-neutral to the only other user (func_801647A4 store-only) — and reference directly.
@@ -1540,7 +1540,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 //   call-clobbered $a0 → 100-off). With this reconcile, gcc's natural schedule places the CSE'd
 //   `li $v1,0x40` at idx15 with ZERO extra levers — the §42a lever-4 consumer-block reorder was
 //   never needed. The $v1 pin (register c40 __asm__("$3")) is still load-bearing (else 0x40 folds
-//   to a $v0 immediate). 134-overlay family exemplar: only D_8018225C differs -> banks x134.
+//   to a $v0 immediate). 134-overlay family exemplar: only engData_80181BEC differs -> banks x134.
 #include "common.h"
 
 

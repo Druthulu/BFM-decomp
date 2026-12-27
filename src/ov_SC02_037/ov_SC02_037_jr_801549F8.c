@@ -99,7 +99,7 @@ void func_801550FC(s32 arg0)
 {
 
     if (arg0 & 0x40000000) {
-        MoveImage(&D_80185A38[arg0 & 0xFF], 0x200, 0x100);
+        MoveImage(&engData_80180A34[arg0 & 0xFF], 0x200, 0x100);
     } else {
         ((void (*)(void))guess_AllocRenderWorkRecord)();
     }
@@ -140,7 +140,7 @@ s32 func_80155458(s32 param_1)
     idx = *(unsigned char *)(param_1 + 0x4e);
     if (idx != 0) {
         idx = idx - 1;
-        if ((*D_80185A78[idx])() == 0) {
+        if ((*engData_80180A74[idx])() == 0) {
             *(unsigned char *)(param_1 + 0x4e) = 0;
         }
     }

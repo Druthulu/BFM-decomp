@@ -1524,12 +1524,12 @@ void func_8017B7A8(void *arg0)
 
 void func_8017B824(void) {
 
-    D_801853DC = (s16) guess_g_ActiveCamera->unk3C.w.unk48;
-    { s32 *q = &guess_g_ActiveCamera->unk3C.w.unk4C; D_801853DE = (s16) *q; }
-    { s32 *q = &guess_g_ActiveCamera->unk3C.w.unk50; D_801853E0 = (s16) *q; }
-    { s32 *q = &guess_g_ActiveCamera->unk3C.w.unk3C; D_801853E4 = (s16) *q; }
-    { s32 *q = &guess_g_ActiveCamera->unk3C.w.unk40; D_801853E6 = (s16) *q; }
-    { s32 *q = &guess_g_ActiveCamera->unk3C.w.unk44; D_801853E8 = (s16) *q; }
+    engData_801A5704 = (s16) guess_g_ActiveCamera->unk3C.w.unk48;
+    { s32 *q = &guess_g_ActiveCamera->unk3C.w.unk4C; engData_801A5706 = (s16) *q; }
+    { s32 *q = &guess_g_ActiveCamera->unk3C.w.unk50; engData_801A5708 = (s16) *q; }
+    { s32 *q = &guess_g_ActiveCamera->unk3C.w.unk3C; engData_801A570C = (s16) *q; }
+    { s32 *q = &guess_g_ActiveCamera->unk3C.w.unk40; engData_801A570E = (s16) *q; }
+    { s32 *q = &guess_g_ActiveCamera->unk3C.w.unk44; engData_801A5710 = (s16) *q; }
 }
 
 
@@ -1543,12 +1543,12 @@ void func_8017B880(void)
 {
 
     extern s32 aD80114F24 __asm__("guess_g_StoredViewPointX"); // Names ledger: config/names.tsv guess_g_StoredViewPointX
-    guess_g_StoredRefPointX = D_801853DC;
-    guess_g_StoredRefPointY = D_801853DE;
-    guess_g_StoredRefPointZ = D_801853E0;
-    aD80114F24 = D_801853E4;
-    guess_g_StoredViewPointY = D_801853E6;
-    guess_g_StoredViewPointZ = D_801853E8;
+    guess_g_StoredRefPointX = engData_801A5704;
+    guess_g_StoredRefPointY = engData_801A5706;
+    guess_g_StoredRefPointZ = engData_801A5708;
+    aD80114F24 = engData_801A570C;
+    guess_g_StoredViewPointY = engData_801A570E;
+    guess_g_StoredViewPointZ = engData_801A5710;
 }
 
 

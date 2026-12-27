@@ -58,8 +58,8 @@ extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: con
 
 
 
-/* func_8013BCDC (ov_SC01_077_o0, -O0): guarded indirect call through D_8017F9CC.
- * D_8017F9CC is declared `extern s32` in the TU (canonical-sig layer) and holds a
+/* func_8013BCDC (ov_SC01_077_o0, -O0): guarded indirect call through engData_8017F35C.
+ * engData_8017F35C is declared `extern s32` in the TU (canonical-sig layer) and holds a
  * function pointer; read it as an s32, test non-null, cast to fn-ptr and call.
  * Frame residual: target frame is 0x30 (saves $ra/$fp/$s0 at 0x28/0x24/0x20) — 16
  * bytes of var_size above the minimal 0x20. At -O0 (no DCE) an unused 16-byte local

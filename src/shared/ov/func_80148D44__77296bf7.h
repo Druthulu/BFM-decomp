@@ -9,7 +9,7 @@ s32 func_80148D44(void) {
 
     switch (D_80126C01) {
     case 0x41:
-        return D_80180DB0[D_80126C02 >> 12](tmp);
+        return engData_80180740[D_80126C02 >> 12](tmp);
     case 0x53:
     case 0x73:
         if ((guess_g_PadLeftStick & 0xFF) == 0x80 && (guess_g_PadLeftStick >> 8) == 0x80) {

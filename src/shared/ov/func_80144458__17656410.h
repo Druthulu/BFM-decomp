@@ -10,8 +10,8 @@ void func_80144458(Unkstruct_801202A0 *arg0) {
         temp_v0 = arg0->unk64->unk20.h;
         if (((void *)temp_v0) != NULL) {
             temp_s0 = (temp_v0->unk10.w.unk12.s - 0x400) & 0xFFF;
-            arg0->unk10.val = (s32) (rcos(temp_s0) * D_80180BA4 * 0x10);
-            arg0->unk18.val = (s32) (rsin(temp_s0) * -D_80180BA4 * 0x10);
+            arg0->unk10.val = (s32) (rcos(temp_s0) * engData_80180534 * 0x10);
+            arg0->unk18.val = (s32) (rsin(temp_s0) * -engData_80180534 * 0x10);
             guess_ApplyAccelAndVelocity(arg0);
         }
     }

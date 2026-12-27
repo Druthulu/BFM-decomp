@@ -13,7 +13,7 @@ void func_80158434(Unkstruct_80126B58 *param_1)
         ((s32 (*)(void))guess_ClearStoodOnActor)();
         ((void (*)(void *))guess_ClearTiltVectors)(param_1);
         ((void (*)(void *, s32))guess_SetVertSpeed)(param_1, 0xFFFA0000);
-        ((void (*)(void *, s32))guess_SetMoveVector)(param_1, (s32)&D_80180DF4);
+        ((void (*)(void *, s32))guess_SetMoveVector)(param_1, (s32)&engData_80180F38);
     }
     if (param_1->unk234.val != 0) {
         guess_AddVertSpeed(param_1, 0x10000);

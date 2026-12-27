@@ -68,7 +68,7 @@ void func_80131B14(u8 *a0v) {
         ((void (*)(void *))func_8016AA50)(p);
         if (CAST_SIGN(u16, p, 0x82) & 1) {
             ((void (*)(void *))guess_RespawnSmallObjectType1E)(p);
-            ((void(*)(void *))guess_StartPadVibration)(&D_80182480);
+            ((void(*)(void *))guess_StartPadVibration)(&engData_8017F0C8);
         }
     }
 
@@ -169,7 +169,7 @@ extern s32 guess_LookupIdValue(s32 *a0, s32 a1);
 void func_80131E00(Unkstruct_801202A0 *a0, s32 a1) {
 
     a0->extE.kSC01_000_80131E00.unkB0 = a1;
-    D_80182490[a1](a0);
+    engData_8017F0D8[a1](a0);
 }
 
 
@@ -265,7 +265,7 @@ void func_801320D8(int param_1)
         ((void (*)(int))guess_FreeActorDuringSpawn)(param_1);
     } else {
         guess_InitModelObject(v0, 0);
-        ((Unkstruct_801320D8_2 *)param_1)->unk58 = (int)&D_801824F0;
+        ((Unkstruct_801320D8_2 *)param_1)->unk58 = (int)&engData_8017F138;
         ((Unkstruct_801320D8_2 *)param_1)->unk5C.h.unk5C = 0x80;
         *(unsigned short *)(param_1 + 2) += 1;
     }
@@ -287,7 +287,7 @@ void func_80132144(int param_1)
         ((void (*)(int))guess_FreeActorDuringSpawn)(param_1);
     } else {
         guess_InitModelObject(v0, 0);
-        ((Unkstruct_801320D8_2 *)param_1)->unk58 = (int)&D_80182500;
+        ((Unkstruct_801320D8_2 *)param_1)->unk58 = (int)&engData_8017F148;
         ((Unkstruct_801320D8_2 *)param_1)->unk5C.h.unk5C = 0x80;
         *(unsigned short *)(param_1 + 2) += 1;
     }
@@ -309,7 +309,7 @@ void func_801321B0(int param_1)
         ((void (*)(int))guess_FreeActorDuringSpawn)(param_1);
     } else {
         guess_InitModelObject(v0, 0);
-        ((Unkstruct_801320D8_2 *)param_1)->unk58 = (int)&D_80182510;
+        ((Unkstruct_801320D8_2 *)param_1)->unk58 = (int)&engData_8017F158;
         ((Unkstruct_801320D8_2 *)param_1)->unk5C.h.unk5C = 0x80;
         *(unsigned short *)(param_1 + 2) += 1;
     }
@@ -331,7 +331,7 @@ void func_8013221C(int param_1)
         ((void (*)(int))guess_FreeActorDuringSpawn)(param_1);
     } else {
         guess_InitModelObject(v0, 0);
-        ((Unkstruct_801320D8_2 *)param_1)->unk58 = (int)&D_80182520;
+        ((Unkstruct_801320D8_2 *)param_1)->unk58 = (int)&engData_8017F168;
         ((Unkstruct_801320D8_2 *)param_1)->unk5C.h.unk5C = 0x80;
         *(unsigned short *)(param_1 + 2) += 1;
     }

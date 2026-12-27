@@ -8,10 +8,10 @@ void func_80164930(Ent_80164930_80164930 *param_1) {
         { short *q = &iVar3->unk18.m.vz; *q = sVar1; }
         { short *q = &iVar3->unk18.m.vx; *q = sVar1; }
         { short *q = &iVar3->unk10.m.vy; *q = iVar3->unk10.w.unk12.u + 0x71; }
-        nv = D_801816C4 - 8;
-        D_801816C4 = nv;
-        D_801816C2 = nv;
-        D_801816C0 = nv;
+        nv = engData_80181808 - 8;
+        engData_80181808 = nv;
+        engData_80181806 = nv;
+        engData_80181804 = nv;
         if (nv < -0x80) {
             int i, lim;
             Ent_80164930_80164930 *p;

@@ -2,10 +2,10 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8017B880(void)
 {
-    guess_g_StoredRefPointX = D_8018F9A4;
-    guess_g_StoredRefPointY = D_8018F9A6;
-    guess_g_StoredRefPointZ = D_8018F9A8;
-    guess_g_StoredViewPointX = D_8018F9AC;
-    guess_g_StoredViewPointY = D_8018F9AE;
-    guess_g_StoredViewPointZ = D_8018F9B0;
+    guess_g_StoredRefPointX = engData_801A5704;
+    guess_g_StoredRefPointY = engData_801A5706;
+    guess_g_StoredRefPointZ = engData_801A5708;
+    guess_g_StoredViewPointX = engData_801A570C;
+    guess_g_StoredViewPointY = engData_801A570E;
+    guess_g_StoredViewPointZ = engData_801A5710;
 }

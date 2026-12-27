@@ -8,7 +8,7 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
 extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 void func_8013B568(s32 arg0) {
-    D_80184360 = arg0;
+    engData_8017F35C = arg0;
 }
 
 
@@ -156,8 +156,8 @@ void func_8013B83C(Unkstruct_8017FA5C_2 *a0, s32 a1, s32 a2) {
 
     void func_8013BCDC() {
         s32 pad[4];
-        if (D_80184360 != 0) {
-            ((void (*)(void))D_80184360)();
+        if (engData_8017F35C != 0) {
+            ((void (*)(void))engData_8017F35C)();
         }
     }
 

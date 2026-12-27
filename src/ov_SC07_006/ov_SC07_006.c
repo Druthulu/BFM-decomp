@@ -184,13 +184,13 @@ void func_80128A28(void) {
 
     switch (D_800B99F6) {                           /* irregular */
     case 1:
-        D_8018A3E0();
+        engData_8017EBDC();
         /* fallthrough */
     case 0:
         func_80011C10();
         return;
     case 2:
-        temp_v0 = D_8018A3E4();
+        temp_v0 = engData_8017EBE0();
         if (temp_v0 != 0) {
             if (temp_v0 < 0) {
                 func_80011B7C(0);
@@ -209,16 +209,16 @@ void func_80128AF4(void) {
 
     switch (D_800B99F6) {                           /* irregular */
     case 0:
-        D_801F4D58 = func_8002AF08();
+        engData_801A43D8 = func_8002AF08();
         func_80011C10();
         return;
     case 1:
-        D_8018A3EC();
+        engData_8017EBE8();
         func_80011C10();
         return;
     case 2:
-        if ((D_8018A3F0() << 0x10) != 0) {
-            if (D_801F4D58 == 1) {
+        if ((engData_8017EBEC() << 0x10) != 0) {
+            if (engData_801A43D8 == 1) {
                 if (func_800CFBE8() != 0) {
                     func_800CFBBC();
                     func_80011B7C(0x13);
@@ -275,7 +275,7 @@ s32 func_80128CFC(s32 arg0) {
 
 void func_80128FAC(u16 *arg0) {
 
-    func_8001534C(4, &D_801F3B70, 0x80, 0x90, 0, 0);
+    func_8001534C(4, &engData_801A3238, 0x80, 0x90, 0, 0);
     func_800153CC(5, *arg0, 0xA8, 0x90, 0x40, 0);
 }
 
@@ -861,7 +861,7 @@ s32 func_8012C890(s32 a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2) {
     ((Unkstruct_8012C890_3 *)dst)->unk72 = ((Unkstruct_8012C890_4 *)src)->unkA.u & 0xF7FF;
     ((Unkstruct_8012C890_3 *)dst)->unkFC.h = ((Unkstruct_8012C890_4 *)src)->unkE.u;
     v10 = ((Unkstruct_8012C890_4 *)src)->unk10;
-    ((Unkstruct_8012C890_3 *)dst)->unk78 = (s32)&D_8018DC1C;
+    ((Unkstruct_8012C890_3 *)dst)->unk78 = (s32)&engData_80182418;
     ((Unkstruct_8012C890_3 *)dst)->blkDC.f.unkDC.val = v10;
 
     {
@@ -1026,7 +1026,7 @@ int func_8012D664(int arg0, int arg1, int arg2)
     ret = ((int (*)())func_800132BC)(arg0, s);
     t = arg1 + 0x20;
     if (ret < t * t) {
-        guess_SetPlayerHit(1, 1, 0, arg2, arg0, &D_8018A748);
+        guess_SetPlayerHit(1, 1, 0, arg2, arg0, &engData_8017EF44);
         return 1;
     }
     return 0;
@@ -1040,7 +1040,7 @@ s32 func_8012DB84(void)
 {
 
     func_8014C978();
-    guess_SetPlayerHit(1, 0xC001, 0, 0x3E8, &D_8018A750, &D_8018A758);
+    guess_SetPlayerHit(1, 0xC001, 0, 0x3E8, &engData_8017EF4C, &engData_8017EF54);
 }
 
 
@@ -1058,21 +1058,21 @@ s32 func_8012DB84(void)
 s32 func_8012DDA4(void) {
 
     extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
-    extern Unkstruct_801202A0 * D_801F4D7C;
-    extern Unkstruct_801202A0 * D_801F4D78;
+    extern Unkstruct_801202A0 * engData_801A43FC;
+    extern Unkstruct_801202A0 * engData_801A43F8;
 
     Unkstruct_801202A0 *p;
     Unkstruct_801202A0 *end = ((Unkstruct_801202A0 *)&guess_g_BoxHitCenterX);
 
-    while (D_801F4D7C != end) {
-        p = D_801F4D7C;
-        if (p->unk0 != 0 && p != D_801F4D78) {
-            D_801F4D7C = p + 1;
+    while (engData_801A43FC != end) {
+        p = engData_801A43FC;
+        if (p->unk0 != 0 && p != engData_801A43F8) {
+            engData_801A43FC = p + 1;
             return p;
         }
-        D_801F4D7C++;
+        engData_801A43FC++;
     }
-    D_801F4D7C = 0;
+    engData_801A43FC = 0;
     return 0;
 }
 
@@ -1085,8 +1085,8 @@ s32 func_8012DDA4(void) {
 
 s32 func_8012DE2C(s32 a0) {
 
-    extern u8 * D_801F4D7C;
-    extern u8 * D_801F4D78;
+    extern u8 * engData_801A43FC;
+    extern u8 * engData_801A43F8;
 
     u8 *base;
     u8 *end;
@@ -1094,18 +1094,18 @@ s32 func_8012DE2C(s32 a0) {
 
     base = guess_g_ObjectTable;
     end = base + 0x6480;
-    D_801F4D7C = base;
-    D_801F4D78 = ((u8 *)a0);
+    engData_801A43FC = base;
+    engData_801A43F8 = ((u8 *)a0);
 
-    while (D_801F4D7C != end) {
-        p = D_801F4D7C;
+    while (engData_801A43FC != end) {
+        p = engData_801A43FC;
         if (*(u16 *)p != 0 && p != ((u8 *)a0)) {
-            D_801F4D7C = p + 0x10C;
+            engData_801A43FC = p + 0x10C;
             return p;
         }
-        D_801F4D7C += 0x10C;
+        engData_801A43FC += 0x10C;
     }
-    D_801F4D7C = 0;
+    engData_801A43FC = 0;
     return 0;
 }
 
@@ -1163,8 +1163,8 @@ s32 func_8012DE2C(s32 a0) {
  * Symbols: sig_hints listed no callees and no data decls for this fn, so the three externs below
  * are derived from the asm's %hi/%lo pairs:
  *   D_80126CE0  -> `lh`  (0x8012E370)  => s16
- *   D_801F4D70  -> `lw`/`sw`           => s32
- *   D_801F4D74  -> `lw`/`sw`           => s32
+ *   engData_801A43F0  -> `lw`/`sw`           => s32
+ *   engData_801A43F4  -> `lw`/`sw`           => s32
  * D_80126CE0 is already declared `extern s16 D_80126CE0;` inside ov_SC03_099_jr_8016AB6C.c etc.,
  * so the s16 typing is consistent with the rest of the tree.
  *
@@ -1190,10 +1190,10 @@ s32 func_8012DE2C(s32 a0) {
  *   (Rejected on measurement: `d = v; asm("" :: "r"(v))` dead-read to break the tie = 68 ins/13;
  *    RC-12 `$0`-add opaque copy = 9; pinning d to $3 = 5.)
  *
- * CLUSTER A - idx 43-45 (the D_801F4D74 load vs the 0x20($a2) load, swapped): 3 -> MATCH.
+ * CLUSTER A - idx 43-45 (the engData_801A43F4 load vs the 0x20($a2) load, swapped): 3 -> MATCH.
  *   Pure sched1 rank, and it IS steerable (sched.md S2, the birthing boost). The `.i.sched` dump
  *   of the wave22 draft says it outright:
- *       ;; insn[ 104]: priority = 1     (prev = D_801F4D74)
+ *       ;; insn[ 104]: priority = 1     (prev = engData_801A43F4)
  *       ;; insn[ 107]: priority = 1     (a    = *(arg0+0x20))
  *       ;; ready list at T-17: 107 (1) 104 (7f000001), now 104 107
  *   Equal base priority, but 104 carries the `adjust_priority`/`birthing_insn_p` boost
@@ -1240,26 +1240,26 @@ void func_8012E364(s32 arg0_)
     CAST_ALIAS(s16, arg0, 0x5C) = 0;
     a = D_80126CE0;
     if (a == 0) {
-        D_801F4D70 = 0x1000;
-        D_801F4D74 = 0x1000;
+        engData_801A43F0 = 0x1000;
+        engData_801A43F4 = 0x1000;
     }
     a = ((0x90 - a) << 12) / 0x90;
     ((Unkstruct_801202A0 *)arg0)->unk1C += 1;
     spd = 0x1000;
 
-    diff = D_801F4D70 - a;
+    diff = engData_801A43F0 - a;
     if (diff > 0) {
-        D_801F4D70 -= diff >> 2;
+        engData_801A43F0 -= diff >> 2;
     } else if (diff < 0) {
-        D_801F4D70 += (-diff) / 4;
+        engData_801A43F0 += (-diff) / 4;
     }
 
-    prev = D_801F4D74;
+    prev = engData_801A43F4;
     e1 = ((Unkstruct_801202A0 *)arg0)->unk20.val;
-    v = D_801F4D70 - prev + spd;
-    D_801F4D74 = spd;
+    v = engData_801A43F0 - prev + spd;
+    engData_801A43F4 = spd;
     flags = ((RenderHead *)e1)->unk2C.u;
-    D_801F4D70 = v;
+    engData_801A43F0 = v;
     ((RenderHead *)e1)->unk2C.u = flags | 0x10;
     e2 = ((Unkstruct_801202A0 *)arg0)->unk20.val;
     d = abs(v);
@@ -1341,7 +1341,7 @@ void func_8012E9C0(int param_1)
         func_8016AA50(param_1, iVar1);
         if ((*(unsigned short *)(param_1 + 0x82) & 1) != 0) {
             guess_RespawnSmallObjectType1E(param_1);
-            guess_StartPadVibration(&D_8018A760);
+            guess_StartPadVibration(&engData_8017EF5C);
         }
     }
     return;
@@ -1443,7 +1443,7 @@ void func_8012F828(int param_1)
 
     *(unsigned char *)(param_1 + 0xC1) = 4;
     if (*(unsigned int *)(param_1 + 0xB4) & 8) {
-        func_80131170(param_1, D_8018A77C, 0xB);
+        func_80131170(param_1, engData_8017EF78, 0xB);
     }
     KR_AS(s32, guess_CallActorEventHandler)(param_1, 9);
 }
@@ -1461,7 +1461,7 @@ void func_8012F8C8(int param_1)
 
     *(unsigned char *)(param_1 + 0xC1) = 7;
     if (*(unsigned int *)(param_1 + 0xB4) & 128) {
-        func_80131170(param_1, D_8018A788, 0xB);
+        func_80131170(param_1, engData_8017EF84, 0xB);
     }
     KR_AS(s32, guess_CallActorEventHandler)(param_1, 22);
 }
@@ -1524,7 +1524,7 @@ void func_8012FCC4(int param_1) {
             ((Unkstruct_801202A0 *)param_1)->unk98 = 0;
             ((Unkstruct_801202A0 *)param_1)->unkC2 = 1;
         }
-        ((void (*)(int, void *))guess_SetLocalVelocity)(param_1, &D_8018A794);
+        ((void (*)(int, void *))guess_SetLocalVelocity)(param_1, &engData_8017EF90);
         ((Unkstruct_801202A0 *)param_1)->unk1C = 0;
         KR_AS(s32, guess_CallActorEventHandler)(param_1, 0x1C);
         return;
@@ -1624,7 +1624,7 @@ void func_8012FCC4(int param_1) {
 
 void func_80130D0C(Unkstruct_801202A0 *a0) {
 
-    D_8018A79C[a0->unkC1]();
+    engData_8017EF98[a0->unkC1]();
 }
 
 
@@ -1674,7 +1674,7 @@ void func_80130D48(Unkstruct_801202A0 *arg0)
             } else if ((a >> 1) >= b) {
                 val += 6;
             }
-            tbl = D_8018A81C + val;
+            tbl = engData_8017F018 + val;
 
             r = rand() % 100;
             for (i = 0; i < 3; i++, tbl++) {
@@ -1686,7 +1686,7 @@ void func_80130D48(Unkstruct_801202A0 *arg0)
             val = 0;
             switch (i) {
             case 0:
-                tbl = D_8018A87C;
+                tbl = engData_8017F078;
                 val = 0x31;
                 break;
             case 1: {
@@ -1701,7 +1701,7 @@ void func_80130D48(Unkstruct_801202A0 *arg0)
                         }
                     }
                 }
-                tbl = D_8018A884 + val;
+                tbl = engData_8017F080 + val;
                 val = 0x32;
                 break;
             }
@@ -1717,7 +1717,7 @@ void func_80130D48(Unkstruct_801202A0 *arg0)
                         }
                     }
                 }
-                tbl = D_8018A8A4 + val;
+                tbl = engData_8017F0A0 + val;
                 val = 0x33;
                 break;
             }
@@ -1747,7 +1747,7 @@ void func_80130D48(Unkstruct_801202A0 *arg0)
         case 0x60000: {
             s32 rr = rand() & 0xFF;
             s32 id;
-            tbl = D_8018A7EC;
+            tbl = engData_8017EFE8;
             while (rr >= *tbl) {
                 tbl += 3;
             }
@@ -1787,7 +1787,7 @@ void func_80131170(Unkstruct_801202A0 *p, s32 b, s32 c) {
     p->unkC3 = 0;
     p->unk98 = 0;
     if (((u8 *)b) == 0) {
-        ((u8 *)b) = D_8018A770;
+        ((u8 *)b) = engData_8017EF6C;
     }
     guess_SetLocalVelocity((s32)((u8 *)p), (s32)((u8 *)b));
     p->unk1C = 0;

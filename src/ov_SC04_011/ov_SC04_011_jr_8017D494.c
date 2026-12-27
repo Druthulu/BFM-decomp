@@ -3134,7 +3134,7 @@ void func_8018314C(s32 *a0) {
  *   +0xF2  s16  (line 4752 of this TU: `*(u16 *)(obj + 0xF2)` used in an
  *                addition — 16-bit field; the leading `lbu` here comes from
  *                an explicit narrow-cast read of its low byte, matching the
- *                existing in-TU idiom `func_80016450(*(u8 *)&D_801ED9E4, 0);`)
+ *                existing in-TU idiom `func_80016450(*(u8 *)&engData_801A43FC, 0);`)
  *   +0x10A u16  (cleared to 0, matches func_80183010's s16 read of the same
  *                offset)
  */

@@ -6,7 +6,7 @@ void func_80140E6C(void) {
     unsigned int uVar3;
     unsigned int uVar4;
 
-    puVar1 = (*(void * *)&D_8017FA58);
+    puVar1 = (*(void * *)&engData_8017FB9C);
     uVar2 = guess_IntToBcd_2(D_80078E7F, 0x18);
     uVar3 = guess_IntToBcd_2(D_80078E7E, 0xc);
     uVar4 = guess_IntToBcd_2(D_80078E7D, 0);
