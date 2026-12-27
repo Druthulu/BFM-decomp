@@ -380,7 +380,9 @@ u32 func_8017F0AC(s16 *param_1, s16 *param_2, s16 *param_3) {
 #undef SHARED_FN
 
 #define SHARED_FN func_8017F1BC
-#include "../shared/ov/cls_b6f074caa951.h"
+#define SHARED_SLOT D_801860C0
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 void func_8017F1F8(s32 arg0) {

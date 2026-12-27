@@ -1034,7 +1034,9 @@ void func_8017E3E0(void *a0, void *a1, void *a2, void *a3)
 }
 
 #define SHARED_FN func_8017E4C8
-#include "../shared/ov/cls_f4463f4c9e8e.h"
+#define SHARED_SLOT D_80182254
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 void func_8017E504(void *a0) {

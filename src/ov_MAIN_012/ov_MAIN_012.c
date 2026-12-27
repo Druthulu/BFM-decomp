@@ -22,10 +22,11 @@
 
 
 
-s32 func_80128218(void) {
-
-    return D_80182D1C;
-}
+#define SHARED_FN func_80128218
+#define SHARED_SLOT D_80182D1C
+#include "../shared/ov/return_word.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80128228.h"

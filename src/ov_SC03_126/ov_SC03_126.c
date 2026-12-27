@@ -14,7 +14,11 @@
 
 #include "../shared/ov/func_801281F8.h"
 
-#include "../shared/ov/func_80128218__a108f259.h"
+#define SHARED_FN func_80128218
+#define SHARED_SLOT D_8018D4F8
+#include "../shared/ov/return_word.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80128228.h"

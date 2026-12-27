@@ -2122,6 +2122,9 @@ def selftest():
     checks.append(("return lie void vs s32", nr("void") != nr("s32")))
     checks.append(("return equal after typedef (s32/int, u8 */unsigned char *, static s32/int)",
                    nr("s32") == nr("int") and nr("u8 *") == nr("unsigned char*") and nr("static s32") == nr("int")))
+    checks.append(("a shared body's site is its function's definition, with a data slot too (T40.c6)", argcheck.SHARED_BIND.findall(
+        '#define SHARED_FN f\n#include "a.h"\n#undef SHARED_FN\n#define SHARED_FN g\n#define SHARED_SLOT D_1\n#define SHARED_SLOT_B D_2\n#include "b.h"\n')
+        == [("f", "a.h"), ("g", "b.h")]))
     # 3.45 T33: declarations in headers. g(): two binaries define it differently under one game.h line; own(): the file's own line wins;
     # D_1: one header line weighs as its two users; a line nobody uses stays the header's and is still held against its binary
     tree = {"include/game.h": "extern s32 g(s32 a);\nextern u16 D_1;\n",

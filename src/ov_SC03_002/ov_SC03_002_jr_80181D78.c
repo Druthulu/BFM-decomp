@@ -331,7 +331,9 @@ tail:
 }
 
 #define SHARED_FN func_80182654
-#include "../shared/ov/cls_237d3d46bd02.h"
+#define SHARED_SLOT D_80189D04
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 void func_80182690(void *a0) {

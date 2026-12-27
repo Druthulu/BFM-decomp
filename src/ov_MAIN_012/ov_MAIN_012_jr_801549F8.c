@@ -92,10 +92,11 @@ extern u16 D_80078EA6;
 
 
 
-void func_80155580(Unkstruct_80126B58 *a0) {
-
-    D_801801F0[a0->unk2.u]();
-}
+#define SHARED_FN func_80155580
+#define SHARED_SLOT D_801801F0
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_801555BC.h"

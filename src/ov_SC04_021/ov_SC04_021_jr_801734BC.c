@@ -22,7 +22,9 @@ extern s16 D_80126B36;
 #include "../shared/ov/func_801734BC.h"
 
 #define SHARED_FN func_80173544
-#include "../shared/ov/cls_a8d9f0bba59c.h"
+#define SHARED_SLOT D_8018285C
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -42,7 +44,11 @@ extern s16 D_80126B36;
 
 
 
-#include "../shared/ov/func_801736FC__159477ea.h"
+#define SHARED_FN func_801736FC
+#define SHARED_SLOT D_80182870
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80173738.h"
@@ -57,7 +63,11 @@ extern s16 D_80126B36;
 
 
 
-#include "../shared/ov/func_801737E8__a66c1309.h"
+#define SHARED_FN func_801737E8
+#define SHARED_SLOT D_8018287C
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80173824.h"
@@ -73,7 +83,9 @@ extern s16 D_80126B36;
 
 
 #define SHARED_FN func_8017390C
-#include "../shared/ov/cls_ec1a913044ff.h"
+#define SHARED_SLOT D_80182888
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -91,7 +103,11 @@ extern s16 D_80126B36;
 
 #include "../shared/ov/func_80173A60.h"
 
-#include "../shared/ov/func_80173B4C__dc9203a1.h"
+#define SHARED_FN func_80173B4C
+#define SHARED_SLOT D_80182898
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80173B88.h"
@@ -124,7 +140,11 @@ extern s16 D_80126B36;
 
 
 
-#include "../shared/ov/func_801742A4__ffabd32b.h"
+#define SHARED_FN func_801742A4
+#define SHARED_SLOT D_801828B8
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_801742E0.h"
@@ -139,7 +159,11 @@ extern s16 D_80126B36;
 
 
 
-#include "../shared/ov/func_80174384__94ebf02f.h"
+#define SHARED_FN func_80174384
+#define SHARED_SLOT D_801828C4
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_801743C0.h"
@@ -154,7 +178,11 @@ extern s16 D_80126B36;
 
 
 
-#include "../shared/ov/func_80174474__a6193170.h"
+#define SHARED_FN func_80174474
+#define SHARED_SLOT D_801828D0
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_801744B0.h"
@@ -207,7 +235,11 @@ extern s16 D_80126B36;
 
 
 
-#include "../shared/ov/func_801747CC__ffbcd41e.h"
+#define SHARED_FN func_801747CC
+#define SHARED_SLOT D_801828DC
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #define SHARED_FN func_80174808
@@ -225,7 +257,9 @@ extern s16 D_80126B36;
 
 
 #define SHARED_FN func_80174888
-#include "../shared/ov/cls_65cea4ca73cc.h"
+#define SHARED_SLOT D_801828E4
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -239,7 +273,11 @@ extern s16 D_80126B36;
 
 
 
-#include "../shared/ov/func_8017496C__8bdf58df.h"
+#define SHARED_FN func_8017496C
+#define SHARED_SLOT D_801828EC
+#include "../shared/ov/dispatch_unk4.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #include "../shared/ov/func_801749A8.h"
 
@@ -281,7 +319,11 @@ extern s16 D_80126B36;
 
 
 
-#include "../shared/ov/func_80174F28__ba9956fe.h"
+#define SHARED_FN func_80174F28
+#define SHARED_SLOT D_801828F8
+#include "../shared/ov/dispatch_unk4.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80174F64.h"
@@ -328,7 +370,11 @@ extern s16 D_80126B36;
 
 #include "../shared/ov/func_801754A8.h"
 
-#include "../shared/ov/func_8017553C__c9b58b97.h"
+#define SHARED_FN func_8017553C
+#define SHARED_SLOT D_80182A70
+#include "../shared/ov/dispatch_unk1_then_update.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80175590.h"
@@ -337,7 +383,11 @@ extern s16 D_80126B36;
 
 #include "../shared/ov/func_80175668.h"
 
-#include "../shared/ov/func_80175690__e44e4f8a.h"
+#define SHARED_FN func_80175690
+#define SHARED_SLOT D_80182A7C
+#include "../shared/ov/dispatch_unk1_then_update.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_801756E4.h"

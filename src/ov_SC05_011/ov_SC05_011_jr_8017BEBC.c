@@ -343,7 +343,9 @@ void func_8017D610(void *arg0) {
 }
 
 #define SHARED_FN func_8017D7DC
-#include "../shared/ov/cls_e5393b7cc80c.h"
+#define SHARED_SLOT D_801823B0
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #define SHARED_FN func_8017D818

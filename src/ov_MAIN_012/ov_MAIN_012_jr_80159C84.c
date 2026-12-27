@@ -190,10 +190,11 @@ after_b4c:
 
 
 
-void func_8015A264(Unkstruct_80126B58 *a0) {
-
-    D_80180B6C[a0->unk2.u]();
-}
+#define SHARED_FN func_8015A264
+#define SHARED_SLOT D_80180B6C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #include "../shared/ov/func_8015A2A0.h"
 

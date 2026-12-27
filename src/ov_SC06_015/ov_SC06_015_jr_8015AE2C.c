@@ -527,7 +527,9 @@ join:
 
 
 #define SHARED_FN func_8015BE38
-#include "../shared/ov/cls_bd1dd52f5349.h"
+#define SHARED_SLOT D_80181298
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -547,9 +549,11 @@ join:
 
 #include "../shared/ov/func_8015BFB0.h"
 
-void func_8015BFF4(void *a0) {
-    D_801812A4[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8015BFF4
+#define SHARED_SLOT D_801812A4
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 

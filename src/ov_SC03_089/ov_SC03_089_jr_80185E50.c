@@ -1889,6 +1889,8 @@ void func_80188C04(void *ent, void *spr, u32 *q, u32 *ot)
 #undef SHARED_FN
 
 #define SHARED_FN func_8018912C
-#include "../shared/ov/cls_18ff90716f20.h"
+#define SHARED_SLOT D_801C3D18
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 

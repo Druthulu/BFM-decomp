@@ -126,7 +126,9 @@ void func_8017CDD8(s32 param_1) {
 #include "../shared/ov/func_8017CF9C__8592e16d.h"
 
 #define SHARED_FN func_8017D030
-#include "../shared/ov/cls_71e534a9b8e1.h"
+#define SHARED_SLOT D_8018393C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 

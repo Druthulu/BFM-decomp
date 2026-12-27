@@ -445,7 +445,9 @@ void func_8017D96C(void *a0)
 }
 
 #define SHARED_FN func_8017DAD0
-#include "../shared/ov/cls_a532fc84e3ea.h"
+#define SHARED_SLOT D_801847C0
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
@@ -646,7 +648,9 @@ void func_8017E128(void *a0) {
 }
 
 #define SHARED_FN func_8017E240
-#include "../shared/ov/cls_f24504189a72.h"
+#define SHARED_SLOT D_801847D8
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 void func_8017E27C(void *a0)
@@ -921,7 +925,9 @@ void func_8017E71C(void *a0) {
 }
 
 #define SHARED_FN func_8017E984
-#include "../shared/ov/cls_1e87b69413a8.h"
+#define SHARED_SLOT D_80184868
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 void func_8017E9C0(s32 arg0) {

@@ -527,7 +527,9 @@ join:
 
 
 #define SHARED_FN func_8015BE38
-#include "../shared/ov/cls_81b258eb554a.h"
+#define SHARED_SLOT D_8018892C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -548,7 +550,9 @@ join:
 #include "../shared/ov/func_8015BFB0.h"
 
 #define SHARED_FN func_8015BFF4
-#include "../shared/ov/cls_ed648e196b77.h"
+#define SHARED_SLOT D_80188938
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 

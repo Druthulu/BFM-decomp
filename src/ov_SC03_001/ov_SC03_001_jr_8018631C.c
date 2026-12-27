@@ -109,7 +109,9 @@ extern void func_80178BF8(void);
     }
 
 #define SHARED_FN func_8018660C
-#include "../shared/ov/cls_4ed72ba0b45a.h"
+#define SHARED_SLOT D_80192A50
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
     void func_80186648(short *param) {

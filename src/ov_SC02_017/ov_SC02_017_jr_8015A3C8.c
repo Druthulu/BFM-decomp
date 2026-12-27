@@ -253,9 +253,11 @@ void func_8015AC48(s32 arg0)
 
 #include "../shared/ov/func_8015AD08.h"
 
-void func_8015AD3C(void *a0) {
-    D_8018CCC8[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8015AD3C
+#define SHARED_SLOT D_8018CCC8
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8015AD78.h"

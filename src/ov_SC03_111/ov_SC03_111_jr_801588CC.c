@@ -343,7 +343,9 @@ mask:
 #include "../shared/ov/func_80159B3C.h"
 
 #define SHARED_FN func_80159B70
-#include "../shared/ov/cls_f0c3eee025a9.h"
+#define SHARED_SLOT D_80187104
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 

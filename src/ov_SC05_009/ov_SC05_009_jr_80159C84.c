@@ -25,7 +25,9 @@ extern s32 func_8014ED28(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_8015A230.h"
 
 #define SHARED_FN func_8015A264
-#include "../shared/ov/cls_aa762a9e85d3.h"
+#define SHARED_SLOT D_801812B0
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #include "../shared/ov/func_8015A2A0.h"
@@ -65,7 +67,11 @@ extern void guess_EnterState9(s32 *a0);
 
 #include "../shared/ov/func_8015AD08.h"
 
-#include "../shared/ov/func_8015AD3C__ed237bf0.h"
+#define SHARED_FN func_8015AD3C
+#define SHARED_SLOT D_801812B8
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8015AD78.h"

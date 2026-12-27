@@ -1619,7 +1619,9 @@ extern void func_80153C18(void);  /* fleet canon: K&R empty prototype (engine_co
 
 
 #define SHARED_FN func_80151944
-#include "../shared/ov/cls_647502eb2af2.h"
+#define SHARED_SLOT D_80184F94
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -1634,7 +1636,9 @@ extern void func_80153C18(void);  /* fleet canon: K&R empty prototype (engine_co
 #include "../shared/ov/func_80151C54.h"
 
 #define SHARED_FN func_80151D24
-#include "../shared/ov/cls_fd691e97dcd0.h"
+#define SHARED_SLOT D_80184FA4
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -1650,9 +1654,11 @@ extern void func_80153C18(void);  /* fleet canon: K&R empty prototype (engine_co
 
 #include "../shared/ov/func_80151FB4.h"
 
-void func_80152058(void *a0) {
-    D_80184FC8[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80152058
+#define SHARED_SLOT D_80184FC8
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #include "../shared/ov/func_80152094.h"
 
@@ -1684,7 +1690,9 @@ void func_801520DC(s32 arg0)
 #include "../shared/ov/func_801522CC.h"
 
 #define SHARED_FN func_80152370
-#include "../shared/ov/cls_45852a46ab3e.h"
+#define SHARED_SLOT D_80184FDC
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #include "../shared/ov/func_801523AC.h"
@@ -1727,7 +1735,9 @@ void func_801523F4(s32 arg0)
 #include "../shared/ov/func_801525F4.h"
 
 #define SHARED_FN func_80152698
-#include "../shared/ov/cls_edfd7f6a2481.h"
+#define SHARED_SLOT D_80184FF8
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -1737,9 +1747,11 @@ void func_801523F4(s32 arg0)
 
 #include "../shared/ov/func_80152790.h"
 
-void func_8015282C(void *a0) {
-    D_80185010[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8015282C
+#define SHARED_SLOT D_80185010
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #include "../shared/ov/func_80152868.h"
 
@@ -1767,9 +1779,11 @@ void func_801528B0(s32 arg0)
 
 #include "../shared/ov/func_80152AC8.h"
 
-void func_80152B6C(void *a0) {
-    D_80185024[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80152B6C
+#define SHARED_SLOT D_80185024
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80152BA8.h"
@@ -1781,7 +1795,9 @@ void func_80152B6C(void *a0) {
 #include "../shared/ov/func_80152C80.h"
 
 #define SHARED_FN func_80152D24
-#include "../shared/ov/cls_660e4d037058.h"
+#define SHARED_SLOT D_80185040
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #include "../shared/ov/func_80152D60.h"
@@ -1812,7 +1828,9 @@ void func_80152DA8(s32 arg0)
 #include "../shared/ov/func_80152FBC.h"
 
 #define SHARED_FN func_80153060
-#include "../shared/ov/cls_d5e582527b06.h"
+#define SHARED_SLOT D_80185054
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -1828,9 +1846,11 @@ void func_80152DA8(s32 arg0)
 
 #include "../shared/ov/func_8015327C.h"
 
-void func_80153320(void *a0) {
-    D_80185068[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80153320
+#define SHARED_SLOT D_80185068
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8015335C.h"

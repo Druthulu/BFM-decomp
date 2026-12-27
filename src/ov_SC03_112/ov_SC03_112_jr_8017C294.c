@@ -882,7 +882,9 @@ void func_8017EA24(void *a0)
 }
 
 #define SHARED_FN func_8017EBA8
-#include "../shared/ov/cls_9dcd4c27736a.h"
+#define SHARED_SLOT D_801896A4
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -1193,7 +1195,9 @@ void func_8017F314(void)
 }
 
 #define SHARED_FN func_8017F3B8
-#include "../shared/ov/cls_874e4bd8bd2c.h"
+#define SHARED_SLOT D_80189708
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 

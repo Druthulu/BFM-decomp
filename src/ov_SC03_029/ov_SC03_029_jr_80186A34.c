@@ -132,7 +132,9 @@ void func_80186CE4(s32 a0) {
 }
 
 #define SHARED_FN func_80186D34
-#include "../shared/ov/cls_a8594e557ee5.h"
+#define SHARED_SLOT D_801D98C8
+#include "../shared/ov/call_func_8013240C.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 void func_80186D5C(void)

@@ -852,7 +852,9 @@ extern s16 D_801D0B7C;
     }
 
 #define SHARED_FN func_8017E5FC
-#include "../shared/ov/cls_d736d5fea74c.h"
+#define SHARED_SLOT D_80186528
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
     void func_8017E638(s32 *a0) {

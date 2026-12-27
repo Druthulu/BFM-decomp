@@ -746,9 +746,11 @@ void func_8013DD68() {
     return;
 }
 
-s32 func_8013E054(void) {
-    return D_801BB134;
-}
+#define SHARED_FN func_8013E054
+#define SHARED_SLOT D_801BB134
+#include "../shared/ov/return_word.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8013E064.h"

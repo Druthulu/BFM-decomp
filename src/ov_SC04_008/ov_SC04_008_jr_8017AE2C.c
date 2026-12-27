@@ -546,7 +546,11 @@ void func_8017BD50(int param_1)
     }
 }
 
-#include "../shared/ov/func_8017BE60__8c283e4e.h"
+#define SHARED_FN func_8017BE60
+#define SHARED_SLOT D_801824A4
+#include "../shared/ov/dispatch_unk4.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017BE9C
@@ -812,7 +816,9 @@ void func_8017D3F8(s32 param_1)
 #undef SHARED_FN
 
 #define SHARED_FN func_8017D740
-#include "../shared/ov/cls_d328f50f6582.h"
+#define SHARED_SLOT D_8018255C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 /* MATCH (82 ins, relocation-masked; all 27 relocs verified against the target .s).
@@ -907,7 +913,9 @@ void func_8017D8C4(s32 a0) {
 }
 
 #define SHARED_FN func_8017D990
-#include "../shared/ov/cls_262383892eee.h"
+#define SHARED_SLOT D_80182564
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 void func_8017D9CC(int param_1)
@@ -1061,7 +1069,9 @@ void func_8017DE40(s32 *param_1)
 }
 
 #define SHARED_FN func_8017DE70
-#include "../shared/ov/cls_d32b30b85bd7.h"
+#define SHARED_SLOT D_80182570
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #define SHARED_FN func_8017DEAC
@@ -1173,7 +1183,9 @@ void func_8017E030(void *a0) {
 }
 
 #define SHARED_FN func_8017E11C
-#include "../shared/ov/cls_8e40e3b4efe7.h"
+#define SHARED_SLOT D_801825AC
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 

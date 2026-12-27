@@ -36,7 +36,11 @@ extern void guess_EnterState9(s32 *a0);
 
 #include "../shared/ov/func_8015AD08.h"
 
-#include "../shared/ov/func_8015AD3C__01c9d884.h"
+#define SHARED_FN func_8015AD3C
+#define SHARED_SLOT D_80181A6C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8015AD78.h"

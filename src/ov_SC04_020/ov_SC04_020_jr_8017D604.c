@@ -478,7 +478,9 @@ void func_8017E7F8(void *a0) {
 #undef SHARED_FN
 
 #define SHARED_FN func_8017E848
-#include "../shared/ov/cls_51e2ee7a7ab1.h"
+#define SHARED_SLOT D_801871E4
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -718,7 +720,9 @@ void func_8017EE50(s32 obj) {
 }
 
 #define SHARED_FN func_8017EFF4
-#include "../shared/ov/cls_479ea3a8d823.h"
+#define SHARED_SLOT D_801872A0
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -831,7 +835,9 @@ s32 func_8017F320(void) {
 }
 
 #define SHARED_FN func_8017F384
-#include "../shared/ov/cls_7e18515db937.h"
+#define SHARED_SLOT D_8018749C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -891,7 +897,9 @@ extern void func_80178BF8();
 #undef SHARED_FN
 
 #define SHARED_FN func_8017F5E0
-#include "../shared/ov/cls_cf4cf71a6355.h"
+#define SHARED_SLOT D_801874AC
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #define SHARED_FN func_8017F61C
@@ -997,7 +1005,9 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 #undef SHARED_FN
 
 #define SHARED_FN func_8017FC30
-#include "../shared/ov/cls_be8c74c62768.h"
+#define SHARED_SLOT D_801874C4
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #define SHARED_FN func_8017FC6C
@@ -1094,7 +1104,9 @@ s32 *a0;
 }
 
 #define SHARED_FN func_8017FF30
-#include "../shared/ov/cls_d9c001988574.h"
+#define SHARED_SLOT D_80187598
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 void func_8017FF6C(s32 a0) {
@@ -1126,7 +1138,9 @@ void func_8017FF6C(s32 a0) {
 #undef SHARED_FN
 
 #define SHARED_FN func_80180028
-#include "../shared/ov/cls_fc1e1b8b4104.h"
+#define SHARED_SLOT D_801875D0
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 /* 0x24-stride record at D_801BC580 (4 entries; asm/ov_SC04_018/data/tail18.data.s) */

@@ -419,7 +419,9 @@ void func_8017DFB4(void) {
 }
 
 #define SHARED_FN func_8017E04C
-#include "../shared/ov/cls_2f9485b73833.h"
+#define SHARED_SLOT D_80183C08
+#include "../shared/ov/dispatch_unk4.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 extern SVECTOR_8016E7C8 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
@@ -773,7 +775,9 @@ void func_8017EA58(s32 param_1) {
 }
 
 #define SHARED_FN func_8017EB14
-#include "../shared/ov/cls_eec35d73e20c.h"
+#define SHARED_SLOT D_80183CE8
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 

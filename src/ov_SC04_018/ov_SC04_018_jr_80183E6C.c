@@ -119,15 +119,21 @@ void func_80184130(void *a0) {
 }
 
 #define SHARED_FN func_8018416C
-#include "../shared/ov/cls_2df26e78b29e.h"
+#define SHARED_SLOT D_80192270
+#include "../shared/ov/set_unkE4_func_80184DD0.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #define SHARED_FN func_801841AC
-#include "../shared/ov/cls_2df26e78b29e.h"
+#define SHARED_SLOT D_80192270
+#include "../shared/ov/set_unkE4_func_80184DD0.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #define SHARED_FN func_801841EC
-#include "../shared/ov/cls_2df26e78b29e.h"
+#define SHARED_SLOT D_80192270
+#include "../shared/ov/set_unkE4_func_80184DD0.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 

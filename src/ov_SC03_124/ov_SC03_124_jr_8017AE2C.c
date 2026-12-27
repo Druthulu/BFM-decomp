@@ -555,20 +555,26 @@ void func_8017BD50(int param_1)
     }
 }
 
-void func_8017BE60(void *a0) {
-    D_8018E590[((Unkstruct_80126948 *)a0)->unk4]();
-}
+#define SHARED_FN func_8017BE60
+#define SHARED_SLOT D_8018E590
+#include "../shared/ov/dispatch_unk4.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_8017BE9C(void *a0) {
     D_8018E630[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
 #define SHARED_FN func_8017BED8
-#include "../shared/ov/cls_4a53d85a585c.h"
+#define SHARED_SLOT D_8018E638
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #define SHARED_FN func_8017BF14
-#include "../shared/ov/cls_57cca0ee8045.h"
+#define SHARED_SLOT D_8018E640
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -1768,7 +1774,9 @@ succ:
 }
 
 #define SHARED_FN func_8017F20C
-#include "../shared/ov/cls_225ef5f3fe50.h"
+#define SHARED_SLOT D_8018F46C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 void func_8017F248(void) {
@@ -2503,7 +2511,9 @@ void func_80180734(s32 a0) {
 #include "common.h"
 
 #define SHARED_FN func_801807D8
-#include "../shared/ov/cls_0b7f45e4eda6.h"
+#define SHARED_SLOT D_8018FC3C
+#include "../shared/ov/start_func_801843E0.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -2521,7 +2531,9 @@ void func_80180828(s32 a0)
 #include "common.h"
 
 #define SHARED_FN func_80180868
-#include "../shared/ov/cls_0b7f45e4eda6.h"
+#define SHARED_SLOT D_8018FC3C
+#include "../shared/ov/start_func_801843E0.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 void func_801808B8(arg0)
@@ -2632,7 +2644,9 @@ init:
 }
 
 #define SHARED_FN func_80180B40
-#include "../shared/ov/cls_dddd1d236099.h"
+#define SHARED_SLOT D_8018FEA4
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -2821,7 +2835,9 @@ void func_80180E40(void *param_1) {
 }
 
 #define SHARED_FN func_80181040
-#include "../shared/ov/cls_dde0d02a260c.h"
+#define SHARED_SLOT D_8018FF38
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 /* $v0 at exit: result of func_801845FC; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x54, ov_SC03_124 objdump */

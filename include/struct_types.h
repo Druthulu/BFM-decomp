@@ -2576,9 +2576,7 @@ typedef Dst Unkstruct_8017CB30; /* size = 0x2c */
 
 
 
-typedef Unkstruct_80126B58 Unkstruct_8015BE38; /* size = 0x4 */
 
-typedef Unkstruct_80126B58 Unkstruct_8015D4E8; /* size = 0x4 */
 
 typedef struct {
     /* T18.c16: raw byte arrays unk00/unk18/unk20 (never accessed) made pads so the 80182080/8017DA08 views fold in */
@@ -2906,7 +2904,6 @@ typedef Unkstruct_801202A0 Unkstruct_8017BEBC_2; /* size = 0x10c */
 
 
 
-typedef Unkstruct_801202A0 Unkstruct_801427EC_2; /* size = 0x4 */
 
 
 
@@ -3119,7 +3116,6 @@ typedef struct {
 typedef Unkstruct_801202A0 Unkstruct_80182C98; /* size = 0x104 */
 
 
-typedef Unkstruct_80126B58 Unkstruct_801727D0_2; /* size = 0x218 */
 
 
 
@@ -3129,7 +3125,6 @@ typedef Ent_8017D6EC Unkstruct_80181D38; /* size = 0x24 */
 
 typedef Ent_8017D6EC Unkstruct_80181914; /* size = 0x24 */
 
-typedef Unkstruct_80126B58 Unkstruct_801727D0_3; /* size = 0x218 */
 
 typedef Unkstruct_800B5BD8 Unkstruct_8017C004_3; /* size = 0x30 */
 
@@ -3352,7 +3347,6 @@ typedef struct {
 
 
 
-typedef Unkstruct_80126B58 Unkstruct_80170748; /* size = 0x218 */
 
 
 
@@ -3435,7 +3429,6 @@ typedef Unkstruct_80126B58 Unkstruct_80185D2C; /* size = 0xd0 */
 
 typedef Unkstruct_8011D030 Unkstruct_80180E74; /* size = 0x34 */
 
-typedef Unkstruct_80126B58 Unkstruct_8015D4E8_2; /* size = 0x4 */
 
 typedef struct {
     /* Unkstruct_063f5e04: P3.40 T3 band rank 1817; 9 TNC sites in 3 bodies; struct map 9 sites; restruct.py --decide-band */
@@ -3966,7 +3959,6 @@ typedef Unkstruct_8011DB30 Unkstruct_801885D0_2; /* size = 0x30 */
 
 
 
-typedef Unkstruct_80126B58 Unkstruct_80174384; /* size = 0x218 */
 
 
 
@@ -4250,17 +4242,14 @@ typedef SVECTOR Unkstruct_80184918_2; /* size = 0x8 */
 
 typedef Unkstruct_8001C9D0 Unkstruct_8015C128_6; /* size = 0x14 */
 
-typedef Unkstruct_80126948 Unkstruct_8017496C_2; /* size = 0x8 */
 
 
-typedef Unkstruct_80126B58 Unkstruct_8015CC74; /* size = 0x4 */
 
 typedef Dst Unkstruct_8017CDD8_2; /* size = 0x18 */
 
 
 
 
-typedef Unkstruct_80126B58 Unkstruct_80174384_2; /* size = 0x218 */
 
 
 
@@ -4522,7 +4511,6 @@ typedef Unkstruct_801202A0 Unkstruct_8018257C; /* size = 0x4 */
 
 typedef Unkstruct_800B5BD8 Unkstruct_8018094C_4; /* size = 0x28 */
 
-typedef Unkstruct_80126B58 Unkstruct_80171260_2; /* size = 0x218 */
 
 typedef Unkstruct_801202A0 Unkstruct_80183E3C; /* size = 0x9c */
 

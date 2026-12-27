@@ -70,7 +70,9 @@ s32 func_800D02D0(u8);                              /* extern */
 #include "../shared/ov/func_8015554C.h"
 
 #define SHARED_FN func_80155580
-#include "../shared/ov/cls_72e237ef6d29.h"
+#define SHARED_SLOT D_8018898C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #include "../shared/ov/func_801555BC.h"
@@ -240,7 +242,9 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 #include "../shared/ov/func_80157510.h"
 
 #define SHARED_FN func_80157544
-#include "../shared/ov/cls_c2631661af03.h"
+#define SHARED_SLOT D_80188E00
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 /* Canonical callee signatures (shared set; call-site casts where the byte-match
@@ -338,10 +342,11 @@ extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 
 #include "../shared/ov/func_80157D74.h"
 
-void func_80157DC4(void *a0)
-{
-    D_80188E68[((Unkstruct_80126B58 *)a0)->unk2.u](a0);
-}
+#define SHARED_FN func_80157DC4
+#define SHARED_SLOT D_80188E68
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #include "../shared/ov/func_80157E00.h"
 
@@ -358,7 +363,9 @@ void func_80157DC4(void *a0)
 #include "../shared/ov/func_80157F64.h"
 
 #define SHARED_FN func_80157FC4
-#include "../shared/ov/cls_9428ba9126a5.h"
+#define SHARED_SLOT D_80188E70
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #include "../shared/ov/func_80158000.h"
@@ -382,10 +389,11 @@ void func_80158038(void * param)
 
 #include "../shared/ov/func_801581AC.h"
 
-void func_8015824C(void *a0)
-{
-    D_80188E7C[((Unkstruct_80126B58 *)a0)->unk2.u](a0);
-}
+#define SHARED_FN func_8015824C
+#define SHARED_SLOT D_80188E7C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #include "../shared/ov/func_80158288.h"
 

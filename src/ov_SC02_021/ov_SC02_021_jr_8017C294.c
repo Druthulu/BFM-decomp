@@ -128,7 +128,9 @@ void func_8017D440(void) {
 #include "../shared/ov/func_8017D468__f3b49c43.h"
 
 #define SHARED_FN func_8017D500
-#include "../shared/ov/cls_742293f25a9b.h"
+#define SHARED_SLOT D_8018356C
+#include "../shared/ov/dispatch_unk4.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 

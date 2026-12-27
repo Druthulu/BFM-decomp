@@ -144,7 +144,9 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 
 #define SHARED_FN func_80157544
-#include "../shared/ov/cls_fe1a482e8783.h"
+#define SHARED_SLOT D_8018478C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -255,10 +257,11 @@ extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 
 
 
-void func_80157DC4(void *a0) {
-
-    D_801847F4[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80157DC4
+#define SHARED_SLOT D_801847F4
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80157E00.h"
@@ -275,10 +278,11 @@ void func_80157DC4(void *a0) {
 
 
 
-void func_80157FC4(void *a0) {
-
-    D_801847FC[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80157FC4
+#define SHARED_SLOT D_801847FC
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #include "../shared/ov/func_80158000.h"
 
@@ -309,10 +313,11 @@ void func_80158038(void * param)
 
 
 
-void func_8015824C(void *a0) {
-
-    D_80184808[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8015824C
+#define SHARED_SLOT D_80184808
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80158288.h"

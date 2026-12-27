@@ -241,10 +241,11 @@ join:
 
 
 
-void func_8015BE38(Unkstruct_80126B58 *a0) {
-
-    D_80185740[((Unkstruct_8015BE38 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8015BE38
+#define SHARED_SLOT D_80185740
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8015BE74.h"
@@ -271,10 +272,11 @@ void func_8015BE38(Unkstruct_80126B58 *a0) {
 
 
 
-void func_8015BFF4(void *a0) {
-
-    D_8018574C[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_8015BFF4
+#define SHARED_SLOT D_8018574C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 

@@ -601,7 +601,9 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 #include "../shared/ov/func_8017D650__bfb17318.h"
 
 #define SHARED_FN func_8017D6A4
-#include "../shared/ov/cls_f172ecb70628.h"
+#define SHARED_SLOT D_80182EA0
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 

@@ -632,23 +632,33 @@ extern u16 g_PlayerHp;
 extern void (*D_80181A54[])(void);
 
 #define SHARED_FN func_80131EEC
-#include "../shared/ov/cls_2dc4fc816967.h"
+#define SHARED_SLOT D_80181A54
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #define SHARED_FN func_80131F28
-#include "../shared/ov/cls_5a24af014707.h"
+#define SHARED_SLOT D_80181A9C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #define SHARED_FN func_80131F64
-#include "../shared/ov/cls_b0938d63fa65.h"
+#define SHARED_SLOT D_80181AA4
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #define SHARED_FN func_80131FA0
-#include "../shared/ov/cls_d70639ee85cf.h"
+#define SHARED_SLOT D_80181AAC
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #define SHARED_FN func_80131FDC
-#include "../shared/ov/cls_d9d8ac8c9237.h"
+#define SHARED_SLOT D_80181AB4
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 /* §37 asm-label aliases: D_80181A54 is declared in this TU as `void (*[])(void)`

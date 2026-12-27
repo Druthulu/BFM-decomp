@@ -135,7 +135,11 @@ extern s32 D_8018FA98;
 
 #include "../shared/ov/func_8013DD68__5d222fe2.h"
 
-#include "../shared/ov/func_8013E054__b97180c3.h"
+#define SHARED_FN func_8013E054
+#define SHARED_SLOT D_8018E78C
+#include "../shared/ov/return_word.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8013E064.h"

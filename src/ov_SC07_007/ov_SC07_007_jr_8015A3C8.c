@@ -265,7 +265,9 @@ void func_8015AC48(s32 arg0)
 
 
 #define SHARED_FN func_8015AD3C
-#include "../shared/ov/cls_c52d2d301d2c.h"
+#define SHARED_SLOT D_80185724
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 

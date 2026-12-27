@@ -103,7 +103,11 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 
 
 
-#include "../shared/ov/func_801727D0__e6c068bd.h"
+#define SHARED_FN func_801727D0
+#define SHARED_SLOT D_801827F8
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8017280C.h"
@@ -118,7 +122,11 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 
 
 
-#include "../shared/ov/func_801728E4__1bb116b8.h"
+#define SHARED_FN func_801728E4
+#define SHARED_SLOT D_80182804
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80172920.h"
@@ -133,7 +141,11 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 
 
 
-#include "../shared/ov/func_801729F0__d1ed493e.h"
+#define SHARED_FN func_801729F0
+#define SHARED_SLOT D_80182810
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80172A2C.h"
@@ -151,7 +163,9 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 
 
 #define SHARED_FN func_80172B44
-#include "../shared/ov/cls_f8abca15c4c4.h"
+#define SHARED_SLOT D_80182820
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -166,7 +180,9 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 #include "../shared/ov/func_80172C50.h"
 
 #define SHARED_FN func_80172CA0
-#include "../shared/ov/cls_373b8781f9c7.h"
+#define SHARED_SLOT D_8018282C
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -182,7 +198,11 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 
 
 
-#include "../shared/ov/func_80172DAC__7e92097c.h"
+#define SHARED_FN func_80172DAC
+#define SHARED_SLOT D_80182838
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80172DE8.h"
@@ -212,7 +232,9 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 
 
 #define SHARED_FN func_80173078
-#include "../shared/ov/cls_221a5d0bfacd.h"
+#define SHARED_SLOT D_80182844
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -229,7 +251,9 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 
 
 #define SHARED_FN func_8017319C
-#include "../shared/ov/cls_5f6bd7e5d67e.h"
+#define SHARED_SLOT D_80182850
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #include "../shared/ov/func_801731D8.h"

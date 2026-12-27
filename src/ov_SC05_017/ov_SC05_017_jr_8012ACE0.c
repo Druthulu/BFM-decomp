@@ -632,24 +632,34 @@ extern u16 g_PlayerHp;
 
 extern void (*D_8018D700[])(void);
 
-void func_80131EEC(void *a0) {
-    D_8018D700[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80131EEC
+#define SHARED_SLOT D_8018D700
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-void func_80131F28(void *a0) {
-    D_8018D748[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80131F28
+#define SHARED_SLOT D_8018D748
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-void func_80131F64(void *a0) {
-    D_8018D750[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80131F64
+#define SHARED_SLOT D_8018D750
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_80131FA0
-#include "../shared/ov/cls_5eb7fe2e0bfe.h"
+#define SHARED_SLOT D_8018D758
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #define SHARED_FN func_80131FDC
-#include "../shared/ov/cls_7e9ed81cd1d8.h"
+#define SHARED_SLOT D_8018D760
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 /* §37 asm-label aliases: D_8018D700 is declared in this TU as `void (*[])(void)`

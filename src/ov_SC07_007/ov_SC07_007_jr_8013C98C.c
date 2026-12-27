@@ -748,26 +748,14 @@ void func_8013DD68() {
     return;
 }
 
-// @class: structural-family
-// @unstuck(P36): none — MATCH (187 ins). Banked-twin remap of the jr_8013C98C func_8013DD68 family
-// (exemplar src/ov_SC07_009). Levers carried verbatim: struct-assign DRAWENV copy via
-// DrawEnv_8013DD68; pbase local so IDVAL stays the $s2-relative guess_g_DoubleBufferIndex (0xA3D2 off
-// guess_g_RenderWork — no %hi reloc of its own); two-biv SPRT loop with q anchored one-above so gcc
-// re-anchors (no bare-deref); P_TAG_8013DD68 addPrim; single p coalesces puVar7->puVar15;
-// pins uVar2=$v1, iVar14=$a3, c5=$t3; Buf_8013DD68 0x68 -> frame 0xA0.
-// Per-location symbols re-read off THIS .s: D_801C65BC/EC/F0/F4 + D_801838D4 (array form,
-// second SetDrawEnv arg is an addiu %lo, not a load).
-// Typedefs are #ifndef BFM_ENGINE_TYPES_H guarded: the destination TU gets them from
-// engine_core.h -> engine_types.h, while match_one's standalone (common.h only) needs them
-// inline. That guard is what the previous cc1-fail attempt was missing.
 
 
 
-
-s32 func_8013E054(void) {
-
-    return D_801C65D4;
-}
+#define SHARED_FN func_8013E054
+#define SHARED_SLOT D_801C65D4
+#include "../shared/ov/return_word.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8013E064.h"

@@ -632,25 +632,35 @@ extern u16 g_PlayerHp;
 #include "../shared/multi/cls_767854057419.h"
 #undef SHARED_FN
 
-void func_80131EEC(void *a0) {
-    D_8017F130[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80131EEC
+#define SHARED_SLOT D_8017F130
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-void func_80131F28(void *a0) {
-    D_8017F178[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80131F28
+#define SHARED_SLOT D_8017F178
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-void func_80131F64(void *a0) {
-    D_8017F180[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80131F64
+#define SHARED_SLOT D_8017F180
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-void func_80131FA0(void *a0) {
-    D_8017F188[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80131FA0
+#define SHARED_SLOT D_8017F188
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-void func_80131FDC(void *a0) {
-    D_8017F190[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+#define SHARED_FN func_80131FDC
+#define SHARED_SLOT D_8017F190
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_80132018(void *a0)
 {

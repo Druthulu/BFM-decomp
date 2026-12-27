@@ -271,7 +271,9 @@ extern OtPair_800A651C D_800A651C[];
 
 
 #define SHARED_FN func_8017D508
-#include "../shared/ov/cls_ffd29a8c26ea.h"
+#define SHARED_SLOT D_80181A78
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 void func_8017D544(void *a0) {
@@ -279,7 +281,9 @@ void func_8017D544(void *a0) {
 }
 
 #define SHARED_FN func_8017D580
-#include "../shared/ov/cls_d8302c0edf7d.h"
+#define SHARED_SLOT D_80181A88
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 void func_8017D5BC(void *a0) {

@@ -34,6 +34,16 @@ unledgered copy is a violation, and a row nothing needs any more (its class is g
 per overlay), conflicts, groups, summary. Terms: the docstring. `h_norm` is no substitute: it keeps an indexed access (`lui at` / `addu at` /
 `lw lo(at)`) unmasked and misses more than half of the twins.
 
+### Slot body or engData_ body (T40.c6)
+- Slot body (`dispatch_unk2.h`: SHARED_FN + SHARED_SLOT, both #defined at the site): the text serves functions at MORE than one address, as a byte-identical
+  class that runs across addresses does. Short bodies: table dispatchers, getters. The site says today's symbol; no rename needed first.
+- engData_ body (`func_<ADDR>.h`): one engine function at one address in every overlay. Its data gets one shared name, the site is one #include.
+- Never give a cross-address class an engData_ body for some members: the rest keeps a second source and the share gate fails.
+- A name below the overlays (main, resident) is the same address at every site: written out in the body, no slot.
+Landing: DIR/slots.tsv (body, file, line, symbols) + DIR/<body>.h + decls.tsv with the file in column 3 (prototypes `<ret> F(<entity> *)`, tables
+`void (*D_x[])(void)`), picks.tsv (may be empty). `share_twins.py --joint DIR`, then `--land DIR --label L`, steps 5 and 6 below. A body that exists
+takes more sites: name it again in slots.tsv; its group `S_<body>` keeps the members it has.
+
 ### Landing twins: the names first, then the bodies (T40.c3)
 An overlay names its own address for a shared object `engData_<8 hex>` (hex = the address in ov_SC01_000) in `config/symbols.<overlay>.txt` and
 `src/<ov>/<ov>.h`. It is a placeholder: tools read an overlay's address from its symbol file (`lint_symbol_refs.engine_data`), no names.tsv row.
@@ -52,9 +62,8 @@ DIR holds `picks.tsv`, `decls.tsv`, `edits.tsv` and the texts (share_twins docst
 Traps:
 - Cut a batch by objects, not functions: once an object is renamed, every private copy that uses it reads the same in all overlays, and
   `share_census --check --strict-text` fails until those families land too. 17 objects of 8 pilot functions pulled in 14 more functions.
-- `rename_sym --bulk` refuses a `cls_*.h` body whose includers mean different objects by one `D_` name (2,970 bodies, 148 objects, one core
-  function each: table dispatchers of 3 lines). Cure: `--inline` for those functions; the landing then empties the bodies. 350 bodies also serve
-  functions that are not core: they stay, with their `D_` name.
+- `rename_sym --bulk` refuses a shared body whose includers mean different objects by one `D_` name. T40.c6 made slot bodies of those `cls_*.h`; for a new one do
+  the same (`--inline`, c4's cure, writes the copies out again and splits classes).
 - A `cls_` class that loses only some members to a landing fails `share_census --check --scope all`: its bytes then have a source without all sites
   (T40.c5 pilot of 5 families: 98 classes, 130 sites left; batch 1: 1,493 classes, 1,903 sites). A class whose members all land passes, also over several families. Land the groups
   with 0 in `cls_includes` (batches.tsv) by themselves: 146 families of batch 1 did, with no split class.

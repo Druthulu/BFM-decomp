@@ -530,7 +530,9 @@ void func_8017E8B0(void *a0) {
 }
 
 #define SHARED_FN func_8017E9EC
-#include "../shared/ov/cls_eac320413de7.h"
+#define SHARED_SLOT D_80189308
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -702,7 +704,9 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 #undef SHARED_FN
 
 #define SHARED_FN func_8017F1C4
-#include "../shared/ov/cls_163c4c31a637.h"
+#define SHARED_SLOT D_8018932C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #define SHARED_FN func_8017F200
@@ -747,7 +751,9 @@ void func_8017F304(s32 arg0)
 }
 
 #define SHARED_FN func_8017F3A4
-#include "../shared/ov/cls_294dfcc0c06b.h"
+#define SHARED_SLOT D_801893E8
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -831,7 +837,9 @@ void func_8017F500(s32 a0) {
 #undef SHARED_FN
 
 #define SHARED_FN func_8017F5BC
-#include "../shared/ov/cls_0dd0b24b66b2.h"
+#define SHARED_SLOT D_80189438
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 /* 0x24-stride record at D_801CB920 (4 entries; asm/ov_SC04_018/data/tail18.data.s) */
@@ -1042,7 +1050,9 @@ void func_8017F914(void *arg0) {
 #undef SHARED_FN
 
 #define SHARED_FN func_8017FAE8
-#include "../shared/ov/cls_3ad8bce3a064.h"
+#define SHARED_SLOT D_8018962C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -1661,7 +1671,9 @@ void func_80180F1C(void *a0) {
 }
 
 #define SHARED_FN func_80181054
-#include "../shared/ov/cls_7c7c0fc6e501.h"
+#define SHARED_SLOT D_8018990C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 void func_80181090(s32 param_1) {

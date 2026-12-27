@@ -95,7 +95,9 @@ void func_8017FAA8(s32 param_1) {
 }
 
 #define SHARED_FN func_8017FE4C
-#include "../shared/ov/cls_b93a3de3a9df.h"
+#define SHARED_SLOT D_801850F8
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 void func_8017FE88(s32 arg0)

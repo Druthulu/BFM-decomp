@@ -543,9 +543,11 @@ void func_8017BD50(int param_1)
     }
 }
 
-void func_8017BE60(void *a0) {
-    D_80181C24[((Unkstruct_80126948 *)a0)->unk4]();
-}
+#define SHARED_FN func_8017BE60
+#define SHARED_SLOT D_80181C24
+#include "../shared/ov/dispatch_unk4.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017BE9C
@@ -631,7 +633,9 @@ void func_8017BEF8(s32 param_1) {
 #include "../shared/ov/func_8017C0BC.h"
 
 #define SHARED_FN func_8017C150
-#include "../shared/ov/cls_0c534590deb5.h"
+#define SHARED_SLOT D_80181C50
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -740,9 +744,11 @@ void func_8017D440(void) {
 
 #include "../shared/ov/func_8017D468__f3b49c43.h"
 
-void func_8017D500(void *a0) {
-    D_80181CE8[((Unkstruct_80126948 *)a0)->unk4]();
-}
+#define SHARED_FN func_8017D500
+#define SHARED_SLOT D_80181CE8
+#include "../shared/ov/dispatch_unk4.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 
@@ -801,7 +807,9 @@ void func_8017D5C8(s32 param_1, s16 *param_2) {
 }
 
 #define SHARED_FN func_8017D7A4
-#include "../shared/ov/cls_1262d535192f.h"
+#define SHARED_SLOT D_80181D80
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 void func_8017D7E0(s32 param_1) {
@@ -859,7 +867,9 @@ void func_8017D878(s32 a0) {
 }
 
 #define SHARED_FN func_8017D988
-#include "../shared/ov/cls_87561f3aab8f.h"
+#define SHARED_SLOT D_80181D88
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #define SHARED_FN func_8017D9C4
@@ -871,7 +881,9 @@ void func_8017D878(s32 a0) {
 #undef SHARED_FN
 
 #define SHARED_FN func_8017DB0C
-#include "../shared/ov/cls_45a52c2e8292.h"
+#define SHARED_SLOT D_80181D94
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -977,7 +989,9 @@ void func_8017DC24(s32 arg0)
 }
 
 #define SHARED_FN func_8017DE44
-#include "../shared/ov/cls_1c98d85fa3d1.h"
+#define SHARED_SLOT D_80181DB4
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 void func_8017DE80(void *a0)

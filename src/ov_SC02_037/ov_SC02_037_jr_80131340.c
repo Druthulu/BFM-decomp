@@ -122,40 +122,46 @@ extern void *memcpy(void *, const void *, u32);
 
 
 
-void func_80131EEC(void *a0) {
-
-    extern void (*D_80184134[])(void);
-    D_80184134[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
-
-
-
-
-void func_80131F28(void *a0) {
-
-    D_8018417C[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
-
-
-
-
-#define SHARED_FN func_80131F64
-#include "../shared/ov/cls_ad502ba1f512.h"
+#define SHARED_FN func_80131EEC
+#define SHARED_SLOT D_80184134
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
 
 
-void func_80131FA0(void *a0) {
+#define SHARED_FN func_80131F28
+#define SHARED_SLOT D_8018417C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-    D_8018418C[((Unkstruct_80126B58 *)a0)->unk2.u]();
-}
+
+
+
+#define SHARED_FN func_80131F64
+#define SHARED_SLOT D_80184184
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
+
+
+
+
+#define SHARED_FN func_80131FA0
+#define SHARED_SLOT D_8018418C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 
 
 #define SHARED_FN func_80131FDC
-#include "../shared/ov/cls_3379f2862070.h"
+#define SHARED_SLOT D_80184194
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 /* §37 asm-label aliases: D_80184134 is declared in this TU as `void (*[])(void)`

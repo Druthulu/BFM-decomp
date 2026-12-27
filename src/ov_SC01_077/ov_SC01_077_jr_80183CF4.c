@@ -510,7 +510,9 @@ s32 func_801848CC(s16 *a0) {
 }
 
 #define SHARED_FN func_80184908
-#include "../shared/ov/cls_ebcb7c664923.h"
+#define SHARED_SLOT D_8018B000
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 // @class: plumbing

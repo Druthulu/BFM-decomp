@@ -634,23 +634,33 @@ extern s32 func_8012CC64(s32 a0, s32 a1);
 extern void (*D_80184E48[])(void);
 
 #define SHARED_FN func_80131EEC
-#include "../shared/ov/cls_1975d6ca4e8d.h"
+#define SHARED_SLOT D_80184E48
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #define SHARED_FN func_80131F28
-#include "../shared/ov/cls_55b9d7aa63cb.h"
+#define SHARED_SLOT D_80184E90
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #define SHARED_FN func_80131F64
-#include "../shared/ov/cls_2e7ca43d187a.h"
+#define SHARED_SLOT D_80184E98
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #define SHARED_FN func_80131FA0
-#include "../shared/ov/cls_c9456aadda07.h"
+#define SHARED_SLOT D_80184EA0
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #define SHARED_FN func_80131FDC
-#include "../shared/ov/cls_2ffc024ffec6.h"
+#define SHARED_SLOT D_80184EA8
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 /* §37 asm-label aliases: D_80184E48 is declared in this TU as `void (*[])(void)`

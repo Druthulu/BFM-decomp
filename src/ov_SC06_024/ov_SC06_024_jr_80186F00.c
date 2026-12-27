@@ -1611,7 +1611,9 @@ s32 func_801899B8(s32 a0, s32 a1, s32 a2)
 }
 
 #define SHARED_FN func_80189A20
-#include "../shared/ov/cls_9df4729513ee.h"
+#define SHARED_SLOT D_801BC61C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 void func_80189A5C(s32 param_1) {

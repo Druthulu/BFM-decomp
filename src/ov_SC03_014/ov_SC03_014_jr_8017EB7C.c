@@ -1044,7 +1044,9 @@ void func_80180AC4(void) {
 #undef SHARED_FN
 
 #define SHARED_FN func_80180DFC
-#include "../shared/ov/cls_bb67a67dfa14.h"
+#define SHARED_SLOT D_8018F5B0
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -2015,7 +2017,9 @@ void func_801827CC(void *a0)
 #include "../shared/ov/func_801828A0__1dce6de4.h"
 
 #define SHARED_FN func_801828F4
-#include "../shared/ov/cls_f246a026cf1a.h"
+#define SHARED_SLOT D_8018F750
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 

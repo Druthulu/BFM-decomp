@@ -149,9 +149,11 @@ void func_801719A4(Unkstruct_80126B58 *a0, int a1);
 
 #include "../shared/ov/func_80172780.h"
 
-s32 func_801727D0(void *a0) {
-    return D_8018A09C[((Unkstruct_801727D0_3 *)a0)->unk214.u](a0);
-}
+#define SHARED_FN func_801727D0
+#define SHARED_SLOT D_8018A09C
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017280C.h"
 
@@ -163,9 +165,11 @@ s32 func_801727D0(void *a0) {
 
 #include "../shared/ov/func_80172894.h"
 
-s32 func_801728E4(void *a0) {
-    return D_8018A0A8[((Unkstruct_801727D0_3 *)a0)->unk214.u](a0);
-}
+#define SHARED_FN func_801728E4
+#define SHARED_SLOT D_8018A0A8
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #include "../shared/ov/func_80172920.h"
 
@@ -177,9 +181,11 @@ s32 func_801728E4(void *a0) {
 
 #include "../shared/ov/func_801729B0.h"
 
-s32 func_801729F0(void *a0) {
-    return D_8018A0B4[((Unkstruct_801727D0_3 *)a0)->unk214.u](a0);
-}
+#define SHARED_FN func_801729F0
+#define SHARED_SLOT D_8018A0B4
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected (simple STUB: save arg across call, two halfword stores, 3 calls)
@@ -196,9 +202,11 @@ s32 func_801729F0(void *a0) {
 
 #include "../shared/ov/func_80172B14.h"
 
-s32 func_80172B44(void *a0) {
-    return D_8018A0C4[((Unkstruct_801727D0_3 *)a0)->unk214.u](a0);
-}
+#define SHARED_FN func_80172B44
+#define SHARED_SLOT D_8018A0C4
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #include "../shared/ov/func_80172B80.h"
 
@@ -210,9 +218,11 @@ s32 func_80172B44(void *a0) {
 
 #include "../shared/ov/func_80172C50.h"
 
-s32 func_80172CA0(void *a0) {
-    return D_8018A0D0[((Unkstruct_801727D0_3 *)a0)->unk214.u](a0);
-}
+#define SHARED_FN func_80172CA0
+#define SHARED_SLOT D_8018A0D0
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #include "../shared/ov/func_80172CDC.h"
 
@@ -224,9 +234,11 @@ s32 func_80172CA0(void *a0) {
 
 #include "../shared/ov/func_80172D68.h"
 
-s32 func_80172DAC(void *a0) {
-    return D_8018A0DC[((Unkstruct_801727D0_3 *)a0)->unk214.u](a0);
-}
+#define SHARED_FN func_80172DAC
+#define SHARED_SLOT D_8018A0DC
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #include "../shared/ov/func_80172DE8.h"
 
@@ -252,9 +264,11 @@ s32 func_80172DAC(void *a0) {
 
 #include "../shared/ov/func_8017303C.h"
 
-s32 func_80173078(void *a0) {
-    return D_8018A0E8[((Unkstruct_801727D0_3 *)a0)->unk214.u](a0);
-}
+#define SHARED_FN func_80173078
+#define SHARED_SLOT D_8018A0E8
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected (STUB: 4 sequential calls, param saved in $s0)
@@ -269,9 +283,11 @@ s32 func_80173078(void *a0) {
 
 #include "../shared/ov/func_80173174.h"
 
-s32 func_8017319C(void *a0) {
-    return D_8018A0F4[((Unkstruct_801727D0_3 *)a0)->unk214.u](a0);
-}
+#define SHARED_FN func_8017319C
+#define SHARED_SLOT D_8018A0F4
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #include "../shared/ov/func_801731D8.h"
 

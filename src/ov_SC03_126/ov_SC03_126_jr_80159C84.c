@@ -19,7 +19,9 @@
 #include "../shared/ov/func_8015A230.h"
 
 #define SHARED_FN func_8015A264
-#include "../shared/ov/cls_6491ab4fdde8.h"
+#define SHARED_SLOT D_80181A64
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #include "../shared/ov/func_8015A2A0.h"

@@ -367,10 +367,11 @@ mask:
 
 #include "../shared/ov/func_80159B3C.h"
 
-void func_80159B70(Unkstruct_80126B58 *a0)
-{
-    D_80189300[a0->unk2.u](a0);
-}
+#define SHARED_FN func_80159B70
+#define SHARED_SLOT D_80189300
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #include "../shared/ov/func_80159BAC.h"
 

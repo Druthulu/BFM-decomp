@@ -999,7 +999,9 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 #undef SHARED_FN
 
 #define SHARED_FN func_8017DF0C
-#include "../shared/ov/cls_3376612f0ee4.h"
+#define SHARED_SLOT D_8018BFE8
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #define SHARED_FN func_8017DF48
@@ -1141,7 +1143,9 @@ void func_8017E22C(Unkstruct_8011D030 *param_1)
 }
 
 #define SHARED_FN func_8017E538
-#include "../shared/ov/cls_c7f8195105aa.h"
+#define SHARED_SLOT D_8018BFFC
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #define SHARED_FN func_8017E574
@@ -1181,7 +1185,9 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 #include "../shared/ov/func_8017E784__03254837.h"
 
 #define SHARED_FN func_8017E7D8
-#include "../shared/ov/cls_50139c94f019.h"
+#define SHARED_SLOT D_8018C010
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 

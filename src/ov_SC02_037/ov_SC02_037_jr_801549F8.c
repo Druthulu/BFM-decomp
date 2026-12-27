@@ -100,7 +100,9 @@ s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3);
 
 
 #define SHARED_FN func_80155580
-#include "../shared/ov/cls_a81157920251.h"
+#define SHARED_SLOT D_80185A7C
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 

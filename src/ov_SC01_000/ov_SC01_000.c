@@ -14,9 +14,11 @@
 
 #include "../shared/ov/func_801281F8.h"
 
-    s32 func_80128218(void) {
-        return *(s32 *)&D_801A3234;
-    }
+#define SHARED_FN func_80128218
+#define SHARED_SLOT D_801A3234
+#include "../shared/ov/return_word.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80128228.h"

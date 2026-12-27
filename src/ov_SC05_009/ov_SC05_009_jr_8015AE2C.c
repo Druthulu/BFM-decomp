@@ -146,7 +146,9 @@ extern s32 guess_TestGameFlag(s32 a0);
 
 
 #define SHARED_FN func_8015BE38
-#include "../shared/ov/cls_864dc65c4200.h"
+#define SHARED_SLOT D_801812D4
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -166,7 +168,11 @@ extern s32 guess_TestGameFlag(s32 a0);
 
 #include "../shared/ov/func_8015BFB0.h"
 
-#include "../shared/ov/func_8015BFF4__6c024429.h"
+#define SHARED_FN func_8015BFF4
+#define SHARED_SLOT D_801812E0
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 

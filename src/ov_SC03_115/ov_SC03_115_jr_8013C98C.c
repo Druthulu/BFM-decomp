@@ -747,7 +747,9 @@ void func_8013DD68() {
 }
 
 #define SHARED_FN func_8013E054
-#include "../shared/ov/cls_b85409447362.h"
+#define SHARED_SLOT D_80193DA4
+#include "../shared/ov/return_word.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 

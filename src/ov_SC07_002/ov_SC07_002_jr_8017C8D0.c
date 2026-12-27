@@ -2346,7 +2346,9 @@ void func_80181CF0(void *a0)
 }
 
 #define SHARED_FN func_80181E9C
-#include "../shared/ov/cls_25e5e01a3229.h"
+#define SHARED_SLOT D_8018A428
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 void func_80181ED8(s32 a0) {
@@ -2608,7 +2610,9 @@ void func_8018267C(void *a0)
 }
 
 #define SHARED_FN func_801827DC
-#include "../shared/ov/cls_47c5baf4c631.h"
+#define SHARED_SLOT D_8018A484
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -3261,7 +3265,9 @@ kill:
 }
 
 #define SHARED_FN func_80183A34
-#include "../shared/ov/cls_92f0584f0645.h"
+#define SHARED_SLOT D_8018A528
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 void func_80183A70(void *a0) {
@@ -3457,7 +3463,9 @@ void func_80184410(s32 arg0)
 }
 
 #define SHARED_FN func_80184470
-#include "../shared/ov/cls_de01b18bfc6c.h"
+#define SHARED_SLOT D_8018A544
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #define SHARED_FN func_801844AC

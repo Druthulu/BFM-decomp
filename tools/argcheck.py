@@ -126,7 +126,7 @@ def definitions():
     return out
 
 
-SHARED_BIND = re.compile(r'^#define SHARED_FN (\w+)\s*\n#include "([^"]+)"', re.M)
+SHARED_BIND = re.compile(r'^#define SHARED_FN (\w+)\s*\n(?:#define SHARED_SLOT\w* .*\n)*#include "([^"]+)"', re.M)   # slots: T40.c6
 FN_ASM_ALIAS = re.compile(r"\b(" + NAME + r")\s*\([^;{)]*\)\s*__asm__\s*\(\s*\"(\w+)\"\s*\)\s*;")   # = type_census's (b70efb06e0)
 
 

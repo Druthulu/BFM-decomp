@@ -103,11 +103,11 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 
 
 
-/* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_SC06_025 objdump */
-s32 func_801727D0(void *a0) {
-
-    D_80188214[((Unkstruct_80126B58 *)a0)->unk214.u]();
-}
+#define SHARED_FN func_801727D0
+#define SHARED_SLOT D_80188214
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8017280C.h"
@@ -122,11 +122,11 @@ s32 func_801727D0(void *a0) {
 
 
 
-/* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_SC06_025 objdump */
-s32 func_801728E4(void *a0) {
-
-    D_80188220[((Unkstruct_80126B58 *)a0)->unk214.u]();
-}
+#define SHARED_FN func_801728E4
+#define SHARED_SLOT D_80188220
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80172920.h"
@@ -141,11 +141,11 @@ s32 func_801728E4(void *a0) {
 
 
 
-/* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_SC06_025 objdump */
-s32 func_801729F0(void *a0) {
-
-    D_8018822C[((Unkstruct_80126B58 *)a0)->unk214.u]();
-}
+#define SHARED_FN func_801729F0
+#define SHARED_SLOT D_8018822C
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_80172A2C.h"
@@ -163,7 +163,9 @@ s32 func_801729F0(void *a0) {
 
 
 #define SHARED_FN func_80172B44
-#include "../shared/ov/cls_eeed16c7c98e.h"
+#define SHARED_SLOT D_8018823C
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -178,7 +180,9 @@ s32 func_801729F0(void *a0) {
 #include "../shared/ov/func_80172C50.h"
 
 #define SHARED_FN func_80172CA0
-#include "../shared/ov/cls_38cfd8843fc1.h"
+#define SHARED_SLOT D_80188248
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -195,7 +199,9 @@ s32 func_801729F0(void *a0) {
 
 
 #define SHARED_FN func_80172DAC
-#include "../shared/ov/cls_a206b5f2c198.h"
+#define SHARED_SLOT D_80188254
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -225,11 +231,11 @@ s32 func_801729F0(void *a0) {
 
 
 
-/* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_SC06_025 objdump */
-s32 func_80173078(void *a0) {
-
-    D_80188260[((Unkstruct_80126B58 *)a0)->unk214.u]();
-}
+#define SHARED_FN func_80173078
+#define SHARED_SLOT D_80188260
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_801730B4.h"
@@ -244,11 +250,11 @@ s32 func_80173078(void *a0) {
 
 
 
-/* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_SC06_025 objdump */
-s32 func_8017319C(void *a0) {
-
-    D_8018826C[((Unkstruct_80126B58 *)a0)->unk214.u]();
-}
+#define SHARED_FN func_8017319C
+#define SHARED_SLOT D_8018826C
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #include "../shared/ov/func_801731D8.h"
 

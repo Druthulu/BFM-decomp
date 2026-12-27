@@ -179,7 +179,9 @@ after_b4c:
 #include "../shared/ov/func_8015A230.h"
 
 #define SHARED_FN func_8015A264
-#include "../shared/ov/cls_5c4258b9dfc9.h"
+#define SHARED_SLOT D_801813B8
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 #include "../shared/ov/func_8015A2A0.h"

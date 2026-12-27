@@ -448,7 +448,9 @@ void func_8017E4E4(s32 arg0)
 }
 
 #define SHARED_FN func_8017E524
-#include "../shared/ov/cls_5b6363ea4d63.h"
+#define SHARED_SLOT D_8018A48C
+#include "../shared/ov/dispatch_unk214.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
     void func_8017E560(u8 *a0) {

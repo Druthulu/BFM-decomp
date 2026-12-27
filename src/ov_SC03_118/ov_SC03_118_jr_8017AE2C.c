@@ -548,7 +548,9 @@ void func_8017BD50(int param_1)
 }
 
 #define SHARED_FN func_8017BE60
-#include "../shared/ov/cls_fc4dbc13a093.h"
+#define SHARED_SLOT D_8018D348
+#include "../shared/ov/dispatch_unk4.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -619,7 +621,9 @@ void func_8017C03C(void *a0) {
 #undef SHARED_FN
 
 #define SHARED_FN func_8017C0C8
-#include "../shared/ov/cls_3672a743c7cc.h"
+#define SHARED_SLOT D_8018D420
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
@@ -756,7 +760,9 @@ void func_8017C290(int a, s16 *b, SVECTOR_8017E72C *c, SVECTOR_8017E72C *d,
 #undef SHARED_FN
 
 #define SHARED_FN func_8017C664
-#include "../shared/ov/cls_31653312224a.h"
+#define SHARED_SLOT D_8018D460
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 /* MATCH (match_one, 93/93). ov_SC03_014_jr_8017AE2C, family reach x7 (zero-crack exemplar; see
@@ -2362,7 +2368,9 @@ void func_8017F2E0(int a0) {
 }
 
 #define SHARED_FN func_8017F344
-#include "../shared/ov/cls_4bf603193c38.h"
+#define SHARED_SLOT D_8018DA1C
+#include "../shared/ov/dispatch_unk216.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 void func_8017F380(s32 a0) {

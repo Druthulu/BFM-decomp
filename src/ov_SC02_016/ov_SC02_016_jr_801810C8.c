@@ -825,7 +825,9 @@ done:
 }
 
 #define SHARED_FN func_801824F0
-#include "../shared/ov/cls_7445a6f276f7.h"
+#define SHARED_SLOT D_801886F0
+#include "../shared/ov/dispatch_unk2.h"
+#undef SHARED_SLOT
 #undef SHARED_FN
 
 
