@@ -4208,7 +4208,6 @@ typedef Unkstruct_801202A0 Unkstruct_8017FA00_2; /* size = 0x68 */
 
 typedef Unkstruct_8001C9D0 Unkstruct_8017ED60_2; /* size = 0x54 */
 
-typedef Unkstruct_80126948 Unkstruct_8017D04C_2; /* size = 0x18 */
 
 typedef Unkstruct_8001C9D0 Unkstruct_8017EF54_2; /* size = 0x54 */
 

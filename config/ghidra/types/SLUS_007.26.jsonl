@@ -148,7 +148,6 @@
 {"k":"type","kind":"typedef","path":"/bfm/Blk8L_SC06_027_8017D104","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/Blk8U","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/Blk8_80126940_8017D044","base":"/bfm/SVECTOR"}
-{"k":"type","kind":"typedef","path":"/bfm/Blk8_80126940_8017D04C","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/Blk8_80126940_8017D130","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/Blk8_80126940_8017D168","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/Blk8_80126940_8017D1AC","base":"/bfm/SVECTOR"}
@@ -2935,7 +2934,6 @@
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017CDD8_2","base":"/bfm/Dst"}
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017CE7C_3","base":"/bfm/Dst"}
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017CEBC","base":"/bfm/Dst"}
-{"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017D04C_2","base":"/bfm/Unkstruct_80126948"}
 {"k":"type","kind":"struct","path":"/bfm/Unkstruct_8017D0D0_2","size":16,"packed":false,"fields":[{"off":0,"len":1,"name":"pad0","type":"/bfm/u8[1]","comment":null},{"off":1,"len":1,"name":"unk1","type":"/bfm/u8","comment":null},{"off":2,"len":2,"name":"unk2","type":"/bfm/u16","comment":null},{"off":4,"len":4,"name":"unk4","type":"/void *","comment":"T20.c15: static data pointer of the kind-296 block"},{"off":8,"len":4,"name":"unk8","type":"/void *","comment":"sequence (func_8017CAB4.h:19; T22.c60)"},{"off":12,"len":4,"name":"unkC","type":"/bfm/s32","comment":"func_8017CB68.h:12"}]}
 {"k":"type","kind":"struct","path":"/bfm/Unkstruct_8017D2A4","size":2,"packed":false,"fields":[{"off":0,"len":2,"name":"h","type":"/bfm/s16","comment":null}]}
 {"k":"type","kind":"struct","path":"/bfm/Unkstruct_8017D598_3","size":8,"packed":false,"fields":[{"off":0,"len":2,"name":"unk0","type":"/bfm/s16","comment":null},{"off":2,"len":2,"name":"unk2","type":"/bfm/s16","comment":null},{"off":4,"len":2,"name":"unk4","type":"/bfm/s16","comment":"scale limits, then the wait (cls_ac421feceed8; T22.c89)"},{"off":6,"len":2,"name":"unk6","type":"/bfm/u16","comment":"turn step (cls_71b73fe196bb)"}]}

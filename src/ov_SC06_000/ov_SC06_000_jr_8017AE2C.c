@@ -229,13 +229,11 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 
 #include "../shared/ov/func_8017BF20.h"
 
-void func_8017BF58(void *a0) {
-    if (((s32 (*)(void *))func_801827F4)(a0) == 0) {
-        return;
-    }
-    func_80171A1C(a0);
-    func_80174650(a0);
-}
+#define SHARED_FN func_8017BF58
+#define SHARED_SLOT func_801827F4
+#include "../shared/ov/when_slot_func_80171A1C.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017BF98
@@ -253,13 +251,11 @@ void func_8017BF58(void *a0) {
 
 #include "../shared/ov/func_8017C004__c05880f4.h"
 
-void func_8017C03C(void *a0) {
-    if (((s32 (*)(void *))func_801827C0)(a0) == 0) {
-        return;
-    }
-    func_80171A1C(a0);
-    func_80174650(a0);
-}
+#define SHARED_FN func_8017C03C
+#define SHARED_SLOT func_801827C0
+#include "../shared/ov/when_slot_func_80171A1C.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017C07C

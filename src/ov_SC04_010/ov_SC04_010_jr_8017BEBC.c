@@ -78,12 +78,11 @@ void func_8017CD9C(void)
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-s32 func_8017CEEC(s32 a0) {
-    func_8017D08C();
-    ((Unkstruct_8017CB30 *)a0)->unk28 = 10;
-    ((Unkstruct_8017CB30 *)a0)->unk15 += 1;
-    return 0;
-}
+#define SHARED_FN func_8017CEEC
+#define SHARED_SLOT func_8017D08C
+#include "../shared/ov/call_then_next_unk15_unk28_10.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_8017CF2C
 #include "../shared/multi/cls_b4142e5af3b1.h"

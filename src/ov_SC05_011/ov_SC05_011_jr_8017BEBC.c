@@ -102,32 +102,22 @@ extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.ts
 
 
 
-/* 8 bytes, align 2 -> lwl/lwr/swl/swr copy (cookbook §48-C2) */
-
-void func_8017D04C(s32 a0) {
-
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017D04C guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
-    Blk8_80126940_8017D04C sp10;
-    u8 t;
-
-    if (guess_GetPadPressed(&guess_g_PlayerActor) & 3) {
-        t = (((Unkstruct_80126948 *)a0)->unk5 + 1) & 1;
-        ((Unkstruct_80126948 *)a0)->unk5 = t;
-        ((Unkstruct_80126948 *)a0)->unk14.v0.unk14 = D_8018177C[t];
-    }
-    sp10 = guess_g_CameraFollowPos;
-    func_8017D0EC(a0, &sp10.vx);
-}
+#define SHARED_FN func_8017D04C
+#define SHARED_SLOT D_8018177C
+#define SHARED_SLOT_B func_8017D0EC
+#include "../shared/ov/camera_pair_unk5_follow.h"
+#undef SHARED_SLOT_B
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
-void func_8017D0EC(s32 param_1, s16 *param_2) {
-    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk40 = -0x341;
-    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk44 = -0x612;
-    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk4C = -0x26b;
-    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk3C = 0;
-    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk48 = 0;
-    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk50 = -0x171;
+void func_8017D0EC(Unkstruct_80126948 *a0, s16 *pos) {
+    a0->unk3C.w.unk40 = -0x341;
+    a0->unk3C.w.unk44 = -0x612;
+    a0->unk3C.w.unk4C = -0x26b;
+    a0->unk3C.w.unk3C = 0;
+    a0->unk3C.w.unk48 = 0;
+    a0->unk3C.w.unk50 = -0x171;
 }
 
 void func_8017D118(void)
