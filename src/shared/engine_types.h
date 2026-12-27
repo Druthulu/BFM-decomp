@@ -287,7 +287,6 @@ typedef struct {
 /* --- lift_types.py fleet lift --- */
 
 /* --- lift_types.py fleet lift --- */
-typedef DVECTOR DVec_8016B6BC;
 /* S33: lifted from ov_SC01_077_after.c so guess_SpawnObject can propagate (the §100 draft-local-type
  * blocker). Layout read off the already-matched callee DEFINE_func_8014680C (§71 sibling-first):
  * it takes `short *` and touches +0x00/02/04/06 as halfwords and +0x08/0C/10 as words. */
@@ -1148,12 +1147,6 @@ typedef struct {            /* own record (T20.c16; was an OtBlk_80180894 alias)
     /* 0x0004 */ s32 b[4];
 } Ctl801800B8;
 typedef Col4_8017F8BC Cv_8017F074;
-typedef DVECTOR DVEC2_C59C;
-typedef DVECTOR DVEC2_C6F4;
-typedef DVECTOR DVEC2_C974;
-typedef DVECTOR DVEC2_CF90;
-typedef DVECTOR DVEC2_D538;
-typedef DVECTOR DVEC2_DF98;
 typedef DVECTOR DVEC80180FE4;
 typedef M8_801312D0 DVEC_80183534;
 typedef DVECTOR DV_8017EF94;
@@ -1238,7 +1231,6 @@ typedef MATRIX MTX_801875E4_8018848C;
 typedef MATRIX MTX_80187C64;
 typedef MATRIX MTX_8018FE20;
 typedef MATRIX MTX_C59C;
-typedef MATRIX MTX_C6F4;
 typedef MATRIX MTX_D538;
 typedef MATRIX MTX_DF98;
 typedef MATRIX MTX_EDF8;
@@ -1304,30 +1296,6 @@ typedef struct {
 } Obj_80189244;
 typedef MATRIX Oct_801852BC;
 typedef struct { u16 xy[2]; s32 sp1c; s32 flag; } Out_8017EC34;
-typedef Unkstruct_8018234C PF3_C59C;
-typedef Unkstruct_8018234C PF3_C6F4;
-typedef Unkstruct_8018234C PF3_C974;
-typedef Unkstruct_8018234C PF3_CF90;
-typedef Unkstruct_8018234C PF3_D538;
-typedef Unkstruct_8018234C PF3_DF98;
-typedef POLY_F4 PF4_C59C;
-typedef POLY_F4 PF4_C6F4;
-typedef POLY_F4 PF4_C974;
-typedef POLY_F4 PF4_CF90;
-typedef POLY_F4 PF4_D538;
-typedef POLY_F4 PF4_DF98;
-typedef PolyFT3 PFT3_C59C;
-typedef PolyFT3 PFT3_C6F4;
-typedef PolyFT3 PFT3_C974;
-typedef PolyFT3 PFT3_CF90;
-typedef PolyFT3 PFT3_D538;
-typedef PolyFT3 PFT3_DF98;
-typedef POLY_FT4 PFT4_C59C;
-typedef POLY_FT4 PFT4_C6F4;
-typedef POLY_FT4 PFT4_C974;
-typedef POLY_FT4 PFT4_CF90;
-typedef POLY_FT4 PFT4_D538;
-typedef POLY_FT4 PFT4_DF98;
 typedef PrimTag PTAG_85910;
 typedef PrimTag PTag_8017FD50;
 typedef PrimTag PTag_80180B3C;
@@ -1357,13 +1325,6 @@ typedef Pose_8017E550 Pose_8017E330;
 typedef Pose_8017E550 Pose_8017E878;
 typedef struct { u8 *vtx; u32 f4; u32 xx, yy, zz; Blk12 *prim, *end; } Cell126;
 typedef Src_80016C28 Prim34_80190174;
-typedef Blk12 Prim59C;
-typedef Cell126 Cell59C;
-typedef Cell126 CellC59C;
-typedef Cell126 CellC974;
-typedef Cell126 CellCF90;
-typedef Cell126 CellD538;
-typedef Cell126 CellDF98;
 typedef Src_80017930 Prim_80182080;
 typedef SVECTOR QB_80185B04;
 typedef Src_80017930 Quad_8017DB20;
@@ -1422,12 +1383,6 @@ typedef SVECTOR SV4x_80183E2C;
 typedef SVECTOR SV4x_80184B30_80184E54;
 typedef SVECTOR SV4x_80184B30_801859D8;
 typedef SVECTOR SV83;
-typedef SVECTOR SVEC2_C59C;
-typedef SVECTOR SVEC2_C6F4;
-typedef SVECTOR SVEC2_C974;
-typedef SVECTOR SVEC2_CF90;
-typedef SVECTOR SVEC2_D538;
-typedef SVECTOR SVEC2_DF98;
 typedef SVECTOR SVEC80180FE4;
 typedef SVECTOR SVECTOR_8017D5C8;
 typedef SVECTOR SVECTOR_8017D5C8_8017D5C8;

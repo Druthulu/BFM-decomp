@@ -374,10 +374,11 @@ void func_8017D418(void) {
     ((void (*)(void *, s32))guess_ReturnPlayerToStandingState)((void *)D_80181CC8, 0x1000000);
 }
 
-void func_8017D440(void) {
-
-    ((void (*)(void *, s32))guess_ReturnPlayerToStandingState)((void *)D_80181CD4, 0x1000000);
-}
+#define SHARED_FN func_8017D440
+#define SHARED_SLOT D_80181CD4
+#include "../shared/ov/player_to_standing.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8017D468__f3b49c43.h"

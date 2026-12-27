@@ -217,6 +217,12 @@ extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 
 
-#include "../shared/ov/func_8017C6F4__362c87a7.h"
+#define SHARED_FN func_8017C6F4
+#define SHARED_SLOT engData_801A5780
+#define SHARED_SLOT_B func_8017C014
+#include "../shared/ov/draw_map_cells.h"
+#undef SHARED_SLOT_B
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 

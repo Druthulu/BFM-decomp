@@ -962,11 +962,11 @@ extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 
 
 
-void func_80178438(u16 *arg0) {
-
-    func_8001534C(2, &D_80183B94, 0x80, 0x88, 0, 0);
-    func_800153CC(3, *arg0, 0xA8, 0x88, 0x40, 0);
-}
+#define SHARED_FN func_80178438
+#define SHARED_SLOT D_80183B94
+#include "../shared/ov/show_ene_label.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8017849C.h"

@@ -3887,7 +3887,6 @@ typedef Unkstruct_801202A0 Unkstruct_80186928; /* size = 0xc4 */
 
 
 
-typedef Unkstruct_8011D030 Unkstruct_8016D688_4; /* size = 0x34 */
 
 
 typedef Unkstruct_8001C9D0 Unkstruct_8018BC10_2; /* size = 0x20 */
@@ -4428,7 +4427,6 @@ typedef Unkstruct_801202A0 Unkstruct_8018B29C; /* size = 0x100 */
 
 typedef Unkstruct_8011D030 Unkstruct_8017D890_4; /* size = 0x24 */
 
-typedef Unkstruct_800B5BD8 Unkstruct_8016D1D8_7; /* size = 0x1c */
 
 
 typedef struct {

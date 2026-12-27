@@ -112,12 +112,14 @@ void func_8017D3CC(void) {
     guess_g_MainCameraRefOffsetTargetZ = 0;
     guess_SetMainCameraHandler((s32)func_8017D464, 0);
     func_8012A094((s32)((u8 *)guess_g_MainCamera));
-    func_8017D464(((u8 *)guess_g_MainCamera));
+    func_8017D464(guess_g_MainCamera);
 }
 
-void func_8017D464(void *a0) {
-    D_80188B10[((Unkstruct_80126948 *)a0)->unk4]();
-}
+#define SHARED_FN func_8017D464
+#define SHARED_SLOT D_80188B10
+#include "../shared/ov/dispatch_unk4.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 

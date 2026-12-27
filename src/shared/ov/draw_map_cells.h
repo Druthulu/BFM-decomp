@@ -1,16 +1,15 @@
-/* func_8017C6F4 — shared body (overlay slot 0x80128158, h_exact 362c87a7). ONE source: instantiated by #include at each
- * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8017C6F4(Unkstruct_8017FA5C *arg0)
+/* draws the map cells in view: the cell grid of the map at arg0->unkC, SHARED_SLOT the screen rectangle, SHARED_SLOT_B the function that
+ * finds the ground rectangle it covers. The including site defines SHARED_FN, SHARED_SLOT and SHARED_SLOT_B. */
+void SHARED_FN(Unkstruct_8017FA5C *arg0)
 {
-    extern u8 engData_801A5780[];
     extern u8 *D_800A5E60;
-    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
-    s16 rect[4];
-    union { DVEC2_C6F4 v[4]; u32 w[4]; } tmpxy;
-    SVEC2_C6F4 box[8];
-    SVEC2_C6F4 sxy[8];
-    MTX_C6F4 mtx;
+    RECT rect;
+    union { DVECTOR v[4]; u32 w[4]; } tmpxy;
+    SVECTOR box[8];
+    SVECTOR sxy[8];
+    MATRIX mtx;
     struct { long flag, opz, sz0, sz1, sz2, sz3; } g;
 
     s32 cx0, cx1, cy0, cy1, y, col;
@@ -19,7 +18,7 @@ void func_8017C6F4(Unkstruct_8017FA5C *arg0)
     Cell126 *cell;
     Blk12 *prim;
     Blk12 *end;
-    union { u8 *b; PF4_C6F4 *f4; PFT3_C6F4 *ft3; PF3_C6F4 *f3; PFT4_C6F4 *ft4; u32 *w; u32 a; } pkt;
+    union { u8 *b; POLY_F4 *f4; PolyFT3 *ft3; Unkstruct_8018234C *f3; POLY_FT4 *ft4; u32 *w; u32 a; } pkt;
     u32 ot;
     u8 *vtx;
     u8 *va, *vb, *vc, *vd;
@@ -32,23 +31,23 @@ void func_8017C6F4(Unkstruct_8017FA5C *arg0)
     s32 my, mny, mx, mn;
 
     func_800491EC();
-    func_800547D8((u8 *)arg0 + 0x10, &mtx);
+    func_800547D8(&arg0->unk10, &mtx);
     func_80052E38(&mtx);
-    func_8017C014(engData_801A5780, rect, arg0->unk60);
+    SHARED_SLOT_B(&SHARED_SLOT, &rect, arg0->unk60);
 
     pkt.b = D_800A5E60;
-    ot = (u32)&D_800A6610[aD800B9A02 << 14];
+    ot = (u32)&D_800A6610[(u16)guess_g_DoubleBufferIndex << 14];
 
-    cx0 = (rect[0] + 0x4000) / 512;
-    cx1 = (rect[0] + rect[2] + 0x4000) / 512 + 2;
+    cx0 = (rect.x + 0x4000) / 512;
+    cx1 = (rect.x + rect.w + 0x4000) / 512 + 2;
     cx0 = (cx0 < 0) ? 0 : ((cx0 > 0x3F) ? 0x3F : cx0);
     cx1 = (cx1 < 0) ? 0 : ((cx1 > 0x3F) ? 0x3F : cx1);
-    cy0 = (rect[1] + 0x4000) / 512 - 1;
-    cy1 = (rect[1] + rect[3] + 0x4000) / 512 + 2;
+    cy0 = (rect.y + 0x4000) / 512 - 1;
+    cy1 = (rect.y + rect.h + 0x4000) / 512 + 2;
     cy0 = (cy0 < 0) ? 0 : ((cy0 > 0x3F) ? 0x3F : cy0);
     cy1 = (cy1 < 0) ? 0 : ((cy1 > 0x3F) ? 0x3F : cy1);
 
-    rowptr = (Cell126 **)(((s32)arg0->unkC)) + (cy0 * 64 + cx0);
+    rowptr = (Cell126 **)arg0->unkC + (cy0 * 64 + cx0);
 
     for (y = cy0; y < cy1; y++, rowptr += 0x40) {
         for (col = cx0, p = rowptr; col < cx1; col++, p++) {

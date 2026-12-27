@@ -580,12 +580,14 @@ void func_8017D3C0(void) {
     guess_g_MainCameraRefOffsetTargetZ = 0;
     guess_SetMainCameraHandler((s32)func_8017D464, 0);
     func_8012A094((s32)((u8 *)guess_g_MainCamera));
-    func_8017D464((void *)((u8 *)guess_g_MainCamera));
+    func_8017D464(guess_g_MainCamera);
 }
 
-void func_8017D464(void *a0) {
-    D_80181DCC[((Unkstruct_80126948 *)a0)->unk4]();
-}
+#define SHARED_FN func_8017D464
+#define SHARED_SLOT D_80181DCC
+#include "../shared/ov/dispatch_unk4.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 void func_8017D4A0(s32 param_1) {
     extern Blk8_80126940_8017D4A0 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos

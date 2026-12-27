@@ -1660,7 +1660,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
-#include "../shared/ov/func_80169BBC__974035e4.h"
+#include "../shared/ov/func_80169BBC.h"
 
 
 #include "../shared/ov/func_80169E44.h"

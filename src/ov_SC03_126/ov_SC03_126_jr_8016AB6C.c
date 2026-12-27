@@ -87,10 +87,7 @@ extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
                /* the 8-byte engData_80181DCC[] row */
 
-/* Def sig is deliberately (s32,s32,s32,s32) — byte-identical to the (int,unsigned,short,int)
- * spelling, and IDENTICAL to this TU's own caller decl `extern void func_8016B6BC(s32,s32,s32,s32);`
- * (ov_SC01_077_jr_8016AB6C.c), so there is no §73/§57 def-side self-decl conflict to reconcile. */
-#include "../shared/ov/func_8016B6BC__bd05d809.h"
+#include "../shared/ov/func_8016B6BC.h"
 
 
 
@@ -247,7 +244,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 extern void ApplyMatrixSV(void *a, void *b, void *c);
 
-#include "../shared/ov/func_8016D1D8__ba427904.h"
+#include "../shared/ov/func_8016D1D8.h"
 
 #define SHARED_FN func_8016D428
 #define SHARED_SLOT D_8018250C
@@ -264,7 +261,7 @@ extern void ApplyMatrixSV(void *a, void *b, void *c);
 
 #include "../shared/ov/func_8016D64C.h"
 
-#include "../shared/ov/func_8016D688__58157d89.h"
+#include "../shared/ov/func_8016D688.h"
 
 
 #include "../shared/ov/func_8016D778.h"

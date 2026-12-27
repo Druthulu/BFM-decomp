@@ -592,7 +592,11 @@ extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 #include "../shared/multi/cls_7933fb568904.h"
 #undef SHARED_FN
 
-#include "../shared/ov/func_80178438__f456cbc9.h"
+#define SHARED_FN guess_ShowEneLabelAndValue
+#define SHARED_SLOT D_8018E370
+#include "../shared/ov/show_ene_label.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8017849C.h"

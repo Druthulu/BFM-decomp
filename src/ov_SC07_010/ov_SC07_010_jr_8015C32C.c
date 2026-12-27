@@ -1813,63 +1813,7 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
-void func_80169BBC(s32 arg0) {
-
-    u16 rot[4];
-    s16 vec[4];
-    s32 pos[4];
-    s16 mtx[16];
-    Unkstruct_8011D030 *p1;
-    s32 s2;
-
-    KR_AS(void, func_800D2318)();
-    rot[0] = *(u16 *)(arg0 + 0x12);
-    rot[1] = *(u16 *)(arg0 + 0x16);
-    rot[2] = 0;
-    RotMatrixYXZ(rot, mtx);
-    vec[0] = 0;
-    vec[1] = -2;
-    vec[2] = -0x14;
-    ApplyMatrixSV(mtx, vec, vec);
-    *(u16 *)(arg0 + 6) = *(u16 *)(arg0 + 6) + (u16)vec[0];
-    *(u16 *)(arg0 + 0xA) = *(u16 *)(arg0 + 0xA) + (u16)vec[1];
-    *(u16 *)(arg0 + 0xE) = *(u16 *)(arg0 + 0xE) + (u16)vec[2];
-    p1 = guess_SpawnSmallObject(9, (void *)arg0, *(s16 *)(arg0 + 6), *(s16 *)(arg0 + 0xA),
-                       *(s16 *)(arg0 + 0xE), 0, 0);
-    if (p1 != 0) {
-        p1->unk10.i.hi.u = rot[0];
-        p1->unk14.i.hi.u = rot[1];
-        p1->unk18.i.hi.u = rot[2];
-    }
-    guess_SpawnSmallObject(0xC, (void *)arg0, *(s16 *)(arg0 + 6), *(s16 *)(arg0 + 0xA),
-                  *(s16 *)(arg0 + 0xE), 0, 0);
-    s2 = func_800D222C((void *)arg0, engData_80181CD4, 0x17);
-    if (s2 != 0) {
-        *(s32 *)(arg0 + 0x20) = s2;
-        rot[0] = rot[0] + engData_80181C34[*(s32 *)(arg0 + 0x30)];
-        rot[1] = rot[1] - 0x400;
-        RotMatrixYXZ(rot, mtx);
-        pos[0] = guess_g_MainCameraAppliedViewPointX - *(s16 *)(arg0 + 6);
-        pos[1] = guess_g_MainCameraAppliedViewPointY - *(s16 *)(arg0 + 0xA);
-        pos[2] = guess_g_MainCameraAppliedViewPointZ - *(s16 *)(arg0 + 0xE);
-        ApplyTransposeMatrixLV(mtx, pos, pos);
-        rot[2] = -ratan2(pos[0], pos[1]);
-        vec[0] = 0x400;
-        vec[1] = -0x400;
-        vec[2] = 0;
-        RotMatrixYXZ(vec, mtx);
-        CAST_WIDTH(s32, s2, 0x34) = (s32)engData_801A57A0;
-        RotMatrixYXZ(rot, engData_801A57A0);
-        func_80048D9C(engData_801A57A0, mtx);
-        ((Unkstruct_800B5BD8 *)s2)->head.unk18.w.unk18.u = 0x5000;
-        ((Unkstruct_800B5BD8 *)s2)->head.unk18.w.unk1A.u = 0x2000;
-        CAST_WIDTH(s32, s2, 4) = CAST_WIDTH(s32, s2, 4) | 0xC000140;
-        guess_StartPairSequence(s2, arg0 + 0x24, (s32)engData_80181CA4);
-        *(u16 *)(arg0 + 2) = *(u16 *)(arg0 + 2) + 1;
-    } else {
-        ((void (*)(s32))guess_FreeSmallObject)(arg0);
-    }
-}
+#include "../shared/ov/func_80169BBC.h"
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 #include "../shared/ov/func_80169E44.h"

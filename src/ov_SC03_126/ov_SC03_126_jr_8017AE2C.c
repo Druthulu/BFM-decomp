@@ -217,24 +217,6 @@ extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 #include "common.h"
 
-/* func_8017C6F4 — ov_SC03_126_jr_8017AE2C — MAP-TILE model renderer (947 ins).
- * Sibling of the matched func_8017BEBC (952 ins, §47) and func_8017CDF0.
- * Outer: screen rect -> 64x64 cell grid window -> per-cell bbox RTPT/RTPS cull.
- * Inner: per-prim RTPT -> flag/nclip/opz cull -> switch(w & 0xF):
- *   0,1=POLY_F4 / 2,3=POLY_FT4 / 4,5=POLY_F3 / 6,7=POLY_FT3 -> OT insert.
- * NOTE: the F3 arm bbox-tests the packet through PFT3_C6F4 offsets (8/0x10/0x18)
- * — a source-level copy/paste quirk of this variant, reproduced verbatim.
- *
- * MATCH (947 ins, pin-free) — s43 Fable crack. Two load-bearing source shapes
- * (byte-proven; see scratch:s43/fable/8017C6F4/NOTES.md):
- *   1. X-pass and Y-pass bbox min/max intermediates are DISTINCT variables
- *      (xmn1..xmx2 vs ymn1..ymx2) — the target allocates them differently.
- *   2. The cell-level clamps REUSE the prim-loop vars (mn/mx for X, mny/my
- *      for Y); there are no separate mnc/mxc. This puts the clamps in
- *      $t0/$a2/$a3/$a1 and makes the Y-pass `mny = ymn1` a deleted self-move.
- * Neither change matches alone (63 / 624 mismatches); prim lands $t5 and
- * cell $t3 naturally once the bbox block allocates right.
- */
 
 
 
@@ -249,7 +231,12 @@ extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 
 
-
-#include "../shared/ov/func_8017C6F4__362c87a7.h"
+#define SHARED_FN func_8017C6F4
+#define SHARED_SLOT engData_801A5780
+#define SHARED_SLOT_B func_8017C014
+#include "../shared/ov/draw_map_cells.h"
+#undef SHARED_SLOT_B
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 

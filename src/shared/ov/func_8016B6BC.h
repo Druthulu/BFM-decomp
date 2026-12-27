@@ -1,18 +1,16 @@
-/* func_8016B6BC — shared body (overlay slot 0x80128158, h_exact c6b4f7b5). ONE source: instantiated by #include at each
- * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
+/* func_8016B6BC: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 void func_8016B6BC(Unkstruct_8011D030 *param_1, s32 param_2, s32 param_3, s32 param_4) {
-
-    int iVar1;
+    s32 iVar1;
     SVECTOR *q;
     Src_80016B60 prim;
     Src_80016B60 *p = &prim;
-    DVec_8016B6BC off;
-    unsigned int v;
-    unsigned int c;
+    DVECTOR off;
+    u32 v;
+    u32 c;
 
     q = engData_80181DCC[(s16)param_4];
     p->flags = 0x50000000;
-    c = (unsigned int)param_2;
+    c = param_2;
     v = 0x20;
     if (c < 0x20) {
         v = c;
@@ -23,13 +21,13 @@ void func_8016B6BC(Unkstruct_8011D030 *param_1, s32 param_2, s32 param_3, s32 pa
         c = c << 8 | v << 0x10 | v;
     }
     p->rgb0 = c;
-    iVar1 = (int)(short)param_3;
+    iVar1 = (s16)param_3;
     p->rgb1 = 0;
     p->rgb2 = 0;
-    func_80013CFC(iVar1, (int)q++, &p->v[0]);
-    func_80013CFC(iVar1, (int)q++, &p->v[1]);
-    func_80013CFC(iVar1, (int)q, &p->v[2]);
-    guess_CopyVec3HighHalves((u8 *)param_1 + 4, (s32 *)&off);
+    func_80013CFC(iVar1, q++, &p->v[0]);
+    func_80013CFC(iVar1, q++, &p->v[1]);
+    func_80013CFC(iVar1, q, &p->v[2]);
+    guess_CopyVec3HighHalves(&param_1->unk4, &off);
     p->v[0].vx += off.vx;
     p->v[0].vy += off.vy;
     p->v[1].vx += off.vx;

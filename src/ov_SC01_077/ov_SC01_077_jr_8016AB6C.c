@@ -192,47 +192,7 @@ extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
                /* the 8-byte engData_80181DCC[] row */
 
-/* Def sig is deliberately (s32,s32,s32,s32) — byte-identical to the (int,unsigned,short,int)
- * spelling, and IDENTICAL to this TU's own caller decl `extern void func_8016B6BC(s32,s32,s32,s32);`
- * (ov_SC01_077_jr_8016AB6C.c), so there is no §73/§57 def-side self-decl conflict to reconcile. */
-void func_8016B6BC(s32 param_1, s32 param_2, s32 param_3, s32 param_4) {
-    int iVar1;
-    SVECTOR *q;
-    Src_80016B60 prim;
-    Src_80016B60 *p = &prim;
-    DVec_8016B6BC off;
-    unsigned int v;
-    unsigned int c;
-
-    q = (SVECTOR *)*(int *)((int)&engData_80181DCC + ((param_4 << 0x10) >> 0xe));
-    p->flags = 0x50000000;
-    c = (unsigned int)param_2;
-    v = 0x20;
-    if (c < 0x20) {
-        v = c;
-    }
-    if (*(int *)(param_1 + 0x2c) == 0) {
-        c = c | (v << 0x10 | v << 8);
-    } else {
-        c = c << 8 | v << 0x10 | v;
-    }
-    p->rgb0 = c;
-    iVar1 = (int)(short)param_3;
-    p->rgb1 = 0;
-    p->rgb2 = 0;
-    func_80013CFC(iVar1, (int)q++, &p->v[0]);
-    func_80013CFC(iVar1, (int)q++, &p->v[1]);
-    func_80013CFC(iVar1, (int)q, &p->v[2]);
-    guess_CopyVec3HighHalves(param_1 + 4, (s32 *)&off);
-    p->v[0].vx += off.vx;
-    p->v[0].vy += off.vy;
-    p->v[1].vx += off.vx;
-    p->v[1].vy += off.vy;
-    p->v[2].vx += off.vx;
-    p->v[2].vy += off.vy;
-    p->v[0].vz = 3;
-    func_8001739C(p);
-}
+#include "../shared/ov/func_8016B6BC.h"
 
 
 // @class: schedule
@@ -390,77 +350,7 @@ extern s16 D_80126CE0;
 
 extern void ApplyMatrixSV(void *a, void *b, void *c);
 
-void func_8016D1D8(int param_1) {
-    int iVar5;
-    int iVar2;
-    u16 uVar1;
-    unsigned int uVar3;
-    short sVar4;
-    SVEC_L1 sv;
-    MATRIX mtx;
-
-    iVar5 = *(int *)(param_1 + 0x34);
-    if (*(int *)(param_1 + 0x2c) == 0) {
-        engData_801A4B78[1] = 0xE0;
-        engData_801A4B78[2] = 0xE0;
-        engData_801A4B78[0] = 0xE0;
-        engData_801A4B78[6] = 0;
-        engData_801A4B78[5] = 0;
-        engData_801A4B78[4] = 0;
-        iVar5 = ((int (*)(void))guess_AllocSpriteObject)();
-        if (iVar5 != 0) {
-            int pp;
-            *(int *)(param_1 + 0x20) = iVar5;
-            ((void (*)(void *, int))guess_BuildCircle12Points)(engData_801A4B78, 0x28);
-            ((void (*)(void *, void *))guess_InitObjectKind6)((void *)iVar5, engData_801A4B78);
-            *(short *)(iVar5 + 0x1a) = 0x1400;
-            *(u32 *)(iVar5 + 4) |= 0x50000000;
-            pp = *(int *)(param_1 + 0x30);
-            *(u16 *)(param_1 + 0x28) = ((Unkstruct_801202A0 *)pp)->unk36;
-            *(u16 *)(param_1 + 0x12) = ((Unkstruct_801202A0 *)pp)->unk4.i.hi.u;
-            *(short *)(param_1 + 0x16) = ((Unkstruct_801202A0 *)pp)->unk8.i.hi.u - 0x28;
-            uVar1 = ((Unkstruct_801202A0 *)pp)->unkC.i.hi.u;
-            *(u16 *)(param_1 + 2) = *(u16 *)(param_1 + 2) + 1;
-            *(u16 *)(param_1 + 0x1a) = uVar1;
-        }
-        *(int *)(param_1 + 0x1c) = 8;
-        guess_PlaySoundUnlessSkipped(0x647);
-    } else {
-        engData_801A4BB8[1] = 0xE0;
-        engData_801A4BB8[2] = 0x20;
-        engData_801A4BB8[0] = 0x20;
-        engData_801A4BB8[5] = 0;
-        engData_801A4BB8[6] = 0;
-        engData_801A4BB8[4] = 0;
-        iVar2 = ((int (*)(void))guess_AllocSpriteObject)();
-        if (iVar2 != 0) {
-            *(int *)(param_1 + 0x20) = iVar2;
-            ((void (*)(void *, int))guess_BuildCircle12Points)(engData_801A4BB8, 0x18);
-            ((void (*)(void *, void *))guess_InitObjectKind6)((void *)iVar2, engData_801A4BB8);
-            ((Unkstruct_8016D1D8_7 *)iVar2)->head.unk4.u |= 0x50000000;
-            *(u16 *)(param_1 + 6) = *(u16 *)(iVar5 + 6);
-            *(u16 *)(param_1 + 0xa) = *(u16 *)(iVar5 + 0xa);
-            *(u16 *)(param_1 + 0xe) = *(u16 *)(iVar5 + 0xe);
-            uVar3 = rand();
-            sv.vx = ((uVar3 & 0x7F) * 8) - 0x80;
-            sv.vy = (uVar3 & 0x7F00) >> 3;
-            sv.vz = 0;
-            RotMatrixYXZ(&sv, &mtx);
-            sv.vy = 0;
-            sv.vx = 0;
-            sv.vz = 0x240;
-            ApplyMatrixSV(&mtx, &sv, &sv);
-            *(int *)(param_1 + 0x10) = (int)sv.vx << 0xc;
-            *(int *)(param_1 + 0x14) = (int)sv.vy << 0xc;
-            sVar4 = (uVar3 & 0x3F0) + 0x200;
-            *(int *)(param_1 + 0x18) = (int)sv.vz << 0xc;
-            ((Unkstruct_8016D1D8_7 *)iVar2)->head.unk18.w.unk1A.s = sVar4;
-            ((Unkstruct_8016D1D8_7 *)iVar2)->head.unk18.w.unk18.s = sVar4;
-            *(int *)(param_1 + 0x1c) = 0x10;
-            *(short *)(param_1 + 2) = 2;
-        }
-    }
-}
+#include "../shared/ov/func_8016D1D8.h"
 
 #define SHARED_FN func_8016D428
 #define SHARED_SLOT D_80189DB0
@@ -483,33 +373,7 @@ void func_8016D1D8(int param_1) {
 // @unstuck(P36): none — MATCH (expected): short-return truthiness via sll16+bnez, param saved in $s0 across call
 #include "../shared/ov/func_8016D64C.h"
 
-void func_8016D688(int param_1)
-{
-    int iVar2;
-    int iVar3;
-
-    engData_801A4B78[1] = 0xe0;
-    engData_801A4B78[2] = 0xe0;
-    engData_801A4B78[0] = 0xe0;
-    engData_801A4B78[6] = 0;
-    engData_801A4B78[5] = 0;
-    engData_801A4B78[4] = 0;
-    iVar2 = ((int (*)(void))guess_AllocSpriteObject)();
-    if (iVar2 != 0) {
-        ((Unkstruct_8016D688_4 *)param_1)->unk20.s = iVar2;
-        ((void (*)(void *, int))guess_BuildCircle12Points)(engData_801A4B78, 0x28);
-        guess_InitObjectKind6(iVar2, engData_801A4B78);
-        *(unsigned short *)(iVar2 + 0x1a) = 0x1400;
-        *(unsigned int *)(iVar2 + 4) = *(unsigned int *)(iVar2 + 4) | 0x50000000;
-        iVar3 = ((Unkstruct_8016D688_4 *)param_1)->unk30.val.s;
-        *(unsigned short *)(param_1 + 0x28) = *(unsigned short *)(iVar3 + 0x36);
-        *(unsigned short *)(param_1 + 0x12) = *(unsigned short *)(iVar3 + 6);
-        ((Unkstruct_8016D688_4 *)param_1)->unk14.i.hi.s = *(unsigned short *)(iVar3 + 0xa) - 0x28;
-        *(unsigned short *)(param_1 + 0x1a) = *(unsigned short *)(iVar3 + 0xe);
-        ((Unkstruct_8016D688_4 *)param_1)->unk2.s = ((Unkstruct_8016D688_4 *)param_1)->unk2.s + 1;
-    }
-    return;
-}
+#include "../shared/ov/func_8016D688.h"
 
 
 #include "../shared/ov/func_8016D778.h"

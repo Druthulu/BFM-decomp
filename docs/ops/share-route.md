@@ -76,3 +76,5 @@ Traps:
 - `--settle` writes `at commit` where no line survives; `struct_twins --gate` refuses that for an absorb row: cite the shared body's lines by hand.
 - splat refuses a second name for one address: the later family's site has `#define engData_A engData_B` (8017E338 in ov_MAIN_012).
 - After types were deleted, `remap` carries a range that ended on one to the file's end (`:1776-2088`): `--settle` works those out again.
+- Overlays whose object equals the text's only once linked keep their own copy: third column of picks.tsv, `-ov_A,ov_B` (T40.c11). Two such copies with one text fail `--strict-text`.
+- A slot body that keeps `LOWU`-type macros: `share_body.rekey_restruct` names the unit SHARED_FN only for `cls_` headers, and the row's lines must shift with the body (T40.c11).
