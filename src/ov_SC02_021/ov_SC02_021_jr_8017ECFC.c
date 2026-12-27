@@ -70,7 +70,7 @@ void func_8017EDE8(void *a0) {
 
 s32 func_8017EE50(void) {
 
-    return !(D_80193744 ^ 1);
+    return !(engData_801A578C ^ 1);
 }
 
 extern u8 guess_g_ClockMinute; // Names ledger: config/names.tsv guess_g_ClockMinute

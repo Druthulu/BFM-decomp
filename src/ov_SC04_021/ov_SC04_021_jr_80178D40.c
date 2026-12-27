@@ -24,23 +24,23 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
  * identical to jtbl_801D8E24's.
  *
  * Byte-derived structure (the levers that cracked it):
- *  1. NO status variable. Every case stores `D_8018FB24 = K` DIRECTLY. The shared
- *     `sh $v0, D_8018FB24` at .L80179AEC is a jump2 CROSS-JUMP merge of those stores:
+ *  1. NO status variable. Every case stores `engData_801A58E4 = K` DIRECTLY. The shared
+ *     `sh $v0, engData_801A58E4` at .L80179AEC is a jump2 CROSS-JUMP merge of those stores:
  *     find_cross_jump's FIRST call (minimum=1, vs the code before the target label)
  *     matches that 1 insn, and because it succeeds the jump_chain loop (minimum=2) is
  *     SKIPPED -- which is what BLOCKS the deeper, wrong 3-insn merges of the identical
  *     guess_OpenTextWindowWithFlags tails (cases 0/0x45/0x32). reorg then steals the `li K` back into
  *     each `j` delay slot, so it looks un-merged. A `status` pseudo instead of direct
  *     stores loses that block and costs 6 insns.
- *  2. after-switch = `D_8018F500 += 8;` (.L80179AF4) -> the out-of-range default lands
+ *  2. after-switch = `engData_801A5260 += 8;` (.L80179AF4) -> the out-of-range default lands
  *     there with NO explicit `default:` label.
  *  3. arg0/arg1/pv are STRUCT pointers. gcc-2.7.2 sched alias (sched.c true_dependence)
  *     only lets a MEM_IN_STRUCT varying-address load hoist above a non-MEM_IN_STRUCT
- *     fixed-address store (the D_8018FB24 store). Raw `*(T *)(int + off)` casts get
+ *     fixed-address store (the engData_801A58E4 store). Raw `*(T *)(int + off)` casts get
  *     MEM_IN_STRUCT_P = 0 and block that hoist -> stray nops.
- *  4. g = &D_8018FA80 stays a plain `s16 *` (NOT a struct ptr) so its varying,
+ *  4. g = &engData_801A5840 stays a plain `s16 *` (NOT a struct ptr) so its varying,
  *     non-in-struct stores keep their order w.r.t. the loads.
- *  5. Statement order inside the D_8018FA80 cases is load-bearing (sched LUID/priority):
+ *  5. Statement order inside the engData_801A5840 cases is load-bearing (sched LUID/priority):
  *     g[0],g[2],g[1] in 0x25/0x48/0x26; g[7],g[8],g[1],g[3] in 0x4F/0x28.
  *  6. Cases 0x5B/0x5C: the loops "found" bodies are emitted BEFORE the case label ->
  *     source-level labels placed between cases + `goto`.
@@ -70,7 +70,7 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
  *     block, but CANNOT propagate it into the loop body -> the copy is emitted.
  *     (Assigning `fp5c` BEFORE the test gives one pseudo and no copy -- what we had.)
  *
- * 11. CROSS-JUMP-MERGED `D_8018FB24 = 3` (residual #2). `if (i != 10) { D_8018FB24 = 3;
+ * 11. CROSS-JUMP-MERGED `engData_801A58E4 = 3` (residual #2). `if (i != 10) { engData_801A58E4 = 3;
  *     break; }` lets jump2 tail-merge the `lui/sh` into the shared .L80179AEC tail and
  *     reorg steal the `li 3` into the `bne` delay slot. Storing it unconditionally
  *     BEFORE the `if` blocks the merge and costs 3 inline insns.
@@ -78,7 +78,7 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
  * 12. THE UN-COALESCED LOOP COPY (residual #3, `addu $v1,$a0,$zero` + `addiu $a0,$v1,4`).
  *     This is loop.c's NON-REPLACEABLE DEST_REG GIV, not a source-level copy (see #10:
  *     those always die). Recipe -- BOTH halves are needed:
- *       a) make the pointer an INDEX GIV: `p5c = &D_8018F95C[i5c];`  (a DEST_REG giv)
+ *       a) make the pointer an INDEX GIV: `p5c = &engData_801A56BC[i5c];`  (a DEST_REG giv)
  *       b) make it NON-replaceable so loop.c emits `emit_insn_after(move dest,new_reg)`
  *          (loop.c:3945): record_giv (loop.c:4437) needs the giv used OUTSIDE the loop
  *          -- so the "found" body goes AFTER the loop and stores through `p5c`.
@@ -110,10 +110,10 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
 #undef SHARED_FN
 
 // @class: schedule
-// @stuck: none — MATCH (111 ins). symcheck: data syms CLEAN (D_8018F508/D_8018F90C, 0 INVENTED); its lone MISSING is jtbl_801D8F9C, the COMPILER-emitted table ($L17 -> .rdata) — banking needs the §8a/§8e rodata-island flip (35 entries, .align 3), not a source-side ref.
+// @stuck: none — MATCH (111 ins). symcheck: data syms CLEAN (engData_801A5268/engData_801A566C, 0 INVENTED); its lone MISSING is jtbl_801D8F9C, the COMPILER-emitted table ($L17 -> .rdata) — banking needs the §8a/§8e rodata-island flip (35 entries, .align 3), not a source-side ref.
 /* func_80179B74 (ov_SC01_077) — command-queue WRITER: copies the opcode + its
- * operand halfwords from *p into the 0x200-entry ring D_8018F508 at write index
- * D_8018F90C.  Mirror of the reader func_8017A4AC (same ring, read index D_801DA710).
+ * operand halfwords from *p into the 0x200-entry ring engData_801A5268 at write index
+ * engData_801A566C.  Mirror of the reader func_8017A4AC (same ring, read index D_801DA710).
  *
  * Three levers were needed on top of the obvious shape (each byte-proven here):
  *  1. jtbl SPAN — the target's table is 35 entries (0..0x22) with NO `addiu a0,a0,-1`
@@ -121,7 +121,7 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
  *     an empty `case 0x22:`; without them gcc biases by -1 and emits sltiu 0x20.
  *  2. SCHEDULE — the operand push must route through a NAMED block-scoped temp
  *     (`{ s16 t = *p++; ring[idx] = t; ... }`).  Written as the anonymous
- *     `ring[idx] = *p++;` the sched1 pass puts the `lh D_8018F90C` ahead of the
+ *     `ring[idx] = *p++;` the sched1 pass puts the `lh engData_801A566C` ahead of the
  *     `lhu 0(a1)` in exactly the two blocks that also carry a live `addiu a1,a1,2`
  *     (cases {1,5} and {0x17,0x1c,0x1d,0x20}) — 6 of the 8 residual mismatches.
  *     The temp gives the loaded value its own pseudo and flips those two blocks.
@@ -136,7 +136,7 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
  * shared .L80179CE4 / .L80179D08 tail that sits after the last case block.
  *
  * Symbols are the splat spellings and match the sibling TU ov_SC01_077_jr_8017A4AC.c
- * (`extern u16 D_8018F508[0x200];` / `extern s16 D_8018F90C;`) so the whole-binary
+ * (`extern u16 engData_801A5268[0x200];` / `extern s16 engData_801A566C;`) so the whole-binary
  * link and any one-big-TU build see one consistent type.
  */
 
@@ -213,7 +213,7 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
 #include "../shared/ov/func_8017A388.h"
 
 
-extern s16 D_8018F910;
+extern s16 engData_801A5670;
 
 #include "../shared/ov/func_8017A3B0__b9ffafa9.h"
 

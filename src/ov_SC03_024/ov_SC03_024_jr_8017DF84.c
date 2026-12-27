@@ -2709,7 +2709,7 @@ void func_80182CE0(void *a0) {
     s32 s0 = (s32)a0;
     if (*(u16 *)(s0 + 0x34) != 0) return;
     if (func_80178970() == 0) return;
-    if (D_801C17D8 != 0) return;
+    if (engData_801A5870 != 0) return;
     ((void (*)(s32))func_80178D18)(s0);
     *(u16 *)(s0 + 0x34) += 1;
     func_80029514(0x44C);

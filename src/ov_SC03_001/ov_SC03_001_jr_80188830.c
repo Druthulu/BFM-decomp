@@ -357,7 +357,7 @@ void func_80188ED0(void) {
 
     val = buffer[0] | (((s16)buffer[2]) << 16);
 
-    p = ((s32)D_801EF3EC);
+    p = ((s32)engData_801A586C);
     p[1] = val;
 }
 

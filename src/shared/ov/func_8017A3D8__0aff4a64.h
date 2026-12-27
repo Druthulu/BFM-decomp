@@ -2,26 +2,26 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 int func_8017A3D8(void)
 {
-    switch (D_8018F94C) {
+    switch (engData_801A56AC) {
     case 0:
         func_800D0CA0(1);
-        D_8018F94C = D_8018F94C + 1;
+        engData_801A56AC = engData_801A56AC + 1;
         return 0;
     case 100:
     {
         int a;
-        a = D_8018F948;
+        a = engData_801A56A8;
         if (a != -1) {
             return ((int (*)(int))func_8001AAA0)(a) != 0;
         }
         return func_800D0CE0() == 1;
     }
     default:
-        D_8018F94C = D_8018F94C + 1;
-        if (D_8018F94C < 0x1E) {
+        engData_801A56AC = engData_801A56AC + 1;
+        if (engData_801A56AC < 0x1E) {
             return 0;
         }
-        D_8018F94C = 100;
+        engData_801A56AC = 100;
         return 0;
     }
 }

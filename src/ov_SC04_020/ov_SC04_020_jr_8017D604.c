@@ -726,13 +726,13 @@ void func_8017EE50(s32 obj) {
 #undef SHARED_FN
 
 
-extern s32 D_801BC734;
+extern s32 engData_801A586C;
 
 void func_8017F030(void) {
     s32 iVar1;
 
     iVar1 = func_801815AC();
-    *(void **)(D_801BC734 + 4) = (void *)D_8018721C[iVar1];
+    *(void **)(engData_801A586C + 4) = (void *)D_8018721C[iVar1];
 }
 
 void func_8017F068(s32 obj) {
@@ -1805,9 +1805,9 @@ s32 aF801848DC(Unkstruct_801202A0 *a0) __asm__("func_801810B8");
 /* func_8018113C — 76 instructions */
 
 s32 func_8018113C(s32 a0) {
-    extern s32 aD_801BC620[] __asm__("D_801BC620"); /* one-word view without a struct cast (T18.c20, was E4) */
+    extern s32 aD_801BC620[] __asm__("engData_801A5788"); /* one-word view without a struct cast (T18.c20, was E4) */
 
-    extern s32 D_801BC620;
+    extern s32 engData_801A5788;
     u8 *p;
     s32 s0;
     s32 t;
@@ -1820,7 +1820,7 @@ s32 func_8018113C(s32 a0) {
     p = &guess_g_PlayerRecord;
     s0 = D_801B5E30[((Unkstruct_80180CCC_2 *)*(s32 *)(a0 + 0xD0))->unk10];
     if (s0 == -1) {
-        D_801BC620 = 0;
+        engData_801A5788 = 0;
         return 0;
     }
 

@@ -6,7 +6,7 @@ void func_8017BC38(int param_1)
     void (**p)(int);
 
     i = 0;
-    p = D_8018F95C;
+    p = engData_801A56BC;
     do {
         if (*p != (void (*)(int))0) {
             (*p)(param_1);

@@ -347,7 +347,7 @@ s32 func_80185ADC(s32 a0) {
 
 void func_80185B38(void) {
 
-    extern s32 D_801E256C[];
+    extern s32 engData_801A586C[];
     s32 a0;
     u16 buffer[4];
     s32 val;
@@ -357,7 +357,7 @@ void func_80185B38(void) {
 
     val = buffer[0] | (((s16)buffer[2]) << 16);
 
-    p = D_801E256C[0];
+    p = engData_801A586C[0];
     p[1] = val;
 }
 

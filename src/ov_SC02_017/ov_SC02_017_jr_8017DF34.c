@@ -2714,25 +2714,25 @@ s32 func_8018347C(s32 *arg0, s32 arg1, s32 arg2) {
 
 void func_801835F4(void) {
     if ((s16) guess_g_PlayerPosX < 0) {
-        ((Cmd_80178D40 *)D_801EFCBC)->a.w = 0xFE40;
+        ((Cmd_80178D40 *)engData_801A586C)->a.w = 0xFE40;
     } else {
-        ((Cmd_80178D40 *)D_801EFCBC)->a.w = 0x1C0;
+        ((Cmd_80178D40 *)engData_801A586C)->a.w = 0x1C0;
     }
 }
 
 void func_80183628(void) {
     if ((s16) guess_g_PlayerPosX < 0) {
-        ((Cmd_80178D40 *)D_801EFCBC)->a.w = 0xFE70;
+        ((Cmd_80178D40 *)engData_801A586C)->a.w = 0xFE70;
     } else {
-        ((Cmd_80178D40 *)D_801EFCBC)->a.w = 0x190;
+        ((Cmd_80178D40 *)engData_801A586C)->a.w = 0x190;
     }
 }
 
 void func_8018365C(void) {
     if ((s16) guess_g_PlayerPosX < 0) {
-        ((Cmd_80178D40 *)D_801EFCBC)->a.w = 0xFD80;
+        ((Cmd_80178D40 *)engData_801A586C)->a.w = 0xFD80;
     } else {
-        ((Cmd_80178D40 *)D_801EFCBC)->a.w = 0x280;
+        ((Cmd_80178D40 *)engData_801A586C)->a.w = 0x280;
     }
 }
 
@@ -2742,7 +2742,7 @@ void func_8018365C(void) {
 
 s32 func_80183690(void) {
 
-    return !(D_801EFBDC ^ 1);
+    return !(engData_801A578C ^ 1);
 }
 
 

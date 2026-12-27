@@ -15,19 +15,19 @@ void func_8017B238(s32 param_1, s32 param_2)
     } else {
         s32 a2addr;
 
-        src = D_80182BB8[param_2];
-        a2addr = (s32)&D_80182BB8[param_2][1];
+        src = engData_80182548[param_2];
+        a2addr = (s32)&engData_80182548[param_2][1];
         guess_RotTransSVWithObjMatrix(param_1, (s32)src, (s32)&buf[0]);
         guess_RotTransSVWithObjMatrix(param_1, a2addr, (s32)&buf[1]);
     }
     {
-        SVECTOR *p794 = &D_8018F98C;
-        SVECTOR *p78C = &D_8018F984;
+        SVECTOR *p794 = &engData_801A56EC;
+        SVECTOR *p78C = &engData_801A56E4;
         *p794 = buf[0];
         *p78C = buf[1];
         guess_SetMainCameraHandler((s32)func_8017BE60, 0);
         D_8012694C = 0;
-        D_8018FAB0 = 1;
-        D_8018F914 = 0;
+        engData_801A5870 = 1;
+        engData_801A5674 = 0;
     }
 }

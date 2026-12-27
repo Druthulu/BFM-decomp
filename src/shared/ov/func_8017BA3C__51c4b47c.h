@@ -6,11 +6,11 @@ void func_8017BA3C(s32 param_1, Unkstruct_8017BB34 *param_2)
     MTX mtx;           /* sp+0x18 : MATRIX_L48, t[] at sp+0x2c */
     SV4 v1;            /* sp+0x38 : RotTransSV arg0 */
     SV4 svec;          /* sp+0x40 : guess_RotTransSVWithObjMatrix out */
-    SV4 buf1;          /* sp+0x48 : RotTransSV arg1 (-> D_8018F93C) */
+    SV4 buf1;          /* sp+0x48 : RotTransSV arg1 (-> engData_801A569C) */
     SV4 buf2;          /* sp+0x50 : RotTransSV arg2 */
 
     guess_RotTransSVWithObjMatrix(param_1, &param_2->unk0, (s32)&svec);
-    D_8018F934 = svec;
+    engData_801A5694 = svec;
 
     v0.vx = -param_2->unkC;
     v0.vy = param_2->unk8;
@@ -27,5 +27,5 @@ void func_8017BA3C(s32 param_1, Unkstruct_8017BB34 *param_2)
     SetTransMatrix(&mtx);
 
     RotTransSV(&v1, &buf1, &buf2);
-    D_8018F93C = buf1;
+    engData_801A569C = buf1;
 }

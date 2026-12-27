@@ -14,7 +14,7 @@
 void func_80183178(s32 a0) {
 
     extern short D_801F3EA4;
-    extern s16 D_801EBA7C;
+    extern s16 engData_801A58E4;
     s32 s0 = a0;
 
     switch (((Unkstruct_801202A0 *)s0)->unk34) {
@@ -28,7 +28,7 @@ void func_80183178(s32 a0) {
             func_8013C9C4((void *)D_80195184);
             func_80184964(s0);
             guess_RequestSound(0x5CA, 0);
-            D_801EBA7C = 3;
+            engData_801A58E4 = 3;
         }
         break;
     case 1:
@@ -54,7 +54,7 @@ void func_80183178(s32 a0) {
                 func_8012B200((u8 *)s0);
                 guess_SetLocalVelocity(s0, (s32)&D_801950D8);
                 guess_StartActorSequence(s0, (void *)D_801F3EFC);
-                D_801EBA7C = 3;
+                engData_801A58E4 = 3;
                 ((Unkstruct_801202A0 *)s0)->unk1C = 0x1E;
                 ((Unkstruct_801202A0 *)s0)->unk34 = ((Unkstruct_801202A0 *)s0)->unk34 + 1;
             }
@@ -92,7 +92,7 @@ void func_80183178(s32 a0) {
     case 8:
         ((Unkstruct_8001C9D0 *)*(s32 *)(s0 + 0x20))->head.unk10.w.unk10.u += 0x80;
         if (*(s16 *)(((Unkstruct_801202A0 *)s0)->unk20.p + 0x10) >= 0) {
-            D_801EBA7C = 3;
+            engData_801A58E4 = 3;
             ((Unkstruct_801202A0 *)s0)->unk20.m->head.unk10.w.unk10.s = 0;
             guess_StartActorSequence(s0, (void *)&D_801F3EA4);
             ((Unkstruct_801202A0 *)s0)->unk34 = ((Unkstruct_801202A0 *)s0)->unk34 + 1;
@@ -102,7 +102,7 @@ void func_80183178(s32 a0) {
         break;
     case 10:
         if (func_80184A28((s32 *)s0) == 1) {
-            D_801EBA7C = 3;
+            engData_801A58E4 = 3;
             ((Unkstruct_801202A0 *)s0)->unk20.m->head.unk10.w.unk10.s = -0x400;
             ((Unkstruct_801202A0 *)s0)->unk1C = 0x2D;
             ((Unkstruct_801202A0 *)s0)->unk34 = 1;
@@ -529,7 +529,7 @@ void func_80184134(s32 param_1) {
  * vs. duplicated in the source is a REGALLOC dial, not just a jump dial.) */
 
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern s16 D_801EBA7C;
+extern s16 engData_801A58E4;
 
 void func_8018418C(s32 a0) {
     s32 s0 = a0;
@@ -556,7 +556,7 @@ void func_8018418C(s32 a0) {
     case 3:
         func_8012E8C4((u8 *)s0);
         if (guess_TickWaitTimer(s0) != 0) {
-            D_801EBA7C = 3;
+            engData_801A58E4 = 3;
             ((Unkstruct_801202A0 *)s0)->unk34 = 0;
             func_8001931C();
             if (((Unkstruct_801202A0 *)s0)->unkD0.val != 0) {
@@ -566,7 +566,7 @@ void func_8018418C(s32 a0) {
         break;
     case 4:
         if (func_80172658(&guess_g_PlayerActor) != 0) {
-            D_801EBA7C = 3;
+            engData_801A58E4 = 3;
             ((Unkstruct_801202A0 *)s0)->unk34 = 0;
             func_8001931C();
         }
@@ -2340,7 +2340,7 @@ void func_8018707C(s32 a0)
 {
 
     if (func_80178970() == 0) return;
-    if (D_801EBA08 != 0) return;
+    if (engData_801A5870 != 0) return;
     ((void (*)(s32))func_80178D18)(a0);
     ((void (*)(s32))guess_FreeActor)(a0);
 }

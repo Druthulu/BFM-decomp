@@ -982,7 +982,7 @@ void func_8017E888(void *a0) {
 
 s32 func_8017E914(void) {
 
-    return !(D_80198114 ^ 1);
+    return !(engData_801A578C ^ 1);
 }
 
 #define SHARED_FN func_8017E92C

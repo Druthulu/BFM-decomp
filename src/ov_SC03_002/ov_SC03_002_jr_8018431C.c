@@ -350,7 +350,7 @@ s32 func_80184960(s32 a0) {
 
 void func_801849BC(void) {
 
-    extern s32 D_801CBAD4[];
+    extern s32 engData_801A586C[];
     s32 a0;
     u16 buffer[4];
     s32 val;
@@ -360,7 +360,7 @@ void func_801849BC(void) {
 
     val = buffer[0] | (((s16)buffer[2]) << 16);
 
-    p = D_801CBAD4[0];
+    p = engData_801A586C[0];
     p[1] = val;
 }
 
@@ -693,7 +693,7 @@ s32 func_801851DC(void *a0)
 
 s32 func_801852C8(void) {
 
-    return !(D_801CB9C8 ^ 2);
+    return !(engData_801A578C ^ 2);
 }
 
 #define SHARED_FN func_801852E0

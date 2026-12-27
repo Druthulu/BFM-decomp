@@ -21,9 +21,9 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
 
 #include "../shared/ov/func_8017B0E4__af5363b2.h"
 
-extern u16 D_8018F994;
-extern u16 D_8018F996;
-extern u16 D_8018F998;
+extern u16 engData_801A56F4;
+extern u16 engData_801A56F6;
+extern u16 engData_801A56F8;
 
 #include "../shared/ov/func_8017B1D8__5e0dca10.h"
 
@@ -96,7 +96,7 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 // @unstuck(P36): none — MATCH
 
 /* 16-byte unaligned block copy from param to two adjacent align-1 globals.
-   src[0..7] -> D_8018F98C, src[8..15] -> D_8018F984 (source order).
+   src[0..7] -> engData_801A56EC, src[8..15] -> engData_801A56E4 (source order).
    An 8-byte struct of u8 has alignment 1, so gcc copies it via lwl/lwr+swl/swr. */
 
 
@@ -109,9 +109,9 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 // @class: struct
 // @unstuck(P36): none — MATCH (63 ins)
 
-extern u16 D_8018F994;
-extern u16 D_8018F996;
-extern u16 D_8018F998;
+extern u16 engData_801A56F4;
+extern u16 engData_801A56F6;
+extern u16 engData_801A56F8;
 
 extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_StoredViewPointX
 
@@ -148,7 +148,7 @@ extern void RotTransSV(void *a0, void *a1, void *a2);
 // @class: regalloc-order
 // @unstuck(P36): pending self-check — register order param=$s2 counter=$s1 ptr=$s0
 
-extern void (*D_8018F95C[10])(int);
+extern void (*engData_801A56BC[10])(int);
 
 #include "../shared/ov/func_8017BC38__6ac69b9e.h"
 
@@ -174,7 +174,7 @@ extern void (*D_8018F95C[10])(int);
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (branch-polarity invert: fn-ptr non-zero call is the fall-through arm)
 
-extern void (*D_8018F958)(void);
+extern void (*engData_801A56B8)(void);
 
 extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_StoredViewPointX
 

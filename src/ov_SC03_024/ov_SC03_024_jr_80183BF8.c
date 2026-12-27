@@ -2099,7 +2099,7 @@ void func_80186BE4(void *a0) {
  * RotTransSV / SetRotMatrix / SetTransMatrix already carry file-scope
  * `void *` decls in the destination TU (~L2639-2641) -- reused verbatim.
  * SV4 {s16 a,b,c,d;} (src/shared/engine_types.h:598) is already used
- * alongside RotTransSV/D_801C112C in the same TU and is the exact 8-byte
+ * alongside RotTransSV/engData_801A5694 in the same TU and is the exact 8-byte
  * shape both local vectors need (frame math: 16B implicit arg-spill +
  * 32B Mat32 m + 8B sv + 8B out = 64B locals, + 12B saves + 4B pad = 0x50,
  * matching the target's `addiu $sp,$sp,-0x50` exactly -- no 12-byte VECTOR

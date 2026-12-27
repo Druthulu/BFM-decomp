@@ -64,9 +64,9 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
  *   size      : .text = 364 B = 91 ins = 0x16C — the target header's exact size.
  *   relocs    : 6× R_MIPS_26 -> func_8017BC38 (+0C), func_8017A4AC (+14), func_8017AE2C (+1C),
  *               guess_GetTextWindowResult (+68, +88), func_80178CBC (+EC) — the target's jal offsets exactly.
- *               HI16/LO16 pairs -> D_801DAB2C(+24/28) D_801DA720(+60/64, +80/84)
- *               D_801DA9B0(+70/74, +90/94, +FC/100) D_801DA30C(+A0/A4, +B0/B4) D_801DA74C(+C8/CC)
- *               D_801DA308(+E4/E8), plus .rodata(+48/50) for the table — all at the target's offsets.
+ *               HI16/LO16 pairs -> engData_801A58E4(+24/28) engData_801A5678(+60/64, +80/84)
+ *               engData_801A578C(+70/74, +90/94, +FC/100) engData_801A5264(+A0/A4, +B0/B4) engData_801A56A4(+C8/CC)
+ *               engData_801A5260(+E4/E8), plus .rodata(+48/50) for the table — all at the target's offsets.
  *               8× R_MIPS_26 -> .text at +78 +98 +C0 +F4 +120 +13C +144 +14C, resolving to
  *               .L80178A88 .L80178A88 .L80178A90 .L80178B04 .L80178B04 .L80178B04 .L80178B04
  *               .L80178B04 — the target's 8 `j` sites and destinations exactly.
@@ -77,25 +77,25 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
  *               `func_80178CBC` tail). cc1 emits zero warnings.
  *
  * ── THE ONE LOAD-BEARING LEVER (byte-proven, both directions) ──────────────────────────────────
- *   `switch ((s16)(D_801DAB2C - 1))` — the s16 TRUNCATION of the switch index is what emits
+ *   `switch ((s16)(engData_801A58E4 - 1))` — the s16 TRUNCATION of the switch index is what emits
  *   `sll $v0,16 / sra $v1,$v0,16` and makes gcc's table 0-based over exactly 6 entries
  *   (`sltiu $v0,$v1,6`, no minval subtraction: expand_end_case already folded the -1 into the
  *   index expression, so minval == 0).
- *     REFUTED variant: `switch (D_801DAB2C - 1)` (no truncation) => 89 ins, LENGTH-DRIFT -2,
+ *     REFUTED variant: `switch (engData_801A58E4 - 1)` (no truncation) => 89 ins, LENGTH-DRIFT -2,
  *     67 mismatched — the sll/sra pair vanishes and every later index shifts. This is the trap a
  *     naive re-derivation lands in.
- *     REFUTED variant: `*(u16 *)&D_801DAB2C` to "force" the `lhu`. NOT needed and NOT the lever —
+ *     REFUTED variant: `*(u16 *)&engData_801A58E4` to "force" the `lhu`. NOT needed and NOT the lever —
  *     gcc-2.7.2 already emits `lhu` for the plain `extern short` here, because the (s16) cast makes
  *     the sign-extension dead and combine picks the cheaper zero-extending load. Byte-identical
  *     with and without the cast, so the draft keeps the TU-canonical undecorated `short`
- *     (ov_SC01_077_jr_801734BC.c:3367 already declares `extern short D_801DAB2C;` at file scope —
+ *     (ov_SC01_077_jr_801734BC.c:3367 already declares `extern short engData_801A58E4;` at file scope —
  *     an `unsigned short` redeclaration would have been a gratuitous in-TU conflict).
  *
  * ── STRUCTURE NOTES (what a re-derivation gets wrong) ──────────────────────────────────────────
  *   1. Cases 0 and 1 are BYTE-IDENTICAL blocks and gcc does NOT merge them: both contain
  *      `jal guess_GetTextWindowResult`, and cross_jump refuses a common suffix containing a CALL (§88). Write
  *      them out longhand — hand-factoring them costs the duplicate block.
- *   2. The `if (ret == 0) break; func_80178CBC(arg0, D_801DA308); break;` tail IS shared by cases
+ *   2. The `if (ret == 0) break; func_80178CBC(arg0, engData_801A5260); break;` tail IS shared by cases
  *      0/1/4 — but as plain jump-threading of three identical `break` tails onto one block
  *      (.L80178A88 / .L80178A90), which is why the natural numeric-order switch with ordinary
  *      `break`s reproduces the target's non-numeric BLOCK order for free. No gotos are needed:
@@ -107,7 +107,7 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
  *      `extern void func_8017BC38(int param_1); func_8017BC38();`, so the prototyped fleet spelling is
  *      used — it is the one that cannot collide when this template lands in sibling TUs that
  *      already declare `extern void func_8017BC38(int param_1);`.
- *   4. `D_801DA74C` stays a plain `s32` with the call-site cast (the fleet/sibling spelling,
+ *   4. `engData_801A56A4` stays a plain `s32` with the call-site cast (the fleet/sibling spelling,
  *      ov_SC01_077_jr_80178D40.c) rather than a privately-typed `extern s32 (*)(s32)` object —
  *      byte-identical, and it removes a real type-conflict hazard for the 138 sibling TUs.
  *   5. The `case 5` inner switch has 4 case values {-1,1,2,3} < CASE_VALUES_THRESHOLD (5), so gcc
@@ -131,7 +131,7 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
 
 #include "common.h"
 
-extern short D_801DAB2C;
+extern short engData_801A58E4;
 
 s32 func_801789AC(Unkstruct_801202A0 *arg0)
 {
@@ -141,41 +141,41 @@ s32 func_801789AC(Unkstruct_801202A0 *arg0)
     func_8017A4AC();
     func_8017AE2C(arg0);
 
-    switch ((s16)(D_801DAB2C - 1)) {
+    switch ((s16)(engData_801A58E4 - 1)) {
     case 0:
-        ret = guess_GetTextWindowResult(D_801DA720);
-        D_801DA9B0 = ret;
+        ret = guess_GetTextWindowResult(engData_801A5678);
+        engData_801A578C = ret;
         if (ret == 0) {
             break;
         }
-        func_80178CBC(arg0, D_801DA308);
+        func_80178CBC(arg0, engData_801A5260);
         break;
     case 1:
-        ret = guess_GetTextWindowResult(D_801DA720);
-        D_801DA9B0 = ret;
+        ret = guess_GetTextWindowResult(engData_801A5678);
+        engData_801A578C = ret;
         if (ret == 0) {
             break;
         }
-        func_80178CBC(arg0, D_801DA308);
+        func_80178CBC(arg0, engData_801A5260);
         break;
     case 2:
-        func_80178CBC(arg0, D_801DA308);
+        func_80178CBC(arg0, engData_801A5260);
         break;
     case 3:
-        if (--D_801DA30C > 0) {
+        if (--engData_801A5264 > 0) {
             break;
         }
-        func_80178CBC(arg0, D_801DA308);
+        func_80178CBC(arg0, engData_801A5260);
         break;
     case 4:
-        ret = ((s32 (*)(Unkstruct_801202A0 *))D_801DA74C)(arg0);
+        ret = ((s32 (*)(Unkstruct_801202A0 *))engData_801A56A4)(arg0);
         if (ret == 0) {
             break;
         }
-        func_80178CBC(arg0, D_801DA308);
+        func_80178CBC(arg0, engData_801A5260);
         break;
     case 5:
-        switch (D_801DA9B0) {
+        switch (engData_801A578C) {
         case -1:
         case 1:
             return 1;
@@ -191,7 +191,7 @@ s32 func_801789AC(Unkstruct_801202A0 *arg0)
 
 
 // @class: struct
-// @unstuck(P36): none — MATCH (pointer var forces &(*(int *)&D_8018A458) into $s0, reused for store + arg-0xC)
+// @unstuck(P36): none — MATCH (pointer var forces &(*(int *)&engData_80182544) into $s0, reused for store + arg-0xC)
 
 
 
@@ -199,9 +199,9 @@ s32 func_801789AC(Unkstruct_801202A0 *arg0)
 s32 func_80178B18(Unkstruct_801202A0 *param_1, s32 param_2)
 {
     extern void func_80178BF8();  // K&R: 0/2 of 2 args (P37 rung D t4_D2)
-    extern u16 D_8018A458;
+    extern u16 engData_80182544;
 
-    int *p = &(*(int *)&D_8018A458);
+    int *p = &(*(int *)&engData_80182544);
     *p = ((int)param_2);
     func_80178BF8();
     func_801746A4();
@@ -217,9 +217,9 @@ s32 func_80178B18(Unkstruct_801202A0 *param_1, s32 param_2)
 s32 func_80178B70(s32 param_1, s32 param_2)
 {
     extern void func_80178BF8();  // K&R: 0/2 of 2 args (P37 rung D t4_D2)
-    extern int D_8018A458;
+    extern int engData_80182544;
 
-    int *p = &D_8018A458;
+    int *p = &engData_80182544;
     *p = ((int)param_2);
     func_80178BF8();
     func_80178CBC(((int)param_1), p - 3);
@@ -238,58 +238,58 @@ void func_80178CBC(Unkstruct_801202A0 *arg0, s32 arg1);
 
 void func_80178BF8(s32 _unused0, s32 _unused1)
 {
-    extern short D_801DAB2C;
-    extern s16 D_801DA718[];
-    extern int D_801DAA88;
+    extern short engData_801A58E4;
+    extern s16 engData_801A5670[];
+    extern int engData_801A5840;
 
     unsigned short *puVar1;
     int iVar2;
     unsigned int *puVar3;
 
     iVar2 = 9;
-    puVar3 = &D_801DA788;
-    D_801DAB2C = 0;
-    D_801DA720 = 0;
-    D_801DA730 = 0;
-    D_801DA72C = 0;
-    D_801DA728 = 0;
-    D_801DA724 = 0;
-    D_801DA9B0 = 1;
-    D_801DA738 = 0;
-    (D_801DA718[0]) = 0;
+    puVar3 = &engData_801A56E0;
+    engData_801A58E4 = 0;
+    engData_801A5678 = 0;
+    engData_801A5688 = 0;
+    engData_801A5684 = 0;
+    engData_801A5680 = 0;
+    engData_801A567C = 0;
+    engData_801A578C = 1;
+    engData_801A5690 = 0;
+    (engData_801A5670[0]) = 0;
     do {
         *puVar3 = 0;
         iVar2 = iVar2 + -1;
         puVar3 = puVar3 + -1;
     } while (-1 < iVar2);
     iVar2 = 0x1ff;
-    puVar1 = &D_801DA70E;
+    puVar1 = &engData_801A5666;
     do {
         *puVar1 = 0;
         iVar2 = iVar2 + -1;
         puVar1 = puVar1 + -1;
     } while (-1 < iVar2);
-    D_801DA710 = 0;
-    D_801DA714 = 0;
-    ((void (*)(int *, int))guess_ZeroMemory)(&D_801DAA88, 0x14);
+    engData_801A5668 = 0;
+    engData_801A566C = 0;
+    ((void (*)(int *, int))guess_ZeroMemory)(&engData_801A5840, 0x14);
     func_8017B1D8();
 }
 
 
 void func_80178D40(s32, s32);                    /* extern */
-extern short D_801DAB2C;
+extern short engData_801A58E4;
 
 void func_80178CBC(Unkstruct_801202A0 *arg0, s32 arg1) {
-    D_801DA308 = arg1;
+    engData_801A5260 = arg1;
     do {
-        func_80178D40(arg0, D_801DA308);
-    } while (D_801DAB2C == 3);
+        func_80178D40(arg0, engData_801A5260);
+    } while (engData_801A58E4 == 3);
 }
 
-extern short D_801DAB2C;
+extern short engData_801A58E4;
 
 void func_80178D18(void) {
-    D_801DAB2C = 0;
+    engData_801A58E4 = 0;
     func_80174714();
 }
 

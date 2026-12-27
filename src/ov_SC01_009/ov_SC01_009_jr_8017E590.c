@@ -830,7 +830,7 @@ int func_8017F7B4(void) {
 }
 
 s32 func_8017F7D8(void) {
-    return (u32)(D_801F3304 ^ 1) != 0;
+    return (u32)(engData_801A578C ^ 1) != 0;
 }
 
 

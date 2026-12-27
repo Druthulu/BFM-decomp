@@ -348,7 +348,7 @@ s32 func_801860B4(s32 a0) {
 
 void func_80186110(void) {
 
-    extern s32 D_801ED90C[];
+    extern s32 engData_801A586C[];
     s32 a0;
     u16 buffer[4];
     s32 val;
@@ -358,7 +358,7 @@ void func_80186110(void) {
 
     val = buffer[0] | (((s16)buffer[2]) << 16);
 
-    p = D_801ED90C[0];
+    p = engData_801A586C[0];
     p[1] = val;
 }
 

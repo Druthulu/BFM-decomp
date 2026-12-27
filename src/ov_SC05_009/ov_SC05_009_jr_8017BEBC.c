@@ -904,7 +904,7 @@ s32 func_8017E858(void) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    return !(D_80196AEC ^ 1);
+    return !(engData_801A578C ^ 1);
 }
 
 #define SHARED_FN func_8017E870

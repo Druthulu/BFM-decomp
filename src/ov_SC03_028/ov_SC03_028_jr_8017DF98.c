@@ -2223,7 +2223,7 @@ void func_801828DC(s32 a0) {
     }
 
     if (func_801789AC(a0) != 0) {
-        if (D_801EC590 == 0) {
+        if (engData_801A5870 == 0) {
             ((void (*)(s32))func_80178D18)(a0);
         }
     }

@@ -411,7 +411,7 @@ void func_80185380(s32 param_1) {
 #include "../shared/ov/func_8018553C__3d02f43e.h"
 
     s32 func_80185578(void) {
-        return 0x2 - D_801EAEE4;
+        return 0x2 - engData_801A578C;
     }
 
 
@@ -2353,7 +2353,7 @@ void *arg0;
     if (func_80178970() == 0) {
         return;
     }
-    if (D_801EAFC8 != 0) {
+    if (engData_801A5870 != 0) {
         return;
     }
     ((void (*)(void *))func_80178D18)(arg0);

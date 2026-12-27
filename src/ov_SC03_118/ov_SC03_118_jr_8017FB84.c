@@ -1388,7 +1388,7 @@ void *arg0;
     if (func_80178970() == 0) {
         return;
     }
-    if (D_801D47D8 != 0) {
+    if (engData_801A5870 != 0) {
         return;
     }
     ((void (*)(void *))func_80178D18)(arg0);

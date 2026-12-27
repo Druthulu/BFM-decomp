@@ -1081,7 +1081,7 @@ void func_80183B3C(void *a0) {
 
 s32 func_80183BC8(void) {
 
-    return !(D_801B2F2C ^ 1);
+    return !(engData_801A578C ^ 1);
 }
 
 #define SHARED_FN func_80183BE0

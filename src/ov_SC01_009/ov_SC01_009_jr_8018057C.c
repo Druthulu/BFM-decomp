@@ -606,7 +606,7 @@ void func_8018178C(void *a0) {
 
 s32 func_801817DC(void) {
 
-    return !(D_801F3304 ^ 1);
+    return !(engData_801A578C ^ 1);
 }
 
 void func_801817F4(void) {

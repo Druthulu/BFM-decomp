@@ -772,7 +772,7 @@ void func_8017F61C(s32 param_1) {
 #undef SHARED_FN
 
     s32 func_8017F6B0(void) {
-        return (u32)(D_801A3484 ^ 1) != 0;
+        return (u32)(engData_801A578C ^ 1) != 0;
     }
 
 s32 func_8017F6C8(s32 param_1) {

@@ -365,9 +365,9 @@ void func_80183380(void *a0) {
 
 void func_8018346C(void) {
 
-    extern s32 D_801ED90C;
+    extern s32 engData_801A586C;
     s32 idx = ((s32 (*)(void))func_80184B44)();
-    CAST_WIDTH(s32, D_801ED90C, 4) = D_80191F24[idx];
+    CAST_WIDTH(s32, engData_801A586C, 4) = D_80191F24[idx];
 }
 
     void func_801834A4(void *a0) {
@@ -691,7 +691,7 @@ void *arg0;
 
 s32 func_80183DB8(void) {
     guess_SetGameFlag(0x12D, 1);
-    return D_801ED800 == 1;
+    return engData_801A578C == 1;
 }
 
     void func_80183DEC(void) {
@@ -700,23 +700,23 @@ s32 func_80183DB8(void) {
 
 void func_80183E0C(void) {
 
-    extern s32 D_801ED90C;
+    extern s32 engData_801A586C;
     s32 idx = ((s32 (*)(void))func_80184B44)();
-    CAST_WIDTH(s32, D_801ED90C, 4) = D_80192090[idx];
+    CAST_WIDTH(s32, engData_801A586C, 4) = D_80192090[idx];
 }
 
 extern s32 guess_TestGameFlag(s32 arg);
-extern s32 D_801ED90C;
+extern s32 engData_801A586C;
 
 void func_80183E44(void) {
     s32 v1 = guess_GetStoryProgress();
 
     if (v1 == 0x3AC) {
-        ((s32 *)D_801ED90C)[1] = (s32)&D_8019200C;
+        ((s32 *)engData_801A586C)[1] = (s32)&D_8019200C;
     } else if (v1 - 1000U < 100 && (guess_TestGameFlag(0x12D) & 0xFF) == 0) {
-        ((s32 *)D_801ED90C)[1] = (s32)&D_80192048;
+        ((s32 *)engData_801A586C)[1] = (s32)&D_80192048;
     } else {
-        ((s32 *)D_801ED90C)[1] = (s32)&D_801920A4;
+        ((s32 *)engData_801A586C)[1] = (s32)&D_801920A4;
     }
 }
 
@@ -835,9 +835,9 @@ s32 func_801840DC(void *a0)
 
 void func_8018424C(void) {
 
-    extern s32 D_801ED90C;
+    extern s32 engData_801A586C;
     s32 idx = ((s32 (*)(void))func_80184B44)();
-    CAST_WIDTH(s32, D_801ED90C, 4) = D_8019218C[idx];
+    CAST_WIDTH(s32, engData_801A586C, 4) = D_8019218C[idx];
 }
 
 
@@ -1038,9 +1038,9 @@ s32 aF801848DC(Unkstruct_801202A0 *a0) __asm__("func_801845DC");
 /* func_80184660 — 76 instructions */
 
 s32 func_80184660(s32 a0) {
-    extern s32 aD_801ED7F8[] __asm__("D_801ED7F8"); /* one-word view without a struct cast (T18.c20, was E4) */
+    extern s32 aD_801ED7F8[] __asm__("engData_801A5788"); /* one-word view without a struct cast (T18.c20, was E4) */
 
-    extern s32 D_801ED7F8;
+    extern s32 engData_801A5788;
     u8 *p;
     s32 s0;
     s32 t;
@@ -1053,7 +1053,7 @@ s32 func_80184660(s32 a0) {
     p = &guess_g_PlayerRecord;
     s0 = D_801B8678[((Unkstruct_80180CCC_2 *)*(s32 *)(a0 + 0xD0))->unk10];
     if (s0 == -1) {
-        D_801ED7F8 = 0;
+        engData_801A5788 = 0;
         return 0;
     }
 

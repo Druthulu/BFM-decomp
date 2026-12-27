@@ -2,37 +2,37 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80178BF8()
 {
-    extern s16 D_8018F910[];
+    extern s16 engData_801A5670[];
 
     unsigned short *puVar1;
     int iVar2;
     unsigned int *puVar3;
 
     iVar2 = 9;
-    puVar3 = &D_8018F980;
-    D_8018FB24 = 0;
-    D_8018F918 = 0;
-    D_8018F928 = 0;
-    D_8018F924 = 0;
-    D_8018F920 = 0;
-    D_8018F91C = 0;
-    D_8018F9CC = 1;
-    D_8018F930 = 0;
-    (D_8018F910[0]) = 0;
+    puVar3 = &engData_801A56E0;
+    engData_801A58E4 = 0;
+    engData_801A5678 = 0;
+    engData_801A5688 = 0;
+    engData_801A5684 = 0;
+    engData_801A5680 = 0;
+    engData_801A567C = 0;
+    engData_801A578C = 1;
+    engData_801A5690 = 0;
+    (engData_801A5670[0]) = 0;
     do {
         *puVar3 = 0;
         iVar2 = iVar2 + -1;
         puVar3 = puVar3 + -1;
     } while (-1 < iVar2);
     iVar2 = 0x1ff;
-    puVar1 = &D_8018F906;
+    puVar1 = &engData_801A5666;
     do {
         *puVar1 = 0;
         iVar2 = iVar2 + -1;
         puVar1 = puVar1 + -1;
     } while (-1 < iVar2);
-    D_8018F908 = 0;
-    D_8018F90C = 0;
-    ((void (*)(int *, int))guess_ZeroMemory)(&D_8018FA80, 0x14);
+    engData_801A5668 = 0;
+    engData_801A566C = 0;
+    ((void (*)(int *, int))guess_ZeroMemory)(&engData_801A5840, 0x14);
     func_8017B1D8();
 }

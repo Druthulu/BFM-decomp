@@ -3,10 +3,10 @@
 void func_8017BCF4(int param_1)
 {
     func_8017B0E4(param_1, 6);
-    D_8018F914 = D_8018F914 + 1;
-    if (0x18 < D_8018F914) {
+    engData_801A5674 = engData_801A5674 + 1;
+    if (0x18 < engData_801A5674) {
         guess_BlendToPresetCamera();
-        D_8018FAB0 = 0;
+        engData_801A5870 = 0;
     }
     return;
 }

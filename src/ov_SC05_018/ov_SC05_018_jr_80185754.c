@@ -349,7 +349,7 @@ s32 func_80185D98(s32 a0) {
 
 void func_80185DF4(void) {
 
-    extern s32 D_801E6814[];
+    extern s32 engData_801A586C[];
     s32 a0;
     u16 buffer[4];
     s32 val;
@@ -359,7 +359,7 @@ void func_80185DF4(void) {
 
     val = buffer[0] | (((s16)buffer[2]) << 16);
 
-    p = D_801E6814[0];
+    p = engData_801A586C[0];
     p[1] = val;
 }
 
@@ -693,7 +693,7 @@ s32 func_80186700(void) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    return !(D_801E6700 ^ 2);
+    return !(engData_801A578C ^ 2);
 }
 
 #define SHARED_FN func_80186718

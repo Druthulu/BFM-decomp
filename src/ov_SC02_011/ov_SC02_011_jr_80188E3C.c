@@ -4914,7 +4914,7 @@ void func_801903F4(void *a0) {
 
 s32 func_80190480(void) {
 
-    return !(D_801EB924 ^ 1);
+    return !(engData_801A578C ^ 1);
 }
 
 #define SHARED_FN func_80190498

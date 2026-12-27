@@ -14,22 +14,22 @@ void func_8017B614(s32 param_1, s32 param_2)
     } else {
         s32 a2addr;
 
-        src = D_80182BB8[(u32)param_2];
-        a2addr = (s32)&D_80182BB8[(u32)param_2][1];
+        src = engData_80182548[(u32)param_2];
+        a2addr = (s32)&engData_80182548[(u32)param_2][1];
         guess_RotTransSVWithObjMatrix(param_1, (s32)src, (s32)&buf[0]);
         guess_RotTransSVWithObjMatrix(param_1, a2addr, (s32)&buf[1]);
     }
-    D_8018F98C = buf[0];
-    D_8018F984 = buf[1];
+    engData_801A56EC = buf[0];
+    engData_801A56E4 = buf[1];
     guess_SetMainCameraHandler((s32)func_8017BE60, 0);
     D_8012694C[0] = 0;
-    D_8018FAB0 = 1;
-    D_8018F914 = 0x1E;
-    guess_g_MainCameraRefPointX = D_8018F98C.vx;
-    guess_g_MainCameraRefPointY = D_8018F98E;
-    guess_g_MainCameraRefPointZ = D_8018F990;
-    guess_g_MainCameraViewPointX = D_8018F984.vx;
-    guess_g_MainCameraViewPointY = D_8018F986;
-    guess_g_MainCameraViewPointZ = D_8018F988;
+    engData_801A5870 = 1;
+    engData_801A5674 = 0x1E;
+    guess_g_MainCameraRefPointX = engData_801A56EC.vx;
+    guess_g_MainCameraRefPointY = engData_801A56EE;
+    guess_g_MainCameraRefPointZ = engData_801A56F0;
+    guess_g_MainCameraViewPointX = engData_801A56E4.vx;
+    guess_g_MainCameraViewPointY = engData_801A56E6;
+    guess_g_MainCameraViewPointZ = engData_801A56E8;
     guess_UpdateCamera();
 }

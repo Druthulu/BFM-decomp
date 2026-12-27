@@ -12,12 +12,12 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 D_801ACDA8;
+extern s16 engData_801A5670;
 
 // func_8017A4AC (ov_SC01_077) — 536-ins command/bytecode interpreter, 35-case jtbl switch.
 
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern s16 D_801ACDA8;
+extern s16 engData_801A5670;
 
 void func_8017A4AC(void) {
     u16 sp18[4];
@@ -27,63 +27,63 @@ void func_8017A4AC(void) {
     S126B58 *w = &guess_g_PlayerActor;
     s16 cmd;
 
-    if (D_801ACDA0 == D_801ACDA4) {
+    if (engData_801A5668 == engData_801A566C) {
         if (func_80174754() != 0) {
-            D_801ACDA8 = 0;
+            engData_801A5670 = 0;
         } else {
-            D_801ACDA8 = 1;
+            engData_801A5670 = 1;
         }
         return;
     }
-    D_801ACDA8 = 1;
+    engData_801A5670 = 1;
     if (func_80174754() == 0) {
         return;
     }
-    cmd = D_801AC9A0[D_801ACDA0];
-    D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF;
+    cmd = engData_801A5268[engData_801A5668];
+    engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
     switch (cmd) {
     case 0:
         func_80172738();
         return;
     case 1:
-        sp18[0] = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF;
-        sp18[1] = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF;
-        sp18[2] = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF;
+        sp18[0] = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
+        sp18[1] = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
+        sp18[2] = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
         ((void (*)(u16 *))func_80172780)(sp18);
         return;
     case 28:
-        sp18[0] = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF;
-        sp18[1] = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF;
-        sp18[2] = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF;
-        sp18[3] = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF;
+        sp18[0] = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
+        sp18[1] = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
+        sp18[2] = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
+        sp18[3] = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
         ((void (*)(u16 *))func_80172894)(sp18);
         return;
     case 2:
-        { s16 arg = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF;
+        { s16 arg = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
         ((void (*)(s16))func_801729B0)(arg);
         return; }
     case 3:
-        { s16 arg = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF;
+        { s16 arg = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
         func_80172B14(arg);
         return; }
     case 4:
-        { s16 arg = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF;
+        { s16 arg = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
         { s32 t = w->unk20.m->head.unk10.w.unk12.u + arg;
         func_80172B14(t & 0xFFF); }
         return; }
     case 5:
-        sp18[0] = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF;
-        sp18[1] = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF;
-        sp18[2] = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF;
+        sp18[0] = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
+        sp18[1] = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
+        sp18[2] = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
         func_80172C50(sp18);
         return;
     case 6:
-        { s16 arg = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF;
+        { s16 arg = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
         ((void (*)(s16))func_80172D68)(arg);
         return; }
     case 7: func_80172E94(); return;
     case 8: func_80172ED4(); return;
-    case 27: ((void (*)())D_801ACDEC)(); return;
+    case 27: ((void (*)())engData_801A56B4)(); return;
     case 9: func_80172EFC(); return;
     case 10: func_80172F24(); return;
     case 11: func_80173174(); return;
@@ -96,55 +96,55 @@ void func_8017A4AC(void) {
     case 16: func_8017334C(); return;
     case 17: func_801733A4(); return;
     case 18:
-        { s16 arg = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF;
+        { s16 arg = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
         func_801738DC(arg);
         return; }
     case 19: {
         s16 a, b;
         s32 ea, eb;
-        a = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF; ea = a;
-        b = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF; eb = b;
+        a = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF; ea = a;
+        b = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF; eb = b;
         func_801736B0(ea, eb);
         return;
     }
     case 20:
-        { s16 arg = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF;
+        { s16 arg = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
         ((void (*)(s16))func_801734BC)(arg);
         return; }
     case 23:
-        sp20[0] = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF;
-        sp20[1] = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF;
-        sp20[2] = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF;
-        { s16 arg = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF;
+        sp20[0] = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
+        sp20[1] = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
+        sp20[2] = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
+        { s16 arg = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
         ((void (*)(s16, u16 *))func_80173460)(arg, sp20);
         return; }
     case 29:
-        sp28[0] = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF;
-        sp28[1] = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF;
-        sp28[2] = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF;
-        { s16 arg = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF;
+        sp28[0] = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
+        sp28[1] = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
+        sp28[2] = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
+        { s16 arg = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
         func_801733FC(arg, sp28);
         return; }
     case 32:
-        sp30[0] = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF;
-        sp30[1] = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF;
-        sp30[2] = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF;
-        sp30[3] = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF;
+        sp30[0] = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
+        sp30[1] = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
+        sp30[2] = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
+        sp30[3] = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
         ((void (*)(u16 *))func_80172310)(sp30);
         return;
     case 25: func_8017452C(); return;
     case 30: func_80174584(); return;
     case 26: func_8017427C(); return;
-    case 24: func_80174438(D_801ACDE8); return;
+    case 24: func_80174438(engData_801A56B0); return;
     case 21:
-        ((void (*)(s32, s32, s32, s32, void *, s32))func_80173A28)((*(struct S734 * *)&D_801ACDC4)->unk0, (*(struct S734 * *)&D_801ACDC4)->unk4, (*(struct S734 * *)&D_801ACDC4)->unk8,
-                      (*(struct S734 * *)&D_801ACDC4)->unkC, (*(struct S734 * *)&D_801ACDC4)->unk10, (*(struct S734 * *)&D_801ACDC4)->unk18);
+        ((void (*)(s32, s32, s32, s32, void *, s32))func_80173A28)((*(struct S734 * *)&engData_801A568C)->unk0, (*(struct S734 * *)&engData_801A568C)->unk4, (*(struct S734 * *)&engData_801A568C)->unk8,
+                      (*(struct S734 * *)&engData_801A568C)->unkC, (*(struct S734 * *)&engData_801A568C)->unk10, (*(struct S734 * *)&engData_801A568C)->unk18);
         return;
     case 22:
-        (*(struct S734 * *)&D_801ACDC4)->unk1C((*(struct S734 * *)&D_801ACDC4)->unk4, (*(struct S734 * *)&D_801ACDC4)->unk10, (*(struct S734 * *)&D_801ACDC4)->unk18);
+        (*(struct S734 * *)&engData_801A568C)->unk1C((*(struct S734 * *)&engData_801A568C)->unk4, (*(struct S734 * *)&engData_801A568C)->unk10, (*(struct S734 * *)&engData_801A568C)->unk18);
         return;
     case 31:
-        { s16 arg = D_801AC9A0[D_801ACDA0]; D_801ACDA0 = (D_801ACDA0 + 1) & 0x1FF;
+        { s16 arg = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
         func_801737B8(arg);
         return; }
     }

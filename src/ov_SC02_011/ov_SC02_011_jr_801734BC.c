@@ -623,7 +623,7 @@ void func_80178438(u16 *arg0) {
 
 int func_80178970(void)
 {
-    if (((s32 (*)(void))func_801789AC)() && !D_801EBA08)
+    if (((s32 (*)(void))func_801789AC)() && !engData_801A5870)
         return 1;
     return 0;
 }

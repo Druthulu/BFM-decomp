@@ -10,7 +10,7 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
 #include "../shared/ov/func_801789AC__26739589.h"
 
 // @class: struct
-// @stuck: none — MATCH (pointer var forces &(*(int *)&D_80182BB4) into $s0, reused for store + arg-0xC)
+// @stuck: none — MATCH (pointer var forces &(*(int *)&engData_80182544) into $s0, reused for store + arg-0xC)
 
 
 

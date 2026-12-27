@@ -472,7 +472,7 @@ s32 aF8018CB18(void *a0)
 
 s32 func_80187074(void) {
 
-    return !(D_801EF2E0 ^ 2);
+    return !(engData_801A578C ^ 2);
 }
 
 #define SHARED_FN func_8018708C

@@ -630,7 +630,7 @@ extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 
 int func_80178970(void)
 {
-    if (((s32 (*)(void))func_801789AC)() && !D_801D2668)
+    if (((s32 (*)(void))func_801789AC)() && !engData_801A5870)
         return 1;
     return 0;
 }

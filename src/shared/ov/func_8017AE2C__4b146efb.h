@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8017AE2C(Unkstruct_801202A0 *param_1) {
     Unkstruct_801202A0 *pv = param_1;
-    WalkOrder_80178D40 *g = &D_8018FA80;
+    WalkOrder_80178D40 *g = &engData_801A5840;
 
     switch (g->kind) {
     case 0:
@@ -35,16 +35,16 @@ void func_8017AE2C(Unkstruct_801202A0 *param_1) {
                     g->timer = 0;
                 }
                 pv->unk20.h->unk10.w.unk12.s =
-                    guess_YawToPoint(p, &D_8018FA8C);
+                    guess_YawToPoint(p, &engData_801A584C);
                 guess_SetForwardVelocity(pv, 0xFFFA0000);
                 guess_ApplyAccelAndVelocity(pv);
                 pv->unk8.i.hi.u -= 8;
                 guess_SnapActorToGround((u8 *)pv);
-                /* &D_8018FA80+0xC == &D_8018FA8C; distinct rtx defeats gcc's address-CSE
+                /* &engData_801A5840+0xC == &engData_801A584C; distinct rtx defeats gcc's address-CSE
                    so BE98's arg rematerializes instead of sharing the store's reg (byte-gate). */
-                if (guess_DistSqXZToPoint(pv, &D_8018FA80.target) < 0x101) {
-                    D_8018FA80.kind = 0;
-                    D_8018FA82 = 0;
+                if (guess_DistSqXZToPoint(pv, &engData_801A5840.target) < 0x101) {
+                    engData_801A5840.kind = 0;
+                    engData_801A5842 = 0;
                 }
             }
             {
@@ -61,15 +61,15 @@ void func_8017AE2C(Unkstruct_801202A0 *param_1) {
             return;
         }
         pv->unk20.h->unk10.w.unk12.s =
-            guess_YawToPoint((void *)((u8 *)pv + 4), &D_8018FA8C);
+            guess_YawToPoint((void *)((u8 *)pv + 4), &engData_801A584C);
         guess_SetForwardVelocity(pv, 0xFFFA0000);
         guess_ApplyAccelAndVelocity(pv);
         pv->unk8.i.hi.u -= 8;
         guess_SnapActorToGround((u8 *)pv);
         /* see note above: distinct rtx for the same address defeats address-CSE. */
-        if (guess_DistSqXZToPoint(pv, &D_8018FA80.target) < 0x101) {
-            D_8018FA80.kind = 0;
-            D_8018FA82 = 0;
+        if (guess_DistSqXZToPoint(pv, &engData_801A5840.target) < 0x101) {
+            engData_801A5840.kind = 0;
+            engData_801A5842 = 0;
         }
         return;
     case 4:

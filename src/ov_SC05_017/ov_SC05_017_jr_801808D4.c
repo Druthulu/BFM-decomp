@@ -765,13 +765,13 @@ void func_80181C1C(void)
     guess_SetGameFlag(0x124, 1);
 }
 
-extern s32 D_801ED90C;
+extern s32 engData_801A586C;
 
 void func_80181C60(void) {
     if (((s32 (*)(void))func_80184B44)() > 0) {
-        CAST_WIDTH(s32, D_801ED90C, 4) = 0x10;
+        CAST_WIDTH(s32, engData_801A586C, 4) = 0x10;
     } else {
-        CAST_WIDTH(s32, D_801ED90C, 4) = 0x11;
+        CAST_WIDTH(s32, engData_801A586C, 4) = 0x11;
     }
 }
 

@@ -1933,7 +1933,7 @@ s32 func_80181720(void) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    return !(D_801E6700 ^ 1);
+    return !(engData_801A578C ^ 1);
 }
 
 void func_80181738(void) {
@@ -2335,13 +2335,13 @@ void func_80182290(void *a0) {
 }
 
 
-extern s32 D_801E6814;
+extern s32 engData_801A586C;
 
 void func_801822CC() {
     s32 iVar1;
 
     iVar1 = func_80184828();
-    *(void **)(D_801E6814 + 4) = (void *)D_8018ADA8[iVar1];
+    *(void **)(engData_801A586C + 4) = (void *)D_8018ADA8[iVar1];
 }
 
 void func_80182304(void *arg0) {
@@ -3402,9 +3402,9 @@ s32 aF801848DC(Unkstruct_801202A0 *a0) __asm__("func_801842C0");
 /* func_80184344 — 76 instructions */
 
 s32 func_80184344(s32 a0) {
-    extern s32 aD_801E66F8[] __asm__("D_801E66F8"); /* one-word view without a struct cast (T18.c20, was E4) */
+    extern s32 aD_801E66F8[] __asm__("engData_801A5788"); /* one-word view without a struct cast (T18.c20, was E4) */
 
-    extern s32 D_801E66F8;
+    extern s32 engData_801A5788;
     u8 *p;
     s32 s0;
     s32 t;
@@ -3417,7 +3417,7 @@ s32 func_80184344(s32 a0) {
     p = &guess_g_PlayerRecord;
     s0 = D_801E01C8[((Unkstruct_80180CCC_2 *)*(s32 *)(a0 + 0xD0))->unk10];
     if (s0 == -1) {
-        D_801E66F8 = 0;
+        engData_801A5788 = 0;
         return 0;
     }
 

@@ -6,22 +6,22 @@ s32 func_8017B368(s32 param)
 
     SV4_8017B368 loc0;
     SV4_8017B368 loc1;
-    SVECTOR *n = &D_8018F934;
+    SVECTOR *n = &engData_801A5694;
 
     ((void (*)(void))func_8017BA3C)();
 
     if ((u32)n >= 0xB) {
         loc0 = *n;
-        loc1 = D_8018F93C;
+        loc1 = engData_801A569C;
     } else {
-        s32 ax = D_80182BB8[(u32)n];
-        s32 ay = &D_80182BB8[(u32)n][1];
+        s32 ax = engData_80182548[(u32)n];
+        s32 ay = &engData_80182548[(u32)n][1];
         guess_RotTransSVWithObjMatrix(param, ax, (s32)&loc0);
         guess_RotTransSVWithObjMatrix(param, ay, (s32)&loc1);
     }
 
-    D_8018F98C = loc0;
-    D_8018F984 = loc1;
-    D_8018FAB0 = 1;
-    D_8018F914 = 0;
+    engData_801A56EC = loc0;
+    engData_801A56E4 = loc1;
+    engData_801A5870 = 1;
+    engData_801A5674 = 0;
 }

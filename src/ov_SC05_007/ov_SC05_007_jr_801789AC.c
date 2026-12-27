@@ -7,7 +7,7 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
-extern short D_8019CEFC;
+extern short engData_801A58E4;
 
 s32 func_801789AC(Unkstruct_801202A0 *arg0)
 {
@@ -17,41 +17,41 @@ s32 func_801789AC(Unkstruct_801202A0 *arg0)
     func_8017A4AC();
     func_8017AE2C(arg0);
 
-    switch ((s16)(D_8019CEFC - 1)) {
+    switch ((s16)(engData_801A58E4 - 1)) {
     case 0:
-        ret = guess_GetTextWindowResult(D_8019CCB0);
-        D_8019CDA4 = ret;
+        ret = guess_GetTextWindowResult(engData_801A5678);
+        engData_801A578C = ret;
         if (ret == 0) {
             break;
         }
-        func_80178CBC(arg0, D_8019C898);
+        func_80178CBC(arg0, engData_801A5260);
         break;
     case 1:
-        ret = guess_GetTextWindowResult(D_8019CCB0);
-        D_8019CDA4 = ret;
+        ret = guess_GetTextWindowResult(engData_801A5678);
+        engData_801A578C = ret;
         if (ret == 0) {
             break;
         }
-        func_80178CBC(arg0, D_8019C898);
+        func_80178CBC(arg0, engData_801A5260);
         break;
     case 2:
-        func_80178CBC(arg0, D_8019C898);
+        func_80178CBC(arg0, engData_801A5260);
         break;
     case 3:
-        if (--D_8019C89C > 0) {
+        if (--engData_801A5264 > 0) {
             break;
         }
-        func_80178CBC(arg0, D_8019C898);
+        func_80178CBC(arg0, engData_801A5260);
         break;
     case 4:
-        ret = ((s32 (*)(Unkstruct_801202A0 *))D_8019CCDC)(arg0);
+        ret = ((s32 (*)(Unkstruct_801202A0 *))engData_801A56A4)(arg0);
         if (ret == 0) {
             break;
         }
-        func_80178CBC(arg0, D_8019C898);
+        func_80178CBC(arg0, engData_801A5260);
         break;
     case 5:
-        switch (D_8019CDA4) {
+        switch (engData_801A578C) {
         case -1:
         case 1:
             return 1;
@@ -66,7 +66,7 @@ s32 func_801789AC(Unkstruct_801202A0 *arg0)
 }
 
 // @class: struct
-// @unstuck(P36): none — MATCH (pointer var forces &(*(int *)&D_80184398) into $s0, reused for store + arg-0xC)
+// @unstuck(P36): none — MATCH (pointer var forces &(*(int *)&engData_80182544) into $s0, reused for store + arg-0xC)
 
 
 
@@ -74,9 +74,9 @@ s32 func_801789AC(Unkstruct_801202A0 *arg0)
 s32 func_80178B18(Unkstruct_801202A0 *param_1, s32 param_2)
 {
     extern void func_80178BF8(void);
-    extern u16 D_80184398;
+    extern u16 engData_80182544;
 
-    int *p = &(*(int *)&D_80184398);
+    int *p = &(*(int *)&engData_80182544);
     *p = ((int)param_2);
     func_80178BF8();
     func_801746A4();
@@ -93,9 +93,9 @@ s32 func_80178B18(Unkstruct_801202A0 *param_1, s32 param_2)
 s32 func_80178B70(s32 param_1, s32 param_2)
 {
     extern void func_80178BF8(void);
-    extern int D_80184398;
+    extern int engData_80182544;
 
-    int *p = &D_80184398;
+    int *p = &engData_80182544;
     *p = ((int)param_2);
     func_80178BF8();
     func_80178CBC(((int)param_1), p - 3);
@@ -112,58 +112,58 @@ s32 func_80178B70(s32 param_1, s32 param_2)
 
 void func_80178BF8()
 {
-    extern short D_8019CEFC;
-    extern s16 D_8019CCA8[];
-    extern int D_8019CE58;
+    extern short engData_801A58E4;
+    extern s16 engData_801A5670[];
+    extern int engData_801A5840;
 
     unsigned short *puVar1;
     int iVar2;
     unsigned int *puVar3;
 
     iVar2 = 9;
-    puVar3 = &D_8019CD18;
-    D_8019CEFC = 0;
-    D_8019CCB0 = 0;
-    D_8019CCC0 = 0;
-    D_8019CCBC = 0;
-    D_8019CCB8 = 0;
-    D_8019CCB4 = 0;
-    D_8019CDA4 = 1;
-    D_8019CCC8 = 0;
-    (D_8019CCA8[0]) = 0;
+    puVar3 = &engData_801A56E0;
+    engData_801A58E4 = 0;
+    engData_801A5678 = 0;
+    engData_801A5688 = 0;
+    engData_801A5684 = 0;
+    engData_801A5680 = 0;
+    engData_801A567C = 0;
+    engData_801A578C = 1;
+    engData_801A5690 = 0;
+    (engData_801A5670[0]) = 0;
     do {
         *puVar3 = 0;
         iVar2 = iVar2 + -1;
         puVar3 = puVar3 + -1;
     } while (-1 < iVar2);
     iVar2 = 0x1ff;
-    puVar1 = &D_8019CC9E;
+    puVar1 = &engData_801A5666;
     do {
         *puVar1 = 0;
         iVar2 = iVar2 + -1;
         puVar1 = puVar1 + -1;
     } while (-1 < iVar2);
-    D_8019CCA0 = 0;
-    D_8019CCA4 = 0;
-    ((void (*)(int *, int))guess_ZeroMemory)(&D_8019CE58, 0x14);
+    engData_801A5668 = 0;
+    engData_801A566C = 0;
+    ((void (*)(int *, int))guess_ZeroMemory)(&engData_801A5840, 0x14);
     func_8017B1D8();
 }
 
-extern short D_8019CEFC;
+extern short engData_801A58E4;
 
 void func_80178CBC(Unkstruct_801202A0 *arg0, s32 arg1) {
-    D_8019C898 = arg1;
+    engData_801A5260 = arg1;
     do {
-        func_80178D40(arg0, D_8019C898);
-    } while (D_8019CEFC == 3);
+        func_80178D40(arg0, engData_801A5260);
+    } while (engData_801A58E4 == 3);
 }
 
 
 
-extern short D_8019CEFC;
+extern short engData_801A58E4;
 
 void func_80178D18(void) {
-    D_8019CEFC = 0;
+    engData_801A58E4 = 0;
     func_80174714();
 }
 

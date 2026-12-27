@@ -1134,7 +1134,7 @@ void func_80180A38(s32 a0)
 }
 
     s32 func_80180AD0(void) {
-        return (u32)(D_801CDED4 ^ 1) != 0;
+        return (u32)(engData_801A578C ^ 1) != 0;
     }
 
 

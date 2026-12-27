@@ -628,7 +628,7 @@ void guess_ShowEneLabelAndValue(u16 *arg0) {
 
 int func_80178970(void)
 {
-    if (((s32 (*)(void))func_801789AC)() && !D_801BA010)
+    if (((s32 (*)(void))func_801789AC)() && !engData_801A5870)
         return 1;
     return 0;
 }

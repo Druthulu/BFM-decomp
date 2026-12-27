@@ -586,7 +586,7 @@ void func_8017D5B8(void *a0) {
 }
 
     s32 func_8017D5F4(void) {
-        return 0x2 - D_80194FE4;
+        return 0x2 - engData_801A578C;
     }
 
 #define SHARED_FN func_8017D608

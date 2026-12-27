@@ -5,7 +5,7 @@ s32 func_80178B70(s32 param_1, s32 param_2)
 {
     extern void func_80178BF8();
 
-    int *p = &D_80182BB4;
+    int *p = &engData_80182544;
     *p = ((int)param_2);
     func_80178BF8();
     func_80178CBC(((int)param_1), p - 3);

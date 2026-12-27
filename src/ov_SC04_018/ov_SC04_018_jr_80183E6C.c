@@ -404,10 +404,10 @@ s32 aF801848DC(Unkstruct_801202A0 *a0) __asm__("func_801848DC");
 
 /* func_80184960 — 76 instructions */
 
-extern s32 D_801E7998;
+extern s32 engData_801A5788;
 
 s32 func_80184960(s32 a0) {
-    extern s32 aD_801E7998[] __asm__("D_801E7998"); /* one-word view without a struct cast (T18.c20, was E4) */
+    extern s32 aD_801E7998[] __asm__("engData_801A5788"); /* one-word view without a struct cast (T18.c20, was E4) */
     u8 *p;
     s32 s0;
     s32 t;
@@ -420,7 +420,7 @@ s32 func_80184960(s32 a0) {
     p = &guess_g_PlayerRecord;
     s0 = D_801B86BC[((Unkstruct_80180CCC_2 *)*(s32 *)(a0 + 0xD0))->unk10];
     if (s0 == -1) {
-        D_801E7998 = 0;
+        engData_801A5788 = 0;
         return 0;
     }
 
