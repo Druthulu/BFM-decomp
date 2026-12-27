@@ -23,7 +23,7 @@ LAB_ce00:
     param_2[2] = param_1->unk98.u.vz;
     if ((psVar4->unk5C.h.unk5C & 8) != 0) {
         param_3[1] = param_2[1] + 0xc;
-        iVar3 = func_80135A4C(psVar4->unk20.val,
+        iVar3 = func_80135A4C(psVar4->unk20.m,
                               psVar4->unk58, param_2, param_3);
         if (iVar3 == 0) goto LAB_cec4;
         uVar1 = param_3[0];

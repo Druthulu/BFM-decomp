@@ -702,7 +702,6 @@ LAB_80180740:
 
 void func_80184494(void *a0) {
 
-    extern u8 engData_8017EF34[];
     s32 ptr;
     u16 val;
 
@@ -1072,7 +1071,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 void func_80185278(void *a0) {
 
-    extern u8 engData_8017EF34[];
     s32 res1, res2, arr_elem;
     void *ptr;
     u16 idx;

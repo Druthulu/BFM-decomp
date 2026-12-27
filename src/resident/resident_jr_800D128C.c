@@ -47,7 +47,7 @@ s32 func_800D128C(s32 arg0, s32 arg1) {
     /* func_8014BB24 under a second declaration: cross-jump compares call targets by the
      * symbol-name POINTER (rtx_renumbered_equal_p, jump.c:3991-3992), so case 117's call stays
      * apart from case 1's (METHOD step 3 declaration alias; same bytes, same relocation). */
-    extern void func_8014BB24_alt(s32, s32, s32) __asm__("func_8014BB24");
+    extern void func_8014BB24_alt(Unkstruct_80126B58 *, s32, s32) __asm__("func_8014BB24");
 
     switch ((u8)arg0) {
     case 9:

@@ -1210,7 +1210,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 void func_80188BB0(void *a0) {
 
-    extern u8 engData_8017EF34[];
     s32 res1, res2, arr_elem;
     void *ptr;
     u16 idx;
@@ -1530,7 +1529,6 @@ extern void func_800D23D0(void *a0);
 /* $v0 at exit: addiu $v0, $v0, 0x1 at ov_SC02_017:0x80189598; no byte-neutral return: `return 0;` moved `lhu v1,2(s3)` at +0x20C, ov_SC02_017 objdump */
 s32 func_80189384(s32 param_1) {
 
-    extern M2C_UNK engData_8017EF34;
 
     Unkstruct_8013B83C s60;
     SVECTOR_80184F08 sStack_58;

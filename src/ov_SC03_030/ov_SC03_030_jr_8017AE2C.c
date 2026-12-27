@@ -2343,7 +2343,6 @@ s32 func_80180054(SVec_80180054 *p, s32 dist)
 
 #include "common.h"
 
-extern u8 engData_8017EF34;
 
 void func_801802BC(s32 a0)
 {
@@ -2442,7 +2441,6 @@ void func_8018055C(void *a0) {
     }
 }
 
-extern u8 engData_8017EF34;
 
 void func_801805BC(void *a0)
 {
@@ -2477,7 +2475,6 @@ void func_801805BC(void *a0)
 #undef SHARED_FN
 
 void func_801806A4(void *a0) {
-    extern u8 engData_8017EF34;
     s32 v0;
 
     v0 = ((s32 (*)(void))guess_AllocModelObject)();
@@ -2517,7 +2514,6 @@ void func_801807A0(void *a0) {
     }
 }
 
-extern u8 engData_8017EF34;
 
 void func_80180800(s32 a0) {
     s32 v0;
@@ -2690,7 +2686,6 @@ void func_80180DAC(void *a0) {
     }
 }
 
-extern u8 engData_8017EF34;
 
 void func_80180E0C(s32 param_1) {
     s32 ret;

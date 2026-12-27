@@ -1149,7 +1149,6 @@ s32 func_8017FFD0(s32 param_1)
      * through a cast function pointer exactly as that neighbour does for guess_AllocModelObject. */
     extern u8 D_801EB39C[];
     extern u8 D_801ED25C[];
-    extern void (*engData_8017EF34[])(void *);
     extern u8 D_80183A40[];
     extern u16 D_801F32D0;
     extern s32 D_801F32DC;

@@ -785,7 +785,6 @@ void func_8017BEBC(s32 arg0)
 
 
 /* ---- the four light-volume descriptors (stride 0x1C) --------------------- */
-extern s32 engData_801A57C0;
 extern s32 D_80197C34;
 
 /* ---- the box-containment test for one vertex against one light box ------- */
@@ -900,7 +899,7 @@ void func_8017BF14(s32 arg0, s32 lim)
     r1 = 0;
     r0 = 0;
 
-    if (engData_801A57C0) {
+    if (engData_801A57C0[0].f0) {
         cx0 = D_80197C2C;
         cy0 = D_80197C2E;
         r0lo = D_80197C34 - 0x200;

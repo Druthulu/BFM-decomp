@@ -427,27 +427,7 @@ Unkstruct_8011D030 *aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (71 ins). switch binary-tree; s1 angle = pin-source-of-copy ($5 temp + retie); 2nd-block double-load + 0x80-clobber via $v1/$v0/$a0 pins + lazy hi-pin reusing dead c80 reg
 
-int func_80148AFC(void *a0) {
-
-    s32 p = (s32)a0;
-    s32 iVar5 = ((Unkstruct_80126B58 *)p)->unk20.val;
-    s32 tmp = (ratan2(guess_g_ActiveCamera->unk3C.w.unk44 - guess_g_ActiveCamera->unk3C.w.unk50,
-                      guess_g_ActiveCamera->unk3C.w.unk48 - guess_g_ActiveCamera->unk3C.w.unk3C) - 0x400) & 0xFFF;
-    s32 ang = tmp;
-
-    switch (((Unkstruct_80126B58 *)p)->unkA9) {
-    case 0x41:
-        return engData_80180700[((Unkstruct_80126B58 *)p)->unkAA.u >> 12](a0, tmp) & 0xFF;
-    case 0x53:
-    case 0x73:
-        if ((((Unkstruct_80126B58 *)p)->unkAE & 0xFF) == 0x80 && (((Unkstruct_80126B58 *)p)->unkAE >> 8) == 0x80) {
-            return 0;
-        }
-        tmp = ratan2((((Unkstruct_80126B58 *)p)->unkAE & 0xFF) - 0x80, 0x80 - (((Unkstruct_80126B58 *)p)->unkAE >> 8));
-        *(u16 *)(iVar5 + 0x12) = (ang + tmp) & 0xFFF;
-        return 1;
-    }
-}
+#include "../shared/ov/func_80148AFC.h"
 
 
 #define SHARED_FN func_80148C18
@@ -1265,37 +1245,7 @@ extern void func_800139C8(s32 a0, void *a1, void *a2);
 
 
 
-void func_801506A4(s32 arg0, s32 arg1) { extern u16 ag_PlayerHp_u __asm__("g_PlayerHp");
-    extern void func_80150820(int, unsigned short);
-
-    int mode;
-
-    mode = ((Unkstruct_801202A0 *)arg1)->unk0;
-    ((Unkstruct_801202A0 *)arg1)->unk5C.h.unk5C |= 1;
-    switch (mode) {
-    case 0x31:
-        ((void(*)(int))guess_PlaySoundUnlessSkipped)(0x452);
-        ((void(*)(int, unsigned))func_8014ADA8)(((int)arg0), engData_80180868[((Unkstruct_801202A0 *)arg1)->unk70]);
-        ((void(*)(int, int, unsigned))guess_SpawnSmallObjectType1DAbove)(((int)arg0), 3, engData_80180868[((Unkstruct_801202A0 *)arg1)->unk70]);
-        break;
-    case 0x32:
-        if ((ag_PlayerHp_u) != 0) {
-            ((void(*)(int))guess_PlaySoundUnlessSkipped)(0x452);
-            ((void(*)(int, unsigned, int))func_8014BB24)(((int)arg0), engData_80180870[((Unkstruct_801202A0 *)arg1)->unk70], 1);
-            ((void(*)(int, int, unsigned))guess_SpawnSmallObjectType1DAbove)(((int)arg0), 2, engData_80180870[((Unkstruct_801202A0 *)arg1)->unk70]);
-        }
-        break;
-    case 0x33:
-        ((void(*)(int))guess_PlaySoundUnlessSkipped)(0x452);
-        func_80150820(((int)arg0), engData_80180878[((Unkstruct_801202A0 *)arg1)->unk70]);
-        break;
-    case 0xC5:
-    case 0x27B:
-        ((void(*)(int))guess_PlaySoundUnlessSkipped)(0x452);
-        func_8015086C(((int)arg0));
-        break;
-    }
-}
+#include "../shared/ov/func_801506A4.h"
 
 
 

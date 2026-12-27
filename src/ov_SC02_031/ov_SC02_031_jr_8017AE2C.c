@@ -2354,7 +2354,6 @@ void func_8017F590(void *a0) {
                                       /* 0x34 */
 
 /* ---- the single light-volume descriptor ---------------------------------- */
-extern s32 engData_801A57C0;
 extern s32 D_801B79F4;
 
 void func_8017F5B4(s32 arg0, s32 arg1, s32 arg2)
@@ -2414,7 +2413,7 @@ void func_8017F5B4(s32 arg0, s32 arg1, s32 arg2)
     func_800547D8(arg2, &mtx);
     func_80052E38(&mtx);
 
-    if (engData_801A57C0) {
+    if (engData_801A57C0[0].f0) {
         cx = D_801B79EC;
         cy = D_801B79EE;
         r = D_801B79F4;
@@ -4334,7 +4333,7 @@ void func_80184238(void *a0) {
  *                   L6479 / L6504 / L6529.  The draft's `(s32, s32)` form caused
  *                   the 7697-vs-6529 conflict.  Conformed here; the type
  *                   disagreement is pushed to a cast at the call site.
- *   engData_8017EF34    : TU declares `extern u8 engData_8017EF34[];` (block scope, L3467).
+ *   engData_8017EF34    : TU declares `extern Unkstruct_80185680_2 engData_8017EF34[];` (block scope, L3467).
  *                   Conformed; `(s32)engData_8017EF34` == `(s32)&engData_8017EF34`.
  *   func_801788B8 : verbatim from TU L2532 / L7756 (below the splice point).
  *   guess_InitActorModel, D_80189450, func_80184358, func_80184274 : no other
@@ -4349,7 +4348,6 @@ void func_80184238(void *a0) {
 
 void func_80184274(s32 a0) {
 
-    extern u8 engData_8017EF34[];
     s32 s0 = a0;
     if (guess_InitActorModel(a0, (s32)&D_80189450)) {
         ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
@@ -4400,7 +4398,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 void func_801843F0(void *a0) {
 
-    extern u8 engData_8017EF34[];
     s32 res1, res2, arr_elem;
     void *ptr;
     u16 idx;

@@ -591,7 +591,6 @@ void func_8017E044(void *a0) {
 
 void func_8017E080(void *a0) {
 
-    extern u8 engData_8017EF34[];
     if (guess_InitActorModel((s32)a0, (s32)D_8018F8BC) != 0) {
         u16 v1 = CAST_SIGN(u16, (s32)a0, 0x70);
 
@@ -693,7 +692,6 @@ void func_8017E3B4(void *a0) {
     D_8018F95C[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern u8 engData_8017EF34[];
 
 void func_8017E3F0(a0)
 void *a0;
@@ -712,7 +710,6 @@ void *a0;
     }
 }
 
-extern u8 engData_8017EF34[];
 
 void func_8017E498(arg0)
 s32 arg0;

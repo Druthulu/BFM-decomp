@@ -687,7 +687,6 @@ void func_8017C1EC(s32 a0)
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern u8 engData_8017EF34[];
     s32 s0;
 
     s0 = ((s32 (*)(void))guess_AllocModelObject)();

@@ -67,7 +67,6 @@ void func_8017F0D8(void *a0) {
     D_8019E2A4[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern u8 engData_8017EF34[];
 
 void func_8017F114(void *a0) {
     if (guess_InitActorModel((s32)a0, (s32)&D_8019E1B8) != 0) {
@@ -84,7 +83,6 @@ void func_8017F114(void *a0) {
     }
 }
 
-extern u8 engData_8017EF34[];
 
 void func_8017F1BC(arg0)
 s32 arg0;

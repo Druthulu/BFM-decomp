@@ -868,7 +868,6 @@ void func_80184ACC(void *a0) {
 }
 
 void func_80184B08(s32 param_1) {
-    extern s32 engData_8017EF34;
     extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
     s32 v0;
 

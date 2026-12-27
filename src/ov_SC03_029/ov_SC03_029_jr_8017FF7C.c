@@ -13,7 +13,6 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8();
 extern void RotTransSV(void *a0, void *a1, void *a2);
-extern u8 engData_8017EF34[];
 
 void func_8017FF7C(s32 a0in) {
     s32 arg0;
@@ -1249,7 +1248,6 @@ void func_8018246C(void) {
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern u8 engData_8017EF34[];
 
 void func_80182580(void *a0) {
     void *s0;
@@ -1284,7 +1282,6 @@ void func_80182630(void *a0) {
     D_8018BCC4[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern u8 engData_8017EF34[];
 
 void func_8018266C(void *a0) {
     void *s0;
@@ -1432,7 +1429,7 @@ void func_80182958(void *a0) {
  *                   L6479 / L6504 / L6529.  The draft's `(s32, s32)` form caused
  *                   the 7697-vs-6529 conflict.  Conformed here; the type
  *                   disagreement is pushed to a cast at the call site.
- *   engData_8017EF34    : TU declares `extern u8 engData_8017EF34[];` (block scope, L3467).
+ *   engData_8017EF34    : TU declares `extern Unkstruct_80185680_2 engData_8017EF34[];` (block scope, L3467).
  *                   Conformed; `(s32)engData_8017EF34` == `(s32)&engData_8017EF34`.
  *   func_801788B8 : verbatim from TU L2532 / L7756 (below the splice point).
  *   guess_InitActorModel, D_8018BDB8, func_80182B34, func_80182A50 : no other
@@ -1447,7 +1444,6 @@ void func_80182958(void *a0) {
 
 void func_80182A50(s32 a0) {
 
-    extern u8 engData_8017EF34[];
     s32 s0 = a0;
     if (guess_InitActorModel(a0, (s32)&D_8018BDB8)) {
         ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
@@ -3141,7 +3137,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 void func_80185434(void *a0) {
 
-    extern u8 engData_8017EF34[];
     s32 res1, res2, arr_elem;
     void *ptr;
     u16 idx;
@@ -3470,7 +3465,6 @@ void func_80185BD8(s32 a0) {
 
 #include "common.h"
 
-extern u8 engData_8017EF34[];
 
 void func_80185C4C(s32 a0) {
     s32 s0;

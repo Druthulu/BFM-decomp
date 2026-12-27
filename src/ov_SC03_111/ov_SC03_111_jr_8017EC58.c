@@ -960,7 +960,6 @@ void func_80181054(void *a0) {
     D_80188B60[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern u8 engData_8017EF34[];
 
 void func_80181090(void *a0) {
     s32 r;
@@ -1002,7 +1001,6 @@ void func_80181090(void *a0) {
 
 void func_80181178(void *a0)
 {
-    extern u8 engData_8017EF34[];
     s32 e;
 
     e = (s32)a0;
@@ -2581,7 +2579,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 void func_80184130(void *a0) {
 
-    extern u8 engData_8017EF34[];
     s32 res1, res2, arr_elem;
     void *ptr;
     u16 idx;

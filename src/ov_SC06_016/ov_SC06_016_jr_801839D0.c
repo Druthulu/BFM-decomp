@@ -76,7 +76,6 @@ void func_80183BBC(void *a0) {
     D_8019A5DC[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern u8 engData_8017EF34[];
 
 void func_80183BF8(a0)
 void *a0;
@@ -95,7 +94,6 @@ void *a0;
     }
 }
 
-extern u8 engData_8017EF34[];
 
 void func_80183CA0(arg0)
 s32 arg0;

@@ -189,7 +189,6 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
                                       /* 0x34 */
 
 /* ---- the three light-volume descriptors ---------------------------------- */
-extern s32 engData_801A57C0;
 extern s32 D_801D25C4;
 
 /* ---- the box-containment test for one vertex against one light box ------- */
@@ -276,7 +275,7 @@ void func_8017E778(s32 arg0)
     r1 = 0;
     r0 = 0;
 
-    if (engData_801A57C0) {
+    if (engData_801A57C0[0].f0) {
         cx0 = D_801D25BC;
         cy0 = D_801D25BE;
         r0lo = D_801D25C4 - 0x80;

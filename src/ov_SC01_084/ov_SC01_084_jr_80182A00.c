@@ -1459,7 +1459,6 @@ void func_801849D8(void *a0) {
         M2C_FIELD(a0, s16 *, 0xA) = -0x4BD;
     }
 
-extern s32 engData_8017EF34[];
 extern s16 D_801C7748;
 
 void func_801849E4(s32 param_1) {
@@ -2281,7 +2280,6 @@ extern void func_800D23D0(void *a0);
 /* $v0 at exit: addiu $v0, $v0, 0x1 at ov_SC01_084:0x801860AC; no byte-neutral return: `return 0;` moved `lhu v1,2(s3)` at +0x20C, ov_SC01_084 objdump */
 s32 func_80185E98(s32 param_1) {
 
-    extern M2C_UNK engData_8017EF34[0];
 
     Unkstruct_8013B83C s60;
     SVECTOR_80184F08 sStack_58;

@@ -1544,7 +1544,6 @@ void func_8019070C(s32 a0) {
 
 void func_80190798(s32 a0)
 {
-    extern s32 engData_8017EF34[];
 
     s32 s0;
     u16 t;
@@ -1630,7 +1629,6 @@ void func_801908C0(s32 a0)
 #include "../shared/ov/cls_14b3190f24d4.h"
 #undef SHARED_FN
 
-extern s32 engData_8017EF34[];
 
 void func_80190A54(s32 param_1)
 {

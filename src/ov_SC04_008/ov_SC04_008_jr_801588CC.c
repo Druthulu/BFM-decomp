@@ -88,7 +88,7 @@ extern s16 guess_g_BackgroundLayerPriority[]; // Names ledger: config/names.tsv 
 extern u16 D_801270C0;
 extern u32 guess_g_PlayerModelObject[]; // Names ledger: config/names.tsv guess_g_PlayerModelObject
 
-#include "../shared/ov/func_801596F0__501091d3.h"
+#include "../shared/ov/func_801596F0.h"
 
 
 #define SHARED_FN func_80159874
@@ -103,7 +103,7 @@ extern u32 guess_g_PlayerModelObject[]; // Names ledger: config/names.tsv guess_
 
 #include "../shared/ov/func_801598E0.h"
 
-#include "../shared/ov/func_80159968__90b7fc31.h"
+#include "../shared/ov/func_80159968.h"
 
 
 

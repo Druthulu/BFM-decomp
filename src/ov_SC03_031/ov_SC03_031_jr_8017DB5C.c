@@ -585,7 +585,6 @@ void func_8017F074(void *a0) {
 
 void func_8017F0B0(s32 param_1) {
     extern void (*D_801860AC[])(void);
-    extern u8 engData_8017EF34[];
     extern s32 guess_TestGameFlag(s32 arg);
     s32 idx;
     s32 v;
@@ -891,7 +890,6 @@ void func_8017FB84(void *a0) {
 #undef SHARED_FN
 
 void func_8017FC24(void *a0) {
-    extern u8 engData_8017EF34[];
     s32 v0;
     s32 ptr;
 
@@ -1440,7 +1438,6 @@ void func_80180D40(void *a0)
 
 void func_80180DF8(s32 a0) {
 
-    extern u8 engData_8017EF34[];
     s32 s0 = a0;
 
     if (guess_InitActorModel(a0, (s32)D_801865E4)) {
@@ -1896,7 +1893,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 void func_80181B78(void *a0) {
 
-    extern u8 engData_8017EF34[];
     s32 res1, res2, arr_elem;
     void *ptr;
     u16 idx;

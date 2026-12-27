@@ -13,7 +13,7 @@ s32 func_8014D2A0(Unkstruct_80126B58 *arg0, void *a1, void *a2)
                 ((t = p->unk58) != 0) &&
                 (p != arg0->unk178) && (p != arg0->unk170) &&
                 (p->unk8.i.hi.s >= arg0->unk8.i.hi.s) &&
-                (func_80135A4C(p->unk20.val, t, (s32 *)a1, (s32)arg2) != 0)) {
+                (func_80135A4C(p->unk20.m, t, (s32 *)a1, (s32)arg2) != 0)) {
                 arg0->unk4.i.hi.u = arg2[0];
                 arg0->unk8.i.hi.u = arg2[1];
                 arg0->unkC.i.hi.u = arg2[2];

@@ -162,7 +162,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 void func_801856A4(void *a0) {
 
-    extern u8 engData_8017EF34[];
     s32 res1, res2, arr_elem;
     void *ptr;
     u16 idx;

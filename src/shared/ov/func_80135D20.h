@@ -10,7 +10,7 @@ s32 func_80135D20(s32 arg0, s32 arg1, u16 *arg2)
     sp[0] = arg2[0];
     sp[1] = arg2[1] + 0x300;
     sp[2] = arg2[2];
-    switch (((s32 (*)(void *, s32, s16 *, s16 *))func_80135480)((void *)arg0, arg1, (s16 *)arg2, (s16 *)sp)) {
+    switch (func_80135480((Unkstruct_8001C9D0 *)arg0, arg1, (Vec3s *)arg2, (Vec3s *)sp)) {
     case 0:
         return 0;
     case 1:
@@ -58,7 +58,7 @@ body:
     }
     return 0;
 elsepath:
-    if (func_801345F8(arg1) != 0) {
+    if (func_801345F8((Map_80133AB0 *)arg1) != 0) {
         goto hit;
     }
     return 0;

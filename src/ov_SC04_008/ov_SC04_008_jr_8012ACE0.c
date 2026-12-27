@@ -628,7 +628,6 @@ extern u16 g_PlayerHp;
 #undef SHARED_FN
 
 
-extern void (*engData_8017F130[])(void);
 
 #define SHARED_FN func_80131EEC
 #define SHARED_SLOT engData_8017F130
@@ -665,7 +664,7 @@ extern void (*engData_8017F130[])(void);
  * below is this function's own. engData_8017F134 == engData_8017F130 + 4 is a SEPARATE
  * per-overlay symbol and is referenced BY NAME, never as base+literal (§84). */
 
-#include "../shared/ov/func_80132018__89c919f4.h"
+#include "../shared/ov/func_80132018.h"
 
 
 #define SHARED_FN func_801320D0
@@ -824,22 +823,9 @@ extern void (*engData_8017F130[])(void);
 // @class: plumbing
 // @unstuck(P36): none — MATCH
 
-void func_801336E8(void *a0, int a1, int a2) {
-    if (a0 != 0) {
-        (*(void * *)&engData_801A4448) = a0;
-        ((void (*)(void))guess_RelocateHeaderOffsets)();
-    }
-    (*(int *)&engData_801A444C) = a1;
-    engData_801A4450 = a2;
-}
+#include "../shared/ov/func_801336E8.h"
 
-void func_8013373C(s16 arg0) {
-    s32 temp = engData_801A444C[arg0];
-    if (temp != 0) {
-        engData_801A4448 = temp;
-        guess_RelocateHeaderOffsets(temp);
-    }
-}
+#include "../shared/ov/func_8013373C.h"
 
 
 // @class: regalloc-order
@@ -847,173 +833,13 @@ void func_8013373C(s16 arg0) {
 
 
 
-s32 func_80133784(s32 arg0, SVECTOR *arg1, SVECTOR *arg2) {
-    extern SVECTOR * engData_8017F198;
-    extern SVECTOR * engData_8017F19C;
-    extern s16 engData_801A4454;
-
-    s32 flags;
-    s16 same;
-    s16 tries;
-    s32 hits;
-    s16 mode = arg0;
-    s32 r;
-
-    flags = 0;
-    tries = 0;
-    hits = 0;
-    same = 0;
-    engData_8017F198->pad = -0x7FFF;
-    engData_8017F19C->pad = 0x7FFF;
-    engData_8017F198->vx = arg1->vx;
-    engData_8017F198->vz = arg1->vz;
-    engData_8017F19C->vx = arg2->vx;
-    engData_8017F19C->vz = arg2->vz;
-    engData_801A4458 = 0;
-    engData_801A4454 = 0;
-
-    if (mode == 0) {
-        s16 dx = arg2->vx - arg1->vx;
-        s16 dy = arg2->vy - arg1->vy;
-        s16 dz = arg2->vz - arg1->vz;
-        if (dx == 0 && dy == 0) {
-            same = (dz == 0);
-        }
-        engData_8017F198->vy = arg1->vy - 4;
-        r = func_80047D3C(dx * dx + dz * dz);
-        if (r < 3) {
-            r = 4;
-        } else if (r < 5) {
-            r += 1;
-        }
-        engData_8017F19C->vy = arg2->vy + r + 1;
-    } else {
-        engData_8017F198->vy = arg1->vy;
-        if (mode == 2) {
-            engData_8017F19C->vx = engData_8017F198->vx;
-            engData_8017F19C->vy = engData_8017F198->vy + 6;
-            same = 1;
-            engData_8017F19C->vz = engData_8017F198->vz;
-        } else {
-            engData_8017F19C->vy = arg2->vy;
-        }
-    }
-
-    while (1) {
-        r = func_80133AB0(mode, engData_8017F198->vx, engData_8017F198->vz, engData_801A4448);
-        if (r == 0) break;
-        hits |= r;
-        if (same) break;
-        if (tries++ >= 5) {
-            engData_8017F19C->vx = engData_8017F198->vx;
-            engData_8017F19C->vy = engData_8017F198->vy;
-            flags = 0x2000;
-            engData_8017F19C->vz = engData_8017F198->vz;
-            goto store_out;
-        }
-    }
-
-    if ((s16)hits != 0 || engData_801A4454 != 0) {
-        s16 t = engData_8017F198->pad;
-        if (t >= -0xBCB) {
-            if (t < -0x578) {
-                flags |= 0x4000;
-            } else {
-                flags |= 0x8000;
-            }
-        }
-        if (engData_8017F19C->pad < -0xBCB) {
-            flags |= 0x2000;
-        }
-    store_out:
-        arg2->vx = engData_8017F19C->vx;
-        arg2->vy = engData_8017F19C->vy;
-        arg2->vz = engData_8017F19C->vz;
-        arg2->pad = engData_801A4458;
-        return flags & 0xFFFF;
-    }
-    arg2->pad = engData_801A4458;
-    return 0;
-}
+#include "../shared/ov/func_80133784.h"
 
 
 
 
 
-s32 func_80133AB0(s16 flag, s16 x, s16 y, s32 arg3)
-{
-    extern SVECTOR *engData_8017F19C;
-    extern SVECTOR *engData_8017F198;
-    extern SVECTOR *engData_8017F1A4;
-    extern s16 engData_801A4454;
-
-    Map_80133AB0 *map = (Map_80133AB0 *)arg3;
-    u16 *pA = ((u16 *)engData_8017F19C);
-    u16 *pB = ((u16 *)engData_8017F198);
-    u16 *pC = ((u16 *)engData_8017F1A4);
-    u32 X, Y, cell;
-    u16 Xc, Yc;
-    u16 k, off;
-    u16 cnt;
-    u16 *cp, *lst;
-    u8 *s0;
-    u16 raw;
-    u32 hib;
-    u16 harg;
-    s32 ret;
-    void *p0C, *p10;
-    u8 *p14, *p18, *p1C;
-    u16 *cells;
-
-    pC[0] = pA[0] - pB[0];
-    pC[1] = pA[1] - pB[1];
-    pC[2] = pA[2] - pB[2];
-
-    X = ((((u16)x + 0x8000) >> 7) & 0x1ff) - map->ox;
-    Xc = X;
-    if (!((X & 0xffff) < map->w))
-        return 0;
-    Y = ((((u16)y + 0x8000) >> 7) & 0x1ff) - map->oy;
-    Yc = Y;
-    if (!((Y & 0xffff) < map->h))
-        return 0;
-
-    cell = Yc * map->w + Xc;
-    cells = map->cells;
-    p14 = map->p14;
-    p0C = map->p0C;
-    p10 = map->p10;
-    p18 = map->p18;
-    p1C = map->p1C;
-    k = cell * 2;
-    cp = (u16 *)(k * 2 + (u32)cells);
-    off = cp[0];
-    cnt = cp[1];
-    lst = (u16 *)(p14 + off);
-
-    while (cnt-- != 0) {
-        raw = *lst;
-        hib = raw & 0x8000;
-        harg = hib;
-        if (hib == 0) {
-            s0 = p18 + raw * 18;
-        } else {
-            s0 = p1C + (raw & 0x7fff) * 22;
-        }
-        ret = (s16)func_80133CD4((s16)(harg | flag), s0, p10, p0C);
-        if (ret != 0) {
-            if (ret > 0)
-                engData_801A4458 = *(u16 *)s0;
-            return 1;
-        }
-        lst++;
-        if (engData_801A4454 != 0) {
-            engData_801A4458 = *(u16 *)s0;
-            return 0;
-        }
-    }
-    return 0;
-}
+#include "../shared/ov/func_80133AB0.h"
 
 
 
@@ -1033,97 +859,14 @@ s32 func_80133AB0(s16 flag, s16 x, s16 y, s32 arg3)
 
 
 
-s32 func_801343C4(s32 angle, s32 p1, s32 p2)
-{
-    extern s16 * engData_8017F198;
-    extern s16 * engData_8017F19C;
-    extern u16 engData_801A4454;
-
-    s16 *pac;
-    s16 *pb0;
-    s16 *pacs, *pb0s;
-    u16 *pb0u;
-    int a1v, a2v, d94, b0;
-    int sangle = ((s16)angle);
-
-    pac = engData_8017F198;
-    d94 = engData_801A4448;
-    pb0 = engData_8017F19C;
-    pac[0] = ((u16 *)p1)[0];
-    pac[1] = ((u16 *)p1)[1];
-    pac[2] = ((u16 *)p1)[2];
-    pb0[0] = ((SVECTOR *)p2)->vx;
-    pb0[1] = ((SVECTOR *)p2)->vy;
-    pb0[2] = ((SVECTOR *)p2)->vz;
-
-    a1v = pac[0]; a2v = pac[2];
-    engData_801A4458 = 0;
-    engData_801A4454 = 0;
-    if (((int (*)(int, s16, s16, int))func_80133AB0)(sangle, a1v, a2v, d94)) {
-    setdst:
-        pb0u = (u16 *)engData_8017F19C;
-        ((SVECTOR *)p2)->vx = pb0u[0];
-        ((SVECTOR *)p2)->vy = pb0u[1];
-        ((SVECTOR *)p2)->vz = pb0u[2];
-        ((SVECTOR *)p2)->pad = engData_801A4458;
-        return 1;
-    }
-
-    pacs = engData_8017F198;
-    pb0s = engData_8017F19C;
-    b0 = pb0s[0];
-    if ((pacs[0] & 0xFF80) == (b0 & 0xFF80) &&
-        (pacs[2] & 0xFF80) == (pb0s[2] & 0xFF80)) {
-        return 0;
-    }
-    if (((int (*)(int, s16, s16, int))func_80133AB0)(sangle, b0, pb0s[2], engData_801A4448)) {
-        goto setdst;
-    }
-    return 0;
-}
+#include "../shared/ov/func_801343C4.h"
 
 
 
 // @class: schedule
 
 
-s32 func_80134510(SVECTOR *param) {
-    extern Foo_80134510_80134510 * engData_8017F198;
-    extern Foo_80134510_80134510 * engData_8017F19C;
-
-    s32 ret = 0;
-    Foo_80134510_80134510 *b0 = engData_8017F19C;
-    Foo_80134510_80134510 *ac = engData_8017F198;
-    u16 t0 = (u16)param->vx;
-    u16 t2, t4;
-
-    param->pad = 0;
-    ac->vx = t0;
-    b0->vx = t0;
-    t2 = (u16)param->vy;
-    ac->vy = t2 - 4;
-    b0->vy = t2 + 0x2FC;
-    t4 = (u16)param->vz;
-    ac->vz = t4;
-    b0->vz = t4;
-
-    if (func_801345F8((*(s32*)&engData_801A4448)) != 0) {
-        s16 x;
-        param->vy = engData_8017F1A0->vy - 2;
-        x = engData_8017F198->pad;
-        if (x >= -3019) {
-            if (x < -1400) {
-                ret = 0x4000;
-            } else {
-                ret = 0x8000;
-            }
-        } else {
-            ret = 0x2000;
-        }
-        engData_8017F198->pad = engData_801A4458;
-    }
-    return ret;
-}
+#include "../shared/ov/func_80134510.h"
 
 
 
@@ -1170,54 +913,7 @@ s32 func_80134510(SVECTOR *param) {
 
 
 
-s32 func_80135004(s32 arg0, SVECTOR *p1, SVECTOR *p2)
-{
-    extern s16 * engData_8017F19C;
-    extern s16 * engData_8017F198;
-    extern SVECTOR *engData_8017F1A4;
-
-    s16 *pb0;
-    s16 *pac;
-    s16 *pb8;
-    SVECTOR *pb4;
-    u16 ax, bx, ay, by, az, bz;
-    int id;
-    int a1v, a2v;
-
-    pb0 = engData_8017F19C;
-
-    ax = p2->vx; pac = engData_8017F198; pb0[0] = ax; bx = p1->vx; pb8 = ((s16 *)engData_8017F1A4); pac[0] = bx; pb8[0] = ax - bx;
-    ay = p2->vy; pb0[1] = ay; by = p1->vy; pac[1] = by; pb8[1] = ay - by;
-    az = p2->vz; pb0[2] = az; bz = p1->vz; pac[2] = bz; pb8[2] = az - bz;
-
-    id = ((int)arg0) & 0xFFFF;
-    a1v = pac[0]; a2v = pac[2];
-    engData_801A4458 = 0;
-
-    if (func_80134A74(id, a1v, a2v, engData_801A4448)) {
-    found:
-        pb4 = engData_8017F1A0;
-        p2->vx = pb4->vx;
-        p2->vy = pb4->vy;
-        p2->vz = pb4->vz;
-        p2->pad = engData_801A4458;
-        return 1;
-    }
-    {
-        u16 *qb;   /* engData_8017F198 -> $a0 (reloaded) */
-        int qa0;   /* engData_8017F19C[0], kept in $a1 for the 2nd-call arg */
-        u16 *qa;   /* engData_8017F19C -> $a2 (reloaded) */
-        qb = (u16 *)engData_8017F198;
-        qa = (u16 *)engData_8017F19C;
-        qa0 = qa[0];
-        if (((qb[0] & 0xFF80) == (qa0 & 0xFF80)) &&
-            ((qb[2] & 0xFF80) == (qa[2] & 0xFF80)))
-            return 0;
-        if (func_80134A74(id, (s16)qa0, (s16)qa[2], engData_801A4448))
-            goto found;
-        return 0;
-    }
-}
+#include "../shared/ov/func_80135004.h"
 
 
 
@@ -1225,39 +921,7 @@ s32 func_80135004(s32 arg0, SVECTOR *p1, SVECTOR *p2)
 // @class: schedule
 // @unstuck(P36): none — MATCH (62 ins, relocation-masked)
 
-int func_80135168(u16 arg0, u16 *p1, u16 *p2)
-{
-    /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
-       LATER function in this TU, which blocks a byte-true decl of a different type.
-       Declaration-only move (cookbook §100); the whole-binary byte-gate is the arbiter. */
-    extern SVECTOR *engData_8017F198;
-    extern SVECTOR *engData_8017F19C;
-    extern SVECTOR *engData_8017F1A4;
-    s16 *pb0;
-    s16 *pac;
-    s16 *pb8;
-    SVECTOR *pb4;
-    u16 ax, bx, ay, by, az, bz;
-    int a1v, a2v, d94;
-
-    pb0 = ((s16 *)engData_8017F19C);
-
-    ax = p2[0]; pac = ((s16 *)engData_8017F198); pb0[0] = ax; bx = p1[0]; pb8 = ((s16 *)engData_8017F1A4); pac[0] = bx; pb8[0] = ax - bx;
-    ay = p2[1]; pb0[1] = ay; by = p1[1]; pac[1] = by; pb8[1] = ay - by;
-    az = p2[2]; pb0[2] = az; bz = p1[2]; pac[2] = bz; pb8[2] = az - bz;
-
-    a1v = pac[0]; a2v = pac[2]; d94 = engData_801A4448;
-    ((H16 *)&engData_801A4458)->h = 0;
-    if (func_80134A74(arg0, a1v, a2v, d94)) {
-        pb4 = engData_8017F1A0;
-        p2[0] = pb4->vx;
-        p2[1] = pb4->vy;
-        p2[2] = pb4->vz;
-        p2[3] = engData_801A4458;
-        return 1;
-    }
-    return 0;
-}
+#include "../shared/ov/func_80135168.h"
 
 
 

@@ -56,7 +56,7 @@ a0v = a0;
   {
     goto fail;
   }
-  if (func_80135A4C(ent->unk20.val, ent->unk58, (s32 *) a1, (s32) a2) == 0)
+  if (func_80135A4C(ent->unk20.m, ent->unk58, (s32 *) a1, (s32) a2) == 0)
   {
     goto fail;
   }

@@ -1,8 +1,6 @@
 /* func_80135480: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
-s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, Vec3s *param_3, Vec3s *param_4)
+s32 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, Vec3s *param_3, Vec3s *param_4)
 {
-    extern SVECTOR * engData_8017F198;
-    extern SVECTOR * engData_8017F19C;
 
     Blk16_956C in0, in1, rotout;
     Mat32 mat2;
@@ -92,7 +90,7 @@ s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, Vec3s *param_3, Vec3
             p->vy = in1.b;
             p->vz = in1.c;
         }
-        return result;
+        return (s16)result;
     }
     {
         SVECTOR *p = engData_8017F198;

@@ -368,7 +368,6 @@ void func_8017DCD0(void *a0) {
 
 
 void func_8017DD24(s32 a0) {
-    extern u8 engData_8017EF34[];
     s32 t;
 
     if (guess_InitActorModel(a0, (s32)D_801892F0) != 0) {
@@ -399,7 +398,6 @@ void func_8017DD24(s32 a0) {
 
 
 void func_8017DE20(s32 a0) {
-    extern u8 engData_8017EF34[];
     void *a2;
     s32 t;
 
@@ -1579,7 +1577,6 @@ void func_8017FF74(s32 a0)
 
 void func_80180000(s32 a0) {
 
-    extern u8 engData_8017EF34[];
 
     s32 s0;
     u16 t;
@@ -1671,7 +1668,6 @@ void func_80180128(s32 a0)
 
 void func_801802BC(s32 param_1)
 {
-    extern u8 engData_8017EF34[];
 
     s32 v0;
 
@@ -1783,7 +1779,6 @@ extern void func_800D23D0(void *a0);
 /* $v0 at exit: addiu $v0, $v0, 0x1 at ov_SC06_008:0x8018078C; no byte-neutral return: `return 0;` moved `lhu v1,2(s3)` at +0x20C, ov_SC06_008 objdump */
 s32 func_80180578(s32 param_1) {
 
-    extern M2C_UNK engData_8017EF34;
 
     Unkstruct_8013B83C s60;
     SVECTOR_80184F08 sStack_58;
@@ -4499,7 +4494,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 void func_80185024(void *a0) {
 
-    extern u8 engData_8017EF34[];
     s32 res1, res2, arr_elem;
     void *ptr;
     u16 idx;

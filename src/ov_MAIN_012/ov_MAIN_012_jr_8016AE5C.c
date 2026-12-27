@@ -589,7 +589,7 @@ typedef void (*Handler)(Entry_tag *);
  * `*(s16 *)(p + 4) = -0xD7` emits `addiu $v0,$zero,-0xD7`; 0xFF29 as a u16 would not.
  */
 
-extern s32 guess_SjisToGlyphCodes(u8*, u8*);
+extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 
 #include "../shared/ov/func_8016E9EC.h"
 
@@ -1174,10 +1174,7 @@ extern s32 guess_SjisToGlyphCodes(u8*, u8*);
 
 
 
-void func_80170C74(Unkstruct_80126B58 *a0) {
-
-    engData_80182130[a0->unk215.u]();
-}
+#include "../shared/ov/func_80170C74.h"
 
 
 #include "../shared/ov/func_80170CB0.h"

@@ -67,6 +67,10 @@ Traps:
 - A `cls_` class that loses only some members to a landing fails `share_census --check --scope all`: its bytes then have a source without all sites
   (T40.c5 pilot of 5 families: 98 classes, 130 sites left; batch 1: 1,493 classes, 1,903 sites). A class whose members all land passes, also over several families. Land the groups
   with 0 in `cls_includes` (batches.tsv) by themselves: 146 families of batch 1 did, with no split class.
+- `--joint` compiles only files with a site. A retyped object or prototype can break the other files (T40.c8: 112 of 2,579): compile them all under DIR's
+  decls.tsv and edits.tsv (`probe_setup`, then `compiled(tu, [])`) before the rename commit.
+- A landed body that keeps a `LOWU`-type macro needs its rung-S ledger row; when `type_census --check-casts` says `unbacked`, run
+  `share_body.rekey_restruct` with the old header as the copy.
 - `--land` ends `NOT CLEAN` on a prototype that contradicts the one body (`LIE f`): correct the declaration it names, `scratch_cmp.py`, go on with step 5.
 - `--settle` writes `at commit` where no line survives; `struct_twins --gate` refuses that for an absorb row: cite the shared body's lines by hand.
 - splat refuses a second name for one address: the later family's site has `#define engData_A engData_B` (8017E338 in ov_MAIN_012).

@@ -6,13 +6,7 @@
     /* list ptr @ +0x90 */
    /* size 8, alignment 1 -> unaligned copy */
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern SVECTOR *engData_8017F19C;
-extern SVECTOR *engData_8017F198;
-extern SVECTOR *engData_8017F1A4;
 
-extern SVECTOR *engData_8017F198;
-extern SVECTOR *engData_8017F19C;
-extern SVECTOR *engData_8017F1A4;
 
 #include "../shared/ov/func_80135888.h"
 

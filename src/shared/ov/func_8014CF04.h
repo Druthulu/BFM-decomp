@@ -15,7 +15,7 @@ s32 func_8014CF04(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2) {
                         if (p != a0->unk178) {
                             if (p != a0->unk174) {
                                 if (p->unk8.i.hi.s >= a0->unk8.i.hi.s) {
-                                    if (func_80135A4C(p->unk20.val, t, (s32 *)a1, (s32)a2) != 0) {
+                                    if (func_80135A4C(p->unk20.m, t, (s32 *)a1, (s32)a2) != 0) {
                                         a0->unk174 = p;
                                         p->unk74 = 1;
                                         a0->unk4.i.hi.u = (u16)a2->x;

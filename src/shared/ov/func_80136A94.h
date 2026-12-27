@@ -1,6 +1,5 @@
 /* func_80136A94: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3) {
-    extern SVECTOR *engData_8017F1A0;
     extern SVECTOR guess_g_BoxHitCenterX;
     extern void ApplyMatrixSV(void *m, void *v0, void *v1);
     extern u16 guess_g_BoxHitCenterY;

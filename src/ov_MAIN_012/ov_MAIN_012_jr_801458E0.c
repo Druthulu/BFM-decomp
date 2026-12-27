@@ -550,27 +550,7 @@ extern void *memcpy(void *dst, const void *src, u32 n);
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (71 ins). switch binary-tree; s1 angle = pin-source-of-copy ($5 temp + retie); 2nd-block double-load + 0x80-clobber via $v1/$v0/$a0 pins + lazy hi-pin reusing dead c80 reg
 
-int func_80148AFC(void *a0) {
-
-    Unkstruct_80126B58 *p = (s32)a0;
-    RenderHead *iVar5 = p->unk20.h;
-    s32 tmp = (ratan2(guess_g_ActiveCamera->unk3C.w.unk44 - guess_g_ActiveCamera->unk3C.w.unk50,
-                      guess_g_ActiveCamera->unk3C.w.unk48 - guess_g_ActiveCamera->unk3C.w.unk3C) - 0x400) & 0xFFF;
-    s32 ang = tmp;
-
-    switch (p->unkA9) {
-    case 0x41:
-        return engData_80180700[p->unkAA.u >> 12](a0, tmp) & 0xFF;
-    case 0x53:
-    case 0x73:
-        if ((p->unkAE & 0xFF) == 0x80 && (p->unkAE >> 8) == 0x80) {
-            return 0;
-        }
-        tmp = ratan2((p->unkAE & 0xFF) - 0x80, 0x80 - (p->unkAE >> 8));
-        iVar5->unk10.w.unk12.u = (ang + tmp) & 0xFFF;
-        return 1;
-    }
-}
+#include "../shared/ov/func_80148AFC.h"
 
 
 #define SHARED_FN func_80148C18
@@ -1607,38 +1587,7 @@ extern void func_800139C8(s32 a0, void *a1, void *a2);
 
 #include "../shared/ov/func_801505FC.h"
 
-void func_801506A4(s32 arg0, Unkstruct_801202A0 *arg1) {
-
-    extern u16 aD80078EB4 __asm__("g_PlayerHp");
-
-    int mode;
-
-    mode = arg1->unk0;
-    arg1->unk5C.h.unk5C |= 1;
-    switch (mode) {
-    case 0x31:
-        ((void(*)(int))guess_PlaySoundUnlessSkipped)(0x452);
-        ((void(*)(int, unsigned))func_8014ADA8)(((int)arg0), engData_80180868[arg1->unk70]);
-        ((void(*)(int, int, unsigned))guess_SpawnSmallObjectType1DAbove)(((int)arg0), 3, engData_80180868[arg1->unk70]);
-        break;
-    case 0x32:
-        if ((*(unsigned short*)&aD80078EB4) != 0) {
-            ((void(*)(int))guess_PlaySoundUnlessSkipped)(0x452);
-            ((void(*)(int, unsigned, int))func_8014BB24)(((int)arg0), engData_80180870[arg1->unk70], 1);
-            ((void(*)(int, int, unsigned))guess_SpawnSmallObjectType1DAbove)(((int)arg0), 2, engData_80180870[arg1->unk70]);
-        }
-        break;
-    case 0x33:
-        ((void(*)(int))guess_PlaySoundUnlessSkipped)(0x452);
-        ((void (*)(int, unsigned))func_80150820)(((int)arg0), engData_80180878[arg1->unk70]);
-        break;
-    case 0xC5:
-    case 0x27B:
-        ((void(*)(int))guess_PlaySoundUnlessSkipped)(0x452);
-        func_8015086C(((int)arg0));
-        break;
-    }
-}
+#include "../shared/ov/func_801506A4.h"
 
 
 #include "../shared/ov/func_80150820.h"

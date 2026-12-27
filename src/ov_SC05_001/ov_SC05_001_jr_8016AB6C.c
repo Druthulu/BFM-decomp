@@ -14,214 +14,12 @@ extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern void func_800D23D0(void *a0);
 
-/* func_8016AB6C (ov_SC01_077 jr family, 188 ins, jtbl_801D8BC8) — Phase 26 crack
- * PIN-FREE.  Status: **MATCH (188 ins)**, jtbl VERIFIED exact.
- *
- * jtbl_801D8BC8 = 8 entries, bound `sltiu $v0,$v1,8`, default -> after-switch join.
- *   case 0->+0x88  1->+0xA8  2->+0x110  3->+0x130  4->+0x110  5->+0xA8  6->+0x178  7->+0x178
- * My .rodata relocs (8x R_MIPS_32 vs .text) are byte-identical to that:
- *   88 a8 110 130 110 a8 178 178   (objdump -r/-s -j .rodata scratch:match/func_8016AB6C/t.o)
- *
- * ============================================================================
- * LEVER 9 — THE CALL-SINK (the last 2 ins; NEW, generalizable).  See cookbook §48-B.
- * ============================================================================
- * FINAL RESIDUAL was 2 ins (idx 141/143): both present and byte-correct, only transposed
- * around `jal func_8001CE28`:
- *     mine  : addu $a1,$s0,$zero ; jal ; [delay] addu $a0,$s2,$zero
- *     target: addu $a0,$s2,$zero ; jal ; [delay] addu $a1,$s0,$zero
- *
- * It was NOT a scheduling residual (sched1 already emitted a0-then-a1, per calls.c:1878
- * which loads arg regs in ASCENDING arg order).  It was a REGALLOC residual:
- *
- *   The old shape `f(A,LIT); p = LIT;` created TWO pseudos: a block-local arg pseudo
- *   (reg145/150, holding the symbol) and a GLOBAL allocno `p` (reg79) fed by a copy at the
- *   end of each arm.  greg dump said:  `;; 79 preferences: 5 16`.
- *     - $5  copy-pref  <- the join's arg move  (set (reg:SI 5 a1) (reg 79))
- *     - $16 copy-pref  <- the arms' copies     (set (reg 79) (reg145))  ... because
- *       set_preference (global.c:1535) applies reg_renumber[], so a LOCALLY-allocated
- *       pseudo counts as its hard reg.
- *   find_reg's copy-preference override (global.c:~1000) scans hard regs `for (i = 0; i <
- *   FIRST_PSEUDO_REGISTER; i++)` — plain ASCENDING regno, NOT reg_alloc_order.  So $5 beats
- *   $16, deterministically.  The ONLY way $16 wins is if $5 is already in `used` when that
- *   scan runs, and the only reachable way to do that is
- *       allocno_calls_crossed[p] > 0  ->  find_reg sets used1 = call_used_reg_set (global.c:906)
- *       -> AND_COMPL(hard_reg_copy_preferences, used) strips $5 -> $16 is all that's left.
- *   reg79 crossed NO call (def after guess_SjisToGlyphCodes, last use before func_8001CE28), so $5 won.
- *   p in $a1 => the arms' copies became `move $5,$16`, cross_jump merged them to the top of
- *   the join (ahead of the a0 move), and reorg then slotted the a0 move.
- *
- * THE FIX — SINK THE CALL INTO THE ARMS (byte-proven, close=2 -> MATCH):
- *     BEFORE                                     AFTER
- *     if (c) { s3 = f(A1,P1)+3; p = P1; }        if (c) { s3 = f(A1,P1)+3; g(obj,P1); }
-
- *     else   { s3 = f(A2,P2)+9; p = P2; }        else   { s3 = f(A2,P2)+9; g(obj,P2); }
- *     g(obj, p);                                 // no join copy, no `p` at all
- *   Duplicating the call kills the cross-block pseudo `p` entirely.  The pointer is now a
- *   BLOCK-LOCAL pseudo per arm (lreg: "Register 144 used 3 times across 12 insns in block 13;
- *   crosses 1 call; pointer") -> LOCAL-alloc, crosses a call -> $s0, exactly as before, so the
- *   load-bearing "$16 occupant" that pushes arg0 off $s0 onto $s1 (lever 3) is PRESERVED.
- *   greg goes from "9 regs to allocate: ... 79 ..." to "8 regs to allocate:" (79 gone), and
- *   dispositions are unchanged: arg0=$s1, obj=$s2, var_s3=$s3, var_s0=$s0.
- *   The duplicated `[addu $a0,$s2][addu $a1,$s0][jal g]` tail is IDENTICAL in both arms after
- *   reload (same hard regs!), so jump2's cross_jump re-merges it into a single join block —
- *   ZERO extra bytes — and dbr then fills the jal slot with the nearest insn above it, which
- *   is now the a1 move.  Target shape, exactly.
- *
- * GENERAL RULE: when a value is defined in both arms of an if/else and consumed only by a
- * call in the join, gcc's join-copy makes it a global allocno whose ascending-scan copy-pref
- * hands it the ARG register.  If the target instead keeps it in a callee-saved reg, DUPLICATE
- * THE CALL INTO BOTH ARMS — cross_jump gives the bytes back for free, and the value demotes to
- * a call-crossing block-local, which local-alloc parks in $s0.  (Inverse of §48-A1: A1 sinks an
- * INIT to shorten a live range; this sinks the CONSUMER to delete the allocno outright.)
- *
- * LEVERS PROVEN HERE (see the report / cookbook):
- *  1. LOOP ROTATION (§46 L1, exact trigger): stmt.c:2255 expand_end_loop scans forward from the
- *     loop start label and stops at the FIRST CODE_LABEL, but sets last_test_insn on any
- *     unconditional `jump end_label` — which is exactly what `break` emits.  So `break` out of
- *     the first test rotates the loop (peels the test into a preheader).  `goto lout;` jumps to a
- *     USER label, not end_label, so last_test_insn stays 0 and the loop is NOT rotated.
- *     (`do{}while()` alone does NOT help: expand_exit_loop_if_false ends with a CODE_LABEL, so
- *     expand_end_loop's "already ends in a bare condjump" guard never fires.)
- *     Bonus: the unrotated loop is what keeps the s16 re-sign-extension INSIDE the loop
- *     (sll16/sra16 for the AND, and `sra 20` reusing that same `sll 16` for the >>4).
- *  2. `var_v1 = -0x1000;` AFTER the call, not before -> it no longer crosses the call -> $v1
- *     instead of a callee-saved reg.
- *  3. THE $s0/$s1 DIAL (new): `f(A,B); p = B;`  (literal args, then assign p from the SAME
- *     literal AFTER the call) makes cse rewrite `p = B` as a COPY of the call's arg pseudo.
- *     That arg pseudo is then live across the call yet stays BLOCK-LOCAL -> local_alloc gives it
- *     $s0 -> every global allocno live there now conflicts with hard reg $16 -> the big pointer
- *     (arg0) is pushed off $s0 onto $s1 and the whole allocation flips.  Writing `p = B; f(A,p);`
- *     instead merges them into ONE global allocno, no local, and arg0 takes $s0.  (99 -> 54.)
- *  4. §46 L2 refinement: a SAME-mode copy always dies (cse canon_reg/qty_first_reg).  A
- *     DIFFERENT-mode copy `(set (reg:QI x) (subreg:QI (reg:SI y)))` is not a plain reg-reg copy,
- *     so cse cannot merge the qtys and the copy insn SURVIVES.  That is how `var_c2 = var_s0;`
- *     materialises the target's `addu $v0,$s0,$zero`.  (187 -> 188 ins.)
- *  5. ANTI-DEP PINS A COPY EARLY: sched deterministically SINKS a copy to just before its
- *     consumers.  Reusing the SAME local (var_s0) as the if/else scratch, copying it out, then
- *     redefining var_s0 creates a WAR dep that pins the copy ahead of the redefinition — which
- *     also removes the live-range overlap so both share $s0.  (54 -> 22.)
- *  6. `t = x+1; x = t+1;` is folded by cse to `x = x+2`.  `t = x+1; x = t; x++;` keeps
- *     `addiu t,x,1 ; addiu x,t,1`.  (22 -> 21.)
- *  7. STORE-SINK: to get "compute chain A first, store A last", put A's store FIRST in the
- *     source — the backward list scheduler sinks a store (no dependents) but keeps the compute
- *     order.  (21 -> 8.)
- *  8. DELAY SLOT = source order: reorg takes the closest eligible insn before the jal, and the
- *     backward scheduler puts the HIGHEST-LUID (latest in source) of the tied independents
- *     nearest the call.  `var_s0 = 3;` written AFTER the call statement (sched still hoists it
- *     above the call — pseudos may cross calls at sched1) puts `addiu $s0,$zero,3` in the delay
- *     slot instead of the a1=0 arg move.  (8 -> 2.)
- */
-
 
 
 
 
 /* $v0 at exit: result of guess_FreeSmallObject or addiu $v0, $v0, 0x1 at ov_SC05_001:0x8016AE34; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x2A4, ov_SC05_001 objdump */
-s32 func_8016AB6C(s32 arg0) {
-    extern s32 guess_SjisToGlyphCodes(u8 *a0, u8 *a1);
-    extern void func_8001CE28(Unkstruct_800B5BD8 *a0, u8 *a1);
-
-    SVec_8016AB6C sp10;
-    SVec_8016AB6C sp18;
-    s16 var_s0;
-    s16 var_v1;
-    s16 var_s3;
-    s16 tmp;
-    s32 temp_v0;
-    u32 r;
-    u8 var_c2;
-    Unkstruct_800B5BD8 *obj;
-
-    temp_v0 = guess_IntToBcd(((Unkstruct_8011D030 *)arg0)->unk30.val.s, 0);
-    var_s0 = 3;
-    var_v1 = -0x1000;
-    ((Unkstruct_8011D030 *)arg0)->unk30.val.s = temp_v0;
-    do {
-        if (temp_v0 & var_v1) {
-            goto lout;
-        }
-        var_s0--;
-        var_v1 >>= 4;
-    } while (var_s0 >= 0);
-lout:
-    switch (((Unkstruct_8011D030 *)arg0)->unk2C.val.s) {
-    case 0:
-        ((Unkstruct_8011D030 *)arg0)->unk24.w.unk26.s = 1;
-        ((Unkstruct_8011D030 *)arg0)->unk24.w.unk24.s = 0x60;
-        ((Unkstruct_8011D030 *)arg0)->unk8.i.hi.u -= 0x20;
-        break;
-    case 1:
-    case 5:
-        ((Unkstruct_8011D030 *)arg0)->unk14.val = 0xFFF60000;
-        r = ((u32(*)())rand)();
-        tmp = var_s0 + 1;
-        var_s0 = tmp;
-        ((Unkstruct_8011D030 *)arg0)->unk10.val = (r & 0xF) - 8 << 0xF;
-        ((Unkstruct_8011D030 *)arg0)->unk18.val = ((r >> 4) & 0xF) - 8 << 0xF;
-        ((Unkstruct_8011D030 *)arg0)->unk24.w.unk26.s = 4;
-        ((Unkstruct_8011D030 *)arg0)->unk24.w.unk24.s = 0x80;
-        ((Unkstruct_8011D030 *)arg0)->unk30.val.s |= 0xA << (tmp * 4);
-        break;
-    case 2:
-    case 4:
-        ((Unkstruct_8011D030 *)arg0)->unk24.w.unk26.s = 4;
-        ((Unkstruct_8011D030 *)arg0)->unk24.w.unk24.s = 0x80;
-        ((Unkstruct_8011D030 *)arg0)->unk8.i.hi.u -= 0x18;
-        break;
-    case 3:
-        tmp = var_s0 + 1;
-        var_s0 = tmp;
-        var_s0++;
-        ((Unkstruct_8011D030 *)arg0)->unk24.w.unk26.s = 4;
-        ((Unkstruct_8011D030 *)arg0)->unk24.w.unk24.s = 0x80;
-        ((Unkstruct_8011D030 *)arg0)->unk8.i.hi.u -= 0x18;
-        ((Unkstruct_8011D030 *)arg0)->unk30.val.s = (((Unkstruct_8011D030 *)arg0)->unk30.val.s | (0xF << (tmp * 4))) * 0x10;
-        break;
-    case 6:
-    case 7:
-        obj = ((Unkstruct_800B5BD8 *(*)(s32))guess_AllocSpriteObject)(temp_v0);
-        if (obj == 0) {
-            ((void(*)(Unkstruct_8011D030 *))guess_FreeSmallObject)(((Unkstruct_8011D030 *)arg0));
-            return;
-        }
-        sp10.vx = ((Unkstruct_8011D030 *)arg0)->unk4.i.hi.u;
-        sp10.vy = ((Unkstruct_8011D030 *)arg0)->unk8.i.hi.u - 0x18;
-        sp10.vz = ((Unkstruct_8011D030 *)arg0)->unkC.i.hi.u;
-        ((void(*)(SVec_8016AB6C *, SVec_8016AB6C *, s32))func_800D20C0)(&sp10, &sp18, 6);
-        ((Unkstruct_8011D030 *)arg0)->unk4.i.hi.u = sp10.vx;
-        ((Unkstruct_8011D030 *)arg0)->unk8.i.hi.u = sp10.vy;
-        ((Unkstruct_8011D030 *)arg0)->unkC.i.hi.u = sp10.vz;
-        if (((Unkstruct_8011D030 *)arg0)->unk2C.val.s == 6) {
-            var_s3 = guess_SjisToGlyphCodes(engData_80181D34, engData_801A4990) + 3;
-            func_8001CE28(obj, engData_801A4990);
-        } else {
-            var_s3 = guess_SjisToGlyphCodes(engData_80181D44, engData_801A49B8) + 9;
-            func_8001CE28(obj, engData_801A49B8);
-        }
-        obj->head.unk8.w.unkE.s = var_s3;
-        obj->head.unk4.s |= 0x04000000;
-        if (((Unkstruct_8011D030 *)arg0)->unk2C.val.s == 6) {
-            obj->head.unk24.b.unk27.u = 0xB5;
-            var_s0 = 0x70;
-        } else {
-            obj->head.unk24.b.unk27.u = 0xAE;
-            var_s0 = 0xB0;
-        }
-        var_c2 = var_s0;
-        var_s0 = var_s3 >> 2;
-        obj->head.unk2E.s = -8;
-        obj->unk30.s = 0;
-        obj->head.unk24.b.unk26 = var_c2;
-        obj->head.unk24.b.unk25.u = var_c2;
-        obj->head.unk24.b.unk24.u = var_c2;
-        ((Unkstruct_8011D030 *)arg0)->unk20 = obj;
-        break;
-    }
-    ((Unkstruct_8011D030 *)arg0)->unk24.w.unk2A.s = 4 - (var_s0 * 4);
-    ((Unkstruct_8011D030 *)arg0)->unk24.w.unk28.s = var_s0;
-    ((Unkstruct_8011D030 *)arg0)->unk1C.s = 0xB;
-    ((Unkstruct_8011D030 *)arg0)->unk2.u++;
-}
+#include "../shared/ov/func_8016AB6C.h"
 
 #include "../shared/ov/func_8016AE5C.h"
 
@@ -758,7 +556,7 @@ typedef void (*Handler)(struct Entry_8016E95C *);
  * `*(s16 *)(p + 4) = -0xD7` emits `addiu $v0,$zero,-0xD7`; 0xFF29 as a u16 would not.
  */
 
-extern s32 guess_SjisToGlyphCodes(void *a0, void *a1);
+extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 
 #include "../shared/ov/func_8016E9EC.h"
 
@@ -1205,9 +1003,7 @@ extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv
 
 #include "../shared/ov/func_80170C44.h"
 
-void func_80170C74(void *a0) {
-    engData_80182130[((Unkstruct_80126B58 *)a0)->unk215.u]();
-}
+#include "../shared/ov/func_80170C74.h"
 
 
 #include "../shared/ov/func_80170CB0.h"

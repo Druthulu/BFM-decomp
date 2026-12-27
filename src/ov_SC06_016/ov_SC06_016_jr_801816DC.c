@@ -1123,7 +1123,6 @@ void func_8018384C(void *a0) {
 
 void func_80183888(void *a0) {
 
-    extern u8 engData_8017EF34[];
     if (guess_InitActorModel((s32)a0, (s32)D_8019A53C) != 0) {
         u16 v1 = CAST_SIGN(u16, (s32)a0, 0x70);
 

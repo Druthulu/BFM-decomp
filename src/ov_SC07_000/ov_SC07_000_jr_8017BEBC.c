@@ -581,7 +581,6 @@ void func_8017DBA0(s32 param_1) {
 #include "../shared/ov/cls_001ead61eeb5.h"
 #undef SHARED_FN
 
-extern s32 engData_801A5878[];
 
 void func_8017DE00(void)
 {
@@ -603,11 +602,11 @@ void func_8017DE00(void)
     case 1:
         for (i = 0; i < 30; i++) {
             if (D_801861C8[i] != 0) {
-                func_8017CDF0((s32)engData_801A5878, D_801860D8[i], D_80186150[i]);
+                func_8017CDF0((s32)&engData_801A5878, D_801860D8[i], D_80186150[i]);
             }
         }
         if (D_801D0598 != 0) {
-            func_8017CDF0((s32)engData_801A5878, (s32)&D_801A3560, (s32)&D_801D0540);
+            func_8017CDF0((s32)&engData_801A5878, (s32)&D_801A3560, (s32)&D_801D0540);
         }
         break;
     }

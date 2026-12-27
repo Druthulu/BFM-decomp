@@ -16,7 +16,6 @@ void func_8012F038(MATRIX *param_1, short *param_2, short *param_3);
 void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern u16 D_80078EA6;
-s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3);
 
 #include "../shared/ov/func_801549F8.h"
 

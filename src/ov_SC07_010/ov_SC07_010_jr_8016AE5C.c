@@ -1170,10 +1170,7 @@ s32 aF8016F0AC(void) __asm__("func_8016F0AC");
 
 
 
-void func_80170C74(void *a0) {
-
-    engData_80182130[((Unkstruct_80170C74_2 *)a0)->unk215.u]();
-}
+#include "../shared/ov/func_80170C74.h"
 
 
 #include "../shared/ov/func_80170CB0.h"

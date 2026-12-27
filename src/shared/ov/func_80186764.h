@@ -29,7 +29,7 @@ void func_80186764(Unkstruct_801202A0 *param_1)
     s0 = ((s32 (*)(void))guess_AllocModelObject)();
     param_1->unkCC.m = s0;
     ((void (*)(void *, void *))guess_InitModelObject)(s0, &D_801DD528);
-    s0->head.unk20.s = engData_8017EF34[0];
+    s0->head.unk20.s = engData_8017EF34[0].unk0;
     func_8001D0E8(s0, 0xDC, 0x98);
     ((void (*)(void *, void *))guess_StartActorSequence)(param_1, engData_8017EF34);
     { s16 *q_2 = (s16 *)&param_1->unk2; *q_2 = 1; }

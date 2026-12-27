@@ -817,7 +817,6 @@ void func_8017FC50(void *param_1) {
 
 extern s32 guess_TestGameFlag(s32 arg);
 
-extern u8 engData_8017EF34[];
 
 void func_8017FCE0(void *a0) {
     if ((func_8012E504((s32)a0, 0x95) != 0) || ((guess_TestGameFlag(0x9D) & 0xFF) != 0)) {

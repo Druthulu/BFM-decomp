@@ -1875,7 +1875,6 @@ void func_80180A4C(s32 a0) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern u8 engData_8017EF34[];
     s32 t;
 
     if (guess_InitActorModel(a0, (s32)D_801A9DC0) != 0) {
@@ -1906,7 +1905,6 @@ void func_80180B0C(void *a0) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern u8 engData_8017EF34[];
     if (guess_InitActorModel((s32)a0, (s32)D_801A9E84) != 0) {
         void *a2 = CAST_SIGN(void *, (char *)a0, 0x20);
 
@@ -2062,7 +2060,6 @@ void func_80181030(s32 a0) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern u8 engData_8017EF34[];
     if (guess_InitActorModel(a0, (s32)D_801AA218) != 0) {
         guess_StartActorSequence(a0, (s32)engData_8017EF34);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;

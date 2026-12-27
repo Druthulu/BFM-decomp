@@ -194,10 +194,7 @@ typedef struct {
         struct { Rec_8016CBC0 unk0[16]; } v1;
     } unk4;
 } Blk_8016CF04_8016CF04; /* size = 0xc4 */
-typedef SVECTOR Box;
 typedef DVECTOR DVECTOR2;
-typedef SVECTOR Foo_80134510;
-typedef SVECTOR Foo_80134510_80134510;
 typedef DVECTOR Hw4;
 typedef M8_801312D0 M8;
 typedef MATRIX MATRIX2;
@@ -830,7 +827,6 @@ typedef struct Sp_80175DA8 {
         union { u32 w; struct { u16 w, h; } tile; struct { u8 u0, v0; u16 clut; } t; } uv;     /* 0x0C (tile: TILE w/h, func_8017742C; T22.c45; t: SPRT u0/v0/clut, func_80176218; T22.c60) */
         union { u32 w; struct { s16 w, h; } s; } wh;     /* 0x10 (s: func_80178298; T22.c60) */
     } Sp_80175DA8;
-typedef E_3B7AC_8013B7AC Spr_8013B598_8013B598;
 typedef Poly12Obj Src_80180F98;
 typedef Poly12Obj Src_80184370;
 typedef Poly12Obj Src_801887E8;

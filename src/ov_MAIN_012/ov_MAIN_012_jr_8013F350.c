@@ -318,7 +318,7 @@ s32 func_8013F350(void) {
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (312/312, relocation-masked)
 
-extern s32 guess_SjisToGlyphCodes(void *a0, void *a1);
+extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 extern u32 *func_800D2650(Unkstruct_8017DD28 *, void *, s32, s32, s32, s32);
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);
 extern u32 *func_800D29F8(s32, s32, void *, s32, s32);
@@ -921,20 +921,7 @@ void func_80140F00(void) {
 
 #include "../shared/ov/func_801417F8.h"
 
-void func_80141874(void) {
-
-    extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
-    void (**slot)(void);
-    void (*fp)(void);
-    func_801754A8();
-    guess_g_MenuPadPressed = func_80014ED4(0);
-    guess_g_MenuPadHeld = func_80015018(0);
-    slot = &engData_80180008[guess_g_MenuStep];
-    fp = *slot;
-    fp();
-    func_80141C04();
-    guess_g_MenuFrameCounter += 1;
-}
+#include "../shared/ov/func_80141874.h"
 
 
 
@@ -1046,17 +1033,7 @@ s32 func_80141A60()
 
 void guess_RequestSound(s32 a0, s32 a1);
 
-void func_80141C0C(s32 param_1)
-{
-    s32 idx;
-    u16 value;
-
-    idx = (param_1 << 16) >> 15;
-    idx = idx + guess_g_OpenMenuId;
-
-    value = engData_8017FF5C[idx];
-    guess_RequestSound(value, 0);
-}
+#include "../shared/ov/func_80141C0C.h"
 
 
 #include "../shared/ov/func_80141C50.h"

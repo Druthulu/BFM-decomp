@@ -13,7 +13,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 a0);
 extern u16 D_80078EA6;
-extern s16 g_PlayerHp;
+extern u16 g_PlayerHp;
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s32 guess_TestGameFlag(s32);
 extern u16 D_801270C0;
@@ -428,7 +428,7 @@ extern s16 D_80126B36;
 
 
 
-#include "../shared/ov/func_80175AB8__be2b0245.h"
+#include "../shared/ov/func_80175AB8.h"
 
 
 
@@ -436,7 +436,7 @@ extern s16 D_80126B36;
 
   /* 0x14 */
 
-#include "../shared/ov/func_80175DA8__3a39c5e4.h"
+#include "../shared/ov/func_80175DA8.h"
 
 
 
@@ -519,16 +519,16 @@ extern s16 D_80126B36;
 //            sum = i4;  i4 = i6 + sum;
 //        target(i4) != op1(sum) at EXPAND time so no swap; cse then folds sum back and deletes the copy.
 //        => `addu $a1,$s0,$v0`.  MATCH.
-extern s16 g_PlayerHp;
+extern u16 g_PlayerHp;
 /* cur base ($s5) */
 
-extern s32   guess_SjisToGlyphCodes(u8 *, u8 *);
+extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 
-#include "../shared/ov/func_80176218__6ffee0ac.h"
+#include "../shared/ov/func_80176218.h"
 
 
 
-#include "../shared/ov/func_80176734__261d72d2.h"
+#include "../shared/ov/func_80176734.h"
 
 
 #include "../shared/ov/func_80176D00.h"
@@ -564,65 +564,12 @@ extern s32   guess_SjisToGlyphCodes(u8 *, u8 *);
 #include "../shared/ov/func_80177AD4.h"
 
 
-/* func_80177B5C - MATCH (147/147 ins), wave23.
- *
- * Seed: scratch:near6/func_80177B5C_ils.c (permuter-improved, closeness 7).
- * Two residual clusters remained; both cracked, each by a sourced gcc-2.7.2 mechanism.
- *
- * CLUSTER C (idx 86-89) - the "cl | ((n*8+8) | 0x4000)" re-association.
- *   NOT a cse fold. It happens in the FRONT END: fold-const.c fold(), the `associate:`
- *   arm at :3685. For `A | (X | C)`, split_tree(arg1) (:3759, decomposer at :882) splits
- *   arg1 into var=X / con=C because TREE_CONSTANT(op1) holds, then rebuilds it as
- *   `(A | C) | X` at :3785. Verified in the FIRST RTL dump (t.i.rtl insn 215 already
- *   reads `(ior v1 16384)`), so no RTL-level lever (the cse if/else diamond, tie or
- *   volatile barriers, operand swap, shift-vs-multiply) can ever reach it.
- *   ANTIDOTE: hoist the inner IOR into its own statement. The outer arg1 is then a
- *   VAR_DECL, split_tree returns 0, and the associate arm is skipped. (This function
- *   already proved the shape at `tt = uv | 0x1000; p[3] = cl | tt;`, which matched.)
- *
- *   That exposed a REGALLOC residual: the chain landed in $a3 (`sll a3,a3,3`) instead
- *   of $v0. Cause: `n` was pinned to a HARD reg, and local-alloc.c combine_regs():1798
- *   unconditionally records a dying hard-reg SOURCE in qty_phys_sugg[] for the dest
- *   pseudo, so the shift dest inherited $a3. A *pseudo* source cannot do that - :1763
- *   bails when reg_qty[ureg] < 0 (i.e. not block-local), and the target's `n` crosses
- *   the join, so it is exactly such a pseudo.
- *   ANTIDOTE: move the pin off `n` (which dies into the shift) onto `nn` (the tested
- *   value). `nn` pinned to $2 keeps the two distinct so the `addu $a3,$v0,$zero` copy
- *   survives (combine_regs :1841 refuses to tie when the DEST is non-block-local),
- *   while `n` stays a pseudo and the shift chain gets an ordinary local quantity ->
- *   $v0 - which also restores the target schedule, because the $v0 anti-dependence on
- *   `sw $v0,-0x4($a1)` is what stops sched2 hoisting the chain above the store.
- *   [7 -> 8 -> 3]
- *
- * CLUSTER B (idx 24-27) - `lui $t0,0x300` two slots early.
- *   Pure sched1 LUID tie-break, read straight off the -da trace (t.i.sched, T-36):
- *   ready = { 58 (7f000001), 72 (7f000001), ... } - insn 58 (lui $t0) IS birthing-
- *   boosted (sched.c birthing_insn_p:2469 works on hard regs too; reg_n_sets[$t0]==1),
- *   so 58/71/72 all tie at max_priority and rank_for_schedule:2427 falls through to
- *   DESCENDING LUID. Source order put `ca = 0x3000000;` before the mask, so
- *   LUID(58) < LUID(72) and the lui was placed first.
- *   (The companion mask 0xFFFFFF correctly stays at idx 6-7 because lui+ori is TWO
- *   sets of $t1 -> reg_n_sets==2 -> no boost -> it sinks to the block head. Same
- *   mechanism, opposite sign - the model predicts both.)
- *   ANTIDOTE: split the mask into its own statement (`gg`) and materialise the
- *   constant BETWEEN it and the OR, so expand emits addiu, and, lui, or in that order
- *   and LUID(58) > LUID(72). Sweeping the plain statement position of `ca = ...` was
- *   inert (all 11 slots scored 3) - only interposing the temp moves the LUID past the
- *   AND. [3 -> 0]
- *
- * Dead ends measured, not guessed: pin nv to $2 = 27; reuse tt = 24; reuse uv = 29;
- * two-step |= = 15; unpin n = 84 (146 ins, the copy coalesces away); unpin ca = 139;
- * ca as a bare literal = 139 (145 ins - cse merges it with the loop copy, so the hard
- * pin is what keeps the pre-loop and in-loop constants separate); both literal = 143;
- * `(ca = 0x3000000)` as an assignment-EXPRESSION = 114 (148 ins, extra move); reusing
- * the existing `g` for the mask temp instead of a fresh one = 8 (g has a 2nd set later).
- */
-#include "../shared/ov/func_80177B5C__879ede92.h"
+#include "../shared/ov/func_80177B5C.h"
 
 
 
 
-#include "../shared/ov/func_80177DA8__a3c157d4.h"
+#include "../shared/ov/func_80177DA8.h"
 
 
 

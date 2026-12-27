@@ -50,7 +50,7 @@ extern void func_80139914(struct S8013A0A4 *);
 extern s32 func_801399F0(struct S8013A0A4 *);
 extern void func_8014B2A8(void);
 extern void func_8014B944(s32, s32, s32);
-extern void func_8014BB24(s32, s32, s32);
+extern void func_8014BB24(Unkstruct_80126B58 *, s32, s32);
 extern void func_8014BC0C(s32, s32);
 extern void func_8014BCC0(s32, s32);
 extern void func_8014BD24(s32, s32);

@@ -575,7 +575,6 @@ void func_8017DF7C(s32 param_1)
 
 
 void func_8017E0FC(s32 a0) {
-    extern u8 engData_8017EF34[];
 
     if (guess_InitActorModel(a0, (s32)&D_8018413C)) {
         ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
@@ -607,7 +606,6 @@ void func_8017E17C(s32 param_1)
 
 
 void func_8017E1DC(s32 a0) {
-    extern u8 engData_8017EF34[];
 
     if (guess_InitActorModel(a0, (s32)&D_8018418C)) {
         ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
@@ -625,7 +623,6 @@ void func_8017E1DC(s32 a0) {
 #undef SHARED_FN
 
 void func_8017E25C(void *a0) {
-    extern u8 engData_8017EF34[];
     s32 ret;
 
     if (guess_InitActorModel((s32)a0, (s32)D_801841D8) != 0) {
@@ -644,7 +641,6 @@ void func_8017E25C(void *a0) {
 
 
 void func_8017E2F4(void *a0) {
-    extern u8 engData_8017EF34[];
     s32 ret;
 
     if (guess_InitActorModel((s32)a0, (s32)&D_80184224) != 0) {
@@ -1030,7 +1026,6 @@ void func_8017ED68(void *a0) {
     D_8019E1EC[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern u8 engData_8017EF34[];
 
 void func_8017EDA4(void *a0) {
     if (guess_InitActorModel((s32)a0, (s32)D_8019E204) != 0) {

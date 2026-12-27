@@ -885,8 +885,8 @@ void func_8017F2E0(void *a0) {
 #include "../shared/ov/cls_9fdb6df26779.h"
 #undef SHARED_FN
 
-extern s32 guess_SjisToGlyphCodes(u8 *, u8 *);
-extern void func_8001CE28(Unkstruct_800B5BD8 *, void *);
+extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
+extern void func_8001CE28(struct Unkstruct_800B5BD8 *, s32);
 
 void func_8017F324(s32 arg0) {
     u16 *bc;

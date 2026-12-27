@@ -517,39 +517,7 @@ Unkstruct_8011D030 *aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s
 // @class: regalloc-order
 // @stuck: none — MATCH (71 ins). switch binary-tree; s1 angle = pin-source-of-copy ($5 temp + retie); 2nd-block double-load + 0x80-clobber via $v1/$v0/$a0 pins + lazy hi-pin reusing dead c80 reg
 
-int func_80148AFC(void *a0) {
-    s32 p = (s32)a0;
-    s32 iVar5 = *(s32 *)(p + 0x20);
-    register s32 tmp __asm__("$5") = (ratan2(guess_g_ActiveCamera->unk3C.w.unk44 - guess_g_ActiveCamera->unk3C.w.unk50,  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B t8_rj0) wall:combine-copy-merge
-                        guess_g_ActiveCamera->unk3C.w.unk48 - guess_g_ActiveCamera->unk3C.w.unk3C) - 0x400) & 0xFFF;
-    u16 sVar3;
-    u8 bVar1;
-    sVar3 = tmp;
-    bVar1 = *(u8 *)(p + 0xA9);
-
-    switch (bVar1) {
-    case 0x41:
-        return engData_80180700[*(u16 *)(p + 0xAA) >> 12](a0) & 0xFF;
-    case 0x53:
-    case 0x73:
-        {
-            register u32 bb __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B t8_rj0) wall:combine-copy-merge
-            register s32 c80 __asm__("$2") = 0x80;  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B t8_rj0) wall:combine-copy-merge
-            s32 lo;
-            register s32 hi __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B t8_rj0) wall:combine-copy-merge
-            bb = *(u16 *)(p + 0xAE);
-            lo = bb & 0xFF;
-            if (lo != c80 || (hi = bb >> 8) != 0x80) {
-                s32 sVar4;
-                __asm__ __volatile__("" : : : "memory");  // !FAKE: barrier memory — NEEDED DIFFERS (P36 rung B tus7) wall:cse-value-forward
-                sVar4 = ratan2((*(u16 *)(p + 0xAE) & 0xFF) - 0x80, 0x80 - (*(u16 *)(p + 0xAE) >> 8));
-                *(u16 *)(iVar5 + 0x12) = (sVar3 + sVar4) & 0xFFF;
-                return 1;
-            }
-            return 0;
-        }
-    }
-}
+#include "../shared/ov/func_80148AFC.h"
 
 #define SHARED_FN func_80148C18
 #include "../shared/multi/cls_af99c5b3dbef.h"
@@ -1789,37 +1757,7 @@ s32 func_80135888(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
 
 
 
-void func_801506A4(s32 arg0, s32 arg1) { extern u16 ag_PlayerHp_u __asm__("g_PlayerHp");
-    extern void func_80150820(int, unsigned short);
-
-    int mode;
-
-    mode = ((Unkstruct_801202A0 *)arg1)->unk0;
-    ((Unkstruct_801202A0 *)arg1)->unk5C.h.unk5C |= 1;
-    switch (mode) {
-    case 0x31:
-        ((void(*)(int))guess_PlaySoundUnlessSkipped)(0x452);
-        ((void(*)(int, unsigned))func_8014ADA8)(((int)arg0), engData_80180868[((Unkstruct_801202A0 *)arg1)->unk70]);
-        ((void(*)(int, int, unsigned))guess_SpawnSmallObjectType1DAbove)(((int)arg0), 3, engData_80180868[((Unkstruct_801202A0 *)arg1)->unk70]);
-        break;
-    case 0x32:
-        if ((ag_PlayerHp_u) != 0) {
-            ((void(*)(int))guess_PlaySoundUnlessSkipped)(0x452);
-            ((void(*)(int, unsigned, int))func_8014BB24)(((int)arg0), engData_80180870[((Unkstruct_801202A0 *)arg1)->unk70], 1);
-            ((void(*)(int, int, unsigned))guess_SpawnSmallObjectType1DAbove)(((int)arg0), 2, engData_80180870[((Unkstruct_801202A0 *)arg1)->unk70]);
-        }
-        break;
-    case 0x33:
-        ((void(*)(int))guess_PlaySoundUnlessSkipped)(0x452);
-        func_80150820(((int)arg0), engData_80180878[((Unkstruct_801202A0 *)arg1)->unk70]);
-        break;
-    case 0xC5:
-    case 0x27B:
-        ((void(*)(int))guess_PlaySoundUnlessSkipped)(0x452);
-        func_8015086C(((int)arg0));
-        break;
-    }
-}
+#include "../shared/ov/func_801506A4.h"
 
 
 #include "../shared/ov/func_80150820.h"

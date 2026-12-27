@@ -509,7 +509,6 @@ void func_801804BC(void *a0) {
 }
 
 void func_80180508(void *a0) {
-    extern u8 engData_8017EF34[];
     s32 s1;
 
     if (guess_InitActorModel((s32)a0, (s32)D_80185D14) != 0) {
@@ -1100,7 +1099,6 @@ void func_801818FC(void *a0) {
 
 void func_80181938(void *a0) {
 
-    extern u8 engData_8017EF34[];
     if (guess_InitActorModel((s32)a0, (s32)D_801B4D44) != 0) {
         u16 v1 = CAST_SIGN(u16, (s32)a0, 0x70);
 
@@ -1204,7 +1202,6 @@ void func_80181C6C(void *a0) {
 
 void func_80181CA8(void *a0) {
 
-    extern u8 engData_8017EF34[];
 
     if (guess_InitActorModel((s32)a0, (s32)D_801B4CF8) != 0) {
         ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
@@ -1224,7 +1221,6 @@ void func_80181CA8(void *a0) {
 
 void func_80181D50(void *a0) {
 
-    extern u8 engData_8017EF34[];
 
     if (guess_InitActorModel((s32)a0, (s32)D_801B4DB0) != 0) {
         ((Unkstruct_801202A0 *)a0)->unkC0 = 1;

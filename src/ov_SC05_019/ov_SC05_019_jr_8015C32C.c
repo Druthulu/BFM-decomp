@@ -18,7 +18,7 @@ extern s16 D_80078EB8;
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
-extern void func_80150820(s32 a0, s32 a1);
+extern void func_80150820(Unkstruct_80126B58 *, s32);
 extern s32 guess_TestGameFlag(s32);
 extern void func_801659DC(Unkstruct_80126B58 *);
 extern s32 func_8014ED28(Unkstruct_80126B58 *a0);
@@ -550,7 +550,7 @@ extern void (*D_80181914[])(void*);
 extern void (*D_80181914[])(void *);
 extern u16 D_801270C0;
 
-extern void func_80150820(s32 a0, s32 a1);
+extern void func_80150820(Unkstruct_80126B58 *, s32);
 
 #include "../shared/ov/func_8015FF20__7a9d7733.h"
 
@@ -958,7 +958,7 @@ extern int engData_801A45C8[];
 
 
 
-#include "../shared/ov/func_80162438__e113e304.h"
+#include "../shared/ov/func_80162438.h"
 
 
 
@@ -970,7 +970,7 @@ extern int engData_801A45C8[];
 // @class: schedule
 // @unstuck(P36): none — MATCH (24 ins). do-while; load+call first, then p++ and i++ AFTER the call so gcc schedules p++/arg ahead of jal and i++ into the delay slot.
 
-#include "../shared/ov/func_80162760__e8f6604d.h"
+#include "../shared/ov/func_80162760.h"
 
 
 #include "../shared/ov/func_801627C0.h"

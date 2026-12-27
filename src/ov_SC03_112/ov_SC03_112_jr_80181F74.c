@@ -310,7 +310,6 @@ LAB_80180740:
 
 
 void func_8018276C(s32 param_1) {
-    extern s32 engData_8017EF34;
 
     ((Unkstruct_801202A0 *)param_1)->unk2 = 1;
     ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C = *(u16 *)((u8 *)((Unkstruct_801202A0 *)param_1)->unk78 + 2);

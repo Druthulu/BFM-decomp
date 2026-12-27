@@ -18,7 +18,7 @@ extern s16 D_80078EB8;
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
-extern void func_80150820(s32 a0, s32 a1);
+extern void func_80150820(Unkstruct_80126B58 *, s32);
 extern s32 guess_TestGameFlag(s32);
 extern void func_801659DC(Unkstruct_80126B58 *);
 extern s32 func_8014ED28(Unkstruct_80126B58 *a0);
@@ -1289,7 +1289,7 @@ void func_8015FE70(u16 *param_1)
 extern void (*D_80184BFC[])(void *);
 extern u16 D_801270C0;
 
-extern void func_80150820(s32 a0, s32 a1);
+extern void func_80150820(Unkstruct_80126B58 *, s32);
 
 void func_8015FF20(void *param_1) {
     s32 v2;
@@ -1838,52 +1838,7 @@ extern int engData_801A45C8[];
 
 
 /* $v0 at exit: result of func_80162760 or andi $v0, $s3, 0x8000 at ov_SC05_003:0x80162464 or andi $v0, $s3, 0x7FFF at ov_SC05_003:0x80162684; no caller reads $v0 (census unused); void failed to compile: void value not ignored as it ought to be */
-s32 func_80162438(s32 _unused0) {
-    extern s32 guess_SjisToGlyphCodes(void *, void *);
-    extern void func_8001CE28(Unkstruct_800B5BD8 *, void *);
-
-    u32 uVar2;
-    u8 *base;
-    u8 *item;
-
-    base = &(guess_g_RenderWork->unk0);
-    uVar2 = func_800291DC(0x12);
-    if ((uVar2 & 0x8000) != 0) {
-        if (guess_g_TargetTimeLabel1 == 0) {
-            engData_801A4620[0] = (s32)(base + 0x65A8);
-            item = base + 0x65A8;
-            guess_SjisToGlyphCodes(engData_80181774, engData_801A462C);
-            func_8001CE28(item, engData_801A462C);
-            D_800B5C04 = 1;
-            D_800B5BFF = 1;
-            guess_g_TargetTimeLabel1X = -guess_g_ScreenWidth / 2 + 0xD0;
-            guess_g_TargetTimeLabel1Y = -guess_g_ScreenHeight / 2 + 0x28;
-        }
-        if (guess_g_TargetTimeLabel2 == 0) {
-            engData_801A4620[1] = (s32)(base + 0x65E0);
-            item = base + 0x65E0;
-            guess_SjisToGlyphCodes(((u8 *)&engData_8018178C), engData_801A4654);
-            func_8001CE28(item, engData_801A4654);
-            D_800B5C3C = 1;
-            D_800B5C37 = 1;
-            guess_g_TargetTimeLabel2X = -guess_g_ScreenWidth / 2 + 0xD0;
-            guess_g_TargetTimeLabel2Y = -guess_g_ScreenHeight / 2 + 0x30;
-        }
-        if (guess_g_TargetTimeDigits == 0) {
-            engData_801A4620[2] = (s32)(base + 0x6618);
-            item = base + 0x6618;
-            func_800242D0((s16)guess_GetTimeUntilGameVar12(), engData_801A4670, 0x84);
-            func_8001CE68(item, engData_801A4670);
-            D_800B5C74 = 1;
-            guess_g_TargetTimeDigitsX = -guess_g_ScreenWidth / 2 + 0xD0;
-            guess_g_TargetTimeDigitsY = -guess_g_ScreenHeight / 2 + 0x10;
-        }
-        func_800242D0((s16)guess_GetTimeUntilGameVar12(), engData_801A4670, 0x84);
-        if ((uVar2 & 0x7FFF) == (s32)(aClockMinute_s)) {
-            func_80162760();
-        }
-    }
-}
+#include "../shared/ov/func_80162438.h"
 
 
 
@@ -1895,21 +1850,7 @@ s32 func_80162438(s32 _unused0) {
 // @class: schedule
 // @unstuck(P36): none — MATCH (24 ins). do-while; load+call first, then p++ and i++ AFTER the call so gcc schedules p++/arg ahead of jal and i++ into the delay slot.
 
-void func_80162760(void)
-{
-    int *p;
-    int i;
-
-    func_800291C8(0x12, 0);
-    i = 0;
-    p = engData_801A4620;
-    do {
-        int v = *p;
-        ((void (*)(int, int))guess_ZeroMemory)(v, 0x38);
-        p = p + 1;
-        i = i + 1;
-    } while (i < 3);
-}
+#include "../shared/ov/func_80162760.h"
 
 
 #include "../shared/ov/func_801627C0.h"

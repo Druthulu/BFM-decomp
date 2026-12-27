@@ -604,8 +604,8 @@ extern void func_80147364(u16, s32);
 /* --- host-TU-exact declarations (do not re-spell) ----------------------- */
 
 /* --- callees the host TU does not declare ------------------------------ */
-extern s32 guess_SjisToGlyphCodes(void *a0, void *a1);
-extern void func_8001CE28(Unkstruct_800B5BD8 *a0, void *a1);
+extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
+extern void func_8001CE28(struct Unkstruct_800B5BD8 *, s32);
 
 /* --- data ------------------------------------------------------------- */
 

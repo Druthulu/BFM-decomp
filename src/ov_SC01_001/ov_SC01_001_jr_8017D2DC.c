@@ -2854,7 +2854,6 @@ extern W50_80181E04 wD801EDA8C[] __asm__("D_801EDA8C");
 extern W50_80181E04 wD801EDA90[] __asm__("D_801EDA90");
 
 extern u8 *D_800A5E60;
-extern s16 engData_801A5888;
 
 void func_80181E04(void)
 {

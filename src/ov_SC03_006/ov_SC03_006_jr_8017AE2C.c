@@ -2440,7 +2440,6 @@ void func_8017F220(int param_1) {
                                       /* 0x34 */
 
 /* ---- the single light-volume descriptor ---------------------------------- */
-extern s32 engData_801A57C0;
 extern s32 D_801F779C;
 
 /* ---- the box-containment test for one vertex ----------------------------- */
@@ -2518,7 +2517,7 @@ void func_8017F510(s32 arg0, s32 arg1, s32 arg2)
     func_800547D8(arg2, &mtx);
     func_80052E38(&mtx);
 
-    if (engData_801A57C0) {
+    if (engData_801A57C0[0].f0) {
         cx = D_801F7794;
         cy = D_801F7796;
         r = D_801F779C;
@@ -3890,7 +3889,7 @@ void func_80182D18(void *a0) {
  *                   L6479 / L6504 / L6529.  The draft's `(s32, s32)` form caused
  *                   the 7697-vs-6529 conflict.  Conformed here; the type
  *                   disagreement is pushed to a cast at the call site.
- *   engData_8017EF34    : TU declares `extern u8 engData_8017EF34[];` (block scope, L3467).
+ *   engData_8017EF34    : TU declares `extern Unkstruct_80185680_2 engData_8017EF34[];` (block scope, L3467).
  *                   Conformed; `(s32)engData_8017EF34` == `(s32)&engData_8017EF34`.
  *   func_801788B8 : verbatim from TU L2532 / L7756 (below the splice point).
  *   guess_InitActorModel, D_80190CAC, func_80182E4C, func_80182D54 : no other
@@ -3905,7 +3904,6 @@ void func_80182D18(void *a0) {
 
 void func_80182D54(s32 a0) {
 
-    extern u8 engData_8017EF34[];
     s32 s0 = a0;
     if (guess_InitActorModel(a0, (s32)&D_80190CAC)) {
         ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
@@ -6453,7 +6451,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 void func_80186E10(void *a0) {
 
-    extern u8 engData_8017EF34[];
     s32 res1, res2, arr_elem;
     void *ptr;
     u16 idx;
@@ -6782,7 +6779,6 @@ void func_801875B4(s32 a0) {
 
 #include "common.h"
 
-extern u8 engData_8017EF34[];
 
 void func_80187628(s32 a0) {
     s32 s0;
@@ -7409,7 +7405,6 @@ void func_80188738(void)
 }
 
 void func_8018876C(s32 a0) {
-    extern u8 engData_8017EF34[];
     ((Unkstruct_801202A0 *)a0)->unk2 = 1;
     guess_StartActorSequence(a0, (void *)engData_8017EF34);
     ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = 0xAA10;

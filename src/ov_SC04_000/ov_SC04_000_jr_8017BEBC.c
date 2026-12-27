@@ -1349,11 +1349,9 @@ extern s32 func_800D0F8C(s32 arg);
 
 
 extern s32 guess_TestGameFlag(s32 arg);
-extern u8 engData_8017EF34[];
 
 void func_8017F224(s32 a0) {
 
-    extern u8 engData_8017EF34[];
 
     if (guess_InitActorModel(a0, (s32)&D_80186FFC) == 0) {
         return;
@@ -1758,7 +1756,6 @@ s32 func_8017FD04(s32 arg0) {
     }
 }
 
-extern u8 engData_8017EF34[];
 
 void func_8017FEBC(s32 a0) {
     s32 v1;
@@ -2111,7 +2108,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 void func_80180818(void *a0) {
 
-    extern u8 engData_8017EF34[];
     s32 res1, res2, arr_elem;
     void *ptr;
     u16 idx;

@@ -654,7 +654,6 @@ void func_80185570(s32 arg0) {
 #include "../shared/multi/cls_767854057419.h"
 #undef SHARED_FN
 
-extern void (*engData_8017EF34)(void);
 
 void func_8018568C(s32 a0) {
     if (guess_InitActorModel(a0, (s32)D_80192514) != 0) {
@@ -721,7 +720,6 @@ void func_801857EC(s32 a0) {
 
 
 void func_80185894(s32 a0) {
-    extern void (*engData_8017EF34)(void);
 
     if (guess_InitActorModel(a0, (s32)D_8019257C) != 0) {
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
@@ -843,7 +841,6 @@ void func_80185AAC(s32 arg0)
 
 
 void func_80185B20(s32 a0) {
-    extern void (*engData_8017EF34)(void);
     extern s32 D_801922B0[];
     u16 v0;
 
@@ -886,7 +883,6 @@ void func_80185BD8(s32 arg0)
 
 
 void func_80185C80(s32 a0) {
-    extern void (*engData_8017EF34)(void);
 
     if (guess_InitActorModel(a0, (s32)D_8019273C) != 0) {
         *(u32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 4) = *(u32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 4) | 0x80000000;
@@ -904,7 +900,6 @@ void func_80185C80(s32 a0) {
 #undef SHARED_FN
 
 void func_80185D00(s32 a0) {
-    extern void (*engData_8017EF34)(void);
     s32 s0 = a0;
     if (guess_InitActorModel(a0, (s32)&D_80192778)) {
         ((Unkstruct_801202A0 *)s0)->unk2 = 1;
@@ -997,7 +992,6 @@ void func_80185FB4(s32 a0) {
 
 
 void func_80185FFC(s32 a0) {
-    extern void (*engData_8017EF34)(void);
 
     s32 s0 = a0;
 
@@ -1033,7 +1027,6 @@ void func_801860F4(s32 a0) {
 
 
 void func_80186124(s32 a0) {
-    extern void (*engData_8017EF34)(void);
     extern u8 *D_801C7E54;
     s32 s0 = a0;
 
@@ -1085,7 +1078,6 @@ void func_8018624C(s32 arg0) {
 
 
 void func_801862D8(s32 a0) {
-    extern void (*engData_8017EF34)(void);
     s32 s0 = a0;
 
     if (guess_InitActorModel(a0, (s32)&D_801929A8) != 0) {
@@ -1296,7 +1288,6 @@ void func_801868EC(s32 a0) {
 
 void func_80186A00(s32 a0) {
     extern void (*D_80192D18)(void);
-    extern void (*engData_8017EF34)(void);
 
     s32 v0;
     s32 v1;
@@ -1602,7 +1593,6 @@ void func_80187198(s32 a0)
 }
 
 extern void (*D_80192D18[])(void);
-extern void (*engData_8017EF34)(void);
 
 void func_801872BC(s32 param_1) {
     if (((s32 (*)(s32, void *))guess_InitActorModel)(param_1, &D_80192D18) != 0) {
@@ -1623,7 +1613,6 @@ void func_801872BC(s32 param_1) {
 
 
 void func_8018738C(s32 a0) {
-    extern void (*engData_8017EF34)(void);
 
     if (guess_InitActorModel(a0, (s32)&D_80192E00) != 0) {
         *(s32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 4) = *(s32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 4) | 0x40000040;

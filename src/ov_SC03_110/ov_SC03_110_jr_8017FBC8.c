@@ -652,7 +652,6 @@ LAB_80180740:
 #include "../shared/ov/cls_31a29cf9a909.h"
 #undef SHARED_FN
 
-extern void (*engData_8017EF34[])(void);
 
 void func_80180B54(void *arg0) {
     ((Unkstruct_801202A0 *)arg0)->unk2 = 1;

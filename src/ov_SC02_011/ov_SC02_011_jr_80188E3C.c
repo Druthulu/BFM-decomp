@@ -532,7 +532,6 @@ void func_80189B28(void *a0) {
 extern s32 guess_TestGameFlag(s32 arg);
 
 void func_80189B64(s32 a0) {
-    extern u8 engData_8017EF34[];
     s32 h;
     if ((guess_TestGameFlag(0x9F) & 0xFF) != 0) {
         guess_FreeActorDuringSpawn((void *)a0);
@@ -4063,7 +4062,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 void func_8018ECE4(void *a0) {
 
-    extern u8 engData_8017EF34[];
     s32 res1, res2, arr_elem;
     void *ptr;
     u16 idx;
@@ -4383,7 +4381,6 @@ extern void func_800D23D0(void *a0);
 /* $v0 at exit: addiu $v0, $v0, 0x1 at ov_SC02_011:0x8018F6CC; no byte-neutral return: `return 0;` moved `lhu v1,2(s3)` at +0x20C, ov_SC02_011 objdump */
 s32 func_8018F4B8(s32 param_1) {
 
-    extern M2C_UNK engData_8017EF34;
 
     Unkstruct_8013B83C s60;
     SVECTOR_80184F08 sStack_58;

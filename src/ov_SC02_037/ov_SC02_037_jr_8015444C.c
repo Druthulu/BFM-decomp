@@ -13,7 +13,6 @@ s32 func_8012C098(Unkstruct_801202A0 *param_1);
 void func_8012F038(MATRIX *param_1, short *param_2, short *param_3);
 void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 s16 func_8014C5D0(s32 a0, s32 a1);
-s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3);
 s32 func_8014E6A0(Unkstruct_80126B58 *);
 extern void func_80153C18(void);  /* fleet canon: K&R empty prototype (engine_core.h:75, :1682 defines it (void));
 extern void func_80151780(s32 a0);

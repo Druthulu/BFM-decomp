@@ -434,7 +434,6 @@ void func_8017DB68(void *a0) {
     }
 }
 
-extern u8 engData_8017EF34[];
 
 void func_8017DC40(s32 param_1) {
     s16 *p;
@@ -868,7 +867,6 @@ void func_8017E8D8(s32 *a0, s32 a1, s32 a2) {
 #include "../shared/ov/cls_e050f0dc9442.h"
 #undef SHARED_FN
 
-extern u8 engData_8017EF34[];
 
 void func_8017EA2C(void *a0) {
     if (guess_InitActorModel((s32)a0, (s32)D_80183B20) != 0) {
@@ -1261,7 +1259,6 @@ void func_8017F4EC(void *a0) {
 
 void func_8017F528(void *a0) {
 
-    extern u8 engData_8017EF34[];
     if (guess_InitActorModel((s32)a0, (s32)D_80199ECC) != 0) {
         u16 v1 = CAST_SIGN(u16, (s32)a0, 0x70);
 
@@ -1363,7 +1360,6 @@ void func_8017F85C(void *a0) {
     D_80199F6C[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern u8 engData_8017EF34[];
 
 void func_8017F898(s32 arg0) {
     s32 s0 = arg0;
@@ -1385,7 +1381,6 @@ void func_8017F898(s32 arg0) {
     }
 }
 
-extern u8 engData_8017EF34[];
 
 void func_8017F940(s32 arg0) {
 

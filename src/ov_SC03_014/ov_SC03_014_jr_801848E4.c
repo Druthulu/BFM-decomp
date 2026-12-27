@@ -424,7 +424,6 @@ void func_80185380(s32 param_1) {
 
 /* TU-canonical (src/ov_SC03_014/ov_SC03_014_jr_801848E4.c) */
 
-extern u8 engData_8017EF34[];   /* L3981, TU-canonical */
 
 /* Not declared elsewhere in the TU; used only as a bare base address here. */
 
@@ -2547,7 +2546,6 @@ void func_80189B3C(void *a0) {
  * 3222, 3244, 3245).  Type mismatches are resolved by casting AT THE USE. */
 extern s32 guess_TestGameFlag(s32 arg);
 /* not declared anywhere in the TU */
-extern u8 engData_8017EF34[];
 
 void func_80189B78(void *a0) {
     s32 res1, res2, arr_elem;

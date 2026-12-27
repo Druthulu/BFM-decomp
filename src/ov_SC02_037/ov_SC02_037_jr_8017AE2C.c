@@ -24,7 +24,6 @@ void guess_FreeActor(Unkstruct_801202A0 *a0);
 s32 func_8012C098(Unkstruct_801202A0 *param_1);
 void func_8012F038(MATRIX *param_1, short *param_2, short *param_3);
 void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3);
 void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 void guess_SetAnim(Unkstruct_80126B58 *a0, s32 a1);
 void guess_SetMoveVector(Unkstruct_80126B58 *a0, s32 *a1);
@@ -2115,7 +2114,6 @@ void func_8017F3F8(void *a0) {
 
 
 void func_8017F490(s32 a0) {
-    extern u8 engData_8017EF34[];
 
     s32 s0;
     s32 t;
@@ -2257,7 +2255,6 @@ void func_8017F6EC(s32 *a0)
     }
 }
 
-extern u8 engData_8017EF34[];
 
 void func_8017F734(s32 param_1) {
     if (guess_InitActorModel(param_1, (s32)D_80187954) != 0) {
@@ -4169,7 +4166,6 @@ void func_80182CD4(s32 a0) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern u8 engData_8017EF34[];
     s32 t;
 
     if (guess_InitActorModel(a0, (s32)D_801C0F50) != 0) {
@@ -4201,7 +4197,6 @@ void func_80182D94(void *a0) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern u8 engData_8017EF34[];
     if (guess_InitActorModel((s32)a0, (s32)D_801C1014) != 0) {
         void *a2 = CAST_SIGN(void *, (char *)a0, 0x20);
 
@@ -4349,7 +4344,6 @@ void func_801832B8(s32 a0) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern u8 engData_8017EF34[];
     if (guess_InitActorModel(a0, (s32)D_801C13A8) != 0) {
         ((void (*)(s32, s32))guess_StartActorSequence)(a0, (s32)engData_8017EF34);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;

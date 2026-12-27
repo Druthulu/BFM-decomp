@@ -3076,7 +3076,6 @@ void func_80180834(void *a0) {
 
 void func_80180864(s32 a0) {
 
-    extern u8 engData_8017EF34[];
 
     s32 s0;
     u16 t;
@@ -3162,7 +3161,6 @@ void func_801809E4(s32 a0) {
         return func_80180A88();
     }
 
-extern u8 engData_801A5878[];
 
 /* $v0 at exit: result of func_8017CAD4 or addiu $v0, $zero, 0x1 at ov_SC06_010:0x80180AA4 or addiu $v0, $v0, 0x700 at ov_SC06_010:0x80180DE4; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x24, ov_SC06_010 objdump */
 s32 func_80180A88(void)
@@ -3242,7 +3240,7 @@ s32 func_80180A88(void)
             RotMatrixZYX((s32)(p - 2), (s32)(p - 0x28));
             obj = (s32 *)(p - 0x2A);
             *obj = 0;
-            func_8017CAD4((s32 *)engData_801A5878, (s32 *)D_801968BC, (s32)obj);
+            func_8017CAD4((s32 *)&engData_801A5878, (s32 *)D_801968BC, (s32)obj);
         }
         {
             s16 *p = &D_801B2624;
@@ -3252,7 +3250,7 @@ s32 func_80180A88(void)
             RotMatrixZYX((s32)(p - 2), (s32)(p - 0x28));
             obj = (s32 *)(p - 0x2A);
             *obj = 0;
-            func_8017CAD4((s32 *)engData_801A5878, (s32 *)D_80197BE0, (s32)obj);
+            func_8017CAD4((s32 *)&engData_801A5878, (s32 *)D_80197BE0, (s32)obj);
         }
         {
             s16 *p = &D_801B267C;
@@ -3262,7 +3260,7 @@ s32 func_80180A88(void)
             RotMatrixZYX((s32)(p - 2), (s32)(p - 0x28));
             obj = (s32 *)(p - 0x2A);
             *obj = 0;
-            func_8017CAD4((s32 *)engData_801A5878, (s32 *)D_80199164, (s32)obj);
+            func_8017CAD4((s32 *)&engData_801A5878, (s32 *)D_80199164, (s32)obj);
         }
         {
             s16 *p = &D_801B26D4;
@@ -3272,7 +3270,7 @@ s32 func_80180A88(void)
             RotMatrixZYX((s32)(p - 2), (s32)(p - 0x28));
             obj = (s32 *)(p - 0x2A);
             *obj = 0;
-            func_8017CAD4((s32 *)engData_801A5878, (s32 *)D_8019A9D8, (s32)obj);
+            func_8017CAD4((s32 *)&engData_801A5878, (s32 *)D_8019A9D8, (s32)obj);
         }
         {
             s16 *p = &D_801B272C;
@@ -3282,7 +3280,7 @@ s32 func_80180A88(void)
             RotMatrixZYX((s32)(p - 2), (s32)(p - 0x28));
             obj = (s32 *)(p - 0x2A);
             *obj = 0;
-            func_8017CAD4((s32 *)engData_801A5878, (s32 *)D_8019C68C, (s32)obj);
+            func_8017CAD4((s32 *)&engData_801A5878, (s32 *)D_8019C68C, (s32)obj);
         }
         {
             s16 *p = &D_801B2784;
@@ -3292,7 +3290,7 @@ s32 func_80180A88(void)
             RotMatrixZYX((s32)(p - 2), (s32)(p - 0x28));
             obj = (s32 *)(p - 0x2A);
             *obj = 0;
-            func_8017CAD4((s32 *)engData_801A5878, (s32 *)D_8019F570, (s32)obj);
+            func_8017CAD4((s32 *)&engData_801A5878, (s32 *)D_8019F570, (s32)obj);
         }
         {
             s16 *p = &D_801B27DC;
@@ -3302,7 +3300,7 @@ s32 func_80180A88(void)
             RotMatrixZYX((s32)(p - 2), (s32)(p - 0x28));
             obj = (s32 *)(p - 0x2A);
             *obj = 0;
-            func_8017CAD4((s32 *)engData_801A5878, (s32 *)D_801A0044, (s32)obj);
+            func_8017CAD4((s32 *)&engData_801A5878, (s32 *)D_801A0044, (s32)obj);
         }
         {
             s16 *p = &D_801B2834;
@@ -3312,7 +3310,7 @@ s32 func_80180A88(void)
             RotMatrixZYX((s32)(p - 2), (s32)(p - 0x28));
             obj = (s32 *)(p - 0x2A);
             *obj = 0;
-            func_8017CAD4((s32 *)engData_801A5878, (s32 *)D_801A0A18, (s32)obj);
+            func_8017CAD4((s32 *)&engData_801A5878, (s32 *)D_801A0A18, (s32)obj);
         }
         {
             s16 *p = &D_801B288C;
@@ -3322,7 +3320,7 @@ s32 func_80180A88(void)
             RotMatrixZYX((s32)(p - 2), (s32)(p - 0x28));
             obj = (s32 *)(p - 0x2A);
             *obj = 0;
-            func_8017CAD4((s32 *)engData_801A5878, (s32 *)D_801A13EC, (s32)obj);
+            func_8017CAD4((s32 *)&engData_801A5878, (s32 *)D_801A13EC, (s32)obj);
         }
         {
             s16 *p = &D_801B28E4;
@@ -3332,7 +3330,7 @@ s32 func_80180A88(void)
             RotMatrixZYX((s32)(p - 2), (s32)(p - 0x28));
             obj = (s32 *)(p - 0x2A);
             *obj = 0;
-            func_8017CAD4((s32 *)engData_801A5878, (s32 *)D_801A1FC0, (s32)obj);
+            func_8017CAD4((s32 *)&engData_801A5878, (s32 *)D_801A1FC0, (s32)obj);
         }
         {
             s16 *p = &D_801B293C;
@@ -3342,7 +3340,7 @@ s32 func_80180A88(void)
             RotMatrixZYX((s32)(p - 2), (s32)(p - 0x28));
             obj = (s32 *)(p - 0x2A);
             *obj = 0;
-            func_8017CAD4((s32 *)engData_801A5878, (s32 *)D_801A2C24, (s32)obj);
+            func_8017CAD4((s32 *)&engData_801A5878, (s32 *)D_801A2C24, (s32)obj);
         }
         {
             s16 *p = &D_801B2994;
@@ -3352,7 +3350,7 @@ s32 func_80180A88(void)
             RotMatrixZYX((s32)(p - 2), (s32)(p - 0x28));
             obj = (s32 *)(p - 0x2A);
             *obj = 0;
-            func_8017CAD4((s32 *)engData_801A5878, (s32 *)D_801A3B38, (s32)obj);
+            func_8017CAD4((s32 *)&engData_801A5878, (s32 *)D_801A3B38, (s32)obj);
         }
         break;
     }
@@ -4105,7 +4103,6 @@ void func_80182428(s32 a0)
 
 void func_801824B4(s32 a0) {
 
-    extern u8 engData_8017EF34[];
 
     s32 s0;
     u16 t;
@@ -4195,7 +4192,6 @@ void func_801825DC(s32 a0)
 
 void func_80182770(s32 param_1) {
 
-    extern u8 engData_8017EF34[];
 
     s32 v0;
 
@@ -4310,7 +4306,6 @@ extern void func_800D23D0(void *a0);
 /* $v0 at exit: addiu $v0, $v0, 0x1 at ov_SC06_010:0x80182C40; no byte-neutral return: `return 0;` moved `lhu v1,2(s3)` at +0x20C, ov_SC06_010 objdump */
 s32 func_80182A2C(s32 param_1) {
 
-    extern M2C_UNK engData_8017EF34;
 
     Unkstruct_8013B83C s60;
     SVECTOR_80184F08 sStack_58;
@@ -6225,7 +6220,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 void func_80186200(void *a0) {
 
-    extern u8 engData_8017EF34[];
     s32 res1, res2, arr_elem;
     void *ptr;
     u16 idx;

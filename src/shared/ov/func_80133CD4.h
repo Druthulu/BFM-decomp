@@ -6,10 +6,6 @@ s32 func_80133CD4(arg0, cmd, base, arr)
     s32 *arr;
 {
 
-    extern SVECTOR *engData_8017F19C;
-    extern SVECTOR *engData_8017F198;
-    extern SVECTOR *engData_8017F1A4;
-    extern SVECTOR *engData_8017F1A0;
 
     SVECTOR *s3 = &base[cmd->f2];
     s32 s6 = arr[cmd->f4];

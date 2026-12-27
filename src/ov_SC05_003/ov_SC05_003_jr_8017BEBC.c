@@ -641,7 +641,6 @@ done:
 #include "../shared/ov/cls_cb2f38ba5185.h"
 #undef SHARED_FN
 
-extern s32 engData_801A5878[];
 
 void func_8017E684(void)
 {
@@ -652,7 +651,7 @@ void func_8017E684(void)
         engData_801A585C = engData_801A585C + 1;
         break;
     case 1:
-        func_8017CD9C((s32)engData_801A5878, (s32)&D_8019B394, D_801AC958, 0);
+        func_8017CD9C((s32)&engData_801A5878, (s32)&D_8019B394, D_801AC958, 0);
         D_801AC958 = D_801AC958 + 0x14;
         break;
     }

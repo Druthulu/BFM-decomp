@@ -12,7 +12,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void ApplyMatrixSV(void *m, void *vin, void *vout);
-extern u8 engData_8017EF34[];
 
 void func_80186A34(s32 arg0)
 {
@@ -149,7 +148,6 @@ void func_80186D5C(void)
 
 
 void func_80186D90(s32 a0) {
-    extern u8 engData_8017EF34[];
     ((Unkstruct_801202A0 *)a0)->unk2 = 1;
     guess_StartActorSequence(a0, engData_8017EF34);
     ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = 0xAA10;

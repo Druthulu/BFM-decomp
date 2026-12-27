@@ -366,7 +366,7 @@ Unkstruct_8011D030 *aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (71 ins). switch binary-tree; s1 angle = pin-source-of-copy ($5 temp + retie); 2nd-block double-load + 0x80-clobber via $v1/$v0/$a0 pins + lazy hi-pin reusing dead c80 reg
 
-#include "../shared/ov/func_80148AFC__4d5b7f00.h"
+#include "../shared/ov/func_80148AFC.h"
 
 
 #define SHARED_FN func_80148C18
@@ -1184,7 +1184,7 @@ extern void func_800139C8(s32 a0, void *a1, void *a2);
 
 
 
-#include "../shared/ov/func_801506A4__ee3989b2.h"
+#include "../shared/ov/func_801506A4.h"
 
 
 

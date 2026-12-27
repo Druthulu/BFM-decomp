@@ -85,53 +85,10 @@ extern s32 guess_TestGameFlag(s32);
 //   fall into a2/a1. Barrier after the two 0x7fff stores fixes their vs the loop-guard-low ordering.
 
 extern s16 guess_g_BackgroundLayerPriority[]; // Names ledger: config/names.tsv guess_g_BackgroundLayerPriority
-extern u16 D_801270C0[];
+extern u16 D_801270C0;
 extern u32 guess_g_PlayerModelObject[]; // Names ledger: config/names.tsv guess_g_PlayerModelObject
 
-s32 func_801596F0(s32 param_1) {
-    u8 *base = &(guess_g_RenderWork->unk0);
-    s32 v;
-    u32 *p;
-    u32 *q;
-
-    v = ((Dst *)param_1)->unk28 - 1;
-    ((Dst *)param_1)->unk28 = v;
-    if (v == -1) {
-        func_80174B6C();
-        guess_g_BackgroundLayerPriority[0] = 0x7fff;
-        D_800B9B00 = 0x7fff;
-
-
-        for (p = (u32 *)(base + 0x65A8); p < (u32 *)(base + 0x9DA8); p += 0xe) {
-            p[1] |= 0x80000000;
-        }
-
-        if ((u32 *)(base + 0x2A8) < (u32 *)(base + 0x65A8)) {
-            u32 orc = 0x80000000;
-            u32 *ab = guess_g_PlayerModelObject;
-            q = (u32 *)(base + 0x2AC);
-            do {
-                if (q < ab + 1 || q >= ab + 0x22) {
-                    *q |= orc;
-                }
-                q += 0x21;
-            } while (q < (u32 *)(base + 0x65AC));
-        }
-
-        (D_801270C0[0]) = 3;
-        ((void (*)(s32))func_80129248)(0);
-        func_8013C938();
-        func_8013CB20();
-        func_8013C98C();
-        func_8002850C(0x800, 0x800, 0x800);
-        guess_SetFlatLightOrDefault(0, &(*(u8 *)&engData_80181014));
-        guess_SetFlatLightOrDefault(1, &(*(u8 *)&engData_80181014) + 0x10);
-        guess_SetFlatLightOrDefault(2, &(*(u8 *)&engData_80181014) + 0x20);
-        ((Dst *)param_1)->unk28 = 0xff;
-        ((Dst *)param_1)->unk15 = ((Dst *)param_1)->unk15 + 1;
-    }
-    return 0;
-}
+#include "../shared/ov/func_801596F0.h"
 
 
 #define SHARED_FN func_80159874
@@ -146,9 +103,7 @@ s32 func_801596F0(s32 param_1) {
 
 #include "../shared/ov/func_801598E0.h"
 
-void func_80159968(void *a0) {
-    engData_80181298[((Unkstruct_80126B58 *)a0)->unk4D]();
-}
+#include "../shared/ov/func_80159968.h"
 
 
 

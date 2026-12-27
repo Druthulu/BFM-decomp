@@ -1164,10 +1164,7 @@ typedef void (*Handler)(Entry_tag *);
 
 
 
-void func_80170C74(void *a0) {
-
-    engData_80182130[((Unkstruct_80170C74_2 *)a0)->unk215.u]();
-}
+#include "../shared/ov/func_80170C74.h"
 
 
 #include "../shared/ov/func_80170CB0.h"

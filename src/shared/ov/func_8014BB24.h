@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 guess_TestGameFlag(s32 a0);
 extern s16 g_PlayerHp;
-void func_8014BB24(s32 a0, s32 a1, s32 a2)
+void func_8014BB24(Unkstruct_80126B58 *a0, s32 a1, s32 a2)
 {
     Unkstruct_80078E78 *base = &guess_g_PlayerRecord;
     u16 cur;

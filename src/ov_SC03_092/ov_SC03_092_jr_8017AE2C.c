@@ -1749,7 +1749,6 @@ void func_8017E754(void) {
  */
 extern s32  guess_TestGameFlag(s32 a0);
 
-extern u8   engData_8017EF34[];
 
 void func_8017E780(void *arg0) {
     u8 *p;

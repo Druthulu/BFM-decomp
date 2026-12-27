@@ -1391,7 +1391,6 @@ extern void func_800D23D0(void *a0);
 /* $v0 at exit: addiu $v0, $v0, 0x1 at ov_SC06_032:0x80185158; no byte-neutral return: `return 0;` moved `lhu v1,2(s3)` at +0x20C, ov_SC06_032 objdump */
 s32 func_80184F44(s32 param_1) {
 
-    extern M2C_UNK engData_8017EF34;
 
     Unkstruct_8013B83C s60;
     SVECTOR_80184F08 sStack_58;
@@ -5364,7 +5363,6 @@ void func_8018CA6C(s32 a0) {
 
 void func_8018CAF8(s32 a0) {
 
-    extern u8 engData_8017EF34[];
 
     s32 s0;
     u16 t;
@@ -5455,7 +5453,6 @@ void func_8018CC20(s32 a0)
 
 void func_8018CDB4(s32 param_1)
 {
-    extern u8 engData_8017EF34[];
 
     s32 v0;
 

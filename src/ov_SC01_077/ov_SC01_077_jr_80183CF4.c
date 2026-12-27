@@ -60,7 +60,6 @@ extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 M2C_UNK func_8017D900();                            /* extern */
 void func_8017D98C();                            /* extern */
 void func_8017F240();                            /* extern */
-extern M2C_UNK engData_8017EF34[];
 extern void func_8012B0B4(unsigned int *param_1, int param_2, int param_3);
 extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
@@ -1383,7 +1382,6 @@ void func_80186078(s32 arg0) {
     }
 }
 
-extern M2C_UNK engData_8017EF34[0];
 
 void func_80186330(void *arg0) {
     void *temp_v1;
@@ -1402,7 +1400,6 @@ void func_80186330(void *arg0) {
 // @class: schedule
 // @unstuck(P36): none — MATCH (pending byte-gate); pure store sequence, gcc -O2 schedules a0/a1 materialization
 
-extern M2C_UNK engData_8017EF34[0];
 
 void func_801863B4(int param_1) {
     unsigned short uVar1;
@@ -1583,7 +1580,6 @@ void func_80186860(int param_1) {
 // @class: remat
 // @unstuck(P36): none — MATCH. Key idiom: D_801270C8 read+write via a pointer var (s32 *p = &D_801270C8; *p+=1; *p>=4) forces gcc to materialize the symbol address ONCE (lui+addiu %lo into one reg) and reuse it for both lw and sw, vs two separate %lo-folded lui's from `D_801270C8 += 1`. Also 0x34 field is lhu (u16) not lh.
 
-extern M2C_UNK engData_8017EF34[0];
 
 void func_80186938(s32 arg0) {
     s32 temp;

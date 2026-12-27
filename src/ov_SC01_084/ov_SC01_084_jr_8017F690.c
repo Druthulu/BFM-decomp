@@ -868,7 +868,6 @@ void func_801809C4(Obj_801809C4 *obj) {
 
 
 void func_80180CBC(s32 param_1) {
-    extern s32 engData_8017EF34;
 
     s32 ptr;
 
@@ -889,7 +888,6 @@ void func_80180CBC(s32 param_1) {
 
 void func_80180D38(s32 param_1) {
 
-    extern M2C_UNK engData_8017EF34;
 
     s32 v0, v1;
     register s32 a0v __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-priority

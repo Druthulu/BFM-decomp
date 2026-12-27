@@ -1,7 +1,6 @@
 /* func_80134A74: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
-int func_80134A74(int param_1, s16 param_2, s16 param_3, int param_4)
+int func_80134A74(int param_1, s16 param_2, s16 param_3, Map_80133AB0 *map)
 {
-    Map_80133AB0 *map = (Map_80133AB0 *)param_4;
     u32 X, Y;
     u16 Xc, Yc;
     u16 k, off, cnt;

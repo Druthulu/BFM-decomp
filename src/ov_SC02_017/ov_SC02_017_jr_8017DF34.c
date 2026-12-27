@@ -792,10 +792,9 @@ void func_8017FB00(void *a0) {
 
 /* Not declared anywhere in this TU -- typed by access width (§ law 2 fallback). */
 /* DATA-SYMBOL ALIAS (§37/§124, applied P31 S55 recovery). The destination TU spells engData_8017EF34 as
- * extern s32 engData_8017EF34;, which this function cannot use (the TU declares it a scalar s32 and reconcile_slate's array fix broke the match). A cast at the use site cannot
+ * extern Unkstruct_80185680_2 engData_8017EF34[];, which this function cannot use (the TU declares it a scalar s32 and reconcile_slate's array fix broke the match). A cast at the use site cannot
  * recover the bytes here, so the draft binds its OWN identifier to the same link name: same
  * symbol, same relocation, same bytes, and no declaration for the slate to disagree about. */
-extern u8 engData_8017EF34[];
 
 void func_8017FB60(void *a0) {
     s32 v0;
@@ -1533,7 +1532,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 /* Not declared anywhere in this TU -- typed by access width / fleet spelling. */
 /* DATA-SYMBOL ALIAS (§37/§124): TU spells engData_8017EF34 as scalar extern s32; bind own name. */
-extern u8 engData_8017EF34[];
 
 void func_80181118(s32 a0) {
     s32 v0;
@@ -1855,7 +1853,6 @@ s32 func_8018183C(void *a0)
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern u8 engData_8017EF34[];
 
 void func_801819B0(s32 s0)
 {
@@ -1882,7 +1879,6 @@ void func_80181A5C(void *a0) {
     D_8018E534[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
-extern u8 engData_8017EF34[];
 
 void func_80181A98(s32 s0)
 {
@@ -3343,7 +3339,6 @@ void func_8018467C(void *a0) {
 #include "common.h"
 
 /* DATA-SYMBOL ALIAS (§37/§124): TU spells engData_8017EF34 as scalar extern s32; bind own name. */
-extern u8 engData_8017EF34[];
 
 void func_801846B8(void *arg0)
 {
@@ -3409,7 +3404,6 @@ void func_801848B4(s32 param_1) {
     s32 v1;
 
     /* DATA-SYMBOL ALIAS (§37/§124): TU spells engData_8017EF34 as scalar extern s32; bind own name. */
-    extern u8 engData_8017EF34[];
 
     s0 = param_1;
     a0 = ((s32 (*)(void))guess_AllocModelObject)();

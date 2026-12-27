@@ -118,7 +118,7 @@ extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_Men
 
 #include "../shared/ov/func_801417F8.h"
 
-#include "../shared/ov/func_80141874__9e298500.h"
+#include "../shared/ov/func_80141874.h"
 
 extern unsigned short guess_g_MenuTransitionTimer[0]; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
 extern volatile u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
@@ -204,7 +204,7 @@ extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuH
 // @class: struct
 // @unstuck(P36): none — MATCH expected (indexed u16 global: (s16)param_1*2 + guess_g_OpenMenuId, *2 array stride)
 
-#include "../shared/ov/func_80141C0C__80e53220.h"
+#include "../shared/ov/func_80141C0C.h"
 
 
 #include "../shared/ov/func_80141C50.h"

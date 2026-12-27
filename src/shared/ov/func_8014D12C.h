@@ -22,7 +22,7 @@ s32 func_8014D12C(Unkstruct_80126B58 *arg0, void *a1, void *a2)
     if ((e->unk5C.h.unk5C & 8) != 0) {
         arg2[1] = arg1[1] + 0x18;
     }
-    if (func_80135A4C(e->unk20.val, e->unk58, (s32 *)arg1, (s32)arg2) != 0) {
+    if (func_80135A4C(e->unk20.m, e->unk58, (s32 *)arg1, (s32)arg2) != 0) {
         arg0->unk4.i.hi.u = arg2[0];
         arg0->unk8.i.hi.u = arg2[1];
         arg0->unkC.i.hi.u = arg2[2];

@@ -2307,8 +2307,8 @@ void func_80182E08(void *a0) {
 
 void func_80182E44(void *a0) {
 
-    extern s32 guess_SjisToGlyphCodes(void *a0, void *a1);
-    extern void func_8001CE28(Unkstruct_800B5BD8 *a0, void *a1);
+    extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
+    extern void func_8001CE28(struct Unkstruct_800B5BD8 *, s32);
 
     s32 obj;
     void *bank;

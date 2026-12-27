@@ -3573,7 +3573,6 @@ void func_80181C24(s32 a0)
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern u8 engData_8017EF34[];
 
 void func_80181CF8(s32 a0)
 {

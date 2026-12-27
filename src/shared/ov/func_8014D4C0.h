@@ -21,7 +21,7 @@ do_body:
     a1->unk0 = a0->unk98.u.vx;
     a1->unk2.u = a0->unk98.u.vy - 3;
     a1->unk4.i.lo = a0->unk98.u.vz;
-    if (func_80135A4C(psVar3->unk20.val, psVar3->unk58,
+    if (func_80135A4C(psVar3->unk20.m, psVar3->unk58,
                       (s32 *)a1, (s32)a2) != 0) {
         a0->unk4.i.hi.u = (u16)a2->x;
         a0->unk8.i.hi.u = (u16)a2->y;

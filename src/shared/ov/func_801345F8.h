@@ -1,9 +1,7 @@
 /* func_801345F8: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
-s32 func_801345F8(s32 arg)
+s32 func_801345F8(Map_80133AB0 *param_1)
 {
-    extern SVECTOR *engData_8017F198;
     SVECTOR *cc = engData_8017F198;
-    Map_80133AB0 *param_1 = (Map_80133AB0 *)arg;
     u32 c1, c2, cnt, v14;
     u16 uVar6, uVar2, rem;
     u16 *ptmp, *puVar4, uVar1, harg;

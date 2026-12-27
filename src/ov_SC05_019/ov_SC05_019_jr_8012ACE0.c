@@ -628,7 +628,6 @@ extern u16 g_PlayerHp;
 #undef SHARED_FN
 
 
-extern void (*engData_8017F130[])(void);
 
 #define SHARED_FN func_80131EEC
 #define SHARED_SLOT engData_8017F130
@@ -665,7 +664,7 @@ extern void (*engData_8017F130[])(void);
  * below is this function's own. engData_8017F134 == engData_8017F130 + 4 is a SEPARATE
  * per-overlay symbol and is referenced BY NAME, never as base+literal (§84). */
 
-#include "../shared/ov/func_80132018__d875a8f9.h"
+#include "../shared/ov/func_80132018.h"
 
 
 #define SHARED_FN func_801320D0
@@ -824,9 +823,9 @@ extern void (*engData_8017F130[])(void);
 // @class: plumbing
 // @stuck: none — MATCH
 
-#include "../shared/ov/func_801336E8__d1d2a178.h"
+#include "../shared/ov/func_801336E8.h"
 
-#include "../shared/ov/func_8013373C__b30912db.h"
+#include "../shared/ov/func_8013373C.h"
 
 
 // @class: regalloc-order
@@ -834,13 +833,13 @@ extern void (*engData_8017F130[])(void);
 
 
 
-#include "../shared/ov/func_80133784__bcb91966.h"
+#include "../shared/ov/func_80133784.h"
 
 
 
 
 
-#include "../shared/ov/func_80133AB0__49df14d8.h"
+#include "../shared/ov/func_80133AB0.h"
 
 
 
@@ -860,14 +859,14 @@ extern void (*engData_8017F130[])(void);
 
 
 
-#include "../shared/ov/func_801343C4__b50a7edb.h"
+#include "../shared/ov/func_801343C4.h"
 
 
 
 // @class: schedule
 
 
-#include "../shared/ov/func_80134510__3870517c.h"
+#include "../shared/ov/func_80134510.h"
 
 
 
@@ -914,7 +913,7 @@ extern void (*engData_8017F130[])(void);
 
 
 
-#include "../shared/ov/func_80135004__0f8f8d0b.h"
+#include "../shared/ov/func_80135004.h"
 
 
 
@@ -922,7 +921,7 @@ extern void (*engData_8017F130[])(void);
 // @class: schedule
 // @stuck: none — MATCH (62 ins, relocation-masked)
 
-#include "../shared/ov/func_80135168__bad0a585.h"
+#include "../shared/ov/func_80135168.h"
 
 
 

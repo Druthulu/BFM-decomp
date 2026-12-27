@@ -1306,7 +1306,7 @@ void func_8017E6BC(void) {
 
 extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 
-extern s32 guess_SjisToGlyphCodes(void *a0, void *a1);
+extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);
 extern u32 *func_800D29F8(s32, s32, void *, s32, s32);
 

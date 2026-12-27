@@ -1805,7 +1805,6 @@ void func_80185720(void *a0) {
 
 void func_8018575C(s32 a0) {
 
-    extern u8 engData_8017EF34[];
 
     s32 s0 = a0;
 

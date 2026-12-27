@@ -697,7 +697,6 @@ void func_8017C1AC(s32 param_1)
 void func_8017C1EC(s32 a0)
 {
 
-    extern u8 engData_8017EF34[];
     s32 s0;
 
     s0 = ((s32 (*)(void))guess_AllocModelObject)();

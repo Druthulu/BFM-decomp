@@ -1905,51 +1905,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 #undef SHARED_FN
 
 /* $v0 at exit: result of func_80162760 or andi $v0, $s3, 0x8000 at ov_SC07_006:0x80162464 or andi $v0, $s3, 0x7FFF at ov_SC07_006:0x80162684; no caller reads $v0 (census unused); void failed to compile: void value not ignored as it ought to be */
-s32 func_80162438(s32 _unused0) {
-    extern s16 guess_g_ClockMinute[0]; // Names ledger: config/names.tsv guess_g_ClockMinute
-
-    u32 uVar2;
-    u8 *base;
-    u8 *item;
-
-    base = &(guess_g_RenderWork->unk0);
-    uVar2 = func_800291DC(0x12);
-    if ((uVar2 & 0x8000) != 0) {
-        if (guess_g_TargetTimeLabel1 == 0) {
-            engData_801A4620[0] = (s32)(base + 0x65A8);
-            item = base + 0x65A8;
-            guess_SjisToGlyphCodes(engData_80181774, engData_801A462C);
-            func_8001CE28(item, engData_801A462C);
-            D_800B5C04 = 1;
-            D_800B5BFF = 1;
-            guess_g_TargetTimeLabel1X = -guess_g_ScreenWidth / 2 + 0xD0;
-            guess_g_TargetTimeLabel1Y = -guess_g_ScreenHeight / 2 + 0x28;
-        }
-        if (guess_g_TargetTimeLabel2 == 0) {
-            engData_801A4620[1] = (s32)(base + 0x65E0);
-            item = base + 0x65E0;
-            guess_SjisToGlyphCodes(((u8 *)&engData_8018178C), engData_801A4654);
-            func_8001CE28(item, engData_801A4654);
-            D_800B5C3C = 1;
-            D_800B5C37 = 1;
-            guess_g_TargetTimeLabel2X = -guess_g_ScreenWidth / 2 + 0xD0;
-            guess_g_TargetTimeLabel2Y = -guess_g_ScreenHeight / 2 + 0x30;
-        }
-        if (guess_g_TargetTimeDigits == 0) {
-            engData_801A4620[2] = (s32)(base + 0x6618);
-            item = base + 0x6618;
-            func_800242D0((s16)guess_GetTimeUntilGameVar12(), engData_801A4670, 0x84);
-            func_8001CE68(item, engData_801A4670);
-            D_800B5C74 = 1;
-            guess_g_TargetTimeDigitsX = -guess_g_ScreenWidth / 2 + 0xD0;
-            guess_g_TargetTimeDigitsY = -guess_g_ScreenHeight / 2 + 0x10;
-        }
-        func_800242D0((s16)guess_GetTimeUntilGameVar12(), engData_801A4670, 0x84);
-        if ((uVar2 & 0x7FFF) == (s32)(guess_g_ClockMinute[0])) {
-            func_80162760();
-        }
-    }
-}
+#include "../shared/ov/func_80162438.h"
 
 
 #include "../shared/ov/func_801626B8.h"
@@ -1962,22 +1918,7 @@ s32 func_80162438(s32 _unused0) {
 // @class: schedule
 // @unstuck(P36): none — MATCH (do-while scan over 3-entry global; increments placed AFTER the call so p++ schedules between load and jal, i++ into the delay slot)
 
-void func_80162760(void)
-{
-
-    int *p;
-    int i;
-
-    func_800291C8(18, 0);
-    i = 0;
-    p = engData_801A4620;
-    do {
-        int v = *p;
-        ((void (*)(int, int))guess_ZeroMemory)(v, 0x38);
-        p = p + 1;
-        i = i + 1;
-    } while (i < 3);
-}
+#include "../shared/ov/func_80162760.h"
 
 
 #include "../shared/ov/func_801627C0.h"

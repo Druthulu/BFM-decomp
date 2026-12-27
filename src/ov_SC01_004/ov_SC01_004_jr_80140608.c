@@ -346,16 +346,7 @@ extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_Men
 
 #include "../shared/ov/func_801417F8.h"
 
-void func_80141874(void) {
-
-    extern u16 guess_g_MenuPadHeld[]; // Names ledger: config/names.tsv guess_g_MenuPadHeld
-    func_801754A8();
-    guess_g_MenuPadPressed = func_80014ED4(0);
-    guess_g_MenuPadHeld[0] = func_80015018(0);
-    engData_80180008[guess_g_MenuStep]();
-    func_80141C04();
-    guess_g_MenuFrameCounter += 1;
-}
+#include "../shared/ov/func_80141874.h"
 
 extern unsigned short guess_g_MenuTransitionTimer[0]; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
 extern volatile u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
@@ -470,10 +461,7 @@ void func_80141A60(void)
 // @class: struct
 // @unstuck(P36): none — MATCH expected (indexed u16 global: (s16)param_1*2 + guess_g_OpenMenuId, *2 array stride)
 
-void func_80141C0C(s32 param_1)
-{
-    guess_RequestSound(*(u16 *)(&engData_8017FF5C + (((param_1 << 16) >> 15) + (u32)guess_g_OpenMenuId) * 2), 0);
-}
+#include "../shared/ov/func_80141C0C.h"
 
 
 #include "../shared/ov/func_80141C50.h"
