@@ -229,7 +229,6 @@ typedef SVECTOR SV4_8017B368;
 typedef SVECTOR SVECTOR2;
 typedef SVECTOR SVECTOR_8016E7C8;
 typedef SVECTOR SVECTOR_80184F08;
-typedef SVECTOR SVEC_L1;
 typedef SVECTOR SVec;
 typedef struct { Unkstruct_8013B83C a; CVECTOR b; s32 used; } Slot_80165140;
 typedef Slot_80165140 Slot;
@@ -260,7 +259,7 @@ typedef struct {
     s16 f3E;
     u16 f40;
     u16 f42;
-    u8 pad44[0x8];
+    u8 rgb44[2][3]; u8 pad4A[2];
     s32 unk4C;
     u8 *unk50;
 } Ent_956C; /* size = 0x54 */
@@ -276,8 +275,8 @@ typedef MATRIX Mtx8_8016CBC0;
 typedef struct {
     u16 cmd;        /* 0x0 */
     u16 pad2;       /* 0x2 */
-    u16 pad4;       /* 0x4 */
-    u16 pad6;       /* 0x6 */
+    u16 x;          /* 0x4 */
+    u16 y;          /* 0x6 */
     s16 w;          /* 0x8 */
     s16 h;          /* 0xA */
     u16 *data;      /* 0xC */

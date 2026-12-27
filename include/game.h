@@ -747,7 +747,7 @@ extern u8 D_800B9ECA[];
 extern u8 D_800B9ED2[];
 extern u8 D_800B9ED3[];
 extern u8 D_800BA0D8[];
-extern u8 D_800BA0E4[];
+extern u32 D_800BA0E4[][4];
 extern s32 D_800BA0F8;
 extern s32 D_800BA0FC;
 extern u16 D_800BA108[];

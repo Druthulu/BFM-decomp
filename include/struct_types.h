@@ -2480,7 +2480,7 @@ typedef struct {
 
 
 /* T18.c17: DrawEnv_8013DD68 moved here from src/shared/engine_types.h (RenderWork member; byte-neutral) */
-typedef struct { u32 w[23]; } DrawEnv_8013DD68;
+typedef struct { RECT clip; s16 ofs[2]; RECT tw; u16 tpage; u8 dtd, dfe, isbg, r0, g0, b0; u32 dr_env[16]; } DrawEnv_8013DD68; /* PsyQ libgpu.h DRAWENV, size = 0x5C */
 typedef struct {
     /* Unkstruct_80129CF8: P3.40 T3 band rank 88; 273 TNC sites in 90 bodies; struct map 273 sites; restruct.py --decide-band */
     /* Unkstruct_800AF630: P3.40 T3 band rank 90; 269 TNC sites in 135 bodies; struct map 671 sites; restruct.py --decide-band */

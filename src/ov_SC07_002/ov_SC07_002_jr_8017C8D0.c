@@ -2114,7 +2114,6 @@ s32 func_80181834(s32 arg0) {
 #include "../shared/multi/cls_767854057419.h"
 #undef SHARED_FN
 
-extern s32 engData_801A5858;
 
 s32 func_8018184C(s32 arg0) {
     s32 var_a1;

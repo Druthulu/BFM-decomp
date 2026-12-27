@@ -42,6 +42,8 @@ file compiled once with all its families: alone, a family meets its neighbours' 
 without a site are compiled too when DIR declares or edits anything: one that declares or uses a retyped object breaks on it (T40.c8: 112 files). 100 s.
 A third column in picks.tsv (`-ov_A,ov_B`) names overlays that keep their own copy: their object equals the text's only once linked (T40.c11). --joint and
 --land leave those sites alone; the copies must then differ from each other as text, or share_census --strict-text fails.
+`--linked FILE` (T40.c20) lets --joint and --land accept the (function, object) pairs of FILE that match only once linked, and no other pair
+(scratch_cmp.linked_verdict; the pairs were approved by name: docs/ops/share-route.md).
 
 TWO STEPS, TWO COMMITS (3.45 T40.c3; docs/ops/share-route.md, Shape twins): first the names (--map, rename_sym.py --bulk, scratch_cmp.py --renamed,
 rebuild), then the bodies. A wrong map and a wrong text can't hide behind each other, and at the landing every object must equal HEAD's byte for byte.
@@ -588,11 +590,30 @@ def siteless(fl, d, have):
     return sorted(f"{x}/{p.name}" for x in dirs for p in (REPO / x).glob("*.c") if f"{x}/{p.name}" not in have)
 
 
-def judge_joint(pr, work, jobs):
-    """[(file, its header's name or `no site`, result)] of the files [(file, jobs)], each compiled once."""
+def linked_judge(fl, pr, path):
+    """judge(file, preprocessed text) -> scratch_cmp.linked_verdict of the file's object against HEAD's, for the pairs of the --linked list."""
+    import scratch_cmp as S
+    pairs, prim = S.read_linked(pathlib.Path(path).read_text()), {fl.dirs[a]: a for a in fl.aliases if a not in fl.twin_of}
+
+    def judge(tu, pp):
+        ov = prim[os.path.dirname(tu)]
+        head, new = pr.obj(tu, pr.judge.pp(pr.head, tu), True)[0], pr.obj(tu, pp, True)[0]
+        return S.linked_verdict(head, new, {}, pairs.get(f"build/src/{ov}/{os.path.basename(tu)[:-2]}.o", set()), S.address_of(fl.stacked[ov]))
+    return judge
+
+
+def judge_joint(pr, work, jobs, linked=None):
+    """[(file, its header's name or `no site`, result)] of the files [(file, jobs)], each compiled once. linked = linked_judge's function or None."""
     out, last = [], time.time()
+
+    def one(w):
+        r, pp = pr.compiled(*w)
+        if linked and r["v"] == "DIFF":
+            v = linked(w[0], pp)
+            r = dict(r, v="OK", detail=v) if v == "IDENTICAL-LINKED" else dict(r, what=v)
+        return r
     with concurrent.futures.ThreadPoolExecutor(jobs) as ex:
-        for (t, js), r in zip(work, ex.map(lambda w: pr.compiled(*w)[0], work)):
+        for (t, js), r in zip(work, ex.map(one, work)):
             out.append((t, os.path.basename(js[0]["hdr"]) if js else "no site", r))
             if len(out) == len(work) or time.time() - last >= 15:
                 last = time.time()
@@ -600,7 +621,7 @@ def judge_joint(pr, work, jobs):
     return out
 
 
-def run_joint(fl, d, out, jobs):
+def run_joint(fl, d, out, jobs, linked=""):
     """--joint: every site's file compiled once with ALL picked texts, decls.tsv and edits.tsv (C0755: judged alone, a family meets its neighbours'
     old copies beside the new declarations), and the files without a site under the same declarations. -> the number of refused files; OUT/joint.tsv."""
     fl.adopt(read_objects(d))
@@ -635,11 +656,12 @@ def run_joint(fl, d, out, jobs):
             new = "\n".join([f"#define {n} {v}" for n, v in macros if n != v] + [m2h.include_line(tu, hdr)] + [f"#undef {n}" for n, v in macros if n != v])
             js.append(dict(tu=tu, line=s["line"], end=s["end"], own=s["own"], names=[s["own"]], new=new, hdr=hdr, probe=hdr, htext=by[hdr]))
         work.append((tu, js))
-    res = judge_joint(pr, work + [(t, []) for t in rest], jobs)
+    res = judge_joint(pr, work + [(t, []) for t in rest], jobs, linked_judge(fl, pr, linked) if linked else None)
     out.mkdir(parents=True, exist_ok=True)
     (out / "joint.tsv").write_text("".join(f"{h}\t-\t{t}\t-\t{r['v']}\t{' '.join((r['detail'] + ' | ' + r['what']).split())}\n" for t, h, r in res), errors="surrogateescape")
     bad = [(t, r) for t, _h, r in res if r["v"] != "OK"]
-    log(f"share_twins: joint: {len(work)} files with {len(picks)} families and {len(slots)} slot bodies, {len(rest)} without a site: {len(res) - len(bad)} OK, {len(bad)} refused")
+    log(f"share_twins: joint: {len(work)} files with {len(picks)} families and {len(slots)} slot bodies, {len(rest)} without a site: {len(res) - len(bad)} OK, {len(bad)} refused"
+        + (f"; {sum(r['detail'] == 'IDENTICAL-LINKED' for _t, _h, r in res)} of the OK are IDENTICAL-LINKED" if linked else ""))
     for t, r in bad[:12]:
         log(f"  {t}: {r['v']} {r['detail'][:200]} | {r['what'][:200]}")
     for x in (base, head):
@@ -1097,7 +1119,7 @@ def strip_members(text, partial):
     return "".join(out)
 
 
-def run_land(fl, d, out, jobs, label, dry):
+def run_land(fl, d, out, jobs, label, dry, linked=""):
     """--land DIR (docstring, THE LANDING). -> True when everything holds"""
     import types
     import yaml
@@ -1106,7 +1128,7 @@ def run_land(fl, d, out, jobs, label, dry):
         sys.exit("share_twins: --land judges against HEAD; commit or restore src/, include/ and config/ first")
     picks = read_picks(d)
     edits, headers, fams, gone, notes = land_edits(fl, picks, d)
-    if run_joint(fl, d, out, jobs):
+    if run_joint(fl, d, out, jobs, linked):
         log("share_twins: nothing written: a file refuses the texts")
         return False
     log(f"share_twins: {len(fams)} bodies, {sum(len(x['sites']) for x in fams)} sites in {len(edits)} files; {notes} comment lines about the matching go")
@@ -1152,7 +1174,7 @@ def run_land(fl, d, out, jobs, label, dry):
     sb.lost_types([dict(body="")], "")
     dead, stay, lies = sb.land_dead_types(label, set(WORD.findall(sc.mask_text(gone))) & sb._TYPE_NAMES)
     log(f"share_twins: {len(dead)} types without a user deleted" + (f"; dead but referenced: {stay}" if stay else ""))
-    if subprocess.run([sys.executable, str(REPO / "tools/scratch_cmp.py"), "--full", "-j", str(jobs)], cwd=REPO).returncode:
+    if subprocess.run([sys.executable, str(REPO / "tools/scratch_cmp.py"), "--full", "-j", str(jobs), *(["--linked", linked] if linked else [])], cwd=REPO).returncode:
         log("share_twins: scratch_cmp is red: src/ and the registry are edited, no other ledger is; restore src/ include/ config/")
         return False
     keys = {(s["tu"], s["own"]) for x in fams for s in x["sites"]} | {(h, x["unit"]) for x in fams for h in x["old"] - {x["hdr"]}}
@@ -1499,6 +1521,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="--land: judge and count, write nothing")
     ap.add_argument("--label", default="twins", help="--land: the label in the restruct ledger and the logs")
     ap.add_argument("--map", default="", metavar="FILE", help="write the rename map of --joint/--land's objects, or with --core of every object all overlays have; edit nothing")
+    ap.add_argument("--linked", default="", metavar="FILE", help="--joint, --land: the approved (function, object) pairs that may match only once linked")
     ap.add_argument("--core", action="store_true", help="--map: every object that varies and is in all overlays")
     ap.add_argument("--only", default="", help="--probe: function addresses, comma-separated")
     ap.add_argument("--texts", default="", metavar="DIR", help="--probe: more texts (<addr>__<label>.c, neutral names) and decls.tsv")
@@ -1533,11 +1556,11 @@ def main():
         log(f"share_twins: {time.time() - t0:.0f} s")
         sys.exit(1 if refused else 0)
     if a.land:
-        done = run_land(Fleet(a.jobs), pathlib.Path(a.land), pathlib.Path(a.out or RUN / "out"), a.jobs, a.label, a.dry_run)
+        done = run_land(Fleet(a.jobs), pathlib.Path(a.land), pathlib.Path(a.out or RUN / "out"), a.jobs, a.label, a.dry_run, a.linked)
         log(f"share_twins: landing {'done' if done else 'NOT CLEAN'}; {time.time() - t0:.0f} s")
         sys.exit(0 if done else 1)
     if a.joint:
-        bad = run_joint(Fleet(a.jobs), pathlib.Path(a.joint), pathlib.Path(a.out or RUN / "out"), a.jobs)
+        bad = run_joint(Fleet(a.jobs), pathlib.Path(a.joint), pathlib.Path(a.out or RUN / "out"), a.jobs, a.linked)
         log(f"share_twins: joint done; {time.time() - t0:.0f} s")
         sys.exit(1 if bad else 0)
 

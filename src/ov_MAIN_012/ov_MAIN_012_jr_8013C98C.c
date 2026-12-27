@@ -20,666 +20,82 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 
 
-void func_8013CABC(void) {
-
-    engData_801A44E4 = 1;
-    engData_801A44D8 = 1;
-    engData_801A44DC = 0;
-    engData_801A44E8 = 1;
-}
-
-
-
-
-void func_8013CAE8(void) {
-
-    engData_801A44D8 = 1;
-    engData_801A44E4 = 0;
-    engData_801A44DC = 0;
-    engData_801A44E0 = -1;
-    engData_801A44E8 = 0;
-}
-
-
-
-
-void func_8013CB20(void)
-{
-
-    engData_801A4510 = engData_801A44E8;
-    engData_801A4514 = engData_801A44E4;
-    engData_801A44E8 = 1;
-    engData_801A44E4 = 0;
-}
-
-
-
-
-void func_8013CB5C(void) {
-
-    engData_801A44E8 = engData_801A4510;
-    engData_801A44E4 = engData_801A4514;
-}
-
-void func_8013CB84(void) {
-
-    extern s32 engData_801A5858;
-    s32 loc = currentLocationId;
-    s32 s0 = guess_g_DayPeriod;
-    s32 ta, tb, tc, t;
-
-    engData_801A5858 = 0;
-    if (engData_801A44E8 == 0 && s0 != engData_801A44E0) {
-        ta = engData_8017F570[s0].unk0.v1.unk0;
-        tb = engData_8017F570[s0].unk4.v1.unk0;
-        tc = engData_8017F570[s0].unk8.v1.unk0;
-        engData_801A44E0 = s0;
-        engData_801A5799 = tc;
-        engData_801A58E6 = ta;
-        engData_801A5854 = tb;
-        engData_801A5830 = engData_8017F538[s0];
-        engData_801A44E4 = 1;
-        engData_801A44D8 = 1;
-        if (engData_801A44F8 & 2) {
-            if (s0 == 4) { engData_801A57CC[0] = 0x100; D_80185B70 = 0x80; }
-            if (s0 == 0) { engData_801A57CC[0] = 0x100; D_80185B70 = 0; }
-        }
-    }
-    if (engData_801A44E4 != 0) {
-        t = engData_801A44D8 - 1;
-        engData_801A44D8 = t;
-        if (t == 0) {
-            if (engData_801A44E8 == 0) {
-                if ((engData_801A44F8 & 2) && s0 == 4) {
-                    if (engData_801A4500 != 0) func_8013DBE4(6);
-                    else func_8013D9B0(6);
-                } else {
-                    if (engData_801A4500 != 0) func_8013DBE4(s0);
-                    else func_8013D9B0(s0);
-                }
-                func_8013D330();
-                func_8013D178();
-                func_8013CF68();
-                engData_801A44D8 = 2;
-                if (engData_801A44E4 != 0) {
-                    if (engData_801A44F8 & 2) {
-                        if (s0 == 4) {
-                            s32 *p = &D_80185B70;
-                            t = *p - 8;
-                            *p = t;
-                            if (t < 0) *p = 0;
-                        } else if (s0 == 0) {
-                            s32 *p = &D_80185B70;
-                            t = *p + 0x20;
-                            *p = t;
-                            if (t >= 0x81) *p = 0x80;
-                        }
-                    }
-                } else if (engData_801A44F8 & 2) {
-                    if (s0 == 4) D_80185B70 = 0;
-                    if (s0 == 0) D_80185B70 = 0x80;
-                }
-            } else {
-                if (engData_801A4500 != 0) func_8013DBE4(5);
-                else func_8013D9B0(5);
-                engData_801A44D8 = 1;
-            }
-        }
-    }
-    engData_801A44EC = 0;
-    if (loc == 0x1010) {
-        if (s0 == 3) {
-            if (engData_801A44E4 != 0) engData_801A44EC = engData_801A44DC;
-            else engData_801A44EC = 0x1F;
-        } else if (s0 == 4) {
-            if (engData_801A44E4 != 0) engData_801A44EC = 0x1F - engData_801A44DC;
-            else engData_801A44EC = 0;
-        }
-    }
-}
-
-
-
-
-void func_8013CF68()
-{
-
-    u8 t0, t1, t2;
-    u8 *base;
-    __asm__("la %0, D_800A5E94" : "=r"(base));  // !FAKE: instruction la — NEEDED DIFFERS (P36 rung B t8_tus1) wall:cse-const-addr
+#include "../shared/ov/func_8013CABC.h"
 
-    *(s32 *)(base - 0xC) = 0;
-    t0 = engData_801A5790.c[0]; t1 = D_80185B29; t2 = D_80185B2A;
-    D_800A5E8C = 0x1E;
-    D_800A5E90 = 0;
-    base[0] = t0; D_800A5E95 = t1; D_800A5E96 = t2;
-    guess_SetFlatLightOrDefault(0, base - 0xC);
-
-    *(s32 *)(base + 4) = 0; *(s32 *)(base + 8) = 7;
-    t0 = D_80185B2B; t1 = D_80185B2C; t2 = D_80185B2D;
-    *(s32 *)(base + 0xC) = 0x14;
-    base[0x10] = t0; base[0x11] = t1; base[0x12] = t2;
-    guess_SetFlatLightOrDefault(1, base + 4);
-
-    *(s32 *)(base + 0x14) = 0;
-    t0 = D_80185B2E; t1 = D_80185B2F; t2 = D_80185B30;
-    *(s32 *)(base + 0x18) = -0x12;
-    *(s32 *)(base + 0x1C) = 0;
-    base[0x20] = t0; base[0x21] = t1; base[0x22] = t2;
-    guess_SetFlatLightOrDefault(2, base + 0x14);
-}
 
-
 
 
-// @class: schedule
-// @unstuck(P36): testing if/else-if with ==2 placed as the else (tail) block
+#include "../shared/ov/func_8013CAE8.h"
 
-void func_8013D064(void)
-{
-
-    if (engData_801A44F0 != 0) {
-        if (engData_801A44F0 != 2) {
-            if (((engData_801A44F0 < 3) && (engData_801A44F0 == 1)) &&
-                (engData_801A44F4 = engData_801A44F4 + 1, 0x23a < engData_801A44F4)) {
-                engData_801A44D8 = engData_801A44F0;
-                engData_801A44F0 = 2;
-            }
-        } else {
-            engData_801A44D8 = engData_801A44D8 + -1;
-            if (engData_801A44D8 == 0) {
-                engData_801A44D8 = engData_801A44F0;
-                ((void (*)(s32))func_8013D9B0)(2);
-                if (engData_801A44E4 == 0) {
-                    engData_801A44F0 = engData_801A44F0 + 1;
-                }
-            }
-        }
-    }
-    return;
-}
-
-s32 func_8013D13C(void) {
-
-    KR_AS(void, func_8013D9B0)();
-    return engData_801A44E4;
-}
-
-
-
-
-void func_8013D164(void) {
-
-    engData_801A44F0 = 1;
-}
-
-
-
-void func_8013D178(void) {
-
-    unsigned char v, t;
-    unsigned char *p, *p2, *p3, *p4, *p5, *p6, *p7, *p8, *p9;
 
-    p = engData_801A5790.c; v = *p; t = engData_801A5830.c[0];
-    if (v != t) { if (v < t) *p = v + 8; else *p = v - 8; }
-    p2 = &D_80185B29; v = *p2; t = D_80185BC9;
-    if (v != t) { if (v < t) *p2 = v + 8; else *p2 = v - 8; }
-    p3 = &D_80185B2A; v = *p3; t = D_80185BCA;
-    if (v != t) { if (v < t) *p3 = v + 8; else *p3 = v - 8; }
-    p4 = &D_80185B2B; v = *p4; t = D_80185BCB;
-    if (v != t) { if (v < t) *p4 = v + 8; else *p4 = v - 8; }
-    p5 = &D_80185B2C; v = *p5; t = D_80185BCC;
-    if (v != t) { if (v < t) *p5 = v + 8; else *p5 = v - 8; }
-    p6 = &D_80185B2D; v = *p6; t = D_80185BCD;
-    if (v != t) { if (v < t) *p6 = v + 8; else *p6 = v - 8; }
-    p7 = &D_80185B2E; v = *p7; t = D_80185BCE;
-    if (v != t) { if (v < t) *p7 = v + 8; else *p7 = v - 8; }
-    p8 = &D_80185B2F; v = *p8; t = D_80185BCF;
-    if (v != t) { if (v < t) *p8 = v + 8; else *p8 = v - 8; }
-    p9 = &D_80185B30; v = *p9; t = D_80185BD0;
-    if (v != t) { if (v < t) *p9 = v + 8; else *p9 = v - 8; }
-}
-
-
-
-
-// @class: other
-// @unstuck(P36): none — MATCH (three step-toward-target byte clamps + word store)
-
-
-void func_8013D330(void) {
-
-    extern s32 engData_801A5858;
-    if ((engData_801A5872 & 0xff) != engData_801A58E6) {
-        engData_801A5872 = ((engData_801A5872 & 0xff) < engData_801A58E6) ? (engData_801A5872 + 1) : (engData_801A5872 - 1);
-    }
-    if ((engData_801A579A & 0xff) != engData_801A5854) {
-        engData_801A579A = ((engData_801A579A & 0xff) < engData_801A5854) ? (engData_801A579A + 1) : (engData_801A579A - 1);
-    }
-    if ((engData_801A5778 & 0xff) != engData_801A5799) {
-        engData_801A5778 = ((engData_801A5778 & 0xff) < engData_801A5799) ? (engData_801A5778 + 1) : (engData_801A5778 - 1);
-    }
-    engData_801A5858 = 1;
-}
-
-
-
-// @class: regalloc-order
-// @unstuck(P36): none — MATCH (match_one 90/90); base &guess_g_PlayerRecord cached in a pointer local so gcc pins it into callee-saved $s1 and hoists the addr to the prologue (live across all 4 calls); direct array access guess_g_PlayerRecord[0x37] instead folds %lo per use (no $s1, frame 0x18 not 0x20)
-
-void func_8013D3D4(int param_1, int param_2)
-{
-
-    u8 *p = &guess_g_PlayerRecord;
-
-    engData_801A44F8 = param_2;
-    engData_801A44FC = (param_2 >> 2) & 3;
-    engData_801A4500 = (param_2 >> 4) & 1;
-    if (((param_2 >> 2) & 3) == 0) {
-        engData_801A44C8 = engData_8017F448;
-        engData_801A44CC = engData_8017F4F0;
-        engData_801A44D0 = engData_8017F3A0;
-    } else {
-        engData_801A44C8 = engData_8017F49C;
-        engData_801A44CC = engData_8017F51C;
-        engData_801A44D0 = engData_8017F3F4;
-    }
-    func_8013D53C((void *)param_1);
-    if ((param_2 & 1) != 0) {
-        if (engData_801A4500 != 0) {
-            func_8013DD68();
-        } else {
-            func_8013D8FC();
-        }
-        func_8013CF68();
-        if ((engData_801A44F8 & 2) != 0) {
-            engData_801A57CC[0] = 0x140;
-            engData_801A57CC[3] = 0x80;
-            if (p[0x37] == 4) {
-                engData_801A57CC[0] = 0x140;
-                engData_801A57CC[3] = 0;
-            }
-            if (p[0x37] == 0) {
-                engData_801A57CC[0] = 0x140;
-                engData_801A57CC[3] = 0x80;
-            }
-        }
-    }
-}
-
-
-
-   /* 9-byte, align-1 -> unaligned block copy */
-
-
-
-
-
-
-
-
-void func_8013D53C(void *arg0v) {
-
-    extern s32 engData_801A5858;
-    Cmd_8013D53C *arg0 = arg0v;
-
-    s32 s0v;
-    s32 t9v;
-    s32 t8v;
-    u8 b0, b1, b2;
-    u8 pad[8];   /* dead BLKmode local: frame 0x10 -> 0x18, zero code */
-
-    if (!(engData_801A44F8 & 1)) {
-        engData_801A44E0 = 1;
-    } else {
-        engData_801A44E0 = guess_g_DayPeriod;
-    }
-
-    b0 = engData_8017F570[engData_801A44E0].unk0.v0.unk0.v2.b0;
-    engData_801A5872 = b0;
-    engData_801A58E6 = b0;
-    b1 = D_8017ECEC[engData_801A44E0 * 12];
-    engData_801A579A = b1;
-    engData_801A5854 = b1;
-    b2 = D_8017ECF0[engData_801A44E0 * 12];
-    engData_801A5778 = b2;
-    engData_801A5799 = b2;
-
-    engData_801A5790 = engData_8017F538[engData_801A44E0];
-    engData_801A5830 = *(Rec9 *)(&engData_801A5778 + 0x18);  /* same addr as (*(S9 *)&engData_801A5790); distinct sym defeats cse, keeps %hi/%lo */
-
-    engData_801A5858 = 1;
-    engData_801A44F4 = -1;
-    engData_801A44F0 = 0;
-    engData_801A44EC = -1;
-    engData_801A44D8 = 0;
-    engData_801A44E4 = 0;
-    engData_801A44E8 = 0;
-
-    if ((engData_801A44F8 & 2) && (engData_801A44E0 == 4)) {
-        s0v = (*(s32 * *)&engData_801A44C8)[18];
-        t9v = (*(s32 * *)&engData_801A44C8)[19];
-        t8v = (*(s32 * *)&engData_801A44C8)[20];
-    } else {
-        s32 *p = (s32 *)(engData_801A44E0 * 12 + (s32) (*(s32 * *)&engData_801A44C8));  /* block-local: local-alloc ties sum into mul chain */
-        s0v = p[0];
-        t9v = p[1];
-        t8v = p[2];
-    }
-
-    (*(Cmd_8013D53C * *)&engData_801A44D4) = arg0;
-    if (arg0 != 0) {
-        if (engData_801A4500 != 0) {
-            s32 *p = (s32 *)(engData_801A44E0 * 12 + (s32) (*(s32 * *)&engData_801A44D0));
-            engData_801A4504 = p[0];
-            engData_801A4508 = p[1];
-            engData_801A450C = p[2];
-        } else {
-            while ((arg0->cmd & 0xFFFF) != 0xFF) {
-                if ((arg0->cmd & 0xFFFF) == 9) {
-                    s32 n;
-                    s32 i;
-                    u16 *src;
-                    u16 *dst;
-                    n = arg0->w * arg0->h;
-                    i = 0;
-                    src = arg0->data;
-                    dst = src + n;
-                    if (n > 0) {
-                        do {
-                            u16 px;
-                            s32 r, g, b, out;
-                            px = *src;
-                            r = ((px & 0x1F) * s0v) / 2560;
-                            g = (((px & 0x3E0) * t9v) / 2560) & 0x3E0;
-                            b = (((px & 0x7C00) * t8v) / 2560) & 0x7C00;
-                            out = r | g | b | (px & 0x8000);
-                            if (out == 0 && px != 0) {
-                                out = 0x8000;
-                            }
-                            *dst = out;
-                            dst++;
-                            do { i++; } while (0);
-                            src++;
-                        } while (i < n);
-                    }
-                }
-                arg0++;
-            }
-        }
-    }
-}
-
-
-
-
-// @class: schedule
-// @unstuck(P36): none — MATCH (45 ins, match_one verified)
-
-void func_8013D8FC(void)
-{
-
-    Cmd_8013D53C *p;
-    s16 buf[4];
-
-    p = (Cmd_8013D53C *)engData_801A44D4;
-    if (p != 0) {
-        while (p->cmd != 0xff) {
-            if (p->cmd == 9) {
-                u16 *data = p->data + p->w;
-                buf[0] = p->pad4;
-                buf[1] = p->pad6;
-                buf[2] = p->w;
-                buf[3] = p->h;
-                ((void (*)(s16 *, u16 *))func_800599B8)(buf, data);
-            }
-            p++;
-        }
-    }
-}
-
-void func_8013D9B0(int param_1)
-{
-    s16 rect[4];    /* LoadImage rect: x, y, w, h */
-    u32 gte[6];     /* [0] fog colour (RGB), [1] source pixel (IRGB), [2] DPCL result (ORGB); [3..5] unused (frame 0x48) */
-    Cmd_8013D53C *p;
-    u32 *fc;
-    u16 cmd;
-    s32 flag;
-    s32 any;
-    s32 n;
-    s32 i;
-    u16 *src;
-    u16 *img;
-    u16 *dst;
-    s32 r, g, b;
-    s32 tr, tg, tb;
-    u32 pix;
-    u32 out;
-    u32 result;
-
-    p = (Cmd_8013D53C *)engData_801A44D4;
-    if (p != 0) {
-        cmd = p->cmd;
-        gte[0] = engData_801A44CC[param_1];
-        engData_801A44EC = -1;
-        any = 0;
-        if (cmd != 0xff) {
-            fc = gte;
-            do {
-                if (cmd == 9) {
-                    i = 0;
-                    rect[0] = p->pad4;
-                    rect[1] = p->pad6;
-                    rect[2] = p->w;
-                    rect[3] = p->h;
-                    n = p->w * p->h;
-                    flag = 0;
-                    src = p->data;
-                    img = src + n;
-                    dst = img;
-                    if (n > 0) {
-                        do {
-                            gte[1] = *src;
-                            pix = *dst;
-                            r = pix & 0x1f;
-                            g = pix & 0x3e0;
-                            b = pix & 0x7c00;
-                            gte_mtc2_lwc2x2_1fc7(fc, &gte[1]);  // !FAKE: asm gte_ldIR0z+gte_ldrgb+gte_ldIRGB — the header spells these as three volatile asms (sched.c:1957 barriers), so the IRGB address lands after lwc2 $6, and a pointer set before mtc2 has life 4 and is hoisted (loop.c:1631); one asm keeps its addiu adjacent (life 1) and before mtc2 (P36 S103 c47 minimum-lever)
-                            gte_dpcl();
-                            gte_move_swc2_e610(&gte[2]);  // !FAKE: asm gte_stORGB — the header macro does not write $12 itself; the target's move t4,v0 needs it (S103 c17; the header respelling is Drew's T5 call) (P36 S103 c47 minimum-lever)
-                            out = gte[2];
-                            tr = out & 0x1f;
-                            tg = out & 0x3e0;
-                            tb = out & 0x7c00;
-                            if (r != tr) {
-                                if (r < tr) { flag = 1; r += 1; } else flag = 1;
-                                if (tr < r) r -= 1;
-                            }
-                            if (g != tg) {
-                                if (g < tg) { flag = 1; g += 0x20; } else flag = 1;
-                                if (tg < g) g -= 0x20;
-                            }
-                            if (b != tb) {
-                                if (b < tb) { flag = 1; b += 0x400; } else flag = 1;
-                                if (tb < b) b -= 0x400;
-                            }
-                            result = r | g | b | (gte[1] & 0x8000);
-                            if (result == 0 && gte[1] != 0) {
-                                result = 0x8000;
-                            }
-                            *dst = result;
-                            dst++;
-                            i++;
-                            src++;
-                        } while (i < n);
-                    }
-                    if (flag != 0) {
-                        ((void (*)(s16 *, u16 *))func_800599B8)(rect, img);
-                    }
-                    any |= flag;
-                }
-                p++;
-                cmd = p->cmd;
-            } while (cmd != 0xff);
-        }
-        engData_801A44E4 = any;
-    }
-}
-
-
-
-// @class: struct
-// @unstuck(P36): none — MATCH (match_one 97/97). Two levers: (1) offset-first pointer arith
-//   `(int*)(param_1*12 + (int)engData_801A44D0)` makes the addu `offset+base` (dest=v0) so x/y/z
-//   load into a0/a1/a2 and each global loads LATE into v1 (base-first gave addu dest=v1 →
-//   global hoisted into a0, shifting x/y/z to a1/a2/a3). (2) the clamp must be NESTED
-//   if/else (slti dup'd inside each <,>= branch), NOT a merged `if(diff<5)` after the
-//   branch — gcc cross-jumps the identical `G=x` and `G=t` store tails into the two shared
-//   sites; the merged form emits one slti + unconditional store and diverges.
-
-void func_8013DBE4(int param_1)
-{
-
-    int *p;
-    int x, y, z;
-    int flag;
-
-    if (engData_801A44D4 != 0) {
-        engData_801A44E4 = 0;
-        p = (int *)(param_1 * 12 + (int)engData_801A44D0);
-        x = p[0];
-        y = p[1];
-        z = p[2];
-        flag = 0;
-        if (engData_801A4504 != x) {
-            flag = 1;
-            if (engData_801A4504 < x) {
-                if (x - engData_801A4504 < 5) {
-                    engData_801A4504 = x;
-                } else {
-                    engData_801A4504 = engData_801A4504 + 4;
-                }
-            } else {
-                if (engData_801A4504 - x < 5) {
-                    engData_801A4504 = x;
-                } else {
-                    engData_801A4504 = engData_801A4504 - 4;
-                }
-            }
-        }
-        if (engData_801A4508 != y) {
-            flag = 1;
-            if (engData_801A4508 < y) {
-                if (y - engData_801A4508 < 5) {
-                    engData_801A4508 = y;
-                } else {
-                    engData_801A4508 = engData_801A4508 + 4;
-                }
-            } else {
-                if (engData_801A4508 - y < 5) {
-                    engData_801A4508 = y;
-                } else {
-                    engData_801A4508 = engData_801A4508 - 4;
-                }
-            }
-        }
-        if (engData_801A450C != z) {
-            flag = 1;
-            if (engData_801A450C < z) {
-                if (z - engData_801A450C < 5) {
-                    engData_801A450C = z;
-                } else {
-                    engData_801A450C = engData_801A450C + 4;
-                }
-            } else {
-                if (engData_801A450C - z < 5) {
-                    engData_801A450C = z;
-                } else {
-                    engData_801A450C = engData_801A450C - 4;
-                }
-            }
-        }
-        if (flag != 0) {
-            func_8013DD68();
-        }
-        engData_801A44E4 = flag;
-    }
-}
-
-
-
-
-
-
-#define IDVAL (pbase->unkA3D2)
-#define OTE ((P_TAG_8013DD68 *)(D_800BA0E4 + IDVAL * 0x10))
-
-void func_8013DD68() {
-
-    u32 *p;
-    u16 uVar1;
-    u16 *puVar16;
-    u16 *q;
-    Sprt24 *puVar10;
-    u16 uVar2;
-    int uVar5;
-    int iVar14;
-    DrawEnv_8013DD68 buf;
-    s32 tail[1]; /* T21.c18: frame tail of the 0x68 env buffer (never touched); split 1+2 keeps 4-byte placement */
-    s32 tail2[2];
-    Unkstruct_8012956C *pbase;
-
-
-    pbase = guess_g_RenderWork;
-    puVar16 = (*(u16 * *)&engData_801A44D4);
-    p = (*(u32 * *)&D_800A5E60);
-    uVar1 = *puVar16;
-    puVar16 = puVar16 + 1;
-
-    buf = pbase->env[(u32)D_800AF7B8];
-    *((u8 *)&buf + 0x18) = 0;
-    SetDrawEnv(p, &buf);
-    setaddr(p, LOWU(*OTE));
-    OTE->addr = (u32)p;
-    p = p + 0x10;
-    iVar14 = 0;
-    if (uVar1 != 0) {
-        int c5 = 5;
-        puVar10 = (Sprt24 *)p + 1;
-        q = puVar16 + 8;
-        do {
-            setlen(&puVar10[-1], c5);
-            uVar2 = q[-6];
-            puVar10[-1].code = 100;
-            puVar10[-1].r0 = (u8)engData_801A4504;
-            puVar10[-1].g0 = (u8)engData_801A4508;
-            uVar5 = engData_801A450C;
-            puVar10[-1].tpage = uVar2 & 0x9ff | 0xe1000400;
-            puVar10[-1].b0 = (u8)uVar5;
-            puVar10[-1].x0 = q[-4];
-            iVar14 = iVar14 + 1;
-            puVar10[-1].y0 = q[-3];
-            puVar10[-1].u0 = (u8)*puVar16;
-            puVar10[-1].v0 = (u8)q[-7];
-            puVar10[-1].clut = 0x7800;
-            puVar16 = puVar16 + 8;
-            puVar10[-1].w = q[-2];
-            puVar10[-1].h = q[-1];
-            setaddr(p, LOWU(*OTE));
-            puVar10++;
-            OTE->addr = (u32)p;
-            p = p + 6;
-            q = q + 8;
-        } while (iVar14 < (int)(u32)uVar1);
-    }
-    SetDrawEnv(p, engData_8017F5AC);
-    setaddr(p, LOWU(*OTE));
-    OTE->addr = (u32)p;
-    p = p + 0x10;
-    (*(u32 * *)&D_800A5E60) = p;
-    return;
-}
+
+
+#include "../shared/ov/func_8013CB20.h"
+
+
+
+
+#include "../shared/ov/func_8013CB5C.h"
+
+#include "../shared/ov/func_8013CB84.h"
+
+
+
+
+#include "../shared/ov/func_8013CF68.h"
+
+
+
+
+#include "../shared/ov/func_8013D064.h"
+
+#include "../shared/ov/func_8013D13C.h"
+
+
+
+
+#include "../shared/ov/func_8013D164.h"
+
+
+
+#include "../shared/ov/func_8013D178.h"
+
+
+
+
+#include "../shared/ov/func_8013D330.h"
+
+
+
+#include "../shared/ov/func_8013D3D4.h"
+
+
+
+
+
+
+
+
+#include "../shared/ov/func_8013D53C.h"
+
+
+
+
+#include "../shared/ov/func_8013D8FC.h"
+
+#include "../shared/ov/func_8013D9B0.h"
+
+
+
+#include "../shared/ov/func_8013DBE4.h"
+
+
+
+
+
+
+
+#include "../shared/ov/func_8013DD68.h"
 
 
 

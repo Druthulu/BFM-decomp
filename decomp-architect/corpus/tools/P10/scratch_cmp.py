@@ -24,6 +24,9 @@ P3.45 T22.c14 (cookbook C0695):
   found -> no cache for that object. A miss compiles and stores.
 - --renamed MAP (T40.c3): the judge of a symbol rename. HEAD's object and the new one must be the same but for the names MAP gives, per binary
   (renamed_verdict): same section bytes, relocations, addends, .pdr and symbol table order. An object equal only once linked is a difference.
+- --linked FILE (T40.c20): the (function, object) pairs of FILE (docs/evidence/3.45/t40/linked.tsv, approved by name) may spell an address by another
+  symbol + addend, IDENTICAL-LINKED (linked_verdict): same instructions, every relocation at the same address. All else in the object stays under the rule
+  above. No tolerance for any other pair: a new one needs a new approval, and R22 is the proof of the link.
 """
 import argparse, collections, difflib, filecmp, glob, hashlib, os, re, shlex, shutil, struct, subprocess, sys, threading, time
 
@@ -555,6 +558,154 @@ def renamed_verdict(old, new, names):
     return "IDENTICAL-RENAMED"
 
 
+def read_linked(text):
+    """(pure) The pairs that may match only once linked (TSV with a header line, columns `family object ..`) -> {object: {function}}."""
+    out = collections.defaultdict(set)
+    for n, ln in enumerate(text.splitlines(), 1):
+        f = ln.split("\t")
+        if n == 1 and f[:2] == ["family", "object"]:
+            continue
+        if len(f) < 2 or not re.fullmatch(r"[0-9A-F]{8}", f[0]) or not re.fullmatch(r"build/src/[\w/]+\.o", f[1]):
+            raise MapError(f"line {n}: not `family object ..`")
+        out[f[1]].add("func_" + f[0])
+    return dict(out)
+
+
+def symbol_addresses():
+    """{binary: {symbol: address}} of the symbol files each binary links with."""
+    import lint_symbol_refs as lsr, rename_scan as rs
+    per = {rs._alias(p): {n: int(a, 16) for n, a in lsr.iter_symbol_defs(open(p).read())} for p in lsr._symbol_files()}
+    return {b: {n: a for f in reversed(st) for n, a in per.get(f, {}).items()} for b, st in rs.symbol_stacks().items()}
+
+
+def address_of(stacked):
+    """The address function of linked_verdict for one binary: what its symbol files say, else the address a `D_<8 hex>` name is; None = unknown."""
+    return lambda x: stacked[x] if x in stacked else int(x[2:], 16) if re.fullmatch(r"D_[0-9A-F]{8}", x) else None
+
+
+def linked_verdict(old, new, names, funcs, addr):
+    """(pure) renamed_verdict, or IDENTICAL-LINKED when the objects differ in nothing but how the functions `funcs` spell an address. In those functions:
+    the same instruction words outside the relocated fields, the same relocations at the same places, and every HI16/LO16 resolves (addr(symbol) + addend)
+    to the same address; any other relocation keeps its symbol and addend. Outside them: the same bytes, relocations (after the map), sections and
+    defined symbols; an undefined symbol only one side has must be one those functions refer to."""
+    v = renamed_verdict(old, new, names)
+    if not funcs or not v.startswith("DIFFER"):
+        return v
+    (ho, bo, so, _r), (hn, bn, sn, _s) = elf_view(old), elf_view(new)
+    if [h if h[1] != 2 else h[0] for h in ho] != [h if h[1] != 2 else h[0] for h in hn]:       # the symbol table's size and first global may move
+        return "DIFFER sections (linked)"
+    for h, x, y in zip(ho, bo, bn):
+        if h[1] != 9 and h[0] != ".text" and x != y:
+            return f"DIFFER {h[0]} (linked)"
+    mine = [[(names.get(s[0], s[0]) if k == 0 else s[0], *s[1:]) for s in syms] for k, syms in enumerate((so, sn))]
+    if [s for s in mine[0] if s[5]] != [s for s in mine[1] if s[5]]:
+        return "DIFFER defined symbols (linked)"
+
+    def relocs(heads, blobs, syms):
+        out = {}
+        for h, b in zip(heads, blobs):
+            if h[1] == 9:
+                out[heads[h[5]][0]] = [(o, i & 255, syms[i >> 8][0] or heads[syms[i >> 8][5]][0]) for o, i in struct.iter_unpack("<II", b)]
+        return out
+    ro, rn = relocs(ho, bo, mine[0]), relocs(hn, bn, mine[1])
+    if {s: r for s, r in ro.items() if s != ".text"} != {s: r for s, r in rn.items() if s != ".text"}:
+        return "DIFFER relocations outside .text (linked)"
+    text = [h[0] for h in ho].index(".text")
+    a, b = bo[text], bn[text]
+    heads = sorted((s[1], s[0]) for s in mine[0] if s[5] == text and s[0] and (s[3] & 15 == 2 or s[3] >> 4 == 1))
+    spans = [(at, heads[k + 1][0] if k + 1 < len(heads) else len(a)) for k, (at, n) in enumerate(heads) if n in funcs]
+    inside = lambda o: any(x <= o < z for x, z in spans)
+    to, tn = ro.get(".text", []), rn.get(".text", [])
+    if [r for r in to if not inside(r[0])] != [r for r in tn if not inside(r[0])]:
+        return "DIFFER relocations of a function not on the list"
+
+    def others(blob):
+        keep = bytearray(blob)
+        for x, z in spans:
+            keep[x:z] = bytes(z - x)
+        return keep
+    if others(a) != others(b):
+        return "DIFFER .text of a function not on the list"
+
+    def targets(blob, rels, x, z):
+        words, hi, out = bytearray(blob[x:z]), {}, []
+        for o, typ, sym in rels:
+            if not x <= o < z:
+                continue
+            w = int.from_bytes(blob[o:o + 4], "little")
+            words[o - x:o - x + 4] = (w & (0xFC000000 if typ == 4 else 0xFFFF0000 if typ in (5, 6) else 0xFFFFFFFF)).to_bytes(4, "little")
+            if typ == 5:
+                out.append([o - x, typ, None])                                # filled by its LO16
+                hi.setdefault(sym, [w & 0xFFFF, []])
+                if not hi[sym][1] or hi[sym][1][-1][2] is not None:
+                    hi[sym] = [w & 0xFFFF, []]
+                elif hi[sym][0] != w & 0xFFFF:
+                    return None                                               # two open HI16 of one symbol with other addends
+                hi[sym][1].append(out[-1])
+            elif typ == 6:
+                if sym not in hi:
+                    return None
+                add, at = (hi[sym][0] << 16) + ((w & 0xFFFF) ^ 0x8000) - 0x8000, addr(sym)
+                to_ = (sym, add) if at is None else at + add
+                out.append([o - x, typ, to_])
+                for r in hi[sym][1]:
+                    if r[2] is None:
+                        r[2] = to_
+            else:
+                out.append([o - x, typ, (sym, w)])
+        return None if any(r[2] is None for r in out) else (bytes(words), out)
+    for x, z in spans:
+        p, q = targets(a, to, x, z), targets(b, tn, x, z)
+        n = next(n for at, n in heads if at == x and n in funcs)
+        if p is None or q is None:
+            return f"DIFFER {n}: a HI16 without its LO16 (linked)"
+        if p[0] != q[0]:
+            return f"DIFFER {n}: instructions (linked)"
+        if p[1] != q[1]:
+            d = next(((r, s) for r, s in zip(p[1], q[1]) if r != s), None)
+            return f"DIFFER {n}: " + (f"address at +0x{d[0][0]:X} (linked)" if d else "relocation count (linked)")
+    und = [{s[0]: s[1:] for s in m if not s[5] and s[0]} for m in mine]
+    used = [{r[2] for r in t if inside(r[0])} for t in (to, tn)]
+    if set(und[0]) - set(und[1]) - used[0] or set(und[1]) - set(und[0]) - used[1] or any(und[0][n] != und[1][n] for n in set(und[0]) & set(und[1])):
+        return "DIFFER undefined symbols (linked)"
+    return "IDENTICAL-LINKED"
+
+
+def linked_checks(tmp):
+    """The planted cases of --linked: two functions f and g, f on the list -> [(what, passed)]."""
+    fn = "\t.globl {0}\n\t.ent {0}\n{0}:\n\tlui $2,%hi({1})\n\tlw $3,%lo({1})($2)\n\tjal h\n\t{2}\n\t.end {0}\n"
+
+    def obj(k, f, g="D_80100004", ins="nop", data="1"):
+        p = os.path.join(tmp, f"l{k}")
+        open(p + ".s", "w").write(".set noreorder\n.set noat\n.text\n" + fn.format("func_80120000", f, ins) + fn.format("func_80120010", g, "nop") + f".data\n.word {data}\n")
+        subprocess.run(["mipsel-linux-gnu-as", "-EL", "-mips1", "-o", p + ".o", p + ".s"], check=True, stdin=subprocess.DEVNULL, capture_output=True)
+        return open(p + ".o", "rb").read()
+    table = "family\tobject\toffset\n80120000\tbuild/src/ov_A/x.o\t+0x0\n"
+    pairs, addr = read_linked(table), address_of({"engData_1": 0x80100000, "engData_2": 0x80110000})
+    head = obj(0, "D_80100004")
+    v = lambda new, o="build/src/ov_A/x.o", names={}: linked_verdict(head, new, names, pairs.get(o, set()), addr)
+    good = obj(1, "engData_1+4")
+
+    def bad(text):
+        try:
+            read_linked(text)
+        except MapError:
+            return True
+        return False
+    return [("linked: a listed pair, the same address by another name", v(good) == "IDENTICAL-LINKED"),
+            ("linked: the same object stays IDENTICAL", v(head) == "IDENTICAL"),
+            ("linked: without a list nothing changes", linked_verdict(head, good, {}, set(), addr) == renamed_verdict(head, good, {}) != "IDENTICAL-LINKED"),
+            ("linked: a listed function in an unlisted object", v(good, "build/src/ov_A/y.o").startswith("DIFFER")),
+            ("linked: an unlisted function in a listed object", v(obj(2, "D_80100004", "engData_1+4")).startswith("DIFFER")),
+            ("linked: a listed function beside an unlisted one that differs too", v(obj(3, "engData_1+4", "engData_1+4")).startswith("DIFFER")),
+            ("linked: a wrong address", v(obj(4, "engData_1+8")).startswith("DIFFER func_80120000: address")),
+            ("linked: a wrong address in the high half only", v(obj(5, "engData_2+4")).startswith("DIFFER func_80120000: address")),
+            ("linked: another instruction in a listed function", v(obj(6, "engData_1+4", ins="addu $3,$2,$3")).startswith("DIFFER func_80120000: instructions")),
+            ("linked: other data beside a listed function", v(obj(7, "engData_1+4", data="2")).startswith("DIFFER .data")),
+            ("linked: a symbol without an address", v(obj(8, "nowhere+4")).startswith("DIFFER func_80120000: address")),
+            ("linked: a list line that is no pair", bad(table + "80120000\n") and bad(table + "*\tbuild/src/ov_A/x.o\n"))]
+
+
 def renamed_checks(tmp):
     """The planted cases of --renamed on two small assembled objects -> [(what, passed)]."""
     asm = (".text\n.globl f\n.ent f\nf:\n.frame $sp,0,$31\nlui $2,%hi(D_1+{0})\nlw $3,%lo(D_1+{0})($2)\nlui $2,%hi(D_2)\nlw $4,%lo(D_2)($2)\njal g\n.end f\n")
@@ -677,7 +828,7 @@ def selftest():
                                                                      pp=run_cpp(tmp, os.path.join(tmp, "ih"), hang, 2))), daemon=True)
         th.start(); th.join(30)
         checks.append(("a pipeline with no input file fails fast, never waits on stdin", not th.is_alive() and "build/src/y.o" in res.get("f", ())))
-        checks += renamed_checks(tmp)
+        checks += renamed_checks(tmp) + linked_checks(tmp)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     bad = [n for n, ok in checks if not ok]
@@ -697,6 +848,8 @@ def main():
     ap.add_argument("--no-cache", action="store_true", help="compile the REV side without the object cache (T22.c14)")
     ap.add_argument("--renamed", default="", metavar="MAP", help="a rename map (TSV overlay old new address): an object may differ from REV's in exactly these "
                     "symbol names, IDENTICAL-RENAMED; the rest is a difference (T40.c3)")
+    ap.add_argument("--linked", default="", metavar="FILE", help="the approved (function, object) pairs that may match only once linked "
+                    "(docs/evidence/3.45/t40/linked.tsv): IDENTICAL-LINKED; every other pair is judged as without it (T40.c20)")
     ap.add_argument("--selftest", action="store_true", help="the affected set and the cache on planted inputs (T22.c14)")
     a = ap.parse_args()
     if a.selftest:
@@ -706,6 +859,11 @@ def main():
         names = read_map(open(a.renamed).read()) if a.renamed else {}
     except MapError as e:
         sys.exit("scratch_cmp: --renamed: %s" % e)
+    try:
+        linked = read_linked(open(a.linked).read()) if a.linked else {}
+    except MapError as e:
+        sys.exit("scratch_cmp: --linked: %s" % e)
+    where = symbol_addresses() if linked else {}
     edited, deps = edited_files(a.rev, a.files), {}
     objs = object_set(edited, deps)
     if a.list:
@@ -741,22 +899,24 @@ def main():
         fn = run_side(ROOT, os.path.join(tmp, "newo"), cmds, jobs, pp=ppn) | set(missing)
         print("affected %d of %d (narrowed headers %d: %s); base cache hit %d miss %d"
               % (len(objs), n0, len(plan), ",".join(sorted(plan))[:120] or "-", st["hit"], st["miss"]))
-        same, diff, bsame, ren = 0, [], 0, 0
+        same, diff, bsame, ren, lnk = 0, [], 0, 0, 0
         for o in objs:
             if o in fb or o in fn:
                 continue
             n = o.replace("/", "__")
             bo, no = os.path.join(tmp, "baseo", n), os.path.join(tmp, "newo", n)
             if filecmp.cmp(bo, no, shallow=False): same += 1
-            elif not a.renamed: diff.append(o)
+            elif not a.renamed and o not in linked: diff.append(o)
             else:
-                v = renamed_verdict(open(bo, "rb").read(), open(no, "rb").read(), names.get(binary_of(o), {}))
+                b = binary_of(o)
+                v = linked_verdict(open(bo, "rb").read(), open(no, "rb").read(), names.get(b, {}), linked.get(o, set()), address_of(where.get(b, {})))
                 if v == "IDENTICAL-RENAMED": ren += 1
+                elif v == "IDENTICAL-LINKED": lnk += 1
                 else: diff.append(o + "  " + v)
             if os.path.isfile(os.path.join(ROOT, o)) and filecmp.cmp(bo, os.path.join(ROOT, o), shallow=False):
                 bsame += 1
-        print("objects %d identical %d%s differ %d fail base %d new %d base==build/ %d"
-              % (len(objs), same, " IDENTICAL-RENAMED %d" % ren if a.renamed else "", len(diff), len(fb), len(fn), bsame))
+        print("objects %d identical %d%s%s differ %d fail base %d new %d base==build/ %d"
+              % (len(objs), same, " IDENTICAL-RENAMED %d" % ren if a.renamed else "", " IDENTICAL-LINKED %d" % lnk if linked else "", len(diff), len(fb), len(fn), bsame))
         for o in diff: print("DIFF " + o)
         for o in sorted(fb): print("FAIL base " + o + (" (no make line)" if o in missing else first_err(tmp, "baseo", o)))
         for o in sorted(fn): print("FAIL new " + o + (" (no make line)" if o in missing else first_err(tmp, "newo", o)))

@@ -2860,12 +2860,11 @@ def run_twins(aliases, dirs, twins, jobs, out_dir, use_cache=True):
 
 TWIN_EXCEPTIONS = "config/twin_exceptions.tsv"
 TWIN_COLUMNS = ["family", "name", "overlay_file", "cause", "attempt1", "attempt2", "first_difference", "task"]
-TWIN_PENDING = "LINKED-ONLY-PENDING"                                         # the one cause whose row may cover several files, or `*`: every member
-TWIN_CAUSES = {"CALLEE-APART", "CALLEE-REFUSED", TWIN_PENDING}
+TWIN_CAUSES = {"CALLEE-APART", "CALLEE-REFUSED"}
 
 
 def load_twin_exceptions(text):
-    """Pure. ([dict(addr, name, files, cause, line)], [what is wrong with a row]) of config/twin_exceptions.tsv."""
+    """Pure. ([dict(addr, name, file, cause, line)], [what is wrong with a row]) of config/twin_exceptions.tsv."""
     rows, bad, seen = [], [], set()
     for n, ln in enumerate(text.splitlines(), 1):
         if not ln.strip() or ln.startswith("#") or ln.startswith("family\t"):
@@ -2874,16 +2873,14 @@ def load_twin_exceptions(text):
         if len(c) != len(TWIN_COLUMNS) or not all(x.strip() for x in c) or not re.fullmatch(r"[0-9A-F]{8}", c[0]):
             bad.append(f"line {n}: needs {len(TWIN_COLUMNS)} filled columns ({' '.join(TWIN_COLUMNS)}), the first an address")
             continue
-        files = c[2].split(",")
         if c[3] not in TWIN_CAUSES:
             bad.append(f"line {n}: cause {c[3]} is not in the closed list ({', '.join(sorted(TWIN_CAUSES))})")
-        elif c[3] != TWIN_PENDING and (len(files) > 1 or "*" in files):
-            bad.append(f"line {n}: a {c[3]} row names one file")
-        for f in files:
-            if (c[0], f) in seen:
-                bad.append(f"line {n}: {c[0]} {f} is listed twice")
-            seen.add((c[0], f))
-        rows.append(dict(addr=int(c[0], 16), name=c[1], files=files, cause=c[3], line=n))
+        elif "," in c[2] or "*" in c[2]:
+            bad.append(f"line {n}: a row names one file")
+        if (c[0], c[2]) in seen:
+            bad.append(f"line {n}: {c[0]} {c[2]} is listed twice")
+        seen.add((c[0], c[2]))
+        rows.append(dict(addr=int(c[0], 16), name=c[1], file=c[2], cause=c[3], line=n))
     return rows, bad
 
 
@@ -2942,23 +2939,18 @@ def private_twins(fns, forms):
 
 
 def judge_twins(found, rows):
-    """Pure. (copies no row lists [(key, info)], [(row, why it is stale)], {(address, cause): copies held by a row})."""
-    by = {}
-    for r in rows:
-        for f in r["files"]:
-            by[(r["addr"], f)] = r
+    """Pure. (copies no row lists [(key, info)], [stale row], {(address, cause): copies held by a row})."""
+    by = {(r["addr"], r["file"]): r for r in rows}
     held, used, new = collections.Counter(), set(), []
     for (addr, tu), i in sorted(found.items()):
-        f = tu if (addr, tu) in by else "*"
-        r = by.get((addr, f))
+        r = by.get((addr, tu))
         if r is None:
             new.append(((addr, tu), i))
             continue
         held[(addr, r["cause"])] += 1
-        used.add((addr, f))
-        if r["name"] != i["name"]:
-            used.discard((addr, f))
-    stale = [(r, f) for r in rows for f in r["files"] if (r["addr"], f) not in used]
+        if r["name"] == i["name"]:
+            used.add((addr, tu))
+    stale = [r for r in rows if (r["addr"], r["file"]) not in used]
     return new, stale, held
 
 
@@ -2978,8 +2970,8 @@ def check_twins(aliases, dirs, jobs, out_dir, use_cache=True):
         print(f"share_census: TWINS: private copy without a row: {addr:08X} {i['name']} at {tu}:{i['line']} ({', '.join(i['overlays'][:3])}): {i['why']}")
     if new:
         print('  give it the shared body (docs/ops/share-route.md "Shape twins"); only after two failed attempts a row')
-    for r, f in stale:
-        print(f"share_census: TWINS: STALE row, {TWIN_EXCEPTIONS} line {r['line']}: {r['addr']:08X} {r['name']} {f} ({r['cause']}): no private copy of that name there; delete it")
+    for r in stale:
+        print(f"share_census: TWINS: STALE row, {TWIN_EXCEPTIONS} line {r['line']}: {r['addr']:08X} {r['name']} {r['file']} ({r['cause']}): no private copy of that name there; delete it")
     for (addr, cause), n in sorted(held.items()):
         print(f"  held by a row: {addr:08X} {cause}, {n} private cop{'y' if n == 1 else 'ies'}")
     rc = 1 if bad or new or stale else 0
@@ -3373,7 +3365,7 @@ def selftest_check_twins():
             fns[a][addr], fo[a][addr] = r, f
         ls, bad = load_twin_exceptions(rows)
         new, stale, held = judge_twins(private_twins(fns, fo)[0], ls)
-        return [k for k, _i in new], [r["line"] for r, _f in stale], sum(held.values()), len(bad)
+        return [k for k, _i in new], [r["line"] for r in stale], sum(held.values()), len(bad)
     row = lambda addr, name, f, cause="CALLEE-APART": "\t".join([addr, name, f, cause, "a", "b", "c", "T0"]) + "\n"
     good = True
 
@@ -3389,9 +3381,9 @@ def selftest_check_twins():
     expect("a listed copy", run([twin], row("80140000", "f1", "c.c")), ([], [], 1, 0))
     expect("a row for another file", run([twin], row("80140000", "f1", "b.c")), ([(0x80140000, "c.c")], [1], 0, 0))
     expect("a stale row", run([], row("80140000", "f1", "c.c")), ([], [1], 0, 0))
-    expect("a stale row for every member", run([], row("80140000", "f1", "*", TWIN_PENDING)), ([], [1], 0, 0))
-    expect("a row for every member", run([twin], row("80140000", "f1", "*", TWIN_PENDING)), ([], [], 1, 0))
-    expect("`*` under another cause", run([twin], row("80140000", "f1", "*"))[3], 1)
+    expect("a row for every member", run([twin], row("80140000", "f1", "*"))[3], 1)
+    expect("a row for two files", run([twin], row("80140000", "f1", "b.c,c.c"))[3], 1)
+    expect("a cause that was closed", run([twin], row("80140000", "f1", "c.c", "LINKED-ONLY-PENDING"))[3], 1)
     expect("a cause outside the list", run([twin], row("80140000", "f1", "c.c", "HARD"))[3], 1)
     expect("a private copy at another address", run([moved]), ([(0x80150000, "c.c")], [], 0, 0))
     expect("a listed copy at another address", run([moved], row("80150000", "f2", "c.c")), ([], [], 1, 0))

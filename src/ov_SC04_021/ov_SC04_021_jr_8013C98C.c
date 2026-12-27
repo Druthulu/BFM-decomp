@@ -26,114 +26,57 @@ extern s32 D_800A5E60;
 
 #include "../shared/ov/func_8013CA14.h"
 
-#include "../shared/ov/func_8013CABC__f4f19b4f.h"
+#include "../shared/ov/func_8013CABC.h"
 
-#include "../shared/ov/func_8013CAE8__1db1a1b9.h"
+#include "../shared/ov/func_8013CAE8.h"
 
-#include "../shared/ov/func_8013CB20__1985aa20.h"
+#include "../shared/ov/func_8013CB20.h"
 
-#include "../shared/ov/func_8013CB5C__05c30a55.h"
+#include "../shared/ov/func_8013CB5C.h"
 
-#include "../shared/ov/func_8013CB84__8d303dd8.h"
+#include "../shared/ov/func_8013CB84.h"
 
 
-// @class: struct
-// @stuck: none — MATCH (63 ins)
-//
-// Sets up 3 consecutive 16-byte records (at D_800A5E88[0..2]: {s32 a,b,c; u8 d,e,f,g})
-// and registers each via guess_SetFlatLightOrDefault(i, &rec[i]).
-//
-// Keys to the byte match:
-//  (1) The base pointer is anchored at D_800A5E94 (= &rec0.d, i.e. rec0+0xC) and materialized
-//      via a NON-volatile inline-asm `la` so gcc treats it as OPAQUE (not a const symbol).
-//      Opacity is what makes the base-relative stores FOLD into `off($s0)` instead of
-//      const-folding to a direct `lui $at; sw %lo(sym)`. A `__asm__ __volatile__` re-tie
-//      barrier (cookbook §21) also launders base, but the barrier pins the schedule and
-//      pushes the first call's `a0=0` down; the non-volatile `la` avoids the barrier so the
-//      scheduler still hoists `addu $a0,$zero,$zero` to the top (matches target idx1).
-//  (2) rec0's inner fields (E8C/E90 ints, E95/E96 bytes) are written as DIRECT globals, not
-//      base-relative — in the entry block gcc emits them as `lui $at; sw/sb %lo(sym)`. Only
-//      the address-taken E88 (= call arg base-0xC) and the offset-0 E94 fold via $s0. rec1/rec2
-//      fold entirely (base opaque, all offsets small).
-//  (3) The three source bytes per record are loaded into temps t0/t1/t2 BEFORE the stores so
-//      gcc keeps them live in three registers ($v1/$a2/$a3) as a group (not one-at-a-time in $v0).
-//  (4) Statement order matches the target scheduler: rec1 stores b(=7) before the loads;
-//      rec2 stores b(=-0x12) AFTER the loads (the differing constants drive the scheduler).
 #include "common.h"
 
-
-#include "../shared/ov/func_8013CF68__94315c4c.h"
-
-
-
-
-// @class: schedule
-// @stuck: testing if/else-if with ==2 placed as the else (tail) block
-
-#include "../shared/ov/func_8013D064__10bd61e3.h"
-
-#include "../shared/ov/func_8013D13C__3ffb44f9.h"
-
-#include "../shared/ov/func_8013D164__022cc720.h"
-
-
-
-#include "../shared/ov/func_8013D178__421ba659.h"
-
-
-
-// @class: other
-// @stuck: none — MATCH (three step-toward-target byte clamps + word store)
-
-extern s32 engData_801A5858;
-
-#include "../shared/ov/func_8013D330__3ba2802e.h"
+#include "../shared/ov/func_8013CF68.h"
 
 
 
 
-// @class: regalloc-order
-// @stuck: none — MATCH (match_one 90/90); base &guess_g_PlayerRecord cached in a pointer local so gcc pins it into callee-saved $s1 and hoists the addr to the prologue (live across all 4 calls); direct array access guess_g_PlayerRecord[0x37] instead folds %lo per use (no $s1, frame 0x18 not 0x20)
+#include "../shared/ov/func_8013D064.h"
 
-#include "../shared/ov/func_8013D3D4__f5857947.h"
+#include "../shared/ov/func_8013D13C.h"
 
-
-
-   /* 9-byte, align-1 -> unaligned block copy */
-
-extern s32 engData_801A5858;
-
-#include "../shared/ov/func_8013D53C__93ed5239.h"
-
-#include "../shared/ov/func_8013D8FC__392f2627.h"
-
-#include "../shared/ov/func_8013D9B0__4b66f7ea.h"
+#include "../shared/ov/func_8013D164.h"
 
 
 
-// @class: struct
-// @stuck: none — MATCH (match_one 97/97). Two levers: (1) offset-first pointer arith
-//   `(int*)(param_1*12 + (int)engData_801A44D0)` makes the addu `offset+base` (dest=v0) so x/y/z
-//   load into a0/a1/a2 and each global loads LATE into v1 (base-first gave addu dest=v1 →
-//   global hoisted into a0, shifting x/y/z to a1/a2/a3). (2) the clamp must be NESTED
-//   if/else (slti dup'd inside each <,>= branch), NOT a merged `if(diff<5)` after the
-//   branch — gcc cross-jumps the identical `G=x` and `G=t` store tails into the two shared
-//   sites; the merged form emits one slti + unconditional store and diverges.
-
-#include "../shared/ov/func_8013DBE4__036a62a6.h"
+#include "../shared/ov/func_8013D178.h"
 
 
-// @class: regalloc-order
-// @stuck: none — MATCH (187 ins). Levers: struct-assign DRAWENV copy (align via type); pbase local for $s2-relative guess_g_DoubleBufferIndex; two-biv SPRT loop (q anchored one-above -> gcc re-anchors, no bare-deref); P_TAG_8013DD68 addPrim; single p var coalesces puVar7->puVar15; pins uVar2=$v1,iVar14=$a3,c5=$t3; biv-increment order sets q-init-before-puVar10-init; Buf_8013DD68 0x68 -> frame 0xA0.
 
-              /* 0x5C copy unit, align 4 */
-  /* -> frame 0xA0 (gcc adds 0x10 for the struct-copy) */
+#include "../shared/ov/func_8013D330.h"
 
 
-#define IDVAL (*(u16 *)(pbase + 0xA3D2))
-#define OTE ((P_TAG_8013DD68 *)(D_800BA0E4 + IDVAL * 0x10))
 
-#include "../shared/ov/func_8013DD68__5d222fe2.h"
+
+#include "../shared/ov/func_8013D3D4.h"
+
+
+
+#include "../shared/ov/func_8013D53C.h"
+
+#include "../shared/ov/func_8013D8FC.h"
+
+#include "../shared/ov/func_8013D9B0.h"
+
+
+
+#include "../shared/ov/func_8013DBE4.h"
+
+
+#include "../shared/ov/func_8013DD68.h"
 
 #define SHARED_FN func_8013E054
 #define SHARED_SLOT engData_801A44EC

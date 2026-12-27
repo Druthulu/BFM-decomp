@@ -324,7 +324,7 @@ extern Unkstruct_8011DB30 *func_80132EF4(void *, s32);
 extern void func_80133060(HiLo32 *, s32 *, s32);
 extern s32 func_80135888(s32, s32, s32, s32);
 extern void func_8013C9C4(void *);
-extern s32 func_8013D13C(s16);
+extern s32 func_8013D13C(s32);
 extern s32 func_80143970(s32);
 extern s32 func_80143994(Unkstruct_801202A0 *, s32);
 extern s32 func_801439C0(Unkstruct_801202A0 *);

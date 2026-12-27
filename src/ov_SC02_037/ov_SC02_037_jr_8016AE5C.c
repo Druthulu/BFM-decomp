@@ -275,78 +275,7 @@ extern void func_800D23D0(void *a0);
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-void func_8016D1D8(int param_1) {
-
-    int iVar5;
-    int iVar2;
-    u16 uVar1;
-    unsigned int uVar3;
-    short sVar4;
-    SVEC_L1 sv;
-    MATRIX mtx;
-
-    iVar5 = *(int *)(param_1 + 0x34);
-    if (*(int *)(param_1 + 0x2c) == 0) {
-        D_801C8B49[0] = 0xE0;
-        D_801C8B4A = 0xE0;
-        D_801C8B49[-1] = 0xE0;
-        D_801C8B4E = 0;
-        D_801C8B4D = 0;
-        D_801C8B4C = 0;
-        iVar5 = ((int (*)(void))guess_AllocSpriteObject)();
-        if (iVar5 != 0) {
-            int pp;
-            *(int *)(param_1 + 0x20) = iVar5;
-            ((void (*)(void *, int))guess_BuildCircle12Points)(D_801C8B49 - 1, 0x28);
-            ((void (*)(void *, void *))guess_InitObjectKind6)((void *)iVar5, D_801C8B49 - 1);
-            *(short *)(iVar5 + 0x1a) = 0x1400;
-            *(u32 *)(iVar5 + 4) |= 0x50000000;
-            pp = *(int *)(param_1 + 0x30);
-            *(u16 *)(param_1 + 0x28) = ((Unkstruct_801202A0 *)pp)->unk36;
-            *(u16 *)(param_1 + 0x12) = ((Unkstruct_801202A0 *)pp)->unk4.i.hi.u;
-            *(short *)(param_1 + 0x16) = ((Unkstruct_801202A0 *)pp)->unk8.i.hi.u - 0x28;
-            uVar1 = ((Unkstruct_801202A0 *)pp)->unkC.i.hi.u;
-            *(u16 *)(param_1 + 2) = *(u16 *)(param_1 + 2) + 1;
-            *(u16 *)(param_1 + 0x1a) = uVar1;
-        }
-        *(int *)(param_1 + 0x1c) = 8;
-        guess_PlaySoundUnlessSkipped(0x647);
-    } else {
-        D_801C8B89[0] = 0xE0;
-        D_801C8B8A = 0x20;
-        D_801C8B89[-1] = 0x20;
-        D_801C8B8D = 0;
-        D_801C8B8E = 0;
-        D_801C8B8C = 0;
-        iVar2 = ((int (*)(void))guess_AllocSpriteObject)();
-        if (iVar2 != 0) {
-            *(int *)(param_1 + 0x20) = iVar2;
-            ((void (*)(void *, int))guess_BuildCircle12Points)(D_801C8B89 - 1, 0x18);
-            ((void (*)(void *, void *))guess_InitObjectKind6)((void *)iVar2, D_801C8B89 - 1);
-            ((Unkstruct_800B5BD8 *)iVar2)->head.unk4.u |= 0x50000000;
-            *(u16 *)(param_1 + 6) = *(u16 *)(iVar5 + 6);
-            *(u16 *)(param_1 + 0xa) = *(u16 *)(iVar5 + 0xa);
-            *(u16 *)(param_1 + 0xe) = *(u16 *)(iVar5 + 0xe);
-            uVar3 = rand();
-            sv.vx = ((uVar3 & 0x7F) * 8) - 0x80;
-            sv.vy = (uVar3 & 0x7F00) >> 3;
-            sv.vz = 0;
-            RotMatrixYXZ(&sv, &mtx);
-            sv.vy = 0;
-            sv.vx = 0;
-            sv.vz = 0x240;
-            ((void (*)(void *, void *, void *))ApplyMatrixSV)(&mtx, &sv, &sv);
-            *(int *)(param_1 + 0x10) = (int)sv.vx << 0xc;
-            *(int *)(param_1 + 0x14) = (int)sv.vy << 0xc;
-            sVar4 = (uVar3 & 0x3F0) + 0x200;
-            *(int *)(param_1 + 0x18) = (int)sv.vz << 0xc;
-            ((Unkstruct_800B5BD8 *)iVar2)->head.unk18.w.unk1A.s = sVar4;
-            ((Unkstruct_800B5BD8 *)iVar2)->head.unk18.w.unk18.s = sVar4;
-            *(int *)(param_1 + 0x1c) = 0x10;
-            *(short *)(param_1 + 2) = 2;
-        }
-    }
-}
+#include "../shared/ov/func_8016D1D8.h"
 
 
 
@@ -369,32 +298,7 @@ void func_8016D1D8(int param_1) {
 
 #include "../shared/ov/func_8016D64C.h"
 
-void func_8016D688(int param_1)
-{
-    int iVar2;
-    int iVar3;
-
-    D_801C8B49[0] = 0xE0;
-    D_801C8B4A = 0xE0;
-    D_801C8B49[-1] = 0xE0;
-    D_801C8B4E = 0;
-    D_801C8B4D = 0;
-    D_801C8B4C = 0;
-    iVar2 = ((int (*)(void))guess_AllocSpriteObject)();
-    if (iVar2 != 0) {
-        ((Unkstruct_8011D030 *)param_1)->unk20.s = iVar2;
-        guess_BuildCircle12Points(&D_801C8B49[-1], 0x28);
-        guess_InitObjectKind6(iVar2, &D_801C8B49[-1]);
-        *(unsigned short *)(iVar2 + 0x1A) = 0x1400;
-        *(unsigned int *)(iVar2 + 4) = *(unsigned int *)(iVar2 + 4) | 0x50000000;
-        iVar3 = ((Unkstruct_8011D030 *)param_1)->unk30.val.s;
-        *(unsigned short *)(param_1 + 0x28) = *(unsigned short *)(iVar3 + 0x36);
-        *(unsigned short *)(param_1 + 0x12) = *(unsigned short *)(iVar3 + 6);
-        ((Unkstruct_8011D030 *)param_1)->unk14.i.hi.s = *(unsigned short *)(iVar3 + 0xA) - 0x28;
-        *(unsigned short *)(param_1 + 0x1A) = *(unsigned short *)(iVar3 + 0xE);
-        *(unsigned short *)(param_1 + 2) = *(unsigned short *)(param_1 + 2) + 1;
-    }
-}
+#include "../shared/ov/func_8016D688.h"
 
 
 #include "../shared/ov/func_8016D778.h"

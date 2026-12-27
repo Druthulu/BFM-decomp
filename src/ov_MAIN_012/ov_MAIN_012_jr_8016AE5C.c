@@ -258,76 +258,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 extern void ApplyMatrixSV();
 
-void func_8016D1D8(Unkstruct_8011D030 *param_1)
-{
-    Unkstruct_800B5BD8 *iVar5;
-    Unkstruct_800B5BD8 *iVar2;
-    unsigned int uVar3;
-    short sVar4;
-    short sv[4];
-    int mtx[8];
-
-    iVar5 = param_1->unk34.s;
-    if (param_1->unk2C.val.s == 0) {
-        int pp;
-        D_80184851[0] = 0xE0;
-        D_80184852 = 0xE0;
-        D_80184851[-1] = 0xE0;
-        D_80184856 = 0;
-        D_80184855 = 0;
-        D_80184854 = 0;
-        iVar5 = (Unkstruct_800B5BD8 *)(((int (*)(void))guess_AllocSpriteObject)());
-        if (iVar5 != 0) {
-            param_1->unk20.s = iVar5;
-            guess_BuildCircle12Points(&D_80184851[-1], 0x28);
-            guess_InitObjectKind6(iVar5, &D_80184851[-1]);
-            iVar5->head.unk18.w.unk1A.u = 0x1400;
-            iVar5->head.unk4.u = iVar5->head.unk4.u | 0x50000000;
-            pp = param_1->unk30.val.s;
-            param_1->unk24.w.unk28.u = *(unsigned short *)(pp + 0x36);
-            param_1->unk10.i.hi.u = *(unsigned short *)(pp + 6);
-            param_1->unk14.i.hi.s = *(unsigned short *)(pp + 0xa) - 0x28;
-            param_1->unk18.i.hi.u = *(unsigned short *)(pp + 0xe);
-            param_1->unk2.u = param_1->unk2.u + 1;
-        }
-        param_1->unk1C.s = 8;
-        guess_PlaySoundUnlessSkipped(0x647);
-    } else {
-        D_80184891[0] = 0xE0;
-        D_80184892 = 0x20;
-        D_80184891[-1] = 0x20;
-        D_80184895 = 0;
-        D_80184896 = 0;
-        D_80184894 = 0;
-        iVar2 = ((int (*)(void))guess_AllocSpriteObject)();
-        if (iVar2 != 0) {
-            param_1->unk20.s = iVar2;
-            guess_BuildCircle12Points(&D_80184891[-1], 0x18);
-            guess_InitObjectKind6(iVar2, &D_80184891[-1]);
-            iVar2->head.unk4.u = iVar2->head.unk4.u | 0x50000000;
-            param_1->unk4.i.hi.u = *(unsigned short *)((u8 *)iVar5 + 6);
-            param_1->unk8.i.hi.u = iVar5->head.unk8.w.unkA.u;
-            param_1->unkC.i.hi.u = iVar5->head.unk8.w.unkE.u;
-            uVar3 = rand();
-            sv[0] = ((uVar3 & 0x7F) * 8) - 0x80;
-            sv[1] = (uVar3 & 0x7F00) >> 3;
-            sv[2] = 0;
-            RotMatrixYXZ(sv, mtx);
-            sv[1] = 0;
-            sv[0] = 0;
-            sv[2] = 0x240;
-            ((void (*)(void *, void *, void *))ApplyMatrixSV)(mtx, sv, sv);
-            param_1->unk10.val = sv[0] << 12;
-            param_1->unk14.val = sv[1] << 12;
-            sVar4 = (uVar3 & 0x3F0) + 0x200;
-            param_1->unk18.val = sv[2] << 12;
-            iVar2->head.unk18.w.unk1A.u = sVar4;
-            iVar2->head.unk18.w.unk18.u = sVar4;
-            param_1->unk1C.s = 0x10;
-            param_1->unk2.s = 2;
-        }
-    }
-}
+#include "../shared/ov/func_8016D1D8.h"
 
 
 
@@ -350,32 +281,7 @@ void func_8016D1D8(Unkstruct_8011D030 *param_1)
 
 #include "../shared/ov/func_8016D64C.h"
 
-void func_8016D688(Unkstruct_8011D030 *param_1)
-{
-    int iVar2;
-    int iVar3;
-
-    D_80184851[0] = 0xE0;
-    D_80184852 = 0xE0;
-    D_80184851[-1] = 0xE0;
-    D_80184856 = 0;
-    D_80184855 = 0;
-    D_80184854 = 0;
-    iVar2 = ((int (*)(void))guess_AllocSpriteObject)();
-    if (iVar2 != 0) {
-        param_1->unk20.s = iVar2;
-        guess_BuildCircle12Points(&D_80184851[-1], 0x28);
-        guess_InitObjectKind6(iVar2, &D_80184851[-1]);
-        *(unsigned short *)(iVar2 + 0x1A) = 0x1400;
-        *(unsigned int *)(iVar2 + 4) = *(unsigned int *)(iVar2 + 4) | 0x50000000;
-        iVar3 = param_1->unk30.val.s;
-        param_1->unk24.w.unk28.u = *(unsigned short *)(iVar3 + 0x36);
-        param_1->unk10.i.hi.u = *(unsigned short *)(iVar3 + 6);
-        param_1->unk14.i.hi.s = *(unsigned short *)(iVar3 + 0xA) - 0x28;
-        param_1->unk18.i.hi.u = *(unsigned short *)(iVar3 + 0xE);
-        param_1->unk2.u = param_1->unk2.u + 1;
-    }
-}
+#include "../shared/ov/func_8016D688.h"
 
 
 #include "../shared/ov/func_8016D778.h"
