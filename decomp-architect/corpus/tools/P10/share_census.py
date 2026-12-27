@@ -250,21 +250,29 @@ def _norm(body, names):
     return hashlib.sha1(t.encode("utf-8", "surrogateescape")).hexdigest()
 
 
+INLINE = re.compile(r"\b(?:inline|__inline|__inline__)\b")
+
+
+def is_inline(masked, end):
+    """Does the head whose `(` ends at `end` say inline? The whole head is read, from the end of the statement, block or directive before it: the
+    word may stand on a line above the name (T40.c13)."""
+    k = max(masked.rfind(c, 0, end) for c in ";{}")
+    return bool(INLINE.search(re.sub(r"(?m)^[ \t]*#.*$", "", masked[k + 1:end])))
+
+
 def def_spans(masked):
     """[(start, index after the head's `(`, name, index of `{`, index of `}`)] of every function definition in one masked text."""
     out = []
     seen_heads = set()
-    heads = [(m.start(), m.end(), m.group(2), m.group(1)) for m in HEAD.finditer(masked)]
-    heads += [(m.start(), m.end(), m.group(1), "") for m in BARE_HEAD.finditer(masked)]
-    for start, end, name, prefix in heads:
+    heads = [(m.start(), m.end(), m.group(2)) for m in HEAD.finditer(masked)]
+    heads += [(m.start(), m.end(), m.group(1)) for m in BARE_HEAD.finditer(masked)]
+    for start, end, name in heads:
         if name in KEYWORDS or end in seen_heads:
             continue
         seen_heads.add(end)
-        if "inline" in prefix.split():
-            continue        # a `static inline` helper is expanded into its callers: it owns no address and is no sig instance
         kind, o, c = _body_extent(masked, end)
-        if kind != "def":
-            continue
+        if kind != "def" or is_inline(masked, end):
+            continue        # an inline helper is expanded into its callers: it owns no address and is no sig instance
         out.append((start, end, name, o, c))
     return out
 
@@ -3073,11 +3081,16 @@ def selftest():
           'int aF80128300(int a) __asm__("func_80128300");\nint aF80128300(int a) {\n    register int r __asm__("$16");\n    return a;\n}\n'
           'INCLUDE_ASM("asm/x", func_80128400);\nSETTER(func_8012AD64, 0x34, s16)\n'
           '#define SHARED_FN func_80037334\n#include "../shared/main/func_80037004__a0744d60.h"\n#undef SHARED_FN\n'
-          'void\nfunc_80128500(void)\n{\n}\n')
+          'void\nfunc_80128500(void)\n{\n}\n'
+          # inline helpers in every spelling own no address; the function after one does
+          'static inline void helperA(s32 *p) { *p = 0; }\nstatic __inline__ int helperB(void) { return 1; }\nstatic __inline int helperC(void)\n{ return 1; }\n'
+          'static inline s32\nhelperD(void)\n{\n    return 1;\n}\n__inline__\nstatic s32 helperE(p)\ns32 p;\n{\n    return p;\n}\n'
+          'static inline void helperF(void);\n#define inline\nvoid\nfunc_80128600(void)\n{\n}\n')
     sd = {"src/shared/main/func_80037004__a0744d60.h": ["SHARED_FN"], "src/shared/engine_core.h": []}
     recs = scan_text(tu, "src/fx_A/x.c", shared_defs=sd)
     want = {("macro", "func_80128158"), ("def", "func_80128218"), ("def", "func_80128300"), ("stub", "func_80128400"),
-            ("macro-param", "func_8012AD64"), ("param-include", "func_80037334"), ("def", "func_80128500")}
+            ("macro-param", "func_8012AD64"), ("param-include", "func_80037334"), ("def", "func_80128500"),
+            ("def", "func_80128600")}
     gotset = {(r["form"], r["name"]) for r in recs}
     if gotset != want:
         print(f"selftest: scanner: got {sorted(gotset)}\n          want {sorted(want)}"); ok -= 1
