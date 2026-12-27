@@ -1762,17 +1762,4 @@ tail:
    /* size 8, alignment 1 -> unaligned copy */
 
 
-void func_801312D0(s32 param_1, void *param_2)
-{
-
-    int iVar5;
-
-    iVar5 = ((int (*)(int, int))guess_LookupIdValue)(((Unkstruct_801312D0_8 *)param_1)->unkBC, 0x2E);
-    if (iVar5 != 0) {
-        ((Unkstruct_801312D0_4 *)param_2)->vz = 0;
-        ((Unkstruct_801312D0_4 *)param_2)->vx = 0;
-        ((Unkstruct_801312D0_4 *)param_2)->vy = (short)iVar5;
-    } else {
-        *(SVECTOR *)param_2 = engData_8017F0C0;
-    }
-}
+#include "../shared/ov/func_801312D0.h"

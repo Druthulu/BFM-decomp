@@ -20,76 +20,21 @@ extern SVECTOR *engData_8017F1A4;
 //@EDIT s16 ((s32 (*)(void *, s32, s16 *, s16 *))func_80135480)(void *param_1, s32 param_2, s16 *param_3, s16 *param_4)||s32 ((s32 (*)(void *, s32, s16 *, s16 *))func_80135480)(void *param_1, s32 param_2, s16 *param_3, s16 *param_4)
 //@EDIT     s32 result;||    s16 result;
 
-/* func_80135D20 — "is <thing> visible/hittable from <pos>" gate (100 ins, ov_SC06_018 jr_8012ACE0).
- *
- * Builds a second probe point 0x300 above the caller's point on the stack, asks func_80135480 to
- * cull/transform it, then dispatches on that result (jtbl_801D2A90, cases 0..4; default falls
- * through with p/flag/q UNINITIALISED — reproduced by leaving the switch without a default).
- *
- * Load-bearing details (do not "clean up"):
- *  - `u8 dead[96];` is a DEAD aggregate whose only job is the frame layout: it forces the probe
- *    buffer to sp+0x70 and the frame to 0x98 (gcc-2.7.2 assign_stack_local runs at expand time, so
- *    an unreferenced aggregate still owns its slot). Remove it and every sp offset shifts by 0x60.
- *  - `__asm__ __volatile__("")` is the §5a CROSS-JUMP BARRIER: without it jump.c merges the peeled
- *    first func_80135EB0 probe into the list loop (100 ins -> 88).
- *  - the explicit goto layout (loop / hit / body / elsepath) reproduces the target's basic-block
- *    ORDER: the `hit` block sits physically between the loop test and the loop body. A structured
- *    while/do-while emits the inverted layout (-3 ins, 39 diffs).
- *  - `register s32 flag __asm__("$17")` is a §17 pin. WITHOUT it gcc ties `arg1`->$s1 / `flag`->$s2,
- *    the reverse of the target (12 diffs, everything else already byte-exact). Pin-free attempts
- *    (declaring `flag` before `p`; assigning `flag` first in every case body) were both tried and
- *    do NOT flip the tie-break. The pin's live range does cross calls, so prefer ×1 banking.
- *  - func_80135480 must be declared INT-returning here: the target does NOT re-extend the callee's
- *    result before the switch (`addu $v1,$v0,$zero` only), while an s16-returning prototype costs a
- *    `sll/sra 16` pair. The two //@EDIT lines flip the in-TU definition s16->s32 and narrow its local
- *    `result` to s16 instead — the narrowing simply moves from the return-type conversion to the
- *    assignment, so the WHOLE TU compiles byte-identically (objdump-diffed: only the filename line
- *    changes). Both edits are required; flipping the return type alone drops func_80135480's tail
- *    `sll/sra` and shortens it by one instruction.
- */
+#include "../shared/ov/func_80135D20.h"
 
-#include "../shared/ov/func_80135D20__616418a6.h"
-
-
-// @class: struct
-// @stuck: none — MATCH (289 ins). symcheck: only the cosmetic jtbl_801D81B8 floor (§8 carve).
-//
-// func_80135EB0 — h_seq family exemplar (x138 across the overlay fleet). Levers that made it:
-//  1. m2 (the y-axis mask) MUST be the if/else form, NOT `m2=0x10; if (a8<=t3) m2=...`.
-//     Both emit the same compact `bnez; li $s2,0x10` pair, but the pre-init form lets CSE carry
-//     the engData_8017F198 pointer load into the (m1|m2)==0 block; the if/else form ends the CSE
-//     extended-BB so the block reloads `lui/lw engData_8017F198` (target does). Worth 2 ins + the whole
-//     big-block register assignment.
-//  2. Zero-byte `__asm__ __volatile__("")` fences in case 1 and case 2 (DIFFERENT templates, "" vs " ")
-//     block gcc-2.7.2 cross_jump from folding those two bodies into case 6's second-call tail
-//     (they are byte-identical to it; the target keeps all three copies). Worth 10 ins.
-//  3. Zero-byte fences between the three big-block coordinate groups stop sched2 hoisting the next
-//     group's `lhu` into the previous group's load-delay nop (restores 2 nops).
-//  4. `guess_g_BoxHitNormalY = 0;` AFTER the h0 statement: it shortens the [6]-field temp's local-alloc live
-//     range so c0 wins $v1 and the field temps take $v0/$a0 (target), not $v1/$v0.
-//  5. case 4 reaches case 8's tail through a shared `L288` label using `w = x << 16` / `w >> 16`
-//     so the shared block is exactly `sra $a1,$a1,16` — that is target's .L80136288. `w` pinned to
-//     $a1 ($5); it never spans a jal so §74 does not apply.
-//  6. arg1 copied into a $s3-pinned local — without it global-alloc gives arg1 $s2 and m2 $s3
-//     (arg1 has more refs; target's priority order is arg0, sext-temp, m2, arg1).
-//  7. `ret0:` sits between case 8 and case 10 and `done:`/`case 0:` after case 10 — that is the
-//     target's basic-block order; reorg then produces the inline `move $v0,$zero` delay slots.
 
 extern SVECTOR *engData_8017F198;
 extern SVECTOR *engData_8017F19C;
 extern SVECTOR *engData_8017F1A4;
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 
-#include "../shared/ov/func_80135EB0__c9438c12.h"
+#include "../shared/ov/func_80135EB0.h"
 
 
-#include "../shared/ov/func_80136334__ecfcc6f1.h"
+#include "../shared/ov/func_80136334.h"
 
 
 
-
-// @class: regalloc-order — per-location family member of ov_SC01_077 exemplar func_801365B8 (x134).
-// @stuck: none — MATCH expected; identical structure, only the 4 data ptrs differ (AC/B0/B4/B8 -> B64/68/6C/70).
 
 // engData_8017F198/68/70 file-scope `extern u8` holding pointers -> read via *(T**)&sym (§42c-2).
 // engData_8017F1A0 file-scope `extern SVECTOR *` -> use directly. guess_g_BoxHitCenterX file-scope `extern SVECTOR`
@@ -100,19 +45,11 @@ extern SVECTOR *engData_8017F198;
 extern SVECTOR *engData_8017F1A4;
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 
-#include "../shared/ov/func_801365B8__e5db37c5.h"
+#include "../shared/ov/func_801365B8.h"
 
 
 
-// @class: pointer-type — pointer-vs-array reconcile for func_80136824 (ov_SC01_077_a)
-// engData_8017F198/B0/B8 are file-scope `extern u8`, engData_8017F1A0 is `extern s32 []`; each HOLDS a
-// pointer value that the target loads via lw then derefs. Read as pointer via *(T**)&sym.
-// engData_8017F1A0 must be a SCALAR pointer (not s32[]) — as an array it decays and gcc CSEs the
-// base address into a held reg (lui;addiu;lw 0(reg)) across the 3 reloads; as a scalar
-// pointer it folds %lo (lui;lw %lo). Retype all 3 file-TU occurrences (byte-neutral: the
-// siblings read it once via *(u16**)&sym == direct lw either way).
-
-#include "../shared/ov/func_80136824__39ec06c3.h"
+#include "../shared/ov/func_80136824.h"
 
 
 // @class: schedule
@@ -126,7 +63,7 @@ extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_
 //   LHU (gcc-2.7.2 drops the sign-extend because the sum is truncated to 16b on the sh) — so the
 //   canonical s16 decl is byte-safe here (no u16 retype needed, keeps the sign-sensitive callers).
 
-#include "../shared/ov/func_80136A94__71c439bf.h"
+#include "../shared/ov/func_80136A94.h"
 
 
 

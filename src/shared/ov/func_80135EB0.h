@@ -1,11 +1,14 @@
-/* func_80135EB0 — shared body (overlay slot 0x80128158, h_text 82164aab). ONE source: instantiated by #include at each
- * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
+/* func_80135EB0: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1) {
-    extern SVECTOR *engData_8017F1A0; extern SVECTOR guess_g_BoxHitCenterX; extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
-    extern s16 guess_g_BoxHitNormalY[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
-    extern s16 guess_g_BoxHitNormalZ[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
-    extern s16 guess_g_BoxHitCenterY[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterY
-    extern s16 guess_g_BoxHitCenterZ[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterZ
+    extern SVECTOR *engData_8017F198;
+    extern SVECTOR *engData_8017F19C;
+    extern SVECTOR *engData_8017F1A0;
+    extern SVECTOR *engData_8017F1A4;
+    extern SVECTOR guess_g_BoxHitCenterX;
+    extern s16 guess_g_BoxHitNormalY[];
+    extern s16 guess_g_BoxHitNormalZ[];
+    extern s16 guess_g_BoxHitCenterY[];
+    extern s16 guess_g_BoxHitCenterZ[];
     s32 t1;
     s32 t2;
     s32 t3;
@@ -141,11 +144,11 @@ s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1) {
         goto ret0;
     }
     if (m2 == 0x10) {
-        if (((s32 (*)(void *, s32, s32))func_80136824)(arg0, (s16) arg1, arg0->unk8.s) == 0) {
+        if (func_80136824(arg0, (s16) arg1, arg0->unk8.s) == 0) {
             goto ret0;
         }
     } else {
-        if (((s32 (*)(void *, s32, s32))func_80136824)(arg0, (s16) (arg1 | 1), arg0->unkA.s) == 0) {
+        if (func_80136824(arg0, (s16) (arg1 | 1), arg0->unkA.s) == 0) {
             goto ret0;
         }
     }

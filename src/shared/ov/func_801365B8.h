@@ -1,14 +1,17 @@
-/* func_801365B8 — shared body (overlay slot 0x80128158, h_exact e5db37c5). ONE source: instantiated by #include at each
- * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
+/* func_801365B8: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 s32 func_801365B8(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
-    extern SVECTOR *engData_8017F1A0; extern SVECTOR guess_g_BoxHitCenterX; extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
-    extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
-    extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
+    extern SVECTOR *engData_8017F198;
+    extern SVECTOR *engData_8017F19C;
+    extern SVECTOR *engData_8017F1A0;
+    extern SVECTOR *engData_8017F1A4;
+    extern SVECTOR guess_g_BoxHitCenterX;
+    extern s16 guess_g_BoxHitNormalY;
+    extern s16 guess_g_BoxHitNormalZ;
     SVECTOR *ac;
     SVECTOR *b8;
     SVECTOR *b4;
-    extern s16 guess_g_BoxHitCenterY; // Names ledger: config/names.tsv guess_g_BoxHitCenterY
-    extern s16 guess_g_BoxHitCenterZ; // Names ledger: config/names.tsv guess_g_BoxHitCenterZ
+    extern s16 guess_g_BoxHitCenterY;
+    extern s16 guess_g_BoxHitCenterZ;
     s16 temp_v0;
     s16 temp_v1;
     s32 var_a3;

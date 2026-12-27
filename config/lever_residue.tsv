@@ -103,10 +103,6 @@ src/md_SC07_004/md_SC07_004.c	func_801AEC38	pin	delever R t8_r2	oracle DIFFERS o
 src/md_SC07_004/md_SC07_004.c	func_801AF368	pin	delever B t8_rj5	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) wall:sched1-hoist-sink
 src/ov_MAIN_012/ov_MAIN_012_jr_80131340.c	func_80135004	keepalive	delever R t8_r2	oracle DIFFERS on removal	head-class(080c5228b69f, n=3) wall:sched1-birth-boost
 src/ov_MAIN_012/ov_MAIN_012_jr_80131340.c	func_80135004	pin	delever R t8_r2	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 probe	scratch-pin($4-$7) wall:lreg-priority
-src/ov_MAIN_012/ov_MAIN_012_jr_80135EB0.c	func_80136824	barrier	T11 crack G31	delever_search --try best 13/31; T11 wall jump2-crossjump-arms	singleton(barrier) wall:jump2-crossjump
-src/ov_MAIN_012/ov_MAIN_012_jr_80135EB0.c	func_80136824	keepalive	T11 crack G31	delever_search --try best 13/31; T11 wall jump2-crossjump-arms	singleton(keepalive) wall:jump2-crossjump
-src/ov_MAIN_012/ov_MAIN_012_jr_80135EB0.c	func_80136824	launder	T11 crack G31	delever_search --try best 13/31; T11 wall jump2-crossjump-arms	singleton(launder) wall:jump2-crossjump
-src/ov_MAIN_012/ov_MAIN_012_jr_80135EB0.c	func_80136824	pin	delever B t8_rj1	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) wall:lreg-copy-pref
 src/ov_MAIN_012/ov_MAIN_012_jr_8013C98C.c	func_8013CF68	instruction	delever R t8_r2	oracle DIFFERS on removal	head-class(03930f4cac61, n=134) wall:cse-const-addr
 src/ov_MAIN_012/ov_MAIN_012_jr_8013F350.c	func_80140958	keepalive	delever B t8_rj3	oracle DIFFERS on removal	head-class(7a079af353ad, n=3) wall:greg-copy-pref
 src/ov_MAIN_012/ov_MAIN_012_jr_8013F350.c	func_80140958	pin	delever B t8_rj3	oracle DIFFERS on removal	head-class(7a079af353ad, n=3) wall:greg-copy-pref
@@ -726,9 +722,6 @@ src/ov_SC04_010/ov_SC04_010_jr_8013C98C.c	func_8013CF68	instruction	delever R t8
 src/ov_SC04_010/ov_SC04_010_jr_80140608.c	func_80140958	keepalive	delever B t8_rj3	oracle DIFFERS on removal	head-class(125a1f54cf5d, n=129) wall:greg-copy-pref
 src/ov_SC04_010/ov_SC04_010_jr_80140608.c	func_80140958	pin	delever B t8_rj3	oracle DIFFERS on removal	head-class(125a1f54cf5d, n=129) wall:greg-copy-pref
 src/ov_SC04_010/ov_SC04_010_jr_801734BC.c	func_80177B5C	launder	delever B t8_rj2	oracle DIFFERS on removal	head-class(4a789ceca27f, n=133) wall:sched1-birth-boost
-src/ov_SC04_011/ov_SC04_011_jr_80135D20.c	func_80136824	keepalive	T11 crack G31x	delever_search --try partial keeps keepalive (31 tries); T11 wall lreg-tie-dying-pin	singleton(keepalive) wall:lreg-copy-pref
-src/ov_SC04_011/ov_SC04_011_jr_80135D20.c	func_80136824	launder	T11 crack G31x	delever_search --try partial keeps launder (31 tries); T11 wall lreg-tie-dying-pin	singleton(launder) wall:lreg-copy-pref
-src/ov_SC04_011/ov_SC04_011_jr_80135D20.c	func_80136824	pin	delever B t8_rj1	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) wall:lreg-copy-pref
 src/ov_SC04_011/ov_SC04_011_jr_8013C98C.c	func_8013CF68	instruction	delever R t8_r2	oracle DIFFERS on removal	head-class(03930f4cac61, n=134) wall:cse-const-addr
 src/ov_SC04_011/ov_SC04_011_jr_80140608.c	func_80140958	keepalive	delever B t8_rj3	oracle DIFFERS on removal	head-class(125a1f54cf5d, n=129) wall:greg-copy-pref
 src/ov_SC04_011/ov_SC04_011_jr_80140608.c	func_80140958	pin	delever B t8_rj3	oracle DIFFERS on removal	head-class(125a1f54cf5d, n=129) wall:greg-copy-pref

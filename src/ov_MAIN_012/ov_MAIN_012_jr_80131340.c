@@ -784,55 +784,7 @@ s32 func_80134510(SVECTOR *param) {
 // @unstuck(P36): 26-mismatch near-miss (structure fully matches: while-loop test-first via j-to-bottom-test, s0=puVar7/s1=cnt/s2=scan/s3=iVar8/s4=iVar9/s5=uVar3/s6=uVar10, a1=param/a0=cc/a3=0x8000 pinned, both range-persist copies present, mult+GPU-index+call all byte-correct). Residual = 4 instances of ONE gcc-2.7.2 regalloc/copy-prop tie-break: target computes a preserved-then-masked value in $v0 and reads $v0 for the mask (`subu $v0; addu $persist,$v0; andi $v0,$v0`), gcc here reads the persist reg (`andi $v0,$t0`). (1) range-check-1 andi reads $t0 not $v0; (2) range-check-2 andi reads $a0 not $v0; (3) `hi=uVar1&0x8000` folds into $a0 — target computes in $v0 + copies to $a0 in the branch-delay (same-block copy, gcc coalesces mine); (4) loop-test `cnt&0xffff` folds to direct `andi $v0,$s1` — target copies `addu $v0,$s1` first. Splitting the value into compare-temp + persist-var produces the copy but gcc forward-propagates the copy DEST into the mask; persist-after-compare kills the copy; explicit `register __asm__` pins fold the whole expr chain into the pinned reg; `=r/0` barriers force bad materialization. Also minor: while-loop header-copy adds a `beqz s1` entry guard vs target `j`, and a2/a3 call-arg setup order. Permuter can't run (register __asm__ pins rejected by pycparser). Genuinely compiler-internal — hand-finish or accept as ceiling.
 
 
-s32 func_801345F8(s32 arg)
-{
-
-    SVECTOR *cc = engData_8017F198;
-    Map_80133AB0 *param_1 = ((u16 *)arg);
-    u32 c1, c2, cnt, v14;
-    u16 uVar6, uVar2, rem;
-    u16 *ptmp, *puVar4, *puVar7, uVar1, harg;
-    int hi, iVar9, iVar8, uVar3, uVar10, tbl;
-
-    c1 = ((int)((u16)cc->vx + 0x8000) >> 7 & 0x1ff) - (u32)param_1->ox;
-    uVar6 = c1;
-    if ((c1 & 0xffff) < (u32)param_1->w) {
-        c2 = ((int)((u16)cc->vz + 0x8000) >> 7 & 0x1ff) - (u32)param_1->oy;
-        uVar2 = c2;
-        if ((c2 & 0xffff) < (u32)param_1->h)
-            goto do_mult;
-        return 0;
-      found:
-        engData_801A4458 = *puVar7;
-        return 1;
-      do_mult:
-        tbl = ((int)param_1->cells);
-        uVar10 = ((int)param_1->p0C);
-        uVar3 = ((int)param_1->p10);
-        iVar9 = ((int)param_1->p18);
-        iVar8 = ((int)param_1->p1C);
-        ptmp = (u16 *)((((u32)(u16)uVar2 * (u32)param_1->w + (u32)(u16)uVar6) * 2 & 0xffff) * 2 + tbl);
-        cnt = (u32)ptmp[1];
-        v14 = ((int)param_1->p14);
-        puVar4 = (u16 *)(v14 + (u32)*ptmp + cnt * 2) - 1;
-        for (;;) {
-            rem = cnt--;
-            if (rem == 0)
-                break;
-            uVar1 = *puVar4;
-            hi = uVar1 & 0x8000;
-            harg = hi;
-            if (hi == 0)
-                puVar7 = (u16 *)(iVar9 + (u32)uVar1 * 0x12);
-            else
-                puVar7 = (u16 *)(iVar8 + (uVar1 & 0x7fff) * 0x16);
-            if (func_801347A0((short)harg, puVar7, uVar3, uVar10) != 0)
-                goto found;
-            puVar4 = puVar4 - 1;
-        }
-    }
-    return 0;
-}
+#include "../shared/ov/func_801345F8.h"
 
 
 
@@ -841,111 +793,14 @@ s32 func_801345F8(s32 arg)
 
 
 
-s32 func_801347A0(s32 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 *arg3) {
-
-    SVECTOR *pElem;
-    s32 val;
-    s32 iv;
-    s32 q;
-    s32 dvsr;
-
-    pElem = &arg2[arg1->f2];
-    val = arg3[arg1->f4];
-    if (guess_Vec3sDotAdd_2(pElem, engData_8017F19C, val) >= 0) {
-        return 0;
-    }
-    iv = guess_Vec3sDotAdd_2(pElem, engData_8017F198, val);
-    if (iv < 0) {
-        return 0;
-    }
-    iv = -iv;
-    dvsr = pElem->vy * 48;
-    q = (iv * 48) / dvsr;
-    engData_8017F1A0->vx = engData_8017F198->vx;
-    engData_8017F1A0->vy = engData_8017F198->vy + q;
-    engData_8017F1A0->vz = engData_8017F198->vz;
-    if (guess_Vec3sDotAdd_2(&arg2[arg1->f6], engData_8017F1A0, arg3[arg1->f8]) < -0x2F00) {
-        return 0;
-    }
-    if (guess_Vec3sDotAdd_2(&arg2[arg1->fa], engData_8017F1A0, arg3[arg1->fc]) < -0x2F00) {
-        return 0;
-    }
-    if (guess_Vec3sDotAdd_2(&arg2[arg1->fe], engData_8017F1A0, arg3[arg1->f10]) < -0x2F00) {
-        return 0;
-    }
-    if ((s16)arg0) {
-        if (guess_Vec3sDotAdd_2(&arg2[arg1->f12], engData_8017F1A0, arg3[arg1->f14]) < -0x2F00) {
-            return 0;
-        }
-    }
-    if ((arg1->f0.u & 0x300) != 0) {
-        return 0;
-    }
-    engData_8017F1A0->vx = engData_8017F198->vx;
-    engData_8017F1A0->vz = engData_8017F198->vz;
-    guess_g_BoxHitNormalX = *pElem;
-    engData_8017F198->pad = pElem->vy;
-    return 1;
-}
+#include "../shared/ov/func_801347A0.h"
 
 
 #include "../shared/ov/func_80134A28.h"
 
 
 
-int func_80134A74(int param_1, s16 param_2, s16 param_3, int param_4)
-{
-
-    Map_80133AB0 *map = (Map_80133AB0 *)param_4;
-    u32 X, Y;
-    u16 Xc, Yc;
-    u16 k, off, cnt;
-    u16 *cp, *lst;
-    u16 raw;
-    u32 hib;
-    u16 harg;
-    S0_801347A0 *s0;
-    void *p0C, *p10;
-    u8 *p14, *p18, *p1C;
-
-    X = ((((u16)param_2 + 0x8000) >> 7) & 0x1ff) - map->ox;
-    Xc = X;
-    if ((u16)X >= map->w)
-        return 0;
-    Y = ((((u16)param_3 + 0x8000) >> 7) & 0x1ff) - map->oy;
-    Yc = Y;
-    if ((u16)Y >= map->h)
-        return 0;
-
-    p0C = map->p0C;
-    p10 = map->p10;
-    p18 = map->p18;
-    p1C = map->p1C;
-    k = (Yc * map->w + Xc) * 2;
-    cp = (u16 *)(k * 2 + (u32)map->cells);
-    p14 = map->p14;
-    off = cp[0];
-    cnt = cp[1];
-    lst = (u16 *)(p14 + off) + cnt - 1;
-
-    while (cnt-- != 0) {
-        raw = *lst;
-        hib = raw & 0x8000;
-        harg = hib;
-        if (hib == 0) {
-            s0 = (S0_801347A0 *)(p18 + raw * 18);
-            lst--;
-        } else {
-            s0 = (S0_801347A0 *)(p1C + (raw & 0x7fff) * 22);
-            lst--;
-        }
-        if (func_80134C20((s16)(harg | param_1), s0, p10, p0C) != 0) {
-            engData_801A4458 = s0->f0.u;
-            return 1;
-        }
-    }
-    return 0;
-}
+#include "../shared/ov/func_80134A74.h"
 
 
 
@@ -953,80 +808,7 @@ int func_80134A74(int param_1, s16 param_2, s16 param_3, int param_4)
 // @try: variant B — direct pins m=$s5($21), c=$s6($22)
 
 
-s32 func_80134C20(s16 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 *arg3) {
-
-    s32 temp_a3;
-    s32 temp_s1;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 var_v0;
-    u16 temp_a1;
-    SVECTOR *temp_s4;
-
-    temp_s4 = &arg2[arg1->f2];
-    temp_s1 = arg3[arg1->f4];
-    var_v0 = 0;
-    if (guess_Vec3sDotAdd_3(temp_s4, engData_8017F19C, temp_s1) >= 0) {
-        return var_v0;
-    }
-    temp_v0 = guess_Vec3sDotAdd_3(temp_s4, engData_8017F198, temp_s1);
-    if (temp_v0 < 0) {
-        goto block_13;
-    }
-    temp_v0_2 = guess_Vec3sDotAdd_3(temp_s4, engData_8017F1A4, 0);
-    temp_a3 = -temp_v0;
-    {
-        SVECTOR *pB4 = engData_8017F1A0;
-        SVECTOR *pAC = engData_8017F198;
-        SVECTOR *pB8 = engData_8017F1A4;
-        pB4->vx = pAC->vx + (temp_a3 * pB8->vx) / temp_v0_2;
-        pB4->vy = pAC->vy + (temp_a3 * pB8->vy) / temp_v0_2;
-        pB4->vz = pAC->vz + (temp_a3 * pB8->vz) / temp_v0_2;
-        var_v0 = 0;
-        if (guess_Vec3sDotAdd_3(&arg2[arg1->f6], pB4, arg3[arg1->f8]) < -0x2F00) {
-            return var_v0;
-        }
-    }
-    var_v0 = 0;
-    if (guess_Vec3sDotAdd_3(&arg2[arg1->fa], engData_8017F1A0, arg3[arg1->fc]) < -0x2F00) {
-        return var_v0;
-    }
-    var_v0 = 0;
-    if (guess_Vec3sDotAdd_3(&arg2[arg1->fe], engData_8017F1A0, arg3[arg1->f10]) < -0x2F00) {
-        return var_v0;
-    }
-    if ((arg0 << 16) < 0) {
-        var_v0 = 0;
-        if (guess_Vec3sDotAdd_3(&arg2[arg1->f12], engData_8017F1A0, arg3[arg1->f14]) < -0x2F00) {
-            return var_v0;
-        }
-    }
-    if ((arg0) & 1) {
-        if (!(arg1->f0.u & 0x300)) {
-            goto block_14;
-        }
-        return 0;
-    }
-    temp_a1 = arg1->f0.u;
-    if (!(temp_a1 & 0x200)) {
-        goto block_14;
-    }
-    engData_801A4458 = temp_a1;
-block_13:
-    return 0;
-block_14:
-    __builtin_memcpy(&guess_g_BoxHitNormalX, temp_s4, 8);
-    VectorNormalSS(engData_8017F1A4, engData_8017F1A4);
-    {
-        SVECTOR *pB8 = engData_8017F1A4;
-        SVECTOR *pB4b = engData_8017F1A0;
-        pB4b->vx = pB4b->vx - (((u16)pB8->vx << 0x10) >> 0x1B);
-        var_v0 = 1;
-        pB4b->vy = pB4b->vy - (((u16)pB8->vy << 0x10) >> 0x1B);
-        pB4b->vz = pB4b->vz - (((u16)pB8->vz << 0x10) >> 0x1B);
-    }
-    return var_v0;
-}
+#include "../shared/ov/func_80134C20.h"
 
 
 #include "../shared/ov/func_80134FB8.h"
@@ -1126,124 +908,7 @@ int func_80135168(u16 arg0, u16 *p1, u16 *p2)
 
 
 
-/* func_80135260 — "is <target> reachable/hittable" gate (136 ins, ov_SC01_077 jr_8012ACE0).
- *
- * Sibling of the already-banked func_80135D20 (src/ov_SC03_099/ov_SC03_099_jr_80135D20.c L659+):
- * same func_80135480 switch (jtbl_801D8158, cases 0..4, default falls through with p/flag/q
- * UNINITIALISED — reproduced by leaving the switch without a default), same peeled-probe +
- * rotated list loop, different `elsepath`.
- *
- * Load-bearing details (all byte-proven by ablation against match_one):
- *  - func_80135480 is DEFINED later in this same TU (L3261) returning s16. Calling it through an
- *    `s32 (*)(...)` cast is REQUIRED: the target does NOT re-extend the callee result before the
- *    switch (`addu $v1,$v0,$zero` only); a plain s16-returning call costs an extra `sll/sra 16`.
- *    The cast is call-site-local, so func_80135480's own definition is untouched (no //@EDIT).
- *  - engData_8017F198 / engData_8017F19C / engData_8017F1A4 MUST be declared as 4-byte POINTERS
- *    (`extern u16 *D_801870Bx;`), not the canonical `extern u8` + `(*(u16**)&sym)` cast. With the
- *    u8 form gcc CSEs `&sym` into two callee-saved regs ($s1/$s5), which costs a 7th saved
- *    register ($s6 for arg3) and 3 extra instructions. This is exactly the retype already
- *    documented in this TU's @stuck note at L3127. The decls are BLOCK-SCOPE-compatible with the
- *    TU's other `extern u8 engData_8017F198;` bodies (the TU already mixes both forms: L2461 vs L2587).
- *  - `u8 dead[56];` is a DEAD local that only sets the frame: without it the frame is 0x30, the
- *    target's is 0x68 (gcc-2.7.2 assign_stack_local runs at expand time, so an unreferenced
- *    aggregate still owns its slot). Body bytes are already exact at 136/136 without it — the 16
- *    residual diffs are purely the sp/save-slot immediates.
- *  - explicit goto layout (loop / hit / body / elsepath) reproduces the target's block ORDER: the
- *    `hit` block sits physically between the loop test and the loop body, and its leading
- *    `move a0,flag` gets copied into all four branch delay slots.
- *  - the two D_801870xx compare fields are read `lhu` -> u16; the func_80134A74 args are `(s16)`
- *    casts of those u16 lvalues (combine folds the fresh ones into `lh`, and sll/sra the one that
- *    is still live in $a1 from the 0xFF80 compare).
- *  - func_80135D20's §5a cross-jump barrier is NOT needed here (ablated: MATCH either way).
- */
-
-s32 func_80135260(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
-{
-
-    /* BLOCK scope on purpose: this TU already declares engData_8017F198/B0/B8 as `extern u8` inside
-     * other function bodies (L2461-2463) and as `extern u16 *` inside others (L2587-2589).
-     * A FILE-scope pointer decl here would make those inner `extern u8` decls conflicting-types.
-     * The same reason keeps engData_801A445C/engData_801A447C local (cf. the TU's own L3268-3270). */
-
-    u8 dead[56];
-    s32 *p;
-    s32 flag;
-    s32 q;
-    SVECTOR *pa;
-    SVECTOR *pb;
-    SVECTOR *pc;
-    SVECTOR *pd;
-    SVECTOR *pe;
-    u16 t;
-
-    switch (((s32 (*)(void *, s32, s16 *, s16 *))func_80135480)((void *)arg0, arg1, ((s16 *)arg2), ((s16 *)arg3))) {
-    case 0:
-        return 0;
-    case 1:
-        q = arg0 + 0x34;
-        p = (s32 *)((arg1 & 0xFFFFFFF) | 0x80000000);
-        flag = 0;
-        break;
-    case 2:
-        q = arg0 + 0x34;
-        p = (s32 *)((arg1 & 0xFFFFFFF) | 0x80000000);
-        flag = 1;
-        break;
-    case 3:
-        q = arg0 + 0x34;
-        p = &engData_801A447C;
-        flag = 0;
-        break;
-    case 4:
-        q = (s32)&engData_801A445C;
-        p = &engData_801A447C;
-        flag = 1;
-        break;
-    }
-    if (arg1 >= 0) {
-        goto elsepath;
-    }
-    if (func_80135EB0(p, 0) != 0) {
-        goto hit;
-    }
-    p = (s32 *)*p;
-    if (p == 0) {
-        return 0;
-    }
-loop:
-    if (func_80135EB0(p, 0) == 0) {
-        goto body;
-    }
-hit:
-    func_80136A94(flag, arg0, (s32)((s16 *)arg3), q);
-    return 1;
-body:
-    p = (s32 *)*p;
-    if (p != 0) {
-        goto loop;
-    }
-    return 0;
-elsepath:
-    pa = engData_8017F19C;
-    pb = engData_8017F198;
-    pc = engData_8017F1A4;
-    pc->vx = pa->vx - pb->vx;
-    pc->vy = pa->vy - pb->vy;
-    pc->vz = pa->vz - pb->vz;
-    if (func_80134A74(0, (s16)pb->vx, (s16)pb->vz, (int)p) != 0) {
-        goto hit;
-    }
-    pd = engData_8017F198;
-    pe = engData_8017F19C;
-    t = pe->vx;
-    if ((((u16)pd->vx & 0xFF80) == (t & 0xFF80)) && (((u16)pd->vz & 0xFF80) == ((u16)pe->vz & 0xFF80))) {
-        return 0;
-    }
-    if (func_80134A74(0, (s16)t, (s16)pe->vz, (int)p) != 0) {
-        goto hit;
-    }
-    return 0;
-}
+#include "../shared/ov/func_80135260.h"
 
 
 

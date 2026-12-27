@@ -586,7 +586,7 @@ extern u16 g_PlayerHp;
    /* size 8, alignment 1 -> unaligned copy */
 
 
-#include "../shared/ov/func_801312D0__386a9228.h"
+#include "../shared/ov/func_801312D0.h"
 
 
 
@@ -933,7 +933,7 @@ extern void (*D_8017F7A0[])(void);
 // @stuck: 26-mismatch near-miss (structure fully matches: while-loop test-first via j-to-bottom-test, s0=puVar7/s1=cnt/s2=scan/s3=iVar8/s4=iVar9/s5=uVar3/s6=uVar10, a1=param/a0=cc/a3=0x8000 pinned, both range-persist copies present, mult+GPU-index+call all byte-correct). Residual = 4 instances of ONE gcc-2.7.2 regalloc/copy-prop tie-break: target computes a preserved-then-masked value in $v0 and reads $v0 for the mask (`subu $v0; addu $persist,$v0; andi $v0,$v0`), gcc here reads the persist reg (`andi $v0,$t0`). (1) range-check-1 andi reads $t0 not $v0; (2) range-check-2 andi reads $a0 not $v0; (3) `hi=uVar1&0x8000` folds into $a0 — target computes in $v0 + copies to $a0 in the branch-delay (same-block copy, gcc coalesces mine); (4) loop-test `cnt&0xffff` folds to direct `andi $v0,$s1` — target copies `addu $v0,$s1` first. Splitting the value into compare-temp + persist-var produces the copy but gcc forward-propagates the copy DEST into the mask; persist-after-compare kills the copy; explicit `register __asm__` pins fold the whole expr chain into the pinned reg; `=r/0` barriers force bad materialization. Also minor: while-loop header-copy adds a `beqz s1` entry guard vs target `j`, and a2/a3 call-arg setup order. Permuter can't run (register __asm__ pins rejected by pycparser). Genuinely compiler-internal — hand-finish or accept as ceiling.
 
 
-#include "../shared/ov/func_801345F8__93b40c3b.h"
+#include "../shared/ov/func_801345F8.h"
 
 
 
@@ -946,21 +946,21 @@ extern void (*D_8017F7A0[])(void);
 
 
 
-#include "../shared/ov/func_801347A0__af5381fb.h"
+#include "../shared/ov/func_801347A0.h"
 
 
 
 #include "../shared/ov/func_80134A28.h"
 
 
-#include "../shared/ov/func_80134A74__38c10a1a.h"
+#include "../shared/ov/func_80134A74.h"
 
 
 // @class: regalloc-order
 // @try: variant B — direct pins m=$s5($21), c=$s6($22)
 
 
-#include "../shared/ov/func_80134C20__b2c5a2f9.h"
+#include "../shared/ov/func_80134C20.h"
 
 
 
@@ -985,38 +985,7 @@ extern void (*D_8017F7A0[])(void);
 
 
 
-/* func_80135260 — "is <target> reachable/hittable" gate (136 ins, ov_SC01_077 jr_8012ACE0).
- *
- * Sibling of the already-banked func_80135D20 (src/ov_SC03_099/ov_SC03_099_jr_80135D20.c L659+):
- * same func_80135480 switch (jtbl_801D8158, cases 0..4, default falls through with p/flag/q
- * UNINITIALISED — reproduced by leaving the switch without a default), same peeled-probe +
- * rotated list loop, different `elsepath`.
- *
- * Load-bearing details (all byte-proven by ablation against match_one):
- *  - func_80135480 is DEFINED later in this same TU (L3261) returning s16. Calling it through an
- *    `s32 (*)(...)` cast is REQUIRED: the target does NOT re-extend the callee result before the
- *    switch (`addu $v1,$v0,$zero` only); a plain s16-returning call costs an extra `sll/sra 16`.
- *    The cast is call-site-local, so func_80135480's own definition is untouched (no //@EDIT).
- *  - engData_8017F198 / engData_8017F19C / engData_8017F1A4 MUST be declared as 4-byte POINTERS
- *    (`extern u16 *D_801870Bx;`), not the canonical `extern u8` + `(*(u16**)&sym)` cast. With the
- *    u8 form gcc CSEs `&sym` into two callee-saved regs ($s1/$s5), which costs a 7th saved
- *    register ($s6 for arg3) and 3 extra instructions. This is exactly the retype already
- *    documented in this TU's @stuck note at L3127. The decls are BLOCK-SCOPE-compatible with the
- *    TU's other `extern u8 engData_8017F198;` bodies (the TU already mixes both forms: L2461 vs L2587).
- *  - `u8 dead[56];` is a DEAD local that only sets the frame: without it the frame is 0x30, the
- *    target's is 0x68 (gcc-2.7.2 assign_stack_local runs at expand time, so an unreferenced
- *    aggregate still owns its slot). Body bytes are already exact at 136/136 without it — the 16
- *    residual diffs are purely the sp/save-slot immediates.
- *  - explicit goto layout (loop / hit / body / elsepath) reproduces the target's block ORDER: the
- *    `hit` block sits physically between the loop test and the loop body, and its leading
- *    `move a0,flag` gets copied into all four branch delay slots.
- *  - the two D_801870xx compare fields are read `lhu` -> u16; the func_80134A74 args are `(s16)`
- *    casts of those u16 lvalues (combine folds the fresh ones into `lh`, and sll/sra the one that
- *    is still live in $a1 from the 0xFF80 compare).
- *  - func_80135D20's §5a cross-jump barrier is NOT needed here (ablated: MATCH either way).
- */
-
-#include "../shared/ov/func_80135260__5a2e0670.h"
+#include "../shared/ov/func_80135260.h"
 
 
 /* func_80135480 — cull + coordinate-transform emitter (258 ins, ov_SC01_077 split _a, ×134 family).

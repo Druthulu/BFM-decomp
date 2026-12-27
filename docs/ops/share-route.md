@@ -38,15 +38,20 @@ per overlay), conflicts, groups, summary. Terms: the docstring. `h_norm` is no s
 An overlay names its own address for a shared object `engData_<8 hex>` (hex = the address in ov_SC01_000) in `config/symbols.<overlay>.txt` and
 `src/<ov>/<ov>.h`. It is a placeholder: tools read an overlay's address from its symbol file (`lint_symbol_refs.engine_data`), no names.tsv row.
 DIR holds `picks.tsv`, `decls.tsv`, `edits.tsv` and the texts (share_twins docstring).
-1. `share_twins.py --probe`, then `--joint DIR`, until every file is OK. Copy `ledgers/restruct.jsonl`.
+0. `share_twins.py --sweep --out OUT` judges all core families without one body (517 families, 2,042 texts: 31 min). A batch = whole groups of families
+   joined by the objects they use, plus the families of fewer overlays whose objects all get names.
+1. `share_twins.py --propose DIR --sweeps OUT --only ..`, then `--joint DIR`, until every file is OK. Texts by hand: `--probe`. Copy `ledgers/restruct.jsonl`.
+   `--inline --only ..` when a family has `cls_*.h` includes (same commit as the names).
 2. `share_twins.py --map MAP --joint DIR` (or `--core`), `rename_sym.py --bulk MAP --dry-run`, then without `--dry-run` (7 s). A refusal writes nothing.
 3. `scratch_cmp.py --full --renamed MAP -j 16` (2 min): only IDENTICAL and IDENTICAL-RENAMED. Then R22, commit.
 4. `share_twins.py --land DIR --label L` (8 min) on that committed, built tree: every object must equal HEAD's.
-5. "The order of a landing" above from step 4, then `decl_headers.py --check --write-ratchet` and `struct_twins.py --gate --write-ratchet` (both only lower).
+5. `decl_headers.py --check`: delete the lines it names, first. Then `remap --apply > LOG` and `share_twins.py --settle LOG`, each once.
+6. "The order of a landing" above from step 5, then `decl_headers.py --check --write-ratchet` and `struct_twins.py --gate --write-ratchet` (both only lower).
 Traps:
 - Cut a batch by objects, not functions: once an object is renamed, every private copy that uses it reads the same in all overlays, and
   `share_census --check --strict-text` fails until those families land too. 17 objects of 8 pilot functions pulled in 14 more functions.
-- `rename_sym --bulk` refuses a `cls_*.h` body whose includers mean different objects by one `D_` name: leave those objects out of the map, or
-  give the body a slot (`SHARED_SLOT`, as in func_80150A70.h) first.
+- `rename_sym --bulk` refuses a `cls_*.h` body whose includers mean different objects by one `D_` name (2,970 bodies, 148 objects, one core
+  function each: table dispatchers of 3 lines). Cure: `--inline` for those functions; the landing then empties the bodies. 350 bodies also serve
+  functions that are not core: they stay, with their `D_` name.
 - splat refuses a second name for one address: the later family's site has `#define engData_A engData_B` (8017E338 in ov_MAIN_012).
-- After types were deleted, `remap` can carry a range in engine_types.h to the file's end (`:1776-2088`): grep the ledgers for it.
+- After types were deleted, `remap` carries a range that ended on one to the file's end (`:1776-2088`): `--settle` works those out again.

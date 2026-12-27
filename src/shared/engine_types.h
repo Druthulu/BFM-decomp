@@ -183,7 +183,6 @@ struct S734 { s32 unk0; s32 unk4; s32 unk8; s32 unkC; u8 unk10[8]; s32 unk18;
 typedef struct { u8 d[0x60]; } Blk60;
 typedef Unkstruct_8013B83C Blk8_8017B238;
 /* T7.c11: moved up from below so the C13 fold target (next) can name Rec_8016CBC0 */
-typedef Rec_80166690_80166690 Rec_80166690;
 typedef Rec_80166690_80166690 Rec_8016CBC0;
 typedef struct {
     /* 0x0000 */ u8 f0;
@@ -198,11 +197,9 @@ typedef struct {
 typedef Blk_8016CF04_8016CF04 Blk_8016CF04;
 typedef SVECTOR Box;
 typedef DVECTOR DVECTOR2;
-typedef SVECTOR Elem;
 typedef Ent_80164930_80164930 Ent_80164930;
 typedef SVECTOR Foo_80134510;
 typedef SVECTOR Foo_80134510_80134510;
-typedef Src_80016C28 Frame_80166690;
 typedef DVECTOR Hw4;
 typedef M8_801312D0 M8;
 typedef MATRIX MATRIX2;

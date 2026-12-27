@@ -2,9 +2,13 @@
 """share_twins.py — one shared body for a shape-twin family: the copies differ only in the address each overlay has for its data (3.45 T40).
 
     tools/share_twins.py --probe --only 8014D820,80135888 [--texts DIR] [--out DIR] -j 16     # judge every text at every member, edit nothing
+    tools/share_twins.py --sweep [--only ..] --out DIR -j 16                                   # the same for all core families, each text only until it refuses
+    tools/share_twins.py --propose DIR --sweeps OUT[,OUT2] --only ..                            # DIR for --joint from sweeps: texts, prototypes, declarations
     tools/share_twins.py --joint DIR -j 16                                                     # judge DIR's picked texts, declarations and edits together
+    tools/share_twins.py --inline --only ..                                                    # before --map: cls_ includes of these families become copies
     tools/share_twins.py --map FILE (--core | --joint DIR)                                     # the rename map, for rename_sym --bulk
     tools/share_twins.py --land DIR [--dry-run] --label L -j 16                                # one body per family
+    tools/share_twins.py --settle LOG                                                          # after decl_headers.py remap --apply: the cites it lists in LOG
     tools/share_twins.py --selftest
 
 Beside share_body.py: that one is keyed by h_exact, one class = one byte string; a twin family has one h_exact per overlay, so what it needs on top is
@@ -23,7 +27,15 @@ Each member's file is compiled in a private HEAD tree with its copy replaced by 
 and compared with HEAD's object: bytes, relocations, addends. No rename is involved, so a refusal is the text's. DIR/decls.tsv (name, declaration)
 retypes the objects' lines in the dir headers of the private tree first. Texts are ranked by casts + macros + !FAKE + pins + gotos.
 Writes OUT/twins.tsv (family, text, member, verdict, detail), OUT/texts/, OUT/picks.tsv (one text per family that holds everywhere), OUT/summary.txt.
+--sweep: the core families (varying, in every overlay) without one body yet. The texts run cleanest first; one is judged at a site of each variant, then at
+16 more, then at all, and is dropped at the first stage with a refusal; a family stops at the text that holds everywhere (only that is `holds`: every member
+was compiled). Writes OUT/sweep.tsv (one row per family), OUT/refusals.tsv, OUT/texts/, OUT/picks.tsv. Verdict `declarations`: the text compiles to HEAD's
+bytes at its own sites and what refuses elsewhere is the compiler, over a declaration or a type of that file; `no text`: other bytes somewhere.
 Verdict LINKED-ONLY: .text agrees with every relocation resolved, but the member spells one with another symbol + addend. It counts as refused.
+
+--propose DIR: picks.tsv and decls.tsv for the families of --only from finished sweeps. A text whose own prototype a header contradicts gets the prototype
+of its definition; an object of a refused text whose header lines differ between overlays gets the line most of them have. It proposes, --joint judges;
+what it has no rule for (a type, a function of another file) is listed, for DIR/decls.tsv and DIR/edits.tsv by hand.
 
 THE JOINT JUDGE. `--joint DIR`: DIR/picks.tsv (addr, text file), decls.tsv and edits.tsv (file glob, regex, replacement in neutral names) together, each
 file compiled once with all its families: alone, a family meets its neighbours' old copies beside the new declarations (cookbook C0755).
@@ -31,10 +43,16 @@ file compiled once with all its families: alone, a family meets its neighbours' 
 TWO STEPS, TWO COMMITS (3.45 T40.c3; docs/ops/share-route.md, Shape twins): first the names (--map, rename_sym.py --bulk, scratch_cmp.py --renamed,
 rebuild), then the bodies. A wrong map and a wrong text can't hide behind each other, and at the landing every object must equal HEAD's byte for byte.
 
+THE cls_ BODIES. A src/shared/ov/cls_*.h body serves different functions of different overlays that happen to use one address, so its D_ name means
+another object at each: rename_sym --bulk refuses it. --inline writes the body out at the sites of the families that land next (same commit as the
+rename, same line count where the body fits the block); the landing replaces the copies, takes the members out of the cls_ group, and deletes a cls_
+header nobody includes any more. The sites of other functions keep the header and its D_ name.
+
 THE LANDING. `--land DIR`: on the renamed, committed, built tree. The joint judge first, one refusal stops it. Then src/shared/ov/func_<ADDR>.h (DIR's text
 under a one-line banner), an #include at every site, the comment block that names the function above each site out, decls.tsv, edits.tsv, the family's old
 headers and groups out and one h_text group in, types without a user out, scratch_cmp --full (all identical), lever_residue rows of the removed bodies
-out, restruct residue. Copy ledgers/restruct.jsonl before: git does not hold it.
+out, restruct residue. --settle LOG then carries the cites remap could not (LOG = its output), once, before the commit: a line of a removed copy becomes
+the same line of the shared body, a range whose end went with a deleted type keeps its surviving lines, the rest says `at commit <HEAD>`. Copy ledgers/restruct.jsonl before: git does not hold it.
 """
 import argparse
 import collections
@@ -133,6 +151,7 @@ class Fleet:
                 self.fams.setdefault(f[0], []).append(f)
                 slots += sc.twin_slots(f, self.fns)
         self.objs = [{**o["map"], **o["more"]} for o in sc.twin_objects(slots, payload)[0]]
+        self._named, self._lines = (-1, {}), {}
         self.site = collections.defaultdict(list)
         for k, m in enumerate(self.objs):
             for x in m.items():
@@ -155,6 +174,13 @@ class Fleet:
             self.site[x].append(len(self.objs) - 1)
         return self.objs[-1]
 
+    def by_name(self):
+        """{neutral name: object}; made again when an object was added. Of two objects with one name the one more overlays have (the other is a part of it
+        that no slot joined, or name_objects refuses the pair)."""
+        if len(self.objs) != self._named[0]:
+            self._named = (len(self.objs), {object_name(m): m for m in sorted(self.objs, key=len)})
+        return self._named[1]
+
     def family(self, addr):
         fs = [f for f in self.fams.get(addr, [])]
         if not fs:
@@ -173,17 +199,36 @@ class Fleet:
                 out[r[3]] = self.object_at(vec)
         return out
 
+    def lines(self, tu):
+        if tu not in self._lines:
+            self._lines[tu] = (REPO / tu).read_text(errors="surrogateescape").split("\n")
+        return self._lines[tu]
+
     def sites(self, fam):
         """One entry per source site of a family: dict(tu, line, end, own, private, header, members)."""
         out = {}
         for m in fam[4]:
             r = self.forms[m].get(fam[0]) or sys.exit(f"share_twins: {m}: no source form at {fam[0]:08X}")
-            if r["form"] not in ("def", "include"):
+            if r["form"] not in ("def", "include", "param-include"):
                 sys.exit(f"share_twins: {m}: {fam[0]:08X} is a {r['form']}")
-            e = r["end"] if r["form"] == "def" else r["line"]
-            out.setdefault((r["tu"], r["line"]), dict(tu=r["tu"], line=r["line"], end=e, own=r["name"], private=r["form"] == "def",
-                                                      header=r.get("header"), members=[]))["members"].append(m)
+            z, e, par = r["line"], r["end"] if r["form"] == "def" else r["line"], {}
+            if r["form"] == "param-include":
+                z, e, par = param_block(self.lines(r["tu"]), r["line"])
+            out.setdefault((r["tu"], z), dict(tu=r["tu"], line=z, end=e, own=r["name"], private=r["form"] == "def",
+                                              header=r.get("header"), params=par, members=[]))["members"].append(m)
         return list(out.values())
+
+
+def param_block(lines, at):
+    """(first line, last line, {macro: value}) of the `#define SHARED_FN .. / #include / #undef` block around the include in line `at`."""
+    a, z, par = at, at, {}
+    while a > 1 and (m := re.match(r"#define (SHARED_\w+) (.*\S)\s*$", lines[a - 2])):
+        par[m.group(1)], a = m.group(2), a - 1
+    while z < len(lines) and re.match(r"#undef SHARED_\w+\s*$", lines[z]):
+        z += 1
+    if z - at != len(par) or "SHARED_FN" not in par:
+        sys.exit(f"share_twins: line {at}: the #define and #undef lines around `{lines[at - 1]}` do not pair up")
+    return a, z, par
 
 
 # ---------------------------------------------------------------- texts
@@ -195,7 +240,7 @@ def rank(text):
 
 def candidates(fl, fam, sites, extra):
     """[dict(label, body, n, src, sites)] best first: the distinct texts in neutral names."""
-    out = {}
+    out, variant = {}, []
     for s in sites:
         a = s["members"][0]
         if s["private"]:
@@ -204,10 +249,13 @@ def candidates(fl, fam, sites, extra):
             body, src = note + "\n".join(lines[s["line"] - 1:s["end"]]) + "\n", f"{s['tu']}:{s['line']}"
         else:
             body, src = sb.strip_banner((REPO / s["header"]).read_text(errors="surrogateescape")), s["header"]
+            body = re.sub(r"\bSHARED_\w+\b", lambda m: s["params"].get(m.group(0), m.group(0)), body)
         sub = {n: object_name(o) for n, o in fl.bases(fam, a).items()}
         body = PER_OVERLAY_TYPE.sub(r"\1\2", WORD.sub(lambda m: sub.get(m.group(0), m.group(0)), body))
-        c = out.setdefault(sc._norm(sc.mask_text(body), []), dict(body=body, src=src, n=rank(body), sites=0))
+        key = sc._norm(sc.mask_text(body), [])
+        c = out.setdefault(key, dict(body=body, src=src, n=rank(body), sites=0, variant=variant))
         c["sites"] += 1
+        variant.append(key)
     texts = sorted(out.values(), key=lambda c: (c["n"], -c["sites"], c["src"]))
     for k, c in enumerate(texts):
         c["label"] = f"c{k + 1}"
@@ -304,10 +352,10 @@ def apply_edits(fl, edits, root, spell, landing=False):
 
 
 # ---------------------------------------------------------------- the probe
-def probe_setup(fl, tus, extra, jobs):
+def probe_setup(fl, tus, extra, jobs, tag="probe"):
     """share_body.Probe on a private HEAD tree that has extra's decls.tsv and edits.tsv applied; HEAD's own text stays in a second tree."""
     import scratch_cmp as S
-    base, head = RUN / "probe_tree", RUN / "probe_head"
+    base, head = RUN / f"{tag}_tree", RUN / f"{tag}_head"
     for d in (base, head):
         shutil.rmtree(d, ignore_errors=True)
     RUN.mkdir(parents=True, exist_ok=True)
@@ -326,7 +374,7 @@ def probe_setup(fl, tus, extra, jobs):
             cmds.update((objs[o], c) for o, c in got)
     pr = sb.Probe(base, cmds, jobs, REPO / "cache/share/probe", head)
     pr.judge.baseline(tus)
-    by = {object_name(m): m for m in fl.objs}
+    by = fl.by_name()
     spell = lambda a, n: fl.today(a, by[n][a])
     if extra:
         apply_decls(fl, read_decls(extra), base, spell)
@@ -339,7 +387,7 @@ def probe_setup(fl, tus, extra, jobs):
 
 def site_macros(fl, s, names):
     """The #define lines that spell the neutral names with the symbols this site's overlay has today."""
-    a, by = s["members"][0], {object_name(m): m for m in fl.objs}
+    a, by = s["members"][0], fl.by_name()
     miss = [n for n in names if a not in by.get(n, {})]
     if miss:
         return None, miss
@@ -348,7 +396,7 @@ def site_macros(fl, s, names):
 
 def objects_of(fl, work):
     """The objects the texts of these families name, each once, in the order the families are given."""
-    by, seen = {object_name(m): m for m in fl.objs}, {}
+    by, seen = fl.by_name(), {}
     for _f, _s, cands in work:
         for c in cands:
             for n in sorted(set(NAME.findall(c["body"]))):
@@ -484,6 +532,191 @@ def run_probe(fl, addrs, extra, out, jobs):
         shutil.rmtree(d)
 
 
+def text_job(fl, s, c, hdr, names):
+    """(the compile job that puts text c, written as hdr, at site s, None) or (None, why not)."""
+    macros, miss = site_macros(fl, s, names)
+    if miss:
+        return None, f"{s['members'][0]} has no {miss[0]}"
+    ren = [(n, v) for n, v in macros if n != v]
+    new = "\n".join([f"#define {n} {v}" for n, v in ren] + [m2h.include_line(s["tu"], hdr)] + [f"#undef {n}" for n, _v in ren])
+    return dict(tu=s["tu"], line=s["line"], end=s["end"], own=s["own"], names=[s["own"]], new=new, hdr=hdr, probe=hdr, htext=c["body"]), None
+
+
+def core_families(fl):
+    """The addresses of the varying families every overlay has and no single shared header holds yet."""
+    out = []
+    for a in sorted(fl.fams):
+        fam = fl.family(a)
+        rows = [fl.forms[m].get(a) or {} for m in fam[4]]
+        if len(fam[4]) == len(fl.ovs) and not (all("include" in r.get("form", "") for r in rows) and len({r["header"] for r in rows}) == 1):
+            out.append(a)
+    return out
+
+
+def sweep_stages(sites, variant):
+    """The sites of a family in three stages: one per variant (variant: site index -> its own text; at most 8), 16 spread over the rest, all others."""
+    seen, first = set(), []
+    for k, _s in enumerate(sites):
+        if variant[k] not in seen and len(first) < 8:
+            seen.add(variant[k])
+            first.append(k)
+    rest = [k for k in range(len(sites)) if k not in first]
+    step = max(1, len(rest) // 16)
+    second = rest[::step][:16]
+    return [first, second, [k for k in rest if k not in set(second)]]
+
+
+def prototype(text, name):
+    """The extern line of the definition of `name` in a text; None for a K&R head or a parameter it can't read."""
+    m = re.search(rf"^([A-Za-z_][\w \t*]*?)\b{name}\s*\(([^(){{}};]*)\)\s*\{{", sc.mask_text(text), re.M)
+    if not m:
+        return None
+    out = []
+    for q in m.group(2).split(","):
+        x = re.fullmatch(r"\s*((?:\w+\s+)*?\w+)\s*(\**)\s*(\w+)\s*(\[\d*\])?\s*", q)
+        if q.strip() in ("void", "..."):
+            out.append(q.strip())
+        elif x:
+            stars = x.group(2) + ("*" if x.group(4) else "")
+            out.append(x.group(1) + (f" {stars}" if stars else ""))
+        else:
+            return None
+    ret = " ".join(re.sub(r"\s*\*", " *", m.group(1)).split()).replace("* *", "**")
+    return f"extern {ret}{'' if ret.endswith('*') else ' '}{name}({', '.join(out)});"
+
+
+def header_forms(fl, m):
+    """Counter of the lines the dir headers have for object m, spelled with its neutral name; None = no line."""
+    n, out = object_name(m), collections.Counter()
+    for d, ov in sorted({fl.dirs[o]: o for o in m if o not in fl.twin_of}.items()):
+        t = fl.today(ov, m[ov])
+        ln = next((x for x in fl.lines(f"{d}/{os.path.basename(d)}.h") if x.startswith("extern") and re.search(rf"\b{t}\b", x)), None)
+        out[re.sub(rf"\b{t}\b", n, re.sub(r"\s*(//.*|/\*.*?\*/)\s*$", "", ln)).strip() if ln else None] += 1
+    return out
+
+
+def run_propose(fl, d, sweeps, addrs):
+    """--propose (docstring, THE PROBE). -> the number of families it has no rule for"""
+    rows, no = {}, collections.defaultdict(list)
+    for o in sweeps:
+        table = lambda f: [dict(zip(h, ln.split("\t"))) for h, *ls in [[x.split("\t") if k == 0 else x for k, x in enumerate((o / f).read_text(errors="surrogateescape").splitlines())]] for ln in ls]
+        for x in table("sweep.tsv"):
+            if x["verdict"] != "not judged":
+                rows[int(x["family"], 16)] = dict(x, file=(o / "texts").resolve() / f"{x['family']}__{x['text']}.c", dir=o)
+        for x in table("refusals.tsv"):
+            no[o, int(x["family"], 16), x["text"]].append(x)
+    picks, decls, hand = [], {}, []
+    for a in addrs:
+        x = rows.get(a) or sys.exit(f"share_twins: {a:08X} is in no sweep")
+        body = x["file"].read_text(errors="surrogateescape")
+        picks.append(f"{a:08X}\t{x['file']}\n")
+        ref = no[x["dir"], a, x["text"]] if x["verdict"] != "holds" else []
+        own = fl.sites(fl.family(a))[0]["own"]
+        todo = [q for q in ref if not (q["symbol"] == own and "conflicting types" in q["detail"])]
+        if len(todo) < len(ref):
+            p = prototype(body, own)
+            if p:
+                decls[own] = p
+            else:
+                todo = ref
+        found = 0
+        for n in sorted(set(NAME.findall(sc.mask_text(body)))) if todo else []:
+            forms = header_forms(fl, fl.by_name()[n])
+            best = next((f for f, _k in forms.most_common() if f), None)
+            if best and len(forms) > 1:
+                decls[n], found = best, found + 1
+        if todo and not found:
+            hand.append((a, x["verdict"], todo[0]["detail"]))
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "picks.tsv").write_text("".join(picks))
+    (d / "decls.tsv").write_text("".join(f"{n}\t{p}\n" for n, p in sorted(decls.items())))
+    log(f"share_twins: {len(picks)} families, {len(decls)} declarations proposed in {d}; {len(hand)} families without a rule")
+    for a, v, w in hand:
+        log(f"  {a:08X} {v}: {w[:220]}")
+    return len(hand)
+
+
+def run_sweep(fl, addrs, out, jobs):
+    """--sweep (docstring, THE PROBE)."""
+    if subprocess.run(["git", "status", "--porcelain", "--", "src", "include"], cwd=REPO, capture_output=True, text=True, check=True).stdout:
+        sys.exit("share_twins: --sweep judges against HEAD; commit or restore src/ and include/ first")
+    fams, rows = [], []
+    for a in addrs:
+        try:
+            fam = fl.family(a)
+            sites = fl.sites(fam)
+            fams.append(dict(addr=a, sites=sites, cands=candidates(fl, fam, sites, None), k=0, stage=0, tried=[], done=None))
+        except SystemExit as e:
+            rows.append((f"{a:08X}", "not judged", "", "", "", "", "", "", str(e)))
+    log(f"share_twins: {len(fams)} families, {sum(len(f['sites']) for f in fams)} sites, {sum(len(f['cands']) for f in fams)} texts; {len(rows)} families not judged")
+    pr, base, head = probe_setup(fl, {s["tu"] for f in fams for s in f["sites"]}, None, jobs, "sweep")
+    (out / "texts").mkdir(parents=True, exist_ok=True)
+    for f in fams:
+        f["stages"] = sweep_stages(f["sites"], f["cands"][0]["variant"])
+        for c in f["cands"]:
+            c["hdr"] = f"src/shared/ov/func_{f['addr']:08X}__{c['label']}.h"
+            c["names"] = sorted(set(NAME.findall(sc.mask_text(c["body"]))))
+            c["got"] = {}
+            (base / c["hdr"]).write_text(c["body"], errors="surrogateescape")
+            (out / "texts" / f"{f['addr']:08X}__{c['label']}.c").write_text(c["body"], errors="surrogateescape")
+    refusals = []
+
+    def judge(work):
+        """work = [(family, text, site indexes)]: the verdicts into text['got']."""
+        todo = [(f, c, k, *text_job(fl, f["sites"][k], c, c["hdr"], c["names"])) for f, c, ks in work for k in ks if k not in c["got"]]
+        got = iter(pr.run([j for *_x, j, _w in todo if j], "compiles"))
+        for f, c, k, j, why in todo:
+            r = next(got) if j else dict(v="NO-OBJECT", detail=why, what="", sym="")
+            if r["v"] == "DIFF" and "relocation names" in r["detail"] and linked_only(fl, pr, f["sites"][k], j):
+                r["v"] = "LINKED-ONLY"
+            c["got"][k] = (r["v"], r.get("sym", ""))
+            if r["v"] != "OK":
+                refusals.append((f"{f['addr']:08X}", c["label"], f["sites"][k]["members"][0], f["sites"][k]["tu"], r["v"], r.get("sym", ""),
+                                 " ".join((r["detail"] + " | " + r["what"]).split())))
+
+    while True:
+        live = [f for f in fams if f["done"] is None]
+        log(f"PROGRESS: families {len(fams) - len(live)}/{len(fams)}")
+        if not live:
+            break
+        judge([(f, f["cands"][f["k"]], f["stages"][f["stage"]]) for f in live])
+        for f in live:
+            c = f["cands"][f["k"]]
+            if any(v != "OK" for v, _s in c["got"].values()):
+                f["k"], f["stage"] = f["k"] + 1, 0
+                if f["k"] == len(f["cands"]):
+                    f["done"] = "no"
+            elif f["stage"] == 2:
+                f["done"] = "holds"
+            else:
+                f["stage"] += 1
+    # no text holds: the text whose refusals are the compiler's alone, else the one with the fewest, judged at every site
+    left = [f for f in fams if f["done"] == "no"]
+    bad = lambda c: [x for x in c["got"].values() if x[0] != "OK"]
+    for f in left:
+        f["best"] = min(f["cands"], key=lambda c: (any(v not in ("COMPILE", "LIE") for v, _s in bad(c)), len(bad(c)) / len(c["got"]), c["n"]))
+    judge([(f, f["best"], range(len(f["sites"]))) for f in left])
+    picks = []
+    for f in fams:
+        c = f["best"] if f["done"] == "no" else f["cands"][f["k"]]
+        no = bad(c)
+        kind = "holds" if not no else "declarations" if all(v in ("COMPILE", "LIE") for v, _s in no) else "no text"
+        syms = collections.Counter(s or "?" for _v, s in no)
+        first = next((r for r in refusals if r[0] == f"{f['addr']:08X}" and r[1] == c["label"]), ("",) * 7)
+        lines = sum(s["end"] - s["line"] + 1 for s in f["sites"] if s["private"])
+        rows.append((f"{f['addr']:08X}", kind, len(f["sites"]), lines, len(f["cands"]), c["label"], c["n"], len(no),
+                     " ".join(f"{s}*{n}" for s, n in syms.most_common()) + ("" if not no else f" || {dict(collections.Counter(v for v, _s in no))} {first[2]}: {first[6]}")))
+        if kind == "holds":
+            picks.append(f"{f['addr']:08X}\t{(out / 'texts').resolve()}/{f['addr']:08X}__{c['label']}.c\n")
+    (out / "sweep.tsv").write_text("family\tverdict\tsites\tprivate_lines\ttexts\ttext\trank\trefused\tdetail\n" + "".join("\t".join(map(str, r)) + "\n" for r in sorted(rows)), errors="surrogateescape")
+    (out / "refusals.tsv").write_text("family\ttext\tmember\tfile\tverdict\tsymbol\tdetail\n" + "".join("\t".join(r) + "\n" for r in sorted(refusals)), errors="surrogateescape")
+    (out / "picks.tsv").write_text("".join(sorted(picks)))
+    for v, n in sorted(collections.Counter(r[1] for r in rows).items()):
+        log(f"  {v}: {n} families, {sum(r[2] or 0 for r in rows if r[1] == v)} sites, {sum(r[3] or 0 for r in rows if r[1] == v)} lines")
+    for d in (base, head):
+        shutil.rmtree(d)
+
+
 # ---------------------------------------------------------------- the landing
 def note_block(lines, masked, line, names):
     """(first, last) 0-based lines of the comment block that names the function, in the gap between the code before a site and the site: how the
@@ -542,6 +775,67 @@ def drop_rows(keys):
     return out
 
 
+def inlined(body, params, room):
+    """A parameterised body written out for one site, padded with blank lines to `room` lines."""
+    out = re.sub(r"\bSHARED_\w+\b", lambda m: params.get(m.group(0), m.group(0)), sb.strip_banner(body)).strip("\n").split("\n")
+    return out + [""] * (room - len(out))
+
+
+def run_inline(fl, addrs):
+    """--inline (docstring, THE cls_ BODIES): src/ only; build and judge as after --bulk."""
+    if subprocess.run(["git", "status", "--porcelain", "--", "src", "include"], cwd=REPO, capture_output=True, text=True, check=True).stdout:
+        sys.exit("share_twins: --inline starts from a committed src/ and include/")
+    edits, longer = collections.defaultdict(list), 0
+    for a in addrs:
+        for s in fl.sites(fl.family(a)):
+            if s["params"]:
+                room = s["end"] - s["line"] + 1
+                new = inlined((REPO / s["header"]).read_text(errors="surrogateescape"), s["params"], room)
+                longer += len(new) > room
+                edits[s["tu"]].append((s["line"], s["end"], new))
+    for f, eds in edits.items():
+        lines = list(fl.lines(f))
+        for a, z, new in sorted(eds, reverse=True):
+            lines[a - 1:z] = new
+        (REPO / f).write_text("\n".join(lines), errors="surrogateescape")
+    log(f"share_twins: {sum(map(len, edits.values()))} includes written out in {len(edits)} files; {longer} longer than their block" + (": run decl_headers.py remap --apply" if longer else ""))
+
+
+def split_groups(groups, fams):
+    """What a landing does to the old registry groups. A cls_ header serves other functions too, so its group only loses the landed members.
+    fams = [(address, members, {old header})]. -> ([[ids that go] per family], {id: {(binary, vram)} that leave a group which stays}); each id once."""
+    out, partial, taken = [], {}, set()
+    landed = {(m, a) for a, mem, _old in fams for m in mem}
+    for a, _mem, old in fams:
+        gone = []
+        for g in groups:
+            if g.get("source") not in old or g["id"] in taken:
+                continue
+            taken.add(g["id"])
+            mem = g.get("members") or []             # none: the short form, one address over a list of binaries
+            mine = [(m["binary"], m["vram"]) for m in mem if isinstance(m, dict) and "vram" in m]
+            go = {x for x in mine if x in landed}
+            if len(mine) != len(mem) or go == set(mine):
+                gone.append(g["id"])                 # short members (binaries alone): a header with one function of its own
+            else:
+                partial[g["id"]] = go
+        out.append(gone)
+    return out, partial
+
+
+def strip_members(text, partial):
+    """The registry's text without the members partial names."""
+    out, go = [], set()
+    for ln in text.splitlines(keepends=True):
+        m = re.match(r"^  - id:\s*(\S+)\s*$", ln)
+        if m:
+            go = partial.get(m.group(1), set())
+        x = re.match(r"\s+- \{ binary: (\w+), vram: (0x[0-9A-Fa-f]+)", ln)
+        if not (x and (x.group(1), int(x.group(2), 16)) in go):
+            out.append(ln)
+    return "".join(out)
+
+
 def run_land(fl, d, out, jobs, label, dry):
     """--land DIR (docstring, THE LANDING). -> True when everything holds"""
     import types
@@ -555,6 +849,21 @@ def run_land(fl, d, out, jobs, label, dry):
         log("share_twins: nothing written: a file refuses the texts")
         return False
     log(f"share_twins: {len(picks)} families, {sum(len(x['sites']) for x in fams)} sites in {len(edits)} files; {notes} comment lines about the matching go")
+    # the registry, worked out before the first write: the family's old groups out, one h_text group in
+    groups, cross, new_groups = yaml.safe_load((REPO / "config/dedup.us.yaml").read_text())["groups"], {}, []
+    for x in fams:                                   # --inline took the include away, the registry still has the member
+        x["old"] |= {g["source"] for g in groups if any(m.get("vram") == x["addr"] and m.get("binary") in x["fam"][4] for m in g.get("members") or [] if isinstance(m, dict))}
+    gone_ids, partial = split_groups(groups, [(x["addr"], x["fam"][4], x["old"] | {x["hdr"]}) for x in fams])
+    taken = set()
+    for x, own_groups in zip(fams, gone_ids):
+        cross[x["hdr"]] = dict(gid=f"T_func_{x['addr']:08X}", old_groups=own_groups, old_headers=sorted(x["old"] - {x["hdr"]} - taken))
+        taken |= x["old"]
+        rec = next(r for r in sc.scan_text(headers[x["hdr"]], x["hdr"], shared_defs=None) if r["form"] == "def" and r["name"] == x["own"])
+        new_groups.append((cross[x["hdr"]]["gid"], rec["text_hash"], x["hdr"], x["own"],
+                           [(m, x["addr"], x["own"], fl.fns[m][x["addr"]][1]) for m in sorted(x["fam"][4])]))
+    clash = [g["id"] for g in groups if g["id"] in {n[0] for n in new_groups} - {i for ids in gone_ids for i in ids}]
+    if clash:
+        sys.exit(f"share_twins: the registry has {clash} already")
     if dry:
         return True
     for f, eds in edits.items():
@@ -564,21 +873,14 @@ def run_land(fl, d, out, jobs, label, dry):
         (REPO / f).write_text("\n".join(lines), errors="surrogateescape")
     for f, text in headers.items():
         (REPO / f).write_text(text, errors="surrogateescape")
-    by = {object_name(m): m for m in fl.objs}
+    by = fl.by_name()
     spell = lambda a, n: fl.today(a, by[n][a])
     apply_decls(fl, read_decls(d), REPO, spell)
     apply_edits(fl, read_edits(d), REPO, spell, landing=True)
-    # the registry: the family's old groups out, one h_text group in
-    groups, cross, new_groups = yaml.safe_load((REPO / "config/dedup.us.yaml").read_text())["groups"], {}, []
-    for x in fams:
-        own_groups = [g["id"] for g in groups if g.get("source") in x["old"] | {x["hdr"]}]
-        cross[x["hdr"]] = dict(gid=f"T_func_{x['addr']:08X}", old_groups=own_groups, old_headers=sorted(x["old"] - {x["hdr"]}))
-        rec = next(r for r in sc.scan_text(headers[x["hdr"]], x["hdr"], shared_defs=None) if r["form"] == "def" and r["name"] == x["own"])
-        new_groups.append((cross[x["hdr"]]["gid"], rec["text_hash"], x["hdr"], x["own"],
-                           [(m, x["addr"], x["own"], fl.fns[m][x["addr"]][1]) for m in sorted(x["fam"][4])]))
-    clash = [g["id"] for g in groups if g["id"] in {n[0] for n in new_groups}]
-    if clash:
-        sys.exit(f"share_twins: the registry has {clash} already")
+    if partial:
+        p = REPO / "config/dedup.us.yaml"
+        p.write_text(strip_members(p.read_text(), partial))
+        log(f"share_twins: {sum(map(len, partial.values()))} members leave {len(partial)} registry groups that other functions keep")
     sb.registry_merge(types.SimpleNamespace(cross=cross), set(cross), label)
     sb.registry_append_text(new_groups)
     # types only the removed copies used
@@ -625,6 +927,127 @@ def write_map(fl, objs, path):
     return ren, alias, refused
 
 
+def head_text(rel):
+    r = subprocess.run(["git", "show", f"HEAD:{rel}"], cwd=REPO, capture_output=True, text=True, errors="surrogateescape")
+    return r.stdout.split("\n") if r.returncode == 0 else None
+
+
+def line_map(old, new):
+    """[(line of new, exact)] per line of old, 1-based: a changed line gets the line at its place in the changed stretch, (None, False) when nothing stands there."""
+    import difflib
+    key = lambda ls: [re.sub(r"\b(?:D|engData)_[0-9A-F]{8}\b", "#", " ".join(x.split())) for x in ls]
+    out = [(None, False)] * (len(old) + 1)
+    for tag, a, b, c, d in difflib.SequenceMatcher(None, key(old), key(new), autojunk=False).get_opcodes():
+        for k in range(a, b):
+            if d > c:
+                out[k + 1] = (c + min(k - a, d - c - 1) + 1, tag == "equal")
+    return out
+
+
+def carry(spec, m):
+    """A cite's lines (`12`, `12-40`, `981,1003-1006`) through a line map; None when a part has no line left. Without a line at an end, a range
+    keeps the lines inside it."""
+    out = []
+    for part in spec.split(","):
+        a, _, b = part.partition("-")
+        got = [m[k][0] for k in range(int(a), int(b or a) + 1) if k < len(m) and m[k][0]]
+        if not got:
+            return None
+        out.append(f"{min(got)}-{max(got)}" if b and max(got) > min(got) else str(min(got)))
+    return ",".join(out)
+
+
+def deletions(old, new):
+    """The line map of a file that only lost lines (a type header after a landing), None when it did more."""
+    out, j = [(None, False)], 0
+    for ln in old:
+        if j < len(new) and new[j] == ln:
+            j += 1
+            out.append((j, True))
+        else:
+            out.append((None, False))
+    return out if j == len(new) else None
+
+
+def run_settle(path):
+    """--settle LOG (docstring, THE LANDING). -> the number of cites it could not place"""
+    at = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=REPO, capture_output=True, text=True).stdout.strip()
+    maps, texts, todo, done = {}, {}, [], collections.Counter()
+
+    def target(rel, line):
+        """(file, line map) that carries this line of HEAD's file: the file itself, or the shared body of the function that stood there."""
+        old = texts.setdefault(rel, head_text(rel))
+        if old is None:
+            return None
+        now = (REPO / rel).read_text(errors="surrogateescape").split("\n") if (REPO / rel).is_file() else None
+        if (rel, 0) not in maps:
+            maps[rel, 0] = deletions(old, now) if now else None
+            masked = sc.mask_text("\n".join(old))
+            maps[rel, 1] = [(masked.count("\n", 0, a) + 1, masked.count("\n", 0, c) + 1, nm) for a, _e, nm, _o, c in sc.def_spans(masked)]
+        if maps[rel, 0]:
+            return rel, maps[rel, 0]
+        fn = next(((a, z, nm) for a, z, nm in maps[rel, 1] if a <= line <= z), None)
+        hdr = None
+        for h in new_headers if fn else ():
+            if re.search(rf"^[A-Za-z_][^;\n]*\b{fn[2]}\s*\(", new_headers[h], re.M):
+                hdr = h
+        if not hdr:
+            return None
+        if (rel, fn) not in maps:
+            body = line_map(old[fn[0] - 1:fn[1]], new_headers[hdr].split("\n"))
+            maps[rel, fn] = [(None, False)] * (fn[0] - 1) + body
+        return hdr, maps[rel, fn]
+    new = subprocess.run(["git", "status", "--porcelain", "-uall", "--", "src/shared/ov"], cwd=REPO, capture_output=True, text=True, check=True).stdout
+    new_headers = {ln[3:]: (REPO / ln[3:]).read_text(errors="surrogateescape") for ln in new.splitlines() if re.search(r"/func_[0-9A-F]{8}\.h$", ln) and "D" not in ln[:2]}
+    files = {}
+    for ln in pathlib.Path(path).read_text(errors="surrogateescape").splitlines():
+        m = re.match(r"\s*not carried: (config/\S+?):(\d+) \| .*? \| (\S+?)(:| lines? )([\d,-]+) \| ", ln)
+        if not m:
+            if "not carried: config/" in ln:
+                todo.append(ln.strip())
+            continue
+        f, row, rel, sep, spec = m.group(1), int(m.group(2)) - 1, m.group(3), m.group(4), m.group(5)
+        rows = files.setdefault(f, (REPO / f).read_text(errors="surrogateescape").split("\n"))
+        cite = re.compile(re.escape(rel + sep + spec) + r"(?![\d-])")
+        if not cite.search(rows[row]):
+            continue                                 # the same cite twice in one row: settled with the first
+        got = target(rel, int(re.match(r"\d+", spec).group(0)))
+        lines = got and carry(spec, got[1])
+        to = f"{got[0]}{sep}{lines}" if lines else f"{rel} at commit {at} lines {spec}"
+        done["shared body" if lines and got[0] != rel else "surviving lines" if lines else "at commit"] += 1
+        rows[row] = cite.sub(lambda _m: to, rows[row])
+    # remap sends a range whose end was deleted to the file's end: every range of a type header is worked out again from HEAD's row
+    for f in sorted({p for p in os.listdir(REPO / "config") if p.endswith(".tsv")}):
+        f = f"config/{f}"
+        old = texts.setdefault(f, head_text(f))
+        rows = files.get(f) or (REPO / f).read_text(errors="surrogateescape").split("\n")
+        if old is None or len(old) != len(rows):
+            continue
+        for k, (a, b) in enumerate(zip(old, rows)):
+            if a == b:
+                continue
+            for rel in ("src/shared/engine_types.h", "include/struct_types.h"):
+                rx = re.compile(re.escape(rel) + r":(\d+-\d+)\b")
+                was, now = rx.findall(a), rx.findall(b)
+                if len(was) != len(now) or target(rel, 1) is None:
+                    continue
+                it = iter(was)
+
+                def right(m, it=it, rel=rel):
+                    want = carry(next(it), maps[rel, 0]) or m.group(1)
+                    done["range ends"] += want != m.group(1)
+                    return f"{rel}:{want}"
+                b = rx.sub(right, b)
+            rows[k] = b
+        files[f] = rows
+    for f, rows in files.items():
+        (REPO / f).write_text("\n".join(rows), errors="surrogateescape")
+    log(f"share_twins: cites settled: {dict(done)}; {len(todo)} not read")
+    for x in todo:
+        log(f"  {x[:240]}")
+    return len(todo)
+
+
 def selftest():
     """Planted maps and one real object with a changed addend and a wrong slot map; each must be refused."""
     bad = []
@@ -653,6 +1076,27 @@ def selftest():
     left = []
     if list(name_objects([A, dict(A, ov_X=1)], {}, {}, left)) != ["engData_80180000"] or len(left) != 1:
         bad.append("a refused object is left out and listed")
+    site = ["", "#define SHARED_FN f", "#define SHARED_SLOT D_80190000", '#include "x.h"', "#undef SHARED_SLOT", "#undef SHARED_FN", ""]
+    if param_block(site, 4) != (2, 6, {"SHARED_FN": "f", "SHARED_SLOT": "D_80190000"}):
+        bad.append("the block of a parameterised include")
+    if prototype("s16 * f(u8 a, Foo *b, int c[4], unsigned int d)\n{\n}\n", "f") != "extern s16 *f(u8, Foo *, int *, unsigned int);" or prototype("int f(a)\nint a;\n{\n}\n", "f"):
+        bad.append("a definition's prototype")
+    if inlined("/* banner */\nint SHARED_FN(void) {\n    return SHARED_SLOT;\n}\n", {"SHARED_FN": "f", "SHARED_SLOT": "D_1"}, 5) != ["int f(void) {", "    return D_1;", "}", "", ""]:
+        bad.append("a parameterised body written out")
+    m = line_map(["a", "x = D_80180000;", "b", "c"], ["n", "a", "x = engData_80180004;", "c"])
+    if carry("1-4", m) != "2-4" or carry("2,4", m) != "3,4" or carry("3", m) or carry("1-3", deletions(["a", "b", "c", "d"], ["a", "b", "d"])) != "1-2" or deletions(["a"], ["b"]):
+        bad.append("a cite's lines")
+    st = sweep_stages([None] * 40, ["a"] * 39 + ["b"])
+    if st[0] != [0, 39] or len(st[1]) != 16 or sorted(sum(st, [])) != list(range(40)):
+        bad.append("the sweep's stages hold every site once")
+    row = lambda b, v: f"      - {{ binary: {b}, vram: 0x{v:08X}, name: f }}\n"
+    text = "groups:\n  - id: X_1\n    source: c.h\n    members:\n" + row("ov_A", 1) + row("ov_B", 2) + "  - id: X_2\n    source: d.h\n    members:\n" + row("ov_A", 1)
+    mem = lambda *x: [dict(binary=b, vram=v) for b, v in x]
+    went, part = split_groups([dict(id="X_1", source="c.h", members=mem(("ov_A", 1), ("ov_B", 2))), dict(id="X_2", source="d.h", members=mem(("ov_A", 1))),
+                               dict(id="X_3", source="d.h", binaries=["ov_A"])],
+                              [(1, ["ov_A", "ov_B"], {"c.h", "d.h"})])
+    if went != [["X_2", "X_3"]] or part != {"X_1": {("ov_A", 1)}} or strip_members(text, part) != text.replace(row("ov_A", 1), "", 1):
+        bad.append("a cls_ group keeps the members of other functions")
     obj = (REPO / "build/src/ov_SC01_000/ov_SC01_000.o").read_bytes()
     rel = next((o, n) for o, t, n in sb.elf_parts(obj)[2][".text"] if t == 6 and n.startswith("D_801"))
     at = obj.index(sb.elf_parts(obj)[0][".text"]) + rel[0]
@@ -662,15 +1106,20 @@ def selftest():
         bad.append("a changed addend")
     if resolved(obj, lambda x: addr(x) + 4 if x == rel[1] else addr(x)) == resolved(obj, addr):
         bad.append("a wrong slot map")
-    print("share_twins --selftest: " + (f"FAILED: {bad}" if bad else "10 planted cases OK"))
+    print("share_twins --selftest: " + (f"FAILED: {bad}" if bad else "16 planted cases OK"))
     return 1 if bad else 0
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--probe", action="store_true", help="judge every text of the families at every member; edit nothing")
+    ap.add_argument("--sweep", action="store_true", help="the core families without one body (or --only): each text until it refuses; edit nothing")
+    ap.add_argument("--propose", default="", metavar="DIR", help="write DIR/picks.tsv and decls.tsv for --only from --sweeps; --joint judges them")
+    ap.add_argument("--sweeps", default="", metavar="DIR[,DIR]", help="--propose: output directories of --sweep; the later one wins")
     ap.add_argument("--joint", default="", metavar="DIR", help="judge DIR/picks.tsv, decls.tsv and edits.tsv together, each file once; edit nothing")
     ap.add_argument("--land", default="", metavar="DIR", help="land DIR (as for --joint) after its objects are renamed, built and committed")
+    ap.add_argument("--inline", action="store_true", help="write the parameterised (cls_) includes of --only out as copies, before --map and rename_sym.py --bulk")
+    ap.add_argument("--settle", default="", metavar="LOG", help="carry the cites `decl_headers.py remap --apply` lists in LOG; once, before the commit")
     ap.add_argument("--dry-run", action="store_true", help="--land: judge and count, write nothing")
     ap.add_argument("--label", default="twins", help="--land: the label in the restruct ledger and the logs")
     ap.add_argument("--map", default="", metavar="FILE", help="write the rename map of --joint/--land's objects, or with --core of every object all overlays have; edit nothing")
@@ -689,6 +1138,18 @@ def main():
         log(f"share_twins: census {time.time() - t0:.0f} s")
         run_probe(fl, [int(x, 16) for x in a.only.split(",") if x], pathlib.Path(a.texts) if a.texts else None, pathlib.Path(a.out or RUN / "out"), a.jobs)
         log(f"share_twins: probe done; {time.time() - t0:.0f} s")
+    if a.sweep:
+        fl = Fleet(a.jobs)
+        log(f"share_twins: census {time.time() - t0:.0f} s")
+        run_sweep(fl, [int(x, 16) for x in a.only.split(",") if x] or core_families(fl), pathlib.Path(a.out or RUN / "out"), a.jobs)
+        log(f"share_twins: sweep done; {time.time() - t0:.0f} s")
+    if a.propose:
+        fl = Fleet(a.jobs)
+        run_propose(fl, pathlib.Path(a.propose), [pathlib.Path(x) for x in a.sweeps.split(",") if x], [int(x, 16) for x in a.only.split(",") if x])
+    if a.inline:
+        run_inline(Fleet(a.jobs), [int(x, 16) for x in a.only.split(",") if x])
+    if a.settle:
+        sys.exit(1 if run_settle(a.settle) else 0)
     if a.map:
         fl = Fleet(a.jobs)
         objs = [m for m in fl.objs if len(m) == len(fl.ovs)] if a.core else picked_objects(fl, pathlib.Path(a.joint)) if a.joint else sys.exit("share_twins: --map needs --core or --joint DIR")

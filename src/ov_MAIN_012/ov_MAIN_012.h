@@ -899,7 +899,7 @@ extern s32 func_801347A0(s32, S0_801347A0 *, SVECTOR *, s32 *);
 extern int func_80134A74(int, s16, s16, int);
 extern s32 func_80134C20(s16, S0_801347A0 *, SVECTOR *, s32 *);
 extern s32 func_80135004(s32, SVECTOR *, SVECTOR *);
-extern s32 func_80135260(s32, s32, s32, s32);
+extern s32 func_80135260(s32, s32, s16 *, s16 *);
 extern s16 func_80135480(Unkstruct_8001C9D0 *, s32, s16 *, SVECTOR *);
 extern s32 func_80135888(s32, s32, s32, s32);
 extern s32 func_80135A4C(s32, s32, Vec3s *, Vec3s *);

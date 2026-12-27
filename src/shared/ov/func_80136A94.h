@@ -1,11 +1,12 @@
-/* func_80136A94 — shared body (overlay slot 0x80128158, h_exact b58271ec). ONE source: instantiated by #include at each
- * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
+/* func_80136A94: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3) {
-    extern SVECTOR *engData_8017F1A0; extern SVECTOR guess_g_BoxHitCenterX; extern void ApplyMatrixSV(void *m, void *v0, void *v1);
-    extern u16 guess_g_BoxHitCenterY; // Names ledger: config/names.tsv guess_g_BoxHitCenterY
-    extern s16 guess_g_BoxHitCenterZ; // Names ledger: config/names.tsv guess_g_BoxHitCenterZ
-    extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
-    extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
+    extern SVECTOR *engData_8017F1A0;
+    extern SVECTOR guess_g_BoxHitCenterX;
+    extern void ApplyMatrixSV(void *m, void *v0, void *v1);
+    extern u16 guess_g_BoxHitCenterY;
+    extern s16 guess_g_BoxHitCenterZ;
+    extern s16 guess_g_BoxHitNormalY;
+    extern s16 guess_g_BoxHitNormalZ;
 
     s32 out[4];
     SVECTOR *pb4;

@@ -1,8 +1,6 @@
-/* func_80134A74 — shared body (overlay slot 0x80128158, h_exact 38c10a1a). ONE source: instantiated by #include at each
- * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
+/* func_80134A74: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 int func_80134A74(int param_1, s16 param_2, s16 param_3, int param_4)
 {
-
     Map_80133AB0 *map = (Map_80133AB0 *)param_4;
     u32 X, Y;
     u16 Xc, Yc;
@@ -46,7 +44,7 @@ int func_80134A74(int param_1, s16 param_2, s16 param_3, int param_4)
             s0 = (S0_801347A0 *)(p1C + (raw & 0x7fff) * 22);
             lst--;
         }
-        if (func_80134C20((s16)(harg | param_1), s0, (s32)p10, p0C) != 0) {
+        if (func_80134C20((s16)(harg | param_1), s0, p10, p0C) != 0) {
             engData_801A4458 = s0->f0.u;
             return 1;
         }

@@ -1,9 +1,8 @@
-/* func_801347A0 — shared body (overlay slot 0x80128158, h_exact c71b12a0). ONE source: instantiated by #include at each
- * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
+/* func_801347A0: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 s32 func_801347A0(s32 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 *arg3) {
-    extern SVECTOR * engData_8017F19C;
-    extern SVECTOR * engData_8017F198;
-
+    extern SVECTOR *engData_8017F198;
+    extern SVECTOR *engData_8017F19C;
+    extern SVECTOR *engData_8017F1A0;
     SVECTOR *pElem;
     s32 val;
     s32 iv;

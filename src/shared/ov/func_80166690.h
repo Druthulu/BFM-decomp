@@ -1,22 +1,13 @@
-/* func_80166690 — shared body (overlay slot 0x80128158, h_exact 8e3d7914). ONE source: instantiated by #include at each
- * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-// @class: count
-// @crack: MATCH. Every accumulator here is a short, not an int: sVar7/sVar8/sVar9/sVar3 are
-// `short`, the colour temp `t` is `u8` (the field width) and `w` is `int`. The four `short`s are
-// what emit the target's `move s2,v0` / `move s0,v0` / `move s3,v1` copies — `short v = <int expr>`
-// is an SI->HI truncation whose SImode source is still live in the following `sll/sra` test, so
-// local-alloc refuses the tie (local-alloc.c:1855) and the copy survives. Writing them as `int`
-// (or as `unsigned int` with a hand temp) loses those four copies. `t` must be `u8` and not
-// `short`: at `short` it shares uVar7's cse quantity (cse.c:1029) and canon_reg forwards $s0 into
-// the first `sb`; at `u8` the mode gate keeps it separate and the `sb` reads the copy. No levers.
+/* func_80166690: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 s32 func_80166690(s32 param_1, s32 param_2)
 {
+    extern Blk20 D_800AE620;
 
     Src_80016C28 c;
     Blk20 blk;
-    TrailEntry *sub;
-    TrailEntry *pv;
-    Trail *rec;
+    Rec_80166690_80166690 *sub;
+    Rec_80166690_80166690 *pv;
+    u8 *rec;
     int i6;
     int lt2;
     int p2;
@@ -31,26 +22,26 @@ s32 func_80166690(s32 param_1, s32 param_2)
     c.flags.s = 0x50000000;
     rec = &engData_801A4740[i6];
     sVar10 = 0;
-    if (rec->flag == 0) {
+    if (rec[0] == 0) {
         return 0;
     }
-    sub = rec->e;
-    sVar9 = rec->idx;
-    sVar8 = rec->timer;
+    sub = (Rec_80166690_80166690 *)(rec + 4);
+    sVar9 = rec[1];
+    sVar8 = rec[3];
     sVar7 = sVar8 >> 1;
-    sVar3 = rec->count;
+    sVar3 = rec[2];
     sVar3 = sVar3 - 1;
     if (sVar3 != -1) {
         lt2 = i6 < 2;
         p2 = (short)param_2;
         do {
             pv = &sub[sVar9];
-            c.unk0.v1.unk0.v0.v0.vx = pv->unk0.v2.h[0];
-            c.unk0.v1.unk0.v0.v0.vy = pv->unk0.v2.h[1];
-            c.unk0.v1.unk0.v0.v0.vz = pv->unk0.v2.h[2];
-            c.unk0.v1.unk0.v0.v1.vx = pv->unk0.v2.h[3];
-            c.unk0.v1.unk0.v0.v1.vy = pv->unk0.v2.h[4];
-            c.unk0.v1.unk0.v0.v1.vz = pv->unk0.v2.h[5];
+            c.unk0.v1.unk0.v0.v0.vx = pv->h[0];
+            c.unk0.v1.unk0.v0.v0.vy = pv->h[1];
+            c.unk0.v1.unk0.v0.v0.vz = pv->h[2];
+            c.unk0.v1.unk0.v0.v1.vx = pv->h[3];
+            c.unk0.v1.unk0.v0.v1.vy = pv->h[4];
+            c.unk0.v1.unk0.v0.v1.vz = pv->h[5];
             sVar10 = sVar10 + 1;
 
             if (lt2) {
@@ -77,14 +68,14 @@ s32 func_80166690(s32 param_1, s32 param_2)
                 sVar9 = 0xF;
             }
             pv = &sub[sVar9];
-            c.unk0.v1.unk0.v0.v2.vx = pv->unk0.v2.h[0];
-            c.unk0.v1.unk0.v0.v2.vy = pv->unk0.v2.h[1];
-            c.unk0.v1.unk0.v0.v2.vz = pv->unk0.v2.h[2];
-            c.unk0.v1.unk0.v0.v3.vx = pv->unk0.v2.h[3];
-            c.unk0.v1.unk0.v0.v3.vy = pv->unk0.v2.h[4];
+            c.unk0.v1.unk0.v0.v2.vx = pv->h[0];
+            c.unk0.v1.unk0.v0.v2.vy = pv->h[1];
+            c.unk0.v1.unk0.v0.v2.vz = pv->h[2];
+            c.unk0.v1.unk0.v0.v3.vx = pv->h[3];
+            c.unk0.v1.unk0.v0.v3.vy = pv->h[4];
             sVar8 = sVar8 - 0x10;
             sVar7 = sVar7 - 0x10;
-            c.unk0.v1.unk0.v0.v3.vz = pv->unk0.v2.h[5];
+            c.unk0.v1.unk0.v0.v3.vz = pv->h[5];
             if (sVar7 < 0) {
                 sVar7 = 0;
             }

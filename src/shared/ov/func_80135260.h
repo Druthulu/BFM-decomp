@@ -1,24 +1,18 @@
-/* func_80135260 — shared body (overlay slot 0x80128158, h_exact 5a2e0670). ONE source: instantiated by #include at each
- * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
+/* func_80135260: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 s32 func_80135260(s32 arg0, s32 arg1, s16 *arg2, s16 *arg3)
 {
-    /* BLOCK scope on purpose: this TU already declares engData_8017F198/B0/B8 as `extern u8` inside
-     * other function bodies (L2461-2463) and as `extern u16 *` inside others (L2587-2589).
-     * A FILE-scope pointer decl here would make those inner `extern u8` decls conflicting-types.
-     * The same reason keeps engData_801A445C/engData_801A447C local (cf. the TU's own L3268-3270). */
-    extern u16 *engData_8017F198;
-    extern u16 *engData_8017F19C;
-    extern u16 *engData_8017F1A4;
-
+    extern SVECTOR *engData_8017F198;
+    extern SVECTOR *engData_8017F19C;
+    extern SVECTOR *engData_8017F1A4;
     u8 dead[56];
     s32 *p;
     s32 flag;
     s32 q;
-    u16 *pa;
-    u16 *pb;
-    u16 *pc;
-    u16 *pd;
-    u16 *pe;
+    SVECTOR *pa;
+    SVECTOR *pb;
+    SVECTOR *pc;
+    SVECTOR *pd;
+    SVECTOR *pe;
     u16 t;
 
     switch (((s32 (*)(void *, s32, s16 *, s16 *))func_80135480)((void *)arg0, arg1, arg2, arg3)) {
@@ -60,7 +54,7 @@ loop:
         goto body;
     }
 hit:
-    func_80136A94(flag, arg0, (s32)arg3, q);
+    func_80136A94(flag, arg0, (Vec3s *)arg3, q);
     return 1;
 body:
     p = (s32 *)*p;
@@ -72,19 +66,19 @@ elsepath:
     pa = engData_8017F19C;
     pb = engData_8017F198;
     pc = engData_8017F1A4;
-    pc[0] = pa[0] - pb[0];
-    pc[1] = pa[1] - pb[1];
-    pc[2] = pa[2] - pb[2];
-    if (func_80134A74(0, (s16)pb[0], (s16)pb[2], (int)p) != 0) {
+    pc->vx = pa->vx - pb->vx;
+    pc->vy = pa->vy - pb->vy;
+    pc->vz = pa->vz - pb->vz;
+    if (func_80134A74(0, pb->vx, pb->vz, (int)p) != 0) {
         goto hit;
     }
     pd = engData_8017F198;
     pe = engData_8017F19C;
-    t = pe[0];
-    if (((pd[0] & 0xFF80) == (t & 0xFF80)) && ((pd[2] & 0xFF80) == (pe[2] & 0xFF80))) {
+    t = pe->vx;
+    if ((((u16)pd->vx & 0xFF80) == (t & 0xFF80)) && (((u16)pd->vz & 0xFF80) == ((u16)pe->vz & 0xFF80))) {
         return 0;
     }
-    if (func_80134A74(0, (s16)t, (s16)pe[2], (int)p) != 0) {
+    if (func_80134A74(0, (s16)t, pe->vz, (int)p) != 0) {
         goto hit;
     }
     return 0;

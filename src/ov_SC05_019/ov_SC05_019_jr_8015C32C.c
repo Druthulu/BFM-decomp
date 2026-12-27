@@ -1403,7 +1403,7 @@ extern s32 D_8018E960;
 
 
 
-#include "../shared/ov/func_80166690__8e3d7914.h"
+#include "../shared/ov/func_80166690.h"
 
 
 
@@ -1420,7 +1420,7 @@ extern s32 D_8018E960;
 
 
 
-#include "../shared/ov/func_80166F58__3728db8a.h"
+#include "../shared/ov/func_80166F58.h"
 
 
 
