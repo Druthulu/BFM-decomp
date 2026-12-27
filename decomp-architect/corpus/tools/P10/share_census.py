@@ -2706,8 +2706,8 @@ def _by_target(vec):
     return ";".join(f"{t:08X}={','.join(v)}" for t, v in sorted(g.items(), key=lambda x: x[1]))
 
 
-def run_twins(aliases, dirs, twins, jobs, out_dir, use_cache=True):
-    """The --twins report (docstring): writes <out_dir>/twins/*, returns the summary text."""
+def twin_records(aliases, jobs, out_dir, use_cache=True):
+    """_twins_worker over every overlay -> (overlays, {alias: {addr: record}}, {alias: {target: its symbol}}, relocations). Also read by share_twins.py."""
     import leverage_rank as lr
     ovs = [a for a in aliases if a.startswith("ov_")]
     vb = vram_bases()
@@ -2737,6 +2737,13 @@ def run_twins(aliases, dirs, twins, jobs, out_dir, use_cache=True):
                     print(f"PROGRESS: overlays {n}/{len(ovs)}", flush=True)
     except (TwinError, lr.Fail) as e:
         sys.exit(f"share_census --twins: {e}")
+    return ovs, fns, names_at, n_rel
+
+
+def run_twins(aliases, dirs, twins, jobs, out_dir, use_cache=True):
+    """The --twins report (docstring): writes <out_dir>/twins/*, returns the summary text."""
+    import leverage_rank as lr
+    ovs, fns, names_at, n_rel = twin_records(aliases, jobs, out_dir, use_cache)
     forms, _notes = build_forms(aliases, dirs, jobs, use_cache=use_cache, out_dir=out_dir)
     payload = {a: twins.get(a, (a,))[0] for a in ovs}
     fams = twin_families(fns)
