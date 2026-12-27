@@ -13,17 +13,17 @@
 
 
 // @class: schedule
-// @unstuck(P36): none — MATCH (else-if >= ladder + §5a cross-jump barrier in the first D_801806D4 block defeats the tail-merge of the two identical D_801806D4 loads; barrier emits zero bytes, load-bearing)
+// @unstuck(P36): none — MATCH (else-if >= ladder + §5a cross-jump barrier in the first engData_80181140 block defeats the tail-merge of the two identical engData_80181140 loads; barrier emits zero bytes, load-bearing)
 
 void func_80145934(void) {
     /* §5a cross-jump alias (replaces the memory barrier that used to sit in the >=0x6A4 arm).
-     * Both the >=0x6A4 and the >=0x384 arm take the address of D_801806D4, so their blocks are the
-     * identical pair `la a0,D_801806D4 / j <call>` and jump2's cross-jumper merges them (jump.c:1969).
+     * Both the >=0x6A4 and the >=0x384 arm take the address of engData_80181140, so their blocks are the
+     * identical pair `la a0,engData_80181140 / j <call>` and jump2's cross-jumper merges them (jump.c:1969).
      * find_cross_jump compares the two SYMBOL_REFs with rtx_renumbered_equal_p, which tests the name
      * STRING POINTERS (jump.c:2440 `case SYMBOL_REF: return XSTR (x, 0) == XSTR (y, 0);`), so a second
      * declaration of the same symbol under its own asm label gives the first arm a distinct string and
-     * the two blocks stay separate.  Same bytes, same R_MIPS_HI16/LO16 D_801806D4 relocations. */
-    extern u8 aD80192964 __asm__("D_801806D4");
+     * the two blocks stay separate.  Same bytes, same R_MIPS_HI16/LO16 engData_80181140 relocations. */
+    extern u8 aD80192964 __asm__("engData_80181140");
     s32 v;
     void *p;
 
@@ -31,21 +31,21 @@ void func_80145934(void) {
     if (v >= 0x6A4) {
         p = &aD80192964;
     } else if (v >= 0x5DC) {
-        p = &D_80180644;
+        p = &engData_801810B0;
     } else if (v >= 0x578) {
-        p = &D_80180620;
+        p = &engData_8018108C;
     } else if (v >= 0x514) {
-        p = &D_801805FC;
+        p = &engData_80181068;
     } else if (v >= 0x384) {
-        p = &D_801806D4;
+        p = &engData_80181140;
     } else if (v >= 0x258) {
-        p = &D_801806B0;
+        p = &engData_8018111C;
     } else if (v >= 0xC8) {
-        p = &D_8018068C;
+        p = &engData_801810F8;
     } else if (v >= 0xA) {
-        p = &D_80180668;
+        p = &engData_801810D4;
     } else {
-        p = &D_801805D8;
+        p = &engData_80181044;
     }
     ((void (*)(void *))func_800D185C)(p);
     func_80145B24();
@@ -55,10 +55,10 @@ void func_80145934(void) {
 
 
 // @class: other
-// @unstuck(P36): none — MATCH (62 ins). Sibling func_80145934 (byte-matched, same shape) is the template. Tail is default-then-conditional-override (matches asm .L80145AEC), and a §5a cross-jump barrier prevents the two identical D_80180764 loads (>=0x6A4 and >=0x384) from being tail-merged.
+// @unstuck(P36): none — MATCH (62 ins). Sibling func_80145934 (byte-matched, same shape) is the template. Tail is default-then-conditional-override (matches asm .L80145AEC), and a §5a cross-jump barrier prevents the two identical engData_801811D0 loads (>=0x6A4 and >=0x384) from being tail-merged.
 
 void func_80145A2C(void) {
-    extern u8 aD801929F4 __asm__("D_80180764");
+    extern u8 aD801929F4 __asm__("engData_801811D0");
     s32 v;
     void *p;
 
@@ -66,21 +66,21 @@ void func_80145A2C(void) {
     if (v >= 0x6A4) {
         p = &aD801929F4;
     } else if (v >= 0x5DC) {
-        p = &D_80180644;
+        p = &engData_801810B0;
     } else if (v >= 0x578) {
-        p = &D_80180620;
+        p = &engData_8018108C;
     } else if (v >= 0x514) {
-        p = &D_801805FC;
+        p = &engData_80181068;
     } else if (v >= 0x384) {
-        p = &D_80180764;
+        p = &engData_801811D0;
     } else if (v >= 0x258) {
-        p = &D_80180740;
+        p = &engData_801811AC;
     } else if (v >= 0xC8) {
-        p = &D_8018071C;
+        p = &engData_80181188;
     } else {
-        p = &D_801805D8;
+        p = &engData_80181044;
         if (v >= 0xA) {
-            p = &D_801806F8;
+            p = &engData_80181164;
         }
     }
     ((void (*)(void *))func_800D185C)(p);

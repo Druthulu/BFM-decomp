@@ -10,7 +10,7 @@ void func_8016B6BC(Unkstruct_8011D030 *param_1, s32 param_2, s32 param_3, s32 pa
     unsigned int v;
     unsigned int c;
 
-    q = D_80181C88[(s16)param_4];
+    q = engData_80181DCC[(s16)param_4];
     p->flags = 0x50000000;
     c = (unsigned int)param_2;
     v = 0x20;

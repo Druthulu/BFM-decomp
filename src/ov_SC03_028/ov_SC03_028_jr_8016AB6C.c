@@ -80,13 +80,13 @@ extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 // Everything else follows the Ghidra-C: `Prim *p = &prim` (one alias only — a second
 // pointer name splits the pseudo and breaks the $s1 base), the `q++` post-increment
 // running pointer over the 8-byte table rows, and the ((param_4 << 16) >> 14) byte-offset
-// index into D_8018EB9C (sll 16 / sra 14).
+// index into engData_80181DCC (sll 16 / sra 14).
 
 
              /* 0x28 */
 
 
-               /* the 8-byte D_8018EB9C[] row */
+               /* the 8-byte engData_80181DCC[] row */
 
 /* Def sig is deliberately (s32,s32,s32,s32) — byte-identical to the (int,unsigned,short,int)
  * spelling, and IDENTICAL to this TU's own caller decl `extern void func_8016B6BC(s32,s32,s32,s32);`
@@ -101,7 +101,7 @@ void func_8016B6BC(s32 param_1, s32 param_2, s32 param_3, s32 param_4) {
     unsigned int v;
     unsigned int c;
 
-    q = (SVECTOR *)*(int *)((int)&D_8018EB9C + ((param_4 << 0x10) >> 0xe));
+    q = (SVECTOR *)*(int *)((int)&engData_80181DCC + ((param_4 << 0x10) >> 0xe));
     p->flags = 0x50000000;
     c = (unsigned int)param_2;
     v = 0x20;
@@ -300,18 +300,18 @@ void func_8016D1D8(int param_1) {
 
     iVar5 = ((Unkstruct_8011D030 *)param_1)->unk34.val;
     if (((Unkstruct_8011D030 *)param_1)->unk2C.val.s == 0) {
-        D_801EA948[1] = 0xE0;
-        D_801EA948[2] = 0xE0;
-        D_801EA948[0] = 0xE0;
-        D_801EA948[6] = 0;
-        D_801EA948[5] = 0;
-        D_801EA948[4] = 0;
+        engData_801A4B78[1] = 0xE0;
+        engData_801A4B78[2] = 0xE0;
+        engData_801A4B78[0] = 0xE0;
+        engData_801A4B78[6] = 0;
+        engData_801A4B78[5] = 0;
+        engData_801A4B78[4] = 0;
         iVar5 = ((int (*)(void))guess_AllocSpriteObject)();
         if (iVar5 != 0) {
             int pp;
             ((Unkstruct_8011D030 *)param_1)->unk20.s = iVar5;
-            ((void (*)(void *, int))guess_BuildCircle12Points)(D_801EA948, 0x28);
-            ((void (*)(void *, void *))guess_InitObjectKind6)((void *)iVar5, D_801EA948);
+            ((void (*)(void *, int))guess_BuildCircle12Points)(engData_801A4B78, 0x28);
+            ((void (*)(void *, void *))guess_InitObjectKind6)((void *)iVar5, engData_801A4B78);
             *(short *)(iVar5 + 0x1a) = 0x1400;
             *(u32 *)(iVar5 + 4) |= 0x50000000;
             pp = ((Unkstruct_8011D030 *)param_1)->unk30.val.s;
@@ -325,17 +325,17 @@ void func_8016D1D8(int param_1) {
         ((Unkstruct_8011D030 *)param_1)->unk1C.s = 8;
         guess_PlaySoundUnlessSkipped(0x647);
     } else {
-        D_801EA988[1] = 0xE0;
-        D_801EA988[2] = 0x20;
-        D_801EA988[0] = 0x20;
-        D_801EA988[5] = 0;
-        D_801EA988[6] = 0;
-        D_801EA988[4] = 0;
+        engData_801A4BB8[1] = 0xE0;
+        engData_801A4BB8[2] = 0x20;
+        engData_801A4BB8[0] = 0x20;
+        engData_801A4BB8[5] = 0;
+        engData_801A4BB8[6] = 0;
+        engData_801A4BB8[4] = 0;
         iVar2 = ((int (*)(void))guess_AllocSpriteObject)();
         if (iVar2 != 0) {
             ((Unkstruct_8011D030 *)param_1)->unk20.s = iVar2;
-            ((void (*)(void *, int))guess_BuildCircle12Points)(D_801EA988, 0x18);
-            ((void (*)(void *, void *))guess_InitObjectKind6)((void *)iVar2, D_801EA988);
+            ((void (*)(void *, int))guess_BuildCircle12Points)(engData_801A4BB8, 0x18);
+            ((void (*)(void *, void *))guess_InitObjectKind6)((void *)iVar2, engData_801A4BB8);
             *(u32 *)(iVar2 + 4) |= 0x50000000;
             ((Unkstruct_8011D030 *)param_1)->unk4.i.hi.u = *(u16 *)(iVar5 + 6);
             ((Unkstruct_8011D030 *)param_1)->unk8.i.hi.u = *(u16 *)(iVar5 + 0xa);
@@ -382,17 +382,17 @@ void func_8016D688(int param_1)
     int iVar2;
     int iVar3;
 
-    D_801EA948[1] = 0xe0;
-    D_801EA948[2] = 0xe0;
-    D_801EA948[0] = 0xe0;
-    D_801EA948[6] = 0;
-    D_801EA948[5] = 0;
-    D_801EA948[4] = 0;
+    engData_801A4B78[1] = 0xe0;
+    engData_801A4B78[2] = 0xe0;
+    engData_801A4B78[0] = 0xe0;
+    engData_801A4B78[6] = 0;
+    engData_801A4B78[5] = 0;
+    engData_801A4B78[4] = 0;
     iVar2 = ((int (*)(void))guess_AllocSpriteObject)();
     if (iVar2 != 0) {
         ((Unkstruct_8011D030 *)param_1)->unk20.s = iVar2;
-        ((void (*)(void *, int))guess_BuildCircle12Points)(D_801EA948, 0x28);
-        guess_InitObjectKind6(iVar2, D_801EA948);
+        ((void (*)(void *, int))guess_BuildCircle12Points)(engData_801A4B78, 0x28);
+        guess_InitObjectKind6(iVar2, engData_801A4B78);
         *(unsigned short *)(iVar2 + 0x1a) = 0x1400;
         *(unsigned int *)(iVar2 + 4) = *(unsigned int *)(iVar2 + 4) | 0x50000000;
         iVar3 = ((Unkstruct_8011D030 *)param_1)->unk30.val.s;

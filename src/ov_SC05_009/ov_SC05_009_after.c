@@ -13,7 +13,7 @@
 
 
 // @class: schedule
-// @unstuck(P36): none — MATCH (else-if >= ladder + §5a cross-jump barrier in the first D_80180FFC block defeats the tail-merge of the two identical D_80180FFC loads; barrier emits zero bytes, load-bearing)
+// @unstuck(P36): none — MATCH (else-if >= ladder + §5a cross-jump barrier in the first engData_80181140 block defeats the tail-merge of the two identical engData_80181140 loads; barrier emits zero bytes, load-bearing)
 
 #include "../shared/ov/func_80145934__1b5f376e.h"
 
@@ -21,7 +21,7 @@
 
 
 // @class: other
-// @unstuck(P36): none — MATCH (62 ins). Sibling func_80145934 (byte-matched, same shape) is the template. Tail is default-then-conditional-override (matches asm .L80145AEC), and a §5a cross-jump barrier prevents the two identical D_8018108C loads (>=0x6A4 and >=0x384) from being tail-merged.
+// @unstuck(P36): none — MATCH (62 ins). Sibling func_80145934 (byte-matched, same shape) is the template. Tail is default-then-conditional-override (matches asm .L80145AEC), and a §5a cross-jump barrier prevents the two identical engData_801811D0 loads (>=0x6A4 and >=0x384) from being tail-merged.
 
 #include "../shared/ov/func_80145A2C__530ca2ff.h"
 

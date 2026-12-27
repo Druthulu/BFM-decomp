@@ -40,6 +40,8 @@ what it has no rule for (a type, a function of another file) is listed, for DIR/
 THE JOINT JUDGE. `--joint DIR`: DIR/picks.tsv (addr, text file), decls.tsv and edits.tsv (file glob, regex, replacement in neutral names) together, each
 file compiled once with all its families: alone, a family meets its neighbours' old copies beside the new declarations (cookbook C0755). The overlay files
 without a site are compiled too when DIR declares or edits anything: one that declares or uses a retyped object breaks on it (T40.c8: 112 files). 100 s.
+A third column in picks.tsv (`-ov_A,ov_B`) names overlays that keep their own copy: their object equals the text's only once linked (T40.c11). --joint and
+--land leave those sites alone; the copies must then differ from each other as text, or share_census --strict-text fails.
 
 TWO STEPS, TWO COMMITS (3.45 T40.c3; docs/ops/share-route.md, Shape twins): first the names (--map, rename_sym.py --bulk, scratch_cmp.py --renamed,
 rebuild), then the bodies. A wrong map and a wrong text can't hide behind each other, and at the landing every object must equal HEAD's byte for byte.
@@ -456,6 +458,21 @@ def linked_only(fl, pr, s, job):
     return bool(new and head) and resolved(new, addr) == resolved(head, addr)
 
 
+def read_keep(d):
+    """{address: {overlay}} of the overlays DIR/picks.tsv lets keep their own copy (third column, `-ov_A,ov_B`)."""
+    rows = [ln.split("\t") for ln in (d / "picks.tsv").read_text().splitlines() if ln and ln[0] != "#"]
+    if any(len(r) > 2 and r[2][:1] != "-" for r in rows):
+        sys.exit("share_twins: picks.tsv: the third column is `-ov_A,ov_B`")
+    return {int(r[0], 16): set(r[2][1:].split(",")) for r in rows if len(r) > 2}
+
+
+def without_kept(sites, keep):
+    """The sites without those of the overlays in keep. A site two overlays share goes or stays for both; an overlay without a site is an error."""
+    if keep - {m for s in sites for m in s["members"]}:
+        raise Refused(f"no site in {sorted(keep - {m for s in sites for m in s['members']})}")
+    return [s for s in sites if not keep & set(s["members"])]
+
+
 def read_picks(d):
     """{address: text} of DIR/picks.tsv (addr, text file)."""
     return {int(a, 16): pathlib.Path(f) for a, f in (ln.split("\t")[:2] for ln in (d / "picks.tsv").read_text().splitlines() if ln and ln[0] != "#")}
@@ -545,13 +562,13 @@ def judge_joint(pr, work, jobs):
 def run_joint(fl, d, out, jobs):
     """--joint: every site's file compiled once with ALL picked texts, decls.tsv and edits.tsv (C0755: judged alone, a family meets its neighbours'
     old copies beside the new declarations), and the files without a site under the same declarations. -> the number of refused files; OUT/joint.tsv."""
-    picks, per, by = read_picks(d), collections.defaultdict(list), {}
+    picks, keep, per, by = read_picks(d), read_keep(d), collections.defaultdict(list), {}
     for a, f in sorted(picks.items()):
         fam = fl.family(a)
         body, hdr = f.read_text(errors="surrogateescape"), f"src/shared/ov/func_{a:08X}__pick.h"
         fl.learn(fam, body)
         by[hdr] = body
-        for s in fl.sites(fam):
+        for s in without_kept(fl.sites(fam), keep.get(a, set())):
             per[s["tu"]].append((s, hdr, sorted(set(NAME.findall(sc.mask_text(body))))))
     slots = read_slots(d)
     for b, ss in slot_sites(fl, slots).items():
@@ -867,7 +884,7 @@ def note_block(lines, masked, line, names):
 def land_edits(fl, picks, d):
     """The site edits of a landing. -> (edits {file: [(first line, last line, new lines)]}, headers {path: text}, bodies [dict(gid, sites, hdr, unit = the
     name the header defines, members = {(overlay, address): name}, old headers)], text of the private copies that go, comment lines that go)."""
-    edits, headers, fams, gone, notes = collections.defaultdict(list), {}, [], [], 0
+    edits, headers, fams, gone, notes, keep = collections.defaultdict(list), {}, [], [], 0, read_keep(d)
 
     def private_copy(s, lines, masked, names):
         nonlocal notes
@@ -881,7 +898,7 @@ def land_edits(fl, picks, d):
     for a, f in picks.items():
         fam, body = fl.family(a), f.read_text(errors="surrogateescape")
         fl.learn(fam, body)
-        sites, hdr = fl.sites(fam), f"src/shared/ov/func_{a:08X}.h"
+        sites, hdr = without_kept(fl.sites(fam), keep.get(a, set())), f"src/shared/ov/func_{a:08X}.h"
         names, own = sorted(set(NAME.findall(sc.mask_text(body)))), sites[0]["own"]
         headers[hdr] = f"/* {own}: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */\n" + body
         for s in sites:
@@ -896,7 +913,7 @@ def land_edits(fl, picks, d):
             new = [f"#define {n} {v}" for n, v in ren] + [m2h.include_line(s["tu"], hdr)] + [f"#undef {n}" for n, _v in ren]
             edits[s["tu"]].append((s["line"], s["end"], new))
             private_copy(s, lines, masked, [own, f"func_{a:08X}"])
-        fams.append(dict(gid=f"T_func_{a:08X}", sites=sites, hdr=hdr, unit=own, slot=False, members={(m, a): own for m in fam[4]},
+        fams.append(dict(gid=f"T_func_{a:08X}", sites=sites, hdr=hdr, unit=own, slot=False, members={(m, a): own for s in sites for m in s["members"]},
                          old={s["header"] for s in sites if not s["private"]}))
     masks = {}
     for b, sites in slot_sites(fl, read_slots(d)).items():
@@ -1288,6 +1305,10 @@ def selftest():
     A, B = {"ov_SC01_000": 0x80180000, "ov_X": 0x80190000}, {"ov_SC01_000": 0x80180004, "ov_X": 0x80190000}
     if list(name_objects([A, B], {}, {})) != ["engData_80180000", "engData_80180004"] or object_name({"ov_X": 1, "ov_B": 0x80170000}) != "engData_80170000":
         bad.append("names")
+    two = [dict(members=["ov_A", "ov_B"]), dict(members=["ov_C"])]
+    if without_kept(two, {"ov_B"}) != two[1:] or without_kept(two, set()) != two:
+        bad.append("an overlay that keeps its copy")
+    refuses("a kept overlay without a site", lambda: without_kept(two, {"ov_D"}))
     refuses("two objects, one name", lambda: name_objects([A, dict(A, ov_X=0x80190010)], {}, {}))
     refuses("a name with two addresses in one overlay", lambda: name_objects([A], {"ov_X": {"engData_80180000": 0x80190010}}, {}))
     refuses("an object with a real name", lambda: name_objects([A], {}, {("ov_X", 0x80190000): "g_Trail"}))

@@ -32,7 +32,7 @@ extern void ApplyMatrixSV(void *, void *, void *);
 
 
 // @class: schedule
-// @stuck: none — MATCH (else-if >= ladder + §5a cross-jump barrier in the first D_80180BB8 block defeats the tail-merge of the two identical D_80180BB8 loads; barrier emits zero bytes, load-bearing)
+// @stuck: none — MATCH (else-if >= ladder + §5a cross-jump barrier in the first engData_80181140 block defeats the tail-merge of the two identical engData_80181140 loads; barrier emits zero bytes, load-bearing)
 
 void func_80145934(void) {
 
@@ -41,26 +41,26 @@ void func_80145934(void) {
 
     v = guess_GetStoryProgress();
     if (v >= 0x6A4) {
-        p = &D_80180BB8;
-        /* §5a cross-jump barrier — LOAD-BEARING: keeps this D_80180BB8 load from being
-         * tail-merged with the v>=0x384 D_80180BB8 load below (emits zero machine code). */
+        p = &engData_80181140;
+        /* §5a cross-jump barrier — LOAD-BEARING: keeps this engData_80181140 load from being
+         * tail-merged with the v>=0x384 engData_80181140 load below (emits zero machine code). */
         __asm__ __volatile__("" ::: "memory");  // !FAKE: barrier memory — NEEDED DIFFERS (P36 rung B tus2) wall:jump2-crossjump
     } else if (v >= 0x5DC) {
-        p = &D_80180B28;
+        p = &engData_801810B0;
     } else if (v >= 0x578) {
-        p = &D_80180B04;
+        p = &engData_8018108C;
     } else if (v >= 0x514) {
-        p = &D_80180AE0;
+        p = &engData_80181068;
     } else if (v >= 0x384) {
-        p = &D_80180BB8;
+        p = &engData_80181140;
     } else if (v >= 0x258) {
-        p = &D_80180B94;
+        p = &engData_8018111C;
     } else if (v >= 0xC8) {
-        p = &D_80180B70;
+        p = &engData_801810F8;
     } else if (v >= 0xA) {
-        p = &D_80180B4C;
+        p = &engData_801810D4;
     } else {
-        p = &D_80180ABC;
+        p = &engData_80181044;
     }
     ((void (*)(void *))func_800D185C)(p);
     func_80145B24();
@@ -69,18 +69,18 @@ void func_80145934(void) {
 
 
 // @class: schedule
-// @unstuck(P36): none — MATCH (else-if >= ladder + §5a cross-jump barrier in the first D_80180C48 block defeats the tail-merge of the two identical D_80180C48 loads; barrier emits zero bytes, load-bearing)
+// @unstuck(P36): none — MATCH (else-if >= ladder + §5a cross-jump barrier in the first engData_801811D0 block defeats the tail-merge of the two identical engData_801811D0 loads; barrier emits zero bytes, load-bearing)
 
 void func_80145A2C(void) {
 
     /* §5a cross-jump alias (replaces the memory barrier that used to sit in the >=0x6A4 arm).
-     * Both the >=0x6A4 and the >=0x384 arm take the address of D_80180C48, so their blocks are the
-     * identical pair `la a0,D_80180C48 / j <call>` and jump2's cross-jumper merges them (jump.c:1969).
+     * Both the >=0x6A4 and the >=0x384 arm take the address of engData_801811D0, so their blocks are the
+     * identical pair `la a0,engData_801811D0 / j <call>` and jump2's cross-jumper merges them (jump.c:1969).
      * find_cross_jump compares the two SYMBOL_REFs with rtx_renumbered_equal_p, which tests the name
      * STRING POINTERS (jump.c:2440 `case SYMBOL_REF: return XSTR (x, 0) == XSTR (y, 0);`), so a second
      * declaration of the same symbol under its own asm label gives the first arm a distinct string and
-     * the two blocks stay separate.  Same bytes, same R_MIPS_HI16/LO16 D_80180C48 relocations. */
-    extern u8 aD8018C944 __asm__("D_80180C48");
+     * the two blocks stay separate.  Same bytes, same R_MIPS_HI16/LO16 engData_801811D0 relocations. */
+    extern u8 aD8018C944 __asm__("engData_801811D0");
     s32 v;
     void *p;
 
@@ -88,21 +88,21 @@ void func_80145A2C(void) {
     if (v >= 0x6A4) {
         p = &aD8018C944;
     } else if (v >= 0x5DC) {
-        p = &D_80180B28;
+        p = &engData_801810B0;
     } else if (v >= 0x578) {
-        p = &D_80180B04;
+        p = &engData_8018108C;
     } else if (v >= 0x514) {
-        p = &D_80180AE0;
+        p = &engData_80181068;
     } else if (v >= 0x384) {
-        p = &D_80180C48;
+        p = &engData_801811D0;
     } else if (v >= 0x258) {
-        p = &D_80180C24;
+        p = &engData_801811AC;
     } else if (v >= 0xC8) {
-        p = &D_80180C00;
+        p = &engData_80181188;
     } else if (v >= 0xA) {
-        p = &D_80180BDC;
+        p = &engData_80181164;
     } else {
-        p = &D_80180ABC;
+        p = &engData_80181044;
     }
     ((void (*)(void *))func_800D185C)(p);
     func_80145B24();

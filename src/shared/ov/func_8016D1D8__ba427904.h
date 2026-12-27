@@ -12,18 +12,18 @@ void func_8016D1D8(Unkstruct_8011D030 *param_1) {
 
     iVar5 = param_1->unk34.act;
     if (param_1->unk2C.val.s == 0) {
-        D_8018EE18[1] = 0xE0;
-        D_8018EE18[2] = 0xE0;
-        D_8018EE18[0] = 0xE0;
-        D_8018EE18[6] = 0;
-        D_8018EE18[5] = 0;
-        D_8018EE18[4] = 0;
+        engData_801A4B78[1] = 0xE0;
+        engData_801A4B78[2] = 0xE0;
+        engData_801A4B78[0] = 0xE0;
+        engData_801A4B78[6] = 0;
+        engData_801A4B78[5] = 0;
+        engData_801A4B78[4] = 0;
         spr = ((int (*)(void))guess_AllocSpriteObject)();
         if (spr != 0) {
             Unkstruct_801202A0 *pp;
             param_1->unk20.s = spr;
-            ((void (*)(void *, int))guess_BuildCircle12Points)(D_8018EE18, 0x28);
-            ((void (*)(void *, void *))guess_InitObjectKind6)(spr, D_8018EE18);
+            ((void (*)(void *, int))guess_BuildCircle12Points)(engData_801A4B78, 0x28);
+            ((void (*)(void *, void *))guess_InitObjectKind6)(spr, engData_801A4B78);
             spr->head.unk18.w.unk1A.s = 0x1400;
             spr->head.unk4.u |= 0x50000000;
             pp = (Unkstruct_801202A0 *)param_1->unk30.val.s;
@@ -37,17 +37,17 @@ void func_8016D1D8(Unkstruct_8011D030 *param_1) {
         param_1->unk1C.s = 8;
         guess_PlaySoundUnlessSkipped(0x647);
     } else {
-        D_8018EE58[1] = 0xE0;
-        D_8018EE58[2] = 0x20;
-        D_8018EE58[0] = 0x20;
-        D_8018EE58[5] = 0;
-        D_8018EE58[6] = 0;
-        D_8018EE58[4] = 0;
+        engData_801A4BB8[1] = 0xE0;
+        engData_801A4BB8[2] = 0x20;
+        engData_801A4BB8[0] = 0x20;
+        engData_801A4BB8[5] = 0;
+        engData_801A4BB8[6] = 0;
+        engData_801A4BB8[4] = 0;
         iVar2 = ((int (*)(void))guess_AllocSpriteObject)();
         if (iVar2 != 0) {
             param_1->unk20.s = iVar2;
-            ((void (*)(void *, int))guess_BuildCircle12Points)(D_8018EE58, 0x18);
-            ((void (*)(void *, void *))guess_InitObjectKind6)((void *)iVar2, D_8018EE58);
+            ((void (*)(void *, int))guess_BuildCircle12Points)(engData_801A4BB8, 0x18);
+            ((void (*)(void *, void *))guess_InitObjectKind6)((void *)iVar2, engData_801A4BB8);
             iVar2->head.unk4.u |= 0x50000000;
             param_1->unk4.i.hi.u = iVar5->unk4.i.hi.u;
             param_1->unk8.i.hi.u = iVar5->unk8.i.hi.u;

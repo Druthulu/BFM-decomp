@@ -59,10 +59,10 @@ void func_8013BD74(Unkstruct_8017FA5C *a0, Unkstruct_8017FA5C_2 *a1) {
     s32 base;
     s32 unused3;
 
-    D_801D46E8 = -0xA0;
-    D_801D46EA = -0x78;
-    D_801D46EC = 0x140;
-    D_801D46EE = 0xF0;
+    engData_801A5780 = -0xA0;
+    engData_801A5782 = -0x78;
+    engData_801A5784 = 0x140;
+    engData_801A5786 = 0xF0;
     a0->unk8 = a1;
     a0->unkC = (void *)((u8 *)a1 + 8);
     base = (u8 *)a1 + 0x4008;

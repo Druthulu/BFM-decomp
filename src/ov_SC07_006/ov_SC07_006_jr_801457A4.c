@@ -32,18 +32,18 @@ extern void ApplyMatrixSV(void *, void *, void *);
 
 
 // @class: schedule
-// @unstuck(P36): none — MATCH (else-if >= ladder + §5a cross-jump barrier in the first D_8018C944 block defeats the tail-merge of the two identical D_8018C944 loads; barrier emits zero bytes, load-bearing)
+// @unstuck(P36): none — MATCH (else-if >= ladder + §5a cross-jump barrier in the first engData_80181140 block defeats the tail-merge of the two identical engData_80181140 loads; barrier emits zero bytes, load-bearing)
 
 void func_80145934(void) {
 
     /* §5a cross-jump alias (replaces the memory barrier that used to sit in the >=0x6A4 arm).
-     * Both the >=0x6A4 and the >=0x384 arm take the address of D_8018C944, so their blocks are the
-     * identical pair `la a0,D_8018C944 / j <call>` and jump2's cross-jumper merges them (jump.c:1969).
+     * Both the >=0x6A4 and the >=0x384 arm take the address of engData_80181140, so their blocks are the
+     * identical pair `la a0,engData_80181140 / j <call>` and jump2's cross-jumper merges them (jump.c:1969).
      * find_cross_jump compares the two SYMBOL_REFs with rtx_renumbered_equal_p, which tests the name
      * STRING POINTERS (jump.c:2440 `case SYMBOL_REF: return XSTR (x, 0) == XSTR (y, 0);`), so a second
      * declaration of the same symbol under its own asm label gives the first arm a distinct string and
-     * the two blocks stay separate.  Same bytes, same R_MIPS_HI16/LO16 D_8018C944 relocations. */
-    extern u8 aD8018C944 __asm__("D_8018C944");
+     * the two blocks stay separate.  Same bytes, same R_MIPS_HI16/LO16 engData_80181140 relocations. */
+    extern u8 aD8018C944 __asm__("engData_80181140");
     s32 v;
     void *p;
 
@@ -51,21 +51,21 @@ void func_80145934(void) {
     if (v >= 0x6A4) {
         p = &aD8018C944;
     } else if (v >= 0x5DC) {
-        p = &D_8018C8B4;
+        p = &engData_801810B0;
     } else if (v >= 0x578) {
-        p = &D_8018C890;
+        p = &engData_8018108C;
     } else if (v >= 0x514) {
-        p = &D_8018C86C;
+        p = &engData_80181068;
     } else if (v >= 0x384) {
-        p = &D_8018C944;
+        p = &engData_80181140;
     } else if (v >= 0x258) {
-        p = &D_8018C920;
+        p = &engData_8018111C;
     } else if (v >= 0xC8) {
-        p = &D_8018C8FC;
+        p = &engData_801810F8;
     } else if (v >= 0xA) {
-        p = &D_8018C8D8;
+        p = &engData_801810D4;
     } else {
-        p = &D_8018C848;
+        p = &engData_80181044;
     }
     ((void (*)(void *))func_800D185C)(p);
     func_80145B24();
@@ -74,18 +74,18 @@ void func_80145934(void) {
 
 
 // @class: schedule
-// @unstuck(P36): none — MATCH (else-if >= ladder + §5a cross-jump barrier in the first D_8018C9D4 block defeats the tail-merge of the two identical D_8018C9D4 loads; barrier emits zero bytes, load-bearing)
+// @unstuck(P36): none — MATCH (else-if >= ladder + §5a cross-jump barrier in the first engData_801811D0 block defeats the tail-merge of the two identical engData_801811D0 loads; barrier emits zero bytes, load-bearing)
 
 void func_80145A2C(void) {
 
     /* §5a cross-jump alias (replaces the memory barrier that used to sit in the >=0x6A4 arm).
-     * Both the >=0x6A4 and the >=0x384 arm take the address of D_8018C9D4, so their blocks are the
-     * identical pair `la a0,D_8018C9D4 / j <call>` and jump2's cross-jumper merges them (jump.c:1969).
+     * Both the >=0x6A4 and the >=0x384 arm take the address of engData_801811D0, so their blocks are the
+     * identical pair `la a0,engData_801811D0 / j <call>` and jump2's cross-jumper merges them (jump.c:1969).
      * find_cross_jump compares the two SYMBOL_REFs with rtx_renumbered_equal_p, which tests the name
      * STRING POINTERS (jump.c:2440 `case SYMBOL_REF: return XSTR (x, 0) == XSTR (y, 0);`), so a second
      * declaration of the same symbol under its own asm label gives the first arm a distinct string and
-     * the two blocks stay separate.  Same bytes, same R_MIPS_HI16/LO16 D_8018C9D4 relocations. */
-    extern u8 aD8018C944 __asm__("D_8018C9D4");
+     * the two blocks stay separate.  Same bytes, same R_MIPS_HI16/LO16 engData_801811D0 relocations. */
+    extern u8 aD8018C944 __asm__("engData_801811D0");
     s32 v;
     void *p;
 
@@ -93,21 +93,21 @@ void func_80145A2C(void) {
     if (v >= 0x6A4) {
         p = &aD8018C944;
     } else if (v >= 0x5DC) {
-        p = &D_8018C8B4;
+        p = &engData_801810B0;
     } else if (v >= 0x578) {
-        p = &D_8018C890;
+        p = &engData_8018108C;
     } else if (v >= 0x514) {
-        p = &D_8018C86C;
+        p = &engData_80181068;
     } else if (v >= 0x384) {
-        p = &D_8018C9D4;
+        p = &engData_801811D0;
     } else if (v >= 0x258) {
-        p = &D_8018C9B0;
+        p = &engData_801811AC;
     } else if (v >= 0xC8) {
-        p = &D_8018C98C;
+        p = &engData_80181188;
     } else if (v >= 0xA) {
-        p = &D_8018C968;
+        p = &engData_80181164;
     } else {
-        p = &D_8018C848;
+        p = &engData_80181044;
     }
     ((void (*)(void *))func_800D185C)(p);
     func_80145B24();

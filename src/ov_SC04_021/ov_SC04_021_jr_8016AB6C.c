@@ -79,13 +79,13 @@ extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 // Everything else follows the Ghidra-C: `Prim *p = &prim` (one alias only — a second
 // pointer name splits the pseudo and breaks the $s1 base), the `q++` post-increment
 // running pointer over the 8-byte table rows, and the ((param_4 << 16) >> 14) byte-offset
-// index into D_8018243C (sll 16 / sra 14).
+// index into engData_80181DCC (sll 16 / sra 14).
 
 
              /* 0x28 */
 
 
-               /* the 8-byte D_8018243C[] row */
+               /* the 8-byte engData_80181DCC[] row */
 
 /* Def sig is deliberately (s32,s32,s32,s32) — byte-identical to the (int,unsigned,short,int)
  * spelling, and IDENTICAL to this TU's own caller decl `extern void func_8016B6BC(s32,s32,s32,s32);`

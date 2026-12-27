@@ -254,7 +254,7 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 
 void func_8017C59C(s32 arg0)
 {
-    extern u8 D_80194FF8[];
+    extern u8 engData_801A5780[];
     extern u8 *D_800A5E60;
     extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
@@ -286,7 +286,7 @@ void func_8017C59C(s32 arg0)
     func_800491EC();
     func_800547D8(arg0 + 0x10, &mtx);
     func_80052E38(&mtx);
-    func_8017BEBC(D_80194FF8, rect, ((Unkstruct_8017FA5C *)arg0)->unk60);
+    func_8017BEBC(engData_801A5780, rect, ((Unkstruct_8017FA5C *)arg0)->unk60);
 
     pkt = D_800A5E60;
     ot = (u32)&D_800A6610[(aD800B9A02) << 14];

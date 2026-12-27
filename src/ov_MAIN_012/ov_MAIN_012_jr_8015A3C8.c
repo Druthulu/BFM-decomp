@@ -2067,10 +2067,10 @@ void func_80169BBC(Unkstruct_8011D030 *arg0) {
     }
     guess_SpawnSmallObject(0xC, (void *)arg0, arg0->unk4.i.hi.s, arg0->unk8.i.hi.s,
                   arg0->unkC.i.hi.s, 0, 0);
-    s2 = (Unkstruct_800B5BD8 *)(func_800D222C((void *)arg0, D_8018144C, 0x17));
+    s2 = (Unkstruct_800B5BD8 *)(func_800D222C((void *)arg0, engData_80181CD4, 0x17));
     if (s2 != 0) {
         arg0->unk20.s = s2;
-        rot[0] = rot[0] + D_801813AC[arg0->unk30.val.s];
+        rot[0] = rot[0] + engData_80181C34[arg0->unk30.val.s];
         rot[1] = rot[1] - 0x400;
         RotMatrixYXZ(rot, mtx);
         pos[0] = guess_g_MainCameraAppliedViewPointX - arg0->unk4.i.hi.s;
@@ -2082,13 +2082,13 @@ void func_80169BBC(Unkstruct_8011D030 *arg0) {
         vec[1] = -0x400;
         vec[2] = 0;
         RotMatrixYXZ(vec, mtx);
-        s2->unk34.s = (s32)D_80185B38;
-        RotMatrixYXZ(rot, D_80185B38);
-        func_80048D9C(D_80185B38, mtx);
+        s2->unk34.s = (s32)engData_801A57A0;
+        RotMatrixYXZ(rot, engData_801A57A0);
+        func_80048D9C(engData_801A57A0, mtx);
         s2->head.unk18.w.unk18.u = 0x5000;
         s2->head.unk18.w.unk1A.u = 0x2000;
         s2->head.unk4.s = s2->head.unk4.s | 0xC000140;
-        guess_StartPairSequence(&s2->head, (u8 *)arg0 + 0x24, (s32)D_8018141C);
+        guess_StartPairSequence(&s2->head, (u8 *)arg0 + 0x24, (s32)engData_80181CA4);
         arg0->unk2.u = arg0->unk2.u + 1;
     } else {
         ((void (*)(void *))guess_FreeSmallObject)(arg0);
