@@ -8,7 +8,7 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s32 guess_TestGameFlag(s32 arg);
+extern s32 D_800A5E60;
 
 #include "../shared/ov/func_8013C98C.h"
 

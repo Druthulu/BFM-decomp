@@ -11,7 +11,7 @@ extern Mat32 D_800AE620;
 extern u8 D_80126B5C;
 extern s32 RotTransPers(s32, s32, s32 *, s32 *);
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
+
 extern s32 RotTransPers(s32, s32, s32*, s32*);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
@@ -992,7 +992,7 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
 
 void func_8017D898(s32 arg0)
 {
-
+    extern s32 D_800A5E60;
     DVECTOR2 tmpxy[4];
     SVECTOR2 box[8];
     SVECTOR2 sxy[8];

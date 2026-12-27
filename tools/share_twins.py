@@ -902,9 +902,10 @@ def long_comments(lines):
 def note_block(lines, masked, line, names):
     """(first, last) 0-based lines of the comment block that names the function, in the gap between the code before a site and the site: how the
     copy was matched, written into every overlay. None when the gap has none; a comment about something else stays. Whole comments only: one with a
-    blank line inside is one block, and one that opens on a line of code stays (T40.c5: 143 files lost half a comment)."""
+    blank line inside is one block, and one that opens on a line of code stays (T40.c5: 143 files lost half a comment). The gap ends at a closing brace
+    at any indent: past it stands the comment of the function before the site (T40.c15: two were lost over an indented one)."""
     k = line - 2
-    while k >= 0 and not masked[k].startswith("}") and not re.match(r"\s*#\s*(include|define|undef)", masked[k]):
+    while k >= 0 and "}" not in masked[k] and not re.match(r"\s*#\s*(include|define|undef)", masked[k]):
         if lines[k].strip() and not masked[k].strip():
             z = k
             spans = long_comments(lines[:line - 1])
@@ -1058,7 +1059,8 @@ def run_inline(fl, addrs):
 
 def split_groups(groups, fams):
     """What a landing does to the old registry groups. A cls_ header serves other functions too, so its group only loses the landed members.
-    fams = [({(binary, vram)}, {old header})]. -> ([[ids that go] per family], {id: {(binary, vram)} that leave a group which stays}); each id once."""
+    fams = [({(binary, vram)}, {old header})]. -> ([[ids that go] per family], {id: {(binary, vram)} that leave a group which stays}); each id once.
+    The registry's text is edited by id: Refused when one it returns is the id of several groups (T40.c15: six groups with a live header went)."""
     out, partial, taken = [], {}, set()
     landed = {x for mem, _old in fams for x in mem}
     for _mem, old in fams:
@@ -1075,6 +1077,10 @@ def split_groups(groups, fams):
             else:
                 partial[g["id"]] = go
         out.append(gone)
+    used = collections.Counter(g["id"] for g in groups)
+    twice = sorted(i for i in {i for gone in out for i in gone} | set(partial) if used[i] > 1)
+    if twice:
+        raise Refused(f"config/dedup.us.yaml: several groups share the id {twice}: give each an id of its own (<id>__<first 8 of its hash>), commit, land again")
     return out, partial
 
 
@@ -1110,7 +1116,10 @@ def run_land(fl, d, out, jobs, label, dry):
         if x["slot"]:                                # an earlier landing's members of the same body stay with it
             x["members"] = {(m["binary"], m["vram"]): m["name"] for g in groups if g.get("source") == x["hdr"] for m in g["members"]} | x["members"]
         x["old"] |= {g["source"] for g in groups if any((m.get("binary"), m.get("vram")) in x["members"] for m in g.get("members") or [] if isinstance(m, dict))}
-    gone_ids, partial = split_groups(groups, [(set(x["members"]), x["old"] | {x["hdr"]}) for x in fams])
+    try:
+        gone_ids, partial = split_groups(groups, [(set(x["members"]), x["old"] | {x["hdr"]}) for x in fams])
+    except Refused as e:
+        sys.exit(f"share_twins: nothing written: {e}")
     taken = set()
     for x, own_groups in zip(fams, gone_ids):
         cross[x["hdr"]] = dict(gid=x["gid"], old_groups=own_groups, old_headers=sorted(x["old"] - {x["hdr"]} - taken))
@@ -1372,6 +1381,11 @@ def selftest():
         ls = src.split("\n")
         if note_block(ls, sc.mask_text(src).split("\n"), ls.index("void func_80123456(void) {") + 1, ["func_80123456"]) != want:
             bad.append(f"whole comments only: {want}")
+    for src in ("/* no byte-neutral return */\n    s32 func_80123400(s32 a) {\n        return a;\n    }\n\nvoid func_80123456(void) {\n}\n",
+                "/* no byte-neutral return */\ns32 func_80123400(s32 a) { return a; }\n\nvoid func_80123456(void) {\n}\n"):
+        ls = src.split("\n")
+        if note_block(ls, sc.mask_text(src).split("\n"), ls.index("void func_80123456(void) {") + 1, ["func_80123456"] + COPY_NOTES):
+            bad.append("the comment of the function before the site stays")
     row = "a.c\tf\tpin\tx\twall:w"
     if kept_rows([row, row.replace("a.c", "b.c"), row.replace("\tf\t", "\tg\t")], {"f": ("h.h", "// !FAKE: pin $4"), "g": ("g.h", "")}) != [row.replace("a.c", "h.h")]:
         bad.append("a residue row whose lever the shared text keeps")
@@ -1406,6 +1420,9 @@ def selftest():
                               [({("ov_A", 1), ("ov_B", 1)}, {"c.h", "d.h"})])
     if went != [["X_2", "X_3"]] or part != {"X_1": {("ov_A", 1)}} or strip_members(text, part) != text.replace(row("ov_A", 1), "", 1):
         bad.append("a cls_ group keeps the members of other functions")
+    same = [dict(id="X_1", source="c.h", members=mem(("ov_A", 1))), dict(id="X_1", source="d.h", members=mem(("ov_B", 2), ("ov_B", 3)))]
+    refuses("a group that goes and shares its id", lambda: split_groups(same, [({("ov_A", 1)}, {"c.h"})]))
+    refuses("a group that loses a member and shares its id", lambda: split_groups(same, [({("ov_B", 2)}, {"d.h"})]))
     if slot_block("f", ["D_1", "D_2"], '#include "x.h"') != ["#define SHARED_FN f", "#define SHARED_SLOT D_1", "#define SHARED_SLOT_B D_2", '#include "x.h"',
                                                             "#undef SHARED_SLOT_B", "#undef SHARED_SLOT", "#undef SHARED_FN"]:
         bad.append("a slot body's site")

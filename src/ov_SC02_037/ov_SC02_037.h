@@ -11,7 +11,6 @@ extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.ts
 extern u16 D_80078EAC;
 extern u8 D_80078EC1;
 extern int D_800A2E20;
-extern s32 D_800A5E60;
 extern s32 D_800A5E8C;
 extern s32 D_800A5E90;
 extern u8 D_800A5E94;
