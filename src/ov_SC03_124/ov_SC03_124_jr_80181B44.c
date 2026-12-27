@@ -1081,7 +1081,7 @@ void func_801837A4(s32 a0) {
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-/* 0x24-stride record at D_801E1BD0 (4 entries; asm/ov_SC04_018/data/tail18.data.s) */
+/* 0x24-stride record at engData_801EE888 (4 entries; asm/ov_SC04_018/data/tail18.data.s) */
 
 
 void func_80183918(void *arg0) {
@@ -1090,7 +1090,7 @@ void func_80183918(void *arg0) {
 
     if (D_80078EB1 == 7) {
         for (i = 0; i < 4; i++) {
-            Ent_8017D6EC_80183918 *p = &D_801E1BD0[i];
+            Ent_8017D6EC_80183918 *p = &engData_801EE888[i];
 
             p->unk16 = i;
             func_80183C34(p);
@@ -1120,7 +1120,7 @@ void func_801839A8(void *arg0)
         s32 i;
         u8 *base;
 
-        base = (u8 *)D_801E1BD0;
+        base = (u8 *)engData_801EE888;
         count = 0;
         for (i = 0; i < 4; i++) {
             if (*(s32 *)(base + i * 0x24 + 0x1C) == 0) {
@@ -1134,7 +1134,7 @@ void func_801839A8(void *arg0)
     }
 
     for (k = 0; k < 4; k++) {
-        u8 *p = (u8 *)D_801E1BD0 + k * 0x24;
+        u8 *p = (u8 *)engData_801EE888 + k * 0x24;
         s32 c;
 
         if (((Ent_8017D6EC *)p)->unk1C != 0) {
@@ -1198,7 +1198,7 @@ void func_801839A8(void *arg0)
 void func_80183BE4(void) {
 
     s32 i = 0;
-    Ent_8017D6EC *p = &D_801E1BD0[0];
+    Ent_8017D6EC *p = &engData_801EE888[0];
 
     while (i < 4) {
         if (p->unk1C != 0) {
@@ -1218,7 +1218,7 @@ void func_80183C34(void *arg0) {
     s32 h;
     s32 t;
 
-    ((Ent_8017D6EC *)base)->unk0 = (s32)D_80190708;
+    ((Ent_8017D6EC *)base)->unk0 = (s32)engData_80191074;
     ((Ent_8017D6EC *)base)->unk4 = 0;
     ((Ent_8017D6EC *)base)->unk8 = 0;
     ((Ent_8017D6EC *)base)->unkC = 0;
@@ -1294,16 +1294,16 @@ void func_80183E38(void)
     u16 *tbl;
 
     i = 0;
-    tbl = D_80190740;
-    base = D_801E1C60 >> 8;
-    p = D_801E1C64;
+    tbl = engData_8018AA2C;
+    base = engData_801DA9AC >> 8;
+    p = engData_801DA9E8;
     do {
         *p = tbl[(base + i) & 0xF] | 0x8000;
         i = i + 1;
         p = p + 1;
     } while (i < 0x10);
-    guess_AllocRenderWorkRecord((s32)&D_80190760);
-    D_801E1C60 = D_801E1C60 + 0x100;
+    guess_AllocRenderWorkRecord((s32)&engData_8018AA4C);
+    engData_801DA9AC = engData_801DA9AC + 0x100;
 }
 
 

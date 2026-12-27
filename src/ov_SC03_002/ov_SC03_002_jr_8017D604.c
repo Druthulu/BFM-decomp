@@ -848,7 +848,7 @@ void func_8017F500(s32 a0) {
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-/* 0x24-stride record at D_801CB920 (4 entries; asm/ov_SC04_018/data/tail18.data.s) */
+/* 0x24-stride record at engData_801EE888 (4 entries; asm/ov_SC04_018/data/tail18.data.s) */
 
 
 void func_8017F5F8(void *arg0) {
@@ -857,7 +857,7 @@ void func_8017F5F8(void *arg0) {
 
     if (D_80078EB1 == 7) {
         for (i = 0; i < 4; i++) {
-            Ent_8017D6EC_8017F5F8 *p = &D_801CB920[i];
+            Ent_8017D6EC_8017F5F8 *p = &engData_801EE888[i];
 
             p->unk16 = i;
             func_8017F914(p);
@@ -876,7 +876,7 @@ void func_8017F5F8(void *arg0) {
  * (all 0x23C bytes / 143 ins; grep the AAA32294 bytes across asm/ to enumerate them) --
  * func_8017D77C is the only one already banked; all others (incl. this one) were
  * still nonmatching, so this body was derived by remapping func_8017D77C's symbols:
- *   func_8017D77C -> func_8017F688      D_801E6F58   -> D_801CB920
+ *   func_8017D77C -> func_8017F688      D_801E6F58   -> engData_801EE888
  *   func_8017D9B8 -> func_8017F8C4      func_8017DAC4 -> func_8017F9D0
  *   Ent_8017D6EC  -> Ent_8017F688 (own function-suffixed typedef -- same 0x24-stride
  *                     shape as the TU's Ent_8017D6EC_8017F5F8 at TU:3319-3325, but
@@ -913,7 +913,7 @@ void func_8017F688(s32 *arg0)
     if (D_80078EB1 >= 9) {
         n = 0;
         for (j = 0; j < 4; j++) {
-            r = &D_801CB920[j];
+            r = &engData_801EE888[j];
             if (r->unk1C == 0) {
                 n++;
             }
@@ -926,7 +926,7 @@ void func_8017F688(s32 *arg0)
 
     i = 0;
     do {
-        p = (Ent_8017F688 *)((s32)D_801CB920 + i * 0x24);
+        p = (Ent_8017F688 *)((s32)engData_801EE888 + i * 0x24);
         if (p->unk1C == 0) {
             if (((Ent_8017D6EC *)p)->unkC > 0x400) {
                 if (((Ent_8017D6EC *)p)->unk18 != 0) {
@@ -979,7 +979,7 @@ void func_8017F8C4(void)
 {
 
     s32 i = 0;
-    Ent_8017D6EC *p = &D_801CB920[0];
+    Ent_8017D6EC *p = &engData_801EE888[0];
 
     while (i < 4) {
         if (p->unk1C != 0) {
@@ -999,7 +999,7 @@ void func_8017F914(void *arg0) {
     s32 h;
     s32 t;
 
-    ((Ent_8017D6EC *)base)->unk0 = (s32)D_80189408;
+    ((Ent_8017D6EC *)base)->unk0 = (s32)engData_80191074;
     ((Ent_8017D6EC *)base)->unk4 = 0;
     ((Ent_8017D6EC *)base)->unk8 = 0;
     ((Ent_8017D6EC *)base)->unkC = 0;

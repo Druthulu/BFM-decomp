@@ -146,7 +146,7 @@ void func_8017D01C(void) {
     func_8012A094((s32)((u8 *)guess_g_MainCamera));
     func_8017D0D4((void *)((u8 *)guess_g_MainCamera));
     func_8012A094((s32)((u8 *)guess_g_MainCamera));
-    D_801A0C88 = D_801269E8;
+    engData_801A0C88 = D_801269E8;
 }
 
 #define SHARED_FN func_8017D0D4
@@ -173,7 +173,7 @@ void func_8017D110(s32 param_1)
     if (guess_GetPadPressed(&guess_g_PlayerActor) & 3) {
         t = (*(u8 *)(param_1 + 5) + 1) & 1;
         *(u8 *)(param_1 + 5) = t;
-        *(s32 *)(param_1 + 0x14) = D_80182BC4[t];
+        *(s32 *)(param_1 + 0x14) = engData_80182BC4[t];
     }
     sp10 = guess_g_CameraFollowPos;
 
@@ -191,7 +191,7 @@ void func_8017D110(s32 param_1)
     sp18.vz = sp10.vz - sh;
     sp18.vy = sp10.vy;
 
-    *(s16 *)(param_1 + 0xA0) = KR_AS(s32, func_8017D484)(&D_80182B7C, &sp10.vx, &sp18.vx);
+    *(s16 *)(param_1 + 0xA0) = KR_AS(s32, func_8017D484)(&engData_80182B7C, &sp10.vx, &sp18.vx);
 
     if (sp10.vy > 0) {
         sp10.vy = 0;
@@ -205,8 +205,8 @@ void func_8017D110(s32 param_1)
     if (*(s16 *)(param_1 + 0xA0) < 0x480) {
         *(s16 *)(param_1 + 0xA0) = 0x480;
     }
-    D_801A0C88 = func_80012DBC(D_801A0C88, *(s16 *)(param_1 + 0xA0), 4, 1);
-    func_8017D2B8(param_1, D_801A0C88, &sp10.vx);
+    engData_801A0C88 = func_80012DBC(engData_801A0C88, *(s16 *)(param_1 + 0xA0), 4, 1);
+    func_8017D2B8(param_1, engData_801A0C88, &sp10.vx);
 }
 
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);

@@ -81,7 +81,7 @@ void func_8017D1F8(s32 a0) {
     s32 c;
 
     s2 = *(s32 *)(a0 + 0x34);
-    s0 = func_800D21C4(a0, D_80195258, 0x2A);
+    s0 = func_800D21C4(a0, engData_80194744, 0x2A);
     if (s0 == 0) {
         ((void (*)(s32))guess_FreeSmallObject)(a0);
         return;

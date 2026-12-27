@@ -423,7 +423,7 @@ void func_8017BEBC(s32 arg0)
 
 
 /* ---- the four light-volume descriptors (stride 0x1C) --------------------- */
-extern s32 D_80197C34;
+extern s32 engData_801A57CC;
 
 /* ---- the box-containment test for one vertex against one light box ------- */
 #define BOXTEST(F, X, Y, Z, LX, HX, LY, HY, LZ, HZ) \
@@ -538,11 +538,11 @@ void func_8017BF14(s32 arg0, s32 lim)
     r0 = 0;
 
     if (engData_801A57C0[0].f0) {
-        cx0 = D_80197C2C;
-        cy0 = D_80197C2E;
-        r0lo = D_80197C34 - 0x200;
-        r0 = D_80197C34;
-        cz0 = D_80197C30;
+        cx0 = engData_801A57C4;
+        cy0 = engData_801A57C6;
+        r0lo = engData_801A57CC - 0x200;
+        r0 = engData_801A57CC;
+        cz0 = engData_801A57C8;
     } else {
         cz0 = 0x6000;
         cy0 = 0x6000;

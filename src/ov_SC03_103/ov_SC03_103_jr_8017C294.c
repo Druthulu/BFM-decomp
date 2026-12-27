@@ -59,7 +59,7 @@ extern void RotTransSV(void *a0, void *a1, void *a2);
  * differing only in:
  *   - the model header is a separate arg (arg1), parts inline at arg1+0x14,
  *   - every vertex is COPIED into a local SVECTOR2 and its .vy displaced by a
- *     two-tap lookup into the u16 table D_80187B44 (indices from .vz+ang and
+ *     two-tap lookup into the u16 table engData_80187B44 (indices from .vz+ang and
  *     .vx+ang/2, masked 0x1FF)  -> the extra SVECTOR2 vv[4] slot at sp+0xA0,
  *   - only the textured codes survive: 2/3 = POLY_FT4, 6/7 = POLY_FT3
  *     (the 4-node case list groups to two RANGE nodes -> the slti 2/4/8/6 tree),
@@ -262,9 +262,9 @@ void func_8017D174(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
                         vv[1] = *(SVECTOR2 *)vb;
                         vv[2] = *(SVECTOR2 *)vc;
                         w = w >> 16;
-                        vv[0].vy += D_80187B44[(vv[0].vz + ang) & 0x1FF] + D_80187B44[(vv[0].vx + half) & 0x1FF];
-                        vv[1].vy += D_80187B44[(vv[1].vz + ang) & 0x1FF] + D_80187B44[(vv[1].vx + half) & 0x1FF];
-                        vv[2].vy += D_80187B44[(vv[2].vz + ang) & 0x1FF] + D_80187B44[(vv[2].vx + half) & 0x1FF];
+                        vv[0].vy += engData_80187B44[(vv[0].vz + ang) & 0x1FF] + engData_80187B44[(vv[0].vx + half) & 0x1FF];
+                        vv[1].vy += engData_80187B44[(vv[1].vz + ang) & 0x1FF] + engData_80187B44[(vv[1].vx + half) & 0x1FF];
+                        vv[2].vy += engData_80187B44[(vv[2].vz + ang) & 0x1FF] + engData_80187B44[(vv[2].vx + half) & 0x1FF];
                         gte_ldv3c(&vv[0]);
                         gte_rtpt();
                         gte_stflg(&g.flag);
@@ -327,7 +327,7 @@ void func_8017D174(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
                                 case 3:
                                     gte_stsxy3c(&tmpxy[0]);
                                     vv[3] = *(SVECTOR2 *)vd;
-                                    vv[3].vy += D_80187B44[(vv[3].vz + ang) & 0x1FF] + D_80187B44[(vv[3].vx + half) & 0x1FF];
+                                    vv[3].vy += engData_80187B44[(vv[3].vz + ang) & 0x1FF] + engData_80187B44[(vv[3].vx + half) & 0x1FF];
                                     gte_ldv0(&vv[3]);
                                     gte_rtps();
                                     if (tmpxy[0].vx > tmpxy[1].vx) {

@@ -406,16 +406,16 @@ void func_80180A10(void)
     u16 *tbl;
 
     i = 0;
-    tbl = D_80189498;
-    base = D_801B2E88 >> 8;
-    p = D_801B2E8C;
+    tbl = engData_8018AA2C;
+    base = engData_801DA9AC >> 8;
+    p = engData_801DA9E8;
     do {
         *p = tbl[(base + i) & 0xF] | 0x8000;
         i = i + 1;
         p = p + 1;
     } while (i < 0x10);
-    guess_AllocRenderWorkRecord((s32)&D_801894B8);
-    D_801B2E88 = D_801B2E88 + 0x100;
+    guess_AllocRenderWorkRecord((s32)&engData_8018AA4C);
+    engData_801DA9AC = engData_801DA9AC + 0x100;
 }
 
 s32 func_80180A9C(void) {

@@ -791,7 +791,7 @@ extern u8 D_80198121;
 extern u8 D_80198122;
 extern MATRIX engData_801A57A0;
 extern E_3B7AC engData_801A57C0[];
-extern s32 D_80198154[];
+extern s32 engData_801A57CC[];
 extern s32 D_80198160;
 extern u8 D_801981B8;
 extern u8 D_801981B9;

@@ -57,7 +57,7 @@ void func_8013CB5C(void) {
 void func_8013CB84(void) {
 
     extern s32 D_80197CC0;
-    extern s32 D_80197C34[];
+    extern s32 engData_801A57CC[];
     s32 loc = currentLocationId;
     s32 s0 = guess_g_DayPeriod;
     s32 ta, tb, tc, t;
@@ -75,8 +75,8 @@ void func_8013CB84(void) {
         D_8019692C = 1;
         D_80196920 = 1;
         if (D_80196940 & 2) {
-            if (s0 == 4) { D_80197C34[0] = 0x100; D_80197C40 = 0x80; }
-            if (s0 == 0) { D_80197C34[0] = 0x100; D_80197C40 = 0; }
+            if (s0 == 4) { engData_801A57CC[0] = 0x100; D_80197C40 = 0x80; }
+            if (s0 == 0) { engData_801A57CC[0] = 0x100; D_80197C40 = 0; }
         }
     }
     if (D_8019692C != 0) {
@@ -301,7 +301,7 @@ void func_8013D330(void) {
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (match_one 90/90); base &guess_g_PlayerRecord cached in a pointer local so gcc pins it into callee-saved $s1 and hoists the addr to the prologue (live across all 4 calls); direct array access guess_g_PlayerRecord[0x37] instead folds %lo per use (no $s1, frame 0x18 not 0x20)
 
-extern s32 D_80197C34[];
+extern s32 engData_801A57CC[];
 
 void func_8013D3D4(int param_1, int param_2)
 {
@@ -328,15 +328,15 @@ void func_8013D3D4(int param_1, int param_2)
         }
         func_8013CF68();
         if ((D_80196940 & 2) != 0) {
-            D_80197C34[0] = 0x140;
-            D_80197C34[3] = 0x80;
+            engData_801A57CC[0] = 0x140;
+            engData_801A57CC[3] = 0x80;
             if (p[0x37] == 4) {
-                D_80197C34[0] = 0x140;
-                D_80197C34[3] = 0;
+                engData_801A57CC[0] = 0x140;
+                engData_801A57CC[3] = 0;
             }
             if (p[0x37] == 0) {
-                D_80197C34[0] = 0x140;
-                D_80197C34[3] = 0x80;
+                engData_801A57CC[0] = 0x140;
+                engData_801A57CC[3] = 0x80;
             }
         }
     }

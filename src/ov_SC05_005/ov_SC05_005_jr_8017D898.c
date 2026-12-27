@@ -143,7 +143,7 @@ void func_8017E9F8(void) {
     func_8012A094((s32)((u8 *)guess_g_MainCamera));
     func_8017EAB0((void *)((u8 *)guess_g_MainCamera));
     func_8012A094((s32)((u8 *)guess_g_MainCamera));
-    D_801B1EB8 = D_801269E8;
+    engData_801B5E28 = D_801269E8;
 }
 
 #define SHARED_FN func_8017EAB0
@@ -215,8 +215,8 @@ void func_8017EAEC(s32 a0) {
     sp18.vy = sp10.vy;
     r = KR_AS(s32, func_8017EE64)(D_80186058, &sp10.vx, &sp18.vx);
     /* §286: the store must ride the jal's delay slot -- see header. */
-    D_801B1EB8 = func_80012DBC(D_801B1EB8, (s16)r, 4, (*(s16 *)(a0 + 0xA0) = r, 1));
-    func_8017EC98(a0, D_801B1EB8, &sp10.vx);
+    engData_801B5E28 = func_80012DBC(engData_801B5E28, (s16)r, 4, (*(s16 *)(a0 + 0xA0) = r, 1));
+    func_8017EC98(a0, engData_801B5E28, &sp10.vx);
 }
 
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);

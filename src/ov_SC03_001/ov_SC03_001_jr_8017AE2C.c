@@ -233,7 +233,7 @@ void func_8017BF50(s32 a0)
     s3 = a0;
     s0 = *(s16 **)(s3 + 0xDC);
     if (s0 != 0) {
-        s2 = D_801EE680;
+        s2 = engData_801EE680;
         s4 = 0;
         buf.unk6.s = 0x158;
         buf.unkA.s = 0;
@@ -280,7 +280,7 @@ void func_8017C094(void) {
 
     func_800D23D0(diffs);
 
-    D_801EE880 = (u16)diffs[1];
+    engData_801EE880 = (u16)diffs[1];
 }
 
 void func_8017C100(s32 param_1)
@@ -289,9 +289,9 @@ void func_8017C100(s32 param_1)
 
     s0 = ((Unkstruct_8011DB30 *)param_1)->unk20.val;
     if (((Unkstruct_8011DB30 *)param_1)->unk2C.i.hi.s == 0) {
-        func_8001CB6C((u8 *)s0, (s32)D_80190EF8, 0x3c0, 0xa0);
+        func_8001CB6C((u8 *)s0, (s32)engData_80190EF8, 0x3c0, 0xa0);
     } else {
-        func_8001CC3C(s0, (s32)D_80190EF8, 0x3c0, 0xa0);
+        func_8001CC3C(s0, (s32)engData_80190EF8, 0x3c0, 0xa0);
     }
     ((Unkstruct_800B5BD8 *)s0)->head.unk24.b.unk27.u = 0xfc;
     ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk1A.u = 0x3c00;
@@ -313,7 +313,7 @@ void func_8017C1AC(s32 param_1)
     s0 = *(s32 *)(param_1 + 0x20);
     sv4.vx = -0x20;
     sv4.vz = 0;
-    sv4.vy = D_801EE880;
+    sv4.vy = engData_801EE880;
     a1 = *(s32 *)(s0 + 0x34);
     RotMatrixYXZ(&sv4, a1);
 }
@@ -331,7 +331,7 @@ void func_8017C1EC(s32 a0)
         return;
     }
 
-    func_8001C810(s0, (s32)D_80190F74);
+    func_8001C810(s0, (s32)engData_80190F74);
     guess_StartActorSequence(a0, (s32)engData_8017EF34);
 
     ((Unkstruct_801202A0 *)a0)->unk20.p = s0;
@@ -344,7 +344,7 @@ void func_8017C1EC(s32 a0)
 
     ((void (*)(s32))func_8012B260)(a0);
 
-    ((Unkstruct_801202A0 *)a0)->unk58 = (s32)D_80190F7C;
+    ((Unkstruct_801202A0 *)a0)->unk58 = (s32)engData_80190F7C;
     CAST_SIGN(u16, a0, 0x2) += 1;
 }
 
@@ -378,7 +378,7 @@ void func_8017C1EC(s32 a0)
 //   guess_g_PlayerPosY    TU:1790/2726/3054  `extern u16` -> cast to s16* at the use site (the
 //                 load is `lh`), exactly as TU:3085 already does.
 //   RotMatrixZYX TU:3105            `extern void RotMatrixZYX(s32, s32)` — reused verbatim.
-//   D_801EE880    not declared anywhere in include/ or src/ (incl. engine_core.h macro
+//   engData_801EE880    not declared anywhere in include/ or src/ (incl. engine_core.h macro
 //                 bodies) — this is its first declaration.  Data: 4 shorts @ tail18.
 
 #include "common.h"
@@ -400,8 +400,8 @@ void func_8017C2B0(s32 a0)
         ((Unkstruct_8017C2B0_4 *)a0)->unk5C.h.unk5C = 0x800;
     }
 
-    if (((Unkstruct_8017C2B0_5 *)s0)->head.unk10.w.unk12.s != D_801EE880) {
-        ((Unkstruct_8017C2B0_5 *)s0)->head.unk10.w.unk12.s = D_801EE880;
+    if (((Unkstruct_8017C2B0_5 *)s0)->head.unk10.w.unk12.s != engData_801EE880) {
+        ((Unkstruct_8017C2B0_5 *)s0)->head.unk10.w.unk12.s = engData_801EE880;
         RotMatrixZYX(((Unkstruct_8017C2B0_4 *)a0)->unk20.val + 0x10, ((Unkstruct_8017C2B0_4 *)a0)->unk20.val + 0x34);
         ((Unkstruct_8017C2B0_5 *)s0)->head.unk2C.u |= 0x11;
     }
@@ -453,7 +453,7 @@ void func_8017C374(s32 param_1) {
         i = i + 1;
     } while (i < 3);
 
-    node = func_800D222C(param_1, &D_80190FA4, 0xFD);
+    node = func_800D222C(param_1, &engData_8018A508, 0xFD);
     if (node != 0) {
         *(s32 *)(param_1 + 0x20) = node;
         CAST_WIDTH(u32, node, 4) = CAST_WIDTH(u32, node, 4) | 0x5D000100;
@@ -490,7 +490,7 @@ void func_8017C608(s32 a0) {
     s32 buf[12];
 
     (void)&buf;
-    r = func_800D222C(a0, &D_80190FB0, 0x18);
+    r = func_800D222C(a0, &engData_8018A514, 0x18);
     if (r != 0) {
         *(s32 *)(a0 + 0x20) = r;
         CAST_WIDTH(u32, r, 4) = CAST_WIDTH(u32, r, 4) | 0x5C000140;
@@ -812,7 +812,7 @@ void func_8017DCE4(s32 a0)
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-/* 0x24-stride record at D_801EE888 (4 entries; asm/ov_SC04_018/data/tail18.data.s) */
+/* 0x24-stride record at engData_801EE888 (4 entries; asm/ov_SC04_018/data/tail18.data.s) */
 
 
 void func_8017DEE8(void *arg0) {
@@ -821,7 +821,7 @@ void func_8017DEE8(void *arg0) {
 
     if (D_80078EB1 == 7) {
         for (i = 0; i < 4; i++) {
-            Ent_8017D6EC_8017DEE8 *p = &D_801EE888[i];
+            Ent_8017D6EC_8017DEE8 *p = &engData_801EE888[i];
 
             p->unk16 = i;
             func_8017E204(p);
@@ -850,7 +850,7 @@ void func_8017DF78(void *arg0)
         s32 i;
         u8 *base;
 
-        base = (u8 *)D_801EE888;
+        base = (u8 *)engData_801EE888;
         count = 0;
         for (i = 0; i < 4; i++) {
             if (*(s32 *)(base + i * 0x24 + 0x1C) == 0) {
@@ -864,7 +864,7 @@ void func_8017DF78(void *arg0)
     }
 
     for (k = 0; k < 4; k++) {
-        u8 *p = (u8 *)D_801EE888 + k * 0x24;
+        u8 *p = (u8 *)engData_801EE888 + k * 0x24;
         s32 c;
 
         if (((Ent_8017D6EC *)p)->unk1C != 0) {
@@ -929,7 +929,7 @@ void func_8017E1B4(void)
 {
 
     s32 i = 0;
-    Ent_8017D6EC *p = &D_801EE888[0];
+    Ent_8017D6EC *p = &engData_801EE888[0];
 
     while (i < 4) {
         if (p->unk1C != 0) {
@@ -949,7 +949,7 @@ void func_8017E204(void *arg0) {
     s32 h;
     s32 t;
 
-    ((Ent_8017D6EC *)base)->unk0 = (s32)D_80191074;
+    ((Ent_8017D6EC *)base)->unk0 = (s32)engData_80191074;
     ((Ent_8017D6EC *)base)->unk4 = 0;
     ((Ent_8017D6EC *)base)->unk8 = 0;
     ((Ent_8017D6EC *)base)->unkC = 0;
@@ -1027,16 +1027,16 @@ void func_8017E408(void)
     u16 *tbl;
 
     i = 0;
-    tbl = D_801910AC;
-    base = D_801EE918 >> 8;
-    p = D_801EE91C;
+    tbl = engData_8018AA2C;
+    base = engData_801DA9AC >> 8;
+    p = engData_801DA9E8;
     do {
         *p = tbl[(base + i) & 0xF] | 0x8000;
         i = i + 1;
         p = p + 1;
     } while (i < 0x10);
-    guess_AllocRenderWorkRecord((s32)&D_801910CC);
-    D_801EE918 = D_801EE918 + 0x100;
+    guess_AllocRenderWorkRecord((s32)&engData_8018AA4C);
+    engData_801DA9AC = engData_801DA9AC + 0x100;
 }
 
 

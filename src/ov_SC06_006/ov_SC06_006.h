@@ -882,7 +882,7 @@ extern s16 D_801F8A14; /* shake Z out */
 extern u8 D_801F8A18;
 extern MATRIX engData_801A57A0;
 extern E_3B7AC engData_801A57C0[];
-extern s32 D_801F8A4C[];
+extern s32 engData_801A57CC[];
 extern s32 D_801F8A58;
 extern u8 D_801F8AB0;
 extern u8 D_801F8AB1;

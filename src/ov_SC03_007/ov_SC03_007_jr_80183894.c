@@ -638,7 +638,7 @@ void func_8018471C(s32 a0) {
     *(s16 *)(vp + 0x1A) = 0x3800;
     *(s16 *)(vp + 0x18) = 0x3800;
 
-    *(s32 *)&D_801EB140 = CAST_SIGN(s16, a0, 0x88) << 16;
+    *(s32 *)&engData_801EB430 = CAST_SIGN(s16, a0, 0x88) << 16;
     *(s32 *)&D_801EB144 = CAST_SIGN(s16, a0, 0x8A) << 16;
     D_801EB148 = CAST_SIGN(s16, a0, 0x8C) << 16;
 
@@ -708,11 +708,11 @@ void func_801848BC(s32 a0) {
 
                 x = CAST_SIGN(s16, a0, 0x88) - 0x200;
                 x += (r & 0x7F) << 3;
-                D_801EB14C = x << 16;
+                engData_801EB43C = x << 16;
 
                 y = CAST_SIGN(s16, a0, 0x8C) - 0x200;
                 y += (u32)(r & 0x7F00) >> 5;
-                D_801EB154 = y << 16;
+                engData_801EB444 = y << 16;
             } else {
                 func_80185948((s16 *)a0);
                 ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u =
@@ -720,7 +720,7 @@ void func_801848BC(s32 a0) {
             }
         } else {
             for (i = 0; i < 2; i++) {
-                ((s32 *)&D_801EB14C)[i] = ((s32 *)&D_801EB140)[i];
+                ((s32 *)&engData_801EB43C)[i] = ((s32 *)&engData_801EB430)[i];
             }
         }
 
@@ -729,7 +729,7 @@ void func_801848BC(s32 a0) {
             i = 2;
         }
 
-        ret = func_8012BB3C(a0 + 4, (s32)&D_801EB14C,
+        ret = func_8012BB3C(a0 + 4, (s32)&engData_801EB43C,
                             *(s16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x12), i);
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u =
             ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u + ret;
@@ -809,7 +809,7 @@ void func_80184AFC(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unk1C = v;
     if (v != 0) {
         if ((v & 3) == 0) {
-            if (func_8012BC60((void *)(a0 + 4), (void *)&D_801EB14C) < 0x900) {
+            if (func_8012BC60((void *)(a0 + 4), (void *)&engData_801EB43C) < 0x900) {
                 ((Unkstruct_801202A0 *)a0)->unk1C = 1;
             }
         }
@@ -817,7 +817,7 @@ void func_80184AFC(s32 a0) {
             s32 r;
             s32 p;
             s32 ang;
-            r = func_8012BB3C(a0 + 4, (s32)&D_801EB14C,
+            r = func_8012BB3C(a0 + 4, (s32)&engData_801EB43C,
                               *(s16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x12), 8);
             p = ((Unkstruct_801202A0 *)a0)->unk20.p;
             ((Unkstruct_8001C9D0 *)p)->head.unk10.w.unk12.u = ((Unkstruct_8001C9D0 *)p)->head.unk10.w.unk12.u + r;
@@ -1406,22 +1406,22 @@ void func_80185948(s16 *a0) {
     s32 sp10[2];
     s32 a, b, t, r, off, x, y;
 
-    a = (func_8012B6D4(&aD80126B5C_s, &D_801EB140) >> 7) & 0x18;
-    b = func_8012B6D4(a0 + 2, &D_801EB140);
+    a = (func_8012B6D4(&aD80126B5C_s, &engData_801EB430) >> 7) & 0x18;
+    b = func_8012B6D4(a0 + 2, &engData_801EB430);
     t = a | ((b >> 9) & 7);
-    off = D_8018C7AC[t] << 2;
+    off = engData_80194A94[t] << 2;
     r = rand();
 
     /* The struct reads are plain INDIRECT_REFs, not ARRAY_REFs: an `a0[0x46]` here sets
        MEM_IN_STRUCT_P, which lets gcc-2.7.2's true_dependence() drop the dependence against
-       the constant-address store and hoist the second `lh` above `sw D_801EB14C`. */
-    x = CAST_SIGN(s16, (s32)a0, 0x88) + *(s16 *)((u8 *)D_8018C7CC + off) - 0x100;
+       the constant-address store and hoist the second `lh` above `sw engData_801EB43C`. */
+    x = CAST_SIGN(s16, (s32)a0, 0x88) + *(s16 *)((u8 *)engData_80194AB4 + off) - 0x100;
     x += (r & 0x7F) << 2;
-    D_801EB14C = x << 16;
+    engData_801EB43C = x << 16;
 
-    y = CAST_SIGN(s16, (s32)a0, 0x8C) + *(s16 *)((u8 *)D_8018C7CE + off) - 0x100;
+    y = CAST_SIGN(s16, (s32)a0, 0x8C) + *(s16 *)((u8 *)engData_80194AB6 + off) - 0x100;
     y += (unsigned)(r & 0x7F00) >> 6;
-    D_801EB154 = y << 16;
+    engData_801EB444 = y << 16;
 }
 
 s32 func_80185A24(s32 arg0) {

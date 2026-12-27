@@ -101,7 +101,7 @@ void func_8017CDD8(s32 param_1) {
         i = i + 1;
     } while (i < 3);
 
-    node = func_800D222C(param_1, &D_80182474, 0xFD);
+    node = func_800D222C(param_1, &engData_8018A508, 0xFD);
     if (node != 0) {
         *(s32 *)(param_1 + 0x20) = node;
         CAST_WIDTH(u32, node, 4) = CAST_WIDTH(u32, node, 4) | 0x5D000100;
@@ -138,7 +138,7 @@ void func_8017D06C(s32 a0) {
     s32 buf[12];
 
     (void)&buf;
-    r = func_800D222C(a0, &D_80182480, 0x18);
+    r = func_800D222C(a0, &engData_8018A514, 0x18);
     if (r != 0) {
         *(s32 *)(a0 + 0x20) = r;
         CAST_WIDTH(u32, r, 4) = CAST_WIDTH(u32, r, 4) | 0x5C000140;
@@ -311,16 +311,16 @@ void func_8017D818(void)
     u16 *tbl;
 
     i = 0;
-    tbl = D_80182578;
-    base = D_80194860 >> 8;
-    p = D_80194864;
+    tbl = engData_8018AA2C;
+    base = engData_801DA9AC >> 8;
+    p = engData_801DA9E8;
     do {
         *p = tbl[(base + i) & 0xF] | 0x8000;
         i = i + 1;
         p = p + 1;
     } while (i < 0x10);
-    guess_AllocRenderWorkRecord((s32)&D_80182598);
-    D_80194860 = D_80194860 + 0x100;
+    guess_AllocRenderWorkRecord((s32)&engData_8018AA4C);
+    engData_801DA9AC = engData_801DA9AC + 0x100;
 }
 
 #define SHARED_FN func_8017D8A4

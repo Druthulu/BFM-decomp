@@ -1101,7 +1101,7 @@ void func_80180E38(s32 param_1) {
         i = i + 1;
     } while (i < 3);
 
-    node = func_800D222C(param_1, &D_8018F598, 0xFD);
+    node = func_800D222C(param_1, &engData_8018A508, 0xFD);
     if (node != 0) {
         *(s32 *)(param_1 + 0x20) = node;
         CAST_WIDTH(u32, node, 4) = CAST_WIDTH(u32, node, 4) | 0x5D000100;
@@ -1159,7 +1159,7 @@ void func_801810CC(s32 a0) {
     s32 buf[12];
 
     (void)&buf;
-    r = func_800D222C(a0, &D_8018F5A4, 0x18);
+    r = func_800D222C(a0, &engData_8018A514, 0x18);
     if (r != 0) {
         *(s32 *)(a0 + 0x20) = r;
         CAST_WIDTH(u32, r, 4) = CAST_WIDTH(u32, r, 4) | 0x5C000140;
@@ -1184,7 +1184,7 @@ void func_801810CC(s32 a0) {
  * Decls copied VERBATIM from the TU:
  *   src/ov_SC02_027/ov_SC02_027_jr_8017AE2C.c:168  ApplyMatrixSV
  *   src/ov_SC02_027/ov_SC02_027_jr_8017AE2C.c:1698 RotMatrixYXZ
- * D_801EA8F8..D_801EA920 are NOT declared anywhere in the TU (grepped whole file).
+ * engData_801EB1B0..engData_801EB1D8 are NOT declared anywhere in the TU (grepped whole file).
  */
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
@@ -1233,15 +1233,15 @@ void func_801811D4(s32 param_1, s32 param_2)
     vec.vz = 0x100;
     ApplyMatrixSV(&mtx, &vec, &vec);
 
-    D_801EA918 = vec.vx;
-    D_801EA908 = vec.vx;
-    D_801EA8F8 = vec.vx;
-    D_801EA91C = vec.vy;
-    D_801EA90C = vec.vy;
-    D_801EA8FC = vec.vy;
-    D_801EA920 = vec.vz;
-    D_801EA910 = vec.vz;
-    D_801EA900 = vec.vz;
+    engData_801EB1D0 = vec.vx;
+    engData_801EB1C0 = vec.vx;
+    engData_801EB1B0 = vec.vx;
+    engData_801EB1D4 = vec.vy;
+    engData_801EB1C4 = vec.vy;
+    engData_801EB1B4 = vec.vy;
+    engData_801EB1D8 = vec.vz;
+    engData_801EB1C8 = vec.vz;
+    engData_801EB1B8 = vec.vz;
 }
 
 
@@ -1274,14 +1274,14 @@ void func_801811D4(s32 param_1, s32 param_2)
  *   D_801152BA     TU:3657      extern u16 D_801152BA;   (the SIGNED uses need an (s16) cast:
  *                               combine folds (s16)(u16 mem) back to a plain `lh`)
  *   D_80115214     TU:3432/3658 extern s16 D_80115214;
- *   D_801EA8F8     TU:3333      extern s32 D_801EA8F8;
+ *   engData_801EB1B0     TU:3333      extern s32 engData_801EB1B0;
  * guess_FreeActorDuringSpawn / guess_InitActorModel are absent from the TU; the canonical engine_core.h forms
  * are reused verbatim (DEFINE_func_8012CAE4 @15355 `void guess_FreeActorDuringSpawn(void *a0)`,
  * DEFINE_func_8012C354 @15748 `s32 guess_InitActorModel(s32 a0, s32 a1)`).
- * D_8018F5E8 / D_8018F624 / D_801CFDF0 / every D_801D9E9x-ECx / D_801EA9A8 appear nowhere
- * in the TU or engine_core.h (only D_801EA8F8..EB8 and D_801D9F00..F06 are declared there).
- * D_801CFE18 is declared BLOCK-SCOPE here on purpose: the TU's only other declaration
- * (TU:3587, `extern Rec_8017C738 D_801CFE18[];`) is itself block-scope inside func_8017C738,
+ * engData_80194780 / engData_801947BC / engData_801E5E08 / every D_801D9E9x-ECx / engData_801EB260 appear nowhere
+ * in the TU or engine_core.h (only engData_801EB1B0..EB8 and D_801D9F00..F06 are declared there).
+ * engData_801E5E30 is declared BLOCK-SCOPE here on purpose: the TU's only other declaration
+ * (TU:3587, `extern Rec_8017C738 engData_801E5E30[];`) is itself block-scope inside func_8017C738,
  * so neither is a file-scope decl the other can collide with.
  *
  * THE 0x6C-BYTE TABLE COPY.  9 x 12-byte records = 108 bytes at alignment 2, so
@@ -1300,10 +1300,10 @@ void func_801811D4(s32 param_1, s32 param_2)
  *     still +1 in 2.7.2 (insn_cost is dep-kind-blind, sched.md [A23]), lifting pri(sh) to 2 so
  *     the store is picked first by the backward scheduler and lands LAST, at index 93.
  *
- *  2. `tbl` and `tbl2` MUST BE TWO SEPARATE LOCALS.  One shared `tbl` gives the D_801EA9A8
+ *  2. `tbl` and `tbl2` MUST BE TWO SEPARATE LOCALS.  One shared `tbl` gives the engData_801EB260
  *     address pseudo REG_N_SETS==2, which KILLS the birthing boost (birthing_insn_p,
  *     sched.c:2469/2490): the unboosted `la $a0` then floats to the front of the pri-1 group
- *     and lands at index 86, shoving `la $a2,D_801CFE18` to 88 (this was the entire 7-insn
+ *     and lands at index 86, shoving `la $a2,engData_801E5E30` to 88 (this was the entire 7-insn
  *     residual: 86..92 rotated).  Splitting the two uses makes each pseudo single-set, the
  *     boost raises `la $a0` to its consumer's priority so it sinks to 91, and `la $a2` — whose
  *     pseudo IS genuinely multi-set (expand_block_move increments it in both copy loops, so it
@@ -1318,7 +1318,7 @@ void func_80181304(s32 a0) {
     extern u16 D_801152BA;
     extern s16 D_80115214;
     /* 9 x 12-byte records = 0x6C bytes, alignment 2 */
-    extern Blk027_80181304 D_801CFE18;
+    extern Blk027_80181304 engData_801E5E30;
 
     u8 *v1;
     s32 s1;
@@ -1339,13 +1339,13 @@ void func_80181304(s32 a0) {
     }
 
     if (((Unkstruct_801202A0 *)a0)->unk20.p == 0) {
-        if (guess_InitActorModel(a0, (s32)D_8018F5E8) == 0) {
+        if (guess_InitActorModel(a0, (s32)engData_80194780) == 0) {
             return;
         }
-        func_8001C810(((Unkstruct_801202A0 *)a0)->unk20.p, (s32)&D_801CFDF0);
-        guess_StartActorSequence(a0, (void *)&D_8018F624[(s16)D_801152BA * 16]);
+        func_8001C810(((Unkstruct_801202A0 *)a0)->unk20.p, (s32)&engData_801E5E08);
+        guess_StartActorSequence(a0, (void *)&engData_801947BC[(s16)D_801152BA * 16]);
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk2C.u |= 0x20;
-        *(s32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x80) = (s32)&D_801EA8F8;
+        *(s32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x80) = (s32)&engData_801EB1B0;
         *(s32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x4) |= 0x40000000;
         ((Unkstruct_801202A0 *)a0)->extE.kSC02_011_8017CF54.unkAE = -3;
     }
@@ -1355,19 +1355,19 @@ void func_80181304(s32 a0) {
         return;
     }
 
-    p = &D_801EA928;
+    p = &engData_801EB1E0;
     ((Unkstruct_801202A0 *)a0)->unkCC.val = s1;
     func_8001CD50(s1, (s32)p);
 
-    D_801EA92A = 0x80;
+    engData_801EB1E2 = 0x80;
     *p = 0x80;
-    D_801EA929 = 0xE0;
-    D_801EA92D = 0;
-    D_801EA92C = 0;
-    D_801EA92E = 0;
+    engData_801EB1E1 = 0xE0;
+    engData_801EB1E5 = 0;
+    engData_801EB1E4 = 0;
+    engData_801EB1E6 = 0;
     guess_BuildCircle12Points(p, 0x38);
 
-    tbl = D_801EA9A8;
+    tbl = engData_801EB260;
     idx = (s16)D_801152BA;
     dst = &tbl[idx];
     *(s16 *)(s1 + 0x10) = 0x400;
@@ -1378,20 +1378,20 @@ void func_80181304(s32 a0) {
     *(s16 *)(s1 + 0xC) = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
     *(s32 *)(s1 + 0x4) |= 0x50000000;
 
-    D_801EA926 = 0xFF;
-    D_801EA934 = 0xFF;
-    D_801EA916 = 0xFF;
-    D_801EA914 = 0xFF;
-    D_801EA906 = 0xFF;
-    D_801EA904 = 0xFF;
-    D_801EA925 = 0x80;
-    D_801EA915 = 0x80;
-    D_801EA905 = 0x80;
+    engData_801EB1DE = 0xFF;
+    engData_801EB1EC = 0xFF;
+    engData_801EB1CE = 0xFF;
+    engData_801EB1CC = 0xFF;
+    engData_801EB1BE = 0xFF;
+    engData_801EB1BC = 0xFF;
+    engData_801EB1DD = 0x80;
+    engData_801EB1CD = 0x80;
+    engData_801EB1BD = 0x80;
 
-    *dst = D_801CFE18;
+    *dst = engData_801E5E30;
 
     i = 5;
-    tbl2 = D_801EA9A8;
+    tbl2 = engData_801EB260;
     ((Unkstruct_801202A0 *)a0)->unkD8.val = (s32)&tbl2[(s16)D_801152BA];
 
     while (i < 0x28) {
@@ -1426,7 +1426,7 @@ void func_80181304(s32 a0) {
  *   func_80178B18  TU:2539/3653
  *   func_801811D4  TU:3465/3542 (void return)
  *   D_80115214     TU:3547
- * func_8012BD14 / D_8018F61C / D_8018F680 appear nowhere in the TU; the
+ * func_8012BD14 / engData_801947B4 / engData_80194818 appear nowhere in the TU; the
  * canonical engine_core.h form of func_8012BD14 is `void func_8012BD14(s32)`
  * (DEFINE_func_8012BD14), so it is declared void and the s32 return is taken
  * through a cast at the call site (idiom 9). */
@@ -1471,7 +1471,7 @@ void func_80181690(s32 a0) {
 
     if (((Unkstruct_801202A0 *)a0)->unk5C.h.unk5E != 0) {
         for (i = 0; (u16)i < 8; i++) {
-            if (((Unkstruct_801202A0 *)a0)->unk5C.h.unk5E == D_8018F61C[i]) {
+            if (((Unkstruct_801202A0 *)a0)->unk5C.h.unk5E == engData_801947B4[i]) {
                 func_801746A4();
                 ((Unkstruct_801202A0 *)a0)->unk1C = 0x20;
                 ((Unkstruct_801202A0 *)a0)->unk2 += 1;
@@ -1504,7 +1504,7 @@ void func_80181690(s32 a0) {
                 return;
             }
         }
-        func_80178B18(a0, D_8018F680);
+        func_80178B18(a0, engData_80194818);
         ((Unkstruct_801202A0 *)a0)->unk10A.h = 1;
         ((Unkstruct_801202A0 *)a0)->unk2 = 0xA;
     } else {
@@ -1515,7 +1515,7 @@ void func_80181690(s32 a0) {
 extern void func_800D23D0(void *a0);
 
 /* 0x801DA0F0 has no symbol (it is interior to D_801DA084); the real relocs
- * in the .s are D_801EAB6C/108/10C, with $s0 = D_801EAB6C - 0x14. */
+ * in the .s are engData_801EB424/108/10C, with $s0 = engData_801EB424 - 0x14. */
 
 void func_80181908(s32 a0) {
 
@@ -1528,16 +1528,16 @@ void func_80181908(s32 a0) {
         return;
     }
 
-    p = &D_801EA968;
+    p = &engData_801EB220;
     ((Unkstruct_801202A0 *)a0)->unkD0.val = v0;
     func_8001CD50(v0, (s32)p);
 
-    D_801EA969 = 0xFF;
-    D_801EA96A = 0xFF;
+    engData_801EB221 = 0xFF;
+    engData_801EB222 = 0xFF;
     *p = 0xFF;
-    D_801EA96E = 8;
-    D_801EA96C = 8;
-    D_801EA96D = 0x18;
+    engData_801EB226 = 8;
+    engData_801EB224 = 8;
+    engData_801EB225 = 0x18;
     guess_BuildCircle12Points(p, 0x100);
 
     sp[0] = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
@@ -1545,13 +1545,13 @@ void func_80181908(s32 a0) {
     sp[2] = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
     func_800D20C0(&sp[0], &sp[4], 5);
 
-    D_801EAB6C[0] = sp[0];
-    D_801EAB6C[1] = sp[1];
-    D_801EAB6C[2] = sp[2];
+    engData_801EB424[0] = sp[0];
+    engData_801EB424[1] = sp[1];
+    engData_801EB424[2] = sp[2];
     func_800D23D0(&sp[4]);
-    RotMatrixYXZ(&sp[4], &D_801EAB6C[-5]);
+    RotMatrixYXZ(&sp[4], &engData_801EB424[-5]);
 
-    ((Unkstruct_800B5BD8 *)v0)->unk34.s = (s32)&D_801EAB6C[-5];
+    ((Unkstruct_800B5BD8 *)v0)->unk34.s = (s32)&engData_801EB424[-5];
     ((Unkstruct_800B5BD8 *)v0)->head.unk18.w.unk1A.s = 0;
     ((Unkstruct_800B5BD8 *)v0)->head.unk18.w.unk18.s = 0;
     ((Unkstruct_800B5BD8 *)v0)->head.unk4.s |= 0x50000000;
@@ -1559,9 +1559,9 @@ void func_80181908(s32 a0) {
 }
 
 void func_80181A50(s32 a0) {
-    extern Rec_8017C738_80181A50 D_801CFE18[];
+    extern Rec_8017C738_80181A50 engData_801E5E30[];
 
-    Rec_8017C738_80181A50 *q = D_801CFE18;
+    Rec_8017C738_80181A50 *q = engData_801E5E30;
     Rec_8017C738_80181A50 *p = *(Rec_8017C738_80181A50 **)(a0 + 0xD8);
     u8 *v1 = *(u8 **)(a0 + 0xDC);
     s32 s1 = ((Unkstruct_801202A0 *)a0)->unkD0.val;
@@ -1840,7 +1840,7 @@ void func_801822FC(int param_1)
 
 
 /* func_80182348 — 4-point primitive sweep driven by the 44-byte curve table
- * D_8018F6FC.  Builds a rotation matrix from the entity's angle @0x12, then a
+ * engData_8018A238.  Builds a rotation matrix from the entity's angle @0x12, then a
  * translation from the sub-object @0x34, then walks the table three times
  * (10 x stride-4, 20 x stride-2, 20 x stride-2 guarded by the s16 @0x2A).
  */
@@ -1887,7 +1887,7 @@ void func_80182348(int param_1)
     rot.vz = ((Unkstruct_801202A0 *)obj)->unkC.i.hi.u;
     func_80017E68(&rot, &mtx);
 
-    p = D_8018F6FC;
+    p = engData_8018A238;
     i = 0;
     do {
         prim.unk0.v1.unk0.v1.unk0[0].vx = (s8)*p++;
@@ -1901,7 +1901,7 @@ void func_80182348(int param_1)
     } while (i < 10);
 
     prim.unk20.v2.unk0.v1.unk0[0].r = prim.unk20.v2.unk0.v1.unk0[0].g = prim.unk20.v2.unk0.v1.unk0[0].b = 0;
-    p = D_8018F6FC;
+    p = engData_8018A238;
     i = 0;
     do {
         prim.unk0.v1.unk0.v1.unk0[2].vx = (s8)*p++;
@@ -1917,7 +1917,7 @@ void func_80182348(int param_1)
     } while (i < 0x14);
 
     if (((Unkstruct_8011D030 *)param_1)->unk24.w.unk2A.s != 0) {
-        p = D_8018F6FC;
+        p = engData_8018A238;
         i = 0;
         do {
             prim.unk0.v1.unk0.v1.unk0[0].vx = prim.unk0.v1.unk0.v1.unk0[2].vx = (s8)*p++;
@@ -2194,7 +2194,7 @@ void func_80182C28(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     buf.unk8.s = arg3;
     buf.unkA.s = 0;
     buf.unkE.s = arg2;
-    buf.unk10 = D_8018F77C[(s16)arg2];
+    buf.unk10 = engData_801942F0[(s16)arg2];
 
     v0 = ((s32 (*)(void *))func_8012C750)(&buf);
     if (v0 != 0) {
@@ -2313,8 +2313,8 @@ void func_80182D5C(void) {
  *  5. STATEMENT ORDER for the constant 2 (§136 idiom 4, refined).  The
  *     constant is CSE'd into one pseudo whose `addiu $v1,$zero,2` is hoisted
  *     by the scheduler in proportion to how early its first consumer sits in
- *     the RTL.  Writing `D_801EABD8/514 = 2` AFTER the four zero byte stores
- *     but BEFORE `D_801EAC0C = 4` is what puts the `li 2` right behind the
+ *     the RTL.  Writing `engData_801E4330/514 = 2` AFTER the four zero byte stores
+ *     but BEFORE `engData_801E4364 = 4` is what puts the `li 2` right behind the
  *     `li 0x40` (24 insns ahead of its use) while leaving the emitted store
  *     order at 572/56E/56A/566, 548, 514, 57C.  Putting it any earlier drags
  *     the stores with it; any later leaves the `li` one slot low
@@ -2335,16 +2335,16 @@ void func_80182E44(void *a0) {
     s32 obj;
     void *bank;
 
-    D_8018F778 = 0;
-    D_8018F76C = 0;
-    D_8018F760 = 0;
+    engData_801942EC = 0;
+    engData_801942E0 = 0;
+    engData_801942D4 = 0;
 
     if (*(s32 *)((s32)a0 + 0xD0) == 0) {
         obj = ((s32 (*)(void))guess_AllocSpriteObjectHigh)();
         if (obj == 0) {
             return;
         }
-        bank = D_801EAB78;
+        bank = engData_801E42D0;
         guess_SjisToGlyphCodes(*(void **)((s32)a0 + 0xDC), bank);
         func_8001CE28((void *)obj, bank);
         ((Unkstruct_800B5BD8 *)obj)->head.unk8.w.unk8.u = *(u16 *)((s32)a0 + 0x6) + 6;
@@ -2359,83 +2359,83 @@ void func_80182E44(void *a0) {
 
     {
         s32 t = *(u16 *)((s32)a0 + 0x6);
-        D_801EABA0 = t;
-        D_801EABB0 = t - 4;
+        engData_801E42F8 = t;
+        engData_801E4308 = t - 4;
     }
     {
         s32 t = *(u16 *)((s32)a0 + 0xA);
         s16 u = t + 7;
-        D_801EABAA = t;
-        D_801EABA2 = t;
-        D_801EABBA = u;
-        D_801EABB2 = u;
+        engData_801E4302 = t;
+        engData_801E42FA = t;
+        engData_801E4312 = u;
+        engData_801E430A = u;
     }
     {
         s32 t = *(u16 *)((s32)a0 + 0xA);
         s16 u = t + 7;
-        D_801EABDE = t;
-        D_801EABD6 = t;
-        D_801EABEE = u;
-        D_801EABE6 = u;
+        engData_801E4336 = t;
+        engData_801E432E = t;
+        engData_801E4346 = u;
+        engData_801E433E = u;
     }
     {
         s32 t = *(u16 *)((s32)a0 + 0x6);
         s32 u = t + 2;
         s32 w = t - 2;
-        D_801EAC08 = u;
-        D_801EAC18 = w;
+        engData_801E4360 = u;
+        engData_801E4370 = w;
     }
     {
         s32 t = *(u16 *)((s32)a0 + 0xA);
-        D_801EABC8 = 0xFF;
-        D_801EABC0 = 0xFF;
-        D_801EABCC = 0xFF;
-        D_801EABC4 = 0xFF;
-        D_801EABC9 = 0;
-        D_801EABC1 = 0;
-        D_801EABCE = 0;
-        D_801EABCA = 0;
-        D_801EABC6 = 0;
-        D_801EABC2 = 0;
-        D_801EABFC = 0xFF;
-        D_801EABF4 = 0xFF;
-        D_801EAC12 = t + 4;
-        D_801EAC0A = t + 4;
-        D_801EAC22 = t + 0xB;
-        D_801EAC1A = t + 0xB;
-        D_801EABFD = 0xFF;
-        D_801EABF5 = 0xFF;
-        D_801EAC01 = 0xFF;
-        D_801EABF9 = 0xFF;
+        engData_801E4320 = 0xFF;
+        engData_801E4318 = 0xFF;
+        engData_801E4324 = 0xFF;
+        engData_801E431C = 0xFF;
+        engData_801E4321 = 0;
+        engData_801E4319 = 0;
+        engData_801E4326 = 0;
+        engData_801E4322 = 0;
+        engData_801E431E = 0;
+        engData_801E431A = 0;
+        engData_801E4354 = 0xFF;
+        engData_801E434C = 0xFF;
+        engData_801E436A = t + 4;
+        engData_801E4362 = t + 4;
+        engData_801E437A = t + 0xB;
+        engData_801E4372 = t + 0xB;
+        engData_801E4355 = 0xFF;
+        engData_801E434D = 0xFF;
+        engData_801E4359 = 0xFF;
+        engData_801E4351 = 0xFF;
     }
 
-    D_801EAC34 = 0x40;
-    D_801EAC30 = 0x40;
-    D_801EAC2C = 0x40;
-    D_801EAC28 = 0x40;
-    D_801EAC35 = 0x40;
-    D_801EAC31 = 0x40;
-    D_801EAC2D = 0x40;
-    D_801EAC29 = 0x40;
-    D_801EAC36 = 0x40;
-    D_801EAC32 = 0x40;
-    D_801EAC2E = 0x40;
-    D_801EAC2A = 0x40;
-    D_801EAC02 = 0;
-    D_801EABFE = 0;
-    D_801EABFA = 0;
-    D_801EABF6 = 0;
-    D_801EABD8 = 2;
-    D_801EABA4 = 2;
-    D_801EAC0C = 4;
-    D_801EAC04 = 0;
-    D_801EABD0 = 0;
-    D_801EAC38 = 0x60000000;
+    engData_801E438C = 0x40;
+    engData_801E4388 = 0x40;
+    engData_801E4384 = 0x40;
+    engData_801E4380 = 0x40;
+    engData_801E438D = 0x40;
+    engData_801E4389 = 0x40;
+    engData_801E4385 = 0x40;
+    engData_801E4381 = 0x40;
+    engData_801E438E = 0x40;
+    engData_801E438A = 0x40;
+    engData_801E4386 = 0x40;
+    engData_801E4382 = 0x40;
+    engData_801E435A = 0;
+    engData_801E4356 = 0;
+    engData_801E4352 = 0;
+    engData_801E434E = 0;
+    engData_801E4330 = 2;
+    engData_801E42FC = 2;
+    engData_801E4364 = 4;
+    engData_801E435C = 0;
+    engData_801E4328 = 0;
+    engData_801E4390 = 0x60000000;
 
     if (*(s16 *)((s32)a0 + 0x70) == 0) {
         *(s16 *)((s32)a0 + 0x70) = 0x100;
     }
-    D_8018F778 = 2;
+    engData_801942EC = 2;
     *(s16 *)((s32)a0 + 0x2) = *(u16 *)((s32)a0 + 0x2) + 1;
 }
 
@@ -2461,7 +2461,7 @@ void func_80183130(void *a0) {
                 ((Unkstruct_801202A0 *)a0)->extD.kSC02_005_8017C0F4.unk108 = lo;
             }
             d = ((Unkstruct_801202A0 *)a0)->extD.kSC02_005_8017C0F4.unk108 * ((Unkstruct_801202A0 *)a0)->unk70 / hi;
-            r = &D_8018F760;
+            r = &engData_801942D4;
             *r = d;
             if (*r == 0) {
                 if (lo != 0) {
@@ -2473,15 +2473,15 @@ void func_80183130(void *a0) {
             if (lo < ((Unkstruct_801202A0 *)a0)->extD.kSC02_005_8017C0F4.unk108) {
                 ((Unkstruct_801202A0 *)a0)->extD.kSC02_005_8017C0F4.unk108 = hi;
             }
-            D_8018F760 = ((Unkstruct_801202A0 *)a0)->extD.kSC02_005_8017C0F4.unk108 * ((Unkstruct_801202A0 *)a0)->unk70 / hi;
+            engData_801942D4 = ((Unkstruct_801202A0 *)a0)->extD.kSC02_005_8017C0F4.unk108 * ((Unkstruct_801202A0 *)a0)->unk70 / hi;
         } else if (((Unkstruct_801202A0 *)a0)->unk10A.h < hi) {
             ((Unkstruct_801202A0 *)a0)->unk10A.h =
                 ((Unkstruct_801202A0 *)a0)->unk10A.h + hi * 3 / ((Unkstruct_801202A0 *)a0)->unk70;
             if (hi < ((Unkstruct_801202A0 *)a0)->unk10A.h) {
                 ((Unkstruct_801202A0 *)a0)->unk10A.h = hi;
             }
-            D_8018F76C = ((Unkstruct_801202A0 *)a0)->unk10A.h * ((Unkstruct_801202A0 *)a0)->unk70 / hi;
-            D_8018F778 = D_8018F76C + 2;
+            engData_801942E0 = ((Unkstruct_801202A0 *)a0)->unk10A.h * ((Unkstruct_801202A0 *)a0)->unk70 / hi;
+            engData_801942EC = engData_801942E0 + 2;
         }
     }
 
@@ -2490,26 +2490,26 @@ void func_80183130(void *a0) {
         u8 v = -(f & 1) & 0xC0;
         f = f + 1;
         ((Unkstruct_801202A0 *)a0)->unk1C = f;
-        D_801EABC9 = v;
-        D_801EABC1 = v;
-        D_801EAC02 = v;
-        D_801EABFE = v;
-        D_801EABFA = v;
-        D_801EABF6 = v;
-        D_801EABCE = v;
-        D_801EABCA = v;
-        D_801EABC6 = v;
-        D_801EABC2 = v;
+        engData_801E4321 = v;
+        engData_801E4319 = v;
+        engData_801E435A = v;
+        engData_801E4356 = v;
+        engData_801E4352 = v;
+        engData_801E434E = v;
+        engData_801E4326 = v;
+        engData_801E4322 = v;
+        engData_801E431E = v;
+        engData_801E431A = v;
     }
 
     hw = (s16) CAST_SIGN(u16, (s32)a0, 0x70) >> 1;
     h = hw;
-    c = D_8018F760;
+    c = engData_801942D4;
     if (c < h) {
-        D_801EABA8 = (u16)D_801EABA0 + c;
-        D_801EABB8 = (u16)D_801EABA0 + c - 4;
-        D_801EABCD = c * 255 / h;
-        D_801EABC5 = c * 255 / h;
+        engData_801E4300 = (u16)engData_801E42F8 + c;
+        engData_801E4310 = (u16)engData_801E42F8 + c - 4;
+        engData_801E4325 = c * 255 / h;
+        engData_801E431D = c * 255 / h;
     } else {
         u8 *q;
         u16 bs;
@@ -2517,28 +2517,28 @@ void func_80183130(void *a0) {
         s16 y;
         s16 *s;
         t = (c - h) * 255 / h;
-        q = &D_801EABC5;
-        bs = (u16)D_801EABA0;
+        q = &engData_801E431D;
+        bs = (u16)engData_801E42F8;
         x = bs + hw;
         y = x - 4;
-        D_801EABCD = 0xFF;
+        engData_801E4325 = 0xFF;
         *q = 0xFF;
         s = (s16 *)(q + 0xF);
         *s = x;
-        D_801EABDC = bs + c;
-        D_801EABA8 = x;
-        D_801EABE4 = y;
-        D_801EABB8 = y;
-        D_801EABEC = bs + c - 4;
-        D_801EAC00 = -t;
-        D_801EABF8 = -t;
+        engData_801E4334 = bs + c;
+        engData_801E4300 = x;
+        engData_801E433C = y;
+        engData_801E4310 = y;
+        engData_801E4344 = bs + c - 4;
+        engData_801E4358 = -t;
+        engData_801E4350 = -t;
         func_800176F0(s);
     }
 
-    p = &D_801EAC20;
+    p = &engData_801E4378;
     r = p - 0xC;
-    D_801EAC10 = *(u16 *)r + (u16)D_8018F76C;
-    *p = D_801EAC10 - 4;
+    engData_801E4368 = *(u16 *)r + (u16)engData_801942E0;
+    *p = engData_801E4368 - 4;
     func_800176F0(p - 0x40);
     func_800176F0(r);
 }

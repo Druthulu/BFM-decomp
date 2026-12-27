@@ -424,7 +424,7 @@ void func_8017BEBC(s32 arg0)
  * Decls copied VERBATIM from the TU:
  *   src/ov_SC02_027/ov_SC02_027_jr_8017AE2C.c:168  ApplyMatrixSV
  *   src/ov_SC02_027/ov_SC02_027_jr_8017AE2C.c:1698 RotMatrixYXZ
- * D_801A9A68..D_801A9A90 are NOT declared anywhere in the TU (grepped whole file).
+ * engData_801EB1B0..engData_801EB1D8 are NOT declared anywhere in the TU (grepped whole file).
  */
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
@@ -473,15 +473,15 @@ void func_8017CD9C(Unkstruct_801202A0 *param_1, s32 param_2)
     vec.vz = 0x100;
     ApplyMatrixSV(&mtx, &vec, &vec);
 
-    D_801A9A88 = vec.vx;
-    D_801A9A78 = vec.vx;
-    D_801A9A68 = vec.vx;
-    D_801A9A8C = vec.vy;
-    D_801A9A7C = vec.vy;
-    D_801A9A6C = vec.vy;
-    D_801A9A90 = vec.vz;
-    D_801A9A80 = vec.vz;
-    D_801A9A70 = vec.vz;
+    engData_801EB1D0 = vec.vx;
+    engData_801EB1C0 = vec.vx;
+    engData_801EB1B0 = vec.vx;
+    engData_801EB1D4 = vec.vy;
+    engData_801EB1C4 = vec.vy;
+    engData_801EB1B4 = vec.vy;
+    engData_801EB1D8 = vec.vz;
+    engData_801EB1C8 = vec.vz;
+    engData_801EB1B8 = vec.vz;
 }
 
 
@@ -514,14 +514,14 @@ void func_8017CD9C(Unkstruct_801202A0 *param_1, s32 param_2)
  *   D_801152BA     TU:3657      extern u16 D_801152BA;   (the SIGNED uses need an (s16) cast:
  *                               combine folds (s16)(u16 mem) back to a plain `lh`)
  *   D_80115214     TU:3432/3658 extern s16 D_80115214;
- *   D_801A9A68     TU:3333      extern s32 D_801A9A68;
+ *   engData_801EB1B0     TU:3333      extern s32 engData_801EB1B0;
  * guess_FreeActorDuringSpawn / guess_InitActorModel are absent from the TU; the canonical engine_core.h forms
  * are reused verbatim (DEFINE_func_8012CAE4 @15355 `void guess_FreeActorDuringSpawn(void *a0)`,
  * DEFINE_func_8012C354 @15748 `s32 guess_InitActorModel(s32 a0, s32 a1)`).
- * D_80186C98 / D_80186CD4 / D_8019DF90 / every D_801D9E9x-ECx / D_801A9B18 appear nowhere
- * in the TU or engine_core.h (only D_801A9A68..EB8 and D_801D9F00..F06 are declared there).
- * D_8019DFB8 is declared BLOCK-SCOPE here on purpose: the TU's only other declaration
- * (TU:3587, `extern Rec_8017C738 D_8019DFB8[];`) is itself block-scope inside func_8017C738,
+ * engData_80194780 / engData_801947BC / engData_801E5E08 / every D_801D9E9x-ECx / engData_801EB260 appear nowhere
+ * in the TU or engine_core.h (only engData_801EB1B0..EB8 and D_801D9F00..F06 are declared there).
+ * engData_801E5E30 is declared BLOCK-SCOPE here on purpose: the TU's only other declaration
+ * (TU:3587, `extern Rec_8017C738 engData_801E5E30[];`) is itself block-scope inside func_8017C738,
  * so neither is a file-scope decl the other can collide with.
  *
  * THE 0x6C-BYTE TABLE COPY.  9 x 12-byte records = 108 bytes at alignment 2, so
@@ -540,10 +540,10 @@ void func_8017CD9C(Unkstruct_801202A0 *param_1, s32 param_2)
  *     still +1 in 2.7.2 (insn_cost is dep-kind-blind, sched.md [A23]), lifting pri(sh) to 2 so
  *     the store is picked first by the backward scheduler and lands LAST, at index 93.
  *
- *  2. `tbl` and `tbl2` MUST BE TWO SEPARATE LOCALS.  One shared `tbl` gives the D_801A9B18
+ *  2. `tbl` and `tbl2` MUST BE TWO SEPARATE LOCALS.  One shared `tbl` gives the engData_801EB260
  *     address pseudo REG_N_SETS==2, which KILLS the birthing boost (birthing_insn_p,
  *     sched.c:2469/2490): the unboosted `la $a0` then floats to the front of the pri-1 group
- *     and lands at index 86, shoving `la $a2,D_8019DFB8` to 88 (this was the entire 7-insn
+ *     and lands at index 86, shoving `la $a2,engData_801E5E30` to 88 (this was the entire 7-insn
  *     residual: 86..92 rotated).  Splitting the two uses makes each pseudo single-set, the
  *     boost raises `la $a0` to its consumer's priority so it sinks to 91, and `la $a2` — whose
  *     pseudo IS genuinely multi-set (expand_block_move increments it in both copy loops, so it
@@ -558,7 +558,7 @@ void func_8017CECC(s32 a0) {
     extern u16 D_801152BA;
     extern s16 D_80115214;
     /* 9 x 12-byte records = 0x6C bytes, alignment 2 */
-    extern Blk027_8017CECC D_8019DFB8;
+    extern Blk027_8017CECC engData_801E5E30;
 
     u8 *v1;
     s32 s1;
@@ -579,13 +579,13 @@ void func_8017CECC(s32 a0) {
     }
 
     if (((Unkstruct_801202A0 *)a0)->unk20.p == 0) {
-        if (guess_InitActorModel(a0, (s32)D_80186C98) == 0) {
+        if (guess_InitActorModel(a0, (s32)engData_80194780) == 0) {
             return;
         }
-        func_8001C810(((Unkstruct_801202A0 *)a0)->unk20.p, (s32)&D_8019DF90);
-        ((void (*)(s32, void *))guess_StartActorSequence)(a0, (void *)&D_80186CD4[(s16)D_801152BA * 16]);
+        func_8001C810(((Unkstruct_801202A0 *)a0)->unk20.p, (s32)&engData_801E5E08);
+        ((void (*)(s32, void *))guess_StartActorSequence)(a0, (void *)&engData_801947BC[(s16)D_801152BA * 16]);
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk2C.u |= 0x20;
-        *(s32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x80) = (s32)&D_801A9A68;
+        *(s32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x80) = (s32)&engData_801EB1B0;
         *(s32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x4) |= 0x40000000;
         ((Unkstruct_801202A0 *)a0)->extE.kSC02_011_8017CF54.unkAE = -3;
     }
@@ -595,19 +595,19 @@ void func_8017CECC(s32 a0) {
         return;
     }
 
-    p = &D_801A9A98;
+    p = &engData_801EB1E0;
     ((Unkstruct_801202A0 *)a0)->unkCC.val = s1;
     func_8001CD50(s1, (s32)p);
 
-    D_801A9A9A = 0x80;
+    engData_801EB1E2 = 0x80;
     *p = 0x80;
-    D_801A9A99 = 0xE0;
-    D_801A9A9D = 0;
-    D_801A9A9C = 0;
-    D_801A9A9E = 0;
+    engData_801EB1E1 = 0xE0;
+    engData_801EB1E5 = 0;
+    engData_801EB1E4 = 0;
+    engData_801EB1E6 = 0;
     guess_BuildCircle12Points(p, 0x38);
 
-    tbl = D_801A9B18;
+    tbl = engData_801EB260;
     idx = (s16)D_801152BA;
     dst = &tbl[idx];
     *(s16 *)(s1 + 0x10) = 0x400;
@@ -618,20 +618,20 @@ void func_8017CECC(s32 a0) {
     *(s16 *)(s1 + 0xC) = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
     *(s32 *)(s1 + 0x4) |= 0x50000000;
 
-    D_801A9A96 = 0xFF;
-    D_801A9AA4 = 0xFF;
-    D_801A9A86 = 0xFF;
-    D_801A9A84 = 0xFF;
-    D_801A9A76 = 0xFF;
-    D_801A9A74 = 0xFF;
-    D_801A9A95 = 0x80;
-    D_801A9A85 = 0x80;
-    D_801A9A75 = 0x80;
+    engData_801EB1DE = 0xFF;
+    engData_801EB1EC = 0xFF;
+    engData_801EB1CE = 0xFF;
+    engData_801EB1CC = 0xFF;
+    engData_801EB1BE = 0xFF;
+    engData_801EB1BC = 0xFF;
+    engData_801EB1DD = 0x80;
+    engData_801EB1CD = 0x80;
+    engData_801EB1BD = 0x80;
 
-    *dst = D_8019DFB8;
+    *dst = engData_801E5E30;
 
     i = 5;
-    tbl2 = D_801A9B18;
+    tbl2 = engData_801EB260;
     ((Unkstruct_801202A0 *)a0)->unkD8.val = (s32)&tbl2[(s16)D_801152BA];
 
     while (i < 0x28) {
@@ -666,7 +666,7 @@ void func_8017CECC(s32 a0) {
  *   func_80178B18  TU:2539/3653
  *   func_8017CD9C  TU:3465/3542 (void return)
  *   D_80115214     TU:3547
- * func_8012BD14 / D_80186CCC / D_80186D30 appear nowhere in the TU; the
+ * func_8012BD14 / engData_801947B4 / engData_80194818 appear nowhere in the TU; the
  * canonical engine_core.h form of func_8012BD14 is `void func_8012BD14(s32)`
  * (DEFINE_func_8012BD14), so it is declared void and the s32 return is taken
  * through a cast at the call site (idiom 9). */
@@ -711,7 +711,7 @@ void func_8017D258(s32 a0) {
 
     if (((Unkstruct_801202A0 *)a0)->unk5C.h.unk5E != 0) {
         for (i = 0; (u16)i < 8; i++) {
-            if (((Unkstruct_801202A0 *)a0)->unk5C.h.unk5E == D_80186CCC[i]) {
+            if (((Unkstruct_801202A0 *)a0)->unk5C.h.unk5E == engData_801947B4[i]) {
                 func_801746A4();
                 ((Unkstruct_801202A0 *)a0)->unk1C = 0x20;
                 ((Unkstruct_801202A0 *)a0)->unk2 += 1;
@@ -744,7 +744,7 @@ void func_8017D258(s32 a0) {
                 return;
             }
         }
-        func_80178B18(a0, D_80186D30);
+        func_80178B18(a0, engData_80194818);
         ((Unkstruct_801202A0 *)a0)->unk10A.h = 1;
         ((Unkstruct_801202A0 *)a0)->unk2 = 0xA;
     } else {
@@ -755,7 +755,7 @@ void func_8017D258(s32 a0) {
 extern void func_800D23D0(void *a0);
 
 /* 0x801DA0F0 has no symbol (it is interior to D_801DA084); the real relocs
- * in the .s are D_801A9CDC/108/10C, with $s0 = D_801A9CDC - 0x14. */
+ * in the .s are engData_801EB424/108/10C, with $s0 = engData_801EB424 - 0x14. */
 
 void func_8017D4D0(s32 a0) {
 
@@ -768,16 +768,16 @@ void func_8017D4D0(s32 a0) {
         return;
     }
 
-    p = &D_801A9AD8;
+    p = &engData_801EB220;
     ((Unkstruct_801202A0 *)a0)->unkD0.val = v0;
     func_8001CD50(v0, (s32)p);
 
-    D_801A9AD9 = 0xFF;
-    D_801A9ADA = 0xFF;
+    engData_801EB221 = 0xFF;
+    engData_801EB222 = 0xFF;
     *p = 0xFF;
-    D_801A9ADE = 8;
-    D_801A9ADC = 8;
-    D_801A9ADD = 0x18;
+    engData_801EB226 = 8;
+    engData_801EB224 = 8;
+    engData_801EB225 = 0x18;
     guess_BuildCircle12Points(p, 0x100);
 
     sp[0] = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
@@ -785,13 +785,13 @@ void func_8017D4D0(s32 a0) {
     sp[2] = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
     func_800D20C0(&sp[0], &sp[4], 5);
 
-    D_801A9CDC[0] = sp[0];
-    D_801A9CDC[1] = sp[1];
-    D_801A9CDC[2] = sp[2];
+    engData_801EB424[0] = sp[0];
+    engData_801EB424[1] = sp[1];
+    engData_801EB424[2] = sp[2];
     func_800D23D0(&sp[4]);
-    RotMatrixYXZ(&sp[4], &D_801A9CDC[-5]);
+    RotMatrixYXZ(&sp[4], &engData_801EB424[-5]);
 
-    ((Unkstruct_800B5BD8 *)v0)->unk34.s = (s32)&D_801A9CDC[-5];
+    ((Unkstruct_800B5BD8 *)v0)->unk34.s = (s32)&engData_801EB424[-5];
     ((Unkstruct_800B5BD8 *)v0)->head.unk18.w.unk1A.s = 0;
     ((Unkstruct_800B5BD8 *)v0)->head.unk18.w.unk18.s = 0;
     ((Unkstruct_800B5BD8 *)v0)->head.unk4.s |= 0x50000000;
@@ -799,9 +799,9 @@ void func_8017D4D0(s32 a0) {
 }
 
 void func_8017D618(s32 a0) {
-    extern Rec_8017C738_8017D618 D_8019DFB8[];
+    extern Rec_8017C738_8017D618 engData_801E5E30[];
 
-    Rec_8017C738_8017D618 *q = D_8019DFB8;
+    Rec_8017C738_8017D618 *q = engData_801E5E30;
     Rec_8017C738_8017D618 *p = *(Rec_8017C738_8017D618 **)(a0 + 0xD8);
     u8 *v1 = *(u8 **)(a0 + 0xDC);
     s32 s1 = ((Unkstruct_801202A0 *)a0)->unkD0.val;
@@ -942,7 +942,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 
 /* func_8017DF10 — 4-point primitive sweep driven by the 44-byte curve table
- * D_80186DAC.  Builds a rotation matrix from the entity's angle @0x12, then a
+ * engData_8018A238.  Builds a rotation matrix from the entity's angle @0x12, then a
  * translation from the sub-object @0x34, then walks the table three times
  * (10 x stride-4, 20 x stride-2, 20 x stride-2 guarded by the s16 @0x2A).
  */
@@ -989,7 +989,7 @@ void func_8017DF10(Unkstruct_8011D030 *param_1)
     rot.vz = ((Unkstruct_801202A0 *)obj)->unkC.i.hi.u;
     func_80017E68(&rot, &mtx);
 
-    p = D_80186DAC;
+    p = engData_8018A238;
     i = 0;
     do {
         prim.unk0.v1.unk0.v1.unk0[0].vx = (s8)*p++;
@@ -1003,7 +1003,7 @@ void func_8017DF10(Unkstruct_8011D030 *param_1)
     } while (i < 10);
 
     prim.unk20.v2.unk0.v1.unk0[0].r = prim.unk20.v2.unk0.v1.unk0[0].g = prim.unk20.v2.unk0.v1.unk0[0].b = 0;
-    p = D_80186DAC;
+    p = engData_8018A238;
     i = 0;
     do {
         prim.unk0.v1.unk0.v1.unk0[2].vx = (s8)*p++;
@@ -1019,7 +1019,7 @@ void func_8017DF10(Unkstruct_8011D030 *param_1)
     } while (i < 0x14);
 
     if (param_1->unk24.w.unk2A.s != 0) {
-        p = D_80186DAC;
+        p = engData_8018A238;
         i = 0;
         do {
             prim.unk0.v1.unk0.v1.unk0[0].vx = prim.unk0.v1.unk0.v1.unk0[2].vx = (s8)*p++;

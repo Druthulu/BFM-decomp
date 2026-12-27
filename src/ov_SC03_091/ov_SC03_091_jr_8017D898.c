@@ -82,7 +82,7 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
  *     - screen Y clip is -0x6E..0x6F (not -0x78..0x79).
  *     - no `code&1 ? +0x200` OT bias.
  *     - THE ADDED WORK: 3 axis-aligned "light boxes" read out of engData_801A57C0 /
- *       D_801D25D4 / D_801D25F0 ({s32 enable; u16 cx,cy,cz; s32 range}).  Per
+ *       engData_801C6814 / engData_801C6830 ({s32 enable; u16 cx,cy,cz; s32 range}).  Per
  *       prim, each vertex is range-tested against all 3 boxes (OR-accumulated
  *       into 3 flags); then per vertex a 0..0x80 attenuation is computed per
  *       active box as a separable per-axis linear falloff over the outer 0x80
@@ -167,7 +167,7 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
  * TEMPLATES TO (all 3,338 ins, identical global-symbol shape; only the three
  * light-descriptor symbols change):
  *   func_8017D960 @ ov_SC03_089, ov_SC03_104
- *   func_8017E778 @ ov_SC03_091 (engData_801A57C0 / D_801D25D4 / D_801D25F0)
+ *   func_8017E778 @ ov_SC03_091 (engData_801A57C0 / engData_801C6814 / engData_801C6830)
  *   func_8017CD9C @ ov_SC03_102 (D_801B9B00 / D_801B9B1C / D_801B9B38)
  * =========================================================================== */
 
@@ -189,7 +189,7 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
                                       /* 0x34 */
 
 /* ---- the three light-volume descriptors ---------------------------------- */
-extern s32 D_801D25C4;
+extern s32 engData_801A57CC;
 
 /* ---- the box-containment test for one vertex against one light box ------- */
 #define BOXTEST(F, X, Y, Z, LX, HX, LY, HY, LZ, HZ) \
@@ -276,33 +276,33 @@ void func_8017E778(s32 arg0)
     r0 = 0;
 
     if (engData_801A57C0[0].f0) {
-        cx0 = D_801D25BC;
-        cy0 = D_801D25BE;
-        r0lo = D_801D25C4 - 0x80;
-        r0 = D_801D25C4;
-        cz0 = D_801D25C0;
+        cx0 = engData_801A57C4;
+        cy0 = engData_801A57C6;
+        r0lo = engData_801A57CC - 0x80;
+        r0 = engData_801A57CC;
+        cz0 = engData_801A57C8;
     } else {
         cz0 = 0x6000;
         cy0 = 0x6000;
         cx0 = 0x6000;
     }
-    if (D_801D25D4) {
-        cx1 = D_801D25D8;
-        cy1 = D_801D25DA;
-        r1 = D_801D25E0;
-        r1lo = D_801D25E0 - 0x80;
-        cz1 = D_801D25DC;
+    if (engData_801C6814) {
+        cx1 = engData_801C6818;
+        cy1 = engData_801C681A;
+        r1 = engData_801C6820;
+        r1lo = engData_801C6820 - 0x80;
+        cz1 = engData_801C681C;
     } else {
         cz1 = 0x6000;
         cy1 = 0x6000;
         cx1 = 0x6000;
     }
-    if (D_801D25F0) {
-        cx2 = D_801D25F4;
-        cy2 = D_801D25F6;
-        r2 = D_801D25FC;
-        r2lo = D_801D25FC - 0x80;
-        cz2 = D_801D25F8;
+    if (engData_801C6830) {
+        cx2 = engData_801C6834;
+        cy2 = engData_801C6836;
+        r2 = engData_801C683C;
+        r2lo = engData_801C683C - 0x80;
+        cz2 = engData_801C6838;
     } else {
         cz2 = 0x6000;
         cy2 = 0x6000;

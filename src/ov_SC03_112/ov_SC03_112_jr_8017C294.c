@@ -202,9 +202,9 @@ void func_8017D174(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
                         vv[1] = *(SVECTOR2 *)vb;
                         vv[2] = *(SVECTOR2 *)vc;
                         w = w >> 16;
-                        vv[0].vy += D_8018913C[(vv[0].vz + ang) & 0x1FF] + D_8018913C[(vv[0].vx + half) & 0x1FF];
-                        vv[1].vy += D_8018913C[(vv[1].vz + ang) & 0x1FF] + D_8018913C[(vv[1].vx + half) & 0x1FF];
-                        vv[2].vy += D_8018913C[(vv[2].vz + ang) & 0x1FF] + D_8018913C[(vv[2].vx + half) & 0x1FF];
+                        vv[0].vy += engData_80187B44[(vv[0].vz + ang) & 0x1FF] + engData_80187B44[(vv[0].vx + half) & 0x1FF];
+                        vv[1].vy += engData_80187B44[(vv[1].vz + ang) & 0x1FF] + engData_80187B44[(vv[1].vx + half) & 0x1FF];
+                        vv[2].vy += engData_80187B44[(vv[2].vz + ang) & 0x1FF] + engData_80187B44[(vv[2].vx + half) & 0x1FF];
                         gte_ldv3c(&vv[0]);
                         gte_rtpt();
                         gte_stflg(&g.flag);
@@ -267,7 +267,7 @@ void func_8017D174(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
                                 case 3:
                                     gte_stsxy3c(&tmpxy[0]);
                                     vv[3] = *(SVECTOR2 *)vd;
-                                    vv[3].vy += D_8018913C[(vv[3].vz + ang) & 0x1FF] + D_8018913C[(vv[3].vx + half) & 0x1FF];
+                                    vv[3].vy += engData_80187B44[(vv[3].vz + ang) & 0x1FF] + engData_80187B44[(vv[3].vx + half) & 0x1FF];
                                     gte_ldv0(&vv[3]);
                                     gte_rtps();
                                     if (tmpxy[0].vx > tmpxy[1].vx) {

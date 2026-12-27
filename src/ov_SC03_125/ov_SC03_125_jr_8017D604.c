@@ -1386,7 +1386,7 @@ s32 a0;
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-/* 0x24-stride record at D_801C4310 (4 entries; asm/ov_SC04_018/data/tail18.data.s) */
+/* 0x24-stride record at engData_801EE888 (4 entries; asm/ov_SC04_018/data/tail18.data.s) */
 
 
 void func_801807C0(void *arg0) {
@@ -1395,7 +1395,7 @@ void func_801807C0(void *arg0) {
 
     if (D_80078EB1 == 7) {
         for (i = 0; i < 4; i++) {
-            Ent_8017D6EC_801807C0 *p = &D_801C4310[i];
+            Ent_8017D6EC_801807C0 *p = &engData_801EE888[i];
 
             p->unk16 = i;
             func_80180ADC(p);
@@ -1425,7 +1425,7 @@ void func_80180850(void *arg0)
         s32 i;
         u8 *base;
 
-        base = (u8 *)D_801C4310;
+        base = (u8 *)engData_801EE888;
         count = 0;
         for (i = 0; i < 4; i++) {
             if (*(s32 *)(base + i * 0x24 + 0x1C) == 0) {
@@ -1439,7 +1439,7 @@ void func_80180850(void *arg0)
     }
 
     for (k = 0; k < 4; k++) {
-        u8 *p = (u8 *)D_801C4310 + k * 0x24;
+        u8 *p = (u8 *)engData_801EE888 + k * 0x24;
         s32 c;
 
         if (((Ent_8017D6EC *)p)->unk1C != 0) {
@@ -1503,7 +1503,7 @@ void func_80180850(void *arg0)
 void func_80180A8C(s32 arg0) {
 
     s32 i = 0;
-    Ent_8017D6EC *p = &D_801C4310[0];
+    Ent_8017D6EC *p = &engData_801EE888[0];
 
     while (i < 4) {
         if (p->unk1C != 0) {
@@ -1523,7 +1523,7 @@ void func_80180ADC(void *arg0) {
     s32 h;
     s32 t;
 
-    ((Ent_8017D6EC *)base)->unk0 = (s32)D_80188214;
+    ((Ent_8017D6EC *)base)->unk0 = (s32)engData_80191074;
     ((Ent_8017D6EC *)base)->unk4 = 0;
     ((Ent_8017D6EC *)base)->unk8 = 0;
     ((Ent_8017D6EC *)base)->unkC = 0;

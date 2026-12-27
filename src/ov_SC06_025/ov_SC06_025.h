@@ -936,7 +936,7 @@ extern u8 D_801B2139;
 extern u8 D_801B213A;
 extern MATRIX engData_801A57A0;
 extern E_3B7AC engData_801A57C0[];
-extern s32 D_801B216C[];
+extern s32 engData_801A57CC[];
 extern s32 D_801B2178;
 extern u8 D_801B21D0;
 extern u8 D_801B21D1;

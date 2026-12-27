@@ -172,7 +172,7 @@ void func_8017D5C8(s32 param_1, s16 *param_2) {
     if (guess_GetPadPressed(&guess_g_PlayerActor) & 3) {
         t = (*(u8 *)(param_1 + 5) + 1) & 1;
         *(u8 *)(param_1 + 5) = t;
-        *(s32 *)(param_1 + 0x14) = D_80183570[t];
+        *(s32 *)(param_1 + 0x14) = engData_80181CEC[t];
     }
 
     *(s32 *)(param_1 + 0x8)  = (s16)guess_EaseToward((s32)*(s16 *)(param_1 + 0x8),  (s32)*(s16 *)(param_1 + 0xC),  4);

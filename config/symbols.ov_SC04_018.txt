@@ -1,6 +1,6 @@
 // config/symbols.ov_SC04_018.txt — overlay SC04/FILE_018 local symbols (Phase 13+)
 // R13/R15: overlay-REGION ONLY (vram 0x80128158..0x801E7B27); NEVER merged into config/symbols.us.txt.
-// count=633
+// count=650
 // engData_<hex>: data every overlay has at its own address, named by its address in ov_SC01_000. The address here is the one on its line.
 guess_StartPairSequence          = 0x80128EA8; // func
 guess_StepPairSequence           = 0x80128ED8; // func
@@ -475,6 +475,14 @@ engData_8018244C                 = 0x80190A58; // data
 engData_80182458                 = 0x80190A64; // data
 engData_80182544                 = 0x80190B50; // data
 engData_80182548                 = 0x80190B54; // data
+engData_80190EF8                 = 0x80190C00; // data
+engData_80190F74                 = 0x80190C7C; // data
+engData_80190F7C                 = 0x80190C84; // data
+engData_8018A508                 = 0x80190CAC; // data
+engData_8018A514                 = 0x80190CB8; // data
+engData_80191074                 = 0x80190CEC; // data
+engData_8018AA2C                 = 0x80190D24; // data
+engData_8018AA4C                 = 0x80190D44; // data
 engData_801A3234                 = 0x801E4434; // data
 engData_801A3238                 = 0x801E4438; // data
 engData_801A3488                 = 0x801E4688; // data
@@ -615,6 +623,11 @@ engData_801A5708                 = 0x801E6D40; // data
 engData_801A570C                 = 0x801E6D44; // data
 engData_801A570E                 = 0x801E6D46; // data
 engData_801A5710                 = 0x801E6D48; // data
+engData_801EE680                 = 0x801E6D50; // data
+engData_801EE880                 = 0x801E6F50; // data
+engData_801EE888                 = 0x801E6F58; // data
+engData_801DA9AC                 = 0x801E6FE8; // data
+engData_801DA9E8                 = 0x801E6FEC; // data
 engData_801A5780                 = 0x801E7990; // data
 engData_801A5782                 = 0x801E7992; // data
 engData_801A5784                 = 0x801E7994; // data
@@ -623,6 +636,10 @@ engData_801A5788                 = 0x801E7998; // data
 engData_801A578C                 = 0x801E79A0; // data
 engData_801A57A0                 = 0x801E79B8; // data
 engData_801A57C0                 = 0x801E79E8; // data
+engData_801A57C4                 = 0x801E79EC; // data
+engData_801A57C6                 = 0x801E79EE; // data
+engData_801A57C8                 = 0x801E79F0; // data
+engData_801A57CC                 = 0x801E79F4; // data
 engData_801A5840                 = 0x801E7A68; // data
 engData_801A5842                 = 0x801E7A6A; // data
 engData_801A584C                 = 0x801E7A74; // data

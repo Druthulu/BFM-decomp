@@ -249,7 +249,7 @@ extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 extern void func_8001CE28(struct Unkstruct_800B5BD8 *, s32);
 
 /* --- data ------------------------------------------------------------- */
-extern s16 D_8019FF38;
+extern s16 engData_8019FF38;
 
 void func_8017C004(s32 arg0) {
     s32 p;
@@ -264,7 +264,7 @@ void func_8017C004(s32 arg0) {
     p = ((s32 (*)(void))guess_AllocSpriteObject)();
     if (p != 0) {
         ((Unkstruct_8017C004_4 *)arg0)->unk34.val = p;
-        func_8001CEC0(p, D_801838E4);
+        func_8001CEC0(p, engData_801838E4);
         ((Unkstruct_8017C004_3 *)p)->head.unk8.w.unk8.s = 0x40;
         ((Unkstruct_8017C004_3 *)p)->head.unk8.w.unkA.s = -0x20;
         ((Unkstruct_8017C004_3 *)p)->head.unk2C.s = 1;
@@ -273,8 +273,8 @@ void func_8017C004(s32 arg0) {
         p = ((s32 (*)(void))guess_AllocSpriteObject)();
         if (p != 0) {
             ((Unkstruct_8017C004_4 *)arg0)->unk10.val = p;
-            guess_SjisToGlyphCodes(D_801839E0, D_8019FF44);
-            func_8001CE28(p, D_8019FF44);
+            guess_SjisToGlyphCodes(engData_801839E0, engData_8019FF44);
+            func_8001CE28(p, engData_8019FF44);
             ((Unkstruct_8017C004_3 *)p)->head.unk8.w.unk8.s = 0x30;
             ((Unkstruct_8017C004_3 *)p)->head.unk8.w.unkA.s = -0x2C;
             ((Unkstruct_8017C004_3 *)p)->head.unk2C.s = 1;
@@ -283,7 +283,7 @@ void func_8017C004(s32 arg0) {
             p = ((s32 (*)(void))guess_AllocSpriteObject)();
             if (p != 0) {
                 ((Unkstruct_8017C004_4 *)arg0)->unk14.val = p;
-                func_8001CEC0(p, D_80183954);
+                func_8001CEC0(p, engData_80183954);
                 ((Unkstruct_8017C004_3 *)p)->head.unk8.w.unk8.s = -0x40;
                 ((Unkstruct_8017C004_3 *)p)->head.unk8.w.unkA.s = -0x20;
                 ((Unkstruct_8017C004_3 *)p)->head.unk2C.s = 1;
@@ -291,8 +291,8 @@ void func_8017C004(s32 arg0) {
                 p = ((s32 (*)(void))guess_AllocSpriteObject)();
                 if (p != 0) {
                     ((Unkstruct_8017C004_4 *)arg0)->unk18.val = p;
-                    guess_SjisToGlyphCodes(D_801839EC, D_8019FF64);
-                    func_8001CE28(p, D_8019FF64);
+                    guess_SjisToGlyphCodes(engData_801839EC, engData_8019FF64);
+                    func_8001CE28(p, engData_8019FF64);
                     ((Unkstruct_8017C004_3 *)p)->head.unk8.w.unk8.s = -0x58;
                     ((Unkstruct_8017C004_3 *)p)->head.unk8.w.unkA.s = -0x2C;
                     ((Unkstruct_8017C004_3 *)p)->head.unk2C.s = 1;
@@ -301,17 +301,17 @@ void func_8017C004(s32 arg0) {
                     p = ((s32 (*)(void))guess_AllocSpriteObject)();
                     if (p != 0) {
                         ((Unkstruct_8017C004_4 *)arg0)->unk1C.s = p;
-                        guess_SjisToGlyphCodes(D_80183A00, D_8019FF94);
-                        func_8001CE28(p, D_8019FF94);
+                        guess_SjisToGlyphCodes(engData_80183A00, engData_8019FF94);
+                        func_8001CE28(p, engData_8019FF94);
                         ((Unkstruct_8017C004_3 *)p)->head.unk8.w.unk8.s = -0x68;
                         ((Unkstruct_8017C004_3 *)p)->head.unk8.w.unkA.s = -0xC;
                         ((Unkstruct_8017C004_3 *)p)->head.unk2C.s = 1;
                         ((Unkstruct_8017C004_3 *)p)->head.unk24.b.unk27.u = 0xB6;
                         ((Unkstruct_8017C004_4 *)arg0)->unk24.w.unk2A.s = 0;
                         ((Unkstruct_8017C004_4 *)arg0)->unk24.w.unk28.s = 0;
-                        D_8019FF40 = 0;
-                        D_8019FF3C[0] = 0;
-                        D_8019FF38 = 0;
+                        engData_8019FF40 = 0;
+                        engData_8019FF3C[0] = 0;
+                        engData_8019FF38 = 0;
                         ((void (*)(s32))func_8017C234)(arg0);
                         ((Unkstruct_8017C004_4 *)arg0)->unk2.u = ((Unkstruct_8017C004_4 *)arg0)->unk2.u + 1;
                     }
@@ -324,8 +324,8 @@ void func_8017C004(s32 arg0) {
 #include "../shared/ov/func_8017C214.h"
 
 
-extern s16 D_8019FF38;
-extern u16 D_8019FF38_u __asm__("D_8019FF38");
+extern s16 engData_8019FF38;
+extern u16 D_8019FF38_u __asm__("engData_8019FF38");
 extern void func_80147364(u16 a0, s32 a1);
 
 void func_8017C234(s32 arg0) {
@@ -341,8 +341,8 @@ void func_8017C234(s32 arg0) {
     u8 c;
 
     w1 = **(u16 **)(arg0 + 0x2C);
-    t = w1 - (D_8019FF3C[0]);
-    v1 = D_8019FF40;
+    t = w1 - (engData_8019FF3C[0]);
+    v1 = engData_8019FF40;
     w2 = **(u16 **)(arg0 + 0x30);
     if (v1 == 0) {
         if ((s16)t != 0) {
@@ -358,34 +358,34 @@ void func_8017C234(s32 arg0) {
             func_80147364(4, 0x543);
         }
     }
-    if (D_8019FF38 == 0) {
+    if (engData_8019FF38 == 0) {
         guess_PlaySoundUnlessSkipped(0x541);
     }
-    if ((s16)w2 == D_8019FF38) {
+    if ((s16)w2 == engData_8019FF38) {
         func_80147364(4, 0x541);
     }
     cur = CAST_SIGN(s16, arg0, 0x28);
-    D_8019FF40 = t;
-    D_8019FF38 = w2;
+    engData_8019FF40 = t;
+    engData_8019FF38 = w2;
     r = func_80012F74(cur, (s16)w1, 4, 1);
     CAST_ALIAS(u16, arg0, 0x28) = r;
     m = guess_g_FrameCounter;
-    (*(u16 *)D_8019FF3C) = r;
+    (*(u16 *)engData_8019FF3C) = r;
     fld1 = ((Unkstruct_8011D030 *)arg0)->unk24.w.unk28.u;
-    D_801838EA = 0x61 - fld1;
+    engData_801838EA = 0x61 - fld1;
     fld2 = CAST_ALIAS(u16, arg0, 0x28);
-    D_8018395A = 0x61 - D_8019FF38_u;
-    D_8018395E = D_8019FF38_u;
-    D_801838EE = fld2;
+    engData_8018395A = 0x61 - D_8019FF38_u;
+    engData_8018395E = D_8019FF38_u;
+    engData_801838EE = fld2;
     r = rsin((m & 0xF) << 8);
     if (r < 0) {
         r += 0x3F;
     }
     c = (r >> 6) + 0x40;
-    D_80183961 = c;
-    D_80183965 = c;
-    D_80183960 = c + (u8)D_8019FF38;
-    D_80183964 = c + (u8)D_8019FF38;
+    engData_80183961 = c;
+    engData_80183965 = c;
+    engData_80183960 = c + (u8)engData_8019FF38;
+    engData_80183964 = c + (u8)engData_8019FF38;
 }
 
 #define SHARED_FN func_8017C404

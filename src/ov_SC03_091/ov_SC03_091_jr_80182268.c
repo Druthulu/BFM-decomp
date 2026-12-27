@@ -376,7 +376,7 @@ void func_80182D18(u8 *parent)
         break;
     case 1:
         func_8013B598(1, D_80190734);
-        D_801D25E0 = 0x140;
+        engData_801C6820 = 0x140;
         func_8013B598(2, D_80190734 + 4);
         break;
     }

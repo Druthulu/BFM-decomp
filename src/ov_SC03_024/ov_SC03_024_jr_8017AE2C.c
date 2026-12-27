@@ -297,7 +297,7 @@ void func_8017C03C(void *a0) {
             d = c;
             e = c;
             for (i = 0; i < 4; i++) {
-                f = D_8018A9D8[i];
+                f = engData_80194C6C[i];
                 ((Unkstruct_8017C154_2 *)a0)->unk10.i.hi.s = i + j;
                 func_8017C290((int)a0, buf20, &c, &d, &e, &f, (s16 *)((u8 *)a0 + 0x10));
             }
@@ -313,8 +313,8 @@ void func_8017C03C(void *a0) {
  * func_8017C290 in src/ov_SC03_014/ov_SC03_014_jr_8017AE2C.c and
  * src/ov_SC03_015/ov_SC03_015_jr_8017AE2C.c (same TU suffix jr_8017AE2C --
  * these overlays share the same runtime load address, so the data symbols
- * D_801C1230/D_801C1260/D_801C1250/D_801C1254/D_801C1258..125E and
- * D_8018A910 are the literal addresses used in THIS overlay). Body reused
+ * engData_801EB4C8/engData_801EB4F8/engData_801EB4E8/engData_801EB4EC/engData_801EB4F0..125E and
+ * engData_80194BA4 are the literal addresses used in THIS overlay). Body reused
  * verbatim: the MATRIX_8017C290 / SVECTOR_8017C290 / PW8017C290 (packed,
  * align-1, 4 byte) type trio, the gte_ldv0/gte_rt/gte_stsv inline-asm
  * macros, and the 7-parameter shape (a, b, c, d, e, f, g) with the same
@@ -347,17 +347,17 @@ void func_8017C290(int a, s16 *b, SVECTOR_8017C290 *c, SVECTOR_8017C290 *d,
     SetRotMatrix(&m);
     SetTransMatrix(&m);
 
-    r0_00 = &D_801C1230[0];
+    r0_00 = &engData_801EB4C8[0];
     if (*(s16 *)(a + 0x12) == 0) {
-        D_801C1260 = 0x50000000;
-        D_801C1250 = D_8018A910[*(s32 *)(a + 0x2C)];
-        D_801C1254 = D_8018A910[*(s32 *)(a + 0x2C)];
-        D_801C1258 = 0;
-        D_801C1259 = 0;
-        D_801C125A = 0;
-        D_801C125C = 0;
-        D_801C125D = 0;
-        D_801C125E = 0;
+        engData_801EB4F8 = 0x50000000;
+        engData_801EB4E8 = engData_80194BA4[*(s32 *)(a + 0x2C)];
+        engData_801EB4EC = engData_80194BA4[*(s32 *)(a + 0x2C)];
+        engData_801EB4F0 = 0;
+        engData_801EB4F1 = 0;
+        engData_801EB4F2 = 0;
+        engData_801EB4F4 = 0;
+        engData_801EB4F5 = 0;
+        engData_801EB4F6 = 0;
     }
 
     f->unk0.v1.unk0 = f->unk0.v1.unk0 + c->unk0.v1.unk0;
@@ -431,7 +431,7 @@ void func_8017C290(int a, s16 *b, SVECTOR_8017C290 *c, SVECTOR_8017C290 *d,
  * sibling-search (cookbook §160g) hits, all from src/ov_SC03_014/ov_SC03_014_jr_8017AE2C.c
  * (the destination TU itself) plus one cross-overlay MATCHed twin:
  *   - func_8017CE10(void *a0, s32 a1, s32 a2)   -- defined verbatim in THIS TU (line 3679)
- *   - guess_PlaySoundUnlessSkipped(D_8018A960[idx][0])          -- exact idiom of func_8017C8FC's
+ *   - guess_PlaySoundUnlessSkipped(engData_80194BF4[idx][0])          -- exact idiom of func_8017C8FC's
  *                                                   guess_PlaySoundUnlessSkipped(D_8018EFD4[idx][0]) (same TU)
  *   - func_8001CB00(s32,void*,s32,s32)           -- signature + literal 0x280/0x100 pair pinned
  *     by src/ov_SC03_007/ov_SC03_007_jr_8017AE2C.c:5317 func_80186BE8 (labeled MATCH), whose tail
@@ -467,8 +467,8 @@ extern void func_80015954(SVECTOR *a0, s32 a1);
 
 /* new-to-this-TU data symbols (own address only in this function; payload owned by
  * asm/ov_SC03_014/data/tail.data.s, a data-only splat unit -- extern is correct, not a definition,
- * per §160c's "same .s as the function" test). D_8018AA1C bytes: 0000 0000 ECFF 0000 = {0,0,-20,0}.
- * D_8018A9F8: 12 opaque bytes (a GPU-primitive template), address-only use -> §160f array style. */
+ * per §160c's "same .s as the function" test). engData_80194CB0 bytes: 0000 0000 ECFF 0000 = {0,0,-20,0}.
+ * engData_80194C8C: 12 opaque bytes (a GPU-primitive template), address-only use -> §160f array style. */
 
 void func_8017C6A0(void *a0) {
 
@@ -490,7 +490,7 @@ void func_8017C6A0(void *a0) {
         ((Unkstruct_800B5BD8 *)s3)->head.unk10.w.unk12.u = func_8012A758();
         func_8004978C((s16 *)(s3 + 0x10), mat);
 
-        ApplyMatrixSV(mat, D_8018AA1C, vecOut);
+        ApplyMatrixSV(mat, engData_80194CB0, vecOut);
 
         ((Unkstruct_80126B58 *)a0)->unk4.i.hi.s = CAST_SIGN(u16, a0, 0x6) + vecOut[0];
         ((Unkstruct_80126B58 *)a0)->unk8.i.hi.s = CAST_SIGN(u16, a0, 0xA) + vecOut[1];
@@ -500,7 +500,7 @@ void func_8017C6A0(void *a0) {
         func_8012EF70((s32)vecOut, (s32)vecOut);
         func_80015954((s32)vecOut, s1);
 
-        func_8001CB00((s32)s3, D_8018A9F8, 0x280, 0x100);
+        func_8001CB00((s32)s3, engData_80194C8C, 0x280, 0x100);
 
         ((Unkstruct_800B5BD8 *)s3)->head.unk24.b.unk27.u = 0x80;
 
@@ -511,7 +511,7 @@ void func_8017C6A0(void *a0) {
         ((Unkstruct_80126B58 *)a0)->unk10.val = 0;
         func_8017CE10(a0, ((Unkstruct_80126B58 *)a0)->unk2C.val, 0x8F);
 
-        guess_PlaySoundUnlessSkipped(D_8018A960[((Unkstruct_80126B58 *)a0)->unk2C.val][0]);
+        guess_PlaySoundUnlessSkipped(engData_80194BF4[((Unkstruct_80126B58 *)a0)->unk2C.val][0]);
 
         ((Unkstruct_80126B58 *)a0)->unk2.u = ((Unkstruct_80126B58 *)a0)->unk2.u + 1;
     } else {
@@ -633,7 +633,7 @@ void func_8017C8FC(void *a0) {
         guess_SetWaitTimer_2((s32 *)a0, 0x20);
 
         idx = ((Unkstruct_80126B58 *)a0)->unk2C.val;
-        guess_PlaySoundUnlessSkipped(D_8018A974[idx][0]);
+        guess_PlaySoundUnlessSkipped(engData_80194C08[idx][0]);
 
         ((Unkstruct_80126B58 *)a0)->unk2.u = ((Unkstruct_80126B58 *)a0)->unk2.u + 1;
     }
@@ -675,7 +675,7 @@ void func_8017CD10(void *a0) {
 
     if (v0 < 0) {
         func_8017CE10(a0, ((Unkstruct_80126B58 *)a0)->unk2C.val, 0x8F);
-        guess_PlaySoundUnlessSkipped(D_8018A988[((Unkstruct_80126B58 *)a0)->unk2C.val][0]);
+        guess_PlaySoundUnlessSkipped(engData_80194C1C[((Unkstruct_80126B58 *)a0)->unk2C.val][0]);
         ((void (*)(s32))guess_FreeSmallObject)((s32)a0);
     }
 
@@ -706,20 +706,20 @@ void func_8017CD10(void *a0) {
  * func_8001CD04(void*,void*) is defined in src/800.c (INCLUDE_ASM, shared engine) --
  * asm/nonmatchings/800/func_8001CD04.s shows it stores its 2nd arg into (a0+0x20), confirming a0
  * here is the newly-allocated object and a1 is an address it retains -- i.e. func_8001CD04(s1, s2)
- * installs s2 (&D_801C11B0) onto the object.
- * The `lwl/lwr`+`swl/swr` pair at D_8018A924[idx] / D_801C11B0 is the §160a align-1 struct-copy
- * idiom; D_8018A924 is already `extern M2C_UNK D_8018A924;` (address-only) in many ov_SC05_017
+ * installs s2 (&engData_801EB448) onto the object.
+ * The `lwl/lwr`+`swl/swr` pair at engData_80194BB8[idx] / engData_801EB448 is the §160a align-1 struct-copy
+ * idiom; engData_80194BB8 is already `extern M2C_UNK engData_80194BB8;` (address-only) in many ov_SC05_017
  * TUs, and the shared align-1 4-byte struct type `B4` (src/shared/engine_types.h:713) is already
- * used repo-wide for this exact shape. The SAME address (&D_801C11B0) also takes a plain ALIGNED
+ * used repo-wide for this exact shape. The SAME address (&engData_801EB448) also takes a plain ALIGNED
  * `sw` of 0xFFFFFF on the other branch -- an explicit `(u32*)` cast forces that, while the direct
  * `B4` struct assignment on the table-lookup branch keeps the align-1 `swl/swr` -- §160a's "read
  * the move width off the target, not off the data's apparent type", both branches hitting the same
  * lvalue.
- * D_801C11B0/844/845/846 are owned by asm/ov_SC03_014/data/tail19.data.s (a data-only splat unit,
+ * engData_801EB448/844/845/846 are owned by asm/ov_SC03_014/data/tail19.data.s (a data-only splat unit,
  * §160c) -- not bundled with this function's .s, so plain `extern` declarations are correct, not a
- * definition. D_801C11B0 is one `.word` (4 bytes); D_801C11B4 and D_801C11B5 are each one `.byte`;
- * D_801C11B6 opens a much larger multi-byte block in that data file, but this function only stores
- * a zero to its FIRST byte, so a scalar `extern u8 D_801C11B6;` is sufficient here.
+ * definition. engData_801EB448 is one `.word` (4 bytes); engData_801EB44C and engData_801EB44D are each one `.byte`;
+ * engData_801EB44E opens a much larger multi-byte block in that data file, but this function only stores
+ * a zero to its FIRST byte, so a scalar `extern u8 engData_801EB44E;` is sufficient here.
  *
  * TYPE: match_one's standalone `common.h` does NOT reach src/shared/engine_types.h (only the real
  * TU's `#include "../shared/engine_core.h"` does), so `B4` isn't visible here. Per the
@@ -739,7 +739,7 @@ void func_8017CE90(void *a0)
     *(void **)((u8 *)a0 + 0x20) = s1;
 
     if (s1 != NULL) {
-        s2 = &D_801C11B0;
+        s2 = &engData_801EB448;
         func_8001CD04(s1, s2);
 
         CAST_WIDTH(s32, (u8 *)s1, 4) |= 0x50000000;
@@ -752,13 +752,13 @@ void func_8017CE90(void *a0)
             ((Unkstruct_800B5BD8 *)s1)->head.unk18.w.unk18.u = 0x80;
             *(s32 *)((u8 *)a0 + 0x14) = 0x80;
         } else {
-            *s2 = D_8018A924[*(s32 *)((u8 *)a0 + 0x2C)];
+            *s2 = engData_80194BB8[*(s32 *)((u8 *)a0 + 0x2C)];
             *(s32 *)((u8 *)a0 + 0x14) = 0x20;
         }
 
-        D_801C11B4 = 0;
-        D_801C11B5 = 0;
-        D_801C11B6 = 0;
+        engData_801EB44C = 0;
+        engData_801EB44D = 0;
+        engData_801EB44E = 0;
 
         *(s32 *)((u8 *)a0 + 0x30) = *(s32 *)((u8 *)a0 + 0x30) & 0x7F;
         ((Unkstruct_800B5BD8 *)s1)->head.unk2C.u = *(u16 *)((u8 *)a0 + 0xE) + 0x10;
@@ -780,9 +780,9 @@ void func_8017CFBC(void *a0)
 
     s2 = a0;
     s1 = ((Unkstruct_8017CFBC_3 *)s2)->unk20.s;
-    D_801C11B0.r = func_80012F74(D_801C11B0.r, 0, 10, 1);
-    D_801C11B0.g = func_80012F74(D_801C11B0.g, 0, 10, 1);
-    D_801C11B0.b = func_80012F74(D_801C11B0.b, 0, 10, 1);
+    engData_801EB448.r = func_80012F74(engData_801EB448.r, 0, 10, 1);
+    engData_801EB448.g = func_80012F74(engData_801EB448.g, 0, 10, 1);
+    engData_801EB448.b = func_80012F74(engData_801EB448.b, 0, 10, 1);
 
     v1 = ((Unkstruct_8017CFBC_3 *)s2)->unk10.val + ((Unkstruct_8017CFBC_3 *)s2)->unk14.val;
     ((Unkstruct_8017CFBC_3 *)s2)->unk10.val = v1;
@@ -834,7 +834,7 @@ void func_8017D1E0(void *a0)
         n = n - 1;
         CAST_WIDTH(s16, (s32)a0, 0x28) = n;
         if (n == 0) {
-            guess_PlaySoundUnlessSkipped(D_8018A99C[((Unkstruct_80126B58 *)a0)->unk2C.val][0]);
+            guess_PlaySoundUnlessSkipped(engData_80194C30[((Unkstruct_80126B58 *)a0)->unk2C.val][0]);
         }
     }
 
@@ -879,11 +879,11 @@ void func_8017D318(int a0, SVECTOR_8017C290 *a1, SVECTOR_8017C290 *a2, s32 a3)
     SVECTOR_8017C290 *r0;
     SVECTOR_8017C290 *pSVar6;
 
-    D_801C1260 = 0x50000000;
-    D_801C1250 = D_8018A938[((Unkstruct_80126B58 *)a0)->unk2C.val];
-    D_801C1254 = D_8018A94C[((Unkstruct_80126B58 *)a0)->unk2C.val];
-    *(PW8017C290 *)&D_801C1258 = D_8018A938[((Unkstruct_80126B58 *)a0)->unk2C.val];
-    *(PW8017C290 *)&D_801C125C = D_8018A94C[((Unkstruct_80126B58 *)a0)->unk2C.val];
+    engData_801EB4F8 = 0x50000000;
+    engData_801EB4E8 = engData_80194BCC[((Unkstruct_80126B58 *)a0)->unk2C.val];
+    engData_801EB4EC = engData_80194BE0[((Unkstruct_80126B58 *)a0)->unk2C.val];
+    *(PW8017C290 *)&engData_801EB4F0 = engData_80194BCC[((Unkstruct_80126B58 *)a0)->unk2C.val];
+    *(PW8017C290 *)&engData_801EB4F4 = engData_80194BE0[((Unkstruct_80126B58 *)a0)->unk2C.val];
 
     func_80013F3C((s32)&m);
     RotMatrixZ((s16)a3, &m);
@@ -893,7 +893,7 @@ void func_8017D318(int a0, SVECTOR_8017C290 *a1, SVECTOR_8017C290 *a2, s32 a3)
     SetRotMatrix(&m);
     SetTransMatrix(&m);
 
-    r0_00 = &D_801C1230[0];
+    r0_00 = &engData_801EB4C8[0];
 
     gte_ldv0(a1);
     gte_rtv0tr();
@@ -952,19 +952,19 @@ void func_8017D318(int a0, SVECTOR_8017C290 *a1, SVECTOR_8017C290 *a2, s32 a3)
  *   - guess_AllocSpriteObject loose `void(void)` file-scope decl (TU line 130/3614/3910), fought via a
  *     zero-arg cast-at-callsite `((void *(*)(void))guess_AllocSpriteObject)()` (§161c).
  *   - func_8001CD04(void*,void*) shared-engine helper (src/800.c, INCLUDE_ASM) that stores its
- *     2nd arg into (a0+0x20) -- confirms s1=result-object, s0=&D_801C11F0 retained address.
+ *     2nd arg into (a0+0x20) -- confirms s1=result-object, s0=&engData_801EB488 retained address.
  *   - `*(s1+4) |= 0x50000000` computed and stored in the delay slot of the FOLLOWING
  *     guess_BuildCircle12Points jal (same instruction-order idiom as func_8017CE90's identical line).
  *   - guess_FreeSmallObject(void) called on the alloc-failure path with the object pointer cast in
  *     (`((void (*)(void *))guess_FreeSmallObject)(a0)`), same as func_8017CE90's else-branch.
  * guess_SetWaitTimer_2(s32*,s32) is already declared+called directly (no cast) at TU line 3801
  * (`guess_SetWaitTimer_2((s32 *)a0, 0x20);`) -- reused verbatim here with a different 2nd arg.
- * The color-quad global block D_801C11F0.. is fixed by this TU's OWN later sibling
+ * The color-quad global block engData_801EB488.. is fixed by this TU's OWN later sibling
  * func_8017D900 (a few lines below in the same file), whose header comment explicitly notes:
- * "In-TU sibling func_8017D678 shows D_801C11F1/D_801C11F2 are SEPARATE u8 globals (each gets
+ * "In-TU sibling func_8017D678 shows engData_801EB489/engData_801EB48A are SEPARATE u8 globals (each gets
  * its own lui/%lo sb)" -- i.e. func_8017D900 was written FROM this function's own asm. That
- * comment also fixes D_801C11F4 as a plain u8 (its Quad_801EA880 4-byte-struct framing only
- * matters for func_8017D900's block-copy; here each of D_801C11F4/885/886 gets an independent
+ * comment also fixes engData_801EB48C as a plain u8 (its Quad_801EA880 4-byte-struct framing only
+ * matters for func_8017D900's block-copy; here each of engData_801EB48C/885/886 gets an independent
  * byte store, so plain scalar externs are correct and sufficient).
  *
  * Source statement order mirrors instruction order 1:1 (straight-line alloc/init, no branches
@@ -984,7 +984,7 @@ void func_8017D678(void *a0)
     CAST_SIGN(void *, (u8 *)a0, 0x20) = s1;
 
     if (s1 != NULL) {
-        s0 = &D_801C11F0;
+        s0 = &engData_801EB488;
         func_8001CD04(s1, s0);
 
         CAST_WIDTH(s32, (u8 *)s1, 4) |= 0x50000000;
@@ -996,11 +996,11 @@ void func_8017D678(void *a0)
         ((Unkstruct_800B5BD8 *)s1)->head.unk2C.u = 0x10;
 
         *(u8 *)s0 = 0xFF;
-        D_801C11F1 = 0xFF;
-        D_801C11F2 = 0xFF;
-        D_801C11F4 = 0;
-        D_801C11F5 = 0;
-        D_801C11F6 = 0;
+        engData_801EB489 = 0xFF;
+        engData_801EB48A = 0xFF;
+        engData_801EB48C = 0;
+        engData_801EB48D = 0;
+        engData_801EB48E = 0;
 
         guess_SetWaitTimer_2((s32 *)a0, 0xC0);
         ((Unkstruct_80126B58 *)a0)->unk2.u = ((Unkstruct_80126B58 *)a0)->unk2.u + 1;
@@ -1035,7 +1035,7 @@ void func_8017D75C(s32 param) {
         ((void (*)(s32, s32))guess_SetWaitTimer_2)(param, 0x40);
 
         v0 = ((Unkstruct_80126B58 *)param)->unk2C.val;
-        v0 = D_8018A9B0[v0 << 1];
+        v0 = engData_80194C44[v0 << 1];
         guess_PlaySoundUnlessSkipped(v0);
 
         v0 = ((Unkstruct_80126B58 *)param)->unk2.u;
@@ -1059,9 +1059,9 @@ void *a1;
     ((Unkstruct_800B5BD8 *)a1)->head.unk18.w.unk1A.u = var;
     ((Unkstruct_800B5BD8 *)a1)->head.unk18.w.unk18.u = var;
     if (var >= 0x1001) {
-        D_801C11F4 = 0xFF;
-        D_801C11F5 = 0xFF;
-        D_801C11F6 = 0xFF;
+        engData_801EB48C = 0xFF;
+        engData_801EB48D = 0xFF;
+        engData_801EB48E = 0xFF;
         CAST_ALIAS(u16, (s32)a1, 0x1A) = 0x1000;
         ((Unkstruct_800B5BD8 *)a1)->head.unk18.w.unk18.u = 0x1000;
         ((Unkstruct_8011D030 *)arg0)->unk2.u = ((Unkstruct_8011D030 *)arg0)->unk2.u + 1;
@@ -1070,15 +1070,15 @@ void *a1;
 
 
 
-/* func_8017D900 — fade the 4-byte colour quad at D_801C11F0 one step toward 0
+/* func_8017D900 — fade the 4-byte colour quad at engData_801EB488 one step toward 0
  * (func_80012F74 = "step a value toward a target"), splat the byte over the
  * three sibling bytes, mirror the whole quad into the three following quads,
  * then tear the entity down once the byte reaches 0.
  *
  * §71 sibling-first: DEFINE_func_801685EC() (engine_core.h L8520) is the same
  * `if (<call result> == 0) ((void (*)(s32))guess_FreeSmallObject)(arg0);` teardown tail.
- * In-TU sibling func_8017D678 shows D_801C11F1/D_801C11F2 are SEPARATE u8
- * globals (each gets its own lui/%lo sb) while D_801C11F0's address lives in a
+ * In-TU sibling func_8017D678 shows engData_801EB489/engData_801EB48A are SEPARATE u8
+ * globals (each gets its own lui/%lo sb) while engData_801EB488's address lives in a
  * callee-saved register.
  *
  * @class: schedule (LENGTH-DRIFT/-1)
@@ -1093,9 +1093,9 @@ void *a1;
  * The first fence (after the chained byte stores) is what keeps the block moves
  * from being interleaved with them.
  * Other levers already in this draft, all load-bearing:
- *  - `u8 *p = &D_801C11F0;` (§20) — one address register ($s0, callee-saved
+ *  - `u8 *p = &engData_801EB488;` (§20) — one address register ($s0, callee-saved
  *    across the jal) serves the lbu, the sb and all three block-move sources.
- *  - chained assignment `D_801C11F1 = D_801C11F2 = *p = f(...)` gives the
+ *  - chained assignment `engData_801EB489 = engData_801EB48A = *p = f(...)` gives the
  *    target's store order 880, 882, 881 (right-to-left after the *p store).
  *  - the 4×u8 struct (align 1) is what makes the assignment expand to inline
  *    lwl/lwr + swl/swr instead of a `jal memcpy` (cf. §38).
@@ -1105,12 +1105,12 @@ void *a1;
 
 void func_8017D900(s32 arg0) {
 
-    u8 *p = &D_801C11F0;
+    u8 *p = &engData_801EB488;
 
-    D_801C11F1 = D_801C11F2 = *p = func_80012F74(*p, 0, 10, 1);
-    do { *(CVECTOR *)&D_801C11F4 = *(CVECTOR *)p; } while (0);
-    do { *(CVECTOR *)&D_801C11F8 = *(CVECTOR *)p; } while (0);
-    *(CVECTOR *)&D_801C11FC = *(CVECTOR *)p;
+    engData_801EB489 = engData_801EB48A = *p = func_80012F74(*p, 0, 10, 1);
+    do { *(CVECTOR *)&engData_801EB48C = *(CVECTOR *)p; } while (0);
+    do { *(CVECTOR *)&engData_801EB490 = *(CVECTOR *)p; } while (0);
+    *(CVECTOR *)&engData_801EB494 = *(CVECTOR *)p;
     if (*p == 0) {
         ((void (*)(s32))guess_FreeSmallObject)(arg0);
     }
@@ -1134,7 +1134,7 @@ void func_8017D9C8(s32 a0) {
         } while ((u32)p < (u32)((u8 *)&guess_g_SmallObjectPool + 0xA50));
     }
 
-    func_80147364(4, D_8018A974[a0][0]);
+    func_80147364(4, engData_80194C08[a0][0]);
 }
 
 extern s16 D_80126B3A;

@@ -220,7 +220,7 @@ void func_8017BEF8(void *a0) {
     s32 ang32;
     s16 ang;
 
-    node = func_800D21C4((s32)a0, D_80195220, 0x26);
+    node = func_800D21C4((s32)a0, engData_80196FC0, 0x26);
     ((Unkstruct_80126B58 *)a0)->unk20.val = node;
     if (node != 0) {
         ((Unkstruct_800B5BD8 *)node)->head.unk28.w.unk28.s = 0x234;
@@ -230,7 +230,7 @@ void func_8017BEF8(void *a0) {
         r2 = rand();
         w = (r1 & 3) << 17;
         mag = ((r2 & 3) << 15) + 0x40000;
-        D_80195248 = w + mag;
+        engData_80196FE8 = w + mag;
 
         v = CAST_SIGN(u32, (s32)a0, 0x2C);
         t = v >> 20;
@@ -255,7 +255,7 @@ void func_8017BEF8(void *a0) {
         ang32 = ang32 - 0x1C7;
         ang = ang32 + (r3 & 7) * 113;
         CAST_WIDTH(s16, node, 0x14) = ang;
-        func_8001382C(ang, D_80195240, vec);
+        func_8001382C(ang, engData_80196FE0, vec);
         ((Unkstruct_80126B58 *)a0)->unk10.val = vec[0];
         ((Unkstruct_80126B58 *)a0)->unk18.val = vec[2];
         ((Unkstruct_80126B58 *)a0)->unk14 = 0xFFFC0000;
@@ -289,7 +289,7 @@ int param_1;
     tmp = ((Unkstruct_80126B58 *)param_1)->unk2C.val + 0xE3;
     ((Unkstruct_80126B58 *)param_1)->unk2C.val = tmp;
     iVar1 = rsin(tmp);
-    p = &D_80195254;
+    p = &engData_80196FF4;
     if (iVar1 < 0) {
         iVar1 = iVar1 + 0xFF;
     }

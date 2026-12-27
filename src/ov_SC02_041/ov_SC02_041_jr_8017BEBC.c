@@ -89,16 +89,16 @@ void func_8017CE3C(s32 a0) {
     v0 = (CAST_SIGN(u16, s0, 0xF4) + 0x800) & 0xFFF;
     *(s16 *)(v1 + 0x12) = v0;
     ((Unkstruct_80126B58 *)s0)->unk244.u = v0;
-    guess_SetAnimScript((s32 *)s0, (s32)&D_80188800);
+    guess_SetAnimScript((s32 *)s0, (s32)&engData_80188800);
     ((Unkstruct_80126B58 *)s0)->unk234.val = 0;
     guess_SetTexAnim(s0, 0x1C);
 
     v0 = ((Unkstruct_80126B58 *)s0)->unkF2.s << 4;
-    a3 = *(s32 *)((s32)&D_801887B8 + v0);
+    a3 = *(s32 *)((s32)&engData_801887B8 + v0);
     func_80146DE8((s32 *)s0, 0, 0, a3);
 
     v0 = ((Unkstruct_80126B58 *)s0)->unkF2.s << 4;
-    guess_SetVertSpeed((s32 *)s0, (s32)*(void **)((s32)&D_801887BC + v0));
+    guess_SetVertSpeed((s32 *)s0, (s32)*(void **)((s32)&engData_801887BC + v0));
 
     func_80149020((s32 *)s0);
     guess_SetWaitTimer_2((s32 *)s0, 0x96);
@@ -116,7 +116,7 @@ typedef struct { s16 vx, vy, vz, pad; } SV_8017D7C0_8017F19C_8017CEF4;   /*  8 b
  * dead argument without a conflicting-prototype error against the later definition. */
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
-/* 16-byte-stride table at D_801887C0, indexed by the actor's 0xF2 animation/state id
+/* 16-byte-stride table at engData_801887C0, indexed by the actor's 0xF2 animation/state id
  * (signed s16); only the table row's first word (offset 0) is read. */
 
 void func_8017CEF4(s32 a0) {
@@ -133,7 +133,7 @@ void func_8017CEF4(s32 a0) {
     guess_SetVelocityFromMoveVector(a0);
 
     guess_ApplyVelocity((s32 *)a0);
-    guess_AddVertSpeed(a0, D_801887C0[((Unkstruct_80126B58 *)a0)->unkF2.s].next);
+    guess_AddVertSpeed(a0, engData_801887C0[((Unkstruct_80126B58 *)a0)->unkF2.s].next);
     guess_ApplyVertSpeed(a0);
 
     *(s16 *)(s0 + 0x12) = s1;

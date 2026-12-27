@@ -538,14 +538,14 @@ void func_80184B00(s32 arg0) {
  * Decls copied VERBATIM from the TU:
  *   src/ov_SC02_027/ov_SC02_027_jr_8017AE2C.c:168  ApplyMatrixSV
  *   src/ov_SC02_027/ov_SC02_027_jr_8017AE2C.c:1698 RotMatrixYXZ
- * D_801C13A8..D_801C13D0 are NOT declared anywhere in the TU (grepped whole file).
+ * engData_801EB1B0..engData_801EB1D8 are NOT declared anywhere in the TU (grepped whole file).
  */
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_80184B80(s32 param_1, s32 param_2)
 {
 
-    extern s32 D_801C13A8;
+    extern s32 engData_801EB1B0;
     /* 8-byte short-only vector (SVECTOR); 32-byte MATRIX_L48 (t[] at +0x14) */
 
     SV4_L_80184B80 vec;                              /* sp+0x10 */
@@ -588,20 +588,20 @@ void func_80184B80(s32 param_1, s32 param_2)
     vec.vz = 0x100;
     ApplyMatrixSV(&mtx, &vec, &vec);
 
-    D_801C13C8 = vec.vx;
-    D_801C13B8 = vec.vx;
-    D_801C13A8 = vec.vx;
-    D_801C13CC = vec.vy;
-    D_801C13BC = vec.vy;
-    D_801C13AC = vec.vy;
-    D_801C13D0 = vec.vz;
-    D_801C13C0 = vec.vz;
-    D_801C13B0 = vec.vz;
+    engData_801EB1D0 = vec.vx;
+    engData_801EB1C0 = vec.vx;
+    engData_801EB1B0 = vec.vx;
+    engData_801EB1D4 = vec.vy;
+    engData_801EB1C4 = vec.vy;
+    engData_801EB1B4 = vec.vy;
+    engData_801EB1D8 = vec.vz;
+    engData_801EB1C8 = vec.vz;
+    engData_801EB1B8 = vec.vz;
 }
 
 extern void func_800D23D0(void *a0);
 
-extern u8 D_801C13A8[];
+extern u8 engData_801EB1B0[];
 extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
 
 void func_80184CB0(s32 a0) {
@@ -617,7 +617,7 @@ void func_80184CB0(s32 a0) {
         func_8001C810(((Unkstruct_801202A0 *)a0)->unk20.p, (s32)&D_801BBF94);
         guess_StartActorSequence(a0, (void *)&D_8018B7D8);
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk2C.u |= 0x20;
-        *(s32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x80) = (s32)&D_801C13A8;
+        *(s32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x80) = (s32)&engData_801EB1B0;
         *(s32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 4) |= 0x40000000;
         ((Unkstruct_801202A0 *)a0)->extE.kSC03_024_80185334.unkAE = -3;
         *(s32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 4) |= 0x80000000;

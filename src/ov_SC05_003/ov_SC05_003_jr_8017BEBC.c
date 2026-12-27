@@ -207,9 +207,9 @@ void func_8017CD9C(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
                         vv[1] = *(SVECTOR2 *)vb;
                         vv[2] = *(SVECTOR2 *)vc;
                         w = w >> 16;
-                        vv[0].vy += D_80185F4C[(vv[0].vz + ang) & 0x1FF] + D_80185F4C[(vv[0].vx + half) & 0x1FF];
-                        vv[1].vy += D_80185F4C[(vv[1].vz + ang) & 0x1FF] + D_80185F4C[(vv[1].vx + half) & 0x1FF];
-                        vv[2].vy += D_80185F4C[(vv[2].vz + ang) & 0x1FF] + D_80185F4C[(vv[2].vx + half) & 0x1FF];
+                        vv[0].vy += engData_80187B44[(vv[0].vz + ang) & 0x1FF] + engData_80187B44[(vv[0].vx + half) & 0x1FF];
+                        vv[1].vy += engData_80187B44[(vv[1].vz + ang) & 0x1FF] + engData_80187B44[(vv[1].vx + half) & 0x1FF];
+                        vv[2].vy += engData_80187B44[(vv[2].vz + ang) & 0x1FF] + engData_80187B44[(vv[2].vx + half) & 0x1FF];
                         gte_ldv3c(&vv[0]);
                         gte_rtpt();
                         gte_stflg(&g.flag);
@@ -272,7 +272,7 @@ void func_8017CD9C(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
                                 case 3:
                                     gte_stsxy3c(&tmpxy[0]);
                                     vv[3] = *(SVECTOR2 *)vd;
-                                    vv[3].vy += D_80185F4C[(vv[3].vz + ang) & 0x1FF] + D_80185F4C[(vv[3].vx + half) & 0x1FF];
+                                    vv[3].vy += engData_80187B44[(vv[3].vz + ang) & 0x1FF] + engData_80187B44[(vv[3].vx + half) & 0x1FF];
                                     gte_ldv0(&vv[3]);
                                     gte_rtps();
                                     if (tmpxy[0].vx > tmpxy[1].vx) {
@@ -389,7 +389,7 @@ void func_8017DA3C(s32 param_1) {
         i = i + 1;
     } while (i < 3);
 
-    node = func_800D222C(param_1, &D_8018634C, 0xFD);
+    node = func_800D222C(param_1, &engData_8018A508, 0xFD);
     if (node != 0) {
         *(s32 *)(param_1 + 0x20) = node;
         CAST_WIDTH(u32, node, 4) = CAST_WIDTH(u32, node, 4) | 0x5D000100;
@@ -426,7 +426,7 @@ void func_8017DCD0(s32 a0) {
     s32 buf[12];
 
     (void)&buf;
-    r = func_800D222C(a0, &D_80186358, 0x18);
+    r = func_800D222C(a0, &engData_8018A514, 0x18);
     if (r != 0) {
         *(s32 *)(a0 + 0x20) = r;
         CAST_WIDTH(u32, r, 4) = CAST_WIDTH(u32, r, 4) | 0x5C000140;
