@@ -215,30 +215,6 @@ extern void func_80147364(u16, s32);
 
 
 
-/* func_8017C004 — ov_SC03_010 / jr_8017AE2C, 132 ins, family x3
- * (ov_SC03_010 / ov_SC03_011 / ov_SC03_013 — pure data-symbol remap)
- *
- * "Build the 5-piece HUD/menu widget set" ctor:
- *   clear six object slots, then allocate five sprite objects in sequence,
- *   each guarded by a NULL test that bails to the shared epilogue.
- *
- * Codegen notes (why this exact C):
- *  - $s3 = 1 (HImode) is the CSE'd `f2C = 1` constant, live across all five
- *    blocks; $s4 = 1 (QImode) is a SEPARATE pseudo for `f27 = 1` — same value,
- *    different mode => different pseudo. $s6 = -0x20 and $s5 = -0x2C are the
- *    twice-used `fA` constants. Block 5's -0xC / 0xB6 appear once each and stay
- *    in $v0, which is the tell that CSE only banks a repeated constant.
- *  - $s0 holds the shared second argument of the guess_SjisToGlyphCodes/func_8001CE28
- *    pair (used twice => one pseudo, live across the call).
- *  - the trailing `lhu 0x2($s2)` is ZERO-extending => the counter field is u16.
- *
- * Integration surface (§52b/§161c): the host TU already declares
- *   line 130  extern void guess_AllocSpriteObject(void);
- *   line 3339 extern void func_8017C234();
- * Both texts are reproduced VERBATIM here and the calls go through §17a-1
- * casts, so nothing in the host has to change.
- */
-
 /* --- host-TU-exact declarations (do not re-spell) ----------------------- */
 
 /* --- callees the host TU does not declare ------------------------------ */
@@ -247,77 +223,9 @@ extern void func_8001CE28(struct Unkstruct_800B5BD8 *, s32);
 
 /* --- data ------------------------------------------------------------- */
 
-void func_8017C004(s32 arg0) {
-
-    extern s16 engData_8019FF38;
-    s32 p;
-
-    ((Unkstruct_8011D030 *)arg0)->unk20 = 0;
-    ((Unkstruct_8011D030 *)arg0)->unk34.val = 0;
-    ((Unkstruct_8011D030 *)arg0)->unk10.val = 0;
-    ((Unkstruct_8011D030 *)arg0)->unk14.val = 0;
-    ((Unkstruct_8011D030 *)arg0)->unk18.val = 0;
-    ((Unkstruct_8011D030 *)arg0)->unk1C.s = 0;
-
-    p = ((s32 (*)(void))guess_AllocSpriteObject)();
-    if (p != 0) {
-        ((Unkstruct_8011D030 *)arg0)->unk34.val = p;
-        func_8001CEC0(p, engData_801838E4);
-        ((Unkstruct_800B5BD8 *)p)->head.unk8.w.unk8.s = 0x40;
-        ((Unkstruct_800B5BD8 *)p)->head.unk8.w.unkA.s = -0x20;
-        ((Unkstruct_800B5BD8 *)p)->head.unk2C.s = 1;
-        ((Unkstruct_800B5BD8 *)p)->head.unk4.s |= 0x40000000;
-
-        p = ((s32 (*)(void))guess_AllocSpriteObject)();
-        if (p != 0) {
-            ((Unkstruct_8011D030 *)arg0)->unk10.val = p;
-            guess_SjisToGlyphCodes(engData_801839E0, engData_8019FF44);
-            func_8001CE28(p, engData_8019FF44);
-            ((Unkstruct_800B5BD8 *)p)->head.unk8.w.unk8.s = 0x30;
-            ((Unkstruct_800B5BD8 *)p)->head.unk8.w.unkA.s = -0x2C;
-            ((Unkstruct_800B5BD8 *)p)->head.unk2C.s = 1;
-            ((Unkstruct_800B5BD8 *)p)->head.unk24.b.unk27.u = 1;
-
-            p = ((s32 (*)(void))guess_AllocSpriteObject)();
-            if (p != 0) {
-                ((Unkstruct_8011D030 *)arg0)->unk14.val = p;
-                func_8001CEC0(p, engData_80183954);
-                ((Unkstruct_800B5BD8 *)p)->head.unk8.w.unk8.s = -0x40;
-                ((Unkstruct_800B5BD8 *)p)->head.unk8.w.unkA.s = -0x20;
-                ((Unkstruct_800B5BD8 *)p)->head.unk2C.s = 1;
-
-                p = ((s32 (*)(void))guess_AllocSpriteObject)();
-                if (p != 0) {
-                    ((Unkstruct_8011D030 *)arg0)->unk18.val = p;
-                    guess_SjisToGlyphCodes(engData_801839EC, engData_8019FF64);
-                    func_8001CE28(p, engData_8019FF64);
-                    ((Unkstruct_800B5BD8 *)p)->head.unk8.w.unk8.s = -0x58;
-                    ((Unkstruct_800B5BD8 *)p)->head.unk8.w.unkA.s = -0x2C;
-                    ((Unkstruct_800B5BD8 *)p)->head.unk2C.s = 1;
-                    ((Unkstruct_800B5BD8 *)p)->head.unk24.b.unk27.u = 1;
-
-                    p = ((s32 (*)(void))guess_AllocSpriteObject)();
-                    if (p != 0) {
-                        ((Unkstruct_8011D030 *)arg0)->unk1C.s = p;
-                        guess_SjisToGlyphCodes(engData_80183A00, engData_8019FF94);
-                        func_8001CE28(p, engData_8019FF94);
-                        ((Unkstruct_800B5BD8 *)p)->head.unk8.w.unk8.s = -0x68;
-                        ((Unkstruct_800B5BD8 *)p)->head.unk8.w.unkA.s = -0xC;
-                        ((Unkstruct_800B5BD8 *)p)->head.unk2C.s = 1;
-                        ((Unkstruct_800B5BD8 *)p)->head.unk24.b.unk27.u = 0xB6;
-                        ((Unkstruct_8011D030 *)arg0)->unk24.w.unk2A.s = 0;
-                        ((Unkstruct_8011D030 *)arg0)->unk24.w.unk28.s = 0;
-                        engData_8019FF40 = 0;
-                        engData_8019FF3C[0] = 0;
-                        engData_8019FF38 = 0;
-                        ((void (*)(s32))func_8017C234)(arg0);
-                        ((Unkstruct_8011D030 *)arg0)->unk2.u = ((Unkstruct_8011D030 *)arg0)->unk2.u + 1;
-                    }
-                }
-            }
-        }
-    }
-}
+#define SHARED_FN func_8017C004
+#include "../shared/ov/counter_panel_init.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017C214.h"
 
@@ -328,65 +236,9 @@ extern s16 engData_8019FF38;
 extern u16 D_8019FF38_u __asm__("engData_8019FF38");
 extern void func_80147364(u16 a0, s32 a1);
 
-void func_8017C234(s32 arg0) {
-    u16 w1;
-    u16 w2;
-    s16 t;
-    s32 v1;
-    s32 cur;
-    s32 r;
-    u16 m;
-    u16 fld1;
-    u16 fld2;
-    u8 c;
-
-    w1 = **(u16 **)(arg0 + 0x2C);
-    t = w1 - (engData_8019FF3C[0]);
-    v1 = engData_8019FF40;
-    w2 = **(u16 **)(arg0 + 0x30);
-    if (v1 == 0) {
-        if ((s16)t != 0) {
-            if ((s16)t > 0) {
-                guess_PlaySoundUnlessSkipped(0x542);
-            } else {
-                guess_PlaySoundUnlessSkipped(0x543);
-            }
-        }
-    } else {
-        if ((s16)t == 0) {
-            func_80147364(4, 0x542);
-            func_80147364(4, 0x543);
-        }
-    }
-    if (engData_8019FF38 == 0) {
-        guess_PlaySoundUnlessSkipped(0x541);
-    }
-    if ((s16)w2 == engData_8019FF38) {
-        func_80147364(4, 0x541);
-    }
-    cur = CAST_SIGN(s16, arg0, 0x28);
-    engData_8019FF40 = t;
-    engData_8019FF38 = w2;
-    r = func_80012F74(cur, (s16)w1, 4, 1);
-    CAST_ALIAS(u16, arg0, 0x28) = r;
-    m = guess_g_FrameCounter;
-    (*(u16 *)engData_8019FF3C) = r;
-    fld1 = ((Unkstruct_8011D030 *)arg0)->unk24.w.unk28.u;
-    engData_801838EA = 0x61 - fld1;
-    fld2 = CAST_ALIAS(u16, arg0, 0x28);
-    engData_8018395A = 0x61 - D_8019FF38_u;
-    engData_8018395E = D_8019FF38_u;
-    engData_801838EE = fld2;
-    r = rsin((m & 0xF) << 8);
-    if (r < 0) {
-        r += 0x3F;
-    }
-    c = (r >> 6) + 0x40;
-    engData_80183961 = c;
-    engData_80183965 = c;
-    engData_80183960 = c + (u8)engData_8019FF38;
-    engData_80183964 = c + (u8)engData_8019FF38;
-}
+#define SHARED_FN func_8017C234
+#include "../shared/ov/counter_panel_update.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017C404
 #define SHARED_SLOT D_80184A48

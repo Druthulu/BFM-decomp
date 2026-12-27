@@ -252,97 +252,15 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 
 
-/* func_8017C218 — 4-point primitive sweep driven by the 44-byte curve table
- * engData_8018A238.  Builds a rotation matrix from the entity's angle @0x12, then a
- * translation from the sub-object @0x34, then walks the table three times
- * (10 x stride-4, 20 x stride-2, 20 x stride-2 guarded by the s16 @0x2A).
- */
-
 
 
            /* 0x34 */
 
             /* 0x20 */
 
-void func_8017C218(Unkstruct_8011D030 *param_1)
-{
-
-    SVec8_8017C218_8017C218 rot;
-    s32   pad0[2];
-    Src_80016C28  prim;
-    s32   pad1[1];
-    Mtx_8017C218_8017C218   mtx;
-    s32   pad2[8];
-    s32   obj;
-    u8   *p;
-    s16   i;
-    s32   c;
-
-    obj = param_1->unk34.val;
-    rot.vx = rot.vy = rot.vz = param_1->unk10.i.hi.u;
-    func_80017DC4(&rot, &mtx);
-
-    prim.unk0.v1.unk0.v1.unk0[1].vx = prim.unk0.v1.unk0.v1.unk0[1].vy = prim.unk0.v1.unk0.v1.unk0[1].vz = 0;
-    prim.unk0.v1.unk0.v1.unk0[0].vy = prim.unk0.v1.unk0.v1.unk0[2].vy = prim.unk0.v1.unk0.v1.unk0[3].vy = 0;
-    prim.unk20.v2.unk0.v1.unk0[1].r = prim.unk20.v2.unk0.v1.unk0[1].g = prim.unk20.v2.unk0.v1.unk0[1].b = 0;
-
-    c = ((s32)(s16)param_1->unk10.i.hi.u >> 5) + 0x20;
-    prim.unk20.v2.unk0.v1.unk0[0].r = prim.unk20.v2.unk0.v1.unk0[0].g = prim.unk20.v2.unk0.v1.unk0[0].b =
-    prim.unk20.v2.unk0.v1.unk0[2].r = prim.unk20.v2.unk0.v1.unk0[2].g = prim.unk20.v2.unk0.v1.unk0[2].b =
-    prim.unk20.v2.unk0.v1.unk0[3].r = prim.unk20.v2.unk0.v1.unk0[3].g = prim.unk20.v2.unk0.v1.unk0[3].b = c;
-    if (guess_g_FrameCounter & 1) {
-        prim.unk20.v2.unk0.v1.unk0[0].r = prim.unk20.v2.unk0.v1.unk0[2].r = prim.unk20.v2.unk0.v1.unk0[3].r = prim.unk20.v2.unk0.v1.unk0[3].r >> 1;
-    }
-
-    prim.flags.s = 0x50000000;
-    rot.vx = ((Unkstruct_80126B58 *)obj)->unk4.i.hi.u;
-    rot.vy = ((Unkstruct_80126B58 *)obj)->unk8.i.hi.u - 8;
-    rot.vz = ((Unkstruct_80126B58 *)obj)->unkC.i.hi.u;
-    func_80017E68(&rot, &mtx);
-
-    p = engData_8018A238;
-    i = 0;
-    do {
-        prim.unk0.v1.unk0.v1.unk0[0].vx = (s8)*p++;
-        prim.unk0.v1.unk0.v1.unk0[0].vz = (s8)*p++;
-        prim.unk0.v1.unk0.v1.unk0[2].vx = (s8)*p++;
-        prim.unk0.v1.unk0.v1.unk0[2].vz = (s8)*p++;
-        prim.unk0.v1.unk0.v1.unk0[3].vx = (s8)*p++;
-        prim.unk0.v1.unk0.v1.unk0[3].vz = (s8)*p--;
-        guess_AddPolyG4(&prim, &mtx);
-        i++;
-    } while (i < 10);
-
-    prim.unk20.v2.unk0.v1.unk0[0].r = prim.unk20.v2.unk0.v1.unk0[0].g = prim.unk20.v2.unk0.v1.unk0[0].b = 0;
-    p = engData_8018A238;
-    i = 0;
-    do {
-        prim.unk0.v1.unk0.v1.unk0[2].vx = (s8)*p++;
-        prim.unk0.v1.unk0.v1.unk0[0].vx = prim.unk0.v1.unk0.v1.unk0[2].vx << 1;
-        prim.unk0.v1.unk0.v1.unk0[2].vz = (s8)*p++;
-        prim.unk0.v1.unk0.v1.unk0[0].vz = prim.unk0.v1.unk0.v1.unk0[2].vz << 1;
-        prim.unk0.v1.unk0.v1.unk0[3].vx = (s8)*p++;
-        prim.unk0.v1.unk0.v1.unk0[1].vx = prim.unk0.v1.unk0.v1.unk0[3].vx << 1;
-        prim.unk0.v1.unk0.v1.unk0[3].vz = (s8)*p--;
-        prim.unk0.v1.unk0.v1.unk0[1].vz = prim.unk0.v1.unk0.v1.unk0[3].vz << 1;
-        guess_AddPolyG4(&prim, &mtx);
-        i++;
-    } while (i < 0x14);
-
-    if (param_1->unk24.w.unk2A.s != 0) {
-        p = engData_8018A238;
-        i = 0;
-        do {
-            prim.unk0.v1.unk0.v1.unk0[0].vx = prim.unk0.v1.unk0.v1.unk0[2].vx = (s8)*p++;
-            prim.unk0.v1.unk0.v1.unk0[0].vz = prim.unk0.v1.unk0.v1.unk0[2].vz = (s8)*p++;
-            prim.unk0.v1.unk0.v1.unk0[1].vx = prim.unk0.v1.unk0.v1.unk0[3].vx = (s8)*p++;
-            prim.unk0.v1.unk0.v1.unk0[1].vz = prim.unk0.v1.unk0.v1.unk0[3].vz = (s8)*p--;
-            prim.unk0.v1.unk0.v1.unk0[0].vy = prim.unk0.v1.unk0.v1.unk0[1].vy = param_1->unk24.w.unk2A.u;
-            guess_AddPolyG4(&prim, &mtx);
-            i++;
-        } while (i < 0x14);
-    }
-}
+#define SHARED_FN func_8017C218
+#include "../shared/ov/shockwave_draw.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017C524
 #define SHARED_SLOT D_8018D090

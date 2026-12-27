@@ -230,155 +230,34 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
  * then sign-extends from $s4, losing the target's `addu $s4,$v0,$zero` + sll/sra on
  * $v0 at the loop join. It still lands in $20 naturally once $16-$19 are taken.
  */
-void func_8017BF50(s32 a0)
-{
-
-    s32 s3;
-    s16 *s0;
-    u8 *s2;
-    s16 s4;
-    Buf8017BF50_8017BF50 buf;
-
-    s3 = a0;
-    s0 = *(s16 **)(s3 + 0xDC);
-    if (s0 != 0) {
-        s2 = engData_801EE680;
-        s4 = 0;
-        buf.unk6.s = 0x158;
-        buf.unkA.s = 0;
-        buf.unk8.s = 0;
-        buf.unkE.s = 0;
-        buf.unk10 = 0;
-        do {
-            u16 v1;
-
-            v1 = (u16)*s0;
-            if ((v1 & 0xFFFF) == 0x8000) break;
-
-            if (((Unkstruct_801202A0 *)s3)->unk70 != 0) {
-                buf.unk0.s = *s0++;
-                buf.unk2.s = *s0++;
-                buf.unk4.s = *s0++;
-                if (((s32 (*)(void *))func_8012C750)(&buf) == 0) break;
-            } else {
-                s32 v3;
-
-                v3 = ((s32 (*)(s32))func_8012913C)(0x11);
-                if (v3 == 0) break;
-                ((MATRIX *)s2)->t[0] = *s0++;
-                ((MATRIX *)s2)->t[1] = *s0++;
-                ((MATRIX *)s2)->t[2] = *s0++;
-                *(u8 **)(v3 + 0x30) = s2;
-                s2 += 0x20;
-            }
-            s4++;
-        } while (s4 < 0x10);
-    }
-    ((Unkstruct_801202A0 *)s3)->unk2 += 1;
-}
+#define SHARED_FN func_8017BF50
+#include "../shared/ov/spawn_list_unkDC.h"
+#undef SHARED_FN
 
 
 
 
 extern void func_800D23D0(void *a0);
 
-void func_8017C094(void) {
+#define SHARED_FN func_8017C094
+#include "../shared/ov/camera_yaw_store.h"
+#undef SHARED_FN
 
-    s16 diffs[3];
-    Unkstruct_80126948 *ptr = guess_g_ActiveCamera;
+#define SHARED_FN func_8017C100
+#include "../shared/ov/sprite_image_by_unk2E.h"
+#undef SHARED_FN
 
-    diffs[0] = (s16)(ptr->unk68 - ptr->unk5C);
-    diffs[1] = (s16)(ptr->unk6C - ptr->unk60);
-    diffs[2] = (s16)(ptr->unk70 - ptr->unk64);
+#define SHARED_FN func_8017C1AC
+#include "../shared/ov/sprite_matrix_face_camera.h"
+#undef SHARED_FN
 
-    func_800D23D0(diffs);
+#define SHARED_FN func_8017C1EC
+#include "../shared/ov/alloc_model_size_0x3C00.h"
+#undef SHARED_FN
 
-    engData_801EE880 = (u16)diffs[1];
-}
-
-void func_8017C100(s32 param_1)
-{
-
-    s32 s0;
-
-    s0 = *(s32 *)(param_1 + 0x20);
-    if (*(s16 *)(param_1 + 0x2e) == 0) {
-        func_8001CB6C((u8 *)s0, (s32)engData_80190EF8, 0x3c0, 0xa0);
-    } else {
-        func_8001CC3C(s0, (s32)engData_80190EF8, 0x3c0, 0xa0);
-    }
-    ((Unkstruct_800B5BD8 *)s0)->head.unk24.b.unk27.u = 0xfc;
-    ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk1A.u = 0x3c00;
-    ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk18.u = 0x3c00;
-    CAST_WIDTH(u32, s0, 0x4) |= 0x01000000;
-    CAST_WIDTH(u32, s0, 0x34) = *(u32 *)(param_1 + 0x30);
-    (*(u16 *)(param_1 + 0x2))++;
-}
-
-void func_8017C1AC(s32 param_1)
-{
-
-    SV4 sv4;
-    s32 s0;
-    s32 a1;
-
-    s0 = ((Unkstruct_8011DB30 *)param_1)->unk20.val;
-    sv4.vx = -0x20;
-    sv4.vz = 0;
-    sv4.vy = engData_801EE880;
-    a1 = ((Unkstruct_800B5BD8 *)s0)->unk34.s;
-    RotMatrixYXZ(&sv4, a1);
-}
-
-void func_8017C1EC(s32 a0)
-{
-
-    s32 s0;
-
-    s0 = ((s32 (*)(void))guess_AllocModelObject)();
-    if (s0 == 0) {
-        ((void (*)(s32))guess_FreeActorDuringSpawn)(a0);
-        return;
-    }
-
-    func_8001C810(s0, (s32)engData_80190F74);
-    ((void (*)(s32, s32))guess_StartActorSequence)(a0, (s32)engData_8017EF34);
-
-    *(s32 *)(a0 + 0x20) = s0;
-    ((Unkstruct_8001C9D0 *)s0)->head.unk18.w.unk1A.u = 0x3C00;
-    ((Unkstruct_8001C9D0 *)s0)->head.unk18.w.unk18.u = 0x3C00;
-    CAST_ALIAS(s16, s0, 0x10) = -0x20;
-    CAST_ALIAS(s16, s0, 0x12) = -1;
-    CAST_WIDTH(s32, s0, 0x4) |= 0x8040;
-    ((Unkstruct_8001C9D0 *)s0)->head.unk2C.u |= 0x10;
-
-    ((void (*)(s32))func_8012B260)(a0);
-
-    *(s32 *)(a0 + 0x58) = (s32)engData_80190F7C;
-    *(u16 *)(a0 + 0x2) += 1;
-}
-
-void func_8017C2B0(s32 a0)
-{
-
-    extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
-    s32 unused[2];              /* dead 8-byte local — frame 0x28, not 0x20 */
-    s32 s0;
-
-    s0 = ((Unkstruct_801202A0 *)a0)->unk20.val;
-
-    if ((s32)((Unkstruct_801202A0 *)a0)->unk8.i.hi.s - (s32)(*(s16 *)&guess_g_PlayerPosY) >= 0x40) {
-        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = 0x40;
-    } else {
-        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = 0x800;
-    }
-
-    if (((Unkstruct_8001C9D0 *)s0)->head.unk10.w.unk12.s != engData_801EE880) {
-        ((Unkstruct_8001C9D0 *)s0)->head.unk10.w.unk12.s = engData_801EE880;
-        RotMatrixZYX(((Unkstruct_801202A0 *)a0)->unk20.val + 0x10, ((Unkstruct_801202A0 *)a0)->unk20.val + 0x34);
-        ((Unkstruct_8001C9D0 *)s0)->head.unk2C.u |= 0x11;
-    }
-}
+#define SHARED_FN func_8017C2B0
+#include "../shared/ov/model_face_camera_when_turned.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017C338
 #define SHARED_SLOT D_80190CC4
@@ -392,58 +271,9 @@ void func_8017C2B0(s32 a0)
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_800D23D0(void *a0);
 
-void func_8017C374(s32 param_1) {
-
-    s32 obj = *(s32 *)(param_1 + 0x34);
-    SVECTOR w[2]; /* T21.c16: [0] in, [1] out (was Work8017) */
-    s32 dead[8]; /* T21.c16: reserved frame tail, unaccessed */
-    short i;
-    Unkstruct_8011D030 *e;
-    s32 node;
-
-    guess_SpawnSmallObject(0x11, (void *)param_1, *(s16 *)(param_1 + 6),
-                  (s16)(*(u16 *)(param_1 + 0xA) - 0x10),
-                  *(s16 *)(param_1 + 0xE), 0, 0);
-
-    w[0].vx = *(u16 *)(param_1 + 6);
-    w[0].vy = *(u16 *)(param_1 + 0xA);
-    w[0].vz = *(u16 *)(param_1 + 0xE);
-    func_800D20C0(&w[0].vx, &w[1].vx, 10);
-    *(s16 *)(param_1 + 6) = w[0].vx;
-    *(s16 *)(param_1 + 0xE) = w[0].vz;
-    w[1].vy = 0;
-    func_800D23D0(&w[1].vx);
-
-    i = 0;
-    do {
-        e = guess_SpawnSmallObject(0x12, (void *)param_1, *(s16 *)(obj + 6),
-                          *(s16 *)(obj + 0xA), *(s16 *)(obj + 0xE), i, 0);
-        if (e != 0) {
-            e->unk10.i.hi.s = w[1].vx;
-            e->unk14.i.hi.s = w[1].vy;
-            e->unk18.i.hi.s = 0;
-        }
-        i = i + 1;
-    } while (i < 3);
-
-    node = func_800D222C(param_1, &engData_8018A508, 0xFD);
-    if (node != 0) {
-        *(s32 *)(param_1 + 0x20) = node;
-        CAST_WIDTH(u32, node, 4) = CAST_WIDTH(u32, node, 4) | 0x5D000100;
-        ((void (*)(void *))func_8001CF30)((void *)node);
-        ((Unkstruct_800B5BD8 *)node)->head.unk18.w.unk18.u = 0x4000;
-        ((Unkstruct_800B5BD8 *)node)->head.unk18.w.unk1A.u = 0x200;
-        *(s16 *)(param_1 + 0x16) = 0x200;
-        *(s16 *)(param_1 + 0x14) = 0x1000;
-        ((Unkstruct_800B5BD8 *)node)->head.unk28.w.unk28.s = 0x240;
-        ((Unkstruct_800B5BD8 *)node)->head.unk28.w.unk2A.u = 0x180;
-        ((Unkstruct_800B5BD8 *)node)->head.unk10.w.unk10.u = w[1].vx;
-        ((Unkstruct_800B5BD8 *)node)->head.unk10.w.unk12.u = w[1].vy;
-        *(s16 *)(param_1 + 2) = *(s16 *)(param_1 + 2) + 1;
-    } else {
-        ((void (*)(s32))guess_FreeSmallObject)(param_1);
-    }
-}
+#define SHARED_FN func_8017C374
+#include "../shared/ov/burst_at_camera_side.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017C538.h"
 
@@ -456,29 +286,9 @@ void func_8017C374(s32 param_1) {
 
 
 
-// @class: plumbing
-// @unstuck(P36): none — MATCH (41 ins, relocation-masked); frame needed a 0x30 address-taken local
-
-void func_8017C608(s32 a0) {
-    s32 r;
-    s32 buf[12];
-
-    (void)&buf;
-    r = func_800D222C(a0, &engData_8018A514, 0x18);
-    if (r != 0) {
-        *(s32 *)(a0 + 0x20) = r;
-        CAST_WIDTH(u32, r, 4) = CAST_WIDTH(u32, r, 4) | 0x5C000140;
-        func_8001CF30((void *)r);
-        ((Unkstruct_800B5BD8 *)r)->head.unk10.w.unk10.u = 0x400;
-        ((Unkstruct_800B5BD8 *)r)->head.unk18.w.unk18.u = 0x3000;
-        ((Unkstruct_800B5BD8 *)r)->head.unk18.w.unk1A.u = 0x3000;
-        ((Unkstruct_800B5BD8 *)r)->head.unk28.w.unk28.s = 0x248;
-        ((Unkstruct_800B5BD8 *)r)->head.unk28.w.unk2A.u = 0x180;
-        *(s16 *)(a0 + 2) = *(s16 *)(a0 + 2) + 1;
-    } else {
-        ((void (*)(s32))guess_FreeSmallObject)(a0);
-    }
-}
+#define SHARED_FN func_8017C608
+#include "../shared/ov/alloc_sprite_size_0x3000.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017C6AC.h"
 
@@ -511,22 +321,11 @@ void func_8017C608(s32 a0) {
 
 /* 0x24-stride record at engData_801EE888 (4 entries; asm/ov_SC04_018/data/tail18.data.s) */
 
-void func_8017D6EC(void *arg0) {
-    s32 i;
-
-    if (D_80078EB1 == 7) {
-        for (i = 0; i < 4; i++) {
-            Ent_8017D6EC *p = &engData_801EE888[i];
-
-            p->unk16 = i;
-            func_8017DA08(p);
-            if (i & 1) {
-                p->unk1C = 1;
-            }
-        }
-        func_8012AD50(arg0);
-    }
-}
+#define SHARED_FN func_8017D6EC
+#define SHARED_SLOT func_8017DA08
+#include "../shared/ov/entries4_init.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "common.h"
@@ -549,121 +348,24 @@ void func_8017D6EC(void *arg0) {
  * func_8017D9B8 is declared `void (void)` but the target passes $a0 -> called through a cast
  * (idiom 9); do NOT change its definition.                                                  */
 
-void func_8017D77C(s32 *arg0)
-{
-    u8 *m = ((u8 *)guess_g_RenderWork);
-    u8 *q = &guess_g_PlayerRecord;
-    Ent_8017D6EC *p;
-    Ent_8017D6EC *r;
-    s32 i;
-    s32 j;
-    s32 n;
-    s32 h;
-    s32 c;
-    s32 e;
-
-    if (D_80078EB1 >= 9) {
-        n = 0;
-        for (j = 0; j < 4; j++) {
-            r = &engData_801EE888[j];
-            if (r->unk1C == 0) {
-                n++;
-            }
-        }
-        if (n == 0) {
-            func_8012AD44(arg0, 0);
-            return;
-        }
-    }
-
-    i = 0;
-    do {
-        p = (Ent_8017D6EC *)((s32)engData_801EE888 + i * 0x24);
-        if (p->unk1C == 0) {
-            if (((Ent_8017D6EC *)p)->unkC > 0x400) {
-                if (((Ent_8017D6EC *)p)->unk18 != 0) {
-                    ((Ent_8017D6EC *)p)->unk18 = ((Ent_8017D6EC *)p)->unk18 - 1;
-                } else {
-                    ((Ent_8017D6EC *)p)->unkC = ((Ent_8017D6EC *)p)->unkC + 11;
-                }
-            } else {
-                ((Ent_8017D6EC *)p)->unkC = ((Ent_8017D6EC *)p)->unkC + 11;
-            }
-            if (((Ent_8017D6EC *)p)->unkC > 0x800) {
-                ((Ent_8017D6EC *)p)->unkC = 0;
-            }
-            c = (rsin(((Ent_8017D6EC *)p)->unkC) / 64) & 0xFF;
-            c = c | ((c << 16) | (c << 8));
-            ((Ent_8017D6EC *)p)->unk4 = c;
-            c = (rsin(((Ent_8017D6EC *)p)->unkC) / 256) & 0xFF;
-            c = c | ((c << 16) | (c << 8));
-            ((Ent_8017D6EC *)p)->unk8 = c;
-            if ((((Unkstruct_8012956C *)m)->unkA3AA & 1) == 0) {
-                e = ((Ent_8017D6EC *)p)->unkE.u + 1;
-                ((Ent_8017D6EC *)p)->unkE.u = e;
-                if ((s16)e >= 0x40) {
-                    ((Ent_8017D6EC *)p)->unkE.u = 0;
-                }
-            }
-            h = ((Ent_8017D6EC *)p)->unkC;
-            if (h == 0) {
-                p->unk1C = 1;
-            } else if (h > 0x555) {
-                if (((Ent_8017D6EC *)p)->unk20 == 0) {
-                    ((Ent_8017D6EC *)p)->unk20 = 1;
-                    if (q[0x39] < 9) {
-                        ((void (*)(void *))func_8017D9B8)(p);
-                    }
-                }
-            }
-            func_8017DAC4(p);
-        }
-        i++;
-    } while (i < 4);
-}
+#define SHARED_FN func_8017D77C
+#define SHARED_SLOT func_8017D9B8
+#define SHARED_SLOT_B func_8017DAC4
+#include "../shared/ov/entries4_update.h"
+#undef SHARED_SLOT_B
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
-/* func_8017D9B8 - iterate through 4-entry array, call func_8017DA08 if any unk1C is non-zero */
+#define SHARED_FN func_8017D9B8
+#define SHARED_SLOT func_8017DA08
+#include "../shared/ov/entries4_start_next.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-void func_8017D9B8(s32 arg0) {
-    s32 i = 0;
-    Ent_8017D6EC *p = &engData_801EE888[0];
-
-    while (i < 4) {
-        if (p->unk1C != 0) {
-            func_8017DA08(p);
-            break;
-        }
-        i++;
-        p = (Ent_8017D6EC *)((char *)p + 0x24);
-    }
-}
-
-void func_8017DA08(void *arg0) {
-    s32 base = (s32)arg0;
-    s32 r1;
-    s32 r2;
-    s32 h;
-    s32 t;
-
-    ((Unkstruct_8017DA08_2 *)base)->unk0 = (s32)engData_80191074;
-    ((Unkstruct_8017DA08_2 *)base)->unk4 = 0;
-    ((Unkstruct_8017DA08_2 *)base)->unk8 = 0;
-    ((Unkstruct_8017DA08_2 *)base)->unkC = 0;
-    ((Unkstruct_8017DA08_2 *)base)->unkE.s = 0;
-    ((Unkstruct_8017DA08_2 *)base)->unk10.s = 0;
-
-    r1 = rand();
-    r2 = rand();
-    h = ((Unkstruct_8017DA08_2 *)base)->unk16 * 80;
-    t = (r1 & 7) * 5 - 0xA0;
-    ((Unkstruct_8017DA08_2 *)base)->unk12.s = h + t + (r2 & 0xF);
-
-    ((Unkstruct_8017DA08_2 *)base)->unk14.s = -((rand() & 0xF) * 2);
-    ((Unkstruct_8017DA08_2 *)base)->unk1C = 0;
-    ((Unkstruct_8017DA08_2 *)base)->unk20 = 0;
-    ((Unkstruct_8017DA08_2 *)base)->unk18 = (CAST_SIGN(u16, base, 0x16) & 2) * 30;
-}
+#define SHARED_FN func_8017DA08
+#include "../shared/ov/entry_init.h"
+#undef SHARED_FN
 
 
 /* func_8017DAC4 — build a 4-vertex SVECTOR quad from an 8-u16 source record,
@@ -709,28 +411,9 @@ void func_8017DA08(void *arg0) {
 
 
 
-// @class: regalloc-order
-// @unstuck(P36): none — MATCH
-
-void func_8017DC0C(void)
-{
-    u32 i;
-    u16 *p;
-    u32 base;
-    u16 *tbl;
-
-    i = 0;
-    tbl = engData_8018AA2C;
-    base = engData_801DA9AC >> 8;
-    p = engData_801DA9E8;
-    do {
-        *p = tbl[(base + i) & 0xF] | 0x8000;
-        i = i + 1;
-        p = p + 1;
-    } while (i < 0x10);
-    guess_AllocRenderWorkRecord((s32)&engData_8018AA4C);
-    engData_801DA9AC = engData_801DA9AC + 0x100;
-}
+#define SHARED_FN func_8017DC0C
+#include "../shared/ov/cycle_palette_16.h"
+#undef SHARED_FN
 
 
 

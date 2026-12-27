@@ -213,25 +213,9 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 
 #include "common.h"
 
-void func_8017BF34(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    Buf8017BF34 buf;
-    s32 v0;
-
-    buf.unk6.s = 0x6B;
-    buf.unk0.s = -0x94;
-    buf.unk2.s = -0x68;
-    buf.unk4.s = 0;
-    buf.unk8.s = arg3;
-    buf.unkA.s = 0;
-    buf.unkE.s = arg2;
-    buf.unk10 = engData_801942F0[(s16)arg2];
-
-    v0 = ((s32 (*)(void *))func_8012C750)(&buf);
-    if (v0 != 0) {
-        *(s32 *)(v0 + 0xD4) = arg0;
-        *(s32 *)(v0 + 0xD8) = arg1;
-    }
-}
+#define SHARED_FN func_8017BF34
+#include "../shared/ov/spawn_actor_6B_with_table.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8017BFBC.h"
@@ -249,326 +233,22 @@ void func_8017BF34(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #undef SHARED_FN
 
 
-/* func_8017C150 — spawn + arm the SC03_028 HUD gauge prim bank.
- *
- * Clears the three s16 mode flags, lazily allocates the entity's +0xD0 child
- * object through guess_AllocSpriteObjectHigh (bailing out of the WHOLE function if the pool
- * is empty), then re-points the D_801EB5xx prim bank at the owner's +0x6/+0xA
- * screen coordinates.  Every %lo() address the target touches is its own
- * dlabel in asm/ov_SC03_028/data/tail18.data.s, so each store is a plain
- * global — none of them is an interior offset (idiom 7 does not apply).
- *
- * Levers that closed this one (5 needed, applied in the prescribed order):
- *
- *  1. §136 L1 — every reload group gets its own BLOCK-SCOPED temp.  The three
- *     `lhu 0xA($s2)` reloads are real: a store to a global and a load through
- *     a pointer parameter are not disambiguated by memrefs_conflict_p, so the
- *     load is redone in each group.
- *
- *  2. §136 L1 (obj init) — `*(u16 *)(a0+0xA)` is hoisted into its OWN local
- *     `y` declared BEFORE the +0x2C/+0x27 constant stores.  A load cannot move
- *     above those stores (different base registers => conservative alias), so
- *     the target's `lhu $v1,0xA($s2)` sitting three insns early is a SOURCE
- *     position, not a schedule.  Inline it and the whole block re-orders.
- *
- *  3. TYPE FORM, new — `s16 u = t + 7;`  This is the lever that decides
- *     whether the add issues BEFORE or AFTER the two `t` stores.  With
- *     `s32 u` the pre-reload scheduler (-fschedule-insns, *not* sched2 —
- *     verified by -fno-schedule-insns2 changing nothing and
- *     -fno-schedule-insns reproducing the target) SINKS the add to just
- *     before its first consumer, reuses $v0 and loses the two load-delay
- *     nops (LENGTH-DRIFT/-2).  Narrowing `u` to HImode pins the add
- *     immediately after the load and forces the $v0/$v1 pair.  Equivalent
- *     fixes that also worked: a non-volatile `__asm__("" : "=r"(u) : "0"(u))`
- *     re-tie, or `register s32 u __asm__("$3")` — the s16 form is the one
- *     with no artefact in the source.
- *
- *  4. Group 4 needs the OPPOSITE of the sink: `u = t + 2` and `w = t - 2` as
- *     two named locals keep both addiu's ahead of the stores, because there
- *     is no store of `t` itself for the scheduler to fill with.
- *
- *  5. STATEMENT ORDER for the constant 2 (§136 idiom 4, refined).  The
- *     constant is CSE'd into one pseudo whose `addiu $v1,$zero,2` is hoisted
- *     by the scheduler in proportion to how early its first consumer sits in
- *     the RTL.  Writing `engData_801E4330/514 = 2` AFTER the four zero byte stores
- *     but BEFORE `engData_801E4364 = 4` is what puts the `li 2` right behind the
- *     `li 0x40` (24 insns ahead of its use) while leaving the emitted store
- *     order at 572/56E/56A/566, 548, 514, 57C.  Putting it any earlier drags
- *     the stores with it; any later leaves the `li` one slot low
- *     (SHIFT-DRIFT/+1).
- *
- * Also: idiom 3 — the 0xFF byte constants need UNSIGNED (u8) destinations so
- * gcc emits `addiu $v0,$zero,0xFF`; through `s8` it folds to -1.  And idiom 9
- * — guess_AllocSpriteObjectHigh is declared void-returning everywhere in the tree
- * (src/shared/engine_core.h), so it is called through a cast rather than
- * redeclared.
- */
+#define SHARED_FN func_8017C150
+#include "../shared/ov/gauge_init.h"
+#undef SHARED_FN
 
-void func_8017C150(void *a0) {
-
-    extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
-    extern void func_8001CE28(struct Unkstruct_800B5BD8 *, s32);
-
-    s32 obj;
-    void *bank;
-
-    engData_801942EC = 0;
-    engData_801942E0 = 0;
-    engData_801942D4 = 0;
-
-    if (*(s32 *)((s32)a0 + 0xD0) == 0) {
-        obj = ((s32 (*)(void))guess_AllocSpriteObjectHigh)();
-        if (obj == 0) {
-            return;
-        }
-        bank = engData_801E42D0;
-        guess_SjisToGlyphCodes(*(void **)((s32)a0 + 0xDC), bank);
-        func_8001CE28((void *)obj, bank);
-        ((Unkstruct_800B5BD8 *)obj)->head.unk8.w.unk8.u = *(u16 *)((s32)a0 + 0x6) + 6;
-        {
-            s32 y = *(u16 *)((s32)a0 + 0xA);
-            ((Unkstruct_800B5BD8 *)obj)->head.unk2C.u = 3;
-            ((Unkstruct_800B5BD8 *)obj)->head.unk24.b.unk27.u = 1;
-            ((Unkstruct_800B5BD8 *)obj)->head.unk8.w.unkA.u = y + 9;
-        }
-        *(s32 *)((s32)a0 + 0xD0) = obj;
-    }
-
-    {
-        s32 t = *(u16 *)((s32)a0 + 0x6);
-        engData_801E42F8 = t;
-        engData_801E4308 = t - 4;
-    }
-    {
-        s32 t = *(u16 *)((s32)a0 + 0xA);
-        s16 u = t + 7;
-        engData_801E4302 = t;
-        engData_801E42FA = t;
-        engData_801E4312 = u;
-        engData_801E430A = u;
-    }
-    {
-        s32 t = *(u16 *)((s32)a0 + 0xA);
-        s16 u = t + 7;
-        engData_801E4336 = t;
-        engData_801E432E = t;
-        engData_801E4346 = u;
-        engData_801E433E = u;
-    }
-    {
-        s32 t = *(u16 *)((s32)a0 + 0x6);
-        s32 u = t + 2;
-        s32 w = t - 2;
-        engData_801E4360 = u;
-        engData_801E4370 = w;
-    }
-    {
-        s32 t = *(u16 *)((s32)a0 + 0xA);
-        engData_801E4320 = 0xFF;
-        engData_801E4318 = 0xFF;
-        engData_801E4324 = 0xFF;
-        engData_801E431C = 0xFF;
-        engData_801E4321 = 0;
-        engData_801E4319 = 0;
-        engData_801E4326 = 0;
-        engData_801E4322 = 0;
-        engData_801E431E = 0;
-        engData_801E431A = 0;
-        engData_801E4354 = 0xFF;
-        engData_801E434C = 0xFF;
-        engData_801E436A = t + 4;
-        engData_801E4362 = t + 4;
-        engData_801E437A = t + 0xB;
-        engData_801E4372 = t + 0xB;
-        engData_801E4355 = 0xFF;
-        engData_801E434D = 0xFF;
-        engData_801E4359 = 0xFF;
-        engData_801E4351 = 0xFF;
-    }
-
-    engData_801E438C = 0x40;
-    engData_801E4388 = 0x40;
-    engData_801E4384 = 0x40;
-    engData_801E4380 = 0x40;
-    engData_801E438D = 0x40;
-    engData_801E4389 = 0x40;
-    engData_801E4385 = 0x40;
-    engData_801E4381 = 0x40;
-    engData_801E438E = 0x40;
-    engData_801E438A = 0x40;
-    engData_801E4386 = 0x40;
-    engData_801E4382 = 0x40;
-    engData_801E435A = 0;
-    engData_801E4356 = 0;
-    engData_801E4352 = 0;
-    engData_801E434E = 0;
-    engData_801E4330 = 2;
-    engData_801E42FC = 2;
-    engData_801E4364 = 4;
-    engData_801E435C = 0;
-    engData_801E4328 = 0;
-    engData_801E4390 = 0x60000000;
-
-    if (*(s16 *)((s32)a0 + 0x70) == 0) {
-        *(s16 *)((s32)a0 + 0x70) = 0x100;
-    }
-    engData_801942EC = 2;
-    *(s16 *)((s32)a0 + 0x2) = *(u16 *)((s32)a0 + 0x2) + 1;
-}
-
-void func_8017C43C(void *a0) {
-
-    s16 cur = ((Unkstruct_801202A0 *)a0)->extD.kSC02_005_8017C0F4.unk108;
-    s32 lo = **(s16 **)((s32)a0 + 0xD4);
-    s32 hi = **(s16 **)((s32)a0 + 0xD8);
-    s32 hw;
-    s16 h;
-    s16 c;
-    s32 t;
-
-    s16 *p;
-    s16 *r;
-
-    if (cur != lo) {
-        if (lo < cur) {
-            s32 d;
-            s16 *r;
-            ((Unkstruct_801202A0 *)a0)->extD.kSC02_005_8017C0F4.unk108 = cur - hi * 3 / ((Unkstruct_801202A0 *)a0)->unk70;
-            if (((Unkstruct_801202A0 *)a0)->extD.kSC02_005_8017C0F4.unk108 < lo) {
-                ((Unkstruct_801202A0 *)a0)->extD.kSC02_005_8017C0F4.unk108 = lo;
-            }
-            d = ((Unkstruct_801202A0 *)a0)->extD.kSC02_005_8017C0F4.unk108 * ((Unkstruct_801202A0 *)a0)->unk70 / hi;
-            r = &engData_801942D4;
-            *r = d;
-            if (*r == 0) {
-                if (lo != 0) {
-                    *r = 1;
-                }
-            }
-        } else if (cur < ((Unkstruct_801202A0 *)a0)->unk10A.h) {
-            ((Unkstruct_801202A0 *)a0)->extD.kSC02_005_8017C0F4.unk108 = cur + hi * 3 / ((Unkstruct_801202A0 *)a0)->unk70;
-            if (lo < ((Unkstruct_801202A0 *)a0)->extD.kSC02_005_8017C0F4.unk108) {
-                ((Unkstruct_801202A0 *)a0)->extD.kSC02_005_8017C0F4.unk108 = hi;
-            }
-            engData_801942D4 = ((Unkstruct_801202A0 *)a0)->extD.kSC02_005_8017C0F4.unk108 * ((Unkstruct_801202A0 *)a0)->unk70 / hi;
-        } else if (((Unkstruct_801202A0 *)a0)->unk10A.h < hi) {
-            ((Unkstruct_801202A0 *)a0)->unk10A.h =
-                ((Unkstruct_801202A0 *)a0)->unk10A.h + hi * 3 / ((Unkstruct_801202A0 *)a0)->unk70;
-            if (hi < ((Unkstruct_801202A0 *)a0)->unk10A.h) {
-                ((Unkstruct_801202A0 *)a0)->unk10A.h = hi;
-            }
-            engData_801942E0 = ((Unkstruct_801202A0 *)a0)->unk10A.h * ((Unkstruct_801202A0 *)a0)->unk70 / hi;
-            engData_801942EC = engData_801942E0 + 2;
-        }
-    }
-
-    if (((Unkstruct_801202A0 *)a0)->unkFC.h == 0xB) {
-        s32 f = ((Unkstruct_801202A0 *)a0)->unk1C;
-        u8 v = -(f & 1) & 0xC0;
-        f = f + 1;
-        ((Unkstruct_801202A0 *)a0)->unk1C = f;
-        engData_801E4321 = v;
-        engData_801E4319 = v;
-        engData_801E435A = v;
-        engData_801E4356 = v;
-        engData_801E4352 = v;
-        engData_801E434E = v;
-        engData_801E4326 = v;
-        engData_801E4322 = v;
-        engData_801E431E = v;
-        engData_801E431A = v;
-    }
-
-    hw = (s16) CAST_SIGN(u16, (s32)a0, 0x70) >> 1;
-    h = hw;
-    c = engData_801942D4;
-    if (c < h) {
-        engData_801E4300 = (u16)engData_801E42F8 + c;
-        engData_801E4310 = (u16)engData_801E42F8 + c - 4;
-        engData_801E4325 = c * 255 / h;
-        engData_801E431D = c * 255 / h;
-    } else {
-        u8 *q;
-        u16 bs;
-        s32 x;
-        s16 y;
-        s16 *s;
-        t = (c - h) * 255 / h;
-        q = &engData_801E431D;
-        bs = (u16)engData_801E42F8;
-        x = bs + hw;
-        y = x - 4;
-        engData_801E4325 = 0xFF;
-        *q = 0xFF;
-        s = (s16 *)(q + 0xF);
-        *s = x;
-        engData_801E4334 = bs + c;
-        engData_801E4300 = x;
-        engData_801E433C = y;
-        engData_801E4310 = y;
-        engData_801E4344 = bs + c - 4;
-        engData_801E4358 = -t;
-        engData_801E4350 = -t;
-        func_800176F0(s);
-    }
-
-    p = &engData_801E4378;
-    r = p - 0xC;
-    engData_801E4368 = *(u16 *)r + (u16)engData_801942E0;
-    *p = engData_801E4368 - 4;
-    func_800176F0(p - 0x40);
-    func_800176F0(r);
-}
+#define SHARED_FN func_8017C43C
+#include "../shared/ov/gauge_update.h"
+#undef SHARED_FN
 
 
 extern s32 guess_TestGameFlag(s32 arg);
 
 /* --- overlay-local data; none of these are declared anywhere in the TU. --- */
 
-void func_8017C8D0(void *a0) {
-
-    /* §17 base-pointer cache: the guess_g_PlayerRecord base is read ONCE at +0x1A but the original
-       still pinned it in callee-saved $s1 across the first call -- that only happens when
-       the base is a pointer LOCAL, not a direct guess_g_PlayerRecord[0x1A] (which folds %lo per use). */
-    u8 *p = &guess_g_PlayerRecord;
-    s32 t;
-
-    if ((u8)guess_TestGameFlag(engData_80194B58[((Unkstruct_801202A0 *)a0)->unk70]) != 0 ||
-        (((Unkstruct_801202A0 *)a0)->unk70 == 4 && (u32)guess_GetStoryProgress() < 0xC8)) {
-        guess_FreeActorDuringSpawn(a0);
-        return;
-    }
-
-    t = *(u16 *)(p + 0x1A);
-    if (t < 0x12C || t > 0x527) {
-        if (((Unkstruct_801202A0 *)a0)->unk20.p != 0) {
-            return;
-        }
-        if (guess_InitActorModel((s32)a0, (s32)engData_80194A2C) == 0) {
-            return;
-        }
-        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C |= 0x10;
-        guess_StartActorSequence((s32)a0, engData_80194894);
-        ((Unkstruct_8001C9D0 *)*(s32 *)((s32)a0 + 0x20))->head.unk2C.u |= 0x10;
-        *(s32 *)&engData_801EB430 = CAST_SIGN(s16, (s32)a0, 0x88) << 16;
-        engData_801EB434 = CAST_SIGN(s16, (s32)a0, 0x8A) << 16;
-        engData_801EB438 = CAST_SIGN(s16, (s32)a0, 0x8C) << 16;
-        ((Unkstruct_801202A0 *)a0)->unkCC.val = func_80143970((s32)a0);
-        ((Unkstruct_801202A0 *)a0)->unkFC.h = 0;
-        ((Unkstruct_801202A0 *)a0)->unk1C = 0x10;
-        ((Unkstruct_801202A0 *)a0)->unk2 = CAST_SIGN(u16, (s32)a0, 0x2) + 1;
-    } else {
-        if (((Unkstruct_801202A0 *)a0)->unk20.p != 0) {
-            return;
-        }
-        if (guess_InitActorModel((s32)a0, (s32)engData_80194A60) == 0) {
-            return;
-        }
-        ((Unkstruct_801202A0 *)a0)->extE.kSC03_002_8017CF30.unkAE = -4;
-        ((Unkstruct_801202A0 *)a0)->unkCC.val = func_80143970((s32)a0);
-        ((Unkstruct_801202A0 *)a0)->unk2 = 7;
-    }
-}
+#define SHARED_FN func_8017C8D0
+#include "../shared/ov/actor_init_by_story_part.h"
+#undef SHARED_FN
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
@@ -582,307 +262,31 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
  *     unprovable, so the extension survives -- and the merged (longer) live range is
  *     what takes $a3 while the two loop-invariant base addresses take $a1/$a2.
  */
-void func_8017CA6C(s32 a0) {
-
-    s32 v0;
-    s32 v1;
-
-    v0 = ((Unkstruct_801202A0 *)a0)->unk1C;
-    v1 = -1;
-    v0 = v0 - 1;
-    ((Unkstruct_801202A0 *)a0)->unk1C = v0;
-
-    if (v0 == v1) {
-        s32 t;
-        s16 i;
-        s32 ret;
-        s32 ang;
-
-        guess_StartActorSequence(a0, (void *)&engData_8019491C);
-
-        t = CAST_SIGN(u16, a0, 0x10A) + 1;
-        ((Unkstruct_801202A0 *)a0)->unk10A.h = t;
-
-        if ((t & 3) != 0) {
-            if (((Unkstruct_801202A0 *)a0)->extD.kSC03_002_8017CF30.unk104 == 0) {
-                s32 r = rand();
-                s32 x;
-                s32 y;
-
-                x = CAST_SIGN(s16, a0, 0x88) - 0x200;
-                x += (r & 0x7F) << 3;
-                engData_801EB43C = x << 16;
-
-                y = CAST_SIGN(s16, a0, 0x8C) - 0x200;
-                y += (u32)(r & 0x7F00) >> 5;
-                engData_801EB444 = y << 16;
-            } else {
-                func_8017D294((s16 *)a0);
-                ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u =
-                    ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u + 0xC00;
-            }
-        } else {
-            for (i = 0; i < 2; i++) {
-                ((s32 *)&engData_801EB43C)[i] = ((s32 *)&engData_801EB430)[i];
-            }
-        }
-
-        i = 8;
-        if (CAST_SIGN(s16, a0, 0x108) >= 0xD) {
-            i = 2;
-        }
-
-        ret = func_8012BB3C(a0 + 4, (s32)&engData_801EB43C,
-                            *(s16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x12), i);
-        ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u =
-            ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u + ret;
-
-        ang = -3 - CAST_SIGN(u16, a0, 0x104);
-        func_8017D220(a0, ang, 0x50);
-
-        if (((Unkstruct_801202A0 *)a0)->extD.kSC03_002_8017CF30.unk104 != 0) {
-            guess_SpawnSmallObject(2, (void *)a0, 0, 0, 0, 2, 0);
-        }
-
-        ((Unkstruct_801202A0 *)a0)->extD.kSC03_002_8017CF30.unk108 = 0;
-        ((Unkstruct_801202A0 *)a0)->unk2 = CAST_SIGN(u16, a0, 2) + 1;
-    } else {
-        s16 d = ((Unkstruct_801202A0 *)a0)->extD.kSC03_002_8017CF30.unk102;
-
-        if (d != 0) {
-            s32 r2 = guess_TurnStepToTarget(a0, d);
-
-            ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u =
-                ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u + r2;
-        }
-    }
-}
+#define SHARED_FN func_8017CA6C
+#define SHARED_SLOT func_8017D294
+#define SHARED_SLOT_B func_8017D220
+#include "../shared/ov/actor_wait_then_run.h"
+#undef SHARED_SLOT_B
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
-void func_8017CC70(s32 a0) {
-
-    /* §135-6 dead locals: the target frame is 0x50 = args(0x20, guess_SpawnSmallObject takes 7)
-       + var(0x20) + gp(0x10).  Only 0x10 of that 0x20 is claimed -- by two phantom reload
-       slots (the sign extensions of the 0x106 and 0x104 halfwords, which combine folds into
-       `lh` while the pseudos keep stale ref counts) -- so the original carried 16 bytes of
-       locals it no longer uses.  Without this the frame lands at 0x40. */
-    s32 dead[4];
-    u16 flags;
-    s32 v;
-    s16 ret;
-    s16 spd;
-    s32 m;
-
-    ret = 0;
-    /* `flags` is a u16 (only its low 16 bits are ever tested): the copy into it is a
-       HImode SUBREG move that cse's (set REG0 REG1) swap cannot take, so the call result
-       stays its own local pseudo -- the first test reads it straight from $v0 while the
-       saved copy lives in $s1 (`move s1,v0; andi v0,v0,0x6000`). */
-    flags = ((s32 (*)(s32))func_8012CBA4)(a0);
-
-    /* `m` blocks fold_truthop from merging the two bitfield tests below into a single
-       `andi $v1,$s1,0xe000` -- the target keeps `& 0x8000` and `& 0x6000` separate. */
-    if ((flags & 0x6000) != 0x2000) {
-        func_8012ADE4((u8 *)a0);
-        func_8017D370(a0);
-        if (((Unkstruct_801202A0 *)a0)->unk1C >= 9) {
-            ((Unkstruct_801202A0 *)a0)->unk1C = ((Unkstruct_801202A0 *)a0)->unk1C - 8;
-        }
-    }
-
-    m = flags & 0x8000;
-    if (m != 0 || (flags & 0x6000) != 0x2000) {
-        if (((Unkstruct_801202A0 *)a0)->extD.kSC03_002_8017CF30.unk106 == 0) {
-            ((Unkstruct_801202A0 *)a0)->extD.kSC03_002_8017CF30.unk106 = 0x111;
-        }
-        if (((Unkstruct_801202A0 *)a0)->unk1C >= 5) {
-            ((Unkstruct_801202A0 *)a0)->unk1C = ((Unkstruct_801202A0 *)a0)->unk1C - 4;
-        }
-        ((Unkstruct_801202A0 *)a0)->extD.kSC03_002_8017CF30.unk108 = ((Unkstruct_801202A0 *)a0)->extD.kSC03_002_8017CF30.unk108 + 1;
-    } else {
-        ((Unkstruct_801202A0 *)a0)->extD.kSC03_002_8017CF30.unk106 = 0;
-    }
-
-    v = ((Unkstruct_801202A0 *)a0)->unk1C - 1;
-    ((Unkstruct_801202A0 *)a0)->unk1C = v;
-    if (v != 0) {
-        if ((v & 3) == 0) {
-            if (func_8012BC60((void *)(a0 + 4), (void *)&engData_801EB43C) < 0x900) {
-                ((Unkstruct_801202A0 *)a0)->unk1C = 1;
-            }
-        }
-        /* The func_8017D220 call is written in BOTH arms on purpose: gcc-2.7.2's sched1
-           interleaves the $a0/$a2 arg setup into each arm's load-delay slots, and only
-           then does cross-jumping merge the common tail (it stops at the differing `sh`).
-           A single call after the if/else leaves those slots as nops (+2 ins, -1 length)
-           and forces the arm pointer into $a0, wrecking the whole block's allocation.
-           `ang0`/`ang1` are per-arm locals (§136 L1): one shared local becomes a GLOBAL
-           allocno (2 deaths) and loses $a1.  Both must be s32 -- writing the expression
-           inline lets convert_to_integer narrow it to UNSIGNED HImode (the u16 operand),
-           which emits `ori $a1,$zero,0xfffd` instead of `addiu $a1,$zero,-0x3` + sll/sra. */
-        if (((Unkstruct_801202A0 *)a0)->extD.kSC03_002_8017CF30.unk106 == 0) {
-            s32 r = func_8012BB3C(a0 + 4, (s32)&engData_801EB43C,
-                                  *(s16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x12), 8);
-            s32 p = ((Unkstruct_801202A0 *)a0)->unk20.p;
-            s32 ang0;
-            ((Unkstruct_8001C9D0 *)p)->head.unk10.w.unk12.u = ((Unkstruct_8001C9D0 *)p)->head.unk10.w.unk12.u + r;
-            ang0 = -3 - CAST_SIGN(u16, a0, 0x104);
-            func_8017D220(a0, ang0, 0);
-        } else {
-            s32 q = ((Unkstruct_801202A0 *)a0)->unk20.p;
-            s32 ang1;
-            ((Unkstruct_8001C9D0 *)q)->head.unk10.w.unk12.u = ((Unkstruct_8001C9D0 *)q)->head.unk10.w.unk12.u + ((Unkstruct_801202A0 *)a0)->extD.kSC03_002_8017CF30.unk106;
-            ang1 = -3 - CAST_SIGN(u16, a0, 0x104);
-            func_8017D220(a0, ang1, 0);
-        }
-        if (((Unkstruct_801202A0 *)a0)->extD.kSC03_002_8017CF30.unk104 != 0) {
-            if ((u32)((Unkstruct_801202A0 *)a0)->unk94 < 0xB) {
-                ((Unkstruct_801202A0 *)a0)->unk94 = ((Unkstruct_801202A0 *)a0)->unk94 + 1;
-            }
-            if ((((Unkstruct_801202A0 *)a0)->unk1C & 7) == 0) {
-                ret = 1;
-            }
-        }
-    } else {
-        s16 t;
-
-        func_8012B200((u8 *)a0);
-        guess_StartActorSequence(a0, engData_80194894);
-        ((Unkstruct_801202A0 *)a0)->unk1C = 0x14 - (((Unkstruct_801202A0 *)a0)->extD.kSC03_002_8017CF30.unk104 << 1);
-        if (((s32 (*)(s32))func_8012BD14)(a0) <= 0x23FFF) {
-            ((Unkstruct_801202A0 *)a0)->extD.kSC03_002_8017CF30.unk102 = 0xA - CAST_SIGN(u16, a0, 0x104);
-        } else {
-            ((Unkstruct_801202A0 *)a0)->extD.kSC03_002_8017CF30.unk102 = 0;
-        }
-        t = ((Unkstruct_801202A0 *)a0)->extD.kSC03_002_8017CF30.unk104;
-        if (t != 0) {
-            t = t - 4;
-            ((Unkstruct_801202A0 *)a0)->extD.kSC03_002_8017CF30.unk104 = t;
-            if (t < 0) {
-                ((Unkstruct_801202A0 *)a0)->extD.kSC03_002_8017CF30.unk104 = 0;
-            }
-        }
-        ((Unkstruct_801202A0 *)a0)->unk2 = 1;
-    }
-
-    if (((Unkstruct_801202A0 *)a0)->unkFC.h != 0) {
-        if (guess_GetPlayerControlScript() != 0) {
-            /* §17/idiom-7: 0x801891F4 is INTERIOR to D_801891D8 and has no symbol, but the
-               target does NOT build it with its own %hi/%lo -- it derives it from the
-               engData_80194AFC base already in $a2 (`addiu $a1,$a2,-0x1C`).  Caching the base in
-               a POINTER LOCAL reproduces that; `(s32)&engData_80194AFC - 0x1C` folds into a
-               second lui/addiu pair and splits the store into lui+sw($at). */
-            s32 *tbl = &engData_80194AFC;
-
-            ((Unkstruct_801202A0 *)a0)->unk10A.h = 0;
-            *tbl = ((Unkstruct_801202A0 *)a0)->unk88 | (CAST_SIGN(s16, a0, 0x8C) << 16);
-            func_80178B70(a0, (s32)tbl - 0x1C);
-            ((Unkstruct_801202A0 *)a0)->unk98 = 0;
-            ((Unkstruct_801202A0 *)a0)->unk1C = 0x14;
-            func_8012B200((u8 *)a0);
-            ((Unkstruct_801202A0 *)a0)->unk2 = 3;
-        }
-        return;
-    }
-
-    if (CAST_WIDTH(u16, a0, 0x5E) != 0) {
-        ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = ((Unkstruct_801202A0 *)a0)->unk5C.h.unk62;
-        func_8017D220(a0, -0xF, 0);
-        func_8017D294((s16 *)a0);
-        CAST_WIDTH(s16, a0, 0x5E) = 0;
-        ((Unkstruct_801202A0 *)a0)->extD.kSC03_002_8017CF30.unk104 = 0xA;
-        ret = 1;
-    } else {
-        s32 d = ((s32 (*)(s32))func_8012BD14)(a0);
-
-        if (d <= 0xFFFF) {
-            spd = 0;
-            if (d >= 0x4000) {
-                spd = (func_8012BDBC(a0, 0x500) != 0) << 2;
-            } else if (d >= 0x1000) {
-                if (func_8012BDBC(a0, 0x680) != 0) {
-                    spd = 7;
-                }
-            } else {
-                spd = 9;
-            }
-            if (spd != 0) {
-                func_8017D294((s16 *)a0);
-                if (((Unkstruct_801202A0 *)a0)->extD.kSC03_002_8017CF30.unk104 == 0) {
-                    ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = func_8012B864(a0) - 0x800;
-                    ret = 1;
-                }
-                ((Unkstruct_801202A0 *)a0)->extD.kSC03_002_8017CF30.unk104 = spd;
-                func_8017D220(a0, -7 - spd, 0);
-            }
-        }
-    }
-
-    /* `ret` is a short: the test sign-extends it, combine reduces the extension of a 0/1
-       value to a plain copy (`move v0,s2`, which reorg also puts in the two delay slots). */
-    if (ret != 0) {
-        guess_SpawnSmallObject(2, (void *)a0, 0, 0, 0, 2, 0);
-    }
-}
+#define SHARED_FN func_8017CC70
+#define SHARED_SLOT func_8017D370
+#define SHARED_SLOT_B func_8017D220
+#define SHARED_SLOT_C func_8017D294
+#include "../shared/ov/actor_run_and_attack.h"
+#undef SHARED_SLOT_C
+#undef SHARED_SLOT_B
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
-void func_8017D064(s32 a0) {
-
-    s32 v1;
-    s32 v0;
-    s32 p;
-
-    func_80178970(a0);
-
-    if (CAST_SIGN(s16, a0, 0x108) < 0x10) {
-        if (((Unkstruct_801202A0 *)a0)->unkFE.h != 0) {
-            v1 = ((s32 (*)(s32))func_8012CBA4)(a0);
-        } else {
-            v1 = ((s32 (*)(s32))func_8012CBF4)(a0);
-        }
-        if ((v1 & 0x8000) != 0) {
-            ((Unkstruct_801202A0 *)a0)->extD.kSC03_002_8017CF30.unk108 = ((Unkstruct_801202A0 *)a0)->extD.kSC03_002_8017CF30.unk108 + 1;
-        }
-        if ((v1 & 0x2000) != 0) {
-            ((Unkstruct_801202A0 *)a0)->unkFE.h = 1;
-        } else {
-            ((Unkstruct_801202A0 *)a0)->unkFE.h = 0;
-        }
-    } else {
-        guess_ApplyAccelAndVelocity(a0);
-    }
-
-    if ((((Unkstruct_801202A0 *)a0)->unk1C & 7) == 0) {
-        guess_SpawnSmallObject(2, (void *)a0, 0, 0, 0, 2, 0);
-    }
-    if ((((Unkstruct_801202A0 *)a0)->unk1C & 0xF) == 0) {
-        guess_RequestSound(0x828, 0);
-    }
-
-    v0 = ((Unkstruct_801202A0 *)a0)->unk1C - 1;
-    ((Unkstruct_801202A0 *)a0)->unk1C = v0;
-    if (v0 != -1) {
-        if (func_8012E778(a0, 0x8000A8) != 0) {
-            return;
-        }
-    }
-
-    ((Unkstruct_801202A0 *)a0)->unk10A.h = 1;
-    func_8012B200((u8 *)a0);
-    guess_StartActorSequence(a0, engData_80194894);
-
-    ((Unkstruct_801202A0 *)a0)->extD.kSC03_002_8017CF30.unk104 = 0;
-    ((Unkstruct_801202A0 *)a0)->extD.kSC03_002_8017CF30.unk102 = 0xA;
-    p = ((Unkstruct_801202A0 *)a0)->unk20.p;
-    CAST_WIDTH(s32, p, 4) |= 0x80000000;
-
-    func_801439C0(((Unkstruct_801202A0 *)a0)->unkCC.val);
-
-    ((Unkstruct_801202A0 *)a0)->unk1C = 0x14;
-    ((Unkstruct_801202A0 *)a0)->unk2 = 6;
-}
+#define SHARED_FN func_8017D064
+#include "../shared/ov/actor_run_until_blocked.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017D1E4
 #define SHARED_SLOT D_8018F6F4
@@ -934,33 +338,9 @@ void func_8017D064(s32 a0) {
 #include "../shared/ov/cls_4771362e4429.h"
 #undef SHARED_FN
 
-void func_8017D294(s16 *a0) {
-
-    extern u8 D_80126B5C; extern s16 aD80126B5C_s __asm__("D_80126B5C");
-    /* The target frame is 0x28 with only $s0/$s1/$ra saved at 0x18/0x1C/0x20, i.e. 8 bytes
-       of locals sit below the register save area and are never touched. The original source
-       declared a local it no longer uses; the same fossil is visible in the neighbours
-       (func_8017C594 carries 16 such bytes). gcc-2.7.2 still reserves the slot. */
-    s32 sp10[2];
-    s32 a, b, t, r, off, x, y;
-
-    a = (func_8012B6D4(&aD80126B5C_s, &engData_801EB430) >> 7) & 0x18;
-    b = func_8012B6D4(a0 + 2, &engData_801EB430);
-    t = a | ((b >> 9) & 7);
-    off = engData_80194A94[t] << 2;
-    r = rand();
-
-    /* The struct reads are plain INDIRECT_REFs, not ARRAY_REFs: an `a0[0x46]` here sets
-       MEM_IN_STRUCT_P, which lets gcc-2.7.2's true_dependence() drop the dependence against
-       the constant-address store and hoist the second `lh` above `sw engData_801EB43C`. */
-    x = CAST_SIGN(s16, (s32)a0, 0x88) + *(s16 *)((u8 *)engData_80194AB4 + off) - 0x100;
-    x += (r & 0x7F) << 2;
-    engData_801EB43C = x << 16;
-
-    y = CAST_SIGN(s16, (s32)a0, 0x8C) + *(s16 *)((u8 *)engData_80194AB6 + off) - 0x100;
-    y += (unsigned)(r & 0x7F00) >> 6;
-    engData_801EB444 = y << 16;
-}
+#define SHARED_FN func_8017D294
+#include "../shared/ov/actor_aim_beside_home.h"
+#undef SHARED_FN
 
 
 
@@ -1034,79 +414,15 @@ void func_8017D370(s32 a0) {
     }
 }
 
-void func_8017D584(s32 a0) {
-
-    Unkstruct_801202A0 *p;
-    u16 v;
-    s32 sp10[3];
-
-    func_80178970(a0);
-
-    v = CAST_WIDTH(u16, a0, 0x5E);
-    if ((v == 0x9) | (v == 0x11)) {
-        p = guess_SpawnActor(0x30, 2, a0);
-        if (p == 0) {
-            return;
-        }
-        p->unk8.i.hi.u -= 0x20;
-        p->unk14.i.hi.u -= 0x10;
-        guess_RequestSound(0x829, 0);
-
-        CAST_WIDTH(s16, a0, 0x5E) = 0;
-        guess_StartActorSequence(a0, engData_80194984);
-
-        sp10[0] = 0;
-        sp10[1] = 0xFFF20000;
-        sp10[2] = 0x70000;
-        guess_SetLocalVelocity(a0, (s32)sp10);
-
-        ((Unkstruct_801202A0 *)a0)->unk44.w.unk48 = 0x10000;
-        ((Unkstruct_801202A0 *)a0)->unk1C = 0x40;
-        ((Unkstruct_801202A0 *)a0)->extD.kSC03_002_8017CF30.unk108 = 0;
-        ((Unkstruct_801202A0 *)a0)->unk2 = 4;
-    }
-}
+#define SHARED_FN func_8017D584
+#include "../shared/ov/actor_hit_spawn_30_and_jump.h"
+#undef SHARED_FN
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
-void func_8017D658(s32 a0) {
-
-    s32 v0, v1;
-    s32 stack[3];
-
-    func_80178970(a0);
-
-    v0 = ((Unkstruct_801202A0 *)a0)->unk1C;
-    v1 = -1;
-    v0 = v0 - 1;
-    ((Unkstruct_801202A0 *)a0)->unk1C = v0;
-
-    if (v0 != v1) {
-        v0 = ((s32 (*)(s32))func_8012CBCC)(a0);
-        if ((v0 & 0x2000) == 0) {
-            return;
-        }
-    }
-
-    guess_SpawnSmallObject(2, (void*)a0, 0, 0, 0, 0, 0);
-    guess_StartActorSequence(a0, (void*)&engData_8019491C);
-
-    v1 = ((Unkstruct_801202A0 *)a0)->unk20.p;
-    v0 = ((Unkstruct_8001C9D0 *)v1)->head.unk10.w.unk12.u;
-    v0 = v0 + 0xB00;
-    ((Unkstruct_8001C9D0 *)v1)->head.unk10.w.unk12.u = v0;
-
-    stack[0] = 0;
-    stack[1] = 0;
-    stack[2] = 0xFFF40000;
-
-    guess_UpdateActorModelMatrix(a0);
-    guess_SetLocalVelocity(a0, (s32)stack);
-
-    ((Unkstruct_801202A0 *)a0)->unkFE.h = 1;
-    ((Unkstruct_801202A0 *)a0)->unk1C = 0x40;
-    ((Unkstruct_801202A0 *)a0)->unk2 = 5;
-}
+#define SHARED_FN func_8017D658
+#include "../shared/ov/actor_turn_back_when_blocked.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017D728
 #define SHARED_SLOT engData_80194B58
@@ -1114,61 +430,9 @@ void func_8017D658(s32 a0) {
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-void func_8017D780(s32 a0)
-{
-
-    s32 s0 = a0;
-    u8 *v1 = &guess_g_PlayerRecord;
-    s32 v0;
-
-    if (((Unkstruct_801202A0 *)s0)->extD.kSC03_002_8017CF30.unk100 != 0) {
-        goto L_8017D524;
-    }
-
-    if (CAST_WIDTH(u16, (u8 *)s0, 0x5E) == 0) {
-        goto L_8017D524;
-    }
-
-    func_80178B18(s0, &engData_80194B38);
-    ((Unkstruct_801202A0 *)s0)->extD.kSC03_002_8017CF30.unk100 = 1;
-    ((Unkstruct_801202A0 *)s0)->unk2 = 8;
-    return;
-
-L_8017D524:
-    v0 = (s32)*(u16 *)((u8 *)v1 + 0x1A);
-    v0 = v0 - 0x12C;
-
-    if (((u16)v0) < 0x3FC) {
-        goto L_8017D57C;
-    }
-
-    if (func_8012E778(s0, 0x9000B8) != 0) {
-        goto L_8017D57C;
-    }
-
-    if (guess_SpawnActor(0x1F8, ((Unkstruct_801202A0 *)s0)->unk70, s0) == 0) {
-        return;
-    }
-
-    func_801439C0(((Unkstruct_801202A0 *)s0)->unkCC.val);
-    ((void (*)(s32))guess_FreeActor)(s0);
-
-L_8017D57C:
-    if (CAST_WIDTH(u16, (u8 *)s0, 0x5E) == 0) {
-        return;
-    }
-
-    v0 = ((Unkstruct_801202A0 *)s0)->unk1C;
-    v0 = v0 + 1;
-    ((Unkstruct_801202A0 *)s0)->unk1C = v0;
-
-    if (v0 < 0x10) {
-        return;
-    }
-
-    CAST_WIDTH(u16, (u8 *)s0, 0x5E) = 0;
-    ((Unkstruct_801202A0 *)s0)->unk1C = 0;
-}
+#define SHARED_FN func_8017D780
+#include "../shared/ov/actor_hit_or_become_1F8.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017D878
 #include "../shared/ov/cls_cfafd7008ad5.h"

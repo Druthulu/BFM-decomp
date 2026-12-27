@@ -18,25 +18,6 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
-/* func_8017BEBC — ov_SC01_000_after — TMD-style model renderer (952 ins, jr-function).
- * Outer loop: per-part bbox -> RTPT/RTPS projection -> g.otz + screen cull.
- * Inner loop: per-prim RTPT -> g.flag/nclip/g.opz cull -> switch(code&7):
- *   4,5=POLY_F3 / 6,7=POLY_FT3 / 0,1=POLY_F4 / 2,3=POLY_FT4 -> OT insert.
- * GTE ops are verbatim PsyQ inline_c.h macro bodies (rtps/rtpt/nclip spelled via
- * the project gas macros from include/gte_macros.inc, pulled in by common.h).*
- * CLOSED 2026-07-13 (Phase 26 session 8, Fable5 Max): match_one MATCH 952/952, PIN-FREE.
- * The close=2 residual (two transposed preheader addius) was a global.c allocno-priority TIE:
- *   pseudo 228 = &g.sz1 (sp+0xD0): refs 13, live_length 783 -> pri int(3*13*10000/783) = 498
- *   pseudo 230 = &g.sz2 (sp+0xD4): refs 13, live_length 782 -> pri int(3*13*10000/782) = 498
- * Tie -> creation-order tie-break -> sz1 allocated first (t8) = swapped. The shipped workaround
- * permuted the stsz3 operand list (creation sz0,sz2,sz1) which fixed allocation but transposed
- * the preheader emission (close=2). TRUE FIX: natural operand order restored (emission correct)
- * + ONE zero-byte `__asm__ volatile ("")` inside the common live range (between two existing GTE
- * volatile asms, so no new cse/sched barrier) -> L 784/783 -> pri 497 vs 498 -> the tie SPLITS
- * toward the shorter-lived allocno (sz2) -> sz2 first -> t8. All 10 grants cascade. The slider
- * emits nothing (#APP/#NO_APP only); the tie can ONLY split toward the target's allocation
- * because the later-defined pseudo always has the shorter range. Cookbook §47.
- */
 
 
 
@@ -52,8 +33,9 @@ extern void RotTransSV(void *a0, void *a1, void *a2);
 
 
 
-
-#include "../shared/ov/func_8017BEBC__t67f11bf2.h"
+#define SHARED_FN func_8017BEBC
+#include "../shared/ov/model_parts_draw.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017CD9C
 #define SHARED_SLOT D_8018248C
@@ -67,58 +49,9 @@ extern void RotTransSV(void *a0, void *a1, void *a2);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_800D23D0(void *a0);
 
-void func_8017CDD8(s32 param_1) {
-
-    s32 obj = *(s32 *)(param_1 + 0x34);
-    SVECTOR w[2]; /* T21.c16: [0] in, [1] out (was Work8017) */
-    s32 dead[8]; /* T21.c16: reserved frame tail, unaccessed */
-    short i;
-    Unkstruct_8011D030 *e;
-    s32 node;
-
-    guess_SpawnSmallObject(0x11, (void *)param_1, *(s16 *)(param_1 + 6),
-                  (s16)(*(u16 *)(param_1 + 0xA) - 0x10),
-                  *(s16 *)(param_1 + 0xE), 0, 0);
-
-    w[0].vx = *(u16 *)(param_1 + 6);
-    w[0].vy = *(u16 *)(param_1 + 0xA);
-    w[0].vz = *(u16 *)(param_1 + 0xE);
-    func_800D20C0(&w[0].vx, &w[1].vx, 10);
-    *(s16 *)(param_1 + 6) = w[0].vx;
-    *(s16 *)(param_1 + 0xE) = w[0].vz;
-    w[1].vy = 0;
-    func_800D23D0(&w[1].vx);
-
-    i = 0;
-    do {
-        e = guess_SpawnSmallObject(0x12, (void *)param_1, *(s16 *)(obj + 6),
-                          *(s16 *)(obj + 0xA), *(s16 *)(obj + 0xE), i, 0);
-        if (e != 0) {
-            e->unk10.i.hi.s = w[1].vx;
-            e->unk14.i.hi.s = w[1].vy;
-            e->unk18.i.hi.s = 0;
-        }
-        i = i + 1;
-    } while (i < 3);
-
-    node = func_800D222C(param_1, &engData_8018A508, 0xFD);
-    if (node != 0) {
-        *(s32 *)(param_1 + 0x20) = node;
-        CAST_WIDTH(u32, node, 4) = CAST_WIDTH(u32, node, 4) | 0x5D000100;
-        ((void (*)(void *))func_8001CF30)((void *)node);
-        ((Unkstruct_800B5BD8 *)node)->head.unk18.w.unk18.u = 0x4000;
-        ((Unkstruct_800B5BD8 *)node)->head.unk18.w.unk1A.u = 0x200;
-        *(s16 *)(param_1 + 0x16) = 0x200;
-        *(s16 *)(param_1 + 0x14) = 0x1000;
-        ((Unkstruct_800B5BD8 *)node)->head.unk28.w.unk28.s = 0x240;
-        ((Unkstruct_800B5BD8 *)node)->head.unk28.w.unk2A.u = 0x180;
-        ((Unkstruct_800B5BD8 *)node)->head.unk10.w.unk10.u = w[1].vx;
-        ((Unkstruct_800B5BD8 *)node)->head.unk10.w.unk12.u = w[1].vy;
-        *(s16 *)(param_1 + 2) = *(s16 *)(param_1 + 2) + 1;
-    } else {
-        ((void (*)(s32))guess_FreeSmallObject)(param_1);
-    }
-}
+#define SHARED_FN func_8017CDD8
+#include "../shared/ov/burst_at_camera_side.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017CF9C__8592e16d.h"
 
@@ -130,29 +63,9 @@ void func_8017CDD8(s32 param_1) {
 
 
 
-// @class: plumbing
-// @unstuck(P36): none — MATCH (41 ins, relocation-masked); frame needed a 0x30 address-taken local
-
-void func_8017D06C(s32 a0) {
-    s32 r;
-    s32 buf[12];
-
-    (void)&buf;
-    r = func_800D222C(a0, &engData_8018A514, 0x18);
-    if (r != 0) {
-        *(s32 *)(a0 + 0x20) = r;
-        CAST_WIDTH(u32, r, 4) = CAST_WIDTH(u32, r, 4) | 0x5C000140;
-        func_8001CF30((void *)r);
-        ((Unkstruct_800B5BD8 *)r)->head.unk10.w.unk10.u = 0x400;
-        ((Unkstruct_800B5BD8 *)r)->head.unk18.w.unk18.u = 0x3000;
-        ((Unkstruct_800B5BD8 *)r)->head.unk18.w.unk1A.u = 0x3000;
-        ((Unkstruct_800B5BD8 *)r)->head.unk28.w.unk28.s = 0x248;
-        ((Unkstruct_800B5BD8 *)r)->head.unk28.w.unk2A.u = 0x180;
-        *(s16 *)(a0 + 2) = *(s16 *)(a0 + 2) + 1;
-    } else {
-        ((void (*)(s32))guess_FreeSmallObject)(a0);
-    }
-}
+#define SHARED_FN func_8017D06C
+#include "../shared/ov/alloc_sprite_size_0x3000.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017D110__8b1b28fc.h"
 
@@ -300,28 +213,9 @@ int func_8017D7C8(int param_1)
 
 
 
-// @class: regalloc-order
-// @unstuck(P36): none — MATCH
-
-void func_8017D818(void)
-{
-    u32 i;
-    u16 *p;
-    u32 base;
-    u16 *tbl;
-
-    i = 0;
-    tbl = engData_8018AA2C;
-    base = engData_801DA9AC >> 8;
-    p = engData_801DA9E8;
-    do {
-        *p = tbl[(base + i) & 0xF] | 0x8000;
-        i = i + 1;
-        p = p + 1;
-    } while (i < 0x10);
-    guess_AllocRenderWorkRecord((s32)&engData_8018AA4C);
-    engData_801DA9AC = engData_801DA9AC + 0x100;
-}
+#define SHARED_FN func_8017D818
+#include "../shared/ov/cycle_palette_16.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017D8A4
 #include "../shared/ov/cls_e84c333194e2.h"

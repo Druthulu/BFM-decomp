@@ -638,7 +638,7 @@ void func_8018471C(s32 a0) {
     *(s16 *)(vp + 0x1A) = 0x3800;
     *(s16 *)(vp + 0x18) = 0x3800;
 
-    *(s32 *)&engData_801EB430 = CAST_SIGN(s16, a0, 0x88) << 16;
+    engData_801EB430[0].val = CAST_SIGN(s16, a0, 0x88) << 16;
     *(s32 *)&D_801EB144 = CAST_SIGN(s16, a0, 0x8A) << 16;
     D_801EB148 = CAST_SIGN(s16, a0, 0x8C) << 16;
 
@@ -708,11 +708,11 @@ void func_801848BC(s32 a0) {
 
                 x = CAST_SIGN(s16, a0, 0x88) - 0x200;
                 x += (r & 0x7F) << 3;
-                engData_801EB43C = x << 16;
+                engData_801EB43C[0].val = x << 16;
 
                 y = CAST_SIGN(s16, a0, 0x8C) - 0x200;
                 y += (u32)(r & 0x7F00) >> 5;
-                engData_801EB444 = y << 16;
+                engData_801EB444.val = y << 16;
             } else {
                 func_80185948((s16 *)a0);
                 ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u =
@@ -1396,33 +1396,9 @@ void func_8018574C(s32 arg0) {
 #include "../shared/ov/cls_4771362e4429.h"
 #undef SHARED_FN
 
-void func_80185948(s16 *a0) {
-
-    extern u8 D_80126B5C; extern s16 aD80126B5C_s __asm__("D_80126B5C");
-    /* The target frame is 0x28 with only $s0/$s1/$ra saved at 0x18/0x1C/0x20, i.e. 8 bytes
-       of locals sit below the register save area and are never touched. The original source
-       declared a local it no longer uses; the same fossil is visible in the neighbours
-       (func_8017C594 carries 16 such bytes). gcc-2.7.2 still reserves the slot. */
-    s32 sp10[2];
-    s32 a, b, t, r, off, x, y;
-
-    a = (func_8012B6D4(&aD80126B5C_s, &engData_801EB430) >> 7) & 0x18;
-    b = func_8012B6D4(a0 + 2, &engData_801EB430);
-    t = a | ((b >> 9) & 7);
-    off = engData_80194A94[t] << 2;
-    r = rand();
-
-    /* The struct reads are plain INDIRECT_REFs, not ARRAY_REFs: an `a0[0x46]` here sets
-       MEM_IN_STRUCT_P, which lets gcc-2.7.2's true_dependence() drop the dependence against
-       the constant-address store and hoist the second `lh` above `sw engData_801EB43C`. */
-    x = CAST_SIGN(s16, (s32)a0, 0x88) + *(s16 *)((u8 *)engData_80194AB4 + off) - 0x100;
-    x += (r & 0x7F) << 2;
-    engData_801EB43C = x << 16;
-
-    y = CAST_SIGN(s16, (s32)a0, 0x8C) + *(s16 *)((u8 *)engData_80194AB6 + off) - 0x100;
-    y += (unsigned)(r & 0x7F00) >> 6;
-    engData_801EB444 = y << 16;
-}
+#define SHARED_FN func_80185948
+#include "../shared/ov/actor_aim_beside_home.h"
+#undef SHARED_FN
 
 s32 func_80185A24(s32 arg0) {
     s32 ret;

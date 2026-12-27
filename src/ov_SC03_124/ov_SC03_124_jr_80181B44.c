@@ -1084,158 +1084,32 @@ void func_801837A4(s32 a0) {
 /* 0x24-stride record at engData_801EE888 (4 entries; asm/ov_SC04_018/data/tail18.data.s) */
 
 
-void func_80183918(void *arg0) {
+#define SHARED_FN func_80183918
+#define SHARED_SLOT func_80183C34
+#include "../shared/ov/entries4_init.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-    s32 i;
-
-    if (D_80078EB1 == 7) {
-        for (i = 0; i < 4; i++) {
-            Ent_8017D6EC_80183918 *p = &engData_801EE888[i];
-
-            p->unk16 = i;
-            func_80183C34(p);
-            if (i & 1) {
-                p->unk1C = 1;
-            }
-        }
-        func_8012AD50(arg0);
-    }
-}
-
-void func_801839A8(void *arg0)
-{
-
-    /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
-       LATER function in this TU, which blocks a byte-true decl of a different type.
-       Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    u8 *m;
-    u8 *e78;
-    s32 k;
-
-    m = ((u8 *)guess_g_RenderWork);
-    e78 = &guess_g_PlayerRecord;
-
-    if (D_80078EB1 >= 9) {
-        s32 count;
-        s32 i;
-        u8 *base;
-
-        base = (u8 *)engData_801EE888;
-        count = 0;
-        for (i = 0; i < 4; i++) {
-            if (*(s32 *)(base + i * 0x24 + 0x1C) == 0) {
-                count++;
-            }
-        }
-        if (count == 0) {
-            func_8012AD44((s32 *)arg0, 0);
-            return;
-        }
-    }
-
-    for (k = 0; k < 4; k++) {
-        u8 *p = (u8 *)engData_801EE888 + k * 0x24;
-        s32 c;
-
-        if (((Ent_8017D6EC *)p)->unk1C != 0) {
-            continue;
-        }
-
-        {
-            s16 val = ((Ent_8017D6EC *)p)->unkC;
-            if (val < 0x401) {
-                ((Ent_8017D6EC *)p)->unkC = val + 0xB;
-            } else if (((Ent_8017D6EC *)p)->unk18 != 0) {
-                ((Ent_8017D6EC *)p)->unk18 -= 1;
-            } else {
-                ((Ent_8017D6EC *)p)->unkC = val + 0xB;
-            }
-        }
-
-        if (((Ent_8017D6EC *)p)->unkC >= 0x801) {
-            ((Ent_8017D6EC *)p)->unkC = 0;
-        }
-
-        c = (rsin(((Ent_8017D6EC *)p)->unkC) / 64) & 0xFF;
-        c = c | (c << 16 | c << 8);
-        ((Ent_8017D6EC *)p)->unk4 = c;
-
-        c = (rsin(((Ent_8017D6EC *)p)->unkC) / 256) & 0xFF;
-        c = c | (c << 16 | c << 8);
-        ((Ent_8017D6EC *)p)->unk8 = c;
-
-        if ((((Unkstruct_8012956C *)m)->unkA3AA & 1) == 0) {
-            s16 cnt = ((Ent_8017D6EC *)p)->unkE.u + 1;
-            ((Ent_8017D6EC *)p)->unkE.u = cnt;
-            if (cnt >= 0x40) {
-                ((Ent_8017D6EC *)p)->unkE.u = 0;
-            }
-        }
-
-        {
-            s32 val2 = ((Ent_8017D6EC *)p)->unkC;
-            if (val2 == 0) {
-                ((Ent_8017D6EC *)p)->unk1C = 1;
-            } else if (val2 >= 0x556) {
-                if (((Ent_8017D6EC *)p)->unk20 == 0) {
-                    ((Ent_8017D6EC *)p)->unk20 = 1;
-                    if (e78[0x39] < 9) {
-                        ((void (*)(void *))func_80183BE4)(p);
-                    }
-                }
-            }
-        }
-
-        func_80183CF0(p);
-    }
-}
+#define SHARED_FN func_801839A8
+#define SHARED_SLOT func_80183BE4
+#define SHARED_SLOT_B func_80183CF0
+#include "../shared/ov/entries4_update.h"
+#undef SHARED_SLOT_B
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 
 
-/* func_80183BE4 - iterate through 4-entry array, call func_80183C34 if any unk1C is non-zero */
+#define SHARED_FN func_80183BE4
+#define SHARED_SLOT func_80183C34
+#include "../shared/ov/entries4_start_next.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-void func_80183BE4(void) {
-
-    s32 i = 0;
-    Ent_8017D6EC *p = &engData_801EE888[0];
-
-    while (i < 4) {
-        if (p->unk1C != 0) {
-            func_80183C34(p);
-            break;
-        }
-        i++;
-        p = (Ent_8017D6EC *)((char *)p + 0x24);
-    }
-}
-
-void func_80183C34(void *arg0) {
-
-    s32 base = (s32)arg0;
-    s32 r1;
-    s32 r2;
-    s32 h;
-    s32 t;
-
-    ((Ent_8017D6EC *)base)->unk0 = (s32)engData_80191074;
-    ((Ent_8017D6EC *)base)->unk4 = 0;
-    ((Ent_8017D6EC *)base)->unk8 = 0;
-    ((Ent_8017D6EC *)base)->unkC = 0;
-    ((Ent_8017D6EC *)base)->unkE.s = 0;
-    ((Ent_8017D6EC *)base)->unk10.s = 0;
-
-    r1 = rand();
-    r2 = rand();
-    h = ((Ent_8017D6EC *)base)->unk16 * 80;
-    t = (r1 & 7) * 5 - 0xA0;
-    ((Ent_8017D6EC *)base)->unk12.s = h + t + (r2 & 0xF);
-
-    ((Ent_8017D6EC *)base)->unk14.s = -((rand() & 0xF) * 2);
-    ((Ent_8017D6EC *)base)->unk1C = 0;
-    ((Ent_8017D6EC *)base)->unk20 = 0;
-    ((Ent_8017D6EC *)base)->unk18 = (CAST_SIGN(u16, base, 0x16) & 2) * 30;
-}
+#define SHARED_FN func_80183C34
+#include "../shared/ov/entry_init.h"
+#undef SHARED_FN
 
 
 
@@ -1283,28 +1157,9 @@ void func_80183E08(void)
 
 
 
-// @class: regalloc-order
-// @unstuck(P36): none — MATCH
-
-void func_80183E38(void)
-{
-    u32 i;
-    u16 *p;
-    u32 base;
-    u16 *tbl;
-
-    i = 0;
-    tbl = engData_8018AA2C;
-    base = engData_801DA9AC >> 8;
-    p = engData_801DA9E8;
-    do {
-        *p = tbl[(base + i) & 0xF] | 0x8000;
-        i = i + 1;
-        p = p + 1;
-    } while (i < 0x10);
-    guess_AllocRenderWorkRecord((s32)&engData_8018AA4C);
-    engData_801DA9AC = engData_801DA9AC + 0x100;
-}
+#define SHARED_FN func_80183E38
+#include "../shared/ov/cycle_palette_16.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_80183EC4

@@ -883,7 +883,7 @@ extern u8 engData_801EB222;
 extern u8 engData_801EB224;
 extern u8 engData_801EB225;
 extern u8 engData_801EB226;
-extern Blk027_8017BFEC engData_801EB260[];
+extern Blk027 engData_801EB260[];
 extern s32 engData_801EB424[];
 extern u8 D_801C5748;
 extern RECT engData_801A5780;

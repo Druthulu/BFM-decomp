@@ -219,58 +219,9 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_800D23D0(void *a0);
 
-void func_8017BEF8(s32 param_1) {
-
-    s32 obj = *(s32 *)(param_1 + 0x34);
-    SVECTOR w[2]; /* T21.c16: [0] in, [1] out (was Work8017) */
-    s32 dead[8]; /* T21.c16: reserved frame tail, unaccessed */
-    short i;
-    Unkstruct_8011D030 *e;
-    s32 node;
-
-    guess_SpawnSmallObject(0x11, (void *)param_1, *(s16 *)(param_1 + 6),
-                  (s16)(*(u16 *)(param_1 + 0xA) - 0x10),
-                  *(s16 *)(param_1 + 0xE), 0, 0);
-
-    w[0].vx = *(u16 *)(param_1 + 6);
-    w[0].vy = *(u16 *)(param_1 + 0xA);
-    w[0].vz = *(u16 *)(param_1 + 0xE);
-    func_800D20C0(&w[0].vx, &w[1].vx, 10);
-    *(s16 *)(param_1 + 6) = w[0].vx;
-    *(s16 *)(param_1 + 0xE) = w[0].vz;
-    w[1].vy = 0;
-    func_800D23D0(&w[1].vx);
-
-    i = 0;
-    do {
-        e = guess_SpawnSmallObject(0x12, (void *)param_1, *(s16 *)(obj + 6),
-                          *(s16 *)(obj + 0xA), *(s16 *)(obj + 0xE), i, 0);
-        if (e != 0) {
-            e->unk10.i.hi.s = w[1].vx;
-            e->unk14.i.hi.s = w[1].vy;
-            e->unk18.i.hi.s = 0;
-        }
-        i = i + 1;
-    } while (i < 3);
-
-    node = func_800D222C(param_1, &engData_8018A508, 0xFD);
-    if (node != 0) {
-        *(s32 *)(param_1 + 0x20) = node;
-        CAST_WIDTH(u32, node, 4) = CAST_WIDTH(u32, node, 4) | 0x5D000100;
-        ((void (*)(void *))func_8001CF30)((void *)node);
-        ((Unkstruct_800B5BD8 *)node)->head.unk18.w.unk18.u = 0x4000;
-        ((Unkstruct_800B5BD8 *)node)->head.unk18.w.unk1A.u = 0x200;
-        *(s16 *)(param_1 + 0x16) = 0x200;
-        *(s16 *)(param_1 + 0x14) = 0x1000;
-        ((Unkstruct_800B5BD8 *)node)->head.unk28.w.unk28.s = 0x240;
-        ((Unkstruct_800B5BD8 *)node)->head.unk28.w.unk2A.u = 0x180;
-        ((Unkstruct_800B5BD8 *)node)->head.unk10.w.unk10.u = w[1].vx;
-        ((Unkstruct_800B5BD8 *)node)->head.unk10.w.unk12.u = w[1].vy;
-        *(s16 *)(param_1 + 2) = *(s16 *)(param_1 + 2) + 1;
-    } else {
-        ((void (*)(s32))guess_FreeSmallObject)(param_1);
-    }
-}
+#define SHARED_FN func_8017BEF8
+#include "../shared/ov/burst_at_camera_side.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8017C0BC.h"
@@ -283,29 +234,9 @@ void func_8017BEF8(s32 param_1) {
 
 
 
-// @class: plumbing
-// @unstuck(P36): none — MATCH (41 ins, relocation-masked); frame needed a 0x30 address-taken local
-
-void func_8017C18C(s32 a0) {
-    s32 r;
-    s32 buf[12];
-
-    (void)&buf;
-    r = func_800D222C(a0, &engData_8018A514, 0x18);
-    if (r != 0) {
-        *(s32 *)(a0 + 0x20) = r;
-        CAST_WIDTH(u32, r, 4) = CAST_WIDTH(u32, r, 4) | 0x5C000140;
-        func_8001CF30((void *)r);
-        ((Unkstruct_800B5BD8 *)r)->head.unk10.w.unk10.u = 0x400;
-        ((Unkstruct_800B5BD8 *)r)->head.unk18.w.unk18.u = 0x3000;
-        ((Unkstruct_800B5BD8 *)r)->head.unk18.w.unk1A.u = 0x3000;
-        ((Unkstruct_800B5BD8 *)r)->head.unk28.w.unk28.s = 0x248;
-        ((Unkstruct_800B5BD8 *)r)->head.unk28.w.unk2A.u = 0x180;
-        *(s16 *)(a0 + 2) = *(s16 *)(a0 + 2) + 1;
-    } else {
-        ((void (*)(s32))guess_FreeSmallObject)(a0);
-    }
-}
+#define SHARED_FN func_8017C18C
+#include "../shared/ov/alloc_sprite_size_0x3000.h"
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8017C230.h"

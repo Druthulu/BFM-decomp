@@ -29,25 +29,6 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
 extern void func_80178BF8(void);
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
-/* func_8017BEBC — ov_SC01_000_after — TMD-style model renderer (952 ins, jr-function).
- * Outer loop: per-part bbox -> RTPT/RTPS projection -> g.otz + screen cull.
- * Inner loop: per-prim RTPT -> g.flag/nclip/g.opz cull -> switch(code&7):
- *   4,5=POLY_F3 / 6,7=POLY_FT3 / 0,1=POLY_F4 / 2,3=POLY_FT4 -> OT insert.
- * GTE ops are verbatim PsyQ inline_c.h macro bodies (rtps/rtpt/nclip spelled via
- * the project gas macros from include/gte_macros.inc, pulled in by common.h).*
- * CLOSED 2026-07-13 (Phase 26 session 8, Fable5 Max): match_one MATCH 952/952, PIN-FREE.
- * The close=2 residual (two transposed preheader addius) was a global.c allocno-priority TIE:
- *   pseudo 228 = &g.sz1 (sp+0xD0): refs 13, live_length 783 -> pri int(3*13*10000/783) = 498
- *   pseudo 230 = &g.sz2 (sp+0xD4): refs 13, live_length 782 -> pri int(3*13*10000/782) = 498
- * Tie -> creation-order tie-break -> sz1 allocated first (t8) = swapped. The shipped workaround
- * permuted the stsz3 operand list (creation sz0,sz2,sz1) which fixed allocation but transposed
- * the preheader emission (close=2). TRUE FIX: natural operand order restored (emission correct)
- * + ONE zero-byte `__asm__ volatile ("")` inside the common live range (between two existing GTE
- * volatile asms, so no new cse/sched barrier) -> L 784/783 -> pri 497 vs 498 -> the tie SPLITS
- * toward the shorter-lived allocno (sz2) -> sz2 first -> t8. All 10 grants cascade. The slider
- * emits nothing (#APP/#NO_APP only); the tie can ONLY split toward the target's allocation
- * because the later-defined pseudo always has the shorter range. Cookbook §47.
- */
 
 
 
@@ -63,8 +44,9 @@ extern void RotTransSV(void *a0, void *a1, void *a2);
 
 
 
-
-#include "../shared/ov/func_8017BEBC__t67f11bf2.h"
+#define SHARED_FN func_8017BEBC
+#include "../shared/ov/model_parts_draw.h"
+#undef SHARED_FN
 
 
 #include "common.h"
@@ -79,31 +61,9 @@ extern void RotTransSV(void *a0, void *a1, void *a2);
 
 #include "../shared/ov/func_8017CDF4__5508e978.h"
 
-void func_8017CE3C(s32 a0) {
-    s32 s0 = a0;
-    s32 v0;
-    s32 v1;
-    s32 a3;
-
-    v1 = ((Unkstruct_80126B58 *)s0)->unk20.val;
-    v0 = (CAST_SIGN(u16, s0, 0xF4) + 0x800) & 0xFFF;
-    *(s16 *)(v1 + 0x12) = v0;
-    ((Unkstruct_80126B58 *)s0)->unk244.u = v0;
-    guess_SetAnimScript((s32 *)s0, (s32)&engData_80188800);
-    ((Unkstruct_80126B58 *)s0)->unk234.val = 0;
-    guess_SetTexAnim(s0, 0x1C);
-
-    v0 = ((Unkstruct_80126B58 *)s0)->unkF2.s << 4;
-    a3 = *(s32 *)((s32)&engData_801887B8 + v0);
-    func_80146DE8((s32 *)s0, 0, 0, a3);
-
-    v0 = ((Unkstruct_80126B58 *)s0)->unkF2.s << 4;
-    guess_SetVertSpeed((s32 *)s0, (s32)*(void **)((s32)&engData_801887BC + v0));
-
-    func_80149020((s32 *)s0);
-    guess_SetWaitTimer_2((s32 *)s0, 0x96);
-    guess_NextStep((void *)s0);
-}
+#define SHARED_FN func_8017CE3C
+#include "../shared/ov/player_thrown_back.h"
+#undef SHARED_FN
 
 
    /* == the TU's own `SV3` (engine_types.h:612); renamed only because
@@ -119,70 +79,9 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 /* 16-byte-stride table at engData_801887C0, indexed by the actor's 0xF2 animation/state id
  * (signed s16); only the table row's first word (offset 0) is read. */
 
-void func_8017CEF4(s32 a0) {
-
-    s32 s0;
-    s16 s1;
-    s32 ret;
-
-    s0 = ((Unkstruct_80126B58 *)a0)->unk20.val;
-    func_80149020((s32 *)a0);
-
-    s1 = *(s16 *)(s0 + 0x12);
-    *(s16 *)(s0 + 0x12) = ((Unkstruct_80126B58 *)a0)->unk244.u;
-    guess_SetVelocityFromMoveVector(a0);
-
-    guess_ApplyVelocity((s32 *)a0);
-    guess_AddVertSpeed(a0, engData_801887C0[((Unkstruct_80126B58 *)a0)->unkF2.s].next);
-    guess_ApplyVertSpeed(a0);
-
-    *(s16 *)(s0 + 0x12) = s1;
-
-    if (((Unkstruct_80126B58 *)a0)->unk234.val == 0) {
-        if (((Unkstruct_80126B58 *)a0)->unk34 >= 0) {
-            if ((((Unkstruct_80126B58 *)a0)->unkB8.u & 0x8000) != 0) {
-                ((Unkstruct_80126B58 *)a0)->unkB8.u = ((Unkstruct_80126B58 *)a0)->unkBA;
-                ((Unkstruct_80126B58 *)a0)->unk234.val = ((Unkstruct_80126B58 *)a0)->unk234.val + 1;
-            }
-        }
-    }
-
-    ret = func_801535F4((void *)a0);
-
-    if (ret == 1) {
-        goto L_case1;
-    }
-    if (ret < 2) {
-        goto L_default;
-    }
-    if (ret == 2) {
-        goto L_case2;
-    }
-    goto L_default;
-
-L_case1:
-    func_8017D098(a0);
-    func_80159B3C((void *)a0);
-    guess_SpawnSmallObject(2, (void *)a0, 0, 0, 0, 1, 0);
-    func_80165718(a0);
-    return;
-
-L_case2:
-    func_8017D098(a0);
-    func_8015BF48((s32 *)a0);
-    guess_SpawnSmallObject(2, (void *)a0, 0, 0, 0, 1, 0);
-    func_80165718(a0);
-    return;
-
-L_default:
-    if (guess_TickWaitTimer_2(a0) == 0) {
-        return;
-    }
-    func_8017D098(a0);
-    func_80159B3C((void *)a0);
-    guess_SpawnSmallObject(2, (void *)a0, 0, 0, 0, 1, 0);
-    func_80165718(a0);
-}
+#define SHARED_FN func_8017CEF4
+#include "../shared/ov/player_fly_until_hit.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017D098__d560c2de.h"
 

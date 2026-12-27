@@ -394,29 +394,9 @@ void func_80180874(void)
 
 
 
-// @class: regalloc-order
-// @unstuck(P36): none — MATCH
-
-void func_80180A10(void)
-{
-
-    u32 i;
-    u16 *p;
-    u32 base;
-    u16 *tbl;
-
-    i = 0;
-    tbl = engData_8018AA2C;
-    base = engData_801DA9AC >> 8;
-    p = engData_801DA9E8;
-    do {
-        *p = tbl[(base + i) & 0xF] | 0x8000;
-        i = i + 1;
-        p = p + 1;
-    } while (i < 0x10);
-    guess_AllocRenderWorkRecord((s32)&engData_8018AA4C);
-    engData_801DA9AC = engData_801DA9AC + 0x100;
-}
+#define SHARED_FN func_80180A10
+#include "../shared/ov/cycle_palette_16.h"
+#undef SHARED_FN
 
 s32 func_80180A9C(void) {
     return 0x36;

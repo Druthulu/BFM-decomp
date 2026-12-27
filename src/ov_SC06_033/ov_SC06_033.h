@@ -564,7 +564,7 @@ extern void (*D_80195214[])(void);
 extern char engData_80196FC0[];
 extern void (*D_8019522C[])(void);
 extern char engData_80196FE0[];
-extern s32 engData_80196FE8;
+extern HiLo32 engData_80196FE8;
 extern s16 engData_80196FF4;
 extern u8 engData_80194744[];
 extern void (*D_80195264[])(void);

@@ -202,30 +202,11 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-void func_8017BEF8(s32 param_1)
-{
-    s32 s0;
-    s32 s1;
-    s32 v0;
-
-    v0 = ((s32 (*)(void))guess_AllocSpriteObject)();
-    s0 = v0;
-    ((Unkstruct_80126B58 *)param_1)->unk20.val = v0;
-
-    if (v0 == 0) {
-        ((void (*)(s32))guess_FreeSmallObject)(param_1);
-        return;
-    }
-
-    func_8001CC3C(s0, D_80182CB0, 0x290, 0x100);
-    *(u8 *)(s0 + 0x27) = 0x64;
-    *(s16 *)(s0 + 0x1A) = 0x2000;
-    *(s16 *)(s0 + 0x18) = 0x2000;
-    *(s16 *)(s0 + 0x14) = -0xE3;
-    *(s32 *)(s0 + 4) |= 0x8000000;
-    guess_SetWaitTimer_2((s32 *)param_1, 4);
-    ((Unkstruct_80126B58 *)param_1)->unk2.u += 1;
-}
+#define SHARED_FN func_8017BEF8
+#define SHARED_SLOT D_80182CB0
+#include "../shared/ov/alloc_sprite_size_0x2000.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017BFA4.h"
 

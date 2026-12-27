@@ -209,61 +209,9 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-void func_8017BEF8(void *a0) {
-    s32 node;
-    s32 r1, r2, r3;
-    s32 w, mag;
-    u32 v;
-    s32 t;
-    s32 vec[3];
-    s32 ang32;
-    s16 ang;
-
-    node = func_800D21C4((s32)a0, engData_80196FC0, 0x26);
-    ((Unkstruct_80126B58 *)a0)->unk20.val = node;
-    if (node != 0) {
-        ((Unkstruct_800B5BD8 *)node)->head.unk28.w.unk28.s = 0x234;
-        ((Unkstruct_800B5BD8 *)node)->head.unk28.w.unk2A.u = 0x1C0;
-        CAST_WIDTH(u32, node, 4) |= 0x8000000;
-        r1 = rand();
-        r2 = rand();
-        w = (r1 & 3) << 17;
-        mag = ((r2 & 3) << 15) + 0x40000;
-        engData_80196FE8 = w + mag;
-
-        v = CAST_SIGN(u32, (s32)a0, 0x2C);
-        t = v >> 20;
-        vec[0] = t & 0x3FF;
-        if (t & 0x200) {
-            vec[0] |= 0xFFFFFE00;
-        } else {
-            vec[0] = t & 0x1FF;
-        }
-
-        v = CAST_SIGN(u32, (s32)a0, 0x2C);
-        t = v;
-        vec[2] = t & 0x3FF;
-        if (t & 0x200) {
-            vec[2] |= 0xFFFFFE00;
-        } else {
-            vec[2] = t & 0x1FF;
-        }
-
-        ang32 = ratan2(vec[0], vec[2]);
-        r3 = rand();
-        ang32 = ang32 - 0x1C7;
-        ang = ang32 + (r3 & 7) * 113;
-        CAST_WIDTH(s16, node, 0x14) = ang;
-        func_8001382C(ang, engData_80196FE0, vec);
-        ((Unkstruct_80126B58 *)a0)->unk10.val = vec[0];
-        ((Unkstruct_80126B58 *)a0)->unk18.val = vec[2];
-        ((Unkstruct_80126B58 *)a0)->unk14 = 0xFFFC0000;
-        guess_SetWaitTimer_2(a0, (rand() & 7) | 8);
-        ((Unkstruct_80126B58 *)a0)->unk2.u += 1;
-    } else {
-        ((void (*)(s32))guess_FreeSmallObject)((s32)a0);
-    }
-}
+#define SHARED_FN func_8017BEF8
+#include "../shared/ov/spark_away_from_dir.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN guess_NextStep_2
@@ -272,31 +220,9 @@ void func_8017BEF8(void *a0) {
 
 #include "../shared/ov/func_8017C0A4.h"
 
-void func_8017C120(s32 param_1) {
-    s32 node;
-    s32 val;
-    s16 *p;
-    u16 vec[3];
-    s32 val2;
-
-    node = ((Unkstruct_80126B58 *)param_1)->unk20.val;
-    ((Unkstruct_80126B58 *)param_1)->unk2C.val += 0xE3;
-    val = rsin(((Unkstruct_80126B58 *)param_1)->unk2C.val);
-    p = &engData_80196FF4;
-    if (val < 0) {
-        val += 0xFF;
-    }
-    *p = val >> 8;
-    func_800139C8(*(s16 *)(node + 0x14), p - 2, vec);
-    ((Unkstruct_80126B58 *)param_1)->unk4.i.hi.s = *(u16 *)(param_1 + 0x12) + vec[0];
-    ((Unkstruct_80126B58 *)param_1)->unkC.i.hi.s = *(u16 *)(param_1 + 0x1a) + vec[2];
-    val2 = ((Unkstruct_80126B58 *)param_1)->unk1C - 1;
-    ((Unkstruct_80126B58 *)param_1)->unk1C = val2;
-    if (val2 == -1) {
-        guess_SetWaitTimer_2(param_1, 0x10);
-        ((Unkstruct_80126B58 *)param_1)->unk2.u += 1;
-    }
-}
+#define SHARED_FN func_8017C120
+#include "../shared/ov/swing_around_point.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017C1DC.h"
 

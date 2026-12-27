@@ -24,25 +24,6 @@ extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
-/* func_8017C24C — ov_SC01_000_after — TMD-style model renderer (952 ins, jr-function).
- * Outer loop: per-part bbox -> RTPT/RTPS projection -> g.otz + screen cull.
- * Inner loop: per-prim RTPT -> g.flag/nclip/g.opz cull -> switch(code&7):
- *   4,5=POLY_F3 / 6,7=POLY_FT3 / 0,1=POLY_F4 / 2,3=POLY_FT4 -> OT insert.
- * GTE ops are verbatim PsyQ inline_c.h macro bodies (rtps/rtpt/nclip spelled via
- * the project gas macros from include/gte_macros.inc, pulled in by common.h).*
- * CLOSED 2026-07-13 (Phase 26 session 8, Fable5 Max): match_one MATCH 952/952, PIN-FREE.
- * The close=2 residual (two transposed preheader addius) was a global.c allocno-priority TIE:
- *   pseudo 228 = &g.sz1 (sp+0xD0): refs 13, live_length 783 -> pri int(3*13*10000/783) = 498
- *   pseudo 230 = &g.sz2 (sp+0xD4): refs 13, live_length 782 -> pri int(3*13*10000/782) = 498
- * Tie -> creation-order tie-break -> sz1 allocated first (t8) = swapped. The shipped workaround
- * permuted the stsz3 operand list (creation sz0,sz2,sz1) which fixed allocation but transposed
- * the preheader emission (close=2). TRUE FIX: natural operand order restored (emission correct)
- * + ONE zero-byte `__asm__ volatile ("")` inside the common live range (between two existing GTE
- * volatile asms, so no new cse/sched barrier) -> L 784/783 -> pri 497 vs 498 -> the tie SPLITS
- * toward the shorter-lived allocno (sz2) -> sz2 first -> t8. All 10 grants cascade. The slider
- * emits nothing (#APP/#NO_APP only); the tie can ONLY split toward the target's allocation
- * because the later-defined pseudo always has the shorter range. Cookbook §47.
- */
 
 
 
@@ -58,8 +39,9 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
 
 
 
-
-#include "../shared/ov/func_8017C24C__t67f11bf2.h"
+#define SHARED_FN func_8017C24C
+#include "../shared/ov/model_parts_draw.h"
+#undef SHARED_FN
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
@@ -70,53 +52,9 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 
-void func_8017D1F8(s32 a0) {
-    s16 sp10[4];
-    s16 sp18[16];
-    s32 s0;
-    s32 s2;
-    s32 s3;
-    u16 r;
-    s32 scale;
-    s32 c;
-
-    s2 = *(s32 *)(a0 + 0x34);
-    s0 = func_800D21C4(a0, engData_80194744, 0x2A);
-    if (s0 == 0) {
-        ((void (*)(s32))guess_FreeSmallObject)(a0);
-        return;
-    }
-    *(s32 *)(a0 + 0x20) = s0;
-    ((Unkstruct_800B5BD8 *)s0)->head.unk28.w.unk2A.u = 0x1F0;
-    s3 = *(s32 *)(s2 + 0x20) + 0x34;
-    r = rand();
-    if (*(s32 *)(a0 + 0x2C) == 0) {
-        scale = 0x1000;
-        sp10[0] = (r & 0xFF) + 0x240;
-        ((Unkstruct_800B5BD8 *)s0)->head.unk28.w.unk28.s = 0x240;
-        ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk18.u = scale;
-    } else {
-        scale = 0x200;
-        sp10[0] = ((r & 0xFF) << 2) + 0xD00;
-        ((Unkstruct_800B5BD8 *)s0)->head.unk28.w.unk28.s = 0x244;
-        ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk18.u = 0x1800;
-    }
-    sp10[1] = ((r & 0x7F00) >> 5) + 0xE00;
-    sp10[2] = 0;
-    RotMatrixYXZ(sp10, sp18);
-    func_80048EAC((void *)s3, sp18);
-    sp10[0] = 0;
-    sp10[1] = 0;
-    sp10[2] = scale;
-    ApplyMatrixSV(sp18, sp10, sp10);
-    c = *(u16 *)(a0 + 0x2);
-    *(s32 *)(a0 + 0x10) = sp10[0] << 8;
-    *(s32 *)(a0 + 0x14) = sp10[1] << 8;
-    *(s32 *)(a0 + 0x18) = sp10[2] << 8;
-    *(s32 *)(a0 + 0x1C) = 0x20;
-    c++;
-    *(u16 *)(a0 + 0x2) = c;
-}
+#define SHARED_FN func_8017D1F8
+#include "../shared/ov/spark_from_parent.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017D354
 #define SHARED_SLOT D_80195264

@@ -199,236 +199,17 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 #undef SHARED_FN
 
 
-/* func_8017BEBC — ov_SC02_027_jr_8017AE2C (76 ins)
- * Decls copied VERBATIM from the TU:
- *   src/ov_SC02_027/ov_SC02_027_jr_8017AE2C.c:168  ApplyMatrixSV
- *   src/ov_SC02_027/ov_SC02_027_jr_8017AE2C.c:1698 RotMatrixYXZ
- * engData_801EB1B0..engData_801EB1D8 are NOT declared anywhere in the TU (grepped whole file).
- */
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
-void func_8017BEBC(Unkstruct_801202A0 *param_1, s32 param_2)
-{
-
-    /* 8-byte short-only vector (SVECTOR); 32-byte MATRIX_L48 (t[] at +0x14) */
-
-    SVECTOR vec;                              /* sp+0x10 */
-    MTX_L_8017BEBC mtx;                              /* sp+0x18 */
-    s32 obj = param_1->unkCC.val;
-    s32 prim = param_1->unk20.val;
-    s32 mode;
-    s32 val;
-    s32 hi;
-    s32 code;
-    s32 t;
-
-    if ((s16)param_2 != 0) {
-        mode = 0x40000000;
-        val = 0x1000;
-    } else {
-        mode = 0x50000000;
-        val = 0x1333;
-    }
-    code = *(s32 *)(prim + 4) & 0xCFFFFFFF;
-    hi = 0x40000000;
-    *(s32 *)(prim + 4) = code | (mode | hi);
-
-    if (*(u16 *)(param_1->unkCC.val) != 0) {
-        *(s16 *)(obj + 0x1A) = val;
-        *(s16 *)(obj + 0x18) = val;
-    }
-
-    t = (u16)param_1->unkFC.h + 0x80;
-    param_1->unkFC.h = t;
-    vec.vx = t;
-    t = (u16)param_1->unkFE.h + 0x100;
-    param_1->unkFE.h = t;
-    vec.vy = t;
-    vec.vz = 0;
-    RotMatrixYXZ(&vec, &mtx);
-
-    vec.vy = 0;
-    vec.vx = 0;
-    vec.vz = 0x100;
-    ApplyMatrixSV(&mtx, &vec, &vec);
-
-    engData_801EB1D0 = vec.vx;
-    engData_801EB1C0 = vec.vx;
-    engData_801EB1B0 = vec.vx;
-    engData_801EB1D4 = vec.vy;
-    engData_801EB1C4 = vec.vy;
-    engData_801EB1B4 = vec.vy;
-    engData_801EB1D8 = vec.vz;
-    engData_801EB1C8 = vec.vz;
-    engData_801EB1B8 = vec.vz;
-}
+#define SHARED_FN func_8017BEBC
+#include "../shared/ov/model_glow_and_light_dirs.h"
+#undef SHARED_FN
 
 
 
-/* func_8017BFEC — ov_SC02_027_jr_8017AE2C (227 ins).  MATCH (match_one, 227/227).
- *
- * RETRY-WAVE RE-VERIFICATION (§136b — the ledgered DIFF describes an OBSOLETE draft).
- * The s8 gate ran 14:53; THIS file was written 15:22, 28 min AFTER it.  The gate never saw it.
- * Four independent checks on the file as it stands:
- *   1. match_one              -> MATCH (227 ins)
- *   2. rtu_match (whole TU)   -> MATCH (227 ins); CC1 clean, the only warning is the TU's
- *                                pre-existing `memcpy' builtin one at TU:1530 (baseline too)
- *   3. FULL RELOCATION RESOLVE (the byte-gate's view, which match_one's mask cannot see):
- *      every R_MIPS_26 / HI16 / LO16 resolved from the D_<addr>/func_<addr> symbol values and
- *      compared word-for-word against the target .s -> 0/227 diffs.  Every jal target, every
- *      %hi/%lo symbol AND addend is right.
- *   4. COLLATERAL: TU compiled with and without the splice; all 53 other functions emit
- *      IDENTICAL words.  The only deltas are .text-relative `j' addends, every one shifted by
- *      exactly 0x38C == this function's size, which the linker resolves identically.
- * No codegen work was needed; the previous agent's tbl/tbl2 split + load-before-store lever
- * (documented below) had already closed it.
- *
- * Declarations reconciled against the WHOLE TU (grepped in one pass, D2):
- *   guess_GetGameVarByte  TU:59/3422   extern s32 guess_GetGameVarByte(s32 arg);     -> `& 0xFF` at the call
- *   func_8001C810  TU:1548      extern void func_8001C810(s32 a0, s32 a1);
- *   func_8001CD50  TU:1564/3518 extern void func_8001CD50(s32, s32);
- *   guess_BuildCircle12Points  TU:1565/3519 extern void guess_BuildCircle12Points(void *, unsigned short);
- *   func_8001D074  TU:124/129/3517 declared VOID -> s32 return taken through a cast (idiom 9)
- *   guess_StartActorSequence  TU:3730      extern void guess_StartActorSequence(s32 a0, void *a1);
- *   D_801152BA     TU:3657      extern u16 D_801152BA;   (the SIGNED uses need an (s16) cast:
- *                               combine folds (s16)(u16 mem) back to a plain `lh`)
- *   D_80115214     TU:3432/3658 extern s16 D_80115214;
- *   engData_801EB1B0     TU:3333      extern s32 engData_801EB1B0;
- * guess_FreeActorDuringSpawn / guess_InitActorModel are absent from the TU; the canonical engine_core.h forms
- * are reused verbatim (DEFINE_func_8012CAE4 @15355 `void guess_FreeActorDuringSpawn(void *a0)`,
- * DEFINE_func_8012C354 @15748 `s32 guess_InitActorModel(s32 a0, s32 a1)`).
- * engData_80194780 / engData_801947BC / engData_801E5E08 / every D_801D9E9x-ECx / engData_801EB260 appear nowhere
- * in the TU or engine_core.h (only engData_801EB1B0..EB8 and D_801D9F00..F06 are declared there).
- * engData_801E5E30 is declared BLOCK-SCOPE here on purpose: the TU's only other declaration
- * (TU:3587, `extern Rec_8017C738 engData_801E5E30[];`) is itself block-scope inside func_8017C738,
- * so neither is a file-scope decl the other can collide with.
- *
- * THE 0x6C-BYTE TABLE COPY.  9 x 12-byte records = 108 bytes at alignment 2, so
- * gcc-2.7.2's mips.c:expand_block_move takes the align < UNITS_PER_WORD path and emits the
- * runtime `or / andi 3 / beq` alignment probe, an unaligned lwl/lwr loop, an aligned lw/sw
- * loop, and an unaligned 12-byte tail.  The join label after the two loops resets cse, which
- * is why the target RE-COMPUTES 108*D_801152BA for the *(a0+0xD8) store.
- *
- * WHAT CLOSED THE LAST 7 (sched.md §1.7 / §S2 — THE BIRTHING BOOST).  Two independent levers,
- * both required; neither is statement-order:
- *
- *  1. `idx = (s16)D_801152BA;` must be read BEFORE the `*(s16*)(s1+0x10) = 0x400` store.
- *     Store-then-load is a true dependence (both MEMs non-struct: the store's address varies,
- *     the load's is constant, so true_dependence's MEM_IN_STRUCT_P escape does not apply) and
- *     it pins `sh 0x10(s1)` ABOVE the `lh`.  Load-first makes it an ANTI dep, whose cost is
- *     still +1 in 2.7.2 (insn_cost is dep-kind-blind, sched.md [A23]), lifting pri(sh) to 2 so
- *     the store is picked first by the backward scheduler and lands LAST, at index 93.
- *
- *  2. `tbl` and `tbl2` MUST BE TWO SEPARATE LOCALS.  One shared `tbl` gives the engData_801EB260
- *     address pseudo REG_N_SETS==2, which KILLS the birthing boost (birthing_insn_p,
- *     sched.c:2469/2490): the unboosted `la $a0` then floats to the front of the pri-1 group
- *     and lands at index 86, shoving `la $a2,engData_801E5E30` to 88 (this was the entire 7-insn
- *     residual: 86..92 rotated).  Splitting the two uses makes each pseudo single-set, the
- *     boost raises `la $a0` to its consumer's priority so it sinks to 91, and `la $a2` — whose
- *     pseudo IS genuinely multi-set (expand_block_move increments it in both copy loops, so it
- *     can never be boosted) — falls to the front at 86, exactly as the target has it.
- *     Verified invariant: with a shared `tbl`, ALL 8 legal orderings of the 4 head statements
- *     x 2 store forms (INDIRECT_REF and ARRAY_REF) give the SAME wrong order — proof the
- *     residual was priority/boost-driven, not LUID/statement-order-driven.
- */
-
-void func_8017BFEC(s32 a0) {
-
-    extern u16 D_801152BA;
-    extern s16 D_80115214;
-    /* 9 x 12-byte records = 0x6C bytes, alignment 2 */
-    extern Blk027_8017BFEC engData_801E5E30;
-
-    u8 *v1;
-    s32 s1;
-    u8 *p;
-    s32 t;
-    s16 i;
-    Blk027_8017BFEC *dst;
-    Blk027_8017BFEC *tbl2;
-    s32 idx;
-    Blk027_8017BFEC *tbl;
-    s32 u;
-    s32 w;
-
-    v1 = CAST_SIGN(u8 *, a0, 0xDC);
-    if ((guess_GetGameVarByte(v1[0] + 0x3A) & 0xFF) != 0) {
-        guess_FreeActorDuringSpawn((void *)a0);
-        return;
-    }
-
-    if (((Unkstruct_801202A0 *)a0)->unk20.p == 0) {
-        if (guess_InitActorModel(a0, (s32)engData_80194780) == 0) {
-            return;
-        }
-        func_8001C810(((Unkstruct_801202A0 *)a0)->unk20.p, (s32)&engData_801E5E08);
-        guess_StartActorSequence(a0, (void *)&engData_801947BC[(s16)D_801152BA * 16]);
-        ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk2C.u |= 0x20;
-        *(s32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x80) = (s32)&engData_801EB1B0;
-        *(s32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x4) |= 0x40000000;
-        ((Unkstruct_801202A0 *)a0)->extE.kSC02_011_8017CF54.unkAE = -3;
-    }
-
-    s1 = ((s32 (*)(s32, s32))func_8001D074)(0x7E, 0x100);
-    if (s1 == 0) {
-        return;
-    }
-
-    p = &engData_801EB1E0;
-    ((Unkstruct_801202A0 *)a0)->unkCC.val = s1;
-    func_8001CD50(s1, (s32)p);
-
-    engData_801EB1E2 = 0x80;
-    *p = 0x80;
-    engData_801EB1E1 = 0xE0;
-    engData_801EB1E5 = 0;
-    engData_801EB1E4 = 0;
-    engData_801EB1E6 = 0;
-    guess_BuildCircle12Points(p, 0x38);
-
-    tbl = engData_801EB260;
-    idx = (s16)D_801152BA;
-    dst = &tbl[idx];
-    *(s16 *)(s1 + 0x10) = 0x400;
-    *(s16 *)(s1 + 0x8) = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
-    t = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - 4;
-    ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = t;
-    *(s16 *)(s1 + 0xA) = t;
-    *(s16 *)(s1 + 0xC) = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
-    *(s32 *)(s1 + 0x4) |= 0x50000000;
-
-    engData_801EB1DE = 0xFF;
-    engData_801EB1EC = 0xFF;
-    engData_801EB1CE = 0xFF;
-    engData_801EB1CC = 0xFF;
-    engData_801EB1BE = 0xFF;
-    engData_801EB1BC = 0xFF;
-    engData_801EB1DD = 0x80;
-    engData_801EB1CD = 0x80;
-    engData_801EB1BD = 0x80;
-
-    *dst = engData_801E5E30;
-
-    i = 5;
-    tbl2 = engData_801EB260;
-    ((Unkstruct_801202A0 *)a0)->unkD8.val = (s32)&tbl2[(s16)D_801152BA];
-
-    while (i < 0x28) {
-        if ((guess_GetGameVarByte(i + 0x3B) & 0xFF) != 0) {
-            break;
-        }
-        i++;
-    }
-    if (i != 0x28) {
-        ((Unkstruct_801202A0 *)a0)->unk10A.h = 1;
-    }
-
-    w = D_801152BA + 1;
-    u = CAST_SIGN(u16, a0, 0x2) + 1;
-    D_80115214 = 0;
-    D_801152BA = w;
-    ((Unkstruct_801202A0 *)a0)->unk2 = u;
-}
+#define SHARED_FN func_8017BFEC
+#include "../shared/ov/actor_init_glow_and_records.h"
+#undef SHARED_FN
 
 
 
@@ -450,177 +231,26 @@ void func_8017BFEC(s32 a0) {
  * (DEFINE_func_8012BD14), so it is declared void and the s32 return is taken
  * through a cast at the call site (idiom 9). */
 
-void func_8017C378(s32 a0) {
-
-    extern u8 D_80126B5C;
-    extern s16 D_80115214;
-    /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
-       LATER function in this TU, which blocks a byte-true decl of a different type.
-       Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    s32 s0 = ((Unkstruct_801202A0 *)a0)->unk20.val;
-    s16 found;
-    s32 lvl;
-    s16 i;
-    s16 j;
-    s32 rand_val;
-
-    if ((guess_g_FrameCounter & 0xF) == 0) {
-        u8 *p;
-        u8 *end;
-        for (p = guess_g_ObjectTable, end = p + 0x6480; p < end; p += 0x10C) {
-            if (*(u16 *)p == 0x128) {
-                found = ((s32)p == a0);
-                break;
-            }
-        }
-        lvl = func_80013328(a0 + 4, (s32)&D_80126B5C);
-        if (lvl < 0x800) {
-            lvl = 0x44 - ((lvl >> 5) & 0x38);
-        } else {
-            lvl = 4;
-        }
-        if (found != 0 || D_80115214 < lvl) {
-            D_80115214 = lvl;
-        }
-    }
-
-    *(u16 *)(s0 + 0x12) += 0x20;
-    rand_val = rand();
-    func_8017BEBC(a0, rand_val & 0xF);
-
-    if (((Unkstruct_801202A0 *)a0)->unk5C.h.unk5E != 0) {
-        for (i = 0; (u16)i < 8; i++) {
-            if (((Unkstruct_801202A0 *)a0)->unk5C.h.unk5E == engData_801947B4[i]) {
-                func_801746A4();
-                ((Unkstruct_801202A0 *)a0)->unk1C = 0x20;
-                ((Unkstruct_801202A0 *)a0)->unk2 += 1;
-            }
-        }
-        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5E = 0;
-        return;
-    }
-
-    if (((Unkstruct_801202A0 *)a0)->unk10A.h != 0) {
-        return;
-    }
-
-    j = 5;
-    do {
-        if ((guess_GetGameVarByte(j + 0x3B) & 0xFF) != 0) {
-            break;
-        }
-        j++;
-    } while (j < 0x28);
-
-    if (j != 0x28) {
-        ((Unkstruct_801202A0 *)a0)->unk10A.h = 1;
-    } else if (((s32 (*)(s32))func_8012BD14)(a0) < 0x2A40) {
-        if (currentLocationId == 0x3028) {
-            if ((u16)(((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - guess_g_PlayerPosY + 4) < 4) {
-                CAST_SIGN(u16, a0, 0x106) += 1;
-            }
-            if (((Unkstruct_801202A0 *)a0)->extD.kSC02_011_8017CF54.unk106 < 2) {
-                return;
-            }
-        }
-        func_80178B18(a0, engData_80194818);
-        ((Unkstruct_801202A0 *)a0)->unk10A.h = 1;
-        ((Unkstruct_801202A0 *)a0)->unk2 = 0xA;
-    } else {
-        ((Unkstruct_801202A0 *)a0)->extD.kSC02_011_8017CF54.unk106 = 0;
-    }
-}
+#define SHARED_FN func_8017C378
+#define SHARED_SLOT func_8017BEBC
+#include "../shared/ov/actor_idle_or_taken.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 extern void func_800D23D0(void *a0);
 
 /* 0x801DA0F0 has no symbol (it is interior to D_801DA084); the real relocs
  * in the .s are engData_801EB424/108/10C, with $s0 = engData_801EB424 - 0x14. */
 
-void func_8017C5F0(s32 a0) {
+#define SHARED_FN func_8017C5F0
+#include "../shared/ov/alloc_circle_at_actor.h"
+#undef SHARED_FN
 
-    s32 v0;
-    u8 *p;
-    s16 sp[8];
-
-    v0 = ((s32 (*)(s32, s32))func_8001D074)(0x7E, 0x100);
-    if (v0 == 0) {
-        return;
-    }
-
-    p = &engData_801EB220;
-    ((Unkstruct_801202A0 *)a0)->unkD0.val = v0;
-    func_8001CD50(v0, (s32)p);
-
-    engData_801EB221 = 0xFF;
-    engData_801EB222 = 0xFF;
-    *p = 0xFF;
-    engData_801EB226 = 8;
-    engData_801EB224 = 8;
-    engData_801EB225 = 0x18;
-    guess_BuildCircle12Points(p, 0x100);
-
-    sp[0] = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
-    sp[1] = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - 0x38;
-    sp[2] = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
-    func_800D20C0(&sp[0], &sp[4], 5);
-
-    engData_801EB424[0] = sp[0];
-    engData_801EB424[1] = sp[1];
-    engData_801EB424[2] = sp[2];
-    func_800D23D0(&sp[4]);
-    RotMatrixYXZ(&sp[4], &engData_801EB424[-5]);
-
-    ((Unkstruct_800B5BD8 *)v0)->unk34.s = (s32)&engData_801EB424[-5];
-    ((Unkstruct_800B5BD8 *)v0)->head.unk18.w.unk1A.s = 0;
-    ((Unkstruct_800B5BD8 *)v0)->head.unk18.w.unk18.s = 0;
-    ((Unkstruct_800B5BD8 *)v0)->head.unk4.s |= 0x50000000;
-    ((Unkstruct_801202A0 *)a0)->unk2 += 1;
-}
-
-void func_8017C738(s32 a0) {
-    extern Rec_8017C738_8017C738 engData_801E5E30[];
-
-    Rec_8017C738_8017C738 *q = engData_801E5E30;
-    Rec_8017C738_8017C738 *p = *(Rec_8017C738_8017C738 **)(a0 + 0xD8);
-    u8 *v1 = *(u8 **)(a0 + 0xDC);
-    s32 s1 = ((Unkstruct_801202A0 *)a0)->unkD0.val;
-    s32 s4 = ((Unkstruct_801202A0 *)a0)->unk20.val;
-    s16 val;
-    s32 t;
-    s16 i;
-
-    if (v1[1] != 0) {
-        if (((Unkstruct_801202A0 *)a0)->extD.kSC02_011_8017CF54.unk108 == 0) {
-            ((Unkstruct_801202A0 *)a0)->extD.kSC02_011_8017CF54.unk108 = func_80128CFC(*(u16 *)(v1 + 2));
-        }
-    }
-
-    val = *(u16 *)(s1 + 0x1A) + 0x80;
-    *(s16 *)(s1 + 0x1A) = val;
-    *(s16 *)(s1 + 0x18) = val;
-
-    t = ((Unkstruct_801202A0 *)a0)->unk1C - 1;
-    ((Unkstruct_801202A0 *)a0)->unk1C = t;
-    if (t != -1) {
-        func_8017BEBC(a0, 0);
-        for (i = 0; i < 9; ) {
-            p->f0 += (s16)q->f0 >> 1;
-            if (i != 0) {
-                p->f2 += (q->f2 + 0x30) >> 1;
-                p->f4 += (s16)q->f4 >> 1;
-                p->f6 += 0x40;
-                p->f8 += 0x80;
-                p->fA += 0x100;
-            }
-            i++;
-            q++;
-            p++;
-        }
-    } else {
-        *(s16 *)s4 = 0;
-        ((Unkstruct_801202A0 *)a0)->unk2 += 1;
-    }
-}
+#define SHARED_FN func_8017C738
+#define SHARED_SLOT func_8017BEBC
+#include "../shared/ov/actor_vanish_9_records.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #define SHARED_FN func_8017C8B8
 #define SHARED_SLOT D_80188E1C
@@ -734,97 +364,15 @@ void func_8017C738(s32 a0) {
 
 
 
-/* func_8017D030 — 4-point primitive sweep driven by the 44-byte curve table
- * engData_8018A238.  Builds a rotation matrix from the entity's angle @0x12, then a
- * translation from the sub-object @0x34, then walks the table three times
- * (10 x stride-4, 20 x stride-2, 20 x stride-2 guarded by the s16 @0x2A).
- */
-
 
 
            /* 0x34 */
 
             /* 0x20 */
 
-void func_8017D030(Unkstruct_8011D030 *param_1)
-{
-
-    SVec8_8017C218_8017D030 rot;
-    s32   pad0[2];
-    Prim_8017C218_8017D030  prim;
-    s32   pad1[1];
-    Mtx_8017C218_8017D030   mtx;
-    s32   pad2[8];
-    s32   obj;
-    u8   *p;
-    s16   i;
-    s32   c;
-
-    obj = param_1->unk34.val;
-    rot.vx = rot.vy = rot.vz = param_1->unk10.i.hi.u;
-    func_80017DC4(&rot, &mtx);
-
-    prim.unk0.v1.unk0.v1.unk0[1].vx = prim.unk0.v1.unk0.v1.unk0[1].vy = prim.unk0.v1.unk0.v1.unk0[1].vz = 0;
-    prim.unk0.v1.unk0.v1.unk0[0].vy = prim.unk0.v1.unk0.v1.unk0[2].vy = prim.unk0.v1.unk0.v1.unk0[3].vy = 0;
-    prim.unk20.v2.unk0.v1.unk0[1].r = prim.unk20.v2.unk0.v1.unk0[1].g = prim.unk20.v2.unk0.v1.unk0[1].b = 0;
-
-    c = ((s32)(s16)param_1->unk10.i.hi.u >> 5) + 0x20;
-    prim.unk20.v2.unk0.v1.unk0[0].r = prim.unk20.v2.unk0.v1.unk0[0].g = prim.unk20.v2.unk0.v1.unk0[0].b =
-    prim.unk20.v2.unk0.v1.unk0[2].r = prim.unk20.v2.unk0.v1.unk0[2].g = prim.unk20.v2.unk0.v1.unk0[2].b =
-    prim.unk20.v2.unk0.v1.unk0[3].r = prim.unk20.v2.unk0.v1.unk0[3].g = prim.unk20.v2.unk0.v1.unk0[3].b = c;
-    if (guess_g_FrameCounter & 1) {
-        prim.unk20.v2.unk0.v1.unk0[0].r = prim.unk20.v2.unk0.v1.unk0[2].r = prim.unk20.v2.unk0.v1.unk0[3].r = prim.unk20.v2.unk0.v1.unk0[3].r >> 1;
-    }
-
-    prim.flags.s = 0x50000000;
-    rot.vx = ((Unkstruct_801202A0 *)obj)->unk4.i.hi.u;
-    rot.vy = ((Unkstruct_801202A0 *)obj)->unk8.i.hi.u - 8;
-    rot.vz = ((Unkstruct_801202A0 *)obj)->unkC.i.hi.u;
-    func_80017E68(&rot, &mtx);
-
-    p = engData_8018A238;
-    i = 0;
-    do {
-        prim.unk0.v1.unk0.v1.unk0[0].vx = (s8)*p++;
-        prim.unk0.v1.unk0.v1.unk0[0].vz = (s8)*p++;
-        prim.unk0.v1.unk0.v1.unk0[2].vx = (s8)*p++;
-        prim.unk0.v1.unk0.v1.unk0[2].vz = (s8)*p++;
-        prim.unk0.v1.unk0.v1.unk0[3].vx = (s8)*p++;
-        prim.unk0.v1.unk0.v1.unk0[3].vz = (s8)*p--;
-        guess_AddPolyG4(&prim, &mtx);
-        i++;
-    } while (i < 10);
-
-    prim.unk20.v2.unk0.v1.unk0[0].r = prim.unk20.v2.unk0.v1.unk0[0].g = prim.unk20.v2.unk0.v1.unk0[0].b = 0;
-    p = engData_8018A238;
-    i = 0;
-    do {
-        prim.unk0.v1.unk0.v1.unk0[2].vx = (s8)*p++;
-        prim.unk0.v1.unk0.v1.unk0[0].vx = prim.unk0.v1.unk0.v1.unk0[2].vx << 1;
-        prim.unk0.v1.unk0.v1.unk0[2].vz = (s8)*p++;
-        prim.unk0.v1.unk0.v1.unk0[0].vz = prim.unk0.v1.unk0.v1.unk0[2].vz << 1;
-        prim.unk0.v1.unk0.v1.unk0[3].vx = (s8)*p++;
-        prim.unk0.v1.unk0.v1.unk0[1].vx = prim.unk0.v1.unk0.v1.unk0[3].vx << 1;
-        prim.unk0.v1.unk0.v1.unk0[3].vz = (s8)*p--;
-        prim.unk0.v1.unk0.v1.unk0[1].vz = prim.unk0.v1.unk0.v1.unk0[3].vz << 1;
-        guess_AddPolyG4(&prim, &mtx);
-        i++;
-    } while (i < 0x14);
-
-    if (param_1->unk24.w.unk2A.s != 0) {
-        p = engData_8018A238;
-        i = 0;
-        do {
-            prim.unk0.v1.unk0.v1.unk0[0].vx = prim.unk0.v1.unk0.v1.unk0[2].vx = (s8)*p++;
-            prim.unk0.v1.unk0.v1.unk0[0].vz = prim.unk0.v1.unk0.v1.unk0[2].vz = (s8)*p++;
-            prim.unk0.v1.unk0.v1.unk0[1].vx = prim.unk0.v1.unk0.v1.unk0[3].vx = (s8)*p++;
-            prim.unk0.v1.unk0.v1.unk0[1].vz = prim.unk0.v1.unk0.v1.unk0[3].vz = (s8)*p--;
-            prim.unk0.v1.unk0.v1.unk0[0].vy = prim.unk0.v1.unk0.v1.unk0[1].vy = param_1->unk24.w.unk2A.u;
-            guess_AddPolyG4(&prim, &mtx);
-            i++;
-        } while (i < 0x14);
-    }
-}
+#define SHARED_FN func_8017D030
+#include "../shared/ov/shockwave_draw.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017D33C
 #define SHARED_SLOT D_80188E88

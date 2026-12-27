@@ -280,139 +280,22 @@ void func_8017C03C(void *a0) {
 #include "../shared/multi/cls_767854057419.h"
 #undef SHARED_FN
 
-    void func_8017C154(void *a0)
-    {
-        s16 buf20[4];
-        SVECTOR_8017C290 c;
-        SVECTOR_8017C290 d;
-        SVECTOR_8017C290 e;
-        SVECTOR_8017C290 f;
-        s32 i, j;
-        ((Unkstruct_8017C154_2 *)a0)->unk10.i.lo.s = ((Unkstruct_8017C154_2 *)a0)->unk30.val.s;
-        guess_CopyVec3HighHalves((s32)a0 + 4, (s32 *)buf20);
-        for (j = 0; j < 4; j++) {
-            c.unk0.v1.unk0 = 0;
-            c.unk0.v1.unk2 = 0;
-            c.unk0.v1.unk4 = 0;
-            d = c;
-            e = c;
-            for (i = 0; i < 4; i++) {
-                f = engData_80194C6C[i];
-                ((Unkstruct_8017C154_2 *)a0)->unk10.i.hi.s = i + j;
-                func_8017C290((int)a0, buf20, &c, &d, &e, &f, (s16 *)((u8 *)a0 + 0x10));
-            }
-        }
-    }
+#define SHARED_FN func_8017C154
+#define SHARED_SLOT func_8017C290
+#include "../shared/ov/lightning_draw_4x4.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "common.h"
-
-/* func_8017C290 -- ov_SC03_024, TU ov_SC03_024_jr_8017AE2C.c
- *
- * S34 cross-overlay sibling-first: byte-identical twin already banked as
- * func_8017C290 in src/ov_SC03_014/ov_SC03_014_jr_8017AE2C.c and
- * src/ov_SC03_015/ov_SC03_015_jr_8017AE2C.c (same TU suffix jr_8017AE2C --
- * these overlays share the same runtime load address, so the data symbols
- * engData_801EB4C8/engData_801EB4F8/engData_801EB4E8/engData_801EB4EC/engData_801EB4F0..125E and
- * engData_80194BA4 are the literal addresses used in THIS overlay). Body reused
- * verbatim: the MATRIX_8017C290 / SVECTOR_8017C290 / PW8017C290 (packed,
- * align-1, 4 byte) type trio, the gte_ldv0/gte_rt/gte_stsv inline-asm
- * macros, and the 7-parameter shape (a, b, c, d, e, f, g) with the same
- * register roles (a0=a, a1=b, a2=c, a3=d, stack0x10=e, stack0x14=f,
- * stack0x18=g) confirmed instruction-by-instruction against the target .s.
- */
 
 /* MATRIX 0x20: 3x3 short rotation + pad, t[] at 0x14 */
 /* 8, align 2 -> lwl/lwr/swl/swr struct copy */
 /* 4, align 1 -> lwl/lwr/swl/swr */
 
-void func_8017C290(int a, s16 *b, SVECTOR_8017C290 *c, SVECTOR_8017C290 *d,
-                   SVECTOR_8017C290 *e, SVECTOR_8017C290 *f, s16 *g)
-{
-    /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
-       LATER function in this TU, which blocks a byte-true decl of a different type.
-       Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    MATRIX_8017C290 m;
-    SVECTOR_8017C290 *r0_00;
-    SVECTOR_8017C290 *pSVar6;
-    SVECTOR_8017C290 *r0;
-    int r;
-    int mask;
-
-    func_80013F3C((s32)&m);
-    RotMatrixZ(g[0], &m);
-    m.t[0] = b[0];
-    m.t[1] = b[1];
-    m.t[2] = 0;
-    SetRotMatrix(&m);
-    SetTransMatrix(&m);
-
-    r0_00 = &engData_801EB4C8[0];
-    if (*(s16 *)(a + 0x12) == 0) {
-        engData_801EB4F8 = 0x50000000;
-        engData_801EB4E8 = engData_80194BA4[*(s32 *)(a + 0x2C)];
-        engData_801EB4EC = engData_80194BA4[*(s32 *)(a + 0x2C)];
-        engData_801EB4F0 = 0;
-        engData_801EB4F1 = 0;
-        engData_801EB4F2 = 0;
-        engData_801EB4F4 = 0;
-        engData_801EB4F5 = 0;
-        engData_801EB4F6 = 0;
-    }
-
-    f->unk0.v1.unk0 = f->unk0.v1.unk0 + c->unk0.v1.unk0;
-    f->unk0.v1.unk2 = f->unk0.v1.unk2 + c->unk0.v1.unk2;
-    r = rand();
-    mask = f->unk0.v1.unk6 & r;
-    if (*(u16 *)(a + 0x12) & 1)
-        f->unk0.v1.unk0 = f->unk0.v1.unk0 + mask;
-    else
-        f->unk0.v1.unk0 = f->unk0.v1.unk0 - mask;
-    r = rand();
-    { int t = f->unk0.v1.unk2 - 0x10; f->unk0.v1.unk2 = t + (r & 0x1f); }
-
-    gte_ldv0(c);
-    gte_rtv0tr();
-    gte_stsv(r0_00);
-
-    gte_ldv0(f);
-    gte_rtv0tr();
-    gte_stsv(r0_00 + 1);
-
-    gte_ldv0(d);
-    gte_rtv0tr();
-    r0 = r0_00 + 2;
-    gte_stsv(r0);
-
-    *d = *f;
-    r = rand();
-    d->unk0.v1.unk0 = d->unk0.v1.unk0 - (f->unk0.v1.unk6 & r);
-
-    gte_ldv0(d);
-    gte_rtv0tr();
-    pSVar6 = r0_00 + 3;
-    gte_stsv(pSVar6);
-
-    r0_00->unk0.v1.unk4 = ((SVECTOR *)b)->vz;
-    func_80017714(r0_00);
-
-    gte_ldv0(e);
-    gte_rtv0tr();
-    gte_stsv(r0);
-
-    *e = *f;
-    r = rand();
-    e->unk0.v1.unk0 = e->unk0.v1.unk0 + (f->unk0.v1.unk6 & r);
-
-    gte_ldv0(e);
-    gte_rtv0tr();
-    gte_stsv(pSVar6);
-
-    r0_00->unk0.v1.unk4 = ((SVECTOR *)b)->vz;
-    func_80017714(r0_00);
-
-    *c = *f;
-}
+#define SHARED_FN func_8017C290
+#include "../shared/ov/lightning_draw_piece.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017C624
@@ -470,54 +353,11 @@ extern void func_80015954(SVECTOR *a0, s32 a1);
  * per §160c's "same .s as the function" test). engData_80194CB0 bytes: 0000 0000 ECFF 0000 = {0,0,-20,0}.
  * engData_80194C8C: 12 opaque bytes (a GPU-primitive template), address-only use -> §160f array style. */
 
-void func_8017C6A0(void *a0) {
-
-    void *s3;
-    s32 s0;
-    s32 s1;
-    u8 mat[0x20];
-    u16 vecOut[4];
-
-    s0 = ((Unkstruct_80126B58 *)a0)->unk34;
-    s3 = ((void *(*)(void))guess_AllocSpriteObject)();
-    CAST_SIGN(void *, a0, 0x20) = s3;
-
-    if (s3 != NULL) {
-        s1 = (s32)a0 + 4;
-        guess_TransformPosByObjMatrix(s0, s1);
-
-        ((Unkstruct_800B5BD8 *)s3)->head.unk10.w.unk10.u = func_8012A68C();
-        ((Unkstruct_800B5BD8 *)s3)->head.unk10.w.unk12.u = func_8012A758();
-        func_8004978C((s16 *)(s3 + 0x10), mat);
-
-        ApplyMatrixSV(mat, engData_80194CB0, vecOut);
-
-        ((Unkstruct_80126B58 *)a0)->unk4.i.hi.s = CAST_SIGN(u16, a0, 0x6) + vecOut[0];
-        ((Unkstruct_80126B58 *)a0)->unk8.i.hi.s = CAST_SIGN(u16, a0, 0xA) + vecOut[1];
-        ((Unkstruct_80126B58 *)a0)->unkC.i.hi.s = CAST_SIGN(u16, a0, 0xE) + vecOut[2];
-
-        guess_CopyVec3HighHalves(s1, (s32 *)vecOut);
-        func_8012EF70((s32)vecOut, (s32)vecOut);
-        func_80015954((s32)vecOut, s1);
-
-        func_8001CB00((s32)s3, engData_80194C8C, 0x280, 0x100);
-
-        ((Unkstruct_800B5BD8 *)s3)->head.unk24.b.unk27.u = 0x80;
-
-        ((Unkstruct_800B5BD8 *)s3)->head.unk2C.u = CAST_SIGN(u16, a0, 0xE);
-        ((Unkstruct_800B5BD8 *)s3)->head.unk18.w.unk1A.u = 0;
-        ((Unkstruct_800B5BD8 *)s3)->head.unk18.w.unk18.u = 0;
-
-        ((Unkstruct_80126B58 *)a0)->unk10.val = 0;
-        func_8017CE10(a0, ((Unkstruct_80126B58 *)a0)->unk2C.val, 0x8F);
-
-        guess_PlaySoundUnlessSkipped(engData_80194BF4[((Unkstruct_80126B58 *)a0)->unk2C.val][0]);
-
-        ((Unkstruct_80126B58 *)a0)->unk2.u = ((Unkstruct_80126B58 *)a0)->unk2.u + 1;
-    } else {
-        ((void (*)(s32))guess_FreeSmallObject)((s32)a0);
-    }
-}
+#define SHARED_FN func_8017C6A0
+#define SHARED_SLOT func_8017CE10
+#include "../shared/ov/sprite_at_parent_front.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 
@@ -526,118 +366,13 @@ void func_8017C6A0(void *a0) {
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
-void func_8017C8FC(void *a0) {
-
-    s32 *s2;
-
-    s2 = CAST_SIGN(s32 *, (s32)a0, 0x20);
-
-    if (((Unkstruct_80126B58 *)a0)->unk1C < 0x100) {
-        if ((((Unkstruct_80126B58 *)a0)->unk1C & 0xF) == 0) {
-            func_8017CE10(a0, ((Unkstruct_80126B58 *)a0)->unk2C.val, 0xF);
-            if ((((Unkstruct_80126B58 *)a0)->unk1C & 0xF) == 0) {
-                s32 flags = ((Unkstruct_80126B58 *)a0)->unk1C << 15;
-                func_8017D098(a0, ((Unkstruct_80126B58 *)a0)->unk2C.val, flags);
-                func_8017D098(a0, ((Unkstruct_80126B58 *)a0)->unk2C.val, flags | 1);
-                func_8017D098(a0, ((Unkstruct_80126B58 *)a0)->unk2C.val, flags | 2);
-                func_8017D098(a0, ((Unkstruct_80126B58 *)a0)->unk2C.val, flags | 3);
-                func_8017D098(a0, ((Unkstruct_80126B58 *)a0)->unk2C.val, flags | 4);
-                func_8017D098(a0, ((Unkstruct_80126B58 *)a0)->unk2C.val, flags | 5);
-                func_8017D098(a0, ((Unkstruct_80126B58 *)a0)->unk2C.val, flags | 6);
-                func_8017D098(a0, ((Unkstruct_80126B58 *)a0)->unk2C.val, flags | 7);
-            }
-        }
-        if (((Unkstruct_80126B58 *)a0)->unk1C & 1) {
-            s2[1] |= 0x80000000;
-        } else {
-            s2[1] &= 0x7FFFFFFF;
-        }
-        ((Unkstruct_80126B58 *)a0)->unk1C = ((Unkstruct_80126B58 *)a0)->unk1C + 1;
-    } else {
-        u8 *p = (u8 *)&guess_g_SmallObjectPool;
-        s32 idx;
-
-        if ((u32)p < (u32)((u8 *)&guess_g_SmallObjectPool + 0xA50)) {
-            do {
-                if (*(u16 *)p == 0x2E) {
-                    ((void (*)(s32))guess_FreeSmallObject)((s32)p);
-                }
-                p += 0x58;
-            } while ((u32)p < (u32)((u8 *)&guess_g_SmallObjectPool + 0xA50));
-        }
-
-        {
-            s32 t3 = ((Unkstruct_80126B58 *)a0)->unk2C.val;
-            s16 t0 = ((Unkstruct_80126B58 *)a0)->unk4.i.hi.s;
-            s16 t1 = ((Unkstruct_80126B58 *)a0)->unk8.i.hi.s;
-            s16 t2 = ((Unkstruct_80126B58 *)a0)->unkC.i.hi.s;
-            guess_SpawnSmallObject(0x2B, a0, t0, t1, t2, t3, 0);
-        }
-        {
-            s32 t3 = ((Unkstruct_80126B58 *)a0)->unk2C.val;
-            s16 t0 = ((Unkstruct_80126B58 *)a0)->unk4.i.hi.s;
-            s16 t1 = ((Unkstruct_80126B58 *)a0)->unk8.i.hi.s;
-            s16 t2 = ((Unkstruct_80126B58 *)a0)->unkC.i.hi.s;
-            guess_SpawnSmallObject(0x2B, a0, t0, t1, t2, t3, 0x1C7);
-        }
-        {
-            s32 t3 = ((Unkstruct_80126B58 *)a0)->unk2C.val;
-            s16 t0 = ((Unkstruct_80126B58 *)a0)->unk4.i.hi.s;
-            s16 t1 = ((Unkstruct_80126B58 *)a0)->unk8.i.hi.s;
-            s16 t2 = ((Unkstruct_80126B58 *)a0)->unkC.i.hi.s;
-            guess_SpawnSmallObject(0x2B, a0, t0, t1, t2, t3, 0x38E);
-        }
-        {
-            s32 t3 = ((Unkstruct_80126B58 *)a0)->unk2C.val;
-            s16 t0 = ((Unkstruct_80126B58 *)a0)->unk4.i.hi.s;
-            s16 t1 = ((Unkstruct_80126B58 *)a0)->unk8.i.hi.s;
-            s16 t2 = ((Unkstruct_80126B58 *)a0)->unkC.i.hi.s;
-            guess_SpawnSmallObject(0x2B, a0, t0, t1, t2, t3, 0x555);
-        }
-        {
-            s32 t3 = ((Unkstruct_80126B58 *)a0)->unk2C.val;
-            s16 t0 = ((Unkstruct_80126B58 *)a0)->unk4.i.hi.s;
-            s16 t1 = ((Unkstruct_80126B58 *)a0)->unk8.i.hi.s;
-            s16 t2 = ((Unkstruct_80126B58 *)a0)->unkC.i.hi.s;
-            guess_SpawnSmallObject(0x2B, a0, t0, t1, t2, t3, 0x71C);
-        }
-        {
-            s32 t3 = ((Unkstruct_80126B58 *)a0)->unk2C.val;
-            s16 t0 = ((Unkstruct_80126B58 *)a0)->unk4.i.hi.s;
-            s16 t1 = ((Unkstruct_80126B58 *)a0)->unk8.i.hi.s;
-            s16 t2 = ((Unkstruct_80126B58 *)a0)->unkC.i.hi.s;
-            guess_SpawnSmallObject(0x2B, a0, t0, t1, t2, t3, 0x8E3);
-        }
-        {
-            s32 t3 = ((Unkstruct_80126B58 *)a0)->unk2C.val;
-            s16 t0 = ((Unkstruct_80126B58 *)a0)->unk4.i.hi.s;
-            s16 t1 = ((Unkstruct_80126B58 *)a0)->unk8.i.hi.s;
-            s16 t2 = ((Unkstruct_80126B58 *)a0)->unkC.i.hi.s;
-            guess_SpawnSmallObject(0x2B, a0, t0, t1, t2, t3, 0xAAA);
-        }
-        {
-            s32 t3 = ((Unkstruct_80126B58 *)a0)->unk2C.val;
-            s16 t0 = ((Unkstruct_80126B58 *)a0)->unk4.i.hi.s;
-            s16 t1 = ((Unkstruct_80126B58 *)a0)->unk8.i.hi.s;
-            s16 t2 = ((Unkstruct_80126B58 *)a0)->unkC.i.hi.s;
-            guess_SpawnSmallObject(0x2B, a0, t0, t1, t2, t3, 0xC71);
-        }
-        {
-            s32 t3 = ((Unkstruct_80126B58 *)a0)->unk2C.val;
-            s16 t0 = ((Unkstruct_80126B58 *)a0)->unk4.i.hi.s;
-            s16 t1 = ((Unkstruct_80126B58 *)a0)->unk8.i.hi.s;
-            s16 t2 = ((Unkstruct_80126B58 *)a0)->unkC.i.hi.s;
-            guess_SpawnSmallObject(0x2B, a0, t0, t1, t2, t3, 0xE38);
-        }
-
-        guess_SetWaitTimer_2((s32 *)a0, 0x20);
-
-        idx = ((Unkstruct_80126B58 *)a0)->unk2C.val;
-        guess_PlaySoundUnlessSkipped(engData_80194C08[idx][0]);
-
-        ((Unkstruct_80126B58 *)a0)->unk2.u = ((Unkstruct_80126B58 *)a0)->unk2.u + 1;
-    }
-}
+#define SHARED_FN func_8017C8FC
+#define SHARED_SLOT func_8017CE10
+#define SHARED_SLOT_B func_8017D098
+#include "../shared/ov/burst_loop_then_9_beams.h"
+#undef SHARED_SLOT_B
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "../shared/ov/func_8017CC44__4de1fad1.h"
@@ -647,40 +382,11 @@ void func_8017C8FC(void *a0) {
 
 #include "../shared/ov/func_8017CCC4.h"
 
-void func_8017CD10(void *a0) {
-
-    s32 *s2;
-    s16 v0;
-
-    s2 = CAST_SIGN(s32 *, (s32)a0, 0x20);
-
-    if (((Unkstruct_80126B58 *)a0)->unk1C & 1) {
-        s2[1] |= 0x80000000;
-    } else {
-        s2[1] &= 0x7FFFFFFF;
-    }
-
-    v0 = (((Unkstruct_800B5BD8 *)s2)->head.unk10.w.unk12.u + 0x80) & 0xFFF;
-    ((Unkstruct_800B5BD8 *)s2)->head.unk10.w.unk12.u = v0;
-
-    if (v0 == 0 || v0 == 0x800) {
-        if (((Unkstruct_80126B58 *)a0)->unk24.i.lo != 0) {
-            ((Unkstruct_80126B58 *)a0)->unk24.i.lo = ((Unkstruct_80126B58 *)a0)->unk24.i.lo - 1;
-        }
-    }
-
-    v0 = ((Unkstruct_800B5BD8 *)s2)->head.unk18.w.unk1A.u - 0x40;
-    ((Unkstruct_800B5BD8 *)s2)->head.unk18.w.unk1A.u = v0;
-    ((Unkstruct_800B5BD8 *)s2)->head.unk18.w.unk18.u = v0;
-
-    if (v0 < 0) {
-        func_8017CE10(a0, ((Unkstruct_80126B58 *)a0)->unk2C.val, 0x8F);
-        guess_PlaySoundUnlessSkipped(engData_80194C1C[((Unkstruct_80126B58 *)a0)->unk2C.val][0]);
-        ((void (*)(s32))guess_FreeSmallObject)((s32)a0);
-    }
-
-    ((Unkstruct_80126B58 *)a0)->unk1C = ((Unkstruct_80126B58 *)a0)->unk1C + 1;
-}
+#define SHARED_FN func_8017CD10
+#define SHARED_SLOT func_8017CE10
+#include "../shared/ov/sprite_spin_shrink_burst.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017CE10
@@ -728,75 +434,16 @@ void func_8017CD10(void *a0) {
  * may DROP this local typedef and reuse the TU's own `B4` when banking into the host TU.
  */
 
-void func_8017CE90(void *a0)
-{
-
-    void *s1;
-    CVECTOR *s2;
-    s32 pad[10];
-
-    s1 = ((void *(*)(void))guess_AllocSpriteObject)();
-    *(void **)((u8 *)a0 + 0x20) = s1;
-
-    if (s1 != NULL) {
-        s2 = &engData_801EB448;
-        func_8001CD04(s1, s2);
-
-        CAST_WIDTH(s32, (u8 *)s1, 4) |= 0x50000000;
-        guess_BuildCircle12Points(s2, 0x50);
-
-        *(s32 *)((u8 *)a0 + 0x10) = 0;
-        if (*(s32 *)((u8 *)a0 + 0x30) & 0x80) {
-            *(u32 *)s2 = 0xFFFFFF;
-            ((Unkstruct_800B5BD8 *)s1)->head.unk18.w.unk1A.u = 0x80;
-            ((Unkstruct_800B5BD8 *)s1)->head.unk18.w.unk18.u = 0x80;
-            *(s32 *)((u8 *)a0 + 0x14) = 0x80;
-        } else {
-            *s2 = engData_80194BB8[*(s32 *)((u8 *)a0 + 0x2C)];
-            *(s32 *)((u8 *)a0 + 0x14) = 0x20;
-        }
-
-        engData_801EB44C = 0;
-        engData_801EB44D = 0;
-        engData_801EB44E = 0;
-
-        *(s32 *)((u8 *)a0 + 0x30) = *(s32 *)((u8 *)a0 + 0x30) & 0x7F;
-        ((Unkstruct_800B5BD8 *)s1)->head.unk2C.u = *(u16 *)((u8 *)a0 + 0xE) + 0x10;
-        *(u16 *)((u8 *)a0 + 0x2) = *(u16 *)((u8 *)a0 + 0x2) + 1;
-    } else {
-        ((void (*)(void *))guess_FreeSmallObject)(a0);
-    }
-}
+#define SHARED_FN func_8017CE90
+#include "../shared/ov/alloc_circle_size_0x50.h"
+#undef SHARED_FN
 
 
 
 
-void func_8017CFBC(void *a0)
-{
-    void *s2;
-    void *s1;
-    s32 v0;
-    s32 v1;
-
-    s2 = a0;
-    s1 = ((Unkstruct_8017CFBC_3 *)s2)->unk20.s;
-    engData_801EB448.r = func_80012F74(engData_801EB448.r, 0, 10, 1);
-    engData_801EB448.g = func_80012F74(engData_801EB448.g, 0, 10, 1);
-    engData_801EB448.b = func_80012F74(engData_801EB448.b, 0, 10, 1);
-
-    v1 = ((Unkstruct_8017CFBC_3 *)s2)->unk10.val + ((Unkstruct_8017CFBC_3 *)s2)->unk14.val;
-    ((Unkstruct_8017CFBC_3 *)s2)->unk10.val = v1;
-
-    v0 = ((Unkstruct_8017CFBC_6 *)s1)->head.unk18.w.unk1A.u + v1;
-    ((Unkstruct_8017CFBC_6 *)s1)->head.unk18.w.unk1A.u = v0;
-    ((Unkstruct_8017CFBC_6 *)s1)->head.unk18.w.unk18.s = v0;
-
-    v1 = ((Unkstruct_8017CFBC_3 *)s2)->unk30.val.s;
-    ((Unkstruct_8017CFBC_3 *)s2)->unk30.val.s = v1 - 1;
-    if (v1 == 0) {
-        ((void (*)(void *))guess_FreeSmallObject)(s2);
-    }
-}
+#define SHARED_FN func_8017CFBC
+#include "../shared/ov/sprite_fade_and_grow.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017D098
@@ -819,118 +466,15 @@ void func_8017CFBC(void *a0)
 #include "../shared/ov/cls_b55f2b3bac9c.h"
 #undef SHARED_FN
 
-void func_8017D1E0(void *a0)
-{
+#define SHARED_FN func_8017D1E0
+#define SHARED_SLOT func_8017D318
+#include "../shared/ov/beam_ends_move_in.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
-    s16 n;
-    s32 tmp;
-    s32 t;
-    s16 v;
-    SVECTOR_8017C290 vec1;
-    SVECTOR_8017C290 vec2;
-
-    n = CAST_WIDTH(s16, (s32)a0, 0x28);
-    if (n != 0) {
-        n = n - 1;
-        CAST_WIDTH(s16, (s32)a0, 0x28) = n;
-        if (n == 0) {
-            guess_PlaySoundUnlessSkipped(engData_80194C30[((Unkstruct_80126B58 *)a0)->unk2C.val][0]);
-        }
-    }
-
-    tmp = ((Unkstruct_80126B58 *)a0)->unk30 + 0x6000;
-    t = tmp;
-    ((Unkstruct_80126B58 *)a0)->unk14 += tmp;
-
-    v = CAST_WIDTH(u16, (s32)a0, 0x10) - *(u16 *)((s32)a0 + 0x16);
-    CAST_WIDTH(s16, (s32)a0, 0x10) = v;
-    if (v < 0) {
-        CAST_WIDTH(s16, (s32)a0, 0x10) = 0;
-    }
-
-    if (guess_TickWaitTimer_2((s32)a0)) {
-        ((Unkstruct_80126B58 *)a0)->unk18.val += t;
-
-        v = *(u16 *)((s32)a0 + 0x12) - *(u16 *)((s32)a0 + 0x1A);
-        *(s16 *)((s32)a0 + 0x12) = v;
-        if (v < 0) {
-            *(s16 *)((s32)a0 + 0x12) = 0;
-        }
-    }
-
-    vec1.unk0.v1.unk0 = 0;
-    vec1.unk0.v1.unk2 = CAST_WIDTH(u16, (s32)a0, 0x10);
-    vec1.unk0.v1.unk4 = 1;
-    vec2.unk0.v1.unk0 = 0;
-    vec2.unk0.v1.unk2 = *(u16 *)((s32)a0 + 0x12);
-    vec2.unk0.v1.unk4 = 1;
-    func_8017D318((int)a0, &vec1, &vec2, ((Unkstruct_80126B58 *)a0)->unk24.i.lo);
-
-    if (((Unkstruct_80126B58 *)a0)->unk10.val == 0) {
-        ((void (*)(s32))guess_FreeSmallObject)((s32)a0);
-    }
-}
-
-void func_8017D318(int a0, SVECTOR_8017C290 *a1, SVECTOR_8017C290 *a2, s32 a3)
-{
-
-    MATRIX_8017C290 m;
-    SVECTOR_8017C290 *r0_00;
-    SVECTOR_8017C290 *r0;
-    SVECTOR_8017C290 *pSVar6;
-
-    engData_801EB4F8 = 0x50000000;
-    engData_801EB4E8 = engData_80194BCC[((Unkstruct_80126B58 *)a0)->unk2C.val];
-    engData_801EB4EC = engData_80194BE0[((Unkstruct_80126B58 *)a0)->unk2C.val];
-    *(PW8017C290 *)&engData_801EB4F0 = engData_80194BCC[((Unkstruct_80126B58 *)a0)->unk2C.val];
-    *(PW8017C290 *)&engData_801EB4F4 = engData_80194BE0[((Unkstruct_80126B58 *)a0)->unk2C.val];
-
-    func_80013F3C((s32)&m);
-    RotMatrixZ((s16)a3, &m);
-    m.t[0] = ((Unkstruct_80126B58 *)a0)->unk4.i.hi.s;
-    m.t[1] = ((Unkstruct_80126B58 *)a0)->unk8.i.hi.s;
-    m.t[2] = 0;
-    SetRotMatrix(&m);
-    SetTransMatrix(&m);
-
-    r0_00 = &engData_801EB4C8[0];
-
-    gte_ldv0(a1);
-    gte_rtv0tr();
-    gte_stsv(r0_00);
-
-    gte_ldv0(a2);
-    gte_rtv0tr();
-    gte_stsv(r0_00 + 1);
-
-    a1->unk0.v1.unk0 = a1->unk0.v1.unk0 - 2;
-    gte_ldv0(a1);
-    gte_rtv0tr();
-    r0 = r0_00 + 2;
-    gte_stsv(r0);
-
-    a2->unk0.v1.unk0 = a2->unk0.v1.unk0 - 2;
-    gte_ldv0(a2);
-    gte_rtv0tr();
-    pSVar6 = r0_00 + 3;
-    gte_stsv(pSVar6);
-
-    r0_00->unk0.v1.unk4 = CAST_SIGN(u16, a0, 0xE);
-    func_80017714(r0_00);
-
-    a1->unk0.v1.unk0 = a1->unk0.v1.unk0 + 4;
-    gte_ldv0(a1);
-    gte_rtv0tr();
-    gte_stsv(r0);
-
-    a2->unk0.v1.unk0 = a2->unk0.v1.unk0 + 4;
-    gte_ldv0(a2);
-    gte_rtv0tr();
-    gte_stsv(pSVar6);
-
-    r0_00->unk0.v1.unk4 = CAST_SIGN(u16, a0, 0xE);
-    func_80017714(r0_00);
-}
+#define SHARED_FN func_8017D318
+#include "../shared/ov/beam_draw_2_halves.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017D5F8
@@ -945,197 +489,36 @@ void func_8017D318(int a0, SVECTOR_8017C290 *a1, SVECTOR_8017C290 *a2, s32 a3)
 
 
 
-/* func_8017D678 -- ov_SC03_014, TU ov_SC03_014_jr_8017AE2C.c
- *
- * §160g sibling-first: destination TU itself has the exact template two functions earlier,
- * func_8017CE90 (same TU, same family, allocate-then-attach-a-fixed-color-quad shape):
- *   - guess_AllocSpriteObject loose `void(void)` file-scope decl (TU line 130/3614/3910), fought via a
- *     zero-arg cast-at-callsite `((void *(*)(void))guess_AllocSpriteObject)()` (§161c).
- *   - func_8001CD04(void*,void*) shared-engine helper (src/800.c, INCLUDE_ASM) that stores its
- *     2nd arg into (a0+0x20) -- confirms s1=result-object, s0=&engData_801EB488 retained address.
- *   - `*(s1+4) |= 0x50000000` computed and stored in the delay slot of the FOLLOWING
- *     guess_BuildCircle12Points jal (same instruction-order idiom as func_8017CE90's identical line).
- *   - guess_FreeSmallObject(void) called on the alloc-failure path with the object pointer cast in
- *     (`((void (*)(void *))guess_FreeSmallObject)(a0)`), same as func_8017CE90's else-branch.
- * guess_SetWaitTimer_2(s32*,s32) is already declared+called directly (no cast) at TU line 3801
- * (`guess_SetWaitTimer_2((s32 *)a0, 0x20);`) -- reused verbatim here with a different 2nd arg.
- * The color-quad global block engData_801EB488.. is fixed by this TU's OWN later sibling
- * func_8017D900 (a few lines below in the same file), whose header comment explicitly notes:
- * "In-TU sibling func_8017D678 shows engData_801EB489/engData_801EB48A are SEPARATE u8 globals (each gets
- * its own lui/%lo sb)" -- i.e. func_8017D900 was written FROM this function's own asm. That
- * comment also fixes engData_801EB48C as a plain u8 (its Quad_801EA880 4-byte-struct framing only
- * matters for func_8017D900's block-copy; here each of engData_801EB48C/885/886 gets an independent
- * byte store, so plain scalar externs are correct and sufficient).
- *
- * Source statement order mirrors instruction order 1:1 (straight-line alloc/init, no branches
- * inside the success path); the `a0 = s2` register move for the guess_SetWaitTimer_2 call argument is
- * expected to be scheduler-hoisted early by gcc/sched2 exactly as seen in every other sibling in
- * this TU -- no special C construct needed for that.
- */
+#define SHARED_FN func_8017D678
+#include "../shared/ov/alloc_circle_size_0x100.h"
+#undef SHARED_FN
 
-void func_8017D678(void *a0)
-{
-
-    void *s1;
-    void *s0;
-    s32 pad[10];
-
-    s1 = ((void *(*)(void))guess_AllocSpriteObject)();
-    CAST_SIGN(void *, (u8 *)a0, 0x20) = s1;
-
-    if (s1 != NULL) {
-        s0 = &engData_801EB488;
-        func_8001CD04(s1, s0);
-
-        CAST_WIDTH(s32, (u8 *)s1, 4) |= 0x50000000;
-        guess_BuildCircle12Points(s0, 0x100);
-
-        ((Unkstruct_800B5BD8 *)s1)->head.unk18.w.unk1A.u = 0;
-        ((Unkstruct_800B5BD8 *)s1)->head.unk18.w.unk18.u = 0;
-        ((Unkstruct_80126B58 *)a0)->unk10.val = 0x80;
-        ((Unkstruct_800B5BD8 *)s1)->head.unk2C.u = 0x10;
-
-        *(u8 *)s0 = 0xFF;
-        engData_801EB489 = 0xFF;
-        engData_801EB48A = 0xFF;
-        engData_801EB48C = 0;
-        engData_801EB48D = 0;
-        engData_801EB48E = 0;
-
-        guess_SetWaitTimer_2((s32 *)a0, 0xC0);
-        ((Unkstruct_80126B58 *)a0)->unk2.u = ((Unkstruct_80126B58 *)a0)->unk2.u + 1;
-    } else {
-        ((void (*)(void *))guess_FreeSmallObject)(a0);
-    }
-}
-
-void func_8017D75C(s32 param) {
-    s32 a0;
-    s32 v0;
-    s32 v1;
-    s32 *s1;
-
-    a0 = ((Unkstruct_80126B58 *)param)->unk1C & 0x3F;
-    s1 = (s32 *)(((Unkstruct_80126B58 *)param)->unk20.m);
-    v0 = rsin(a0 << 6);
-
-    v1 = ((Unkstruct_80126B58 *)param)->unk10.val;
-    if (v0 < 0) {
-        v0 += 0x7F;
-    }
-    v0 = v0 >> 7;
-    v1 = v1 + v0;
-    v0 = v1;
-
-    *(s16 *)((u8 *)s1 + 0x1A) = v0;
-    *(s16 *)((u8 *)s1 + 0x18) = v0;
-
-    v0 = guess_TickWaitTimer_2(param);
-    if (v0 != 0) {
-        ((void (*)(s32, s32))guess_SetWaitTimer_2)(param, 0x40);
-
-        v0 = ((Unkstruct_80126B58 *)param)->unk2C.val;
-        v0 = engData_80194C44[v0 << 1];
-        guess_PlaySoundUnlessSkipped(v0);
-
-        v0 = ((Unkstruct_80126B58 *)param)->unk2.u;
-        ((Unkstruct_80126B58 *)param)->unk2.u = v0 + 1;
-    }
-}
+#define SHARED_FN func_8017D75C
+#include "../shared/ov/sprite_pulse_then_sound.h"
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017D804
 #include "../shared/ov/cls_ef7c957e5e38.h"
 #undef SHARED_FN
 
-void func_8017D890(arg0, a1)
-void *arg0;
-void *a1;
-{
-    s16 var;
-
-    a1 = ((Unkstruct_8011D030 *)arg0)->unk20.s;
-    var = ((Unkstruct_800B5BD8 *)a1)->head.unk18.w.unk1A.u + 0x200;
-    ((Unkstruct_800B5BD8 *)a1)->head.unk18.w.unk1A.u = var;
-    ((Unkstruct_800B5BD8 *)a1)->head.unk18.w.unk18.u = var;
-    if (var >= 0x1001) {
-        engData_801EB48C = 0xFF;
-        engData_801EB48D = 0xFF;
-        engData_801EB48E = 0xFF;
-        CAST_ALIAS(u16, (s32)a1, 0x1A) = 0x1000;
-        ((Unkstruct_800B5BD8 *)a1)->head.unk18.w.unk18.u = 0x1000;
-        ((Unkstruct_8011D030 *)arg0)->unk2.u = ((Unkstruct_8011D030 *)arg0)->unk2.u + 1;
-    }
-}
+#define SHARED_FN func_8017D890
+#include "../shared/ov/sprite_grow_0x200_to_0x1000.h"
+#undef SHARED_FN
 
 
-
-/* func_8017D900 — fade the 4-byte colour quad at engData_801EB488 one step toward 0
- * (func_80012F74 = "step a value toward a target"), splat the byte over the
- * three sibling bytes, mirror the whole quad into the three following quads,
- * then tear the entity down once the byte reaches 0.
- *
- * §71 sibling-first: DEFINE_func_801685EC() (engine_core.h L8520) is the same
- * `if (<call result> == 0) ((void (*)(s32))guess_FreeSmallObject)(arg0);` teardown tail.
- * In-TU sibling func_8017D678 shows engData_801EB489/engData_801EB48A are SEPARATE u8
- * globals (each gets its own lui/%lo sb) while engData_801EB488's address lives in a
- * callee-saved register.
- *
- * @class: schedule (LENGTH-DRIFT/-1)
- * @unstuck(P36): none — MATCH 50/50 (match_one AND rtu_match), iteration 2.
- * THE CRACK (one edit): the TRAILING reload `if (*p == 0)` was being hoisted by
- * sched2 up past the third block move, where the swl/swr pair covered its load
- * delay — costing exactly the one `nop` the target keeps (49 vs 50 ins,
- * LENGTH-DRIFT/-1). A second zero-byte `__asm__("")` fence between the last
- * struct assignment and the `if` pins the lbu after the copies and the load-delay
- * nop reappears. Lesson: an inline block move (swl/swr) is a fat delay-slot
- * SPONGE — any following narrow load will be sucked up into it unless fenced.
- * The first fence (after the chained byte stores) is what keeps the block moves
- * from being interleaved with them.
- * Other levers already in this draft, all load-bearing:
- *  - `u8 *p = &engData_801EB488;` (§20) — one address register ($s0, callee-saved
- *    across the jal) serves the lbu, the sb and all three block-move sources.
- *  - chained assignment `engData_801EB489 = engData_801EB48A = *p = f(...)` gives the
- *    target's store order 880, 882, 881 (right-to-left after the *p store).
- *  - the 4×u8 struct (align 1) is what makes the assignment expand to inline
- *    lwl/lwr + swl/swr instead of a `jal memcpy` (cf. §38).
- */
 
  /* align 1 => movstrsi expands to lwl/lwr + swl/swr */
 
-void func_8017D900(s32 arg0) {
-
-    u8 *p = &engData_801EB488;
-
-    engData_801EB489 = engData_801EB48A = *p = func_80012F74(*p, 0, 10, 1);
-    do { *(CVECTOR *)&engData_801EB48C = *(CVECTOR *)p; } while (0);
-    do { *(CVECTOR *)&engData_801EB490 = *(CVECTOR *)p; } while (0);
-    *(CVECTOR *)&engData_801EB494 = *(CVECTOR *)p;
-    if (*p == 0) {
-        ((void (*)(s32))guess_FreeSmallObject)(arg0);
-    }
-}
+#define SHARED_FN func_8017D900
+#include "../shared/ov/fade_circle_colors.h"
+#undef SHARED_FN
 
 extern void func_80147364(u16, s32);
 
-void func_8017D9C8(s32 a0) {
-
-    u8 *p = (u8 *)&guess_g_SmallObjectPool;
-
-    if ((u32)p < (u32)((u8 *)&guess_g_SmallObjectPool + 0xA50)) {
-        do {
-            if (((Unkstruct_8011D030 *)p)->unk0 == 0x2B) {
-                ((void (*)(s32))guess_FreeSmallObject)((s32)p);
-            }
-            if (((Unkstruct_8011D030 *)p)->unk0 == 0x2C) {
-                ((Unkstruct_8011D030 *)p)->unk2.u = ((Unkstruct_8011D030 *)p)->unk2.u + 1;
-            }
-            p += 0x58;
-        } while ((u32)p < (u32)((u8 *)&guess_g_SmallObjectPool + 0xA50));
-    }
-
-    func_80147364(4, engData_80194C08[a0][0]);
-}
+#define SHARED_FN func_8017D9C8
+#include "../shared/ov/free_objects_2B_step_2C.h"
+#undef SHARED_FN
 
 extern s16 D_80126B3A;
 extern s16 D_8011F9C8;

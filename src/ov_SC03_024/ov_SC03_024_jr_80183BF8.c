@@ -534,74 +534,14 @@ void func_80184B00(s32 arg0) {
 
 
 
-/* func_80184B80 — ov_SC02_027_jr_8017AE2C (76 ins)
- * Decls copied VERBATIM from the TU:
- *   src/ov_SC02_027/ov_SC02_027_jr_8017AE2C.c:168  ApplyMatrixSV
- *   src/ov_SC02_027/ov_SC02_027_jr_8017AE2C.c:1698 RotMatrixYXZ
- * engData_801EB1B0..engData_801EB1D8 are NOT declared anywhere in the TU (grepped whole file).
- */
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
-void func_80184B80(s32 param_1, s32 param_2)
-{
-
-    extern s32 engData_801EB1B0;
-    /* 8-byte short-only vector (SVECTOR); 32-byte MATRIX_L48 (t[] at +0x14) */
-
-    SV4_L_80184B80 vec;                              /* sp+0x10 */
-    MTX_L_80184B80 mtx;                              /* sp+0x18 */
-    s32 obj = ((Unkstruct_801202A0 *)param_1)->unkCC.val;
-    s32 prim = ((Unkstruct_801202A0 *)param_1)->unk20.val;
-    s32 mode;
-    s32 val;
-    s32 hi;
-    s32 code;
-    s32 t;
-
-    if ((s16)param_2 != 0) {
-        mode = 0x40000000;
-        val = 0x1000;
-    } else {
-        mode = 0x50000000;
-        val = 0x1333;
-    }
-    code = ((RenderHead *)prim)->unk4.s & 0xCFFFFFFF;
-    hi = 0x40000000;
-    ((RenderHead *)prim)->unk4.s = code | (mode | hi);
-
-    if (((Unkstruct_800B5BD8 *)*(s32 *)(param_1 + 0xCC))->head.unk0.u != 0) {
-        ((Unkstruct_800B5BD8 *)obj)->head.unk18.w.unk1A.s = val;
-        ((Unkstruct_800B5BD8 *)obj)->head.unk18.w.unk18.s = val;
-    }
-
-    t = (u16)((Unkstruct_801202A0 *)param_1)->unkFC.h + 0x80;
-    ((Unkstruct_801202A0 *)param_1)->unkFC.h = t;
-    vec.vx = t;
-    t = (u16)((Unkstruct_801202A0 *)param_1)->unkFE.h + 0x100;
-    ((Unkstruct_801202A0 *)param_1)->unkFE.h = t;
-    vec.vy = t;
-    vec.vz = 0;
-    RotMatrixYXZ(&vec, &mtx);
-
-    vec.vy = 0;
-    vec.vx = 0;
-    vec.vz = 0x100;
-    ApplyMatrixSV(&mtx, &vec, &vec);
-
-    engData_801EB1D0 = vec.vx;
-    engData_801EB1C0 = vec.vx;
-    engData_801EB1B0 = vec.vx;
-    engData_801EB1D4 = vec.vy;
-    engData_801EB1C4 = vec.vy;
-    engData_801EB1B4 = vec.vy;
-    engData_801EB1D8 = vec.vz;
-    engData_801EB1C8 = vec.vz;
-    engData_801EB1B8 = vec.vz;
-}
+#define SHARED_FN func_80184B80
+#include "../shared/ov/model_glow_and_light_dirs.h"
+#undef SHARED_FN
 
 extern void func_800D23D0(void *a0);
 
-extern u8 engData_801EB1B0[];
 extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
 
 void func_80184CB0(s32 a0) {

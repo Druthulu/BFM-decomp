@@ -29,25 +29,6 @@ extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
-/* func_8017BEBC — ov_SC01_000_after — TMD-style model renderer (952 ins, jr-function).
- * Outer loop: per-part bbox -> RTPT/RTPS projection -> g.otz + screen cull.
- * Inner loop: per-prim RTPT -> g.flag/nclip/g.opz cull -> switch(code&7):
- *   4,5=POLY_F3 / 6,7=POLY_FT3 / 0,1=POLY_F4 / 2,3=POLY_FT4 -> OT insert.
- * GTE ops are verbatim PsyQ inline_c.h macro bodies (rtps/rtpt/nclip spelled via
- * the project gas macros from include/gte_macros.inc, pulled in by common.h).*
- * CLOSED 2026-07-13 (Phase 26 session 8, Fable5 Max): match_one MATCH 952/952, PIN-FREE.
- * The close=2 residual (two transposed preheader addius) was a global.c allocno-priority TIE:
- *   pseudo 228 = &g.sz1 (sp+0xD0): refs 13, live_length 783 -> pri int(3*13*10000/783) = 498
- *   pseudo 230 = &g.sz2 (sp+0xD4): refs 13, live_length 782 -> pri int(3*13*10000/782) = 498
- * Tie -> creation-order tie-break -> sz1 allocated first (t8) = swapped. The shipped workaround
- * permuted the stsz3 operand list (creation sz0,sz2,sz1) which fixed allocation but transposed
- * the preheader emission (close=2). TRUE FIX: natural operand order restored (emission correct)
- * + ONE zero-byte `__asm__ volatile ("")` inside the common live range (between two existing GTE
- * volatile asms, so no new cse/sched barrier) -> L 784/783 -> pri 497 vs 498 -> the tie SPLITS
- * toward the shorter-lived allocno (sz2) -> sz2 first -> t8. All 10 grants cascade. The slider
- * emits nothing (#APP/#NO_APP only); the tie can ONLY split toward the target's allocation
- * because the later-defined pseudo always has the shorter range. Cookbook §47.
- */
 
 
 
@@ -63,285 +44,15 @@ extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_Dou
 
 
 
+#define SHARED_FN func_8017BEBC
+#include "../shared/ov/model_parts_draw.h"
+#undef SHARED_FN
 
-#include "../shared/ov/func_8017BEBC__t67f11bf2.h"
 
 
-
-void func_8017CD9C(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
-{
-
-    extern u8 *D_800A5E60;
-
-    DVECTOR2 tmpxy[4];
-    SVECTOR2 box[8];
-    SVECTOR2 sxy[8];
-    SVECTOR2 vv[4];
-    MATRIX2 mtx;
-    struct { long otz, flag, opz, sz0, sz1, sz2, sz3; } g;
-
-    s32 lim;
-    s32 dy;
-    u32 ot;
-    s32 nparts;
-    Part *part;
-    s32 j;
-    u32 nprim;
-    u32 i;
-    Blk12 *prim;
-    u8 *pkt;
-    u8 *vtx;
-    u8 *vd;
-    u32 w;
-    s32 code;
-    s32 ang, half;
-    u32 wx, wy, wz, wv;
-    u8 *va, *vb, *vc;
-    s32 xa32, xb32, t32;
-    s32 xmn1, xmx1, xmn2, xmx2;
-    s32 mnc, mxc;
-    s16 my, mny, mx, mn;
-
-    if (((Unkstruct_8017FA5C *)arg0)->unk0 != 0) return;
-
-    lim = func_800491EC() + ((Unkstruct_8017FA5C *)arg0)->unk64;
-    func_800547D8(arg0 + 0x10, &mtx);
-    func_80052E38(&mtx);
-
-    pkt = D_800A5E60;
-    part = (Part *)(arg1 + 0x14);
-    nparts = CAST_WIDTH(s32, arg1, 8);
-    vtx = CAST_WIDTH(u8 *, arg1, 0x10);
-    ot = (u32)&D_800A6610[(aD800B9A02) << 14];
-    ang = arg2;
-    half = ang / 2;
-    dy = arg3;
-
-    for (j = 0; j < nparts; j++, part++) {
-        wx = part->xx;
-        mn = wx;
-        mx = wx >> 16;
-        wz = part->zz;
-        wv = wz >> 16;
-        wy = part->yy;
-        mny = wy + dy;
-        __asm__ ("" : "=r"(wz) : "0"(wz));   /* zero-byte re-tie #2 — see (2) in the header */  // !FAKE: launder — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-priority
-        my = (wy >> 16) + dy;
-        box[0].vz = wz;
-        box[1].vz = wz;
-        box[2].vz = wv;
-        box[3].vz = wv;
-        box[0].vx = mn; box[0].vy = mny;
-        box[1].vx = mx; box[1].vy = mny;
-        box[2].vx = mn; box[2].vy = mny;
-        box[3].vx = mx; box[3].vy = mny;
-
-        gte_ldv3c(&box[0]);
-        gte_rtpt();
-        gte_stsxy3(&sxy[0], &sxy[1], &sxy[2]);
-        gte_ldv0(&box[3]);
-        gte_rtps();
-        __asm__ ("" : "=r"(wz) : "0"(wz));   /* zero-byte re-tie #1 — see (2) in the header */  // !FAKE: launder — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-priority
-        box[4].vx = mn; box[4].vy = my; box[4].vz = wz;
-        box[5].vx = mx; box[5].vy = my; box[5].vz = wz;
-        box[6].vx = mn; box[6].vy = my; box[6].vz = wv;
-        box[7].vx = mx; box[7].vy = my; box[7].vz = wv;
-        gte_stsxy(&sxy[3]);
-        gte_ldv3c(&box[4]);
-        gte_rtpt();
-        gte_stsxy3(&sxy[4], &sxy[5], &sxy[6]);
-        gte_ldv0(&box[7]);
-        gte_rtps();
-        gte_stsxy(&sxy[7]);
-        gte_stszotz(&g.otz);
-
-        if (lim >= g.otz) {
-            __asm__ volatile ("");   /* Deliberately in THIS block, not the loop head. */  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-priority
-            xa32 = sxy[0].vx;
-            xb32 = sxy[1].vx;
-            if (xb32 < xa32) { xmx1 = xa32; xmn1 = xb32; } else { xmn1 = xa32; xmx1 = xb32; }
-            t32 = sxy[2].vx;
-            if (xmx1 < t32) xmx1 = t32; else if (t32 < xmn1) xmn1 = t32;
-            t32 = sxy[3].vx;
-            if (xmx1 < t32) xmx1 = t32; else if (t32 < xmn1) xmn1 = t32;
-            xa32 = sxy[4].vx;
-            xb32 = sxy[5].vx;
-            if (xb32 < xa32) { xmx2 = xa32; xmn2 = xb32; } else { xmn2 = xa32; xmx2 = xb32; }
-            t32 = sxy[6].vx;
-            if (xmx2 < t32) xmx2 = t32; else if (t32 < xmn2) xmn2 = t32;
-            t32 = sxy[7].vx;
-            if (xmx2 < t32) xmx2 = t32; else if (t32 < xmn2) xmn2 = t32;
-            mnc = xmn1;
-            if (xmn2 < xmn1) mnc = xmn2;
-            mxc = xmx1;
-            if (mxc < xmx2) mxc = xmx2;
-            if ((s16)mxc >= -0xA0 && (s16)mnc < 0xA1) {
-                xa32 = sxy[0].vy;
-                xb32 = sxy[1].vy;
-                if (xb32 < xa32) { xmx1 = xa32; xmn1 = xb32; } else { xmn1 = xa32; xmx1 = xb32; }
-                t32 = sxy[2].vy;
-                if (xmx1 < t32) xmx1 = t32; else if (t32 < xmn1) xmn1 = t32;
-                t32 = sxy[3].vy;
-                if (xmx1 < t32) xmx1 = t32; else if (t32 < xmn1) xmn1 = t32;
-                xa32 = sxy[4].vy;
-                xb32 = sxy[5].vy;
-                if (xb32 < xa32) { xmx2 = xa32; xmn2 = xb32; } else { xmn2 = xa32; xmx2 = xb32; }
-                t32 = sxy[6].vy;
-                if (xmx2 < t32) xmx2 = t32; else if (t32 < xmn2) xmn2 = t32;
-                t32 = sxy[7].vy;
-                if (xmx2 < t32) xmx2 = t32; else if (t32 < xmn2) xmn2 = t32;
-                mnc = xmn1;
-                if (xmn2 < xmn1) mnc = xmn2;
-                mxc = xmx1;
-                if (mxc < xmx2) mxc = xmx2;
-                if ((s16)mxc >= -0x6E && (s16)mnc < 0x6F) {
-                    prim = (Blk12 *)part->unk10.v0.prim;
-                    nprim = part->nprim;
-                    for (i = 0; i < nprim; i++, prim++) {
-                        w = prim->b;
-                        va = vtx + (w & 0xFFFF);
-                        vb = vtx + (w >> 16);
-                        w = prim->c;
-                        vc = vtx + (w & 0xFFFF);
-                        vv[0] = *(SVECTOR2 *)va;
-                        vv[1] = *(SVECTOR2 *)vb;
-                        vv[2] = *(SVECTOR2 *)vc;
-                        w = w >> 16;
-                        vv[0].vy += engData_80187B44[(vv[0].vz + ang) & 0x1FF] + engData_80187B44[(vv[0].vx + half) & 0x1FF];
-                        vv[1].vy += engData_80187B44[(vv[1].vz + ang) & 0x1FF] + engData_80187B44[(vv[1].vx + half) & 0x1FF];
-                        vv[2].vy += engData_80187B44[(vv[2].vz + ang) & 0x1FF] + engData_80187B44[(vv[2].vx + half) & 0x1FF];
-                        gte_ldv3c(&vv[0]);
-                        gte_rtpt();
-                        gte_stflg(&g.flag);
-                        if (!(g.flag & 0x7F85E000)) {
-                            gte_nclip();
-                            code = w & 7;
-                            vd = vtx + (w & 0xFFF8);
-                            gte_stopz(&g.opz);
-                            if (g.opz > 0) {
-                                switch (code) {
-                                case 6:
-                                case 7:
-                                    gte_stsxy3_ft3(pkt);
-                                    gte_stsz3(&g.sz0, &g.sz1, &g.sz2);
-                                    if (((PolyFT3 *)pkt)->unk8.v0.x0 > ((PolyFT3 *)pkt)->unk10.v0.x1) {
-                                        mx = ((PolyFT3 *)pkt)->unk8.v0.x0;
-                                        mn = ((PolyFT3 *)pkt)->unk10.v0.x1;
-                                    } else {
-                                        mn = ((PolyFT3 *)pkt)->unk8.v0.x0;
-                                        mx = ((PolyFT3 *)pkt)->unk10.v0.x1;
-                                    }
-                                    if (((PolyFT3 *)pkt)->unk18.v0.x2 > mx) mx = ((PolyFT3 *)pkt)->unk18.v0.x2;
-                                    else if (((PolyFT3 *)pkt)->unk18.v0.x2 < mn) mn = ((PolyFT3 *)pkt)->unk18.v0.x2;
-                                    if (mx >= -0xA0 && mn < 0xA1) {
-                                        if (((PolyFT3 *)pkt)->unk8.v0.y0 > ((PolyFT3 *)pkt)->unk10.v0.y1) {
-                                            my = ((PolyFT3 *)pkt)->unk8.v0.y0;
-                                            mny = ((PolyFT3 *)pkt)->unk10.v0.y1;
-                                        } else {
-                                            mny = ((PolyFT3 *)pkt)->unk8.v0.y0;
-                                            my = ((PolyFT3 *)pkt)->unk10.v0.y1;
-                                        }
-                                        if (((PolyFT3 *)pkt)->unk18.v0.y2 > my) my = ((PolyFT3 *)pkt)->unk18.v0.y2;
-                                        else if (((PolyFT3 *)pkt)->unk18.v0.y2 < mny) mny = ((PolyFT3 *)pkt)->unk18.v0.y2;
-                                        if (my >= -0x6E && mny < 0x6F) {
-                                            s32 za;
-                                            u32 *otp;
-                                            u32 *tp;
-                                            if (g.sz0 > g.sz1) {
-                                                za = g.sz0;
-                                                if (za < g.sz2) za = g.sz2;
-                                            } else {
-                                                za = g.sz1;
-                                                if (za < g.sz2) za = g.sz2;
-                                            }
-                                            g.opz = za;
-                                            if (code == 7) g.opz = za + 0x200;
-                                            tp = (u32 *)prim->unk0.v0.a;
-                                            ((PolyFT3 *)pkt)->unk4.v0.rgbc = tp[0] | 0x2000000;
-                                            ((PolyFT3 *)pkt)->unkC.v0.uvc0 = tp[1];
-                                            ((PolyFT3 *)pkt)->unk14.v0.uvp1 = tp[2];
-                                            ((PolyFT3 *)pkt)->unk1C.v0.uv2 = tp[3];
-                                            otp = (u32 *)(((g.opz >> 2) << 2) + ot);
-                                            *(u32 *)pkt = (*otp & 0xFFFFFF) | 0x7000000;
-                                            *otp = (*otp & 0xFF000000) | ((u32)pkt & 0xFFFFFF);
-                                            pkt += 0x28;
-                                        }
-                                    }
-                                    break;
-                                case 2:
-                                case 3:
-                                    gte_stsxy3c(&tmpxy[0]);
-                                    vv[3] = *(SVECTOR2 *)vd;
-                                    vv[3].vy += engData_80187B44[(vv[3].vz + ang) & 0x1FF] + engData_80187B44[(vv[3].vx + half) & 0x1FF];
-                                    gte_ldv0(&vv[3]);
-                                    gte_rtps();
-                                    if (tmpxy[0].vx > tmpxy[1].vx) {
-                                        mx = tmpxy[0].vx;
-                                        mn = tmpxy[1].vx;
-                                    } else {
-                                        mn = tmpxy[0].vx;
-                                        mx = tmpxy[1].vx;
-                                    }
-                                    if (tmpxy[2].vx > mx) mx = tmpxy[2].vx;
-                                    else if (tmpxy[2].vx < mn) mn = tmpxy[2].vx;
-                                    if (tmpxy[0].vy > tmpxy[1].vy) {
-                                        my = tmpxy[0].vy;
-                                        mny = tmpxy[1].vy;
-                                    } else {
-                                        mny = tmpxy[0].vy;
-                                        my = tmpxy[1].vy;
-                                    }
-                                    if (tmpxy[2].vy > my) my = tmpxy[2].vy;
-                                    else if (tmpxy[2].vy < mny) mny = tmpxy[2].vy;
-                                    gte_stflg(&g.flag);
-                                    if (!(g.flag & 0x7F85E000)) {
-                                        gte_stsz4(&g.sz0, &g.sz1, &g.sz2, &g.sz3);
-                                        gte_stsxy((long *)&((POLY_FT4 *)pkt)->x3);
-                                        if (((POLY_FT4 *)pkt)->x3 < mn) mn = ((POLY_FT4 *)pkt)->x3;
-                                        else if (mx < ((POLY_FT4 *)pkt)->x3) mx = ((POLY_FT4 *)pkt)->x3;
-                                        if (mx >= -0xA0 && mn < 0xA1) {
-                                            if (((POLY_FT4 *)pkt)->y3 < mny) mny = ((POLY_FT4 *)pkt)->y3;
-                                            else if (my < ((POLY_FT4 *)pkt)->y3) my = ((POLY_FT4 *)pkt)->y3;
-                                            if (my >= -0x6E && mny < 0x6F) {
-                                                s32 za, zb;
-                                                u32 *otp;
-                                                u32 *tp;
-                                                u32 uvw;
-                                                zb = g.sz2;
-                                                if (zb < g.sz3) zb = g.sz3;
-                                                za = g.sz0;
-                                                if (za < g.sz1) za = g.sz1;
-                                                if (za < zb) za = zb;
-                                                g.opz = za;
-                                                if (code == 3) g.opz = za + 0x200;
-                                                *(u32 *)&((POLY_FT4 *)pkt)->x0 = *(u32 *)&tmpxy[0];
-                                                *(u32 *)&((POLY_FT4 *)pkt)->x1 = *(u32 *)&tmpxy[1];
-                                                *(u32 *)&((POLY_FT4 *)pkt)->x2 = *(u32 *)&tmpxy[2];
-                                                tp = (u32 *)prim->unk0.v0.a;
-                                                LOWU(((POLY_FT4 *)pkt)->r0) = tp[0] | 0x2000000;
-                                                LOWU(((POLY_FT4 *)pkt)->u0) = tp[1];
-                                                LOWU(((POLY_FT4 *)pkt)->u1) = tp[2];
-                                                uvw = tp[3];
-                                                LOHU(((POLY_FT4 *)pkt)->u2) = uvw;
-                                                LOHU(((POLY_FT4 *)pkt)->u3) = uvw >> 16;
-                                                otp = (u32 *)(((g.opz >> 2) << 2) + ot);
-                                                *(u32 *)pkt = (*otp & 0xFFFFFF) | 0x9000000;
-                                                *otp = (*otp & 0xFF000000) | ((u32)pkt & 0xFFFFFF);
-                                                pkt += 0x28;
-                                            }
-                                        }
-                                    }
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-    D_800A5E60 = pkt;
-}
+#define SHARED_FN func_8017CD9C
+#include "../shared/ov/model_parts_draw_waves.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017DA00
 #define SHARED_SLOT D_80186364
@@ -355,58 +66,9 @@ void func_8017CD9C(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_800D23D0(void *a0);
 
-void func_8017DA3C(s32 param_1) {
-
-    s32 obj = *(s32 *)(param_1 + 0x34);
-    SVECTOR w[2]; /* T21.c16: [0] in, [1] out (was Work8017) */
-    s32 dead[8]; /* T21.c16: reserved frame tail, unaccessed */
-    short i;
-    Unkstruct_8011D030 *e;
-    s32 node;
-
-    guess_SpawnSmallObject(0x11, (void *)param_1, *(s16 *)(param_1 + 6),
-                  (s16)(*(u16 *)(param_1 + 0xA) - 0x10),
-                  *(s16 *)(param_1 + 0xE), 0, 0);
-
-    w[0].vx = *(u16 *)(param_1 + 6);
-    w[0].vy = *(u16 *)(param_1 + 0xA);
-    w[0].vz = *(u16 *)(param_1 + 0xE);
-    func_800D20C0(&w[0].vx, &w[1].vx, 10);
-    *(s16 *)(param_1 + 6) = w[0].vx;
-    *(s16 *)(param_1 + 0xE) = w[0].vz;
-    w[1].vy = 0;
-    func_800D23D0(&w[1].vx);
-
-    i = 0;
-    do {
-        e = guess_SpawnSmallObject(0x12, (void *)param_1, *(s16 *)(obj + 6),
-                          *(s16 *)(obj + 0xA), *(s16 *)(obj + 0xE), i, 0);
-        if (e != 0) {
-            e->unk10.i.hi.s = w[1].vx;
-            e->unk14.i.hi.s = w[1].vy;
-            e->unk18.i.hi.s = 0;
-        }
-        i = i + 1;
-    } while (i < 3);
-
-    node = func_800D222C(param_1, &engData_8018A508, 0xFD);
-    if (node != 0) {
-        *(s32 *)(param_1 + 0x20) = node;
-        CAST_WIDTH(u32, node, 4) = CAST_WIDTH(u32, node, 4) | 0x5D000100;
-        ((void (*)(void *))func_8001CF30)((void *)node);
-        ((Unkstruct_800B5BD8 *)node)->head.unk18.w.unk18.u = 0x4000;
-        ((Unkstruct_800B5BD8 *)node)->head.unk18.w.unk1A.u = 0x200;
-        *(s16 *)(param_1 + 0x16) = 0x200;
-        *(s16 *)(param_1 + 0x14) = 0x1000;
-        ((Unkstruct_800B5BD8 *)node)->head.unk28.w.unk28.s = 0x240;
-        ((Unkstruct_800B5BD8 *)node)->head.unk28.w.unk2A.u = 0x180;
-        ((Unkstruct_800B5BD8 *)node)->head.unk10.w.unk10.u = w[1].vx;
-        ((Unkstruct_800B5BD8 *)node)->head.unk10.w.unk12.u = w[1].vy;
-        *(s16 *)(param_1 + 2) = *(s16 *)(param_1 + 2) + 1;
-    } else {
-        ((void (*)(s32))guess_FreeSmallObject)(param_1);
-    }
-}
+#define SHARED_FN func_8017DA3C
+#include "../shared/ov/burst_at_camera_side.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017DC00.h"
 
@@ -418,29 +80,9 @@ void func_8017DA3C(s32 param_1) {
 
 
 
-// @class: plumbing
-// @unstuck(P36): none — MATCH (41 ins, relocation-masked); frame needed a 0x30 address-taken local
-
-void func_8017DCD0(s32 a0) {
-    s32 r;
-    s32 buf[12];
-
-    (void)&buf;
-    r = func_800D222C(a0, &engData_8018A514, 0x18);
-    if (r != 0) {
-        *(s32 *)(a0 + 0x20) = r;
-        CAST_WIDTH(u32, r, 4) = CAST_WIDTH(u32, r, 4) | 0x5C000140;
-        func_8001CF30((void *)r);
-        ((Unkstruct_800B5BD8 *)r)->head.unk10.w.unk10.u = 0x400;
-        ((Unkstruct_800B5BD8 *)r)->head.unk18.w.unk18.u = 0x3000;
-        ((Unkstruct_800B5BD8 *)r)->head.unk18.w.unk1A.u = 0x3000;
-        ((Unkstruct_800B5BD8 *)r)->head.unk28.w.unk28.s = 0x248;
-        ((Unkstruct_800B5BD8 *)r)->head.unk28.w.unk2A.u = 0x180;
-        *(s16 *)(a0 + 2) = *(s16 *)(a0 + 2) + 1;
-    } else {
-        ((void (*)(s32))guess_FreeSmallObject)(a0);
-    }
-}
+#define SHARED_FN func_8017DCD0
+#include "../shared/ov/alloc_sprite_size_0x3000.h"
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017DD74__4e3c1f6c.h"
 

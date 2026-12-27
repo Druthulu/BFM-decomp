@@ -24,25 +24,6 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
-/* func_8017BEBC — ov_SC01_000_after — TMD-style model renderer (952 ins, jr-function).
- * Outer loop: per-part bbox -> RTPT/RTPS projection -> g.otz + screen cull.
- * Inner loop: per-prim RTPT -> g.flag/nclip/g.opz cull -> switch(code&7):
- *   4,5=POLY_F3 / 6,7=POLY_FT3 / 0,1=POLY_F4 / 2,3=POLY_FT4 -> OT insert.
- * GTE ops are verbatim PsyQ inline_c.h macro bodies (rtps/rtpt/nclip spelled via
- * the project gas macros from include/gte_macros.inc, pulled in by common.h).*
- * CLOSED 2026-07-13 (Phase 26 session 8, Fable5 Max): match_one MATCH 952/952, PIN-FREE.
- * The close=2 residual (two transposed preheader addius) was a global.c allocno-priority TIE:
- *   pseudo 228 = &g.sz1 (sp+0xD0): refs 13, live_length 783 -> pri int(3*13*10000/783) = 498
- *   pseudo 230 = &g.sz2 (sp+0xD4): refs 13, live_length 782 -> pri int(3*13*10000/782) = 498
- * Tie -> creation-order tie-break -> sz1 allocated first (t8) = swapped. The shipped workaround
- * permuted the stsz3 operand list (creation sz0,sz2,sz1) which fixed allocation but transposed
- * the preheader emission (close=2). TRUE FIX: natural operand order restored (emission correct)
- * + ONE zero-byte `__asm__ volatile ("")` inside the common live range (between two existing GTE
- * volatile asms, so no new cse/sched barrier) -> L 784/783 -> pri 497 vs 498 -> the tie SPLITS
- * toward the shorter-lived allocno (sz2) -> sz2 first -> t8. All 10 grants cascade. The slider
- * emits nothing (#APP/#NO_APP only); the tie can ONLY split toward the target's allocation
- * because the later-defined pseudo always has the shorter range. Cookbook §47.
- */
 
 
 
@@ -58,8 +39,9 @@ extern void RotTransSV(void *a0, void *a1, void *a2);
 
 
 
-
-#include "../shared/ov/func_8017BEBC__t67f11bf2.h"
+#define SHARED_FN func_8017BEBC
+#include "../shared/ov/model_parts_draw.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017CD9C
 #define SHARED_SLOT D_80182B38
@@ -125,29 +107,9 @@ extern void RotTransSV(void *a0, void *a1, void *a2);
 #undef SHARED_FN
 
 
-void func_8017D01C(void) {
-
-    extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
-    extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
-    extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
-    extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
-    extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
-
-    D_80126954 = 0x190;
-    D_80126950 = 0x190;
-    D_8012695C = 0x3E8;
-    guess_g_MainCameraPitchTarget = 0xE3;
-    guess_g_MainCameraYawTarget = 0;
-    guess_g_MainCameraRollTarget = 0;
-    guess_g_MainCameraRefOffsetTargetX = 0;
-    guess_g_MainCameraRefOffsetTargetY = -0x50;
-    guess_g_MainCameraRefOffsetTargetZ = 0;
-    guess_SetMainCameraHandler((s32)func_8017D0D4, 0);
-    func_8012A094((s32)((u8 *)guess_g_MainCamera));
-    func_8017D0D4((void *)((u8 *)guess_g_MainCamera));
-    func_8012A094((s32)((u8 *)guess_g_MainCamera));
-    engData_801A0C88 = D_801269E8;
-}
+#define SHARED_FN func_8017D01C
+#include "../shared/ov/camera_set_pitch_E3.h"
+#undef SHARED_FN
 
 #define SHARED_FN func_8017D0D4
 #define SHARED_SLOT D_80182B78
@@ -162,88 +124,17 @@ extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern SVECTOR guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 
-void func_8017D110(s32 param_1)
-{
-    SVECTOR sp10;
-    SVECTOR sp18;
-    u8 t;
-    s32 r;
-    s32 sh;
-
-    if (guess_GetPadPressed(&guess_g_PlayerActor) & 3) {
-        t = (*(u8 *)(param_1 + 5) + 1) & 1;
-        *(u8 *)(param_1 + 5) = t;
-        *(s32 *)(param_1 + 0x14) = engData_80182BC4[t];
-    }
-    sp10 = guess_g_CameraFollowPos;
-
-    r = rsin(guess_g_PlayerModelPtr->head.unk10.w.unk12.s);
-    if (r < 0) {
-        r += 0x7F;
-    }
-    sp18.vx = sp10.vx - (r >> 7);
-
-    r = rcos(guess_g_PlayerModelPtr->head.unk10.w.unk12.s);
-    if (r < 0) {
-        r += 0x7F;
-    }
-    sh = r >> 7;
-    sp18.vz = sp10.vz - sh;
-    sp18.vy = sp10.vy;
-
-    *(s16 *)(param_1 + 0xA0) = KR_AS(s32, func_8017D484)(&engData_80182B7C, &sp10.vx, &sp18.vx);
-
-    if (sp10.vy > 0) {
-        sp10.vy = 0;
-    }
-    if (sp10.vz >= -0x7F) {
-        sp10.vz = -0x80;
-    }
-    if (*(s16 *)(param_1 + 0xA0) >= 0xB81) {
-        *(s16 *)(param_1 + 0xA0) = 0xB80;
-    }
-    if (*(s16 *)(param_1 + 0xA0) < 0x480) {
-        *(s16 *)(param_1 + 0xA0) = 0x480;
-    }
-    engData_801A0C88 = func_80012DBC(engData_801A0C88, *(s16 *)(param_1 + 0xA0), 4, 1);
-    func_8017D2B8(param_1, engData_801A0C88, &sp10.vx);
-}
+#define SHARED_FN func_8017D110
+#include "../shared/ov/camera_pad_follow_front.h"
+#undef SHARED_FN
 
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
-void func_8017D2B8(s32 param_1, s32 param_2, s16 *param_3) {
-    s32 m1[8];
-    u16 svec_in[4];
-    u16 svec_out[4];
-    u16 rot[4];
-
-    *(s32 *)(param_1 + 0x8)  = (s16)guess_EaseToward((s32)*(s16 *)(param_1 + 0x8),  (s32)*(s16 *)(param_1 + 0xC),  4);
-    *(s32 *)(param_1 + 0x10) = (s16)guess_EaseToward((s32)*(s16 *)(param_1 + 0x10), (s32)*(s16 *)(param_1 + 0x14), 4);
-    *(s16 *)(param_1 + 0x18) = func_80012ABC((s32)*(s16 *)(param_1 + 0x18), (s32)*(s16 *)(param_1 + 0x20), 4);
-    *(s16 *)(param_1 + 0x1A) = func_80012ABC((s32)*(s16 *)(param_1 + 0x1A), (s32)*(s16 *)(param_1 + 0x22), 4);
-    *(s16 *)(param_1 + 0x1C) = func_80012ABC((s32)*(s16 *)(param_1 + 0x1C), (s32)*(s16 *)(param_1 + 0x24), 4);
-    *(s16 *)(param_1 + 0x28) = guess_EaseToward((s32)*(s16 *)(param_1 + 0x28), (s32)*(s16 *)(param_1 + 0x2E), 0x10);
-    *(s16 *)(param_1 + 0x2A) = guess_EaseToward((s32)*(s16 *)(param_1 + 0x2A), (s32)*(s16 *)(param_1 + 0x30), 0x10);
-    *(s16 *)(param_1 + 0x2C) = guess_EaseToward((s32)*(s16 *)(param_1 + 0x2C), (s32)*(s16 *)(param_1 + 0x32), 0x10);
-
-    *(s32 *)(param_1 + 0x48) = (s32)*(s16 *)(param_1 + 0x28) + (s32)param_3[0];
-    *(s32 *)(param_1 + 0x4C) = (s32)*(s16 *)(param_1 + 0x2A) + (s32)param_3[1];
-    *(s32 *)(param_1 + 0x50) = (s32)*(s16 *)(param_1 + 0x2C) + (s32)param_3[2];
-
-    rot[0] = *(u16 *)(param_1 + 0x18);
-    rot[1] = *(u16 *)(param_1 + 0x1A) + param_2;
-    rot[2] = *(u16 *)(param_1 + 0x1C);
-    func_8017D930(rot, m1);
-
-    svec_in[0] = 0;
-    svec_in[1] = 0;
-    svec_in[2] = *(s32 *)(param_1 + 0x10);
-    ApplyMatrixSV(m1, svec_in, svec_out);
-
-    *(s32 *)(param_1 + 0x3C) = ((s32)(s16)svec_out[0] >> 3) + *(s16 *)(param_1 + 0x28) + param_3[0];
-    *(s32 *)(param_1 + 0x40) = ((s32)(s16)svec_out[1] >> 3) + *(s16 *)(param_1 + 0x2A) + param_3[1];
-    *(s32 *)(param_1 + 0x44) = ((s32)(s16)svec_out[2] >> 3) + *(s16 *)(param_1 + 0x2C) + param_3[2];
-}
+#define SHARED_FN func_8017D2B8
+#define SHARED_SLOT func_8017D930
+#include "../shared/ov/camera_ease_and_place.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "common.h"

@@ -199,7 +199,11 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-#include "../shared/ov/func_8017BEF8__5c7e6c6f.h"
+#define SHARED_FN func_8017BEF8
+#define SHARED_SLOT D_80182C64
+#include "../shared/ov/alloc_sprite_size_0x2000.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 #include "../shared/ov/func_8017BFA4.h"
 

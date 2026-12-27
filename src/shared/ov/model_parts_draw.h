@@ -1,10 +1,8 @@
-/* func_8017D898 — shared body (overlay slot 0x80128158, h_text 67f11bf2). ONE source: instantiated by #include at each
- * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8017D898(Unkstruct_8017FA5C *arg0)
-{
-
+/* draws the parts of a model that are on the screen. The including site defines SHARED_FN. */
+void SHARED_FN(Unkstruct_8017FA5C *arg0) {
     extern u8 *D_800A5E60;
-    extern short guess_g_DoubleBufferIndex;   /* TU-visible spelling (engine_core.h + ov_SC01_000.c col-0); unsigned access forced at use — §8d sub-class (b) */ extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern u8 D_800A6610[];
+    extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     union { DVECTOR2 v[4]; u32 w[4]; } tmpxy;
     SVECTOR2 box[8];
@@ -18,7 +16,7 @@ void func_8017D898(Unkstruct_8017FA5C *arg0)
     u32 nprim;
     u32 i;
     Part *part;
-    Prim_8017D898_t67f11bf2 *prim;
+    Prim_8017D5C0_e98d5a37 *prim;
     union { u8 *b; POLY_F4 *f4; PolyFT3 *ft3; Unkstruct_8018234C *f3; POLY_FT4 *ft4; u32 *w; u32 a; } pkt;
     u32 ot;
     u8 *vtx;
@@ -119,7 +117,7 @@ void func_8017D898(Unkstruct_8017FA5C *arg0)
                 mxc = xmx1;
                 if (mxc < xmx2) mxc = xmx2;
                 if ((s16)mxc >= -0x78 && (s16)mnc < 0x79) {
-                    prim = (Prim_8017D898_t67f11bf2 *)part->unk10.v0.prim;
+                    prim = (Prim_8017D5C0_e98d5a37 *)part->unk10.v0.prim;
                     nprim = part->nprim;
                     for (i = 0; i < nprim; i++, prim++) {
                         w = prim->b;
