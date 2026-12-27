@@ -56,7 +56,7 @@ void func_8016A290(Unkstruct_8011D030 *param_1, SVECTOR *param_2, SVECTOR *param
         req.unk20.v1.unk0[1].r = param_1->unk30.val.s;
     }
 
-    p = ((u8 *)&D_80182360);
+    p = ((u8 *)&engData_80181CF0);
     req.unk20.v1.unk0[0].b = 0;
     req.unk20.v1.unk0[0].g = 0;
     req.unk20.v1.unk0[0].r = 0;
@@ -88,7 +88,7 @@ L1:
     req.unk0.v0.v[1].vy = 0;
     req.unk0.v0.v[1].vx = 0;
     req.unk0.v0.v[1].vz = -0x20;
-    p = D_80182374;
+    p = engData_80181D04;
     i = 0;
 L2:
         req.unk0.v0.v[0].vx = (s8)*p++;

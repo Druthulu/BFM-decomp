@@ -13,7 +13,7 @@ void func_8016EC0C(struct Entry_8016E95C *a0, s32 a1)
     s32 v;
 
     s.r = s.g = s.b = a1;
-    s.tp = D_80182624[a0->unk3];
+    s.tp = engData_80181FB4[a0->unk3];
     s.u.s = 0x640;
     s.v.s = 0x1C8;
     s.flags.s = 0;

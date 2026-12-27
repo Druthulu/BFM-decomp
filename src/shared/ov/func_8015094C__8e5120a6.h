@@ -7,11 +7,11 @@ s32 func_8015094C(Unkstruct_80126B58 *param_1) {
     Unkstruct_80126948 *cam = ((u8 *)guess_g_MainCamera);
     s32 ret;
 
-    local = D_8018DE8C;
+    local = engData_801A3BC8;
     arg.x = param_1->unk4.i.hi.s;
     arg.mid = guess_g_MainCameraRefPointY;
     arg.y = param_1->unkC.i.hi.s;
-    ret = func_80021174(D_80180EF0, (s32)&arg);
+    ret = func_80021174(engData_80180880, (s32)&arg);
     if (ret == 0) {
         {
             short cur = param_1->unk4.i.hi.s;

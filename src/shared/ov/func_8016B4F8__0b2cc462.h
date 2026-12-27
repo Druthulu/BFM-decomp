@@ -6,7 +6,7 @@ void func_8016B4F8(Unkstruct_8011D030 *param_1)
     int uVar2;
     int buf[2];
 
-    ((void (*)(int, void *))guess_CopyVec3HighHalves)((u8 *)param_1 + 4, &D_8018EC80);
+    ((void (*)(int, void *))guess_CopyVec3HighHalves)((u8 *)param_1 + 4, &engData_801A49E0);
     if (func_8016B9F8(param_1) == 0) {
         param_1->unk18.val = 0;
         param_1->unk14.val = 0;

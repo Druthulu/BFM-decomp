@@ -116,7 +116,7 @@ s32 func_80138C60(struct S8013A0A4 *arg0)
         }
     }
 
-    arg0->unk24.v = D_801870EC[idx];
+    arg0->unk24.v = engData_8017F1D8[idx];
 
     func_80139BE0(arg0);
     func_80139C7C((u8 *)arg0);
@@ -320,12 +320,12 @@ void func_80139BE0(int param_1)
 
         if (h < 7) {
             if (h >= 2) {
-                v = D_801870E8[((unsigned char)t) >> 5];
+                v = engData_8017F1D4[((unsigned char)t) >> 5];
             } else {
-                v = D_801870E8[0];
+                v = engData_8017F1D4[0];
             }
         } else {
-            v = D_801870E8[0];
+            v = engData_8017F1D4[0];
         }
         ((struct S8013A0A4 *)param_1)->field_2E.s = 3;
         ((struct S8013A0A4 *)param_1)->unk2C = v;

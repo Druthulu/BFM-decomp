@@ -4,7 +4,7 @@ void func_80161D20(int param_1, u32 param_2)
 {
 
     if (param_2 < 8) {
-        guess_PlaySoundUnlessSkipped(D_801815BC[param_2]);
+        guess_PlaySoundUnlessSkipped(engData_80181700[param_2]);
     }
     return;
 }

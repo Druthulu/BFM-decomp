@@ -3,13 +3,13 @@
 void func_80158F00(Unkstruct_80126B58 *param_1) {
     int *self = (int *)param_1;
     Unkstruct_8001C9D0 *act = (Unkstruct_8001C9D0 *)self[0x20 / 4];
-    int gate = D_8018E85C;
+    int gate = engData_801A45BC;
 
     act->head.unk10.w.unk12.u = (u16)((act->head.unk10.w.unk12.u + 0x16) & 0xfff);
 
     if (gate == 0) {
         s32 r = rand();
-        param_1->unk198 = guess_OpenTextWindow(D_801815E8[r % 0xb]);
+        param_1->unk198 = guess_OpenTextWindow(engData_80180F78[r % 0xb]);
         ((void (*)(void *))guess_NextStep)(param_1);
     }
 }

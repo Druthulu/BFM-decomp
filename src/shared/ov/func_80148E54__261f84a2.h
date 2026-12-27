@@ -8,7 +8,7 @@ s32 func_80148E54(Unkstruct_80126B58 *arg0) {
 
     switch (arg0->unkA9) {
     case 0x41:
-        return D_8018063C[arg0->unkAA.u >> 12](tmp);
+        return engData_80180780[arg0->unkAA.u >> 12](tmp);
     case 0x53:
     case 0x73:
         if ((arg0->unkAE & 0xFF) == 0x80 && (arg0->unkAE >> 8) == 0x80) {

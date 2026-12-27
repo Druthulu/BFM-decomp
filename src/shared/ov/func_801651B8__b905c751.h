@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_801651B8(void * param_1)
 {
-    Slot_80165140 *tbl = (Slot_80165140 *)&D_8018E960;
+    Slot_80165140 *tbl = (Slot_80165140 *)&engData_801A46C0;
     Slot_80165140 *p;
     int i;
 

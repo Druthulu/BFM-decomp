@@ -347,7 +347,7 @@ void func_80173220(void * arg0)
 
     if (((Unkstruct_80173220_2 *)arg0)->unkB8.u & 0x4000) {
         guess_PlaySoundUnlessSkipped(0x516);
-        guess_StartPadVibration(&D_80181BF8);
+        guess_StartPadVibration(&engData_80182180);
     }
     if (((Unkstruct_80173220_2 *)arg0)->unkB8.u & 0x8000) {
         func_80171A1C(arg0);
@@ -730,7 +730,7 @@ void func_80173220(void * arg0)
 
 
 // @class: struct
-// @unstuck(P36): none — MATCH (27 ins) via func-ptr array fold extern void(*D_80181CF8[])()
+// @unstuck(P36): none — MATCH (27 ins) via func-ptr array fold extern void(*engData_80182280[])()
 
 
 void func_80174BF4(void * arg0)
@@ -745,7 +745,7 @@ void func_80174BF4(void * arg0)
     ((Unkstruct_80174BF4_2 *)arg0)->unk30 = -0x28;
     ((Unkstruct_80174BF4_2 *)arg0)->unk32 = 0;
     ((Unkstruct_80174BF4_2 *)arg0)->unk3C.w.unk54 = 0;
-    D_80181CF8[((Unkstruct_80174BF4_2 *)arg0)->unk4]();
+    engData_80182280[((Unkstruct_80174BF4_2 *)arg0)->unk4]();
 }
 
 
@@ -815,7 +815,7 @@ s32 func_80175268(s32 param_1)
 {
 
     CAST_ALIAS(u32, param_1, 0x44) |= 2;
-    (*(VoidFn *)((s32)D_80181D28 + ((D_80078EC0 - 1) << 2)))();
+    (*(VoidFn *)((s32)engData_801822B0 + ((D_80078EC0 - 1) << 2)))();
 }
 
 

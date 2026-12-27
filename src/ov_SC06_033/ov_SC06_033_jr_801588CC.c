@@ -11,62 +11,62 @@ void func_801588CC(int param_1) {
 
     short sVar1;
 
-    D_80193BD4[*(unsigned short *)(param_1 + 2)]();
-    switch (D_801CF440) {
+    engData_80180FA8[*(unsigned short *)(param_1 + 2)]();
+    switch (engData_801A45B0) {
     case 0:
         break;
     case 1:
         func_800D0CA0(2);
-        D_801CF448 = 0;
-        D_801CF444 = 0x46;
-        D_801CF440 += 1;
+        engData_801A45B8 = 0;
+        engData_801A45B4 = 0x46;
+        engData_801A45B0 += 1;
         break;
     case 2:
-        if (D_801CF444 == 0) {
+        if (engData_801A45B4 == 0) {
             if (SsGetMute() == 0) {
-                D_801CF440 += 1;
+                engData_801A45B0 += 1;
             }
         } else {
-            D_801CF444 -= 1;
+            engData_801A45B4 -= 1;
         }
         break;
     case 3:
         if (func_8001AAA0(0x83) != 0) {
-            D_801CF440 += 1;
+            engData_801A45B0 += 1;
         }
         break;
     case 4:
-        D_801CF44C = 0;
+        engData_801A45BC = 0;
         sVar1 = ((int (*)(int))func_80159464)(param_1);
         if (sVar1 != 0) {
-            D_801CF444 = 0xd2;
+            engData_801A45B4 = 0xd2;
         } else {
-            D_801CF444 = 1;
+            engData_801A45B4 = 1;
         }
         break;
     case 5:
-        D_801CF444 -= 1;
-        if (D_801CF444 == -1 || D_801CF450 != 0) {
-            D_801CF444 = 0;
-            D_801CF440 += 1;
+        engData_801A45B4 -= 1;
+        if (engData_801A45B4 == -1 || engData_801A45C0 != 0) {
+            engData_801A45B4 = 0;
+            engData_801A45B0 += 1;
         }
         break;
     case 6:
         func_800D0CA0(1);
-        D_801CF444 = 0x28;
-        D_801CF440 += 1;
+        engData_801A45B4 = 0x28;
+        engData_801A45B0 += 1;
         break;
     case 7:
-        if (D_801CF444 == 0) {
+        if (engData_801A45B4 == 0) {
             if (SsGetMute() == 0) {
-                D_801CF440 += 1;
+                engData_801A45B0 += 1;
             }
         } else {
-            D_801CF444 -= 1;
+            engData_801A45B4 -= 1;
         }
         break;
     case 8:
-        D_801CF448 = 1;
+        engData_801A45B8 = 1;
         break;
     }
 }
@@ -77,8 +77,8 @@ void func_801588CC(int param_1) {
 #include "../shared/ov/func_80158AE4.h"
 
 void func_80158BB0(void *arg0) {
-    if (D_801CF440 == 0) {
-        D_801CF440 = 1;
+    if (engData_801A45B0 == 0) {
+        engData_801A45B0 = 1;
     }
     guess_PlaySoundUnlessSkipped(0x456);
     guess_SetAnimScript(arg0, &D_800D58D8);
@@ -107,13 +107,13 @@ void func_80158BB0(void *arg0) {
 void func_80158F00(int param_1) {
     int *self = (int *)param_1;
     Unkstruct_8001C9D0 *act = (Unkstruct_8001C9D0 *)self[0x20 / 4];
-    int gate = D_801CF44C;
+    int gate = engData_801A45BC;
 
     act->head.unk10.w.unk12.u = (u16)((act->head.unk10.w.unk12.u + 0x16) & 0xfff);
 
     if (gate == 0) {
         s32 r = rand();
-        ((Unkstruct_80126B58 *)param_1)->unk198 = guess_OpenTextWindow(D_80193BA4[r % 0xb]);
+        ((Unkstruct_80126B58 *)param_1)->unk198 = guess_OpenTextWindow(engData_80180F78[r % 0xb]);
         ((void (*)(int))guess_NextStep)(param_1);
     }
 }
@@ -135,7 +135,7 @@ void func_80158FA4(s32 param_1)
     v0 = ((Unkstruct_80126B58 *)param_1)->unk20.val;
     ((Unkstruct_8001C9D0 *)v0)->head.unk10.w.unk12.u = (((Unkstruct_8001C9D0 *)v0)->head.unk10.w.unk12.u + 0x16) & 0xfff;
     if (((s32 (*)(void))guess_GetPadPressed)() & 0xf0) {
-        D_801CF450 = 1;
+        engData_801A45C0 = 1;
     }
     if (guess_GetTextWindowResult(((Unkstruct_80126B58 *)param_1)->unk198) != 0) {
         guess_CloseTextWindow(((Unkstruct_80126B58 *)param_1)->unk198);
@@ -161,10 +161,10 @@ void func_80158FA4(s32 param_1)
 void func_8015934C(void *arg0) {
     void *temp_v1;
 
-    if (D_801CF440 == 4) {
-        D_801CF440 = 5;
+    if (engData_801A45B0 == 4) {
+        engData_801A45B0 = 5;
     }
-    if (D_801CF448 != 0) {
+    if (engData_801A45B8 != 0) {
         func_80145BF8();
         guess_NextStep(arg0);
         guess_g_EventSubStep += 1;
@@ -312,7 +312,7 @@ void func_80159A20(unsigned char *param_1)
     func_80158638(param_1);
     ((void (*)(u8 *))func_8015126C)(param_1);
     ((void (*)(u8 *))func_8014900C)(param_1);
-    D_80193F74[((Unkstruct_80126B58 *)param_1)->unk0 & 0x7fff](param_1);
+    engData_80181348[((Unkstruct_80126B58 *)param_1)->unk0 & 0x7fff](param_1);
     ((Unkstruct_80126B58 *)param_1)->unk44.u |= 0x8000000;
     switch (((Unkstruct_80126B58 *)param_1)->unk0) {
     case 2:

@@ -332,7 +332,7 @@ extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv
 #include "../shared/ov/func_80174BBC.h"
 
 // @class: struct
-// @unstuck(P36): none — MATCH (27 ins) via func-ptr array fold extern void(*D_8018A194[])()
+// @unstuck(P36): none — MATCH (27 ins) via func-ptr array fold extern void(*engData_80182280[])()
 
 void func_80174BF4(void * arg0)
 {
@@ -345,7 +345,7 @@ void func_80174BF4(void * arg0)
     ((Unkstruct_80126948 *)arg0)->unk30 = -0x28;
     ((Unkstruct_80126948 *)arg0)->unk32 = 0;
     ((Unkstruct_80126948 *)arg0)->unk3C.w.unk54 = 0;
-    D_8018A194[((Unkstruct_80126948 *)arg0)->unk4]();
+    engData_80182280[((Unkstruct_80126948 *)arg0)->unk4]();
 }
 
 #include "../shared/ov/func_80174C60.h"
@@ -395,7 +395,7 @@ void func_80174BF4(void * arg0)
 // @class: struct
 // @unstuck(P36): none — MATCH
 //
-// Indexed fn-ptr table call. Writing D_8018A1C4[D_80078EC0 - 1]() lets gcc reassociate
+// Indexed fn-ptr table call. Writing engData_801822B0[D_80078EC0 - 1]() lets gcc reassociate
 // (x-1)*4 -> x*4 - 4 and fold the -4 into the lw displacement (lw -4($at)), dropping the
 // `addiu -1`. The target keeps `addiu $v0,$v0,-1; sll $v0,2` separate then folds %lo at
 // offset 0. The fix: integer address arithmetic with an explicit << 2 on (x-1):
@@ -407,7 +407,7 @@ void func_80174BF4(void * arg0)
 s32 func_80175268(s32 param_1)
 {
     CAST_ALIAS(u32, param_1, 0x44) |= 2;
-    (*(VoidFn *)((s32)D_8018A1C4 + ((D_80078EC0 - 1) << 2)))();
+    (*(VoidFn *)((s32)engData_801822B0 + ((D_80078EC0 - 1) << 2)))();
 }
 
 #include "../shared/ov/func_801752BC.h"

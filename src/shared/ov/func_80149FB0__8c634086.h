@@ -1,7 +1,7 @@
 /* func_80149FB0 — shared body (overlay slot 0x80128158, h_exact 8c634086). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 func_80149FB0(Unkstruct_80126B58 *a0) {
-    s32 *p = &D_80180E30[0];
+    s32 *p = &engData_801807C0[0];
     s32 v = *p;
     u8 *q = &guess_g_PlayerRecord;
     s32 loc;

@@ -8,17 +8,17 @@ void func_80165240(void *param_1, void *param_2, CVECTOR *param_3)
     S16F18 *p = &prim;
 
     func_80017DC4(param_2, mat);
-    ApplyMatrixSV(mat, &D_80181EAC[0x00], p);
-    ApplyMatrixSV(mat, &D_80181EAC[0x08], &prim.v[1]);
-    ApplyMatrixSV(mat, &D_80181EAC[0x10], &prim.v[2]);
-    ApplyMatrixSV(mat, &D_80181EAC[0x18], &prim.v[3]);
+    ApplyMatrixSV(mat, &engData_8018183C[0x00], p);
+    ApplyMatrixSV(mat, &engData_8018183C[0x08], &prim.v[1]);
+    ApplyMatrixSV(mat, &engData_8018183C[0x10], &prim.v[2]);
+    ApplyMatrixSV(mat, &engData_8018183C[0x18], &prim.v[3]);
 
     prim.v[0].vz = 3;
     prim.clut = 0x2c;
-    prim.unk20.v1.unk0 = D_80181ED4;
-    prim.unk20.v1.unk4 = D_80181ECC;
-    prim.unk20.v1.unk8 = D_80181ED8;
-    prim.unk20.v1.unkC = D_80181ED0;
+    prim.unk20.v1.unk0 = engData_80181864;
+    prim.unk20.v1.unk4 = engData_8018185C;
+    prim.unk20.v1.unk8 = engData_80181868;
+    prim.unk20.v1.unkC = engData_80181860;
     prim.unk30.c = *param_3;
     prim.attr = 0x50000000;
 

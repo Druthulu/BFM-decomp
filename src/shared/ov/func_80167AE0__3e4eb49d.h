@@ -26,7 +26,7 @@ void func_80167AE0(s32 param_1, s32 param_2, s32 param_3) {
         req.unk20.v1.unk0[1].r = 0x80;
     }
 
-    p = ((u8 *)&D_80181BAC);
+    p = ((u8 *)&engData_80181CF0);
     req.unk20.v1.unk0[0].b = 0;
     req.unk20.v1.unk0[0].g = 0;
     req.unk20.v1.unk0[0].r = 0;
@@ -58,7 +58,7 @@ L1:
     req.unk0.v0.v[1].vy = 0;
     req.unk0.v0.v[1].vx = 0;
     req.unk0.v0.v[1].vz = -0x20;
-    p = D_80181BC0;
+    p = engData_80181D04;
     i = 0;
 L2:
         req.unk0.v0.v[0].vx = (s8)*p++;

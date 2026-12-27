@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80157788(int param_1)
 {
-    D_8018E848 = 300;
+    engData_801A45A8 = 300;
     ((void (*)(int, int))guess_SetState)(param_1, 7);
     func_801578C0(param_1);
 }

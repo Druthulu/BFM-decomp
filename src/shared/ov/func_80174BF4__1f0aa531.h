@@ -11,5 +11,5 @@ void func_80174BF4(Unkstruct_80126948 *arg0)
     arg0->unk30 = -0x28;
     arg0->unk32 = 0;
     arg0->unk3C.w.unk54 = 0;
-    D_8018213C[arg0->unk4]();
+    engData_80182280[arg0->unk4]();
 }

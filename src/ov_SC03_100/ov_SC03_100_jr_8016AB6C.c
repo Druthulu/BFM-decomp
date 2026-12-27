@@ -257,7 +257,7 @@ void func_8016B4F8(int param_1)
     int uVar2;
     int buf[2];
 
-    ((void (*)(int, void *))guess_CopyVec3HighHalves)(param_1 + 4, &D_801C76E8);
+    ((void (*)(int, void *))guess_CopyVec3HighHalves)(param_1 + 4, &engData_801A49E0);
     if (func_8016B9F8(param_1) == 0) {
         ((Unkstruct_8011D030 *)param_1)->unk18.val = 0;
         ((Unkstruct_8011D030 *)param_1)->unk14.val = 0;
@@ -380,16 +380,16 @@ int func_8016B834(int param_1, int param_2) {
     int *puVar2;
     int iVar1;
 
-    puVar2 = (int *)(D_801C76F0 + param_2 * 0x40);
-    puVar3 = D_80187B0C[*(int *)(param_1 + 0x2c)];
+    puVar2 = (int *)(engData_801A49E8 + param_2 * 0x40);
+    puVar3 = engData_80181E28[*(int *)(param_1 + 0x2c)];
     iVar1 = ((int (*)(void))guess_AllocSpriteObject)();
     if (iVar1 != 0) {
         guess_InitObjectKind6(iVar1, puVar2);
-        guess_BuildCircle12Points(puVar2, D_80187B14[param_2]);
+        guess_BuildCircle12Points(puVar2, engData_80181E30[param_2]);
         puVar2[0] = *(int *)((int)puVar3 + param_2 * 8);
         puVar2[1] = *(int *)((int)puVar3 + param_2 * 8 + 4);
         *(unsigned int *)(iVar1 + 4) = *(unsigned int *)(iVar1 + 4) | 0x50040000;
-        *(short *)(iVar1 + 0x1e) = D_80187B1C[param_2];
+        *(short *)(iVar1 + 0x1e) = engData_80181E38[param_2];
     }
     return iVar1;
 }
@@ -412,7 +412,7 @@ s32 func_8016B9F8(s32 param_1)
     s32 buf[2];
     u32 v;
 
-    v = ((u32 (*)(s32 *, s32 *))guess_WorldToScreenFlag)(&D_801C76E8, buf);
+    v = ((u32 (*)(s32 *, s32 *))guess_WorldToScreenFlag)(&engData_801A49E0, buf);
     ((void (*)(s32 *, s32 *))func_80015954)(buf, (s32 *)(param_1 + 4));
     return (v & 0xffffefff) != 0;
 }
@@ -471,7 +471,7 @@ s32 func_8016B9F8(s32 param_1)
 #include "../shared/ov/func_8016BF50.h"
 
 void func_8016BFA8(s32 a0, s32 a1, s32 a2, s32 a3) {
-    func_8016BFD0(a0, a1, a2, a3, &D_801C77B0);
+    func_8016BFD0(a0, a1, a2, a3, &engData_801A4AA8);
 }
 
 
@@ -513,10 +513,10 @@ void func_8016BFD0(s32 a0, s32 a1, s32 a2, s32 a3, void *a4) {
     buf.t[0] = v1.x;
     buf.t[1] = v1.y;
     buf.t[2] = v1.z;
-    ((void(*)())guess_RotTransSVWithMatrix)(&buf, &D_80187B34, (s32)a4);
-    ((void(*)())guess_RotTransSVWithMatrix)(&buf, &D_80187B3C, (s32)a4 + 8);
-    ((void(*)())guess_RotTransSVWithMatrix)(&buf, &D_80187B44, (s32)a4 + 0x10);
-    ((void(*)())guess_RotTransSVWithMatrix)(&buf, &D_80187B4C, (s32)a4 + 0x18);
+    ((void(*)())guess_RotTransSVWithMatrix)(&buf, &engData_80181E50, (s32)a4);
+    ((void(*)())guess_RotTransSVWithMatrix)(&buf, &engData_80181E58, (s32)a4 + 8);
+    ((void(*)())guess_RotTransSVWithMatrix)(&buf, &engData_80181E60, (s32)a4 + 0x10);
+    ((void(*)())guess_RotTransSVWithMatrix)(&buf, &engData_80181E68, (s32)a4 + 0x18);
 
     ((Unkstruct_8016BFD0 *)a4)->unk4 = 0;
     ((Unkstruct_8016BFD0 *)a4)->unkC = 0;
@@ -899,7 +899,7 @@ void func_8016EC0C(s32 a0, s32 a1)
     s32 v;
 
     s.r = s.g = s.b = a1;
-    s.tp = D_80187C98[((struct Entry_8016E95C *)a0)->unk3];
+    s.tp = engData_80181FB4[((struct Entry_8016E95C *)a0)->unk3];
     s.u.s = 0x640;
     s.v.s = 0x1C8;
     s.flags.s = 0;

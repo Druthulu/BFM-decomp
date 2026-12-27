@@ -15,7 +15,7 @@
 #include "../shared/ov/func_801281F8.h"
 
 #define SHARED_FN func_80128218
-#define SHARED_SLOT D_8018D4F8
+#define SHARED_SLOT engData_801A3234
 #include "../shared/ov/return_word.h"
 #undef SHARED_SLOT
 #undef SHARED_FN

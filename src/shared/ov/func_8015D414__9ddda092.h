@@ -3,7 +3,7 @@
 void func_8015D414(Unkstruct_80126B58 *param_1)
 {
     param_1->unk1BD = 8;
-    param_1->unk38 = D_80180474;
+    param_1->unk38 = engData_801805B8;
     param_1->unk138 = 0;
     param_1->unk13A = 0;
     param_1->unk13C = 0;

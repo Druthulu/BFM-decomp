@@ -585,7 +585,7 @@ s32 func_8017D9F4(s32 arg0) {
     if (x <= 0) {
         return 1;
     }
-    return guess_RequestResourceLoad(0, 0, (u8 *)&cdFileLocTable[x], D_801CAE4C, p);
+    return guess_RequestResourceLoad(0, 0, (u8 *)&cdFileLocTable[x], engData_801A3234, p);
 }
 
 

@@ -1417,9 +1417,9 @@ extern void *memcpy(void *dst, const void *src, u32 n);
 void func_8015D414(int param_1)
 {
 
-    extern unsigned char D_801855BC[];
+    extern unsigned char engData_801805B8[];
     *(unsigned char *)(param_1 + 0x1bd) = 8;
-    *(unsigned char **)(param_1 + 0x38) = D_801855BC;
+    *(unsigned char **)(param_1 + 0x38) = engData_801805B8;
     ((Unkstruct_80126B58 *)param_1)->unk138 = 0;
     ((Unkstruct_80126B58 *)param_1)->unk13A = 0;
     ((Unkstruct_80126B58 *)param_1)->unk13C = 0;
@@ -2775,7 +2775,7 @@ void func_80161CD0(int param_1, unsigned int param_2)
 
     if (param_2 < 8) {
         if (func_800CF8B4() != 0) {
-            guess_PlaySoundUnlessSkipped((&D_801866F4)[param_2]);
+            guess_PlaySoundUnlessSkipped((&engData_801816F0)[param_2]);
         }
     }
 }
@@ -2783,7 +2783,7 @@ void func_80161CD0(int param_1, unsigned int param_2)
 void func_80161D20(s32 param_1, s32 param_2)
 {
     if ((u32)param_2 < 8) {
-        guess_PlaySoundUnlessSkipped(D_80186704[(u32)param_2]);
+        guess_PlaySoundUnlessSkipped(engData_80181700[(u32)param_2]);
     }
     return;
 }
@@ -3222,7 +3222,7 @@ extern void *memcpy(void *, const void *, u32);
 // Unaligned slot-fill: loop over 8 slots (0x10 stride) of a global table,
 // fill the first free one (field @0xC == 0). Two unaligned block copies from
 // param_1 (packed struct assigns -> lwl/lwr/swl/swr). Key: recompute
-// p = &D_801C8690[i] each iteration (NOT p++) so gcc reduces base+i*0x10 into
+// p = &engData_801A46C0[i] each iteration (NOT p++) so gcc reduces base+i*0x10 into
 // a SINGLE pointer IV with immediate offsets 0/8/0xC. Hand-incrementing p makes
 // combine_givs split the field offsets into a second pointer IV (+2 ins).
 
@@ -3230,12 +3230,12 @@ extern void *memcpy(void *, const void *, u32);
 
 
 void func_80165140(s32 param_1) {
-    extern Slot D_801C8690[8];
+    extern Slot engData_801A46C0[8];
 
     int i;
     Slot *p;
     for (i = 0; i < 8; i++) {
-        p = &D_801C8690[i];
+        p = &engData_801A46C0[i];
         if (p->used == 0) {
             p->used = 8;
             p->a = *(Unkstruct_8013B83C *)(((u8 *)param_1) + 0x2c);
@@ -3253,8 +3253,8 @@ void func_80165140(s32 param_1) {
 
 void func_801651B8(void * param_1)
 {
-    extern s32 D_801C8690;
-    Slot_80165140 *tbl = (Slot_80165140 *)&D_801C8690;
+    extern s32 engData_801A46C0;
+    Slot_80165140 *tbl = (Slot_80165140 *)&engData_801A46C0;
     Slot_80165140 *p;
     int i;
 
@@ -3276,17 +3276,17 @@ void func_80165240(void *param_1, void *param_2, void *param_3)
     u8 *p = prim;
 
     func_80017DC4(param_2, mat);
-    ((void (*)(void *, void *, void *))ApplyMatrixSV)(mat, &D_80186840[0x00], p);
-    ((void (*)(void *, void *, void *))ApplyMatrixSV)(mat, &D_80186840[0x08], prim + 0x08);
-    ((void (*)(void *, void *, void *))ApplyMatrixSV)(mat, &D_80186840[0x10], prim + 0x10);
-    ((void (*)(void *, void *, void *))ApplyMatrixSV)(mat, &D_80186840[0x18], prim + 0x18);
+    ((void (*)(void *, void *, void *))ApplyMatrixSV)(mat, &engData_8018183C[0x00], p);
+    ((void (*)(void *, void *, void *))ApplyMatrixSV)(mat, &engData_8018183C[0x08], prim + 0x08);
+    ((void (*)(void *, void *, void *))ApplyMatrixSV)(mat, &engData_8018183C[0x10], prim + 0x10);
+    ((void (*)(void *, void *, void *))ApplyMatrixSV)(mat, &engData_8018183C[0x18], prim + 0x18);
 
     ((Unkstruct_80165240_2 *)prim)->v[0].vz = 3;
     prim[0x38] = 0x2c;
-    ((Unkstruct_80165240_2 *)prim)->unk20.v1.unk0 = D_80186868;
-    ((Unkstruct_80165240_2 *)prim)->unk20.v1.unk4 = D_80186860;
-    ((Unkstruct_80165240_2 *)prim)->unk20.v1.unk8 = D_8018686C;
-    ((Unkstruct_80165240_2 *)prim)->unk20.v1.unkC = D_80186864;
+    ((Unkstruct_80165240_2 *)prim)->unk20.v1.unk0 = engData_80181864;
+    ((Unkstruct_80165240_2 *)prim)->unk20.v1.unk4 = engData_8018185C;
+    ((Unkstruct_80165240_2 *)prim)->unk20.v1.unk8 = engData_80181868;
+    ((Unkstruct_80165240_2 *)prim)->unk20.v1.unkC = engData_80181860;
     *(CVECTOR *)(prim + 0x30) = *(CVECTOR *)param_3;
     ((Unkstruct_80165240_2 *)prim)->attr = 0x50000000;
 
@@ -3423,7 +3423,7 @@ void func_80165240(void *param_1, void *param_2, void *param_3)
 /* $v0 at exit: result of an indirect call; no caller reads $v0 (census unused); void blocked: src/shared/ov/func_801554B8.h also declares it for ov_SC01_077 */
 s32 func_801659DC(u8 *a0)
 {
-    D_801869E8[a0[0x1A0]]();
+    engData_801819E4[a0[0x1A0]]();
 }
 
 
@@ -3466,7 +3466,7 @@ s32 func_801659DC(u8 *a0)
 void func_80165B28(void *a0) {
 
     ((Unkstruct_800CAE34 *)a0)->unk44.u |= 8;
-    D_80186AE0[((Unkstruct_800CAE34 *)a0)->unk197]();
+    engData_80181ADC[((Unkstruct_800CAE34 *)a0)->unk197]();
 }
 
 
@@ -3661,7 +3661,7 @@ void func_80167AE0(s32 param_1, s32 param_2, s32 param_3) {
         req.unk20.v1.unk0[1].r = 0x80;
     }
 
-    p = ((u8 *)&D_80186CF4);
+    p = ((u8 *)&engData_80181CF0);
     req.unk20.v1.unk0[0].b = 0;
     req.unk20.v1.unk0[0].g = 0;
     req.unk20.v1.unk0[0].r = 0;
@@ -3693,7 +3693,7 @@ L1:
     req.unk0.v0.v[1].vy = 0;
     req.unk0.v0.v[1].vx = 0;
     req.unk0.v0.v[1].vz = -0x20;
-    p = D_80186D08;
+    p = engData_80181D04;
     i = 0;
 L2:
         req.unk0.v0.v[0].vx = (s8)*p++;
@@ -4066,7 +4066,7 @@ void func_8016A290(Unkstruct_8011D030 *param_1, void *param_2, void *param_3) {
         req.unk20.v1.unk0[1].r = param_1->unk30.val.s;
     }
 
-    p = ((u8 *)&D_80186CF4);
+    p = ((u8 *)&engData_80181CF0);
     req.unk20.v1.unk0[0].b = 0;
     req.unk20.v1.unk0[0].g = 0;
     req.unk20.v1.unk0[0].r = 0;
@@ -4098,7 +4098,7 @@ L1:
     req.unk0.v0.v[1].vy = 0;
     req.unk0.v0.v[1].vx = 0;
     req.unk0.v0.v[1].vz = -0x20;
-    p = D_80186D08;
+    p = engData_80181D04;
     i = 0;
 L2:
         req.unk0.v0.v[0].vx = (s8)*p++;

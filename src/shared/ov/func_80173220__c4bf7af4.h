@@ -4,7 +4,7 @@ void func_80173220(Unkstruct_80126B58 *arg0)
 {
     if (arg0->unkB8.u & 0x4000) {
         guess_PlaySoundUnlessSkipped(0x516);
-        guess_StartPadVibration(&D_8018203C);
+        guess_StartPadVibration(&engData_80182180);
     }
     if (arg0->unkB8.u & 0x8000) {
         func_80171A1C(arg0);

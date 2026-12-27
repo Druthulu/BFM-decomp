@@ -4,7 +4,7 @@
 s32 func_80175268(Unkstruct_80126B58 *param_1)
 {
 
-    extern VoidFn D_80182920[]; s32 i;
+    extern VoidFn engData_801822B0[]; s32 i;
     { u32 *q = &param_1->unk44.u; *q |= 2; }
-    i = D_80078EC0 - 1; D_80182920[i]();
+    i = D_80078EC0 - 1; engData_801822B0[i]();
 }

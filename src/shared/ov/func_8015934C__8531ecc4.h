@@ -3,10 +3,10 @@
 void func_8015934C(Unkstruct_80126B58 *arg0) {
     RenderHead *temp_v1;
 
-    if (D_8018E850 == 4) {
-        D_8018E850 = 5;
+    if (engData_801A45B0 == 4) {
+        engData_801A45B0 = 5;
     }
-    if (D_8018E858 != 0) {
+    if (engData_801A45B8 != 0) {
         func_80145BF8();
         guess_NextStep(arg0);
         guess_g_EventSubStep += 1;

@@ -4,62 +4,62 @@ void func_801588CC(int param_1) {
 
     short sVar1;
 
-    D_80181618[*(unsigned short *)(param_1 + 2)]();
-    switch (D_8018E850) {
+    engData_80180FA8[*(unsigned short *)(param_1 + 2)]();
+    switch (engData_801A45B0) {
     case 0:
         break;
     case 1:
         func_800D0CA0(2);
-        D_8018E858 = 0;
-        D_8018E854 = 0x46;
-        D_8018E850 += 1;
+        engData_801A45B8 = 0;
+        engData_801A45B4 = 0x46;
+        engData_801A45B0 += 1;
         break;
     case 2:
-        if (D_8018E854 == 0) {
+        if (engData_801A45B4 == 0) {
             if (SsGetMute() == 0) {
-                D_8018E850 += 1;
+                engData_801A45B0 += 1;
             }
         } else {
-            D_8018E854 -= 1;
+            engData_801A45B4 -= 1;
         }
         break;
     case 3:
         if (func_8001AAA0(0x83) != 0) {
-            D_8018E850 += 1;
+            engData_801A45B0 += 1;
         }
         break;
     case 4:
-        D_8018E85C = 0;
+        engData_801A45BC = 0;
         sVar1 = ((int (*)(int))func_80159464)(param_1);
         if (sVar1 != 0) {
-            D_8018E854 = 0xd2;
+            engData_801A45B4 = 0xd2;
         } else {
-            D_8018E854 = 1;
+            engData_801A45B4 = 1;
         }
         break;
     case 5:
-        D_8018E854 -= 1;
-        if (D_8018E854 == -1 || D_8018E860 != 0) {
-            D_8018E854 = 0;
-            D_8018E850 += 1;
+        engData_801A45B4 -= 1;
+        if (engData_801A45B4 == -1 || engData_801A45C0 != 0) {
+            engData_801A45B4 = 0;
+            engData_801A45B0 += 1;
         }
         break;
     case 6:
         func_800D0CA0(1);
-        D_8018E854 = 0x28;
-        D_8018E850 += 1;
+        engData_801A45B4 = 0x28;
+        engData_801A45B0 += 1;
         break;
     case 7:
-        if (D_8018E854 == 0) {
+        if (engData_801A45B4 == 0) {
             if (SsGetMute() == 0) {
-                D_8018E850 += 1;
+                engData_801A45B0 += 1;
             }
         } else {
-            D_8018E854 -= 1;
+            engData_801A45B4 -= 1;
         }
         break;
     case 8:
-        D_8018E858 = 1;
+        engData_801A45B8 = 1;
         break;
     }
 }

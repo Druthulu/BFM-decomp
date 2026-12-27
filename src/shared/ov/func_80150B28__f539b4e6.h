@@ -9,7 +9,7 @@ void func_80150B28(Unkstruct_80126B58 *param_1) {
         idx = param_1->unk16C;
         if (idx != 0 && idx < 0x26) {
             sub = idx - 1;
-            D_80180EF4[sub]();
+            engData_80180884[sub]();
         }
     }
     param_1->unk16C = 0;

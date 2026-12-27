@@ -257,7 +257,7 @@ void func_8016B4F8(int param_1)
     int uVar2;
     int buf[2];
 
-    ((void (*)(int, void *))guess_CopyVec3HighHalves)(param_1 + 4, &D_80195D58);
+    ((void (*)(int, void *))guess_CopyVec3HighHalves)(param_1 + 4, &engData_801A49E0);
     if (func_8016B9F8(param_1) == 0) {
         *(int *)(param_1 + 0x18) = 0;
         *(int *)(param_1 + 0x14) = 0;
@@ -342,16 +342,16 @@ int func_8016B834(int param_1, int param_2) {
     int *puVar2;
     int iVar1;
 
-    puVar2 = (int *)(D_80195D60 + param_2 * 0x40);
-    puVar3 = D_80181CE4[*(int *)(param_1 + 0x2c)];
+    puVar2 = (int *)(engData_801A49E8 + param_2 * 0x40);
+    puVar3 = engData_80181E28[*(int *)(param_1 + 0x2c)];
     iVar1 = ((int (*)(void))guess_AllocSpriteObject)();
     if (iVar1 != 0) {
         guess_InitObjectKind6(iVar1, puVar2);
-        guess_BuildCircle12Points(puVar2, D_80181CEC[param_2]);
+        guess_BuildCircle12Points(puVar2, engData_80181E30[param_2]);
         puVar2[0] = *(int *)((int)puVar3 + param_2 * 8);
         puVar2[1] = *(int *)((int)puVar3 + param_2 * 8 + 4);
         *(unsigned int *)(iVar1 + 4) = *(unsigned int *)(iVar1 + 4) | 0x50040000;
-        *(short *)(iVar1 + 0x1e) = D_80181CF4[param_2];
+        *(short *)(iVar1 + 0x1e) = engData_80181E38[param_2];
     }
     return iVar1;
 }
@@ -374,7 +374,7 @@ s32 func_8016B9F8(s32 param_1)
     s32 buf[2];
     u32 v;
 
-    v = ((u32 (*)(s32 *, s32 *))guess_WorldToScreenFlag)(&D_80195D58, buf);
+    v = ((u32 (*)(s32 *, s32 *))guess_WorldToScreenFlag)(&engData_801A49E0, buf);
     ((void (*)(s32 *, s32 *))func_80015954)(buf, (s32 *)(param_1 + 4));
     return (v & 0xffffefff) != 0;
 }
@@ -433,7 +433,7 @@ s32 func_8016B9F8(s32 param_1)
 #include "../shared/ov/func_8016BF50.h"
 
 void func_8016BFA8(s32 a0, s32 a1, s32 a2, s32 a3) {
-    func_8016BFD0(a0, a1, a2, a3, &D_80195E20);
+    func_8016BFD0(a0, a1, a2, a3, &engData_801A4AA8);
 }
 
 

@@ -4245,7 +4245,7 @@ void func_80183FE0(s32 a0, s32 a1, s32 a2)
          /* 0x34 */
 
     extern void func_8018428C(s32 a0, Rec_801AD1B8 *a1, s32 a2, void *a3);
-    extern u8 D_80187EB4[];
+    extern u8 engData_80181CF0[];
 
     u8 mtx[0x20];
     Prim_80183FE0 p;
@@ -4269,7 +4269,7 @@ void func_80183FE0(s32 a0, s32 a1, s32 a2)
     p.flags.u = 0x50000000;
     p.unk20.v1.unk0[1].g = p.unk20.v1.unk0[1].b = p.unk20.v1.unk0[1].r >> 2;
 
-    q = D_80187EB4;
+    q = engData_80181CF0;
     for (i = 0; i < 4; i++) {
         p.unk0.v0.v[0].vx = (s8)*q++;
         p.unk0.v0.v[0].vy = (s8)*q++;
@@ -4283,7 +4283,7 @@ void func_80183FE0(s32 a0, s32 a1, s32 a2)
     p.unk0.v0.v[0].vy = p.unk0.v0.v[2].vy = p.unk0.v0.v[3].vy = 0;
     p.unk0.v0.v[1].vx = p.unk0.v0.v[1].vy = 0;
     p.unk0.v0.v[1].vz = -0x20;
-    q = D_80187EC8;
+    q = engData_80181D04;
     for (i = 0; i < 4; i++) {
         p.unk0.v0.v[0].vx = (s8)*q++;
         p.unk0.v0.v[0].vz = (s8)*q++;

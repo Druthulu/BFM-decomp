@@ -185,7 +185,7 @@ extern void *memcpy(void *dst, const void *src, u32 n);
 // @class: plumbing
 // @unstuck(P36): none — MATCH
 
-extern unsigned char D_80180C28[];
+extern unsigned char engData_801805B8[];
 
 #include "../shared/ov/func_8015D414__15eb5ba2.h"
 
@@ -1255,7 +1255,7 @@ extern void *memcpy(void *dst, const void *src, unsigned int n);
 // Unaligned slot-fill: loop over 8 slots (0x10 stride) of a global table,
 // fill the first free one (field @0xC == 0). Two unaligned block copies from
 // param_1 (packed struct assigns -> lwl/lwr/swl/swr). Key: recompute
-// p = &D_8018E960[i] each iteration (NOT p++) so gcc reduces base+i*0x10 into
+// p = &engData_801A46C0[i] each iteration (NOT p++) so gcc reduces base+i*0x10 into
 // a SINGLE pointer IV with immediate offsets 0/8/0xC. Hand-incrementing p makes
 // combine_givs split the field offsets into a second pointer IV (+2 ins).
 
@@ -1270,7 +1270,7 @@ extern void *memcpy(void *dst, const void *src, unsigned int n);
 // @class: schedule
 // @unstuck(P36): none — MATCH (pins $s2/$s1/$s0 + zero-code barrier hoists $a0 copy into beqz delay slot)
 
-extern s32 D_8018E960;
+extern s32 engData_801A46C0;
 
 #include "../shared/ov/func_801651B8__b905c751.h"
 

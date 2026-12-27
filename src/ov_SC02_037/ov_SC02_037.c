@@ -23,7 +23,7 @@
 
 
 #define SHARED_FN func_80128218
-#define SHARED_SLOT D_801C7200
+#define SHARED_SLOT engData_801A3234
 #include "../shared/ov/return_word.h"
 #undef SHARED_SLOT
 #undef SHARED_FN
@@ -126,7 +126,7 @@ void func_801287B8(void) {
 
 s32 func_801288B0(void) {
 
-    return guess_RequestResourceLoad(0, 0, &D_800AEFD0, D_801C7200, 0);
+    return guess_RequestResourceLoad(0, 0, &D_800AEFD0, engData_801A3234, 0);
 }
 
 
@@ -140,7 +140,7 @@ int func_801288E8(int arg0)
     int *p = &guess_g_CdReadList;
     *p = 0x60;
     guess_g_CdReadListDest = &D_800A2E20;
-    return ((int (*)(int, int, int *, int, int *))guess_RequestResourceLoad)(0, 0, &D_800AF558, D_801C7200, p);
+    return ((int (*)(int, int, int *, int, int *))guess_RequestResourceLoad)(0, 0, &D_800AF558, engData_801A3234, p);
 }
 
 
@@ -154,7 +154,7 @@ int func_80128940(int arg0)
     int *p = &guess_g_CdReadList;
     *p = 0x5e;
     guess_g_CdReadListDest = &D_800A2E20;
-    return ((int (*)(int, int, int *, int, int *))guess_RequestResourceLoad)(0, 0, &D_800AF560, D_801C7200, p);
+    return ((int (*)(int, int, int *, int, int *))guess_RequestResourceLoad)(0, 0, &D_800AF560, engData_801A3234, p);
 }
 
 s32 func_80128998(void)
@@ -163,12 +163,12 @@ s32 func_80128998(void)
     int *p = &guess_g_CdReadList;
     *p = 13;
     guess_g_CdReadListDest = &D_800A2E20;
-    return ((int (*)(int, int, int *, int, int *))guess_RequestResourceLoad)(0, 0, &D_800AECB0, D_801C7200, p);
+    return ((int (*)(int, int, int *, int, int *))guess_RequestResourceLoad)(0, 0, &D_800AECB0, engData_801A3234, p);
 }
 
 s32 func_801289F0(void) {
 
-    return guess_RequestResourceLoad(0, 0, &D_800AECB8, D_801C7200, 0);
+    return guess_RequestResourceLoad(0, 0, &D_800AECB8, engData_801A3234, 0);
 }
 
 #include "../shared/ov/func_80128A28.h"
@@ -180,10 +180,10 @@ s32 func_801289F0(void) {
 
 s32 func_80128C98(s32 arg0) {
 
-    s16 idx = D_80183EBC[arg0];
+    s16 idx = engData_8017EEB8[arg0];
 
     if (idx >= 0) {
-        guess_RequestResourceLoad(0, 0, (u8 *)&cdFileLocTable[idx], D_801C7200, 0);
+        guess_RequestResourceLoad(0, 0, (u8 *)&cdFileLocTable[idx], engData_801A3234, 0);
     } else {
         return 1;
     }
@@ -191,10 +191,10 @@ s32 func_80128C98(s32 arg0) {
 
 s32 func_80128CFC(s32 arg0) {
 
-    s16 idx = D_80183ECC[arg0];
+    s16 idx = engData_8017EEC8[arg0];
 
     if (idx >= 0) {
-        guess_RequestResourceLoad(0, 0, (u8 *)&cdFileLocTable[idx], D_801C7200, 0);
+        guess_RequestResourceLoad(0, 0, (u8 *)&cdFileLocTable[idx], engData_801A3234, 0);
     } else {
         return 1;
     }

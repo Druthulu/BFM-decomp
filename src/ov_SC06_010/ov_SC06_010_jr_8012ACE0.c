@@ -1362,10 +1362,10 @@ s16 func_80135480(void *param_1, s32 param_2, s16 *param_3, s16 *param_4)
             *m = 0x1000000 / ((Unkstruct_8001C9D0 *)param_1)->head.unk18.w.unk18.s;
             q1 = 0x1000000 / ((Unkstruct_8001C9D0 *)param_1)->head.unk18.w.unk1A.s;
             q2 = 0x1000000 / ((Unkstruct_8001C9D0 *)param_1)->head.unk18.w.unk1C.s;
-            D_801B0D70 = 0;
-            D_801B0D78 = 0;
-            D_801B0D74 = q1;
-            D_801B0D7C = q2;
+            engData_801A4460 = 0;
+            engData_801A4468 = 0;
+            engData_801A4464 = q1;
+            engData_801A446C = q2;
             func_80048EAC((void *)((s32)param_1 + 0x34), m);
             ApplyTransposeMatrixLV(m, &in0, &in0);
             ApplyRotMatrixLV(&in1, &in1);
@@ -1386,17 +1386,17 @@ s16 func_80135480(void *param_1, s32 param_2, s16 *param_3, s16 *param_4)
             vecin.vy = *(u16 *)(p + 8);
             vecin.vz = *(u16 *)(p + 0xC);
             ApplyRotMatrix(&vecin, &rotout);
-            D_801B0D90 = rotout.a;
-            D_801B0D94 = rotout.b;
-            D_801B0D98 = rotout.c;
+            engData_801A4480 = rotout.a;
+            engData_801A4484 = rotout.b;
+            engData_801A4488 = rotout.c;
             vecin.vx = *(u16 *)(p + 6);
             vecin.vy = *(u16 *)(p + 0xA);
             vecin.vz = *(u16 *)(p + 0xE);
             ApplyRotMatrix(&vecin, &rotout);
             engData_801A447C = 0;
-            D_801B0D92 = rotout.a;
-            D_801B0D96 = rotout.b;
-            D_801B0D9A = rotout.c;
+            engData_801A4482 = rotout.a;
+            engData_801A4486 = rotout.b;
+            engData_801A448A = rotout.c;
             result += 2;
             break;
         case 0x40000000:

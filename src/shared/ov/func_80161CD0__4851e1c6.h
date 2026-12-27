@@ -5,7 +5,7 @@ void func_80161CD0(int param_1, unsigned int param_2)
 
     if (param_2 < 8) {
         if (func_800CF8B4() != 0) {
-            guess_PlaySoundUnlessSkipped((&D_801815AC)[param_2]);
+            guess_PlaySoundUnlessSkipped((&engData_801816F0)[param_2]);
         }
     }
 }

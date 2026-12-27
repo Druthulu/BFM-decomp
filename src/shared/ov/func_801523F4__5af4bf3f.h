@@ -5,7 +5,7 @@ void func_801523F4(Unkstruct_80126B58 *arg0)
     s32 pad[4];
     s32 buf[4];
     s32 s0a;                    /* $s0 = buf */
-    s32 *s2a = &D_80180828; /* $s2 = &D_80180828 */
+    s32 *s2a = &engData_8018096C; /* $s2 = &engData_8018096C */
 
     ((void (*)(void *, s32))guess_SetWaitTimer_2)(arg0, 0);
     guess_StartPadVibration(&guess_g_RumblePatternFade);

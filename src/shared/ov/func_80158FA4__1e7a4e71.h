@@ -8,7 +8,7 @@ void func_80158FA4(Unkstruct_80126B58 *param_1)
     v0 = param_1->unk20.h;
     v0->unk10.w.unk12.u = (v0->unk10.w.unk12.u + 0x16) & 0xfff;
     if (((s32 (*)(void))guess_GetPadPressed)() & 0xf0) {
-        D_8018E860 = 1;
+        engData_801A45C0 = 1;
     }
     if (guess_GetTextWindowResult(param_1->unk198) != 0) {
         guess_CloseTextWindow(param_1->unk198);

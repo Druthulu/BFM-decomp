@@ -4,7 +4,7 @@
 s32 func_80145CEC() {
     extern s32 guess_g_PlayerModelObject; // Names ledger: config/names.tsv guess_g_PlayerModelObject
     extern s32 guess_g_PlayerTmdList; // Names ledger: config/names.tsv guess_g_PlayerTmdList
-    extern s32 D_80180C28;
+    extern s32 engData_801805B8;
     extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr[1]; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
     extern s32 D_8012707C;
     extern s32 D_8011DB10;
@@ -18,7 +18,7 @@ s32 func_80145CEC() {
     D_800AF7C8 = (s32 *)&D_801152C8;
     func_8001C320(&guess_g_PlayerModelObject, &guess_g_PlayerTmdList);
     *(s32 *)((s32)guess_g_PlayerModelPtr[0] + 0x28) = 0x7fff7fff;
-    D_80126B90 = (s32 *)&D_80180C28;
+    D_80126B90 = (s32 *)&engData_801805B8;
     *(u16 *)((s32)guess_g_PlayerModelPtr[0] + 0x18) = 0x1000;
     D_80126BC8 = 0x1000;
     D_80126BC0 = 0x1000;

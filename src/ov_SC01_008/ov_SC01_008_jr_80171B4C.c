@@ -262,7 +262,7 @@ void func_80173220(void * arg0)
 {
     if (((Unkstruct_80126B58 *)arg0)->unkB8.u & 0x4000) {
         guess_PlaySoundUnlessSkipped(0x516);
-        guess_StartPadVibration(&D_80182D08);
+        guess_StartPadVibration(&engData_80182180);
     }
     if (((Unkstruct_80126B58 *)arg0)->unkB8.u & 0x8000) {
         func_80171A1C(arg0);

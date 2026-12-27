@@ -5,16 +5,16 @@ int func_8016B834(Unkstruct_8011D030 *param_1, int param_2) {
     int *puVar2;
     Unkstruct_800B5BD8 *iVar1;
 
-    puVar2 = (int *)(D_8018EC88 + param_2 * 0x40);
-    puVar3 = D_80182498[param_1->unk2C.val.s];
+    puVar2 = (int *)(engData_801A49E8 + param_2 * 0x40);
+    puVar3 = engData_80181E28[param_1->unk2C.val.s];
     iVar1 = ((int (*)(void))guess_AllocSpriteObject)();
     if (iVar1 != 0) {
         guess_InitObjectKind6(iVar1, puVar2);
-        guess_BuildCircle12Points(puVar2, D_801824A0[param_2]);
+        guess_BuildCircle12Points(puVar2, engData_80181E30[param_2]);
         puVar2[0] = puVar3[param_2 * 2];
         puVar2[1] = puVar3[param_2 * 2 + 1];
         iVar1->head.unk4.u = iVar1->head.unk4.u | 0x50040000;
-        iVar1->head.unk18.w.unk1E.s = D_801824A8[param_2];
+        iVar1->head.unk18.w.unk1E.s = engData_80181E38[param_2];
     }
     return (s32)iVar1;
 }

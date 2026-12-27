@@ -3,7 +3,7 @@
 void func_80153D7C(Unkstruct_80126B58 *param_1)
 {
     guess_PlaySoundUnlessSkipped(0x451);
-    guess_SetAnimScript((s32 *)param_1, (s32)&D_80181078);
+    guess_SetAnimScript((s32 *)param_1, (s32)&engData_80180A08);
     func_80149020((s32 *)param_1);
     { u16 *q = &param_1->unk244.u; *q = param_1->unk4.i.hi.u; }
     param_1->unk246.u = param_1->unk8.i.hi.u;

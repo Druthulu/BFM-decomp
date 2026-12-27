@@ -22,16 +22,16 @@ extern s32 D_800A5E60;
 /* ==== end canonical-sig layer ==================================================== */
 
 void func_8013C98C(void) {
-    guess_ZeroMemory(&D_801A8D98, 8);
+    guess_ZeroMemory(&engData_801A44C0, 8);
     guess_g_MainCameraRefShakeY = 0;
     guess_g_MainCameraViewShakeY = 0;
 }
 
 void func_8013C9C4(void * arg0)
 {
-    D_801A8D98 = arg0;
-    D_801A8D9C = 0;
-    D_801A8D9D = 0;
+    engData_801A44C0 = arg0;
+    engData_801A44C4 = 0;
+    engData_801A44C5 = 0;
     if (func_80019198() == 0) {
         guess_StartPadVibration(&D_80062BC0);
     }
@@ -39,32 +39,32 @@ void func_8013C9C4(void * arg0)
 
 void func_8013CA14(void)
 {
-  int *base = &D_801A8D98;
+  int *base = &engData_801A44C0;
   signed char *p;
   unsigned char c;
   int t;
   if ((*base) != 0)
   {
-    c = D_801A8D9D;
+    c = engData_801A44C5;
     if (c == 0)
     {
-      p = (signed char *) ((((unsigned int) ((unsigned char) D_801A8D9C)) * 2) + D_801A8D98);
+      p = (signed char *) ((((unsigned int) ((unsigned char) engData_801A44C4)) * 2) + engData_801A44C0);
       t = (int) (*p);
       guess_g_MainCameraRefShakeY = t;
       guess_g_MainCameraViewShakeY = t;
-      D_801A8D9D = (unsigned char) p[1];
-      D_801A8D9C = D_801A8D9C + 1;
-      if (D_801A8D9D == 0)
+      engData_801A44C5 = (unsigned char) p[1];
+      engData_801A44C4 = engData_801A44C4 + 1;
+      if (engData_801A44C5 == 0)
       {
         guess_g_MainCameraRefShakeY = 0;
         guess_g_MainCameraViewShakeY = 0;
-        D_801A8D9C = 0;
+        engData_801A44C4 = 0;
         *base = 0;
       }
     }
     else
     {
-      D_801A8D9D = c - 1;
+      engData_801A44C5 = c - 1;
     }
   }
   return;

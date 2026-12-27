@@ -9,7 +9,7 @@ void func_80152DA8(Unkstruct_80126B58 *arg0)
     guess_PlaySoundUnlessSkipped(0x451);
     arg0->unkDE.s = 0x10;
     arg0->unkDF = 8;
-    guess_SetMoveVector(arg0, &D_80181024);
+    guess_SetMoveVector(arg0, &engData_801809B4);
     guess_SetVertSpeed(arg0, 0xFFE40000);
     guess_ClearStoodOnActor(arg0);
     guess_ClearTiltVectors(arg0);

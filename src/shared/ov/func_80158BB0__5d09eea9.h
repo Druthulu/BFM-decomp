@@ -1,8 +1,8 @@
 /* func_80158BB0 — shared body (overlay slot 0x80128158, h_exact 5d09eea9). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80158BB0(Unkstruct_80126B58 *arg0) {
-    if (D_8018E850 == 0) {
-        D_8018E850 = 1;
+    if (engData_801A45B0 == 0) {
+        engData_801A45B0 = 1;
     }
     guess_PlaySoundUnlessSkipped(0x456);
     guess_SetAnimScript(arg0, &D_800D58D8);

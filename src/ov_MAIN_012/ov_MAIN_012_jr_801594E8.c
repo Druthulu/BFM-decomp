@@ -151,7 +151,7 @@ void func_80159A20(Unkstruct_80126B58 *param_1)
     ((void (*)(void *))func_80158638)(param_1);
     ((void (*)(void *))func_8015126C)(param_1);
     ((void (*)(void *))func_8014900C)(param_1);
-    D_80180AC0[param_1->unk0 & 0x7fff](param_1);
+    engData_80181348[param_1->unk0 & 0x7fff](param_1);
     param_1->unk44.u |= 0x8000000;
     switch (param_1->unk0) {
     case 2:

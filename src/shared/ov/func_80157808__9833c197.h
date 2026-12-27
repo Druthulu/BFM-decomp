@@ -2,9 +2,9 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80157808(void *param_1)
 {
-    D_80181584[*(unsigned short *)((char *)param_1 + 2)]();
-    D_8018E848 = D_8018E848 - 1;
-    if (D_8018E848 == -1) {
+    engData_80180F14[*(unsigned short *)((char *)param_1 + 2)]();
+    engData_801A45A8 = engData_801A45A8 - 1;
+    if (engData_801A45A8 == -1) {
         func_801599A4(param_1);
         func_80159B3C(param_1);
     }

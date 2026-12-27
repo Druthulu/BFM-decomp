@@ -32,8 +32,8 @@ extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv
 
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern void func_800D23D0(void *a0);
-extern signed char D_8018F650[];
-extern signed char D_8018F664[];
+extern signed char engData_80181CF0[];
+extern signed char engData_80181D04[];
 
 
             /* 0x58 */
@@ -1106,7 +1106,7 @@ void func_80188D90(s32 a0) {
     p.flags.u = 0x50000000;
     p.unk20.v1.unk0[1].g = p.unk20.v1.unk0[1].b = p.unk20.v1.unk0[1].r >> 2;
 
-    q = D_8018F650;
+    q = engData_80181CF0;
     for (i = 0; i < 4; i++) {
         p.unk0.v0.v[0].vx = *q++;
         p.unk0.v0.v[0].vy = *q++;
@@ -1117,7 +1117,7 @@ void func_80188D90(s32 a0) {
         guess_AddPolyG4(&p, mtx);
     }
 
-    q = D_8018F664;
+    q = engData_80181D04;
     p.unk0.v0.v[0].vy = p.unk0.v0.v[2].vy = p.unk0.v0.v[3].vy = 0;
     p.unk0.v0.v[1].vx = p.unk0.v0.v[1].vy = 0;
     p.unk0.v0.v[1].vz = -0x20;

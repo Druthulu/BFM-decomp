@@ -417,7 +417,7 @@ Unkstruct_8011D030 *aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s
 
 #include "../shared/ov/func_80148D44.h"
 
-/* derived from asm: lui/addu/lw %lo(D_8018063C) indexed by (u16>>12)*4, then jalr, the handler taking the angle in $a0 as its first argument (P36 S103 agent c12: the missing copy was that argument);
+/* derived from asm: lui/addu/lw %lo(engData_80180780) indexed by (u16>>12)*4, then jalr, the handler taking the angle in $a0 as its first argument (P36 S103 agent c12: the missing copy was that argument);
  * the result is sign-extended from 16 bits => the table's functions return s16. */
 
 #include "../shared/ov/func_80148E54__261f84a2.h"
@@ -1203,11 +1203,11 @@ s32 func_8015094C(s32 param_1) {
     u8 *cam = ((u8 *)guess_g_MainCamera);
     s32 ret;
 
-    local = D_801903E0;
+    local = engData_801A3BC8;
     arg.x = *(short *)(param_1 + 6);
     arg.mid = guess_g_MainCameraRefPointY;
     arg.y = *(short *)(param_1 + 0xe);
-    ret = func_80021174(D_8018073C, (s32)&arg);
+    ret = func_80021174(engData_80180880, (s32)&arg);
     if (ret == 0) {
         {
             short cur = *(short *)(param_1 + 6);

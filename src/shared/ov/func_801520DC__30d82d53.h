@@ -7,7 +7,7 @@ void func_801520DC(Unkstruct_80126B58 *arg0)
     func_80149020(arg0);
     func_801472C8(arg0);
     arg0->unkDE.s = 0x10;
-    guess_SetMoveVector(arg0, &D_801807F8);
+    guess_SetMoveVector(arg0, &engData_8018093C);
     guess_SetVertSpeed(arg0, 0x40000);
     guess_ClearStoodOnActor(arg0);
     guess_ClearTiltVectors(arg0);

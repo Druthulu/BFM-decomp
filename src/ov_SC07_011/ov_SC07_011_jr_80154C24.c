@@ -270,7 +270,7 @@ SVECTOR *aF80156600(void* _arg0) __asm__("func_80156600");
 void func_80157788(int param_1)
 {
 
-    D_8018F220 = 300;
+    engData_801A45A8 = 300;
     ((void (*)(int, int))guess_SetState)(param_1, 7);
     func_801578C0(param_1);
 }
@@ -283,7 +283,7 @@ void func_80157788(int param_1)
 void func_801577C8(int param_1)
 {
 
-    D_8018F220 = 300;
+    engData_801A45A8 = 300;
     ((void (*)(int, int))guess_SetState)(param_1, 7);
     ((void (*)(s32))func_80157808)(param_1);
 }
@@ -296,9 +296,9 @@ void func_801577C8(int param_1)
 void func_80157808(void *param_1)
 {
 
-    D_8018098C[*(unsigned short *)((char *)param_1 + 2)]();
-    D_8018F220 = D_8018F220 - 1;
-    if (D_8018F220 == -1) {
+    engData_80180F14[*(unsigned short *)((char *)param_1 + 2)]();
+    engData_801A45A8 = engData_801A45A8 - 1;
+    if (engData_801A45A8 == -1) {
         func_801599A4(param_1);
         func_80159B3C(param_1);
     }
@@ -320,7 +320,7 @@ void func_801578C0(s32 param_1)
     guess_SetAnimScript((s32 *)param_1, (s32)&D_800D5128);
     ((void (*)(s32 *, s32))guess_SetTexAnim)((s32 *)param_1, 0x15);
     guess_PlaySoundUnlessSkipped(0xC20);
-    ((void (*)(s32 *, s32))guess_SetMoveVector)((s32 *)param_1, (s32)&D_8018096C);
+    ((void (*)(s32 *, s32))guess_SetMoveVector)((s32 *)param_1, (s32)&engData_80180EF4);
     ((void (*)(s32, s32 *, s32, s32))guess_SpawnSmallObjectAtOrigin)(4, (s32 *)param_1, 7, 0);
     ((void (*)(s32, s32 *, s32, s32))guess_SpawnSmallObjectAtOrigin)(5, (s32 *)param_1, 9, 0);
     ((void (*)(s32 *))guess_NextStep)((s32 *)param_1);
@@ -404,7 +404,7 @@ void func_80158038(void * param)
     ((Unkstruct_80126B58 *)param)->unk1AA = 0xe;
     guess_SetAnimScript((s32 *)param, (s32)&D_800D51E0);
     guess_SetTexAnim(param, 0x15);
-    guess_SetMoveVector((s32 *)param, &D_801809A0);
+    guess_SetMoveVector((s32 *)param, &engData_80180F28);
     ((Unkstruct_80126B58 *)param)->unk234.val = 0;
     guess_SpawnSmallObjectAtOrigin(5, param, 0xc, 0);
     guess_PlaySoundUnlessSkipped(0x455);
@@ -496,9 +496,9 @@ void func_80158038(void * param)
 
 void func_8015879C(s32 param_1) {
 
-    D_8018F228 = 0;
-    D_8018F234 = 1;
-    D_8018F238 = 0;
+    engData_801A45B0 = 0;
+    engData_801A45BC = 1;
+    engData_801A45C0 = 0;
     ((Unkstruct_8015879C_2 *)param_1)->unkA8.u = 0;
     ((void (*)(void))guess_ClearHideRequest221)();
     ((void (*)(s32))guess_ClearHideRequest220)(param_1);
@@ -515,9 +515,9 @@ void func_8015879C(s32 param_1) {
 
 void func_80158814(void *arg0) {
 
-    D_8018F228 = 0;
-    D_8018F234 = 1;
-    D_8018F238 = 0;
+    engData_801A45B0 = 0;
+    engData_801A45BC = 1;
+    engData_801A45C0 = 0;
     ((Unkstruct_80158814_2 *)arg0)->unkA8.s = 0;
     ((void (*)(void))guess_ClearHideRequest221)();
     ((void (*)(void *))guess_ClearHideRequest220)(arg0);
@@ -529,5 +529,5 @@ void func_80158814(void *arg0) {
 void func_80158880(s32 *param) {
 
     func_80149020(param);
-    D_80180A1C[((Unkstruct_80126B58 *)param)->unk4F](param);
+    engData_80180FA4[((Unkstruct_80126B58 *)param)->unk4F](param);
 }

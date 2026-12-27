@@ -32,7 +32,7 @@ s32 func_80138C60(struct S8013A0A4 *arg0, s32 arg1)
         }
     }
 
-    arg0->unk24.v = D_8017F848[idx];
+    arg0->unk24.v = engData_8017F1D8[idx];
 
     func_80139BE0(arg0);
     func_80139C7C((u8 *)arg0);

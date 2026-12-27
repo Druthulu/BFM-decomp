@@ -119,7 +119,7 @@ void func_80145A2C(void) {
 void func_80145CEC(void) {
     extern s32 guess_g_PlayerModelObject; // Names ledger: config/names.tsv guess_g_PlayerModelObject
     extern s32 guess_g_PlayerTmdList; // Names ledger: config/names.tsv guess_g_PlayerTmdList
-    extern s32 D_8017FD30;
+    extern s32 engData_801805B8;
     extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr[1]; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
     extern s32 D_8012707C;
     extern s32 D_8011DB10;
@@ -134,7 +134,7 @@ void func_80145CEC(void) {
     D_800AF7C8 = (s32 *)&D_801152C8;
     func_8001C320(&guess_g_PlayerModelObject, &guess_g_PlayerTmdList);
     *(s32 *)((s32)guess_g_PlayerModelPtr[0] + 0x28) = 0x7fff7fff;
-    D_80126B90 = (s32 *)&D_8017FD30;
+    D_80126B90 = (s32 *)&engData_801805B8;
     *(u16 *)((s32)guess_g_PlayerModelPtr[0] + 0x18) = 0x1000;
     D_80126BC8 = 0x1000;
     D_80126BC0 = 0x1000;
@@ -697,7 +697,7 @@ int func_80148AFC(void *a0) {
 
 #include "../shared/ov/func_80148D44.h"
 
-/* derived from asm: lui/addu/lw %lo(D_8017FEF8) indexed by (u16>>12)*4, then jalr, the handler taking the angle in $a0 as its first argument (P36 S103 agent c12: the missing copy was that argument);
+/* derived from asm: lui/addu/lw %lo(engData_80180780) indexed by (u16>>12)*4, then jalr, the handler taking the angle in $a0 as its first argument (P36 S103 agent c12: the missing copy was that argument);
  * the result is sign-extended from 16 bits => the table's functions return s16. */
 
 s32 func_80148E54(Unkstruct_80126B58 *arg0) {
@@ -708,7 +708,7 @@ s32 func_80148E54(Unkstruct_80126B58 *arg0) {
 
     switch (arg0->unkA9) {
     case 0x41:
-        return D_8017FEF8[arg0->unkAA.u >> 12](tmp);
+        return engData_80180780[arg0->unkAA.u >> 12](tmp);
     case 0x53:
     case 0x73:
         if ((arg0->unkAE & 0xFF) == 0x80 && (arg0->unkAE >> 8) == 0x80) {
@@ -948,7 +948,7 @@ s32 func_80148E54(Unkstruct_80126B58 *arg0) {
 
 s32 func_80149FB0(Unkstruct_80126B58 *a0) {
 
-    s32 *p = &D_8017FF38[0];
+    s32 *p = &engData_801807C0[0];
     s32 v = *p;
     u8 *q = &guess_g_PlayerRecord;
     s32 loc;
@@ -1770,11 +1770,11 @@ s32 func_8015094C(Unkstruct_80126B58 *param_1) {
     Unkstruct_80126948 *cam = ((u8 *)guess_g_MainCamera);
     s32 ret;
 
-    local = D_801836B0;
+    local = engData_801A3BC8;
     arg.x = param_1->unk4.i.hi.s;
     arg.mid = guess_g_MainCameraRefPointY;
     arg.y = param_1->unkC.i.hi.s;
-    ret = func_80021174(D_8017FFF8, (s32)&arg);
+    ret = func_80021174(engData_80180880, (s32)&arg);
     if (ret == 0) {
         {
             short cur = param_1->unk4.i.hi.s;
@@ -1819,7 +1819,7 @@ void func_80150B28(Unkstruct_80126B58 *param_1) {
         idx = param_1->unk16C;
         if (idx != 0 && idx < 0x26) {
             sub = idx - 1;
-            D_8017FFFC[sub]();
+            engData_80180884[sub]();
         }
     }
     param_1->unk16C = 0;
@@ -2077,7 +2077,7 @@ void func_801520DC(Unkstruct_80126B58 *arg0)
     func_80149020(arg0);
     func_801472C8(arg0);
     arg0->unkDE.s = 0x10;
-    guess_SetMoveVector(arg0, &D_801800B4);
+    guess_SetMoveVector(arg0, &engData_8018093C);
     guess_SetVertSpeed(arg0, 0x40000);
     guess_ClearStoodOnActor(arg0);
     guess_ClearTiltVectors(arg0);
@@ -2120,7 +2120,7 @@ void func_801523F4(Unkstruct_80126B58 *arg0)
     s32 pad[4];
     s32 buf[4];
     s32 s0a;                    /* $s0 = buf */
-    Blk16_956C *s2a = (Blk16_956C *)((s32)&D_801800E4); /* $s2 = &D_801800E4 */
+    Blk16_956C *s2a = (Blk16_956C *)((s32)&engData_8018096C); /* $s2 = &engData_8018096C */
 
     ((void (*)(void *, s32))guess_SetWaitTimer_2)(arg0, 0);
     guess_StartPadVibration(&guess_g_RumblePatternFade);
@@ -2187,7 +2187,7 @@ void func_801528B0(Unkstruct_80126B58 *arg0)
     guess_SetAnimScript(arg0, &D_800D5880);
     guess_PlaySoundUnlessSkipped(0x451);
     arg0->unkDE.s = 0x10;
-    guess_SetMoveVector(arg0, &D_801800FC);
+    guess_SetMoveVector(arg0, &engData_80180984);
     guess_SetVertSpeed(arg0, 0xFFF00000);
     guess_ClearStoodOnActor(arg0);
     guess_ClearTiltVectors(arg0);
@@ -2248,7 +2248,7 @@ void func_80152DA8(Unkstruct_80126B58 *arg0)
     guess_PlaySoundUnlessSkipped(0x451);
     arg0->unkDE.s = 0x10;
     arg0->unkDF = 8;
-    guess_SetMoveVector(arg0, &D_8018012C);
+    guess_SetMoveVector(arg0, &engData_801809B4);
     guess_SetVertSpeed(arg0, 0xFFE40000);
     guess_ClearStoodOnActor(arg0);
     guess_ClearTiltVectors(arg0);
@@ -2390,7 +2390,7 @@ void func_80153D7C(Unkstruct_80126B58 *param_1)
 {
 
     guess_PlaySoundUnlessSkipped(0x451);
-    guess_SetAnimScript((s32 *)param_1, (s32)&D_80180180);
+    guess_SetAnimScript((s32 *)param_1, (s32)&engData_80180A08);
     func_80149020((s32 *)param_1);
     { u16 *q = &param_1->unk244.u; *q = param_1->unk4.i.hi.u; }
     param_1->unk246.u = param_1->unk8.i.hi.u;

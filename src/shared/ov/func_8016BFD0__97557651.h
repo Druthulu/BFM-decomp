@@ -29,10 +29,10 @@ void func_8016BFD0(Unkstruct_8011D030 *a0, CVECTOR *a1, CVECTOR *a2, SVECTOR *a3
     buf.t[0] = v1.x;
     buf.t[1] = v1.y;
     buf.t[2] = v1.z;
-    ((void(*)())guess_RotTransSVWithMatrix)(&buf, &D_80181D0C, (s32)a4);
-    ((void(*)())guess_RotTransSVWithMatrix)(&buf, &D_80181D14, (s32)a4 + 8);
-    ((void(*)())guess_RotTransSVWithMatrix)(&buf, &D_80181D1C, (s32)a4 + 0x10);
-    ((void(*)())guess_RotTransSVWithMatrix)(&buf, &D_80181D24, (s32)a4 + 0x18);
+    ((void(*)())guess_RotTransSVWithMatrix)(&buf, &engData_80181E50, (s32)a4);
+    ((void(*)())guess_RotTransSVWithMatrix)(&buf, &engData_80181E58, (s32)a4 + 8);
+    ((void(*)())guess_RotTransSVWithMatrix)(&buf, &engData_80181E60, (s32)a4 + 0x10);
+    ((void(*)())guess_RotTransSVWithMatrix)(&buf, &engData_80181E68, (s32)a4 + 0x18);
 
     a4->unk0.v1.unk0.v0.v0.vz = 0;
     a4->unk0.v1.unk0.v0.v1.vz = 0;
