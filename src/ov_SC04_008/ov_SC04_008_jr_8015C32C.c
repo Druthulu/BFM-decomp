@@ -25,9 +25,8 @@ extern s32 func_8014ED28(Unkstruct_80126B58 *a0);
 extern void func_80161D20(Unkstruct_80126B58 *, u32);
 extern u16 D_801270C0;
 
-extern void guess_EnterState9(s32*);
 
-#include "../shared/ov/func_8015C32C__t3981b386.h"
+#include "../shared/ov/func_8015C32C.h"
 
 
 #define SHARED_FN func_8015C6A4
@@ -53,7 +52,7 @@ extern void guess_EnterState9(s32*);
 // @class: struct
 // @unstuck(P36): none — MATCH (match_one 88/88); fn-ptr-array dispatch, top-level if/else needed branch-polarity invert (small block falls through, big block at L854)
 
-#include "../shared/ov/func_8015C7E4__4914f801.h"
+#include "../shared/ov/func_8015C7E4.h"
 
 
 
@@ -61,14 +60,14 @@ extern void guess_EnterState9(s32*);
 // @class: struct
 // @unstuck(P36): none — dispatch + control flow on a single callee-saved param; expect MATCH
 
-#include "../shared/ov/func_8015C944__7ffb977d.h"
+#include "../shared/ov/func_8015C944.h"
 
 
 
 // @class: schedule
 // @unstuck(P36): none — MATCH (goto forces the func_80161240 block to the function tail; bnez-to-end layout vs early-return fall-through)
 
-#include "../shared/ov/func_8015CA28__7636e5de.h"
+#include "../shared/ov/func_8015CA28.h"
 
 
 #include "../shared/ov/func_8015CB94.h"
@@ -128,7 +127,7 @@ extern void guess_EnterState9(s32*);
 
 
 
-#include "../shared/ov/func_8015CD20__e74c4394.h"
+#include "../shared/ov/func_8015CD20.h"
 
 
 
@@ -162,13 +161,11 @@ extern void guess_EnterState9(s32*);
 // @class: struct
 // @unstuck(P36): none — MATCH (pending gate)
 
-extern void (*engData_801812A4[])(void *);
 
-#include "../shared/ov/func_8015D104__c9b75610.h"
+#include "../shared/ov/func_8015D104.h"
 
-extern void (*engData_801812A4[])(void*);
 
-#include "../shared/ov/func_8015D1B8__1d96adc0.h"
+#include "../shared/ov/func_8015D1B8.h"
 
 
 
@@ -214,11 +211,10 @@ extern void *memcpy(void *dst, const void *src, u32 n);
 // @class: loose-typing
 // @unstuck(P36): none — MATCH (field 0xb8 compared as u16 == 0x8000, not s16 == -0x8000)
 
-#include "../shared/ov/func_8015D5E8__f1f71c2f.h"
+#include "../shared/ov/func_8015D5E8.h"
 
-extern void (*engData_801812A4[])(void *);
 
-#include "../shared/ov/func_8015D738__d338deef.h"
+#include "../shared/ov/func_8015D738.h"
 
 
 #include "../shared/ov/func_8015DA5C.h"
@@ -244,9 +240,8 @@ extern void (*engData_801812A4[])(void *);
 // @class: struct
 // @unstuck(P36): none — MATCH (mirrors byte-matched func_8015F89C/func_8015F9A4 in same overlay)
 
-extern void (*engData_801812A4[])(void *);
 
-#include "../shared/ov/func_8015DBD4__4a299ae8.h"
+#include "../shared/ov/func_8015DBD4.h"
 
 
 #include "../shared/ov/func_8015DC84.h"
@@ -282,9 +277,8 @@ extern void (*engData_801812A4[])(void *);
 // @class: struct
 // @unstuck(P36): none — MATCH (mirrors byte-matched func_8015F89C/func_8015F9A4 in same overlay)
 
-extern void (*engData_801812A4[])(void *);
 
-#include "../shared/ov/func_8015DF34__974d4915.h"
+#include "../shared/ov/func_8015DF34.h"
 
 
 #include "../shared/ov/func_8015DFE4.h"
@@ -322,9 +316,8 @@ extern void (*engData_801812A4[])(void *);
 // @class: struct
 // @unstuck(P36): none — MATCH (pending whole-binary gate); fn-ptr table folds %lo via extern array, 0x234 single word store
 
-extern void (*engData_801812A4[])(void*);
 
-#include "../shared/ov/func_8015E344__2b28f966.h"
+#include "../shared/ov/func_8015E344.h"
 
 
 #include "../shared/ov/func_8015E40C.h"
@@ -347,9 +340,8 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 // @unstuck(P36): none — MATCH (clean -O2 reconstruction; table-of-fnptr indexed by param_1[0])
 
 /* function-pointer dispatch table */
-extern void (*engData_801812A4[])(void*);
 
-#include "../shared/ov/func_8015E698__e492ef12.h"
+#include "../shared/ov/func_8015E698.h"
 
 
 #include "../shared/ov/func_8015E714.h"
@@ -375,9 +367,8 @@ extern void (*engData_801812A4[])(void*);
 
 #include "../shared/ov/func_8015E9B8.h"
 
-extern void (*engData_801812A4[])(void *);
 
-#include "../shared/ov/func_8015EA3C__47c5b5e8.h"
+#include "../shared/ov/func_8015EA3C.h"
 
 
 #include "../shared/ov/func_8015ED6C.h"
@@ -405,9 +396,8 @@ extern void (*engData_801812A4[])(void *);
 
 
 
-extern void (*engData_801812A4[])(void *);
 
-#include "../shared/ov/func_8015EEE0__a0a6f262.h"
+#include "../shared/ov/func_8015EEE0.h"
 
 
 #define SHARED_FN func_8015EF9C
@@ -431,9 +421,8 @@ extern void (*engData_801812A4[])(void *);
 
 #include "../shared/ov/func_8015F080.h"
 
-extern void (*engData_801812A4[])(void *);
 
-#include "../shared/ov/func_8015F118__72104a89.h"
+#include "../shared/ov/func_8015F118.h"
 
 
 #include "../shared/ov/func_8015F260.h"
@@ -456,12 +445,11 @@ extern void (*engData_801812A4[])(void *);
 #include "../shared/ov/func_8015F380.h"
 
 
-extern void (*engData_801812A4[])(void *);
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32, void*, s32, s32, s32, s32, s32);
 extern s32 func_8014ED28(Unkstruct_80126B58 *a0);
 
-#include "../shared/ov/func_8015F448__ecce76ca.h"
+#include "../shared/ov/func_8015F448.h"
 
 
 #include "../shared/ov/func_8015F738.h"
@@ -484,17 +472,15 @@ extern s32 func_8014ED28(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_8015F848.h"
 
 
-extern void (*engData_801812A4[])(void *);
 
-#include "../shared/ov/func_8015F89C__44cecb64.h"
+#include "../shared/ov/func_8015F89C.h"
 
 
 #include "../shared/ov/func_8015F948.h"
 
 
-extern void (*engData_801812A4[])(void *);
 
-#include "../shared/ov/func_8015F9A4__9596764a.h"
+#include "../shared/ov/func_8015F9A4.h"
 
 
 #define SHARED_FN func_8015FA24
@@ -513,20 +499,18 @@ extern void (*engData_801812A4[])(void *);
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern void (*engData_801812A4[])(void *);
 
-#include "../shared/ov/func_8015FAE8__0dd4cbc4.h"
+#include "../shared/ov/func_8015FAE8.h"
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32, void*, s32, s32, s32, s32, s32);
 
-#include "../shared/ov/func_8015FBE0__7e0b6b06.h"
+#include "../shared/ov/func_8015FBE0.h"
 
 // @class: struct
 // @unstuck(P36): none — MATCH (indexed fn-ptr table call + byte-offset struct stores; mirrors sibling func_801599A4 idiom)
 
-extern void (*engData_801812A4[])(void *);
 
-#include "../shared/ov/func_8015FCC8__a0e69ecd.h"
+#include "../shared/ov/func_8015FCC8.h"
 
 
 
@@ -543,16 +527,14 @@ extern void (*engData_801812A4[])(void *);
 // @unstuck(P36): none — MATCH expected (fn-ptr-table dispatch + ushort struct fields)
 
 
-extern void (*engData_801812A4[])(void*);
 
-#include "../shared/ov/func_8015FE70__cddeae33.h"
+#include "../shared/ov/func_8015FE70.h"
 
-extern void (*engData_801812A4[])(void *);
 extern u16 D_801270C0;
 
 extern void func_80150820(Unkstruct_80126B58 *, s32);
 
-#include "../shared/ov/func_8015FF20__387c90f3.h"
+#include "../shared/ov/func_8015FF20.h"
 
 
 #include "../shared/ov/func_8016004C.h"
@@ -581,9 +563,8 @@ extern void func_80150820(Unkstruct_80126B58 *, s32);
 #include "../shared/ov/func_80160244.h"
 
 
-extern void (*engData_801812A4[])(void*);
 
-#include "../shared/ov/func_801602A4__e140e325.h"
+#include "../shared/ov/func_801602A4.h"
 
 
 #define SHARED_FN func_8016032C
@@ -614,11 +595,10 @@ extern void (*engData_801812A4[])(void*);
 
 
 /* data */
-extern void (*engData_801812A4[])(void *);
 
 /* callees (engine_core.h canonical sigs) */
 
-#include "../shared/ov/func_80160534__572e0905.h"
+#include "../shared/ov/func_80160534.h"
 
 
 #include "../shared/ov/func_801607B8.h"
@@ -645,9 +625,8 @@ extern void (*engData_801812A4[])(void *);
 // @unstuck(P36): none — MATCH (function-pointer table folds %lo via extern array indexed by halfword)
 
 
-extern void (*engData_801812A4[])(void*);
 
-#include "../shared/ov/func_80160920__f5fec854.h"
+#include "../shared/ov/func_80160920.h"
 
 
 
@@ -656,9 +635,8 @@ extern void (*engData_801812A4[])(void*);
 // @unstuck(P36): none — MATCH (pending byte-gate); function-pointer table %lo-fold via extern array
 
 /* function-pointer dispatch table; indexed by *param_1 (×4 = ptr size) */
-extern void (*engData_801812A4[])(void*);
 
-#include "../shared/ov/func_801609B8__0311db50.h"
+#include "../shared/ov/func_801609B8.h"
 
 
 #include "../shared/ov/func_80160A28.h"
@@ -690,9 +668,8 @@ extern void (*engData_801812A4[])(void*);
 // @class: struct
 // @unstuck(P36): none — MATCH (mirrors byte-matched func_8015DBD4 in same overlay; dispatch via engData_801812A4 + guess_SetState/func_80159B70 tail, func_80161208 else)
 
-extern void (*engData_801812A4[])(void *);
 
-#include "../shared/ov/func_80160D10__0a67e5f3.h"
+#include "../shared/ov/func_80160D10.h"
 
 
 #include "../shared/ov/func_80160DEC.h"
@@ -720,9 +697,8 @@ extern void (*engData_801812A4[])(void *);
 // @class: struct
 // @unstuck(P36): none — MATCH
 
-extern void (*engData_801812A4[])(void *);
 
-#include "../shared/ov/func_80161034__06792f0d.h"
+#include "../shared/ov/func_80161034.h"
 
 
 #include "../shared/ov/func_80161094.h"

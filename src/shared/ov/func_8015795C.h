@@ -11,7 +11,7 @@ void func_8015795C(Unkstruct_80126B58 *param_1)
         param_1->unk2C.val = 0;
     }
     guess_SetVelocityFromMoveVector(param_1);
-    ((void (*)(void *))guess_ApplyVelocity)(param_1);
+    guess_ApplyVelocity(param_1);
     guess_AddVertSpeed(param_1, 0x1a000);
     guess_ApplyVertSpeed(param_1);
     iVar1 = ((int (*)(void *))func_8014ED28)(param_1);

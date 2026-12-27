@@ -4,6 +4,6 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 /* guess_GetPlayerFramePointsB: reads the two s8 point triples at bytes 8-13 of the player's current animation frame entry into the s16 vectors a0 and a1
  * Confidence low, xref chain: func_801485B8(*(guess_g_PlayerModelPtr + 0x20) - 0x8, a0, a1); func_80165E90 tests them when +0x44 bit 29 is set
  * Names ledger: config/names.tsv guess_GetPlayerFramePointsB */
-void guess_GetPlayerFramePointsB(s32 a0, s32 a1) {
+void guess_GetPlayerFramePointsB(s16 *a0, s16 *a1) {
     func_801485B8(guess_g_PlayerModelPtr->head.unk20.s - 0x8, a0, a1);
 }

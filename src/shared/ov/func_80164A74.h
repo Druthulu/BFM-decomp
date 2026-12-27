@@ -5,7 +5,7 @@ void func_80164A74(s32 *a0) {
     s32 sp10[2];
     s32 sp18[2];
     s32 s1 = a0[0x4C / 4];
-    guess_GetPlayerFramePointsB((s32)sp10, (s32)sp18);
+    guess_GetPlayerFramePointsB(sp10, sp18);
     func_80015954((s32)sp10, (s32)a0 + 4);
     guess_TransformPosByObjMatrix(s1, (s32)a0 + 4);
 }

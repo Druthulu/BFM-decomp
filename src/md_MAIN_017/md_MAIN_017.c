@@ -28,10 +28,10 @@ void func_800CAEC0(Unkstruct_80126B58 *a0) {
 }
 
 
-void func_800CAF2C(u8 *a0) {
+void func_800CAF2C(Unkstruct_80126B58 *a0) {
 
     if (D_80078EC8 == 0) {
-        func_80165840();
+        func_80165840(a0);
         func_80165A20((s32)a0);
     } else {
         D_80078EA4 = 0;

@@ -10,7 +10,7 @@ void func_80156B74(Unkstruct_80126B58 *param_1, u32 param_2, u8 *param_3) {
     D_801270A8.vz = 0;
     if (param_2 == 0) {
         if (v1->unk20.s != 0) {
-            ((void (*)(void *, void *))guess_GetPlayerFramePointsA)(local_28, &auStack_20);
+            guess_GetPlayerFramePointsA(local_28, &auStack_20);
             D_80126AF0[0].vx = local_28[0];
             D_80126AF0[0].vy = local_28[1];
             D_80126AF0[0].vz = local_28[2];
@@ -24,7 +24,7 @@ void func_80156B74(Unkstruct_80126B58 *param_1, u32 param_2, u8 *param_3) {
     }
     if (param_2 != 1) goto L_not1;
     if (v1->unk20.s != 0) {
-        ((void (*)(void *, void *))guess_GetPlayerFramePointsB)(local_28, &auStack_20);
+        guess_GetPlayerFramePointsB(local_28, &auStack_20);
         D_80126AF0[0].vx = local_28[0];
         D_80126AF0[0].vy = local_28[1];
         D_80126AF0[0].vz = local_28[2];

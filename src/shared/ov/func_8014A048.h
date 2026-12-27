@@ -14,7 +14,7 @@ s32 func_8014A048(Unkstruct_80126B58 *param_1) {
         if ((param_1->unkAC.u & 0x10) == 0) {
             return 0;
         }
-        if (((s32 (*)(void *))func_8014BEF8)(param_1) == 0) {
+        if (func_8014BEF8(param_1) == 0) {
             goto ret0;
         }
     }

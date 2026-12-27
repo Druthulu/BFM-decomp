@@ -4,7 +4,7 @@ void func_80157AC8(Unkstruct_80126B58 *param_1)
 {
     param_1->unk44.u = param_1->unk44.u | 2;
     ((s32 (*)(void *, s32, s32, s32))guess_AddMoveVectorThenSetVelocity)(param_1, 0, 0, 0x10000);
-    ((void (*)(void *))guess_ApplyVelocity)(param_1);
+    guess_ApplyVelocity(param_1);
     if (((s32 (*)(void *))func_80161208)(param_1) == 0) {
         if (param_1->unk2C.val > 0) {
             func_8016706C(4);

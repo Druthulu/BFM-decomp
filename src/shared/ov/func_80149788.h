@@ -3,6 +3,6 @@
 /* guess_StartChargedSquareAction: enters player state 0x15 (func_8015F7A0: guess_SetState(a0, 0x15) and its first step), the action after guess_IsChargedSquarePressed
  * Confidence low, xref chain: func_8015F7A0(a0): guess_SetState(a0, 0x15), func_8015F7D4 runs D_80180D58[+0x2]; called only after guess_IsChargedSquarePressed
  * Names ledger: config/names.tsv guess_StartChargedSquareAction */
-void guess_StartChargedSquareAction(void) {
-    KR_AS(void, func_8015F7A0)();
+void guess_StartChargedSquareAction(Unkstruct_80126B58 *a0) {
+    func_8015F7A0(a0);
 }

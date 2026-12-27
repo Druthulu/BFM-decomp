@@ -5,7 +5,7 @@ extern void func_80161D20(Unkstruct_80126B58 *, u32);
 void func_80157BC8(Unkstruct_80126B58 *a0) {
     s32 s1;
     guess_AddMoveVectorThenSetVelocity(a0, 0, 0, 0x10000);
-    guess_ApplyVelocity((s32 *)a0);
+    guess_ApplyVelocity(a0);
     guess_AddVertSpeed(a0, 0x1A000);
     guess_ApplyVertSpeed(a0);
     if (((s32 (*)(void *))func_8014ED28)(a0) != 0) {

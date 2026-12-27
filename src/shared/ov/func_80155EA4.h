@@ -5,7 +5,7 @@ void func_80155EA4(Unkstruct_80126B58 *arg0) {
     s32 spill[4];  /* forces the 0x28 frame the target reserves */
     arg0->unk44.s |= 2;
     guess_AddMoveVectorThenSetVelocity((s32)arg0, 0, 0, 0x8000);
-    guess_ApplyVelocity((s32 *)arg0);
+    guess_ApplyVelocity(arg0);
     if ((guess_g_FrameCounter & 3) == 0) {
         guess_SpawnSmallObjectType2((s32)arg0, 2);
     }

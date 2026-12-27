@@ -29,7 +29,7 @@ void func_800CCBCC(Unkstruct_80126B58 *a0)
     guess_AddVertSpeed(a0, 0x1A000);
     guess_ApplyVertSpeed(a0);
     guess_AddMoveVectorThenSetVelocity(a0, 0, 0, 0);
-    guess_ApplyVelocity((s32 *)a0);
+    guess_ApplyVelocity(a0);
     if (((s32 (*)(void *))func_8014ED28)(a0) != 0) {
         guess_ClearMoveVector(a0);
     }
@@ -68,7 +68,7 @@ void func_800CCD04(void *a0) {
     guess_AddVertSpeed((s32)a0, 0x1A000);
     guess_ApplyVertSpeed((s32)a0);
     guess_AddMoveVectorThenSetVelocity((s32)a0, 0, 0, 0);
-    guess_ApplyVelocity((s32 *)a0);
+    guess_ApplyVelocity(a0);
     if (((int (*)(int))func_8014ED28)((s32)a0) != 0) {
         guess_ClearMoveVector((s32)a0);
     }

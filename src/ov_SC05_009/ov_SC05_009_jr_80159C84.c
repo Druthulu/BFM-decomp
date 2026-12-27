@@ -15,7 +15,7 @@ extern s32 func_8014ED28(Unkstruct_80126B58 *a0);
 
 /* canonical sigs (engine_core.h); arity-mismatched call sites use a fn-ptr cast (§17a-1) */
 
-#include "../shared/ov/func_80159C84__t35d631a2.h"
+#include "../shared/ov/func_80159C84.h"
 
 
 #include "../shared/ov/func_8015A1C8.h"
@@ -40,15 +40,8 @@ extern s32 func_8014ED28(Unkstruct_80126B58 *a0);
 
 
 
-/* func_8015A3C8 (ov_SC01_077_after, 493 ins, jtbl_801D8B34) — Phase 26 crack
- * Entity air/fall update: 7-case switch (0/1/2/6 shared, 3/4/5 own, no default block),
- * then a big velocity-clamp tail with a nested char switch (0x41 / 0x53+0x73).
- * PIN-FREE. Offset-pure (s32 arg0 + raw offsets) — x134 template-safe.
- */
 
-extern void guess_EnterState9(s32 *a0);
-
-#include "../shared/ov/func_8015A3C8__t79794336.h"
+#include "../shared/ov/func_8015A3C8.h"
 
 #include "../shared/ov/func_8015AB7C.h"
 
@@ -58,7 +51,7 @@ extern void guess_EnterState9(s32 *a0);
 // @class: plumbing
 // @stuck: none — MATCH (param held in $s0 across 3 calls; lhu 0x16E; &engData_80181238 arg)
 
-#include "../shared/ov/func_8015AC48__dbe79dca.h"
+#include "../shared/ov/func_8015AC48.h"
 
 
 #include "../shared/ov/func_8015AC90.h"

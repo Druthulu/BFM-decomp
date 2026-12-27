@@ -11,7 +11,7 @@ void func_8016A08C(Unkstruct_8011D030 *param_1) {
     s16 sVar2;
     if (D_80078EBF != 0) {
         s1 = buf18;
-        ((void (*)(void *, void *))guess_GetPlayerFramePointsB)(buf20, s1);
+        guess_GetPlayerFramePointsB(buf20, s1);
         param_1->unk30.val.s = (s32)(u32)D_80078EBF - 0x18;
         if ((s32)((u32)D_80078EBF - 0x18) >= 0) {
             func_8016A290(param_1, buf20, s1);

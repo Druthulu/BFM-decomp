@@ -9,7 +9,7 @@
 
 /* canonical sigs (engine_core.h); arity-mismatched call sites use a fn-ptr cast (§17a-1) */
 
-#include "../shared/ov/func_80159C84__e2cb2ce3.h"
+#include "../shared/ov/func_80159C84.h"
 
 
 #include "../shared/ov/func_8015A1C8.h"

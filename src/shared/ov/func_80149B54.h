@@ -8,7 +8,7 @@ s32 guess_IsTrianglePressed(Unkstruct_80126B58 *arg0)
     s32 var_v0;
     u32 temp;
     if ((arg0->unk44.u & 0x400) != 0) { var_v0 = 0; goto end; }
-    if (((s32(*)(void *))func_8014BEF8)(arg0) == 0) { var_v0 = 0; goto end; }
+    if (func_8014BEF8(arg0) == 0) { var_v0 = 0; goto end; }
     temp = arg0->unkAC.u & 0x10;
     var_v0 = temp != 0;
 end:

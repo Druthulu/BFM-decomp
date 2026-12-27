@@ -3,7 +3,7 @@
 /* guess_EnterState11: puts a0's state machine in state 0x11 (guess_SetState) and runs that state's step 0 at once
  * Confidence medium, code inference: guess_SetState(a0, 0x11); func_8015E8E8 calls step table[+0x2]; the standing step enters it when guess_IsR1Held returns 1
  * Names ledger: config/names.tsv guess_EnterState11 */
-void guess_EnterState11(s32 *a0) {
+void guess_EnterState11(Unkstruct_80126B58 *a0) {
     guess_SetState(a0, 0x11);
     func_8015E8E8(a0);
 }

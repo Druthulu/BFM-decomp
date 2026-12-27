@@ -21,7 +21,7 @@ extern void guess_NextStep(void *);
 extern void func_80146DE8(void *, s32, s32, s32);
 extern void guess_SetState(Unkstruct_80126B58 *, s16);
 extern void guess_PlaySoundUnlessSkipped(s32);
-extern void guess_ApplyVelocity(s32 *);
+extern void guess_ApplyVelocity(Unkstruct_80126B58 *);
 extern void guess_ApplyVertSpeed(Unkstruct_80126B58 *);
 extern void guess_ClearTiltVectors(void *);
 extern void guess_SetVertSpeed(Unkstruct_80126B58 *, s32);

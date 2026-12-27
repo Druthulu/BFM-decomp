@@ -36,7 +36,7 @@ extern void func_80147364(s32, s32);
 extern void func_8014B33C(void);
 extern void func_801655E4(void *);
 extern void func_801657A0(void);
-extern void func_80165840(void);
+extern void func_80165840(Unkstruct_80126B58 *);
 extern s32 func_80165910(void);
 extern s32 func_80165A20(Unkstruct_80126B58 *);
 

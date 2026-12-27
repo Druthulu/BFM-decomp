@@ -11,7 +11,7 @@ void func_80165E90(void) {
         v1 = guess_g_PlayerModelPtr;
         if (v1->head.unk4.s >= 0) {
             if (v1->head.unk20.s != 0) {
-                guess_GetPlayerFramePointsA((s32)buf1, (s32)buf2);
+                guess_GetPlayerFramePointsA(buf1, buf2);
                 func_80165FA4(s1, (s32)buf1, (s32)buf2);
                 func_80167DBC(s1, (s32)buf1, (s32)buf2);
             }
@@ -21,7 +21,7 @@ void func_80165E90(void) {
         v1 = s1->unk20.m;
         if (v1->head.unk4.s >= 0) {
             if (v1->head.unk20.s != 0) {
-                guess_GetPlayerFramePointsB((s32)buf1, (s32)buf2);
+                guess_GetPlayerFramePointsB(buf1, buf2);
                 func_80165FA4(s1, (s32)buf1, (s32)buf2);
                 func_80167AE0(s1, (s32)buf1, (s32)buf2);
             }

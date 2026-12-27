@@ -8,7 +8,7 @@ void func_8015F380(Unkstruct_80126B58 *arg0) {
     arg0->unk244.b.lo = 0;
     arg0->unk244.b.hi = 0;
     ((void (*)(void*, s32))guess_SetWaitTimer_2)(arg0, 0);
-    ((void (*)(s64*, s64*))guess_GetPlayerFramePointsB)(&sp20, &sp28);
+    guess_GetPlayerFramePointsB(&sp20, &sp28);
     ((void (*)(s32, void*, s16, s16, s16, s32, s32))guess_SpawnSmallObject)(0x25, arg0, arg0->unk4.i.hi.s, (s16)(arg0->unk8.i.hi.u - 0x14), arg0->unkC.i.hi.s, 0, 0);
     ((void (*)(s32, void*, s16, s16, s16, s32, s32))guess_SpawnSmallObject)(0x25, arg0, arg0->unk4.i.hi.s, (s16)(arg0->unk8.i.hi.u - 0x14), arg0->unkC.i.hi.s, 1, 0);
     guess_PlaySoundUnlessSkipped(0x56D);

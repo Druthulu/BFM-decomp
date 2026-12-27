@@ -40,7 +40,7 @@ ov_SC01_000	func_800139C8	func	def-conflict	src/ov_SC01_000/ov_SC01_000_jr_80154
 ov_SC01_000	func_800153CC	func	def-conflict	src/ov_SC01_000/ov_SC01_000_jr_80135D20.c: src/ov_SC01_000/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC01_000	func_80015954	func	def-conflict	src/ov_SC01_000/ov_SC01_000_jr_801734BC.c: src/ov_SC01_000/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC01_000	func_800D0F8C	func	def-conflict	src/ov_SC01_000/ov_SC01_000_jr_80154C24.c: src/ov_SC01_000/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC01_000	func_800D23D0	func	def-conflict	src/ov_SC01_000/ov_SC01_000_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC01_000	func_800D23D0	func	def-conflict	src/ov_SC01_000/ov_SC01_000_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC01_000	func_800D27DC	func	def-conflict	src/ov_SC01_000/ov_SC01_000_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_000	func_800D29F8	func	def-conflict	src/ov_SC01_000/ov_SC01_000_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_000	func_80161D88	func	def-conflict	src/ov_SC01_000/ov_SC01_000_after.c: src/ov_SC01_000/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -53,7 +53,7 @@ ov_SC01_001	func_800139C8	func	def-conflict	src/ov_SC01_001/ov_SC01_001_jr_80154
 ov_SC01_001	func_800153CC	func	def-conflict	src/ov_SC01_001/ov_SC01_001_jr_80135D20.c: src/ov_SC01_001/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC01_001	func_80015954	func	def-conflict	src/ov_SC01_001/ov_SC01_001_jr_8012ACE0.c: src/ov_SC01_001/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC01_001	func_800D0F8C	func	def-conflict	src/ov_SC01_001/ov_SC01_001_jr_80154C24.c: src/ov_SC01_001/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC01_001	func_800D23D0	func	def-conflict	src/ov_SC01_001/ov_SC01_001_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC01_001	func_800D23D0	func	def-conflict	src/ov_SC01_001/ov_SC01_001_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC01_001	func_800D27DC	func	def-conflict	src/ov_SC01_001/ov_SC01_001_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_001	func_800D29F8	func	def-conflict	src/ov_SC01_001/ov_SC01_001_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_001	func_80161D88	func	def-conflict	src/ov_SC01_001/ov_SC01_001_after.c: src/ov_SC01_001/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -66,7 +66,7 @@ ov_SC01_004	func_800139C8	func	def-conflict	src/ov_SC01_004/ov_SC01_004_jr_80154
 ov_SC01_004	func_800153CC	func	def-conflict	src/ov_SC01_004/ov_SC01_004_jr_80135D20.c: src/ov_SC01_004/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC01_004	func_80015954	func	def-conflict	src/ov_SC01_004/ov_SC01_004_jr_801734BC.c: src/ov_SC01_004/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC01_004	func_800D0F8C	func	def-conflict	src/ov_SC01_004/ov_SC01_004_jr_80154C24.c: src/ov_SC01_004/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC01_004	func_800D23D0	func	def-conflict	src/ov_SC01_004/ov_SC01_004_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC01_004	func_800D23D0	func	def-conflict	src/ov_SC01_004/ov_SC01_004_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC01_004	func_800D27DC	func	def-conflict	src/ov_SC01_004/ov_SC01_004_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_004	func_800D29F8	func	def-conflict	src/ov_SC01_004/ov_SC01_004_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_004	func_80161D88	func	def-conflict	src/ov_SC01_004/ov_SC01_004_after.c: src/ov_SC01_004/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -79,7 +79,7 @@ ov_SC01_005	func_800139C8	func	def-conflict	src/ov_SC01_005/ov_SC01_005_jr_80154
 ov_SC01_005	func_800153CC	func	def-conflict	src/ov_SC01_005/ov_SC01_005_jr_80135D20.c: src/ov_SC01_005/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC01_005	func_80015954	func	def-conflict	src/ov_SC01_005/ov_SC01_005_jr_8012ACE0.c: src/ov_SC01_005/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC01_005	func_800D0F8C	func	def-conflict	src/ov_SC01_005/ov_SC01_005_jr_80154C24.c: src/ov_SC01_005/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC01_005	func_800D23D0	func	def-conflict	src/ov_SC01_005/ov_SC01_005_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC01_005	func_800D23D0	func	def-conflict	src/ov_SC01_005/ov_SC01_005_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC01_005	func_800D27DC	func	def-conflict	src/ov_SC01_005/ov_SC01_005_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_005	func_800D29F8	func	def-conflict	src/ov_SC01_005/ov_SC01_005_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_005	func_80161D88	func	def-conflict	src/ov_SC01_005/ov_SC01_005_after.c: src/ov_SC01_005/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -92,7 +92,7 @@ ov_SC01_008	func_800139C8	func	def-conflict	src/ov_SC01_008/ov_SC01_008_jr_80154
 ov_SC01_008	func_800153CC	func	def-conflict	src/ov_SC01_008/ov_SC01_008_jr_80135D20.c: src/ov_SC01_008/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC01_008	func_80015954	func	def-conflict	src/ov_SC01_008/ov_SC01_008_jr_8012ACE0.c: src/ov_SC01_008/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC01_008	func_800D0F8C	func	def-conflict	src/ov_SC01_008/ov_SC01_008_jr_80154C24.c: src/ov_SC01_008/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC01_008	func_800D23D0	func	def-conflict	src/ov_SC01_008/ov_SC01_008_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC01_008	func_800D23D0	func	def-conflict	src/ov_SC01_008/ov_SC01_008_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC01_008	func_800D27DC	func	def-conflict	src/ov_SC01_008/ov_SC01_008_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_008	func_800D29F8	func	def-conflict	src/ov_SC01_008/ov_SC01_008_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_008	func_80161D88	func	def-conflict	src/ov_SC01_008/ov_SC01_008_after.c: src/ov_SC01_008/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -105,7 +105,7 @@ ov_SC01_009	func_800139C8	func	def-conflict	src/ov_SC01_009/ov_SC01_009_jr_80154
 ov_SC01_009	func_800153CC	func	def-conflict	src/ov_SC01_009/ov_SC01_009_jr_80135D20.c: src/ov_SC01_009/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC01_009	func_80015954	func	def-conflict	src/ov_SC01_009/ov_SC01_009_jr_8012ACE0.c: src/ov_SC01_009/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC01_009	func_800D0F8C	func	def-conflict	src/ov_SC01_009/ov_SC01_009_jr_80154C24.c: src/ov_SC01_009/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC01_009	func_800D23D0	func	def-conflict	src/ov_SC01_009/ov_SC01_009_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC01_009	func_800D23D0	func	def-conflict	src/ov_SC01_009/ov_SC01_009_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC01_009	func_800D27DC	func	def-conflict	src/ov_SC01_009/ov_SC01_009_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_009	func_800D29F8	func	def-conflict	src/ov_SC01_009/ov_SC01_009_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_009	func_80161D88	func	def-conflict	src/ov_SC01_009/ov_SC01_009_after.c: src/ov_SC01_009/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -119,7 +119,7 @@ ov_SC01_074	func_800139C8	func	def-conflict	src/ov_SC01_074/ov_SC01_074_jr_80154
 ov_SC01_074	func_800153CC	func	def-conflict	src/ov_SC01_074/ov_SC01_074_jr_80135D20.c: src/ov_SC01_074/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC01_074	func_80015954	func	def-conflict	src/ov_SC01_074/ov_SC01_074_jr_801734BC.c: src/ov_SC01_074/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC01_074	func_800D0F8C	func	def-conflict	src/ov_SC01_074/ov_SC01_074_jr_80154C24.c: src/ov_SC01_074/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC01_074	func_800D23D0	func	def-conflict	src/ov_SC01_074/ov_SC01_074_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC01_074	func_800D23D0	func	def-conflict	src/ov_SC01_074/ov_SC01_074_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC01_074	func_800D27DC	func	def-conflict	src/ov_SC01_074/ov_SC01_074_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_074	func_800D29F8	func	def-conflict	src/ov_SC01_074/ov_SC01_074_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_074	func_80161D88	func	def-conflict	src/ov_SC01_074/ov_SC01_074_after.c: src/ov_SC01_074/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -132,7 +132,7 @@ ov_SC01_077	func_800139C8	func	def-conflict	src/ov_SC01_077/ov_SC01_077_jr_80154
 ov_SC01_077	func_800153CC	func	def-conflict	src/ov_SC01_077/ov_SC01_077_jr_80135888.c:22: conflicting types for `func_800153CC'
 ov_SC01_077	func_80015954	func	def-conflict	src/ov_SC01_077/ov_SC01_077_jr_801734BC.c: src/ov_SC01_077/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC01_077	func_800D0F8C	func	def-conflict	src/ov_SC01_077/ov_SC01_077_jr_80154C24.c: src/ov_SC01_077/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC01_077	func_800D23D0	func	def-conflict	src/ov_SC01_077/ov_SC01_077_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC01_077	func_800D23D0	func	def-conflict	src/ov_SC01_077/ov_SC01_077_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC01_077	func_800D27DC	func	def-conflict	src/ov_SC01_077/ov_SC01_077.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_077	func_800D29F8	func	def-conflict	src/ov_SC01_077/ov_SC01_077.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_077	func_8012C098	func	compile	src/ov_SC01_077/ov_SC01_077_jr_80182268.c:77: too few arguments to function `func_8012C098'
@@ -147,7 +147,7 @@ ov_SC01_080	func_800139C8	func	def-conflict	src/ov_SC01_080/ov_SC01_080_jr_80154
 ov_SC01_080	func_800153CC	func	def-conflict	src/ov_SC01_080/ov_SC01_080_jr_80135D20.c: src/ov_SC01_080/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC01_080	func_80015954	func	def-conflict	src/ov_SC01_080/ov_SC01_080_jr_8012ACE0.c: src/ov_SC01_080/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC01_080	func_800D0F8C	func	def-conflict	src/ov_SC01_080/ov_SC01_080_jr_80154C24.c: src/ov_SC01_080/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC01_080	func_800D23D0	func	def-conflict	src/ov_SC01_080/ov_SC01_080_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC01_080	func_800D23D0	func	def-conflict	src/ov_SC01_080/ov_SC01_080_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC01_080	func_800D27DC	func	def-conflict	src/ov_SC01_080/ov_SC01_080_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_080	func_800D29F8	func	def-conflict	src/ov_SC01_080/ov_SC01_080_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_080	func_80161D88	func	def-conflict	src/ov_SC01_080/ov_SC01_080_after.c: src/ov_SC01_080/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -160,7 +160,7 @@ ov_SC01_084	func_800139C8	func	def-conflict	src/ov_SC01_084/ov_SC01_084_jr_80154
 ov_SC01_084	func_800153CC	func	def-conflict	src/ov_SC01_084/ov_SC01_084_jr_80135D20.c: src/ov_SC01_084/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC01_084	func_80015954	func	def-conflict	src/ov_SC01_084/ov_SC01_084_jr_8012ACE0.c: src/ov_SC01_084/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC01_084	func_800D0F8C	func	def-conflict	src/ov_SC01_084/ov_SC01_084_jr_80154C24.c: src/ov_SC01_084/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC01_084	func_800D23D0	func	def-conflict	src/ov_SC01_084/ov_SC01_084_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC01_084	func_800D23D0	func	def-conflict	src/ov_SC01_084/ov_SC01_084_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC01_084	func_800D27DC	func	def-conflict	src/ov_SC01_084/ov_SC01_084_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_084	func_800D29F8	func	def-conflict	src/ov_SC01_084/ov_SC01_084_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_084	func_80161D88	func	def-conflict	src/ov_SC01_084/ov_SC01_084_after.c: src/ov_SC01_084/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -173,7 +173,7 @@ ov_SC02_000	func_800139C8	func	def-conflict	src/ov_SC02_000/ov_SC02_000_jr_80154
 ov_SC02_000	func_800153CC	func	def-conflict	src/ov_SC02_000/ov_SC02_000_jr_80135D20.c: src/ov_SC02_000/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC02_000	func_80015954	func	def-conflict	src/ov_SC02_000/ov_SC02_000_jr_8012ACE0.c: src/ov_SC02_000/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC02_000	func_800D0F8C	func	def-conflict	src/ov_SC02_000/ov_SC02_000_jr_80154C24.c: src/ov_SC02_000/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC02_000	func_800D23D0	func	def-conflict	src/ov_SC02_000/ov_SC02_000_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC02_000	func_800D23D0	func	def-conflict	src/ov_SC02_000/ov_SC02_000_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC02_000	func_800D27DC	func	def-conflict	src/ov_SC02_000/ov_SC02_000_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC02_000	func_800D29F8	func	def-conflict	src/ov_SC02_000/ov_SC02_000_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC02_000	func_80161D88	func	def-conflict	src/ov_SC02_000/ov_SC02_000_after.c: src/ov_SC02_000/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -186,7 +186,7 @@ ov_SC02_004	func_800139C8	func	def-conflict	src/ov_SC02_004/ov_SC02_004_jr_80154
 ov_SC02_004	func_800153CC	func	def-conflict	src/ov_SC02_004/ov_SC02_004_jr_80135D20.c: src/ov_SC02_004/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC02_004	func_80015954	func	def-conflict	src/ov_SC02_004/ov_SC02_004_jr_801734BC.c: src/ov_SC02_004/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC02_004	func_800D0F8C	func	def-conflict	src/ov_SC02_004/ov_SC02_004_jr_80154C24.c: src/ov_SC02_004/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC02_004	func_800D23D0	func	def-conflict	src/ov_SC02_004/ov_SC02_004_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC02_004	func_800D23D0	func	def-conflict	src/ov_SC02_004/ov_SC02_004_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC02_004	func_800D27DC	func	def-conflict	src/ov_SC02_004/ov_SC02_004_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC02_004	func_800D29F8	func	def-conflict	src/ov_SC02_004/ov_SC02_004_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC02_004	func_80161D88	func	def-conflict	src/ov_SC02_004/ov_SC02_004_after.c: src/ov_SC02_004/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -200,7 +200,7 @@ ov_SC02_005	func_800139C8	func	def-conflict	src/ov_SC02_005/ov_SC02_005_jr_80154
 ov_SC02_005	func_800153CC	func	def-conflict	src/ov_SC02_005/ov_SC02_005_jr_80135D20.c: src/ov_SC02_005/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC02_005	func_80015954	func	def-conflict	src/ov_SC02_005/ov_SC02_005_jr_801734BC.c: src/ov_SC02_005/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC02_005	func_800D0F8C	func	def-conflict	src/ov_SC02_005/ov_SC02_005_jr_80154C24.c: src/ov_SC02_005/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC02_005	func_800D23D0	func	def-conflict	src/ov_SC02_005/ov_SC02_005_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC02_005	func_800D23D0	func	def-conflict	src/ov_SC02_005/ov_SC02_005_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC02_005	func_800D27DC	func	def-conflict	src/ov_SC02_005/ov_SC02_005_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC02_005	func_800D29F8	func	def-conflict	src/ov_SC02_005/ov_SC02_005_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC02_005	func_80161D88	func	def-conflict	src/ov_SC02_005/ov_SC02_005_after.c: src/ov_SC02_005/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -214,7 +214,7 @@ ov_SC02_011	func_800139C8	func	def-conflict	src/ov_SC02_011/ov_SC02_011_jr_80154
 ov_SC02_011	func_800153CC	func	def-conflict	src/ov_SC02_011/ov_SC02_011_jr_80135D20.c: src/ov_SC02_011/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC02_011	func_80015954	func	def-conflict	src/ov_SC02_011/ov_SC02_011_jr_801734BC.c: src/ov_SC02_011/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC02_011	func_800D0F8C	func	def-conflict	src/ov_SC02_011/ov_SC02_011_jr_80154C24.c: src/ov_SC02_011/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC02_011	func_800D23D0	func	def-conflict	src/ov_SC02_011/ov_SC02_011_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC02_011	func_800D23D0	func	def-conflict	src/ov_SC02_011/ov_SC02_011_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC02_011	func_800D27DC	func	def-conflict	src/ov_SC02_011/ov_SC02_011_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC02_011	func_800D29F8	func	def-conflict	src/ov_SC02_011/ov_SC02_011_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC02_011	func_80161D88	func	def-conflict	src/ov_SC02_011/ov_SC02_011_after.c: src/ov_SC02_011/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -227,7 +227,7 @@ ov_SC02_015	func_800139C8	func	def-conflict	src/ov_SC02_015/ov_SC02_015_jr_80154
 ov_SC02_015	func_800153CC	func	def-conflict	src/ov_SC02_015/ov_SC02_015_jr_80135D20.c: src/ov_SC02_015/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC02_015	func_80015954	func	def-conflict	src/ov_SC02_015/ov_SC02_015_jr_801734BC.c: src/ov_SC02_015/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC02_015	func_800D0F8C	func	def-conflict	src/ov_SC02_015/ov_SC02_015_jr_80154C24.c: src/ov_SC02_015/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC02_015	func_800D23D0	func	def-conflict	src/ov_SC02_015/ov_SC02_015_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC02_015	func_800D23D0	func	def-conflict	src/ov_SC02_015/ov_SC02_015_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC02_015	func_800D27DC	func	def-conflict	src/ov_SC02_015/ov_SC02_015_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC02_015	func_800D29F8	func	def-conflict	src/ov_SC02_015/ov_SC02_015_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC02_015	func_80161D88	func	def-conflict	src/ov_SC02_015/ov_SC02_015_after.c: src/ov_SC02_015/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -240,7 +240,7 @@ ov_SC02_016	func_800139C8	func	def-conflict	src/ov_SC02_016/ov_SC02_016_jr_80154
 ov_SC02_016	func_800153CC	func	def-conflict	src/ov_SC02_016/ov_SC02_016_jr_80135D20.c: src/ov_SC02_016/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC02_016	func_80015954	func	def-conflict	src/ov_SC02_016/ov_SC02_016_jr_801734BC.c: src/ov_SC02_016/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC02_016	func_800D0F8C	func	def-conflict	src/ov_SC02_016/ov_SC02_016_jr_80154C24.c: src/ov_SC02_016/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC02_016	func_800D23D0	func	def-conflict	src/ov_SC02_016/ov_SC02_016_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC02_016	func_800D23D0	func	def-conflict	src/ov_SC02_016/ov_SC02_016_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC02_016	func_800D27DC	func	def-conflict	src/ov_SC02_016/ov_SC02_016_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC02_016	func_800D29F8	func	def-conflict	src/ov_SC02_016/ov_SC02_016_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC02_016	func_80161D88	func	def-conflict	src/ov_SC02_016/ov_SC02_016_after.c: src/ov_SC02_016/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -252,7 +252,7 @@ ov_SC02_017	func_800139C8	func	def-conflict	src/ov_SC02_017/ov_SC02_017_jr_80154
 ov_SC02_017	func_800153CC	func	def-conflict	src/ov_SC02_017/ov_SC02_017_jr_80135D20.c: src/ov_SC02_017/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC02_017	func_80015954	func	def-conflict	src/ov_SC02_017/ov_SC02_017_jr_801734BC.c: src/ov_SC02_017/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC02_017	func_800D0F8C	func	def-conflict	src/ov_SC02_017/ov_SC02_017_jr_80154C24.c: src/ov_SC02_017/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC02_017	func_800D23D0	func	def-conflict	src/ov_SC02_017/ov_SC02_017_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC02_017	func_800D23D0	func	def-conflict	src/ov_SC02_017/ov_SC02_017_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC02_017	func_800D27DC	func	def-conflict	src/ov_SC02_017/ov_SC02_017_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC02_017	func_800D29F8	func	def-conflict	src/ov_SC02_017/ov_SC02_017_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC02_017	func_80161D88	func	def-conflict	src/ov_SC02_017/ov_SC02_017_after.c: src/ov_SC02_017/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -264,7 +264,7 @@ ov_SC02_021	func_800139C8	func	def-conflict	src/ov_SC02_021/ov_SC02_021_jr_80154
 ov_SC02_021	func_800153CC	func	def-conflict	src/ov_SC02_021/ov_SC02_021_jr_80135D20.c: src/ov_SC02_021/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC02_021	func_80015954	func	def-conflict	src/ov_SC02_021/ov_SC02_021_jr_8012ACE0.c: src/ov_SC02_021/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC02_021	func_800D0F8C	func	def-conflict	src/ov_SC02_021/ov_SC02_021_jr_80154C24.c: src/ov_SC02_021/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC02_021	func_800D23D0	func	def-conflict	src/ov_SC02_021/ov_SC02_021_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC02_021	func_800D23D0	func	def-conflict	src/ov_SC02_021/ov_SC02_021_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC02_021	func_800D27DC	func	def-conflict	src/ov_SC02_021/ov_SC02_021_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC02_021	func_800D29F8	func	def-conflict	src/ov_SC02_021/ov_SC02_021_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC02_021	func_80161D88	func	def-conflict	src/ov_SC02_021/ov_SC02_021_after.c: src/ov_SC02_021/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -277,7 +277,7 @@ ov_SC02_026	func_800153CC	func	def-conflict	src/ov_SC02_026/ov_SC02_026_jr_80135
 ov_SC02_026	func_80015954	func	def-conflict	src/ov_SC02_026/ov_SC02_026_jr_801734BC.c: src/ov_SC02_026/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC02_026	func_8002D59C	func	def-conflict	src/ov_SC02_026/ov_SC02_026_jr_8017C180.c: func_8017F5DC: ori $5,$16,0x5000 -> lhu $6,260($17)
 ov_SC02_026	func_800D0F8C	func	def-conflict	src/ov_SC02_026/ov_SC02_026_jr_80154C24.c: src/ov_SC02_026/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC02_026	func_800D23D0	func	def-conflict	src/ov_SC02_026/ov_SC02_026_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC02_026	func_800D23D0	func	def-conflict	src/ov_SC02_026/ov_SC02_026_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC02_026	func_800D27DC	func	def-conflict	src/ov_SC02_026/ov_SC02_026_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC02_026	func_800D29F8	func	def-conflict	src/ov_SC02_026/ov_SC02_026_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC02_026	func_80161D88	func	def-conflict	src/ov_SC02_026/ov_SC02_026_after.c: src/ov_SC02_026/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -317,7 +317,7 @@ ov_SC02_031	func_800139C8	func	def-conflict	src/ov_SC02_031/ov_SC02_031_jr_80154
 ov_SC02_031	func_800153CC	func	def-conflict	src/ov_SC02_031/ov_SC02_031_jr_80135D20.c: src/ov_SC02_031/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC02_031	func_80015954	func	def-conflict	src/ov_SC02_031/ov_SC02_031_jr_801734BC.c: src/ov_SC02_031/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC02_031	func_800D0F8C	func	def-conflict	src/ov_SC02_031/ov_SC02_031_jr_80154C24.c: src/ov_SC02_031/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC02_031	func_800D23D0	func	def-conflict	src/ov_SC02_031/ov_SC02_031_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC02_031	func_800D23D0	func	def-conflict	src/ov_SC02_031/ov_SC02_031_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC02_031	func_800D27DC	func	def-conflict	src/ov_SC02_031/ov_SC02_031_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC02_031	func_800D29F8	func	def-conflict	src/ov_SC02_031/ov_SC02_031_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC02_031	func_80161D88	func	def-conflict	src/ov_SC02_031/ov_SC02_031_after.c: src/ov_SC02_031/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -331,7 +331,7 @@ ov_SC02_035	func_800153CC	func	def-conflict	src/ov_SC02_035/ov_SC02_035_jr_80135
 ov_SC02_035	func_80015954	func	def-conflict	src/ov_SC02_035/ov_SC02_035_jr_801734BC.c: src/ov_SC02_035/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC02_035	func_8002D59C	func	def-conflict	src/ov_SC02_035/ov_SC02_035_jr_8017BEBC.c: func_8017D914: andi $5,$5,0xffff -> $L250:
 ov_SC02_035	func_800D0F8C	func	def-conflict	src/ov_SC02_035/ov_SC02_035_jr_80154C24.c: src/ov_SC02_035/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC02_035	func_800D23D0	func	def-conflict	src/ov_SC02_035/ov_SC02_035_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC02_035	func_800D23D0	func	def-conflict	src/ov_SC02_035/ov_SC02_035_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC02_035	func_800D27DC	func	def-conflict	src/ov_SC02_035/ov_SC02_035_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC02_035	func_800D29F8	func	def-conflict	src/ov_SC02_035/ov_SC02_035_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC02_035	func_80161D88	func	def-conflict	src/ov_SC02_035/ov_SC02_035_after.c: src/ov_SC02_035/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -358,7 +358,7 @@ ov_SC02_039	func_800139C8	func	def-conflict	src/ov_SC02_039/ov_SC02_039_jr_80154
 ov_SC02_039	func_800153CC	func	def-conflict	src/ov_SC02_039/ov_SC02_039_jr_80135D20.c: src/ov_SC02_039/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC02_039	func_80015954	func	def-conflict	src/ov_SC02_039/ov_SC02_039_jr_801734BC.c: src/ov_SC02_039/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC02_039	func_800D0F8C	func	def-conflict	src/ov_SC02_039/ov_SC02_039_jr_80154C24.c: src/ov_SC02_039/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC02_039	func_800D23D0	func	def-conflict	src/ov_SC02_039/ov_SC02_039_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC02_039	func_800D23D0	func	def-conflict	src/ov_SC02_039/ov_SC02_039_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC02_039	func_800D27DC	func	def-conflict	src/ov_SC02_039/ov_SC02_039_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC02_039	func_800D29F8	func	def-conflict	src/ov_SC02_039/ov_SC02_039_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC02_039	func_80161D88	func	def-conflict	src/ov_SC02_039/ov_SC02_039_after.c: src/ov_SC02_039/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -371,7 +371,7 @@ ov_SC02_041	func_800139C8	func	def-conflict	src/ov_SC02_041/ov_SC02_041_jr_80154
 ov_SC02_041	func_800153CC	func	def-conflict	src/ov_SC02_041/ov_SC02_041_jr_80135D20.c: src/ov_SC02_041/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC02_041	func_80015954	func	def-conflict	src/ov_SC02_041/ov_SC02_041_jr_8012ACE0.c: src/ov_SC02_041/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC02_041	func_800D0F8C	func	def-conflict	src/ov_SC02_041/ov_SC02_041_jr_80154C24.c: src/ov_SC02_041/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC02_041	func_800D23D0	func	def-conflict	src/ov_SC02_041/ov_SC02_041_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC02_041	func_800D23D0	func	def-conflict	src/ov_SC02_041/ov_SC02_041_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC02_041	func_800D27DC	func	def-conflict	src/ov_SC02_041/ov_SC02_041_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC02_041	func_800D29F8	func	def-conflict	src/ov_SC02_041/ov_SC02_041_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC02_041	func_80161D88	func	def-conflict	src/ov_SC02_041/ov_SC02_041_after.c: src/ov_SC02_041/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -383,7 +383,7 @@ ov_SC03_001	func_800139C8	func	def-conflict	src/ov_SC03_001/ov_SC03_001_jr_80154
 ov_SC03_001	func_800153CC	func	def-conflict	src/ov_SC03_001/ov_SC03_001_jr_80135D20.c: src/ov_SC03_001/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC03_001	func_80015954	func	def-conflict	src/ov_SC03_001/ov_SC03_001_jr_801734BC.c: src/ov_SC03_001/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_001	func_800D0F8C	func	def-conflict	src/ov_SC03_001/ov_SC03_001_jr_80154C24.c: src/ov_SC03_001/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_001	func_800D23D0	func	def-conflict	src/ov_SC03_001/ov_SC03_001_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_001	func_800D23D0	func	def-conflict	src/ov_SC03_001/ov_SC03_001_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_001	func_800D27DC	func	def-conflict	src/ov_SC03_001/ov_SC03_001_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_001	func_800D29F8	func	def-conflict	src/ov_SC03_001/ov_SC03_001_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_001	func_80161D88	func	def-conflict	src/ov_SC03_001/ov_SC03_001_after.c: src/ov_SC03_001/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -395,7 +395,7 @@ ov_SC03_002	func_800139C8	func	def-conflict	src/ov_SC03_002/ov_SC03_002_jr_80154
 ov_SC03_002	func_800153CC	func	def-conflict	src/ov_SC03_002/ov_SC03_002_jr_80135D20.c: src/ov_SC03_002/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC03_002	func_80015954	func	def-conflict	src/ov_SC03_002/ov_SC03_002_jr_8012ACE0.c: src/ov_SC03_002/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC03_002	func_800D0F8C	func	def-conflict	src/ov_SC03_002/ov_SC03_002_jr_80154C24.c: src/ov_SC03_002/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_002	func_800D23D0	func	def-conflict	src/ov_SC03_002/ov_SC03_002_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_002	func_800D23D0	func	def-conflict	src/ov_SC03_002/ov_SC03_002_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_002	func_800D27DC	func	def-conflict	src/ov_SC03_002/ov_SC03_002_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_002	func_800D29F8	func	def-conflict	src/ov_SC03_002/ov_SC03_002_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_002	func_80161D88	func	def-conflict	src/ov_SC03_002/ov_SC03_002_after.c: src/ov_SC03_002/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -407,7 +407,7 @@ ov_SC03_003	func_800139C8	func	def-conflict	src/ov_SC03_003/ov_SC03_003_jr_80154
 ov_SC03_003	func_800153CC	func	def-conflict	src/ov_SC03_003/ov_SC03_003_jr_80135D20.c: src/ov_SC03_003/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC03_003	func_80015954	func	def-conflict	src/ov_SC03_003/ov_SC03_003_jr_8012ACE0.c: src/ov_SC03_003/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC03_003	func_800D0F8C	func	def-conflict	src/ov_SC03_003/ov_SC03_003_jr_80154C24.c: src/ov_SC03_003/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_003	func_800D23D0	func	def-conflict	src/ov_SC03_003/ov_SC03_003_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_003	func_800D23D0	func	def-conflict	src/ov_SC03_003/ov_SC03_003_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_003	func_800D27DC	func	def-conflict	src/ov_SC03_003/ov_SC03_003_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_003	func_800D29F8	func	def-conflict	src/ov_SC03_003/ov_SC03_003_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_003	func_80161D88	func	def-conflict	src/ov_SC03_003/ov_SC03_003_after.c: src/ov_SC03_003/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -420,7 +420,7 @@ ov_SC03_006	func_800139C8	func	def-conflict	src/ov_SC03_006/ov_SC03_006_jr_80154
 ov_SC03_006	func_800153CC	func	def-conflict	src/ov_SC03_006/ov_SC03_006_jr_80135D20.c: src/ov_SC03_006/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC03_006	func_80015954	func	def-conflict	src/ov_SC03_006/ov_SC03_006_jr_801734BC.c: src/ov_SC03_006/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_006	func_800D0F8C	func	def-conflict	src/ov_SC03_006/ov_SC03_006_jr_80154C24.c: src/ov_SC03_006/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_006	func_800D23D0	func	def-conflict	src/ov_SC03_006/ov_SC03_006_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_006	func_800D23D0	func	def-conflict	src/ov_SC03_006/ov_SC03_006_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_006	func_800D27DC	func	def-conflict	src/ov_SC03_006/ov_SC03_006_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_006	func_800D29F8	func	def-conflict	src/ov_SC03_006/ov_SC03_006_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_006	func_80161D88	func	def-conflict	src/ov_SC03_006/ov_SC03_006_after.c: src/ov_SC03_006/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -432,7 +432,7 @@ ov_SC03_007	func_800139C8	func	def-conflict	src/ov_SC03_007/ov_SC03_007_jr_80154
 ov_SC03_007	func_800153CC	func	def-conflict	src/ov_SC03_007/ov_SC03_007_jr_80135D20.c: src/ov_SC03_007/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC03_007	func_80015954	func	def-conflict	src/ov_SC03_007/ov_SC03_007_jr_801734BC.c: src/ov_SC03_007/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_007	func_800D0F8C	func	def-conflict	src/ov_SC03_007/ov_SC03_007_jr_80154C24.c: src/ov_SC03_007/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_007	func_800D23D0	func	def-conflict	src/ov_SC03_007/ov_SC03_007_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_007	func_800D23D0	func	def-conflict	src/ov_SC03_007/ov_SC03_007_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_007	func_800D27DC	func	def-conflict	src/ov_SC03_007/ov_SC03_007_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_007	func_800D29F8	func	def-conflict	src/ov_SC03_007/ov_SC03_007_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_007	func_80161D88	func	def-conflict	src/ov_SC03_007/ov_SC03_007_after.c: src/ov_SC03_007/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -444,7 +444,7 @@ ov_SC03_010	func_800139C8	func	def-conflict	src/ov_SC03_010/ov_SC03_010_jr_80154
 ov_SC03_010	func_800153CC	func	def-conflict	src/ov_SC03_010/ov_SC03_010_jr_80135D20.c: src/ov_SC03_010/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC03_010	func_80015954	func	def-conflict	src/ov_SC03_010/ov_SC03_010_jr_8012ACE0.c: src/ov_SC03_010/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC03_010	func_800D0F8C	func	def-conflict	src/ov_SC03_010/ov_SC03_010_jr_80154C24.c: src/ov_SC03_010/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_010	func_800D23D0	func	def-conflict	src/ov_SC03_010/ov_SC03_010_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_010	func_800D23D0	func	def-conflict	src/ov_SC03_010/ov_SC03_010_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_010	func_800D27DC	func	def-conflict	src/ov_SC03_010/ov_SC03_010_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_010	func_800D29F8	func	def-conflict	src/ov_SC03_010/ov_SC03_010_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_010	func_80161D88	func	def-conflict	src/ov_SC03_010/ov_SC03_010_after.c: src/ov_SC03_010/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -457,7 +457,7 @@ ov_SC03_011	func_800139C8	func	def-conflict	src/ov_SC03_011/ov_SC03_011_jr_80154
 ov_SC03_011	func_800153CC	func	def-conflict	src/ov_SC03_011/ov_SC03_011_jr_80135D20.c: src/ov_SC03_011/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC03_011	func_80015954	func	def-conflict	src/ov_SC03_011/ov_SC03_011_jr_801734BC.c: src/ov_SC03_011/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_011	func_800D0F8C	func	def-conflict	src/ov_SC03_011/ov_SC03_011_jr_80154C24.c: src/ov_SC03_011/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_011	func_800D23D0	func	def-conflict	src/ov_SC03_011/ov_SC03_011_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_011	func_800D23D0	func	def-conflict	src/ov_SC03_011/ov_SC03_011_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_011	func_800D27DC	func	def-conflict	src/ov_SC03_011/ov_SC03_011_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_011	func_800D29F8	func	def-conflict	src/ov_SC03_011/ov_SC03_011_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_011	func_80161D88	func	def-conflict	src/ov_SC03_011/ov_SC03_011_after.c: src/ov_SC03_011/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -469,7 +469,7 @@ ov_SC03_012	func_800139C8	func	def-conflict	src/ov_SC03_012/ov_SC03_012_jr_80154
 ov_SC03_012	func_800153CC	func	def-conflict	src/ov_SC03_012/ov_SC03_012_jr_80135D20.c: src/ov_SC03_012/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC03_012	func_80015954	func	def-conflict	src/ov_SC03_012/ov_SC03_012_jr_8012ACE0.c: src/ov_SC03_012/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC03_012	func_800D0F8C	func	def-conflict	src/ov_SC03_012/ov_SC03_012_jr_80154C24.c: src/ov_SC03_012/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_012	func_800D23D0	func	def-conflict	src/ov_SC03_012/ov_SC03_012_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_012	func_800D23D0	func	def-conflict	src/ov_SC03_012/ov_SC03_012_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_012	func_800D27DC	func	def-conflict	src/ov_SC03_012/ov_SC03_012_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_012	func_800D29F8	func	def-conflict	src/ov_SC03_012/ov_SC03_012_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_012	func_80161D88	func	def-conflict	src/ov_SC03_012/ov_SC03_012_after.c: src/ov_SC03_012/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -483,7 +483,7 @@ ov_SC03_013	func_800153CC	func	def-conflict	src/ov_SC03_013/ov_SC03_013_jr_80135
 ov_SC03_013	func_80015954	func	def-conflict	src/ov_SC03_013/ov_SC03_013_jr_801734BC.c: src/ov_SC03_013/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_013	func_8002D59C	func	def-conflict	src/ov_SC03_013/ov_SC03_013_jr_8017C730.c: func_8017E6F4: andi $5,$5,0xffff -> #nop
 ov_SC03_013	func_800D0F8C	func	def-conflict	src/ov_SC03_013/ov_SC03_013_jr_80154C24.c: src/ov_SC03_013/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_013	func_800D23D0	func	def-conflict	src/ov_SC03_013/ov_SC03_013_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_013	func_800D23D0	func	def-conflict	src/ov_SC03_013/ov_SC03_013_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_013	func_800D27DC	func	def-conflict	src/ov_SC03_013/ov_SC03_013_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_013	func_800D29F8	func	def-conflict	src/ov_SC03_013/ov_SC03_013_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_013	func_80161D88	func	def-conflict	src/ov_SC03_013/ov_SC03_013_after.c: src/ov_SC03_013/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -496,7 +496,7 @@ ov_SC03_014	func_800139C8	func	def-conflict	src/ov_SC03_014/ov_SC03_014_jr_80154
 ov_SC03_014	func_800153CC	func	def-conflict	src/ov_SC03_014/ov_SC03_014_jr_80135D20.c: src/ov_SC03_014/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC03_014	func_80015954	func	def-conflict	src/ov_SC03_014/ov_SC03_014_jr_801734BC.c: src/ov_SC03_014/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_014	func_800D0F8C	func	def-conflict	src/ov_SC03_014/ov_SC03_014_jr_80154C24.c: src/ov_SC03_014/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_014	func_800D23D0	func	def-conflict	src/ov_SC03_014/ov_SC03_014_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_014	func_800D23D0	func	def-conflict	src/ov_SC03_014/ov_SC03_014_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_014	func_800D27DC	func	def-conflict	src/ov_SC03_014/ov_SC03_014_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_014	func_800D29F8	func	def-conflict	src/ov_SC03_014/ov_SC03_014_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_014	func_80161D88	func	def-conflict	src/ov_SC03_014/ov_SC03_014_after.c: src/ov_SC03_014/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -509,7 +509,7 @@ ov_SC03_023	func_800139C8	func	def-conflict	src/ov_SC03_023/ov_SC03_023_jr_80154
 ov_SC03_023	func_800153CC	func	def-conflict	src/ov_SC03_023/ov_SC03_023_jr_80135D20.c: src/ov_SC03_023/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC03_023	func_80015954	func	def-conflict	src/ov_SC03_023/ov_SC03_023_jr_801734BC.c: src/ov_SC03_023/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_023	func_800D0F8C	func	def-conflict	src/ov_SC03_023/ov_SC03_023_jr_80154C24.c: src/ov_SC03_023/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_023	func_800D23D0	func	def-conflict	src/ov_SC03_023/ov_SC03_023_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_023	func_800D23D0	func	def-conflict	src/ov_SC03_023/ov_SC03_023_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_023	func_800D27DC	func	def-conflict	src/ov_SC03_023/ov_SC03_023_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_023	func_800D29F8	func	def-conflict	src/ov_SC03_023/ov_SC03_023_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_023	func_80161D88	func	def-conflict	src/ov_SC03_023/ov_SC03_023_after.c: src/ov_SC03_023/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -522,7 +522,7 @@ ov_SC03_024	func_800139C8	func	def-conflict	src/ov_SC03_024/ov_SC03_024_jr_80154
 ov_SC03_024	func_800153CC	func	def-conflict	src/ov_SC03_024/ov_SC03_024_jr_80135D20.c: src/ov_SC03_024/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC03_024	func_80015954	func	def-conflict	src/ov_SC03_024/ov_SC03_024_jr_801734BC.c: src/ov_SC03_024/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_024	func_800D0F8C	func	def-conflict	src/ov_SC03_024/ov_SC03_024_jr_80154C24.c: src/ov_SC03_024/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_024	func_800D23D0	func	def-conflict	src/ov_SC03_024/ov_SC03_024_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_024	func_800D23D0	func	def-conflict	src/ov_SC03_024/ov_SC03_024_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_024	func_800D27DC	func	def-conflict	src/ov_SC03_024/ov_SC03_024_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_024	func_800D29F8	func	def-conflict	src/ov_SC03_024/ov_SC03_024_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_024	func_80161D88	func	def-conflict	src/ov_SC03_024/ov_SC03_024_after.c: src/ov_SC03_024/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -536,7 +536,7 @@ ov_SC03_028	func_800139C8	func	def-conflict	src/ov_SC03_028/ov_SC03_028_jr_80154
 ov_SC03_028	func_800153CC	func	def-conflict	src/ov_SC03_028/ov_SC03_028_jr_80135D20.c: src/ov_SC03_028/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC03_028	func_80015954	func	def-conflict	src/ov_SC03_028/ov_SC03_028_jr_801734BC.c: src/ov_SC03_028/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_028	func_800D0F8C	func	def-conflict	src/ov_SC03_028/ov_SC03_028_jr_80154C24.c: src/ov_SC03_028/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_028	func_800D23D0	func	def-conflict	src/ov_SC03_028/ov_SC03_028_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_028	func_800D23D0	func	def-conflict	src/ov_SC03_028/ov_SC03_028_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_028	func_800D27DC	func	def-conflict	src/ov_SC03_028/ov_SC03_028_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_028	func_800D29F8	func	def-conflict	src/ov_SC03_028/ov_SC03_028_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_028	func_80161D88	func	def-conflict	src/ov_SC03_028/ov_SC03_028_after.c: src/ov_SC03_028/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -549,7 +549,7 @@ ov_SC03_029	func_800139C8	func	def-conflict	src/ov_SC03_029/ov_SC03_029_jr_80154
 ov_SC03_029	func_800153CC	func	def-conflict	src/ov_SC03_029/ov_SC03_029_jr_80135D20.c: src/ov_SC03_029/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC03_029	func_80015954	func	def-conflict	src/ov_SC03_029/ov_SC03_029_jr_801734BC.c: src/ov_SC03_029/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_029	func_800D0F8C	func	def-conflict	src/ov_SC03_029/ov_SC03_029_jr_80154C24.c: src/ov_SC03_029/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_029	func_800D23D0	func	def-conflict	src/ov_SC03_029/ov_SC03_029_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_029	func_800D23D0	func	def-conflict	src/ov_SC03_029/ov_SC03_029_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_029	func_800D27DC	func	def-conflict	src/ov_SC03_029/ov_SC03_029_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_029	func_800D29F8	func	def-conflict	src/ov_SC03_029/ov_SC03_029_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_029	func_80161D88	func	def-conflict	src/ov_SC03_029/ov_SC03_029_after.c: src/ov_SC03_029/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -561,7 +561,7 @@ ov_SC03_030	func_800139C8	func	def-conflict	src/ov_SC03_030/ov_SC03_030_jr_80154
 ov_SC03_030	func_800153CC	func	def-conflict	src/ov_SC03_030/ov_SC03_030_jr_80135D20.c: src/ov_SC03_030/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC03_030	func_80015954	func	def-conflict	src/ov_SC03_030/ov_SC03_030_jr_8012ACE0.c: src/ov_SC03_030/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC03_030	func_800D0F8C	func	def-conflict	src/ov_SC03_030/ov_SC03_030_jr_80154C24.c: src/ov_SC03_030/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_030	func_800D23D0	func	def-conflict	src/ov_SC03_030/ov_SC03_030_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_030	func_800D23D0	func	def-conflict	src/ov_SC03_030/ov_SC03_030_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_030	func_800D27DC	func	def-conflict	src/ov_SC03_030/ov_SC03_030_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_030	func_800D29F8	func	def-conflict	src/ov_SC03_030/ov_SC03_030_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_030	func_80161D88	func	def-conflict	src/ov_SC03_030/ov_SC03_030_after.c: src/ov_SC03_030/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -574,7 +574,7 @@ ov_SC03_031	func_800139C8	func	def-conflict	src/ov_SC03_031/ov_SC03_031_jr_80154
 ov_SC03_031	func_800153CC	func	def-conflict	src/ov_SC03_031/ov_SC03_031_jr_80135D20.c: src/ov_SC03_031/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC03_031	func_80015954	func	def-conflict	src/ov_SC03_031/ov_SC03_031_jr_801734BC.c: src/ov_SC03_031/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_031	func_800D0F8C	func	def-conflict	src/ov_SC03_031/ov_SC03_031_jr_80154C24.c: src/ov_SC03_031/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_031	func_800D23D0	func	def-conflict	src/ov_SC03_031/ov_SC03_031_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_031	func_800D23D0	func	def-conflict	src/ov_SC03_031/ov_SC03_031_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_031	func_800D27DC	func	def-conflict	src/ov_SC03_031/ov_SC03_031_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_031	func_800D29F8	func	def-conflict	src/ov_SC03_031/ov_SC03_031_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_031	func_80161D88	func	def-conflict	src/ov_SC03_031/ov_SC03_031_after.c: src/ov_SC03_031/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -587,7 +587,7 @@ ov_SC03_089	func_800153CC	func	def-conflict	src/ov_SC03_089/ov_SC03_089_jr_80135
 ov_SC03_089	func_80015954	func	def-conflict	src/ov_SC03_089/ov_SC03_089_jr_801734BC.c: src/ov_SC03_089/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_089	func_8002D59C	func	def-conflict	src/ov_SC03_089/ov_SC03_089_jr_8017CA80.c: func_801822C8: andi $5,$5,0xffff -> $L713:
 ov_SC03_089	func_800D0F8C	func	def-conflict	src/ov_SC03_089/ov_SC03_089_jr_80154C24.c: src/ov_SC03_089/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_089	func_800D23D0	func	def-conflict	src/ov_SC03_089/ov_SC03_089_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_089	func_800D23D0	func	def-conflict	src/ov_SC03_089/ov_SC03_089_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_089	func_800D27DC	func	def-conflict	src/ov_SC03_089/ov_SC03_089_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_089	func_800D29F8	func	def-conflict	src/ov_SC03_089/ov_SC03_089_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_089	func_80161D88	func	def-conflict	src/ov_SC03_089/ov_SC03_089_after.c: src/ov_SC03_089/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -601,7 +601,7 @@ ov_SC03_090	func_800153CC	func	def-conflict	src/ov_SC03_090/ov_SC03_090_jr_80135
 ov_SC03_090	func_80015954	func	def-conflict	src/ov_SC03_090/ov_SC03_090_jr_8012ACE0.c: src/ov_SC03_090/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC03_090	func_8002D59C	func	def-conflict	src/ov_SC03_090/ov_SC03_090_jr_8017CA80.c: func_80181FA4: andi $5,$5,0xffff -> $L694:
 ov_SC03_090	func_800D0F8C	func	def-conflict	src/ov_SC03_090/ov_SC03_090_jr_80154C24.c: src/ov_SC03_090/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_090	func_800D23D0	func	def-conflict	src/ov_SC03_090/ov_SC03_090_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_090	func_800D23D0	func	def-conflict	src/ov_SC03_090/ov_SC03_090_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_090	func_800D27DC	func	def-conflict	src/ov_SC03_090/ov_SC03_090_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_090	func_800D29F8	func	def-conflict	src/ov_SC03_090/ov_SC03_090_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_090	func_80161D88	func	def-conflict	src/ov_SC03_090/ov_SC03_090_after.c: src/ov_SC03_090/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -628,7 +628,7 @@ ov_SC03_092	func_800139C8	func	def-conflict	src/ov_SC03_092/ov_SC03_092_jr_80154
 ov_SC03_092	func_800153CC	func	def-conflict	src/ov_SC03_092/ov_SC03_092_jr_80135D20.c: src/ov_SC03_092/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC03_092	func_80015954	func	def-conflict	src/ov_SC03_092/ov_SC03_092_jr_801734BC.c: src/ov_SC03_092/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_092	func_8002D59C	func	def-conflict	src/ov_SC03_092/ov_SC03_092_jr_8017FE88.c: func_80181274: andi $5,$5,0xffff -> $L185:
-ov_SC03_092	func_800D23D0	func	def-conflict	src/ov_SC03_092/ov_SC03_092_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_092	func_800D23D0	func	def-conflict	src/ov_SC03_092/ov_SC03_092_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_092	func_800D27DC	func	def-conflict	src/ov_SC03_092/ov_SC03_092_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_092	func_800D29F8	func	def-conflict	src/ov_SC03_092/ov_SC03_092_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_092	func_80161D88	func	def-conflict	src/ov_SC03_092/ov_SC03_092_after.c: src/ov_SC03_092/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -655,7 +655,7 @@ ov_SC03_094	func_800153CC	func	def-conflict	src/ov_SC03_094/ov_SC03_094_jr_80135
 ov_SC03_094	func_80015954	func	def-conflict	src/ov_SC03_094/ov_SC03_094_jr_801734BC.c: src/ov_SC03_094/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_094	func_8002D59C	func	def-conflict	src/ov_SC03_094/ov_SC03_094_jr_8017BEBC.c: func_8017EC9C: andi $5,$5,0xffff -> $L370:
 ov_SC03_094	func_800D0F8C	func	def-conflict	src/ov_SC03_094/ov_SC03_094_jr_80154C24.c: src/ov_SC03_094/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_094	func_800D23D0	func	def-conflict	src/ov_SC03_094/ov_SC03_094_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_094	func_800D23D0	func	def-conflict	src/ov_SC03_094/ov_SC03_094_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_094	func_800D27DC	func	def-conflict	src/ov_SC03_094/ov_SC03_094_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_094	func_800D29F8	func	def-conflict	src/ov_SC03_094/ov_SC03_094_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_094	func_80161D88	func	def-conflict	src/ov_SC03_094/ov_SC03_094_after.c: src/ov_SC03_094/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -669,7 +669,7 @@ ov_SC03_095	func_800153CC	func	def-conflict	src/ov_SC03_095/ov_SC03_095_jr_80135
 ov_SC03_095	func_80015954	func	def-conflict	src/ov_SC03_095/ov_SC03_095_jr_801734BC.c: src/ov_SC03_095/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_095	func_8002D59C	func	def-conflict	src/ov_SC03_095/ov_SC03_095_jr_8017BEBC.c: func_8017E01C: andi $5,$5,0xffff -> $L321:
 ov_SC03_095	func_800D0F8C	func	def-conflict	src/ov_SC03_095/ov_SC03_095_jr_80154C24.c: src/ov_SC03_095/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_095	func_800D23D0	func	def-conflict	src/ov_SC03_095/ov_SC03_095_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_095	func_800D23D0	func	def-conflict	src/ov_SC03_095/ov_SC03_095_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_095	func_800D27DC	func	def-conflict	src/ov_SC03_095/ov_SC03_095_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_095	func_800D29F8	func	def-conflict	src/ov_SC03_095/ov_SC03_095_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_095	func_80161D88	func	def-conflict	src/ov_SC03_095/ov_SC03_095_after.c: src/ov_SC03_095/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -683,7 +683,7 @@ ov_SC03_096	func_800153CC	func	def-conflict	src/ov_SC03_096/ov_SC03_096_jr_80135
 ov_SC03_096	func_80015954	func	def-conflict	src/ov_SC03_096/ov_SC03_096_jr_801734BC.c: src/ov_SC03_096/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_096	func_8002D59C	func	def-conflict	src/ov_SC03_096/ov_SC03_096_jr_8017BEBC.c: func_8017D420: andi $5,$5,0xffff -> $L219:
 ov_SC03_096	func_800D0F8C	func	def-conflict	src/ov_SC03_096/ov_SC03_096_jr_80154C24.c: src/ov_SC03_096/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_096	func_800D23D0	func	def-conflict	src/ov_SC03_096/ov_SC03_096_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_096	func_800D23D0	func	def-conflict	src/ov_SC03_096/ov_SC03_096_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_096	func_800D27DC	func	def-conflict	src/ov_SC03_096/ov_SC03_096_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_096	func_800D29F8	func	def-conflict	src/ov_SC03_096/ov_SC03_096_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_096	func_80161D88	func	def-conflict	src/ov_SC03_096/ov_SC03_096_after.c: src/ov_SC03_096/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -725,7 +725,7 @@ ov_SC03_099	func_800153CC	func	def-conflict	src/ov_SC03_099/ov_SC03_099_jr_80135
 ov_SC03_099	func_80015954	func	def-conflict	src/ov_SC03_099/ov_SC03_099_jr_8012ACE0.c: src/ov_SC03_099/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC03_099	func_8002D59C	func	def-conflict	src/ov_SC03_099/ov_SC03_099_jr_8017BEBC.c: func_8017D708: andi $5,$5,0xffff -> $L230:
 ov_SC03_099	func_800D0F8C	func	def-conflict	src/ov_SC03_099/ov_SC03_099_jr_80154C24.c: src/ov_SC03_099/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_099	func_800D23D0	func	def-conflict	src/ov_SC03_099/ov_SC03_099_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_099	func_800D23D0	func	def-conflict	src/ov_SC03_099/ov_SC03_099_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_099	func_800D27DC	func	def-conflict	src/ov_SC03_099/ov_SC03_099_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_099	func_800D29F8	func	def-conflict	src/ov_SC03_099/ov_SC03_099_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_099	func_80161D88	func	def-conflict	src/ov_SC03_099/ov_SC03_099_after.c: src/ov_SC03_099/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -752,7 +752,7 @@ ov_SC03_101	func_800153CC	func	def-conflict	src/ov_SC03_101/ov_SC03_101_jr_80135
 ov_SC03_101	func_80015954	func	def-conflict	src/ov_SC03_101/ov_SC03_101_jr_801734BC.c: src/ov_SC03_101/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_101	func_8002D59C	func	def-conflict	src/ov_SC03_101/ov_SC03_101_jr_8017CA80.c: func_8017E518: andi $5,$5,0xffff -> $L244:
 ov_SC03_101	func_800D0F8C	func	def-conflict	src/ov_SC03_101/ov_SC03_101_jr_80154C24.c: src/ov_SC03_101/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_101	func_800D23D0	func	def-conflict	src/ov_SC03_101/ov_SC03_101_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_101	func_800D23D0	func	def-conflict	src/ov_SC03_101/ov_SC03_101_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_101	func_800D27DC	func	def-conflict	src/ov_SC03_101/ov_SC03_101_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_101	func_800D29F8	func	def-conflict	src/ov_SC03_101/ov_SC03_101_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_101	func_80161D88	func	def-conflict	src/ov_SC03_101/ov_SC03_101_after.c: src/ov_SC03_101/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -767,7 +767,7 @@ ov_SC03_102	func_800153CC	func	def-conflict	src/ov_SC03_102/ov_SC03_102_jr_80135
 ov_SC03_102	func_80015954	func	def-conflict	src/ov_SC03_102/ov_SC03_102_jr_801734BC.c: src/ov_SC03_102/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_102	func_8002D59C	func	def-conflict	src/ov_SC03_102/ov_SC03_102_jr_8017BEBC.c: func_8018139C: mfhi $8 -> mfhi $9
 ov_SC03_102	func_800D0F8C	func	def-conflict	src/ov_SC03_102/ov_SC03_102_jr_80154C24.c: src/ov_SC03_102/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_102	func_800D23D0	func	def-conflict	src/ov_SC03_102/ov_SC03_102_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_102	func_800D23D0	func	def-conflict	src/ov_SC03_102/ov_SC03_102_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_102	func_800D27DC	func	def-conflict	src/ov_SC03_102/ov_SC03_102_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_102	func_800D29F8	func	def-conflict	src/ov_SC03_102/ov_SC03_102_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_102	func_80161D88	func	def-conflict	src/ov_SC03_102/ov_SC03_102_after.c: src/ov_SC03_102/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -781,7 +781,7 @@ ov_SC03_103	func_800153CC	func	def-conflict	src/ov_SC03_103/ov_SC03_103_jr_80135
 ov_SC03_103	func_80015954	func	def-conflict	src/ov_SC03_103/ov_SC03_103_jr_801734BC.c: src/ov_SC03_103/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_103	func_8002D59C	func	def-conflict	src/ov_SC03_103/ov_SC03_103_jr_8017C294.c: func_8017E974: andi $5,$5,0xffff -> $L347:
 ov_SC03_103	func_800D0F8C	func	def-conflict	src/ov_SC03_103/ov_SC03_103_jr_80154C24.c: src/ov_SC03_103/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_103	func_800D23D0	func	def-conflict	src/ov_SC03_103/ov_SC03_103_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_103	func_800D23D0	func	def-conflict	src/ov_SC03_103/ov_SC03_103_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_103	func_800D27DC	func	def-conflict	src/ov_SC03_103/ov_SC03_103_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_103	func_800D29F8	func	def-conflict	src/ov_SC03_103/ov_SC03_103_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_103	func_80161D88	func	def-conflict	src/ov_SC03_103/ov_SC03_103_after.c: src/ov_SC03_103/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -795,7 +795,7 @@ ov_SC03_104	func_800153CC	func	def-conflict	src/ov_SC03_104/ov_SC03_104_jr_80135
 ov_SC03_104	func_80015954	func	def-conflict	src/ov_SC03_104/ov_SC03_104_jr_801734BC.c: src/ov_SC03_104/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_104	func_8002D59C	func	def-conflict	src/ov_SC03_104/ov_SC03_104_jr_80182038.c: func_80186118: andi $5,$5,0xffff -> $L434:
 ov_SC03_104	func_800D0F8C	func	def-conflict	src/ov_SC03_104/ov_SC03_104_jr_80154C24.c: src/ov_SC03_104/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_104	func_800D23D0	func	def-conflict	src/ov_SC03_104/ov_SC03_104_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_104	func_800D23D0	func	def-conflict	src/ov_SC03_104/ov_SC03_104_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_104	func_800D27DC	func	def-conflict	src/ov_SC03_104/ov_SC03_104_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_104	func_800D29F8	func	def-conflict	src/ov_SC03_104/ov_SC03_104_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_104	func_80161D88	func	def-conflict	src/ov_SC03_104/ov_SC03_104_after.c: src/ov_SC03_104/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -808,7 +808,7 @@ ov_SC03_105	func_800139C8	func	def-conflict	src/ov_SC03_105/ov_SC03_105_jr_80154
 ov_SC03_105	func_800153CC	func	def-conflict	src/ov_SC03_105/ov_SC03_105_jr_80135D20.c: src/ov_SC03_105/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC03_105	func_80015954	func	def-conflict	src/ov_SC03_105/ov_SC03_105_jr_8012ACE0.c: src/ov_SC03_105/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC03_105	func_800D0F8C	func	def-conflict	src/ov_SC03_105/ov_SC03_105_jr_80154C24.c: src/ov_SC03_105/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_105	func_800D23D0	func	def-conflict	src/ov_SC03_105/ov_SC03_105_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_105	func_800D23D0	func	def-conflict	src/ov_SC03_105/ov_SC03_105_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_105	func_800D27DC	func	def-conflict	src/ov_SC03_105/ov_SC03_105_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_105	func_800D29F8	func	def-conflict	src/ov_SC03_105/ov_SC03_105_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_105	func_80161D88	func	def-conflict	src/ov_SC03_105/ov_SC03_105_after.c: src/ov_SC03_105/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -835,7 +835,7 @@ ov_SC03_108	func_800153CC	func	def-conflict	src/ov_SC03_108/ov_SC03_108_jr_80135
 ov_SC03_108	func_80015954	func	def-conflict	src/ov_SC03_108/ov_SC03_108_jr_801734BC.c: src/ov_SC03_108/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_108	func_8002D59C	func	def-conflict	src/ov_SC03_108/ov_SC03_108_jr_8017BEBC.c: func_8017D764: lhu $6,112($16) -> sll $5,$5,16
 ov_SC03_108	func_800D0F8C	func	def-conflict	src/ov_SC03_108/ov_SC03_108_jr_80154C24.c: src/ov_SC03_108/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_108	func_800D23D0	func	def-conflict	src/ov_SC03_108/ov_SC03_108_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_108	func_800D23D0	func	def-conflict	src/ov_SC03_108/ov_SC03_108_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_108	func_800D27DC	func	def-conflict	src/ov_SC03_108/ov_SC03_108_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_108	func_800D29F8	func	def-conflict	src/ov_SC03_108/ov_SC03_108_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_108	func_80161D88	func	def-conflict	src/ov_SC03_108/ov_SC03_108_after.c: src/ov_SC03_108/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -848,7 +848,7 @@ ov_SC03_109	func_800139C8	func	def-conflict	src/ov_SC03_109/ov_SC03_109_jr_80154
 ov_SC03_109	func_800153CC	func	def-conflict	src/ov_SC03_109/ov_SC03_109_jr_80135D20.c: src/ov_SC03_109/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC03_109	func_80015954	func	def-conflict	src/ov_SC03_109/ov_SC03_109_jr_8012ACE0.c: src/ov_SC03_109/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC03_109	func_800D0F8C	func	def-conflict	src/ov_SC03_109/ov_SC03_109_jr_80154C24.c: src/ov_SC03_109/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_109	func_800D23D0	func	def-conflict	src/ov_SC03_109/ov_SC03_109_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_109	func_800D23D0	func	def-conflict	src/ov_SC03_109/ov_SC03_109_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_109	func_800D27DC	func	def-conflict	src/ov_SC03_109/ov_SC03_109_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_109	func_800D29F8	func	def-conflict	src/ov_SC03_109/ov_SC03_109_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_109	func_80161D88	func	def-conflict	src/ov_SC03_109/ov_SC03_109_after.c: src/ov_SC03_109/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -874,7 +874,7 @@ ov_SC03_111	func_800139C8	func	def-conflict	src/ov_SC03_111/ov_SC03_111_jr_80154
 ov_SC03_111	func_800153CC	func	def-conflict	src/ov_SC03_111/ov_SC03_111_jr_80135D20.c: src/ov_SC03_111/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC03_111	func_80015954	func	def-conflict	src/ov_SC03_111/ov_SC03_111_jr_801734BC.c: src/ov_SC03_111/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_111	func_800D0F8C	func	def-conflict	src/ov_SC03_111/ov_SC03_111_jr_80154C24.c: src/ov_SC03_111/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_111	func_800D23D0	func	def-conflict	src/ov_SC03_111/ov_SC03_111_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_111	func_800D23D0	func	def-conflict	src/ov_SC03_111/ov_SC03_111_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_111	func_800D27DC	func	def-conflict	src/ov_SC03_111/ov_SC03_111_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_111	func_800D29F8	func	def-conflict	src/ov_SC03_111/ov_SC03_111_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_111	func_80161D88	func	def-conflict	src/ov_SC03_111/ov_SC03_111_after.c: src/ov_SC03_111/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -887,7 +887,7 @@ ov_SC03_112	func_800153CC	func	def-conflict	src/ov_SC03_112/ov_SC03_112_jr_80135
 ov_SC03_112	func_80015954	func	def-conflict	src/ov_SC03_112/ov_SC03_112_jr_8012ACE0.c: src/ov_SC03_112/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC03_112	func_8002D59C	func	def-conflict	src/ov_SC03_112/ov_SC03_112_jr_8017C294.c: func_8017E81C: lhu $6,112($16) -> sll $5,$5,16
 ov_SC03_112	func_800D0F8C	func	def-conflict	src/ov_SC03_112/ov_SC03_112_jr_80154C24.c: src/ov_SC03_112/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_112	func_800D23D0	func	def-conflict	src/ov_SC03_112/ov_SC03_112_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_112	func_800D23D0	func	def-conflict	src/ov_SC03_112/ov_SC03_112_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_112	func_800D27DC	func	def-conflict	src/ov_SC03_112/ov_SC03_112_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_112	func_800D29F8	func	def-conflict	src/ov_SC03_112/ov_SC03_112_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_112	func_80161D88	func	def-conflict	src/ov_SC03_112/ov_SC03_112_after.c: src/ov_SC03_112/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -899,7 +899,7 @@ ov_SC03_113	func_800139C8	func	def-conflict	src/ov_SC03_113/ov_SC03_113_jr_80154
 ov_SC03_113	func_800153CC	func	def-conflict	src/ov_SC03_113/ov_SC03_113_jr_80135D20.c: src/ov_SC03_113/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC03_113	func_80015954	func	def-conflict	src/ov_SC03_113/ov_SC03_113_jr_801734BC.c: src/ov_SC03_113/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_113	func_800D0F8C	func	def-conflict	src/ov_SC03_113/ov_SC03_113_jr_80154C24.c: src/ov_SC03_113/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_113	func_800D23D0	func	def-conflict	src/ov_SC03_113/ov_SC03_113_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_113	func_800D23D0	func	def-conflict	src/ov_SC03_113/ov_SC03_113_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_113	func_800D27DC	func	def-conflict	src/ov_SC03_113/ov_SC03_113_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_113	func_800D29F8	func	def-conflict	src/ov_SC03_113/ov_SC03_113_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_113	func_80161D88	func	def-conflict	src/ov_SC03_113/ov_SC03_113_after.c: src/ov_SC03_113/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -912,7 +912,7 @@ ov_SC03_114	func_800139C8	func	def-conflict	src/ov_SC03_114/ov_SC03_114_jr_80154
 ov_SC03_114	func_800153CC	func	def-conflict	src/ov_SC03_114/ov_SC03_114_jr_80135D20.c: src/ov_SC03_114/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC03_114	func_80015954	func	def-conflict	src/ov_SC03_114/ov_SC03_114_jr_801734BC.c: src/ov_SC03_114/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_114	func_800D0F8C	func	def-conflict	src/ov_SC03_114/ov_SC03_114_jr_80154C24.c: src/ov_SC03_114/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_114	func_800D23D0	func	def-conflict	src/ov_SC03_114/ov_SC03_114_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_114	func_800D23D0	func	def-conflict	src/ov_SC03_114/ov_SC03_114_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_114	func_800D27DC	func	def-conflict	src/ov_SC03_114/ov_SC03_114_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_114	func_800D29F8	func	def-conflict	src/ov_SC03_114/ov_SC03_114_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_114	func_80161D88	func	def-conflict	src/ov_SC03_114/ov_SC03_114_after.c: src/ov_SC03_114/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -925,7 +925,7 @@ ov_SC03_115	func_800139C8	func	def-conflict	src/ov_SC03_115/ov_SC03_115_jr_80154
 ov_SC03_115	func_800153CC	func	def-conflict	src/ov_SC03_115/ov_SC03_115_jr_80135D20.c: src/ov_SC03_115/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC03_115	func_80015954	func	def-conflict	src/ov_SC03_115/ov_SC03_115_jr_801734BC.c: src/ov_SC03_115/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_115	func_800D0F8C	func	def-conflict	src/ov_SC03_115/ov_SC03_115_jr_80154C24.c: src/ov_SC03_115/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_115	func_800D23D0	func	def-conflict	src/ov_SC03_115/ov_SC03_115_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_115	func_800D23D0	func	def-conflict	src/ov_SC03_115/ov_SC03_115_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_115	func_800D27DC	func	def-conflict	src/ov_SC03_115/ov_SC03_115_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_115	func_800D29F8	func	def-conflict	src/ov_SC03_115/ov_SC03_115_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_115	func_80161D88	func	def-conflict	src/ov_SC03_115/ov_SC03_115_after.c: src/ov_SC03_115/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -937,7 +937,7 @@ ov_SC03_116	func_800139C8	func	def-conflict	src/ov_SC03_116/ov_SC03_116_jr_80154
 ov_SC03_116	func_800153CC	func	def-conflict	src/ov_SC03_116/ov_SC03_116_jr_80135D20.c: src/ov_SC03_116/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC03_116	func_80015954	func	def-conflict	src/ov_SC03_116/ov_SC03_116_jr_801734BC.c: src/ov_SC03_116/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_116	func_800D0F8C	func	def-conflict	src/ov_SC03_116/ov_SC03_116_jr_80154C24.c: src/ov_SC03_116/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_116	func_800D23D0	func	def-conflict	src/ov_SC03_116/ov_SC03_116_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_116	func_800D23D0	func	def-conflict	src/ov_SC03_116/ov_SC03_116_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_116	func_800D27DC	func	def-conflict	src/ov_SC03_116/ov_SC03_116_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_116	func_800D29F8	func	def-conflict	src/ov_SC03_116/ov_SC03_116_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_116	func_80161D88	func	def-conflict	src/ov_SC03_116/ov_SC03_116_after.c: src/ov_SC03_116/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -950,7 +950,7 @@ ov_SC03_117	func_800139C8	func	def-conflict	src/ov_SC03_117/ov_SC03_117_jr_80154
 ov_SC03_117	func_800153CC	func	def-conflict	src/ov_SC03_117/ov_SC03_117_jr_80135D20.c: src/ov_SC03_117/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC03_117	func_80015954	func	def-conflict	src/ov_SC03_117/ov_SC03_117_jr_801734BC.c: src/ov_SC03_117/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_117	func_800D0F8C	func	def-conflict	src/ov_SC03_117/ov_SC03_117_jr_80154C24.c: src/ov_SC03_117/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_117	func_800D23D0	func	def-conflict	src/ov_SC03_117/ov_SC03_117_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_117	func_800D23D0	func	def-conflict	src/ov_SC03_117/ov_SC03_117_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_117	func_800D27DC	func	def-conflict	src/ov_SC03_117/ov_SC03_117_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_117	func_800D29F8	func	def-conflict	src/ov_SC03_117/ov_SC03_117_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_117	func_80161D88	func	def-conflict	src/ov_SC03_117/ov_SC03_117_after.c: src/ov_SC03_117/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -962,7 +962,7 @@ ov_SC03_118	func_800139C8	func	def-conflict	src/ov_SC03_118/ov_SC03_118_jr_80154
 ov_SC03_118	func_800153CC	func	def-conflict	src/ov_SC03_118/ov_SC03_118_jr_80135D20.c: src/ov_SC03_118/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC03_118	func_80015954	func	def-conflict	src/ov_SC03_118/ov_SC03_118_jr_801734BC.c: src/ov_SC03_118/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_118	func_800D0F8C	func	def-conflict	src/ov_SC03_118/ov_SC03_118_jr_80154C24.c: src/ov_SC03_118/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_118	func_800D23D0	func	def-conflict	src/ov_SC03_118/ov_SC03_118_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_118	func_800D23D0	func	def-conflict	src/ov_SC03_118/ov_SC03_118_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_118	func_800D27DC	func	def-conflict	src/ov_SC03_118/ov_SC03_118_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_118	func_800D29F8	func	def-conflict	src/ov_SC03_118/ov_SC03_118_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_118	func_80161D88	func	def-conflict	src/ov_SC03_118/ov_SC03_118_after.c: src/ov_SC03_118/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -975,7 +975,7 @@ ov_SC03_121	func_800139C8	func	def-conflict	src/ov_SC03_121/ov_SC03_121_jr_80154
 ov_SC03_121	func_800153CC	func	def-conflict	src/ov_SC03_121/ov_SC03_121_jr_80135D20.c: src/ov_SC03_121/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC03_121	func_80015954	func	def-conflict	src/ov_SC03_121/ov_SC03_121_jr_801734BC.c: src/ov_SC03_121/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_121	func_800D0F8C	func	def-conflict	src/ov_SC03_121/ov_SC03_121_jr_80154C24.c: src/ov_SC03_121/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_121	func_800D23D0	func	def-conflict	src/ov_SC03_121/ov_SC03_121_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_121	func_800D23D0	func	def-conflict	src/ov_SC03_121/ov_SC03_121_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_121	func_800D27DC	func	def-conflict	src/ov_SC03_121/ov_SC03_121_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_121	func_800D29F8	func	def-conflict	src/ov_SC03_121/ov_SC03_121_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_121	func_80161D88	func	def-conflict	src/ov_SC03_121/ov_SC03_121_after.c: src/ov_SC03_121/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -988,7 +988,7 @@ ov_SC03_124	func_800139C8	func	def-conflict	src/ov_SC03_124/ov_SC03_124_jr_80154
 ov_SC03_124	func_800153CC	func	def-conflict	src/ov_SC03_124/ov_SC03_124_jr_80135D20.c: src/ov_SC03_124/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC03_124	func_80015954	func	def-conflict	src/ov_SC03_124/ov_SC03_124_jr_801734BC.c: src/ov_SC03_124/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_124	func_800D0F8C	func	def-conflict	src/ov_SC03_124/ov_SC03_124_jr_80154C24.c: src/ov_SC03_124/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_124	func_800D23D0	func	def-conflict	src/ov_SC03_124/ov_SC03_124_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_124	func_800D23D0	func	def-conflict	src/ov_SC03_124/ov_SC03_124_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_124	func_800D27DC	func	def-conflict	src/ov_SC03_124/ov_SC03_124_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_124	func_800D29F8	func	def-conflict	src/ov_SC03_124/ov_SC03_124_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_124	func_80161D88	func	def-conflict	src/ov_SC03_124/ov_SC03_124_after.c: src/ov_SC03_124/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1000,7 +1000,7 @@ ov_SC03_125	func_800139C8	func	def-conflict	src/ov_SC03_125/ov_SC03_125_jr_80154
 ov_SC03_125	func_800153CC	func	def-conflict	src/ov_SC03_125/ov_SC03_125_jr_80135D20.c: src/ov_SC03_125/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC03_125	func_80015954	func	def-conflict	src/ov_SC03_125/ov_SC03_125_jr_801734BC.c: src/ov_SC03_125/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_125	func_800D0F8C	func	def-conflict	src/ov_SC03_125/ov_SC03_125_jr_80154C24.c: src/ov_SC03_125/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_125	func_800D23D0	func	def-conflict	src/ov_SC03_125/ov_SC03_125_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_125	func_800D23D0	func	def-conflict	src/ov_SC03_125/ov_SC03_125_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_125	func_800D27DC	func	def-conflict	src/ov_SC03_125/ov_SC03_125_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_125	func_800D29F8	func	def-conflict	src/ov_SC03_125/ov_SC03_125_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_125	func_80161D88	func	def-conflict	src/ov_SC03_125/ov_SC03_125_after.c: src/ov_SC03_125/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1012,7 +1012,7 @@ ov_SC03_126	func_800139C8	func	def-conflict	src/ov_SC03_126/ov_SC03_126_jr_80154
 ov_SC03_126	func_800153CC	func	def-conflict	src/ov_SC03_126/ov_SC03_126_jr_80135D20.c: src/ov_SC03_126/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC03_126	func_80015954	func	def-conflict	src/ov_SC03_126/ov_SC03_126_jr_801734BC.c: src/ov_SC03_126/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC03_126	func_800D0F8C	func	def-conflict	src/ov_SC03_126/ov_SC03_126_jr_80154C24.c: src/ov_SC03_126/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC03_126	func_800D23D0	func	def-conflict	src/ov_SC03_126/ov_SC03_126_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC03_126	func_800D23D0	func	def-conflict	src/ov_SC03_126/ov_SC03_126_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC03_126	func_800D27DC	func	def-conflict	src/ov_SC03_126/ov_SC03_126_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_126	func_800D29F8	func	def-conflict	src/ov_SC03_126/ov_SC03_126_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_126	func_80161D88	func	def-conflict	src/ov_SC03_126/ov_SC03_126_after.c: src/ov_SC03_126/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1024,7 +1024,7 @@ ov_SC04_000	func_800139C8	func	def-conflict	src/ov_SC04_000/ov_SC04_000_jr_80154
 ov_SC04_000	func_800153CC	func	def-conflict	src/ov_SC04_000/ov_SC04_000_jr_80135D20.c: src/ov_SC04_000/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC04_000	func_80015954	func	def-conflict	src/ov_SC04_000/ov_SC04_000_jr_801734BC.c: src/ov_SC04_000/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC04_000	func_800D0F8C	func	def-conflict	src/ov_SC04_000/ov_SC04_000_jr_80154C24.c: src/ov_SC04_000/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC04_000	func_800D23D0	func	def-conflict	src/ov_SC04_000/ov_SC04_000_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC04_000	func_800D23D0	func	def-conflict	src/ov_SC04_000/ov_SC04_000_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC04_000	func_800D27DC	func	def-conflict	src/ov_SC04_000/ov_SC04_000_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_000	func_800D29F8	func	def-conflict	src/ov_SC04_000/ov_SC04_000_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_000	func_80161D88	func	def-conflict	src/ov_SC04_000/ov_SC04_000_after.c: src/ov_SC04_000/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1036,7 +1036,7 @@ ov_SC04_002	func_800139C8	func	def-conflict	src/ov_SC04_002/ov_SC04_002_jr_80154
 ov_SC04_002	func_800153CC	func	def-conflict	src/ov_SC04_002/ov_SC04_002_jr_80135D20.c: src/ov_SC04_002/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC04_002	func_80015954	func	def-conflict	src/ov_SC04_002/ov_SC04_002_jr_8012ACE0.c: src/ov_SC04_002/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC04_002	func_800D0F8C	func	def-conflict	src/ov_SC04_002/ov_SC04_002_jr_80154C24.c: src/ov_SC04_002/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC04_002	func_800D23D0	func	def-conflict	src/ov_SC04_002/ov_SC04_002_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC04_002	func_800D23D0	func	def-conflict	src/ov_SC04_002/ov_SC04_002_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC04_002	func_800D27DC	func	def-conflict	src/ov_SC04_002/ov_SC04_002_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_002	func_800D29F8	func	def-conflict	src/ov_SC04_002/ov_SC04_002_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_002	func_80161D88	func	def-conflict	src/ov_SC04_002/ov_SC04_002_after.c: src/ov_SC04_002/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1048,7 +1048,7 @@ ov_SC04_003	func_800139C8	func	def-conflict	src/ov_SC04_003/ov_SC04_003_jr_80154
 ov_SC04_003	func_800153CC	func	def-conflict	src/ov_SC04_003/ov_SC04_003_jr_80135D20.c: src/ov_SC04_003/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC04_003	func_80015954	func	def-conflict	src/ov_SC04_003/ov_SC04_003_jr_801734BC.c: src/ov_SC04_003/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC04_003	func_800D0F8C	func	def-conflict	src/ov_SC04_003/ov_SC04_003_jr_80154C24.c: src/ov_SC04_003/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC04_003	func_800D23D0	func	def-conflict	src/ov_SC04_003/ov_SC04_003_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC04_003	func_800D23D0	func	def-conflict	src/ov_SC04_003/ov_SC04_003_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC04_003	func_800D27DC	func	def-conflict	src/ov_SC04_003/ov_SC04_003_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_003	func_800D29F8	func	def-conflict	src/ov_SC04_003/ov_SC04_003_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_003	func_80161D88	func	def-conflict	src/ov_SC04_003/ov_SC04_003_after.c: src/ov_SC04_003/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1060,7 +1060,7 @@ ov_SC04_004	func_800139C8	func	def-conflict	src/ov_SC04_004/ov_SC04_004_jr_80154
 ov_SC04_004	func_800153CC	func	def-conflict	src/ov_SC04_004/ov_SC04_004_jr_80135D20.c: src/ov_SC04_004/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC04_004	func_80015954	func	def-conflict	src/ov_SC04_004/ov_SC04_004_jr_801734BC.c: src/ov_SC04_004/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC04_004	func_800D0F8C	func	def-conflict	src/ov_SC04_004/ov_SC04_004_jr_80154C24.c: src/ov_SC04_004/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC04_004	func_800D23D0	func	def-conflict	src/ov_SC04_004/ov_SC04_004_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC04_004	func_800D23D0	func	def-conflict	src/ov_SC04_004/ov_SC04_004_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC04_004	func_800D27DC	func	def-conflict	src/ov_SC04_004/ov_SC04_004_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_004	func_800D29F8	func	def-conflict	src/ov_SC04_004/ov_SC04_004_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_004	func_8012DEB8	func	compile	src/ov_SC04_004/ov_SC04_004_jr_8017AE2C.c:2850: conflicting types for `func_8012DEB8'
@@ -1074,7 +1074,7 @@ ov_SC04_005	func_800139C8	func	def-conflict	src/ov_SC04_005/ov_SC04_005_jr_80154
 ov_SC04_005	func_800153CC	func	def-conflict	src/ov_SC04_005/ov_SC04_005_jr_80135D20.c: src/ov_SC04_005/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC04_005	func_80015954	func	def-conflict	src/ov_SC04_005/ov_SC04_005_jr_8012ACE0.c: src/ov_SC04_005/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC04_005	func_800D0F8C	func	def-conflict	src/ov_SC04_005/ov_SC04_005_jr_80154C24.c: src/ov_SC04_005/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC04_005	func_800D23D0	func	def-conflict	src/ov_SC04_005/ov_SC04_005_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC04_005	func_800D23D0	func	def-conflict	src/ov_SC04_005/ov_SC04_005_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC04_005	func_800D27DC	func	def-conflict	src/ov_SC04_005/ov_SC04_005_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_005	func_800D29F8	func	def-conflict	src/ov_SC04_005/ov_SC04_005_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_005	func_80161D88	func	def-conflict	src/ov_SC04_005/ov_SC04_005_after.c: src/ov_SC04_005/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1086,7 +1086,7 @@ ov_SC04_006	func_800139C8	func	def-conflict	src/ov_SC04_006/ov_SC04_006_jr_80154
 ov_SC04_006	func_800153CC	func	def-conflict	src/ov_SC04_006/ov_SC04_006_jr_80135D20.c: src/ov_SC04_006/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC04_006	func_80015954	func	def-conflict	src/ov_SC04_006/ov_SC04_006_jr_801734BC.c: src/ov_SC04_006/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC04_006	func_800D0F8C	func	def-conflict	src/ov_SC04_006/ov_SC04_006_jr_80154C24.c: src/ov_SC04_006/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC04_006	func_800D23D0	func	def-conflict	src/ov_SC04_006/ov_SC04_006_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC04_006	func_800D23D0	func	def-conflict	src/ov_SC04_006/ov_SC04_006_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC04_006	func_800D27DC	func	def-conflict	src/ov_SC04_006/ov_SC04_006_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_006	func_800D29F8	func	def-conflict	src/ov_SC04_006/ov_SC04_006_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_006	func_80161D88	func	def-conflict	src/ov_SC04_006/ov_SC04_006_after.c: src/ov_SC04_006/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1098,7 +1098,7 @@ ov_SC04_007	func_800139C8	func	def-conflict	src/ov_SC04_007/ov_SC04_007_jr_80154
 ov_SC04_007	func_800153CC	func	def-conflict	src/ov_SC04_007/ov_SC04_007_jr_80135D20.c: src/ov_SC04_007/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC04_007	func_80015954	func	def-conflict	src/ov_SC04_007/ov_SC04_007_jr_801734BC.c: src/ov_SC04_007/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC04_007	func_800D0F8C	func	def-conflict	src/ov_SC04_007/ov_SC04_007_jr_80154C24.c: src/ov_SC04_007/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC04_007	func_800D23D0	func	def-conflict	src/ov_SC04_007/ov_SC04_007_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC04_007	func_800D23D0	func	def-conflict	src/ov_SC04_007/ov_SC04_007_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC04_007	func_800D27DC	func	def-conflict	src/ov_SC04_007/ov_SC04_007_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_007	func_800D29F8	func	def-conflict	src/ov_SC04_007/ov_SC04_007_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_007	func_80161D88	func	def-conflict	src/ov_SC04_007/ov_SC04_007_after.c: src/ov_SC04_007/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1110,7 +1110,7 @@ ov_SC04_008	func_800139C8	func	def-conflict	src/ov_SC04_008/ov_SC04_008_jr_80154
 ov_SC04_008	func_800153CC	func	def-conflict	src/ov_SC04_008/ov_SC04_008_jr_80135D20.c: src/ov_SC04_008/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC04_008	func_80015954	func	def-conflict	src/ov_SC04_008/ov_SC04_008_jr_801734BC.c: src/ov_SC04_008/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC04_008	func_800D0F8C	func	def-conflict	src/ov_SC04_008/ov_SC04_008_jr_80154C24.c: src/ov_SC04_008/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC04_008	func_800D23D0	func	def-conflict	src/ov_SC04_008/ov_SC04_008_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC04_008	func_800D23D0	func	def-conflict	src/ov_SC04_008/ov_SC04_008_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC04_008	func_800D27DC	func	def-conflict	src/ov_SC04_008/ov_SC04_008_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_008	func_800D29F8	func	def-conflict	src/ov_SC04_008/ov_SC04_008_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_008	func_80161D88	func	def-conflict	src/ov_SC04_008/ov_SC04_008_after.c: src/ov_SC04_008/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1122,7 +1122,7 @@ ov_SC04_009	func_800139C8	func	def-conflict	src/ov_SC04_009/ov_SC04_009_jr_80154
 ov_SC04_009	func_800153CC	func	def-conflict	src/ov_SC04_009/ov_SC04_009_jr_80135D20.c: src/ov_SC04_009/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC04_009	func_80015954	func	def-conflict	src/ov_SC04_009/ov_SC04_009_jr_801734BC.c: src/ov_SC04_009/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC04_009	func_800D0F8C	func	def-conflict	src/ov_SC04_009/ov_SC04_009_jr_80154C24.c: src/ov_SC04_009/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC04_009	func_800D23D0	func	def-conflict	src/ov_SC04_009/ov_SC04_009_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC04_009	func_800D23D0	func	def-conflict	src/ov_SC04_009/ov_SC04_009_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC04_009	func_800D27DC	func	def-conflict	src/ov_SC04_009/ov_SC04_009_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_009	func_800D29F8	func	def-conflict	src/ov_SC04_009/ov_SC04_009_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_009	func_80161D88	func	def-conflict	src/ov_SC04_009/ov_SC04_009_after.c: src/ov_SC04_009/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1134,7 +1134,7 @@ ov_SC04_010	func_800139C8	func	def-conflict	src/ov_SC04_010/ov_SC04_010_jr_80154
 ov_SC04_010	func_800153CC	func	def-conflict	src/ov_SC04_010/ov_SC04_010_jr_80135D20.c: src/ov_SC04_010/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC04_010	func_80015954	func	def-conflict	src/ov_SC04_010/ov_SC04_010_jr_801734BC.c: src/ov_SC04_010/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC04_010	func_800D0F8C	func	def-conflict	src/ov_SC04_010/ov_SC04_010_jr_80154C24.c: src/ov_SC04_010/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC04_010	func_800D23D0	func	def-conflict	src/ov_SC04_010/ov_SC04_010_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC04_010	func_800D23D0	func	def-conflict	src/ov_SC04_010/ov_SC04_010_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC04_010	func_800D27DC	func	def-conflict	src/ov_SC04_010/ov_SC04_010_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_010	func_800D29F8	func	def-conflict	src/ov_SC04_010/ov_SC04_010_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_010	func_80161D88	func	def-conflict	src/ov_SC04_010/ov_SC04_010_after.c: src/ov_SC04_010/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1147,7 +1147,7 @@ ov_SC04_011	func_800139C8	func	def-conflict	src/ov_SC04_011/ov_SC04_011_jr_80154
 ov_SC04_011	func_800153CC	func	def-conflict	src/ov_SC04_011/ov_SC04_011_jr_80135D20.c: src/ov_SC04_011/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC04_011	func_80015954	func	def-conflict	src/ov_SC04_011/ov_SC04_011_jr_8012ACE0.c: src/ov_SC04_011/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC04_011	func_800D0F8C	func	def-conflict	src/ov_SC04_011/ov_SC04_011_jr_80154C24.c: src/ov_SC04_011/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC04_011	func_800D23D0	func	def-conflict	src/ov_SC04_011/ov_SC04_011_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC04_011	func_800D23D0	func	def-conflict	src/ov_SC04_011/ov_SC04_011_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC04_011	func_800D27DC	func	def-conflict	src/ov_SC04_011/ov_SC04_011_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_011	func_800D29F8	func	def-conflict	src/ov_SC04_011/ov_SC04_011_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_011	func_80161D88	func	def-conflict	src/ov_SC04_011/ov_SC04_011_after.c: src/ov_SC04_011/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1161,7 +1161,7 @@ ov_SC04_012	func_800139C8	func	def-conflict	src/ov_SC04_012/ov_SC04_012_jr_80154
 ov_SC04_012	func_800153CC	func	def-conflict	src/ov_SC04_012/ov_SC04_012_jr_80135D20.c: src/ov_SC04_012/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC04_012	func_80015954	func	def-conflict	src/ov_SC04_012/ov_SC04_012_jr_801734BC.c: src/ov_SC04_012/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC04_012	func_800D0F8C	func	def-conflict	src/ov_SC04_012/ov_SC04_012_jr_80154C24.c: src/ov_SC04_012/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC04_012	func_800D23D0	func	def-conflict	src/ov_SC04_012/ov_SC04_012_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC04_012	func_800D23D0	func	def-conflict	src/ov_SC04_012/ov_SC04_012_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC04_012	func_800D27DC	func	def-conflict	src/ov_SC04_012/ov_SC04_012_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_012	func_800D29F8	func	def-conflict	src/ov_SC04_012/ov_SC04_012_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_012	func_80161D88	func	def-conflict	src/ov_SC04_012/ov_SC04_012_after.c: src/ov_SC04_012/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1173,7 +1173,7 @@ ov_SC04_015	func_800139C8	func	def-conflict	src/ov_SC04_015/ov_SC04_015_jr_80154
 ov_SC04_015	func_800153CC	func	def-conflict	src/ov_SC04_015/ov_SC04_015_jr_80135D20.c: src/ov_SC04_015/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC04_015	func_80015954	func	def-conflict	src/ov_SC04_015/ov_SC04_015_jr_8012ACE0.c: src/ov_SC04_015/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC04_015	func_800D0F8C	func	def-conflict	src/ov_SC04_015/ov_SC04_015_jr_80154C24.c: src/ov_SC04_015/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC04_015	func_800D23D0	func	def-conflict	src/ov_SC04_015/ov_SC04_015_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC04_015	func_800D23D0	func	def-conflict	src/ov_SC04_015/ov_SC04_015_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC04_015	func_800D27DC	func	def-conflict	src/ov_SC04_015/ov_SC04_015_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_015	func_800D29F8	func	def-conflict	src/ov_SC04_015/ov_SC04_015_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_015	func_80161D88	func	def-conflict	src/ov_SC04_015/ov_SC04_015_after.c: src/ov_SC04_015/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1185,7 +1185,7 @@ ov_SC04_016	func_800139C8	func	def-conflict	src/ov_SC04_016/ov_SC04_016_jr_80154
 ov_SC04_016	func_800153CC	func	def-conflict	src/ov_SC04_016/ov_SC04_016_jr_80135D20.c: src/ov_SC04_016/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC04_016	func_80015954	func	def-conflict	src/ov_SC04_016/ov_SC04_016_jr_801734BC.c: src/ov_SC04_016/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC04_016	func_800D0F8C	func	def-conflict	src/ov_SC04_016/ov_SC04_016_jr_80154C24.c: src/ov_SC04_016/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC04_016	func_800D23D0	func	def-conflict	src/ov_SC04_016/ov_SC04_016_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC04_016	func_800D23D0	func	def-conflict	src/ov_SC04_016/ov_SC04_016_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC04_016	func_800D27DC	func	def-conflict	src/ov_SC04_016/ov_SC04_016_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_016	func_800D29F8	func	def-conflict	src/ov_SC04_016/ov_SC04_016_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_016	func_80161D88	func	def-conflict	src/ov_SC04_016/ov_SC04_016_after.c: src/ov_SC04_016/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1198,7 +1198,7 @@ ov_SC04_018	func_800139C8	func	def-conflict	src/ov_SC04_018/ov_SC04_018_jr_80154
 ov_SC04_018	func_800153CC	func	def-conflict	src/ov_SC04_018/ov_SC04_018_jr_80135D20.c: src/ov_SC04_018/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC04_018	func_80015954	func	def-conflict	src/ov_SC04_018/ov_SC04_018_jr_8012ACE0.c: src/ov_SC04_018/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC04_018	func_800D0F8C	func	def-conflict	src/ov_SC04_018/ov_SC04_018_jr_80154C24.c: src/ov_SC04_018/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC04_018	func_800D23D0	func	def-conflict	src/ov_SC04_018/ov_SC04_018_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC04_018	func_800D23D0	func	def-conflict	src/ov_SC04_018/ov_SC04_018_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC04_018	func_800D27DC	func	def-conflict	src/ov_SC04_018/ov_SC04_018_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_018	func_800D29F8	func	def-conflict	src/ov_SC04_018/ov_SC04_018_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_018	func_80161D88	func	def-conflict	src/ov_SC04_018/ov_SC04_018_after.c: src/ov_SC04_018/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1210,7 +1210,7 @@ ov_SC04_020	func_800139C8	func	def-conflict	src/ov_SC04_020/ov_SC04_020_jr_80154
 ov_SC04_020	func_800153CC	func	def-conflict	src/ov_SC04_020/ov_SC04_020_jr_80135D20.c: src/ov_SC04_020/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC04_020	func_80015954	func	def-conflict	src/ov_SC04_020/ov_SC04_020_jr_801734BC.c: src/ov_SC04_020/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC04_020	func_800D0F8C	func	def-conflict	src/ov_SC04_020/ov_SC04_020_jr_80154C24.c: src/ov_SC04_020/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC04_020	func_800D23D0	func	def-conflict	src/ov_SC04_020/ov_SC04_020_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC04_020	func_800D23D0	func	def-conflict	src/ov_SC04_020/ov_SC04_020_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC04_020	func_800D27DC	func	def-conflict	src/ov_SC04_020/ov_SC04_020_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_020	func_800D29F8	func	def-conflict	src/ov_SC04_020/ov_SC04_020_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_020	func_80161D88	func	def-conflict	src/ov_SC04_020/ov_SC04_020_after.c: src/ov_SC04_020/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1222,7 +1222,7 @@ ov_SC04_021	func_800139C8	func	def-conflict	src/ov_SC04_021/ov_SC04_021_jr_80154
 ov_SC04_021	func_800153CC	func	def-conflict	src/ov_SC04_021/ov_SC04_021_jr_80135D20.c: src/ov_SC04_021/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC04_021	func_80015954	func	def-conflict	src/ov_SC04_021/ov_SC04_021_jr_801734BC.c: src/ov_SC04_021/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC04_021	func_800D0F8C	func	def-conflict	src/ov_SC04_021/ov_SC04_021_jr_80154C24.c: src/ov_SC04_021/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC04_021	func_800D23D0	func	def-conflict	src/ov_SC04_021/ov_SC04_021_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC04_021	func_800D23D0	func	def-conflict	src/ov_SC04_021/ov_SC04_021_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC04_021	func_800D27DC	func	def-conflict	src/ov_SC04_021/ov_SC04_021_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_021	func_800D29F8	func	def-conflict	src/ov_SC04_021/ov_SC04_021_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_021	func_80161D88	func	def-conflict	src/ov_SC04_021/ov_SC04_021_after.c: src/ov_SC04_021/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1234,7 +1234,7 @@ ov_SC05_000	func_800139C8	func	def-conflict	src/ov_SC05_000/ov_SC05_000_jr_80154
 ov_SC05_000	func_800153CC	func	def-conflict	src/ov_SC05_000/ov_SC05_000_jr_80135D20.c: src/ov_SC05_000/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC05_000	func_80015954	func	def-conflict	src/ov_SC05_000/ov_SC05_000_jr_801734BC.c: src/ov_SC05_000/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC05_000	func_800D0F8C	func	def-conflict	src/ov_SC05_000/ov_SC05_000_jr_80154C24.c: src/ov_SC05_000/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC05_000	func_800D23D0	func	def-conflict	src/ov_SC05_000/ov_SC05_000_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC05_000	func_800D23D0	func	def-conflict	src/ov_SC05_000/ov_SC05_000_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC05_000	func_800D27DC	func	def-conflict	src/ov_SC05_000/ov_SC05_000_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_000	func_800D29F8	func	def-conflict	src/ov_SC05_000/ov_SC05_000_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_000	func_80161D88	func	def-conflict	src/ov_SC05_000/ov_SC05_000_after.c: src/ov_SC05_000/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1246,7 +1246,7 @@ ov_SC05_001	func_800139C8	func	def-conflict	src/ov_SC05_001/ov_SC05_001_jr_80154
 ov_SC05_001	func_800153CC	func	def-conflict	src/ov_SC05_001/ov_SC05_001_jr_80135D20.c: src/ov_SC05_001/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC05_001	func_80015954	func	def-conflict	src/ov_SC05_001/ov_SC05_001_jr_801734BC.c: src/ov_SC05_001/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC05_001	func_800D0F8C	func	def-conflict	src/ov_SC05_001/ov_SC05_001_jr_80154C24.c: src/ov_SC05_001/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC05_001	func_800D23D0	func	def-conflict	src/ov_SC05_001/ov_SC05_001_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC05_001	func_800D23D0	func	def-conflict	src/ov_SC05_001/ov_SC05_001_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC05_001	func_800D27DC	func	def-conflict	src/ov_SC05_001/ov_SC05_001_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_001	func_800D29F8	func	def-conflict	src/ov_SC05_001/ov_SC05_001_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_001	func_80161D88	func	def-conflict	src/ov_SC05_001/ov_SC05_001_after.c: src/ov_SC05_001/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1258,7 +1258,7 @@ ov_SC05_002	func_800139C8	func	def-conflict	src/ov_SC05_002/ov_SC05_002_jr_80154
 ov_SC05_002	func_800153CC	func	def-conflict	src/ov_SC05_002/ov_SC05_002_jr_80135D20.c: src/ov_SC05_002/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC05_002	func_80015954	func	def-conflict	src/ov_SC05_002/ov_SC05_002_jr_801734BC.c: src/ov_SC05_002/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC05_002	func_800D0F8C	func	def-conflict	src/ov_SC05_002/ov_SC05_002_jr_80154C24.c: src/ov_SC05_002/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC05_002	func_800D23D0	func	def-conflict	src/ov_SC05_002/ov_SC05_002_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC05_002	func_800D23D0	func	def-conflict	src/ov_SC05_002/ov_SC05_002_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC05_002	func_800D27DC	func	def-conflict	src/ov_SC05_002/ov_SC05_002_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_002	func_800D29F8	func	def-conflict	src/ov_SC05_002/ov_SC05_002_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_002	func_80161D88	func	def-conflict	src/ov_SC05_002/ov_SC05_002_after.c: src/ov_SC05_002/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1270,7 +1270,7 @@ ov_SC05_003	func_800139C8	func	def-conflict	src/ov_SC05_003/ov_SC05_003_jr_80154
 ov_SC05_003	func_800153CC	func	def-conflict	src/ov_SC05_003/ov_SC05_003_jr_80135D20.c: src/ov_SC05_003/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC05_003	func_80015954	func	def-conflict	src/ov_SC05_003/ov_SC05_003_jr_801734BC.c: src/ov_SC05_003/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC05_003	func_800D0F8C	func	def-conflict	src/ov_SC05_003/ov_SC05_003_jr_80154C24.c: src/ov_SC05_003/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC05_003	func_800D23D0	func	def-conflict	src/ov_SC05_003/ov_SC05_003_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC05_003	func_800D23D0	func	def-conflict	src/ov_SC05_003/ov_SC05_003_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC05_003	func_800D27DC	func	def-conflict	src/ov_SC05_003/ov_SC05_003_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_003	func_800D29F8	func	def-conflict	src/ov_SC05_003/ov_SC05_003_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_003	func_80161D88	func	def-conflict	src/ov_SC05_003/ov_SC05_003_after.c: src/ov_SC05_003/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1283,7 +1283,7 @@ ov_SC05_004	func_800139C8	func	def-conflict	src/ov_SC05_004/ov_SC05_004_jr_80154
 ov_SC05_004	func_800153CC	func	def-conflict	src/ov_SC05_004/ov_SC05_004_jr_80135D20.c: src/ov_SC05_004/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC05_004	func_80015954	func	def-conflict	src/ov_SC05_004/ov_SC05_004_jr_801734BC.c: src/ov_SC05_004/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC05_004	func_800D0F8C	func	def-conflict	src/ov_SC05_004/ov_SC05_004_jr_80154C24.c: src/ov_SC05_004/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC05_004	func_800D23D0	func	def-conflict	src/ov_SC05_004/ov_SC05_004_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC05_004	func_800D23D0	func	def-conflict	src/ov_SC05_004/ov_SC05_004_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC05_004	func_800D27DC	func	def-conflict	src/ov_SC05_004/ov_SC05_004_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_004	func_800D29F8	func	def-conflict	src/ov_SC05_004/ov_SC05_004_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_004	func_80161D88	func	def-conflict	src/ov_SC05_004/ov_SC05_004_after.c: src/ov_SC05_004/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1296,7 +1296,7 @@ ov_SC05_005	func_800139C8	func	def-conflict	src/ov_SC05_005/ov_SC05_005_jr_80154
 ov_SC05_005	func_800153CC	func	def-conflict	src/ov_SC05_005/ov_SC05_005_jr_80135D20.c: src/ov_SC05_005/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC05_005	func_80015954	func	def-conflict	src/ov_SC05_005/ov_SC05_005_jr_8012ACE0.c: src/ov_SC05_005/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC05_005	func_800D0F8C	func	def-conflict	src/ov_SC05_005/ov_SC05_005_jr_80154C24.c: src/ov_SC05_005/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC05_005	func_800D23D0	func	def-conflict	src/ov_SC05_005/ov_SC05_005_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC05_005	func_800D23D0	func	def-conflict	src/ov_SC05_005/ov_SC05_005_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC05_005	func_800D27DC	func	def-conflict	src/ov_SC05_005/ov_SC05_005_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_005	func_800D29F8	func	def-conflict	src/ov_SC05_005/ov_SC05_005_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_005	func_80161D88	func	def-conflict	src/ov_SC05_005/ov_SC05_005_after.c: src/ov_SC05_005/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1309,7 +1309,7 @@ ov_SC05_006	func_800139C8	func	def-conflict	src/ov_SC05_006/ov_SC05_006_jr_80154
 ov_SC05_006	func_800153CC	func	def-conflict	src/ov_SC05_006/ov_SC05_006_jr_80135D20.c: src/ov_SC05_006/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC05_006	func_80015954	func	def-conflict	src/ov_SC05_006/ov_SC05_006_jr_801734BC.c: src/ov_SC05_006/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC05_006	func_800D0F8C	func	def-conflict	src/ov_SC05_006/ov_SC05_006_jr_80154C24.c: src/ov_SC05_006/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC05_006	func_800D23D0	func	def-conflict	src/ov_SC05_006/ov_SC05_006_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC05_006	func_800D23D0	func	def-conflict	src/ov_SC05_006/ov_SC05_006_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC05_006	func_800D27DC	func	def-conflict	src/ov_SC05_006/ov_SC05_006_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_006	func_800D29F8	func	def-conflict	src/ov_SC05_006/ov_SC05_006_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_006	func_80161D88	func	def-conflict	src/ov_SC05_006/ov_SC05_006_after.c: src/ov_SC05_006/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1322,7 +1322,7 @@ ov_SC05_007	func_800139C8	func	def-conflict	src/ov_SC05_007/ov_SC05_007_jr_80154
 ov_SC05_007	func_800153CC	func	def-conflict	src/ov_SC05_007/ov_SC05_007_jr_80135D20.c: src/ov_SC05_007/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC05_007	func_80015954	func	def-conflict	src/ov_SC05_007/ov_SC05_007_jr_801734BC.c: src/ov_SC05_007/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC05_007	func_800D0F8C	func	def-conflict	src/ov_SC05_007/ov_SC05_007_jr_80154C24.c: src/ov_SC05_007/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC05_007	func_800D23D0	func	def-conflict	src/ov_SC05_007/ov_SC05_007_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC05_007	func_800D23D0	func	def-conflict	src/ov_SC05_007/ov_SC05_007_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC05_007	func_800D27DC	func	def-conflict	src/ov_SC05_007/ov_SC05_007_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_007	func_800D29F8	func	def-conflict	src/ov_SC05_007/ov_SC05_007_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_007	func_80161D88	func	def-conflict	src/ov_SC05_007/ov_SC05_007_after.c: src/ov_SC05_007/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1335,7 +1335,7 @@ ov_SC05_008	func_800139C8	func	def-conflict	src/ov_SC05_008/ov_SC05_008_jr_80154
 ov_SC05_008	func_800153CC	func	def-conflict	src/ov_SC05_008/ov_SC05_008_jr_80135D20.c: src/ov_SC05_008/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC05_008	func_80015954	func	def-conflict	src/ov_SC05_008/ov_SC05_008_jr_8012ACE0.c: src/ov_SC05_008/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC05_008	func_800D0F8C	func	def-conflict	src/ov_SC05_008/ov_SC05_008_jr_80154C24.c: src/ov_SC05_008/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC05_008	func_800D23D0	func	def-conflict	src/ov_SC05_008/ov_SC05_008_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC05_008	func_800D23D0	func	def-conflict	src/ov_SC05_008/ov_SC05_008_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC05_008	func_800D27DC	func	def-conflict	src/ov_SC05_008/ov_SC05_008_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_008	func_800D29F8	func	def-conflict	src/ov_SC05_008/ov_SC05_008_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_008	func_80161D88	func	def-conflict	src/ov_SC05_008/ov_SC05_008_after.c: src/ov_SC05_008/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1348,7 +1348,7 @@ ov_SC05_009	func_800139C8	func	def-conflict	src/ov_SC05_009/ov_SC05_009_jr_80154
 ov_SC05_009	func_800153CC	func	def-conflict	src/ov_SC05_009/ov_SC05_009_jr_80135D20.c: src/ov_SC05_009/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC05_009	func_80015954	func	def-conflict	src/ov_SC05_009/ov_SC05_009_jr_8012ACE0.c: src/ov_SC05_009/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC05_009	func_800D0F8C	func	def-conflict	src/ov_SC05_009/ov_SC05_009_jr_80154C24.c: src/ov_SC05_009/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC05_009	func_800D23D0	func	def-conflict	src/ov_SC05_009/ov_SC05_009_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC05_009	func_800D23D0	func	def-conflict	src/ov_SC05_009/ov_SC05_009_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC05_009	func_800D27DC	func	def-conflict	src/ov_SC05_009/ov_SC05_009_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_009	func_800D29F8	func	def-conflict	src/ov_SC05_009/ov_SC05_009_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_009	func_80161D88	func	def-conflict	src/ov_SC05_009/ov_SC05_009_after.c: src/ov_SC05_009/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1360,7 +1360,7 @@ ov_SC05_010	func_800139C8	func	def-conflict	src/ov_SC05_010/ov_SC05_010_jr_80154
 ov_SC05_010	func_800153CC	func	def-conflict	src/ov_SC05_010/ov_SC05_010_jr_80135D20.c: src/ov_SC05_010/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC05_010	func_80015954	func	def-conflict	src/ov_SC05_010/ov_SC05_010_jr_801734BC.c: src/ov_SC05_010/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC05_010	func_800D0F8C	func	def-conflict	src/ov_SC05_010/ov_SC05_010_jr_80154C24.c: src/ov_SC05_010/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC05_010	func_800D23D0	func	def-conflict	src/ov_SC05_010/ov_SC05_010_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC05_010	func_800D23D0	func	def-conflict	src/ov_SC05_010/ov_SC05_010_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC05_010	func_800D27DC	func	def-conflict	src/ov_SC05_010/ov_SC05_010_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_010	func_800D29F8	func	def-conflict	src/ov_SC05_010/ov_SC05_010_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_010	func_80161D88	func	def-conflict	src/ov_SC05_010/ov_SC05_010_after.c: src/ov_SC05_010/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1374,7 +1374,7 @@ ov_SC05_011	func_800139C8	func	def-conflict	src/ov_SC05_011/ov_SC05_011_jr_80154
 ov_SC05_011	func_800153CC	func	def-conflict	src/ov_SC05_011/ov_SC05_011_jr_80135D20.c: src/ov_SC05_011/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC05_011	func_80015954	func	def-conflict	src/ov_SC05_011/ov_SC05_011_jr_801734BC.c: src/ov_SC05_011/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC05_011	func_800D0F8C	func	def-conflict	src/ov_SC05_011/ov_SC05_011_jr_80154C24.c: src/ov_SC05_011/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC05_011	func_800D23D0	func	def-conflict	src/ov_SC05_011/ov_SC05_011_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC05_011	func_800D23D0	func	def-conflict	src/ov_SC05_011/ov_SC05_011_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC05_011	func_800D27DC	func	def-conflict	src/ov_SC05_011/ov_SC05_011_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_011	func_800D29F8	func	def-conflict	src/ov_SC05_011/ov_SC05_011_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_011	func_80161D88	func	def-conflict	src/ov_SC05_011/ov_SC05_011_after.c: src/ov_SC05_011/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1386,7 +1386,7 @@ ov_SC05_017	func_800139C8	func	def-conflict	src/ov_SC05_017/ov_SC05_017_jr_80154
 ov_SC05_017	func_800153CC	func	def-conflict	src/ov_SC05_017/ov_SC05_017_jr_80135D20.c: src/ov_SC05_017/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC05_017	func_80015954	func	def-conflict	src/ov_SC05_017/ov_SC05_017_jr_801734BC.c: src/ov_SC05_017/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC05_017	func_800D0F8C	func	def-conflict	src/ov_SC05_017/ov_SC05_017_jr_80154C24.c: src/ov_SC05_017/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC05_017	func_800D23D0	func	def-conflict	src/ov_SC05_017/ov_SC05_017_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC05_017	func_800D23D0	func	def-conflict	src/ov_SC05_017/ov_SC05_017_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC05_017	func_800D27DC	func	def-conflict	src/ov_SC05_017/ov_SC05_017_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_017	func_800D29F8	func	def-conflict	src/ov_SC05_017/ov_SC05_017_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_017	func_80161D88	func	def-conflict	src/ov_SC05_017/ov_SC05_017_after.c: src/ov_SC05_017/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1398,7 +1398,7 @@ ov_SC05_018	func_800139C8	func	def-conflict	src/ov_SC05_018/ov_SC05_018_jr_80154
 ov_SC05_018	func_800153CC	func	def-conflict	src/ov_SC05_018/ov_SC05_018_jr_80135D20.c: src/ov_SC05_018/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC05_018	func_80015954	func	def-conflict	src/ov_SC05_018/ov_SC05_018_jr_801734BC.c: src/ov_SC05_018/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC05_018	func_800D0F8C	func	def-conflict	src/ov_SC05_018/ov_SC05_018_jr_80154C24.c: src/ov_SC05_018/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC05_018	func_800D23D0	func	def-conflict	src/ov_SC05_018/ov_SC05_018_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC05_018	func_800D23D0	func	def-conflict	src/ov_SC05_018/ov_SC05_018_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC05_018	func_800D27DC	func	def-conflict	src/ov_SC05_018/ov_SC05_018_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_018	func_800D29F8	func	def-conflict	src/ov_SC05_018/ov_SC05_018_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_018	func_80161D88	func	def-conflict	src/ov_SC05_018/ov_SC05_018_after.c: src/ov_SC05_018/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1410,7 +1410,7 @@ ov_SC05_019	func_800139C8	func	def-conflict	src/ov_SC05_019/ov_SC05_019_jr_80154
 ov_SC05_019	func_800153CC	func	def-conflict	src/ov_SC05_019/ov_SC05_019_jr_80135D20.c: src/ov_SC05_019/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC05_019	func_80015954	func	def-conflict	src/ov_SC05_019/ov_SC05_019_jr_801734BC.c: src/ov_SC05_019/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC05_019	func_800D0F8C	func	def-conflict	src/ov_SC05_019/ov_SC05_019_jr_80154C24.c: src/ov_SC05_019/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC05_019	func_800D23D0	func	def-conflict	src/ov_SC05_019/ov_SC05_019_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC05_019	func_800D23D0	func	def-conflict	src/ov_SC05_019/ov_SC05_019_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC05_019	func_800D27DC	func	def-conflict	src/ov_SC05_019/ov_SC05_019_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_019	func_800D29F8	func	def-conflict	src/ov_SC05_019/ov_SC05_019_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_019	func_80161D88	func	def-conflict	src/ov_SC05_019/ov_SC05_019_after.c: src/ov_SC05_019/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1422,7 +1422,7 @@ ov_SC06_000	func_800139C8	func	def-conflict	src/ov_SC06_000/ov_SC06_000_jr_80154
 ov_SC06_000	func_800153CC	func	def-conflict	src/ov_SC06_000/ov_SC06_000_jr_80135D20.c: src/ov_SC06_000/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC06_000	func_80015954	func	def-conflict	src/ov_SC06_000/ov_SC06_000_jr_801734BC.c: src/ov_SC06_000/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC06_000	func_800D0F8C	func	def-conflict	src/ov_SC06_000/ov_SC06_000_jr_80154C24.c: src/ov_SC06_000/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC06_000	func_800D23D0	func	def-conflict	src/ov_SC06_000/ov_SC06_000_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC06_000	func_800D23D0	func	def-conflict	src/ov_SC06_000/ov_SC06_000_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC06_000	func_800D27DC	func	def-conflict	src/ov_SC06_000/ov_SC06_000_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_000	func_800D29F8	func	def-conflict	src/ov_SC06_000/ov_SC06_000_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_000	func_80161D88	func	def-conflict	src/ov_SC06_000/ov_SC06_000_after.c: src/ov_SC06_000/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1436,7 +1436,7 @@ ov_SC06_006	func_800139C8	func	def-conflict	src/ov_SC06_006/ov_SC06_006_jr_80154
 ov_SC06_006	func_800153CC	func	def-conflict	src/ov_SC06_006/ov_SC06_006_jr_80135D20.c: src/ov_SC06_006/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC06_006	func_80015954	func	def-conflict	src/ov_SC06_006/ov_SC06_006_jr_8012ACE0.c: src/ov_SC06_006/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC06_006	func_800D0F8C	func	def-conflict	src/ov_SC06_006/ov_SC06_006_jr_80154C24.c: src/ov_SC06_006/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC06_006	func_800D23D0	func	def-conflict	src/ov_SC06_006/ov_SC06_006_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC06_006	func_800D23D0	func	def-conflict	src/ov_SC06_006/ov_SC06_006_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC06_006	func_800D27DC	func	def-conflict	src/ov_SC06_006/ov_SC06_006_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_006	func_800D29F8	func	def-conflict	src/ov_SC06_006/ov_SC06_006_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_006	func_80161D88	func	def-conflict	src/ov_SC06_006/ov_SC06_006_after.c: src/ov_SC06_006/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1450,7 +1450,7 @@ ov_SC06_008	func_800153CC	func	def-conflict	src/ov_SC06_008/ov_SC06_008_jr_80135
 ov_SC06_008	func_80015954	func	def-conflict	src/ov_SC06_008/ov_SC06_008_jr_801734BC.c: src/ov_SC06_008/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC06_008	func_8002D59C	func	def-conflict	src/ov_SC06_008/ov_SC06_008_jr_8017C294.c: func_8017D73C: andi $5,$5,0xffff -> $L214:
 ov_SC06_008	func_800D0F8C	func	def-conflict	src/ov_SC06_008/ov_SC06_008_jr_80154C24.c: src/ov_SC06_008/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC06_008	func_800D23D0	func	def-conflict	src/ov_SC06_008/ov_SC06_008_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC06_008	func_800D23D0	func	def-conflict	src/ov_SC06_008/ov_SC06_008_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC06_008	func_800D27DC	func	def-conflict	src/ov_SC06_008/ov_SC06_008_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_008	func_800D29F8	func	def-conflict	src/ov_SC06_008/ov_SC06_008_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_008	func_80161D88	func	def-conflict	src/ov_SC06_008/ov_SC06_008_after.c: src/ov_SC06_008/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1462,7 +1462,7 @@ ov_SC06_010	func_800139C8	func	def-conflict	src/ov_SC06_010/ov_SC06_010_jr_80154
 ov_SC06_010	func_800153CC	func	def-conflict	src/ov_SC06_010/ov_SC06_010_jr_80135D20.c: src/ov_SC06_010/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC06_010	func_80015954	func	def-conflict	src/ov_SC06_010/ov_SC06_010_jr_801734BC.c: src/ov_SC06_010/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC06_010	func_800D0F8C	func	def-conflict	src/ov_SC06_010/ov_SC06_010_jr_80154C24.c: src/ov_SC06_010/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC06_010	func_800D23D0	func	def-conflict	src/ov_SC06_010/ov_SC06_010_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC06_010	func_800D23D0	func	def-conflict	src/ov_SC06_010/ov_SC06_010_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC06_010	func_800D27DC	func	def-conflict	src/ov_SC06_010/ov_SC06_010_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_010	func_800D29F8	func	def-conflict	src/ov_SC06_010/ov_SC06_010_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_010	func_80161D88	func	def-conflict	src/ov_SC06_010/ov_SC06_010_after.c: src/ov_SC06_010/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1474,7 +1474,7 @@ ov_SC06_011	func_800139C8	func	def-conflict	src/ov_SC06_011/ov_SC06_011_jr_80154
 ov_SC06_011	func_800153CC	func	def-conflict	src/ov_SC06_011/ov_SC06_011_jr_80135D20.c: src/ov_SC06_011/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC06_011	func_80015954	func	def-conflict	src/ov_SC06_011/ov_SC06_011_jr_8012ACE0.c: src/ov_SC06_011/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC06_011	func_800D0F8C	func	def-conflict	src/ov_SC06_011/ov_SC06_011_jr_80154C24.c: src/ov_SC06_011/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC06_011	func_800D23D0	func	def-conflict	src/ov_SC06_011/ov_SC06_011_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC06_011	func_800D23D0	func	def-conflict	src/ov_SC06_011/ov_SC06_011_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC06_011	func_800D27DC	func	def-conflict	src/ov_SC06_011/ov_SC06_011_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_011	func_800D29F8	func	def-conflict	src/ov_SC06_011/ov_SC06_011_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_011	func_80161D88	func	def-conflict	src/ov_SC06_011/ov_SC06_011_after.c: src/ov_SC06_011/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1487,7 +1487,7 @@ ov_SC06_013	func_800139C8	func	def-conflict	src/ov_SC06_013/ov_SC06_013_jr_80154
 ov_SC06_013	func_800153CC	func	def-conflict	src/ov_SC06_013/ov_SC06_013_jr_80135D20.c: src/ov_SC06_013/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC06_013	func_80015954	func	def-conflict	src/ov_SC06_013/ov_SC06_013_jr_801734BC.c: src/ov_SC06_013/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC06_013	func_800D0F8C	func	def-conflict	src/ov_SC06_013/ov_SC06_013_jr_80154C24.c: src/ov_SC06_013/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC06_013	func_800D23D0	func	def-conflict	src/ov_SC06_013/ov_SC06_013_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC06_013	func_800D23D0	func	def-conflict	src/ov_SC06_013/ov_SC06_013_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC06_013	func_800D27DC	func	def-conflict	src/ov_SC06_013/ov_SC06_013_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_013	func_800D29F8	func	def-conflict	src/ov_SC06_013/ov_SC06_013_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_013	func_80161D88	func	def-conflict	src/ov_SC06_013/ov_SC06_013_after.c: src/ov_SC06_013/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1500,7 +1500,7 @@ ov_SC06_014	func_800139C8	func	def-conflict	src/ov_SC06_014/ov_SC06_014_jr_80154
 ov_SC06_014	func_800153CC	func	def-conflict	src/ov_SC06_014/ov_SC06_014_jr_80135D20.c: src/ov_SC06_014/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC06_014	func_80015954	func	def-conflict	src/ov_SC06_014/ov_SC06_014_jr_8012ACE0.c: src/ov_SC06_014/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC06_014	func_800D0F8C	func	def-conflict	src/ov_SC06_014/ov_SC06_014_jr_80154C24.c: src/ov_SC06_014/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC06_014	func_800D23D0	func	def-conflict	src/ov_SC06_014/ov_SC06_014_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC06_014	func_800D23D0	func	def-conflict	src/ov_SC06_014/ov_SC06_014_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC06_014	func_800D27DC	func	def-conflict	src/ov_SC06_014/ov_SC06_014_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_014	func_800D29F8	func	def-conflict	src/ov_SC06_014/ov_SC06_014_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_014	func_80161D88	func	def-conflict	src/ov_SC06_014/ov_SC06_014_after.c: src/ov_SC06_014/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1513,7 +1513,7 @@ ov_SC06_015	func_800139C8	func	def-conflict	src/ov_SC06_015/ov_SC06_015_jr_80154
 ov_SC06_015	func_800153CC	func	def-conflict	src/ov_SC06_015/ov_SC06_015_jr_80135D20.c: src/ov_SC06_015/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC06_015	func_80015954	func	def-conflict	src/ov_SC06_015/ov_SC06_015_jr_801734BC.c: src/ov_SC06_015/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC06_015	func_800D0F8C	func	def-conflict	src/ov_SC06_015/ov_SC06_015_jr_80154C24.c: src/ov_SC06_015/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC06_015	func_800D23D0	func	def-conflict	src/ov_SC06_015/ov_SC06_015_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC06_015	func_800D23D0	func	def-conflict	src/ov_SC06_015/ov_SC06_015_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC06_015	func_800D27DC	func	def-conflict	src/ov_SC06_015/ov_SC06_015_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_015	func_800D29F8	func	def-conflict	src/ov_SC06_015/ov_SC06_015_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_015	func_80161D88	func	def-conflict	src/ov_SC06_015/ov_SC06_015_after.c: src/ov_SC06_015/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1526,7 +1526,7 @@ ov_SC06_016	func_800139C8	func	def-conflict	src/ov_SC06_016/ov_SC06_016_jr_80154
 ov_SC06_016	func_800153CC	func	def-conflict	src/ov_SC06_016/ov_SC06_016_jr_80135D20.c: src/ov_SC06_016/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC06_016	func_80015954	func	def-conflict	src/ov_SC06_016/ov_SC06_016_jr_801734BC.c: src/ov_SC06_016/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC06_016	func_800D0F8C	func	def-conflict	src/ov_SC06_016/ov_SC06_016_jr_80154C24.c: src/ov_SC06_016/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC06_016	func_800D23D0	func	def-conflict	src/ov_SC06_016/ov_SC06_016_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC06_016	func_800D23D0	func	def-conflict	src/ov_SC06_016/ov_SC06_016_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC06_016	func_800D27DC	func	def-conflict	src/ov_SC06_016/ov_SC06_016_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_016	func_800D29F8	func	def-conflict	src/ov_SC06_016/ov_SC06_016_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_016	func_80161D88	func	def-conflict	src/ov_SC06_016/ov_SC06_016_after.c: src/ov_SC06_016/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1538,7 +1538,7 @@ ov_SC06_018	func_800139C8	func	def-conflict	src/ov_SC06_018/ov_SC06_018_jr_80154
 ov_SC06_018	func_800153CC	func	def-conflict	src/ov_SC06_018/ov_SC06_018_jr_80135D20.c: src/ov_SC06_018/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC06_018	func_80015954	func	def-conflict	src/ov_SC06_018/ov_SC06_018_jr_801734BC.c: src/ov_SC06_018/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC06_018	func_800D0F8C	func	def-conflict	src/ov_SC06_018/ov_SC06_018_jr_80154C24.c: src/ov_SC06_018/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC06_018	func_800D23D0	func	def-conflict	src/ov_SC06_018/ov_SC06_018_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC06_018	func_800D23D0	func	def-conflict	src/ov_SC06_018/ov_SC06_018_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC06_018	func_800D27DC	func	def-conflict	src/ov_SC06_018/ov_SC06_018_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_018	func_800D29F8	func	def-conflict	src/ov_SC06_018/ov_SC06_018_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_018	func_80161D88	func	def-conflict	src/ov_SC06_018/ov_SC06_018_after.c: src/ov_SC06_018/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1550,7 +1550,7 @@ ov_SC06_020	func_800139C8	func	def-conflict	src/ov_SC06_020/ov_SC06_020_jr_80154
 ov_SC06_020	func_800153CC	func	def-conflict	src/ov_SC06_020/ov_SC06_020_jr_80135D20.c: src/ov_SC06_020/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC06_020	func_80015954	func	def-conflict	src/ov_SC06_020/ov_SC06_020_jr_8012ACE0.c: src/ov_SC06_020/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC06_020	func_800D0F8C	func	def-conflict	src/ov_SC06_020/ov_SC06_020_jr_80154C24.c: src/ov_SC06_020/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC06_020	func_800D23D0	func	def-conflict	src/ov_SC06_020/ov_SC06_020_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC06_020	func_800D23D0	func	def-conflict	src/ov_SC06_020/ov_SC06_020_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC06_020	func_800D27DC	func	def-conflict	src/ov_SC06_020/ov_SC06_020_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_020	func_800D29F8	func	def-conflict	src/ov_SC06_020/ov_SC06_020_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_020	func_80161D88	func	def-conflict	src/ov_SC06_020/ov_SC06_020_after.c: src/ov_SC06_020/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1561,7 +1561,7 @@ ov_SC06_022	func_800139C8	func	def-conflict	src/ov_SC06_022/ov_SC06_022_jr_80154
 ov_SC06_022	func_800153CC	func	def-conflict	src/ov_SC06_022/ov_SC06_022_jr_80135D20.c: src/ov_SC06_022/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC06_022	func_80015954	func	def-conflict	src/ov_SC06_022/ov_SC06_022_jr_801734BC.c: src/ov_SC06_022/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC06_022	func_800D0F8C	func	def-conflict	src/ov_SC06_022/ov_SC06_022_jr_80154C24.c: src/ov_SC06_022/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC06_022	func_800D23D0	func	def-conflict	src/ov_SC06_022/ov_SC06_022_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC06_022	func_800D23D0	func	def-conflict	src/ov_SC06_022/ov_SC06_022_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC06_022	func_800D27DC	func	def-conflict	src/ov_SC06_022/ov_SC06_022_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_022	func_800D29F8	func	def-conflict	src/ov_SC06_022/ov_SC06_022_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_022	func_80161D88	func	def-conflict	src/ov_SC06_022/ov_SC06_022_after.c: src/ov_SC06_022/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1574,7 +1574,7 @@ ov_SC06_024	func_800139C8	func	def-conflict	src/ov_SC06_024/ov_SC06_024_jr_80154
 ov_SC06_024	func_800153CC	func	def-conflict	src/ov_SC06_024/ov_SC06_024_jr_80135D20.c: src/ov_SC06_024/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC06_024	func_80015954	func	def-conflict	src/ov_SC06_024/ov_SC06_024_jr_801734BC.c: src/ov_SC06_024/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC06_024	func_800D0F8C	func	def-conflict	src/ov_SC06_024/ov_SC06_024_jr_80154C24.c: src/ov_SC06_024/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC06_024	func_800D23D0	func	def-conflict	src/ov_SC06_024/ov_SC06_024_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC06_024	func_800D23D0	func	def-conflict	src/ov_SC06_024/ov_SC06_024_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC06_024	func_800D27DC	func	def-conflict	src/ov_SC06_024/ov_SC06_024_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_024	func_800D29F8	func	def-conflict	src/ov_SC06_024/ov_SC06_024_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_024	func_80161D88	func	def-conflict	src/ov_SC06_024/ov_SC06_024_after.c: src/ov_SC06_024/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1587,7 +1587,7 @@ ov_SC06_025	func_800139C8	func	def-conflict	src/ov_SC06_025/ov_SC06_025_jr_80154
 ov_SC06_025	func_800153CC	func	def-conflict	src/ov_SC06_025/ov_SC06_025_jr_80135D20.c: src/ov_SC06_025/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC06_025	func_80015954	func	def-conflict	src/ov_SC06_025/ov_SC06_025_jr_801734BC.c: src/ov_SC06_025/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC06_025	func_800D0F8C	func	def-conflict	src/ov_SC06_025/ov_SC06_025_jr_80154C24.c: src/ov_SC06_025/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC06_025	func_800D23D0	func	def-conflict	src/ov_SC06_025/ov_SC06_025_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC06_025	func_800D23D0	func	def-conflict	src/ov_SC06_025/ov_SC06_025_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC06_025	func_800D27DC	func	def-conflict	src/ov_SC06_025/ov_SC06_025_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_025	func_800D29F8	func	def-conflict	src/ov_SC06_025/ov_SC06_025_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_025	func_80161D88	func	def-conflict	src/ov_SC06_025/ov_SC06_025_after.c: src/ov_SC06_025/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1600,7 +1600,7 @@ ov_SC06_027	func_800139C8	func	def-conflict	src/ov_SC06_027/ov_SC06_027_jr_80154
 ov_SC06_027	func_800153CC	func	def-conflict	src/ov_SC06_027/ov_SC06_027_jr_80135D20.c: src/ov_SC06_027/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC06_027	func_80015954	func	def-conflict	src/ov_SC06_027/ov_SC06_027_jr_801734BC.c: src/ov_SC06_027/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC06_027	func_800D0F8C	func	def-conflict	src/ov_SC06_027/ov_SC06_027_jr_80154C24.c: src/ov_SC06_027/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC06_027	func_800D23D0	func	def-conflict	src/ov_SC06_027/ov_SC06_027_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC06_027	func_800D23D0	func	def-conflict	src/ov_SC06_027/ov_SC06_027_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC06_027	func_800D27DC	func	def-conflict	src/ov_SC06_027/ov_SC06_027_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_027	func_800D29F8	func	def-conflict	src/ov_SC06_027/ov_SC06_027_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_027	func_80161D88	func	def-conflict	src/ov_SC06_027/ov_SC06_027_after.c: src/ov_SC06_027/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1612,7 +1612,7 @@ ov_SC06_029	func_800139C8	func	def-conflict	src/ov_SC06_029/ov_SC06_029_jr_80154
 ov_SC06_029	func_800153CC	func	def-conflict	src/ov_SC06_029/ov_SC06_029_jr_80135D20.c: src/ov_SC06_029/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC06_029	func_80015954	func	def-conflict	src/ov_SC06_029/ov_SC06_029_jr_801734BC.c: src/ov_SC06_029/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC06_029	func_800D0F8C	func	def-conflict	src/ov_SC06_029/ov_SC06_029_jr_80154C24.c: src/ov_SC06_029/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC06_029	func_800D23D0	func	def-conflict	src/ov_SC06_029/ov_SC06_029_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC06_029	func_800D23D0	func	def-conflict	src/ov_SC06_029/ov_SC06_029_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC06_029	func_800D27DC	func	def-conflict	src/ov_SC06_029/ov_SC06_029_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_029	func_800D29F8	func	def-conflict	src/ov_SC06_029/ov_SC06_029_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_029	func_80161D88	func	def-conflict	src/ov_SC06_029/ov_SC06_029_after.c: src/ov_SC06_029/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1625,7 +1625,7 @@ ov_SC06_030	func_800139C8	func	def-conflict	src/ov_SC06_030/ov_SC06_030_jr_80154
 ov_SC06_030	func_800153CC	func	def-conflict	src/ov_SC06_030/ov_SC06_030_jr_80135D20.c: src/ov_SC06_030/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC06_030	func_80015954	func	def-conflict	src/ov_SC06_030/ov_SC06_030_jr_8012ACE0.c: src/ov_SC06_030/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC06_030	func_800D0F8C	func	def-conflict	src/ov_SC06_030/ov_SC06_030_jr_80154C24.c: src/ov_SC06_030/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC06_030	func_800D23D0	func	def-conflict	src/ov_SC06_030/ov_SC06_030_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC06_030	func_800D23D0	func	def-conflict	src/ov_SC06_030/ov_SC06_030_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC06_030	func_800D27DC	func	def-conflict	src/ov_SC06_030/ov_SC06_030_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_030	func_800D29F8	func	def-conflict	src/ov_SC06_030/ov_SC06_030_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_030	func_80161D88	func	def-conflict	src/ov_SC06_030/ov_SC06_030_after.c: src/ov_SC06_030/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1637,7 +1637,7 @@ ov_SC06_032	func_800139C8	func	def-conflict	src/ov_SC06_032/ov_SC06_032_jr_80154
 ov_SC06_032	func_800153CC	func	def-conflict	src/ov_SC06_032/ov_SC06_032_jr_80135D20.c: src/ov_SC06_032/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC06_032	func_80015954	func	def-conflict	src/ov_SC06_032/ov_SC06_032_jr_801734BC.c: src/ov_SC06_032/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC06_032	func_800D0F8C	func	def-conflict	src/ov_SC06_032/ov_SC06_032_jr_80154C24.c: src/ov_SC06_032/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC06_032	func_800D23D0	func	def-conflict	src/ov_SC06_032/ov_SC06_032_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC06_032	func_800D23D0	func	def-conflict	src/ov_SC06_032/ov_SC06_032_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC06_032	func_800D27DC	func	def-conflict	src/ov_SC06_032/ov_SC06_032_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_032	func_800D29F8	func	def-conflict	src/ov_SC06_032/ov_SC06_032_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_032	func_80161D88	func	def-conflict	src/ov_SC06_032/ov_SC06_032_after.c: src/ov_SC06_032/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1649,7 +1649,7 @@ ov_SC06_033	func_800139C8	func	def-conflict	src/ov_SC06_033/ov_SC06_033_jr_80154
 ov_SC06_033	func_800153CC	func	def-conflict	src/ov_SC06_033/ov_SC06_033_jr_80135D20.c: src/ov_SC06_033/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC06_033	func_80015954	func	def-conflict	src/ov_SC06_033/ov_SC06_033_jr_8012ACE0.c: src/ov_SC06_033/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC06_033	func_800D0F8C	func	def-conflict	src/ov_SC06_033/ov_SC06_033_jr_80154C24.c: src/ov_SC06_033/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC06_033	func_800D23D0	func	def-conflict	src/ov_SC06_033/ov_SC06_033_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC06_033	func_800D23D0	func	def-conflict	src/ov_SC06_033/ov_SC06_033_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC06_033	func_800D27DC	func	def-conflict	src/ov_SC06_033/ov_SC06_033_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_033	func_800D29F8	func	def-conflict	src/ov_SC06_033/ov_SC06_033_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_033	func_80161D88	func	def-conflict	src/ov_SC06_033/ov_SC06_033_after.c: src/ov_SC06_033/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1662,7 +1662,7 @@ ov_SC07_000	func_800139C8	func	def-conflict	src/ov_SC07_000/ov_SC07_000_jr_80154
 ov_SC07_000	func_800153CC	func	def-conflict	src/ov_SC07_000/ov_SC07_000_jr_80135D20.c: src/ov_SC07_000/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC07_000	func_80015954	func	def-conflict	src/ov_SC07_000/ov_SC07_000_jr_8012ACE0.c: src/ov_SC07_000/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC07_000	func_800D0F8C	func	def-conflict	src/ov_SC07_000/ov_SC07_000_jr_80154C24.c: src/ov_SC07_000/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC07_000	func_800D23D0	func	def-conflict	src/ov_SC07_000/ov_SC07_000_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC07_000	func_800D23D0	func	def-conflict	src/ov_SC07_000/ov_SC07_000_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC07_000	func_800D27DC	func	def-conflict	src/ov_SC07_000/ov_SC07_000_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC07_000	func_800D29F8	func	def-conflict	src/ov_SC07_000/ov_SC07_000_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC07_000	func_80161D88	func	def-conflict	src/ov_SC07_000/ov_SC07_000_after.c: src/ov_SC07_000/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1676,7 +1676,7 @@ ov_SC07_001	func_800139C8	func	def-conflict	src/ov_SC07_001/ov_SC07_001_jr_80154
 ov_SC07_001	func_800153CC	func	def-conflict	src/ov_SC07_001/ov_SC07_001_jr_80135D20.c: src/ov_SC07_001/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC07_001	func_80015954	func	def-conflict	src/ov_SC07_001/ov_SC07_001_jr_801734BC.c: src/ov_SC07_001/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC07_001	func_800D0F8C	func	def-conflict	src/ov_SC07_001/ov_SC07_001_jr_80154C24.c: src/ov_SC07_001/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC07_001	func_800D23D0	func	def-conflict	src/ov_SC07_001/ov_SC07_001_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC07_001	func_800D23D0	func	def-conflict	src/ov_SC07_001/ov_SC07_001_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC07_001	func_800D27DC	func	def-conflict	src/ov_SC07_001/ov_SC07_001_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC07_001	func_800D29F8	func	def-conflict	src/ov_SC07_001/ov_SC07_001_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC07_001	func_80161D88	func	def-conflict	src/ov_SC07_001/ov_SC07_001_after.c: src/ov_SC07_001/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1689,7 +1689,7 @@ ov_SC07_002	func_800139C8	func	def-conflict	src/ov_SC07_002/ov_SC07_002_jr_80154
 ov_SC07_002	func_800153CC	func	def-conflict	src/ov_SC07_002/ov_SC07_002_jr_80135D20.c: src/ov_SC07_002/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC07_002	func_80015954	func	def-conflict	src/ov_SC07_002/ov_SC07_002_jr_801734BC.c: src/ov_SC07_002/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC07_002	func_800D0F8C	func	def-conflict	src/ov_SC07_002/ov_SC07_002_jr_80154C24.c: src/ov_SC07_002/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC07_002	func_800D23D0	func	def-conflict	src/ov_SC07_002/ov_SC07_002_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC07_002	func_800D23D0	func	def-conflict	src/ov_SC07_002/ov_SC07_002_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC07_002	func_800D27DC	func	def-conflict	src/ov_SC07_002/ov_SC07_002_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC07_002	func_800D29F8	func	def-conflict	src/ov_SC07_002/ov_SC07_002_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC07_002	func_80161D88	func	def-conflict	src/ov_SC07_002/ov_SC07_002_after.c: src/ov_SC07_002/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1727,7 +1727,7 @@ ov_SC07_008	func_800139C8	func	def-conflict	src/ov_SC07_008/ov_SC07_008_jr_80154
 ov_SC07_008	func_800153CC	func	def-conflict	src/ov_SC07_008/ov_SC07_008_jr_80135D20.c: src/ov_SC07_008/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC07_008	func_80015954	func	def-conflict	src/ov_SC07_008/ov_SC07_008_jr_8012ACE0.c: src/ov_SC07_008/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC07_008	func_800D0F8C	func	def-conflict	src/ov_SC07_008/ov_SC07_008_jr_80154C24.c: src/ov_SC07_008/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC07_008	func_800D23D0	func	def-conflict	src/ov_SC07_008/ov_SC07_008_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC07_008	func_800D23D0	func	def-conflict	src/ov_SC07_008/ov_SC07_008_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC07_008	func_800D27DC	func	def-conflict	src/ov_SC07_008/ov_SC07_008_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC07_008	func_800D29F8	func	def-conflict	src/ov_SC07_008/ov_SC07_008_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC07_008	func_80161D88	func	def-conflict	src/ov_SC07_008/ov_SC07_008_after.c: src/ov_SC07_008/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1740,7 +1740,7 @@ ov_SC07_009	func_800139C8	func	def-conflict	src/ov_SC07_009/ov_SC07_009_jr_80154
 ov_SC07_009	func_800153CC	func	def-conflict	src/ov_SC07_009/ov_SC07_009_jr_80135D20.c: src/ov_SC07_009/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC07_009	func_80015954	func	def-conflict	src/ov_SC07_009/ov_SC07_009_jr_801734BC.c: src/ov_SC07_009/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
 ov_SC07_009	func_800D0F8C	func	def-conflict	src/ov_SC07_009/ov_SC07_009_jr_80154C24.c: src/ov_SC07_009/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC07_009	func_800D23D0	func	def-conflict	src/ov_SC07_009/ov_SC07_009_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC07_009	func_800D23D0	func	def-conflict	src/ov_SC07_009/ov_SC07_009_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC07_009	func_800D27DC	func	def-conflict	src/ov_SC07_009/ov_SC07_009_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC07_009	func_800D29F8	func	def-conflict	src/ov_SC07_009/ov_SC07_009_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC07_009	func_80161D88	func	def-conflict	src/ov_SC07_009/ov_SC07_009_after.c: src/ov_SC07_009/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
@@ -1753,7 +1753,7 @@ ov_SC07_010	func_800139C8	func	def-conflict	src/ov_SC07_010/ov_SC07_010_jr_80154
 ov_SC07_010	func_800153CC	func	def-conflict	src/ov_SC07_010/ov_SC07_010_jr_80135D20.c: src/ov_SC07_010/../shared/ov/func_80136DFC.h:8: conflicting types for `func_800153CC'
 ov_SC07_010	func_80015954	func	def-conflict	src/ov_SC07_010/ov_SC07_010.c: src/ov_SC07_010/../shared/ov/func_8012F274.h:4: conflicting types for `func_80015954'
 ov_SC07_010	func_800D0F8C	func	def-conflict	src/ov_SC07_010/ov_SC07_010_jr_80154C24.c: src/ov_SC07_010/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
-ov_SC07_010	func_800D23D0	func	def-conflict	src/ov_SC07_010/ov_SC07_010_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:854: conflicting types for `func_800D23D0'
+ov_SC07_010	func_800D23D0	func	def-conflict	src/ov_SC07_010/ov_SC07_010_jr_8015C32C.c: src/ov_MAIN_012/ov_MAIN_012.h:855: conflicting types for `func_800D23D0'
 ov_SC07_010	func_800D27DC	func	def-conflict	src/ov_SC07_010/ov_SC07_010_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC07_010	func_800D29F8	func	def-conflict	src/ov_SC07_010/ov_SC07_010_jr_8013F350.c: func_8013FAF8: sra $18,$2,16 -> sra $19,$2,16
 ov_SC07_010	func_80128998	func	compile	src/ov_SC07_010/ov_SC07_010.c: src/ov_SC07_010/../shared/ov/func_8012832C.h:10: too few arguments to function `func_80128998'

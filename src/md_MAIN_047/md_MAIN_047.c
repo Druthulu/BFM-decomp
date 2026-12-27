@@ -164,7 +164,7 @@ s32 func_800CCDE8(param_1, param_2, param_3, param_4)
     }
     }
 
-    guess_GetPlayerFramePointsB((s32)v10, (s32)v18);
+    guess_GetPlayerFramePointsB(v10, v18);
     func_80165FA4(node, (s32)v10, (s32)v18);
     ((void (*)(s32, s32, s32))guess_ObjRotTransSV)(node, (s32)v10, (s32)v10);
     RotTransSV(v18, v18, out);

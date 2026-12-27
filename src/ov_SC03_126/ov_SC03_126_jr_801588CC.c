@@ -108,7 +108,7 @@ extern u32 guess_g_PlayerModelObject[]; // Names ledger: config/names.tsv guess_
 
 
 
-#include "../shared/ov/func_801599A4__475fe4fa.h"
+#include "../shared/ov/func_801599A4.h"
 
 #include "../shared/ov/func_801599E0.h"
 
@@ -152,6 +152,6 @@ extern u32 guess_g_PlayerModelObject[]; // Names ledger: config/names.tsv guess_
 //         `addu $a0,$s0` setup + a `nop` join delay slot, matching the 40-ins layout. Branch
 //         polarity: write `if (flag & 0x200 != 0){5,0x1C} else {4,0x11}` to get the `beqz`.
 
-#include "../shared/ov/func_80159BE4__1cf147fb.h"
+#include "../shared/ov/func_80159BE4.h"
 
 

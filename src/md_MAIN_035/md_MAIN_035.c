@@ -54,10 +54,10 @@ void func_800CAF48(Unkstruct_80126B58 *a0) {
     D_800CB284[a0->unk2.u]();
 }
 
-void func_800CAF84(int param_1)
+void func_800CAF84(Unkstruct_80126B58 *param_1)
 {
-    if (((int (*)(void))func_80161104)() != 0) {
-        ((void (*)(int))func_800CAFBC)(param_1);
+    if (func_80161104(param_1) != 0) {
+        func_800CAFBC((s32)param_1);
     }
 }
 

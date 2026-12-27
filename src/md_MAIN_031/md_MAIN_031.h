@@ -41,7 +41,7 @@ extern void guess_SetWaitTimer_2(void *, s32);
 extern void guess_PlaySoundUnlessSkipped(s32);
 extern u16 guess_GetPadPressed(Unkstruct_80126B58 *);
 extern void guess_SetAnim(Unkstruct_80126B58 *, s32);
-extern s32 func_80161104(void);
+extern s32 func_80161104(Unkstruct_80126B58 *);
 extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
 extern void func_80162F08(Ent_80164930_80164930 *, s32, s32, s32);
 extern void guess_AddVelocityToPos_2(S800D22E4 *);

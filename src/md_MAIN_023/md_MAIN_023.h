@@ -11,7 +11,7 @@ extern void func_800CAEC0(Unkstruct_80126B58 *);
 extern void func_8014BB24(Unkstruct_80126B58 *, s32, s32);
 extern void func_801599A4(Unkstruct_80126B58 *);
 extern void func_80159B3C(void *);
-extern s32 func_80161104(void);
+extern s32 func_80161104(Unkstruct_80126B58 *);
 extern void func_801655E4(void *);
 
 #endif

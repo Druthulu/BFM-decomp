@@ -6,7 +6,7 @@ void func_80152E4C(s32 a0) {
     func_80149020((s32 *)s0);
     func_80153B58((s32 *)s0);
     guess_SetVelocityFromMoveVector(s0);
-    guess_ApplyVelocity((s32 *)s0);
+    guess_ApplyVelocity(s0);
     v0 = s0->unkDF;
     if (v0 == 0) {
         guess_AddVertSpeed(s0, 0x18000);

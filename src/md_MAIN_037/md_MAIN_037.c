@@ -31,7 +31,7 @@ void func_800CAEC0(Unkstruct_80126B58 *a0) {
 }
 
 void func_800CAF04(Unkstruct_80126B58 *a0) {
-    if (func_80161104()) {
+    if (func_80161104(a0)) {
         func_800CAF4C(a0);
         a0->unk197 = a0->unk197 + 1;
     }

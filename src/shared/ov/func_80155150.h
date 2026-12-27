@@ -15,7 +15,7 @@ void func_80155150(Unkstruct_80126B58 *param_1) {
         if ((uVar2 & 0x20000000) != 0) {
             func_8001D130(param_1->unk20.h->unk24.w, 0x19);
         } else {
-            iVar1 = ((int (*)(void *))func_8014BEF8)(param_1);
+            iVar1 = func_8014BEF8(param_1);
             if (iVar1 != 0) {
                 func_8001D150(param_1->unk20.h->unk24.w, 0x19);
                 func_8001D130(param_1->unk20.h->unk24.w, 0x18);

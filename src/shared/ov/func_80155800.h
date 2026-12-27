@@ -53,12 +53,12 @@ block_15:
     if ((arg0->unk1A8 == 0) && (arg0->unk1A9 != 0)) {
         if (((s32(*)(void *))guess_IsConfirmPressed)(arg0) != 0) {
             ((void(*)(void *))func_801599A4)(arg0);
-            ((void(*)(void *))guess_EnterJumpState)(arg0);
+            guess_EnterJumpState(arg0);
             return;
         }
         if (!(((s32(*)(void *))guess_GetPadHeld)(arg0) & 8) && (((s32(*)(void *))guess_IsDirectionHeld)(arg0) != 0)) {
             ((void(*)(void *))func_801599A4)(arg0);
-            ((void (*)(void *))func_8015A230)(arg0);
+            func_8015A230(arg0);
             return;
         }
         goto block_22;
@@ -68,7 +68,7 @@ block_22:
         ((void(*)(s16, void *, void *))func_8001382C)((s16) -(s32) arg0->unk20.m->head.unk10.w.unk12.u, &arg0->unk234, &sp10);
         ((void(*)(void *, void *))guess_SetMoveVector)(arg0, &sp10);
         ((void(*)(void *))guess_SetVelocityFromMoveVector)(arg0);
-        ((void(*)(void *))guess_ApplyVelocity)(arg0);
+        guess_ApplyVelocity(arg0);
     }
     if (func_80161208(arg0) == 0) {
         ((void (*)(void *, u8))func_80155FF8)(arg0, arg0->unk1AA);

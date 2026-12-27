@@ -108,11 +108,7 @@ extern u32 guess_g_PlayerModelObject[]; // Names ledger: config/names.tsv guess_
 
 
 
-void func_801599A4(Unkstruct_80126B58 *a0) {
-
-    extern void (*engData_801812A4[])(void);
-    engData_801812A4[a0->unk0]();
-}
+#include "../shared/ov/func_801599A4.h"
 
 #include "../shared/ov/func_801599E0.h"
 
@@ -156,24 +152,6 @@ void func_801599A4(Unkstruct_80126B58 *a0) {
 //         `addu $a0,$s0` setup + a `nop` join delay slot, matching the 40-ins layout. Branch
 //         polarity: write `if (flag & 0x200 != 0){5,0x1C} else {4,0x11}` to get the `beqz`.
 
-void func_80159BE4(Unkstruct_80126B58 *arg0)
-{
-    int v;
-
-    ((void (*)(void *, void *))guess_SetMoveVector)(arg0, &engData_80181208);
-    if ((*(unsigned int *)((u8 *)arg0 + 0x44) & 0x200) != 0) {
-        guess_SetAnim(arg0, 5);
-        guess_SetTexAnim(arg0, 0x1C);
-    } else {
-        guess_SetAnim(arg0, 4);
-        guess_SetTexAnim(arg0, 0x11);
-    }
-    arg0->unk234.val = 0;
-    arg0->unk238.val = 0;
-    func_801553C0(arg0);
-    ((void (*)(void *))func_801553A8)(arg0);
-    ((void (*)(void *))func_80172590)(arg0);
-    ((void (*)(void *))guess_NextStep)(arg0);
-}
+#include "../shared/ov/func_80159BE4.h"
 
 

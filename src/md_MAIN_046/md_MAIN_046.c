@@ -161,7 +161,7 @@ void func_800CCFDC(Unkstruct_80126B58 *arg0) {
     }
     func_80146DE8((s32 *)arg0, arg0->unk234.val, arg0->unk238.val, arg0->unk23C);
     func_80147F50((s32)arg0);
-    guess_ApplyVelocity((s32 *)arg0);
+    guess_ApplyVelocity(arg0);
     guess_AddVertSpeed((s32)arg0, 0x1A000);
     guess_ApplyVertSpeed((s32)arg0);
     if (((s32 (*)(void *))func_800CD494)(arg0) != 0) {
@@ -190,7 +190,7 @@ void func_800CD0DC(Unkstruct_80126B58 *arg0) {
     }
     func_80146DE8((s32 *)arg0, arg0->unk234.val, arg0->unk238.val, arg0->unk23C);
     func_80147F50((s32)arg0);
-    guess_ApplyVelocity((s32 *)arg0);
+    guess_ApplyVelocity(arg0);
     if (((s32 (*)(void *))func_800CD494)(arg0) != 0) {
         return;
     }
@@ -322,7 +322,7 @@ void func_800CD288(Unkstruct_80126B58 *arg0) {
     arg0->unk10.val = arg0->unk234.val;
     arg0->unk14 = arg0->unk238.val;
     arg0->unk18.val = arg0->unk23C;
-    ((void (*)(void *))guess_ApplyVelocity)(arg0);
+    guess_ApplyVelocity(arg0);
 }
 
 /* $v0 at exit: addu $v0, $zero, $zero at md_MAIN_046:0x800CD59C or addiu $v0, $zero, 0x1 at md_MAIN_046:0x800CD5B0; asm body, no C return */

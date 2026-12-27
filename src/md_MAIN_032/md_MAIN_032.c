@@ -34,7 +34,7 @@ void func_800CAF60(Unkstruct_80126B58 *a0) {
 
     a0->unk44.u |= 2;
     guess_SetVelocityFromMoveVector((s32)a0);
-    guess_ApplyVelocity((s32 *)a0);
+    guess_ApplyVelocity(a0);
     guess_AddVertSpeed((s32)a0, 0x20000);
     guess_ApplyVertSpeed((s32)a0);
     if (func_80161418(a0) == 0) {

@@ -19,7 +19,7 @@ void func_80158434(Unkstruct_80126B58 *param_1)
         guess_AddVertSpeed(param_1, 0x10000);
         guess_ApplyVertSpeed(param_1);
         guess_AddMoveVectorThenSetVelocity(param_1, 0, 0, 0);
-        ((void (*)(void *))guess_ApplyVelocity)(param_1);
+        guess_ApplyVelocity(param_1);
     }
     uVar1 = ((s32 (*)(void *, s32))func_801615C4)(param_1, 0);
     if (uVar1 != 0) {

@@ -7,7 +7,7 @@ s32 func_80149C08(Unkstruct_80126B58 *arg0) {
     if (arg0->unk223 != 0) { var_v0 = 0; goto end; }
     if (arg0->unk1C8.s != 0) { var_v0 = 0; goto end; }
     if ((arg0->unk44.u & 0x404) != 0) { var_v0 = 0; goto end; }
-    if (((s32(*)(void *))func_8014BEF8)(arg0) == 0) { var_v0 = 0; goto end; }
+    if (func_8014BEF8(arg0) == 0) { var_v0 = 0; goto end; }
     if ((guess_TestGameFlag(0x89) & 0xFF) == 0) { var_v0 = 0; goto end; }
     temp = arg0->unkAC.u & 0x10;
     var_v0 = temp != 0;

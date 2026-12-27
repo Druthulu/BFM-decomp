@@ -12,7 +12,7 @@ void func_8015E40C(Unkstruct_80126B58 *a0) {
     if (s0->unk0 == 0) {
         return;
     }
-    guess_GetPlayerFramePointsB((s32)sp10, (s32)sp18);
+    guess_GetPlayerFramePointsB(sp10, sp18);
     s0->unk4.i.hi.s = sp18[0] + s0->unk78->unkC.u;
     s0->unk8.i.hi.s = sp18[1] + s0->unk78->unkE.u;
     s0->unkC.i.hi.s = sp18[2] + s0->unk78->unk10.u;

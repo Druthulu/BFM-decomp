@@ -5,7 +5,7 @@ void SHARED_FN(Unkstruct_80126B58 *arg0)
     guess_AddVertSpeedClamped(arg0, 0x10000);
     guess_ApplyVertSpeed(arg0);
     ((void (*)(void *, s32, s32, s32))func_80147B18)(arg0, 0, 0, 0x10000);
-    guess_ApplyVelocity((s32 *)arg0);
+    guess_ApplyVelocity(arg0);
     if (arg0->unk8.i.hi.s >= -705) {
         arg0->unk8.i.hi.s = -706;
         func_80171A1C((u8 *)arg0);

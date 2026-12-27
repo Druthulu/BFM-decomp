@@ -4,8 +4,8 @@ void func_80158AE4(Unkstruct_80126B58 *a0)
 {
     guess_g_CurrentEvent = D_800AE6AC | 0x1000000;
     func_8016F264();
-    ((void (*)(void *))func_80165840)(a0);
-    ((void (*)(void *))func_801658DC)(a0);
+    func_80165840(a0);
+    func_801658DC(a0);
     func_80165A20(a0);
     func_80165A78(a0);
     func_8014BF48();

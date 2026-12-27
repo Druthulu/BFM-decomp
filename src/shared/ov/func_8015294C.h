@@ -10,7 +10,7 @@ void func_8015294C(s32 a0) {
         guess_ClearHideRequest222((s32 *)s0);
     }
     guess_SetVelocityFromMoveVector(s0);
-    guess_ApplyVelocity((s32 *)s0);
+    guess_ApplyVelocity(s0);
     guess_AddVertSpeed(s0, 0x18000);
     guess_ApplyVertSpeed(s0);
     {

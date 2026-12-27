@@ -9,7 +9,7 @@ void func_80155D70(Unkstruct_80126B58 *param_1)
     if (param_1->unkB8.u == 0x8000) {
         if ((((s32 (*)(void))guess_GetPadHeld)() & 0x80) != 0) {
             ((void (*)(void *))func_801599A4)(param_1);
-            ((void (*)(void *))guess_EnterState11)(param_1);
+            guess_EnterState11(param_1);
         } else {
             ((void (*)(void *))func_801599A4)(param_1);
             ((void (*)(void *))func_80159B3C)(param_1);
