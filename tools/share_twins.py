@@ -167,11 +167,13 @@ class Fleet:
                 self.site[x].append(k)
         per = {rs._alias(p): {n: int(a, 16) for n, a in lsr.iter_symbol_defs(open(p).read())} for p in lsr._symbol_files()}
         self.stacked = {b: {n: a for f in reversed(st) for n, a in per.get(f, {}).items()} for b, st in rs.symbol_stacks().items()}
+        # an object every reference reaches at +1 or more has no relocation of its own to read the name from (T40.c11: 801A4B78)
+        self.placed = {(ov, t): n for ov in self.ovs for n, t in self.stacked[ov].items() if NAME.fullmatch(n)}
         self.real = {(ov, t): x for ov in self.ovs for t, x in self.names_at[ov].items() if x and not lr.PLACEHOLDER.match(x)}
 
     def today(self, ov, t):
         x = self.names_at[ov].get(t)
-        return x if x and "@" not in x else f"D_{t:08X}"
+        return x if x and "@" not in x else self.placed.get((ov, t), f"D_{t:08X}")
 
     def object_at(self, vec):
         """The object that has vec's address in every overlay of vec; one made from vec when no slot of its own shows it."""
