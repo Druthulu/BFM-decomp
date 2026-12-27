@@ -43,6 +43,9 @@ per overlay), conflicts, groups, summary. Terms: the docstring. `h_norm` is no s
 Landing: DIR/slots.tsv (body, file, line, symbols) + DIR/<body>.h + decls.tsv with the file in column 3 (prototypes `<ret> F(<entity> *)`, tables
 `void (*D_x[])(void)`), picks.tsv (may be empty). `share_twins.py --joint DIR`, then `--land DIR --label L`, steps 5 and 6 below. A body that exists
 takes more sites: name it again in slots.tsv; its group `S_<body>` keeps the members it has.
+- One function linked at several addresses (T40.c14): `--twins` lists a family per address, because the masked bytes keep the function's own `j` targets. Compare with
+  the targets relative to the function first. DIR/objects.tsv (name, overlay, address) joins the objects over all addresses; the slot body then says `engData_` names, its
+  site SHARED_FN and the function slots only (`-` in slots.tsv when there is none). Names first, as for engData_ bodies.
 
 ### Landing twins: the names first, then the bodies (T40.c3)
 An overlay names its own address for a shared object `engData_<8 hex>` (hex = the address in ov_SC01_000) in `config/symbols.<overlay>.txt` and

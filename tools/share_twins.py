@@ -55,6 +55,9 @@ SLOT BODIES (T40.c6). DIR/slots.tsv (body, file, line of the site as the census 
 the function is SHARED_FN and its data SHARED_SLOT (SHARED_SLOT_B, ..), both #defined at the include site with the names the overlay has today. One body
 then serves functions of any address, so a byte-identical class that runs across addresses keeps one source, and no rename is needed. --joint and --land
 take it beside picks.tsv or alone (picks.tsv may be empty). Its registry group is `S_<body>`; a later landing of the same body adds its members to it.
+A slot body may also name engData_ objects (T40.c14): one function linked at several addresses differs from copy to copy in its data and in its own `j`
+targets, so --twins lists one family per address. DIR/objects.tsv (name, overlay, address) joins their objects over all addresses: --joint defines the
+names at the sites, --map writes them into the rename map, and after the rename a site says SHARED_FN and its function slots only. The symbols column may be `-`.
 
 THE LANDING. `--land DIR`: on the renamed, committed, built tree. The joint judge first, one refusal stops it. Then src/shared/ov/func_<ADDR>.h (DIR's text
 under a one-line banner), an #include at every site, the comment block that names the function above each site out, decls.tsv, edits.tsv, the family's old
@@ -209,6 +212,20 @@ class Fleet:
             if len(set(vec.values())) > 1:
                 out[r[3]] = self.object_at(vec)
         return out
+
+    def adopt(self, named):
+        """The objects {name: {overlay: address}} of DIR/objects.tsv replace the census objects they are made of."""
+        for n, m in named.items():
+            if object_name(m) != n:
+                raise Refused(f"objects.tsv: {n} should be {object_name(m)}")
+            for k in {k for x in m.items() for k in self.site.get(x, [])}:
+                if any(m.get(ov) != t for ov, t in self.objs[k].items()):
+                    raise Refused(f"objects.tsv: {n} has only a part of {object_name(self.objs[k])}, or contradicts it")
+                self.objs[k] = m
+            self.objs.append(m)
+            for x in m.items():
+                self.site[x].append(len(self.objs) - 1)
+        self._named = (-1, {})
 
     def lines(self, tu):
         if tu not in self._lines:
@@ -481,10 +498,12 @@ def read_picks(d):
 
 
 def picked_objects(fl, d):
-    """The objects DIR's picked texts name, in the order of picks.tsv."""
+    """The objects of DIR/objects.tsv, then those DIR's picked texts name, in the order of picks.tsv."""
+    fl.adopt(read_objects(d))
     for a, f in read_picks(d).items():
         fl.learn(fl.family(a), f.read_text(errors="surrogateescape"))
-    return objects_of(fl, [(None, None, [dict(body=sc.mask_text(f.read_text(errors="surrogateescape")), src=str(f))]) for f in read_picks(d).values()])
+    mine = list(read_objects(d).values())
+    return mine + [m for m in objects_of(fl, [(None, None, [dict(body=sc.mask_text(f.read_text(errors="surrogateescape")), src=str(f))]) for f in read_picks(d).values()]) if m not in mine]
 
 
 COPY_NOTES = ["byte-neutral return", "unstuck"]      # words of comments about how a private copy was matched that don't name the function
@@ -497,13 +516,33 @@ def read_slots(d):
     for ln in p.read_text().splitlines() if p.is_file() else ():
         if ln and ln[0] != "#":
             body, tu, line, syms = ln.split("\t")
-            out.setdefault(body, {})[tu, int(line)] = syms.split(",")
+            out.setdefault(body, {})[tu, int(line)] = syms.split(",") if syms != "-" else []
     return out
 
 
-def slot_block(own, syms, include):
-    """The lines of a slot body's site."""
-    par = [("SHARED_FN", own)] + list(zip(SLOTS, syms))
+def read_objects(d):
+    """{name: {overlay: address}} of DIR/objects.tsv."""
+    out, p = {}, d / "objects.tsv"
+    for ln in p.read_text().splitlines() if p.is_file() else ():
+        if ln and ln[0] != "#":
+            n, ov, t = ln.split("\t")
+            out.setdefault(n, {})[ov] = int(t, 16)
+    return out
+
+
+def slot_names(fl, s, body):
+    """[(engData_ name, today's symbol)] at a slot body's site, where the two differ. The member that has all names speaks for the overlays of the file."""
+    macros, miss = site_macros(fl, s, sorted(set(NAME.findall(sc.mask_text(body)))))
+    if miss:
+        sys.exit(f"share_twins: {s['tu']}:{s['line']}: {s['members'][0]} has no {miss}")
+    return [(n, v) for n, v in macros if n != v]
+
+
+def slot_block(own, syms, include, named=()):
+    """The lines of a slot body's site; named: the engData_ names of the body this overlay spells otherwise."""
+    if len(syms) > len(SLOTS):
+        sys.exit(f"share_twins: {own}: more than {len(SLOTS)} slots")
+    par = [("SHARED_FN", own)] + list(zip(SLOTS, syms)) + list(named)
     return [f"#define {n} {v}" for n, v in par] + [include] + [f"#undef {n}" for n, _v in reversed(par)]
 
 
@@ -564,6 +603,7 @@ def judge_joint(pr, work, jobs):
 def run_joint(fl, d, out, jobs):
     """--joint: every site's file compiled once with ALL picked texts, decls.tsv and edits.tsv (C0755: judged alone, a family meets its neighbours'
     old copies beside the new declarations), and the files without a site under the same declarations. -> the number of refused files; OUT/joint.tsv."""
+    fl.adopt(read_objects(d))
     picks, keep, per, by = read_picks(d), read_keep(d), collections.defaultdict(list), {}
     for a, f in sorted(picks.items()):
         fam = fl.family(a)
@@ -586,7 +626,7 @@ def run_joint(fl, d, out, jobs):
         js = []
         for s, hdr, names in ss:
             if names is None:
-                js.append(dict(tu=tu, line=s["line"], end=s["end"], own=s["own"], names=[s["own"]], new="\n".join(slot_block(s["own"], s["syms"], m2h.include_line(tu, hdr))),
+                js.append(dict(tu=tu, line=s["line"], end=s["end"], own=s["own"], names=[s["own"]], new="\n".join(slot_block(s["own"], s["syms"], m2h.include_line(tu, hdr), slot_names(fl, s, by[hdr]))),
                                hdr=hdr, probe=hdr, htext=by[hdr]))
                 continue
             macros, miss = site_macros(fl, s, names)
@@ -886,6 +926,7 @@ def note_block(lines, masked, line, names):
 def land_edits(fl, picks, d):
     """The site edits of a landing. -> (edits {file: [(first line, last line, new lines)]}, headers {path: text}, bodies [dict(gid, sites, hdr, unit = the
     name the header defines, members = {(overlay, address): name}, old headers)], text of the private copies that go, comment lines that go)."""
+    fl.adopt(read_objects(d))
     edits, headers, fams, gone, notes, keep = collections.defaultdict(list), {}, [], [], 0, read_keep(d)
 
     def private_copy(s, lines, masked, names):
@@ -924,7 +965,10 @@ def land_edits(fl, picks, d):
         for s in sites:
             if s["tu"] not in masks:
                 masks[s["tu"]] = sc.mask_text("\n".join(fl.lines(s["tu"]))).split("\n")
-            edits[s["tu"]].append((s["line"], s["end"], slot_block(s["own"], s["syms"], m2h.include_line(s["tu"], hdr))))
+            named = slot_names(fl, s, headers[hdr])
+            if any(not NAME.fullmatch(v) for _n, v in named):
+                sys.exit(f"share_twins: {s['tu']}: {named[0][1]} is not renamed: --map FILE --joint DIR, then rename_sym.py --bulk FILE, build, commit")
+            edits[s["tu"]].append((s["line"], s["end"], slot_block(s["own"], s["syms"], m2h.include_line(s["tu"], hdr), named)))
             private_copy(s, fl.lines(s["tu"]), masks[s["tu"]], sorted({s["own"], *(f"func_{t:08X}" for _a, t in s["at"])}) + COPY_NOTES)
         fams.append(dict(gid=f"S_{b}", sites=sites, hdr=hdr, unit="SHARED_FN", slot=True, members={x: s["own"] for s in sites for x in s["at"]},
                          old={s["header"] for s in sites if not s["private"]}))
@@ -1365,6 +1409,19 @@ def selftest():
     if slot_block("f", ["D_1", "D_2"], '#include "x.h"') != ["#define SHARED_FN f", "#define SHARED_SLOT D_1", "#define SHARED_SLOT_B D_2", '#include "x.h"',
                                                             "#undef SHARED_SLOT_B", "#undef SHARED_SLOT", "#undef SHARED_FN"]:
         bad.append("a slot body's site")
+    if slot_block("f", [], '#include "x.h"', [("engData_1", "D_1")]) != ["#define SHARED_FN f", "#define engData_1 D_1", '#include "x.h"', "#undef engData_1", "#undef SHARED_FN"]:
+        bad.append("a slot body's site with an engData_ name")
+    fl = Fleet.__new__(Fleet)
+    fl.objs, fl.site = [{"ov_A": 1}, {"ov_B": 2}, {"ov_C": 9, "ov_D": 4}], collections.defaultdict(list, {("ov_A", 1): [0], ("ov_B", 2): [1], ("ov_C", 9): [2], ("ov_D", 4): [2]})
+    fl.adopt({"engData_00000001": {"ov_A": 1, "ov_B": 2}})
+    if fl.objs[0] is not fl.objs[1] or set(fl.by_name()) != {"engData_00000001", "engData_00000009"} or fl.object_at({"ov_B": 2}) != {"ov_A": 1, "ov_B": 2}:
+        bad.append("objects.tsv joins the objects of one function at two addresses")
+    for what, m in (("a part of an object", {"engData_00000009": {"ov_C": 9}}), ("a wrong name", {"engData_00000008": {"ov_E": 7}})):
+        try:
+            fl.adopt(m)
+            bad.append(f"objects.tsv with {what}")
+        except Refused:
+            pass
     import types
     rows = {"ov_A": {1: dict(form="def", name="f", tu="a.c", line=1, end=3)}, "ov_A2": {1: dict(form="def", name="f", tu="a.c", line=1, end=3)},
             "ov_B": {2: dict(form="param-include", name="g", tu="b.c", line=2, header="c.h")}}
