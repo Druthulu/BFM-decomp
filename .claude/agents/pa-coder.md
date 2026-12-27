@@ -1,7 +1,7 @@
 ---
 name: pa-coder
 role: coder
-version: 3.37.17
+version: 3.39.18
 description: Edit-build-test loop for one briefed change. Commits when green. Returns a plain report. Default coder.
 model: claude-opus-5-6[1m]
 effort: medium
@@ -47,7 +47,9 @@ tool result in this run backs.
 2. The script prints its own counts: `PROGRESS: <word> <n>/<m>` or `PROGRESS: <count> <word> left`, one per level
    of its work, outermost first, each with its own word (`PROGRESS: batches 2/7`, `PROGRESS: keys 41/187`), at least
    every few minutes, and only when a count changes (a repeated count is no sign of life to the guard; 5 minutes
-   without a new one turns the row yellow).
+   without a new one turns the row yellow). The counts cover the whole run, to its end: work that follows the main
+   loops (a round of checks, writing the results) and an existing command the run calls (a `make` target of many
+   steps) get a count of their own, named for what they do (`PROGRESS: checks 3/20`).
 3. Everything the work prints reaches the guard's log; an inner step that writes its own output file prints its
    count to the log too.
 4. `--estimate` comes from measured times when there are any (an earlier run's step times).
