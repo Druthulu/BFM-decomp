@@ -5,7 +5,7 @@ void func_8015DBD4(Unkstruct_80126B58 *arg0) {
         ((void (*)(void))func_8015DD74)();
     }
     if (arg0->unkB8.u == 0x8000) {
-        D_80181914[arg0->unk0](arg0);
+        engData_801812A4[arg0->unk0](arg0);
         ((void (*)(void *, s16))guess_SetState)(arg0, 0);
         func_80159B70(arg0);
     } else {

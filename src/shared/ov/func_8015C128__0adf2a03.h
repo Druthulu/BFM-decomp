@@ -3,7 +3,7 @@
 /* $v0 at exit: result of guess_NextStep or result of guess_TickWaitTimer_2 or result of func_8014F3E8 or result of func_8015BE94 or result of func_8015C0C4 or result of guess_EnterState9 or andi $v0, $a0, 0x4000 at ov_SC03_126:0x8015C284; no byte-neutral return: `return 0;` moved `beqz a0,<func_8015C128+0x1b0>` at +0x14C, ov_SC03_126 objdump */
 s32 func_8015C128(Unkstruct_80126B58 *param_1) {
     extern void guess_EnterState9(int);
-    extern void (*D_80181914[])(int);
+    extern void (*engData_801812A4[])(int);
 
     int sp10[3];
     int sp20[3];
@@ -30,7 +30,7 @@ s32 func_8015C128(Unkstruct_80126B58 *param_1) {
         ((void(*)(int))guess_PlaySoundUnlessSkipped)(0x65F);
     }
     if (((int(*)(int))func_8014D738)(((int)param_1)) != 0) {
-        D_80181914[param_1->unk0](((int)param_1));
+        engData_801812A4[param_1->unk0](((int)param_1));
         guess_EnterState9(((int)param_1));
         return;
     }
@@ -47,7 +47,7 @@ s32 func_8015C128(Unkstruct_80126B58 *param_1) {
             ((void(*)(int))func_8015C0C4)(((int)param_1));
         }
     } else if (temp_s0 == 0) {
-        D_80181914[param_1->unk0](((int)param_1));
+        engData_801812A4[param_1->unk0](((int)param_1));
         ((void(*)(int, int))guess_SetState)(((int)param_1), 3);
         ((void(*)(int))func_8015BE94)(((int)param_1));
     }

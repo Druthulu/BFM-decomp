@@ -7,7 +7,7 @@ void func_8015F448(Unkstruct_80126B58 *arg0) {
 
     if (((arg0->unk44.u & 0x100) && (func_80149884() != 0)) ||
         (((s32 (*)(void *))guess_IsConfirmPressed)(arg0) != 0)) {
-        D_80181914[arg0->unk0]((void *)arg0);
+        engData_801812A4[arg0->unk0]((void *)arg0);
         arg0->unk1BE = 0xA;
         ((void (*)(void *))guess_EnterJumpStateAndLaunch)(arg0);
         ((void (*)(void *, s32))guess_SetVertSpeed)(arg0, 0);
@@ -48,9 +48,9 @@ void func_8015F448(Unkstruct_80126B58 *arg0) {
             arg0->unk244.b.hi = 0;
             arg0->unkB8.u = arg0->unkBA;
             if (((s32 (*)(void *))guess_IsDownHeld)(arg0) != 0) {
-                ((void (*)(void *, s32 *))guess_SetMoveVector)(arg0, &D_80181C20);
+                ((void (*)(void *, s32 *))guess_SetMoveVector)(arg0, &engData_801815B0);
             } else {
-                ((void (*)(void *, s32 *))guess_SetMoveVector)(arg0, &D_80181C30);
+                ((void (*)(void *, s32 *))guess_SetMoveVector)(arg0, &engData_801815C0);
             }
         }
     } else {
@@ -67,11 +67,11 @@ void func_8015F448(Unkstruct_80126B58 *arg0) {
     }
 
     if (((s32 (*)(void *))func_8014FCFC)(arg0) == 0) {
-        D_80181914[arg0->unk0]((void *)arg0);
+        engData_801812A4[arg0->unk0]((void *)arg0);
         arg0->unk1BE = 0xA;
         ((void (*)(void *))guess_EnterJumpStateAndLaunch)(arg0);
         ((void (*)(void *, s32))guess_SetVertSpeed)(arg0, 0xFFE80000);
-        ((void (*)(void *, s32 *))guess_SetMoveVector)(arg0, &D_80181C40);
+        ((void (*)(void *, s32 *))guess_SetMoveVector)(arg0, &engData_801815D0);
         ((void (*)(void *, s32))guess_SetWaitTimer_2)(arg0, 0x10);
         return;
     }

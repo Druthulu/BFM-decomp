@@ -11,7 +11,7 @@ void func_8015E344(Unkstruct_80126B58 *param_1)
             param_1->unk234.val = 1;
         }
         if ((param_1->unkB8.u & 0x8000) != 0) {
-            ((void (**)(u16*))D_80181160)[param_1->unk0](param_1);
+            ((void (**)(u16*))engData_801812A4)[param_1->unk0](param_1);
             ((s32 (*)(void *, s32))guess_SetState)(param_1, 0);
             ((s32 (*)(void *))func_80159BE4)(param_1);
         }

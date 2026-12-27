@@ -32,7 +32,7 @@ void func_8015D1B8(Unkstruct_80126B58 *a0)
     a0->unk244.u = a0->unk20.h->unk10.w.unk10.u;
 
     if (guess_GetPadPressed(a0) & 0x40) {
-        ((void (**)(s32*))D_80181914)[a0->unk0](a0);
+        ((void (**)(s32*))engData_801812A4)[a0->unk0](a0);
         ((void (*)(void *))guess_EnterJumpStateAndLaunch)(a0);
         guess_SetAnimScript(a0, (s32)&D_800D4C14);
         guess_SetWaitTimer_2(a0, 0x10);
@@ -41,17 +41,17 @@ void func_8015D1B8(Unkstruct_80126B58 *a0)
             if ((s32)t < 0) {
                 t += 0x1FF;
             }
-            p = &D_80181B3C; /* L4 + scheduling: the `la` must precede the srl/sll pair */
+            p = &engData_801814CC; /* L4 + scheduling: the `la` must precede the srl/sll pair */
             off = t >> 9;
         }
-        *p = D_80181AF4[off][0];
-        ((void (*)(void *, s32))guess_SetMoveVector)(a0, (s32)(p - 2)); /* 0x801893D8 == &D_80181B3C[-2] (no label there) */
-        guess_SetVertSpeed(a0, D_80181AF8[off][0]);
+        *p = engData_80181484[off][0];
+        ((void (*)(void *, s32))guess_SetMoveVector)(a0, (s32)(p - 2)); /* 0x801893D8 == &engData_801814CC[-2] (no label there) */
+        guess_SetVertSpeed(a0, engData_80181488[off][0]);
         guess_PlaySoundUnlessSkipped(0x5EA);
     } else {
         ((void (*)(void *))func_8014FA04)(a0);
         if (((s32 (*)(void *))func_8014E6A0)(a0) == 0) {
-            ((void (**)(s32*))D_80181914)[a0->unk0](a0);
+            ((void (**)(s32*))engData_801812A4)[a0->unk0](a0);
             guess_SetState(a0, 0);
             ((void (*)(void *))func_80159B70)(a0);
         } else {

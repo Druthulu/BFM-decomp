@@ -2,13 +2,13 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8015C944(Unkstruct_80126B58 *param_1) {
 
-    extern void (*D_80181914[])();
+    extern void (*engData_801812A4[])();
     func_80149FB0(param_1);
     guess_AddMoveVectorThenSetVelocity(param_1, 0, 0, 0);
     ((void (*)(void *))guess_ApplyVelocity)(param_1);
     ((void (*)(void *))func_8014D738)(param_1);
     if (param_1->unk170 == 0) {
-        (*D_80181914[param_1->unk0])(param_1);
+        (*engData_801812A4[param_1->unk0])(param_1);
         ((void (*)(void *, int))guess_SetState)(param_1, 0);
         ((void (*)(void *))func_80159B70)(param_1);
     } else {

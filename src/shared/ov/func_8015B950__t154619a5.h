@@ -4,7 +4,7 @@
 s32 func_8015B950(Unkstruct_80126B58 *arg0)
 {
 
-    extern void (*D_80181160[])(void *);
+    extern void (*engData_801812A4[])(void *);
     s16 sp10[4];
     s16 sp18[4];
     s32 t;
@@ -21,12 +21,12 @@ s32 func_8015B950(Unkstruct_80126B58 *arg0)
     case 2:
     case 6:
         if (((s32 (*)(void *))guess_IsSquarePressed)(arg0) != 0) {
-            D_80181160[arg0->unk0]((void *)arg0);
+            engData_801812A4[arg0->unk0]((void *)arg0);
             ((void (*)(void *))guess_StartSquareAction)(arg0);
             return;
         }
         if (((s32 (*)(void *))guess_IsTrianglePressed)(arg0) != 0) {
-            D_80181160[arg0->unk0]((void *)arg0);
+            engData_801812A4[arg0->unk0]((void *)arg0);
             ((void (*)(void *))guess_StartTriangleAction)(arg0);
             return;
         }
@@ -39,24 +39,24 @@ s32 func_8015B950(Unkstruct_80126B58 *arg0)
         break;
     case 5:
         if (((s32 (*)(void *))guess_IsSquareOrTrianglePressed)(arg0) != 0) {
-            D_80181160[arg0->unk0]((void *)arg0);
+            engData_801812A4[arg0->unk0]((void *)arg0);
             func_800CCCC0(arg0);
             return;
         }
         break;
     }
     if (guess_IsR1Held(arg0) != 0) {
-        D_80181160[arg0->unk0]((void *)arg0);
+        engData_801812A4[arg0->unk0]((void *)arg0);
         ((void (*)(void *))guess_EnterState11)(arg0);
         return;
     }
     if (((s32 (*)(void *))guess_IsChargedSquarePressed)(arg0) != 0) {
-        D_80181160[arg0->unk0]((void *)arg0);
+        engData_801812A4[arg0->unk0]((void *)arg0);
         ((void (*)(void *))guess_StartChargedSquareAction)(arg0);
         return;
     }
     if (((s32 (*)(void *))guess_IsConfirmPressed)(arg0) != 0) {
-        D_80181160[arg0->unk0]((void *)arg0);
+        engData_801812A4[arg0->unk0]((void *)arg0);
         ((void (*)(void *))guess_EnterJumpState)(arg0);
         if (((u8)((s32 (*)(void *))func_80148AFC)(arg0)) == 0) {
             guess_ClearMoveVector(arg0);
@@ -78,7 +78,7 @@ s32 func_8015B950(Unkstruct_80126B58 *arg0)
         sp18[1] = 0;
         t = arg0->unk2C.i.hi;
         sp18[2] = t;
-        D_80181160[arg0->unk0]((void *)arg0);
+        engData_801812A4[arg0->unk0]((void *)arg0);
         ((void (*)(void *, s32))guess_SetState)(arg0, 1);
         ((void (*)(void *))func_8015A264)(arg0);
         t = -(((s32 (*)(s16 *, s16 *))func_80013294)(sp10, sp18) << 0x10);
@@ -88,7 +88,7 @@ s32 func_8015B950(Unkstruct_80126B58 *arg0)
         return;
     }
     if (arg0->unkB8.u == 0x8000) {
-        D_80181160[arg0->unk0]((void *)arg0);
+        engData_801812A4[arg0->unk0]((void *)arg0);
         ((void (*)(void *, s32))guess_SetState)(arg0, 0);
         ((void (*)(void *))func_80159B70)(arg0);
         return;
@@ -113,11 +113,11 @@ zero:
     doit = 0;
 join:
     if (doit != 0) {
-        D_80181160[arg0->unk0]((void *)arg0);
+        engData_801812A4[arg0->unk0]((void *)arg0);
         ((void (*)(void *, s32))guess_SetState)(arg0, 0);
         ((void (*)(void *))func_80159B70)(arg0);
         guess_SetAnim(arg0, 9);
-        ((void (*)(void *, s32 *))guess_SetMoveVector)(arg0, &D_801810F4);
+        ((void (*)(void *, s32 *))guess_SetMoveVector)(arg0, &engData_80181238);
         ((void (*)(void *, s32))func_80161CD0)(arg0, arg0->unk16E);
         return;
     }

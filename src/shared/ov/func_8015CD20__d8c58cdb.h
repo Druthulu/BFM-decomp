@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 /* $v0 at exit: result of guess_ClearMoveVector or result of guess_SetMoveVector or result of func_80159B70 or result of func_801725E0; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x1E4, ov_SC03_126 objdump */
 s32 func_8015CD20(Unkstruct_80126B58 *arg0) {
-    extern void (*D_80181914[])(Unkstruct_80126B58 *);
+    extern void (*engData_801812A4[])(Unkstruct_80126B58 *);
 
     s32 temp_v0;
     s32 var_v0;
@@ -10,11 +10,11 @@ s32 func_8015CD20(Unkstruct_80126B58 *arg0) {
 
     ((void(*)())func_80149FB0)();
     if (((s32(*)(Unkstruct_80126B58 *))guess_IsConfirmPressed)(arg0) != 0) {
-        D_80181914[arg0->unk0](arg0);
+        engData_801812A4[arg0->unk0](arg0);
         arg0->unk1BC.s = 0xA;
         ((s32(*)(Unkstruct_80126B58 *))guess_EnterJumpStateAndLaunch)(arg0);
         if (((s32(*)(Unkstruct_80126B58 *))func_80148AFC)(arg0) & 0xFF) {
-            ((void(*)(Unkstruct_80126B58 *, u8 *))guess_SetMoveVector)(arg0, &D_801818C8);
+            ((void(*)(Unkstruct_80126B58 *, u8 *))guess_SetMoveVector)(arg0, &engData_80181258);
         } else {
             ((void(*)(Unkstruct_80126B58 *))guess_ClearMoveVector)(arg0);
         }
@@ -23,7 +23,7 @@ s32 func_8015CD20(Unkstruct_80126B58 *arg0) {
     temp_v0 = arg0->unk234.val;
     if (temp_v0 == 0) {
         if (((s32(*)(Unkstruct_80126B58 *))guess_IsDownHeld)(arg0) != 0) {
-            ((void(*)(Unkstruct_80126B58 *, u8 *))guess_SetMoveVector)(arg0, &D_80181AB8);
+            ((void(*)(Unkstruct_80126B58 *, u8 *))guess_SetMoveVector)(arg0, &engData_80181448);
             ((void(*)(Unkstruct_80126B58 *))guess_SetVelocityFromMoveVector)(arg0);
             ((void(*)(Unkstruct_80126B58 *))guess_ApplyVelocity)(arg0);
             ((void(*)(Unkstruct_80126B58 *, s32))guess_SetAnim)(arg0, 0x15);
@@ -32,7 +32,7 @@ s32 func_8015CD20(Unkstruct_80126B58 *arg0) {
             goto block_13;
         }
         if (((s32(*)(Unkstruct_80126B58 *))func_8014891C)(arg0) != 0) {
-            ((void(*)(Unkstruct_80126B58 *, u8 *))guess_SetMoveVector)(arg0, &D_80181AC8);
+            ((void(*)(Unkstruct_80126B58 *, u8 *))guess_SetMoveVector)(arg0, &engData_80181458);
             ((void(*)(Unkstruct_80126B58 *))guess_SetVelocityFromMoveVector)(arg0);
             ((void(*)(Unkstruct_80126B58 *))guess_ApplyVelocity)(arg0);
             ((void(*)(Unkstruct_80126B58 *, s32))guess_SetAnim)(arg0, 0x14);
@@ -54,7 +54,7 @@ block_13:
     }
     ((void(*)(Unkstruct_80126B58 *))func_8014FA04)(arg0);
     if (((s32(*)(Unkstruct_80126B58 *))func_8014E434)(arg0) == 0) {
-        D_80181914[arg0->unk0](arg0);
+        engData_801812A4[arg0->unk0](arg0);
         ((void(*)(Unkstruct_80126B58 *, s32))guess_SetState)(arg0, 0);
         ((void(*)(Unkstruct_80126B58 *))func_80159B70)(arg0);
     } else {

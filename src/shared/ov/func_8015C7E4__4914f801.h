@@ -3,7 +3,7 @@
 void func_8015C7E4(u16 *param_1)
 {
 
-    extern void (*D_80181160[])(void*);
+    extern void (*engData_801812A4[])(void*);
     s32 iVar1;
     u32 uVar2;
 
@@ -11,12 +11,12 @@ void func_8015C7E4(u16 *param_1)
     if ((iVar1 == 0) && (iVar1 = ((s32 (*)(u16 *))func_80161B84)(param_1), iVar1 == 0)) {
         iVar1 = ((s32 (*)(u16 *))guess_IsConfirmPressed)(param_1);
         if (iVar1 != 0) {
-            ((void (**)(u16*))D_80181160)[*param_1](param_1);
+            ((void (**)(u16*))engData_801812A4)[*param_1](param_1);
             ((void (*)(u16 *))guess_EnterJumpState)(param_1);
         } else {
             uVar2 = ((s32 (*)(u16 *))guess_GetPadHeld)(param_1);
             if (((uVar2 & 0x80) == 0) && (iVar1 = ((s32 (*)(u16 *))guess_IsDirectionHeld)(param_1), iVar1 == 0)) {
-                ((void (**)(u16*))D_80181160)[*param_1](param_1);
+                ((void (**)(u16*))engData_801812A4)[*param_1](param_1);
                 ((void (*)(u16 *, s32))guess_SetState)(param_1, 0);
                 ((void (*)(u16 *))func_80159B70)(param_1);
             } else {
@@ -25,7 +25,7 @@ void func_8015C7E4(u16 *param_1)
                     iVar1 = ((s32 (*)(u16 *))guess_TickWaitTimer_2)(param_1);
                     if (iVar1 != 0) {
                         ((void (*)(u16 *))func_80148AAC)(param_1);
-                        ((void (*)(u16 *, void *))guess_SetMoveVector)(param_1, &D_80181104);
+                        ((void (*)(u16 *, void *))guess_SetMoveVector)(param_1, &engData_80181248);
                         ((void (*)(u16 *, s32))guess_SetWaitTimer_2)(param_1, 0x14);
                         ((void (*)(u16 *))guess_NextStep)(param_1);
                     }

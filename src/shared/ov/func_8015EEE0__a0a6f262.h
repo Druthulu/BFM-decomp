@@ -7,7 +7,7 @@ void func_8015EEE0(Unkstruct_80126B58 *arg0)
     ((void (*)(void *, s32, s32, s32))guess_AddMoveVectorThenSetVelocity)(arg0, 0, 0, 0x1000);
     ((void (*)(void *))guess_ApplyVelocity)(arg0);
     if (arg0->unkB8.u & 0x8000) {
-        D_80181160[arg0->unk0](arg0);
+        engData_801812A4[arg0->unk0](arg0);
         ((void (*)(void *, s32))guess_SetState)(arg0, 0);
         func_80159B70(arg0);
     } else {

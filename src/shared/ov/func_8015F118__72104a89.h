@@ -6,7 +6,7 @@ void func_8015F118(Unkstruct_80126B58 *a0) {
     a0->unk44.s = a0->unk44.s | 2;
     flag = a0->unkB8.u;
     if (flag == 0x8000) {
-        (*D_80181160[a0->unk0])(a0);
+        (*engData_801812A4[a0->unk0])(a0);
         ((void (*)(void *, s32))guess_SetState)(a0, 0);
         func_80159B70(a0);
     } else {

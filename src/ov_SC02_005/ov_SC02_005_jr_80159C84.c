@@ -15,11 +15,11 @@ extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_Frame
 
 void func_80159C84(u8 *p) {
 
-    extern void (*D_80192F7C[])(void *);  /* canonical */
+    extern void (*engData_801812A4[])(void *);  /* canonical */
     s32 t;
 
     if (((s32 (*)(void))func_80149D9C)() != 0) {
-        D_80192F7C[((Unkstruct_80126B58 *)p)->unk0](p);
+        engData_801812A4[((Unkstruct_80126B58 *)p)->unk0](p);
         ((void (*)(u8 *))func_80149FA8)(p);
         return;
     }
@@ -35,7 +35,7 @@ void func_80159C84(u8 *p) {
         return;
     }
     if (guess_IsConfirmPressed(p) != 0) {
-        D_80192F7C[((Unkstruct_80126B58 *)p)->unk0](p);
+        engData_801812A4[((Unkstruct_80126B58 *)p)->unk0](p);
         ((void (*)(u8 *))guess_EnterJumpState)(p);
         return;
     }
@@ -46,12 +46,12 @@ void func_80159C84(u8 *p) {
     case 2:
     case 6:
         if (guess_IsSquarePressed((s32 *)p) != 0) {
-            D_80192F7C[((Unkstruct_80126B58 *)p)->unk0](p);
+            engData_801812A4[((Unkstruct_80126B58 *)p)->unk0](p);
             guess_StartSquareAction((s32 *)p);
             return;
         }
         if (guess_IsTrianglePressed((s32 *)p) != 0) {
-            D_80192F7C[((Unkstruct_80126B58 *)p)->unk0](p);
+            engData_801812A4[((Unkstruct_80126B58 *)p)->unk0](p);
             if (func_8014A738(p) != 0) {
                 ((void (*)(u8 *))func_8014A830)(p);
                 return;
@@ -68,7 +68,7 @@ void func_80159C84(u8 *p) {
         break;
     case 5:
         if (guess_IsSquareOrTrianglePressed((s32 *)p) != 0) {
-            D_80192F7C[((Unkstruct_80126B58 *)p)->unk0](p);
+            engData_801812A4[((Unkstruct_80126B58 *)p)->unk0](p);
             func_800CCCC0(p);
             return;
         }
@@ -76,12 +76,12 @@ void func_80159C84(u8 *p) {
     }
 
     if (guess_IsR1Held((s32)p) != 0) {
-        D_80192F7C[((Unkstruct_80126B58 *)p)->unk0](p);
+        engData_801812A4[((Unkstruct_80126B58 *)p)->unk0](p);
         guess_EnterState11((s32 *)p);
         return;
     }
     if (guess_IsDirectionHeld(p) != 0) {
-        D_80192F7C[((Unkstruct_80126B58 *)p)->unk0](p);
+        engData_801812A4[((Unkstruct_80126B58 *)p)->unk0](p);
         func_8015A230((s32 *)p);
         return;
     }
@@ -120,7 +120,7 @@ after_b4c:
                     guess_SetAnim((s32)p, 1);
                     break;
                 }
-                guess_SetMoveVector((s32 *)p, (s32 *)&D_80192EE0);
+                guess_SetMoveVector((s32 *)p, (s32 *)&engData_80181208);
                 func_80154190(p, 0);
                 break;
             case 1:
@@ -156,7 +156,7 @@ after_b4c:
                 break;
             }
         } else {
-            guess_SetMoveVector((s32 *)p, (s32 *)&D_80192EE0);
+            guess_SetMoveVector((s32 *)p, (s32 *)&engData_80181208);
             guess_SetAnim((s32)p, 5);
             guess_SetTexAnim((s32)p, 0x1C);
         }

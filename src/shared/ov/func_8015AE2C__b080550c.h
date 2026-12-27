@@ -4,7 +4,7 @@
 s32 func_8015AE2C(Unkstruct_80126B58 *arg0)
 
 {
-    extern void (*D_80181914[])(void *);
+    extern void (*engData_801812A4[])(void *);
     extern s16 guess_g_CameraRelativeYaw[]; extern u16 aCameraRelativeYaw_u __asm__("guess_g_CameraRelativeYaw"); // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
 
     s32 flag;
@@ -34,7 +34,7 @@ s32 func_8015AE2C(Unkstruct_80126B58 *arg0)
         case 6:
             if (arg0->unkB4.val == (s32)D_800D4BE0) {
                 if (func_80149C08(arg0) != 0) {
-                    D_80181914[arg0->unk0]((void *)arg0);
+                    engData_801812A4[arg0->unk0]((void *)arg0);
                     ((void (*)(void *))func_801577C8)(arg0);
                     return;
                 }
@@ -64,7 +64,7 @@ s32 func_8015AE2C(Unkstruct_80126B58 *arg0)
             break;
         case 5:
             if (((s32 (*)(void *))guess_IsSquareOrTrianglePressed)(arg0) != 0) {
-                D_80181914[arg0->unk0]((void *)arg0);
+                engData_801812A4[arg0->unk0]((void *)arg0);
                 func_800CCCC0(arg0);
                 return;
             }
@@ -248,10 +248,10 @@ s32 func_8015AE2C(Unkstruct_80126B58 *arg0)
     }
     if (r == 0) {
         if ((((s32 (*)(void *))func_8014A674)(arg0) != 0) && (((s32 (*)(void *))func_8014E434)(arg0) != 0)) {
-            D_80181914[arg0->unk0]((void *)arg0);
+            engData_801812A4[arg0->unk0]((void *)arg0);
             ((void (*)(void *))func_8015CC40)(arg0);
         } else if ((((s32 (*)(void *))func_8014A69C)(arg0) != 0) && (((s32 (*)(void *))func_8014E6A0)(arg0) != 0)) {
-            D_80181914[arg0->unk0]((void *)arg0);
+            engData_801812A4[arg0->unk0]((void *)arg0);
             ((void (*)(void *))func_8015CF8C)(arg0);
         } else {
             ((void (*)(void *))func_801725A4)(arg0);

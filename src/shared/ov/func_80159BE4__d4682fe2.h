@@ -4,7 +4,7 @@ void func_80159BE4(Unkstruct_80126B58 *arg0)
 {
     int v;
 
-    ((void (*)(void *, void *))guess_SetMoveVector)(arg0, &D_801810C4);
+    ((void (*)(void *, void *))guess_SetMoveVector)(arg0, &engData_80181208);
     if ((arg0->unk44.u & 0x200) != 0) {
         guess_SetAnim(arg0, 5);
         guess_SetTexAnim(arg0, 0x1C);

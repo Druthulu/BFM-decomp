@@ -1,6 +1,6 @@
 // config/symbols.ov_SC05_000.txt — overlay SC05/FILE_000 local symbols (Phase 13+)
 // R13/R15: overlay-REGION ONLY (vram 0x80128158..0x8019AC57); NEVER merged into config/symbols.us.txt.
-// count=493
+// count=510
 // engData_<hex>: data every overlay has at its own address, named by its address in ov_SC01_000. The address here is the one on its line.
 guess_StartPairSequence          = 0x80128EA8; // func
 guess_StepPairSequence           = 0x80128ED8; // func
@@ -282,17 +282,34 @@ engData_80180FA4                 = 0x80180628; // data
 engData_80180FA8                 = 0x8018062C; // data
 engData_80180FE0                 = 0x80180664; // data
 engData_80181014                 = 0x80180698; // data
+engData_80181208                 = 0x8018088C; // data
 engData_80181218                 = 0x8018089C; // data
+engData_80181228                 = 0x801808AC; // data
+engData_80181238                 = 0x801808BC; // data
+engData_80181248                 = 0x801808CC; // data
+engData_80181258                 = 0x801808DC; // data
+engData_80181268                 = 0x801808EC; // data
+engData_80181278                 = 0x801808FC; // data
 engData_80181288                 = 0x8018090C; // data
 engData_80181298                 = 0x8018091C; // data
+engData_801812A4                 = 0x80180928; // data
 engData_80181348                 = 0x801809CC; // data
+engData_80181448                 = 0x80180ACC; // data
+engData_80181458                 = 0x80180ADC; // data
 engData_80181468                 = 0x80180AEC; // data
+engData_80181484                 = 0x80180B08; // data
+engData_80181488                 = 0x80180B0C; // data
+engData_801814CC                 = 0x80180B50; // data
 engData_801814D4                 = 0x80180B58; // data
+engData_801814E8                 = 0x80180B6C; // data
 engData_8018156C                 = 0x80180BF0; // data
 engData_8018156E                 = 0x80180BF2; // data
 engData_80181570                 = 0x80180BF4; // data
 engData_80181574                 = 0x80180BF8; // data
 engData_8018157C                 = 0x80180C00; // data
+engData_801815B0                 = 0x80180C34; // data
+engData_801815C0                 = 0x80180C44; // data
+engData_801815D0                 = 0x80180C54; // data
 engData_80181600                 = 0x80180C84; // data
 engData_801816C0                 = 0x80180D44; // data
 engData_801816C2                 = 0x80180D46; // data

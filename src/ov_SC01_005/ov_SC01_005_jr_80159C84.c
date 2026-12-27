@@ -13,12 +13,12 @@
 
 /* $v0 at exit: result of 0x800CCCC0 or result of guess_EnterJumpState or result of guess_StartSquareAction or result of guess_StartTriangleAction or result of func_80149FA8 or result of func_8014A830 or result of func_8015A230 or result of guess_EnterState11 or result of func_80161208 or result of func_80161B18 or result of func_80161B84 or result of guess_TryStartCircleAction or result of func_80172590; no byte-neutral return: `return 0;` moved `bnez v0,<func_80159C84+0x530>` at +0x64, ov_SC01_005 objdump */
 s32 func_80159C84(s32 p) {
-    extern void (*D_80184A4C[])(u8 *);
+    extern void (*engData_801812A4[])(u8 *);
 
     s32 t;
 
     if (((s32 (*)(void))func_80149D9C)() != 0) {
-        D_80184A4C[((Unkstruct_80126B58 *)p)->unk0](((u8 *)p));
+        engData_801812A4[((Unkstruct_80126B58 *)p)->unk0](((u8 *)p));
         ((void (*)(u8 *))func_80149FA8)(((u8 *)p));
         return;
     }
@@ -34,7 +34,7 @@ s32 func_80159C84(s32 p) {
         return;
     }
     if (guess_IsConfirmPressed(((u8 *)p)) != 0) {
-        D_80184A4C[((Unkstruct_80126B58 *)p)->unk0](((u8 *)p));
+        engData_801812A4[((Unkstruct_80126B58 *)p)->unk0](((u8 *)p));
         ((void (*)(u8 *))guess_EnterJumpState)(((u8 *)p));
         return;
     }
@@ -45,12 +45,12 @@ s32 func_80159C84(s32 p) {
     case 2:
     case 6:
         if (guess_IsSquarePressed((s32 *)((u8 *)p)) != 0) {
-            D_80184A4C[((Unkstruct_80126B58 *)p)->unk0](((u8 *)p));
+            engData_801812A4[((Unkstruct_80126B58 *)p)->unk0](((u8 *)p));
             guess_StartSquareAction((s32 *)((u8 *)p));
             return;
         }
         if (((s32(*)(s32 *))guess_IsTrianglePressed)((s32 *)((u8 *)p)) != 0) {
-            D_80184A4C[((Unkstruct_80126B58 *)p)->unk0](((u8 *)p));
+            engData_801812A4[((Unkstruct_80126B58 *)p)->unk0](((u8 *)p));
             if (func_8014A738(((u8 *)p)) != 0) {
                 ((void (*)(u8 *))func_8014A830)(((u8 *)p));
                 return;
@@ -67,7 +67,7 @@ s32 func_80159C84(s32 p) {
         break;
     case 5:
         if (guess_IsSquareOrTrianglePressed((s32 *)((u8 *)p)) != 0) {
-            D_80184A4C[((Unkstruct_80126B58 *)p)->unk0](((u8 *)p));
+            engData_801812A4[((Unkstruct_80126B58 *)p)->unk0](((u8 *)p));
             func_800CCCC0(((u8 *)p));
             return;
         }
@@ -75,12 +75,12 @@ s32 func_80159C84(s32 p) {
     }
 
     if (guess_IsR1Held((s32)((u8 *)p)) != 0) {
-        D_80184A4C[((Unkstruct_80126B58 *)p)->unk0](((u8 *)p));
+        engData_801812A4[((Unkstruct_80126B58 *)p)->unk0](((u8 *)p));
         guess_EnterState11((s32 *)((u8 *)p));
         return;
     }
     if (guess_IsDirectionHeld(((u8 *)p)) != 0) {
-        D_80184A4C[((Unkstruct_80126B58 *)p)->unk0](((u8 *)p));
+        engData_801812A4[((Unkstruct_80126B58 *)p)->unk0](((u8 *)p));
         func_8015A230((s32 *)((u8 *)p));
         return;
     }
@@ -119,7 +119,7 @@ after_b4c:
                     guess_SetAnim((s32)((u8 *)p), 1);
                     break;
                 }
-                guess_SetMoveVector((s32 *)((u8 *)p), &(*(s32*)&D_801849B0));
+                guess_SetMoveVector((s32 *)((u8 *)p), &(*(s32*)&engData_80181208));
                 func_80154190(((u8 *)p), 0);
                 break;
             case 1:
@@ -155,7 +155,7 @@ after_b4c:
                 break;
             }
         } else {
-            guess_SetMoveVector((s32 *)((u8 *)p), &(*(s32*)&D_801849B0));
+            guess_SetMoveVector((s32 *)((u8 *)p), &(*(s32*)&engData_80181208));
             guess_SetAnim((s32)((u8 *)p), 5);
             guess_SetTexAnim((s32)((u8 *)p), 0x1C);
         }

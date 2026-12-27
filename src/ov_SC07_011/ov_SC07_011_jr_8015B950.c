@@ -30,7 +30,7 @@ extern s32  guess_TestGameFlag(s32 a0);
  *               the target's other 34.
  *   FAMILY    : the x138 remap is clean and §84-safe. Every sibling is 271 ins with an IDENTICAL
  *               callee set; only THREE names vary per overlay — the two data labels and the jtbl:
- *                 ov_SC01_077  D_80180CB0 / D_80180D1C / jtbl_801D8B74
+ *                 ov_SC01_077  engData_80181238 / engData_801812A4 / jtbl_801D8B74
  *                 ov_SC03_099  D_80185A50 / D_80185ABC / jtbl_801BD898
  *                 ov_SC06_008  D_80187E44 / D_80187EB0 / jtbl_801A8734
  *               The pair is always +0x6C apart, and NO literal in this draft encodes that distance
@@ -50,8 +50,8 @@ extern s32  guess_TestGameFlag(s32 a0);
  * Both forms are byte-identical, so the orchestrator may swap the return type back at zero cost.
  *
  * SYMBOLS (§58 rules 1/2 — all splat spellings, all verified present):
- *   D_80180D1C    asm/ov_SC01_077/data/tail.data.s:4355 (the state-handler vtable)
- *   D_80180CB0    asm/ov_SC01_077/data/tail.data.s:4293
+ *   engData_801812A4    asm/ov_SC01_077/data/tail.data.s:4355 (the state-handler vtable)
+ *   engData_80181238    asm/ov_SC01_077/data/tail.data.s:4293
  *   D_8011F9C4    main-EXE data; spelled `extern s32 D_8011F9C4;` in 5+ already-banked TUs
  *   jtbl_801D8B74 asm/ov_SC01_077/data/tail14.data.s:15 (compiler jump table — not named in C)
  *
@@ -65,7 +65,7 @@ extern s32  guess_TestGameFlag(s32 a0);
  * Same family as the TU's own already-matched func_8015AE2C: 7-case switch on ((s32 (*)(s32))func_801619A4)()
  * (0/1/2/6 shared, 3/4/5 own, no default block — out-of-range and every `break` fall to the
  * after-switch join), then a chain of "state handler" tests, each dispatching
- * D_80180D1C[*(u16*)arg0](arg0) and returning.
+ * engData_801812A4[*(u16*)arg0](arg0) and returning.
  *
  * THREE LEVERS (draft -> MATCH in 3 compiles):
  *
@@ -108,7 +108,7 @@ extern s32 guess_TestGameFlag(s32 a0);
 s32 func_8015B950(s32 arg0)
 {
 
-    extern void (*D_80180D1C[])(void *);
+    extern void (*engData_801812A4[])(void *);
     s16 sp10[4];
     s16 sp18[4];
     s32 t;
@@ -125,12 +125,12 @@ s32 func_8015B950(s32 arg0)
     case 2:
     case 6:
         if (((s32 (*)(s32))guess_IsSquarePressed)(arg0) != 0) {
-            D_80180D1C[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
+            engData_801812A4[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
             ((void (*)(s32))guess_StartSquareAction)(arg0);
             return;
         }
         if (((s32 (*)(s32))guess_IsTrianglePressed)(arg0) != 0) {
-            D_80180D1C[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
+            engData_801812A4[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
             ((void (*)(s32))guess_StartTriangleAction)(arg0);
             return;
         }
@@ -143,24 +143,24 @@ s32 func_8015B950(s32 arg0)
         break;
     case 5:
         if (((s32 (*)(s32))guess_IsSquareOrTrianglePressed)(arg0) != 0) {
-            D_80180D1C[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
+            engData_801812A4[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
             func_800CCCC0(arg0);
             return;
         }
         break;
     }
     if (guess_IsR1Held(arg0) != 0) {
-        D_80180D1C[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
+        engData_801812A4[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
         ((void (*)(s32))guess_EnterState11)(arg0);
         return;
     }
     if (((s32 (*)(s32))guess_IsChargedSquarePressed)(arg0) != 0) {
-        D_80180D1C[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
+        engData_801812A4[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
         ((void (*)(s32))guess_StartChargedSquareAction)(arg0);
         return;
     }
     if (((s32 (*)(s32))guess_IsConfirmPressed)(arg0) != 0) {
-        D_80180D1C[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
+        engData_801812A4[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
         ((void (*)(s32))guess_EnterJumpState)(arg0);
         if (((u8)((s32 (*)(s32))func_80148AFC)(arg0)) == 0) {
             guess_ClearMoveVector(arg0);
@@ -182,7 +182,7 @@ s32 func_8015B950(s32 arg0)
         sp18[1] = 0;
         t = *(s16 *)(arg0 + 0x2E);
         sp18[2] = t;
-        D_80180D1C[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
+        engData_801812A4[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
         ((void (*)(s32, s32))guess_SetState)(arg0, 1);
         ((void (*)(s32))func_8015A264)(arg0);
         t = -(((s32 (*)(s16 *, s16 *))func_80013294)(sp10, sp18) << 0x10);
@@ -192,7 +192,7 @@ s32 func_8015B950(s32 arg0)
         return;
     }
     if (((Unkstruct_80126B58 *)arg0)->unkB8.u == 0x8000) {
-        D_80180D1C[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
+        engData_801812A4[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
         ((void (*)(s32, s32))guess_SetState)(arg0, 0);
         ((void (*)(s32))func_80159B70)(arg0);
         return;
@@ -217,11 +217,11 @@ zero:
     doit = 0;
 join:
     if (doit != 0) {
-        D_80180D1C[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
+        engData_801812A4[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
         ((void (*)(s32, s32))guess_SetState)(arg0, 0);
         ((void (*)(s32))func_80159B70)(arg0);
         guess_SetAnim(arg0, 9);
-        ((void (*)(s32, s32 *))guess_SetMoveVector)(arg0, &D_80180CB0);
+        ((void (*)(s32, s32 *))guess_SetMoveVector)(arg0, &engData_80181238);
         ((void (*)(s32, s32))func_80161CD0)(arg0, ((Unkstruct_80126B58 *)arg0)->unk16E);
         return;
     }
@@ -301,7 +301,7 @@ join:
 s32 func_8015C128(s32 param_1) {
 
     extern void guess_EnterState9(int);
-    extern void (*D_80180D1C[])(int);
+    extern void (*engData_801812A4[])(int);
 
     int sp10[3];
     int sp20[3];
@@ -328,7 +328,7 @@ s32 func_8015C128(s32 param_1) {
         ((void(*)(int))guess_PlaySoundUnlessSkipped)(0x65F);
     }
     if (((int(*)(int))func_8014D738)(((int)param_1)) != 0) {
-        D_80180D1C[((Unkstruct_8015C128_2 *)param_1)->unk0](((int)param_1));
+        engData_801812A4[((Unkstruct_8015C128_2 *)param_1)->unk0](((int)param_1));
         guess_EnterState9(((int)param_1));
         return;
     }
@@ -345,7 +345,7 @@ s32 func_8015C128(s32 param_1) {
             ((void(*)(int))func_8015C0C4)(((int)param_1));
         }
     } else if (temp_s0 == 0) {
-        D_80180D1C[((Unkstruct_8015C128_2 *)param_1)->unk0](((int)param_1));
+        engData_801812A4[((Unkstruct_8015C128_2 *)param_1)->unk0](((int)param_1));
         ((void(*)(int, int))guess_SetState)(((int)param_1), 3);
         ((void(*)(int))func_8015BE94)(((int)param_1));
     }

@@ -13,7 +13,7 @@ void func_8015D738(Unkstruct_80126B58 *arg0) {
     if (s1 != 0 && s1->unk0 == 0x360) goto block_808;
     s1 = arg0->unk178;
     if (s1 == 0 || s1->unk0 == 0) {
-        D_80181160[arg0->unk0](arg0);
+        engData_801812A4[arg0->unk0](arg0);
         ((void (*)(void *, s32))guess_SetState)(arg0, 0);
         func_80159B70(arg0);
         return;
@@ -41,21 +41,21 @@ void func_8015D738(Unkstruct_80126B58 *arg0) {
     }
     if (((s32 (*)(void *))guess_IsDirectionHeld)(arg0) != 0 && arg0->unk178->unk0 != 0x82) {
         ((void (*)(void *, s32))guess_SetAnim)(arg0, 0x1B);
-        ((void (*)(void *, void *))guess_SetMoveVector)(arg0, &D_80181124);
+        ((void (*)(void *, void *))guess_SetMoveVector)(arg0, &engData_80181268);
     } else {
         ((void (*)(void *, s32))guess_SetAnim)(arg0, 0x1A);
-        ((void (*)(void *, void *))guess_SetMoveVector)(arg0, &D_80181134);
+        ((void (*)(void *, void *))guess_SetMoveVector)(arg0, &engData_80181278);
     }
     ((void (*)(void *))guess_SetVelocityFromMoveVector)(arg0);
     ((void (*)(void *))guess_ApplyVelocity)(arg0);
     s1 = arg0->unk178;
-    s1->unk4.i.hi.s = (s16)((s8)D_801813A4[arg0->unk234.val] + s1->unk78->unkC.u);
-    s1->unk8.i.hi.s = (s16)((s8)D_801813A4[arg0->unk234.val + 1] + s1->unk78->unkE.u);
-    s1->unkC.i.hi.s = (s16)((s8)D_801813A4[arg0->unk234.val + 2] + s1->unk78->unk10.u);
+    s1->unk4.i.hi.s = (s16)((s8)engData_801814E8[arg0->unk234.val] + s1->unk78->unkC.u);
+    s1->unk8.i.hi.s = (s16)((s8)engData_801814E8[arg0->unk234.val + 1] + s1->unk78->unkE.u);
+    s1->unkC.i.hi.s = (s16)((s8)engData_801814E8[arg0->unk234.val + 2] + s1->unk78->unk10.u);
     ((void (*)(void *, void *))guess_TransformPosByObjMatrix)(arg0, (void *)((u8 *)s1 + 4));
     s1->unk20.h->unk10.w.unk12.s = (arg0->unk20.h->unk10.w.unk12.u + 0x800) & 0xFFF;
     if (((s32 (*)(void *))func_8014D738)(arg0) != 0) {
-        D_80181160[arg0->unk0](arg0);
+        engData_801812A4[arg0->unk0](arg0);
         ((void (*)(void *, s32))guess_SetState)(arg0, 9);
         func_8015C714(arg0);
         return;

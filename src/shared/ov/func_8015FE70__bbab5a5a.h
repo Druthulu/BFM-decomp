@@ -4,7 +4,7 @@ void func_8015FE70(u16 *param_1)
 {
     if ((param_1[0x5c] & 0x8000) != 0) {
         if (param_1[0x5d] == 0) {
-            ((void (**)())D_80181914)[param_1[0]]();
+            ((void (**)())engData_801812A4)[param_1[0]]();
             ((void (*)(u16 *, s16))guess_SetState)(param_1, 0);
             ((void (*)(u16 *))func_80159B70)(param_1);
             return;

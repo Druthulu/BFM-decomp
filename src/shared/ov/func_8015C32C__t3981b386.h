@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8015C32C(Unkstruct_80126B58 *arg0) {
 
-    extern void (*D_80181160[])(void *);
+    extern void (*engData_801812A4[])(void *);
     s32 iVar2;
     u32 uVar4;
     s32 vin[4];
@@ -10,7 +10,7 @@ void func_8015C32C(Unkstruct_80126B58 *arg0) {
 
     func_80149FB0(arg0);
     if (((s32 (*)(void *))guess_IsConfirmPressed)(arg0) != 0) {
-        D_80181160[arg0->unk0]((void *)arg0);
+        engData_801812A4[arg0->unk0]((void *)arg0);
         ((void (*)(void *))guess_EnterJumpState)(arg0);
         return;
     }
@@ -19,12 +19,12 @@ void func_8015C32C(Unkstruct_80126B58 *arg0) {
     case 1:
     case 6:
         if (((s32 (*)(void *))guess_IsSquarePressed)(arg0) != 0) {
-            D_80181160[arg0->unk0]((void *)arg0);
+            engData_801812A4[arg0->unk0]((void *)arg0);
             ((void (*)(void *))guess_StartSquareAction)(arg0);
             return;
         }
         if (((s32 (*)(void *))guess_IsTrianglePressed)(arg0) != 0) {
-            D_80181160[arg0->unk0]((void *)arg0);
+            engData_801812A4[arg0->unk0]((void *)arg0);
             ((void (*)(void *))guess_StartTriangleAction)(arg0);
             return;
         }
@@ -37,7 +37,7 @@ void func_8015C32C(Unkstruct_80126B58 *arg0) {
         break;
     case 5:
         if (((s32 (*)(void *))guess_IsSquareOrTrianglePressed)(arg0) != 0) {
-            D_80181160[arg0->unk0]((void *)arg0);
+            engData_801812A4[arg0->unk0]((void *)arg0);
             func_800CCCC0(arg0);
             return;
         }
@@ -60,7 +60,7 @@ void func_8015C32C(Unkstruct_80126B58 *arg0) {
         guess_PlaySoundUnlessSkipped(0x65f);
     }
     if (((s32 (*)(void *))func_8014D738)(arg0) != 0) {
-        D_80181160[arg0->unk0]((void *)arg0);
+        engData_801812A4[arg0->unk0]((void *)arg0);
         ((void (*)(void *))guess_EnterState9)(arg0);
         return;
     }
@@ -69,7 +69,7 @@ void func_8015C32C(Unkstruct_80126B58 *arg0) {
     if (uVar4 != 0) {
         if ((uVar4 & 0x4000) == 0) {
             if (guess_TickWaitTimer_2(arg0) != 0) {
-                D_80181160[arg0->unk0]((void *)arg0);
+                engData_801812A4[arg0->unk0]((void *)arg0);
                 guess_SetState((s32 *)arg0, 0);
                 func_80159BE4(arg0);
             }
@@ -79,7 +79,7 @@ void func_8015C32C(Unkstruct_80126B58 *arg0) {
         }
     } else {
         if (iVar2 == 0) {
-            D_80181160[arg0->unk0]((void *)arg0);
+            engData_801812A4[arg0->unk0]((void *)arg0);
             guess_SetState((s32 *)arg0, 3);
             ((void (*)(void *))func_8015BE94)(arg0);
         }

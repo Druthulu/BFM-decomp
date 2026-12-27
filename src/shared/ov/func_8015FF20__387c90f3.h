@@ -6,7 +6,7 @@ void func_8015FF20(Unkstruct_80126B58 *param_1) {
 
     if ((guess_g_CurrentEvent & 0x80FFFFFF) != 0) {
         ((void (*)(void))func_8016007C)();
-        D_80181160[param_1->unk0](param_1);
+        engData_801812A4[param_1->unk0](param_1);
         ((void (*)(void *, s16))guess_SetState)(param_1, 0);
         func_80159B70(param_1);
         return;

@@ -61,7 +61,7 @@ extern void func_801577C8(Unkstruct_80126B58 *);
  *               the target's other 34.
  *   FAMILY    : the x138 remap is clean and §84-safe. Every sibling is 271 ins with an IDENTICAL
  *               callee set; only THREE names vary per overlay — the two data labels and the jtbl:
- *                 ov_SC01_077  D_801818A8 / D_80181914 / jtbl_801D8B74
+ *                 ov_SC01_077  engData_80181238 / engData_801812A4 / jtbl_801D8B74
  *                 ov_SC03_099  D_80185A50 / D_80185ABC / jtbl_801BD898
  *                 ov_SC06_008  D_80187E44 / D_80187EB0 / jtbl_801A8734
  *               The pair is always +0x6C apart, and NO literal in this draft encodes that distance
@@ -81,8 +81,8 @@ extern void func_801577C8(Unkstruct_80126B58 *);
  * Both forms are byte-identical, so the orchestrator may swap the return type back at zero cost.
  *
  * SYMBOLS (§58 rules 1/2 — all splat spellings, all verified present):
- *   D_80181914    asm/ov_SC01_077/data/tail.data.s:4355 (the state-handler vtable)
- *   D_801818A8    asm/ov_SC01_077/data/tail.data.s:4293
+ *   engData_801812A4    asm/ov_SC01_077/data/tail.data.s:4355 (the state-handler vtable)
+ *   engData_80181238    asm/ov_SC01_077/data/tail.data.s:4293
  *   D_8011F9C4    main-EXE data; spelled `extern s32 D_8011F9C4;` in 5+ already-banked TUs
  *   jtbl_801D8B74 asm/ov_SC01_077/data/tail14.data.s:15 (compiler jump table — not named in C)
  *
@@ -96,7 +96,7 @@ extern void func_801577C8(Unkstruct_80126B58 *);
  * Same family as the TU's own already-matched func_8015AE2C: 7-case switch on ((s32 (*)(s32))func_801619A4)()
  * (0/1/2/6 shared, 3/4/5 own, no default block — out-of-range and every `break` fall to the
  * after-switch join), then a chain of "state handler" tests, each dispatching
- * D_80181914[*(u16*)arg0](arg0) and returning.
+ * engData_801812A4[*(u16*)arg0](arg0) and returning.
  *
  * THREE LEVERS (draft -> MATCH in 3 compiles):
  *

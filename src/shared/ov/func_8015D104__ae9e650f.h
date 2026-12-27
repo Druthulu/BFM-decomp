@@ -4,7 +4,7 @@ void func_8015D104(Unkstruct_80126B58 *arg0) {
     ((void (*)(void))func_80149FB0)();
     ((void (*)(void *))func_8014FA04)(arg0);
     if (((s32 (*)(void *))func_8014E6A0)(arg0) == 0) {
-        D_80181914[arg0->unk0](arg0);
+        engData_801812A4[arg0->unk0](arg0);
         ((void (*)(void *, s16))guess_SetState)(arg0, 0);
         func_80159B70(arg0);
     } else {

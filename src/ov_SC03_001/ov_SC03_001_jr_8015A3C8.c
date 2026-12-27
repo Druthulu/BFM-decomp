@@ -21,7 +21,7 @@ s32 func_8015A3C8(arg0)
 s32 arg0;
 {
 
-    extern void (*D_8018FBA8[])(void *);
+    extern void (*engData_801812A4[])(void *);
     s32 min;
     s32 grav;
     s32 hi;
@@ -43,7 +43,7 @@ s32 arg0;
     }
 
     if (func_80149D9C(arg0) != 0) {
-        D_8018FBA8[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
+        engData_801812A4[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
         ((void (*)(s32))func_80149FA8)(arg0);
         return;
     }
@@ -56,7 +56,7 @@ s32 arg0;
     }
     if (((Unkstruct_80126B58 *)arg0)->unkB4.val == (s32)&D_800D5428) {
         if (func_8014A048(arg0) != 0) {
-            D_8018FBA8[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
+            engData_801812A4[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
             ((void (*)(s32))func_8014A218)(arg0);
             return;
         }
@@ -70,12 +70,12 @@ s32 arg0;
     case 2:
     case 6:
         if (((s32 (*)(s32))guess_IsSquarePressed)(arg0) != 0) {
-            D_8018FBA8[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
+            engData_801812A4[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
             ((void (*)(s32))guess_StartSquareAction)(arg0);
             return;
         }
         if (((s32 (*)(s32))guess_IsTrianglePressed)(arg0) != 0) {
-            D_8018FBA8[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
+            engData_801812A4[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
             ((void (*)(s32))guess_StartTriangleAction)(arg0);
             return;
         }
@@ -88,7 +88,7 @@ s32 arg0;
         break;
     case 5:
         if (((s32 (*)(s32))guess_IsSquareOrTrianglePressed)(arg0) != 0) {
-            D_8018FBA8[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
+            engData_801812A4[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
             func_800CCCC0(arg0);
             return;
         }
@@ -96,18 +96,18 @@ s32 arg0;
     }
 
     if (guess_IsR1Held(arg0) != 0) {
-        D_8018FBA8[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
+        engData_801812A4[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
         ((void (*)(s32))guess_EnterState11)(arg0);
         return;
     }
     if (((s32 (*)(s32))guess_IsConfirmPressed)(arg0) != 0) {
-        D_8018FBA8[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
+        engData_801812A4[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
         ((void (*)(s32))guess_EnterJumpState)(arg0);
         return;
     }
     if (((s32 (*)(s32))guess_IsDirectionHeld)(arg0) == 0) {
         sv = ((Unkstruct_80126B58 *)arg0)->unk2C.val;
-        D_8018FBA8[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
+        engData_801812A4[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
         guess_SpawnSmallObjectType2(arg0, 1);
         ((void (*)(s32, s32))guess_SetState)(arg0, 0);
         ((void (*)(s32))func_80159B70)(arg0);
@@ -123,7 +123,7 @@ s32 arg0;
             guess_SetAnim(arg0, 0xA);
             guess_SetTexAnim(arg0, 0x1C);
         }
-        ((void (*)(s32, s32))guess_SetMoveVector)(arg0, (s32)&(*(s32 *)&D_8018FB2C));
+        ((void (*)(s32, s32))guess_SetMoveVector)(arg0, (s32)&(*(s32 *)&engData_80181228));
         guess_AddMoveVectorThenSetVelocity(arg0, 0, 0, 0);
     } else {
         switch (((Unkstruct_80126B58 *)arg0)->unkA9) {
@@ -204,7 +204,7 @@ s32 arg0;
         guess_SpawnSmallObjectType2(arg0, 2);
     }
     if (((s32 (*)(s32))func_8014D738)(arg0) != 0) {
-        D_8018FBA8[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
+        engData_801812A4[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
         ((void (*)(s32))guess_EnterState9)(arg0);
         return;
     }
@@ -237,12 +237,12 @@ s32 arg0;
 
 
 // @class: plumbing
-// @unstuck(P36): none — MATCH (param held in $s0 across 3 calls; lhu 0x16E; &D_8018FB3C arg)
+// @unstuck(P36): none — MATCH (param held in $s0 across 3 calls; lhu 0x16E; &engData_80181238 arg)
 
 void func_8015AC48(s32 arg0)
 {
     guess_SetAnim(arg0, 9);
-    guess_SetMoveVector((s32 *)arg0, &D_8018FB3C);
+    guess_SetMoveVector((s32 *)arg0, &engData_80181238);
     func_80161CD0(arg0, ((Unkstruct_80126B58 *)arg0)->unk16E);
 }
 

@@ -4,7 +4,7 @@ void func_8015F89C(Unkstruct_80126B58 *arg0) {
     u16 flags = arg0->unkB8.u;
     if (!(flags & 0x4000)) {
         if (flags & 0x8000) {
-            D_80181914[arg0->unk0](arg0);
+            engData_801812A4[arg0->unk0](arg0);
             guess_SetState(arg0, 0);
             func_80159B70(arg0);
             return;

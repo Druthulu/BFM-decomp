@@ -64,8 +64,8 @@ extern s32 guess_TestGameFlag(s32 a0);
 
 void func_801599A4(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_80180A1C[])(void);
-    D_80180A1C[a0->unk0]();
+    extern void (*engData_801812A4[])(void);
+    engData_801812A4[a0->unk0]();
 }
 
 #include "../shared/ov/func_801599E0.h"
@@ -120,7 +120,7 @@ void func_80159BE4(Unkstruct_80126B58 *arg0)
 
     int v;
 
-    ((void (*)(void *, void *))guess_SetMoveVector)(arg0, &D_80180980);
+    ((void (*)(void *, void *))guess_SetMoveVector)(arg0, &engData_80181208);
     if ((arg0->unk44.u & 0x200) != 0) {
         guess_SetAnim(arg0, 5);
         guess_SetTexAnim(arg0, 0x1C);

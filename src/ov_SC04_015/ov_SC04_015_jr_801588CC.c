@@ -110,8 +110,8 @@ extern u32 guess_g_PlayerModelObject[]; // Names ledger: config/names.tsv guess_
 
 void func_801599A4(Unkstruct_80126B58 *a0) {
 
-    extern void (*D_80186BD4[])(void);
-    D_80186BD4[a0->unk0]();
+    extern void (*engData_801812A4[])(void);
+    engData_801812A4[a0->unk0]();
 }
 
 #include "../shared/ov/func_801599E0.h"
@@ -160,7 +160,7 @@ void func_80159BE4(Unkstruct_80126B58 *arg0)
 {
     int v;
 
-    ((void (*)(void *, void *))guess_SetMoveVector)(arg0, &D_80186B38);
+    ((void (*)(void *, void *))guess_SetMoveVector)(arg0, &engData_80181208);
     if ((*(unsigned int *)((u8 *)arg0 + 0x44) & 0x200) != 0) {
         guess_SetAnim(arg0, 5);
         guess_SetTexAnim(arg0, 0x1C);

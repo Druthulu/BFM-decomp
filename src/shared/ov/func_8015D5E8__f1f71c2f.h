@@ -23,17 +23,17 @@ void func_8015D5E8(Unkstruct_80126B58 *param_1)
             iVar2 = param_1->unk234.val;
             param_1->unk234.val = iVar2 + 1;
             iVar1->unk4.i.hi.s =
-                (short)((signed char)D_801813A4[iVar2] +
+                (short)((signed char)engData_801814E8[iVar2] +
                         iVar1->unk78->unkC.u);
             iVar2 = param_1->unk234.val;
             param_1->unk234.val = iVar2 + 1;
             iVar1->unk8.i.hi.s =
-                (short)((signed char)D_801813A4[iVar2] +
+                (short)((signed char)engData_801814E8[iVar2] +
                         iVar1->unk78->unkE.u);
             iVar2 = param_1->unk234.val;
             param_1->unk234.val = iVar2 + 1;
             iVar1->unkC.i.hi.s =
-                (short)((signed char)D_801813A4[iVar2] +
+                (short)((signed char)engData_801814E8[iVar2] +
                         iVar1->unk78->unk10.u);
             guess_TransformPosByObjMatrix(param_1, (u8 *)iVar1 + 4);
         }
