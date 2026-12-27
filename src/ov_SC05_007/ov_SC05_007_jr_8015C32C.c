@@ -718,9 +718,26 @@ void func_8015DBD4(void *arg0) {
 // @class: other
 // @unstuck(P36): none — MATCH (proxy gate)
 
-#define SHARED_FN func_8015DCB8
-#include "../shared/ov/cls_1f652af0304e.h"
-#undef SHARED_FN
+void func_8015DCB8(Unkstruct_80126B58 *param_1) {
+    s32 iVar1;
+    Unkstruct_801202A0 *iVar2;
+
+    iVar2 = param_1->unk178;
+
+    iVar1 = param_1->unk234.val;
+    param_1->unk234.val = iVar1 + 1;
+    iVar2->unk4.i.hi.s = (s16)engData_80181524[iVar1] + iVar2->unk78->unkC.s;
+
+    iVar1 = param_1->unk234.val;
+    param_1->unk234.val = iVar1 + 1;
+    iVar2->unk8.i.hi.s = (s16)engData_80181524[iVar1] + iVar2->unk78->unkE.s;
+
+    iVar1 = param_1->unk234.val;
+    param_1->unk234.val = iVar1 + 1;
+    iVar2->unkC.i.hi.s = (s16)engData_80181524[iVar1] + iVar2->unk78->unk10.s;
+
+    guess_TransformPosByObjMatrix(param_1, (u8 *)iVar2 + 4);
+}
 
 
 #include "../shared/ov/func_8015DD74.h"
@@ -770,9 +787,26 @@ void func_8015DF34(void *arg0) {
 // @class: other
 // @unstuck(P36): none — MATCH (proxy gate)
 
-#define SHARED_FN func_8015E018
-#include "../shared/ov/cls_1f652af0304e.h"
-#undef SHARED_FN
+void func_8015E018(Unkstruct_80126B58 *param_1) {
+    s32 iVar1;
+    Unkstruct_801202A0 *iVar2;
+
+    iVar2 = param_1->unk178;
+
+    iVar1 = param_1->unk234.val;
+    param_1->unk234.val = iVar1 + 1;
+    iVar2->unk4.i.hi.s = (s16)engData_80181524[iVar1] + iVar2->unk78->unkC.s;
+
+    iVar1 = param_1->unk234.val;
+    param_1->unk234.val = iVar1 + 1;
+    iVar2->unk8.i.hi.s = (s16)engData_80181524[iVar1] + iVar2->unk78->unkE.s;
+
+    iVar1 = param_1->unk234.val;
+    param_1->unk234.val = iVar1 + 1;
+    iVar2->unkC.i.hi.s = (s16)engData_80181524[iVar1] + iVar2->unk78->unk10.s;
+
+    guess_TransformPosByObjMatrix(param_1, (u8 *)iVar2 + 4);
+}
 
 
 #include "../shared/ov/func_8015E0D4.h"
@@ -2847,7 +2881,7 @@ u8 func_801656E8(void *a0, s32 a1) {
 }
 
 u8 func_80165700(Unkstruct_80126B58 *a0, s32 a1) {
-    return D_80183818[a1 & 0x7F];
+    return engData_801819C4[a1 & 0x7F];
 }
 
 

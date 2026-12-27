@@ -950,7 +950,7 @@ void func_8016C998(s32 param_1)
 }
 
 void func_8016CB84(void *a0) {
-    D_80183CCC[((Unkstruct_80126B58 *)a0)->unk2.u]();
+    engData_80181E78[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
 short func_8016CBC0(void)
@@ -2071,7 +2071,7 @@ void func_801702FC(void *a0) {
 #include "../shared/ov/func_8017044C.h"
 
 void func_801704B0(void *a0) {
-    D_80183F44[((Unkstruct_80126B58 *)a0)->unk216]();
+    engData_801820F0[((Unkstruct_80126B58 *)a0)->unk216]();
 }
 
 

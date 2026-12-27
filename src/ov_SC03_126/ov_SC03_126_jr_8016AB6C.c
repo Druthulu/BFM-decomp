@@ -309,9 +309,11 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 #include "../shared/ov/func_8016C998__1924d7c7.h"
 
-#define SHARED_FN func_8016CB84
-#include "../shared/ov/cls_72eba7661150.h"
-#undef SHARED_FN
+void func_8016CB84(Unkstruct_80126B58 *a0) {
+
+    extern void (*engData_80181E78[])(void);
+    engData_80181E78[a0->unk2.u]();
+}
 
 #include "../shared/ov/func_8016CBC0__96ab648e.h"
 

@@ -776,9 +776,11 @@ void func_8016C998(s32 param_1)
     }
 }
 
-#define SHARED_FN func_8016CB84
-#include "../shared/ov/cls_f7bb6e17abd0.h"
-#undef SHARED_FN
+/* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_SC05_006 objdump */
+s32 func_8016CB84(s16 *a0) {
+
+    engData_80181E78[((Unkstruct_8015D4E8 *)a0)->unk2.u]();
+}
 
 short func_8016CBC0(void)
 {

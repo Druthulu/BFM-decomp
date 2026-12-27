@@ -1048,7 +1048,7 @@ void func_8016C998(s32 param_1)
 #include "common.h"
 
 void func_8016CB84(void *a0) {
-    D_80189D8C[((Unkstruct_80126B58 *)a0)->unk2.u]();
+    engData_80181E78[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
 #include "common.h"
@@ -2219,7 +2219,7 @@ void func_801703E0(u8 *a0)
 
 void func_801704B0(u8 *a0)
 {
-    D_8018A004[a0[0x216]]();
+    engData_801820F0[a0[0x216]]();
 }
 
 #include "../shared/ov/func_801704EC.h"

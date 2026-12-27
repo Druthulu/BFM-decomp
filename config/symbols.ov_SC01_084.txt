@@ -1,6 +1,6 @@
 // config/symbols.ov_SC01_084.txt — overlay SC01/FILE_084 local symbols (Phase 13+)
 // R13/R15: overlay-REGION ONLY (vram 0x80128158..0x801C7BF7); NEVER merged into config/symbols.us.txt.
-// count=171
+// count=175
 // engData_<hex>: data every overlay has at its own address, named by its address in ov_SC01_000. The address here is the one on its line.
 
 // Phase 26-A: a REAL 111-instruction function at 0x80180000, reached ONLY via a
@@ -176,6 +176,10 @@ engData_8017F1A4                 = 0x80186DE8; // data
 engData_8017F1AC                 = 0x80186DF0; // data
 engData_8017F1B0                 = 0x80186DF4; // data
 engData_80180858                 = 0x8018849C; // data
+engData_80181524                 = 0x80189168; // data
+engData_801819C4                 = 0x80189608; // data
+engData_80181E78                 = 0x80189ABC; // data
+engData_801820F0                 = 0x80189D34; // data
 engData_801A4400                 = 0x801C61C0; // data
 engData_801A4404                 = 0x801C61C4; // data
 engData_801A4458                 = 0x801C6218; // data

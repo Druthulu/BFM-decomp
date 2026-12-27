@@ -948,9 +948,10 @@ void func_8016C998(s32 param_1)
     }
 }
 
-#define SHARED_FN func_8016CB84
-#include "../shared/ov/cls_aa3cef6b7a6d.h"
-#undef SHARED_FN
+void func_8016CB84(s32 *a0) {
+
+    engData_80181E78[CAST_SIGN(u16, (s32)a0, 0x2)]();
+}
 
 short func_8016CBC0(void)
 {
@@ -2068,7 +2069,7 @@ void func_8016FC90(void *a0) {
 #include "../shared/ov/func_8017044C.h"
 
 void func_801704B0(void *a0) {
-    D_80185294[((Unkstruct_80126B58 *)a0)->unk216]();
+    engData_801820F0[((Unkstruct_80126B58 *)a0)->unk216]();
 }
 
 

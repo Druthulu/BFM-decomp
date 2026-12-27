@@ -951,7 +951,7 @@ void func_8016C998(s32 param_1)
 }
 
 void func_8016CB84(void *a0) {
-    D_8019369C[((Unkstruct_80126B58 *)a0)->unk2.u]();
+    engData_80181E78[((Unkstruct_80126B58 *)a0)->unk2.u]();
 }
 
 extern Blk20 D_800AE620;
@@ -2075,7 +2075,7 @@ void func_801703E0(void *a0) {
 #include "../shared/ov/func_8017044C.h"
 
 void func_801704B0(void *a0) {
-    D_80193914[((Unkstruct_80126B58 *)a0)->unk216]();
+    engData_801820F0[((Unkstruct_80126B58 *)a0)->unk216]();
 }
 
 
