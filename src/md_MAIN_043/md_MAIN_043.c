@@ -137,36 +137,30 @@ void func_800CCF14(Unkstruct_80126B58 *a0) {
 }
 
 
-void func_800CCF50(Ent_80164930_80164930 *a0) {
+void func_800CCF50(Ent_80164930_80164930 *ent) {
+    Unkstruct_80126B58 *owner = ent->unk4C.p;
+    Unkstruct_800B5BD8 *spr = func_80146578();
+    Poly12Obj *poly = D_800CD704;
 
-    Unkstruct_800B5BD8 *s0;
-    s32 s1;
-    Unkstruct_80126B58 *s2;
-    s32 s3;
-
-    s2 = (Unkstruct_80126B58 *)a0->unk4C.val;
-    s0 = (s32)((void *(*)(void))func_80146578)();
-    s3 = (s32)&D_800CD704;
-    a0->unk20.val = (s32)s0;
-
-    if (s0 != 0) {
-        func_8001CD50(s0, s3);
-        s0->unk34.s = (s32)&D_800CD744;
-        s0->head.unk4.s |= 0x50000000;
-        s0->head.unk18.w.unk1C.u = 0;
-        guess_TransformPosByObjMatrix(s2, (u8 *)a0 + 4);
-        s0->head.unk10.w.unk10.u = s2->unk100.u;
-        s0->head.unk10.w.unk14.u = s2->unk104.u;
-        s0->head.unk10.w.unk12.u = s2->unk20.m->head.unk10.w.unk12.u;
-        guess_SetWaitTimer_2((s32 *)a0, 0x10);
-        a0->unk60.u = 0;
-        a0->unk62.u = 0;
-        func_800CD1F4((void *)a0, (void *)s3);
-        func_800CD258((void *)a0, (void *)s3);
-        func_800CD27C(a0);
-        guess_NextStep((void *)a0);
+    ent->unk20.s = spr;
+    if (spr != NULL) {
+        func_8001CD50(spr, poly);
+        spr->unk34.mat = &D_800CD744;
+        spr->head.unk4.s |= 0x50000000;
+        spr->head.unk18.w.unk1C.s = 0;
+        guess_TransformPosByObjMatrix(owner, &ent->unk4);
+        spr->head.unk10.w.unk10.u = owner->unk100.u;
+        spr->head.unk10.w.unk14.u = owner->unk104.u;
+        spr->head.unk10.w.unk12.u = owner->unk20.h->unk10.w.unk12.u;
+        guess_SetWaitTimer_2(ent, 16);
+        ent->unk60.u = 0;
+        ent->unk62.u = 0;
+        func_800CD1F4(ent, poly);
+        func_800CD258(ent, poly);
+        func_800CD27C(ent);
+        guess_NextStep(ent);
     } else {
-        ((void (*)(void *))guess_FreeObjectAndSubObject_23)((void *)a0);
+        ((void (*)(void *))guess_FreeObjectAndSubObject_23)(ent);
     }
 }
 
@@ -229,21 +223,18 @@ void func_800CD054(Unkstruct_80126B58 *a0) {
 #include "../shared/multi/cls_3baca933b06d.h"
 #undef SHARED_FN
 
-void func_800CD1F4(Unkstruct_80126B58 *a0, void *a1) {
-    Poly12Obj *s0;
-
-    s0 = a1;
-    if (a0->unk50 == 0) {
-        guess_BuildCircle12Points(s0, 0x40);
+void func_800CD1F4(Ent_80164930_80164930 *a0, Poly12Obj *a1) {
+    if (a0->f50.val == 0) {
+        guess_BuildCircle12Points(a1, 0x40);
     } else {
-        guess_BuildCircle12Points(s0, 0x30);
+        guess_BuildCircle12Points(a1, 0x30);
     }
-    s0->c0.r = 0;
-    s0->c0.g = 0;
-    s0->c0.b = 0;
-    s0->c1.r = 0;
-    s0->c1.g = 0;
-    s0->c1.b = 0;
+    a1->c0.r = 0;
+    a1->c0.g = 0;
+    a1->c0.b = 0;
+    a1->c1.r = 0;
+    a1->c1.g = 0;
+    a1->c1.b = 0;
 }
 
 
@@ -319,8 +310,8 @@ void func_800CD404(Ent_80164930_80164930 *a0) {
         s3 = val + base;
     }
     func_8013C9C4(&D_800D3428);
-    s0 = (s32)((void *(*)(void))func_80146578)();
-    a0->unk20.val = (s32)s0;
+    s0 = func_80146578();
+    a0->unk20.s = s0;
 
     if (s0 != 0) {
         func_8001CD50(s0, s3);
