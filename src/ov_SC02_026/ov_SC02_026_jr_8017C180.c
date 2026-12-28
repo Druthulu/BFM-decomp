@@ -2708,7 +2708,7 @@ s32 func_80182318_def(s32 a0, s32 a1)
  * calls it at line 4822. Callee set derived from already-matched siblings in
  * THIS TU (§160g): func_8017FD58 (line 3739, Ent_8017FD58 loop-array idiom),
  * func_8012CC88 (src/shared/engine_core.h DEFINE_func_8012CC88, the sp10/sp18
- * SV3_8012CC88-from-0x3A/0x3E/0x42 pattern), and the ground-truth DEFINE_ bodies
+ * SVECTOR-from-0x3A/0x3E/0x42 pattern), and the ground-truth DEFINE_ bodies
  * for func_8012BC60 / func_8012B6D4 / func_8012B0B4 / func_8012CEB0 / func_8012ADE4.
  */
 
@@ -2720,8 +2720,8 @@ void func_801823E8(s32 a0) {
     unsigned int *offp;
     s32 ang;
     s32 v0;
-    SV3_8012CC88 sp10;
-    SV3_8012CC88 sp18;
+    SVECTOR sp10;
+    SVECTOR sp18;
 
     e = guess_g_ObjectTable;
     i = 0;
@@ -2880,7 +2880,7 @@ void func_801828C8(s32 arg0) {
 
 
 #include "common.h"
-#include "../shared/engine_prelude.h"  /* match_one-only: gives SV3_8012CC88; the real TU (ov_SC02_026_jr_8017C180.c) already includes "../shared/engine_core.h" at file top */
+#include "../shared/engine_prelude.h"  /* match_one-only: gives SVECTOR; the real TU (ov_SC02_026_jr_8017C180.c) already includes "../shared/engine_core.h" at file top */
 
 extern s32 func_800132BC(s32 a0, s32 a1);
 
@@ -2898,8 +2898,8 @@ void func_8018291C(s32 a0) {
             *(s32 *)(partner + 0x30) -= 1;
             func_801292C8((u8 *)a0);
         } else {
-            SV3_8012CC88 sp10;
-            SV3_8012CC88 sp18;
+            SVECTOR sp10;
+            SVECTOR sp18;
             s32 pad[4];
 
             func_80182DBC(a0);
@@ -2968,7 +2968,7 @@ void func_80182AF4(s32 a0) {
 }
 
 
-#include "../shared/engine_prelude.h"  /* match_one-only: gives struct vec + SV3_8012CC88; the real TU already includes this */
+#include "../shared/engine_prelude.h"  /* match_one-only: gives struct vec + SVECTOR; the real TU already includes this */
 
 /* a0 = actor/entity base (struct vec-compatible; s16 fields at +6/+A/+E, s32 flag/vel at +0x14),
  * a1 = s16[3] offset vector, a2 = mode passed through to func_8012CEB0.

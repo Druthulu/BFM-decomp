@@ -2202,7 +2202,7 @@ s32 func_801814F4(s32 arg0, s32 arg1)
  * calls it at line 4822. Callee set derived from already-matched siblings in
  * THIS TU (§160g): func_8017FD58 (line 3739, Ent_8017FD58 loop-array idiom),
  * func_8012CC88 (src/shared/engine_core.h DEFINE_func_8012CC88, the sp10/sp18
- * SV3_8012CC88-from-0x3A/0x3E/0x42 pattern), and the ground-truth DEFINE_ bodies
+ * SVECTOR-from-0x3A/0x3E/0x42 pattern), and the ground-truth DEFINE_ bodies
  * for func_8012BC60 / func_8012B6D4 / func_8012B0B4 / func_8012CEB0 / func_8012ADE4.
  */
 
@@ -2215,8 +2215,8 @@ void func_801815C4(s32 a0) {
     unsigned int *offp;
     s32 ang;
     s32 v0;
-    SV3_8012CC88 sp10;
-    SV3_8012CC88 sp18;
+    SVECTOR sp10;
+    SVECTOR sp18;
 
     e = guess_g_ObjectTable;
     i = 0;
@@ -2405,8 +2405,8 @@ void func_80181AF8(s32 a0) {
             *(s32 *)(partner + 0x30) -= 1;
             func_801292C8((u8 *)a0);
         } else {
-            SV3_8012CC88 sp10;
-            SV3_8012CC88 sp18;
+            SVECTOR sp10;
+            SVECTOR sp18;
             s32 pad[4];
 
             func_80181F98(a0);

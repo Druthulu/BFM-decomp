@@ -740,7 +740,7 @@ extern s32  func_80013478(s32 a0, s32 a1);   /* 2nd arg is the +0xCC record: the
 
 void func_80180068(s32 a0) {
 
-    SV3_8012CC88 sp10;   /* sp+0x10, 8 bytes -> 0x28 frame */
+    SVECTOR sp10;   /* sp+0x10, 8 bytes -> 0x28 frame */
     s32 r;
 
     switch (((Unkstruct_801202A0 *)a0)->unk34) {

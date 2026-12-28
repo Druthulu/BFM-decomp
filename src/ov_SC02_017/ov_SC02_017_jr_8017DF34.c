@@ -2825,8 +2825,8 @@ void func_801842E0(void) {
         } else if (y < -0xC00) {
             t = D_8018EF84;
         } else {
-            SV3_8012CC88 sp10;
-            SV3_8012CC88 sp18;
+            SVECTOR sp10;
+            SVECTOR sp18;
 
             sp10.vx = guess_g_PlayerPosX;
             sp10.vy = 0;

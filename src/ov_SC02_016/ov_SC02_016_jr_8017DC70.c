@@ -312,9 +312,9 @@ void func_8017F33C(void *a0)
 extern s32 func_800132BC(s32 a0, s32 a1);
 
 s32 func_8017F434(s32 a0) {
-    SV3_8012CC88 sp10;
-    SV3_8012CC88 sp18;
-    SV3_8012CC88 sp20;
+    SVECTOR sp10;
+    SVECTOR sp18;
+    SVECTOR sp20;
 
     sp10.vx = guess_g_PlayerPosX;
     sp10.vy = guess_g_PlayerPosY;
