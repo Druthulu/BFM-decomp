@@ -2,26 +2,24 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 int func_8014FD54(Unkstruct_80126B58 *param_1)
 {
-    short buf1[3];
-    short buf2[4];
-    int ret;
-    register int result __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B headers1) wall:greg-copy-pref
-    buf1[0] = 0;
-    buf1[1] = 0;
-    buf1[2] = 7;
-    func_80149290(param_1, buf1, buf1);
-    buf2[0] = 0;
-    buf2[1] = 0;
-    buf2[2] = (short)0xffe8;
-    func_80149290(param_1, buf2, buf2);
-    ret = func_80133784(1, buf1, (int)buf2);
-    if (ret != 0) {
-        result = 0;
-        if ((ret & 0x8000) != 0) {
-            result = *(u8 *)((char *)buf2 + 6) == 0x15;
+    SVECTOR from;
+    SVECTOR to;
+    s32 hit;
+
+    from.vx = 0;
+    from.vy = 0;
+    from.vz = 7;
+    func_80149290(param_1, &from, &from);
+    to.vx = 0;
+    to.vy = 0;
+    to.vz = -24;
+    func_80149290(param_1, &to, &to);
+    hit = func_80133784(1, &from, &to);
+    if (hit != 0) {
+        if ((hit & 0x8000) && (u8)to.pad == 0x15) {
+            return 1;
         }
-    } else {
-        result = 0;
+        return 0;
     }
-    return result;
+    return 0;
 }

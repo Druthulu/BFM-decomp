@@ -8,27 +8,7 @@
 
 /* func_80035270 — CD stream state machine (main, src/800_c.c, jtbl_800732A0 span C).
  *
- * Levers that made this byte-exact (all verified against asm/nonmatchings/800_c/func_80035270.s):
- *  - `+ zr` ($0 register variable, the src/800_c.c func_80036AF8 house idiom) forces the
- *    `addu $sN,$aN,$zero` copies that split `n`/`idx` and `drv`/`hi` into two pseudos.
- *  - HARD-REGISTER PINS, not declaration/statement order, fix gcc-2.7.2's global-alloc here:
- *    pinning ONLY `hi`->$s4 and `n`->$a0 rotates idx->$s2, h->$s3, drv->$a1 into place.
- *    (A full sweep of all 720 declaration orders and all 6 prologue statement orders moved
- *    nothing; the pins took the residual from 26 instructions to 6.)  `sync` reuses $a0 for
- *    its two disjoint live ranges in cases 2 and 9; case 5 keeps its own `sync5` ($v1).
- *  - The shared tails are written as explicit `goto Lret0/Lret1/Lflush/Lsetflag` with the
- *    labels placed where the .s puts the merged blocks.  gcc's cross_jump keeps the LAST
- *    duplicate; the target keeps the copy that sits with case 5's `f03 = 4; return 0`, so
- *    `default:` is co-located there (legal C89 — a case label may sit in a nested block).
- *  - `rec2 = ((s32)h << 6) + (s32)rec;` (fresh variable, h-first) puts the sum in the h64
- *    register -> `addu $v0,$v0,$v1`; the self-assignment `rec = rec + ...` used by cases 4
- *    and 6 reuses rec's register -> `addu $v1,$v1,$v0`.  Both forms are load-bearing.
- *  - `func_8003EDE8(0, vol + zr, vol + zr)` is what emits `addu $a1,$s0,$zero` /
- *    `addu $a2,$a1,$zero`; a plain `(0, vol, vol)` emits `move $a2,$s0` (cse canonicalises
- *    the second copy back to the pseudo's own hard reg).
- *  - `if (++D_800760F8 < 10)` gives lhu/addiu/sh/sll16/sra16/slti; a plain post-increment
- *    then a reload would emit `lh`.  `slti $v0,$v0,0x12D` is `<= 300`, not `< 300`.
- *  - Locals take sp offsets in DECLARATION order upward: result@0x10, param@0x18, loc@0x20.
+ * `break` leaves the switch for `return 0`; a command that got no answer goes to `timeout`, which gives up after 300 ticks.
  *
  * BANKING NOTE (§376): src/800_c.c:461 currently declares `extern void func_80035270(void);`
  * (address-taken at `req.f08 = (s32)func_80035270;`).  That conflicts with this definition;
@@ -39,315 +19,213 @@
 extern s32 D_80078F10;
 
 s32 func_80035270(Unkstruct_80034DFC *arg0) {
-    register s32 zr __asm__("$0");  // !FAKE: pin $0 — NEEDED DIFFERS (P36 rung B tus9) wall:greg-priority
     u8 result[8];
     u8 param[8];
     CdlLOC loc;
-    s32 flags;
-    register s32 n __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B tus9) wall:greg-priority
-    s32 idx;
-    s32 lo;
-    s16 h;
-    s32 drv;
-    register s32 hi __asm__("$20");  // !FAKE: pin $20 — NEEDED DIFFERS (P36 rung B tus9) wall:greg-priority
-    u8 *rec;
-    u8 *rec2;
-    u8 b;
-    s32 i;
-    s32 cnt;
-    s32 count;
-    s32 *p;
-    s32 *src;
-    s32 *dst;
-    s32 target;
-    s32 cmp;
-    u8 *q;
-    CdlLOC *lp;
-    register s32 sync __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B tus9) wall:greg-priority
-    s32 sync5;
-    s32 tmp;
-    s32 inc;
-    u8 ctr;
-    s32 st;
-    s32 t;
-    s32 val;
-    s32 vol;
+    Unkstruct_80036AF8 *bank, *entry, *volRec, *lenRec;
+    u8 flags;
+    u8 *cmd;
+    s32 *queue;
+    s32 i, n;
+    u32 now;
+    s16 block, idx, drv;
+    u8 vol;
 
-    flags = arg0->unk10;
-    lo = flags >> 4;
-    h = lo & 0x1F;
-    n = flags & 0xF;
-    idx = n + zr;
-    drv = (flags >> 9) & 0x1F;
-    hi = drv + zr;
-    if (lo & 1) {
-        if (D_8006A6A0[drv][0] != 0) {
-            idx = n + 4;
-        } else {
-            idx = n + 8;
-        }
+    block = (arg0->unk10 >> 4) & 0x1F;
+    idx = arg0->unk10 & 0xF;
+    drv = (arg0->unk10 >> 9) & 0x1F;
+    if (block & 1) {
+        if (D_8006A6A0[drv][0] != 0)
+            idx += 4;
+        else
+            idx += 8;
     }
-    h = h >> 1;
+    block >>= 1;
 
     if (arg0->unk7 != 0) {
         arg0->unk7 = 0;
-        arg0->unk3 = 0x11;
-        if (arg0->unkC == 0) {
-            goto Lret1;
-        }
-        p = &D_80078F10;
-        target = arg0->unk2C + 1;
-        if (target != p[0]) {
-            i = 1;
-            cmp = target + zr;
-            for (; i < 5; i++) {
-                if (p[i] == cmp) {
-                    break;
-                }
+        arg0->unk3 = 17;
+        if (arg0->unkC == 0) return 1;
+        queue = &D_80078F10;
+        if (arg0->unk2C + 1 != queue[0]) {
+            for (i = 1; i < 5; i++) {
+                if (queue[i] == arg0->unk2C + 1) break;
             }
-            if (i == 5) {
-                goto Lret1;
-            }
-            cnt = D_8006AEE8;
-            if (i < cnt) {
-                count = 0;
-                dst = &D_80078F10;
-                src = &D_80078F10 + i;
-                do {
-                    *dst = *src;
-                    src++;
-                    i++;
-                    count++;
-                    dst++;
-                } while (i < cnt);
-                D_8006AEE8 = count;
+            if (i == 5) return 1;
+            if (i < D_8006AEE8) {
+                for (n = 0; i < D_8006AEE8; i++, n++)
+                    (&D_80078F10)[n] = (&D_80078F10)[i];
+                D_8006AEE8 = n;
             }
         }
-        arg0->unk14 = 0xF;
+        arg0->unk14 = 15;
         D_800760F8 = 0;
         D_80076100 = func_80043420();
     }
 
     switch (arg0->unk3) {
-    case 0x11:
-        q = &D_800760FC;
-        *q = 1;
+    case 17:
+        cmd = &D_800760FC;
+        cmd[0] = 1;
         D_800760FD = idx;
-        if (func_80043830(0xD, q, result) == 0) {
+        if (func_80043830(13, cmd, result) == 0) {
             D_800760F8++;
-            goto Lcheck;
+            goto timeout;
         }
-        arg0->unk3 = 0x12;
+        arg0->unk3 = 18;
         func_8003EDE8(0, 0, 0);
         D_800760F8 = 0;
-        /* fall through */
-    case 0x12:
+        /* fallthrough */
+    case 18:
         param[0] = 200;
-        if (func_80043830(0xE, param, result) == 0) {
+        if (func_80043830(14, param, result) == 0) {
             D_800760F8++;
-            goto Lcheck;
+            goto timeout;
         }
-        if ((arg0->unk10 == 0x4486 || arg0->unk10 == 0x4364) &&
-            D_800A4698 == 0 && D_800A4688 == 0x2B) {
-            goto Lvol;
-        }
-        rec = D_8006A69C[hi].unk0;
-        rec2 = (u8 *)(((s32)h << 6) + (s32)rec);
-        b = ((Unkstruct_80036AF8 *)(rec2 + (idx << 2)))->flags;
-        if ((b & 0x20) == 0) {
-            goto Lzero;
-        }
-        if ((b & 0x40) == 0) {
-            goto Lone;
-        }
-    Lvol:
-        if (D_800A4EF6 >= 2) {
-            func_8003D650(0, 1, 1);
+        if ((arg0->unk10 == 0x4486 || arg0->unk10 == 0x4364) && D_800A4698 == 0 && D_800A4688 == 43) goto check;
+        bank = D_8006A69C[drv].unk0;
+        entry = (Unkstruct_80036AF8 *)((block << 6) + (s32)bank);
+        entry += idx;
+        flags = entry->flags;
+        if (flags & 0x20) {
+            if (flags & 0x40) {
+            check:
+                if (D_800A4EF6 >= 2)
+                    func_8003D650(0, 1, 1);
+                else
+                    func_8003D650(0, 1, 0);
+            } else {
+                func_8003D650(0, 1, 1);
+            }
         } else {
             func_8003D650(0, 1, 0);
         }
-        goto Lcont;
-    Lone:
-        func_8003D650(0, 1, 1);
-        goto Lcont;
-    Lzero:
-        func_8003D650(0, 1, 0);
-    Lcont:
         D_800760F8 = 0;
         if (D_80076100 & 0x80) {
             arg0->unk3 = 1;
-            goto Lcase1;
+            goto seek;
         }
         arg0->unk3 = 0;
-        /* fall through */
+        /* fallthrough */
     case 0:
-        if (arg0->unk14 != 0) {
-            arg0->unk14 = arg0->unk14 - 1;
-        }
-        if (++D_800760F8 < 10) {
-            goto Lret0;
-        }
+        if (arg0->unk14 != 0) arg0->unk14--;
+        if (++D_800760F8 < 10) break;
         arg0->unk3 = 1;
         D_800760F8 = 0;
-        /* fall through */
+        /* fallthrough */
     case 1:
-    Lcase1:
-        if (arg0->unk14 != 0) {
-            arg0->unk14 = arg0->unk14 - 1;
-        }
-        lp = &loc;
-        CdIntToPos(arg0->unkC, lp);
+    seek:
+        if (arg0->unk14 != 0) arg0->unk14--;
+        CdIntToPos(arg0->unkC, &loc);
         D_800760F8++;
-        if (func_80043830(2, (u8 *)lp, 0) == 0) {
-            goto Lcheck;
-        }
-        if (func_800435CC(0x15, lp, 0) == 0) {
-            goto Lcheck;
-        }
+        if (func_80043830(2, &loc, 0) == 0) goto timeout;
+        if (func_800435CC(21, &loc, 0) == 0) goto timeout;
         D_800760F8 = 0;
         arg0->unk3 = 2;
-        /* fall through */
+        /* fallthrough */
     case 2:
-        if (arg0->unk14 != 0) {
-            arg0->unk14 = arg0->unk14 - 1;
-        }
-        sync = func_8004355C(1, result);
-        if (sync == 0) {
+        if (arg0->unk14 != 0) arg0->unk14--;
+        i = func_8004355C(1, result);
+        if (i == 0) {
             D_800760F8++;
-            goto Lcheck;
+            goto timeout;
         }
-        if (sync == 5) {
-            if (func_800435CC(1, param, result) != 0) {
-                arg0->unk3 = 1;
-                goto Lret0;
-            }
-            if (result[0] & 0x10) {
-                goto Lsetflag;
+        if (i == 5) {
+            if (func_800435CC(1, param, result) == 0 && (result[0] & 0x10)) {
+                D_80076214 = 1;
+                return 1;
             }
             arg0->unk3 = 1;
-            goto Lret0;
+            break;
         }
         D_80076208 = arg0->unk14;
         arg0->unk3 = 3;
-        /* fall through */
+        /* fallthrough */
     case 3:
         if (arg0->unk14 != 0) {
-            arg0->unk14 = arg0->unk14 - 1;
-            goto Lret0;
+            arg0->unk14--;
+            break;
         }
         D_800760F8 = 0;
         arg0->unk3 = 4;
-        /* fall through */
+        /* fallthrough */
     case 4:
         CdIntToPos(arg0->unkC, &loc);
-        if (func_800435CC(0x1B, &loc, 0) == 0) {
+        if (func_800435CC(27, &loc, 0) == 0) {
             D_800760F8++;
-            goto Lcheck;
+            goto timeout;
         }
-        rec = D_8006A69C[hi].unk0;
-        rec = rec + ((s32)h << 6);
+        bank = D_8006A69C[drv].unk0;
+        bank += block * 16;
+        volRec = bank + idx;
         D_80076210 = 0;
         D_800760F8 = 0;
-        vol = (((Unkstruct_80036AF8 *)(rec + (idx << 2)))->vol * D_800A4EFA >> 7) & 0x7F;
-        func_8003EDE8(0, vol + zr, vol + zr);
+        vol = (volRec->vol * D_800A4EFA >> 7) & 0x7F;
+        func_8003EDE8(0, vol, vol);
         D_8006AEEC = vol;
         arg0->unk3 = 5;
-        /* fall through */
+        /* fallthrough */
     case 5:
-        sync5 = func_8004355C(1, result);
-        if (sync5 == 2) {
-            goto Lstate6;
-        }
-        if (sync5 == 5) {
-            if (result[0] & 0x10) {
-                goto Lflush;
-            }
+        switch (func_8004355C(1, result)) {
+        case 5:
+            if (result[0] & 0x10) goto cancel;
             func_800434BC();
             arg0->unk3 = 4;
-    default:
-    Lret0:
             return 0;
+        default:
+            D_800760F8++;
+            goto timeout;
+        case 2:
+            break;
         }
-        D_800760F8++;
-        goto Lcheck;
-    Lstate6:
         arg0->unk3 = 6;
-        /* fall through */
+        /* fallthrough */
     case 6:
         func_800435CC(1, 0, 0);
-        st = func_80043410();
-        D_8007620C = st;
-        if ((st & 0x20) == 0) {
-            goto Lret0;
-        }
-        rec = D_8006A69C[hi].unk0;
-        rec = rec + ((s32)h << 6);
-        t = D_800A4638;
-        arg0->unk18 = t;
-        val = ((Unkstruct_80036AF8 *)(rec + (idx << 2)))->val + t;
-        arg0->unk14 = val;
-        if ((u32)val < (u32)t) {
+        D_8007620C = func_80043410();
+        if (!(D_8007620C & 0x20)) break;
+        bank = D_8006A69C[drv].unk0;
+        bank += block * 16;
+        lenRec = bank + idx;
+        now = D_800A4638;
+        arg0->unk18 = now;
+        arg0->unk14 = lenRec->val + now;
+        if ((u32)arg0->unk14 < now)
             arg0->unk6 = 1;
-        } else {
+        else
             arg0->unk6 = 0;
-        }
         arg0->unk3 = 7;
-        /* fall through */
+        /* fallthrough */
     case 7:
-        ctr = D_80076210;
-        inc = ctr + 1;
-        tmp = ctr & 3;
-        D_80076210 = inc;
-        if (tmp == 0) {
+        if (!(D_80076210++ & 3)) {
             func_800435CC(1, 0, 0);
-            st = func_80043410();
-            D_8007620C = st;
-            if (st & 0x10) {
-                goto Lflush;
-            }
+            D_8007620C = func_80043410();
+            if (D_8007620C & 0x10) goto cancel;
         }
-        t = D_800A4638;
-        if ((u32)t < (u32)arg0->unk14) {
-            goto Lret0;
-        }
-        if (arg0->unk6 != 0) {
-            if ((u32)t >= (u32)arg0->unk18) {
-                goto Lret0;
-            }
-        }
+        now = D_800A4638;
+        if (now < (u32)arg0->unk14) break;
+        if (arg0->unk6 != 0 && now >= (u32)arg0->unk18) break;
         arg0->unk3 = 8;
-        /* fall through */
+        /* fallthrough */
     case 8:
         func_8003EDE8(0, 0, 0);
-        if (func_800435CC(9, 0, 0) == 0) {
-            goto Lret0;
-        }
+        if (func_800435CC(9, 0, 0) == 0) break;
         D_8007620C = 0;
         arg0->unk3 = 9;
-        /* fall through */
+        /* fallthrough */
     case 9:
-        sync = func_8004355C(1, result);
-        if (sync == 0) {
-            goto Lret0;
-        }
-        if (sync != 5) {
-            goto Lret1;
-        }
-        if ((result[0] & 0x10) == 0) {
-            goto Lret1;
-        }
-        goto Lsetflag;
+        i = func_8004355C(1, result);
+        if (i == 0) break;
+        if (i == 5 && (result[0] & 0x10)) D_80076214 = 1;
+        return 1;
     }
+    return 0;
 
-Lcheck:
-    if (D_800760F8 <= 300) {
-        goto Lret0;
-    }
-Lflush:
+timeout:
+    if (D_800760F8 <= 300) return 0;
+cancel:
     func_800434BC();
-Lsetflag:
     D_80076214 = 1;
-Lret1:
     return 1;
 }
 

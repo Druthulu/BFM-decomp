@@ -1682,69 +1682,58 @@ void func_80015498(void)
 
 extern u8 *D_800A5E60;
 
-void func_80015608(s32 arg0, s32 arg1)
-{
-  int new_var2;
-  u8 *icon;
-  int new_var;
-  s32 x0;
-  s32 flags;
-register s32 blockSize __asm__("$22");  // !FAKE: pin $22 — NEEDED DIFFERS (P36 rung B tus9) wall:loop-const-hoist
-u32 code;
-s32 htmp;
-  u8 *cur;
-  u32 rgbc;
-  s32 y0;
-  u32 y0hi;
-  u16 *tex;
-  u32 *otp;
-register u32 tagconst __asm__("$20");  // !FAKE: pin $20 — NEEDED DIFFERS (P36 rung B tus9) wall:loop-const-hoist
-register u32 mask __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B tus9) wall:loop-const-hoist
-  otp = (u32 *) arg1;
-  icon = *((u8 **) (((u8 *) arg0) + 8));
-  htmp = *((u16 *) (((u8 *) arg0) + 2));
-  x0 = htmp - (guess_g_ScreenWidth >> 1);
-  flags = *(((u8 *) arg0) + 0xC);
-  htmp = *((u16 *) (((u8 *) arg0) + 4));
-  y0 = htmp - (guess_g_ScreenHeight >> 1);
-  new_var = 0x03000000;
-  blockSize = (flags & 0x80) ? (0x10) : (8);
-  code = blockSize & 0xFF;
-  if (code == 8)
-  {
-    code = 0x74000000;
-  }
-  else
-  {
-    code = 0x7C000000;
-  }
-  cur = D_800A5E60;
-  tagconst = new_var;
-  if ((*icon) != 0)
-  {
-    rgbc = code | 0x808080;
-    y0hi = y0 << 16;
-    do
-    {
-      *((u32 *) (cur + 4)) = rgbc;
-      *((u32 *) (cur + 8)) = ((u16) x0) | y0hi;
-      {
-        s32 xt = blockSize + x0;
-        x0 = xt;
-      }
-      tex = func_80015908(*icon, flags);
-      icon++;
-      mask = 0x00FFFFFF;
-      new_var2 = 0x40560000;
-      new_var = 0x10;
-      *((u32 *) (cur + 0xC)) = (*tex) | new_var2;
-      *((u32 *) cur) = ((*otp) & mask) | tagconst;
-      *otp = ((u32) cur) & mask;
-      cur += new_var;
+void func_80015608(s32 arg0, s32 arg1) {
+    Obj_80015760 *obj = (Obj_80015760 *)arg0;
+    u32 *ot = (u32 *)arg1;
+    u8 *str;
+    u32 *pkt;
+    s32 flags;
+    s32 x0;
+    s16 y0;
+    u8 width;
+    u32 code;
+    u32 len;
+    u32 color;
+    u32 clut = 0x40560000;
+
+    str = (u8 *)obj->value;
+    x0 = obj->x.u - (guess_g_ScreenWidth >> 1);
+    flags = obj->flags.u;
+    y0 = obj->y.u - (guess_g_ScreenHeight >> 1);
+    width = (flags & 0x80) ? 16 : 8;
+    if (width == 8) {
+        code = 0x74000000;
+        len = 0x03000000;
+    } else {
+        code = 0x7C000000;
+        len = 0x03000000;
     }
-    while ((*icon) != 0);
-  }
-  D_800A5E60 = cur;
+    pkt = (u32 *)D_800A5E60;
+    if (*str != 0) {
+        color = code | 0x808080;
+        do {
+            u16 *uv;
+            s32 ch;
+            u32 mask;
+            u32 tag;
+
+            pkt[1] = color;
+            pkt[2] = (u16)x0 | (y0 << 16);
+            x0 += width;
+            ch = *str;
+            uv = (u16 *)func_80015908(ch, flags);
+            str++;
+            mask = 0xFFFFFF;
+            pkt[3] = *uv | clut;
+            tag = *ot & mask;
+            tag |= len;
+            pkt[0] = tag;
+            mask &= (u32)pkt;
+            *ot = mask;
+            pkt += 4;
+        } while (*str != 0);
+    }
+    D_800A5E60 = (u8 *)pkt;
 }
 
 extern u8 *D_800A5E60;
@@ -7947,30 +7936,8 @@ void func_8001D8C4(Unkstruct_800B5BD8 *a0, u8 * a1_p, u8 * a2_p) {
 
 /* func_8001DA34 (main, 408 ins) -- POLY_FT4 sprite-list emitter.
  *
- * LEVERS (all byte-witnessed; match_one MATCH 408/408):
- *  - §193-F loop.c move_movables: the 0xFF000000 / 0x00FFFFFF OT masks are
- *    life-9/life-6 movables in a 203-insn loop, so 29*1*9 >= 203 hoisted the
- *    first one into a callee-saved reg, spilling `ot` and growing the frame
- *    0xB8 -> 0xC8.  HARD-REGISTER PINS ($a1/$a2) take them out of the movable
- *    list entirely (loop.c never considers hard regs) -- cheaper than trying to
- *    push insn_count past 261.
- *  - ONE record pointer (RecDA34 *rec), not rec + rec+3: two source pointers made
- *    loop.c synthesise a THIRD biv at rec+2 and rebase 3 of the 4 field reads
- *    onto it.  The target's $s2 = rec+3 is a giv gcc builds by itself.
- *  - fold DOES associate BIT_IOR: `tp7 | 0x20 | Y1 | ...` folds to
- *    `(tp7|Y1)|0x20`.  The abr=1 arm needs the constant nested in its own
- *    statement (`tb`) to reproduce `ori v0,Y1,0x20; or v0,s6,v0`.
- *  - §205 chained assignment `ua = ub = E;` is what keeps the `move $a0,$v1`
- *    alive: a plain `ua = E; ub = ua + w - 1;` lets cse copy-propagate ua away.
- *  - §199-F / §164-36b target-head fence: without the empty asm at the head of
- *    the else arm, dbr STEALS `move $a0,$v1` into the beqz delay slot and jump2
- *    then deletes the arm's `j` -- one instruction short, diamond collapsed.
- *  - §194-A / §3-B scheduling fences + the $a0 pin on pxv: a pinned hard-reg SET
- *    is placed FIRST in its block, so the fences pick which block it heads and
- *    thereby the loop-head load order (id, dx, px, py, dy) and the $a0/$a1 pair.
- *    (3.45 T45: the pin and the fence between dx and px are gone, same bytes.)
- *  - Frame 0xB8 needs 0x7C of locals in declaration order: mtx[3] (0x10, only
- *    mtx[1] used), cin[2] (0x70), cout[2] (0x78), nrm (0x80), flag (0x88).
+ * The two OT links are setaddr(prim, ot[otz]) and setaddr(&ot[otz], prim): with addPrim() the 0xFFFFFF mask lives long
+ * enough for loop.c to hoist it into a saved register. lo and hi serve both the u and the v pair.
  */
 
   /* 0x20 */
@@ -7991,165 +7958,133 @@ s32 func_8001E668(Unkstruct_800B5BD8 *a0, RecDA34 *a1, SVECTOR *a2, s32 *a3);
 
 void func_8001DA34(Unkstruct_800B5BD8 *param_1)
 {
-    MtxDA34 mtx[3];
-    CVecDA34 cin[2];
-    CVecDA34 cout[2];
-    SVecDA34 nrm;
+    MATRIX unused1; /* never read or written, like unused2: only the frame shows them */
+    MATRIX m;
+    MATRIX unused2;
+    CVECTOR col;
+    CVECTOR lit;
+    SVECTOR normal;
     s32 flag;
-
     RecDA34 *rec;
     POLY_FT4 *prim;
-    MtxDA34 *src;
-    s16 *pa;
-    s16 *pb;
     u32 *ot;
     u32 attr;
-    s32 mode, sh, tp7;
-    u16 id;
-    u32 x, y;
-    u32 pxv;
-    u16 sx, sy;
-    s32 tpage;
-    s32 tb;
-    s32 tc;
-    s32 dxv;
-    s32 ua, ub;
-    u32 *ott;
-    u32 cc;
-    s32 ct;
-    s32 idx;
-    u16 pp;
-    register u32 m24 __asm__("$5");  // !FAKE: pin $5 — NEEDED DIFFERS (P37 S+A t5_main_S1) wall:loop-const-hoist
-    register u32 mFF __asm__("$6");  // !FAKE: pin $6 — NEEDED DIFFERS (P37 S+A t5_main_S1) wall:loop-const-hoist
+    s32 mode, shift, otz, clut, vy;
+    u16 lo, hi;
+    u16 id, x, y, tpage, fog;
 
     rec = param_1->head.unk20.rec;
     attr = param_1->head.unk4.u;
-    nrm.vx = nrm.vy = 0;
-    nrm.vz = -0x1000;
+    normal.vx = normal.vy = 0;
+    normal.vz = -0x1000;
     mode = (attr >> 24) & 3;
-    sh = 2 - mode;
-    ot = (u32 *)(D_800A6610 + ((u32)guess_g_DoubleBufferIndex << 14));
+    shift = 2 - mode;
+    ot = (u32 *)(D_800A6610 + (guess_g_DoubleBufferIndex << 14));
 
     if (!(attr & 0x1040)) {
-        src = param_1->unk34.mat;
-        if (src != 0) {
-            mtx[1] = *src;
-            pa = &mtx[1].m[0][0];
+        if (param_1->unk34.mat != 0) {
+            m = *param_1->unk34.mat;
             gte_SetRotMatrix(&D_800A63F0);
-            gte_ldclmv(pa);     gte_rtir(); gte_stclmv(pa);
-            gte_ldclmv(pa + 1); gte_rtir(); gte_stclmv(pa + 1);
-            gte_ldclmv(pa + 2); gte_rtir(); gte_stclmv(pa + 2);
-            func_8004917C(pa);
+            gte_ldclmv(&m.m[0][0]); gte_rtir(); gte_stclmv(&m.m[0][0]);
+            gte_ldclmv(&m.m[0][1]); gte_rtir(); gte_stclmv(&m.m[0][1]);
+            gte_ldclmv(&m.m[0][2]); gte_rtir(); gte_stclmv(&m.m[0][2]);
+            func_8004917C(&m);
         } else {
-            pb = &mtx[1].m[0][0];
-            func_8004978C((s16 *)((u8 *)param_1 + 0x10), pb);
+            func_8004978C(&param_1->head.unk10.m.vx, &m);
             gte_SetRotMatrix(&D_800A63F0);
-            gte_ldclmv(pb);     gte_rtir(); gte_stclmv(pb);
-            gte_ldclmv(pb + 1); gte_rtir(); gte_stclmv(pb + 1);
-            gte_ldclmv(pb + 2); gte_rtir(); gte_stclmv(pb + 2);
-            func_8004917C(pb);
+            gte_ldclmv(&m.m[0][0]); gte_rtir(); gte_stclmv(&m.m[0][0]);
+            gte_ldclmv(&m.m[0][1]); gte_rtir(); gte_stclmv(&m.m[0][1]);
+            gte_ldclmv(&m.m[0][2]); gte_rtir(); gte_stclmv(&m.m[0][2]);
+            func_8004917C(&m);
         }
     }
 
-    if (param_1->unk34.s != 0)
+    if (param_1->unk34.mat != 0)
         func_8001E094(param_1);
     else
         func_8001E378(param_1);
 
-    tp7 = mode << 7;
     do {
         prim = (POLY_FT4 *)D_800A5E60;
-        id = rec->unk0.v0.unk0.v0.id;
-        dxv = rec->unk4.v0.dx.s;
-        pxv = param_1->head.unk28.w.unk28.u;
-        x = pxv + (dxv >> sh);
-        sx = x;
-        y = param_1->head.unk28.w.unk2A.u + rec->unk4.v0.dy;
-        sy = y;
         D_800A5E60 = (u8 *)(prim + 1);
+        id = rec->unk0.v0.unk0.v0.id;
+        x = param_1->head.unk28.w.unk28.u + (rec->unk4.v0.dx.s >> shift);
+        y = param_1->head.unk28.w.unk2A.u + rec->unk4.v0.dy;
         setlen(prim, 9);
         prim->code = 0x2C;
         if (attr & 0x40000000) {
             prim->code = 0x2E;
-            tpage = tp7 | (((attr >> 28) & 3) << 5) | ((y & 0x100) >> 4) |
-                    ((x & 0x3C0) >> 6) | ((y & 0x200) << 2);
+            tpage = (mode << 7) | (((attr >> 28) & 3) << 5) | ((y & 0x100) >> 4) | ((x & 0x3C0) >> 6) | ((y & 0x200) << 2);
         } else {
-            tb = ((y & 0x100) >> 4) | 0x20;
-            tpage = tp7 | tb | ((x & 0x3C0) >> 6) | ((y & 0x200) << 2);
+            tpage = (mode << 7) | (((y & 0x100) >> 4) | 0x20) | ((x & 0x3C0) >> 6) | ((y & 0x200) << 2);
         }
         prim->tpage = tpage;
         prim->code |= (attr & 0x40) >> 6;
-        __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P37 S+A t5_main_S1) wall:dbr-delay-fill
-        ua = ub = (sx - ((tpage & 0xF) << 6)) << sh;
-        ub += rec->unk0.v0.unk0.v0.w;
-        ub -= 1;
-        if ((u16)ub >= 0x100) ub = 0xFF;
+
+        lo = (x - ((tpage & 0xF) << 6)) << shift;
+        hi = lo + rec->unk0.v0.unk0.v0.w - 1;
+        if (hi > 0xFF) hi = 0xFF;
         if (id & 0x100) {
-            prim->u1 = prim->u3 = ua;
-            prim->u0 = prim->u2 = ub;
+            prim->u1 = prim->u3 = lo;
+            prim->u0 = prim->u2 = hi;
         } else {
-            prim->u0 = prim->u2 = ua;
-            prim->u1 = prim->u3 = ub;
+            prim->u0 = prim->u2 = lo;
+            prim->u1 = prim->u3 = hi;
         }
 
-        tc = tpage & 0x10;
-        ub = sy;
-        if (tc) {
-            ua = ub - 0x100;
-        } else {
-            __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P37 S+A t5_main_S1) wall:dbr-delay-fill
-            ua = ub;
-        }
-        ub = ua + rec->unk0.v0.unk0.v0.h - 1;
-        if ((u16)ub >= 0x100) ub = 0xFF;
+        vy = y;
+        if (tpage & 0x10)
+            lo = vy - 0x100;
+        else
+            lo = vy;
+        hi = lo + rec->unk0.v0.unk0.v0.h - 1;
+        if (hi > 0xFF) hi = 0xFF;
         if (id & 0x200) {
-            prim->v2 = prim->v3 = ua;
-            prim->v0 = prim->v1 = ub;
+            prim->v2 = prim->v3 = lo;
+            prim->v0 = prim->v1 = hi;
         } else {
-            prim->v0 = prim->v1 = ua;
-            prim->v2 = prim->v3 = ub;
+            prim->v0 = prim->v1 = lo;
+            prim->v2 = prim->v3 = hi;
         }
 
-        cc = param_1->head.unk24.b.unk27.u;
-        ct = (cc + 0x100) << 6;
-        prim->clut = (cc < 0xE0) ? (ct | 0x16) : (ct | 0x10);
+        clut = (param_1->head.unk24.b.unk27.u + 0x100) << 6;
+        if (param_1->head.unk24.b.unk27.u < 0xE0)
+            prim->clut = clut | 0x16;
+        else
+            prim->clut = clut | 0x10;
 
         if (attr & 0x1040) {
             prim->r0 = param_1->head.unk24.b.unk24.u;
             prim->g0 = param_1->head.unk24.b.unk25.u;
             prim->b0 = param_1->head.unk24.b.unk26;
         } else {
-            cin[0].r = param_1->head.unk24.b.unk24.u;
-            cin[0].g = param_1->head.unk24.b.unk25.u;
-            cin[0].b = param_1->head.unk24.b.unk26;
-            gte_ldv0(&nrm);
-            gte_ldrgb(&cin[0]);
+            col.r = param_1->head.unk24.b.unk24.u;
+            col.g = param_1->head.unk24.b.unk25.u;
+            col.b = param_1->head.unk24.b.unk26;
+            gte_ldv0(&normal);
+            gte_ldrgb(&col);
             gte_nccs();
-            gte_strgb(&cout[0]);
-            prim->r0 = cout[0].r;
-            prim->g0 = cout[0].g;
-            prim->b0 = cout[0].b;
+            gte_strgb(&lit);
+            prim->r0 = lit.r;
+            prim->g0 = lit.g;
+            prim->b0 = lit.b;
         }
 
-        idx = func_8001E668(param_1, (s32)rec, prim, &flag);
-        if ((flag & ~0x1000) == 0) {
-            idx = idx + 1;
-            pp = param_1->head.unk2C.u;
-            if (pp & 0xC000) {
-                if ((pp & 0xC000) == 0xC000) {
-                    idx -= pp & 0xFFF;
-                    if (idx < 0) idx = 0;
+        otz = func_8001E668(param_1, rec, (SVECTOR *)prim, &flag);
+        if (!(flag & ~0x1000)) {
+            otz++;
+            fog = param_1->head.unk2C.u;
+            if (fog & 0xC000) {
+                if ((fog & 0xC000) == 0xC000) {
+                    otz -= fog & 0xFFF;
+                    if (otz < 0) otz = 0;
                 } else {
-                    idx += pp & 0xFFF;
+                    otz += fog & 0xFFF;
                 }
             }
-            if ((u32)idx >= 0x1000) return;
-            m24 = 0xFFFFFF;
-            ott = (u32 *)(idx * 4 + (s32)ot);
-            __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P37 S+A t5_main_S1) wall:dbr-delay-fill
-            mFF = 0xFF000000;
-            prim->tag = (prim->tag & mFF) | (*ott & m24);
-            *ott = (*ott & mFF) | ((u32)prim & m24);
+            if ((u32)otz >= 0x1000) return;
+            setaddr(prim, ot[otz]);
+            setaddr(&ot[otz], prim);
         }
         rec++;
     } while ((id & 0xFF) != 0xFF);

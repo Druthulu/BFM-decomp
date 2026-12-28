@@ -285,7 +285,7 @@ void func_8017E724(s32 a0) {
     s32 t;
     s32 r;
 
-    func_8017F0D0(sp10, a0, a0 + 0x102);
+    ((void (*)(s32 *, s32, s32))func_8017F0D0)(sp10, a0, a0 + 0x102);
     t = sp10[0];
     ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.w.unk10.s = t;
     r = guess_GetAngleStepToward(((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.w.unk12.s, t >> 16,
@@ -416,7 +416,7 @@ s32 func_8017EC7C(s32 a0) {
     sp10[1] = -0x30;
     sp10[0] = t;
     sp10[2] = t >> 16;
-    func_8017F0D0(sp18, a0, (s32)sp10);
+    ((void (*)(s32 *, s32, s32))func_8017F0D0)(sp18, a0, (s32)sp10);
 
     u = sp18[0];
     ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.w.unk10.s = u;
@@ -463,7 +463,7 @@ void func_8017ED88(s32 a0) {
         }
         break;
     case 2:
-        func_8017F0D0(sp10, a0, (s32)D_80199FA4);
+        ((void (*)(s32 *, s32, s32))func_8017F0D0)(sp10, a0, (s32)D_80199FA4);
         u = sp10[0];
         ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.w.unk10.s = u;
         ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.w.unk12.s = u >> 16;
@@ -541,54 +541,25 @@ void func_8017EFE0(void *arg0) {
 
 
 
-/* func_8017F0D0 — MATCH (43 ins). Family of 10 / 430 templatable ins.
- * Keys:
- * (1) `la $v1,D_80126CBA` + `lh 0($v1)` + `addiu $a0,$v1,-6` is ONE POINTER LOCAL
- *     (`s16 *q = &D_80126CBA;` then `q - 3`), NOT two externs. A plain `D_80126CBA`
- *     read folds %lo into the load (`lui %hi / lh %lo(sym)($r)`) and `&D_80126CB4`
- *     would emit its own second lui — 2 extra ins. The full-address materialisation
- *     is the tell that the C bound the address to a variable.
- * (2) `s32 sp10[4]; s32 sp20;` in THAT declaration order => sp+0x10 / sp+0x20; the
- *     3 halfword fields are written `*(s16 *)((s32)sp10 + 0x2/0x6/0xA)` — same form
- *     as the matched siblings (src/ov_SC03_099/ov_SC03_099_jr_8017BEBC.c:4779).
- * (3) The TU declares `extern s32 *func_8017F0D0(s32 *, s32, s32);` at file scope
- *     3x (:5197 :5285 :5319), so an `s32 *` return is a HARD cc1 `conflicting types`
- *     error. The trailing `addu $v0,$s0,$zero` therefore comes from a $2-pinned temp.
- * (4) The pin is load-bearing twice: pinning the POST-CALL temp to $v0 is what stops
- *     sched2 hoisting the return copy into the load-delay slot (unpinned => `lw $v1 /
- *     move $v0,$s0 / sw $v1,0($v0)`, 42 ins, LENGTH-DRIFT -1). Tried and rejected:
- *     `s32 sp20[2]`, `a0[0] =`, a named s32 temp, a cast-return — all identical DIFF.
- * (5) `rv = (s32)a0;` alone is DELETED by flow ($2 is dead at the end of a void fn).
- *     The empty volatile asm keeps it live and emits zero bytes (#APP/#NO_APP only).
- * Verified: spliced into the real TU, cc1 emits the identical instruction stream and
- * exactly the same 10 diagnostics as the unmodified TU (zero new). */
+/* func_8017F0D0
+ * `la $v1,D_80126CBA` + `lh 0($v1)` + `addiu $a0,$v1,-6` is ONE POINTER LOCAL (`flag`, then `flag - 3`), NOT two externs.
+ * Returns Rot1CDC through the hidden pointer in $a0, handed back in $v0, like func_8012B77C. */
+Rot1CDC func_8017F0D0(Unkstruct_801202A0 *obj, SVECTOR *ofs) {
+    HiLo32 target[3];
+    s16 *flag = &D_80126CBA;
+    SVECTOR *pos;
 
-s32 *func_8017F0D0(s32 *a0, s32 a1, s32 a2) {
-
-    s32 sp10[4];
-    s32 sp20;
-    s16 *q;
-    u16 *p;
-    s16 t;
-    register s32 rv __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:flow-unused-result
-
-    q = &D_80126CBA;
-    if (*q == 0) {
-        p = (u16 *)(q - 3);
-        CAST_WIDTH(s32, a1, 0xE0) = 0;
+    if (*flag == 0) {
+        pos = (SVECTOR *)(flag - 3);
+        obj->blkDC.f.extC.kSC02_035_80183258.unkE0 = 0;
     } else {
-        p = (u16 *)(a1 + 0x88);
-        CAST_WIDTH(s32, a1, 0xE0) = 1;
+        pos = &obj->unk88.sv;
+        obj->blkDC.f.extC.kSC02_035_80183258.unkE0 = 1;
     }
-    *(s16 *)((s32)sp10 + 0x2) = p[0] + *(u16 *)a2;
-    t = p[1] + *(u16 *)(a2 + 2);
-    *(s16 *)((s32)sp10 + 0x6) = t;
-    ((Unkstruct_80126B58 *)a1)->unk100.u = t;
-    *(s16 *)((s32)sp10 + 0xA) = p[2] + *(u16 *)(a2 + 4);
-    func_8012B77C((s32)&sp20, a1 + 4, (s32)sp10);
-    rv = sp20;
-    *a0 = rv;
-    return a0;
+    target[0].i.hi.u = pos->vx + ofs->vx;
+    obj->extD.kSC02_035_80183258.unk100 = target[1].i.hi.u = pos->vy + ofs->vy;
+    target[2].i.hi.u = pos->vz + ofs->vz;
+    return ((Rot1CDC (*)(HiLo32 *, HiLo32 *))func_8012B77C)((HiLo32 *)&obj->unk4, target);
 }
 
 #define SHARED_FN func_8017F17C

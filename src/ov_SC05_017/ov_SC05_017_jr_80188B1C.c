@@ -158,101 +158,58 @@ s32 func_80188B1C(s32 param_1, s32 param_2) {
 
 extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
 
-s32 *func_80188F14(s32 *ot, void *a1p, s16 idx, void *a3p, s32 tag) {
-
-    extern u8  guess_g_MenuPanelSizes[]; extern s8 aMenuPanelSizes_s[] __asm__("guess_g_MenuPanelSizes"); // Names ledger: config/names.tsv guess_g_MenuPanelSizes
+SPRT *func_80188F14(SPRT *p, void *pos, s16 idx, Unkstruct_8018893C *box, s32 color) {
+    extern s8 guess_g_MenuPanelSizes[][2]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
-   /* 0x14 stride */
-    extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTables"); // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+    s32 rows = D_80115138[idx];
+    s16 row;
+    s16 i;
+    u16 panel;
 
-    u16 *pb;
-    u16 *p;
-    s32  c;
-    register s32 tv __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-priority
-    s16  t;
-    register u32 c0 __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-priority
-
-    c = D_80115138[idx];
-    *(u32 *)ot = 0x4000000;
-    tv = tag;
-    *((u8 *)ot + 0xC) = 0x30;
-    *((u8 *)ot + 0xD) = 0x48;
-    ot[1] = tv | 0x64000000;
-    *(s16 *)((u8 *)ot + 0xE) = 0x4056;
-
-    if (c < 10) {
-        t = ((s32 (*)(s32))guess_GetMenuPanelCursorIndex)(idx) * 2;
+    p->tag = 0x04000000;
+    *(u32 *)&p->r0 = color | 0x64000000;
+    p->u0 = 48;
+    p->v0 = 72;
+    p->clut = 0x4056;
+    if (rows < 10) {
+        row = guess_GetMenuPanelCursorIndex(idx) << 1;
     } else {
-        t = (guess_g_MenuPanelCursors[idx * 2] - guess_g_MenuPanelScrollTops[idx]) * 2;
+        row = (guess_g_MenuPanelCursors[idx * 2] - guess_g_MenuPanelScrollTops[idx]) << 1;
     }
+    p->x0 = ((u16 *)pos)[row] - 8;
+    p->y0 = ((u16 *)pos)[row + 1];
+    p->w = p->h = 8;
+    addPrim(&guess_g_FrontOrderingTables[*(volatile u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org[2], p);
+    p++;
 
-    p = (u16 *)(t * 2 + (s32)a1p);
-    *(s16 *)((u8 *)ot + 0x8) = p[0] - 8;
-    *(s16 *)((u8 *)ot + 0xA) = p[1];
-    *(s16 *)((u8 *)ot + 0x12) = 8;
-    *(s16 *)((u8 *)ot + 0x10) = 8;
-
-    pb = &guess_g_DoubleBufferIndex;
-    c0 = ot[0];
-    ot[0] = (c0 & 0xFF000000) | (LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) & 0xFFFFFF);
-    LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) =
-        (LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) & 0xFF000000) | (((u32)ot) & 0xFFFFFF);
-
-    ot += 5;
-
-    if (c >= 10) {
-        s32 m = guess_g_MenuPanel;
-        if ((m == idx) && ((guess_g_MenuFrameCounter & 8) != 0)) {
-            s16 j;
-            s32 k;
-            u8 *q;
-            u16 *pb2;
-            u32 m24;
-            u32 mhi;
-            s32 eight;
-
-            j = 0;
-            k = m;
-            eight = 8;
-            __asm__ volatile("" :: "r"(pb), "r"(pb), "r"(pb), "r"(pb), "r"(pb));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-priority
-            pb2 = &guess_g_DoubleBufferIndex;
-            m24 = 0xFFFFFF;
-            mhi = 0xFF000000;
-            q = (u8 *)ot + 0x14;
-            for (; j < 2; j++) {
-                if (j == 0) {
-                    if (guess_g_MenuPanelScrollTops[k] == 0) {
-                        continue;
-                    }
-                    q[-7] = 0x30;
-                    *(s16 *)(q - 10) = D_801B8D96 - 2;
-                } else {
-                    s32 k2 = k * 2;
-                    if (((aMenuPanelSizes_s)[k2] - ((s8 *)guess_g_MenuPanelScrollTops)[k]) < 7) {
-                        continue;
-                    }
-                    q[-7] = 0x38;
-                    *(s16 *)(q - 10) = D_801B8DAA + 1;
+    if (rows >= 10 && guess_g_MenuPanel == idx && (guess_g_MenuFrameCounter & 8)) {
+        panel = guess_g_MenuPanel;
+        for (i = 0; i < 2; i++) {
+            if (i == 0) {
+                if (guess_g_MenuPanelScrollTops[panel] == 0) {
+                    continue;
                 }
-                *((u32 *)ot) = 0x4000000;
-                q[-8] = 0x78;
-                *((u32 *)(q - 0x10)) = 0x64808080;
-                *(s16 *)(q - 6) = 0x4056;
-                *(s16 *)(q - 0xC) = ((s32 *)a3p)[2] + ((s32 *)a3p)[3] - 0xC;
-                *(s16 *)(q - 4) = eight;
-                *(s16 *)(q - 2) = eight;
-                *((u32 *)ot) = ((*(u32 *)ot) & mhi) | (LOWU(aFrontOrderingTables[*pb2].unk4.v0.org[2]) & m24);
-                {
-                    register u32 *op __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-priority
-                    op = ((u32 *)aFrontOrderingTables[*pb2].unk4.v0.org);
-                    op[2] = (op[2] & mhi) | (((u32)ot) & m24);
+                p->v0 = 48;
+                p->y0 = D_801B8D96 - 2;
+            } else {
+                if (guess_g_MenuPanelSizes[panel][0] - (s8)guess_g_MenuPanelScrollTops[panel] <= 6) {
+                    continue;
                 }
-                q += 0x14;
-                ot += 5;
+                p->v0 = 56;
+                p->y0 = D_801B8DAA + 1;
             }
+            p->tag = 0x04000000;
+            *(u32 *)&p->r0 = 0x64808080;
+            p->u0 = 120;
+            p->clut = 0x4056;
+            p->x0 = box->unk8 + box->unkC - 12;
+            p->w = 8;
+            p->h = 8;
+            addPrim(&guess_g_FrontOrderingTables[*(volatile u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org[2], p);
+            p++;
         }
     }
-    return ot;
+    return p;
 }
 
 

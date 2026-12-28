@@ -294,13 +294,11 @@ void func_8017DF70(s32 a0) {
  * ============================ THE SIX LEVERS THAT CLOSED IT =========================
  * Structure was right on the first compile (880/884 ins).  684 -> 0 came from six edits,
  * every one of which MOVED the count:
- *  1. $a0-PIN ON &guess_g_CameraWsMatrix (684 -> 427, and it re-seats EVERY register).  Plain
+ *  1. SetMatrix() IS A `static inline` HELPER (it re-seats EVERY register).  Plain
  *     `SetRotMatrix(&guess_g_CameraWsMatrix); SetTransMatrix(&guess_g_CameraWsMatrix);` lets CSE hoist the address
  *     into a pseudo that is live across the first call, so it takes a CALLEE-SAVED reg --
- *     $s0 -- and shoves the actor to $s1, mis-naming every register in the function.  The
- *     repo already had the byte-proven cure (ov_SC03_099_jr_8012ACE0.c:1036, guess_WorldToScreen,
- *     "@stuck: none -- MATCH"): wrap each call in an $a0-pinned scope so the constant is
- *     REMATERIALISED (lui/addiu) per call.  Cost/benefit is free: same instruction count.
+ *     $s0 -- and shoves the actor to $s1, mis-naming every register in the function.  Through the
+ *     helper's parameter the address is loaded again (lui/addiu) for each call (cookbook C0759).
  *  2. CHAINED ASSIGNMENT `*(s16*)(obj+6) = *(s16*)(obj+0x88) = L.pos[0];` (the +6 length
  *     delta).  Two separate statements make gcc RELOAD L.pos[i] after the first store
  *     (a store through a pointer kills memory CSE); the chain loads once, stores twice.
@@ -330,6 +328,12 @@ void func_8017DF70(s32 a0) {
    cast at the use site (the target's loads are `lh`, i.e. signed). */
 
 /* the repeated RTP + positional-sound block (cookbook §88a: LONGHAND, never factored) */
+
+static inline void SetMatrix(MATRIX *m)
+{
+    SetRotMatrix(m);
+    SetTransMatrix(m);
+}
 
 void func_8017E120(s32 a0) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
@@ -366,8 +370,7 @@ void func_8017E120(s32 a0) {
         L.v[0] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk48;
         L.v[1] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk4C;
         L.v[2] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk50;
-        { register void *r4 __asm__("$4"); r4 = &guess_g_CameraWsMatrix; SetRotMatrix(r4); }  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_mac1) wall:cse-const-addr
-        { void *r4; r4 = &guess_g_CameraWsMatrix; SetTransMatrix(r4); }
+        SetMatrix(&guess_g_CameraWsMatrix);
         RotTransPers(L.v, L.sxy, &L.z, &L.flag);
         if (L.flag >= 0 && (u32)((L.sxy[0] + 0x9F) & 0xFFFF) < 0x13F
                         && (u32)((L.sxy[1] + 0x77) & 0xFFFF) < 0xEF) {
@@ -391,8 +394,7 @@ void func_8017E120(s32 a0) {
             L.v[0] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk48;
             L.v[1] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk4C;
             L.v[2] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk50;
-            { register void *r4 __asm__("$4"); r4 = &guess_g_CameraWsMatrix; SetRotMatrix(r4); }  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_mac1) wall:cse-const-addr
-            { void *r4; r4 = &guess_g_CameraWsMatrix; SetTransMatrix(r4); }
+            SetMatrix(&guess_g_CameraWsMatrix);
             RotTransPers(L.v, L.sxy, &L.z, &L.flag);
             if (L.flag >= 0 && (u32)((L.sxy[0] + 0x9F) & 0xFFFF) < 0x13F
                             && (u32)((L.sxy[1] + 0x77) & 0xFFFF) < 0xEF) {
@@ -453,8 +455,7 @@ void func_8017E120(s32 a0) {
             L.v[0] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk48;
             L.v[1] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk4C;
             L.v[2] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk50;
-            { register void *r4 __asm__("$4"); r4 = &guess_g_CameraWsMatrix; SetRotMatrix(r4); }  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_mac1) wall:cse-const-addr
-            { void *r4; r4 = &guess_g_CameraWsMatrix; SetTransMatrix(r4); }
+            SetMatrix(&guess_g_CameraWsMatrix);
             RotTransPers(L.v, L.sxy, &L.z, &L.flag);
             if (L.flag >= 0 && (u32)((L.sxy[0] + 0x9F) & 0xFFFF) < 0x13F
                             && (u32)((L.sxy[1] + 0x77) & 0xFFFF) < 0xEF) {
@@ -489,8 +490,7 @@ void func_8017E120(s32 a0) {
             L.v[0] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk48;
             L.v[1] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk4C;
             L.v[2] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk50;
-            { register void *r4 __asm__("$4"); r4 = &guess_g_CameraWsMatrix; SetRotMatrix(r4); }  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_mac1) wall:cse-const-addr
-            { void *r4; r4 = &guess_g_CameraWsMatrix; SetTransMatrix(r4); }
+            SetMatrix(&guess_g_CameraWsMatrix);
             RotTransPers(L.v, L.sxy, &L.z, &L.flag);
             if (L.flag >= 0 && (u32)((L.sxy[0] + 0x9F) & 0xFFFF) < 0x13F
                             && (u32)((L.sxy[1] + 0x77) & 0xFFFF) < 0xEF) {
@@ -546,8 +546,7 @@ void func_8017E120(s32 a0) {
             L.v[0] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk48;
             L.v[1] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk4C;
             L.v[2] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk50;
-            { register void *r4 __asm__("$4"); r4 = &guess_g_CameraWsMatrix; SetRotMatrix(r4); }  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_mac1) wall:cse-const-addr
-            { void *r4; r4 = &guess_g_CameraWsMatrix; SetTransMatrix(r4); }
+            SetMatrix(&guess_g_CameraWsMatrix);
             RotTransPers(L.v, L.sxy, &L.z, &L.flag);
             if (L.flag >= 0 && (u32)((L.sxy[0] + 0x9F) & 0xFFFF) < 0x13F
                             && (u32)((L.sxy[1] + 0x77) & 0xFFFF) < 0xEF) {
@@ -597,8 +596,7 @@ void func_8017E120(s32 a0) {
             L.v[0] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk48;
             L.v[1] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk4C;
             L.v[2] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk50;
-            { register void *r4 __asm__("$4"); r4 = &guess_g_CameraWsMatrix; SetRotMatrix(r4); }  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_mac1) wall:cse-const-addr
-            { void *r4; r4 = &guess_g_CameraWsMatrix; SetTransMatrix(r4); }
+            SetMatrix(&guess_g_CameraWsMatrix);
             RotTransPers(L.v, L.sxy, &L.z, &L.flag);
             if (L.flag >= 0 && (u32)((L.sxy[0] + 0x9F) & 0xFFFF) < 0x13F
                             && (u32)((L.sxy[1] + 0x77) & 0xFFFF) < 0xEF) {
@@ -626,8 +624,7 @@ void func_8017E120(s32 a0) {
             L.v[0] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk48;
             L.v[1] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk4C;
             L.v[2] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk50;
-            { register void *r4 __asm__("$4"); r4 = &guess_g_CameraWsMatrix; SetRotMatrix(r4); }  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_mac1) wall:cse-const-addr
-            { void *r4; r4 = &guess_g_CameraWsMatrix; SetTransMatrix(r4); }
+            SetMatrix(&guess_g_CameraWsMatrix);
             RotTransPers(L.v, L.sxy, &L.z, &L.flag);
             if (L.flag >= 0 && (u32)((L.sxy[0] + 0x9F) & 0xFFFF) < 0x13F
                             && (u32)((L.sxy[1] + 0x77) & 0xFFFF) < 0xEF) {

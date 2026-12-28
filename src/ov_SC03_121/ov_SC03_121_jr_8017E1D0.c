@@ -1377,93 +1377,84 @@ void func_80180B1C(s32 a0) {
 /* ---- decls copied verbatim from the destination TU (wave law 2) ---------- */
 
 void func_80180E64(s32 a0) {
+    Unkstruct_801202A0 *actor = (Unkstruct_801202A0 *)a0;
+    Unkstruct_80078E78 *player = &guess_g_PlayerRecord;
+    Unkstruct_801202A0 *enemy;
+    s32 i;
+    s32 j;
+    s16 count;
+    s16 found;
 
-    u8 *p = &guess_g_PlayerRecord;
-    s16 c0;
-    register s32 f __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-priority
-    s32 i0;
-    s32 i1;
-    s32 i2;
-    s32 i3;
-    s32 r;
-    s32 d;
-
-    switch (*(u16 *)(a0 + 0x34)) {
+    switch (actor->unk34) {
     case 0:
         if ((rand() & 0x3F) == 0) {
-            r = rand() % 5;
-            if (*(u16 *)(D_801AECD8[r] + 2) == 1) {
-                *(s16 *)(D_801AECD8[r] + 0x10A) = 4;
+            i = rand() % 5;
+            enemy = (Unkstruct_801202A0 *)D_801AECD8[i];
+            if (enemy->unk2 == 1) {
+                enemy->unk10A.h = 4;
             }
         }
-        if (*(s32 *)(a0 + 0x1C) != 0) {
-            *(s32 *)(a0 + 0x1C) -= 1;
+        if (actor->unk1C != 0) {
+            actor->unk1C--;
         } else {
-            c0 = 0;
-            for (i0 = 0; i0 < 5; i0++) {
-                if (*(s16 *)(D_801AECD8[i0] + 0x10A) != 0 && *(u8 *)(D_801AECD8[i0] + 0xC1) != 3) {
-                    c0++;
+            count = 0;
+            for (j = 0; j < 5; j++) {
+                enemy = (Unkstruct_801202A0 *)D_801AECD8[j];
+                if (enemy->unk10A.h != 0 && enemy->unkC1 != 3) {
+                    count++;
                 }
             }
-            if (c0 < 3) {
-                r = rand() % 5;
-                if (*(u16 *)(D_801AECD8[r] + 2) == 1) {
-                    *(s16 *)(D_801AECD8[r] + 0x10A) = 1;
-                    d = 0x1A4 - *(s16 *)(p + 0x1A);
-                    *(s32 *)(a0 + 0x1C) = d;
-                    if (d < 1) {
-                        *(s32 *)(a0 + 0x1C) = 1;
+            if (count < 3) {
+                i = rand() % 5;
+            enemy = (Unkstruct_801202A0 *)D_801AECD8[i];
+                if (enemy->unk2 == 1) {
+                    enemy->unk10A.h = 1;
+                    actor->unk1C = 420 - player->unk18.v0.unk1A;
+                    if (actor->unk1C <= 0) {
+                        actor->unk1C = 1;
                     }
                 }
             }
         }
-        if (*(s16 *)(p + 0x1A) > 0x1A2) {
+        if (player->unk18.v0.unk1A >= 419) {
             func_800D0C48(1);
         }
-        if (*(s16 *)(p + 0x1A) > 0x1A3 && func_801726AC(&guess_g_PlayerActor) == 0) {
-            *(u16 *)(a0 + 0x34) += 1;
+        if (player->unk18.v0.unk1A >= 420 && func_801726AC(&guess_g_PlayerActor) == 0) {
+            actor->unk34++;
         }
         break;
-
     case 1:
-        f = 0;
-        /* §NNN: the zero-byte `"r"(i1)` keepalive adds the 5th reference to the
-           loop counter, which lifts its global_alloc priority above the
-           strength-reduced pointer giv's -- that is what puts the counter in
-           $a0 and the giv in $a1 (without it they swap).  Emits no bytes. */
-        for (i1 = 0; i1 < 5; i1++) {
-            __asm__ __volatile__("" :: "r"(i1));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-priority
-            if (*(u16 *)(D_801AECD8[i1] + 2) == 5) {
-                f = 1;
+        found = 0;
+        for (i = 0; i < 5; i++) {
+            if (((Unkstruct_801202A0 *)D_801AECD8[i])->unk2 == 5) {
+                found = 1;
             }
         }
-        if (D_801151FC == 0 && f != 1) {
-            func_80178B18(a0, &D_8019BBF8);
-            for (i2 = 0; i2 < 5; i2++) {
-                *(s16 *)(D_801AECD8[i2] + 0x10A) = 5;
-                *(s16 *)(D_801AECD8[i2] + 0x5C) = 0;
-                *(u8 *)(D_801AECD8[i2] + 0xC1) = 0;
+        if (D_801151FC == 0 && found != 1) {
+            func_80178B18(actor, (Cmd_80178D40 *)&D_8019BBF8);
+            for (i = 0; i < 5; i++) {
+                ((Unkstruct_801202A0 *)D_801AECD8[i])->unk10A.h = 5;
+                ((Unkstruct_801202A0 *)D_801AECD8[i])->unk5C.h.unk5C = 0;
+                ((Unkstruct_801202A0 *)D_801AECD8[i])->unkC1 = 0;
             }
-            *(u16 *)(a0 + 0x34) += 1;
+            CAST_WIDTH(u16, (u8 *)actor, 0x34)++;
             ((Unkstruct_801202A0 *)D_801AECF0)->unk2 = 6;
-            *(s16 *)(a0 + 0x100) = 1;
-            ((void (*)(s32))func_8001AAA0)(0x42);
+            actor->extD.kSC03_121_8017F4C8.unk100 = 1;
+            func_8001AAA0(66);
         }
         break;
-
     case 2:
         D_801151FC = 0;
-        if (func_80178970(a0) != 0) {
-            func_80178D18((void *)a0);
-            *(u16 *)(a0 + 0x34) = 0;
-            *(u16 *)(a0 + 2) += 1;
+        if (func_80178970(actor) != 0) {
+            func_80178D18(actor);
+            actor->unk34 = 0;
+            actor->unk2++;
         }
         break;
     }
-
     if (D_801151FC != 0) {
-        for (i3 = 0; i3 < 5; i3++) {
-            *(s16 *)(D_801AECD8[i3] + 0x10A) = 3;
+        for (i = 0; i < 5; i++) {
+            ((Unkstruct_801202A0 *)D_801AECD8[i])->unk10A.h = 3;
         }
     }
 }

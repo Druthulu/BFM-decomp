@@ -128,7 +128,7 @@ void func_801EE3C4(void) {
 
 void func_801EE3E4(void) {
 
-    switch (D_801ED838) {
+    switch (D_801ED838.unk00) {
     case 0:
         D_801ED90C->a.w = (s32)D_801EE878;
         break;
@@ -156,7 +156,7 @@ void func_801EE488(void) {
 void func_801EE4B8(void) {
 
     func_8018CDB0();
-    if (D_801ED838 == 0) {
+    if (D_801ED838.unk00 == 0) {
         D_801ED90C->a.w = (s32)D_801EE878;
     } else {
         D_801ED90C->a.w = (s32)D_801EE898;

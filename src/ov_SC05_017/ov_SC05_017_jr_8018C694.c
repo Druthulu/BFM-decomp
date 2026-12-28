@@ -321,52 +321,35 @@ void func_8018CD04(s32 param_1) {
     }
 }
 
-extern s16 D_8010EDEC;
+extern s16 D_8010EDEC[][6];
 
 void func_8018CDB0(void) {
-    s16 *p;
-    s32 *q;
-    s32 *r;
     s16 i;
+    u8 item;
+    s16 flags;
+    u8 kind;
+    u16 no;
 
-    p = &D_801ED838;
-    p[0] = 0;
-    i = 0;
-    q = (s32 *)(p + 4);
-    r = (s32 *)(p + 2);
-
-    for (; i < 0xC; i++) {
-        s32 slot = i + 0x2F;
-        s32 ret;
-        s32 t;
-        s32 rb;
-        s16 flags;
-        s32 m;
-
-        ret = guess_GetGameVarByte(slot) & 0xFF;
-        if (ret == 0) {
-            continue;
-        }
-        t = ret * 12;
-        flags = *(s16 *)((u8 *)&D_8010EDEC + t);
-        if (flags < 0) {
-            rb = *(u8 *)((u8 *)&D_8010EDF1 + t);
-            m = rb & 0xFF;
-            if (flags & 0x4000) {
-                q[0] = (&D_801E9B9C)[ret];
-                q[1] = (&D_801E9BB0)[ret];
-                guess_SetGameFlag(m, 1);
-                func_800D0FE0(slot);
-                ((s16 *)q)[-4] = 2;
-                return;
-            } else {
-                s32 sc;
-                sc = slot;
-                __asm__("" : "=r"(sc) : "0"(sc));  // !FAKE: launder — NEEDED DIFFERS (P36 rung B tus9) wall:sched1-argcopy-hoist
-                *(s32 *)r = (&D_801E9CE0)[(rb - 0x14) >> 1];
-                func_800D0F0C(sc, m);
-                ((s16 *)r)[-2] = 1;
-                return;
+    D_801ED838.unk00 = 0;
+    for (i = 0; i < 12; i++) {
+        item = guess_GetGameVarByte(i + 0x2F);
+        if (item != 0) {
+            flags = D_8010EDEC[item][0];
+            if (flags < 0) {
+                kind = (&D_8010EDF1)[item * 12];
+                no = kind;
+                if (flags & 0x4000) {
+                    D_801ED838.unk08 = (&D_801E9B9C)[item];
+                    D_801ED838.unk0C = (&D_801E9BB0)[item];
+                    guess_SetGameFlag(no, 1);
+                    func_800D0FE0(i + 0x2F);
+                    D_801ED838.unk00 = 2;
+                } else {
+                    D_801ED838.unk04 = (&D_801E9CE0)[(kind - 20) >> 1];
+                    func_800D0F0C(i + 0x2F, no);
+                    D_801ED838.unk00 = 1;
+                }
+                break;
             }
         }
     }

@@ -1096,54 +1096,17 @@ void func_8017F26C(s32 a0) {
     }
 }
 
-void func_8017F5D8(s32 arg0)
+void func_8017F5D8(Unkstruct_8011DB30 *obj)
 {
-    register s32 s1 __asm__("$17") = arg0;  // !FAKE: pin $17 — NEEDED DIFFERS (P36 rung B tus7) wall:sched1-hoist-sink
-    s32 s0;
-    s32 v0;
-    s32 v1;
-    s32 a0;
-    register s32 a1 __asm__("$5");  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B tus7) wall:sched1-hoist-sink
-    register s32 a2 __asm__("$6");  // !FAKE: pin $6 — NEEDED DIFFERS (P36 rung B tus7) wall:sched1-hoist-sink
+    RenderHead *model = obj->unk20.h;
 
-    /* Load velocity components */
-    v0 = ((Unkstruct_8011DB30 *)s1)->unk10.val.s;
-    v1 = ((Unkstruct_8011DB30 *)s1)->unk2C.val.s;
-    a1 = ((Unkstruct_8011DB30 *)s1)->unk30.val.s;
-    a2 = ((Unkstruct_8011DB30 *)s1)->unk34.val.s;
-
-    /* Load s0 pointer from offset 0x20 */
-    s0 = ((Unkstruct_8011DB30 *)s1)->unk20.val;
-
-    /* Add velocity to position at 0x10 */
-    v0 = v0 + v1;
-    ((Unkstruct_8011DB30 *)s1)->unk10.val.s = v0;
-
-    /* Load and add velocity to positions at 0x14 and 0x18 */
-    v0 = ((Unkstruct_8011DB30 *)s1)->unk14.val.s;
-    v1 = ((Unkstruct_8011DB30 *)s1)->unk18.val.s;
-    v0 = v0 + a1;
-    v1 = v1 + a2;
-    ((Unkstruct_8011DB30 *)s1)->unk14.val.s = v0;
-    ((Unkstruct_8011DB30 *)s1)->unk18.val.s = v1;
-
-    guess_AddVelocityToPos((S800D22E4 *)arg0);
-
-    /* Opaque copy s0 -> a0 */
-    a0 = s0 + 0;
-
-    /* Call guess_StepPairSequence and branch on result */
-    if (guess_StepPairSequence(a0, (s32 *)(s1 + 0x24)) != 0) {
-        ((void (*)(s32))func_801292C8)(s1);
-    } else {
-        v0 = ((Unkstruct_8011DB30 *)s1)->unk1C.s;
-        if (v0 != 0) {
-            v0--;
-            ((Unkstruct_8011DB30 *)s1)->unk1C.s = v0;
-            if (v0 == 0) {
-                ((void (*)(s32))func_801292C8)(s1);
-            }
-        }
+    obj->unk10.val.s += obj->unk2C.val.s;
+    obj->unk14.val.s += obj->unk30.val.s;
+    obj->unk18.val.s += obj->unk34.val.s;
+    guess_AddVelocityToPos((S800D22E4 *)obj);
+    if (guess_StepPairSequence(model, (PairSeqCur_80128D60 *)&obj->unk24) != 0 ||
+        (obj->unk1C.s != 0 && --obj->unk1C.s == 0)) {
+        func_801292C8(obj);
     }
 }
 
@@ -1388,68 +1351,12 @@ void func_8017FCBC(void) {
 
 
 
-/* func_80180054 (ov_SC03_030 / ov_SC03_030_jr_8017AE2C, 101 ins) — MATCH, closeness 0.
- *
- * Walks a list of 0x10-byte vertex PAIRS, RotTransPers3's each pair against the
+/* Walks a list of 0x10-byte vertex PAIRS, RotTransPers3's each pair against the
  * shared vertex D_80126CAC using the camera matrix at guess_g_CameraWsMatrix, and keeps the
- * SMALLEST |dy| between the middle projected point (sxy[0].vy) and either
- * neighbour (sxy[1].vy / sxy[2].vy) — returning 0 the moment the middle point is
+ * SMALLEST |dy| between the middle projected point (screen[0].vy) and either
+ * neighbour (screen[1].vy / screen[2].vy) — returning 0 the moment the middle point is
  * bracketed by the two neighbours, and 0xFFFF if the list is empty or nothing is
  * in range.  `dist` widens the accept band on both sides.
- *
- * DECLARATIONS (from the destination TU, per the card — do NOT "fix" them):
- *   ov_SC03_030_jr_8017AE2C.c:5292  extern u8 guess_g_CameraWsMatrix[];
- *   ov_SC03_030_jr_8017AE2C.c:5715  extern Blk8 D_80126CAC;
- *   ov_SC03_030.h  extern u16 func_80180054(SVec_80180054 *, s32);     <- u16: the
- *       exit is `andi $v0,$t0,0xFFFF` and all four callers read the result as u16.
- *       It takes `s32 dist` (not s16): `dist` is narrowed with (s16) INSIDE the loop, which is
- *       byte-identical — loop.c hoists the sll/sra into the preheader exactly where
- *       the target has it (0x801800B8/BC), which a `short` parameter would NOT do
- *       (it would sign-extend ahead of the entry guard).
- *   §378c: `Blk8` is ALREADY OWNED by the TU (src/shared/engine_types.h:497, reached
- *       through ../shared/engine_core.h).  The typedef below exists only so this file
- *       compiles standalone under match_one (which prepends nothing but common.h);
- *       DROP THAT ONE LINE when banking and keep `extern Blk8 D_80126CAC;` verbatim.
- *
- * THREE LOAD-BEARING LEVERS (all zero-byte; the naive body is 74 mismatches):
- *
- * 1. §349/§350 — the re-tie `__asm__("" : "=r"(p) : "0"(p));` after `p += 2`.
- *    Without it `p + 1` becomes a strength-reduced address giv: loop.c hoists it,
- *    the giv takes $a0 (§179-A: a loop-walked pointer PARAMETER hands its argument
- *    register to the giv), the parameter is pushed into a `move $t0,$a0` copy and a
- *    SECOND `addiu $t0,$t0,0x10` appears in the latch.  reg_n_sets == 2 makes loop.c
- *    decline both the hoist and the giv, so `addiu $v0,$a0,0x8` is rematerialised
- *    per iteration in the loop-top branch's delay slot, exactly as the target does.
- *
- * 2. The |a-b| blocks need FOUR properties at once, and each one has its own dial:
- *      (a) cse must NOT fold the else-arm's `a - b` back onto the branch's own
- *          difference — hence xa/xb are laundered copies (§353's value laundering);
- *          spell the ternary `>= 0 ? a-b : b-a` so `bltz` jumps to the NEGATIVE arm
- *          and the positive arm falls through into `j`+delay-slot.
- *      (b) the copies must not be COALESCED away — hence xa/xb are pinned to
- *          $a2/$a1 and a/b to $v0/$v1, so `addu $a2,$v0,$zero` cannot be a no-op.
- *      (c) reorg must be able to REACH `addu $a1,$v1,$zero` for the bltz delay slot.
- *          THE NEW LAW (not in the cookbook): reorg's `stop_search_p` returns 1 for
- *          ANY asm insn, so a laundering `__asm__` placed between the copy and the
- *          conditional branch is a HARD WALL for fill_simple_delay_slots — the
- *          backward scan stops at the asm and never sees the copy, and the eager
- *          pass then collapses the `j` away (-2 instructions per block).  Keeping
- *          the launder OUT of the branch's backward path is the whole fix.
- *      (d) so `xb = b;` is written INSIDE BOTH ARMS with the launder there: the two
- *          identical `addu $a1,$v1,$zero` are `redundant_insn`-equal, reorg lifts the
- *          one copy into the delay slot and deletes it from both arms.
- *    Every asm template is spelled with a different number of spaces — identical
- *    ASM_INPUT rtx are rtx_renumbered_equal_p and cross_jump would merge them (§352).
- *
- * 3. `Vtx sxy[7]` (7 * 8 = 0x38) is what gives the frame; only sxy[0..2] are used
- *    (the §333 frame-size idiom).
- *
- * Symbols re-read off this .s: guess_g_CameraWsMatrix (%hi/%lo at 0x8018005C/60), D_80126CAC
- * (%hi/%lo at 0x801800CC/D0), no jal.  match_one masks `j` (§195-D), so the three
- * internal jump destinations were checked by hand: +0x174 (.L801801C8, the `continue`
- * that skips the pointer bump), +0x120 (.L80180174) and +0x144 (.L80180198).
- *
- * match_one: MATCH, closeness 0, 101/101 instructions.
  */
 
 
@@ -1462,69 +1369,44 @@ extern Blk8 D_80126CAC;
 
 
 
-u16 func_80180054(SVec_80180054 *p, s32 dist)
-{
-    SVec_80180054 sxy[7];
-    u16 best;
-    u16 d1, d2;
-    s32 a;
-    register s32 b __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B tus7) wall:greg-copy-pref
-    s32 xa;
-    register s32 xb __asm__("$5");  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B tus7) wall:greg-copy-pref
+/* Distance between two screen rows. */
+static inline u16 AbsDiff(s16 a, s16 b) {
+    if (a - b >= 0) {
+        return a - b;
+    }
+    return b - a;
+}
 
-    best = 0xFFFF;
-    gte_SetRotMatrix(&guess_g_CameraWsMatrix);
-    gte_SetTransMatrix(&guess_g_CameraWsMatrix);
+u16 func_80180054(SVec_80180054 *p, s32 dist) {
+    SVECTOR screen[3];
+    u16 nearest;
+    u16 above;
+    u16 below;
 
-    while (p->pad == 0) {
-        if (best == 0) {
-            break;
-        }
+    nearest = 0xFFFF;
+    gte_SetRotTransMatrix(&guess_g_CameraWsMatrix);
+    while (p->pad == 0 && nearest != 0) {
         gte_ldv3(&D_80126CAC, p, p + 1);
         gte_rtpt();
-        gte_stsxy3(&sxy[0], &sxy[1], &sxy[2]);
-        if (sxy[1].vy - (s16)dist <= sxy[0].vy && sxy[0].vy <= sxy[2].vy + (s16)dist) {
-            if (sxy[1].vy < sxy[0].vy && sxy[0].vy < sxy[2].vy) {
-                best = 0;
+        gte_stsxy3(&screen[0], &screen[1], &screen[2]);
+        if (screen[0].vy >= screen[1].vy - (s16)dist && screen[0].vy <= screen[2].vy + (s16)dist) {
+            if (screen[1].vy < screen[0].vy && screen[0].vy < screen[2].vy) {
+                nearest = 0;
                 continue;
             }
-            a = sxy[1].vy;
-            b = sxy[0].vy;
-            xa = a;
-            __asm__("" : "=r"(xa) : "0"(xa));  // !FAKE: launder — NEEDED DIFFERS (P36 rung B tus7) wall:cse-copy-merge
-            if (a - b >= 0) {
-                xb = b;
-                __asm__(" " : "=r"(xb) : "0"(xb));  // !FAKE: launder — NEEDED DIFFERS (P36 rung B tus7) wall:cse-copy-merge
-                d1 = xa - xb;
-            } else {
-                xb = b;
-                __asm__("  " : "=r"(xb) : "0"(xb));  // !FAKE: launder — NEEDED DIFFERS (P36 rung B tus7) wall:cse-copy-merge
-                d1 = xb - xa;
+            above = AbsDiff(screen[1].vy, screen[0].vy);
+            below = AbsDiff(screen[2].vy, screen[0].vy);
+            if (above > below) {
+                above = below;
             }
-            a = sxy[2].vy;
-            b = sxy[0].vy;
-            xa = a;
-            __asm__("   " : "=r"(xa) : "0"(xa));  // !FAKE: launder — NEEDED DIFFERS (P36 rung B tus7) wall:cse-copy-merge
-            if (a - b >= 0) {
-                xb = b;
-                __asm__("    " : "=r"(xb) : "0"(xb));  // !FAKE: launder — NEEDED DIFFERS (P36 rung B tus7) wall:cse-copy-merge
-                d2 = xa - xb;
-            } else {
-                xb = b;
-                __asm__("     " : "=r"(xb) : "0"(xb));  // !FAKE: launder — NEEDED DIFFERS (P36 rung B tus7) wall:cse-copy-merge
-                d2 = xb - xa;
-            }
-            if (d1 > d2) {
-                d1 = d2;
-            }
-            if (best > d1) {
-                best = d1;
+            if (nearest > above) {
+                nearest = above;
             }
         }
-        p += 2;
-        __asm__("" : "=r"(p) : "0"(p));  // !FAKE: launder — NEEDED DIFFERS (P36 rung B tus7) wall:cse-copy-merge
+        p++;
+        p++;
     }
-    return best;
+    return nearest;
 }
 
 #define SHARED_FN func_801801E8

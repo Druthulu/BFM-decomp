@@ -855,128 +855,76 @@ void func_8017E354(s32 param_1) {
 
 
 void func_8017E464(s32 param_1) {
-    /* [T51/§103] decls scoped into the body: this TU already declares
-       func_8017E6A4()/func_8017EAE4(s32)/D_801A10xx at file scope above the
-       INCLUDE_ASM, and defines func_8017E850(s32)/func_8017EAB0(s32,s32)
-       BELOW it -- so every spelling here is the TU's own (law 2). */
-
-    s32 p;
-    s32 *q;
-    register s32 *flag __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-const-fold
-    register s32 aa __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-const-fold
-    register s32 nn __asm__("$5");  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-const-fold
-    s32 pp;
-    s32 s0;
-    s32 t;
+    Unkstruct_801202A0 *actor = (Unkstruct_801202A0 *)param_1;
+    Unkstruct_80126B58 *player = &guess_g_PlayerActor;
+    SVECTOR pos;
+    SVECTOR offset;
+    s32 count;
     s32 i;
-    s16 v;
-    /* §137/§176-B: the tail read-modify-write group is transcribed through
-       four hard-register pins.  Unpinned it schedules right but first-fits
-       $a0/$a1 (REGALLOC-PERM/$a0>$a1>$a2); two pins alone give the registers
-       but float the $a1 load to the block head.  Pinning the WHOLE group --
-       both halves reusing $2/$3 -- fixes schedule and allocation together. */
-    u16 b0;
-    u16 e0;
-    register u16 c1 __asm__("$5");  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-const-fold
-    register u16 c2 __asm__("$6");  // !FAKE: pin $6 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-const-fold
-    u16 buf[4];
-    u16 d[4];
 
-    p = param_1;
-    func_8017E850(p);
-    func_8017E6A4(p);
-    func_8017EAB0(p, 0);
-    func_8017EAB0(p, 1);
-    func_8017EAE4(p);
+    func_8017E850(param_1);
+    func_8017E6A4(param_1);
+    func_8017EAB0(param_1, 0);
+    func_8017EAB0(param_1, 1);
+    func_8017EAE4(param_1);
+    if (actor->unkFC.h == 0) {
+        if (actor->unkFE.h != 0) {
+            count = func_8014BFD4();
+            switch (count) {
+            case 4: {
+                s32 *part = D_801A1080;
 
-    v = ((Unkstruct_801202A0 *)p)->unkFC.h;
-    q = &guess_g_PlayerActor;
-    if (v == 0) {
-        if (((Unkstruct_801202A0 *)p)->unkFE.h != 0) {
-            s0 = func_8014BFD4();
-            switch (s0) {
-            case 4:
-                aa = 0x209;
-                nn = 0;
-                pp = p;
-                flag = D_801A1080;
-                goto tail;
-            case 3:
-                aa = 0x209;
-                nn = 1;
-                pp = p;
-                flag = &D_801A1084;
-                goto tail;
-            case 2:
-                aa = 0x209;
-                nn = 2;
-                pp = p;
-                flag = &D_801A1088;
-                goto tail;
-            case 1:
-                aa = 0x209;
-                nn = 3;
-                pp = p;
-                flag = &D_801A108C;
-            tail:
-                *flag |= 0x1000000;
-                guess_SpawnActor(aa, nn, pp);
-                guess_RequestSound(0x8BB, 0);
+                *part |= 0x1000000;
+                guess_SpawnActor(521, 0, actor);
+                guess_RequestSound(2235, 0);
                 break;
             }
-            ((Unkstruct_801202A0 *)p)->unkFC.h = 0x3C;
-            s0 = s0 - 1;
-            if (s0 < 0) {
-                s0 = 0;
+            case 3: {
+                s32 *part = &D_801A1084;
+
+                *part |= 0x1000000;
+                guess_SpawnActor(521, 1, actor);
+                guess_RequestSound(2235, 0);
+                break;
             }
-            func_8014BF8C(s0);
+            case 2: {
+                s32 *part = &D_801A1088;
+
+                *part |= 0x1000000;
+                guess_SpawnActor(521, 2, actor);
+                guess_RequestSound(2235, 0);
+                break;
+            }
+            case 1: {
+                s32 *part = &D_801A108C;
+
+                *part |= 0x1000000;
+                guess_SpawnActor(521, 3, actor);
+                guess_RequestSound(2235, 0);
+                break;
+            }
+            }
+            actor->unkFC.h = 60;
+            count--;
+            if (count < 0) {
+                count = 0;
+            }
+            func_8014BF8C(count);
         }
     } else {
-        ((Unkstruct_801202A0 *)p)->unkFC.h = v - 1;
-        i = 0;
-        do {
-            i = i + 1;
-            s0 = rand();
-            t = rand();
-            s0 &= 0xF;
-            s0 <<= 2;
-            t = (t & 0x1F) - 0x30;
-            s0 = s0 + t;
-            d[0] = s0;
-            s0 = rand();
-            t = rand();
-            s0 &= 0xF;
-            s0 <<= 2;
-            t = (t & 0x1F) - 0x30;
-            s0 = s0 + t;
-            d[1] = s0;
-            s0 = rand();
-            t = rand();
-            aa = (s32)(q + 1);
-            nn = (s32)buf;
-            __asm__ __volatile__("" ::: "memory");  // !FAKE: barrier memory — NEEDED DIFFERS (P36 rung B t8_tus2) wall:combine-copy-merge
-            s0 &= 0x1F;
-            s0 <<= 2;
-            t = (t & 0x1F) - 0x50;
-            s0 = s0 + t;
-            d[2] = s0;
-            guess_CopyVec3HighHalves(aa, (s32 *)nn);
-            b0 = buf[0];
-            e0 = d[0];
-            c1 = d[1];
-            c2 = d[2];
-            b0 = b0 + e0;
-            buf[0] = b0;
-            b0 = buf[1];
-            e0 = buf[2];
-            b0 = b0 + c1;
-            e0 = e0 + c2;
-            buf[1] = b0;
-            buf[2] = e0;
-            func_80182694((s32)buf, ((Unkstruct_801202A0 *)p)->extD.kSC05_008_8017E318.unk100);
-        } while (i < 0xA);
+        actor->unkFC.h--;
+        for (i = 0; i < 10; i++) {
+            offset.vx = (rand() & 0xF) * 4 + (s16)((rand() & 0x1F) - 48);
+            offset.vy = (rand() & 0xF) * 4 + (s16)((rand() & 0x1F) - 48);
+            offset.vz = (rand() & 0x1F) * 4 + (s16)((rand() & 0x1F) - 80);
+            guess_CopyVec3HighHalves(&player->unk4, &pos);
+            pos.vx += offset.vx;
+            pos.vy += offset.vy;
+            pos.vz += offset.vz;
+            func_80182694((s32)&pos, actor->extD.kSC05_008_8017E318.unk100);
+        }
     }
-    ((Unkstruct_801202A0 *)p)->unkFE.h = 0;
+    actor->unkFE.h = 0;
 }
 
 

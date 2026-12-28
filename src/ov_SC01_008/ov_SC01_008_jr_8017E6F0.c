@@ -153,202 +153,62 @@ s32 func_8017E6F0(s32 param_1, s32 param_2) {
 }
 
 
-/* func_8017E93C — HUD "gauge box" primitive emitter (203 ins, frame 0x28).
- *
- * STATUS: MATCH (203/203 ins) — verified
- *   .venv/bin/python tools/match_one.py func_8017E93C \
- *       --c scratch:s8/ov_SC01_005/func_8017E93C.c \
- *       --asm-subdir asm/ov_SC01_005/nonmatchings/ov_SC01_005_jr_8017C340
- *
- * Structural twin (byte-matched, same author) — supplied every expression form
- * and both of the closing levers:
- *   src/ov_SC03_099/ov_SC03_099_jr_80140608.c  func_80140958  (the j<2 loop, [L2])
- *
- * ---------------------------------------------------------------------------
- * THE TWO LEVERS THAT CLOSED THE LAST 30 MISMATCHES (both byte-measured)
- *
- * [A] 30 -> 12.  ALLOCNO-PRICING (cookbook §48-A / global.c:594).  The whole
- *     residual was one global allocno out of order: `pb` had to be granted a
- *     register BEFORE the loop's `k` and `j`, otherwise k took $a2 and pb was
- *     pushed to $t0, rotating six registers.  Measured off the `-dl -dg` dumps:
- *         pri = floor_log2(n_refs) * n_refs / live_length * 10000
- *         pb  4 refs / 74 ins = 1081   k  7/73 = 1917   j  7/74 = 1891
- *     floor_log2 is a STEP function, so 5/6/7 refs are all still < k; only
- *     n_refs >= 8 (floor_log2 -> 3) clears it: 24/75 = 3200 > 1917.
- *     The twin's [L2] dial supplies the refs with zero bytes — but note a
- *     5-operand asm buys only +4 refs, not +5 (one operand does not count):
- *         __asm__ volatile("" :: "r"(pb) x5);   -- takes 4 refs to 8
- *     PLACEMENT IS LOAD-BEARING (all three were measured):
- *       - after `pb2 = ...` and before `m24 = ...`  -> 18  (pb2 gains a ref and
- *         overtakes mhi, swapping $t1/$t2)
- *       - after `eight = 8;`, i.e. BEFORE `pb2 = ...` -> 12  <-- correct
- *         (a volatile asm is a full sched barrier, sched.c:1957, so it must sit
- *          where the target's preheader order is already the source order; and
- *          it must be before pb2's def so pb2's ref count is untouched, yet
- *          inside pb's live range so pb's refs rise)
- *       - out in the OT-link block                  -> 13
- *
- * [B] 12 -> MATCH.  `register u32 c0 __asm__("$3")` for the `ot[0]` read.
- *     Residual was slots 60/67 transposed (`lui 0xFF000000` vs `lw 0(ot)`) plus
- *     the three block-3 local-alloc grants that FOLLOW from it (§76 trap 1: a
- *     scheduling diff that is a register grant in disguise).  The `-dS` trace
- *     showed both insns at INSN_PRIORITY 1 with the same birthing boost
- *     (0x7f000001), so no source-level dial reaches them:
- *       - inverting their LUID (const into a named local assigned first) leaves
- *         the sched1 output BIT-IDENTICAL — measured on the .combine dump, the
- *         pair swapped position 42/43 and the schedule did not move.  §49's LUID
- *         dial does NOT apply to a pair that ties on the *arrival cycle*.
- *       - killing the load's birthing boost (`__asm__("" : "=r"(c0) : "0"(c0))`,
- *         reg_n_sets 2) starves it and floats it to the block head, idx 44 (23).
- *     Pinning the ot[0] value to $v1 instead makes local-alloc's `regs_live_at`
- *     hold $v1 across [59,62), which forces the `*pb` temp off $v1 onto $a0 —
- *     and $a0 is then free again at 67 for the 0xFF000000 constant, which is the
- *     only assignment consistent with the target schedule.  Registers and
- *     schedule fall out together.
- *     ($3 is shared with `tv` below; the two live ranges are disjoint.)
- *
- * ---------------------------------------------------------------------------
- * Levers that closed the earlier residuals (124 -> 30; do not re-derive):
- *  1. q = (u8*)ot + 0x14 (NOT +0x12).  loop.c picks the LAST giv in insn order
- *     as the address-class representative; with q=+0x12 the last giv is
- *     ot+0x10 and gcc keeps a 2nd biv for the `0(q)` store (LENGTH-DRIFT +1).
- *  2. `__asm__("" ::: "memory")` after the `y` store keeps it at the join label.
- *  3. `s16 idx` as the parameter type: every use converts the raw $a2 again
- *     (`sll $v0,$a2,16` first, `addu $s4,$a2,$zero` sunk to insn 25).
- *     The old `s32 idx` needed a second copy `idx2` for it.
- *  4. `register s32 tv __asm__("$3")` for the 5th (stack) arg — without it the
- *     `lw $v1,0x38($sp)` hoists to insn 8; the target has it at 17.  (Still
- *     required at the final base: removing it re-opens 22 mismatches.)
- *  5. `register u32 *op __asm__("$4")` (twin's pin) for the loop's env pointer.
- *  6. p = (u16*)(t*2 + (s32)a1p) — operand order gives `addu $v1,$v1,$s2`.
- *
- * Levers TRIED and byte-REFUTED (do not re-spend):
- *   pins on pb/j/k (length drops 199-202); pb2 = pb / pb + zr / pb[0]; pb
- *   declared first/last/top-of-fn; pb copy hoisted between the two guards;
- *   mask literals -> named locals in both orders; boost-kill re-ties on the
- *   masks; loop masks/eight as literals; all 56 loop declaration-order
- *   permutations; volatile pb; the `u32 addr:24` PTag bitfield form for the
- *   OT link (198 ins, -5); swapping the IOR operands (27); temps for the env
- *   value or for `ot[0] & mask` (12-29, no movement).
- *
- * TU declaration surface (checked in one pass against
- * src/ov_SC01_005/ov_SC01_005_jr_8017C340.c + src/shared/engine_core.h):
- *   - the overlay header has `extern s32 *func_8017E93C(s32 *, void *, s16, void *, s32)`
- *     — the definition below matches it exactly.
- *   - guess_g_DoubleBufferIndex is already file-scope in the TU (`extern short` :2471 and
- *     `extern s16` :2473, plus 52 hits in engine_core.h); `extern s16` here is
- *     compatible and the unsigned access is forced at the USE (§8d sub-class b).
- *   - guess_g_MenuFrameCounter / guess_g_MenuPanel are file-scope `extern u16` at TU:3379 / :3466 —
- *     same spelling used here.
- *   - guess_g_MenuPanelCursors / guess_g_MenuPanelSizes / guess_GetMenuPanelCursorIndex come from DEFINE_func_8014168C()
- *     in engine_core.h:4008 (`extern u8 …[]`, `s16 guess_GetMenuPanelCursorIndex(s16)`); that
- *     macro is NOT invoked in this TU, so these externs are the only decls and
- *     they use the canonical types.  s8 access to guess_g_MenuPanelSizes is cast at use.
- *   - D_80115138 / guess_g_MenuPanelScrollTops / D_8019EBFA / D_8019EC0E / guess_g_FrontOrderingTablesOrg have no
- *     other declaration in this TU; guess_g_MenuPanelScrollTops matches ov_SC03_099's spelling.
- *   - guess_g_FrontOrderingTablesOrg keeps its function-local typedef + extern (twin's shape), so
- *     it cannot collide at file scope.
- */
+/* func_8017E93C: HUD "gauge box" primitive emitter: the cursor sprite of menu panel idx and,
+ * on a long list, the blinking scroll arrows above and below it.  Returns the next free packet. */
 
 
-s32 *func_8017E93C(s32 *ot, void *a1p, s16 idx, void *a3p, s32 tag) {
+SPRT *func_8017E93C(SPRT *p, void *pos, s16 idx, Unkstruct_8018893C *box, s32 color) {
+    extern u8 guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
+    extern s8 guess_g_MenuPanelSizes[][2]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
+    s32 rows = D_80115138[idx];
+    s16 row;
+    s16 i;
+    u16 panel;
 
-    extern u8  guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
-    extern u8  guess_g_MenuPanelSizes[]; extern s8 aMenuPanelSizes_s[] __asm__("guess_g_MenuPanelSizes"); // Names ledger: config/names.tsv guess_g_MenuPanelSizes
-   /* 0x14 stride */
-    extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTables"); // Names ledger: config/names.tsv guess_g_FrontOrderingTables
-
-    u16 *pb;
-    u16 *p;
-    s32  c;
-    register s32 tv __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B tus9) wall:lreg-priority
-    s16  t;
-    register u32 c0 __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B tus9) wall:lreg-priority
-
-    c = D_80115138[idx];
-    *(u32 *)ot = 0x4000000;
-    tv = tag;
-    *((u8 *)ot + 0xC) = 0x30;
-    *((u8 *)ot + 0xD) = 0x48;
-    ot[1] = tv | 0x64000000;
-    *(s16 *)((u8 *)ot + 0xE) = 0x4056;
-
-    if (c < 6) {
-        t = ((s32 (*)(s32))guess_GetMenuPanelCursorIndex)(idx) * 2;
+    p->tag = 0x04000000;
+    *(u32 *)&p->r0 = color | 0x64000000;
+    p->u0 = 48;
+    p->v0 = 72;
+    p->clut = 0x4056;
+    if (rows < 6) {
+        row = guess_GetMenuPanelCursorIndex(idx) << 1;
     } else {
-        t = (guess_g_MenuPanelCursors[idx * 2] - guess_g_MenuPanelScrollTops[idx]) * 2;
+        row = (guess_g_MenuPanelCursors[idx * 2] - guess_g_MenuPanelScrollTops[idx]) << 1;
     }
+    p->x0 = ((u16 *)pos)[row] - 8;
+    p->y0 = ((u16 *)pos)[row + 1];
+    p->w = p->h = 8;
+    addPrim(&guess_g_FrontOrderingTables[*(volatile u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org[2], p);
+    p++;
 
-    p = (u16 *)(t * 2 + (s32)a1p);
-    *(s16 *)((u8 *)ot + 0x8) = p[0] - 8;
-    *(s16 *)((u8 *)ot + 0xA) = p[1];
-    *(s16 *)((u8 *)ot + 0x12) = 8;
-    *(s16 *)((u8 *)ot + 0x10) = 8;
-
-    pb = &guess_g_DoubleBufferIndex;
-    c0 = ot[0];
-    ot[0] = (c0 & 0xFF000000) | (LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) & 0xFFFFFF);
-    LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) =
-        (LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) & 0xFF000000) | (((u32)ot) & 0xFFFFFF);
-
-    ot += 5;
-
-    if (c >= 6) {
-        s32 m = guess_g_MenuPanel;
-        if ((m == idx) && ((guess_g_MenuFrameCounter & 8) != 0)) {
-            s16 j;
-            s32 k;
-            u8 *q;
-            s16 y;
-            u16 *pb2;
-            u32 m24;
-            u32 mhi;
-            s32 eight;
-
-            j = 0;
-            k = m;
-            eight = 8;
-            __asm__ volatile("" :: "r"(pb), "r"(pb), "r"(pb), "r"(pb), "r"(pb));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B tus9) wall:greg-priority
-            pb2 = &guess_g_DoubleBufferIndex;
-            m24 = 0xFFFFFF;
-            mhi = 0xFF000000;
-            q = (u8 *)ot + 0x14;
-            for (; j < 2; j++) {
-                if (j == 0) {
-                    if (guess_g_MenuPanelScrollTops[k] == 0) {
-                        continue;
-                    }
-                    q[-7] = 0x30;
-                    y = D_8019EBFA - 2;
-                    *(s16 *)(q - 10) = y;
-                } else {
-                    s32 k2 = k * 2;
-                    if (((aMenuPanelSizes_s)[k2] - ((s8 *)guess_g_MenuPanelScrollTops)[k]) < 7) {
-                        continue;
-                    }
-                    q[-7] = 0x38;
-                    y = D_8019EC0E + 1;
-                    *(s16 *)(q - 10) = y;
+    if (rows >= 6 && guess_g_MenuPanel == idx && (guess_g_MenuFrameCounter & 8)) {
+        panel = guess_g_MenuPanel;
+        for (i = 0; i < 2; i++) {
+            if (i == 0) {
+                if (guess_g_MenuPanelScrollTops[panel] == 0) {
+                    continue;
                 }
-                *((u32 *)ot) = 0x4000000;
-                q[-8] = 0x78;
-                *((u32 *)(q - 0x10)) = 0x64808080;
-                *(s16 *)(q - 6) = 0x4056;
-                *(s16 *)(q - 0xC) = ((Unkstruct_8017E93C *)a3p)->unk8 + ((Unkstruct_8017E93C *)a3p)->unkC - 0xD;
-                *(s16 *)(q - 4) = eight;
-                *(s16 *)(q - 2) = eight;
-                *((u32 *)ot) = ((*(u32 *)ot) & mhi) | (LOWU(aFrontOrderingTables[*pb2].unk4.v0.org[2]) & m24);
-                {
-                    register u32 *op __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B tus9) wall:lreg-priority
-                    op = ((u32 *)aFrontOrderingTables[*pb2].unk4.v0.org);
-                    op[2] = (op[2] & mhi) | (((u32)ot) & m24);
+                p->v0 = 48;
+                p->y0 = D_8019EBFA - 2;
+            } else {
+                if (guess_g_MenuPanelSizes[panel][0] - (s8)guess_g_MenuPanelScrollTops[panel] <= 6) {
+                    continue;
                 }
-                q += 0x14;
-                ot += 5;
+                p->v0 = 56;
+                p->y0 = D_8019EC0E + 1;
             }
+            p->tag = 0x04000000;
+            *(u32 *)&p->r0 = 0x64808080;
+            p->u0 = 120;
+            p->clut = 0x4056;
+            p->x0 = box->unk8 + box->unkC - 13;
+            p->w = 8;
+            p->h = 8;
+            addPrim(&guess_g_FrontOrderingTables[*(volatile u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org[2], p);
+            p++;
         }
     }
-    return ot;
+    return p;
 }
 
 

@@ -646,7 +646,7 @@ extern void func_8017D774(Unkstruct_80126948 *, SVECTOR *);
 extern s32 func_8017D90C(s32);
 extern void func_8017D95C(void);
 extern s32 func_8017E8AC(s32);
-extern s32 *func_8017E8D8(s32 *, s32, s32);
+extern Rot1CDC func_8017E8D8(Unkstruct_801202A0 *, SVECTOR *);
 extern s32 func_8017E9A8(s32);
 extern void func_8017E9C0(void *);
 extern void func_8017ED54(s32);

@@ -1649,7 +1649,7 @@ s32 func_80135888(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
 #undef SHARED_FN
 
 // @class: regalloc-order
-// @unstuck(P36): none — MATCH; pinned result to $v0 so ret lands in $v1 (target's alloc); func_80149290 3-arg via call-site cast
+// @unstuck(P36): none — MATCH
 
 #include "../shared/ov/func_8014FD54.h"
 

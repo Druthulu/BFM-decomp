@@ -547,7 +547,7 @@ void func_8017E3B8(s32 a0) {
     s32 t;
     s32 r;
 
-    func_8017E8D8(sp10, a0, a0 + 0x102);
+    ((void (*)(s32 *, s32, s32))func_8017E8D8)(sp10, a0, a0 + 0x102);
     t = sp10[0];
     ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.w.unk10.s = t;
     r = guess_GetAngleStepToward(((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.w.unk12.s, t >> 16,
@@ -587,7 +587,7 @@ void func_8017E4B4(s32 a0) {
     sp10[1] = -0x30;
     sp10[0] = t;
     sp10[2] = t >> 16;
-    func_8017E8D8(sp18, a0, (s32)sp10);
+    ((void (*)(s32 *, s32, s32))func_8017E8D8)(sp18, a0, (s32)sp10);
 
     u = sp18[0];
     ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.w.unk10.s = u;
@@ -640,7 +640,7 @@ void func_8017E5C0(s32 a0) {
         }
         return;
     case 2:
-        func_8017E8D8(sp10, s0, (s32)D_80183D84);
+        ((void (*)(s32 *, s32, s32))func_8017E8D8)(sp10, s0, (s32)D_80183D84);
         t = sp10[0];
         ((Unkstruct_80126B58 *)s0)->unk20.m->head.unk10.w.unk10.s = t;
         ((Unkstruct_80126B58 *)s0)->unk20.m->head.unk10.w.unk12.s = t >> 16;
@@ -707,38 +707,22 @@ void func_8017E80C(void *arg0) {
         return ((s32 (*)(s32, void *, void *, s32))func_8012D5E4)(arg0, &D_80183DCC[0], &D_80183DCC[8], 10) != 0;
     }
 
-s32 *func_8017E8D8(s32 *a0, s32 a1, s32 a2) {
-    s32 sp10[4];
-    s32 sp20;
-    s16 *q;
-    u16 *p;
-    s16 t;
-    register s32 rv __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-copy-pref
+Rot1CDC func_8017E8D8(Unkstruct_801202A0 *obj, SVECTOR *ofs) {
+    HiLo32 target[3];
+    s16 *flag = &D_80126CBA;
+    SVECTOR *pos;
 
-    q = &D_80126CBA;
-    if (*q == 0) {
-        s16 lim = CAST_SIGN(s16, a1, 0x8A);
-        s16 y = ((Unkstruct_80126B58 *)a1)->unk8.i.hi.s;
-        if (y <= lim + 0x40 && y >= lim - 0x80) {
-            p = (u16 *)(q - 3);
-            CAST_WIDTH(s32, a1, 0xE0) = 0;
-        } else {
-            p = (u16 *)(a1 + 0x88);
-            CAST_WIDTH(s32, a1, 0xE0) = 1;
-        }
+    if (*flag == 0 && obj->unk8.i.hi.s <= obj->unk88.w.unk8A + 0x40 && obj->unk8.i.hi.s >= obj->unk88.w.unk8A - 0x80) {
+        pos = (SVECTOR *)(flag - 3);
+        obj->blkDC.f.extC.kSC02_035_80183258.unkE0 = 0;
     } else {
-        p = (u16 *)(a1 + 0x88);
-        CAST_WIDTH(s32, a1, 0xE0) = 1;
+        pos = &obj->unk88.sv;
+        obj->blkDC.f.extC.kSC02_035_80183258.unkE0 = 1;
     }
-    *(s16 *)((s32)sp10 + 0x2) = p[0] + *(u16 *)a2;
-    t = p[1] + *(u16 *)(a2 + 2);
-    *(s16 *)((s32)sp10 + 0x6) = t;
-    ((Unkstruct_80126B58 *)a1)->unk100.u = t;
-    *(s16 *)((s32)sp10 + 0xA) = p[2] + *(u16 *)(a2 + 4);
-    func_8012B77C((s32)&sp20, a1 + 4, (s32)sp10);
-    rv = sp20;
-    *a0 = rv;
-    return a0;
+    target[0].i.hi.u = pos->vx + ofs->vx;
+    obj->extD.kSC02_035_80183258.unk100 = target[1].i.hi.u = pos->vy + ofs->vy;
+    target[2].i.hi.u = pos->vz + ofs->vz;
+    return ((Rot1CDC (*)(HiLo32 *, HiLo32 *))func_8012B77C)((HiLo32 *)&obj->unk4, target);
 }
 
 #define SHARED_FN func_8017E9A8

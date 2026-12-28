@@ -423,113 +423,91 @@ void func_800CFB3C(u16 *arg0)
 
 
 
-s32 func_800CFC1C(u16 *param_1)
-{
+s32 func_800CFC1C(u16 *arg0) {
+    RECT rect;
+    u16 *image;
+    u16 *clut;
+    u16 *target;
+    s32 changed;
+    s32 result;
+    s32 i;
+    s32 r;
+    s32 g;
+    s32 b;
+    s32 goal;
+    s32 targetR;
+    s32 targetG;
+    s32 targetB;
+    u16 color;
+    u16 id;
 
-    SVECTOR buf[2];
-    register u16 *cursor __asm__("$18");  // !FAKE: pin $18 — NEEDED DIFFERS (P37 S+A t5_md_S1) wall:lreg-copy-pref
-    s32 uVar13;
-    register u16 *psVar14 __asm__("$17");  // !FAKE: pin $17 — NEEDED DIFFERS (P37 S+A t5_md_S1) wall:lreg-copy-pref
-    s32 uVar16;
-    u32 mask;
-    u16 *puVar9;
-    u16 *puVar10;
-    s32 iVar11;
-    u16 tag;
-    u32 result;
-    u16 stored;
-    s32 gate;
-    u32 acc;
-    u32 uVar5;
-    u32 uVar7;
-    u32 uVar1;
-    u32 uVar6;
-    u32 uVar8;
-    u32 uVar3;
-
-    cursor = param_1;
-    uVar16 = 0;
-    D_800EC69C = D_800EC69C + 1;
-    gate = D_800EC69C < 2;
-    if (gate) {
-        return (u16 *)gate;
+    result = 0;
+    if (++D_800EC69C < 2) {
+        /* The original sets no return value here: the caller sees the comparison left in $v0. */
+        return;
     }
-    __asm__ __volatile__("" : "=r"(cursor) : "0"(cursor));  // !FAKE: launder — NEEDED DIFFERS (P37 S+A t5_md_S1) wall:cse-copy-merge
-    tag = *cursor;
+    id = arg0[0];
     D_800EC69C = 0;
-    if (tag != 0xff) {
-        mask = -0x8000;
-        psVar14 = param_1 + 5;
-        do {
-            iVar11 = 0;
-            if (tag == 9) {
-                u16 *pi;
-                uVar13 = 0;
-                puVar10 = CAST_MISALIGNED(u16 *, psVar14, 1);
-                pi = puVar10 + (s16)psVar14[-1];
-                puVar9 = pi;
-                if (0 < (s32)(s16)psVar14[-1]) {
-                    do {
-                        u32 pix;
-                        u32 out;
-                        pix = (u32)*puVar9;
-                        out = (u32)*puVar10;
-                        uVar5 = pix & 0x1f;
-                        uVar7 = pix & 0x3e0;
-                        uVar1 = pix & 0x7c00;
-                        uVar6 = out & 0x1f;
-                        uVar8 = out & 0x3e0;
-                        uVar3 = out & 0x7c00;
-                        if (uVar5 != uVar6) {
-                            s32 c;
-                            uVar13 = 1;
-                            if ((s32)uVar5 < (s32)uVar6) uVar5 = uVar5 + 1;
-                            c = (s32)uVar6 < (s32)uVar5;
-                            if (c) uVar5 = uVar5 - 1;
-                        }
-                        if (uVar7 != uVar8) {
-                            s32 c;
-                            uVar13 = 1;
-                            if ((s32)uVar7 < (s32)uVar8) uVar7 = uVar7 + 0x20;
-                            c = (s32)uVar8 < (s32)uVar7;
-                            if (c) uVar7 = uVar7 - 0x20;
-                        }
-                        if (uVar1 != uVar3) {
-                            s32 c;
-                            uVar13 = 1;
-                            if ((s32)uVar1 < (s32)uVar3) uVar1 = uVar1 + 0x400;
-                            c = (s32)uVar3 < (s32)uVar1;
-                            if (c) uVar1 = uVar1 - 0x400;
-                        }
-                        acc = uVar5 | uVar7;
-                        result = acc | uVar1 | (out & mask);
-                        stored = result;
-                        if ((stored & 0xFFFF) == 0 && out != 0) {
-                            stored = result | 0x8000;
-                        }
-                        *puVar9 = stored;
-                        puVar9 = puVar9 + 1;
-                        iVar11 = iVar11 + 1;
-                        puVar10 = puVar10 + 1;
-                    } while (iVar11 < (s32)(s16)psVar14[-1]);
+    while (id != 0xFF) {
+        if (id == 9) {
+            changed = 0;
+            target = *(u16 **)&arg0[6];
+            image = target + (s16)arg0[4];
+            clut = image;
+            for (i = 0; i < (s16)arg0[4]; i++, target++) {
+                r = *clut & 0x1F;
+                g = *clut & 0x3E0;
+                b = *clut & 0x7C00;
+                goal = *target;
+                targetR = goal & 0x1F;
+                targetG = goal & 0x3E0;
+                targetB = goal & 0x7C00;
+                if (r != targetR) {
+                    changed = 1;
+                    if (r < targetR) {
+                        r++;
+                    }
+                    if (r > targetR) {
+                        r--;
+                    }
                 }
-                if (uVar13 != 0) {
-                    u8 *argp;
-                    argp = buf;
-                    buf->vx = psVar14[-3];
-                    buf->vy = psVar14[-2];
-                    buf->vz = psVar14[-1];
-                    buf->pad = psVar14[0];
-                    func_800599B8((RECT *)argp, pi);
+                if (g != targetG) {
+                    changed = 1;
+                    if (g < targetG) {
+                        g += 0x20;
+                    }
+                    if (g > targetG) {
+                        g -= 0x20;
+                    }
                 }
-                uVar16 = uVar16 | uVar13;
+                if (b != targetB) {
+                    changed = 1;
+                    if (b < targetB) {
+                        b += 0x400;
+                    }
+                    if (b > targetB) {
+                        b -= 0x400;
+                    }
+                }
+                color = r | g | b | (goal & 0x8000);
+                if (color == 0 && goal != 0) {
+                    color |= 0x8000;
+                }
+                *clut++ = color;
             }
-            cursor = cursor + 8;
-            psVar14 = psVar14 + 8;
-            tag = *cursor;
-        } while (tag != 0xff);
+            if (changed) {
+                rect.x = arg0[2];
+                rect.y = arg0[3];
+                rect.w = arg0[4];
+                rect.h = arg0[5];
+                func_800599B8(&rect, image);
+            }
+            result |= changed;
+        }
+        arg0 += 8;
+        id = arg0[0];
     }
-    return (u16 *)uVar16;
+    return result;
 }
 
 
@@ -566,74 +544,55 @@ void func_800CFE00(void) {
 
 
 
-s32 func_800CFEB4(u16 *arg0)
-{
-    u16 *s2;
-    register u16 *s0 __asm__("$16");  // !FAKE: pin $16 — NEEDED DIFFERS (P36 rung B tus9) wall:greg-copy-pref
-    u16 sVar1;
-    s32 ret;
-    s32 flag;
+s32 func_800CFEB4(u16 *arg0) {
+    RECT rect;
+    u16 *image;
+    u16 *clut;
+    s32 changed;
+    s32 result;
     s32 i;
-    u16 buf[4];
-    s32 pad[2];
+    s32 r;
+    s32 g;
+    s32 b;
+    u16 color;
 
-    __asm__("" : "=r"(s2) : "0"(arg0));  // !FAKE: launder — NEEDED DIFFERS (P36 rung B tus9) wall:cse-copy-merge
-    sVar1 = *s2;
-    ret = 0;
-    if (sVar1 != 0xFF) {
-        s0 = arg0 + 5;
-        do {
-            i = 0;
-            if (sVar1 == 9) {
-                u16 *p;
-                s32 n;
-                s32 base;
-                s32 arg2;
-                s32 b;
-                s32 g;
-                register s32 r __asm__("$6");  // !FAKE: pin $6 — NEEDED DIFFERS (P36 rung B tus9) wall:greg-copy-pref
-                s32 x;
-                register s32 v __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B tus9) wall:greg-copy-pref
-                s32 y;
-
-                flag = 0;
-                n = (s16)s0[-1];
-                base = LOW(s0[1]);
-                arg2 = base + n * 2;
-                p = (u16 *)arg2;
-                if (n > 0) {
-                    do {
-                        v = *p;
-                        b = v & 0x1F;
-                        g = v & 0x3E0;
-                        r = v & 0x7C00;
-                        if (b != 0) b -= 1;
-                        if (g != 0) g -= 0x20;
-                        x = b | g;
-                        if (r != 0) r -= 0x400;
-                        y = x | r;
-                        if ((y & 0xFFFF) != 0) flag = 1;
-                        *p = y;
-
-                        p++;
-                    } while (++i < (s16)s0[-1]);
+    result = 0;
+    while (arg0[0] != 0xFF) {
+        if (arg0[0] == 9) {
+            changed = 0;
+            image = *(u16 **)&arg0[6] + (s16)arg0[4];
+            clut = image;
+            for (i = 0; i < (s16)arg0[4]; i++) {
+                r = *clut & 0x1F;
+                g = *clut & 0x3E0;
+                b = *clut & 0x7C00;
+                if (r != 0) {
+                    r--;
                 }
-                if (flag != 0) {
-                    buf[0] = s0[-3];
-                    buf[1] = s0[-2];
-                    buf[2] = s0[-1];
-                    buf[3] = s0[0];
-                    func_800599B8(buf, (u16 *)arg2);
+                if (g != 0) {
+                    g -= 0x20;
                 }
-                ret |= flag;
+                if (b != 0) {
+                    b -= 0x400;
+                }
+                color = r | g | b;
+                if (color != 0) {
+                    changed = 1;
+                }
+                *clut++ = color;
             }
-            s2 += 8;
-            sVar1 = *s2;
-            s0 += 8;
-        } while (sVar1 != 0xFF);
+            if (changed) {
+                rect.x = arg0[2];
+                rect.y = arg0[3];
+                rect.w = arg0[4];
+                rect.h = arg0[5];
+                func_800599B8(&rect, image);
+            }
+            result |= changed;
+        }
+        arg0 += 8;
     }
-    (void)&pad;
-    return ret;
+    return result;
 }
 
 void func_800CFFEC(void) {

@@ -1,46 +1,20 @@
 /* func_801777BC — shared body (overlay slot 0x80128158, h_exact 20362368). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void *func_801777BC(Sp_80175DA8 *a0, s16 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6)
+inline void *func_801777BC(Sp_80175DA8 *p, s16 value, s32 x, s32 y, s16 count, s16 palette, s16 keep)
 {
-    u32 cl;
-    u32 flag;
-    s16 n;
-    u32 t;
-    register u32 col __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B headers1) wall:lreg-priority
-    u32 mask;
-    s32 cnt;
-    s32 dp;
+    s32 clut = (((palette + 256) << 6) | 0x16) << 16;
+    s32 hide = 0x1000000;
     s16 i;
-    flag = 0x1000000;
-    cl = ((((s16)a5 + 0x100) << 6) | 0x16) << 16;
-    dp = a6;
-    i = 0;
-    if ((s16)a4 > 0) {
-        cnt = (s16)a4;
-        do {
-            n = (a1 >> 12) & 0xF;
-            if (((n != 0) || (i == cnt - 1)) || (i == ((s32)(dp << 16) >> 16))) {
-                flag = 0;
-            }
-            mask = 0xffffff;
-            col = 0x74808080;
-            t = ((u32)((u32 *)a0 - 5)) & mask;
-            mask = 0x3000000;
-            t = t | mask;
-            a0->tag = t;
-            t = ((a3 << 16) | (a2 & 0xffff)) | flag;
-            a0->xy.w = t;
-            a0->code.w = col;
-            t = n << 3;
-            t = t + 8;
-            t = t | 0x4000;
-            a0->uv.w = cl | t;
-            a0 = (void *)((u32 *)a0 + 5);
-            a2 += 8;
-            a1 <<= 4;
-            col = 0;
-            i++;
-        } while ((s16)i < cnt);
+
+    for (i = 0; i < count; i++) {
+        s16 digit = (value >> 12) & 0xF;
+
+        if (digit != 0 || i == count - 1 || i == keep) {
+            hide = 0;
+        }
+        p = func_80177784(p, (y << 16) | (x & 0xFFFF) | hide, clut | 0x4000 | (digit * 8 + 8));
+        x += 8;
+        value <<= 4;
     }
-    return (void *)a0;
+    return p;
 }

@@ -1036,7 +1036,7 @@ extern void func_80188778(void);
 extern s32 *func_801889B8(s32 *, Panel_8017E978_801889B8 *, s16);
 extern s32 func_80188B84(void *, s32, s32, s32, s32 *);
 extern s32 func_80188E1C(s32, s32);
-extern s32 *func_80189214(s32 *, void *, s16, void *, s32);
+extern SPRT *func_80189214(SPRT *, void *, s16, Unkstruct_8018893C *, s32);
 extern s32 func_80189540(s16, s16);
 extern void *func_80189DDC(s32);
 extern void func_80189E14(s32);

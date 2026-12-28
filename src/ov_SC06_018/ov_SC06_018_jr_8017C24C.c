@@ -624,20 +624,12 @@ void func_8017E378(s32 *a0)
     ((void (*)(s32 *))func_8017E3F0)(a0);
 }
 
-void aF8017E3F0(s32 *param_1) __asm__("func_8017E3F0");
-void aF8017E3F0(s32 *param_1)
+void func_8017E3F0(s32 *param_1)
 {
+    extern u8 D_801D4F18[];
 
-    extern s8 D_801D4F18;
-  int new_var;
-register s32 p __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_mac1) wall:greg-dead-slot
-s32 r;
-  p = (s32) (&D_801D4F18);
-  r = param_1[0x2c / 4];
-  new_var = r;
-  p += new_var;
-  *((s8 *) p) = 0;
-  guess_FreeSmallObject(param_1);
+    D_801D4F18[((Unkstruct_8011D030 *)param_1)->unk2C.val.s] = 0;
+    guess_FreeSmallObject((Unkstruct_8011D030 *)param_1);
 }
 
 

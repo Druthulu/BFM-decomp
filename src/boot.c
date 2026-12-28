@@ -1,5 +1,6 @@
 #include "common.h"
 #include "main.h"
+#include "spad_stack.h"
 
 
 /* start (0x80010000) -- the program entry, Sony's: __SN_ENTRY_POINT of the PsyQ
@@ -229,8 +230,8 @@ extern s32  func_80043300(void);
  * comes out operand-1-first, exactly the target's interleave.
  *
  * The two scratchpad-stack switches around func_80015498/func_8001C00C/func_800D25FC
- * are the §261 idiom: the $sp repointing is inline asm, the calls stay C (so -O0
- * supplies the `jal` + delay-slot nop). $a2 here, not the overlays' $v1.
+ * are SPAD_STACK_ENTER / SPAD_STACK_LEAVE (spad_stack.h), the calls stay C (so -O0
+ * supplies the `jal` + delay-slot nop). -O0 puts the address in $a2 here, not the overlays' $v1.
  */
 void main(void) {
     register u8 *q = &D_800BA118;
@@ -284,29 +285,13 @@ void main(void) {
                 func_80059BFC(guess_g_FrontOrderingTablesOrg[p->unkA3D2].a, 4);
                 GameModeDispatch();
 
-                __asm__ __volatile__(  // !FAKE: instruction lui — REFUSED instruction `lui` has no C spelling in the table (P36 rung B tus9) wall:no-c-spelling
-                    "lui   $a2, 0x1f80\n"
-                    "ori   $a2, $a2, 0x03fc\n"
-                    "addu  $t0, $a2, $zero\n"
-                    "sw    $sp, 0($t0)\n"
-                    "addiu $t0, $t0, -4\n"
-                    "addu  $sp, $t0, $zero\n" : : : "memory");
+                SPAD_STACK_ENTER(SPAD_STACK_BASE);
                 func_80015498();
-                __asm__ __volatile__(  // !FAKE: instruction addiu — REFUSED instruction `addiu` has no C spelling in the table (P36 rung B tus9) wall:no-c-spelling
-                    "addiu $sp, $sp, 4\n"
-                    "lw    $sp, 0($sp)\n" : : : "memory");
+                SPAD_STACK_LEAVE();
 
-                __asm__ __volatile__(  // !FAKE: instruction lui — REFUSED instruction `lui` has no C spelling in the table (P36 rung B tus9) wall:no-c-spelling
-                    "lui   $a2, 0x1f80\n"
-                    "ori   $a2, $a2, 0x03fc\n"
-                    "addu  $t0, $a2, $zero\n"
-                    "sw    $sp, 0($t0)\n"
-                    "addiu $t0, $t0, -4\n"
-                    "addu  $sp, $t0, $zero\n" : : : "memory");
+                SPAD_STACK_ENTER(SPAD_STACK_BASE);
                 func_8001C00C();
-                __asm__ __volatile__(  // !FAKE: instruction addiu — REFUSED instruction `addiu` has no C spelling in the table (P36 rung B tus9) wall:no-c-spelling
-                    "addiu $sp, $sp, 4\n"
-                    "lw    $sp, 0($sp)\n" : : : "memory");
+                SPAD_STACK_LEAVE();
             } else {
                 guess_g_FrontOrderingTablesOrg[p->unkA3D2].a =
                     (s32)(D_800BA0D8 + p->unkA3D2 * 16);
@@ -314,17 +299,9 @@ void main(void) {
                     p->unkA3D2 * 16 + (s32)D_800BA0E4;
                 func_80059BFC(guess_g_FrontOrderingTablesOrg[p->unkA3D2].a, 4);
 
-                __asm__ __volatile__(  // !FAKE: instruction lui — REFUSED instruction `lui` has no C spelling in the table (P36 rung B tus9) wall:no-c-spelling
-                    "lui   $a2, 0x1f80\n"
-                    "ori   $a2, $a2, 0x03fc\n"
-                    "addu  $t0, $a2, $zero\n"
-                    "sw    $sp, 0($t0)\n"
-                    "addiu $t0, $t0, -4\n"
-                    "addu  $sp, $t0, $zero\n" : : : "memory");
+                SPAD_STACK_ENTER(SPAD_STACK_BASE);
                 func_800D25FC();
-                __asm__ __volatile__(  // !FAKE: instruction addiu — REFUSED instruction `addiu` has no C spelling in the table (P36 rung B tus9) wall:no-c-spelling
-                    "addiu $sp, $sp, 4\n"
-                    "lw    $sp, 0($sp)\n" : : : "memory");
+                SPAD_STACK_LEAVE();
             }
 
             func_800184F0();

@@ -502,40 +502,25 @@ void func_80182800(void *a0, void *a1, SVECTOR_80182800 *a2, s32 *a3, SVECTOR_80
 #include "../shared/multi/cls_767854057419.h"
 #undef SHARED_FN
 
-void func_8018298C(s32 a0) {
-    register s32 s1 __asm__("$17") = a0;  // !FAKE: pin $17 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-copy-merge
-    s32 s0;
-    s32 s2;
-    register s32 v0 __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-copy-merge
-    register s32 a0r __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-copy-merge
-    register s32 a1r __asm__("$5");  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-copy-merge
+void func_8018298C(Unkstruct_801202A0 *obj)
+{
+    Unkstruct_800B5BD8 *spr;
+    Poly12Obj *circle = (Poly12Obj *)&D_801AAEA8;
 
-    v0 = ((s32 (*)(void))guess_AllocSpriteObjectHigh)();
-    s2 = (s32)&D_801AAEA8;
-    __asm__ volatile("addu %0,%1,$0" : "=r"(s0) : "r"(v0));  // !FAKE: instruction addu — NEEDED DIFFERS (P36 rung B t8_tus2) wall:no-c-spelling
-    *(s32 *)(s1 + 0x20) = v0;
-
-    if (v0 == 0) {
-        guess_FreeActorDuringSpawn((void *)s1);
-    } else {
-        guess_InitObjectKind6(s0, (void *)s2);
-
-        a0r = s2;
-        a1r = 0x80;
-        __asm__ volatile("addiu %0,$0,3" : "=r"(v0));  // !FAKE: instruction addiu — NEEDED DIFFERS (P36 rung B t8_tus2) wall:no-c-spelling
-        ((Unkstruct_800B5BD8 *)s0)->head.unk2C.u = v0;
-        v0 = CAST_WIDTH(s32, s0, 4);
-        ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk1A.u = 0;
-        ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk18.u = 0;
-        v0 |= 0x50000000;
-        CAST_WIDTH(s32, s0, 4) = v0;
-        guess_BuildCircle12Points((void *)a0r, (u16)a1r);
-
-        D_801AAEAC = 0;
-
-        func_80182D78(s1);
-        ((s32 (*)(void *))func_8012AD50)((void *)s1);
+    obj->unk20.s = spr = guess_AllocSpriteObjectHigh();
+    if (spr == NULL) {
+        guess_FreeActorDuringSpawn(obj);
+        return;
     }
+    guess_InitObjectKind6(spr, (s32)circle);
+    spr->head.unk2C.u = 3;
+    spr->head.unk18.w.unk1A.u = 0;
+    spr->head.unk18.w.unk18.u = 0;
+    spr->head.unk4.u |= 0x50000000;
+    guess_BuildCircle12Points(circle, 0x80);
+    D_801AAEAC = 0;
+    func_80182D78(obj);
+    func_8012AD50(obj);
 }
 
 void func_80182A38(s32 a0) {

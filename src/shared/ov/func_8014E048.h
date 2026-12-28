@@ -1,71 +1,50 @@
 /* func_8014E048 — shared body (overlay slot 0x80128158, h_exact eab8167e). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
-s32 func_8014E048(Unkstruct_80126B58 *param_1, u16 * param_2, u16 * param_3)
-{
-    s32 dx;
-    s32 dz;
-    s32 w0;
-    s32 w1;
-    s32 t2;
-    Unkstruct_80126B58 *p1;
-    register s32 h __asm__("$4");   /* a0 — the b[0]-store copy temp (RC-4b) */  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
-    Unkstruct_801202A0 *psVar11;
-    s32 sVar7;
-    s16 sVar8;
-    u32 uVar10;
-    short a[3];
-    short b[3];
-    w0 = param_3[0];
-    w1 = param_2[0];
-    dx = w0 - w1;
-    p1 = (s32)param_1;
-    __asm__ __volatile__("" : : "r"(p1), "r"(param_2));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B headers1) wall:no-c-spelling
-    w0 = param_3[2];
-    w1 = param_2[2];
-    dz = w0 - w1;
-    if ((short)(dx | dz) != 0) {
-        h = dx;
-        b[0] = (short)h;
-        b[1] = param_3[1] - param_2[1];
-        t2 = param_3[2] - param_2[2];
-        b[2] = t2;
-        b[0] = -(short)dx;
-        b[2] = -t2;
-        psVar11 = p1->unk170;
-        if (psVar11->unk0 != 0) {
-            if ((psVar11->unk5C.h.unk5C & 0x1000U) != 0) {
-                sVar8 = (s16)dz;
-                if (psVar11->unk58 != 0) {
-                    if (func_80135A4C((Unkstruct_8001C9D0 *)psVar11->unk20.val, psVar11->unk58, (Vec3s *)param_2, (Vec3s *)param_3) != 0) {
-                        s32 ndz = psVar11->unk4.i.hi.u - p1->unk4.i.hi.u;
-                        s32 ndx = psVar11->unkC.i.hi.u - p1->unkC.i.hi.u;
-                        sVar7 = (s16)ratan2((s32)sVar8, (s32)(s16)dx);
-                        sVar8 = (s16)ratan2((s32)(s16)ndx, (s32)(s16)ndz);
-                        if ((s16)func_80012A60(sVar7, sVar8) < 0x400) {
-                            a[0] = psVar11->unk4.i.hi.u;
-                            a[1] = psVar11->unk8.i.hi.u;
-                            a[2] = psVar11->unkC.i.hi.u;
-                            b[0] = a[0] + b[0];
-                            b[1] = a[1] + b[1];
-                            b[2] = a[2] + b[2];
-                            uVar10 = ((s32 (*)(s32, void *, void *))func_80133784)(0, a, b);
-                            if ((uVar10 == 0) || (((uVar10 & 0x2000) != 0) && (((u16)guess_g_BoxHitNormalX.vx | (u16)guess_g_BoxHitNormalZ) == 0))) {
-                                psVar11->unk4.i.hi.u = b[0];
-                                psVar11->unk8.i.hi.u = b[1];
-                                psVar11->unkC.i.hi.u = b[2];
-                            } else {
-                                p1->unk4.i.hi.u = *param_2;
-                                p1->unk8.i.hi.u = param_2[1] + 0x10;
-                                p1->unkC.i.hi.u = param_2[2];
-                            }
-                            return 1;
-                        }
-                    }
+s32 func_8014E048(Unkstruct_80126B58 *arg0, u16 *arg1, u16 *arg2) {
+    SVECTOR from;
+    SVECTOR to;
+    Unkstruct_801202A0 *target;
+    s16 dx;
+    s16 dz;
+    s16 tx;
+    s16 tz;
+    s32 hit;
+
+    dx = arg2[0] - arg1[0];
+    dz = arg2[2] - arg1[2];
+    if ((dx | dz) != 0) {
+        to.vx = dx;
+        to.vy = arg2[1] - arg1[1];
+        to.vz = arg2[2] - arg1[2];
+        to.vx = -to.vx;
+        to.vz = -to.vz;
+        target = arg0->unk170;
+        if (target->unk0 != 0 && (target->unk5C.h.unk5C & 0x1000) && target->unk58 != 0 &&
+            func_80135A4C(target->unk20.m, target->unk58, (Vec3s *)arg1, (Vec3s *)arg2) != 0) {
+            tx = target->unk4.i.hi.u - arg0->unk4.i.hi.u;
+            tz = target->unkC.i.hi.u - arg0->unkC.i.hi.u;
+            if ((s16)func_80012A60(ratan2(dz, dx), ratan2(tz, tx)) < 0x400) {
+                from.vx = target->unk4.i.hi.u;
+                from.vy = target->unk8.i.hi.u;
+                from.vz = target->unkC.i.hi.u;
+                to.vx = from.vx + to.vx;
+                to.vy = from.vy + to.vy;
+                to.vz = from.vz + to.vz;
+                hit = func_80133784(0, &from, &to);
+                if (hit == 0 || ((hit & 0x2000) && (guess_g_BoxHitNormalX.vx | guess_g_BoxHitNormalZ) == 0)) {
+                    target->unk4.i.hi.u = to.vx;
+                    target->unk8.i.hi.u = to.vy;
+                    target->unkC.i.hi.u = to.vz;
+                } else {
+                    arg0->unk4.i.hi.u = arg1[0];
+                    arg0->unk8.i.hi.u = arg1[1] + 0x10;
+                    arg0->unkC.i.hi.u = arg1[2];
                 }
+                return 1;
             }
         }
     }
-    p1->unk170 = 0;
+    arg0->unk170 = NULL;
     return 0;
 }

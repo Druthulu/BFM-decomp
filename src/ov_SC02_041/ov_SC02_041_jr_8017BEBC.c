@@ -1995,16 +1995,14 @@ void func_8018083C(s32 a0) {
         }
     }
 
-void func_801808E0(s32 param_1)
+void func_801808E0(Unkstruct_801202A0 *obj)
 {
-    register s32 d __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-copy-merge
-    s32 a1, a2;
-
-    if (guess_TickWaitTimer((Unkstruct_801202A0 *)param_1) == 1) {
-        d = param_1;
-        if (((Unkstruct_801202A0 *)param_1)->unk70 & 0x8000) { a1 = 0x40000; a2 = 0xC0000; }
-        else                                   { a1 = 0x9000;  a2 = 0x20000; }
-        func_8018011C(d, a1, a2 | 0x4000);
+    if (guess_TickWaitTimer(obj) == 1) {
+        if (obj->unk70 & 0x8000) {
+            func_8018011C((s32)obj, 0x40000, 0xC4000);
+        } else {
+            func_8018011C((s32)obj, 0x9000, 0x24000);
+        }
     }
 }
 

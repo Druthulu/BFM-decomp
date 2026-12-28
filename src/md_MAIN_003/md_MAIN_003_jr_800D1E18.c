@@ -25,118 +25,115 @@ extern s16 D_800EC9BC[];
 struct S_D2394;
 
 s32 func_800D1E9C(void *arg0) {
-    struct { DISPENV disp; s32 pad14[25]; } sp18;
-    s16 sp90[4];
-    s16 sp98[8];
-    s32 *p;
-    s32 i;
+    s32 *movie = arg0;
+    DISPENV disp;
+    DrawEnv_8013DD68 draw;
+    RECT frame;
+    RECT clear;
+    RECT area;
+    s32 next;
+    s32 x;
+    s32 y;
 
-    p = (s32 *) arg0;
     D_800EC9F0 = 1;
-    ((void (*)()) func_800D2394)(D_800EC9A4,
-                                 p[1] ? (p[4] * 3) / 2 : p[4],
-                                 p[5],
-                                 p[1] ? (p[4] * 3) / 2 : p[4],
-                                 p[5] + p[7],
-                                 p);
-    if (((s32 (*)()) func_800D2454)(D_800EC9FC, func_800D24D0, p) != 0) {
+    func_800D2394((S_D2394 *)D_800EC9A4, movie[1] ? movie[4] * 3 / 2 : movie[4], movie[5],
+                  movie[1] ? movie[4] * 3 / 2 : movie[4], movie[5] + movie[7], (Unkstruct_80180CD4 *)movie);
+    if (func_800D2454((s32)D_800EC9FC, (s32)func_800D24D0, movie) != 0) {
         func_800D2D44(0);
         func_800468FC();
         func_8002D8D4();
         func_800D2AA0(0);
-        __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B tus9) wall:jump2-crossjump
-        goto ret;
+        func_80010A98();
+        return 1;
     }
-    if (func_800D2704(D_800EC9A4, p) != 0) {
+    if (func_800D2704((s32)D_800EC9A4, (s32)movie) != 0) {
         func_800D2D44(0);
         func_800468FC();
         func_8002D8D4();
         func_800D2AA0(0);
-        goto ret;
+        func_80010A98();
+        return 1;
     }
     D_800EC9F4 = 0;
     D_800EC9F8 = 0;
     func_80059658(0);
     VSync(0);
-    sp90[0] = 0;
-    sp90[1] = 0;
-    sp90[2] = p[1] ? (p[6] * 3) / 2 : p[6];
-    sp90[3] = p[7] * 2;
-    if (p[1] != 0) {
-        func_80059888(sp90, 0, 0, 0);
-        sp98[0] = 0x1E0;
-        sp98[1] = 0;
-        sp98[2] = 0xA0;
-        sp98[3] = 0x1E0;
-        func_80059888(sp98, 0xFF, 0xFF, 0xFF);
+
+    frame.x = 0;
+    frame.y = 0;
+    frame.w = movie[1] ? movie[6] * 3 / 2 : movie[6];
+    frame.h = movie[7] * 2;
+    if (movie[1]) {
+        func_80059888(&frame, 0, 0, 0);
+        clear.x = 480;
+        clear.y = 0;
+        clear.w = 160;
+        clear.h = 480;
+        func_80059888(&clear, 255, 255, 255);
     } else {
-        func_80059888(sp90, 0, 0, 0);
-        sp98[0] = 0x140;
-        sp98[1] = 0;
-        sp98[2] = 0x140;
-        sp98[3] = 0x1E0;
-        func_80059888(sp98, 0xFF, 0xFF, 0xFF);
+        func_80059888(&frame, 0, 0, 0);
+        clear.x = 320;
+        clear.y = 0;
+        clear.w = 320;
+        clear.h = 480;
+        func_80059888(&clear, 255, 255, 255);
     }
-    for (;;) {
-        func_800D2C0C(D_800EC9A4[D_800EC9AC], p[1] ? 3 : 2);
-        func_800D2C88((&D_800EC9A4[3])[D_800EC9B8],
-                                     ((LOH(D_800EC9A4[12]) << 4) *
-                                      ((HIH(D_800EC9A4[12]) - 1) / 16 + 1)) >> 1);
-        if (func_800D2704(D_800EC9A4, p) != 0) {
+
+    while (1) {
+        func_800D2C0C((s32 *)D_800EC9A4[D_800EC9AC], movie[1] ? 3 : 2);
+        func_800D2C88(D_800EC9A4[D_800EC9B8 + 3], (LOH(D_800EC9A4[12]) << 4) * ((HIH(D_800EC9A4[12]) - 1) / 16 + 1) >> 1);
+        if (func_800D2704((s32)D_800EC9A4, (s32)movie) != 0) {
             func_800D2D44(0);
             func_800468FC();
             func_8002D8D4();
-            goto after;
+            func_800D2AA0(0);
+            func_80059658(1);
+            func_80010A98();
+            return 1;
         }
-        func_800D298C(D_800EC9A4, 0);
+        func_800D298C((St *)D_800EC9A4, 0);
         VSync(0);
-        i = (D_800EC9CC == 0);
-        SetDefDispEnv(&sp18.disp,
-                      D_800EC9BC[i * 4] -
-                          (p[1] ? (p[4] * 3) / 2 : p[4]),
-                      D_800EC9BE[i * 4] - p[5],
-                      p[1] ? (p[6] * 3) / 2 : p[6],
-                      p[7]);
-        if (p[1] != 0) {
-            sp18.disp.isrgb24 = p[1];
-            sp18.disp.disp.w = (sp18.disp.disp.w * 2) / 3;
+
+        next = D_800EC9CC == 0;
+        x = D_800EC9BC[next * 4] - (movie[1] ? movie[4] * 3 / 2 : movie[4]);
+        y = D_800EC9BE[next * 4] - movie[5];
+        SetDefDispEnv(&disp, x, y, movie[1] ? movie[6] * 3 / 2 : movie[6], movie[7]);
+        if (movie[1]) {
+            disp.isrgb24 = movie[1];
+            disp.disp.w = disp.disp.w * 2 / 3;
         }
-        func_80059FC0((u8 *) &sp18);
+        func_80059FC0((u8 *)&disp);
         func_80059658(1);
         if (D_800EC9F4 == 1) {
-            goto done;
+            break;
         }
         func_800189A8();
         if (D_800EC9F8 == 0) {
             if (D_800EC9E0 == 0) {
                 if (func_80014CAC(0, 0x800) != 0) {
                     D_800EC9E0 = 1;
-                    D_800EC9E4 = 0x10;
+                    D_800EC9E4 = 16;
                     func_8002D8A8();
                 }
             } else {
-                D_800EC9E4 -= 1;
-                if (D_800EC9E4 == 0) {
-                    goto done;
+                if (--D_800EC9E4 == 0) {
+                    break;
                 }
             }
         }
         func_8002D034();
     }
-done:
     func_800D2D44(0);
     func_800468FC();
     func_8002D8D4();
     func_80043830(9, 0, 0);
-after:
     func_800D2AA0(0);
     func_80059658(1);
-ret:
     func_80010A98();
     return 1;
 }
 
-void func_800D2394(S_D2394 *t, s16 a1, s16 a2, s16 a3, s32 a4, Unkstruct_80180CD4 *a5) {
+void func_800D2394(S_D2394 *t, s32 a1, s32 a2, s32 a3, s32 a4, Unkstruct_80180CD4 *a5) {
     if (D_800D9480 == 1) {
         t->f8 = 0;
         t->f14 = 0;

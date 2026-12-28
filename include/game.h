@@ -2049,7 +2049,7 @@ extern void func_8003D424(s32 *);
 extern void func_8003D518(void);
 extern void func_8003D650(int, int, int);
 extern void _SsSeqPlay(s16, s16);
-extern int func_8003EDE8(int, int, int);
+extern int func_8003EDE8(int, s16, s16);
 extern s16 func_8003F144(s16, s16, s16, VagAtr *);
 extern s32 func_8003F380(s16, s16);
 extern void func_80040868(s32);

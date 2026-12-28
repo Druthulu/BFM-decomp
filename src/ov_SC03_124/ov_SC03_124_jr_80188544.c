@@ -157,129 +157,61 @@ s32 func_80188544(s32 param_1, s32 param_2) {
  * ov_SC05_017/func_80188F14; all normalize byte-identical to this shape). Only the two
  * overlay-local data symbols differ (D_801BC522/D_801BC536 here vs D_801C11BA/D_801C11CE
  * there). Caller in this TU (func_801880E0) already declares the matching prototype:
- *   extern s32 *func_8018893C(s32 *, void *, s16, void *, s32);
+ *   extern SPRT *func_8018893C(SPRT *, void *, s16, Unkstruct_8018893C *, s32);
  */
 
-s32 *func_8018893C(s32 *out, void *src, s16 idx, void *w, s32 col)
-{
-    extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
+SPRT *func_8018893C(SPRT *p, void *pos, s16 idx, Unkstruct_8018893C *box, s32 color) {
+    extern s8 guess_g_MenuPanelSizes[][2]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
-    extern u8  guess_g_MenuPanelSizes[]; extern s8 aMenuPanelSizes_s[] __asm__("guess_g_MenuPanelSizes"); // Names ledger: config/names.tsv guess_g_MenuPanelSizes
+    s32 rows = D_80115138[idx];
+    s16 row;
+    s16 i;
+    u16 panel;
 
-    extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTables"); // Names ledger: config/names.tsv guess_g_FrontOrderingTables
-
-
-    /* §37 /s-DEP LATTICE: this store MUST be MEM_IN_STRUCT_P. `out[0] = k` folds `out + 0`
-     * away and expands as a NON-/s mem, which keeps the true_dependence edge to the incoming
-     * 5th-arg slot and pins `lw $v1,0x38($sp)` after it. The target has the arg load AFTER
-     * the out[0] store, i.e. the edge must be DROPPED — sched.c's drop clause needs the store
-     * /s + varying and the load non-/s + fixed-address. A COMPONENT_REF at offset 0 supplies
-     * the /s. */
-
-    s32 c;
-    s16 t;
-    u16 *q;
-    s32 m;
-    volatile u16 *pbh;
-
-    c = D_80115138[idx];
-
-    ((PrimTag *)out)->w = 0x04000000;
-    *((u8 *)out + 0xC) = 0x30;
-    *((u8 *)out + 0xD) = 0x48;
-    *(s16 *)((u8 *)out + 0xE) = 0x4056;
-    out[1] = col | 0x64000000;
-
-    if (c < 10) {
-        /* §135 idiom 9/T3: the fleet decl returns s16; cast at the CALL so the return feeds
-         * `sll $v0,$v0,1` with no `andi`/re-extend. */
-        t = ((s32 (*)(s16)) guess_GetMenuPanelCursorIndex)(idx) * 2;
+    p->tag = 0x04000000;
+    *(u32 *)&p->r0 = color | 0x64000000;
+    p->u0 = 48;
+    p->v0 = 72;
+    p->clut = 0x4056;
+    if (rows < 10) {
+        row = guess_GetMenuPanelCursorIndex(idx) << 1;
     } else {
-        t = (guess_g_MenuPanelCursors[idx * 2] - guess_g_MenuPanelScrollTops[idx]) * 2;
+        row = (guess_g_MenuPanelCursors[idx * 2] - guess_g_MenuPanelScrollTops[idx]) << 1;
     }
+    p->x0 = ((u16 *)pos)[row] - 8;
+    p->y0 = ((u16 *)pos)[row + 1];
+    p->w = p->h = 8;
+    addPrim(&guess_g_FrontOrderingTables[*(volatile u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org[2], p);
+    p++;
 
-    q = (u16 *)(t * 2 + (s32)src);
-    pbh = &guess_g_DoubleBufferIndex;
-    *(s16 *)((u8 *)out + 0x8) = q[0] - 8;
-    *(s16 *)((u8 *)out + 0xA) = q[1];
-    *(s16 *)((u8 *)out + 0x12) = 8;
-    *(s16 *)((u8 *)out + 0x10) = 8;
-
-    /* §36 BITFIELD STORE = THE MASK-ORDER DECOUPLER. The head materializes 0x00FFFFFF
-     * (lui+ori) BEFORE 0xFF000000 (lui) while the body ANDs the dest first. `volatile` on the
-     * index read is what keeps the SECOND *pbh load alive (a plain read cse-folds and the
-     * fn loses 5 ins). */
-    ((PTag_8018893C *)out)->b.addr =
-        ((PTag_8018893C *)(((u32 *)aFrontOrderingTables[*pbh].unk4.v0.org) + 2))->b.addr;
-    ((PTag_8018893C *)(((u32 *)aFrontOrderingTables[*pbh].unk4.v0.org) + 2))->b.addr = (u32)out;
-
-    out += 5;
-    if (c < 10) {
-        return out;
-    }
-
-    m = guess_g_MenuPanel;
-    if (m == idx) {
-        if ((guess_g_MenuFrameCounter & 8) != 0) {
-            s16 j;
-            s32 k;
-            s16 y;
-            s16 eight;
-            u16 *pb;
-            /* §137/§36: m24 is a 2-insn constant, but the natural allocno order puts j/k ahead
-             * of it and rotates $a2/$a3/$t0. Pinning m24 alone restores the whole rotation. */
-            register u32 m24 __asm__("$6");  // !FAKE: pin $6 — NEEDED DIFFERS (P36 rung B tus9) wall:lreg-priority
-            u32 mhi;
-            s32 vsum;
-
-            j = 0;
-            k = m;
-            eight = 8;
-            pb = &guess_g_DoubleBufferIndex;
-            m24 = 0xFFFFFF;
-            mhi = 0xFF000000;
-            /* NOTE: the loop deliberately has NO source pointer of its own. gcc's combine_givs
-             * folds every `out + K` reference into ONE address giv based at out+0x12; adding a
-             * `u8 *p = (u8*)out + 0x12` biv makes `*(s16*)p` use the biv directly, which
-             * survives as a SECOND register (the +1-instruction LENGTH-DRIFT). The giv's base
-             * is the LAST such reference in source order — hence the +8 (`vsum`) store sits
-             * before the 0x10/0x12 stores here even though the scheduler sinks it back. */
-            for (; j < 2; j++) {
-                if (j == 0) {
-                    if (guess_g_MenuPanelScrollTops[k] == 0) {
-                        continue;
-                    }
-                    *((u8 *)out + 0xD) = 0x30;
-                    y = D_801BC522 - 2;
-                } else {
-                    s32 k2 = k * 2;
-                    if (((aMenuPanelSizes_s)[k2] - ((s8 *)guess_g_MenuPanelScrollTops)[k]) < 7) {
-                        continue;
-                    }
-                    *((u8 *)out + 0xD) = 0x38;
-                    y = D_801BC536 + 1;
+    if (rows >= 10 && guess_g_MenuPanel == idx && (guess_g_MenuFrameCounter & 8)) {
+        panel = guess_g_MenuPanel;
+        for (i = 0; i < 2; i++) {
+            if (i == 0) {
+                if (guess_g_MenuPanelScrollTops[panel] == 0) {
+                    continue;
                 }
-                *(s16 *)((u8 *)out + 0xA) = y;
-                __asm__("" ::: "memory");   /* keeps the y store ahead of the 0x64808080 pair */  // !FAKE: barrier memory — NEEDED DIFFERS (P36 rung B tus9) wall:sched1-hoist-sink
-                *(u32 *)out = 0x04000000;
-                *((u8 *)out + 0xC) = 0x78;
-                *(u32 *)((u8 *)out + 0x4) = 0x64808080;
-                *(s16 *)((u8 *)out + 0xE) = 0x4056;
-                vsum = ((Unkstruct_8018893C *)w)->unk8 + ((Unkstruct_8018893C *)w)->unkC - 0xC;
-                *(s16 *)((u8 *)out + 0x8) = vsum;
-                *(s16 *)((u8 *)out + 0x10) = eight;
-                *(s16 *)((u8 *)out + 0x12) = eight;
-                *(u32 *)out = ((*(u32 *)out) & mhi) | (LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) & m24);
-                {
-                    register u32 *op __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B tus9) wall:lreg-priority
-                    op = ((u32 *)aFrontOrderingTables[*pb].unk4.v0.org);
-                    op[2] = (op[2] & mhi) | (((u32)out) & m24);
+                p->v0 = 48;
+                p->y0 = D_801BC522 - 2;
+            } else {
+                if (guess_g_MenuPanelSizes[panel][0] - (s8)guess_g_MenuPanelScrollTops[panel] <= 6) {
+                    continue;
                 }
-                out += 5;
+                p->v0 = 56;
+                p->y0 = D_801BC536 + 1;
             }
+            p->tag = 0x04000000;
+            *(u32 *)&p->r0 = 0x64808080;
+            p->u0 = 120;
+            p->clut = 0x4056;
+            p->x0 = box->unk8 + box->unkC - 12;
+            p->w = 8;
+            p->h = 8;
+            addPrim(&guess_g_FrontOrderingTables[*(volatile u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org[2], p);
+            p++;
         }
     }
-    return out;
+    return p;
 }
 
 extern int func_800D0F8C(int a0);
@@ -1317,41 +1249,35 @@ void func_8018A6C0(s32 a0) {
     }
 }
 
-extern s16 D_8010EDEC;
+extern s16 D_8010EDEC[][6];
 
 void func_8018A788(void) {
     s16 i;
+    u8 item;
+    s16 flags;
+    u8 kind;
+    u16 no;
 
     D_801E2498.unk00 = 0;
-    for (i = 0; i < 0xC; i++) {
-        s32 slot = i + 0x2F;
-        s32 id = guess_GetGameVarByte(slot) & 0xFF;
-        if (id != 0) {
-            s32 t;
-            s32 rb;
-            s16 flags;
-            s32 m;
-            t = id * 12;
-            flags = *(s16 *)((u8 *)&D_8010EDEC + t);
+    for (i = 0; i < 12; i++) {
+        item = guess_GetGameVarByte(i + 0x2F);
+        if (item != 0) {
+            flags = D_8010EDEC[item][0];
             if (flags < 0) {
-                rb = *(u8 *)((u8 *)&D_8010EDF1 + t);
-                m = rb & 0xFF;
+                kind = (&D_8010EDF1)[item * 12];
+                no = kind;
                 if (flags & 0x4000) {
-                    D_801E2498.unk08 = (&D_801DE84C)[id];
-                    D_801E2498.unk0C = (&D_801DE860)[id];
-                    guess_SetGameFlag(m, 1);
-                    func_800D0FE0(slot);
+                    D_801E2498.unk08 = (&D_801DE84C)[item];
+                    D_801E2498.unk0C = (&D_801DE860)[item];
+                    guess_SetGameFlag(no, 1);
+                    func_800D0FE0(i + 0x2F);
                     D_801E2498.unk00 = 2;
-                    return;
                 } else {
-                    s32 sc;
-                    sc = slot;
-                    __asm__("" : "=r"(sc) : "0"(sc));  // !FAKE: launder — NEEDED DIFFERS (P36 rung B tus9) wall:greg-priority
-                    D_801E2498.unk04 = (&D_801DE990)[(rb - 0x14) >> 1];
-                    func_800D0F0C(sc, m);
+                    D_801E2498.unk04 = (&D_801DE990)[(kind - 20) >> 1];
+                    func_800D0F0C(i + 0x2F, no);
                     D_801E2498.unk00 = 1;
-                    return;
                 }
+                break;
             }
         }
     }

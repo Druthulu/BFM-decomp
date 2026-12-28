@@ -2,28 +2,20 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 u8 func_80148824(Unkstruct_80126B58 *arg0)
 {
-    u32 t;
-    s32 hi;
-    s32 lo;
-    register s32 chi __asm__("$5");  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B headers1) wall:expand-hardreg-var
-    register s32 clo __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B headers1) wall:expand-hardreg-var
-    t = arg0->unkAE;
-    hi = (t >> 8) - 0x80;
-    chi = hi;
-    lo = (t & 0xFF) - 0x80;
-    clo = lo;
-    if (hi == 0) {
-        if (lo < 0) {
-            return -clo;
+    s16 x = (arg0->unkAE >> 8) - 128;
+    s16 y = (u8)arg0->unkAE - 128;
+
+    if (x == 0) {
+        if (y < 0) {
+            return -y;
         }
-        return clo;
-    } else if (lo == 0) {
-        if (hi < 0) {
-            return -chi;
-        }
-        return chi;
+        return y;
     }
-    hi = hi * hi;
-    chi = lo * lo;
-    return func_80047D3C(hi + chi);
+    if (y == 0) {
+        if (x < 0) {
+            return -x;
+        }
+        return x;
+    }
+    return func_80047D3C(x * x + y * y);
 }

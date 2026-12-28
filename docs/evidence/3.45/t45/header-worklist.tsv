@@ -1,0 +1,30 @@
+# 3.45 T45.c14: declarations that the method E attempts found wrong or doubtful and that were not changed. For 3.47. evidence ends with how sure it is
+symbol	today	should be	evidence	files
+func_8012B77C	s32 (Rot1CDC *, HiLo32 *, HiLo32 *)	Rot1CDC (HiLo32 *, HiLo32 *), by value	ends *out = t; return out, the hidden result pointer; func_8018655C copies the result out of a temporary; 4 functions cast it so [not proven, no judge run]	52 files, e.g. src/ov_SC01_077/ov_SC01_077.h, src/ov_SC01_084/ov_SC01_084.h
+func_8012B0B4	void (u32 *, int, int)	probably Rot1CDC by value too	returns its pointer in $v0; its caller reuses one stack slot for both results [hypothesis]	76 files, e.g. src/md_SC07_003/md_SC07_003.h, src/ov_SC01_077/ov_SC01_077_jr_8017AE2C.c
+func_80183E68, func_80181BF0, func_8017F0D0, func_8017E8D8	called through ((void (*)(s32 *, s32, s32))F)(out, ..), 12 calls	called by value, as they are defined	callers use rot = F(..): 57 to 80 lines differ today; perhaps the callers' own locals are Rot1CDC too [tried once]	src/ov_SC02_035/ov_SC02_035.h
+guess_g_DoubleBufferIndex	u16	volatile u16 for some readers only	extern volatile u16 in game.h with plain reads: 864 of 4,284 objects differ; the 8 twins of func_8017E804 need the volatile read [refuted for the whole game, T45.c14]	30 files, e.g. include/game.h, src/md_MAIN_003/md_MAIN_003.c
+D_80190048, D_8019004A, D_8019004C, D_8019005A, D_8019005C	five u16	one point list, halfwords, stride 16 bytes	func_80185380 walks it: base kept in $v1, sh 0($v1) at 0x801853FC, sh 16($v1) at 0x80185434 [0 lines differ once linked]	src/ov_SC03_014/ov_SC03_014.h, src/ov_SC03_124/ov_SC03_124.h
+D_80190344	s32	a word inside a command script that starts 0x4C bytes earlier	func_80185380 passes (u8 *)&D_80190344 - 0x4C to func_80178B18 [reading]	src/ov_SC03_014/ov_SC03_014.h, src/ov_SC05_017/ov_SC05_017.h
+guess_g_PlayerPosX, guess_g_PlayerPosY, guess_g_PlayerPosZ, D_80126B96	u16, separate	members of guess_g_PlayerActor: +0x6, +0xA, +0xE, +0x3E	their loads do not move above a store to the actor; the member form matches in all but the symbol [linked-only]	200 files, e.g. src/md_MAIN_018/md_MAIN_018.h, src/md_MAIN_022/md_MAIN_022.h
+D_801AECD8, D_801AECF0	s32[] and s32	one array of actor pointers, D_801AECF0 = D_801AECD8[6]	func_80180E64: the member form matches except for the symbol [linked-only]	src/ov_SC03_121/ov_SC03_121.h
+D_801A1080, D_801A1084, D_801A1088, D_801A108C	s32[] and separate s32	one array, D_801A1080[1..3]	func_8017E464: matches except for the symbols [linked-only]	src/ov_SC05_008/ov_SC05_008.h, src/ov_SC05_018/ov_SC05_018.h
+D_801AAEA8, D_801AAEAC	s32	one Poly12Obj, D_801AAEAC is its c1	func_8018298C and func_8018DBF0 use them so through casts [reading]	src/ov_SC04_000/ov_SC04_000.h
+D_80184D2C	s16[]	u16[]	read with lhu at 0x8017E854 and 0x8017E92C; extern u16 without the casts was IDENTICAL in func_8017E6F4 [judged there, not applied]	4 files, e.g. src/ov_SC03_013/ov_SC03_013.h, src/ov_SC03_030/ov_SC03_030.h
+D_800D3918	u8[]	a DVECTOR (point)	func_80183A98 passes it to func_80183C6C as a point [reading]	7 files, e.g. include/game.h, src/ov_SC02_041/ov_SC02_041_jr_8017BEBC.c
+D_8010EDEC, D_8010EDF1	s16 (or s16[][6]) and u8	one record of 12 bytes, D_8010EDF1 is its byte 5	the four twins of func_8018D0E4 index both with item * 12 [relocation would change, linked-only]	12 files, e.g. src/ov_SC03_001/ov_SC03_001_jr_80189030.c, src/ov_SC03_001/ov_SC03_001_jr_8018B8DC.c
+D_801ED83C, D_801ED840, D_801ED844	s32, separate, in md_SC05_027.h	members +4, +8, +0xC of D_801ED838	D_801ED838 is one Struct801E79D8 since T45.c14 [relocation would change, linked-only]	src/md_SC05_027/md_SC05_027.h
+guess_g_HudShownHp, D_8011F82A, D_8011F82E, D_8011F830	s16/u16, separate	members of guess_g_HudPlayerRecord, +0x3A to +0x40	func_80176D94 and func_801770E0 need them to count as record members [linked-only]	include/game.h
+guess_g_HudPlayerRecord	u8	the player record type	names.tsv: the HUD's copy of the player record [reading]	include/game.h
+D_800A4EF6	s16	perhaps a member of an array or struct	func_8003388C: its load stays below the stores to voice +0xC, +0xE, +0x4 [hypothesis, not tested]	include/game.h
+D_80078F10	scalar	an array of 5 words	func_80035270 walks (&D_80078F10)[i] [reading]	src/800_b_2.c, src/800_c.c
+D_80126B5C	u8 in the including files	s32, first word of a position	func_8018655C reads it as a word beside D_80126B60 and D_80126B64 [reading]	108 files, e.g. src/md_SC07_004/md_SC07_004.h, src/ov_MAIN_012/ov_MAIN_012_jr_80131340.c
+guess_g_MenuPanelScrollTops	u8[]	s8[] or both	the twins of func_8017E804 read it with lbu and with lb [reading]	include/game.h
+func_80177EA4	uint *(uint *, int, uint, s16)	Sp_80175DA8 *(Sp_80175DA8 *, int, s16, s16)	the only caller func_80175AB8 converts the third argument with sll/sra 16; matches with s16 [judged for the definition]	include/overlay.h
+func_80178004	s32 (uint *, uint, s16)	Sp_80175DA8 *(Sp_80175DA8 *, ..)	returns the next free packet [reading]	include/overlay.h
+func_8012EF70	s32 a0	a pointer	the body passes it on as one; callers cast to s32 [reading]	143 files, e.g. src/ov_MAIN_012/ov_MAIN_012.h, src/ov_SC01_000/ov_SC01_000.h
+func_80138ED0	u32 param_2	perhaps u16	both callers in func_80138DE0 pass 16 bit values [not judged]	include/overlay.h
+func_8014E048	u16 *, u16 *	Vec3s *, Vec3s *	the body casts both [reading]	include/overlay.h
+func_8017E804 and its 7 twins	void * second parameter; callers hold the packet as s32 *	DVECTOR * and SPRT *	the callers pass Panel_8017E978.f18, a DVECTOR *; the body reads u16 pairs [reading]	src/ov_SC01_004/ov_SC01_004.h, src/ov_SC07_000/ov_SC07_000.h
+func_8017E3F0	s32 *	the type its body casts to	casts from the parameter [reading]	4 files, e.g. src/ov_SC03_011/ov_SC03_011.h, src/ov_SC03_011/ov_SC03_011_jr_8017C730.c
+func_8017DD80	s16 *	Rec8017DB98 *	callers pass a Rec8017DB98 array [reading]	src/ov_SC06_025/ov_SC06_025.h

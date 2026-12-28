@@ -966,47 +966,13 @@ void func_801863B8(s32 a0) {
 #include "common.h"
 
 /* func_8018655C — ov_SC03_014 / ov_SC03_014_jr_801848E4, 167 ins.
- * Skeleton twin still open: ov_SC03_015 @ 0x8018655C (same 167 ins).
  *
- * Decl provenance (law 2):
- *   guess_FreeActor / func_8012CBCC / func_8012D5E4 / guess_SpawnActor /
- *   rsin / rcos / rand / D_80126B5C / D_80126B64
- *     -> copied verbatim from the host TU (L2712, L3291, L3292, L2524,
- *        L2198, L2197, L951, L356, L3064).
- *   func_8012B77C / guess_GetAngleStepToward / func_8012B370 / guess_SetLocalVelocity /
- *   D_80126B60 -> project-canonical spellings (not present in the host TU).
- *
- * FOUR levers, each byte-measured against match_one:
- *
- * 1. ZERO-ARG guess_FreeActor (early-out).  The `jal guess_FreeActor` at 8018658C has
- *    a *nop* delay slot and no $a0 setup anywhere in its block, while the shared
- *    call at 80186780 does `addu $a0,$s1,$zero`.  So the early-out call passes
- *    NOTHING -- spelled with the TU's own cast idiom against the void*-taking
- *    prototype (same lever as func_80186C4C in this TU, host L3326).
- *
- * 2. `w = sp20[0];` AS ITS OWN STATEMENT.  The target reads sp20 twice with two
- *    widths -- `lh $a1,0x20($sp)` for the first call's arg and `lw $s0,0x20($sp)`
- *    kept live across that call, then `sra $a1,$s0,16` for the second.  Writing
- *    the high half as `sp20[0] >> 16` lets combine fold the shift straight into a
- *    narrow load (`lh 0x22($sp)`) and the sra/lw pair disappears.  Latching the
- *    word into a local first forces the SImode read.
- *
- * 3. FRAME SHAPE: sp10[4] + sp20[2] (24 bytes of locals -> a 0x48 frame).  A bare
- *    `s32 sp20;` gives 0x40 and sp20[3]/sp20[4] both give 0x50; only the [4]+[2]
- *    pair lands sp10 at 0x10, sp20 at 0x20 AND the save area at 0x30.
- *
- * 4. THE SHARED `guess_FreeActor(a0)` IS WRITTEN IN *BOTH* LOOP ARMS, not after the
- *    if/else chain.  Hoisting it out puts the common block AFTER the else-tail and
- *    costs an extra `j` (168 ins).  Duplicated in each arm, jump2's cross-jump
- *    merges them into one block that sits BEFORE the tail, exactly as the target
- *    does -- and the tail then falls straight into the epilogue (cf. law 10/§186:
- *    write the shared tail in the source rather than fighting the tail-merger).
- *
- * 5. REGISTER PINS.  Natural C allocates a0-copy=$s2, i=$s1, t=$s0, r=$s3; the
- *    target wants a0-copy=$s1, i=$s3, t=$s2, r=$s0 (w shares $s0 with r, their
- *    ranges being disjoint).  Declaration order does not move it, so the three
- *    loop pseudos are pinned ($19/$16/$18) and the a0 copy first-fits the one
- *    remaining callee-saved reg, $s1.  The pins cost zero instructions.
+ * THE SHARED `guess_FreeActor(a0)` IS WRITTEN IN *BOTH* LOOP ARMS, not after the
+ * if/else chain.  Hoisting it out puts the common block AFTER the else-tail and
+ * costs an extra `j` (168 ins).  Duplicated in each arm, jump2's cross-jump
+ * merges them into one block that sits BEFORE the tail, exactly as the target
+ * does -- and the tail then falls straight into the epilogue (cf. law 10/§186:
+ * write the shared tail in the source rather than fighting the tail-merger).
  */
 
 #include "../shared/ov/func_8018655C__5fb02634.h"

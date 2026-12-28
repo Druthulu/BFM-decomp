@@ -12,7 +12,7 @@ extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv
 extern u8 *D_80126B10;
 extern s16 D_801274E8;
 extern s32 D_801BA404;
-extern s16 D_801ED838;
+extern Struct801E79D8 D_801ED838;
 extern s32 D_801ED83C;
 extern s32 D_801ED840;
 extern s32 D_801ED844;

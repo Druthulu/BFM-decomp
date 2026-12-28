@@ -1,0 +1,55 @@
+# 3.45 T45.c14: the 53 functions of e-list.tsv, method E (rewritten from the assembly instead of delevered). before/after = lever sites (pins and asm statements), kinds before in brackets; unnatural = what still does not read like an original; cause = for a no match
+file	func	instances	before	after	result	unnatural	cause
+src/shared/ov/func_8012EF70.h	func_8012EF70	141	2 (pinx2)	0	match	(void *)a0: the prototype has s32 for a pointer	-
+src/shared/ov/func_80148824.h	func_80148824	141	2 (pinx2)	0	match	>> 8 for one byte, a (u8) cast for the other	-
+src/shared/ov/func_801778A8.h	func_801778A8	141	2 (pinx2)	0	match	(s16) on y: the union has u16 where SPRT is signed	-
+src/shared/ov/func_8014FD54.h	func_8014FD54	141	1 (pin)	0	match	return 0 twice; (u8)to.pad read back from the SVECTOR pad	-
+src/shared/ov/func_801535F4.h	func_801535F4	141	1 (pin)	1	no match	if / return chain over one s32 flags	13 judge lines without the pin: the original keeps the result in $a0 and a copy in $v1 for the 0x8000 test; cse replaces every copy, the chain is one extended block
+src/shared/ov/func_80177EA4.h	func_80177EA4	141	10 (launder,pinx9)	0	match	packet head written out; uint * cast to the packet type	-
+src/shared/ov/func_8016432C.h	func_8016432C	141	1 (keepalive)	0	match	unk188 = 0 stands in both arms; masks without names	-
+src/shared/ov/func_801777BC.h	func_801777BC	141	1 (pin)	0	match	the clut is written out by hand	-
+src/ov_SC04_018/ov_SC04_018_jr_8018CC40.c	func_8018CDEC	2	1 (pin)	0	match	u16 copy of the u8 kind; D_8010EDF1 is byte 5 of the D_8010EDEC record	-
+src/ov_SC03_014/ov_SC03_014_jr_801848E4.c	func_80185380	2	2 (launderx2)	2	no match	(u8 *)pos - 0x4C; path += 8 with indexes	right only once linked: 28 judge lines, all symbol naming, 4 stores relocate as D_80190048 + n; no real link was checked
+src/shared/ov/func_8014E048.h	func_8014E048	141	2 (keepalive,pin)	0	match	dx | dz tests; Vec3s casts on u16 *; vx = dx then vx = -vx	-
+src/shared/ov/func_80176D94.h	func_80176D94	141	1 (pin)	0	match	the two halfwords are read through one-field views; two spellings of the 16 bit mask	-
+src/shared/ov/func_801770E0.h	func_801770E0	141	1 (pin)	0	match	as func_80176D94	-
+src/shared/ov/func_80138ED0.h	func_80138ED0	141	1 (keepalive)	0	match	a copy of param_3 that moves one prologue instruction; (u16)param_2; pixels starts uninitialised	-
+src/shared/ov/func_80178004.h	func_80178004	141	8 (pinx8)	0	match	returns (s32) of a pointer; uint * passed as the packet type	-
+src/shared/ov/func_8018655C__5fb02634.h	func_8018655C	2	2 (pinx2)	0	match	*(s32 *)&D_80126B5C, a u8 in the headers; (s32) of tables	-
+src/ov_SC01_005/ov_SC01_005_jr_8017ED5C.c	func_8017EFA8	2	5 (barrier,keepalive,pinx3)	0	match	volatile casts on guess_g_DoubleBufferIndex; << 1 for * 2; word writes to tag and colour; pos is void *	-
+src/ov_SC04_018/ov_SC04_018_jr_80188E1C.c	func_80189214	2	4 (keepalive,pinx3)	0	match	volatile casts on guess_g_DoubleBufferIndex; << 1 for * 2; word writes to tag and colour; pos is void *	-
+src/shared/ov/func_8015126C.h	func_8015126C	141	1 (pin)	0	match	two arms with the same x /= 2 (accepted by the brief); event[2] is guess_g_CurrentEvent	-
+src/ov_SC06_018/ov_SC06_018_jr_8017C24C.c	func_8017E3F0	1	1 (pin)	0	match	block-scope extern of D_801D4F18; casts from the s32 * parameter	-
+src/ov_SC02_041/ov_SC02_041_jr_8017BEBC.c	func_801808E0	1	1 (pin)	0	match	(s32)obj for func_8018011C	-
+src/ov_SC03_030/ov_SC03_030_jr_8017AE2C.c	func_8017F5D8	1	3 (pinx3)	0	match	casts to the callees' own view types	-
+src/ov_SC02_035/ov_SC02_035_jr_8017BEBC.c	func_80183E68	1	1 (pin)	0	match	calls go through a cast to void (*)(s32 *, s32, s32); cast on func_8012B77C; (SVECTOR *)(flag - 3)	-
+src/ov_SC03_110/ov_SC03_110_jr_8017FBC8.c	func_80181BF0	1	1 (pin)	0	match	calls go through a cast to void (*)(s32 *, s32, s32); cast on func_8012B77C; (SVECTOR *)(flag - 3)	-
+src/ov_SC04_000/ov_SC04_000_jr_801818E8.c	func_8018298C	1	6 (instructionx2,pinx4)	0	match	(Poly12Obj *)&D_801AAEA8 and a separate D_801AAEAC from the s32 externs; (s32)circle	-
+src/ov_SC04_011/ov_SC04_011_jr_8017D494.c	func_8018DBF0	1	6 (instructionx2,pinx4)	0	match	(Poly12Obj *)&D_801AAEA8 and a separate D_801AAEAC from the s32 externs; (s32)circle	-
+src/ov_SC05_002/ov_SC05_002_jr_8017BEBC.c	func_8017F0D0	1	1 (pin)	0	match	calls go through a cast to void (*)(s32 *, s32, s32); cast on func_8012B77C; (SVECTOR *)(flag - 3)	-
+src/ov_SC06_014/ov_SC06_014_jr_8017BEBC.c	func_8017E8D8	1	1 (pin)	0	match	calls go through a cast to void (*)(s32 *, s32, s32); cast on func_8012B77C; (SVECTOR *)(flag - 3)	-
+src/ov_SC06_025/ov_SC06_025_jr_8017BEBC.c	func_8017DD80	1	2 (barrier,pin)	0	match	cast from the declared s16 * parameter	-
+src/md_MAIN_003/md_MAIN_003.c	func_800CFEB4	1	4 (launder,pinx3)	0	match	16-byte entry read as u16 indices, no type fits	-
+src/ov_SC03_001/ov_SC03_001_jr_8018B8DC.c	func_8018D0E4	1	1 (launder)	0	match	u16 copy of the u8 kind; D_8010EDF1 is byte 5 of the D_8010EDEC record	-
+src/ov_SC03_124/ov_SC03_124_jr_80188544.c	func_8018A788	1	1 (launder)	0	match	u16 copy of the u8 kind; D_8010EDF1 is byte 5 of the D_8010EDEC record	-
+src/ov_SC05_017/ov_SC05_017_jr_8018C694.c	func_8018CDB0	1	1 (launder)	0	match	u16 copy of the u8 kind; D_8010EDF1 is byte 5 of the D_8010EDEC record	-
+src/800.c	func_80015608	1	3 (pinx3)	0	match	len set in both arms; mask &= (u32)pkt; the ch temporary	-
+src/ov_SC03_105/ov_SC03_105_jr_80181C84.c	func_80183A98	1	5 (barrierx5)	0	match	field read as blkDC.w[5]; D_800D3918 is a u8[] used as a point	-
+src/ov_SC03_030/ov_SC03_030_jr_8017AE2C.c	func_80180054	1	9 (launderx7,pinx2)	0	match	p++; p++; for p += 2; (s16)dist in the body	-
+src/md_MAIN_003/md_MAIN_003.c	func_800CFC1C	1	3 (launder,pinx2)	0	match	a bare return; in an s32 function; entry read as u16 indices	-
+src/ov_SC05_008/ov_SC05_008_jr_8017AE2C.c	func_8017E464	1	6 (barrier,pinx5)	0	match	(s16)((rand() & 0x1F) - 48); a pointer per case for D_801A1080	-
+src/ov_SC01_084/ov_SC01_084_jr_8017CA80.c	func_8017EA98	1	4 (pinx4)	0	match	SVECTORs read back as one s32; byte offset beside i; helper names are ours	-
+src/ov_SC03_013/ov_SC03_013_jr_8017C730.c	func_8017E6F4	1	2 (pinx2)	0	match	three CAST_WIDTH; the flags pointer; (u16) on D_80184D2C	-
+src/ov_SC01_004/ov_SC01_004_jr_8017E5B8.c	func_8017E804	1	4 (keepalive,pinx3)	0	match	volatile casts on guess_g_DoubleBufferIndex; << 1 for * 2; word writes to tag and colour; pos is void *	-
+src/ov_SC01_008/ov_SC01_008_jr_8017E6F0.c	func_8017E93C	1	4 (keepalive,pinx3)	0	match	volatile casts on guess_g_DoubleBufferIndex; << 1 for * 2; word writes to tag and colour; pos is void *	-
+src/ov_SC01_009/ov_SC01_009_jr_8017E590.c	func_8017E7DC	1	4 (keepalive,pinx3)	0	match	volatile casts on guess_g_DoubleBufferIndex; << 1 for * 2; word writes to tag and colour; pos is void *	-
+src/ov_SC03_001/ov_SC03_001_jr_8018B8DC.c	func_8018BCD4	1	3 (barrier,pinx2)	0	match	volatile casts on guess_g_DoubleBufferIndex; << 1 for * 2; word writes to tag and colour; pos is void *	-
+src/ov_SC03_124/ov_SC03_124_jr_80188544.c	func_8018893C	1	3 (barrier,pinx2)	0	match	volatile casts on guess_g_DoubleBufferIndex; << 1 for * 2; word writes to tag and colour; pos is void *	-
+src/ov_SC05_017/ov_SC05_017_jr_80188B1C.c	func_80188F14	1	4 (keepalive,pinx3)	0	match	volatile casts on guess_g_DoubleBufferIndex; << 1 for * 2; word writes to tag and colour; pos is void *	-
+src/ov_SC03_121/ov_SC03_121_jr_8017E1D0.c	func_80180E64	1	2 (keepalive,pin)	0	match	one CAST_WIDTH increment beside plain ones; D_801AECD8 holds pointers but is s32[]	-
+src/md_MAIN_003/md_MAIN_003_jr_800D1E18.c	func_800D1E9C	1	1 (barrier)	0	match	draw and area are unused locals; LOH/HIH on D_800EC9A4[12]	-
+src/800.c	func_8001DA34	1	5 (barrierx3,pinx2)	0	match	two unused MATRIX locals; lo/hi serve u and v; vy = y copy	-
+src/800_c.c	func_80035270	1	4 (pinx4)	0	match	entry built by integer addition; three pointers for one record; goto check and goto seek	-
+src/boot.c	main	1	6 (instructionx6)	0	match	pad[6] unused; VECTOR casts; x ? x : 1; the stack switch stays asm in the SPAD_STACK macros	-
+src/800_b_2.c	func_8003388C	1	13 (pinx13)	13	no match	see the candidate	114 judge lines: an $s3/$s4 swap of cmd and pan by global.c priority; note and first product in $v1/$a0; the load of D_800A4EF6 moves above the voice stores
+src/ov_SC06_030/ov_SC06_030_jr_8017C8D0.c	func_8017E120	1	7 (pinx7)	0	match	s32 a0 and p with raw offsets; L with an unused pad; the sound block several times	-

@@ -219,7 +219,7 @@ extern void func_800D1D14(s32, s32);
 extern s32 func_800D1E18(void);
 extern void func_800D1E58(void);
 extern s32 func_800D1E9C(void *);
-extern void func_800D2394(struct S_D2394 *, s16, s16, s16, s32, Unkstruct_80180CD4 *);
+extern void func_800D2394(struct S_D2394 *, s32, s32, s32, s32, Unkstruct_80180CD4 *);
 extern s32 func_800D2454(s32, s32, s32 *);
 extern void func_800D24D0(void);
 extern s32 func_800D2704(s32, s32);

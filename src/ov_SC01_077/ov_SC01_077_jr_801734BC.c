@@ -704,75 +704,16 @@ extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 
 #include "../shared/ov/func_80176D00.h"
 
-/* func_80176D94 (ov_SC01_077) — 152 ins. Port of the MATCHED sibling func_801770E0
- * (src/ov_SC01_077/ov_SC01_077.c:10352, Fable5 crack): the two targets are
- * instruction-ISOMORPHIC (diff = immediates/symbols only). All levers inherited:
- *  - /s-load dep lattice: both D-globals read as struct-member-at-offset-0 (COMPONENT_REF
- *    sets MEM_IN_STRUCT_P on the LOAD) → full store↔load conflict lattice (sched.c:816-864
- *    drop clauses both fail) → tail = source statement order around the loads.
- *  - `dl` multi-set load var (reg_n_sets==2 → no birthing boost → lhu stays at source pos).
- *  - v0m-before-c6055 block: [1]-statement-first with the [0] value precomputed → mask
- *    0xffffff materializes first; c6000dcff pinned $a2 (breaks the sched2 $v1 fixed point).
- *  - head (u16)param_2 (zero_extend) vs tail param_2 & 0xffff (AND) — CSE-dodge, no
- *    cross-call CSE, no 7th callee-save.
- *  - u4/u5 fresh single-set call-result vars (S2 boost → jal delay slots);
- *    c3/cad/cff = $s5/$s4/$s3 pins. param_2/uVar5/iVar6 UNPINNED (natural $s2/$s0/$s1).
- * Constant swaps vs 770E0: 0x6e16{5010,5808,4060,3858}→0x6b56{5040,5808,4060,3858},
- * D_8011F830→guess_g_HudShownHp, D_8011F82E→D_8011F82A, 0xb8→0xad, 0x6055ff00→0x6000dcff,
- * 0x60ff3214→0x600000ff, (iVar6-4)→(iVar6+10), (iVar6-5)→(iVar6+9).
- */
+/* func_80176D94, twin of func_801770E0 (other symbols and constants), 152 ins.
+ * The two HUD halfwords are read as members at offset 0 of a one-halfword view (COMPONENT_REF sets MEM_IN_STRUCT_P on
+ * the load), so the loads keep their source order against the packet stores (sched.c true/anti_dependence). The first call
+ * takes (u16)param_2, the others & 0xFFFF: one spelling for all makes cse share the value in $s5. */
 
 #include "../shared/ov/func_80176D94.h"
 
 #include "../shared/ov/func_80176FF4.h"
 
-// MATCH (152/152) — func_801770E0, Fable5 crack, Phase 24 T7 §G.
-// Was: the regalloc.md §RC-6 NAMED exemplar, CLOSE=47 floor. VERDICT DOWNGRADED: not a
-// pressure-lock — the 47 residual was a MISSING MEMORY-DEPENDENCE LATTICE (wrong dep graph),
-// and once restored every remaining edit was local+monotone: 47 -> 12 -> 10 -> 4 -> MATCH.
-//
-// LEVER 1 (47->12, THE STRUCTURAL KEY — "/s-load dep lattice"):
-//   gcc-2.7.2 expr.c marks INDIRECT_REF-of-PLUS as MEM_IN_STRUCT_P: `p[k]` (k!=0) stores are
-//   mem/s, bare `*p` is not. sched.c:829-907 true/anti_dependence DROP the conflict when one
-//   side is /s+varying(+!QI) and the other non-/s+fixed → `puVar3[k]` stores never order
-//   against a plain `lhu D_global` (fixed-address, non-/s) → both tail lhu's float free and
-//   ~40 insns of store/mul schedule collapse into priority soup (the old "RC-6" 47).
-//   FIX (zero bytes): load the global as a struct member at offset 0 —
-//   `((struct hs*)&D_8011F830)->h` — COMPONENT_REF sets /s on the LOAD; both exception
-//   clauses now fail for every store↔load pair → full conflict lattice: stores before the
-//   load statement hold it down (true deps), stores after stay below it (anti deps).
-//   The whole tail order then equals SOURCE statement order (S1) around the two loads.
-// LEVER 2 (12->10, re-validated old 49->47 lever): compute the [0]-store value into a
-//   block-local `v0m` BEFORE the [1]=0x6055ff00 statement → mask 0xffffff materializes first.
-//   (2-insn split consts have reg_n_sets==2 → never birthing-boosted → they place at the
-//   block top in LUID order; the temp reorders the LUIDs.)
-// LEVER 3 (10->4, the pin): the residual LOOKED like schedule but was ONE local-alloc
-//   first-fit: 0x6055ff00 got $v1 (its window [birth..sw1] missed the $v1 v0m-chain since
-//   sched1 had sw1 above the chain); c6055=$v1 then FORCES sw1 above the chain in sched2
-//   (hard-reg anti-web: sw1 reads $v1, chain writes $v1) — a self-consistent wrong fixed
-//   point. Block-scoped `register u32 c6055 __asm__("$6") = 0x6055ff00;` puts it in $a2
-//   (target), sched2's webs relax, and sw1/lhu/retv/move all fall into place (6 insns).
-//   RC-5 channels clean: narrow scope, $a2 already ever-live (arg reg), no spills.
-// LEVER 4 (4->0): C89 decl-initializer order = LUID order: `u32 v0m = expr;` BEFORE the
-//   pinned c6055 decl puts the mask materialization below the pinned lui/ori → the two
-//   2-insn const pairs land [mask, 0x6055ff00] at the top like the target.
-// Supporting structure (needed, from Ghidra's REAL variable reuse):
-//   - `dl` multi-set (both D-loads through one u32 var) → no birthing boost → the lhu's
-//     stay at source position (a single-set load var sinks to its consumer).
-//   - head uses `(u16)param_2` (zero_extend RTL) vs tail `param_2 & 0xffff` (AND rtl) —
-//     different cse hashes → no cross-call CSE → no 7th callee-save; replaces the old
-//     volatile-asm barrier (which is a FULL scheduling barrier per sched.c ASM_OPERANDS
-//     handling and had warped the tail).
-//   - u4/u5 fresh single-set call-result vars (S2 boost → jal delay slots), c3/cb8/cff
-//     $s5/$s4/$s3 pins for the 777BC extra args: unchanged from the close draft.
-// Negative results (do not retry): unboosting the v0m chain (multi-set va / named+retied
-//   t0c / v0m-reuse-as-mul2-t) regresses 10 -> 35..71 — the target NEEDS the inline
-//   single-set birthing boosts; a retie on a shared const breaks cse-sharing with literal
-//   uses elsewhere (+1 insn) unless ALL uses go through the var.
-// Decl-reconcile notes (unchanged): func_80177784 canonical 4-arg called 3-arg
-//   (cast_call_sites), func_801777BC INCLUDE_ASM 7-arg, D_8011F830/D_8011F82E u16.
-
-/* /s-cast helper anonymized inline below (self-contained for ×134 propagation) */
+/* func_801770E0, twin of func_80176D94, 152 ins: see the note there. */
 #include "../shared/ov/func_801770E0.h"
 
 #include "../shared/ov/func_80177340.h"

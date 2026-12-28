@@ -105,41 +105,35 @@ void func_8018CD74(void *a0) {
 #include "../shared/multi/cls_767854057419.h"
 #undef SHARED_FN
 
-extern s16 D_8010EDEC;
+extern s16 D_8010EDEC[][6];
 
 void func_8018CDEC(void) {
     s16 i;
+    u8 item;
+    s16 flags;
+    u8 kind;
+    u16 no;
 
     D_801E79D8.unk00 = 0;
-    for (i = 0; i < 0xC; i++) {
-        s32 slot = i + 0x2F;
-        s32 id = guess_GetGameVarByte(slot) & 0xFF;
-        if (id != 0) {
-            s32 t;
-            s32 rb;
-            s16 flags;
-            s32 m;
-            t = id * 12;
-            flags = *(s16 *)((u8 *)&D_8010EDEC + t);
+    for (i = 0; i < 12; i++) {
+        item = guess_GetGameVarByte(i + 0x2F);
+        if (item != 0) {
+            flags = D_8010EDEC[item][0];
             if (flags < 0) {
-                rb = *(u8 *)((u8 *)&D_8010EDF1 + t);
-                m = rb & 0xFF;
+                kind = (&D_8010EDF1)[item * 12];
+                no = kind;
                 if (flags & 0x4000) {
-                    D_801E79D8.unk08 = (&D_801E3D60)[id];
-                    D_801E79D8.unk0C = (&D_801E3D74)[id];
-                    guess_SetGameFlag(m, 1);
-                    func_800D0FE0(slot);
+                    D_801E79D8.unk08 = (&D_801E3D60)[item];
+                    D_801E79D8.unk0C = (&D_801E3D74)[item];
+                    guess_SetGameFlag(no, 1);
+                    func_800D0FE0(i + 0x2F);
                     D_801E79D8.unk00 = 2;
-                    return;
                 } else {
-                    register s32 sc __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B tus10) wall:cse-copy-merge
-                    sc = slot;
-                    do { } while (0);  // !FAKE: do-while
-                    D_801E79D8.unk04 = (&D_801E3EA4)[(rb - 0x14) >> 1];
-                    func_800D0F0C(sc, m);
+                    D_801E79D8.unk04 = (&D_801E3EA4)[(kind - 20) >> 1];
+                    func_800D0F0C(i + 0x2F, no);
                     D_801E79D8.unk00 = 1;
-                    return;
                 }
+                break;
             }
         }
     }

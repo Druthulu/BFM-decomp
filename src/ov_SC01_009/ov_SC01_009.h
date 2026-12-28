@@ -831,7 +831,7 @@ extern s32 func_8017DC10(void);
 extern void func_8017DEF0(void);
 extern s32 func_8017E378(void *, s32, s32, s32, s32 *);
 extern s32 func_8017E590(s32, s32);
-extern s32 *func_8017E7DC(s32 *, void *, s16, void *, s32);
+extern SPRT *func_8017E7DC(SPRT *, void *, s16, Unkstruct_8018893C *, s32);
 extern s32 func_8017EB08(s16, s16);
 extern s16 func_8017EF64(void);
 extern s32 func_8017EFC4(s32);

@@ -916,76 +916,37 @@ s32 func_80183A64(s32 *a0, s32 a1, s32 a2) {
  * passed as arg1 of the first func_80183C6C call (guess_g_BoxHitNormalX vs &D_801152B0).
  * Each behaviour: 15/16 of the time run the table lookup, 1/16 of the time
  * nudge field 0xF0 by +-(rand() % 512) around a +0x800 bias.
- *
- * The four zero-byte __asm__ fences are REORG steering, not semantics.  gcc's
- * dbr_schedule (reorg.c fill_eager_delay_slots -> fill_slots_from_thread) will
- * otherwise "steal" the first insn of a branch's target/fall-through thread
- * into the branch's delay slot; the target keeps those two delay slots empty.
- * An ASM_OPERANDS insn is not eligible_for_delay, so a fence at a thread's HEAD
- * blocks the steal.  A fence at a thread's TAIL additionally blocks jump.c
- * cross_jump: find_cross_jump compares ASM_OPERANDS including their source
- * line, so two fences on different lines never match and the merge stops there
- * -- which is why only the SECOND region carries the trailing fence: it keeps
- * the first region's own `addu` alive so fill_simple's backward scan can drop
- * it into that region's `j` delay slot (target 80183B44).
  */
 s32 func_80183A98(void *a0) {
+    Unkstruct_801202A0 *actor = a0;
     s32 flags;
-    s32 s0;
-    s32 s1;
-    struct {
-        s16 x0; /* 0x10(sp) */
-        s16 x2; /* 0x12(sp) */
-    } local;
+    s32 turn;
+    DVECTOR vel;
 
     flags = func_80183CA4((s32)a0);
     if (flags & 0x2000) {
-        if ((rand() & 0xF) != 0) {
-            local.x0 = (s16)(CAST_WIDTH(s32, (u8 *)a0, 0x10) >> 8);
-            local.x2 = (s16)(((Unkstruct_801202A0 *)a0)->unk14.val >> 8);
-            CAST_WIDTH(s32, (u8 *)a0, 0xF0) =
-                func_80183C6C(D_800D3918, &guess_g_BoxHitNormalX) * 2 - func_80183C6C(&local, D_800D3918);
+        if (rand() & 0xF) {
+            vel.vx = actor->unk10.val >> 8;
+            vel.vy = actor->unk14.val >> 8;
+            actor->blkDC.w[5] = func_80183C6C(D_800D3918, &guess_g_BoxHitNormalX) * 2 - func_80183C6C(&vel, D_800D3918);
         } else {
-            s0 = rand() % 512;
-            s1 = CAST_WIDTH(s32, (u8 *)a0, 0xF0) + 0x800;
-            {
-                s32 t;
-                if ((rand() & 1) == 0) {
-                    __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B tus10) wall:dbr-delay-fill
-                    t = s1 - s0;
-                } else {
-                    __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B tus10) wall:dbr-delay-fill
-                    t = s1 + s0;
-                }
-                CAST_WIDTH(s32, (u8 *)a0, 0xF0) = t;
-            }
+            turn = rand() % 512;
+            actor->blkDC.w[5] = actor->blkDC.w[5] + 0x800 + ((rand() & 1) ? turn : -turn);
         }
-    } else if (flags & 0x8000) {
-        if ((rand() & 0xF) != 0) {
-            local.x0 = (s16)(CAST_WIDTH(s32, (u8 *)a0, 0x10) >> 8);
-            local.x2 = (s16)(((Unkstruct_801202A0 *)a0)->unk14.val >> 8);
-            CAST_WIDTH(s32, (u8 *)a0, 0xF0) =
-                func_80183C6C(D_800D3918, &D_801152B0) * 2 - func_80183C6C(&local, D_800D3918);
-        } else {
-            s0 = rand() % 512;
-            s1 = CAST_WIDTH(s32, (u8 *)a0, 0xF0) + 0x800;
-            {
-                s32 t;
-                if ((rand() & 1) == 0) {
-                    __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B tus10) wall:dbr-delay-fill
-                    t = s1 - s0;
-                } else {
-                    __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B tus10) wall:dbr-delay-fill
-                    t = s1 + s0;
-                    __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B tus10) wall:dbr-delay-fill
-                }
-                CAST_WIDTH(s32, (u8 *)a0, 0xF0) = t;
-            }
-        }
-    } else {
-        return 0;
+        return 1;
     }
-    return 1;
+    if (flags & 0x8000) {
+        if (rand() & 0xF) {
+            vel.vx = actor->unk10.val >> 8;
+            vel.vy = actor->unk14.val >> 8;
+            actor->blkDC.w[5] = func_80183C6C(D_800D3918, &D_801152B0) * 2 - func_80183C6C(&vel, D_800D3918);
+        } else {
+            turn = rand() % 512;
+            actor->blkDC.w[5] = actor->blkDC.w[5] + 0x800 + ((rand() & 1) ? turn : -turn);
+        }
+        return 1;
+    }
+    return 0;
 }
 
 

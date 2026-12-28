@@ -574,136 +574,77 @@ void func_8017EA4C(s32 param_1) {
 
 #include "common.h"
 
-/* func_8017EA98 - ov_SC01_084 / ov_SC01_084_jr_8017CA80   (177 ins, MATCH)
- *
- * Layout: the whole 0x10..0x37 local block is one s16[20] (frame -0x48 = 0x10
- * outgoing-arg area + 40 bytes of locals + ra/s1/s0).  Both arms index it with
- * hard offsets: [0..2] = the (guess_g_PlayerPosX, guess_g_PlayerPosY, guess_g_PlayerPosZ) triple, the
- * 3-word "high-half only" struct at &sp10[8] (arm 1) / &sp10[4] (arm 2), and the
- * func_8012B77C output word at &sp10[16] / &sp10[12].
- *
- * Idioms that were load-bearing here:
- *  - The interval scan uses an EXPLICIT byte-offset variable (`off += 4`), not
- *    `tbl[i * 2]`.  With an array subscript, loop.c strength-reduces the address
- *    into two pointer givs (`la`+`addiu` per table); with `(s32)&sym + off` the
- *    address stays `sym($off)` and the assembler expands the lui/addu/lh macro,
- *    which is what the target does.
- *  - abs(): the SECOND difference is computed UNCONDITIONALLY into its own
- *    variable (dz2) so the delay-slot filler takes it from before the branch;
- *    that is what keeps the `bltz` un-inverted and pays for the `j` + duplicated
- *    `addu` in both arms (an `if (t < 0) t = -t;` merge comes out 1 ins short).
- *  - `guess_g_PlayerPosY - 0xA0` is its own statement: written as one expression, fold
- *    reassociates it to `62 - (0xA0 + (x << 5))` (addiu on the shift instead).
- *  - `amt` is computed BEFORE the sp10[5]/[7]/[9] stores (source order is the
- *    sched1 order here); after them, the second `lh 0x70` sinks 3 slots.
- *  - Separate tmp/tmp2: reusing one variable for both `lw`s makes it one
- *    long-lived pseudo, which loses the $a1 copy-preference on the
- *    guess_GetAngleStepToward argument.
- *  - The two $v1/$a0 pins are the last residual: global-alloc ranks the loaded
- *    `*(s16*)(a0+6)` above `dx` by a knife-edge live-length margin and hands it
- *    $v1.  No source shape tried (declared temps, if/else abs, decl order,
- *    ternary, variable merging) moved it; the pins are dead before every call in
- *    scope, and the emitted bytes are the target's, so no §175 exposure.
- */
 extern s16 D_801C7748[];
 
+#define ABS_DIFF(a, b) ((a) - (b) >= 0 ? (a) - (b) : (b) - (a))
+
+/* Turns the actor toward `target` and moves it there; it stops turning within 128 units. */
+static inline void ApproachTarget(Unkstruct_801202A0 *actor, SVECTOR *target, s32 step) {
+    HiLo32 goal[3];
+    SVECTOR rot;
+    s32 turn;
+
+    goal[0].i.hi.s = target->vx;
+    goal[1].i.hi.s = target->vy;
+    goal[2].i.hi.s = target->vz;
+    guess_SetLocalVelocity(actor, (s32)D_8018A6C8);
+    guess_ApplyAccelAndVelocity(actor);
+    if (ABS_DIFF(actor->unk4.i.hi.s, target->vx) + ABS_DIFF(actor->unkC.i.hi.s, target->vz) < 128) {
+        return;
+    }
+    func_8012B77C((Rot1CDC *)&rot, &actor->unk4, goal);
+    turn = *(s32 *)&rot;
+    actor->unk20.m->head.unk10.w.unk10.s = turn;
+    actor->unk20.m->head.unk10.w.unk12.s += guess_GetAngleStepToward(actor->unk20.m->head.unk10.w.unk12.s, turn >> 16, step);
+}
+
+static inline void ApproachPlayerFront(Unkstruct_801202A0 *actor, s32 angle) {
+    SVECTOR target;
+    SVECTOR offset;
+    s32 packed;
+
+    func_8012B0B4((u32 *)&offset, -angle & 0xFFF, 0x400);
+    packed = *(s32 *)&offset;
+    target.vx = guess_g_PlayerPosX;
+    target.vy = guess_g_PlayerPosY;
+    target.vz = guess_g_PlayerPosZ;
+    target.vx = packed;
+    target.vz = packed >> 16;
+    ApproachTarget(actor, &target, 3);
+}
+
+static inline void ApproachAbovePlayer(Unkstruct_801202A0 *actor) {
+    SVECTOR target;
+
+    target.vx = guess_g_PlayerPosX;
+    target.vy = guess_g_PlayerPosY;
+    target.vz = guess_g_PlayerPosZ;
+    target.vy = guess_g_PlayerPosY - 160 - actor->unk70 * 32;
+    ApproachTarget(actor, &target, actor->unk70 * 4 + 6);
+    actor->unk20.m->head.unk4.u &= 0x7FFFFFFF;
+}
+
 void func_8017EA98(s32 a0) {
-
-    s16 sp10[20];
+    Unkstruct_801202A0 *actor = (Unkstruct_801202A0 *)a0;
     s32 i;
+    s32 angle;
     s32 off;
-    s32 ang;
 
-    if (((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C & 1) {
+    if (actor->unk5C.h.unk5C & 1) {
         func_8017ED5C(a0);
         return;
     }
-
     off = 0;
-    ang = D_801C7748[0];
-    for (i = 0; i < 3; i++) {
-        if (ang >= *(s16 *)((s32)&D_8018A6D4 + off) && ang < *(s16 *)((s32)&D_8018A6D6 + off)) {
+    angle = D_801C7748[0];
+    for (i = 0; i < 3; i++, off += 4) {
+        if (angle >= *(s16 *)((u8 *)&D_8018A6D4 + off) && angle < *(s16 *)((u8 *)&D_8018A6D6 + off)) {
             break;
         }
-        off += 4;
     }
-
     if (i == 3) {
-        s32 tmp;
-        s32 tmp2;
-        register s32 dx __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-priority
-        register s32 dz __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-priority
-        s32 dz2;
-        s32 sum;
-
-        func_8012B0B4((u32 *)&sp10[4], -ang & 0xFFF, 0x400);
-        tmp = *(s32 *)&sp10[4];
-        sp10[0] = guess_g_PlayerPosX;
-        sp10[1] = guess_g_PlayerPosY;
-        sp10[2] = guess_g_PlayerPosZ;
-        sp10[0] = tmp;
-        sp10[2] = tmp >> 16;
-        sp10[9] = tmp;
-        sp10[11] = guess_g_PlayerPosY;
-        sp10[13] = tmp >> 16;
-        guess_SetLocalVelocity(a0, (s32)D_8018A6C8);
-        guess_ApplyAccelAndVelocity(a0);
-        dx = CAST_SIGN(s16, a0, 6) - sp10[0];
-        if (dx < 0) {
-            dx = sp10[0] - CAST_SIGN(s16, a0, 6);
-        }
-        dz = CAST_SIGN(s16, a0, 0xE) - sp10[2];
-        dz2 = sp10[2] - CAST_SIGN(s16, a0, 0xE);
-        if (dz >= 0) {
-            sum = dx + dz;
-        } else {
-            sum = dx + dz2;
-        }
-        if (sum >= 0x80) {
-            func_8012B77C(&sp10[16], a0 + 4, &sp10[8]);
-            tmp2 = *(s32 *)&sp10[16];
-            ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)a0)->unk20.p)->head.unk10.w.unk10.u = tmp2;
-            ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)a0)->unk20.p)->head.unk10.w.unk12.u += guess_GetAngleStepToward(*(s16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x12), tmp2 >> 16, 3);
-        }
+        ApproachPlayerFront(actor, angle);
     } else {
-        s32 tmp;
-        s32 tmp2;
-        register s32 dx __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-priority
-        register s32 dz __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-priority
-        s32 dz2;
-        s32 sum;
-        s32 amt;
-
-        sp10[0] = guess_g_PlayerPosX;
-        sp10[1] = guess_g_PlayerPosY;
-        sp10[2] = guess_g_PlayerPosZ;
-        tmp = guess_g_PlayerPosY - 0xA0;
-        tmp = tmp - (((Unkstruct_801202A0 *)a0)->unk70 << 5);
-        sp10[1] = tmp;
-        amt = (((Unkstruct_801202A0 *)a0)->unk70 << 2) + 6;
-        sp10[5] = guess_g_PlayerPosX;
-        sp10[7] = tmp;
-        sp10[9] = guess_g_PlayerPosZ;
-        guess_SetLocalVelocity(a0, (s32)D_8018A6C8);
-        guess_ApplyAccelAndVelocity(a0);
-        dx = CAST_SIGN(s16, a0, 6) - sp10[0];
-        if (dx < 0) {
-            dx = sp10[0] - CAST_SIGN(s16, a0, 6);
-        }
-        dz = CAST_SIGN(s16, a0, 0xE) - sp10[2];
-        dz2 = sp10[2] - CAST_SIGN(s16, a0, 0xE);
-        if (dz >= 0) {
-            sum = dx + dz;
-        } else {
-            sum = dx + dz2;
-        }
-        if (sum >= 0x80) {
-            func_8012B77C(&sp10[12], a0 + 4, &sp10[4]);
-            tmp2 = *(s32 *)&sp10[12];
-            ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)a0)->unk20.p)->head.unk10.w.unk10.u = tmp2;
-            ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)a0)->unk20.p)->head.unk10.w.unk12.u += guess_GetAngleStepToward(*(s16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x12), tmp2 >> 16, amt);
-        }
-        *(s32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 4) &= 0x7FFFFFFF;
+        ApproachAbovePlayer(actor);
     }
 }
 

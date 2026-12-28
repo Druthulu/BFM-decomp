@@ -605,42 +605,28 @@ s32 func_8017DB98(s32 a0, s32 a1)
 
 void func_8017DD80(s16 *param_1)
 {
-    u16 sVar1;
-    s16 uVar2;
-    register s16 *puVar3 __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B tus9) wall:sched1-order
-    s16 *puVar4;
-    s16 *puVar7;
-    s32 iVar5;
-    s32 iOff;
-    s16 stackBuf[8];
+    Rec8017DB98 *rec = (Rec8017DB98 *)param_1;
+    RECT rect;
+    u16 *src;
+    u16 *dst;
+    u16 *pal;
+    s32 i;
 
-    if (param_1 != (s16 *)0x0) {
-        sVar1 = *param_1;
-        while (sVar1 != 0xFF) {
-            iVar5 = 0;
-            if (sVar1 == 9) {
-                puVar4 = *(s16 **)(param_1 + 6);
-                iOff = param_1[4] * 4;
-                puVar7 = (s16 *)((s32)puVar4 + iOff);
-                __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B tus9) wall:dbr-delay-fill
-                if (0 < param_1[4]) {
-                    puVar3 = puVar7;
-                    do {
-                        iVar5 = iVar5 + 1;
-                        uVar2 = *puVar4;
-                        puVar4 = puVar4 + 1;
-                        *puVar3 = uVar2;
-                        puVar3 = puVar3 + 1;
-                    } while (iVar5 < param_1[4]);
+    if (rec != NULL) {
+        while (rec->tag != 0xFF) {
+            if (rec->tag == 9) {
+                src = rec->base;
+                pal = dst = src + rec->n * 2;
+                for (i = 0; i < rec->n; i++, src++, dst++) {
+                    *dst = *src;
                 }
-                stackBuf[0] = param_1[2];
-                stackBuf[1] = param_1[3];
-                stackBuf[2] = param_1[4];
-                stackBuf[3] = param_1[5];
-                func_800599B8((RECT *)stackBuf, puVar7);
+                rect.x = rec->x;
+                rect.y = rec->y;
+                rect.w = rec->n;
+                rect.h = rec->h;
+                func_800599B8(&rect, pal);
             }
-            param_1 = param_1 + 8;
-            sVar1 = *param_1;
+            rec++;
         }
     }
 }

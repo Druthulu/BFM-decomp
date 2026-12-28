@@ -262,11 +262,16 @@ def _norm(body, names):
 INLINE = re.compile(r"\b(?:inline|__inline|__inline__)\b")
 
 
+INLINE_ONLY = re.compile(r"\b(?:static|extern)\b")
+
+
 def is_inline(masked, end):
-    """Does the head whose `(` ends at `end` say inline? The whole head is read, from the end of the statement, block or directive before it: the
-    word may stand on a line above the name (T40.c13)."""
+    """Is the head whose `(` ends at `end` a static or extern inline? The whole head is read, from the end of the statement, block or directive
+    before it: the word may stand on a line above the name (T40.c13). A plain inline is a definition: gcc 2.7.2 also emits it out of line, so
+    it owns an address (3.45 T45.c14, func_80177784 and func_801777BC)."""
     k = max(masked.rfind(c, 0, end) for c in ";{}")
-    return bool(INLINE.search(re.sub(r"(?m)^[ \t]*#.*$", "", masked[k + 1:end])))
+    head = re.sub(r"(?m)^[ \t]*#.*$", "", masked[k + 1:end])
+    return bool(INLINE.search(head) and INLINE_ONLY.search(head))
 
 
 def def_spans(masked):
@@ -3226,15 +3231,17 @@ def selftest():
           'INCLUDE_ASM("asm/x", func_80128400);\nSETTER(func_8012AD64, 0x34, s16)\n'
           '#define SHARED_FN func_80037334\n#include "../shared/main/func_80037004__a0744d60.h"\n#undef SHARED_FN\n'
           'void\nfunc_80128500(void)\n{\n}\n'
-          # inline helpers in every spelling own no address; the function after one does
+          # static inline helpers in every spelling own no address; the function after one does
           'static inline void helperA(s32 *p) { *p = 0; }\nstatic __inline__ int helperB(void) { return 1; }\nstatic __inline int helperC(void)\n{ return 1; }\n'
           'static inline s32\nhelperD(void)\n{\n    return 1;\n}\n__inline__\nstatic s32 helperE(p)\ns32 p;\n{\n    return p;\n}\n'
-          'static inline void helperF(void);\n#define inline\nvoid\nfunc_80128600(void)\n{\n}\n')
+          'static inline void helperF(void);\n#define inline\nvoid\nfunc_80128600(void)\n{\n}\n'
+          # a plain inline owns its address (3.45 T45.c14)
+          'inline void *func_80128700(s32 *p) { return p; }\n')
     sd = {"src/shared/main/func_80037004__a0744d60.h": ["SHARED_FN"], "src/shared/engine_core.h": []}
     recs = scan_text(tu, "src/fx_A/x.c", shared_defs=sd)
     want = {("macro", "func_80128158"), ("def", "func_80128218"), ("def", "func_80128300"), ("stub", "func_80128400"),
             ("macro-param", "func_8012AD64"), ("param-include", "func_80037334"), ("def", "func_80128500"),
-            ("def", "func_80128600")}
+            ("def", "func_80128600"), ("def", "func_80128700")}
     gotset = {(r["form"], r["name"]) for r in recs}
     if gotset != want:
         print(f"selftest: scanner: got {sorted(gotset)}\n          want {sorted(want)}"); ok -= 1

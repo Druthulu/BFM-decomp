@@ -1417,7 +1417,6 @@ typedef struct {
         struct { u16 unk0; u8 unk2; u8 unk3; u8 pad4[0x4]; s32 unk8; s32 unkC; u16 unk10; u16 unk12; u16 unk14; u16 unk16; void (*unk18)(void); u8 pad1C[0x4]; void (*unk20)(void); } v1;
     } unk0;
 } Blob36; /* size = 0x24 */
-typedef Col4_8017F8BC CVecDA34;
 typedef struct { s32 stat; union { u32 w; u16 h[2]; u8 b[4]; } val; } CardSlot; /* val.h[1] / val.b[3]: its upper half / top byte read apart (src/800_b.c:637-638; T22.c53 j18) */
 typedef struct RecDA34 {
     /* 0x0000 */ union {
@@ -1818,7 +1817,6 @@ typedef SVECTOR SV_80017930;
 typedef SVECTOR SV_80021174;
 typedef M8_801312D0 SV_80021284;
 typedef M8_801312D0 SV_EA14;
-typedef SVECTOR SVecDA34;
 typedef SVECTOR SVec_80021D38;
 typedef struct {
     u8  pad0;
@@ -4426,7 +4424,6 @@ typedef struct {
     /* 0x000e */ s16 unkE;
 } Unkstruct_80039308_5; /* size = 0x10 */
 
-typedef Unkstruct_8018893C Unkstruct_8017E93C; /* size = 0x10 */
 
 
 typedef Unkstruct_8011D030 Unkstruct_8017E640; /* size = 0x4 */
@@ -4686,4 +4683,12 @@ typedef struct {
     /* 0x0035 */ u8 pad35[0x3];
 } Src_8001751C; /* size unproven (0x38 by the four-vertex Src_80017930) */
 typedef struct { u8 kind; u8 pad1[2]; u8 arg; } Unkstruct_8006451C; /* size = 0x4: sound message (func_8002DC68 dispatches on kind) */
+/* 3.45 T45.c14: moved here from src/shared/engine_types.h (md_SC05_027 reads the same record) */
+typedef struct {
+    /* 0x0000 */ s16 unk00;
+    /* 0x0002 */ u8 pad2[0x2];
+    /* 0x0004 */ s32 unk04;
+    /* 0x0008 */ s32 unk08;
+    /* 0x000c */ s32 unk0C;
+} Struct801E79D8; /* size = 0x10 */
 #endif /* STRUCT_TYPES_H */
