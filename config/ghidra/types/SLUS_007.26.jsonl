@@ -256,7 +256,6 @@
 {"k":"type","kind":"union","path":"/bfm/COORD2_8001EFE0__flg","size":4,"packed":false,"fields":[{"len":4,"name":"u","type":"/bfm/u32","comment":null},{"len":4,"name":"s","type":"/bfm/s32","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/CVEC","base":"/bfm/Col4_8017F8BC"}
 {"k":"type","kind":"struct","path":"/bfm/CVECTOR","size":4,"packed":false,"fields":[{"off":0,"len":1,"name":"r","type":"/bfm/u8","comment":null},{"off":1,"len":1,"name":"g","type":"/bfm/u8","comment":null},{"off":2,"len":1,"name":"b","type":"/bfm/u8","comment":null},{"off":3,"len":1,"name":"cd","type":"/bfm/u8","comment":null}]}
-{"k":"type","kind":"typedef","path":"/bfm/CVecDA34","base":"/bfm/Col4_8017F8BC"}
 {"k":"type","kind":"typedef","path":"/bfm/CVec_80186E9C","base":"/bfm/Col4_8017F8BC"}
 {"k":"type","kind":"struct","path":"/bfm/CardSlot","size":8,"packed":false,"fields":[{"off":0,"len":4,"name":"stat","type":"/bfm/s32","comment":null},{"off":4,"len":4,"name":"val","type":"/bfm/CardSlot__val","comment":null}]}
 {"k":"type","kind":"union","path":"/bfm/CardSlot__val","size":4,"packed":false,"fields":[{"len":4,"name":"w","type":"/bfm/u32","comment":null},{"len":4,"name":"h","type":"/bfm/u16[2]","comment":null},{"len":4,"name":"b","type":"/bfm/u8[4]","comment":null}]}
@@ -784,7 +783,6 @@
 {"k":"type","kind":"typedef","path":"/bfm/PTag_801833F0","base":"/bfm/PrimTag"}
 {"k":"type","kind":"typedef","path":"/bfm/PTag_801843D8","base":"/bfm/PrimTag"}
 {"k":"type","kind":"typedef","path":"/bfm/PTag_8018478C","base":"/bfm/PrimTag"}
-{"k":"type","kind":"typedef","path":"/bfm/PTag_8018893C","base":"/bfm/PrimTag"}
 {"k":"type","kind":"typedef","path":"/bfm/PTag_80188C04","base":"/bfm/PrimTag"}
 {"k":"type","kind":"typedef","path":"/bfm/PTag_8018B028","base":"/bfm/PrimTag"}
 {"k":"type","kind":"typedef","path":"/bfm/PTag_8018B23C","base":"/bfm/PrimTag"}
@@ -1383,7 +1381,6 @@
 {"k":"type","kind":"typedef","path":"/bfm/SVec8_8018E8A0","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/SVec8_8018E8A0_80184FF0","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/SVec8_8018E8A0_801869CC","base":"/bfm/SVECTOR"}
-{"k":"type","kind":"typedef","path":"/bfm/SVecDA34","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/SVecX","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/SVec_59F4","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/SVec_80021D38","base":"/bfm/SVECTOR"}
@@ -2949,7 +2946,6 @@
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017E6EC_3","base":"/bfm/SubRec_801EB5C8_8017D7EC"}
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017E6EC_5","base":"/bfm/GroupRec_801EB5C8"}
 {"k":"type","kind":"struct","path":"/bfm/Unkstruct_8017E908","size":64,"packed":false,"fields":[{"off":0,"len":3,"name":"pad0","type":"/bfm/u8[3]","comment":null},{"off":3,"len":1,"name":"unk3","type":"/bfm/u8","comment":null},{"off":4,"len":60,"name":"pad4","type":"/bfm/u8[60]","comment":"pool element 0x40 (D_80192D28)"}]}
-{"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017E93C","base":"/bfm/Unkstruct_8018893C"}
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017E97C","base":"/bfm/SubRec_801EB5C8_8017D7EC"}
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017E97C_2","base":"/bfm/GroupRec_801EB5C8"}
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017EA88_4","base":"/bfm/Dst"}
@@ -3502,7 +3498,6 @@
 {"k":"type","kind":"struct","path":"/bfm/W50_80181E04__w__h","size":4,"packed":false,"fields":[{"off":0,"len":2,"name":"lo","type":"/bfm/u16","comment":null},{"off":2,"len":2,"name":"hi","type":"/bfm/u16","comment":null}]}
 {"k":"type","kind":"struct","path":"/bfm/W8_","size":1,"packed":false,"fields":[{"off":0,"len":1,"name":"v","type":"/bfm/u8","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/W8_md_MAIN_025_800CB300","base":"/bfm/SVECTOR"}
-{"k":"type","kind":"typedef","path":"/bfm/W_8018BCD4","base":"/bfm/PrimTag"}
 {"k":"type","kind":"typedef","path":"/bfm/W_S40_8018B238_80188478","base":"/bfm/PrimTag"}
 {"k":"type","kind":"typedef","path":"/bfm/W_S40_8018B238_80188778","base":"/bfm/PrimTag"}
 {"k":"type","kind":"typedef","path":"/bfm/Work_8017E550","base":"/bfm/Pair16"}
