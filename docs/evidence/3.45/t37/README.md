@@ -1,4 +1,6 @@
-# 3.45 T37: the light table without its inner names (not landed)
+# 3.45 T37: the light table without its inner names (landed by T46)
+**Landed 2026-12-28 in 3c71e88892 (T46) with the developer's yes; proof in ../t46/linked.tsv.** Below: the state T37 left.
+
 T37 landed `extern GsF_LIGHT D_800A5E88[3];` (include/game.h) in 9bd0ff4726. The names inside the table (D_800A5E8C to D_800A5EB6) are still used,
 because an object file relocates against the name its source uses: replacing one changes the object, though not the linked game.
 

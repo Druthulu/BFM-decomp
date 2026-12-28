@@ -1,0 +1,59 @@
+# Tables of the same kind the approval of 2026-12-28 does not cover (T46.c3; unchanged in the source)
+Each is read as three u16 arrays (+0, +2, +4) and, unlike the spawn table, has a fourth name at +6 (`s16 []`) with readers of its own: `SVECTOR` would put data in `.pad`; a struct of its own is the other choice.
+Retyping them would match only once linked, so it needs the developer. Below: overlay, symbols and functions.
+- First plant was void: config/symbols.ov_SC02_037.txt has no newline at its end, the planted line joined the last one, extract failed, the old image stayed (all yes). Start the appended text with a newline.
+- `decl_headers.py remap --apply`: 35 rows of config/struct_dispositions.tsv. By hand: Unkstruct_8012E688, ov_SC03_099.h lines 255-257 -> line 255.
+- Gates rc 0: decl_headers --check, lever_census, sig_evidence (census, --check), type_census. No ratchet touched.
+- Not touched: docs/leverage.tsv (generated ranking) still lists the +2/+4 names.
+## Not approved, left as `u16 []`: for the developer
+- The table 0xF0 bytes on, three names (+0 / +2 / +4), one function per overlay:
+  - ov_SC02_026 D_801AA24C / 4E / 50, func_80181030
+  - ov_SC02_027 D_801AD76C / 6E / 70, func_80185344
+  - ov_SC02_028 D_801A760C / 0E / 10, func_80185D28
+  - ov_SC02_035 D_80196D7C / 7E / 80, func_8017EE84
+  - ov_SC02_037 D_801C13DC / DE / E0, func_801832B8
+  - ov_SC03_089 D_801A1ADC / DE / E0, func_80183838
+  - ov_SC03_090 D_801A0F84 / 86 / 88, func_80183514
+  - ov_SC03_091 D_801A3FB0 / B2 / B4, func_801843BC
+  - ov_SC03_092 D_801AD788 / 8A / 8C, func_801827E4
+  - ov_SC03_093 D_801A25C8 / CA / CC, func_80180FC4
+  - ov_SC03_094 D_801A6D04 / 06 / 08, func_8018020C
+  - ov_SC03_095 D_80192F0C / 0E / 10, func_8017F58C
+  - ov_SC03_096 D_80190900 / 02 / 04, func_8017E990
+  - ov_SC03_097 D_8019C9E8 / EA / EC, func_80183CEC
+  - ov_SC03_098 D_8019C170 / 72 / 74, func_80180A14
+  - ov_SC03_099 D_80198998 / 9A / 9C, func_8017EC78
+  - ov_SC03_100 D_801A0464 / 66 / 68, func_801806A4
+  - ov_SC03_101 D_80196900 / 02 / 04, func_8017FA88
+  - ov_SC03_102 D_8019790C / 0E / 10, func_80182C74
+  - ov_SC03_103 D_801A0404 / 06 / 08, func_8017FEE4
+  - ov_SC03_104 D_8019D64C / 4E / 50, func_80187688
+- Three more, same reads:
+  - ov_SC03_093 D_80189C2C / 2E / 30, func_8017F124
+  - ov_SC03_094 D_8018B6B4 / B6 / B8, func_8017EAEC
+  - ov_SC03_095 D_80184A44 / 46 / 48, func_8017D618
+- All 24 have a fourth name at +6, `s16 []`, in use (the approved table has none): read by the function above into `unk1C` and by at least one more, so `SVECTOR` would put data in `.pad`; a struct of its own is the other choice. Symbol and readers:
+  - ov_SC02_026 D_801AA252: func_80181030, func_80181148
+  - ov_SC02_027 D_801AD772: func_80185344, func_8018545C
+  - ov_SC02_028 D_801A7612: func_80185D28, func_80185E40
+  - ov_SC02_035 D_80196D82: func_8017EE84, func_8017EF9C
+  - ov_SC02_037 D_801C13E2: func_801832B8, func_801833D0
+  - ov_SC03_089 D_801A1AE2: func_80183838, func_80183950
+  - ov_SC03_090 D_801A0F8A: func_80183514, func_8018362C
+  - ov_SC03_091 D_801A3FB6: func_801843BC, func_801844D4
+  - ov_SC03_092 D_801AD78E: func_801827E4, func_801828FC
+  - ov_SC03_093 D_801A25CE: func_80180FC4, func_801810DC
+  - ov_SC03_094 D_801A6D0A: func_8018020C, func_80180324
+  - ov_SC03_095 D_80192F12: func_8017F58C, func_8017F6A4
+  - ov_SC03_096 D_80190906: func_8017E990, func_8017EAA8
+  - ov_SC03_097 D_8019C9EE: func_80183CEC, func_80183E04
+  - ov_SC03_098 D_8019C176: func_80180A14, func_80180B2C
+  - ov_SC03_099 D_8019899E: func_8017EC78, func_8017ED90
+  - ov_SC03_100 D_801A046A: func_801806A4, func_801807BC
+  - ov_SC03_101 D_80196906: func_8017FA88, func_8017FBA0
+  - ov_SC03_102 D_80197912: func_80182C74, func_80182D8C
+  - ov_SC03_103 D_801A040A: func_8017FEE4, func_8017FFFC
+  - ov_SC03_104 D_8019D652: func_80187688, func_801877A0
+  - ov_SC03_093 D_80189C32: func_8017F124, func_8017F23C
+  - ov_SC03_094 D_8018B6BA: func_8017EAEC, func_8017EC00
+  - ov_SC03_095 D_80184A4A: func_8017D618, func_8017D758, func_8017D804
