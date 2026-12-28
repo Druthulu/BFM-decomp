@@ -705,3 +705,19 @@ family	object	offset	REV symbol	new symbol	REV address	new address	instructions 
 80171520	build/src/ov_SC01_077/ov_SC01_077_jr_8016AB6C.o	+0x4c	D_800A5E98+0x0	D_800A5E88+0x10	800A5E98	800A5E98	yes	yes	NO
 801716AC	build/src/ov_SC01_077/ov_SC01_077_jr_8016AB6C.o	+0x28	D_800A5E94+0x0	D_800A5E88+0xC	800A5E94	800A5E94	yes	yes	NO
 80184F08	build/src/ov_SC01_077/ov_SC01_077_jr_80183CF4.o	+0x120	D_801DA8E8+0x0	D_801DA7C8+0x120	801DA8E8	801DA8EC	yes	NO	NO
+# The control of T46.c3, the spawn table: D_801C12EC 4 too high in ov_SC02_037 only, extracted and linked again. The name is a label of the overlay's data, so
+# `D_801C12EC = 0x801C12F0;` in config/symbols.ov_SC02_037.txt goes with `D_PLANTED = 0x801C12EC;` beside it. SHA1 of ov_SC02_037 came out
+# 3f28728ea17d7403e810307e0c46bc5ff4aff936, config/check.ov_SC02_037.sha says b0c5394ae23cd5f0cbb32687f61bca669151bf5f; six bytes of the image differ, one for each
+# of the two functions' three reads. The overlay's 10 rows follow: the spawn table's 2 say NO in the addresses and the SHA1, the 8 of the light table in the SHA1
+# only; the other 736 rows of that run are linked.tsv's. With both lines gone and the overlay extracted and linked again the SHA1 is equal and the table is
+# linked.tsv's, byte for byte.
+80144B9C	build/src/ov_SC02_037/ov_SC02_037_o0d.o	+0x5b4	D_800A5E8C+0x0	D_800A5E88+0x4	800A5E8C	800A5E8C	yes	yes	NO
+8017129C	build/src/ov_SC02_037/ov_SC02_037_jr_8016AE5C.o	+0x4c	D_800A5E98+0x0	D_800A5E88+0x10	800A5E98	800A5E98	yes	yes	NO
+80171520	build/src/ov_SC02_037/ov_SC02_037_jr_8016AE5C.o	+0x4c	D_800A5E98+0x0	D_800A5E88+0x10	800A5E98	800A5E98	yes	yes	NO
+801716AC	build/src/ov_SC02_037/ov_SC02_037_jr_8016AE5C.o	+0x28	D_800A5E94+0x0	D_800A5E88+0xC	800A5E94	800A5E94	yes	yes	NO
+80182168	build/src/ov_SC02_037/ov_SC02_037_jr_8017AE2C.o	+0x60	D_801C12EE+0x0	D_801C12EC+0x2	801C12EE	801C12F2	yes	NO	NO
+80182FCC	build/src/ov_SC02_037/ov_SC02_037_jr_8017AE2C.o	+0x9c	D_801C12EE+0x0	D_801C12EC+0x2	801C12EE	801C12F2	yes	NO	NO
+80183904	build/src/ov_SC02_037/ov_SC02_037_jr_8017AE2C.o	+0x10	D_800A5EA8+0x0	D_800A5E88+0x20	800A5EA8	800A5EA8	yes	yes	NO
+801839B4	build/src/ov_SC02_037/ov_SC02_037_jr_8017AE2C.o	+0x10	D_800A5EA8+0x0	D_800A5E88+0x20	800A5EA8	800A5EA8	yes	yes	NO
+80183A64	build/src/ov_SC02_037/ov_SC02_037_jr_8017AE2C.o	+0x78	D_800A5E90+0x0	D_800A5E88+0x8	800A5E90	800A5E90	yes	yes	NO
+80183B1C	build/src/ov_SC02_037/ov_SC02_037_jr_8017AE2C.o	+0x6c	D_800A5E90+0x0	D_800A5E88+0x8	800A5E90	800A5E90	yes	yes	NO

@@ -2700,9 +2700,9 @@ void func_80182168(Unkstruct_801202A0 *a0) {
         return;
     }
     guess_ClearVelocityAndSetGravity(a0);
-    a0->unk10.i.hi.u = D_801C12EC[a0->unkFC.h * 4];
-    a0->unk14.i.hi.u = D_801C12EE[a0->unkFC.h * 4];
-    a0->unk18.i.hi.u = D_801C12F0[a0->unkFC.h * 4];
+    a0->unk10.i.hi.u = D_801C12EC[a0->unkFC.h].vx;
+    a0->unk14.i.hi.u = D_801C12EC[a0->unkFC.h].vy;
+    a0->unk18.i.hi.u = D_801C12EC[a0->unkFC.h].vz;
 
     switch (a0->unk70) {
     case 0:
@@ -3037,9 +3037,9 @@ void func_80182FCC(void *a0) {
         ((void (*)(void *, s32, s32))func_8012E688)(a0, 0x679, 0);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((void (*)(void *))guess_ClearVelocityAndSetGravity)(a0);
-        ((Unkstruct_801202A0 *)a0)->unk10.i.hi.u = D_801C12EC[((Unkstruct_801202A0 *)a0)->unkFC.h * 4];
-        ((Unkstruct_801202A0 *)a0)->unk14.i.hi.u = D_801C12EE[((Unkstruct_801202A0 *)a0)->unkFC.h * 4];
-        ((Unkstruct_801202A0 *)a0)->unk18.i.hi.u = D_801C12F0[((Unkstruct_801202A0 *)a0)->unkFC.h * 4];
+        ((Unkstruct_801202A0 *)a0)->unk10.i.hi.u = D_801C12EC[((Unkstruct_801202A0 *)a0)->unkFC.h].vx;
+        ((Unkstruct_801202A0 *)a0)->unk14.i.hi.u = D_801C12EC[((Unkstruct_801202A0 *)a0)->unkFC.h].vy;
+        ((Unkstruct_801202A0 *)a0)->unk18.i.hi.u = D_801C12EC[((Unkstruct_801202A0 *)a0)->unkFC.h].vz;
     }
 }
 
