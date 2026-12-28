@@ -322,3 +322,4 @@ Approved: 2026-12-28   Planner: claude-opus-5-6/xhigh   Plan-hash: 246e1b72cd2c4
 - 2026-12-28 router: T45 next -> done
 - 2026-12-28 router: T37 next -> done
 - 2026-12-28 router: T46 next -> done
+- 2026-12-28 router: T12: the developer lifted the hold of 2026-12-02 on the day-1 lessons (2026-12-28, R336): the wiki and docs/how-to-ai-decomp/ also teach shared headers once from day 1 and naming from the first match, by rewriting the pages that teach the old way (R554). The kit's own pages stay with 3.50.
