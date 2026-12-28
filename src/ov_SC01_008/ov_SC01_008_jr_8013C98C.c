@@ -122,7 +122,6 @@ extern s32 D_800A5E60;
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (90 ins, relocation-masked)
 
-extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 extern u8 guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
 
 #include "../shared/ov/func_8013E6AC.h"
@@ -157,12 +156,10 @@ extern u8 guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (sVar2 pinned to $v0 forces in-place sll/sra sign-ext scratch)
 
-extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
 
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
 extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
-extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 
 #include "../shared/ov/func_8013EB7C.h"

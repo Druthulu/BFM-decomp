@@ -20,11 +20,9 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
 extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
 extern void ApplyMatrixSV(void *, void *, void *);
 extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 extern u8 guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
 extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
-extern s16 D_8011514C;
 extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 extern s32 guess_TestGameFlag(s32 arg);
 

@@ -193,7 +193,6 @@ void func_8017D384(void) {
 }
 
 void func_8017D3F4(void) {
-    extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
     extern s32 D_801F32C0;
     extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 
@@ -226,9 +225,6 @@ void func_8017D47C(void) {
     extern s16 guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
     extern s16 guess_g_MenuPanelCursors[][1]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
     extern u8  guess_g_MenuPanelSizes[]; extern s16 aMenuPanelSizes_hs __asm__("guess_g_MenuPanelSizes"); // Names ledger: config/names.tsv guess_g_MenuPanelSizes
-    extern u16 D_8011514A;
-    extern u16 D_8011514C;
-    extern u16 D_8011515A;
 
     /* COMPONENT_REF -> unconditional MEM_IN_STRUCT_P on the base store, so the
        fixed-address D_80115126 load may hoist above it (sched.c true_dependence
@@ -365,8 +361,6 @@ void func_8017D47C(void) {
  */
 
 void func_8017D730(void) {
-    extern u8    D_8011514A;
-    extern u8    D_8011514C;
     extern s16   D_8011515C[];
 
     s16 i;
@@ -378,7 +372,7 @@ void func_8017D730(void) {
     switch (D_80115139) {
     case 7:
         {
-            s32 sel = D_8011514A;
+            s32 sel = LOBU(D_8011514A);
             s32 t;
             s32 u;
 
@@ -388,7 +382,7 @@ void func_8017D730(void) {
             D_801E8E5C = u;
             t = D_801F3188;
             if (t == 0) {
-                D_8011514C = 0;
+                LOBU(D_8011514C) = 0;
             }
         }
         break;
@@ -406,7 +400,7 @@ void func_8017D730(void) {
                 strcpy((char *)(i * 36 + (s32)s), d);
             }
 
-            sel = D_8011514A;
+            sel = LOBU(D_8011514A);
             sel = D_801F32C4[sel];
             n = D_801E8F2C[sel];
             table = D_801E8F34[sel];
@@ -428,7 +422,7 @@ void func_8017D730(void) {
             }
 
             if (D_801F3188 == 0) {
-                D_8011514C = 0;
+                LOBU(D_8011514C) = 0;
             }
         }
         break;
@@ -445,7 +439,6 @@ void func_8017D730(void) {
 
 extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
-extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 
 void func_8017D93C(void) {
@@ -503,7 +496,6 @@ void func_8017D93C(void) {
 void func_8017DA8C(void) {
     extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
-    extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 
     u16 idx;
     s32 pad[2];
@@ -551,7 +543,6 @@ void func_8017DBB8(void) {
 
 s32 func_8017DC10(void) {
 
-    extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
     s32 flags;
     s32 val;
     u16 *p11a;
@@ -759,7 +750,6 @@ void func_8017DEF0(void) {
              /* 0x14 stride */
 
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
-    extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
     extern u8  guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 
     extern s32  func_80137D08(s32, void *, s16);
@@ -787,10 +777,10 @@ void func_8017DEF0(void) {
         } else {
             label = &D_801E890C;
             if ((D_80115126 == 1) && (guess_g_MenuPanel != 0) &&
-                (D_801F32B8 != (u32)&D_801EF030) &&
-                (D_801F32B8 != (u32)&D_801EF054) &&
-                (D_801F32B8 != (u32)&D_801EF094) &&
-                (D_801F32B8 != (u32)&D_801EF0E0) &&
+                (D_801F32B8 != D_801EF030) &&
+                (D_801F32B8 != D_801EF054) &&
+                (D_801F32B8 != D_801EF094) &&
+                (D_801F32B8 != D_801EF0E0) &&
                 (xf8017EF8C() == 0)) {
                 label = &D_801E8920;
             }
@@ -879,7 +869,6 @@ extern u32 *func_800D29F8(s32, s32, void *, s32, s32);
 
 s32 *func_8017E1AC(s32 *ot, Panel_8017E978_8017E1AC *w0, s16 idx) {
 
-    extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
     Panel_8017E978_8017E1AC *w;
     u8 sp18[72];
     s32 sp60[2];

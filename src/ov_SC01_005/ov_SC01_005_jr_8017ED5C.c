@@ -12,7 +12,6 @@ extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 
 #include "common.h"
 
@@ -174,7 +173,6 @@ extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPane
 
 extern u8  guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
 extern u8  guess_g_MenuPanelSizes[]; extern s8 aMenuPanelSizes_s[] __asm__("guess_g_MenuPanelSizes"); // Names ledger: config/names.tsv guess_g_MenuPanelSizes
-extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 s32 *func_8017EFA8(s32 *ot, void *a1p, s32 idx, void *a3p, s32 tag) {
@@ -278,183 +276,158 @@ s32 *func_8017EFA8(s32 *ot, void *a1p, s32 idx, void *a3p, s32 tag) {
 
 
 
-s32 func_8017F2D4(s32 a0, s32 a1) {
-    extern u16 D_8011514A;
-    extern s16 D_8011514C[];
-    extern s16 D_8011515A;
+s32 func_8017F2D4(s16 menu, s16 sel) {
+    s32 progress;
+    s16 choice;
+    s16 cursor;
+    s32 item;
 
-    s32 mode;
-    s16 idx;
-    s32 lt;
-    s32 t;
-    s32 r;
-    s32 b;
-    u32 sel;
-
-    mode = guess_GetStoryProgress();
-    idx = a0 - 1;
-
-    switch (idx) {
-    case 1:
+    progress = guess_GetStoryProgress();
+    switch (menu) {
     case 2:
-        if ((s16)a1 != 0) {
-            return -1;
-        }
-        {
-            u16 *p = &guess_g_MenuPanel;
-            *p = *p + 1;
-        }
-        guess_RequestSound(0x45D, 0);
-        return 0;
-
     case 3:
-        if ((s16)a1 == 2) {
-            return -1;
+        if (sel == 0) {
+            u16 *panel = &guess_g_MenuPanel;
+
+            (*panel)++;
+            guess_RequestSound(1117, 0);
+            break;
         }
-        lt = mode < 0xA;
-        if ((s16)a1 != 0) {
-            if (lt || (D_8011515A == 0x100)) {
-                sel = (u32)&D_801C3BA8;
-                goto set_sel;
-            }
-            guess_g_MenuPanel++;
-            guess_RequestSound(0x45D, 0);
-            return 0;
-        }
-        if (!lt) {
-            D_801CD870 = 1;
-            return -1;
-        }
-        sel = (u32)&D_801C3B80;
-        goto set_sel;
+        return -1;
 
     case 4:
-        if ((s16)a1 == 0) {
+        if (sel != 2) {
+            if (sel != 0) {
+                if (progress < 10 || (s16)D_8011515A == 0x100) {
+                    D_801CD9A8 = D_801C3BA8;
+                    guess_RequestSound(1119, 0);
+                    break;
+                }
+                guess_g_MenuPanel++;
+                guess_RequestSound(1117, 0);
+                break;
+            }
+            if (progress < 10) {
+                D_801CD9A8 = D_801C3B80;
+                guess_RequestSound(1119, 0);
+                break;
+            }
             D_801CD870 = 1;
         }
-        if ((s16)a1 != 1) {
-            return -1;
-        }
-        if ((guess_GetGameVarByte(D_801CD874 + 0x62) & 0x20) != 0) {
-            goto call_45F;
-        }
-        D_801CD870 = 2;
         return -1;
 
     case 5:
-        t = (s16)a1;
-        if (t == 0) {
-            sel = (u32)&D_801C3C70;
-            goto set_sel;
+        if (sel == 0) {
+            D_801CD870 = 1;
         }
-        if (t == 3) {
-            goto sel_054;
-        }
-        if (t == 5) {
-            __asm__ ("" : "=r"(t) : "0"(t));  // !FAKE: launder — NEEDED DIFFERS (P36 rung B t8_tus2) wall:flow-known-value
-            if (t != 3) {
-                goto sel_094;
+        if (sel == 1) {
+            if (guess_GetGameVarByte(D_801CD874 + 98) & 0x20) {
+                guess_RequestSound(1119, 0);
+                break;
             }
-        sel_054:
-            sel = (u32)&D_801C3C94;
-            goto set_sel;
-        sel_094:
-            if ((guess_GetGameVarByte(0x40) & 0xFF) == 0) {
-                goto call_45F;
-            }
-            sel = (u32)&D_801C3CD4;
-            goto set_sel;
+            D_801CD870 = 2;
         }
-        if ((guess_GetGameVarByte(engData_8017FCD0[t]) & 0xFF) == 0) {
-            goto call_45F;
-        }
-        if ((u32)(mode - 0x294) < 0xF0) {
-            if ((t == 0xC) || (t == 0x11) || (t == 0x1A)) {
-                sel = (u32)&D_801C3D20;
-                goto set_sel;
-            }
-        }
-        if ((u32)(mode - 0xA0) < 0x28) {
-            if ((u16)(a1 - 0xA) < 4) {
-                sel = (u32)&D_801C3DCC;
-                goto set_sel;
-            }
-        }
-        D_801CD870 = a1 + 1;
         return -1;
 
     case 6:
-        if ((s16)a1 >= 3) {
-            if ((guess_GetGameVarByte(0x62) & 0xFF) == 0) {
-                sel = (u32)&D_801C3C00;
-                goto set_sel;
-            }
+        if (sel == 0) {
+            D_801CD9A8 = D_801C3C70;
+            guess_RequestSound(1119, 0);
+            break;
         }
-    case 8:
-        guess_RequestSound(0x45D, 0);
+        choice = sel;
+        if (sel == 3 || sel == 5) {
+            if (choice == 3) {
+                D_801CD9A8 = D_801C3C94;
+            } else if ((u8)guess_GetGameVarByte(64)) {
+                D_801CD9A8 = D_801C3CD4;
+            }
+            guess_RequestSound(1119, 0);
+            break;
+        }
+        if (!(u8)guess_GetGameVarByte(engData_8017FCD0[choice])) {
+            guess_RequestSound(1119, 0);
+            break;
+        }
+        if (progress >= 660 && progress < 900 && (choice == 12 || choice == 17 || choice == 26)) {
+            D_801CD9A8 = D_801C3D20;
+            guess_RequestSound(1119, 0);
+            break;
+        }
+        if (progress >= 160 && progress < 200 && sel >= 10 && sel < 14) {
+            D_801CD9A8 = D_801C3DCC;
+            guess_RequestSound(1119, 0);
+            break;
+        }
+        D_801CD870 = sel + 1;
+        return -1;
+
+    case 7:
+        if (sel >= 3 && !(u8)guess_GetGameVarByte(98)) {
+            D_801CD9A8 = D_801C3C00;
+            guess_RequestSound(1119, 0);
+            break;
+        }
+        /* fallthrough */
+    case 9:
+        guess_RequestSound(1117, 0);
         {
-            u16 *q = &guess_g_MenuPanel;
-            *q = *q + 1;
+            u16 *panel = &guess_g_MenuPanel;
+
+            (*panel)++;
         }
         break;
 
-    case 7:
-        r = ((s32 (*)(s32))guess_GetMenuPanelCursorIndex)(1);
-        if ((s16)r == 0) {
-            guess_SetGameFlag(0xE8, 1);
+    case 8:
+        cursor = guess_GetMenuPanelCursorIndex(1);
+        if (cursor == 0) {
+            guess_SetGameFlag(232, 1);
         }
-        D_801CD870 = ((r + 1) << 8) | (a1 + 1);
+        D_801CD870 = ((cursor + 1) << 8) | (sel + 1);
         return -1;
 
-    case 9:
-        b = D_801CD9A4[(s16)a1];
-        if ((guess_GetGameVarByte(b + 0x62) & 0x40) == 0) {
-            goto call_45F;
+    case 10:
+        item = D_801CD9A4[sel];
+        if (!(guess_GetGameVarByte(item + 98) & 0x40)) {
+            guess_RequestSound(1119, 0);
+            break;
         }
-        D_801CD870 = b | 0x100;
-        D_801CD874 = b;
+        D_801CD870 = item | 0x100;
+        D_801CD874 = item;
         D_801CD87C = D_8011514A;
-        D_801CD880 = D_8011514C[0];
+        D_801CD880 = D_8011514C;
         return -1;
 
-    case 0:
-        if (mode == 0x294) {
-            if ((s16)a1 < 4) {
-                if ((s16)a1 == 3) {
-                    D_801CD870 = a1;
-                    return -2;
-                }
-                sel = (u32)&D_801C3A8C;
-                goto set_sel;
+    case 1:
+        if (progress == 660 && sel < 4) {
+            if (sel == 3) {
+                D_801CD870 = sel;
+                return -2;
             }
+            D_801CD9A8 = D_801C3A8C;
+            guess_RequestSound(1119, 0);
+            break;
         }
-        if (mode == 0x3B6) {
-            if ((s16)a1 < 5) {
-                if ((s16)a1 == 3) {
-                    D_801CD870 = a1;
-                    return -2;
-                }
-                sel = (u32)&D_801C3AB4;
-                goto set_sel;
+        if (progress == 950 && sel < 5) {
+            if (sel == 3) {
+                D_801CD870 = sel;
+                return -2;
             }
+            D_801CD9A8 = D_801C3AB4;
+            guess_RequestSound(1119, 0);
+            break;
         }
-        if ((u32)(mode - 0x44C) < 0x32) {
-            if ((s16)a1 == 5) {
-                sel = (u32)&D_801C3AF0;
-            set_sel:
-                D_801CD9A8 = sel;
-            call_45F:
-                guess_RequestSound(0x45F, 0);
-                return 0;
-            }
+        if (progress >= 1100 && progress < 1150 && sel == 5) {
+            D_801CD9A8 = D_801C3AF0;
+            guess_RequestSound(1119, 0);
+            break;
         }
-        D_801CD870 = a1;
-        if ((s16)a1 == 3) {
+        D_801CD870 = sel;
+        if (sel == 3) {
             return -2;
         }
         return -1;
     }
-
     return 0;
 }
 

@@ -114,11 +114,9 @@ src/ov_SC01_004/ov_SC01_004_jr_8017E5B8.c	func_8017E5B8	barrier	delever R t8_r2	
 src/ov_SC01_004/ov_SC01_004_jr_8017E5B8.c	func_8017E5B8	launder	delever R t8_r2	oracle DIFFERS on removal	head-class(0062bb6a8852, n=2) wall:greg-priority
 src/ov_SC01_004/ov_SC01_004_jr_8017E5B8.c	func_8017E804	keepalive	T11 crack W04	delever_search --try best 0/118; T11 wall greg-pri-refs	singleton(keepalive) wall:greg-priority
 src/ov_SC01_004/ov_SC01_004_jr_8017E5B8.c	func_8017E804	pin	delever R t8_r2	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) wall:lreg-priority
-src/ov_SC01_004/ov_SC01_004_jr_8017E5B8.c	func_8017EB30	launder	T11 crack O02x	delever_search --try best 4/30; T11 wall jump2-known-value	singleton(launder) wall:flow-known-value
 src/ov_SC01_005/ov_SC01_005_jr_8017ED5C.c	func_8017EFA8	barrier	T11 crack G31	delever_search --try best 21/32; T11 wall global-pri-bank-order	singleton(barrier) wall:greg-priority
 src/ov_SC01_005/ov_SC01_005_jr_8017ED5C.c	func_8017EFA8	keepalive	T11 crack G31	delever_search --try best 21/32; T11 wall global-pri-bank-order	singleton(keepalive) wall:greg-priority
 src/ov_SC01_005/ov_SC01_005_jr_8017ED5C.c	func_8017EFA8	pin	delever R t8_r2	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) wall:lreg-priority
-src/ov_SC01_005/ov_SC01_005_jr_8017ED5C.c	func_8017F2D4	launder	T11 crack O03	delever_search --try best 1/70	singleton(launder) wall:flow-known-value
 src/ov_SC01_005/ov_SC01_005_jr_8017ED5C.c	func_8017FBCC	pin	T11 crack WH1	delever_search --try best 17/12	singleton(pin) wall:combine-copy-merge
 src/ov_SC01_005/ov_SC01_005_jr_8017ED5C.c	func_80180BDC	barrier	T11 crack G17	delever_search --try best 2/6	singleton(barrier) wall:dbr-delay-fill
 src/ov_SC01_005/ov_SC01_005_jr_8017ED5C.c	func_80181784	launder	T11 crack G22	delever_search --try best 8/68; T11 wall lreg-qty-priority	singleton(launder) wall:lreg-priority
@@ -127,13 +125,11 @@ src/ov_SC01_008/ov_SC01_008_jr_8017E6F0.c	func_8017E6F0	barrier	delever R t8_r2	
 src/ov_SC01_008/ov_SC01_008_jr_8017E6F0.c	func_8017E6F0	launder	delever R t8_r2	oracle DIFFERS on removal	head-class(0062bb6a8852, n=2) wall:greg-priority
 src/ov_SC01_008/ov_SC01_008_jr_8017E6F0.c	func_8017E93C	keepalive	T11 crack W05	delever_search --try best 0/14; T11 wall greg-pri-refs	singleton(keepalive) wall:greg-priority
 src/ov_SC01_008/ov_SC01_008_jr_8017E6F0.c	func_8017E93C	pin	delever R t8_r2	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) wall:lreg-priority
-src/ov_SC01_008/ov_SC01_008_jr_8017E6F0.c	func_8017EC68	launder	delever R t8_r2	oracle DIFFERS on removal	head-class(eb3ad84974a4, n=2) wall:flow-known-value
 src/ov_SC01_008/ov_SC01_008_jr_8017E6F0.c	func_8017F470	pin	T11 crack G02	delever_search --try best 1/22	singleton(pin) wall:cse-copy-merge
 src/ov_SC01_009/ov_SC01_009_jr_8017E590.c	func_8017E590	barrier	T11 crack W50	delever_search --try best 4/33; T11 wall greg-ref-count	singleton(barrier) wall:greg-priority
 src/ov_SC01_009/ov_SC01_009_jr_8017E590.c	func_8017E590	launder	T11 crack W50	delever_search --try best 4/33; T11 wall greg-ref-count	singleton(launder) wall:greg-priority
 src/ov_SC01_009/ov_SC01_009_jr_8017E590.c	func_8017E7DC	keepalive	T11 crack W06	delever_search --try best 19/11; T11 wall greg-pri-refs	singleton(keepalive) wall:greg-priority
 src/ov_SC01_009/ov_SC01_009_jr_8017E590.c	func_8017E7DC	pin	delever R t8_r2	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) wall:lreg-priority
-src/ov_SC01_009/ov_SC01_009_jr_8017E590.c	func_8017EB08	launder	delever R t8_r2	oracle DIFFERS on removal	head-class(eb3ad84974a4, n=2) wall:flow-known-value
 src/ov_SC01_009/ov_SC01_009_jr_8017E590.c	func_8017FFD0	barrier	T11 crack G31y	delever_search --try best 9/44	singleton(barrier) wall:expand-ret-entry-live
 src/ov_SC01_009/ov_SC01_009_jr_8017E590.c	func_8017FFD0	keepalive	T11 crack G31y	delever_search --try best 9/44	singleton(keepalive) wall:expand-ret-entry-live
 src/ov_SC01_009/ov_SC01_009_jr_8017E590.c	func_8017FFD0	pin	T11 crack G31y	delever_search --try best 9/44	singleton(pin) wall:expand-ret-entry-live
