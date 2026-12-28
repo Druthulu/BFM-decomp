@@ -2179,7 +2179,7 @@ s32 func_80181824(s32 param_1, s32 param_2)
     s32 mp;
 
     ent = CAST_SIGN(s32, param_1, 0x64);
-    tag = ((Unkstruct_801202A0 *)ent)->unk90[(u32)((Unkstruct_801202A0 *)ent)->unk94].unk0;
+    tag = (u32)((Unkstruct_801202A0 *)ent)->unk90[(u32)((Unkstruct_801202A0 *)ent)->unk94].unk0;
     if (tag == 0) {
         return 0;
     }

@@ -573,25 +573,25 @@ void func_80182A78(s32 param_1, s32 param_2)
 #include "../shared/ov/cls_40942eba0168.h"
 #undef SHARED_FN
 
-s32 func_80182D68(Unkstruct_801202A0 *a0, s32 *a1) {
+s32 func_80182D68(Unkstruct_801202A0 *a0, Unkstruct_80180CCC_2 *a1) {
 
     s32 v0;
     s16 val;
 
     if (a1 == 0) {
-        a1 = D_801A832C;
+        a1 = &D_801A832C;
     }
-    a0->unkD0.w = a1;
-    if (*a1 != 0) {
+    a0->unkD0.r = a1;
+    if (a1->unk0 != 0) {
         v0 = guess_AllocModelObject();
         a0->unk20.p = v0;
         if (v0 == 0) {
             guess_FreeActorDuringSpawn(a0);
             return 0;
         }
-        guess_InitModelObject(v0, *a1);
+        guess_InitModelObject(v0, a1->unk0);
     }
-    val = *(s16 *)((char *)a1 + 0x12);
+    val = a1->unk12;
     if (val == -1) {
         return 1;
     }

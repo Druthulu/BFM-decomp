@@ -50,7 +50,7 @@ void func_801815AC(void *a0) {
 void func_801816F0(Unkstruct_801202A0 *actor) {
     s32 progress;
 
-    if (func_80182D68(actor, D_80189938)) {
+    if (func_80182D68(actor, &D_80189938)) {
         progress = guess_GetStoryProgress();
         if (progress < 100) {
             actor->unk2 = 2;

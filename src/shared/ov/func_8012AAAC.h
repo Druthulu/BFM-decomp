@@ -36,7 +36,7 @@ pop:
             arg0->unk72 = (u16) (arg0->unk72 | 0x4000);
             break;
         case -4:
-            head = ptr->unk0;
+            head = (s32)ptr->unk0;
             arg0->unk94 = 0;
             arg0->unk9C = 0;
             arg0->unk9A = 0;
@@ -52,7 +52,7 @@ pop:
                 break;
             }
             saved = (s32)arg0->unk90;
-            next = ptr->unk0;
+            next = (s32)ptr->unk0;
             arg0->unk94 = 0;
             arg0->unk9C = 0;
             arg0->unk9A = 0;
@@ -74,7 +74,7 @@ pop:
             break;
         }
     } else {
-        arg0->unk20.h->unk20.s = ptr->unk0;
+        arg0->unk20.h->unk20.s = (s32)ptr->unk0;
         arg0->unk98 = ptr->unk4;
     }
 }
