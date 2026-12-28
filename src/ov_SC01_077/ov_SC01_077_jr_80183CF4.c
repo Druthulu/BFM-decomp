@@ -761,8 +761,8 @@ void func_80184F08(Unkstruct_801202A0 *self) {
     /* take the next matrix of the pool, wrap after the last */
     m = D_801991C0++;
     self->unkCC.p = m;
-    if (D_801991C0 > D_801DA8E8) {
-        D_801991C0 = D_801DA8E8 - 9;
+    if (D_801991C0 > &D_801DA7C8[9]) {
+        D_801991C0 = D_801DA7C8;
     }
     func_800D20C0(&pos, &rot, 7);
     func_800D23D0(&rot);
@@ -774,8 +774,8 @@ void func_80184F08(Unkstruct_801202A0 *self) {
         ground.vy -= 4;
         m = D_801991C0++;
         self->unkD0.p = m;
-        if (D_801991C0 > D_801DA8E8) {
-            D_801991C0 = D_801DA8E8 - 9;
+        if (D_801991C0 > &D_801DA7C8[9]) {
+            D_801991C0 = D_801DA7C8;
         }
         func_800D23D0(&guess_g_BoxHitNormalX);
         RotMatrixYXZ(&guess_g_BoxHitNormalX, m);

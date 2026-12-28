@@ -465,7 +465,7 @@ extern s16 D_801EB6DE;
 extern s16 D_801EB6E0;
 extern s16 D_801EB6E2;
 extern s16 D_801EB6E4;
-extern MATRIX D_801EB8E8[]; /* last of the ten matrices of the pool at 0x801EB7C8 */
+extern MATRIX D_801EB7C8[10]; /* matrix pool */
 extern SVECTOR *D_801EB908;
 extern u8 D_801F3EFC[];
 extern u8 D_801F3FA4[];

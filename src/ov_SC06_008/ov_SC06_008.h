@@ -360,7 +360,7 @@ extern u8 D_801AA02C;
 extern u8 D_801AA02D;
 extern u8 D_801AA02E;
 extern int D_801AA030;
-extern MATRIX D_801AA158[]; /* last of the ten matrices of the pool at 0x801AA038 */
+extern MATRIX D_801AA038[10]; /* matrix pool */
 extern SVECTOR *D_801AA178;
 extern u8 D_801AA180[];
 extern u8 D_801AA193;

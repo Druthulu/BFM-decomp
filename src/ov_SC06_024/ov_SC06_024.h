@@ -478,7 +478,7 @@ extern u8 D_801E16A1;
 extern u8 D_801E16A2;
 extern int D_801E16A4;
 extern s32 D_801E16A8;
-extern MATRIX D_801E17D0[]; /* last of the ten matrices of the pool at 0x801E16B0 */
+extern MATRIX D_801E16B0[10]; /* matrix pool */
 extern SVECTOR *D_801E17F0;
 
 extern s32 func_80012ABC(s32, s32, s32);

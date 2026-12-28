@@ -399,7 +399,7 @@ extern s32 D_801D9484;
 extern int D_801D9618;
 extern s32 D_801D961C;
 extern s32 D_801DA7C0;
-extern MATRIX D_801DA8E8[]; /* last of the ten matrices of the pool at 0x801DA7C8 */
+extern MATRIX D_801DA7C8[10]; /* matrix pool */
 extern SVECTOR *D_801DA908;
 extern struct Vec D_801DA910[];
 extern s32 D_801DA988;

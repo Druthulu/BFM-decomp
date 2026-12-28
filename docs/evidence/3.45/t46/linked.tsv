@@ -1,9 +1,12 @@
-# The light table: D_800A5E8C .. D_800A5EB6 became members of GsF_LIGHT D_800A5E88[3]. The function and object pairs that match only once linked: the same
-# instructions, every relocation at the same address, spelled with another symbol + addend (the first such relocation is shown). SHA1: the binary's linked image
+# The function and object pairs that match only once linked, by the change that brings them:
+# T46.c1, the light table: D_800A5E8C .. D_800A5EB6 became members of GsF_LIGHT D_800A5E88[3]. 687 pairs in 318 objects (new symbol D_800A5E88).
+# T46.c2, the matrix pool: the name of its last matrix became &D_<base>[9] of MATRIX D_<base>[10] in 16 overlays. 17 pairs in 17 objects (every other new
+# symbol; ov_SC02_003 builds ov_SC02_000's source), 2 of them objects of c1 too.
+# A pair has the same instructions, every relocation at the same address, spelled with another symbol + addend (the first such relocation is shown). SHA1: the binary's linked image
 # against config/check.<overlay>.sha, for build/src/800.o main's against config/check.us.sha.
-# REV side: the tree fe5662c94b, compiled by tools/scratch_cmp.py --rev fe5662c94b --full --linked TSV --keep. New side: T46.c1's texts, objects and linked images
-# of the clean build (R22). Made by linked.py beside this file.
-# All 4,284 objects compared, function by function: 687 pairs in 318 objects, the same 687 as approved (../t37/linked_only.tsv); every other object is identical.
+# REV side: the tree fe5662c94b, compiled by tools/scratch_cmp.py --rev fe5662c94b --full --linked TSV --keep. New side: the texts, objects and linked images after T46.c2
+# on the clean build (R22); the rows of c1 are the ones its own build gave. Made by linked.py beside this file.
+# All 4,284 objects compared, function by function: 704 pairs in 333 objects: c1's 687 as approved (../t37/linked_only.tsv) and c2's 17; every other object is identical.
 family	object	offset	REV symbol	new symbol	REV address	new address	instructions equal	addresses equal	SHA1 equal
 8002823C	build/src/800.o	+0x44	D_800A5E8C+0x0	D_800A5E88+0x4	800A5E8C	800A5E8C	yes	yes	yes
 80028304	build/src/800.o	+0x3c	D_800A5E8C+0x0	D_800A5E88+0x4	800A5E8C	800A5E8C	yes	yes	yes
@@ -583,6 +586,8 @@ family	object	offset	REV symbol	new symbol	REV address	new address	instructions 
 8017F790	build/src/ov_SC01_005/ov_SC01_005_jr_8017ED5C.o	+0x170	D_800A5E98+0x0	D_800A5E88+0x10	800A5E98	800A5E98	yes	yes	yes
 8017F790	build/src/ov_SC01_006/ov_SC01_006_jr_8017ED5C.o	+0x170	D_800A5E98+0x0	D_800A5E88+0x10	800A5E98	800A5E98	yes	yes	yes
 80180000	build/src/ov_SC01_084/ov_SC01_084_jr_8017F690.o	+0x40	D_800A5E8C+0x0	D_800A5E88+0x4	800A5E8C	800A5E8C	yes	yes	yes
+80180384	build/src/ov_SC06_018/ov_SC06_018_jr_8017C24C.o	+0x120	D_801D5580+0x0	D_801D5460+0x120	801D5580	801D5580	yes	yes	yes
+80180578	build/src/ov_SC06_008/ov_SC06_008_jr_8017C294.o	+0x120	D_801AA158+0x0	D_801AA038+0x120	801AA158	801AA158	yes	yes	yes
 801807AC	build/src/ov_SC03_096/ov_SC03_096_jr_801805B8.o	+0x10	D_800A5EA8+0x0	D_800A5E88+0x20	800A5EA8	800A5EA8	yes	yes	yes
 8018085C	build/src/ov_SC03_096/ov_SC03_096_jr_801805B8.o	+0x10	D_800A5EA8+0x0	D_800A5E88+0x20	800A5EA8	800A5EA8	yes	yes	yes
 8018090C	build/src/ov_SC03_096/ov_SC03_096_jr_801805B8.o	+0x78	D_800A5E90+0x0	D_800A5E88+0x8	800A5E90	800A5E90	yes	yes	yes
@@ -592,10 +597,12 @@ family	object	offset	REV symbol	new symbol	REV address	new address	instructions 
 80180D8C	build/src/ov_SC03_095/ov_SC03_095_jr_80180A38.o	+0x78	D_800A5E90+0x0	D_800A5E88+0x8	800A5E90	800A5E90	yes	yes	yes
 80180E44	build/src/ov_SC03_095/ov_SC03_095_jr_80180A38.o	+0x6c	D_800A5E90+0x0	D_800A5E88+0x8	800A5E90	800A5E90	yes	yes	yes
 80181BB0	build/src/ov_SC01_080/ov_SC01_080_jr_8017AE2C.o	+0x34	D_800A5E94+0x0	D_800A5E88+0xC	800A5E94	800A5E94	yes	yes	yes
+80181C18	build/src/ov_SC03_121/ov_SC03_121_jr_8017E1D0.o	+0x120	D_801AEE18+0x0	D_801AECF8+0x120	801AEE18	801AEE18	yes	yes	yes
 801825A8	build/src/ov_SC03_116/ov_SC03_116_jr_8017AE2C.o	+0x10	D_800A5EA8+0x0	D_800A5E88+0x20	800A5EA8	800A5EA8	yes	yes	yes
 80182658	build/src/ov_SC03_116/ov_SC03_116_jr_8017AE2C.o	+0x10	D_800A5EA8+0x0	D_800A5E88+0x20	800A5EA8	800A5EA8	yes	yes	yes
 80182708	build/src/ov_SC03_116/ov_SC03_116_jr_8017AE2C.o	+0x78	D_800A5E90+0x0	D_800A5E88+0x8	800A5E90	800A5E90	yes	yes	yes
 801827C0	build/src/ov_SC03_116/ov_SC03_116_jr_8017AE2C.o	+0x6c	D_800A5E90+0x0	D_800A5E88+0x8	800A5E90	800A5E90	yes	yes	yes
+80182A2C	build/src/ov_SC06_010/ov_SC06_010_jr_8017A4AC.o	+0x120	D_801B2AE8+0x0	D_801B29C8+0x120	801B2AE8	801B2AE8	yes	yes	yes
 80182E30	build/src/ov_SC03_092/ov_SC03_092_jr_80181694.o	+0x10	D_800A5EA8+0x0	D_800A5E88+0x20	800A5EA8	800A5EA8	yes	yes	yes
 80182EE0	build/src/ov_SC03_092/ov_SC03_092_jr_80181694.o	+0x10	D_800A5EA8+0x0	D_800A5E88+0x20	800A5EA8	800A5EA8	yes	yes	yes
 80182F90	build/src/ov_SC03_092/ov_SC03_092_jr_80181694.o	+0x78	D_800A5E90+0x0	D_800A5E88+0x8	800A5E90	800A5E90	yes	yes	yes
@@ -619,14 +626,18 @@ family	object	offset	REV symbol	new symbol	REV address	new address	instructions 
 80183E28	build/src/ov_SC03_103/ov_SC03_103_jr_80183C34.o	+0x10	D_800A5EA8+0x0	D_800A5E88+0x20	800A5EA8	800A5EA8	yes	yes	yes
 80183EB4	build/src/ov_SC03_100/ov_SC03_100_jr_80183C10.o	+0x10	D_800A5EA8+0x0	D_800A5E88+0x20	800A5EA8	800A5EA8	yes	yes	yes
 80183ED8	build/src/ov_SC03_103/ov_SC03_103_jr_80183C34.o	+0x10	D_800A5EA8+0x0	D_800A5E88+0x20	800A5EA8	800A5EA8	yes	yes	yes
+80183F10	build/src/ov_SC02_016/ov_SC02_016_jr_801810C8.o	+0x120	D_801B4940+0x0	D_801B4820+0x120	801B4940	801B4940	yes	yes	yes
 80183F64	build/src/ov_SC03_100/ov_SC03_100_jr_80183C10.o	+0x78	D_800A5E90+0x0	D_800A5E88+0x8	800A5E90	800A5E90	yes	yes	yes
 80183F88	build/src/ov_SC03_103/ov_SC03_103_jr_80183C34.o	+0x78	D_800A5E90+0x0	D_800A5E88+0x8	800A5E90	800A5E90	yes	yes	yes
 8018401C	build/src/ov_SC03_100/ov_SC03_100_jr_80183C10.o	+0x6c	D_800A5E90+0x0	D_800A5E88+0x8	800A5E90	800A5E90	yes	yes	yes
 80184040	build/src/ov_SC03_103/ov_SC03_103_jr_80183C34.o	+0x6c	D_800A5E90+0x0	D_800A5E88+0x8	800A5E90	800A5E90	yes	yes	yes
 801841C8	build/src/ov_SC02_035/ov_SC02_035_jr_80183FD4.o	+0x10	D_800A5EA8+0x0	D_800A5E88+0x20	800A5EA8	800A5EA8	yes	yes	yes
 80184278	build/src/ov_SC02_035/ov_SC02_035_jr_80183FD4.o	+0x10	D_800A5EA8+0x0	D_800A5E88+0x20	800A5EA8	800A5EA8	yes	yes	yes
+80184310	build/src/ov_SC06_020/ov_SC06_020_jr_80180B04.o	+0x120	D_801BA858+0x0	D_801BA738+0x120	801BA858	801BA858	yes	yes	yes
 80184328	build/src/ov_SC02_035/ov_SC02_035_jr_80183FD4.o	+0x78	D_800A5E90+0x0	D_800A5E88+0x8	800A5E90	800A5E90	yes	yes	yes
 801843E0	build/src/ov_SC02_035/ov_SC02_035_jr_80183FD4.o	+0x6c	D_800A5E90+0x0	D_800A5E88+0x8	800A5E90	800A5E90	yes	yes	yes
+80184F08	build/src/ov_SC01_077/ov_SC01_077_jr_80183CF4.o	+0x120	D_801DA8E8+0x0	D_801DA7C8+0x120	801DA8E8	801DA8E8	yes	yes	yes
+80184F44	build/src/ov_SC06_032/ov_SC06_032_jr_80182890.o	+0x120	D_801D0B58+0x0	D_801D0A38+0x120	801D0B58	801D0B58	yes	yes	yes
 80185018	build/src/ov_SC03_098/ov_SC03_098_jr_80184E24.o	+0x10	D_800A5EA8+0x0	D_800A5E88+0x20	800A5EA8	800A5EA8	yes	yes	yes
 801850C8	build/src/ov_SC03_098/ov_SC03_098_jr_80184E24.o	+0x10	D_800A5EA8+0x0	D_800A5E88+0x20	800A5EA8	800A5EA8	yes	yes	yes
 80185178	build/src/ov_SC03_098/ov_SC03_098_jr_80184E24.o	+0x78	D_800A5E90+0x0	D_800A5E88+0x8	800A5E90	800A5E90	yes	yes	yes
@@ -647,13 +658,17 @@ family	object	offset	REV symbol	new symbol	REV address	new address	instructions 
 80185C80	build/src/ov_SC03_093/ov_SC03_093_jr_801859DC.o	+0x10	D_800A5EA8+0x0	D_800A5E88+0x20	800A5EA8	800A5EA8	yes	yes	yes
 80185D30	build/src/ov_SC03_093/ov_SC03_093_jr_801859DC.o	+0x78	D_800A5E90+0x0	D_800A5E88+0x8	800A5E90	800A5E90	yes	yes	yes
 80185DE8	build/src/ov_SC03_093/ov_SC03_093_jr_801859DC.o	+0x6c	D_800A5E90+0x0	D_800A5E88+0x8	800A5E90	800A5E90	yes	yes	yes
+80185E98	build/src/ov_SC01_084/ov_SC01_084_jr_80182A00.o	+0x120	D_801C7708+0x0	D_801C75E8+0x120	801C7708	801C7708	yes	yes	yes
 801875CC	build/src/ov_SC03_094/ov_SC03_094_jr_801873D8.o	+0x10	D_800A5EA8+0x0	D_800A5E88+0x20	800A5EA8	800A5EA8	yes	yes	yes
 8018767C	build/src/ov_SC03_094/ov_SC03_094_jr_801873D8.o	+0x10	D_800A5EA8+0x0	D_800A5E88+0x20	800A5EA8	800A5EA8	yes	yes	yes
 8018772C	build/src/ov_SC03_094/ov_SC03_094_jr_801873D8.o	+0x78	D_800A5E90+0x0	D_800A5E88+0x8	800A5E90	800A5E90	yes	yes	yes
 801877E4	build/src/ov_SC03_094/ov_SC03_094_jr_801873D8.o	+0x6c	D_800A5E90+0x0	D_800A5E88+0x8	800A5E90	800A5E90	yes	yes	yes
+80188234	build/src/ov_SC06_022/ov_SC06_022_jr_80184A28.o	+0x120	D_801E20D8+0x0	D_801E1FB8+0x120	801E20D8	801E20D8	yes	yes	yes
+80188C28	build/src/ov_SC06_033/ov_SC06_033_jr_80186574.o	+0x120	D_801D0C18+0x0	D_801D0AF8+0x120	801D0C18	801D0C18	yes	yes	yes
 80188F60	build/src/ov_SC02_000/ov_SC02_000_jr_80187B40.o	+0xd0	D_800A5E98+0x0	D_800A5E88+0x10	800A5E98	800A5E98	yes	yes	yes
 80188F60	build/src/ov_SC02_003/ov_SC02_003_jr_80187B40.o	+0xd0	D_800A5E98+0x0	D_800A5E88+0x10	800A5E98	800A5E98	yes	yes	yes
 8018935C	build/src/ov_SC03_089/ov_SC03_089_jr_80189168.o	+0x10	D_800A5EA8+0x0	D_800A5E88+0x20	800A5EA8	800A5EA8	yes	yes	yes
+80189384	build/src/ov_SC02_017/ov_SC02_017_jr_80186C64.o	+0x120	D_801EFBA0+0x0	D_801EFA80+0x120	801EFBA0	801EFBA0	yes	yes	yes
 8018940C	build/src/ov_SC03_089/ov_SC03_089_jr_80189168.o	+0x10	D_800A5EA8+0x0	D_800A5E88+0x20	800A5EA8	800A5EA8	yes	yes	yes
 801894BC	build/src/ov_SC03_089/ov_SC03_089_jr_80189168.o	+0x78	D_800A5E90+0x0	D_800A5E88+0x8	800A5E90	800A5E90	yes	yes	yes
 80189574	build/src/ov_SC03_089/ov_SC03_089_jr_80189168.o	+0x6c	D_800A5E90+0x0	D_800A5E88+0x8	800A5E90	800A5E90	yes	yes	yes
@@ -665,6 +680,9 @@ family	object	offset	REV symbol	new symbol	REV address	new address	instructions 
 8018A288	build/src/ov_SC03_104/ov_SC03_104_jr_80189FE4.o	+0x10	D_800A5EA8+0x0	D_800A5E88+0x20	800A5EA8	800A5EA8	yes	yes	yes
 8018A338	build/src/ov_SC03_104/ov_SC03_104_jr_80189FE4.o	+0x78	D_800A5E90+0x0	D_800A5E88+0x8	800A5E90	800A5E90	yes	yes	yes
 8018A3F0	build/src/ov_SC03_104/ov_SC03_104_jr_80189FE4.o	+0x6c	D_800A5E90+0x0	D_800A5E88+0x8	800A5E90	800A5E90	yes	yes	yes
+8018A690	build/src/ov_SC02_000/ov_SC02_000_jr_80187B40.o	+0x120	D_801E8648+0x0	D_801E8528+0x120	801E8648	801E8648	yes	yes	yes
+8018A690	build/src/ov_SC02_003/ov_SC02_003_jr_80187B40.o	+0x120	D_801E8648+0x0	D_801E8528+0x120	801E8648	801E8648	yes	yes	yes
+8018A70C	build/src/ov_SC06_024/ov_SC06_024_jr_80186F00.o	+0x120	D_801E17D0+0x0	D_801E16B0+0x120	801E17D0	801E17D0	yes	yes	yes
 8018A758	build/src/ov_SC02_027/ov_SC02_027_jr_8018A564.o	+0x10	D_800A5EA8+0x0	D_800A5E88+0x20	800A5EA8	800A5EA8	yes	yes	yes
 8018A808	build/src/ov_SC02_027/ov_SC02_027_jr_8018A564.o	+0x10	D_800A5EA8+0x0	D_800A5E88+0x20	800A5EA8	800A5EA8	yes	yes	yes
 8018A8B8	build/src/ov_SC02_027/ov_SC02_027_jr_8018A564.o	+0x78	D_800A5E90+0x0	D_800A5E88+0x8	800A5E90	800A5E90	yes	yes	yes
@@ -677,10 +695,12 @@ family	object	offset	REV symbol	new symbol	REV address	new address	instructions 
 8018B830	build/src/ov_SC03_090/ov_SC03_090_jr_8018B58C.o	+0x10	D_800A5EA8+0x0	D_800A5E88+0x20	800A5EA8	800A5EA8	yes	yes	yes
 8018B8E0	build/src/ov_SC03_090/ov_SC03_090_jr_8018B58C.o	+0x78	D_800A5E90+0x0	D_800A5E88+0x8	800A5E90	800A5E90	yes	yes	yes
 8018B998	build/src/ov_SC03_090/ov_SC03_090_jr_8018B58C.o	+0x6c	D_800A5E90+0x0	D_800A5E88+0x8	800A5E90	800A5E90	yes	yes	yes
+8018BFF8	build/src/ov_SC06_029/ov_SC06_029_jr_801898CC.o	+0x120	D_801E1FF8+0x0	D_801E1ED8+0x120	801E1FF8	801E1FF8	yes	yes	yes
 8018C628	build/src/ov_SC03_091/ov_SC03_091_jr_8018C434.o	+0x10	D_800A5EA8+0x0	D_800A5E88+0x20	800A5EA8	800A5EA8	yes	yes	yes
 8018C6D8	build/src/ov_SC03_091/ov_SC03_091_jr_8018C434.o	+0x10	D_800A5EA8+0x0	D_800A5E88+0x20	800A5EA8	800A5EA8	yes	yes	yes
 8018C788	build/src/ov_SC03_091/ov_SC03_091_jr_8018C434.o	+0x78	D_800A5E90+0x0	D_800A5E88+0x8	800A5E90	800A5E90	yes	yes	yes
 8018C840	build/src/ov_SC03_091/ov_SC03_091_jr_8018C434.o	+0x6c	D_800A5E90+0x0	D_800A5E88+0x8	800A5E90	800A5E90	yes	yes	yes
+8018F4B8	build/src/ov_SC02_011/ov_SC02_011_jr_80188E3C.o	+0x120	D_801EB8E8+0x0	D_801EB7C8+0x120	801EB8E8	801EB8E8	yes	yes	yes
 8018F72C	build/src/ov_SC02_005/ov_SC02_005_jr_8018EA04.o	+0x68	D_800A5E8C+0x0	D_800A5E88+0x4	800A5E8C	800A5E8C	yes	yes	yes
 8018F894	build/src/ov_SC02_005/ov_SC02_005_jr_8018EA04.o	+0x24	D_800A5E90+0x0	D_800A5E88+0x8	800A5E90	800A5E90	yes	yes	yes
 8018F944	build/src/ov_SC02_005/ov_SC02_005_jr_8018EA04.o	+0x40	D_800A5E8C+0x0	D_800A5E88+0x4	800A5E8C	800A5E8C	yes	yes	yes

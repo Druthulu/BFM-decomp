@@ -694,3 +694,14 @@ family	object	offset	REV symbol	new symbol	REV address	new address	instructions 
 8018FE18	build/src/ov_SC02_005/ov_SC02_005_jr_8018EA04.o	+0x24	D_800A5E90+0x0	D_800A5E88+0x8	800A5E90	800A5E90	yes	yes	yes
 8018FEA0	build/src/ov_SC02_005/ov_SC02_005_jr_8018EA04.o	+0x4c	D_800A5E94+0x0	D_800A5E88+0xC	800A5E94	800A5E94	yes	yes	yes
 8018FFC4	build/src/ov_SC02_005/ov_SC02_005_jr_8018EA04.o	+0x24	D_800A5E94+0x0	D_800A5E88+0xC	800A5E94	800A5E94	yes	yes	yes
+# The control of T46.c2, the matrix pool: D_801DA7C8 4 too high in ov_SC01_077 only, extracted and linked again. The name is a label of the overlay's data (the
+# cursor's first value points at it), so `D_801DA7C8 = 0x801DA7CC;` alone in config/symbols.ov_SC01_077.txt defines it twice and does not assemble; with
+# `D_PLANTED = 0x801DA7C8;` beside it the label moves. SHA1 of ov_SC01_077 came out 8089eca6049053e6f2e59a47b59dec69cc86568a, config/check.ov_SC01_077.sha says
+# d19c9580a02dc63ba1f0e7e0c770f3b10de35635; one byte of the image differs, in func_80184F08. The overlay's 5 rows follow: the pool's says NO in the addresses
+# and the SHA1, the 4 of the light table in the SHA1 only; the other 699 rows of that run are linked.tsv's. With both lines gone and the overlay extracted and
+# linked again the SHA1 is equal and the table is linked.tsv's, byte for byte.
+80144B9C	build/src/ov_SC01_077/ov_SC01_077_o0b.o	+0x5b4	D_800A5E8C+0x0	D_800A5E88+0x4	800A5E8C	800A5E8C	yes	yes	NO
+8017129C	build/src/ov_SC01_077/ov_SC01_077_jr_8016AB6C.o	+0x4c	D_800A5E98+0x0	D_800A5E88+0x10	800A5E98	800A5E98	yes	yes	NO
+80171520	build/src/ov_SC01_077/ov_SC01_077_jr_8016AB6C.o	+0x4c	D_800A5E98+0x0	D_800A5E88+0x10	800A5E98	800A5E98	yes	yes	NO
+801716AC	build/src/ov_SC01_077/ov_SC01_077_jr_8016AB6C.o	+0x28	D_800A5E94+0x0	D_800A5E88+0xC	800A5E94	800A5E94	yes	yes	NO
+80184F08	build/src/ov_SC01_077/ov_SC01_077_jr_80183CF4.o	+0x120	D_801DA8E8+0x0	D_801DA7C8+0x120	801DA8E8	801DA8EC	yes	NO	NO

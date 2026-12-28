@@ -308,7 +308,7 @@ extern s32 D_801AECD4;
 extern s32 D_801AECD8[]; /* 5 entity pointers, stride 4 (D_801AECEC == [5]) */
 extern s32 D_801AECEC; /* single entity pointer */
 extern s32 D_801AECF0;
-extern MATRIX D_801AEE18[]; /* last of the ten matrices of the pool at 0x801AECF8 */
+extern MATRIX D_801AECF8[10]; /* matrix pool */
 extern SVECTOR *D_801AEE38;
 
 extern s32 func_80012ABC(s32, s32, s32);
