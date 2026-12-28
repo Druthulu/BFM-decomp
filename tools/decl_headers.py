@@ -17,7 +17,9 @@ run the census again before the next `apply` or `plan`.
 
 THE HEADERS
   include/game.h      objects of main and resident, and unowned ones, with one type over the whole fleet, used by some .c of the fleet
-  include/overlay.h   engine functions used by 100+ overlays: one address, one type and a shared C body in every overlay that names them
+  include/overlay.h   engine data `engData_<8 hex>` with one type in every overlay that declares it, however few and at whatever address (it is in
+                      config/symbols.<ov>.txt; an overlay without the object sees a line it does not use, and a use there fails at link); and
+                      engine functions used by 100+ overlays: one address, one type and a shared C body in every overlay that names them
   src/<dir>/<dir>.h   (src/main.h) that dir's other symbols, and fleet objects whose type differs between binaries. Every .c of the dir
                       includes this one, also when it uses none of its symbols, unless the judge refuses the include.
 Only extern lines are managed. An existing header is edited line by line: a line stays as written while its type still agrees, comments,
@@ -48,7 +50,7 @@ Results are kept in cache/decl_headers/judge by sha256 of tools, command and pre
 
 THE GUARD. The judge cannot see a name that leaves game.h or overlay.h: the files just keep their externs. So before anything is written each leaver
 needs a reason found in the scans, not only the plan's word for it: a decl_local row, no use left, types that disagree, a binary with its own object,
-a type the header cannot show, too few overlays. One without a reason stops the run; so do more than 5% of a header without --allow-shrink REASON.
+a type the header cannot show, too few overlays (functions only). One without a reason stops the run; so do more than 5% of a header without --allow-shrink REASON.
 
 THE CHECK. For the source dirs that have a header, from the files at hand: no census, only decl_census's scans (kept by content), the
 TU list of build/src/*.d, the #include lines and the ELFs' names. It fails on
@@ -74,6 +76,7 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
 import cache_data
 import decl_census as D
+import lint_symbol_refs as lsr
 import scratch_cmp as S
 import share_census as sc
 
@@ -81,7 +84,7 @@ GAME, OVERLAY, LOCAL = "include/game.h", "include/overlay.h", "config/decl_local
 RATCHET = "config/decl_ratchet.tsv"
 PRELUDE = "src/shared/engine_prelude.h"
 CACHE = REPO / "cache/decl_headers"
-MIN_OVERLAYS = 100
+MIN_OVERLAYS = 100           # of a function of overlay.h; an engData_ name has no minimum
 MAX_SHRINK = 0.05            # of game.h's or overlay.h's symbols, in one run without --allow-shrink
 COMMON = ("include_asm", "common", "gte_inline", "struct_types")      # common.h and what it brings
 MAX_ROUNDS = 40
@@ -108,6 +111,11 @@ def refused_files(ledger, dirs):
 
 def is_overlay(d):
     return posixpath.basename(d).startswith("ov_")
+
+
+def is_engine_data(k):
+    """An engData_ object: one name in all overlays, each overlay's own address in its symbol file, so overlay.h only says its type."""
+    return k[1] == "data" and bool(lsr.ENG_DATA_RE.match(k[0]))
 
 
 def abstract(text):
@@ -288,9 +296,10 @@ def split(cmd):
 # ----------------------------------------------------------------------------------------------------------------------
 # stage 1: every (name, kind) one source dir declares or defines (cached on the census and this file)
 # ----------------------------------------------------------------------------------------------------------------------
-Entry = collections.namedtuple("Entry", "idt addrs led names rows use defs own hdr comments n_alias")
+Entry = collections.namedtuple("Entry", "idt addrs led names rows use defs own hdr comments n_alias said")
 # rows: [(resolved tree, label?, block?, M2C_UNK?, ((spelling, n), ...), used in a .c that has it, ((header, used by an includer here), ...))]
 # defs: ((tree, file), ...) C definitions this dir's TUs see; own: a C definition stands in them; hdr: {generated header: resolved tree}
+# said: {generated header: the type as its line spells it}, of engData_ names only: a line that moves up keeps its words
 
 
 def dir_scans(w, d):
@@ -356,7 +365,7 @@ def analyze(w, d):
                 e["names"] |= set(r["names"])
                 e["n"] += 1
     use, defs = dir_uses(deps_of, scans), dir_defs(deps_of, scans, late)
-    rows, hdr = collections.defaultdict(dict), collections.defaultdict(dict)
+    rows, hdr, said = (collections.defaultdict(dict) for _ in range(3))
     comments = collections.defaultdict(collections.Counter)
     for f in files:
         ls = None
@@ -364,6 +373,12 @@ def analyze(w, d):
             tree = late(tree, f)
             if f in gen:
                 hdr[name, kind][f] = tree
+                if is_engine_data((name, kind)):
+                    said[name, kind][f] = spelled
+                    ls = ls or read(w.root, f).split("\n")
+                    m = f != OVERLAY and HLINE.match(ls[ln - 1])
+                    if m and m.group(2):
+                        comments[name, kind][m.group(2)] += 1
                 continue
             row = rows[name, kind].setdefault((tree, bool(cname), block, "M2C_UNK" in spelled), dict(sp=collections.Counter(), c=False, h={}))
             row["sp"][spelled] += n
@@ -386,7 +401,7 @@ def analyze(w, d):
                        tuple((*t, tuple(sorted(x["sp"].items())), x["c"], tuple(sorted(x["h"].items())))
                              for t, x in sorted(rows.get(k, {}).items(), key=repr)),
                        frozenset(use.get(k[0], ())), tuple(sorted(defs.get(k, ()), key=repr)), k in defs, dict(hdr.get(k, {})),
-                       tuple(sorted(comments.get(k, {}).items())), r["n"])
+                       tuple(sorted(comments.get(k, {}).items())), r["n"], dict(said.get(k, {})))
     return out
 
 
@@ -397,7 +412,7 @@ def _analyze_worker(d):
         k, r = pickle.loads(p.read_bytes())
         if k == w.stamp:
             return d
-    except (OSError, EOFError, pickle.UnpicklingError, AttributeError):
+    except (OSError, EOFError, pickle.UnpicklingError, AttributeError, TypeError):     # TypeError: an Entry of another shape
         pass
     r = analyze(w, d)
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -530,9 +545,10 @@ class Plan:
                     self.fleet[k].append((d, x))
                     if x.rows or x.hdr:
                         self.any_kind[k[0]].add(k[1])
-                if k[1] == "func" and is_overlay(d) and x.idt not in D.FLEET:
+                if (k[1] == "func" or is_engine_data(k)) and is_overlay(d) and x.idt not in D.FLEET:
                     self.over[k].append((d, x))
-        self.over = {k: v for k, v in self.over.items() if sum(x.n_alias for _, x in v if x.use) >= MIN_OVERLAYS}
+        self.eng_func = {k[0] for k, v in self.over.items() if k[1] == "func" and lsr.ENG_DATA_RE.match(k[0]) and any(x.rows or x.hdr for _, x in v)}
+        self.over = {k: v for k, v in self.over.items() if sum(x.n_alias for _, x in v if x.use) >= (1 if is_engine_data(k) else MIN_OVERLAYS)}
         self.old = {h: header_lines(read(w.root, h)) if (w.root / h).is_file() else {} for h in [GAME, OVERLAY] + [header_of(d) for d in self.D]}
         self.seen = {k: tuple([(d, e[q]) for d, e in idx.items() if q in e] for q in (k, (k[0], OTHER[k[1]]))) for h in (GAME, OVERLAY) for k in self.old[h]}
         tu_d = {c for d in self.D for c in w.dir_tus[d]}
@@ -573,15 +589,22 @@ class Plan:
         """The binary only sees a declaration (a line of game.h, an unused extern): its ELF has no such name, so it has no object to disagree about."""
         return x.idt == "noaddr" and not x.use
 
-    def voted(self, d, x):
-        """What d's own header already says of the symbol, as a row for the vote on game.h and overlay.h."""
-        t = x.hdr.get(header_of(d)) if x.use else None
-        return [(t, False, False, False, ((D.render(t), 1),), True, ())] if t else []
+    def voted(self, d, x, h=None):
+        """What d's own header (or h) already says of the symbol, as a row for the vote on game.h and overlay.h."""
+        h = h or header_of(d)
+        t, sp = x.hdr.get(h) if x.use else None, x.said.get(h)
+        return [(t, False, False, "M2C_UNK" in (sp or ""), ((sp or D.render(t), 1),), True, ())] if t else []
 
     def game_rows(self, k, votes):
         """[(dir, row)] of the declarations that vote on game.h."""
         return [(d, r) for d, x in votes for r in (self.surviving(d, k, x) if d in self.E else
                                                    [r for r in x.rows if r[5] or any(u for _, u in r[6])]) + self.voted(d, x)]
+
+    def overlay_rows(self, k, votes):
+        """[(dir, row)] of the declarations that vote on overlay.h. Its own line of an engData_ name votes too, for every overlay that has the type
+        from it: one extern that says something else is a disagreement, not the new type."""
+        h = lambda d, x: OVERLAY if is_engine_data(k) and header_of(d) not in x.hdr else None
+        return [(d, r) for d, x in votes for r in self.surviving(d, k, x) + self.voted(d, x, h(d, x))]
 
     def fixed(self, x):
         return {r[0] for r in x.rows if not r[1] and any(h not in self.closed for h, _ in r[6])}
@@ -634,18 +657,21 @@ class Plan:
         self.overlay, self.overlay_no = {}, {}
         for k, votes in self.over.items():
             votes = [(d, x) for d, x in votes if not (self.onlooker(x) and not self.surviving(d, k, x))]
-            why = self._ledger_cause("overlay", k)
-            if not why and len({a for _, x in votes for a in x.addrs}) != 1:
+            why, eng = self._ledger_cause("overlay", k), is_engine_data(k)
+            if not why and eng and k[0] in self.eng_func:
+                why = "data-and-function"
+            if not why and not eng and len({a for _, x in votes for a in x.addrs}) != 1:
                 why = "address"
-            if not why and not all(x.defs and all(f.startswith("src/shared/") for _, f in x.defs) for _, x in votes):
+            if not why and not eng and not all(x.defs and all(f.startswith("src/shared/") for _, f in x.defs) for _, x in votes):
                 why = "no-shared-body"
             got = None
             if not why:
-                rows = [r for d, x in votes for r in self.surviving(d, k, x) + self.voted(d, x)]
+                rows = [r for _, r in self.overlay_rows(k, votes)]
                 h = next((x.hdr[OVERLAY] for _, x in votes if OVERLAY in x.hdr), None)
                 got, why = choose(rows, h, {t for _, x in votes for t, _ in x.defs}, w.vis, any(x.led for _, x in votes), w.canon, True)
             if got:
-                self.overlay[k] = self._line(k, got, next(a for _, x in votes for a in x.addrs), [x.comments for _, x in votes])
+                at = int(k[0][-8:], 16) if eng else next(a for _, x in votes for a in x.addrs)
+                self.overlay[k] = self._line(k, got, at, [x.comments for _, x in votes])
             else:
                 self.overlay_no[k] = why
         fleet_defs = {}
@@ -726,7 +752,7 @@ class Plan:
         else:
             live = [(d, x) for d, x in seen if is_overlay(d) and x.idt not in D.FLEET and (x.use or x.own or self.surviving(d, k, x))]
             n = sum(x.n_alias for d, x in seen if is_overlay(d) and x.use)
-            if cause is None:
+            if cause is None and not is_engine_data(k):
                 return (f"used by fewer than {MIN_OVERLAYS} overlays", str(n)) if n < MIN_OVERLAYS else None
             if cause == "address":
                 at = {a: d for d, x in live for a in x.addrs}
@@ -734,7 +760,7 @@ class Plan:
             if cause == "no-shared-body":
                 at = [scope_of(d) for d, x in live if not (x.defs and all(f.startswith("src/shared/") for _, f in x.defs))]
                 return ("no shared body in some overlay", first(at)) if at else None
-            rows, defs = [(d, r) for d, x in live for r in self.surviving(d, k, x) + self.voted(d, x)], [df for _, x in live for df in x.defs]
+            rows, defs = self.overlay_rows(k, live), [df for _, x in live for df in x.defs]
         if cause in ("engine-type", "file-local-type"):
             cand = [(D.render(t), t and reach(t, self.w.vis), at) for d, r in rows for at in (scope_of(d),)
                     for t in [abstract(sp) for sp, _ in r[4]] + [written_out(r[0]) or r[0]]] \
@@ -837,8 +863,11 @@ def _edit_worker(f):
 
 TITLE = {GAME: ["Objects of the main executable and the resident module that every binary declares the same way.",
                 "Ordered by address: data first, then functions. Included by each binary's own header."],
-         OVERLAY: ["Engine functions that every overlay carries at the same address, each from one shared body in src/shared/.",
-                   "Ordered by address. Included by the overlays' own headers, after the shared engine types."]}
+         OVERLAY: ["The shared engine's data and functions, for the overlays. Included by their own headers, after the shared engine types.",
+                   "engData_<hex>: one object of the engine, at an address of its own in each overlay (config/symbols.<overlay>.txt; the hex is its",
+                   "address in ov_SC01_000, else in the first overlay that has it). Not every overlay has every one: a use where it is missing does not link.",
+                   "Functions: every overlay carries them at the same address, each from one shared body in src/shared/.",
+                   "Data by the hex in the name, then functions by address."]}
 
 
 def header_text(path, old, lines, includes, title, env):
@@ -864,12 +893,15 @@ def header_text(path, old, lines, includes, title, env):
     at = {k: i for k, (i, _, _) in have.items()}
     pos = [k for k in order if k in at]
     end = next((i for i in range(len(L) - 1, -1, -1) if L[i].startswith("#endif")), len(L))
+    first = min((at[k] for k in pos if k[1] == "func"), default=end)              # data goes before the functions
     for k in order:
         if k in at:
             continue
         same = [x for x in pos if x[1] == k[1]]
         nxt = next((x for x in same if lines[x].key > lines[k].key), None)
-        add[at[nxt] if nxt else at[same[-1]] + 1 if same else end].append(decl(k))
+        add[at[nxt] if nxt else at[same[-1]] + 1 if same else first if k[1] == "data" else end].append(decl(k))
+    if add.get(first) and first < end and not any(x[1] == "data" for x in pos):    # the first data of a header that had functions only
+        add[first].append("")
     out = []
     for i, ln in enumerate(L):
         out += add.get(i, [])
@@ -1290,6 +1322,21 @@ def run_apply(w, wanted, work, retry=False, say=print, allow=None):
     return texts, ledger, dict(plan=plan, stats=stats, rounds=rounds, seconds=time.time() - t0, tus=len(tus), externs=judge.externs, ran=judge.ran)
 
 
+def engine_data_report(plan):
+    """The engData_ names by where the plan puts them: overlay.h, or the dir headers with the cause and the types that disagree."""
+    n = lambda ks: sum(k in plan.old[header_of(d)] for d in plan.D if is_overlay(d) for k in ks)
+    up, no = [k for k in plan.overlay if is_engine_data(k)], sorted(k for k in plan.overlay_no if is_engine_data(k))
+    out = [f"engData_ in overlay.h: {len(up)} names, {sum(k not in plan.old[OVERLAY] for k in up)} of them new; their {n(up)} lines leave the dir headers",
+           f"engData_ kept out of overlay.h: {len(no)} names, {n(no)} lines in dir headers"]
+    for k in no:
+        types = collections.defaultdict(set)
+        for d, r in plan.overlay_rows(k, plan.over[k]):
+            types[D.render(r[0])].add(d)
+        out.append(f"  {k[0]}  {plan.overlay_no[k]}: " + "; ".join(f"{t} in {sum(len(plan.w.dirs[d]) for d in ds)} ({scope_of(min(ds))})"
+                                                                 for t, ds in sorted(types.items(), key=lambda x: (-len(x[1]), x[0]))))
+    return out
+
+
 def report(plan, stats, texts=None):
     """The counts of a plan, as text."""
     out, H = [], headers(plan)
@@ -1299,6 +1346,8 @@ def report(plan, stats, texts=None):
             out.append(f"{h}: {len(ls)} symbols ({kd(ls)}), {H[h].count(chr(10))} lines")
     for nm, no in (("game.h", plan.game_no), ("overlay.h", plan.overlay_no)):
         out.append(f"kept out of {nm}: " + ", ".join(f"{c} {n}" for c, n in collections.Counter(no.values()).most_common()))
+    if any(is_engine_data(k) for k in plan.over):
+        out += engine_data_report(plan)
     for d in sorted(plan.wanted):
         E, loc = plan.E[d], plan.local[d]
         got = collections.Counter(plan.visible(d, k)[0] for k, x in E.items() if x.use and plan.visible(d, k))
@@ -1455,7 +1504,7 @@ def _check_worker(d):
             for name, cname, kind, _, tree, _, _, ln in w.load(h)["decls"]:
                 if not cname:
                     have.setdefault((name, kind), (tree, h))
-                if h == own and not (E.get((name, kind)) or Entry(*[()] * 11)).use:
+                if h == own and not (E.get((name, kind)) or Entry(*[()] * 12)).use:
                     fails.append((h, ln, f"no .c of {scope} uses {name}: delete the line"))
                 if h == own and (scope, name, kind) in ledger:
                     fails.append((LOCAL, G["ledger_at"][scope, name, kind], f"{name} was refused in {h}, which declares it (line {ln}): delete one of the two"))
@@ -2122,9 +2171,9 @@ class Fixture(World):
 
     def records(self, a):
         # as in a linked ELF, a name that this binary only declares has no address
-        names = {m for _, deps in self.tus[a] for f in deps for ln in read(self.root, f).split("\n") for m in re.findall(r"\b(?:D|func)_80\w+", re.sub(r"extern [^;]*;", "", ln))}
+        names = {m for _, deps in self.tus[a] for f in deps for ln in read(self.root, f).split("\n") for m in re.findall(r"\b(?:D|func|engData)_80\w+", re.sub(r"extern [^;]*;", "", ln))}
         ident = lambda ad: ("noaddr", None) if ad is None else ("main", None) if ad < 0x80100000 else ("binary", "own")
-        return D.join_binary(a, self.tus[a], self.load, {n: int(n[-8:], 16) for n in names if n != "D_800110a0"}, ident, {})[0]
+        return D.join_binary(a, self.tus[a], self.load, {n: int(n[-8:], 16) + 0x100 * (n[0] == "e" and a == "ov_T2") for n in names if n != "D_800110a0"}, ident, {})[0]
 
     def base_tree(self, path):
         shutil.copytree(self.root, path)
@@ -2271,11 +2320,11 @@ def selftest():
         more = "".join(f"extern s32 {x};\n" for x in xs) + "s32 func_80120500(void) { return " + " + ".join(xs) + "; }\n"
         put(root, {**FIXTURE, c: FIXTURE[c] + "typedef s32 D_80011020;\n" + more})
 
-        def guarded(what, n, stop, want, **kw):
+        def guarded(what, n, stop, want, dirs=("src/ov_T2",), **kw):
             """A run's texts; `stop`: parts of the message that ends it ("" = it passes); `want`: lines the guard prints."""
             out, got, msg = [], None, ""
             try:
-                got = go(root, {"src/ov_T2"}, n, say=out.append, **kw)[0]
+                got = go(root, set(dirs), n, say=out.append, **kw)[0]
             except SystemExit as e:
                 msg = str(e.code)
             ok(what, bool(msg) == bool(stop) and all(x in msg for x in stop) and all(any(x in ln for ln in out) for x in want), (msg, out))
@@ -2297,6 +2346,52 @@ def selftest():
         want = ["no .c of the fleet uses it: 2", "disagree (width-sign): 1", f"{xs[1]}  s32 in ov_T1; s16 in ov_T2"]
         guarded("guard: more than 5% stops the run, reasons or not", 11, [f"loses 4 of {n0}", "--allow-shrink"], want)
         guarded("guard: --allow-shrink lets it pass", 12, "", want + ["allowed: why not"], allow="why not")
+        # engData_: one type and any addresses go to overlay.h, also when one overlay lacks the name; two types, a type out of reach or a ledger row do not
+        root, E1, E2, A, C = tmp / "e", {"0": "s32 %s", "4": "u8 %s[4]", "8": "s32 %s", "C": "Loc %s", "10": "s32 %s"}, {"4": "u8 %s[]", "8": "s16 %s", "10": "s32 %s"}, \
+            "src/ov_T1/a.c", "src/ov_T2/c.c"
+        en = lambda x: f"engData_802010{int(x, 16):02X}"
+        ext = lambda m: "".join(f"extern {t % en(x)};\n" for x, t in m.items())
+        put(root, {**FIXTURE, LOCAL: LEDGER_HEAD + f"overlay\t{en('10')}\tdata\tasm\tplanted\n",
+                   A: FIXTURE[A] + "typedef struct { s32 q; } Loc;\n" + ext(E1) + f"s32 func_80120E00(void) {{ return {en('0')} + {en('4')}[1] + {en('8')} + {en('C')}.q + {en('10')}; }}\n",
+                   C: FIXTURE[C] + ext(E2) + f"s32 func_80120F00(void) {{ return {en('4')}[1] + {en('8')} + {en('10')}; }}\n"})
+        two = {"src/ov_T1", "src/ov_T2"}
+        t, led, r = go(root, two, 23)
+        o, hs = t.get(OVERLAY, ""), [decls(t.get(f"src/{x}/{x}.h", "")) for x in ("ov_T1", "ov_T2")]
+        eng = lambda m: {n: x for n, x in m.items() if n[0] == "e"}
+        ok("overlay.h takes the engData_ names with one type: absent from an overlay, or at two addresses", eng(decls(o)) == {en("0"): "s32", en("4"): "u8 [4]"}, o)
+        ok("engData_ lines sort by the hex, before the functions", o.index(en("0")) < o.index(en("4")) < o.index("func_80130000"), o)
+        ok("two types or a ledger row leave an engData_ name in the dir headers, a type out of reach in the file",
+           [eng(x) for x in hs] == [{en("8"): "s32", en("10"): "s32"}, {en("8"): "s16", en("10"): "s32"}] and f"extern Loc {en('C')};" in t[A] and t[C].count("extern") == 0, (hs, t[C]))
+        no = {k[0]: v for k, v in r["plan"].overlay_no.items() if is_engine_data(k)}
+        ok("with their causes", no == {en("8"): "width-sign", en("C"): "file-local-type", en("10"): "asm"}, no)
+        txt = report(r["plan"], r["stats"])
+        ok("the report counts and lists them", "engData_ in overlay.h: 2 names, 2 of them new; their 0 lines" in txt and "kept out of overlay.h: 3 names" in txt
+           and f"  {en('8')}  width-sign: s16 in 1 (ov_T2); s32 in 1 (ov_T1)" in txt, txt)
+        put(root, t)
+        ok("a second run changes nothing", not go(root, two, 24)[0])
+        # a landed tree whose overlay.h has functions only: the lines move, the first data goes before the functions
+        up = [f"extern {t % en(x)};" for x, t in E1.items() if x in "04"]
+        first = "\n" + "\n".join(up) + "\n\n"
+        ok("the fixture's data block", first in o, o)
+        write(root, OVERLAY, o.replace(first, "\n"))
+        up[0] = f"extern int {en('0')}; /* a count */"
+        first = "\n" + "\n".join(up) + "\n\n"
+        for x, ls in (("ov_T1", up), ("ov_T2", up[1:])):
+            write(root, f"src/{x}/{x}.h", t[f"src/{x}/{x}.h"].replace("\n#endif", "\n".join(["", *ls, "#endif"])))
+        t2, _, r = go(root, two, 25, allow="x")
+        ok("lines move from landed dir headers in their own words, the data before the functions", first + "extern void func_80130000" in t2.get(OVERLAY, "") and
+           not any(en("4") in t2[f"src/{x}/{x}.h"] for x in ("ov_T1", "ov_T2")), t2)
+        ok("the count of lines that left", "engData_ in overlay.h: 2 names, 2 of them new; their 3 lines" in report(r["plan"], r["stats"]))
+        put(root, t2)
+        write(root, "src/ov_T2/g.c", f'#include "common.h"\nextern s16 {en("0")};\ns32 func_80121000(void) {{ return {en("0")}; }}\n')
+        guarded("guard: an engData_ name leaves for its types", 26, "", ["disagree (width-sign): 1", f"{en('0')}  s32 in ov_T1; s16 in ov_T2"], allow="x", dirs=two)
+        (root / "src/ov_T2/g.c").unlink()
+        real = Plan.build
+        Plan.build = lambda self: (self.over.pop((en("0"), "data"), None), real(self))[1]
+        try:                                                             # a fault that loses a name of one overlay
+            guarded("guard: too few overlays is no reason for an engData_ name", 27, ["without a reason"], [f"{en('0')}  the plan says None"], allow="x", dirs=two)
+        finally:
+            Plan.build = real
         # every .c includes its header: d.c uses no header symbol, e.c has a type of its own under an engine type's name, f.c under a header symbol's
         root, X = tmp / "i", {x: f"src/ov_T1/{x}.c" for x in "def"}
         put(root, {**FIXTURE, X["d"]: '#include "common.h"\n\ns32 func_80120700(void) { return 1; }\n',

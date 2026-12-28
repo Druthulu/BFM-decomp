@@ -5,16 +5,19 @@ checks that they stay moved. Mechanism in full: the docstring. Techniques: cookb
 
 ## The three headers
 - `include/game.h`: objects of main and resident (and unowned ones) with one type over the whole fleet. Needs only `common.h`.
-- `include/overlay.h`: functions every overlay carries at one address from one shared body, used by 100+ overlays. After the engine types.
+- `include/overlay.h`: engine data `engData_<8 hex>` with one type in every overlay that declares it, however few (T44), and functions every
+  overlay carries at one address from one shared body, used by 100+ overlays. After the engine types. An engData_ line only says the type: the
+  address is each overlay's own, in `config/symbols.<ov>.txt`. An overlay without the object sees the line too; a use there fails at link.
 - `src/<dir>/<dir>.h` (main: `src/main.h`): that dir's own symbols, fleet symbols whose type differs between binaries, and those that need
   `src/shared/engine_types.h` or whose name another binary uses for its own object. It includes the other two. Every .c of the dir includes this one and only this one, also when
   it uses no header symbol; the exceptions are the files whose bytes or compile refuse the include (`include` rows of `config/decl_local.tsv`).
-Order inside: by address, data first, then functions. No types in them: types stay in the type headers.
+Order inside: by address (engData_: the hex in the name), data first, then functions. No types in them: types stay in the type headers.
 
 ## A landing
 1. Clean committed tree, build done, census fresh: `PY tools/decl_census.py -j 16` (apply stops when it is stale).
 2. `PY tools/decl_headers.py plan --binary B`: counts only. `apply --binary B [--binary B2 ...] -j 16` (or `--all`): edits, once every
    touched TU compiles to HEAD's assembly. `--dry-run --out DIR` leaves a patch in DIR and the repo alone.
+   Both print the engData_ count: names in overlay.h, lines that leave the dir headers, each name left out with its cause and types.
    It lists what leaves game.h and overlay.h, by reason; no reason, or over 5% of one without `--allow-shrink REASON`: rc 1, nothing written.
    Name all binaries in one run: the fixed cost is paid once, and a shared body loses an extern only when every includer has the header.
    Pace: 16 ov_SC02 overlays, 490 units, 3 rounds: 76 s, 3.1 GB at -j 16; the whole fleet, 4,121 units: 3 min warm, 19 to 39 min

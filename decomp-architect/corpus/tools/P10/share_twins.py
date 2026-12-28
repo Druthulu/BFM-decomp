@@ -86,6 +86,7 @@ import share_census as sc            # noqa: E402
 import macro_to_header as m2h        # noqa: E402
 
 NAME = re.compile(r"\bengData_[0-9A-F]{8}\b")
+OVERLAY_H = "include/overlay.h"
 WORD = re.compile(r"\b[A-Za-z_]\w*\b")
 RUN = REPO / "cache/share_twins"
 FIRST = "ov_SC01_000"
@@ -305,6 +306,11 @@ def candidates(fl, fam, sites, extra):
     return sorted(texts, key=lambda c: c["n"])
 
 
+def shared_line(text, name):
+    """The line of include/overlay.h that declares the engData_ name for every overlay (3.45 T44); None = the dir headers do, if any."""
+    return next((ln for ln in text.split("\n") if ln.startswith("extern") and re.search(rf"\b{name}\b", ln)), None)
+
+
 def edit_header(text, name, addr, decl, old, order):
     """A dir header's text with the line that declares `old` (or `name`) saying decl; without one, decl goes in at its address (order: name -> address)."""
     lines, at = text.split("\n"), None
@@ -329,9 +335,18 @@ def read_decls(d):
 
 
 def apply_decls(fl, decls, root, spell):
-    """The dir headers under root (and the files decls names): the lines as decls says; spell(overlay, name) -> the symbol that tree uses. -> files changed."""
+    """The dir headers under root (and the files decls names): the lines as decls says; spell(overlay, name) -> the symbol that tree uses. A name
+    that include/overlay.h declares has its one line there: the dir header of an overlay that calls the object so gets none. -> files changed."""
     by, done = fl.by_name(), []
     own = {f for _n, _d, f in decls if f}
+    shared = text = (root / OVERLAY_H).read_text(errors="surrogateescape")
+    up = {n for n, _d, only in decls if not only and NAME.fullmatch(n) and shared_line(shared, n)}
+    for n, decl, only in sorted(decls):
+        if n in up and not only:
+            text = edit_header(text, n, 0, decl, n, None)
+    if text != shared:
+        (root / OVERLAY_H).write_text(text, errors="surrogateescape")
+        done.append(OVERLAY_H)
     for d in sorted({fl.dirs[a] for a in fl.ovs}):
         a = next(a for a in fl.ovs if fl.dirs[a] == d and a not in fl.twin_of)
         header = f"{d}/{os.path.basename(d)}.h"
@@ -352,6 +367,8 @@ def apply_decls(fl, decls, root, spell):
                 if n not in by:
                     sys.exit(f"share_twins: decls.tsv: no object {n}")
                 if a not in by[n] or (not only and len({object_name(fl.objs[k]) for k in fl.site[a, by[n][a]]}) > 1):
+                    continue
+                if not only and n in up and spell(a, n) == n:
                     continue
                 order = lambda x: int(x[2:], 16) if re.fullmatch(r"D_[0-9A-F]{8}", x) else fl.stacked[a].get(x) or by.get(x, {}).get(a)
                 new = edit_header(new, n, by[n][a], re.sub(rf"\b{n}\b", spell(a, n), decl), fl.today(a, by[n][a]), order)
@@ -776,11 +793,13 @@ def prototype(text, name):
 
 
 def header_forms(fl, m):
-    """Counter of the lines the dir headers have for object m, spelled with its neutral name; None = no line."""
+    """Counter of the lines the dir headers have for object m, spelled with its neutral name; None = no line. Where an overlay calls it by that name,
+    include/overlay.h's line speaks when its own header has none."""
     n, out = object_name(m), collections.Counter()
+    up = shared_line("\n".join(fl.lines(OVERLAY_H)), n)
     for d, ov in sorted({fl.dirs[o]: o for o in m if o not in fl.twin_of}.items()):
         t = fl.today(ov, m[ov])
-        ln = next((x for x in fl.lines(f"{d}/{os.path.basename(d)}.h") if x.startswith("extern") and re.search(rf"\b{t}\b", x)), None)
+        ln = next((x for x in fl.lines(f"{d}/{os.path.basename(d)}.h") if x.startswith("extern") and re.search(rf"\b{t}\b", x)), up if t == n else None)
         out[re.sub(rf"\b{t}\b", n, re.sub(r"\s*(//.*|/\*.*?\*/)\s*$", "", ln)).strip() if ln else None] += 1
     return out
 
@@ -1495,6 +1514,23 @@ def selftest():
         res = judge_joint(broken, [(min(every), [dict(hdr="x.h")])] + [(t, []) for t in rest], 2)
         if set(rest) != every - have or [(t, h) for t, h, r in res if r["v"] != "OK"] != [(rest[-1], "no site")] or res[0][1] != "x.h":
             bad.append("a file without a site that a retyped object breaks")
+    with tempfile.TemporaryDirectory(dir=REPO / "cache") as td:          # an engData_ name that overlay.h declares; ov_B still has a D_ name for it
+        root, E = pathlib.Path(td), "engData_80180000"
+        texts = {OVERLAY_H: f"#define O\n\nextern u8 {E}[]; /* rows */\nextern void f(void);\n", "src/ov_A/ov_A.h": "extern s32 D_80180010;\n",
+                 "src/ov_B/ov_B.h": "extern u8 D_80190000[];\n"}
+        for f, t in texts.items():
+            (root / f).parent.mkdir(parents=True, exist_ok=True)
+            (root / f).write_text(t)
+        m, today = {"ov_A": 0x80180000, "ov_B": 0x80190000}, {"ov_A": E, "ov_B": "D_80190000"}
+        fl = types.SimpleNamespace(ovs=["ov_A", "ov_B"], dirs={"ov_A": "src/ov_A", "ov_B": "src/ov_B"}, twin_of={}, objs=[m], by_name=lambda: {E: m},
+                                   site={x: [0] for x in m.items()}, stacked={"ov_A": {E: 0x80180000}, "ov_B": {}}, today=lambda ov, t: today[ov],
+                                   lines=lambda f: texts[f].split("\n"))
+        if header_forms(fl, m) != {f"extern u8 {E}[];": 2}:
+            bad.append("overlay.h's line speaks for the overlays that call the object so")
+        done = apply_decls(fl, [(E, f"extern s16 {E}[];", "")], root, lambda ov, n: today[ov])
+        if done != [OVERLAY_H, "src/ov_B/ov_B.h"] or {f: (root / f).read_text() for f in texts} != {
+                f: t if "ov_A" in f else t.replace("extern u8", "extern s16") for f, t in texts.items()}:
+            bad.append("a retyped shared name changes overlay.h's line and the D_ line, and adds none")
     obj = (REPO / "build/src/ov_SC01_000/ov_SC01_000.o").read_bytes()
     rel = next((o, n) for o, t, n in sb.elf_parts(obj)[2][".text"] if t == 6 and n.startswith("D_801"))
     at = obj.index(sb.elf_parts(obj)[0][".text"]) + rel[0]

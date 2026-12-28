@@ -59,8 +59,8 @@ Only for pairs approved by name, each function in each object. There is no gener
 first, never a new row. R22 proves the link. `linked.py` beside the table makes it again; `linked_control.tsv` shows that a moved address fails.
 
 ### Landing twins: the names first, then the bodies (T40.c3)
-An overlay names its own address for a shared object `engData_<8 hex>` (hex = the address in ov_SC01_000) in `config/symbols.<overlay>.txt` and
-`src/<ov>/<ov>.h`. It is a placeholder: tools read an overlay's address from its symbol file (`lint_symbol_refs.engine_data`), no names.tsv row.
+An overlay names its own address for a shared object `engData_<8 hex>` (hex = the address in ov_SC01_000) in `config/symbols.<overlay>.txt`; its
+type stands once in `include/overlay.h`, or in `src/<ov>/<ov>.h` when the overlays disagree on it (decl-headers.md). It is a placeholder: tools read an overlay's address from its symbol file (`lint_symbol_refs.engine_data`), no names.tsv row.
 DIR holds `picks.tsv`, `decls.tsv`, `edits.tsv` and the texts (share_twins docstring).
 0. `share_twins.py --sweep --out OUT` judges all core families without one body (517 families, 2,042 texts: 31 min). A batch = whole groups of families
    joined by the objects they use, plus the families of fewer overlays whose objects all get names.
@@ -70,6 +70,8 @@ DIR holds `picks.tsv`, `decls.tsv`, `edits.tsv` and the texts (share_twins docst
    `--propose` declares what most headers say; a refusal it can't explain goes into DIR/decls.tsv or edits.tsv by hand. Then `--joint` again.
 2. `share_twins.py --map MAP --joint DIR` (or `--core`), `rename_sym.py --bulk MAP --dry-run`, then without `--dry-run` (7 s). A refusal writes nothing.
 3. `scratch_cmp.py --full --renamed MAP -j 16` (2 min): only IDENTICAL and IDENTICAL-RENAMED. Then R22, commit.
+   The rename leaves the new names in N dir headers: `decl_census.py -j 16`, `decl_headers.py apply --all -j 16` moves those with one type to
+   overlay.h (T44); build, `remap --apply`, commit. A type `--land` changes for all overlays at once can bring more names up: apply again after it.
 4. `share_twins.py --land DIR --label L` (8 min) on that committed, built tree: every object must equal HEAD's.
 5. `decl_headers.py --check`: delete the lines it names, first. Then `remap --apply > LOG` and `share_twins.py --settle LOG`, each once.
 6. "The order of a landing" above from step 5, then `decl_headers.py --check --write-ratchet` and `struct_twins.py --gate --write-ratchet` (both only lower).

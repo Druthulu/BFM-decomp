@@ -95,6 +95,7 @@ import time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import lint_symbol_refs as lsr     # noqa: E402
 import share_census as sc          # noqa: E402
 import type_census as tc           # noqa: E402
 import struct_layout as sl         # noqa: E402
@@ -332,7 +333,7 @@ def headers_of(tu):
 
 
 # ----------------------------------------------------------------------------------------------------------------------
-# declaration headers (3.45 T33): include/game.h (fleet objects), include/overlay.h (engine functions), src/<dir>/<dir>.h (one per binary
+# declaration headers (3.45 T33): include/game.h (fleet objects), include/overlay.h (engine functions, engData_ data), src/<dir>/<dir>.h (one per binary
 # dir), src/main.h. A TU without its own declaration of a name reads the header's, as cc1 does. A line of a dir header belongs to that dir's
 # binaries; a line of game.h / overlay.h is one object for every includer. No such header in the tree -> every lookup here is empty.
 # ----------------------------------------------------------------------------------------------------------------------
@@ -11078,6 +11079,13 @@ def t_sym_addr(b, name):
     return _t_syms[b].get(name)
 
 
+def t_obj_addr(b, name):
+    """What tells the object `name` of binary b from another binary's of the same name: its address (t_sym_addr); of an engData_ name, one object at
+    an address of its own in every overlay (3.45 T44), the hex of the name wherever b has it."""
+    a = t_sym_addr(b, name)
+    return int(name[-8:], 16) if a is not None and lsr.ENG_DATA_RE.match(name) else a
+
+
 _t_undef = {}
 
 
@@ -11197,7 +11205,7 @@ def t_hook_global(ctx):
     P.update(kind="global", base=bexpr)
     if not re.fullmatch(r"[A-Za-z_]\w*", name or ""):
         return block("not a name@binary key")
-    a0 = t_sym_addr(b0, name)
+    a0 = t_obj_addr(b0, name)
     word = re.compile(r"(?<![\w$])" + re.escape(name) + r"\b")
     named = []
     for rel in sorted(walk()["results"]):
@@ -11207,7 +11215,7 @@ def t_hook_global(ctx):
         t = p.read_text(errors="surrogateescape")
         if name not in t or not word.search(t):
             continue
-        named.append((rel, t, {b: t_sym_addr(b, name) for b in sorted(t_file_bins(rel))}))
+        named.append((rel, t, {b: t_obj_addr(b, name) for b in sorted(t_file_bins(rel))}))
     if (a0 is None and "/" in b0 and t_sym_addr("resident", name) is None
             and not any(t_resident_at(a) for (_, _, ad) in named for a in ad.values() if a is not None)):
         # T22.c23 (GOV): overlay data (no resident symbol) keyed by a shared directory is the object of the binaries built from that
@@ -15858,12 +15866,13 @@ def header_selftest(ok):
     dirp = RUN / "selftest" / "hd"
     TY = ("typedef struct {\n    /* 0x0000 */ s32 unk0;\n    /* 0x0004 */ s16 unk4;\n    /* 0x0006 */ u8 pad6[0x2];\n    /* 0x0008 */ s32 unk8;\n"
           "} THd_A; /* size = 0xC */\n")
-    F = {"types.h": TY, "game.h": "extern s16 D_80070010;\nextern void hd_g(s32);\n", "ova/ova.h": "extern void hd_f(s32);\nextern s16 D_80180000;\n",
+    F = {"types.h": TY, "game.h": "extern s16 D_80070010;\nextern s16 engData_8017F158;\nextern void hd_g(s32);\n", "ova/ova.h": "extern void hd_f(s32);\nextern s16 D_80180000;\n",
          "ovb/ovb.h": "extern void hd_f(s32);\nextern s16 D_80180000;\n",
          "ova/a.c": "void hd_f(void *a0) {\n    ((THd_A *)a0)->unk4 = 1;\n}\nvoid hd_g(s32 p) {\n}\n",
          "ova/b.c": "void hd_b(void) {\n    hd_f(0);\n    ((THd_A *)&D_80180000)->unk8 = 2;\n    ((THd_A *)&D_80070010)->unk8 = 3;\n}\n",
          "ova/c.c": "extern void hd_f(void *a0);\nvoid hd_c(void) {\n    hd_f(0);\n}\n",
-         "ova/n.c": "void hd_n(void) {\n}\n",
+         "ova/n.c": "void hd_n(void) {\n}\n", "ova/s.c": "void hd_s(void) {\n    ((THd_A *)&engData_8017F158)->unk8 = 6;\n}\n",
+         "ovb/s.c": "void hd_s(void) {\n    ((THd_A *)&engData_8017F158)->unk4 = 7;\n}\n", "ovc/n.c": "void hd_n(void) {\n}\n",
          "ovb/d.c": "void hd_f(s32 a0) {\n}\nvoid hd_g(s32 p) {\n}\nvoid hd_d(void) {\n    D_80180000 = 1;\n    ((THd_A *)&D_80070010)->unk4 = 4;\n}\n",
          "ovb/e.c": "extern s16 D_80070010;\nvoid hd_e(void) {\n    ((THd_A *)&D_80070010)->unk0 = 5;\n}\n"}
     r_ = {}
@@ -15886,8 +15895,8 @@ def header_selftest(ok):
                for h in ("game.h", "ova/ova.h", "ovb/ovb.h")}
         _t_inc, _t_flows = (_walk["tu_aliases"], inc), collections.defaultdict(set)
         HD_OVERRIDE = {r_["game.h"]: "fleet", r_["ova/ova.h"]: "dir", r_["ovb/ovb.h"]: "dir"}
-        T_SYMS_OVERRIDE = {b: {"D_80070010": 0x80070010, "D_80180000": 0x80180000 + 0x10000 * i, "hd_f": 0x80181000 + 0x10000 * i}
-                           for i, b in enumerate(("ova", "ovb"))}
+        T_SYMS_OVERRIDE = {b: {"D_80070010": 0x80070010, "D_80180000": 0x80180000 + 0x10000 * i, "hd_f": 0x80181000 + 0x10000 * i,
+                               "engData_8017F158": 0x8017F158 + 0x10000 * i} for i, b in enumerate(("ova", "ovb"))}      # ovc has none; a real name: _ph() reads the symbol files
         VISIBLE_OVERRIDE, DEFS_OVERRIDE, _fleet_unique, _fallback = True, None, None, {}
         corpus.src_dir = lambda a: (dirp / a).relative_to(REPO).as_posix()
         JUDGE_STUB = lambda files, tag: ("IDENTICAL", "")
@@ -15911,6 +15920,10 @@ def header_selftest(ok):
            and get(P["files"], "game.h") == F["game.h"].replace("s16 D_", "THd_A D_") and "D_80070010.unk8 = 3;" in get(P["files"], "ova/b.c")
            and "D_80070010.unk4 = 4;" in get(P["files"], "ovb/d.c") and get(P["files"], "ovb/e.c").startswith("extern THd_A D_80070010;\n"),
            str(P["pending"]) + str(sorted(P["files"])))
+        P = t_plan("&engData_8017F158@ovb")
+        ok("T global of an engData_ line: one object at an address per overlay, absent from one, all users in one unit", not P["blocked"]
+           and get(P["files"], "game.h") == F["game.h"].replace("s16 eng", "THd_A eng") and "engData_8017F158.unk8 = 6;" in get(P["files"], "ova/s.c")
+           and "engData_8017F158.unk4 = 7;" in get(P["files"], "ovb/s.c") and len(P["files"]) == 3, str(P["pending"]) + str(P["blocked"]) + str(sorted(P["files"])))
         judged = []
         JUDGE_STUB = lambda files, tag: (judged.append(dict(files)), ("IDENTICAL", ""))[1]
         rD = work_file_D(r_["ova/ova.h"], "st", dict(head="x"), lambda s: None)
