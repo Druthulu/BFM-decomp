@@ -131,6 +131,16 @@ def run(w, a):
     infer.infer(w, d, d, ["r"], out + ".inf")
     check("infer: only the key with a hard fact", [k[:2] for k in c.read_keys(out + ".inf")] == [GOOD[0]], open(out + ".inf").read())
     check("infer: a copy unit is refused, not listed", "copy unit" in open(out + ".inf.refused").read())
+    # T43: a cast to a two-word, bare-unsigned or qualified type is read as its one-word twin
+    def reads(ty, body="void f(s32 p, Unkstruct_8011D030 *q) { x; }"):
+        z = respell.Body("src/x.c", "f", body, 0, len(body))
+        z.finish = lambda W, st, ex, off, i, e: (W, st, ex, off, i > 0)
+        R, at = c.R, lambda s: (setattr(z, "m", s), setattr(z, "t", s), z.at(0))[2]
+        return [respell.prim_end(f"({ty})p", 0) == len(f"({ty})p"), respell.no_int_cast(f"({ty})p") == "p", respell.split_off(f"({ty} *)p + 4")[1],
+                R.sl.scalar_of(z.typ(f"({ty} *)p")[0]), plan.is_deref(f"x = ({ty})*", " + 1"), plan.value_casts(m := f"{{ *({ty} *)b = v; }}", None, "b", "S", 0, len(m), "")
+                ] + [r and (R.sl.scalar_of(r[0]), *r[1:]) for r in map(at, (f"*({ty} *)(p + 4);", f"*(({ty} *)p);", f"(({ty} *)p)[2];"))]
+    for ty, tw in (("unsigned short", "u16"), ("unsigned", "u32"), ("unsigned int", "u32"), ("volatile u16", "u16"), ("const u8", "u8")):
+        check(f"T43: `{ty}` reads as `{tw}`", (x := reads(ty)) == (y := reads(tw)) and all(x[-3:]) and x[5] == [], (x, y))
     # respell, global, kept, open
     fl = w.dir / "files"
     fl.write_text(F + "\n")

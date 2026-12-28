@@ -2301,7 +2301,7 @@ def _render_copies(classes, picked, recs, rows, other, exc, refs):
 # --twins (3.45 T40): functions at one address in several overlays that are equal once their relocated fields are masked
 # ----------------------------------------------------------------------------------------------------------------------
 TWINS_MEMO_V = 1                                                             # raise when _obj_relocs changes what it returns
-T35_CAST = re.compile(r'\(\(\s*\w+\s*\*+\s*\)|\*\s*\(\s*(?:volatile )?\w+\s*\*+\s*\)')      # docs/evidence/3.45/t35/shape_twins.py
+T35_CAST = r'\(\(\s*%s\s*\*+\s*\)|\*\s*\(\s*%s\s*\*+\s*\)'                # docs/evidence/3.45/t35/shape_twins.py; %s: type_census.TYPE_NAME (T43)
 _TW = {}                                                                     # what the forked workers read: spaces, other images
 
 
@@ -2712,7 +2712,9 @@ def near_objects(objs, payload, limit=0x1000):
 
 def _twin_text_worker(job):
     """(tu, [(key, line, end, own name, {symbol: token})]) -> [(key, text hash with the names masked by slot, lines, casts)]"""
+    import type_census as tc                                                 # lazy: type_census imports this module
     tu, items = job
+    cast_rx = re.compile(T35_CAST % (tc.TYPE_NAME, tc.TYPE_NAME))
     raw = (REPO / tu).read_text(errors="surrogateescape")
     lines, masked = raw.split("\n"), mask_text(raw).split("\n")
     out = []
@@ -2720,7 +2722,7 @@ def _twin_text_worker(job):
         body = "\n".join(masked[line - 1:end])
         body = re.sub(r"\b[A-Za-z_]\w*\b", lambda m: subst.get(m.group(0), m.group(0)), body)
         src = "\n".join(lines[line - 1:end])
-        out.append((key, _norm(body, [own]), end - line + 1, len(T35_CAST.findall(src))))
+        out.append((key, _norm(body, [own]), end - line + 1, len(cast_rx.findall(src))))
     return out
 
 
@@ -3339,6 +3341,9 @@ def selftest_twins():
     expect("near objects", near_objects(objs, pay), [[(0, 0), (1, 0x10)]])
     const = dict(vec={A: 0x80180010, B: 0x80180010}, varying=False, spaces=["overlay"], idx=[0])
     expect("constant slot against an object", [(c[1], c[3], c[4]) for c in twin_objects(slots + [const], pay)[3]], [(0x80180010, [A], [B])])
+    import type_census as tc
+    for ty in ("u16", "unsigned short", "unsigned", "volatile u16", "const u8"):   # T43: one cast, however its type is spelled
+        expect(f"casts to `{ty}`", len(re.findall(T35_CAST % (tc.TYPE_NAME, tc.TYPE_NAME), f"x = *({ty} *)(p + 4) + (({ty} *)p)[1] + ({ty})p;")), 2)
     print(f"selftest: --twins planted cases {'OK' if good else 'FAIL'}")
     return good
 

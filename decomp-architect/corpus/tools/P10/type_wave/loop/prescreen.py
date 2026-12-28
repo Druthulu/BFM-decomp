@@ -1,7 +1,9 @@
 # prescreen.py KEYS OUT SCRATCH (3.45 T22.c18, key-precise): keys file argv[1] -> argv[2] minus the keys whose variable sits under a struct cast over a raw deref
 # `((T *)*(...var...` inside its own function body (typing that base can turn the site FORM_C: casts_C rises, C0700); held keys -> SCRATCH/casts_c_dropped.txt
-import sys, re
-P = re.compile(r"\(\(\s*(?:struct )?[A-Za-z_]\w*\s*\*\s*\)\s*\*\s*\(")
+import pathlib, sys, re
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
+from type_census import TYPE_NAME
+P = re.compile(r"\(\(\s*" + TYPE_NAME + r"\s*\*\s*\)\s*\*\s*\(")
 texts, out, hot, n = {}, [], [], 0
 def body(path, fn):
     t = texts.setdefault(path, open(path, errors="replace").read().splitlines())

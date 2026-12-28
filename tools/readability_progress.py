@@ -22,6 +22,7 @@ import argparse, collections, datetime, json, pathlib, re, shutil, subprocess, s
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import argcheck
+import type_census as tc
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 TSV = REPO / "docs" / "readability-progress.tsv"
@@ -30,7 +31,7 @@ SVG = REPO / "docs" / "readability-names.svg"
 SIG_SVG = REPO / "docs" / "readability-signatures.svg"
 CONS_SVG = REPO / "docs" / "readability-consolidation.svg"
 DECL_SVG = REPO / "docs" / "readability-declarations.svg"
-CAST = re.compile(r"\*\s*\(\s*(?:struct\s+|union\s+)?[A-Za-z_]\w*\s*\*+\s*\)\s*\(")
+CAST = tc.FORM_P                       # 3.45 T43: the census's `*(T *)(`; `unsigned short` and `volatile u16` count like `u16`
 MEMBER = re.compile(r"->[A-Za-z_]\w*|\.[A-Za-z_]\w*\s*=")
 
 

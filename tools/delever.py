@@ -65,6 +65,7 @@ sys.path.insert(0, str(REPO / "tools"))
 import delever_oracle as oracle   # noqa: E402
 import lever_census as lc         # noqa: E402
 import share_census as sc         # noqa: E402
+import type_census as tc          # noqa: E402  (3.45 T43: TYPE_NAME, a cast's type)
 
 RUN = REPO / "cache/delever"
 CENSUS_DIR = REPO / "cache/census/levers"
@@ -1545,7 +1546,7 @@ def block_wraps(text, tu, fn, d_):
     return out
 
 
-DEREF = re.compile(r"\*\s*\(\s*((?:struct\s+|union\s+)?[A-Za-z_]\w*\s*\*+)\s*\)\s*")
+DEREF = re.compile(r"\*\s*\(\s*(" + tc.TYPE_NAME + r"\s*\*+)\s*\)\s*")
 
 
 DECL_KW = re.compile(r"^\s*(?:extern|static|typedef|register|const|volatile|struct|union|enum)\b")
@@ -1610,7 +1611,7 @@ def introduce_temps(text, tu, fn, d_):
         expr = raw_line[start:e]
         if s[start:e].count("(") != s[start:e].count(")"):
             continue
-        typ = " ".join(mm.group(1).replace("*", " * ").split())
+        typ = tc._norm_type(mm.group(1).replace("*", " * "))   # T43: the temp of a `volatile T` / `const T` load is a plain T
         typ = re.sub(r"\s*\*\s*$", "", typ)                 # `s32 *` -> `s32`: the load's value type
         if typ.count("*"):
             typ = typ.replace(" * ", " *").replace(" *", "*").replace("*", " *")
@@ -1727,13 +1728,13 @@ def hoist_operands(text, tu, fn, d_):
             if opm.count("(") != opm.count(")"):
                 continue
             mm = DEREF.match(opm)
-            cast = re.match(r"^\(\s*((?:struct\s+|union\s+|unsigned\s+)?[A-Za-z_]\w*(?:\s*\*+)?)\s*\)", opm)
+            cast = re.match(r"^\(\s*(" + tc.TYPE_NAME + r"(?:\s*\*+)?)\s*\)", opm)
             if lhs_type:
                 typ = lhs_type
             elif mm:
-                typ = re.sub(r"\s*\*\s*$", "", " ".join(mm.group(1).replace("*", " * ").split()))
+                typ = re.sub(r"\s*\*\s*$", "", tc._norm_type(mm.group(1).replace("*", " * ")))
             elif cast and "(" not in cast.group(1):
-                typ = " ".join(cast.group(1).split())
+                typ = tc._norm_type(cast.group(1))
             else:
                 typ = "s32"
             indent = raw_line[:len(raw_line) - len(raw_line.lstrip())]
@@ -2050,7 +2051,7 @@ def common_subexprs(text, tu, fn, d_):
             prev = s[:gs].rstrip()
             if not inner or re.fullmatch(r"[A-Za-z_]\w*|-?\d+|-?0x[0-9A-Fa-f]+", inner) or (prev and (prev[-1].isalnum() or prev[-1] in "_)]")):
                 continue                                  # bare, a literal, a call's `f(…)`, or a cast's operand `(T)(…)`
-            if re.fullmatch(r"(?:struct\s+|union\s+|unsigned\s+)?[A-Za-z_]\w*\s*\**", inner):
+            if re.fullmatch(tc.TYPE_NAME + r"\s*\**", inner):
                 continue                                  # a cast `(s32 *)`
             rhs_at[inner].append((i, gs + 1, ge - 1))
     for rhs, places in rhs_at.items():
@@ -2062,7 +2063,7 @@ def common_subexprs(text, tu, fn, d_):
         typ = types.get(lhs) if re.fullmatch(r"[A-Za-z_]\w*", lhs) else None
         mm = DEREF.match(rhs)
         if typ is None and mm:
-            typ = re.sub(r"\s*\*\s*$", "", " ".join(mm.group(1).replace("*", " * ").split()))
+            typ = re.sub(r"\s*\*\s*$", "", tc._norm_type(mm.group(1).replace("*", " * ")))
         typ = typ or "s32"
         indent = lines[i0][:len(lines[i0]) - len(lines[i0].lstrip())]
         dind = lines[last][:len(lines[last]) - len(lines[last].lstrip())] if last >= d_["line"] else indent
@@ -2092,10 +2093,10 @@ def param_copies(text, tu, fn, d_):
     for part in m.group(1).split(","):
         # the type and the name must be SEPARATED (whitespace or `*`): without that, `void` parsed as type `voi` + name `d`
         # and a void-parameter function grew a "parameter copy" of a local called d (S101)
-        pm = re.match(r"^\s*((?:struct\s+|union\s+|unsigned\s+)?[A-Za-z_]\w*)(\s*\*+\s*|\s+)([A-Za-z_]\w*)\s*$", part)
+        pm = re.match(r"^\s*(" + tc.TYPE_NAME + r")(\s*\*+\s*|\s+)([A-Za-z_]\w*)\s*$", part)
         if pm and pm.group(3) != "void":
             stars = pm.group(2).count("*")
-            typ = " ".join(pm.group(1).split()) + (" " + "*" * stars if stars else "")    # `s32 *` -> the tree's `s32 *p2`
+            typ = tc._norm_type(pm.group(1)) + (" " + "*" * stars if stars else "")    # `s32 *` -> the tree's `s32 *p2`
             params.append((typ, pm.group(3)))
     if not params:
         return out
@@ -5790,6 +5791,13 @@ def selftest():
     # every family recipe_candidates dispatches must be in ALL_FAMILIES (S103: R25 was dispatched but missing from the
     # tuple — a string edit matched nothing — and delever_regen refused `--families R25` while the selftest, which calls
     # the generator directly, stayed green; the MIXED/OTHER classes would have silently never offered it)
+    # 3.45 T43: a load, cast, repeated value or parameter of a multi-word or qualified type gives the one-word twin's candidates
+    for ty, tw in (("unsigned short", "u16"), ("unsigned", "u32"), ("volatile u16", "u16"), ("const u8", "u8")):
+        t43 = [[(a, b.replace(ty, tw)) for g in (introduce_temps, hoist_operands, common_subexprs, param_copies)
+                for a, b in g(f"void f(s32 p, {t} q) {{\n    s32 a;\n    s32 b;\n    a = *({t} *)(p + 4);\n    g(p, ({t})p + *({t} *)(p + 4));\n"
+                              f"    return ({t} *)p + (p << 2);\n    b = *({t} *)(p + 4) + q;\n}}", "src/fx/a.c", "f", dict(line=1, end=9))] for t in (ty, tw)]
+        if t43[0] != t43[1] or not all(any(k in a for a, _ in t43[1]) for k in ("temp ", "hoist ")):
+            fail(f"T43: `{ty}` must give `{tw}`'s candidates: {[x for x in t43[0] if x not in t43[1]][:2]}")
     import inspect as _insp
     _disp = set(re.findall(r'if "(R\d+)" in fam', _insp.getsource(recipe_candidates)))
     if _disp - set(ALL_FAMILIES):

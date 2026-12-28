@@ -46,7 +46,7 @@ def is_deref(b, a):
     q = re.sub(r"\*\s*$", "", b).rstrip()
     return (not q or q[-1] in ";{}(=,!~?:&|<>+-/%[" or bool(re.search(r"\b(return|else|do|case)$", q))
             or bool(re.search(r"\b(if|while)\s*\([^()]*\)$", q))
-            or bool(re.search(r"\(\s*(?:unsigned |signed )?(?:int|short|char|[su](?:8|16|32))\s*\)$", q)))
+            or bool(re.search(r"\(\s*" + R.tc.TYPE_INT + r"\s*\)$", q)))
 
 
 def noncast(what, p, e, base, masked, s0, edits, pend, ln, tname, old):
@@ -93,7 +93,7 @@ def value_casts(masked, d, base, T, s0, s1, head_inner):
     for m in re.finditer(r"(?<![\w.>$])" + re.escape(base) + r"\s*=(?!=)\s*", masked[s0:s1]):
         pre = masked[s0:s0 + m.start()].rstrip()
         dm = re.search(r"([A-Za-z_]\w*)?\s*\*[\s*]*$", pre)
-        if dm and (dm[1] is None or dm[1] in ("else", "do", "return")) or re.search(r"\(\s*(?:struct\s+)?[A-Za-z_]\w*\s*\*+\s*\)$", pre):
+        if dm and (dm[1] is None or dm[1] in ("else", "do", "return")) or re.search(r"\(\s*" + R.tc.TYPE_NAME + r"\s*\*+\s*\)$", pre):
             continue
         a = i = s0 + m.end()
         dp = 0

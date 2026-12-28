@@ -4908,7 +4908,7 @@ def _fold_operand(msk, i):
         c = _match_close(msk, j)
         if c < 0:
             return -1
-        mt = re.fullmatch(r"\s*((?:(?:const|volatile|unsigned|signed|struct|union)\s+)*[A-Za-z_]\w*)\s*(\**)\s*", msk[j + 1:c])
+        mt = re.fullmatch(r"\s*(" + tc.TYPE_NAME + r")\s*(\**)\s*", msk[j + 1:c])
         if mt and (mt.group(2) or _t_is_type(sl._norm_type(mt.group(1)))):
             return _fold_operand(msk, c + 1)                       # a nested cast: its own operand follows
         j = c + 1
@@ -8997,7 +8997,7 @@ T_FLOWS = REPO / "cache/source_census/flows.tsv"   # T14's flows (source flow pe
 T_HDR_RECS_CAP = 40                          # a header edit reaching more objects than this is judged by tools/scratch_cmp.py vs HEAD (C0589)
 T_KIND_HOOKS = {}                            # T15.c2: {kind: fn(ctx) -> plan} for global / ret-of / field; absent -> `kind not yet supported`
 T_KIND_LATER = ("global", "ret-of", "field")
-T_CAST_RX = re.compile(r"\(\s*((?:(?:const|volatile|unsigned|signed|struct|union)\s+)*[A-Za-z_]\w*)\s*(\**)\s*\)\s*$")
+T_CAST_RX = re.compile(r"\(\s*(" + tc.TYPE_NAME + r")\s*(\**)\s*\)\s*$")
 T_NOT_TYPES = frozenset("if while for switch return sizeof else do case goto".split())
 _t_flows = None
 
@@ -9745,7 +9745,7 @@ def t_value_casts(masked, d, base, T, s0, s1, head_inner):
     for m in re.finditer(r"(?<![\w.>$])" + re.escape(base) + r"\s*=(?!=)\s*([^;]+);", masked[s0:s1]):
         pre = masked[s0:s0 + m.start()].rstrip()
         dm = re.search(r"([A-Za-z_]\w*)?\s*\*[\s*]*$", pre)                  # `T *base =` declares; `*base =` / `else *base =` stores
-        if (dm and (dm.group(1) is None or dm.group(1) in ("else", "do", "return"))) or re.search(r"\(\s*(?:struct\s+)?[A-Za-z_]\w*\s*\*+\s*\)$", pre):
+        if (dm and (dm.group(1) is None or dm.group(1) in ("else", "do", "return"))) or re.search(r"\(\s*" + tc.TYPE_NAME + r"\s*\*+\s*\)$", pre):
             continue
         a, b = s0 + m.start(1), s0 + m.start(1) + len(m.group(1).rstrip())
         r = masked[a:b]
@@ -10955,7 +10955,7 @@ def t_gadd_view(masked, q, e, name, arrays, T, fm, gptr):
     return (q, z + 1, pre + p_) if p_ else None
 
 
-T_GARR_CAST = r"\(\s*(?:const\s+)?((?:struct\s+|union\s+|unsigned\s+|signed\s+)?[A-Za-z_]\w*)\s*\*\s*\)"
+T_GARR_CAST = r"\(\s*(" + tc.TYPE_NAME + r")\s*\*\s*\)"
 
 
 def t_garr_extent(masked, name, elem):
@@ -11666,7 +11666,7 @@ def t_global_scalar(P, name, vtext, E):
     `&D_x` of a table, a view of another width). Byte-safe: one symbol (-G0), each access the same width at the same address."""
     wd_ = lambda e: 4 if t_fnptr_type(e) else (sl.scalar_of(e) or (None,))[0]   # T22.c23: a fn-pointer typedef is a word
     w_ = wd_(E)
-    ty_ = r"((?:(?:const|volatile|unsigned|signed)\s+)*[A-Za-z_]\w*)"
+    ty_ = r"(" + tc.TYPE_NAME + ")"
     nm = re.escape(name)
     pats = [("idx", re.compile(r"\(\s*\(\s*" + ty_ + r"\s*\*\s*\)\s*&?\s*" + nm + r"\s*\)\s*\[")),
             ("off", re.compile(r"\*\s*\(\s*" + ty_ + r"\s*\*\s*\)\s*\(\s*&\s*" + nm + r"\s*\+\s*([^()]*?|\([^()]*\)[^()]*?)\s*\)")),
@@ -11810,13 +11810,13 @@ def t_nested_holder(s, f, raw, sites, fn):
     return any(x.get("fn") == fn and x.get("bclass") == "nested" and str(x.get("base") or "").strip() == h for x in sites)
 
 
-T_RAW_HOLDER = re.compile(r"\*\s*\(\s*([A-Za-z_][\w ]*?)\s*\*\s*\)\s*\(\s*(?:\(\s*u8\s*\*\s*\)\s*)?([A-Za-z_]\w*)\s*\+\s*(0x[0-9A-Fa-f]+|\d+)\s*\)")
+T_RAW_HOLDER = re.compile(r"\*\s*\(\s*([A-Za-z_][\w ]*?)\s*\*\s*\)\s*\(\s*(?:\(\s*" + tc.TYPE_U8 + r"\s*\*\s*\)\s*)?([A-Za-z_]\w*)\s*\+\s*(0x[0-9A-Fa-f]+|\d+)\s*\)")
 
 
 def t_holder_norm(t):
     """(pure, T22.c11) A holder text with the engine's `(u8 *)` base respell removed: `*(s32 *)((u8 *)b + 0x78)` and `*(s32 *)(b + 0x78)`
     name one holder (b byte-scaled before its key typed it; `(u8 *)b + k` is the same byte address after)."""
-    return re.sub(r"\s+", " ", re.sub(r"\(\s*u8\s*\*\s*\)\s*", "", t or "")).strip()
+    return re.sub(r"\s+", " ", re.sub(r"\(\s*" + tc.TYPE_U8 + r"\s*\*\s*\)\s*", "", t or "")).strip()
 
 
 def t_raw_holder(masked, d, holder, head_inner):
@@ -11841,7 +11841,7 @@ def t_raw_local_holder(masked, d, r, head_inner):
     t_raw_holder's (S, member, `X->member`), else None. A byte cast `(u8 *)X` or an int cast `(s32)X` is required (`X + k` on a typed
     X is k * sizeof S)."""
     k_ = r"(0x[0-9A-Fa-f]+|\d+)"
-    m = re.fullmatch(r"\*\s*\(\s*([A-Za-z_][\w ]*?)\s*(\*{1,2})\s*\)\s*\(\s*\(\s*(?:(?:u8|s8|char)\s*\*|s32|int|u32)\s*\)\s*([A-Za-z_]\w*)\s*\+\s*"
+    m = re.fullmatch(r"\*\s*\(\s*([A-Za-z_][\w ]*?)\s*(\*{1,2})\s*\)\s*\(\s*\(\s*(?:" + tc.TYPE_BYTE + r"\s*\*|" + tc.TYPE_WORD + r")\s*\)\s*([A-Za-z_]\w*)\s*\+\s*"
                      + k_ + r"\s*\)", r.strip())
     g = (m.group(1), m.group(2), m.group(3), m.group(4)) if m else None
     if not g:
@@ -12222,8 +12222,7 @@ def t_ptr_leaf_edits(T, fm, name, bs, why, nested):
     member. A K site with none fitting stays a macro (its pointer `(u8 *)X`, the caller). T22.c51 (R398): every K site stays a macro
     (`(u8 *)X`): a kept-cast macro is a byte-proven keep (rule 5, its KEPT row); a member read hoists over scalar stores (C0718)."""
     out, kept = [], []
-    wrx = re.compile(r"\*\s*\(\s*(?:" + "|".join(re.escape(w).replace(r"\ ", r"\s+") for w in T_WORD_INTS) + r")\s*\*\s*\)\s*&\s*"
-                     + re.escape(name))
+    wrx = re.compile(r"\*\s*\(\s*" + tc.TYPE_WORD + r"\s*\*\s*\)\s*&\s*" + re.escape(name))
     for s in bs:
         if s.get("index") is not None or s.get("refused") or (s.get("off") or 0) < 0:
             continue
@@ -12251,7 +12250,7 @@ def t_union_rhs(masked, d, r_, head_inner):
     rm = re.fullmatch(r"\*\s*\(\s*[A-Za-z_][\w\s]*\*\s*\*?\s*\)\s*\(\s*\(\s*([A-Za-z_][\w\s]*\**)\s*\)\s*([A-Za-z_]\w*)\s*\+\s*(0x[0-9A-Fa-f]+|\d+)\s*\)",
                       r_.strip())
     xk = (rm.group(2), rm.group(3)) if rm and t_byte_scaled(rm.group(1)) else None
-    km = re.fullmatch(r"(CAST_[A-Z]+)\s*\(\s*([A-Za-z_][\w\s]*?\**)\s*,\s*\(\s*u8\s*\*\s*\)\s*([A-Za-z_]\w*)\s*,\s*(0x[0-9A-Fa-f]+|\d+)\s*\)",
+    km = re.fullmatch(r"(CAST_[A-Z]+)\s*\(\s*([A-Za-z_][\w\s]*?\**)\s*,\s*\(\s*" + tc.TYPE_U8 + r"\s*\*\s*\)\s*([A-Za-z_]\w*)\s*,\s*(0x[0-9A-Fa-f]+|\d+)\s*\)",
                       r_.strip())                                       # T22.c16 (G6): `CAST_SIGN(u8 *, (u8 *)X, k)`: a byte offset
     if km and km.group(1) in tc.KEPT_MACROS and (sl.scalar_of(sl._norm_type(km.group(2))) or (0,))[0] == 4:
         xk = (km.group(3), km.group(4))
@@ -12578,7 +12577,7 @@ def t_int_operands(rel, text, fn, x, word):
             return text, -1
         if re.search(r"\(\s*" + re.escape(word) + r"\s*\)\s*$", mk[max(s0, a - 40):a]):
             continue                                                    # already `(word)x`
-        cm = re.search(r"\(\s*u8\s*\*\s*\)\s*$", mk[s0:a])
+        cm = re.search(r"\(\s*" + tc.TYPE_U8 + r"\s*\*\s*\)\s*$", mk[s0:a])
         a0 = s0 + cm.start() if cm else a
         st_ = re.split(r"[;{}]", mk[max(s0, a0 - 200):a0])[-1]
         if re.fullmatch(r"\s*(?:(?:register|const|volatile|static|struct|union|unsigned|signed)\s+)*(?!(?:return|case|sizeof|else|do|goto)\b)[A-Za-z_]\w*[\s*]*", st_):
@@ -16809,6 +16808,12 @@ def selftest(real=False):
        lr_ == [dict(lhash="aa", size=24, names=["X1", "X2"])], str(lr_))
     _folds = folds_keep_
     ok("--forms I,M: the stub never writes the tree", fxi.read_text() == FIXTURE_TU_IM)
+    # 3.45 T43: a multi-word, bare-unsigned or qualified type is read as its one-word twin
+    t43 = lambda T, B: (t_value_casts(m_ := f"{{ *({T} *)b = v; }}", None, "b", "S", 0, len(m_), ""),
+                        [n_ for n_, _ in t_garr_extent(f"    q = ({T} *)&X + 2;\n", "X", lambda q: None)], bool(T_CAST_RX.search(f"x = ({T} *)")),
+                        _fold_operand(f"({T})b;", 0) == len(f"({T})b"), t_holder_norm(f"*(s32 *)(({B} *)b + 0x78)"), bool(T_RAW_HOLDER.fullmatch(f"*({T} *)(({B} *)b + 0x78)")))
+    for ty, tw, by in (("unsigned short", "u16", "unsigned char"), ("unsigned", "u32", "const u8"), ("volatile u16", "u16", "u8 const"), ("long int", "s32", "unsigned char")):
+        ok(f"T43: casts to `{ty}` / `{by}` read as `{tw}` / `u8`", (x_ := t43(ty, by)) == t43(tw, "u8") and x_[0] == [] and x_[1] and all(x_[2:]), str(x_))
     ok("the selftest never touches the live inflight.json", True)
     ok("struct_layout selftest", sl.selftest() == 0)
     fold_selftest(ok)

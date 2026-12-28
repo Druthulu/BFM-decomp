@@ -130,8 +130,8 @@ def refusals(key, ty):
     chars = re.search(r"\b(u8|s8|char)\s*\*\s*" + V, b)
     byte = chars or re.search(r"\b(void\s*\*\s*|(?:s32|int|u32)\s+)" + V, b)
     if sz:
-        off = nums(r"\((?:u8|s8|char|unsigned char|void) \*\)\s*" + V + r"\s*\+\s*" + NUM + r"\b(?!\s*\*)", r"\((?:s32|int|u32)\)\s*" + V + r"\s*\+\s*" + NUM + r"\b(?!\s*\*)",
-                   r"(?:CAST_\w+|M2C_FIELD)\([^,()]*,\s*(?:\(\w+ \*?\)\s*)?" + V + r"\s*,\s*" + NUM)
+        off = nums(r"\((?:void|" + c.R.tc.TYPE_BYTE + r") \*\)\s*" + V + r"\s*\+\s*" + NUM + r"\b(?!\s*\*)", r"\(" + c.R.tc.TYPE_WORD + r"\)\s*" + V + r"\s*\+\s*" + NUM + r"\b(?!\s*\*)",
+                   r"(?:CAST_\w+|M2C_FIELD)\([^,()]*,\s*(?:\(" + c.R.tc.TYPE_NAME + r"(?: \*)?\)\s*)?" + V + r"\s*,\s*" + NUM)
         if byte:
             off += nums(r"(?<![\w.>)])" + V + r"\s*\+\s*" + NUM + r"\b(?!\s*\*)")
         if chars:

@@ -146,7 +146,17 @@ def find_definitions(masked, rel, span_of_line, line_of):
 # ----------------------------------------------------------------------------------------------------------------------
 # the cast sites
 # ----------------------------------------------------------------------------------------------------------------------
-TYPE_IN_CAST = r"((?:struct\s+|union\s+)?[A-Za-z_]\w*)\s*(\*+)"
+# A cast's type name (3.45 T43): one word (`u16`, `struct S`) or a multi-word integer (`unsigned short`, `long int`), const / volatile
+# before or after it; `(unsigned short *)p` and `(u16 *)p` are one cast. No groups inside: the forms' group numbers stand.
+TYPE_LONG = r"(?:un)?signed(?:\s+(?:char|int|(?:short|long(?:\s+long)?)(?:\s+int)?))?|(?:short|long(?:\s+long)?)\s+int|long\s+long"
+TYPE_PRE, TYPE_POST = r"(?:(?:const|volatile)\s+)*", r"(?:\s+(?:const|volatile))*"
+TYPE_NAME = TYPE_PRE + r"(?:" + TYPE_LONG + r"|(?:struct\s+|union\s+)?[A-Za-z_]\w*)" + TYPE_POST
+TYPE_U8 = TYPE_PRE + r"(?:u8|unsigned\s+char)" + TYPE_POST                  # the same for the patterns of tools that name the types they read
+TYPE_BYTE = TYPE_PRE + r"(?:u8|s8|(?:(?:un)?signed\s+)?char)" + TYPE_POST
+TYPE_WORD = TYPE_PRE + r"(?:s32|u32|(?:un)?signed(?:\s+(?:int|long(?:\s+int)?))?|int|long(?:\s+int)?)" + TYPE_POST
+TYPE_INT = TYPE_PRE + r"(?:[su](?:8|16|32|64)|" + TYPE_LONG + r"|char|short|int|long)" + TYPE_POST
+TYPE_IN_CAST = r"(" + TYPE_NAME + r")\s*(\*+)"
+LEAD_CAST = re.compile(r"^\(\s*" + TYPE_NAME + r"\s*\**\s*\)\s*")       # a leading `(T)` / `(T *)`, dropped before a flow's name is read
 FORM_P = re.compile(r"\*\s*\(\s*" + TYPE_IN_CAST + r"\s*\)\s*\(")                            # *(T *)(
 FORM_I = re.compile(r"\*\s*\(\s*" + TYPE_IN_CAST + r"\s*\)\s*(&?)\s*([A-Za-z_]\w*|0x[0-9A-Fa-f]+)\b(?!\s*[\(\[])")   # *(T *)ident / *(T *)0x80…
 FORM_X = re.compile(r"\(\s*\(\s*" + TYPE_IN_CAST + r"\s*\)\s*([^()\[\]]+?)\s*\)\s*\[")     # ((T *)e)[
@@ -224,7 +234,7 @@ def parse_base(expr):
         rec.update(base=e, bclass="abs", off=0)
         return rec
     # strip an outer cast `(s32)X` / `(u8 *)X` / `(char *)X`
-    m = re.match(r"^\(\s*((?:struct\s+|union\s+)?[A-Za-z_]\w*\s*\**)\s*\)\s*(.+)$", e, re.S)
+    m = re.match(r"^\(\s*(" + TYPE_NAME + r"\s*\**)\s*\)\s*(.+)$", e, re.S)
     if m and not m.group(2).lstrip().startswith(("+", "-")):
         rec["inner_cast"] = _norm_type(m.group(1))
         e = _strip_parens(m.group(2))
@@ -572,7 +582,7 @@ def find_decls_and_flows(masked, rel, defs, span_of_line, line_of):
             args = [a.strip() for a in _split_top(inner, ",")] if inner.strip() else []
             for i, a in enumerate(args):
                 a2 = _strip_parens(a)
-                a2 = re.sub(r"^\(\s*(?:struct\s+|union\s+)?[A-Za-z_]\w*\s*\**\s*\)\s*", "", a2)     # drop a leading cast
+                a2 = LEAD_CAST.sub("", a2)     # drop a leading cast
                 if IDENT.match(a2) and a2 not in SCALARS:
                     flows.append(dict(tu=rel, fn=fn, kind="arg", src=a2, callee=callee, i=i, line=lno(m.start())))
                 elif re.match(r"^&\s*(D_80[0-9A-Fa-f]{6})$", lc.placeholder_text(a2)):
@@ -581,7 +591,7 @@ def find_decls_and_flows(masked, rel, defs, span_of_line, line_of):
             lhs, rhs = m.group(1), _strip_parens(m.group(2))
             if lhs in KEYWORDS:
                 continue
-            rhs2 = re.sub(r"^\(\s*(?:struct\s+|union\s+)?[A-Za-z_]\w*\s*\**\s*\)\s*", "", rhs)
+            rhs2 = LEAD_CAST.sub("", rhs)
             if IDENT.match(rhs2) and rhs2 not in SCALARS:
                 flows.append(dict(tu=rel, fn=fn, kind="assign", dst=lhs, src=rhs2, line=lno(m.start(1))))
             elif re.match(r"^&\s*(D_80[0-9A-Fa-f]{6})$", lc.placeholder_text(rhs2)):
@@ -612,7 +622,7 @@ def find_decls_and_flows(masked, rel, defs, span_of_line, line_of):
                                                   line=lno(m.start(1))))
         for m in RETURN.finditer(body):
             v = _strip_parens(m.group(1))
-            v = re.sub(r"^\(\s*(?:struct\s+|union\s+)?[A-Za-z_]\w*\s*\**\s*\)\s*", "", v)
+            v = LEAD_CAST.sub("", v)
             if IDENT.match(v) and v not in SCALARS and v not in ("NULL",):
                 flows.append(dict(tu=rel, fn=fn, kind="return", src=v, line=lno(m.start())))
     return fndefs, extern_fns, extern_data, aliases, builtins, attrs, flows, params_of
@@ -2090,6 +2100,25 @@ def selftest():
                    and "(unbacked 1)" in check_casts_verdict(zz, kk, {}, [], set(), kr_views={"func_8002"})[1]
                    and check_casts_verdict(zz, kk, {}, [], set(), ret_views={("func_8002", "void"), ("func_8003", "void")},
                                            kr_views=set())[0] == 1))
+    # 3.45 T43: a multi-word, bare-unsigned or qualified type gives the same record as its one-word twin, in every form and inner cast
+    def rec1(body):
+        w = walk_file("s32 g(s32 a0, s32 *p) {\n    " + body + "\n}\n", "src/ov_TEST/k.c")
+        return ([{k: scalar_of(v.rstrip("* ")) if k == "ctype" and v else v for k, v in s.items() if k not in ("pos", "end")} for s in w["sites"]],
+                dict(w["raw_counts"]), w["flows"])
+    for f, tpl in (("P", "*(@ *)(a0 + 4) = 1;"), ("I", "*(@ *)D_80078EB6 += 1;"), ("X", "((@ *)a0)[2] = 0;"), ("C", "((@ *)a0)->unk4 = 0;"),
+                   ("A", "h((@ *)(a0 + 4));"), ("inner", "*(u8 *)((@)a0 + 4) = 1;"), ("inner *", "*(u8 *)((@ *)a0 + 4) = 1;"),
+                   ("flow", "x = (@ *)a0; h((@)p); return (@ *)p;")):
+        for ty, twin in (("unsigned short", "u16"), ("unsigned", "u32"), ("volatile u16", "u16"), ("signed char", "s8"), ("long int", "s32"),
+                         ("unsigned long int", "u32"), ("signed long", "s32"), ("long long int", "s64"), ("u8 const", "u8"),
+                         ("const volatile unsigned  int", "u32")):
+            a, b = rec1(tpl.replace("@", ty)), rec1(tpl.replace("@", twin))
+            for r in a[0] + b[0]:
+                if r.get("inner_cast"):
+                    r.update(inner_cast=(scalar_of(r["inner_cast"].rstrip("* ")), r["inner_cast"].count("*")), text=None)   # the text spells the cast
+            checks.append((f"T43 {f}: `{ty}` as `{twin}`", a == b and (f == "flow" or len(a[0]) == 1) and (f != "flow" or len(a[2]) == 3)))
+    checks.append(("T43 groups: type text, stars, later groups", [m and m.groups() for m in (FORM_I.match("*(unsigned short **)&D_80078EB6"),
+                   FORM_C.match("((volatile S *)a0)->f"))] == [("unsigned short", "**", "&", "D_80078EB6"), ("volatile S", "*", "a0", "f")]))
+    checks.append(("T43 a product is no cast", rec1("k = (a * b)(c); k = (unsigned)a0 * (4);")[1] == {}))
     defs_txt = ("#define CAST_ALIAS(T, p, k)      (*(T *)((p) + (k)))\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n"
                 "#define LOH(x)  (*(s16 *)&(x))\n")
     dw = walk_file(defs_txt, DEFLINE_FILE)

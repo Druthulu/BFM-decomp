@@ -474,7 +474,7 @@ EXT_LINE = re.compile(r"^[ \t]*extern\b", re.M)
 SHARED_EV = re.compile(r'^[ \t]*#[ \t]*(?:(define)[ \t]+SHARED_FN[ \t]+(\w+)|(undef)[ \t]+SHARED_FN\b|(include)[ \t]+"([^"]+)")', re.M)
 DEFINE = re.compile(r"^[ \t]*#[ \t]*define[ \t]+(\w+)(\([^)]*\))?(.*)$", re.M)
 MULTI_DEFINE = re.compile(r"^[ \t]*#[ \t]*define[ \t]+\w+(?:.*\\\n)+.*$", re.M)
-CAST = re.compile(r"\(\s*((?:(?:const|volatile|unsigned|signed|struct|union)\s+)*[A-Za-z_]\w*)\s*(\**)\s*\)\s*(\(*\s*)(&?)\s*([A-Za-z_]\w*)(?!\w)"
+CAST = re.compile(r"\(\s*(" + tc.TYPE_NAME + r")\s*(\**)\s*\)\s*(\(*\s*)(&?)\s*([A-Za-z_]\w*)(?!\w)"
                   r"(?=\s*(\[|\(|\.|->|))")
 FN_CAST = re.compile(r"\(\s*\*+\s*\)\s*\([^()]*\)\s*\)\s*\(*\s*&?\s*([A-Za-z_]\w*)")
 AS_CAST = re.compile(r"\b(?:RET_AS|KR_AS)\s*\([^,()]*,\s*([A-Za-z_]\w*)")
@@ -1451,8 +1451,8 @@ def arg_cast(text, name, k):
                 args[-1] += c
             i += 1
         if len(args) > k:
-            c = re.match(r"\s*\(\s*((?:(?:const|volatile|unsigned|signed|struct|union)\s+)*[A-Za-z_]\w*)\s*(\**)\s*\)\s*[\w(&*]", args[k])
-            if c and (c.group(2) or c.group(1).split()[-1] in SCALAR_WORDS | {"s8", "u8", "s16", "u16", "s32", "u32"}):
+            c = re.match(r"\s*\(\s*(" + tc.TYPE_NAME + r")\s*(\**)\s*\)\s*[\w(&*]", args[k])
+            if c and (c.group(2) or tc._norm_type(c.group(1)).split()[-1] in SCALAR_WORDS | {"s8", "u8", "s16", "u16", "s32", "u32"}):
                 return True
     return False
 
@@ -1873,6 +1873,8 @@ def selftest():
     eq("inline union", P('extern union { s32 w; s16 h[2]; } u[] __asm__("D_3");')[0][::2], ("u", "D_3"))
     eq("typedef-name before a nested declarator", P("extern M2C_UNK (*D_4)();"), [("D_4", "M2C_UNK (*)()", None)])
     eq("implicit int", P("extern f(void);"), [("f", "int (void)", None)])
+    for ty in ("u16", "unsigned short", "unsigned", "volatile u16", "long int", "u8 const"):                 # 3.45 T43
+        eq(f"cast to `{ty}`", CAST.findall(f"x = ({ty} *)&D_1;"), [(ty, "*", "", "&", "D_1", "")])
     eq("array parameter", P("extern void f(s16 v[3], ...);"), [("f", "void (s16 *, ...)", None)])
     for s in ("extern s32 D_1 D_2;", "extern s32 f(s32 a;", "extern s32 ;"):
         try:

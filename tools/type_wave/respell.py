@@ -51,8 +51,8 @@ def unparen(e):
 
 def prim_end(m, j):
     """end of the postfix (or cast) expression at j, or None"""
-    q = re.match(r"\(\s*(?:(?:struct|unsigned|signed)\s+)?[A-Za-z_]\w*\s*\**\s*\)\s*(?=[\w(])", m[j:])
-    if q and re.match(r"\(\s*(?:struct|unsigned|signed|[su](?:8|16|32)\b|int\b|void\b|char\b|short\b)|\([^()]*\*\s*\)", m[j:]):
+    q = re.match(r"\(\s*" + c.R.tc.TYPE_NAME + r"\s*\**\s*\)\s*(?=[\w(])", m[j:])
+    if q and re.match(r"\(\s*(?:struct\b|void\b|" + c.R.tc.TYPE_INT + r"\s*[*)])|\([^()]*\*\s*\)", m[j:]):
         return prim_end(m, j + q.end())
     if q := re.match(r"&\s*[A-Za-z_]\w*(?!\s*(?:->|\.|\[|\w|\())", m[j:]):
         return j + q.end()
@@ -96,7 +96,7 @@ def last_arrow(e):
 def no_int_cast(e):
     e = e.strip()
     while True:
-        q = re.match(r"\(\s*(?:s32|u32|int)\s*\)\s*(?=[\w(])", e)
+        q = re.match(r"\(\s*" + c.R.tc.TYPE_WORD + r"\s*\)\s*(?=[\w(])", e)
         if q and prim(e[q.end():]):
             e = e[q.end():]
         elif e.startswith("(") and close(e, 0) == len(e) - 1:
@@ -115,9 +115,9 @@ def split_off(s):
     if not m or not prim(m[1]):
         return s, None
     k, e = int(m[2], 8 if re.fullmatch(r"0\d+", m[2]) else 0), unparen(m[1])
-    q = re.match(r"\(\s*((?:unsigned |signed )?\w+)\s*(\**)\s*\)", e)
+    q = re.match(r"\(\s*(" + c.R.tc.TYPE_NAME + r")\s*(\**)\s*\)", e)
     if q and q[2]:
-        w = 4 if len(q[2]) > 1 else 1 if q[1] == "void" else (c.R.sl.scalar_of(q[1]) or [None])[0]
+        w = 4 if len(q[2]) > 1 else 1 if c.R.sl._norm_type(q[1]) == "void" else (c.R.sl.scalar_of(q[1]) or [None])[0]
         return (e, k * w) if w else (s, None)
     if q:                                                                 # an int sum
         return e, k
@@ -197,9 +197,9 @@ class Body:
     def typ(z, e):
         """(struct type, stars, base text, holder type, member path) of a variable or a member chain; None when unknown"""
         e = unparen(e)
-        m = re.fullmatch(r"\(\s*((?:struct\s+)?\w+)\s*(\*+)\s*\)\s*(.+)", e, re.S)
+        m = re.fullmatch(r"\(\s*(" + c.R.tc.TYPE_NAME + r")\s*(\*+)\s*\)\s*(.+)", e, re.S)
         if m and prim(m[3]):
-            return canon(m[1]) or m[1], len(m[2]), None, None, None
+            return canon(m[1]) or c.R.sl._norm_type(m[1]), len(m[2]), None, None, None
         if re.fullmatch(r"&\s*[A-Za-z_]\w*", e):
             x = z.env.get(e[1:].strip())
             return (canon(x[0]) or x[0], 1, None, None, None) if x and x[1] == 0 and not x[2] else None
@@ -284,7 +284,7 @@ class Body:
     def base(z, e, off):
         """(text, struct) of pointer expression e as a typed base for an access at off (None: unknown)"""
         e = unparen(e)
-        while (m := re.match(r"\(\s*(?:(?:unsigned\s+)?(?:char|u8|s8|void)\s*\*|s32|u32|int|unsigned int)\s*\)\s*", e)) and prim(e[m.end():]):
+        while (m := re.match(r"\(\s*(?:(?:" + c.R.tc.TYPE_BYTE + "|" + c.R.tc.TYPE_PRE + r"void)\s*\*|" + c.R.tc.TYPE_WORD + r")\s*\)\s*", e)) and prim(e[m.end():]):
             e = unparen(e[m.end():])
         t = z.typ(e)
         if not t:
@@ -386,7 +386,7 @@ class Body:
         a = e + re.match(r"\s*=\s*", z.m[e:]).end()
         b = z.m.index(";", a)
         rhs = z.txt(a, b).strip()
-        v = re.fullmatch(r"\((?:s32|u32|int)\)\s*(.+)", rhs, re.S)
+        v = re.fullmatch(r"\(\s*" + c.R.tc.TYPE_WORD + r"\s*\)\s*(.+)", rhs, re.S)
         x = (v[1] if v else rhs).strip()
         t = z.typ(x) if re.fullmatch(r"[\w>.\-]+", x) else None
         hd = r[0].rsplit("->", 1)[0]
@@ -404,7 +404,7 @@ class Body:
     def at(z, i):
         """(end, new text) of the raw access that starts at i, or None"""
         m, ch = z.m, z.m[i]
-        if ch == "*" and (q := re.match(r"\*\s*\(\s*((?:struct\s+|unsigned\s+|signed\s+)?\w+)\s*(\*+)\s*\)\s*", m[i:])):
+        if ch == "*" and (q := re.match(r"\*\s*\(\s*(" + c.R.tc.TYPE_NAME + r")\s*(\*+)\s*\)\s*", m[i:])):
             pv = m[:i].rstrip()
             if (pv and re.match(r"[\w)\]]", pv[-1]) and not re.search(r"\b(return|else|case|do)$", pv)                # a product, not a deref
                     and not re.search(r"\b(?:if|while|for)\s*\([^()]*\)$", pv) and not re.search(r"\(\s*(?:\w+\s*)+\**\s*\)$", pv)):
@@ -412,10 +412,10 @@ class Body:
             j = i + q.end()
             e = prim_end(m, j)
             ex, off = split_off(z.txt(j, e)) if e is not None else (None, None)
-            return None if off is None else z.finish(q[1], len(q[2]) - 1, ex, off, i, e)
-        if (ch == "*" and (q := re.match(r"\*\s*\(\(\s*((?:unsigned |signed )?\w+)\s*(\*+)\s*\)\s*(\w+)\s*\)(?!\s*(?:\[|->|\+\+|--))", m[i:]))
+            return None if off is None else z.finish(c.R.sl._norm_type(q[1]), len(q[2]) - 1, ex, off, i, e)
+        if (ch == "*" and (q := re.match(r"\*\s*\(\(\s*(" + c.R.tc.TYPE_NAME + r")\s*(\*+)\s*\)\s*(\w+)\s*\)(?!\s*(?:\[|->|\+\+|--))", m[i:]))
                 and not re.search(r"[\w)\]]\s*$", m[:i])):                # *((W *)v)
-            return z.finish(q[1], len(q[2]) - 1, q[3], 0, i, i + q.end())
+            return z.finish(c.R.sl._norm_type(q[1]), len(q[2]) - 1, q[3], 0, i, i + q.end())
         if ((i == 0 or not (m[i - 1].isalnum() or m[i - 1] == "_"))
                 and (q := re.match(r"\b(CAST_(?:ALIAS|SIGN|WIDTH|MISALIGNED|NONSTRUCT)|M2C_FIELD)\(", m[i:]))):
             o = i + q.end() - 1
@@ -428,10 +428,10 @@ class Body:
             if not re.fullmatch(NUM, k) or o2 is None or isinstance(o2, tuple):
                 return None
             return z.finish(W.replace("*", "").strip(), W.count("*"), e2, int(k, 0) + o2, i, e + 1)
-        if (ch == "(" and (q := re.match(r"\(\(\s*((?:unsigned |signed )?\w+)\s*(\**)\s*\)\s*(\w+)\s*\)\s*\[\s*(" + NUM + r")\s*\]", m[i:]))
+        if (ch == "(" and (q := re.match(r"\(\(\s*(" + c.R.tc.TYPE_NAME + r")\s*(\**)\s*\)\s*(\w+)\s*\)\s*\[\s*(" + NUM + r")\s*\]", m[i:]))
                 and q[2]):                                                # ((W *)v)[k]
             w = 4 if len(q[2]) > 1 else (width(q[1]) or [None])[0]
-            return z.finish(q[1], len(q[2]) - 1, q[3], w * int(q[4], 0), i, i + q.end()) if w else None
+            return z.finish(c.R.sl._norm_type(q[1]), len(q[2]) - 1, q[3], w * int(q[4], 0), i, i + q.end()) if w else None
         if ch == "(" and (q := re.match(r"\(\(\s*((?:struct\s+)?\w+)\s*\*\s*\)\s*", m[i:])):                         # ((T *)E)->
             e = close(m, i)
             return z.view(q[1], no_int_cast(z.txt(i + q.end(), e)), e + 1) if m[e + 1:e + 3] == "->" else None

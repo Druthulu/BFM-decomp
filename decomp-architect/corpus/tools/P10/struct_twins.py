@@ -994,13 +994,13 @@ CHAIN_RX = re.compile(r"(?<![\w.>\])])(&\s*)?(" + ID + r")(" + IDX + r"?)((?:\s*
 STEP_RX = re.compile(r"\s*(->|\.)\s*(" + ID + r")(" + IDX + r"*)")
 IDXS_RX = re.compile(r"\[([^\[\]]*)\]")
 STORE_RX = re.compile(r"\s*(?:(?:[-+*/%&|^]|<<|>>)?=(?!=)|\+\+|--)")
-LOAD_PRE = re.compile(r"(?<![\w.>])(" + ID + r")\s*=\s*(?:\(\s*(?:struct\s+|union\s+)?" + ID + r"\s*\**\s*\)\s*)?$")
-STORE_POST = re.compile(r"\s*=(?!=)\s*(?:\(\s*(?:struct\s+|union\s+)?" + ID + r"\s*\**\s*\)\s*)?(" + ID + r")\s*;")
+LOAD_PRE = re.compile(r"(?<![\w.>])(" + ID + r")\s*=\s*(?:\(\s*" + tc.TYPE_NAME + r"\s*\**\s*\)\s*)?$")
+STORE_POST = re.compile(r"\s*=(?!=)\s*(?:\(\s*" + tc.TYPE_NAME + r"\s*\**\s*\)\s*)?(" + ID + r")\s*;")
 SIZEOF_RX = re.compile(r"\bsizeof\s*\(\s*(?:(struct|union)\s+)?(\*\s*)?(" + ID + r")\s*(\[\s*0\s*\])?\s*\)")
 PINC_RX = re.compile(r"(?<![\w.>])(" + ID + r")\s*(\+\+|--|[-+]=)|(\+\+|--)\s*(" + ID + r")(?!\s*(?:->|\.|\[))")
 PADD_RX = re.compile(r"(?<![\w.>])(" + ID + r")\s*([-+])(?![-+=>])\s*(?=[\w(])")
 PIDX_RX = re.compile(r"(?<![\w.>])(" + ID + r")\s*\[\s*([^\[\]]*?)\s*\]")
-VIEW_RX = re.compile(r"\(\s*\(\s*(?:struct\s+|union\s+)?(" + ID + r")\s*\*\s*\)\s*(" + ID + r")\s*\)\s*(?:->\s*(" + ID + r")|\[)")
+VIEW_RX = re.compile(r"\(\s*\(\s*" + tc.TYPE_PRE + r"(?:struct\s+|union\s+)?(" + tc.TYPE_LONG + "|" + ID + r")" + tc.TYPE_POST + r"\s*\*\s*\)\s*(" + ID + r")\s*\)\s*(?:->\s*(" + ID + r")|\[)")
 VACC_RX = re.compile(r"(?<![\w\])])(&\s*)?\(\s*(\*\s*)?\(\s*(?:(?:const|volatile)\s+)*(?:struct\s+|union\s+)?(" + ID + r")\s*\*\s*\)")   # T2.c5
 VSTEP_RX = re.compile(r"(" + IDX + r"?)((?:\s*(?:->|\.(?![.\d]))\s*" + ID + IDX + r"*)+)")
 COPY_RX = re.compile(r"\*\s*(" + ID + r")\s*=(?!=)\s*\*\s*(" + ID + r")\s*;")
@@ -2716,15 +2716,15 @@ LOCAL_KINDS = ("param-copy", "ret-of", "field", "global", "arith")
 FIT_CAP = 5
 KLASS_RANK = {"PsyQ": 0, "ledgered": 1, "placeholder": 2}
 FAM_BUCKETS = ((1, 1), (2, 2), (3, 5), (6, 20), (21, 100), (101, 10 ** 9))
-PCAST_TAIL = re.compile(r"\(\s*(?:const\s+)?(?:struct\s+|union\s+)?[A-Za-z_]\w*[\s*]*\*\s*\)\s*\(?\s*$")   # `(T *)` / `(T *)(` before x
+PCAST_TAIL = re.compile(r"\(\s*" + tc.TYPE_NAME + r"[\s*]*\*\s*\)\s*\(?\s*$")   # `(T *)` / `(T *)(` before x
 M2C_TAIL = re.compile(r"M2C_FIELD\s*\(\s*$")
-LEAD_CAST = re.compile(r"^\(\s*(?:struct\s+|union\s+)?[A-Za-z_]\w*\s*\**\s*\)\s*")
+LEAD_CAST = tc.LEAD_CAST
 # P3.45 T17.c26c: an optional pointer union leaf (`->unk20.p|.m|.s`) is still that field's read (measurement fix: 21 sources mixed->arith)
 # P3.45 T19.c11: so is a nested member path after the field (`->blkDC.f.unkDC.p`, `->unk3A.u`): any `.member` chain
 RHS_CV = re.compile(r"^\(\s*\(\s*(?:struct\s+|union\s+)?([A-Za-z_]\w*)\s*\*\s*\)\s*([A-Za-z_]\w*)\s*\)\s*->\s*([A-Za-z_]\w*)(?:\s*\.\s*[A-Za-z_]\w*)*$")
 RHS_ARROW = re.compile(r"^([A-Za-z_]\w*)\s*->\s*([A-Za-z_]\w*)(?:\s*\.\s*[A-Za-z_]\w*)*$")
-RHS_PP = re.compile(r"^\*\s*\(\s*(?:struct\s+|union\s+)?([A-Za-z_]\w*)\s*\*\s*\*\s*\)")
-RHS_MPP = re.compile(r"^M2C_FIELD\s*\(.*,\s*(?:struct\s+|union\s+)?([A-Za-z_]\w*)\s*\*\s*\*\s*,", re.S)
+RHS_PP = re.compile(r"^\*\s*\(\s*" + tc.TYPE_PRE + r"(?:struct\s+|union\s+)?(" + tc.TYPE_LONG + "|" + ID + r")" + tc.TYPE_POST + r"\s*\*\s*\*\s*\)")
+RHS_MPP = re.compile(r"^M2C_FIELD\s*\(.*,\s*" + tc.TYPE_PRE + r"(?:struct\s+|union\s+)?(" + tc.TYPE_LONG + "|" + ID + r")" + tc.TYPE_POST + r"\s*\*\s*\*\s*,", re.S)
 RHS_CALL = re.compile(r"^([A-Za-z_]\w*)\s*\(.*\)$", re.S)
 RHS_ADDR = re.compile(r"^&\s*([A-Za-z_]\w*)(?:\s*\[[^\]]*\])?$")
 RHS_ARITH = re.compile(r"[\w)\]]\s*(?:[-+](?![->=+])|<<|>>|[&|](?![&|=]))\s*[\w(*&]")
@@ -3892,7 +3892,14 @@ def links_selftest():
     gms = gate_metrics(gled, ["SG", "SGd", "SGu"], [], {}, [], [], {"SGd"})["pending_types"]   # T18.c22: only SG finishes
     rat0 = {m: (gm[m], "T8", "-") for m in GATE_METRICS}
     over, under = dict(gm, pending_types=gm["pending_types"] + 1), dict(gm, pending_types=gm["pending_types"] - 1)
+    t43 = lambda ty: ([tuple("T" if x == ty.split()[-1] or x == ty else x for x in e) for e in lex_events(
+        f"void f(void) {{ x = (({ty} *)p)[2]; y = ({ty})a->b; a->b = ({ty})z; }}\n")], rx_(ty))
+    rx_ = lambda ty: (LEAD_CAST.sub("", f"({ty} *)p"), bool(RHS_PP.match(f"*({ty} **)p")), bool(RHS_MPP.match(f"M2C_FIELD(p, {ty} **, 4)")),
+                      bool(PCAST_TAIL.search(f"x = ({ty} *)(")))
     cases = [
+        ("T43: a two-word, bare-unsigned or qualified type reads as its one-word twin (view, load, store, leading and trailing cast)",
+         all(t43(ty) == t43(tw) and len(t43(ty)[0]) == 2 and all(t43(ty)[1][1:]) for ty, tw in
+             (("unsigned short", "u16"), ("unsigned", "u32"), ("volatile u16", "u16"), ("const u8", "u8")))),
         ("gate (T8): each broken-row kind fails exactly its planted rows; pending rows' and applied rows' evidence cites unchecked",
          gbroken == gwant or print(gbroken)),
         ("gate (T8): a cite that no longer holds (file, line, name, symtab address) fails; one that does holds",
