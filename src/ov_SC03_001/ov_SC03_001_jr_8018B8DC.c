@@ -168,18 +168,10 @@ s32 func_8018B8DC(s32 param_1, s32 param_2) {
 
 
 
-/* Duplicate of the TU's own forward decl at ov_SC03_001_jr_8017AE2C.c:9324 (ABOVE the splice
- * point, §138) — kept verbatim so the K&R definition below is checked against it. The 3rd
- * parameter is `s32` in that prototype and `s16` here: a K&R identifier-list definition is
- * compatible with a prototype carrying the DEFAULT-PROMOTED type, and the s16 spelling is what
+/* The 3rd parameter is s16 in the prototype and here: it
  * produces the target's per-use `sll/sra 16` off the raw $a2 kept in $s4. */
 
-s32 *func_8018BCD4(out, src, idx, w, col)
-    s32 *out;
-    void *src;
-    s16 idx;
-    void *w;
-    s32 col;
+s32 *func_8018BCD4(s32 *out, void *src, s16 idx, void *w, s32 col)
 {
     extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel

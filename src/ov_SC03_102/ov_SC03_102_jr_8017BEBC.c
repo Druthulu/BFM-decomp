@@ -742,7 +742,7 @@ s32 func_80181260(SVECTOR *param_1, s16 param_2)
  */
 void func_8018139C(s32 param_1)
 {
-    extern void func_8002D59C(s32 a0, u16 a1, s32 a2);
+    extern void func_8002D59C(u16 a0, u16 a1, u16 a2);
 
     s32 t;
     s32 cv;
@@ -879,7 +879,7 @@ void func_801815D4(void *a0)
  * func_80180AF0); same `void (*[])(...)` form as D_801A9EB8 (TU:3653).
  * func_8002D59C is declared nowhere in this TU. */
 
-extern void func_8002D59C(s32 a0, u16 a1, s32 a2);
+extern void func_8002D59C(u16 a0, u16 a1, u16 a2);
 
 void func_80181704(s32 a0) {
 

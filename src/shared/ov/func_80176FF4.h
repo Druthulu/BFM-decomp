@@ -3,9 +3,9 @@
 void func_80176FF4(Sp_80175DA8 *a0) {
     s32 v0;
     a0 += 4;
-    func_801778A8(a0, (s16)guess_IntToBcd(guess_g_HudShownHp, 4), 3, 0xFF);
+    func_801778A8(a0, guess_IntToBcd(guess_g_HudShownHp, 4), 3, 0xFF);
     a0 += 3;
-    func_801778A8(a0, (s16)guess_IntToBcd(D_8011F82A, 4), 3, 0xFF);
+    func_801778A8(a0, guess_IntToBcd(D_8011F82A, 4), 3, 0xFF);
     a0 += 3;
     { u16 *q = &a0->uv.tile.w; *q = (u32)(guess_g_HudShownHp * 10355) >> 15; }
     a0 += 1;

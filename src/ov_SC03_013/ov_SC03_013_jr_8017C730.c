@@ -465,7 +465,7 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 //   The abs step must be `if ((s16)w < 0) w = -w; e = w;` (single sext after the join; reorg
 //   copies the redundant-skipped `sra` into the slot). `e = w; if (e<0) e=-e;` cross-jumps here.
 
-extern void func_8002D59C(s32 a0, u16 a1, s32 a2);
+extern void func_8002D59C(u16 a0, u16 a1, u16 a2);
 
 void func_8017E6F4(s32 a0) {
     s32 s0 = a0;
@@ -742,7 +742,7 @@ s32 func_8017EEA4(s32 a0, s32 a1, s32 a2)
     return 0;
 }
 
-extern void func_8002D59C(s32 a0, u16 a1, s32 a2);
+extern void func_8002D59C(u16 a0, u16 a1, u16 a2);
 
 void func_8017EF34(s32 a0) {
     func_8017E6F4(a0);

@@ -96,7 +96,7 @@ s32 func_8013F350(void) {
                     }
                     func_80141C0C(5);
                 } else {
-                    guess_SwapGameVarSlots((s16)index, guess_g_MenuSwapSlot & 0xF);
+                    guess_SwapGameVarSlots(index, guess_g_MenuSwapSlot & 0xF);
                     guess_g_MenuSwapSlot = 0;
                     func_80141C0C(3);
                     return 1;
@@ -105,7 +105,7 @@ s32 func_8013F350(void) {
                 if (guess_g_MenuSwapSlot == 0) {
                     guess_g_MenuSwapSlot = index | 0x8000;
                 } else {
-                    guess_SwapGameVarSlots((s16)index, guess_g_MenuSwapSlot & 0xF);
+                    guess_SwapGameVarSlots(index, guess_g_MenuSwapSlot & 0xF);
                     guess_g_MenuSwapSlot = 0;
                 }
                 func_80141C0C(3);

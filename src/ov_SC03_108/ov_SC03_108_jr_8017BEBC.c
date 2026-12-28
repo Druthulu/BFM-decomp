@@ -156,7 +156,7 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 
 extern u16 D_80126CAC;
-extern void func_8002D59C(s32 a0, u16 a1, s32 a2);
+extern void func_8002D59C(u16 a0, u16 a1, u16 a2);
 
 void func_8017D764(s32 a0) {
     s16 dist;

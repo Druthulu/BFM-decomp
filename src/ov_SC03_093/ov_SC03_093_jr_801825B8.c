@@ -4,7 +4,7 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern void func_8002D59C(s32 a0, u16 a1, s32 a2);
+extern void func_8002D59C(u16 a0, u16 a1, u16 a2);
 
 void func_801825B8(void *a0) {
 
@@ -1715,7 +1715,7 @@ void func_80185344(s32 a0) {
     }
 }
 
-extern void func_8002D59C(s32 a0, u16 a1, s32 a2);
+extern void func_8002D59C(u16 a0, u16 a1, u16 a2);
 
 void func_8018547C(s32 a0) {
 

@@ -1400,11 +1400,9 @@ void func_8017FCBC(void) {
  * DECLARATIONS (from the destination TU, per the card — do NOT "fix" them):
  *   ov_SC03_030_jr_8017AE2C.c:5292  extern u8 guess_g_CameraWsMatrix[];
  *   ov_SC03_030_jr_8017AE2C.c:5715  extern Blk8 D_80126CAC;
- *   ov_SC03_030_jr_8017AE2C.c:5532  extern s32 func_80180054();     <- block-scope,
- *       in func_8017FCBC.  That empty parameter list is why the definition returns
- *       s32 (not u16) and takes `s32 dist` (not s16): an argument type subject to a
- *       default promotion cannot match an empty-parameter-name-list declaration
- *       (§378b).  `dist` is instead narrowed with (s16) INSIDE the loop, which is
+ *   ov_SC03_030.h  extern u16 func_80180054(SVec_80180054 *, s32);     <- u16: the
+ *       exit is `andi $v0,$t0,0xFFFF` and all four callers read the result as u16.
+ *       It takes `s32 dist` (not s16): `dist` is narrowed with (s16) INSIDE the loop, which is
  *       byte-identical — loop.c hoists the sll/sra into the preheader exactly where
  *       the target has it (0x801800B8/BC), which a `short` parameter would NOT do
  *       (it would sign-extend ahead of the entry guard).
@@ -1464,7 +1462,7 @@ extern Blk8 D_80126CAC;
 
 
 
-s32 func_80180054(SVec_80180054 *p, s32 dist)
+u16 func_80180054(SVec_80180054 *p, s32 dist)
 {
     SVec_80180054 sxy[7];
     u16 best;

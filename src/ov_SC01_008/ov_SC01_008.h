@@ -655,7 +655,7 @@ extern void func_8017D890(void);
 extern void func_8017E050(void);
 extern s32 func_8017E4D8(void *, s32, s32, s32, s32 *);
 extern s32 func_8017E6F0(s32, s32);
-extern s32 *func_8017E93C(s32 *, void *, s32, void *, s32);
+extern s32 *func_8017E93C(s32 *, void *, s16, void *, s32);
 extern s16 guess_GetMenuPanelCursorIndex(s16);
 extern s32 func_8017EC68(s16, s16);
 extern s16 func_8017F0C4(void);

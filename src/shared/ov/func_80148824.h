@@ -1,6 +1,6 @@
 /* func_80148824 — shared body (overlay slot 0x80128158, h_exact 1767f7bc). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-s32 func_80148824(Unkstruct_80126B58 *arg0)
+u8 func_80148824(Unkstruct_80126B58 *arg0)
 {
     u32 t;
     s32 hi;
@@ -14,16 +14,16 @@ s32 func_80148824(Unkstruct_80126B58 *arg0)
     clo = lo;
     if (hi == 0) {
         if (lo < 0) {
-            return (-clo) & 0xFF;
+            return -clo;
         }
-        return clo & 0xFF;
+        return clo;
     } else if (lo == 0) {
         if (hi < 0) {
-            return (-chi) & 0xFF;
+            return -chi;
         }
-        return chi & 0xFF;
+        return chi;
     }
     hi = hi * hi;
     chi = lo * lo;
-    return func_80047D3C(hi + chi) & 0xFF;
+    return func_80047D3C(hi + chi);
 }

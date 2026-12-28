@@ -1,6 +1,6 @@
 /* func_80177EA4 — shared body (overlay slot 0x80128158, h_exact cae296e7). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-uint *func_80177EA4(uint *param_1, int param_2, uint param_3, int param_4)
+uint *func_80177EA4(uint *param_1, int param_2, uint param_3, s16 param_4)
 {
     uint uVar1;
     int iVar2;

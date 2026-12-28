@@ -709,7 +709,7 @@ void func_80181170(s32 arg0)
  * func_80180AF0); same `void (*[])(...)` form as D_801A9EB8 (TU:3653).
  * func_8002D59C is declared nowhere in this TU. */
 
-extern void func_8002D59C(s32 a0, u16 a1, s32 a2);
+extern void func_8002D59C(u16 a0, u16 a1, u16 a2);
 
 void func_80181274(s32 a0) {
 

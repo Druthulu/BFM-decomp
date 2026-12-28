@@ -5194,7 +5194,7 @@ void func_801A9B04(Unkstruct_80126B58 *a0) {
 #include "../shared/multi/cls_2cf5f2c729da.h"
 #undef SHARED_FN
 
-void func_801A9C00(Unkstruct_801202A0 *a0) {
+s32 func_801A9C00(Unkstruct_801202A0 *a0) {
     s32 v0;
     s16 sp[10];
     if (a0 != 0 && a0->unk0 != 0) {
@@ -5213,11 +5213,10 @@ void func_801A9C00(Unkstruct_801202A0 *a0) {
     sp[7] = 0;
     sp[6] = 0x7FFF;
     v0 = func_8012C2D0();
-    if (v0 != 0) {
-        func_8012C890((s32)&sp[0], v0, (s32)a0);
-    } else {
-        __asm__ __volatile__("addu\t$v0,$zero,$zero");  // !FAKE: instruction addu — REFUSED instruction `addu` has no C spelling in the table (P36 rung B t8_tus2) wall:no-c-spelling
+    if (v0 == 0) {
+        return 0;
     }
+    return func_8012C890((s32)&sp[0], v0, (s32)a0);
 }
 
 

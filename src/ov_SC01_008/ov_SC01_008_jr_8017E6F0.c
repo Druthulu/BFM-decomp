@@ -213,9 +213,9 @@ s32 func_8017E6F0(s32 param_1, s32 param_2) {
  *     as the address-class representative; with q=+0x12 the last giv is
  *     ot+0x10 and gcc keeps a 2nd biv for the `0(q)` store (LENGTH-DRIFT +1).
  *  2. `__asm__("" ::: "memory")` after the `y` store keeps it at the join label.
- *  3. `idx2 = idx + zr;` with `register s32 zr __asm__("$0")` (RC-12 opaque
- *     copy) reproduces `sll $v0,$a2,16` reading the PARAM hard reg with
- *     `addu $s4,$a2,$zero` sunk to insn 25.
+ *  3. `s16 idx` as the parameter type: every use converts the raw $a2 again
+ *     (`sll $v0,$a2,16` first, `addu $s4,$a2,$zero` sunk to insn 25).
+ *     The old `s32 idx` needed a second copy `idx2` for it.
  *  4. `register s32 tv __asm__("$3")` for the 5th (stack) arg — without it the
  *     `lw $v1,0x38($sp)` hoists to insn 8; the target has it at 17.  (Still
  *     required at the final base: removing it re-opens 22 mismatches.)
@@ -233,7 +233,7 @@ s32 func_8017E6F0(s32 param_1, s32 param_2) {
  *
  * TU declaration surface (checked in one pass against
  * src/ov_SC01_005/ov_SC01_005_jr_8017C340.c + src/shared/engine_core.h):
- *   - prototype at TU:3472 is `extern s32 *func_8017E93C(s32*,void*,s32,void*,s32)`
+ *   - the overlay header has `extern s32 *func_8017E93C(s32 *, void *, s16, void *, s32)`
  *     — the definition below matches it exactly.
  *   - guess_g_DoubleBufferIndex is already file-scope in the TU (`extern short` :2471 and
  *     `extern s16` :2473, plus 52 hits in engine_core.h); `extern s16` here is
@@ -251,7 +251,7 @@ s32 func_8017E6F0(s32 param_1, s32 param_2) {
  */
 
 
-s32 *func_8017E93C(s32 *ot, void *a1p, s32 idx, void *a3p, s32 tag) {
+s32 *func_8017E93C(s32 *ot, void *a1p, s16 idx, void *a3p, s32 tag) {
 
     extern u8  guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
     extern u8  guess_g_MenuPanelSizes[]; extern s8 aMenuPanelSizes_s[] __asm__("guess_g_MenuPanelSizes"); // Names ledger: config/names.tsv guess_g_MenuPanelSizes
@@ -262,23 +262,21 @@ s32 *func_8017E93C(s32 *ot, void *a1p, s32 idx, void *a3p, s32 tag) {
     u16 *p;
     s32  c;
     register s32 tv __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B tus9) wall:lreg-priority
-    s32  idx2;
     s16  t;
     register u32 c0 __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B tus9) wall:lreg-priority
 
-    c = D_80115138[(s16)idx];
+    c = D_80115138[idx];
     *(u32 *)ot = 0x4000000;
     tv = tag;
     *((u8 *)ot + 0xC) = 0x30;
     *((u8 *)ot + 0xD) = 0x48;
     ot[1] = tv | 0x64000000;
     *(s16 *)((u8 *)ot + 0xE) = 0x4056;
-    idx2 = idx + 0;
 
     if (c < 6) {
-        t = ((s32 (*)(s32))guess_GetMenuPanelCursorIndex)((s16)idx) * 2;
+        t = ((s32 (*)(s32))guess_GetMenuPanelCursorIndex)(idx) * 2;
     } else {
-        t = (guess_g_MenuPanelCursors[(s16)idx * 2] - guess_g_MenuPanelScrollTops[(s16)idx]) * 2;
+        t = (guess_g_MenuPanelCursors[idx * 2] - guess_g_MenuPanelScrollTops[idx]) * 2;
     }
 
     p = (u16 *)(t * 2 + (s32)a1p);
@@ -297,7 +295,7 @@ s32 *func_8017E93C(s32 *ot, void *a1p, s32 idx, void *a3p, s32 tag) {
 
     if (c >= 6) {
         s32 m = guess_g_MenuPanel;
-        if ((m == (s16)idx2) && ((guess_g_MenuFrameCounter & 8) != 0)) {
+        if ((m == idx) && ((guess_g_MenuFrameCounter & 8) != 0)) {
             s16 j;
             s32 k;
             u8 *q;

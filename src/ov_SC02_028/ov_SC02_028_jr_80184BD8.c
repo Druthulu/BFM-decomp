@@ -5,7 +5,7 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern void RotTransSV(void *a0, void *a1, void *a2);
-extern void func_8002D59C(s32 a0, u16 a1, s32 a2);
+extern void func_8002D59C(u16 a0, u16 a1, u16 a2);
 
 #include "common.h"
 
@@ -1111,7 +1111,7 @@ s32 func_80187414(void *a0) {
 }
 
 
-extern void func_8002D59C(s32 a0, u16 a1, s32 a2);
+extern void func_8002D59C(u16 a0, u16 a1, u16 a2);
 
 /* §37/§124 def-side asm-label alias: the TU declares `extern void func_80187454(void);`
  * (L4194) for the no-argument caller at L4205, while the byte-true definition takes a
@@ -1124,7 +1124,7 @@ extern void func_8002D59C(s32 a0, u16 a1, s32 a2);
 #undef SHARED_FN
 
 
-extern void func_8002D59C(s32 a0, u16 a1, s32 a2);
+extern void func_8002D59C(u16 a0, u16 a1, u16 a2);
 
 void func_80187490(s32 a0) {
     s32 *s1;
@@ -1162,7 +1162,7 @@ void func_80187490(s32 a0) {
 #include "../shared/ov/cls_fa8d6353b187.h"
 #undef SHARED_FN
 
-extern void func_8002D59C(s32 a0, u16 a1, s32 a2);
+extern void func_8002D59C(u16 a0, u16 a1, u16 a2);
 
 #define SHARED_FN func_801875F0
 #include "../shared/ov/cls_f3ae3c3e3269.h"

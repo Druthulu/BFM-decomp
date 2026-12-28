@@ -274,7 +274,7 @@ extern s32 guess_RequestResourceLoad(s32, s32, s32, s32, s32);
 extern void func_8001C1E4(Unkstruct_8001C9D0 *, s32);
 extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *, void *);
 extern void func_8002A790(u8 *);
-extern void func_8002D59C(s32, s32, s32);
+extern void func_8002D59C(u16, u16, u16);
 extern s32 VectorNormalSS(void *, void *);
 extern s32 func_800491EC(void);
 extern MATRIX *RotMatrixZYX(s32, s32);

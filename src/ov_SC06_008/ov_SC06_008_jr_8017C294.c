@@ -173,7 +173,7 @@ void func_8017D524(s32 a0) {
  *      `lhu $a2, 0x36($s3)` at both call sites, not caught by the site-diff card).
  */
 
-extern void func_8002D59C(s32 a0, u16 a1, s32 a2);
+extern void func_8002D59C(u16 a0, u16 a1, u16 a2);
 
 void func_8017D73C(s32 a0) {
 

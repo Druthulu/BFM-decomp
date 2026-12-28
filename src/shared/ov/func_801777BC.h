@@ -1,11 +1,10 @@
 /* func_801777BC — shared body (overlay slot 0x80128158, h_exact 20362368). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void *func_801777BC(Sp_80175DA8 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6)
+void *func_801777BC(Sp_80175DA8 *a0, s16 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6)
 {
     u32 cl;
     u32 flag;
-    u32 nn;
-    register u32 n __asm__("$10");  // !FAKE: pin $10 — NEEDED DIFFERS (P36 rung B headers1) wall:lreg-priority
+    s16 n;
     u32 t;
     register u32 col __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B headers1) wall:lreg-priority
     u32 mask;
@@ -19,9 +18,8 @@ void *func_801777BC(Sp_80175DA8 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32
     if ((s16)a4 > 0) {
         cnt = (s16)a4;
         do {
-            nn = ((u32)(a1 << 16)) >> 28;
-            n = nn;
-            if (((nn != 0) || (i == cnt - 1)) || (i == ((s32)(dp << 16) >> 16))) {
+            n = (a1 >> 12) & 0xF;
+            if (((n != 0) || (i == cnt - 1)) || (i == ((s32)(dp << 16) >> 16))) {
                 flag = 0;
             }
             mask = 0xffffff;

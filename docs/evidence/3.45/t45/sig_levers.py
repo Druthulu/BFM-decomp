@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""sig_levers.py — 3.45 T45.c3: is a wrong signature behind the levers of config/lever_residue.tsv? (evidence script, not a gate)
+"""sig_levers.py — 3.45 T45.c3-c4: is a wrong signature behind the levers of config/lever_residue.tsv? (evidence script, not a gate)
 
   sig_levers.py [-j N]                         # the table: sig-levers.tsv, unread-args.tsv (beside this script)
   sig_levers.py --rev REV --only FUNC [--c-file F] [--out F]   # one tree, some functions, rows on stdout (F: no residue row needed)
@@ -595,7 +595,7 @@ def main():
             v = r[-1]
             best = min(best, v, key=RANKV.index)
             note = notes.get((r[0], r[1], r[6], r[8]))
-            act = "-" if v == "ok" else "corrected in T45.c3" if (ck, v) not in left else note or ("none: not proven" if v == "weak" else "OPEN")
+            act = "-" if v == "ok" else "corrected in T45.c3-c4" if (ck, v) not in left else note or ("none: not proven" if v == "weak" else "OPEN")
             lines.append(r + [act])
         cnt[best] += 1
     (HERE / "sig-levers.tsv").write_text("\n".join("\t".join(x) for x in [COLS] + lines) + "\n")

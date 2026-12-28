@@ -140,7 +140,7 @@ s32 func_8015A3C8(Unkstruct_80126B58 *arg0)
             break;
         case 0x53:
         case 0x73:
-            arg0->unk2C.val = (min * (func_80148824(arg0) & 0xFF)) / 127;
+            arg0->unk2C.val = (min * func_80148824(arg0)) / 127;
             if (func_8016F1C4() == 0) {
                 if ((p->unk24.i.hi < 0x40) || (p->unk2C.v2.unk2E < 0x30)) {
                     if (arg0->unk2C.val < -0x80000) {

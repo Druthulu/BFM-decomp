@@ -2930,7 +2930,7 @@ void func_80183CF4(s32 arg0)
  * func_80180AF0); same `void (*[])(...)` form as D_801A9EB8 (TU:3653).
  * func_8002D59C is declared nowhere in this TU. */
 
-extern void func_8002D59C(s32 a0, u16 a1, s32 a2);
+extern void func_8002D59C(u16 a0, u16 a1, u16 a2);
 
 void func_80183DD4(s32 a0) {
 
@@ -4227,7 +4227,7 @@ void func_80186AAC(s32 a0) {
 #include "../shared/ov/cls_fa8d6353b187.h"
 #undef SHARED_FN
 
-extern void func_8002D59C(s32 a0, u16 a1, s32 a2);
+extern void func_8002D59C(u16 a0, u16 a1, u16 a2);
 
 #define SHARED_FN func_80186C0C
 #include "../shared/ov/cls_f3ae3c3e3269.h"

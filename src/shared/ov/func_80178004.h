@@ -1,6 +1,6 @@
 /* func_80178004 — shared body (overlay slot 0x80128158, h_exact e1b70e9f). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-s32 func_80178004(uint *param_1, uint param_2, int param_3)
+s32 func_80178004(uint *param_1, uint param_2, s16 param_3)
 {
     register uint *p __asm__("$18");      /* $s2 running ptr */  // !FAKE: pin $18 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
     register uint p2  __asm__("$17");     /* $s1 param_2 */  // !FAKE: pin $17 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge

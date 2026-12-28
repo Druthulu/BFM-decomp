@@ -372,7 +372,7 @@ extern void guess_ZeroMemory(void *, s32);
 extern void func_8001739C(void *);
 extern s32 guess_RequestResourceLoad(s32, s32, s32, s32, s32);
 extern void func_8002A790(u8 *);
-extern void func_8002D59C(s32, s32, s32);
+extern void func_8002D59C(u16, u16, u16);
 extern s32 VectorNormalSS(void *, void *);
 extern s32 func_800491EC(void);
 extern MATRIX *RotMatrixZYX(s32, s32);

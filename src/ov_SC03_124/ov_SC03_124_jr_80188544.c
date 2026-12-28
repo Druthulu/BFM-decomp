@@ -157,15 +157,10 @@ s32 func_80188544(s32 param_1, s32 param_2) {
  * ov_SC05_017/func_80188F14; all normalize byte-identical to this shape). Only the two
  * overlay-local data symbols differ (D_801BC522/D_801BC536 here vs D_801C11BA/D_801C11CE
  * there). Caller in this TU (func_801880E0) already declares the matching prototype:
- *   extern s32 *func_8018893C(s32 *, void *, s32, void *, s32);
+ *   extern s32 *func_8018893C(s32 *, void *, s16, void *, s32);
  */
 
-s32 *func_8018893C(out, src, idx, w, col)
-    s32 *out;
-    void *src;
-    s16 idx;
-    void *w;
-    s32 col;
+s32 *func_8018893C(s32 *out, void *src, s16 idx, void *w, s32 col)
 {
     extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel

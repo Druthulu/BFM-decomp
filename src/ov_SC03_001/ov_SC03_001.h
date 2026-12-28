@@ -1087,7 +1087,7 @@ extern void func_8018B238(void);
 extern s32 *func_8018B478(s32 *, Panel_S40_8018B238 *, s16);
 extern s32 func_8018B644(void *, s32, s32, s32, s32 *);
 extern s32 func_8018B8DC(s32, s32);
-extern s32 *func_8018BCD4(s32 *, void *, s32, void *, s32);
+extern s32 *func_8018BCD4(s32 *, void *, s16, void *, s32);
 extern s32 func_8018C000(s32, s16);
 extern void *func_8018C89C(s32);
 extern void func_8018C8D4(s32);

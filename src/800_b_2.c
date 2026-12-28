@@ -545,20 +545,20 @@ void guess_RequestSound(s32 arg0, s32 arg1) {
 
 extern s8 D_800A4F17;
 
-void func_8002D59C(s32 arg0, s32 arg1, s32 arg2) {
+void func_8002D59C(u16 arg0, u16 arg1, u16 arg2) {
     u16 id;
     u8 v0;
     s8 *p;
 
     D_800A4F17 = 1;
-    id = arg0 & 0xFFFF;
+    id = arg0;
     if (id < 0x80) {
-        func_8002E138(id, arg1 & 0xFFFF, arg2 & 0xFFFF);
+        func_8002E138(id, arg1, arg2);
     } else if (id >= 0x100) {
         if (id < 0x400) {
             func_8002D904(id);
         } else {
-            func_8002DC68(id | (arg2 << 16), arg1 & 0xFFFF);
+            func_8002DC68(id | (arg2 << 16), arg1);
         }
     }
 

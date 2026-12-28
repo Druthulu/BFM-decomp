@@ -1732,7 +1732,7 @@ register u32 mask __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung 
         s32 xt = blockSize + x0;
         x0 = xt;
       }
-      tex = func_80015908(*icon, (u16) flags);
+      tex = func_80015908(*icon, flags);
       icon++;
       mask = 0x00FFFFFF;
       new_var2 = 0x40560000;
@@ -1809,7 +1809,7 @@ void func_80015760(Obj_80015760 *obj, s32 *ot)
             pkt[1] = color;
             digitCount--;
             pkt[2] = xLow | yWord;
-            uv = func_80015908(tile, (u16)flags);
+            uv = func_80015908(tile, flags);
             clut = 0x40560000;
             pkt[3] = *uv | clut;
             mask = 0x00FFFFFF;
@@ -1824,17 +1824,17 @@ void func_80015760(Obj_80015760 *obj, s32 *ot)
     D_800A5E60 = (u8 *)pkt;
 }
 
-s16 *func_80015908(s32 a0, s32 a1)
+s16 *func_80015908(u8 a0, u16 a1)
 {
     switch (a1 & 0x80) {
     case 0:
     {
-        s32 idx0 = (a0 & 0xFF) - 0x20;
+        s32 idx0 = a0 - 0x20;
         return &D_80062A78[idx0];
     }
     case 0x80:
     {
-        s32 idx1 = (a0 & 0xFF) - 0x20;
+        s32 idx1 = a0 - 0x20;
         return &D_80062AF8[idx1];
     }
     }

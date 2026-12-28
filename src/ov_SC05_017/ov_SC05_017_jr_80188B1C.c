@@ -158,7 +158,7 @@ s32 func_80188B1C(s32 param_1, s32 param_2) {
 
 extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
 
-s32 *func_80188F14(s32 *ot, void *a1p, s32 idx, void *a3p, s32 tag) {
+s32 *func_80188F14(s32 *ot, void *a1p, s16 idx, void *a3p, s32 tag) {
 
     extern u8  guess_g_MenuPanelSizes[]; extern s8 aMenuPanelSizes_s[] __asm__("guess_g_MenuPanelSizes"); // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
@@ -169,23 +169,21 @@ s32 *func_80188F14(s32 *ot, void *a1p, s32 idx, void *a3p, s32 tag) {
     u16 *p;
     s32  c;
     register s32 tv __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-priority
-    s32  idx2;
     s16  t;
     register u32 c0 __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-priority
 
-    c = D_80115138[(s16)idx];
+    c = D_80115138[idx];
     *(u32 *)ot = 0x4000000;
     tv = tag;
     *((u8 *)ot + 0xC) = 0x30;
     *((u8 *)ot + 0xD) = 0x48;
     ot[1] = tv | 0x64000000;
     *(s16 *)((u8 *)ot + 0xE) = 0x4056;
-    idx2 = idx + 0;
 
     if (c < 10) {
-        t = ((s32 (*)(s32))guess_GetMenuPanelCursorIndex)((s16)idx) * 2;
+        t = ((s32 (*)(s32))guess_GetMenuPanelCursorIndex)(idx) * 2;
     } else {
-        t = (guess_g_MenuPanelCursors[(s16)idx * 2] - guess_g_MenuPanelScrollTops[(s16)idx]) * 2;
+        t = (guess_g_MenuPanelCursors[idx * 2] - guess_g_MenuPanelScrollTops[idx]) * 2;
     }
 
     p = (u16 *)(t * 2 + (s32)a1p);
@@ -204,7 +202,7 @@ s32 *func_80188F14(s32 *ot, void *a1p, s32 idx, void *a3p, s32 tag) {
 
     if (c >= 10) {
         s32 m = guess_g_MenuPanel;
-        if ((m == (s16)idx2) && ((guess_g_MenuFrameCounter & 8) != 0)) {
+        if ((m == idx) && ((guess_g_MenuFrameCounter & 8) != 0)) {
             s16 j;
             s32 k;
             u8 *q;

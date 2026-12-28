@@ -474,7 +474,7 @@ extern void func_801A9AAC(void);
 extern s32 func_801A9ADC(void);
 extern void func_801A9B40(void *, u16, u16);
 extern void func_801A9B80(s32 *, u16, u16);
-extern void func_801A9C00(Unkstruct_801202A0 *);
+extern s32 func_801A9C00(Unkstruct_801202A0 *);
 extern void func_801A9EB0(Unkstruct_801202A0 *);
 extern void func_801A9F5C(Unkstruct_801202A0 *);
 extern void func_801A9FA8(void *);

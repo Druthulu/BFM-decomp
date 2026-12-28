@@ -161,7 +161,7 @@ s32 func_80188E1C(s32 param_1, s32 param_2) {
 
 extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
 
-s32 *func_80189214(s32 *ot, void *a1p, s32 idx, void *a3p, s32 tag) {
+s32 *func_80189214(s32 *ot, void *a1p, s16 idx, void *a3p, s32 tag) {
 
    /* 0x14 stride */
 
@@ -173,23 +173,21 @@ s32 *func_80189214(s32 *ot, void *a1p, s32 idx, void *a3p, s32 tag) {
     u16 *p;
     s32  c;
     register s32 tv __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-priority
-    s32  idx2;
     s16  t;
     register u32 c0 __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-priority
 
-    c = D_80115138[(s16)idx];
+    c = D_80115138[idx];
     *(u32 *)ot = 0x4000000;
     tv = tag;
     *((u8 *)ot + 0xC) = 0x30;
     *((u8 *)ot + 0xD) = 0x48;
     ot[1] = tv | 0x64000000;
     *(s16 *)((u8 *)ot + 0xE) = 0x4056;
-    idx2 = idx + 0;
 
     if (c < 10) {
-        t = ((s32 (*)(s32))guess_GetMenuPanelCursorIndex)((s16)idx) * 2;
+        t = ((s32 (*)(s32))guess_GetMenuPanelCursorIndex)(idx) * 2;
     } else {
-        t = (guess_g_MenuPanelCursors[(s16)idx * 2] - guess_g_MenuPanelScrollTops[(s16)idx]) * 2;
+        t = (guess_g_MenuPanelCursors[idx * 2] - guess_g_MenuPanelScrollTops[idx]) * 2;
     }
 
     p = (u16 *)(t * 2 + (s32)a1p);
@@ -208,7 +206,7 @@ s32 *func_80189214(s32 *ot, void *a1p, s32 idx, void *a3p, s32 tag) {
 
     if (c >= 10) {
         s32 m = guess_g_MenuPanel;
-        if ((m == (s16)idx2) && ((guess_g_MenuFrameCounter & 8) != 0)) {
+        if ((m == idx) && ((guess_g_MenuFrameCounter & 8) != 0)) {
             s16 j;
             s32 k;
             u8 *q;
@@ -2156,19 +2154,16 @@ void func_8018C6A4(s32 *a0)
 
 extern void func_80178BF8(void);
 
-void func_8018C730(s32 a0r)
+s32 func_8018C730(void *arg0)
 {
-    s32 base;
-    s32 ret;
+    Unkstruct_801202A0 *a0 = arg0;
 
-    base = (s32)a0r;
-    if (func_8012BD14(((Unkstruct_801202A0 *)base)->unk64) <= 0x1000) {
-        ((Unkstruct_801202A0 *)base)->unk64->unk2 = 2;
-        func_80178BF8();
-        __asm__ __volatile__("" : "=r"(ret) : "0"((s32)func_80172710));  // !FAKE: launder — NEEDED DIFFERS (P36 rung B tus9) wall:flow-unused-result
-        return;
+    if (func_8012BD14(a0->unk64) > 0x1000) {
+        return 0;
     }
-    __asm__ __volatile__("" : "=r"(ret) : "0"(0));  // !FAKE: launder — NEEDED DIFFERS (P36 rung B tus9) wall:flow-unused-result
+    a0->unk64->unk2 = 2;
+    func_80178BF8();
+    return (s32)func_80172710;
 }
 
 #define SHARED_FN func_8018C78C

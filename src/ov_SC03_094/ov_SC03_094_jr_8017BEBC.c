@@ -1012,7 +1012,7 @@ void func_8017EC00(s32 a0) {
  * func_80180AF0); same `void (*[])(...)` form as D_801A9EB8 (TU:3653).
  * func_8002D59C is declared nowhere in this TU. */
 
-extern void func_8002D59C(s32 a0, u16 a1, s32 a2);
+extern void func_8002D59C(u16 a0, u16 a1, u16 a2);
 
 void func_8017EC9C(s32 a0) {
 
@@ -3804,7 +3804,7 @@ void func_8018487C(s32 a0) {
  *   extern s32  func_80133784(s32 a0, void *a1, s32 a2);       (TU:594/849/6420)
  *   extern void func_80183E70(s32 a0, s32 a1);                 (TU:6421, defined TU:6241)
  *   extern void func_8012CBCC(s32 a0);                         (TU:4283/4307/4385/4915)
- *   extern void func_8002D59C(s32 a0, u16 a1, s32 a2);         (TU:3696)
+ *   extern void func_8002D59C(u16 a0, u16 a1, u16 a2);         (TU:3696)
  *   s32 func_801844C8(s32 a0);                                 (defined TU:6427)
  * func_8012F49C: not in this TU -> fleet-modal `s32 *(s32 *, s32, s32)` (43 defs).
  * D_801B2C08 is the 4-entry {s16 x,y,z,w} table at asm/ov_SC03_094/data/tail.data.s:49387
@@ -3817,7 +3817,7 @@ void func_8018487C(s32 a0) {
  * extern lines below are byte-identical to the TU's existing file-scope decls
  * (repeat is legal); only `extern s32 *func_8012F49C(...)` is new to this TU. */
 
-extern void func_8002D59C(s32 a0, u16 a1, s32 a2);
+extern void func_8002D59C(u16 a0, u16 a1, u16 a2);
 
 void func_801849B4(s32 a0) {
 
