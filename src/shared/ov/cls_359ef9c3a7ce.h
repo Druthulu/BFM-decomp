@@ -2,7 +2,6 @@
  * exemplar src/ov_SC03_117/ov_SC03_117_jr_8017E6EC.c:1723 · rank 1/4 by (casts of every form + !FAKE markers + pins, lowest address): casts 7, markers 1 */
 void SHARED_FN(s16 *arg0)
 {
-    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     SV_1A30 v[4];        /* sp+0x28 */
     MTX_1A30 mtx;        /* sp+0x48 */
@@ -19,7 +18,7 @@ void SHARED_FN(s16 *arg0)
     register u32 qt __asm__("$4");   /* §17 pin — kills the birthing boost AND  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B tus9) wall:sched1-order
                                         keeps the $a0/$a1 pair in target order */
 
-    ot = (u32 *)&D_800A6610[(aD800B9A02) << 14];
+    ot = (u32 *)&D_800A6610[guess_g_DoubleBufferIndex << 14];
     len = CAST_MISALIGNED(u16, arg0, 3);
     if (len == 0) {
         return;

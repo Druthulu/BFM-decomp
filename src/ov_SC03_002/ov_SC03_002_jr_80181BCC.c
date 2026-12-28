@@ -7,8 +7,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 void func_80181BCC(void *a0) {
     switch (((Unkstruct_801202A0 *)a0)->unk34) {

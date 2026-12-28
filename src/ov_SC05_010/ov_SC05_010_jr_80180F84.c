@@ -6,8 +6,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
  /* 0x1C */
  /* 0x1D0 */
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
 extern void func_800599B8(void *a0, void *a1);
 extern volatile s32 D_801C7E30;
@@ -229,7 +227,6 @@ void func_801814AC(s32 param_1) {
 
 
 extern void RotTransSV(void *a0, void *a1, void *a2);
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern OtPair_800A651C D_800A651C[];
 
 void func_80181670(void *a0)
@@ -272,7 +269,7 @@ void func_80181670(void *a0)
     ret = RotTransPers(sv, o.sxy, &o.pz, &o.flag);
     if ((ret > 0) && (o.flag >= 0)) {
         sc = D_80192870;
-        ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a + ret * 4;
+        ot = D_800A651C[guess_g_DoubleBufferIndex].a + ret * 4;
         CAST_SIGN(u16, (s32)a0, 0xDE) += 0x100;
         e = (rsin(((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.i.hi) * 3 / 8) - 0x800;
         if (e < 0) {

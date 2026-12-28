@@ -1,6 +1,5 @@
 /* draws the parts of a model like model_parts_draw, with the heights moved by a wave table. The including site defines SHARED_FN. */
 void SHARED_FN(Unkstruct_8017FA5C *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern u8 *D_800A5E60;
 
     DVECTOR2 tmpxy[4];
@@ -42,7 +41,7 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0, s32 arg1, s32 arg2, s32 arg3) {
     part = (Part *)(arg1 + 0x14);
     nparts = CAST_WIDTH(s32, arg1, 8);
     vtx = CAST_WIDTH(u8 *, arg1, 0x10);
-    ot = (u32)&D_800A6610[(aD800B9A02) << 14];
+    ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
     ang = arg2;
     half = ang / 2;
     dy = arg3;

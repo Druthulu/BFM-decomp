@@ -14,8 +14,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern u16 D_801270C0;
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8(void);
 
 

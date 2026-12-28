@@ -1,6 +1,4 @@
 /* the actor blinks until its wait timer ends, then it is freed the way the high byte of +0x70 says. The including site defines SHARED_FN. */
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 void SHARED_FN(Unkstruct_801202A0 *param_1) {
     s32 *p;
     s32 mask;

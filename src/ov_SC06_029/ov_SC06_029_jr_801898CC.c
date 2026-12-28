@@ -12,8 +12,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern void func_80147364(u16, s32);
 extern void func_80147364(u16 a0, s32 a1);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 static inline void setup_80188D90(s32 a0, void *mtx);
 
 /* func_801898CC — ov_SC06_029 / ov_SC06_029_jr_8017C954 (155 ins, 5-way jtbl switch).

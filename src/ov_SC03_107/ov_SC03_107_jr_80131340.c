@@ -5,7 +5,6 @@
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
 extern void *memcpy(void *, const void *, unsigned int);
 extern u8 D_80126B5C;
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void *memcpy(void *, const void *, u32);
 
 

@@ -4,7 +4,6 @@ s32 func_8013EE10(void) {
     extern E4 guess_g_MenuPanelSlide[]; // Names ledger: config/names.tsv guess_g_MenuPanelSlide
     extern E4 guess_g_MenuPanelSlideStep[]; // Names ledger: config/names.tsv guess_g_MenuPanelSlideStep
     extern u16 guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
-    extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     s16 i;
     s16 *rows;
@@ -12,7 +11,7 @@ s32 func_8013EE10(void) {
     u16 *menuStep;
     s32 unused[2];
 
-    guess_g_MenuPacketPtr = guess_g_MenuPacketBases[(u16)guess_g_DoubleBufferIndex];
+    guess_g_MenuPacketPtr = guess_g_MenuPacketBases[guess_g_DoubleBufferIndex];
     func_8013FAF8(0, 5);
     for (i = 0; i < 5; i++) {
         s32 step = guess_g_MenuPanelSlide[i].f0 * 3 >> 2;

@@ -1,6 +1,5 @@
 /* func_8013EA54 — shared body (overlay slot 0x80128158, h_exact cb003877). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
 extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
@@ -10,7 +9,7 @@ extern s16 D_8011514C;
 void func_8013EA54(void) {
     s32 sp10[2];
     if ((s16)func_80141C50() == 0) {
-        guess_g_MenuPacketPtr = guess_g_MenuPacketBases[(u16)guess_g_DoubleBufferIndex];
+        guess_g_MenuPacketPtr = guess_g_MenuPacketBases[guess_g_DoubleBufferIndex];
         func_8013F244();
         func_8013FAF8(0, 5);
         func_80137B80();

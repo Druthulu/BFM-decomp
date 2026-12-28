@@ -2,9 +2,6 @@
 #include "../shared/engine_prelude.h"
 #include "ov_MAIN_012.h"
 
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 void guess_RequestSound(s32 a0, s32 a1);
 s32 func_801497A8(Unkstruct_80126B58 *a0);
 void func_801599A4(Unkstruct_80126B58 *a0);

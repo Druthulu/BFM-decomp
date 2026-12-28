@@ -1631,7 +1631,6 @@ s32 func_801A2918(Unkstruct_801202A0 *arg0) {
 
 
 #include "common.h"
-extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 /* PsyQ inline GTE macros (house spelling) */
 
@@ -1714,7 +1713,7 @@ void func_801A293C(Unkstruct_801202A0 *arg0)
     __asm__("addiu %0,%1,0x18" : "=r"(m) : "r"(((u8 *)guess_g_RenderWork)));  // !FAKE: instruction addiu — NEEDED DIFFERS (P36 rung B tus10) wall:no-c-spelling
     s7 = (s32)&flag;
     fp = -0x1001;
-    base = (s32)D_800A6610 + (aD800B9A02 << 14);
+    base = (s32)D_800A6610 + (guess_g_DoubleBufferIndex << 14);
 
     for (i = 0; i < 9; i++) {
         p = D_800A5E60;

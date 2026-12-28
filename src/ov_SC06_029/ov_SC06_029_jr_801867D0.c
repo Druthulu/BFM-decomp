@@ -10,8 +10,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern u8 D_80126B5C;
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 func_80013478(s32 a0, s32 a1);
 
 // @class: inlined-helper (cookbook §82.1)
@@ -1258,7 +1256,7 @@ void func_80189440(s32 arg0, SV_189440 *v)
 
     col = ((Unkstruct_801202A0 *)arg0)->blkDC.f.extC.kSC06_029_80189B38.unkE0;
     m = D_800AE620;
-    ot = (u32 *)&D_800A6610[(aD800B9A02) << 14];
+    ot = (u32 *)&D_800A6610[guess_g_DoubleBufferIndex << 14];
     RotMatrixZ(v[0x35].vx, &m);
     m.t[0] = v[0x34].vz;
     m.t[1] = -0xF2;

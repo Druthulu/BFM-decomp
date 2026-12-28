@@ -6,7 +6,6 @@
 
 extern s32 D_800A2E20;
 extern u8 D_800AA60C[];
-extern u16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u8 D_800B9A11;
 extern s32 *guess_g_CdReadListDest; // Names ledger: config/names.tsv guess_g_CdReadListDest
 extern u8 D_800CF3F0[];

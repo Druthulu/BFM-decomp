@@ -17,8 +17,6 @@ extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv gues
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 
 
@@ -195,7 +193,6 @@ s32 func_8017D398(void) {
  * only relevant file-scope decls are "extern short guess_g_DoubleBufferIndex;" (2469) and
  * "extern s16 guess_g_DoubleBufferIndex;" (2471), and the s16 spelling below is copied verbatim from
  * the latter.  D_800A651C: see the OtBlk note below. */
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 /* engine_types.h:525 `OtBlk` == this struct VERBATIM ({s32 a; s32 b[4];}, 0x14 stride).
  * The real TU reaches the `OtBlk` NAME through engine_core.h -> engine_types.h, but

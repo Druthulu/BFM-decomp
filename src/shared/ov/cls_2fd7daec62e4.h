@@ -6,7 +6,7 @@ void SHARED_FN(s32 a0)
     s32 ot;
     s32 tp;
 
-    ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a;
+    ot = D_800A651C[guess_g_DoubleBufferIndex].a;
 
     p = func_80010A08(0x30);
     if (p != 0) {

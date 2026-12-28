@@ -18,8 +18,6 @@ extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv gues
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 
 #include "../shared/ov/func_8017AE2C.h"
@@ -262,7 +260,6 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
  * The vertex struct is BLOCK-scope on purpose: engine_types.h already typedefs a
  * file-scope `SVEC`, so a second file-scope definition would be a C89 redefinition. */
 extern OtPair_800A651C D_800A651C[];
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 void func_8017D468(void* p)
 {
@@ -312,7 +309,7 @@ void func_8017D468(void* p)
         RotTransPers(&v[1], (prim + 4), &sp40, &sp44);
         RotTransPers(&v[2], (prim + 6), &sp40, &sp44);
         RotTransPers(&v[3], (prim + 8), &sp40, &sp44);
-        AddPrim(D_800A651C[(u16)guess_g_DoubleBufferIndex].a + r * 4, prim);
+        AddPrim(D_800A651C[guess_g_DoubleBufferIndex].a + r * 4, prim);
         func_8012E28C(r, 1);
         i++;
         ang = ang + 0x2AA;
@@ -1625,7 +1622,6 @@ void func_8017FCFC(u16 *a0) {
 void func_8017FD64(s32 arg0)
 {
     extern u8 *D_800A5E60;
-    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     MTX_FD64 mtx;
     SVECTOR v;
@@ -1642,7 +1638,7 @@ void func_8017FD64(s32 arg0)
     p = (SVECTOR *)D_801C7600;
     func_800547D8(arg0 + 0x10, &mtx);
     func_80052E38(&mtx);
-    ot = (u32)&D_800A6610[(aD800B9A02) << 14];
+    ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
     pkt = D_800A5E60;
 
     for (i = 0; i < 0x100; i++, p++) {

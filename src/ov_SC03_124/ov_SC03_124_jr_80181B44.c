@@ -8,8 +8,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern int func_800D0F8C(int a0);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8(void);
 extern void func_80178BF8(void);      /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2539) */
 
@@ -569,7 +567,7 @@ void func_80182598(u16 *a0, s32 a1)
         LOW(((POLY_G4 *)pk)->x1) = sxy[idx[1]];
         LOW(((POLY_G4 *)pk)->x2) = sxy[idx[2]];
         CAST_ALIAS(s32, pk, 0x20) = sxy[idx[3]];
-        AddPrim(D_800A651C[(u16)guess_g_DoubleBufferIndex][0] + (otz * 4), pk);
+        AddPrim(D_800A651C[guess_g_DoubleBufferIndex][0] + (otz * 4), pk);
         pk += 0x24;
     }
 
@@ -580,7 +578,7 @@ void func_80182598(u16 *a0, s32 a1)
     LOW(((POLY_G4 *)pk)->r1) = sxy[1];
     LOW(((POLY_G4 *)pk)->x1) = sxy[2];
     CAST_ALIAS(s32, pk, 0x14) = sxy[3];
-    AddPrim(D_800A651C[(u16)guess_g_DoubleBufferIndex][0] + (otz * 4), pk);
+    AddPrim(D_800A651C[guess_g_DoubleBufferIndex][0] + (otz * 4), pk);
     func_8012E28C(otz, 1);
 }
 

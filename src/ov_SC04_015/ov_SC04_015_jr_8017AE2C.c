@@ -21,8 +21,6 @@ extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv gues
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8(void);
 
 
@@ -911,7 +909,6 @@ void func_8017E520(s32 a0) {
 }
 
 extern OtPair_800A651C D_800A651C[];
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 void func_8017E830(s32 a0)
 {
@@ -973,7 +970,7 @@ void func_8017E830(s32 a0)
         *(s16 *)(p + 0x20) = x_hi;
         *(s16 *)(p + 0x22) = y_hi;
 
-        AddPrim(D_800A651C[(u16)guess_g_DoubleBufferIndex].a + 4, p);
+        AddPrim(D_800A651C[guess_g_DoubleBufferIndex].a + 4, p);
     }
 }
 
@@ -1041,7 +1038,6 @@ void func_8017EB14(void)
 }
 
 extern OtPair_800A651C D_800A651C[];
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 void func_8017EB78(void *arg0)
 {
@@ -1092,7 +1088,7 @@ void func_8017EB78(void *arg0)
     *(s16 *)(p + 0x20) = ((Unkstruct_8017EB78 *)s)->unkC;
     *(s16 *)(p + 0x22) = ((Unkstruct_8017EB78 *)s)->unkE;
 
-    AddPrim(D_800A651C[(u16)guess_g_DoubleBufferIndex].a + 4, p);
+    AddPrim(D_800A651C[guess_g_DoubleBufferIndex].a + 4, p);
 }
 
 void func_8017ED00(void) {

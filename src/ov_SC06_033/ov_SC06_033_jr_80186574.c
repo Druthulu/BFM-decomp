@@ -6,8 +6,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern u16 guess_g_PlayerPosX[]; // Names ledger: config/names.tsv guess_g_PlayerPosX
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
 extern void func_8002A790(int);
 extern s32 func_800132BC(void *a0, void *a1);
@@ -2687,7 +2685,6 @@ void func_8018AAF4(void *arg) {
 
 void func_8018AD9C(Unkstruct_801202A0 *param_1, u32 param_2, u16 *param_3, u32 param_4) {
     extern void RotTransSV(void *a0, void *a1, void *a2);
-    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern u8 D_800A651C[];
     u8      dead[0x20];   /* 0x10 : reserved, never referenced (holds the frame at 0xC8) */
     SVECTOR_8018AD9C scratch;      /* 0x30 */
@@ -2754,7 +2751,7 @@ void func_8018AD9C(Unkstruct_801202A0 *param_1, u32 param_2, u16 *param_3, u32 p
     ((Src_80017294 *)pkt)->unk0.v0.v[0].vz = (s16)oz;
     if (oz > 0 && flag1 >= 0 &&
         !((u32)&D_800AE610 < (u32)(*(s32 *)((u8 *)&D_800A651C
-            + (aD800B9A02) * 0x14) + oz * 4))) {
+            + guess_g_DoubleBufferIndex * 0x14) + oz * 4))) {
         func_80017254(&pkt[0]);
     }
 
@@ -2790,7 +2787,7 @@ void func_8018AD9C(Unkstruct_801202A0 *param_1, u32 param_2, u16 *param_3, u32 p
     ((Src_80017294 *)pkt)->unk0.v0.v[0].vz = (s16)oz;
     if (oz > 0 && flag1 >= 0 &&
         !((u32)&D_800AE610 < (u32)(*(s32 *)((u8 *)&D_800A651C
-            + (aD800B9A02) * 0x14) + oz * 4))) {
+            + guess_g_DoubleBufferIndex * 0x14) + oz * 4))) {
         func_80017254(&pkt[0]);
     }
 
@@ -2826,7 +2823,7 @@ void func_8018AD9C(Unkstruct_801202A0 *param_1, u32 param_2, u16 *param_3, u32 p
     ((Src_80017294 *)pkt)->unk0.v0.v[0].vz = (s16)oz;
     if (oz > 0 && flag1 >= 0 &&
         !((u32)&D_800AE610 < (u32)(*(s32 *)((u8 *)&D_800A651C
-            + (aD800B9A02) * 0x14) + oz * 4))) {
+            + guess_g_DoubleBufferIndex * 0x14) + oz * 4))) {
         func_80017254(&pkt[0]);
     }
 }
@@ -2836,7 +2833,6 @@ void func_8018AD9C(Unkstruct_801202A0 *param_1, u32 param_2, u16 *param_3, u32 p
 
 void func_8018B3D0(void)
 {
-    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern Blip_8018F694 D_801D0C40[];
 
     UVEC_8018F694 sxy;
@@ -2850,7 +2846,7 @@ void func_8018B3D0(void)
     Blip_8018F694 *bp;
     s32 t, c, d, z, x, n;
 
-    ot = (PrimTag *)&D_800A6610[(aD800B9A02) << 14];
+    ot = (PrimTag *)&D_800A6610[guess_g_DoubleBufferIndex << 14];
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
     bp = D_801D0C40;

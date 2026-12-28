@@ -200,14 +200,14 @@ void func_800CF408(s32 x, s32 y) {
     { s16 *q = &p->h; *q = 0x100; }
     m24 = 0x00FFFFFF;
     {
-        u32 v = (wD_800AA60C[(u16)guess_g_DoubleBufferIndex * 0x1000] & m24) & m24;
+        u32 v = (wD_800AA60C[guess_g_DoubleBufferIndex * 0x1000] & m24) & m24;
         u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
         { u32 *q = &p->unk0.tag; *q = t; }
     }
     {
-        s32 oi = (u16)guess_g_DoubleBufferIndex * 0x1000;
+        s32 oi = guess_g_DoubleBufferIndex * 0x1000;
         wD_800AA60C[oi] = (wD_800AA60C[oi] & 0xFF000000) | ((u32)p & m24);
     }
     p += 1;
@@ -224,14 +224,14 @@ void func_800CF408(s32 x, s32 y) {
     p->w = 0xA0;
     p->h = 0x100;
     {
-        u32 v = (wD_800AA60C[(u16)guess_g_DoubleBufferIndex * 0x1000] & m24) & m24;
+        u32 v = (wD_800AA60C[guess_g_DoubleBufferIndex * 0x1000] & m24) & m24;
         u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
         { u32 *q = &p->unk0.tag; *q = t; }
     }
     {
-        s32 oi = (u16)guess_g_DoubleBufferIndex * 0x1000;
+        s32 oi = guess_g_DoubleBufferIndex * 0x1000;
         wD_800AA60C[oi] = (wD_800AA60C[oi] & 0xFF000000) | ((u32)p & m24);
     }
     p += 1;
@@ -248,14 +248,14 @@ void func_800CF408(s32 x, s32 y) {
     { s16 *q = &p->w; *q = 0xA0; }
     { s16 *q = &p->h; *q = 0x100; }
     {
-        u32 v = (wD_800AA60C[(u16)guess_g_DoubleBufferIndex * 0x1000] & m24) & m24;
+        u32 v = (wD_800AA60C[guess_g_DoubleBufferIndex * 0x1000] & m24) & m24;
         u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
         { u32 *q = &p->unk0.tag; *q = t; }
     }
     {
-        s32 oi = (u16)guess_g_DoubleBufferIndex * 0x1000;
+        s32 oi = guess_g_DoubleBufferIndex * 0x1000;
         wD_800AA60C[oi] = (wD_800AA60C[oi] & 0xFF000000) | ((u32)p & m24);
     }
     p += 1;
@@ -272,14 +272,14 @@ void func_800CF408(s32 x, s32 y) {
     { s16 *q = &p->w; *q = 0xA0; }
     { s16 *q = &p->h; *q = 0x100; }
     {
-        u32 v = (wD_800AA60C[(u16)guess_g_DoubleBufferIndex * 0x1000] & m24) & m24;
+        u32 v = (wD_800AA60C[guess_g_DoubleBufferIndex * 0x1000] & m24) & m24;
         u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
         { u32 *q = &p->unk0.tag; *q = t; }
     }
     {
-        s32 oi = (u16)guess_g_DoubleBufferIndex * 0x1000;
+        s32 oi = guess_g_DoubleBufferIndex * 0x1000;
         wD_800AA60C[oi] = (wD_800AA60C[oi] & 0xFF000000) | ((u32)p & m24);
     }
     p += 1;
@@ -352,13 +352,13 @@ void func_800CF6D0(s32 arg0, u32 arg1) {
     { s16 *q = &p->h; *q = 0x100; }
     m24 = 0xFFFFFF;
     {
-        u32 v = (ob[(u16)guess_g_DoubleBufferIndex][0] & m24) & m24;
+        u32 v = (ob[guess_g_DoubleBufferIndex][0] & m24) & m24;
         u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
         { u32 *q = &p->unk0.tag; *q = t; }
     }
-    ((P_TAG_md_MAIN_007_800CF6D0 *)ob[(u16)guess_g_DoubleBufferIndex])->b.addr = (u32)p;
+    ((P_TAG_md_MAIN_007_800CF6D0 *)ob[guess_g_DoubleBufferIndex])->b.addr = (u32)p;
     p += 1;
 
     p->unk0.b.len = 5;
@@ -373,13 +373,13 @@ void func_800CF6D0(s32 arg0, u32 arg1) {
     p->w = 0x100;
     p->h = 0x100;
     {
-        u32 v = (ob[(u16)guess_g_DoubleBufferIndex][0] & m24) & m24;
+        u32 v = (ob[guess_g_DoubleBufferIndex][0] & m24) & m24;
         u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
         { u32 *q = &p->unk0.tag; *q = t; }
     }
-    ((P_TAG_md_MAIN_007_800CF6D0 *)ob[(u16)guess_g_DoubleBufferIndex])->b.addr = (u32)p;
+    ((P_TAG_md_MAIN_007_800CF6D0 *)ob[guess_g_DoubleBufferIndex])->b.addr = (u32)p;
     p += 1;
 
     p->unk0.b.len = 5;
@@ -394,13 +394,13 @@ void func_800CF6D0(s32 arg0, u32 arg1) {
     { s16 *q = &p->w; *q = 0x100; }
     { s16 *q = &p->h; *q = 0x100; }
     {
-        u32 v = (ob[(u16)guess_g_DoubleBufferIndex][0] & m24) & m24;
+        u32 v = (ob[guess_g_DoubleBufferIndex][0] & m24) & m24;
         u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
         { u32 *q = &p->unk0.tag; *q = t; }
     }
-    ((P_TAG_md_MAIN_007_800CF6D0 *)ob[(u16)guess_g_DoubleBufferIndex])->b.addr = (u32)p;
+    ((P_TAG_md_MAIN_007_800CF6D0 *)ob[guess_g_DoubleBufferIndex])->b.addr = (u32)p;
     p += 1;
 
     p->unk0.b.len = 5;
@@ -415,13 +415,13 @@ void func_800CF6D0(s32 arg0, u32 arg1) {
     { s16 *q = &p->w; *q = 0x40; }
     { s16 *q = &p->h; *q = 0x100; }
     {
-        u32 v = (ob[(u16)guess_g_DoubleBufferIndex][0] & m24) & m24;
+        u32 v = (ob[guess_g_DoubleBufferIndex][0] & m24) & m24;
         u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
         { u32 *q = &p->unk0.tag; *q = t; }
     }
-    ((P_TAG_md_MAIN_007_800CF6D0 *)ob[(u16)guess_g_DoubleBufferIndex])->b.addr = (u32)p;
+    ((P_TAG_md_MAIN_007_800CF6D0 *)ob[guess_g_DoubleBufferIndex])->b.addr = (u32)p;
     p += 1;
 
     p->unk0.b.len = 5;
@@ -436,13 +436,13 @@ void func_800CF6D0(s32 arg0, u32 arg1) {
     { s16 *q = &p->w; *q = 0xA0; }
     { s16 *q = &p->h; *q = 0x100; }
     {
-        u32 v = (ob[(u16)guess_g_DoubleBufferIndex][0] & m24) & m24;
+        u32 v = (ob[guess_g_DoubleBufferIndex][0] & m24) & m24;
         u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
         { u32 *q = &p->unk0.tag; *q = t; }
     }
-    ((P_TAG_md_MAIN_007_800CF6D0 *)ob[(u16)guess_g_DoubleBufferIndex])->b.addr = (u32)p;
+    ((P_TAG_md_MAIN_007_800CF6D0 *)ob[guess_g_DoubleBufferIndex])->b.addr = (u32)p;
     p += 1;
 
     p->unk0.b.len = 5;
@@ -457,13 +457,13 @@ void func_800CF6D0(s32 arg0, u32 arg1) {
     { s16 *q = &p->w; *q = 0xA0; }
     { s16 *q = &p->h; *q = 0x100; }
     {
-        u32 v = (ob[(u16)guess_g_DoubleBufferIndex][0] & m24) & m24;
+        u32 v = (ob[guess_g_DoubleBufferIndex][0] & m24) & m24;
         u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
         { u32 *q = &p->unk0.tag; *q = t; }
     }
-    ((P_TAG_md_MAIN_007_800CF6D0 *)ob[(u16)guess_g_DoubleBufferIndex])->b.addr = (u32)p;
+    ((P_TAG_md_MAIN_007_800CF6D0 *)ob[guess_g_DoubleBufferIndex])->b.addr = (u32)p;
     p += 1;
 
     D_800A5E60 = (s32)p;

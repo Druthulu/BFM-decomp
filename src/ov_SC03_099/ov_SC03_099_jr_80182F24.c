@@ -4,8 +4,6 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 // STEP 0 magic-literal grep: (*(LBlk16 *)&D_800A5E88) / func_8002850C / guess_SetFlatLightOrDefault / func_8012AD44
 // all found together in this same TU (ov_SC02_027_jr_8017D898.c). Siblings func_8018A758,

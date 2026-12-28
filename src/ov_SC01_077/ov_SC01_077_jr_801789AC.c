@@ -45,8 +45,6 @@ s32 func_80171990(Unkstruct_80126B58 *a0);
 void func_80170B90(Unkstruct_80126B58 *a0);
 void func_801719A4(Unkstruct_80126B58 *a0, int a1);
 void func_80174684(void *);
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 // @class: other
 // @unstuck(P36): none — MATCH (91 ins). Verified mechanically: .text=364B=91 ins=0x16C (the target's exact

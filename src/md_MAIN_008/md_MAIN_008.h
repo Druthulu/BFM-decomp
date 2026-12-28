@@ -5,7 +5,6 @@
 #include "game.h"
 
 extern u8 D_800AA60C[];
-extern u16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u8 D_800B9A11;
 extern void (*D_800CF0FC[])(void);
 extern u8 D_800CF10C[3];

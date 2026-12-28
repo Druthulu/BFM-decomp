@@ -10,8 +10,6 @@
      /* 0x20 */
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 
 #include "../shared/ov/func_8017AE2C.h"

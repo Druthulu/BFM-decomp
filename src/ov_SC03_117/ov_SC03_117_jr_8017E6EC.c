@@ -8,8 +8,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern void func_8012E5CC(s32 param_1, u16 param_2, u16 param_3);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 /* func_8017E6EC — ov_SC03_117 six-way state-machine dispatcher */
 

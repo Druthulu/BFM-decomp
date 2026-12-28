@@ -17,8 +17,6 @@ extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern u16 D_801270C0;
 extern int func_800D0F8C(int a0);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8(void);
 
 
@@ -1390,7 +1388,7 @@ void func_801812FC(s32 param_1, s32 param_2)
             RotTransPers(&quad[2], (prim + 0x18), &p, &flag);
             RotTransPers(&quad[3], (prim + 0x20), &p, &flag);
 
-            AddPrim(((s32)guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + (otz * 4), prim);
+            AddPrim(((s32)guess_g_OrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org) + (otz * 4), prim);
             func_8012E28C(otz, 1);
             fp++;
             ang = ang2;

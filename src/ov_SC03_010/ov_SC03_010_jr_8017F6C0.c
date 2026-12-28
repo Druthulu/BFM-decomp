@@ -5,8 +5,6 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern u8 D_80126B5C;
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 static inline void bandsetup(SVECTOR2 *o, SVECTOR2 *out);
 
 void func_8017F6C0(void *a0)

@@ -5,8 +5,6 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* func_8018C2D8 - 673 ins, 10-case jr/switch dispatcher (jtbl_801CF1DC), ov_SC06_033

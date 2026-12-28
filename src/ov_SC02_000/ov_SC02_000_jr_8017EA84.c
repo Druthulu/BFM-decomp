@@ -6,8 +6,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
            /* 0x34 */
             /* 0x20 */
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 // @class: struct
 // @unstuck(P36): none — big state machine (5-state switch), modeled on the exact call/loop/field idioms

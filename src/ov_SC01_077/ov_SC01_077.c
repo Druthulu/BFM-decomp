@@ -191,7 +191,6 @@ extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (sVar2 pinned to $v0 forces in-place sll/sra sign-ext scratch)
 
-extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
@@ -264,7 +263,6 @@ extern u32 *func_800D29F8(s32, s32, void *, s32, s32);
 
 extern u16    guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 #include "../shared/ov/func_8013FAF8.h"
 
@@ -299,7 +297,6 @@ extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_Men
 
 #include "../shared/ov/func_801407F4.h"
 
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u8 guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 #include "../shared/ov/func_80140958.h"
 
@@ -386,7 +383,6 @@ extern u8 guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_Me
    and the next line failed to parse. Hw4 stays guarded because it genuinely IS in the shared header
    (redefining it would conflict). Kept draft-local per cookbook §100, not lifted. */
 
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 
 #include "../shared/ov/func_80140D68.h"

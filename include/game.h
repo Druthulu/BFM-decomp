@@ -692,6 +692,7 @@ extern short D_800B99F2;
 extern u16 D_800B99F6;
 extern u16 D_800B99FC;
 extern s16 D_800B9A00;
+extern u16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 D_800B9A04[];
 extern s16 currentLocationId;
 extern s16 D_800B9A0C;

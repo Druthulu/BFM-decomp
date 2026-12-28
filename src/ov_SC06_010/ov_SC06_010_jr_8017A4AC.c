@@ -22,8 +22,6 @@ extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv gues
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8(void);
 
 
@@ -263,7 +261,6 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 #endif
 
 extern u8 *D_800A5E60;
-extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 
 
@@ -321,7 +318,7 @@ void func_8017BEBC(s32 arg0)
     part = *(XPart **)(arg0 + 0xC);
     nparts = ((Unkstruct_8017FA5C *)arg0)->unk8->unk8;
     vtx = ((Unkstruct_8017FA5C *)arg0)->unk8->unk10;
-    ot = (u32)&D_800A6610[(aD800B9A02) << 14];
+    ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
 
     for (j = 0; j < nparts; j++, part++) {
         vtp = &vt[0];
@@ -668,7 +665,6 @@ void func_8017BEBC(s32 arg0)
  * ========================================================================== */
 
 extern u8 *D_800A5E60;
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 
 
@@ -727,7 +723,7 @@ void func_8017CAD4(s32 *ctx, s32 *model, s32 mtxsrc)
     part = (XPart *)((u8 *)model + 0x14);
     nparts = CAST_WIDTH(s32, (u8 *)model, 8);
     vtx = CAST_WIDTH(u8 *, (u8 *)model, 0x10);
-    ot = (u32)&D_800A6610[(aD800B9A02) << 14];
+    ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
 
     for (j = 0; j < nparts; j++, part++) {
         vtp = &vt[0];

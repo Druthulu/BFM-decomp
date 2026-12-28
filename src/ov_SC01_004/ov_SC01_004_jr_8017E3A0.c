@@ -4,8 +4,6 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 /* func_8017E3A0 — ov_SC01_005 / ov_SC01_006 `_jr_8017C340`, 134 ins, frame 0x20.
  *

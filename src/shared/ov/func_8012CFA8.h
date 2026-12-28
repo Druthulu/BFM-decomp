@@ -3,7 +3,6 @@
 void func_8012CFA8(s32 arg0)
 {
     extern OtPair_800A651C aD800A651C[] __asm__("D_800A651C");
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     s32 sp10;
     s32 sp14;
     s32 sp18;
@@ -21,6 +20,6 @@ void func_8012CFA8(s32 arg0)
         { s16 *q = &temp_v0->unkE; *q = LOHU(temp_v0->unkA); }
         { s16 *q = &temp_v0->unk10; *q = LOHU(temp_v0->unk8); }
         { s16 *q = &temp_v0->unk12; *q = LOHU(temp_v0->unkA) + 8; }
-        AddPrim(aD800A651C[(u16)guess_g_DoubleBufferIndex].a + (temp_a2 * 4), temp_v0);
+        AddPrim(aD800A651C[guess_g_DoubleBufferIndex].a + (temp_a2 * 4), temp_v0);
     }
 }

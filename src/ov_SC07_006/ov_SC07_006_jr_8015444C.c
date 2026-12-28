@@ -3,9 +3,6 @@
 #include "ov_SC07_006.h"
 
    /* size 8, align 1 -> unaligned block move */
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 #include "../shared/ov/func_8015444C.h"
 

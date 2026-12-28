@@ -1,7 +1,6 @@
 /* $v0 at exit: lbu $v0, -0x84F($v0) at ov_MAIN_012:0x801759DC or addu $v0, $v0, $a0 at ov_MAIN_012:0x80175AA0; no byte-neutral return: `return 0;` moved `bnez v0,<func_801759D8+0xdc>` at +0x10, ov_MAIN_012 objdump */
 s32 func_801759D8(void)
 {
-    extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTables"); // Names ledger: config/names.tsv guess_g_FrontOrderingTables
     Unkstruct_8011F7A8 *p = (Unkstruct_8011F7A8 *)((u8 *)&guess_g_HudState);
     u32 *ptr;

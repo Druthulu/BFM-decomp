@@ -4,7 +4,6 @@ extern u16 guess_g_HudHpPanelX; // Names ledger: config/names.tsv guess_g_HudHpP
 extern u16 guess_g_HudHpPanelY; // Names ledger: config/names.tsv guess_g_HudHpPanelY
 extern s16 guess_g_HudGoldPanelX; // Names ledger: config/names.tsv guess_g_HudGoldPanelX
 extern s16 guess_g_HudGoldPanelY; // Names ledger: config/names.tsv guess_g_HudGoldPanelY
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 void func_80175308(void) { extern s16 aHudHpPanelX_s __asm__("guess_g_HudHpPanelX"); extern s16 aHudHpPanelY_s __asm__("guess_g_HudHpPanelY");
     Unkstruct_8011F7A8 *p = (Unkstruct_8011F7A8 *)((u8 *)&guess_g_HudState);
     p->unk0 = 1;

@@ -15,8 +15,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 
 
@@ -1294,7 +1292,7 @@ void func_80180F4C(s32 param) {
 void func_80180F98(void *a0, void *a1)
 {
 
-    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); /* Names ledger: config/names.tsv guess_g_DoubleBufferIndex */ /* TU-visible spelling (engine_core.h + ov_SC01_000.c col-0);
+    /* Names ledger: config/names.tsv guess_g_DoubleBufferIndex */ /* TU-visible spelling (engine_core.h + ov_SC01_000.c col-0);
                                 * unsigned access forced at the use — §8d sub-class (b) */
 
     Vec8_80180F98 base;
@@ -1310,7 +1308,7 @@ void func_80180F98(void *a0, void *a1)
     s32 i;
     u16 w;
 
-    ot = (u32 *)&D_800A6610[(aD800B9A02) << 14];
+    ot = (u32 *)&D_800A6610[guess_g_DoubleBufferIndex << 14];
     s = *(Src_80180F98 **)((s32)a0 + 0x20);
     if (s == 0) {
         return;
@@ -1987,7 +1985,7 @@ void func_80181CF4(s32 arg0)
     *(s16 *)(p + 0x1A) = by;
 
     /* addPrim(otp, p) == setaddr(p, getaddr(otp)), setaddr(otp, p) */
-    bidx = &aD800B9A02;
+    bidx = &guess_g_DoubleBufferIndex;
     pv = *(u32 *)p;
     pv &= 0xFF000000;
     *(u32 *)p = pv |

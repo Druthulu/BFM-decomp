@@ -3123,7 +3123,6 @@ void func_801A5D68(void *arg) {
 
 void func_801A5E60(s32 a0, u8 *v)
 {
-    extern u16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     SVECTOR *pv;
     u32 *pot;
@@ -5997,7 +5996,6 @@ void func_801AB1A8(Unkstruct_801202A0 *a0) {
 
 void func_801AB21C(s32 a0, s32 a1, s32 a2, s32 a3)
 {
-    extern u16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTables"); // Names ledger: config/names.tsv guess_g_FrontOrderingTables
     extern u8 guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
 
@@ -8241,7 +8239,6 @@ void func_801AEC38(Unkstruct_801AE990 *a0, Unkstruct_801AE734 *a1, s32 a2)
      * use for these four globals + the allocator (md_SC07_004.c:8742-8745,
      * :5723) -- a file-scope `extern u16 guess_g_DoubleBufferIndex;` would collide with the
      * `extern short` those blocks declare. */
-    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     Mtx_801AEC38 mtx;           /* sp+0x10 */
     u8 pad0[48];                /* sp+0x30 */
@@ -8260,7 +8257,7 @@ void func_801AEC38(Unkstruct_801AE990 *a0, Unkstruct_801AE734 *a1, s32 a2)
     s32 w2;
 
     {
-        u32 tv = aD800B9A02;
+        u32 tv = guess_g_DoubleBufferIndex;
         u32 bv = (u32)&D_800A6610;
         pot = (u32 *)((tv << 14) + bv);
     }
@@ -8427,7 +8424,6 @@ void func_801AF1EC(Unkstruct_8011DB30 *a0) {
 
 void func_801AF368(Unkstruct_800B5BD8 *a0)
 {
-    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     Unkstruct_8017E2EC_3 stk[1]; s32 tail[2];                        /* sp+0x10 .. sp+0x6F */
     u32 flags;
@@ -8459,7 +8455,7 @@ void func_801AF368(Unkstruct_800B5BD8 *a0)
 
     if ((stk->unk48 & 0xFFFFEFFF) == 0) {
         idx = stk->unk50 + 1;
-        ot = (u32)&D_800A6610[(aD800B9A02) << 14];
+        ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
         {
             u16 flags2 = a0->head.unk2C.u;
             if ((flags2 & 0xC000) != 0) {

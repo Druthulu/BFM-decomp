@@ -1018,7 +1018,6 @@ void func_800D2468(void) {
 
 
 void func_800D24A0(s16 arg0) {
-    extern u16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     u16 i;
     u32 *src;
@@ -1077,7 +1076,6 @@ void func_800D2624(void) {
 u32 *func_800D2650(Unkstruct_8017DD28 *param_1, u8 *param_2, short param_3, short param_4, int a5, u32 a6)
 {
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTablesOrg-4"); /* base by the Org symbol: this binary references no 0x800AE7B8 (splat undefined_syms) */ // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     register int cw __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B tus10) wall:reload-reg-choice
     register u32 s_a6 __asm__("$8") = a6;  // !FAKE: pin $8 — NEEDED DIFFERS (P36 rung B tus10) wall:reload-reg-choice
@@ -1225,7 +1223,6 @@ u32 *func_800D2650(Unkstruct_8017DD28 *param_1, u8 *param_2, short param_3, shor
 u8 *func_800D27DC(u32 flags, POLY_FT4 *out, u16 *src, s16 count, u16 add)
 {
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTablesOrg-4"); /* base by the Org symbol: this binary references no 0x800AE7B8 (splat undefined_syms) */ // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     s16 i;
     u32 c;
@@ -1351,7 +1348,6 @@ u8 *func_800D27DC(u32 flags, POLY_FT4 *out, u16 *src, s16 count, u16 add)
 u32 *func_800D29F8(s16 hs, u32 *out, u16 *src, s16 n, u16 ofs)
 {
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTablesOrg-4"); /* base by the Org symbol: this binary references no 0x800AE7B8 (splat undefined_syms) */ // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     u32 *q;
     DRM *dm;

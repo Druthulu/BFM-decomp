@@ -2,9 +2,6 @@
 #include "../shared/engine_prelude.h"
 #include "ov_SC07_006.h"
 
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 /*
  * func_80183814  --  ov_SC07_006 (jr / 21-case jump-table state machine), 5,122 ins.

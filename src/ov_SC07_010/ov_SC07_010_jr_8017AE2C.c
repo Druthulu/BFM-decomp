@@ -2153,7 +2153,6 @@ void func_80180E68(s32 a0) {
     }
 }
 
-extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 void func_801810F8(void *a0) { extern u16 aB9A02[] __asm__("guess_g_DoubleBufferIndex");
     u32 *node;
@@ -2355,7 +2354,7 @@ void func_8018165C(void *a0) {
     if ((s16)v > 0x7f) {
         ((Unkstruct_801202A0 *)a0)->unkFC.h = 0x80;
     }
-    func_801817D0(aD800B9A02, ((Unkstruct_801202A0 *)a0)->unkFC.h);
+    func_801817D0(guess_g_DoubleBufferIndex, ((Unkstruct_801202A0 *)a0)->unkFC.h);
     if (((Unkstruct_801202A0 *)a0)->unkFC.h == 0x80) {
         func_8012AD50(a0);
     }
@@ -2366,12 +2365,11 @@ void func_801816D4(void *a0) {
     if ((func_80014D94(0) & 0xF0) != 0) {
         func_8012AD50(a0);
     }
-    func_801817D0(aD800B9A02, ((Unkstruct_801202A0 *)a0)->unkFC.h);
+    func_801817D0(guess_g_DoubleBufferIndex, ((Unkstruct_801202A0 *)a0)->unkFC.h);
 }
 
 
 void func_80181728(void *a0) {
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern void (*D_801859D0)(void *);
     u16 v;
 
@@ -2380,7 +2378,7 @@ void func_80181728(void *a0) {
     if ((s16)v < 0) {
         ((Unkstruct_801202A0 *)a0)->unkFC.h = 0;
     }
-    func_801817D0(aD800B9A02, ((Unkstruct_801202A0 *)a0)->unkFC.h);
+    func_801817D0(guess_g_DoubleBufferIndex, ((Unkstruct_801202A0 *)a0)->unkFC.h);
     if (((Unkstruct_801202A0 *)a0)->unkFC.h == 0) {
         func_800146B0(1);
         D_800B9A18 = 2;

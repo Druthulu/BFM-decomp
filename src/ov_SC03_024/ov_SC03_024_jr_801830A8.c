@@ -4,8 +4,6 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
 void func_801830A8(s32 a0)
@@ -241,7 +239,6 @@ void func_801830A8(s32 a0)
 #undef SHARED_FN
 
 extern s32 D_800A651C;
-extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
 void func_801838CC(s32 a0)
@@ -266,7 +263,7 @@ void func_801838CC(s32 a0)
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
     if (RotTransPers(v, &sxy, &otz, &flg) > 0 && flg >= 0) {
-        bidx = (aD800B9A02 << 2) + aD800B9A02;
+        bidx = (guess_g_DoubleBufferIndex << 2) + guess_g_DoubleBufferIndex;
         otp = *(s32 *)((u8 *)&D_800A651C + (bidx << 2)) + 4;
         pr = func_80010A08(0x20);
         if (pr != NULL) {

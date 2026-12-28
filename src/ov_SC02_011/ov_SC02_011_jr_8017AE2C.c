@@ -26,8 +26,6 @@ extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv gues
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8(void);
 
 
@@ -1399,7 +1397,6 @@ void func_80180FE4(s32 arg0)
 {
 
     extern u8 *D_800A5E60;
-    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     DVEC80180FE4 tmpxy[4];
     SVEC80180FE4 box[8];
@@ -1434,7 +1431,7 @@ void func_80180FE4(s32 arg0)
     part = *(Part80180FE4 **)(arg0 + 0xC);
     nparts = ((Unkstruct_8017FA5C *)arg0)->unk8->unk8;
     vtx = ((Unkstruct_8017FA5C *)arg0)->unk8->unk10;
-    ot = (u32)&D_800A6610[(aD800B9A02) << 14];
+    ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
 
     for (j = 0; j < nparts; j++, part++) {
         wx = part->xx;

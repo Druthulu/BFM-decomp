@@ -8,9 +8,6 @@
               /* 0x5C copy unit, align 4 */
   /* -> frame 0xA0 (gcc adds 0x10 for the struct-copy) */
 extern s32 guess_TestGameFlag(s32);
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern int func_80137D08(int arg0, int arg1, short arg2);
 extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 
@@ -33,7 +30,6 @@ extern u32 *func_800D29F8(s32, s32, void *, s32, s32);
 extern int func_80137D08(int arg0, int arg1, short arg2);
 
 extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 #include "../shared/ov/func_8013FAF8.h"
 

@@ -1,6 +1,5 @@
 /* func_8013EB7C: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 void func_8013EB7C(void) {
-    extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
     extern s16 guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
@@ -10,7 +9,7 @@ void func_8013EB7C(void) {
     s32 text;
 
     if ((s16)func_80141C50() == 0) {
-        guess_g_MenuPacketPtr = guess_g_MenuPacketBases[(u16)guess_g_DoubleBufferIndex];
+        guess_g_MenuPacketPtr = guess_g_MenuPacketBases[guess_g_DoubleBufferIndex];
         moved = func_8013F350();
         if (guess_g_MenuPanel >= 4) {
             func_8013FAF8(guess_g_MenuPanel, guess_g_MenuPanel + 1);

@@ -5,7 +5,6 @@
       /* 8-byte element, cmd @ +4 */
     /* list ptr @ +0x90 */
    /* size 8, alignment 1 -> unaligned copy */
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 // @class: schedule
 // @unstuck(P36): none — MATCH (181 ins, relocation-masked; also rtu_match MATCH in ov_SC06_018_jr_8012ACE0)

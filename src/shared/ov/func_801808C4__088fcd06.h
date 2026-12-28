@@ -1,7 +1,5 @@
 /* func_801808C4 — shared body (overlay slot 0x80128158, h_exact 088fcd06). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern unsigned char D_8018E68C[];
 extern unsigned char D_801A648C[];
 void func_801808C4(Unkstruct_801202A0 *param_1)

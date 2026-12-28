@@ -4,8 +4,6 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 void func_80185E50(void *a0) {
 
@@ -1603,7 +1601,6 @@ void func_8018879C(s32 param) {
 void func_801887E8(void *a0, void *a1)
 {
 
-    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     Vec8_801887E8 base;
     Vec8_801887E8 v[3];
@@ -1625,7 +1622,7 @@ void func_801887E8(void *a0, void *a1)
 
 
 
-    ot = (u32 *)&D_800A6610[(aD800B9A02) << 14];
+    ot = (u32 *)&D_800A6610[guess_g_DoubleBufferIndex << 14];
     s = *(Src_801887E8 **)((s32)a0 + 0x20);
     if (s == 0) {
         return;

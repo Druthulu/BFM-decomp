@@ -29,7 +29,6 @@ extern s32 D_800AE6A8;
 extern s32 cdFileLocTable[][2]; /* {CdlLOC pos; u32 size} per sub-file, 8B stride */
 extern u16 D_800AF7CE;
 extern s16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
-extern u16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u8 D_800B9A10;
 extern u8 D_800B9A11;
 extern s16 D_801150D4;

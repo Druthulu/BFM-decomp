@@ -7783,7 +7783,7 @@ void func_8001D3FC(Unkstruct_800B5BD8 *arg0)
     if (pri < 0x1000) {
         attr = arg0->head.unk4.u;
         rec = (RecDA34 *)((u8 *)arg0->head.unk20.rec);
-        sc = (u32)(u16)guess_g_DoubleBufferIndex;
+        sc = (u32)guess_g_DoubleBufferIndex;
         mode = (attr >> 24) & 3;
         shift = 2 - mode;
         slot = &((PTag_8001D3FC *)(D_800A6610 + (sc << 14)))[pri];
@@ -8346,7 +8346,7 @@ void func_8001E7E0(Unkstruct_800B5BD8 *arg0)
         attr = arg0->head.unk4.u;
         mode = (attr >> 24) & 3;
         shift = 2 - mode;
-        otp = &guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex];
+        otp = &guess_g_OrderingTables[guess_g_DoubleBufferIndex];
         do {
             id = p->unk0.v0.unk0.v0.id;
             sx = arg0->head.unk28.w.unk28.u + (p->unk4.v0.dx.s >> shift);
@@ -11599,7 +11599,7 @@ void func_80023570(Unkstruct_800B5BD8 *arg0)
         u16 t16;
 
         rec0 = (u8 *)arg0->head.unk20.rec;
-        sc = (u32)(u16)guess_g_DoubleBufferIndex;
+        sc = (u32)guess_g_DoubleBufferIndex;
         p = (TILE *)D_800A5E60;
         flags = arg0->head.unk4.u;
         addX = arg0->head.unk8.w.unk8.u;

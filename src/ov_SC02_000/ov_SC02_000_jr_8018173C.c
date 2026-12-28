@@ -12,8 +12,6 @@ extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv gues
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u8 D_8012694C;
 
 // @class: struct
@@ -1743,7 +1741,6 @@ void func_80185840(s32 param_1) {
 
 
 extern s32 D_800A5E60;
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 void func_80185910(SVECTOR *a0, SVECTOR *a1, SVECTOR *a2, SVECTOR *a3)
 {
@@ -1785,7 +1782,7 @@ void func_80185910(SVECTOR *a0, SVECTOR *a1, SVECTOR *a2, SVECTOR *a3)
         ((POLY_G4 *)p)->b1 = 0;
         ((POLY_G4 *)p)->b2 = 0;
         ((POLY_G4 *)p)->b3 = 0;
-        tbl = (u32 *)((s8 *)D_800A6610 + ((u32)(u16)guess_g_DoubleBufferIndex << 14));
+        tbl = (u32 *)((s8 *)D_800A6610 + ((u32)guess_g_DoubleBufferIndex << 14));
 
         ot = (u32 *)((otz << 2) + (s32)tbl);
         ((PTAG_85910 *)p)->b.addr = ((PTAG_85910 *)ot)->b.addr;

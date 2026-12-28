@@ -5,7 +5,6 @@ void func_8013EF88(void) {
     extern s32 func_800D0488(s32);
     extern E4 guess_g_MenuPanelSlideStep[]; // Names ledger: config/names.tsv guess_g_MenuPanelSlideStep
     extern u16 guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
-    extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     u16 *timer = &guess_g_MenuTransitionTimer;
     s16 *track;
@@ -14,7 +13,7 @@ void func_8013EF88(void) {
 
     if (*timer != 0) {
         if (--*timer != 0) {
-            guess_g_MenuPacketPtr = *(s32 *)((char *)&guess_g_MenuTransitionTimer + 0xB0 + (u16)guess_g_DoubleBufferIndex * 4);
+            guess_g_MenuPacketPtr = *(s32 *)((char *)&guess_g_MenuTransitionTimer + 0xB0 + guess_g_DoubleBufferIndex * 4);
             func_8013FAF8(0, 5);
             for (i = 0; i < 5; i++) {
                 s32 step = guess_g_MenuPanelSlideStep[i].f0 * 3;
@@ -42,7 +41,7 @@ void func_8013EF88(void) {
         *track = 0;
     }
     if (guess_g_MenuTransitionTimer == 0) {
-        if (D_80115114 == ((u16)guess_g_DoubleBufferIndex ^ 1)) {
+        if (D_80115114 == (guess_g_DoubleBufferIndex ^ 1)) {
             func_800D2624();
         } else {
             guess_g_MenuStep++;

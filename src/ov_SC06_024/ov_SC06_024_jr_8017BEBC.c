@@ -23,8 +23,6 @@ extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv gues
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 
 
@@ -1041,7 +1039,6 @@ void func_8017EADC(s32 a0) {
 
 extern void ApplyMatrixSV(void *, void *, void *);
 
-extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u8 *D_800A5E60;
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 
@@ -1069,7 +1066,7 @@ void func_8017EC4C(s32 param_1)
     u32 w3;
 
     hit = 0;
-    ot = (u32)&D_800A6610[(aD800B9A02) << 14];
+    ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
     dbase = ((u8 *)guess_g_RenderWork);
     func_8012EC04(param_1, D_801E1158, (s32 *)&cmat);
     guess_RotTransSVWithMatrix(&cmat, &D_80193440[0], &((Unkstruct_801202A0 *)param_1)->unkD4.p->unk8);

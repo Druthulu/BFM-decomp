@@ -4,13 +4,10 @@
 
 extern s32 guess_TestGameFlag(s32);
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void ApplyMatrixSV(void *, void *, void *);
-extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 guess_TestGameFlag(s32 arg);
 extern void ApplyMatrixSV(void *, void *, void *);
 s32 func_8012EF70(s32 a0, Vec3s *a1);

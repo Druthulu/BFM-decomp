@@ -1,13 +1,12 @@
 /* func_80141B90 — shared body (overlay slot 0x80128158, h_exact a8e23f54). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
 extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 void func_80141B90(void)
 {
   volatile char pad;
-  guess_g_MenuPacketPtr = guess_g_MenuPacketBases[*(&aD800B9A02)];
+  guess_g_MenuPacketPtr = guess_g_MenuPacketBases[*(&guess_g_DoubleBufferIndex)];
   ((void (*)(s32, s32))func_8013FAF8)(2, 3);
   if (guess_g_MenuFrameCounter == 0)
   {

@@ -17,8 +17,6 @@ extern void func_80147364(u16 a0, s32 a1);
 extern s16 D_80126B36;
 extern s16 D_80126B3A;
 extern s16 D_8011F9C8;
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 
 #include "../shared/ov/func_8017AE2C.h"
@@ -743,7 +741,6 @@ void func_8017DF84(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     /* vy UNSIGNED: the `+=` reads it with lhu, not lh. */
 
     extern u8 *D_800A5E60;
-    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     DVECTOR2 tmpxy[4];                                      /* sp+0x10 */
     SVECTOR2 box[8];                                        /* sp+0x20 */
@@ -783,7 +780,7 @@ void func_8017DF84(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
         pkt = D_800A5E60;
 
         nparts = *(s32 *)(arg1 + 8);
-        ot = (u32)&D_800A6610[(aD800B9A02) << 14];
+        ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
         rot = arg2;
         zoff = arg3;
         vtx = *(u8 **)(arg1 + 0x10);

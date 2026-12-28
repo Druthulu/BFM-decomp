@@ -8,8 +8,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
   /* == engine_types.h OtBlk */
           /* the guess_g_DoubleBufferIndex buffer index */
  /* libgpu P_TAG */
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 void func_801884D8(void *a0) {
 

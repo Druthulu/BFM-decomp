@@ -10,8 +10,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern u8 D_80126B5C;
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8(void);
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
@@ -1626,7 +1624,6 @@ void func_80187EA8(s32 a0) {
 
 void func_80187EE8(s32 a0)
 {
-    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     /* §183 TYPE-shadowed-block-scope: adopt the TU's own spelling for D_800A651C
      * (src/ov_SC03_014/ov_SC03_014_jr_801848E4.c:5339, `extern Ot_8018B23C D_800A651C[];`).
      * The typedef is declared BLOCK-SCOPE here so it shadows (never redefines) the
@@ -1690,7 +1687,7 @@ void func_80187EE8(s32 a0)
 
     if (otz > 0 && flag1 >= 0 &&
         !((u32)&D_800AE610 <
-          (u32)(((s32)guess_g_OrderingTables[aD800B9A02].unk4.v0.org)
+          (u32)(((s32)guess_g_OrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org)
                 + otz * 4)) &&
         (flag1 & 0xFFFFEFFF) == 0) {
         pkt.unk0.v0.v[0].vz = (s16)otz;
@@ -3328,7 +3325,6 @@ void func_8018AA98(s32 arg0)
 
     extern s32 D_800A5E60;
     extern s32 D_800A651C;
-    extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
     Blk32_8018AA98 m;                    /* sp+0x10 */
@@ -3395,7 +3391,7 @@ void func_8018AA98(s32 arg0)
     *(s16 *)(p + 0x1A) = by;
 
     /* addPrim(otp, p) == setaddr(p, getaddr(otp)), setaddr(otp, p) */
-    bidx = &aD800B9A02;
+    bidx = &guess_g_DoubleBufferIndex;
     pv = *(u32 *)p;
     pv &= 0xFF000000;
     *(u32 *)p = pv |
@@ -3703,7 +3699,6 @@ void func_8018B128(void) {
 
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 /* 0x10-byte-stride record table at D_801EACE4 (same table as func_8018AD5C) */
 

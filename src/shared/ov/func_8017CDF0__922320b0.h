@@ -1,5 +1,5 @@
 /* func_8017CDF0 — shared body (overlay slot 0x80128158, h_exact 922320b0). ONE source: instantiated by #include at each
- * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */ extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex");
+ * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */ 
 void func_8017CDF0(Unkstruct_8017FA5C *a0, ModelBlob_8013C0F8 *a1, s32 a2)
 {
 
@@ -43,7 +43,7 @@ void func_8017CDF0(Unkstruct_8017FA5C *a0, ModelBlob_8013C0F8 *a1, s32 a2)
     part = (Part_8017CDF0 *)((u8 *)a1 + 0x14);
     nparts = a1->unk8;
     vtx = a1->unk10;
-    ot = (u32)&D_800A6610[aD800B9A02 << 14];
+    ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
 
     for (j = 0; j < nparts; j++, part++) {
         wx = part->xx;

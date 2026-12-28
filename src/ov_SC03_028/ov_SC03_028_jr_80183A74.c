@@ -6,8 +6,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
  /* 0x1C */
  /* 0x1D0 */
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
 extern s32 D_801EC44C;
 extern OtPair_800A651C D_800A651C[];
@@ -91,7 +89,6 @@ void func_80183A74(s32 arg0) {
 #include "common.h"
 
 /* ---- decls already present at file scope in the TU (reused verbatim) ---- */
-extern s16  guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* ---- new decls (canonical forms from src/shared/engine_core.h) ---- */
@@ -156,7 +153,7 @@ void func_80183E04(void *a0)
         d = ((D_80126950 + 0x1F4) * 24) / ret;
         x = o.sxy[0];
         y = o.sxy[1];
-        ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a + ret;
+        ot = D_800A651C[guess_g_DoubleBufferIndex].a + ret;
         e = (d * 179) >> 8;
 
         xs[2] = x;

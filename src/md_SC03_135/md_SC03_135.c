@@ -143,7 +143,6 @@ void func_801E2A98(void) {
 
 void func_801E2BE0(void)
 {
-    extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     extern u32 D_801EAC3C;
     extern u32 D_801EAC54;
@@ -152,7 +151,7 @@ void func_801E2BE0(void)
     u16 *p;
 
     (void)&pad0;
-    guess_g_MenuPacketPtr = guess_g_MenuPacketBases[aD800B9A02];
+    guess_g_MenuPacketPtr = guess_g_MenuPacketBases[guess_g_DoubleBufferIndex];
     if (D_801EA954 == 0) {
         D_801EAC54 = func_8002B0B4(D_801EAC3C, D_801EAC40, D_801EAC44);
         if (D_80115126 == 0) {
@@ -198,8 +197,7 @@ void func_801E2BE0(void)
 
 void func_801E2CDC(void) {
 
-    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-    u16 v0 = (aD800B9A02);
+    u16 v0 = guess_g_DoubleBufferIndex;
     u16 v1 = D_80115114;
 
     v0 ^= 0x1;
@@ -480,7 +478,6 @@ Lmid:
 void func_801E3390(void) { extern u16 aB9A02[] __asm__("guess_g_DoubleBufferIndex");
     extern s32 aMenuPacketPtr[] __asm__("guess_g_MenuPacketPtr"); /* one-word view without a struct cast (T18.c20, was E4) */
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
-    extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTablesOrg-4"); /* base by the Org symbol: this binary references no 0x800AE7B8 (splat undefined_syms) */ // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
 
     u8 *ot; DR_MODE *dm; /* ot: packet cursor; dm: the draw mode packet at its end */
@@ -1148,7 +1145,6 @@ s32 *func_801E46A0(Unkstruct_8017DD28 *out) {
                /* 0x20 stride */
 
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTablesOrg-4"); /* base by the Org symbol: this binary references no 0x800AE7B8 (splat undefined_syms) */ // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
-    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     DVECTOR *q;
     volatile u16 *pb;
@@ -1166,7 +1162,7 @@ s32 *func_801E46A0(Unkstruct_8017DD28 *out) {
     out->unkC = 0x70;
     out->unkD = 0x10;
     out->unk4 = 0x64808080;
-    pb = &aD800B9A02;
+    pb = &guess_g_DoubleBufferIndex;
     out->unkE = 0x4056;
 
     d = n - 0x60;                                   /* [L2] */

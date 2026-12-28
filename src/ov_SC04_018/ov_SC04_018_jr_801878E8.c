@@ -4,10 +4,7 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 
 extern s32 D_801E9968;
@@ -29,7 +26,7 @@ void func_801878E8(void) {
     s32 pad[2];
     (void)&pad;
 
-    guess_g_MenuPacketPtr = guess_g_MenuPacketBases[(u16)guess_g_DoubleBufferIndex];
+    guess_g_MenuPacketPtr = guess_g_MenuPacketBases[guess_g_DoubleBufferIndex];
 
     if (D_80115126 == 4) {
         if (guess_GetTextWindowResult(D_801E7704) != 0) {
@@ -230,7 +227,6 @@ void func_801878E8(void) {
 }
 
 
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
 extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 
@@ -253,7 +249,7 @@ void func_801880EC(void)
     s32 pad[2];
     (void)&pad;
 
-    guess_g_MenuPacketPtr = guess_g_MenuPacketBases[(u16)guess_g_DoubleBufferIndex];
+    guess_g_MenuPacketPtr = guess_g_MenuPacketBases[guess_g_DoubleBufferIndex];
     base = (s32)&guess_g_PlayerActor;
 
     if (D_801E7708 != 0) {
@@ -570,7 +566,6 @@ s32 func_80188428(void) {
 
 
 void func_80188778(void) {
-    extern u16   aD800B9A02 __asm__("guess_g_DoubleBufferIndex");  /* §37: the unsigned-access alias */ // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTables"); // Names ledger: config/names.tsv guess_g_FrontOrderingTables
     extern struct { s32 v; }   guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     extern Panel_S40_8018B238_80188778 *D_80115134;
@@ -585,7 +580,7 @@ void func_80188778(void) {
     volatile u16 *pbh;
 
     w  = D_80115134;
-    ot = (s32 *)func_80137D08(guess_g_MenuPacketPtr.v, (int)&guess_g_FrontOrderingTables[aD800B9A02], 2);
+    ot = (s32 *)func_80137D08(guess_g_MenuPacketPtr.v, (int)&guess_g_FrontOrderingTables[guess_g_DoubleBufferIndex], 2);
 
     /* Two full calls, not a ternary: gcc cross-jumps only the trailing
        `addiu $a3,1` + `jal`, which is why a0/a1/sp+0x10 are duplicated. */
@@ -595,7 +590,7 @@ void func_80188778(void) {
         ot = (s32 *)func_800D27DC(2, ot, D_801B8AA0, 1, 0);
     }
 
-    ot = (s32 *)func_8013AB54((s32)ot, (s32)(((u32 *)aFrontOrderingTables[aD800B9A02].unk4.v0.org) + 2),
+    ot = (s32 *)func_8013AB54((s32)ot, (s32)(((u32 *)aFrontOrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org) + 2),
                               (s32)D_801B9408, 0);
 
     if (D_80115126 == 3) {
@@ -625,7 +620,7 @@ void func_80188778(void) {
     func_8005A600((s32)ot, 0, 0, 0x15, 0);
 
     /* §36 bitfield-store OT link, exactly as in func_8018BCD4 next door. */
-    pbh = &aD800B9A02;
+    pbh = &guess_g_DoubleBufferIndex;
     ((W_S40_8018B238_80188778 *)ot)->w = 0x02000000;
     ((PTag_S40_8018B238_80188778 *)ot)->b.addr =
         ((PTag_S40_8018B238_80188778 *)(((u32 *)aFrontOrderingTables[*pbh].unk4.v0.org) + 2))->b.addr;

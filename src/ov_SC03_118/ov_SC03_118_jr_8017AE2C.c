@@ -20,8 +20,6 @@ extern s32 guess_TestGameFlag(s32);
 extern s16 D_80126B36;
 extern s16 D_80126B3A;
 extern s16 D_8011F9C8;
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 
 #include "../shared/ov/func_8017AE2C.h"

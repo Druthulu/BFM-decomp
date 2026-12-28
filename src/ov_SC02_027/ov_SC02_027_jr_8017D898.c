@@ -15,8 +15,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern u16 D_801270C0;
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
 
@@ -1146,7 +1144,6 @@ epilogue:
 void func_80180B3C(s32 a0)
 {
     extern u8 *D_800A5E60;
-    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     DV_80180B3C sxy0;
     DV_80180B3C sxy1;
@@ -1226,7 +1223,7 @@ void func_80180B3C(s32 a0)
     D_800A5E60 += 0x28;
     setlen(pkt, 9);
     pkt->code = 0x2C;
-    ot = (u32 *)&D_800A6610[(aD800B9A02) << 14];
+    ot = (u32 *)&D_800A6610[guess_g_DoubleBufferIndex << 14];
     x = ((Unkstruct_80185810 *)frame)->unk4;
     y = ((Unkstruct_80185810 *)frame)->unk6;
     pkt->code |= 2;

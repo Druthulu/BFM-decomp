@@ -15,8 +15,6 @@ extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv gues
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 
 #include "../shared/ov/func_8017AE2C.h"
@@ -380,7 +378,6 @@ int func_8017D3A8(int param_1)
 
 void func_8017D3F8(s32 param_1)
 {
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     struct { s16 a[4]; s16 b[4]; s32 p; s32 flag; } L;
     u16 *p;
@@ -444,10 +441,10 @@ void func_8017D3F8(s32 param_1)
             if (L.flag < 0) {
                 return;
             }
-            AddPrim(((s32)guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4, line);
+            AddPrim(((s32)guess_g_OrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4, line);
             p += 2;
             i++;
-            AddPrim(((s32)guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4, prim);
+            AddPrim(((s32)guess_g_OrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4, prim);
         } while (i < 8);
     }
 }

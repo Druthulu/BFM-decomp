@@ -4,7 +4,6 @@
 
    /* size 8, alignment 1 -> unaligned copy */
 extern void *memcpy(void *, const void *, unsigned int);
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void *memcpy(void *, const void *, u32);
 
 #include "../shared/ov/func_80131340.h"

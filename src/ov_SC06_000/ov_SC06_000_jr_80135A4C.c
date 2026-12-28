@@ -5,6 +5,5 @@
       /* 8-byte element, cmd @ +4 */
     /* list ptr @ +0x90 */
    /* size 8, alignment 1 -> unaligned copy */
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 #include "../shared/ov/func_80135A4C.h"

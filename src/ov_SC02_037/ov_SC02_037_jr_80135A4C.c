@@ -2,7 +2,6 @@
 #include "../shared/engine_prelude.h"
 #include "ov_SC02_037.h"
 
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 
 #include "../shared/ov/func_80135A4C.h"

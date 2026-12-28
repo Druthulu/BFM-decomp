@@ -16,8 +16,6 @@ extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv gues
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
 
@@ -471,7 +469,6 @@ void func_8017DB30(s32 param_1)
 #undef SHARED_FN
 
 extern OtPair_800A651C D_800A651C[];
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 #define SHARED_FN func_8017DE14
 #include "../shared/ov/cls_2fd7daec62e4.h"
@@ -760,7 +757,6 @@ void func_8017E534(void *a0) {
 
 
 extern OtPair_800A651C D_800A651C[];
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
@@ -817,7 +813,7 @@ void func_8017E5D0(void *a0)
     sc = ((D_80126950 + 0x1F4) * 3) << 4;
     sc = sc / cnt;
 
-    ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a;
+    ot = D_800A651C[guess_g_DoubleBufferIndex].a;
     sx = L.sx0;
     sy = L.sy0;
 

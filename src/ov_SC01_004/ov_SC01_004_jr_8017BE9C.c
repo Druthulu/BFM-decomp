@@ -14,8 +14,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 
 
@@ -477,7 +475,6 @@ void func_8017D758(void) {
 void func_8017D964(void) {
 
     extern s32 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
-    extern u16 xf02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern s16 xf168c(s32 a0) __asm__("guess_GetMenuPanelCursorIndex");
     extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 
@@ -490,7 +487,7 @@ void func_8017D964(void) {
     s32 *p30;
     u16 *p12;
 
-    guess_g_MenuPacketPtr = ((s32 *)guess_g_MenuPacketBases)[xf02];
+    guess_g_MenuPacketPtr = ((s32 *)guess_g_MenuPacketBases)[guess_g_DoubleBufferIndex];
     ret = func_8017DC38();
     func_8017DF18();
     r2 = RET_AS(s32, xf168c, (s32))((s16)guess_g_MenuPanel);
@@ -525,13 +522,12 @@ void func_8017D964(void) {
 
 
 void func_8017DAB4(void) {
-    extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern u8  guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
 
     u16 idx;
     s32 pad[2];
 
-    guess_g_MenuPacketPtr = *(s32 *)&guess_g_MenuPacketBases[(aD800B9A02) * 4];
+    guess_g_MenuPacketPtr = *(s32 *)&guess_g_MenuPacketBases[guess_g_DoubleBufferIndex * 4];
 
     if (D_80190248 != 0) {
         if (guess_GetTextWindowResult(D_8019024C) != 0) {
@@ -560,7 +556,7 @@ void func_8017DAB4(void) {
 
 void func_8017DBE0(void) {
 
-    u16 v0 = (aD800B9A02);
+    u16 v0 = guess_g_DoubleBufferIndex;
     u16 v1 = D_80115114;
 
     v0 ^= 0x1;
@@ -787,7 +783,6 @@ void func_8017DF18(void) {
 
              /* 0x14 stride */
 
-    extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern u8  guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 
     extern s32  func_80137D08(s32, void *, s16);
@@ -810,7 +805,7 @@ void func_8017DF18(void) {
 
     if (D_80115126 != 4) {
         ot = (s32 *)func_80137D08((s32)ot,
-                                  &guess_g_FrontOrderingTables[aD800B9A02], 2);
+                                  &guess_g_FrontOrderingTables[guess_g_DoubleBufferIndex], 2);
         if ((D_80115126 == 0) || (D_80115126 == 3)) {
             label = &D_8018BB6C;
         } else {
@@ -825,7 +820,7 @@ void func_8017DF18(void) {
             }
         }
         ot = (s32 *)func_8013AB54(func_800D27DC(2, ot, label, 1, 0),
-                                  (s32)(guess_g_FrontOrderingTables[aD800B9A02].unk4.v1.unk0 + 2),
+                                  (s32)(guess_g_FrontOrderingTables[guess_g_DoubleBufferIndex].unk4.v1.unk0 + 2),
                                   (s32)&D_8018C2B0, 0);
     }
 
@@ -856,7 +851,7 @@ void func_8017DF18(void) {
 
     func_8005A600((s32)ot, 0, 0, 0x15, 0);
 
-    pb = &aD800B9A02;
+    pb = &guess_g_DoubleBufferIndex;
     ot[0] = 0x2000000;
     ot[0] = (guess_g_FrontOrderingTables[*pb].unk4.v1.unk0[2] & 0xFFFFFF) | 0x2000000;
     guess_g_FrontOrderingTables[*pb].unk4.v1.unk0[2] =

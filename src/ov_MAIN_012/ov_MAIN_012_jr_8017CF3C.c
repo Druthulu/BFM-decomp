@@ -3,9 +3,6 @@
 #include "ov_MAIN_012.h"
 
 typedef void (*Handler)(Entry_tag *);
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 extern unsigned short guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
 void guess_RequestSound(s32 a0, s32 a1);
@@ -572,7 +569,6 @@ s32 *func_8017DD28(Unkstruct_8017DD28 *out) {
                /* 0x20 stride */
 
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTables"); // Names ledger: config/names.tsv guess_g_FrontOrderingTables
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 
     DVECTOR *q;
@@ -593,7 +589,7 @@ s32 *func_8017DD28(Unkstruct_8017DD28 *out) {
     out->unkC = 0x70;
     out->unkD = 0x10;
     out->unk4 = 0x64808080;
-    pb = &aD800B9A02;
+    pb = &guess_g_DoubleBufferIndex;
     out->unkE = 0x4056;
 
     d = n - 0x60;                                   /* [L2] */

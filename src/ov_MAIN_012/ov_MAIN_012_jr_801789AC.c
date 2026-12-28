@@ -3,9 +3,6 @@
 #include "ov_MAIN_012.h"
 
 typedef void (*Handler)(Entry_tag *);
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
@@ -500,13 +497,12 @@ void func_8017C120(void) {
 
 void func_8017C268(void)
 {
-    extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
     s32 r;
     u32 pad[2];
 
-    guess_g_MenuPacketPtr = guess_g_MenuPacketBases[aD800B9A02];
+    guess_g_MenuPacketPtr = guess_g_MenuPacketBases[guess_g_DoubleBufferIndex];
     if (D_801857EC == 0) {
         D_80185AEC = func_8002B0B4(D_80185AD4, D_80185AD8, D_80185ADC);
         if (D_80115126 == 0) {
@@ -552,9 +548,8 @@ void func_8017C268(void)
 
 void func_8017C364(void) {
 
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
-    u16 v0 = (aD800B9A02);
+    u16 v0 = guess_g_DoubleBufferIndex;
     u16 v1 = D_80115114;
 
     v0 ^= 0x1;

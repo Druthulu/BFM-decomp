@@ -6,8 +6,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern B16 D_800A5E98;
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u16 D_800B99DC;
 
 #include "common.h"
@@ -652,7 +650,6 @@ tail:
  *   D_8018F6E4 is overlay-local data: the ~2 family sibling needs its own symbol remapped.
  */
 
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern OtPair_800A651C D_800A651C[];
 
 
@@ -686,7 +683,7 @@ void func_80189340(s32 p)
     sv[2] = D_8018F6E4[2] + *q--;
     ret = RotTransPers(sv, &xy[2], &rgb, &flag);
     if (ret > 0 && flag >= 0) {
-        ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a + ret * 4;
+        ot = D_800A651C[guess_g_DoubleBufferIndex].a + ret * 4;
         prim = func_80010A08(0x3FC);
         if (prim != 0) {
             tp = GetTPage(0, 1, 0, 0);

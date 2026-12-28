@@ -7,8 +7,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8(void);
 
 void func_80181D78(s32 a0) {
@@ -484,7 +482,6 @@ void func_80182A30(void *arg0, s32 arg1) {
 
 #include "common.h"
 
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 void func_80182A78(s32 param_1, s32 param_2)
 {
@@ -557,7 +554,7 @@ void func_80182A78(s32 param_1, s32 param_2)
             RotTransPers(&quad[2], (prim + 0x18), &p, &flag);
             RotTransPers(&quad[3], (prim + 0x20), &p, &flag);
 
-            AddPrim(((s32)guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + (otz * 4), prim);
+            AddPrim(((s32)guess_g_OrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org) + (otz * 4), prim);
             func_8012E28C(otz, 1);
             fp++;
             ang = ang2;

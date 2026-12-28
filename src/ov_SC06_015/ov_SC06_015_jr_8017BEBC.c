@@ -13,8 +13,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
          /* 16-byte stride array element */
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80015954(SVECTOR *a0, s32 a1);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
 
@@ -234,7 +232,6 @@ int func_8017D7C8(int param_1)
  * tables, and finally adds the sprite-header primitive itself to the OT.
  */
 
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern OtPair_800A651C D_800A651C[];
 
 extern void RotTransSV(void *a0, void *a1, void *a2);
@@ -307,7 +304,7 @@ void func_8017D8AC(param_1)
 
     {
         register s32 t1 __asm__("$9") =  // !FAKE: pin $9 — NEEDED DIFFERS (P36 rung A t8_tus2) wall:loop-iv
-            D_800A651C[(u16)guess_g_DoubleBufferIndex].a;
+            D_800A651C[guess_g_DoubleBufferIndex].a;
         s6 = t1 + zcount;
     }
 

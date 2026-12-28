@@ -3,7 +3,7 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0)
 {
 
     extern u8 *D_800A5E60;
-    extern short guess_g_DoubleBufferIndex;   /* TU-visible spelling (engine_core.h + ov_SC01_000.c col-0); unsigned access forced at use — §8d sub-class (b) */ extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    /* TU-visible spelling (engine_core.h + ov_SC01_000.c col-0); unsigned access forced at use — §8d sub-class (b) */ // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     union { DVECTOR2 v[4]; u32 w[4]; } tmpxy;
     SVECTOR2 box[8];
@@ -37,7 +37,7 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0)
     part = ((Part *)arg0->unkC);
     mdl = arg0->unk8; nparts = mdl->unk8;
     vtx = mdl->unk10;
-    ot = (u32)&D_800A6610[aD800B9A02 << 14];
+    ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
 
     for (j = 0; j < nparts; j++, part++) {
         wx = part->xx;

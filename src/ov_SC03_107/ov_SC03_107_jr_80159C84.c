@@ -2,10 +2,7 @@
 #include "../shared/engine_prelude.h"
 #include "ov_SC03_107.h"
 
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 s32 func_8012EF70(s32 a0, Vec3s *a1);
 
 // @class: other

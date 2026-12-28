@@ -1225,7 +1225,7 @@ void func_8018AA44(void) {
  */
 
 void func_8018AB20(s32 arg0)
-{ extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex");
+{ 
    /* 32 bytes, align 4 */
 
     extern s32 D_800A5E60;
@@ -1296,7 +1296,7 @@ void func_8018AB20(s32 arg0)
     *(s16 *)(p + 0x1A) = by;
 
     /* addPrim(otp, p) == setaddr(p, getaddr(otp)), setaddr(otp, p) */
-    bidx = &aD800B9A02;
+    bidx = &guess_g_DoubleBufferIndex;
     pv = *(u32 *)p;
     pv = pv & 0xFF000000;
     *(u32 *)p = pv |

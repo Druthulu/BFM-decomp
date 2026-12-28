@@ -23,7 +23,6 @@ extern CdFileLoc_80128C98 cdFileLocTable[];
 extern int D_800AF560;
 extern u16 D_800AF7CE;
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 D_800B9A0A;
 extern u8 D_800B9A10;
 extern u8 D_800B9A11;

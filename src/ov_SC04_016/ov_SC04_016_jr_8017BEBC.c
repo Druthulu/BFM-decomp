@@ -16,8 +16,6 @@ extern s32 guess_TestGameFlag(s32 a0);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 
 
@@ -698,7 +696,7 @@ void func_8017E26C(void)
 
     func_800547D8(&engData_801A5888, &m);
     func_80052E38(&m);
-    ot = &D_800A6610[aD800B9A02 << 12];
+    ot = &D_800A6610[guess_g_DoubleBufferIndex << 12];
     p = D_800A5E60;
     for (i = 0; i < 256; i++) {
         if (D_801A6B40[i].active == 0)

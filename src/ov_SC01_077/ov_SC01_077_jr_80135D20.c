@@ -24,7 +24,6 @@ s32 func_8012A048(Unkstruct_80126948 *a0, s32 a1, u8 a2);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern s32 D_800A651C;
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 void func_801319E0(Unkstruct_801202A0 *arg0);
 void func_80131C78(Unkstruct_801202A0 *a0);
 s32 guess_CallActorEventHandler(Unkstruct_801202A0 *a0);

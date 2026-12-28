@@ -6,12 +6,9 @@ extern s32 guess_TestGameFlag(s32);
 /* canonical (sibling): u8[] — cast (s32*) at use */
 extern void *memcpy(void *, const void *, unsigned int);
 extern s32 D_800A651C;
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void *memcpy(void *, const void *, u32);
 extern void *func_8005C324(int dst, int src, int n) __asm__("memcpy"); /* Phase-24: 0x8005C324 is named memcpy for overlays (whale needs it); keep the non-builtin C name here (else built-in codegen), emit via asm-label */
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 extern s32 guess_TestGameFlag(s32 arg);
 

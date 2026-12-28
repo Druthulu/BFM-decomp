@@ -8,8 +8,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
    /* 0x20; .t @ +0x14 */
        /* 0x08 */
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 D_801C7748;
 extern s32 D_801270D8;
 
@@ -796,7 +794,6 @@ void func_801809C4(Obj_801809C4 *obj) {
      * declare D_800A651C scalar inside their own bodies, and the overlay
      * table trio is spelled as arrays only here (see note 2 above), so keeping
      * them local avoids a file-scope clash with any sibling function. */
-    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex");                  /* TU spelling, line 2470 */ // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     SVec_801809C4 v[6];       /* 0x10 */
     s32 sxy[6];               /* 0x40 */
@@ -872,7 +869,7 @@ void func_801809C4(Obj_801809C4 *obj) {
     *(s32 *)(p[1] + 0x18) = sxy[1];
     *(s32 *)(p[1] + 0x20) = sxy[4];
 
-    pb = &aD800B9A02;
+    pb = &guess_g_DoubleBufferIndex;
     AddPrim(((s32)guess_g_OrderingTables[*pb].unk4.v0.org) + otz * 4, p[0]);
     AddPrim(((s32)guess_g_OrderingTables[*pb].unk4.v0.org) + otz * 4, p[1]);
     func_8012E28C(otz, 1);

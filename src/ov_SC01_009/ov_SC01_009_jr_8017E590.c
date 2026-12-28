@@ -8,8 +8,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern int func_800D0F8C(int a0);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 /* func_8017E590  (ov_SC01_005 / ov_SC01_005_jr_8017C340, 147 ins)  -- MATCH
  *
@@ -291,7 +289,7 @@ s32 *func_8017E7DC(s32 *ot, void *a1p, s32 idx, void *a3p, s32 tag) {
     *(s16 *)((u8 *)ot + 0x12) = 8;
     *(s16 *)((u8 *)ot + 0x10) = 8;
 
-    pb = &aD800B9A02;
+    pb = &guess_g_DoubleBufferIndex;
     c0 = ot[0];
     ot[0] = (c0 & 0xFF000000) | (LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) & 0xFFFFFF);
     LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) =
@@ -315,7 +313,7 @@ s32 *func_8017E7DC(s32 *ot, void *a1p, s32 idx, void *a3p, s32 tag) {
             k = m;
             eight = 8;
             __asm__ volatile("" :: "r"(pb), "r"(pb), "r"(pb), "r"(pb), "r"(pb));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B tus9) wall:greg-priority
-            pb2 = &aD800B9A02;
+            pb2 = &guess_g_DoubleBufferIndex;
             m24 = 0xFFFFFF;
             mhi = 0xFF000000;
             q = (u8 *)ot + 0x14;

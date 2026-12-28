@@ -14,8 +14,6 @@ extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv gues
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
 
@@ -679,7 +677,6 @@ s32 func_801802F4(s32 a0) {
     return ((x * s2) >> 12) + 8;
 }
 
-extern s16  guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
 extern OtPair_800A651C D_800A651C[];
@@ -723,7 +720,7 @@ void func_80180494(void *a0)
     SetTransMatrix(&guess_g_CameraWsMatrix);
     ret = RotTransPers(pv, o.sxy, &o.pz, pflag);
     if ((ret > 0) && (o.flag >= 0)) {
-        ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a + ret * 4;
+        ot = D_800A651C[guess_g_DoubleBufferIndex].a + ret * 4;
         d = (func_801802F4((s32)a0) * (D_80126950 + 0x1F4)) / (ret * 4);
         x = o.sxy[0];
         y = o.sxy[1];

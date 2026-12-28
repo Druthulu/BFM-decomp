@@ -7,8 +7,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u8  *D_801C7E54;
 
 #include "common.h"
@@ -162,7 +160,6 @@ void func_80184988(s32 param_1) {
  */
 void func_80184AA4(s32 arg0)
 {
-    extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern struct { s32 a; s32 b[4]; } D_800A651C[];
 
     s32 obj;
@@ -256,7 +253,7 @@ void func_80184AA4(s32 arg0)
         otz = RotTransPers(cur, (prim + 8), &pz, &flag);
         if (otz > 0 && flag >= 0) {
             if (RotTransPers(nxt, (prim + 0xC), &pz, &flag) > 0 && flag >= 0) {
-                ot = D_800A651C[aD800B9A02].a + (otz << 2);
+                ot = D_800A651C[guess_g_DoubleBufferIndex].a + (otz << 2);
                 AddPrim(ot, prim);
                 prim += 0x10;
             }

@@ -559,7 +559,6 @@ void func_800CF990(void) {
 
 void func_800CFAD0(void)
 {
-    extern u16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     PrimTag *ot;
 

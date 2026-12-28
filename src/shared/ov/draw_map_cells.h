@@ -3,7 +3,6 @@
 void SHARED_FN(Unkstruct_8017FA5C *arg0)
 {
     extern u8 *D_800A5E60;
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     RECT rect;
     union { DVECTOR v[4]; u32 w[4]; } tmpxy;
@@ -36,7 +35,7 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0)
     SHARED_SLOT_B(&SHARED_SLOT, &rect, arg0->unk60);
 
     pkt.b = D_800A5E60;
-    ot = (u32)&D_800A6610[(u16)guess_g_DoubleBufferIndex << 14];
+    ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
 
     cx0 = (rect.x + 0x4000) / 512;
     cx1 = (rect.x + rect.w + 0x4000) / 512 + 2;

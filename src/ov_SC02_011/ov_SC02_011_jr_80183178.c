@@ -1411,7 +1411,6 @@ s32 func_8018567C(s32 a0, s32 a1) {
 void func_8018576C(u8 *vb)
 {
     extern u8 *D_800A5E60;
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     u8 *p;
     s32 t1;
@@ -1438,7 +1437,7 @@ void func_8018576C(u8 *vb)
     vv[9] = RS(0x8A) + ((Unkstruct_80135EB0 *)p)->unkA.u + 0x40;
     vv[13] = RS(0x8A) + ((Unkstruct_80135EB0 *)p)->unkA.u + 0x40;
     vz0 = RS(0x8C) - 0x50;
-    ot = (u32 *)&D_800A6610[((u16)guess_g_DoubleBufferIndex) << 14];
+    ot = (u32 *)&D_800A6610[guess_g_DoubleBufferIndex << 14];
     vv[14] = vz0;
     vv[10] = vz0;
     vv[6] = vz0;

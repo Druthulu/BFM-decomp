@@ -8,8 +8,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern int func_800D0F8C(int a0);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 void func_80189030(void) {
 
@@ -541,7 +539,6 @@ void func_801898E4(void)
 void func_8018A270(void) {
 
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
-    extern u16 xf02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern s16 xa __asm__("guess_g_MenuPanel"); // Names ledger: config/names.tsv guess_g_MenuPanel
     extern s16 guess_GetMenuPanelCursorIndex(s32 a0);
     extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
@@ -555,7 +552,7 @@ void func_8018A270(void) {
     s32 *p30;
     u16 *p12;
 
-    guess_g_MenuPacketPtr = ((s32 *)guess_g_MenuPacketBases)[xf02];
+    guess_g_MenuPacketPtr = ((s32 *)guess_g_MenuPacketBases)[guess_g_DoubleBufferIndex];
     ret = func_8018AEE8();
     func_8018B238();
     r2 = RET_AS(s32, guess_GetMenuPanelCursorIndex, (s32))(xa);

@@ -6,8 +6,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
  /* 0x1C */
  /* 0x1D0 */
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 /* func_801813BC — ov_SC03_105 boss/actor state machine, 331 ins.
  * switch on *(u16*)(a0+0x34), 11 arms (jtbl_801B81B4); arm 0 FALLS THROUGH to arm 10,

@@ -9,8 +9,6 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 #include "common.h"
 
@@ -172,7 +170,6 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
 
 extern u8  guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
 extern u8  guess_g_MenuPanelSizes[]; extern s8 aMenuPanelSizes_s[] __asm__("guess_g_MenuPanelSizes"); // Names ledger: config/names.tsv guess_g_MenuPanelSizes
-extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 s32 *func_8017EFA8(s32 *ot, void *a1p, s32 idx, void *a3p, s32 tag) {
    /* 0x14 stride */
@@ -207,7 +204,7 @@ s32 *func_8017EFA8(s32 *ot, void *a1p, s32 idx, void *a3p, s32 tag) {
     *(s16 *)((u8 *)ot + 0x12) = 8;
     *(s16 *)((u8 *)ot + 0x10) = 8;
 
-    pb = &aD800B9A02;
+    pb = &guess_g_DoubleBufferIndex;
     c0 = ot[0];
     ot[0] = (c0 & 0xFF000000) | (LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) & 0xFFFFFF);
     LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) =
@@ -231,7 +228,7 @@ s32 *func_8017EFA8(s32 *ot, void *a1p, s32 idx, void *a3p, s32 tag) {
             k = m;
             eight = 8;
             __asm__ volatile("" :: "r"(pb), "r"(pb), "r"(pb), "r"(pb), "r"(pb));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B tus10) wall:greg-priority
-            pb2 = &aD800B9A02;
+            pb2 = &guess_g_DoubleBufferIndex;
             m24 = 0xFFFFFF;
             mhi = 0xFF000000;
             q = (u8 *)ot + 0x14;
@@ -618,7 +615,6 @@ void func_8017FBCC(s32 arg0) {
     }
 }
 
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTables"); // Names ledger: config/names.tsv guess_g_FrontOrderingTables
 
 void func_8017FD50(s32 param_1) {
@@ -627,7 +623,7 @@ void func_8017FD50(s32 param_1) {
     u32 *r;
     u8 c1, c2;
 
-    pbh = &aD800B9A02;
+    pbh = &guess_g_DoubleBufferIndex;
     p = func_80010A08(0x34);
 
     ((PTag_8017FD50 *)p)->b.len = 1;

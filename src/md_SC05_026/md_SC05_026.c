@@ -140,7 +140,6 @@ void func_801EDE38(void) {
 
 void func_801EDF80(void)
 {
-    extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 
     u16 idx;
@@ -151,7 +150,7 @@ void func_801EDF80(void)
 
     (void)&frame_pad;
 
-    idx = aD800B9A02;
+    idx = guess_g_DoubleBufferIndex;
     guess_g_MenuPacketPtr = guess_g_MenuPacketBases[idx];
     if (D_801F8010 == 0) {
         D_801F8310 = func_8002B0B4(D_801F82F8, D_801F82FC, D_801F8300);
@@ -199,8 +198,7 @@ void func_801EDF80(void)
 
 void func_801EE07C(void) {
 
-    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-    u16 v0 = (aD800B9A02);
+    u16 v0 = guess_g_DoubleBufferIndex;
     u16 v1 = D_80115114;
 
     v0 ^= 0x1;
@@ -482,7 +480,6 @@ void func_801EE730(void) { extern u16 aB9A02[] __asm__("guess_g_DoubleBufferInde
    /* 0x14 stride */
 
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
-    extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTablesOrg-4"); /* base by the Org symbol: this binary references no 0x800AE7B8 (splat undefined_syms) */ // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
 
     u8 *ot; DR_MODE *dm; /* ot: packet cursor; dm: the draw mode packet at its end */
@@ -1071,7 +1068,6 @@ s32 *func_801EFA40(Unkstruct_8017DD28 *out) {
                /* 0x20 stride */
 
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTablesOrg-4"); /* base by the Org symbol: this binary references no 0x800AE7B8 (splat undefined_syms) */ // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
-    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     DVECTOR *q;
     volatile u16 *pb;
@@ -1089,7 +1085,7 @@ s32 *func_801EFA40(Unkstruct_8017DD28 *out) {
     out->unkC = 0x70;
     out->unkD = 0x10;
     out->unk4 = 0x64808080;
-    pb = &aD800B9A02;
+    pb = &guess_g_DoubleBufferIndex;
     out->unkE = 0x4056;
 
     d = n - 0x60;                                   /* [L2] */

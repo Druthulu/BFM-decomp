@@ -19,6 +19,7 @@ Sp_80175DA8 *func_80140D68(out, src, idx, dx, ofs)
 
     u32 mhi;
     s16 *q;
+    u16 *idxp;
     s32  a; u32 *tag = &out->tag;
 
     *tag = 0x04000000;
@@ -37,8 +38,9 @@ Sp_80175DA8 *func_80140D68(out, src, idx, dx, ofs)
     out->wh.s.h = 0x10;
     out->wh.s.w = 0x10;
 
-    setaddr(out, ((PTag_80140D68 *)&aFrontOrderingTables[LOHU(guess_g_DoubleBufferIndex)].unk4.v0.org[2])->w);
-    ((PTag_80140D68 *)&aFrontOrderingTables[*(volatile u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org[2])->b.addr = (u32)out;
+    idxp = &guess_g_DoubleBufferIndex;
+    setaddr(out, ((PTag_80140D68 *)&aFrontOrderingTables[*idxp].unk4.v0.org[2])->w);
+    ((PTag_80140D68 *)&aFrontOrderingTables[*(volatile u16 *)idxp].unk4.v0.org[2])->b.addr = (u32)out;
 
     return out + 1;
 }

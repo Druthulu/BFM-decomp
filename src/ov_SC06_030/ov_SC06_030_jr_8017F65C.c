@@ -6,8 +6,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern void func_80015954(SVECTOR *a0, s32 a1);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
 extern void func_800599B8(s32 a0, s32 a1);
 
@@ -403,7 +401,6 @@ void func_801801E8(s32 a0) {
 
 void func_80180228(s32 a0)
 {
-    extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     /* §183 TYPE-shadowed-block-scope: adopt the twin's spelling for D_800A651C.
      * The typedef is declared BLOCK-SCOPE here so it shadows (never redefines)
      * the file-scope copy in src/shared/engine_types.h, which is byte-identical. */
@@ -468,7 +465,7 @@ void func_80180228(s32 a0)
 
     if (otz > 0 && flag1 >= 0 &&
         !((u32)&D_800AE610 <
-          (u32)(((s32)guess_g_OrderingTables[aD800B9A02].unk4.v0.org)
+          (u32)(((s32)guess_g_OrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org)
                 + otz * 4)) &&
         (flag1 & 0xFFFFEFFF) == 0) {
         pkt.unk0.v0.v[0].vz = (s16)otz;
@@ -921,7 +918,6 @@ void func_80181164(a0)
 {
     extern void RotTransSV(void *a0, void *a1, void *a2);
     extern OtPair_800A651C D_800A651C[];
-    extern s16  guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     s32 tags[4];      /* sp+0x18 */
     s16 sv[4];        /* sp+0x28 */
@@ -964,7 +960,7 @@ void func_80181164(a0)
         d = ((D_80126950 + 0x1F4) * 48) / ret;
         x = o.sxy[0];
         y = o.sxy[1];
-        ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a + ret;
+        ot = D_800A651C[guess_g_DoubleBufferIndex].a + ret;
         e = (d * 179) >> 8;
 
         xs[2] = x;

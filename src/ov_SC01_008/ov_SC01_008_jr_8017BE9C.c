@@ -16,8 +16,6 @@ extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv gues
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 
 
@@ -477,7 +475,6 @@ void func_8017DA9C(void) {
 
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     extern s32 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
-    extern u16 xf02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern s16 xf168c(s32 a0) __asm__("guess_GetMenuPanelCursorIndex");
     extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 
@@ -490,7 +487,7 @@ void func_8017DA9C(void) {
     s32 *p30;
     u16 *p12;
 
-    guess_g_MenuPacketPtr = ((s32 *)guess_g_MenuPacketBases)[xf02];
+    guess_g_MenuPacketPtr = ((s32 *)guess_g_MenuPacketBases)[guess_g_DoubleBufferIndex];
     ret = func_8017DD70();
     func_8017E050();
     r2 = RET_AS(s32, xf168c, (s32))((s16)guess_g_MenuPanel);
@@ -525,14 +522,13 @@ void func_8017DA9C(void) {
 
 
 void func_8017DBEC(void) {
-    extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern u8  guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 
     u16 idx;
     s32 pad[2];
 
-    guess_g_MenuPacketPtr = *(s32 *)&guess_g_MenuPacketBases[(aD800B9A02) * 4];
+    guess_g_MenuPacketPtr = *(s32 *)&guess_g_MenuPacketBases[guess_g_DoubleBufferIndex * 4];
 
     if (D_801A3458 != 0) {
         if (guess_GetTextWindowResult(D_801A345C) != 0) {
@@ -561,7 +557,7 @@ void func_8017DBEC(void) {
 
 void func_8017DD18(void) {
 
-    u16 v0 = (aD800B9A02);
+    u16 v0 = guess_g_DoubleBufferIndex;
     u16 v1 = D_80115114;
 
     v0 ^= 0x1;
@@ -805,7 +801,7 @@ void func_8017E050(void) {
 
     if (D_80115126 != 4) {
         ot = (s32 *)func_80137D08((s32)ot,
-                                  &guess_g_FrontOrderingTables[aD800B9A02], 2);
+                                  &guess_g_FrontOrderingTables[guess_g_DoubleBufferIndex], 2);
         if ((D_80115126 == 0) || (D_80115126 == 3)) {
             label = &D_8019E8CC;
         } else {
@@ -820,7 +816,7 @@ void func_8017E050(void) {
             }
         }
         ot = (s32 *)func_8013AB54(func_800D27DC(2, ot, label, 1, 0),
-                                  (s32)(guess_g_FrontOrderingTables[aD800B9A02].unk4.v1.unk0 + 2),
+                                  (s32)(guess_g_FrontOrderingTables[guess_g_DoubleBufferIndex].unk4.v1.unk0 + 2),
                                   (s32)&D_8019F010, 0);
     }
 
@@ -851,7 +847,7 @@ void func_8017E050(void) {
 
     func_8005A600((s32)ot, 0, 0, 0x15, 0);
 
-    pb = &aD800B9A02;
+    pb = &guess_g_DoubleBufferIndex;
     ot[0] = 0x2000000;
     ot[0] = (guess_g_FrontOrderingTables[*pb].unk4.v1.unk0[2] & 0xFFFFFF) | 0x2000000;
     guess_g_FrontOrderingTables[*pb].unk4.v1.unk0[2] =

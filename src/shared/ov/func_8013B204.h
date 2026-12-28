@@ -1,6 +1,5 @@
 /* func_8013B204 — shared body (overlay slot 0x80128158, h_exact 13888a34). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern OtPair_800A651C aD800A651C[] __asm__("D_800A651C");
 void func_8013B204(struct S8013A0A4 *a0, Cursor_8013A9B4 *a1)
 {
@@ -13,7 +12,7 @@ void func_8013B204(struct S8013A0A4 *a0, Cursor_8013A9B4 *a1)
     if (a2->unk0 != 2) {
         return;
     }
-    idx = (u16)guess_g_DoubleBufferIndex;
+    idx = guess_g_DoubleBufferIndex;
     func_8013B274(
         aD800A651C[idx].a + ((u16)(a0->unk1A) << 2),
         a0->unk1C,

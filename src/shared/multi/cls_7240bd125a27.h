@@ -2,7 +2,6 @@
  * exemplar src/md_SC07_004/md_SC07_004.c:5926 · rank 1/4 by (casts of every form + !FAKE markers + pins, lowest address): casts 0, markers 0 */
 void SHARED_FN(s32 arg0, s32 arg1, s32 arg2)
 {
-    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     s32 sp10;
     s32 sp14;
@@ -23,7 +22,7 @@ void SHARED_FN(s32 arg0, s32 arg1, s32 arg2)
     if ((temp_v0_2 > 0) && (sp14 >= 0) &&
         (RotTransPers(arg1, (u8 *)temp_v0 + 0xC, &sp10, &sp14) > 0) && (sp14 >= 0)) {
         /* addPrim(otp, p) == setaddr(p, getaddr(otp)), setaddr(otp, p) */
-        bidx = &aD800B9A02;
+        bidx = &guess_g_DoubleBufferIndex;
         depth4 = temp_v0_2 * 4;
         tag = temp_v0->unk0.v1.unk0;
         tag &= 0xFF000000;

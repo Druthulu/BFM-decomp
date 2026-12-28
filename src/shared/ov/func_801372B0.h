@@ -3,7 +3,6 @@
 extern void ApplyMatrixSV(void *, void *, void *);
 extern void aGsSortLine(GsLINE *p, void *ot, s32 z) __asm__("GsSortLine");
 extern void aF80137030(s32 x, s32 y) __asm__("func_80137030");
-extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 void func_801372B0(void) {
     Svec_801372B0 in;
     Svec_801372B0 out;
@@ -32,7 +31,7 @@ void func_801372B0(void) {
             prim.y0 = -0x5A;                                 /* late -> li $s3,0xFF lands @31    */
             { s16 x1v = vx + 0x78;  prim.x1 = x1v; }
             { s16 y1v = vy - 0x5A;  prim.y1 = y1v; }
-            aGsSortLine(&prim, &guess_g_OrderingTables[(u32)aD800B9A02], 0);
+            aGsSortLine(&prim, &guess_g_OrderingTables[(u32)guess_g_DoubleBufferIndex], 0);
         }
         /* --- corner 1: +X +6, red cross --- */
         in.vx = in.vx + 6;
@@ -45,7 +44,7 @@ void func_801372B0(void) {
         ax = ay + 0x7B;                                      /* $s0 = out.vx + 0x7B */
         bx = bx - 0x57;                                      /* $s2 = out.vy - 0x57 (in place) */
         {
-        GsOT *op = &guess_g_OrderingTables[(u32)aD800B9A02];
+        GsOT *op = &guess_g_OrderingTables[(u32)guess_g_DoubleBufferIndex];
         __asm__("" : "=r"(op) : "0"(op));  // !FAKE: launder — NEEDED DIFFERS (P36 rung B headers1) wall:sched1-order
         ay = ay + 0x75;                                      /* $s1 = out.vx + 0x75 (in place) */
         prim.x0 = ay; prim.y0 = by; prim.x1 = ax; prim.y1 = bx;
@@ -56,7 +55,7 @@ void func_801372B0(void) {
         prim.attribute = 0;                                       /* chain/ay revert to source order  */
         prim.r = white; prim.g = 0; prim.b = 0;
         prim.x0 = ax; prim.y0 = by; prim.x1 = ay; prim.y1 = bx;
-        aGsSortLine(&prim, &guess_g_OrderingTables[(u32)aD800B9A02], 0);
+        aGsSortLine(&prim, &guess_g_OrderingTables[(u32)guess_g_DoubleBufferIndex], 0);
         /* --- corner 2: +Y axis, white line + sibling 030 --- */
         in.vx = 0;
         in.vy = 0x10;
@@ -70,7 +69,7 @@ void func_801372B0(void) {
             prim.y0 = -0x5A;
             { s16 x1v = vx + 0x78;  prim.x1 = x1v; }
             { s16 y1v = vy - 0x5A;  prim.y1 = y1v; }
-            aGsSortLine(&prim, &guess_g_OrderingTables[(u32)aD800B9A02], 0);
+            aGsSortLine(&prim, &guess_g_OrderingTables[(u32)guess_g_DoubleBufferIndex], 0);
         }
         in.vy = in.vy + 6;
         ApplyMatrixSV(mat, &in, &out);
@@ -88,7 +87,7 @@ void func_801372B0(void) {
             prim.y0 = -0x5A;
             { s16 x1v = vx + 0x78;  prim.x1 = x1v; }
             { s16 y1v = vy - 0x5A;  prim.y1 = y1v; }
-            aGsSortLine(&prim, &guess_g_OrderingTables[(u32)aD800B9A02], 0);
+            aGsSortLine(&prim, &guess_g_OrderingTables[(u32)guess_g_DoubleBufferIndex], 0);
         }
         in.vz = in.vz + 6;
         ApplyMatrixSV(mat, &in, &out);

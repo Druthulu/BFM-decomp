@@ -3,12 +3,9 @@
 #include "ov_MAIN_012.h"
 
 extern s32 guess_TestGameFlag(s32);
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void ApplyMatrixSV(void *, void *, void *);
-extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 void guess_RequestSound(s32 a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 arg);
 extern void ApplyMatrixSV(void *, void *, void *);

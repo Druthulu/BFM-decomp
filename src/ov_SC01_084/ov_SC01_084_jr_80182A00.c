@@ -958,7 +958,6 @@ void func_80183D38(void *a0) {
                  /* 0x28 */
 
 extern u16 D_801270C0;
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 
 void func_80183DA4(SVec_80183DA4 *arg0) {
@@ -1013,7 +1012,7 @@ void func_80183DA4(SVec_80183DA4 *arg0) {
         if (flag < 0) {
             return;
         }
-        ot = ((s32)guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4;
+        ot = ((s32)guess_g_OrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4;
         w = (d << 3) / (otz * 4);
         if ((s16)((DVECTOR *)&sxy0)->vy < 120) {
             if ((s16)((DVECTOR *)&sxy1)->vy < -119) {
@@ -1149,7 +1148,7 @@ void func_80184138(SVec_80184138 *arg0) {
         if (flag < 0) {
             return;
         }
-        ot = ((s32)guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4;
+        ot = ((s32)guess_g_OrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4;
         w = (d << 3) / (otz * 4);
         if ((s16)(u16)((DVec_80184138 *)&sxy0)->vy < 120) {
             if ((s16)(u16)((DVec_80184138 *)&sxy1)->vy < -119) {

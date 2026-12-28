@@ -9,8 +9,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
  /* 0x20 */
            /* 0x38 */
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void ApplyMatrixSV(void *m, void *vin, void *vout);
 
 void func_80186A34(s32 arg0)

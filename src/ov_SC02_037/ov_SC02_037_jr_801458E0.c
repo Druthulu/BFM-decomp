@@ -6,7 +6,6 @@ extern s32 guess_TestGameFlag(s32);
 extern void *memcpy(void *, const void *, unsigned int);
 extern u8 D_80126B5C;
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_8012E5CC(s32 param_1, u16 param_2, u16 param_3);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void *memcpy(void *, const void *, u32);
@@ -14,8 +13,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 extern void *func_8005C324(int dst, int src, int n) __asm__("memcpy"); /* Phase-24: 0x8005C324 is named memcpy for overlays (whale needs it); keep the non-builtin C name here (else built-in codegen), emit via asm-label */
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 extern u16 D_80126CC4;
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 guess_TestGameFlag(s32 arg);
 s32 func_801439C0(Unkstruct_801202A0 *a0);
 void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);

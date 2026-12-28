@@ -35,7 +35,7 @@ void SHARED_FN(void *a0)
         s32 idx;
         u8 *ot;
 
-        ot = &D_800A6610[(aD800B9A02) << 14];
+        ot = &D_800A6610[guess_g_DoubleBufferIndex << 14];
         idx = otz + 1;
         if (idx >= 0x1000) idx = 0xFFF;
         otp = (u32 *)((idx << 2) + (u32)ot);

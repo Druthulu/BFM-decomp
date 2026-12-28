@@ -3,10 +3,7 @@
 #include "ov_SC02_037.h"
 
 extern s32 guess_TestGameFlag(s32);
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 guess_TestGameFlag(s32 arg);
 s32 func_801439C0(Unkstruct_801202A0 *a0);
 void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);

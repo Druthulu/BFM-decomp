@@ -48,8 +48,6 @@ s32 func_80171990(Unkstruct_80126B58 *a0);
 void func_80170B90(Unkstruct_80126B58 *a0);
 void func_801719A4(Unkstruct_80126B58 *a0, int a1);
 void func_80174684(void *);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8(void);
 void func_8012A418(void);                           /* extern (Phase-18 reconciled) */
 M2C_UNK func_8017D900();                            /* extern */
@@ -1170,7 +1168,6 @@ void func_80185AD4(int param_1)
  * The vertex struct is BLOCK-scope on purpose. */
 extern void func_8012B0B4(unsigned int *param_1, int param_2, int param_3);
 extern OtPair_800A651C D_800A651C[];
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 void func_80185BA4(void* p)
 {
@@ -1220,7 +1217,7 @@ void func_80185BA4(void* p)
         RotTransPers(&v[1], (prim + 4), &sp40, &sp44);
         RotTransPers(&v[2], (prim + 6), &sp40, &sp44);
         RotTransPers(&v[3], (prim + 8), &sp40, &sp44);
-        AddPrim(D_800A651C[(u16)guess_g_DoubleBufferIndex].a + r * 4, prim);
+        AddPrim(D_800A651C[guess_g_DoubleBufferIndex].a + r * 4, prim);
         func_8012E28C(r, 1);
         i++;
         ang = ang + 0x2AA;

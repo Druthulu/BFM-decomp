@@ -4,8 +4,6 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 void func_8017E1D0(s32 param_1) {
     s32 s0;
@@ -1556,7 +1554,6 @@ void func_80181218(s32 arg0) {
  * ------------------------------------------------------------------ */
 
 
-extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 /* OT-block table @ D_800A651C, 0x14 stride; word 0 of each row is the OT base.
    Declared through an __asm__ alias in the RAWEST form (s32 [] + a *5 index) so it can
    never collide with the TU's eventual spelling — the fleet is split 1198 x scalar
@@ -1588,7 +1585,7 @@ void func_801813E8(s32 param_1) {
     otz = RotTransPers(L.v10, L.sxy, &L.p, &L.flag);
     if (otz > 0) {
         if (L.flag >= 0) {
-            ot = D_800A651C[(aD800B9A02) * 5] + otz * 4;
+            ot = D_800A651C[guess_g_DoubleBufferIndex * 5] + otz * 4;
             prim = func_80010A08(0x30);
             if (prim != 0) {
                 func_8005A600((s32)prim, 1, 0, (u16)GetTPage(0, 1, 0, 0), 0);

@@ -2,7 +2,6 @@
 #include "../shared/engine_prelude.h"
 #include "ov_MAIN_012.h"
 
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 #include "../shared/ov/func_80135A4C.h"
 

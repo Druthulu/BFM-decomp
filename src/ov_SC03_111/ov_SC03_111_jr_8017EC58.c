@@ -22,8 +22,6 @@ extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv gues
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8(void);
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
@@ -93,7 +91,7 @@ void func_8017FB38(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
         pkt = D_800A5E60;
 
         nparts = *(s32 *)(arg1 + 8);
-        ot = (u32)&D_800A6610[(aD800B9A02) << 14];
+        ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
         rot = arg2;
         zoff = arg3;
         vtx = *(u8 **)(arg1 + 0x10);

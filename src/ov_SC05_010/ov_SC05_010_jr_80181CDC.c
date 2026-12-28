@@ -7,8 +7,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 #include "common.h"
 
@@ -680,7 +678,6 @@ void func_80183274(s32 a0) {
 
 
 extern s32 D_800A651C[]; extern OtPair_800A651C aOtPair_800A651C[] __asm__("D_800A651C");
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 void func_8018340C(void *a0)
 {
@@ -726,7 +723,7 @@ void func_8018340C(void *a0)
 
     ret = RotTransPers(in, o.sxy, &o.p, &o.flag);
     if ((ret > 0) && (o.flag >= 0)) {
-        ot = aOtPair_800A651C[(u16)guess_g_DoubleBufferIndex].a + ret * 4;
+        ot = aOtPair_800A651C[guess_g_DoubleBufferIndex].a + ret * 4;
         m = D_80192CC0;
         t = rsin(((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.i.hi) * 3;
         if (t < 0) {
@@ -967,7 +964,6 @@ void func_80183C84(void *a0) {
 void func_80183D5C(s32 arg0)
 {
     extern s32 D_800A651C[];
-    extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     u8 *db;
     s32 obj;
@@ -1009,7 +1005,7 @@ void func_80183D5C(s32 arg0)
     }
     ret -= 0x10;
 
-    ot = D_800A651C[aD800B9A02 * 5] + (ret << 2);
+    ot = D_800A651C[guess_g_DoubleBufferIndex * 5] + (ret << 2);
 
     q = func_80010A08(0x30);
     if (q == 0) {

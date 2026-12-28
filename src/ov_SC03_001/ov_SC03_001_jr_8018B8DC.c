@@ -8,8 +8,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
   /* 0x02 stride */
                                               /* 0x20 stride */
 extern int func_800D0F8C(int a0);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8(void);
 extern void func_80178BF8(void);
 extern void func_80178BF8(void);   /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2541) */
@@ -183,7 +181,6 @@ s32 *func_8018BCD4(out, src, idx, w, col)
     void *w;
     s32 col;
 {
-    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex");                /* TU-visible spelling (file scope, line 2448) */ // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
     extern u8  guess_g_MenuPanelSizes[]; extern s8 aMenuPanelSizes_s[] __asm__("guess_g_MenuPanelSizes"); // Names ledger: config/names.tsv guess_g_MenuPanelSizes
@@ -221,7 +218,7 @@ s32 *func_8018BCD4(out, src, idx, w, col)
     }
 
     q = (u16 *)(t * 2 + (s32)src);
-    pbh = &aD800B9A02;
+    pbh = &guess_g_DoubleBufferIndex;
     *(s16 *)((u8 *)out + 0x8) = q[0] - 8;
     *(s16 *)((u8 *)out + 0xA) = q[1];
     *(s16 *)((u8 *)out + 0x12) = 8;
@@ -257,7 +254,7 @@ s32 *func_8018BCD4(out, src, idx, w, col)
             j = 0;
             k = m;
             eight = 8;
-            pb = &aD800B9A02;
+            pb = &guess_g_DoubleBufferIndex;
             m24 = 0xFFFFFF;
             mhi = 0xFF000000;
             /* NOTE: the loop deliberately has NO source pointer of its own. gcc's combine_givs
@@ -712,7 +709,6 @@ s16 func_8018C914(s32 a0) {
  */
 
 /* ---- TU-visible spellings (file scope of ov_SC03_001_jr_8018A3A8.c) ---- */
-extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 extern u16 D_801EF1EC;
 extern s16 D_801EF1F0;
@@ -734,7 +730,7 @@ void func_8018C960(void) {
     u8 c1, c2;
 
     pp  = (u32 **)&guess_g_MenuPacketPtr;
-    pbh = &aD800B9A02;
+    pbh = &guess_g_DoubleBufferIndex;
 
     p = *pp;
     ((PTag_8018C960 *)p)->b.len = 1;

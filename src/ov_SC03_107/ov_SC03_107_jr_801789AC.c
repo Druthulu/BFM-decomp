@@ -7,11 +7,8 @@ extern s32 guess_TestGameFlag(s32);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern Unkstruct_80126948 guess_g_MainCamera[];          /* canonical (sibling): u8[] — cast (s32*) at use */ // Names ledger: config/names.tsv guess_g_MainCamera
 extern u8 D_80126B5C;
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void ApplyMatrixSV(void *, void *, void *);
-extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 guess_TestGameFlag(s32 arg);
 extern void ApplyMatrixSV(void *, void *, void *);
 s32 func_8012EF70(s32 a0, Vec3s *a1);
@@ -388,7 +385,6 @@ extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv
  * every arg to (void*), which converts silently to that prototype. Re-declaring it here as
  * (void*, void*, void*) is a DIFFERENT (incompatible) prototype and triggers cc1's
  * "conflicting types for `ApplyMatrixSV'" at splice time — recovery fix S64/func_8017BEBC. */
-extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 
 
@@ -474,7 +470,7 @@ void func_8017BEBC(s32 arg0)
     part = *(XPart **)(arg0 + 0xC);
     nparts = ((Unkstruct_8017BEBC_17 *)arg0)->unk8->unk8;
     vtx = ((Unkstruct_8017BEBC_17 *)arg0)->unk8->unk10;
-    ot = (u32)&D_800A6610[aD800B9A02 << 14];
+    ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
 
     for (j = 0; j < nparts; j++, part++) {
         wx = part->xx;

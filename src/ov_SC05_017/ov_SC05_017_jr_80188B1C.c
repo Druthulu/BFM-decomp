@@ -8,8 +8,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern int func_800D0F8C(int a0);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8(void);
 extern void func_80178BF8(void);
 extern void func_80178BF8(void);   /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2541) */
@@ -164,7 +162,6 @@ s32 *func_80188F14(s32 *ot, void *a1p, s32 idx, void *a3p, s32 tag) {
 
     extern u8  guess_g_MenuPanelSizes[]; extern s8 aMenuPanelSizes_s[] __asm__("guess_g_MenuPanelSizes"); // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
-    extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
    /* 0x14 stride */
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTables"); // Names ledger: config/names.tsv guess_g_FrontOrderingTables
 
@@ -197,7 +194,7 @@ s32 *func_80188F14(s32 *ot, void *a1p, s32 idx, void *a3p, s32 tag) {
     *(s16 *)((u8 *)ot + 0x12) = 8;
     *(s16 *)((u8 *)ot + 0x10) = 8;
 
-    pb = &aD800B9A02;
+    pb = &guess_g_DoubleBufferIndex;
     c0 = ot[0];
     ot[0] = (c0 & 0xFF000000) | (LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) & 0xFFFFFF);
     LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) =
@@ -220,7 +217,7 @@ s32 *func_80188F14(s32 *ot, void *a1p, s32 idx, void *a3p, s32 tag) {
             k = m;
             eight = 8;
             __asm__ volatile("" :: "r"(pb), "r"(pb), "r"(pb), "r"(pb), "r"(pb));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-priority
-            pb2 = &aD800B9A02;
+            pb2 = &guess_g_DoubleBufferIndex;
             m24 = 0xFFFFFF;
             mhi = 0xFF000000;
             q = (u8 *)ot + 0x14;
@@ -723,7 +720,7 @@ void func_80189BA0(void) {
     u8 c1, c2;
 
     pp  = (u32 **)&guess_g_MenuPacketPtr;
-    pbh = &aD800B9A02;
+    pbh = &guess_g_DoubleBufferIndex;
 
     p = *pp;
     ((PTag_8018C960_80189BA0 *)p)->b.len = 1;
@@ -983,7 +980,7 @@ void func_80189FE0(u16 *a0, s32 a1)
         LOW(((POLY_G4 *)pk)->x1) = sxy[idx[1]];
         LOW(((POLY_G4 *)pk)->x2) = sxy[idx[2]];
         CAST_ALIAS(s32, pk, 0x20) = sxy[idx[3]];
-        AddPrim(D_800A651C[(u16)guess_g_DoubleBufferIndex][0] + (otz * 4), pk);
+        AddPrim(D_800A651C[guess_g_DoubleBufferIndex][0] + (otz * 4), pk);
         pk += 0x24;
     }
 
@@ -994,7 +991,7 @@ void func_80189FE0(u16 *a0, s32 a1)
     LOW(((POLY_G4 *)pk)->r1) = sxy[1];
     LOW(((POLY_G4 *)pk)->x1) = sxy[2];
     CAST_ALIAS(s32, pk, 0x14) = sxy[3];
-    AddPrim(D_800A651C[(u16)guess_g_DoubleBufferIndex][0] + (otz * 4), pk);
+    AddPrim(D_800A651C[guess_g_DoubleBufferIndex][0] + (otz * 4), pk);
     func_8012E28C(otz, 1);
 }
 

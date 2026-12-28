@@ -160,7 +160,6 @@ void func_800CF3A4(void) {
     D_800B99E8 = (u16) D_800EC680;
 }
 
-extern u16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u32 D_800AA60C[][0x1000];
 #define setaddr_(p, a) (((PTag_800CF3E8 *)(p))->b.addr = (u32)(a))
 #define getaddr_(p) ((u32)(((PTag_800CF3E8 *)(p))->b.addr))

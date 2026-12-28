@@ -1,6 +1,5 @@
 /* func_80140958: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 Sp_80175DA8 *func_80140958(Sp_80175DA8 *packet, s16 first, s16 end) {
-    extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern u8 guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     extern s16 D_8011514E;
     Prim4 *pos;
@@ -55,7 +54,7 @@ Sp_80175DA8 *func_80140958(Sp_80175DA8 *packet, s16 first, s16 end) {
                     j = 0;
                     k = m;
                     offset = m * 4;
-                    buffer = (u16 *)&guess_g_DoubleBufferIndex;
+                    buffer = &guess_g_DoubleBufferIndex;
                     m24 = 0xFFFFFF;
                     mhi = 0xFF000000;
                     for (; j < 2; j++) {

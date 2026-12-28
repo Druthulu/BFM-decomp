@@ -11,8 +11,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 
 
@@ -476,7 +474,6 @@ void func_8017D490(void)
 void func_8017DD04(s32 arg0, s32 arg1)
 {
     extern u8 *D_800A5E60;
-    extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     u8 *pkt;
     register u8 *ob __asm__("$10");  // !FAKE: pin $10 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-priority
     u32 mlo;
@@ -514,9 +511,9 @@ void func_8017DD04(s32 arg0, s32 arg1)
     *(s16 *)(pkt + 0x20) = D_80182710;
     *(s16 *)(pkt + 0x22) = D_80182712;
     mlo = 0xFFFFFF;
-    *(u32 *)pkt = (*(u32 *)pkt & 0xFF000000) | (*(u32 *)((s32)D_800AA60C + (((u16)guess_g_DoubleBufferIndex) << 14)) & mlo);
+    *(u32 *)pkt = (*(u32 *)pkt & 0xFF000000) | (*(u32 *)((s32)D_800AA60C + (guess_g_DoubleBufferIndex << 14)) & mlo);
     ob = D_800AA60C;
-    ((P_TAG_SC01_000_8017DD04 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)))->b.addr = (u32)pkt;
+    ((P_TAG_SC01_000_8017DD04 *)((s32)ob + (guess_g_DoubleBufferIndex << 14)))->b.addr = (u32)pkt;
     pkt += 0x28;
 
     *(u8 *)(pkt + 3) = 9;
@@ -542,8 +539,8 @@ void func_8017DD04(s32 arg0, s32 arg1)
     *(s16 *)(pkt + 0x1A) = D_80182712;
     *(s16 *)(pkt + 0x20) = D_80182718;
     *(s16 *)(pkt + 0x22) = D_8018271A;
-    *(u32 *)pkt = (*(u32 *)pkt & 0xFF000000) | (*(u32 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)) & mlo);
-    ((P_TAG_SC01_000_8017DD04 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)))->b.addr = (u32)pkt;
+    *(u32 *)pkt = (*(u32 *)pkt & 0xFF000000) | (*(u32 *)((s32)ob + (guess_g_DoubleBufferIndex << 14)) & mlo);
+    ((P_TAG_SC01_000_8017DD04 *)((s32)ob + (guess_g_DoubleBufferIndex << 14)))->b.addr = (u32)pkt;
     pkt += 0x28;
 
     *(u8 *)(pkt + 3) = 9;
@@ -570,8 +567,8 @@ void func_8017DD04(s32 arg0, s32 arg1)
     *(s16 *)(pkt + 0x1A) = D_80182722;
     *(s16 *)(pkt + 0x20) = D_80182728;
     *(s16 *)(pkt + 0x22) = D_8018272A;
-    *(u32 *)pkt = (*(u32 *)pkt & 0xFF000000) | (*(u32 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)) & mlo);
-    ((P_TAG_SC01_000_8017DD04 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)))->b.addr = (u32)pkt;
+    *(u32 *)pkt = (*(u32 *)pkt & 0xFF000000) | (*(u32 *)((s32)ob + (guess_g_DoubleBufferIndex << 14)) & mlo);
+    ((P_TAG_SC01_000_8017DD04 *)((s32)ob + (guess_g_DoubleBufferIndex << 14)))->b.addr = (u32)pkt;
     pkt += 0x28;
     __asm__("" :: "r"(mlo), "r"(mlo), "r"(mlo), "r"(mlo), "r"(mlo), "r"(mlo));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-priority
 
@@ -598,8 +595,8 @@ void func_8017DD04(s32 arg0, s32 arg1)
     *(s16 *)(pkt + 0x1A) = D_8018272A;
     *(s16 *)(pkt + 0x20) = D_80182730;
     *(s16 *)(pkt + 0x22) = D_80182732;
-    *(u32 *)pkt = (*(u32 *)pkt & 0xFF000000) | (*(u32 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)) & mlo);
-    ((P_TAG_SC01_000_8017DD04 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)))->b.addr = (u32)pkt;
+    *(u32 *)pkt = (*(u32 *)pkt & 0xFF000000) | (*(u32 *)((s32)ob + (guess_g_DoubleBufferIndex << 14)) & mlo);
+    ((P_TAG_SC01_000_8017DD04 *)((s32)ob + (guess_g_DoubleBufferIndex << 14)))->b.addr = (u32)pkt;
     pkt += 0x28;
 
     D_800A5E60 = pkt;
@@ -640,7 +637,6 @@ void func_8017E1A8(RECT *p, s32 arg1, s32 arg2, s32 arg3) {
 #include "common.h"
 
 extern u8 *D_800A5E60;
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 /* $v0 at exit: or $v0, $v0, $a3 at ov_SC01_000:0x8017E384; asm body, no C return */
 s32 func_8017E210(s32 arg0)
@@ -766,7 +762,6 @@ void func_8017E4A0(void)
     u32 c64;
     s32 frame_pad[2];
     extern u8 *D_800A5E60;
-    extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     (void)&frame_pad;
     w = 0xE100001E;
@@ -814,7 +809,6 @@ void func_8017E4A0(void)
 #include "common.h"
 
 extern u8 *D_800A5E60;
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 void func_8017E594(s32 arg0, s32 arg1, s32 arg2, u8 arg3)
 {
