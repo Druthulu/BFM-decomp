@@ -19,3 +19,4 @@ Developer decides:
 1. Land three cleanups that match only once linked: the light table's member access (docs/evidence/3.45/t37/lights-linked.patch, 318 objects), the matrix pool as one array of ten (16 source files), the spawn table as SVECTOR[] (21 stages) — a small task before wave A.
 2. Leave them — the spellings stay as they are.
 Recommended: 1, the finished game is identical and the code reads as real tables. Claude sends the answer to the planner.
+Answer (developer 2026-12-28): 1, land all three. It covers exactly the objects these three changes touch, listed by name, and is no general tolerance.
