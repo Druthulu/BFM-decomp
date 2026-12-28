@@ -1,164 +1,172 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="630" viewBox="0 0 1000 630" font-family="sans-serif">
 <rect width="1000" height="630" fill="white"/>
 <text x="500" y="20" text-anchor="middle" font-size="14" font-weight="bold">BFM-decomp — names in the matched C (from docs/readability-progress.tsv)</text>
-<text x="70" y="46" font-size="13" font-weight="bold">Function units named</text><text x="70" y="62" font-size="11" fill="#555">91,460 of 92,486 function units still placeholders (at 89d241870)</text>
+<text x="70" y="46" font-size="13" font-weight="bold">Function units named</text><text x="70" y="62" font-size="11" fill="#555">91,460 of 92,486 function units still placeholders (at 9bd0ff472)</text>
 <line x1="70" y1="270.0" x2="980" y2="270.0" stroke="#ddd"/><text x="64" y="274.0" text-anchor="end" font-size="11" fill="#555">0</text>
 <line x1="70" y1="222.5" x2="980" y2="222.5" stroke="#ddd"/><text x="64" y="226.5" text-anchor="end" font-size="11" fill="#555">185</text>
 <line x1="70" y1="175.0" x2="980" y2="175.0" stroke="#ddd"/><text x="64" y="179.0" text-anchor="end" font-size="11" fill="#555">370</text>
 <line x1="70" y1="127.5" x2="980" y2="127.5" stroke="#ddd"/><text x="64" y="131.5" text-anchor="end" font-size="11" fill="#555">556</text>
 <line x1="70" y1="80.0" x2="980" y2="80.0" stroke="#ddd"/><text x="64" y="84.0" text-anchor="end" font-size="11" fill="#555">741</text>
 <line x1="70.0" y1="270" x2="70.0" y2="275" stroke="#888"/><text x="70.0" y="288" text-anchor="middle" font-size="10" fill="#333">2026-11-10 P3.42 T10</text>
-<line x1="126.9" y1="270" x2="126.9" y2="275" stroke="#888"/><text x="126.9" y="288" text-anchor="middle" font-size="10" fill="#333">2026-11-12 P3.43 T15</text>
-<line x1="183.8" y1="270" x2="183.8" y2="275" stroke="#888"/><text x="183.8" y="288" text-anchor="middle" font-size="10" fill="#333">2026-11-13 P3.44 T10</text>
-<line x1="240.6" y1="270" x2="240.6" y2="275" stroke="#888"/><text x="240.6" y="288" text-anchor="middle" font-size="10" fill="#333">2026-11-13 P3.44 T13</text>
-<line x1="297.5" y1="270" x2="297.5" y2="275" stroke="#888"/><text x="297.5" y="288" text-anchor="middle" font-size="10" fill="#333">2026-11-13 P3.44 T14</text>
-<line x1="354.4" y1="270" x2="354.4" y2="275" stroke="#888"/><text x="354.4" y="288" text-anchor="middle" font-size="10" fill="#333">2026-11-14 P3.45 T5</text>
-<line x1="411.2" y1="270" x2="411.2" y2="275" stroke="#888"/><text x="411.2" y="288" text-anchor="middle" font-size="10" fill="#333">2026-12-25 P3.45 T32</text>
-<line x1="468.1" y1="270" x2="468.1" y2="275" stroke="#888"/><text x="468.1" y="288" text-anchor="middle" font-size="10" fill="#333">2026-12-25 P3.45 T33</text>
-<line x1="525.0" y1="270" x2="525.0" y2="275" stroke="#888"/><text x="525.0" y="288" text-anchor="middle" font-size="10" fill="#333">2026-12-26 P3.45 T34</text>
-<line x1="581.9" y1="270" x2="581.9" y2="275" stroke="#888"/><text x="581.9" y="288" text-anchor="middle" font-size="10" fill="#333">2026-12-26 P3.45 T35</text>
-<line x1="638.8" y1="270" x2="638.8" y2="275" stroke="#888"/><text x="638.8" y="288" text-anchor="middle" font-size="10" fill="#333">2026-12-26 P3.45 T35</text>
-<line x1="695.6" y1="270" x2="695.6" y2="275" stroke="#888"/><text x="695.6" y="288" text-anchor="middle" font-size="10" fill="#333">2026-12-26 P3.45 T41</text>
-<line x1="752.5" y1="270" x2="752.5" y2="275" stroke="#888"/><text x="752.5" y="288" text-anchor="middle" font-size="10" fill="#333">2026-12-27 P3.45 T40</text>
-<line x1="809.4" y1="270" x2="809.4" y2="275" stroke="#888"/><text x="809.4" y="288" text-anchor="middle" font-size="10" fill="#333">2026-12-27 P3.45 T42</text>
-<line x1="866.2" y1="270" x2="866.2" y2="275" stroke="#888"/><text x="866.2" y="288" text-anchor="middle" font-size="10" fill="#333">2026-12-28 P3.45 T43</text>
-<line x1="923.1" y1="270" x2="923.1" y2="275" stroke="#888"/><text x="923.1" y="288" text-anchor="middle" font-size="10" fill="#333">2026-12-28 P3.45 T44</text>
-<line x1="980.0" y1="270" x2="980.0" y2="275" stroke="#888"/><text x="980.0" y="288" text-anchor="middle" font-size="10" fill="#333">2026-12-28 P3.45 T45</text>
-<polyline fill="none" stroke="#2ca02c" stroke-width="2" points="70.0,270.0 126.9,138.5 183.8,138.5 240.6,138.5 297.5,138.5 354.4,138.5 411.2,138.5 468.1,138.5 525.0,138.5 581.9,138.5 638.8,138.5 695.6,138.5 752.5,138.5 809.4,138.5 866.2,138.5 923.1,138.5 980.0,138.5"/>
+<line x1="123.5" y1="270" x2="123.5" y2="275" stroke="#888"/><text x="123.5" y="288" text-anchor="middle" font-size="10" fill="#333">2026-11-12 P3.43 T15</text>
+<line x1="177.1" y1="270" x2="177.1" y2="275" stroke="#888"/><text x="177.1" y="288" text-anchor="middle" font-size="10" fill="#333">2026-11-13 P3.44 T10</text>
+<line x1="230.6" y1="270" x2="230.6" y2="275" stroke="#888"/><text x="230.6" y="288" text-anchor="middle" font-size="10" fill="#333">2026-11-13 P3.44 T13</text>
+<line x1="284.1" y1="270" x2="284.1" y2="275" stroke="#888"/><text x="284.1" y="288" text-anchor="middle" font-size="10" fill="#333">2026-11-13 P3.44 T14</text>
+<line x1="337.6" y1="270" x2="337.6" y2="275" stroke="#888"/><text x="337.6" y="288" text-anchor="middle" font-size="10" fill="#333">2026-11-14 P3.45 T5</text>
+<line x1="391.2" y1="270" x2="391.2" y2="275" stroke="#888"/><text x="391.2" y="288" text-anchor="middle" font-size="10" fill="#333">2026-12-25 P3.45 T32</text>
+<line x1="444.7" y1="270" x2="444.7" y2="275" stroke="#888"/><text x="444.7" y="288" text-anchor="middle" font-size="10" fill="#333">2026-12-25 P3.45 T33</text>
+<line x1="498.2" y1="270" x2="498.2" y2="275" stroke="#888"/><text x="498.2" y="288" text-anchor="middle" font-size="10" fill="#333">2026-12-26 P3.45 T34</text>
+<line x1="551.8" y1="270" x2="551.8" y2="275" stroke="#888"/><text x="551.8" y="288" text-anchor="middle" font-size="10" fill="#333">2026-12-26 P3.45 T35</text>
+<line x1="605.3" y1="270" x2="605.3" y2="275" stroke="#888"/><text x="605.3" y="288" text-anchor="middle" font-size="10" fill="#333">2026-12-26 P3.45 T35</text>
+<line x1="658.8" y1="270" x2="658.8" y2="275" stroke="#888"/><text x="658.8" y="288" text-anchor="middle" font-size="10" fill="#333">2026-12-26 P3.45 T41</text>
+<line x1="712.4" y1="270" x2="712.4" y2="275" stroke="#888"/><text x="712.4" y="288" text-anchor="middle" font-size="10" fill="#333">2026-12-27 P3.45 T40</text>
+<line x1="765.9" y1="270" x2="765.9" y2="275" stroke="#888"/><text x="765.9" y="288" text-anchor="middle" font-size="10" fill="#333">2026-12-27 P3.45 T42</text>
+<line x1="819.4" y1="270" x2="819.4" y2="275" stroke="#888"/><text x="819.4" y="288" text-anchor="middle" font-size="10" fill="#333">2026-12-28 P3.45 T43</text>
+<line x1="872.9" y1="270" x2="872.9" y2="275" stroke="#888"/><text x="872.9" y="288" text-anchor="middle" font-size="10" fill="#333">2026-12-28 P3.45 T44</text>
+<line x1="926.5" y1="270" x2="926.5" y2="275" stroke="#888"/><text x="926.5" y="288" text-anchor="middle" font-size="10" fill="#333">2026-12-28 P3.45 T45</text>
+<line x1="980.0" y1="270" x2="980.0" y2="275" stroke="#888"/><text x="980.0" y="288" text-anchor="middle" font-size="10" fill="#333">2026-12-28 P3.45 T37</text>
+<polyline fill="none" stroke="#2ca02c" stroke-width="2" points="70.0,270.0 123.5,138.5 177.1,138.5 230.6,138.5 284.1,138.5 337.6,138.5 391.2,138.5 444.7,138.5 498.2,138.5 551.8,138.5 605.3,138.5 658.8,138.5 712.4,138.5 765.9,138.5 819.4,138.5 872.9,138.5 926.5,138.5 980.0,138.5"/>
 <circle cx="70.0" cy="270.0" r="3" fill="#2ca02c"/>
-<circle cx="126.9" cy="138.5" r="3" fill="#2ca02c"/>
-<circle cx="183.8" cy="138.5" r="3" fill="#2ca02c"/>
-<circle cx="240.6" cy="138.5" r="3" fill="#2ca02c"/>
-<circle cx="297.5" cy="138.5" r="3" fill="#2ca02c"/>
-<circle cx="354.4" cy="138.5" r="3" fill="#2ca02c"/>
-<circle cx="411.2" cy="138.5" r="3" fill="#2ca02c"/>
-<circle cx="468.1" cy="138.5" r="3" fill="#2ca02c"/>
-<circle cx="525.0" cy="138.5" r="3" fill="#2ca02c"/>
-<circle cx="581.9" cy="138.5" r="3" fill="#2ca02c"/>
-<circle cx="638.8" cy="138.5" r="3" fill="#2ca02c"/>
-<circle cx="695.6" cy="138.5" r="3" fill="#2ca02c"/>
-<circle cx="752.5" cy="138.5" r="3" fill="#2ca02c"/>
-<circle cx="809.4" cy="138.5" r="3" fill="#2ca02c"/>
-<circle cx="866.2" cy="138.5" r="3" fill="#2ca02c"/>
-<circle cx="923.1" cy="138.5" r="3" fill="#2ca02c"/>
+<circle cx="123.5" cy="138.5" r="3" fill="#2ca02c"/>
+<circle cx="177.1" cy="138.5" r="3" fill="#2ca02c"/>
+<circle cx="230.6" cy="138.5" r="3" fill="#2ca02c"/>
+<circle cx="284.1" cy="138.5" r="3" fill="#2ca02c"/>
+<circle cx="337.6" cy="138.5" r="3" fill="#2ca02c"/>
+<circle cx="391.2" cy="138.5" r="3" fill="#2ca02c"/>
+<circle cx="444.7" cy="138.5" r="3" fill="#2ca02c"/>
+<circle cx="498.2" cy="138.5" r="3" fill="#2ca02c"/>
+<circle cx="551.8" cy="138.5" r="3" fill="#2ca02c"/>
+<circle cx="605.3" cy="138.5" r="3" fill="#2ca02c"/>
+<circle cx="658.8" cy="138.5" r="3" fill="#2ca02c"/>
+<circle cx="712.4" cy="138.5" r="3" fill="#2ca02c"/>
+<circle cx="765.9" cy="138.5" r="3" fill="#2ca02c"/>
+<circle cx="819.4" cy="138.5" r="3" fill="#2ca02c"/>
+<circle cx="872.9" cy="138.5" r="3" fill="#2ca02c"/>
+<circle cx="926.5" cy="138.5" r="3" fill="#2ca02c"/>
 <circle cx="980.0" cy="138.5" r="3" fill="#2ca02c"/>
 <text x="730" y="46" font-size="12" fill="#2ca02c">cited (513)</text>
-<polyline fill="none" stroke="#ff7f0e" stroke-width="2" points="70.0,270.0 126.9,196.9 183.8,196.9 240.6,196.9 297.5,196.9 354.4,196.9 411.2,196.9 468.1,196.9 525.0,196.9 581.9,196.9 638.8,196.9 695.6,196.9 752.5,196.9 809.4,196.9 866.2,196.9 923.1,196.9 980.0,196.9"/>
+<polyline fill="none" stroke="#ff7f0e" stroke-width="2" points="70.0,270.0 123.5,196.9 177.1,196.9 230.6,196.9 284.1,196.9 337.6,196.9 391.2,196.9 444.7,196.9 498.2,196.9 551.8,196.9 605.3,196.9 658.8,196.9 712.4,196.9 765.9,196.9 819.4,196.9 872.9,196.9 926.5,196.9 980.0,196.9"/>
 <circle cx="70.0" cy="270.0" r="3" fill="#ff7f0e"/>
-<circle cx="126.9" cy="196.9" r="3" fill="#ff7f0e"/>
-<circle cx="183.8" cy="196.9" r="3" fill="#ff7f0e"/>
-<circle cx="240.6" cy="196.9" r="3" fill="#ff7f0e"/>
-<circle cx="297.5" cy="196.9" r="3" fill="#ff7f0e"/>
-<circle cx="354.4" cy="196.9" r="3" fill="#ff7f0e"/>
-<circle cx="411.2" cy="196.9" r="3" fill="#ff7f0e"/>
-<circle cx="468.1" cy="196.9" r="3" fill="#ff7f0e"/>
-<circle cx="525.0" cy="196.9" r="3" fill="#ff7f0e"/>
-<circle cx="581.9" cy="196.9" r="3" fill="#ff7f0e"/>
-<circle cx="638.8" cy="196.9" r="3" fill="#ff7f0e"/>
-<circle cx="695.6" cy="196.9" r="3" fill="#ff7f0e"/>
-<circle cx="752.5" cy="196.9" r="3" fill="#ff7f0e"/>
-<circle cx="809.4" cy="196.9" r="3" fill="#ff7f0e"/>
-<circle cx="866.2" cy="196.9" r="3" fill="#ff7f0e"/>
-<circle cx="923.1" cy="196.9" r="3" fill="#ff7f0e"/>
+<circle cx="123.5" cy="196.9" r="3" fill="#ff7f0e"/>
+<circle cx="177.1" cy="196.9" r="3" fill="#ff7f0e"/>
+<circle cx="230.6" cy="196.9" r="3" fill="#ff7f0e"/>
+<circle cx="284.1" cy="196.9" r="3" fill="#ff7f0e"/>
+<circle cx="337.6" cy="196.9" r="3" fill="#ff7f0e"/>
+<circle cx="391.2" cy="196.9" r="3" fill="#ff7f0e"/>
+<circle cx="444.7" cy="196.9" r="3" fill="#ff7f0e"/>
+<circle cx="498.2" cy="196.9" r="3" fill="#ff7f0e"/>
+<circle cx="551.8" cy="196.9" r="3" fill="#ff7f0e"/>
+<circle cx="605.3" cy="196.9" r="3" fill="#ff7f0e"/>
+<circle cx="658.8" cy="196.9" r="3" fill="#ff7f0e"/>
+<circle cx="712.4" cy="196.9" r="3" fill="#ff7f0e"/>
+<circle cx="765.9" cy="196.9" r="3" fill="#ff7f0e"/>
+<circle cx="819.4" cy="196.9" r="3" fill="#ff7f0e"/>
+<circle cx="872.9" cy="196.9" r="3" fill="#ff7f0e"/>
+<circle cx="926.5" cy="196.9" r="3" fill="#ff7f0e"/>
 <circle cx="980.0" cy="196.9" r="3" fill="#ff7f0e"/>
 <text x="730" y="60" font-size="12" fill="#ff7f0e">guess_ (285)</text>
-<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="70.0,80.0 126.9,211.5 183.8,211.5 240.6,211.5 297.5,211.5 354.4,211.5 411.2,211.5 468.1,211.5 525.0,211.5 581.9,211.5 638.8,211.5 695.6,211.5 752.5,211.5 809.4,211.5 866.2,211.5 923.1,211.5 980.0,211.5"/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="70.0,80.0 123.5,211.5 177.1,211.5 230.6,211.5 284.1,211.5 337.6,211.5 391.2,211.5 444.7,211.5 498.2,211.5 551.8,211.5 605.3,211.5 658.8,211.5 712.4,211.5 765.9,211.5 819.4,211.5 872.9,211.5 926.5,211.5 980.0,211.5"/>
 <circle cx="70.0" cy="80.0" r="3" fill="#1f77b4"/>
-<circle cx="126.9" cy="211.5" r="3" fill="#1f77b4"/>
-<circle cx="183.8" cy="211.5" r="3" fill="#1f77b4"/>
-<circle cx="240.6" cy="211.5" r="3" fill="#1f77b4"/>
-<circle cx="297.5" cy="211.5" r="3" fill="#1f77b4"/>
-<circle cx="354.4" cy="211.5" r="3" fill="#1f77b4"/>
-<circle cx="411.2" cy="211.5" r="3" fill="#1f77b4"/>
-<circle cx="468.1" cy="211.5" r="3" fill="#1f77b4"/>
-<circle cx="525.0" cy="211.5" r="3" fill="#1f77b4"/>
-<circle cx="581.9" cy="211.5" r="3" fill="#1f77b4"/>
-<circle cx="638.8" cy="211.5" r="3" fill="#1f77b4"/>
-<circle cx="695.6" cy="211.5" r="3" fill="#1f77b4"/>
-<circle cx="752.5" cy="211.5" r="3" fill="#1f77b4"/>
-<circle cx="809.4" cy="211.5" r="3" fill="#1f77b4"/>
-<circle cx="866.2" cy="211.5" r="3" fill="#1f77b4"/>
-<circle cx="923.1" cy="211.5" r="3" fill="#1f77b4"/>
+<circle cx="123.5" cy="211.5" r="3" fill="#1f77b4"/>
+<circle cx="177.1" cy="211.5" r="3" fill="#1f77b4"/>
+<circle cx="230.6" cy="211.5" r="3" fill="#1f77b4"/>
+<circle cx="284.1" cy="211.5" r="3" fill="#1f77b4"/>
+<circle cx="337.6" cy="211.5" r="3" fill="#1f77b4"/>
+<circle cx="391.2" cy="211.5" r="3" fill="#1f77b4"/>
+<circle cx="444.7" cy="211.5" r="3" fill="#1f77b4"/>
+<circle cx="498.2" cy="211.5" r="3" fill="#1f77b4"/>
+<circle cx="551.8" cy="211.5" r="3" fill="#1f77b4"/>
+<circle cx="605.3" cy="211.5" r="3" fill="#1f77b4"/>
+<circle cx="658.8" cy="211.5" r="3" fill="#1f77b4"/>
+<circle cx="712.4" cy="211.5" r="3" fill="#1f77b4"/>
+<circle cx="765.9" cy="211.5" r="3" fill="#1f77b4"/>
+<circle cx="819.4" cy="211.5" r="3" fill="#1f77b4"/>
+<circle cx="872.9" cy="211.5" r="3" fill="#1f77b4"/>
+<circle cx="926.5" cy="211.5" r="3" fill="#1f77b4"/>
 <circle cx="980.0" cy="211.5" r="3" fill="#1f77b4"/>
 <text x="730" y="74" font-size="12" fill="#1f77b4">other (outside the ledger) (228)</text>
-<text x="70" y="346" font-size="13" font-weight="bold">Data units named</text><text x="70" y="362" font-size="11" fill="#555">95,663 of 96,016 data units still placeholders (at 89d241870)</text>
+<text x="70" y="346" font-size="13" font-weight="bold">Data units named</text><text x="70" y="362" font-size="11" fill="#555">95,663 of 96,016 data units still placeholders (at 9bd0ff472)</text>
 <line x1="70" y1="570.0" x2="980" y2="570.0" stroke="#ddd"/><text x="64" y="574.0" text-anchor="end" font-size="11" fill="#555">0</text>
 <line x1="70" y1="522.5" x2="980" y2="522.5" stroke="#ddd"/><text x="64" y="526.5" text-anchor="end" font-size="11" fill="#555">61</text>
 <line x1="70" y1="475.0" x2="980" y2="475.0" stroke="#ddd"/><text x="64" y="479.0" text-anchor="end" font-size="11" fill="#555">122</text>
 <line x1="70" y1="427.5" x2="980" y2="427.5" stroke="#ddd"/><text x="64" y="431.5" text-anchor="end" font-size="11" fill="#555">182</text>
 <line x1="70" y1="380.0" x2="980" y2="380.0" stroke="#ddd"/><text x="64" y="384.0" text-anchor="end" font-size="11" fill="#555">243</text>
 <line x1="70.0" y1="570" x2="70.0" y2="575" stroke="#888"/><text x="70.0" y="588" text-anchor="middle" font-size="10" fill="#333">2026-11-10 P3.42 T10</text>
-<line x1="126.9" y1="570" x2="126.9" y2="575" stroke="#888"/><text x="126.9" y="588" text-anchor="middle" font-size="10" fill="#333">2026-11-12 P3.43 T15</text>
-<line x1="183.8" y1="570" x2="183.8" y2="575" stroke="#888"/><text x="183.8" y="588" text-anchor="middle" font-size="10" fill="#333">2026-11-13 P3.44 T10</text>
-<line x1="240.6" y1="570" x2="240.6" y2="575" stroke="#888"/><text x="240.6" y="588" text-anchor="middle" font-size="10" fill="#333">2026-11-13 P3.44 T13</text>
-<line x1="297.5" y1="570" x2="297.5" y2="575" stroke="#888"/><text x="297.5" y="588" text-anchor="middle" font-size="10" fill="#333">2026-11-13 P3.44 T14</text>
-<line x1="354.4" y1="570" x2="354.4" y2="575" stroke="#888"/><text x="354.4" y="588" text-anchor="middle" font-size="10" fill="#333">2026-11-14 P3.45 T5</text>
-<line x1="411.2" y1="570" x2="411.2" y2="575" stroke="#888"/><text x="411.2" y="588" text-anchor="middle" font-size="10" fill="#333">2026-12-25 P3.45 T32</text>
-<line x1="468.1" y1="570" x2="468.1" y2="575" stroke="#888"/><text x="468.1" y="588" text-anchor="middle" font-size="10" fill="#333">2026-12-25 P3.45 T33</text>
-<line x1="525.0" y1="570" x2="525.0" y2="575" stroke="#888"/><text x="525.0" y="588" text-anchor="middle" font-size="10" fill="#333">2026-12-26 P3.45 T34</text>
-<line x1="581.9" y1="570" x2="581.9" y2="575" stroke="#888"/><text x="581.9" y="588" text-anchor="middle" font-size="10" fill="#333">2026-12-26 P3.45 T35</text>
-<line x1="638.8" y1="570" x2="638.8" y2="575" stroke="#888"/><text x="638.8" y="588" text-anchor="middle" font-size="10" fill="#333">2026-12-26 P3.45 T35</text>
-<line x1="695.6" y1="570" x2="695.6" y2="575" stroke="#888"/><text x="695.6" y="588" text-anchor="middle" font-size="10" fill="#333">2026-12-26 P3.45 T41</text>
-<line x1="752.5" y1="570" x2="752.5" y2="575" stroke="#888"/><text x="752.5" y="588" text-anchor="middle" font-size="10" fill="#333">2026-12-27 P3.45 T40</text>
-<line x1="809.4" y1="570" x2="809.4" y2="575" stroke="#888"/><text x="809.4" y="588" text-anchor="middle" font-size="10" fill="#333">2026-12-27 P3.45 T42</text>
-<line x1="866.2" y1="570" x2="866.2" y2="575" stroke="#888"/><text x="866.2" y="588" text-anchor="middle" font-size="10" fill="#333">2026-12-28 P3.45 T43</text>
-<line x1="923.1" y1="570" x2="923.1" y2="575" stroke="#888"/><text x="923.1" y="588" text-anchor="middle" font-size="10" fill="#333">2026-12-28 P3.45 T44</text>
-<line x1="980.0" y1="570" x2="980.0" y2="575" stroke="#888"/><text x="980.0" y="588" text-anchor="middle" font-size="10" fill="#333">2026-12-28 P3.45 T45</text>
-<polyline fill="none" stroke="#2ca02c" stroke-width="2" points="70.0,570.0 126.9,539.5 183.8,539.5 240.6,539.5 297.5,539.5 354.4,539.5 411.2,539.5 468.1,539.5 525.0,539.5 581.9,539.5 638.8,539.5 695.6,539.5 752.5,539.5 809.4,539.5 866.2,539.5 923.1,539.5 980.0,539.5"/>
+<line x1="123.5" y1="570" x2="123.5" y2="575" stroke="#888"/><text x="123.5" y="588" text-anchor="middle" font-size="10" fill="#333">2026-11-12 P3.43 T15</text>
+<line x1="177.1" y1="570" x2="177.1" y2="575" stroke="#888"/><text x="177.1" y="588" text-anchor="middle" font-size="10" fill="#333">2026-11-13 P3.44 T10</text>
+<line x1="230.6" y1="570" x2="230.6" y2="575" stroke="#888"/><text x="230.6" y="588" text-anchor="middle" font-size="10" fill="#333">2026-11-13 P3.44 T13</text>
+<line x1="284.1" y1="570" x2="284.1" y2="575" stroke="#888"/><text x="284.1" y="588" text-anchor="middle" font-size="10" fill="#333">2026-11-13 P3.44 T14</text>
+<line x1="337.6" y1="570" x2="337.6" y2="575" stroke="#888"/><text x="337.6" y="588" text-anchor="middle" font-size="10" fill="#333">2026-11-14 P3.45 T5</text>
+<line x1="391.2" y1="570" x2="391.2" y2="575" stroke="#888"/><text x="391.2" y="588" text-anchor="middle" font-size="10" fill="#333">2026-12-25 P3.45 T32</text>
+<line x1="444.7" y1="570" x2="444.7" y2="575" stroke="#888"/><text x="444.7" y="588" text-anchor="middle" font-size="10" fill="#333">2026-12-25 P3.45 T33</text>
+<line x1="498.2" y1="570" x2="498.2" y2="575" stroke="#888"/><text x="498.2" y="588" text-anchor="middle" font-size="10" fill="#333">2026-12-26 P3.45 T34</text>
+<line x1="551.8" y1="570" x2="551.8" y2="575" stroke="#888"/><text x="551.8" y="588" text-anchor="middle" font-size="10" fill="#333">2026-12-26 P3.45 T35</text>
+<line x1="605.3" y1="570" x2="605.3" y2="575" stroke="#888"/><text x="605.3" y="588" text-anchor="middle" font-size="10" fill="#333">2026-12-26 P3.45 T35</text>
+<line x1="658.8" y1="570" x2="658.8" y2="575" stroke="#888"/><text x="658.8" y="588" text-anchor="middle" font-size="10" fill="#333">2026-12-26 P3.45 T41</text>
+<line x1="712.4" y1="570" x2="712.4" y2="575" stroke="#888"/><text x="712.4" y="588" text-anchor="middle" font-size="10" fill="#333">2026-12-27 P3.45 T40</text>
+<line x1="765.9" y1="570" x2="765.9" y2="575" stroke="#888"/><text x="765.9" y="588" text-anchor="middle" font-size="10" fill="#333">2026-12-27 P3.45 T42</text>
+<line x1="819.4" y1="570" x2="819.4" y2="575" stroke="#888"/><text x="819.4" y="588" text-anchor="middle" font-size="10" fill="#333">2026-12-28 P3.45 T43</text>
+<line x1="872.9" y1="570" x2="872.9" y2="575" stroke="#888"/><text x="872.9" y="588" text-anchor="middle" font-size="10" fill="#333">2026-12-28 P3.45 T44</text>
+<line x1="926.5" y1="570" x2="926.5" y2="575" stroke="#888"/><text x="926.5" y="588" text-anchor="middle" font-size="10" fill="#333">2026-12-28 P3.45 T45</text>
+<line x1="980.0" y1="570" x2="980.0" y2="575" stroke="#888"/><text x="980.0" y="588" text-anchor="middle" font-size="10" fill="#333">2026-12-28 P3.45 T37</text>
+<polyline fill="none" stroke="#2ca02c" stroke-width="2" points="70.0,570.0 123.5,539.5 177.1,539.5 230.6,539.5 284.1,539.5 337.6,539.5 391.2,539.5 444.7,539.5 498.2,539.5 551.8,539.5 605.3,539.5 658.8,539.5 712.4,539.5 765.9,539.5 819.4,539.5 872.9,539.5 926.5,539.5 980.0,539.5"/>
 <circle cx="70.0" cy="570.0" r="3" fill="#2ca02c"/>
-<circle cx="126.9" cy="539.5" r="3" fill="#2ca02c"/>
-<circle cx="183.8" cy="539.5" r="3" fill="#2ca02c"/>
-<circle cx="240.6" cy="539.5" r="3" fill="#2ca02c"/>
-<circle cx="297.5" cy="539.5" r="3" fill="#2ca02c"/>
-<circle cx="354.4" cy="539.5" r="3" fill="#2ca02c"/>
-<circle cx="411.2" cy="539.5" r="3" fill="#2ca02c"/>
-<circle cx="468.1" cy="539.5" r="3" fill="#2ca02c"/>
-<circle cx="525.0" cy="539.5" r="3" fill="#2ca02c"/>
-<circle cx="581.9" cy="539.5" r="3" fill="#2ca02c"/>
-<circle cx="638.8" cy="539.5" r="3" fill="#2ca02c"/>
-<circle cx="695.6" cy="539.5" r="3" fill="#2ca02c"/>
-<circle cx="752.5" cy="539.5" r="3" fill="#2ca02c"/>
-<circle cx="809.4" cy="539.5" r="3" fill="#2ca02c"/>
-<circle cx="866.2" cy="539.5" r="3" fill="#2ca02c"/>
-<circle cx="923.1" cy="539.5" r="3" fill="#2ca02c"/>
+<circle cx="123.5" cy="539.5" r="3" fill="#2ca02c"/>
+<circle cx="177.1" cy="539.5" r="3" fill="#2ca02c"/>
+<circle cx="230.6" cy="539.5" r="3" fill="#2ca02c"/>
+<circle cx="284.1" cy="539.5" r="3" fill="#2ca02c"/>
+<circle cx="337.6" cy="539.5" r="3" fill="#2ca02c"/>
+<circle cx="391.2" cy="539.5" r="3" fill="#2ca02c"/>
+<circle cx="444.7" cy="539.5" r="3" fill="#2ca02c"/>
+<circle cx="498.2" cy="539.5" r="3" fill="#2ca02c"/>
+<circle cx="551.8" cy="539.5" r="3" fill="#2ca02c"/>
+<circle cx="605.3" cy="539.5" r="3" fill="#2ca02c"/>
+<circle cx="658.8" cy="539.5" r="3" fill="#2ca02c"/>
+<circle cx="712.4" cy="539.5" r="3" fill="#2ca02c"/>
+<circle cx="765.9" cy="539.5" r="3" fill="#2ca02c"/>
+<circle cx="819.4" cy="539.5" r="3" fill="#2ca02c"/>
+<circle cx="872.9" cy="539.5" r="3" fill="#2ca02c"/>
+<circle cx="926.5" cy="539.5" r="3" fill="#2ca02c"/>
 <circle cx="980.0" cy="539.5" r="3" fill="#2ca02c"/>
 <text x="730" y="346" font-size="12" fill="#2ca02c">cited (39)</text>
-<polyline fill="none" stroke="#ff7f0e" stroke-width="2" points="70.0,570.0 126.9,485.6 183.8,485.6 240.6,485.6 297.5,485.6 354.4,485.6 411.2,485.6 468.1,485.6 525.0,485.6 581.9,485.6 638.8,485.6 695.6,485.6 752.5,485.6 809.4,485.6 866.2,485.6 923.1,485.6 980.0,485.6"/>
+<polyline fill="none" stroke="#ff7f0e" stroke-width="2" points="70.0,570.0 123.5,485.6 177.1,485.6 230.6,485.6 284.1,485.6 337.6,485.6 391.2,485.6 444.7,485.6 498.2,485.6 551.8,485.6 605.3,485.6 658.8,485.6 712.4,485.6 765.9,485.6 819.4,485.6 872.9,485.6 926.5,485.6 980.0,485.6"/>
 <circle cx="70.0" cy="570.0" r="3" fill="#ff7f0e"/>
-<circle cx="126.9" cy="485.6" r="3" fill="#ff7f0e"/>
-<circle cx="183.8" cy="485.6" r="3" fill="#ff7f0e"/>
-<circle cx="240.6" cy="485.6" r="3" fill="#ff7f0e"/>
-<circle cx="297.5" cy="485.6" r="3" fill="#ff7f0e"/>
-<circle cx="354.4" cy="485.6" r="3" fill="#ff7f0e"/>
-<circle cx="411.2" cy="485.6" r="3" fill="#ff7f0e"/>
-<circle cx="468.1" cy="485.6" r="3" fill="#ff7f0e"/>
-<circle cx="525.0" cy="485.6" r="3" fill="#ff7f0e"/>
-<circle cx="581.9" cy="485.6" r="3" fill="#ff7f0e"/>
-<circle cx="638.8" cy="485.6" r="3" fill="#ff7f0e"/>
-<circle cx="695.6" cy="485.6" r="3" fill="#ff7f0e"/>
-<circle cx="752.5" cy="485.6" r="3" fill="#ff7f0e"/>
-<circle cx="809.4" cy="485.6" r="3" fill="#ff7f0e"/>
-<circle cx="866.2" cy="485.6" r="3" fill="#ff7f0e"/>
-<circle cx="923.1" cy="485.6" r="3" fill="#ff7f0e"/>
+<circle cx="123.5" cy="485.6" r="3" fill="#ff7f0e"/>
+<circle cx="177.1" cy="485.6" r="3" fill="#ff7f0e"/>
+<circle cx="230.6" cy="485.6" r="3" fill="#ff7f0e"/>
+<circle cx="284.1" cy="485.6" r="3" fill="#ff7f0e"/>
+<circle cx="337.6" cy="485.6" r="3" fill="#ff7f0e"/>
+<circle cx="391.2" cy="485.6" r="3" fill="#ff7f0e"/>
+<circle cx="444.7" cy="485.6" r="3" fill="#ff7f0e"/>
+<circle cx="498.2" cy="485.6" r="3" fill="#ff7f0e"/>
+<circle cx="551.8" cy="485.6" r="3" fill="#ff7f0e"/>
+<circle cx="605.3" cy="485.6" r="3" fill="#ff7f0e"/>
+<circle cx="658.8" cy="485.6" r="3" fill="#ff7f0e"/>
+<circle cx="712.4" cy="485.6" r="3" fill="#ff7f0e"/>
+<circle cx="765.9" cy="485.6" r="3" fill="#ff7f0e"/>
+<circle cx="819.4" cy="485.6" r="3" fill="#ff7f0e"/>
+<circle cx="872.9" cy="485.6" r="3" fill="#ff7f0e"/>
+<circle cx="926.5" cy="485.6" r="3" fill="#ff7f0e"/>
 <circle cx="980.0" cy="485.6" r="3" fill="#ff7f0e"/>
 <text x="730" y="360" font-size="12" fill="#ff7f0e">guess_ (108)</text>
-<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="70.0,380.0 126.9,408.9 183.8,408.9 240.6,408.9 297.5,408.9 354.4,408.9 411.2,408.9 468.1,408.9 525.0,408.9 581.9,408.9 638.8,408.9 695.6,408.9 752.5,408.9 809.4,408.9 866.2,408.9 923.1,408.9 980.0,408.9"/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="70.0,380.0 123.5,408.9 177.1,408.9 230.6,408.9 284.1,408.9 337.6,408.9 391.2,408.9 444.7,408.9 498.2,408.9 551.8,408.9 605.3,408.9 658.8,408.9 712.4,408.9 765.9,408.9 819.4,408.9 872.9,408.9 926.5,408.9 980.0,408.9"/>
 <circle cx="70.0" cy="380.0" r="3" fill="#1f77b4"/>
-<circle cx="126.9" cy="408.9" r="3" fill="#1f77b4"/>
-<circle cx="183.8" cy="408.9" r="3" fill="#1f77b4"/>
-<circle cx="240.6" cy="408.9" r="3" fill="#1f77b4"/>
-<circle cx="297.5" cy="408.9" r="3" fill="#1f77b4"/>
-<circle cx="354.4" cy="408.9" r="3" fill="#1f77b4"/>
-<circle cx="411.2" cy="408.9" r="3" fill="#1f77b4"/>
-<circle cx="468.1" cy="408.9" r="3" fill="#1f77b4"/>
-<circle cx="525.0" cy="408.9" r="3" fill="#1f77b4"/>
-<circle cx="581.9" cy="408.9" r="3" fill="#1f77b4"/>
-<circle cx="638.8" cy="408.9" r="3" fill="#1f77b4"/>
-<circle cx="695.6" cy="408.9" r="3" fill="#1f77b4"/>
-<circle cx="752.5" cy="408.9" r="3" fill="#1f77b4"/>
-<circle cx="809.4" cy="408.9" r="3" fill="#1f77b4"/>
-<circle cx="866.2" cy="408.9" r="3" fill="#1f77b4"/>
-<circle cx="923.1" cy="408.9" r="3" fill="#1f77b4"/>
+<circle cx="123.5" cy="408.9" r="3" fill="#1f77b4"/>
+<circle cx="177.1" cy="408.9" r="3" fill="#1f77b4"/>
+<circle cx="230.6" cy="408.9" r="3" fill="#1f77b4"/>
+<circle cx="284.1" cy="408.9" r="3" fill="#1f77b4"/>
+<circle cx="337.6" cy="408.9" r="3" fill="#1f77b4"/>
+<circle cx="391.2" cy="408.9" r="3" fill="#1f77b4"/>
+<circle cx="444.7" cy="408.9" r="3" fill="#1f77b4"/>
+<circle cx="498.2" cy="408.9" r="3" fill="#1f77b4"/>
+<circle cx="551.8" cy="408.9" r="3" fill="#1f77b4"/>
+<circle cx="605.3" cy="408.9" r="3" fill="#1f77b4"/>
+<circle cx="658.8" cy="408.9" r="3" fill="#1f77b4"/>
+<circle cx="712.4" cy="408.9" r="3" fill="#1f77b4"/>
+<circle cx="765.9" cy="408.9" r="3" fill="#1f77b4"/>
+<circle cx="819.4" cy="408.9" r="3" fill="#1f77b4"/>
+<circle cx="872.9" cy="408.9" r="3" fill="#1f77b4"/>
+<circle cx="926.5" cy="408.9" r="3" fill="#1f77b4"/>
 <circle cx="980.0" cy="408.9" r="3" fill="#1f77b4"/>
 <text x="730" y="374" font-size="12" fill="#1f77b4">other (outside the ledger) (206)</text>
 </svg>

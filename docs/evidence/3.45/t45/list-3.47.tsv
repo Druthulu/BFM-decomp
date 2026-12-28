@@ -5,7 +5,6 @@ src/shared/ov/func_801468C8.h	func_801468C8	141	23	pin	sched1-order	ok	none	-
 src/shared/ov/func_80128564.h	func_80128564	141	28	instruction	no-c-spelling	weak	none	-
 src/shared/ov/func_80177F84.h	func_80177F84	141	32	pinx5	expand-hardreg-var	ok	none	-
 src/shared/ov/func_8013F1BC.h	func_8013F1BC	141	34	barrier	cse-value-forward	ok	none	-
-src/shared/ov/func_8012B0B4.h	func_8012B0B4	141	38	instruction,pin	no-c-spelling	ok	none	T37; struct by value: returns its first argument as the hidden result pointer (C0765; header-worklist.tsv)
 src/shared/ov/func_80145C54.h	func_80145C54	141	38	pin	cse-copy-merge	ok	none	-
 src/shared/ov/func_8014A59C.h	func_8014A59C	141	39	barrier	dbr-delay-fill	ok	none	-
 src/shared/ov/func_8014C308.h	func_8014C308	141	39	pin	cse-const-fold	ok	none	-
@@ -20,7 +19,6 @@ src/shared/ov/func_801298F4.h	func_801298F4	141	53	pinx4	cse-copy-merge	ok	none	
 src/shared/ov/func_8012E688.h	func_8012E688	141	60	pinx2	cse-const-addr	ok	none	-
 src/shared/ov/func_80136F3C.h	func_80136F3C	141	61	launder,pinx3	lreg-priority	ok	none	-
 src/shared/ov/func_80148D44.h	func_80148D44	141	68	pin	cse-copy-merge	ok	none	-
-src/shared/ov/func_80132F40.h	func_80132F40	141	72	pinx5	cse-copy-merge	ok	none	T37
 src/shared/ov/func_8012BB3C.h	func_8012BB3C	141	73	keepalive,pin	lreg-priority	weak	none	-
 src/shared/ov/func_801536DC.h	func_801536DC	141	73	pin	greg-hardreg-reserve	weak	none	-
 src/shared/ov/func_8012B8E4.h	guess_TurnStepToTarget	141	75	pin	lreg-priority	ok	none	-
@@ -34,7 +32,6 @@ src/shared/ov/func_80137DD4.h	func_80137DD4	141	129	pinx3	cse-copy-merge	ok	none
 src/shared/ov/func_80177B5C.h	func_80177B5C	141	147	launder	sched1-birth-boost	ok	none	-
 src/shared/ov/func_8013A530.h	func_8013A530	141	204	keepalivex3,pinx3	greg-priority,lreg-hardreg-conflict	ok	none	-
 src/shared/ov/func_801372B0.h	func_801372B0	141	207	launderx3,pinx2	greg-priority,sched1-order	weak	none	-
-src/shared/ov/func_80140958.h	func_80140958	141	260	keepalive,pin	greg-copy-pref	weak	none	T37
 src/shared/ov/model_parts_draw_waves.h	SHARED_FN (as func_8017D174)	5	793	barrier,launderx2	greg-priority	ok	none	-
 src/shared/ov/cls_359ef9c3a7ce.h	SHARED_FN (as func_80181A30)	4	148	pin	sched1-order	ok	none	-
 src/ov_SC04_018/ov_SC04_018_jr_80183E6C.c	func_80184B70	2	15	pin	greg-copy-pref	ok	none	-
@@ -181,7 +178,6 @@ src/ov_SC04_005/ov_SC04_005_jr_8017BEBC.c	func_801809B8	1	109	pin	sched1-hoist-s
 src/ov_SC04_007/ov_SC04_007_jr_8017BEBC.c	func_8017F86C	1	109	pin	sched1-hoist-sink	ok	none	-
 src/800.c	func_80015D4C	1	110	pin	sched1-hoist-sink	ok	none	-
 src/ov_SC02_005/ov_SC02_005_jr_80185060.c	func_80185214	1	110	barrier,pinx3	cse-copy-merge,sched1-argcopy-hoist	ok	none	-
-src/ov_SC07_007/ov_SC07_007_jr_8017BEBC.c	func_8017DFB8	1	110	instructionx2,pin	cse-copy-merge,no-c-spelling	weak	none	-
 src/resident/resident_jr_800D00E4.c	func_800D02D0	1	110	pin	lreg-priority	weak	none	-
 src/ov_SC02_005/ov_SC02_005_jr_80181D30.c	func_80184828	1	111	launder	combine-operand-order	weak	none	-
 src/ov_SC03_105/ov_SC03_105_jr_80181C84.c	func_801848A4	1	111	pinx4	lreg-priority	ok	none	-

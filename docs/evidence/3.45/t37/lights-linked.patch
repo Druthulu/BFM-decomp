@@ -1,0 +1,4010 @@
+--- a/include/game.h
++++ b/include/game.h
+@@ -469,18 +469,6 @@
+ extern s32 D_800A5E58[];
+ extern s32 D_800A5E5C;
+ extern s32 D_800A5E78;
+-extern GsF_LIGHT D_800A5E98; /* D_800A5E88[1]; the names from here to D_800A5EB6 are members inside D_800A5E88 */
+-extern s32 D_800A5E9C;
+-extern s32 D_800A5EA0;
+-extern u8 D_800A5EA4;
+-extern u8 D_800A5EA5;
+-extern u8 D_800A5EA6;
+-extern GsF_LIGHT D_800A5EA8; /* D_800A5E88[2] */
+-extern s32 D_800A5EAC;
+-extern s32 D_800A5EB0;
+-extern u8 D_800A5EB4;
+-extern u8 D_800A5EB5;
+-extern u8 D_800A5EB6;
+ extern s32 D_800A5F1C;
+ extern u16 D_800A5F60;
+ extern u8 D_800A63E4;
+--- a/src/800.c
++++ b/src/800.c
+@@ -14120,11 +14120,11 @@
+ 
+     do {
+         D_800A5E88[i].vx = a;
+-        D_800A5E8C[i][0] = a;
+-        D_800A5E90[i][0] = 0;
+-        D_800A5E94[i][0] = b;
+-        D_800A5E95[i][0] = b;
+-        D_800A5E96[i][0] = b;
++        D_800A5E88[i].vy = a;
++        D_800A5E88[i].vz = 0;
++        D_800A5E88[i].r = b;
++        D_800A5E88[i].g = b;
++        D_800A5E88[i].b = b;
+         guess_SetFlatLightOrDefault(i, p);
+         p++;
+         i++;
+@@ -14147,11 +14147,11 @@
+ 
+ 
+     D_800A5E88[a0].vx = a1;
+-    D_800A5E8C[a0][0] = a2;
+-    D_800A5E90[a0][0] = a3;
+-    D_800A5E94[a0][0] = a4;
+-    D_800A5E95[a0][0] = a5;
+-    D_800A5E96[a0][0] = a6;
++    D_800A5E88[a0].vy = a2;
++    D_800A5E88[a0].vz = a3;
++    D_800A5E88[a0].r = a4;
++    D_800A5E88[a0].g = a5;
++    D_800A5E88[a0].b = a6;
+ 
+     guess_SetFlatLightOrDefault(a0, &D_800A5E88[a0]);
+ }
+@@ -14167,8 +14167,8 @@
+ 
+ 
+     D_800A5E88[a0].vx += a1;
+-    D_800A5E8C[a0][0] += a2;
+-    D_800A5E90[a0][0] += a3;
++    D_800A5E88[a0].vy += a2;
++    D_800A5E88[a0].vz += a3;
+ 
+     guess_SetFlatLightOrDefault(a0, &D_800A5E88[a0]);
+ }
+@@ -14183,9 +14183,9 @@
+ 
+ 
+ 
+-    D_800A5E94[a0][0] = (u8)a1;
+-    D_800A5E95[a0][0] = (u8)a2;
+-    D_800A5E96[a0][0] = (u8)a3;
++    D_800A5E88[a0].r = (u8)a1;
++    D_800A5E88[a0].g = (u8)a2;
++    D_800A5E88[a0].b = (u8)a3;
+ 
+     guess_SetFlatLightOrDefault(a0, &D_800A5E88[a0]);
+ }
+@@ -14200,12 +14200,12 @@
+ 
+ 
+ 
+-    D_800A5E90[a0][0] = 100;
++    D_800A5E88[a0].vz = 100;
+     D_800A5E88[a0].vx = 0;
+-    D_800A5E8C[a0][0] = 0;
+-    D_800A5E94[a0][0] = 0;
+-    D_800A5E95[a0][0] = 0;
+-    D_800A5E96[a0][0] = 0;
++    D_800A5E88[a0].vy = 0;
++    D_800A5E88[a0].r = 0;
++    D_800A5E88[a0].g = 0;
++    D_800A5E88[a0].b = 0;
+ 
+     guess_SetFlatLightOrDefault(a0, &D_800A5E88[a0]);
+ }
+@@ -14225,9 +14225,9 @@
+     a0 &= 0xFFFF;
+ 
+ 
+-    D_800A5E94[a0][0] = a1;
+-    D_800A5E95[a0][0] = a2;
+-    D_800A5E96[a0][0] = a3;
++    D_800A5E88[a0].r = a1;
++    D_800A5E88[a0].g = a2;
++    D_800A5E88[a0].b = a3;
+ 
+     guess_SetFlatLightOrDefault(a0, &D_800A5E88[a0]);
+ }
+--- a/src/main.h
++++ b/src/main.h
+@@ -9,11 +9,6 @@
+ extern u16 D_80078E92;
+ extern s16 g_PlayerHp;
+ extern s16 D_80078EB8;
+-extern s32 D_800A5E8C[][4];
+-extern s32 D_800A5E90[][4];
+-extern u8 D_800A5E94[][16];
+-extern u8 D_800A5E95[][16];
+-extern u8 D_800A5E96[][16];
+ extern u16 D_800A6588[];
+ extern u8 D_800AA60C[];
+ extern u32 D_800AE610;
+--- a/src/ov_MAIN_012/ov_MAIN_012.h
++++ b/src/ov_MAIN_012/ov_MAIN_012.h
+@@ -12,11 +12,6 @@
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+ extern s32 D_800A5E60;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u16 D_800A6588[];
+ extern MATRIX D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC01_000/ov_SC01_000.h
++++ b/src/ov_SC01_000/ov_SC01_000.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern u8 D_800AA60C[];
+ extern Blk20 D_800AE620;
+--- a/src/ov_SC01_001/ov_SC01_001.h
++++ b/src/ov_SC01_001/ov_SC01_001.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC01_001/ov_SC01_001_jr_8017D2DC.c
++++ b/src/ov_SC01_001/ov_SC01_001_jr_8017D2DC.c
+@@ -3703,24 +3703,16 @@
+ {
+ 
+     s32 j;
+-    s32 k;
+-    u8 *p;
+ 
+-    j = 0;
+-    p = param_1;
+-    k = 0;
+-loop:
+-    (&D_800A5E94)[k] = p[0];
+-    (&D_800A5E95)[k] = p[1];
+-    (&D_800A5E96)[k] = p[2];
+-    *(s32 *)((u8 *)D_800A5E88 + k) = ((Unkstruct_80183748 *)p)->unk4;
+-    *(s32 *)((u8 *)&D_800A5E8C + k) = ((Unkstruct_80183748 *)p)->unk6;
+-    *(s32 *)((u8 *)&D_800A5E90 + k) = ((Unkstruct_80183748 *)p)->unk8;
+-    guess_SetFlatLightOrDefault(j, (GsF_LIGHT *)((u8 *)D_800A5E88 + k));
+-    j++;
+-    p += 10;
+-    k += 16;
+-    if (j < 3) goto loop;
++    for (j = 0; j < 3; j++) {
++        D_800A5E88[j].r = param_1[j * 10];
++        D_800A5E88[j].g = param_1[j * 10 + 1];
++        D_800A5E88[j].b = param_1[j * 10 + 2];
++        D_800A5E88[j].vx = ((Unkstruct_80183748 *)&param_1[j * 10])->unk4;
++        D_800A5E88[j].vy = ((Unkstruct_80183748 *)&param_1[j * 10])->unk6;
++        D_800A5E88[j].vz = ((Unkstruct_80183748 *)&param_1[j * 10])->unk8;
++        guess_SetFlatLightOrDefault(j, &D_800A5E88[j]);
++    }
+ }
+ 
+ 
+--- a/src/ov_SC01_004/ov_SC01_004.h
++++ b/src/ov_SC01_004/ov_SC01_004.h
+@@ -14,11 +14,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC01_005/ov_SC01_005.h
++++ b/src/ov_SC01_005/ov_SC01_005.h
+@@ -15,11 +15,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC01_005/ov_SC01_005_jr_8017ED5C.c
++++ b/src/ov_SC01_005/ov_SC01_005_jr_8017ED5C.c
+@@ -344,8 +344,8 @@
+     }
+     ((Unkstruct_801202A0 *)a0)->extD.kSC01_005_8017FF74.unk104 = 0;
+     D_801CE030 = D_800A5E88[0];
+-    D_801CE040 = D_800A5E98;
+-    D_801CE050 = D_800A5EA8;
++    D_801CE040 = D_800A5E88[1];
++    D_801CE050 = D_800A5E88[2];
+     func_80028394(0, 0, 0x14, 0x13);
+     func_80028428(0, 0x96, 0x96, 0xAA);
+     func_80028394(1, 0, 0xA, 0x14);
+--- a/src/ov_SC01_008/ov_SC01_008.h
++++ b/src/ov_SC01_008/ov_SC01_008.h
+@@ -14,11 +14,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC01_009/ov_SC01_009.h
++++ b/src/ov_SC01_009/ov_SC01_009.h
+@@ -14,11 +14,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC01_074/ov_SC01_074.h
++++ b/src/ov_SC01_074/ov_SC01_074.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC01_077/ov_SC01_077.h
++++ b/src/ov_SC01_077/ov_SC01_077.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC01_080/ov_SC01_080.h
++++ b/src/ov_SC01_080/ov_SC01_080.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC01_080/ov_SC01_080_jr_8017AE2C.c
++++ b/src/ov_SC01_080/ov_SC01_080_jr_8017AE2C.c
+@@ -2763,11 +2763,10 @@
+         a = 0xFFF - a;
+         t = a << 8;
+     }
+-    a1 = &D_800A5E94;
+-    a1[0] = (u8)((t - a) / 2048);
+-    D_800A5E95 = (u8)(a * 3 * 17 * 4 / 2048);
+-    D_800A5E96 = (u8)(a * 127 / 2048);
+-    guess_SetFlatLightOrDefault(0, a1 - 0xC);
++    D_800A5E88[0].r = (u8)((t - a) / 2048);
++    D_800A5E88[0].g = (u8)(a * 3 * 17 * 4 / 2048);
++    D_800A5E88[0].b = (u8)(a * 127 / 2048);
++    guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+ 
+ #define SHARED_FN func_80181C68
+--- a/src/ov_SC01_084/ov_SC01_084.h
++++ b/src/ov_SC01_084/ov_SC01_084.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC01_084/ov_SC01_084_jr_8017F690.c
++++ b/src/ov_SC01_084/ov_SC01_084_jr_8017F690.c
+@@ -345,10 +345,10 @@
+ //
+ // Levers that carry the byte match:
+ //  (1) The neighbouring members stay DIRECT `lui $at; sw %lo(sym)` globals (§216: a separate `lui` per
+-//      adjacent byte means DISTINCT scalar objects), which is why D_800A5E94/95/96/EA4/EA5 are still
++//      adjacent byte means DISTINCT scalar objects), which is why D_800A5E88[0].r/95/96/EA4/EA5 are still
+ //      spelled by their own names and not as members of D_800A5E88's lights.
+ //      - Block A anchors at D_800A5E88 (offset 0 store + 0x10 for the 2nd light) -> $s0.
+-//      - Block B anchors at D_800A5E90 and reaches the record base as `rec - 8`, which is
++//      - Block B anchors at D_800A5E88[0].vz and reaches the record base as `rec - 8`, which is
+ //        exactly the target's `addiu $a1, $v1, -0x8`. A plain `&D_800A5E88` there const-folds
+ //        to its own lui/addiu pair and loses the -8.
+ //      Two SEPARATE locals (one per arm) — sharing one would drag block B's base into $s0.
+@@ -357,7 +357,7 @@
+ //  (3) guess_g_PlayerPosY is the TU's `u16` house spelling (law 2) read as `(s32)(s16)` so combine
+ //      folds sign_extend(zero_extend(mem:HI)) back into a single `lh`. The three-way ladder is
+ //      written with `>=` (not `<`) so do_jump emits `slti`+`bnez`-to-the-else, and cross-jumping
+-//      tail-merges the 0x1E and -0x1E stores onto the shared `sw $v0, %lo(D_800A5E8C)($at)`.
++//      tail-merges the 0x1E and -0x1E stores onto the shared `sw $v0, %lo(D_800A5E88[0].vy)($at)`.
+ //  (4) §164-54 / §193-G DISPATCH-TOPOLOGY ORACLE — the construct, not the body density, picks
+ //      the compare shape. With only `case 2/4/6` gcc emitted a 3-way compare chain (closeness
+ //      22, +1 ins). Spelling the EMPTY `case 3: case 5: break;` makes 5 labels over the range
+@@ -371,32 +371,29 @@
+ void func_80180000(s32 param_1) {
+     extern s32 aD_801270D8[] __asm__("D_801270D8"); /* one-word view without a struct cast (T18.c20, was E4) */
+     if (((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC01_084_801801BC.unkE0 != 0 && --((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC01_084_801801BC.unkE0 == 0) {
+-        long *vx = &D_800A5E88[0].vx;
+-        *vx = 0;
+-        D_800A5E8C = 0x1E;
+-        D_800A5E94 = 0x99;
+-        D_800A5E90 = 0;
+-        D_800A5E95 = 0xB2;
+-        D_800A5E96 = 0xB2;
++        D_800A5E88[0].vx = 0;
++        D_800A5E88[0].vy = 0x1E;
++        D_800A5E88[0].r = 0x99;
++        D_800A5E88[0].vz = 0;
++        D_800A5E88[0].g = 0xB2;
++        D_800A5E88[0].b = 0xB2;
+         guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+-        D_800A5EA4 = 0x19;
+-        D_800A5EA5 = 0x19;
++        D_800A5E88[1].r = 0x19;
++        D_800A5E88[1].g = 0x19;
+         guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
+         guess_FreeActor((void *)param_1);
+     } else {
+         if (--((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC01_084_801801BC.unkE4 == 0) {
+-            u8 *rec;
+             D_800A5E88[0].vx = (rand() - 0x4000) >> 10;
+             if ((s32)(s16)guess_g_PlayerPosY >= -0x2A0) {
+-                D_800A5E8C = 0x1E;
++                D_800A5E88[0].vy = 0x1E;
+             } else if ((s32)(s16)guess_g_PlayerPosY >= -0x4A0) {
+-                D_800A5E8C = 0;
++                D_800A5E88[0].vy = 0;
+             } else {
+-                D_800A5E8C = -0x1E;
++                D_800A5E88[0].vy = -0x1E;
+             }
+-            rec = (s32)&D_800A5E90;
+-            *(s32 *)rec = (rand() - 0x4000) >> 10;
+-            guess_SetFlatLightOrDefault(0, rec - 8);
++            D_800A5E88[0].vz = (rand() - 0x4000) >> 10;
++            guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+             ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC01_084_801801BC.unkE4 = (rand() & 1) + 1;
+         }
+         if (((Unkstruct_801202A0 *)param_1)->blkDC.f.unkDC.val != aD_801270D8[0]) {
+--- a/src/ov_SC02_000/ov_SC02_000.h
++++ b/src/ov_SC02_000/ov_SC02_000.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC02_000/ov_SC02_000_jr_8018173C.c
++++ b/src/ov_SC02_000/ov_SC02_000_jr_8018173C.c
+@@ -926,9 +926,9 @@
+ #include "../shared/ov/func_80183A80__ef4ae028.h"
+ 
+ void func_80183B64(Unkstruct_80126B58 *a0) {
+-    { u16 *q = &a0->unk20E.u; *q = D_800A5E94 << 8; }
+-    { u16 *q = &a0->unk210.u; *q = D_800A5E95 << 8; }
+-    a0->unk212.u = D_800A5E96 << 8;
++    { u16 *q = &a0->unk20E.u; *q = D_800A5E88[0].r << 8; }
++    { u16 *q = &a0->unk210.u; *q = D_800A5E88[0].g << 8; }
++    a0->unk212.u = D_800A5E88[0].b << 8;
+ }
+ 
+ void func_80183BA4(Unkstruct_80126B58 *arg0)
+--- a/src/ov_SC02_000/ov_SC02_000_jr_80187B40.c
++++ b/src/ov_SC02_000/ov_SC02_000_jr_80187B40.c
+@@ -511,7 +511,6 @@
+     u8 *dst = (u8 *)(self + 0x103);
+     u8 *src = D_8018F6CC;
+     s16 *tp = (s16 *)&guess_g_PlayerActor;
+-    s32 *rec;
+     s32 i;
+     s32 t;
+ 
+@@ -530,13 +529,12 @@
+         } while (i < 0x18);
+     }
+     if (((Unkstruct_801202A0 *)self)->unk70 != 0) {
+-        rec = (s32 *)&D_800A5E98;
+-        *rec = -0x12;
+-        D_800A5E9C = rand() % 31 + 10;
+-        D_800A5EA4 = CAST_SIGN(u16, self, 0xA8);
+-        D_800A5EA5 = CAST_ALIAS(s16, self, 0xA8) * 5 / 127;
+-        D_800A5EA6 = CAST_ALIAS(s16, self, 0xA8) * 51 / 127;
+-        guess_SetFlatLightOrDefault(1, rec);
++        D_800A5E88[1].vx = -0x12;
++        D_800A5E88[1].vy = rand() % 31 + 10;
++        D_800A5E88[1].r = CAST_SIGN(u16, self, 0xA8);
++        D_800A5E88[1].g = CAST_ALIAS(s16, self, 0xA8) * 5 / 127;
++        D_800A5E88[1].b = CAST_ALIAS(s16, self, 0xA8) * 51 / 127;
++        guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
+     }
+     t = (s16)CAST_SIGN(u16, self, 0xA8) >> 1;
+     CAST_ALIAS(s16, self, 0xA8) = t;
+@@ -574,13 +572,12 @@
+             ((Unkstruct_801202A0 *)self)->extB4.kSC02_000_80189304.unkA4 = 0;
+         }
+         if (D_801270D4 == 1) {
+-            s32 *rec2 = &D_800A5E9C;
+             guess_FreeActor((void *)self);
+-            *rec2 = 0x18;
+-            D_800A5EA4 = 0x7F;
+-            D_800A5EA5 = 0x66;
+-            D_800A5EA6 = 0x7F;
+-            guess_SetFlatLightOrDefault(1, rec2 - 1);
++            D_800A5E88[1].vy = 0x18;
++            D_800A5E88[1].r = 0x7F;
++            D_800A5E88[1].g = 0x66;
++            D_800A5E88[1].b = 0x7F;
++            guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
+             return;
+         }
+     }
+--- a/src/ov_SC02_004/ov_SC02_004.h
++++ b/src/ov_SC02_004/ov_SC02_004.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC02_005/ov_SC02_005.h
++++ b/src/ov_SC02_005/ov_SC02_005.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC02_005/ov_SC02_005_jr_8018EA04.c
++++ b/src/ov_SC02_005/ov_SC02_005_jr_8018EA04.c
+@@ -467,9 +467,6 @@
+ void func_8018F72C(void *a0)
+ {
+     s32 v0;
+-    long *vx0;
+-    long *vx1;
+-    long *vx2;
+     s32 s1v;
+     s32 s2v;
+ 
+@@ -484,33 +481,30 @@
+     ((Unkstruct_801202A0 *)a0)->unk2 = 1;
+     *(u32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x4) |= 0x80000000;
+ 
+-    vx0 = &D_800A5E88[0].vx;
+-    *vx0 = 0;
+-    D_800A5E8C = 0xA;
+-    D_800A5E90 = -0xA;
+-    D_800A5E94 = 0xCC;
+-    D_800A5E95 = 0x99;
+-    D_800A5E96 = 0x99;
++    D_800A5E88[0].vx = 0;
++    D_800A5E88[0].vy = 0xA;
++    D_800A5E88[0].vz = -0xA;
++    D_800A5E88[0].r = 0xCC;
++    D_800A5E88[0].g = 0x99;
++    D_800A5E88[0].b = 0x99;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ 
+-    vx1 = &D_800A5E88[1].vx;
+-    *vx1 = 0;
+-    D_800A5E9C = -0xE;
+-    D_800A5EA0 = -0x8;
++    D_800A5E88[1].vx = 0;
++    D_800A5E88[1].vy = -0xE;
++    D_800A5E88[1].vz = -0x8;
+     s2v = 0x33;
+-    D_800A5EA4 = s2v;
+-    D_800A5EA5 = 0x19;
++    D_800A5E88[1].r = s2v;
++    D_800A5E88[1].g = 0x19;
+     s1v = 0x4C;
+-    D_800A5EA6 = s1v;
++    D_800A5E88[1].b = s1v;
+     guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
+ 
+-    vx2 = &D_800A5E88[2].vx;
+-    *vx2 = 0;
+-    D_800A5EAC = 0x14;
+-    D_800A5EB0 = 0xF;
+-    D_800A5EB4 = s1v;
+-    D_800A5EB5 = s2v;
+-    D_800A5EB6 = 0x7F;
++    D_800A5E88[2].vx = 0;
++    D_800A5E88[2].vy = 0x14;
++    D_800A5E88[2].vz = 0xF;
++    D_800A5E88[2].r = s1v;
++    D_800A5E88[2].g = s2v;
++    D_800A5E88[2].b = 0x7F;
+     guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ 
+     if (KR_AS(s32, func_800CF854)()) {
+@@ -522,22 +516,19 @@
+ #include "common.h"
+ 
+ void func_8018F894(void *a0) {
+-    s32 *s0;
+-
+     if (D_80126D6C != 3) {
+         return;
+     }
+ 
+-    s0 = (s32 *)&D_800A5E90;
+     *(s16 *)((s32)a0 + 2) = 2;
+-    *s0 = 10;
+-    guess_SetFlatLightOrDefault(0, (void *)((s32)s0 - 8));
++    D_800A5E88[0].vz = 10;
++    guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ 
+-    D_800A5EA0 = 8;
+-    guess_SetFlatLightOrDefault(1, (void *)((s32)s0 + 8));
++    D_800A5E88[1].vz = 8;
++    guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
+ 
+-    D_800A5EB0 = -15;
+-    guess_SetFlatLightOrDefault(2, (void *)((s32)s0 + 0x18));
++    D_800A5E88[2].vz = -15;
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+@@ -557,8 +548,6 @@
+ void func_8018F944(void *a0)
+ {
+     s32 v0;
+-    long *vx0;
+-    long *vx2;
+ 
+     v0 = ((Unkstruct_801202A0 *)a0)->unk1C - 1;
+     ((Unkstruct_801202A0 *)a0)->unk1C = v0;
+@@ -567,26 +556,24 @@
+     }
+ 
+     ((Unkstruct_801202A0 *)a0)->unk2 = 4;
+-    vx0 = &D_800A5E88[0].vx;
+-    *vx0 = 0;
+-    D_800A5E8C = -4;
+-    D_800A5E90 = -4;
+-    D_800A5E94 = 0xFF;
+-    D_800A5E95 = 0x4C;
+-    D_800A5E96 = 0;
++    D_800A5E88[0].vx = 0;
++    D_800A5E88[0].vy = -4;
++    D_800A5E88[0].vz = -4;
++    D_800A5E88[0].r = 0xFF;
++    D_800A5E88[0].g = 0x4C;
++    D_800A5E88[0].b = 0;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ 
+-    D_800A5EA0 = -0xE;
+-    D_800A5EA5 = 0;
++    D_800A5E88[1].vz = -0xE;
++    D_800A5E88[1].g = 0;
+     guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
+ 
+-    vx2 = &D_800A5E88[2].vx;
+-    *vx2 = 0;
+-    D_800A5EAC = 0xA;
+-    D_800A5EB0 = 0xA;
+-    D_800A5EB4 = 0xCC;
+-    D_800A5EB5 = 0x99;
+-    D_800A5EB6 = 0x99;
++    D_800A5E88[2].vx = 0;
++    D_800A5E88[2].vy = 0xA;
++    D_800A5E88[2].vz = 0xA;
++    D_800A5E88[2].r = 0xCC;
++    D_800A5E88[2].g = 0x99;
++    D_800A5E88[2].b = 0x99;
+     guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+@@ -605,15 +592,15 @@
+     D_800A5E88[0].vx = (v0 & 0x1F) - 0x10;
+ 
+     v0 = rand();
+-    D_800A5E90 = (v0 & 0x1F) - 0x14;
++    D_800A5E88[0].vz = (v0 & 0x1F) - 0x14;
+ 
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ 
+     if (D_801270C8 == 0xA) {
+         *(s16 *)((u8 *)s1 + 2) = 5;
+-        D_800A5EA0 = 0xE;
++        D_800A5E88[1].vz = 0xE;
+         guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
+-        D_800A5EB0 = -0xA;
++        D_800A5E88[2].vz = -0xA;
+         guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+     }
+ }
+@@ -632,15 +619,15 @@
+     D_800A5E88[0].vx = (v0 & 0x1F) - 0x10;
+ 
+     v0 = rand();
+-    D_800A5E90 = (v0 & 0x1F) - 0xC;
++    D_800A5E88[0].vz = (v0 & 0x1F) - 0xC;
+ 
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ 
+     if (D_801270C8 == 0xB) {
+         *(s16 *)((u8 *)s1 + 2) = 6;
+-        D_800A5EA0 = -0xE;
++        D_800A5E88[1].vz = -0xE;
+         guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
+-        D_800A5EB0 = 0xA;
++        D_800A5E88[2].vz = 0xA;
+         guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+     }
+ }
+@@ -659,15 +646,15 @@
+     D_800A5E88[0].vx = (tmp & 0x1F) - 0x10;
+ 
+     tmp = rand();
+-    D_800A5E90 = (tmp & 0x1F) - 0x14;
++    D_800A5E88[0].vz = (tmp & 0x1F) - 0x14;
+ 
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ 
+     if (D_801270C8 == 0xC) {
+         *(s16 *)((u8 *)s1 + 2) = 7;
+-        D_800A5EA0 = 0xE;
++        D_800A5E88[1].vz = 0xE;
+         guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
+-        D_800A5EB0 = -0xA;
++        D_800A5E88[2].vz = -0xA;
+         guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+     }
+ }
+@@ -686,16 +673,16 @@
+ 
+     a0 = 0;
+     v0 = (v0 & 0x1F) - 0xC;
+-    D_800A5E90 = v0;
++    D_800A5E88[0].vz = v0;
+ 
+     guess_SetFlatLightOrDefault(a0, &D_800A5E88[0]);
+ 
+     if (D_80126D6C == 0xD) {
+         *(s16*)(s1 + 0x2) = 0x8;
+-        D_800A5EA0 = -0xE;
++        D_800A5E88[1].vz = -0xE;
+         guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
+ 
+-        D_800A5EB0 = 0xA;
++        D_800A5E88[2].vz = 0xA;
+         guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+     }
+ }
+@@ -709,40 +696,36 @@
+ {
+     void *s1;
+     s32 v0;
+-    long *vx0;
+-    long *vx2;
+ 
+     s1 = a0;
+     v0 = rand();
+     D_800A5E88[0].vx = (v0 & 0x1F) - 0x10;
+ 
+     v0 = rand();
+-    D_800A5E90 = (v0 & 0x1F) - 0x14;
++    D_800A5E88[0].vz = (v0 & 0x1F) - 0x14;
+ 
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ 
+     if (D_801270C8 == 0xD) {
+         *(s16 *)((u8 *)s1 + 2) = 9;
+-        vx0 = &D_800A5E88[0].vx;
+-        *vx0 = 0;
+-        D_800A5E8C = 0xA;
+-        D_800A5E90 = -0xA;
+-        D_800A5E94 = 0xCC;
+-        D_800A5E95 = 0x99;
+-        D_800A5E96 = 0x99;
++        D_800A5E88[0].vx = 0;
++        D_800A5E88[0].vy = 0xA;
++        D_800A5E88[0].vz = -0xA;
++        D_800A5E88[0].r = 0xCC;
++        D_800A5E88[0].g = 0x99;
++        D_800A5E88[0].b = 0x99;
+         guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ 
+-        D_800A5EA0 = -8;
+-        D_800A5EA5 = 0x19;
++        D_800A5E88[1].vz = -8;
++        D_800A5E88[1].g = 0x19;
+         guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
+ 
+-        vx2 = &D_800A5E88[2].vx;
+-        *vx2 = 0;
+-        D_800A5EAC = 0x14;
+-        D_800A5EB0 = 0xF;
+-        D_800A5EB4 = 0x4C;
+-        D_800A5EB5 = 0x33;
+-        D_800A5EB6 = 0x7F;
++        D_800A5E88[2].vx = 0;
++        D_800A5E88[2].vy = 0x14;
++        D_800A5E88[2].vz = 0xF;
++        D_800A5E88[2].r = 0x4C;
++        D_800A5E88[2].g = 0x33;
++        D_800A5E88[2].b = 0x7F;
+         guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+     }
+ }
+@@ -752,17 +735,15 @@
+ 
+ void func_8018FE18(void *a0) {
+     if (D_80126D6C == 0x11) {
+-        s32 *s0 = &D_800A5E90;
+-
+         *(s16 *)((s32)a0 + 0x2) = 0xA;
+-        *s0 = 0xA;
+-        guess_SetFlatLightOrDefault(0, (void *)((s32)s0 - 0x8));
++        D_800A5E88[0].vz = 0xA;
++        guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ 
+-        D_800A5EA0 = 0x8;
+-        guess_SetFlatLightOrDefault(1, (void *)((s32)s0 + 0x8));
++        D_800A5E88[1].vz = 0x8;
++        guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
+ 
+-        D_800A5EB0 = -0xF;
+-        guess_SetFlatLightOrDefault(2, (void *)((s32)s0 + 0x18));
++        D_800A5E88[2].vz = -0xF;
++        guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+     }
+ }
+ 
+@@ -773,9 +754,6 @@
+ 
+ void func_8018FEA0(void *a0)
+ {
+-    long *vx0;
+-    long *vx1;
+-    long *vx2;
+     s32 s1v;
+     s32 s2v;
+     s32 s3v;
+@@ -784,33 +762,30 @@
+         *(s16 *)((u8 *)a0 + 0x2) = 0xB;
+ 
+         s3v = 0x16;
+-        vx0 = &D_800A5E88[0].vx;
+-        *vx0 = 0;
+-        D_800A5E8C = s3v;
+-        D_800A5E90 = 0;
+-        D_800A5E94 = 0xB2;
+-        D_800A5E95 = 0x66;
++        D_800A5E88[0].vx = 0;
++        D_800A5E88[0].vy = s3v;
++        D_800A5E88[0].vz = 0;
++        D_800A5E88[0].r = 0xB2;
++        D_800A5E88[0].g = 0x66;
+         s1v = 0x33;
+-        D_800A5E96 = s1v;
++        D_800A5E88[0].b = s1v;
+         guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ 
+-        vx1 = &D_800A5E88[1].vx;
+-        *vx1 = 0;
+-        D_800A5E9C = -0xE;
+-        D_800A5EA0 = -0xE;
+-        D_800A5EA4 = s1v;
+-        D_800A5EA5 = 0;
++        D_800A5E88[1].vx = 0;
++        D_800A5E88[1].vy = -0xE;
++        D_800A5E88[1].vz = -0xE;
++        D_800A5E88[1].r = s1v;
++        D_800A5E88[1].g = 0;
+         s2v = 0x4C;
+-        D_800A5EA6 = s2v;
++        D_800A5E88[1].b = s2v;
+         guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
+ 
+-        vx2 = &D_800A5E88[2].vx;
+-        *vx2 = 0;
+-        D_800A5EB0 = 0xF;
+-        D_800A5EAC = s3v;
+-        D_800A5EB4 = s2v;
+-        D_800A5EB5 = s1v;
+-        D_800A5EB6 = 0x7F;
++        D_800A5E88[2].vx = 0;
++        D_800A5E88[2].vz = 0xF;
++        D_800A5E88[2].vy = s3v;
++        D_800A5E88[2].r = s2v;
++        D_800A5E88[2].g = s1v;
++        D_800A5E88[2].b = 0x7F;
+         guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+     }
+ }
+@@ -821,25 +796,22 @@
+ extern s32 D_801270C8;
+ 
+ void func_8018FFC4(void *a0) {
+-    u8 *s0;
+-
+     if (D_801270C8 != 0x1B) {
+         return;
+     }
+ 
+-    s0 = &D_800A5E94;
+     *(s16 *)((s32)a0 + 2) = 0xC;
+-    *s0 = 0xFF;
+-    D_800A5E96 = 0;
+-    guess_SetFlatLightOrDefault(0, (void *)((s32)s0 - 0xC));
+-
+-    D_800A5E9C = 0;
+-    D_800A5EA0 = -0x18;
+-    guess_SetFlatLightOrDefault(1, (void *)((s32)s0 + 4));
+-
+-    D_800A5EAC = 0xB;
+-    D_800A5EB0 = 0x1C;
+-    guess_SetFlatLightOrDefault(2, (void *)((s32)s0 + 0x14));
++    D_800A5E88[0].r = 0xFF;
++    D_800A5E88[0].b = 0;
++    guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
++
++    D_800A5E88[1].vy = 0;
++    D_800A5E88[1].vz = -0x18;
++    guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
++
++    D_800A5E88[2].vy = 0xB;
++    D_800A5E88[2].vz = 0x1C;
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+--- a/src/ov_SC02_011/ov_SC02_011.h
++++ b/src/ov_SC02_011/ov_SC02_011.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC02_015/ov_SC02_015.h
++++ b/src/ov_SC02_015/ov_SC02_015.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC02_016/ov_SC02_016.h
++++ b/src/ov_SC02_016/ov_SC02_016.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC02_017/ov_SC02_017.h
++++ b/src/ov_SC02_017/ov_SC02_017.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC02_021/ov_SC02_021.h
++++ b/src/ov_SC02_021/ov_SC02_021.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC02_026/ov_SC02_026.h
++++ b/src/ov_SC02_026/ov_SC02_026.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC02_026/ov_SC02_026_jr_80185440.c
++++ b/src/ov_SC02_026/ov_SC02_026_jr_80185440.c
+@@ -59,35 +59,35 @@
+ 
+ 
+ void func_80185634(void *a0) {
+-    D_800A5EA8 = D_801CCBF8;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
++    D_800A5E88[2] = D_801CCBF8;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
+     ((Unkstruct_801841C8 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+ #include "common.h"
+ 
+ void func_801856E4(void *a0) {
+-    D_800A5EA8 = D_801CCC30;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
++    D_800A5E88[2] = D_801CCC30;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+ #include "common.h"
+ 
+ /* §71 sibling-first: func_80185634 (same TU, already MATCHed) is the exact template.
+- * Deltas: record D_800A5EA8<-D_801CCBF8 becomes D_800A5E88<-D_801CCC48,
++ * Deltas: record D_800A5E88[2]<-D_801CCBF8 becomes D_800A5E88<-D_801CCC48,
+  *         *10/4096-5 becomes *20/4096-10, slot 2 becomes slot 0.
+- * The scaled member (D_800A5E90) is record base +8, written as a DIRECT global so it
++ * The scaled member (D_800A5E88[0].vz) is record base +8, written as a DIRECT global so it
+  * emits `lui $at; sw %lo(..)($at)` rather than folding onto the $s1 record base. */
+ 
+ 
+ void func_80185794(void *a0) {
+     D_800A5E88[0] = D_801CCC48[0];
+-    D_800A5E90 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
++    D_800A5E88[0].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
+     ((Unkstruct_80185794 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+@@ -103,7 +103,7 @@
+     D_800A5E88[0] = D_801CCC80[0];
+     t = rsin(CAST_SIGN(s16, (s32)a0, 0xFE));
+     if (t < 0) t += 0x1FF;
+-    D_800A5E90 = (t >> 9) + 8;
++    D_800A5E88[0].vz = (t >> 9) + 8;
+     ((Unkstruct_8018584C *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+--- a/src/ov_SC02_027/ov_SC02_027.h
++++ b/src/ov_SC02_027/ov_SC02_027.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+ extern CdFileLoc_80128C98 cdFileLocTable[];
+--- a/src/ov_SC02_027/ov_SC02_027_jr_8018A564.c
++++ b/src/ov_SC02_027/ov_SC02_027_jr_8018A564.c
+@@ -62,28 +62,28 @@
+ 
+ 
+ void func_8018A758(void *a0) {
+-    D_800A5EA8 = D_801D6964;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
++    D_800A5E88[2] = D_801D6964;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
+     ((Unkstruct_801841C8 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+ /* §71 sibling-first: func_8018A758 (this same TU, banked) is the exact template — same struct
+- * shape, same D_800A5EA8/D_800A5EB0 targets, same offset 0xFE, same slot 2. Deltas: record source
++ * shape, same D_800A5E88[2]/D_800A5E88[2].vz targets, same offset 0xFE, same slot 2. Deltas: record source
+  * D_801D699C (this overlay's own record) instead of D_801D6964, and the *6/4096-3 formula instead
+  * of *10/4096-5. */
+ 
+ void func_8018A808(void *a0) {
+-    D_800A5EA8 = D_801D699C;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
++    D_800A5E88[2] = D_801D699C;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ void func_8018A8B8(s32 a0) {
+     D_800A5E88[0] = D_801D69B4[0];
+-    D_800A5E90 = rsin(((Unkstruct_801202A0 *)a0)->unkFE.h) * 20 / 4096 - 10;
++    D_800A5E88[0].vz = rsin(((Unkstruct_801202A0 *)a0)->unkFE.h) * 20 / 4096 - 10;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_SIGN(u16, a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+@@ -97,7 +97,7 @@
+ 
+ void func_8018A970(s32 a0) {
+     D_800A5E88[0] = D_801D69EC[0];
+-    D_800A5E90 = rsin(((Unkstruct_801202A0 *)a0)->unkFE.h) / 512 + 8;
++    D_800A5E88[0].vz = rsin(((Unkstruct_801202A0 *)a0)->unkFE.h) / 512 + 8;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_SIGN(u16, a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+--- a/src/ov_SC02_028/ov_SC02_028.h
++++ b/src/ov_SC02_028/ov_SC02_028.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC02_028/ov_SC02_028_jr_801884D8.c
++++ b/src/ov_SC02_028/ov_SC02_028_jr_801884D8.c
+@@ -1704,10 +1704,10 @@
+ }
+ 
+ void func_8018B13C(s32 a0) {
+-    D_800A5EA8 = D_801D0320;
+-    D_800A5EB0 = rsin(((Unkstruct_801202A0 *)a0)->unkFE.h) * 10 / 4096 - 5;
++    D_800A5E88[2] = D_801D0320;
++    D_800A5E88[2].vz = rsin(((Unkstruct_801202A0 *)a0)->unkFE.h) * 10 / 4096 - 5;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_SIGN(u16, a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+@@ -1715,15 +1715,15 @@
+ 
+ 
+ void func_8018B1EC(void *a0) {
+-    D_800A5EA8 = D_801D0358;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
++    D_800A5E88[2] = D_801D0358;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ void func_8018B29C(s32 a0) {
+     D_800A5E88[0] = D_801D0370[0];
+-    D_800A5E90 = rsin(((Unkstruct_8018B29C *)a0)->unkFE.h) * 20 / 4096 - 10;
++    D_800A5E88[0].vz = rsin(((Unkstruct_8018B29C *)a0)->unkFE.h) * 20 / 4096 - 10;
+     ((Unkstruct_8018B29C *)a0)->unkFE.h = (CAST_SIGN(u16, a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+@@ -1735,7 +1735,7 @@
+ 
+ void func_8018B354(s32 a0) {
+     D_800A5E88[0] = D_801D03A8[0];
+-    D_800A5E90 = rsin(((Unkstruct_801202A0 *)a0)->unkFE.h) / 512 + 8;
++    D_800A5E88[0].vz = rsin(((Unkstruct_801202A0 *)a0)->unkFE.h) / 512 + 8;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_SIGN(u16, a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+--- a/src/ov_SC02_031/ov_SC02_031.h
++++ b/src/ov_SC02_031/ov_SC02_031.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC02_035/ov_SC02_035.h
++++ b/src/ov_SC02_035/ov_SC02_035.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC02_035/ov_SC02_035_jr_80183FD4.c
++++ b/src/ov_SC02_035/ov_SC02_035_jr_80183FD4.c
+@@ -52,10 +52,10 @@
+ 
+ 
+ void func_801841C8(void *a0) {
+-    D_800A5EA8 = D_801BBDE4;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
++    D_800A5E88[2] = D_801BBDE4;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
+     ((Unkstruct_801841C8 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+@@ -63,15 +63,15 @@
+ 
+ 
+ void func_80184278(void *a0) {
+-    D_800A5EA8 = D_801BBE1C;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
++    D_800A5E88[2] = D_801BBE1C;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ void func_80184328(s32 a0) {
+     D_800A5E88[0] = D_801BBE34[0];
+-    D_800A5E90 = rsin(((Unkstruct_801202A0 *)a0)->unkFE.h) * 20 / 4096 - 10;
++    D_800A5E88[0].vz = rsin(((Unkstruct_801202A0 *)a0)->unkFE.h) * 20 / 4096 - 10;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_SIGN(u16, a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+@@ -88,7 +88,7 @@
+     D_800A5E88[0] = D_801BBE6C[0];
+     t = rsin(CAST_SIGN(s16, (s32)a0, 0xFE));
+     if (t < 0) t += 0x1FF;
+-    D_800A5E90 = (t >> 9) + 8;
++    D_800A5E88[0].vz = (t >> 9) + 8;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+--- a/src/ov_SC02_037/ov_SC02_037.h
++++ b/src/ov_SC02_037/ov_SC02_037.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+ extern Unkstruct_80180CD4 cdFileLocTable[];
+--- a/src/ov_SC02_037/ov_SC02_037_jr_8017AE2C.c
++++ b/src/ov_SC02_037/ov_SC02_037_jr_8017AE2C.c
+@@ -3263,10 +3263,10 @@
+ }
+ 
+ void func_80183904(void *a0) {
+-    D_800A5EA8 = D_801C6BF4;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
++    D_800A5E88[2] = D_801C6BF4;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+@@ -3274,23 +3274,23 @@
+ 
+ 
+ void func_801839B4(void *a0) {
+-    D_800A5EA8 = D_801C6C2C;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
++    D_800A5E88[2] = D_801C6C2C;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+ 
+ /* §71 sibling-first: func_80185634 (same TU, already MATCHed) is the exact template.
+- * Deltas: record D_800A5EA8<-D_801CCBF8 becomes D_800A5E88<-D_801C6C44,
++ * Deltas: record D_800A5E88[2]<-D_801CCBF8 becomes D_800A5E88<-D_801C6C44,
+  *         *10/4096-5 becomes *20/4096-10, slot 2 becomes slot 0.
+- * The scaled member (D_800A5E90) is record base +8, written as a DIRECT global so it
++ * The scaled member (D_800A5E88[0].vz) is record base +8, written as a DIRECT global so it
+  * emits `lui $at; sw %lo(..)($at)` rather than folding onto the $s1 record base. */
+ 
+ void func_80183A64(void *a0) {
+     D_800A5E88[0] = D_801C6C44[0];
+-    D_800A5E90 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
++    D_800A5E88[0].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+@@ -3307,7 +3307,7 @@
+     D_800A5E88[0] = D_801C6C7C[0];
+     t = rsin(CAST_SIGN(s16, (s32)a0, 0xFE));
+     if (t < 0) t += 0x1FF;
+-    D_800A5E90 = (t >> 9) + 8;
++    D_800A5E88[0].vz = (t >> 9) + 8;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+--- a/src/ov_SC02_039/ov_SC02_039.h
++++ b/src/ov_SC02_039/ov_SC02_039.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC02_041/ov_SC02_041.h
++++ b/src/ov_SC02_041/ov_SC02_041.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_001/ov_SC03_001.h
++++ b/src/ov_SC03_001/ov_SC03_001.h
+@@ -12,11 +12,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_002/ov_SC03_002.h
++++ b/src/ov_SC03_002/ov_SC03_002.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_003/ov_SC03_003.h
++++ b/src/ov_SC03_003/ov_SC03_003.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_006/ov_SC03_006.h
++++ b/src/ov_SC03_006/ov_SC03_006.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_007/ov_SC03_007.h
++++ b/src/ov_SC03_007/ov_SC03_007.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_010/ov_SC03_010.h
++++ b/src/ov_SC03_010/ov_SC03_010.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_011/ov_SC03_011.h
++++ b/src/ov_SC03_011/ov_SC03_011.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_012/ov_SC03_012.h
++++ b/src/ov_SC03_012/ov_SC03_012.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_013/ov_SC03_013.h
++++ b/src/ov_SC03_013/ov_SC03_013.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_014/ov_SC03_014.h
++++ b/src/ov_SC03_014/ov_SC03_014.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern u8 D_800AE610[];
+ extern Blk20 D_800AE620;
+--- a/src/ov_SC03_023/ov_SC03_023.h
++++ b/src/ov_SC03_023/ov_SC03_023.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_024/ov_SC03_024.h
++++ b/src/ov_SC03_024/ov_SC03_024.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_028/ov_SC03_028.h
++++ b/src/ov_SC03_028/ov_SC03_028.h
+@@ -12,11 +12,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_029/ov_SC03_029.h
++++ b/src/ov_SC03_029/ov_SC03_029.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_030/ov_SC03_030.h
++++ b/src/ov_SC03_030/ov_SC03_030.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_031/ov_SC03_031.h
++++ b/src/ov_SC03_031/ov_SC03_031.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+ extern CdFileLoc_80128C98 cdFileLocTable[];
+--- a/src/ov_SC03_089/ov_SC03_089.h
++++ b/src/ov_SC03_089/ov_SC03_089.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_089/ov_SC03_089_jr_80189168.c
++++ b/src/ov_SC03_089/ov_SC03_089_jr_80189168.c
+@@ -51,10 +51,10 @@
+ }
+ 
+ void func_8018935C(void *a0) {
+-    D_800A5EA8 = D_801C3C60;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
++    D_800A5E88[2] = D_801C3C60;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+@@ -62,23 +62,23 @@
+ 
+ 
+ void func_8018940C(void *a0) {
+-    D_800A5EA8 = D_801C3C98;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
++    D_800A5E88[2] = D_801C3C98;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+ 
+ /* §71 sibling-first: func_80185634 (same TU, already MATCHed) is the exact template.
+- * Deltas: record D_800A5EA8<-D_801CCBF8 becomes D_800A5E88<-D_801C3CB0,
++ * Deltas: record D_800A5E88[2]<-D_801CCBF8 becomes D_800A5E88<-D_801C3CB0,
+  *         *10/4096-5 becomes *20/4096-10, slot 2 becomes slot 0.
+- * The scaled member (D_800A5E90) is record base +8, written as a DIRECT global so it
++ * The scaled member (D_800A5E88[0].vz) is record base +8, written as a DIRECT global so it
+  * emits `lui $at; sw %lo(..)($at)` rather than folding onto the $s1 record base. */
+ 
+ void func_801894BC(void *a0) {
+     D_800A5E88[0] = D_801C3CB0[0];
+-    D_800A5E90 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
++    D_800A5E88[0].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+@@ -95,7 +95,7 @@
+     D_800A5E88[0] = D_801C3CE8[0];
+     t = rsin(CAST_SIGN(s16, (s32)a0, 0xFE));
+     if (t < 0) t += 0x1FF;
+-    D_800A5E90 = (t >> 9) + 8;
++    D_800A5E88[0].vz = (t >> 9) + 8;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+--- a/src/ov_SC03_090/ov_SC03_090.h
++++ b/src/ov_SC03_090/ov_SC03_090.h
+@@ -10,11 +10,6 @@
+ extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
+ extern u16 D_80078EAC;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_090/ov_SC03_090_jr_8018B58C.c
++++ b/src/ov_SC03_090/ov_SC03_090_jr_8018B58C.c
+@@ -51,10 +51,10 @@
+ }
+ 
+ void func_8018B780(void *a0) {
+-    D_800A5EA8 = D_801C90CC;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
++    D_800A5E88[2] = D_801C90CC;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+@@ -62,23 +62,23 @@
+ 
+ 
+ void func_8018B830(void *a0) {
+-    D_800A5EA8 = D_801C9104;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
++    D_800A5E88[2] = D_801C9104;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+ 
+ /* §71 sibling-first: func_80185634 (same TU, already MATCHed) is the exact template.
+- * Deltas: record D_800A5EA8<-D_801CCBF8 becomes D_800A5E88<-D_801C911C,
++ * Deltas: record D_800A5E88[2]<-D_801CCBF8 becomes D_800A5E88<-D_801C911C,
+  *         *10/4096-5 becomes *20/4096-10, slot 2 becomes slot 0.
+- * The scaled member (D_800A5E90) is record base +8, written as a DIRECT global so it
++ * The scaled member (D_800A5E88[0].vz) is record base +8, written as a DIRECT global so it
+  * emits `lui $at; sw %lo(..)($at)` rather than folding onto the $s1 record base. */
+ 
+ void func_8018B8E0(void *a0) {
+     D_800A5E88[0] = D_801C911C[0];
+-    D_800A5E90 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
++    D_800A5E88[0].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+@@ -95,7 +95,7 @@
+     D_800A5E88[0] = D_801C9154[0];
+     t = rsin(CAST_SIGN(s16, (s32)a0, 0xFE));
+     if (t < 0) t += 0x1FF;
+-    D_800A5E90 = (t >> 9) + 8;
++    D_800A5E88[0].vz = (t >> 9) + 8;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+--- a/src/ov_SC03_091/ov_SC03_091.h
++++ b/src/ov_SC03_091/ov_SC03_091.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_091/ov_SC03_091_jr_8018C434.c
++++ b/src/ov_SC03_091/ov_SC03_091_jr_8018C434.c
+@@ -51,10 +51,10 @@
+ }
+ 
+ void func_8018C628(void *a0) {
+-    D_800A5EA8 = D_801CF798;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
++    D_800A5E88[2] = D_801CF798;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+@@ -62,23 +62,23 @@
+ 
+ 
+ void func_8018C6D8(void *a0) {
+-    D_800A5EA8 = D_801CF7D0;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
++    D_800A5E88[2] = D_801CF7D0;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+ 
+ /* §71 sibling-first: func_80185634 (same TU, already MATCHed) is the exact template.
+- * Deltas: record D_800A5EA8<-D_801CCBF8 becomes D_800A5E88<-D_801CF7E8,
++ * Deltas: record D_800A5E88[2]<-D_801CCBF8 becomes D_800A5E88<-D_801CF7E8,
+  *         *10/4096-5 becomes *20/4096-10, slot 2 becomes slot 0.
+- * The scaled member (D_800A5E90) is record base +8, written as a DIRECT global so it
++ * The scaled member (D_800A5E88[0].vz) is record base +8, written as a DIRECT global so it
+  * emits `lui $at; sw %lo(..)($at)` rather than folding onto the $s1 record base. */
+ 
+ void func_8018C788(void *a0) {
+     D_800A5E88[0] = D_801CF7E8[0];
+-    D_800A5E90 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
++    D_800A5E88[0].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+@@ -95,7 +95,7 @@
+     D_800A5E88[0] = D_801CF820[0];
+     t = rsin(CAST_SIGN(s16, (s32)a0, 0xFE));
+     if (t < 0) t += 0x1FF;
+-    D_800A5E90 = (t >> 9) + 8;
++    D_800A5E88[0].vz = (t >> 9) + 8;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+--- a/src/ov_SC03_092/ov_SC03_092.h
++++ b/src/ov_SC03_092/ov_SC03_092.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_092/ov_SC03_092_jr_80181694.c
++++ b/src/ov_SC03_092/ov_SC03_092_jr_80181694.c
+@@ -562,10 +562,10 @@
+ }
+ 
+ void func_80182E30(void *a0) {
+-    D_800A5EA8 = D_801AFDE8;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
++    D_800A5E88[2] = D_801AFDE8;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+@@ -573,23 +573,23 @@
+ 
+ 
+ void func_80182EE0(void *a0) {
+-    D_800A5EA8 = D_801AFE20;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
++    D_800A5E88[2] = D_801AFE20;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+ 
+ /* §71 sibling-first: func_80185634 (same TU, already MATCHed) is the exact template.
+- * Deltas: record D_800A5EA8<-D_801CCBF8 becomes D_800A5E88<-D_801AFE38,
++ * Deltas: record D_800A5E88[2]<-D_801CCBF8 becomes D_800A5E88<-D_801AFE38,
+  *         *10/4096-5 becomes *20/4096-10, slot 2 becomes slot 0.
+- * The scaled member (D_800A5E90) is record base +8, written as a DIRECT global so it
++ * The scaled member (D_800A5E88[0].vz) is record base +8, written as a DIRECT global so it
+  * emits `lui $at; sw %lo(..)($at)` rather than folding onto the $s1 record base. */
+ 
+ void func_80182F90(void *a0) {
+     D_800A5E88[0] = D_801AFE38[0];
+-    D_800A5E90 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
++    D_800A5E88[0].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+@@ -606,7 +606,7 @@
+     D_800A5E88[0] = D_801AFE70[0];
+     t = rsin(CAST_SIGN(s16, (s32)a0, 0xFE));
+     if (t < 0) t += 0x1FF;
+-    D_800A5E90 = (t >> 9) + 8;
++    D_800A5E88[0].vz = (t >> 9) + 8;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+--- a/src/ov_SC03_093/ov_SC03_093.h
++++ b/src/ov_SC03_093/ov_SC03_093.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_093/ov_SC03_093_jr_801859DC.c
++++ b/src/ov_SC03_093/ov_SC03_093_jr_801859DC.c
+@@ -51,10 +51,10 @@
+ }
+ 
+ void func_80185BD0(void *a0) {
+-    D_800A5EA8 = D_801C97C4;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
++    D_800A5E88[2] = D_801C97C4;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+@@ -62,23 +62,23 @@
+ 
+ 
+ void func_80185C80(void *a0) {
+-    D_800A5EA8 = D_801C97FC;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
++    D_800A5E88[2] = D_801C97FC;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+ 
+ /* §71 sibling-first: func_80185634 (same TU, already MATCHed) is the exact template.
+- * Deltas: record D_800A5EA8<-D_801CCBF8 becomes D_800A5E88<-D_801C9814,
++ * Deltas: record D_800A5E88[2]<-D_801CCBF8 becomes D_800A5E88<-D_801C9814,
+  *         *10/4096-5 becomes *20/4096-10, slot 2 becomes slot 0.
+- * The scaled member (D_800A5E90) is record base +8, written as a DIRECT global so it
++ * The scaled member (D_800A5E88[0].vz) is record base +8, written as a DIRECT global so it
+  * emits `lui $at; sw %lo(..)($at)` rather than folding onto the $s1 record base. */
+ 
+ void func_80185D30(void *a0) {
+     D_800A5E88[0] = D_801C9814[0];
+-    D_800A5E90 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
++    D_800A5E88[0].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+@@ -95,7 +95,7 @@
+     D_800A5E88[0] = D_801C984C[0];
+     t = rsin(CAST_SIGN(s16, (s32)a0, 0xFE));
+     if (t < 0) t += 0x1FF;
+-    D_800A5E90 = (t >> 9) + 8;
++    D_800A5E88[0].vz = (t >> 9) + 8;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+--- a/src/ov_SC03_094/ov_SC03_094.h
++++ b/src/ov_SC03_094/ov_SC03_094.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_094/ov_SC03_094_jr_801873D8.c
++++ b/src/ov_SC03_094/ov_SC03_094_jr_801873D8.c
+@@ -51,10 +51,10 @@
+ }
+ 
+ void func_801875CC(void *a0) {
+-    D_800A5EA8 = D_801D0600;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
++    D_800A5E88[2] = D_801D0600;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+@@ -62,23 +62,23 @@
+ 
+ 
+ void func_8018767C(void *a0) {
+-    D_800A5EA8 = D_801D0638;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
++    D_800A5E88[2] = D_801D0638;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+ 
+ /* §71 sibling-first: func_80185634 (same TU, already MATCHed) is the exact template.
+- * Deltas: record D_800A5EA8<-D_801CCBF8 becomes D_800A5E88<-D_801D0650,
++ * Deltas: record D_800A5E88[2]<-D_801CCBF8 becomes D_800A5E88<-D_801D0650,
+  *         *10/4096-5 becomes *20/4096-10, slot 2 becomes slot 0.
+- * The scaled member (D_800A5E90) is record base +8, written as a DIRECT global so it
++ * The scaled member (D_800A5E88[0].vz) is record base +8, written as a DIRECT global so it
+  * emits `lui $at; sw %lo(..)($at)` rather than folding onto the $s1 record base. */
+ 
+ void func_8018772C(void *a0) {
+     D_800A5E88[0] = D_801D0650[0];
+-    D_800A5E90 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
++    D_800A5E88[0].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+@@ -95,7 +95,7 @@
+     D_800A5E88[0] = D_801D0688[0];
+     t = rsin(CAST_SIGN(s16, (s32)a0, 0xFE));
+     if (t < 0) t += 0x1FF;
+-    D_800A5E90 = (t >> 9) + 8;
++    D_800A5E88[0].vz = (t >> 9) + 8;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+--- a/src/ov_SC03_095/ov_SC03_095.h
++++ b/src/ov_SC03_095/ov_SC03_095.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_095/ov_SC03_095_jr_80180A38.c
++++ b/src/ov_SC03_095/ov_SC03_095_jr_80180A38.c
+@@ -51,10 +51,10 @@
+ }
+ 
+ void func_80180C2C(void *a0) {
+-    D_800A5EA8 = D_8019922C;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
++    D_800A5E88[2] = D_8019922C;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+@@ -62,23 +62,23 @@
+ 
+ 
+ void func_80180CDC(void *a0) {
+-    D_800A5EA8 = D_80199264;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
++    D_800A5E88[2] = D_80199264;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+ 
+ /* §71 sibling-first: func_80185634 (same TU, already MATCHed) is the exact template.
+- * Deltas: record D_800A5EA8<-D_801CCBF8 becomes D_800A5E88<-D_8019927C,
++ * Deltas: record D_800A5E88[2]<-D_801CCBF8 becomes D_800A5E88<-D_8019927C,
+  *         *10/4096-5 becomes *20/4096-10, slot 2 becomes slot 0.
+- * The scaled member (D_800A5E90) is record base +8, written as a DIRECT global so it
++ * The scaled member (D_800A5E88[0].vz) is record base +8, written as a DIRECT global so it
+  * emits `lui $at; sw %lo(..)($at)` rather than folding onto the $s1 record base. */
+ 
+ void func_80180D8C(void *a0) {
+     D_800A5E88[0] = D_8019927C[0];
+-    D_800A5E90 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
++    D_800A5E88[0].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+@@ -95,7 +95,7 @@
+     D_800A5E88[0] = D_801992B4[0];
+     t = rsin(CAST_SIGN(s16, (s32)a0, 0xFE));
+     if (t < 0) t += 0x1FF;
+-    D_800A5E90 = (t >> 9) + 8;
++    D_800A5E88[0].vz = (t >> 9) + 8;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+--- a/src/ov_SC03_096/ov_SC03_096.h
++++ b/src/ov_SC03_096/ov_SC03_096.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_096/ov_SC03_096_jr_801805B8.c
++++ b/src/ov_SC03_096/ov_SC03_096_jr_801805B8.c
+@@ -51,10 +51,10 @@
+ }
+ 
+ void func_801807AC(void *a0) {
+-    D_800A5EA8 = D_80197CE0;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
++    D_800A5E88[2] = D_80197CE0;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+@@ -62,23 +62,23 @@
+ 
+ 
+ void func_8018085C(void *a0) {
+-    D_800A5EA8 = D_80197D18;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
++    D_800A5E88[2] = D_80197D18;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+ 
+ /* §71 sibling-first: func_80185634 (same TU, already MATCHed) is the exact template.
+- * Deltas: record D_800A5EA8<-D_801CCBF8 becomes D_800A5E88<-D_80197D30,
++ * Deltas: record D_800A5E88[2]<-D_801CCBF8 becomes D_800A5E88<-D_80197D30,
+  *         *10/4096-5 becomes *20/4096-10, slot 2 becomes slot 0.
+- * The scaled member (D_800A5E90) is record base +8, written as a DIRECT global so it
++ * The scaled member (D_800A5E88[0].vz) is record base +8, written as a DIRECT global so it
+  * emits `lui $at; sw %lo(..)($at)` rather than folding onto the $s1 record base. */
+ 
+ void func_8018090C(void *a0) {
+     D_800A5E88[0] = D_80197D30[0];
+-    D_800A5E90 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
++    D_800A5E88[0].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+@@ -95,7 +95,7 @@
+     D_800A5E88[0] = D_80197D68[0];
+     t = rsin(CAST_SIGN(s16, (s32)a0, 0xFE));
+     if (t < 0) t += 0x1FF;
+-    D_800A5E90 = (t >> 9) + 8;
++    D_800A5E88[0].vz = (t >> 9) + 8;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+--- a/src/ov_SC03_097/ov_SC03_097.h
++++ b/src/ov_SC03_097/ov_SC03_097.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_097/ov_SC03_097_jr_801851B8.c
++++ b/src/ov_SC03_097/ov_SC03_097_jr_801851B8.c
+@@ -56,10 +56,10 @@
+ }
+ 
+ void func_801853AC(void *a0) {
+-    D_800A5EA8 = D_801A7318;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
++    D_800A5E88[2] = D_801A7318;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+@@ -67,23 +67,23 @@
+ 
+ 
+ void func_8018545C(void *a0) {
+-    D_800A5EA8 = D_801A7350;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
++    D_800A5E88[2] = D_801A7350;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+ 
+ /* §71 sibling-first: func_80185634 (same TU, already MATCHed) is the exact template.
+- * Deltas: record D_800A5EA8<-D_801CCBF8 becomes D_800A5E88<-D_801A7368,
++ * Deltas: record D_800A5E88[2]<-D_801CCBF8 becomes D_800A5E88<-D_801A7368,
+  *         *10/4096-5 becomes *20/4096-10, slot 2 becomes slot 0.
+- * The scaled member (D_800A5E90) is record base +8, written as a DIRECT global so it
++ * The scaled member (D_800A5E88[0].vz) is record base +8, written as a DIRECT global so it
+  * emits `lui $at; sw %lo(..)($at)` rather than folding onto the $s1 record base. */
+ 
+ void func_8018550C(void *a0) {
+     D_800A5E88[0] = D_801A7368[0];
+-    D_800A5E90 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
++    D_800A5E88[0].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+@@ -100,7 +100,7 @@
+     D_800A5E88[0] = D_801A73A0[0];
+     t = rsin(CAST_SIGN(s16, (s32)a0, 0xFE));
+     if (t < 0) t += 0x1FF;
+-    D_800A5E90 = (t >> 9) + 8;
++    D_800A5E88[0].vz = (t >> 9) + 8;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+--- a/src/ov_SC03_098/ov_SC03_098.h
++++ b/src/ov_SC03_098/ov_SC03_098.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_098/ov_SC03_098_jr_80184E24.c
++++ b/src/ov_SC03_098/ov_SC03_098_jr_80184E24.c
+@@ -51,31 +51,31 @@
+ }
+ 
+ void func_80185018(void *a0) {
+-    D_800A5EA8 = D_801C29D4;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
++    D_800A5E88[2] = D_801C29D4;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+ void func_801850C8(void *a0) {
+-    D_800A5EA8 = D_801C2A0C;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
++    D_800A5E88[2] = D_801C2A0C;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
+     ((Unkstruct_801831C8 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+ 
+ /* §71 sibling-first: func_80185634 (same TU, already MATCHed) is the exact template.
+- * Deltas: record D_800A5EA8<-D_801CCBF8 becomes D_800A5E88<-D_801C2A24,
++ * Deltas: record D_800A5E88[2]<-D_801CCBF8 becomes D_800A5E88<-D_801C2A24,
+  *         *10/4096-5 becomes *20/4096-10, slot 2 becomes slot 0.
+- * The scaled member (D_800A5E90) is record base +8, written as a DIRECT global so it
++ * The scaled member (D_800A5E88[0].vz) is record base +8, written as a DIRECT global so it
+  * emits `lui $at; sw %lo(..)($at)` rather than folding onto the $s1 record base. */
+ 
+ void func_80185178(void *a0) {
+     D_800A5E88[0] = D_801C2A24[0];
+-    D_800A5E90 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
++    D_800A5E88[0].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+@@ -92,7 +92,7 @@
+     D_800A5E88[0] = D_801C2A5C[0];
+     t = rsin(CAST_SIGN(s16, (s32)a0, 0xFE));
+     if (t < 0) t += 0x1FF;
+-    D_800A5E90 = (t >> 9) + 8;
++    D_800A5E88[0].vz = (t >> 9) + 8;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+--- a/src/ov_SC03_099/ov_SC03_099.h
++++ b/src/ov_SC03_099/ov_SC03_099.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_099/ov_SC03_099_jr_80182F24.c
++++ b/src/ov_SC03_099/ov_SC03_099_jr_80182F24.c
+@@ -51,31 +51,31 @@
+ }
+ 
+ void func_80183118(void *a0) {
+-    D_800A5EA8 = D_801BC6A8;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
++    D_800A5E88[2] = D_801BC6A8;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+ void func_801831C8(void *a0) {
+-    D_800A5EA8 = D_801BC6E0;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
++    D_800A5E88[2] = D_801BC6E0;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
+     ((Unkstruct_801831C8 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+ 
+ /* §71 sibling-first: func_80185634 (same TU, already MATCHed) is the exact template.
+- * Deltas: record D_800A5EA8<-D_801CCBF8 becomes D_800A5E88<-D_801BC6F8,
++ * Deltas: record D_800A5E88[2]<-D_801CCBF8 becomes D_800A5E88<-D_801BC6F8,
+  *         *10/4096-5 becomes *20/4096-10, slot 2 becomes slot 0.
+- * The scaled member (D_800A5E90) is record base +8, written as a DIRECT global so it
++ * The scaled member (D_800A5E88[0].vz) is record base +8, written as a DIRECT global so it
+  * emits `lui $at; sw %lo(..)($at)` rather than folding onto the $s1 record base. */
+ 
+ void func_80183278(void *a0) {
+     D_800A5E88[0] = D_801BC6F8[0];
+-    D_800A5E90 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
++    D_800A5E88[0].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+@@ -92,7 +92,7 @@
+     D_800A5E88[0] = D_801BC730[0];
+     t = rsin(CAST_SIGN(s16, (s32)a0, 0xFE));
+     if (t < 0) t += 0x1FF;
+-    D_800A5E90 = (t >> 9) + 8;
++    D_800A5E88[0].vz = (t >> 9) + 8;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+--- a/src/ov_SC03_100/ov_SC03_100.h
++++ b/src/ov_SC03_100/ov_SC03_100.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_100/ov_SC03_100_jr_80183C10.c
++++ b/src/ov_SC03_100/ov_SC03_100_jr_80183C10.c
+@@ -56,31 +56,31 @@
+ }
+ 
+ void func_80183E04(void *a0) {
+-    D_800A5EA8 = D_801C4EF4;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
++    D_800A5E88[2] = D_801C4EF4;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+ void func_80183EB4(void *a0) {
+-    D_800A5EA8 = D_801C4F2C;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
++    D_800A5E88[2] = D_801C4F2C;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
+     ((Unkstruct_801831C8 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+ 
+ /* §71 sibling-first: func_80185634 (same TU, already MATCHed) is the exact template.
+- * Deltas: record D_800A5EA8<-D_801CCBF8 becomes D_800A5E88<-D_801C4F44,
++ * Deltas: record D_800A5E88[2]<-D_801CCBF8 becomes D_800A5E88<-D_801C4F44,
+  *         *10/4096-5 becomes *20/4096-10, slot 2 becomes slot 0.
+- * The scaled member (D_800A5E90) is record base +8, written as a DIRECT global so it
++ * The scaled member (D_800A5E88[0].vz) is record base +8, written as a DIRECT global so it
+  * emits `lui $at; sw %lo(..)($at)` rather than folding onto the $s1 record base. */
+ 
+ void func_80183F64(void *a0) {
+     D_800A5E88[0] = D_801C4F44[0];
+-    D_800A5E90 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
++    D_800A5E88[0].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+@@ -97,7 +97,7 @@
+     D_800A5E88[0] = D_801C4F7C[0];
+     t = rsin(CAST_SIGN(s16, (s32)a0, 0xFE));
+     if (t < 0) t += 0x1FF;
+-    D_800A5E90 = (t >> 9) + 8;
++    D_800A5E88[0].vz = (t >> 9) + 8;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+--- a/src/ov_SC03_101/ov_SC03_101.h
++++ b/src/ov_SC03_101/ov_SC03_101.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_101/ov_SC03_101_jr_801833CC.c
++++ b/src/ov_SC03_101/ov_SC03_101_jr_801833CC.c
+@@ -51,32 +51,32 @@
+ }
+ 
+ void func_801835C0(void *a0) {
+-    D_800A5EA8 = D_8019B1F4;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
++    D_800A5E88[2] = D_8019B1F4;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+ 
+ void func_80183670(void *a0) {
+-    D_800A5EA8 = D_8019B22C;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
++    D_800A5E88[2] = D_8019B22C;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+ 
+ /* §71 sibling-first: func_80185634 (same TU, already MATCHed) is the exact template.
+- * Deltas: record D_800A5EA8<-D_801CCBF8 becomes D_800A5E88<-D_8019B244,
++ * Deltas: record D_800A5E88[2]<-D_801CCBF8 becomes D_800A5E88<-D_8019B244,
+  *         *10/4096-5 becomes *20/4096-10, slot 2 becomes slot 0.
+- * The scaled member (D_800A5E90) is record base +8, written as a DIRECT global so it
++ * The scaled member (D_800A5E88[0].vz) is record base +8, written as a DIRECT global so it
+  * emits `lui $at; sw %lo(..)($at)` rather than folding onto the $s1 record base. */
+ 
+ void func_80183720(void *a0) {
+     D_800A5E88[0] = D_8019B244[0];
+-    D_800A5E90 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
++    D_800A5E88[0].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+@@ -93,7 +93,7 @@
+     D_800A5E88[0] = D_8019B27C[0];
+     t = rsin(CAST_SIGN(s16, (s32)a0, 0xFE));
+     if (t < 0) t += 0x1FF;
+-    D_800A5E90 = (t >> 9) + 8;
++    D_800A5E88[0].vz = (t >> 9) + 8;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+--- a/src/ov_SC03_102/ov_SC03_102.h
++++ b/src/ov_SC03_102/ov_SC03_102.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_102/ov_SC03_102_jr_801855D0.c
++++ b/src/ov_SC03_102/ov_SC03_102_jr_801855D0.c
+@@ -51,30 +51,30 @@
+ }
+ 
+ void func_801857C4(void *a0) {
+-    D_800A5EA8 = D_801B6E0C;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
++    D_800A5E88[2] = D_801B6E0C;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ void func_80185874(void *a0) {
+-    D_800A5EA8 = D_801B6E44;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
++    D_800A5E88[2] = D_801B6E44;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
+     ((Unkstruct_801831C8 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+ 
+ /* §71 sibling-first: func_80185634 (same TU, already MATCHed) is the exact template.
+- * Deltas: record D_800A5EA8<-D_801CCBF8 becomes D_800A5E88<-D_801B6E5C,
++ * Deltas: record D_800A5E88[2]<-D_801CCBF8 becomes D_800A5E88<-D_801B6E5C,
+  *         *10/4096-5 becomes *20/4096-10, slot 2 becomes slot 0.
+- * The scaled member (D_800A5E90) is record base +8, written as a DIRECT global so it
++ * The scaled member (D_800A5E88[0].vz) is record base +8, written as a DIRECT global so it
+  * emits `lui $at; sw %lo(..)($at)` rather than folding onto the $s1 record base. */
+ 
+ void func_80185924(void *a0) {
+     D_800A5E88[0] = D_801B6E5C[0];
+-    D_800A5E90 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
++    D_800A5E88[0].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+@@ -91,7 +91,7 @@
+     D_800A5E88[0] = D_801B6E94[0];
+     t = rsin(CAST_SIGN(s16, (s32)a0, 0xFE));
+     if (t < 0) t += 0x1FF;
+-    D_800A5E90 = (t >> 9) + 8;
++    D_800A5E88[0].vz = (t >> 9) + 8;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+--- a/src/ov_SC03_103/ov_SC03_103.h
++++ b/src/ov_SC03_103/ov_SC03_103.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_103/ov_SC03_103_jr_80183C34.c
++++ b/src/ov_SC03_103/ov_SC03_103_jr_80183C34.c
+@@ -51,30 +51,30 @@
+ }
+ 
+ void func_80183E28(void *a0) {
+-    D_800A5EA8 = D_801C2024;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
++    D_800A5E88[2] = D_801C2024;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ void func_80183ED8(void *a0) {
+-    D_800A5EA8 = D_801C205C;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
++    D_800A5E88[2] = D_801C205C;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
+     ((Unkstruct_80183ED8 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+ 
+ /* §71 sibling-first: func_80185634 (same TU, already MATCHed) is the exact template.
+- * Deltas: record D_800A5EA8<-D_801CCBF8 becomes D_800A5E88<-D_801C2074,
++ * Deltas: record D_800A5E88[2]<-D_801CCBF8 becomes D_800A5E88<-D_801C2074,
+  *         *10/4096-5 becomes *20/4096-10, slot 2 becomes slot 0.
+- * The scaled member (D_800A5E90) is record base +8, written as a DIRECT global so it
++ * The scaled member (D_800A5E88[0].vz) is record base +8, written as a DIRECT global so it
+  * emits `lui $at; sw %lo(..)($at)` rather than folding onto the $s1 record base. */
+ 
+ void func_80183F88(void *a0) {
+     D_800A5E88[0] = D_801C2074[0];
+-    D_800A5E90 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
++    D_800A5E88[0].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+@@ -91,7 +91,7 @@
+     D_800A5E88[0] = D_801C20AC[0];
+     t = rsin(CAST_SIGN(s16, (s32)a0, 0xFE));
+     if (t < 0) t += 0x1FF;
+-    D_800A5E90 = (t >> 9) + 8;
++    D_800A5E88[0].vz = (t >> 9) + 8;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+--- a/src/ov_SC03_104/ov_SC03_104.h
++++ b/src/ov_SC03_104/ov_SC03_104.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_104/ov_SC03_104_jr_80189FE4.c
++++ b/src/ov_SC03_104/ov_SC03_104_jr_80189FE4.c
+@@ -56,31 +56,31 @@
+ }
+ 
+ void func_8018A1D8(void *a0) {
+-    D_800A5EA8 = D_801BCB4C;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
++    D_800A5E88[2] = D_801BCB4C;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+ void func_8018A288(void *a0) {
+-    D_800A5EA8 = D_801BCB84;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
++    D_800A5E88[2] = D_801BCB84;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
+     ((Unkstruct_801831C8 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+ 
+ /* §71 sibling-first: func_80185634 (same TU, already MATCHed) is the exact template.
+- * Deltas: record D_800A5EA8<-D_801CCBF8 becomes D_800A5E88<-D_801BCB9C,
++ * Deltas: record D_800A5E88[2]<-D_801CCBF8 becomes D_800A5E88<-D_801BCB9C,
+  *         *10/4096-5 becomes *20/4096-10, slot 2 becomes slot 0.
+- * The scaled member (D_800A5E90) is record base +8, written as a DIRECT global so it
++ * The scaled member (D_800A5E88[0].vz) is record base +8, written as a DIRECT global so it
+  * emits `lui $at; sw %lo(..)($at)` rather than folding onto the $s1 record base. */
+ 
+ void func_8018A338(void *a0) {
+     D_800A5E88[0] = D_801BCB9C[0];
+-    D_800A5E90 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
++    D_800A5E88[0].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+@@ -97,7 +97,7 @@
+     D_800A5E88[0] = D_801BCBD4[0];
+     t = rsin(CAST_SIGN(s16, (s32)a0, 0xFE));
+     if (t < 0) t += 0x1FF;
+-    D_800A5E90 = (t >> 9) + 8;
++    D_800A5E88[0].vz = (t >> 9) + 8;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+--- a/src/ov_SC03_105/ov_SC03_105.h
++++ b/src/ov_SC03_105/ov_SC03_105.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_105/ov_SC03_105_jr_80189798.c
++++ b/src/ov_SC03_105/ov_SC03_105_jr_80189798.c
+@@ -53,31 +53,31 @@
+ }
+ 
+ void func_8018998C(void *a0) {
+-    D_800A5EA8 = D_801B6818;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
++    D_800A5E88[2] = D_801B6818;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+ void func_80189A3C(void *a0) {
+-    D_800A5EA8 = D_801B6850;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
++    D_800A5E88[2] = D_801B6850;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
+     ((Unkstruct_801831C8 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+ 
+ /* §71 sibling-first: func_80185634 (same TU, already MATCHed) is the exact template.
+- * Deltas: record D_800A5EA8<-D_801CCBF8 becomes D_800A5E88<-D_801B6868,
++ * Deltas: record D_800A5E88[2]<-D_801CCBF8 becomes D_800A5E88<-D_801B6868,
+  *         *10/4096-5 becomes *20/4096-10, slot 2 becomes slot 0.
+- * The scaled member (D_800A5E90) is record base +8, written as a DIRECT global so it
++ * The scaled member (D_800A5E88[0].vz) is record base +8, written as a DIRECT global so it
+  * emits `lui $at; sw %lo(..)($at)` rather than folding onto the $s1 record base. */
+ 
+ void func_80189AEC(void *a0) {
+     D_800A5E88[0] = D_801B6868[0];
+-    D_800A5E90 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
++    D_800A5E88[0].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+@@ -94,7 +94,7 @@
+     D_800A5E88[0] = D_801B68A0[0];
+     t = rsin(CAST_SIGN(s16, (s32)a0, 0xFE));
+     if (t < 0) t += 0x1FF;
+-    D_800A5E90 = (t >> 9) + 8;
++    D_800A5E88[0].vz = (t >> 9) + 8;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+--- a/src/ov_SC03_107/ov_SC03_107.h
++++ b/src/ov_SC03_107/ov_SC03_107.h
+@@ -12,11 +12,6 @@
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+ extern s32 D_800A5E60;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern MATRIX D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_108/ov_SC03_108.h
++++ b/src/ov_SC03_108/ov_SC03_108.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_109/ov_SC03_109.h
++++ b/src/ov_SC03_109/ov_SC03_109.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_110/ov_SC03_110.h
++++ b/src/ov_SC03_110/ov_SC03_110.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_111/ov_SC03_111.h
++++ b/src/ov_SC03_111/ov_SC03_111.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_112/ov_SC03_112.h
++++ b/src/ov_SC03_112/ov_SC03_112.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_113/ov_SC03_113.h
++++ b/src/ov_SC03_113/ov_SC03_113.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_114/ov_SC03_114.h
++++ b/src/ov_SC03_114/ov_SC03_114.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_115/ov_SC03_115.h
++++ b/src/ov_SC03_115/ov_SC03_115.h
+@@ -10,11 +10,6 @@
+ extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
+ extern u16 D_80078EAC;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_116/ov_SC03_116.h
++++ b/src/ov_SC03_116/ov_SC03_116.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_116/ov_SC03_116_jr_8017AE2C.c
++++ b/src/ov_SC03_116/ov_SC03_116_jr_8017AE2C.c
+@@ -1813,31 +1813,31 @@
+ }
+ 
+ void func_801825A8(void *a0) {
+-    D_800A5EA8 = D_801950BC;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
++    D_800A5E88[2] = D_801950BC;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+ void func_80182658(void *a0) {
+-    D_800A5EA8 = D_801950F4;
+-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
++    D_800A5E88[2] = D_801950F4;
++    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
+     ((Unkstruct_80182658 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+ }
+ 
+ 
+ 
+ /* §71 sibling-first: func_80185634 (same TU, already MATCHed) is the exact template.
+- * Deltas: record D_800A5EA8<-D_801CCBF8 becomes D_800A5E88<-D_8019510C,
++ * Deltas: record D_800A5E88[2]<-D_801CCBF8 becomes D_800A5E88<-D_8019510C,
+  *         *10/4096-5 becomes *20/4096-10, slot 2 becomes slot 0.
+- * The scaled member (D_800A5E90) is record base +8, written as a DIRECT global so it
++ * The scaled member (D_800A5E88[0].vz) is record base +8, written as a DIRECT global so it
+  * emits `lui $at; sw %lo(..)($at)` rather than folding onto the $s1 record base. */
+ 
+ void func_80182708(void *a0) {
+     D_800A5E88[0] = D_8019510C[0];
+-    D_800A5E90 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
++    D_800A5E88[0].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+@@ -1854,7 +1854,7 @@
+     D_800A5E88[0] = D_80195144[0];
+     t = rsin(CAST_SIGN(s16, (s32)a0, 0xFE));
+     if (t < 0) t += 0x1FF;
+-    D_800A5E90 = (t >> 9) + 8;
++    D_800A5E88[0].vz = (t >> 9) + 8;
+     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+ }
+--- a/src/ov_SC03_117/ov_SC03_117.h
++++ b/src/ov_SC03_117/ov_SC03_117.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_118/ov_SC03_118.h
++++ b/src/ov_SC03_118/ov_SC03_118.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_121/ov_SC03_121.h
++++ b/src/ov_SC03_121/ov_SC03_121.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_124/ov_SC03_124.h
++++ b/src/ov_SC03_124/ov_SC03_124.h
+@@ -12,11 +12,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_125/ov_SC03_125.h
++++ b/src/ov_SC03_125/ov_SC03_125.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC03_126/ov_SC03_126.h
++++ b/src/ov_SC03_126/ov_SC03_126.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC04_000/ov_SC04_000.h
++++ b/src/ov_SC04_000/ov_SC04_000.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC04_002/ov_SC04_002.h
++++ b/src/ov_SC04_002/ov_SC04_002.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC04_003/ov_SC04_003.h
++++ b/src/ov_SC04_003/ov_SC04_003.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+ extern CdFileLoc_80128C98 cdFileLocTable[];
+--- a/src/ov_SC04_004/ov_SC04_004.h
++++ b/src/ov_SC04_004/ov_SC04_004.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC04_005/ov_SC04_005.h
++++ b/src/ov_SC04_005/ov_SC04_005.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+ extern CdFileLoc_80128C98 cdFileLocTable[];
+--- a/src/ov_SC04_006/ov_SC04_006.h
++++ b/src/ov_SC04_006/ov_SC04_006.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC04_007/ov_SC04_007.h
++++ b/src/ov_SC04_007/ov_SC04_007.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC04_008/ov_SC04_008.h
++++ b/src/ov_SC04_008/ov_SC04_008.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC04_009/ov_SC04_009.h
++++ b/src/ov_SC04_009/ov_SC04_009.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC04_010/ov_SC04_010.h
++++ b/src/ov_SC04_010/ov_SC04_010.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC04_011/ov_SC04_011.h
++++ b/src/ov_SC04_011/ov_SC04_011.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+ extern CdFileLoc_80128C98 cdFileLocTable[];
+--- a/src/ov_SC04_012/ov_SC04_012.h
++++ b/src/ov_SC04_012/ov_SC04_012.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC04_015/ov_SC04_015.h
++++ b/src/ov_SC04_015/ov_SC04_015.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC04_016/ov_SC04_016.h
++++ b/src/ov_SC04_016/ov_SC04_016.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+ extern CdFileLoc_80128C98 cdFileLocTable[];
+--- a/src/ov_SC04_018/ov_SC04_018.h
++++ b/src/ov_SC04_018/ov_SC04_018.h
+@@ -12,11 +12,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC04_020/ov_SC04_020.h
++++ b/src/ov_SC04_020/ov_SC04_020.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC04_021/ov_SC04_021.h
++++ b/src/ov_SC04_021/ov_SC04_021.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC05_000/ov_SC05_000.h
++++ b/src/ov_SC05_000/ov_SC05_000.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC05_001/ov_SC05_001.h
++++ b/src/ov_SC05_001/ov_SC05_001.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC05_002/ov_SC05_002.h
++++ b/src/ov_SC05_002/ov_SC05_002.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC05_003/ov_SC05_003.h
++++ b/src/ov_SC05_003/ov_SC05_003.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC05_004/ov_SC05_004.h
++++ b/src/ov_SC05_004/ov_SC05_004.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC05_005/ov_SC05_005.h
++++ b/src/ov_SC05_005/ov_SC05_005.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC05_006/ov_SC05_006.h
++++ b/src/ov_SC05_006/ov_SC05_006.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC05_007/ov_SC05_007.h
++++ b/src/ov_SC05_007/ov_SC05_007.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC05_008/ov_SC05_008.h
++++ b/src/ov_SC05_008/ov_SC05_008.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC05_008/ov_SC05_008_jr_8017AE2C.c
++++ b/src/ov_SC05_008/ov_SC05_008_jr_8017AE2C.c
+@@ -321,8 +321,8 @@
+     ((Unkstruct_8001C9D0 *)s1)->head.unk2C.u = flags | 0x20;
+ 
+     D_801A1158 = D_800A5E88[0];
+-    D_801A1168 = D_800A5E98;
+-    D_801A1178 = D_800A5EA8;
++    D_801A1168 = D_800A5E88[1];
++    D_801A1178 = D_800A5E88[2];
+ 
+     wp->unk10.val = 0xDA;
+     wp->unk14.v0.unk14 = 0xDA;
+@@ -480,8 +480,8 @@
+     ((Unkstruct_8001C9D0 *)s1)->head.unk2C.u |= 0x20;
+ 
+     D_801A1158 = D_800A5E88[0];
+-    D_801A1168 = D_800A5E98;
+-    D_801A1178 = D_800A5EA8;
++    D_801A1168 = D_800A5E88[1];
++    D_801A1178 = D_800A5E88[2];
+ 
+     func_8016F264();
+     func_80171990((u8 *)param_1);
+@@ -514,8 +514,8 @@
+     ((Unkstruct_8001C9D0 *)s1)->head.unk2C.u |= 0x20;
+ 
+     D_801A1158 = D_800A5E88[0];
+-    D_801A1168 = D_800A5E98;
+-    D_801A1178 = D_800A5EA8;
++    D_801A1168 = D_800A5E88[1];
++    D_801A1178 = D_800A5E88[2];
+ 
+     func_8016F264();
+     func_80171990((u8 *)param_1);
+@@ -1063,9 +1063,9 @@
+         col = (D_801A10C0 << 4) + 0x40;
+         color[0] = color[1] = color[2] = col;
+     } else {
+-        color[0] = D_800A5E94;
+-        color[1] = D_800A5E95;
+-        color[2] = D_800A5E96;
++        color[0] = D_800A5E88[0].r;
++        color[1] = D_800A5E88[0].g;
++        color[2] = D_800A5E88[0].b;
+         col = 0x40;
+     }
+     ((Unkstruct_801202A0 *)arg0)->unkCC.i.lo = col;
+--- a/src/ov_SC05_009/ov_SC05_009.h
++++ b/src/ov_SC05_009/ov_SC05_009.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC05_010/ov_SC05_010.h
++++ b/src/ov_SC05_010/ov_SC05_010.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC05_011/ov_SC05_011.h
++++ b/src/ov_SC05_011/ov_SC05_011.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC05_017/ov_SC05_017.h
++++ b/src/ov_SC05_017/ov_SC05_017.h
+@@ -12,11 +12,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC05_018/ov_SC05_018.h
++++ b/src/ov_SC05_018/ov_SC05_018.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC05_019/ov_SC05_019.h
++++ b/src/ov_SC05_019/ov_SC05_019.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC06_000/ov_SC06_000.h
++++ b/src/ov_SC06_000/ov_SC06_000.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC06_006/ov_SC06_006.h
++++ b/src/ov_SC06_006/ov_SC06_006.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC06_008/ov_SC06_008.h
++++ b/src/ov_SC06_008/ov_SC06_008.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC06_010/ov_SC06_010.h
++++ b/src/ov_SC06_010/ov_SC06_010.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC06_011/ov_SC06_011.h
++++ b/src/ov_SC06_011/ov_SC06_011.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC06_013/ov_SC06_013.h
++++ b/src/ov_SC06_013/ov_SC06_013.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC06_014/ov_SC06_014.h
++++ b/src/ov_SC06_014/ov_SC06_014.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC06_015/ov_SC06_015.h
++++ b/src/ov_SC06_015/ov_SC06_015.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC06_016/ov_SC06_016.h
++++ b/src/ov_SC06_016/ov_SC06_016.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC06_018/ov_SC06_018.h
++++ b/src/ov_SC06_018/ov_SC06_018.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern u8 D_800AE610[];
+ extern Blk20 D_800AE620;
+--- a/src/ov_SC06_020/ov_SC06_020.h
++++ b/src/ov_SC06_020/ov_SC06_020.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC06_022/ov_SC06_022.h
++++ b/src/ov_SC06_022/ov_SC06_022.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC06_024/ov_SC06_024.h
++++ b/src/ov_SC06_024/ov_SC06_024.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC06_025/ov_SC06_025.h
++++ b/src/ov_SC06_025/ov_SC06_025.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC06_027/ov_SC06_027.h
++++ b/src/ov_SC06_027/ov_SC06_027.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC06_029/ov_SC06_029.h
++++ b/src/ov_SC06_029/ov_SC06_029.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC06_030/ov_SC06_030.h
++++ b/src/ov_SC06_030/ov_SC06_030.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern u8 D_800AE610[];
+ extern Blk20 D_800AE620;
+--- a/src/ov_SC06_032/ov_SC06_032.h
++++ b/src/ov_SC06_032/ov_SC06_032.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern u8 D_800AE610[];
+ extern Blk20 D_800AE620;
+--- a/src/ov_SC06_033/ov_SC06_033.h
++++ b/src/ov_SC06_033/ov_SC06_033.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern u8 D_800AE610[];
+ extern Blk20 D_800AE620;
+--- a/src/ov_SC07_000/ov_SC07_000.h
++++ b/src/ov_SC07_000/ov_SC07_000.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC07_001/ov_SC07_001.h
++++ b/src/ov_SC07_001/ov_SC07_001.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+ extern CdFileLoc_80128C98 cdFileLocTable[];
+--- a/src/ov_SC07_002/ov_SC07_002.h
++++ b/src/ov_SC07_002/ov_SC07_002.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC07_006/ov_SC07_006.h
++++ b/src/ov_SC07_006/ov_SC07_006.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC07_007/ov_SC07_007.h
++++ b/src/ov_SC07_007/ov_SC07_007.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC07_007/ov_SC07_007_jr_8017BEBC.c
++++ b/src/ov_SC07_007/ov_SC07_007_jr_8017BEBC.c
+@@ -543,16 +543,16 @@
+     idx = func_8012A758();
+     func_800139C8(idx, D_80187C60, v);
+     D_800A5E88[0].vx = v[0];
+-    D_800A5E8C = v[1];
+-    D_800A5E90 = v[2];
++    D_800A5E88[0].vy = v[1];
++    D_800A5E88[0].vz = v[2];
+     func_800139C8(idx, &D_80187C60[8], v);
+     D_800A5E88[1].vx = v[0];
+-    D_800A5E9C = v[1];
+-    D_800A5EA0 = v[2];
++    D_800A5E88[1].vy = v[1];
++    D_800A5E88[1].vz = v[2];
+     func_800139C8(idx, &D_80187C60[16], v);
+     D_800A5E88[2].vx = v[0];
+-    D_800A5EAC = v[1];
+-    D_800A5EB0 = v[2];
++    D_800A5E88[2].vy = v[1];
++    D_800A5E88[2].vz = v[2];
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+     guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
+     guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+--- a/src/ov_SC07_008/ov_SC07_008.h
++++ b/src/ov_SC07_008/ov_SC07_008.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC07_009/ov_SC07_009.h
++++ b/src/ov_SC07_009/ov_SC07_009.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC07_010/ov_SC07_010.h
++++ b/src/ov_SC07_010/ov_SC07_010.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/ov_SC07_011/ov_SC07_011.h
++++ b/src/ov_SC07_011/ov_SC07_011.h
+@@ -11,11 +11,6 @@
+ extern u16 D_80078EAC;
+ extern u8 D_80078EC1;
+ extern int D_800A2E20;
+-extern s32 D_800A5E8C;
+-extern s32 D_800A5E90;
+-extern u8 D_800A5E94;
+-extern u8 D_800A5E95;
+-extern u8 D_800A5E96;
+ extern u8 D_800A6610[];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+--- a/src/shared/ov/func_80144B9C.h
++++ b/src/shared/ov/func_80144B9C.h
+@@ -144,26 +144,26 @@
+     guess_g_ActiveCamera = (s32)p1C;
+     func_8002850C(hdr->f0, hdr->f2, hdr->f4);
+     D_800A5E88[0].vx = hdr->f6;
+-    D_800A5E8C = hdr->f8;
+-    D_800A5E90 = hdr->fA;
+-    D_800A5E94 = hdr->fC;
+-    D_800A5E95 = hdr->fD;
+-    D_800A5E96 = hdr->fE;
++    D_800A5E88[0].vy = hdr->f8;
++    D_800A5E88[0].vz = hdr->fA;
++    D_800A5E88[0].r = hdr->fC;
++    D_800A5E88[0].g = hdr->fD;
++    D_800A5E88[0].b = hdr->fE;
+     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+-    D_800A5E98.vx = hdr->f10;
+-    D_800A5E9C = hdr->f12;
+-    D_800A5EA0 = hdr->f14;
+-    D_800A5EA4 = hdr->f16;
+-    D_800A5EA5 = hdr->f17;
+-    D_800A5EA6 = hdr->f18;
+-    guess_SetFlatLightOrDefault(1, &D_800A5E98);
+-    D_800A5EA8.vx = hdr->f1A;
+-    D_800A5EAC = hdr->f1C;
+-    D_800A5EB0 = hdr->f1E;
+-    D_800A5EB4 = hdr->f20;
+-    D_800A5EB5 = hdr->f21;
+-    D_800A5EB6 = hdr->f22;
+-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
++    D_800A5E88[1].vx = hdr->f10;
++    D_800A5E88[1].vy = hdr->f12;
++    D_800A5E88[1].vz = hdr->f14;
++    D_800A5E88[1].r = hdr->f16;
++    D_800A5E88[1].g = hdr->f17;
++    D_800A5E88[1].b = hdr->f18;
++    guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
++    D_800A5E88[2].vx = hdr->f1A;
++    D_800A5E88[2].vy = hdr->f1C;
++    D_800A5E88[2].vz = hdr->f1E;
++    D_800A5E88[2].r = hdr->f20;
++    D_800A5E88[2].g = hdr->f21;
++    D_800A5E88[2].b = hdr->f22;
++    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
+     func_80129398();
+     guess_g_BackgroundLayerPriority = hdr->f24;
+     D_800B9B00 = hdr->f26;
+--- a/src/shared/ov/func_8017129C.h
++++ b/src/shared/ov/func_8017129C.h
+@@ -5,8 +5,8 @@
+     func_801719A4(param_1, 1);
+     p = D_8011F738;
+     p[0] = D_800A5E88[0];
+-    p[1] = D_800A5E98;
+-    p[2] = D_800A5EA8;
++    p[1] = D_800A5E88[1];
++    p[2] = D_800A5E88[2];
+     param_1->unk20.m->head.unk2C.u |= 0x20;
+     param_1->unk20.m->unk80.val = (int)p;
+     ((void (*)(void *))func_80171990)(param_1);
+--- a/src/shared/ov/func_80171520.h
++++ b/src/shared/ov/func_80171520.h
+@@ -6,8 +6,8 @@
+     func_801719A4(a0, 1);
+     v1 = D_8011F738;
+     v1[0] = D_800A5E88[0];
+-    v1[1] = D_800A5E98;
+-    v1[2] = D_800A5EA8;
++    v1[1] = D_800A5E88[1];
++    v1[2] = D_800A5E88[2];
+     v1[0].b = 0;
+     v1[0].g = 0;
+     v1[0].r = 0;
+--- a/src/shared/ov/func_801716AC.h
++++ b/src/shared/ov/func_801716AC.h
+@@ -4,15 +4,14 @@
+ {
+     s32 d;
+     GsF_LIGHT *p;
+-    a0 = a0 * 0x10;
+-    p = (GsF_LIGHT *)(a0 + (s32)a1);
+-    d = (s16)func_80012FC8(p->r, (&D_800A5E94)[a0], 10, 1);
++    p = (GsF_LIGHT *)(a0 * 0x10 + (s32)a1);
++    d = (s16)func_80012FC8(p->r, D_800A5E88[a0].r, 10, 1);
+     *a2 += d;
+     p->r = p->r + d;
+-    d = (s16)func_80012FC8(p->g, (&D_800A5E95)[a0], 10, 1);
++    d = (s16)func_80012FC8(p->g, D_800A5E88[a0].g, 10, 1);
+     *a2 += d;
+     p->g = p->g + d;
+-    d = (s16)func_80012FC8(p->b, (&D_800A5E96)[a0], 10, 1);
++    d = (s16)func_80012FC8(p->b, D_800A5E88[a0].b, 10, 1);
+     *a2 += d;
+     p->b = p->b + d;
+ }

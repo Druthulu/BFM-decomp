@@ -151,6 +151,7 @@
 | 2026-12-28 | P3.45 T43: multi-word casts counted | `266736daa` | 0 | 0 | 0 | 0 | 28750 | 153627 | **29519** | 63797 | 628 (329 / 259) | 372 | 1 / 2 | 5517 (97.2 %) | 6 | 67 | 0 / 0 |
 | 2026-12-28 | P3.45 T44: common header | `489e2a13e` | 0 | 0 | 0 | 0 | 28750 | 153629 | **29515** | 63797 | 628 (329 / 259) | 372 | 1 / 2 | 5515 (97.2 %) | 6 | 67 | 0 / 0 |
 | 2026-12-28 | P3.45 T45: signatures | `89d241870` | 0 | 0 | 0 | 0 | 28573 | 154026 | **29350** | 63738 | 626 (329 / 257) | 371 | 1 / 2 | 5487 (97.2 %) | 6 | 67 | 0 / 0 |
+| 2026-12-28 | P3.45 T37: four walled bodies natural C | `9bd0ff472` | 0 | 0 | 0 | 0 | 28528 | 154217 | **29156** | 63729 | 626 (330 / 256) | 372 | 1 / 2 | 5400 (97.2 %) | 6 | 67 | 0 / 0 |
 
 **How to read it.** A *lying declaration* is a call site whose in-scope declaration names fewer parameters
 than the callee's own definition. It is not a style problem: on this processor an argument travels in a
@@ -195,6 +196,7 @@ repeated in the sections on names, signatures and declarations, which it does no
 | 2026-12-28 | P3.45 T43: multi-word casts counted | `266736daa` | 92486 | 513 | 285 | 228 | 91460 | 96016 | 39 | 108 | 206 | 95663 |
 | 2026-12-28 | P3.45 T44: common header | `489e2a13e` | 92486 | 513 | 285 | 228 | 91460 | 96016 | 39 | 108 | 206 | 95663 |
 | 2026-12-28 | P3.45 T45: signatures | `89d241870` | 92486 | 513 | 285 | 228 | 91460 | 96016 | 39 | 108 | 206 | 95663 |
+| 2026-12-28 | P3.45 T37: four walled bodies natural C | `9bd0ff472` | 92486 | 513 | 285 | 228 | 91460 | 96016 | 39 | 108 | 206 | 95663 |
 
 **How to read the names columns.** The units come from `docs/leverage.tsv` (`docs/leverage.md`), which
 `tools/leverage_rank.py` regenerates after names land; a row whose commit has no `leverage.tsv`, or where
@@ -232,6 +234,7 @@ does not ledger; the P3.42 row predates the ledger's rows, so its *other* also h
 | 2026-12-28 | P3.45 T43: multi-word casts counted | `266736daa` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 24 | 274 |
 | 2026-12-28 | P3.45 T44: common header | `489e2a13e` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 24 | 274 |
 | 2026-12-28 | P3.45 T45: signatures | `89d241870` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 26 | 24 | 234 |
+| 2026-12-28 | P3.45 T37: four walled bodies natural C | `9bd0ff472` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 26 | 23 | 234 |
 
 **How to read the signature columns.** `tools/sig_evidence.py` measures every function's calling contract from
 the original bytes and `--check` compares it with the C's declarations and definitions; the rules are the rule
@@ -266,6 +269,7 @@ To snapshot after a clean R22 (`make clean` empties `build/`), regenerate the si
 | 2026-12-28 | P3.45 T43: multi-word casts counted | `266736daa` | 4163 | 369 | 477 | 674 | 2314 | 295 | 11 | 0 | 23 | 93316 | 63797 | 27061 | 1947 | 447 | 64 | 14609 | 0 | 0 | 93316 |
 | 2026-12-28 | P3.45 T44: common header | `489e2a13e` | 4163 | 369 | 477 | 674 | 2314 | 295 | 11 | 0 | 23 | 93312 | 63797 | 27061 | 1943 | 447 | 64 | 14609 | 0 | 0 | 93312 |
 | 2026-12-28 | P3.45 T45: signatures | `89d241870` | 4163 | 369 | 477 | 674 | 2314 | 295 | 11 | 0 | 23 | 93088 | 63738 | 26888 | 1953 | 445 | 64 | 14446 | 0 | 0 | 93088 |
+| 2026-12-28 | P3.45 T37: four walled bodies natural C | `9bd0ff472` | 4164 | 369 | 477 | 674 | 2314 | 296 | 11 | 0 | 23 | 92885 | 63729 | 26843 | 1804 | 445 | 64 | 14414 | 0 | 0 | 92885 |
 
 **How to read the consolidation columns.** The first nine count the *placeholder* struct and union types (types
 the decompiler invented, not PsyQ's and not already ledgered: `tools/struct_twins.py --inventory`) through their
@@ -338,6 +342,7 @@ carry 4,112 placeholders all pending (T2's 202 folds were proposals, not yet app
 | 2026-12-28 | P3.45 T43: multi-word casts counted | `266736daa` | 2071062 | 32993 | 975 | 181571 | 1 | 1 | 1 |
 | 2026-12-28 | P3.45 T44: common header | `489e2a13e` | 1997995 | 32319 | 955 | 109967 | 1 | 1 | 1 |
 | 2026-12-28 | P3.45 T45: signatures | `89d241870` | 1995716 | 32222 | 954 | 109988 | 1 | 1 | 1 |
+| 2026-12-28 | P3.45 T37: four walled bodies natural C | `9bd0ff472` | 1982718 | 32084 | 945 | 109995 | 1 | 1 | 1 |
 
 **How to read the declaration columns.** A declaration tells the compiler that a function or a variable exists
 somewhere else and what its type is. Normally a header says it once and every file includes the header; here the

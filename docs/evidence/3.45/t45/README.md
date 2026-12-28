@@ -39,7 +39,7 @@ callee reads it. Matching bytes prove nothing.
 - `method-e.tsv`: result per function of e-list.tsv, 50 match, 3 no match. `candidates/`: the best lever-free bodies of those three.
 - `header-worklist.tsv`: declarations found wrong or doubtful and not changed, with how sure each is.
 - `counts.tsv`: the numbers above, per step, per cause, and every function freed.
-- `list-3.47.tsv`: the 323 functions left, shared bodies first. `hint` is a lead from a text test, not a result.
+- `list-3.47.tsv`: the functions left, shared bodies first: 323 after T45, 319 since T37 (9bd0ff4726). `hint` is a lead from a text test, not a result.
 
 ## Rerun
 Needs a build (`make extract-all JOBS=16 && make check-all JOBS=16`).

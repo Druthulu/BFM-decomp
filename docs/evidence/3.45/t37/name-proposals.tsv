@@ -1,0 +1,16 @@
+# Name proposals from the functions 3.45 T37 made natural C and the objects they use, 2026-12-28. Nothing is renamed: phase 3.46 decides. Names are bare (add guess_ on landing). high = the code alone proves the purpose; medium = one plausible reading. task_ids = the T37 coder that proposed it. Type idea: the overlays' light tables (D_801C3C38 and twins) step by 0x38 = { s16 r, g, b; GsF_LIGHT light[3]; }; the three s16 go to func_8002850C.
+kind	current	where	proposed	evidence	confidence	task_ids
+function	func_8012B0B4	src/shared/ov/func_8012B0B4.h:4	PolarToOffset	returns cos and sin of (angle - 0x400) times the speed as two 16-bit values, x and z (src/shared/ov/func_8012B0B4.h:7)	high	c1
+function	func_8012B77C	src/shared/ov/func_8012B77C.h:3	AnglesToward	returns pitch (.a) and yaw (.b) from one position to another, both from ratan2 (src/shared/ov/func_8012B77C.h:11, src/shared/ov/func_8012B77C.h:16)	high	c1
+function	func_80132F40	src/shared/ov/func_80132F40.h:7	SnapPlayerToBoxTop	tests the player position against the actor's box, sets the local y to the smaller of box +8 and +0xA and writes the position back (src/shared/ov/func_80132F40.h:18, src/shared/ov/func_80132F40.h:20, src/shared/ov/func_80132F40.h:26)	medium	c2
+field	Unkstruct_80135EB0.unk8	include/struct_types.h	yEdgeA	one y edge of the box; the smaller of it and unkA is stored to local.vy (src/shared/ov/func_80132F40.h:20)	medium	c2
+field	Unkstruct_80135EB0.unkA	include/struct_types.h	yEdgeB	the other y edge of the box, see unk8 (src/shared/ov/func_80132F40.h:20)	medium	c2
+global	guess_g_OpenMenuId	src/resident/resident.h:24	g_MenuState	the symbol is the whole 0xC4-byte object that func_800D2468 clears (src/resident/resident_jr_800D128C.c:1007); only unk0 is the menu id	high	c3 c6
+global	D_800A5E88	include/game.h:1749	g_FlatLights	three GsF_LIGHT, each given to guess_SetFlatLightOrDefault with its index (src/800.c:9969)	high	c4
+function	func_80021008	src/800.c:9962	SetFlatLights	passes a0[0..2] as lights 0 to 2	high	c4
+function	func_80021050	src/800.c:9969	RestoreFlatLights	passes D_800A5E88[0..2] as lights 0 to 2	high	c4
+function	func_8002823C	src/800.c:14109	ResetFlatLights	sets all three lights to direction (0x800, 0x800, 0) and colour 0x20	high	c4
+function	func_80028304	src/800.c:14139	SetFlatLight	stores index, vx, vy, vz, r, g, b into one light	high	c4
+function	func_80028394	src/800.c:14159	AddFlatLightDirection	adds to vx, vy, vz of one light	high	c4
+function	func_80028428	src/800.c:14176	SetFlatLightColor	stores only r, g, b of one light, with an index check	high	c4
+function	func_80028558	src/800.c:14222	SetFlatLightColorUnchecked	stores only r, g, b of one light, without the index check of func_80028428 (T37.c4 proposed one name for both)	medium	c4

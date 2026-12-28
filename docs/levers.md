@@ -137,6 +137,7 @@ counted, not marked). E, F and G belong to the canonical type layer and are the 
 | 2026-11-13 | P3.44 T10: milestone gate | 971 | 878 | **1849** | 851 | 417 | 0 | 1 | 1056 | 50 | 5978 | 300 | 26 | `8bac8eee31` |
 | 2026-12-27 | P3.45 T42: natural bodies | 753 | 416 | **1169** | 391 | 373 | 0 | 1 | 121 | 50 | 2235 | 40 | 1 | `8c3c152274` |
 | 2026-12-28 | P3.45 T45 signatures | 580 | 346 | **926** | 321 | 305 | 0 | 0 | 135 | 50 | 2211 | 40 | 1 | `89d2418706` |
+| 2026-12-28 | P3.45 T37: four walled bodies natural C | 572 | 342 | **914** | 317 | 301 | 0 | 0 | 136 | 50 | 2210 | 40 | 1 | `9bd0ff4726` |
 
 ### The campaign — every batch, from the ledger (derived on every render)
 
@@ -660,7 +661,18 @@ sites in 23 functions came out, 5 functions became lever-free, and 11 residue ro
 corrected signatures took out 41 sites by themselves: missing returns 26, missing arguments 8, a wrong return type 4, wrong
 parameter types 3. The plain retry took 48. The other 154 fell when 50 of the 53 functions of `e-list.tsv` were written again
 from the assembly with the right signature (C0765); 3 found no match. So the signature is the first thing to check, but it seldom frees a
-body that was shaped around the pins: the body has to be written again. `docs/evidence/3.45/t45/list-3.47.tsv` lists the 323 left.
+body that was shaped around the pins: the body has to be written again. `docs/evidence/3.45/t45/list-3.47.tsv` listed the 323 left
+then (319 since T37).
+
+**Three walls that were not walls at their sites (Phase 3.45 T37, 2026-12-28).** Four functions, three of them in 141 overlays, lost their 12 levers and
+7 residue rows to natural C; class A+B sites went from 926 to 914. The wall had named what the compiler did to a wrong body, not a limit of C:
+- `greg-copy-pref`, func_80140958 (pin and keepalive): one local used for two jobs gave the loop counter the uses it lacked (C0767), and globals
+  declared as what they are, an array and a struct, changed what loop.c hoists (C0768).
+- `cse-copy-merge`, func_80132F40 (five pins): an if/else whose arms read memory stops cse1 at the join, so an address is made anew (C0766).
+  func_8017DFB8 (ov_SC07_007) lost its pin to plain member stores into the light table, declared as GsF_LIGHT[3].
+- `no-c-spelling`, func_8012B0B4 (pin and instruction): the function returns a small struct by value, and all its callers had to be corrected with it
+  (C0765, C0769). The two asm statements of func_8017DFB8 were the same plain stores.
+The other rows under these tags keep them (35 to 42 rows for the last two): a wall there says that nobody has found the C yet, not that none exists.
 
 **The drop from de-duplication (Phase 3.42).** `lever_census` counts a site in a shared header once, however many
 binaries include it. A private copy counts once per copy. So when a duplicated body moves into one header, its lever

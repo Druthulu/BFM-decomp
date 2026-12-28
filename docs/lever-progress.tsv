@@ -90,3 +90,4 @@ date	milestone	head	sites_AB	pins	asm	bodies_AB	distinct_AB	marked	unmarked	gte_
 2026-11-13	P3.44 T10: milestone gate	8bac8eee31	1849	971	878	851	417	1849	0	0	1	1056	50	5978	300	26
 2026-12-27	P3.45 T42: natural bodies	8c3c152274	1169	753	416	391	373	1169	0	0	1	121	50	2235	40	1
 2026-12-28	P3.45 T45 signatures	89d2418706	926	580	346	321	305	926	0	0	0	135	50	2211	40	1
+2026-12-28	P3.45 T37: four walled bodies natural C	9bd0ff4726	914	572	342	317	301	914	0	0	0	136	50	2210	40	1
