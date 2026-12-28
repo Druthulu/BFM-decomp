@@ -988,7 +988,7 @@ void func_8017FD08(param_1)
 s32 param_1;
 {
     if (func_801789AC(param_1) != 0) {
-        ((void (*)(s32))func_80178D18)(param_1);
+        func_80178D18((void *)param_1);
         func_801746A4();
         *(s32 *)(param_1 + 0x1C) = 0x10;
         *(s16 *)(param_1 + 2) = 9;

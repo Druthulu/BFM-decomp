@@ -226,7 +226,7 @@ void func_80181B68(s32 arg0) {
         if (func_80178970(s0) == 0) {
             return;
         }
-        ((void (*)(s32))func_80178D18)(s0);
+        func_80178D18((void *)s0);
         *(s32 *)(s0 + 0x1C) = 3;
         *(s32 *)(s0 + 0xDC) = 1;
         *(u16 *)(s0 + 0x34) = *(u16 *)(s0 + 0x34) + 1;
@@ -407,7 +407,7 @@ void func_801820E0(s32 a0) {
         break;
     case 1:
         if (func_80178970(a0) != 0) {
-            ((void (*)(s32))func_80178D18)(a0);
+            func_80178D18((void *)a0);
             ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val = 0;
             ((Unkstruct_801202A0 *)a0)->unk34 = ((Unkstruct_801202A0 *)a0)->unk34 + 1;
         }

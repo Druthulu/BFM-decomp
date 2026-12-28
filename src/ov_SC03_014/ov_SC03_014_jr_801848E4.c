@@ -76,13 +76,13 @@ void func_80184A08(s32 a0) {
             break;
         case 1:
             if (func_801789AC(a0) == 1) {
-                ((void (*)(s32))func_80178D18)(a0);
+                func_80178D18((void *)a0);
                 ((Unkstruct_801202A0 *)a0)->unk34 = 3;
             }
             break;
         case 2:
             if (func_801789AC(a0) == 1) {
-                ((void (*)(s32))func_80178D18)(a0);
+                func_80178D18((void *)a0);
                 ((Unkstruct_801202A0 *)a0)->unk34 = 4;
             }
             break;
@@ -197,7 +197,7 @@ s32 param_1;
     s32 ret;
 
     if (func_80178970(param_1) != 0) {
-        ((void (*)(void *))func_80178D18)((void *)param_1);
+        func_80178D18((void *)param_1);
         if (((Unkstruct_801202A0 *)param_1)->unk34 >= 6) {
             func_80029514(0x2C6);
             func_800D0F4C(0x5F);
@@ -327,7 +327,7 @@ s32 param_1;
         break;
     case 5:
         if (func_80178970(param_1) != 0) {
-            ((void (*)(s32))func_80178D18)(param_1);
+            func_80178D18((void *)param_1);
             ((Unkstruct_801202A0 *)param_1)->unk34 = 0;
             CAST_SIGN(u16, param_1, 2) += 1;
         }
@@ -402,7 +402,7 @@ void func_80185380(s32 param_1) {
         break;
     case 1:
         if (func_801789AC(param_1) != 0) {
-            ((void (*)(void *))func_80178D18)((void *)param_1);
+            func_80178D18((void *)param_1);
             ((Unkstruct_801202A0 *)param_1)->unk34 = ((Unkstruct_801202A0 *)param_1)->unk34 + 1;
             *(u16 *)(((Unkstruct_801202A0 *)param_1)->unkD8.val + 0x34) = 1;
             func_80029514(0x2DA);
@@ -2367,7 +2367,7 @@ void *arg0;
     if (engData_801A5870 != 0) {
         return;
     }
-    ((void (*)(void *))func_80178D18)(arg0);
+    func_80178D18(arg0);
     ((Unkstruct_801202A0 *)arg0)->unk34 = ((Unkstruct_801202A0 *)arg0)->unk34 + 1;
     func_80029514(0x2D0);
 }
@@ -2649,7 +2649,7 @@ void func_80189C7C(void *a0) {
 
 /* Declarations copied VERBATIM from src/ov_SC03_014/ov_SC03_014_jr_801848E4.c
  * (lines 43, 45, 58, 65, 2528, 2538, 2712, 3177, 3282).
- * Type mismatches resolved by casting AT THE USE (func_80178D18). */
+ */
 extern s32 guess_TestGameFlag(s32 arg);
 
 void func_80189DC8(void *arg0) {
@@ -2658,7 +2658,7 @@ void func_80189DC8(void *arg0) {
     ptr = ((Unkstruct_80189DC8 *)arg0)->blkDC.f.unkDC.val;
 
     if (func_801789AC(arg0) != 0) {
-        ((void (*)(void *))func_80178D18)(arg0);
+        func_80178D18(arg0);
 
         if ((u8)guess_TestGameFlag(D_801E2FF0[((Unkstruct_80189DC8_2 *)ptr)->unkA]) != 0) {
             if (D_801E2FF0[((Unkstruct_80189DC8_2 *)ptr)->unkA] == 0x54) {

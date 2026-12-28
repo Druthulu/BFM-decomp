@@ -71,7 +71,7 @@ void func_80186B24(s32 param_1) {
         func_801871C0((void *)param_1, 5, 5);
     }
     if (func_801789AC(param_1) == 1) {
-        ((void (*)(s32))func_80178D18)(param_1);
+        func_80178D18((void *)param_1);
         v1 = ((Unkstruct_801202A0 *)param_1)->unkCC.val;
         ((Unkstruct_801202A0 *)param_1)->unk2 = 3;
         ((Unkstruct_801202A0 *)param_1)->unk1C = 0x5A;

@@ -534,7 +534,7 @@ void func_80182B54(void *a0)
         break;
     case 2:
         if (func_80178970(a0) != 0) {
-            ((void (*)(s32))func_80178D18)(a0);
+            func_80178D18(a0);
             ((Unkstruct_801202A0 *)a0)->unk2 = 1;
             ((Unkstruct_801202A0 *)a0)->unk34 = 0;
         }
@@ -555,7 +555,7 @@ void func_80182B54(void *a0)
         break;
     case 5:
         if (func_80178970(a0) != 0) {
-            ((void (*)(s32))func_80178D18)(a0);
+            func_80178D18(a0);
             func_80182820(a0);
         }
         break;

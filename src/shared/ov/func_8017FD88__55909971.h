@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8017FD88(Unkstruct_801202A0 *arg0) {
     if (func_801789AC(arg0) != 0) {
-        ((void (*)(s32))func_80178D18)((s32)arg0);
+        func_80178D18(arg0);
         arg0->unk2 = 0xB;
         arg0->unk34 = 0;
         guess_ShowObjectModel((s32)arg0);

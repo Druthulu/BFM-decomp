@@ -1595,7 +1595,7 @@ void func_801815F0(void *a0)
  *   func_8016AA50   TU:1791 `void (s32,s32)`
  *   func_80178970   TU:2526 `int (void)`
  *   func_80178B18   TU:2527 `s32 (s32,s32)`
- *   func_80178D18   TU:2534 `void (void)`
+ *   func_80178D18   `void (Unkstruct_801202A0 *)`
  *   guess_SetGameFlag   TU:500  `void (s32,s32)`
  *   guess_TickWaitTimer   TU:3912 `s32 (s32)`
  *   func_801819F0   TU:4178 defined in this TU as `void (s32 *)`
@@ -1675,7 +1675,7 @@ L8018384C:
     if (func_80178970(a0) == 0) {
         return;
     }
-    ((void (*)(s32))func_80178D18)((s32)a0);
+    func_80178D18(a0);
     ((Unkstruct_801202A0 *)a0)->unk34 = ((Unkstruct_801202A0 *)a0)->unk34 + 1;
     ((Unkstruct_801202A0 *)*(s32 *)((s32)a0 + 0x64))->extD.kSC02_027_8018339C.unk100 = 1;
     guess_SetGameFlag(((u16 *)&D_801A4DC4)[((Unkstruct_801202A0 *)*(s32 *)((s32)a0 + 0x64))->unk70], 1);
@@ -2217,7 +2217,7 @@ void func_80182794(void *a0) {
         return;
     }
 
-    ((void (*)(s32))func_80178D18)((s32)a0);
+    func_80178D18(a0);
 
     flag = 0;
     for (i = 0; i < 4; i++) {
@@ -2247,7 +2247,7 @@ void func_80182794(void *a0) {
 
 void func_801828A0(void *a0) {
     if (func_80178970(a0) != 0) {
-        ((void (*)(s32))func_80178D18)((s32)a0);
+        func_80178D18(a0);
         func_801822D0(a0);
     }
 }
@@ -2479,7 +2479,7 @@ void func_80182F88(s32 param) {
     s32 local;
 
     if (func_80178970(param) != 0) {
-        ((void (*)(s32))func_80178D18)(param);
+        func_80178D18((void *)param);
         local = ((Unkstruct_801202A0 *)param)->blkDC.f.unkDC.val;
         func_800D1724(local);
     }

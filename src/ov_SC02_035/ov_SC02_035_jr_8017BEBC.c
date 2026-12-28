@@ -3690,7 +3690,7 @@ void func_80183D78(void *arg0) {
  * (2) `s32 sp10[4]; s32 sp20;` in THAT declaration order => sp+0x10 / sp+0x20; the
  *     3 halfword fields are written `*(s16 *)((s32)sp10 + 0x2/0x6/0xA)` — same form
  *     as the matched siblings (src/ov_SC03_099/ov_SC03_099_jr_8017BEBC.c:4779).
- * (3) The TU declares `extern void func_80183E68(s32 *, s32, s32);` at file scope
+ * (3) The TU declares `extern s32 *func_80183E68(s32 *, s32, s32);` at file scope
  *     3x (:5197 :5285 :5319), so an `s32 *` return is a HARD cc1 `conflicting types`
  *     error. The trailing `addu $v0,$s0,$zero` therefore comes from a $2-pinned temp.
  * (4) The pin is load-bearing twice: pinning the POST-CALL temp to $v0 is what stops
@@ -3702,7 +3702,7 @@ void func_80183D78(void *arg0) {
  * Verified: spliced into the real TU, cc1 emits the identical instruction stream and
  * exactly the same 10 diagnostics as the unmodified TU (zero new). */
 
-void func_80183E68(s32 *a0, s32 a1, s32 a2) {
+s32 *func_80183E68(s32 *a0, s32 a1, s32 a2) {
     s32 sp10[4];
     s32 sp20;
     s16 *q;
@@ -3726,8 +3726,7 @@ void func_80183E68(s32 *a0, s32 a1, s32 a2) {
     func_8012B77C((s32)&sp20, a1 + 4, (s32)sp10);
     rv = sp20;
     *a0 = rv;
-    rv = (s32)a0;
-    __asm__ __volatile__("" : : "r" (rv));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-copy-pref
+    return a0;
 }
 
 #define SHARED_FN func_80183F14

@@ -264,7 +264,7 @@ void func_8017D110(s32 param_1)
  * and func_8017D588 (ov_SC04_016_jr_8017BEBC.c:3337): same `(pad & 0x840) || !func_800CF8B4()`
  * guard, same `guess_TestGameFlag(id) & 0xFF` cascade, same shared `+2` increment tail.
  * Arity mismatches vs the TU's file-scope decls (func_8017B368 / func_8017B490 declared with one
- * parameter, func_80178D18 declared (void)) are resolved by CASTING AT THE USE — the idiom this
+ * parameter) are resolved by CASTING AT THE USE — the idiom this
  * TU family already banks — so nothing here conflicts with the decls at lines 2536/2546/2623. */
 
 void func_8017D518(void *a0)
@@ -305,7 +305,7 @@ void func_8017D518(void *a0)
         if (func_801789AC(ent) == 0) {
             return;
         }
-        ((void (*)(s32))func_80178D18)(ent);
+        func_80178D18((void *)ent);
     }
     ((Unkstruct_801202A0 *)a0)->unk2 = ((Unkstruct_801202A0 *)a0)->unk2 + 1;
 }

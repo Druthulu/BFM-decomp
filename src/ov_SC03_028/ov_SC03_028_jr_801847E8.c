@@ -60,7 +60,7 @@ void func_801847E8(s32 param_1)
     ((Unkstruct_801202A0 *)param_1)->unkF8.val = 0;
 check:
     if (func_801789AC(param_1) != 0) {
-        ((void (*)(s32))func_80178D18)(param_1);
+        func_80178D18((void *)param_1);
         ((Unkstruct_801202A0 *)param_1)->unk2 = 1;
         ((Unkstruct_801202A0 *)param_1)->extD.kSC03_028_80184A40.unk100 = 0;
         ((void (*)(void))func_80175414)();

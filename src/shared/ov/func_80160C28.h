@@ -5,7 +5,7 @@ void func_80160C28(Unkstruct_80126B58 *arg0)
     RenderHead *p;
     RenderHead *q;
     register Unkstruct_80126B58 *a __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
-    if (KR_AS(s32, func_80161208)() == 0) {
+    if (func_80161208(arg0) == 0) {
         arg0->unk238.val += 0x1c000;
         p = (RenderHead *)arg0->unk20.val;
         p->unk10.w.unk10.u =

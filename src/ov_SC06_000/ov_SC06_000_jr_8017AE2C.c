@@ -3235,7 +3235,7 @@ void func_80183790(void *param_1)
 
 void func_801837DC(void *a0) {
     if (func_80178970(a0) != 0) {
-        ((void (*)(void *))func_80178D18)(a0);
+        func_80178D18(a0);
         func_801828FC(a0);
     }
 }
@@ -3260,7 +3260,7 @@ void func_80183884(s32 arg0) {
         if (func_80178970(arg0) == 0) {
             return;
         }
-        ((void (*)(s32))func_80178D18)(arg0);
+        func_80178D18((void *)arg0);
         ((s32 (*)(s32))func_801831E4)(arg0);
         D_801AECB0 = 1;
         ((void (*)(s32))func_80182A90)(arg0);
@@ -4069,7 +4069,7 @@ void func_80184F68(s32 arg0) {
         if (engData_801A5870 != 0) {
             return;
         }
-        ((void (*)(s32))func_80178D18)(arg0);
+        func_80178D18((void *)arg0);
         ((Unkstruct_801202A0 *)arg0)->unk34 = ((Unkstruct_801202A0 *)arg0)->unk34 + 1;
     }
 }

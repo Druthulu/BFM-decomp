@@ -10,27 +10,25 @@ s32 func_8014E048(Unkstruct_80126B58 *param_1, u16 * param_2, u16 * param_3)
     s32 t2;
     Unkstruct_80126B58 *p1;
     register s32 h __asm__("$4");   /* a0 — the b[0]-store copy temp (RC-4b) */  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
-    register u16 *p3 __asm__("$7");   /* a3 — force the addu a3,a2 copy to materialize (RC-3) */  // !FAKE: pin $7 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
     Unkstruct_801202A0 *psVar11;
     s32 sVar7;
     s16 sVar8;
     u32 uVar10;
     short a[3];
     short b[3];
-    __asm__("addu %0,%1,$zero" : "=r"(p3) : "r"(param_3));  // !FAKE: instruction addu — NEEDED DIFFERS (P36 rung B headers1) wall:no-c-spelling
-    w0 = p3[0];
+    w0 = param_3[0];
     w1 = param_2[0];
     dx = w0 - w1;
     p1 = (s32)param_1;
     __asm__ __volatile__("" : : "r"(p1), "r"(param_2));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B headers1) wall:no-c-spelling
-    w0 = p3[2];
+    w0 = param_3[2];
     w1 = param_2[2];
     dz = w0 - w1;
     if ((short)(dx | dz) != 0) {
         h = dx;
         b[0] = (short)h;
-        b[1] = p3[1] - param_2[1];
-        t2 = p3[2] - param_2[2];
+        b[1] = param_3[1] - param_2[1];
+        t2 = param_3[2] - param_2[2];
         b[2] = t2;
         b[0] = -(short)dx;
         b[2] = -t2;
@@ -39,7 +37,7 @@ s32 func_8014E048(Unkstruct_80126B58 *param_1, u16 * param_2, u16 * param_3)
             if ((psVar11->unk5C.h.unk5C & 0x1000U) != 0) {
                 sVar8 = (s16)dz;
                 if (psVar11->unk58 != 0) {
-                    if (((s32 (*)(s32, s32, u16 *))func_80135A4C)(psVar11->unk20.val, psVar11->unk58, param_2) != 0) {
+                    if (func_80135A4C((Unkstruct_8001C9D0 *)psVar11->unk20.val, psVar11->unk58, (Vec3s *)param_2, (Vec3s *)param_3) != 0) {
                         s32 ndz = psVar11->unk4.i.hi.u - p1->unk4.i.hi.u;
                         s32 ndx = psVar11->unkC.i.hi.u - p1->unkC.i.hi.u;
                         sVar7 = (s16)ratan2((s32)sVar8, (s32)(s16)dx);

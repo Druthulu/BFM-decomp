@@ -4,7 +4,7 @@
 s32 func_8012EF70(s32 a0, Vec3s *a1) {
     s32 sp10;
     register s32 v1 __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B t8_hdr1) wall:decl-change
-    KR_AS(s32, guess_WorldToScreenFlag)(a0);
+    guess_WorldToScreenFlag((void *)a0, a1);
     {
         register s32 *p __asm__("$3") = &sp10;  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B t8_hdr1) wall:decl-change
         gte_stszotz(p);

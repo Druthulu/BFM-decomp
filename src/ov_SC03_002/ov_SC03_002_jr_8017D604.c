@@ -1255,7 +1255,7 @@ void func_80181280(void *a0) {
     extern u8 D_80189874[];
 
     if (func_80178970(a0) != 0) {
-        ((void (*)(s32))func_80178D18)((s32)a0);
+        func_80178D18(a0);
         ((Unkstruct_801202A0 *)a0)->unk2 = 2;
         guess_StartActorSequence((s32)a0, (s32)&D_801BD368);
         guess_ShowObjectModel((s32)a0);

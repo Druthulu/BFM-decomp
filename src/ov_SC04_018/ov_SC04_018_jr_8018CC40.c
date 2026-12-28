@@ -48,7 +48,7 @@ void func_8018CC40(void *a0)
         break;
     case 2:
         if (func_80178970(a0) != 0) {
-            ((void (*)(s32))func_80178D18)(a0);
+            func_80178D18(a0);
             ((Unkstruct_801202A0 *)a0)->unk2 = 1;
             ((Unkstruct_801202A0 *)a0)->unk34 = 0;
         }
@@ -69,7 +69,7 @@ void func_8018CC40(void *a0)
         break;
     case 5:
         if (func_80178970(a0) != 0) {
-            ((void (*)(s32))func_80178D18)(a0);
+            func_80178D18(a0);
             func_8018C90C(a0);
         }
         break;
@@ -140,7 +140,7 @@ void func_8018CDEC(void) {
                     do { } while (0);  // !FAKE: do-while
                     d = rb - 0x14;
                     D_801E79D8.unk04 = (&D_801E3EA4)[d >> 1];
-                    ((void (*)(s32))func_800D0F0C)(sc);
+                    func_800D0F0C(sc, m);
                     D_801E79D8.unk00 = 1;
                     return;
                 }

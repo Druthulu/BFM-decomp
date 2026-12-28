@@ -127,7 +127,7 @@ void *arg0;
 {
 
     if (func_80178970(arg0) != 0) {
-        ((void (*)(s32))func_80178D18)((s32)arg0);
+        func_80178D18(arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 1;
         guess_SetObjectPosAndYaw((s32)arg0, (s32)&D_801835A4);
         guess_StartActorSequence((s32)arg0, (s32)&D_8018DC00);

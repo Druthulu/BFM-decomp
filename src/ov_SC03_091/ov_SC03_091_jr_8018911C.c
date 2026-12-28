@@ -1568,7 +1568,7 @@ void func_8018BA68(s32 param) {
     s32 local;
 
     if (func_80178970(param) != 0) {
-        ((void (*)(s32))func_80178D18)(param);
+        func_80178D18((void *)param);
         local = ((Unkstruct_801202A0 *)param)->blkDC.f.unkDC.val;
         func_800D1724(local);
     }

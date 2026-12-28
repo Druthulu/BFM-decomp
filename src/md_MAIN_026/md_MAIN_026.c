@@ -381,6 +381,6 @@ void func_800CB900(void *arg0, SVECTOR *trns, u16 *vsrc, u16 *dsrc, u32 *oncep, 
     L.q28 = t | 0x680;
     L.q2C = t + 0x6BF;
     L.q30 = L.q2C;
-    func_800174DC();
+    func_800174DC(&L);
 }
 

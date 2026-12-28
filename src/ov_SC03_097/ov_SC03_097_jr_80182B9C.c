@@ -985,31 +985,30 @@ s32 func_80184F30(s32 a0, s16 a1) {
     }
 }
 
-void func_80184FB0(s16 *a0, s32 a1) {
+u8 *func_80184FB0(s16 *a0, s32 a1) {
     u8 *sub;
-    register u8 *v0 __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B tus9) wall:expand-void-return
+    u8 *v0;
     u8 c;
 
     v0 = func_801290DC(0x44, (u8 *)a0);
-    if (v0 != NULL) {
-        sub = *(u8 **)((s32)v0 + 0x20);
-        ((Unkstruct_80184FB0 *)sub)->head.unk20.u = (u32)&D_8019EAD4;
-        ((Unkstruct_80184FB0 *)sub)->head.unk28.w.unk28.u = 0x290;
-        ((Unkstruct_80184FB0 *)sub)->head.unk28.w.unk2A.u = 0x1A0;
-        ((Unkstruct_80184FB0 *)sub)->head.unk24.b.unk27.u = 0x70;
-        ((Unkstruct_80184FB0 *)sub)->head.unk18.w.unk1A.u = 1;
-        ((Unkstruct_80184FB0 *)sub)->head.unk18.w.unk18.u = 1;
-        ((Unkstruct_80184FB0 *)sub)->head.unk4.u |= 0x50000000;
-        ((Unkstruct_80184FB0_2 *)v0)->unk1C.u = 1;
-        ((Unkstruct_80184FB0_2 *)v0)->unk2C.val.u = a1;
-        c = a1;
-        ((Unkstruct_80184FB0 *)sub)->head.unk24.b.unk26 = c;
-        ((Unkstruct_80184FB0 *)sub)->head.unk24.b.unk25.u = c;
-        ((Unkstruct_80184FB0 *)sub)->head.unk24.b.unk24.u = c;
-    } else {
-        v0 = NULL;
+    if (v0 == NULL) {
+        return NULL;
     }
-    __asm__ volatile("" : : "r"(v0));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B tus9) wall:expand-void-return
+    sub = *(u8 **)((s32)v0 + 0x20);
+    ((Unkstruct_80184FB0 *)sub)->head.unk20.u = (u32)&D_8019EAD4;
+    ((Unkstruct_80184FB0 *)sub)->head.unk28.w.unk28.u = 0x290;
+    ((Unkstruct_80184FB0 *)sub)->head.unk28.w.unk2A.u = 0x1A0;
+    ((Unkstruct_80184FB0 *)sub)->head.unk24.b.unk27.u = 0x70;
+    ((Unkstruct_80184FB0 *)sub)->head.unk18.w.unk1A.u = 1;
+    ((Unkstruct_80184FB0 *)sub)->head.unk18.w.unk18.u = 1;
+    ((Unkstruct_80184FB0 *)sub)->head.unk4.u |= 0x50000000;
+    ((Unkstruct_80184FB0_2 *)v0)->unk1C.u = 1;
+    ((Unkstruct_80184FB0_2 *)v0)->unk2C.val.u = a1;
+    c = a1;
+    ((Unkstruct_80184FB0 *)sub)->head.unk24.b.unk26 = c;
+    ((Unkstruct_80184FB0 *)sub)->head.unk24.b.unk25.u = c;
+    ((Unkstruct_80184FB0 *)sub)->head.unk24.b.unk24.u = c;
+    return v0;
 }
 
 void func_80185054(s32 a0) {

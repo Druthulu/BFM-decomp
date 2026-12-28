@@ -425,7 +425,7 @@ void func_8017DB54(int param_1)
         if (func_801789AC(param_1) == 0) {
             return;
         }
-        ((void (*)(s32))func_80178D18)(param_1);
+        func_80178D18((void *)param_1);
     }
     *(u16 *)(param_1 + 2) = *(u16 *)(param_1 + 2) + 1;
 }

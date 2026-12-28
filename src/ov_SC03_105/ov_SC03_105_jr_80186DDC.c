@@ -87,7 +87,7 @@ void func_80186DDC(void *arg0)
         ((Unkstruct_801202A0 *)ent)->unkFE.h = 2;
     }
     if (func_801789AC(ent) == 1) {
-        ((void (*)(s32))func_80178D18)(ent);
+        func_80178D18((void *)ent);
         ((Unkstruct_801202A0 *)ent)->unk2 = 0xA;
     }
 }

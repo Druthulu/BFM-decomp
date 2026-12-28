@@ -1022,7 +1022,7 @@ void func_8018D0E4(void) {
                     __asm__("" : "=r"(sc) : "0"(sc));  // !FAKE: launder — NEEDED DIFFERS (P36 rung B tus9) wall:greg-priority
                     d = rb - 0x14;
                     D_801EF318.unk04 = (&D_801EB6D8)[d >> 1];
-                    ((void (*)(s32))func_800D0F0C)(sc);
+                    func_800D0F0C(sc, m);
                     D_801EF318.unk00 = 1;
                     return;
                 }

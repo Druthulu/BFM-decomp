@@ -191,7 +191,7 @@ void * arg0;
 {
 
     if (func_80178970(arg0) != 0) {
-        ((void (*)(s32))func_80178D18)((s32)arg0);
+        func_80178D18(arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 12;
         func_80184CB8(arg0, &D_8019224C);
     }
@@ -213,7 +213,7 @@ void *arg0;
 {
 
     if (func_80178970(arg0) != 0) {
-        ((void (*)(s32))func_80178D18)((s32)arg0);
+        func_80178D18(arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 2;
         ((void (*)(s32, s32))guess_StartActorSequence)((int)arg0, (int)&D_801B99A8);
         ((Unkstruct_801202A0 *)arg0)->unk34 = 2;
@@ -224,7 +224,7 @@ void func_80184560(arg0)
 void *arg0;
 {
     if (func_80178970(arg0) != 0) {
-        ((void (*)(s32))func_80178D18)((s32)arg0);
+        func_80178D18(arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 9;
         ((void (*)(s32, s32))guess_StartActorSequence)((s32)arg0, (s32)&D_801B99A8);
         ((Unkstruct_801202A0 *)arg0)->unk34 = 2;
@@ -878,7 +878,7 @@ void func_80185664(void *a0) {
         break;
     case 2:
         if (func_80178970(a0) != 0) {
-            ((void (*)(s32))func_80178D18)((s32)a0);
+            func_80178D18(a0);
             ((Unkstruct_801202A0 *)a0)->unk34 = 0;
         }
         break;

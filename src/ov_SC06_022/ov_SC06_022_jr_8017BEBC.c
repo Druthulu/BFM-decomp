@@ -1412,7 +1412,7 @@ void func_8017F704(s32 arg0)
     }
 
     if (func_80178970(arg0) != 0) {
-        ((void (*)(s32))func_80178D18)(arg0);
+        func_80178D18((void *)arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = ((Unkstruct_801202A0 *)arg0)->unk2 + 1;
     }
 }

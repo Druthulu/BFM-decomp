@@ -31,7 +31,7 @@ void func_8017ECB4(s32 a0)
         break;
     }
     if (((((Unkstruct_801202A0 *)a0)->unk34) >= 2) && (func_80178970(a0) != 0)) {
-        ((void (*)(s32))func_80178D18)(a0);
+        func_80178D18((void *)a0);
         func_8017E1BC(a0);
     }
 }

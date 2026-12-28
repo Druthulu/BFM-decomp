@@ -1127,8 +1127,7 @@ void func_8017F5D8(s32 arg0)
     ((Unkstruct_8011DB30 *)s1)->unk14.val.s = v0;
     ((Unkstruct_8011DB30 *)s1)->unk18.val.s = v1;
 
-    /* Call update function (target passes no argument registers) */
-    ((void (*)(void))guess_AddVelocityToPos)();
+    guess_AddVelocityToPos((S800D22E4 *)arg0);
 
     /* Opaque copy s0 -> a0 */
     a0 = s0 + 0;

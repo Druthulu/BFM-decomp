@@ -2000,7 +2000,7 @@ void func_801808E0(s32 param_1)
     register s32 d __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-copy-merge
     s32 a1, a2;
 
-    if (((s32 (*)(void))guess_TickWaitTimer)() == 1) {
+    if (guess_TickWaitTimer((Unkstruct_801202A0 *)param_1) == 1) {
         d = param_1;
         if (((Unkstruct_801202A0 *)param_1)->unk70 & 0x8000) { a1 = 0x40000; a2 = 0xC0000; }
         else                                   { a1 = 0x9000;  a2 = 0x20000; }
@@ -2420,7 +2420,7 @@ void func_80181464(void *a0) {
 
 /* Declarations copied VERBATIM from src/ov_SC03_014/ov_SC03_014_jr_801848E4.c
  * (lines 43, 45, 58, 65, 2528, 2538, 2712, 3177, 3282).
- * Type mismatches resolved by casting AT THE USE (func_80178D18). */
+ */
 extern s32 guess_TestGameFlag(s32 arg);
 
 void func_801815B0(void *arg0) {
@@ -2430,7 +2430,7 @@ void func_801815B0(void *arg0) {
     ptr = ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val;
 
     if (func_801789AC(arg0) != 0) {
-        ((void (*)(void *))func_80178D18)(arg0);
+        func_80178D18(arg0);
 
         if ((u8)guess_TestGameFlag(D_801AC7C4[((Unkstruct_8017DF78 *)ptr)->unkA]) != 0) {
             if (D_801AC7C4[((Unkstruct_8017DF78 *)ptr)->unkA] == 0x54) {

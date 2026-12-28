@@ -707,7 +707,7 @@ void func_8017E80C(void *arg0) {
         return ((s32 (*)(s32, void *, void *, s32))func_8012D5E4)(arg0, &D_80183DCC[0], &D_80183DCC[8], 10) != 0;
     }
 
-void func_8017E8D8(s32 *a0, s32 a1, s32 a2) {
+s32 *func_8017E8D8(s32 *a0, s32 a1, s32 a2) {
     s32 sp10[4];
     s32 sp20;
     s16 *q;
@@ -738,8 +738,7 @@ void func_8017E8D8(s32 *a0, s32 a1, s32 a2) {
     func_8012B77C((s32)&sp20, a1 + 4, (s32)sp10);
     rv = sp20;
     *a0 = rv;
-    rv = (s32)a0;
-    __asm__ __volatile__("" : : "r" (rv));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-copy-pref
+    return a0;
 }
 
 #define SHARED_FN func_8017E9A8

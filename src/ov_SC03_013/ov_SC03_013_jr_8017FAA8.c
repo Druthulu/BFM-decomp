@@ -86,7 +86,7 @@ void func_8017FAA8(s32 param_1) {
         break;
     }
     if (func_80178970(param_1) != 0) {
-        ((void (*)(s32))func_80178D18)(param_1);
+        func_80178D18((void *)param_1);
         func_80029514(0x3d4);
         guess_FreeActor((void *)param_1);
     }

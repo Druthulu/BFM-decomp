@@ -846,8 +846,7 @@ s32 func_80180A08(s32 param_1, u16 param_2)
 }
 
 
-void func_80180AC4(s32 arg0, s32 arg1) {
-    register s32 ret __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B tus9) wall:expand-void-return
+s32 func_80180AC4(s32 arg0, s32 arg1) {
     s32 a2 = arg0;
     s32 dz = ((Unkstruct_801202A0 *)a2)->unkC.i.hi.s - 0x3C0;
     s32 dzsq = dz * dz;
@@ -857,16 +856,13 @@ void func_80180AC4(s32 arg0, s32 arg1) {
     }
     dzsq += dy * dy;
     if (dzsq < arg1) {
-        ret = 0;
-        goto out;
+        return 0;
     }
     ((Unkstruct_801202A0 *)a2)->unk10.val = 0;
     ((Unkstruct_801202A0 *)a2)->unk18.val = 0;
     ((Unkstruct_801202A0 *)a2)->unk4.i.hi.u -= dy >> 5;
     CAST_SIGN(u16, a2, 0xE) -= dz >> 5;
-    ret = 1;
-out:
-    __asm__ __volatile__("" :: "r"(ret));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B tus9) wall:expand-void-return
+    return 1;
 }
 
 
@@ -1830,7 +1826,7 @@ void func_801828DC(s32 a0) {
 
     if (func_801789AC(a0) != 0) {
         if (engData_801A5870 == 0) {
-            ((void (*)(s32))func_80178D18)(a0);
+            func_80178D18((void *)a0);
         }
     }
 }

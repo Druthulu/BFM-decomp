@@ -869,7 +869,7 @@ void func_8017E430(s32 *a0)
 void func_8017E48C(s32 *param_1)
 {
     if (func_80178970(param_1) != 0) {
-        ((void (*)(s32 *))func_80178D18)(param_1);
+        func_80178D18(param_1);
         *(u16 *)((s32)param_1 + 2) = 3;
         guess_RequestSound(0xC11, 0);
     }

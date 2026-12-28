@@ -1,0 +1,2 @@
+file	func	callee	register	note
+src/ov_SC05_008/ov_SC05_008_jr_8017AE2C.c	func_8017E464	func_8017E850	$a1	no argument: $a1 is the callee's local `flags`, unset when no case matches; its second parameter was wrong and is removed (T45.c3, lying_exceptions.tsv UNINIT-LOCAL)

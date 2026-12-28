@@ -554,7 +554,7 @@ s32 a0;
 void func_8017F1FC(s32 param_1) {
     s16 h;
     if (func_801789AC(param_1) != 0) {
-        ((void (*)(s32))func_80178D18)(param_1);
+        func_80178D18((void *)param_1);
         func_801746A4();
         h = (s16)((Unkstruct_801202A0 *)param_1)->unk2;
         ((Unkstruct_801202A0 *)param_1)->unk1C = 0x10;
@@ -719,7 +719,7 @@ void func_8017F5D4(s32 a0)
 
 void func_8017F61C(s32 param_1) {
     if (func_801789AC(param_1) != 0) {
-        ((void (*)(s32))func_80178D18)(param_1);
+        func_80178D18((void *)param_1);
         func_801746A4();
         *(s32 *)(param_1 + 0x1C) = 0x10;
         *(s16 *)(param_1 + 2) = 6;

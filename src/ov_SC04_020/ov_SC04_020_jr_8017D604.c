@@ -339,7 +339,7 @@ void func_8017EE50(s32 obj) {
         break;
     case 6:
         if (func_801789AC(obj) != 0) {
-            ((void (*)(s32))func_80178D18)(obj);
+            func_80178D18((void *)obj);
             ((void (*)(s32 *, s32))guess_StartActorSequence)((s32 *)obj, (s32)&D_8019C0B4);
             func_8018146C(obj);
             ((Unkstruct_801202A0 *)obj)->unk34 = 2;
@@ -387,7 +387,7 @@ void func_8017F0DC(s32 obj) {
         break;
     case 2:
         if (func_80178970(obj) != 0) {
-            ((void (*)(s32))func_80178D18)(obj);
+            func_80178D18((void *)obj);
             ((Unkstruct_801202A0 *)obj)->unk2 = 2;
             ((Unkstruct_801202A0 *)obj)->unk34 = 0;
             guess_HideObjectModel((u8 *)obj);
@@ -1018,7 +1018,7 @@ void func_80180A6C(void *a0) {
     extern u8 D_801875FC[];
 
     if (func_80178970(a0) != 0) {
-        ((void (*)(s32))func_80178D18)((s32)a0);
+        func_80178D18(a0);
         ((Unkstruct_801202A0 *)a0)->unk2 = 2;
         guess_StartActorSequence((s32)a0, (s32)&D_801A81BC);
         guess_ShowObjectModel((s32)a0);
@@ -1791,7 +1791,7 @@ void func_80181E40(void *a0) {
         break;
     case 2:
         if (func_80178970(a0) != 0) {
-            ((void (*)(s32))func_80178D18)((s32)a0);
+            func_80178D18(a0);
             ((Unkstruct_801202A0 *)a0)->unk34 = 0;
         }
         break;

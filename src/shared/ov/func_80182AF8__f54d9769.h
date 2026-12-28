@@ -3,7 +3,7 @@
 void func_80182AF8(Unkstruct_801202A0 *a0) {
     extern s16 aD801B9AA8_80182AF8 __asm__("D_801B9AA8");
     if (func_80178970(a0) != 0) {
-        ((void (*)(s32))func_80178D18)((s32)a0);
+        func_80178D18(a0);
         { u16 *q = &a0->unk2; *q = D_801E7020; }
         a0->unk34 = D_801E7022;
         guess_StartActorSequence((s32 *)a0, (s32)&aD801B9AA8_80182AF8);

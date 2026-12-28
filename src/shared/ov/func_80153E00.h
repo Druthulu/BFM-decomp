@@ -67,7 +67,7 @@ LAB_EC8:
     if (db0c < 2) goto LAB_AC;
     if (db0c == 2) goto LAB_FD4;
     if (db0c != 3) goto LAB_AC;
-    ((void (*)(void *))func_8014B310)(param_1);
+    func_8014B310(param_1);
 LAB_FA8:
     func_8014BC44(param_1, (s32)D_8011DB1A);
     guess_SpawnSmallObjectType1DAbove((void *)param_1, 1, (s32)D_8011DB1A);
@@ -75,7 +75,7 @@ LAB_FA8:
 LAB_FD4:
     func_8014BC44(param_1, (s32)D_8011DB1A);
     guess_SpawnSmallObjectType1DAbove((void *)param_1, 1, (s32)D_8011DB1A);
-    ((void (*)(void *))func_8014B310)(param_1);
+    func_8014B310(param_1);
     guess_SpawnSmallObjectAtOrigin(0x42, param_1, 0, 0);
     guess_SpawnSmallObject(0x42, (void *)param_1, 0x20, 0, 0, 1, 0);
     guess_SpawnSmallObject(0x42, (void *)param_1, 0, 0, 0x20, 1, 0);

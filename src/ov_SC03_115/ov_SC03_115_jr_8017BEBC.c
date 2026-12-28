@@ -345,7 +345,7 @@ void func_8017D948(s32 s0) {
     if (func_80178970(s0) == 0) {
         return;
     }
-    ((void (*)(s32))func_80178D18)(s0);
+    func_80178D18((void *)s0);
     ((Unkstruct_801202A0 *)s0)->unk2 = 1;
     if (((Unkstruct_801202A0 *)s0)->unk70 == 0) {
         *(s32 *)(((Unkstruct_801202A0 *)s0)->unk20.p + 4) |= 0x80000000;

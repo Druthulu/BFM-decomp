@@ -1713,7 +1713,7 @@ void func_8018213C(void *a0) {
         break;
     }
     if (func_80178970(a0) == 1) {
-        ((void (*)(s32))func_80178D18)((s32)a0);
+        func_80178D18(a0);
         ((Unkstruct_801202A0 *)a0)->unk2 = (s16)((Unkstruct_801202A0 *)a0)->unk2 + 1;
     }
 }

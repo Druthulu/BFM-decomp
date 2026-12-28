@@ -387,7 +387,7 @@ void func_8017DE08(s32 param_1) {
 
 void func_8017DE64(s32 a0) {
     if (func_80178970(a0) != 0) {
-        ((void (*)(s32))func_80178D18)(a0);
+        func_80178D18((void *)a0);
         *(s16 *)(a0 + 2) = 3;
     }
 }
@@ -637,7 +637,7 @@ s32 r;
   new_var = r;
   p += new_var;
   *((s8 *) p) = 0;
-  ((void (*)(void)) guess_FreeSmallObject)();
+  guess_FreeSmallObject(param_1);
 }
 
 

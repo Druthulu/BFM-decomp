@@ -815,7 +815,7 @@ block_126:
         func_80182324();
     }
     if (func_801789AC(arg0) != 0) {
-        ((void (*)(s32))func_80178D18)(arg0);
+        func_80178D18((void *)arg0);
         func_801746A4();
         *(s32*)(arg0 + 0x1c) = 0x10;
         *(u16*)(arg0 + 2) += 1;
@@ -884,7 +884,7 @@ void func_8018048C(s32 a0)
     }
     v0 = func_801789AC(a0);
     if (v0 != 0) {
-        ((void (*)(s32))func_80178D18)(a0);
+        func_80178D18((void *)a0);
         func_801746A4();
         *(s32 *)(a0 + 0x1c) = 0x10;
         *(u16 *)(a0 + 2) += 1;
@@ -1055,7 +1055,7 @@ void func_80180974(s32 a0)
     }
     v0 = func_801789AC(a0);
     if (v0 != 0) {
-        ((void (*)(s32))func_80178D18)(a0);
+        func_80178D18((void *)a0);
         func_801746A4();
         *(s32 *)(a0 + 0x1c) = 0x10;
         *(u16 *)(a0 + 2) = *(u16 *)(a0 + 2) + 1;
@@ -1146,40 +1146,35 @@ s32 func_80180BDC(Unkstruct_801202A0 *a0) {
     s32 v;
 
     p = a0->unkCC.p;
-    if (p == 0) {
-        return 0;
-    }
-    if (a0->unk1C == 0) {
-        v = *p++;
-        if (v == 0) {
-            /* §263: the target's `jal func_8012B200` delay slot is a bare `nop`,
-             * with NO `addu $a0,$s1,$zero` anywhere on this path -- the call takes
-             * NO argument here. Spelled through a cast so the fleet-wide
-             * `func_8012B200(u8 *)` prototype stays untouched (house idiom, cf.
-             * `((void (*)(void))guess_ApplyAccelAndVelocity)();` in src/shared/engine_core.h). */
-            ((void (*)(void))func_8012B200)();
-            return 0;
+    if (p != 0) {
+        if (a0->unk1C == 0) {
+            v = *p++;
+            if (v == 0) {
+                func_8012B200(a0);
+                return 0;
+            }
+            a0->unk1C = v;
+            ((Unkstruct_8001C9D0 *)a0->unk20.val)->head.unk10.w.unk12.u = *(u16 *)p;
+            p++;
+            *(s16 *)((u8 *)a0 + 0xE6) = *(u16 *)p;
+            p++;
+            guess_UpdateActorModelMatrix(a0);
+            a0->unkCC.val = (s32)p;
         }
-        a0->unk1C = v;
-        ((Unkstruct_8001C9D0 *)a0->unk20.val)->head.unk10.w.unk12.u = *(u16 *)p;
-        p++;
-        *(s16 *)((u8 *)a0 + 0xE6) = *(u16 *)p;
-        p++;
-        guess_UpdateActorModelMatrix(a0);
-        a0->unkCC.val = (s32)p;
+        /* LOAD-BEARING zero-byte fence (§5a / §34 toolkit) -- do not delete.
+         * Without it reorg's `fill_eager_delay_slots` steals this join block's head
+         * insn (`addu $a0,$s1,$zero`, the guess_SetVelocityXZFromLocal arg copy sched1 hoisted here,
+         * §193-D/§201-C) into the `bnez` delay slot above and redirects the branch
+         * past the now-redundant `lw $v0,0x1C($s1)` -- 2 mismatches (branch offset
+         * 0x16 vs 0x14 + a stolen slot the target leaves `nop`). An ASM_INPUT insn at
+         * the head of the thread makes reorg.c `stop_search_p` halt the filler. */
+        __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B t8_tus2) wall:dbr-delay-fill
+        a0->unk1C -= 1;
+        guess_SetVelocityXZFromLocal(a0, (u8 *)a0 + 0xDC);
+        guess_ApplyAccelAndVelocity(a0);
+        return 1;
     }
-    /* LOAD-BEARING zero-byte fence (§5a / §34 toolkit) -- do not delete.
-     * Without it reorg's `fill_eager_delay_slots` steals this join block's head
-     * insn (`addu $a0,$s1,$zero`, the guess_SetVelocityXZFromLocal arg copy sched1 hoisted here,
-     * §193-D/§201-C) into the `bnez` delay slot above and redirects the branch
-     * past the now-redundant `lw $v0,0x1C($s1)` -- 2 mismatches (branch offset
-     * 0x16 vs 0x14 + a stolen slot the target leaves `nop`). An ASM_INPUT insn at
-     * the head of the thread makes reorg.c `stop_search_p` halt the filler. */
-    __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B t8_tus2) wall:dbr-delay-fill
-    a0->unk1C -= 1;
-    guess_SetVelocityXZFromLocal(a0, (u8 *)a0 + 0xDC);
-    guess_ApplyAccelAndVelocity(a0);
-    return 1;
+    return 0;
 }
 
 

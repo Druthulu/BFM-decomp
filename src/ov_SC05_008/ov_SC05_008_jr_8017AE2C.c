@@ -857,7 +857,7 @@ void func_8017E354(s32 param_1) {
 void func_8017E464(s32 param_1) {
     /* [T51/§103] decls scoped into the body: this TU already declares
        func_8017E6A4()/func_8017EAE4(s32)/D_801A10xx at file scope above the
-       INCLUDE_ASM, and defines func_8017E850(s32,s32)/func_8017EAB0(s32)
+       INCLUDE_ASM, and defines func_8017E850(s32)/func_8017EAB0(s32,s32)
        BELOW it -- so every spelling here is the TU's own (law 2). */
 
     s32 p;
@@ -883,10 +883,10 @@ void func_8017E464(s32 param_1) {
     u16 d[4];
 
     p = param_1;
-    KR_AS(void, func_8017E850)();
+    func_8017E850(p);
     func_8017E6A4(p);
-    KR_AS(void, func_8017EAB0)(p, 0);
-    KR_AS(void, func_8017EAB0)(p, 1);
+    func_8017EAB0(p, 0);
+    func_8017EAB0(p, 1);
     func_8017EAE4(p);
 
     v = ((Unkstruct_801202A0 *)p)->unkFC.h;
@@ -1033,7 +1033,7 @@ void func_8017E840(void *a0) {
 }
 
 
-void func_8017E850(s32 arg0, s32 arg1) {
+void func_8017E850(s32 arg0) {
     extern u16 D_80126980[0];
 
     s32 self = arg0;
@@ -1046,7 +1046,7 @@ void func_8017E850(s32 arg0, s32 arg1) {
     s32 newx;
     s32 newy;
     s32 t;
-    s32 flags = arg1;
+    s32 flags;
 
     q = &guess_g_PlayerActor;
     obj = ((Unkstruct_801202A0 *)self)->unk20.val;
@@ -1105,7 +1105,7 @@ void func_8017E850(s32 arg0, s32 arg1) {
     ((RenderHead *)obj)->unk10.w.unk12.s = ratan2(rec2[0] - rec[0], rec2[2] - rec[2]);
 }
 
-void func_8017EAB0(s32 param_1) {
+void func_8017EAB0(s32 param_1, s32 a1) {
     s16 buf[4];
 
     if ((guess_g_FrameCounter & 7) == 0) {

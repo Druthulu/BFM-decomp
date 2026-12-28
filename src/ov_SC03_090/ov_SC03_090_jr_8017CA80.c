@@ -3114,8 +3114,7 @@ void func_801867C8(s32 a0)
 
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 
-void func_80186874(s32 arg0, s32 arg1) {
-    s32 rv;
+s32 func_80186874(s32 arg0, s32 arg1) {
     s32 buf1[2];
     s32 buf2[2];
 
@@ -3125,11 +3124,9 @@ void func_80186874(s32 arg0, s32 arg1) {
         guess_SetPlayerHit(1, (CAST_SIGN(u16, arg0, 0x70) & 0xF) != 0 ? 0x2001 : 1,
                       *(s16 *)(((Unkstruct_801202A0 *)arg0)->unk20.p + 0x12), arg1,
                       (s32)buf2, (s32)&guess_g_BoxHitNormalX);
-        rv = 1;
-    } else {
-        rv = 0;
+        return 1;
     }
-    __asm__ __volatile__("" : "=r"(rv) : "0"(rv));  // !FAKE: launder — NEEDED DIFFERS (P36 rung B tus9) wall:flow-unused-result
+    return 0;
 }
 
 /* func_80186944 -- ov_SC02_026 / ov_SC02_026_jr_8017C180

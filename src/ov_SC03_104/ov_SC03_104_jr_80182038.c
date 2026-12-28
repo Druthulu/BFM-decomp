@@ -1235,7 +1235,7 @@ void func_801840F4(void *a0) {
         return;
     }
 
-    ((void (*)(s32))func_80178D18)((s32)a0);
+    func_80178D18(a0);
 
     flag = 0;
     for (i = 0; i < 4; i++) {
@@ -1266,7 +1266,7 @@ void func_801840F4(void *a0) {
 void func_80184200(u8 * a0)
 {
     if (func_80178970(a0)) {
-        ((void (*)(u8 *))func_80178D18)((u8 *)a0);
+        func_80178D18(a0);
         ((s32 (*)(s32))func_80183C30)((s32)a0);
     }
 }
@@ -1491,7 +1491,7 @@ void func_801848E8(s32 param) {
     s32 local;
 
     if (func_80178970(param) != 0) {
-        ((void (*)(s32))func_80178D18)(param);
+        func_80178D18((void *)param);
         local = ((Unkstruct_801202A0 *)param)->blkDC.f.unkDC.val;
         func_800D1724(local);
     }

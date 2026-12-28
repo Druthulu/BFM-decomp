@@ -111,7 +111,7 @@ void func_80183178(s32 a0) {
     }
 
     if (func_801789AC(s0) == 1) {
-        ((void (*)(s32))func_80178D18)(s0);
+        func_80178D18((void *)s0);
         ((Unkstruct_801202A0 *)s0)->unk2 = 8;
         func_80184918(s0, 0x1C);
     }
@@ -603,7 +603,7 @@ void func_8018418C(s32 a0) {
     }
 
     if (func_801789AC(s0) == 1) {
-        ((void (*)(s32))func_80178D18)(s0);
+        func_80178D18((void *)s0);
         ((Unkstruct_801202A0 *)s0)->unk2 = 0xE;
         func_80184738(0);
     }
@@ -2195,7 +2195,7 @@ void func_80186CB4(s32 a0)
         if (ret == 0) {
             return;
         }
-        ((void (*)(s32))func_80178D18)(s0);
+        func_80178D18((void *)s0);
         ((void (*)(s32))func_80185C20)(s0);
         break;
     }
@@ -2342,7 +2342,7 @@ void func_8018707C(s32 a0)
 
     if (func_80178970(a0) == 0) return;
     if (engData_801A5870 != 0) return;
-    ((void (*)(s32))func_80178D18)(a0);
+    func_80178D18((void *)a0);
     ((void (*)(s32))guess_FreeActor)(a0);
 }
 

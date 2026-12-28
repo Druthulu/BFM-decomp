@@ -91,7 +91,7 @@ void func_801867D0(s32 param_1) {
 
     if (func_801789AC(param_1) == 1) {
         func_80029514(0x636);
-        ((void (*)(s32))func_80178D18)(param_1);
+        func_80178D18((void *)param_1);
         guess_FreeActor((void *)param_1);
         func_800D1724((s32)&D_8018FFFC);
     }

@@ -909,7 +909,7 @@ void func_801873A8(s32 param_1) {
     ((Unkstruct_801202A0 *)param_1)->unkF8.val = 0;
     if (func_801789AC(param_1) != 0) {
         if (engData_801A5870 == 0) {
-            ((void (*)(s32))func_80178D18)(param_1);
+            func_80178D18((void *)param_1);
             guess_FreeActor((void *)param_1);
         }
     }

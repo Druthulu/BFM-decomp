@@ -1294,7 +1294,7 @@ void func_8017EAA0(s32 a0) {
         break;
     }
     if (func_80178970(a0) != 0) {
-        ((void (*)(s32))func_80178D18)(a0);
+        func_80178D18((void *)a0);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
     }
 }
@@ -1470,7 +1470,7 @@ void func_8017F0A8(s32 arg0)
     case 1:
         if (func_80178970(arg0) == 0)
             return;
-        ((void (*)(s32))func_80178D18)(arg0);
+        func_80178D18((void *)arg0);
         if (((s32 (*)(s32))func_800D0F8C)(0x5A) != 0) {
             func_8017F214(arg0);
             return;
@@ -1609,7 +1609,7 @@ void func_8017F544(s32 param_1)
 
 void func_8017F5B8(s32 a0) {
     if (func_80178970(a0) != 0) {
-        ((void (*)(s32))func_80178D18)(a0);
+        func_80178D18((void *)a0);
         func_8017F29C(a0);
     }
 }
@@ -1710,7 +1710,7 @@ void func_8017F704(s32 arg0)
 void func_8017F7FC(s32 arg0) {
     if ((((Unkstruct_801202A0 *)arg0)->unk70 == 0) && (((Unkstruct_801202A0 *)arg0)->unk34 == 0) &&
         (func_80178970(arg0) != 0) && (engData_801A5870 == 0)) {
-        ((void (*)(s32))func_80178D18)(arg0);
+        func_80178D18((void *)arg0);
         ((Unkstruct_801202A0 *)arg0)->unk34 += 1;
     }
 }
@@ -1824,7 +1824,7 @@ void func_8017FA74(s32 arg0)
     }
 
     if (func_80178970(arg0) != 0) {
-        ((void (*)(s32))func_80178D18)(arg0);
+        func_80178D18((void *)arg0);
         v1 = guess_GetStoryProgress();
         a0 = 0;
         if (v1 >= 0x140) {

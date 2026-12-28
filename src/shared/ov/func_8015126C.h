@@ -100,7 +100,7 @@ LAB_8015152c:
     func_8015173C(p);
     ((void (*)(void *))func_801725CC)(p);
     if ((p->unk3E.u & 0x2000) != 0) {
-        ((void (*)(void *))func_8014B310)(p);
+        func_8014B310(p);
     }
     if ((p->unk3E.u & 0x1000) != 0) {
         func_8014B4D4(p);

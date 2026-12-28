@@ -8079,7 +8079,7 @@ void func_801AE8B0(Unkstruct_8011DB30 *a0) {
 }
 
 void func_801AE908(Unkstruct_8011DB30 *a0) {
-    register Unkstruct_801AE734 *p __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B tus9) wall:lreg-priority
+    Unkstruct_801AE734 *p;
     u16 t;
 
     p = (Unkstruct_801AE734 *)(a0->unk34.val.s);
@@ -8092,7 +8092,7 @@ void func_801AE908(Unkstruct_8011DB30 *a0) {
             func_801ADA10(a0);
         }
     } else {
-        KR_AS(void, func_801AEAE4)();
+        func_801AEAE4(p);
         func_801292C8((u8 *)a0);
     }
 }

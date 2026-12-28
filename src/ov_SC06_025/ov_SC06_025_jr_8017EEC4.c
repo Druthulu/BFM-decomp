@@ -984,7 +984,7 @@ void func_801805BC(void *arg0) {
             }
             break;
         case 2:
-            ((void (*)(void *))func_80178D18)(p);
+            func_80178D18(p);
             func_80182448();
             func_8016F388();
             func_80180950(p);
@@ -994,7 +994,7 @@ void func_801805BC(void *arg0) {
 
     case 3:
         if (D_801B170C == 0) {
-            ((void (*)(void *))func_80178D18)(p);
+            func_80178D18(p);
             func_80182448();
             func_8016F388();
             if (D_801B1710 >= 3) {
@@ -2074,7 +2074,7 @@ void func_801824B4(void *a0)
         if (func_80178970(s0) == 0) {
             return;
         }
-        ((void (*)(void *))func_80178D18)(s0);
+        func_80178D18(s0);
 
         func_8016F388();
         ((Unkstruct_801202A0 *)s0)->unk34 = ((Unkstruct_801202A0 *)s0)->unk34 + 1;
@@ -2249,7 +2249,7 @@ void func_801829B4(void *a0)
         if (func_80178970(s0) == 0) {
             return;
         }
-        ((void (*)(void *))func_80178D18)(s0);
+        func_80178D18(s0);
 
         ((Unkstruct_801202A0 *)s0)->unk34 = ((Unkstruct_801202A0 *)s0)->unk34 + 1;
         return;
@@ -2572,7 +2572,7 @@ void func_80183298(void *a0)
         if (func_80178970(s0) == 0) {
             break;
         }
-        ((void (*)(void *))func_80178D18)(s0);
+        func_80178D18(s0);
         *(u16 *)((u8 *)s0 + 0x2) = 3;
         guess_RequestSound(0xB02, 0);
         break;
@@ -3404,7 +3404,7 @@ void func_801845A8(void *a0) {
 
 /* Declarations copied VERBATIM from src/ov_SC03_014/ov_SC03_014_jr_801848E4.c
  * (lines 43, 45, 58, 65, 2528, 2538, 2712, 3177, 3282).
- * Type mismatches resolved by casting AT THE USE (func_80178D18). */
+ */
 extern s32 guess_TestGameFlag(s32 arg);
 
 void func_801846F4(void *arg0) {
@@ -3414,7 +3414,7 @@ void func_801846F4(void *arg0) {
     ptr = ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val;
 
     if (func_801789AC(arg0) != 0) {
-        ((void (*)(void *))func_80178D18)(arg0);
+        func_80178D18(arg0);
 
         if ((u8)guess_TestGameFlag(D_801ADEE0[((Unkstruct_8017DF78 *)ptr)->unkA]) != 0) {
             if (D_801ADEE0[((Unkstruct_8017DF78 *)ptr)->unkA] == 0x54) {

@@ -474,7 +474,7 @@ void func_8017E64C(s32 arg0) {
 
 void func_8017E6EC(void *arg0) {
     if (func_80178970(arg0) == 1) {
-        ((void (*)(void *))func_80178D18)(arg0);
+        func_80178D18(arg0);
         *(u16 *)((s32)arg0 + 2) = 3;
         func_8017E2B0();
     }
@@ -671,7 +671,7 @@ void func_8017ECA0(s32 arg0)
 after:
     if (func_801789AC(arg0) == 1) {
         D_801AAD60 = 0;
-        ((void (*)(s32))func_80178D18)(arg0);
+        func_80178D18((void *)arg0);
         guess_FreeActor(arg0);
         func_800D1724((s32)&D_80184F3C);
     }

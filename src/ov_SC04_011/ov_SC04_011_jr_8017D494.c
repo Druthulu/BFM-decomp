@@ -2315,7 +2315,7 @@ void func_80182630(s32 param_1)
     *(u16 *)(param_1 + 0xE2) = v1;
     func_8018637C(param_1, (s32)D_80194500[(short)v1 * 3]);
     pp = &D_801EFC54;
-    obj = KR_AS(s32, func_8018B948)(*pp);
+    obj = func_8018B948(*pp);
     ((Unkstruct_801202A0 *)param_1)->unkD0.val = obj;
     if (obj != 0) {
         func_8018B9D4(*pp, obj);
@@ -2346,7 +2346,7 @@ void func_801826E4(s32 param_1)
     *(u16 *)(param_1 + 0xE2) = *(u16 *)(param_1 + 0xE2) | (rand() & 2);
     func_80186300(param_1, D_80194500[(short)*(u16 *)(param_1 + 0xE2) * 3], 0);
     pp = &D_801EFC54;
-    obj = KR_AS(s32, func_8018B948)(*pp);
+    obj = func_8018B948(*pp);
     ((Unkstruct_801202A0 *)param_1)->unkD0.val = obj;
     if (obj != 0) {
         func_8018B9D4(*pp, obj);
@@ -5266,9 +5266,6 @@ void func_80186CD8(s32 a0)
     /* Call func_8001C924 with that pointer and address of D_801AA158 */
     ((void (*)(s32, void *))func_8001C924)(v0, (void *)D_801AA158);
 
-    /* Force addu $a0, $s0, $zero to preserve s0 in a0 for func_8018BA44 */
-    asm volatile("addu $a0, $s0, $zero");  // !FAKE: instruction addu — REFUSED instruction `addu` has no C spelling in the table (P36 rung B t3_tus2) wall:no-c-spelling
-
     /* Load pointer from s0 + 0x20 again */
     v1 = ((Unkstruct_801202A0 *)s0)->unk20.val;
 
@@ -5284,7 +5281,7 @@ void func_80186CD8(s32 a0)
     ((Unkstruct_801202A0 *)s0)->blkDC.f.extC.kSC04_011_801832DC.unkF4 = 0;
 
     /* Call func_8018B948 */
-    v0 = func_8018B948();
+    v0 = func_8018B948(s0);
 
     /* Store result to s0 + 0xD0 */
     ((Unkstruct_801202A0 *)s0)->unkD0.val = v0;
@@ -5445,7 +5442,7 @@ void func_80187068(s32 a0) {
         if (func_80178970(a0) == 0) {
             return;
         }
-        ((void (*)(s32))func_80178D18)(a0);
+        func_80178D18((void *)a0);
         func_8017CACC((void *)&D_801EFD28, (void *)&D_801EFD2C, 4, 0xB4);
         func_80180AB4(a0);
         guess_RequestSound(0xB37, 0);
@@ -8277,7 +8274,7 @@ extern u8 D_801EFEA0[];
  * func_8018E1F0, L5311-5327). Route it through an align-1 struct assign
  * instead -- block-scoped so it cannot collide with anything file-scope. */
 
-s32 func_8018B948(void) {
+s32 func_8018B948(s32 a0) {
     s32 obj;
     u8 *ptr;
 
@@ -8764,7 +8761,7 @@ void func_8018C4BC(s32 arg0)
     case 1:
         if (func_80178970(arg0) == 0)
             return;
-        ((void (*)(s32))func_80178D18)(arg0);
+        func_80178D18((void *)arg0);
         ((Unkstruct_801202A0 *)arg0)->unk34 = ((Unkstruct_801202A0 *)arg0)->unk34 + 1;
         break;
     }
@@ -9656,7 +9653,7 @@ void func_8018DBF0(s32 a0) {
 
         D_801F12CC = 0;
 
-        ((void (*)(void *))func_8018DFDC)((void *)s1);
+        func_8018DFDC(s1);
         func_8012AD50((void *)s1);
     }
 }
@@ -9666,7 +9663,7 @@ void func_8018DC9C(s32 a0) {
     u16 val16;
 
     s0 = CAST_SIGN(u8 *, a0, 0x20);
-    func_8018DFDC();
+    func_8018DFDC((void *)a0);
 
     val16 = ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk18.u;
     val16 += 0x200;
@@ -9690,7 +9687,7 @@ void func_8018DC9C(s32 a0) {
 void func_8018DD24(s32 a0) {
     s32 s0 = a0;
 
-    func_8018DFDC();
+    func_8018DFDC((void *)a0);
     if (((s32 (*)(s32))guess_TickWaitTimer)((s32)s0) != 0) {
         guess_RequestSound(*(u16 *)(D_80194D50 + ((Unkstruct_801202A0 *)s0)->unkFC.h * 8), 0);
         func_8012AD50((void *)s0);
@@ -9705,7 +9702,7 @@ void func_8018DD84(s32 a0) {
     u16 val16;
 
     s0 = CAST_SIGN(u8 *, a0, 0x20);
-    func_8018DFDC();
+    func_8018DFDC((void *)a0);
 
     val16 = ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk18.u;
     val16 += 0x200;
@@ -9734,7 +9731,7 @@ void func_8018DE0C(s32 a0) {
     s32 s1;
     s32 v0;
 
-    func_8018DFDC();
+    func_8018DFDC((void *)a0);
 
     do { v0 = func_80016978(4); } while (0);
     s1 = (s32)&guess_g_PlayerActor;
@@ -9765,7 +9762,7 @@ void func_8018DEB0(s32 a0) {
     s32 s0 = a0;
     s32 v0;
 
-    func_8018DFDC();
+    func_8018DFDC((void *)a0);
 
     v0 = func_80016978(0);
     v0 &= 0xFFFF;
@@ -9783,7 +9780,7 @@ void func_8018DEF4(s32 a0) {
     u16 val16;
 
     s0 = CAST_SIGN(u8 *, a0, 0x20);
-    func_8018DFDC();
+    func_8018DFDC((void *)a0);
 
     val16 = ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk1A.u;
     val16 -= 0x800;
@@ -9806,7 +9803,7 @@ void func_8018DF6C(s32 a0) {
     u16 val16;
 
     s0 = CAST_SIGN(u8 *, a0, 0x20);
-    func_8018DFDC();
+    func_8018DFDC((void *)a0);
 
     val16 = ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk18.u;
     val16 -= 0x800;
@@ -9821,7 +9818,7 @@ void func_8018DF6C(s32 a0) {
     }
 }
 
-void func_8018DFDC(void) {
+void func_8018DFDC(void *a0) {
     s32 *ptr;
 
     ptr = &D_801F12C8;

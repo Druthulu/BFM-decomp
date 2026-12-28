@@ -1084,7 +1084,7 @@ extern void func_8014B160(void *);
 extern void func_8014B190(Unkstruct_80126B58 *);
 extern void func_8014B2A8(void);
 extern void func_8014B2F8(void);
-extern void func_8014B310(void);
+extern void func_8014B310(Unkstruct_80126B58 *);
 extern void func_8014B33C(void);
 extern void func_8014B350(s32);
 extern void func_8014B4C4(void);

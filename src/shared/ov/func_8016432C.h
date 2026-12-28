@@ -4,7 +4,7 @@ extern void func_80147364(u16 param_1, u16 param_2);
 void func_8016432C(Ent_80164930_80164930 *a0) {
     Ent_80164930_80164930 *s1 = a0;
     Unkstruct_80126B58 *s0 = (Unkstruct_80126B58 *)s1->unk4C.val;
-    KR_AS(void, func_80164418)();
+    func_80164418(a0);
     if (guess_TickWaitTimer_2(s1) != 0) {
         u32 v44;
         s0->unk18A.s = 0;

@@ -226,7 +226,7 @@ void func_801830A8(s32 a0)
     }
 
     if (func_80178970(a0) != 0) {
-        ((void (*)(s32))func_80178D18)(a0);
+        func_80178D18((void *)a0);
         func_80029514(0x460);
         ((void (*)(s32))guess_FreeActor)(a0);
     }

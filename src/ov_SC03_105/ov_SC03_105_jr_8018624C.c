@@ -150,7 +150,7 @@ void func_8018624C(void *arg0) {
         func_801871C0((void *)ent, 5, 5);
     }
     if (func_801789AC(ent) == 1) {
-        ((void (*)(s32))func_80178D18)(ent);
+        func_80178D18((void *)ent);
         ((Unkstruct_801202A0 *)ent)->unk2 = 3;
         *(s16 *)(((Unkstruct_801202A0 *)ent)->unkCC.val + 0x2) = 2;
         ((Unkstruct_801202A0 *)ent)->unk1C = 0x5A;

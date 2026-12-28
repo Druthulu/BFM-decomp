@@ -35,7 +35,7 @@ L801EF51C:
     if (func_80178970(a0)) {
         guess_SetGameFlag(0xEC, 1);
         func_80029514(0x6E);
-        func_80178D18((u8 *)a0);
+        func_80178D18(a0);
         func_801EF560(a0);
     }
 }
@@ -68,7 +68,7 @@ void func_801EF58C(Unkstruct_801202A0 *a0) {
 void func_801EF5E4(u8 * a0)
 {
     if (func_80178970(a0)) {
-        func_80178D18((u8 *)a0);
+        func_80178D18(a0);
         func_801858CC((s32)a0);
     }
 }
@@ -97,13 +97,13 @@ void func_801EF6B0(Unkstruct_801202A0 *a0) {
     case 0:
         if (func_80178970(a0)) {
             guess_SetGameFlag(0xEF, 1);
-            func_80178D18((u8 *)a0);
+            func_80178D18(a0);
             func_801858F8(a0);
         }
         break;
     case 1:
         if (func_80178970(a0)) {
-            func_80178D18((u8 *)a0);
+            func_80178D18(a0);
             func_801858F8(a0);
         }
         break;
@@ -135,7 +135,7 @@ void func_801EF7E4(Unkstruct_801202A0 *a0) {
     case 0:
     case 3:
         if (func_80178970(a0)) {
-            func_80178D18((u8 *)a0);
+            func_80178D18(a0);
             func_80185874((short *)a0);
         }
         break;
@@ -183,7 +183,7 @@ void func_801EF95C(s32 *a0) {
     if (func_80178970(a0)) {
         guess_SetGameFlag(0xE0, 0x1);
         func_80029514(0x1E);
-        func_80178D18((u8 *)a0);
+        func_80178D18(a0);
         func_80185924((void *)a0);
     }
 }

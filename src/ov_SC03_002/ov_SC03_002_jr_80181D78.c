@@ -423,7 +423,7 @@ void func_801828C0(void *a0) {
         break;
     case 1:
         if (func_80178970(a0) != 0) {
-            ((void (*)(s32))func_80178D18)((s32)a0);
+            func_80178D18(a0);
             guess_SetGameFlag(0x10B, 1);
             guess_FreeActor(a0);
         }
@@ -1136,7 +1136,7 @@ void func_80183C10(void *a0) {
         break;
     case 2:
         if (func_80178970(a0) != 0) {
-            ((void (*)(s32))func_80178D18)((s32)a0);
+            func_80178D18(a0);
             ((Unkstruct_801202A0 *)a0)->unk34 = 0;
         }
         break;

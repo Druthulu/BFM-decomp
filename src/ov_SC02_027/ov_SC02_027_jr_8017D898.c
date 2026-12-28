@@ -1099,9 +1099,8 @@ void func_801809A8(void) {
 
 
 
-void func_80180A54(void *a0, s32 a1, s32 a2)
+Unkstruct_801809A8 *func_80180A54(void *a0, s32 a1, s32 a2)
 {
-    register u32 *v0 __asm__("$2");  // !FAKE: pin $2 — the function RETURNS the slot (`void *` signature, expand_value_return stmt.c:2505; the TU's extern is `void`) (P36 S105 f9 minimum-lever) wall:loop-iv
     u8 *base;
     Unkstruct_801809A8 *e;
     s32 i;
@@ -1119,15 +1118,11 @@ void func_80180A54(void *a0, s32 a1, s32 a2)
             e->unkC = 0x1000;
             ((Unkstruct_801809A8 *)base)->unk0 |= 0x50000000;
             e->unk4 = rand() % 16;
-            v0 = (u32 *)base;
-            goto epilogue;
+            return e;
         }
         base += 0x18;
     }
-    v0 = 0;
-epilogue:
-    __asm__("" : : "r"(v0));  // !FAKE: keepalive — the return value's use (flow.c insn_dead_p deletes a dead hard-reg set) (P36 S105 f9 minimum-lever) wall:loop-iv
-    return;
+    return 0;
 }
 
 
@@ -2688,7 +2683,7 @@ void func_801834E8(void *a0)
  *   func_8016AA50   TU:1791 `void (s32,s32)`
  *   func_80178970   TU:2526 `int (void)`
  *   func_80178B18   TU:2527 `s32 (s32,s32)`
- *   func_80178D18   TU:2534 `void (void)`
+ *   func_80178D18   `void (Unkstruct_801202A0 *)`
  *   guess_SetGameFlag   TU:500  `void (s32,s32)`
  *   guess_TickWaitTimer   TU:3912 `s32 (s32)`
  *   func_801838E8   TU:4178 defined in this TU as `void (s32 *)`
@@ -2758,16 +2753,10 @@ L8018382C:
     return;
 
 L8018384C:
-    /* The TU's file-scope decls are `int func_80178970(void)` / `void
-     * func_80178D18(void)`, but the target fills BOTH call delay slots with
-     * `addu $a0,$s0,$zero` -- i.e. the original source passed the object
-     * pointer.  Same resolution already banked in the sibling overlay
-     * (src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c:4104/4107, func_8017D058):
-     * keep the TU's declaration and cast AT THE USE (law 4 / §181.4). */
     if (func_80178970(a0) == 0) {
         return;
     }
-    ((void (*)(s32))func_80178D18)((s32)a0);
+    func_80178D18(a0);
     ((Unkstruct_801202A0 *)a0)->unk34 = ((Unkstruct_801202A0 *)a0)->unk34 + 1;
     ((Unkstruct_801202A0 *)a0)->unk64->extD.kSC02_027_8018339C.unk100 = 1;
     guess_SetGameFlag(((u16 *)&D_801AB728)[*(s16 *)((s32)((Unkstruct_801202A0 *)a0)->unk64 + 0x70)], 1);

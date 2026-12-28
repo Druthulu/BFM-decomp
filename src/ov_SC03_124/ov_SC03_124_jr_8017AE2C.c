@@ -638,7 +638,7 @@ void func_8017E098(void *arg0) {
         func_80029514(0xF0);
         func_800D0F4C(0x56);
     } else if (func_80178970(arg0) != 0) {
-        ((void (*)(s32))func_80178D18)((s32)arg0);
+        func_80178D18(arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 3;
         guess_SetObjectPosAndYaw((s32)arg0, (s32)&D_8018E960);
         guess_ShowObjectModel((s32)arg0);
@@ -946,7 +946,7 @@ void func_8017EA5C(void *arg0) {
 void func_8017EAB4(void * arg0) {
 
     if (func_80178970(arg0) != 0) {
-        ((void (*)(s32))func_80178D18)((s32)arg0);
+        func_80178D18(arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 2;
         func_801843E0(arg0, &D_8018F038);
     }
@@ -1159,7 +1159,7 @@ void func_8017EF90(void *a0) {
 
 void func_8017F054(void * param_1) {
     if (func_80178970(param_1) != 0) {
-        ((void (*)(s32))func_80178D18)((s32)param_1);
+        func_80178D18(param_1);
         func_80029514(0x136);
         func_8017ECFC((s16 *)param_1);
     }
@@ -1573,7 +1573,7 @@ void func_8017FC58(void *arg0) {
         func_8017B368(arg0, D_8018F4B8);
     }
     if (func_80178970(arg0) != 0) {
-        ((void (*)(s32))func_80178D18)((s32)arg0);
+        func_80178D18(arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 2;
         guess_SetObjectPosAndYaw((s32)arg0, (s32)&D_8018F498);
         guess_ShowObjectModel((s32)arg0);
@@ -1616,7 +1616,7 @@ void func_8017FD70(s32 arg0) {
         break;
     case 1:
         if (func_80178970(arg0) != 0) {
-            ((void (*)(s32))func_80178D18)((s32)arg0);
+            func_80178D18((void *)arg0);
             func_80029514(0x1AE);
             func_8017F40C((void *)arg0);
         }
@@ -1654,7 +1654,7 @@ void func_8017FEB4(s32 arg0) {
         break;
     case 1:
         if (func_80178970(arg0) != 0) {
-            ((void (*)(s32))func_80178D18)((s32)arg0);
+            func_80178D18((void *)arg0);
             func_80029514(0x1E0);
             ((Unkstruct_801202A0 *)arg0)->unk2 = 6;
             func_801843E0(arg0, &D_8018F498);
@@ -1844,7 +1844,7 @@ void func_801803CC(void *arg0)
 
 void func_80180478(void * arg0) {
     if (func_80178970(arg0) != 0) {
-        ((void (*)(s32))func_80178D18)((s32)arg0);
+        func_80178D18(arg0);
         func_80180020(arg0);
     }
 }
@@ -2120,7 +2120,7 @@ init:
 
 void func_80180BB0(void *a0) {
     if (func_80178970(a0) != 0) {
-        ((void (*)(s32))func_80178D18)((s32)a0);
+        func_80178D18(a0);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unk58 = (s32)&D_8018FE2C | 0x40000000;
         ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = 0x800;
@@ -2285,7 +2285,7 @@ void func_80180E40(void *param_1) {
         break;
     case 2:
         if (func_801789AC(arg0) != 0) {
-            ((void (*)(s32))func_80178D18)((s32)arg0);
+            func_80178D18(arg0);
             ((Unkstruct_801202A0 *)arg0)->unk34 = 0;
         }
         break;

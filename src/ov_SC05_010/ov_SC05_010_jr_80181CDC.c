@@ -942,7 +942,7 @@ void func_8018388C(s32 param_1) {
     }
 
     if (func_80178970(param_1) != 0) {
-        ((void (*)(s32))func_80178D18)(param_1);
+        func_80178D18((void *)param_1);
         ((Unkstruct_80126B58 *)param_1)->unk2.u = 6;
     }
 }
@@ -1202,13 +1202,13 @@ void func_801844AC(s32 param_1) {
             break;
         case 1:
             if (func_801789AC(param_1) == 1) {
-                ((void (*)(s32))func_80178D18)(param_1);
+                func_80178D18((void *)param_1);
                 ((Unkstruct_801202A0 *)param_1)->unk34 = 3;
             }
             break;
         case 2:
             if (func_801789AC(param_1) == 1) {
-                ((void (*)(s32))func_80178D18)(param_1);
+                func_80178D18((void *)param_1);
                 ((Unkstruct_801202A0 *)param_1)->unk34 = 4;
             }
             break;

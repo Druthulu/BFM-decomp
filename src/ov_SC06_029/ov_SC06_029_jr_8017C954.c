@@ -1203,7 +1203,7 @@ void func_8017EE10(s32 param_1) {
         }
         iVar1 = func_801789AC(param_1);
         if (iVar1 == 1) {
-            ((void (*)(s32))func_80178D18)(param_1);
+            func_80178D18((void *)param_1);
             func_8017BF08((void *)(param_1 + 0x76), &D_801904A0, 9, 0xF0);
             func_8012A568(func_8017E6E0);
             ((Unkstruct_801202A0 *)param_1)->unk1C = 0x60;
@@ -2238,7 +2238,7 @@ void func_80180A70(s32 param_1) {
         }
     }
     if (func_801789AC(param_1) == 1) {
-        ((void (*)(s32))func_80178D18)(param_1);
+        func_80178D18((void *)param_1);
         ((Unkstruct_801202A0 *)param_1)->unk2 = 0xF;
         func_8012A568(func_8017E770);
         func_8002AC00(0x24);

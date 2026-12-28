@@ -524,7 +524,7 @@ void func_80180D3C(s32 arg0) {
         break;
     case 2:
         if (func_801789AC(arg0) == 1) {
-            ((void (*)(s32))func_80178D18)((s32)arg0);
+            func_80178D18((void *)arg0);
             ((Unkstruct_801202A0 *)arg0)->unk10A.h = 0;
             ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C |= 0x200;
         }
@@ -1401,7 +1401,7 @@ void func_801828C8(void) {
 void func_801828F8(void *arg0) {
 
     if (func_80178970(arg0) != 0) {
-        ((void (*)(s32))func_80178D18)((s32)arg0);
+        func_80178D18(arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 1;
         guess_SetObjectPosAndYaw((s32)arg0, (s32)&D_8018BD04);
         guess_StartActorSequence((s32)arg0, (s32)&D_801D3318);
@@ -3270,7 +3270,7 @@ void func_80185538(void *a0) {
 
 /* Declarations copied VERBATIM from src/ov_SC03_014/ov_SC03_014_jr_801848E4.c
  * (lines 43, 45, 58, 65, 2528, 2538, 2712, 3177, 3282).
- * Type mismatches resolved by casting AT THE USE (func_80178D18). */
+ */
 extern s32 guess_TestGameFlag(s32 arg);
 
 void func_80185684(void *arg0) {
@@ -3280,7 +3280,7 @@ void func_80185684(void *arg0) {
     ptr = ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val;
 
     if (func_801789AC(arg0) != 0) {
-        ((void (*)(void *))func_80178D18)(arg0);
+        func_80178D18(arg0);
 
         if ((u8)guess_TestGameFlag(D_801C8724[((Unkstruct_8017DF78 *)ptr)->unkA]) != 0) {
             if (D_801C8724[((Unkstruct_8017DF78 *)ptr)->unkA] == 0x54) {

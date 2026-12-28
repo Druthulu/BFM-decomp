@@ -112,7 +112,7 @@ void func_8017E6EC(void *arg0) {
     }
 
     if (func_80178970(arg0) != 0) {
-        ((void (*)(void *))func_80178D18)(arg0);
+        func_80178D18(arg0);
         func_8017E99C((s32)arg0);
     }
 }
@@ -822,7 +822,7 @@ L_state1:
     if (func_80178970(arg0) == 0) {
         return;
     }
-    ((void (*)(void *))func_80178D18)(arg0);
+    func_80178D18(arg0);
     ((Unkstruct_801202A0 *)arg0)->extD.kcls_817cdb5a1717.unk106 = 0;
     ((Unkstruct_801202A0 *)arg0)->unk34 = ((Unkstruct_801202A0 *)arg0)->unk34 + 1;
 }

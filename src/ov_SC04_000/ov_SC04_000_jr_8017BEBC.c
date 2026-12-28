@@ -552,7 +552,7 @@ void func_8017F2EC(void *arg0) {
 
 void func_8017F324(s32 arg0) {
     if (func_80178970(arg0) != 0) {
-        ((void (*)(s32))func_80178D18)(arg0);
+        func_80178D18((void *)arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 1;
         if (((Unkstruct_801202A0 *)arg0)->unk34 != 0) {
             guess_SetGameFlag(0xDA, 1);
@@ -869,7 +869,7 @@ void func_8017F98C(s32 a0) {
     }
 
     if (((Unkstruct_801202A0 *)a0)->unkFC.h < 2 && func_801789AC(a0) != 0) {
-        ((void (*)(s32))func_80178D18)(a0);
+        func_80178D18((void *)a0);
         func_80029514(0x2F8);
         CAST_SIGN(u16, a0, 0xFC) |= 2;
         func_8012A568(func_8017ECC8);
@@ -1090,7 +1090,7 @@ void func_80180020(s32 a0) {
     }
 
     if (func_80178970(a0) != 0) {
-        ((void (*)(s32))func_80178D18)(a0);
+        func_80178D18((void *)a0);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         if (((Unkstruct_801202A0 *)a0)->unk34 != 0) {
             func_80029514(0x30C);
@@ -1385,7 +1385,7 @@ void func_8018091C(void *a0) {
 
 /* Declarations copied VERBATIM from src/ov_SC03_014/ov_SC03_014_jr_801848E4.c
  * (lines 43, 45, 58, 65, 2528, 2538, 2712, 3177, 3282).
- * Type mismatches resolved by casting AT THE USE (func_80178D18). */
+ */
 extern s32 guess_TestGameFlag(s32 arg);
 
 void func_80180A68(void *arg0) {
@@ -1395,7 +1395,7 @@ void func_80180A68(void *arg0) {
     ptr = ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val;
 
     if (func_801789AC(arg0) != 0) {
-        ((void (*)(void *))func_80178D18)(arg0);
+        func_80178D18(arg0);
 
         if ((u8)guess_TestGameFlag(D_8019D080[((Unkstruct_8017DF78 *)ptr)->unkA]) != 0) {
             if (D_8019D080[((Unkstruct_8017DF78 *)ptr)->unkA] == 0x54) {

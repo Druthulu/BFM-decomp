@@ -834,7 +834,7 @@ void func_8017F198(s32 a0) {
     extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 
     if (func_80178970(a0) != 0) {
-        ((void (*)(s32))func_80178D18)(a0);
+        func_80178D18((void *)a0);
         if (((Unkstruct_801202A0 *)a0)->unk10A.h == 2) {
             guess_SetGameFlag(D_80184E90[((Unkstruct_801202A0 *)a0)->unk70], 1);
             guess_FreeActor(a0);

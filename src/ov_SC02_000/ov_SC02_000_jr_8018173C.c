@@ -2199,7 +2199,7 @@ void func_801869CC(s32 arg0)
     case 1:
         if (func_80178970(arg0) == 0)
             return;
-        ((void (*)(s32))func_80178D18)(arg0);
+        func_80178D18((void *)arg0);
         break;
     case 2:
     default:

@@ -216,13 +216,13 @@ void func_80183D68(s32 a0) {
             if (func_801789AC(a0) == 1) {
                 /* file-scope decl in the host TU is `void func_80178D18(void)` but the call
                    site passes a0 -- call through a cast so the decl stays byte-compatible. */
-                ((void (*)(s32))func_80178D18)(a0);
+                func_80178D18((void *)a0);
                 ((Unkstruct_801202A0 *)a0)->unk34 = 3;
             }
             break;
         case 2:
             if (func_801789AC(a0) == 1) {
-                ((void (*)(s32))func_80178D18)(a0);
+                func_80178D18((void *)a0);
                 ((Unkstruct_801202A0 *)a0)->unk34 = 4;
             }
             break;
@@ -399,7 +399,7 @@ void func_80184540(s32 a0) {
     s32 s0 = a0;
     s32 v0 = func_801789AC(a0);
     if (v0 == 1) {
-        ((void (*)(s32))func_80178D18)(s0);
+        func_80178D18((void *)s0);
         func_8012A568(&func_80181A64);
         guess_FreeActor((void *)((Unkstruct_801202A0 *)s0)->unkCC.val);
         guess_FreeActor((void *)((Unkstruct_801202A0 *)s0)->unkD0.val);

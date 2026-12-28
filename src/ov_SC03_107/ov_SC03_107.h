@@ -662,7 +662,7 @@ extern Unkstruct_801202A0 *func_801788B8(Unkstruct_801202A0 *, s32 (*)(void *));
 extern int func_80178970(Unkstruct_801202A0 *);
 extern s32 func_801789AC(Unkstruct_801202A0 *);
 extern void func_80178CBC(Unkstruct_801202A0 *, Cmd_80178D40 *);
-extern void func_80178D18(void);
+extern void func_80178D18(Unkstruct_801202A0 *);
 extern void func_80178D40(Unkstruct_801202A0 *, Cmd_80178D40 *);
 extern void func_80179B74(u16 *);
 extern void func_8017A094(struct S734 *);

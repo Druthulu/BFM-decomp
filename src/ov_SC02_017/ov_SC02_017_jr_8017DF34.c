@@ -473,7 +473,7 @@ void func_8017FCB8(void *arg0)
 {
 
     if (func_801789AC(arg0) != 0) {
-        ((void (*)(s32))func_80178D18)((s32)arg0);
+        func_80178D18(arg0);
         *(u16 *)((s32)arg0 + 2) = 1;
         *(s32 *)((s32)arg0 + 0xDC) = 0;
     }
@@ -681,7 +681,7 @@ void func_80180304(int param_1) {
 
     if (func_801805D4(param_1) != 1) {
         if (func_801789AC(param_1) != 0) {
-            ((void (*)(s32))func_80178D18)(param_1);
+            func_80178D18((void *)param_1);
             v0 = guess_GetGameVarByte(D_8018E204[CAST_SIGN(u16, param_1, 0x70) & 0xF]) & 0xFF;
             if (v0 == 3) {
                 func_80180590((void *)param_1);
@@ -1190,7 +1190,7 @@ void func_801811D0(s32 arg0) {
 
 void func_80181250(void *arg0) {
     if (func_80178970(arg0) == 1) {
-        ((void (*)(void *))func_80178D18)(arg0);
+        func_80178D18(arg0);
         *(s16 *)((s32)arg0 + 2) = 3;
     }
 }
@@ -2274,7 +2274,7 @@ void func_801833FC(s32 arg0) {
     if (func_80178970(arg0) == 0) {
         return;
     }
-    ((void (*)(s32))func_80178D18)(arg0);
+    func_80178D18((void *)arg0);
     if (var_s1 < 0x10E) {
         func_80029514(0x10E);
     }
@@ -2538,7 +2538,7 @@ void func_80183B9C(u8 *arg0) {
     D_801270C8 = 1;
     if (CAST_ALIAS(u16, arg0, 0x34) == 0) {
         if (func_80178970(arg0) != 0) {
-            ((void (*)(s32))func_80178D18)((s32)arg0);
+            func_80178D18(arg0);
             if (D_801EF9F8 != 0) {
                 func_8017F644();
             }

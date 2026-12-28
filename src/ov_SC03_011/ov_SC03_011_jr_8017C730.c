@@ -1633,7 +1633,7 @@ void func_80180358(Unkstruct_801202A0 *a0);
 void func_80180470(void *a0) {
     if (func_80178970(a0) != 0) {
         guess_SetGameFlag(0xF2, 1);
-        ((void (*)(s32))func_80178D18)(a0);
+        func_80178D18(a0);
         func_80180358(a0);
     }
 }
@@ -1736,7 +1736,7 @@ void func_801806D4(void *a0) {
 
 void func_80180734(void *arg0) {
     if (func_80178970(arg0)) {
-        ((void (*)(void *))func_80178D18)(arg0);
+        func_80178D18(arg0);
         func_80180604(arg0);
     }
 }
@@ -1751,7 +1751,7 @@ void func_80180774(void *a0) {
         break;
     case 2:
         if (func_80178970(a0) != 0) {
-            ((void (*)(s32))func_80178D18)((s32)a0);
+            func_80178D18(a0);
             ((Unkstruct_801202A0 *)a0)->unk2 = 4;
             ((Unkstruct_801202A0 *)a0)->unk34 = 0;
             guess_ShowObjectModel((u8 *)a0);

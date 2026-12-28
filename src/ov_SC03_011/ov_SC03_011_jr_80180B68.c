@@ -196,7 +196,7 @@ void func_8018107C(s32 arg0) {
     if (func_801789AC(arg0) == 0) {
         return;
     }
-    ((void (*)(s32))func_80178D18)(s0);
+    func_80178D18((void *)s0);
     func_8012A568(&func_8017E170);
     ((Unkstruct_801202A0 *)s0)->unk34 = ((Unkstruct_801202A0 *)s0)->unk34 + 1;
     guess_HideObjectModel((u8 *)s0);

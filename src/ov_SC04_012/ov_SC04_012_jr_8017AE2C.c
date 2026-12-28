@@ -369,7 +369,7 @@ void func_8017D3E0(s32 a0) {
         if (func_80178970(a0) == 0) {
             return;
         }
-        ((void (*)(s32))func_80178D18)(a0);
+        func_80178D18((void *)a0);
         guess_FreeActor((void *)a0);
         return;
     default:

@@ -551,7 +551,7 @@ void func_8017EFE0(void *arg0) {
  * (2) `s32 sp10[4]; s32 sp20;` in THAT declaration order => sp+0x10 / sp+0x20; the
  *     3 halfword fields are written `*(s16 *)((s32)sp10 + 0x2/0x6/0xA)` — same form
  *     as the matched siblings (src/ov_SC03_099/ov_SC03_099_jr_8017BEBC.c:4779).
- * (3) The TU declares `extern void func_8017F0D0(s32 *, s32, s32);` at file scope
+ * (3) The TU declares `extern s32 *func_8017F0D0(s32 *, s32, s32);` at file scope
  *     3x (:5197 :5285 :5319), so an `s32 *` return is a HARD cc1 `conflicting types`
  *     error. The trailing `addu $v0,$s0,$zero` therefore comes from a $2-pinned temp.
  * (4) The pin is load-bearing twice: pinning the POST-CALL temp to $v0 is what stops
@@ -563,7 +563,7 @@ void func_8017EFE0(void *arg0) {
  * Verified: spliced into the real TU, cc1 emits the identical instruction stream and
  * exactly the same 10 diagnostics as the unmodified TU (zero new). */
 
-void func_8017F0D0(s32 *a0, s32 a1, s32 a2) {
+s32 *func_8017F0D0(s32 *a0, s32 a1, s32 a2) {
 
     s32 sp10[4];
     s32 sp20;
@@ -588,8 +588,7 @@ void func_8017F0D0(s32 *a0, s32 a1, s32 a2) {
     func_8012B77C((s32)&sp20, a1 + 4, (s32)sp10);
     rv = sp20;
     *a0 = rv;
-    rv = (s32)a0;
-    __asm__ __volatile__("" : : "r" (rv));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B t8_tus2) wall:flow-unused-result
+    return a0;
 }
 
 #define SHARED_FN func_8017F17C
@@ -1057,7 +1056,7 @@ void func_8017FB3C(void *a0) {
 
 /* Declarations copied VERBATIM from src/ov_SC03_014/ov_SC03_014_jr_801848E4.c
  * (lines 43, 45, 58, 65, 2528, 2538, 2712, 3177, 3282).
- * Type mismatches resolved by casting AT THE USE (func_80178D18). */
+ */
 extern s32 guess_TestGameFlag(s32 arg);
 
 void func_8017FC88(void *arg0) {
@@ -1067,7 +1066,7 @@ void func_8017FC88(void *arg0) {
     ptr = ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val;
 
     if (func_801789AC(arg0) != 0) {
-        ((void (*)(void *))func_80178D18)(arg0);
+        func_80178D18(arg0);
 
         if ((u8)guess_TestGameFlag(D_8019CABC[((Unkstruct_8017DF78 *)ptr)->unkA]) != 0) {
             if (D_8019CABC[((Unkstruct_8017DF78 *)ptr)->unkA] == 0x54) {

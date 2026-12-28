@@ -27,7 +27,7 @@ extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *, SVECTOR *);
 extern int func_80178970(Unkstruct_801202A0 *);
 extern s32 func_801789AC(Unkstruct_801202A0 *);
 extern void func_80178CBC(Unkstruct_801202A0 *, s32);
-extern void func_80178D18(u8 *);
+extern void func_80178D18(Unkstruct_801202A0 *);
 extern void func_80185874(short *);
 extern void func_801858CC(s32);
 extern void func_801858F8(void *);

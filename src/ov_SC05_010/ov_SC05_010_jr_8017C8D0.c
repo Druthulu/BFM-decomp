@@ -1265,7 +1265,7 @@ void func_8017FFA8(s32 param_1)
         break;
     }
     if (func_80178970(param_1)) {
-        ((void (*)(s32))func_80178D18)(param_1);
+        func_80178D18((void *)param_1);
         CAST_ALIAS(u16, param_1, 2) = 1;
         CAST_ALIAS(u16, param_1, 0x34) = 0;
         CAST_ALIAS(s32, param_1, 0x1C) = 0x1E;

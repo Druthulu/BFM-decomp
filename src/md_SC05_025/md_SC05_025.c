@@ -343,7 +343,7 @@ void func_801EE4DC(Unkstruct_801202A0 *param_1) {
 
     if (param_1->unk70 == 0) {
         if (func_801789AC(param_1) != 0) {
-            func_80178D18((s32)param_1);
+            func_80178D18(param_1);
             param_1->unk70 = 2;
         }
     }

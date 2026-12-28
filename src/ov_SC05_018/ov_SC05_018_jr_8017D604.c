@@ -1600,7 +1600,7 @@ void func_80181760(void *arg0)
         if (func_80178970(arg0) == 0) {
             return;
         }
-        ((void (*)(s32))func_80178D18)((s32)arg0);
+        func_80178D18(arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 2;
         guess_ShowObjectModel((s32)arg0);
         ((void (*)(s32 *, s32))guess_StartActorSequence)((s32 *)arg0, (s32)&D_801CC330);
@@ -1624,7 +1624,7 @@ void func_80181840(void *arg0) {
         break;
     case 1:
         if (func_80178970(arg0) != 0) {
-            ((void (*)(s32))func_80178D18)((s32)arg0);
+            func_80178D18(arg0);
             ((Unkstruct_801202A0 *)arg0)->unk2 = 1;
             func_8018469C(arg0, &D_8018AA24);
         }
@@ -1770,7 +1770,7 @@ void func_80181BF4(void *arg0)
         }
     } else {
         if (func_80178970(arg0) != 0) {
-            ((void (*)(s32))func_80178D18)((s32)arg0);
+            func_80178D18(arg0);
             func_80029514(0x47E);
             func_801819B0(arg0);
         }
@@ -1789,7 +1789,7 @@ void func_80181CC4(void *arg0) {
         break;
     case 2:
         if (func_80178970(arg0) != 0) {
-            ((void (*)(s32))func_80178D18)((s32)arg0);
+            func_80178D18(arg0);
             ((Unkstruct_801202A0 *)arg0)->unk2 = 2;
             ((Unkstruct_801202A0 *)arg0)->unk34 = 0;
             ((void (*)(s32, s32))guess_SetObjectPosAndYaw)((s32)arg0, (s32)&D_8018AB38);
@@ -1824,7 +1824,7 @@ void func_80181DCC(void *arg0)
 
     case 2:
         if (func_80178970(arg0) != 0) {
-            ((void (*)(s32))func_80178D18)((s32)arg0);
+            func_80178D18(arg0);
             func_8017FB8C();
             guess_UpdateCamera();
             guess_FreeActor(CAST_SIGN(void *, (s32)arg0, 0xD4));
@@ -1968,7 +1968,7 @@ void func_801820E8(void *a0)
         if (func_801789AC(a0) == 0) {
             return;
         }
-        ((void (*)(s32))func_80178D18)((s32)a0);
+        func_80178D18(a0);
         ((void (*)(s32 *, s32))guess_StartActorSequence)((s32 *)a0, (s32)&D_801CC388);
         func_80184674((s32)a0);
         ((Unkstruct_801202A0 *)a0)->unk34 = 2;
@@ -2012,7 +2012,7 @@ void func_80182384(void *arg0) {
         break;
     case 1:
         if (func_80178970(arg0) != 0) {
-            ((void (*)(s32))func_80178D18)((s32)arg0);
+            func_80178D18(arg0);
             ((Unkstruct_801202A0 *)arg0)->unk2 = 1;
             ((Unkstruct_801202A0 *)arg0)->unk34 = 0;
             func_8018469C(arg0, &D_8018AD84);
@@ -2037,7 +2037,7 @@ void func_80182420(void *arg0) {
         break;
     case 2:
         if (func_80178970(arg0) != 0) {
-            ((void (*)(s32))func_80178D18)((s32)arg0);
+            func_80178D18(arg0);
             ((Unkstruct_801202A0 *)arg0)->unk2 = 2;
             ((Unkstruct_801202A0 *)arg0)->unk34 = 0;
             guess_HideObjectModel((u8 *)arg0);
@@ -2803,7 +2803,7 @@ void func_80183FDC(void *arg0) {
 void func_8018401C(void *a0) {
 
     if (func_80178970(a0) != 0) {
-        ((void (*)(s32))func_80178D18)((s32)a0);
+        func_80178D18(a0);
         ((Unkstruct_801202A0 *)a0)->unk2 = 2;
         ((void (*)(s32, s32))guess_StartActorSequence)((s32)a0, (s32)&D_801DA3C0);
         guess_ShowObjectModel((s32)a0);
@@ -3417,7 +3417,7 @@ void func_80185048(void *a0) {
         break;
     case 2:
         if (func_80178970(a0) != 0) {
-            ((void (*)(s32))func_80178D18)((s32)a0);
+            func_80178D18(a0);
             ((Unkstruct_801202A0 *)a0)->unk34 = 0;
         }
         break;

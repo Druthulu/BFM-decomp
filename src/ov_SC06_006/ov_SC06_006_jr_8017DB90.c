@@ -1384,29 +1384,27 @@ void func_801802E0(s32 *arg0) {
     } while (i < 0x1B);
 }
 
-s32 func_8018034C(void) {
+s32 func_8018034C(void *a0) {
     if (D_801F8084 >= D_801F808C) {
-        func_80180390();
+        func_80180390(a0);
         return 1;
     }
     return 0;
 }
 
-void func_80180390(void) {
+void func_80180390(void *a0) {
     s32 v1;
-    register void (**base)(void) __asm__("$5");  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B tus9) wall:greg-priority
     v1 = (s16)D_801F807C + 1;
-    base = D_80185914;
     if (D_80185914[v1] == 0)
         v1 = 0;
     D_801F807C = (s16)v1;
-    base[v1]();
+    D_80185914[v1](a0);
 }
 
-void func_801803F4(s32 _arg0)
+void func_801803F4(void *a0)
 {
     D_801F807C = 0;
-    D_80185914[0]();
+    D_80185914[0](a0);
 }
 
 #define SHARED_FN func_80180424
@@ -1428,14 +1426,14 @@ void func_80180484(s32 param_1)
     if (D_801F8084 == D_80185A94) {
         func_8018146C(7);
     }
-    iVar1 = ((s32 (*)(s32))func_8018034C)(param_1);
+    iVar1 = func_8018034C((void *)param_1);
     if (iVar1 != 0) {
         func_80181498();
     }
 }
 
-void func_801804DC(void) {
-    if (!func_8018034C()) {
+void func_801804DC(void *a0) {
+    if (!func_8018034C(a0)) {
         ((void (*)(s32))func_8017F7C4)((s32)&D_80185AEC);
     }
     func_8017FECC(0);
@@ -1452,7 +1450,7 @@ void func_801804DC(void) {
 
 void func_8018056C(void *a0) {
     if (D_801F8094 == D_801F8098) {
-        func_80180390();
+        func_80180390(a0);
     } else {
         if (D_801F8084 >= D_801F808C) {
             *(s16 *)((char *)a0 + 0x2) = 7;
@@ -1474,7 +1472,7 @@ void func_8018056C(void *a0) {
 
 void func_80180644(void *a0) {
     if (D_801F8094 == D_801F8098) {
-        func_80180390();
+        func_80180390(a0);
     } else if (D_801F8084 >= D_801F808C) {
         *(s16 *)((char *)a0 + 0x2) = 0xA;
         func_801800B8(&D_80185BEC);
@@ -1485,8 +1483,8 @@ void func_80180644(void *a0) {
 #include "../shared/ov/cls_854e51e249a0.h"
 #undef SHARED_FN
 
-void func_801806D4(void) {
-    if (!func_8018034C()) {
+void func_801806D4(void *a0) {
+    if (!func_8018034C(a0)) {
         func_8017F7C4((s32)&D_80185AFC);
     }
     func_8017FECC(3);
@@ -1496,8 +1494,8 @@ void func_801806D4(void) {
 #include "../shared/ov/cls_854e51e249a0.h"
 #undef SHARED_FN
 
-void func_80180734(void) {
-    if (!func_8018034C()) {
+void func_80180734(void *a0) {
+    if (!func_8018034C(a0)) {
         func_8017F7C4((s32) &D_80185D3C);
     }
     func_8017FECC(2);
@@ -1513,8 +1511,8 @@ void func_80180734(void) {
 #include "../shared/ov/cls_854e51e249a0.h"
 #undef SHARED_FN
 
-void func_801807EC(void) {
-    if (func_8018034C() != 0) {
+void func_801807EC(void *a0) {
+    if (func_8018034C(a0) != 0) {
         func_8017F2A0();
     }
     if (D_801F8084 == 0xC8) {
@@ -1523,8 +1521,8 @@ void func_801807EC(void) {
     func_8017FECC(4);
 }
 
-void func_80180840(void) {
-    func_8018034C();
+void func_80180840(void *a0) {
+    func_8018034C(a0);
     if (D_801F8084 == 0x78) {
         D_801F8094 = 7;
     }

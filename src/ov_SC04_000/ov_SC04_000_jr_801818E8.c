@@ -533,7 +533,7 @@ void func_8018298C(s32 a0) {
 
         D_801AAEAC = 0;
 
-        ((void (*)(void *))func_80182D78)((void *)s1);
+        func_80182D78(s1);
         ((s32 (*)(void *))func_8012AD50)((void *)s1);
     }
 }
@@ -543,7 +543,7 @@ void func_80182A38(s32 a0) {
     u16 val16;
 
     s0 = CAST_SIGN(u8 *, a0, 0x20);
-    func_80182D78();
+    func_80182D78((void *)a0);
 
     val16 = ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk18.u;
     val16 += 0x200;
@@ -567,7 +567,7 @@ void func_80182A38(s32 a0) {
 void func_80182AC0(s32 a0) {
     s32 s0 = a0;
 
-    func_80182D78();
+    func_80182D78((void *)a0);
     if (((s32 (*)(s32))guess_TickWaitTimer)((s32)s0) != 0) {
         guess_RequestSound(*(u16 *)(D_801A6E4C + *(s16 *)(s0 + 0xFC) * 8), 0);
         ((s32 (*)(void *))func_8012AD50)((void *)s0);
@@ -582,7 +582,7 @@ void func_80182B20(s32 a0) {
     u16 val16;
 
     s0 = CAST_SIGN(u8 *, a0, 0x20);
-    func_80182D78();
+    func_80182D78((void *)a0);
 
     val16 = ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk18.u;
     val16 += 0x200;
@@ -608,7 +608,7 @@ void func_80182BA8(s32 a0) {
     s32 s1;
     s32 v0;
 
-    func_80182D78();
+    func_80182D78((void *)a0);
 
     do { v0 = func_80016978(4); } while (0);
     s1 = (s32)&guess_g_PlayerActor;
@@ -636,7 +636,7 @@ void func_80182C4C(s32 a0) {
     s32 s0 = a0;
     u16 var;
 
-    func_80182D78();
+    func_80182D78((void *)a0);
     var = func_80016978(0);
     if (var != 0) {
         func_8012AD50(s0);
@@ -648,7 +648,7 @@ void func_80182C90(s32 a0) {
     u16 val;
 
     s0 = CAST_SIGN(u8 *, a0, 0x20);
-    func_80182D78();
+    func_80182D78((void *)a0);
 
     val = ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk1A.u;
     val -= 0x800;
@@ -668,7 +668,7 @@ void func_80182D08(s32 a0) {
     u16 val;
 
     s0 = CAST_SIGN(u8 *, a0, 0x20);
-    func_80182D78();
+    func_80182D78((void *)a0);
 
     val = ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk18.u;
     val -= 0x800;
@@ -683,7 +683,7 @@ void func_80182D08(s32 a0) {
     }
 }
 
-void func_80182D78(void) {
+void func_80182D78(void *a0) {
     s32 *ptr;
 
     ptr = &D_801AAEA8;

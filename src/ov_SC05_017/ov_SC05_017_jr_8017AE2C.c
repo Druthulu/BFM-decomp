@@ -677,7 +677,7 @@ void func_8017E614(s32 a0) {
         break;
     case 1:
         if (func_80178970(a0) != 0) {
-            ((void (*)(s32))func_80178D18)(a0);
+            func_80178D18((void *)a0);
             ((Unkstruct_801202A0 *)a0)->unk34 = ((Unkstruct_801202A0 *)a0)->unk34 + 1;
         }
         break;
@@ -800,16 +800,10 @@ void func_8017E92C(s32 a0) {
         ((Unkstruct_801202A0 *)a0)->unk34 = ((Unkstruct_801202A0 *)a0)->unk34 + 1;
         break;
     case 2: {
-        /* [T-193 / §183.2] TU decls are `int func_80178970(void)` / `void
-           func_80178D18(void)`, but the target fills BOTH call delay slots
-           with `addu $a0,$s1,$zero` -- the original source passed the
-           object pointer. Same resolution already banked in
-           ov_SC02_027_jr_8017D898.c:4859 / ov_SC03_006_jr_8017AE2C.c
-           func_8017D058 (keep the TU decl, cast at the use site). */
         if (func_80178970(a0) == 0) {
             break;
         }
-        ((void (*)(s32))func_80178D18)(a0);
+        func_80178D18((void *)a0);
         ((Unkstruct_801202A0 *)a0)->unk2 = 9;
         ((Unkstruct_801202A0 *)a0)->unk34 = 0;
         {
@@ -1049,7 +1043,7 @@ void * arg0;
 
     extern s32 D_801B9DB4;
     if (func_80178970(arg0) != 0) {
-        ((void (*)(s32))func_80178D18)((s32)arg0);
+        func_80178D18(arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 3;
         ((void (*)(s32, s32))guess_StartActorSequence)((int)arg0, (int)&(*(short *)&D_801B9DB4));
     }
@@ -1206,7 +1200,7 @@ s32 *arg0;
 void func_8017F53C(void * arg0) {
 
     if (func_80178970(arg0) != 0) {
-        ((void (*)(s32))func_80178D18)((s32)arg0);
+        func_80178D18(arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 2;
         func_801849B8(arg0, &D_801912E8);
     }
@@ -1561,7 +1555,7 @@ epilogue:
 void func_8017FDB8(void *a0) {
 
     if (func_80178970(a0) != 0) {
-        ((void (*)(s32))func_80178D18)((s32)a0);
+        func_80178D18(a0);
         ((Unkstruct_801202A0 *)a0)->unk2 = 3;
         guess_SetObjectPosAndYaw((s32)a0, (s32)&D_8019136C);
         guess_ShowObjectModel((s32)a0);
@@ -1628,7 +1622,7 @@ void * arg0;
 {
 
     if (func_80178970(arg0) != 0) {
-        ((void (*)(s32))func_80178D18)((s32)arg0);
+        func_80178D18(arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 5;
         func_801849B8(arg0, &D_80191364);
     }
@@ -1646,7 +1640,7 @@ void func_8017FFE8(void *arg0) {
     void *s0 = arg0;
 
     if (func_80178970(arg0) != 0) {
-        ((void (*)(s32))func_80178D18)((s32)s0);
+        func_80178D18(s0);
         *(short *)((char *)s0 + 0x2) = D_801ECE68;
         *(short *)((char *)s0 + 0x34) = D_801ECE6A;
         ((void (*)(s32, s32))guess_StartActorSequence)((s32)s0, (s32)&D_801B9A64);
@@ -1878,12 +1872,8 @@ void func_80180748(void *arg0) {
 /* Not declared anywhere yet in this TU. */
 
 void func_80180788(s32 a0) {
-    /* [T-193 / §183.2] TU decls are `int func_80178970(void)` /
-       `void func_80178D18(void)`, but the target passes the object
-       pointer to both -- keep the TU decl, cast at the use site
-       (same resolution as func_8017E92C case 2 above). */
     if (func_80178970(a0) != 0) {
-        ((void (*)(s32))func_80178D18)(a0);
+        func_80178D18((void *)a0);
         ((Unkstruct_801202A0 *)a0)->unk2 = 3;
         guess_SetObjectPosAndYaw(a0, (s32)&D_80191434);
         guess_ShowObjectModel(a0);

@@ -90,7 +90,7 @@ void func_8017F65C(s32 a0)
 
     case 4:
         if (func_80178970(a0) != 0) {
-            ((void (*)(s32))func_80178D18)(a0);
+            func_80178D18((void *)a0);
             ((Unkstruct_801202A0 *)a0)->unk34 = 5;
             p = (u16 *)guess_g_ObjectTable;
             for (i = 0; i < 0x60; i++) {
@@ -543,7 +543,7 @@ void func_801805F8(s32 a0) {
 
     case 1:
         if (func_80178970(a0) != 0) {
-            ((void (*)(s32))func_80178D18)(a0);
+            func_80178D18((void *)a0);
             ((Unkstruct_801202A0 *)a0)->unk2 = 2;
             func_8017BF08((void *)(a0 + 0x76), (void *)(a0 + 0x76), 6, 0xD2);
         } else if (((Unkstruct_801202A0 *)a0)->unk94 == 0x22) {

@@ -71,7 +71,7 @@ void func_8018644C(void *arg0)
 void func_80186498(void * arg0) {
 
     if (func_80178970(arg0) != 0) {
-        ((void (*)(s32))func_80178D18)((s32)arg0);
+        func_80178D18(arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 2;
         func_80187778(arg0, &D_80192970);
     }
@@ -142,7 +142,7 @@ void func_80186700(s32 *a0) {
 void func_80186758(void * arg0) {
 
     if (func_80178970(arg0) != 0) {
-        ((void (*)(s32))func_80178D18)((s32)arg0);
+        func_80178D18(arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 2;
         func_80187778(arg0, &D_801929E8);
     }
@@ -229,7 +229,7 @@ void func_80186984(void *a0) {
 
 void func_80186A04(void *arg0) {
     if (func_80178970(arg0) != 0) {
-        ((void (*)(s32))func_80178D18)((s32)arg0);
+        func_80178D18(arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 1;
         guess_SetObjectPosAndYaw((s32)arg0, (s32)&D_80192A64);
         func_80187750((s32)arg0);

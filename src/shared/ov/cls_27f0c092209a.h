@@ -3,7 +3,7 @@
 void SHARED_FN(s32 arg0) {
     if (*(u16 *)(arg0 + 0x34) == 0) {
         if (func_80178970(arg0) != 0) {
-            ((void (*)(s32))func_80178D18)(arg0);
+            func_80178D18((void *)arg0);
             *(u16 *)(arg0 + 0x34) += 1;
         }
     }

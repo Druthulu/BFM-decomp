@@ -295,7 +295,7 @@ void func_8017D588(void *a0) {
             ((void (*)(s32, s32))guess_StartActorSequence)(((Unkstruct_801202A0 *)a0)->unkD4.val, &D_8018458C);
         }
         if (func_801789AC(a0)) {
-            ((void (*)(void *))func_80178D18)(a0);
+            func_80178D18(a0);
         } else {
             return;
         }

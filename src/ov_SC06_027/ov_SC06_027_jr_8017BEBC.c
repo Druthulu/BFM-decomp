@@ -289,7 +289,7 @@ void func_8017D5BC(void *a0) {
         return;
     }
     if (func_80178970(a0) != 0) {
-        ((void (*)(s32))func_80178D18)((s32)a0);
+        func_80178D18(a0);
         guess_FreeActor(a0);
     }
 }

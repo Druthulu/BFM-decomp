@@ -2,13 +2,11 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8012A860(Unkstruct_801202A0 *a0, int a1) {
     int v0;
-    register Unkstruct_801202A0 *p asm("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
     a0->unk90 = a1;
     v0 = func_8012ACE0(a0);
-    p = (char *)a0;
-    p->unk72 = p->unk72 | 0x200;
-    p->unk94 = v0 - 1;
-    p->unk9C = 0;
-    p->unk9A = 0;
-    KR_AS(void, func_8012AAAC)();
+    a0->unk72 |= 0x200;
+    a0->unk94 = v0 - 1;
+    a0->unk9C = 0;
+    a0->unk9A = 0;
+    func_8012AAAC(a0);
 }

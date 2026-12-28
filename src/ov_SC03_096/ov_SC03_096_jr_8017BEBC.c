@@ -1513,37 +1513,35 @@ s32 func_80180350(s32 a0, s16 a1) {
     }
 }
 
-void func_801803D0(s16 *param_1, s32 param_2)
+u8 *func_801803D0(s16 *param_1, s32 param_2)
 {
-    register u8 *obj __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:expand-void-return
+    u8 *obj;
     s32 w;
-    register s32 chn __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:expand-void-return
-    register s32 rv  __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:expand-void-return
+    u8 chn;
     s32 sub;
     s16 *uVar2;
 
     uVar2 = param_1;
     obj = func_801290DC(0x44, (u8 *)uVar2);
-    if (obj != 0) {
-        sub = *(s32 *)(obj + 0x20);
-        ((Unkstruct_800B5BD8 *)sub)->head.unk20.s = (s32)D_80193AAC;
-        ((Unkstruct_800B5BD8 *)sub)->head.unk28.w.unk28.s = 0x290;
-        ((Unkstruct_800B5BD8 *)sub)->head.unk28.w.unk2A.u = 0x1A0;
-        ((Unkstruct_800B5BD8 *)sub)->head.unk24.b.unk27.u = 0x70;
-        ((Unkstruct_800B5BD8 *)sub)->head.unk18.w.unk1A.u = 1;
-        ((Unkstruct_800B5BD8 *)sub)->head.unk18.w.unk18.u = 1;
-        CAST_WIDTH(s32, (u8 *)sub, 0x4) |= 0x50000000;
-        *(s32 *)(obj + 0x1C) = 1;
-        w = param_2;
-        *(s32 *)(obj + 0x2C) = w;
-        chn = w;
-        ((Unkstruct_800B5BD8 *)sub)->head.unk24.b.unk26 = chn;
-        ((Unkstruct_800B5BD8 *)sub)->head.unk24.b.unk25.u = chn;
-        ((Unkstruct_800B5BD8 *)sub)->head.unk24.b.unk24.u = chn;
-    } else {
-        rv = 0;
-        __asm__ __volatile__("" :: "r"(rv));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B t8_tus2) wall:expand-void-return
+    if (obj == NULL) {
+        return NULL;
     }
+    sub = *(s32 *)(obj + 0x20);
+    ((Unkstruct_800B5BD8 *)sub)->head.unk20.s = (s32)D_80193AAC;
+    ((Unkstruct_800B5BD8 *)sub)->head.unk28.w.unk28.s = 0x290;
+    ((Unkstruct_800B5BD8 *)sub)->head.unk28.w.unk2A.u = 0x1A0;
+    ((Unkstruct_800B5BD8 *)sub)->head.unk24.b.unk27.u = 0x70;
+    ((Unkstruct_800B5BD8 *)sub)->head.unk18.w.unk1A.u = 1;
+    ((Unkstruct_800B5BD8 *)sub)->head.unk18.w.unk18.u = 1;
+    CAST_WIDTH(s32, (u8 *)sub, 0x4) |= 0x50000000;
+    *(s32 *)(obj + 0x1C) = 1;
+    w = param_2;
+    *(s32 *)(obj + 0x2C) = w;
+    chn = w;
+    ((Unkstruct_800B5BD8 *)sub)->head.unk24.b.unk26 = chn;
+    ((Unkstruct_800B5BD8 *)sub)->head.unk24.b.unk25.u = chn;
+    ((Unkstruct_800B5BD8 *)sub)->head.unk24.b.unk24.u = chn;
+    return obj;
 }
 
 void func_80180474(s32 a0) {

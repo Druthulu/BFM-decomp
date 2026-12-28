@@ -19,7 +19,7 @@ extern u8  *D_801C7E54;
  *
  * DECLARATION SPELLINGS (law 2 — copied from THIS TU, not invented):
  *   guess_WorldToScreenFlag  -> `void (s32)` at line 329, cast at use (house style, line 4088/4156)
- *   func_80178D18  -> `void (void)` at line 2536, cast at use (house style, line 3683/3710)
+ *   func_80178D18  -> `void (Unkstruct_801202A0 *)`
  *   guess_g_PlayerActor     -> `extern s32` + `&` at line 5767/5770
  *
  * FRAME (0x28):
@@ -111,7 +111,7 @@ void func_8018473C(void *a0) {
     }
     v = func_801789AC(a0);
     if (v == 1) {
-        ((void (*)(s32))func_80178D18)((s32)a0);
+        func_80178D18(a0);
     }
 }
 

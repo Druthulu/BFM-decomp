@@ -499,7 +499,7 @@ void func_8017F268(s32 a0) {
             func_8013C9C4(&D_801861E8);
         }
         if (guess_TickWaitTimer(a0) != 0) {
-            ((void (*)(s32))func_80178D18)(a0);
+            func_80178D18((void *)a0);
             guess_SetGameFlag(D_80189738[((Unkstruct_801202A0 *)a0)->unk70], 1);
             ((Unkstruct_801202A0 *)a0)->unk34 = ((Unkstruct_801202A0 *)a0)->unk34 + 1;
         }
@@ -1172,7 +1172,7 @@ void func_8018029C(s32 param_1) {
 }
 
 void func_80180304(s32 param_1) {
-    ((void (*)(s32))func_80178D18)(param_1);
+    func_80178D18((void *)param_1);
     guess_RequestSound(0x8F9, 0);
     guess_SetGameFlag((s32)D_80189ACC[((Unkstruct_801202A0 *)param_1)->unk70], 1);
     func_8012AD44((s32 *)param_1, 3);

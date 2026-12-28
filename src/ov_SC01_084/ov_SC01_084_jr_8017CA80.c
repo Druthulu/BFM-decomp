@@ -615,7 +615,7 @@ void func_8017EA98(s32 a0) {
     s32 ang;
 
     if (((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C & 1) {
-        KR_AS(void, func_8017ED5C)();
+        func_8017ED5C(a0);
         return;
     }
 

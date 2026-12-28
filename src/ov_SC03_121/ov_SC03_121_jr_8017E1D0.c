@@ -1095,7 +1095,7 @@ void func_80180254(s32 param_1) {
     }
 
     if (func_80178970(param_1) != 0) {
-        ((void (*)(s32))func_80178D18)(param_1);
+        func_80178D18((void *)param_1);
         ((Unkstruct_801202A0 *)param_1)->unk2 = CAST_SIGN(u16, param_1, 2) + 1;
         ((Unkstruct_801202A0 *)param_1)->unk34 = 0;
         func_800291A0(0xDD, 1);
@@ -1183,7 +1183,7 @@ void func_80180568(s32 a0) {
 
     case 2:
         if (func_80178970(a0) != 0) {
-            ((void (*)(s32))func_80178D18)(a0);
+            func_80178D18((void *)a0);
             *(u16 *)(a0 + 2) += 1;
             func_800291A0(0xDD, 2);
             *(s16 *)(a0 + 0x34) = 0;
@@ -1264,7 +1264,7 @@ void func_80180850(s32 a0) {
 
     case 2:
         if (func_80178970(a0) != 0) {
-            ((void (*)(s32))func_80178D18)(a0);
+            func_80178D18((void *)a0);
             *(u16 *)(a0 + 0x34) = 0;
             *(u16 *)(a0 + 2) += 1;
             func_800291A0(0xDD, 3);
@@ -1355,7 +1355,7 @@ void func_80180B1C(s32 a0) {
 
     case 2:
         if (func_80178970(a0) != 0) {
-            ((void (*)(s32))func_80178D18)(a0);
+            func_80178D18((void *)a0);
             v = *(u16 *)(a0 + 2);
             v += 1;
             *(u16 *)(a0 + 0x34) = 0;
@@ -1454,7 +1454,7 @@ void func_80180E64(s32 a0) {
     case 2:
         D_801151FC = 0;
         if (func_80178970(a0) != 0) {
-            ((void (*)(s32))func_80178D18)(a0);
+            func_80178D18((void *)a0);
             *(u16 *)(a0 + 0x34) = 0;
             *(u16 *)(a0 + 2) += 1;
         }

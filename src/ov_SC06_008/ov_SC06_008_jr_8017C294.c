@@ -4590,7 +4590,7 @@ void func_80185128(void *a0) {
 
 /* Declarations copied VERBATIM from src/ov_SC03_014/ov_SC03_014_jr_801848E4.c
  * (lines 43, 45, 58, 65, 2528, 2538, 2712, 3177, 3282).
- * Type mismatches resolved by casting AT THE USE (func_80178D18). */
+ */
 extern s32 guess_TestGameFlag(s32 arg);
 
 void func_80185274(void *arg0) {
@@ -4600,7 +4600,7 @@ void func_80185274(void *arg0) {
     ptr = ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val;
 
     if (func_801789AC(arg0) != 0) {
-        ((void (*)(void *))func_80178D18)(arg0);
+        func_80178D18(arg0);
 
         if ((u8)guess_TestGameFlag(D_801A7328[((Unkstruct_8017DF78 *)ptr)->unkA]) != 0) {
             if (D_801A7328[((Unkstruct_8017DF78 *)ptr)->unkA] == 0x54) {

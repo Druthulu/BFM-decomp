@@ -12,7 +12,7 @@ void func_8018655C(Unkstruct_801202A0 *a0) {
     v = a0->unk1C - 1;
     a0->unk1C = v;
     if (v <= 0) {
-        ((void (*)(void))guess_FreeActor)();
+        guess_FreeActor(a0);
         return;
     }
     sp10[0] = aD80126B5C_w;

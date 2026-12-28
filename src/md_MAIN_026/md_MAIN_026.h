@@ -23,6 +23,7 @@ extern u8 D_800CBBDD;
 extern u8 D_800CBBDE;
 extern u8 D_800CBBDF;
 
+extern void func_800174DC(void *);
 extern void func_800CAEC0(Unkstruct_80126B58 *);
 extern void func_800CB098(Unkstruct_80126B58 *);
 extern void func_800CB108(s32 *);

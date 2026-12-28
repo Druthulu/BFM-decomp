@@ -940,7 +940,7 @@ s32 func_80183A98(void *a0) {
         s16 x2; /* 0x12(sp) */
     } local;
 
-    flags = KR_AS(s32, func_80183CA4)();
+    flags = func_80183CA4((s32)a0);
     if (flags & 0x2000) {
         if ((rand() & 0xF) != 0) {
             local.x0 = (s16)(CAST_WIDTH(s32, (u8 *)a0, 0x10) >> 8);

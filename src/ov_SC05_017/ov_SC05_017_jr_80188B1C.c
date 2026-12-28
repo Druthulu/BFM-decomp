@@ -1857,7 +1857,7 @@ void func_8018BCCC(s32 *arg0) {
 void func_8018BDB0(void *arg0) {
     if (((Unkstruct_8018BDB0 *)arg0)->unk34 == 0) {
         if (func_80178970(arg0) != 0) {
-            ((void (*)(s32))func_80178D18)((s32)arg0);
+            func_80178D18(arg0);
             ((Unkstruct_8018BDB0 *)arg0)->unk2 = 3;
             func_801849B8(arg0, &D_801E6884);
         }
@@ -2065,7 +2065,7 @@ void func_8018C218(void *a0) {
 void func_8018C2AC(void * arg0) {
 
     if (func_80178970(arg0) != 0) {
-        ((void (*)(s32))func_80178D18)((s32)arg0);
+        func_80178D18(arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 2;
         func_801849B8(arg0, &D_801E6968);
     }

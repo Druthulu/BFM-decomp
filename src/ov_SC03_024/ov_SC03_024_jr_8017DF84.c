@@ -1642,7 +1642,7 @@ void func_80182CE0(void *a0) {
     if (*(u16 *)(s0 + 0x34) != 0) return;
     if (func_80178970(a0) == 0) return;
     if (engData_801A5870 != 0) return;
-    ((void (*)(s32))func_80178D18)(s0);
+    func_80178D18((void *)s0);
     *(u16 *)(s0 + 0x34) += 1;
     func_80029514(0x44C);
 }

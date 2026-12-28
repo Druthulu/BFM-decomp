@@ -2059,13 +2059,13 @@ void func_801823B8(s32 param_1) {
             break;
         case 1:
             if (func_801789AC(param_1) == 1) {
-                ((void (*)(s32))func_80178D18)(param_1);
+                func_80178D18((void *)param_1);
                 ((Unkstruct_801202A0 *)param_1)->unk34 = 3;
             }
             break;
         case 2:
             if (func_801789AC(param_1) == 1) {
-                ((void (*)(s32))func_80178D18)(param_1);
+                func_80178D18((void *)param_1);
                 ((Unkstruct_801202A0 *)param_1)->unk34 = 4;
             }
             break;
@@ -2725,7 +2725,7 @@ void func_801837C4(s32 arg0) {
         break;
     case 1:
         if (func_80178970(arg0) != 0) {
-            ((void (*)(s32))func_80178D18)(arg0);
+            func_80178D18((void *)arg0);
             ((Unkstruct_801202A0 *)arg0)->unk34 = ((Unkstruct_801202A0 *)arg0)->unk34 + 1;
             ((void (*)(void *))guess_FreeActor)(arg0);
         }
@@ -5016,7 +5016,7 @@ void func_80186F14(void *a0) {
 
 /* Declarations copied VERBATIM from src/ov_SC03_014/ov_SC03_014_jr_801848E4.c
  * (lines 43, 45, 58, 65, 2528, 2538, 2712, 3177, 3282).
- * Type mismatches resolved by casting AT THE USE (func_80178D18). */
+ */
 extern s32 guess_TestGameFlag(s32 arg);
 
 void func_80187060(void *arg0) {
@@ -5026,7 +5026,7 @@ void func_80187060(void *arg0) {
     ptr = ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val;
 
     if (func_801789AC(arg0) != 0) {
-        ((void (*)(void *))func_80178D18)(arg0);
+        func_80178D18(arg0);
 
         if ((u8)guess_TestGameFlag(D_801C94EC[((Unkstruct_8017DF78 *)ptr)->unkA]) != 0) {
             if (D_801C94EC[((Unkstruct_8017DF78 *)ptr)->unkA] == 0x54) {

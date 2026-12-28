@@ -1038,7 +1038,7 @@ void *arg0;
     if (engData_801A5870 != 0) {
         return;
     }
-    ((void (*)(void *))func_80178D18)(arg0);
+    func_80178D18(arg0);
     ((Unkstruct_801202A0 *)arg0)->unk34 = ((Unkstruct_801202A0 *)arg0)->unk34 + 1;
     func_80029514(0x1CC);
 }

@@ -207,7 +207,7 @@ void func_80180380(s32 a0)
 {
 
     if (func_80178970(a0) != 0) {
-        ((void (*)(s32))func_80178D18)(a0);
+        func_80178D18((void *)a0);
         guess_SetGameFlag(0x100, 1);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         guess_ShowObjectModel((u8 *)a0);

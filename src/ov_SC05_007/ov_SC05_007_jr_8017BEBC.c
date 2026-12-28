@@ -208,7 +208,7 @@ void func_8017D52C(s32 a0)
     extern s16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
 
     if (func_80178970(a0) != 0 || guess_g_PlayerPosY >= -447) {
-        ((void (*)(s32))func_80178D18)(a0);
+        func_80178D18((void *)a0);
         *(u16 *)(a0 + 2) -= 1;
     }
 }

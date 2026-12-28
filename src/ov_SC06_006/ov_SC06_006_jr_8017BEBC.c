@@ -316,14 +316,14 @@ void func_8017D6D0(s16 *a0) {
 
 #include "common.h"
 
-void func_8017D730(void) {
+void func_8017D730(void *arg0) {
     s32 a0;
     register s32 v0 __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B tus10) wall:flow-unused-result
     s32 v1;
     s32 t;
     s32 rem;
 
-    if (!func_8018034C()) {
+    if (!func_8018034C(arg0)) {
         func_8017F7C4((s32)&D_80185AFC);
     }
 

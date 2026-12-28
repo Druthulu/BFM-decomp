@@ -1633,36 +1633,33 @@ s32 func_801807D0(s32 a0, s16 a1) {
     }
 }
 
-void func_80180850(a0, a1)
+u8 *func_80180850(a0, a1)
 s16 *a0;
 s32 a1;
 {
     u8 *sub;
-    register u8 *v0 __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B tus9) wall:lreg-hardreg-conflict
-    register s32 s0 __asm__("$16");  // !FAKE: pin $16 — NEEDED DIFFERS (P36 rung B tus9) wall:lreg-hardreg-conflict
-    register s32 v1 __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B tus9) wall:lreg-hardreg-conflict
+    u8 *v0;
+    u8 c;
 
     v0 = func_801290DC(0x44, (u8 *)a0);
-    if (v0 != NULL) {
-        sub = *(u8 **)((s32)v0 + 0x20);
-        ((Unkstruct_800B5BD8 *)sub)->head.unk20.u = (u32)&D_80194FF8;
-        ((Unkstruct_800B5BD8 *)sub)->head.unk28.w.unk28.u = 0x290;
-        ((Unkstruct_800B5BD8 *)sub)->head.unk28.w.unk2A.u = 0x1A0;
-        ((Unkstruct_800B5BD8 *)sub)->head.unk24.b.unk27.u = 0x70;
-        ((Unkstruct_800B5BD8 *)sub)->head.unk18.w.unk1A.u = 1;
-        ((Unkstruct_800B5BD8 *)sub)->head.unk18.w.unk18.u = 1;
-        ((Unkstruct_800B5BD8 *)sub)->head.unk4.u |= 0x50000000;
-        ((Unkstruct_8011DB30 *)v0)->unk1C.u = 1;
-        s0 = a1;
-        v1 = s0;
-        ((Unkstruct_8011DB30 *)v0)->unk2C.val.u = s0;
-        ((Unkstruct_800B5BD8 *)sub)->head.unk24.b.unk26 = v1;
-        ((Unkstruct_800B5BD8 *)sub)->head.unk24.b.unk25.u = v1;
-        ((Unkstruct_800B5BD8 *)sub)->head.unk24.b.unk24.u = v1;
-    } else {
-        v0 = NULL;
+    if (v0 == NULL) {
+        return NULL;
     }
-    __asm__ volatile("" : : "r"(v0));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B tus9) wall:lreg-hardreg-conflict
+    sub = *(u8 **)((s32)v0 + 0x20);
+    ((Unkstruct_800B5BD8 *)sub)->head.unk20.u = (u32)&D_80194FF8;
+    ((Unkstruct_800B5BD8 *)sub)->head.unk28.w.unk28.u = 0x290;
+    ((Unkstruct_800B5BD8 *)sub)->head.unk28.w.unk2A.u = 0x1A0;
+    ((Unkstruct_800B5BD8 *)sub)->head.unk24.b.unk27.u = 0x70;
+    ((Unkstruct_800B5BD8 *)sub)->head.unk18.w.unk1A.u = 1;
+    ((Unkstruct_800B5BD8 *)sub)->head.unk18.w.unk18.u = 1;
+    ((Unkstruct_800B5BD8 *)sub)->head.unk4.u |= 0x50000000;
+    ((Unkstruct_8011DB30 *)v0)->unk1C.u = 1;
+    c = a1;
+    ((Unkstruct_8011DB30 *)v0)->unk2C.val.u = a1;
+    ((Unkstruct_800B5BD8 *)sub)->head.unk24.b.unk26 = c;
+    ((Unkstruct_800B5BD8 *)sub)->head.unk24.b.unk25.u = c;
+    ((Unkstruct_800B5BD8 *)sub)->head.unk24.b.unk24.u = c;
+    return v0;
 }
 
 

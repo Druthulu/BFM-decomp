@@ -2764,7 +2764,7 @@ void func_80182B10(s32 arg0) {
         }
     } else {
         if (func_80178970(s0) != 0) {
-            ((void (*)(s32))func_80178D18)(s0);
+            func_80178D18((void *)s0);
             ((Unkstruct_801202A0 *)s0)->unk34 = ((Unkstruct_801202A0 *)s0)->unk34 + 1;
             func_80181C18(s0);
         }

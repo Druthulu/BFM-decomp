@@ -24,13 +24,12 @@ extern s16 D_800EC9BC[];
 
 struct S_D2394;
 
-void func_800D1E9C(void *arg0) {
+s32 func_800D1E9C(void *arg0) {
     struct { DISPENV disp; s32 pad14[25]; } sp18;
     s16 sp90[4];
     s16 sp98[8];
     s32 *p;
     s32 i;
-    register s32 v0r __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B tus9) wall:jump2-crossjump
 
     p = (s32 *) arg0;
     D_800EC9F0 = 1;
@@ -89,7 +88,7 @@ void func_800D1E9C(void *arg0) {
             func_8002D8D4();
             goto after;
         }
-        KR_AS(void, func_800D298C)(D_800EC9A4, 0);
+        func_800D298C(D_800EC9A4, 0);
         VSync(0);
         i = (D_800EC9CC == 0);
         SetDefDispEnv(&sp18.disp,
@@ -134,8 +133,7 @@ after:
     func_80059658(1);
 ret:
     func_80010A98();
-    v0r = 1;
-    __asm__ __volatile__("" : : "r"(v0r));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B tus9) wall:jump2-crossjump
+    return 1;
 }
 
 void func_800D2394(S_D2394 *t, s16 a1, s16 a2, s16 a3, s32 a4, Unkstruct_80180CD4 *a5) {
@@ -302,7 +300,7 @@ found:
 
 
 
-void func_800D298C(St *a0) {
+void func_800D298C(St *a0, s32 a1) {
     volatile s32 cnt;
     s32 flag;
     s32 cond;

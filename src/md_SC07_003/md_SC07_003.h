@@ -192,7 +192,7 @@ extern s32 guess_GetPlayerControlScript(void);
 extern int func_80178970(Unkstruct_801202A0 *);
 extern s32 func_801789AC(); // K&R: 0 of 1 args
 extern void func_80178B18(Unkstruct_801202A0 *, Cmd_80178D40 *);
-extern void func_80178D18();
+extern void func_80178D18(Unkstruct_801202A0 *);
 extern void func_8017BF08(void *, void *, s32, s32);
 extern void func_8017C068(void);
 extern void func_8017F004(void);

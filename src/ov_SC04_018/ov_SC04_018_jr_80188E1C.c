@@ -1894,7 +1894,7 @@ void func_8018C0B0(void * arg0) {
 
     if (*(u16 *)((char *)arg0 + 0x34) == 0) {
         if (func_80178970(arg0) != 0) {
-            ((void (*)(s32))func_80178D18)((s32)arg0);
+            func_80178D18(arg0);
             *(short *)((char *)arg0 + 0x2) = 3;
             func_80184CB8(arg0, &D_801E05C4);
         }
@@ -2092,7 +2092,7 @@ void func_8018C518(void *a0) {
 void func_8018C5AC(void * arg0) {
 
     if (func_80178970(arg0) != 0) {
-        ((void (*)(s32))func_80178D18)((s32)arg0);
+        func_80178D18(arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 2;
         func_80184CB8(arg0, &D_801E06A8);
     }
