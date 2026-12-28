@@ -6,6 +6,6 @@ void SHARED_FN(void *a0) {
     } else {
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
     }
-    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = *(unsigned short *)((s32)((Unkstruct_801202A0 *)a0)->unk78 + 2);
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = *(u16 *)((s32)((Unkstruct_801202A0 *)a0)->unk78 + 2);
     ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC02_041_80181B04.unkE0 = 0;
 }

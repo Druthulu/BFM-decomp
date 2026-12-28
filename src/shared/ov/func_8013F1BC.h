@@ -1,9 +1,9 @@
 /* func_8013F1BC — shared body (overlay slot 0x80128158, h_exact 4bfd5f8f). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
-extern unsigned short guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
+extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
+extern u16 guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
 void func_8013F1BC(void) {
-    unsigned short *p = &guess_g_MenuTransitionTimer;
+    u16 *p = &guess_g_MenuTransitionTimer;
     if (*p != 0) {
         *p -= 0x10;
         __asm__ __volatile__("" ::: "memory");  // !FAKE: barrier memory — NEEDED DIFFERS (P36 rung B headers1) wall:cse-value-forward

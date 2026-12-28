@@ -2,6 +2,6 @@
 void SHARED_FN(Unkstruct_801202A0 *a0) {
         a0->unk2 = 0x7;
         a0->unkFE.h = 0;
-        *(unsigned short *)((char *)a0 + 0x5c) = 0xaa10;
+        *(u16 *)((char *)a0 + 0x5c) = 0xaa10;
         a0->extD.kSC03_006_801838FC.unk102 = 1;
     }

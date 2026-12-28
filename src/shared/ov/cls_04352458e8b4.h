@@ -3,9 +3,9 @@ void SHARED_FN(Unkstruct_801202A0 *param_1) {
     Unkstruct_8001C9D0 *v1;
 
     if (param_1->unkFE.h != 0) {
-        *(unsigned short *)(param_1->unk20.p + 0x18) += 0x40;
-        *(unsigned short *)(param_1->unk20.p + 0x1a) += 0x40;
-        *(unsigned short *)(param_1->unk20.p + 0x1c) += 0x40;
+        *(u16 *)(param_1->unk20.p + 0x18) += 0x40;
+        *(u16 *)(param_1->unk20.p + 0x1a) += 0x40;
+        *(u16 *)(param_1->unk20.p + 0x1c) += 0x40;
         v1 = param_1->unk20.m;
         if (v1->head.unk18.w.unk18.s >= 0x1800) {
             v1->head.unk18.w.unk1C.s = 0x1800;

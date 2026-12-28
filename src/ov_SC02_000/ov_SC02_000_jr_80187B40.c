@@ -308,20 +308,20 @@ void func_801888F4(void *arg0)
 s32 func_80188A18(s32 param_1)
 {
 
-    register unsigned short c __asm__("$5");  // !FAKE: pin $5 c — local-alloc find_free_reg, local-alloc.c:2073 (P36 S105 f7 minimum-lever) wall:lreg-priority
+    register u16 c __asm__("$5");  // !FAKE: pin $5 c — local-alloc find_free_reg, local-alloc.c:2073 (P36 S105 f7 minimum-lever) wall:lreg-priority
     int d;
     register int g __asm__("$6");  // !FAKE: pin $6 g — local-alloc find_free_reg, local-alloc.c:2073 (P36 S105 f7 minimum-lever) wall:lreg-priority
     int a;
     int e;
     ((void (*)(int))guess_AddVelocityToPos)(((int)param_1));
     a = *(int *)(((int)param_1) + 0x10);
-    c = *(unsigned short *)(((int)param_1) + 0x34);
+    c = *(u16 *)(((int)param_1) + 0x34);
     e = *(int *)(((int)param_1) + 0x2c);
     d = *(int *)(((int)param_1) + 0x30);
     {
-        unsigned short cp1 = c + 1;
+        u16 cp1 = c + 1;
         *(int *)(((int)param_1) + 0x10) = a + e;
-        *(unsigned short *)(((int)param_1) + 0x34) = cp1;
+        *(u16 *)(((int)param_1) + 0x34) = cp1;
     }
     *(int *)(((int)param_1) + 8) = *(int *)(((int)param_1) + 8) + 0x10000;
     *(int *)(((int)param_1) + 0x18) = *(int *)(((int)param_1) + 0x18) + d;
@@ -502,7 +502,7 @@ void func_80188F30(void *arg0)
   *((s16 *) (((char *) arg0) + 0xa8)) = 0x7f;
   *((s16 *) (((char *) arg0) + 0x84)) = 1;
   *((s32 *) (((char *) arg0) + 0xa4)) = 0;
-  *((unsigned short *) (((char *) arg0) + 0x72)) |= 0x1000;
+  *((u16 *) (((char *) arg0) + 0x72)) |= 0x1000;
 }
 
 #include "common.h"
@@ -1108,7 +1108,7 @@ void func_8018A128(int param_1)
     Vec3s out;
     short c;
 
-    if (*(unsigned short *)(param_1 + 0x34) == 0) {
+    if (*(u16 *)(param_1 + 0x34) == 0) {
         ((Unkstruct_80126B58 *)param_1)->unk20.m->head.unk10.w.unk12.s =
             CAST_NONSTRUCT(short, ((Unkstruct_80126B58 *)*(int *)(param_1 + 0x64))->unk20.val, 0x12);
         ((void (*)(void))guess_UpdateActorModelMatrix)();
@@ -1345,12 +1345,12 @@ s32 func_8018A8D4(s32 param_1) {
     int self = ((int)param_1);
     int iVar6;
     int iVar1;
-    unsigned char buf[0x34];
-    signed char *p;
+    u8 buf[0x34];
+    s8 *p;
     short i;
     int dest;
     int td;
-    unsigned short t;
+    u16 t;
 
     do { iVar1 = ((Unkstruct_801202A0 *)self)->unk1C; } while (0);
     iVar6 = ((Unkstruct_801202A0 *)self)->unk20.p;
@@ -1359,7 +1359,7 @@ s32 func_8018A8D4(s32 param_1) {
         p = D_801A7ADC;
         i = 0;
         dest = ((Unkstruct_801202A0 *)self)->unkCC.val;
-        t = *(unsigned short *)(self + 0x70);
+        t = *(u16 *)(self + 0x70);
         *(short *)(buf + 0x0c) = 0;
         *(short *)(buf + 0x0a) = 0;
         *(short *)(buf + 0x08) = 0;
@@ -1395,7 +1395,7 @@ s32 func_8018A8D4(s32 param_1) {
             dest = td;
             p = D_801A7ADC;
             i = 0;
-            t = *(unsigned short *)(self + 0x70);
+            t = *(u16 *)(self + 0x70);
             *(short *)(buf + 0x0c) = 0;
             *(short *)(buf + 0x0a) = 0;
             *(short *)(buf + 0x08) = 0;
@@ -1427,7 +1427,7 @@ s32 func_8018A8D4(s32 param_1) {
             } while (i < 4);
         }
         do { ((Unkstruct_801202A0 *)self)->unk70 = ((Unkstruct_801202A0 *)self)->unk70 >> 1; } while (0);
-        *(unsigned short *)(iVar6 + 0x2c) |= 1;
+        *(u16 *)(iVar6 + 0x2c) |= 1;
     } else {
         guess_FreeActor((void *)self);
     }

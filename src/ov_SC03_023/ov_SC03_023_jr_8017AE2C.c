@@ -453,11 +453,11 @@ void func_8017DBC4(int param_1, short *param_2) {
     MATRIX_8017DBC4 m1;
     SVECTOR_8017DBC4 svec_in;
     SVECTOR_8017DBC4 svec_out;
-    unsigned char t;
+    u8 t;
 
     if (param_2 == 0 && (guess_GetPadPressed(&guess_g_PlayerActor) & 3)) {
-        t = (*(unsigned char *)(param_1 + 5) + 1) & 1;
-        *(unsigned char *)(param_1 + 5) = t;
+        t = (*(u8 *)(param_1 + 5) + 1) & 1;
+        *(u8 *)(param_1 + 5) = t;
         *(int *)(param_1 + 0x14) = D_801829F4[t];
     }
 

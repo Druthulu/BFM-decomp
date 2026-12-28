@@ -581,7 +581,7 @@ void func_8017E4B4(s32 a0) {
     s32 u;
 
     r = rand();
-    func_8012B0B4((unsigned int *)sp18, (s16)(r % 4095), (s16)(r % 128) + 0xC0);
+    func_8012B0B4((u32 *)sp18, (s16)(r % 4095), (s16)(r % 128) + 0xC0);
 
     t = sp18[0];
     sp10[1] = -0x30;
@@ -1402,12 +1402,12 @@ void func_8017FD74(s32 arg0)
     s16 v;
     s32 i;
     s32 best;
-    unsigned short *p;
+    u16 *p;
     s32 buf[2];
 
     best = 0x7FFFFFFF;
     i = 0;
-    p = (unsigned short *)guess_g_ObjectTable;
+    p = (u16 *)guess_g_ObjectTable;
     D_801A14A8 = 0;
 loop:
     if (*p == 0x26E) {

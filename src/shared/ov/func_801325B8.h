@@ -15,7 +15,7 @@ void func_801325B8(int dst, int src, int m0, int mm, int arg5)
     if (p->mode == 1) {
         sv = p->vtx.p;
     } else {
-        ofs = (int)((*(unsigned int *)((u8 *)p + 0xC) >> 2) << 2) + 0xC;
+        ofs = (int)((*(u32 *)((u8 *)p + 0xC) >> 2) << 2) + 0xC;
         sv = (u8 *)p + ofs;
     }
     p = dst;
@@ -23,7 +23,7 @@ void func_801325B8(int dst, int src, int m0, int mm, int arg5)
     if (p->mode == 1) {
         dv = p->vtx.p;
     } else {
-        ofs = (int)((*(unsigned int *)((u8 *)p + 0xC) >> 2) << 2) + 0xC;
+        ofs = (int)((*(u32 *)((u8 *)p + 0xC) >> 2) << 2) + 0xC;
         dv = (u8 *)p + ofs;
     }
     c = m->first;
@@ -38,7 +38,7 @@ void func_801325B8(int dst, int src, int m0, int mm, int arg5)
         if (p->mode == 1) {
             sv = p->vtx2.p;
         } else {
-            ofs = (int)((*(unsigned int *)((u8 *)p + 0x14) >> 2) << 2) + 0xC;
+            ofs = (int)((*(u32 *)((u8 *)p + 0x14) >> 2) << 2) + 0xC;
             sv = (u8 *)p + ofs;
         }
         p = dst;
@@ -46,7 +46,7 @@ void func_801325B8(int dst, int src, int m0, int mm, int arg5)
         if (p->mode == 1) {
             dv = p->vtx2.p;
         } else {
-            ofs = (int)((*(unsigned int *)((u8 *)p + 0x14) >> 2) << 2) + 0xC;
+            ofs = (int)((*(u32 *)((u8 *)p + 0x14) >> 2) << 2) + 0xC;
             dv = (u8 *)p + ofs;
         }
         c = m->first;

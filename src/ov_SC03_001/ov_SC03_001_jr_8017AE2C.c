@@ -1728,7 +1728,7 @@ void func_80180224(u8 *arg0)
     CAST_WIDTH(s32, param_1, 0x10) = 0;
     ((Unkstruct_801202A0 *)param_1)->unk14.val = 0xFFF80000;
     CAST_WIDTH(s32, param_1, 0x18) = 0;
-    func_8012B0B4((unsigned int *)buf, (raw & 0xFF00) >> 4, (raw & 0xFF) << 6);
+    func_8012B0B4((u32 *)buf, (raw & 0xFF00) >> 4, (raw & 0xFF) << 6);
     {
         s32 full;
         s32 low;

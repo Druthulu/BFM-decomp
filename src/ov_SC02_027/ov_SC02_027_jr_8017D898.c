@@ -782,7 +782,7 @@ void func_8017FFB4(void *a0)
     }
 
 
-extern unsigned short D_801270C0; extern s16 aD801270C0_s __asm__("D_801270C0");
+extern u16 D_801270C0; extern s16 aD801270C0_s __asm__("D_801270C0");
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
@@ -795,21 +795,21 @@ void func_80180088(s32 param_1)
     s32 out[2];
 
     if (aD801270C0_s != 2) {
-        sp18[0] = *(unsigned short *)(param_1 + 6);
-        sp18[1] = *(unsigned short *)(param_1 + 0xA);
-        sp18[2] = *(unsigned short *)(param_1 + 0xE);
+        sp18[0] = *(u16 *)(param_1 + 6);
+        sp18[1] = *(u16 *)(param_1 + 0xA);
+        sp18[2] = *(u16 *)(param_1 + 0xE);
         guess_AddVelocityToPos((S800D22E4 *)param_1);
-        sp20[0] = *(unsigned short *)(param_1 + 6);
-        sp20[1] = *(unsigned short *)(param_1 + 0xA);
-        sp20[2] = *(unsigned short *)(param_1 + 0xE);
+        sp20[0] = *(u16 *)(param_1 + 6);
+        sp20[1] = *(u16 *)(param_1 + 0xA);
+        sp20[2] = *(u16 *)(param_1 + 0xE);
         if (func_80133784(1, sp18, (s32)sp20) != 0) {
             s32 *obj;
             s32 d;
             s32 val;
-            *(unsigned short *)(param_1 + 2) = 2;
-            *(unsigned short *)(param_1 + 6) = sp20[0];
-            *(unsigned short *)(param_1 + 0xA) = sp20[1];
-            *(unsigned short *)(param_1 + 0xE) = sp20[2];
+            *(u16 *)(param_1 + 2) = 2;
+            *(u16 *)(param_1 + 6) = sp20[0];
+            *(u16 *)(param_1 + 0xA) = sp20[1];
+            *(u16 *)(param_1 + 0xE) = sp20[2];
             CAST_WIDTH(s32, param_1, 0x10) = 0;
             ((Unkstruct_8011DB30 *)param_1)->unk14.val.s = 0;
             CAST_WIDTH(s32, param_1, 0x18) = 0;
@@ -856,12 +856,12 @@ void func_80180088(s32 param_1)
                 s32 d;
                 s32 dn;
                 func_8012F038((int)((s32)guess_g_PlayerModelPtr + 0x34), sp20, sp18);
-                *(unsigned short *)(param_1 + 0x12) = sp18[0];
-                *(unsigned short *)(param_1 + 0x16) = sp18[1];
-                *(unsigned short *)(param_1 + 0x1A) = sp18[2];
+                *(u16 *)(param_1 + 0x12) = sp18[0];
+                *(u16 *)(param_1 + 0x16) = sp18[1];
+                *(u16 *)(param_1 + 0x1A) = sp18[2];
                 CAST_ALIAS(s32, param_1, 0x1C) = 0x3C;
-                *(unsigned short *)(param_1 + 2) = 3;
-                *(unsigned short *)(param_1 + 0x2A) = guess_g_PlayerModelPtr->head.unk10.w.unk12.u;
+                *(u16 *)(param_1 + 2) = 3;
+                *(u16 *)(param_1 + 0x2A) = guess_g_PlayerModelPtr->head.unk10.w.unk12.u;
                 d = rand() % 256;
                 dn = (rand() & 1) ? d : -d;
                 CAST_NONSTRUCT(u16, (s32)*(s32 **)(param_1 + 0x20), 0x10) += dn;
@@ -1286,7 +1286,7 @@ void func_80180B3C(s32 a0)
 void func_80180FE0(int param_1)
 {
     ((void (*)(void))func_80181328)();
-    D_8018F2E8[*(unsigned short *)(param_1 + 2)](param_1);
+    D_8018F2E8[*(u16 *)(param_1 + 2)](param_1);
 }
 
 
@@ -1899,7 +1899,7 @@ void func_80181F38(s32 a0)
 
 void func_801820BC(int param_1)
 {
-    D_801AB590[*(unsigned short *)(param_1 + 2)]();
+    D_801AB590[*(u16 *)(param_1 + 2)]();
     ((void (*)(int))func_80182204)(param_1);
     return;
 }
@@ -4009,26 +4009,26 @@ void func_801863EC(s32 a0)
 void func_8018651C(void *a0) {
 
     s32 ptr;
-    unsigned short v1;
-    unsigned short v0;
+    u16 v1;
+    u16 v0;
 
     if (guess_InitActorModel((s32)a0, (s32)D_801AF8B4) == 0) {
         return;
     }
 
     ptr = ((Unkstruct_801202A0 *)a0)->unk64;
-    v1 = *(unsigned short *)(ptr + 0x36);
-    v0 = *(unsigned short *)((s32)a0 + 0x70);
-    *(unsigned short *)((s32)a0 + 0xFC) = v1;
+    v1 = *(u16 *)(ptr + 0x36);
+    v0 = *(u16 *)((s32)a0 + 0x70);
+    *(u16 *)((s32)a0 + 0xFC) = v1;
 
     if (!(v0 & 1)) {
         guess_HideObjectModel((u8 *)a0);
     }
 
     ptr = ((Unkstruct_801202A0 *)a0)->unk64;
-    v1 = *(unsigned short *)(ptr + 0xFC);
-    *(unsigned short *)((s32)a0 + 0x2) = 1;
-    *(unsigned short *)((s32)a0 + 0x104) = v1;
+    v1 = *(u16 *)(ptr + 0xFC);
+    *(u16 *)((s32)a0 + 0x2) = 1;
+    *(u16 *)((s32)a0 + 0x104) = v1;
 }
 
 

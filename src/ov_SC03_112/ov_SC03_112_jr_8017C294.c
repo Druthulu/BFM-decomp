@@ -362,7 +362,7 @@ void func_8017E81C(s32 a0) {
 void func_8017E950(int param_1)
 {
 
-    D_8018967C[*(unsigned short *)(param_1 + 2)]();
+    D_8018967C[*(u16 *)(param_1 + 2)]();
     ((void (*)(int))guess_UpdateActorModelMatrix)(param_1);
     return;
 }
@@ -1150,7 +1150,7 @@ void *a0;
     s32 rem;
     s32 h;
     s32 val;
-    unsigned char *p;
+    u8 *p;
     s32 pad[4];
 
     r = rand();
@@ -1302,11 +1302,11 @@ void func_80180198(int param_1) {
 
     if ((CAST_SIGN(u32, param_1, 0xDC) & 8) != 0) {
         ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk10.w.unk12.u =
-            *(unsigned short *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12) + 0x44;
+            *(u16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12) + 0x44;
     } else {
         v = guess_TurnStepToTarget(param_1, 8);
         ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk10.w.unk12.u =
-            *(unsigned short *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12) + v;
+            *(u16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12) + v;
         if (v == 0) {
             ((Unkstruct_801202A0 *)param_1)->unk2 = 5;
             return;
@@ -1762,7 +1762,7 @@ s32 func_80180C88(s32 param_1)
 
     u8 *p;
     s16 *self4;
-    unsigned int *sc;
+    u32 *sc;
     s32 i;
     s32 st;
     s32 ang;
@@ -1790,7 +1790,7 @@ s32 func_80180C88(s32 param_1)
     p = guess_g_ObjectTable;
     i = 0;
     self4 = (s16 *)(param_1 + 4);
-    sc = (unsigned int *)sp20;
+    sc = (u32 *)sp20;
     do {
         if (((Unkstruct_801202A0 *)p)->unk0 != 0 && ((Unkstruct_801202A0 *)p)->unk58 != 0 && (u8 *)param_1 != p) {
             if (func_8012BC60((VECTOR *)self4, (VECTOR *)(p + 4)) < 0x2400) {

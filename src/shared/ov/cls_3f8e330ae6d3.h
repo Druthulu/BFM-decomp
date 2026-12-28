@@ -4,9 +4,9 @@
 void SHARED_FN(Unkstruct_801202A0 *a0) {
         a0->unk2 = 1;
         a0->unk1C = 2;
-        *(unsigned char *)((char *)a0 + 0xfc) = 1;
-        *(unsigned char *)((char *)a0 + 0xfe) = 2;
-        *(unsigned char *)((char *)a0 + 0xfd) = 0;
-        *(unsigned char *)((char *)a0 + 0xff) = 4;
+        *(u8 *)((char *)a0 + 0xfc) = 1;
+        *(u8 *)((char *)a0 + 0xfe) = 2;
+        *(u8 *)((char *)a0 + 0xfd) = 0;
+        *(u8 *)((char *)a0 + 0xff) = 4;
         a0->blkDC.f.unkDC.i.lo = 0;
     }

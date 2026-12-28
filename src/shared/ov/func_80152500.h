@@ -5,7 +5,7 @@ void func_80152500(Unkstruct_80126B58 *param_1)
     int iVar1;
     ((int (*)(void *))func_80149020)(param_1);
     if (param_1->unk1C == 0) {
-        if (*(unsigned short *)((u8 *)param_1 + 0xb8) == 0x8000) {
+        if (*(u16 *)((u8 *)param_1 + 0xb8) == 0x8000) {
             func_801525F4(param_1);
             ((void (*)(void *))func_80159B3C)(param_1);
             goto LAB_801525d8;

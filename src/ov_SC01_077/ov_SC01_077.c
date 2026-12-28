@@ -151,7 +151,7 @@ extern void func_800599B8(s32 a0, s32 a1);
 
 #include "common.h"
 
-extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
+extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 
 #include "../shared/ov/func_8013E5E8.h"
 
@@ -161,7 +161,7 @@ extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_
 // @unstuck(P36): none — MATCH (90 ins, relocation-masked)
 
 extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
-extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
+extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 
 #include "../shared/ov/func_8013E6AC.h"
 
@@ -193,7 +193,7 @@ extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_
 
 extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
-extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
+extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 
 #include "../shared/ov/func_8013EB7C.h"
@@ -232,8 +232,8 @@ extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuH
 // @class: struct
 // @unstuck(P36): none — MATCH expected (u16* base materialization for read+write, %lo-folded single-access globals)
 
-extern unsigned short guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
-extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
+extern u16 guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
+extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 
 #include "../shared/ov/func_8013F138.h"
 
@@ -446,7 +446,7 @@ extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_Men
 
 #include "../shared/ov/func_801416D4.h"
 
-extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
+extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 
 #include "../shared/ov/func_80141788.h"
 
@@ -459,7 +459,7 @@ extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_
 
 #include "common.h"
 
-extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
+extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 
 #include "../shared/ov/func_80141874.h"
 

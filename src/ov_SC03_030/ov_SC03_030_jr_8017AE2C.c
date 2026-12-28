@@ -336,7 +336,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 void func_8017DA4C(int param_1)
 {
-    D_8018593C[*(unsigned char *)(param_1 + 0x216)]();
+    D_8018593C[*(u8 *)(param_1 + 0x216)]();
     ((void (*)(int))func_8014C88C)(param_1);
     return;
 }
@@ -402,7 +402,7 @@ void func_8017DC20(void *param_1) {
 
 void func_8017DC88(int param_1)
 {
-    D_8018594C[*(unsigned char *)(param_1 + 0x216)]();
+    D_8018594C[*(u8 *)(param_1 + 0x216)]();
     ((void (*)(int))func_8014C88C)(param_1);
     return;
 }
@@ -456,7 +456,7 @@ void func_8017DD80(void *a0)
 
 void func_8017DE60(int param_1)
 {
-    D_80185958[*(unsigned char *)(param_1 + 0x216)]();
+    D_80185958[*(u8 *)(param_1 + 0x216)]();
     ((void (*)(int))func_8014C88C)(param_1);
     return;
 }
@@ -1155,7 +1155,7 @@ void func_8017F5D8(s32 arg0)
 
 void func_8017F670(int param_1)
 {
-    D_80186494[*(unsigned short *)(param_1 + 2)]();
+    D_80186494[*(u16 *)(param_1 + 2)]();
     ((void (*)(int))func_8012C0EC)(param_1);
     return;
 }

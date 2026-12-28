@@ -717,7 +717,7 @@ void func_80181F54(s32 a0)
     s32 t;
     s32 u;
 
-    func_8012B0B4((unsigned int *)sp18,
+    func_8012B0B4((u32 *)sp18,
                   guess_g_PlayerModelPtr->head.unk10.w.unk12.s + 0x800,
                   (s16)(((s16)vin) % 128) + 0x100);
 

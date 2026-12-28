@@ -1381,7 +1381,7 @@ void func_801810C4(s32 a0) {
     func_8012B200((void *)a0);
     ((Unkstruct_801202A0 *)a0)->unk1C = rand() % 128 + 0x80;
     ((Unkstruct_801202A0 *)a0)->unkFE.h = rand() % 32 + 10;
-    func_8012B0B4((unsigned int *)auStack_18, rand() % 0x1000,
+    func_8012B0B4((u32 *)auStack_18, rand() % 0x1000,
                   rand() % ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val);
     tmp = *(s32 *)auStack_18;
     ((Unkstruct_801202A0 *)a0)->extD.kSC02_035_80183258.unk102 = ((Unkstruct_801202A0 *)a0)->unk88.w.unk88 + tmp;
@@ -1435,7 +1435,7 @@ void func_80181258(s32 a0) {
 
         ((Unkstruct_801202A0 *)a0)->unk1C = rand() % 128 + 0x80;
         ((Unkstruct_801202A0 *)a0)->unkFE.h = rand() % 32 + 10;
-        func_8012B0B4((unsigned int *)sp28, rand() % 0x1000,
+        func_8012B0B4((u32 *)sp28, rand() % 0x1000,
                       rand() % ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val);
         t = *(s32 *)sp28;
         ((Unkstruct_801202A0 *)a0)->extD.kSC02_035_80183258.unk102 = ((Unkstruct_801202A0 *)a0)->unk88.w.unk88 + t;
@@ -1467,7 +1467,7 @@ void func_801814AC(s32 a0) {
     s32 u;
 
     r = rand();
-    func_8012B0B4((unsigned int *)sp18, (s16)(r % 4095), (s16)(r % 128) + 0xC0);
+    func_8012B0B4((u32 *)sp18, (s16)(r % 4095), (s16)(r % 128) + 0xC0);
 
     t = sp18[0];
     sp10[1] = -0x30;
@@ -1584,7 +1584,7 @@ void func_80181810(void *arg0) {
 
     void func_8018189C(void * arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk2 = 1;
-        ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C = *(unsigned short *)((u8 *)((Unkstruct_801202A0 *)arg0)->unk78 + 0x2);
+        ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C = *(u16 *)((u8 *)((Unkstruct_801202A0 *)arg0)->unk78 + 0x2);
         guess_StartActorSequence((int)arg0, (int)&D_801C348C);
     }
 

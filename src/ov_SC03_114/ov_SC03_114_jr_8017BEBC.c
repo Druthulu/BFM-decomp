@@ -837,8 +837,8 @@ void func_8017E2EC(void *a0)
 // @class: loose-typing
 // @unstuck(P36): none — MATCH (99 ins). short* for param_2/param_3: gcc emits lh where sign is live (<<1 for signed div), lhu where truncated to short (arith result / direct copy)
 
-void func_8017E78C(unsigned short *param_1, short *param_2, short *param_3,
-                   unsigned int param_4, int param_5)
+void func_8017E78C(u16 *param_1, short *param_2, short *param_3,
+                   u32 param_4, int param_5)
 {
     int r;
     int d;

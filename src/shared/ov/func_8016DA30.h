@@ -3,5 +3,5 @@ void func_8016DA30(int param_1)
 {
 
     ((void (*)(void))func_8016DBD8)();
-    engData_80181F04[*(unsigned short *)(param_1 + 2)](param_1);
+    engData_80181F04[*(u16 *)(param_1 + 2)](param_1);
 }

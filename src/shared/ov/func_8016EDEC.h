@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8016EDEC(s32 _arg0, s32 _arg1, s32 _arg2)
 {
-  unsigned short *new_var;
+  u16 *new_var;
   if (1)
   {
     ((M2C_UNK (*)(void)) func_8016EE94)();

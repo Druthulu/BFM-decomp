@@ -876,8 +876,8 @@ void func_80189000(s32 a0, s32 a1) {
     s32 buf10[8];    /* sp+0x10 (0x20) - RotMatrixZYX out / ApplyMatrixLV in */
     s32 g40[4];      /* sp+0x30, only [0..2] used - ApplyMatrixLV vec3 arg */
     u16 g30[4];      /* sp+0x40, only [0..2] used - RotMatrixZYX vec3 arg */
-    unsigned int buf48[2]; /* sp+0x48 (8) - func_8012B0B4 output */
-    unsigned int *p48;
+    u32 buf48[2]; /* sp+0x48 (8) - func_8012B0B4 output */
+    u32 *p48;
     s32 i;
     s32 baseY;
     Unkstruct_8011DB30 *e;
@@ -3032,8 +3032,8 @@ void func_8018CD04(void *a0)
 // @class: loose-typing
 // @unstuck(P36): none — MATCH (99 ins). short* for param_2/param_3: gcc emits lh where sign is live (<<1 for signed div), lhu where truncated to short (arith result / direct copy)
 
-void func_8018D1A4(unsigned short *param_1, short *param_2, short *param_3,
-                   unsigned int param_4, int param_5)
+void func_8018D1A4(u16 *param_1, short *param_2, short *param_3,
+                   u32 param_4, int param_5)
 {
     int r;
     int d;

@@ -646,7 +646,7 @@ Unkstruct_d8ca3539	residual	TYPE-UNION	layout:widths@0x8:2s,4s	layout class TYPE
 Unkstruct_622bda7b	define	Unkstruct_801202A0	owner:func_801812E8	no E1/E2 evidence; flat layout of the struct map record; 32 TNC sites in 16 bodies
 Unkstruct_6d21f423	residual	TYPE-NO-MEMBER	prune:T5	T5.c1: def Unkstruct_8017C100 pruned; 0 uses fleet-wide after the t5 rung-S sweeps
 Unkstruct_8d69bbd5	define	Blk16_956C	owner:func_8017E94C	no E1/E2 evidence; flat layout of the struct map record; 32 TNC sites in 8 bodies
-Unkstruct_f529730a	define	Unkstruct_8011D030	owner:func_8017E15C	no E1/E2 evidence; flat layout of the struct map record; 32 TNC sites in 8 bodies
+Unkstruct_07003f73	define	Unkstruct_8011D030	owner:func_8017E15C	no E1/E2 evidence; flat layout of the struct map record; 32 TNC sites in 8 bodies
 Unkstruct_05ff3a03	residual	TYPE-NO-MEMBER	prune:T5	T5.c1: def Unkstruct_8017D414 pruned; 0 uses fleet-wide after the t5 rung-S sweeps
 Unkstruct_1cf8bb6d	residual	TYPE-NO-MEMBER	prune:T5	T5.c1: def Unkstruct_8018342C pruned; 0 uses fleet-wide after the t5 rung-S sweeps
 Unkstruct_603968bf	define	Unkstruct_800B5BD8	owner:func_80180F98	no E1/E2 evidence; flat layout of the struct map record; 32 TNC sites in 4 bodies
@@ -2184,7 +2184,7 @@ Unkstruct_06b2eff1	residual	TYPE-NO-MEMBER	prune:T5	T5.c1: def Unkstruct_80183BB
 Unkstruct_07904baa	define	Unkstruct_80126948	owner:func_8017D4F0	no E1/E2 evidence; flat layout of the struct map record; 8 TNC sites in 1 bodies
 Unkstruct_07e9abda	define	Unkstruct_801202A0	owner:func_8018BBCC	no E1/E2 evidence; flat layout of the struct map record; 8 TNC sites in 1 bodies
 Unkstruct_092ff346	define	POLY_FT4	owner:func_80183D5C	no E1/E2 evidence; flat layout of the struct map record; 8 TNC sites in 1 bodies
-Unkstruct_0acc5146	define	Unkstruct_801202A0	owner:func_801876A0	no E1/E2 evidence; flat layout of the struct map record; 8 TNC sites in 1 bodies
+Unkstruct_4b50e67b	define	Unkstruct_801202A0	owner:func_801876A0	no E1/E2 evidence; flat layout of the struct map record; 8 TNC sites in 1 bodies
 Unkstruct_0ca414d1	define	Unkstruct_8001C9D0	owner:func_80186F7C	no E1/E2 evidence; flat layout of the struct map record; 8 TNC sites in 1 bodies
 Unkstruct_124ab2d7	define	Unkstruct_801202A0	owner:func_801870AC	no E1/E2 evidence; flat layout of the struct map record; 8 TNC sites in 1 bodies
 Unkstruct_12da1b1a	residual	TYPE-NO-MEMBER	prune:T5	T5.c1: def Unkstruct_80183880_2 pruned; 0 uses fleet-wide after the t5 rung-S sweeps
@@ -6695,7 +6695,7 @@ Unkstruct_6d31ab4f	residual	TYPE-BELOW-BAND	band:6688/2	below the 95 % TNC band 
 Unkstruct_6d519140	residual	TYPE-BELOW-BAND	band:6689/2	below the 95 % TNC band (config/tnc_band.tsv)
 Unkstruct_6dc0d2e5	residual	TYPE-BELOW-BAND	band:6690/2	below the 95 % TNC band (config/tnc_band.tsv)
 Unkstruct_6dec5234	residual	TYPE-BELOW-BAND	band:6691/2	below the 95 % TNC band (config/tnc_band.tsv)
-Unkstruct_6e5ff6b2	residual	TYPE-BELOW-BAND	band:6692/2	below the 95 % TNC band (config/tnc_band.tsv)
+Unkstruct_18e66854	residual	TYPE-BELOW-BAND	band:6692/2	below the 95 % TNC band (config/tnc_band.tsv)
 Unkstruct_6e8c2dba	residual	TYPE-BELOW-BAND	band:6693/2	below the 95 % TNC band (config/tnc_band.tsv)
 Unkstruct_6ea1a4da	residual	TYPE-BELOW-BAND	band:6694/2	below the 95 % TNC band (config/tnc_band.tsv)
 Unkstruct_6f487345	residual	TYPE-BELOW-BAND	band:6695/2	below the 95 % TNC band (config/tnc_band.tsv)
@@ -7436,7 +7436,7 @@ Unkstruct_e2af97b7	residual	TYPE-BELOW-BAND	band:7444/2	below the 95 % TNC band 
 Unkstruct_e2f1fcdd	residual	TYPE-BELOW-BAND	band:7445/2	below the 95 % TNC band (config/tnc_band.tsv)
 Unkstruct_e2fe6a62	residual	TYPE-BELOW-BAND	band:7446/2	below the 95 % TNC band (config/tnc_band.tsv)
 Unkstruct_e30cdbdb	residual	TYPE-BELOW-BAND	band:7447/2	below the 95 % TNC band (config/tnc_band.tsv)
-Unkstruct_e32d66d1	residual	TYPE-BELOW-BAND	band:7448/2	below the 95 % TNC band (config/tnc_band.tsv)
+Unkstruct_1061efef	residual	TYPE-BELOW-BAND	band:7448/2	below the 95 % TNC band (config/tnc_band.tsv)
 Unkstruct_e3b58f71	residual	TYPE-BELOW-BAND	band:7449/2	below the 95 % TNC band (config/tnc_band.tsv)
 Unkstruct_e3ed2450	residual	TYPE-BELOW-BAND	band:7450/2	below the 95 % TNC band (config/tnc_band.tsv)
 Unkstruct_e4263573	residual	TYPE-BELOW-BAND	band:7451/2	below the 95 % TNC band (config/tnc_band.tsv)
@@ -12196,7 +12196,7 @@ Unkstruct_db743a62	residual	TYPE-BELOW-BAND	band:12296/1	below the 95 % TNC band
 Unkstruct_dbd44074	residual	TYPE-BELOW-BAND	band:12297/1	below the 95 % TNC band (config/tnc_band.tsv)
 Unkstruct_dbde907d	residual	TYPE-BELOW-BAND	band:12298/1	below the 95 % TNC band (config/tnc_band.tsv)
 Unkstruct_dbf8c471	residual	TYPE-BELOW-BAND	band:12299/1	below the 95 % TNC band (config/tnc_band.tsv)
-Unkstruct_dc1ea35f	residual	TYPE-BELOW-BAND	band:12300/1	below the 95 % TNC band (config/tnc_band.tsv)
+Unkstruct_d50a0d92	residual	TYPE-BELOW-BAND	band:12300/1	below the 95 % TNC band (config/tnc_band.tsv)
 Unkstruct_dc322c99	residual	TYPE-BELOW-BAND	band:12301/1	below the 95 % TNC band (config/tnc_band.tsv)
 Unkstruct_dc3316b9	residual	TYPE-BELOW-BAND	band:12302/1	below the 95 % TNC band (config/tnc_band.tsv)
 Unkstruct_dc5cf7f0	residual	TYPE-BELOW-BAND	band:12303/1	below the 95 % TNC band (config/tnc_band.tsv)

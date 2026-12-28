@@ -295,7 +295,7 @@ void func_80184E4C(s32 a0) {
     s32 m;
     s32 q;
     register s32 n __asm__("$16");  // !FAKE: pin $16 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-priority
-    unsigned int sp10;
+    u32 sp10;
 
     p = *(s32 *)(a0 + 0x20);                       /* owner's actor */
     *(u16 *)(p + 0x14) = *(u16 *)(p + 0x14) + 0x200;
@@ -2067,7 +2067,7 @@ void func_80188334(s32 arg0)
     int iVar1;
     func_80149020(arg0);
     if (((Unkstruct_80126B58 *)arg0)->unk1C == 0) {
-        if (*(unsigned short *)(arg0 + 0xb8) == 0x8000) {
+        if (*(u16 *)(arg0 + 0xb8) == 0x8000) {
             func_80188468(arg0);
             func_80159B3C(arg0);
             goto LAB_8018844c;

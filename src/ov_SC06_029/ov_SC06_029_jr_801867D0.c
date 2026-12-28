@@ -1086,7 +1086,7 @@ void func_80188D90(s32 a0) {
     Src_80016C28 p;
     s32 tail[1]; /* T21.c18: frame tail of the 0x58 request (never touched); split 1+8: a 0x24 array is 8-aligned (frame +8) */
     s32 tail2[8];
-    signed char *q;
+    s8 *q;
     s32 i;
 
     setup_80188D90(a0, mtx);

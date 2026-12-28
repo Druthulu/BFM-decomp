@@ -4,7 +4,7 @@
  * Confidence low, xref chain: func_80133784(1, pos, pos + (0, 8, 0)); ret 0x2000 with the end point unchanged and byte 0 -> guess_CopyVec3HighHalves(a0 + 4, a0 + 0xA0)
  * Names ledger: config/names.tsv guess_SaveGroundedPos */
 void guess_SaveGroundedPos(Unkstruct_80126B58 *self) {
-    unsigned short src[4];
+    u16 src[4];
     short dst[4];
     int ret;
     guess_CopyVec3HighHalves((int)((u8 *)self + 4), (int *)src);
@@ -16,7 +16,7 @@ void guess_SaveGroundedPos(Unkstruct_80126B58 *self) {
         self->unk4.i.hi.s == dst[0] &&
         self->unk8.i.hi.s == dst[1] &&
         self->unkC.i.hi.s == dst[2] &&
-        *(unsigned char *)&dst[3] == 0) {
+        *(u8 *)&dst[3] == 0) {
         guess_CopyVec3HighHalves((int)((u8 *)self + 4), (int *)((u8 *)self + 0xA0));
     }
 }

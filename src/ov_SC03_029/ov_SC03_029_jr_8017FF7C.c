@@ -2223,7 +2223,7 @@ void func_80183CC4(s32 a0) {
     s32 t4;
     s32 tmp;
     s32 q1;
-    unsigned int *pbuf;
+    u32 *pbuf;
     s32 r1, r2, r4;
     s32 ang1, dist;
     s32 base, v3;
@@ -2242,7 +2242,7 @@ void func_80183CC4(s32 a0) {
     }
 
     i = 0;
-    pbuf = (unsigned int *)&buf;
+    pbuf = (u32 *)&buf;
     for (; i < 10;) {
         r1 = rand();
         tmp = (r1 >= 0) ? r1 : (r1 + 0xFFF);
@@ -2457,7 +2457,7 @@ s32 func_801841F8(s32 a0, s32 a1) {
                 CAST_WIDTH(s32, a0, 0xC) = *(s32 *)(a0 + 0x40);
 
                 ang = func_8012B6D4((s16 *)(a0 + 4), (s16 *)(p + 4));
-                func_8012B0B4((unsigned int *)buf, ang, 0x41);
+                func_8012B0B4((u32 *)buf, ang, 0x41);
 
                 {
                     s32 t1 = *(s32 *)(p + 4);
@@ -3363,26 +3363,26 @@ s32 func_80185888(void) {
 void func_80185928(void *a0) {
 
     s32 ptr;
-    unsigned short v1;
-    unsigned short v0;
+    u16 v1;
+    u16 v0;
 
     if (guess_InitActorModel((s32)a0, (s32)D_801C86F0) == 0) {
         return;
     }
 
     ptr = ((Unkstruct_801202A0 *)a0)->unk64;
-    v1 = *(unsigned short *)(ptr + 0x36);
-    v0 = *(unsigned short *)((s32)a0 + 0x70);
-    *(unsigned short *)((s32)a0 + 0xFC) = v1;
+    v1 = *(u16 *)(ptr + 0x36);
+    v0 = *(u16 *)((s32)a0 + 0x70);
+    *(u16 *)((s32)a0 + 0xFC) = v1;
 
     if (v0 & 0x4000) {
         guess_StartActorSequence((s32)a0, D_801C90B4);
-        *(unsigned short *)((s32)a0 + 0x5C) = 0;
+        *(u16 *)((s32)a0 + 0x5C) = 0;
     } else {
         guess_StartActorSequence((s32)a0, D_801C8E94);
     }
 
-    *(unsigned short *)((s32)a0 + 0x2) = 1;
+    *(u16 *)((s32)a0 + 0x2) = 1;
 }
 
 void func_801859B0(void *a0) {

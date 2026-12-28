@@ -11,8 +11,8 @@ short func_8016CBC0(void)
   Rec_8016CBC0 *pv;
   short uVar9;
   short w9;
-  unsigned short uc;
-  unsigned int a2;
+  u16 uc;
+  u32 a2;
   int col;
   short iVar3;
   short w3;
@@ -53,27 +53,27 @@ short func_8016CBC0(void)
         {
           pv = &sub[uVar9];
           {
-            unsigned int a = pv->h[0];
-            unsigned int b;
+            u32 a = pv->h[0];
+            u32 b;
             p0.unk0.v1.unk0.v1.unk0[0].vx = a;
             b = pv->h[3];
             p1.unk0.v1.unk0.v1.unk0[1].vx = b;
-            p0.unk0.v1.unk0.v1.unk0[1].vx = (p1.unk0.v1.unk0.v1.unk0[0].vx = ((unsigned) (((s16) a) + ((s16) b))) >> 1);
+            p0.unk0.v1.unk0.v1.unk0[1].vx = (p1.unk0.v1.unk0.v1.unk0[0].vx = ((u32) (((s16) a) + ((s16) b))) >> 1);
           }
           {
-            unsigned int a = pv->h[1];
-            unsigned int b;
+            u32 a = pv->h[1];
+            u32 b;
             p0.unk0.v1.unk0.v1.unk0[0].vy = a;
             b = pv->h[4];
-            uc = ((unsigned) (col & 0xFF)) >> 3;
+            uc = ((u32) (col & 0xFF)) >> 3;
             p1.unk0.v1.unk0.v1.unk0[1].vy = b;
-            p0.unk0.v1.unk0.v1.unk0[1].vy = (p1.unk0.v1.unk0.v1.unk0[0].vy = ((unsigned) (((s16) a) + ((s16) b))) >> 1);
+            p0.unk0.v1.unk0.v1.unk0[1].vy = (p1.unk0.v1.unk0.v1.unk0[0].vy = ((u32) (((s16) a) + ((s16) b))) >> 1);
             w9 = uVar9 - 1;
             uVar9 = w9;
           }
           {
-            unsigned int a = pv->h[2];
-            unsigned int b;
+            u32 a = pv->h[2];
+            u32 b;
             p0.unk0.v1.unk0.v1.unk0[0].vz = a;
             b = pv->h[5];
             p1.unk20.v2.unk0.v1.unk0[0].g = col;
@@ -83,7 +83,7 @@ short func_8016CBC0(void)
             p1.unk20.v2.unk0.v1.unk0[0].r = uc;
             p0.unk20.v2.unk0.v1.unk0[1].r = uc;
             p1.unk0.v1.unk0.v1.unk0[1].vz = b;
-            p0.unk0.v1.unk0.v1.unk0[1].vz = (p1.unk0.v1.unk0.v1.unk0[0].vz = ((unsigned) (((s16) a) + ((s16) b))) >> 1);
+            p0.unk0.v1.unk0.v1.unk0[1].vz = (p1.unk0.v1.unk0.v1.unk0[0].vz = ((u32) (((s16) a) + ((s16) b))) >> 1);
           }
           if (w9 < 0)
           {
@@ -91,27 +91,27 @@ short func_8016CBC0(void)
           }
           pv = &sub[uVar9];
           col = col - 0xF;
-          a2 = (unsigned) (col & 0xFF);
+          a2 = (u32) (col & 0xFF);
           a2 = a2 >> 3;
           {
-            unsigned int a = pv->h[0];
-            unsigned int b;
+            u32 a = pv->h[0];
+            u32 b;
             p0.unk0.v1.unk0.v1.unk0[2].vx = a;
             b = pv->h[3];
             p1.unk0.v1.unk0.v1.unk0[3].vx = b;
-            p0.unk0.v1.unk0.v1.unk0[3].vx = (p1.unk0.v1.unk0.v1.unk0[2].vx = ((unsigned) (((s16) a) + ((s16) b))) >> 1);
+            p0.unk0.v1.unk0.v1.unk0[3].vx = (p1.unk0.v1.unk0.v1.unk0[2].vx = ((u32) (((s16) a) + ((s16) b))) >> 1);
           }
           {
-            unsigned int a = pv->h[1];
-            unsigned int b;
+            u32 a = pv->h[1];
+            u32 b;
             p0.unk0.v1.unk0.v1.unk0[2].vy = a;
             b = pv->h[4];
             p1.unk0.v1.unk0.v1.unk0[3].vy = b;
-            p0.unk0.v1.unk0.v1.unk0[3].vy = (p1.unk0.v1.unk0.v1.unk0[2].vy = ((unsigned) (((s16) a) + ((s16) b))) >> 1);
+            p0.unk0.v1.unk0.v1.unk0[3].vy = (p1.unk0.v1.unk0.v1.unk0[2].vy = ((u32) (((s16) a) + ((s16) b))) >> 1);
           }
           {
-            unsigned int a = pv->h[2];
-            unsigned int b;
+            u32 a = pv->h[2];
+            u32 b;
             p0.unk0.v1.unk0.v1.unk0[2].vz = a;
             b = pv->h[5];
             p1.unk20.v2.unk0.v1.unk0[2].g = col;
@@ -121,7 +121,7 @@ short func_8016CBC0(void)
             p1.unk20.v2.unk0.v1.unk0[2].r = a2;
             p0.unk20.v2.unk0.v1.unk0[3].r = a2;
             p1.unk0.v1.unk0.v1.unk0[3].vz = b;
-            p0.unk0.v1.unk0.v1.unk0[3].vz = (p1.unk0.v1.unk0.v1.unk0[2].vz = ((unsigned) (((s16) a) + ((s16) b))) >> 1);
+            p0.unk0.v1.unk0.v1.unk0[3].vz = (p1.unk0.v1.unk0.v1.unk0[2].vz = ((u32) (((s16) a) + ((s16) b))) >> 1);
           }
           guess_AddPolyG4(&p0, &mtx);
           guess_AddPolyG4(&p1, &mtx);

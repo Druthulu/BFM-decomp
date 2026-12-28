@@ -31,7 +31,7 @@ void func_80164930(Ent_80164930_80164930 *param_1) {
         iVar3->unk18.w.unk18.s = sVar1;
         uVar2 = iVar3->unk18.w.unk1A.u - 0x200;
         iVar3->unk18.w.unk1A.u = uVar2;
-        if ((int)((unsigned)uVar2 << 0x10) < 0) {
+        if ((int)((u32)uVar2 << 0x10) < 0) {
             iVar3->unk18.w.unk1A.u = 0;
         }
         iVar3->unk10.w.unk12.s = iVar3->unk10.w.unk12.u - 0x71;

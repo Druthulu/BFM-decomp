@@ -628,15 +628,15 @@ void func_8017DB64(int param_1)
     v.y = 0;
     v.x = 0;
     v.z = o[0x16];
-    func_800139C8(((RenderHead *)p)->unk10.w.unk12.s = *(unsigned short *)(p + 0x12) + o[0x17], &v, &v);
+    func_800139C8(((RenderHead *)p)->unk10.w.unk12.s = *(u16 *)(p + 0x12) + o[0x17], &v, &v);
 
     o[3] = o[9] + v.x;
     o[7] = o[0xD] + v.z;
     o[5] = o[5] + o[0xB];
     ptr = D_8019334C;
-    o[8] = o[8] + *(unsigned short *)ptr;
+    o[8] = o[8] + *(u16 *)ptr;
     o[9] = o[9] - o[8];
-    o[0xC] = o[0xC] + *(unsigned short *)(ptr + 2);
+    o[0xC] = o[0xC] + *(u16 *)(ptr + 2);
     o[0xD] = o[0xD] - o[0xC];
 
     if (D_80193344 < ((Unkstruct_801202A0 *)param_1)->unk8.i.hi.s) {
@@ -842,18 +842,18 @@ void func_8017E158(int param_1)
     p = ((Unkstruct_8011DB30 *)param_1)->unk20.val;
     ((void (*)(int, int))func_800159E4)(param_1 + 4, param_1 + 0x10);
     ((void (*)(int, int, int, int))func_8001CC3C)(p, (int)D_801825A0, 0x270, 0x100);
-    *(unsigned char *)(p + 0x27) = 0x9c;
-    *(unsigned char *)(p + 0x26) = 0x40;
-    *(unsigned char *)(p + 0x25) = 0x40;
-    *(unsigned char *)(p + 0x24) = 0x40;
-    *(unsigned int *)(p + 4) = *(unsigned int *)(p + 4) | 0xd0000000;
+    *(u8 *)(p + 0x27) = 0x9c;
+    *(u8 *)(p + 0x26) = 0x40;
+    *(u8 *)(p + 0x25) = 0x40;
+    *(u8 *)(p + 0x24) = 0x40;
+    *(u32 *)(p + 4) = *(u32 *)(p + 4) | 0xd0000000;
     ((Unkstruct_8011DB30 *)param_1)->unk2C.val.s = 0;
-    *(unsigned short *)(param_1 + 0x30) = (rand() & 3) + 1;
+    *(u16 *)(param_1 + 0x30) = (rand() & 3) + 1;
     r1 = rand();
     r2 = rand();
-    *(unsigned short *)(p + 0x12) = (r1 & 3) * 0x400 + (r2 & 0xf) * 0x44;
+    *(u16 *)(p + 0x12) = (r1 & 3) * 0x400 + (r2 & 0xf) * 0x44;
     ((void (*)(int, int))guess_SetWaitTimer_2)(param_1, rand() & 0xf);
-    *(unsigned short *)(param_1 + 2) = *(unsigned short *)(param_1 + 2) + 1;
+    *(u16 *)(param_1 + 2) = *(u16 *)(param_1 + 2) + 1;
 }
 
 #define SHARED_FN func_8017E23C

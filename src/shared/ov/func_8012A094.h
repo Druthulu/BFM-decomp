@@ -1,6 +1,6 @@
 /* func_8012A094 — shared body (overlay slot 0x80128158, h_exact 133fc0f6). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void *memcpy(void *, const void *, unsigned int);
+extern void *memcpy(void *, const void *, u32);
 void func_8012A094(Unkstruct_80126948 *a0) {
     a0->unk8.v0.unk8 = a0->unkC.v0.unkC.val;
     a0->unk10.val = a0->unk14.v0.unk14;

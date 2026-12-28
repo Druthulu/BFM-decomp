@@ -276,7 +276,7 @@ void func_80186A8C(void *arg0) {
     }
 }
 
-void func_80186B54(unsigned int ent, unsigned int arg1) {
+void func_80186B54(u32 ent, u32 arg1) {
     Blk8_80133CD4 *src;
     Blk8_80133CD4 *dst;
     int val;
@@ -291,7 +291,7 @@ void func_80186B54(unsigned int ent, unsigned int arg1) {
         guess_FreeActor((void *)ent);
     } else {
         if (val >= 0x3c) {
-            *(unsigned int *)(((Unkstruct_801202A0 *)ent)->unk20.p + 4) ^= 0x80000000;
+            *(u32 *)(((Unkstruct_801202A0 *)ent)->unk20.p + 4) ^= 0x80000000;
         }
     }
 }

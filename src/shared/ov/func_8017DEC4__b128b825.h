@@ -2,9 +2,9 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8017DEC4(int param_1)
 {
-    unsigned short uVar1;
-    uVar1 = *(unsigned short *)(param_1 + 0x12) - 0x100;
-    *(unsigned short *)(param_1 + 0x12) = uVar1;
+    u16 uVar1;
+    uVar1 = *(u16 *)(param_1 + 0x12) - 0x100;
+    *(u16 *)(param_1 + 0x12) = uVar1;
     if ((short)uVar1 > 0) {
         func_8017DF10(param_1);
     } else {

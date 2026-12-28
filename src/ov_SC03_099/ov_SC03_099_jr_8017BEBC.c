@@ -935,7 +935,7 @@ void func_8017F0D0(s32 a0) {
 
 void func_8017F224(int param_1)
 {
-    D_8019AB1C[*(unsigned short *)(param_1 + 2)]();
+    D_8019AB1C[*(u16 *)(param_1 + 2)]();
     ((void (*)(int))func_8012DFD4)(param_1);
     return;
 }
@@ -1162,7 +1162,7 @@ void func_8017F9C4(s32 a0) {
     func_8012B200((void *)a0);
     ((Unkstruct_801202A0 *)a0)->unk1C = rand() % 128 + 0x80;
     ((Unkstruct_801202A0 *)a0)->unkFE.h = rand() % 32 + 10;
-    func_8012B0B4((unsigned int *)auStack_18, rand() % 0x1000,
+    func_8012B0B4((u32 *)auStack_18, rand() % 0x1000,
                   rand() % ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val);
     tmp = *(s32 *)auStack_18;
     ((Unkstruct_801202A0 *)a0)->extD.kSC02_035_80183258.unk102 = ((Unkstruct_801202A0 *)a0)->unk88.w.unk88 + tmp;
@@ -1216,7 +1216,7 @@ void func_8017FB58(s32 a0) {
 
         ((Unkstruct_801202A0 *)a0)->unk1C = rand() % 128 + 0x80;
         ((Unkstruct_801202A0 *)a0)->unkFE.h = rand() % 32 + 10;
-        func_8012B0B4((unsigned int *)sp28, rand() % 0x1000,
+        func_8012B0B4((u32 *)sp28, rand() % 0x1000,
                       rand() % ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val);
         t = *(s32 *)sp28;
         ((Unkstruct_801202A0 *)a0)->extD.kSC02_035_80183258.unk102 = ((Unkstruct_801202A0 *)a0)->unk88.w.unk88 + t;
@@ -1248,7 +1248,7 @@ void func_8017FDAC(s32 a0) {
     s32 u;
 
     r = rand();
-    func_8012B0B4((unsigned int *)sp18, (s16)(r % 4095), (s16)(r % 128) + 0xC0);
+    func_8012B0B4((u32 *)sp18, (s16)(r % 4095), (s16)(r % 128) + 0xC0);
 
     t = sp18[0];
     sp10[1] = -0x30;

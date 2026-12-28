@@ -1692,7 +1692,7 @@ s32 a0;
     s32 t;
     s32 u;
 
-    func_8012B0B4((unsigned int *)sp18,
+    func_8012B0B4((u32 *)sp18,
                   guess_g_PlayerModelPtr->head.unk10.w.unk12.s + 0x800,
                   ((s16)rin % 128) + 0x100);
 
@@ -1860,7 +1860,7 @@ void func_80184730(s32 a0) {
     } else {
         ((Unkstruct_801202A0 *)a0)->unk2 = 3;
         r = rand();
-        func_8012B0B4((unsigned int *)sp20, r % 0x1000, 0x100);
+        func_8012B0B4((u32 *)sp20, r % 0x1000, 0x100);
         t = sp20[0];
         CAST_ALIAS(s16, a0, 0x6) = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + t;
         CAST_ALIAS(s16, a0, 0xA) = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - 0x100;
@@ -1928,7 +1928,7 @@ void func_801848AC(s32 a0)
     if (((Unkstruct_801202A0 *)a0)->unk34 == 0) {
         if (guess_TickWaitTimer(a0) != 0) {
             r = rand();
-            func_8012B0B4((unsigned int *)sp28, r % 0x1000, (r % 0x80) + 0xC0);
+            func_8012B0B4((u32 *)sp28, r % 0x1000, (r % 0x80) + 0xC0);
 
             t = sp28[0];
             *(s16 *)((s32)sp10 + 0x2) = t;

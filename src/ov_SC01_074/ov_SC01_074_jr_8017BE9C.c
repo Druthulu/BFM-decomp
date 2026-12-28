@@ -140,8 +140,8 @@ Handler func_8017CFC4(void)
 
 void func_8017D184(int param_1)
 {
-    D_801821BC[*(unsigned char *)(param_1 + 0x216)]();
-    func_8017D2F8(param_1, *(signed short *)(param_1 + 0x20C));
+    D_801821BC[*(u8 *)(param_1 + 0x216)]();
+    func_8017D2F8(param_1, *(s16 *)(param_1 + 0x20C));
     return;
 }
 

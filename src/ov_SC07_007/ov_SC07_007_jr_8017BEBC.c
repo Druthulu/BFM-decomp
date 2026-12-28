@@ -881,7 +881,7 @@ void func_8017E730(int param_1)
     if (v0 == 0x1a) {
         ((void (*)(int))func_8012C098)(param_1);
     } else {
-        D_80188554[*(unsigned short *)(param_1 + 2)](param_1);
+        D_80188554[*(u16 *)(param_1 + 2)](param_1);
     }
 }
 
@@ -1374,7 +1374,7 @@ void func_8017F390(int param_1)
     if (v0 == 0x1a) {
         ((void (*)(int))func_8012C098)(param_1);
     } else {
-        D_801885B8[*(unsigned short *)(param_1 + 2)](param_1);
+        D_801885B8[*(u16 *)(param_1 + 2)](param_1);
     }
 }
 
@@ -1693,7 +1693,7 @@ void func_8017FC44(int param_1)
     if (v0 == 0x1a) {
         ((void (*)(int))func_8012C098)(param_1);
     } else {
-        D_80188604[*(unsigned short *)(param_1 + 2)](param_1);
+        D_80188604[*(u16 *)(param_1 + 2)](param_1);
     }
 }
 
@@ -1916,7 +1916,7 @@ void func_801802BC(int param_1)
     if (v0 == 0x1a) {
         ((void (*)(int))func_8012C098)(param_1);
     } else {
-        D_80188654[*(unsigned short *)(param_1 + 2)](param_1);
+        D_80188654[*(u16 *)(param_1 + 2)](param_1);
     }
 }
 
@@ -2213,7 +2213,7 @@ void func_80180B58(int param_1)
     if (v0 == 0x1a) {
         ((void (*)(int))func_8012C098)(param_1);
     } else {
-        D_801886A4[*(unsigned short *)(param_1 + 2)](param_1);
+        D_801886A4[*(u16 *)(param_1 + 2)](param_1);
     }
 }
 

@@ -757,7 +757,7 @@ s32 a0;
     s32 t;
     s32 u;
 
-    func_8012B0B4((unsigned int *)sp18,
+    func_8012B0B4((u32 *)sp18,
                   guess_g_PlayerModelPtr->head.unk10.w.unk12.s + 0x800,
                   ((s16)rin % 128) + 0x100);
 
@@ -923,7 +923,7 @@ void func_801852B4(s32 a0) {
     } else {
         ((Unkstruct_801202A0 *)a0)->unk2 = 3;
         r = rand();
-        func_8012B0B4((unsigned int *)sp20, r % 0x1000, 0x100);
+        func_8012B0B4((u32 *)sp20, r % 0x1000, 0x100);
         t = sp20[0];
         CAST_ALIAS(s16, a0, 0x6) = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + t;
         CAST_ALIAS(s16, a0, 0xA) = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - 0x100;
@@ -991,7 +991,7 @@ void func_80185430(s32 a0)
     if (((Unkstruct_801202A0 *)a0)->unk34 == 0) {
         if (guess_TickWaitTimer(a0) != 0) {
             r = rand();
-            func_8012B0B4((unsigned int *)sp28, r % 0x1000, (r % 0x80) + 0xC0);
+            func_8012B0B4((u32 *)sp28, r % 0x1000, (r % 0x80) + 0xC0);
 
             t = sp28[0];
             *(s16 *)((s32)sp10 + 0x2) = t;
@@ -2249,7 +2249,7 @@ void func_801877EC(s32 a0) {
     s32 i;
     s16 *mover;
     s32 off;
-    unsigned int *offp;
+    u32 *offp;
     s32 ang;
     s32 v0;
     SVECTOR sp10;
@@ -2258,7 +2258,7 @@ void func_801877EC(s32 a0) {
     e = guess_g_ObjectTable;
     i = 0;
     mover = (s16 *)(a0 + 4);
-    offp = (unsigned int *)&off;
+    offp = (u32 *)&off;
     for (; i < 0x60; i++, e++) {
         if (e->unk0 == 0x17F && a0 != (s32)e &&
             func_8012BC60((VECTOR *)mover, (VECTOR *)&e->unk4.i.lo) < 0x1000) {
@@ -2938,7 +2938,7 @@ void func_801889EC(s32 a0, s32 a1)
     s16 r;
 
     r = rand();
-    func_8012B0B4((unsigned int *)sp20, r % 0x1000, (r % 0x100) + 0x200);
+    func_8012B0B4((u32 *)sp20, r % 0x1000, (r % 0x100) + 0x200);
 
     t = sp20[0];
     if (a1 != 0) {

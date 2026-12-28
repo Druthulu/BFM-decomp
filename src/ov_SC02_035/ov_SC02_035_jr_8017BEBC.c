@@ -212,7 +212,7 @@ void func_8017D3F4(s32 a0) {
 
 void func_8017D548(int param_1)
 {
-    D_801949F0[*(unsigned short *)(param_1 + 2)]();
+    D_801949F0[*(u16 *)(param_1 + 2)]();
     ((void (*)(int))func_8012DFD4)(param_1);
     return;
 }
@@ -1536,7 +1536,7 @@ void func_8018023C(s32 a0) {
     s32 i;
     s16 *mover;
     s32 off;
-    unsigned int *offp;
+    u32 *offp;
     s32 ang;
     s32 v0;
     SVECTOR sp10;
@@ -1545,7 +1545,7 @@ void func_8018023C(s32 a0) {
     e = guess_g_ObjectTable;
     i = 0;
     mover = (s16 *)(a0 + 4);
-    offp = (unsigned int *)&off;
+    offp = (u32 *)&off;
     for (; i < 0x60; i++, e++) {
         if (e->unk0 == 0x17F && a0 != (s32)e &&
             func_8012BC60((VECTOR *)mover, (VECTOR *)&e->unk4.i.lo) < 0x1000) {
@@ -3458,7 +3458,7 @@ void func_8018362C(s32 a0) {
     func_8012B200((void *)a0);
     ((Unkstruct_801202A0 *)a0)->unk1C = rand() % 128 + 0x80;
     ((Unkstruct_801202A0 *)a0)->unkFE.h = rand() % 32 + 10;
-    func_8012B0B4((unsigned int *)auStack_18, rand() % 0x1000,
+    func_8012B0B4((u32 *)auStack_18, rand() % 0x1000,
                   rand() % ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val);
     tmp = *(s32 *)auStack_18;
     ((Unkstruct_801202A0 *)a0)->extD.kSC02_035_80183258.unk102 = ((Unkstruct_801202A0 *)a0)->unk88.w.unk88 + tmp;
@@ -3515,7 +3515,7 @@ void func_801837C0(s32 a0) {
 
         ((Unkstruct_801202A0 *)a0)->unk1C = rand() % 128 + 0x80;
         ((Unkstruct_801202A0 *)a0)->unkFE.h = rand() % 32 + 10;
-        func_8012B0B4((unsigned int *)sp28, rand() % 0x1000,
+        func_8012B0B4((u32 *)sp28, rand() % 0x1000,
                       rand() % ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val);
         t = *(s32 *)sp28;
         ((Unkstruct_801202A0 *)a0)->extD.kSC02_035_80183258.unk102 = ((Unkstruct_801202A0 *)a0)->unk88.w.unk88 + t;
@@ -3550,7 +3550,7 @@ void func_80183A14(s32 a0) {
     s32 u;
 
     r = rand();
-    func_8012B0B4((unsigned int *)sp18, (s16)(r % 4095), (s16)(r % 128) + 0xC0);
+    func_8012B0B4((u32 *)sp18, (s16)(r % 4095), (s16)(r % 128) + 0xC0);
 
     t = sp18[0];
     sp10[1] = -0x30;

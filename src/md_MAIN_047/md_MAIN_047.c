@@ -53,7 +53,7 @@ s32 func_800CCBC0(void)
     Rec_80166690_80166690 *q;
     short idx;
     short cnt;
-    unsigned int tim;
+    u32 tim;
     short half;
     short n;
 
@@ -267,18 +267,18 @@ void func_800CD494(Unkstruct_80126B58 *a0) {
 
 void func_800CD4D0(Unkstruct_8011D030 *arg0) {
 
-    unsigned short *p;
+    u16 *p;
     short i;
     s32 k;
 
     arg0->unk2C.val.s = 0;
     i = 0;
-    p = (unsigned short *)&guess_g_SmallObjectPool;
+    p = (u16 *)&guess_g_SmallObjectPool;
     k = 0x3B;
     do {
-        if (p != (unsigned short *)arg0) {
+        if (p != (u16 *)arg0) {
             if (*p == k) {
-                ((void (*)(unsigned short *))guess_FreeSmallObject)(p);
+                ((void (*)(u16 *))guess_FreeSmallObject)(p);
             }
         }
         i = i + 1;

@@ -498,18 +498,18 @@ void func_8017DBFC(int param_1)
     p = ((Unkstruct_8011DB30 *)param_1)->unk20.val;
     ((void (*)(int, int))func_800159E4)(param_1 + 4, param_1 + 0x10);
     ((void (*)(int, int, int, int))func_8001CC3C)(p, (int)D_801827C4, 0x270, 0x100);
-    *(unsigned char *)(p + 0x27) = 0x9c;
-    *(unsigned char *)(p + 0x26) = 0x40;
-    *(unsigned char *)(p + 0x25) = 0x40;
-    *(unsigned char *)(p + 0x24) = 0x40;
-    *(unsigned int *)(p + 4) = *(unsigned int *)(p + 4) | 0xd0000000;
+    *(u8 *)(p + 0x27) = 0x9c;
+    *(u8 *)(p + 0x26) = 0x40;
+    *(u8 *)(p + 0x25) = 0x40;
+    *(u8 *)(p + 0x24) = 0x40;
+    *(u32 *)(p + 4) = *(u32 *)(p + 4) | 0xd0000000;
     ((Unkstruct_8011DB30 *)param_1)->unk2C.val.s = 0;
-    *(unsigned short *)(param_1 + 0x30) = (rand() & 3) + 1;
+    *(u16 *)(param_1 + 0x30) = (rand() & 3) + 1;
     r1 = rand();
     r2 = rand();
-    *(unsigned short *)(p + 0x12) = (r1 & 3) * 0x400 + (r2 & 0xf) * 0x44;
+    *(u16 *)(p + 0x12) = (r1 & 3) * 0x400 + (r2 & 0xf) * 0x44;
     ((void (*)(int, int))guess_SetWaitTimer_2)(param_1, rand() & 0xf);
-    *(unsigned short *)(param_1 + 2) = *(unsigned short *)(param_1 + 2) + 1;
+    *(u16 *)(param_1 + 2) = *(u16 *)(param_1 + 2) + 1;
 }
 
 #define SHARED_FN func_8017DCE0
@@ -758,26 +758,26 @@ s32 func_8017E2C8(void) {
 void func_8017E368(void *a0) {
 
     s32 ptr;
-    unsigned short v1;
-    unsigned short v0;
+    u16 v1;
+    u16 v0;
 
     if (guess_InitActorModel((s32)a0, (s32)D_80194BF4) == 0) {
         return;
     }
 
     ptr = ((Unkstruct_801202A0 *)a0)->unk64;
-    v1 = *(unsigned short *)(ptr + 0x36);
-    v0 = *(unsigned short *)((s32)a0 + 0x70);
-    *(unsigned short *)((s32)a0 + 0xFC) = v1;
+    v1 = *(u16 *)(ptr + 0x36);
+    v0 = *(u16 *)((s32)a0 + 0x70);
+    *(u16 *)((s32)a0 + 0xFC) = v1;
 
     if (v0 & 0x4000) {
         guess_StartActorSequence((s32)a0, D_80195704);
-        *(unsigned short *)((s32)a0 + 0x5C) = 0;
+        *(u16 *)((s32)a0 + 0x5C) = 0;
     } else {
         guess_StartActorSequence((s32)a0, D_801954E4);
     }
 
-    *(unsigned short *)((s32)a0 + 0x2) = 1;
+    *(u16 *)((s32)a0 + 0x2) = 1;
 }
 
 void func_8017E3F0(void *a0) {

@@ -193,7 +193,7 @@ void *a0;
 void func_8018CA0C(s32 param_1, s32 param_2)
 {
     int s3;
-    unsigned short s0;
+    u16 s0;
     int s1;
     s16 v0;
     int iVar3;
@@ -233,7 +233,7 @@ void func_8018CB0C(int param_1) {
 
     ((Unkstruct_801202A0 *)param_1)->unkFC.h = 0;
     ((Unkstruct_801202A0 *)param_1)->unk1C = 1;
-    uVar1 = *(unsigned short *)(param_1 + 0x70) & 7;
+    uVar1 = *(u16 *)(param_1 + 0x70) & 7;
     ((Unkstruct_801202A0 *)param_1)->unkFE.h = (uVar1 < 2) ? 0x1e : 0xf;
     if (uVar1 != 0) {
         func_8018CA0C(param_1, -0x80);
@@ -269,22 +269,22 @@ void func_8018CBF4(s32 arg0) {
 // @class: plumbing
 // @unstuck(P36): none — MATCH (expected)
 
-extern unsigned char D_801E9B28;
+extern u8 D_801E9B28;
 
 void func_8018CC34(int param_1)
 {
-    unsigned short uVar1;
+    u16 uVar1;
     int iVar2;
 
     iVar2 = ((Unkstruct_8011DB30 *)param_1)->unk20.val;
     func_8001CB00(iVar2, &D_801E9B28, 0x280, 0x100);
-    *(unsigned int *)(iVar2 + 4) = *(unsigned int *)(iVar2 + 4) | 0x70000000;
-    uVar1 = *(unsigned short *)(param_1 + 0x2c);
-    *(unsigned char *)(iVar2 + 0x27) = 0x9e;
-    *(unsigned short *)(iVar2 + 0x2c) = 4;
-    *(unsigned short *)(iVar2 + 0x1c) = uVar1;
-    *(unsigned short *)(iVar2 + 0x1a) = uVar1;
-    *(unsigned short *)(iVar2 + 0x18) = uVar1;
+    *(u32 *)(iVar2 + 4) = *(u32 *)(iVar2 + 4) | 0x70000000;
+    uVar1 = *(u16 *)(param_1 + 0x2c);
+    *(u8 *)(iVar2 + 0x27) = 0x9e;
+    *(u16 *)(iVar2 + 0x2c) = 4;
+    *(u16 *)(iVar2 + 0x1c) = uVar1;
+    *(u16 *)(iVar2 + 0x1a) = uVar1;
+    *(u16 *)(iVar2 + 0x18) = uVar1;
     ((Unkstruct_8011DB30 *)param_1)->unk2.s = ((Unkstruct_8011DB30 *)param_1)->unk2.s + 1;
     return;
 }

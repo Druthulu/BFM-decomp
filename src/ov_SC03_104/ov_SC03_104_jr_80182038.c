@@ -155,7 +155,7 @@ void func_801822A0(s32 a0) {
     } else {
         ((Unkstruct_801202A0 *)a0)->unk2 = 3;
         r = rand();
-        func_8012B0B4((unsigned int *)sp20, r % 0x1000, 0x100);
+        func_8012B0B4((u32 *)sp20, r % 0x1000, 0x100);
         t = sp20[0];
         CAST_ALIAS(s16, a0, 0x6) = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + t;
         CAST_ALIAS(s16, a0, 0xA) = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - 0x100;
@@ -223,7 +223,7 @@ void func_8018241C(s32 a0)
     if (((Unkstruct_801202A0 *)a0)->unk34 == 0) {
         if (guess_TickWaitTimer(a0) != 0) {
             r = rand();
-            func_8012B0B4((unsigned int *)sp28, r % 0x1000, (r % 0x80) + 0xC0);
+            func_8012B0B4((u32 *)sp28, r % 0x1000, (r % 0x80) + 0xC0);
 
             t = sp28[0];
             *(s16 *)((s32)sp10 + 0x2) = t;
@@ -1078,7 +1078,7 @@ void func_80183BF4(void * arg0) {
 
 void func_80183C50(int param_1)
 {
-    D_8019CA44[*(unsigned short *)(param_1 + 2)]();
+    D_8019CA44[*(u16 *)(param_1 + 2)]();
     ((void (*)(int))func_80183D98)(param_1);
     return;
 }

@@ -656,7 +656,7 @@ void func_8017E064(void) {
     void func_8017E0C0(int param_1)
     {
         KR_AS(void, func_8017E358)();
-        D_80188944[*(unsigned short *)(param_1 + 2)](param_1);
+        D_80188944[*(u16 *)(param_1 + 2)](param_1);
         if (((Ent_80164930_80164930 *)param_1)->unk20.val != 0) {
             ((void (*)(int))func_80162D28)(param_1);
         }
@@ -1359,7 +1359,7 @@ s32 func_80180E54(s32 param_1)
         guess_RequestSound(0x4, 0x537);
         guess_RequestSound(0x4, 0x538);
         func_800D1E28();
-        *(unsigned char *)(param_1 + 0x15) += 1;
+        *(u8 *)(param_1 + 0x15) += 1;
     }
     return 0;
 }
@@ -1410,7 +1410,7 @@ s32 func_8018104C(int param_1)
         guess_RequestSound(0x4, 0x537);
         guess_RequestSound(0x4, 0x538);
         func_800D1E28();
-        *(unsigned char *)(param_1 + 0x15) += 1;
+        *(u8 *)(param_1 + 0x15) += 1;
     }
     return 0;
 }
@@ -2113,7 +2113,7 @@ void func_801829F8(void *a0) {
     s32 v0;
     s32 v1;
     s32 ptr;
-    unsigned short a1;
+    u16 a1;
 
     v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
@@ -2122,13 +2122,13 @@ void func_801829F8(void *a0) {
         return;
     }
     guess_InitModelObject(v0, 0);
-    *(unsigned short *)((s32)a0 + 0x5C) = 0xCC00;
+    *(u16 *)((s32)a0 + 0x5C) = 0xCC00;
     v1 = (s32)&D_80188FD0 | 0x40000000 | 0x20000000;
     ptr = ((Unkstruct_801202A0 *)a0)->unk64;
-    a1 = *(unsigned short *)(ptr + 0x36);
+    a1 = *(u16 *)(ptr + 0x36);
     ((Unkstruct_801202A0 *)a0)->unk58 = v1;
-    *(unsigned short *)((s32)a0 + 0x2) = 1;
-    *(unsigned short *)((s32)a0 + 0xFC) = a1;
+    *(u16 *)((s32)a0 + 0x2) = 1;
+    *(u16 *)((s32)a0 + 0xFC) = a1;
 }
 
     void func_80182A7C(s32 arg0) {
@@ -2680,7 +2680,7 @@ void func_80183BB0(s32 a0) {
     s32 m;
     s32 q;
     register s32 n __asm__("$16");  // !FAKE: pin $16 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-copy-merge
-    unsigned int sp10;
+    u32 sp10;
 
     p = *(s32 *)(a0 + 0x20);                       /* owner's actor */
     *(u16 *)(p + 0x14) = *(u16 *)(p + 0x14) + 0x200;
@@ -3150,26 +3150,26 @@ s32 func_80184844(void) {
 void func_801848E4(void *a0) {
 
     s32 ptr;
-    unsigned short v1;
-    unsigned short v0;
+    u16 v1;
+    u16 v0;
 
     if (guess_InitActorModel((s32)a0, (s32)D_801AAE54) == 0) {
         return;
     }
 
     ptr = ((Unkstruct_801202A0 *)a0)->unk64;
-    v1 = *(unsigned short *)(ptr + 0x36);
-    v0 = *(unsigned short *)((s32)a0 + 0x70);
-    *(unsigned short *)((s32)a0 + 0xFC) = v1;
+    v1 = *(u16 *)(ptr + 0x36);
+    v0 = *(u16 *)((s32)a0 + 0x70);
+    *(u16 *)((s32)a0 + 0xFC) = v1;
 
     if (v0 & 0x4000) {
         guess_StartActorSequence((s32)a0, D_801AB818);
-        *(unsigned short *)((s32)a0 + 0x5C) = 0;
+        *(u16 *)((s32)a0 + 0x5C) = 0;
     } else {
         guess_StartActorSequence((s32)a0, D_801AB5F8);
     }
 
-    *(unsigned short *)((s32)a0 + 0x2) = 1;
+    *(u16 *)((s32)a0 + 0x2) = 1;
 }
 
 void func_8018496C(void *a0) {

@@ -323,7 +323,7 @@ void func_8017E894(s32 a0) {
     func_8012B200((void *)a0);
     ((Unkstruct_80126B58 *)a0)->unk1C = rand() % 128 + 0x80;
     *(s16 *)(a0 + 0xFE) = rand() % 32 + 10;
-    func_8012B0B4((unsigned int *)auStack_18, rand() % 0x1000,
+    func_8012B0B4((u32 *)auStack_18, rand() % 0x1000,
                   rand() % CAST_WIDTH(s32, a0, 0xDC));
     tmp = *(s32 *)auStack_18;
     ((Unkstruct_80126B58 *)a0)->unk102.u = ((Unkstruct_80126B58 *)a0)->unk88.u.vx + tmp;
@@ -377,7 +377,7 @@ void func_8017EA28(s32 a0) {
 
         ((Unkstruct_80126B58 *)a0)->unk1C = rand() % 128 + 0x80;
         *(s16 *)(a0 + 0xFE) = rand() % 32 + 10;
-        func_8012B0B4((unsigned int *)sp28, rand() % 0x1000,
+        func_8012B0B4((u32 *)sp28, rand() % 0x1000,
                       rand() % CAST_WIDTH(s32, a0, 0xDC));
         t = *(s32 *)sp28;
         ((Unkstruct_80126B58 *)a0)->unk102.u = ((Unkstruct_80126B58 *)a0)->unk88.u.vx + t;
@@ -410,7 +410,7 @@ s32 func_8017EC7C(s32 a0) {
     s32 u;
 
     r = rand();
-    func_8012B0B4((unsigned int *)sp18, (s16)(r % 4095), (s16)(r % 128) + 0xC0);
+    func_8012B0B4((u32 *)sp18, (s16)(r % 4095), (s16)(r % 128) + 0xC0);
 
     t = sp18[0];
     sp10[1] = -0x30;
@@ -1147,26 +1147,26 @@ s32 func_8017FE8C(void) {
 void func_8017FF2C(void *a0) {
 
     s32 ptr;
-    unsigned short v1;
-    unsigned short v0;
+    u16 v1;
+    u16 v0;
 
     if (((s32 (*)(s32, s32))guess_InitActorModel)((s32)a0, (s32)D_8019CA88) == 0) {
         return;
     }
 
     ptr = ((Unkstruct_801202A0 *)a0)->unk64;
-    v1 = *(unsigned short *)(ptr + 0x36);
-    v0 = *(unsigned short *)((s32)a0 + 0x70);
-    *(unsigned short *)((s32)a0 + 0xFC) = v1;
+    v1 = *(u16 *)(ptr + 0x36);
+    v0 = *(u16 *)((s32)a0 + 0x70);
+    *(u16 *)((s32)a0 + 0xFC) = v1;
 
     if (v0 & 0x4000) {
         ((void (*)(s32, void *))guess_StartActorSequence)((s32)a0, D_8019D44C);
-        *(unsigned short *)((s32)a0 + 0x5C) = 0;
+        *(u16 *)((s32)a0 + 0x5C) = 0;
     } else {
         ((void (*)(s32, void *))guess_StartActorSequence)((s32)a0, D_8019D22C);
     }
 
-    *(unsigned short *)((s32)a0 + 0x2) = 1;
+    *(u16 *)((s32)a0 + 0x2) = 1;
 }
 
 void func_8017FFB4(void *a0) {

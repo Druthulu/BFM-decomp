@@ -637,7 +637,7 @@ void func_80185DA8(s32 a0) {
 
     u8 *p;
     s16 *self4;
-    unsigned int *sc;
+    u32 *sc;
     s32 i;
     s16 y;
     s32 z;
@@ -649,7 +649,7 @@ void func_80185DA8(s32 a0) {
     p = guess_g_ObjectTable;
     i = 0;
     self4 = (s16 *)(a0 + 4);
-    sc = (unsigned int *)sp20;
+    sc = (u32 *)sp20;
     do {
         if ((u8 *)a0 != p) {
             switch (*(u16 *)p) {

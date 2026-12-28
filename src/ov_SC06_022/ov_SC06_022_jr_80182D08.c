@@ -459,7 +459,7 @@ void func_80183A20(s32 param_1) {
     s32 r_b608;
 
     if (guess_TickWaitTimer(param_1) != 0) {
-        unsigned int *p28 = (unsigned int *)auStack_28; /* $s5 */
+        u32 *p28 = (u32 *)auStack_28; /* $s5 */
         s32 r0 = rand();
         s32 coord;
         s32 s2v;

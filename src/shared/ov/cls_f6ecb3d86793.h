@@ -2,7 +2,7 @@
 void SHARED_FN(int param_1)
 {
     if (func_80171B4C(param_1, 0x2) != 0) {
-        *(unsigned char *)(param_1 + 0x214) += 1;
+        *(u8 *)(param_1 + 0x214) += 1;
     }
     return;
 }

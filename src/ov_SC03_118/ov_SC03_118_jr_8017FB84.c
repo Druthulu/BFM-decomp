@@ -878,7 +878,7 @@ void func_8018291C(s32 arg0) {
 void func_80182998(int param_1)
 {
     ((void (*)(void))func_801829E4)();
-    D_8018E134[*(unsigned short *)(param_1 + 2)](param_1);
+    D_8018E134[*(u16 *)(param_1 + 2)](param_1);
 }
 
 #define SHARED_FN func_801829E4

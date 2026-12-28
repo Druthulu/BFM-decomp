@@ -1776,13 +1776,13 @@ void func_80181CA4(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a
     /* both counters init'd in the for-init and both bumped in the for-increment:
      * i must be emitted before ang on BOTH sides (init order and bump order). */
     for (i = 0, ang = 0; i < 0xC; i++, ang += 0x155) {
-        func_8012B0B4((unsigned int *)sp10, ang, a2);
+        func_8012B0B4((u32 *)sp10, ang, a2);
         t = sp10[0];
         *(s16 *)(a0 + 0x2C + i * 8) = *(u16 *)(a1 + 0x0) + (t >> 16);
         *(s16 *)(a0 + 0x2E + i * 8) = *(u16 *)(a1 + 0x2);
         *(s16 *)(a0 + 0x30 + i * 8) = *(u16 *)(a1 + 0x4) + t;
 
-        func_8012B0B4((unsigned int *)sp18, ang, a5);
+        func_8012B0B4((u32 *)sp18, ang, a5);
         t = sp18[0];
         *(s16 *)(a0 + 0x8C + i * 8) = *(u16 *)(a4 + 0x0) + (t >> 16);
         *(s16 *)(a0 + 0x8E + i * 8) = *(u16 *)(a4 + 0x2);
@@ -2972,16 +2972,16 @@ void func_80183A2C(int param_1)
         ((void (*)(int, int))guess_InitObjectKind6)(iVar3, iVar5);
         ((void (*)(int, int))guess_BuildCircle12Points)(iVar5, 0x10);
         ((void (*)(int))func_80183C20)(iVar5);
-        *(unsigned int *)(iVar3 + 4) = *(unsigned int *)(iVar3 + 4) | 0x50000000;
+        *(u32 *)(iVar3 + 4) = *(u32 *)(iVar3 + 4) | 0x50000000;
         if (((Unkstruct_8011D030 *)param_1)->unk2C.val.s != 0) {
             sVar2 = (rand() & 3) * 0x800 + 0x1000;
             ((Unkstruct_800B5BD8 *)iVar3)->head.unk18.w.unk1A.s = sVar2;
             ((Unkstruct_800B5BD8 *)iVar3)->head.unk18.w.unk18.s = sVar2;
-            *(unsigned short *)(param_1 + 0x12) = (rand() & 0xf) + 3;
+            *(u16 *)(param_1 + 0x12) = (rand() & 0xf) + 3;
             if ((rand() & 1) != 0) {
                 ((Unkstruct_8011D030 *)param_1)->unk10.i.hi.s = -((Unkstruct_8011D030 *)param_1)->unk10.i.hi.s;
             }
-            *(unsigned short *)(param_1 + 0x1a) = (rand() & 0xf) + 3;
+            *(u16 *)(param_1 + 0x1a) = (rand() & 0xf) + 3;
             if ((rand() & 1) != 0) {
                 ((Unkstruct_8011D030 *)param_1)->unk18.i.hi.s = -((Unkstruct_8011D030 *)param_1)->unk18.i.hi.s;
             }
@@ -3494,26 +3494,26 @@ s32 func_801848F8(void) {
 void func_80184998(void *a0) {
 
     s32 ptr;
-    unsigned short v1;
-    unsigned short v0;
+    u16 v1;
+    u16 v0;
 
     if (guess_InitActorModel((s32)a0, (s32)D_801ADEAC) == 0) {
         return;
     }
 
     ptr = ((Unkstruct_801202A0 *)a0)->unk64;
-    v1 = *(unsigned short *)(ptr + 0x36);
-    v0 = *(unsigned short *)((s32)a0 + 0x70);
-    *(unsigned short *)((s32)a0 + 0xFC) = v1;
+    v1 = *(u16 *)(ptr + 0x36);
+    v0 = *(u16 *)((s32)a0 + 0x70);
+    *(u16 *)((s32)a0 + 0xFC) = v1;
 
     if (v0 & 0x4000) {
         guess_StartActorSequence((s32)a0, D_801AE870);
-        *(unsigned short *)((s32)a0 + 0x5C) = 0;
+        *(u16 *)((s32)a0 + 0x5C) = 0;
     } else {
         guess_StartActorSequence((s32)a0, D_801AE650);
     }
 
-    *(unsigned short *)((s32)a0 + 0x2) = 1;
+    *(u16 *)((s32)a0 + 0x2) = 1;
 }
 
 void func_80184A20(void *a0) {

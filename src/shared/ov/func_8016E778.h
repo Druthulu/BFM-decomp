@@ -3,10 +3,10 @@
 void func_8016E778(Unkstruct_8011D030 *param_1)
 {
     short local_18[3];
-    unsigned int local_10;
-    unsigned short uVar1;
+    u32 local_10;
+    u16 uVar1;
     int iVar2;
-    uVar1 = *(unsigned short *)((u8 *)param_1 + 0x12);
+    uVar1 = *(u16 *)((u8 *)param_1 + 0x12);
     local_18[2] = uVar1;
     local_18[1] = uVar1;
     local_18[0] = uVar1;

@@ -4,7 +4,7 @@
 
 extern s32 guess_TestGameFlag(s32);
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
-extern void *memcpy(void *, const void *, unsigned int);
+extern void *memcpy(void *, const void *, u32);
 extern u16 D_801270C0;
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
@@ -1349,7 +1349,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 // @unstuck(P36): none — MATCH (unaligned 8-byte memcpy from global into stack buffer, then forward to callee)
 
 
-extern void *memcpy(void *dst, const void *src, unsigned int n);
+extern void *memcpy(void *dst, const void *src, u32 n);
 
 #include "../shared/ov/func_801634D8.h"
 

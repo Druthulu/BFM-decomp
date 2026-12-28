@@ -659,24 +659,24 @@ void func_8017FE10(s32 a0) {
 
 void func_8017FEC8(void *a0) {
     s32 ptr;
-    unsigned short v0;
+    u16 v0;
 
     guess_StartActorSequence((s32)a0, (s32)&D_801AB144);
 
     ptr = ((Unkstruct_801202A0 *)a0)->unk20.p;
-    v0 = *(unsigned short *)((s32)a0 + 0xDC);
-    *(unsigned short *)(ptr + 0x10) = v0;
+    v0 = *(u16 *)((s32)a0 + 0xDC);
+    *(u16 *)(ptr + 0x10) = v0;
 
     ptr = ((Unkstruct_801202A0 *)a0)->unk20.p;
-    v0 = *(unsigned short *)((s32)a0 + 0xDE);
-    *(unsigned short *)(ptr + 0x12) = v0;
+    v0 = *(u16 *)((s32)a0 + 0xDE);
+    *(u16 *)(ptr + 0x12) = v0;
 
     ((Unkstruct_801202A0 *)a0)->unk58 = (s32)D_801A6058 | 0x40000000 | 0x20000000;
     guess_UpdateActorModelMatrix((s32)a0);
 
     guess_SetForwardVelocity((s32)a0, 0xFFF80000);
 
-    *(unsigned short *)((s32)a0 + 0x2) = 9;
+    *(u16 *)((s32)a0 + 0x2) = 9;
 }
 
 void func_8017FF4C(s32 arg0) {

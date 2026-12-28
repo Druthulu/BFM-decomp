@@ -127,7 +127,7 @@ void func_8017D118(s32 a0) {
     s32 p3;
     s32 val;
     s32 t;
-    unsigned char *pk;
+    u8 *pk;
 
     if (((Unkstruct_801202A0 *)a0)->unk70 & 0x8000) {
         t = guess_AllocModelObject();

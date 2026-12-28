@@ -2132,7 +2132,7 @@ void func_80181290(void *a0)
     if (func_80135888((s32)guess_g_PlayerModelPtr, (s32)D_80126B90, (s32)&localA, (s32)&localB) != 0) {
         guess_SetPlayerHit(1, 0x4201, dist, 0x5A, &localB, &guess_g_BoxHitNormalX);
         D_80126B9A = dist;
-        func_8012B0B4((unsigned int *)&outVal, dist, 0x9E);
+        func_8012B0B4((u32 *)&outVal, dist, 0x9E);
         guess_g_PlayerPosX = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u - (u16)outVal;
         guess_g_PlayerPosZ = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u - (s16)(outVal >> 16);
     }

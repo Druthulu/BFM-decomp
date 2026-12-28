@@ -427,7 +427,7 @@ void func_8017DB54(int param_1)
         }
         ((void (*)(s32))func_80178D18)(param_1);
     }
-    *(unsigned short *)(param_1 + 2) = *(unsigned short *)(param_1 + 2) + 1;
+    *(u16 *)(param_1 + 2) = *(u16 *)(param_1 + 2) + 1;
 }
 
 void func_8017DC50(s32 param_1) {

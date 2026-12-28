@@ -3,7 +3,7 @@
 #include "ov_SC07_011.h"
 
    /* size 8, alignment 1 -> unaligned copy */
-extern void *memcpy(void *, const void *, unsigned int);
+extern void *memcpy(void *, const void *, u32);
 extern void *memcpy(void *, const void *, u32);
 
 #include "../shared/ov/func_80131340.h"

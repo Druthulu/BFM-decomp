@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80175414(s32 _arg0)
 {
-    unsigned char *p = &guess_g_HudState.unk0;
+    u8 *p = &guess_g_HudState.unk0;
     if (*p == 1) {
         *p = 0;
         D_8011F7AD = 10;

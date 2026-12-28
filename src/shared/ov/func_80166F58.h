@@ -19,7 +19,7 @@ void func_80166F58(Unkstruct_8011D030 *param_1, s32 param_2, s32 param_3, s32 pa
     eq = (t2 == t3);
     do {
         if ((puVar1 != param_1) &&
-            ((unsigned int)puVar1->unk0 == p2 || (unsigned int)puVar1->unk0 == p3) &&
+            ((u32)puVar1->unk0 == p2 || (u32)puVar1->unk0 == p3) &&
             (!eq ||
              puVar1->unk2C.val.s == param_1->unk2C.val.s)) {
             guess_FreeSmallObject(puVar1);

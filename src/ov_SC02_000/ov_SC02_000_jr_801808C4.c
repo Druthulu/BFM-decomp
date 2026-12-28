@@ -40,8 +40,8 @@ void func_80180A64(s32 param_1)
 
 
 
-extern unsigned char D_8018E68C[];
-extern unsigned char D_801A648C[];
+extern u8 D_8018E68C[];
+extern u8 D_801A648C[];
 
 void func_80180AD4(s32 param_1)
 {

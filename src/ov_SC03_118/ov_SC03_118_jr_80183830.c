@@ -445,7 +445,7 @@ void func_80184664(void *a0) {
 
 void func_80184698(void *a0)
 {
-  unsigned int new_var;
+  u32 new_var;
   s32 v1 = *((s32 *) (((s32) a0) + 0xcc));
   *((s32 *) (v1 + 0xe0)) |= 0x80000001;
   new_var = *((s32 *) (((s32) a0) + 0xd0));
@@ -524,7 +524,7 @@ void func_80184718(int arg0) {
 
 void func_801848D8(void *a0)
 {
-  unsigned int new_var;
+  u32 new_var;
   s32 v1 = *((s32 *) (((s32) a0) + 0xcc));
   *((s32 *) (v1 + 0xe0)) |= 0x20000000;
   new_var = *((s32 *) (((s32) a0) + 0xd0));

@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80155150(Unkstruct_80126B58 *param_1) {
     int iVar1;
-    unsigned int uVar2;
+    u32 uVar2;
     func_8001D150(param_1->unk20.h->unk24.w, 0x19);
     func_8001D150(param_1->unk20.h->unk24.w, 0x18);
     func_8001D150(param_1->unk20.h->unk24.w, 0x16);

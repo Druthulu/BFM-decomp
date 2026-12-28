@@ -195,7 +195,7 @@ void func_8017DCB8(void) {
     void func_8017DD14(int param_1)
     {
         KR_AS(void, func_8017DFAC)();
-        D_8018C524[*(unsigned short *)(param_1 + 2)](param_1);
+        D_8018C524[*(u16 *)(param_1 + 2)](param_1);
         if (((Ent_80164930_80164930 *)param_1)->unk20.val != 0) {
             ((void (*)(int))func_80162D28)(param_1);
         }

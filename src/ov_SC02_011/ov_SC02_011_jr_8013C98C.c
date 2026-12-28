@@ -200,7 +200,7 @@ extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuH
 // @unstuck(P36): none — MATCH expected (u16* base materialization for read+write, %lo-folded single-access globals)
 
 
-extern unsigned short guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
+extern u16 guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
 
 #include "../shared/ov/func_8013F138.h"
 

@@ -1103,18 +1103,18 @@ void func_8017FF70(int param_1)
     p = ((Unkstruct_8011DB30 *)param_1)->unk20.val;
     ((void (*)(int, int))func_800159E4)(param_1 + 4, param_1 + 0x10);
     ((void (*)(int, int, int, int))func_8001CC3C)(p, (int)D_80188728, 0x270, 0x100);
-    *(unsigned char *)(p + 0x27) = 0x9c;
-    *(unsigned char *)(p + 0x26) = 0x40;
-    *(unsigned char *)(p + 0x25) = 0x40;
-    *(unsigned char *)(p + 0x24) = 0x40;
-    *(unsigned int *)(p + 4) = *(unsigned int *)(p + 4) | 0xd0000000;
+    *(u8 *)(p + 0x27) = 0x9c;
+    *(u8 *)(p + 0x26) = 0x40;
+    *(u8 *)(p + 0x25) = 0x40;
+    *(u8 *)(p + 0x24) = 0x40;
+    *(u32 *)(p + 4) = *(u32 *)(p + 4) | 0xd0000000;
     ((Unkstruct_8011DB30 *)param_1)->unk2C.val.s = 0;
-    *(unsigned short *)(param_1 + 0x30) = (rand() & 3) + 1;
+    *(u16 *)(param_1 + 0x30) = (rand() & 3) + 1;
     r1 = rand();
     r2 = rand();
-    *(unsigned short *)(p + 0x12) = (r1 & 3) * 0x400 + (r2 & 0xf) * 0x44;
+    *(u16 *)(p + 0x12) = (r1 & 3) * 0x400 + (r2 & 0xf) * 0x44;
     ((void (*)(int, int))guess_SetWaitTimer_2)(param_1, rand() & 0xf);
-    *(unsigned short *)(param_1 + 2) = *(unsigned short *)(param_1 + 2) + 1;
+    *(u16 *)(param_1 + 2) = *(u16 *)(param_1 + 2) + 1;
 }
 
 #define SHARED_FN func_80180054
@@ -2407,7 +2407,7 @@ void func_80182844(int param_1)
     Vec3s out;
     short c;
 
-    if (*(unsigned short *)(param_1 + 0x34) == 0) {
+    if (*(u16 *)(param_1 + 0x34) == 0) {
         ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk10.w.unk12.u =
             *(short *)(((Unkstruct_801202A0 *)param_1)->unk64->unk20.p + 0x12);
         ((void (*)(void))guess_UpdateActorModelMatrix)();
@@ -3060,11 +3060,11 @@ void func_80183C40(s32 param_1)
 void func_80183CA4(int param_1)
 {
     int v;
-    unsigned short *p;
+    u16 *p;
 
     v = guess_TurnStepToTarget(param_1, 4);
-    p = (unsigned short *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12);
-    *p = (unsigned short)(*p + v);
+    p = (u16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12);
+    *p = (u16)(*p + v);
     if (guess_TickWaitTimer(param_1) != 0) {
         ((void (*)(s32))func_80183588)(param_1);
     }
@@ -3119,7 +3119,7 @@ void func_80183DBC(int param_1)
     } else {
         ((int (*)(int, void *))guess_InitModelObject)(v0, &D_801AA6D0);
         temp = ((Unkstruct_801202A0 *)param_1)->unk64;
-        v1 = *(unsigned short *)(temp + 0x36);
+        v1 = *(u16 *)(temp + 0x36);
         ((Unkstruct_801202A0 *)param_1)->unk2 = 1;
         ((Unkstruct_801202A0 *)param_1)->unkFE.h = 0x7FFF;
         ((Unkstruct_801202A0 *)param_1)->unkFC.h = v1;

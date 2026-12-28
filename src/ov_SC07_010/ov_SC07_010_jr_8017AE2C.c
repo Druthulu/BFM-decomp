@@ -1981,7 +1981,7 @@ void func_80180944(s32 param_1)
 void func_80180A50(int param_1)
 {
     ((void (*)(int, int))func_800159E4)(param_1 + 4, param_1 + 0x10);
-    *(unsigned short *)(param_1 + 0x100) = *(unsigned short *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x18);
+    *(u16 *)(param_1 + 0x100) = *(u16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x18);
     guess_SetWaitTimer((s32 *)param_1, 0);
 }
 
@@ -2690,11 +2690,11 @@ void func_80181E5C(s32 param_1)
 void func_80181EEC(int param_1)
 {
     int base;
-    unsigned short *p;
-    unsigned short val;
+    u16 *p;
+    u16 val;
 
     base = ((Unkstruct_8011DB30 *)param_1)->unk20.val;
-    p = (unsigned short *)(base + 0x1A);
+    p = (u16 *)(base + 0x1A);
     val = *p - 0x100;
     p[0] = val;
     p[-1] = val;

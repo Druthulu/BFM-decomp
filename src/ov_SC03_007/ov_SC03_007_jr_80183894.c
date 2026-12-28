@@ -515,15 +515,15 @@ void func_80184410(int param_1)
     v.y = 0;
     v.x = 0;
     v.z = o[0x16];
-    func_800139C8(((RenderHead *)p)->unk10.w.unk12.s = *(unsigned short *)(p + 0x12) + o[0x17], &v, &v);
+    func_800139C8(((RenderHead *)p)->unk10.w.unk12.s = *(u16 *)(p + 0x12) + o[0x17], &v, &v);
 
     o[3] = o[9] + v.x;
     o[7] = o[0xD] + v.z;
     o[5] = o[5] + o[0xB];
     ptr = D_801EB13C;
-    o[8] = o[8] + *(unsigned short *)ptr;
+    o[8] = o[8] + *(u16 *)ptr;
     o[9] = o[9] - o[8];
-    o[0xC] = o[0xC] + *(unsigned short *)(ptr + 2);
+    o[0xC] = o[0xC] + *(u16 *)(ptr + 2);
     o[0xD] = o[0xD] - o[0xC];
 
     if (D_801EB134 < ((Unkstruct_801202A0 *)param_1)->unk8.i.hi.s) {
@@ -1613,7 +1613,7 @@ s32 func_80185DD8(void)
 
 
 void func_80185E30(void *a0) {
-        ((Unkstruct_801202A0 *)a0)->unk2 = *(unsigned short *)((char *)a0 + 0xf8);
+        ((Unkstruct_801202A0 *)a0)->unk2 = *(u16 *)((char *)a0 + 0xf8);
     }
 
 
@@ -1622,7 +1622,7 @@ void func_80185E3C(void *arg0) {
     short val;
 
     neg = -2;
-    val = 0x4000 - ((neg - (s32)*(unsigned short *)((char *)arg0 + 0xA)) << 4);
+    val = 0x4000 - ((neg - (s32)*(u16 *)((char *)arg0 + 0xA)) << 4);
     arg0 = CAST_SIGN(void *, (char *)arg0, 0xCC);
     arg0 = CAST_SIGN(void *, (char *)arg0, 0xCC);
     ((Unkstruct_801202A0 *)arg0)->unk18.i.hi.u = val;
@@ -2026,7 +2026,7 @@ void func_801868C8(void *a0)
 void func_801869C0(s32 param_1, s32 param_2)
 {
     int s3;
-    unsigned short s0;
+    u16 s0;
     int s1;
     s16 v0;
     int iVar3;
@@ -2066,7 +2066,7 @@ void func_80186AC0(int param_1) {
 
     ((Unkstruct_801202A0 *)param_1)->unkFC.h = 0;
     ((Unkstruct_801202A0 *)param_1)->unk1C = 1;
-    uVar1 = *(unsigned short *)(param_1 + 0x70) & 7;
+    uVar1 = *(u16 *)(param_1 + 0x70) & 7;
     ((Unkstruct_801202A0 *)param_1)->unkFE.h = (uVar1 < 2) ? 0x1e : 0xf;
     if (uVar1 != 0) {
         func_801869C0(param_1, -0x80);
@@ -2104,18 +2104,18 @@ void func_80186BA8(s32 arg0) {
 
 void func_80186BE8(int param_1)
 {
-    unsigned short uVar1;
+    u16 uVar1;
     int iVar2;
 
     iVar2 = ((Unkstruct_8011DB30 *)param_1)->unk20.val;
     func_8001CB00(iVar2, &D_801E4D78, 0x280, 0x100);
-    *(unsigned int *)(iVar2 + 4) = *(unsigned int *)(iVar2 + 4) | 0x70000000;
-    uVar1 = *(unsigned short *)(param_1 + 0x2c);
-    *(unsigned char *)(iVar2 + 0x27) = 0x9e;
-    *(unsigned short *)(iVar2 + 0x2c) = 4;
-    *(unsigned short *)(iVar2 + 0x1c) = uVar1;
-    *(unsigned short *)(iVar2 + 0x1a) = uVar1;
-    *(unsigned short *)(iVar2 + 0x18) = uVar1;
+    *(u32 *)(iVar2 + 4) = *(u32 *)(iVar2 + 4) | 0x70000000;
+    uVar1 = *(u16 *)(param_1 + 0x2c);
+    *(u8 *)(iVar2 + 0x27) = 0x9e;
+    *(u16 *)(iVar2 + 0x2c) = 4;
+    *(u16 *)(iVar2 + 0x1c) = uVar1;
+    *(u16 *)(iVar2 + 0x1a) = uVar1;
+    *(u16 *)(iVar2 + 0x18) = uVar1;
     ((Unkstruct_8011DB30 *)param_1)->unk2.s = ((Unkstruct_8011DB30 *)param_1)->unk2.s + 1;
     return;
 }

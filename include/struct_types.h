@@ -781,7 +781,7 @@ typedef MATRIX Blk32;
 typedef struct {
     /* 0x0000 */ union {
         struct { u32 a; } v0;
-        struct { u8 pad0[0x3]; unsigned char unk3; } v1;
+        struct { u8 pad0[0x3]; u8 unk3; } v1;
     } unk0;
     /* 0x0004 */ u32 b;
     /* 0x0008 */ u32 c;
@@ -845,14 +845,14 @@ typedef struct {
 } Unkstruct_8017FA5C; /* size = 0x6c */
 typedef struct { s16 x, y, z; } Vec3s;
 typedef struct packed_word W; /* T18.c19: was W_8016BFD0 (char b[4], folded onto packed_word) */
-typedef void (*code)(unsigned short *);
+typedef void (*code)(u16 *);
 typedef struct { long vx, vy, vz; unsigned char r, g, b; } GsF_LIGHT; /* PsyQ libgs.h */
 /* T21.c16: PrimTag/PTag moved ahead of GsOT (byte-neutral) */
 typedef union { /* T18.c18: word leaf w for the whole-tag writes (OT clear, addPrim link); bit-fields under b */
     u32 w;
     struct {
-        unsigned int addr : 24;
-        unsigned int len : 8;
+        u32 addr : 24;
+        u32 len : 8;
     } b;
 } PrimTag;
 typedef PrimTag PTag;

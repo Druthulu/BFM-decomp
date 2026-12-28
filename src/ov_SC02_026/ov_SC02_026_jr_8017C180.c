@@ -391,7 +391,7 @@ void func_8017DAB8(s32 a0)
 
 void func_8017DC3C(int param_1)
 {
-    D_801A42AC[*(unsigned short *)(param_1 + 2)]();
+    D_801A42AC[*(u16 *)(param_1 + 2)]();
     ((void (*)(int))func_8017DD84)(param_1);
     return;
 }
@@ -981,25 +981,25 @@ void func_8017EDBC(s32 a0)
 void func_8017EEEC(void *a0) {
 
     s32 ptr;
-    unsigned short v1;
-    unsigned short v0;
+    u16 v1;
+    u16 v0;
 
     if (guess_InitActorModel((s32)a0, (s32)D_801A513C) == 0) {
         return;
     }
 
     ptr = ((Unkstruct_801202A0 *)a0)->unk64;
-    v1 = *(unsigned short *)(ptr + 0x36);
-    v0 = *(unsigned short *)((s32)a0 + 0x70);
-    *(unsigned short *)((s32)a0 + 0xFC) = v1;
+    v1 = *(u16 *)(ptr + 0x36);
+    v0 = *(u16 *)((s32)a0 + 0x70);
+    *(u16 *)((s32)a0 + 0xFC) = v1;
 
     if (!(v0 & 1)) {
         guess_HideObjectModel((u8 *)a0);
     }
 
     v1 = (u16)((Unkstruct_801202A0 *)a0)->unk64->unkFC.h;
-    *(unsigned short *)((s32)a0 + 0x2) = 1;
-    *(unsigned short *)((s32)a0 + 0x104) = v1;
+    *(u16 *)((s32)a0 + 0x2) = 1;
+    *(u16 *)((s32)a0 + 0x104) = v1;
 }
 
 void func_8017EF64(s32 a0) {
@@ -2717,7 +2717,7 @@ void func_801823E8(s32 a0) {
     s32 i;
     s16 *mover;
     s32 off;
-    unsigned int *offp;
+    u32 *offp;
     s32 ang;
     s32 v0;
     SVECTOR sp10;
@@ -2726,7 +2726,7 @@ void func_801823E8(s32 a0) {
     e = guess_g_ObjectTable;
     i = 0;
     mover = (s16 *)(a0 + 4);
-    offp = (unsigned int *)&off;
+    offp = (u32 *)&off;
     for (; i < 0x60; i++, e++) {
         if (e->unk0 == 0x17F && a0 != (s32)e &&
             func_8012BC60((VECTOR *)mover, (VECTOR *)&e->unk4.i.lo) < 0x1000) {

@@ -156,7 +156,7 @@ typedef void (*FuncPtr)(void);
 
 typedef void (*VoidFn)(void);
 
-typedef unsigned int uint;
+typedef u32 uint;
 
 typedef SVECTOR SV4;
 
@@ -220,8 +220,8 @@ typedef SpotDef_8018A278 Prim4;
 typedef struct { u8 c[3][3]; } Rec9; /* three colours, copied whole; faded byte by byte (func_8013D178; T22.c88) */
 typedef S0_801347A0 S0;
 typedef struct {
-    unsigned short field0;   /* 0x00  guess_g_MenuTransitionTimer */
-    unsigned char  _pad[0xAE];
+    u16 field0;   /* 0x00  guess_g_MenuTransitionTimer */
+    u8  _pad[0xAE];
     int            arrB0[128];/* 0xB0 */
 } S115118;
 typedef SVECTOR S8_8017B8E8;

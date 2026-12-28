@@ -24,7 +24,7 @@ void func_8018173C(int param_1) {
     ((Unkstruct_801202A0 *)param_1)->unk1C = iVar1;
     if (iVar1 >= 0x3d) {
         ((void (*)(void))func_80130D48)();
-        switch ((int)((unsigned int)*(unsigned short *)(param_1 + 0x70) << 0x10) >> 0x18) {
+        switch ((int)((u32)*(u16 *)(param_1 + 0x70) << 0x10) >> 0x18) {
         case 0:
         case 1:
         case 2:
@@ -41,8 +41,8 @@ void func_8018173C(int param_1) {
             ((void (*)(int))guess_FreeActor)(param_1);
         }
     } else if (0x1e < iVar1) {
-        *(unsigned int *)(((Unkstruct_801202A0 *)param_1)->unk20.val + 4) =
-            *(unsigned int *)(((Unkstruct_801202A0 *)param_1)->unk20.val + 4) ^ 0x80000000;
+        *(u32 *)(((Unkstruct_801202A0 *)param_1)->unk20.val + 4) =
+            *(u32 *)(((Unkstruct_801202A0 *)param_1)->unk20.val + 4) ^ 0x80000000;
     }
     return;
 }
@@ -743,11 +743,11 @@ void func_80183310(s32 param_1)
 
   func_801839C4((void *)param_1);
   func_80183A80(param_1);
-  *(unsigned short *)(param_1 + 0xaa) = *(unsigned short *)(param_1 + 0xaa) & 0x5fff;
-  *(unsigned short *)(param_1 + 0xac) = *(unsigned short *)(param_1 + 0xac) & 0x5fff;
-  *(unsigned short *)(param_1 + 0xae) = *(unsigned short *)(param_1 + 0xae) & 0xff00 | 0x80;
+  *(u16 *)(param_1 + 0xaa) = *(u16 *)(param_1 + 0xaa) & 0x5fff;
+  *(u16 *)(param_1 + 0xac) = *(u16 *)(param_1 + 0xac) & 0x5fff;
+  *(u16 *)(param_1 + 0xae) = *(u16 *)(param_1 + 0xae) & 0xff00 | 0x80;
   if (((Unkstruct_80126B58 *)param_1)->unkC.i.hi.s < 0x2a00) {
-    *(unsigned int *)(param_1 + 0x1f8) = *(unsigned int *)(param_1 + 0x1f8) | 0x1000000;
+    *(u32 *)(param_1 + 0x1f8) = *(u32 *)(param_1 + 0x1f8) | 0x1000000;
     v = guess_g_MainCameraPitchTarget + 0x22;
     guess_g_MainCameraPitchTarget = v;
     D_80126960 = v;
@@ -764,13 +764,13 @@ void func_80183310(s32 param_1)
     }
   }
   if (((Unkstruct_80126B58 *)param_1)->unkC.i.hi.s < 0x28e0) {
-    *(unsigned short *)(param_1 + 0xaa) = *(unsigned short *)(param_1 + 0xaa) | 0x40;
-    *(unsigned short *)(param_1 + 0xac) = *(unsigned short *)(param_1 + 0xac) | 0x40;
+    *(u16 *)(param_1 + 0xaa) = *(u16 *)(param_1 + 0xaa) | 0x40;
+    *(u16 *)(param_1 + 0xac) = *(u16 *)(param_1 + 0xac) | 0x40;
     if ((((Unkstruct_80126B58 *)param_1)->unkC.i.hi.s < 0x28e0) && (0 < ((Unkstruct_80126B58 *)param_1)->unk34)) {
       D_800B9ABA[0] = 0x1e0;
       func_80185EC8();
       func_80188F08();
-      *(unsigned int *)(param_1 + 0x1f8) = *(unsigned int *)(param_1 + 0x1f8) | 0x1000000;
+      *(u32 *)(param_1 + 0x1f8) = *(u32 *)(param_1 + 0x1f8) | 0x1000000;
       ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk10.w.unk10.u = 0x400;
       ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk10.w.unk12.u = 0;
       CAST_ALIAS(short, param_1, 0x8a) = 0xf940;
@@ -780,7 +780,7 @@ void func_80183310(s32 param_1)
       ((Unkstruct_80126B58 *)param_1)->unk88.u.vz = 0x1c7f;
       ((Unkstruct_80126B58 *)param_1)->unkC.i.hi.s = 0x1c7f;
       func_80146DE8((s32 *)param_1,0,0,0xfff00000);
-      *(unsigned int *)(param_1 + 0x204) = 0x10;
+      *(u32 *)(param_1 + 0x204) = 0x10;
       func_80181A94();
       ((Unkstruct_80126B58 *)param_1)->unk4D = CAST_SIGN(char, param_1, 0x4d) + 1;
       ((Unkstruct_80126B58 *)param_1)->unk214.u = CAST_SIGN(char, param_1, 0x214) + 1;
@@ -1890,9 +1890,9 @@ s32 func_80185D58(s32 a0) {
 
 void func_80185E00(void)
 {
-    unsigned char *puVar2;
-    unsigned int uVar3;
-    unsigned int uVar4;
+    u8 *puVar2;
+    u32 uVar3;
+    u32 uVar4;
     int iVar1;
 
     uVar3 = 0;
@@ -1900,8 +1900,8 @@ void func_80185E00(void)
     puVar2 = guess_g_ObjectTable;
     iVar1 = 0;
     do {
-        if ((*(unsigned short *)((u8 *)guess_g_ObjectTable + iVar1) != 0) &&
-            (*(unsigned short *)((u8 *)guess_g_ObjectTable + iVar1) != uVar4)) {
+        if ((*(u16 *)((u8 *)guess_g_ObjectTable + iVar1) != 0) &&
+            (*(u16 *)((u8 *)guess_g_ObjectTable + iVar1) != uVar4)) {
             guess_FreeActor(puVar2);
         }
         puVar2 = puVar2 + 0x10c;
@@ -2020,7 +2020,7 @@ void func_801861D8(s32 a0) {
 
 #include "common.h"
 
-extern void func_8012B0B4(unsigned int *param_1, int param_2, int param_3);
+extern void func_8012B0B4(u32 *param_1, int param_2, int param_3);
 
 void func_8018626C(void) {
     s32 *ctr = &D_801270D0;
@@ -2036,7 +2036,7 @@ void func_8018626C(void) {
         pos[1] = guess_g_PlayerPosY;
         pos[2] = guess_g_PlayerPosZ;
         angle = ratan2(*(s16 *)D_800D391C - (s16)guess_g_PlayerPosZ, (s16)guess_g_PlayerPosX - *(s16 *)D_800D3918);
-        func_8012B0B4((unsigned int *)buf, (angle - 0x400) & 0xFFF, 0x110);
+        func_8012B0B4((u32 *)buf, (angle - 0x400) & 0xFFF, 0x110);
         pkt.unk2.s = -0x1004;
         pkt.unk6.s = 0x2F;
         pkt.unk8.s = 0x400;

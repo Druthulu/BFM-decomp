@@ -243,10 +243,10 @@ check:
 
 void func_80184E3C(s32 param_1)
 {
-    if ((*(unsigned short *)(param_1 + 0x5c) & 1) != 0) {
+    if ((*(u16 *)(param_1 + 0x5c) & 1) != 0) {
         guess_FreeActor((void *)param_1);
     } else {
-        D_801905BC[*(unsigned short *)(param_1 + 2)]();
+        D_801905BC[*(u16 *)(param_1 + 2)]();
     }
 }
 

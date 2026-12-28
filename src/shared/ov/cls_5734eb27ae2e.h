@@ -2,6 +2,6 @@
 void SHARED_FN(void *a0)
 {
   *((short *) (((char *) a0) + 0x2)) = 0x3;
-  *((unsigned short *) (((char *) a0) + 0x5c)) = 0xaa10;
+  *((u16 *) (((char *) a0) + 0x5c)) = 0xaa10;
   *((short *) (((char *) a0) + 0xfe)) = 0;
 }

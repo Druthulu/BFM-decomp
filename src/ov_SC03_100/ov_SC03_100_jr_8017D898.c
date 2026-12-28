@@ -939,7 +939,7 @@ void func_80180AFC(s32 a0) {
 
 void func_80180C50(int param_1)
 {
-    D_801A25E8[*(unsigned short *)(param_1 + 2)]();
+    D_801A25E8[*(u16 *)(param_1 + 2)]();
     ((void (*)(int))func_8012DFD4)(param_1);
     return;
 }

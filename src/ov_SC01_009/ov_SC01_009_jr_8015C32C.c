@@ -1061,7 +1061,7 @@ extern int engData_801A45C8[];
 
 extern char engData_801A3E54[8];
 
-extern void *memcpy(void *dst, const void *src, unsigned int n);
+extern void *memcpy(void *dst, const void *src, u32 n);
 
 #include "../shared/ov/func_801634D8.h"
 

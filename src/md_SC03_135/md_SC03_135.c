@@ -13,14 +13,14 @@ s32 func_801E288C(void) {
     extern s16 D_801EA554;
 
     D_801E5B7C[D_801EA554]();
-    return (unsigned)D_801EA556 >> 31;
+    return (u32)D_801EA556 >> 31;
 }
 
 void func_801E28D0(void) {
 
-    extern unsigned short D_801EA554;
+    extern u16 D_801EA554;
     s32 v;
-    unsigned short *p;
+    u16 *p;
 
     v = guess_GetStoryProgress();
     if ((u32)(v - 5) >= 0x4B5) {
@@ -216,7 +216,7 @@ INCLUDE_RODATA("asm/md_SC03_135/nonmatchings/md_SC03_135", D_801E26C0);
 
 s32 func_801E2D34(void) {
     extern s32 D_801EAC3C;
-    extern unsigned short guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
+    extern u16 guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
     extern u8 D_801EA960[];
 
     s32 *p;
@@ -1008,7 +1008,7 @@ void func_801E40A8(void) {
                     if (b >= 60) {
                         b = 59;
                     }
-                    ((void (*)(unsigned int, short, unsigned short *, short))func_801E4628)((guess_IntToBcd_4((u16)a, 0x18) | 0xB00000) |
+                    ((void (*)(u32, short, u16 *, short))func_801E4628)((guess_IntToBcd_4((u16)a, 0x18) | 0xB00000) |
                                       guess_IntToBcd_4(b, 0xC),
                                   5, arr[1] + 0x12, 0);
                     break;
@@ -1017,7 +1017,7 @@ void func_801E40A8(void) {
                     if (a >= 1000) {
                         a = 999;
                     }
-                    ((void (*)(unsigned int, short, unsigned short *, short))func_801E4628)(guess_IntToBcd_4((u16)a, 0x14), 3, arr[2] + 8, 1);
+                    ((void (*)(u32, short, u16 *, short))func_801E4628)(guess_IntToBcd_4((u16)a, 0x14), 3, arr[2] + 8, 1);
                     n = p->unk42;
                     if (n >= 7) {
                         n = 6;
@@ -1034,7 +1034,7 @@ void func_801E40A8(void) {
                     if (b >= 0x3C) {
                         b = 0x3B;
                     }
-                    ((void (*)(unsigned int, short, unsigned short *, short))func_801E4628)((guess_IntToBcd_4((u16)a, 0x18) | 0xB00000) |
+                    ((void (*)(u32, short, u16 *, short))func_801E4628)((guess_IntToBcd_4((u16)a, 0x18) | 0xB00000) |
                                       guess_IntToBcd_4(b, 0xC),
                                   5, arr[2] + 0x18, 0);
                     break;
@@ -1051,7 +1051,7 @@ void func_801E40A8(void) {
                     if (r == 0) {
                         r = 0xD00000;
                     }
-                    ((void (*)(unsigned int, short, unsigned short *, short))func_801E4628)(r | (guess_IntToBcd_4(b, 4) | 0xC0000), 7, arr[3] + 6, 1);
+                    ((void (*)(u32, short, u16 *, short))func_801E4628)(r | (guess_IntToBcd_4(b, 4) | 0xC0000), 7, arr[3] + 6, 1);
                     break;
                 case 4:
                     a = p->unk40;
@@ -1066,14 +1066,14 @@ void func_801E40A8(void) {
                     if (r == 0) {
                         r = 0xD00000;
                     }
-                    ((void (*)(unsigned int, short, unsigned short *, short))func_801E4628)(r | (guess_IntToBcd_4(b, 4) | 0xC0000), 7, arr[4] + 6, 1);
+                    ((void (*)(u32, short, u16 *, short))func_801E4628)(r | (guess_IntToBcd_4(b, 4) | 0xC0000), 7, arr[4] + 6, 1);
                     break;
                 case 5:
                     a = p->unk14;
                     if (a > 99999) {
                         a = 99999;
                     }
-                    ((void (*)(unsigned int, short, unsigned short *, short))func_801E4628)(guess_IntToBcd_4(a, 0xC), 5, arr[5] + 2, 1);
+                    ((void (*)(u32, short, u16 *, short))func_801E4628)(guess_IntToBcd_4(a, 0xC), 5, arr[5] + 2, 1);
                     break;
                 case 6:
                     a = p->unkC;
@@ -1084,7 +1084,7 @@ void func_801E40A8(void) {
                     if (r == 0) {
                         r = 0xD000000;
                     }
-                    ((void (*)(unsigned int, short, unsigned short *, short))func_801E4628)(r, 2, arr[6] + 0x10, 1);
+                    ((void (*)(u32, short, u16 *, short))func_801E4628)(r, 2, arr[6] + 0x10, 1);
                     break;
                 }
             }
@@ -1114,14 +1114,14 @@ void func_801E40A8(void) {
 
 
 void func_801E4628(val, n, dst, flag)
-unsigned int val;
+u32 val;
 short n;
-unsigned short *dst;
+u16 *dst;
 short flag;
 {
     short i;
     u16 idx;
-    unsigned int d;
+    u32 d;
 
     for (i = 0; i < n; i++) {
         d = val >> 28;

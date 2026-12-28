@@ -320,27 +320,27 @@ s32 func_80183B30(s32 param_1, s32 param_2)
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    unsigned short uVar2;
+    u16 uVar2;
 
     switch (param_2) {
     case 0:
-        *(unsigned int *)(param_1 + 0xdc) |= 0x20;
+        *(u32 *)(param_1 + 0xdc) |= 0x20;
         return 1;
     case 1:
-        if ((*(unsigned int *)(param_1 + 0xdc) & 4) != 0) {
+        if ((*(u32 *)(param_1 + 0xdc) & 4) != 0) {
             return 0;
         }
-        uVar2 = *(unsigned short *)(param_1 + 0xfc) ^ 1;
-        *(unsigned short *)(param_1 + 0xfc) = uVar2;
+        uVar2 = *(u16 *)(param_1 + 0xfc) ^ 1;
+        *(u16 *)(param_1 + 0xfc) = uVar2;
         guess_SetLocalVelocity(param_1, (s32)&D_801950E4 + (s16)uVar2 * 12);
-        *(unsigned int *)(param_1 + 0xdc) |= 4;
+        *(u32 *)(param_1 + 0xdc) |= 4;
         break;
     case 2:
-        if ((*(unsigned int *)(param_1 + 0xdc) & 4) == 0) {
+        if ((*(u32 *)(param_1 + 0xdc) & 4) == 0) {
             return 0;
         }
         guess_SetLocalVelocity(param_1, (s32)&D_801950D8);
-        *(unsigned int *)(param_1 + 0xdc) &= 0xfffffffb;
+        *(u32 *)(param_1 + 0xdc) &= 0xfffffffb;
         break;
     }
     return 0;
@@ -348,133 +348,133 @@ s32 func_80183B30(s32 param_1, s32 param_2)
 
 s32 func_80183C2C(s32 param_1, s32 param_2, u32 param_3)
 {
-    unsigned short sp10[3];
-    unsigned short sp18[3];
-    unsigned int addr;
+    u16 sp10[3];
+    u16 sp18[3];
+    u32 addr;
     s32 ret;
 
-    addr = (*(unsigned int *)(param_1 + 0x58) & 0xFFFFFFF) | 0x80000000;
+    addr = (*(u32 *)(param_1 + 0x58) & 0xFFFFFFF) | 0x80000000;
     if (param_3 & 1) {
-        sp10[0] = *(unsigned short *)(addr + 4);
-        sp10[1] = *(unsigned short *)(addr + 8);
-        sp10[2] = *(unsigned short *)(addr + 0xC);
-        sp18[0] = *(unsigned short *)(addr + 6);
-        sp18[1] = *(unsigned short *)(addr + 8);
-        sp18[2] = *(unsigned short *)(addr + 0xC);
+        sp10[0] = *(u16 *)(addr + 4);
+        sp10[1] = *(u16 *)(addr + 8);
+        sp10[2] = *(u16 *)(addr + 0xC);
+        sp18[0] = *(u16 *)(addr + 6);
+        sp18[1] = *(u16 *)(addr + 8);
+        sp18[2] = *(u16 *)(addr + 0xC);
         ret = func_801840C0(param_1, param_2, sp10, sp18);
         if (ret == 1) {
             return 1;
         }
-        sp10[0] = *(unsigned short *)(addr + 4);
-        sp10[1] = *(unsigned short *)(addr + 0xA);
-        sp10[2] = *(unsigned short *)(addr + 0xC);
-        sp18[0] = *(unsigned short *)(addr + 6);
-        sp18[1] = *(unsigned short *)(addr + 0xA);
-        sp18[2] = *(unsigned short *)(addr + 0xC);
+        sp10[0] = *(u16 *)(addr + 4);
+        sp10[1] = *(u16 *)(addr + 0xA);
+        sp10[2] = *(u16 *)(addr + 0xC);
+        sp18[0] = *(u16 *)(addr + 6);
+        sp18[1] = *(u16 *)(addr + 0xA);
+        sp18[2] = *(u16 *)(addr + 0xC);
         ret = func_801840C0(param_1, param_2, sp10, sp18);
         if (ret == 1) {
             return 1;
         }
-        sp10[0] = *(unsigned short *)(addr + 4);
-        sp10[1] = *(unsigned short *)(addr + 8);
-        sp10[2] = *(unsigned short *)(addr + 0xE);
-        sp18[0] = *(unsigned short *)(addr + 6);
-        sp18[1] = *(unsigned short *)(addr + 8);
-        sp18[2] = *(unsigned short *)(addr + 0xE);
+        sp10[0] = *(u16 *)(addr + 4);
+        sp10[1] = *(u16 *)(addr + 8);
+        sp10[2] = *(u16 *)(addr + 0xE);
+        sp18[0] = *(u16 *)(addr + 6);
+        sp18[1] = *(u16 *)(addr + 8);
+        sp18[2] = *(u16 *)(addr + 0xE);
         ret = func_801840C0(param_1, param_2, sp10, sp18);
         if (ret == 1) {
             return 1;
         }
-        sp10[0] = *(unsigned short *)(addr + 4);
-        sp10[1] = *(unsigned short *)(addr + 0xA);
-        sp10[2] = *(unsigned short *)(addr + 0xE);
-        sp18[0] = *(unsigned short *)(addr + 6);
-        sp18[1] = *(unsigned short *)(addr + 0xA);
-        sp18[2] = *(unsigned short *)(addr + 0xE);
+        sp10[0] = *(u16 *)(addr + 4);
+        sp10[1] = *(u16 *)(addr + 0xA);
+        sp10[2] = *(u16 *)(addr + 0xE);
+        sp18[0] = *(u16 *)(addr + 6);
+        sp18[1] = *(u16 *)(addr + 0xA);
+        sp18[2] = *(u16 *)(addr + 0xE);
         ret = func_801840C0(param_1, param_2, sp10, sp18);
         if (ret == 1) {
             return 1;
         }
     }
     if (param_3 & 2) {
-        sp10[0] = *(unsigned short *)(addr + 4);
-        sp10[1] = *(unsigned short *)(addr + 8);
-        sp10[2] = *(unsigned short *)(addr + 0xC);
-        sp18[0] = *(unsigned short *)(addr + 4);
-        sp18[1] = *(unsigned short *)(addr + 0xA);
-        sp18[2] = *(unsigned short *)(addr + 0xC);
+        sp10[0] = *(u16 *)(addr + 4);
+        sp10[1] = *(u16 *)(addr + 8);
+        sp10[2] = *(u16 *)(addr + 0xC);
+        sp18[0] = *(u16 *)(addr + 4);
+        sp18[1] = *(u16 *)(addr + 0xA);
+        sp18[2] = *(u16 *)(addr + 0xC);
         ret = func_801840C0(param_1, param_2, sp10, sp18);
         if (ret == 1) {
             return 1;
         }
-        sp10[0] = *(unsigned short *)(addr + 4);
-        sp10[1] = *(unsigned short *)(addr + 8);
-        sp10[2] = *(unsigned short *)(addr + 0xE);
-        sp18[0] = *(unsigned short *)(addr + 4);
-        sp18[1] = *(unsigned short *)(addr + 0xA);
-        sp18[2] = *(unsigned short *)(addr + 0xE);
+        sp10[0] = *(u16 *)(addr + 4);
+        sp10[1] = *(u16 *)(addr + 8);
+        sp10[2] = *(u16 *)(addr + 0xE);
+        sp18[0] = *(u16 *)(addr + 4);
+        sp18[1] = *(u16 *)(addr + 0xA);
+        sp18[2] = *(u16 *)(addr + 0xE);
         ret = func_801840C0(param_1, param_2, sp10, sp18);
         if (ret == 1) {
             return 1;
         }
-        sp10[0] = *(unsigned short *)(addr + 6);
-        sp10[1] = *(unsigned short *)(addr + 8);
-        sp10[2] = *(unsigned short *)(addr + 0xC);
-        sp18[0] = *(unsigned short *)(addr + 6);
-        sp18[1] = *(unsigned short *)(addr + 0xA);
-        sp18[2] = *(unsigned short *)(addr + 0xC);
+        sp10[0] = *(u16 *)(addr + 6);
+        sp10[1] = *(u16 *)(addr + 8);
+        sp10[2] = *(u16 *)(addr + 0xC);
+        sp18[0] = *(u16 *)(addr + 6);
+        sp18[1] = *(u16 *)(addr + 0xA);
+        sp18[2] = *(u16 *)(addr + 0xC);
         ret = func_801840C0(param_1, param_2, sp10, sp18);
         if (ret == 1) {
             return 1;
         }
-        sp10[0] = *(unsigned short *)(addr + 6);
-        sp10[1] = *(unsigned short *)(addr + 8);
-        sp10[2] = *(unsigned short *)(addr + 0xE);
-        sp18[0] = *(unsigned short *)(addr + 6);
-        sp18[1] = *(unsigned short *)(addr + 0xA);
-        sp18[2] = *(unsigned short *)(addr + 0xE);
+        sp10[0] = *(u16 *)(addr + 6);
+        sp10[1] = *(u16 *)(addr + 8);
+        sp10[2] = *(u16 *)(addr + 0xE);
+        sp18[0] = *(u16 *)(addr + 6);
+        sp18[1] = *(u16 *)(addr + 0xA);
+        sp18[2] = *(u16 *)(addr + 0xE);
         ret = func_801840C0(param_1, param_2, sp10, sp18);
         if (ret == 1) {
             return 1;
         }
     }
     if (param_3 & 4) {
-        sp10[0] = *(unsigned short *)(addr + 4);
-        sp10[1] = *(unsigned short *)(addr + 8);
-        sp10[2] = *(unsigned short *)(addr + 0xC);
-        sp18[0] = *(unsigned short *)(addr + 4);
-        sp18[1] = *(unsigned short *)(addr + 8);
-        sp18[2] = *(unsigned short *)(addr + 0xE);
+        sp10[0] = *(u16 *)(addr + 4);
+        sp10[1] = *(u16 *)(addr + 8);
+        sp10[2] = *(u16 *)(addr + 0xC);
+        sp18[0] = *(u16 *)(addr + 4);
+        sp18[1] = *(u16 *)(addr + 8);
+        sp18[2] = *(u16 *)(addr + 0xE);
         ret = func_801840C0(param_1, param_2, sp10, sp18);
         if (ret == 1) {
             return 1;
         }
-        sp10[0] = *(unsigned short *)(addr + 4);
-        sp10[1] = *(unsigned short *)(addr + 0xA);
-        sp10[2] = *(unsigned short *)(addr + 0xC);
-        sp18[0] = *(unsigned short *)(addr + 4);
-        sp18[1] = *(unsigned short *)(addr + 0xA);
-        sp18[2] = *(unsigned short *)(addr + 0xE);
+        sp10[0] = *(u16 *)(addr + 4);
+        sp10[1] = *(u16 *)(addr + 0xA);
+        sp10[2] = *(u16 *)(addr + 0xC);
+        sp18[0] = *(u16 *)(addr + 4);
+        sp18[1] = *(u16 *)(addr + 0xA);
+        sp18[2] = *(u16 *)(addr + 0xE);
         ret = func_801840C0(param_1, param_2, sp10, sp18);
         if (ret == 1) {
             return 1;
         }
-        sp10[0] = *(unsigned short *)(addr + 6);
-        sp10[1] = *(unsigned short *)(addr + 8);
-        sp10[2] = *(unsigned short *)(addr + 0xC);
-        sp18[0] = *(unsigned short *)(addr + 6);
-        sp18[1] = *(unsigned short *)(addr + 8);
-        sp18[2] = *(unsigned short *)(addr + 0xE);
+        sp10[0] = *(u16 *)(addr + 6);
+        sp10[1] = *(u16 *)(addr + 8);
+        sp10[2] = *(u16 *)(addr + 0xC);
+        sp18[0] = *(u16 *)(addr + 6);
+        sp18[1] = *(u16 *)(addr + 8);
+        sp18[2] = *(u16 *)(addr + 0xE);
         ret = func_801840C0(param_1, param_2, sp10, sp18);
         if (ret == 1) {
             return 1;
         }
-        sp10[0] = *(unsigned short *)(addr + 6);
-        sp10[1] = *(unsigned short *)(addr + 0xA);
-        sp10[2] = *(unsigned short *)(addr + 0xC);
-        sp18[0] = *(unsigned short *)(addr + 6);
-        sp18[1] = *(unsigned short *)(addr + 0xA);
-        sp18[2] = *(unsigned short *)(addr + 0xE);
+        sp10[0] = *(u16 *)(addr + 6);
+        sp10[1] = *(u16 *)(addr + 0xA);
+        sp10[2] = *(u16 *)(addr + 0xC);
+        sp18[0] = *(u16 *)(addr + 6);
+        sp18[1] = *(u16 *)(addr + 0xA);
+        sp18[2] = *(u16 *)(addr + 0xE);
         ret = func_801840C0(param_1, param_2, sp10, sp18);
         if (ret == 1) {
             return 1;
@@ -1998,7 +1998,7 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 s32 func_80186740(void)
 {
 
-    unsigned char *p = (unsigned char *)&D_801EB524;
+    u8 *p = (u8 *)&D_801EB524;
 
     if (*p < 0xF8U) {
         *p += 4;
@@ -2025,7 +2025,7 @@ s32 func_80186740(void)
 void func_801867CC(int param_1)
 {
     ((void (*)(void))func_80186818)();
-    D_80195D18[*(unsigned short *)(param_1 + 2)](param_1);
+    D_80195D18[*(u16 *)(param_1 + 2)](param_1);
 }
 
 #define SHARED_FN func_80186818
@@ -2950,7 +2950,7 @@ s32 func_80188250_body(s32 a0) __asm__("func_80188250");
 s32 func_80188250_body(s32 a0) {
     u8 *p;
     s16 *self4;
-    unsigned int *sc;
+    u32 *sc;
     s32 i;
     s32 ang;
     s16 v10[4];  /* sp+0x10 */
@@ -2960,7 +2960,7 @@ s32 func_80188250_body(s32 a0) {
     p = guess_g_ObjectTable;
     i = 0;
     self4 = (s16 *)(a0 + 4);
-    sc = (unsigned int *)sp20;
+    sc = (u32 *)sp20;
     do {
         if (*(u16 *)a0 == ((Unkstruct_801202A0 *)p)->unk0 && (u8 *)a0 != p) {
             if (func_8012BC60(self4, (VECTOR *)(p + 4)) < 0x1000) {

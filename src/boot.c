@@ -375,7 +375,7 @@ void *func_80010A08(s32 arg0) {
     return (void *)old;
 }
 
-extern unsigned long DrawSyncCallback(void (*func)(void));
+extern u32 DrawSyncCallback(void (*func)(void));
 
 void func_80010A98(void) {
     DrawSyncCallback(func_8001099C);

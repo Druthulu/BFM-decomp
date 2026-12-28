@@ -7,7 +7,7 @@ extern s32 guess_TestGameFlag(s32);
 /* canonical (sibling): u8[] — cast (s32*) at use */
 /* canonical (sibling): u8[] — cast (s32*) at use */
 /* canonical (10 siblings): scalar s32 — store (s32)ptr */
-extern void *memcpy(void *, const void *, unsigned int);
+extern void *memcpy(void *, const void *, u32);
 extern void *memcpy(void *, const void *, u32);
 extern void *func_8005C324(int dst, int src, int n) __asm__("memcpy"); /* Phase-24: 0x8005C324 is named memcpy for overlays (whale needs it); keep the non-builtin C name here (else built-in codegen), emit via asm-label */
 extern void ApplyMatrixSV(void *, void *, void *);

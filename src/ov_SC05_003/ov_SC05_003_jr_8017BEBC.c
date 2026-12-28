@@ -1030,7 +1030,7 @@ void func_8017F9B4(s32 param_1) {
 /* callee spellings adopted verbatim from this TU (law 2) */
 
 void func_8017FB9C(s32 param_1) {
-    unsigned short *p16;
+    u16 *p16;
     s32 v;
 
     if (func_8012BDBC(param_1, 0x400) == 0) {
@@ -1040,8 +1040,8 @@ void func_8017FB9C(s32 param_1) {
         *(s32 *)(v + 0x24) = D_801A45AC[CAST_SIGN(u16, param_1, 0x70) & 0xF];
     }
     v = guess_TurnStepToTarget(param_1, 8);
-    p16 = (unsigned short *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12);
-    *p16 = (unsigned short)(*p16 + v);
+    p16 = (u16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12);
+    *p16 = (u16)(*p16 + v);
     guess_SetForwardVelocity(param_1, 0xFFF80000);
     if (((s32 (*)(s32))func_8012CBA4)(param_1) != 0x2000) {
         func_8012ADE4((u8 *)param_1);
@@ -1101,24 +1101,24 @@ void func_8017FDC0(a0)
 void *a0;
 {
     s32 ptr;
-    unsigned short v0;
+    u16 v0;
 
     guess_StartActorSequence((s32)a0, (s32)&D_801A9620);
 
     ptr = ((Unkstruct_801202A0 *)a0)->unk20.p;
-    v0 = *(unsigned short *)((s32)a0 + 0xDC);
-    *(unsigned short *)(ptr + 0x10) = v0;
+    v0 = *(u16 *)((s32)a0 + 0xDC);
+    *(u16 *)(ptr + 0x10) = v0;
 
     ptr = ((Unkstruct_801202A0 *)a0)->unk20.p;
-    v0 = *(unsigned short *)((s32)a0 + 0xDE);
-    *(unsigned short *)(ptr + 0x12) = v0;
+    v0 = *(u16 *)((s32)a0 + 0xDE);
+    *(u16 *)(ptr + 0x12) = v0;
 
     ((Unkstruct_801202A0 *)a0)->unk58 = (s32)D_801A4534 | 0x40000000 | 0x20000000;
     guess_UpdateActorModelMatrix((s32)a0);
 
     guess_SetForwardVelocity((s32)a0, 0xFFF80000);
 
-    *(unsigned short *)((s32)a0 + 0x2) = 9;
+    *(u16 *)((s32)a0 + 0x2) = 9;
 }
 
 void func_8017FE44(arg0)

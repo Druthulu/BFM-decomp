@@ -4258,7 +4258,7 @@ void func_80186770(s32 param_1)
 
 void func_80186B08(s32 arg0)
 {
-  unsigned char new_var2;
+  u8 new_var2;
   int new_var4;
   s32 *new_var3;
   int new_var;

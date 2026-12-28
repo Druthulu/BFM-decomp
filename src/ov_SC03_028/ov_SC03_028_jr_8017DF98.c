@@ -50,7 +50,7 @@ extern void RotTransSV(void *a0, void *a1, void *a2);
 void func_8017EE90(int param_1)
 {
     ((void (*)(void))func_8017F04C)();
-    D_8018F774[*(unsigned short *)(param_1 + 2)](param_1);
+    D_8018F774[*(u16 *)(param_1 + 2)](param_1);
 }
 
 void func_8017EEDC(s32 param_1)

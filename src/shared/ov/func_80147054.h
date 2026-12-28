@@ -2,6 +2,6 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 func_80147054(void *a0) {
     s32 r = 1;
-    *(signed char *)((char *)a0 + 0x4C) = r;
+    *(s8 *)((char *)a0 + 0x4C) = r;
     return r;
 }

@@ -794,8 +794,8 @@ void func_80187A88(s32 a0, s32 a1) {
     s32 buf10[8];    /* sp+0x10 (0x20) - RotMatrixZYX out / ApplyMatrixLV in */
     s32 g40[4];      /* sp+0x30, only [0..2] used - ApplyMatrixLV vec3 arg */
     u16 g30[4];      /* sp+0x40, only [0..2] used - RotMatrixZYX vec3 arg */
-    unsigned int buf48[2]; /* sp+0x48 (8) - func_8012B0B4 output */
-    unsigned int *p48;
+    u32 buf48[2]; /* sp+0x48 (8) - func_8012B0B4 output */
+    u32 *p48;
     s32 i;
     s32 baseY;
     Unkstruct_8011DB30 *e;
@@ -1400,12 +1400,12 @@ s32 func_80188E6C(s32 param_1) {
     int self = ((int)param_1);
     int iVar6;
     int iVar1;
-    unsigned char buf[0x34];
-    signed char *p;
+    u8 buf[0x34];
+    s8 *p;
     short i;
     int dest;
     int td;
-    unsigned short t;
+    u16 t;
 
     do { iVar1 = ((Unkstruct_801202A0 *)self)->unk1C; } while (0);
     iVar6 = ((Unkstruct_801202A0 *)self)->unk20.p;
@@ -1414,7 +1414,7 @@ s32 func_80188E6C(s32 param_1) {
         p = D_801C7BC4;
         i = 0;
         dest = ((Unkstruct_801202A0 *)self)->unkCC.val;
-        t = *(unsigned short *)(self + 0x70);
+        t = *(u16 *)(self + 0x70);
         *(short *)(buf + 0x0c) = 0;
         *(short *)(buf + 0x0a) = 0;
         *(short *)(buf + 0x08) = 0;
@@ -1450,7 +1450,7 @@ s32 func_80188E6C(s32 param_1) {
             dest = td;
             p = D_801C7BC4;
             i = 0;
-            t = *(unsigned short *)(self + 0x70);
+            t = *(u16 *)(self + 0x70);
             *(short *)(buf + 0x0c) = 0;
             *(short *)(buf + 0x0a) = 0;
             *(short *)(buf + 0x08) = 0;
@@ -1482,7 +1482,7 @@ s32 func_80188E6C(s32 param_1) {
             } while (i < 4);
         }
         do { ((Unkstruct_801202A0 *)self)->unk70 = ((Unkstruct_801202A0 *)self)->unk70 >> 1; } while (0);
-        *(unsigned short *)(iVar6 + 0x2c) |= 1;
+        *(u16 *)(iVar6 + 0x2c) |= 1;
     } else {
         guess_FreeActor((void *)self);
     }

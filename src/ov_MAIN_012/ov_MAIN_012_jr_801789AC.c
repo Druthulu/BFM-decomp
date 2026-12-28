@@ -3,11 +3,11 @@
 #include "ov_MAIN_012.h"
 
 typedef void (*Handler)(Entry_tag *);
-extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
+extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
-extern unsigned short guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
+extern u16 guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
 void guess_RequestSound(s32 a0, s32 a1);
 s32 func_801497A8(Unkstruct_80126B58 *a0);
 void func_801599A4(Unkstruct_80126B58 *a0);
@@ -401,7 +401,7 @@ s16 func_8017BFF8(void) {
 
 
 void func_8017C008(s32 a0, s32 a1) {
-    extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
+    extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
     void *func_ptr;
 
     D_800B9A15 = 1;

@@ -4,7 +4,7 @@ void func_80151B98(int param_1)
 {
     int iVar1;
     ((int (*)(int))func_80149020)(param_1);
-    if (*(unsigned short *)(param_1 + 0xb8) == 0x8000) {
+    if (*(u16 *)(param_1 + 0xb8) == 0x8000) {
         func_80151C54(param_1);
         ((void (*)(int))func_80159B3C)(param_1);
         goto LAB_80151c38;

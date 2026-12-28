@@ -264,11 +264,11 @@ s32 arg0;
 void func_80181CD0(int param_1)
 {
     int v;
-    unsigned short *p;
+    u16 *p;
 
     v = guess_TurnStepToTarget(param_1, 4);
-    p = (unsigned short *)(((Unkstruct_80126B58 *)param_1)->unk20.val + 0x12);
-    *p = (unsigned short)(*p + v);
+    p = (u16 *)(((Unkstruct_80126B58 *)param_1)->unk20.val + 0x12);
+    *p = (u16)(*p + v);
     if (((Unkstruct_80126B58 *)param_1)->unk1C == 7) {
         guess_RequestSound(0xA91, 0);
     }
@@ -586,7 +586,7 @@ void func_80182638(int param_1)
         v1 = func_80132EF4(param_1, 0x5D);
         if (v1 != 0) {
             v1->unk2C.val.s = param_1;
-            *(unsigned short *)((u8 *)v1 + 0x30) = *(unsigned short *)(param_1 + 0x36);
+            *(u16 *)((u8 *)v1 + 0x30) = *(u16 *)(param_1 + 0x36);
         }
         *(short *)(param_1 + 2) = 1;
     }
@@ -666,7 +666,7 @@ void func_80182810(int param_1)
         v1 = func_80132EF4(param_1, 0x5E);
         if (v1 != 0) {
             v1->unk2C.val.s = param_1;
-            *(unsigned short *)((u8 *)v1 + 0x30) = *(unsigned short *)(param_1 + 0x36);
+            *(u16 *)((u8 *)v1 + 0x30) = *(u16 *)(param_1 + 0x36);
         }
         ((Unkstruct_801202A0 *)param_1)->unk2 = 1;
         ((Unkstruct_801202A0 *)param_1)->unk1C = 0x16;
@@ -763,11 +763,11 @@ void func_80182A64(int param_1)
         ((void (*)(int))guess_FreeActorDuringSpawn)(param_1);
     } else {
         guess_InitModelObject(v0, 0);
-        *(unsigned short *)(param_1 + 0xA) -= 0x40;
+        *(u16 *)(param_1 + 0xA) -= 0x40;
         v1 = func_80132EF4(param_1, 0x60);
         if (v1 != 0) {
             v1->unk2C.val.s = param_1;
-            *(unsigned short *)((u8 *)v1 + 0x30) = *(unsigned short *)(param_1 + 0x36);
+            *(u16 *)((u8 *)v1 + 0x30) = *(u16 *)(param_1 + 0x36);
         }
         ((Unkstruct_80126B58 *)param_1)->unk2.u = 1;
         ((Unkstruct_80126B58 *)param_1)->unk20.m->head.unk10.w.unk12.s = ((Unkstruct_80126B58 *)param_1)->unk70 * 0x200;

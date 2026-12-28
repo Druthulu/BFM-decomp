@@ -962,7 +962,7 @@ void func_801E95E8(void) {
                     }
                     func_801E9B68((guess_IntToBcd_5((u16)a, 0x18) | 0xB00000) |
                                       guess_IntToBcd_5(b, 0xC),
-                                  5, (unsigned short *)(arr[1] + 0x12), 0);
+                                  5, (u16 *)(arr[1] + 0x12), 0);
                     break;
                 case 2:
                     a = p->unk34;
@@ -970,7 +970,7 @@ void func_801E95E8(void) {
                         a = 999;
                     }
                     func_801E9B68(guess_IntToBcd_5((u16)a, 0x14), 3,
-                                  (unsigned short *)(arr[2] + 8), 1);
+                                  (u16 *)(arr[2] + 8), 1);
                     n = p->unk42;
                     if (n >= 7) {
                         n = 6;
@@ -989,7 +989,7 @@ void func_801E95E8(void) {
                     }
                     func_801E9B68((guess_IntToBcd_5((u16)a, 0x18) | 0xB00000) |
                                       guess_IntToBcd_5(b, 0xC),
-                                  5, (unsigned short *)(arr[2] + 0x18), 0);
+                                  5, (u16 *)(arr[2] + 0x18), 0);
                     break;
                 case 3:
                     a = p->unk3C;
@@ -1005,7 +1005,7 @@ void func_801E95E8(void) {
                         r = 0xD00000;
                     }
                     func_801E9B68(r | (guess_IntToBcd_5(b, 4) | 0xC0000), 7,
-                                  (unsigned short *)(arr[3] + 6), 1);
+                                  (u16 *)(arr[3] + 6), 1);
                     break;
                 case 4:
                     a = p->unk40;
@@ -1021,7 +1021,7 @@ void func_801E95E8(void) {
                         r = 0xD00000;
                     }
                     func_801E9B68(r | (guess_IntToBcd_5(b, 4) | 0xC0000), 7,
-                                  (unsigned short *)(arr[4] + 6), 1);
+                                  (u16 *)(arr[4] + 6), 1);
                     break;
                 case 5:
                     a = p->unk14;
@@ -1029,7 +1029,7 @@ void func_801E95E8(void) {
                         a = 99999;
                     }
                     func_801E9B68(guess_IntToBcd_5(a, 0xC), 5,
-                                  (unsigned short *)(arr[5] + 2), 1);
+                                  (u16 *)(arr[5] + 2), 1);
                     break;
                 case 6:
                     a = p->unkC;
@@ -1040,7 +1040,7 @@ void func_801E95E8(void) {
                     if (r == 0) {
                         r = 0xD000000;
                     }
-                    func_801E9B68(r, 2, (unsigned short *)(arr[6] + 0x10), 1);
+                    func_801E9B68(r, 2, (u16 *)(arr[6] + 0x10), 1);
                     break;
                 }
             }
@@ -1069,8 +1069,8 @@ void func_801E95E8(void) {
 #undef SHARED_FN
 
 
-void func_801E9B68(unsigned int val, short n, unsigned short *dst, short flag) {
-    unsigned int d;
+void func_801E9B68(u32 val, short n, u16 *dst, short flag) {
+    u32 d;
     short i;
     u16 idx;
 

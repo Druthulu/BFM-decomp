@@ -2,8 +2,8 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 int func_8015B6F4(Unkstruct_80126B58 *param_1)
 {
-    unsigned int f44;
-    unsigned int bc;
+    u32 f44;
+    u32 bc;
     if (((int (*)(void))guess_IsSquarePressed)() == 0) return 0;
     ((void (*)(void *))func_80156648)(param_1);
     param_1->unk1AA = 6;

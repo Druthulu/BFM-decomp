@@ -138,7 +138,7 @@ void func_801821B4(s32 arg0)
     if (prim != NULL) {
         ((Unkstruct_8011DB30 *)prim)->unk34.i.lo.u = 0x1000;
         ang = *(s16 *)(*(s32 *)(arg0 + 0x20) + 0x12);
-        func_8012B0B4((unsigned int *)&packed, ang, 0x10);
+        func_8012B0B4((u32 *)&packed, ang, 0x10);
         ang = (ang - 0x400) & 0xFFF;
         ((Unkstruct_8011DB30 *)prim)->unk4.i.hi.u += packed;
         ((Unkstruct_8011DB30 *)prim)->unkC.i.hi.u += packed >> 16;

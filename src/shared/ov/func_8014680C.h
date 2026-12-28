@@ -2,13 +2,13 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 D_8011F9D0;
 extern int   D_8011FA1C; extern Ent_80164930_80164930 aD8011F9D0[0x14] __asm__("D_8011F9D0");
-unsigned short *func_8014680C(Rec801466F0 *param_1)
+u16 *func_8014680C(Rec801466F0 *param_1)
 {
     int iVar1, iVar2;
-    unsigned short *psVar3;
-    register unsigned short *psVar4 __asm__("$7");  // !FAKE: pin $7 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-const-addr
+    u16 *psVar3;
+    register u16 *psVar4 __asm__("$7");  // !FAKE: pin $7 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-const-addr
     iVar2 = 0;
-    psVar4 = (unsigned short *)&(*(unsigned short *)&D_8011F9D0);
+    psVar4 = (u16 *)&(*(u16 *)&D_8011F9D0);
     psVar3 = psVar4;
     iVar1 = 0;
     for (; iVar2 < 8;
@@ -24,5 +24,5 @@ unsigned short *func_8014680C(Rec801466F0 *param_1)
             return psVar4;
         }
     }
-    return (unsigned short *)0;
+    return (u16 *)0;
 }

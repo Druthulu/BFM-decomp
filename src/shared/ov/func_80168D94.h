@@ -12,11 +12,11 @@ void func_80168D94(int a0) {
     if (s1->unk2C.val.s == 0) {
         int r = rand();
         v10[0] = (r & 0x7F) << 3;
-        v10[1] = (int)((unsigned int)(r & 0x7F00) >> 5) + 0xC00;
+        v10[1] = (int)((u32)(r & 0x7F00) >> 5) + 0xC00;
     } else {
         int r = rand();
         v10[0] = ((r & 0x7F) << 3) + 0xE00;
-        v10[1] = (int)((unsigned int)(r & 0x7F00) >> 5) + 0xE00;
+        v10[1] = (int)((u32)(r & 0x7F00) >> 5) + 0xE00;
     }
     v10[2] = 0;
     RotMatrixYXZ(v10, v18);
@@ -31,7 +31,7 @@ void func_80168D94(int a0) {
         s1->unk10.i.hi.u = v10[0];
         s1->unk14.i.hi.u = v10[1];
         {
-            s32 z = (unsigned short)v10[2];
+            s32 z = (u16)v10[2];
             s32 t = s1->unk2.u;
             s1->unk10.i.lo.u = a;
             s1->unk14.i.lo = b;

@@ -7,7 +7,7 @@ void guess_ReturnPlayerToStandingState(s32 _arg0, s32 _arg1)
 {
   s32 *new_var;
   void (*new_var2)(void *a0);
-  unsigned short new_var3;
+  u16 new_var3;
   new_var = &guess_g_PlayerActor;
   ((M2C_UNK (*)(void)) func_8016EF78)();
   new_var3 = *new_var;

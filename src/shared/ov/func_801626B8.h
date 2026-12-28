@@ -8,6 +8,6 @@ int guess_GetTimeUntilGameVar12(void) {
     int lo;
     local = func_800291DC(0x12) & 0x7FFF;
     local = func_800D0E30(&local);
-    lo = *(unsigned char *)&local;
-    return (short)(*((unsigned char *)&local + 1) * 100 + lo);
+    lo = *(u8 *)&local;
+    return (short)(*((u8 *)&local + 1) * 100 + lo);
 }

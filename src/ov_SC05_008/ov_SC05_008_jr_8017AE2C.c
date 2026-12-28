@@ -1267,20 +1267,20 @@ void func_8017EFE4(s32 pv) {
 
 void func_8017F0E4(int param_1)
 {
-    unsigned short uVar1;
+    u16 uVar1;
     int iVar2;
     int iVar3;
 
     iVar2 = ((Unkstruct_8011DB30 *)param_1)->unk20.val;
     func_8001CC3C(iVar2, (int)D_80186578, 0x280, 0x1C0);
-    *(unsigned char *)(iVar2 + 0x27) = 0x59;
-    *(unsigned int *)(iVar2 + 4) = *(unsigned int *)(iVar2 + 4) | 0x58000000;
+    *(u8 *)(iVar2 + 0x27) = 0x59;
+    *(u32 *)(iVar2 + 4) = *(u32 *)(iVar2 + 4) | 0x58000000;
     CAST_WIDTH(int, param_1, 0x2c) = iVar3 = CAST_WIDTH(int, param_1, 0x2c) * 8 + (int)&D_801865AC;
-    uVar1 = *(unsigned short *)(iVar3 + 6);
-    *(unsigned short *)(iVar2 + 0x12) = uVar1;
+    uVar1 = *(u16 *)(iVar3 + 6);
+    *(u16 *)(iVar2 + 0x12) = uVar1;
     func_8017F20C((void *)param_1);
     ((Unkstruct_8011DB30 *)param_1)->unk30.val.s = 0;
-    *(unsigned short *)(param_1 + 2) = *(unsigned short *)(param_1 + 2) + 1;
+    *(u16 *)(param_1 + 2) = *(u16 *)(param_1 + 2) + 1;
     return;
 }
 

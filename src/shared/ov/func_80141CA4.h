@@ -4,7 +4,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 /* guess_GetStoryGoalText: returns the text of the hero's current goal, picked by guess_GetStoryProgress bands and game flags
  * Confidence high, string: progress < 10 -> D_80112C04 'Gotta collect all of the Five Scrolls and save the Princess!!'; later bands and flags pick other goal lines
  * Names ledger: config/names.tsv guess_GetStoryGoalText */
-unsigned char *guess_GetStoryGoalText(void) {
+u8 *guess_GetStoryGoalText(void) {
     s32 iVar3;
     s32 cVar1;
     iVar3 = guess_GetStoryProgress();

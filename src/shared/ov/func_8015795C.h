@@ -3,7 +3,7 @@ void func_8015795C(Unkstruct_80126B58 *param_1)
 {
     int frame_pad[4]; /* dead 16-byte local: forces target's 0x30 frame (vars=16); never referenced */
     int iVar1;
-    unsigned int uVar2;
+    u32 uVar2;
 
     param_1->unk44.u = param_1->unk44.u | 2;
     ((int (*)(void *, int))func_80147A10)(param_1, 0x400);

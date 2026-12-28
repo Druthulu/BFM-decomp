@@ -4,8 +4,8 @@ void func_8012FDA8(Unkstruct_801202A0 *param_1)
 {
     extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
     int iVar1;
-    unsigned int uVar2;
-    if ((*(unsigned int *)((u8 *)param_1 + 0xb4) & 0x100) != 0) {
+    u32 uVar2;
+    if ((*(u32 *)((u8 *)param_1 + 0xb4) & 0x100) != 0) {
         iVar1 = param_1->unk1C + 1;
         param_1->unk1C = iVar1;
         if (0x14 < iVar1) {

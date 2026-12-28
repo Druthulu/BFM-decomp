@@ -1,15 +1,15 @@
 /* func_801778A8 — shared body (overlay slot 0x80128158, h_exact 3ca961de). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_801778A8(Sp_80175DA8 *param_1, unsigned int param_2, short param_3, short param_4) {
-    unsigned int uVar1;
-    register unsigned int nib __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B headers1) wall:loop-iv
+void func_801778A8(Sp_80175DA8 *param_1, u32 param_2, short param_3, short param_4) {
+    u32 uVar1;
+    register u32 nib __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B headers1) wall:loop-iv
     int iVar2;
     int im1;
     int p4;
     register char *p __asm__("$7");  // !FAKE: pin $7 — NEEDED DIFFERS (P36 rung B headers1) wall:loop-iv
     short iVar4;
-    unsigned short uVar5;
-    unsigned int mask;
+    u16 uVar5;
+    u32 mask;
     uVar5 = 0x100;
     iVar2 = (int)param_3;
     iVar4 = 0;
@@ -27,7 +27,7 @@ void func_801778A8(Sp_80175DA8 *param_1, unsigned int param_2, short param_3, sh
             }
             param_2 = param_2 << 4;
             *p = (char)(nib * 8 + 8);
-            *(unsigned short *)(p - 2) = uVar5 | (*(unsigned short *)(p - 2) & mask);
+            *(u16 *)(p - 2) = uVar5 | (*(u16 *)(p - 2) & mask);
             iVar4 = iVar4 + 1;
             p = p + 0x14;
         } while ((int)iVar4 < iVar2);

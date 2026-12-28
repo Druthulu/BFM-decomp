@@ -1037,12 +1037,12 @@ void func_801EF448(void) {
 
 
 void func_801EF9C8(val, n, dst, flag)
-unsigned int val;
+u32 val;
 short n;
-unsigned short *dst;
+u16 *dst;
 short flag;
 {
-    unsigned int d;
+    u32 d;
     short i;
     u16 idx;
 

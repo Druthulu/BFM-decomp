@@ -4,19 +4,19 @@ void func_80145EE8(s32 param_1)
 
     switch (param_1) {
     case 0:
-        if (((unsigned char (*)(int))guess_TestGameFlag)(0x1F) != 0) {
+        if (((u8 (*)(int))guess_TestGameFlag)(0x1F) != 0) {
             ((void (*)(void *))guess_MoveImageList)(engData_801805C8);
         }
-        if (((unsigned char (*)(int))guess_TestGameFlag)(0x21) != 0) {
+        if (((u8 (*)(int))guess_TestGameFlag)(0x21) != 0) {
             ((void (*)(void *))guess_MoveImageList)(engData_801805F8);
         }
-        if (((unsigned char (*)(int))guess_TestGameFlag)(0x1E) != 0) {
+        if (((u8 (*)(int))guess_TestGameFlag)(0x1E) != 0) {
             ((void (*)(void *))guess_MoveImageList)(engData_80180648);
         }
-        if (((unsigned char (*)(int))guess_TestGameFlag)(0x1D) != 0) {
+        if (((u8 (*)(int))guess_TestGameFlag)(0x1D) != 0) {
             ((void (*)(void *))guess_MoveImageList)(engData_80180678);
         }
-        if (((unsigned char (*)(int))guess_TestGameFlag)(0x20) == 0) {
+        if (((u8 (*)(int))guess_TestGameFlag)(0x20) == 0) {
             return;
         }
         ((void (*)(void *))guess_MoveImageList)(engData_801806A8);

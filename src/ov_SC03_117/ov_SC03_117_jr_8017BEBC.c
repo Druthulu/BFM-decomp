@@ -229,7 +229,7 @@ void func_8017D2A4(void) {
     void func_8017D300(int param_1)
     {
         KR_AS(void, func_8017D598)();
-        D_801883E4[*(unsigned short *)(param_1 + 2)](param_1);
+        D_801883E4[*(u16 *)(param_1 + 2)](param_1);
         if (((Ent_80164930_80164930 *)param_1)->unk20.val != 0) {
             ((void (*)(int))func_80162D28)(param_1);
         }

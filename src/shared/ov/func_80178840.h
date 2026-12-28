@@ -4,9 +4,9 @@ void func_80178840(int param_1)
     int p;
     int s1byte;
     p = param_1;
-    if (((*((unsigned short *) (p + 0x5c))) & 1) != 0)
+    if (((*((u16 *) (p + 0x5c))) & 1) != 0)
     {
-        s1byte = *((unsigned char *) (p + 0x5e));
+        s1byte = *((u8 *) (p + 0x5e));
         if (s1byte == 0xc)
         {
             ((void (*)(int)) guess_StartPadVibration)((int) (&engData_8018244C));

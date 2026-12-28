@@ -2,11 +2,11 @@
  * exemplar src/ov_SC02_037/ov_SC02_037_jr_8017AE2C.c:4201 · rank 1/4 by (casts of every form + !FAKE markers + pins, lowest address): casts 2, markers 0 */
 void SHARED_FN(int a0)
 {
-    unsigned short v0;
+    u16 v0;
 
-    v0 = *(unsigned short *)(a0 + 0x5C);
+    v0 = *(u16 *)(a0 + 0x5C);
     *(char *)(a0 + 0xC1) = 0;
     *(short *)(a0 + 0x5E) = 0;
     v0 = v0 & 0xC800;
-    *(unsigned short *)(a0 + 0x5C) = v0;
+    *(u16 *)(a0 + 0x5C) = v0;
 }

@@ -18,7 +18,7 @@ int func_8014FD54(Unkstruct_80126B58 *param_1)
     if (ret != 0) {
         result = 0;
         if ((ret & 0x8000) != 0) {
-            result = *(unsigned char *)((char *)buf2 + 6) == 0x15;
+            result = *(u8 *)((char *)buf2 + 6) == 0x15;
         }
     } else {
         result = 0;

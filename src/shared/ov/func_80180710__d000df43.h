@@ -5,6 +5,6 @@ int func_80180710(void)
   int new_var;
   new_var = 0x1;
   new_var--;
-  return (((unsigned int) ((int (*)(void))func_8017DA9C)()) << 16) == new_var;
+  return (((u32) ((int (*)(void))func_8017DA9C)()) << 16) == new_var;
   new_var++;
 }

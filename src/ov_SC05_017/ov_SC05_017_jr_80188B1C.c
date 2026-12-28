@@ -1376,7 +1376,7 @@ void func_8018AE9C(u8 *arg0)
     ((Unkstruct_80126B58 *)param_1)->unk10.val = 0;
     ((Unkstruct_80126B58 *)param_1)->unk14 = 0xFFF80000;
     ((Unkstruct_80126B58 *)param_1)->unk18.val = 0;
-    func_8012B0B4((unsigned int *)buf, (raw & 0xFF00) >> 4, (raw & 0xFF) << 6);
+    func_8012B0B4((u32 *)buf, (raw & 0xFF00) >> 4, (raw & 0xFF) << 6);
     {
         s32 full;
         s32 low;

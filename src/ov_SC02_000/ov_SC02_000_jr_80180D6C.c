@@ -4,8 +4,8 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern unsigned char D_8018E68C[];
-extern unsigned char D_801A648C[];
+extern u8 D_8018E68C[];
+extern u8 D_801A648C[];
 
 /* §161c integration surface: every decl below is the form ALREADY visible at file scope in the
  * destination TU src/ov_SC01_077/ov_SC01_077_jr_80182E7C.c (line refs), so banking adds no

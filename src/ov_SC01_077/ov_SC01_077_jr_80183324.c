@@ -51,8 +51,8 @@ void func_8012A418(void);                           /* extern (Phase-18 reconcil
 M2C_UNK func_8017D900();                            /* extern */
 void func_8017D98C();                            /* extern */
 void func_8017F240();                            /* extern */
-extern unsigned char D_8018AA8C[];
-extern unsigned char D_801AFF18[];
+extern u8 D_8018AA8C[];
+extern u8 D_801AFF18[];
 extern u8 D_801AFD28;
 
 #include "common.h"

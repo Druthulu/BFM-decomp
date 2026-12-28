@@ -2537,7 +2537,7 @@ void func_801814B0(u16 *param_1, s32 param_2)
                 if (rand() & 1) {
                     sign = 1;
                 }
-                func_8012B0B4((unsigned int *)buf, sign * (rand() % 1024), 0x180);
+                func_8012B0B4((u32 *)buf, sign * (rand() % 1024), 0x180);
                 t = buf[0];
                 ((Unkstruct_8011DB30 *)ent)->unk4.i.hi.u = param_1[0] + t;
                 ((Unkstruct_8011DB30 *)ent)->unk8.i.hi.u = param_1[1] + sign * (rand() % 128);
@@ -2600,7 +2600,7 @@ void func_80181708(int param_1) {
 
 void func_80181848(int param_1)
 {
-    D_801907B4[*(unsigned short *)(param_1 + 2)]();
+    D_801907B4[*(u16 *)(param_1 + 2)]();
     ((void (*)(int))func_80181DF8)(param_1);
     return;
 }

@@ -2,8 +2,8 @@
 void func_80156A1C(s32 param_1, s32 param_2)
 {
 
-    if (*(unsigned char *)(param_1 + 0xDA) == 0) {
+    if (*(u8 *)(param_1 + 0xDA) == 0) {
         guess_PlaySoundUnlessSkipped(engData_80180EDC[D_8011520C[param_2]]);
-        *(unsigned char *)(param_1 + 0xDA) = *(unsigned char *)(param_1 + 0xDA) + 1;
+        *(u8 *)(param_1 + 0xDA) = *(u8 *)(param_1 + 0xDA) + 1;
     }
 }

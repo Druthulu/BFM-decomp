@@ -305,7 +305,7 @@ void func_800CB68C(Unkstruct_8011D030 *param_1)
         D_800CBDB6 = 0;
         D_800CBDB5 = 0;
         D_800CBDB4 = 0;
-        ((void(*)(void *, unsigned short))guess_BuildCircle12Points)((void *)base, 0x40);
+        ((void(*)(void *, u16))guess_BuildCircle12Points)((void *)base, 0x40);
         func_8001CD50(iNew, base);
         iNew->unk34.s = (s32)((u8 *)((void *)param_1) + 0x38);
         iNew->head.unk18.w.unk1A.s = 0;

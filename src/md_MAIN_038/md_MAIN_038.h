@@ -11,7 +11,7 @@ extern u8 D_800CBB84[];
 extern void (*D_800CBBA8[])(void);
 extern u32 D_800CBBBC[];
 extern void (*D_800CBBC8[])(void);
-extern signed char D_800CBBD4[];
+extern s8 D_800CBBD4[];
 extern void (*D_800CBBE8[])(void);
 extern void (*D_800CBBF0[])(void);
 extern u8 D_800CBC18[];

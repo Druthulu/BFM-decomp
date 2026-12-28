@@ -746,7 +746,7 @@ void func_8018F028(int arg0)
             ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5E = 0;
         }
     }
-    ((void (*)(void)) *((void **) &D_801C8414 + *(unsigned short *)(arg0 + 2)))();
+    ((void (*)(void)) *((void **) &D_801C8414 + *(u16 *)(arg0 + 2)))();
 }
 
 
@@ -1978,20 +1978,20 @@ void func_801914A0(short *param_1) {
     int iVar2;
     short var_v1;
 
-    (*D_801CB590[(unsigned short)param_1[1]])();
-    if (*(unsigned short *)param_1 != 0) {
+    (*D_801CB590[(u16)param_1[1]])();
+    if (*(u16 *)param_1 != 0) {
         if (*(short *)(param_1 + 0x38) == 0 || *(short *)(param_1 + 0x38) == 2) {
             iVar2 = CAST_MISALIGNED(int, param_1, 0x66);
             if (iVar2 != 0) {
-                ((RenderHead *)iVar2)->unk8.w.unk8.s = *(unsigned short *)(param_1 + 3);
-                ((RenderHead *)iVar2)->unk8.w.unkA.s = *(unsigned short *)(param_1 + 5);
-                ((RenderHead *)iVar2)->unk8.w.unkC.s = *(unsigned short *)(param_1 + 7);
+                ((RenderHead *)iVar2)->unk8.w.unk8.s = *(u16 *)(param_1 + 3);
+                ((RenderHead *)iVar2)->unk8.w.unkA.s = *(u16 *)(param_1 + 5);
+                ((RenderHead *)iVar2)->unk8.w.unkC.s = *(u16 *)(param_1 + 7);
             }
             iVar2 = *(int *)(param_1 + 0x68);
             if (iVar2 != 0) {
-                ((RenderHead *)iVar2)->unk8.w.unk8.s = *(unsigned short *)(param_1 + 3);
-                ((RenderHead *)iVar2)->unk8.w.unkA.s = *(unsigned short *)(param_1 + 5) + *(unsigned short *)(param_1 + 0x7e);
-                ((RenderHead *)iVar2)->unk8.w.unkC.s = *(unsigned short *)(param_1 + 7);
+                ((RenderHead *)iVar2)->unk8.w.unk8.s = *(u16 *)(param_1 + 3);
+                ((RenderHead *)iVar2)->unk8.w.unkA.s = *(u16 *)(param_1 + 5) + *(u16 *)(param_1 + 0x7e);
+                ((RenderHead *)iVar2)->unk8.w.unkC.s = *(u16 *)(param_1 + 7);
             }
             if (param_1[0x7f] != 0) {
                 var_v1 = param_1[0x7f] - 1;

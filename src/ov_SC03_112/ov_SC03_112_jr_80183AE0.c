@@ -558,14 +558,14 @@ void func_80184B74(int a0)
     Unkstruct_801202A0 *v1;
 
     ((Unkstruct_801202A0 *)a0)->unk2 = 2;
-    cnt = *(unsigned short *)(a0 + 0x70) + 1;
-    *(unsigned short *)(a0 + 0x70) = cnt;
+    cnt = *(u16 *)(a0 + 0x70) + 1;
+    *(u16 *)(a0 + 0x70) = cnt;
 
     if (cnt < 7) {
         v1 = guess_SpawnActor(0x1EA, cnt, a0);
         if (v1 != 0) {
-            *(unsigned short *)((u8 *)v1 + 0xFE) = *(unsigned short *)(a0 + 0x36);
-            *(unsigned short *)((u8 *)v1 + 0x108) = (*(unsigned short *)(a0 + 0x70) - 1) << 9;
+            *(u16 *)((u8 *)v1 + 0xFE) = *(u16 *)(a0 + 0x36);
+            *(u16 *)((u8 *)v1 + 0x108) = (*(u16 *)(a0 + 0x70) - 1) << 9;
         }
     }
 
@@ -574,12 +574,12 @@ void func_80184B74(int a0)
         if (cnt < 14) {
             v1 = guess_SpawnActor(0x1EA, cnt, a0);
             if (v1 != 0) {
-                *(unsigned short *)((u8 *)v1 + 0xFE) = *(unsigned short *)(a0 + 0x36);
+                *(u16 *)((u8 *)v1 + 0xFE) = *(u16 *)(a0 + 0x36);
             }
         }
     }
 
-    *(unsigned short *)(a0 + 0x70) = *(unsigned short *)(a0 + 0x70) - 1;
+    *(u16 *)(a0 + 0x70) = *(u16 *)(a0 + 0x70) - 1;
     func_801833A4(a0);
 }
 
@@ -589,20 +589,20 @@ void func_80184C44(int a0)
     int v1;
 
     ((Unkstruct_801202A0 *)a0)->unk2 = 0x11;
-    cnt = *(unsigned short *)(a0 + 0x70) + 1;
-    *(unsigned short *)(a0 + 0x70) = cnt;
+    cnt = *(u16 *)(a0 + 0x70) + 1;
+    *(u16 *)(a0 + 0x70) = cnt;
 
     if (cnt < 0x17) {
         v1 = (s32)guess_SpawnActor(0x1EA, cnt, a0);
         if (v1 != 0) {
-            *(unsigned short *)(v1 + 0xFE) = *(unsigned short *)(a0 + 0x36);
+            *(u16 *)(v1 + 0xFE) = *(u16 *)(a0 + 0x36);
             ((Unkstruct_801202A0 *)a0)->unk6C = v1;
-            *(unsigned short *)(v1 + 0x108) = (*(unsigned short *)(a0 + 0x70) - 0x11) << 9;
+            *(u16 *)(v1 + 0x108) = (*(u16 *)(a0 + 0x70) - 0x11) << 9;
         }
     }
 
-    cnt = *(unsigned short *)(a0 + 0x70) - 1;
-    *(unsigned short *)(a0 + 0x70) = cnt;
+    cnt = *(u16 *)(a0 + 0x70) - 1;
+    *(u16 *)(a0 + 0x70) = cnt;
     func_80183EA0(a0);
 }
 

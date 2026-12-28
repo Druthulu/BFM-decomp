@@ -2506,7 +2506,7 @@ void func_80189B40(void *a0) {
         ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kcls_86815c334e35.unkE0 = tmp % 64 + 0x20;
         ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kcls_86815c334e35.unkE8 = rand() % 5 + 4;
         ((Unkstruct_801202A0 *)a0)->unk44.w.unk48 = 0xC000;
-        *(unsigned short *)((s32)a0 + 2) += 1;
+        *(u16 *)((s32)a0 + 2) += 1;
     }
 }
 

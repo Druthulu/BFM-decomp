@@ -872,8 +872,8 @@ void func_80183DA4(s32 a0, s32 a1) {
     s32 buf10[8];    /* sp+0x10 (0x20) - RotMatrixZYX out / ApplyMatrixLV in */
     s32 g40[4];      /* sp+0x30, only [0..2] used - ApplyMatrixLV vec3 arg */
     u16 g30[4];      /* sp+0x40, only [0..2] used - RotMatrixZYX vec3 arg */
-    unsigned int buf48[2]; /* sp+0x48 (8) - func_8012B0B4 output */
-    unsigned int *p48;
+    u32 buf48[2]; /* sp+0x48 (8) - func_8012B0B4 output */
+    u32 *p48;
     s32 i;
     s32 baseY;
     Unkstruct_8011DB30 *e;
@@ -1455,12 +1455,12 @@ s32 func_80185188(s32 param_1) {
     int self = ((int)param_1);
     int iVar6;
     int iVar1;
-    unsigned char buf[0x34];
-    signed char *p;
+    u8 buf[0x34];
+    s8 *p;
     short i;
     int dest;
     int td;
-    unsigned short t;
+    u16 t;
 
     do { iVar1 = ((Unkstruct_801202A0 *)self)->unk1C; } while (0);
     iVar6 = ((Unkstruct_801202A0 *)self)->unk20.p;
@@ -1469,7 +1469,7 @@ s32 func_80185188(s32 param_1) {
         p = D_801BE830;
         i = 0;
         dest = ((Unkstruct_801202A0 *)self)->unkCC.val;
-        t = *(unsigned short *)(self + 0x70);
+        t = *(u16 *)(self + 0x70);
         *(short *)(buf + 0x0c) = 0;
         *(short *)(buf + 0x0a) = 0;
         *(short *)(buf + 0x08) = 0;
@@ -1505,7 +1505,7 @@ s32 func_80185188(s32 param_1) {
             dest = td;
             p = D_801BE830;
             i = 0;
-            t = *(unsigned short *)(self + 0x70);
+            t = *(u16 *)(self + 0x70);
             *(short *)(buf + 0x0c) = 0;
             *(short *)(buf + 0x0a) = 0;
             *(short *)(buf + 0x08) = 0;
@@ -1537,7 +1537,7 @@ s32 func_80185188(s32 param_1) {
             } while (i < 4);
         }
         do { ((Unkstruct_801202A0 *)self)->unk70 = ((Unkstruct_801202A0 *)self)->unk70 >> 1; } while (0);
-        *(unsigned short *)(iVar6 + 0x2c) |= 1;
+        *(u16 *)(iVar6 + 0x2c) |= 1;
     } else {
         guess_FreeActor((void *)self);
     }
@@ -2993,8 +2993,8 @@ void func_80187EDC(void *a0)
 // @class: loose-typing
 // @unstuck(P36): none — MATCH (99 ins). short* for param_2/param_3: gcc emits lh where sign is live (<<1 for signed div), lhu where truncated to short (arith result / direct copy)
 
-void func_8018837C(unsigned short *param_1, short *param_2, short *param_3,
-                   unsigned int param_4, int param_5)
+void func_8018837C(u16 *param_1, short *param_2, short *param_3,
+                   u32 param_4, int param_5)
 {
     int r;
     int d;
@@ -3043,7 +3043,7 @@ int func_80188508(short *pos, int a1, int a2) {
 int func_801885E4(int param_1, short param_2)
 {
     int iVar1;
-    unsigned int uVar2;
+    u32 uVar2;
     int iVar3;
     SVECTOR sv1;
     SVECTOR sv2;
@@ -3052,24 +3052,24 @@ int func_801885E4(int param_1, short param_2)
     sv1.vx = CAST_SIGN(short, param_1, 6);
     sv1.vy = CAST_SIGN(short, param_1, 0xa) + -0x20;
     sv1.vz = CAST_SIGN(short, param_1, 0xe);
-    iVar1 = rsin(*(unsigned short *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12) & 0xfff);
+    iVar1 = rsin(*(u16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12) & 0xfff);
     iVar3 = (int)param_2;
     sv2.vy = sv1.vy;
     sv2.vx = sv1.vx - (short)(iVar1 * iVar3 >> 0xc);
-    iVar1 = rcos(*(unsigned short *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12) & 0xfff);
+    iVar1 = rcos(*(u16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12) & 0xfff);
     sv2.vz = sv1.vz - (short)(iVar1 * iVar3 >> 0xc);
     uVar2 = ((int (*)(int, SVECTOR *, SVECTOR *))func_80133784)(1, &sv1, &sv2);
     if ((uVar2 & 0x8000) != 0) {
-        iVar1 = rsin(*(unsigned short *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12) & 0xfff);
+        iVar1 = rsin(*(u16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12) & 0xfff);
         ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u = sv2.vx + (short)(iVar1 * iVar3 >> 0xc);
-        iVar1 = rcos(*(unsigned short *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12) & 0xfff);
+        iVar1 = rcos(*(u16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12) & 0xfff);
         ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u = sv2.vz + (short)(iVar1 * iVar3 >> 0xc);
         return 1;
     }
-    iVar1 = rsin(*(unsigned short *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12) & 0xfff);
+    iVar1 = rsin(*(u16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12) & 0xfff);
     sv1.vx = CAST_SIGN(short, param_1, 6) - (short)(iVar1 * iVar3 >> 0xc);
     sv1.vy = CAST_SIGN(short, param_1, 0xa) + -0x10;
-    iVar1 = rcos(*(unsigned short *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12) & 0xfff);
+    iVar1 = rcos(*(u16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12) & 0xfff);
     sv1.vz = CAST_SIGN(short, param_1, 0xe) - (short)(iVar1 * iVar3 >> 0xc);
     sv2.vx = sv1.vx;
     sv2.vy = sv1.vy + 0x20;
@@ -3237,20 +3237,20 @@ void func_80188BF8(int param_1)
     int cVar1;
     int unaff_s1;
 
-    cVar1 = *(unsigned char *)(param_1 + 0x5e);
+    cVar1 = *(u8 *)(param_1 + 0x5e);
     ((Unkstruct_801202A0 *)param_1)->unkC1 = 0;
     CAST_WIDTH(short, param_1, 0x5e) = 0;
-    *(unsigned short *)(param_1 + 0x5c) = *(unsigned short *)(param_1 + 0x5c) & 0xfffe;
+    *(u16 *)(param_1 + 0x5c) = *(u16 *)(param_1 + 0x5c) & 0xfffe;
     if (*(short *)(param_1 + 0xe2) == 0) {
         *(short *)(param_1 + 0xe2) = 10;
-        *(unsigned short *)(param_1 + 0x5c) = *(unsigned short *)(param_1 + 0x5c) | 0x4000;
+        *(u16 *)(param_1 + 0x5c) = *(u16 *)(param_1 + 0x5c) | 0x4000;
         guess_RequestSound(0x9b7, 0);
         if (((Unkstruct_801202A0 *)param_1)->unk5C.h.unk60 != 0) {
             if (cVar1 == 0x1d) {
                 ((Unkstruct_801202A0 *)param_1)->unk7C.w.unk82 = 0;
-                ((Unkstruct_801202A0 *)param_1)->unk7C.w.unk7C = *(unsigned short *)(param_1 + 6);
-                ((Unkstruct_801202A0 *)param_1)->unk7C.w.unk7E = *(unsigned short *)(param_1 + 0xa);
-                ((Unkstruct_801202A0 *)param_1)->unk7C.w.unk80 = *(unsigned short *)(param_1 + 0xe);
+                ((Unkstruct_801202A0 *)param_1)->unk7C.w.unk7C = *(u16 *)(param_1 + 6);
+                ((Unkstruct_801202A0 *)param_1)->unk7C.w.unk7E = *(u16 *)(param_1 + 0xa);
+                ((Unkstruct_801202A0 *)param_1)->unk7C.w.unk80 = *(u16 *)(param_1 + 0xe);
             }
             if (((Unkstruct_801202A0 *)param_1)->unk78 != 0) {
                 unaff_s1 = (int)((Unkstruct_801202A0 *)param_1)->unk5C.h.unk60 *
@@ -3259,19 +3259,19 @@ void func_80188BF8(int param_1)
                     unaff_s1 = 1;
                 }
             }
-            *(unsigned short *)(param_1 + 0x76) =
-                *(unsigned short *)(param_1 + 0x76) - unaff_s1;
+            *(u16 *)(param_1 + 0x76) =
+                *(u16 *)(param_1 + 0x76) - unaff_s1;
             func_8016AA50(param_1, unaff_s1);
-            if ((*(unsigned short *)(param_1 + 0x82) & 1) != 0) {
+            if ((*(u16 *)(param_1 + 0x82) & 1) != 0) {
                 ((void (*)(int))guess_RespawnSmallObjectType1E)(param_1);
                 guess_StartPadVibration(D_801C2C6C);
             }
         }
         if (cVar1 != 0x1d) {
-            if (*(unsigned char *)(param_1 + 0xc8) != 0) {
+            if (*(u8 *)(param_1 + 0xc8) != 0) {
                 func_8002A520(param_1);
             }
-            if (*(unsigned char *)(param_1 + 0xc9) != 0) {
+            if (*(u8 *)(param_1 + 0xc9) != 0) {
                 func_8002A790(param_1);
             }
         }
@@ -3885,31 +3885,31 @@ void func_80189D44(int param_1)
     int cVar1;
     int unaff_s1;
 
-    cVar1 = *(unsigned char *)(param_1 + 0x5e);
+    cVar1 = *(u8 *)(param_1 + 0x5e);
     ((Unkstruct_801202A0 *)param_1)->unkC1 = 0;
     CAST_WIDTH(short, param_1, 0x5e) = 0;
-    *(unsigned short *)(param_1 + 0x5c) = *(unsigned short *)(param_1 + 0x5c) & 0xfffe;
+    *(u16 *)(param_1 + 0x5c) = *(u16 *)(param_1 + 0x5c) & 0xfffe;
     if (((Unkstruct_801202A0 *)param_1)->unkFC.h == 0) {
         CAST_WIDTH(int, param_1, 4) = ((Unkstruct_801202A0 *)param_1)->unk64->unk4.val;
         CAST_WIDTH(int, param_1, 8) = ((Unkstruct_801202A0 *)param_1)->unk64->unk8.val;
         CAST_WIDTH(int, param_1, 0xc) = ((Unkstruct_801202A0 *)param_1)->unk64->unkC.val;
-        *(unsigned short *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x10) =
-            *(unsigned short *)(((Unkstruct_801202A0 *)param_1)->unk64->unk20.p + 0x10);
-        *(unsigned short *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12) =
-            *(unsigned short *)(((Unkstruct_801202A0 *)param_1)->unk64->unk20.p + 0x12);
-        *(unsigned short *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x14) =
-            *(unsigned short *)(((Unkstruct_801202A0 *)param_1)->unk64->unk20.p + 0x14);
+        *(u16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x10) =
+            *(u16 *)(((Unkstruct_801202A0 *)param_1)->unk64->unk20.p + 0x10);
+        *(u16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12) =
+            *(u16 *)(((Unkstruct_801202A0 *)param_1)->unk64->unk20.p + 0x12);
+        *(u16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x14) =
+            *(u16 *)(((Unkstruct_801202A0 *)param_1)->unk64->unk20.p + 0x14);
     }
     if (((Unkstruct_801202A0 *)param_1)->extD.kSC06_032_80189D44.unk102 == 0) {
         ((Unkstruct_801202A0 *)param_1)->extD.kSC06_032_80189D44.unk102 = 10;
-        *(unsigned short *)(param_1 + 0x5c) = *(unsigned short *)(param_1 + 0x5c) | 0x4000;
+        *(u16 *)(param_1 + 0x5c) = *(u16 *)(param_1 + 0x5c) | 0x4000;
         guess_RequestSound(0x9b7, 0);
         if (((Unkstruct_801202A0 *)param_1)->unk5C.h.unk60 != 0) {
             if (cVar1 == 0x1d) {
                 ((Unkstruct_801202A0 *)param_1)->unk7C.w.unk82 = 0;
-                ((Unkstruct_801202A0 *)param_1)->unk7C.w.unk7C = *(unsigned short *)(param_1 + 6);
-                ((Unkstruct_801202A0 *)param_1)->unk7C.w.unk7E = *(unsigned short *)(param_1 + 0xa);
-                ((Unkstruct_801202A0 *)param_1)->unk7C.w.unk80 = *(unsigned short *)(param_1 + 0xe);
+                ((Unkstruct_801202A0 *)param_1)->unk7C.w.unk7C = *(u16 *)(param_1 + 6);
+                ((Unkstruct_801202A0 *)param_1)->unk7C.w.unk7E = *(u16 *)(param_1 + 0xa);
+                ((Unkstruct_801202A0 *)param_1)->unk7C.w.unk80 = *(u16 *)(param_1 + 0xe);
             }
             if (((Unkstruct_801202A0 *)param_1)->unk78 != 0) {
                 unaff_s1 = (int)((Unkstruct_801202A0 *)param_1)->unk5C.h.unk60 *
@@ -3918,19 +3918,19 @@ void func_80189D44(int param_1)
                     unaff_s1 = 1;
                 }
             }
-            *(unsigned short *)(param_1 + 0x76) =
-                *(unsigned short *)(param_1 + 0x76) - unaff_s1;
+            *(u16 *)(param_1 + 0x76) =
+                *(u16 *)(param_1 + 0x76) - unaff_s1;
             func_8016AA50(param_1, unaff_s1);
-            if ((*(unsigned short *)(param_1 + 0x82) & 1) != 0) {
+            if ((*(u16 *)(param_1 + 0x82) & 1) != 0) {
                 ((void (*)(int))guess_RespawnSmallObjectType1E)(param_1);
                 guess_StartPadVibration(D_801C2C6C);
             }
         }
         if (cVar1 != 0x1d) {
-            if (*(unsigned char *)(param_1 + 0xc8) != 0) {
+            if (*(u8 *)(param_1 + 0xc8) != 0) {
                 func_8002A520(param_1);
             }
-            if (*(unsigned char *)(param_1 + 0xc9) != 0) {
+            if (*(u8 *)(param_1 + 0xc9) != 0) {
                 func_8002A790(param_1);
             }
         }
@@ -4075,7 +4075,7 @@ void func_8018A384(short *param_1)
 {
 
     int iVar3;
-    unsigned int uVar2;
+    u32 uVar2;
     short v;
 
     v = param_1[0x81];
@@ -4083,27 +4083,27 @@ void func_8018A384(short *param_1)
         v = v - 1;
         param_1[0x81] = v;
         if (v == 0) {
-            *(unsigned short *)(param_1 + 0x2e) &= 0xbfff;
+            *(u16 *)(param_1 + 0x2e) &= 0xbfff;
         }
     }
-    D_801C2D84[*(unsigned short *)(param_1 + 1)](param_1);
-    if (*(unsigned short *)param_1 != 0) {
+    D_801C2D84[*(u16 *)(param_1 + 1)](param_1);
+    if (*(u16 *)param_1 != 0) {
         if (param_1[0x7e] == 0) {
             CAST_MISALIGNED(int, param_1, 2) = CAST_NONSTRUCT(int, CAST_MISALIGNED(int, param_1, 0x32), 4);
             CAST_ALIAS(int, param_1, 4) = CAST_NONSTRUCT(int, CAST_MISALIGNED(int, param_1, 0x32), 8);
             CAST_MISALIGNED(int, param_1, 6) = CAST_NONSTRUCT(int, CAST_MISALIGNED(int, param_1, 0x32), 0xc);
-            *(unsigned short *)(CAST_ALIAS(int, param_1, 0x10) + 0x10) =
-                *(unsigned short *)(CAST_NONSTRUCT(int, CAST_MISALIGNED(int, param_1, 0x32), 0x20) + 0x10);
-            *(unsigned short *)(CAST_ALIAS(int, param_1, 0x10) + 0x12) =
-                *(unsigned short *)(CAST_NONSTRUCT(int, CAST_MISALIGNED(int, param_1, 0x32), 0x20) + 0x12);
-            *(unsigned short *)(CAST_ALIAS(int, param_1, 0x10) + 0x14) =
-                *(unsigned short *)(CAST_NONSTRUCT(int, CAST_MISALIGNED(int, param_1, 0x32), 0x20) + 0x14);
+            *(u16 *)(CAST_ALIAS(int, param_1, 0x10) + 0x10) =
+                *(u16 *)(CAST_NONSTRUCT(int, CAST_MISALIGNED(int, param_1, 0x32), 0x20) + 0x10);
+            *(u16 *)(CAST_ALIAS(int, param_1, 0x10) + 0x12) =
+                *(u16 *)(CAST_NONSTRUCT(int, CAST_MISALIGNED(int, param_1, 0x32), 0x20) + 0x12);
+            *(u16 *)(CAST_ALIAS(int, param_1, 0x10) + 0x14) =
+                *(u16 *)(CAST_NONSTRUCT(int, CAST_MISALIGNED(int, param_1, 0x32), 0x20) + 0x14);
         }
         if ((param_1[0x3b] < 5) && ((rand() & 3) == 0) &&
             ((iVar3 = func_80143C74(param_1, 0)) != 0)) {
             uVar2 = rand();
             CAST_WIDTH(int, iVar3, 0x10) = ((uVar2 & 0x7ff) - 0x400) * 0x100;
-            *(unsigned int *)(iVar3 + 0x14) = 0xfff00000;
+            *(u32 *)(iVar3 + 0x14) = 0xfff00000;
             uVar2 = rand();
             CAST_WIDTH(int, iVar3, 0x18) = ((uVar2 & 0x7ff) - 0x400) * 0x100;
             CAST_WIDTH(int, iVar3, 4) +=

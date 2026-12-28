@@ -332,7 +332,7 @@ void func_8017D7A0(void *param_1)
         goto label;
     }
     p_buf = (u8 *)&D_8019CD50;
-    ((void (*)(void *, unsigned short))guess_BuildCircle12Points)(p_buf, 0x28);
+    ((void (*)(void *, u16))guess_BuildCircle12Points)(p_buf, 0x28);
     *(CVECTOR *)p_buf = *(CVECTOR *)&D_8019BA08;
     *(CVECTOR *)(p_buf + 4) = *(CVECTOR *)&D_8019BA0C;
     ((void (*)(int, void *))guess_InitObjectKind6)(s1, p_buf);
@@ -1231,7 +1231,7 @@ s32 func_8017F230(s32 arg0) {
     s32 i;
     u8 *p;
     u16 px, pz;
-    unsigned int *bp;
+    u32 *bp;
 
     v = ((s32 (*)(s32))func_8012CBA4)(arg0);
     if ((v & 0xFF) == 2) {
@@ -1256,7 +1256,7 @@ s32 func_8017F230(s32 arg0) {
     for (i = 0; i < 0x60; i++, p += 0x10C) {
         if (*(u16 *)p != 0 && *(s32 *)(p + 0x58) != 0 && arg0 != (s32)p) {
             if (((s32 (*)(s32, s32))func_8012BC60)(arg0 + 4, (s32)(p + 4)) < 0x2400) {
-                bp = (unsigned int *)&buf;
+                bp = (u32 *)&buf;
                 func_8012B0B4(bp,
                               func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(p + 4)), 0x61);
                 d = *(s32 *)&buf;
@@ -1418,7 +1418,7 @@ void func_8017F9D0(s32 a0) {
     func_8012B200((void *)a0);
     ((Unkstruct_801202A0 *)a0)->unk1C = rand() % 128 + 0x80;
     ((Unkstruct_801202A0 *)a0)->unkFE.h = rand() % 32 + 10;
-    func_8012B0B4((unsigned int *)auStack_18, rand() % 0x1000,
+    func_8012B0B4((u32 *)auStack_18, rand() % 0x1000,
                   rand() % ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val);
     tmp = *(s32 *)auStack_18;
     ((Unkstruct_801202A0 *)a0)->extD.kSC02_035_80183258.unk102 = ((Unkstruct_801202A0 *)a0)->unk88.w.unk88 + tmp;
@@ -1473,7 +1473,7 @@ void func_8017FB64(s32 a0) {
 
         ((Unkstruct_801202A0 *)a0)->unk1C = rand() % 128 + 0x80;
         ((Unkstruct_801202A0 *)a0)->unkFE.h = rand() % 32 + 10;
-        func_8012B0B4((unsigned int *)sp28, rand() % 0x1000,
+        func_8012B0B4((u32 *)sp28, rand() % 0x1000,
                       rand() % ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val);
         t = *(s32 *)sp28;
         ((Unkstruct_801202A0 *)a0)->extD.kSC02_035_80183258.unk102 = ((Unkstruct_801202A0 *)a0)->unk88.w.unk88 + t;
@@ -1505,7 +1505,7 @@ void func_8017FDB8(s32 a0) {
     s32 u;
 
     r = rand();
-    func_8012B0B4((unsigned int *)sp18, (s16)(r % 4095), (s16)(r % 128) + 0xC0);
+    func_8012B0B4((u32 *)sp18, (s16)(r % 4095), (s16)(r % 128) + 0xC0);
 
     t = sp18[0];
     sp10[1] = -0x30;

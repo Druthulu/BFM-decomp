@@ -1,11 +1,11 @@
 /* func_8014CD80 — shared body (overlay slot 0x80128158, h_exact 4da9c2da). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-int func_8014CD80(Unkstruct_80126B58 *param_1, unsigned short *param_2, unsigned short *param_3)
+int func_8014CD80(Unkstruct_80126B58 *param_1, u16 *param_2, u16 *param_3)
 {
     Unkstruct_801202A0 *psVar4;
     int iVar3;
-    unsigned short uVar1, uVar12, uVar13;
-    unsigned short uVar2;
+    u16 uVar1, uVar12, uVar13;
+    u16 uVar2;
     psVar4 = ((short *)param_1->unk174);
     if (psVar4->unk0 == 0) goto LAB_ce00;
     if (((psVar4->unk5C.h.unk5C & 0x400) == 0) ||

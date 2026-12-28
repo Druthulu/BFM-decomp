@@ -2,9 +2,9 @@
 void func_80140E6C(void) {
 
     void *puVar1;
-    unsigned int uVar2;
-    unsigned int uVar3;
-    unsigned int uVar4;
+    u32 uVar2;
+    u32 uVar3;
+    u32 uVar4;
 
     puVar1 = (*(void * *)&engData_8017FB9C);
     uVar2 = guess_IntToBcd_2(D_80078E7F, 0x18);

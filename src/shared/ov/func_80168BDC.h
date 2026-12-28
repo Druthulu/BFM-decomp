@@ -27,7 +27,7 @@ void func_80168BDC(Unkstruct_8011D030 *param_1, s32 param_2, s32 param_3, s32 pa
     i = 0;
     if ((short)param_4 > 0) {
         do {
-            r = guess_SpawnSmallObject((unsigned short)param_2, param_1,
+            r = guess_SpawnSmallObject((u16)param_2, param_1,
                               (short)param_1->unk4.i.hi.s,
                               (short)param_1->unk8.i.hi.s,
                               (short)param_1->unkC.i.hi.s,

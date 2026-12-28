@@ -2882,7 +2882,7 @@ void func_801832B4(void) {
 
 void func_801832DC(int param_1)
 {
-    D_8019466C[*(unsigned short *)(param_1 + 2)]();
+    D_8019466C[*(u16 *)(param_1 + 2)]();
     ((void (*)(int))func_80183E20)(param_1);
     return;
 }
@@ -5626,7 +5626,7 @@ special:
 
 void func_80187574(void *param_1)
 {
-    D_801947E4[*(unsigned short *)((char *)param_1 + 2)]();
+    D_801947E4[*(u16 *)((char *)param_1 + 2)]();
     func_80187618((s32 *)&D_801EFD50, 0x160, 0x18F);
     func_801876A0((s32)param_1);
 }
@@ -8847,7 +8847,7 @@ void func_8018C64C(s32 param_1)
 }
 
     void func_8018C72C(void *a0) {
-        if (*(unsigned char *)((char *)a0 + 0x74)) {
+        if (*(u8 *)((char *)a0 + 0x74)) {
             ((s32 (*)())func_8018985C)(a0, &D_80194950);
         }
     }
@@ -9358,18 +9358,18 @@ void func_8018D318(int param_1)
     p = ((Unkstruct_8011DB30 *)param_1)->unk20.val;
     ((void (*)(int, int))func_800159E4)(param_1 + 4, param_1 + 0x10);
     ((void (*)(int, int, int, int))func_8001CC3C)(p, (int)D_80194D14, 0x270, 0x100);
-    *(unsigned char *)(p + 0x27) = 0x9c;
-    *(unsigned char *)(p + 0x26) = 0x40;
-    *(unsigned char *)(p + 0x25) = 0x40;
-    *(unsigned char *)(p + 0x24) = 0x40;
-    *(unsigned int *)(p + 4) = *(unsigned int *)(p + 4) | 0xd0000000;
+    *(u8 *)(p + 0x27) = 0x9c;
+    *(u8 *)(p + 0x26) = 0x40;
+    *(u8 *)(p + 0x25) = 0x40;
+    *(u8 *)(p + 0x24) = 0x40;
+    *(u32 *)(p + 4) = *(u32 *)(p + 4) | 0xd0000000;
     ((Unkstruct_8011DB30 *)param_1)->unk2C.val.s = 0;
-    *(unsigned short *)(param_1 + 0x30) = (rand() & 3) + 1;
+    *(u16 *)(param_1 + 0x30) = (rand() & 3) + 1;
     r1 = rand();
     r2 = rand();
-    *(unsigned short *)(p + 0x12) = (r1 & 3) * 0x400 + (r2 & 0xf) * 0x44;
+    *(u16 *)(p + 0x12) = (r1 & 3) * 0x400 + (r2 & 0xf) * 0x44;
     ((void (*)(int, int))guess_SetWaitTimer_2)(param_1, rand() & 0xf);
-    *(unsigned short *)(param_1 + 2) = *(unsigned short *)(param_1 + 2) + 1;
+    *(u16 *)(param_1 + 2) = *(u16 *)(param_1 + 2) + 1;
 }
 
 #define SHARED_FN func_8018D3FC
@@ -9655,7 +9655,7 @@ void func_8018DBF0(s32 a0) {
         ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk18.u = 0;
         v0 |= 0x50000000;
         CAST_WIDTH(s32, s0, 4) = v0;
-        guess_BuildCircle12Points((void *)a0r, (unsigned short)a1r);
+        guess_BuildCircle12Points((void *)a0r, (u16)a1r);
 
         D_801F12CC = 0;
 
@@ -10853,8 +10853,8 @@ void func_8018F02C(void *a0)
 // @class: loose-typing
 // @unstuck(P36): none — MATCH (99 ins). short* for param_2/param_3: gcc emits lh where sign is live (<<1 for signed div), lhu where truncated to short (arith result / direct copy)
 
-void func_8018F4CC(unsigned short *param_1, short *param_2, short *param_3,
-                   unsigned int param_4, int param_5)
+void func_8018F4CC(u16 *param_1, short *param_2, short *param_3,
+                   u32 param_4, int param_5)
 {
     int r;
     int d;

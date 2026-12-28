@@ -12,11 +12,11 @@ void func_80151DB0(Unkstruct_80126B58 *param_1)
     if (sVar1 >= 0x401) {
         ((void (*)(void *, void *))guess_SetAnimScript)(param_1, &D_800D5880);
         iVar3 = param_1->unk20.val;
-        *(unsigned short *)(iVar3 + 0x10) = (0xc00);
+        *(u16 *)(iVar3 + 0x10) = (0xc00);
     } else {
         ((void (*)(void *, void *))guess_SetAnimScript)(param_1, &D_800D58AC);
         iVar3 = param_1->unk20.val;
-        *(unsigned short *)(iVar3 + 0x10) = (0x400);
+        *(u16 *)(iVar3 + 0x10) = (0x400);
     }
     param_1->unk64.u = 0xcc;
     ((void (*)(void *))func_80149020)(param_1);

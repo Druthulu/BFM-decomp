@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80157B74(int param_1)
 {
-    if (*(unsigned short *)(param_1 + 0xB8) == 0x8000) {
+    if (*(u16 *)(param_1 + 0xB8) == 0x8000) {
         ((void (*)(void))func_801599A4)();
         ((void (*)(int))func_80159B3C)(param_1);
     } else {

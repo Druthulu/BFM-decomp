@@ -1450,7 +1450,7 @@ s32 func_801A23FC(Unkstruct_801202A0 *arg0) {
 void func_801A24E8(Unkstruct_801202A0 *a0) {
     Unkstruct_801202A0 *p;
     s16 *self4;
-    unsigned int *sc;
+    u32 *sc;
     s32 i;
     s32 ang;
     s16 v10[4];  /* sp+0x10 */
@@ -1460,7 +1460,7 @@ void func_801A24E8(Unkstruct_801202A0 *a0) {
     p = guess_g_ObjectTable;
     i = 0;
     self4 = (s16 *)((u8 *)a0 + 4);
-    sc = (unsigned int *)sp20;
+    sc = (u32 *)sp20;
     do {
         switch (p->unk0) {
         case 0x4B:

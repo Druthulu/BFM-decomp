@@ -2,8 +2,8 @@
 void func_8013C0F8(ModelBlob_8013C0F8 *param_1) {
     int iVar1;
     int iVar2;
-    unsigned int local_18;
-    unsigned int local_14;
+    u32 local_18;
+    u32 local_14;
     Blk12 *local_10;
     Part *local_c;
 

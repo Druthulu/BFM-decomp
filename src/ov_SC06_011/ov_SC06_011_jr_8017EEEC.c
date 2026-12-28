@@ -221,12 +221,12 @@ void func_8017F5F0(s32 arg0)
     s16 v;
     s32 i;
     s32 best;
-    unsigned short *p;
+    u16 *p;
     s32 buf[2];
 
     best = 0x7FFFFFFF;
     i = 0;
-    p = (unsigned short *)guess_g_ObjectTable;
+    p = (u16 *)guess_g_ObjectTable;
     D_801ABBD8 = 0;
 loop:
     if (*p == 0x26E) {
@@ -297,7 +297,7 @@ void func_8017F8AC(int param_1)
 
     ((Unkstruct_801202A0 *)param_1)->unk2 = 5;
     ((Unkstruct_801202A0 *)param_1)->unk34 = 0;
-    *(unsigned short *)(param_1 + 0x5C) = 0xAA10;
+    *(u16 *)(param_1 + 0x5C) = 0xAA10;
     ((void (*)(s32, void *))guess_StartActorSequence)(param_1, &D_801A8F00);
     ((void (*)(s32))guess_ClearVelocityAndSetGravity)(param_1);
 }
@@ -368,14 +368,14 @@ void func_8017FAB4(s32 a0)
     s32 s0 = a0;
     u16 st;
     s32 v;
-    unsigned short *p;
+    u16 *p;
     s16 t;
 
     st = ((Unkstruct_801202A0 *)s0)->unk34;
     switch (st) {
     case 0:
         v = guess_TurnStepToTarget(s0, 4);
-        p = (unsigned short *)(((Unkstruct_801202A0 *)s0)->unk20.p + 0x12);
+        p = (u16 *)(((Unkstruct_801202A0 *)s0)->unk20.p + 0x12);
         *p = *p + v;
 
         if (((Unkstruct_801202A0 *)s0)->unk1C == 0xF) {
@@ -401,7 +401,7 @@ void func_8017FAB4(s32 a0)
     case 1:
         if (((Unkstruct_801202A0 *)s0)->unk1C >= 0x16) {
             v = guess_TurnStepToTarget(s0, 6);
-            p = (unsigned short *)(((Unkstruct_801202A0 *)s0)->unk20.p + 0x12);
+            p = (u16 *)(((Unkstruct_801202A0 *)s0)->unk20.p + 0x12);
             *p = *p + v;
         }
 

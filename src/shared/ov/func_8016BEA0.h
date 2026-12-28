@@ -4,7 +4,7 @@ s32 func_8016BEA0(Unkstruct_8011D030 *param_1)
 {
 
     Unkstruct_800B5BD8 *iVar2;
-    unsigned short uVar1;
+    u16 uVar1;
 
     iVar2 = param_1->unk20.s;
     guess_UpdateAttachedPos(param_1);

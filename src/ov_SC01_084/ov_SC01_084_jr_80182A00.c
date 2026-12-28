@@ -815,7 +815,7 @@ void func_80183BD0(s32 param_1) {
     s32 cosVal;
     s32 ptr;
     s32 v0;
-    unsigned short *p;
+    u16 *p;
 
     tmp[0] = ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u;   /* +0x06 vel.x  */
     tmp[1] = ((Unkstruct_801202A0 *)param_1)->unk8.i.hi.u;   /* +0x0A vel.y  */
@@ -861,8 +861,8 @@ void func_80183BD0(s32 param_1) {
 
     v0 = guess_TurnStepToTarget(param_1, 8);
     ptr = ((Unkstruct_801202A0 *)param_1)->unk20.p;
-    p = (unsigned short *)(ptr + 0x12);
-    *p = (unsigned short)(*p + v0);
+    p = (u16 *)(ptr + 0x12);
+    *p = (u16)(*p + v0);
 
     if (guess_TickWaitTimer(param_1) != 0) {
         guess_StartActorSequence(param_1, &D_8018A568);
@@ -1262,7 +1262,7 @@ void func_80184460(void *a0) {
     s0 = a0;
 
     v0p = CAST_SIGN(void *, (u8 *)s0, 0x20);
-    func_8012B0B4((unsigned int *)buf, CAST_SIGN(s16, (u8 *)v0p, 0x12), 0x18);
+    func_8012B0B4((u32 *)buf, CAST_SIGN(s16, (u8 *)v0p, 0x12), 0x18);
 
     /* offset 0x64 is re-dereferenced (not cached) — matches this TU's
      * per-access raw-cast idiom and the target's two separate loads. */
@@ -1329,8 +1329,8 @@ s32 func_801845EC(s32 a0, s32 a1)
     if (a1 == 0 && s1 != 0) {
         s32 t = ((Unkstruct_801202A0 *)a0)->unk20.p;
         if (t != 0) {
-            *(unsigned short *)(((Unkstruct_801202A0 *)s1)->unk20.p + 0x12) =
-                *(unsigned short *)(t + 0x12);
+            *(u16 *)(((Unkstruct_801202A0 *)s1)->unk20.p + 0x12) =
+                *(u16 *)(t + 0x12);
         }
         guess_UpdateActorModelMatrix(s1);
     }
@@ -1355,10 +1355,10 @@ void func_801846B4(int param_1)
     s32 t;
     s32 cond;
     s32 v;
-    unsigned short *p;
+    u16 *p;
 
     {
-        unsigned int buf;
+        u32 buf;
         func_8012B0B4(&buf, *(s16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12), 0x18);
         t = (s32)buf;
     }
@@ -1367,8 +1367,8 @@ void func_801846B4(int param_1)
     ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u = ((Unkstruct_801202A0 *)*(s32 *)(param_1 + 0x64))->unkC.i.hi.u + (t >> 16);
     v = guess_TurnStepToTarget(param_1, 4);
 
-    p = (unsigned short *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12);
-    *p = (unsigned short)(*p + v);
+    p = (u16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12);
+    *p = (u16)(*p + v);
 
     cond = ((Unkstruct_801202A0 *)param_1)->unk1C;
     if (cond == 0x11) {
@@ -1550,11 +1550,11 @@ void func_80184B80(s32 a0) {
 void func_80184C90(int param_1)
 {
     int v;
-    unsigned short *p;
+    u16 *p;
 
     v = guess_TurnStepToTarget(param_1, 4);
-    p = (unsigned short *)(((Unkstruct_801202A0 *)param_1)->unk20.val + 0x12);
-    *p = (unsigned short)(*p + v);
+    p = (u16 *)(((Unkstruct_801202A0 *)param_1)->unk20.val + 0x12);
+    *p = (u16)(*p + v);
     if (guess_TickWaitTimer(param_1) != 0) {
         func_801819D0(param_1);
     }
@@ -1636,11 +1636,11 @@ void func_80184E28(s32 param_1)
 void func_80184EEC(s32 param_1)
 {
     s32 v;
-    unsigned short *p;
+    u16 *p;
 
     v = guess_TurnStepToTarget(param_1, 4);
-    p = (unsigned short *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12);
-    *p = (unsigned short)(*p + v);
+    p = (u16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12);
+    *p = (u16)(*p + v);
     if (((Unkstruct_801202A0 *)param_1)->unk1C == 0xF) {
         guess_RequestSound(0x6A9, 0);
         func_80142414((void *)param_1, -0x78);
@@ -1752,7 +1752,7 @@ void func_801851EC(s32 param_1) {
 
 void func_8018528C(void *a0) {
     void *s0;
-    register unsigned short state __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:sched1-hoist-sink
+    register u16 state __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:sched1-hoist-sink
 
     s0 = a0;
     state = ((Unkstruct_801202A0 *)s0)->unk34;
@@ -2344,12 +2344,12 @@ s32 func_801860DC(s32 param_1) {
     int self = ((int)param_1);
     int iVar6;
     int iVar1;
-    unsigned char buf[0x34];
-    signed char *p;
+    u8 buf[0x34];
+    s8 *p;
     short i;
     int dest;
     int td;
-    unsigned short t;
+    u16 t;
 
     do { iVar1 = ((Unkstruct_801202A0 *)self)->unk1C; } while (0);
     iVar6 = ((Unkstruct_801202A0 *)self)->unk20.p;
@@ -2358,7 +2358,7 @@ s32 func_801860DC(s32 param_1) {
         p = D_8018AC70;
         i = 0;
         dest = ((Unkstruct_801202A0 *)self)->unkCC.val;
-        t = *(unsigned short *)(self + 0x70);
+        t = *(u16 *)(self + 0x70);
         *(short *)(buf + 0x0c) = 0;
         *(short *)(buf + 0x0a) = 0;
         *(short *)(buf + 0x08) = 0;
@@ -2394,7 +2394,7 @@ s32 func_801860DC(s32 param_1) {
             dest = td;
             p = D_8018AC70;
             i = 0;
-            t = *(unsigned short *)(self + 0x70);
+            t = *(u16 *)(self + 0x70);
             *(short *)(buf + 0x0c) = 0;
             *(short *)(buf + 0x0a) = 0;
             *(short *)(buf + 0x08) = 0;
@@ -2426,7 +2426,7 @@ s32 func_801860DC(s32 param_1) {
             } while (i < 4);
         }
         do { ((Unkstruct_801202A0 *)self)->unk70 = ((Unkstruct_801202A0 *)self)->unk70 >> 1; } while (0);
-        *(unsigned short *)(iVar6 + 0x2c) |= 1;
+        *(u16 *)(iVar6 + 0x2c) |= 1;
     } else {
         guess_FreeActor((void *)self);
     }
@@ -2548,7 +2548,7 @@ void func_80186688(int param_1)
     Vec3s out;
     short c;
 
-    if (*(unsigned short *)(param_1 + 0x34) == 0) {
+    if (*(u16 *)(param_1 + 0x34) == 0) {
         ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk10.w.unk12.u =
             *(short *)(((Unkstruct_801202A0 *)*(int *)(param_1 + 0x64))->unk20.p + 0x12);
         ((void (*)(void))guess_UpdateActorModelMatrix)();

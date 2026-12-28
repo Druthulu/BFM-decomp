@@ -385,7 +385,7 @@ void func_8017D3EC(int param_1)
         func_800CF8B4() != 0) {
         func_800D1724((s32)&D_801817D8);
     }
-    D_8018199C[*(unsigned short *)(param_1 + 2)](param_1);
+    D_8018199C[*(u16 *)(param_1 + 2)](param_1);
 }
 
 #define SHARED_FN func_8017D4AC
@@ -480,7 +480,7 @@ void func_8017D6CC(s32 a0) {
 
 void func_8017D718(s32 a0) {
 
-    extern unsigned char D_8018190C;
+    extern u8 D_8018190C;
     s32 result;
 
     result = guess_TickWaitTimer(a0);

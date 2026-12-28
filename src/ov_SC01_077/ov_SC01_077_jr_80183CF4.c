@@ -53,7 +53,7 @@ void func_8012A418(void);                           /* extern (Phase-18 reconcil
 M2C_UNK func_8017D900();                            /* extern */
 void func_8017D98C();                            /* extern */
 void func_8017F240();                            /* extern */
-extern void func_8012B0B4(unsigned int *param_1, int param_2, int param_3);
+extern void func_8012B0B4(u32 *param_1, int param_2, int param_3);
 extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
 // @class: struct
@@ -68,7 +68,7 @@ void func_80183CF4(int param_1) {
     ((Unkstruct_801202A0 *)param_1)->unk1C = iVar1;
     if (iVar1 >= 0x3d) {
         ((void (*)(void))func_80130D48)();
-        switch ((int)((unsigned int)*(unsigned short *)(param_1 + 0x70) << 0x10) >> 0x18) {
+        switch ((int)((u32)*(u16 *)(param_1 + 0x70) << 0x10) >> 0x18) {
         case 0:
         case 1:
         case 2:
@@ -85,8 +85,8 @@ void func_80183CF4(int param_1) {
             ((void (*)(int))guess_FreeActor)(param_1);
         }
     } else if (0x1e < iVar1) {
-        *(unsigned int *)(((Unkstruct_801202A0 *)param_1)->unk20.val + 4) =
-            *(unsigned int *)(((Unkstruct_801202A0 *)param_1)->unk20.val + 4) ^ 0x80000000;
+        *(u32 *)(((Unkstruct_801202A0 *)param_1)->unk20.val + 4) =
+            *(u32 *)(((Unkstruct_801202A0 *)param_1)->unk20.val + 4) ^ 0x80000000;
     }
     return;
 }
@@ -103,7 +103,7 @@ void func_80183CF4(int param_1) {
 void func_80183DE0(int param)
 {
     int i;
-    unsigned char *puVar8;
+    u8 *puVar8;
     int iVar7;
     int src;
     short sVar1;
@@ -111,12 +111,12 @@ void func_80183DE0(int param)
     iVar7 = ((Unkstruct_801202A0 *)param)->unkCC.val;
     if (iVar7 != 0) {
         ((Unkstruct_8001C9D0 *)iVar7)->head.unk18.w.unk18.s = 0x1800;
-        *(unsigned short *)(iVar7 + 0x2c) |= 0x10;
+        *(u16 *)(iVar7 + 0x2c) |= 0x10;
         src = ((Unkstruct_801202A0 *)param)->unk20.val;
         *(Blk8 *)(iVar7 + 8) = *(Blk8 *)(src + 8);
-        *(unsigned short *)(iVar7 + 0xa) -= 0x10;
-        *(unsigned short *)(iVar7 + 0x10) =
-            *(unsigned short *)(iVar7 + 0x10) + ((Unkstruct_801202A0 *)param)->unk18.i.hi.s * -0x10;
+        *(u16 *)(iVar7 + 0xa) -= 0x10;
+        *(u16 *)(iVar7 + 0x10) =
+            *(u16 *)(iVar7 + 0x10) + ((Unkstruct_801202A0 *)param)->unk18.i.hi.s * -0x10;
     }
 
     sVar1 = ((Unkstruct_801202A0 *)param)->unkFE.h;
@@ -124,7 +124,7 @@ void func_80183DE0(int param)
         if (sVar1 < 2 && sVar1 == 0 && (*(short *)&guess_g_PlayerPosZ) >= 0x6e0) {
             ((Unkstruct_801202A0 *)param)->unkFE.h = 1;
             i = 0;
-            puVar8 = (unsigned char *)&D_8018AE0C;
+            puVar8 = (u8 *)&D_8018AE0C;
             do {
                 func_8012C51C(puVar8, 0);
                 i = i + 1;
@@ -135,7 +135,7 @@ void func_80183DE0(int param)
         if ((*(short *)&guess_g_PlayerPosZ) >= 0x900) {
             ((Unkstruct_801202A0 *)param)->unkFE.h = 2;
             i = 2;
-            puVar8 = (unsigned char *)&D_8018AE34;
+            puVar8 = (u8 *)&D_8018AE34;
             do {
                 func_8012C51C(puVar8, 0);
                 i = i + 1;
@@ -181,7 +181,7 @@ void func_80183FB8(int param_1) {
         *(int *)(param_1 + 0xdc) = D_8018AE80;
     }
 
-    if (*(unsigned short *)(param_1 + 0x34) == 0) {
+    if (*(u16 *)(param_1 + 0x34) == 0) {
         *(int *)(param_1 + 0x18) = *(int *)(param_1 + 0xdc);
     } else {
         *(int *)(param_1 + 0x18) = -*(int *)(param_1 + 0xdc);
@@ -193,22 +193,22 @@ void func_80183FB8(int param_1) {
 
     a3 = *(int *)(param_1 + 0xcc);
     if (a3 != 0) {
-        *(unsigned short *)(a3 + 0x18) = 0x1800;
-        *(unsigned short *)(a3 + 0x2c) |= 0x10;
+        *(u16 *)(a3 + 0x18) = 0x1800;
+        *(u16 *)(a3 + 0x2c) |= 0x10;
         src = *(int *)(param_1 + 0x20);
         *(Blk8 *)(a3 + 8) = *(Blk8 *)(src + 8);
-        *(unsigned short *)(a3 + 0xa) -= 0x10;
-        *(unsigned short *)(a3 + 0x10) = *(unsigned short *)(a3 + 0x10) + *(short *)(param_1 + 0x1a) * -0x10;
+        *(u16 *)(a3 + 0xa) -= 0x10;
+        *(u16 *)(a3 + 0x10) = *(u16 *)(a3 + 0x10) + *(short *)(param_1 + 0x1a) * -0x10;
     }
 
-    sVar3 = *(unsigned short *)(param_1 + 0x84) + 1;
-    *(unsigned short *)(param_1 + 0x84) = sVar3;
+    sVar3 = *(u16 *)(param_1 + 0x84) + 1;
+    *(u16 *)(param_1 + 0x84) = sVar3;
     if (sVar3 >= 0x10) {
         guess_RequestSound(0x48a, 0);
-        *(unsigned short *)(param_1 + 0x84) = 0;
+        *(u16 *)(param_1 + 0x84) = 0;
     }
 
-    if (*(unsigned short *)(param_1 + 0x34) == 0) {
+    if (*(u16 *)(param_1 + 0x34) == 0) {
         if (0xf00 < *(short *)(param_1 + 0xe)) {
             func_80184254(param_1);
         }
@@ -226,7 +226,7 @@ void func_80183FB8(int param_1) {
 // @unstuck(P36): none — MATCH
 
 void func_8018414C(short *param_1) {
-    unsigned short uVar1;
+    u16 uVar1;
     short *psVar2;
     int iVar3;
     int k1f;
@@ -236,11 +236,11 @@ void func_8018414C(short *param_1) {
         k1f = 0x1f;
         flag = 1;
         do {
-            if (*(unsigned short *)psVar2 == 0x2f) {
+            if (*(u16 *)psVar2 == 0x2f) {
                 uVar1 = psVar2[0x2e];
                 if ((uVar1 & 0x8000) != 0) {
                     if ((uVar1 & 0x4000) == 0) {
-                        if (*(unsigned short *)&psVar2[0x2f] != k1f) {
+                        if (*(u16 *)&psVar2[0x2f] != k1f) {
                             if ((psVar2[0x57] & 1) == 0) {
                                 iVar3 = (int)param_1[7] - (int)psVar2[7];
                                 if (iVar3 < 0) iVar3 = -iVar3;
@@ -279,7 +279,7 @@ void func_80184254(s32 a0) {
 
 void func_80184278(int param_1)
 {
-    D_8018AE88[*(unsigned short *)(param_1 + 2)]();
+    D_8018AE88[*(u16 *)(param_1 + 2)]();
     ((void (*)(int))func_8012B4B8)(param_1);
     return;
 }
@@ -449,7 +449,7 @@ void func_8018469C(s32 param_1) {
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (97 ins, relocation-masked); $s0=&spr (call-crossing) + $s1=param_1 fell out naturally (no pins needed); frame 0x40 from svec(8)+spr(20)
 
-extern unsigned short D_80126B96;
+extern u16 D_80126B96;
 
 void func_8018470C(s32 param_1)
 {
@@ -461,7 +461,7 @@ void func_8018470C(s32 param_1)
     if (((Unkstruct_801202A0 *)param_1)->unk1C == 9) {
         base = (s32)&D_8018AF78;
         if (func_8012D5E4(param_1, base, base + 8, 9) != 0
-            && (*(unsigned short *)(param_1 + 0x70) & 1) != 0) {
+            && (*(u16 *)(param_1 + 0x70) & 1) != 0) {
             D_80126B96 = D_80126B96 | 0x800;
         }
         if ((((Unkstruct_801202A0 *)param_1)->unk70 & 0x8000) != 0) {
@@ -600,11 +600,11 @@ void func_80184B24(s32 param_1)
 void func_80184BB4(int param_1)
 {
     int v;
-    unsigned short *p;
+    u16 *p;
 
     v = guess_TurnStepToTarget(param_1, 4);
-    p = (unsigned short *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12);
-    *p = (unsigned short)(*p + v);
+    p = (u16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12);
+    *p = (u16)(*p + v);
     if (guess_TickWaitTimer(param_1) != 0) {
         func_801846F8(param_1);
     }
@@ -616,19 +616,19 @@ void func_80184BB4(int param_1)
 void func_80184C0C(int param_1) {
     int iVar1;
 
-    iVar1 = ((int (*)(int, void *))guess_InitActorModel)(param_1, &D_8018AEB8[*(unsigned short *)(param_1 + 0x70) & 1]);
+    iVar1 = ((int (*)(int, void *))guess_InitActorModel)(param_1, &D_8018AEB8[*(u16 *)(param_1 + 0x70) & 1]);
     if (iVar1 != 0) {
-        *(unsigned char *)(param_1 + 0xc0) = 1;
+        *(u8 *)(param_1 + 0xc0) = 1;
         ((Unkstruct_801202A0 *)param_1)->unkB4 = -1;
         CAST_SIGN(void *, param_1, 0xbc) = D_8018AF20;
         ((Unkstruct_801202A0 *)param_1)->unkC4 = 1;
-        iVar1 = (s32)guess_SpawnActor(0x79, *(unsigned short *)(param_1 + 0x70) & 1, param_1);
+        iVar1 = (s32)guess_SpawnActor(0x79, *(u16 *)(param_1 + 0x70) & 1, param_1);
         ((Unkstruct_801202A0 *)param_1)->unk6C = iVar1;
         if (iVar1 == 0) {
             ((void (*)(int))guess_FreeActorDuringSpawn)(param_1);
         } else {
-            *(unsigned short *)(param_1 + 2) = 1;
-            guess_StartActorSequence(param_1, ((unsigned char *)&D_8019731C));
+            *(u16 *)(param_1 + 2) = 1;
+            guess_StartActorSequence(param_1, ((u8 *)&D_8019731C));
         }
     }
     return;
@@ -799,12 +799,12 @@ s32 func_8018514C(s32 param_1) {
     int self = ((int)param_1);
     int iVar6;
     int iVar1;
-    unsigned char buf[0x34];
-    signed char *p;
+    u8 buf[0x34];
+    s8 *p;
     short i;
     int dest;
     int td;
-    unsigned short t;
+    u16 t;
 
     do { iVar1 = ((Unkstruct_801202A0 *)self)->unk1C; } while (0);  // !FAKE: do-while — a LOOP-note scheduling barrier (sched.c:2058-2074; P36 R7)
     iVar6 = ((Unkstruct_801202A0 *)self)->unk20.p;
@@ -813,7 +813,7 @@ s32 func_8018514C(s32 param_1) {
         p = D_80199178;
         i = 0;
         dest = ((Unkstruct_801202A0 *)self)->unkCC.val;
-        t = *(unsigned short *)(self + 0x70);
+        t = *(u16 *)(self + 0x70);
         *(short *)(buf + 0x0c) = 0;
         *(short *)(buf + 0x0a) = 0;
         *(short *)(buf + 0x08) = 0;
@@ -849,7 +849,7 @@ s32 func_8018514C(s32 param_1) {
             dest = td;
             p = D_80199178;
             i = 0;
-            t = *(unsigned short *)(self + 0x70);
+            t = *(u16 *)(self + 0x70);
             *(short *)(buf + 0x0c) = 0;
             *(short *)(buf + 0x0a) = 0;
             *(short *)(buf + 0x08) = 0;
@@ -881,7 +881,7 @@ s32 func_8018514C(s32 param_1) {
             } while (i < 4);
         }
         ((Unkstruct_801202A0 *)self)->unk70 = ((Unkstruct_801202A0 *)self)->unk70 >> 1;
-        *(unsigned short *)(iVar6 + 0x2c) |= 1;
+        *(u16 *)(iVar6 + 0x2c) |= 1;
     } else {
         guess_FreeActor((void *)self);
     }
@@ -1005,7 +1005,7 @@ void func_801856F8(int param_1)
     Vec3s out;
     short c;
 
-    if (*(unsigned short *)(param_1 + 0x34) == 0) {
+    if (*(u16 *)(param_1 + 0x34) == 0) {
         ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk10.w.unk12.u =
             *(short *)(((Unkstruct_801202A0 *)*(int *)(param_1 + 0x64))->unk20.p + 0x12);
         ((void (*)(void))guess_UpdateActorModelMatrix)();
@@ -1068,7 +1068,7 @@ void func_80185814(int param_1)
 void func_801858AC(s32 param_1, s32 param_2)
 {
     int s3;
-    unsigned short s0;
+    u16 s0;
     int s1;
     s16 v0;
     int iVar3;
@@ -1106,7 +1106,7 @@ void func_801859AC(int param_1) {
 
     ((Unkstruct_801202A0 *)param_1)->unkFC.h = 0;
     ((Unkstruct_801202A0 *)param_1)->unk1C = 1;
-    uVar1 = *(unsigned short *)(param_1 + 0x70) & 7;
+    uVar1 = *(u16 *)(param_1 + 0x70) & 7;
     ((Unkstruct_801202A0 *)param_1)->unkFE.h = (uVar1 < 2) ? 0x1e : 0xf;
     if (uVar1 != 0) {
         func_801858AC(param_1, -0x80);
@@ -1140,18 +1140,18 @@ void func_80185A94(s32 arg0) {
 
 void func_80185AD4(int param_1)
 {
-    unsigned short uVar1;
+    u16 uVar1;
     int iVar2;
 
     iVar2 = ((Unkstruct_8011DB30 *)param_1)->unk20.val;
     func_8001CB00(iVar2, &D_801B1590, 0x280, 0x100);
-    *(unsigned int *)(iVar2 + 4) = *(unsigned int *)(iVar2 + 4) | 0x70000000;
-    uVar1 = *(unsigned short *)(param_1 + 0x2c);
-    *(unsigned char *)(iVar2 + 0x27) = 0x9e;
-    *(unsigned short *)(iVar2 + 0x2c) = 4;
-    *(unsigned short *)(iVar2 + 0x1c) = uVar1;
-    *(unsigned short *)(iVar2 + 0x1a) = uVar1;
-    *(unsigned short *)(iVar2 + 0x18) = uVar1;
+    *(u32 *)(iVar2 + 4) = *(u32 *)(iVar2 + 4) | 0x70000000;
+    uVar1 = *(u16 *)(param_1 + 0x2c);
+    *(u8 *)(iVar2 + 0x27) = 0x9e;
+    *(u16 *)(iVar2 + 0x2c) = 4;
+    *(u16 *)(iVar2 + 0x1c) = uVar1;
+    *(u16 *)(iVar2 + 0x1a) = uVar1;
+    *(u16 *)(iVar2 + 0x18) = uVar1;
     ((Unkstruct_8011DB30 *)param_1)->unk2.s = ((Unkstruct_8011DB30 *)param_1)->unk2.s + 1;
     return;
 }
@@ -1166,7 +1166,7 @@ void func_80185AD4(int param_1)
  * it cannot conflict with the TU's own `extern void func_8012B0B4(SVEC *, s32, s32);`
  * (SVEC lives in ../shared/engine_core.h, unreachable from a standalone compile).
  * The vertex struct is BLOCK-scope on purpose. */
-extern void func_8012B0B4(unsigned int *param_1, int param_2, int param_3);
+extern void func_8012B0B4(u32 *param_1, int param_2, int param_3);
 extern OtPair_800A651C D_800A651C[];
 
 void func_80185BA4(void* p)
@@ -1189,7 +1189,7 @@ void func_80185BA4(void* p)
     ang = *(s32 *)(p + 0x1C) << 4;
     i = 0;
     do {
-        func_8012B0B4((unsigned int *)buf, ang, 0x20);
+        func_8012B0B4((u32 *)buf, ang, 0x20);
         k = rs * 3 + 0x1000;
         d = buf[0];
         v[0].vx = base[0] + d;
@@ -1198,7 +1198,7 @@ void func_80185BA4(void* p)
         v[2].vx = base[0] + (((s16)d * k) >> 12);
         v[2].vy = base[1] - A;
         v[2].vz = base[2] + (((d >> 16) * k) >> 12);
-        func_8012B0B4((unsigned int *)buf, ang + 0x2AA, 0x20);
+        func_8012B0B4((u32 *)buf, ang + 0x2AA, 0x20);
         d = buf[0];
         v[1].vx = base[0] + d;
         v[1].vy = base[1];
@@ -1380,13 +1380,13 @@ void func_80186330(void *arg0) {
 
 
 void func_801863B4(int param_1) {
-    unsigned short uVar1;
+    u16 uVar1;
 
     guess_StartActorSequence(param_1, engData_8017EF34);
     ((Unkstruct_801202A0 *)param_1)->unk2 = 4;
     ((Unkstruct_801202A0 *)param_1)->unk34 = 0;
     ((Unkstruct_801202A0 *)param_1)->unk1C = 0x1e;
-    uVar1 = *(unsigned short *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12);
+    uVar1 = *(u16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12);
     CAST_WIDTH(short, param_1, 0xe8) = 0;
     ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC01_077_80186574.unkE0 = 0x400000;
     ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC01_077_80186574.unkE4 = 0;
@@ -1447,11 +1447,11 @@ void func_80186434(s32 arg0) {
 
 void func_80186574(int param_1)
 {
-    if (((unsigned int)(*(unsigned short *)(param_1 + 2) - 1) < 2) &&
-        ((*(unsigned short *)(param_1 + 0x5c) & 1) != 0)) {
+    if (((u32)(*(u16 *)(param_1 + 2) - 1) < 2) &&
+        ((*(u16 *)(param_1 + 0x5c) & 1) != 0)) {
         ((void (*)())func_80185E68)();
     } else {
-        D_801D5624[*(unsigned short *)(param_1 + 2)]();
+        D_801D5624[*(u16 *)(param_1 + 2)]();
     }
 }
 
@@ -1591,11 +1591,11 @@ void func_80186A04(int param_1)
 
     ((void (*)(void))guess_ApplyAccelAndVelocity)();
     if (((Unkstruct_801202A0 *)param_1)->unk1C >= 0x30) {
-        *(unsigned int *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 4) =
-            *(unsigned int *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 4) | 0x80000000;
+        *(u32 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 4) =
+            *(u32 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 4) | 0x80000000;
     } else {
-        *(unsigned int *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 4) =
-            *(unsigned int *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 4) & 0x7fffffff;
+        *(u32 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 4) =
+            *(u32 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 4) & 0x7fffffff;
     }
     ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk10.w.unk10.u =
         *(short *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x10) + 0x17;

@@ -6,7 +6,7 @@ void func_8016DF5C(Unkstruct_8011D030 *param_1)
 
     iVar8 = param_1->unk34.a;
     if ((param_1->unk2C.val.u & 0x8000) == 0) {
-        unsigned short uVar7 = 0;
+        u16 uVar7 = 0;
         u16 *psVar6 = (u16 *)&guess_g_SmallObjectPool;
         Unkstruct_800B5BD8 *iNew;
         Poly12Obj *base;
@@ -28,7 +28,7 @@ void func_8016DF5C(Unkstruct_8011D030 *param_1)
         engData_801A5226 = 0;
         engData_801A5225 = 0;
         engData_801A5224 = 0;
-        ((void(*)(void *, unsigned short))guess_BuildCircle12Points)((void *)base, 0x40);
+        ((void(*)(void *, u16))guess_BuildCircle12Points)((void *)base, 0x40);
         func_8001CD50(iNew, base);
         iNew->unk34.s = (s32)((u8 *)((void *)param_1) + 0x38);
         iNew->head.unk18.w.unk1A.s = 0;

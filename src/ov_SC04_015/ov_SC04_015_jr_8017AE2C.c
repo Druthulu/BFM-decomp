@@ -470,7 +470,7 @@ void func_8017DAB8(void) {
 
 void func_8017DBAC(s32 arg0)
 {
-  volatile unsigned char new_var;
+  volatile u8 new_var;
   func_8017DBEC(arg0, arg0 + 0xA0);
   ;
   func_8017DD2C((void *) arg0);

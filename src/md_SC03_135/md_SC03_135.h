@@ -7,7 +7,7 @@
 extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
 extern u16 D_800A6588[];
 extern u16 guess_g_OpenMenuId; // Names ledger: config/names.tsv guess_g_OpenMenuId
-extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
+extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 extern Unkstruct_8017C120 *D_80115134;
 extern u8 guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
@@ -27,7 +27,7 @@ extern char D_801E26C0[3]; /* SJIS full-width space + NUL, copied by 3-byte bloc
 extern void (*D_801E5B7C[])(void);
 extern char *D_801E632C[]; /* label strings */
 extern char *D_801E634C;
-extern unsigned short *D_801E6350[];
+extern u16 *D_801E6350[];
 extern u16 *D_801E6390[]; /* icon tables */
 extern s32 D_801E63B0;
 extern void *D_801E6424[]; /* HUD prim ptr array per slot */

@@ -28,7 +28,7 @@ extern char D_801EDA60[3]; /* SJIS full-width space + NUL, copied by 3-byte bloc
 extern void (*D_801F0F6C[])(void);
 extern char *D_801F171C[];
 extern char *D_801F173C;
-extern unsigned short *D_801F1740[];
+extern u16 *D_801F1740[];
 extern u16 *D_801F1780[];
 extern s32 D_801F17A0;
 extern void *D_801F1814[];
@@ -143,7 +143,7 @@ extern s32 func_801EEC54(void);
 extern void func_801EEFBC(void);
 extern void func_801EF448(void);
 extern u32 guess_IntToBcd_6(s32, s32);
-extern void func_801EF9C8(unsigned int, int, unsigned short *, int);
+extern void func_801EF9C8(u32, int, u16 *, int);
 extern s32 *func_801EFA40(Unkstruct_8017DD28 *);
 extern void func_801EFC30(void);
 extern void func_801EFC58(s32);

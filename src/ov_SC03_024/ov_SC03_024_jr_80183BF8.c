@@ -407,8 +407,8 @@ void func_80184700(s32 arg0) {
 void func_801847E4(int param_1)
 {
     if (-0x90 <= (s16)guess_g_PlayerPosY) {
-        *(unsigned int *)(param_1 + 0x1c) = 0x5a;
-        *(unsigned short *)(param_1 + 2) = *(unsigned short *)(param_1 + 2) + 1;
+        *(u32 *)(param_1 + 0x1c) = 0x5a;
+        *(u16 *)(param_1 + 2) = *(u16 *)(param_1 + 2) + 1;
     }
     return;
 }
@@ -453,7 +453,7 @@ void func_801848F4(int param_1)
 {
 
     if (((s32 (*)(s32))func_8001AAA0)(0x69) != 0) {
-        *(unsigned short *)(param_1 + 2) = *(unsigned short *)(param_1 + 2) + 1;
+        *(u16 *)(param_1 + 2) = *(u16 *)(param_1 + 2) + 1;
         func_80178B18(param_1, &D_8018B458);
     }
     return;

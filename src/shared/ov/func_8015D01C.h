@@ -2,16 +2,16 @@
 void func_8015D01C(int param_1)
 {
     short new_var2;
-    unsigned short new_var;
+    u16 new_var;
     short sVar2;
     int iVar4;
-    unsigned short uVar1;
-    unsigned short uVar5;
+    u16 uVar1;
+    u16 uVar5;
     short sVar3;
     ((void (*)(int, void *)) guess_SetAnimScript)(param_1, &D_800D550C);
     *((short *) ((*((int *) (param_1 + 0x20))) + 0x10)) = 0;
     iVar4 = *((short *) ((*((int *) (param_1 + 0x20))) + 0x12));
-    uVar1 = *((unsigned short *) ((*((int *) ((*((int *) (param_1 + 0x180))) + 0x20))) + 0x12));
+    uVar1 = *((u16 *) ((*((int *) ((*((int *) (param_1 + 0x180))) + 0x20))) + 0x12));
     uVar5 = (uVar1 + 0x800) & 0xfff;
     new_var = uVar5;
     new_var2 = new_var;
@@ -23,7 +23,7 @@ void func_8015D01C(int param_1)
     }
     else
     {
-        *((unsigned short *) ((*((int *) (param_1 + 0x20))) + 0x12)) = new_var;
+        *((u16 *) ((*((int *) (param_1 + 0x20))) + 0x12)) = new_var;
     }
     *((int *) (param_1 + 0x38)) = ((int) (&engData_80181468)) | 0x40000000;
     ((void (*)(int)) func_801725F4)(param_1);

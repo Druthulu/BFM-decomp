@@ -3,13 +3,13 @@ void func_80139BE0(struct S8013A0A4 *param_1)
 {
     int v;
 
-    if (((unsigned int)param_1->field_8 & 0x2000) == 0) {
+    if (((u32)param_1->field_8 & 0x2000) == 0) {
         short t = param_1->unk22 & 0x60;
         int h = param_1->unk18.u;
 
         if (h < 7) {
             if (h >= 2) {
-                v = engData_8017F1D4[((unsigned char)t) >> 5];
+                v = engData_8017F1D4[((u8)t) >> 5];
             } else {
                 v = engData_8017F1D4[0];
             }

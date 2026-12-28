@@ -3,20 +3,20 @@
 extern s32 guess_TestGameFlag(s32 arg);
 int func_80155A44(int param_1)
 {
-    int x = *(unsigned char *)(param_1 + 0x1AA);
+    int x = *(u8 *)(param_1 + 0x1AA);
     switch (x) {
     case 0:
     case 1:
-        if ((((unsigned char (*)(int))guess_TestGameFlag)(0x85) & 0xFF) &&
+        if ((((u8 (*)(int))guess_TestGameFlag)(0x85) & 0xFF) &&
             func_8014BEF8(param_1) &&
-            *(unsigned char *)(param_1 + 0x1C0) &&
+            *(u8 *)(param_1 + 0x1C0) &&
             (((int (*)(int))guess_GetPadPressed)(param_1) & 0x10)) {
             ((void (*)(int, int))func_80149CB4)(param_1, 2);
             return 1;
         }
         break;
     case 2:
-        if ((((unsigned char (*)(int))guess_TestGameFlag)(0x86) & 0xFF) &&
+        if ((((u8 (*)(int))guess_TestGameFlag)(0x86) & 0xFF) &&
             (((int (*)(int))guess_GetPadPressed)(param_1) & 0x10)) {
             ((void (*)(int, int))func_80149CB4)(param_1, 3);
             return 1;

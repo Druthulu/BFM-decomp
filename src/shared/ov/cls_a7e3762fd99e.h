@@ -2,7 +2,7 @@
  * exemplar src/ov_SC03_099/ov_SC03_099_jr_8017BEBC.c:668 · rank 1/4 by (casts of every form + !FAKE markers + pins, lowest address): casts 0, markers 0 */
 void SHARED_FN(void *a0) {
         void *a1 = ((Unkstruct_801202A0 *)a0)->unk20.p;
-        short fc = *(unsigned short *)((char *)a0 + 0xfc);
-        unsigned short v12 = *(unsigned short *)((char *)a1 + 0x12) + fc;
-        *(unsigned short *)((char *)a1 + 0x12) = v12;
+        short fc = *(u16 *)((char *)a0 + 0xfc);
+        u16 v12 = *(u16 *)((char *)a1 + 0x12) + fc;
+        *(u16 *)((char *)a1 + 0x12) = v12;
     }

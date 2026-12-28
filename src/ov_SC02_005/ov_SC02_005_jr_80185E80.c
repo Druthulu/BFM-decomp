@@ -4003,8 +4003,8 @@ void func_8018C84C(s32 a0)
 
 void func_8018C928(int param_1)
 {
-    *(unsigned short *)(param_1 + 0x102) |= 4;
-    *(unsigned short *)(param_1 + 0xFE) -= 0x40;
+    *(u16 *)(param_1 + 0x102) |= 4;
+    *(u16 *)(param_1 + 0xFE) -= 0x40;
     if (guess_TickWaitTimer(param_1) != 0) {
         func_8018BFBC(param_1);
     }

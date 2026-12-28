@@ -1335,7 +1335,7 @@ void func_801818F0(s32 a0) {
     switch (((Unkstruct_801202A0 *)a0)->unk34) {
     case 0:
         t = rand() % 0x1000;
-        func_8012B0B4((unsigned int *)sp10, (s16)t, rand() % CAST_WIDTH(s16, a0, 0xDC));
+        func_8012B0B4((u32 *)sp10, (s16)t, rand() % CAST_WIDTH(s16, a0, 0xDC));
         u = sp10[0];
         ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88.w.unk88 + u;
         ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88.w.unk8C + (u >> 16);

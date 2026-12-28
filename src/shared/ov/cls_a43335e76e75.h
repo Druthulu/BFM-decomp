@@ -4,7 +4,7 @@ void SHARED_FN(Unkstruct_801202A0 *arg0) {
     if ((arg0->unk70 & 0x8000) == 0) {
         iVar1 = arg0->unk68;
         if ((iVar1 != 0) && (((s16)arg0->unk72 & 0x8000) != 0)) {
-            *(unsigned short *)(iVar1 + 10) = *(unsigned short *)(iVar1 + 10) & 0x7FFF;
+            *(u16 *)(iVar1 + 10) = *(u16 *)(iVar1 + 10) & 0x7FFF;
         }
     }
     guess_FreeActor(arg0);

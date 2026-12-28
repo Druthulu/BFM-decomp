@@ -22,27 +22,27 @@ void SHARED_FN(Unkstruct_80126B58 *param_1)
     int col;
 
     p = param_1->unk20.h;
-    ang = *(unsigned short *)((u8 *)param_1 + 0x2c) + 0x40;
-    *(unsigned short *)((u8 *)param_1 + 0x2c) = ang;
+    ang = *(u16 *)((u8 *)param_1 + 0x2c) + 0x40;
+    *(u16 *)((u8 *)param_1 + 0x2c) = ang;
     v.unk0.v1.unk4 = rsin(ang) / 256;
     v.unk0.v1.unk2 = 0;
     v.unk0.v1.unk0 = 0;
     func_800139C8(p->unk10.w.unk12.s, &v, &v);
 
-    *(unsigned short *)((u8 *)param_1 + 6) = *(unsigned short *)((u8 *)param_1 + 0x12) + v.unk0.v1.unk0;
-    *(unsigned short *)((u8 *)param_1 + 0xe) = *(unsigned short *)((u8 *)param_1 + 0x1a) + v.unk0.v1.unk4;
-    *(unsigned short *)((u8 *)param_1 + 0xa) = *(unsigned short *)((u8 *)param_1 + 0xa) - *(unsigned short *)((u8 *)param_1 + 0x30);
-    siz = *(unsigned short *)((u8 *)param_1 + 0x2e) + 0x10;
-    *(unsigned short *)((u8 *)param_1 + 0x2e) = siz;
+    *(u16 *)((u8 *)param_1 + 6) = *(u16 *)((u8 *)param_1 + 0x12) + v.unk0.v1.unk0;
+    *(u16 *)((u8 *)param_1 + 0xe) = *(u16 *)((u8 *)param_1 + 0x1a) + v.unk0.v1.unk4;
+    *(u16 *)((u8 *)param_1 + 0xa) = *(u16 *)((u8 *)param_1 + 0xa) - *(u16 *)((u8 *)param_1 + 0x30);
+    siz = *(u16 *)((u8 *)param_1 + 0x2e) + 0x10;
+    *(u16 *)((u8 *)param_1 + 0x2e) = siz;
 
-    wid = *(unsigned short *)((u8 *)p + 0x1a) + siz;
-    *(unsigned short *)((u8 *)p + 0x1a) = wid;
-    *(unsigned short *)((u8 *)p + 0x18) = wid;
+    wid = *(u16 *)((u8 *)p + 0x1a) + siz;
+    *(u16 *)((u8 *)p + 0x1a) = wid;
+    *(u16 *)((u8 *)p + 0x18) = wid;
 
-    col = *(unsigned char *)((u8 *)p + 0x26) - 4;
-    *(unsigned char *)((u8 *)p + 0x26) = col;
-    *(unsigned char *)((u8 *)p + 0x25) = col;
-    *(unsigned char *)((u8 *)p + 0x24) = col;
+    col = *(u8 *)((u8 *)p + 0x26) - 4;
+    *(u8 *)((u8 *)p + 0x26) = col;
+    *(u8 *)((u8 *)p + 0x25) = col;
+    *(u8 *)((u8 *)p + 0x24) = col;
 
     if (guess_TickWaitTimer_2(param_1) != 0) {
         ((void (*)(void *))func_801292C8)(param_1);

@@ -702,17 +702,17 @@ void func_80186E60(void *a0) {
 void func_80186F04(s32 param_1)
 {
     s32 v;
-    unsigned short *p;
+    u16 *p;
     s32 frame_pad[4];
 
     (void)&frame_pad;
     func_8012CBCC(param_1);
     v = guess_TurnStepToTarget(param_1, 8);
-    p = (unsigned short *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12);
-    *p = (unsigned short)(*p + v);
+    p = (u16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12);
+    *p = (u16)(*p + v);
 
     if (((Unkstruct_801202A0 *)param_1)->unk94 == 8) {
-        *(unsigned short *)(param_1 + 0x98) = 0;
+        *(u16 *)(param_1 + 0x98) = 0;
     }
 
     if (((Unkstruct_801202A0 *)param_1)->unk14.val < 0) {

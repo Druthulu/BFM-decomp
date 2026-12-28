@@ -154,7 +154,7 @@ void func_8017F4A0(void *a0) {
         v0 = CAST_WIDTH(s32, s0, 4);
         v0 |= 0x50000000;
         CAST_WIDTH(s32, s0, 4) = v0;
-        guess_BuildCircle12Points((void *)a0r, (unsigned short)a1r);
+        guess_BuildCircle12Points((void *)a0r, (u16)a1r);
 
         func_8017F5D0((void *)s1, (void *)s2);
 
@@ -390,8 +390,8 @@ void func_8017F8A8(void *a0)
 // @class: loose-typing
 // @unstuck(P36): none — MATCH (99 ins). short* for param_2/param_3: gcc emits lh where sign is live (<<1 for signed div), lhu where truncated to short (arith result / direct copy)
 
-void func_8017FD48(unsigned short *param_1, short *param_2, short *param_3,
-                   unsigned int param_4, int param_5)
+void func_8017FD48(u16 *param_1, short *param_2, short *param_3,
+                   u32 param_4, int param_5)
 {
     int r;
     int d;

@@ -639,12 +639,12 @@ void func_8017F244(int param_1)
 {
     if (func_80171B4C(param_1, 0x1E) != 0) {
         if (KR_AS(s32, func_800CF854)() != 0) {
-            *(unsigned char *)(param_1 + 0x214) = 3;
+            *(u8 *)(param_1 + 0x214) = 3;
         } else {
             guess_SetAnimScript((s32 *)param_1, (s32)&D_800D5A34);
-            *(unsigned char *)(param_1 + 0x4D) += 1;
+            *(u8 *)(param_1 + 0x4D) += 1;
             ((Unkstruct_80126B58 *)param_1)->unk198 = guess_OpenTextWindow(((Unkstruct_80126B58 *)param_1)->unk198);
-            *(unsigned char *)(param_1 + 0x214) += 1;
+            *(u8 *)(param_1 + 0x214) += 1;
         }
     }
 }
@@ -1196,7 +1196,7 @@ void func_80180454(s32 a0) {
 }
 
     void func_801804AC(void) {
-        ((void (*)(char *, unsigned int))func_8016EE94)(func_801804D4, 0x1000000);
+        ((void (*)(char *, u32))func_8016EE94)(func_801804D4, 0x1000000);
     }
 
 
@@ -1570,7 +1570,7 @@ void func_80180F5C(int param_1)
 {
     if (((s32 (*)(s32))func_8001AAA0)(0x15) != 0) {
         guess_RequestSound(0x10A, 0);
-        *(unsigned char *)(param_1 + 0x214) += 1;
+        *(u8 *)(param_1 + 0x214) += 1;
     }
     return;
 }
@@ -1606,7 +1606,7 @@ void func_80181060(s32 param_1)
         guess_g_MainCameraRefOffsetTargetX = 0;
         D_80126958 = 0x190;
         D_8012695C = 0x190;
-        *(unsigned char *)(param_1 + 0x214) += 1;
+        *(u8 *)(param_1 + 0x214) += 1;
     }
 }
 

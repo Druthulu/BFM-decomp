@@ -3,7 +3,7 @@
     void func_8017F8A8(Ent_80164930_80164930 *param_1)
     {
         KR_AS(void, func_8017FB40)();
-        D_8018DAA8[*(unsigned short *)((u8 *)param_1 + 2)](param_1);
+        D_8018DAA8[*(u16 *)((u8 *)param_1 + 2)](param_1);
         if (param_1->unk20.val != 0) {
             ((void (*)(void *))func_80162D28)(param_1);
         }

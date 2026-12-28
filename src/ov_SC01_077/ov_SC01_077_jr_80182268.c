@@ -96,10 +96,10 @@ void func_80182268(void *a0) {
 void func_80182338(int param_1) {
     ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C = 0;
     ((Unkstruct_801202A0 *)param_1)->unk2 = 6;
-    guess_StartActorSequence(param_1, ((unsigned char *)&D_801B09D0));
+    guess_StartActorSequence(param_1, ((u8 *)&D_801B09D0));
     guess_UpdateActorModelMatrix(param_1);
     guess_ClearVelocityAndSetGravity(param_1);
-    ((void (*)(int, void *))guess_SetLocalVelocity)(param_1, ((unsigned char *)&D_8018AAEC));
+    ((void (*)(int, void *))guess_SetLocalVelocity)(param_1, ((u8 *)&D_8018AAEC));
     ((Unkstruct_801202A0 *)param_1)->unk1C = 0;
     ((Unkstruct_801202A0 *)param_1)->unkC2 = 0;
     ((Unkstruct_801202A0 *)param_1)->unkC3 = 0;
@@ -111,7 +111,7 @@ void func_80182338(int param_1) {
 
 void func_801823A0(int param_1)
 {
-    *(unsigned char *)(param_1 + 0xc1) = 7;
+    *(u8 *)(param_1 + 0xc1) = 7;
     ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C = 0;
     ((Unkstruct_801202A0 *)param_1)->unk2 = 6;
     guess_StartActorSequence(param_1, &D_801B09D0);
@@ -119,8 +119,8 @@ void func_801823A0(int param_1)
     guess_ClearVelocityAndSetGravity(param_1);
     ((void (*)(s32, void *))guess_SetLocalVelocity)(param_1, &D_8018AAEC);
     ((Unkstruct_801202A0 *)param_1)->unk1C = 0;
-    *(unsigned char *)(param_1 + 0xc2) = 0;
-    *(unsigned char *)(param_1 + 0xc3) = 0;
+    *(u8 *)(param_1 + 0xc2) = 0;
+    *(u8 *)(param_1 + 0xc3) = 0;
     ((void (*)(s32, void *))guess_SetLocalVelocity)(param_1, &D_8018AAF8);
     return;
 }
@@ -139,8 +139,8 @@ void func_80182420(int param_1)
     guess_ClearVelocityAndSetGravity(param_1);
     ((void (*)(s32, void *))guess_SetLocalVelocity)(param_1, &D_8018AAEC);
     ((Unkstruct_801202A0 *)param_1)->unk1C = 0;
-    *(unsigned char *)(param_1 + 0xc2) = 0;
-    *(unsigned char *)(param_1 + 0xc3) = 0;
+    *(u8 *)(param_1 + 0xc2) = 0;
+    *(u8 *)(param_1 + 0xc3) = 0;
     ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk10.w.unk10.u = 0x300;
     CAST_WIDTH(int, param_1, 8) = CAST_WIDTH(int, param_1, 8) - 0x240000;
     ((void (*)(s32, void *))guess_SetLocalVelocity)(param_1, &D_8018AB04);
@@ -263,16 +263,16 @@ void func_801827A4(int param_1)
 // @class: struct
 // @unstuck(P36): none — MATCH (76 ins). jtbl forced via explicit case 4/6 (count>=5 over MIPS tablejump threshold); case-5 block placed between if-block and default via goto so the if-block emits j default w/ e2=0 in the delay slot
 
-extern unsigned char D_8018AA8C[];
-extern unsigned char D_801AFF18[];
+extern u8 D_8018AA8C[];
+extern u8 D_801AFF18[];
 
 void func_8018281C(int param_1)
 {
     int iVar1;
-    unsigned int uVar2;
+    u32 uVar2;
 
     ((void (*)(void))func_8012CBA4)();
-    if ((((int)((unsigned int)*(unsigned short *)(param_1 + 0x70) << 0x10) >> 0x18 != 4) ||
+    if ((((int)((u32)*(u16 *)(param_1 + 0x70) << 0x10) >> 0x18 != 4) ||
          (D_801270D4 == 0)) &&
         (iVar1 = guess_TickWaitTimer(param_1), iVar1 != 0)) {
         ((Unkstruct_801202A0 *)param_1)->unkC1 = 0;
@@ -282,13 +282,13 @@ void func_8018281C(int param_1)
         ((Unkstruct_801202A0 *)param_1)->unk1C = (uVar2 & 0x1f) + 0x46;
         CAST_WIDTH(short, param_1, 0xe0) = 0;
         *(short *)(param_1 + 0xe2) = *(short *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12);
-        switch ((int)((unsigned int)*(unsigned short *)(param_1 + 0x70) << 0x10) >> 0x18) {
+        switch ((int)((u32)*(u16 *)(param_1 + 0x70) << 0x10) >> 0x18) {
         case 0:
         case 1:
         case 2:
         case 3:
         case 7:
-            if ((*(unsigned short *)(param_1 + 0xfe) & 2) != 0) {
+            if ((*(u16 *)(param_1 + 0xfe) & 2) != 0) {
                 *(short *)(param_1 + 0xe2) = 0;
             }
             goto do_default;
@@ -301,7 +301,7 @@ void func_8018281C(int param_1)
         do_default:
             CAST_WIDTH(short, param_1, 0xe4) = 0x1e;
             CAST_WIDTH(short, param_1, 0x5e) = 0;
-            *(unsigned short *)(param_1 + 0x5c) = 0xaa10;
+            *(u16 *)(param_1 + 0x5c) = 0xaa10;
             guess_UpdateActorModelMatrix(param_1);
             guess_ClearVelocityAndSetGravity(param_1);
             ((void (*)(int, void *))guess_SetLocalVelocity)(param_1, &D_8018AA8C);
@@ -328,8 +328,8 @@ void func_80182988(int param_1)
     ((Unkstruct_801202A0 *)param_1)->unk2    = 0xb;
     ((Unkstruct_801202A0 *)param_1)->unk34 = 1;
     CAST_WIDTH(short, param_1, 0x5e) = 0;
-    *(unsigned short *)(param_1 + 0x5c) = 0xaa10;
-    guess_StartActorSequence(param_1, ((unsigned char *)&D_801B0D50));
+    *(u16 *)(param_1 + 0x5c) = 0xaa10;
+    guess_StartActorSequence(param_1, ((u8 *)&D_801B0D50));
     CAST_WIDTH(char, param_1, 0x102) = 0;
     ((Unkstruct_801202A0 *)param_1)->unk1C   = 0x1e;
 }
@@ -468,36 +468,36 @@ lab_ab0:
 //         them into the shared E14 tail (trampoline `j E14`+addu for 3/7, fall-through+early-addu
 //         for 4). A single break/after-switch call folds the table directly to E14 and misses by 2.
 extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
-extern unsigned char D_801AFFC0[];
+extern u8 D_801AFFC0[];
 
 void func_80182C9C(int p)
 {
-    switch (*(unsigned short *)(p + 0x34)) {
+    switch (*(u16 *)(p + 0x34)) {
     case 0:
         guess_SetForwardVelocity(p, 0xfff40000);
         guess_ApplyAccelAndVelocity(p);
         if (guess_TickWaitTimer(p) == 0) return;
-        *(unsigned short *)(p + 0x34) = 1;
+        *(u16 *)(p + 0x34) = 1;
         guess_StartActorSequence(p, D_8018AB24);
         return;
     case 1:
         if (((Unkstruct_801202A0 *)p)->unk98 != 0) return;
-        *(unsigned short *)(p + 0x34) = 2;
+        *(u16 *)(p + 0x34) = 2;
         guess_StartActorSequence(p, D_801AFFC0);
         ((Unkstruct_801202A0 *)p)->unk1C = 4;
         return;
     case 2:
-        *(unsigned short *)(((Unkstruct_801202A0 *)p)->unk20.p + 0x12) =
-            *(unsigned short *)(((Unkstruct_801202A0 *)p)->unk20.p + 0x12) - 0x200;
+        *(u16 *)(((Unkstruct_801202A0 *)p)->unk20.p + 0x12) =
+            *(u16 *)(((Unkstruct_801202A0 *)p)->unk20.p + 0x12) - 0x200;
         if (guess_TickWaitTimer(p) == 0) return;
         ((Unkstruct_801202A0 *)p)->unk1C = 0x3c;
-        *(unsigned short *)(p + 0x34) = 3;
+        *(u16 *)(p + 0x34) = 3;
         return;
     case 3:
         guess_SetForwardVelocity(p, 0xfff40000);
         guess_ApplyAccelAndVelocity(p);
         if (guess_TickWaitTimer(p) == 0) return;
-        switch (((int)(*(unsigned short *)(p + 0x70) << 16)) >> 24) {
+        switch (((int)(*(u16 *)(p + 0x70) << 16)) >> 24) {
         case 0:
         case 1:
         case 2:
@@ -528,5 +528,5 @@ void func_80182E30(short *param_1)
     ((Unkstruct_801202A0 *)param_1)->unk34 = 0;
     ((void (*)(void *, void *))guess_StartActorSequence)(param_1, &D_801B06E8);
     ((void (*)(void *))guess_ClearVelocityAndSetGravity)(param_1);
-    *(unsigned short *)((char *)param_1 + 0x5c) = 0xaa10;
+    *(u16 *)((char *)param_1 + 0x5c) = 0xaa10;
 }

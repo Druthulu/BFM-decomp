@@ -911,7 +911,7 @@ void func_8017E6C0(s32 param_1) {
 void func_8017E730(void *a0)
 {
   *((short *) (((char *) a0) + 0x2)) = 0x6;
-  *((unsigned short *) (((char *) a0) + 0x5c)) = 0xaa10;
+  *((u16 *) (((char *) a0) + 0x5c)) = 0xaa10;
   *((short *) (((char *) a0) + 0xfe)) = 0;
 }
 
@@ -973,7 +973,7 @@ s32 func_8017E83C(s32 arg0) {
     SVEC_E83C in;
     SVEC_E83C out;
     SVEC_E83C buf;
-    unsigned int *bp;
+    u32 *bp;
 
     ret = 1;
     v = ((s32 (*)(s32))func_8012CBA4)(arg0);
@@ -993,7 +993,7 @@ s32 func_8017E83C(s32 arg0) {
     for (i = 0; i < 0x60; i++, p += 0x10C) {
         if (((Unkstruct_801202A0 *)p)->unk0 != 0 && ((Unkstruct_801202A0 *)p)->unk58 != 0 && arg0 != (s32)p) {
             if (func_8012BC60((void *)(arg0 + 4), (void *)(p + 4)) < 0x1000) {
-                bp = (unsigned int *)&buf;
+                bp = (u32 *)&buf;
                 func_8012B0B4(bp, func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(p + 4)), 0x41);
                 d = *(s32 *)&buf;
                 px = ((Unkstruct_801202A0 *)p)->unk4.i.hi.u;
@@ -1861,7 +1861,7 @@ s32 func_80180064(s32 arg0, s32 arg1) {
     SVEC_80064 in;
     SVEC_80064 out;
     SVEC_80064 buf;
-    unsigned int *bp;
+    u32 *bp;
     s32 v;
     s32 d;
     s32 i;
@@ -1877,7 +1877,7 @@ s32 func_80180064(s32 arg0, s32 arg1) {
     for (i = 0; i < 0x60; i++, p += 0x10C) {
         if (((Unkstruct_801202A0 *)arg0)->unk0 != 0 && arg0 != (s32)p && ((Unkstruct_801202A0 *)arg0)->unk0 == ((Unkstruct_801202A0 *)p)->unk0) {
             if (func_8012BC60((void *)(arg0 + 4), (void *)(p + 4)) < 0x1000) {
-                bp = (unsigned int *)&buf;
+                bp = (u32 *)&buf;
                 func_8012B0B4(bp, func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(p + 4)), 0x41);
                 d = *(s32 *)&buf;
                 px = ((Unkstruct_801202A0 *)p)->unk4.i.hi.u;
@@ -1920,7 +1920,7 @@ void func_8018022C(s32 arg0)
     if (!((((Unkstruct_801202A0 *)arg0)->unk70 & 0x8000))) {
         v1 = ((Unkstruct_801202A0 *)arg0)->unk68;
         if (v1 != 0 && ((CAST_SIGN(short, (char *)arg0, 0x72) & 0x8000))) {
-            *(unsigned short *)(v1 + 0xA) = *(unsigned short *)(v1 + 0xA) & 0x7FFF;
+            *(u16 *)(v1 + 0xA) = *(u16 *)(v1 + 0xA) & 0x7FFF;
         }
     }
 
@@ -2924,8 +2924,8 @@ void func_80181EC8(int param_1)
         guess_InitModelObject(v0, 0);
         ((Unkstruct_801202A0 *)param_1)->unk58 = (int)&D_8018C220;
         ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C = 0x80;
-        *(unsigned short *)(param_1 + 2) += 1;
-        ((Unkstruct_801202A0 *)param_1)->blkDC.f.unkDC.val = *(int *)(D_8018C1F0[*(unsigned short *)(param_1 + 0x70) & 0xf] + (rand() % 3));
-        *(unsigned short *)(param_1 + 0xfc) = (*(unsigned short *)(param_1 + 0x70) >> 12) << 9;
+        *(u16 *)(param_1 + 2) += 1;
+        ((Unkstruct_801202A0 *)param_1)->blkDC.f.unkDC.val = *(int *)(D_8018C1F0[*(u16 *)(param_1 + 0x70) & 0xf] + (rand() % 3));
+        *(u16 *)(param_1 + 0xfc) = (*(u16 *)(param_1 + 0x70) >> 12) << 9;
     }
 }

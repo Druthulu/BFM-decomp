@@ -22,7 +22,7 @@ s32 func_8016BD78(s32 param_1)
 
     uVar1 = ((Unkstruct_800B5BD8 *)iVar2)->head.unk18.w.unk18.u - 0x80;
     ((Unkstruct_800B5BD8 *)iVar2)->head.unk18.w.unk18.u = uVar1;
-    if ((s32)((unsigned int)uVar1 << 0x10) < 0) {
+    if ((s32)((u32)uVar1 << 0x10) < 0) {
         ((Unkstruct_800B5BD8 *)iVar2)->head.unk18.w.unk18.u = 0;
         ((Unkstruct_8011D030 *)param_1)->unk2.s = ((Unkstruct_8011D030 *)param_1)->unk2.s + 1;
     }

@@ -837,7 +837,7 @@ void func_80180158(s32 a0) {
 
 void func_801802B4(int param_1)
 {
-    D_8019AF18[*(unsigned short *)(param_1 + 2)]();
+    D_8019AF18[*(u16 *)(param_1 + 2)]();
     ((void (*)(int))func_801803FC)(param_1);
     return;
 }

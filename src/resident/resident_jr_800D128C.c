@@ -814,19 +814,19 @@ void func_800D1FC8(void *arg0, int arg1) {
 
     g = (int *)guess_g_ActiveCamera;
 
-    dx = g->unk5C - *(unsigned short *)((char *)arg0 + 6);
+    dx = g->unk5C - *(u16 *)((char *)arg0 + 6);
     v[0] = dx;
     t1 = g->unk60;
-    dy = t1 - *(unsigned short *)((char *)arg0 + 10);
+    dy = t1 - *(u16 *)((char *)arg0 + 10);
     v[1] = dy;
     t2 = g->unk64;
-    dz = t2 - *(unsigned short *)((char *)arg0 + 14);
+    dz = t2 - *(u16 *)((char *)arg0 + 14);
     v[2] = dz;
     sh = arg1;
 
-    if ((unsigned int)((dx + 0x3FFF) & 0xFFFF) >= 0x7FFF ||
-        (unsigned int)((dy + 0x3FFF) & 0xFFFF) >= 0x7FFF ||
-        (unsigned int)((dz + 0x3FFF) & 0xFFFF) >= 0x7FFF) {
+    if ((u32)((dx + 0x3FFF) & 0xFFFF) >= 0x7FFF ||
+        (u32)((dy + 0x3FFF) & 0xFFFF) >= 0x7FFF ||
+        (u32)((dz + 0x3FFF) & 0xFFFF) >= 0x7FFF) {
         v[2] = 0;
         v[0] = 0;
         v[1] = -0xFFF;
@@ -834,9 +834,9 @@ void func_800D1FC8(void *arg0, int arg1) {
 
     VectorNormalSS(v, v);
 
-    *(unsigned short *)((char *)arg0 + 6) += v[0] >> (sh & 0xFFFF);
-    *(unsigned short *)((char *)arg0 + 10) += v[1] >> (sh & 0xFFFF);
-    *(unsigned short *)((char *)arg0 + 14) += v[2] >> (sh & 0xFFFF);
+    *(u16 *)((char *)arg0 + 6) += v[0] >> (sh & 0xFFFF);
+    *(u16 *)((char *)arg0 + 10) += v[1] >> (sh & 0xFFFF);
+    *(u16 *)((char *)arg0 + 14) += v[2] >> (sh & 0xFFFF);
 }
 
 
@@ -1442,12 +1442,12 @@ u32 *func_800D29F8(s16 hs, u32 *out, u16 *src, s16 n, u16 ofs)
  * Confidence medium, code inference: per nibble from bit 28: *dst++ = *D_800D38D8[d]; a3 != 0 and d == 0 so far -> index 10 (a3 < 0 keeps the last digit 0)
  * Names ledger: config/names.tsv guess_BcdToDigitCodes */
 void guess_BcdToDigitCodes(val, n, dst, flag)
-unsigned int val;
+u32 val;
 short n;
-unsigned short *dst;
+u16 *dst;
 short flag;
 {
-    unsigned int d;
+    u32 d;
     short i;
     u16 idx;
 

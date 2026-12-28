@@ -1,13 +1,13 @@
 /* func_8012B0B4 — shared body (overlay slot 0x80128158, h_exact fcda221c). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8012B0B4(unsigned int *param_1, int param_2, int param_3)
+void func_8012B0B4(u32 *param_1, int param_2, int param_3)
 {
     int iVar1, iVar2;
     int prod;          /* mflo dest = $a3 (both products) */
-    unsigned int *p;    /* store addr copied into $v0 */
+    u32 *p;    /* store addr copied into $v0 */
     int sh1;            /* shares $v0 with p (non-overlapping) */
     register int sh2 __asm__("$3");            /* 2nd-product shift -> $v1 */  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B headers1) wall:no-c-spelling
-    unsigned int uVar3, result;
+    u32 uVar3, result;
     uVar3 = (param_2 - 0x400U) & 0xfff;
     iVar1 = rcos(uVar3);
     result &= 0xFFFF0000;

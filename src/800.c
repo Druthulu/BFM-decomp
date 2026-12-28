@@ -808,7 +808,7 @@ void func_80013FE0(MATRIX *a0, SVECTOR *a1) {
     a1->vz = a0->m[2][2];
 }
 
-void func_80014004(unsigned short *a0, unsigned short *a1) {
+void func_80014004(u16 *a0, u16 *a1) {
     a0[0] = a1[0];
     a0[3] = a1[1];
     a0[6] = a1[2];
@@ -1903,9 +1903,9 @@ u32 func_80015A74(u32 param_1) {
     return result;
 }
 #else
-unsigned int func_80015A74(unsigned int param_1) {
-    unsigned int result;
-    unsigned int divisor;
+u32 func_80015A74(u32 param_1) {
+    u32 result;
+    u32 divisor;
     int i;
 
     divisor = 1000000000;
@@ -2742,7 +2742,7 @@ void guess_ZeroMemory(s8 *a0, s32 a1) {
  * Confidence high, code inference: a1 < 4: a1 byte stores of 0; else byte stores to 4-byte alignment, (a1 >> 2) word stores of 0, (a1 & 3) byte stores
  * Names ledger: config/names.tsv guess_ZeroMemory */
 void guess_ZeroMemory(void *ptr, s32 len) {
-    unsigned char *p = (unsigned char *)ptr;
+    u8 *p = (u8 *)ptr;
     s32 v0;
     s32 v1;
 
@@ -2772,7 +2772,7 @@ void guess_ZeroMemory(void *ptr, s32 len) {
         v0 = -1;
         if (v1 != v0) {
             do {
-                *(unsigned int *)p = 0;
+                *(u32 *)p = 0;
                 p += 4;
                 v1--;
             } while (v1 != v0);
@@ -3917,7 +3917,7 @@ void func_800184F0(void) {
  * standalone and inside src/800.c (u32==unsigned int, u8==unsigned char). */
 void func_80018714(arg0) void *arg0; {
     lzss_state = 1;
-    lzss_outPtr = (unsigned char *)arg0;
+    lzss_outPtr = (u8 *)arg0;
 }
 
 /* LZSS streaming sector decompressor (resumable coroutine state machine).
@@ -4284,10 +4284,10 @@ void func_80018F20(s32 param_1) {
 
 void func_80018F88(void* arg0) {
     int i;
-    unsigned char* p;
+    u8* p;
 
     i = 1;
-    p = (unsigned char*)arg0 + 1;
+    p = (u8*)arg0 + 1;
     do {
         p[0x2A] = 0;
         i--;
@@ -4295,7 +4295,7 @@ void func_80018F88(void* arg0) {
     } while (i >= 0);
 
     for (i = 2; i < 6; i++) {
-        ((unsigned char*)arg0 + i)[0x2A] = 0x80;
+        ((u8*)arg0 + i)[0x2A] = 0x80;
     }
 }
 
@@ -6833,11 +6833,11 @@ void func_8001BC6C(s32 a0, s32 a1)
     u32 k;
     u32 idx;
     u32 code;
-    unsigned short f1;
+    u16 f1;
     short f2;
-    unsigned short f3;
-    unsigned short x1;
-    unsigned short y1;
+    u16 f3;
+    u16 x1;
+    u16 y1;
     short t0;
 
     code = 0x100;
@@ -6886,7 +6886,7 @@ s32 SsGetMute(void) {
     return CdQueueBusy() != 0;
 }
 
-extern unsigned long DrawSyncCallback(s32);
+extern u32 DrawSyncCallback(s32);
 extern void func_80043300(void);
 
 void func_8001BDA0(void) {
@@ -7174,12 +7174,12 @@ void func_8001C558(Unkstruct_8001C9D0 *a0) {
 
 void func_8001C5B8(Unkstruct_8001C9D0 *a0, s32 *a1)
 {
-    extern void GsMapModelingData(unsigned long *p);
+    extern void GsMapModelingData(u32 *p);
 
     s32 sp10[8];
     s32 next;
     Unkstruct_8012956C *work;
-    unsigned long *tmd;
+    u32 *tmd;
     u16 c2;
 
     func_8001C9D0(a0);
@@ -7195,7 +7195,7 @@ void func_8001C5B8(Unkstruct_8001C9D0 *a0, s32 *a1)
         { u16 *q = &a0->head.unk2E.u; *q = D_800AF7CC; }
         if (*a1 != 0) {
             do {
-                tmd = (unsigned long *)(*a1 & 0x80FFFFFF);
+                tmd = (u32 *)(*a1 & 0x80FFFFFF);
                 tmd++;
                 a1++;
                 GsMapModelingData(tmd);
@@ -7257,7 +7257,7 @@ void func_8001C7B0(Unkstruct_8001C9D0 *arg0) {
     arg0->head.unk24.w = 0;
 }
 
-extern void GsMapModelingData(unsigned long *p);
+extern void GsMapModelingData(u32 *p);
 
 void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1) {
     s32 local_buf[8];
@@ -7276,7 +7276,7 @@ void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1) {
         a0->head.unk20.s = (s32)&D_80063548;
         if (*a1 != 0) {
             do {
-                GsMapModelingData((unsigned long *)((*a1 & 0x80FFFFFF) + 4));
+                GsMapModelingData((u32 *)((*a1 & 0x80FFFFFF) + 4));
                 a1++;
             } while (*a1 != 0);
         }
@@ -7296,7 +7296,7 @@ void func_8001C8C4(Unkstruct_8001C9D0 *a0) {
 }
 
 
-extern void GsMapModelingData(unsigned long *p);
+extern void GsMapModelingData(u32 *p);
 
 void func_8001C924(Unkstruct_8001C9D0 *a0, s32 *a1) {
     s32 *s0;
@@ -7309,13 +7309,13 @@ void func_8001C924(Unkstruct_8001C9D0 *a0, s32 *a1) {
     while (v0 != 0) {
         s32 tmp = *s0;
         s0++;
-        GsMapModelingData((unsigned long *)((u32)tmp + 4));
+        GsMapModelingData((u32 *)((u32)tmp + 4));
         v0 = *s0;
     }
 }
 
 
-extern void GsMapModelingData(unsigned long *p);
+extern void GsMapModelingData(u32 *p);
 
 void func_8001C97C(s32 *a0) {
     s32 *ptr = a0;
@@ -7326,7 +7326,7 @@ void func_8001C97C(s32 *a0) {
         do {
             s32 item = *ptr;
             ptr++;
-            GsMapModelingData((unsigned long *)(item + 4));
+            GsMapModelingData((u32 *)(item + 4));
             val = *ptr;
         } while (val != 0);
     }

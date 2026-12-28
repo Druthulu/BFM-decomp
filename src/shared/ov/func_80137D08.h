@@ -3,7 +3,7 @@ int func_80137D08(int arg0, int arg1, short arg2)
 {
 
     extern int D_800A5E60;
-    unsigned char buf[3];
+    u8 buf[3];
 
     D_800A5E60 = arg0;
     D_80126A0A = arg2;

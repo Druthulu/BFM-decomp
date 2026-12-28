@@ -2391,8 +2391,8 @@ s32 func_800387C0(Unkstruct_80039C70 *arg0) {
 void func_80038838(Unkstruct_80039C70 *arg0)
 {
     Unkstruct_80039C70_2 *a3;
-    unsigned char *v1;
-    unsigned char *v0;
+    u8 *v1;
+    u8 *v0;
     int a2;
     int v0_c;
     int const1;
@@ -2449,14 +2449,14 @@ s32 func_800388E8(Unkstruct_80039C70 *arg0, s16 arg1) {
     return arg1 * arg0->unk10 * 4 >> 16;
 }
 
-void func_80038908(unsigned char *arg0) {
+void func_80038908(u8 *arg0) {
     int counter;
     int acc;
-    unsigned short *ptr;
+    u16 *ptr;
 
     acc = D_800A4EF8 << 7;
     acc *= D_800A4EE0;
-    ptr = (unsigned short *)(arg0 + 0x12);
+    ptr = (u16 *)(arg0 + 0x12);
     counter = 0;
     acc >>= 14;
     do {
@@ -2465,7 +2465,7 @@ void func_80038908(unsigned char *arg0) {
         counter--;
         ptr += 4;
     } while (counter >= 0);
-    *(unsigned short *)(arg0 + 0x10) = (unsigned short)acc;
+    *(u16 *)(arg0 + 0x10) = (u16)acc;
 }
 
 void func_80038958(void) {

@@ -223,7 +223,7 @@ void func_8017D940(int param_1)
             iVar2 = iVar2 + 0x7f;
         }
         iVar2 = iVar2 >> 7;
-        tmp = *(unsigned short *)(param_1 + 0x100) + *(unsigned short *)(param_1 + 0x102);
+        tmp = *(u16 *)(param_1 + 0x100) + *(u16 *)(param_1 + 0x102);
         ((Unkstruct_801202A0 *)param_1)->extD.kSC06_018_8017D8F8.unk100 = (short)tmp;
         iVar3 = rcos((short)tmp);
         if (iVar3 < 0) {
@@ -242,7 +242,7 @@ void func_8017D940(int param_1)
         }
         iVar5 = iVar4 >> 0xc;
         if (((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC06_018_8017D8F8.unkE0 >= 0x800) {
-            *(unsigned short *)(param_1 + 2) = *(unsigned short *)(param_1 + 2) - 1;
+            *(u16 *)(param_1 + 2) = *(u16 *)(param_1 + 2) - 1;
             return;
         }
         iVar5 = iVar5 << 0x10 | iVar5 << 8 | iVar5;
@@ -541,16 +541,16 @@ void func_8017DF7C(int param_1)
         ((void (*)(int, int))guess_InitObjectKind6)(iVar3, iVar5);
         ((void (*)(int, int))guess_BuildCircle12Points)(iVar5, 0x10);
         ((void (*)(int))func_8017E170)(iVar5);
-        *(unsigned int *)(iVar3 + 4) = *(unsigned int *)(iVar3 + 4) | 0x50000000;
+        *(u32 *)(iVar3 + 4) = *(u32 *)(iVar3 + 4) | 0x50000000;
         if (((Unkstruct_8011D030 *)param_1)->unk2C.val.s != 0) {
             sVar2 = (rand() & 3) * 0x800 + 0x1000;
             ((Unkstruct_800B5BD8 *)iVar3)->head.unk18.w.unk1A.s = sVar2;
             ((Unkstruct_800B5BD8 *)iVar3)->head.unk18.w.unk18.s = sVar2;
-            *(unsigned short *)(param_1 + 0x12) = (rand() & 0xf) + 3;
+            *(u16 *)(param_1 + 0x12) = (rand() & 0xf) + 3;
             if ((rand() & 1) != 0) {
                 ((Unkstruct_8011D030 *)param_1)->unk10.i.hi.s = -((Unkstruct_8011D030 *)param_1)->unk10.i.hi.s;
             }
-            *(unsigned short *)(param_1 + 0x1a) = (rand() & 0xf) + 3;
+            *(u16 *)(param_1 + 0x1a) = (rand() & 0xf) + 3;
             if ((rand() & 1) != 0) {
                 ((Unkstruct_8011D030 *)param_1)->unk18.i.hi.s = -((Unkstruct_8011D030 *)param_1)->unk18.i.hi.s;
             }
@@ -1851,7 +1851,7 @@ void func_80180730(s32 param_1) {
     s32 r_b608;
 
     if (guess_TickWaitTimer(param_1) != 0) {
-        unsigned int *p28 = (unsigned int *)auStack_28; /* $s5 */
+        u32 *p28 = (u32 *)auStack_28; /* $s5 */
         s32 r0 = rand();
         s32 coord;
         s32 s2v;

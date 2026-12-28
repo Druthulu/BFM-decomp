@@ -421,12 +421,12 @@ void func_8018283C(s32 *self)
 
 
 void func_80182A18(int param_1) {
-    *(unsigned short *)(((Unkstruct_801202A0 *)param_1)->unk20.val + 0x1a) += 0x200;
+    *(u16 *)(((Unkstruct_801202A0 *)param_1)->unk20.val + 0x1a) += 0x200;
     if (*(short *)(((Unkstruct_801202A0 *)param_1)->unk20.val + 0x1a) >= 0x1001) {
-        *(unsigned short *)(param_1 + 2) = 1;
-        *(unsigned short *)(((Unkstruct_801202A0 *)param_1)->unk20.val + 0x1a) = 0x1000;
-        *(unsigned short *)(param_1 + 0x5c) = 0xa810;
-        *(unsigned short *)(((Unkstruct_801202A0 *)param_1)->unk20.val + 0x2c) &= 0xffef;
+        *(u16 *)(param_1 + 2) = 1;
+        *(u16 *)(((Unkstruct_801202A0 *)param_1)->unk20.val + 0x1a) = 0x1000;
+        *(u16 *)(param_1 + 0x5c) = 0xa810;
+        *(u16 *)(((Unkstruct_801202A0 *)param_1)->unk20.val + 0x2c) &= 0xffef;
     }
 }
 
@@ -471,11 +471,11 @@ void func_80182AFC(s32 param_1) {
 void func_80182BA4(int param_1)
 {
     int v;
-    unsigned short *p;
+    u16 *p;
 
     v = guess_TurnStepToTarget(param_1, 4);
-    p = (unsigned short *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12);
-    *p = (unsigned short)(*p + v);
+    p = (u16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12);
+    *p = (u16)(*p + v);
     if (guess_TickWaitTimer(param_1) != 0) {
         ((void (*)(s32))func_80182558)(param_1);
     }
@@ -546,7 +546,7 @@ void func_80182D88(s32 arg0) {
     u8 *p;
     s32 i;
     s16 *self4;
-    unsigned int *sc;
+    u32 *sc;
     s16 v10[4];  /* sp+0x10 */
     s16 v18[4];  /* sp+0x18 */
     s32 sp20[2]; /* sp+0x20 */
@@ -554,7 +554,7 @@ void func_80182D88(s32 arg0) {
     p = guess_g_ObjectTable;
     i = 0;
     self4 = (s16 *)(arg0 + 4);
-    sc = (unsigned int *)sp20;
+    sc = (u32 *)sp20;
     do {
         if (((Unkstruct_801202A0 *)p)->unk0 != 0 && ((Unkstruct_801202A0 *)p)->unk58 != 0 && (u8 *)arg0 != p) {
             if (func_8012BC60((void *)self4, (void *)(p + 4)) < 0x1000) {
@@ -786,14 +786,14 @@ void func_8018335C(s32 a0)
 {
     u16 st;
     s32 v;
-    unsigned short *p;
+    u16 *p;
 
     st = ((Unkstruct_801202A0 *)a0)->unk34;
     switch (st) {
     case 0:
         v = guess_TurnStepToTarget(a0, 4);
-        p = (unsigned short *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x12);
-        *p = (unsigned short)(*p + v);
+        p = (u16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x12);
+        *p = (u16)(*p + v);
 
         if (((Unkstruct_801202A0 *)a0)->unk1C == 0xF) {
             ((void (*)(s32, s32))func_80142414)(a0, -0x78);
@@ -825,8 +825,8 @@ void func_8018335C(s32 a0)
 
         if (((Unkstruct_801202A0 *)a0)->unk1C >= 0x16) {
             v = guess_TurnStepToTarget(a0, 6);
-            p = (unsigned short *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x12);
-            *p = (unsigned short)(*p + v);
+            p = (u16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x12);
+            *p = (u16)(*p + v);
         }
 
         guess_SetForwardVelocity(a0, D_8018C510);

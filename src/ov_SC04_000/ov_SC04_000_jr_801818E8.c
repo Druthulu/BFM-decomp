@@ -529,7 +529,7 @@ void func_8018298C(s32 a0) {
         ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk18.u = 0;
         v0 |= 0x50000000;
         CAST_WIDTH(s32, s0, 4) = v0;
-        guess_BuildCircle12Points((void *)a0r, (unsigned short)a1r);
+        guess_BuildCircle12Points((void *)a0r, (u16)a1r);
 
         D_801AAEAC = 0;
 

@@ -28,7 +28,7 @@ extern char D_801E7C00[3]; /* SJIS full-width space + NUL, copied by 3-byte bloc
 extern void (*D_801EB0E4[])(void);
 extern char *D_801EB894[]; /* label strings */
 extern char *D_801EB8B4;
-extern unsigned short *D_801EB8B8[];
+extern u16 *D_801EB8B8[];
 extern u16 *D_801EB8F8[]; /* icon tables */
 extern s32 D_801EB918;
 extern void *D_801EB98C[]; /* HUD prim ptr array per slot */
@@ -148,7 +148,7 @@ extern void func_801E8DF4(void);
 extern void func_801E915C(void);
 extern void func_801E95E8(void);
 extern u32 guess_IntToBcd_5(s32, s32);
-extern void func_801E9B68(unsigned int, short, unsigned short *, short);
+extern void func_801E9B68(u32, short, u16 *, short);
 extern s32 *func_801E9BE0(Unkstruct_8017DD28 *);
 extern void func_801E9DD0(void);
 extern void func_801E9DF8(s32);

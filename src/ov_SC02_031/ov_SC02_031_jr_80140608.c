@@ -8,7 +8,7 @@
               /* 0x5C copy unit, align 4 */
   /* -> frame 0xA0 (gcc adds 0x10 for the struct-copy) */
 extern s32 guess_TestGameFlag(s32);
-extern void *memcpy(void *, const void *, unsigned int);
+extern void *memcpy(void *, const void *, u32);
 extern u16 D_801270C0;
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void *memcpy(void *, const void *, u32);

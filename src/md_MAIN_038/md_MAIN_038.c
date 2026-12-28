@@ -240,7 +240,7 @@ void func_800CB728(s32 *arg0) {
 
 void func_800CB780(Unkstruct_8011D030 *param_1) {
     Src_80016C28 buf;
-    signed char *p;
+    s8 *p;
     short i;
     u8 t;
 
@@ -253,19 +253,19 @@ void func_800CB780(Unkstruct_8011D030 *param_1) {
     buf.unk0.v0.v[2].vy = 0;
     buf.unk0.v0.v[0].vy = 0;
     t = param_1->unk30.b;
-    ((unsigned char *)&buf)[0x22] = 0;
-    ((unsigned char *)&buf)[0x21] = 0;
-    ((unsigned char *)&buf)[0x20] = 0;
-    ((unsigned char *)&buf)[0x2a] = 0;
-    ((unsigned char *)&buf)[0x29] = 0;
-    ((unsigned char *)&buf)[0x28] = 0;
-    ((unsigned char *)&buf)[0x2e] = 0;
-    ((unsigned char *)&buf)[0x2d] = 0;
-    ((unsigned char *)&buf)[0x2c] = 0;
+    ((u8 *)&buf)[0x22] = 0;
+    ((u8 *)&buf)[0x21] = 0;
+    ((u8 *)&buf)[0x20] = 0;
+    ((u8 *)&buf)[0x2a] = 0;
+    ((u8 *)&buf)[0x29] = 0;
+    ((u8 *)&buf)[0x28] = 0;
+    ((u8 *)&buf)[0x2e] = 0;
+    ((u8 *)&buf)[0x2d] = 0;
+    ((u8 *)&buf)[0x2c] = 0;
     buf.flags.s = 0x50000000;
-    ((unsigned char *)&buf)[0x25] = t;
-    ((unsigned char *)&buf)[0x26] = t;
-    ((unsigned char *)&buf)[0x24] = t;
+    ((u8 *)&buf)[0x25] = t;
+    ((u8 *)&buf)[0x26] = t;
+    ((u8 *)&buf)[0x24] = t;
     do {
         buf.unk0.v0.v[0].vx = *p++;
         buf.unk0.v0.v[0].vz = *p++;
@@ -273,7 +273,7 @@ void func_800CB780(Unkstruct_8011D030 *param_1) {
         buf.unk0.v0.v[2].vz = *p++;
         buf.unk0.v0.v[3].vx = *p++;
         buf.unk0.v0.v[3].vz = *p--;
-        guess_AddPolyG4(((unsigned char *)&buf), (void *)((u8 *)param_1 + 0x38));
+        guess_AddPolyG4(((u8 *)&buf), (void *)((u8 *)param_1 + 0x38));
         i++;
     } while (i < 4);
 }
@@ -317,7 +317,7 @@ void func_800CB9B4(s32 *arg0) {
 
 void func_800CBA0C(Unkstruct_8011D030 *param_1) {
     Src_80016C28 buf;
-    signed char *p;
+    s8 *p;
     short i;
     u8 t;
 
@@ -330,19 +330,19 @@ void func_800CBA0C(Unkstruct_8011D030 *param_1) {
     buf.unk0.v0.v[2].vz = 0;
     buf.unk0.v0.v[0].vz = 0;
     t = param_1->unk30.b;
-    ((unsigned char *)&buf)[0x22] = 0;
-    ((unsigned char *)&buf)[0x21] = 0;
-    ((unsigned char *)&buf)[0x20] = 0;
-    ((unsigned char *)&buf)[0x2a] = 0;
-    ((unsigned char *)&buf)[0x29] = 0;
-    ((unsigned char *)&buf)[0x28] = 0;
-    ((unsigned char *)&buf)[0x2e] = 0;
-    ((unsigned char *)&buf)[0x2d] = 0;
-    ((unsigned char *)&buf)[0x2c] = 0;
+    ((u8 *)&buf)[0x22] = 0;
+    ((u8 *)&buf)[0x21] = 0;
+    ((u8 *)&buf)[0x20] = 0;
+    ((u8 *)&buf)[0x2a] = 0;
+    ((u8 *)&buf)[0x29] = 0;
+    ((u8 *)&buf)[0x28] = 0;
+    ((u8 *)&buf)[0x2e] = 0;
+    ((u8 *)&buf)[0x2d] = 0;
+    ((u8 *)&buf)[0x2c] = 0;
     buf.flags.s = 0x50000000;
-    ((unsigned char *)&buf)[0x25] = t;
-    ((unsigned char *)&buf)[0x24] = t;
-    ((unsigned char *)&buf)[0x26] = t >> 1;
+    ((u8 *)&buf)[0x25] = t;
+    ((u8 *)&buf)[0x24] = t;
+    ((u8 *)&buf)[0x26] = t >> 1;
     do {
         buf.unk0.v0.v[0].vx = *p++;
         buf.unk0.v0.v[0].vy = *p++;
@@ -350,7 +350,7 @@ void func_800CBA0C(Unkstruct_8011D030 *param_1) {
         buf.unk0.v0.v[2].vy = *p++;
         buf.unk0.v0.v[3].vx = *p++;
         buf.unk0.v0.v[3].vy = *p--;
-        guess_AddPolyG4(((unsigned char *)&buf), (void *)((u8 *)param_1 + 0x38));
+        guess_AddPolyG4(((u8 *)&buf), (void *)((u8 *)param_1 + 0x38));
         i++;
     } while (i < 4);
 }

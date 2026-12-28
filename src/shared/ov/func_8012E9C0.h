@@ -4,11 +4,11 @@ void func_8012E9C0(int param_1)
     int iVar1;
 
     if (((Unkstruct_801202A0 *)param_1)->unk5C.h.unk60 != 0) {
-        if (*(unsigned char *)(param_1 + 0x5e) == 0x1d) {
+        if (*(u8 *)(param_1 + 0x5e) == 0x1d) {
             ((Unkstruct_801202A0 *)param_1)->unk7C.w.unk82 = 0;
-            ((Unkstruct_801202A0 *)param_1)->unk7C.w.unk7C = *(unsigned short *)(param_1 + 6);
-            ((Unkstruct_801202A0 *)param_1)->unk7C.w.unk7E = *(unsigned short *)(param_1 + 0xa);
-            ((Unkstruct_801202A0 *)param_1)->unk7C.w.unk80 = *(unsigned short *)(param_1 + 0xe);
+            ((Unkstruct_801202A0 *)param_1)->unk7C.w.unk7C = *(u16 *)(param_1 + 6);
+            ((Unkstruct_801202A0 *)param_1)->unk7C.w.unk7E = *(u16 *)(param_1 + 0xa);
+            ((Unkstruct_801202A0 *)param_1)->unk7C.w.unk80 = *(u16 *)(param_1 + 0xe);
         }
         if (((Unkstruct_801202A0 *)param_1)->unk78 != 0) {
             iVar1 = ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk60 *
@@ -20,7 +20,7 @@ void func_8012E9C0(int param_1)
             iVar1 = ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk60;
         }
         func_8016AA50(param_1, iVar1);
-        if ((*(unsigned short *)(param_1 + 0x82) & 1) != 0) {
+        if ((*(u16 *)(param_1 + 0x82) & 1) != 0) {
             guess_RespawnSmallObjectType1E(param_1);
             guess_StartPadVibration(&engData_8017EF5C);
         }

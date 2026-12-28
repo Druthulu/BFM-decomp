@@ -781,7 +781,7 @@ s32 func_801F0734(void) {
 
 
 void func_801F0A9C(void) {
-    extern unsigned short guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
+    extern u16 guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
     extern u16 D_801150D4;
 
     s32 ret;
@@ -1066,12 +1066,12 @@ void func_801F0F28(void) {
 
 
 void func_801F14A8(val, n, dst, flag)
-unsigned int val;
+u32 val;
 short n;
-unsigned short *dst;
+u16 *dst;
 short flag;
 {
-    unsigned int d;
+    u32 d;
     short i;
     u16 idx;
 

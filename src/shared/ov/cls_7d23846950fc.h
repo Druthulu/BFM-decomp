@@ -11,7 +11,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
     if (!((a0->unk70 & 0x8000))) {
         v1 = a0->unk68;
         if (v1 != 0 && (((short)a0->unk72 & 0x8000))) {
-            *(unsigned short *)(v1 + 0xA) = *(unsigned short *)(v1 + 0xA) & 0x7FFF;
+            *(u16 *)(v1 + 0xA) = *(u16 *)(v1 + 0xA) & 0x7FFF;
         }
     }
 

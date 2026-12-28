@@ -3,7 +3,7 @@
 #include "ov_SC02_037.h"
 
 extern s32 guess_TestGameFlag(s32);
-extern void *memcpy(void *, const void *, unsigned int);
+extern void *memcpy(void *, const void *, u32);
 extern u8 D_80126B5C;
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern void func_8012E5CC(s32 param_1, u16 param_2, u16 param_3);

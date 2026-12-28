@@ -468,9 +468,9 @@ void func_800CDA80(Unkstruct_8011D030 *param_1)
 
 void func_800CDB4C(Unkstruct_80126B58 *param_1)
 {
-    unsigned char *base;
+    u8 *base;
 
-    base = (unsigned char *)((unsigned char *)D_800CEBF4) + param_1->unk2C.val * 0x40;
+    base = (u8 *)((u8 *)D_800CEBF4) + param_1->unk2C.val * 0x40;
     base[2] = base[2] - 8;
     if (guess_TickWaitTimer_2(param_1) != 0) {
         guess_FreeSmallObject((void *)param_1);

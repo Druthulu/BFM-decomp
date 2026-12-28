@@ -1283,7 +1283,7 @@ void *a0;
     s32 rem;
     s32 h;
     s32 val;
-    unsigned char *p;
+    u8 *p;
     s32 pad[4];
 
     r = rand();
@@ -1930,7 +1930,7 @@ s32 func_8017EB70(s32 arg0) {
     s32 i;
     u8 *p;
     u16 px, pz;
-    unsigned int *bp;
+    u32 *bp;
 
     v = ((s32 (*)(s32))func_8012CBA4)(arg0);
     if ((v & 0xFF) == 2) {
@@ -1955,7 +1955,7 @@ s32 func_8017EB70(s32 arg0) {
     for (i = 0; i < 0x60; i++, p += 0x10C) {
         if (((Unkstruct_801202A0 *)p)->unk0 != 0 && ((Unkstruct_801202A0 *)p)->unk58 != 0 && arg0 != (s32)p) {
             if (((s32 (*)(s32, s32))func_8012BC60)(arg0 + 4, (s32)(p + 4)) < 0x2400) {
-                bp = (unsigned int *)&buf;
+                bp = (u32 *)&buf;
                 func_8012B0B4(bp,
                               func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(p + 4)), 0x61);
                 d = *(s32 *)&buf;
@@ -3047,14 +3047,14 @@ void func_80180EB8(int a0)
     Unkstruct_801202A0 *v1;
 
     ((Unkstruct_801202A0 *)a0)->unk2 = 2;
-    cnt = *(unsigned short *)(a0 + 0x70) + 1;
-    *(unsigned short *)(a0 + 0x70) = cnt;
+    cnt = *(u16 *)(a0 + 0x70) + 1;
+    *(u16 *)(a0 + 0x70) = cnt;
 
     if (cnt < 7) {
         v1 = guess_SpawnActor(0x1EA, cnt, a0);
         if (v1 != 0) {
-            *(unsigned short *)((u8 *)v1 + 0xFE) = *(unsigned short *)(a0 + 0x36);
-            *(unsigned short *)((u8 *)v1 + 0x108) = (*(unsigned short *)(a0 + 0x70) - 1) << 9;
+            *(u16 *)((u8 *)v1 + 0xFE) = *(u16 *)(a0 + 0x36);
+            *(u16 *)((u8 *)v1 + 0x108) = (*(u16 *)(a0 + 0x70) - 1) << 9;
         }
     }
 
@@ -3063,12 +3063,12 @@ void func_80180EB8(int a0)
         if (cnt < 14) {
             v1 = guess_SpawnActor(0x1EA, cnt, a0);
             if (v1 != 0) {
-                *(unsigned short *)((u8 *)v1 + 0xFE) = *(unsigned short *)(a0 + 0x36);
+                *(u16 *)((u8 *)v1 + 0xFE) = *(u16 *)(a0 + 0x36);
             }
         }
     }
 
-    *(unsigned short *)(a0 + 0x70) = *(unsigned short *)(a0 + 0x70) - 1;
+    *(u16 *)(a0 + 0x70) = *(u16 *)(a0 + 0x70) - 1;
     func_8017F6E8(a0);
 }
 
@@ -3078,19 +3078,19 @@ void func_80180F88(int a0)
     int v1;
 
     ((Unkstruct_801202A0 *)a0)->unk2 = 0x11;
-    cnt = *(unsigned short *)(a0 + 0x70) + 1;
-    *(unsigned short *)(a0 + 0x70) = cnt;
+    cnt = *(u16 *)(a0 + 0x70) + 1;
+    *(u16 *)(a0 + 0x70) = cnt;
 
     if (cnt < 0x17) {
         v1 = (s32)guess_SpawnActor(0x1EA, cnt, a0);
         if (v1 != 0) {
-            *(unsigned short *)(v1 + 0xFE) = *(unsigned short *)(a0 + 0x36);
+            *(u16 *)(v1 + 0xFE) = *(u16 *)(a0 + 0x36);
             ((Unkstruct_801202A0 *)a0)->unk6C = v1;
-            *(unsigned short *)(v1 + 0x108) = (*(unsigned short *)(a0 + 0x70) - 0x11) << 9;
+            *(u16 *)(v1 + 0x108) = (*(u16 *)(a0 + 0x70) - 0x11) << 9;
         }
     }
 
-    *(unsigned short *)(a0 + 0x70) = *(unsigned short *)(a0 + 0x70) - 1;
+    *(u16 *)(a0 + 0x70) = *(u16 *)(a0 + 0x70) - 1;
     func_801801E4(a0);
 }
 
@@ -3485,7 +3485,7 @@ void func_80181AB8(s32 arg0) {
     case 1:
         if (v != 0) {
             if (func_80013328((s32)(v + 4), (s32)(arg0 + 4)) >= 0x60) {
-                func_8012B0B4((unsigned int *)&buf,
+                func_8012B0B4((u32 *)&buf,
                               func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(v + 4)),
                               0x60);
                 t = *(s32 *)&buf;

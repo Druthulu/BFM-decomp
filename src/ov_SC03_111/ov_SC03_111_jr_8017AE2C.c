@@ -539,10 +539,10 @@ void func_8017E15C(int param_1)
     iVar1 = ((Unkstruct_8011D030 *)param_1)->unk1C.s;
     ((Unkstruct_8011D030 *)param_1)->unk1C.s = iVar1 + 1;
     if (iVar1 < 0xc) {
-        *(unsigned short *)(param_1 + 0x12) = *(unsigned short *)(param_1 + 0x12) + 0xe0;
+        *(u16 *)(param_1 + 0x12) = *(u16 *)(param_1 + 0x12) + 0xe0;
     } else {
         ((Unkstruct_8011D030 *)param_1)->unk1C.s = 0;
-        *(unsigned short *)(param_1 + 2) = *(unsigned short *)(param_1 + 2) + 1;
+        *(u16 *)(param_1 + 2) = *(u16 *)(param_1 + 2) + 1;
     }
     func_8017E3F0(param_1);
     return;
@@ -642,9 +642,9 @@ void func_8017E23C(void *a0)
 
 void func_8017E3A4(int param_1)
 {
-    unsigned short uVar1;
-    uVar1 = *(unsigned short *)(param_1 + 0x12) - 0x100;
-    *(unsigned short *)(param_1 + 0x12) = uVar1;
+    u16 uVar1;
+    uVar1 = *(u16 *)(param_1 + 0x12) - 0x100;
+    *(u16 *)(param_1 + 0x12) = uVar1;
     if ((short)uVar1 > 0) {
         func_8017E3F0(param_1);
     } else {

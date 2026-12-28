@@ -1,0 +1,8 @@
+# T43.c3: the sites in src/ and include/ that keep a multi-word type or bare unsigned/signed. include/common.h (the typedefs) and include/psyq/ are outside the rule.
+file	line	spelling	reason
+include/struct_types.h	849	unsigned char	PsyQ libgs.h GsF_LIGHT, Sony's own definition
+include/struct_types.h	859	unsigned	PsyQ libgs.h GsOT_TAG, Sony's own definition
+include/struct_types.h	859	unsigned char	PsyQ libgs.h GsOT_TAG, Sony's own definition
+include/struct_types.h	879	unsigned long	PsyQ libgs.h GsOT, Sony's own definition
+include/struct_types.h	884	unsigned long	PsyQ libgs.h GsOT, Sony's own definition
+include/struct_types.h	885	unsigned long	PsyQ libgs.h GsOT, Sony's own definition

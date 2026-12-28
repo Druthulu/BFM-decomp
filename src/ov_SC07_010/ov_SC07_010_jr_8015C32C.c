@@ -1122,7 +1122,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 // @unstuck(P36): none — MATCH (unaligned 8-byte memcpy from global into stack buffer, then forward to callee)
 
 
-extern void *memcpy(void *dst, const void *src, unsigned int n);
+extern void *memcpy(void *dst, const void *src, u32 n);
 
 #include "../shared/ov/func_801634D8.h"
 

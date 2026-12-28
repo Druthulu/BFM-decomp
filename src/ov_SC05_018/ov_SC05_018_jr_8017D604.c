@@ -1055,7 +1055,7 @@ void func_8018069C(s32 a0) {
 
 
 void func_801807E8(void *arg0) {
-    extern unsigned short D_801E6508;
+    extern u16 D_801E6508;
     D_8018A97C[*(u16 *)((s32)arg0 + 0x2)]();
     D_801E6508++;
 }

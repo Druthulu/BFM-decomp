@@ -143,7 +143,7 @@ s32 func_8018FCE8(s32 arg0) {
             bp->tm = 0;
         }
         mp = (u8 *)D_801D0FC0;
-        ((void(*)(void *, unsigned))guess_BuildCircle12Points)(mp, 0x80);
+        ((void(*)(void *, u32))guess_BuildCircle12Points)(mp, 0x80);
         mp = 0;
         D_801D0FC0[0] = D_801CF0E8[0];
         D_801D0FC4[0] = D_801CF0EC[0];

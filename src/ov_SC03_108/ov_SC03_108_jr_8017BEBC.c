@@ -203,7 +203,7 @@ void func_8017D764(s32 a0) {
 void func_8017D898(int param_1)
 {
 
-    D_801847A8[*(unsigned short *)(param_1 + 2)]();
+    D_801847A8[*(u16 *)(param_1 + 2)]();
     ((void (*)(int))guess_UpdateActorModelMatrix)(param_1);
     return;
 }

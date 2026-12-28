@@ -6,9 +6,9 @@ void func_8017C1DC(Unkstruct_8011D030 *param_1)
 
     addr = (int)param_1->unk20.p;
     if (param_1->unk1C.u & 1) {
-        *(unsigned int *)(addr + 4) = *(unsigned int *)(addr + 4) | 0x80000000;
+        *(u32 *)(addr + 4) = *(u32 *)(addr + 4) | 0x80000000;
     } else {
-        *(unsigned int *)(addr + 4) = *(unsigned int *)(addr + 4) & 0x7fffffff;
+        *(u32 *)(addr + 4) = *(u32 *)(addr + 4) & 0x7fffffff;
     }
     if (guess_TickWaitTimer_2(param_1) != 0) {
         ((void (*)(void *))guess_FreeSmallObject)(param_1);

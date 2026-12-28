@@ -256,7 +256,7 @@ void func_8017EF84(s32 a0) {
 
 void func_8017F0D8(int param_1)
 {
-    D_80199DE4[*(unsigned short *)(param_1 + 2)]();
+    D_80199DE4[*(u16 *)(param_1 + 2)]();
     ((void (*)(int))func_8012DFD4)(param_1);
     return;
 }
@@ -1575,7 +1575,7 @@ void func_80181DCC(s32 a0) {
     s32 i;
     s16 *mover;
     s32 off;
-    unsigned int *offp;
+    u32 *offp;
     s32 ang;
     s32 v0;
     SVECTOR sp10;
@@ -1584,7 +1584,7 @@ void func_80181DCC(s32 a0) {
     e = guess_g_ObjectTable;
     i = 0;
     mover = (s16 *)(a0 + 4);
-    offp = (unsigned int *)&off;
+    offp = (u32 *)&off;
     for (; i < 0x60; i++, e++) {
         if (e->unk0 == 0x17F && a0 != (s32)e &&
             func_8012BC60((VECTOR *)mover, (VECTOR *)&e->unk4.i.lo) < 0x1000) {

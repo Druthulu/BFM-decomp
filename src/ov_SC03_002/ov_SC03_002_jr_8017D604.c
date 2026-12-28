@@ -720,7 +720,7 @@ void func_80180014(void) {
 
 void func_8018023C(int param_1)
 {
-    D_801897EC[*(unsigned char *)(param_1 + 0x216)]();
+    D_801897EC[*(u8 *)(param_1 + 0x216)]();
     func_801805B0(param_1, *(s16 *)(param_1 + 0x20C));
     return;
 }

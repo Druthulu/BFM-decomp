@@ -703,7 +703,7 @@ void func_8017FCD0(s32 a0) {
 
 void func_801800E4(int param_1)
 {
-    D_80188514[*(unsigned short *)(param_1 + 2)]();
+    D_80188514[*(u16 *)(param_1 + 2)]();
     ((void (*)(int))func_8012C0EC)(param_1);
     return;
 }
@@ -807,7 +807,7 @@ s32 func_80188250_body(s32 a0) __asm__("func_8018035C");
 s32 func_80188250_body(s32 a0) {
     u8 *p;
     s16 *self4;
-    unsigned int *sc;
+    u32 *sc;
     s32 i;
     s32 ang;
     s16 v10[4];  /* sp+0x10 */
@@ -817,7 +817,7 @@ s32 func_80188250_body(s32 a0) {
     p = guess_g_ObjectTable;
     i = 0;
     self4 = (s16 *)(a0 + 4);
-    sc = (unsigned int *)sp20;
+    sc = (u32 *)sp20;
     do {
         if (((Unkstruct_801202A0 *)a0)->unk0 == ((Unkstruct_801202A0 *)p)->unk0 && (u8 *)a0 != p) {
             if (func_8012BC60(self4, (VECTOR *)(p + 4)) < 0x1000) {
@@ -859,8 +859,8 @@ void func_801804F8(int param_1)
     if (((Unkstruct_801202A0 *)param_1)->extD.kSC02_016_80181AE8.unk106 == 0) {
         func_8002A04C(param_1);
     }
-    if (*(unsigned short *)(param_1 + 0x70) & 1) {
-        val = *(unsigned short *)((Unkstruct_801202A0 *)param_1)->unk78;
+    if (*(u16 *)(param_1 + 0x70) & 1) {
+        val = *(u16 *)((Unkstruct_801202A0 *)param_1)->unk78;
         ((Unkstruct_801202A0 *)param_1)->unk2 = 0xF;
         ((Unkstruct_801202A0 *)param_1)->unk76 = val;
         prims = (int *)((Unkstruct_801202A0 *)param_1)->unk20.p;
@@ -869,9 +869,9 @@ void func_801804F8(int param_1)
         ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk10.w.unk12.u =
             ((Unkstruct_801202A0 *)param_1)->unk68->unkC.u;
         ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk2C.u &= ~0x10;
-        ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u = *(unsigned short *)(param_1 + 0x88);
-        ((Unkstruct_801202A0 *)param_1)->unk8.i.hi.u = *(unsigned short *)(param_1 + 0x8A);
-        ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u = *(unsigned short *)(param_1 + 0x8C);
+        ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u = *(u16 *)(param_1 + 0x88);
+        ((Unkstruct_801202A0 *)param_1)->unk8.i.hi.u = *(u16 *)(param_1 + 0x8A);
+        ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u = *(u16 *)(param_1 + 0x8C);
         guess_UpdateActorModelMatrix(param_1);
         ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C &= ~1;
         ((Unkstruct_801202A0 *)param_1)->unkC1 = 0;
@@ -1101,7 +1101,7 @@ void func_80180BD8(s32 a0)
     s32 off;
     void *target;
     s32 b178arg;
-    unsigned short *p;
+    u16 *p;
 
     st = ((Unkstruct_801202A0 *)a0)->unk34;
     switch (st) {
@@ -1138,9 +1138,9 @@ void func_80180BD8(s32 a0)
         {
             register s32 newval __asm__("$6");  // !FAKE: pin $6 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-copy-pref
 
-            p = (unsigned short *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x12);
+            p = (u16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x12);
             newval = *p + v;
-            *p = (unsigned short)newval;
+            *p = (u16)newval;
         }
         guess_SetForwardVelocity(a0, b178arg);
 

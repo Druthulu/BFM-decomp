@@ -222,7 +222,7 @@ void func_801811A4(s32 param_1) {
 
 void func_801813C8(int param_1)
 {
-    D_801AD508[*(unsigned short *)(param_1 + 2)]();
+    D_801AD508[*(u16 *)(param_1 + 2)]();
     ((void (*)(int))func_8012B414)(param_1);
     return;
 }
