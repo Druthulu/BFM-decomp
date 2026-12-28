@@ -4,7 +4,6 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 #include "common.h"
 
@@ -112,8 +111,6 @@ extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* align-1 4-byte block (cookbook §160a): the lwl/lwr + swl/swr pair is emit_block_move
  * on a type whose alignment is 1. */
-
-extern void RotTransSV(void *, void *, void *);
 
 extern Blip_8018F694 D_801D57F0[];
 extern CVECTOR D_801D3B14[];

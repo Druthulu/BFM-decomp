@@ -5,7 +5,6 @@
  * Names ledger: config/names.tsv guess_StartActorSequenceById */
 s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1)
 {
-    extern s32 guess_LookupIdValue(s32 *a0, s32 a1);
     void *p;
     p = (void *)guess_LookupIdValue(a0->unkBC, a1);
     if (p != 0) {

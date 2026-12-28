@@ -11,7 +11,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern s32 D_80126B5C;
 extern s32 guess_TestGameFlag(s32 a0);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s32 guess_TestGameFlag(s32);
@@ -127,8 +126,6 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 
 // @class: struct
 // @unstuck(P36): none — MATCH (62 ins)
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* short-only (align 2) struct -> the 8-byte struct copy emits lwl/lwr/swl/swr */
 
@@ -1222,7 +1219,6 @@ void func_8017F018(s32 a0) {
 
 void func_8017F0EC(s32 a0) {
     extern s32 func_800132BC(void *a0, void *a1);
-    extern s32 D_80126B5C;
     extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
     extern u16 D_801C8B64_arg __asm__("D_801C8B64");  /* a class-E declaration alias (deferred to the structs phase, like R26): D_801C8B64 (guess_SetPlayerHit's 6th argument) — cse2 would reuse the pre-call address pseudo across VectorNormalSS (cse.c:6776-6803, exp_equiv_p compares SYMBOL_REF names by pointer) (P36 S104 e33 minimum-lever) */
     u16 sp18[3];

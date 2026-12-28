@@ -13,7 +13,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
          /* 16-byte stride array element */
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern void func_800139C8(s32 a0, void *a1, void *a2);
@@ -24,30 +23,10 @@ extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
 extern void func_80178BF8(void);
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #define SHARED_FN func_8017BEBC
 #include "../shared/ov/model_parts_draw.h"
 #undef SHARED_FN
-
-
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 #define SHARED_FN func_8017CD9C
 #include "../shared/ov/model_glow_and_light_dirs.h"

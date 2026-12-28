@@ -12,7 +12,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s16 D_8011DB0C;
@@ -20,22 +19,6 @@ extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv gues
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #define SHARED_FN func_8017C8D0
 #include "../shared/ov/model_parts_draw.h"
@@ -300,7 +283,6 @@ extern s32 D_8019B7B8;
 
 void func_8017DC80(void)
 {
-    extern void func_80052E38(void *);
 
     long flag;      /* sp+0x10 */
     long sxy0;      /* sp+0x14 */
@@ -642,8 +624,6 @@ void func_8017E37C(u8 *dst, u8 *src1, u8 *src2, u8 *src3)
     *(u32 *)(((Unkstruct_8017E37C *)dst)->unk34.u + 0x30) = (u32)dst;
 }
 
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
 void func_8017E4D8(void *arg, void *b, void *c, void *d, void *e) {
     s16 sv[4][4];
     MTX_8017E4D8 mat;
@@ -826,7 +806,6 @@ void func_8017E7E8(void *arg0) {
 }
 
 extern void func_800139C8(s32 a0, void *a1, void *a2);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_8017E97C(s32 a0, s32 a1) {
 
@@ -2008,7 +1987,6 @@ void func_80180F7C(s32 a0, void *a1)
 
 void func_80181394(s32 a0, s16 *param_2, s32 a2)
 {
-    extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
     extern u8   D_8019F060[];
 
     MTX_80181394 m1;            /* sp+0x10 */
@@ -2597,7 +2575,6 @@ void func_8018267C(void *a0)
 
 void func_80182818(void *a0)
 {
-    extern void RotTransSV(void *a0, void *a1, void *a2);
 
     SVECTOR sv;
     u8 buf[36];
@@ -2664,8 +2641,6 @@ void func_80182940(s32 param_1)
 
 void func_801829F0(s32* a0)
 {
-    extern void RotTransSV(void *a0, void *a1, void *a2);
-
 
     u8 buf[32];
     Vec3s sv;
@@ -3073,7 +3048,6 @@ void func_801831FC(s32 param_1)
  *  - frame 0x70 with v/n/m = 48 bytes of aggregates: the missing 16 bytes are dead temps
  *    gcc already allocates for this body -- a pad[4] OVERSHOOTS to 0x80 (cookbook S226-1).
  */
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_80183458(s32 a0) {
     u16 v[4];   /* sp+0x10: SVECTOR, transformed offset */
@@ -3198,9 +3172,6 @@ void func_80183458(s32 a0) {
         guess_FreeActor((void *)a0);
     }
 }
-
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_801838FC(void *a0) {
     u16 m[3];
@@ -3854,7 +3825,6 @@ void func_801849AC(s32 arg0)
 
     extern s32 D_800A5E60;
     extern s32 D_800A651C;
-    extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
     Blk32_8018AA98_801849AC m;                    /* sp+0x10 */
     s16 sv[4];                           /* sp+0x30 */
@@ -4235,8 +4205,6 @@ void func_8018503C(void) {
  *  removing it costs 6 insns and two extra callee-saved registers.
  */
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
 /* 0x10-byte-stride record table at D_8019FD7C (same table as func_8018AD5C) */
 
       /* the 0x20-byte matrix */
@@ -4410,8 +4378,6 @@ void func_80185150(s32 a0) {
  * The `sll/sra 16` pair lands AFTER the first call (a0 lives in $s0 across it),
  * which is the cast-at-use-site form: an s32 parameter narrowed at the call.
  */
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_80185684(s32 a0, void *a1, void *a2) {
     s32 m[8];

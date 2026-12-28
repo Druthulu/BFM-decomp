@@ -19,7 +19,6 @@ extern void func_80015954(SVECTOR *a0, s32 a1);
 s32 func_801497A8(Unkstruct_80126B58 *a0);
 void func_801599A4(Unkstruct_80126B58 *a0);
 void func_80149864(s32 *);
-extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 
 #include "../shared/ov/func_80171B4C.h"
 
@@ -875,8 +874,6 @@ extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 //            sum = i4;  i4 = i6 + sum;
 //        target(i4) != op1(sum) at EXPAND time so no swap; cse then folds sum back and deletes the copy.
 //        => `addu $a1,$s0,$v0`.  MATCH.
-
-extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 
 #include "../shared/ov/func_80176218.h"
 

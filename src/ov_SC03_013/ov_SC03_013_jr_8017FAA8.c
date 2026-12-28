@@ -4,7 +4,6 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 static inline void bandsetup(SVECTOR2 *o, SVECTOR2 *out);
 
 void func_8017FAA8(s32 param_1) {
@@ -167,8 +166,6 @@ s32 func_8017FF6C(s32 arg0)
  * The `sll/sra 16` pair lands AFTER the first call (a0 lives in $s0 across it),
  * which is the cast-at-use-site form: an s32 parameter narrowed at the call.
  */
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_8017FF84(s32 a0, void *a1, void *a2) {
     s32 m[8];

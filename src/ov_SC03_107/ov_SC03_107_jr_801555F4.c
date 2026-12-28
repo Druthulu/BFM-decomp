@@ -12,7 +12,6 @@ s32 func_8012EF70(SVECTOR *a0, Vec3s *a1);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s16 g_PlayerHp;
 extern void func_800139C8(s32 a0, void *a1, void *a2);
-extern s32 func_8014ED28(Unkstruct_80126B58 *a0);
 
 extern s32 guess_TestGameFlag(s32 arg);
 
@@ -189,8 +188,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 //   a 16-byte UNREFERENCED stack local (no sp refs anywhere in the body) — gcc-2.7.2 does NOT
 //   dead-strip an aggregate local even at -O2, so a dead `int frame_pad[4]` reproduces vars=16
 //   (.frame $sp,48: vars=16, regs=3, args=16) with zero body footprint. match_one => MATCH.
-
-extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 
 #include "../shared/ov/func_8015795C.h"
 

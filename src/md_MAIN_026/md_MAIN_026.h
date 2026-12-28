@@ -5,7 +5,6 @@
 #include "game.h"
 
 extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
-extern u8 D_80078EC1;
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern void (*D_800CBB10[])(void);
 extern void (*D_800CBB24[])(void);
@@ -23,7 +22,6 @@ extern u8 D_800CBBDD;
 extern u8 D_800CBBDE;
 extern u8 D_800CBBDF;
 
-extern void func_800174DC(void *);
 extern void func_800CAEC0(Unkstruct_80126B58 *);
 extern void func_800CB098(Unkstruct_80126B58 *);
 extern void func_800CB108(s32 *);

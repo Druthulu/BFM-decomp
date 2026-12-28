@@ -14,7 +14,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80015954(SVECTOR *a0, s32 a1);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern void func_80147364(u16, s32);
 extern void func_80147364(u16 a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 a0);
@@ -23,22 +22,6 @@ extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32);
 extern int func_800D0F8C(int a0);
 extern void func_80178BF8(void);
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #define SHARED_FN func_8017BEBC
 #include "../shared/ov/model_parts_draw.h"
@@ -76,10 +59,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 #undef SHARED_FN
 
 #include "../shared/ov/func_8017D098__d560c2de.h"
-
-
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 #define SHARED_FN func_8017D0B8
 #include "../shared/ov/model_glow_and_light_dirs.h"
@@ -2111,8 +2090,6 @@ void func_80182180(void *arg0) {
 
 extern MATRIX aD800AE620 __asm__("D_800AE620");
 
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
 #define SHARED_FN func_801821C4
 #include "../shared/ov/cls_03b488b0bf60.h"
 #undef SHARED_FN
@@ -2942,8 +2919,6 @@ s32 func_80183820(s32 arg0) {
 #include "../shared/ov/cls_5f7b60c41051.h"
 #undef SHARED_FN
 
-extern void ApplyMatrixSV(void *m, void *vin, void *vout);
-
 #define SHARED_FN func_8018395C
 #include "../shared/ov/cls_258b42413985.h"
 #undef SHARED_FN
@@ -3030,8 +3005,6 @@ void func_80183A88(s32 arg0, s32 arg1) {
 #define SHARED_FN func_80183BE4
 #include "../shared/ov/cls_08484c830742.h"
 #undef SHARED_FN
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 void func_80183C54(s32 param_1)
 {
@@ -3172,7 +3145,6 @@ void func_80183F24(s32 a0) {
 
 void func_80183FE8(s32 param_1) {
 
-    extern s32 D_80126B5C;
     s32 iVar1;
     VECTOR in;
     Rot1CDC rot;
@@ -4220,8 +4192,6 @@ void func_80185CC8(s32 a0) {
  * visible in the destination TU via ../shared/engine_core.h; a fresh tag is used here
  * only so the standalone match_one compile (no engine_core.h on its -I path) works. */
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
 void func_80185DA8(s32 a0) {
 
     extern u8 D_801BD950[];
@@ -4965,7 +4935,6 @@ void func_80187174(s32 *s0)
 void func_801871EC(s32 a0)
 {
 
-    extern s32 D_80126B5C;
     s16 sp10[4];
     s32 v0;
 

@@ -16,27 +16,10 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void func_80147364(u16, s32);
 extern void func_80147364(u16 a0, s32 a1);
-extern s32 D_80126B5C;
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern u16 D_801270C0;
 extern void func_80178BF8(void);
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #define SHARED_FN func_8017C294
 #include "../shared/ov/model_parts_draw.h"
@@ -310,8 +293,6 @@ void func_8017DA3C(s32 param_1)
         }
     }
 }
-
-extern s32 D_80126B5C;
 
 void func_8017DBB0(s32 param_1)
 {
@@ -2141,7 +2122,6 @@ void func_80180CA8(s32 a0)
 // field is 0xe2 instead of 0x102. Confirmed against the target .s: no reference anywhere to 0xfc,
 // 0x64, or 0x102/0x20 offsets; the gate compare is `lh $v1, 0xE2($s0)` / `sh $v1(=0xA), 0xE2($s0)`.
 
-extern void func_8002A790(int);
 extern void func_80131E00(int, int);
 
 void func_801810AC(int param_1)
@@ -2855,7 +2835,6 @@ void func_80181EE0(s32 a0)
 //   hoists into the branch delay slot; (4) 0x76 read UNSIGNED (lhu) in the subtract, SIGNED (lh) in
 //   the `< 1` test.
 
-extern void func_8002A790(int);
 extern void func_80131E00(int, int);
 
 void func_801821F8(int param_1)

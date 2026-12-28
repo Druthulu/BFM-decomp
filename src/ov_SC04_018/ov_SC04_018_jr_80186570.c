@@ -673,7 +673,6 @@ void func_801877B0(void) {
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     extern s16 xa __asm__("guess_g_MenuPanel"); // Names ledger: config/names.tsv guess_g_MenuPanel
     extern s16 guess_GetMenuPanelCursorIndex(s32 a0);
-    extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 
     s32 pad[2];
     s32 v;

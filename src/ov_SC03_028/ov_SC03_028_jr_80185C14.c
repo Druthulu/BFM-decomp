@@ -6,8 +6,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
  /* 0x1C */
  /* 0x1D0 */
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern void RotTransSV(void *a0, void *a1, void *a2);
 extern s32 D_801EC44C;
 extern s32 D_801EC44C;
 extern s32 D_801EC450;
@@ -766,7 +764,6 @@ skip_escape:;
 #include "common.h"
 
 /* ---- decls copied verbatim from the destination TU (src/ov_SC03_028/ov_SC03_028_jr_8017DF98.c) ---- */
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* ---- new decls (not present elsewhere in the TU) ---- */
 
@@ -1176,8 +1173,6 @@ void func_80187AB0(void *a0) {
 
 
 #include "common.h"
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_80187B04(s32 param_1) {
     s32 iVar3;

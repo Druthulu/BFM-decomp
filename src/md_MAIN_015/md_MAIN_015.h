@@ -5,7 +5,6 @@
 #include "game.h"
 
 extern u8 guess_g_RumblePatternShort; // Names ledger: config/names.tsv guess_g_RumblePatternShort
-extern u8 D_80078EC1;
 extern s32 D_800CBAC0[];
 extern s32 D_800CBAE0[];
 extern s32 D_800CBB00[];

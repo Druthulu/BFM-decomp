@@ -1040,8 +1040,6 @@ void func_8018A618(s32 arg0) {
 #include "../shared/ov/cls_d596d36c3d83.h"
 #undef SHARED_FN
 
-extern void guess_AddVelocityToPos(S800D22E4 *);
-
 #define SHARED_FN func_8018A6E0
 #include "../shared/multi/cls_9d74594f1906.h"
 #undef SHARED_FN

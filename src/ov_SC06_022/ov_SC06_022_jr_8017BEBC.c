@@ -1964,7 +1964,6 @@ void func_80180838(void *a0)
 
 void func_801809F4(s32 p) {
 
-    extern s32 D_80126B5C;
     s32 vec[3];
     s32 e;
     s32 r;

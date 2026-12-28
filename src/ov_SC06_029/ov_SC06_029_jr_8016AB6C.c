@@ -8,7 +8,6 @@
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80015954(SVECTOR *a0, s32 a1);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 
@@ -240,8 +239,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
    /* 8 bytes */
                  /* 32 bytes */
 
-extern void ApplyMatrixSV(void *a, void *b, void *c);
-
 #include "../shared/ov/func_8016D1D8.h"
 
 #define SHARED_FN func_8016D428
@@ -412,8 +409,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
  * => u8[]. engData_80181FC0 is halfword-indexed (`sll $s0,$s0,1` + `lhu`) => u16[].
  * `*(s16 *)(p + 4) = -0xD7` emits `addiu $v0,$zero,-0xD7`; 0xFF29 as a u16 would not.
  */
-
-extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 
 #include "../shared/ov/func_8016E9EC.h"
 

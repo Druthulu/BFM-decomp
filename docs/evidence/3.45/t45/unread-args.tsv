@@ -1,51 +1,51 @@
-callee	declared_at	declared	words_declared	words_proven	sites_proven/total	sites_unset	cite
-func_8001AA98	src/shared/multi/cls_767854057419.h:3	void (void)	0	1	2/2	0	md_MAIN_007:0x800CF070 addiu $a0, $a0, -0x1204
-func_8001D388	src/800.c:7720	void (Unkstruct_800B5BD8 *param_1)	1	2	6/6	0	main:0x8001D208 addiu $a1, $sp, 0x10
-func_80021050	src/800.c:10035	void (void)	0	1	1/1	0	main:0x80020208 lw $a0, 0xD0($sp)
-func_800CB428	src/md_MAIN_031/md_MAIN_031.c:204	void (void *a0)	1	3	3/3	0	md_MAIN_031:0x800CB0E4 addu $a2, $s0, $zero
-func_800CB4AC	src/md_MAIN_022/md_MAIN_022.c:220	void (void)	0	1	1/1	0	md_MAIN_022:0x800CB148 addu $a0, $s0, $zero
-func_800CD6D4	src/shared/multi/cls_767854057419.h:3	void (void)	0	2	2/2	0	md_MAIN_043:0x800CD540 addu $a1, $s3, $zero
-func_80142A80	src/shared/ov/func_80142A80.h:2	void (void)	0	1	141/141	0	ov_MAIN_012:0x80142A68 addu $a0, $s0, $zero
-func_80149FA8	src/shared/multi/cls_767854057419.h:3	void (void)	0	1	282/282	0	ov_MAIN_012:0x80159CCC addu $a0, $s0, $zero
-func_8014B2F8	src/shared/ov/func_8014B2F8.h:3	void (void)	0	1	282/424	0	ov_MAIN_012:0x8014B2B4 addiu $a0, $a0, 0x6B58
-func_8014B33C	src/shared/ov/func_8014B33C.h:3	void (void)	0	1	1/142	0	md_MAIN_030:0x800CAEF0 addu $a0, $s0, $zero
-func_8014B4C4	src/shared/ov/func_8014B4C4.h:3	void (void)	0	1	141/141	0	ov_MAIN_012:0x8014B178 addu $a0, $s0, $zero
-func_8014BEC0	src/shared/ov/func_8014BEC0.h:3	void (void)	0	1	144/145	0	ov_MAIN_012:0x801595DC addu $a0, $s2, $zero
-func_80151878	src/shared/multi/cls_767854057419.h:3	void (void)	0	1	141/141	0	ov_MAIN_012:0x80151828 addu $a0, $s0, $zero
-func_80153C18	src/shared/ov/func_80153C18.h:3	void (void)	0	1	1692/1692	0	ov_MAIN_012:0x801516D8 addu $a0, $s0, $zero
-func_80159464	src/shared/ov/func_80159464.h:2	int (void)	0	1	564/564	0	ov_MAIN_012:0x801586B4 addu $a0, $s0, $zero
-func_8015E588	src/shared/ov/func_8015E588.h:2	void (void)	0	1	141/141	0	ov_MAIN_012:0x8015E2D0 addu $a0, $s0, $zero
-func_80162CC4	src/shared/multi/cls_767854057419.h:3	void (void)	0	1	141/141	0	ov_MAIN_012:0x80162B9C addu $a0, $s0, $zero
-func_80165910	src/shared/ov/func_80165910.h:3	int (void)	0	1	5/12	0	md_MAIN_017:0x800CAED8 addu $a0, $s0, $zero
-func_80171238	src/shared/ov/func_80171238.h:3	void (void)	0	1	141/141	0	ov_MAIN_012:0x80171220 addu $a0, $s0, $zero
-func_8017C338	src/shared/multi/cls_767854057419.h:3	void (void)	0	1	2/2	0	ov_SC01_005:0x8017C2DC addu $a0, $s0, $zero
-func_8017D4C4	src/ov_SC03_007/ov_SC03_007_jr_8017AE2C.c:273	void (void)	0	1	1/1	0	ov_SC03_007:0x8017D4AC addu $a0, $s0, $zero
-func_8017DC18	src/ov_SC06_033/ov_SC06_033_jr_8017C24C.c:291	void (void)	0	2	1/1	0	ov_SC06_033:0x8017DA4C addu $a1, $s0, $zero
-func_8017DD9C	src/shared/multi/cls_767854057419.h:3	void (void)	0	1	1/1	0	ov_SC03_092:0x8017DD84 addu $a0, $s0, $zero
-func_8017DDE0	src/shared/multi/cls_767854057419.h:3	void (void)	0	1	1/1	0	ov_SC05_009:0x8017DDC8 addu $a0, $s0, $zero
-func_8017DE70	src/shared/multi/cls_767854057419.h:3	void (void)	0	1	1/1	0	ov_SC05_007:0x8017DE58 addu $a0, $s0, $zero
-func_8017DF04	src/ov_SC07_007/ov_SC07_007_jr_8017BEBC.c:481	void (void)	0	1	7/8	0	ov_SC07_007:0x8017D718 addu $a0, $s1, $zero
-func_8017DF54	src/ov_SC03_010/ov_SC03_010_jr_8017C730.c:401	void (void)	0	1	1/1	0	ov_SC03_010:0x8017DF3C addu $a0, $s0, $zero
-func_8017E26C	src/ov_SC04_016/ov_SC04_016_jr_8017BEBC.c:684	void (void)	0	1	1/1	0	ov_SC04_016:0x8017F2F0 addu $a0, $s0, $zero
-func_8017E70C	src/ov_SC07_010/ov_SC07_010_jr_8017AE2C.c:821	void (void)	0	1	1/1	0	ov_SC07_010:0x8017E3B0 addu $a0, $s0, $zero
-func_8017EBE0	src/shared/multi/cls_767854057419.h:3	void (void)	0	1	1/1	0	ov_SC04_000:0x8017EBC8 addu $a0, $s0, $zero
-func_8017EF4C	src/shared/multi/cls_767854057419.h:3	void (void)	0	1	1/1	0	ov_SC03_097:0x8017EF34 addu $a0, $s0, $zero
-func_80180930	src/shared/ov/cls_4f69ede75c50.h:2	void (void)	0	1	1/1	0	ov_SC02_028:0x80180918 addu $a0, $s0, $zero
-func_80181224	src/ov_SC07_010/ov_SC07_010_jr_8017AE2C.c:2199	void (void)	0	1	2/2	0	ov_SC07_010:0x80180D54 addu $a0, $s0, $zero
-func_80181388	src/shared/multi/cls_767854057419.h:3	void (void)	0	1	1/1	0	ov_SC03_089:0x80181370 addu $a0, $s0, $zero
-func_801813C8	src/shared/multi/cls_767854057419.h:3	void (void)	0	1	1/1	0	ov_SC03_090:0x801813B0 addu $a0, $s0, $zero
-func_801813D0	src/ov_SC07_010/ov_SC07_010_jr_8017AE2C.c:2253	void (void)	0	1	1/1	0	ov_SC07_010:0x8018137C addu $a0, $s0, $zero
-func_80181DEC	src/ov_SC02_031/ov_SC02_031_jr_8017AE2C.c:1731	void (s16 *param_1)	1	2	2/2	0	ov_SC02_031:0x80181BE8 addu $a1, $s0, $zero
-func_80181E38	src/ov_SC07_007/ov_SC07_007_jr_8017BEBC.c:2981	void (s32 a0)	1	2	2/2	0	ov_SC07_007:0x80181C34 lw $a1, 0x79B0($a1)
-func_80181E98	src/shared/multi/cls_767854057419.h:3	void (void)	0	1	1/1	0	ov_SC06_000:0x80181694 addu $a0, $s0, $zero
-func_801821E0	src/shared/multi/cls_767854057419.h:3	void (void)	0	1	1/1	0	ov_SC03_091:0x801821C8 addu $a0, $s0, $zero
-func_80182828	src/shared/ov/cls_4f69ede75c50.h:2	void (void)	0	1	1/1	0	ov_SC02_027:0x80182810 addu $a0, $s0, $zero
-func_80182CB4	src/shared/ov/cls_cdf718580b0f.h:3	void (void)	0	1	2/2	0	ov_SC02_000:0x80182A9C addu $a0, $s0, $zero
-func_801843DC	src/ov_SC03_105/ov_SC03_105_jr_80181C84.c:1271	void (void)	0	1	2/2	0	ov_SC03_105:0x80182148 addu $a0, $s1, $zero
-func_80185520	src/ov_SC06_000/ov_SC06_000_jr_8017AE2C.c:4265	void (void *a0)	1	2	2/2	0	ov_SC06_000:0x80185380 addu $a1, $s1, $zero
-func_801860F4	src/ov_SC02_005/ov_SC02_005_jr_80185E80.c:113	int (s16 *arg0)	1	2	1/1	0	ov_SC02_005:0x80185F34 sra $a1, $a1, 16
-func_80186BB8	src/ov_SC02_005/ov_SC02_005_jr_80185E80.c:594	void (void)	0	1	6/6	0	ov_SC02_005:0x801826C0 addu $a0, $s0, $zero
-func_801873C8	src/ov_SC03_105/ov_SC03_105_jr_80186DDC.c:192	void (void)	0	1	1/1	0	ov_SC03_105:0x80186310 addu $a0, $s2, $zero
-func_8018C58C	src/shared/multi/cls_767854057419.h:3	void (void)	0	1	1/1	0	ov_SC03_006:0x8018C530 addu $a0, $s0, $zero
-func_801A2C88	src/md_SC07_004/md_SC07_004.c:1393	void (void)	0	1	4/4	0	md_SC07_004:0x801A2574 addu $a0, $s1, $zero
-func_801A2CA4	src/md_SC07_004/md_SC07_004.c:1401	void (void)	0	1	4/4	0	md_SC07_004:0x801A257C addu $a0, $s1, $zero
+callee	declared_at	declared	words_declared	words_proven	sites_proven/total	sites_unset	cite	status
+func_8001AA98	src/shared/multi/cls_767854057419.h:3	void (void)	0	1	2/2	0	md_MAIN_007:0x800CF070 addiu $a0, $a0, -0x1204	done 16a1fdf29e
+func_8001D388	src/800.c:7720	void (Unkstruct_800B5BD8 *param_1)	1	2	6/6	0	main:0x8001D208 addiu $a1, $sp, 0x10	done 16a1fdf29e
+func_80021050	src/800.c:10035	void (void)	0	1	1/1	0	main:0x80020208 lw $a0, 0xD0($sp)	done 16a1fdf29e
+func_800CB428	src/md_MAIN_031/md_MAIN_031.c:204	void (void *a0)	1	3	3/3	0	md_MAIN_031:0x800CB0E4 addu $a2, $s0, $zero	done 16a1fdf29e
+func_800CB4AC	src/md_MAIN_022/md_MAIN_022.c:220	void (void)	0	1	1/1	0	md_MAIN_022:0x800CB148 addu $a0, $s0, $zero	done 16a1fdf29e
+func_800CD6D4	src/shared/multi/cls_767854057419.h:3	void (void)	0	2	2/2	0	md_MAIN_043:0x800CD540 addu $a1, $s3, $zero	done 16a1fdf29e
+func_80142A80	src/shared/ov/func_80142A80.h:2	void (void)	0	1	141/141	0	ov_MAIN_012:0x80142A68 addu $a0, $s0, $zero	done 16a1fdf29e
+func_80149FA8	src/shared/multi/cls_767854057419.h:3	void (void)	0	1	282/282	0	ov_MAIN_012:0x80159CCC addu $a0, $s0, $zero	done 16a1fdf29e
+func_8014B2F8	src/shared/ov/func_8014B2F8.h:3	void (void)	0	1	282/424	0	ov_MAIN_012:0x8014B2B4 addiu $a0, $a0, 0x6B58	done 16a1fdf29e
+func_8014B33C	src/shared/ov/func_8014B33C.h:3	void (void)	0	1	1/142	0	md_MAIN_030:0x800CAEF0 addu $a0, $s0, $zero	done 16a1fdf29e
+func_8014B4C4	src/shared/ov/func_8014B4C4.h:3	void (void)	0	1	141/141	0	ov_MAIN_012:0x8014B178 addu $a0, $s0, $zero	done 16a1fdf29e
+func_8014BEC0	src/shared/ov/func_8014BEC0.h:3	void (void)	0	1	144/145	0	ov_MAIN_012:0x801595DC addu $a0, $s2, $zero	done 16a1fdf29e
+func_80151878	src/shared/multi/cls_767854057419.h:3	void (void)	0	1	141/141	0	ov_MAIN_012:0x80151828 addu $a0, $s0, $zero	done 16a1fdf29e
+func_80153C18	src/shared/ov/func_80153C18.h:3	void (void)	0	1	1692/1692	0	ov_MAIN_012:0x801516D8 addu $a0, $s0, $zero	done 16a1fdf29e
+func_80159464	src/shared/ov/func_80159464.h:2	int (void)	0	1	564/564	0	ov_MAIN_012:0x801586B4 addu $a0, $s0, $zero	done 16a1fdf29e
+func_8015E588	src/shared/ov/func_8015E588.h:2	void (void)	0	1	141/141	0	ov_MAIN_012:0x8015E2D0 addu $a0, $s0, $zero	done 16a1fdf29e
+func_80162CC4	src/shared/multi/cls_767854057419.h:3	void (void)	0	1	141/141	0	ov_MAIN_012:0x80162B9C addu $a0, $s0, $zero	done 16a1fdf29e
+func_80165910	src/shared/ov/func_80165910.h:3	int (void)	0	1	5/12	0	md_MAIN_017:0x800CAED8 addu $a0, $s0, $zero	done 16a1fdf29e
+func_80171238	src/shared/ov/func_80171238.h:3	void (void)	0	1	141/141	0	ov_MAIN_012:0x80171220 addu $a0, $s0, $zero	done 16a1fdf29e
+func_8017C338	src/shared/multi/cls_767854057419.h:3	void (void)	0	1	2/2	0	ov_SC01_005:0x8017C2DC addu $a0, $s0, $zero	done 16a1fdf29e
+func_8017D4C4	src/ov_SC03_007/ov_SC03_007_jr_8017AE2C.c:273	void (void)	0	1	1/1	0	ov_SC03_007:0x8017D4AC addu $a0, $s0, $zero	open: with its stage
+func_8017DC18	src/ov_SC06_033/ov_SC06_033_jr_8017C24C.c:291	void (void)	0	2	1/1	0	ov_SC06_033:0x8017DA4C addu $a1, $s0, $zero	open: with its stage
+func_8017DD9C	src/shared/multi/cls_767854057419.h:3	void (void)	0	1	1/1	0	ov_SC03_092:0x8017DD84 addu $a0, $s0, $zero	open: with its stage
+func_8017DDE0	src/shared/multi/cls_767854057419.h:3	void (void)	0	1	1/1	0	ov_SC05_009:0x8017DDC8 addu $a0, $s0, $zero	open: with its stage
+func_8017DE70	src/shared/multi/cls_767854057419.h:3	void (void)	0	1	1/1	0	ov_SC05_007:0x8017DE58 addu $a0, $s0, $zero	open: with its stage
+func_8017DF04	src/ov_SC07_007/ov_SC07_007_jr_8017BEBC.c:481	void (void)	0	1	7/8	0	ov_SC07_007:0x8017D718 addu $a0, $s1, $zero	done 16a1fdf29e
+func_8017DF54	src/ov_SC03_010/ov_SC03_010_jr_8017C730.c:401	void (void)	0	1	1/1	0	ov_SC03_010:0x8017DF3C addu $a0, $s0, $zero	open: with its stage
+func_8017E26C	src/ov_SC04_016/ov_SC04_016_jr_8017BEBC.c:684	void (void)	0	1	1/1	0	ov_SC04_016:0x8017F2F0 addu $a0, $s0, $zero	open: with its stage
+func_8017E70C	src/ov_SC07_010/ov_SC07_010_jr_8017AE2C.c:821	void (void)	0	1	1/1	0	ov_SC07_010:0x8017E3B0 addu $a0, $s0, $zero	done 16a1fdf29e
+func_8017EBE0	src/shared/multi/cls_767854057419.h:3	void (void)	0	1	1/1	0	ov_SC04_000:0x8017EBC8 addu $a0, $s0, $zero	open: with its stage
+func_8017EF4C	src/shared/multi/cls_767854057419.h:3	void (void)	0	1	1/1	0	ov_SC03_097:0x8017EF34 addu $a0, $s0, $zero	open: with its stage
+func_80180930	src/shared/ov/cls_4f69ede75c50.h:2	void (void)	0	1	1/1	0	ov_SC02_028:0x80180918 addu $a0, $s0, $zero	done 16a1fdf29e
+func_80181224	src/ov_SC07_010/ov_SC07_010_jr_8017AE2C.c:2199	void (void)	0	1	2/2	0	ov_SC07_010:0x80180D54 addu $a0, $s0, $zero	done 16a1fdf29e
+func_80181388	src/shared/multi/cls_767854057419.h:3	void (void)	0	1	1/1	0	ov_SC03_089:0x80181370 addu $a0, $s0, $zero	open: with its stage
+func_801813C8	src/shared/multi/cls_767854057419.h:3	void (void)	0	1	1/1	0	ov_SC03_090:0x801813B0 addu $a0, $s0, $zero	open: with its stage
+func_801813D0	src/ov_SC07_010/ov_SC07_010_jr_8017AE2C.c:2253	void (void)	0	1	1/1	0	ov_SC07_010:0x8018137C addu $a0, $s0, $zero	done 16a1fdf29e
+func_80181DEC	src/ov_SC02_031/ov_SC02_031_jr_8017AE2C.c:1731	void (s16 *param_1)	1	2	2/2	0	ov_SC02_031:0x80181BE8 addu $a1, $s0, $zero	done 16a1fdf29e
+func_80181E38	src/ov_SC07_007/ov_SC07_007_jr_8017BEBC.c:2981	void (s32 a0)	1	2	2/2	0	ov_SC07_007:0x80181C34 lw $a1, 0x79B0($a1)	done 16a1fdf29e
+func_80181E98	src/shared/multi/cls_767854057419.h:3	void (void)	0	1	1/1	0	ov_SC06_000:0x80181694 addu $a0, $s0, $zero	open: with its stage
+func_801821E0	src/shared/multi/cls_767854057419.h:3	void (void)	0	1	1/1	0	ov_SC03_091:0x801821C8 addu $a0, $s0, $zero	open: with its stage
+func_80182828	src/shared/ov/cls_4f69ede75c50.h:2	void (void)	0	1	1/1	0	ov_SC02_027:0x80182810 addu $a0, $s0, $zero	done 16a1fdf29e
+func_80182CB4	src/shared/ov/cls_cdf718580b0f.h:3	void (void)	0	1	2/2	0	ov_SC02_000:0x80182A9C addu $a0, $s0, $zero	done 16a1fdf29e
+func_801843DC	src/ov_SC03_105/ov_SC03_105_jr_80181C84.c:1271	void (void)	0	1	2/2	0	ov_SC03_105:0x80182148 addu $a0, $s1, $zero	open: with its stage
+func_80185520	src/ov_SC06_000/ov_SC06_000_jr_8017AE2C.c:4265	void (void *a0)	1	2	2/2	0	ov_SC06_000:0x80185380 addu $a1, $s1, $zero	open: with its stage
+func_801860F4	src/ov_SC02_005/ov_SC02_005_jr_80185E80.c:113	int (s16 *arg0)	1	2	1/1	0	ov_SC02_005:0x80185F34 sra $a1, $a1, 16	done 16a1fdf29e
+func_80186BB8	src/ov_SC02_005/ov_SC02_005_jr_80185E80.c:594	void (void)	0	1	6/6	0	ov_SC02_005:0x801826C0 addu $a0, $s0, $zero	done 16a1fdf29e
+func_801873C8	src/ov_SC03_105/ov_SC03_105_jr_80186DDC.c:192	void (void)	0	1	1/1	0	ov_SC03_105:0x80186310 addu $a0, $s2, $zero	open: with its stage
+func_8018C58C	src/shared/multi/cls_767854057419.h:3	void (void)	0	1	1/1	0	ov_SC03_006:0x8018C530 addu $a0, $s0, $zero	open: with its stage
+func_801A2C88	src/md_SC07_004/md_SC07_004.c:1393	void (void)	0	1	4/4	0	md_SC07_004:0x801A2574 addu $a0, $s1, $zero	done 16a1fdf29e
+func_801A2CA4	src/md_SC07_004/md_SC07_004.c:1401	void (void)	0	1	4/4	0	md_SC07_004:0x801A257C addu $a0, $s1, $zero	done 16a1fdf29e

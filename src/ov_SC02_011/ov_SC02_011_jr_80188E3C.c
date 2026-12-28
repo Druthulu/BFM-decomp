@@ -660,8 +660,6 @@ end:
         }
     }
 
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
 void func_80189F30(void *param_1) {
     s16 v[8];
     s32 i;
@@ -1230,7 +1228,6 @@ void func_8018AB20(s32 arg0)
 
     extern s32 D_800A5E60;
     extern s32 D_800A651C;
-    extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
     Blk32_8018AA98_8018AB20 m;                    /* sp+0x10 */
     s16 sv[4];                           /* sp+0x30 */
@@ -1608,8 +1605,6 @@ void func_8018B1B0(void) {
  *  removing it costs 6 insns and two extra callee-saved registers.
  */
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
 /* 0x10-byte-stride record table at D_801EB5DC (same table as func_8018AD5C) */
 
       /* the 0x20-byte matrix */
@@ -1701,8 +1696,6 @@ void func_8018B2C4(s32 a0) {
  * The `sll/sra 16` pair lands AFTER the first call (a0 lives in $s0 across it),
  * which is the cast-at-use-site form: an s32 parameter narrowed at the call.
  */
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_8018B5A8(s32 a0, void *a1, void *a2) {
     s32 m[8];
@@ -3094,9 +3087,6 @@ void func_8018D574(s32 a0) {
     }
 }
 
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
 void func_8018D720(void *param_1)
 {
     s32 *m;
@@ -3598,8 +3588,6 @@ void *arg0;
  * early `i = 0;` outranks the hoisted `addiu $a1,$sp,0x10` by one slot.)
  */
 
-extern void RotTransSV(void *a0, void *a1, void *a2);      /* TU:3116 verbatim */
-
 /* neither is declared anywhere in src/ or include/; func_80020DA4 takes the
  * (s32, s32) form of its TU-declared sibling func_80020F34.  D_801DF7B8 is
  * per-overlay data — a family remap must re-point it. */
@@ -3901,7 +3889,6 @@ void func_8018E780(s32 param_1)
  *   colour table) and D_801DF85C (u8[], SVECTOR quad source) have NO existing
  *   declaration anywhere in src/ or include/.
  */
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
           /* 0x08 */
           /* 0x10 */
@@ -4542,7 +4529,6 @@ s32 func_8018F6FC(s32 param_1) {
 
 void func_8018F9D8(s32 param_1) {
 
-    extern s32 D_80126B5C;
     s32 iVar1;
     VECTOR in;
     Rot1CDC rot;
@@ -4746,8 +4732,6 @@ void func_8018FE94(void *a0)
           /* 32B, align 4 */
  /* 8B, align 2 */
 
-    extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
     Mat32_8018A390_8018FE94 m;               /* sp+0x10 */
     Rec8_8018A390_8018FE94 sv;               /* sp+0x30 */
     void *mp;
@@ -4919,7 +4903,6 @@ void func_801903F4(void *a0) {
 
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern void func_80178BF8(void);
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* local copy of src/shared/engine_types.h's MATRIX (short m[3][3]; long t[3];) --
  * common.h does not pull in engine_types.h, so declare it locally rather than

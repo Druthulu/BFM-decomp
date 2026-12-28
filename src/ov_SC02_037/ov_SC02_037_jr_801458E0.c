@@ -4,7 +4,6 @@
 
 extern s32 guess_TestGameFlag(s32);
 extern void *memcpy(void *, const void *, u32);
-extern s32 D_80126B5C;
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern void func_8012E5CC(s32 param_1, u16 param_2, u16 param_3);
 extern void func_80015954(SVECTOR *a0, s32 a1);
@@ -12,7 +11,6 @@ extern void *memcpy(void *, const void *, u32);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void *func_8005C324(int dst, int src, int n) __asm__("memcpy"); /* Phase-24: 0x8005C324 is named memcpy for overlays (whale needs it); keep the non-builtin C name here (else built-in codegen), emit via asm-label */
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
-extern u16 D_80126CC4;
 extern s32 guess_TestGameFlag(s32 arg);
 s32 func_801439C0(Unkstruct_801202A0 *a0);
 void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
@@ -739,7 +737,6 @@ void func_8012F038(MATRIX *param_1, short *param_2, short *param_3);
 extern void func_8012E5CC(s32 param_1, u16 param_2, u16 param_3);
 
 /* data (JSON-canonical, verbatim) */
-extern s32 D_80126B5C;
 extern void *D_8012707C;
 
 /* not in the JSON data list but required by the asm (%hi/%lo currentLocationId);
@@ -1235,9 +1232,6 @@ s32 aF8014C4AC(Unkstruct_801202A0 *a0, s32 a1, s32 a2, SVECTOR *a3, s32 a4) __as
 
 
 #include "../shared/ov/func_8014CBD8.h"
-
-
-extern u16 D_80126CC4;
 
 #include "../shared/ov/func_8014CBE8.h"
 

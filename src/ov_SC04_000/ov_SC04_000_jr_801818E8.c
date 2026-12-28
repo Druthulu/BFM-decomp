@@ -5,7 +5,6 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern void func_80178BF8(void);
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 void func_801818E8(s32 param_1, s32 param_2) {
     u8 *pb;

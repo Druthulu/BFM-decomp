@@ -12,7 +12,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern u8 D_80078EC1;
 extern void func_80178BF8(void);
 
 
@@ -1492,8 +1491,6 @@ Rot1CDC func_8017FC5C(s32 a1, s32 a2) {
     return func_8012B77C((HiLo32 *)(a1 + 4), (HiLo32 *)sp10);
 }
 
-
-extern u8 D_80078EC1;
 #define SHARED_FN func_8017FD08
 #include "../shared/ov/cls_163a3ca9b6f8.h"
 #undef SHARED_FN

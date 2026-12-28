@@ -630,7 +630,6 @@ void func_801831E0(s32 a0) {
 
 void func_8018342C(s32 a0) {
 
-    extern s32 D_80126B5C;
     /* sp10[0..3] is the 4-word block handed to guess_SetVelocityXZFromLocal ($a1 = sp+0x10).
      * The frame's extra 8 bytes at sp+0x20 are gcc's OWN spill area (cookbook
      * §83c) -- declaring them as a 6th/5th array element makes the frame 0x40. */
@@ -1852,8 +1851,6 @@ void *a0;
 #define SHARED_FN func_801858A0
 #include "../shared/ov/cls_d596d36c3d83.h"
 #undef SHARED_FN
-
-extern void guess_AddVelocityToPos(S800D22E4 *);
 
 #define SHARED_FN func_8018591C
 #include "../shared/multi/cls_9d74594f1906.h"

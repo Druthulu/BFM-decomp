@@ -1,6 +1,5 @@
 /* func_801495C4 — shared body (overlay slot 0x80128158, h_exact 53d8b268). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 func_8012EF70(SVECTOR *a0, Vec3s *a1);
 void func_801495C4(Unkstruct_80126B58 *a0, HiLo32 *a1) {
     SVECTOR in;
     Vec3s result;

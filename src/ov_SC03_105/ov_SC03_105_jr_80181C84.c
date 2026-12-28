@@ -7,7 +7,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
  /* 0x1C */
  /* 0x1D0 */
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 #include "common.h"
 
@@ -1076,8 +1075,6 @@ void func_80183F0C(void *a0) {
  *       padded to 0x40                       (frame 0x10..0x4F).
  * flag (s32) @0x70.  var_size = 0x40+0x20+8 = 0x68  ->  frame 0x98 w/ 7 saves.
  */
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 void func_80183F84(void *a0, void *a1) {
     S16F18 prim;

@@ -13,7 +13,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
          /* 16-byte stride array element */
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s32 guess_TestGameFlag(s32);
@@ -299,9 +298,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 #define SHARED_FN func_8017D5DC
 #include "../shared/ov/cls_29f8286ddb37.h"
 #undef SHARED_FN
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
 
 #define SHARED_FN func_8017D6A8
 #include "../shared/ov/spark_from_parent.h"

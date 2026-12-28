@@ -4,7 +4,6 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern void RotTransSV(void *a0, void *a1, void *a2);
 extern void func_80131E00(int, int);
 
 /* func_8018D98C — ov_SC06_033_jr_8017C24C — 710 ins.
@@ -20,11 +19,8 @@ extern void func_80131E00(int, int);
  *                    bump +0x1C by 0x10 on every other 0x318 in state 6.
  */
 
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
 extern u8  D_801C8344;
 extern u8  D_801C836C;
-extern s32 D_80126B5C;
 
 /* Zero-emission launder (see NOTES.md). Each expansion gets a FRESH pseudo that
  * cse/cse2 cannot unify with the other sites' identical (symbol_ref "D_801C8344"),
@@ -1930,7 +1926,6 @@ void func_80190E64(s32 a0)
     }
 }
 
-extern s32 D_80126B5C;
 extern u8 D_80126B64;
 
 void func_8019131C(s32 arg0) {

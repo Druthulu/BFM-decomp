@@ -13,29 +13,11 @@ typedef void (*Handler)(struct Entry_8016E95C *);
          /* 16-byte stride array element */
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern SVECTOR D_80126BE0[];
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern s32 D_80126B5C;
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #define SHARED_FN func_8017BEBC
 #include "../shared/ov/model_parts_draw.h"
@@ -503,8 +485,6 @@ void func_8017E760(s32 param_1)
     }
 }
 
-extern s32 D_80126B5C;
-
 void func_8017E7E8(s32 param_1)
 {
     Rot1CDC ofs;
@@ -527,8 +507,6 @@ void func_8017E7E8(s32 param_1)
     *(s16 *)(((Unkstruct_801202A0 *)*(s32 *)(param_1 + 0xCC))->unk20.p + 0x18) = 0x2000;
     *(s16 *)(((Unkstruct_801202A0 *)*(s32 *)(param_1 + 0xCC))->unk20.p + 0x1A) = 0x2000;
 }
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_8017E8DC(s32 param_1)
 {
@@ -725,8 +703,6 @@ void func_8017EDC0(s32 a0, s32 a1, s32 a2, s32 a3)
     }
 }
 
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
 void func_8017EF30(s32 arg)
 {
     s32 mat[8];
@@ -915,7 +891,6 @@ void func_8017F470(void *a0)
     }
 }
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern Mat32_8017F4E4 D_800AE620_8017F4E4[1] __asm__("D_800AE620");
 
 void func_8017F4E4(Unkstruct_801202A0 *a0)
@@ -1243,7 +1218,6 @@ void func_80180350(s32 a0)
 
 void func_80180404(void *a0)
 {
-    extern void RotTransSV(void *a0, void *a1, void *a2);
 
     s16 sv[4];
     s16 ov[4];
@@ -1369,11 +1343,6 @@ last:
     p1.vz = p[7];
     return func_80180754(arg0, (void *)D_801AAD60, &p0, &p1) == 1;
 }
-
-
-
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 s32 func_80180754(void *a0, void *a1, void *a2, void *a3)
 {
@@ -1653,8 +1622,6 @@ void func_80180F7C(s32 a0) {
  * The `sll/sra 16` pair lands AFTER the first call (a0 lives in $s0 across it),
  * which is the cast-at-use-site form: an s32 parameter narrowed at the call.
  */
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_80180FD0(s32 a0, void *a1, void *a2) {
     s32 m[8];

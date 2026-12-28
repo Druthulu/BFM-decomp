@@ -5,8 +5,6 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 
-extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
-
 extern s32 D_801E9968;
 
 extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
@@ -228,7 +226,6 @@ void func_801878E8(void) {
 
 
 extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
-extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 
 void func_801880EC(void)
 {
@@ -664,10 +661,6 @@ void func_80188778(void) {
  *     through a local instead) were all tried and all leave the 22-diff swap.
  */
 
-
-
-
-extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);
 extern u32 *func_800D29F8(s32, s32, void *, s32, s32);
 

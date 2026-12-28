@@ -13,7 +13,6 @@
 /* ==== end canonical-sig layer ==================================================== */
 
 s32 func_80135888(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
-extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 s32 func_8014ED28(Unkstruct_80126B58 *a0);
 void guess_ClearMoveVector(void *a0);
 s32 func_8014CC28(Unkstruct_80126B58 *a0);
@@ -21,7 +20,6 @@ s32 func_8014FA04(Unkstruct_80126B58 *a0);
 void func_80154C24(Unkstruct_80126B58 *a0, s32 *a1, s32 *a2);
 void func_80154F9C(Unkstruct_80126B58 *a0);
 s32 func_800D02D0(u8);                              /* extern */
-extern s32 func_8014ED28(Unkstruct_80126B58 *a0);
 void func_80155E30(Unkstruct_80126B58 *a0);
 extern void func_80156044(Unkstruct_80126B58 *arg, int a1); void func_80155FF8(Unkstruct_80126B58 *arg, int a1);
 

@@ -6,12 +6,9 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern s32 D_80126B5C;
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern void func_80178BF8(void);
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 #define SHARED_FN func_801848E4
 #define SHARED_SLOT D_8018FE80
@@ -578,8 +575,6 @@ s32 func_801859B0(void *a0)
 #include "common.h"
 #include "../src/shared/engine_types.h"
 
-extern void RotTransSV(void *a0, void *a1, void *a2); /* TU L2640 verbatim */
-
 /* The target's stack frame (0xC8) is bigger than the visible locals below account
  * for on their own: two byte-ranges (sp+0x28..0x44 and sp+0x64..0x98) never surface
  * as a load/store in the target .s, yet the surrounding fields' absolute offsets
@@ -746,7 +741,6 @@ void func_80185B44(s32 a0) {
 
 /* ---- integration surface (types taken from the host TU / engine_core.h) ---- */
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr;   /* host TU L72  : extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr;   */ // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern s32 D_80126B5C;    /* host TU L356 : extern s32 D_80126B5C;    */
 
 void func_80185EF8(s32 a0) {
     s32 t;
@@ -2781,7 +2775,6 @@ void func_8018A0F4(void *a0) {
  */
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr;                                         /* TU L72 */ // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern void func_80178BF8(void);                                      /* TU L2534 */
-extern void RotTransSV(void *a0, void *a1, void *a2);            /* TU L2640 */
 
 s32 func_8018A224(param_1)
     void *param_1;
@@ -2870,8 +2863,6 @@ void func_8018A390(void *a0)
 {
           /* 32B, align 4 */
  /* 8B, align 2 */
-
-    extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
     Mat32_8018A390 m;               /* sp+0x10 */
     Rec8_8018A390 sv;               /* sp+0x30 */
@@ -3289,7 +3280,6 @@ void func_8018AA98(s32 arg0)
 
     extern s32 D_800A5E60;
     extern s32 D_800A651C;
-    extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
     Blk32_8018AA98 m;                    /* sp+0x10 */
     s16 sv[4];                           /* sp+0x30 */
@@ -3660,9 +3650,6 @@ void func_8018B128(void) {
  *  The svp/outp block around the FIRST ApplyMatrixSV is load-bearing too:
  *  removing it costs 6 insns and two extra callee-saved registers.
  */
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
 
 /* 0x10-byte-stride record table at D_801EACE4 (same table as func_8018AD5C) */
 

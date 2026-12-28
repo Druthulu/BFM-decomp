@@ -10,11 +10,7 @@ extern s32 guess_TestGameFlag(s32);
 extern void *memcpy(void *, const void *, u32);
 extern void *memcpy(void *, const void *, u32);
 extern void *func_8005C324(int dst, int src, int n) __asm__("memcpy"); /* Phase-24: 0x8005C324 is named memcpy for overlays (whale needs it); keep the non-builtin C name here (else built-in codegen), emit via asm-label */
-extern void ApplyMatrixSV(void *, void *, void *);
-extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
-extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 extern s16 D_8011514C;
-extern s16 guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 extern u8 guess_g_MenuPanelSizes[];   /* macro-canonical (§8e) */ // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 extern s32 guess_TestGameFlag(s32 arg);
 
@@ -99,8 +95,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 #include "../shared/ov/func_80141874.h"
 
-extern s16 guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
-extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 extern u8 guess_g_MenuPanelSizes[]; extern s16 aMenuPanelSizes_hs __asm__("guess_g_MenuPanelSizes"); // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 
 extern s32  guess_TestGameFlag(s32 a0);
@@ -112,7 +106,6 @@ extern s32  guess_TestGameFlag(s32 a0);
  * use; the cast-at-use *(u16 *)&guess_g_MenuPanel strips volatile so gcc CSEs the three reads into
  * one load (matches the single-load target). */
 extern s16 D_8011514C; extern u8 aD8011514C_b __asm__("D_8011514C");
-extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 
 #include "../shared/ov/func_80141A60.h"
 
@@ -403,8 +396,6 @@ extern void *memcpy(void *, const void *, u32);
 //   a=b=c=sVar4 materializes the value once (the addu $v0,$s3,$zero move) + delay-slot store.
 
      /* size 0x0c */
-
-extern void ApplyMatrixSV(void *, void *, void *);
 
 #include "../shared/ov/func_80143D28.h"
 

@@ -12,7 +12,6 @@ void func_80187010(void) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
@@ -235,7 +234,6 @@ extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
 void func_80187814(void)
 {
 
-    extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
@@ -672,10 +670,6 @@ void func_80187EA0(void) {
  *     through a local instead) were all tried and all leave the 22-diff swap.
  */
 
-
-
-
-extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);
 extern u32 *func_800D29F8(s32, s32, void *, s32, s32);
 

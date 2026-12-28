@@ -12,13 +12,8 @@ extern void *memcpy(void *, const void *, u32);
 extern void *func_8005C324(int dst, int src, int n) __asm__("memcpy"); /* Phase-24: 0x8005C324 is named memcpy for overlays (whale needs it); keep the non-builtin C name here (else built-in codegen), emit via asm-label */
 extern void ApplyMatrixSV(void *, void *, void *);
 extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
-extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
-extern s16 D_8011514C;
 extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
-extern u16 guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
 
-extern s16 guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
-extern s16 D_8011514C;
 extern u8 guess_g_MenuPanelSizes[]; extern u16 aMenuPanelSizes_h __asm__("guess_g_MenuPanelSizes");   /* macro-canonical redecl (§8e) */ // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 
 extern s32 guess_TestGameFlag(s32 arg);
@@ -30,7 +25,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (312/312, relocation-masked)
 
-extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 extern u32 *func_800D2650(Unkstruct_8017DD28 *, u8 *, s16, s16, s32, u32);
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);
 extern u32 *func_800D29F8(s32, s32, void *, s32, s32);
@@ -39,11 +33,8 @@ extern u32 *func_800D29F8(s32, s32, void *, s32, s32);
 
 extern s32 guess_TestGameFlag(s32 arg);
 
-extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
-
 #include "../shared/ov/func_8013FFD8.h"
 
-extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 extern s32 guess_TestGameFlag(s32 arg);
 
 /* indexed data arrays (overlay) */

@@ -206,8 +206,6 @@ extern u8 D_800EC9FC[];
 extern void func_8001534C(s32, s32, s16, s16, u8, u8);
 extern s32 CdReadRequest(s32 *, void *, s32, s32);
 extern s32 func_80043830(s32, s32, s32);
-extern void func_800468FC(void);
-extern s32 func_800599B8(RECT *, void *);
 extern void func_800CF3E8(void);
 extern void func_800CFB3C(u16 *);
 extern s32 func_800CFC1C(u16 *);

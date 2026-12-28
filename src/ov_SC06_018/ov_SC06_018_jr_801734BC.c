@@ -535,8 +535,6 @@ extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerP
 //        => `addu $a1,$s0,$v0`.  MATCH.
 /* cur base ($s5) */
 
-extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
-
 #include "../shared/ov/func_80176218.h"
 
 

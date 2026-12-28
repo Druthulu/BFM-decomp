@@ -2,7 +2,6 @@
 /* $v0 at exit: result of func_800D0EC4 or addiu $v0, $v0, 0x1 at ov_MAIN_012:0x80141B70; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x11C, ov_MAIN_012 objdump */
 s32 func_80141A60(void) {
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
-    extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
     extern s16 D_8011514C;
     extern u16 D_8011515C;
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr

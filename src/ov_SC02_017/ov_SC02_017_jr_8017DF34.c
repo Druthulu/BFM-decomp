@@ -14,7 +14,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern SVECTOR D_80126BE0[];
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern void func_800139C8(s32 a0, void *a1, void *a2);
@@ -26,22 +25,6 @@ extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
 extern void func_80178BF8(void);
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #define SHARED_FN func_8017DF34
 #include "../shared/ov/model_parts_draw.h"
@@ -378,8 +361,6 @@ void func_8017F768(s32 a0) {
     func_8017F92C(a0, (s16)ret, &guess_g_CameraFollowPos);
 }
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
 #define SHARED_FN func_8017F92C
 #define SHARED_SLOT func_80189A68
 #include "../shared/ov/camera_ease_and_place.h"
@@ -715,8 +696,6 @@ void func_80180398(void *a0)
 
 #include "common.h"
 
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
 /* not declared anywhere in src/ or include/ */
 
 void func_80180410(s32 a0, s32 a1, s32 a2)
@@ -1043,8 +1022,6 @@ s32 func_80180CEC(s32 param_1, s32 param_2) {
  * the conditional block.
  */
 
-extern s32 D_80126B5C;
-
 void func_80180D8C(s32 param_1) {
     s32 in[4];
     s32 out[4];
@@ -1342,7 +1319,6 @@ extern SVECTOR D_80126BE0[];
 
 void func_80181604(s32 param_1) {
     /* a plain s32 object: every access is a direct lw/sw; `*(s32 *)&D_80126B5C` makes gcc force_reg the address. */
-    extern s32 D_80126B5C;
     s16 in[3];      /* sp+0x10 -- doubles as the func_80133784 probe point buffer */
     s16 out[3];     /* sp+0x18 */
     s32 vin[3];     /* sp+0x20 */
@@ -1417,10 +1393,6 @@ void func_80181604(s32 param_1) {
 
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern void func_80178BF8(void);
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
-
-
 
 /* DEF-SIDE ALIAS (§37/§124, applied P31 S55 recovery). The TU declares this
  * `extern void func_8018183C(void);` because its only in-TU use TAKES ITS ADDRESS as a callback
@@ -1640,7 +1612,6 @@ s32 func_80181E98_impl(void *arg) __asm__("func_80181E98");
 s32 func_80181E98_impl(void *arg)
 {
     extern s32 func_80013478(s32 a0, s32 a1);
-    extern s32 D_80126B5C;
 
     struct {
         s16 in0[4];
@@ -1695,7 +1666,6 @@ s32 func_80181E98_impl(void *arg)
 }
 
 extern s32 func_80013478(s32 a0, s32 a1);
-extern s32 D_80126B5C;
 
 s32 func_8018209C_impl(void *arg0) __asm__("func_8018209C");
 

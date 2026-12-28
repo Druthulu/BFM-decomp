@@ -13,7 +13,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
          /* 16-byte stride array element */
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern s32 D_80126B5C;
 extern s32 guess_TestGameFlag(s32 a0);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s32 guess_TestGameFlag(s32);
@@ -191,7 +190,6 @@ void func_8017D490(void *a0) {
     u16 sp10[4];
     u16 sp18[4];
     extern s16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
-    extern s32 D_80126B5C;
 
     guess_CopyVec3HighHalves((s32)a0 + 4, (s32 *)sp10);
     guess_CopyVec3HighHalves((s32)&D_80126B5C, (s32 *)sp18);

@@ -5,7 +5,6 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s32 guess_TestGameFlag(s32);
@@ -848,8 +847,6 @@ void func_8018523C(void *a0)
           /* 32B, align 4 */
  /* 8B, align 2 */
 
-    extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
     Mat32_8018A390_8018523C m;               /* sp+0x10 */
     Rec8_8018A390_8018523C sv;               /* sp+0x30 */
     void *mp;
@@ -1281,7 +1278,6 @@ void func_80185944(s32 arg0)
 
     extern s32 D_800A5E60;
     extern s32 D_800A651C;
-    extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
     Blk32_8018AA98_80185944 m;                    /* sp+0x10 */
     s16 sv[4];                           /* sp+0x30 */
@@ -1661,8 +1657,6 @@ void func_80185FD4(void) {
  *  The svp/outp block around the FIRST ApplyMatrixSV is load-bearing too:
  *  removing it costs 6 insns and two extra callee-saved registers.
  */
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 /* 0x10-byte-stride record table at D_801D436C (same table as func_8018AD5C) */
 

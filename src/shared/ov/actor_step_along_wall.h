@@ -1,6 +1,5 @@
 /* when the actor's step is blocked (func_80133784), moves it half a step turned along the surface, unless that is blocked too. The including site defines SHARED_FN. */
 void SHARED_FN(Unkstruct_801202A0 *a0) {
-    extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
     SVECTOR in;
     SVECTOR out;
     Mtx8_8017DE10_8017D0BC m;

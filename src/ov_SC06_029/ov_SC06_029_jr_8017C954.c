@@ -6,18 +6,14 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern s32 D_80126B5C;
 extern s32 guess_TestGameFlag(s32 a0);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32);
-extern s16 guess_g_CameraRelativeYaw; // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 #include "common.h"
 #include "../shared/engine_types.h"
@@ -769,7 +765,6 @@ void func_8017DDE0(void *arg0) {
 }
 
 extern void func_800139C8(s32 a0, void *a1, void *a2);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_8017DF74(s32 a0, s32 a1) {
 
@@ -1062,9 +1057,6 @@ void func_8017E8DC(s32 a0) {
     sp10b.vz = 0;
     func_8017E95C(a0, &sp10a.vx, &sp10b.vx, 0);
 }
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
 
 void func_8017E95C(s32 param_1, s16 *param_2, s16 *param_3, s32 param_4) {
     Mtx_8017E95C mtx;
@@ -1818,7 +1810,6 @@ void func_8017FE58(void *fp, s32 count)
 
 #define CALL_80185C6C ((void *(*)(s32, s32))func_80185C6C)
 extern s32 func_80013478(s32 a0, s32 a1);
-extern s32 D_80126B5C;
 
 /* §37/§124 asm-label alias: the TU's own caller decl at line 4100 says
  * `extern void func_80180030(void *a0, s32 a1);` but the target PROVABLY returns
@@ -2885,8 +2876,6 @@ void func_80182334(s32 a0)
 
 #include "common.h"
 
-extern s32 D_80126B5C;
-
 void func_80182388(s32 a0, s32 a1)
 {
     /* §183 SIGNATURE-adopted-TU + TYPE-shadowed-block-scope: func_801825D8 in
@@ -3163,9 +3152,6 @@ void func_801828E4(s32 param_1) {
  * 8, 0xA, 0xC, 0xE) from the pointer synthesized out of entity field +0x58's low 28 bits.
  */
 
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
-
 /* the struct reached via (entity->0x58 & 0xFFFFFFF) | 0x80000000; only the min/max box fields
  * (+4/+6/+8/+0xA/+0xC/+0xE) are touched by this function. */
 
@@ -3291,7 +3277,6 @@ void func_80182DB0(void *a0) {
  *   already flushed there (§48-B) and the asm adds no new barrier.  Verified 329/329.
  */
 extern s32 func_80013478(s32 a0, s32 a1);
-extern s32 D_80126B5C;
 
 void func_80182ED8(s32 arg0) {
     s32 val;
@@ -4122,8 +4107,6 @@ done:
 
 /* (entity->0x58 & 0xFFFFFFF) | 0x80000000 -- see func_80182BC8's Box_80182BC8:
  * the %lo(D_8000000N) tokens in the .s are plain byte offsets, not real symbols. */
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 void func_80184564(s32 param_1)
 {
@@ -5233,8 +5216,6 @@ void func_8018615C(s32 arg0) {
     }
 }
 
-
-extern s16 guess_g_CameraRelativeYaw; // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
     void func_8018618C(s16 arg0) {
         guess_g_CameraRelativeYaw = arg0;
     }

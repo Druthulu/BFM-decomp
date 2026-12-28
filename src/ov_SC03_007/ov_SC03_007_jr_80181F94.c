@@ -4,8 +4,6 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern void RotTransSV(void *a0, void *a1, void *a2);
-extern void RotTransSV(void *a0, void *a1, void *a2);      /* TU:3119 verbatim */
 
 void func_80181F94(s32 arg0)
 {
@@ -277,9 +275,6 @@ void func_801824FC(s32 param_1) {
  * was declared ahead of them.  gcc-2.7.2 assigns a stack slot in expand_decl for
  * every declared aggregate, used or not.  Do not delete it. */
   /* 0x20 */
-
-extern void RotTransSV(void *a0, void *a1, void *a2);                  /* TU:3119 verbatim */
-
 
 void func_8018256C(s32 param_1)
 {
@@ -906,8 +901,6 @@ void func_80183670(s32 a0, s32 a1, s32 a2, void *a3) {
  * instruction touches it. A leftover from the same source template as func_8017EA48, which
  * DOES build and use a local MTX; this sibling calls SetRotMatrix/SetTransMatrix on the
  * object's own field pointer instead and simply never deleted the now-dead local. */
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 void func_801836B8(s32 param_1, s32 param_2)
 {

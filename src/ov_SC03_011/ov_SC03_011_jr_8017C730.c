@@ -785,8 +785,6 @@ void func_8017EA60(s32 param_1)
     ((Unkstruct_8011DB30 *)param_1)->unk18.val.u = 0;
 }
 
-extern void guess_AddVelocityToPos(S800D22E4 *);
-
 #define SHARED_FN func_8017EAE0
 #include "../shared/multi/cls_9d74594f1906.h"
 #undef SHARED_FN
@@ -861,8 +859,6 @@ void func_8017EB88(s32 arg0) {
  * loop.c strength-reduce the i*8 offset into the single giv the target keeps in $s1 --
  * four separate `extern u16 D_8018.. []` arrays produce an ADDRESS giv for the first
  * access plus an inline `sll a0,i,3` for the rest (-1 ins, wrong preheader). */
-
-extern void guess_AddVelocityToPos(S800D22E4 *);
 
 void func_8017ECD4(s32 a0) {
     Blk32_8017ECD4 m;   /* sp+0x10 */
@@ -1017,8 +1013,6 @@ save:
 
 
 #include "common.h"
-
-extern void guess_AddVelocityToPos(S800D22E4 *);
 
 void func_8017F27C(s32 a0) {
     s32 s0 = a0;

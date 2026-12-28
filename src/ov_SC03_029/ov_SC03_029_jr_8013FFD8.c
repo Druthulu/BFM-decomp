@@ -8,16 +8,11 @@
               /* 0x5C copy unit, align 4 */
   /* -> frame 0xA0 (gcc adds 0x10 for the struct-copy) */
 extern s32 guess_TestGameFlag(s32);
-extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 
 extern s32 guess_TestGameFlag(s32 arg);
 
-extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
-
 #include "../shared/ov/func_8013FFD8.h"
 
-
-extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 extern s32 guess_TestGameFlag(s32 arg);
 
 /* indexed data arrays (overlay) */

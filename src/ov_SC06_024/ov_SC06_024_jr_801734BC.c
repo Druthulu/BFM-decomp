@@ -525,8 +525,6 @@ extern s16 D_80126B36;
 //        => `addu $a1,$s0,$v0`.  MATCH.
 /* cur base ($s5) */
 
-extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
-
 #include "../shared/ov/func_80176218.h"
 
 

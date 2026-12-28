@@ -5,7 +5,6 @@
 extern s32 guess_TestGameFlag(s32);
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
 extern void *memcpy(void *, const void *, u32);
-extern s32 D_80126B5C;
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern void func_8012E5CC(s32 param_1, u16 param_2, u16 param_3);
 extern void func_80015954(SVECTOR *a0, s32 a1);

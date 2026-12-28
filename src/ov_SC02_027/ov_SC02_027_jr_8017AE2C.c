@@ -10,9 +10,6 @@
      /* 0x20 */
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern s32 D_80126B5C;
-
 
 #include "../shared/ov/func_8017AE2C.h"
 
@@ -118,8 +115,6 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 // @class: struct
 // @unstuck(P36): none — MATCH (62 ins)
 
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
 /* short-only (align 2) struct -> the 8-byte struct copy emits lwl/lwr/swl/swr */
 
 /* PSX MATRIX_L48: 3x3 short rotation + pad + 3 long translation (offset 0x14) */
@@ -196,8 +191,6 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 #include "../shared/multi/cls_767854057419.h"
 #undef SHARED_FN
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
 #define SHARED_FN func_8017BEBC
 #include "../shared/ov/model_glow_and_light_dirs.h"
 #undef SHARED_FN
@@ -231,7 +224,6 @@ extern s16 D_80115214;
  * canonical engine_core.h form of func_8012BD14 is `void func_8012BD14(s32)`
  * (DEFINE_func_8012BD14), so it is declared void and the s32 return is taken
  * through a cast at the call site (idiom 9). */
-extern s32 D_80126B5C;
 extern s16 D_80115214;
 
 #define SHARED_FN func_8017C378

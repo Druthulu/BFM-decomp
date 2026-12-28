@@ -4,7 +4,6 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern void RotTransSV(void *a0, void *a1, void *a2);
 extern void func_8002D59C(u16 a0, u16 a1, u16 a2);
 
 #include "common.h"

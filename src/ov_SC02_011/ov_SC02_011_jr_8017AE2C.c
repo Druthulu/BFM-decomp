@@ -13,7 +13,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80015954(SVECTOR *a0, s32 a1);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern void func_80147364(u16, s32);
 extern void func_80147364(u16 a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 a0);
@@ -132,8 +131,6 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 
 // @class: struct
 // @unstuck(P36): none — MATCH (62 ins)
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* short-only (align 2) struct -> the 8-byte struct copy emits lwl/lwr/swl/swr */
 
@@ -254,9 +251,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 #include "../shared/ov/cls_29f8286ddb37.h"
 #undef SHARED_FN
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
-
 #define SHARED_FN func_8017C360
 #include "../shared/ov/spark_from_parent.h"
 #undef SHARED_FN
@@ -290,10 +284,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 #define SHARED_FN func_8017C4F8
 #include "../shared/ov/fall_while_countdown_unk1C.h"
 #undef SHARED_FN
-
-
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 #define SHARED_FN func_8017C558
 #include "../shared/ov/model_glow_and_light_dirs.h"
@@ -675,7 +665,6 @@ void func_8017E5C8(void) {
  * for §162j1/RC-12 levers -- they can mask a semantic error long enough to look load-bearing.
  */
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 
 /* new-to-this-TU data symbols (own address only in this function; payload owned by
@@ -2161,8 +2150,6 @@ void func_80182AF8(void *a0) {
 skip:
     func_80182B88((s32)a0, angle, (s32)&guess_g_CameraFollowPos, (s32)&guess_g_CameraFollowPos);
 }
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_80182B88(s32 param_1, s32 param_2, s16 *param_3, s16 *param_4) {
     s32 m1[8];

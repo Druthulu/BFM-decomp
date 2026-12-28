@@ -5,10 +5,7 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern u16 guess_g_PlayerPosX[]; // Names ledger: config/names.tsv guess_g_PlayerPosX
-extern void RotTransSV(void *a0, void *a1, void *a2);
-extern void func_8002A790(int);
 extern s32 func_800132BC(void *a0, void *a1);
 
 #include "common.h"
@@ -499,7 +496,6 @@ void func_801886B0(s32 param_1) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern s32 D_80126B5C;
     u16 uVar1;
     s32 sVar2;
     s32 iVar3;
@@ -671,7 +667,6 @@ void func_801886B0(s32 param_1) {
 
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 
-extern void RotTransSV(void *a0, void *a1, void *a2);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
 void func_80188B9C(s32 param_1)
@@ -964,7 +959,6 @@ s32 func_801893CC(s32 a0, s16 a1)
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern s32 D_80126B5C;
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
@@ -1685,7 +1679,6 @@ void func_8018A7C8(void *a0)
 
 s32 func_8018A86C(s32 param_1)
 {
-    extern void RotTransSV(void *a0, void *a1, void *a2);
 
     s32 diff;
     s16 sdiff;
@@ -2101,8 +2094,6 @@ void func_8018B060(s32 param_1)
  * unrelated to the scalar u8 D_801CD40C seen in ov_SC03_104 (different overlay, same address).
  */
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
 void func_8018B1D8(s32 param_1)
 {
 
@@ -2185,8 +2176,6 @@ void func_8018B330(s32 param_1)
 
 #include "common.h"
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
 #define SHARED_FN func_8018B4D8
 #include "../shared/ov/cls_7c7851413170.h"
 #undef SHARED_FN
@@ -2220,8 +2209,6 @@ void func_8018B698(s32 arg0)
 
    /* 8 bytes, align 2 -> lwl/lwr block move */
    /* == engine_types.h OtBlk (0x14) */
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 void func_8018B774(void *a0)
 {
@@ -2419,8 +2406,6 @@ void func_8018BBB8(s32 a0)
  *      assignments lower to lwl/lwr + swl/swr block moves (cookbook 48-C2).
  */
 
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
    /* 8 bytes, align 2 -> lwl/lwr block move */
         /* 4 bytes, align 1 */
 
@@ -2501,8 +2486,6 @@ void func_8018BCC4(Ent_80186E9C_8018BCC4 *arg0, s32 arg1, u16 *arg2, u32 col)
 #define SHARED_FN func_8018C090
 #include "../shared/ov/cls_05afac2e10ed.h"
 #undef SHARED_FN
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 void func_8018C190(s32 param_1) {
     MATRIX m;
@@ -3359,8 +3342,6 @@ void func_8018D654(Unkstruct_801202A0 *self) {
 // (0xD8) that repeats the two 8-iteration spawn loops against a second base pointer before
 // the two unconditional guess_FreeActor tail calls.
 
-extern void func_8002A790(int);
-
 void func_8018D870(void *arg) {
     u8 *p;   /* $s2 */
     s32 e;
@@ -3571,7 +3552,6 @@ void func_8018D870(void *arg) {
 // @class: regalloc-order
 // @unstuck(P36): none -- see match_one output.
 
-extern void func_8002A790(int);
 extern void func_8018D654(Unkstruct_801202A0 *self);
 
 void func_8018DE60(void *arg) {
@@ -3644,7 +3624,6 @@ void func_8018DE60(void *arg) {
 // @class: regalloc-order
 // @unstuck(P36): none -- see match_one output.
 
-extern void func_8002A790(int);
 extern void func_8018D654(Unkstruct_801202A0 *self);
 
 void func_8018DFF4(void *arg) {
@@ -3704,8 +3683,6 @@ void func_8018DFF4(void *arg) {
 // @unstuck(P36): none — MATCH (277 ins). p pinned $s1; e/spawn-ptr coalesce $s0; counter $s2; const2 hoisted $s3.
 //   Key lever: dec-block written as AND form `if (q!=0 && p60!=0){compute}else{dec=p60}` (compute as
 //   fall-through) — the OR/De-Morgan form inverted the 2nd branch (bnez v1) and drifted +1 ins.
-
-extern void func_8002A790(int);
 
 void func_8018E188(void *arg) {
     u8 *p;   /* $s1 */
@@ -3870,8 +3847,6 @@ void func_8018E188(void *arg) {
  *   live ranges are disjoint — reuse is what makes it global, and global is
  *   what makes the first block's forced choice bind the later ones.
  */
-
-extern void func_8002A790(int);
 
 void func_8018E5DC(void *arg) {
     extern u8 D_800AF648_b __asm__("guess_g_CameraWsMatrix"); // Names ledger: config/names.tsv guess_g_CameraWsMatrix
@@ -4042,8 +4017,6 @@ void func_8018E5DC(void *arg) {
  *
  * @class: regalloc-order
  */
-
-extern void func_8002A790(int);
 
 void func_8018E9BC(void *arg) {
     extern u8 D_800AF648_b __asm__("guess_g_CameraWsMatrix"); // Names ledger: config/names.tsv guess_g_CameraWsMatrix
@@ -4224,8 +4197,6 @@ void func_8018E9BC(void *arg) {
  *   way to also SET its own base register.
  */
 
-extern void func_8002A790(int);
-
 void func_8018EDB8(void *arg) {
     u8 *p;   /* $s1 */
     s32 e;
@@ -4388,7 +4359,6 @@ void func_8018EDB8(void *arg) {
        /* u16 source vec -> lhu */
     /* 8 bytes, align 2 */
 
-extern void RotTransSV(void *a0, void *a1, void *a2);
 extern u8 D_800A651C[];
 
 void func_8018F060(Unkstruct_801202A0 *param_1, u32 param_2, u16 *param_3, u32 param_4) {

@@ -4,9 +4,7 @@
 
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
-extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 extern s32 guess_TestGameFlag(s32);
-extern s32 func_8014ED28(Unkstruct_80126B58 *a0);
 
 /* func_8015A3C8 (ov_SC01_077_after, 493 ins, jtbl_801D8B34) — Phase 26 crack
  * Entity air/fall update: 7-case switch (0/1/2/6 shared, 3/4/5 own, no default block),

@@ -12,8 +12,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern s32 D_80126B5C;
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
@@ -189,8 +187,6 @@ void func_8017E160(s32 param_1) {
     D_801ACE50 = func_80012DBC(cur, (s16)h, 4, 1);
     func_8017E2E8(param_1, (s16)D_801ACE50, (s16 *)&pos);
 }
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 #define SHARED_FN func_8017E2E8
 #define SHARED_SLOT func_8017F6F8
@@ -497,8 +493,6 @@ void func_8017EA24(void *a0)
      /* 16 bytes -- PsyQ VECTOR  */
 
 /* callees -- every name read off the target .s relocation lines (law 1 / 1c) */
-
-extern s32 D_80126B5C;
 
 /* --- GTE inline-asm macros -----------------------------------------------------------------
  * Same spelling the project already uses (see src/ov_SC06_008/ov_SC06_008_jr_8017C294.c).
@@ -861,8 +855,6 @@ void *a0;
  * The `sll/sra 16` pair lands AFTER the first call (a0 lives in $s0 across it),
  * which is the cast-at-use-site form: an s32 parameter narrowed at the call.
  */
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_8017F534(s32 a0, void *a1, void *a2) {
     s32 m[8];

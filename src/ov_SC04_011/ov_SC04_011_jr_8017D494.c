@@ -13,26 +13,8 @@ typedef void (*Handler)(struct Entry_8016E95C *);
          /* 16-byte stride array element */
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80015954(SVECTOR *a0, s32 a1);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern s32 D_80126B5C;
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #define SHARED_FN func_8017D494
 #include "../shared/ov/model_parts_draw.h"
@@ -157,7 +139,6 @@ void func_8017E558(void *arg0) {
 }
 
 extern void func_800139C8(s32 a0, void *a1, void *a2);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_8017E6EC(s32 a0, s32 a1) {
 
@@ -3360,8 +3341,6 @@ void impl_80183BF0(s32 a0)
     }
 }
 
-extern s32 D_80126B5C;
-
 void func_80183C74(s32 a0, u16 a1)
 {
     s32 id;
@@ -5813,8 +5792,6 @@ s32 func_80187940(s32 arg0, s32 arg1, s32 arg2, s16 arg3)
 
 #include "common.h"
 
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
 void func_80187A04(void *a0)
 {
     SV_80187A04 self;
@@ -6001,7 +5978,6 @@ loop:
    /* 8 bytes, align 2 -> lwl/lwr copy */
              /* 4 bytes, align 1 -> lwl/lwr copy */
 
-extern void RotTransSV(void *a0, void *a1, void *a2);
 extern u8 D_801ED998[];
 
 void func_80187D68(void *a0)
@@ -6108,7 +6084,6 @@ void func_80187D68(void *a0)
  * spellings (`extern u8 D_801EFE60;` L6086, `extern Blk4 D_801ED994;` L6205,
  * and the three mutually-incompatible block-scope D_800AE620 decls at
  * L5534/L7418/L7880).  Same assembler symbol, zero declaration surface. */
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_80188094(s32 arg0) {
                     /* align 1 -> ulw/usw */
@@ -6281,8 +6256,6 @@ s32 impl_80188560(s32 a0, s32 a1)
 
 
 #include "common.h"
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 void func_801885C0(s32 param_1)
 {
@@ -7584,8 +7557,6 @@ void func_8018AA70(void *param_1)
 
 #include "common.h"
 
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
 void *func_8018AAE4(void *a0, void *a1)
 {
     s16 pos[3];
@@ -7772,8 +7743,6 @@ void func_8018B060(s32 arg0) {
 
 
 #include "common.h"
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 void func_8018B0B0(void *param_1, void *param_2, void *param_3, u32 param_4)
 {
@@ -8433,8 +8402,6 @@ void func_8018BC08(void)
 
 #include "common.h"
 
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
 void func_8018BD18(s32 a0)
 {
     Unkstruct_8011DB30 *v0;
@@ -8575,8 +8542,6 @@ void func_8018C07C(s32 arg0) {
 
 
 #include "common.h"
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* Second-pass repair notes (SCHEDULE-REORDER, sched2 LUID tie-break).
  *   - `ent` must be a SECOND pseudo tied to $a0 (the call argument), not the $s0
@@ -10192,7 +10157,6 @@ void func_8018E428(s32 arg0)
     extern Blk32_8018AA98_8018E428 D_800AE620;
     extern s32 D_800A5E60;
     extern s32 D_800A651C;
-    extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
     Blk32_8018AA98_8018E428 m;                    /* sp+0x10 */
     s16 sv[4];                           /* sp+0x30 */
@@ -10571,8 +10535,6 @@ void func_8018EAB8(void) {
  *  The svp/outp block around the FIRST ApplyMatrixSV is load-bearing too:
  *  removing it costs 6 insns and two extra callee-saved registers.
  */
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 /* 0x10-byte-stride record table at D_801F1314 (same table as func_8018AD5C) */
 
@@ -11249,9 +11211,6 @@ void func_8018FE20(arg0, arg1, arg2, arg3)
 
 void func_80190174(Prim34_80190174 *arg0, void *arg1, s32 arg2)
 {
-    extern s32 RotTransPers4(void *, void *, void *, void *,
-                              void *, void *, void *, void *,
-                              s32 *, s32 *);
 
     Prim34_80190174 local;
     void *mp;

@@ -8,8 +8,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
           /* 0x10 */
  /* 0x20 */
            /* 0x38 */
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern void ApplyMatrixSV(void *m, void *vin, void *vout);
 
 void func_80186A34(s32 arg0)
 {
@@ -285,8 +283,6 @@ void func_80186F9C(s32 a0, s32 a1, s32 a2) {
  * The `sll/sra 16` pair lands AFTER the first call (a0 lives in $s0 across it),
  * which is the cast-at-use-site form: an s32 parameter narrowed at the call.
  */
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_801872B4(s32 a0, void *a1, void *a2) {
     s32 m[8];

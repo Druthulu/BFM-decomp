@@ -3,20 +3,16 @@
 #include "ov_SC07_011.h"
 
 extern s32 guess_TestGameFlag(s32);
-extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 extern void *memcpy(void *, const void *, u32);
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern void func_8012E5CC(s32 param_1, u16 param_2, u16 param_3);
 extern void *memcpy(void *, const void *, u32);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void *func_8005C324(int dst, int src, int n) __asm__("memcpy"); /* Phase-24: 0x8005C324 is named memcpy for overlays (whale needs it); keep the non-builtin C name here (else built-in codegen), emit via asm-label */
-extern u16 D_80126CC4;
-extern void ApplyMatrixSV(void *, void *, void *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32  guess_TestGameFlag(s32 a0);
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
-extern void ApplyMatrixSV(void *, void *, void *);
 
 /* func_801457A4 (@0x801457A4) is an -O0 function; its definition lives in ov_SC07_011_o0d.c (the -O0
  * whale object). Mirrors ov_SC01_077 (rollout_o0, generalizing §116/T85). */
@@ -246,7 +242,6 @@ Unkstruct_8011D030 *aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s
 
 #include "../shared/ov/func_80146EC0.h"
 
-extern void ApplyMatrixSV(void *, void *, void *);
 #include "../shared/ov/func_80146F58.h"
 
 

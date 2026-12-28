@@ -4,7 +4,6 @@
 #define MD_MAIN_038_H
 #include "game.h"
 
-extern u8 D_80078EC1;
 extern u8 D_800CBB44[];
 extern u8 D_800CBB64[];
 extern u8 D_800CBB84[];

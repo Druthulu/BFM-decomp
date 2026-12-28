@@ -1206,8 +1206,6 @@ void func_8002E5F8(void) {
     D_800A4F19 = 1;
 }
 
-extern s32 D_80078F10[5];
-
 void func_8002E638(s32 a0) {
     s32 s0;
     s16 temp;
@@ -5887,7 +5885,6 @@ s32 CdQueueBusy(void) {
     return 8;
 }
 
-extern s32 D_80078F10[5];
 extern void D_800C7D30();
 
 void func_80034C24(void) {

@@ -1004,7 +1004,6 @@ u32 func_80189DB8(u32 param_1, u32 param_2)
 
 void func_80189E58(s32 param_1) {
 
-    extern s32 D_80126B5C;
     s32 iVar1;
     VECTOR in;
     Rot1CDC rot;

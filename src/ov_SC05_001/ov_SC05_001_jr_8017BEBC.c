@@ -14,7 +14,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80015954(SVECTOR *a0, s32 a1);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s32 guess_TestGameFlag(s32);
@@ -173,10 +172,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 #define SHARED_FN func_8017D7F0
 #include "../shared/ov/streak_draw_4_colors.h"
 #undef SHARED_FN
-
-
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 #define SHARED_FN func_8017D960
 #include "../shared/ov/model_glow_and_light_dirs.h"
@@ -392,8 +387,6 @@ void func_8017EAEC(s32 param_1)
     engData_801B5E28 = func_80012DBC(engData_801B5E28, msg, 4, (*(s16 *)(param_1 + 0xA0) = msg, 1));
     func_8017EC3C(param_1, engData_801B5E28, (s16 *)&local1);
 }
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 #define SHARED_FN func_8017EC3C
 #define SHARED_SLOT func_8018115C
@@ -1572,8 +1565,6 @@ void *a0;
  * The `sll/sra 16` pair lands AFTER the first call (a0 lives in $s0 across it),
  * which is the cast-at-use-site form: an s32 parameter narrowed at the call.
  */
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_80180F98(s32 a0, void *a1, void *a2) {
     s32 m[8];

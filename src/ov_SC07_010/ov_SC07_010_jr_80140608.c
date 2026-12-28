@@ -2,10 +2,7 @@
 #include "../shared/engine_prelude.h"
 #include "ov_SC07_010.h"
 
-extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
-extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 extern s16 D_8011514C;
-extern s16 guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 extern u8 guess_g_MenuPanelSizes[];   /* macro-canonical (§8e) */ // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 extern s32 guess_TestGameFlag(s32 arg);
 
@@ -90,7 +87,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 #include "../shared/ov/func_80141874.h"
 
-extern s16 guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 extern u8 guess_g_MenuPanelSizes[]; extern s16 aMenuPanelSizes_hs __asm__("guess_g_MenuPanelSizes"); // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 
 extern s32  guess_TestGameFlag(s32 a0);
@@ -397,8 +393,6 @@ extern void guess_AddVelocityToPos(S800D22E4 *);
 //   a=b=c=sVar4 materializes the value once (the addu $v0,$s3,$zero move) + delay-slot store.
 
      /* size 0x0c */
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 #include "../shared/ov/func_80143D28.h"
 

@@ -1,6 +1,5 @@
 /* func_8014032C: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 s32 func_8014032C(s16 panel, s16 cursor) {
-    extern s16 guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
     extern s32 guess_TestGameFlag(s32);
     char *text;
     s32 item;

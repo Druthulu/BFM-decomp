@@ -24,7 +24,6 @@ void func_800CCB8C(Unkstruct_80126B58 *a0) {
 
 void func_800CCBCC(Unkstruct_80126B58 *a0)
 {
-    extern s32 func_8014ED28(s32);
 
     guess_AddVertSpeed(a0, 0x1A000);
     guess_ApplyVertSpeed(a0);
@@ -46,7 +45,6 @@ void func_800CCBCC(Unkstruct_80126B58 *a0)
 
 
 void func_800CCC88(Unkstruct_80126B58 *a0) {
-    extern s32 func_8014ED28(s32);
 
     if (((int (*)(int))func_8014ED28)((s32)a0) != 0) {
         guess_ClearMoveVector((s32)a0);
@@ -62,7 +60,6 @@ void func_800CCC88(Unkstruct_80126B58 *a0) {
 
 
 void func_800CCD04(void *a0) {
-    extern s32 func_8014ED28(s32);
     s32 s1;
 
     guess_AddVertSpeed((s32)a0, 0x1A000);

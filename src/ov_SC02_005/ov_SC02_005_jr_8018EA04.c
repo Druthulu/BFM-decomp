@@ -4,10 +4,8 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 D_801270C8;
 extern s32 D_801270CC;
-extern void guess_AddVelocityToPos(S800D22E4 *);
 
 void func_8018EA04(s32 param_1) {
     struct {
@@ -153,8 +151,6 @@ void func_8018ECF4(s32 arg0) {
 
 
 #include "common.h"
-
-extern void guess_AddVelocityToPos(S800D22E4 *);
 
 void func_8018ED84(s32 arg0) {
     s32 v0;

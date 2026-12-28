@@ -5,11 +5,9 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
-extern s32 D_80126B5C;
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern void func_80178BF8(void);
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 void func_80181C80(void *a0v)
 {
@@ -954,9 +952,6 @@ void func_801837E0(s32 a0)
 #define SHARED_FN func_80183928
 #include "../shared/ov/countdown_unkFC_then_state_9_near.h"
 #undef SHARED_FN
-
-
-extern s32 D_80126B5C;
 
 void func_80183988(s32 arg0) {
     Rot1CDC rot;

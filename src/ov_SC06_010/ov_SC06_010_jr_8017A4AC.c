@@ -13,7 +13,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80147364(u16, s32);
 extern void func_80147364(u16 a0, s32 a1);
-extern s32 D_80126B5C;
 extern s32 guess_TestGameFlag(s32 a0);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s32 guess_TestGameFlag(s32);
@@ -139,8 +138,6 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 
 // @class: struct
 // @unstuck(P36): none — MATCH (62 ins)
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* short-only (align 2) struct -> the 8-byte struct copy emits lwl/lwr/swl/swr */
 
@@ -1542,7 +1539,6 @@ void func_8017E54C(s32 a0) {
 #include "common.h"
 
 extern void func_8012F1A4(s32 *, s32 *, s32 *);
-extern s32 D_80126B5C;
 
 void func_8017E764(s32 param_1)
 {
@@ -4180,7 +4176,6 @@ void func_8018315C(s32 a0)
 // field is 0xe2 instead of 0x102. Confirmed against the target .s: no reference anywhere to 0xfc,
 // 0x64, or 0x102/0x20 offsets; the gate compare is `lh $v1, 0xE2($s0)` / `sh $v1(=0xA), 0xE2($s0)`.
 
-extern void func_8002A790(int);
 extern void func_80131E00(int, int);
 
 void func_80183560(int param_1)
@@ -4826,7 +4821,6 @@ void func_80184394(s32 a0)
 //   hoists into the branch delay slot; (4) 0x76 read UNSIGNED (lhu) in the subtract, SIGNED (lh) in
 //   the `< 1` test.
 
-extern void func_8002A790(int);
 extern void func_80131E00(int, int);
 
 void func_801846AC(int param_1)

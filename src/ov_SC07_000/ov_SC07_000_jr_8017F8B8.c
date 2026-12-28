@@ -5,7 +5,6 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
@@ -1293,7 +1292,6 @@ void func_80181BA8(s32 arg0)
 
     extern s32 D_800A5E60;
     extern s32 D_800A651C;
-    extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
     Blk32_8018AA98_80181BA8 m;                    /* sp+0x10 */
     s16 sv[4];                           /* sp+0x30 */
@@ -1673,8 +1671,6 @@ void func_80182238(void) {
  *  The svp/outp block around the FIRST ApplyMatrixSV is load-bearing too:
  *  removing it costs 6 insns and two extra callee-saved registers.
  */
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 /* 0x10-byte-stride record table at D_801D097C (same table as func_8018AD5C) */
 

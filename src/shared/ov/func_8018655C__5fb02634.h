@@ -1,6 +1,5 @@
 /* func_8018655C — shared body (overlay slot 0x80128158, h_exact 5fb02634). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 D_80126B5C;
 void func_8018655C(Unkstruct_801202A0 *a0) {
     HiLo32 target[3];
     Rot1CDC angle;

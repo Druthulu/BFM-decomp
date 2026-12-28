@@ -2,11 +2,8 @@
 #include "../shared/engine_prelude.h"
 #include "ov_SC07_010.h"
 
-extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 extern s16 D_8011514C;
 
-extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
-extern s16 guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 extern s16 D_8011514C;
 extern u8 guess_g_MenuPanelSizes[]; extern u16 aMenuPanelSizes_h __asm__("guess_g_MenuPanelSizes");   /* macro-canonical (§8e) */ // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 

@@ -4,7 +4,6 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 #include "common.h"
 
@@ -496,7 +495,6 @@ void func_80184174(s32 arg0)
 
     extern s32 D_800A5E60;
     extern s32 D_800A651C;
-    extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
     Blk32_8018AA98_80184174 m;                    /* sp+0x10 */
     s16 sv[4];                           /* sp+0x30 */
@@ -876,8 +874,6 @@ void func_80184804(void) {
  *  The svp/outp block around the FIRST ApplyMatrixSV is load-bearing too:
  *  removing it costs 6 insns and two extra callee-saved registers.
  */
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 /* 0x10-byte-stride record table at D_8019FF14 (same table as func_8018AD5C) */
 

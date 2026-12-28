@@ -11,8 +11,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern s32 func_8012EF70(SVECTOR *a0, Vec3s *a1);
 /* canonical TU type (engine_core) — read via *(u16*) cast */
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
@@ -20,22 +18,6 @@ extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
 extern void func_80178BF8(void);
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #define SHARED_FN func_8017C8D0
 #include "../shared/ov/model_parts_draw.h"
@@ -864,7 +846,6 @@ void func_8017F13C(void *a0) {
  * file-scope/block-scope spellings (D_800AE620 already has two mutually
  * incompatible block-scope decls at L4490 and L4952).  Same assembler
  * symbol, zero declaration surface. */
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_8017F154(s32 arg0) {
                     /* align 1 -> ulw/usw (lwl/lwr) */
@@ -998,8 +979,6 @@ void func_8017F5B4(int a0, int a1)
         ((Unkstruct_8011DB30 *)v0)->unk30.val.s = a1;
     }
 }
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 void func_8017F5FC(s32 param_1)
 {
@@ -1364,8 +1343,6 @@ loop:
 
    /* 8 bytes, align 2 -> lwl/lwr copy */
              /* 4 bytes, align 1 -> lwl/lwr copy */
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 void func_801800E0(void *a0)
 {

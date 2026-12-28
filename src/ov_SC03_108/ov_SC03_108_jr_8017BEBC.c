@@ -12,28 +12,11 @@ typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #define SHARED_FN func_8017BEBC
 #include "../shared/ov/model_parts_draw.h"
@@ -132,8 +115,6 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 #define SHARED_FN func_8017D110
 #include "../shared/ov/camera_pad_follow_front.h"
 #undef SHARED_FN
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 #define SHARED_FN func_8017D2B8
 #define SHARED_SLOT func_8017ED64
@@ -282,8 +263,6 @@ void func_8017D96C(Unkstruct_801202A0 *actor)
 #include "../shared/ov/dispatch_unk2.h"
 #undef SHARED_SLOT
 #undef SHARED_FN
-
-extern s32 D_80126B5C;
 
 void func_8017DB0C(s32 a0)
 {
@@ -550,7 +529,6 @@ void func_8017E27C(void *a0)
 
 void func_8017E3F8(void *a0)
 {
-    extern void RotTransSV(void *a0, void *a1, void *a2);
 
     s32 s0 = (s32)a0;
     s16 v[4];
@@ -853,8 +831,6 @@ void *a0;
  * The `sll/sra 16` pair lands AFTER the first call (a0 lives in $s0 across it),
  * which is the cast-at-use-site form: an s32 parameter narrowed at the call.
  */
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_8017EBA0(s32 a0, void *a1, void *a2) {
     s32 m[8];

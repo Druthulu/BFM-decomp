@@ -6,8 +6,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern u16 guess_g_PlayerPosX[]; // Names ledger: config/names.tsv guess_g_PlayerPosX
-extern void RotTransSV(void *a0, void *a1, void *a2);
-extern void func_8002A790(int);
 extern s32 func_800132BC(void *a0, void *a1);
 
 /* ov_SC06_018 :: func_80186574  — actor state machine, jump-table switch on the
@@ -464,7 +462,6 @@ LAB_tail:
 
 void func_80187138(s32 param_1) {
 
-    extern s32 D_80126B5C;
     u16 uVar1;
     s32 sVar2;
     s32 iVar3;
@@ -597,7 +594,6 @@ void func_80187138(s32 param_1) {
 void func_80187624(s32 param_1)
 {
     extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-    extern void RotTransSV(void *a0, void *a1, void *a2);
     extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     MATRIX mat;
     SVECTOR sv;
@@ -884,7 +880,6 @@ s32 func_80187E54(s32 a0, s16 a1)
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern s32 D_80126B5C;
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
@@ -1661,8 +1656,6 @@ void func_80189390(void *arg) {
 // (0xD8) that repeats the two 8-iteration spawn loops against a second base pointer before
 // the two unconditional guess_FreeActor tail calls.
 
-extern void func_8002A790(int);
-
 void func_801895AC(void *arg) {
 
     u8 *p;   /* $s2 */
@@ -1876,8 +1869,6 @@ void func_801895AC(void *arg) {
 // @class: regalloc-order
 // @unstuck(P36): none -- see match_one output.
 
-extern void func_8002A790(int);
-
 void func_80189B9C(void *arg) {
 
     u8 *p = (u8 *)arg;
@@ -1949,8 +1940,6 @@ void func_80189B9C(void *arg) {
 // @class: regalloc-order
 // @unstuck(P36): none -- see match_one output.
 
-extern void func_8002A790(int);
-
 void func_80189D30(void *arg) {
 
     u8 *p = (u8 *)arg;
@@ -2010,8 +1999,6 @@ void func_80189D30(void *arg) {
 // @unstuck(P36): none — MATCH (277 ins). p pinned $s1; e/spawn-ptr coalesce $s0; counter $s2; const2 hoisted $s3.
 //   Key lever: dec-block written as AND form `if (q!=0 && p60!=0){compute}else{dec=p60}` (compute as
 //   fall-through) — the OR/De-Morgan form inverted the 2nd branch (bnez v1) and drifted +1 ins.
-
-extern void func_8002A790(int);
 
 void func_80189EC4(void *arg) {
 
@@ -2176,8 +2163,6 @@ void func_80189EC4(void *arg) {
  *   live ranges are disjoint — reuse is what makes it global, and global is
  *   what makes the first block's forced choice bind the later ones.
  */
-
-extern void func_8002A790(int);
 
 void func_8018A318(void *arg) {
     extern u8 D_800AF648_b __asm__("guess_g_CameraWsMatrix"); // Names ledger: config/names.tsv guess_g_CameraWsMatrix
@@ -2347,8 +2332,6 @@ void func_8018A318(void *arg) {
  *
  * @class: regalloc-order
  */
-
-extern void func_8002A790(int);
 
 void func_8018A6F8(void *arg) {
     extern u8 D_800AF648_b __asm__("guess_g_CameraWsMatrix"); // Names ledger: config/names.tsv guess_g_CameraWsMatrix
@@ -2529,8 +2512,6 @@ void func_8018A6F8(void *arg) {
  *   way to also SET its own base register.
  */
 
-extern void func_8002A790(int);
-
 void func_8018AAF4(void *arg) {
 
     u8 *p;   /* $s1 */
@@ -2670,7 +2651,6 @@ void func_8018AAF4(void *arg) {
 
 
 void func_8018AD9C(Unkstruct_801202A0 *param_1, u32 param_2, u16 *param_3, u32 param_4) {
-    extern void RotTransSV(void *a0, void *a1, void *a2);
     extern u8 D_800A651C[];
     u8      dead[0x20];   /* 0x10 : reserved, never referenced (holds the frame at 0xC8) */
     SVECTOR_8018AD9C scratch;      /* 0x30 */

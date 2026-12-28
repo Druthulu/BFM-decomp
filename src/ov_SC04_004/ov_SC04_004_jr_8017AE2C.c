@@ -11,7 +11,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80015954(SVECTOR *a0, s32 a1);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 
 
@@ -119,8 +118,6 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 // @class: struct
 // @unstuck(P36): none — MATCH (62 ins)
 
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
 /* short-only (align 2) struct -> the 8-byte struct copy emits lwl/lwr/swl/swr */
 
 /* PSX MATRIX: 3x3 short rotation + pad + 3 long translation (offset 0x14) */
@@ -201,9 +198,6 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 #define SHARED_FN func_8017BEBC
 #include "../shared/ov/model_parts_draw.h"
 #undef SHARED_FN
-
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 #define SHARED_FN func_8017CD9C
 #include "../shared/ov/model_glow_and_light_dirs.h"
@@ -2077,8 +2071,6 @@ s32 func_80181DAC(s32 arg0) {
 #include "../shared/ov/cls_5f7b60c41051.h"
 #undef SHARED_FN
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
 #define SHARED_FN func_80181EE8
 #include "../shared/ov/cls_258b42413985.h"
 #undef SHARED_FN
@@ -2169,7 +2161,6 @@ void func_80182014(s32 arg0, s32 arg1) {
 void func_801821E0(s32 param_1)
 {
     extern MATRIX aD800AE620 __asm__("D_800AE620");
-    extern void RotTransSV(void *a0, void *a1, void *a2);
 
     MATRIX m;   /* sp+0x10 */
     SVECTOR v;      /* sp+0x30 */
@@ -2308,7 +2299,6 @@ void func_801824B0(s32 a0) {
 
 void func_80182574(s32 param_1) {
 
-    extern s32 D_80126B5C;
     s32 iVar1;
     VECTOR in;
     Rot1CDC rot;

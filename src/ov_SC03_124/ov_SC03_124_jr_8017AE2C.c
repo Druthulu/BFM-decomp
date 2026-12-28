@@ -121,8 +121,6 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 // @class: struct
 // @unstuck(P36): none — MATCH (62 ins)
 
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
 /* short-only (align 2) struct -> the 8-byte struct copy emits lwl/lwr/swl/swr */
 
 /* PSX MATRIX_L48: 3x3 short rotation + pad + 3 long translation (offset 0x14) */
@@ -1341,8 +1339,6 @@ void func_8017F5CC(void *a0) {
     }
     D_8018FB8C[*(u16 *)((s32)a0 + 2)](a0);
 }
-
-extern void guess_AddVelocityToPos(S800D22E4 *);
 
 void func_8017F63C(void *s1) {
     s32 base;

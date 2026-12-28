@@ -1,5 +1,4 @@
 /* func_8015C128: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
-extern void guess_EnterState9(Unkstruct_80126B58 *);
 /* $v0 at exit: result of guess_NextStep or result of guess_TickWaitTimer_2 or result of func_8014F3E8 or result of func_8015BE94 or result of func_8015C0C4 or result of guess_EnterState9 or andi $v0, $a0, 0x4000 at ov_SC03_126:0x8015C284; no byte-neutral return: `return 0;` moved `beqz a0,<func_8015C128+0x1b0>` at +0x14C, ov_SC03_126 objdump */
 s32 func_8015C128(Unkstruct_80126B58 *param_1) {
     s32 sp10[3];

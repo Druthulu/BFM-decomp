@@ -134,7 +134,6 @@ extern void func_8002A790(u8 *);
 extern void RotTransSV(s32, s32, void *);
 extern MATRIX *RotMatrixZYX(SVECTOR *, MATRIX *);
 extern s32 RotMatrixX(s32, void *);
-extern s32 func_800599B8(RECT *, void *);
 extern s32 guess_StepPairSequence(RenderHead *, PairSeqCur_80128D60 *);
 extern u8 *func_8012913C(s32);
 extern void func_801292C8(u8 *);

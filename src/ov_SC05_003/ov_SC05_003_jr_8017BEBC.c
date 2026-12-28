@@ -13,8 +13,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
          /* 16-byte stride array element */
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern s32 D_80126B5C;
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
@@ -1625,8 +1623,6 @@ extern s32 RotMatrixX(s32, void *);
 #include "../shared/ov/cls_6f9410f401e1.h"
 #undef SHARED_FN
 
-
-    extern void ApplyMatrixSV(void*, void*, void*);
 #define SHARED_FN func_80180E34
 #include "../shared/ov/cls_8bc87e72d16f.h"
 #undef SHARED_FN
@@ -1728,8 +1724,6 @@ void func_8018111C(s32 param_1)
 
 
 #include "common.h"
-
-extern s32 D_80126B5C;
 
 void func_801811EC(s32 a0)
 {

@@ -1,6 +1,5 @@
 /* sets the target point to a random one beside the actor's home (+0x88, +0x8C); two tables pick the side from the directions between player, actor and home. The including site defines SHARED_FN. */
 void SHARED_FN(Unkstruct_801202A0 *a0) {
-    extern s32 D_80126B5C;
     s32 unused[2]; /* the frame has 8 bytes nothing reads */
     s32 dir, side, r, x, z;
 

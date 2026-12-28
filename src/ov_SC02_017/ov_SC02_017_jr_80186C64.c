@@ -6,14 +6,10 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern void func_80178BF8(void);
-extern void RotTransSV(void *a0, void *a1, void *a2);
-extern s32 D_80126B5C;
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern s32 D_80126B5C;
 extern int guess_TestGameFlag(int arg);
 
 void func_80186C64(s32 a0) {
@@ -549,7 +545,6 @@ void func_80187A68(void *a0) {
 
 void func_80187AB0(s32 param_1) {
 
-    extern s32 D_80126B5C;
     s32 iVar1;
     VECTOR in;
     Rot1CDC rot;
@@ -1700,8 +1695,6 @@ s32 func_801895C8(s32 param_1) {
  * The `sll/sra 16` pair lands AFTER the first call (a0 lives in $s0 across it),
  * which is the cast-at-use-site form: an s32 parameter narrowed at the call.
  */
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_801898A4(s32 a0, void *a1, void *a2) {
     s32 m[8];

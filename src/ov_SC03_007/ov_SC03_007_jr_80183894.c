@@ -8,11 +8,9 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32);
-extern s32 D_80126B5C;
 
 void func_80183894(s32 param_1) {
     s32 pv = param_1;
@@ -340,8 +338,6 @@ s32 func_80183FB4(s32 arg0)
 
 #include "common.h"
 
-extern s32 D_80126B5C;
-
 /* MATCH (82 ins, relocation-masked; all 27 relocs verified against the target .s).
  *
  * The whole 17-instruction entry-block residual of the first pass was ONE alias fact,
@@ -405,7 +401,6 @@ void func_80184028(s32 a0) {
 
 
 void func_80184170(s32 a0) {
-    extern s32 D_80126B5C;
 
     s16 buf[4];
     s32 i;
@@ -1104,8 +1099,6 @@ void func_801850B4(s32 a0) {
     }
 }
 
-
-extern s32 D_80126B5C;
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
 /* §42c-6 / cookbook-index L15: this TU declares `extern s32 func_80185230(void);`
@@ -1290,8 +1283,6 @@ void func_80185620(s32 a0) {
 
 
 #include "common.h"
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_8018574C(s32 arg0) {
     s32 obj;

@@ -12,25 +12,8 @@ typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
 extern s32 guess_TestGameFlag(s32 arg);
-extern s32 D_80126B5C;
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #define SHARED_FN func_8017C180
 #include "../shared/ov/model_parts_draw.h"
@@ -1713,9 +1696,6 @@ void func_8017FEE0(Unkstruct_801202A0 *a0) {
  * used later in this TU (line ~5988); the text here is byte-identical so the later
  * definition is a legal identical redefinition.
  */
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
 
 void func_80180520(void *a0)
 {
@@ -3770,8 +3750,6 @@ void func_80183CAC(s32 a0) {
  *   guess_g_PlayerPosY     TU:1793  (u16 -> cast to s16* at the use site, the load is `lh`)
  * guess_TurnStepToTarget and D_80126B64 are not yet declared in this TU; the forms below are
  * the ones used everywhere else in src/ (s32 return / extern s32). */
-
-extern s32 D_80126B5C;
 
 void func_80183EF8(s32 a0) {
     /* sp10[0..3] is the 4-word block handed to guess_SetVelocityXZFromLocal ($a1 = sp+0x10).

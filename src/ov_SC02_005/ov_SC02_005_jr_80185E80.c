@@ -274,14 +274,11 @@ s16 param_3;
     }
 }
 
-
-extern s32 D_80126B5C;
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 
 void func_80186424(s32 arg0)
 {
     if (((Unkstruct_801202A0 *)arg0)->unk74 != 0) {
-        extern s32 D_80126B5C;
         extern s32 *aCam[] __asm__("guess_g_PlayerModelPtr"); // Names ledger: config/names.tsv guess_g_PlayerModelPtr
         s32 in[4];
         s32 out[4];
@@ -2376,8 +2373,6 @@ void func_80189B30(s32 arg0)
 
 #include "common.h"
 
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
 void func_80189E34(s32 arg0, s16 arg1)
 {
     u8 *s2 = (u8 *)arg0;
@@ -3454,9 +3449,6 @@ void func_8018BAE4(s32 arg0) {
     }
 }
 
-
-extern void guess_AddVelocityToPos(S800D22E4 *);
-
 #define SHARED_FN func_8018BB58
 #include "../shared/multi/cls_9d74594f1906.h"
 #undef SHARED_FN
@@ -3498,9 +3490,6 @@ void func_8018BB9C(s32 param_1)
     // *(u16*)(param_1 + 0x2) = *(u16*)(param_1 + 0x2) + 1;
     ((Unkstruct_8011DB30 *)param_1)->unk2.u = ((Unkstruct_8011DB30 *)param_1)->unk2.u + 1;
 }
-
-
-extern void guess_AddVelocityToPos(S800D22E4 *);
 
 void func_8018BC48(s32 a0) {
     guess_AddVelocityToPos((void *)a0);
@@ -5245,8 +5234,6 @@ void func_8018E730(void *a0) {
         ((Unkstruct_801202A0 *)a0)->unk2 = CAST_SIGN(u16, (s32)a0, 0x2) - 1;
     }
 }
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_8018E7E4(arg0, arg1, arg2, arg3, count)
     s32 arg0;

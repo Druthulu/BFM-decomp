@@ -195,7 +195,6 @@ void func_80182DF8(void *a0) {
  *   func_80182F90  same-TU sibling defined later in this file (INCLUDE_ASM at
  *                  line 3923); forward-declared here.
  */
-extern s32 D_80126B5C;
 
 void func_80182E14(s32 a0) {
     s32 s0 = a0;
@@ -2441,7 +2440,6 @@ s32 func_801860DC(s32 param_1) {
 
 void func_801863B8(s32 param_1) {
 
-    extern s32 D_80126B5C;
     s32 iVar1;
     VECTOR in;
     Rot1CDC rot;

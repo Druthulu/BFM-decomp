@@ -8,7 +8,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
    /* 8 bytes, align 2 -> lwl/lwr copy */
              /* 4 bytes, align 1 -> lwl/lwr copy */
 extern void func_80015954(SVECTOR *a0, s32 a1);
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 s32 func_801816DC(s32 hue, s32 val) {
     u32 q;
@@ -940,7 +939,6 @@ void func_80182F44(s32 arg0) {
    this overlay's sibling TUs (ov_SC06_016_jr_80135A4C.c et al.) for the rest.
    gte_Set{Rot,Trans}Matrix macro form already used banked in ov_SC03_028
    (func_80183E04). */
-extern void RotTransSV(void *a0, void *a1, void *a2);
 extern OtPair_800A651C D_800A651C[];
 
 void func_801830B4(void *a0)

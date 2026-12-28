@@ -4,7 +4,6 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* func_801902EC — Tier 2 (codegen shaping). MATCH (673 ins, match_one, reloc-masked).
  * ov_SC06_032, jr/switch carve region ov_SC06_032_jr_8017C24C (cookbook §53).
@@ -76,10 +75,7 @@ extern void RotTransSV(void *a0, void *a1, void *a2);
  * 6, 7, 8) - kept literal/inline at each site; a helper would change the call graph.
  */
 
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
 extern s32 D_801CC670;
-extern s32 D_80126B5C;
 
 void func_801902EC(s32 param_1)
 {

@@ -4,7 +4,6 @@
  * word that keeps the callee's result) and undefines both. Members: config/dedup.us.yaml S_func_80150A70. */
 #include "spad_stack.h"
 extern s32 SHARED_SLOT;
-extern s32 func_8014FA70(Unkstruct_80126B58 *);
 void SHARED_FN(Unkstruct_80126B58 *a0)
 {
     if (a0->unk4.i.hi.s != a0->unk88.v.vx || a0->unk8.i.hi.s != a0->unk88.v.vy || a0->unkC.i.hi.s != a0->unk88.v.vz) {

@@ -4,8 +4,6 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern s32 D_80126B5C;
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 #include "common.h"
 
@@ -477,9 +475,6 @@ void func_80184758(s32 a0)
 #define SHARED_FN func_801848A0
 #include "../shared/ov/countdown_unkFC_then_state_9_near.h"
 #undef SHARED_FN
-
-
-extern s32 D_80126B5C;
 
 void func_80184900(s32 a0) {
     Rot1CDC rot;

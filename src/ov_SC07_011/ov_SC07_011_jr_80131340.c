@@ -63,8 +63,6 @@ extern void *memcpy(void *, const void *, u32);
  * a full preprocess+cc1 of the spliced TU: diagnostic-free apart from
  * pre-existing warnings).
  */
-extern s32 guess_LookupIdValue(s32 *a0, s32 a1);
-
 
 #include "../shared/ov/func_80131CA8.h"
 

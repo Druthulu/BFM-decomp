@@ -18,22 +18,6 @@ extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv gues
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #define SHARED_FN func_8017BEBC
 #include "../shared/ov/model_parts_draw.h"
@@ -392,8 +376,6 @@ void func_8017D87C(void *a0)
  */
 
 extern OtPair_800A651C D_800A651C[];
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* §37/§124 SELF-axis: the TU declares `extern void func_8017D9F0(void);` (L3615) while the
    byte-true definition takes an s32. Define under a private C name bound to the real symbol. */

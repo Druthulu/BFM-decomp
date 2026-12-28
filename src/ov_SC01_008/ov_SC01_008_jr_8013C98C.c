@@ -156,7 +156,6 @@ extern u8 guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_
 
 extern s32 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
 extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
-extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 
 #include "../shared/ov/func_8013EB7C.h"
 

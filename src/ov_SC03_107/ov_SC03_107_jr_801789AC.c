@@ -6,7 +6,6 @@ typedef void (*Handler)(Entry_tag *);
 extern s32 guess_TestGameFlag(s32);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern Unkstruct_80126948 guess_g_MainCamera[];          /* canonical (sibling): u8[] — cast (s32*) at use */ // Names ledger: config/names.tsv guess_g_MainCamera
-extern s32 D_80126B5C;
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 extern void ApplyMatrixSV(void *, void *, void *);
 extern s32 guess_TestGameFlag(s32 arg);
@@ -2954,7 +2953,6 @@ void func_80180A9C(s32 a0)
 #undef SHARED_FN
 
 void func_80180C44(void *a0) {
-    extern s32 D_80126B5C;
     Rot1CDC rot;
     u16 t;
 

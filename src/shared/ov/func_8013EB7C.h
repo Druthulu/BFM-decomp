@@ -2,8 +2,6 @@
 void func_8013EB7C(void) {
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
-    extern s16 guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
-    extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
     s32 unused[2];
     s16 moved;
     s32 text;

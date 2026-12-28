@@ -3,14 +3,9 @@ void func_8013E83C(void) {
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
     extern s32 guess_TestGameFlag(s32);
     extern u16 guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
-    extern s16 guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
-    extern s16 guess_g_MenuSwapSlot; // Names ledger: config/names.tsv guess_g_MenuSwapSlot
-    extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
     extern u8 guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     extern u16 D_8011515C;
     extern u16 D_8011515E;
-    extern u16 D_80115162;
-    extern u16 D_80115166;
 
     guess_g_MenuTransitionTimer = 0;
     guess_g_MenuHelpText = 0;

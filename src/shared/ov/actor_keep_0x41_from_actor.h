@@ -1,5 +1,4 @@
 /* when the two actors are near, puts param_1 at the distance 0x41 from param_2 unless the way is blocked; returns whether they were near. The including site defines SHARED_FN. */
-extern Rot1CDC func_8012B0B4(s32 angle, s32 speed);
 s32 SHARED_FN(Unkstruct_801202A0 *param_1, Unkstruct_801202A0 *param_2)
 {
     Unkstruct_801202A0 *p1 = param_1;

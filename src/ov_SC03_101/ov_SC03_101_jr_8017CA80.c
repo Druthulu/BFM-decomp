@@ -13,25 +13,8 @@ typedef void (*Handler)(struct Entry_8016E95C *);
          /* 16-byte stride array element */
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #define SHARED_FN func_8017CA80
 #include "../shared/ov/model_parts_draw.h"
@@ -1366,8 +1349,6 @@ void func_80180918(s32 a0) {
  * slot rounds up to 24 (ceil(20,8)), which is exactly the 4-byte gap between it and `vec`
  * below in the target's stack layout (sp+0x24-0x27 unused). */
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
 void func_801809B0(s32 a0, s32 a1) {
     /* §183 TYPE-shadowed-block-scope.  Blk8_801809B0 / Blk32_8018AA98_80183D30_801809B0 come from
      * the TU's own engine_types.h (lines 497 / 1413) — the draft's file-scope
@@ -2366,7 +2347,6 @@ void func_80182254(s32 arg0)
 
     extern s32 D_800A5E60;
     extern s32 D_800A651C;
-    extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
     Blk32_8018AA98_80182254 m;                    /* sp+0x10 */
     s16 sv[4];                           /* sp+0x30 */
@@ -2746,8 +2726,6 @@ void func_801828E4(void) {
  *  The svp/outp block around the FIRST ApplyMatrixSV is load-bearing too:
  *  removing it costs 6 insns and two extra callee-saved registers.
  */
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 /* 0x10-byte-stride record table at D_8019DD84 (same table as func_8018AD5C) */
 

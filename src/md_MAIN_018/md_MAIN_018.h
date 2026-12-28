@@ -4,7 +4,6 @@
 #define MD_MAIN_018_H
 #include "game.h"
 
-extern u8 D_80078EC1;
 extern Mtx32b D_800AE620;
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern void (*D_800CB5E8[])(void);

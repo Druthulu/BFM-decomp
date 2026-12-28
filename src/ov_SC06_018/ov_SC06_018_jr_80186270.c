@@ -4,8 +4,6 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern void RotTransSV(void *a0, void *a1, void *a2);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 
 #include "common.h"
@@ -505,7 +503,6 @@ L_bit4:
 
 #include "common.h"
 
-extern void RotTransSV(void *a0, void *a1, void *a2);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 
 s32 func_80187130(s32 param_1, s32 param_2)
@@ -819,7 +816,6 @@ void func_801877E4(s32 a0) {
  * is taken, so gcc-2.7.2 cannot kill the first store).
  */
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 func_800132BC(void *a0, void *a1);
 
 s32 func_80187844(s32 a0, s32 a1) {

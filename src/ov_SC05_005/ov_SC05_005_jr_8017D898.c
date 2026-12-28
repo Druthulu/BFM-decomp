@@ -13,8 +13,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
          /* 16-byte stride array element */
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern s32 D_80126B5C;
 /* canonical TU type (engine_core) — read via *(u16*) cast */
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
@@ -176,8 +174,6 @@ void func_8017EAEC(s32 a0) {
     func_8017EC98(a0, engData_801B5E28, &sp10.vx);
 }
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
 #define SHARED_FN func_8017EC98
 #define SHARED_SLOT func_8017F448
 #include "../shared/ov/camera_ease_and_place.h"
@@ -276,8 +272,6 @@ s32 func_8017EE64(u8 *param_1, s16 *param_2, s16 *param_3, u32 a3) {
  * The `sll/sra 16` pair lands AFTER the first call (a0 lives in $s0 across it),
  * which is the cast-at-use-site form: an s32 parameter narrowed at the call.
  */
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_8017F284(s32 a0, void *a1, void *a2) {
     s32 m[8];
@@ -1174,8 +1168,6 @@ void func_80180DF0(s32 a0, s32 a1, s32 a2) {
 #include "../shared/ov/cls_6f9410f401e1.h"
 #undef SHARED_FN
 
-
-extern void ApplyMatrixSV(void*, void*, void*);
 #define SHARED_FN func_80180F3C
 #include "../shared/ov/cls_8bc87e72d16f.h"
 #undef SHARED_FN
@@ -1283,7 +1275,6 @@ void func_80181224(void *a0) {
 
 
 void func_801812F4(s32 a0) {
-    extern s32 D_80126B5C;
     s16 t;
     s32 vec[4];
 

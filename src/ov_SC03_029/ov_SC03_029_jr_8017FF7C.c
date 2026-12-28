@@ -9,7 +9,6 @@ extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern u16 D_801270C0;
 extern void func_80178BF8(void);
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 void func_8017FF7C(s32 a0in) {
     s32 arg0;
@@ -2266,9 +2265,6 @@ void func_80183CC4(s32 a0) {
     }
 }
 
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
 void func_80183E70(void *param_1)
 {
     s32 *m;
@@ -2758,8 +2754,6 @@ void *arg0;
  * data symbol changed (D_801DF7B8 -> D_801C495C, per this target's own
  * relocation).
  */
-
-extern void RotTransSV(void *a0, void *a1, void *a2);       /* TU:2650 verbatim */
 
 /* not declared anywhere in src/; func_80020DA4 takes the (s32, s32) form of
  * its TU-declared sibling func_80020F34. D_801C495C is per-overlay data. */

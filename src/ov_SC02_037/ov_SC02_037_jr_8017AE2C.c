@@ -7,7 +7,6 @@ extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.ts
 extern Unkstruct_80126948 guess_g_MainCamera[];          /* canonical (sibling): u8[] — cast (s32*) at use */ // Names ledger: config/names.tsv guess_g_MainCamera
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern Mat32 D_800AE620;
-extern s32 D_80126B5C;
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
@@ -1781,7 +1780,6 @@ void func_801805F0(s32 a0) {
 
 void func_8018083C(s32 a0) {
 
-    extern s32 D_80126B5C;
     /* sp10[0..3] is the 4-word block handed to guess_SetVelocityXZFromLocal ($a1 = sp+0x10).
      * The frame's extra 8 bytes at sp+0x20 are gcc's OWN spill area (cookbook
      * §83c) -- declaring them as a 6th/5th array element makes the frame 0x40. */

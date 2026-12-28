@@ -1,7 +1,6 @@
 /* func_8017ED5C — shared body (overlay slot 0x80128158, h_exact d800c6d0). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void *func_8017ED5C(s32 param_1, s32 param_2) {
-    extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
     extern void *D_801CD9B0;
     extern s32 guess_TestGameFlag(s32 arg);
     void *result;

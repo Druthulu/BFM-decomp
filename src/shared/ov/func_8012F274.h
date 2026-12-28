@@ -1,6 +1,5 @@
 /* func_8012F274 — shared body (overlay slot 0x80128158, h_exact 0bfaee44). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void RotTransSV(void *a0, void *a1, void *a2);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 static inline void tail_8012F274(s32 *in, s32 e) {
     s32 out[2];

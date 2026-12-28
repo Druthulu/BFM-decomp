@@ -21,14 +21,11 @@ extern s32 D_80127090;
 extern s32 D_8011F9D0;
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80015954(SVECTOR *a0, s32 a1);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s16 D_80078EB8;
 s32 func_80135888(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
-extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
-extern void func_80150820(Unkstruct_80126B58 *, s32);
 s32 func_8014ED28(Unkstruct_80126B58 *a0);
 void guess_ClearMoveVector(void *a0);
 s32 func_8014CC28(Unkstruct_80126B58 *a0);
@@ -37,10 +34,7 @@ void func_80154C24(Unkstruct_80126B58 *a0, s32 *a1, s32 *a2);
 void func_80154F9C(Unkstruct_80126B58 *a0);
 extern s32 guess_TestGameFlag(s32);
 s32 func_800D02D0(u8);                              /* extern */
-extern void func_801659DC(Unkstruct_80126B58 *);
-extern s32 func_8014ED28(Unkstruct_80126B58 *a0);
 void func_80155E30(Unkstruct_80126B58 *a0);
-extern void func_80161D20(Unkstruct_80126B58 *, u32);
 extern u16 D_801270C0;
 extern s16 guess_g_CameraRelativeYaw; // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
 
@@ -222,7 +216,6 @@ void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 
 // @class: regalloc-order
 // @unstuck(P36): pinning a0->$s1 and buffer-ptr->$s0; body copy already matches
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern void *memcpy(void *dst, const void *src, u32 n);
 
 #include "../shared/ov/func_8015D380.h"
@@ -490,7 +483,6 @@ extern s16 guess_g_CameraRelativeYaw; extern u16 aCameraRelativeYaw_u __asm__("g
 
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32, void*, s32, s32, s32, s32, s32);
-extern s32 func_8014ED28(Unkstruct_80126B58 *a0);
 
 #include "../shared/ov/func_8015F448.h"
 
@@ -603,8 +595,6 @@ extern u16 D_801270C0;
 #include "common.h"
 
 extern u16 D_801270C0;
-
-extern void func_80150820(Unkstruct_80126B58 *, s32);
 
 #include "../shared/ov/func_8015FF20.h"
 
@@ -853,11 +843,8 @@ s32 aF80161208(void *a0) __asm__("func_80161208");
 
 // @class: other
 // @unstuck(P36): first draft — plain if-chain over the flag bits
-extern void func_80161D20(Unkstruct_80126B58 *, u32);
 
 #include "../shared/ov/func_8016163C.h"
-
-extern void func_80161D20(Unkstruct_80126B58 *, u32);
 
 #include "../shared/ov/func_80161774.h"
 
@@ -1384,8 +1371,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 #include "../shared/ov/func_801651B8.h"
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
 #include "../shared/ov/func_80165240.h"
 
 
@@ -1890,7 +1875,6 @@ s32 func_80166690(s32 a0, s32 a1);
 
 #include "common.h"
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
 #include "../shared/ov/func_80169BBC.h"

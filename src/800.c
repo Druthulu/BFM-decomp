@@ -6878,7 +6878,6 @@ s32 SsGetMute(void) {
 }
 
 extern u32 DrawSyncCallback(s32);
-extern s32 func_80043300(void);
 
 void func_8001BDA0(void) {
     func_8002CCD8();
@@ -7035,7 +7034,6 @@ void func_8001C1E4(Unkstruct_8001C9D0 *a0, s32 a1) {
  * Names ledger: config/names.tsv guess_InitModelObject */
 void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 *a1)
 {
-    extern void GsMapModelingData(u32 *p);
 
     s32 sp10[8];
 
@@ -7075,7 +7073,6 @@ void func_8001C2C4(Unkstruct_8001C9D0 *a0) {
 
 void func_8001C320(Unkstruct_8001C9D0 *a0, s32 *a1)
 {
-    extern void GsMapModelingData(u32 *p);
 
     s32 sp10[8];
     s32 next;
@@ -7131,7 +7128,6 @@ void func_8001C448(s32 a0) {
 
 void func_8001C4A4(Unkstruct_8001C9D0 *a0, u32 *a1)
 {
-    extern void GsMapModelingData(u32 *p);
 
     s32 sp10[8];
 
@@ -7165,7 +7161,6 @@ void func_8001C558(Unkstruct_8001C9D0 *a0) {
 
 void func_8001C5B8(Unkstruct_8001C9D0 *a0, s32 *a1)
 {
-    extern void GsMapModelingData(u32 *p);
 
     s32 sp10[8];
     s32 next;
@@ -7248,8 +7243,6 @@ void func_8001C7B0(Unkstruct_8001C9D0 *arg0) {
     arg0->head.unk24.w = 0;
 }
 
-extern void GsMapModelingData(u32 *p);
-
 void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1) {
     s32 local_buf[8];
     s32 base;
@@ -7286,9 +7279,6 @@ void func_8001C8C4(Unkstruct_8001C9D0 *a0) {
     a0->head.unk24.w = 0;
 }
 
-
-extern void GsMapModelingData(u32 *p);
-
 void func_8001C924(Unkstruct_8001C9D0 *a0, s32 *a1) {
     s32 *s0;
     s32 v0;
@@ -7304,9 +7294,6 @@ void func_8001C924(Unkstruct_8001C9D0 *a0, s32 *a1) {
         v0 = *s0;
     }
 }
-
-
-extern void GsMapModelingData(u32 *p);
 
 void func_8001C97C(s32 *a0) {
     s32 *ptr = a0;

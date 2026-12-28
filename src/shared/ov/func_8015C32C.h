@@ -1,5 +1,4 @@
 /* func_8015C32C: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
-extern void guess_EnterState9(Unkstruct_80126B58 *);
 void func_8015C32C(Unkstruct_80126B58 *arg0) {
     s32 iVar2;
     u32 uVar4;

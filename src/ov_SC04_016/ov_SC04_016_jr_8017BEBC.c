@@ -679,7 +679,6 @@ void func_8017DF8C(void *a0)
 
 extern u32 D_800A6610[];
 extern Line_8017E26C_t *D_800A5E60;
-extern void func_800547D8(void *a0, MATRIX *a1);
 
 void func_8017E26C(void)
 {

@@ -159,7 +159,6 @@ extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (90 ins, relocation-masked)
 
-extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 
 #include "../shared/ov/func_8013E6AC.h"
@@ -190,10 +189,7 @@ extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (sVar2 pinned to $v0 forces in-place sll/sra sign-ext scratch)
 
-extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
-extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
-extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 
 #include "../shared/ov/func_8013EB7C.h"
 
@@ -231,7 +227,6 @@ extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuH
 // @class: struct
 // @unstuck(P36): none — MATCH expected (u16* base materialization for read+write, %lo-folded single-access globals)
 
-extern u16 guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
 extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 
 #include "../shared/ov/func_8013F138.h"
@@ -243,8 +238,6 @@ extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 
 #include "../shared/ov/func_8013F244.h"
 
-extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
-extern s16 guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 extern s16 D_8011514C; extern u8 aD8011514C_b __asm__("D_8011514C");
 extern u8 guess_g_MenuPanelSizes[]; extern u16 aMenuPanelSizes_h __asm__("guess_g_MenuPanelSizes");   /* macro-canonical redecl (§8e) */ // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 
@@ -256,19 +249,13 @@ extern s32 guess_TestGameFlag(s32 arg);
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (312/312, relocation-masked)
 
-extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);
 extern u32 *func_800D29F8(s32, s32, void *, s32, s32);
-
-extern u16    guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
-extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 
 #include "../shared/ov/func_8013FAF8.h"
 
 
 extern s32 guess_TestGameFlag(s32 arg);
-
-extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 
 #include "../shared/ov/func_8013FFD8.h"
 
@@ -396,15 +383,11 @@ extern u8 guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_Me
 // @class: plumbing
 // @unstuck(P36): none — MATCH (128/128 ins, match_one confirmed)
 
-extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
-
 #include "../shared/ov/func_80140F00.h"
 
 
 // @class: other
 // @unstuck(P36): none — MATCH
-
-extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 
 #include "../shared/ov/func_80141100.h"
 
@@ -731,8 +714,6 @@ extern void *memcpy(void *, const void *, u32);
 //   a=b=c=sVar4 materializes the value once (the addu $v0,$s3,$zero move) + delay-slot store.
 
      /* size 0x0c */
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 #include "../shared/ov/func_80143D28.h"
 

@@ -38,13 +38,11 @@ extern void func_80052E38(MATRIX *);
 extern void func_800547D8(s32, void *);
 extern void SetPolyF3(F3_27058_t *);
 extern void SetPolyFT4(POLY_FT4 *);
-extern s32 func_800599B8(RECT *, void *);
 extern s32 func_80059CF4(s32);
 extern void func_800CAE80();
 extern void func_800CEDFC(void);
 extern void func_800CEE74(void);
 extern void func_801281D8(void);
 extern void func_8016E918(s16, s16);
-extern void func_800468FC(void);
 
 #endif

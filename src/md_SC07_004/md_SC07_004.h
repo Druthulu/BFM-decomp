@@ -12,7 +12,6 @@ extern s16 D_800B9AB8;
 extern s16 D_800B9ABA;
 extern void *D_800B9AC4;
 extern void *D_800B9AC8;
-extern s32 D_80126B5C;
 extern s16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern s16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
 extern s32 D_80126B64;
@@ -274,8 +273,6 @@ extern void func_8001C1E4(Unkstruct_8001C9D0 *, s32);
 extern void ApplyMatrixSV(void *, void *, void *);
 extern void RotTransSV(s32, s32, void *);
 extern MATRIX *RotMatrixZYX(s32, s32);
-extern void GsMapModelingData(u32 *);
-extern s32 func_800599B8(RECT *, void *);
 extern void StoreImage(s32, void *);
 extern void func_80128D60(s32, PairSeqCur_80128D60 *, s32 *);
 extern s32 func_80128DB4(s32, PairSeqCur_80128D60 *);
@@ -328,6 +325,7 @@ extern void func_8014CBD8(void);
 extern void func_8016AA50(Unkstruct_801202A0 *, s32);
 extern void func_8016B3F4(void *);
 extern s32 func_8017267C(s32 *);
+extern int func_80178970(Unkstruct_801202A0 *);
 extern void func_80178B18(Unkstruct_801202A0 *, Cmd_80178D40 *);
 extern void func_80178D18(Unkstruct_801202A0 *);
 extern void func_8017BF08(void *, void *, s32, s32);

@@ -663,7 +663,6 @@ void func_80181BDC(void *arg0)
 
 void func_80181D58(s32 a0)
 {
-    extern Rot1CDC func_8018271C(s32, s32);
 
     Rot1CDC rot;
     s32 yaw;
@@ -709,7 +708,6 @@ void func_80181F54(s32 a0)
 {
     s32 vin;
     extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-    extern Rot1CDC func_8018271C(s32, s32);
 
     s16 sp10[4];
     Rot1CDC ofs;

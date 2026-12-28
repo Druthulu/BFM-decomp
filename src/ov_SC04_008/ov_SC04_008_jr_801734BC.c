@@ -522,8 +522,6 @@ extern s16 D_80126B36;
 extern u16 g_PlayerHp;
 /* cur base ($s5) */
 
-extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
-
 #include "../shared/ov/func_80176218.h"
 
 

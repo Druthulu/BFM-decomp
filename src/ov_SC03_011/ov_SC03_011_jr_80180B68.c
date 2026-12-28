@@ -10,7 +10,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
  /* 0x0C */
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern s32 D_80126B5C;
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 void func_80180358(Unkstruct_801202A0 *a0);
@@ -121,7 +120,6 @@ void func_80180E04(void) {
 
 
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern s32 D_80126B5C;
 
 void func_80180E4C(void *arg0) {
     s32 r;

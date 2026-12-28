@@ -8,12 +8,8 @@
               /* 0x5C copy unit, align 4 */
   /* -> frame 0xA0 (gcc adds 0x10 for the struct-copy) */
 extern s32 guess_TestGameFlag(s32);
-extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 extern s16 D_8011514C;
-extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 
-extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
-extern s16 guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 extern s16 D_8011514C;
 extern u8 guess_g_MenuPanelSizes[]; extern u16 aMenuPanelSizes_h __asm__("guess_g_MenuPanelSizes");   /* macro-canonical (§8e) */ // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 
@@ -26,17 +22,11 @@ extern s32 guess_TestGameFlag(s32 arg);
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (312/312, relocation-masked)
 
-extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);
 extern u32 *func_800D29F8(s32, s32, void *, s32, s32);
-
-extern u16    guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
-extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 
 #include "../shared/ov/func_8013FAF8.h"
 
 extern s32 guess_TestGameFlag(s32 arg);
-
-extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 
 #include "../shared/ov/func_8013FFD8.h"

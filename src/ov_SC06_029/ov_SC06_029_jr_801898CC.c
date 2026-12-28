@@ -9,7 +9,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
  /* 0x28 */
             /* 0x58 */
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern void func_80147364(u16, s32);
 extern void func_80147364(u16 a0, s32 a1);
 static inline void setup_80188D90(s32 a0, void *mtx);
@@ -708,8 +707,6 @@ void func_8018A8D4(s32 param_1)
  * The `sll/sra 16` pair lands AFTER the first call (a0 lives in $s0 across it),
  * which is the cast-at-use-site form: an s32 parameter narrowed at the call.
  */
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_8018A9FC(s32 a0, void *a1, void *a2) {
     s32 m[8];

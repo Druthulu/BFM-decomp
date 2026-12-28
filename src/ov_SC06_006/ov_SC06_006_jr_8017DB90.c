@@ -7,7 +7,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
    /* 0x20; .t @ +0x14 */
       /* 0x08 */
 extern s32 guess_TestGameFlag(s32 arg);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern s16 guess_g_BackgroundLayerPriority[]; // Names ledger: config/names.tsv guess_g_BackgroundLayerPriority

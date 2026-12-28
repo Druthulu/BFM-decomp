@@ -185,8 +185,6 @@ extern OtPair_800A651C D_800A651C[];
 extern u8  D_800A6610[];
 extern OtPair_800A651C guess_g_FrontOrderingTablesOrg[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
 
-extern s32  func_80043300(void);
-
 // @class: other
 // @stuck: none -- MATCH (509 ins, -O0 boot object).
 /*

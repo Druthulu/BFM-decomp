@@ -16,9 +16,7 @@
 typedef void (*Handler)(Entry_tag *);
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern s32 D_80126B5C;
 s32 func_80135888(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
-extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 s32 func_8014ED28(Unkstruct_80126B58 *a0);
 void guess_ClearMoveVector(void *a0);
 s32 func_8014CC28(Unkstruct_80126B58 *a0);
@@ -26,7 +24,6 @@ s32 func_8014FA04(Unkstruct_80126B58 *a0);
 void func_80154C24(Unkstruct_80126B58 *a0, s32 *a1, s32 *a2);
 void func_80154F9C(Unkstruct_80126B58 *a0);
 s32 func_800D02D0(u8);                              /* extern */
-extern s32 func_8014ED28(Unkstruct_80126B58 *a0);
 void func_80155E30(Unkstruct_80126B58 *a0);
 void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 s32 func_8015CCD0(Unkstruct_80126B58 *param_1);
@@ -48,12 +45,10 @@ s32 func_80171990(Unkstruct_80126B58 *a0);
 void func_80170B90(Unkstruct_80126B58 *a0);
 void func_801719A4(Unkstruct_80126B58 *a0, int a1);
 void func_80174684(void *);
-extern void func_80178BF8(void);
 void func_8012A418(void);                           /* extern (Phase-18 reconciled) */
 M2C_UNK func_8017D900();                            /* extern */
 void func_8017D98C();                            /* extern */
 void func_8017F240();                            /* extern */
-extern Rot1CDC func_8012B0B4(s32 angle, s32 speed);
 extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
 // @class: struct
@@ -901,8 +896,6 @@ s32 func_8018514C(s32 param_1) {
 //   (4) order the three global assigns B60,B5C,B64 (B60 first → v0/v1/a2 alloc); (5) explicit
 //   `case 2: break;` after case 3 so gcc emits the `beq $v1,2` test with case1 falling into case3.
 
-extern s32 D_80126B5C;
-
 void func_80185428(s32 param_1) {
     s32 iVar1;
     VECTOR in;
@@ -1164,7 +1157,6 @@ void func_80185AD4(int param_1)
  * it cannot conflict with the TU's own `extern Rot1CDC func_8012B0B4(s32 angle, s32 speed);`
  * (SVEC lives in ../shared/engine_core.h, unreachable from a standalone compile).
  * The vertex struct is BLOCK-scope on purpose. */
-extern Rot1CDC func_8012B0B4(s32 angle, s32 speed);
 extern OtPair_800A651C D_800A651C[];
 
 void func_80185BA4(void* p)

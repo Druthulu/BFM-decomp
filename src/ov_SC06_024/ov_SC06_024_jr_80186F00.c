@@ -5,9 +5,7 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern u16 D_801270C0;
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 
@@ -547,7 +545,6 @@ void func_80187D50(s32 a0) {
  * is taken, so gcc-2.7.2 cannot kill the first store).
  */
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 func_800132BC(void *a0, void *a1);
 
 s32 func_80187DB0(s32 a0, s32 a1) {
@@ -1140,7 +1137,6 @@ LAB_tail:
 
 void func_80188C1C(s32 param_1) {
 
-    extern s32 D_80126B5C;
     u16 uVar1;
     s32 sVar2;
     s32 iVar3;
@@ -1558,7 +1554,6 @@ s32 func_80189938(s32 a0, s16 a1)
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern s32 D_80126B5C;
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
@@ -2337,7 +2332,6 @@ void func_8018AE3C(s32 a0)
 // field is 0xe2 instead of 0x102. Confirmed against the target .s: no reference anywhere to 0xfc,
 // 0x64, or 0x102/0x20 offsets; the gate compare is `lh $v1, 0xE2($s0)` / `sh $v1(=0xA), 0xE2($s0)`.
 
-extern void func_8002A790(int);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 
 void func_8018B240(int param_1)
@@ -2983,7 +2977,6 @@ void func_8018C074(s32 a0)
 //   hoists into the branch delay slot; (4) 0x76 read UNSIGNED (lhu) in the subtract, SIGNED (lh) in
 //   the `< 1` test.
 
-extern void func_8002A790(int);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 
 void func_8018C38C(int param_1)

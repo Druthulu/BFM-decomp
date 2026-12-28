@@ -7,7 +7,6 @@ extern s32  guess_TestGameFlag(s32 a0);
 extern void *memcpy(void *, const void *, u32);
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 /* func_801457A4 (@0x801457A4) is an -O0 function; its definition lives in ov_SC07_010_o0c.c (the -O0
  * whale object). Mirrors ov_SC01_077 (rollout_o0, generalizing §116/T85). */

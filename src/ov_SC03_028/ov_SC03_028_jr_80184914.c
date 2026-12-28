@@ -6,7 +6,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
  /* 0x1C */
  /* 0x1D0 */
-extern void RotTransSV(void *a0, void *a1, void *a2);
 extern s32 D_801EC44C;
 extern s32 D_801EC44C;
 
@@ -254,7 +253,6 @@ void func_80184E3C(s32 param_1)
 #include "common.h"
 
 /* ---- decls copied verbatim from src/ov_SC03_028/ov_SC03_028_jr_8017DF98.c (destination TU) ---- */
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* Same GTE control-register-load macros already used verbatim in this TU (func_80183E04, MATCH
  * 102 ins) -- reused here for identical byte shape rather than re-deriving raw ctc2 asm. */

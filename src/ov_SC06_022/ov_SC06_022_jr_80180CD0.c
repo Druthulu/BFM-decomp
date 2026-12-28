@@ -5,7 +5,6 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 void func_80180CD0(s32 s0)
 {

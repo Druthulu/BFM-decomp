@@ -4,9 +4,6 @@
  * word that keeps the callee's result) and undefines both. Members: config/dedup.us.yaml S_func_8014607C. */
 #include "spad_stack.h"
 extern s32 SHARED_SLOT;
-extern s32 func_80146128(void);
-extern void func_80146360(void);
-extern void func_801463A0(void);
 void SHARED_FN(void)
 {
     SPAD_STACK_ENTER(SPAD_STACK_BASE);

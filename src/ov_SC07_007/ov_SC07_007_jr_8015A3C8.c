@@ -3,12 +3,8 @@
 #include "ov_SC07_007.h"
 
 extern s32 guess_TestGameFlag(s32);
-extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32  guess_TestGameFlag(s32 a0);
-extern void func_801577C8(Unkstruct_80126B58 *);
-extern s32 func_8014ED28(Unkstruct_80126B58 *a0);
-extern void func_801577C8(Unkstruct_80126B58 *);
 
 /* func_8015A3C8 (ov_SC01_077_after, 493 ins, jtbl_801D8B34) — Phase 26 crack
  * Entity air/fall update: 7-case switch (0/1/2/6 shared, 3/4/5 own, no default block),
@@ -76,7 +72,6 @@ extern void func_801577C8(Unkstruct_80126B58 *);
  * intra-TU `.align 3` pad between consecutive jtbls (B34/B54/B74 chain) — the compiled
  * object emits exactly 28 B; the pad must stay in the raw post-carve data piece.
  */
-extern void func_801577C8(Unkstruct_80126B58 *);
 extern s16 guess_g_CameraRelativeYaw; extern u16 aCameraRelativeYaw_u __asm__("guess_g_CameraRelativeYaw"); // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
 
 #include "../shared/ov/func_8015AE2C.h"

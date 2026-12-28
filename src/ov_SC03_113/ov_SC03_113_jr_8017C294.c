@@ -13,25 +13,8 @@ typedef void (*Handler)(struct Entry_8016E95C *);
          /* 16-byte stride array element */
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #define SHARED_FN func_8017C294
 #include "../shared/ov/model_parts_draw.h"
@@ -1893,7 +1876,6 @@ void func_801824DC(s32 a0)
 
 
 void func_80182684(s32 a0) {
-    extern s32 D_80126B5C;
     Rot1CDC rot;
     s16 w;
 

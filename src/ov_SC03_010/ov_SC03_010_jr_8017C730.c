@@ -4,7 +4,6 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s32 D_80127058;
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
@@ -178,8 +177,6 @@ extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv
  * L12 `u32 nprim;` declared BEFORE `s32 nparts;` (Sec.79 frame-slot oracle).
  *     ABLATION (swap) -> 4 mismatched.
  * =========================================================================== */
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 static inline void bandsetup(SVECTOR2 *o, SVECTOR2 *out)
 {
@@ -474,8 +471,6 @@ void func_8017E088(s32 arg0) {
     }
     func_8017E1EC(arg0, finalAngle, (s16 *) &sp10);
 }
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 #define SHARED_FN func_8017E1EC
 #define SHARED_SLOT func_8017F374
@@ -772,9 +767,6 @@ void func_8017EA58(s32 param_1) {
 #include "../shared/ov/cls_9fdb6df26779.h"
 #undef SHARED_FN
 
-extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
-extern void func_8001CE28(struct Unkstruct_800B5BD8 *, s32);
-
 void func_8017EB58(s32 arg0) {
     u16 *bc;
     s32 h;
@@ -957,8 +949,6 @@ s32 func_8017F1A8(void) {
  * The `sll/sra 16` pair lands AFTER the first call (a0 lives in $s0 across it),
  * which is the cast-at-use-site form: an s32 parameter narrowed at the call.
  */
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_8017F1B0(s32 a0, void *a1, void *a2) {
     s32 m[8];

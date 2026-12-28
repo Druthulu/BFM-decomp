@@ -1,6 +1,5 @@
 /* guess_PlayActorSound — shared body (overlay slot 0x80128158, h_exact a82785b8). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 guess_LookupIdValue(s32 *a0, s32 a1);
 /* guess_PlayActorSound: looks key a1 up in actor a0's id table (+0xBC) and requests that sound; returns the id or 0
  * Confidence medium, xref chain: id = guess_LookupIdValue(+0xBC, a1) & 0xFFFF; id != 0 -> guess_RequestSound(id, 0); callers pass keys 0x30/0x31 by player distance
  * Names ledger: config/names.tsv guess_PlayActorSound */

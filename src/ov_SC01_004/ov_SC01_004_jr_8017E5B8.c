@@ -65,7 +65,6 @@ extern s32 guess_TestGameFlag(s32);
  *     refuses to fill the branch delay slot with the `addu` (+1 instruction).
  */
 s32 func_8017E5B8(s32 param_1, s32 param_2) {
-    extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 
     void *result;
     s16 sel;

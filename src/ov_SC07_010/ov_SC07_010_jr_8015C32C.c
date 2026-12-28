@@ -6,7 +6,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern s32  guess_TestGameFlag(s32 a0);
 extern void *memcpy(void *, const void *, u32);
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern void *memcpy(void *dst, const void *src, u32 n);
 extern s32 D_80127098;
@@ -19,12 +18,7 @@ extern s32 D_80127094;
 extern s32 D_80127098;
 extern s16 D_80078EB8;
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
-extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 extern s32 guess_TestGameFlag(s32);
-extern void func_801659DC(Unkstruct_80126B58 *);
-extern s32 func_8014ED28(Unkstruct_80126B58 *a0);
-extern void func_80161D20(Unkstruct_80126B58 *, u32);
-
 
 #include "../shared/ov/func_8015C32C.h"
 
@@ -175,7 +169,6 @@ extern void func_80161D20(Unkstruct_80126B58 *, u32);
 
 // @class: regalloc-order
 // @unstuck(P36): pinning a0->$s1 and buffer-ptr->$s0; body copy already matches
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern void *memcpy(void *dst, const void *src, u32 n);
 
 
@@ -475,7 +468,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 #include "../shared/ov/func_8015F380.h"
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32, void*, s32, s32, s32, s32, s32);
-extern s32 func_8014ED28(Unkstruct_80126B58 *a0);
 
 #include "../shared/ov/func_8015F448.h"
 
@@ -839,11 +831,8 @@ s32 aF80161208(void *a0) __asm__("func_80161208");
 
 // @class: other
 // @unstuck(P36): first draft — plain if-chain over the flag bits
-extern void func_80161D20(Unkstruct_80126B58 *, u32);
 
 #include "../shared/ov/func_8016163C.h"
-
-extern void func_80161D20(Unkstruct_80126B58 *, u32);
 
 #include "../shared/ov/func_80161774.h"
 
@@ -1645,7 +1634,6 @@ extern int guess_TestGameFlag(int);
 
 #include "../shared/ov/func_80167DBC.h"
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 #include "../shared/ov/func_80168070.h"
 
 
@@ -1752,7 +1740,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 #include "../shared/ov/func_80169058.h"
 
 #include "../shared/ov/func_801691B8.h"
@@ -1788,7 +1775,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 #include "../shared/ov/func_8016986C.h"
 
 #include "../shared/ov/func_801699D0.h"
@@ -1805,7 +1791,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
 #include "../shared/ov/func_80169BBC.h"

@@ -4,11 +4,8 @@
 
    /* size 8, alignment 1 -> unaligned copy */
 extern s32 guess_TestGameFlag(s32);
-extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 extern s16 D_8011514C;
 
-extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
-extern s16 guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 extern s16 D_8011514C;
 extern u8 guess_g_MenuPanelSizes[]; extern u16 aMenuPanelSizes_h __asm__("guess_g_MenuPanelSizes");   /* macro-canonical (§8e) */ // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 
@@ -27,7 +24,5 @@ extern u32 *func_800D29F8(s32, s32, void *, s32, s32);
 #include "../shared/ov/func_8013FAF8.h"
 
 extern s32 guess_TestGameFlag(s32 arg);
-
-extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 
 #include "../shared/ov/func_8013FFD8.h"

@@ -4,11 +4,6 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
-extern void RotTransSV(void *, void *, void *);
-
-extern s32 D_80126B5C;
 
 #define SCAN_1919A0()                                                                             \
     p = (u8 *)guess_g_ObjectTable;                                                                         \

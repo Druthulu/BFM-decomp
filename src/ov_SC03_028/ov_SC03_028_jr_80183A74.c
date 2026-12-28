@@ -6,7 +6,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
  /* 0x1C */
  /* 0x1D0 */
-extern void RotTransSV(void *a0, void *a1, void *a2);
 extern s32 D_801EC44C;
 extern OtPair_800A651C D_800A651C[];
 extern s32 D_801EC44C;
@@ -89,7 +88,6 @@ void func_80183A74(s32 arg0) {
 #include "common.h"
 
 /* ---- decls already present at file scope in the TU (reused verbatim) ---- */
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* ---- new decls (canonical forms from src/shared/engine_core.h) ---- */
 extern OtPair_800A651C D_800A651C[];

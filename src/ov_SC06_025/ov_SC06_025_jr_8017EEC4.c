@@ -11,7 +11,6 @@ extern void func_80147364(u16 a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern void func_80178BF8(void);
-extern void RotTransSV(void *a0, void *a1, void *a2);
 extern s32 D_801270C8;
 
 void func_8017EEC4(void) {

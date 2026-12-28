@@ -16,8 +16,6 @@
  * will compile.
  */
 
-extern s32 D_80078F10[5];
-
 s32 func_80035270(Unkstruct_80034DFC *arg0) {
     u8 result[8];
     u8 param[8];
@@ -342,7 +340,6 @@ void func_800359B0(Unkstruct_80034DFC *arg0) {
     }
 }
 
-extern s32 D_80078F10[5];
 extern s32 D_800C7D30[];
 
 s32 func_80035C4C(Unkstruct_80034DFC *arg0) {
@@ -1117,8 +1114,6 @@ int StreamLoadStateMachine(int arg0, void *loc, int n) {
 }
 #endif
 
-extern s32 D_80078F10[5];
-
 void func_80036AF8(CdlLOC *loc, s32 flags) {
     Unkstruct_80034DFC req;
     s16 mode;
@@ -1195,8 +1190,6 @@ void func_80036AF8(CdlLOC *loc, s32 flags) {
     D_800A4F1A = 1;
 }
 
-extern s32 D_80078F10[5];
-
 void func_80036D24(void) {
     s32 v0 = D_8006AEE8;
     D_80078F10[0] = 0;
@@ -1205,8 +1198,6 @@ void func_80036D24(void) {
         D_800A4F1A = 0;
     }
 }
-
-extern s32 D_80078F10[5]; 
 
 void func_80036D58(s16 arg0)
 {
@@ -1267,8 +1258,6 @@ void func_80036EE8(void) {
     D_800A4F1A = 0;
 }
 
-extern s32 D_80078F10[5];
-
 void func_80036F18(void) {
     s32 i;
 
@@ -1281,8 +1270,6 @@ void func_80036F18(void) {
         D_8006AEE8 = 0;
     }
 }
-
-extern s32 D_80078F10[5];
 
 void func_80036F98(void) {
     D_80078F10[0] = 0;

@@ -14,9 +14,7 @@
 
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
-extern void func_801577C8(Unkstruct_80126B58 *);
 s32 func_80135888(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
-extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 s32 func_8014ED28(Unkstruct_80126B58 *a0);
 void guess_ClearMoveVector(void *a0);
 s32 func_8014CC28(Unkstruct_80126B58 *a0);
@@ -25,9 +23,7 @@ void func_80154C24(Unkstruct_80126B58 *a0, s32 *a1, s32 *a2);
 void func_80154F9C(Unkstruct_80126B58 *a0);
 extern s32 guess_TestGameFlag(s32);
 s32 func_800D02D0(u8);                              /* extern */
-extern s32 func_8014ED28(Unkstruct_80126B58 *a0);
 void func_80155E30(Unkstruct_80126B58 *a0);
-extern void func_801577C8(Unkstruct_80126B58 *);
 
 /* func_8015AE2C (ov_SC01_077_after, 562 ins, jtbl_801D8B54) — Phase 26 crack
  * Entity main-update dispatcher: 7-case switch (0/1/2/6 shared, 3/4/5 own, no default
@@ -49,7 +45,6 @@ extern void func_801577C8(Unkstruct_80126B58 *);
  * intra-TU `.align 3` pad between consecutive jtbls (B34/B54/B74 chain) — the compiled
  * object emits exactly 28 B; the pad must stay in the raw post-carve data piece.
  */
-extern void func_801577C8(Unkstruct_80126B58 *);
 extern s16 guess_g_CameraRelativeYaw; extern u16 aCameraRelativeYaw_u __asm__("guess_g_CameraRelativeYaw"); // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
 
 #include "../shared/ov/func_8015AE2C.h"

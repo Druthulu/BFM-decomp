@@ -14,22 +14,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #define SHARED_FN func_8017BEBC
 #include "../shared/ov/model_parts_draw.h"
@@ -3376,7 +3360,6 @@ s32 func_80183BA0(s32 a0) {
 // a1 is an ANSI s16 param (sign-extended at each use, once per arm) — not K&R §43.
 s32 func_80183C44(s32 a0, s16 a1) {
 
-    extern s32 D_80126B5C;
     extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
     s32 d;
 

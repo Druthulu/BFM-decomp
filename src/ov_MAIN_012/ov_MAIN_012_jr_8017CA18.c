@@ -4,14 +4,11 @@
 
 typedef void (*Handler)(Entry_tag *);
 extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
-extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 extern u8 guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 void guess_RequestSound(s32 a0, s32 a1);
 s32 func_801497A8(Unkstruct_80126B58 *a0);
 void func_801599A4(Unkstruct_80126B58 *a0);
 void func_80149864(s32 *);
-extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
-extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 
 #include "common.h"
 
@@ -152,9 +149,6 @@ void func_8017CA18(void) { extern u16 aB9A02[] __asm__("guess_g_DoubleBufferInde
  *     gcc-2.7.2 emit `lhu`.
  */
 
-extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
-
-extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 extern u32 *func_800D2650(Unkstruct_8017DD28 *, u8 *, s16, s16, s32, s32);
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s16, s32);
 extern u32 *func_800D29F8(s32, s32, void *, s16, s32);

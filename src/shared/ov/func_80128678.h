@@ -2,9 +2,6 @@
  * normal one.
  * ONE source, included by every overlay in address order; the members are recorded in config/dedup.us.yaml. */
 #include "spad_stack.h"
-extern void func_8014607C(void);
-extern void func_801287B8(void);
-extern void func_800D1754(void);
 void func_80128678(void) {
     SPAD_STACK_ENTER(SPAD_STACK_BASE);
     func_80029444();

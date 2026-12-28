@@ -6,7 +6,6 @@ void func_80175AB8(param_1)
     extern u16 guess_g_HudHpPanelY; // Names ledger: config/names.tsv guess_g_HudHpPanelY
     extern s16 guess_g_HudGoldPanelX; // Names ledger: config/names.tsv guess_g_HudGoldPanelX
     extern s16 guess_g_HudGoldPanelY; // Names ledger: config/names.tsv guess_g_HudGoldPanelY
-    extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 
     u8 local[24];
     Unkstruct_80078E78 *base;

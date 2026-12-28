@@ -5,7 +5,6 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern void func_800139C8(s32 a0, void *a1, void *a2);
@@ -14,21 +13,6 @@ extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv gues
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #define SHARED_FN func_8017DF98
 #define SHARED_SLOT engData_801A5780
@@ -188,7 +172,6 @@ void func_8017F278(void *arg0) {
 }
 
 extern void func_800139C8(s32 a0, void *a1, void *a2);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_8017F40C(s32 a0, s32 a1) {
     S16F18 prim;
@@ -677,8 +660,6 @@ s32 func_801802F4(s32 a0) {
     return ((x * s2) >> 12) + 8;
 }
 
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
 extern OtPair_800A651C D_800A651C[];
 
 void func_80180494(void *a0)
@@ -780,7 +761,6 @@ void func_80180494(void *a0)
 #include "common.h"
 
 /* ---- decls (matched against existing forms in src/ov_SC03_028/ov_SC03_028_jr_8017DF98.c) ---- */
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* gte_Set{Rot,Trans}Matrix — same macro form already used in this TU (func_80183E04). */
 
@@ -1006,8 +986,6 @@ void func_80180B44(s32 a0, s32 a1) {
 
 
 #include "common.h"
-
-extern s32 D_80126B5C;
 
 void func_80181000(s32 a0)
 {
@@ -1308,8 +1286,6 @@ void func_8018150C(s32 a0) {
 
 #include "common.h"
 
-extern s32 D_80126B5C;
-
 void func_80181850(s32 a0) {
     SV_80181850 sp10;
     s32 i;
@@ -1452,10 +1428,6 @@ void func_80181D4C(s32 a0) {
 
 
 #include "common.h"
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
-extern s32 D_80126B5C;
 
 void func_80181EBC(s32 a0)
 {
@@ -2067,10 +2039,6 @@ void func_801830B0(s32 a0) {
 
 
 #include "common.h"
-
-
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_80183104(s32 param_1) {
     s32 s1;

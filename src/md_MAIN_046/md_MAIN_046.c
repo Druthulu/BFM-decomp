@@ -668,9 +668,6 @@ void func_800CDEB4(Ent_80164930_80164930 *arg0) {
 #include "../shared/multi/cls_3baca933b06d.h"
 #undef SHARED_FN
 
-
-extern void func_80013F3C(s32 a0);
-
 #define SHARED_FN func_800CDF84
 #include "../shared/slot_800CCB1C/cls_4e89c09c258a.h"
 #undef SHARED_FN

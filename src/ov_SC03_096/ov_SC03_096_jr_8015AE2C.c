@@ -4,10 +4,8 @@
 
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
-extern void func_801577C8(Unkstruct_80126B58 *);
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern s32 guess_TestGameFlag(s32);
-extern void func_801577C8(Unkstruct_80126B58 *);
 
 /* func_8015AE2C (ov_SC01_077_after, 562 ins, jtbl_801D8B54) — Phase 26 crack
  * Entity main-update dispatcher: 7-case switch (0/1/2/6 shared, 3/4/5 own, no default
@@ -29,7 +27,6 @@ extern void func_801577C8(Unkstruct_80126B58 *);
  * intra-TU `.align 3` pad between consecutive jtbls (B34/B54/B74 chain) — the compiled
  * object emits exactly 28 B; the pad must stay in the raw post-carve data piece.
  */
-extern void func_801577C8(Unkstruct_80126B58 *);
 
 #include "../shared/ov/func_8015AE2C.h"
 

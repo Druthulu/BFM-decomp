@@ -5,7 +5,6 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s16 guess_g_BackgroundLayerPriority[]; // Names ledger: config/names.tsv guess_g_BackgroundLayerPriority
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
@@ -2021,8 +2020,6 @@ void func_801861D8(s32 a0) {
 #include "../shared/ov/func_8018623C__e7ce2fe1.h"
 
 #include "common.h"
-
-extern Rot1CDC func_8012B0B4(s32 angle, s32 speed);
 
 void func_8018626C(void) {
     s32 *ctr = &D_801270D0;

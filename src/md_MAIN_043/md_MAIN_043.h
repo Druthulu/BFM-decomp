@@ -45,6 +45,7 @@ extern s32 func_8014C278(s32, s32, s32);
 extern s32 func_8014C308(Unkstruct_80126B58 *, Unkstruct_801202A0 *, s32, s32);
 extern s32 func_8014C3A4(void *, s32, s32, s32);
 extern void guess_ClearStoodOnActor(void *);
+extern s32 func_8014ED28(s32);
 extern void guess_SetAnim(Unkstruct_80126B58 *, s32);
 extern void guess_SetAnimScript(Unkstruct_80126B58 *, s32);
 extern void func_801599A4(Unkstruct_80126B58 *);

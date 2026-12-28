@@ -21,10 +21,7 @@
 typedef void (*Handler)(Entry_tag *);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern s32 D_80126B5C;
 s32 func_80135888(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
-extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 s32 func_8014ED28(Unkstruct_80126B58 *a0);
 void guess_ClearMoveVector(void *a0);
@@ -33,7 +30,6 @@ s32 func_8014FA04(Unkstruct_80126B58 *a0);
 void func_80154C24(Unkstruct_80126B58 *a0, s32 *a1, s32 *a2);
 void func_80154F9C(Unkstruct_80126B58 *a0);
 s32 func_800D02D0(u8);                              /* extern */
-extern s32 func_8014ED28(Unkstruct_80126B58 *a0);
 void func_80155E30(Unkstruct_80126B58 *a0);
 void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 s32 func_8015CCD0(Unkstruct_80126B58 *param_1);
@@ -59,9 +55,6 @@ extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv gues
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
 extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
-extern void func_80178BF8(void);
-
-
 
 #include "../shared/ov/func_8017AE2C.h"
 
@@ -155,8 +148,6 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 
 // @class: struct
 // @unstuck(P36): none — MATCH (62 ins)
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* short-only (align 2) struct -> the 8-byte struct copy emits lwl/lwr/swl/swr */
 
@@ -1379,8 +1370,6 @@ s32 func_8017F7E8(s32 a0) {
 //  4. `t = out[0]` must be a real local: reading `out[0] >> 16` twice makes gcc re-load it as
 //     `lh $a1,0x22($sp)` instead of the target's `sra $a1,$a1,16`.
 
-extern s32 D_80126B5C;
-
 void func_8017FAAC(void *arg0)
 {
     s32 a0 = (s32)arg0;
@@ -1815,8 +1804,6 @@ void func_80180910(void) {
 #define SHARED_FN func_80180930
 #include "../shared/ov/cycle_palette_16.h"
 #undef SHARED_FN
-
-extern Rot1CDC func_8012B0B4(s32 angle, s32 speed);
 
 #define SHARED_FN func_801809BC
 #include "../shared/ov/actor_keep_0x41_from_actor.h"

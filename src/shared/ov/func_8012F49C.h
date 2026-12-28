@@ -1,6 +1,5 @@
 /* func_8012F49C — shared body (overlay slot 0x80128158, h_exact c9866fcb). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void RotTransSV(void *a0, void *a1, void *a2);
 s32 *func_8012F49C(s32 *param_1, Unkstruct_801202A0 *param_2, s32 param_3) {
     extern u8 D_800AF648_b __asm__("guess_g_CameraWsMatrix"); // Names ledger: config/names.tsv guess_g_CameraWsMatrix
     s16 sv[4];

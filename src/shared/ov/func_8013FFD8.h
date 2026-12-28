@@ -1,6 +1,5 @@
 /* func_8013FFD8: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 s32 func_8013FFD8(s16 panel, s16 line, s32 *color) {
-    extern s16 guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
     extern s32 guess_TestGameFlag(s32);
     extern s32 D_8010EDE8[];
     s32 text;

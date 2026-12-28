@@ -12,7 +12,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
 extern s32 guess_TestGameFlag(s32 arg);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern u16 D_801270C0;
@@ -620,11 +619,6 @@ void func_8017F9EC(void *a0, void *a1, void *a2, void *a3)
     prim.clut = 0x50;
     func_80016ED4(&prim);
 }
-
-
-
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 #define SHARED_FN func_8017FAD4
 #include "../shared/ov/cls_c8811ddf0eac.h"

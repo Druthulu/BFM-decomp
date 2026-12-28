@@ -7,10 +7,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 extern s32 guess_TestGameFlag(s32 a0);
 extern u16 D_80078EA6;
 extern s16 g_PlayerHp;
-extern s32 func_8014D3E0(Unkstruct_80126B58 *a0);
-extern s32 func_8014D3E0(Unkstruct_80126B58 *_arg0);
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
-extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 
 #include "../shared/ov/func_80154C24.h"
@@ -253,8 +250,6 @@ SVECTOR *aF80156600(void* _arg0) __asm__("func_80156600");
 //   a 16-byte UNREFERENCED stack local (no sp refs anywhere in the body) — gcc-2.7.2 does NOT
 //   dead-strip an aggregate local even at -O2, so a dead `int frame_pad[4]` reproduces vars=16
 //   (.frame $sp,48: vars=16, regs=3, args=16) with zero body footprint. match_one => MATCH.
-
-extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 
 #include "../shared/ov/func_8015795C.h"
 

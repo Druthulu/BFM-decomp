@@ -13,8 +13,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
          /* 16-byte stride array element */
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern s32 D_80126B5C;
 extern s32 guess_TestGameFlag(s32 a0);
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
@@ -164,7 +162,6 @@ void func_8017D994(void *arg0) {
 }
 
 extern void func_800139C8(s32 a0, void *a1, void *a2);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_8017DB28(s32 a0, s32 a1) {
 
@@ -485,8 +482,6 @@ s32 func_8017E5C8(s32 param_1) {
     return s1;
 }
 
-extern void guess_AddVelocityToPos(S800D22E4 *);
-
 #define SHARED_FN func_8017E67C
 #include "../shared/multi/cls_9d74594f1906.h"
 #undef SHARED_FN
@@ -552,7 +547,6 @@ void func_8017E794(void *a0) {
 /* ---- callees: TU spellings where the TU already has one, fleet-modal otherwise ---- */
 
 /* ---- data ---- */
-extern s32 D_80126B5C;
 
 void func_8017E7E8(s32 a0) {
     s32 sp10[3];   /* world-space "to" vector handed to func_8012B77C */
@@ -1279,8 +1273,6 @@ void func_8017FBE8(void *arg0) {
 
 #include "common.h"
 
-extern void guess_AddVelocityToPos(S800D22E4 *);
-
 void func_8017FC74(s32 a0) {
     s32 v0;
 
@@ -1437,8 +1429,6 @@ void func_8017FF90(s32 arg0) {
     ((Unkstruct_8011DB30 *)arg0)->unk2.u = ((Unkstruct_8011DB30 *)arg0)->unk2.u + 1;
     ((Unkstruct_8011DB30 *)arg0)->unk1C.u = 0x40;
 }
-
-extern void guess_AddVelocityToPos(S800D22E4 *);
 
 void func_8017FFEC(s32 a0) {
     s32 s0;

@@ -26,19 +26,13 @@ extern s32 D_80127090;
 extern s32 D_80127094;
 extern s32 D_80127098;
 extern s32 guess_TestGameFlag(s32 a0);
-extern void func_801577C8(Unkstruct_80126B58 *);
 extern s16 D_80078EB8;
-extern void func_801659DC(Unkstruct_80126B58 *);
-extern void func_801577C8(Unkstruct_80126B58 *);
-extern void func_80161D20(Unkstruct_80126B58 *, u32);
 
 /* func_8015A3C8 (ov_SC01_077_after, 493 ins, jtbl_801D8B34) — Phase 26 crack
  * Entity air/fall update: 7-case switch (0/1/2/6 shared, 3/4/5 own, no default block),
  * then a big velocity-clamp tail with a nested char switch (0x41 / 0x53+0x73).
  * PIN-FREE. Offset-pure (s32 arg0 + raw offsets) — x134 template-safe.
  */
-
-extern int guess_TryStartCircleAction(void *);
 
 #include "../shared/ov/func_8015A3C8.h"
 
@@ -99,7 +93,6 @@ extern int guess_TryStartCircleAction(void *);
  * intra-TU `.align 3` pad between consecutive jtbls (B34/B54/B74 chain) — the compiled
  * object emits exactly 28 B; the pad must stay in the raw post-carve data piece.
  */
-extern void func_801577C8(Unkstruct_80126B58 *);
 
 #include "../shared/ov/func_8015AE2C.h"
 

@@ -192,7 +192,6 @@ void func_8017D384(void) {
 
 void func_8017D3F4(void) {
     extern s32 D_801F32C0;
-    extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 
     func_800D24A0(4);
     func_8017D47C();
@@ -435,7 +434,6 @@ void func_8017D730(void) {
 #include "common.h"
 
 extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
-extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 
 void func_8017D93C(void) {
     s32 pad[2];
@@ -855,10 +853,6 @@ void func_8017DEF0(void) {
  *     pass `(s32)ot`), which raises ot's priority.
  */
 
-
-
-
-extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);
 extern u32 *func_800D29F8(s32, s32, void *, s32, s32);
 

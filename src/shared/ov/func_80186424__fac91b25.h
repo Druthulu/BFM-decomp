@@ -1,6 +1,5 @@
 /* func_80186424 — shared body (overlay slot 0x80128158, h_exact fac91b25). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 void func_80186424(Unkstruct_801202A0 *param_1)
 {
     SV4_L_8017C294 vec;   /* sp+0x10 */

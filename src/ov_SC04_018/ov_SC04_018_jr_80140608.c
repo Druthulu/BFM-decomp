@@ -12,13 +12,10 @@ extern void *memcpy(void *, const void *, u32);
 extern u16 D_801270C0;
 extern void *memcpy(void *, const void *, u32);
 extern void *func_8005C324(int dst, int src, int n) __asm__("memcpy"); /* Phase-24: 0x8005C324 is named memcpy for overlays (whale needs it); keep the non-builtin C name here (else built-in codegen), emit via asm-label */
-extern void ApplyMatrixSV(void *, void *, void *);
 extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
-extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 extern s16 D_8011514C;
 extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
-extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 extern s32 guess_TestGameFlag(s32 arg);
 
 #include "common.h"
@@ -78,16 +75,12 @@ extern s16 guess_GetMenuPanelCursorIndex(s16);
 // @class: plumbing
 // @unstuck(P36): none — MATCH (128/128 ins, match_one confirmed)
 
-extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
-
 #include "../shared/ov/func_80140F00.h"
 
 
 
 // @class: other
 // @unstuck(P36): none — MATCH
-
-extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 
 #include "../shared/ov/func_80141100.h"
 
@@ -121,9 +114,6 @@ extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_Men
 
 #include "../shared/ov/func_80141874.h"
 
-extern s16 guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
-extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
-
 extern s32  guess_TestGameFlag(s32 a0);
 
 #include "../shared/ov/func_801418F8.h"
@@ -134,7 +124,6 @@ extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_Menu
  * use; the cast-at-use *(u16 *)&guess_g_MenuPanel strips volatile so gcc CSEs the three reads into
  * one load (matches the single-load target). */
 extern s16 D_8011514C; extern u8 aD8011514C_b __asm__("D_8011514C");
-extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 
 #include "../shared/ov/func_80141A60.h"
 
@@ -394,8 +383,6 @@ extern void *memcpy(void *, const void *, u32);
 //   a=b=c=sVar4 materializes the value once (the addu $v0,$s3,$zero move) + delay-slot store.
 
      /* size 0x0c */
-
-extern void ApplyMatrixSV(void *, void *, void *);
 
 #include "../shared/ov/func_80143D28.h"
 

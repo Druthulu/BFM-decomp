@@ -5,7 +5,6 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
-extern void RotTransSV(void *a0, void *a1, void *a2);
 void func_8017D34C(Unkstruct_80126948 *a0);
 
 void func_80181D34(void *a0) {
@@ -527,7 +526,6 @@ void func_80182D10(void *a0)
 /* same-TU INCLUDE_ASM neighbours -- no decl in the TU, free */
 
 /* ---- data ---- */
-extern s32 D_80126B5C;
 
 /* 4-byte records: +0 = u16 delta, +2 = s16 flags/duration word */
 
@@ -759,16 +757,12 @@ void func_80183408(s32 target, u16 *cur, s32 step)
 
 #include "common.h"
 
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
 #define SHARED_FN func_8018348C
 #include "../shared/ov/cls_09ffd28b5c78.h"
 #undef SHARED_FN
 
 
 #include "common.h"
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 #define SHARED_FN func_80183598
 #include "../shared/ov/cls_9b9f6fec2556.h"

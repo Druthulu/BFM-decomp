@@ -18,11 +18,9 @@
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80015954(SVECTOR *a0, s32 a1);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s16 g_PlayerHp;
 s32 func_80135888(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
-extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 s32 func_8014ED28(Unkstruct_80126B58 *a0);
 void guess_ClearMoveVector(void *a0);
 s32 func_8014CC28(Unkstruct_80126B58 *a0);
@@ -31,7 +29,6 @@ void func_80154C24(Unkstruct_80126B58 *a0, s32 *a1, s32 *a2);
 void func_80154F9C(Unkstruct_80126B58 *a0);
 extern s32 guess_TestGameFlag(s32);
 s32 func_800D02D0(u8);                              /* extern */
-extern s32 func_8014ED28(Unkstruct_80126B58 *a0);
 void func_80155E30(Unkstruct_80126B58 *a0);
 void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 s32 func_8015CCD0(Unkstruct_80126B58 *param_1);
@@ -343,8 +340,6 @@ extern s16 D_80126CE0;
    /* 8 bytes */
                  /* 32 bytes */
 
-extern void ApplyMatrixSV(void *a, void *b, void *c);
-
 #include "../shared/ov/func_8016D1D8.h"
 
 #define SHARED_FN func_8016D428
@@ -532,8 +527,6 @@ typedef void (*Handler)(Entry_tag *);
  * => u8[]. engData_80181FC0 is halfword-indexed (`sll $s0,$s0,1` + `lhu`) => u16[].
  * `*(s16 *)(p + 4) = -0xD7` emits `addiu $v0,$zero,-0xD7`; 0xFF29 as a u16 would not.
  */
-
-extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 
 #include "../shared/ov/func_8016E9EC.h"
 

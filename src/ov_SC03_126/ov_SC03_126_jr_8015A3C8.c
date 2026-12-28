@@ -4,10 +4,7 @@
 
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
-extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 extern s32 guess_TestGameFlag(s32);
-extern s32 func_8014ED28(Unkstruct_80126B58 *a0);
-
 
 #include "../shared/ov/func_8015A3C8.h"
 

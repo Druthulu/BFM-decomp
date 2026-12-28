@@ -1,8 +1,6 @@
 /* func_8016AB6C: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 /* $v0 at exit: result of guess_FreeSmallObject or addiu $v0, $v0, 0x1 at ov_SC03_126:0x8016AE34; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x2A4, ov_SC03_126 objdump */
 s32 func_8016AB6C(Unkstruct_8011D030 *arg0) {
-    extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
-    extern void func_8001CE28(struct Unkstruct_800B5BD8 *, s32);
 
     SVECTOR sp10;
     SVECTOR sp18;

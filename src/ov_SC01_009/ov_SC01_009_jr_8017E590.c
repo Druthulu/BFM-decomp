@@ -67,7 +67,6 @@ extern int func_800D0F8C(int a0);
  */
 s32 func_8017E590(s32 param_1, s32 param_2) {
     extern void func_80139A44(u8 *a0, u16 a1);
-    extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
     extern void * D_801F32C0;
 
     void *result;

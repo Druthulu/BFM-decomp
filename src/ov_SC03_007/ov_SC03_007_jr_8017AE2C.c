@@ -11,7 +11,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s32 guess_TestGameFlag(s32);
@@ -126,8 +125,6 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 
 // @class: struct
 // @unstuck(P36): none — MATCH (62 ins)
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* short-only (align 2) struct -> the 8-byte struct copy emits lwl/lwr/swl/swr */
 
@@ -1055,8 +1052,6 @@ s32 func_8017EA04(s32 arg0) {
  * therefore killed by every `nonscalar` write (cse.c note_mem_written/invalidate_memory),
  * which is what produces the target's re-load of the pointer before each `sh`. */
 
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
 s32 func_8017EA48(s32 param_1)
 {
     MTX_8017EA48 mtx;   /* sp+0x10 */
@@ -1673,7 +1668,6 @@ void func_8017FBA0(s32 a0) {
 
 
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 void func_8017FC6C(s32 s2)
 {
@@ -2014,7 +2008,6 @@ void func_801804DC(s32 a0)
 #include "common.h"
 
 extern u16 D_801270C0; extern s16 aD801270C0_s __asm__("D_801270C0");
-extern void guess_AddVelocityToPos(S800D22E4 *);
 
 void func_80180598(void *a0)
 {
@@ -2129,8 +2122,6 @@ ok:
 
 
 #include "common.h"
-
-extern void RotTransSV(void *a0, void *a1, void *a2);      /* TU:3119 verbatim */
 
 /* not declared anywhere in src/ or include/; func_80020DA4 is the (s32,s32)
  * sibling of TU-declared func_80020F34 (matches banked twin
@@ -2257,8 +2248,6 @@ void func_80180C48(s32 a0) {
 
 
 #include "common.h"
-
-extern s32 D_80126B5C;
 
 void func_80180C74(s32 a0)
 {
@@ -2694,8 +2683,6 @@ void func_8018178C(s32 a0)
 
 
 #include "common.h"
-
-extern s32 D_80126B5C;
 
 void func_80181954(s32 a0) {
     s32 s0;

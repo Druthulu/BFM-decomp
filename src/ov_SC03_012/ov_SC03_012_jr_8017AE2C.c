@@ -9,8 +9,6 @@
                  /* 0x08 */
      /* 0x20 */
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
 
 #include "../shared/ov/func_8017AE2C.h"
 
@@ -115,8 +113,6 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 
 // @class: struct
 // @unstuck(P36): none — MATCH (62 ins)
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* short-only (align 2) struct -> the 8-byte struct copy emits lwl/lwr/swl/swr */
 
@@ -662,8 +658,6 @@ void func_8017E008(s32 param_1)
 
     ((Unkstruct_8011DB30 *)param_1)->unk2.u = ((Unkstruct_8011DB30 *)param_1)->unk2.u + 1;
 }
-
-extern void guess_AddVelocityToPos(S800D22E4 *);
 
 #define SHARED_FN func_8017E090
 #include "../shared/multi/cls_9d74594f1906.h"

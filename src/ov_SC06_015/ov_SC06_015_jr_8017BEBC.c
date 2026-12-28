@@ -13,22 +13,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
          /* 16-byte stride array element */
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80015954(SVECTOR *a0, s32 a1);
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #define SHARED_FN func_8017BEBC
 #include "../shared/ov/model_parts_draw.h"
@@ -233,8 +217,6 @@ int func_8017D7C8(int param_1)
  */
 
 extern OtPair_800A651C D_800A651C[];
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* §37/§124 SELF-axis: the TU declares `extern void func_8017D8AC(void);` (called with zero
    args at func_8017E51C) while the byte-true definition takes an s32. Define under a private

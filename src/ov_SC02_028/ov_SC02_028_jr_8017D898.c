@@ -12,7 +12,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
 extern s32 guess_TestGameFlag(s32 arg);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 
@@ -2101,8 +2100,6 @@ void func_801823F4(s32 a0) {
  * slot rounds up to 24 (ceil(20,8)), which is exactly the 4-byte gap between it and `vec`
  * below in the target's stack layout (sp+0x24-0x27 unused). */
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
 void func_8018248C(s32 a0, s32 a1) {
     /* §183 TYPE-shadowed-block-scope.  Blk8 / Blk32_8018AA98_80183D30 come from
      * the TU's own engine_types.h (lines 497 / 1413) — the draft's file-scope
@@ -3287,7 +3284,6 @@ void func_80183D30(s32 arg0)
 
     extern s32 D_800A5E60;
     extern s32 D_800A651C;
-    extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
     Blk32_8018AA98_80183D30 m;                    /* sp+0x10 */
     s16 sv[4];                           /* sp+0x30 */
@@ -3664,8 +3660,6 @@ void func_801843C0(void) {
  *  The svp/outp block around the FIRST ApplyMatrixSV is load-bearing too:
  *  removing it costs 6 insns and two extra callee-saved registers.
  */
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 /* 0x10-byte-stride record table at D_801D318C (same table as func_8018AD5C) */
 

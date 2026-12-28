@@ -9,7 +9,6 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 /* MTX_CF90 moved to ov_SC02_005_shared.h (S74 §431 split). */
-extern void RotTransSV(void *a0, void *a1, void *a2);
 extern s32 D_801270C8;
 
 extern s32 func_80185D84(s32);
@@ -1160,8 +1159,6 @@ void func_80183D54(s32 a0) {
 
 
 #include "common.h"
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 void func_80183D90(void *arg0) {
     s16 sv0[4];

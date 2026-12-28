@@ -394,7 +394,6 @@ void func_801861AC(void) {
 
 void func_8018621C(void) {
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
-    extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 
     func_800D24A0(3);
     guess_g_MenuPanel = 0;

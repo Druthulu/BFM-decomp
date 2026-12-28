@@ -12,7 +12,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern void func_80147364(u16, s32);
 extern void func_80147364(u16 a0, s32 a1);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
@@ -46,9 +45,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 #define SHARED_FN func_8017D12C
 #include "../shared/ov/cls_29f8286ddb37.h"
 #undef SHARED_FN
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
 
 #define SHARED_FN func_8017D1F8
 #include "../shared/ov/spark_from_parent.h"
@@ -489,7 +485,6 @@ skip_store:
 
 void func_8017E224(s32 a0)
 {
-    extern s32 D_80126B5C;
     extern s32 D_80126B64;
 
     Unkstruct_801202A0 *s0;
@@ -558,7 +553,6 @@ void func_8017E224(s32 a0)
 
 void func_8017E3EC(s32 a0)
 {
-    extern s32 D_80126B5C;
     extern s32 D_80126B64;
 
     s32 s0;
@@ -1330,7 +1324,6 @@ void func_8017F53C(s32 a0)
 // field is 0xe2 instead of 0x102. Confirmed against the target .s: no reference anywhere to 0xfc,
 // 0x64, or 0x102/0x20 offsets; the gate compare is `lh $v1, 0xE2($s0)` / `sh $v1(=0xA), 0xE2($s0)`.
 
-extern void func_8002A790(int);
 extern void func_80131E00(int, int);
 
 void func_8017F940(int param_1)
@@ -1976,7 +1969,6 @@ void func_80180774(s32 a0)
 //   hoists into the branch delay slot; (4) 0x76 read UNSIGNED (lhu) in the subtract, SIGNED (lh) in
 //   the `< 1` test.
 
-extern void func_8002A790(int);
 extern void func_80131E00(int, int);
 
 void func_80180A8C(int param_1)

@@ -8,8 +8,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
  /* 0x1D0 */
  /* 0x28 */
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern s32 D_80126B5C;
 extern s32 func_80013478(s32 a0, s32 a1);
 
 // @class: inlined-helper (cookbook §82.1)
@@ -25,9 +23,6 @@ extern s32 func_80013478(s32 a0, s32 a1);
 //   offset 0), so `&mtx` is a bare reg and re-materialises as `addiu $a1,$sp,0x10` in the loops;
 //   it only lands in $s0 for region 1 because it crosses the inline boundary AS A POINTER PARAM.
 #include "common.h"
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
 
             /* 0x58 */
 
@@ -864,7 +859,6 @@ void func_80188490(void) {
 
 
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern s32 D_80126B5C;
 
 s32 func_80188568(s32 arg0) {
     s32 r;

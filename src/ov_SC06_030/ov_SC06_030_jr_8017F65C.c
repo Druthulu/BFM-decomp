@@ -6,7 +6,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern void func_80015954(SVECTOR *a0, s32 a1);
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 
@@ -121,8 +120,6 @@ void func_8017F65C(s32 a0)
  * (that TU pulls ../shared/engine_core.h -> engine_types.h). Layouts identical:
  *   MATRIX  0x20: m@0x00 (3x3 shorts), pad@0x12, t@0x14 (3 longs)
  *   SVECTOR 0x08: vx,vy,vz,pad                                            */
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 void func_8017F98C(s32 a0) {
 
@@ -914,7 +911,6 @@ extern void func_80015954(SVECTOR *a0, s32 a1);
 void func_80181164(a0)
     void *a0;
 {
-    extern void RotTransSV(void *a0, void *a1, void *a2);
     extern OtPair_800A651C D_800A651C[];
 
     s32 tags[4];      /* sp+0x18 */

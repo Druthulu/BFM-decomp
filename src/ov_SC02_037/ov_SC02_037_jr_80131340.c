@@ -3,7 +3,6 @@
 #include "ov_SC02_037.h"
 
 extern void *memcpy(void *, const void *, u32);
-extern s32 D_80126B5C;
 extern void *memcpy(void *, const void *, u32);
 
 

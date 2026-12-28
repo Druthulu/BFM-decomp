@@ -15,22 +15,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern u16 D_801270C0;
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #define SHARED_FN func_8017D898
 #include "../shared/ov/model_parts_draw.h"
@@ -784,7 +768,6 @@ void func_8017FFB4(void *a0)
 
 extern u16 D_801270C0; extern s16 aD801270C0_s __asm__("D_801270C0");
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 void func_80180088(s32 param_1)
 {
@@ -979,8 +962,6 @@ void func_801805EC(s32 a0)
         func_801292C8((u8 *)a0);
     }
 }
-
-extern s32 D_80126B5C;
 
 s32 func_801806FC(void *a0)
 {
@@ -1506,7 +1487,6 @@ s32 func_8018152C(s32 a0, s16 a1) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern s32 D_80126B5C;
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
@@ -5481,7 +5461,6 @@ void func_8018871C(s32 a0) {
 
 void func_80188968(s32 a0) {
 
-    extern s32 D_80126B5C;
     /* sp10[0..3] is the 4-word block handed to guess_SetVelocityXZFromLocal ($a1 = sp+0x10).
      * The frame's extra 8 bytes at sp+0x20 are gcc's OWN spill area (cookbook
      * §83c) -- declaring them as a 6th/5th array element makes the frame 0x40. */

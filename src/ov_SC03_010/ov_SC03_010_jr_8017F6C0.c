@@ -4,7 +4,6 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern s32 D_80126B5C;
 static inline void bandsetup(SVECTOR2 *o, SVECTOR2 *out);
 
 void func_8017F6C0(void *a0)
@@ -83,11 +82,8 @@ void func_8017F6C0(void *a0)
     }
 }
 
-extern s32 D_80126B5C;
-
 void func_8017F7E0(void *a0)
 {
-    extern s32 D_80126B5C;
     void **p;
     s32 s0;
     s32 v1;

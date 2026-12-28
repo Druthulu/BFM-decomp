@@ -12,7 +12,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
 extern s32 guess_TestGameFlag(s32 arg);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s32 guess_TestGameFlag(s32);
@@ -407,7 +406,6 @@ void func_8017FA2C(s32 a0)
 }
 
 extern s32 func_80012ABC(s16 a0, s16 a1, s32 a2);
-extern void ApplyMatrixSV(void *m, void *vin, void *vout);
 
 void func_8017FA84(s32 a0, s16* a1, u32 a2)
 {

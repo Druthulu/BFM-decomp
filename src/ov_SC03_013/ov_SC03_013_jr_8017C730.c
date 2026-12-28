@@ -6,7 +6,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s32 guess_TestGameFlag(s32);
@@ -23,8 +22,6 @@ extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv
  * closure per §77's corollary: the 18 gte_* macros + the 5 externs the helper
  * needs + the bandsetup static-inline helper. NOT the whole region file — that
  * gives a standalone match_one MATCH and then collides in the real TU. */
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 static inline void bandsetup(SVECTOR2 *o, SVECTOR2 *out)
 {
@@ -436,8 +433,6 @@ void func_8017E3C4(s32 arg0) {
     func_8017E528(arg0, finalAngle, (s16 *) &sp10);
 }
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
 #define SHARED_FN func_8017E528
 #define SHARED_SLOT func_80180148
 #include "../shared/ov/camera_ease_and_place.h"
@@ -837,9 +832,6 @@ void func_8017F288(void *a0) {
 #define SHARED_FN func_8017F31C
 #include "../shared/ov/cls_9fdb6df26779.h"
 #undef SHARED_FN
-
-extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
-extern void func_8001CE28(struct Unkstruct_800B5BD8 *, s32);
 
 void func_8017F324(s32 arg0) {
     u16 *bc;

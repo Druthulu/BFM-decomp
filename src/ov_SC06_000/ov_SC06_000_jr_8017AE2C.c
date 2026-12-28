@@ -13,16 +13,13 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80015954(SVECTOR *a0, s32 a1);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern void func_80147364(u16, s32);
 extern void func_80147364(u16 a0, s32 a1);
-extern s32 D_80126B5C;
 extern s32 guess_TestGameFlag(s32 a0);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern void (*D_8011DB28)(s32 a0);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32);
-extern s16 guess_g_CameraRelativeYaw; // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
 extern s16 D_80126B36;
 extern s16 D_80126B3A;
 extern s16 D_8011F9C8;
@@ -135,8 +132,6 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 
 // @class: struct
 // @unstuck(P36): none — MATCH (62 ins)
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* short-only (align 2) struct -> the 8-byte struct copy emits lwl/lwr/swl/swr */
 
@@ -339,7 +334,6 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
  * for §162j1/RC-12 levers -- they can mask a semantic error long enough to look load-bearing.
  */
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 
 /* new-to-this-TU data symbols (own address only in this function; payload owned by
@@ -1036,8 +1030,6 @@ s32 func_8017EECC(void) {
 s32 func_8017EF08(s32 a0) {
     s32 buf[8];
     s32 ret;
-
-    extern void GsInitCoordinate2(s32 a0, s32 a1);
 
     GsInitCoordinate2(0, a0);
     GsGetLw(a0, (s32)buf);
@@ -2075,8 +2067,6 @@ void func_80180F14(s32 a0) {
     func_80171928((void *)a0);
 }
 
-extern s16 guess_g_CameraRelativeYaw; // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
-
 void func_80180FC8(void *a0)
 {
     s16 buf[2];
@@ -2450,8 +2440,6 @@ void func_80181C38(s32 param_1)
     func_80181CCC(param_1, (s32)&sp10, ang);
     func_80181EA0(param_1, (s32)&sp10, ang);
 }
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_80181CCC(s32 param_1, s32 param_2, s32 param_3)
 {
@@ -2880,7 +2868,6 @@ void func_80182BB8(s32 arg0)
 
 
 void func_80182C10(s32 a0) {
-    extern s32 D_80126B5C;
 
     s32 v1;
     s32 v0;
@@ -4590,8 +4577,6 @@ s32 func_80185EDC(void) {
  * which is the cast-at-use-site form: an s32 parameter narrowed at the call.
  */
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
 void func_80185EE4(s32 a0, void *a1, void *a2) {
     s32 m[8];
 
@@ -4819,8 +4804,6 @@ void func_80186468(void *a0)
 {
           /* 32B, align 4 */
  /* 8B, align 2 */
-
-    extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
     Mat32_8018A390_80186468 m;               /* sp+0x10 */
     Rec8_8018A390_80186468 sv;               /* sp+0x30 */
@@ -5254,7 +5237,6 @@ void func_80186B70(s32 arg0)
 
     extern s32 D_800A5E60;
     extern s32 D_800A651C;
-    extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
     Blk32_8018AA98_80186B70 m;                    /* sp+0x10 */
     s16 sv[4];                           /* sp+0x30 */
@@ -5633,8 +5615,6 @@ void func_80187200(void) {
  *  The svp/outp block around the FIRST ApplyMatrixSV is load-bearing too:
  *  removing it costs 6 insns and two extra callee-saved registers.
  */
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 /* 0x10-byte-stride record table at D_801B1DF4 (same table as func_8018AD5C) */
 

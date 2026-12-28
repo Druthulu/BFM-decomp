@@ -663,7 +663,6 @@ void func_8018452C(s32 a0)
 
 
 void func_80184590(s32 param_1) {
-    extern s32 D_80126B5C;
 
     CAST_WIDTH(s32, param_1, 4) = D_80126B5C;
     guess_SpawnActorNoArg(0xBA, param_1);
@@ -671,7 +670,6 @@ void func_80184590(s32 param_1) {
 
 
 void func_801845C0(s32 param_1) {
-    extern s32 D_80126B5C;
 
     D_80126B5C = CAST_WIDTH(s32, param_1, 4);
     guess_SpawnActor(0xBA, 1, param_1);
@@ -866,7 +864,6 @@ void func_80184A54(void)
 #undef SHARED_FN
 
 void func_80184B08(s32 param_1) {
-    extern s32 D_80126B5C;
     s32 v0;
 
     ((Unkstruct_801202A0 *)param_1)->unk76 = 10;
@@ -1329,7 +1326,6 @@ void func_801854DC(void *a0) {
 s32 func_80185548(s32 param_1) {
     /* a plain s32 object: every access is a direct lw/sw; `*(s32 *)&D_80126B5C` makes gcc force_reg the
      * constant address (+ CSE'd `la` pseudos). */
-    extern s32 D_80126B5C;
     extern s32 gVecZ __asm__("D_80126B64");
     s32 in[4];
     s32 out[4];

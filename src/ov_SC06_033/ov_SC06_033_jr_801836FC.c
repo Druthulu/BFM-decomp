@@ -5,7 +5,6 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void func_8002A790(int);
 extern void func_80131E00(int, int);
 
 void func_801836FC(s32 p)
@@ -687,7 +686,6 @@ void func_80184860(s32 a0) {
 extern u8  D_801AFA00[];
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void func_8002A790(s32 a0);
 extern void func_80131E00(s32 a0, s32 a1);
 
 void func_801849E0(s32 p) {

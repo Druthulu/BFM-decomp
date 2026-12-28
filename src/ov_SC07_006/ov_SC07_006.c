@@ -97,16 +97,10 @@
 
 #include "../shared/ov/func_801288B0.h"
 
-
-extern s32 func_80128998(void);
-
 // @class: remat
 // @unstuck(P36): none — MATCH. &guess_g_CdReadList CSE'd once via pointer local `p` so the same reg feeds the *p=0x60 store AND arg5; writing guess_g_CdReadList=0x60 directly would emit a 2nd address materialization (+1 ins). Mirrors matched sibling func_80128998.
 
 #include "../shared/ov/func_801288E8.h"
-
-
-extern s32 func_80128998(void);
 
 // @class: remat
 // @unstuck(P36): none — MATCH. &guess_g_CdReadList CSE'd once via pointer local `p` so the same reg feeds the *p=0x5e store AND arg5; writing guess_g_CdReadList=0x5e directly would emit a 2nd address materialization (+1 ins). Mirrors matched sibling func_80128998.

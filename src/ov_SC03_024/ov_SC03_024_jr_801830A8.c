@@ -4,11 +4,9 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 void func_801830A8(s32 a0)
 {
-    extern s32 D_80126B5C;
     s32 ret;
     s16 t;
 
@@ -239,7 +237,6 @@ void func_801830A8(s32 a0)
 #undef SHARED_FN
 
 extern s32 D_800A651C;
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 void func_801838CC(s32 a0)
 {

@@ -6,11 +6,9 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern void func_80178BF8(void);
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 #include "common.h"
 
@@ -559,7 +557,6 @@ void func_80181954(s32 a0) {
  * is taken, so gcc-2.7.2 cannot kill the first store).
  */
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 func_800132BC(void *a0, void *a1);
 
 s32 func_801819B4(s32 a0, s32 a1) {
@@ -1154,7 +1151,6 @@ LAB_tail:
 
 void func_80182820(s32 param_1) {
 
-    extern s32 D_80126B5C;
     u16 uVar1;
     s32 sVar2;
     s32 iVar3;
@@ -1565,7 +1561,6 @@ s32 func_8018353C(s32 a0, s16 a1)
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern s32 D_80126B5C;
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
@@ -1995,10 +1990,6 @@ s32 func_80183FD0(s32 arg0, u16 arg1) {
 #define SHARED_FN func_80184178
 #include "../shared/ov/cls_1417d7c5fb18.h"
 #undef SHARED_FN
-
-
-
-extern void guess_AddVelocityToPos(S800D22E4 *);
 
 #define SHARED_FN func_80184228
 #include "../shared/ov/cls_95772dbd671a.h"

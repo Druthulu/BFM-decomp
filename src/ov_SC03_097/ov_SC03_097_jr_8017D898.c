@@ -12,7 +12,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
 extern s32 guess_TestGameFlag(s32 arg);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 
@@ -883,8 +882,6 @@ void func_801803B8(s32 a0) {
  * then a trailing s32 "extra" field copied out of *(a0+0xDC). §193-I: this aggregate's frame
  * slot rounds up to 24 (ceil(20,8)), which is exactly the 4-byte gap between it and `vec`
  * below in the target's stack layout (sp+0x24-0x27 unused). */
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_80180450(s32 a0, s32 a1) {
     /* §183 TYPE-shadowed-block-scope.  Blk8_80180450 / Blk32_8018AA98_80183D30_80180450 come from
@@ -1919,7 +1916,6 @@ void func_80181CF4(s32 arg0)
     extern s32 D_800A5E60;
     extern s32 D_800A651C;
     extern s16 D_801AAC72;
-    extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
     Blk32_8018AA98_80181CF4 m;                    /* sp+0x10 */
     s16 sv[4];                           /* sp+0x30 */
@@ -2299,8 +2295,6 @@ void func_80182384(void) {
  *  The svp/outp block around the FIRST ApplyMatrixSV is load-bearing too:
  *  removing it costs 6 insns and two extra callee-saved registers.
  */
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 /* 0x10-byte-stride record table at D_801AAB6C (same table as func_8018AD5C) */
 

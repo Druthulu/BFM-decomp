@@ -33,7 +33,6 @@ void func_80149864(s32 *);
 s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 void func_80168BDC(Unkstruct_8011D030 *param_1, s32 param_2, s32 param_3, s32 param_4);
-extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 s32 func_8014C568(s16 *a0, s16 *a1);
 s32 func_80012B04(s32 a0, s32 a1, s32 a2);
 
@@ -887,8 +886,6 @@ s32 func_80012B04(s32 a0, s32 a1, s32 a2);
 //            sum = i4;  i4 = i6 + sum;
 //        target(i4) != op1(sum) at EXPAND time so no swap; cse then folds sum back and deletes the copy.
 //        => `addu $a1,$s0,$v0`.  MATCH.
-
-extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 
 #include "../shared/ov/func_80176218.h"
 

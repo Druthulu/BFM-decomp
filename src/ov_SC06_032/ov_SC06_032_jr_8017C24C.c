@@ -2085,7 +2085,6 @@ void func_80180B7C(s32 a0) {
 extern u8  D_801A666C[];
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void func_8002A790(s32 a0);
 extern void func_80131E00(s32 a0, s32 a1);
 
 void func_80180CFC(s32 p) {

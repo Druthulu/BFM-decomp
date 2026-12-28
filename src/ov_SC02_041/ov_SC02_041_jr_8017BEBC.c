@@ -15,30 +15,12 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80015954(SVECTOR *a0, s32 a1);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern void func_80147364(u16, s32);
 extern void func_80147364(u16 a0, s32 a1);
-extern s32 D_80126B5C;
 extern s32 guess_TestGameFlag(s32 a0);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32);
 extern void func_80178BF8(void);
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #define SHARED_FN func_8017BEBC
 #include "../shared/ov/model_parts_draw.h"
@@ -3136,8 +3118,6 @@ void func_801826A4(void *a0) {
  * visible in the destination TU via ../shared/engine_core.h; a fresh tag is used here
  * only so the standalone match_one compile (no engine_core.h on its -I path) works. */
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
 void func_80182784(s32 a0) {
 
     extern u8 D_801B5BC4[];
@@ -3915,8 +3895,6 @@ void func_80183B50(s32 *s0)
         ((Unkstruct_801202A0 *)s0)->unk2 = uVar2;
     }
 }
-
-extern s32 D_80126B5C;
 
 void func_80183BC8(s32 a0)
 {

@@ -5,7 +5,6 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* func_8018C2D8 - 673 ins, 10-case jr/switch dispatcher (jtbl_801CF1DC), ov_SC06_033
  * (carve region ov_SC06_033_jr_8017C24C).  TIER 2 (codegen shaping) draft, built on the
@@ -84,11 +83,8 @@ extern void RotTransSV(void *a0, void *a1, void *a2);
  * "state=6 / timer=0x96 / timer=0x32" tail shared by case 0, case 7 and case 8.
  */
 
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
 extern u8 D_801C8344[];      /* address-only (guess_RotTransSVWithMatrix "a1" table) */
 extern u8 D_801C836C[];      /* address-only (RotTransSV "a0" model) */
-extern s32 D_80126B5C;      /* address-only (func_8012B77C "to" matrix) */
 extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 
 void func_8018C2D8(void *arg)

@@ -1,7 +1,6 @@
 /* func_8016E7C8: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 void func_8016E7C8(Unkstruct_8011D030 *param_1, short *param_2, u32 *param_3)
 {
-    extern void RotTransSV(void *a0, void *a1, void *a2);
 
     S16F18 prim;
     s32 tail[1]; /* T21.c18: frame tail of the 0x40 request (never touched) */

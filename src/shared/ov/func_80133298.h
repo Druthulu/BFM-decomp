@@ -3,8 +3,6 @@
 extern void func_8012F1A4(s32 *a0, s32 a1, s32 *a2);
 void func_80133298(Unkstruct_801202A0 *a0)
 {
-    extern s32 D_80126B5C; /* canonical decl (engine_core.h DEFINE_func_8012BD14) */
-    extern s32 D_80126B5C;
     extern s32 D_80126B64;
     s32 in[3];
     s32 out[3];

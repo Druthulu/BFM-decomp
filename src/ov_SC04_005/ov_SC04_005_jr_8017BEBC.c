@@ -13,7 +13,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
          /* 16-byte stride array element */
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern void func_80147364(u16, s32);
 extern void func_80147364(u16 a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 a0);
@@ -22,22 +21,6 @@ extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32);
 extern int func_800D0F8C(int a0);
 extern void func_80178BF8(void);
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #define SHARED_FN func_8017BEBC
 #include "../shared/ov/model_parts_draw.h"
@@ -76,10 +59,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 #undef SHARED_FN
 
 #include "../shared/ov/func_8017D098__d560c2de.h"
-
-
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 #define SHARED_FN func_8017D0B8
 #include "../shared/ov/model_glow_and_light_dirs.h"
@@ -3696,8 +3675,6 @@ void func_80185098(s32 a0) {
  * visible in the destination TU via ../shared/engine_core.h; a fresh tag is used here
  * only so the standalone match_one compile (no engine_core.h on its -I path) works. */
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
 void func_80185178(s32 a0) {
 
     extern u8 D_801BE3DC[];
@@ -4416,7 +4393,6 @@ void func_80186544(s32 *s0)
 void func_801865BC(s32 a0)
 {
 
-    extern s32 D_80126B5C;
     s16 sp10[4];
     s32 v0;
 
@@ -4782,8 +4758,6 @@ s32 func_801872E0(s32 arg0) {
 
 #include "common.h"
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
 #define SHARED_FN func_8018741C
 #include "../shared/ov/cls_258b42413985.h"
 #undef SHARED_FN
@@ -4875,11 +4849,6 @@ void func_80187548(s32 arg0, s32 arg1) {
 
 
 #include "common.h"
-
-
-
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 void func_80187714(s32 a0)
 {

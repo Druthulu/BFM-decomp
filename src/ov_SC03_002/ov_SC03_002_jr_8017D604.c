@@ -13,8 +13,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
          /* 16-byte stride array element */
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern s32 D_80126B5C;
 extern s32 guess_TestGameFlag(s32 a0);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32);
@@ -129,7 +127,6 @@ void func_8017E7FC(void *a0)
 }
 
 extern s32 guess_TestGameFlag(s32 a0);
-extern s32 D_80126B5C;
 
 void func_8017E8B0(void *a0) {
     s32 v1;
@@ -326,9 +323,6 @@ void func_8017EF80(void *a0, void *a1, void *a2, void *a3)
     prim.clut = 0x50;
     func_80016ED4(&prim);
 }
-
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 #define SHARED_FN func_8017F068
 #include "../shared/ov/cls_c8811ddf0eac.h"

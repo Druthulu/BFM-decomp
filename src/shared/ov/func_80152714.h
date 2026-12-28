@@ -1,6 +1,5 @@
 /* func_80152714 — shared body (overlay slot 0x80128158, h_exact 4ba4e334). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern u8 D_80078EC1;
 void func_80152714(Unkstruct_80126B58 *a0) {
     s32 sp[8];
     guess_StartPadVibration((void *)D_80062BF4);

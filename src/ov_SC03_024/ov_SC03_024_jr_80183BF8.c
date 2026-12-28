@@ -4,8 +4,6 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 void func_80183BF8(s32 arg0) {
     s32 v1;
@@ -528,16 +526,9 @@ void func_80184B00(s32 arg0) {
     }
 }
 
-
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
 #define SHARED_FN func_80184B80
 #include "../shared/ov/model_glow_and_light_dirs.h"
 #undef SHARED_FN
-
-
-extern s32 D_80126B5C;
 
 void func_80184CB0(s32 a0) {
     extern u8 D_801BBFBC[];
@@ -933,8 +924,6 @@ void func_80185730(void *a0)
  /* 8B, align 2 */
 
     extern Rec8_8018A390_80185730 D_801B9330[];
-
-    extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
     Mat32_8018A390_80185730 m;               /* sp+0x10 */
     Rec8_8018A390_80185730 sv;               /* sp+0x30 */
@@ -1363,7 +1352,6 @@ void func_80185E38(s32 arg0)
 
     extern s32 D_800A5E60;
     extern s32 D_800A651C;
-    extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
     Blk32_8018AA98_80185E38 m;                    /* sp+0x10 */
     s16 sv[4];                           /* sp+0x30 */
@@ -1743,8 +1731,6 @@ void func_801864C8(void) {
  *  The svp/outp block around the FIRST ApplyMatrixSV is load-bearing too:
  *  removing it costs 6 insns and two extra callee-saved registers.
  */
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 /* 0x10-byte-stride record table at D_801C14F4 (same table as func_8018AD5C) */
 

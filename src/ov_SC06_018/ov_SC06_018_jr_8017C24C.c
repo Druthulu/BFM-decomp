@@ -529,7 +529,6 @@ void func_8017E188(void)
 s32 func_8017E1AC(void)
 {
 
-    extern u8 D_801D4F18[];
     s32 i;
     u8 v;
     u8 *p;
@@ -626,7 +625,6 @@ void func_8017E378(s32 *a0)
 
 void func_8017E3F0(s32 *param_1)
 {
-    extern u8 D_801D4F18[];
 
     D_801D4F18[((Unkstruct_8011D030 *)param_1)->unk2C.val.s] = 0;
     guess_FreeSmallObject((Unkstruct_8011D030 *)param_1);
@@ -2138,7 +2136,6 @@ void func_80180AB4(s32 a0)
 // field is 0xe2 instead of 0x102. Confirmed against the target .s: no reference anywhere to 0xfc,
 // 0x64, or 0x102/0x20 offsets; the gate compare is `lh $v1, 0xE2($s0)` / `sh $v1(=0xA), 0xE2($s0)`.
 
-extern void func_8002A790(int);
 extern void func_80131E00(int, int);
 
 void func_80180EB8(int param_1)
@@ -2784,7 +2781,6 @@ void func_80181CEC(s32 a0)
 //   hoists into the branch delay slot; (4) 0x76 read UNSIGNED (lhu) in the subtract, SIGNED (lh) in
 //   the `< 1` test.
 
-extern void func_8002A790(int);
 extern void func_80131E00(int, int);
 
 void func_80182004(int param_1)
@@ -4900,7 +4896,6 @@ void func_80185DD8(s32 a0) {
 extern u8  D_801B51DC[];
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void func_8002A790(s32 a0);
 extern void func_80131E00(s32 a0, s32 a1);
 
 void func_80185F58(s32 p) {

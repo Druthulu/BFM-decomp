@@ -11,7 +11,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
@@ -149,7 +148,6 @@ void func_8017D104(s32 param_1) {
 }
 
 extern s32 func_80012ABC(s16 arg0, s16 arg1, s32 arg2);
-extern void ApplyMatrixSV(void*, void*, void*);
 
 void func_8017D1C0(u8* arg0, s16* arg1, s16* arg2, s32 arg3) {
     s16 sp10[16];
@@ -457,8 +455,6 @@ s32 func_8017DA3C(s32 arg0)
  * The `sll/sra 16` pair lands AFTER the first call (a0 lives in $s0 across it),
  * which is the cast-at-use-site form: an s32 parameter narrowed at the call.
  */
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_8017DA78(s32 a0, void *a1, void *a2) {
     s32 m[8];

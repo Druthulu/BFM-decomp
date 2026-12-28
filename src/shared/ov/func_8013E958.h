@@ -1,8 +1,5 @@
 /* func_8013E958: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 void func_8013E958(void) {
-    extern s16 D_80115124;
-    extern E4 guess_g_MenuPanelSlideStep[]; // Names ledger: config/names.tsv guess_g_MenuPanelSlideStep
-    extern s32 func_800D0488(s32);
     s16 *track = &D_80115124;
     s16 i;
     s16 next;

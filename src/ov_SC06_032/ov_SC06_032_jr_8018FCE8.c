@@ -4,7 +4,6 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* ============================================================================
  * func_8018FCE8 (ov_SC06_018, TU ov_SC06_018_jr_80187AEC, 385 ins) -- match_one MATCH.

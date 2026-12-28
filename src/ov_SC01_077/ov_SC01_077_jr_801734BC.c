@@ -25,7 +25,6 @@ extern s32 guess_TestGameFlag(s32 a0);
 extern u16 D_80078EA6;
 extern u16 g_PlayerHp;
 s32 func_80135888(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
-extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 s32 func_8014ED28(Unkstruct_80126B58 *a0);
 void guess_ClearMoveVector(void *a0);
@@ -35,7 +34,6 @@ void func_80154C24(Unkstruct_80126B58 *a0, s32 *a1, s32 *a2);
 void func_80154F9C(Unkstruct_80126B58 *a0);
 extern s32 guess_TestGameFlag(s32);
 s32 func_800D02D0(u8);                              /* extern */
-extern s32 func_8014ED28(Unkstruct_80126B58 *a0);
 void func_80155E30(Unkstruct_80126B58 *a0);
 extern u16 D_801270C0;
 void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
@@ -608,8 +606,6 @@ void func_80174684(void *);
 //            sum = i4;  i4 = i6 + sum;
 //        target(i4) != op1(sum) at EXPAND time so no swap; cse then folds sum back and deletes the copy.
 //        => `addu $a1,$s0,$v0`.  MATCH.
-
-extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 
 #include "../shared/ov/func_80176218.h"
 

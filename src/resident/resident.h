@@ -9,7 +9,6 @@ extern s16 D_80078EAC;
 extern u8 guess_g_ClockMinute; // Names ledger: config/names.tsv guess_g_ClockMinute
 extern u16 g_PlayerHp;
 extern u16 D_80078EB8;
-extern u8 D_80078EC1;
 extern s32 D_800A2E20;
 extern u8 D_800AA60C[];
 extern s32 D_800AE6A8;
@@ -21,11 +20,9 @@ extern s32 *guess_g_CdReadListDest; // Names ledger: config/names.tsv guess_g_Cd
 extern s32 D_8010EDE8[];
 extern s16 D_8010EDEC[][6];
 extern s16 D_8010EDEE[][6];
-extern Unkstruct_80115110 guess_g_OpenMenuId; // Names ledger: config/names.tsv guess_g_OpenMenuId
 extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 extern u16 D_80115124;
 extern u16 guess_g_MenuExitRequest; // Names ledger: config/names.tsv guess_g_MenuExitRequest
-extern E4 guess_g_MenuPanelSlide[]; // Names ledger: config/names.tsv guess_g_MenuPanelSlide
 extern u8 *guess_g_MenuPacketBases; // Names ledger: config/names.tsv guess_g_MenuPacketBases
 extern s16 D_801152BA;
 extern void (*D_8011DB24)(void);
@@ -36,7 +33,6 @@ extern s32 CdReadRequest(s32 *, void *, s32, s32);
 extern s32 guess_RequestResourceLoad(s32, s32, s32, s32, s32);
 extern s32 guess_TestGameFlag(u32);
 extern s32 func_800D02D0(s32);
-extern s32 func_800D0488(s32);
 extern s32 func_800D0F8C(u8);
 extern void func_80128158(void);
 extern s32 func_80128218(void);

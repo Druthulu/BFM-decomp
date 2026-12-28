@@ -5,7 +5,6 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 
@@ -35,8 +34,6 @@ extern s32 guess_TestGameFlag(s32);
  * itself and `return`s), every arm gets its own single-block temp, all of them land in $v0, and
  * the compiler makes exactly the target's merge. Cf. §162h's floor law read from the other side:
  * here the source-level factoring is what has to be REMOVED. */
-
-extern Rot1CDC func_8018271C(s32, s32);
 
 void func_80182038(s32 a0) {
 
@@ -1122,8 +1119,6 @@ void func_80183D54(s32 a0) {
  * slot rounds up to 24 (ceil(20,8)), which is exactly the 4-byte gap between it and `vec`
  * below in the target's stack layout (sp+0x24-0x27 unused). */
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
 void func_80183DEC(s32 a0, s32 a1) {
     /* §183 TYPE-shadowed-block-scope.  Blk8_80183DEC / Blk32_8018AA98_80183D30_80183DEC come from
      * the TU's own engine_types.h (lines 497 / 1413) — the draft's file-scope
@@ -2127,7 +2122,6 @@ void func_80185690(s32 arg0)
     extern s32 D_800A5E60;
     extern s32 D_800A651C;
     extern s16 D_801C0242;
-    extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
     Blk32_8018AA98_80185690 m;                    /* sp+0x10 */
     s16 sv[4];                           /* sp+0x30 */
@@ -2507,8 +2501,6 @@ void func_80185D20(void) {
  *  The svp/outp block around the FIRST ApplyMatrixSV is load-bearing too:
  *  removing it costs 6 insns and two extra callee-saved registers.
  */
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 /* 0x10-byte-stride record table at D_801C013C (same table as func_8018AD5C) */
 

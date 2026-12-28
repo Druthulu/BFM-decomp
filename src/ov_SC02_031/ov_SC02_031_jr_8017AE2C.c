@@ -11,7 +11,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s32 guess_TestGameFlag(s32);
@@ -126,8 +125,6 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 // @class: struct
 // @unstuck(P36): none — MATCH (62 ins)
 
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
 /* short-only (align 2) struct -> the 8-byte struct copy emits lwl/lwr/swl/swr */
 
 /* PSX MATRIX_L48: 3x3 short rotation + pad + 3 long translation (offset 0x14) */
@@ -209,9 +206,6 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 #include "../shared/ov/cls_29f8286ddb37.h"
 #undef SHARED_FN
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-
-
 #define SHARED_FN func_8017BF88
 #include "../shared/ov/spark_from_parent.h"
 #undef SHARED_FN
@@ -245,10 +239,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 #define SHARED_FN func_8017C120
 #include "../shared/ov/fall_while_countdown_unk1C.h"
 #undef SHARED_FN
-
-
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 #define SHARED_FN func_8017C180
 #include "../shared/ov/model_glow_and_light_dirs.h"

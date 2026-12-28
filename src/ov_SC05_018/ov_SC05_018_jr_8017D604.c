@@ -14,8 +14,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80015954(SVECTOR *a0, s32 a1);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern s32 D_80126B5C;
 extern s32 guess_TestGameFlag(s32 a0);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32);
@@ -1060,7 +1058,6 @@ void func_801807E8(void *arg0) {
     D_801E6508++;
 }
 
-extern s32 D_80126B5C;
 extern void guess_SetPlayerHit(s32, s32, s32, s32, void *, u8 *);
 
 void func_8018083C(s32 a0) {
@@ -2223,9 +2220,6 @@ void func_80182BF4(void *a0, void *a1, void *a2, void *a3)
     prim.clut = 0x50;
     func_80016ED4(&prim);
 }
-
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 /* Old-style (K&R) definition on purpose: this TU already prototypes
  * `extern void func_80182CDC(void*, void*, s32, s32);` (twice, above), and the

@@ -12,23 +12,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern u8 D_80078EC1;
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #define SHARED_FN func_8017CA80
 #include "../shared/ov/model_parts_draw.h"
@@ -2021,8 +2004,6 @@ Rot1CDC func_80184888(s32 a1, s32 a2)
 #include "../shared/ov/cls_e050f0dc9442.h"
 #undef SHARED_FN
 
-
-extern u8 D_80078EC1;
 #define SHARED_FN func_80184A04
 #include "../shared/ov/cls_163a3ca9b6f8.h"
 #undef SHARED_FN

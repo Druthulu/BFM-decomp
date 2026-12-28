@@ -6,7 +6,6 @@
 
 extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
 extern u16 D_800A6588[];
-extern Unkstruct_80115110 guess_g_OpenMenuId; // Names ledger: config/names.tsv guess_g_OpenMenuId
 extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 extern Unkstruct_8017C120 *D_80115134;
@@ -92,7 +91,6 @@ extern s32 D_801EADF0;
 
 extern s32 func_80012ABC(s32, s32, s32);
 extern s32 guess_RequestResourceLoad(s32, s32, s32, s32, s32);
-extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 extern s32 guess_TestGameFlag(u32);
 extern MATRIX *RotMatrixZYX(s32, s32);
 extern u32 *func_800D2650(Unkstruct_8017DD28 *, u8 *, s16, s16, s32, u32);

@@ -5,7 +5,6 @@ void func_8012E014(Unkstruct_801202A0 *a0) {
     /* plain s32 objects: each access stays a direct `lw/sw sym` MEM. The `*(s32 *)&D_80126B5C` cast-at-use form makes
      * gcc force_reg the constant address (memory_address(), explow.c) -> 3 CSE'd `la` pseudos pinned in
      * $s2/$s3/$s4 across the calls = +6 ins. */
-    extern s32 D_80126B5C;
     extern s32 gVecY __asm__("D_80126B60");
     extern s32 gVecZ __asm__("D_80126B64");
     s32 in[4];

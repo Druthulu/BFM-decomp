@@ -12,7 +12,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern void func_80147364(u16, s32);
 extern void func_80147364(u16 a0, s32 a1);
 /* canonical TU type (engine_core) — read via *(u16*) cast */
@@ -944,8 +943,6 @@ s32 func_8017E8F8(s32 a0) {
     return 1;
 }
 
-extern s32 D_80126B5C;
-
 void func_8017EADC(s32 a0) {
     s16 m[16];
     s16 s1[4];
@@ -1027,8 +1024,6 @@ void func_8017EADC(s32 a0) {
  * the target .s; D_80193440+2/+4 addends == D_80193442/D_80193444 (contiguous).
  */
 #include "common.h"
-
-extern void ApplyMatrixSV(void *, void *, void *);
 
 extern u8 *D_800A5E60;
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr

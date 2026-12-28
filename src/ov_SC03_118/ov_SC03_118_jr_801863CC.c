@@ -5,11 +5,9 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
-extern s32 D_80126B5C;
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern void func_80178BF8(void);
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 void func_801863CC(void *a0v)
 {
@@ -347,8 +345,6 @@ void func_801863CC(void *a0v)
 //     dominant `(s32,s32,s32)` spelling is free here.
 //   func_80186B78 itself has no prototype anywhere (only the INCLUDE_ASM at
 //     TU:4837), so no asm-label alias is needed.
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* GTE VARIANT `gte_SetRotMatrix_m`: memory beyond Sony's `gte_SetRotMatrix` — a scheduling steer, its uses are marked (P36 T5) */
 
@@ -736,10 +732,6 @@ void func_801872B4(s32 e) {
 
 #include "common.h"
 
-extern void RotTransSV(void *a0, void *a1, void *a2);
-
-
-
 void func_80187674(Unkstruct_801202A0 *a0)
 {
     u16 out[4];      /* sp+0x10 */
@@ -1033,7 +1025,6 @@ void func_80187F2C(s32 a0)
 
 void func_801880D4(s32 a0)
 {
-    extern s32 D_80126B5C;
     Rot1CDC rot;
 
     rot = func_8012B77C(&((Unkstruct_801202A0 *)a0)->unk4, (HiLo32 *)&D_80126B5C);

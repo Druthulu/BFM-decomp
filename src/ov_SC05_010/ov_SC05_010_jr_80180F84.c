@@ -6,7 +6,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
  /* 0x1C */
  /* 0x1D0 */
-extern void RotTransSV(void *a0, void *a1, void *a2);
 extern volatile s32 D_801C7E30;
 
 /* TU-visible file-scope decls already in ov_SC05_010_jr_8017C8D0.c before this
@@ -222,9 +221,6 @@ void func_801814AC(s32 param_1) {
     }
 }
 
-
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
 extern OtPair_800A651C D_800A651C[];
 
 void func_80181670(void *a0)

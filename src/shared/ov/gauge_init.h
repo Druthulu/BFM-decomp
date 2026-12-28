@@ -1,7 +1,5 @@
 /* gives the actor its label and sets up the polygons of the gauge at its place, empty. The including site defines SHARED_FN. */
 void SHARED_FN(Unkstruct_801202A0 *a0) {
-    extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
-    extern void func_8001CE28(struct Unkstruct_800B5BD8 *, s32);
 
     Unkstruct_800B5BD8 *obj;
     void *bank;

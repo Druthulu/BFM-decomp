@@ -11,7 +11,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern u8 D_8012694C;
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 extern u8 D_8018EDF4[];
 
@@ -629,8 +628,6 @@ void func_8018807C(s32 a0) {
 
 
 /* sp+0x10 aggregate handed to func_800176F0: 4 SVECTORs + 5 words. */
-
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 void func_80188114(s32 param_1)
 {

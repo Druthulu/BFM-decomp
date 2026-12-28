@@ -1,6 +1,5 @@
 /* func_8014AA28 — shared body (overlay slot 0x80128158, h_exact 14044f34). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern u8 D_80078EC1;
 void func_8014AA28(void) {
     Unkstruct_80126B58 *base = (Unkstruct_80126B58 *)((s32)&guess_g_PlayerActor);
     u16 v1 = base->unk0;

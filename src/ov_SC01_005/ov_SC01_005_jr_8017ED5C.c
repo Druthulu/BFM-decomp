@@ -6,7 +6,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 
@@ -1496,8 +1495,6 @@ void func_80181894(s32 a0) {
 
 
 #include "common.h"
-
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_80181B00(s32 a0) {
     s32 m[8];

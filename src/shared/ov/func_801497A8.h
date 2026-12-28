@@ -1,6 +1,5 @@
 /* func_801497A8 — shared body (overlay slot 0x80128158, h_exact a3d1ef66). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern u8 D_80078EC1;
 s32 func_801497A8(Unkstruct_80126B58 *a0) {
     u8 *s1 = &guess_g_PlayerRecord;
     /* Zero-byte RC-7 "second set": reg_n_sets(s1)==2 fails update_equiv_regs'

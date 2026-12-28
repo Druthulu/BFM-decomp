@@ -4,9 +4,7 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 /* canonical TU type (engine_core) — read via *(u16*) cast */
-extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* func_80181014 — ov_SC06_018 / ov_SC06_018_jr_8017C24C.  281 ins.
  *
@@ -759,7 +757,6 @@ void func_80182588(s32 arg0) {
  * is taken, so gcc-2.7.2 cannot kill the first store).
  */
 
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 func_800132BC(void *a0, void *a1);
 
 s32 func_801825E8(s32 a0, s32 a1) {

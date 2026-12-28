@@ -1,8 +1,6 @@
 /* func_80162438: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 /* $v0 at exit: result of func_80162760 or andi $v0, $s3, 0x8000 at ov_SC01_000:0x80162464 or andi $v0, $s3, 0x7FFF at ov_SC01_000:0x80162684; no caller reads $v0 (census unused); void failed to compile: void value not ignored as it ought to be */
 s32 func_80162438(s32 _unused0) {
-    extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
-    extern void func_8001CE28(struct Unkstruct_800B5BD8 *, s32);
     extern s16 aClockMinute_s __asm__("guess_g_ClockMinute"); // Names ledger: config/names.tsv guess_g_ClockMinute
 
     u32 flags;

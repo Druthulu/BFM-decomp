@@ -262,7 +262,6 @@ void func_8017DB50(void) {
 
 void func_8017DBC0(void) {
     extern u32 D_801CD9B0;
-    extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 
     func_800D24A0(4);
     func_8017DC48();
@@ -506,7 +505,6 @@ void func_8017DEFC(void) {
 void func_8017E108(void)
 {
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
-    extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 
     s32 b;
     s32 r;
@@ -921,10 +919,6 @@ void func_8017E6BC(void) {
  *     through a local instead) were all tried and all leave the 22-diff swap.
  */
 
-
-
-
-extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);
 extern u32 *func_800D29F8(s32, s32, void *, s32, s32);
 

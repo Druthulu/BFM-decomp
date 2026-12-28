@@ -7,7 +7,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
    /* 0x20; .t @ +0x14 */
        /* 0x08 */
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s16 D_801C7748;
 extern s32 D_801270D8;
 
@@ -273,7 +272,6 @@ void func_8017FE1C(void *param_1) {
 
 extern s32 D_801270D8;
 extern s16 D_80126960;
-extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 void func_8017FE64(void *a0) {
     u8 *s0 = (u8 *)a0;

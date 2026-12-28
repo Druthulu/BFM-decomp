@@ -7,7 +7,6 @@ s32 func_80166994(param_1, param_2, param_3, param_4)
     s16 param_3;
     s16 param_4;
 {
-    extern void RotTransSV(void *a0, void *a1, void *a2);
 
     Trail *p = &engData_801A4740[param_3];
     s32 uVar6 = param_1->unk34.val;
