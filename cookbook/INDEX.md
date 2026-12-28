@@ -1213,3 +1213,4 @@ C0759 | One address loaded again before a second call: a static inline helper, n
 C0760 | Shape twins: one body for copies that differ in overlay data addresses, by shared symbol names | share,dedup,twins,symbols,rename,overlay,t40 | 2026-12-26 | 3.45/T40 | P3.45 T40.c1-c3 f139091b09
 C0761 | A cast at every call is a wrong header: correct the prototype once, judge the fleet in one run | headers,prototype,casts,natural-c,inline,t42 | 2026-12-27 | 3.45/T42 | P3.45 T42
 C0762 | A census misses a spelling: widen the pattern first, prove the added sites, then respell | census,ratchet,casts,respell,ledger,gate,t43 | 2026-12-28 | 3.45/T43 | P3.45 T43 40201f30ed 45a045e7b8
+C0763 | One declaration for a name every binary links at its own address: common header for the type, symbols file for the address | headers,declarations,extern,engdata,decl_headers,t44 | 2026-12-28 | 3.45/T44 | P3.45 T44 a9b16df9ea fd668f67cf
