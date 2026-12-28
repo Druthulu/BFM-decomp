@@ -397,9 +397,8 @@ void func_8017D4A4(void) {
  *   func_8017D758  TU:3410 (block scope in func_8017DC48) -> void(void), same
  *   D_80190118 / D_80190254 / D_8018C178 / D_8018C180 -> same types as
  *     func_8017DC48's block-scoped externs
- *   D_8011514A / D_8011514C are `u16` in func_8017DC48's block scope but are
- *     accessed here as BYTES (lbu / sb), so they are declared u8 in THIS
- *     block.  Both declarations are block-scoped, so they never meet.
+ *   D_8011514A / D_8011514C are halfwords in the overlay's header but are
+ *     accessed here as BYTES (lbu / sb), through LOBU.
  */
 
 void func_8017D758(void) {
