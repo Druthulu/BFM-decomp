@@ -165,7 +165,7 @@ extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_
 
 // engData_8017F198/68/70 file-scope `extern u8` holding pointers -> read via *(T**)&sym (§42c-2).
 // engData_8017F1A0 file-scope `extern s16*` -> use directly. guess_g_BoxHitCenterX file-scope `extern SVECTOR`
-// -> single store via guess_g_BoxHitCenterX.vx. guess_g_BoxHitNormalX/AA/AC, guess_g_BoxHitCenterY/24 block-scope externs
+// -> stores via guess_g_BoxHitCenterX.vx, .vy, .vz. guess_g_BoxHitNormalX/AA/AC block-scope externs
 // (siblings use block-scope; gcc-2.7.2 does not cross-conflict block-scope externs).
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 
@@ -177,15 +177,15 @@ extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_
 
 
 // @class: schedule
-// @unstuck(P36): none — MATCH (76 ins, relocation-masked). Key lever: the guess_g_BoxHitCenterX/22/24 tail is a
-//   global-short RMW `+=`. Writing it via a cast `*(u16*)&SYM = *(u16*)&SYM + x` makes gcc CSE
+// @unstuck(P36): none — MATCH (76 ins, relocation-masked). Key lever: the guess_g_BoxHitCenterX.vx/.vy/.vz tail is a
+//   short RMW `+=` per member. As casts of one symbol per axis (`*(u16*)&SYM = *(u16*)&SYM + x`) gcc CSEd
 //   the address into a base reg (base-reuse) for ALL three — but the target only base-reuses
-//   guess_g_BoxHitCenterX (a SCHEDULER artifact: its addr-lui fills the load-delay slot after the pb4[4]
-//   load, and since $v0 is live it lands in $a0, reused for load+store). guess_g_BoxHitCenterY/24 use the
-//   plain inline 2-lui form. Fix = DIRECT scalar RMW `SYM = SYM + x` (no &/cast) → inline %hi/%lo;
-//   the scheduler alone forces base-reuse on #1. Also: `s16 guess_g_BoxHitCenterZ = guess_g_BoxHitCenterZ + int` emits
+//   .vx (a SCHEDULER artifact: its addr-lui fills the load-delay slot after the pb4[4]
+//   load, and since $v0 is live it lands in $a0, reused for load+store). The .vy and .vz RMWs use the
+//   plain inline 2-lui form. Fix = DIRECT member RMW `V.vy = V.vy + x` (no &/cast) → inline %hi/%lo(V+2);
+//   the scheduler alone forces base-reuse on #1. Also: the s16 member RMW `V.vz = V.vz + int` emits
 //   LHU (gcc-2.7.2 drops the sign-extend because the sum is truncated to 16b on the sh) — so the
-//   canonical s16 decl is byte-safe here (no u16 retype needed, keeps the sign-sensitive callers).
+//   SVECTOR's s16 members are byte-safe here (no u16 retype needed, keeps the sign-sensitive callers).
 
 
 

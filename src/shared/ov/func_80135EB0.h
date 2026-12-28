@@ -3,8 +3,6 @@ s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1) {
     extern SVECTOR guess_g_BoxHitCenterX;
     extern s16 guess_g_BoxHitNormalY[];
     extern s16 guess_g_BoxHitNormalZ[];
-    extern s16 guess_g_BoxHitCenterY[];
-    extern s16 guess_g_BoxHitCenterZ[];
     s32 t1;
     s32 t2;
     s32 t3;
@@ -59,10 +57,10 @@ s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1) {
         c1 = ac->vz;
         b4->vz = c1;
         h1 = (arg0->unkC.s + arg0->unkE.s) >> 1;
-        guess_g_BoxHitCenterZ[0] = h1;
+        guess_g_BoxHitCenterX.vz = h1;
         guess_g_BoxHitNormalZ[0] = c1 - h1;
         b4->vy = ac->vy;
-        guess_g_BoxHitCenterY[0] = (arg0->unk8.s + arg0->unkA.s) >> 1;
+        guess_g_BoxHitCenterX.vy = (arg0->unk8.s + arg0->unkA.s) >> 1;
         VectorNormalSS(&guess_g_BoxHitNormalX, &guess_g_BoxHitNormalX);
         guess_g_BoxHitFlags |= 1;
         return 1;

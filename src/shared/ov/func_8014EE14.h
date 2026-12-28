@@ -2,7 +2,6 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
-extern s16 guess_g_BoxHitCenterZ; // Names ledger: config/names.tsv guess_g_BoxHitCenterZ
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
 s32 func_8014EE14(Unkstruct_80126B58 *arg0, s16 * arg1, s16 * arg2)
 {
@@ -44,7 +43,7 @@ s32 func_8014EE14(Unkstruct_80126B58 *arg0, s16 * arg1, s16 * arg2)
                             arg0->unk4.i.hi.s = param_3->x - sVar7;
                         else
                             arg0->unk4.i.hi.s = param_3->x + sVar7;
-                        if (-1 < (s32)guess_g_BoxHitCenterZ - param_3->z)
+                        if (-1 < (s32)guess_g_BoxHitCenterX.vz - param_3->z)
                             arg0->unkC.i.hi.s = param_3->z - sVar6;
                         else
                             arg0->unkC.i.hi.s = param_3->z + sVar6;
@@ -75,7 +74,7 @@ s32 func_8014EE14(Unkstruct_80126B58 *arg0, s16 * arg1, s16 * arg2)
                             arg0->unk4.i.hi.s = param_3->x - sVar7;
                         else
                             arg0->unk4.i.hi.s = param_3->x + sVar7;
-                        if (-1 < (s32)guess_g_BoxHitCenterZ - param_3->z)
+                        if (-1 < (s32)guess_g_BoxHitCenterX.vz - param_3->z)
                             arg0->unkC.i.hi.s = param_3->z - sVar6;
                         else
                             arg0->unkC.i.hi.s = param_3->z + sVar6;
@@ -92,7 +91,7 @@ s32 func_8014EE14(Unkstruct_80126B58 *arg0, s16 * arg1, s16 * arg2)
                                     arg0->unk4.i.hi.s = param_3->x - sVar7;
                                 else
                                     arg0->unk4.i.hi.s = param_3->x + sVar7;
-                                if (-1 < (s32)guess_g_BoxHitCenterZ - param_3->z)
+                                if (-1 < (s32)guess_g_BoxHitCenterX.vz - param_3->z)
                                     arg0->unkC.i.hi.s = param_3->z - sVar6;
                                 else
                                     arg0->unkC.i.hi.s = param_3->z + sVar6;

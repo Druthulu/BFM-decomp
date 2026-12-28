@@ -2,8 +2,6 @@
 void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3) {
     extern SVECTOR guess_g_BoxHitCenterX;
     extern void ApplyMatrixSV(void *m, void *v0, void *v1);
-    extern u16 guess_g_BoxHitCenterY;
-    extern s16 guess_g_BoxHitCenterZ;
     extern s16 guess_g_BoxHitNormalY;
     extern s16 guess_g_BoxHitNormalZ;
 
@@ -25,6 +23,6 @@ void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3) {
     a2->z = pb4->vz + a1->unk34.f.unk50;
 
     guess_g_BoxHitCenterX.vx = guess_g_BoxHitCenterX.vx + a1->unk34.f.unk48;
-    guess_g_BoxHitCenterY = guess_g_BoxHitCenterY + a1->unk34.f.unk4C;
-    { s32 *q = &a1->unk34.q[1].d; guess_g_BoxHitCenterZ = guess_g_BoxHitCenterZ + *q; }
+    guess_g_BoxHitCenterX.vy = guess_g_BoxHitCenterX.vy + a1->unk34.f.unk4C;
+    { s32 *q = &a1->unk34.q[1].d; guess_g_BoxHitCenterX.vz = guess_g_BoxHitCenterX.vz + *q; }
 }

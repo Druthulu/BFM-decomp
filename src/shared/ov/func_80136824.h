@@ -3,8 +3,6 @@ s32 func_80136824(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
     extern SVECTOR guess_g_BoxHitCenterX;
     extern s16 guess_g_BoxHitNormalY;
     extern s16 guess_g_BoxHitNormalZ;
-    extern s16 guess_g_BoxHitCenterY;
-    extern s16 guess_g_BoxHitCenterZ;
 
     SVECTOR *ac;
     SVECTOR *b8;
@@ -72,7 +70,7 @@ s32 func_80136824(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
         b4b->vy = pos - 2;
     }
     guess_g_BoxHitCenterX.vx = (s16) ((s32) (arg0->unk4.s + arg0->unk6.s) >> 1);
-    guess_g_BoxHitCenterY = (s16) ((s32) (arg0->unk8.s + arg0->unkA.s) >> 1);
-    { s16 *lo = &arg0->unkC.s; s16 *hi = &arg0->unkE.s; guess_g_BoxHitCenterZ = (s16) ((s32) (*lo + *hi) >> 1); }
+    guess_g_BoxHitCenterX.vy = (s16) ((s32) (arg0->unk8.s + arg0->unkA.s) >> 1);
+    guess_g_BoxHitCenterX.vz = (s16) ((s32) (arg0->unkC.s + arg0->unkE.s) >> 1);
     return 1;
 }
