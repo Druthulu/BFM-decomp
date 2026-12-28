@@ -55,7 +55,8 @@ a type the header cannot show, too few overlays (functions only). One without a 
 
 THE HOIST. How a new shared name (rename_sym --bulk, share_twins --land) reaches overlay.h: plan's vote over the whole fleet, and of its result only
 the engData_ lines. overlay.h gains them in their own words; the dir headers lose the same names; a .c file or shared body loses its externs of them,
-the unused ones of another type too (a used one is a vote: the name stays out). No other line moves, no #include comes. It does not compile: the
+the unused ones of another type too. A used one of another type is a vote and keeps the name out, unless the header lines all agree and it compiles
+beside them (line_votes: an asm alias, or `()` whose dir header has the line): then the name goes up and the file keeps its extern. No other line moves, no #include comes. It does not compile: the
 bytes are scratch_cmp's to judge, and it prints that and the other steps. A second run (after a new census) writes nothing.
 
 THE CHECK. For the source dirs that have a header, from the files at hand: no census, only decl_census's scans (kept by content), the
@@ -527,6 +528,16 @@ def choose(rows, header, defs, vis, led, canon, strict_def=False, fixed=()):
     return (tree, t, via, lv), None
 
 
+def line_votes(votes):
+    """The rows that vote on an engData_ name's line in overlay.h. votes: [(rows of the files, row of the header line or [])], one per overlay. Where the
+    header lines all say one type, an extern that says another has no vote if it compiles beside the line: an asm alias, or `()` in an overlay
+    whose header has the line already. cc1 refuses any other, at file or block scope: it keeps the name out."""
+    lines = [r for _, ln in votes for r in ln]
+    ts = D.distinct({r[0] for r in lines})
+    aside = lambda r, ln: r[1] or ln and D.agrees({r[0]}, ts[0]) == "kr-only"
+    return lines + [r for rs, ln in votes for r in rs if len(ts) != 1 or not aside(r, ln)]
+
+
 class Plan:
     """G["plan"]: what each header declares and why the rest stays, for the dirs of D."""
 
@@ -611,8 +622,10 @@ class Plan:
     def overlay_rows(self, k, votes):
         """[(dir, row)] of the declarations that vote on overlay.h. Its own line of an engData_ name votes too, for every overlay that has the type
         from it: one extern that says something else is a disagreement, not the new type."""
-        h = lambda d, x: OVERLAY if is_engine_data(k) and header_of(d) not in x.hdr else None
-        return [(d, r) for d, x in votes for r in self.surviving(d, k, x) + self.voted(d, x, h(d, x))]
+        return [(d, r) for d, x in votes for r in self.surviving(d, k, x) + self.overlay_line(d, k, x)]
+
+    def overlay_line(self, d, k, x):
+        return self.voted(d, x, OVERLAY if is_engine_data(k) and header_of(d) not in x.hdr else None)
 
     def fixed(self, x):
         return {r[0] for r in x.rows if not r[1] and any(h not in self.closed for h, _ in r[6])}
@@ -674,7 +687,7 @@ class Plan:
                 why = "no-shared-body"
             got = None
             if not why:
-                rows = [r for _, r in self.overlay_rows(k, votes)]
+                rows = line_votes([(self.surviving(d, k, x), self.overlay_line(d, k, x)) for d, x in votes]) if eng else [r for _, r in self.overlay_rows(k, votes)]
                 h = next((x.hdr[OVERLAY] for _, x in votes if OVERLAY in x.hdr), None)
                 got, why = choose(rows, h, {t for _, x in votes for t, _ in x.defs}, w.vis, any(x.led for _, x in votes), w.canon, True)
             if got:
@@ -833,13 +846,15 @@ class Plan:
 
 def edit(plan, f, only=None):
     """(new text or None when unchanged, groups that go [(first, last, names)], counts, blanks collapsed) of one file. only: the symbols whose
-    declarations may go; then the file gets no #include, and keeps what it uses when it has none."""
+    declarations may go, with their header lines; then the file gets no #include, keeps what it uses when it has none, and keeps a used `()` beside
+    a prototype (line_votes)."""
     raw = read(plan.w.root, f)
     kinds, groups = D.line_info(f, raw)
     look = plan.look(f)
     if only is not None:
         every, bare = look, plan.lacks_header(f)
-        look = lambda n, k: (True, 2) if (n, k) not in only else (True, 2) if bare and (every(n, k) or (0,))[0] else every(n, k)
+        kr = {(x[0], x[2]) for x in plan.w.load(f)["decls"] if (x[0], x[2]) in only and not x[1] and "kr-empty" in D.diff(x[4], only[x[0], x[2]].resolved)}
+        look = lambda n, k: (True, 2) if (n, k) not in only else (True, 2) if (bare or (n, k) in kr) and (every(n, k) or (0,))[0] else every(n, k)
     why = D.judge(groups, look, 0)
     st, gone, out = collections.Counter(), set(), []
     st["lines before"] = len(kinds)
@@ -1549,7 +1564,7 @@ def group_cause(causes):
 
 
 def _check_worker(d):
-    """(fails, rows, causes, bodies, engData_ votes {name: (rows, C definitions' types, header line or None, a function too)}) of one dir with a header."""
+    """(fails, rows, causes, bodies, engData_ votes {name: ((rows, header line's row), C definitions' types, header line or None, a function too)}) of one dir with a header."""
     w, ledger = G["w"], G["ledger"]
     E, scope, own = analyze(w, d), scope_of(d), header_of(d)
     fails, rows, causes, have = [], {}, collections.Counter(), {}
@@ -1633,7 +1648,7 @@ def _check_worker(d):
             o, t, sp = E.get((k[0], "func")), x.hdr.get(own) or x.hdr.get(OVERLAY), x.said.get(own) or x.said.get(OVERLAY)
             line = [(t, False, False, "M2C_UNK" in sp, ((sp, 1),), True, ())] if t else []
             at = next((ln for n, _, kind, _, _, _, _, ln in w.load(own)["decls"] if (n, kind) == k), None) if own in x.hdr else None
-            eng[k[0]] = ([r for r in x.rows if stands(k, r)] + line, {t for t, _ in x.defs}, at, bool(o and (o.rows or o.hdr)))
+            eng[k[0]] = (([r for r in x.rows if stands(k, r)], line), {t for t, _ in x.defs}, at, bool(o and (o.rows or o.hdr)))
     return fails, rows, causes, bodies, eng
 
 
@@ -1713,7 +1728,7 @@ def run_check(w, only=None, write_ratchet=False, reason=None, say=print):
     for n, vs in sorted(eng.items()) if only is None else ():
         at = [(header_of(d), x[2]) for d, x in vs if x[2]]
         if at and n not in G["eng_up"] and ("overlay", n, "data") not in ledger and not any(x[3] for _, x in vs) and \
-                choose([r for _, x in vs for r in x[0]], None, {t for _, x in vs for t in x[1]}, w.vis, False, w.canon, True)[0]:
+                choose(line_votes([x[0] for _, x in vs]), None, {t for _, x in vs for t in x[1]}, w.vis, False, w.canon, True)[0]:
             fails.append((*min(at), f"{n} has one type in the {len(at)} overlay headers that declare it: its one line belongs in {OVERLAY}, "
                                     "theirs go: decl_headers.py hoist"))
     for fl, cs in pool_map(_body_worker, sorted(bodies), w.jobs):
@@ -2459,6 +2474,8 @@ def selftest():
         moved = {OVERLAY: drop(en("4")), h1: line(f"extern u8 {en('4')}[4];"), h2: line(f"extern u8 {en('4')}[];")}
         check("--check f: one type in every dir header that has it, no line in overlay.h", 1, [f"{en('4')} has one type in the 2 overlay headers"], files=moved)
         check("--check f: also when one overlay has the name", 1, [f"{en('0')} has one type in the 1 overlay headers"], files={OVERLAY: drop(en("0")), h1: line(f"extern s32 {en('0')};")})
+        check("--check f: also when a file has an asm alias of it", 1, [f"{en('0')} has one type in the 1 overlay headers", "7 declaration lines, 6 in"], files={
+            OVERLAY: drop(en("0")), h1: line(f"extern s32 {en('0')};"), A: lambda text: text + f"extern u8 gSeen[] __asm__(\"{en('0')}\");\ns32 func_80121300(void) {{ return gSeen[1]; }}\n"})
         check("--check f: two types are no finding", 0, files={**moved, h1: line(f"extern s16 {en('4')}[4];")})
         check("--check f: a refused name is no finding", 0, files={**moved, LOCAL: row("overlay", en("4"), "data")})
         check("--check f: a part of the fleet can't say that all agree", 0, files=moved, kw=dict(only={"src/ov_T1"}))
@@ -2472,11 +2489,14 @@ def selftest():
         for x, ls in (("ov_T1", up), ("ov_T2", up[1:])):
             write(root, f"src/{x}/{x}.h", t[f"src/{x}/{x}.h"].replace("\n#endif", "\n".join(["", *ls, "#endif"])))
         # hoist on that tree: the same move and nothing else; g.c has externs of its own beside it
-        rv, g = tmp / "v", "src/ov_T2/g.c"
+        rv, g, fn = tmp / "v", "src/ov_T2/g.c", lambda x: f"extern s32 (*{en(x)}[])(s32);"
         shutil.copytree(root, rv)
-        put(rv, {A: read(rv, A) + f"s32 func_80121100(void) {{ return {en('14')} + {en('18')}; }}\n", g: '#include "common.h"\n#include "../shared/engine_prelude.h"\n#include "ov_T2.h"\n'
-                 f"extern s32 D_80011004;\nextern u8 {en('4')}[];\nextern s32 {en('14')}[];\nextern s16 {en('18')};\ns32 func_80121200(void) {{ return {en('4')}[1] + {en('18')}; }}\n",
-                 "src/ov_T1/ov_T1.h": read(rv, "src/ov_T1/ov_T1.h").replace("\n#endif", f"\nextern s32 {en('14')};\nextern s32 {en('18')};\n#endif"),
+        put(rv, {A: read(rv, A) + f"s32 func_80121100(void) {{ return {en('14')} + {en('18')} + {en('1C')} + {en('20')}[0](1) + {en('24')}[0](1); }}\n", g: '#include "common.h"\n#include "../shared/engine_prelude.h"\n#include "ov_T2.h"\n'
+                 f"extern s32 D_80011004;\nextern u8 {en('4')}[];\nextern s32 {en('14')}[];\nextern s16 {en('18')};\n"
+                 f"extern u8 gView[] __asm__(\"{en('1C')}\");\nextern s32 (*{en('20')}[])();\nextern s32 (*{en('24')}[])();\n"
+                 f"s32 func_80121200(void) {{ return {en('4')}[1] + {en('18')} + gView[1] + {en('20')}[0](2) + {en('24')}[0](2); }}\n",
+                 "src/ov_T1/ov_T1.h": read(rv, "src/ov_T1/ov_T1.h").replace("\n#endif", f"\nextern s32 {en('14')};\nextern s32 {en('18')};\nextern s32 {en('1C')};\n{fn('20')}\n{fn('24')}\n#endif"),
+                 "src/ov_T2/ov_T2.h": read(rv, "src/ov_T2/ov_T2.h").replace("\n#endif", f"\n{fn('20')}\n#endif"),
                  OVERLAY: read(rv, OVERLAY).replace("extern void func_80130000(s32);", "extern void func_80130000(int); /* mine */\nextern s32 func_80139999(void);")})
         was, out = {f: read(rv, f) for f in (OVERLAY, A, C, g, "src/ov_T1/ov_T1.h", "src/ov_T2/ov_T2.h")}, []
 
@@ -2490,13 +2510,15 @@ def selftest():
         t2 = hoist()
         cut = lambda f, *xs: "\n".join(ln for ln in was[f].split("\n") if not (ln.startswith("extern") and any(en(x) in ln for x in xs)))
         ok("hoist: overlay.h gains the lines in their own words, its functions stay as they are, used or not", t2.get(OVERLAY) ==
-           was[OVERLAY].replace("extern void func_80130000", "\n".join([*up, f"extern s32 {en('14')};"]) + "\n\nextern void func_80130000"), t2.get(OVERLAY))
+           was[OVERLAY].replace("extern void func_80130000", "\n".join([*up, f"extern s32 {en('14')};", f"extern s32 {en('1C')};", fn("20")]) + "\n\nextern void func_80130000"), t2.get(OVERLAY))
         ok("hoist: the dir headers lose those names; one with two types, a ledger row or a used extern of another type stays",
-           [t2.get(f) for f in ("src/ov_T1/ov_T1.h", "src/ov_T2/ov_T2.h")] == [cut("src/ov_T1/ov_T1.h", "0", "4", "14"), cut("src/ov_T2/ov_T2.h", "4")]
+           [t2.get(f) for f in ("src/ov_T1/ov_T1.h", "src/ov_T2/ov_T2.h")] == [cut("src/ov_T1/ov_T1.h", "0", "4", "14", "1C", "20"), cut("src/ov_T2/ov_T2.h", "4", "20")]
            and all(en(x) in t2["src/ov_T1/ov_T1.h"] for x in ("8", "10", "18")), t2)
-        ok("hoist: a file loses the agreeing extern and the unused one of another type, no other line", t2.get(g) == cut(g, "4", "14"), t2.get(g))
+        ok("hoist: an asm alias, or `()` where the dir header has the line, doesn't keep a name out; `()` in an overlay without the line does",
+           all(en(x) in t2.get(OVERLAY, "") for x in ("1C", "20")) and en("24") not in t2[OVERLAY] and en("24") in t2["src/ov_T1/ov_T1.h"], t2.get(OVERLAY))
+        ok("hoist: a file loses the agreeing extern and the unused one of another type; its asm alias and its used `()` stay", t2.get(g) == cut(g, "4", "14"), t2.get(g))
         ok("hoist: nothing else is written", set(t2) == {OVERLAY, g, "src/ov_T1/ov_T1.h", "src/ov_T2/ov_T2.h"}, sorted(t2))
-        ok("hoist: the count", f"hoist: 3 names into {OVERLAY}, 4 lines out of dir headers, externs out of 1 other files" in out, out)
+        ok("hoist: the count", f"hoist: 5 names into {OVERLAY}, 7 lines out of dir headers, externs out of 1 other files" in out, out)
         put(rv, t2)
         t2 = hoist()
         ok("hoist: a second run writes nothing", not t2, sorted(t2))
