@@ -27,3 +27,4 @@ T36 | done | the verbatim asm bodies: trampolines to C, Sony pieces relabelled, 
 T39 | review | method test: the same 24 functions decompiled five ways, to see what gives natural C | - | tasks/T39.md | logs/T39.md | -
 T40 | done | engine shape twins: same code, only the overlay's own addresses differ, written once | - | tasks/T40.md | logs/T40.md | R3.45-023,R3.45-015,R3.45-017,R3.45-018
 T42 | done | land T39's natural bodies: 21 functions written the new way | - | tasks/T42.md | logs/T42.md | -
+T43 | done | the cast census sees two-word types | - | tasks/T43.md | logs/T43.md | -
