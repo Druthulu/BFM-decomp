@@ -790,7 +790,6 @@ s32 func_801807D8(s16 *arg0) {
       /* 0x14 stride */
       /* 0x08 stride */
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_801809C4(Obj_801809C4 *obj) {
     /* All four data externs are BLOCK scope: engine_core.h's DEFINE_ macros
@@ -842,7 +841,7 @@ void func_801809C4(Obj_801809C4 *obj) {
     func_8012E32C();
     otz = 0;
     for (i = 0; i < 6; i++) {
-        otz += RotTransPers((s32)&v[i], (s32)&sxy[i], &pp, &flag);
+        otz += RotTransPers(&v[i], &sxy[i], &pp, &flag);
     }
     otz = otz / 6;
 

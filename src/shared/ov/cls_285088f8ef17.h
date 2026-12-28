@@ -10,5 +10,5 @@ void SHARED_FN(s32 a0, s32 a1)
     vec.vy = 0;
     vec.vx = 0;
     vec.vz = a1;
-    ApplyMatrixLV((s32)&mtx, (s32)&vec, a0 + 0x10);
+    ApplyMatrixLV(&mtx, &vec, a0 + 0x10);
 }

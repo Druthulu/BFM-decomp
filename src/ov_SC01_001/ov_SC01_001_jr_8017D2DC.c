@@ -7,7 +7,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s32 guess_g_PlayerTmdList[]; // Names ledger: config/names.tsv guess_g_PlayerTmdList
-extern void func_800D23D0(void *a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
@@ -3671,7 +3670,6 @@ void func_801833A0(s32 param_1, s16 *param_2, s16 *param_3, void *param_4) {
     }
 }
 
-extern void func_800D23D0(void *a0);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 #define SHARED_FN func_801835C8

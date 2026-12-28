@@ -180,7 +180,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s32 guess_TestGameFlag(s32);
-extern void func_800D23D0(void *a0);
 extern s32 func_800D0F8C(u8 arg0);
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
@@ -510,7 +509,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void func_800D23D0(void *a0);
 
 #define SHARED_FN func_8017CABC
 #include "../shared/ov/burst_at_camera_side.h"
@@ -1121,7 +1119,7 @@ void func_8017E2FC(s32 param_1, s16 *param_2) {
     svec_in.vx = 0;
     svec_in.vy = 0;
     svec_in.vz = *(s32 *)(param_1 + 0x10);
-    ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)((s32)&m1, (s32)&svec_in, (s32)&svec_out);
+    guess_RotTransSVWithMatrix(&m1, &svec_in, &svec_out);
 
     D_801889EA[0] = *(u16 *)&svec_out.vy;
     ret = ((s32 (*)(s32, s32))func_80013294)(&svec_out, D_801889EA - 1);

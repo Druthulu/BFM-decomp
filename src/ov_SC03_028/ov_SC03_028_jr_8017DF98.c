@@ -17,7 +17,6 @@ extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 
 
@@ -686,7 +685,6 @@ s32 func_801802F4(s32 a0) {
 
 extern s16  guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
-extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 extern OtPair_800A651C D_800A651C[];
 
@@ -727,7 +725,7 @@ void func_80180494(void *a0)
     RotTransSV(D_8018F958, pv, pflag);
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
-    ret = RotTransPers((s32)pv, (s32)o.sxy, &o.pz, pflag);
+    ret = RotTransPers(pv, o.sxy, &o.pz, pflag);
     if ((ret > 0) && (o.flag >= 0)) {
         ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a + ret * 4;
         d = (func_801802F4((s32)a0) * (D_80126950 + 0x1F4)) / (ret * 4);
@@ -1035,7 +1033,7 @@ void func_80181000(s32 a0)
     sv.vz = 0x3C0;
     d = guess_YawToPoint((void *)(a0 + 4), &sv);
     ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u += guess_GetAngleStepToward(*(s16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x12), d, 8);
-    guess_SetVelocityXZFromLocal(a0, (s32)&D_8018F9A8);
+    guess_SetVelocityXZFromLocal(a0, &D_8018F9A8);
     func_8012CBCC(a0);
 
     dy = (s16)((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
@@ -1528,7 +1526,7 @@ void func_80181EBC(s32 a0)
             ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = (r - 0x400) & 0xFFF;
             __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B t8_tus2) wall:no-c-spelling
             guess_UpdateActorModelMatrix(a0);
-            guess_SetVelocityXZFromLocal(a0, (s32)&D_8018F9CC);
+            guess_SetVelocityXZFromLocal(a0, &D_8018F9CC);
             *(s16 *)(a0 + 0x16) = -0x10;
             ((Unkstruct_801202A0 *)a0)->unkFC.h = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u;
             ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = w;
@@ -1908,7 +1906,7 @@ void func_80182B3C(s32 a0)
         ((Unkstruct_8001C9D0 *)p)->head.unk10.w.unk12.u = 0x400;
         ((Unkstruct_801202A0 *)a0)->unk2 = 0xF;
         guess_StartActorSequence(a0, D_801AE824);
-        guess_SetVelocityXZFromLocal(a0, (s32)D_8018F9C0);
+        guess_SetVelocityXZFromLocal(a0, D_8018F9C0);
         *(s16 *)(a0 + 0x16) = -0x1C;
         ((Unkstruct_801202A0 *)a0)->unk58 = (s32)D_8018F8E4 | 0x40000000 | 0x20000000;
     } else if (v < 0x801) {
@@ -1921,7 +1919,7 @@ void func_80182B3C(s32 a0)
         ((Unkstruct_8001C9D0 *)p)->head.unk10.w.unk12.u = 0xC00;
         ((Unkstruct_801202A0 *)a0)->unk2 = 0xF;
         guess_StartActorSequence(a0, D_801AE824);
-        guess_SetVelocityXZFromLocal(a0, (s32)D_8018F9C0);
+        guess_SetVelocityXZFromLocal(a0, D_8018F9C0);
         *(s16 *)(a0 + 0x16) = -0x1C;
         ((Unkstruct_801202A0 *)a0)->unk58 = (s32)D_8018F8E4 | 0x40000000 | 0x20000000;
     } else {

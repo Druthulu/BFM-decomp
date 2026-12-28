@@ -12,7 +12,7 @@ void SHARED_FN(Unkstruct_8011D030 *a0) {
     pos.vx = a0->unk4.i.hi.u;
     pos.vy = a0->unk8.i.hi.u;
     pos.vz = a0->unkC.i.hi.u;
-    func_800D20C0((Pos800D20C0 *)&pos, (SVECTOR_800 *)&rot, 10);
+    func_800D20C0(&pos, &rot, 10);
     a0->unk4.i.hi.s = pos.vx;
     a0->unkC.i.hi.s = pos.vz;
     rot.vy = 0;

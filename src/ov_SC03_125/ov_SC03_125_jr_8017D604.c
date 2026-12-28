@@ -285,7 +285,7 @@ void func_8017EBE4(s32 param_1)
     svec_in.vx = 0;
     svec_in.vy = 0;
     svec_in.vz = ((Unkstruct_80126948 *)param_1)->unk10.val;
-    ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)((s32)&m1, (s32)&svec_in, (s32)&svec_out);
+    guess_RotTransSVWithMatrix(&m1, &svec_in, &svec_out);
 
     ((Unkstruct_80126948 *)param_1)->unk3C.w.unk3C = (s32)svec_out.vx;
     ((Unkstruct_80126948 *)param_1)->unk3C.w.unk40 = (s32)svec_out.vy;
@@ -1322,7 +1322,6 @@ void func_801812B4(void *arg0, s32 arg1) {
 
 void func_801812FC(s32 param_1, s32 param_2)
 {
-    extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
     extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
 
     s16 quad[4][4];
@@ -1387,11 +1386,11 @@ void func_801812FC(s32 param_1, s32 param_2)
             *(s32 *)(prim + 0x14) = 0;
             *(s32 *)prim = 0x8000000;
             *(s32 *)(prim + 0xC) = c1;
-            otz = RotTransPers((s32)&quad[0], (s32)(prim + 8), &p, &flag);
+            otz = RotTransPers(&quad[0], (prim + 8), &p, &flag);
 
-            RotTransPers((s32)&quad[1], (s32)(prim + 0x10), &p, &flag);
-            RotTransPers((s32)&quad[2], (s32)(prim + 0x18), &p, &flag);
-            RotTransPers((s32)&quad[3], (s32)(prim + 0x20), &p, &flag);
+            RotTransPers(&quad[1], (prim + 0x10), &p, &flag);
+            RotTransPers(&quad[2], (prim + 0x18), &p, &flag);
+            RotTransPers(&quad[3], (prim + 0x20), &p, &flag);
 
             AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + (otz * 4), prim);
             func_8012E28C(otz, 1);

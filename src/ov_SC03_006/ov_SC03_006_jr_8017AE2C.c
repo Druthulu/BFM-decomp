@@ -17,7 +17,6 @@ extern s32 guess_TestGameFlag(s32 a0);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s32 guess_TestGameFlag(s32);
 extern u16 D_801270C0;
-extern void func_800D23D0(void *a0);
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
@@ -218,7 +217,6 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void func_800D23D0(void *a0);
 
 #define SHARED_FN func_8017BEF8
 #include "../shared/ov/burst_at_camera_side.h"
@@ -285,7 +283,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern void func_800D23D0(void *a0);
 
 /* 0x801DA0F0 has no symbol (it is interior to D_801DA084); the real relocs
  * in the .s are engData_801EB424/108/10C, with $s0 = engData_801EB424 - 0x14. */
@@ -318,7 +315,6 @@ extern void func_800D23D0(void *a0);
 #include "../shared/ov/cls_0dc7d970a3a5.h"
 #undef SHARED_FN
 
-extern void func_800D23D0(void *a0);
 
 #define SHARED_FN func_8017CE8C
 #include "../shared/ov/cls_efc4ec9f7e85.h"
@@ -1593,7 +1589,7 @@ s32 func_80181228(s32 param_1)
     svec_in.vx = 0;
     svec_in.vy = 0;
     svec_in.vz = *(s32 *)(param_1 + 0x10);
-    ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)((s32)&m1, (s32)&svec_in, (s32)&svec_out);
+    guess_RotTransSVWithMatrix(&m1, &svec_in, &svec_out);
 
     *(s32 *)(param_1 + 0x3C) = (s32)svec_out.vx;
     *(s32 *)(param_1 + 0x40) = (s32)svec_out.vy;
@@ -3276,7 +3272,7 @@ void func_8018450C(s32 a0, s32 a1) {
 
     m = D_800AE620;
     RotMatrixY(((Unkstruct_801202A0 *)obj)->blkDC.f.unkDC.i.lo, &m);
-    ApplyMatrixLV((s32)&m, (s32)vec, obj + 0x10);
+    ApplyMatrixLV(&m, vec, obj + 0x10);
 }
 
 
@@ -4184,7 +4180,7 @@ void func_801859E4(s32 a0) {
     do {
         pos[0] = CAST_WIDTH(s32, obj, 0x4);
         pos[2] = CAST_WIDTH(s32, obj, 0xC);
-        ApplyMatrixLV((s32)&mtx, (s32)vec, (s32)out);
+        ApplyMatrixLV(&mtx, vec, out);
         pos[0] += out[0];
         pos[2] += out[2];
 
@@ -4458,7 +4454,7 @@ void func_80186070(s32 a0) {
     p = ((Unkstruct_8011DB30 *)a0)->unk20.val;
     RotMatrixY(*(s16 *)(p + 0x12), &m);
 
-    ApplyMatrixLV((s32)&m, (s32)vec, a0 + 0x10);
+    ApplyMatrixLV(&m, vec, a0 + 0x10);
 }
 
 
@@ -4673,7 +4669,7 @@ void func_80186624(void *a0)
     CAST_SIGN(u16, (s32)a0, 0x2) += 1;
 
     func_8012EC04(((Unkstruct_801202A0 *)a0)->unk64, D_801C5BE8[CAST_SIGN(u16, (s32)a0, 0x70) & 0xF], buf);
-    ((void (*)(s32 *, s32, u16 *))guess_RotTransSVWithMatrix)(buf, (s32)D_801C5C00, out);
+    guess_RotTransSVWithMatrix(buf, D_801C5C00, out);
 
     ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = out[0];
     ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = out[1];
@@ -4720,7 +4716,7 @@ void func_801867A4(void *a0)
         vec[0] = rcos((((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_006_801865E8.unkE0 << 6) & 0xFC0) << 8;
         vec[1] = 0;
         vec[2] = 0;
-        ApplyMatrixLV(((Unkstruct_801202A0 *)a0)->unk20.p + 0x34, (s32)vec, (s32)out);
+        ApplyMatrixLV(((Unkstruct_801202A0 *)a0)->unk20.p + 0x34, vec, out);
         CAST_WIDTH(s16, (s32)a0, 0x50) = out[1];
         t5 = out[5];
         ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_006_801865E8.unkE0 = ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_006_801865E8.unkE0 + 1;
@@ -5780,7 +5776,7 @@ void func_80188410(s32 a0)
         p = D_801CA074;
         break;
     }
-    ApplyMatrixLV((s32)&m, (s32)p, a0 + 0x10);
+    ApplyMatrixLV(&m, p, a0 + 0x10);
     ((Unkstruct_801202A0 *)a0)->unk34 = 0;
     ((Unkstruct_801202A0 *)a0)->unk1C = 0;
 }

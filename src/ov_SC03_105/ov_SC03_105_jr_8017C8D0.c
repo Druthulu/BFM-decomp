@@ -761,7 +761,7 @@ void func_8017EC98(void *a0) {
         sp20[0] = sp58;
         sp20[1] = sp58 >> 16;
         RotMatrixZYX((s32)sp20, (s32)sp38);
-        ApplyMatrixLV((s32)sp38, (s32)sp28, (s32)(a0 + 0x44));
+        ApplyMatrixLV(sp38, sp28, (a0 + 0x44));
     }
 
     if (((Unkstruct_801202A0 *)a0)->unkFC.h < 0) {
@@ -859,8 +859,8 @@ s32 func_8017F018(s32 a0) {
     s16 out2[4];
     s32 iVar1;
 
-    guess_RotTransSVWithMatrix((s32)guess_g_PlayerModelPtr + 0x34, (s32)&D_8018E138, (s32)out1);
-    guess_RotTransSVWithMatrix((s32)guess_g_PlayerModelPtr + 0x34, (s32)&D_8018E138 + 8, (s32)out2);
+    guess_RotTransSVWithMatrix((s32)guess_g_PlayerModelPtr + 0x34, &D_8018E138, out1);
+    guess_RotTransSVWithMatrix((s32)guess_g_PlayerModelPtr + 0x34, (s32)&D_8018E138 + 8, out2);
 
     iVar1 = func_80135888(((Unkstruct_801202A0 *)a0)->unk20.val, ((Unkstruct_801202A0 *)a0)->unk58, (s32)out1, (s32)out2);
 
@@ -987,7 +987,7 @@ void func_8017F234(s32 a0) {
         in.unk0.v1.unk0 = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
         in.unk0.v1.unk2 = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
         in.unk0.v1.unk4 = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
-        guess_RotTransSVWithMatrix((s32)m1, (s32)&in, (s32)&out);
+        guess_RotTransSVWithMatrix(m1, &in, &out);
         ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u   = out.unk0.v1.unk0;
         ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = out.unk0.v1.unk2;
         ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = out.unk0.v1.unk4;
@@ -1033,7 +1033,7 @@ void func_8017F55C(s32 a0) {
             in.unk0.v1.unk0 = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
             in.unk0.v1.unk2 = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
             in.unk0.v1.unk4 = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
-            guess_RotTransSVWithMatrix((s32)m1, (s32)&in, (s32)&out);
+            guess_RotTransSVWithMatrix(m1, &in, &out);
             ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = out.unk0.v1.unk0;
             ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = out.unk0.v1.unk2;
             ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = out.unk0.v1.unk4;

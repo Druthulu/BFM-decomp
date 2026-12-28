@@ -16,7 +16,6 @@ void guess_FreeActor(Unkstruct_801202A0 *a0);
 s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern u8 D_80078E50;
 void func_8012F038(MATRIX *param_1, short *param_2, short *param_3);
-void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s16 g_PlayerHp;
 extern void func_800139C8(s32 a0, void *a1, void *a2);

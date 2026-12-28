@@ -218,7 +218,7 @@ void func_800CB328(void *a0) {
             m.t[0] = guess_g_PlayerPosX;
             m.t[1] = guess_g_PlayerPosY - 0x1C;
             m.t[2] = guess_g_PlayerPosZ;
-            guess_RotTransSVWithMatrix((s32)&m, (s32)&rot, (s32)&rot);
+            guess_RotTransSVWithMatrix(&m, &rot, &rot);
 
             obj->unk4.i.hi.u = rot.x;
             obj->unk8.i.hi.u = rot.y;

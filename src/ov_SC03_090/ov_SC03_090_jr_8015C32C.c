@@ -1468,7 +1468,6 @@ extern u8 D_80078EC1;
 // it a callee-saved pseudo, cse.c:6776-6803 / invalidate_for_call :1725); block 2 as plain single-use temps (a reused
 // temp dies twice and is refused by local-alloc.c:472). Full reading: scratch:P36/agents/ov_SC04_011__func_801670E4/mechanism.md
 
-extern void func_800D23D0(void *a0);
 
 #include "../shared/ov/func_801670E4.h"
 

@@ -6,7 +6,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void func_800D23D0(void *a0);
 extern B16 D_800A5E98;
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
@@ -298,7 +297,7 @@ void func_801888F4(void *arg0)
     vec[0] = 0x4000;
     vec[2] = 0;
     vec[1] = 0;
-    ApplyMatrixLV((s32)&m, (s32)vec, (s32)vec);
+    ApplyMatrixLV(&m, vec, vec);
 
     *(s32 *)((s32)a0 + 0x2C) = vec[0];
     *(s32 *)((s32)a0 + 0x30) = vec[2];
@@ -660,7 +659,6 @@ extern u8  guess_g_CameraWsMatrix[]; // Names ledger: config/names.tsv guess_g_C
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern OtPair_800A651C D_800A651C[];
 
-extern s32   RotTransPers(void *a0, void *a1, s32 *a2, s32 *a3);
 
 void func_80189340(s32 p)
 {

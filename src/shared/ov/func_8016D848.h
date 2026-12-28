@@ -34,7 +34,7 @@ void func_8016D848(Unkstruct_8011D030 *a0) {
     sp20[0] = a0->unk10.i.hi.u;
     sp20[1] = a0->unk14.i.hi.u;
     sp20[2] = a0->unk18.i.hi.u;
-    func_800D20C0((s32)sp20, (s32)sp28, 0x6);
+    func_800D20C0(sp20, sp28, 0x6);
     a0->unk4.i.hi.s = sp20[0];
     a0->unk8.i.hi.s = sp20[1];
     a0->unkC.i.hi.s = sp20[2];

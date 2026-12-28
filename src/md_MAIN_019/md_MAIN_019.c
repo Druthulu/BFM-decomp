@@ -297,7 +297,7 @@ void func_800CB9F8(u16 *a0, u16 *a1, s32 *a2, s32 *a3, s32 stg) {
     w[2] = CAST_MISALIGNED(s32, a3, 1);
     w[3] = CAST_MISALIGNED(s32, a3, 1);
     hdr[0] = 0x50000000;
-    func_80017DC4((void *)t, (void *)((s16 *)&mat));
+    func_80017DC4(t, (void *)((s16 *)&mat));
     pa = p;
     gte_SetRotMatrix(a2);
     gte_ldclmv((s32)((s16 *)&mat)); gte_rtir();

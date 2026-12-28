@@ -1,6 +1,5 @@
 /* the actor rises for a while, plays a sound where it shows on screen, moves on along its heading, then tips its model up. When its owner's
  * +0x36 no longer equals its +0xFC it is thrown off with a random spin (state 5) instead. The including site defines SHARED_FN and SHARED_SLOT. */
-extern s32 RotTransPers(SVECTOR *, s32 *, s32 *, s32 *);
 
 /* plays sound id for a world position: only when it is on screen, quieter towards the edges and panned by its screen x. */
 static inline void PlaySoundAtPosition(s32 id, SVECTOR *pos)

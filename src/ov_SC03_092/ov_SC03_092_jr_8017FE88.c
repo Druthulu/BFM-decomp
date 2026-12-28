@@ -632,7 +632,7 @@ void func_80180F08(void *a0)
     guess_ClearVelocityAndSetGravity(a0);
 
     ApplyMatrixLV((s32)((Unkstruct_801202A0 *)a0)->unk64->unk20.p + 0x34,
-                  (s32)&D_801AC62C[((Unkstruct_801202A0 *)a0)->unk70],
+                  &D_801AC62C[((Unkstruct_801202A0 *)a0)->unk70],
                   (s32)a0 + 0x10);
 
     ((Unkstruct_801202A0 *)a0)->unkFC.h = rand() & 0xF0;

@@ -26,7 +26,7 @@ void func_80169408(s32 a0) {
         v10[2] = s2->unkC.i.hi.u;
         func_800D20C0(v10, out, 1);
         func_800D23D0(out);
-        RotMatrixYXZ(out, (void *)s1);
+        RotMatrixYXZ(out, s1);
     }
     do { func_80169584(s2); } while (0);
     s2->unk2.s = s2->unk2.u + 1;

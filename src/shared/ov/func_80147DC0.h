@@ -8,5 +8,5 @@ void func_80147DC0(Unkstruct_80126B58 *a0, s32 a1) {
     func_800126C4((s32)buf, q->unk10.w.unk10.s);
     func_80012558((s32)buf, q->unk10.w.unk12.s);
     func_800123F0((s32)buf, q->unk10.w.unk14.s);
-    ApplyMatrixLV((s32)buf, (u8 *)a0 + 0x24, a1);
+    ApplyMatrixLV(buf, (u8 *)a0 + 0x24, a1);
 }

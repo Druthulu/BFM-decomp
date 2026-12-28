@@ -8,5 +8,5 @@ void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1) {
     sp10[2] = a1;
     sp10[1] = 0;
     sp10[0] = 0;
-    ApplyMatrixLV(a0->unk20.val + 0x34, (s32)sp10, (u8 *)a0 + 0x10);
+    ApplyMatrixLV(a0->unk20.val + 0x34, sp10, (u8 *)a0 + 0x10);
 }

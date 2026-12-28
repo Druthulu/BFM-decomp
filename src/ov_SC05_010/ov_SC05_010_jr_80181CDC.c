@@ -125,7 +125,7 @@ void func_80181CDC(Unkstruct_801202A0 *obj) {
         {
             Rot1CDC ra, rb;
 
-            ((void (*)(s32, void *, void *))guess_RotTransSVWithMatrix)(
+            guess_RotTransSVWithMatrix(
                 ((Unkstruct_80126B58 *)D_801C7E54)->unk20.val + 0x34, D_8019292C, &pos);
 
             d.a = obj->unk4.i.hi.s - pos.vx;
@@ -201,7 +201,7 @@ void func_80181CDC(Unkstruct_801202A0 *obj) {
         {
             Rot1CDC ra, rb;
 
-            ((void (*)(s32, void *, void *))guess_RotTransSVWithMatrix)(
+            guess_RotTransSVWithMatrix(
                 ((Unkstruct_80126B58 *)D_801C7E54)->unk20.val + 0x34, D_8019292C, &pos);
 
             if (pos.vz > 0) {
@@ -271,7 +271,7 @@ void func_80181CDC(Unkstruct_801202A0 *obj) {
         {
             Rot1CDC ra, rb;
 
-            ((void (*)(s32, void *, void *))guess_RotTransSVWithMatrix)(
+            guess_RotTransSVWithMatrix(
                 ((Unkstruct_80126B58 *)D_801C7E54)->unk20.val + 0x34, D_8019292C, &pos);
 
             if (pos.vz > 0) {
@@ -369,7 +369,7 @@ void func_801829F0(s32 param_1) {
         ((Unkstruct_80126B58 *)param_1)->unk20.m->head.unk10.w.unk12.u =
             *(u16 *)(((Unkstruct_80126B58 *)*(s32 *)(param_1 + 0x64))->unk20.val + 0x12) - t;
 
-        ((void (*)(s32, void *, void *))guess_RotTransSVWithMatrix)(
+        guess_RotTransSVWithMatrix(
             ((Unkstruct_80126B58 *)*(s32 *)(param_1 + 0x64))->unk20.val + 0x34,
             D_80192924,
             &pos);
@@ -435,7 +435,7 @@ void func_80182BD0(Unkstruct_801202A0 *obj) {
             *(u16 *)(M2C_FIELD(obj->unk64, s32 *, 0x20) + 0x12) - fc;
 
         guess_RotTransSVWithMatrix(M2C_FIELD(obj->unk64, s32 *, 0x20) + 0x34,
-                      (s32)D_80192924, (s32)out);
+                      D_80192924, out);
 
         obj->unk4.i.hi.s = out[0];
         obj->unk8.i.hi.s = out[1];
@@ -678,7 +678,6 @@ void func_80183274(s32 a0) {
     }
 }
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 extern s32 D_800A651C[]; extern OtPair_800A651C aOtPair_800A651C[] __asm__("D_800A651C");
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
@@ -725,7 +724,7 @@ void func_8018340C(void *a0)
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
 
-    ret = RotTransPers((s32)in, (s32)o.sxy, &o.p, &o.flag);
+    ret = RotTransPers(in, o.sxy, &o.p, &o.flag);
     if ((ret > 0) && (o.flag >= 0)) {
         ot = aOtPair_800A651C[(u16)guess_g_DoubleBufferIndex].a + ret * 4;
         m = D_80192CC0;

@@ -232,7 +232,7 @@ void func_8017D67C(s32 arg0) {
         p = ((Unkstruct_801202A0 *)e)->unk64;
         if (*(u16 *)p != 0) {
             func_8012EC04(p, ((Unkstruct_801202A0 *)e)->unkFC.h, buf);
-            guess_RotTransSVWithMatrix((s32)buf, ((Unkstruct_801202A0 *)e)->blkDC.f.unkDC.val, (s32)out);
+            guess_RotTransSVWithMatrix(buf, ((Unkstruct_801202A0 *)e)->blkDC.f.unkDC.val, out);
             ((Unkstruct_801202A0 *)e)->unk4.i.hi.u = out[0];
             ((Unkstruct_801202A0 *)e)->unk8.i.hi.u = out[1];
             ((Unkstruct_801202A0 *)e)->unkC.i.hi.u = out[2];

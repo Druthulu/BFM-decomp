@@ -24,12 +24,10 @@ extern s16 D_80126B1C;
 
 extern s32 func_80012ABC(s32, s32, s32);
 extern void func_80013F3C(void *);
-extern void RotMatrixYXZ(void *, void *);
 extern void func_800CAEC0(Unkstruct_80126B58 *);
 extern void guess_FreeObjectAndSubObject_8(void);
 extern s32 func_800CB6FC(Unkstruct_8011D030 *);
 extern s32 func_800CB988(Unkstruct_8011D030 *);
-extern void func_800D23D0(s16 *);
 extern Unkstruct_8001C9D0 *func_8014659C(void);
 extern Unkstruct_8001C9D0 *func_801465E4(void);
 extern s32 guess_SpawnObject(s32, void *, s32, s32, s32, s32, s32, s32);

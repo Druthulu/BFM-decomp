@@ -71,7 +71,7 @@ void func_800CAF90(Unkstruct_8011D030 *a0) {
     vecA[2] = 0;
     vecA[0] = 0;
     vecA[1] = -0x2C;
-    guess_RotTransSVWithMatrix((s32)a0 + 0x38, (s32)vecA, (s32)vecA);
+    guess_RotTransSVWithMatrix((s32)a0 + 0x38, vecA, vecA);
 
     func_800D20C0(vecA, rot, 5);
     func_800D23D0(rot);

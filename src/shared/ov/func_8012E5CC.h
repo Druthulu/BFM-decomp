@@ -8,7 +8,7 @@
         p = &guess_g_CameraWsMatrix;
         SetRotMatrix(p);
         SetTransMatrix(&D_800AF648_b);
-        RotTransPers(param_1, (s32)f.xy, &f.sp14, &f.flag);
+        RotTransPers(param_1, f.xy, &f.sp14, &f.flag);
         if (f.flag >= 0 && (u16)(f.xy[0] + 199) < 399 && (u16)(f.xy[1] + 0xA9) < 0x153) {
             guess_RequestSound(param_2, param_3);
         }

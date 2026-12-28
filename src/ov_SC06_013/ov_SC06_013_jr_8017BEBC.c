@@ -397,7 +397,6 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
 extern OtPair_800A651C D_800A651C[];
 
 extern void RotTransSV(void *a0, void *a1, void *a2);
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 /* §37/§124 SELF-axis: the TU declares `extern void func_8017D9F0(void);` (L3615) while the
    byte-true definition takes an s32. Define under a private C name bound to the real symbol. */
@@ -450,7 +449,7 @@ void func_8017D9F0(param_1)
     SetRotMatrix(p0);
     SetTransMatrix(p0);
 
-    zcount = RotTransPers(vVec, (s32)(buf + 0x3C), (s32 *)(buf + 0x40), (s32 *)vFlag);
+    zcount = RotTransPers(vVec, (buf + 0x3C), (s32 *)(buf + 0x40), vFlag);
     if (zcount <= 0) {
         return;
     }

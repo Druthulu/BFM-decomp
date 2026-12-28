@@ -865,7 +865,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -900,7 +900,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -951,7 +951,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -980,7 +980,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1009,7 +1009,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1041,7 +1041,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1070,7 +1070,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1099,7 +1099,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1152,7 +1152,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1181,7 +1181,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1210,7 +1210,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1241,7 +1241,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1270,7 +1270,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1299,7 +1299,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1349,7 +1349,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1378,7 +1378,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1408,7 +1408,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1437,7 +1437,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1466,7 +1466,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1495,7 +1495,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1524,7 +1524,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1555,7 +1555,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1585,7 +1585,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1614,7 +1614,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1643,7 +1643,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1672,7 +1672,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1701,7 +1701,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1745,7 +1745,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1801,7 +1801,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1830,7 +1830,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1859,7 +1859,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1888,7 +1888,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1917,7 +1917,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1946,7 +1946,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -1975,7 +1975,7 @@ void func_80183814(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -2022,7 +2022,7 @@ void func_8018881C(void *a0) {
             }
             s0 = p[4] - 1;
             s1 = s1 + (rand() % (u32)s0) * 8;
-            ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+            guess_RotTransSVWithMatrix(sp18, s1, sp38);
             sp40[3] = 0x3C5;
             sp40[7] = s5;
             sp40[5] = 0;
@@ -2050,7 +2050,7 @@ void func_8018881C(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -2079,7 +2079,7 @@ void func_8018881C(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -2108,7 +2108,7 @@ void func_8018881C(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -2137,7 +2137,7 @@ void func_8018881C(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -2166,7 +2166,7 @@ void func_8018881C(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;
@@ -2195,7 +2195,7 @@ void func_8018881C(void *a0) {
                 }
                 s0 = p[4] - 1;
                 s1 = s1 + (rand() % (u32)s0) * 8;
-                ((void (*)(s32 *, s32, s16 *))guess_RotTransSVWithMatrix)(sp18, s1, sp38);
+                guess_RotTransSVWithMatrix(sp18, s1, sp38);
                 sp40[3] = 0x3C5;
                 sp40[7] = s5;
                 sp40[5] = 0;

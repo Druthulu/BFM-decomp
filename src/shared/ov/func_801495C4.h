@@ -15,7 +15,7 @@ void func_801495C4(Unkstruct_80126B58 *a0, HiLo32 *a1) {
     pin = in;                  
     mtx = a0->unk20.val;
     m1 = buf;
-    ((void (*)(s32, void *, void *))guess_RotTransSVWithMatrix)(mtx + 0x34, pin, m1);
+    guess_RotTransSVWithMatrix(mtx + 0x34, pin, m1);
     m1 = 0;
     m2 = buf;                  
     ((void (*)(void *, void *))func_8012EF70)(m2, result);

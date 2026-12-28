@@ -1089,7 +1089,6 @@ void func_8017EE38(s32 a0)
 
 void func_8017EE80(s32 param_1, s32 param_2)
 {
-    extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
     extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
 
     s16 quad[4][4];
@@ -1154,11 +1153,11 @@ void func_8017EE80(s32 param_1, s32 param_2)
             *(s32 *)(prim + 0x14) = 0;
             *(s32 *)prim = 0x8000000;
             *(s32 *)(prim + 0xC) = c1;
-            otz = RotTransPers((s32)&quad[0], (s32)(prim + 8), &p, &flag);
+            otz = RotTransPers(&quad[0], (prim + 8), &p, &flag);
 
-            RotTransPers((s32)&quad[1], (s32)(prim + 0x10), &p, &flag);
-            RotTransPers((s32)&quad[2], (s32)(prim + 0x18), &p, &flag);
-            RotTransPers((s32)&quad[3], (s32)(prim + 0x20), &p, &flag);
+            RotTransPers(&quad[1], (prim + 0x10), &p, &flag);
+            RotTransPers(&quad[2], (prim + 0x18), &p, &flag);
+            RotTransPers(&quad[3], (prim + 0x20), &p, &flag);
 
             AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + (otz * 4), prim);
             func_8012E28C(otz, 1);
@@ -1636,7 +1635,7 @@ void func_8017FF9C(void *a0) {
     vec[1] = D_80190E2E << 8;
     vec[2] = D_80190E30 << 8;
 
-    ApplyMatrixLV(*(s32 *)((s32)a0 + 0x20) + 0x34, (s32)vec, (s32)out);
+    ApplyMatrixLV(*(s32 *)((s32)a0 + 0x20) + 0x34, vec, out);
 
     out[0] += *(s16 *)((s32)a0 + 0x6) << 8;
     out[1] += *(s16 *)((s32)a0 + 0xA) << 8;

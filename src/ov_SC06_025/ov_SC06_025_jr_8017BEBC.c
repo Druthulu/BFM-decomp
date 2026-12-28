@@ -407,7 +407,7 @@ void func_8017D8C8(s32 param_1, s16 *param_2, s32 param_3) {
     svec_in.vx = 0;
     svec_in.vy = 0;
     svec_in.vz = (s16)*(s32 *)(param_1 + 0x10);
-    ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)((s32)&m1, (s32)&svec_in, (s32)&svec_out);
+    guess_RotTransSVWithMatrix(&m1, &svec_in, &svec_out);
 
     *(s32 *)(param_1 + 0x3C) = (s16)guess_EaseToward((s32)*(s16 *)(param_1 + 0x3C), svec_out.vx, ang);
     *(s32 *)(param_1 + 0x40) = (s16)guess_EaseToward((s32)*(s16 *)(param_1 + 0x40), svec_out.vy, ang);

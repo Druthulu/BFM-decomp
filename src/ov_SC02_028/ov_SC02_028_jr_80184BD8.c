@@ -322,7 +322,7 @@ void func_80185978(s32 a0) {
                           func_8012B864(a0), 0x10);
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u =
             ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u + r;
-        guess_SetVelocityXZFromLocal(a0, (s32)D_801A7510);
+        guess_SetVelocityXZFromLocal(a0, D_801A7510);
         ((Unkstruct_801202A0 *)a0)->unk14.val =
             ((Unkstruct_801202A0 *)a0)->unk14.val +
             ((D_80126CB6 - CAST_SIGN(s16, a0, 0xA)) << 8);
@@ -370,7 +370,7 @@ void func_80185B8C(s32 a0) {
                           func_8012B70C(sp10, (s16 *)(a0 + 0x88)), 4);
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u =
             ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u + r;
-        guess_SetVelocityXZFromLocal(a0, (s32)D_801A7510);
+        guess_SetVelocityXZFromLocal(a0, D_801A7510);
         ((Unkstruct_801202A0 *)a0)->unk14.val =
             ((Unkstruct_801202A0 *)a0)->unk14.val +
             ((CAST_SIGN(s16, a0, 0x8A) - CAST_SIGN(s16, a0, 0xA)) << 8);
@@ -996,7 +996,7 @@ void func_801870AC(s32 a0) {
 
     obj = ((Unkstruct_801202A0 *)a0)->unk64;
     p = ((Unkstruct_801202A0 *)a0)->unkCC.val;
-    guess_RotTransSVWithMatrix(*(s32 *)(obj + 0x20) + 0x34, p, (s32)&sv);
+    guess_RotTransSVWithMatrix(*(s32 *)(obj + 0x20) + 0x34, p, &sv);
     CAST_ALIAS(u16, a0, 6) = *(u16 *)&sv.unk0;
     CAST_ALIAS(u16, a0, 0xA) = *(u16 *)&sv.unk2;
     ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = *(u16 *)&sv.unk4;
@@ -1044,7 +1044,7 @@ void func_80187190(s32 a0) {
         }
         p = ((Unkstruct_801202A0 *)a0)->unkCC.val;
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk10.u = *(u16 *)(p + 6);
-        guess_RotTransSVWithMatrix(*(s32 *)(obj + 0x20) + 0x34, p, (s32)&sv);
+        guess_RotTransSVWithMatrix(*(s32 *)(obj + 0x20) + 0x34, p, &sv);
         CAST_ALIAS(u16, a0, 6) = *(u16 *)&sv.vx;
         CAST_ALIAS(u16, a0, 0xA) = *(u16 *)&sv.vy;
         ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = *(u16 *)&sv.vz;
@@ -1365,7 +1365,7 @@ s32 func_80187780(s16 *a0, s32 a1, s32 a2, s32 a3) {
         buf = D_800AE620;
 
         RotMatrixZYX((s32) srcvec, (s32) &buf);
-        ApplyMatrixLV((s32) &buf, (s32) trailing, (s32) (obj + 0x10));
+        ApplyMatrixLV(&buf, trailing, (obj + 0x10));
         *(s32 *)(obj + 0x1C) = 0x2D;
     } else {
         *(s32 *)(obj + 0x2C) = a0[0];

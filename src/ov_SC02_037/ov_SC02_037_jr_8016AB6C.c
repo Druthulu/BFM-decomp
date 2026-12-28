@@ -11,7 +11,6 @@ void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 void guess_FreeActor(Unkstruct_801202A0 *a0);
 s32 func_8012C098(Unkstruct_801202A0 *param_1);
 void func_8012F038(MATRIX *param_1, short *param_2, short *param_3);
-void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 void guess_SetAnim(Unkstruct_80126B58 *a0, s32 a1);
 void guess_SetMoveVector(Unkstruct_80126B58 *a0, s32 *a1);

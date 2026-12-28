@@ -21,7 +21,6 @@ extern u8 D_80126B5C;
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern u16 D_801270C0;
-extern void func_800D23D0(void *a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8(void);
@@ -951,7 +950,6 @@ void func_8017ED80(void *param_1)
 void func_8017EF54(a0)
     s32 a0;
 {
-    extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
     extern u8   D_800AF648_b __asm__("guess_g_CameraWsMatrix"); // Names ledger: config/names.tsv guess_g_CameraWsMatrix
     struct {
         s16 v[3];    /* sp+0x10 */
@@ -971,7 +969,7 @@ void func_8017EF54(a0)
         L.v[2] = ((Unkstruct_8017EF54_2 *)*(s32 *)(a0 + 0x20))->unk34.f.unk50;
         SetRotMatrix(&guess_g_CameraWsMatrix);
         SetTransMatrix(&D_800AF648_b);
-        RotTransPers((s32)L.v, (s32)L.sxy, &L.z, &L.flag);
+        RotTransPers(L.v, L.sxy, &L.z, &L.flag);
 
         if (L.flag >= 0 && (u16)(L.sxy[0] + 0xEF) < 0x1DF
                         && (u16)(L.sxy[1] + 0xB3) < 0x167) {
@@ -1084,7 +1082,7 @@ void func_8017F2E8(s32 a0)
     sp10[0] = 0;
     sp10[1] = 0;
     sp10[2] = ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val;
-    guess_SetVelocityXZFromLocal(a0, (s32)sp10);
+    guess_SetVelocityXZFromLocal(a0, sp10);
     func_8012CBCC(a0);
 
     state = ((Unkstruct_801202A0 *)a0)->unk34;
@@ -1111,7 +1109,7 @@ void func_8017F2E8(s32 a0)
         p20 = ((Unkstruct_801202A0 *)a0)->unk20.p;
         *(u16 *)(p20 + 0x12) = *(u16 *)(p20 + 0x12) + b608;
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u &= 0xFFF;
-        guess_SetVelocityXZFromLocal(a0, (s32)sp10);
+        guess_SetVelocityXZFromLocal(a0, sp10);
         break;
     }
     case 1: {
@@ -1203,7 +1201,6 @@ end_switch:
     }
 }
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_8017F624(s32 param_1)
 {
@@ -1236,7 +1233,7 @@ void func_8017F624(s32 param_1)
 
             s0 = guess_SpawnActorNoArg(0x260, param_1);
             if (s0 != 0) {
-                ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x34, (s32)&D_8019C90C, (s32)L.nv);
+                guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x34, &D_8019C90C, L.nv);
                 s0->unk4.i.hi.u  = L.nv[0];
                 s0->unk8.i.hi.u = L.nv[1];
                 s0->unkC.i.hi.u = L.nv[2];
@@ -1246,7 +1243,7 @@ void func_8017F624(s32 param_1)
 
             s0 = guess_SpawnActorNoArg(0x260, param_1);
             if (s0 != 0) {
-                ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x34, (s32)&D_8019C914, (s32)L.nv);
+                guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x34, &D_8019C914, L.nv);
                 s0->unk4.i.hi.u  = L.nv[0];
                 s0->unk8.i.hi.u = L.nv[1];
                 s0->unkC.i.hi.u = L.nv[2];
@@ -1259,7 +1256,7 @@ void func_8017F624(s32 param_1)
             L.rv[2] = ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->unk34.f.unk50;
             { void *r4; r4 = &guess_g_CameraWsMatrix; SetRotMatrix(r4); }
             { void *r4; r4 = &D_800AF648_b; SetTransMatrix(r4); }
-            RotTransPers((s32)L.rv, (s32)L.sxy, &L.z, &L.flag);
+            RotTransPers(L.rv, L.sxy, &L.z, &L.flag);
             if (L.flag >= 0 && (u32)((L.sxy[0] + 0xEF) & 0xFFFF) < 0x1DF
                           && (u32)((L.sxy[1] + 0xB3) & 0xFFFF) < 0x167) {
                 s32 x = (s16)L.sxy[0];
@@ -1643,7 +1640,7 @@ void func_80180128(s32 a0)
     sp10[0] = 0;
     sp10[1] = 0;
     sp10[2] = ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val;
-    guess_SetVelocityXZFromLocal(a0, (s32)sp10);
+    guess_SetVelocityXZFromLocal(a0, sp10);
     func_8012CBCC(a0);
     func_8017EC48(a0, 0x51);
 
@@ -2014,7 +2011,6 @@ docopy:
  * RotTransPers / guess_g_CameraWsMatrix / func_8002A04C are not in this TU -> fleet-dominant forms.
  */
 
-extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_80180CA8(s32 a0)
 {
@@ -2079,7 +2075,7 @@ void func_80180CA8(s32 a0)
         L.rv[2] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk50;
         { void *r4; r4 = &guess_g_CameraWsMatrix; SetRotMatrix(r4); }
         { void *r4; r4 = &D_800AF648_b; SetTransMatrix(r4); }
-        RotTransPers((s32)L.rv, (s32)L.sxy, &L.z, &L.flag);
+        RotTransPers(L.rv, L.sxy, &L.z, &L.flag);
         if (L.flag >= 0 && (u32)((L.sxy[0] + 0xEF) & 0xFFFF) < 0x1DF
                       && (u32)((L.sxy[1] + 0xB3) & 0xFFFF) < 0x167) {
             s32 x = (s16)L.sxy[0];
@@ -2456,7 +2452,6 @@ void func_801813D0(s32 a0) {
  * D_801A6xxx tables are declared BLOCK-scope exactly as func_80181220 does.
  */
 
-extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_8018165C(s32 a0) {
 
@@ -2498,7 +2493,7 @@ void func_8018165C(s32 a0) {
             L.v[2] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk50;
             { register void *r4 __asm__("$4"); r4 = &guess_g_CameraWsMatrix; SetRotMatrix(r4); }  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_mac1) wall:cse-const-addr
             { void *r4; r4 = &guess_g_CameraWsMatrix; SetTransMatrix(r4); }
-            RotTransPers((s32)L.v, (s32)L.sxy, &L.z, &L.flag);
+            RotTransPers(L.v, L.sxy, &L.z, &L.flag);
             if (L.flag >= 0 && (u32)((L.sxy[0] + 0xEF) & 0xFFFF) < 0x1DF
                             && (u32)((L.sxy[1] + 0xB3) & 0xFFFF) < 0x167) {
                 s32 x = (s16)L.sxy[0];
@@ -2524,7 +2519,7 @@ void func_8018165C(s32 a0) {
             L.v[2] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk50;
             { register void *r4 __asm__("$4"); r4 = &guess_g_CameraWsMatrix; SetRotMatrix(r4); }  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_mac1) wall:cse-const-addr
             { void *r4; r4 = &guess_g_CameraWsMatrix; SetTransMatrix(r4); }
-            RotTransPers((s32)L.v, (s32)L.sxy, &L.z, &L.flag);
+            RotTransPers(L.v, L.sxy, &L.z, &L.flag);
             if (L.flag >= 0 && (u32)((L.sxy[0] + 0xEF) & 0xFFFF) < 0x1DF
                             && (u32)((L.sxy[1] + 0xB3) & 0xFFFF) < 0x167) {
                 s32 x = (s16)L.sxy[0];
@@ -2577,7 +2572,6 @@ void func_8018165C(s32 a0) {
 
 #include "common.h"
 
-extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_80181B20(s32 a0) {
     extern u8 D_800AF648_b __asm__("guess_g_CameraWsMatrix"); // Names ledger: config/names.tsv guess_g_CameraWsMatrix
@@ -2620,7 +2614,7 @@ void func_80181B20(s32 a0) {
         L.v[2] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk50;
         { void *r4; r4 = &guess_g_CameraWsMatrix; SetRotMatrix(r4); }
         { void *r4; r4 = &D_800AF648_b; SetTransMatrix(r4); }
-        RotTransPers((s32)L.v, (s32)L.sxy, &L.z, &L.flag);
+        RotTransPers(L.v, L.sxy, &L.z, &L.flag);
         if (L.flag >= 0 && (u32)((L.sxy[0] + 0xEF) & 0xFFFF) < 0x1DF
                         && (u32)((L.sxy[1] + 0xB3) & 0xFFFF) < 0x167) {
             s32 x = (s16)L.sxy[0];
@@ -2678,7 +2672,6 @@ void func_80181B20(s32 a0) {
  * "dead aggregate sizes the frame" idiom (comment there: idiom 6).
  */
 
-extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_80181CF0(s32 a0) {
     extern u8 D_800AF648_b __asm__("guess_g_CameraWsMatrix"); // Names ledger: config/names.tsv guess_g_CameraWsMatrix
@@ -2737,7 +2730,7 @@ L_B:
     L.v[2] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk50;
     { void *r4; r4 = &guess_g_CameraWsMatrix; SetRotMatrix(r4); }
     { void *r4; r4 = &D_800AF648_b; SetTransMatrix(r4); }
-    RotTransPers((s32)L.v, (s32)L.sxy, &L.z, &L.flag);
+    RotTransPers(L.v, L.sxy, &L.z, &L.flag);
     if (L.flag >= 0 && (u32)((L.sxy[0] + 0xEF) & 0xFFFF) < 0x1DF
                     && (u32)((L.sxy[1] + 0xB3) & 0xFFFF) < 0x167) {
         s32 sx = (s16)L.sxy[0];
@@ -2763,7 +2756,6 @@ L_end:
    splice point (§17a-1 D2), so dropping our own left it undeclared. Declare it in the TU's EXACT
    shape (compatible with the later decl) and cast at the use — codegen-neutral. */
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_80181EE0(s32 a0)
 {
@@ -2832,7 +2824,7 @@ void func_80181EE0(s32 a0)
                     L.v[2] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk50;
                     { void *r4; r4 = &guess_g_CameraWsMatrix; SetRotMatrix(r4); }
                     { void *r4; r4 = &D_800AF648_b; SetTransMatrix(r4); }
-                    RotTransPers((s32)L.v, (s32)L.sxy, &L.z, &L.flag);
+                    RotTransPers(L.v, L.sxy, &L.z, &L.flag);
                     if (L.flag >= 0 && (u32)((L.sxy[0] + 0xEF) & 0xFFFF) < 0x1DF
                                     && (u32)((L.sxy[1] + 0xB3) & 0xFFFF) < 0x167) {
                         s32 x = (s16)L.sxy[0];
@@ -2934,7 +2926,6 @@ void func_801821F8(int param_1)
     return;
 }
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_801823F0(s32 a0) {
     extern u8 D_800AF648_b __asm__("guess_g_CameraWsMatrix"); // Names ledger: config/names.tsv guess_g_CameraWsMatrix
@@ -2996,7 +2987,7 @@ void func_801823F0(s32 a0) {
         v18[2] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk50;
         { void *r4; r4 = &guess_g_CameraWsMatrix; SetRotMatrix(r4); }
         { void *r4; r4 = &D_800AF648_b; SetTransMatrix(r4); }
-        RotTransPers((s32)v18, (s32)&sxy, &z, &flag);
+        RotTransPers(v18, &sxy, &z, &flag);
         if (flag >= 0 && (u32)((*(u16 *)&sxy + 0xEF) & 0xFFFF) < 0x1DF
                       && (u32)((*((u16 *)&sxy + 1) + 0xB3) & 0xFFFF) < 0x167) {
             s32 sx;
@@ -3117,7 +3108,6 @@ void func_80182838(short *param_1)
 
 #include "common.h"
 
-extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_80182A48(s32 a0) {
     extern u8 D_800AF648_b __asm__("guess_g_CameraWsMatrix"); // Names ledger: config/names.tsv guess_g_CameraWsMatrix
@@ -3174,7 +3164,7 @@ void func_80182A48(s32 a0) {
         L.v[2] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk50;
         { void *r4; r4 = &guess_g_CameraWsMatrix; SetRotMatrix(r4); }
         { void *r4; r4 = &D_800AF648_b; SetTransMatrix(r4); }
-        RotTransPers((s32)L.v, (s32)L.sxy, &L.z, &L.flag);
+        RotTransPers(L.v, L.sxy, &L.z, &L.flag);
         if (L.flag >= 0 && (u32)((L.sxy[0] + 0xEF) & 0xFFFF) < 0x1DF
                         && (u32)((L.sxy[1] + 0xB3) & 0xFFFF) < 0x167) {
             s32 x = (s16)L.sxy[0];
@@ -3364,7 +3354,7 @@ void func_8018309C(s32 arg0) {
 void func_80183340(s32 a0) {
     s32 pad[4];
 
-    guess_SetVelocityXZFromLocal(a0, (s32)D_8019EEB0);
+    guess_SetVelocityXZFromLocal(a0, D_8019EEB0);
     func_8012CBCC(a0);
     func_80180A98(a0, 0x48);
     *(s16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x12) += guess_TurnStepToTarget(a0, 0x10);

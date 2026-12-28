@@ -1271,7 +1271,7 @@ void func_80183488(s32 a0) {
                           func_8012B864(a0), 0x10);
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u =
             ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u + r;
-        guess_SetVelocityXZFromLocal(a0, (s32)D_801A19E0);
+        guess_SetVelocityXZFromLocal(a0, D_801A19E0);
         ((Unkstruct_801202A0 *)a0)->unk14.val =
             ((Unkstruct_801202A0 *)a0)->unk14.val +
             ((D_80126CB6 - CAST_SIGN(s16, a0, 0xA)) << 8);
@@ -1319,7 +1319,7 @@ void func_8018369C(s32 a0) {
                           func_8012B70C(sp10, (s16 *)(a0 + 0x88)), 4);
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u =
             ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u + r;
-        guess_SetVelocityXZFromLocal(a0, (s32)D_801A19E0);
+        guess_SetVelocityXZFromLocal(a0, D_801A19E0);
         ((Unkstruct_801202A0 *)a0)->unk14.val =
             ((Unkstruct_801202A0 *)a0)->unk14.val +
             ((CAST_SIGN(s16, a0, 0x8A) - CAST_SIGN(s16, a0, 0xA)) << 8);
@@ -2281,7 +2281,7 @@ void func_801851A8(Unkstruct_801202A0 *param_1)
         c = (s32)&m2 + 0x14;
         gte_stlvnl(c);
 
-        ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)(dp, (s32)&D_801A3BB0, (s32)&out);
+        guess_RotTransSVWithMatrix(dp, &D_801A3BB0, &out);
 
         dst = param_1->unkCC.val;
         *(Unkstruct_8013B83C *)(dst + 8) = *(Unkstruct_8013B83C *)&out;

@@ -230,7 +230,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 #include "../shared/ov/line_meets_y0_near.h"
 #undef SHARED_FN
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 #define SHARED_FN func_8017C688
 #include "../shared/ov/cls_da26f0d2c5cb.h"
 #undef SHARED_FN

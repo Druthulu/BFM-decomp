@@ -1927,7 +1927,7 @@ void func_80188F38(s32 a0)
 
     p = (s32)guess_g_PlayerModelPtr;
     RotMatrixY(((Unkstruct_8001C9D0 *)p)->head.unk10.w.unk12.s, &m);
-    ApplyMatrixLV((s32)&m, (s32)&D_801965A0, self + 0x10);
+    ApplyMatrixLV(&m, &D_801965A0, self + 0x10);
     func_8012AD44((s32 *)self, 3);
 }
 
@@ -2462,7 +2462,7 @@ void func_80189FC4(s32 a0) {
             ((Unkstruct_8011DB30 *)s0)->unk8.i.hi.u -= 0x40;
             localMat = D_800AE620;
             RotMatrixY(i << 9, &localMat);
-            ApplyMatrixLV((s32)&localMat, (s32)&blk16, (s32)(s0 + 0x10));
+            ApplyMatrixLV(&localMat, &blk16, (s0 + 0x10));
         }
     }
 }
@@ -2531,7 +2531,7 @@ void func_8018A1D8(s32 a0)
     for (i = 0; i < 8; i++) {
         localMatrix = D_800AE620;
         RotMatrixY(i << 9, &localMatrix);
-        ApplyMatrixLV((s32)&localMatrix, (s32)&fixedVec, (s32)outVec);
+        ApplyMatrixLV(&localMatrix, &fixedVec, outVec);
 
         for (j = 0; j < 4; j++) {
             p = func_8018A30C(a0, j);
@@ -2640,7 +2640,7 @@ void func_8018A4C4(s32 a0)
 
             localMat = D_800AE620;
             RotMatrixY(i << 9, &localMat);
-            ApplyMatrixLV((s32)&localMat, (s32)&blobB, (s32)(s0 + 0x10));
+            ApplyMatrixLV(&localMat, &blobB, (s0 + 0x10));
         }
     }
 }
@@ -3015,7 +3015,7 @@ void func_8018AF58(s32 a0)
             func_80129350((s32)p, a0);
             localMatrix = D_800AE620;
             RotMatrixY(i << 9, &localMatrix);
-            ApplyMatrixLV((s32)&localMatrix, (s32)&fixedVec, (s32)p + 0x10);
+            ApplyMatrixLV(&localMatrix, &fixedVec, (s32)p + 0x10);
         }
     }
 }
@@ -3057,7 +3057,7 @@ void func_8018B058(s32 a0)
             s0->unkC.val = CAST_WIDTH(s32, a0, 0xC);
             func_8004978C((s16 *)&angle, &mtx);
             guess_ClearVelocityAndSetGravity(s0);
-            ApplyMatrixLV((s32)&mtx, (s32)&vec, (u8 *)s0 + 0x10);
+            ApplyMatrixLV(&mtx, &vec, (u8 *)s0 + 0x10);
         }
         *(s16 *)&angle.vy += 0x200;
     }
@@ -3087,7 +3087,7 @@ void func_8018B16C(s32 a0, s32 a1, s32 a2)
                 s0->unk8.i.hi.u = *(s32 *)(*(s32 *)(a0 + 0x20) + 0x4C) + *(u16 *)(a2 + 2);
                 s0->unkC.i.hi.u = *(s32 *)(*(s32 *)(a0 + 0x20) + 0x50) + *(u16 *)(a2 + 4);
                 guess_ClearVelocityAndSetGravity(s0);
-                ApplyMatrixLV((s32)&localMatrix, (s32)(D_80196874 + i), (u8 *)s0 + 0x10);
+                ApplyMatrixLV(&localMatrix, (D_80196874 + i), (u8 *)s0 + 0x10);
             }
             i += 0x10;
         } while (i < (a1 << 4));

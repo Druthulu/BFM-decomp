@@ -10,10 +10,8 @@ extern u8 D_800CB528[];
 extern void (*D_800CB53C[])(void);
 extern s32 D_800CB570;
 
-extern void RotMatrixYXZ(void *, void *);
 extern void func_800CAF84(Unkstruct_8011D030 *);
-extern void func_800D23D0(s16 *);
-extern void guess_RotTransSVWithMatrix(void *, void *, void *);
+extern void guess_RotTransSVWithMatrix(MATRIX *, SVECTOR *, SVECTOR *);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32, s32, s32, s32, s32, s32, s32);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *);
 extern void func_801655E4(void *);

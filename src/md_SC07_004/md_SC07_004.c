@@ -1177,7 +1177,7 @@ void func_801A2400(Unkstruct_801202A0 *arg0) {
                 sp10.b = 0;
                 sp10.a = 0;
                 sp10.c = 0xFFFC0000;
-                ApplyMatrixLV((s32)&m, (s32)&sp10, (u8 *)s1 + 0x10);
+                ApplyMatrixLV(&m, &sp10, (u8 *)s1 + 0x10);
             } else {
                 func_801A34C4(s1);
             }
@@ -1672,7 +1672,7 @@ void func_801A3180(Unkstruct_801202A0 *arg0, s32 arg1) {
     }
     m = D_800AE620;
     RotMatrixY(var_s3, &m);
-    ApplyMatrixLV((s32)&m, (s32)&sp40, (s32)&sp40);
+    ApplyMatrixLV(&m, &sp40, &sp40);
     arg0->unk10.val = sp40.a;
     arg0->unk4.val += sp40.a;
     arg0->unk18.val = sp40.c;
@@ -2079,7 +2079,7 @@ void func_801A3D60(s32 a0)
             buf[1] = 0;
             buf[0] = 0;
             buf[2] = D_801F8864;
-            ApplyMatrixLV((s32)s1, (s32)buf, (s32)buf);
+            ApplyMatrixLV(s1, buf, buf);
             D_80126B5C += buf[0];
             D_80126B64 += buf[2];
         }
@@ -4735,7 +4735,7 @@ void func_801A8CE0(Unkstruct_801202A0 *a0, s16 a1, s32 a2, s32 a3)
         RotMatrixYXZ(&sp10, &mtx);
         flag[0] = a2;
         flag[1] = flag[2] = 0;
-        ApplyMatrixLV((s32)&mtx, (s32)flag, (u8 *)var_s1 + 0x10);
+        ApplyMatrixLV(&mtx, flag, (u8 *)var_s1 + 0x10);
         var_s1->unk2C.i.lo.u = 0;
     }
 }
@@ -4794,7 +4794,7 @@ void func_801A8E34(a0, a1, a2, a3, a4) Unkstruct_801202A0 *a0; SVECTOR *a1; s16 
     st.a = -a3;
     st.c = 0;
     st.b = 0;
-    ApplyMatrixLV((s32) &buf, (s32) &st, (u8 *)s1 + 0x10);
+    ApplyMatrixLV(&buf, &st, (u8 *)s1 + 0x10);
 
     t = (s16) a4;
     s1->unk1C.s = t;
@@ -5160,7 +5160,7 @@ void func_801A99A4(Unkstruct_801202A0 *a0)
         if (obj != NULL) {
             mtx = D_800AE620;
             RotMatrixY(i, &mtx);
-            ApplyMatrixLV((s32)&mtx, (s32)&D_801B0738, (s32)obj + 0x10);
+            ApplyMatrixLV(&mtx, &D_801B0738, (s32)obj + 0x10);
             CAST_WIDTH(s32, (s32)obj, 4) += CAST_WIDTH(s32, (s32)obj, 0x10);
             CAST_WIDTH(s32, (s32)obj, 0xC) += CAST_WIDTH(s32, (s32)obj, 0x18);
         }
@@ -5338,7 +5338,7 @@ void func_801AA004(Unkstruct_801202A0 *arg0, MATRIX *arg1)
     off.vy = 0;
     off.vx = 0;
     off.vz = 0xFFE40000;
-    ApplyMatrixLV((s32)arg1, (s32)&off, (s32)arg0 + 0x10);
+    ApplyMatrixLV(arg1, &off, (s32)arg0 + 0x10);
 }
 
 void func_801AA0B4(Unkstruct_801202A0 *a0)
@@ -5524,7 +5524,7 @@ void func_801AA60C(Unkstruct_801202A0 *param_1, s32 param_2)
     f.in[0] = p1->unk4.i.hi.s;
     f.in[1] = p1->unk8.i.hi.s;
     f.in[2] = p1->unkC.i.hi.s;
-    RotTransPers((s32)f.in, (s32)f.xy, &f.p, &f.flag);
+    RotTransPers(f.in, f.xy, &f.p, &f.flag);
     if (f.flag >= 0 && (u16)(f.xy[0] + 0xC8) < 0x191 && (u16)(f.xy[1] + 0xAA) < 0x155) {
         f.xy[0] = f.xy[0] + 0xA0;
         q = (f.xy[0] * 128) / 320;
@@ -7385,7 +7385,7 @@ void func_801AD700(Unkstruct_8011DB30 *a0)
             sp10.vz = 0;
             sp10.vx = 0;
             sp10.vy = 0x400000;
-            ApplyMatrixLV(s0->unk20.p + 0x34, (s32)&sp10, (s32)s0 + 0x10);
+            ApplyMatrixLV(s0->unk20.p + 0x34, &sp10, (s32)s0 + 0x10);
         }
     }
 }
@@ -7467,7 +7467,7 @@ void func_801AD914(s32 arg0, SVECTOR *arg1, s32 arg2) {
         sp10.vz = 0;
         sp10.vx = 0;
         sp10.vy = arg2;
-        ((s32 (*)(s32, s32, s32))ApplyMatrixLV)(sp0->unk20.p + 0x34, (s32)&sp10, (s32)sp0 + 0x10);
+        ApplyMatrixLV(sp0->unk20.p + 0x34, &sp10, (s32)sp0 + 0x10);
         inner = sp0->unk20.m;
         inner->head.unk18.w.unk1C.u = 0x500;
         inner->head.unk18.w.unk1A.u = 0x500;
@@ -8490,7 +8490,7 @@ void func_801AF368(Unkstruct_800B5BD8 *a0)
             stk->unk20 = 0;
             stk->unk1C = 0;
 
-            RotMatrixZ(a0->head.unk10.w.unk14.s, (void *)d);
+            RotMatrixZ(a0->head.unk10.w.unk14.s, d);
             gte_SetRotMatrix((void *)d);
             gte_SetTransMatrix((void *)d);
 

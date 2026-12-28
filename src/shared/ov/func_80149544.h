@@ -3,6 +3,6 @@
 extern s32 func_8012EF70(s32 a0, Vec3s *a1);
 void func_80149544(Unkstruct_80126B58 *arg0, s32 arg1, s32 arg2) {
     s32 sp10[2];
-    ((void(*)(s32,s32,s32))guess_RotTransSVWithMatrix)(arg0->unk20.val + 0x34, arg1, (s32)sp10);
+    guess_RotTransSVWithMatrix(arg0->unk20.val + 0x34, arg1, sp10);
     func_8012EF70((s32)sp10, arg2);
 }

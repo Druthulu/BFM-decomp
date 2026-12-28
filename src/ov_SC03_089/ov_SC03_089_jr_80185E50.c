@@ -159,7 +159,6 @@ void func_80185E50(void *a0) {
  *   ever spliced in.
  */
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_80186074(s32 a0) {
 
@@ -194,7 +193,7 @@ void func_80186074(s32 a0) {
     mv[0] = 0;
     mv[1] = 0;
     mv[2] = -(((Unkstruct_801202A0 *)a0)->unkFC.h << 17) / 0x18;
-    guess_SetVelocityXZFromLocal(a0, (s32)mv);
+    guess_SetVelocityXZFromLocal(a0, mv);
 
     if ((((s32 (*)(s32))func_8012CBA4)(a0) & 0x6000) == 0) {
         s32 d;
@@ -233,7 +232,7 @@ void func_80186074(s32 a0) {
         /* $a0-pinned scopes: rematerialise &guess_g_CameraWsMatrix (lui/addiu) before EACH call */
         { register void *r4 __asm__("$4"); r4 = &guess_g_CameraWsMatrix; SetRotMatrix(r4); }  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-const-addr
         { void *r4; r4 = &guess_g_CameraWsMatrix; SetTransMatrix(r4); }
-        RotTransPers((s32)v, (s32)&sxy, &z, &flag);
+        RotTransPers(v, &sxy, &z, &flag);
         if (flag >= 0 && (u32)((*(u16 *)&sxy + 0x9F) & 0xFFFF) < 0x13F
                       && (u32)((*((u16 *)&sxy + 1) + 0x77) & 0xFFFF) < 0xEF) {
             s32 sx;                             /* screen X, then REUSED as the pan field */
@@ -291,7 +290,7 @@ void func_80186428(s32 a0) {
     sp10[0] = 0;
     sp10[1] = 0;
     sp10[2] = (((Unkstruct_801202A0 *)a0)->unkFC.h * -0x20000) / 0x24;
-    guess_SetVelocityXZFromLocal(a0, (s32)sp10);
+    guess_SetVelocityXZFromLocal(a0, sp10);
 
     *(s16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x12) += guess_TurnStepToTarget(a0, 0x10);
     ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u &= 0xFFF;
@@ -409,7 +408,6 @@ void func_80186428(s32 a0) {
  * at the call site (idiom 9).
  */
 
-extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_80186668(s32 a0) {
 
@@ -437,7 +435,7 @@ void func_80186668(s32 a0) {
             ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u & 0xFFF;
     }
 
-    guess_SetVelocityXZFromLocal(a0, (s32)D_801A6910);
+    guess_SetVelocityXZFromLocal(a0, D_801A6910);
 
     if ((((s32 (*)(s32))func_8012CBA4)(a0) & 0x6000) == 0) {
         s32 r2;
@@ -466,7 +464,7 @@ void func_80186668(s32 a0) {
             extern u8 D_800AF648_b __asm__("guess_g_CameraWsMatrix"); // Names ledger: config/names.tsv guess_g_CameraWsMatrix
             SetTransMatrix(&D_800AF648_b);
         }
-        RotTransPers((s32)L.v, (s32)L.sxy, &L.z, &L.flag);
+        RotTransPers(L.v, L.sxy, &L.z, &L.flag);
         if (L.flag >= 0 && (u32)((L.sxy[0] + 0x9F) & 0xFFFF) < 0x13F
                         && (u32)((L.sxy[1] + 0x77) & 0xFFFF) < 0xEF) {
             s32 x = (s16)L.sxy[0];
@@ -494,7 +492,7 @@ void func_801868D0(s32 a0) {
     s32 r;
     s32 v;
 
-    guess_SetVelocityXZFromLocal(a0, (s32)D_801A6910);
+    guess_SetVelocityXZFromLocal(a0, D_801A6910);
     *(s16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x12) += guess_TurnStepToTarget(a0, 0x10);
     ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u &= 0xFFF;
 
@@ -550,7 +548,6 @@ void func_801868D0(s32 a0) {
  * D_801B4168 / D_801A691C appear nowhere else in the TU (real dlabels in
  * asm/ov_SC02_026/data/tail.data.s:61984 / :47419); same canonical `extern s32` form
  * as the neighbouring D_801BD190 (TU:4385). */
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_80186A78(s32 a0) {
 
@@ -581,7 +578,7 @@ void func_80186A78(s32 a0) {
             extern u8 D_800AF648_b __asm__("guess_g_CameraWsMatrix"); // Names ledger: config/names.tsv guess_g_CameraWsMatrix
             SetTransMatrix(&D_800AF648_b);
         }
-        RotTransPers((s32)L.v, (s32)L.sxy, &L.z, &L.flag);
+        RotTransPers(L.v, L.sxy, &L.z, &L.flag);
         if (L.flag >= 0 && (u32)((L.sxy[0] + 0x9F) & 0xFFFF) < 0x13F
                         && (u32)((L.sxy[1] + 0x77) & 0xFFFF) < 0xEF) {
             s32 vol = (s16)L.sxy[0];
@@ -618,7 +615,7 @@ void func_80186A78(s32 a0) {
         ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = x - 0x8;
     }
 
-    guess_SetVelocityXZFromLocal(a0, (s32)&D_801A691C);
+    guess_SetVelocityXZFromLocal(a0, &D_801A691C);
     func_8012CBCC(a0);
 }
 
@@ -662,7 +659,7 @@ void func_80186CC4(s32 a0) {
         sp10[3] = -sp10[3];
     }
     sp10[2] = (sp10[2] + sp10[3]) >> 4;
-    guess_SetVelocityXZFromLocal(a0, (s32)sp10);
+    guess_SetVelocityXZFromLocal(a0, sp10);
 
     t = CAST_SIGN(s16, a0, 0xA);
     y = *(s16 *)&guess_g_PlayerPosY;
@@ -936,7 +933,7 @@ void func_8018745C(s32 a0) {
 
     if (((Unkstruct_801202A0 *)a0)->unk94 >= 8) {
         ((Unkstruct_801202A0 *)a0)->unkFE.h = 1;
-        guess_SetVelocityXZFromLocal(a0, (s32)D_801A662C);
+        guess_SetVelocityXZFromLocal(a0, D_801A662C);
         if ((((s32 (*)(s32))func_8012CBA4)(a0) & 0x6000) == 0) {
             sp10.vx = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3A;
             sp10.vy = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3E;
@@ -1014,7 +1011,7 @@ void func_8018767C(s32 *s0) {
     Data_t_8018767C buf_src, buf_dst;
     s32 v0;
 
-    guess_SetVelocityXZFromLocal((s32)s0, (s32)D_801A662C);
+    guess_SetVelocityXZFromLocal(s0, D_801A662C);
 
     v0 = ((s32 (*)(s32))func_8012CBA4)((s32)s0);
     if (v0 & 0x6000) {
@@ -1157,7 +1154,7 @@ void func_80187A98(s32 a0) {
 
     if ((((Unkstruct_801202A0 *)a0)->unk72 & 0x4000) != 0) {
         ((Unkstruct_801202A0 *)a0)->unk2 = 0xC;
-        guess_SetVelocityXZFromLocal(a0, (s32)D_801A6928);
+        guess_SetVelocityXZFromLocal(a0, D_801A6928);
         *(s16 *)(a0 + 0x16) = -0x8;
         guess_StartActorSequence(a0, (s32)D_801B2920);
         ((Unkstruct_801202A0 *)a0)->unk98 = 0x1;

@@ -31,7 +31,7 @@ s32 func_801749C8(Unkstruct_80126948 *param_1)
     in.vx = 0;
     in.vy = 0;
     in.vz = (s16)param_1->unk10.val;
-    ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)((s32)&m, (s32)&in, (s32)&out);
+    guess_RotTransSVWithMatrix(&m, &in, &out);
     param_1->unk3C.w.unk3C = out.vx;
     param_1->unk3C.w.unk40 = out.vy;
     param_1->unk3C.w.unk44 = out.vz;

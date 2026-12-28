@@ -488,7 +488,6 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
 
 void func_80182A78(s32 param_1, s32 param_2)
 {
-    extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
     extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
 
     s16 quad[4][4];
@@ -553,11 +552,11 @@ void func_80182A78(s32 param_1, s32 param_2)
             *(s32 *)(prim + 0x14) = 0;
             *(s32 *)prim = 0x8000000;
             *(s32 *)(prim + 0xC) = c1;
-            otz = RotTransPers((s32)&quad[0], (s32)(prim + 8), &p, &flag);
+            otz = RotTransPers(&quad[0], (prim + 8), &p, &flag);
 
-            RotTransPers((s32)&quad[1], (s32)(prim + 0x10), &p, &flag);
-            RotTransPers((s32)&quad[2], (s32)(prim + 0x18), &p, &flag);
-            RotTransPers((s32)&quad[3], (s32)(prim + 0x20), &p, &flag);
+            RotTransPers(&quad[1], (prim + 0x10), &p, &flag);
+            RotTransPers(&quad[2], (prim + 0x18), &p, &flag);
+            RotTransPers(&quad[3], (prim + 0x20), &p, &flag);
 
             AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + (otz * 4), prim);
             func_8012E28C(otz, 1);

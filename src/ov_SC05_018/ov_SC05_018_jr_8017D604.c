@@ -920,7 +920,7 @@ void func_80180220(s32 arg0, s32 arg1)
     svec_in.vx = 0;
     svec_in.vy = 0;
     svec_in.vz = ((Unkstruct_80126948 *)arg0)->unk10.val;
-    ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)((s32)&m1, (s32)&svec_in, (s32)&svec_out);
+    guess_RotTransSVWithMatrix(&m1, &svec_in, &svec_out);
 
     ((Unkstruct_80126948 *)arg0)->unk3C.w.unk3C = (s32)svec_out.vx;
     ((Unkstruct_80126948 *)arg0)->unk3C.w.unk40 = (s32)svec_out.vy;
@@ -1160,7 +1160,7 @@ void func_80180ACC(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     r[1] = st.x;
     r[2] = st.y;
     r[3] = st.z;
-    ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)((s32)out, arg2, arg3);
+    guess_RotTransSVWithMatrix(out, arg2, arg3);
     if (((Unkstruct_8001C9D0 *)*(s32 *)(arg0 + 0x20))->head.unk2C.u & 0x10) {
         ((SVECTOR *)arg3)->vx = ((SVECTOR *)arg3)->vx * ((Unkstruct_8001C9D0 *)*(s32 *)(arg0 + 0x20))->head.unk18.w.unk18.s >> 12;
         ((SVECTOR *)arg3)->vy = ((SVECTOR *)arg3)->vy * ((Unkstruct_8001C9D0 *)*(s32 *)(arg0 + 0x20))->head.unk18.w.unk1A.s >> 12;

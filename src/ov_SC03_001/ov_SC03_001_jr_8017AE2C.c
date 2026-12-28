@@ -14,7 +14,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern u16 D_801270C0;
-extern void func_800D23D0(void *a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8(void);
@@ -225,7 +224,6 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 #include "../shared/ov/spawn_list_unkDC.h"
 #undef SHARED_FN
 
-extern void func_800D23D0(void *a0);
 
 #define SHARED_FN func_8017C094
 #include "../shared/ov/camera_yaw_store.h"
@@ -295,7 +293,6 @@ extern void func_800D23D0(void *a0);
 
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void func_800D23D0(void *a0);
 
 #define SHARED_FN func_8017C374
 #include "../shared/ov/burst_at_camera_side.h"
@@ -431,7 +428,7 @@ void func_8017D734(s32 param_1) {
                 *(u16 *)(v1 + 0x12) = (u16)v0;
             }
             guess_UpdateActorModelMatrix(param_1);
-            guess_SetVelocityXZFromLocal(param_1, (s32)&D_8019102C);
+            guess_SetVelocityXZFromLocal(param_1, &D_8019102C);
           }
         }
     }
@@ -453,7 +450,7 @@ void func_8017D8A8(s32 param_1) {
     s32 v0;
     s32 s2;
 
-    guess_SetVelocityXZFromLocal(pv, (s32)&D_80191020);
+    guess_SetVelocityXZFromLocal(pv, &D_80191020);
     s0 = func_8012CBCC(pv);
     if (s0 & 0x6000) {
         *(s16 *)(pv + 0x16) = -4;
@@ -519,7 +516,7 @@ void func_8017DA48(s32 a0) {
             guess_StartActorSequence(a0, (s32)&D_801BE5E0);
             ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = 0xC00;
             guess_UpdateActorModelMatrix(a0);
-            guess_SetVelocityXZFromLocal(a0, (s32)&D_80191038);
+            guess_SetVelocityXZFromLocal(a0, &D_80191038);
             ((Unkstruct_801202A0 *)a0)->unk2 = 4;
             ((Unkstruct_801202A0 *)a0)->unk1C = 0x78;
             break;
@@ -580,7 +577,7 @@ void func_8017DCE4(s32 a0)
         return;
     }
 
-    do { guess_SetVelocityXZFromLocal(pv, (s32)&D_80191020); } while (0);
+    do { guess_SetVelocityXZFromLocal(pv, &D_80191020); } while (0);
     flags = func_8012CBCC(pv);
 
     if (flags & 0x6000) {
@@ -944,7 +941,7 @@ void func_8017EB98(s32 param_1)
     svec_in.vx = 0;
     svec_in.vy = 0;
     svec_in.vz = ((Unkstruct_80126948 *)param_1)->unk10.val;
-    ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)((s32)&m1, (s32)&svec_in, (s32)&svec_out);
+    guess_RotTransSVWithMatrix(&m1, &svec_in, &svec_out);
 
     ((Unkstruct_80126948 *)param_1)->unk3C.w.unk3C = (s32)svec_out.vx;
     ((Unkstruct_80126948 *)param_1)->unk3C.w.unk40 = (s32)svec_out.vy;
@@ -1491,7 +1488,6 @@ void func_8017FA18(s32 param_1) {
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern s32 RotTransPers(s32, s32, s32 *, s32 *);
 
 void func_8017FC00(void)
 {
@@ -1507,7 +1503,7 @@ void func_8017FC00(void)
     if (!(guess_g_FrameCounter & 1)) {
         SetRotMatrix(&guess_g_CameraWsMatrix);
         SetTransMatrix(&guess_g_CameraWsMatrix);
-        if (RotTransPers((s32)&D_80191968, (s32)&sxy, &pv, &flag) <= 0 || flag < 0) {
+        if (RotTransPers(&D_80191968, &sxy, &pv, &flag) <= 0 || flag < 0) {
             guess_RequestSound(4, 0x7E6);
         } else {
             x = *(u16 *)&sxy + 0xA0;

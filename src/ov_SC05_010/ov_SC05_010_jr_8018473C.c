@@ -163,7 +163,6 @@ void func_80184988(s32 param_1) {
  */
 void func_80184AA4(s32 arg0)
 {
-    extern s32 RotTransPers(s32 v, s32 sxy, s32 *p, s32 *flag);
     extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern struct { s32 a; s32 b[4]; } D_800A651C[];
 
@@ -255,9 +254,9 @@ void func_80184AA4(s32 arg0)
         }
         nxt[0] = ((Unkstruct_801202A0 *)obj)->unk4.i.hi.u + ((s3 * rcos(s4)) >> 12);
         nxt[2] = ((Unkstruct_801202A0 *)obj)->unkC.i.hi.u + ((s3 * rsin(s4)) >> 12);
-        otz = RotTransPers((s32)cur, (s32)(prim + 8), &pz, &flag);
+        otz = RotTransPers(cur, (prim + 8), &pz, &flag);
         if (otz > 0 && flag >= 0) {
-            if (RotTransPers((s32)nxt, (s32)(prim + 0xC), &pz, &flag) > 0 && flag >= 0) {
+            if (RotTransPers(nxt, (prim + 0xC), &pz, &flag) > 0 && flag >= 0) {
                 ot = D_800A651C[aD800B9A02].a + (otz << 2);
                 AddPrim(ot, prim);
                 prim += 0x10;
@@ -915,7 +914,7 @@ void func_80185D98(s32 a0) {
     sp10[0] = 0;
     sp10[1] = 0;
     sp10[2] = 0x40000;
-    guess_SetVelocityXZFromLocal(a0, (s32)sp10);
+    guess_SetVelocityXZFromLocal(a0, sp10);
     ((Unkstruct_801202A0 *)a0)->unk14.val = 0xFFF80000;
     for (i = 0; i < 3; i++) {
         s0 = guess_SpawnActorNoArg(0x2ED, a0);

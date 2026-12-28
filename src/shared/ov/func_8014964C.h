@@ -16,7 +16,7 @@ void func_8014964C(Unkstruct_80126B58 *param_1, s32 param_2) {
     pin = &in;
     mtx = param_1->unk20.val;
     m1 = mid;
-    ((void (*)(s32, SVECTOR *, s32 *))guess_RotTransSVWithMatrix)(mtx + 0x34, pin, m1);
+    guess_RotTransSVWithMatrix(mtx + 0x34, pin, m1);
     m1 = 0;
     m2 = mid;
     ((void (*)(s32 *, SVECTOR *))guess_WorldToScreenFlag)(m2, &out);

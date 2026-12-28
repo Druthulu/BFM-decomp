@@ -556,7 +556,6 @@ void func_8017E27C(void *a0)
 void func_8017E3F8(void *a0)
 {
     extern void RotTransSV(void *a0, void *a1, void *a2);
-    extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
     s32 s0 = (s32)a0;
     s16 v[4];
@@ -580,7 +579,7 @@ void func_8017E3F8(void *a0)
     RotTransSV(&D_801847E0, v, &flag);
     func_8012E32C();
 
-    CAST_ALIAS(s32, s0, 0xE0) = RotTransPers((s32)v, (s32)&sxy, &z, &flag);
+    CAST_ALIAS(s32, s0, 0xE0) = RotTransPers(v, &sxy, &z, &flag);
 
     t = *(u16 *)&sxy;
     f = flag;
@@ -655,7 +654,7 @@ void func_8017E508(s32 param_1) {
 
     guess_UpdateActorModelMatrix(param_1);
     ApplyMatrixLV(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x34,
-                  (s32)D_801847E8[((Unkstruct_801202A0 *)param_1)->extD.kcls_1e87b69413a8.unk102],
+                  D_801847E8[((Unkstruct_801202A0 *)param_1)->extD.kcls_1e87b69413a8.unk102],
                   param_1 + 0x10);
 
     {
@@ -671,7 +670,6 @@ void func_8017E508(s32 param_1) {
 
 #include "common.h"
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 extern s32 func_8012CC64(s32 a0, s32 a1);
 
 void func_8017E71C(void *a0) {
@@ -737,7 +735,7 @@ void func_8017E71C(void *a0) {
             v[1] = *(u16 *)(s0 + 0xA);
             v[2] = *(u16 *)(s0 + 0xE);
             func_8012E32C();
-            RotTransPers((s32)v, (s32)&sxy, &z, &flag);
+            RotTransPers(v, &sxy, &z, &flag);
             sx = (s16)*(u16 *)&sxy;
             pan = (sx + 0xA0) / 0x14;
             if (sx < 0) {

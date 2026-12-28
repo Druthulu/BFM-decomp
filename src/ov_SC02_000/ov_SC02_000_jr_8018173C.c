@@ -211,7 +211,7 @@ s32 func_80181E70(s32 param_1, s32 param_2, s32 param_3)
     vec.vy = 0;
     vec.vz = (s16)*(s32 *)(param_1 + 0x10);
 
-    ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)((s32)&mtx, (s32)&vec, (s32)&out);
+    guess_RotTransSVWithMatrix(&mtx, &vec, &out);
 
     *(s32 *)(param_1 + 0x3c) = (s32)out.vx;
     *(s32 *)(param_1 + 0x40) = (s32)out.vy;
@@ -1136,7 +1136,7 @@ void func_80184358(s32 p) {
     guess_UpdateActorModelMatrix(p);
 
     if (((Unkstruct_801202A0 *)p)->unkCC.val != 0) {
-        guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)p)->unk20.p + 0x34, (s32) &D_8018F034, (s32) &sv);
+        guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)p)->unk20.p + 0x34, &D_8018F034, &sv);
         ((Unkstruct_800B5BD8 *)*(s32 *)(p + 0xCC))->head.unk8.w.unk8.u = sv.vx;
         ((Unkstruct_800B5BD8 *)*(s32 *)(p + 0xCC))->head.unk8.w.unkA.u = sv.vy;
         ((Unkstruct_800B5BD8 *)*(s32 *)(p + 0xCC))->head.unk8.w.unkC.u = sv.vz;
@@ -1149,7 +1149,7 @@ void func_80184358(s32 p) {
     }
 
     if (((Unkstruct_801202A0 *)p)->unkD0.val != 0) {
-        guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)p)->unk20.p + 0x34, (s32) &D_8018F03C, (s32) &sv);
+        guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)p)->unk20.p + 0x34, &D_8018F03C, &sv);
         ((Unkstruct_800B5BD8 *)*(s32 *)(p + 0xD0))->head.unk8.w.unk8.u = sv.vx;
         ((Unkstruct_800B5BD8 *)*(s32 *)(p + 0xD0))->head.unk8.w.unkA.u = sv.vy;
         ((Unkstruct_800B5BD8 *)*(s32 *)(p + 0xD0))->head.unk8.w.unkC.u = sv.vz;
@@ -1205,16 +1205,16 @@ void func_8018453C(s32 param_1) {
 
     guess_UpdateActorModelMatrix(s5);
 
-    guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)s5)->unk20.p + 0x34, (s32)&D_8018F044, (s32)sp18);
-    guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)s5)->unk20.p + 0x34, (s32)&D_8018F04C, (s32)sp28);
-    guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)s5)->unk20.p + 0x34, (s32)&D_8018F054, (s32)sp10);
-    guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)s5)->unk20.p + 0x34, (s32)&D_8018F05C, (s32)sp20);
+    guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)s5)->unk20.p + 0x34, &D_8018F044, sp18);
+    guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)s5)->unk20.p + 0x34, &D_8018F04C, sp28);
+    guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)s5)->unk20.p + 0x34, &D_8018F054, sp10);
+    guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)s5)->unk20.p + 0x34, &D_8018F05C, sp20);
     ((void (*)(s32, s32, s32, s32))func_80185910)((s32)sp10, (s32)sp18, (s32)sp20, (s32)sp28);
 
-    guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)s5)->unk20.p + 0x34, (s32)&D_8018F044, (s32)sp18);
-    guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)s5)->unk20.p + 0x34, (s32)&D_8018F04C, (s32)sp28);
-    guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)s5)->unk20.p + 0x34, (s32)&D_8018F064, (s32)sp10);
-    guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)s5)->unk20.p + 0x34, (s32)&D_8018F06C, (s32)sp20);
+    guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)s5)->unk20.p + 0x34, &D_8018F044, sp18);
+    guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)s5)->unk20.p + 0x34, &D_8018F04C, sp28);
+    guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)s5)->unk20.p + 0x34, &D_8018F064, sp10);
+    guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)s5)->unk20.p + 0x34, &D_8018F06C, sp20);
     ((void (*)(s32, s32, s32, s32))func_80185910)((s32)sp10, (s32)sp18, (s32)sp20, (s32)sp28);
 
     ((Unkstruct_8001C9D0 *)*(s32 *)(s5 + 0x20))->head.unk10.w.unk12.u = 0xC00 - CAST_WIDTH(u16, s5, 0xDC);
@@ -1318,7 +1318,7 @@ void func_8018483C(s32 a0) {
         }
 
         *r = 0xFE60 - (*p & 0x1C);
-        guess_RotTransSVWithMatrix((s32)&D_801E8788, (s32)r - 4, (s32)buf);
+        guess_RotTransSVWithMatrix(&D_801E8788, (s32)r - 4, buf);
 
         sp.unk6.s = 0x3E;
         sp.unkA.s = 0;
@@ -1639,7 +1639,7 @@ void func_801855D4(s32 p) {
     guess_UpdateActorModelMatrix(p);
 
     if (((Unkstruct_801202A0 *)p)->unkCC.val != 0) {
-        guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)p)->unk20.p + 0x34, (s32) &D_8018F034, (s32) &sv);
+        guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)p)->unk20.p + 0x34, &D_8018F034, &sv);
         ((Unkstruct_800B5BD8 *)*(s32 *)(p + 0xCC))->head.unk8.w.unk8.u = sv.vx;
         ((Unkstruct_800B5BD8 *)*(s32 *)(p + 0xCC))->head.unk8.w.unkA.u = sv.vy;
         ((Unkstruct_800B5BD8 *)*(s32 *)(p + 0xCC))->head.unk8.w.unkC.u = sv.vz;
@@ -1652,7 +1652,7 @@ void func_801855D4(s32 p) {
     }
 
     if (((Unkstruct_801202A0 *)p)->unkD0.val != 0) {
-        guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)p)->unk20.p + 0x34, (s32) &D_8018F03C, (s32) &sv);
+        guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)p)->unk20.p + 0x34, &D_8018F03C, &sv);
         ((Unkstruct_800B5BD8 *)*(s32 *)(p + 0xD0))->head.unk8.w.unk8.u = sv.vx;
         ((Unkstruct_800B5BD8 *)*(s32 *)(p + 0xD0))->head.unk8.w.unkA.u = sv.vy;
         ((Unkstruct_800B5BD8 *)*(s32 *)(p + 0xD0))->head.unk8.w.unkC.u = sv.vz;

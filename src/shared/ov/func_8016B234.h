@@ -20,7 +20,7 @@ void func_8016B234(Unkstruct_8011D030 *param_1) {
     input[0] = param_1->unk4.i.hi.u;
     input[1] = param_1->unk8.i.hi.u;
     input[2] = param_1->unkC.i.hi.u;
-    RotTransPers((s32)input, (s32)out.xy, &out.sp1c, &out.flag);
+    RotTransPers(input, out.xy, &out.sp1c, &out.flag);
     if ((out.flag & 0xffffefff) == 0) {
         sxy = *(s32 *)out.xy;
         prim.v[0].vz = 0x10;

@@ -166,7 +166,7 @@ void func_800CB1EC(Unkstruct_8011D030 *a0) {
         out[1] = (v1 >> 9) - 0x30;
         out[2] = -0x50;
 
-        guess_RotTransSVWithMatrix((s32)&buf, (s32)out, (s32)out);
+        guess_RotTransSVWithMatrix(&buf, out, out);
 
         a0->unk4.i.hi.u = out[0];
         a0->unk8.i.hi.u = out[1];

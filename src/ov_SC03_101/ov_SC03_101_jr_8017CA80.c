@@ -766,7 +766,7 @@ void func_8017F6D8(s32 a0) {
                           func_8012B864(a0), 0x10);
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u =
             ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u + r;
-        guess_SetVelocityXZFromLocal(a0, (s32)D_80196804);
+        guess_SetVelocityXZFromLocal(a0, D_80196804);
         ((Unkstruct_801202A0 *)a0)->unk14.val =
             ((Unkstruct_801202A0 *)a0)->unk14.val +
             ((D_80126CB6 - CAST_SIGN(s16, a0, 0xA)) << 8);
@@ -814,7 +814,7 @@ void func_8017F8EC(s32 a0) {
                           func_8012B70C(sp10, (s16 *)(a0 + 0x88)), 4);
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u =
             ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u + r;
-        guess_SetVelocityXZFromLocal(a0, (s32)D_80196804);
+        guess_SetVelocityXZFromLocal(a0, D_80196804);
         ((Unkstruct_801202A0 *)a0)->unk14.val =
             ((Unkstruct_801202A0 *)a0)->unk14.val +
             ((CAST_SIGN(s16, a0, 0x8A) - CAST_SIGN(s16, a0, 0xA)) << 8);
@@ -2054,7 +2054,6 @@ void func_80181E60(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         D_8019DE8A[0] = arg2;
     }
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_80181F30(s32 a0) {
 
@@ -2067,7 +2066,7 @@ void func_80181F30(s32 a0) {
     guess_CopyVec3HighHalves(a0, pv);
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
-    RotTransPers((s32)pv, (s32)sxy, &pv[2], &pv[3]);
+    RotTransPers(pv, sxy, &pv[2], &pv[3]);
 
     D_8019DE84 = sxy[0];
     D_8019DE86 = sxy[1];
@@ -2495,7 +2494,6 @@ void func_8018253C(s32 a0) {
  * the two matched siblings do it.  D_8019C990 appears nowhere else in the TU.
  */
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_80182564(s32 a0) {
     u16 sxy[4];
@@ -2504,7 +2502,7 @@ void func_80182564(s32 a0) {
     *(V4_80182564 *)pv = D_8019C990;
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
-    RotTransPers(a0, (s32)sxy, &pv[2], &pv[3]);
+    RotTransPers(a0, sxy, &pv[2], &pv[3]);
     func_801825EC(sxy, pv, 0x10, 0x18);
 }
 
@@ -2545,7 +2543,6 @@ void func_80182658(void *a0, void *a1, s16 a2) {
     D_8019DD7C = (u32)a2 << 16;
 }
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_801826C8(s32 a0) {
 
@@ -2558,7 +2555,7 @@ void func_801826C8(s32 a0) {
     guess_CopyVec3HighHalves(a0, pv);
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
-    RotTransPers((s32)pv, (s32)sxy, &pv[2], &pv[3]);
+    RotTransPers(pv, sxy, &pv[2], &pv[3]);
 
     D_8019DD78 = sxy[0];
     D_8019DD7A = sxy[1];

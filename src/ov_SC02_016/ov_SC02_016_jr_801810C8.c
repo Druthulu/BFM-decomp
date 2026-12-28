@@ -11,7 +11,6 @@ extern void func_80147364(u16, s32);
 extern void func_80147364(u16 a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern void func_800D23D0(void *a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8(void);
@@ -199,7 +198,7 @@ void func_801815DC(s32 param_1) {
     vec[1] = D_8018864E << 8;
     vec[2] = D_80188650 << 8;
 
-    ApplyMatrixLV(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x34, (s32)vec, (s32)out);
+    ApplyMatrixLV(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x34, vec, out);
 
     out[0] += CAST_SIGN(s16, param_1, 0x6) << 8;
     out[1] += CAST_SIGN(s16, param_1, 0xA) << 8;

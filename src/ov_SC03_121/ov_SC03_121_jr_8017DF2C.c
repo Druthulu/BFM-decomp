@@ -32,7 +32,7 @@ void func_8017DF2C(s32 a0) {
         if (arr[2] < -0x20000) {
             arr[2] = -0x20000;
         }
-        guess_SetVelocityXZFromLocal((s32)s0, (s32)arr);
+        guess_SetVelocityXZFromLocal(s0, arr);
         if (t < 0x1001 && func_8012BDBC((s32)s0, 0x100) == 1) {
             guess_StartActorSequence((s32)s0, (s32)D_8018E58C);
             ((Unkstruct_801202A0 *)s0)->unk34 += 1;

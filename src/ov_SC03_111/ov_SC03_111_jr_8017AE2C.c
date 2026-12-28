@@ -14,7 +14,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern void func_800D23D0(void *a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
@@ -343,7 +342,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void func_800D23D0(void *a0);
 
 #define SHARED_FN func_8017CEE0
 #include "../shared/ov/burst_at_camera_side.h"
@@ -409,7 +407,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern void func_800D23D0(void *a0);
 
 /* 0x801DA0F0 has no symbol (it is interior to D_801DA084); the real relocs
  * in the .s are engData_801EB424/108/10C, with $s0 = engData_801EB424 - 0x14. */
@@ -484,7 +481,6 @@ void func_8017DD00(void *a0) {
 #include "../shared/ov/cls_0dc7d970a3a5.h"
 #undef SHARED_FN
 
-extern void func_800D23D0(void *a0);
 
 #define SHARED_FN func_8017DE74
 #include "../shared/ov/cls_efc4ec9f7e85.h"

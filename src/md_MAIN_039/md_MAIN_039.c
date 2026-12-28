@@ -337,7 +337,7 @@ void func_800CB860(Unkstruct_80126B58 *param_1) {
         }
 
         RotMatrixZYX((s32)&rot, (s32)&m);
-        ApplyMatrixLV((s32)&m, (s32)&vel, (s32)&vel);
+        ApplyMatrixLV(&m, &vel, &vel);
 
         param_1->unk10.val = vel.a;
         param_1->unk14 = vel.b;

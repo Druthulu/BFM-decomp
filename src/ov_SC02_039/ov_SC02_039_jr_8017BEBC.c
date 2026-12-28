@@ -824,7 +824,6 @@ void func_8017E794(void *a0)
 void func_8017E910(void *a0)
 {
     extern void RotTransSV(void *a0, void *a1, void *a2);
-    extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
     u16 input[3];
     Mat32_8017E910 m;
@@ -847,7 +846,7 @@ void func_8017E910(void *a0)
 
     func_8012E32C();
 
-    do { ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC02_039_8017E910.unkE0 = RotTransPers((s32)input, (s32)&sxy, &p, &flag); } while (0);  // !FAKE: do-while — scheduling barrier: keeps the sxy/flag stack loads after the unkE0 store (the Out_8017E910 struct reads did; T21.c21 permuter)
+    do { ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC02_039_8017E910.unkE0 = RotTransPers(input, &sxy, &p, &flag); } while (0);  // !FAKE: do-while — scheduling barrier: keeps the sxy/flag stack loads after the unkE0 store (the Out_8017E910 struct reads did; T21.c21 permuter)
 
     {
         u16 xy0 = sxy;
@@ -924,7 +923,7 @@ void func_8017EA20(s32 param_1) {
 
     guess_UpdateActorModelMatrix(param_1);
     ApplyMatrixLV(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x34,
-                  (s32)D_8019B5B4[((Unkstruct_801202A0 *)param_1)->extD.kSC02_039_8017EE9C.unk102],
+                  D_8019B5B4[((Unkstruct_801202A0 *)param_1)->extD.kSC02_039_8017EE9C.unk102],
                   param_1 + 0x10);
 
     {
@@ -973,7 +972,6 @@ void func_8017EA20(s32 param_1) {
  *     truncation to the single `andi $a1` that fills the jal delay slot.)
  */
 
-extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 /* field ORDER (not the call-arg order) reproduces sp+0x18/0x1C/0x20, exactly
  * as in the func_8017E910 sibling two definitions up in this TU. */
@@ -1043,7 +1041,7 @@ void func_8017EC34(s32 param_1)
             input[2] = ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u;
 
             func_8012E32C();
-            RotTransPers((s32)input, (s32)out.xy, &out.sp1c, &out.flag);
+            RotTransPers(input, out.xy, &out.sp1c, &out.flag);
 
             x = out.xy[0];
             r = (x + 0xA0) / 20;

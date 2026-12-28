@@ -11,9 +11,7 @@ extern s32 guess_TestGameFlag(s32);
 extern void *memcpy(void *, const void *, unsigned int);
 extern u16 D_801270C0;
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern s32 RotTransPers(s32, s32, s32 *, s32 *);
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 extern void *memcpy(void *, const void *, u32);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);

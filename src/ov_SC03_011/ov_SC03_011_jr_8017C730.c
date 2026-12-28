@@ -529,7 +529,7 @@ void aF8017E3F0(s32 param_1)
     vec.vy = 0;
     vec.vz = (s16)*(s32 *)(param_1 + 0x10);
 
-    guess_RotTransSVWithMatrix((s32)&mtx, (s32)&vec, (s32)&out);
+    guess_RotTransSVWithMatrix(&mtx, &vec, &out);
 
     *(s32 *)(param_1 + 0x3c) = (s32)out.vx;
     *(s32 *)(param_1 + 0x40) = (s32)out.vy;
@@ -889,14 +889,14 @@ void func_8017ECD4(s32 a0) {
             obj->unk34.i.lo.u = 0x7001;
             m = D_800AE620;
             RotMatrixY(i << 8, mp);
-            ApplyMatrixLV((s32)mp, (s32)&va, (u8 *)obj + 0x10);
+            ApplyMatrixLV(mp, &va, (u8 *)obj + 0x10);
             guess_AddVelocityToPos((void *)obj);
         }
         obj = func_80132EF4(a0, 0x22);
         if (obj != 0) {
             obj->unk34.i.lo.u = 0x7003;
             RotMatrixY((i << 8) + 0x80, &m);
-            ApplyMatrixLV((s32)&m, (s32)&vb, (u8 *)obj + 0x10);
+            ApplyMatrixLV(&m, &vb, (u8 *)obj + 0x10);
             guess_AddVelocityToPos((void *)obj);
         }
     }
@@ -1074,7 +1074,7 @@ void func_8017F370(s32 arg0) {
         (ratan2(-(s32)((Unkstruct_8011DB30 *)arg0)->unkC.i.hi.s, (s32)((Unkstruct_8011DB30 *)arg0)->unk4.i.hi.s) + 0x400) & 0xFFF;
 
     RotMatrixZYX(((Unkstruct_8011DB30 *)arg0)->unk20.val + 0x10, (s32)&m);
-    ApplyMatrixLV((s32)&m, (s32)&v, arg0 + 0x10);
+    ApplyMatrixLV(&m, &v, arg0 + 0x10);
 }
 
 

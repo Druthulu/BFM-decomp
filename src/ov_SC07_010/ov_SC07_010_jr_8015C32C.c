@@ -1593,7 +1593,6 @@ extern void *memcpy(void *dst, const void *src, unsigned int n);
 // it a callee-saved pseudo, cse.c:6776-6803 / invalidate_for_call :1725); block 2 as plain single-use temps (a reused
 // temp dies twice and is refused by local-alloc.c:472). Full reading: scratch:P36/agents/ov_SC04_011__func_801670E4/mechanism.md
 
-extern void func_800D23D0(void *a0);
 
 #include "../shared/ov/func_801670E4.h"
 
@@ -1647,7 +1646,6 @@ extern int guess_TestGameFlag(int);
 
 #include "../shared/ov/func_80167DBC.h"
 
-extern void func_800D23D0(void *a0);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 #include "../shared/ov/func_80168070.h"
 
@@ -1755,7 +1753,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern void func_800D23D0(void *a0);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 #include "../shared/ov/func_80169058.h"
 
@@ -1792,7 +1789,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern void func_800D23D0(void *a0);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 #include "../shared/ov/func_8016986C.h"
 
@@ -1855,7 +1851,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 #include "../shared/ov/func_8016A1CC.h"
 
-extern void func_800D23D0(void *a0);
 
 #include "../shared/ov/func_8016A290.h"
 

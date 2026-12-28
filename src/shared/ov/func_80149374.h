@@ -12,7 +12,7 @@ void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1)
     {
         void *q = &sp18;
         void *q2;
-        ((void (*)(s32, void*, void*))guess_RotTransSVWithMatrix)(arg0->unk20.val + 0x34, &sp10, q);
+        guess_RotTransSVWithMatrix(arg0->unk20.val + 0x34, &sp10, q);
         q = 0;
         q2 = &sp18;
         ((void (*)(void*, void *))func_80015954)(q2, arg1);

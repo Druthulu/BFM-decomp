@@ -625,8 +625,8 @@ void func_80185A0C(s32 arg0)
     RotTransSV(&D_80190470, &buf1, &buf3);
     RotTransSV(&D_80190478, &buf2, &buf3);
 
-    guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)arg0)->unk20.p + 0x34, (s32)&buf1, (s32)&D_801EAC70);
-    guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)arg0)->unk20.p + 0x34, (s32)&buf2, (s32)&D_801EAC78);
+    guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)arg0)->unk20.p + 0x34, &buf1, &D_801EAC70);
+    guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)arg0)->unk20.p + 0x34, &buf2, &D_801EAC78);
 }
 
 
@@ -937,7 +937,7 @@ void func_801863B8(s32 a0) {
             break;
         }
         ((Unkstruct_801202A0 *)a0)->unk34 = 2;
-        guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)a0)->unk20.p + 0x34, (s32)D_80190538, (s32)sp);
+        guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)a0)->unk20.p + 0x34, D_80190538, sp);
         for (s1 = -0x200; s1 < 0x300; s1 += 0x200) {
             obj = guess_SpawnActor(0x265, 1, a0);
             if (obj != 0) {
@@ -1054,7 +1054,7 @@ void func_80186A74(s32 a0) {
     case 1:
         if (((Unkstruct_801202A0 *)a0)->unk94 == 0xF) {
             ((Unkstruct_801202A0 *)a0)->unk34 = 2;
-            guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)a0)->unk20.p + 0x34, (s32)D_80190540, (s32)sp10);
+            guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)a0)->unk20.p + 0x34, D_80190540, sp10);
             s0 = guess_SpawnActor(0x265, 3, a0);
             if (s0 != 0) {
                 *(u16 *)(s0->unk20.val + 0x14) =
@@ -3024,7 +3024,6 @@ void func_8018A6A4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         D_801EADEA[0] = arg2;
     }
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_8018A774(s32 a0) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
@@ -3036,7 +3035,7 @@ void func_8018A774(s32 a0) {
     guess_CopyVec3HighHalves(a0, pv);
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
-    RotTransPers((s32)pv, (s32)sxy, &pv[2], &pv[3]);
+    RotTransPers(pv, sxy, &pv[2], &pv[3]);
 
     D_801EADE4 = sxy[0];
     D_801EADE6 = sxy[1];
@@ -3456,7 +3455,6 @@ void func_8018AD80(s32 a0) {
  * the two matched siblings do it.  D_801E94F8 appears nowhere else in the TU.
  */
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_8018ADA8(s32 a0) {
     u16 sxy[4];
@@ -3465,7 +3463,7 @@ void func_8018ADA8(s32 a0) {
     *(V4_SC03_014_8018ADA8 *)pv = D_801E94F8;
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
-    RotTransPers(a0, (s32)sxy, &pv[2], &pv[3]);
+    RotTransPers(a0, sxy, &pv[2], &pv[3]);
     func_8018AE30(sxy, pv, 0x10, 0x18);
 }
 
@@ -3501,7 +3499,6 @@ void func_8018AE9C(void *a0, void *a1, s16 a2) {
     D_801EACDC = (u32)a2 << 16;
 }
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_8018AF0C(s32 a0) {
 
@@ -3511,7 +3508,7 @@ void func_8018AF0C(s32 a0) {
     guess_CopyVec3HighHalves(a0, pv);
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
-    RotTransPers((s32)pv, (s32)sxy, &pv[2], &pv[3]);
+    RotTransPers(pv, sxy, &pv[2], &pv[3]);
 
     D_801EACD8 = sxy[0];
     D_801EACDA = sxy[1];

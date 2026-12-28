@@ -10,7 +10,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern void func_800D23D0(void *a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8(void);
@@ -201,7 +200,7 @@ void func_80187178(s32 param_1) {
     vec[1] = D_801D61DE << 8;
     vec[2] = D_801D61E0 << 8;
 
-    ApplyMatrixLV(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x34, (s32)vec, (s32)out);
+    ApplyMatrixLV(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x34, vec, out);
 
     out[0] = out[0] + (CAST_SIGN(s16, param_1, 0x6) << 8);
     out[1] = out[1] + (CAST_SIGN(s16, param_1, 0xA) << 8);

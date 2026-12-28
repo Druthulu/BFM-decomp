@@ -36,7 +36,6 @@ extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerP
 
 extern void func_80015954(SVECTOR *, s32 *);
 extern void ApplyMatrixSV(void *, void *, void *);
-extern void RotMatrixYXZ(void *, void *);
 extern void func_800CAEB0(Unkstruct_80126B58 *);
 extern void func_800CAFAC(Unkstruct_80126B58 *);
 extern void func_800CB008(s32 *);
@@ -45,8 +44,7 @@ extern void func_800CB3F0(Ent_80164930_80164930 *);
 extern void func_800CB4AC(void);
 extern void func_800CBAA4(Unkstruct_8011D030 *);
 extern void func_800CBB38(Unkstruct_8011D030 *, void *);
-extern void func_800D23D0(s16 *);
-extern void guess_RotTransSVWithMatrix(s32, s32, s32);
+extern void guess_RotTransSVWithMatrix(MATRIX *, SVECTOR *, SVECTOR *);
 extern s32 func_80146578(void);
 extern void *guess_AllocSpriteObject(void);
 extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32, void *, s32, s32);

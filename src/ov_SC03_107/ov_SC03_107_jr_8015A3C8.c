@@ -30,7 +30,6 @@ extern s32 D_8011F9D0;
 extern s32 D_80127090;
 extern s32 D_80127094;
 extern s32 D_80127098;
-void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 s32 func_8012EF70(s32 a0, Vec3s *a1);
 extern s32 guess_TestGameFlag(s32 a0);
 extern void func_801577C8(Unkstruct_80126B58 *);

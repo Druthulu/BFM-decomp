@@ -210,7 +210,7 @@ void func_800CB574(Unkstruct_8011D030 *param_1) {
         arr[2] = 0x1800;
         arr[1] = 0x1800;
         arr[0] = 0x1800;
-        ((void (*)(void *, void *))func_80017DC4)(arr, mat);
+        func_80017DC4(arr, mat);
         RotMatrixZ(rand() & 0xFFF, mat);
         MulMatrix0(src->unk20.val + 0x34, mat, (u8 *)iVar2 + 0x34);
 

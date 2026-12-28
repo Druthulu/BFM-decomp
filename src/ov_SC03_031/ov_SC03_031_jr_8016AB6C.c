@@ -12,7 +12,6 @@ extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern void func_800D23D0(void *a0);
 extern Blk20 D_800AE620;
 
 
@@ -28,7 +27,6 @@ extern Blk20 D_800AE620;
 
 #include "../shared/ov/func_8016B114.h"
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 #include "../shared/ov/func_8016B234.h"
 
@@ -301,7 +299,6 @@ extern void ApplyMatrixSV(void *a, void *b, void *c);
 #undef SHARED_FN
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void func_800D23D0(void *a0);
 
 #include "../shared/ov/func_8016DC20.h"
 

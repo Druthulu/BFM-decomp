@@ -4,11 +4,8 @@
 
 extern s32 guess_TestGameFlag(s32);
 extern MATRIX D_800AE620;
-extern s32 RotTransPers(s32, s32, s32 *, s32 *);
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 extern void func_80015954(SVECTOR *a0, s32 a1);
-extern s32 RotTransPers(s32, s32, s32*, s32*);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
@@ -19,7 +16,6 @@ void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 void guess_FreeActor(Unkstruct_801202A0 *a0);
 s32 func_8012C098(Unkstruct_801202A0 *param_1);
 void func_8012F038(MATRIX *param_1, short *param_2, short *param_3);
-void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s16 g_PlayerHp;
 void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
@@ -36,7 +32,6 @@ s32 func_801497A8(Unkstruct_80126B58 *a0);
 void func_80149864(void);
 s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-extern void func_800D23D0(void *a0);
 void func_80168BDC(Unkstruct_8011D030 *param_1, s32 param_2, s32 param_3, s32 param_4);
 
 #include "../shared/ov/func_8016AE5C.h"
@@ -46,7 +41,6 @@ void func_80168BDC(Unkstruct_8011D030 *param_1, s32 param_2, s32 param_3, s32 pa
 
 #include "../shared/ov/func_8016B114.h"
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 #include "../shared/ov/func_8016B234.h"
 
@@ -230,7 +224,6 @@ extern void func_80015954(SVECTOR *a0, s32 a1);
 
 #include "../shared/ov/func_8016C374.h"
 
-extern void func_800D23D0(void *a0);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
 // @class: regalloc-order
@@ -261,7 +254,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 #include "../shared/ov/func_8016CBC0.h"
 
-extern void func_800D23D0(void *a0);
 
 
 #include "../shared/ov/func_8016CF04.h"
@@ -338,7 +330,6 @@ s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 #include "../shared/ov/cls_389779e86bfc.h"
 #undef SHARED_FN
 
-extern void func_800D23D0(void *a0);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
 /* $v0 at exit: result of guess_FreeSmallObject or addiu $v0, $v0, 0x1 at ov_SC02_037:0x8016DE70; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x264, ov_SC02_037 objdump */

@@ -93,7 +93,6 @@ void func_8017EEC4(void) {
  */
 #include "common.h"
 
-extern s32 RotTransPers(s32, s32, s32 *, s32 *);
 extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 void func_8017EF94(V_8017EEC4 *arg0, s32 arg1) {
@@ -135,7 +134,7 @@ void func_8017EF94(V_8017EEC4 *arg0, s32 arg1) {
     sx = sp30.vx;
     sy = sp30.vy;
 
-    r = RotTransPers((s32)&D_8018890C[arg1][0], (s32)&out[0], &p, &flag);
+    r = RotTransPers(&D_8018890C[arg1][0], &out[0], &p, &flag);
     total = r;
     q = &D_801B1B58;
     h = 0x28;
@@ -145,7 +144,7 @@ void func_8017EF94(V_8017EEC4 *arg0, s32 arg1) {
     if (r <= 0) {
         return;
     }
-    r = RotTransPers((s32)&D_8018890C[arg1][1], (s32)&out[1], &p, &flag);
+    r = RotTransPers(&D_8018890C[arg1][1], &out[1], &p, &flag);
     total += r;
     if (flag < 0) {
         return;
@@ -153,7 +152,7 @@ void func_8017EF94(V_8017EEC4 *arg0, s32 arg1) {
     if (r <= 0) {
         return;
     }
-    r = RotTransPers((s32)&D_8018890C[arg1][2], (s32)&out[2], &p, &flag);
+    r = RotTransPers(&D_8018890C[arg1][2], &out[2], &p, &flag);
     total += r;
     if (flag < 0) {
         return;
@@ -161,7 +160,7 @@ void func_8017EF94(V_8017EEC4 *arg0, s32 arg1) {
     if (r <= 0) {
         return;
     }
-    r = RotTransPers((s32)&D_8018890C[arg1][3], (s32)&out[3], &p, &flag);
+    r = RotTransPers(&D_8018890C[arg1][3], &out[3], &p, &flag);
     total += r;
     if (flag < 0) {
         return;
@@ -369,7 +368,6 @@ void func_8017F664(s32 a0, s32 a1) {
 
 /* LINE_F2 packet, 0x10 bytes: tag(4) + rgb/code(4, code byte at +3) + xy0(4) + xy1(4). */
 
-extern s32 RotTransPers(s32, s32, s32 *, s32 *);
 extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
@@ -386,9 +384,9 @@ void func_8017F788(void* param_1, void* param_2, s32 param_3)
     obj->unk0.v1.unk0 = 0x03000000;
     func_8012E32C();
 
-    otz = RotTransPers(param_1, (s32)&obj->x0, &p, &flag);
+    otz = RotTransPers(param_1, &obj->x0, &p, &flag);
     if (otz > 0 && flag >= 0) {
-        if (RotTransPers(param_2, (s32)&obj->x1, &p, &flag) > 0 && flag >= 0) {
+        if (RotTransPers(param_2, &obj->x1, &p, &flag) > 0 && flag >= 0) {
             otz = func_801823D4(otz, -0x1A);
             AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4, obj);
             func_8012E28C(otz, 1);
@@ -522,7 +520,6 @@ void func_8017F9D8(s32 param_1) {
 
 extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
 
-extern s32 RotTransPers(s32, s32, s32 *, s32 *);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 void func_8017FB50(s32 arg0, s32 arg1)
@@ -562,10 +559,10 @@ void func_8017FB50(s32 arg0, s32 arg1)
     {
         register s32 *flag_out __asm__("$17") = (s32 *)&v[3] + 1;  // !FAKE: pin $17 — NEEDED DIFFERS (P36 rung B tus9) wall:greg-priority
         register s32 *p_out __asm__("$18") = (s32 *)&v[3];  // !FAKE: pin $18 — NEEDED DIFFERS (P36 rung B tus9) wall:greg-priority
-        tmp = RotTransPers((s32)&base, (s32)((u8 *)obj + 8), p_out, flag_out);
-        RotTransPers((s32)&v[0], (s32)((u8 *)obj + 0xC), p_out, flag_out);
-        RotTransPers((s32)&v[1], (s32)((u8 *)obj + 0x10), p_out, flag_out);
-        RotTransPers((s32)&v[2], (s32)((u8 *)obj + 0x14), p_out, flag_out);
+        tmp = RotTransPers(&base, ((u8 *)obj + 8), p_out, flag_out);
+        RotTransPers(&v[0], ((u8 *)obj + 0xC), p_out, flag_out);
+        RotTransPers(&v[1], ((u8 *)obj + 0x10), p_out, flag_out);
+        RotTransPers(&v[2], ((u8 *)obj + 0x14), p_out, flag_out);
     }
 
     idx = func_801823D4(tmp, -0x1A);
@@ -1667,7 +1664,6 @@ void func_801817A8(void)
 
 extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s32 RotTransPers(s32, s32, s32 *, s32 *);
 
 void func_801818D8(u16 *pv, s32 arg1, s32 n, s32 col) {
 
@@ -1712,10 +1708,10 @@ void func_801818D8(u16 *pv, s32 arg1, s32 n, s32 col) {
             q->unk0.v0.w[5] = q->unk0.v0.w[7] = 0;
             *((u8 *)q + 7) = 0x3A;   /* POLY_G4 | semi-transparent */
             q->unk0.v0.w[0] = 0x08000000;     /* 8 words */
-            otz = RotTransPers((s32)&sv[0], (s32)&q->unk0.v0.w[2], &p, &flag);
-            RotTransPers((s32)&sv[1], (s32)&q->unk0.v0.w[4], &p, &flag);
-            RotTransPers((s32)&sv[2], (s32)&q->unk0.v0.w[6], &p, &flag);
-            RotTransPers((s32)&sv[3], (s32)&q->unk0.v0.w[8], &p, &flag);
+            otz = RotTransPers(&sv[0], &q->unk0.v0.w[2], &p, &flag);
+            RotTransPers(&sv[1], &q->unk0.v0.w[4], &p, &flag);
+            RotTransPers(&sv[2], &q->unk0.v0.w[6], &p, &flag);
+            RotTransPers(&sv[3], &q->unk0.v0.w[8], &p, &flag);
             otz = func_801823D4(otz, -0x1A);
             AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4, q);
             func_8012E28C(otz, 1);
@@ -1859,9 +1855,9 @@ void func_80181E08(Unkstruct_80181E08 *ring) {
         *(s32 *)&g3->r0 = *(s32 *)&g3->r1 = *(s32 *)&g3->r2 = fadeColor;
         setcode(g3, 0x32); /* POLY_G3, semi-transparent */
         g3->tag = 6 << 24;
-        otz = RotTransPers((s32)&inner[i], (s32)&g3->x0, &p, &flag);
-        RotTransPers((s32)&inner[(i + 1) % 12], (s32)&g3->x1, &p, &flag);
-        RotTransPers((s32)&ring->unkF4, (s32)&g3->x2, &p, &flag);
+        otz = RotTransPers(&inner[i], &g3->x0, &p, &flag);
+        RotTransPers(&inner[(i + 1) % 12], &g3->x1, &p, &flag);
+        RotTransPers(&ring->unkF4, &g3->x2, &p, &flag);
         otz = func_801823D4(otz, -26);
         AddPrim((s32)&aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org[otz], g3);
         func_8012E28C(otz, mode);

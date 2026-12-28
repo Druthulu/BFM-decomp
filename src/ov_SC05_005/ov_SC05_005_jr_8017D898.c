@@ -1087,8 +1087,8 @@ s32 func_8018093C(void *a0) {
     SVECTOR buf1;
     SVECTOR buf2;
 
-    guess_RotTransSVWithMatrix((s32)guess_g_PlayerModelPtr + 0x34, (s32)&D_801A61C8, (s32)&buf1);
-    guess_RotTransSVWithMatrix((s32)guess_g_PlayerModelPtr + 0x34, (s32)&D_801A61C8 + 8, (s32)&buf2);
+    guess_RotTransSVWithMatrix((s32)guess_g_PlayerModelPtr + 0x34, &D_801A61C8, &buf1);
+    guess_RotTransSVWithMatrix((s32)guess_g_PlayerModelPtr + 0x34, (s32)&D_801A61C8 + 8, &buf2);
     if (func_80135888(((Unkstruct_801202A0 *)a0)->unk20.p, ((Unkstruct_801202A0 *)a0)->unk58, (s32)&buf1, (s32)&buf2) != 0) {
         guess_SetPlayerHit(1, 1, *(s16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x12), 0x20, (s32)&buf2, (s32)&guess_g_BoxHitNormalX);
         return 1;
@@ -1605,7 +1605,7 @@ void func_801819C0(s32 arg0) {
     v.vz = -0x60000 - ((t5 % 4) << 16);
 
     RotMatrixZYX((s32)&sv, (s32)&m);
-    ApplyMatrixLV((s32)&m, (s32)&v, arg0 + 0x10);
+    ApplyMatrixLV(&m, &v, arg0 + 0x10);
 
     ((Unkstruct_8011DB30 *)arg0)->unk1C.s = 0x2D;
     ((Unkstruct_8011DB30 *)arg0)->unk2.u = ((Unkstruct_8011DB30 *)arg0)->unk2.u + 1;

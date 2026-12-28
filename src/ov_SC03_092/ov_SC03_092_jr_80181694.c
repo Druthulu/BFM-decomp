@@ -326,7 +326,7 @@ void func_80182434(s32 a0) {
                           func_8012B864(a0), 0x10);
         ((RenderHead *)*(s32 *)(a0 + 0x20))->unk10.w.unk12.u =
             ((RenderHead *)*(s32 *)(a0 + 0x20))->unk10.w.unk12.u + r;
-        guess_SetVelocityXZFromLocal(a0, (s32)D_801AD68C);
+        guess_SetVelocityXZFromLocal(a0, D_801AD68C);
         ((Unkstruct_801202A0 *)a0)->unk14.val =
             ((Unkstruct_801202A0 *)a0)->unk14.val +
             ((D_80126CB6 - CAST_SIGN(s16, a0, 0xA)) << 8);
@@ -374,7 +374,7 @@ void func_80182648(s32 a0) {
                           func_8012B70C(sp10, (s16 *)(a0 + 0x88)), 4);
         ((RenderHead *)*(s32 *)(a0 + 0x20))->unk10.w.unk12.u =
             ((RenderHead *)*(s32 *)(a0 + 0x20))->unk10.w.unk12.u + r;
-        guess_SetVelocityXZFromLocal(a0, (s32)D_801AD68C);
+        guess_SetVelocityXZFromLocal(a0, D_801AD68C);
         ((Unkstruct_801202A0 *)a0)->unk14.val =
             ((Unkstruct_801202A0 *)a0)->unk14.val +
             ((CAST_SIGN(s16, a0, 0x8A) - CAST_SIGN(s16, a0, 0xA)) << 8);

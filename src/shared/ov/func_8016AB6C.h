@@ -70,7 +70,7 @@ lout:
         sp10.vx = arg0->unk4.i.hi.u;
         sp10.vy = arg0->unk8.i.hi.u - 0x18;
         sp10.vz = arg0->unkC.i.hi.u;
-        func_800D20C0((Vec3s *)&sp10, &sp18, 6);
+        func_800D20C0(&sp10, &sp18, 6);
         arg0->unk4.i.hi.u = sp10.vx;
         arg0->unk8.i.hi.u = sp10.vy;
         arg0->unkC.i.hi.u = sp10.vz;

@@ -13,7 +13,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
-extern void func_800D23D0(void *a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
@@ -244,7 +243,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern void func_800D23D0(void *a0);
 
 /* 0x801DA0F0 has no symbol (it is interior to D_801DA084); the real relocs
  * in the .s are engData_801EB424/108/10C, with $s0 = engData_801EB424 - 0x14. */
@@ -275,7 +273,6 @@ extern void func_800D23D0(void *a0);
 #include "../shared/ov/cls_0dc7d970a3a5.h"
 #undef SHARED_FN
 
-extern void func_800D23D0(void *a0);
 
 #define SHARED_FN func_8017D994
 #include "../shared/ov/cls_efc4ec9f7e85.h"
@@ -856,7 +853,7 @@ void func_8017F65C(s32 param_1) {
         }
 
         RotMatrixZYX((s32)&rot, (s32)&m);
-        ApplyMatrixLV((s32)&m, (s32)&vel, (s32)&vel);
+        ApplyMatrixLV(&m, &vel, &vel);
 
         ((Unkstruct_80126B58 *)param_1)->unk10.val = vel.a;
         ((Unkstruct_80126B58 *)param_1)->unk14 = vel.b;
@@ -1622,7 +1619,7 @@ void func_80180FF8(void *param_1) {
     vec[1] = D_80192E66 << 8;
     vec[2] = D_80192E68 << 8;
     p0 = *(s32 *)(param_1 + 0x20);
-    ApplyMatrixLV(p0 + 0x34, (s32)vec, (s32)out);
+    ApplyMatrixLV(p0 + 0x34, vec, out);
 
     out[0] += *(s16 *)(param_1 + 0x6) << 8;
     out[1] += *(s16 *)(param_1 + 0xA) << 8;
@@ -2839,7 +2836,7 @@ void func_8018359C(void *a0) {
             s32 buf[8];
 
             func_8012EC04((s32)a0, 0, buf);
-            ((void (*)(s32 *, u8 *, u16 *))guess_RotTransSVWithMatrix)(buf, D_801A8C64, out);
+            guess_RotTransSVWithMatrix(buf, D_801A8C64, out);
 
             s.f6 = 0x23E;
             s.f0 = out[0];

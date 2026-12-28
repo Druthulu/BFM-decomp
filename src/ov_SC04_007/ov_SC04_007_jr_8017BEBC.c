@@ -21,7 +21,6 @@ extern s32 guess_TestGameFlag(s32 a0);
 /* canonical TU type (engine_core) — read via *(u16*) cast */
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32);
-extern void func_800D23D0(void *a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8(void);
@@ -86,7 +85,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern void func_800D23D0(void *a0);
 
 /* 0x801DA0F0 has no symbol (it is interior to D_801DA084); the real relocs
  * in the .s are engData_801EB424/108/10C, with $s0 = engData_801EB424 - 0x14. */
@@ -117,7 +115,6 @@ extern void func_800D23D0(void *a0);
 #include "../shared/ov/cls_0dc7d970a3a5.h"
 #undef SHARED_FN
 
-extern void func_800D23D0(void *a0);
 
 #define SHARED_FN func_8017D994
 #include "../shared/ov/cls_efc4ec9f7e85.h"
@@ -1322,7 +1319,6 @@ void func_8018084C(void *arg0, s32 arg1) {
 
 void func_80180894(s32 param_1, s32 param_2)
 {
-    extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
     extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
 
     s16 quad[4][4];
@@ -1387,11 +1383,11 @@ void func_80180894(s32 param_1, s32 param_2)
             *(s32 *)(prim + 0x14) = 0;
             *(s32 *)prim = 0x8000000;
             *(s32 *)(prim + 0xC) = c1;
-            otz = RotTransPers((s32)&quad[0], (s32)(prim + 8), &p, &flag);
+            otz = RotTransPers(&quad[0], (prim + 8), &p, &flag);
 
-            RotTransPers((s32)&quad[1], (s32)(prim + 0x10), &p, &flag);
-            RotTransPers((s32)&quad[2], (s32)(prim + 0x18), &p, &flag);
-            RotTransPers((s32)&quad[3], (s32)(prim + 0x20), &p, &flag);
+            RotTransPers(&quad[1], (prim + 0x10), &p, &flag);
+            RotTransPers(&quad[2], (prim + 0x18), &p, &flag);
+            RotTransPers(&quad[3], (prim + 0x20), &p, &flag);
 
             AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + (otz * 4), prim);
             func_8012E28C(otz, 1);
@@ -1844,7 +1840,7 @@ void func_801817E4(s32 a0) {
         sv[2] = 0x20;
         ApplyMatrixSV((void *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x34), sv, sv);
         func_8012EC04(a0, 7, buf);
-        ((void (*)(s32 *, u8 *, u16 *))guess_RotTransSVWithMatrix)(buf, D_800D3918, out);
+        guess_RotTransSVWithMatrix(buf, D_800D3918, out);
         s.unk0.s = out[0] + sv[0];
         s.unk2.s = out[1];
         s.unk4.s = out[2] + sv[2];
@@ -1957,9 +1953,9 @@ s32 func_80181C0C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     SVec_801861D0_80181C0C vecC;
 
     func_8012EC04(arg0, arg2, buf1);
-    guess_RotTransSVWithMatrix((s32)buf1, arg1, (s32)&vecA);
-    guess_RotTransSVWithMatrix((s32)buf1, arg1 + 8, (s32)&vecB);
-    guess_RotTransSVWithMatrix((s32)buf1, arg1 + 0x10, (s32)&vecC);
+    guess_RotTransSVWithMatrix(buf1, arg1, &vecA);
+    guess_RotTransSVWithMatrix(buf1, arg1 + 8, &vecB);
+    guess_RotTransSVWithMatrix(buf1, arg1 + 0x10, &vecC);
     CAST_WIDTH(SVec_801861D0_80181C0C, arg0, 0xFC) = vecC;
     CAST_WIDTH(SVec_801861D0_80181C0C, arg0, 0x104) = vecB;
     if (func_80135888((s32)guess_g_PlayerModelPtr, (s32)D_80126B90, (s32)&vecA, (s32)&vecB) != 0) {
@@ -1975,8 +1971,8 @@ s32 func_80181D2C(s32 arg0) {
     s32 buf1[2];
     s32 buf2[2];
 
-    ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)((s32)guess_g_PlayerModelPtr + 0x34, (s32)D_8019822C, (s32)buf1);
-    ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)((s32)guess_g_PlayerModelPtr + 0x34, (s32)(D_8019822C + 8), (s32)buf2);
+    guess_RotTransSVWithMatrix((s32)guess_g_PlayerModelPtr + 0x34, D_8019822C, buf1);
+    guess_RotTransSVWithMatrix((s32)guess_g_PlayerModelPtr + 0x34, (D_8019822C + 8), buf2);
     if (func_80135888(((Unkstruct_801202A0 *)arg0)->unk20.p, ((Unkstruct_801202A0 *)arg0)->unk58, (s32)buf1, (s32)buf2) != 0) {
         guess_SetPlayerHit(1, 0x18, *(s16 *)(((Unkstruct_801202A0 *)arg0)->unk20.p + 0x12), 0x18, (s32)buf2, (s32)&guess_g_BoxHitNormalX);
         return 1;
@@ -2076,7 +2072,7 @@ void func_80181DE0(s32 a0) {
         ref.c = (s32)0xFFFC0000;
 
         RotMatrixZYX((s32)&v1, (s32)&m);
-        ApplyMatrixLV((s32)&m, (s32)&ref, a0 + 0x10);
+        ApplyMatrixLV(&m, &ref, a0 + 0x10);
     } else {
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = s1;
 
@@ -2085,7 +2081,7 @@ void func_80181DE0(s32 a0) {
         v1.vy = s1 - *(u16 *)(base[8] + 0x12);
 
         RotMatrixZYX((s32)&v1, (s32)&m);
-        ApplyMatrixLV((s32)&m, (s32)(base + 4), a0 + 0x10);
+        ApplyMatrixLV(&m, (base + 4), a0 + 0x10);
     }
 
     if (func_801726B8(base)) {

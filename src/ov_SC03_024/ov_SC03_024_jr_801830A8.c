@@ -243,7 +243,6 @@ void func_801830A8(s32 a0)
 extern s32 D_800A651C;
 extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
-extern s32 RotTransPers(s32, s32, s32 *, s32 *);
 
 void func_801838CC(s32 a0)
 {
@@ -266,7 +265,7 @@ void func_801838CC(s32 a0)
     RotTransSV(&D_8018B758, v, &flg);
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
-    if (RotTransPers((s32)v, (s32)&sxy, &otz, &flg) > 0 && flg >= 0) {
+    if (RotTransPers(v, &sxy, &otz, &flg) > 0 && flg >= 0) {
         bidx = (aD800B9A02 << 2) + aD800B9A02;
         otp = *(s32 *)((u8 *)&D_800A651C + (bidx << 2)) + 4;
         pr = (s8 *)func_80010A08(0x20);

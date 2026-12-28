@@ -612,14 +612,12 @@ extern s32 func_80128998(void);
 #undef SHARED_FN
 
 /* de-macroized: per-overlay-local decl for guess_WorldToScreen (byte-true sig); do NOT re-macroize */
-    extern s32 RotTransPers(s32, s32, s32 *, s32 *);
     extern OtPair_800A651C D_800A651C[];
     extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 #include "../shared/ov/func_8012D3B4.h"
 
 
 /* de-macroized: per-overlay-local decl for guess_WorldToScreen (byte-true sig); do NOT re-macroize */
-    extern s32 RotTransPers(s32, s32, s32 *, s32 *);
     extern OtPair_800A651C D_800A651C[];
     extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 #include "../shared/ov/func_8012D4B4.h"
@@ -731,12 +729,10 @@ extern s32 func_80128998(void);
 
 
 /* de-macroized: per-overlay-local decl for guess_WorldToScreen (byte-true sig); do NOT re-macroize */
-    extern s32 RotTransPers(s32, s32, s32 *, s32 *);
 #include "../shared/ov/func_8012E5CC.h"
 
 
 /* de-macroized: per-overlay-local decl for guess_WorldToScreen (byte-true sig); do NOT re-macroize */
-    extern s32 RotTransPers(s32, s32, s32 *, s32 *);
 #include "../shared/ov/func_8012E688.h"
 
 
@@ -826,14 +822,12 @@ extern s32 func_80128998(void);
 // @class: remat
 // @unstuck(P36): none — MATCH
 
-extern s32 RotTransPers(s32, s32, s32 *, s32 *);
 
 /* guess_WorldToScreen: projects world point param_2 to screen coordinates with the saved world-screen matrix; writes sxy (0 on a GTE error) to *param_1
  * Confidence medium, xref chain: loads guess_g_CameraWsMatrix with SetRotMatrix/SetTransMatrix, calls RotTransPers on param_2, stores sxy (0 when flag < 0) at *param_1
  * Names ledger: config/names.tsv guess_WorldToScreen */
 #include "../shared/ov/func_8012F40C.h"
 
-extern s32 RotTransPers(s32, s32, s32 *, s32 *);
 #include "../shared/ov/func_8012F49C.h"
 
 

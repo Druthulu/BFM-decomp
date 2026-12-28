@@ -688,13 +688,11 @@ extern void *memcpy(void *dst, const void *src, u32 n);
 #include "../shared/ov/func_801494CC.h"
 
 
-void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 s32 func_8012EF70(s32 a0, Vec3s *a1);
 
 #include "../shared/ov/func_80149544.h"
 
 
-void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 
 #include "../shared/ov/func_80149584.h"
 

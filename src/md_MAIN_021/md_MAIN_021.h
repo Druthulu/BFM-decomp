@@ -18,10 +18,8 @@ extern u8 D_800CB55D;
 extern u8 D_800CB55E;
 
 extern void ApplyMatrixSV(void *, void *, void *);
-extern void RotMatrixYXZ(void *, void *);
 extern void func_800CAEB0(Unkstruct_80126B58 *);
-extern void func_800D23D0(s16 *);
-extern void guess_RotTransSVWithMatrix(s32, s32, s32);
+extern void guess_RotTransSVWithMatrix(MATRIX *, SVECTOR *, SVECTOR *);
 extern void *guess_AllocSpriteObject(void);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32, void *, s32, s32, s32, s32, s32);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *);

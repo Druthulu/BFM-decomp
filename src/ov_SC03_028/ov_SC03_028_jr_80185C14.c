@@ -92,7 +92,7 @@ void func_80185D7C(s32 arg0) {
         CAST_WIDTH(s32, arg0, 0xC) -= v0 * 640;
         guess_UpdateActorModelMatrix(arg0);
 
-        ((void (*)(s32, s32))guess_SetVelocityXZFromLocal)(arg0, (s32)&D_80190B44);
+        guess_SetVelocityXZFromLocal(arg0, &D_80190B44);
 
         ((Unkstruct_8001C9D0 *)*(s32 *)(arg0 + 0x20))->head.unk18.w.unk18.u = 0x3000;
         ((Unkstruct_8001C9D0 *)*(s32 *)(arg0 + 0x20))->head.unk18.w.unk1A.u = 0x3000;
@@ -155,7 +155,7 @@ void func_80185ED4(s32 a0) {
                 *(u16 *)(p20b + 0x12) = *(u16 *)(p20b + 0x12) + (rnd & 0x3FF);
             }
             guess_UpdateActorModelMatrix(a0);
-            guess_SetVelocityXZFromLocal(a0, (s32)&(*(u8 *)&D_80190B44));
+            guess_SetVelocityXZFromLocal(a0, &(*(u8 *)&D_80190B44));
             guess_RequestSound(0x628, 0);
         }
         }
@@ -533,7 +533,7 @@ void func_80186A00(s32 a0) {
     if (--((Unkstruct_801202A0 *)a0)->unk1C == 0) {
         guess_UpdateActorModelMatrix(a0);
         ((Unkstruct_801202A0 *)a0)->unk2 = 0xB;
-        guess_SetVelocityXZFromLocal(a0, (s32)&D_8018F9B4);
+        guess_SetVelocityXZFromLocal(a0, &D_8018F9B4);
         guess_StartActorSequence(a0, D_801ADCEC);
     }
 }

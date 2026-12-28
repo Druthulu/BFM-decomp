@@ -5,9 +5,7 @@
    /* size 8, alignment 1 -> unaligned copy */
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
-extern s32 RotTransPers(s32, s32, s32 *, s32 *);
 extern s32 D_800A651C;
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (match_one 100/100 + rtu_match real-TU); needs the PAIRED //@EDIT on ((s32 (*)(void *, s32, s16 *, s16 *))func_80135480)(return s16->s32 + `s32 result;`->`s16 result;`, whole-TU byte-neutral, verified) + one $s1 pin on `flag`

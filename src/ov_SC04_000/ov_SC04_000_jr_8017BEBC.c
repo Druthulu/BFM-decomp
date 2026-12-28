@@ -19,7 +19,6 @@ extern s32 guess_TestGameFlag(s32 a0);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32);
-extern void func_800D23D0(void *a0);
 extern int func_800D0F8C(int a0);
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
@@ -89,7 +88,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern void func_800D23D0(void *a0);
 
 /* 0x801DA0F0 has no symbol (it is interior to D_801DA084); the real relocs
  * in the .s are engData_801EB424/108/10C, with $s0 = engData_801EB424 - 0x14. */
@@ -120,7 +118,6 @@ extern void func_800D23D0(void *a0);
 #include "../shared/ov/cls_0dc7d970a3a5.h"
 #undef SHARED_FN
 
-extern void func_800D23D0(void *a0);
 
 #define SHARED_FN func_8017D994
 #include "../shared/ov/cls_efc4ec9f7e85.h"
@@ -822,7 +819,7 @@ void func_8017F98C(s32 a0) {
         if (((Unkstruct_801202A0 *)a0)->unk1C == 0) {
             ((Unkstruct_801202A0 *)a0)->unk34 = ((Unkstruct_801202A0 *)a0)->unk34 + 1;
             guess_UpdateActorModelMatrix(a0);
-            guess_SetVelocityXZFromLocal(a0, (s32)D_801995AC);
+            guess_SetVelocityXZFromLocal(a0, D_801995AC);
             ((Unkstruct_801202A0 *)a0)->unk1C = 0xF;
             guess_StartActorSequence(a0, (s32)D_8019CF08);
         }
@@ -853,7 +850,7 @@ void func_8017F98C(s32 a0) {
         if (((Unkstruct_801202A0 *)a0)->unk1C == 0) {
             ((Unkstruct_801202A0 *)a0)->unk34 = ((Unkstruct_801202A0 *)a0)->unk34 + 1;
             guess_UpdateActorModelMatrix(a0);
-            guess_SetVelocityXZFromLocal(a0, (s32)D_801995AC);
+            guess_SetVelocityXZFromLocal(a0, D_801995AC);
             guess_StartActorSequence(a0, (s32)D_8019CF08);
         }
         break;

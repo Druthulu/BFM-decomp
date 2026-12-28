@@ -19,14 +19,12 @@ extern s32 D_800CC57C;
 extern s32 D_800CC5BC;
 
 extern void ApplyMatrixSV();
-extern void RotMatrixYXZ(void *, s32);
 extern void func_800CAEE0(Unkstruct_80126B58 *);
 extern void func_800CB054(Unkstruct_80126B58 *);
 extern void func_800CB05C(Unkstruct_80126B58 *, s32);
-extern void func_800D23D0(s16 *);
 extern void guess_StartPairSequence(RenderHead *, PairSeqCur_80128D60 *, PairSeqEnt_80128EA8 *);
 extern s32 guess_StepPairSequence(RenderHead *, PairSeqCur_80128D60 *);
-extern void guess_RotTransSVWithMatrix(s32, s32, s32);
+extern void guess_RotTransSVWithMatrix(MATRIX *, SVECTOR *, SVECTOR *);
 extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32, void *, s32, s32);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32, void *, s32, s32, s32, s32, s32);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *);

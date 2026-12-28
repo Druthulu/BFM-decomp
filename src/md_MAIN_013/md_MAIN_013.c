@@ -150,7 +150,7 @@ void func_800CB138(Unkstruct_8011D030 *arg0) {
             vec[2] = 0x30;
             { void *q = &blk; ApplyMatrixSV(q, vec, vec); __asm__ __volatile__("" : "=r"(q)); }  // !FAKE: launder out-only — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-const-addr
             m += 0x38;
-            guess_RotTransSVWithMatrix(m, (s32)vec, (s32)vec);
+            guess_RotTransSVWithMatrix(m, vec, vec);
             arg0->unk4.i.hi.s   = vec[0];
             arg0->unk8.i.hi.s = vec[1];
             ang2 = ang + 0x200;
@@ -265,7 +265,7 @@ void func_800CB56C(Unkstruct_8011D030 *arg0) {
     vec[2] = 0x30;
     { void *q = &blk; ApplyMatrixSV(q, vec, vec); __asm__ __volatile__("" : "=r"(q)); }  // !FAKE: launder out-only — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-const-addr
     ent += 0x38;
-    guess_RotTransSVWithMatrix(ent, (s32)vec, (s32)vec);
+    guess_RotTransSVWithMatrix(ent, vec, vec);
     arg0->unk4.i.hi.s   = vec[0];
     arg0->unk8.i.hi.s = vec[1];
     ang2 = ang + 0x200;

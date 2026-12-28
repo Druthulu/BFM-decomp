@@ -11,7 +11,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern s16 guess_g_BackgroundLayerPriority[]; // Names ledger: config/names.tsv guess_g_BackgroundLayerPriority
-extern void func_800D23D0(void *a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
@@ -1095,7 +1094,7 @@ void func_8017F7C4(s32 arg0) {
 
 void func_8017F824(s32 a0, s32 a1) {
     s16 arr[3];
-    guess_RotTransSVWithMatrix((s32)&guess_g_CameraWsMatrix, a0, (s32)arr);
+    guess_RotTransSVWithMatrix(&guess_g_CameraWsMatrix, a0, arr);
     arr[0] = (s16)((arr[0] * a1) >> 12);
     arr[1] = (s16)((arr[1] * a1) >> 12);
     arr[2] = (s16)((arr[2] * a1) >> 12);
@@ -1231,7 +1230,6 @@ void func_8017FA2C(s32 param_1, s16 *param_2, s16 *param_3) {
     } while (i < 4);
 }
 
-extern void func_800D23D0(void *a0);
 
 #define SHARED_FN func_8017FD4C
 #include "../shared/ov/cls_77556eb6c231.h"
@@ -2038,7 +2036,7 @@ void func_80181658(void *a0)
             ((Unkstruct_8017E2EC_3 *)stk)->unk20 = 0;
             ((Unkstruct_8017E2EC_3 *)stk)->unk1C = 0;
 
-            RotMatrixZ(((Unkstruct_800B5BD8 *)a0)->head.unk10.w.unk14.s, (void *)d);
+            RotMatrixZ(((Unkstruct_800B5BD8 *)a0)->head.unk10.w.unk14.s, d);
             gte_SetRotMatrix((void *)d);
             gte_SetTransMatrix((void *)d);
 

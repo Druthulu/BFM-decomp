@@ -14,7 +14,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
-extern void func_800D23D0(void *a0);
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
@@ -52,7 +51,6 @@ extern void RotTransSV(void *a0, void *a1, void *a2);
 
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void func_800D23D0(void *a0);
 
 #define SHARED_FN func_8017CDD8
 #include "../shared/ov/burst_at_camera_side.h"
@@ -905,7 +903,6 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
 extern OtPair_800A651C D_800A651C[];
 
 extern void RotTransSV(void *a0, void *a1, void *a2);
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 /* §37/§124 SELF-axis: the TU declares `extern void func_8017ED54(void);` (L3910) while the
    byte-true definition takes an s32. Define under a private C name bound to the real symbol. */
@@ -958,7 +955,7 @@ void func_8017ED54(param_1)
     SetRotMatrix(p0);
     SetTransMatrix(p0);
 
-    zcount = RotTransPers(vVec, (s32)(buf + 0x3C), (s32 *)(buf + 0x40), (s32 *)vFlag);
+    zcount = RotTransPers(vVec, (buf + 0x3C), (s32 *)(buf + 0x40), vFlag);
     if (zcount <= 0) {
         return;
     }

@@ -47,7 +47,7 @@ extern void func_8012A094(Unkstruct_80126948 *);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *, s32);
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(void *);
-extern void guess_RotTransSVWithMatrix(s32, s32, s32);
+extern void guess_RotTransSVWithMatrix(MATRIX *, SVECTOR *, SVECTOR *);
 extern u16 guess_GetPadPressed(Unkstruct_80126B58 *);
 extern void func_8016EDEC(s32, s32, s32);
 extern void func_80171A1C(Unkstruct_80126B58 *);

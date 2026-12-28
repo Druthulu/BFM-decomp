@@ -12,7 +12,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern void func_80147364(u16, s32);
 extern void func_80147364(u16 a0, s32 a1);
-extern void func_800D23D0(void *a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
@@ -158,7 +157,7 @@ void func_80189BB4(void *a0) {
         vec[0] = 0;
         vec[1] = (s32)0xFE000000;
         vec[2] = (s32)0xFC800000;
-        ApplyMatrixLV((s32)&mtx, (s32)vec, (s32)a0 + 4);
+        ApplyMatrixLV(&mtx, vec, (s32)a0 + 4);
         guess_UpdateActorModelMatrix((s32)a0);
         ((Unkstruct_801202A0 *)a0)->unk6C = (s32)guess_SpawnActorNoArg(0x382, (s32)a0);
         guess_SetForwardVelocity((s32)a0, (s32)0xFFFC0000);
@@ -197,7 +196,7 @@ void func_80189CEC(void *a0)
     arr[0] = 0x00280000;
     arr[1] = (s32)0xFE000000;
     arr[2] = (s32)0xFC800000;
-    ApplyMatrixLV((s32)&blk, (s32)arr, (s32)((u8 *)a0 + 4));
+    ApplyMatrixLV(&blk, arr, ((u8 *)a0 + 4));
     guess_UpdateActorModelMatrix((s32)a0);
     guess_SetForwardVelocity((s32)a0, (s32)0xFFFC0000);
     ((Unkstruct_801202A0 *)a0)->unk2 = CAST_SIGN(u16, (u8 *)a0, 2) + 1;
@@ -238,7 +237,7 @@ void func_80189E18(s32 param_1)
     sp30[0] = -0x280000;
     sp30[1] = -0x2000000;
     sp30[2] = -0x3800000;
-    ApplyMatrixLV((s32)&mtx, (s32)sp30, param_1 + 4);
+    ApplyMatrixLV(&mtx, sp30, param_1 + 4);
 
     guess_UpdateActorModelMatrix(param_1);
 
@@ -275,7 +274,7 @@ void func_80189F58(s32 param_1)
         localVec.vx = 0;
         localVec.vy = 0xFE000000;
         localVec.vz = 0xFC800000;
-        ApplyMatrixLV((s32)&localMatrix, (s32)&localVec, param_1 + 4);
+        ApplyMatrixLV(&localMatrix, &localVec, param_1 + 4);
         guess_UpdateActorModelMatrix(param_1);
         guess_SetForwardVelocity(param_1, 0xFFFC0000);
         ((Unkstruct_801202A0 *)param_1)->unk1C = 0x20;
@@ -378,16 +377,16 @@ void func_8018A180(s32 a0) {
         pb = 0;
     }
     pb = (s32 *)&buf;
-    guess_RotTransSVWithMatrix(pb, (s32)&D_801921E8, (s32)&prim.unk0.v1.unk0[0]);
+    guess_RotTransSVWithMatrix(pb, &D_801921E8, &prim.unk0.v1.unk0[0]);
     pb = 0;
     pb = (s32 *)&buf;
-    guess_RotTransSVWithMatrix(pb, (s32)&D_801921F0, (s32)&prim.unk0.v1.unk0[1]);
+    guess_RotTransSVWithMatrix(pb, &D_801921F0, &prim.unk0.v1.unk0[1]);
     pb = 0;
     pb = (s32 *)&buf;
-    guess_RotTransSVWithMatrix(pb, (s32)&D_801921F8, (s32)&prim.unk0.v1.unk0[2]);
+    guess_RotTransSVWithMatrix(pb, &D_801921F8, &prim.unk0.v1.unk0[2]);
     pb = 0;
     pb = (s32 *)&buf;
-    guess_RotTransSVWithMatrix(pb, (s32)&D_80192200, (s32)&prim.unk0.v1.unk0[3]);
+    guess_RotTransSVWithMatrix(pb, &D_80192200, &prim.unk0.v1.unk0[3]);
     pb = 0;
 
     prim.unk0.v1.unk0[0].vy = 0;
@@ -486,7 +485,7 @@ void func_8018A41C(void *a0) {
     vec[0] = 0;
     vec[1] = -0x1E00000;
     vec[2] = -0x4200000;
-    ApplyMatrixLV((s32)&mtx, (s32)vec, (s32)((u8 *)a0 + 4));
+    ApplyMatrixLV(&mtx, vec, ((u8 *)a0 + 4));
     guess_UpdateActorModelMatrix((s32)a0);
     guess_HideObjectModel((u8 *)a0);
     guess_SetForwardVelocity((s32)a0, 0xFFFC0000);

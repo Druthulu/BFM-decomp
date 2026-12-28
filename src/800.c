@@ -862,7 +862,7 @@ void func_800141AC(s32 a0, Blk16_8018A8B8 *a1)
     B16x local;
 
     local = *a1;
-    ApplyMatrixLV(a0, &local, (s32)a1);
+    ApplyMatrixLV(a0, &local, a1);
 }
 
 void func_800141F0(void) {
@@ -3614,16 +3614,16 @@ void func_80017B98(void *request)
 #undef SHARED_FN
 
 
-void func_80017DC4(u16 *a0, MATRIX *a1) {
-    a1->m[0][0] = a0[0];
+void func_80017DC4(SVECTOR *a0, MATRIX *a1) {
+    a1->m[0][0] = a0->vx;
     a1->m[0][1] = 0;
     a1->m[0][2] = 0;
     a1->m[1][0] = 0;
-    a1->m[1][1] = a0[1];
+    a1->m[1][1] = a0->vy;
     a1->m[1][2] = 0;
     a1->m[2][0] = 0;
     a1->m[2][1] = 0;
-    a1->m[2][2] = a0[2];
+    a1->m[2][2] = a0->vz;
 }
 
 void func_80017DF8(s16 *a0, void *a1) {
@@ -3639,10 +3639,10 @@ void func_80017E30(s32 a0, s32 a1) {
     func_80048EAC(local_buf, (void *)a1);
 }
 
-void func_80017E68(short *arg0, int *arg1) {
-    arg1[5] = arg0[0];
-    arg1[6] = arg0[1];
-    arg1[7] = arg0[2];
+void func_80017E68(SVECTOR *arg0, MATRIX *arg1) {
+    arg1->t[0] = arg0->vx;
+    arg1->t[1] = arg0->vy;
+    arg1->t[2] = arg0->vz;
 }
 
 void func_80017E8C(MATRIX *arg0)

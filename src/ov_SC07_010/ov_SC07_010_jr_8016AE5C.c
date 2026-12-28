@@ -5,12 +5,10 @@
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32  guess_TestGameFlag(s32 a0);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern s32 RotTransPers(s32, s32, s32 *, s32 *);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern s32 guess_TestGameFlag(s32);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32, void*, s32, s32, s32, s32, s32);
-extern void func_800D23D0(void *a0);
 extern int guess_TestGameFlag(int);
 
 #include "../shared/ov/func_8016AE5C.h"
@@ -19,7 +17,6 @@ extern int guess_TestGameFlag(int);
 
 #include "../shared/ov/func_8016B114.h"
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 #include "../shared/ov/func_8016B234.h"
 
@@ -204,7 +201,6 @@ extern void func_80015954(SVECTOR *a0, s32 a1);
 
 #include "../shared/ov/func_8016C374.h"
 
-extern void func_800D23D0(void *a0);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
 // @class: regalloc-order
@@ -236,7 +232,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 #include "../shared/ov/func_8016CBC0.h"
 
 
-extern void func_800D23D0(void *a0);
 
 #include "../shared/ov/func_8016CF04.h"
 
@@ -316,7 +311,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 #include "../shared/ov/cls_389779e86bfc.h"
 #undef SHARED_FN
 
-extern void func_800D23D0(void *a0);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
 /* $v0 at exit: result of guess_FreeSmallObject or addiu $v0, $v0, 0x1 at ov_SC07_010:0x8016DE70; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x264, ov_SC07_010 objdump */

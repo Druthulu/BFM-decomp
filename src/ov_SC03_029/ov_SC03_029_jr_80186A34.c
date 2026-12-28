@@ -48,7 +48,7 @@ void func_80186A34(s32 arg0)
         break;
     }
 
-    ApplyMatrixLV((s32)&m, (s32)p, arg0 + 0x10);
+    ApplyMatrixLV(&m, p, arg0 + 0x10);
 
     ((Unkstruct_801202A0 *)arg0)->unk34 = 0;
     ((Unkstruct_801202A0 *)arg0)->unk1C = 0;

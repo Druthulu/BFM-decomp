@@ -7,7 +7,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
-extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 extern void func_80131E00(int, int);
 extern void func_800599B8();
 
@@ -134,7 +133,7 @@ void func_8018D98C(s32 a0) {
         s0 = ((Unkstruct_801202A0 *)a0)->unkCC.val;
         guess_UpdateActorModelMatrix(s0);
         { s32 _m = (s32)&D_801C8344;
-          ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)(((Unkstruct_801202A0 *)s0)->unk20.p + 0x34, _m, (s32)(v10)); _m = 0; }
+          guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)s0)->unk20.p + 0x34, _m, (v10)); _m = 0; }
         p = ((Unkstruct_801202A0 *)a0)->unkD0.val;
         ((Unkstruct_801202A0 *)p)->unk4.i.hi.u = v10[0];
         ((Unkstruct_801202A0 *)p)->unk8.i.hi.u = v10[1];
@@ -148,7 +147,7 @@ void func_8018D98C(s32 a0) {
         s0 = ((Unkstruct_801202A0 *)a0)->unkD0.val;
         guess_UpdateActorModelMatrix(s0);
         { s32 _m = (s32)&D_801C8344;
-          ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)(((Unkstruct_801202A0 *)s0)->unk20.p + 0x34, _m, (s32)(v10)); _m = 0; }
+          guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)s0)->unk20.p + 0x34, _m, (v10)); _m = 0; }
         p = ((Unkstruct_801202A0 *)a0)->unkD4.p;
         ((Unkstruct_801202A0 *)p)->unk4.i.hi.u = v10[0];
         ((Unkstruct_801202A0 *)p)->unk8.i.hi.u = v10[1];
@@ -161,7 +160,7 @@ void func_8018D98C(s32 a0) {
         s0 = ((Unkstruct_801202A0 *)a0)->unkD4.p;
         guess_UpdateActorModelMatrix(s0);
         { s32 _m = (s32)&D_801C8344;
-          ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)(((Unkstruct_801202A0 *)s0)->unk20.p + 0x34, _m, (s32)(v10)); }
+          guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)s0)->unk20.p + 0x34, _m, (v10)); }
         ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = v10[0];
         ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = v10[1];
         ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = v10[2];
@@ -198,7 +197,7 @@ void func_8018D98C(s32 a0) {
         s0 = ((Unkstruct_801202A0 *)a0)->unkCC.val;
         guess_UpdateActorModelMatrix(s0);
         { s32 _m = (s32)&D_801C8344;
-          ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)(((Unkstruct_801202A0 *)s0)->unk20.p + 0x34, _m, (s32)(v10));
+          guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)s0)->unk20.p + 0x34, _m, (v10));
           _m = 0; }
         p = ((Unkstruct_801202A0 *)a0)->unkD0.val;
         ((Unkstruct_4409ae68 *)p)->unk4.i.hi.u = v10[0];
@@ -212,7 +211,7 @@ void func_8018D98C(s32 a0) {
         s0 = ((Unkstruct_801202A0 *)a0)->unkD0.val;
         guess_UpdateActorModelMatrix(s0);
         { s32 _m = (s32)&D_801C8344;
-          ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)(((Unkstruct_801202A0 *)s0)->unk20.p + 0x34, _m, (s32)(v10)); _m = 0; }
+          guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)s0)->unk20.p + 0x34, _m, (v10)); _m = 0; }
         p = ((Unkstruct_801202A0 *)a0)->unkD4.p;
         ((Unkstruct_801202A0 *)p)->unk4.i.hi.u = v10[0];
         ((Unkstruct_801202A0 *)p)->unk8.i.hi.u = v10[1];
@@ -224,7 +223,7 @@ void func_8018D98C(s32 a0) {
         s0 = ((Unkstruct_801202A0 *)a0)->unkD4.p;
         guess_UpdateActorModelMatrix(s0);
         { s32 _m = (s32)&D_801C8344;
-          ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)(((Unkstruct_801202A0 *)s0)->unk20.p + 0x34, _m, (s32)(v10)); }
+          guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)s0)->unk20.p + 0x34, _m, (v10)); }
         ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = v10[0];
         ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = v10[1];
         ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = v10[2];
@@ -337,7 +336,7 @@ void func_8018D98C(s32 a0) {
     s0 = ((Unkstruct_801202A0 *)a0)->unkCC.val;
     guess_UpdateActorModelMatrix(s0);
     { s32 _m = (s32)&D_801C8344;
-      ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)(((Unkstruct_801202A0 *)s0)->unk20.p + 0x34, _m, (s32)(v10)); _m = 0; }
+      guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)s0)->unk20.p + 0x34, _m, (v10)); _m = 0; }
     p = ((Unkstruct_801202A0 *)a0)->unkD0.val;
     ((Unkstruct_801202A0 *)p)->unk4.i.hi.u = v10[0];
     ((Unkstruct_801202A0 *)p)->unk8.i.hi.u = v10[1];
@@ -350,7 +349,7 @@ void func_8018D98C(s32 a0) {
     s0 = ((Unkstruct_801202A0 *)a0)->unkD0.val;
     guess_UpdateActorModelMatrix(s0);
     { s32 _m = (s32)&D_801C8344;
-      ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)(((Unkstruct_801202A0 *)s0)->unk20.p + 0x34, _m, (s32)(v10)); _m = 0; }
+      guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)s0)->unk20.p + 0x34, _m, (v10)); _m = 0; }
     p = ((Unkstruct_801202A0 *)a0)->unkD4.p;
     ((Unkstruct_801202A0 *)p)->unk4.i.hi.u = v10[0];
     ((Unkstruct_801202A0 *)p)->unk8.i.hi.u = v10[1];
@@ -362,7 +361,7 @@ void func_8018D98C(s32 a0) {
     s0 = ((Unkstruct_801202A0 *)a0)->unkD4.p;
     guess_UpdateActorModelMatrix(s0);
     { s32 _m = (s32)&D_801C8344;
-      ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)(((Unkstruct_801202A0 *)s0)->unk20.p + 0x34, _m, (s32)(v10)); }
+      guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)s0)->unk20.p + 0x34, _m, (v10)); }
     ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = v10[0];
     ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = v10[1];
     ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = v10[2];
@@ -954,7 +953,6 @@ void aF8017EF54(s32 a0) __asm__("func_8018F6EC");
 
 void aF8017EF54(s32 a0)
 {
-    extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
     extern u8   D_800AF648_b __asm__("guess_g_CameraWsMatrix"); // Names ledger: config/names.tsv guess_g_CameraWsMatrix
     struct {
         s16 v[3];    /* sp+0x10 */
@@ -974,7 +972,7 @@ void aF8017EF54(s32 a0)
         L.v[2] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk50;
         SetRotMatrix(&guess_g_CameraWsMatrix);
         SetTransMatrix(&D_800AF648_b);
-        RotTransPers((s32)L.v, (s32)L.sxy, &L.z, &L.flag);
+        RotTransPers(L.v, L.sxy, &L.z, &L.flag);
 
         if (L.flag >= 0 && (u16)(L.sxy[0] + 0xEF) < 0x1DF
                         && (u16)(L.sxy[1] + 0xB3) < 0x167) {
@@ -1085,7 +1083,7 @@ void func_8018FA80(s32 a0)
     sp10[0] = 0;
     sp10[1] = 0;
     sp10[2] = ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val;
-    ((void (*)(s32, s32))guess_SetVelocityXZFromLocal)(a0, (s32)sp10);
+    guess_SetVelocityXZFromLocal(a0, sp10);
     func_8012CBCC(a0);
 
     state = ((Unkstruct_801202A0 *)a0)->unk34;
@@ -1112,7 +1110,7 @@ void func_8018FA80(s32 a0)
         p20 = ((Unkstruct_801202A0 *)a0)->unk20.p;
         ((Unkstruct_8001C9D0 *)p20)->head.unk10.w.unk12.u = ((Unkstruct_8001C9D0 *)p20)->head.unk10.w.unk12.u + b608;
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u &= 0xFFF;
-        ((void (*)(s32, s32))guess_SetVelocityXZFromLocal)(a0, (s32)sp10);
+        guess_SetVelocityXZFromLocal(a0, sp10);
         break;
     }
     case 1: {
@@ -1204,7 +1202,6 @@ end_switch:
     }
 }
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 
 void func_8018FDBC(s32 param_1)
@@ -1239,7 +1236,7 @@ void func_8018FDBC(s32 param_1)
 
             s0 = guess_SpawnActorNoArg(0x260, param_1);
             if (s0 != 0) {
-                ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x34, (s32)&D_801C95A4, (s32)L.nv);
+                guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x34, &D_801C95A4, L.nv);
                 s0->unk4.i.hi.s  = L.nv[0];
                 s0->unk8.i.hi.s = L.nv[1];
                 s0->unkC.i.hi.s = L.nv[2];
@@ -1249,7 +1246,7 @@ void func_8018FDBC(s32 param_1)
 
             s0 = guess_SpawnActorNoArg(0x260, param_1);
             if (s0 != 0) {
-                ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x34, (s32)&D_801C95AC, (s32)L.nv);
+                guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x34, &D_801C95AC, L.nv);
                 s0->unk4.i.hi.s  = L.nv[0];
                 s0->unk8.i.hi.s = L.nv[1];
                 s0->unkC.i.hi.s = L.nv[2];
@@ -1262,7 +1259,7 @@ void func_8018FDBC(s32 param_1)
             L.rv[2] = ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->unk34.f.unk50;
             { void *r4; r4 = &guess_g_CameraWsMatrix; SetRotMatrix(r4); }
             { void *r4; r4 = &D_800AF648_b; SetTransMatrix(r4); }
-            RotTransPers((s32)L.rv, (s32)L.sxy, &L.z, &L.flag);
+            RotTransPers(L.rv, L.sxy, &L.z, &L.flag);
             if (L.flag >= 0 && (u32)((L.sxy[0] + 0xEF) & 0xFFFF) < 0x1DF
                           && (u32)((L.sxy[1] + 0xB3) & 0xFFFF) < 0x167) {
                 s32 x = (s16)L.sxy[0];
@@ -1613,7 +1610,7 @@ void func_801908C0(s32 a0)
     sp10[0] = 0;
     sp10[1] = 0;
     sp10[2] = ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val;
-    ((void (*)(s32, s32))guess_SetVelocityXZFromLocal)(a0, (s32)sp10);
+    guess_SetVelocityXZFromLocal(a0, sp10);
     func_8012CBCC(a0);
     func_8018F3E0(a0, 0x51);
 

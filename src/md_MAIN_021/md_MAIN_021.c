@@ -68,9 +68,9 @@ void func_800CAF94(Unkstruct_8011D030 *arg0) {
         sv[2] = 0;
         sv[0] = 0;
         sv[1] = -0x2C;
-        guess_RotTransSVWithMatrix(ent->unk20.val + 0x34, (s32)sv, (s32)sv);
+        guess_RotTransSVWithMatrix(ent->unk20.val + 0x34, sv, sv);
         q = rot;
-        func_800D20C0((Pos800D20C0 *)sv, (SVECTOR_800 *)q, 5);
+        func_800D20C0((Pos800D20C0 *)sv, q, 5);
         q = sv;
         arg0->unk4.i.hi.s   = ((SVECTOR *)q)->vx;
         arg0->unk8.i.hi.s = ((SVECTOR *)q)->vy;
@@ -121,9 +121,9 @@ void func_800CB0C8(Unkstruct_8011D030 *arg0) {
             sv[2] = 0;
             sv[0] = 0;
             sv[1] = -0x2C;
-            guess_RotTransSVWithMatrix(ent->unk20.val + 0x34, (s32)sv, (s32)sv);
+            guess_RotTransSVWithMatrix(ent->unk20.val + 0x34, sv, sv);
             q = rot;
-            func_800D20C0((Pos800D20C0 *)sv, (SVECTOR_800 *)q, 5);
+            func_800D20C0((Pos800D20C0 *)sv, q, 5);
             q = sv;
             arg0->unk4.i.hi.s   = ((SVECTOR *)q)->vx;
             arg0->unk8.i.hi.s = ((SVECTOR *)q)->vy;
@@ -146,7 +146,7 @@ void func_800CB0C8(Unkstruct_8011D030 *arg0) {
                 blk = D_800AE620;
                 RotMatrixZ(i, &blk);
                 ApplyMatrixSV(&blk, vec, vec);
-                guess_RotTransSVWithMatrix((u8 *)arg0 + 0x38, (s32)vec, (s32)vec);
+                guess_RotTransSVWithMatrix((u8 *)arg0 + 0x38, vec, vec);
                 e->unk4.i.hi.s   = vec[0];
                 e->unk8.i.hi.s = vec[1];
                 e->unkC.i.hi.s = vec[2];

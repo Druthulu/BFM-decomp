@@ -63,7 +63,7 @@ void func_800CAFA0(Unkstruct_8011D030 *a0) {
         sv.x = 0;
         sv.y = (rcos(((a0->unk1C.s & 0xF) << 8) + a0->unk2C.val.s) >> 9) - 0x14;
         sv.z = -0x40;
-        guess_RotTransSVWithMatrix((s32)&m, (s32)&sv, (s32)&sv);
+        guess_RotTransSVWithMatrix(&m, &sv, &sv);
         if (a0->unk1C.s == 0) {
             guess_SpawnSmallObject(3, a0, sv.x, sv.y, sv.z, 0xAAAFFFA, 0xE000B800);
         } else {

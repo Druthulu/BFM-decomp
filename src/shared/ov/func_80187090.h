@@ -22,8 +22,8 @@ void func_80187090(Unkstruct_801202A0 *a0) {
             if (a0->unk94 == 0x28) {
                 guess_RequestSound(0xA37, 0);
             }
-            guess_RotTransSVWithMatrix(a0->unk20.val + 0x34, (s32)D_80190548,
-                          (s32)sp10);
+            guess_RotTransSVWithMatrix(a0->unk20.val + 0x34, D_80190548,
+                          sp10);
             t = guess_SpawnActor(0x265, 4, a0);
             if (t != 0) {
                 t->unk20.h->unk10.w.unk12.u =

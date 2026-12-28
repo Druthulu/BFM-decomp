@@ -163,7 +163,7 @@ void func_800CB2AC(Unkstruct_8011D030 *a0)
             m.t[1] = guess_g_PlayerPosY - 0x1C;
             m.t[2] = guess_g_PlayerPosZ;
             vec.z = t - (t >> 2);
-            guess_RotTransSVWithMatrix((s32)&m, (s32)&vec, (s32)&vec);
+            guess_RotTransSVWithMatrix(&m, &vec, &vec);
             s1->unk4.i.hi.u = vec.x;
             s1->unk8.i.hi.u = vec.y;
             s1->unkC.i.hi.u = vec.z;

@@ -908,10 +908,10 @@ void func_800CC7FC(s32 a0, W *a1, W *a2, SVECTOR *a3, Src_80016C28 *a4) {
     buf.t[0] = v1.x;
     buf.t[1] = v1.y;
     buf.t[2] = v1.z;
-    guess_RotTransSVWithMatrix((s32)&buf, (s32)&D_800CCA3C, (s32)a4);
-    guess_RotTransSVWithMatrix((s32)&buf, (s32)&D_800CCA44, (s32)a4 + 8);
-    guess_RotTransSVWithMatrix((s32)&buf, (s32)&D_800CCA4C, (s32)a4 + 0x10);
-    guess_RotTransSVWithMatrix((s32)&buf, (s32)&D_800CCA54, (s32)a4 + 0x18);
+    guess_RotTransSVWithMatrix(&buf, &D_800CCA3C, a4);
+    guess_RotTransSVWithMatrix(&buf, &D_800CCA44, (s32)a4 + 8);
+    guess_RotTransSVWithMatrix(&buf, &D_800CCA4C, (s32)a4 + 0x10);
+    guess_RotTransSVWithMatrix(&buf, &D_800CCA54, (s32)a4 + 0x18);
 
     a4->unk0.v0.v[0].vz = 0;
     a4->unk0.v0.v[1].vz = 0;

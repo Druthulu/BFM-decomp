@@ -5,7 +5,7 @@ void func_8012B370(Unkstruct_801202A0 *a0) {
     Unkstruct_8001C9D0 *p;
     q = a0->unk20.val;
     if (q != 0) {
-        RotMatrixYXZ((void *)(q + 0x10), (void *)(q + 0x34));
+        RotMatrixYXZ((q + 0x10), (q + 0x34));
         p = a0->unk20.m;
         p->head.unk8.w.unk8.s = a0->unk4.i.hi.u + a0->unk50.w.unk50;
         p->unk34.f.unk48 = p->head.unk8.w.unk8.s;

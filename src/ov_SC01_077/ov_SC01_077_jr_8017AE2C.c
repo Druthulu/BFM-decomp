@@ -48,7 +48,6 @@ void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
 void guess_SetStep(void *a0, s16 a1);
 M2C_UNK func_8001534C(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_800153CC(M2C_UNK, u16, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-extern void func_800D23D0(void *a0);
 s32 func_80166994(Unkstruct_8011D030 *param_1, int param_2, int param_3, int param_4);
 s32 func_80166690(s32 a0, s32 a1);
 void func_8014706C(Unkstruct_80126B58 *arg0);
@@ -237,7 +236,6 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void func_800D23D0(void *a0);
 
 #define SHARED_FN func_8017BEF8
 #include "../shared/ov/burst_at_camera_side.h"
@@ -460,7 +458,7 @@ s32 func_8017DAEC(s32 param_1)
     in.vx = 0;
     in.vy = 0;
     in.vz = *(s32 *)&s->unk10.i.lo;
-    guess_RotTransSVWithMatrix((s32)&m, (s32)&in, (s32)&out);
+    guess_RotTransSVWithMatrix(&m, &in, &out);
     s->unk3C.w.unk3C = out.vx;
     s->unk3C.w.unk40 = out.vy;
     s->unk3C.w.unk44 = out.vz;
@@ -978,7 +976,7 @@ s32 func_8017EC7C(s32 param_1)
     vec[0] = 0x4000;
     vec[2] = 0;
     vec[1] = 0;
-    ApplyMatrixLV((s32)&mat, (s32)vec, (s32)vec);
+    ApplyMatrixLV(&mat, vec, vec);
     ((Unkstruct_8011DB30 *)param_1)->unk2C.val.s = vec[0];
     ((Unkstruct_8011DB30 *)param_1)->unk30.val.s = vec[2];
     ((Unkstruct_8011DB30 *)param_1)->unk34.i.lo.s = 0;
@@ -1438,7 +1436,6 @@ void func_8017FAAC(void *arg0)
 
 #include "common.h"
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern OtPair_800A651C D_800A651C[];
@@ -1471,7 +1468,7 @@ void func_8017FD14(void *a0)
     vin[0] = ((Unkstruct_801202A0 *)av)->unk4.i.hi.s;
     vin[1] = ((Unkstruct_801202A0 *)av)->unk8.i.hi.s;
     vin[2] = ((Unkstruct_801202A0 *)av)->unkC.i.hi.s;
-    ret = RotTransPers((s32)vin, (s32)o.sxy, &o.p, &o.flag);
+    ret = RotTransPers(vin, o.sxy, &o.p, &o.flag);
     if ((ret > 0) && (o.flag >= 0)) {
         ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a + ret * 4;
         d = func_8017F7E8((s32)av);

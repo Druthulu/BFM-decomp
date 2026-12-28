@@ -11,5 +11,5 @@ void SHARED_FN(Unkstruct_801202A0 *a0, s32 a1)
     vel[0] = 0;
     vel[2] = a1;
     RotMatrixY(a0->unk20.h->unk10.w.unk12.s, &mtx);
-    ApplyMatrixLV((s32)&mtx, (s32)&vel[0], (u8 *)a0 + 0x10);
+    ApplyMatrixLV(&mtx, &vel[0], (u8 *)a0 + 0x10);
 }

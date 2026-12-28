@@ -11,7 +11,6 @@ extern u16 guess_g_PlayerPosX[]; // Names ledger: config/names.tsv guess_g_Playe
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 extern void func_8002A790(int);
 extern s32 func_800132BC(void *a0, void *a1);
 
@@ -919,7 +918,7 @@ void func_80189000(s32 a0, s32 a1) {
             g40[2] = (rand() % 4 + 3) << 16;
 
             ((void (*)(void *, void *))RotMatrixZYX)(g30, buf10);
-            ((void (*)(void *, void *, s32))ApplyMatrixLV)(buf10, g40, (u8 *)e + 0x10);
+            ApplyMatrixLV(buf10, g40, (u8 *)e + 0x10);
         }
         i++;
         baseY += 0x200;
@@ -1965,7 +1964,7 @@ void func_8018AD74(s32 p1, s32 p2, s32 p3, s32 p4)
     if (obj != 0) {
         obj->unk8.i.hi.u = obj->unk8.i.hi.u - 0x80;
         RotMatrixY((s16)p4, m);
-        ApplyMatrixLV((s32)m, (s32)&D_801CD468, (s32)out);
+        ApplyMatrixLV(m, &D_801CD468, out);
         obj->unk10.val = out[0];
         obj->unk14.val = 0xFFD80000;
         obj->unk18.val = out[2];
@@ -2038,7 +2037,7 @@ void func_8018AF88(s32 param_1)
     iVar1 = func_8012B8A4((s16 *)param_1);
     m = &local_30;
     RotMatrixY(iVar1, m);
-    ((void (*)(void *, void *, s32))ApplyMatrixLV)(m, &D_801CD498, param_1 + 0x10);
+    ApplyMatrixLV(m, &D_801CD498, param_1 + 0x10);
     ((Unkstruct_801202A0 *)param_1)->unk14.val = 0xFFDC0000;
     ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC06_018_8018B65C.unkE0 = 0xFFDC0000;
     ((Unkstruct_801202A0 *)param_1)->unk1C = 0x10;
@@ -2963,7 +2962,7 @@ void func_8018CD04(void *a0)
             ((Unkstruct_8017E2EC_3 *)stk)->unk20 = 0;
             ((Unkstruct_8017E2EC_3 *)stk)->unk1C = 0;
 
-            RotMatrixZ(((Unkstruct_800B5BD8 *)a0)->head.unk10.w.unk14.s, (void *)d);
+            RotMatrixZ(((Unkstruct_800B5BD8 *)a0)->head.unk10.w.unk14.s, d);
             gte_SetRotMatrix((void *)d);
             gte_SetTransMatrix((void *)d);
 
@@ -3488,7 +3487,7 @@ void func_8018D870(void *arg) {
             ((Unkstruct_801202A0 *)iv)->unk2 = 5;
             ((Unkstruct_801202A0 *)iv)->unk34 = 0;
             guess_ClearVelocityAndSetGravity((void *)iv);
-            guess_SetVelocityXZFromLocal((void *)iv, &D_801D1200);
+            guess_SetVelocityXZFromLocal(iv, &D_801D1200);
             *(u16 *)(iv + 0x16) = (rand() & 3) - 0x1B;
             ((void (*)(void *, void *))guess_StartActorSequence)((void *)iv, &D_801D11DC);
             ((Unkstruct_801202A0 *)iv)->unk8.i.hi.u = ((Unkstruct_801202A0 *)iv)->unk8.i.hi.u - 0x38;
@@ -3502,7 +3501,7 @@ void func_8018D870(void *arg) {
             ((Unkstruct_801202A0 *)iv)->unk2 = 5;
             ((Unkstruct_801202A0 *)iv)->unk34 = 0;
             guess_ClearVelocityAndSetGravity((void *)iv);
-            guess_SetVelocityXZFromLocal((void *)iv, &D_801D1200);
+            guess_SetVelocityXZFromLocal(iv, &D_801D1200);
             *(u16 *)(iv + 0x16) = (rand() & 3) - 0x1B;
             ((void (*)(void *, void *))guess_StartActorSequence)((void *)iv, &D_801D11DC);
             ((Unkstruct_801202A0 *)iv)->unk8.i.hi.u = ((Unkstruct_801202A0 *)iv)->unk8.i.hi.u - 0x38;
@@ -3516,7 +3515,7 @@ void func_8018D870(void *arg) {
             ((Unkstruct_801202A0 *)iv)->unk2 = 5;
             ((Unkstruct_801202A0 *)iv)->unk34 = 0;
             guess_ClearVelocityAndSetGravity((void *)iv);
-            guess_SetVelocityXZFromLocal((void *)iv, &D_801D1200);
+            guess_SetVelocityXZFromLocal(iv, &D_801D1200);
             *(u16 *)(iv + 0x16) = (rand() & 3) - 0x1B;
             ((void (*)(void *, void *))guess_StartActorSequence)((void *)iv, &D_801D11DC);
             ((Unkstruct_801202A0 *)iv)->unk8.i.hi.u = ((Unkstruct_801202A0 *)iv)->unk8.i.hi.u - 0x38;
@@ -3809,7 +3808,7 @@ void func_8018E188(void *arg) {
             ((Unkstruct_801202A0 *)iv)->unk2 = 5;
             ((Unkstruct_801202A0 *)iv)->unk34 = 0;
             guess_ClearVelocityAndSetGravity((void *)iv);
-            guess_SetVelocityXZFromLocal((void *)iv, &D_801D1200);
+            guess_SetVelocityXZFromLocal(iv, &D_801D1200);
             *(u16 *)(iv + 0x16) = (rand() & 3) - 0x1B;
             ((void (*)(void *, void *))guess_StartActorSequence)((void *)iv, &D_801D11DC);
             ((Unkstruct_801202A0 *)iv)->unk8.i.hi.u = ((Unkstruct_801202A0 *)iv)->unk8.i.hi.u - 0x38;
@@ -3823,7 +3822,7 @@ void func_8018E188(void *arg) {
             ((Unkstruct_801202A0 *)iv)->unk2 = 5;
             ((Unkstruct_801202A0 *)iv)->unk34 = 0;
             guess_ClearVelocityAndSetGravity((void *)iv);
-            guess_SetVelocityXZFromLocal((void *)iv, &D_801D1200);
+            guess_SetVelocityXZFromLocal(iv, &D_801D1200);
             *(u16 *)(iv + 0x16) = (rand() & 3) - 0x1B;
             ((void (*)(void *, void *))guess_StartActorSequence)((void *)iv, &D_801D11DC);
             ((Unkstruct_801202A0 *)iv)->unk8.i.hi.u = ((Unkstruct_801202A0 *)iv)->unk8.i.hi.u - 0x38;
@@ -3837,7 +3836,7 @@ void func_8018E188(void *arg) {
             ((Unkstruct_801202A0 *)iv)->unk2 = 5;
             ((Unkstruct_801202A0 *)iv)->unk34 = 0;
             guess_ClearVelocityAndSetGravity((void *)iv);
-            guess_SetVelocityXZFromLocal((void *)iv, &D_801D1200);
+            guess_SetVelocityXZFromLocal(iv, &D_801D1200);
             *(u16 *)(iv + 0x16) = (rand() & 3) - 0x1B;
             ((void (*)(void *, void *))guess_StartActorSequence)((void *)iv, &D_801D11DC);
             ((Unkstruct_801202A0 *)iv)->unk8.i.hi.u = ((Unkstruct_801202A0 *)iv)->unk8.i.hi.u - 0x38;
@@ -3893,7 +3892,6 @@ void func_8018E188(void *arg) {
  */
 
 extern void func_8002A790(int);
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_8018E5DC(void *arg) {
     extern u8 D_800AF648_b __asm__("guess_g_CameraWsMatrix"); // Names ledger: config/names.tsv guess_g_CameraWsMatrix
@@ -4004,7 +4002,7 @@ void func_8018E5DC(void *arg) {
         L.rv[2] = ((Unkstruct_8001C9D0 *)*(s32 *)(p + 0x20))->unk34.f.unk50;
         { void *r4; r4 = &guess_g_CameraWsMatrix; SetRotMatrix(r4); }
         { void *r4; r4 = &D_800AF648_b; SetTransMatrix(r4); }
-        RotTransPers((s32)L.rv, (s32)L.sxy, &L.z, &L.flag);
+        RotTransPers(L.rv, L.sxy, &L.z, &L.flag);
         if (L.flag >= 0 && (u32)((L.sxy[0] + 0x9F) & 0xFFFF) < 0x13F
                       && (u32)((L.sxy[1] + 0x77) & 0xFFFF) < 0xEF) {
             s32 x = (s16)L.sxy[0];
@@ -4066,7 +4064,6 @@ void func_8018E5DC(void *arg) {
  */
 
 extern void func_8002A790(int);
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_8018E9BC(void *arg) {
     extern u8 D_800AF648_b __asm__("guess_g_CameraWsMatrix"); // Names ledger: config/names.tsv guess_g_CameraWsMatrix
@@ -4182,7 +4179,7 @@ void func_8018E9BC(void *arg) {
         L.rv[2] = ((Unkstruct_80126B58 *)((Unkstruct_801202A0 *)p)->unk20.p)->unk50;
         { void *r4; r4 = &guess_g_CameraWsMatrix; SetRotMatrix(r4); }
         { void *r4; r4 = &D_800AF648_b; SetTransMatrix(r4); }
-        RotTransPers((s32)L.rv, (s32)L.sxy, &L.z, &L.flag);
+        RotTransPers(L.rv, L.sxy, &L.z, &L.flag);
         if (L.flag >= 0 && (u32)((L.sxy[0] + 0x9F) & 0xFFFF) < 0x13F
                       && (u32)((L.sxy[1] + 0x77) & 0xFFFF) < 0xEF) {
             s32 x = (s16)L.sxy[0];
@@ -4693,7 +4690,6 @@ void func_8018F694(void)
 /* ==== simulated TU file-scope surface (verbatim from ov_SC06_018_jr_80187AEC.c) ==== */
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 extern u8 D_800A651C[];
 
 #define SHARED_FN func_8018FE0C

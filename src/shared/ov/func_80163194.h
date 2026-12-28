@@ -10,7 +10,7 @@ void func_80163194(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4) {
     func_80162F60(a0, a1);
     func_80162F80(a0, a2);
     func_80162FA0(a0, a3);
-    ApplyMatrixLV(arg4, a0 + 0x24, (s32)out);
+    ApplyMatrixLV(arg4, a0 + 0x24, out);
     aD_80127090 = out[0];
     aD_80127094 = out[1];
     aD_80127098 = out[2];

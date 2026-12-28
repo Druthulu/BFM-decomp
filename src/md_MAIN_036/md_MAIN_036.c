@@ -414,7 +414,7 @@ void func_800CB910(Unkstruct_8011D030 *param_1) {
         }
 
         RotMatrixZYX((s32)&rot, (s32)&m);
-        ApplyMatrixLV((s32)&m, (s32)&vel, (s32)&vel);
+        ApplyMatrixLV(&m, &vel, &vel);
 
         param_1->unk10.val = vel.a;
         param_1->unk14.val = vel.b;
@@ -483,7 +483,7 @@ void func_800CBD54(Unkstruct_8011D030 *param_1, S16F18 *param_2)
     p = (s32)param_1->unk20.p;
     param_2->attr = 0x50000000;
 
-    func_80017DC4((void *)(p + 0x18), &mtx);
+    func_80017DC4((p + 0x18), &mtx);
     func_80017DF8((s16 *)(p + 0x10), &mtx);
     guess_CopyVec3HighHalves((u8 *)param_1 + 4, (s32 *)buf);
     func_80017E68((void *)buf, &mtx);

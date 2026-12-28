@@ -24,7 +24,6 @@ extern void (*D_8011DB28)(s32 a0);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32);
 extern s16 guess_g_CameraRelativeYaw; // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
-extern void func_800D23D0(void *a0);
 extern s16 D_80126B36;
 extern s16 D_80126B3A;
 extern s16 D_8011F9C8;
@@ -601,7 +600,6 @@ extern s16 D_8011F9C8;
 
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void func_800D23D0(void *a0);
 
 #define SHARED_FN func_8017DFC0
 #include "../shared/ov/burst_at_camera_side.h"
@@ -4945,7 +4943,6 @@ void func_8018677C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         D_801B1EFA = arg2;
     }
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_8018684C(s32 a0) {
 
@@ -4958,7 +4955,7 @@ void func_8018684C(s32 a0) {
     guess_CopyVec3HighHalves(a0, pv);
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
-    RotTransPers((s32)pv, (s32)sxy, &pv[2], &pv[3]);
+    RotTransPers(pv, sxy, &pv[2], &pv[3]);
 
     D_801B1EF4 = sxy[0];
     D_801B1EF6 = sxy[1];
@@ -5390,7 +5387,6 @@ void func_80186E58(s32 a0) {
  * the two matched siblings do it.  D_801AD2E0 appears nowhere else in the TU.
  */
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_80186E80(s32 a0) {
     u16 sxy[4];
@@ -5399,7 +5395,7 @@ void func_80186E80(s32 a0) {
     *(V4_80186E80 *)pv = D_801AD2E0;
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
-    RotTransPers(a0, (s32)sxy, &pv[2], &pv[3]);
+    RotTransPers(a0, sxy, &pv[2], &pv[3]);
     func_80186F08(sxy, pv, 0x10, 0x18);
 }
 
@@ -5440,7 +5436,6 @@ void func_80186F74(void *a0, void *a1, s16 a2) {
     D_801B1DEC = (u32)a2 << 16;
 }
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_80186FE4(s32 a0) {
 
@@ -5453,7 +5448,7 @@ void func_80186FE4(s32 a0) {
     guess_CopyVec3HighHalves(a0, pv);
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
-    RotTransPers((s32)pv, (s32)sxy, &pv[2], &pv[3]);
+    RotTransPers(pv, sxy, &pv[2], &pv[3]);
 
     D_801B1DE8 = sxy[0];
     D_801B1DEA = sxy[1];
@@ -5942,7 +5937,7 @@ void func_80187B34(void *a0)
             ((Unkstruct_8017E2EC_3 *)stk)->unk20 = 0;
             ((Unkstruct_8017E2EC_3 *)stk)->unk1C = 0;
 
-            RotMatrixZ(((Unkstruct_800B5BD8 *)a0)->head.unk10.w.unk14.s, (void *)d);
+            RotMatrixZ(((Unkstruct_800B5BD8 *)a0)->head.unk10.w.unk14.s, d);
             gte_SetRotMatrix((void *)d);
             gte_SetTransMatrix((void *)d);
 

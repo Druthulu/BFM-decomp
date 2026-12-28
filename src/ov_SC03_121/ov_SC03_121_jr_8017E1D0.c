@@ -5,7 +5,6 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern void func_800D23D0(void *a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
@@ -32,7 +31,7 @@ void func_8017E1D0(s32 param_1) {
                 ((Unkstruct_8001C9D0 *)*(s32 *)(s0 + 0x20))->head.unk10.w.unk12.u & 0xFFF;
         } else {
             ((Unkstruct_801202A0 *)s0)->unk34 = ((Unkstruct_801202A0 *)s0)->unk34 + 1;
-            guess_SetVelocityXZFromLocal(s0, (s32)D_80185DA4);
+            guess_SetVelocityXZFromLocal(s0, D_80185DA4);
             guess_StartActorSequence(s0, (s32)D_8018D9F4);
             ((Unkstruct_801202A0 *)s0)->unk10A.h = 0;
             ((Unkstruct_801202A0 *)s0)->unk1C = 0x3C;
@@ -41,7 +40,7 @@ void func_8017E1D0(s32 param_1) {
     case 1:
         if ((((Unkstruct_801202A0 *)s0)->unk72 & 0x4000) != 0) {
             guess_StartActorSequence(s0, (s32)D_8018D9F4);
-            guess_SetVelocityXZFromLocal(s0, (s32)D_80185DA4);
+            guess_SetVelocityXZFromLocal(s0, D_80185DA4);
         }
         if (((Unkstruct_801202A0 *)s0)->unk94 == 0 || ((Unkstruct_801202A0 *)s0)->unk94 == 0x17) {
             guess_RequestSound(0x70A, 0);
@@ -119,7 +118,7 @@ void func_8017E1D0(s32 param_1) {
         if (mv[2] < (s32)0xFFFE0000) {
             mv[2] = (s32)0xFFFE0000;
         }
-        guess_SetVelocityXZFromLocal(s0, (s32)mv);
+        guess_SetVelocityXZFromLocal(s0, mv);
         if (s1 < 0x401) {
             ((Unkstruct_801202A0 *)s0)->unk34 = ((Unkstruct_801202A0 *)s0)->unk34 + 1;
             guess_StartActorSequence(s0, (s32)((u8 *)&D_8018D8AC));
@@ -194,7 +193,7 @@ void func_8017E710(s32 a0) {
         if (mv[2] < (s32)0xFFFE0000) {
             mv[2] = (s32)0xFFFE0000;
         }
-        guess_SetVelocityXZFromLocal(a0, (s32)mv);
+        guess_SetVelocityXZFromLocal(a0, mv);
 
         if (0x10000 < s1) {
             return;
@@ -253,7 +252,7 @@ void func_8017E880(s32 param_1) {
                 }
             }
         }
-        guess_SetVelocityXZFromLocal(s1, (s32)D_80185DA4);
+        guess_SetVelocityXZFromLocal(s1, D_80185DA4);
         if (*(s16 *)(s1 + 0xE) < -0xDF) {
             ((RenderHead *)*(s32 *)(s1 + 0x20))->unk10.w.unk12.u = 0x800;
             v0 = guess_YawToPoint((void *)(s1 + 4), (void *)D_80185CAC);
@@ -316,7 +315,7 @@ void func_8017E880(s32 param_1) {
                 }
             }
         }
-        guess_SetVelocityXZFromLocal(s1, (s32)D_80185DA4);
+        guess_SetVelocityXZFromLocal(s1, D_80185DA4);
         if (*(s16 *)(s1 + 0xE) < -0xDF) {
             ((RenderHead *)*(s32 *)(s1 + 0x20))->unk10.w.unk12.u = 0x800;
             v0 = guess_YawToPoint((void *)(s1 + 4), (void *)D_80185CAC);
@@ -361,13 +360,13 @@ void func_8017E880(s32 param_1) {
                 ((RenderHead *)*(s32 *)(s1 + 0x20))->unk10.w.unk12.u & 0xFFF;
         } else {
             *(u16 *)(s1 + 0x34) = *(u16 *)(s1 + 0x34) + 1;
-            guess_SetVelocityXZFromLocal(s1, (s32)D_80185DA4);
+            guess_SetVelocityXZFromLocal(s1, D_80185DA4);
             guess_StartActorSequence(s1, (s32)D_8018D9F4);
         }
         break;
     case 3:
         if ((*(u16 *)(s1 + 0x72) & 0x4000) != 0) {
-            guess_SetVelocityXZFromLocal(s1, (s32)D_80185DA4);
+            guess_SetVelocityXZFromLocal(s1, D_80185DA4);
             guess_StartActorSequence(s1, (s32)D_8018D9F4);
         }
         if (*(s32 *)(s1 + 0x94) == 0 || *(s32 *)(s1 + 0x94) == 0x17) {
@@ -1561,7 +1560,6 @@ void func_80181218(s32 arg0) {
  *   +0x1C s32  colour/intensity
  * ------------------------------------------------------------------ */
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 /* OT-block table @ D_800A651C, 0x14 stride; word 0 of each row is the OT base.
@@ -1592,7 +1590,7 @@ void func_801813E8(s32 param_1) {
     L.v10[0] = ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u;
     L.v10[1] = ((Unkstruct_801202A0 *)param_1)->unk8.i.hi.u;
     L.v10[2] = ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u;
-    otz = RotTransPers((s32)L.v10, (s32)L.sxy, &L.p, &L.flag);
+    otz = RotTransPers(L.v10, L.sxy, &L.p, &L.flag);
     if (otz > 0) {
         if (L.flag >= 0) {
             ot = D_800A651C[(aD800B9A02) * 5] + otz * 4;
@@ -1606,7 +1604,7 @@ void func_801813E8(s32 param_1) {
                 L.sxy0[0] = L.sxy[0];
                 L.sxy0[1] = L.sxy[1];
                 poly = (u8 *)prim + 0xC;   /* the POLY_G4 riding behind the DR_MODE */
-                RotTransPers((s32)L.v10, (s32)L.sxy, &L.p, &L.flag);
+                RotTransPers(L.v10, L.sxy, &L.p, &L.flag);
 
                 /* r0 r1 r2 r3 */
                 ((Unkstruct_801813E8_2 *)prim)->unk10 = ((Unkstruct_801202A0 *)param_1)->unk1C;

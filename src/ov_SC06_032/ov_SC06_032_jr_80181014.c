@@ -839,7 +839,7 @@ void func_80182704(void *a0) {
     rv[2] = 0;
     RotMatrixZYX((s32)rv, (s32)buf);
 
-    ApplyMatrixLV((s32)buf, (s32)w, (s32)a0 + 0x10);
+    ApplyMatrixLV(buf, w, (s32)a0 + 0x10);
 
     ((Unkstruct_801202A0 *)a0)->unk44.w.unk48 = 0x18000;
     ((Unkstruct_801202A0 *)a0)->unkFC.h = rand() & 0xF0;

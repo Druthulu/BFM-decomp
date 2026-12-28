@@ -15,7 +15,6 @@ extern void ApplyMatrixSV(void *, void *, void *);
 extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 guess_TestGameFlag(s32 arg);
 extern void ApplyMatrixSV(void *, void *, void *);
-void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 s32 func_8012EF70(s32 a0, Vec3s *a1);
 extern s32 guess_TestGameFlag(s32 a0);
 s32 func_801497A8(Unkstruct_80126B58 *a0);
@@ -1997,7 +1996,7 @@ s32 func_8017ED6C(s32 a0, s32 a1) {
     sp20[0] = 0;
     sp20[2] = 0xFFF80000;
 
-    ApplyMatrixLV(((Unkstruct_801202A0 *)a0)->unk20.p + 0x34, (s32)sp20, (s32)sp10);
+    ApplyMatrixLV(((Unkstruct_801202A0 *)a0)->unk20.p + 0x34, sp20, sp10);
 
     buf[0] = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3A;
     buf[1] = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3E;
@@ -2058,7 +2057,7 @@ void func_8017EF3C(void *a0v)
         *(s16 *)(e + 0x2) = 1;
         *(s16 *)(e + 0x34) = 1;
         guess_ClearVelocityAndSetGravity(e);
-        guess_SetVelocityXZFromLocal(e, (s32)D_80197498);
+        guess_SetVelocityXZFromLocal(e, D_80197498);
         *(s32 *)(e + 0xCC) = (s32)(D_8019BA48 + *(s16 *)(e + 0xFC) * 8);
         o = (s32)guess_SpawnActor(0x1EA, 1, e);
         if (o != 0) {
@@ -2465,7 +2464,7 @@ void func_8017FCF0(s32 a0)
 
     ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u += guess_TurnStepToTarget(a0, 0x10);
     ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u &= 0xFFF;
-    guess_SetVelocityXZFromLocal(a0, (s32)D_80197498);
+    guess_SetVelocityXZFromLocal(a0, D_80197498);
 
     {
         s16 *p1 = pos1;
@@ -2654,7 +2653,7 @@ void func_8017FE24(s32 e) {
                 ((Unkstruct_801202A0 *)e)->unk8A = t2;
                 ((Unkstruct_801202A0 *)e)->unk8C = t3;
                 guess_ClearVelocityAndSetGravity(e);
-                guess_SetVelocityXZFromLocal(e, (s32)&D_80197498);
+                guess_SetVelocityXZFromLocal(e, &D_80197498);
                 p = (s32)((Unkstruct_801202A0 *)e)->unk6C;
                 if (p != 0) {
                     do {
@@ -2867,7 +2866,7 @@ void func_801806F0(s32 a0)
         ((Unkstruct_801202A0 *)a0)->unk8A = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
         ((Unkstruct_801202A0 *)a0)->unk8C = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
         guess_ClearVelocityAndSetGravity(a0);
-        guess_SetVelocityXZFromLocal(a0, (s32)D_80197498);
+        guess_SetVelocityXZFromLocal(a0, D_80197498);
 
         {
             s32 n = (s32)((Unkstruct_801202A0 *)a0)->unk6C;
@@ -2881,7 +2880,7 @@ void func_801806F0(s32 a0)
         ((Unkstruct_801202A0 *)a0)->unkFC.h = 0;
     } else {
         guess_ClearVelocityAndSetGravity(a0);
-        guess_SetVelocityXZFromLocal(a0, (s32)D_80197498);
+        guess_SetVelocityXZFromLocal(a0, D_80197498);
     }
 }
 
@@ -2911,7 +2910,7 @@ void func_8018087C(s32 a0)
             ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)a0)->unk20.p)->head.unk10.w.unk12.u + d;
         ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)a0)->unk20.p)->head.unk10.w.unk12.u =
             ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)a0)->unk20.p)->head.unk10.w.unk12.u & 0xFFF;
-        guess_SetVelocityXZFromLocal(a0, (s32)D_80197498);
+        guess_SetVelocityXZFromLocal(a0, D_80197498);
     } else {
         if (func_8012BD3C(a0, 0x200, 0x40000) == 1) {
             ((Unkstruct_801202A0 *)a0)->unk2 = 3;

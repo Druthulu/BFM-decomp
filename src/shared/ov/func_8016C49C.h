@@ -40,9 +40,9 @@ s32 func_8016C49C(s32 param_1_arg) {
         param_1->unk4.i.hi.u = iVar5->unk4.i.hi.u + ((s16)sv[0] >> 9);
         param_1->unk8.i.hi.u = iVar5->unk8.i.hi.u + (((s16)sv[1] >> 9) - 0x28);
         param_1->unkC.i.hi.u = iVar5->unkC.i.hi.u + ((s16)sv[2] >> 9);
-        ((void(*)(void *))func_800D23D0)(sv);
+        func_800D23D0(sv);
         sv[0] = 0;
-        ((void(*)(void *, void *))RotMatrixYXZ)(sv, &param_1->unk38.mat);
+        RotMatrixYXZ(sv, &param_1->unk38.mat);
         ((void(*)(void *, s32))guess_ZeroMemory)(&engData_801A4BF8, 0x620);
         ((s32(*)(s32, void *, s32, s32, s32, s32, s32))guess_SpawnSmallObject)(0x32, param_1, 0, 0, 0, 0, param_1->unk30.val.s);
         sVar1 = 5;
@@ -58,7 +58,7 @@ s32 func_8016C49C(s32 param_1_arg) {
         sv[0] = (uVar2 & 0x7f) * 8 - 0x80;
         sv[1] = ((uVar2 & 0x7f00) >> 4) - 0x400;
         sv[2] = 0;
-        ((void(*)(void *, void *))RotMatrixYXZ)(sv, mat);
+        RotMatrixYXZ(sv, mat);
         ((void(*)(void *, void *))func_80048EAC)(&param_1->unk38.mat, mat);
         sv[1] = 0;
         sv[0] = 0;

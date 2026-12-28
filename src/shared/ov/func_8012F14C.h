@@ -4,10 +4,10 @@ extern void RotTransSV(void *a0, void *a1, void *a2);
 /* guess_RotTransSVWithMatrix: loads matrix a0 as the GTE rotation and translation, then rotate-translates SVECTOR a1 into a2 (RotTransSV)
  * Confidence high, xref chain: calls SetRotMatrix(a0) and SetTransMatrix(a0) (libgte, per the SLUS map), then RotTransSV(a1, a2, &flag)
  * Names ledger: config/names.tsv guess_RotTransSVWithMatrix */
-void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2)
+void guess_RotTransSVWithMatrix(MATRIX *a0, SVECTOR *a1, SVECTOR *a2)
 {
     s32 buf[2];
-    SetRotMatrix((void *)a0);
-    SetTransMatrix((void *)a0);
+    SetRotMatrix(a0);
+    SetTransMatrix(a0);
     RotTransSV(a1, a2, buf);
 }

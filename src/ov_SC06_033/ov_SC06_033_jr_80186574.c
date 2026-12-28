@@ -5,12 +5,10 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void func_800D23D0(void *a0);
 extern u16 guess_g_PlayerPosX[]; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
-extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 extern void func_8002A790(int);
 extern s32 func_800132BC(void *a0, void *a1);
 
@@ -837,7 +835,7 @@ void func_80187A88(s32 a0, s32 a1) {
             g40[2] = (rand() % 4 + 3) << 16;
 
             ((void (*)(void *, void *))RotMatrixZYX)(g30, buf10);
-            ((void (*)(void *, void *, s32))ApplyMatrixLV)(buf10, g40, (u8 *)e + 0x10);
+            ApplyMatrixLV(buf10, g40, (u8 *)e + 0x10);
         }
         i++;
         baseY += 0x200;
@@ -1790,7 +1788,7 @@ void func_801895AC(void *arg) {
             iv->unk2 = 5;
             iv->unk34 = 0;
             guess_ClearVelocityAndSetGravity((void *)iv);
-            guess_SetVelocityXZFromLocal((void *)iv, &D_801C834C);
+            guess_SetVelocityXZFromLocal(iv, &D_801C834C);
             iv->unk14.i.hi.u = (rand() & 3) - 0x1B;
             ((void (*)(void *, void *))guess_StartActorSequence)((void *)iv, &D_801C8328);
             iv->unk8.i.hi.u = iv->unk8.i.hi.u - 0x38;
@@ -1804,7 +1802,7 @@ void func_801895AC(void *arg) {
             iv->unk2 = 5;
             iv->unk34 = 0;
             guess_ClearVelocityAndSetGravity((void *)iv);
-            guess_SetVelocityXZFromLocal((void *)iv, &D_801C834C);
+            guess_SetVelocityXZFromLocal(iv, &D_801C834C);
             iv->unk14.i.hi.u = (rand() & 3) - 0x1B;
             ((void (*)(void *, void *))guess_StartActorSequence)((void *)iv, &D_801C8328);
             iv->unk8.i.hi.u = iv->unk8.i.hi.u - 0x38;
@@ -1818,7 +1816,7 @@ void func_801895AC(void *arg) {
             iv->unk2 = 5;
             iv->unk34 = 0;
             guess_ClearVelocityAndSetGravity((void *)iv);
-            guess_SetVelocityXZFromLocal((void *)iv, &D_801C834C);
+            guess_SetVelocityXZFromLocal(iv, &D_801C834C);
             iv->unk14.i.hi.u = (rand() & 3) - 0x1B;
             ((void (*)(void *, void *))guess_StartActorSequence)((void *)iv, &D_801C8328);
             iv->unk8.i.hi.u = iv->unk8.i.hi.u - 0x38;
@@ -2115,7 +2113,7 @@ void func_80189EC4(void *arg) {
             *(u16 *)(iv + 0x02) = 5;
             *(u16 *)(iv + 0x34) = 0;
             guess_ClearVelocityAndSetGravity((void *)iv);
-            guess_SetVelocityXZFromLocal((void *)iv, &D_801C834C);
+            guess_SetVelocityXZFromLocal(iv, &D_801C834C);
             *(u16 *)(iv + 0x16) = (rand() & 3) - 0x1B;
             ((void (*)(void *, void *))guess_StartActorSequence)((void *)iv, &D_801C8328);
             *(u16 *)(iv + 0x0A) = *(u16 *)(iv + 0x0A) - 0x38;
@@ -2129,7 +2127,7 @@ void func_80189EC4(void *arg) {
             *(u16 *)(iv + 0x02) = 5;
             *(u16 *)(iv + 0x34) = 0;
             guess_ClearVelocityAndSetGravity((void *)iv);
-            guess_SetVelocityXZFromLocal((void *)iv, &D_801C834C);
+            guess_SetVelocityXZFromLocal(iv, &D_801C834C);
             *(u16 *)(iv + 0x16) = (rand() & 3) - 0x1B;
             ((void (*)(void *, void *))guess_StartActorSequence)((void *)iv, &D_801C8328);
             *(u16 *)(iv + 0x0A) = *(u16 *)(iv + 0x0A) - 0x38;
@@ -2143,7 +2141,7 @@ void func_80189EC4(void *arg) {
             *(u16 *)(iv + 0x02) = 5;
             *(u16 *)(iv + 0x34) = 0;
             guess_ClearVelocityAndSetGravity((void *)iv);
-            guess_SetVelocityXZFromLocal((void *)iv, &D_801C834C);
+            guess_SetVelocityXZFromLocal(iv, &D_801C834C);
             *(u16 *)(iv + 0x16) = (rand() & 3) - 0x1B;
             ((void (*)(void *, void *))guess_StartActorSequence)((void *)iv, &D_801C8328);
             *(u16 *)(iv + 0x0A) = *(u16 *)(iv + 0x0A) - 0x38;
@@ -2198,7 +2196,6 @@ void func_80189EC4(void *arg) {
  */
 
 extern void func_8002A790(int);
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_8018A318(void *arg) {
     extern u8 D_800AF648_b __asm__("guess_g_CameraWsMatrix"); // Names ledger: config/names.tsv guess_g_CameraWsMatrix
@@ -2309,7 +2306,7 @@ void func_8018A318(void *arg) {
         L.rv[2] = ((Unkstruct_8001C9D0 *)*(s32 *)(p + 0x20))->unk34.f.unk50;
         { void *r4; r4 = &guess_g_CameraWsMatrix; SetRotMatrix(r4); }
         { void *r4; r4 = &D_800AF648_b; SetTransMatrix(r4); }
-        RotTransPers((s32)L.rv, (s32)L.sxy, &L.z, &L.flag);
+        RotTransPers(L.rv, L.sxy, &L.z, &L.flag);
         if (L.flag >= 0 && (u32)((L.sxy[0] + 0x9F) & 0xFFFF) < 0x13F
                       && (u32)((L.sxy[1] + 0x77) & 0xFFFF) < 0xEF) {
             s32 x = (s16)L.sxy[0];
@@ -2370,7 +2367,6 @@ void func_8018A318(void *arg) {
  */
 
 extern void func_8002A790(int);
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_8018A6F8(void *arg) {
     extern u8 D_800AF648_b __asm__("guess_g_CameraWsMatrix"); // Names ledger: config/names.tsv guess_g_CameraWsMatrix
@@ -2486,7 +2482,7 @@ void func_8018A6F8(void *arg) {
         L.rv[2] = ((Unkstruct_8001C9D0 *)*(s32 *)(p + 0x20))->unk34.f.unk50;
         { void *r4; r4 = &guess_g_CameraWsMatrix; SetRotMatrix(r4); }
         { void *r4; r4 = &D_800AF648_b; SetTransMatrix(r4); }
-        RotTransPers((s32)L.rv, (s32)L.sxy, &L.z, &L.flag);
+        RotTransPers(L.rv, L.sxy, &L.z, &L.flag);
         if (L.flag >= 0 && (u32)((L.sxy[0] + 0x9F) & 0xFFFF) < 0x13F
                       && (u32)((L.sxy[1] + 0x77) & 0xFFFF) < 0xEF) {
             s32 x = (s16)L.sxy[0];

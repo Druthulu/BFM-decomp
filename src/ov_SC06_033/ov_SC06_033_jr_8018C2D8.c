@@ -227,7 +227,7 @@ void func_8018C2D8(void *arg)
                  * the address goes through block-local m, reused for the next pointer where one
                  * follows; the reassignment kills the symbol's cse equivalence class. */
                 s32 m = (s32)D_801C8344;
-                ((void (*)(s32, s32, void *))guess_RotTransSVWithMatrix)(
+                guess_RotTransSVWithMatrix(
                     ((Unkstruct_801202A0 *)sv)->unk20.p + 0x34, m, (void *)buf);
                 m = (s32)CAST_SIGN(u8 *, s1, 0xD0);
                 dv = (u8 *)m;
@@ -257,7 +257,7 @@ void func_8018C2D8(void *arg)
                  * the address goes through block-local m, reused for the next pointer where one
                  * follows; the reassignment kills the symbol's cse equivalence class. */
                 s32 m = (s32)D_801C8344;
-                ((void (*)(s32, s32, void *))guess_RotTransSVWithMatrix)(
+                guess_RotTransSVWithMatrix(
                     ((Unkstruct_801202A0 *)sv)->unk20.p + 0x34, m, (void *)buf);
                 m = (s32)CAST_SIGN(u8 *, s1, 0xD4);
                 dv = (u8 *)m;
@@ -287,7 +287,7 @@ void func_8018C2D8(void *arg)
                  * the address goes through block-local m, reused for the next pointer where one
                  * follows; the reassignment kills the symbol's cse equivalence class. */
                 s32 m = (s32)D_801C8344;
-                ((void (*)(s32, s32, void *))guess_RotTransSVWithMatrix)(
+                guess_RotTransSVWithMatrix(
                     ((Unkstruct_801202A0 *)sv)->unk20.p + 0x34, m, (void *)buf);
             }
             ((Unkstruct_801202A0 *)s1)->unk4.i.hi.u = buf[0];
@@ -365,7 +365,7 @@ void func_8018C2D8(void *arg)
                  * the address goes through block-local m, reused for the next pointer where one
                  * follows; the reassignment kills the symbol's cse equivalence class. */
                 s32 m = (s32)D_801C8344;
-                ((void (*)(s32, s32, void *))guess_RotTransSVWithMatrix)(
+                guess_RotTransSVWithMatrix(
                     ((Unkstruct_801202A0 *)sv)->unk20.p + 0x34, m, (void *)buf);
                 m = (s32)CAST_SIGN(u8 *, s1, 0xD0);
                 dv = (u8 *)m;
@@ -394,7 +394,7 @@ void func_8018C2D8(void *arg)
                  * the address goes through block-local m, reused for the next pointer where one
                  * follows; the reassignment kills the symbol's cse equivalence class. */
                 s32 m = (s32)D_801C8344;
-                ((void (*)(s32, s32, void *))guess_RotTransSVWithMatrix)(
+                guess_RotTransSVWithMatrix(
                     ((Unkstruct_801202A0 *)sv)->unk20.p + 0x34, m, (void *)buf);
                 m = (s32)CAST_SIGN(u8 *, s1, 0xD4);
                 dv = (u8 *)m;
@@ -423,7 +423,7 @@ void func_8018C2D8(void *arg)
                  * the address goes through block-local m, reused for the next pointer where one
                  * follows; the reassignment kills the symbol's cse equivalence class. */
                 s32 m = (s32)D_801C8344;
-                ((void (*)(s32, s32, void *))guess_RotTransSVWithMatrix)(
+                guess_RotTransSVWithMatrix(
                     ((Unkstruct_801202A0 *)sv)->unk20.p + 0x34, m, (void *)buf);
             }
             ((Unkstruct_801202A0 *)s1)->unk4.i.hi.u = buf[0];
@@ -531,7 +531,7 @@ void func_8018C2D8(void *arg)
                  * the address goes through block-local m, reused for the next pointer where one
                  * follows; the reassignment kills the symbol's cse equivalence class. */
                 s32 m = (s32)D_801C8344;
-                ((void (*)(s32, s32, void *))guess_RotTransSVWithMatrix)(
+                guess_RotTransSVWithMatrix(
                     ((Unkstruct_801202A0 *)sv)->unk20.p + 0x34, m, (void *)buf);
                 m = (s32)CAST_SIGN(u8 *, s1, 0xD0);
                 dv = (u8 *)m;
@@ -560,7 +560,7 @@ void func_8018C2D8(void *arg)
                  * the address goes through block-local m, reused for the next pointer where one
                  * follows; the reassignment kills the symbol's cse equivalence class. */
                 s32 m = (s32)D_801C8344;
-                ((void (*)(s32, s32, void *))guess_RotTransSVWithMatrix)(
+                guess_RotTransSVWithMatrix(
                     ((Unkstruct_801202A0 *)sv)->unk20.p + 0x34, m, (void *)buf);
                 m = (s32)CAST_SIGN(u8 *, s1, 0xD4);
                 dv = (u8 *)m;
@@ -591,7 +591,7 @@ void func_8018C2D8(void *arg)
                  * the address goes through block-local m, reused for the next pointer where one
                  * follows; the reassignment kills the symbol's cse equivalence class. */
                 s32 m = (s32)D_801C8344;
-                ((void (*)(s32, s32, void *))guess_RotTransSVWithMatrix)(
+                guess_RotTransSVWithMatrix(
                     ((Unkstruct_801202A0 *)sv)->unk20.p + 0x34, m, (void *)buf);
             }
             ((Unkstruct_801202A0 *)s1)->unk4.i.hi.u = buf[0];

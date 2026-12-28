@@ -35,7 +35,7 @@ void func_80168828(Unkstruct_8011D030 *param_1)
     func_80017E68(svec, matA);
 
     svec[0] = svec[1] = svec[2] = (param_1->unk1C.s << 11) + 0x1000;
-    ((void (*)(void *, void *))func_80017DC4)(svec, matA);
+    func_80017DC4(svec, matA);
 
     svec[0] = param_1->unk10.i.hi.u;
     svec[1] = param_1->unk14.i.hi.u;

@@ -5,7 +5,6 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern void func_800D23D0(void *a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
@@ -540,7 +539,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 #include "../shared/ov/model_glow_and_light_dirs.h"
 #undef SHARED_FN
 
-extern void func_800D23D0(void *a0);
 
 extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
 
@@ -605,7 +603,6 @@ void func_80184CB0(s32 a0) {
 #include "common.h"
 
 /* callees: matched against the TU's existing declarations (law 2) */
-extern void func_800D23D0(void *a0);
 
 /* D_801C1418..D_801C141E: a small struct-like blob (no existing TU declaration
  * of any width other than byte accesses seen here), following the twin's
@@ -1055,7 +1052,6 @@ void func_80185A44(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         D_801C15FA = arg2;
     }
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_80185B14(s32 a0) {
 
@@ -1068,7 +1064,7 @@ void func_80185B14(s32 a0) {
     guess_CopyVec3HighHalves(a0, pv);
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
-    RotTransPers((s32)pv, (s32)sxy, &pv[2], &pv[3]);
+    RotTransPers(pv, sxy, &pv[2], &pv[3]);
 
     D_801C15F4 = sxy[0];
     D_801C15F6 = sxy[1];
@@ -1496,7 +1492,6 @@ void func_80186120(s32 a0) {
  * the two matched siblings do it.  D_801BFE6C appears nowhere else in the TU.
  */
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_80186148(s32 a0) {
     u16 sxy[4];
@@ -1505,7 +1500,7 @@ void func_80186148(s32 a0) {
     *(V4_80186148 *)pv = D_801BFE6C;
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
-    RotTransPers(a0, (s32)sxy, &pv[2], &pv[3]);
+    RotTransPers(a0, sxy, &pv[2], &pv[3]);
     func_801861D0(sxy, pv, 0x10, 0x18);
 }
 
@@ -1546,7 +1541,6 @@ void func_8018623C(void *a0, void *a1, s16 a2) {
     D_801C14EC = (u32)a2 << 16;
 }
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_801862AC(s32 a0) {
 
@@ -1559,7 +1553,7 @@ void func_801862AC(s32 a0) {
     guess_CopyVec3HighHalves(a0, pv);
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
-    RotTransPers((s32)pv, (s32)sxy, &pv[2], &pv[3]);
+    RotTransPers(pv, sxy, &pv[2], &pv[3]);
 
     D_801C14E8 = sxy[0];
     D_801C14EA = sxy[1];

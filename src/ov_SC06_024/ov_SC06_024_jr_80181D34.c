@@ -451,7 +451,7 @@ void func_80182BD8(s32 a0, void *a1, s32 a2, s32 a3)
         ent->unk8.i.hi.u = (o - 31) + (((u16 *)a1)[1] + (r & 0x3F));
         ent->unkC.i.hi.u += ((u16 *)a1)[2];
         RotMatrixY(*(s16 *)((u8 *)a1 + 6), &m);
-        ApplyMatrixLV((s32)&m, (s32)&D_801AC510, (s32)out);
+        ApplyMatrixLV(&m, &D_801AC510, out);
         t = out[0];
         ent->unk14.val = -0x100000;
         ent->unk10.val = t;

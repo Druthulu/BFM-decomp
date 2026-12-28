@@ -122,7 +122,7 @@ void func_801890C8(s32 a0) {
     vec[1] = D_801960CE << 8;
     vec[2] = D_801960D0 << 8;
 
-    ApplyMatrixLV(((Unkstruct_801202A0 *)a0)->unk20.p + 0x34, (s32)vec, (s32)out);
+    ApplyMatrixLV(((Unkstruct_801202A0 *)a0)->unk20.p + 0x34, vec, out);
 
     out[0] += CAST_SIGN(s16, a0, 0x6) << 8;
     out[1] += CAST_SIGN(s16, a0, 0xA) << 8;
@@ -917,7 +917,6 @@ void func_8018A72C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         D_801EB6E2 = arg2;
     }
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_8018A7FC(s32 a0) {
 
@@ -927,7 +926,7 @@ void func_8018A7FC(s32 a0) {
     guess_CopyVec3HighHalves(a0, pv);
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
-    RotTransPers((s32)pv, (s32)sxy, &pv[2], &pv[3]);
+    RotTransPers(pv, sxy, &pv[2], &pv[3]);
 
     D_801EB6DC = sxy[0];
     D_801EB6DE = sxy[1];
@@ -1357,7 +1356,6 @@ void func_8018AE08(s32 a0) {
  * the two matched siblings do it.  D_801E9E68 appears nowhere else in the TU.
  */
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_8018AE30(s32 a0) {
     u16 sxy[4];
@@ -1366,7 +1364,7 @@ void func_8018AE30(s32 a0) {
     *(V4_8018AE30 *)pv = D_801E9E68;
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
-    RotTransPers(a0, (s32)sxy, &pv[2], &pv[3]);
+    RotTransPers(a0, sxy, &pv[2], &pv[3]);
     func_8018AEB8(sxy, pv, 0x10, 0x18);
 }
 
@@ -1407,7 +1405,6 @@ void func_8018AF24(void *a0, void *a1, s16 a2) {
     D_801EB5D4 = (u32)a2 << 16;
 }
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_8018AF94(s32 a0) {
 
@@ -1417,7 +1414,7 @@ void func_8018AF94(s32 a0) {
     guess_CopyVec3HighHalves(a0, pv);
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
-    RotTransPers((s32)pv, (s32)sxy, &pv[2], &pv[3]);
+    RotTransPers(pv, sxy, &pv[2], &pv[3]);
 
     D_801EB5D0 = sxy[0];
     D_801EB5D2 = sxy[1];
@@ -3231,7 +3228,7 @@ body:
     do {
         pos[0] = CAST_WIDTH(s32, a0, 0x4);
         pos[2] = CAST_WIDTH(s32, a0, 0xC);
-        ApplyMatrixLV((s32)&m, (s32)vec, (s32)out);
+        ApplyMatrixLV(&m, vec, out);
         pos[0] += out[0];
         pos[2] += out[2];
         sv[0] = *(u16 *)((u8 *)pos + 0x2);
@@ -3483,7 +3480,7 @@ void func_8018DF44(void *a0)
 
     RotMatrixY(*(s16 *)(((Unkstruct_8011DB30 *)a0)->unk20.val + 0x12), mp);
 
-    ApplyMatrixLV((s32)mp, (s32)&vec, (s32)a0 + 0x10);
+    ApplyMatrixLV(mp, &vec, (s32)a0 + 0x10);
 }
 
 
@@ -3764,7 +3761,7 @@ void func_8018E4F8(void *a0)
     CAST_SIGN(u16, (s32)a0, 0x2) += 1;
 
     func_8012EC04(((Unkstruct_801202A0 *)a0)->unk64, D_801DF82C[CAST_SIGN(u16, (s32)a0, 0x70) & 0xF], buf);
-    ((void (*)(s32 *, s32, u16 *))guess_RotTransSVWithMatrix)(buf, (s32)D_801DF844, out);
+    guess_RotTransSVWithMatrix(buf, D_801DF844, out);
 
     ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = out[0];
     ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = out[1];
@@ -3811,7 +3808,7 @@ void func_8018E678(void *a0)
         vec[0] = rcos((((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC02_011_8018E678.unkE0 << 6) & 0xFC0) << 8;
         vec[1] = 0;
         vec[2] = 0;
-        ApplyMatrixLV(((Unkstruct_801202A0 *)a0)->unk20.p + 0x34, (s32)vec, (s32)out);
+        ApplyMatrixLV(((Unkstruct_801202A0 *)a0)->unk20.p + 0x34, vec, out);
         CAST_WIDTH(s16, (s32)a0, 0x50) = out[1];
         t5 = out[5];
         ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC02_011_8018E678.unkE0 = ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC02_011_8018E678.unkE0 + 1;
@@ -4394,7 +4391,6 @@ s32 func_8018F488(s32 a0, SVECTOR *a1) {
     return (s32)guess_SpawnActorNoArg(0x85, a0);
 }
 
-extern void func_800D23D0(void *a0);
 
 /* First step of the actor that func_8018F488 spawns: places the model at an offset from its parent, with a random roll, and sets a
  * matrix facing the camera there; sets a second one flat on the ground when there is ground below. */

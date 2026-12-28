@@ -486,7 +486,7 @@ void func_80180B84(void *a0) {
                     ((Unkstruct_801202A0 *)a0)->unkCC.val = (s32)s2;
                     guess_StartActorSequence((s32)a0, &D_801C03F0);
                     guess_UpdateActorModelMatrix((s32)a0);
-                    guess_SetVelocityXZFromLocal((s32)a0, (s32)&D_8018B8C0);
+                    guess_SetVelocityXZFromLocal(a0, &D_8018B8C0);
                     *(s16 *)((s32)a0 + 0x16) = -2;
                 }
             }
@@ -613,7 +613,7 @@ void func_801810BC(void *a0) {
     v0 = func_8012B6D4((s16 *)s2, (s16 *)s1);
     ((Unkstruct_8001C9D0 *)*(s32 *)((u8 *)s0 + 0x20))->head.unk10.w.unk12.u = v0;
     guess_UpdateActorModelMatrix((s32)s0);
-    guess_SetVelocityXZFromLocal((s32)s0, (s32)&D_8018B8C0);
+    guess_SetVelocityXZFromLocal(s0, &D_8018B8C0);
     if (func_8012CBCC((s32)s0) & 0xA000) {
         *(u16 *)((u8 *)s0 + 0x16) -= 2;
     }
@@ -1576,7 +1576,7 @@ void func_80182D70(s32 arg) {
     vec[2] = 0;
     m = D_800AE620;
     RotMatrixY(((Unkstruct_801202A0 *)s1)->unkFC.h, &m);
-    ApplyMatrixLV((s32)&m, (s32)vec, (s32)out);
+    ApplyMatrixLV(&m, vec, out);
     ((Unkstruct_801202A0 *)s1)->unk4.i.hi.s = ((Unkstruct_801202A0 *)s1)->unk88 + (out[0] >> 12);
     ((Unkstruct_801202A0 *)s1)->unk8.i.hi.s = ((Unkstruct_801202A0 *)s1)->unk8A + (out[1] >> 12);
     ((Unkstruct_801202A0 *)s1)->unkC.i.hi.s = ((Unkstruct_801202A0 *)s1)->unk8C + (out[2] >> 12);
@@ -2402,7 +2402,7 @@ body:
     do {
         pos[0] = CAST_WIDTH(s32, a0, 0x4);
         pos[2] = CAST_WIDTH(s32, a0, 0xC);
-        ApplyMatrixLV((s32)&m, (s32)vec, (s32)out);
+        ApplyMatrixLV(&m, vec, out);
         pos[0] += out[0];
         pos[2] += out[2];
         sv[0] = *(u16 *)((u8 *)pos + 0x2);
@@ -2677,7 +2677,7 @@ void func_80184694(void *a0)
 
     RotMatrixY(*(s16 *)(((Unkstruct_8011DB30 *)a0)->unk20.val + 0x12), mp);
 
-    ApplyMatrixLV((s32)mp, (s32)&vec, (s32)a0 + 0x10);
+    ApplyMatrixLV(mp, &vec, (s32)a0 + 0x10);
 }
 
 
@@ -2921,7 +2921,7 @@ void func_80184C48(void *a0)
     CAST_SIGN(u16, (s32)a0, 0x2) += 1;
 
     func_8012EC04(((Unkstruct_801202A0 *)a0)->unk64, D_801C49D0[CAST_SIGN(u16, (s32)a0, 0x70) & 0xF], buf);
-    ((void (*)(s32 *, s32, u16 *))guess_RotTransSVWithMatrix)(buf, (s32)D_801C49E8, out);
+    guess_RotTransSVWithMatrix(buf, D_801C49E8, out);
 
     ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = out[0];
     ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = out[1];
@@ -2968,7 +2968,7 @@ void func_80184DC8(void *a0)
         vec[0] = rcos((((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_006_801865E8.unkE0 << 6) & 0xFC0) << 8;
         vec[1] = 0;
         vec[2] = 0;
-        ApplyMatrixLV(((Unkstruct_801202A0 *)a0)->unk20.p + 0x34, (s32)vec, (s32)out);
+        ApplyMatrixLV(((Unkstruct_801202A0 *)a0)->unk20.p + 0x34, vec, out);
         CAST_WIDTH(s16, (s32)a0, 0x50) = out[1];
         t5 = out[5];
         ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_006_801865E8.unkE0 = ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_006_801865E8.unkE0 + 1;

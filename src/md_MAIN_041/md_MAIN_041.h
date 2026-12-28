@@ -18,11 +18,9 @@ extern s16 D_80126B18;
 extern s16 D_80126B1A;
 extern s16 D_80126B1C;
 
-extern void RotMatrixYXZ(void *, void *);
 extern void func_800CAEC0(Unkstruct_80126B58 *);
 extern void guess_FreeObjectAndSubObject_3(void);
 extern void func_800CB3BC(Unkstruct_8011D030 *, s16, s16, s16);
-extern void func_800D23D0(s16 *);
 extern Unkstruct_8001C9D0 *func_8014659C(void);
 extern s32 guess_SpawnObject(s32, void *, s32, s32, s32, s32, s32, s32);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32, void *, s32, s32, s32, s32, s32);

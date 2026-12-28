@@ -9,7 +9,6 @@ extern void func_80015954(SVECTOR *a0, s32 a1);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
-extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 extern void func_800599B8(s32 a0, s32 a1);
 
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
@@ -167,8 +166,8 @@ void func_8017F98C(s32 a0) {
             SetTransMatrix(&L.m);
             RotTransSV(&D_80185D60, &L.v1, &L.out);
             RotTransSV(&D_80185D68, &L.v2, &L.out);
-            guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)a0)->unk20.val + 0x34, (s32)&L.v1, (s32)&D_801B9F00);
-            guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)a0)->unk20.val + 0x34, (s32)&L.v2, (s32)&D_801B9F08);
+            guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)a0)->unk20.val + 0x34, &L.v1, &D_801B9F00);
+            guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)a0)->unk20.val + 0x34, &L.v2, &D_801B9F08);
             if (func_8012D5E4(a0, (s32)&L.v1, (s32)&L.v2, 0x96) != 0) {
                 q = &D_80126B96;
                 *q |= 0x4000;
@@ -264,7 +263,6 @@ void func_8017FDDC(void *a0) {
 
 #include "common.h"
 
-extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_8017FE9C(s32 a0) {
     struct {
@@ -285,7 +283,7 @@ void func_8017FE9C(s32 a0) {
         L.v[2] = ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)a0)->unk20.p)->unk34.f.unk50;
         { register void *r4 __asm__("$4"); r4 = &guess_g_CameraWsMatrix; SetRotMatrix(r4); }  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-const-addr
         { void *r4; r4 = &guess_g_CameraWsMatrix; SetTransMatrix(r4); }
-        RotTransPers((s32)L.v, (s32)L.sxy, &L.z, &L.flag);
+        RotTransPers(L.v, L.sxy, &L.z, &L.flag);
         if (L.flag >= 0 && (u32)((L.sxy[0] + 0x9F) & 0xFFFF) < 0x13F
                         && (u32)((L.sxy[1] + 0x77) & 0xFFFF) < 0xEF) {
             s32 x = (s16)L.sxy[0];
@@ -923,7 +921,6 @@ void func_80181164(a0)
     void *a0;
 {
     extern void RotTransSV(void *a0, void *a1, void *a2);
-    extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
     extern OtPair_800A651C D_800A651C[];
     extern s16  guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
@@ -962,7 +959,7 @@ void func_80181164(a0)
     RotTransSV(D_801B4CA4, pv, pflag);
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
-    ret = RotTransPers((s32)pv, (s32)o.sxy, &o.pz, pflag);
+    ret = RotTransPers(pv, o.sxy, &o.pz, pflag);
     if ((ret > 0) && (o.flag >= 0)) {
         ret = ret * 4;
         d = ((D_80126950 + 0x1F4) * 48) / ret;

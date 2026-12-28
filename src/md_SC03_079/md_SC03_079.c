@@ -181,7 +181,7 @@ void func_801EF99C(Unkstruct_80126948 *param_1, s16 *param_2) {
     svec_in.vx = 0;
     svec_in.vy = 0;
     svec_in.vz = param_1->unk10.val;
-    ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)((s32)&m1, (s32)&svec_in, (s32)&svec_out);
+    guess_RotTransSVWithMatrix(&m1, &svec_in, &svec_out);
 
     param_1->unk3C.w.unk3C = (s32)svec_out.vx;
     param_1->unk3C.w.unk40 = (s32)svec_out.vy;

@@ -1797,8 +1797,8 @@ s32 func_80180D24(s32 arg0, s32 arg1, s32 arg2, s16 arg3)
     Pt_80187940_80180D24 a;
     Pt_80187940_80180D24 b;
 
-    ((void (*)(s32, s32, void *))guess_RotTransSVWithMatrix)(((Unkstruct_801202A0 *)arg0)->unk20.val + 0x54, arg1, &a);
-    ((void (*)(s32, s32, void *))guess_RotTransSVWithMatrix)(((Unkstruct_801202A0 *)arg0)->unk20.val + 0x54, arg2, &b);
+    guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)arg0)->unk20.val + 0x54, arg1, &a);
+    guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)arg0)->unk20.val + 0x54, arg2, &b);
 
     if (func_80135888((s32)guess_g_PlayerModelPtr, (s32)D_80126B90, (s32)&a, (s32)&b) != 0) {
         guess_SetPlayerHit(1, 0x4201, arg3, 0x5a, &b, &guess_g_BoxHitNormalX);

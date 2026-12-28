@@ -11,7 +11,7 @@ s32 SHARED_FN(s32 a0, s32 a1)
 
     m = D_800AE620;
     RotMatrixY(func_8012B864(a0), &m);
-    ApplyMatrixLV((s32)&m, a1, (s32)&out);
+    ApplyMatrixLV(&m, a1, &out);
 
     pos[0] = CAST_WIDTH(s32, a0, 0x4) + out.a;
     pos[1] = CAST_WIDTH(s32, a0, 0x8) + out.b;

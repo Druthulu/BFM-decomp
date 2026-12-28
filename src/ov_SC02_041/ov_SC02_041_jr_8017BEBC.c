@@ -23,7 +23,6 @@ extern u8 D_80126B5C;
 extern s32 guess_TestGameFlag(s32 a0);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32);
-extern void func_800D23D0(void *a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8(void);
@@ -331,7 +330,7 @@ void func_8017D7C0(s32 param_1) {
         }
 
         RotMatrixZYX((s32)&rot, (s32)&m);
-        ApplyMatrixLV((s32)&m, (s32)&vel, (s32)&vel);
+        ApplyMatrixLV(&m, &vel, &vel);
 
         ((Unkstruct_80126B58 *)param_1)->unk10.val = vel.a;
         ((Unkstruct_80126B58 *)param_1)->unk14 = vel.b;
@@ -1517,7 +1516,7 @@ void func_8017F9A4(s32 a0) {
     p2 = (u16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x12);
     v0 = *p2 & 0xFFF;
     *p2 = v0;
-    ((void (*)(s32, s32))guess_SetVelocityXZFromLocal)(a0, (s32)sp10);
+    guess_SetVelocityXZFromLocal(a0, sp10);
 
     func_8012CBA4(a0);
 
@@ -1786,7 +1785,7 @@ void func_8018023C(void *a0) {
             s32 buf[8];
 
             func_8012EC04((s32)a0, 0, buf);
-            ((void (*)(s32 *, u8 *, u16 *))guess_RotTransSVWithMatrix)(buf, D_801A3DBC, out);
+            guess_RotTransSVWithMatrix(buf, D_801A3DBC, out);
 
             s.f6 = 0x23E;
             s.f0 = out[0];
@@ -3166,7 +3165,7 @@ void func_80182784(s32 a0) {
         sv[2] = 0x20;
         ApplyMatrixSV((void *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x34), sv, sv);
         func_8012EC04(a0, 7, buf);
-        ((void (*)(s32 *, u8 *, u16 *))guess_RotTransSVWithMatrix)(buf, D_800D3918, out);
+        guess_RotTransSVWithMatrix(buf, D_800D3918, out);
         s.unk0.s = out[0] + sv[0];
         s.unk2.s = out[1];
         s.unk4.s = out[2] + sv[2];
@@ -3279,9 +3278,9 @@ s32 func_80182BAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     SVec_801861D0_80182BAC vecC;
 
     func_8012EC04(arg0, arg2, buf1);
-    guess_RotTransSVWithMatrix((s32)buf1, arg1, (s32)&vecA);
-    guess_RotTransSVWithMatrix((s32)buf1, arg1 + 8, (s32)&vecB);
-    guess_RotTransSVWithMatrix((s32)buf1, arg1 + 0x10, (s32)&vecC);
+    guess_RotTransSVWithMatrix(buf1, arg1, &vecA);
+    guess_RotTransSVWithMatrix(buf1, arg1 + 8, &vecB);
+    guess_RotTransSVWithMatrix(buf1, arg1 + 0x10, &vecC);
     CAST_WIDTH(SVec_801861D0_80182BAC, arg0, 0xFC) = vecC;
     CAST_WIDTH(SVec_801861D0_80182BAC, arg0, 0x104) = vecB;
     if (func_80135888((s32)guess_g_PlayerModelPtr, (s32)D_80126B90, (s32)&vecA, (s32)&vecB) != 0) {
@@ -3300,8 +3299,8 @@ s32 func_80182CCC(s32 arg0) {
     s32 buf1[2];
     s32 buf2[2];
 
-    ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)((s32)guess_g_PlayerModelPtr + 0x34, (s32)D_801AD36C, (s32)buf1);
-    ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)((s32)guess_g_PlayerModelPtr + 0x34, (s32)(D_801AD36C + 8), (s32)buf2);
+    guess_RotTransSVWithMatrix((s32)guess_g_PlayerModelPtr + 0x34, D_801AD36C, buf1);
+    guess_RotTransSVWithMatrix((s32)guess_g_PlayerModelPtr + 0x34, (D_801AD36C + 8), buf2);
     if (func_80135888(((Unkstruct_801202A0 *)arg0)->unk20.p, ((Unkstruct_801202A0 *)arg0)->unk58, (s32)buf1, (s32)buf2) != 0) {
         guess_SetPlayerHit(1, 0x18, *(s16 *)(((Unkstruct_801202A0 *)arg0)->unk20.p + 0x12), 0x18, (s32)buf2, (s32)&guess_g_BoxHitNormalX);
         return 1;
@@ -3400,7 +3399,7 @@ void func_80182D80(s32 a0) {
         ref.c = (s32)0xFFFC0000;
 
         RotMatrixZYX((s32)&v1, (s32)&m);
-        ApplyMatrixLV((s32)&m, (s32)&ref, a0 + 0x10);
+        ApplyMatrixLV(&m, &ref, a0 + 0x10);
     } else {
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = s1;
 
@@ -3409,7 +3408,7 @@ void func_80182D80(s32 a0) {
         v1.vy = s1 - *(u16 *)(base[8] + 0x12);
 
         RotMatrixZYX((s32)&v1, (s32)&m);
-        ApplyMatrixLV((s32)&m, (s32)(base + 4), a0 + 0x10);
+        ApplyMatrixLV(&m, (base + 4), a0 + 0x10);
     }
 
     if (func_801726B8(base)) {

@@ -24,7 +24,7 @@ void SHARED_FN(Unkstruct_80126948 *param_1, short *param_2, short *param_3) {
     svec_in.vx = 0;
     svec_in.vy = 0;
     svec_in.vz = param_1->unk10.val;
-    ((void (*)(int, int, int))guess_RotTransSVWithMatrix)((int)&m1, (int)&svec_in, (int)&svec_out);
+    guess_RotTransSVWithMatrix(&m1, &svec_in, &svec_out);
 
     param_1->unk3C.w.unk3C = (int)svec_out.vx;
     param_1->unk3C.w.unk40 = (int)svec_out.vy;

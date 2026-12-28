@@ -758,7 +758,6 @@ void func_8017E534(void *a0) {
  *  three tested variants scored sx-only 9, both 5, sy-only 0.)
  */
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 extern OtPair_800A651C D_800A651C[];
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
@@ -806,7 +805,7 @@ void func_8017E5D0(void *a0)
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
 
-    cnt = RotTransPers((s32)sv0, (s32)&L.sx0, &L.p, &L.flag);
+    cnt = RotTransPers(sv0, &L.sx0, &L.p, &L.flag);
     if (cnt <= 0) {
         return;
     }

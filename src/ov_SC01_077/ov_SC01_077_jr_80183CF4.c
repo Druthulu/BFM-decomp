@@ -40,7 +40,6 @@ void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
 void guess_SetStep(void *a0, s16 a1);
 M2C_UNK func_8001534C(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_800153CC(M2C_UNK, u16, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-extern void func_800D23D0(void *a0);
 s32 func_80166994(Unkstruct_8011D030 *param_1, int param_2, int param_3, int param_4);
 s32 func_80166690(s32 a0, s32 a1);
 void func_8014706C(Unkstruct_80126B58 *arg0);
@@ -53,7 +52,6 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8(void);
 void func_8012A418(void);                           /* extern (Phase-18 reconciled) */
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 M2C_UNK func_8017D900();                            /* extern */
 void func_8017D98C();                            /* extern */
 void func_8017F240();                            /* extern */
@@ -1171,7 +1169,6 @@ void func_80185AD4(int param_1)
  * (SVEC lives in ../shared/engine_core.h, unreachable from a standalone compile).
  * The vertex struct is BLOCK-scope on purpose. */
 extern void func_8012B0B4(unsigned int *param_1, int param_2, int param_3);
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 extern OtPair_800A651C D_800A651C[];
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
@@ -1219,10 +1216,10 @@ void func_80185BA4(void* p)
         prim[7] = 0;
         prim[5] = 0;
         prim[0] = 0x8000000;
-        r = RotTransPers((s32)&v[0], (s32)(prim + 2), &sp40, &sp44);
-        RotTransPers((s32)&v[1], (s32)(prim + 4), &sp40, &sp44);
-        RotTransPers((s32)&v[2], (s32)(prim + 6), &sp40, &sp44);
-        RotTransPers((s32)&v[3], (s32)(prim + 8), &sp40, &sp44);
+        r = RotTransPers(&v[0], (prim + 2), &sp40, &sp44);
+        RotTransPers(&v[1], (prim + 4), &sp40, &sp44);
+        RotTransPers(&v[2], (prim + 6), &sp40, &sp44);
+        RotTransPers(&v[3], (prim + 8), &sp40, &sp44);
         AddPrim(D_800A651C[(u16)guess_g_DoubleBufferIndex].a + r * 4, prim);
         func_8012E28C(r, 1);
         i++;

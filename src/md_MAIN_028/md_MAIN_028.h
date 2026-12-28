@@ -16,15 +16,13 @@ extern void (*D_800CBEE0[])();
 extern s32 D_800CBF14;
 extern s32 D_800CBF54;
 
-extern void RotMatrixYXZ(void *, void *);
 extern void func_800CAEC0(Unkstruct_80126B58 *);
 extern void guess_FreeObjectAndSubObject_13(void);
 extern void func_800CB620(Ent_80164930_80164930 *);
 extern void func_800CB684(Ent_80164930_80164930 *, s32);
 extern s32 func_800CB6D4(Ent_80164930_80164930 *);
 extern void func_800CB8A0(Unkstruct_8011D030 *);
-extern void func_800D23D0(s16 *);
-extern void guess_RotTransSVWithMatrix(s32, s32, s32);
+extern void guess_RotTransSVWithMatrix(MATRIX *, SVECTOR *, SVECTOR *);
 extern s32 func_80146578(void);
 extern s32 guess_SpawnObject(s32, void *, s32, s32, s32, s32, s32, s32);
 extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32, void *, s32, s32);

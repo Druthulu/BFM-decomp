@@ -728,7 +728,6 @@ void func_80182C48(s32 param_1) {
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern s32 RotTransPers(s32, s32, s32 *, s32 *);
 
 void func_80182E30(void)
 {
@@ -744,7 +743,7 @@ void func_80182E30(void)
     if (!(guess_g_FrameCounter & 1)) {
         SetRotMatrix(&guess_g_CameraWsMatrix);
         SetTransMatrix(&guess_g_CameraWsMatrix);
-        if (RotTransPers((s32)&D_801906E8, (s32)&sxy, &pv, &flag) <= 0 || flag < 0) {
+        if (RotTransPers(&D_801906E8, &sxy, &pv, &flag) <= 0 || flag < 0) {
             guess_RequestSound(4, 0x7E6);
         } else {
             x = *(u16 *)&sxy + 0xA0;

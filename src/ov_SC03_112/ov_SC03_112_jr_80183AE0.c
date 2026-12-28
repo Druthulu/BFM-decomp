@@ -159,7 +159,7 @@ void func_80183AE0(s32 e) {
                 ((Unkstruct_801202A0 *)e)->unk8A = t2;
                 ((Unkstruct_801202A0 *)e)->unk8C = t3;
                 guess_ClearVelocityAndSetGravity(e);
-                guess_SetVelocityXZFromLocal(e, (s32)&D_801A8B40);
+                guess_SetVelocityXZFromLocal(e, &D_801A8B40);
                 p = (s32)((Unkstruct_801202A0 *)e)->unk6C;
                 if (p != 0) {
                     do {
@@ -372,7 +372,7 @@ void func_801843AC(s32 a0)
         ((Unkstruct_801202A0 *)a0)->unk8A = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
         ((Unkstruct_801202A0 *)a0)->unk8C = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
         guess_ClearVelocityAndSetGravity(a0);
-        guess_SetVelocityXZFromLocal(a0, (s32)D_801A8B40);
+        guess_SetVelocityXZFromLocal(a0, D_801A8B40);
 
         {
             s32 n = (s32)((Unkstruct_801202A0 *)a0)->unk6C;
@@ -386,7 +386,7 @@ void func_801843AC(s32 a0)
         ((Unkstruct_801202A0 *)a0)->unkFC.h = 0;
     } else {
         guess_ClearVelocityAndSetGravity(a0);
-        guess_SetVelocityXZFromLocal(a0, (s32)D_801A8B40);
+        guess_SetVelocityXZFromLocal(a0, D_801A8B40);
     }
 }
 
@@ -417,7 +417,7 @@ void func_80184538(s32 a0)
             ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)a0)->unk20.p)->head.unk10.w.unk12.u + d;
         ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)a0)->unk20.p)->head.unk10.w.unk12.u =
             ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)a0)->unk20.p)->head.unk10.w.unk12.u & 0xFFF;
-        guess_SetVelocityXZFromLocal(a0, (s32)D_801A8B40);
+        guess_SetVelocityXZFromLocal(a0, D_801A8B40);
     } else {
         if (func_8012BD3C(a0, 0x200, 0x40000) == 1) {
             ((Unkstruct_801202A0 *)a0)->unk2 = 3;

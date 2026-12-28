@@ -222,7 +222,7 @@ s32 func_800CB3D8(Ent_80164930_80164930 *arg0, s32 arg1) {
     st.t[0] = 0;
     st.t[1] = 0;
     st.t[2] = 0;
-    guess_RotTransSVWithMatrix((s32)&st, arg1, (s32)out2);
+    guess_RotTransSVWithMatrix(&st, arg1, out2);
     arg0->unk4.i.hi.u += out2[0];
     arg0->unk8.i.hi.u += out2[1];
     arg0->unkC.i.hi.u += out2[2];

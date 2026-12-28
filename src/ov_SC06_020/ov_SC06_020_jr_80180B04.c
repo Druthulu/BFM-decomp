@@ -10,7 +10,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
-extern void func_800D23D0(void *a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8(void);
@@ -675,7 +674,7 @@ void func_80181AD0(void *a0) {
     rv[2] = 0;
     RotMatrixZYX((s32)rv, (s32)buf);
 
-    ApplyMatrixLV((s32)buf, (s32)w, (s32)a0 + 0x10);
+    ApplyMatrixLV(buf, w, (s32)a0 + 0x10);
 
     ((Unkstruct_801202A0 *)a0)->unk44.w.unk48 = 0x18000;
     ((Unkstruct_801202A0 *)a0)->unkFC.h = rand() & 0xF0;
@@ -1532,7 +1531,7 @@ void func_80183170(s32 a0, s32 a1) {
             g40[2] = (rand() % 4 + 3) << 16;
 
             ((void (*)(void *, void *))RotMatrixZYX)(g30, buf10);
-            ((void (*)(void *, void *, s32))ApplyMatrixLV)(buf10, g40, (u8 *)e + 0x10);
+            ApplyMatrixLV(buf10, g40, (u8 *)e + 0x10);
         }
         i++;
         baseY += 0x200;

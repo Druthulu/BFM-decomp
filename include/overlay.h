@@ -88,7 +88,7 @@ extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *, SVECTOR *);
 extern s32 guess_WorldToScreenFlag(void *, void *);
 extern void func_8012F038(MATRIX *, short *, short *);
 extern void func_8012F0BC(s32 *, s32 *, s32 *);
-extern void guess_RotTransSVWithMatrix(s32, s32, s32);
+extern void guess_RotTransSVWithMatrix(MATRIX *, SVECTOR *, SVECTOR *);
 extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *, SVECTOR *, SVECTOR *);
 extern void func_801319E0(Unkstruct_801202A0 *);
 extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *, s32);

@@ -9,7 +9,7 @@ void SHARED_FN(s32 a0, s32 a1)
     p = ((Unkstruct_801202A0 *)a0)->unk20.val;
     *(s32 *)(a1 + 0x1c) = 0x50000000;
 
-    func_80017DC4((void *)(p + 0x18), &mtx);
+    func_80017DC4((p + 0x18), &mtx);
     func_80017DF8((void *)(p + 0x10), &mtx);
     guess_CopyVec3HighHalves(a0 + 4, (s32 *)buf);
     func_80017E68((void *)buf, &mtx);

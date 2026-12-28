@@ -960,7 +960,6 @@ void func_80183D38(void *a0) {
 extern u16 D_801270C0;
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
-extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_80183DA4(SVec_80183DA4 *arg0) {
     extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
@@ -1000,14 +999,14 @@ void func_80183DA4(SVec_80183DA4 *arg0) {
         tmp.unk0.v1.unk0 = vec.unk0.v1.unk0;
         tmp.unk0.v1.unk2 = vec.unk0.v1.unk2 - 0x40;
         tmp.unk0.v1.unk4 = vec.unk0.v1.unk4;
-        otz = RotTransPers((s32)&tmp, (s32)&sxy0, &pp, &flag);
+        otz = RotTransPers(&tmp, &sxy0, &pp, &flag);
         if ((D_801C74D8 >> 3) >= otz) {
             return;
         }
         if (flag < 0) {
             return;
         }
-        otz2 = RotTransPers((s32)&vec, (s32)&sxy1, &pp, &flag);
+        otz2 = RotTransPers(&vec, &sxy1, &pp, &flag);
         d = D_801C74D8;
         if ((d >> 3) >= otz2) {
             return;
@@ -1097,7 +1096,6 @@ void func_80184090(void *a0) {
 
                  /* 0x28 */
 
-extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_80184138(SVec_80184138 *arg0) {
 
@@ -1138,14 +1136,14 @@ void func_80184138(SVec_80184138 *arg0) {
         tmp.unk0.v1.unk0 = vec.unk0.v1.unk0;
         tmp.unk0.v1.unk2 = vec.unk0.v1.unk2 - 0x40;
         tmp.unk0.v1.unk4 = vec.unk0.v1.unk4;
-        otz = RotTransPers((s32)&tmp, (s32)&sxy0, &pp, &flag);
+        otz = RotTransPers(&tmp, &sxy0, &pp, &flag);
         if ((D_801C74DC >> 3) >= otz) {
             return;
         }
         if (flag < 0) {
             return;
         }
-        otz2 = RotTransPers((s32)&vec, (s32)&sxy1, &pp, &flag);
+        otz2 = RotTransPers(&vec, &sxy1, &pp, &flag);
         d = D_801C74DC;
         if ((d >> 3) >= otz2) {
             return;
@@ -1252,7 +1250,6 @@ void func_80184138(SVec_80184138 *arg0) {
  * residual in the guess_ApplyAccelAndVelocity setup block: without them the 0x64 reloads
  * and the a0 copy reorder, 11 mismatches).
  */
-extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_80184460(void *a0) {
     void *s0;
@@ -1296,7 +1293,7 @@ void func_80184460(void *a0) {
         *(u16 *)((u8 *)buf + 0x4) = CAST_ALIAS(u16, (u8 *)s0, 0xE);
         func_8012E32C();
 
-        RotTransPers((s32)buf, (s32)&sxy, &pp, &flag);
+        RotTransPers(buf, &sxy, &pp, &flag);
 
         if (*((s16 *)&sxy + 1) < -0x6F) {
             D_801270CC = 0;
@@ -2277,7 +2274,6 @@ s32 func_80185E68(s32 a0, SVECTOR *a1) {
     return (s32)guess_SpawnActorNoArg(0x85, a0);
 }
 
-extern void func_800D23D0(void *a0);
 
 /* First step of the actor that func_80185E68 spawns: places the model at an offset from its parent, with a random roll, and sets a
  * matrix facing the camera there; sets a second one flat on the ground when there is ground below. */

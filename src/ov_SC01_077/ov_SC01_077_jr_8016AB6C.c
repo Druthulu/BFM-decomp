@@ -46,7 +46,6 @@ void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
 void guess_SetStep(void *a0, s16 a1);
 M2C_UNK func_8001534C(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_800153CC(M2C_UNK, u16, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-extern void func_800D23D0(void *a0);
 s32 func_80166994(Unkstruct_8011D030 *param_1, int param_2, int param_3, int param_4);
 s32 func_80166690(s32 a0, s32 a1);
 
@@ -136,7 +135,6 @@ s32 func_80166690(s32 a0, s32 a1);
 
 #include "../shared/ov/func_8016B114.h"
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 #include "../shared/ov/func_8016B234.h"
 

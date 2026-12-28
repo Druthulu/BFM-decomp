@@ -36,7 +36,7 @@ extern void guess_SetMainCameraHandler(void (*)(Unkstruct_80126948 *), s32);
 extern void func_8012A094(Unkstruct_80126948 *);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *, void *);
 extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *, SVECTOR *);
-extern void guess_RotTransSVWithMatrix(s32, s32, s32);
+extern void guess_RotTransSVWithMatrix(MATRIX *, SVECTOR *, SVECTOR *);
 extern u16 guess_GetPadPressed(Unkstruct_80126B58 *);
 extern void func_8014B2A8(void);
 extern s32 func_8014CB1C(void);

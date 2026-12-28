@@ -915,7 +915,7 @@ void func_8018034C(void *a0)
     guess_ClearVelocityAndSetGravity(a0);
 
     ApplyMatrixLV(((Unkstruct_801202A0 *)*(s32 *)((s32)a0 + 0x64))->unk20.p + 0x34,
-                  (s32)&D_801A4C38[((Unkstruct_801202A0 *)a0)->unk70],
+                  &D_801A4C38[((Unkstruct_801202A0 *)a0)->unk70],
                   (s32)a0 + 0x10);
 
     ((Unkstruct_801202A0 *)a0)->unkFC.h = rand() & 0xF0;
@@ -2987,7 +2987,6 @@ void func_8018393C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         D_801D3292 = arg2;
     }
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_80183A0C(s32 a0) {
 
@@ -2997,7 +2996,7 @@ void func_80183A0C(s32 a0) {
     guess_CopyVec3HighHalves(a0, pv);
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
-    RotTransPers((s32)pv, (s32)sxy, &pv[2], &pv[3]);
+    RotTransPers(pv, sxy, &pv[2], &pv[3]);
 
     D_801D328C = sxy[0];
     D_801D328E = sxy[1];
@@ -3429,7 +3428,6 @@ void func_80184018(s32 a0) {
  * the two matched siblings do it.  D_801D1AA4 appears nowhere else in the TU.
  */
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_80184040(s32 a0) {
     u16 sxy[4];
@@ -3438,7 +3436,7 @@ void func_80184040(s32 a0) {
     *(V4_80184040 *)pv = D_801D1AA4;
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
-    RotTransPers(a0, (s32)sxy, &pv[2], &pv[3]);
+    RotTransPers(a0, sxy, &pv[2], &pv[3]);
     func_801840C8(sxy, pv, 0x10, 0x18);
 }
 
@@ -3479,7 +3477,6 @@ void func_80184134(void *a0, void *a1, s16 a2) {
     D_801D3184 = (u32)a2 << 16;
 }
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_801841A4(s32 a0) {
 
@@ -3489,7 +3486,7 @@ void func_801841A4(s32 a0) {
     guess_CopyVec3HighHalves(a0, pv);
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
-    RotTransPers((s32)pv, (s32)sxy, &pv[2], &pv[3]);
+    RotTransPers(pv, sxy, &pv[2], &pv[3]);
 
     D_801D3180 = sxy[0];
     D_801D3182 = sxy[1];

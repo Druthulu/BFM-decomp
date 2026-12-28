@@ -989,7 +989,6 @@ extern s32 VectorNormalSS(void *, void *);
 extern void ReadRotMatrix(void *);
 extern s32 func_800491EC(void);
 extern void func_8004974C(void *, void *);
-extern void RotMatrixYXZ(void *, void *);
 extern MATRIX *RotMatrixZYX(s32, s32);
 extern void GsInitCoordinate2(s32, void *);
 extern void func_80052E38(MTX_D538 *);

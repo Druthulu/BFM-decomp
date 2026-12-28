@@ -55,7 +55,7 @@ extern void func_800CC7FC(s32, W *, W *, SVECTOR *, Src_80016C28 *);
 extern void func_800CC968(Ent_80164930_80164930 *);
 extern void func_800CC9AC(void *);
 extern s32 guess_WorldToScreenFlag(void *, void *);
-extern void guess_RotTransSVWithMatrix(s32, s32, s32);
+extern void guess_RotTransSVWithMatrix(MATRIX *, SVECTOR *, SVECTOR *);
 extern s32 func_80146578(void);
 extern s32 guess_SpawnObject(s32, void *, s32, s32, s32, s32, s32, s32);
 extern void guess_NextStep(void *);

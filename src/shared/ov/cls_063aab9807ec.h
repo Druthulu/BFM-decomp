@@ -11,7 +11,7 @@ void SHARED_FN(s32 a0)
     vel[0] = 0;
     vel[2] = 0xFFF20000;
     RotMatrixY(*(s16 *)(((Unkstruct_801202A0 *)a0)->unk64->unk20.p + 0x12), &m);
-    ApplyMatrixLV((s32)&m, (s32)&vel[0], a0 + 0x10);
+    ApplyMatrixLV(&m, &vel[0], a0 + 0x10);
     guess_RequestSound(0xB3F, 0);
     func_8012AD44((s32 *)a0, 3);
 }

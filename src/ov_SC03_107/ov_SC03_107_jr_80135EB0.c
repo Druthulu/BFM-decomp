@@ -5,11 +5,8 @@
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
-extern s32 RotTransPers(s32, s32, s32 *, s32 *);
 extern s32 D_800A651C;
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
-extern s32 RotTransPers(s32, s32, s32*, s32*);
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX

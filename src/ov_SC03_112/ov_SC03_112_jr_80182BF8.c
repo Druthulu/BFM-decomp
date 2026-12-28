@@ -34,7 +34,7 @@ void func_80182BF8(void *a0v)
         ((Unkstruct_801202A0 *)e)->unk2 = 1;
         ((Unkstruct_801202A0 *)e)->unk34 = 1;
         guess_ClearVelocityAndSetGravity(e);
-        guess_SetVelocityXZFromLocal(e, (s32)D_801A8B40);
+        guess_SetVelocityXZFromLocal(e, D_801A8B40);
         ((Unkstruct_801202A0 *)e)->unkCC.val = (s32)(D_801ACE60 + ((Unkstruct_801202A0 *)e)->unkFC.h * 8);
         o = (s32)guess_SpawnActor(0x1EA, 1, e);
         if (o != 0) {
@@ -442,7 +442,7 @@ void func_801839AC(s32 a0)
 
     ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u += guess_TurnStepToTarget(a0, 0x10);
     ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u &= 0xFFF;
-    guess_SetVelocityXZFromLocal(a0, (s32)D_801A8B40);
+    guess_SetVelocityXZFromLocal(a0, D_801A8B40);
 
     {
         s16 *p1 = pos1;

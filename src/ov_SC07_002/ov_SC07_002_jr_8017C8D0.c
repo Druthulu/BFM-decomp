@@ -2004,7 +2004,7 @@ void func_80180F7C(s32 a0, void *a1)
     svec_in.vx = 0;
     svec_in.vy = 0;
     svec_in.vz = *(s32 *)(a0 + 0x10);
-    ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)((s32)&m1, (s32)&svec_in, (s32)&svec_out);
+    guess_RotTransSVWithMatrix(&m1, &svec_in, &svec_out);
 
     *(s32 *)(a0 + 0x3C) = (s32)svec_out.vx;
     *(s32 *)(a0 + 0x40) = (s32)svec_out.vy;
@@ -3552,7 +3552,6 @@ void func_801845B8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         D_8019FE82 = arg2;
     }
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_80184688(s32 a0) {
 
@@ -3565,7 +3564,7 @@ void func_80184688(s32 a0) {
     guess_CopyVec3HighHalves(a0, pv);
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
-    RotTransPers((s32)pv, (s32)sxy, &pv[2], &pv[3]);
+    RotTransPers(pv, sxy, &pv[2], &pv[3]);
 
     D_8019FE7C = sxy[0];
     D_8019FE7E = sxy[1];
@@ -3995,7 +3994,6 @@ void func_80184C94(s32 a0) {
  * the two matched siblings do it.  D_8019A3A8 appears nowhere else in the TU.
  */
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_80184CBC(s32 a0) {
     u16 sxy[4];
@@ -4004,7 +4002,7 @@ void func_80184CBC(s32 a0) {
     *(V4_80184CBC *)pv = D_8019A3A8;
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
-    RotTransPers(a0, (s32)sxy, &pv[2], &pv[3]);
+    RotTransPers(a0, sxy, &pv[2], &pv[3]);
     func_80184D44(sxy, pv, 0x10, 0x18);
 }
 
@@ -4045,7 +4043,6 @@ void func_80184DB0(void *a0, void *a1, s16 a2) {
     D_8019FD74 = (u32)a2 << 16;
 }
 
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 void func_80184E20(s32 a0) {
 
@@ -4058,7 +4055,7 @@ void func_80184E20(s32 a0) {
     guess_CopyVec3HighHalves(a0, pv);
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
-    RotTransPers((s32)pv, (s32)sxy, &pv[2], &pv[3]);
+    RotTransPers(pv, sxy, &pv[2], &pv[3]);
 
     D_8019FD70 = sxy[0];
     D_8019FD72 = sxy[1];

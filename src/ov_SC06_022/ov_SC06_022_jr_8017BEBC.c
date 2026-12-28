@@ -635,8 +635,8 @@ void func_8017DF28(s32 param_1)
     /* libgte RotMatrixY returns MATRIX*: the value-returning call is the
      * second $v0 set that keeps sched1 from boosting the guess_AllocModelObject call
      * (see header).  The TU declares it void, so cast at the use. */
-    ((void *(*)(s32, void *))RotMatrixY)(CAST_SIGN(s16, param_1, 0x62), mptr);
-    ApplyMatrixLV((s32)mptr, (s32)&pos, param_1 + 0x10);
+    RotMatrixY(CAST_SIGN(s16, param_1, 0x62), mptr);
+    ApplyMatrixLV(mptr, &pos, param_1 + 0x10);
 
     guess_RequestSound(0x955, 0);
     ((Unkstruct_801202A0 *)param_1)->unk2 = CAST_SIGN(u16, param_1, 0x2) + 1;
@@ -1900,7 +1900,7 @@ void func_80180700(s32 a0, s16 *a1, s16 a2, s16 a3)
         self->unk8.i.hi.s += a1[1] + (rand() & 0x3F) - 0x1F;
         self->unkC.i.hi.s += a1[2];
         RotMatrixY(a1[3], &m);
-        ApplyMatrixLV((s32)&m, (s32)&D_801AD3CC, (s32)out);
+        ApplyMatrixLV(&m, &D_801AD3CC, out);
         t = out[0];
         self->unk14.val = -0x100000;
         self->unk10.val = t;

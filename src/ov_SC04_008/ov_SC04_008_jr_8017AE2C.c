@@ -379,7 +379,6 @@ int func_8017D3A8(int param_1)
  *    first insn the target steals into a delay slot.)
  */
 
-extern s32 RotTransPers(s32, s32, s32 *, s32 *);
 
 void func_8017D3F8(s32 param_1)
 {
@@ -435,14 +434,14 @@ void func_8017D3F8(s32 param_1)
             SetSemiTrans((void *)line, 1);
             SetRotMatrix(&guess_g_CameraWsMatrix);
             SetTransMatrix(&guess_g_CameraWsMatrix);
-            otz = RotTransPers((s32)L.a, prim + 0x14, &L.p, &L.flag);
+            otz = RotTransPers(L.a, prim + 0x14, &L.p, &L.flag);
             if (otz <= 0) {
                 return;
             }
             if (L.flag < 0) {
                 return;
             }
-            if (RotTransPers((s32)L.b, prim + 0x18, &L.p, &L.flag) <= 0) {
+            if (RotTransPers(L.b, prim + 0x18, &L.p, &L.flag) <= 0) {
                 return;
             }
             if (L.flag < 0) {

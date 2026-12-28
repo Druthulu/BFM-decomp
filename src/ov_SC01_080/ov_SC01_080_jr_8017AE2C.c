@@ -15,7 +15,6 @@ extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern u8 D_80126B5C;
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
-extern void func_800D23D0(void *a0);
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
@@ -263,7 +262,6 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
  * (ov_SC01_080_jr_8017AE2C.c:2206 rsin, :2470 guess_g_DoubleBufferIndex, :3379 RotTransPers).
  * The vertex struct is BLOCK-scope on purpose: engine_types.h already typedefs a
  * file-scope `SVEC`, so a second file-scope definition would be a C89 redefinition. */
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 extern OtPair_800A651C D_800A651C[];
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
@@ -311,10 +309,10 @@ void func_8017D468(void* p)
         prim[7] = 0;
         prim[5] = 0;
         prim[0] = 0x8000000;
-        r = RotTransPers((s32)&v[0], (s32)(prim + 2), &sp40, &sp44);
-        RotTransPers((s32)&v[1], (s32)(prim + 4), &sp40, &sp44);
-        RotTransPers((s32)&v[2], (s32)(prim + 6), &sp40, &sp44);
-        RotTransPers((s32)&v[3], (s32)(prim + 8), &sp40, &sp44);
+        r = RotTransPers(&v[0], (prim + 2), &sp40, &sp44);
+        RotTransPers(&v[1], (prim + 4), &sp40, &sp44);
+        RotTransPers(&v[2], (prim + 6), &sp40, &sp44);
+        RotTransPers(&v[3], (prim + 8), &sp40, &sp44);
         AddPrim(D_800A651C[(u16)guess_g_DoubleBufferIndex].a + r * 4, prim);
         func_8012E28C(r, 1);
         i++;
@@ -1018,7 +1016,7 @@ void func_8017E8A0(s32 param_1, s32 param_2)
     vec.vy = 0;
     vec.vz = (s16)*(s32 *)(param_1 + 0x10);
 
-    guess_RotTransSVWithMatrix((s32)&mtx, (s32)&vec, (s32)&out);
+    guess_RotTransSVWithMatrix(&mtx, &vec, &out);
 
     *(s32 *)(param_1 + 0x3c) = out.vx;
     *(s32 *)(param_1 + 0x40) = out.vy;
@@ -1758,14 +1756,14 @@ void func_80180188(s32 param_1)
     u16 sp10[3];
 
     guess_UpdateActorModelMatrix(param_1);
-    guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x34, (s32)D_801899B4, (s32)sp10);
+    guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x34, D_801899B4, sp10);
     *(u16 *)(((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC01_080_8017FF78.unkF4 + 0x8) = sp10[0];
     *(u16 *)(((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC01_080_8017FF78.unkF4 + 0xA) = sp10[1];
     *(u16 *)(((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC01_080_8017FF78.unkF4 + 0xC) = sp10[2];
     *(u16 *)(((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC01_080_8017FF78.unkF4 + 0x10) = ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk10.u;
     *(u16 *)(((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC01_080_8017FF78.unkF4 + 0x12) = ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk12.u;
     *(u16 *)(((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC01_080_8017FF78.unkF4 + 0x14) = *(u16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x14);
-    guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x34, (s32)D_801899BC, (s32)sp10);
+    guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x34, D_801899BC, sp10);
     *(u16 *)(((Unkstruct_801202A0 *)param_1)->unkF8.val + 0x8) = sp10[0];
     *(u16 *)(((Unkstruct_801202A0 *)param_1)->unkF8.val + 0xA) = sp10[1];
     *(u16 *)(((Unkstruct_801202A0 *)param_1)->unkF8.val + 0xC) = sp10[2];
@@ -1938,7 +1936,6 @@ void func_801806DC(void) {
     func_8012C750((s32)&buf);
 }
 
-extern void func_800D23D0(void *a0);
 
 void func_80180728(s32 a0) {
     /* BLOCK-SCOPE typedef+extern (not file scope): the TU's OWN copy of this
@@ -2247,7 +2244,6 @@ void func_801809E4(s32 param_1) {
  *    HImode value, so the signed compare must sign-extend the just-stored register.
  */
 
-extern void func_800D23D0(void *a0);
 
 void func_80180D54(s32 param_1) {
     u16 sp10[6];
@@ -2371,7 +2367,6 @@ void func_80181040(void *a0) {
 #include "common.h"
 
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern void func_800D23D0(void *a0);
 
 void func_801810E4(void *a0) {
 
@@ -2474,7 +2469,6 @@ void func_801810E4(void *a0) {
 
 #include "common.h"
 
-extern void func_800D23D0(void *a0);
 
 void func_80181410(s32 param_1)
 {
@@ -2539,7 +2533,6 @@ void func_80181410(s32 param_1)
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern void func_800D23D0(void *a0);
 
 void func_801815D4(s32 param_1) {
     u16 sp10[6];
@@ -2639,7 +2632,6 @@ void func_801817CC(s32 *a0) {
     }
 }
 
-extern void func_800D23D0(void *a0);
 
 void func_80181854(void *a0) {
     /* BLOCK-SCOPE typedefs, matching this TU's house style (func_801810E4 /
@@ -2706,7 +2698,6 @@ void func_80181918(s32 arg0) {
     CAST_ALIAS(s32, arg0, 0x30) = 0x88;
 }
 
-extern void func_800D23D0(void *a0);
 
 
 void func_801819D0(s32 a0) {

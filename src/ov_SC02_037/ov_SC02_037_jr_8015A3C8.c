@@ -33,7 +33,6 @@ extern s32 D_80127090;
 extern s32 D_80127094;
 extern s32 D_80127098;
 void func_8012F038(MATRIX *param_1, short *param_2, short *param_3);
-void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern s32 guess_TestGameFlag(s32 a0);
 extern void func_801577C8(Unkstruct_80126B58 *);
 extern s16 D_80078EB8;
@@ -1817,7 +1816,6 @@ s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 // it a callee-saved pseudo, cse.c:6776-6803 / invalidate_for_call :1725); block 2 as plain single-use temps (a reused
 // temp dies twice and is refused by local-alloc.c:472). Full reading: scratch:P36/agents/ov_SC04_011__func_801670E4/mechanism.md
 
-extern void func_800D23D0(void *a0);
 
 #include "../shared/ov/func_801670E4.h"
 
@@ -1877,7 +1875,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 #include "../shared/ov/func_80167DBC.h"
 
-extern void func_800D23D0(void *a0);
 /* guess_SetSegmentMatrixFacingCamera: builds matrix a3 for the segment a1-a2 of object a0: at the midpoint (moved toward the camera), along the segment, rolled to face the camera
  * Confidence medium, xref chain: mid via guess_ObjRotTransSV, func_800D20C0 toward camera, t = mid; dir = a2-a1 by ApplyMatrixSV, func_800D23D0 angles, RotMatrixYXZ; roll -ratan2
  * Names ledger: config/names.tsv guess_SetSegmentMatrixFacingCamera */
@@ -1991,7 +1988,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern void func_800D23D0(void *a0);
 #include "../shared/ov/func_80169058.h"
 
 
@@ -2009,7 +2005,6 @@ extern void func_800D23D0(void *a0);
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern void func_800D23D0(void *a0);
 #include "../shared/ov/func_80169408.h"
 
 
@@ -2030,7 +2025,6 @@ extern void func_800D23D0(void *a0);
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern void func_800D23D0(void *a0);
 #include "../shared/ov/func_8016986C.h"
 
 
@@ -2092,7 +2086,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 #include "../shared/ov/func_8016A1CC.h"
 
-extern void func_800D23D0(void *a0);
 
 #include "../shared/ov/func_8016A290.h"
 

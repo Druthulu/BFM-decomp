@@ -181,7 +181,7 @@ extern void guess_HideObjectModel(u8 *);
 extern void func_8012E9C0(s32);
 extern void func_8012EA90(Unkstruct_801202A0 *, s32, MATRIX *);
 extern void func_8012EC04(Unkstruct_801202A0 *, s32, MATRIX *);
-extern void guess_RotTransSVWithMatrix(s32, s32, s32);
+extern void guess_RotTransSVWithMatrix(MATRIX *, SVECTOR *, SVECTOR *);
 extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *, SVECTOR *, SVECTOR *);
 extern void guess_SetPlayerHit(s32, s32, s32, s32, s32, s32);
 extern Unkstruct_8011DB30 *func_80132EF4(void *, s32);

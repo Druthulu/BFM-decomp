@@ -221,7 +221,7 @@ void func_800CB4F0(Unkstruct_8011D030 *arg0) {
     func_80017DC4(sv, mtx);
 
     RotMatrixZ(rand() & 0xFFF, mtx);
-    MulMatrix0(s3->unk20.val + 0x34, mtx, (s32)&s2->unk34.coord);
+    MulMatrix0(s3->unk20.val + 0x34, mtx, &s2->unk34.coord);
 
     guess_SpawnSmallObject(0x13, arg0,
                   arg0->unk4.i.hi.s,

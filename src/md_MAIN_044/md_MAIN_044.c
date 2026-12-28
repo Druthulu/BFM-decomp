@@ -349,7 +349,7 @@ void func_800CD63C(Unkstruct_80126B58 *a0, MATRIX *a1)
     sp20 = *a1;
 
     func_80015A2C((u8 *)a0 + 0x58, (s32)&sp20 + 0x14);
-    guess_RotTransSVWithMatrix((s32)&sp20, (s32)sp10, (s32)sp18);
+    guess_RotTransSVWithMatrix(&sp20, sp10, sp18);
     func_80015954((s32)sp18, (u8 *)a0 + 4);
 
     a0->unk66.u = (a0->unk66.u + 0xE3) & 0xFFF;
@@ -522,8 +522,8 @@ void func_800CDBA8(Unkstruct_8011D030 *param_1) {
         guess_FreeSmallObject((void *)param_1);
     } else {
         guess_CopyVec3HighHalves((u8 *)param_1 + 4, (s32 *)sp20);
-        ((void (*)(void *, void *, s16))func_800D20C0)(sp20, sp30, 1);
-        ((void (*)(s16 *))func_800D23D0)(sp30);
+        func_800D20C0(sp20, sp30, 1);
+        func_800D23D0(sp30);
         RotMatrixYXZ(sp30, (void *)((u8 *)param_1 + 0x38));
         param_1->unk1C.s = 0x18;
         param_1->unk2.u += 1;

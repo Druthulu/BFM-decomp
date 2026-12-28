@@ -223,7 +223,7 @@ void func_8017D278(Unkstruct_80126948 *param_1, s16 *param_2)
     vec.vy = 0;
     vec.vz = (s16)param_1->unk10.val;
 
-    guess_RotTransSVWithMatrix((s32)&mtx, (s32)&vec, (s32)&out);
+    guess_RotTransSVWithMatrix(&mtx, &vec, &out);
 
     param_1->unk3C.w.unk3C = (s32)out.vx;
     param_1->unk3C.w.unk40 = (s32)out.vy;

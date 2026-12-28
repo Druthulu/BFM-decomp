@@ -64,7 +64,7 @@ void func_80180F84(s32 arg0)
         arr[0] = t;
         arr[1] = 0;
         arr[2] = 0;
-        guess_SetVelocityXZFromLocal(arg0, (s32)arr);
+        guess_SetVelocityXZFromLocal(arg0, arr);
         func_8012CBF4(arg0);
         if (*(s16 *)(arg0 + 0x16) >= 0x21) {
             *(s16 *)(arg0 + 0x16) = 0x20;
@@ -91,7 +91,7 @@ void func_80180F84(s32 arg0)
         arr[0] = 0xFFF80000;
         arr[1] = 0;
         arr[2] = 0;
-        guess_SetVelocityXZFromLocal(arg0, (s32)arr);
+        guess_SetVelocityXZFromLocal(arg0, arr);
         ((Unkstruct_801202A0 *)arg0)->unk34 = 4;
         guess_RequestSound(0x897, 0);
         break;
@@ -150,7 +150,7 @@ void func_80180F84(s32 arg0)
         arr[0] = t;
         arr[1] = 0;
         arr[2] = 0;
-        guess_SetVelocityXZFromLocal(arg0, (s32)arr);
+        guess_SetVelocityXZFromLocal(arg0, arr);
         if (func_8012CBF4(arg0) & 0x6000) {
             goto die;
         }
@@ -229,7 +229,6 @@ void func_801814AC(s32 param_1) {
 
 
 extern void RotTransSV(void *a0, void *a1, void *a2);
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern OtPair_800A651C D_800A651C[];
 
@@ -270,7 +269,7 @@ void func_80181670(void *a0)
     RotTransSV(D_801928B0, sv, &o.flag);
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
-    ret = RotTransPers((s32)sv, (s32)o.sxy, &o.pz, &o.flag);
+    ret = RotTransPers(sv, o.sxy, &o.pz, &o.flag);
     if ((ret > 0) && (o.flag >= 0)) {
         sc = D_80192870;
         ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a + ret * 4;

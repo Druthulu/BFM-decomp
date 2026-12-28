@@ -414,7 +414,7 @@ void func_801817D8(s32 a0) {
         vec.vy = 0;
         vec.vx = 0;
         vec.vz = 0xFFF60000;
-        ApplyMatrixLV((s32)&m, (s32)&vec, a0 + 0x10);
+        ApplyMatrixLV(&m, &vec, a0 + 0x10);
 
         ((Unkstruct_801202A0 *)a0)->unk1C = 0x80;
         ((void (*)(void *))func_8012AD50)((void *)a0);

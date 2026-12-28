@@ -488,7 +488,7 @@ void func_8017DBC4(int param_1, short *param_2) {
     svec_in.vx = 0;
     svec_in.vy = 0;
     svec_in.vz = *(int *)(param_1 + 0x10);
-    ((void (*)(int, int, int))guess_RotTransSVWithMatrix)((int)&m1, (int)&svec_in, (int)&svec_out);
+    guess_RotTransSVWithMatrix(&m1, &svec_in, &svec_out);
 
     *(int *)(param_1 + 0x3C) = (int)svec_out.vx;
     *(int *)(param_1 + 0x40) = (int)svec_out.vy;
@@ -756,7 +756,7 @@ void func_8017E70C(s32 param_1) {
         ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk12.u = 0x400;
     }
     ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk12.u = 0x800;
-    guess_SetVelocityXZFromLocal(param_1, (s32)D_80182AB8);
+    guess_SetVelocityXZFromLocal(param_1, D_80182AB8);
     v = func_8012CBCC(param_1);
     if (v & 0x6000) {
         *(s16 *)(param_1 + 0x16) = -4;
@@ -775,7 +775,7 @@ void func_8017E79C(s32 a0) {
         ((Unkstruct_801202A0 *)a0)->unk1C = 0xF;
     }
     ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = 0x400;
-    guess_SetVelocityXZFromLocal(a0, (s32)D_80182AB8);
+    guess_SetVelocityXZFromLocal(a0, D_80182AB8);
     v = func_8012CBCC(a0);
     if (v & 0x6000) {
         *(s16 *)(a0 + 0x16) = -4;
@@ -866,7 +866,7 @@ void func_8017EA40(s32 s0) {
     } else {
         ((Unkstruct_801202A0 *)s0)->extD.kSC03_023_8017DF1C.unk102 = 2;
     }
-    guess_SetVelocityXZFromLocal(s0, (s32)D_80182AB8);
+    guess_SetVelocityXZFromLocal(s0, D_80182AB8);
     a0 = func_8012CBCC(s0);
     if (a0 & 0x6000) {
         *(s16 *)(s0 + 0x16) = -4;
@@ -893,7 +893,7 @@ void func_8017EB2C(s32 a0) {
     flag = ((Unkstruct_8001C9D0 *)p)->head.unk10.w.unk12.u;
     ((Unkstruct_8001C9D0 *)p)->head.unk10.w.unk12.u = (flag & 0x800) ? (flag + 0x80) : (flag - 0x80);
 
-    guess_SetVelocityXZFromLocal(s0, (s32)D_80182AB8);
+    guess_SetVelocityXZFromLocal(s0, D_80182AB8);
     a0 = func_8012CBCC(s0);
     if (a0 & 0x6000) {
         *(s16 *)(s0 + 0x16) = -4;

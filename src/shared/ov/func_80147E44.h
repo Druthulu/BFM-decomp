@@ -25,7 +25,7 @@ void func_80147E44(s32 a0, s32 a1, s32 a2, s32 a3) {
     RotMatrixY(v->unk10.w.unk12.s, (void *)m);
     RotMatrixX(v->unk10.w.unk10.s, (void *)m);
     RotMatrixZ(v->unk10.w.unk14.s, (void *)m);
-    ApplyMatrixLV((s32)m, (u8 *)r_a0 + 0x24, (s32)out);
+    ApplyMatrixLV(m, (u8 *)r_a0 + 0x24, out);
     D_80127090 = out[0];
     D_80127094 = out[1];
     D_80127098 = out[2];

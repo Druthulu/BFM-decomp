@@ -565,7 +565,7 @@ void func_8017EDF8(s32 param_1, s32 param_2)
     vec.vy = 0;
     vec.vz = (s16)*(s32 *)(param_1 + 0x10);
 
-    guess_RotTransSVWithMatrix((s32)&mtx, (s32)&vec, (s32)&out);
+    guess_RotTransSVWithMatrix(&mtx, &vec, &out);
 
     *(s32 *)(param_1 + 0x3C) = (s32)out.vx;
     *(s32 *)(param_1 + 0x40) = (s32)out.vy;

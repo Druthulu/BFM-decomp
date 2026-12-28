@@ -1846,7 +1846,7 @@ s32 func_80180E84(s32 a0, s32 a1) {
     sp20[0] = 0;
     sp20[2] = 0xFFF80000;
 
-    ApplyMatrixLV(((Unkstruct_801202A0 *)a0)->unk20.p + 0x34, (s32)sp20, (s32)sp10);
+    ApplyMatrixLV(((Unkstruct_801202A0 *)a0)->unk20.p + 0x34, sp20, sp10);
 
     buf[0] = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3A;
     buf[1] = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3E;

@@ -417,7 +417,7 @@ s32 func_8017F860(void* a0)
     rot[1] = 0;
     rot[0] = 0;
     rot[2] = 0xFFFE8000;
-    ApplyMatrixLV((s32)&mat, (s32)rot, (s32)(a0 + 0x44));
+    ApplyMatrixLV(&mat, rot, (a0 + 0x44));
 }
 
 

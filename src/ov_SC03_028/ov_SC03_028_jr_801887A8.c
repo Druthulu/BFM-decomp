@@ -1019,7 +1019,7 @@ void func_8018A500(void *a0)
         ((Unkstruct_8001C9D0 *)*(s32 *)((s32)s0 + 0x20))->head.unk10.w.unk12.u = v1;
         guess_UpdateActorModelMatrix((s32)s0);
 
-        guess_SetVelocityXZFromLocal((s32)s0, (s32)&D_80190BD8);
+        guess_SetVelocityXZFromLocal(s0, &D_80190BD8);
 
         *(s16 *)((s32)s0 + 0x16) = -((rand() & 3) + 5);
 

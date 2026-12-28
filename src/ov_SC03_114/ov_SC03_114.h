@@ -806,7 +806,6 @@ extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *, void *);
 extern void func_8002A790(u8 *);
 extern s32 VectorNormalSS(void *, void *);
 extern s32 func_800491EC(void);
-extern void RotMatrixYXZ(void *, void *);
 extern MATRIX *RotMatrixZYX(s32, s32);
 extern void GsInitCoordinate2(s32, void *);
 extern void func_80052E38(MATRIX2 *);

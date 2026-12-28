@@ -948,7 +948,6 @@ void func_80182F44(s32 arg0) {
    (func_80183E04). */
 extern s16  guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void RotTransSV(void *a0, void *a1, void *a2);
-extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 extern OtPair_800A651C D_800A651C[];
 
 void func_801830B4(void *a0)
@@ -988,7 +987,7 @@ void func_801830B4(void *a0)
     RotTransSV(D_8019A49C, pv, pflag);
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
-    ret = RotTransPers((s32)pv, (s32)o.sxy, &o.pz, pflag);
+    ret = RotTransPers(pv, o.sxy, &o.pz, pflag);
     if ((ret > 0) && (o.flag >= 0)) {
         ret = ret * 4;
         d = ((D_80126950 + 0x1F4) * 48) / ret;

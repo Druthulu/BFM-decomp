@@ -9,7 +9,7 @@ void func_8016E7C8(Unkstruct_8011D030 *param_1, short *param_2, unsigned int *pa
     SVECTOR_8016E7C8 tmp;
     S16F18 *pp;   /* $s2 — force &prim into a saved reg */
 
-    ((void (*)(void *, void *))func_80017DC4)(param_2, &m);
+    func_80017DC4(param_2, &m);
     m.t[0] = param_1->unk4.i.hi.s;
     m.t[1] = param_1->unk8.i.hi.s;
     m.t[2] = param_1->unkC.i.hi.s;

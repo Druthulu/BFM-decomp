@@ -698,7 +698,6 @@ void func_8012F038(MATRIX *param_1, short *param_2, short *param_3);
 #include "../shared/ov/func_80149544.h"
 
 
-void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 
 #include "../shared/ov/func_80149584.h"
 

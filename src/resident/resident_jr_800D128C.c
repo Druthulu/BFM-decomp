@@ -866,17 +866,17 @@ void func_800D1FC8(void *arg0, int arg1) {
 
 extern long VectorNormalSS(SVECTOR_800 *a, SVECTOR_800 *b);
 
-void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2) {
-    SVECTOR_800 local;
+void func_800D20C0(SVECTOR *arg0, SVECTOR *arg1, s16 arg2) {
+    SVECTOR local;
     Unkstruct_80126948 *p = guess_g_ActiveCamera;
     s32 dx, dy, dz;
     s32 shift;
 
-    { s32 tx = p->unk5C; dx = tx - (u16)arg0->x; }
+    { s32 tx = p->unk5C; dx = tx - (u16)arg0->vx; }
     local.vx = dx;
-    { s32 ty = p->unk60; dy = ty - (u16)arg0->y; }
+    { s32 ty = p->unk60; dy = ty - (u16)arg0->vy; }
     local.vy = dy;
-    { s32 tz = p->unk64; dz = tz - (u16)arg0->z; }
+    { s32 tz = p->unk64; dz = tz - (u16)arg0->vz; }
     local.vz = dz;
 
     if (((u32)((dx + 0x3FFF) & 0xFFFF) < 0x7FFF) &&
@@ -895,9 +895,9 @@ void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2) {
     VectorNormalSS(&local, arg1);
 
     shift = arg2 & 0xFFFF;
-    arg0->x += arg1->vx >> shift;
-    arg0->y += arg1->vy >> shift;
-    arg0->z += arg1->vz >> shift;
+    arg0->vx += arg1->vx >> shift;
+    arg0->vy += arg1->vy >> shift;
+    arg0->vz += arg1->vz >> shift;
 }
 
 /* ANALYSIS (asm 0x68):
@@ -989,14 +989,14 @@ void func_800D2318(Unkstruct_8011D030 *p) {
     p->unk18.i.hi.s = 0;
 }
 
-void func_800D23D0(s16 *p) {
-    s32 fx = p[0];
-    s32 fz = p[2];
-    s32 fy = p[1];
+void func_800D23D0(SVECTOR *p) {
+    s32 fx = p->vx;
+    s32 fz = p->vz;
+    s32 fy = p->vy;
 
-    p[0] = -ratan2(fy, func_80047D3C(fx * fx + fz * fz));
-    p[1] = ratan2(fx, fz);
-    p[2] = 0;
+    p->vx = -ratan2(fy, func_80047D3C(fx * fx + fz * fz));
+    p->vy = ratan2(fx, fz);
+    p->vz = 0;
 }
 
 #define SHARED_FN func_800D2460
