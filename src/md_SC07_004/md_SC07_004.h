@@ -275,7 +275,7 @@ extern void ApplyMatrixSV(void *, void *, void *);
 extern void RotTransSV(s32, s32, void *);
 extern MATRIX *RotMatrixZYX(s32, s32);
 extern void GsMapModelingData(u32 *);
-extern void func_800599B8(void *, void *);
+extern s32 func_800599B8(RECT *, void *);
 extern void StoreImage(s32, void *);
 extern void func_80128D60(s32, PairSeqCur_80128D60 *, s32 *);
 extern s32 func_80128DB4(s32, PairSeqCur_80128D60 *);

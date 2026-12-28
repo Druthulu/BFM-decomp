@@ -5641,7 +5641,6 @@ void func_80187574(void *param_1)
 
 #include "common.h"
 
-extern void func_800599B8(u16 *, s32 *);
 
 #define SHARED_FN func_80187618
 #include "../shared/multi/cls_2cf5f2c729da.h"

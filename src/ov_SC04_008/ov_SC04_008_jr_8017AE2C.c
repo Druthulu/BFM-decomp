@@ -1039,7 +1039,6 @@ void func_8017E780(s32 a0) {
 #include "../shared/ov/cls_d47f0640740a.h"
 #undef SHARED_FN
 
-extern void func_800599B8();
 
 void func_8017E9D8(s32 a0) {
     s32 r;

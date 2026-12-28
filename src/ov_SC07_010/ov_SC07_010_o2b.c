@@ -81,12 +81,10 @@
 // @class: schedule
 // @unstuck(P36): none — MATCH (45 ins, match_one verified)
 
-extern void func_800599B8(s32 a0, s32 a1);
 
 #include "../shared/ov/func_8013D8FC.h"
 
 
-extern void func_800599B8(s32 a0, s32 a1);
 
 #include "../shared/ov/func_8013D9B0.h"
 

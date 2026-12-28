@@ -2129,7 +2129,7 @@ int   func_8002FC64(int nbytes, u32 *src)
     }
 
     s0 = (s32 *)(&D_800A46C8);
-    result = ((s32 (*)(s32))func_8003C498)(*s0);
+    result = func_8003C498(*s0);
 
     if (result != 0) {
         SpuWrite((s32)s1, s2);

@@ -1304,7 +1304,6 @@ void func_80184458(void) {
 }
 
 
-extern void func_800599B8(u16 *a0, u16 *a1);
 extern s32 D_8018E7E0;
 
 void func_80184500(s32 arg0) {

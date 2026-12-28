@@ -17,6 +17,6 @@ s32 DsReadyCallback(s32 arg0) {
     return old;
 }
 
-void DsDataCallback(s32 arg0, s32 arg1) {
-    DMACallback(3, arg0);
+s32 DsDataCallback(s32 arg0, s32 arg1) {
+    return DMACallback(3, arg0);
 }

@@ -630,7 +630,6 @@ s32 func_8017ECE4(s32 arg0) {
 }
 
 
-extern void func_800599B8(void *a0, void *a1);
 
 void func_8017EDEC(s32 param_1) {
     s32 pad1;
@@ -922,7 +921,6 @@ void func_8017F15C(s32 param_1)
 
 void func_8017F5B8(s32 param_1)
 {
-    extern void func_800599B8(void *a0, void *a1);
     extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
     extern u8 D_80192480_b[] __asm__("D_80192480");
     extern u8 D_80192488_b[] __asm__("D_80192488");
@@ -1094,7 +1092,6 @@ void func_8017FAF4(s32 param_1)
      * at all four call sites (nop delay slot) instead of hoisting them into $s3/$s4. */
     extern u8 D_80192480_b[] __asm__("D_80192480");
     extern u8 D_80192488_b[] __asm__("D_80192488");
-    extern void func_800599B8(void *a0, void *a1);
 
     switch (((Unkstruct_801202A0 *)param_1)->unk34) {
     case 0:

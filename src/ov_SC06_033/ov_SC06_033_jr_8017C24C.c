@@ -1389,7 +1389,6 @@ void func_8017F940(int param_1)
 // @class: schedule
 // @unstuck(P36): none — MATCH; success-block placed last via `goto big` (bnez forward into epilogue), single cae4 merge kept
 
-extern void func_800599B8();
 
 void func_8017FAB4(int param_1) {
 

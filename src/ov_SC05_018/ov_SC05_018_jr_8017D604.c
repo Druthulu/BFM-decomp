@@ -1380,12 +1380,11 @@ void func_801810B0(s32 arg0)
 
 void func_80181204(void) {
     u16 buf[4];
-    extern void StoreImage(u16 *);
     buf[0] = 0x160;
     buf[1] = 0x140;
     buf[2] = 0x10;
     buf[3] = 0x1;
-    ((void (*)(u16 *, u16 *))StoreImage)(buf, (u16 *)&(*(s32 *)&D_801E662C));
+    StoreImage((s32)buf, &D_801E662C);
 }
 
 

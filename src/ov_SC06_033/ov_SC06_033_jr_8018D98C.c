@@ -6,7 +6,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern void RotTransSV(void *a0, void *a1, void *a2);
 extern void func_80131E00(int, int);
-extern void func_800599B8();
 
 /* func_8018D98C — ov_SC06_033_jr_8017C24C — 710 ins.
  * NOT a renderer: a 12-state entity state machine (switch on *(u16*)(a0+0x34))
@@ -1814,7 +1813,6 @@ void func_80190CE0(s32 a0) {
    delay-slot steal with the `addiu -6` undo), `-(cond) & 0x1E` (store_flag normalised to -1,
    L9163), u16 dividend -> `multu 0xAAAAAAAB` (§201-D), state in $s0 reused for the `== 2`
    compare via record_jump_equiv. */
-extern void func_800599B8();
 
 void func_80190E64(s32 a0)
 {

@@ -3,8 +3,6 @@
 #include "ov_SC05_018.h"
 
 
-extern void StoreImage(s32, void *);
-
 #include "../shared/ov/func_8015444C.h"
 
 

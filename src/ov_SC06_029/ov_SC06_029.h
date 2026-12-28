@@ -519,6 +519,7 @@ extern void func_80052E38(MATRIX2 *);
 extern void func_800547D8(s32, MATRIX2 *);
 extern void SetPolyF3(void *);
 extern void MoveImage(void *, s32, s32);
+extern s32 func_800599B8(RECT *, void *);
 extern void func_800CAE0C(s32);
 extern void func_800CAF14(void *);
 extern void func_800CAF6C(Unkstruct_80126B58 *);

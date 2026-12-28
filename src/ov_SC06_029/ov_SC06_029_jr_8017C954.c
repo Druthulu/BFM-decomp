@@ -2046,7 +2046,6 @@ void func_801804C8(s32 a0) {
 
 #include "common.h"
 
-extern void func_800599B8(void *a0, void *a1);
 
 void func_801808C4(s32 a0) {
     s32 i;
@@ -2457,7 +2456,6 @@ s32 func_80181334(void) {
 
 #include "common.h"
 
-extern void func_800599B8(void*, void*);
 
 void func_80181378(void *a0)
 {

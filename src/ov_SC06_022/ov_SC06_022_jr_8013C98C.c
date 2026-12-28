@@ -5,7 +5,6 @@
 extern s32 guess_TestGameFlag(s32);
 extern s32 func_800132BC(s32 a0, s32 a1);
 extern int D_800A5E60;
-extern void func_800599B8(RECT *, void *);
 extern s32 D_800A5E60;
 
 /* ==== Phase-17 canonical-sig layer (tools/derive_canonical_sigs.py) ===================
@@ -76,11 +75,9 @@ extern s32 D_800A5E60;
 
 
 
-extern void func_800599B8(RECT *, void *);
 
 #include "../shared/ov/func_8013D8FC.h"
 
-extern void func_800599B8(RECT *, void *);
 
 #include "../shared/ov/func_8013D9B0.h"
 

@@ -64,7 +64,6 @@ s32 func_80019198();                                /* extern */
 // @class: schedule
 // @unstuck(P36): none — MATCH (45 ins, match_one verified)
 
-extern void func_800599B8(s32 a0, s32 a1);
 
 #include "../shared/ov/func_8013D8FC.h"
 

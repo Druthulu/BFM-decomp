@@ -368,7 +368,6 @@ final:
     ADDPRIMB(ot, p1)
 }
 
-extern void func_800599B8();
 
 void func_800CFB3C(u16 *arg0)
 {
@@ -423,7 +422,6 @@ void func_800CFB3C(u16 *arg0)
 
 
 
-extern void func_800599B8();
 
 s32 func_800CFC1C(u16 *param_1)
 {
@@ -465,11 +463,11 @@ s32 func_800CFC1C(u16 *param_1)
         do {
             iVar11 = 0;
             if (tag == 9) {
+                register u16 *pi __asm__("$5");  // !FAKE: pin $5 — NEEDED DIFFERS (P37 S+A t5_md_S1) wall:lreg-copy-pref
                 uVar13 = 0;
                 puVar10 = CAST_MISALIGNED(u16 *, psVar14, 1);
                 {
                     register s32 boff __asm__("$2") = (s32)(s16)psVar14[-1] * 2;  // !FAKE: pin $2 — NEEDED DIFFERS (P37 S+A t5_md_S1) wall:lreg-copy-pref
-                    register u16 *pi __asm__("$5");  // !FAKE: pin $5 — NEEDED DIFFERS (P37 S+A t5_md_S1) wall:lreg-copy-pref
                     pi = (u16 *)((s32)puVar10 + boff);
                     __asm__ __volatile__("" : "=r"(pi) : "0"(pi));  // !FAKE: launder — NEEDED DIFFERS (P37 S+A t5_md_S1) wall:cse-copy-merge
                     puVar9 = pi;
@@ -526,7 +524,7 @@ s32 func_800CFC1C(u16 *param_1)
                     buf->vy = psVar14[-2];
                     buf->vz = psVar14[-1];
                     buf->pad = psVar14[0];
-                    func_800599B8(argp);
+                    func_800599B8((RECT *)argp, pi);
                 }
                 uVar16 = uVar16 | uVar13;
             }
@@ -538,7 +536,6 @@ s32 func_800CFC1C(u16 *param_1)
     return (u16 *)uVar16;
 }
 
-extern void func_800599B8(u16 *, u16 *);
 
 void func_800CFE00(void) {
     u16 sp10[8];
@@ -572,7 +569,6 @@ void func_800CFE00(void) {
 }
 
 
-extern void func_800599B8(u16 *, u16 *);
 
 s32 func_800CFEB4(u16 *arg0)
 {

@@ -2,8 +2,6 @@
 #include "md_MAIN_003.h"
 #include "psyq/libcd.h" /* CdlFILE: CdSearchFile returns the PsyQ 4.0 LIBCD.H type (3.44 T8.c5) */
 
-extern void func_800599B8();
-extern void func_800599B8(u16 *, u16 *);
 
  /* 0x20 bytes */
 
@@ -183,7 +181,6 @@ s32 func_800D2454(s32 a0, s32 a1, s32 *a2) {
 extern s16 D_800EC9BC[];
 extern s16 D_800EC9D0;
 extern u16 aD_800EC9BC[][4] __asm__("D_800EC9BC");
-extern void func_800599B8(u16 *, u16 *);
 
 void func_800D24D0(void) {
     extern RECT aD_800EC9D0 __asm__("D_800EC9D0"); /* 8-byte copy unit held by the global (T18.c20) */
@@ -633,7 +630,7 @@ s32 func_800D30D0(char *arg0)
         (*(volatile u32 *)D_800DB650 >> 24) & 1,
         *D_800DB63C,
         *D_800DB648);
-    ((s32 (*)())func_8005C604)(D_800CEE80,
+    func_8005C604(D_800CEE80,
         ((u32)~s0 >> 31),
         ((u32)s0 >> 30) & 1,
         ((u32)s0 >> 29) & 1,

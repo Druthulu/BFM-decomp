@@ -404,7 +404,6 @@ void func_8017F02C(s32 arg0) {
 #undef SHARED_FN
 
 
-extern void func_800599B8(u16 *, s32 *);
 
 void func_8017F2D8(s32 *a0, u16 a1, u16 a2) {
     s32 t;

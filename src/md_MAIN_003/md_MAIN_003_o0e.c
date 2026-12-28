@@ -1,8 +1,6 @@
 #include "common.h"
 #include "md_MAIN_003.h"
 
-extern void func_800599B8();
-extern void func_800599B8(u16 *, u16 *);
 
 /* func_800D0100 - VERBATIM-ASM BANK (cookbook sec 265, file-scope form #1).
  * -O0 body (addu $fp,$sp,$zero prologue, per-statement scheduling, every delay slot
@@ -472,7 +470,6 @@ void func_800D0B1C(void) {
 
 
 extern s16 D_800EC894[0];
-extern void func_800599B8(u16 *, u16 *);
 
 void func_800D0C50(void) {
     s16 sp10[8];

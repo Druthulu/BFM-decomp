@@ -163,7 +163,7 @@ sig rows that split one function (a fragment whose epilogue reads its parent's f
 ## Comparison (3.44 T4)
 
 `--compare` sets the C beside the census: every definition and `extern` declaration in a linked TU is joined to its
-census class and checked against six rules. It reads `build/sig_evidence/census.jsonl` and needs no ROM bytes outside
+census class and checked against eight rules. It reads `build/sig_evidence/census.jsonl` and needs no ROM bytes outside
 build/ (R74).
 
 ```
@@ -174,6 +174,21 @@ Census input: the census also holds instances for linked-ELF function symbols th
 `t`/`T`, inside the image, the fleetgap filter: no `.L`/`L8`/`D_`/`jtbl`/`jr_` prefix, no `.NON_MATCHING` suffix). Body =
 the image slice `[vaddr, vaddr+size)`, h = sha1(raw) as tools/sig_image.py:185, so equal bodies join existing classes.
 Unaligned or overrunning symbols (data objects typed `t` in .text) are skipped and counted (`summary.txt`).
+
+Called functions (3.45 T45, `called_rows`): every call target (`jal`, `bal`, tail `j`) that still has no row gets one. Most are
+Sony's library in main, whose ELF symbols are sizeless or absolute (`T LoadImage`, `A ResetGraph`); 266 rows, all in main.
+- Body = the target up to the next function start, cut after the last instruction its own control flow reaches. A function
+  start is a call target or an ELF code symbol; Ghidra's `GS_134_OBJ_30` labels (places inside a library object, where sig rows
+  start too) are none. New bodies call further functions: repeated until no target is new.
+- A named function whose own row stops short (main 0x8002B0B4: 208 of 4,716 bytes, cut at a jump table) is measured the same
+  way, only to find its callees. Its row stays, and the calls past the row credit nobody (MemCardAccept: `sites` n 0).
+- A target with no row is counted by reason and named in `summary.txt` (`call targets with no row`): called only from data (the
+  caller's body holds an invalid instruction); no function start (inside another function's row, or reached by a `j` only, no
+  symbol there: md_MAIN_009 calls main at 0x800116A0, 0x8001AD38 and 0x8001B244, all mid-function, so it was linked against
+  another build of main); outside every image; outside the stack with no function start there; invalid body; no exit.
+- `args.through` [[k, call cite, callee vaddr]] (only on rows that have one): an incoming $a_k the body never reads itself but
+  leaves unwritten at a call or tail jump whose callee reads it, to the least fixed point. A varargs callee's reads from its
+  first spilled register on (never word 0) are the home-area spill and prove nothing. `args.read` and `arity_lb` are unchanged.
 
 Inputs and the join:
 - TUs: per binary B, `build/src/*.d` (main, top level) or `build/src/<B>/*.d`. A TU's files are the `src/` and `include/`
@@ -206,10 +221,13 @@ Rules (a row per (binary, definition site) or per (binary, declaration line)):
 | ARG-OVER | census `args.arity_lb` > the definition's argument words (1 per parameter; double / long long / s64 / u64 2 from an even register; K&R float = double; a struct / union returned by value adds 1 hidden word first, the $a0 return slot, pcc struct return R3.44-001 calls.c:919-921); by-value struct parameter skipped and counted; varargs never | `args.read` entry of the highest k | R3.44-001 items 2-3 |
 | DECL-ARITY | non-`()` declaration whose `arity()` (`(void)` = 0) != the definition's (K&R: names); varargs definition only when fewer than its named count | both arities | C0508, C0581 |
 | DECL-PARAM | (3.45 T8, outcome R179) per placed declaration/definition pair, each position i < min(arity) (stops at `...`; function-pointer params, K&R by-value params (promoted, untypeable) and ambiguous type names skipped and counted): `two types` = both sides struct/union and the resolved type or pointer depth differs; `word vs struct` = one side a struct/union pointer, the other a non-pointer integer/enum. Resolution (`ptypes`, struct_twins' type universe: type_census `walk_file` of the canonical headers and `include/`): typedef names, tags (`Foo` == `struct Foo`), pointer typedefs, alias chains; a name with two resolutions is ambiguous; scalars via `norm_ret`. A struct vs `void *` / a scalar pointer is no row: counted `DECL-PARAM not compared: struct vs void*/scalar-pointer` (anything else against a struct, e.g. by value vs a word: `... struct vs other`) | the census `args.read` entry of the definition's argument word of i (the callee's read of `$a<i>` / its slot), else null | R179, docs/ops/p345-t2-struct-merge-evidence.md |
+| DECL-SHORT | (3.45 T45) placed declaration, not `()` and not varargs, of a callee with no placed C definition, whose argument words (counted as ARG-OVER's, the hidden struct-return word included) are fewer than the callee reads: `args.read` without a varargs spill, plus `args.through`; by-value struct parameter skipped and counted | the highest word's read, or the call that passes it on | mips.h:1881-1886, C0508 |
 
 Unplaced, counted by reason and never guessed: file in no TU, file missing, name not in the symtab, name has several
 addresses, definition address outside own image, address in no class, >1 class (OUTSIDE-STACK), SHARED_FN header not in
-the TU. Placed declarations whose callee has no placed C definition (INCLUDE_ASM) only feed RET-VOID-READ and DECL-EMPTY.
+the TU. Placed declarations whose callee has no placed C definition (INCLUDE_ASM) feed RET-VOID-READ, DECL-EMPTY and DECL-SHORT.
+A definition with fewer words than a nested callee reads through it is counted, not ruled (compare.txt, `definitions with fewer
+words than a nested callee reads through them`: 310 names, 3.45 T45): the short call inside it is the original's own.
 Known blind spot: a by-value parameter of an anonymous-struct typedef (`typedef struct {...} SVECTOR;`) is not in
 argcheck's typedef map, so it counts as one word.
 
@@ -217,7 +235,7 @@ Outputs:
 - `compare.jsonl`: one row per disagreement, sorted (rule, binary, vaddr, def_file, decl_file, name), keys sorted. Fields:
   rule, binary (the C's binary), owner (the instance's binary), vaddr, h, name, def_file `path:line`, bind_tu, def_ret,
   decl_file, decl_text, decl_ret, kr_marked, cite, objects (TUs including the file in that binary); ARG-OVER: arity_lb,
-  def_words, def_params; DECL-ARITY: decl_args, def_args, def_params; DECL-PARAM: those + i, decl_param, def_param,
+  def_words, def_params; DECL-SHORT: decl_words, reads; DECL-ARITY: decl_args, def_args, def_params; DECL-PARAM: those + i, decl_param, def_param,
   sub (`two types` | `word vs struct`); RET-VOID-READ: tail.
 - `compare.txt` (also printed): per rule rows, functions (classes), names, def sites, declaration lines, files, objects,
   and RETURN-LIE rows of config/dedup_exceptions.tsv whose h_exact is a touched class. Then the coverage block: files, TUs,
@@ -243,8 +261,8 @@ census decoder and `cite()`, compared whitespace-normalized: a mismatch, an unkn
 or a row with no cites is a failed cite; (b) a row is used when a current disagreement matches it: `name` == callee,
 `def_file` path or `bind_tu` == def_file, rule == kind; an unmatched row is an unused row; (c) a disagreement matched by
 no row is unledgered. Prints the three counts (unledgered per rule) and the first 20 of each; since 3.44 T14 also one line
-`unledgered by rule: RET-VOID-READ n RET-NONE n DECL-RET n DECL-EMPTY n ARG-OVER n DECL-ARITY n DECL-PARAM n` (every rule,
-this order; DECL-PARAM since 3.45 T8),
+`unledgered by rule: RET-VOID-READ n RET-NONE n DECL-RET n DECL-EMPTY n ARG-OVER n DECL-ARITY n DECL-PARAM n DECL-SHORT n` (every rule,
+this order; DECL-PARAM since 3.45 T8, DECL-SHORT since T45),
 which `tools/readability_progress.py --snapshot` parses. Exit 1 on any failed cite,
 unused row or unledgered disagreement, else 0. Gated in `make tools-health` since 3.44 T9 (see "The gate" below).
 def_file `-` (3.44 T6) = no C definition (asm-only callee): the row matches a disagreement of its callee+kind whose
@@ -324,7 +342,7 @@ Ledgers at a glance (all hand-edited config, tab-separated, `#` header comment, 
   `return` = DECL-RET). Cause codes in use at T9 (rows): `SHARED-DECL-SPLIT` (one shared declaration serves definitions
   that disagree; return 8, DECL-EMPTY 2,831), `DECL-EMPTY-CONFLICT` (the prototype's objects differ from HEAD; DECL-EMPTY
   144, +136 combined with SHARED-DECL-SPLIT), `UNINIT-LOCAL` (ARG-OVER 141: an uninitialised local the compiler put in
-  `$aN`), `STRUCT-RETURN` (DECL-ARITY 4). `RET-MOVES-BYTES` (a width/sign lie whose fix moves bytes) was the P39 code;
+  `$aN`), `STRUCT-RETURN` (DECL-ARITY 4), `SDK-ASM-READ` (3.45 T45, DECL-SHORT 1: ApplyRotMatrix returns $a2, which no caller sets). `RET-MOVES-BYTES` (a width/sign lie whose fix moves bytes) was the P39 code;
   no row carries it at T9.
 - `config/ret_view_casts.tsv` `callee def_file view cause task cites`: one row per `RET_AS(view, fn, …)` callee.
 - `config/kr_view_casts.tsv` `callee def_file cause task cites`: one row per `KR_AS(T, fn)` callee.

@@ -6887,7 +6887,7 @@ s32 SsGetMute(void) {
 }
 
 extern u32 DrawSyncCallback(s32);
-extern void func_80043300(void);
+extern s32 func_80043300(void);
 
 void func_8001BDA0(void) {
     func_8002CCD8();
@@ -6899,7 +6899,7 @@ void func_8001BDA0(void) {
     func_800596F4(0);
     func_80059234(3);
     PadStopCom();
-    StopRCnt();
+    KR_AS(s32, StopRCnt)();
     func_80043300();
     ResetCallback();
     StopCallback();
@@ -9349,7 +9349,7 @@ void func_8001FC08(Unkstruct_8001C9D0 *obj)
         func_80020F34((s32)&L.mm.a, (s32)&obj->head.unk18);
     }
 
-    func_80054AAC((s32)&L.f, (s32)&L.m0, (s32)&L.m1);
+    func_80054AAC(&L.f, &L.m0, &L.m1);
 
     obj->unk34.coord = L.mm.a;
     obj->unk54.workm = L.mm.b;
@@ -9392,7 +9392,7 @@ void func_8001FC08(Unkstruct_8001C9D0 *obj)
                 tag = w & 0x7F000000;
                 m = w & 0x80FFFFFF;
                 if (tag != 0x01000000) {
-                    func_80056F18(m + 0xC, (s32)&L, 0);
+                    func_80056F18(m + 0xC, (GsDOBJ2 *)&L, 0);
                     if ((attrv & 0x40) == 0) {
                         func_80052F04(rm);
                     }
@@ -9401,7 +9401,7 @@ void func_8001FC08(Unkstruct_8001C9D0 *obj)
                         func_8002109C(L.cnt, &L.lp);
                     }
                     if (mode == 0) {
-                        func_80057094((s32)&L, (s32)otp, 0, ot);
+                        func_80057094((GsDOBJ2 *)&L, otp, 0, (u32 *)ot);
                     } else if (mode == 5) {
                         KR_AS(void, func_800243EC)((s32)&L, (s32)otp, 0);
                     }
@@ -9442,7 +9442,7 @@ void func_8001FC08(Unkstruct_8001C9D0 *obj)
                     }
                 } else {
                     if (mode == 0 || mode == 5) {
-                        func_80056F18(m + 0xC, (s32)&L, 0);
+                        func_80056F18(m + 0xC, (GsDOBJ2 *)&L, 0);
                     } else if (mode == 1 || mode == 6) {
                         L.u08 = sp5->tmd;
                         L.u0C = sp5->packet;
@@ -9458,13 +9458,13 @@ void func_8001FC08(Unkstruct_8001C9D0 *obj)
                         func_8002109C(L.cnt, &L.lp);
                     }
                     if (mode == 0) {
-                        func_80057094((s32)&L, (s32)otp, 0, ot);
+                        func_80057094((GsDOBJ2 *)&L, otp, 0, (u32 *)ot);
                     } else if (mode == 1) {
                         if (fpc < 2) {
                             KR_AS(void, func_80027BF0)((s32)&L, (s32)otp, 0);
                             fpc++;
                         } else {
-                            func_80055D40((s32)&L, (s32)otp, 0, ot);
+                            func_80055D40((GsDOBJ5 *)&L, otp, 0, (u32 *)ot);
                         }
                     } else if (mode == 6) {
                         func_800CAE80((s32)&L, (s32)otp, 0);

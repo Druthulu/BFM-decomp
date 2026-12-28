@@ -2204,7 +2204,6 @@ void func_80180EB8(int param_1)
 // @class: schedule
 // @unstuck(P36): none — MATCH; success-block placed last via `goto big` (bnez forward into epilogue), single cae4 merge kept
 
-extern void func_800599B8();
 
 void func_8018102C(int param_1) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every

@@ -1889,7 +1889,7 @@ void func_800377D8(u8 arg0) {
         if (gD_80076242 != 0) {
             if (func_8003C4F0(0) == 0) goto err;
         }
-        if (((s32 (*)(s32))func_8003C498)(gD_80076238) == 0) goto err;
+        if (func_8003C498(gD_80076238) == 0) goto err;
         ptr = (Unkstruct_80076228 *)gD_80076228;
         if (sD_80076240 == ptr[-1].id) {
             SpuWrite(ptr, ptr[-1].size);

@@ -1132,7 +1132,6 @@ void func_80186A74(s32 a0) {
  * L4527 and ov_SC03_099_jr_8017BEBC.c L6138.
  */
 
-extern void func_800599B8();
 
 void func_80186C4C(s32 a0) {
 
@@ -1529,7 +1528,6 @@ void func_80187A98(s32 a0) {
 
 
 void func_80187CA8(s32 a0) {
-    extern void func_800599B8();
     s32 idx;
 
     if ((((Unkstruct_801202A0 *)a0)->unk70 == 0) && (D_801EAC80 != 0)) {

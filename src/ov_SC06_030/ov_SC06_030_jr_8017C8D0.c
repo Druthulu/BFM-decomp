@@ -325,7 +325,6 @@ void func_8017DF70(s32 a0) {
 
 #include "common.h"
 
-extern void func_800599B8(s32 a0, s32 a1);
 
 /* §103: the TU already declares these u16 fleet-wide; conform the DECL and
    cast at the use site (the target's loads are `lh`, i.e. signed). */

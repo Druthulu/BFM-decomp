@@ -7,7 +7,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void RotTransSV(void *a0, void *a1, void *a2);
-extern void func_800599B8(s32 a0, s32 a1);
 
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 
@@ -622,7 +621,6 @@ void func_801808F0(s32 param_1) {
     }
 }
 
-extern void func_800599B8(s32 a0, s32 a1);
 
 void func_80180940(s32 param_1) {
     s32 iVar1;

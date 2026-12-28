@@ -55,7 +55,7 @@ def make_insn(word, vram):
 
 class Ins:
     """One decoded word, vram-independent (targets are computed from the raw fields)."""
-    __slots__ = ("word", "op", "rs", "rt", "rd", "sa", "simm", "uimm", "reads", "writes", "kind", "ds")
+    __slots__ = ("word", "op", "rs", "rt", "rd", "sa", "simm", "uimm", "reads", "writes", "kind", "ds", "valid")
 
     def __init__(self, w):
         x = make_insn(w, 0x80000000)
@@ -88,6 +88,7 @@ class Ins:
         self.reads, self.writes = reads & ~1, writes & ~1
         self.kind = kind
         self.ds = kind is not None
+        self.valid = x.isValid()
 
     def target(self, vram):
         if self.kind in ("j", "jal"):
@@ -262,6 +263,7 @@ def analyze(words, start, img_base, img_data):
 
     # ARG-READ / ARG-PASS / W-ARG-USE: incoming $a_k reachability from entry
     arg_read, arg_pass, incoming = {}, set(), []
+    fwd = set()                               # 3.45 T45: (k, site c) — $a_k still incoming at that call / tail jump
     for k in range(4):
         bit, seen, stack, first = 1 << (A0 + k), set(), [0], None
         while stack:
@@ -280,6 +282,7 @@ def analyze(words, start, img_base, img_data):
                 continue
             if m in call_ds:
                 arg_pass.add(k)
+                fwd.add((k, m - 1))
                 continue
             stack.extend(succ[m])
         incoming.append(seen)
@@ -432,7 +435,13 @@ def analyze(words, start, img_base, img_data):
     return {"n": n, "sites": out_sites, "exits": exits, "ret_narrow": ret_narrow,
             "arg_read": sorted(arg_read.items()), "stack_reads": sorted(stack_reads.items()),
             "arg_pass": sorted(arg_pass), "varargs": varargs, "fp": fp_frame, "unresolved": unresolved,
-            "consts": sorted(consts), "tabs": tabs}
+            "consts": sorted(consts), "tabs": tabs, "fwd": sorted(fwd),
+            "last": max(m for m in range(n) if spin[m] is not None),            # 3.45 T45: the last reachable instruction
+            "bad": any(spin[m] is not None and not ins[m].valid for m in range(n)),
+            "live": [] if any(spin[m] is not None and not ins[m].valid for m in range(n)) else     # sites that prove a call
+                    [c for c, _, _ in sites if spin[c] is not None or all(x.valid for x in ins)],
+            "leaves": any(LEAVE in succ[m] for m in range(n) if spin[m] is not None),
+            "out": any(s in (EXIT, TAIL, UNRES) for m in range(n) if spin[m] is not None for s in succ[m])}
 
 
 # ----------------------------------------------------------------------------------------------- fleet
@@ -522,6 +531,8 @@ def elf_syms(a):
     return syms
 
 
+OBJ_LABEL = re.compile(r"_OBJ_[0-9A-F]+$")
+DATA_NAME = ("engData_", "guess_g_")                   # data symbols of our own config, typed T in an overlay's one section
 GAP_SKIP = (".L", "L8", "D_", "jtbl", "jr_")
 
 
@@ -542,6 +553,18 @@ def gap_rows(syms, have, base, data, own):
         raw = data[va - base:va - base + size]
         rows.append((va, size, hashlib.sha1(raw).hexdigest(), own.get(va, name)))
     return rows, skipped
+
+
+def sym_starts(syms, base, size, own):
+    """{vaddr: name} — the code symbols inside the image, sized or not, absolute and weak ones included (3.45 T45: Sony's
+    library functions stand in main's ELF as `T LoadImage` without a size, or as `A ResetGraph`). Bounds and names only: a
+    symbol gets a row in called_rows when a call lands on it, so a data label here can cut a body short but never adds one."""
+    out = {}
+    for va, _, t, name in sorted(syms, key=lambda s: (s[0], s[3].startswith("func_"), s[3])):
+        if t in "TtWA" and base <= va < base + size and not va % 4 and not name.startswith(GAP_SKIP) \
+                and not name.endswith(".NON_MATCHING"):
+            out.setdefault(va, own.get(va, name))
+    return out
 
 
 def load_fleet(only=None):
@@ -566,6 +589,7 @@ def load_fleet(only=None):
     with concurrent.futures.ThreadPoolExecutor(8) as ex:
         syms = dict(zip(keep, ex.map(elf_syms, keep)))
     gap = [0, 0]
+    starts = {}
     for a in keep:
         sigp = REPO / var[(a, "SIG")]
         if not sigp.exists():
@@ -586,7 +610,9 @@ def load_fleet(only=None):
         gap[0] += len(g)
         gap[1] += sk
         bins[a] = {"base": base, "data": data, "stack": st, "rows": rows + g}
+        starts[a] = sym_starts(syms[a], base, len(data), own)
     fleet = Fleet(bins)
+    fleet.starts = starts
     fleet.gap = tuple(gap)
     return fleet, (set(only) if only else set(keep))
 
@@ -645,6 +671,134 @@ def tarjan(nodes, edges):
     return out
 
 
+DATA_CALL, MID, OUTSIDE, NO_START, BAD_BODY, NO_EXIT = NO_ROW = [
+    "called only from data (the caller's body holds an invalid instruction)",
+    "no function start (inside another function's row, or reached by a `j` only; no symbol there)",
+    "outside every image of the fleet (data read as a call)",
+    "outside the stack, no function start there in the images that hold it",
+    "body holds an invalid instruction", "body reaches no exit"]
+
+
+def call_targets(r, bins, b, va, rep_va):
+    """[(site c, kind, target, [stack images holding it])] of the jal / bal / tail-jump sites of the instance (b, va)."""
+    out = []
+    for c, kind, t, *_ in r["sites"]:
+        if kind != "jalr":
+            if kind == "bal":
+                t = (t - rep_va + va) & M32
+            out.append((c, kind, t, [x for x in bins[b]["stack"] if bins[x]["base"] <= t < bins[x]["base"] + len(bins[x]["data"])]))
+    return out
+
+
+def called_rows(fleet, classes, res):
+    """3.45 T45: ({binary: [(vaddr, nbytes, h, name)]}, {(binary | None, vaddr): NO_ROW reason}) for every call target with no
+    row. Body = [target, the next known function start), cut after the last instruction its own control flow reaches. A
+    function start = a call target or an ELF code symbol, never Ghidra's `GS_134_OBJ_30` label of a place inside a library
+    object (sig rows start at those too). New bodies call further functions: repeated until no target is new. A named
+    function whose own row stops short (Ghidra cut it at a jump table: main 0x8002B0B4, 208 of 4,716 bytes) is measured the
+    same way to find its callees only; its row stays, and the calls past the row credit nobody."""
+    bins, syms = fleet.bins, getattr(fleet, "starts", {})
+    have = {b: sorted((va, nb) for va, nb, _, _ in B["rows"]) for b, B in bins.items()}
+    row_va = {b: {va for va, _ in v} for b, v in have.items()}
+    anywhere = set().union(*row_va.values())
+    called, direct, why = collections.defaultdict(set), collections.defaultdict(set), {}
+
+    def see(b, r, va, rep_va):
+        new, live = False, set(r["live"])
+        for c, kind, t, cl in call_targets(r, bins, b, va, rep_va):
+            if len(cl) > 1 or (t in row_va[cl[0]] if cl else t in anywhere):
+                if len(cl) == 1 and kind != "j" and c in live:
+                    direct[cl[0]].add(t)
+                continue
+            x = cl[0] if cl else None
+            if x and t in called[x]:
+                continue
+            if c not in live:
+                why.setdefault((x, t), DATA_CALL)
+            elif not cl:
+                why[(x, t)] = NO_START if any(B["base"] <= t < B["base"] + len(B["data"]) for B in bins.values()) else OUTSIDE
+            elif why.get((x, t), MID) in (DATA_CALL, MID):
+                i = bisect.bisect_right(have[x], (t, 1 << 32))
+                if t not in syms.get(x, ()) and (kind == "j" or any(v < t < v + nb for v, nb in have[x][max(0, i - 8):i])):
+                    why[(x, t)] = MID
+                else:
+                    called[x].add(t)
+                    why.pop((x, t), None)
+                    new = True
+        return new
+
+    cut = collections.defaultdict(list)
+    for h, inst in classes.items():
+        q = res[h]
+        for b, va, nb, _ in inst:
+            see(b, q, va, inst[0][1])
+            if (q["leaves"] or q["tabs"][1] or any(x[1] == "j" for x in q["sites"])) and not q["bad"] \
+                    and not OBJ_LABEL.search(syms.get(b, {}).get(va, "_OBJ_0")) and not syms[b][va].startswith(DATA_NAME):
+                cut[b].append((va, nb))
+    grew = True
+    while grew:
+        grew, rows = False, collections.defaultdict(list)
+        for b in sorted(set(called) | set(cut)):
+            B = bins[b]
+            end = B["base"] + len(B["data"]) // 4 * 4
+            starts = sorted({va for va, nm in syms.get(b, {}).items() if not OBJ_LABEL.search(nm)} | called[b] | direct[b] | {end})
+            def body(va):
+                raw = B["data"][va - B["base"]:starts[bisect.bisect_right(starts, va)] - B["base"]]
+                return raw, analyze(struct.unpack(f"<{len(raw) // 4}I", raw), va, B["base"], B["data"])
+
+            for va, nb in cut[b]:
+                raw, r = body(va)
+                if not r["bad"] and 4 * (r["last"] + 1) > nb:
+                    grew |= see(b, r, va, va)
+            for va in sorted(called[b]):
+                raw, r = body(va)
+                if r["bad"] or not (r["out"] or r["leaves"]):
+                    why[(b, va)] = BAD_BODY if r["bad"] else NO_EXIT
+                    called[b].discard(va)
+                    grew = True                                     # it bounded its neighbour: measure again without it
+                    continue
+                raw = raw[:4 * (r["last"] + 1)]
+                rows[b].append((va, len(raw), hashlib.sha1(raw).hexdigest(), syms.get(b, {}).get(va, f"func_{va:08X}")))
+                grew |= see(b, r, va, va)
+    return rows, why
+
+
+def through_reads(classes, res, bins, cls_of):
+    """3.45 T45: {h: {k: (site c, callee vaddr)}} — an incoming $a_k the body never reads itself but leaves unwritten at a call
+    or tail jump whose callee reads it, followed to the least fixed point. A varargs callee's reads from the first spilled
+    register on (never word 0) are its home-area spill: no read of an argument."""
+    reads = {h: {k for k, _ in r["arg_read"] if r["varargs"] is None or k < max(r["varargs"], 1)} for h, r in res.items()}
+    at_va = collections.defaultdict(set)
+    for (b, va), h in cls_of.items():
+        at_va[va].add(h)
+    edges, out = [], collections.defaultdict(dict)
+    for h, inst in classes.items():
+        fw = collections.defaultdict(list)
+        for k, c in res[h]["fwd"]:
+            fw[c].append(k)
+        if not fw:
+            continue
+        tgt = collections.defaultdict(set)                          # (c, target) -> the callee class of every instance
+        for b, va, _, _ in inst:
+            for c, _, t, cl in call_targets(res[h], bins, b, va, inst[0][1]):
+                if c in fw:
+                    hs = {cls_of.get((cl[0], t))} if len(cl) == 1 else at_va.get(t) if not cl else None
+                    tgt[c].add((t, next(iter(hs)) if hs and len(hs) == 1 else None))
+        for c, ts in sorted(tgt.items()):
+            if all(g is not None for _, g in ts):                   # every instance's callee is known: else no proof
+                edges.append((h, c, fw[c], sorted(ts)))
+    grew = True
+    while grew:
+        grew = False
+        for h, c, ks, ts in edges:
+            for k in ks:
+                if k not in reads[h] and all(k in reads[g] for _, g in ts):
+                    reads[h].add(k)
+                    out[h][k] = (c, ts[0][0])
+                    grew = True
+    return out
+
+
 def census(fleet, measured, jobs):
     global _FLEET
     _FLEET = fleet
@@ -665,6 +819,21 @@ def census(fleet, measured, jobs):
             res = dict(zip(order, p.imap(_work, tasks, chunksize=16)))
     else:
         res = dict(zip(order, map(_work, tasks)))
+
+    # 3.45 T45: the called functions no sig row and no sized symbol covers
+    added, why = called_rows(fleet, classes, res)
+    for b in sorted(added):
+        bins[b]["rows"] = bins[b]["rows"] + added[b]
+        for va, nb, h, name in added[b]:
+            cls_of[(b, va)] = h
+            classes[h].append((b, va, nb, name))
+            if h not in res:
+                res[h] = _work((b, va, nb))
+    for h in {h for v in added.values() for _, _, h, _ in v}:
+        classes[h].sort()
+        res[h] = _work(classes[h][0][:3])                           # its targets are relative to the least instance
+    order = sorted(classes, key=lambda h: classes[h][0][:2])
+    through = through_reads(classes, res, bins, cls_of)
 
     # address taken: aligned image words + lui/addiu|ori constants, of every binary whose stack holds the target's
     # a reference outside every image of the referrer's stack (a module calling the overlay loaded beside it) is
@@ -720,6 +889,7 @@ def census(fleet, measured, jobs):
                     hs = at_va.get(t)
                     if not hs:
                         S["sites outside stack: no sig row at target"] += 1
+                        S[f"sites with no row: {why[(None, t)]}"] += 1
                         continue
                     if len(hs) > 1:
                         S["sites outside stack: several classes"] += 1
@@ -737,6 +907,7 @@ def census(fleet, measured, jobs):
                         continue
                     if (cl[0], t) not in cls_of:
                         S["sites target has no sig row"] += 1
+                        S[f"sites with no row: {why[(cl[0], t)]}"] += 1
                         continue
                     tc = cls_of[(cl[0], t)]
                 S["sites credited"] += 1
@@ -823,6 +994,9 @@ def census(fleet, measured, jobs):
                "varargs_spill": r["varargs"],
                "frame": {"kind": "fp" if r["fp"] else "sp",
                          "unresolved": [cite(fleet, rb, rv + 4 * m) for m in r["unresolved"]]}}
+        if through.get(h):                                          # 3.45 T45: read only by a callee the body passes it on to
+            row["args"]["through"] = [[k, cite(fleet, rb, rv + 4 * c), hx(t)] for k, (c, t) in sorted(through[h].items())]
+            X["args read through a nested callee"] += 1
         rows.append(row)
         V[verdict[h].split(":")[0]] += 1
         if rsn[h]:
@@ -842,6 +1016,12 @@ def census(fleet, measured, jobs):
     summ += [f"reason listed {k} {UA[k]}" for k in REASONS[:8]]
     summ += [f"{k} {X[k]}" for k in sorted(X)]
     summ += [f"{k} {S[k]}" for k in sorted(S)]
+    summ.append(f"called functions added (no sig row, no sized symbol) {sum(map(len, added.values()))}")
+    summ += [f"  added {b} {len(added[b])}" for b in sorted(added)]
+    summ.append(f"call targets with no row {len(why)}")
+    for x in NO_ROW:
+        ts = sorted((b or "-", va) for (b, va), y in why.items() if y == x)
+        summ.append(f"  {x}: {len(ts)}" + "".join(f" {b}:{hx(va)}" for b, va in ts))
     return rows, "\n".join(summ) + "\n"
 
 
@@ -853,7 +1033,7 @@ def dump(row):
 # Spec: docs/ops/sig-evidence.md "## Comparison (3.44 T4)". The C is read through argcheck's own patterns (DEF, KR_DEF +
 # kr_params, SHARED_BIND, arity, norm_ret) on comment-masked text (lc.sc.mask_text, C0206); declarations through a
 # balanced-paren `extern` parser (also the nested-paren and multi-line forms DECL misses, C0581).
-RULES = ["RET-VOID-READ", "RET-NONE", "DECL-RET", "DECL-EMPTY", "ARG-OVER", "DECL-ARITY", "DECL-PARAM"]
+RULES = ["RET-VOID-READ", "RET-NONE", "DECL-RET", "DECL-EMPTY", "ARG-OVER", "DECL-ARITY", "DECL-PARAM", "DECL-SHORT"]
 SHAPES = ["(void)", "() unmarked", "() K&R-marked", "nested-paren", "multi-line", "other"]
 KW = {"if", "for", "while", "switch", "return", "sizeof"}
 DECL_HEAD = re.compile(r"\bextern\s+([A-Za-z_][\w \t\n*]*?)\b([A-Za-z_]\w*)\s*\(")
@@ -867,6 +1047,7 @@ RET_EXPR = re.compile(r"\breturn\b(?!\s*;)")
 V0_EXIT = "$v0 at exit:"
 _AC = None
 ARG_READS = {}          # 3.45 T8: {h: {arg word k: census args.read cite}}, filled by compare_inputs (DECL-PARAM's cite)
+CALLEE_READS = {}       # 3.45 T45: {h: {arg word k: cite}}, filled by compare_inputs — every word the callee reads (DECL-SHORT)
 _PT = None              # 3.45 T8: ptypes() — type name -> struct identity (DECL-PARAM)
 C_SCALAR = {"void", "char", "short", "int", "long", "unsigned", "signed", "float", "double"}
 PQUAL = {"const", "volatile", "register"}
@@ -878,6 +1059,15 @@ def ac():
         import argcheck                     # tools/ is sys.path[0]; imported only by --compare and its selftest
         _AC = argcheck
     return _AC
+
+
+def callee_reads(row):
+    """3.45 T45 DECL-SHORT: {arg word k: cite} of the words a census row's function reads: args.read without a varargs callee's
+    home-area spill (word 0 is always named), plus args.through (cite = the nested call or tail jump that passes $a_k on)."""
+    v = row["varargs_spill"]
+    out = {k: c for k, c in reversed(row["args"]["read"]) if v is None or k < max(v, 1) or k > 3}
+    out.update({k: c for k, c, _ in row["args"].get("through", ())})
+    return out
 
 
 def nret(t):
@@ -1146,7 +1336,8 @@ def parse_text(rel, raw):
         kr = any("// K&R:" in rl[k] for k in range(l0 - 1, min(l1, len(rl))))
         shape = ("multi-line" if l1 > l0 else "nested-paren" if "(" in params else "(void)" if params == "void"
                  else ("() K&R-marked" if kr else "() unmarked") if params == "" else "other")
-        decls.append({"line": l0, "name": name, "ret": nret(ret), "params": params,
+        w, va, sv = param_words(params, hidden=ret_words(ret))
+        decls.append({"line": l0, "name": name, "ret": nret(ret), "params": params, "words": w, "varargs": va, "sv": sv,
                       "arity": A.arity(params), "shape": shape, "kr": kr,
                       "text": " ".join(" ".join(rl[l0 - 1:l1]).split())[:200]})
 
@@ -1385,6 +1576,9 @@ def compare_core(parsed, tus, symtab, images, stacks, cls_of, info, return_lie, 
                              def_args=d["arity"] - d["varargs"], def_params=d["params"], i=i, decl_param=a, def_param=f,
                              sub=sub))
 
+    through = set()                                             # 3.45 T45: definitions a passed-through read goes past
+    f_none = lambda owners, va: not any(J["def_at"].get((o, va)) for o in owners)     # no placed C definition at all
+
     seen_files = {f for b in tus for _, _, deps in tus[b] for f in deps}
 
     rows = []
@@ -1399,6 +1593,9 @@ def compare_core(parsed, tus, symtab, images, stacks, cls_of, info, return_lie, 
         if not d["varargs"]:
             if d["sv"]:
                 cov["ARG-OVER skipped: struct by value"] += 1
+            elif max(CALLEE_READS.get(h, ()), default=-1) >= d["words"] >= alb:          # 3.45 T45: counted, no rule
+                k = max(CALLEE_READS[h])
+                through.add((name, f"{f}:{ln}", d["words"], k + 1, CALLEE_READS[h][k]))
             elif alb > d["words"]:
                 rows.append(dict(base, rule="ARG-OVER", cite=hi_read[1] if hi_read else None, arity_lb=alb,
                                  def_words=d["words"], def_params=d["params"]))
@@ -1414,6 +1611,15 @@ def compare_core(parsed, tus, symtab, images, stacks, cls_of, info, return_lie, 
         if dc["params"] == "":
             rows.append(dict(base, rule="DECL-EMPTY", cite=None))
         if dd is None:
+            if dc["params"] and not dc["varargs"] and f_none(owners, va):
+                k = max(CALLEE_READS.get(h, ()), default=-1)
+                if dc["sv"]:
+                    cov["DECL-SHORT skipped: struct by value"] += 1
+                else:
+                    cov["DECL-SHORT declarations compared"] += 1
+                    if k >= dc["words"]:
+                        rows.append(dict(base, rule="DECL-SHORT", cite=CALLEE_READS[h][k], decl_words=dc["words"],
+                                         reads=sorted(CALLEE_READS[h])))
             continue
         d = dd[4]
         if dc["ret"] != d["ret"]:
@@ -1459,6 +1665,10 @@ def compare_core(parsed, tus, symtab, images, stacks, cls_of, info, return_lie, 
     for k in sorted(cov):
         if k not in ("definitions placed", "declarations placed"):
             L.append(f"  {k}: {cov[k]}")
+    L.append(f"  definitions with fewer words than a nested callee reads through them (no rule): sites {len({t[1] for t in through})}, "
+             f"names {len({t[0] for t in through})}")
+    for t in sorted(through)[:3]:
+        L.append(f"    {t[0]} {t[1]}: words {t[2]}, read {t[3]} ({t[4]})")
     L.append("  unplaced (instances, by reason):")
     for (w, r), n in sorted(U.items()):
         L.append(f"    {w}: {r}: {n}")
@@ -1511,6 +1721,7 @@ def compare_inputs(jobs):
                             r["ret"]["tail"], not r["exit"] or any(w != "entry" for _, ws in r["exit"] for w in ws))
             for b, va, _ in r["instances"]:
                 cls_of[(b, int(va, 16))] = r["h"]
+            CALLEE_READS[r["h"]] = callee_reads(r)
             ARG_READS[r["h"]] = {}
             for k, c in a["read"]:
                 ARG_READS[r["h"]].setdefault(k, c)
@@ -1727,8 +1938,9 @@ def _fleet(spec):
     return Fleet(bins)
 
 
-def _rows(spec):
+def _rows(spec, starts=None):
     f = _fleet(spec)
+    f.starts = starts or {}
     rows, summ = census(f, set(f.bins), 1)
     by = {}
     for r in rows:
@@ -1889,6 +2101,50 @@ def selftest():
     check("GAP ELF function with no sig row -> instance (sha1 of the image slice)",
           g == [(M + 8, 8, hashlib.sha1(data[8:16]).hexdigest(), "own_name")] and sk == 1, (g, sk))
 
+    # 3.45 T45 census coverage: call targets with no row
+    C, D = M + 0x500, M + 0x600
+    spec = {"main": (M, 0x2000, ["main"], [(F, [E.jal(G), E.nop, E.jal(H), E.nop, E.jal(F + 8), E.nop, E.jal(0x8C000000), E.nop]
+                                            + E.ret, "F"), (G + 8, [E.nop, E.nop], "G_OBJ_8")], [])}
+    # G: branches over the piece Ghidra cut at G+8, calls K; H: runs into C (a start); C, D: only symbols; K..: found from G's body
+    body_g = [E.beq(A0, 0, 3), E.nop, E.addu(V0, A0, 0), E.jal(K), E.nop] + E.ret
+    img = [(G + 4 * i, w) for i, w in enumerate(body_g)] + [(K + 4 * i, w) for i, w in enumerate([E.addu(V0, a1, 0)] + E.ret)] + \
+          [(H + 4 * i, w) for i, w in enumerate([E.jr(RA), E.nop, 0xFFFFFFFF])]
+    spec["main"] = (*spec["main"][:4], img)
+    by, summ = _rows(spec, {"main": {G: "lib_g", G + 8: "G_OBJ_8", H: "lib_h", C: "c"}})
+    check("CENSUS a called function with no row gets one: to the next function start (never an _OBJ_ label), cut after the last "
+          "reachable instruction; found again from the new body",
+          (by["lib_g"]["nins"], by["lib_h"]["nins"], by[f"func_{K:08X}"]["nins"]) == (7, 2, 3) and
+          by["lib_g"]["args"]["read"][0][0] == 0 and by["lib_g"]["args"]["sites"]["n"] == 1 and
+          "called functions added (no sig row, no sized symbol) 3" in summ.splitlines(), (sorted(by), summ))
+    check("CENSUS a target with no row is counted by reason and named",
+          f"  {MID}: 1 main:{hx(F + 8)}" in summ.splitlines() and f"  {OUTSIDE}: 1 -:0x8C000000" in summ.splitlines(), summ)
+    spec = {"main": (M, 0x2000, ["main"], [(F, [E.beq(A0, 0, 3), E.nop], "f")],
+                     [(F + 4 * i + 8, w) for i, w in enumerate(E.ret + [E.jal(G), E.nop] + E.ret)] + [(G, 0x03E00008)])}
+    by, summ = _rows(spec, {"main": {F: "f", G: "lib_g"}})
+    check("CENSUS the callee of a function whose own row stops short is found; the row and its credits stay",
+          by["f"]["nins"] == 2 and by["lib_g"]["nins"] == 2 and by["lib_g"]["args"]["sites"]["n"] == 0, (sorted(by), summ))
+    by, summ = one([(F, [E.jal(G), E.nop, 0x70000000] + E.ret, "F")], [(G, 0x03E00008)])
+    check("CENSUS a call read out of data proves no function", list(by) == ["F"] and f"  {DATA_CALL}: 1 main:{hx(G)}" in
+          summ.splitlines(), summ)
+    by, summ = one([(F, [E.jal(G), E.nop] + E.ret, "F")], [(G, 0x70000000)])
+    check("CENSUS a body holding an invalid instruction gets no row", list(by) == ["F"] and
+          f"  {BAD_BODY}: 1 main:{hx(G)}" in summ.splitlines(), summ)
+
+    # 3.45 T45 args.through + callee_reads: what a callee reads, a nested callee's reads included
+    pf = [E.sw(a1, 4, SP), E.sw(6, 8, SP), E.sw(7, 12, SP), E.addu(V0, A0, 0)] + E.ret       # printf(char *, ...)
+    two = [E.addu(V0, A0, a1)] + E.ret
+    by, _ = one([(F, two, "two"), (G, pf, "pf"),
+                 (H, [E.jal(F), E.nop] + E.ret, "thru"), (K, [E.jal(H), E.move(A0, 0)] + E.ret, "thru2"),
+                 (C, [E.move(a1, 0), E.j(F), E.nop], "tail"), (D, [E.jal(G), E.nop] + E.ret, "stale"),
+                 (D + 0x100, [E.jal(F), E.nop, E.jal(G), E.nop] + E.ret, "after"),
+                 (D + 0x200, [E.lw(V0, 16, SP)] + E.ret, "stk")])
+    rd = {n: sorted(callee_reads(x)) for n, x in by.items()}
+    check("READS nested call and tail jump pass an unwritten $a_k on, to a fixed point; a written one is not read",
+          (rd["two"], rd["thru"], rd["thru2"], rd["tail"]) == ([0, 1], [0, 1], [1], [0]) and
+          by["thru2"]["args"]["through"] == [[1, by["thru2"]["args"]["through"][0][1], hx(H)]] and "through" not in by["two"]["args"], rd)
+    check("READS a varargs callee's home-area spill is no argument read, nor is a stale register at a call to it; a stack argument is",
+          (rd["pf"], rd["stale"], rd["after"], rd["stk"]) == ([0], [0], [0, 1], [4]), rd)
+
     # 3.44 T4 compare: one in-memory world (ov over main), one check per rule
     O = 0x80100000
     a_c = "\n".join([
@@ -2026,6 +2282,30 @@ def selftest():
     check("a header declaration is compared per including binary",
           [(r["rule"], r["binary"], r["decl_file"], r["def_file"]) for r in rows6 if "decl_file" in r] ==
           [("DECL-RET", "B", "include/game.h:1", "src/B/b.c:1"), ("DECL-ARITY", "B", "include/game.h:1", "src/B/b.c:1")], rows6)
+
+    # 3.45 T45 DECL-SHORT: a declaration of a function with no C definition, against the words its original code reads
+    d_c = ["extern void two(s32 a);", "extern void two(s32 a, s32 b);", "extern void two();", "extern void two(char *f, ...);",
+           "extern void thru(void);", "extern void stale(s32 a);", "extern void stk(s32 a, s32 b, s32 c, s32 d);",
+           "extern struct S two(s32 a);", "extern void two(struct S v);", "extern void has(void);", "extern void stk(s32 a, double b, s32 c);"]
+    P7 = {"src/ov/d.c": parse_text("src/ov/d.c", "\n".join(d_c + ["void has(s32 a) { }", ""]))}
+    n7 = ["two", "thru", "stale", "stk", "has"]
+    cls7 = {("ov", O + 16 * i): "h7_" + n for i, n in enumerate(n7)}
+    CALLEE_READS.update({"h7_two": {0: "c0", 1: "c1"}, "h7_thru": {0: "c0", 1: "jal"}, "h7_stale": {0: "c0"}, "h7_stk": {4: "c4"},
+                         "h7_has": {0: "c0", 1: "jal"}})
+    rows7, txt7 = compare_core(P7, {"main": [], "ov": [("build/src/ov/d.o", "src/ov/d.c", ["src/ov/d.c"])]},
+                               {"ov": {n: {O + 16 * i} for i, n in enumerate(n7)}, "main": {}},
+                               {"main": (M, M + 0x100), "ov": (O, O + 0x100)}, {"main": ["main"], "ov": ["main", "ov"]}, cls7,
+                               {h: ("unused", None, 0, None, [], True) for h in cls7.values()}, set(), [])
+    CALLEE_READS.clear()
+    check("DECL-SHORT short, void, pass-through and stack-argument rows with the highest read's cite; exact, (), varargs, hidden "
+          "struct return, a double's two words and a defined callee none; struct by value skipped and counted",
+          [(r["decl_file"].rsplit(":", 1)[1], r["name"], r["decl_words"], r["cite"]) for r in rows7 if r["rule"] == "DECL-SHORT"] ==
+          [("1", "two", 1, "c1"), ("5", "thru", 0, "jal"), ("7", "stk", 4, "c4")] and "DECL-SHORT skipped: struct by value: 1" in txt7,
+          [r for r in rows7 if r["rule"] == "DECL-SHORT"])
+    check("a definition with fewer words than a nested callee reads through it: counted, no row",
+          "(no rule): sites 1, names 1" in txt7 and not any(r["rule"] == "ARG-OVER" for r in rows7), txt7)
+    check("--check an unledgered DECL-SHORT is counted and in the by-rule line",
+          "DECL-SHORT 3" in check_core([], rows7, lambda b, va: None)[3].split("unledgered by rule:")[1], "")
 
     # 3.44 T4 --check: the ledger's cites decode from the image with cite(); a row is used by a matching disagreement
     fl = _fleet({"ov": (O, 0x100, ["ov"], [(O, [E.andi(V0, V0, 0xFF)] + E.ret, "f_ret")], [])})

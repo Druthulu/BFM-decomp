@@ -429,6 +429,7 @@ extern void GsInitCoordinate2(s32, void *);
 extern void func_80052E38(MTX_C974 *);
 extern void func_800547D8(s32, MTX_C974 *);
 extern void SetPolyF3(void *);
+extern s32 func_800599B8(RECT *, void *);
 extern void StoreImage(s32, void *);
 extern void MoveImage(void *, s32, s32);
 extern void func_800CAE0C(s32);
