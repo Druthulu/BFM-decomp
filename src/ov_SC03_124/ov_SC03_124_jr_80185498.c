@@ -373,7 +373,7 @@ void func_80185B88(s32 a0) {
 
     D_800B9A15 = 1;
     guess_g_ActiveMenu = 4;
-    guess_g_OpenMenuId = 3;
+    guess_g_OpenMenuId.unk0 = 3;
     func_ptr = func_80185BD4;
     guess_g_MenuStep = 0;
     D_80115126 = (s16)a0;

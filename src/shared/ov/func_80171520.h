@@ -1,16 +1,13 @@
 /* func_80171520 — shared body (overlay slot 0x80128158, h_exact d575d1e7). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern B16 D_800A5E88;
-extern B16 D_800A5E98;
-extern B16 D_800A5EA8;
 void func_80171520(Unkstruct_80126B58 *a0) {
     GsF_LIGHT *v1;
     Unkstruct_8001C9D0 *p;
     func_801719A4(a0, 1);
     v1 = D_8011F738;
-    *(B16 *)&v1[0] = D_800A5E88;
-    *(B16 *)&v1[1] = D_800A5E98;
-    *(B16 *)&v1[2] = D_800A5EA8;
+    v1[0] = D_800A5E88[0];
+    v1[1] = D_800A5E98;
+    v1[2] = D_800A5EA8;
     v1[0].b = 0;
     v1[0].g = 0;
     v1[0].r = 0;

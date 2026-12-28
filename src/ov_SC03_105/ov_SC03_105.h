@@ -35,7 +35,7 @@ extern M2C_UNK D_800D5880;
 extern s32 D_8010EDE8[];
 extern s32 D_80114EB0;
 extern s32 D_80114EC8;
-extern u16 guess_g_OpenMenuId; // Names ledger: config/names.tsv guess_g_OpenMenuId
+extern Unkstruct_80115110 guess_g_OpenMenuId; // Names ledger: config/names.tsv guess_g_OpenMenuId
 extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 extern s16 guess_g_MenuExitRequest; // Names ledger: config/names.tsv guess_g_MenuExitRequest
 extern u8 guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
@@ -372,21 +372,21 @@ extern s16 D_801B6190[];
 extern s16 D_801B67F0;
 extern s16 D_801B67F2;
 extern s16 D_801B67F4;
-extern LBlk16 D_801B67F8;
-extern B16_80185634 D_801B6818;
+extern GsF_LIGHT D_801B67F8[3];
+extern GsF_LIGHT D_801B6818;
 extern s16 D_801B6828;
 extern s16 D_801B682A;
 extern s16 D_801B682C;
-extern LBlk16 D_801B6830;
-extern B16_80185634 D_801B6850;
+extern GsF_LIGHT D_801B6830[3];
+extern GsF_LIGHT D_801B6850;
 extern s16 D_801B6860;
 extern s16 D_801B6862;
 extern s16 D_801B6864;
-extern B16_80185794 D_801B6868;
+extern GsF_LIGHT D_801B6868[3];
 extern s16 D_801B6898;
 extern s16 D_801B689A;
 extern s16 D_801B689C;
-extern B16_8018584C D_801B68A0;
+extern GsF_LIGHT D_801B68A0[3];
 extern void (*D_801B68D0[])(void);
 extern void (*D_801B68E8[])(void);
 extern u16 D_801B68F8;
@@ -495,10 +495,10 @@ extern void func_8012956C(void);
 extern void func_801299C8(s16, s16, Ent_956C *);
 extern s32 func_8012A048(Unkstruct_80126948 *, s32, u8);
 extern void func_8012A100(s8);
-extern void func_8012B0B4(u32 *, int, int);
+extern Rot1CDC func_8012B0B4(s32 angle, s32 speed);
 extern void func_8012B260(Unkstruct_801202A0 *);
 extern s32 guess_YawToPoint(HiLo32 *, SVECTOR *);
-extern s32 func_8012B77C(Rot1CDC *, HiLo32 *, HiLo32 *);
+extern Rot1CDC func_8012B77C(HiLo32 *from, HiLo32 *to);
 extern s32 func_8012BA10(Unkstruct_801202A0 *, s32);
 extern s32 func_8012BE54(s32);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *);
@@ -545,7 +545,7 @@ extern s32 func_801345F8(Map_80133AB0 *);
 extern s32 func_801347A0(s32, S0_801347A0 *, SVECTOR *, s32 *);
 extern int func_80134A74(int, s16, s16, Map_80133AB0 *);
 extern s32 func_80134C20(s16, S0_801347A0 *, SVECTOR *, s32 *);
-extern s32 func_80135004(s32, SVECTOR *, SVECTOR *);
+extern s32 func_80135004(u16, SVECTOR *, SVECTOR *);
 extern s32 func_80135260(s32, s32, s16 *, s16 *);
 extern s32 func_80135480(Unkstruct_8001C9D0 *, s32, Vec3s *, Vec3s *);
 extern s32 func_80135888(s32, s32, s32, s32);

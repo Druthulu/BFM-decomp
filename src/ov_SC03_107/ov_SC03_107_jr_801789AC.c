@@ -1873,11 +1873,11 @@ void func_8017EB04(s32 a0) {
  *
  * Provenance (cookbook §160g sibling search): the INNER half is the already-banked
  * func_8017E404 in src/ov_SC02_000/ov_SC02_000_jr_8017AE2C.c:4538 — same
- * ratan2->func_8012B0B4->`d = *(s32*)&buf`->out.vx/out.vz packed-offset idiom, same
+ * ratan2->func_8012B0B4->out.vx/out.vz packed-offset idiom, same
  * SVEC in/out/buf stack order.  The OUTER counted walk is the in-TU banked
  * func_801822E4 (same file, :7772): `p = guess_g_ObjectTable; for (i=0;i<0x60;i++)`.
  *
- * Three non-obvious levers, in the order the gate found them:
+ * Two non-obvious levers, in the order the gate found them:
  *
  * 1. `lose:` INSIDE the 0x1A arm (cookbook §162g).  The target's `beqz $v0,
  *    .L8017EBDC` at 0x8017ECFC is a BACKWARD branch into a block emitted between the
@@ -1887,16 +1887,7 @@ void func_8017EB04(s32 a0) {
  *    block order with zero extra jumps — no `if (0) {}` wrapper, no jump threading
  *    needed.
  *
- * 2. `bp` exists only to create a MOVABLE (cookbook §162e2).  `&buf` passed straight
- *    to func_8012B0B4 is expanded into the arg register in place, so scan_loop has
- *    nothing to hoist: the draft was 124 ins with only $s0-$s5 and no
- *    `addiu $s6,$sp,0x20` preheader hoist.  Naming it forces a pseudo, which becomes
- *    the second movable (after `arg0 + 4`), lands in $s6, and the preheader order
- *    falls out as body order: $s0, $s4, $s5, $s6, then the +0xE giv $s2.  (&in/&out
- *    stay unnamed — the target keeps THOSE inline as `addiu $a0,$sp,0x10` /
- *    `addiu $a1,$sp,0x18`.)   -3 ins -> 0.
- *
- * 3. `i++, p += 0x10C` in the FOR-INCREMENT, not `p += 0x10C;` as the last body
+ * 2. `i++, p += 0x10C` in the FOR-INCREMENT, not `p += 0x10C;` as the last body
  *    statement.  The +0xE giv's increment is emitted adjacent to its biv ($s0), so
  *    body-tail `p += ...` gives [$s2++, $s4++] and the comma form gives the target's
  *    [$s4++, $s2++].  Last 2 mismatched instructions.
@@ -1924,13 +1915,11 @@ s32 func_8017EB70(s32 arg0) {
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
     SVEC_EB70 in;
     SVEC_EB70 out;
-    SVEC_EB70 buf;
+    Rot1CDC ofs;
     s32 v;
-    s32 d;
     s32 i;
     u8 *p;
     u16 px, pz;
-    u32 *bp;
 
     v = ((s32 (*)(s32))func_8012CBA4)(arg0);
     if ((v & 0xFF) == 2) {
@@ -1955,17 +1944,14 @@ s32 func_8017EB70(s32 arg0) {
     for (i = 0; i < 0x60; i++, p += 0x10C) {
         if (((Unkstruct_801202A0 *)p)->unk0 != 0 && ((Unkstruct_801202A0 *)p)->unk58 != 0 && arg0 != (s32)p) {
             if (((s32 (*)(s32, s32))func_8012BC60)(arg0 + 4, (s32)(p + 4)) < 0x2400) {
-                bp = (u32 *)&buf;
-                func_8012B0B4(bp,
-                              func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(p + 4)), 0x61);
-                d = *(s32 *)&buf;
+                ofs = func_8012B0B4(func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(p + 4)), 0x61);
                 px = ((Unkstruct_801202A0 *)p)->unk4.i.hi.u;
                 out.vx = px;
                 out.vy = ((Unkstruct_801202A0 *)p)->unk8.i.hi.u;
                 pz = ((Unkstruct_801202A0 *)p)->unkC.i.hi.u;
                 out.vz = pz;
-                out.vx = px + d;
-                out.vz = pz + (d >> 16);
+                out.vx = px + ofs.a;
+                out.vz = pz + ofs.b;
                 in.vx = ((Unkstruct_801202A0 *)arg0)->unk38.h.unk3A;
                 in.vy = ((Unkstruct_801202A0 *)arg0)->unk38.h.unk3E;
                 in.vz = ((Unkstruct_801202A0 *)arg0)->unk38.h.unk42;
@@ -2811,18 +2797,18 @@ s32 a0;
 
 void func_8018065C(void *a0) {
     s16 in[8];
-    s32 out[2];
+    Rot1CDC rot;
+    s32 yaw;
     s32 s0 = (s32)a0;
     Unkstruct_80126948 *v1 = guess_g_ActiveCamera;
-    s32 t;
 
     in[1] = v1->unk5C;
     in[3] = v1->unk60;
     in[5] = v1->unk64;
-    func_8012B77C((s32)out, s0 + 4, (s32)in);
-    t = out[0];
-    *(s16 *)(*(s32 *)(s0 + 0x20) + 0x10) = t;
-    *(s16 *)(*(s32 *)(s0 + 0x20) + 0x12) = t >> 16;
+    rot = func_8012B77C((HiLo32 *)(s0 + 4), (HiLo32 *)in);
+    yaw = rot.b;
+    *(s16 *)(*(s32 *)(s0 + 0x20) + 0x10) = rot.a;
+    *(s16 *)(*(s32 *)(s0 + 0x20) + 0x12) = yaw;
     D_80197554[*(u16 *)(s0 + 2)](a0);
 }
 
@@ -2969,12 +2955,12 @@ void func_80180A9C(s32 a0)
 
 void func_80180C44(void *a0) {
     extern u8 D_80126B5C;
-    s32 d;
+    Rot1CDC rot;
     u16 t;
 
-    func_8012B77C((s32)&d, (s32)a0 + 4, (s32)&D_80126B5C);
-    ((Unkstruct_8001C9D0 *)*(s32 *)((s32)a0 + 0x20))->head.unk10.w.unk12.u = d >> 16;
-    ((Unkstruct_8001C9D0 *)*(s32 *)((s32)a0 + 0x20))->head.unk10.w.unk10.u = d;
+    rot = func_8012B77C(&((Unkstruct_801202A0 *)a0)->unk4, (HiLo32 *)&D_80126B5C);
+    ((Unkstruct_8001C9D0 *)*(s32 *)((s32)a0 + 0x20))->head.unk10.w.unk12.u = rot.b;
+    ((Unkstruct_8001C9D0 *)*(s32 *)((s32)a0 + 0x20))->head.unk10.w.unk10.u = rot.a;
     t = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
     t = t - 8;
     ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = t;
@@ -3474,9 +3460,8 @@ void func_80181A70(s32 arg0)
 
 
 void func_80181AB8(s32 arg0) {
-    struct { s16 vx, vy, vz, pad; } buf;
+    Rot1CDC ofs;
     s32 v;
-    s32 t;
 
     v = func_8012E544(0x17E);
     switch (((Unkstruct_801202A0 *)arg0)->unk34) {
@@ -3485,12 +3470,10 @@ void func_80181AB8(s32 arg0) {
     case 1:
         if (v != 0) {
             if (func_80013328((s32)(v + 4), (s32)(arg0 + 4)) >= 0x60) {
-                func_8012B0B4((u32 *)&buf,
-                              func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(v + 4)),
+                ofs = func_8012B0B4(func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(v + 4)),
                               0x60);
-                t = *(s32 *)&buf;
-                ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)v)->unk4.i.hi.u + t;
-                ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)v)->unkC.i.hi.u + (t >> 16);
+                ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)v)->unk4.i.hi.u + ofs.a;
+                ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)v)->unkC.i.hi.u + ofs.b;
             }
         }
         break;

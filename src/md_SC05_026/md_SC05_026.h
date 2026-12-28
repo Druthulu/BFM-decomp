@@ -6,7 +6,7 @@
 
 extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
 extern u16 D_800A6588[];
-extern u16 guess_g_OpenMenuId; // Names ledger: config/names.tsv guess_g_OpenMenuId
+extern Unkstruct_80115110 guess_g_OpenMenuId; // Names ledger: config/names.tsv guess_g_OpenMenuId
 extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 extern s16 guess_g_MenuTransitionTimer[0]; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
 extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel

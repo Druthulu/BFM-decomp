@@ -2508,56 +2508,39 @@ void func_80181378(void *a0)
 
 void func_801814B0(u16 *param_1, s32 param_2)
 {
-    s32 buf[4];   /* sp+0x10 (16 bytes of locals -> frame -0x38) */
+    Rot1CDC ofs;
     s32 i;
     u8 *ent;
     u8 *sub;
     s16 sign;
-    s32 t;
 
-    /* §47 live-length SLIDER, non-barrier form.  param_1's pseudo and i's
-     * pseudo tie EXACTLY in global.c:594 allocno priority (both 7 refs / 120
-     * insns => 1166), so the tie-break is creation order and param_1 (the
-     * lower pseudo) takes $s3.  The target wants i in $s3.  This zero-byte,
-     * register-tied ("0") asm is ONE extra insn inside param_1's live range
-     * but before i's def: 14/121 = 1157 < 14/120 = 1166, splitting the tie
-     * the right way.  It must NOT be `volatile`/colon-less (§194-A): a bare
-     * `__asm__ __volatile__("")` here fixes the registers but fences sched2
-     * out of the prologue and the `addiu $s3,$a1,-1` falls into the guard's
-     * delay slot (closeness 6). */
-
-    i = param_2 - 1;
-    if (param_2 != 0) {
-        do {
-            ent = func_8012913C(0x23);
-            if (ent != 0) {
-                sign = -1;
-                if (rand() & 1) {
-                    sign = 1;
-                }
-                func_8012B0B4((u32 *)buf, sign * (rand() % 1024), 0x180);
-                t = buf[0];
-                ((Unkstruct_8011DB30 *)ent)->unk4.i.hi.u = param_1[0] + t;
-                ((Unkstruct_8011DB30 *)ent)->unk8.i.hi.u = param_1[1] + sign * (rand() % 128);
-                ((Unkstruct_8011DB30 *)ent)->unkC.i.hi.u = param_1[2] + (t >> 16);
-                ((Unkstruct_8011DB30 *)ent)->unk34.i.lo.u =
-                    (((rand() % 12287) + 0x5000) & 0x7FF0) | (rand() & 1);
-                ((Unkstruct_800B5BD8 *)*(s32 *)(ent + 0x20))->head.unk2C.u = 0xC010;
-                sub = func_8012913C(0x22);
-                if (sub != 0) {
-                    ((Unkstruct_8011DB30 *)sub)->unk4.i.hi.u = ((Unkstruct_8011DB30 *)ent)->unk4.i.hi.u;
-                    ((Unkstruct_8011DB30 *)sub)->unk8.i.hi.u = ((Unkstruct_8011DB30 *)ent)->unk8.i.hi.u;
-                    ((Unkstruct_8011DB30 *)sub)->unkC.i.hi.u = ((Unkstruct_8011DB30 *)ent)->unkC.i.hi.u;
-                    ((Unkstruct_8011DB30 *)sub)->unk14.val.s = -0x80000 - ((rand() % 9) << 16);
-                    ((Unkstruct_8011DB30 *)sub)->unk34.i.lo.u =
-                        (((rand() % 4) << 12) + 0x2000) | (rand() & 1);
-                    ((Unkstruct_800B5BD8 *)*(s32 *)(sub + 0x20))->head.unk2C.u =
-                        ((Unkstruct_800B5BD8 *)*(s32 *)(ent + 0x20))->head.unk2C.u;
-                    *(s32 *)(((Unkstruct_8011DB30 *)sub)->unk20.val + 0x4) |= 0x40000000;
-                }
+    for (i = param_2 - 1; i != -1; i--) {
+        ent = func_8012913C(0x23);
+        if (ent != 0) {
+            sign = -1;
+            if (rand() & 1) {
+                sign = 1;
             }
-            do { i--; } while (0);
-        } while (i != -1);
+            ofs = func_8012B0B4(sign * (rand() % 1024), 0x180);
+            ((Unkstruct_8011DB30 *)ent)->unk4.i.hi.u = param_1[0] + ofs.a;
+            ((Unkstruct_8011DB30 *)ent)->unk8.i.hi.u = param_1[1] + sign * (rand() % 128);
+            ((Unkstruct_8011DB30 *)ent)->unkC.i.hi.u = param_1[2] + ofs.b;
+            ((Unkstruct_8011DB30 *)ent)->unk34.i.lo.u =
+                (((rand() % 12287) + 0x5000) & 0x7FF0) | (rand() & 1);
+            ((Unkstruct_800B5BD8 *)*(s32 *)(ent + 0x20))->head.unk2C.u = 0xC010;
+            sub = func_8012913C(0x22);
+            if (sub != 0) {
+                ((Unkstruct_8011DB30 *)sub)->unk4.i.hi.u = ((Unkstruct_8011DB30 *)ent)->unk4.i.hi.u;
+                ((Unkstruct_8011DB30 *)sub)->unk8.i.hi.u = ((Unkstruct_8011DB30 *)ent)->unk8.i.hi.u;
+                ((Unkstruct_8011DB30 *)sub)->unkC.i.hi.u = ((Unkstruct_8011DB30 *)ent)->unkC.i.hi.u;
+                ((Unkstruct_8011DB30 *)sub)->unk14.val.s = -0x80000 - ((rand() % 9) << 16);
+                ((Unkstruct_8011DB30 *)sub)->unk34.i.lo.u =
+                    (((rand() % 4) << 12) + 0x2000) | (rand() & 1);
+                ((Unkstruct_800B5BD8 *)*(s32 *)(sub + 0x20))->head.unk2C.u =
+                    ((Unkstruct_800B5BD8 *)*(s32 *)(ent + 0x20))->head.unk2C.u;
+                *(s32 *)(((Unkstruct_8011DB30 *)sub)->unk20.val + 0x4) |= 0x40000000;
+            }
+        }
     }
 }
 
@@ -2919,7 +2902,8 @@ void func_80182388(s32 a0, s32 a1)
     s32 vec[4];
     s32 sp68[4];
     s32 m[8];
-    s32 ang;
+    Rot1CDC ang;
+    s32 yaw;
     s32 p;
     s32 t;
     register s32 x0 __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:sched1-order
@@ -2935,10 +2919,11 @@ void func_80182388(s32 a0, s32 a1)
     HIH(((VECTOR *)sp68)->vx) = sp28[0] + *(u16 *)(p + 0xA);
     HIH(((VECTOR *)sp68)->vy) = sp28[1] + *(u16 *)(p + 0xE);
     HIH(((VECTOR *)sp68)->vz) = sp28[2];
-    func_8012B77C((s32)&ang, (s32)sp68, (s32)&D_80126B5C);
+    ang = func_8012B77C((HiLo32 *)sp68, (HiLo32 *)&D_80126B5C);
+    yaw = ang.b;
 
-    rot[0] = ang;
-    rot[1] = ang >> 16;
+    rot[0] = ang.a;
+    rot[1] = yaw;
     rot[2] = 0;
     vec[1] = 0;
     vec[0] = 0;

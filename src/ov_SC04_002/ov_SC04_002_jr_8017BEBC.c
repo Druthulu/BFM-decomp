@@ -3176,9 +3176,8 @@ void func_80183FE8(s32 param_1) {
     extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
     s32 iVar1;
     VECTOR in;
-    s32 out[2];
+    Rot1CDC rot;
     s32 t;
-    s32 o;
 
     iVar1 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.p = iVar1;
@@ -3200,18 +3199,17 @@ void func_80183FE8(s32 param_1) {
     HIH(in.vy) -= 0x20;
     in.vx = (aD80126B5C_w);
     in.vz = D_80126B64;
-    func_8012B77C(out, param_1 + 4, &in);
+    rot = func_8012B77C(&((Unkstruct_801202A0 *)param_1)->unk4, (HiLo32 *)&in);
 
-    o = out[0];
     t = CAST_SIGN(u16, param_1, 0x70) & 0xF;
     switch (t) {
     case 0:
-        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk10.u = (s16)o;
+        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk10.u = rot.a;
         break;
     case 1:
-        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk10.u = (s16)o;
+        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk10.u = rot.a;
     case 3:
-        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk12.u = (s16)(o >> 16);
+        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk12.u = rot.b;
         break;
     case 2:
         break;
@@ -4533,29 +4531,25 @@ s32 func_80186544(s32 a0) {
 void func_80186638(s32 a0) {
     u8 *p;
     s16 *self4;
-    u32 *sc;
     s32 i;
-    s32 ang;
     s16 v10[4];
     s16 v18[4];
-    s32 sp20[2];
+    Rot1CDC ofs;
 
     i = 0;
     p = guess_g_ObjectTable;
     self4 = (s16 *)(a0 + 4);
-    sc = (u32 *)sp20;
     do {
         switch (*(u16 *)p) {
         case 0x1DC:
             if ((u8 *)a0 != p) {
                 if (func_8012BC60((void *)self4, (void *)(p + 4)) < 0x900) {
-                    ang = func_8012B6D4(self4, (s16 *)(p + 4));
-                    func_8012B0B4(sc, ang, 0x31);
+                    ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0x31);
                     v18[0] = *(u16 *)(p + 6);
                     v18[1] = *(u16 *)(p + 0xA);
                     v18[2] = *(u16 *)(p + 0xE);
-                    v18[0] += sp20[0];
-                    v18[2] += sp20[0] >> 16;
+                    v18[0] += ofs.a;
+                    v18[2] += ofs.b;
                     v10[0] = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3A;
                     v10[1] = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3E;
                     v10[2] = ((Unkstruct_801202A0 *)a0)->unk38.h.unk42;

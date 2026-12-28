@@ -56,7 +56,7 @@ s32 func_801EF800(s32 a0, s32 a1) {
     void *func_ptr;
     D_800B9A15 = 1;
     guess_g_ActiveMenu = 5;
-    guess_g_OpenMenuId = 4;
+    guess_g_OpenMenuId.unk0 = 4;
     func_ptr = func_801EF878;
     guess_g_MenuStep = 0;
     D_80115126 = (s16)a0;

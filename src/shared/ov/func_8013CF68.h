@@ -1,7 +1,5 @@
 /* func_8013CF68: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 void func_8013CF68(void) {
-    extern GsF_LIGHT D_800A5E88[3];
-
     D_800A5E88[0].r = engData_801A5790.c[0][0];
     D_800A5E88[0].g = engData_801A5790.c[0][1];
     D_800A5E88[0].b = engData_801A5790.c[0][2];

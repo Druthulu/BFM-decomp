@@ -865,13 +865,11 @@ void func_801849C4(s32 param_1) {
 }
 
 void func_80184AF8(s32 arg0) {
-    s32 sp10[2];
-    s32 temp;
+    Rot1CDC ofs;
 
-    func_8012B0B4(sp10, rand() % 0x1000, 0x30);
-    temp = sp10[0];
-    ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)arg0)->unk88.w.unk88 + temp;
-    ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)arg0)->unk88.w.unk8C + (temp >> 16);
+    ofs = func_8012B0B4(rand() % 0x1000, 0x30);
+    ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)arg0)->unk88.w.unk88 + ofs.a;
+    ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)arg0)->unk88.w.unk8C + ofs.b;
 }
 
 #define SHARED_FN func_80184B68

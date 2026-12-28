@@ -1600,7 +1600,7 @@ void func_8018406C(s32 arg0) {
 
 /* func_801841E8 — ov_SC03_090, 82 ins.
  * Banked twin (seed_ref): ov_SC02_035:func_801834BC (0.7356 sim) — same opening block
- * (func_80184BAC out-buffer copy, sh 0x10, guess_GetAngleStepToward damage calc, sh/lhu accumulate
+ * (func_80184BAC result copy, sh 0x10, guess_GetAngleStepToward damage calc, sh/lhu accumulate
  * at 0x12, guess_SetForwardVelocity, func_8012CBF4). This target diverges from the twin after that:
  *   - guess_SetForwardVelocity's second arg reads *(s32*)(a0+0xE0), NOT a0+0xE4 (twin's field).
  *   - the guard chain is guess_TickWaitTimer -> func_80184D28 -> func_80184C7C -> func_8012BE54,
@@ -1615,7 +1615,7 @@ void func_8018406C(s32 arg0) {
  * guess_TickWaitTimer/func_80184D28/func_80184C7C/func_8012BE54 have a FILE-SCOPE declaration
  * before this function's INCLUDE_ASM position (line 5601) in the destination TU, so all
  * are declared block-scope here using the canonical forms found used LATER in the same TU:
- *   func_80184BAC  -> src/ov_SC03_090/..._8017CA80.c:5646 `void func_80184BAC(s32 out, s32 a1, s32 a2)`
+ *   func_80184BAC  -> src/ov_SC03_090/..._8017CA80.c:5646 `Rot1CDC func_80184BAC(s32 a1, s32 a2)`
  *   guess_GetAngleStepToward  -> :5123/5201/6380  `s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2)`
  *   guess_SetForwardVelocity  -> :5643/6087/6377  `void guess_SetForwardVelocity(s32 a0, s32 a1)`
  *   func_8012CBF4  -> :5638/6601       `void func_8012CBF4(s32 a0)` (canonical void; cast at use site when $v0 is read — not needed here)
@@ -1640,14 +1640,14 @@ void func_8018406C(s32 arg0) {
 void func_801841E8(s32 a0)
 {
 
-    s32 sp10[2];
-    s32 t;
+    Rot1CDC rot;
+    s32 yaw;
     s32 r;
 
-    func_80184BAC(sp10, a0, a0 + 0x102);
-    t = sp10[0];
-    ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)a0)->unk20.p)->head.unk10.w.unk10.u = t;
-    r = guess_GetAngleStepToward(*(s16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x12), t >> 16,
+    rot = func_80184BAC(a0, a0 + 0x102);
+    yaw = rot.b;
+    ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)a0)->unk20.p)->head.unk10.w.unk10.u = rot.a;
+    r = guess_GetAngleStepToward(*(s16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x12), yaw,
                        ((Unkstruct_801202A0 *)a0)->unkFE.h);
     ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)a0)->unk20.p)->head.unk10.w.unk12.u =
         ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)a0)->unk20.p)->head.unk10.w.unk12.u + r;
@@ -1687,23 +1687,22 @@ s32 a0;
 {
     s32 rin;
     s16 sp10[3];
-    s32 sp18[2];
-    s32 t;
+    Rot1CDC ofs;
+    Rot1CDC rot;
+    s32 yaw;
     s32 u;
 
-    func_8012B0B4((u32 *)sp18,
-                  guess_g_PlayerModelPtr->head.unk10.w.unk12.s + 0x800,
+    ofs = func_8012B0B4(guess_g_PlayerModelPtr->head.unk10.w.unk12.s + 0x800,
                   ((s16)rin % 128) + 0x100);
 
-    t = sp18[0];
     sp10[1] = -0x20;
-    sp10[0] = t;
-    sp10[2] = t >> 16;
-    func_80184BAC((s32)sp18, a0, (s32)sp10);
+    sp10[0] = ofs.a;
+    sp10[2] = ofs.b;
+    rot = func_80184BAC(a0, (s32)sp10);
+    yaw = rot.b;
 
-    u = sp18[0];
-    ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk10.u = u;
-    ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = u >> 16;
+    ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk10.u = rot.a;
+    ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = yaw;
     func_8012B200((u8 *)a0);
     guess_UpdateActorModelMatrix(a0);
     guess_SetForwardVelocity(a0, ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_089_80183FF0.unkE0 - 0x20000);
@@ -1744,8 +1743,9 @@ s32 a0;
 void func_801844C8(s32 a0) {
 
     s32 sp10[4];   /* 0x10: the func_8012B77C "to" record — fields at +0x2/+0x6/+0xA */
-    s32 sp20[2];   /* 0x20: the 8-byte out buffer shared by func_80184BAC and func_8012B77C */
-    s32 t;
+    Rot1CDC rot;
+    s32 yaw;
+    s32 homeYaw;
 
     switch (((Unkstruct_801202A0 *)a0)->unk34) {
     case 0:
@@ -1777,10 +1777,10 @@ void func_801844C8(s32 a0) {
         return;
 
     case 2:
-        func_80184BAC((s32)sp20, a0, (s32)D_801A3AA4);
-        t = sp20[0];
-        ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk10.u = t;
-        ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = t >> 16;
+        rot = func_80184BAC(a0, (s32)D_801A3AA4);
+        yaw = rot.b;
+        ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk10.u = rot.a;
+        ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = yaw;
         guess_SetForwardVelocity(a0, ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_089_80183FF0.unkE0 - 0x80000);
         func_8012CBF4(a0);
         if (func_80184B80(a0) != 1) {
@@ -1792,10 +1792,10 @@ void func_801844C8(s32 a0) {
         *(s16 *)((s32)sp10 + 0x2) = ((Unkstruct_801202A0 *)a0)->unk88.w.unk88;
         *(s16 *)((s32)sp10 + 0x6) = CAST_ALIAS(u16, a0, 0x8A);
         *(s16 *)((s32)sp10 + 0xA) = CAST_ALIAS(u16, a0, 0x8C);
-        func_8012B77C((s32)sp20, a0 + 4, (s32)sp10);
-        t = sp20[0];
-        ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk10.u = t;
-        ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = t >> 16;
+        rot = func_8012B77C(&((Unkstruct_801202A0 *)a0)->unk4, (HiLo32 *)sp10);
+        homeYaw = rot.b;
+        ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk10.u = rot.a;
+        ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = homeYaw;
         guess_UpdateActorModelMatrix(a0);
         guess_SetForwardVelocity(a0, ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_089_80183FF0.unkE0 - 0x80000);
         ((Unkstruct_801202A0 *)a0)->unk1C = 0x80;
@@ -1829,12 +1829,12 @@ void func_801844C8(s32 a0) {
 
 /* Declarations copied VERBATIM from the destination TU (src/ov_SC03_090/ov_SC03_090_jr_8017CA80.c)
  * where they are already established for the near-identical sibling func_801841A4's case 2
- * (same sp10[4]/sp20[2] shared-buffer idiom, same func_8012B77C "to" record):
+ * (same sp10[4] idiom, same func_8012B77C "to" record):
  *   guess_TickWaitTimer   TU:5640   extern s32  guess_TickWaitTimer(s32 a0);
  *   guess_UpdateActorModelMatrix   TU:5644 / 2523 / 4913   extern void guess_UpdateActorModelMatrix(s32 a0);
  *   guess_SetForwardVelocity   TU:5643 / 5635   extern void guess_SetForwardVelocity(s32 a0, s32 a1);
- *   func_8012B77C   TU:5645   extern s32  func_8012B77C(s32 out, s32 from, s32 to);
- *   func_8012B0B4   TU:6779   extern void func_8012B0B4(unsigned int *param_1, int param_2, int param_3);
+ *   func_8012B77C   TU:5645   extern Rot1CDC func_8012B77C(HiLo32 *from, HiLo32 *to);
+ *   func_8012B0B4   TU:6779   extern Rot1CDC func_8012B0B4(s32 angle, s32 speed);
  *   guess_ShowObjectModel   TU:6520   extern void guess_ShowObjectModel(u8 *a0);
  *   guess_StartActorSequence   TU:7157   extern void guess_StartActorSequence(s32 a0, s32 a1);
  * D_801A64DC is not declared in this TU; other overlays (ov_SC03_113) know it as a 10-entry
@@ -1846,8 +1846,8 @@ void func_801844C8(s32 a0) {
 void func_80184730(s32 a0) {
 
     s32 sp10[4];   /* 0x10: the func_8012B77C "to" record — fields at +0x2/+0x6/+0xA */
-    s32 sp20[2];   /* 0x20: the 8-byte out buffer shared by func_8012B0B4 and func_8012B77C */
-    s32 t;
+    Rot1CDC pair;
+    s32 yaw;
     s32 r;
 
     if (guess_TickWaitTimer(a0) == 0) {
@@ -1859,18 +1859,17 @@ void func_80184730(s32 a0) {
     } else {
         ((Unkstruct_801202A0 *)a0)->unk2 = 3;
         r = rand();
-        func_8012B0B4((u32 *)sp20, r % 0x1000, 0x100);
-        t = sp20[0];
-        CAST_ALIAS(s16, a0, 0x6) = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + t;
+        pair = func_8012B0B4(r % 0x1000, 0x100);
+        CAST_ALIAS(s16, a0, 0x6) = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + pair.a;
         CAST_ALIAS(s16, a0, 0xA) = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - 0x100;
-        CAST_ALIAS(s16, a0, 0xE) = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u + (t >> 16);
+        CAST_ALIAS(s16, a0, 0xE) = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u + pair.b;
         *(s16 *)((s32)sp10 + 0x2) = ((Unkstruct_801202A0 *)a0)->unk88.w.unk88;
         *(s16 *)((s32)sp10 + 0x6) = CAST_ALIAS(u16, a0, 0x8A);
         *(s16 *)((s32)sp10 + 0xA) = CAST_ALIAS(u16, a0, 0x8C);
-        func_8012B77C((s32)sp20, a0 + 4, (s32)sp10);
-        t = sp20[0];
-        ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk10.u = t;
-        ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = t >> 16;
+        pair = func_8012B77C(&((Unkstruct_801202A0 *)a0)->unk4, (HiLo32 *)sp10);
+        yaw = pair.b;
+        ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk10.u = pair.a;
+        ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = yaw;
         guess_UpdateActorModelMatrix(a0);
         guess_SetForwardVelocity(a0, ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_089_80183FF0.unkE0);
     }
@@ -1899,16 +1898,16 @@ void func_80184730(s32 a0) {
  *   guess_TickWaitTimer   ov_SC03_090_jr_8017CA80.c:5640  `extern s32  guess_TickWaitTimer(s32 a0);`
  *   func_8012B200   ov_SC03_090_jr_8017CA80.c:5641  `extern void func_8012B200(u8 *a0);`
  *   guess_UpdateActorModelMatrix   ov_SC03_090_jr_8017CA80.c:5644  `extern void guess_UpdateActorModelMatrix(s32 a0);`
- *   func_8012B77C   ov_SC03_090_jr_8017CA80.c:5645  `extern s32  func_8012B77C(s32 out, s32 from, s32 to);`
+ *   func_8012B77C   ov_SC03_090_jr_8017CA80.c:5645  `extern Rot1CDC func_8012B77C(HiLo32 *from, HiLo32 *to);`
  *   func_8012CBF4   ov_SC03_090_jr_8017CA80.c:5638  `extern void func_8012CBF4(s32 a0);` (return value unused here)
  *   guess_SetForwardVelocity   ov_SC03_090_jr_8017CA80.c:5643  `extern void guess_SetForwardVelocity(s32 a0, s32 a1);`
- *   func_8012B0B4   ov_SC03_090_jr_8017CA80.c:6779  `extern void func_8012B0B4(unsigned int *param_1, int param_2, int param_3);`
+ *   func_8012B0B4   ov_SC03_090_jr_8017CA80.c:6779  `extern Rot1CDC func_8012B0B4(s32 angle, s32 speed);`
  *   guess_HideObjectModel   ov_SC03_090_jr_8017CA80.c:6244/6677 `extern void guess_HideObjectModel(u8 *a0);`
  *   func_8012E778   not declared in this TU; project-canonical form used elsewhere
  *                   (e.g. ov_SC03_099_jr_80182F24.c:2769) `extern s32 func_8012E778(s32 a0, s32 a1);`
  *
  * Structural template: this TU's OWN func_801841A4 case 2 (same file, ~line 5685) walks the
- * identical func_8012B77C((s32)out, a0+4, (s32)to) / t=out[0] / store-split-into-(a0+0x20)
+ * identical func_8012B77C(a0+4, to) returned by value / store-split-into-(a0+0x20)
  * ->0x10/0x12 shape, and uses the same `s32 sp10[4]` "to"-record idiom with fields written at
  * byte offsets +0x2/+0x6/+0xA via `*(s16*)((s32)sp10 + N)`. Reused verbatim here. The banked
  * seed_ref ov_SC02_035:func_80183A14 supplied the `s16 r = rand(); func_8012B0B4(...)` /
@@ -1918,26 +1917,27 @@ void func_80184730(s32 a0) {
 void func_801848AC(s32 a0)
 {
     s32 sp10[6];   /* the func_8012B77C "to" record — fields at +0x2/+0x6/+0xA;
-                    * sized 6 words (24B, not case2's 4) — the target's buf sits
+                    * sized 6 words (24B, not case2's 4) — the returned pair sits
                     * at sp+0x28, a full 24B above sp10's base at sp+0x10. */
-    s32 sp28[2];   /* reused as both func_8012B0B4's dest and func_8012B77C's "out" */
-    s32 t;
+    Rot1CDC pair;
+    s32 dz;
+    s32 yaw;
     s16 r;
 
     if (((Unkstruct_801202A0 *)a0)->unk34 == 0) {
         if (guess_TickWaitTimer(a0) != 0) {
             r = rand();
-            func_8012B0B4((u32 *)sp28, r % 0x1000, (r % 0x80) + 0xC0);
+            pair = func_8012B0B4(r % 0x1000, (r % 0x80) + 0xC0);
+            dz = pair.b;
 
-            t = sp28[0];
-            *(s16 *)((s32)sp10 + 0x2) = t;
+            *(s16 *)((s32)sp10 + 0x2) = pair.a;
             *(s16 *)((s32)sp10 + 0x6) = CAST_SIGN(s16, a0, 0xA) - 0x180;
-            *(s16 *)((s32)sp10 + 0xA) = t >> 16;
-            func_8012B77C((s32)sp28, a0 + 4, (s32)sp10);
+            *(s16 *)((s32)sp10 + 0xA) = dz;
+            pair = func_8012B77C(&((Unkstruct_801202A0 *)a0)->unk4, (HiLo32 *)sp10);
+            yaw = pair.b;
 
-            t = sp28[0];
-            ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk10.u = t;
-            ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = t >> 16;
+            ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk10.u = pair.a;
+            ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = yaw;
             func_8012B200((u8 *)a0);
             guess_UpdateActorModelMatrix(a0);
             guess_SetForwardVelocity(a0, ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_089_80183FF0.unkE0 - 0x20000);
@@ -2006,10 +2006,9 @@ void *a0;
         return ((s32 (*)(s32, void *, void *, s32))func_8012D5E4)(arg0, &D_801A3B08[0], &D_801A3B08[8], 5) != 0;
     }
 
-s32 * func_80184BAC(s32 *a0, s32 a1, s32 a2)
+Rot1CDC func_80184BAC(s32 a1, s32 a2)
 {
     s32 sp10[4];
-    s32 sp20;
     s16 *q;
     u16 *p;
     s16 t;
@@ -2032,9 +2031,7 @@ s32 * func_80184BAC(s32 *a0, s32 a1, s32 a2)
     *(s16 *)((s32)sp10 + 0x6) = t;
     ((Unkstruct_801202A0 *)a1)->extD.kSC03_089_80183FF0.unk100 = t;
     *(s16 *)((s32)sp10 + 0xA) = p[2] + *(u16 *)(a2 + 4);
-    func_8012B77C((s32)&sp20, a1 + 4, (s32)sp10);
-    *a0 = sp20;
-    return a0;
+    return func_8012B77C((HiLo32 *)(a1 + 4), (HiLo32 *)sp10);
 }
 
 #define SHARED_FN func_80184C7C

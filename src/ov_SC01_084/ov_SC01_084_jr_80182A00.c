@@ -472,10 +472,10 @@ void func_8018353C(s32 param_1) {
     s32 v0;
     register s32 s0 __asm__("$16");  // !FAKE: pin $16 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:sched1-order
     s32 posPtr;
-    s32 out;
+    Rot1CDC rot;
+    s32 yaw;
     s16 buf1[3];
     s32 in3[3];
-    s32 outVal;
     s32 v1;
 
     a2val = guess_g_PlayerPosX;
@@ -504,12 +504,12 @@ void func_8018353C(s32 param_1) {
     guess_ApplyAccelAndVelocity(param_1);
 
     posPtr = param_1 + 4;
-    func_8012B77C(&out, posPtr, in3);
+    rot = func_8012B77C((HiLo32 *)posPtr, (HiLo32 *)in3);
+    yaw = rot.b;
 
-    outVal = out;
-    ((RenderHead *)*(s32 *)(param_1 + 0x20))->unk10.w.unk10.u = (s16)outVal;
+    ((RenderHead *)*(s32 *)(param_1 + 0x20))->unk10.w.unk10.u = rot.a;
 
-    v0 = guess_GetAngleStepToward((s32)*(s16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12), outVal >> 16, s0);
+    v0 = guess_GetAngleStepToward((s32)*(s16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12), yaw, s0);
 
     v1 = ((RenderHead *)*(s32 *)(param_1 + 0x20))->unk10.w.unk12.u + v0;
     ((RenderHead *)*(s32 *)(param_1 + 0x20))->unk10.w.unk12.u = (s16)v1;
@@ -658,12 +658,12 @@ void func_8018392C(s32 param_1) {
     s32 r2;
     s32 cosVal;
     s32 posPtr;
-    s32 out;
+    Rot1CDC rot;
+    s32 yaw;
     s16 buf1[3];
     s32 in3[3];
     s32 v0;
     s32 v1;
-    s32 outVal;
 
     t = D_801C7748 + 0x400;
     x = -(t * 1536);
@@ -692,12 +692,12 @@ void func_8018392C(s32 param_1) {
     guess_ApplyAccelAndVelocity(param_1);
 
     posPtr = param_1 + 4;
-    func_8012B77C(&out, posPtr, in3);
+    rot = func_8012B77C((HiLo32 *)posPtr, (HiLo32 *)in3);
+    yaw = rot.b;
 
-    outVal = out;
-    ((RenderHead *)*(s32 *)(param_1 + 0x20))->unk10.w.unk10.u = (s16)outVal;
+    ((RenderHead *)*(s32 *)(param_1 + 0x20))->unk10.w.unk10.u = rot.a;
 
-    v0 = guess_GetAngleStepToward((s32)*(s16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12), outVal >> 16, 6);
+    v0 = guess_GetAngleStepToward((s32)*(s16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12), yaw, 6);
 
     v1 = ((RenderHead *)*(s32 *)(param_1 + 0x20))->unk10.w.unk12.u + v0;
     ((RenderHead *)*(s32 *)(param_1 + 0x20))->unk10.w.unk12.u = (s16)v1;
@@ -737,12 +737,12 @@ void func_80183A7C(s32 param_1) {
     s32 r2;
     s32 cosVal;
     s32 posPtr;
-    s32 out;
+    Rot1CDC rot;
+    s32 yaw;
     s16 buf1[3];
     s32 in3[3];
     s32 v0;
     s32 v1;
-    s32 outVal;
 
     t = D_801C7748 + 0x200;
     x = -(t * 1536);
@@ -771,12 +771,12 @@ void func_80183A7C(s32 param_1) {
     guess_ApplyAccelAndVelocity(param_1);
 
     posPtr = param_1 + 4;
-    func_8012B77C(&out, posPtr, in3);
+    rot = func_8012B77C((HiLo32 *)posPtr, (HiLo32 *)in3);
+    yaw = rot.b;
 
-    outVal = out;
-    ((RenderHead *)*(s32 *)(param_1 + 0x20))->unk10.w.unk10.u = (s16)outVal;
+    ((RenderHead *)*(s32 *)(param_1 + 0x20))->unk10.w.unk10.u = rot.a;
 
-    v0 = guess_GetAngleStepToward((s32)*(s16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12), outVal >> 16, 4);
+    v0 = guess_GetAngleStepToward((s32)*(s16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12), yaw, 4);
 
     v1 = ((RenderHead *)*(s32 *)(param_1 + 0x20))->unk10.w.unk12.u + v0;
     ((RenderHead *)*(s32 *)(param_1 + 0x20))->unk10.w.unk12.u = (s16)v1;
@@ -1198,7 +1198,7 @@ void func_80184138(SVec_80184138 *arg0) {
  * idiom (see func_80183A7C / func_8017DECC etc).
  *
  * TU-adopted signatures (law 2 — verified by grep against this TU):
- *   func_8012B0B4(unsigned int *, int, int)   void   (TU:3728)
+ *   func_8012B0B4(s32 angle, s32 speed)   Rot1CDC   (TU:3728)
  *   guess_ApplyAccelAndVelocity(s32)                        void   (TU:4028)
  *   guess_FreeActor(void *)                     void   (TU:4547)
  *   func_8012E32C(void)                       void   (TU:3729)
@@ -1248,29 +1248,23 @@ void func_80184138(SVec_80184138 *arg0) {
  * and the a0 copy reorder, 11 mismatches).
  */
 
+/* puts an actor 0x18 ahead of the actor it belongs to */
+static inline void FollowOwner(Unkstruct_801202A0 *actor) {
+    Rot1CDC ofs;
+
+    ofs = func_8012B0B4(*(s16 *)(actor->unk20.p + 0x12), 0x18);
+    actor->unk4.i.hi.u = actor->unk64->unk4.i.hi.u + ofs.a;
+    actor->unkC.i.hi.u = actor->unk64->unkC.i.hi.u + ofs.b;
+}
+
 void func_80184460(void *a0) {
     void *s0;
-    void *v0p;
-    s32 buf[2];      /* sp+0x10..0x17 — reused below as the u16 triple for
-                       * func_8012E32C / RotTransPers' input vector */
     s32 sxy;         /* sp+0x18 */
     s32 pp;          /* sp+0x1c */
     s32 flag;        /* sp+0x20 */
-    s32 v0;
-    s32 v1;
 
     s0 = a0;
-
-    v0p = CAST_SIGN(void *, (u8 *)s0, 0x20);
-    func_8012B0B4((u32 *)buf, CAST_SIGN(s16, (u8 *)v0p, 0x12), 0x18);
-
-    /* offset 0x64 is re-dereferenced (not cached) — matches this TU's
-     * per-access raw-cast idiom and the target's two separate loads. */
-    v1 = buf[0];
-    v0 = CAST_NONSTRUCT(u16, (u8 *)*(void **)((u8 *)s0 + 0x64), 0x6);
-    ((Unkstruct_801202A0 *)s0)->unk4.i.hi.u = (v0 + v1);
-    v0 = CAST_NONSTRUCT(u16, (u8 *)*(void **)((u8 *)s0 + 0x64), 0xE) + (v1 >> 16);
-    ((Unkstruct_801202A0 *)s0)->unkC.i.hi.u = v0;
+    FollowOwner(s0);
     guess_ApplyAccelAndVelocity((s32)s0);
 
     if (((Unkstruct_801202A0 *)s0)->unkFC.h == 0 &&
@@ -1285,12 +1279,14 @@ void func_80184460(void *a0) {
     }
 
     if (((Unkstruct_801202A0 *)s0)->unkFC.h == 1) {
-        *(u16 *)((u8 *)buf + 0x0) = ((Unkstruct_801202A0 *)s0)->unk4.i.hi.u;
-        *(u16 *)((u8 *)buf + 0x2) = CAST_ALIAS(u16, (u8 *)s0, 0xA);
-        *(u16 *)((u8 *)buf + 0x4) = CAST_ALIAS(u16, (u8 *)s0, 0xE);
+        SVECTOR pos;
+
+        pos.vx = ((Unkstruct_801202A0 *)s0)->unk4.i.hi.u;
+        pos.vy = CAST_ALIAS(u16, (u8 *)s0, 0xA);
+        pos.vz = CAST_ALIAS(u16, (u8 *)s0, 0xE);
         func_8012E32C();
 
-        RotTransPers(buf, &sxy, &pp, &flag);
+        RotTransPers(&pos, &sxy, &pp, &flag);
 
         if (*((s16 *)&sxy + 1) < -0x6F) {
             D_801270CC = 0;
@@ -1352,19 +1348,15 @@ s32 func_801845EC(s32 a0, s32 a1)
 
 void func_801846B4(int param_1)
 {
-    s32 t;
+    Rot1CDC ofs;
     s32 cond;
     s32 v;
     u16 *p;
 
-    {
-        u32 buf;
-        func_8012B0B4(&buf, *(s16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12), 0x18);
-        t = (s32)buf;
-    }
+    ofs = func_8012B0B4(*(s16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12), 0x18);
 
-    ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u = ((Unkstruct_801202A0 *)*(s32 *)(param_1 + 0x64))->unk4.i.hi.u + t;
-    ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u = ((Unkstruct_801202A0 *)*(s32 *)(param_1 + 0x64))->unkC.i.hi.u + (t >> 16);
+    ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u = ((Unkstruct_801202A0 *)*(s32 *)(param_1 + 0x64))->unk4.i.hi.u + ofs.a;
+    ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u = ((Unkstruct_801202A0 *)*(s32 *)(param_1 + 0x64))->unkC.i.hi.u + ofs.b;
     v = guess_TurnStepToTarget(param_1, 4);
 
     p = (u16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12);
@@ -2453,9 +2445,8 @@ void func_801863B8(s32 param_1) {
     extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
     s32 iVar1;
     VECTOR in;
-    s32 out[2];
+    Rot1CDC rot;
     s32 t;
-    s32 o;
 
     iVar1 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.p = iVar1;
@@ -2477,18 +2468,17 @@ void func_801863B8(s32 param_1) {
     HIH(in.vy) -= 0x20;
     in.vx = (aD80126B5C_w);
     in.vz = D_80126B64;
-    func_8012B77C(out, param_1 + 4, &in);
+    rot = func_8012B77C(&((Unkstruct_801202A0 *)param_1)->unk4, (HiLo32 *)&in);
 
-    o = out[0];
     t = CAST_SIGN(u16, param_1, 0x70) & 0xF;
     switch (t) {
     case 0:
-        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk10.u = (s16)o;
+        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk10.u = rot.a;
         break;
     case 1:
-        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk10.u = (s16)o;
+        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk10.u = rot.a;
     case 3:
-        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk12.u = (s16)(o >> 16);
+        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk12.u = rot.b;
         break;
     case 2:
         break;

@@ -1450,29 +1450,25 @@ s32 func_801A23FC(Unkstruct_801202A0 *arg0) {
 void func_801A24E8(Unkstruct_801202A0 *a0) {
     Unkstruct_801202A0 *p;
     s16 *self4;
-    u32 *sc;
     s32 i;
-    s32 ang;
     s16 v10[4];  /* sp+0x10 */
     s16 v18[4];  /* sp+0x18 */
-    s32 sp20[2]; /* sp+0x20 — func_8012B0B4 output */
+    Rot1CDC ofs;
 
     p = guess_g_ObjectTable;
     i = 0;
     self4 = (s16 *)((u8 *)a0 + 4);
-    sc = (u32 *)sp20;
     do {
         switch (p->unk0) {
         case 0x4B:
             if (func_8012BC60((void *)self4, (void *)((u8 *)p + 4)) <= 0x30FFF) {
-                ang = func_8012B6D4(self4, (s16 *)((u8 *)p + 4));
-                func_8012B0B4(sc, ang, 0x1C0);
+                ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)((u8 *)p + 4)), 0x1C0);
                 v18[0] = p->unk4.i.hi.u;
                 v18[1] = p->unk8.i.hi.u;
                 v18[2] = p->unkC.i.hi.u;
-                v18[0] += sp20[0];
+                v18[0] += ofs.a;
                 v18[1] = a0->unk8.i.hi.u;
-                v18[2] += sp20[0] >> 16;
+                v18[2] += ofs.b;
                 v10[0] = a0->unk38.h.unk3A;
                 v10[1] = a0->unk38.h.unk3E;
                 v10[2] = a0->unk38.h.unk42;

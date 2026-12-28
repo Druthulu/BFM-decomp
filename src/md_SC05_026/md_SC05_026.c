@@ -54,7 +54,7 @@ void func_801EDD20(s32 a0, s32 a1) {
 
     D_800B9A15 = 1;
     guess_g_ActiveMenu = 5;
-    guess_g_OpenMenuId = 4;
+    guess_g_OpenMenuId.unk0 = 4;
     D_80115126 = a0;
     D_801F8014 = a1;
     D_801F8010 = a1;

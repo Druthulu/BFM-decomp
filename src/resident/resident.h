@@ -21,7 +21,7 @@ extern s32 *guess_g_CdReadListDest; // Names ledger: config/names.tsv guess_g_Cd
 extern s32 D_8010EDE8[];
 extern s16 D_8010EDEC[][6];
 extern s16 D_8010EDEE[][6];
-extern u16 guess_g_OpenMenuId[]; // Names ledger: config/names.tsv guess_g_OpenMenuId
+extern Unkstruct_80115110 guess_g_OpenMenuId; // Names ledger: config/names.tsv guess_g_OpenMenuId
 extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 extern u16 D_80115124;
 extern u16 guess_g_MenuExitRequest; // Names ledger: config/names.tsv guess_g_MenuExitRequest

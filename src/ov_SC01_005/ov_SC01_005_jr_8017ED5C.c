@@ -296,8 +296,6 @@ s32 func_8017F730(void) {
 }
 
 
-extern B16_SC01_005_8017ED5C D_800A5E88, D_800A5E98, D_800A5EA8;
-
 s32 func_8017F790(s32 a0) {
     u8 c;
 
@@ -345,7 +343,7 @@ L874:
         ((Unkstruct_801202A0 *)a0)->unkD4.val = func_8012C51C(&sp, a0);
     }
     ((Unkstruct_801202A0 *)a0)->extD.kSC01_005_8017FF74.unk104 = 0;
-    D_801CE030 = D_800A5E88;
+    D_801CE030 = D_800A5E88[0];
     D_801CE040 = D_800A5E98;
     D_801CE050 = D_800A5EA8;
     func_80028394(0, 0, 0x14, 0x13);
@@ -359,11 +357,8 @@ L874:
 
 
 
-extern B16_SC01_005_8017ED5C D_800A5E88, D_800A5E98, D_800A5EA8;
-
 s32 func_8017F9F8(s32 a0in) {
     s32 a0;
-    B16_SC01_005_8017ED5C *d;
 
     a0 = a0in;
     *(s16 *)(((Unkstruct_801202A0 *)a0)->unkD4.val + 0xFC) = 0;
@@ -385,14 +380,13 @@ s32 func_8017F9F8(s32 a0in) {
         return 0;
     }
     func_8013C964();
-    d = &D_800A5E88;
     *(s16 *)(((Unkstruct_801202A0 *)a0)->unkD4.val + 0x108) = 2;
-    d[0] = D_801CE030;
-    d[1] = D_801CE040;
-    d[2] = D_801CE050;
-    guess_SetFlatLightOrDefault(0, d);
-    guess_SetFlatLightOrDefault(1, d + 1);
-    guess_SetFlatLightOrDefault(2, d + 2);
+    D_800A5E88[0] = D_801CE030;
+    D_800A5E88[1] = D_801CE040;
+    D_800A5E88[2] = D_801CE050;
+    guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+    guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
+    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
     if (((Unkstruct_801202A0 *)a0)->extD.kSC01_005_8017FF74.unk100 != 0x1C) {
         return 1;
     }

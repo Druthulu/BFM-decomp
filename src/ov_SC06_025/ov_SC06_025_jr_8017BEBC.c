@@ -55,33 +55,23 @@ extern void *D_801274CC;
 
 #include "common.h"
 
-/* match_one compiles standalone with -Iinclude only, so the shared Blk16
- * type (src/shared/engine_types.h) is kept file-local here. */
-
-
 /* Local-file decls (TU adopted verbatim where present; law 2). */
-
-extern Blk16 D_800A5E88;
 
 extern u8 *D_801274C8;
 extern void *D_801274CC;
 
 void func_8017CDE4(void)
 {
-    u8 *s0;
-
     func_8002850C(D_80188720, D_80188722, D_80188724);
 
-    s0 = (u8 *)&D_800A5E88;
+    D_800A5E88[0] = D_80188728;
+    guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
 
-    *(Blk16 *)s0 = D_80188728;
-    guess_SetFlatLightOrDefault(0, s0);
+    D_800A5E88[1] = D_80188738;
+    guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
 
-    *(Blk16 *)(s0 + 0x10) = D_80188738;
-    guess_SetFlatLightOrDefault(1, s0 + 0x10);
-
-    *(Blk16 *)(s0 + 0x20) = D_80188748;
-    guess_SetFlatLightOrDefault(2, s0 + 0x20);
+    D_800A5E88[2] = D_80188748;
+    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
 
     ((void (*)(s32))func_8002931C)(0x3C00000);
 
@@ -1057,7 +1047,7 @@ void func_8017EA74(s32 a0) {
     Tbl8_801AFF3C tbl;
     s16 vecA[4];
     s16 vecB[4];
-    s32 buf[6];
+    Rot1CDC ofs;
     s32 rec;
     s16 mode;
     s32 ret;
@@ -1105,18 +1095,18 @@ void func_8017EA74(s32 a0) {
             }
         }
 
-        vecA[1] = D_801888EC[*(s16 *)(a0 + 0x8)].vy;
-        vecA[0] = vecA[0] + D_801888EC[*(s16 *)(a0 + 0x8)].vx;
-        vecA[2] = vecA[2] + D_801888EC[*(s16 *)(a0 + 0x8)].vz;
+        vecA[1] = D_801888EC[*(s16 *)(a0 + 0x8) * 4 + 1];
+        vecA[0] = vecA[0] + D_801888EC[*(s16 *)(a0 + 0x8) * 4];
+        vecA[2] = vecA[2] + D_801888EC[*(s16 *)(a0 + 0x8) * 4 + 2];
 
         vecB[0] = *(u16 *)(a0 + 0x16);
         vecB[1] = *(u16 *)(a0 + 0x1A);
         vecB[2] = *(u16 *)(a0 + 0x1E);
 
-        func_8012B0B4((u32 *)buf, *(s16 *)(a0 + 0x4), 0x50);
+        ofs = func_8012B0B4(*(s16 *)(a0 + 0x4), 0x50);
 
-        vecA[0] = vecA[0] + ((s16)buf[0] * 2);
-        vecA[2] = vecA[2] + (buf[0] >> 16);
+        vecA[0] = vecA[0] + (ofs.a * 2);
+        vecA[2] = vecA[2] + ofs.b;
 
         *(u16 *)(a0 + 0x4) = *(u16 *)(a0 + 0x4) + tbl.v[*(s16 *)(a0 + 0x8)];
         *(u16 *)(a0 + 0xA) = *(u16 *)(a0 + 0xA) + 0x200;
@@ -1138,7 +1128,7 @@ void func_8017ED5C(s32 a0) {
     s16 mode;
     s16 vecA[4]; /* sp+0x20 : SVECTOR-shaped (vx,vy,vz,pad) */
     s16 vecB[4]; /* sp+0x28 : SVECTOR-shaped (vx,vy,vz,pad) */
-    s32 buf[2];  /* sp+0x30 : func_8012B0B4 out-param; only word 0 is read back */
+    Rot1CDC ofs;
 
     rec = func_8012E544(0x2CD);
     if (rec == 0) {
@@ -1167,11 +1157,11 @@ void func_8017ED5C(s32 a0) {
         vecB[1] = *(u16 *)(a0 + 0x1A);
         vecB[2] = *(u16 *)(a0 + 0x1E);
 
-        func_8012B0B4((u32 *)buf, 0, 0x50);
+        ofs = func_8012B0B4(0, 0x50);
 
         /* buf[0] is a 16.16 pair: low half doubled into vecA[0], high half into vecA[2] */
-        vecA[0] = vecA[0] + ((s16)buf[0] * 2);
-        vecA[2] = vecA[2] + (buf[0] >> 16);
+        vecA[0] = vecA[0] + (ofs.a * 2);
+        vecA[2] = vecA[2] + ofs.b;
 
         *(s16 *)(a0 + 0xA) = 0x1000;
         ret = func_80182090(0x82828, 0x1000);

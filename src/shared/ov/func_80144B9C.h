@@ -63,9 +63,6 @@ extern Dst D_800AE6A8;
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern Blob36 D_80078E50;
 extern s16 D_80126DB6;
-extern s32 D_800A5E88, D_800A5E8C, D_800A5E90;
-extern s32 D_800A5E98, D_800A5E9C, D_800A5EA0;
-extern s32 D_800A5EA8, D_800A5EAC, D_800A5EB0;
 extern s16 guess_g_BackgroundLayerPriority, D_800B9B00; // Names ledger: config/names.tsv guess_g_BackgroundLayerPriority
 extern s16 D_800B9AB2, D_800B9B06, D_800B9AB6, D_800B9B0A;
 extern void (**D_80126728)(Unkstruct_8011D030 *); extern s32 D_8011DB08, D_80126AEC;
@@ -146,21 +143,21 @@ void func_80144B9C(void) {
     }
     guess_g_ActiveCamera = (s32)p1C;
     func_8002850C(hdr->f0, hdr->f2, hdr->f4);
-    D_800A5E88 = hdr->f6;
+    D_800A5E88[0].vx = hdr->f6;
     D_800A5E8C = hdr->f8;
     D_800A5E90 = hdr->fA;
     D_800A5E94 = hdr->fC;
     D_800A5E95 = hdr->fD;
     D_800A5E96 = hdr->fE;
-    guess_SetFlatLightOrDefault(0, &D_800A5E88);
-    D_800A5E98 = hdr->f10;
+    guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+    D_800A5E98.vx = hdr->f10;
     D_800A5E9C = hdr->f12;
     D_800A5EA0 = hdr->f14;
     D_800A5EA4 = hdr->f16;
     D_800A5EA5 = hdr->f17;
     D_800A5EA6 = hdr->f18;
     guess_SetFlatLightOrDefault(1, &D_800A5E98);
-    D_800A5EA8 = hdr->f1A;
+    D_800A5EA8.vx = hdr->f1A;
     D_800A5EAC = hdr->f1C;
     D_800A5EB0 = hdr->f1E;
     D_800A5EB4 = hdr->f20;

@@ -829,11 +829,7 @@ void func_8017E61C(s32 p) {
     s32 m;
     s32 i;
     s32 n;
-    s32 r;
-    s32 v;
-    s32 w;
-    s32 t;
-    u32 buf[4];
+    Rot1CDC ofs;
 
     switch (((Unkstruct_801202A0 *)p)->unk34) {
     case 0:
@@ -856,23 +852,16 @@ void func_8017E61C(s32 p) {
         break;
     case 1:
         n = rand() % 5;
-        i = 0;
-        if (n > 0) {
-            do {
-                e = func_80132EF4(p, 0x23);
-                if (e != 0) {
-                    func_8012B0B4(buf, rand() % 0x1000, 0x60);
-                    w = buf[0];
-                    e->unk4.i.hi.u += w;
-                    e->unk8.i.hi.u = (t = e->unk8.i.hi.u - 0x180) - rand() % 0xC0;
-                    e->unkC.i.hi.u += w >> 16;
-                    r = rand();
-                    v = rand();
-                    e->unk34.i.lo.u = ((r % 0x6000) + 0x1000) & 0x7FF0 | v & 1;
-                    ((Unkstruct_800B5BD8 *)e->unk20.val)->head.unk2C.u = 0xC010;
-                }
-                i++;
-            } while (i < n);
+        for (i = 0; i < n; i++) {
+            e = func_80132EF4(p, 0x23);
+            if (e != 0) {
+                ofs = func_8012B0B4(rand() % 0x1000, 0x60);
+                e->unk4.i.hi.u += ofs.a;
+                e->unk8.i.hi.s -= rand() % 0xC0 + 0x180;
+                e->unkC.i.hi.u += ofs.b;
+                e->unk34.i.lo.u = ((rand() % 0x6000 + 0x1000) & 0x7FF0) | (rand() & 1);
+                ((Unkstruct_800B5BD8 *)e->unk20.val)->head.unk2C.u = 0xC010;
+            }
         }
         func_80128DB4(0, D_801E1120);
         if (guess_TickWaitTimer(p) != 0) {
@@ -965,7 +954,8 @@ void func_8017EADC(s32 a0) {
     s32 s2[3];
     s16 s3[6];
     s16 outb[6];
-    s32 val;
+    Rot1CDC rot;
+    s32 yaw;
 
     func_8012EC04(a0, D_801E1158, (s32 *)m);
     guess_RotTransSVWithMatrix(m, &D_80193468, s1);
@@ -977,10 +967,11 @@ void func_8017EADC(s32 a0) {
     s3[1] = s1[0];
     s3[3] = s1[1];
     s3[5] = s1[2];
-    func_8012B77C(&val, (s32)s3, (s32)s2);
+    rot = func_8012B77C((HiLo32 *)s3, (HiLo32 *)s2);
+    yaw = rot.b;
 
-    tmp[0] = val;
-    tmp[1] = val >> 16;
+    tmp[0] = rot.a;
+    tmp[1] = yaw;
     tmp[2] = 0;
     RotMatrixZYX((s32)tmp, (s32)m);
 

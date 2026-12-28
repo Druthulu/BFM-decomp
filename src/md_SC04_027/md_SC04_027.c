@@ -52,7 +52,7 @@ void func_801E7EC0(s32 a0, s32 a1) {
 
     D_800B9A15 = 1;
     guess_g_ActiveMenu = 5;
-    guess_g_OpenMenuId = 4;
+    guess_g_OpenMenuId.unk0 = 4;
     D_80115126 = (s16)a0;
     D_801F218C = (s16)a1;
     D_801F2188[0] = (s16)a1;

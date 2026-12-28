@@ -507,7 +507,7 @@ extern u8 D_80126B5C;
 
 void func_8017E7E8(s32 param_1)
 {
-    s32 sp10;
+    Rot1CDC ofs;
     s32 ret;
 
     ((Unkstruct_801202A0 *)param_1)->unk2 = 6;
@@ -515,10 +515,10 @@ void func_8017E7E8(s32 param_1)
     ((Unkstruct_801202A0 *)param_1)->unk1C = 0x10;
     guess_ShowObjectModel((u8 *)param_1);
     ret = guess_YawToPoint((void *)&D_80126B5C, (void *)D_800D3918);
-    func_8012B0B4((u32 *)&sp10, ret, 0x480);
-    CAST_ALIAS(s16, param_1, 6) = guess_g_PlayerPosX + sp10;
+    ofs = func_8012B0B4(ret, 0x480);
+    CAST_ALIAS(s16, param_1, 6) = guess_g_PlayerPosX + ofs.a;
     ((Unkstruct_801202A0 *)param_1)->unk8.i.hi.u = guess_g_PlayerPosY + 0x40;
-    ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u = guess_g_PlayerPosZ + (sp10 >> 16);
+    ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u = guess_g_PlayerPosZ + ofs.b;
     ret = func_8012B8A4((s16 *)param_1);
     ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk12.u = ret;
     guess_UpdateActorModelMatrix(param_1);
@@ -1185,7 +1185,8 @@ void func_80180230(s32 param_1)
     s32 angle;
     s16 mod;
     s32 val;
-    s32 sp10;
+    Rot1CDC ofs;
+    s32 dz;
 
     if (guess_InitActorModel(param_1, (s32)&D_801853A0) != 0) {
         v0 = *(s32 *)((u8 *)((Unkstruct_801202A0 *)param_1)->unk78 + 8) | 0x40000000;
@@ -1197,10 +1198,11 @@ void func_80180230(s32 param_1)
         mod = angle % 12;
         val = 0x800 - (mod + 1) * 341;
 
-        func_8012B0B4((u32 *)&sp10, (s16)val, 0x29C);
+        ofs = func_8012B0B4((s16)val, 0x29C);
+        dz = ofs.b;
 
-        ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u = (s16)sp10;
-        ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u = (s16)(sp10 >> 16);
+        ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u = ofs.a;
+        ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u = dz;
         {
             s32 v70 = ((Unkstruct_801202A0 *)param_1)->unk70;
             s32 shifted = v70 << 6;

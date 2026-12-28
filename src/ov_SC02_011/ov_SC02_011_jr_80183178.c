@@ -2931,10 +2931,10 @@ void func_8018823C(void) {
  *  1. NO SECOND WALKED POINTER. All of +0x6/+0xA/+0xE written off the single
  *     biv `p` (twin note 1): an explicit q = p + 0xE excludes the bare *q from
  *     givs and yields THREE IVs / wrong anchor.
- *  2. `self4` and `sc` are REAL pre-loop locals, in that order (twin note 4):
- *     written inline at the calls they fold into the argument moves and the
- *     $s5/$s6 hoists never happen. Declaration ORDER (p, i, self4, sc) gives
- *     $s2/$s4/$s5/$s6 in the target's prologue emission order.
+ *  2. `self4` is a REAL pre-loop local (twin note 4): written inline at the
+ *     calls it folds into the argument moves and the $s5 hoist never happens.
+ *     $s6 is the address of `ofs`: func_8012B0B4 returns a Rot1CDC by value,
+ *     and gcc makes and hoists that address itself.
  *  3. do-while with `i++` BEFORE `p += 0x10C` (twin note 3): strength_reduce
  *     emits the giv addiu immediately before ITS biv increment =>
  *     addiu $s4,1 / addiu $s3,0x10C / (delay) addiu $s0,0x10C.
@@ -2950,27 +2950,23 @@ s32 func_80188250_body(s32 a0) __asm__("func_80188250");
 s32 func_80188250_body(s32 a0) {
     u8 *p;
     s16 *self4;
-    u32 *sc;
     s32 i;
-    s32 ang;
     s16 v10[4];  /* sp+0x10 */
     s16 v18[4];  /* sp+0x18 */
-    s32 sp20[2]; /* sp+0x20 - func_8012B0B4 output */
+    Rot1CDC ofs;
 
     p = guess_g_ObjectTable;
     i = 0;
     self4 = (s16 *)(a0 + 4);
-    sc = (u32 *)sp20;
     do {
         if (*(u16 *)a0 == ((Unkstruct_801202A0 *)p)->unk0 && (u8 *)a0 != p) {
             if (func_8012BC60(self4, (VECTOR *)(p + 4)) < 0x1000) {
-                ang = func_8012B6D4(self4, (s16 *)(p + 4));
-                func_8012B0B4(sc, ang, 0x41);
+                ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0x41);
                 v18[0] = ((Unkstruct_801202A0 *)p)->unk4.i.hi.u;
                 v18[1] = ((Unkstruct_801202A0 *)p)->unk8.i.hi.u;
                 v18[2] = ((Unkstruct_801202A0 *)p)->unkC.i.hi.u;
-                v18[0] += sp20[0];
-                v18[2] += sp20[0] >> 16;
+                v18[0] += ofs.a;
+                v18[2] += ofs.b;
                 v10[0] = CAST_NONSTRUCT(u16, a0, 0x3A);
                 v10[1] = CAST_NONSTRUCT(u16, a0, 0x3E);
                 v10[2] = CAST_NONSTRUCT(u16, a0, 0x42);

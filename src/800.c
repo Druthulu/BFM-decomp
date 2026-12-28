@@ -9959,12 +9959,11 @@ void func_80020F34(s32 a0, s32 a1)
         : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "memory");
 }
 
-void func_80021008(void *a0)
+void func_80021008(GsF_LIGHT *a0)
 {
-    void *s0 = a0;
-    guess_SetFlatLightOrDefault(0, s0);
-    guess_SetFlatLightOrDefault(1, (u8 *)s0 + 0x10);
-    guess_SetFlatLightOrDefault(2, (u8 *)s0 + 0x20);
+    guess_SetFlatLightOrDefault(0, &a0[0]);
+    guess_SetFlatLightOrDefault(1, &a0[1]);
+    guess_SetFlatLightOrDefault(2, &a0[2]);
 }
 
 void func_80021050(void) {
@@ -14250,10 +14249,10 @@ void func_800285CC(void) {
 /* guess_SetFlatLightOrDefault: sets flat light a0 from the 16-byte light a1 through GsSetFlatLight, using direction (0x1000, 0, 0) and black when a1's vector is 0
  * Confidence high, xref chain: buf = *a1; vx|vy|vz == 0 -> vx = 0x1000, r = g = b = 0; func_80053328(a0, &buf), which the map places at libgs GsSetFlatLight
  * Names ledger: config/names.tsv guess_SetFlatLightOrDefault */
-void guess_SetFlatLightOrDefault(s32 a0, void *a1) {
-    GsF_LIGHT buf, *src = a1;
+void guess_SetFlatLightOrDefault(s32 a0, GsF_LIGHT *a1) {
+    GsF_LIGHT buf;
 
-    buf = *src;
+    buf = *a1;
     if ((buf.vx | buf.vy | buf.vz) == 0) {
         buf.vx = 0x1000;
         buf.b = 0;

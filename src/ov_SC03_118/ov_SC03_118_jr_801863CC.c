@@ -875,17 +875,17 @@ void func_80187A88(void *a0)
 void func_80187AEC(s32 a0)
 {
     DVECTOR trio[3];
-    s32 xy;
+    Rot1CDC rot;
     s32 hi;
 
     trio[0].vy = guess_g_ActiveCamera->unk5C;
     trio[1].vy = guess_g_ActiveCamera->unk60;
     trio[2].vy = guess_g_ActiveCamera->unk64;
 
-    func_8012B77C((s32)&xy, a0 + 4, (s32)trio);
+    rot = func_8012B77C((HiLo32 *)(a0 + 4), (HiLo32 *)trio);
 
-    hi = xy >> 16;
-    *(u16 *)(*(s32 *)(a0 + 0x20) + 0x10) = xy;
+    hi = rot.b;
+    *(u16 *)(*(s32 *)(a0 + 0x20) + 0x10) = rot.a;
     *(u16 *)(*(s32 *)(a0 + 0x20) + 0x12) = hi;
 
     D_801C7064[*(u16 *)(a0 + 2)]((void *)a0);
@@ -1034,11 +1034,11 @@ void func_80187F2C(s32 a0)
 void func_801880D4(s32 a0)
 {
     extern u8 D_80126B5C;
-    s32 xy;
+    Rot1CDC rot;
 
-    func_8012B77C((s32)&xy, a0 + 4, (s32)&D_80126B5C);
-    ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = xy >> 16;
-    ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk10.u = xy;
+    rot = func_8012B77C(&((Unkstruct_801202A0 *)a0)->unk4, (HiLo32 *)&D_80126B5C);
+    ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = rot.b;
+    ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk10.u = rot.a;
 
     {
         s32 nv = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - 8;

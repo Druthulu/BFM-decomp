@@ -38,7 +38,7 @@ void func_801418F8(void) {
     D_80115166 = 0x105;
     guess_g_MenuCategory = 0;
     guess_g_MenuSwapSlot = 0;
-    if (guess_g_OpenMenuId == 3) {
+    if (guess_g_OpenMenuId.unk0 == 3) {
         guess_RequestSound(0x46E, 0);
     } else {
         func_80141C0C(0);

@@ -1004,7 +1004,7 @@ void func_800D23D0(SVECTOR *p) {
 #undef SHARED_FN
 
 void func_800D2468(void) {
-    guess_ZeroMemory(guess_g_OpenMenuId, 0xC4);
+    guess_ZeroMemory(&guess_g_OpenMenuId, 0xC4);
     D_8012751C = 0;
     D_8011DB20 = 0;
 }
@@ -1038,7 +1038,7 @@ void func_800D24A0(s16 arg0) {
     *v = 0;
     guess_g_MenuExitRequest = 0;
     D_80115124 = 0;
-    *guess_g_OpenMenuId = arg0;
+    guess_g_OpenMenuId.unk0 = arg0;
     guess_g_ActiveMenu = arg0 + 1;
     D_80115114 = guess_g_DoubleBufferIndex;
     guess_g_MenuPacketBases = &D_8007BA70[guess_g_DoubleBufferIndex * 80000];

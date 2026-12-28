@@ -303,12 +303,6 @@ typedef D_87298 Rec801466F0;
 typedef PrimTag PTag_801833F0;
 
 /* --- lift_types.py fleet lift --- */
-typedef Blk16_8018A8B8 B16_801841C8;
-typedef Blk16_8018A8B8 B16_80185634;
-typedef Blk16_8018A8B8 B16_801856E4;
-typedef Blk16_8018A8B8 B16_80185794;
-typedef Blk16_8018A8B8 B16_8018584C;
-typedef Blk16_8018A8B8 B16_8018A758;
 typedef Unkstruct_8017D2A4 Hd4a4;
 typedef Unkstruct_8017D2A4 Hd4a4_8017D47C;
 typedef Unkstruct_8017D2A4 Hd4a4_8017D5DC;
@@ -352,9 +346,6 @@ typedef struct Vec Blk12_801854C4_80184BEC;
 typedef struct Vec Blk12_801854C4_80184EA8;
 typedef struct Vec Blk12_801854C4_801851C4;
 typedef struct Vec Blk12_801854C4_80187F84;
-typedef Blk16_8018A8B8 Blk16_80184328;
-typedef Blk16_8018A8B8 Blk16_8018B13C;
-typedef Blk16_8018A8B8 Blk16_8018B29C;
 typedef MATRIX Blk20_8018AF88;
 typedef MATRIX Blk20_8018AF88_80186160;
 typedef MATRIX Blk32_8018AA98;
@@ -643,7 +634,6 @@ typedef Rec_8018B23C Rec_8018B23C_801865DC;
 typedef Rec_8018B23C Rec_8018B23C_80187314;
 typedef Rec_8018B23C Rec_8018B23C_8018B2C4;
 typedef Rec_8018B23C Rec_8018B23C_8018EBCC;
-typedef struct Rot1CDC  { s32 a : 16; s32 b : 16; } Rot1CDC;
 typedef SVECTOR SV4_L_8017C294;
 typedef SVECTOR SVECTOR2_8017CDF0;
 typedef M8_801312D0 SVECTOR_8017C290;
@@ -679,7 +669,6 @@ typedef Poly12Obj Src_80184370;
 typedef Poly12Obj Src_801887E8;
 typedef Poly12Obj Src_8018AC0C;
 typedef Poly12Obj Src_8018BAB4;
-typedef M8_801312D0 Svec_80132F40;
 typedef Rec_80166690_80166690 UAlign12;
 typedef Rec_80166690_80166690 UAlign12_80182B74;
 typedef Rec_80166690_80166690 UAlign12_80185E64;
@@ -837,8 +826,6 @@ typedef MATRIX MATRIX_80188114;
 typedef struct Rec801806C8_s Rec80182744;
 
 /* --- lift_types.py fleet lift --- */
-typedef Blk16_8018A8B8 B16_8017CDE4;
-typedef Blk16_8018A8B8 B16_8018FC38;
 typedef H16 Ctr34;
 typedef MATRIX Mtx32_80184008;
 typedef MATRIX Mtx_8017DB0C;
@@ -871,7 +858,6 @@ typedef struct ZnRec {
 typedef RECT imgrect;
 typedef E4 vecr;
 typedef M8_801312D0 Ang_8017E95C;
-typedef Blk16_8018A8B8 B16_local;
 typedef Unkstruct_8013B83C B8_801851A8_80182D18;
 typedef Unkstruct_8013B83C B8_801851A8_80184E84;
 typedef Unkstruct_8013B83C B8_801851A8_80185D2C;
@@ -1029,7 +1015,6 @@ typedef void (*Fn8017ECC4)(void);
 typedef FT4_801857A4 Ft4_80183DA4;
 typedef FT4_801857A4 Ft4_80184138;
 typedef struct Vec Key12_8017DD64;
-typedef Blk16_8018A8B8 LBlk16;
 typedef Blk16_956C LV_801851A8;
 typedef Blk16_956C LV_801851A8_80182D18;
 typedef Blk16_956C LV_801851A8_80184E84;
@@ -1488,8 +1473,6 @@ typedef struct {
     s32 pad;
 } TblEntry_80189854;
 /* --- lift_types.py --census (P38 T5.1.c2, batch ov-file) --- */
-typedef Blk16_8018A8B8 B16;
-typedef Blk16_8018A8B8 B16_SC01_005_8017ED5C;
 typedef SVECTOR Blk8_80126940_8018008C;
 typedef SVECTOR Blk8_80126940_8018008C_SC07_006_8017BEBC;
 typedef MATRIX MTX_CF90;
@@ -1504,7 +1487,6 @@ typedef H16 Unkstruct_8018CD04;
 typedef H16 Unkstruct_8018F02C;
 
 /* --- lift_types.py --census (P38 T5.1.c2, batch ov-block) --- */
-typedef Blk16_8018A8B8 B16_80183ED8;
 typedef MATRIX B20;
 typedef CVECTOR B4_80188094;
 typedef Unkstruct_80126948 Blk164_SC02_005_8017E798;

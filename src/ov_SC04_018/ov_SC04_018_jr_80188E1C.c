@@ -1360,59 +1360,41 @@ void func_8018AFF0(void) {
  * through the guess_StartPairSequence call and the three field copies (+8/+0xA/+0xC
  * from param_1+6/+0xA/+0xE), but instead of calling func_8012B200(param_1) at
  * the end, this variant sets a handful of extra fields directly and calls
- * func_8012B0B4 (angle -> velocity split), matching the idiom seen at
- * src/ov_SC03_099/ov_SC03_099_jr_8017BEBC.c:func_8017F9C4/func_8017FB58 and
- * the DEFINE_func_8012B0B4() macro itself (single u32 result word written
- * through the output pointer).
+ * func_8012B0B4 (angle -> velocity split).
  */
 
-void func_8018B19C(u8 *arg0)
+void func_8018B19C(Unkstruct_801202A0 *actor)
 {
-    u8 *param_1;
-    s32 raw;
-    u32 buf[6];
-    u8 *arg02;
-    arg02 = arg0;
+    Unkstruct_800B5BD8 *sprite;
+    Unkstruct_800B5BD8 *placed;
+    Rot1CDC rot;
 
-    param_1 = arg02;
-    {
-        s32 s0;   /* $s1 -- scoped: dead after guess_StartPairSequence */
-        s0 = ((s32 (*)(void))guess_AllocSpriteObjectHigh)();
-        if (s0 == 0) {
-            guess_FreeActorDuringSpawn(param_1);
-            return;
-        }
-        ((Unkstruct_80126B58 *)param_1)->unkCC.u = s0;
-        func_8001CC3C(s0, 0, 0, 0);
-        *(s32 *)(s0 + 0x20) = (s32)D_800D387C;
-        *(u8 *)(s0 + 0x27) = 0x9C;
-        *(u16 *)(s0 + 0x1A) = 0x3000;
-        *(u16 *)(s0 + 0x18) = 0x3000;
-        *(u32 *)(s0 + 4) = *(u32 *)(s0 + 4) | 0x50000000;
-        guess_StartPairSequence(s0, (s32)(param_1 + 0xD0), (s32)D_800D3888);
+    sprite = ((Unkstruct_800B5BD8 *(*)(void))guess_AllocSpriteObjectHigh)();
+    if (sprite == 0) {
+        guess_FreeActorDuringSpawn(actor);
+        return;
     }
-    {
-        s32 obj = CAST_SIGN(s32, param_1, 0xCC);
-        ((Unkstruct_80126B58 *)obj)->unk8.i.lo = CAST_SIGN(u16, param_1, 6);
-        ((Unkstruct_80126B58 *)obj)->unk8.i.hi.s = CAST_SIGN(u16, param_1, 0xA);
-        ((Unkstruct_80126B58 *)obj)->unkC.i.lo = CAST_SIGN(u16, param_1, 0xE);
-    }
-    raw = ((Unkstruct_80126B58 *)param_1)->unk70;
-    ((Unkstruct_80126B58 *)param_1)->unk1C = 0x5A;
-    ((Unkstruct_80126B58 *)param_1)->unk2.u = 1;
-    ((Unkstruct_80126B58 *)param_1)->unk10.val = 0;
-    ((Unkstruct_80126B58 *)param_1)->unk14 = 0xFFF80000;
-    ((Unkstruct_80126B58 *)param_1)->unk18.val = 0;
-    func_8012B0B4((u32 *)buf, (raw & 0xFF00) >> 4, (raw & 0xFF) << 6);
-    {
-        s32 full;
-        s32 low;
-        full = *(s32 *)buf;
-        low = *(s16 *)buf;
-        *(s32 *)(param_1 + 0x48) = 0;
-        ((Unkstruct_80126B58 *)param_1)->unk44.u = low;
-        *(s32 *)(param_1 + 0x4C) = full >> 16;
-    }
+    actor->unkCC.s = sprite;
+    func_8001CC3C(sprite, 0, 0, 0);
+    sprite->head.unk20.s = (s32)D_800D387C;
+    sprite->head.unk24.b.unk27.u = 0x9C;
+    sprite->head.unk18.w.unk1A.u = 0x3000;
+    sprite->head.unk18.w.unk18.u = 0x3000;
+    sprite->head.unk4.u = sprite->head.unk4.u | 0x50000000;
+    guess_StartPairSequence(&sprite->head, (s32)((u8 *)actor + 0xD0), (s32)D_800D3888);
+    placed = actor->unkCC.s;
+    placed->head.unk8.w.unk8.u = actor->unk4.i.hi.u;
+    placed->head.unk8.w.unkA.u = actor->unk8.i.hi.u;
+    placed->head.unk8.w.unkC.u = actor->unkC.i.hi.u;
+    actor->unk1C = 0x5A;
+    actor->unk2 = 1;
+    actor->unk10.val = 0;
+    actor->unk14.val = 0xFFF80000;
+    actor->unk18.val = 0;
+    rot = func_8012B0B4((actor->unk70 & 0xFF00) >> 4, (actor->unk70 & 0xFF) << 6);
+    actor->unk44.w.unk44 = rot.a;
+    actor->unk44.w.unk48 = 0;
+    actor->unk4C = rot.b;
 }
 
 #define SHARED_FN func_8018B2B8

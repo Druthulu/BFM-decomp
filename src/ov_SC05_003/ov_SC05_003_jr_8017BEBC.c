@@ -1632,28 +1632,23 @@ extern s32 RotMatrixX(s32, void *);
 #undef SHARED_FN
 
 void func_80180E58(Unkstruct_801202A0 *a0) {
-    s16 arr[8];
-    s32 obj[2];
+    u16 from[4];
+    u16 to[4];
+    Rot1CDC obj;
     s32 base;
     s32 i;
-    s32 t;
-    s32 va;
-    s32 vb;
 
-    arr[1] = a0->unk8.i.hi.u;
+    from[1] = a0->unk8.i.hi.u;
     base = *(s16 *)(a0->unk20.p + 0x12);
     for (i = 0; i < 0x20; i++) {
-        func_8012B0B4((u32 *)obj, base, 0x10);
-        t = obj[0];
-        va = a0->unk4.i.hi.u + t;
-        arr[0] = arr[4] = va;
-        vb = a0->unkC.i.hi.u + (t >> 16);
-        arr[2] = arr[6] = vb;
-        arr[5] = a0->unk8.i.hi.u + 8;
-        if (func_80133784(1, arr, &arr[4]) & 0x2000) {
-            a0->unk4.i.hi = arr[4];
-            a0->unk8.i.hi = arr[5];
-            a0->unkC.i.hi = arr[6];
+        obj = func_8012B0B4(base, 0x10);
+        from[0] = to[0] = a0->unk4.i.hi.u + obj.a;
+        from[2] = to[2] = a0->unkC.i.hi.u + obj.b;
+        to[1] = a0->unk8.i.hi.u + 8;
+        if (func_80133784(1, from, to) & 0x2000) {
+            a0->unk4.i.hi = to[0];
+            a0->unk8.i.hi = to[1];
+            a0->unkC.i.hi = to[2];
             a0->blkDC.f.extC.kSC05_003_80180E58.unkE0 = base;
             *(s16 *)(a0->unk20.p + 0x12) = base;
             break;

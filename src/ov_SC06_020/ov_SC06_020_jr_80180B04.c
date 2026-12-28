@@ -351,15 +351,9 @@ out:
  *     (delay) `addiu $s2,$s2,0x10C`. A `for (i = 0; i < 0x60; i++)` with `p += 0x10C`
  *     last puts the giv add first and swaps the pair.
  *
- *  4. `self4` and `sc` are REAL pre-loop locals, in that order. Both are loop
- *     invariants; written inline as `(s16 *)(a0 + 4)` / `(unsigned int *)sp20` at the
- *     call, combine folds the address straight into the argument move
- *     (`addiu $a0,$sp,0x20`) and the target's `$s6 = $sp + 0x20` hoist never happens.
- *     Assigning them in a *different basic block* from their uses is what keeps the
- *     pseudos alive; the declaration ORDER (p, i, self4, sc) is what gives
- *     $s2/$s4/$s5/$s6 in the target's prologue emission order.
+ *  4. `self4` is a REAL pre-loop local, a loop invariant.
  *
- *  5. `s16 y` (a SHORT local), and `s32 sp20[2]` (an EIGHT-byte scratch).
+ *  5. `s16 y` (a SHORT local).
  *     - The short local is why `y` gets a second pseudo: gcc-2.7.2 emits
  *       `(set (reg:HI B) (subreg:HI (reg:SI A)))` for the HImode assignment, i.e. the
  *       target's `addu $a1,$a0,$zero` in the branch delay slot, with the two `- 0x60`
@@ -370,38 +364,34 @@ out:
  *       That is exactly why the func_8012B0B4 buffer is 8 bytes, not 16: 0x10 + 8
  *       (v10) + 8 (v18) + 8 (sp20) + 4 (dead) rounds to 0x30 = the target's first
  *       saved-register slot. 8 bytes also matches the fleet's canonical shape for a
- *       func_8012B0B4 output buffer (`unsigned int buf[2]`).
+ *       func_8012B0B4 output buffer (one Rot1CDC).
  */
 
 void func_80181490(s32 a0) {
 
     u8 *p;
     s16 *self4;
-    u32 *sc;
     s32 i;
     s16 y;
     s32 z;
-    s32 ang;
     s16 v10[4];  /* sp+0x10 */
     s16 v18[4];  /* sp+0x18 */
-    s32 sp20[2]; /* sp+0x20 — func_8012B0B4 output */
+    Rot1CDC ofs;
 
     p = guess_g_ObjectTable;
     i = 0;
     self4 = (s16 *)(a0 + 4);
-    sc = (u32 *)sp20;
     do {
         if ((u8 *)a0 != p) {
             switch (*(u16 *)p) {
             case 0x27A:
                 if (func_8012BC60((void *)self4, (void *)(p + 4)) < 0x6400) {
-                    ang = func_8012B6D4(self4, (s16 *)(p + 4));
-                    func_8012B0B4(sc, ang, 0xA1);
+                    ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0xA1);
                     v18[0] = *(u16 *)(p + 6);
                     v18[1] = *(u16 *)(p + 0xA);
                     v18[2] = *(u16 *)(p + 0xE);
-                    v18[0] += sp20[0];
-                    v18[2] += sp20[0] >> 16;
+                    v18[0] += ofs.a;
+                    v18[2] += ofs.b;
                     v18[1] = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
                     v10[0] = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3A;
                     v10[1] = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3E;
@@ -1489,38 +1479,30 @@ void func_80183170(s32 a0, s32 a1) {
     s32 buf10[8];    /* sp+0x10 (0x20) - RotMatrixZYX out / ApplyMatrixLV in */
     s32 g40[4];      /* sp+0x30, only [0..2] used - ApplyMatrixLV vec3 arg */
     u16 g30[4];      /* sp+0x40, only [0..2] used - RotMatrixZYX vec3 arg */
-    u32 buf48[2]; /* sp+0x48 (8) - func_8012B0B4 output */
-    u32 *p48;
+    Rot1CDC ofs;
     s32 i;
     s32 baseY;
     Unkstruct_8011DB30 *e;
-    u32 uVar;
-    s32 scratch;
-    s32 tmp;
+    s32 pitch;
+    s32 yaw;
 
-    i = 0;
-    p48 = buf48;
-    baseY = 0x100;
-    do {
+    for (i = 0; i < 8; i++) {
+        baseY = i * 0x200 + 0x100;
         e = func_80132EF4(a0, 0x23);
         if (e != 0) {
             e->unk34.i.lo.u = rand() % 0x4000 + 0x1000;
             ((Unkstruct_800B5BD8 *)e->unk20.val)->head.unk2C.u = 0xc008;
 
-            func_8012B0B4(p48, rand() % 0x1000, rand() % 0x58);
+            ofs = func_8012B0B4(rand() % 0x1000, rand() % 0x58);
 
-            tmp = *(s32 *)buf48;
-            e->unk4.i.hi.u = e->unk4.i.hi.s + (s16)tmp;
-            e->unkC.i.hi.u = e->unkC.i.hi.s + (s16)(tmp >> 16);
+            e->unk4.i.hi.u += ofs.a;
+            e->unkC.i.hi.u += ofs.b;
 
-            tmp = rand();
-            scratch = tmp % 0x80;
-            uVar = rand();
-            g30[0] = (uVar & 1) == 0 ? -scratch + 0x400 : scratch + 0x400;
+            pitch = rand() % 0x80;
+            g30[0] = (rand() & 1) == 0 ? -pitch + 0x400 : pitch + 0x400;
 
-            scratch = rand() % 0xc0;
-            uVar = rand();
-            g30[1] = (uVar & 1) != 0 ? baseY + scratch : baseY - scratch;
+            yaw = rand() % 0xC0;
+            g30[1] = (rand() & 1) != 0 ? baseY + yaw : baseY - yaw;
 
             g30[2] = 0;
             g40[1] = 0;
@@ -1530,9 +1512,7 @@ void func_80183170(s32 a0, s32 a1) {
             ((void (*)(void *, void *))RotMatrixZYX)(g30, buf10);
             ApplyMatrixLV(buf10, g40, (u8 *)e + 0x10);
         }
-        i++;
-        baseY += 0x200;
-    } while (i < 8);
+    }
 
     e = func_80132EF4(a0, 0x23);
     if (e != 0) {
@@ -1541,11 +1521,9 @@ void func_80183170(s32 a0, s32 a1) {
         e->unk14.val.s = 0xfffb0000;
     }
 
-    i = 0;
-    do {
+    for (i = 0; i < 4; i++) {
         guess_SpawnActor(0x29d, (u16)a1, a0);
-        i++;
-    } while (i < 4);
+    }
 
     ((s32 (*)())func_80183FD0)(a0, 0x95e);
 }
@@ -1768,13 +1746,12 @@ void func_80183AC4(s32 param_1) {
 #undef SHARED_FN
 
 void func_80183BA4(s32 param_1) {
-    u32 buf[2];
+    Rot1CDC ofs;
     s32 obj;
     s32 o2;
     s32 base;
     s32 off;
     s32 v;
-    s32 t;
 
     obj = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.p = obj;
@@ -1793,11 +1770,10 @@ void func_80183BA4(s32 param_1) {
                 v = base - off;
             }
             ((Unkstruct_8001C9D0 *)o2)->head.unk10.w.unk12.u = v;
-            func_8012B0B4(buf, *(s16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12) + 0x800,
+            ofs = func_8012B0B4(*(s16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12) + 0x800,
                           rand() % 0x10 + 8);
-            t = buf[0];
-            ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u = ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u + t;
-            ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u = ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u + (t >> 16);
+            ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u = ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u + ofs.a;
+            ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u = ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u + ofs.b;
             ((Unkstruct_801202A0 *)param_1)->unk8.i.hi.u = ((Unkstruct_801202A0 *)param_1)->unk8.i.hi.u - 0x10;
             guess_UpdateActorModelMatrix(param_1);
             ((Unkstruct_801202A0 *)param_1)->unk1C = 4;

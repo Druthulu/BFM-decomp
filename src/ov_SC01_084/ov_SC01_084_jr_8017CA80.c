@@ -581,8 +581,8 @@ extern s16 D_801C7748[];
 /* Turns the actor toward `target` and moves it there; it stops turning within 128 units. */
 static inline void ApproachTarget(Unkstruct_801202A0 *actor, SVECTOR *target, s32 step) {
     HiLo32 goal[3];
-    SVECTOR rot;
-    s32 turn;
+    Rot1CDC rot;
+    s32 yaw;
 
     goal[0].i.hi.s = target->vx;
     goal[1].i.hi.s = target->vy;
@@ -592,24 +592,22 @@ static inline void ApproachTarget(Unkstruct_801202A0 *actor, SVECTOR *target, s3
     if (ABS_DIFF(actor->unk4.i.hi.s, target->vx) + ABS_DIFF(actor->unkC.i.hi.s, target->vz) < 128) {
         return;
     }
-    func_8012B77C((Rot1CDC *)&rot, &actor->unk4, goal);
-    turn = *(s32 *)&rot;
-    actor->unk20.m->head.unk10.w.unk10.s = turn;
-    actor->unk20.m->head.unk10.w.unk12.s += guess_GetAngleStepToward(actor->unk20.m->head.unk10.w.unk12.s, turn >> 16, step);
+    rot = func_8012B77C(&actor->unk4, goal);
+    yaw = rot.b;
+    actor->unk20.m->head.unk10.w.unk10.s = rot.a;
+    actor->unk20.m->head.unk10.w.unk12.s += guess_GetAngleStepToward(actor->unk20.m->head.unk10.w.unk12.s, yaw, step);
 }
 
 static inline void ApproachPlayerFront(Unkstruct_801202A0 *actor, s32 angle) {
     SVECTOR target;
-    SVECTOR offset;
-    s32 packed;
+    HiLo32 offset;
 
-    func_8012B0B4((u32 *)&offset, -angle & 0xFFF, 0x400);
-    packed = *(s32 *)&offset;
+    offset.pair = func_8012B0B4(-angle & 0xFFF, 0x400);
     target.vx = guess_g_PlayerPosX;
     target.vy = guess_g_PlayerPosY;
     target.vz = guess_g_PlayerPosZ;
-    target.vx = packed;
-    target.vz = packed >> 16;
+    target.vx = offset.i.lo;
+    target.vz = offset.i.hi.s;
     ApproachTarget(actor, &target, 3);
 }
 

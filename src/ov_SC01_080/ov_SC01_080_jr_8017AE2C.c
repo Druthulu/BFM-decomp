@@ -265,11 +265,11 @@ void func_8017D468(void* p)
 {
     struct { s16 vx, vy, vz, pad; } v[4];
     u16 base[3];
-    s32 buf[2];
+    Rot1CDC ofs;
     s32 sp40;
     s32 sp44;
     s32 A;
-    s32 rs, i, ang, k, d, r;
+    s32 rs, i, ang, k, r;
     u32 *prim;
 
     func_8012E32C();
@@ -281,23 +281,21 @@ void func_8017D468(void* p)
     ang = *(s32 *)(p + 0x1C) << 4;
     i = 0;
     do {
-        func_8012B0B4((u32 *)buf, ang, 0x20);
+        ofs = func_8012B0B4(ang, 0x20);
         k = rs * 3 + 0x1000;
-        d = buf[0];
-        v[0].vx = base[0] + d;
+        v[0].vx = base[0] + ofs.a;
         v[0].vy = base[1];
-        v[0].vz = base[2] + (d >> 16);
-        v[2].vx = base[0] + (((s16)d * k) >> 12);
+        v[0].vz = base[2] + ofs.b;
+        v[2].vx = base[0] + ((ofs.a * k) >> 12);
         v[2].vy = base[1] - A;
-        v[2].vz = base[2] + (((d >> 16) * k) >> 12);
-        func_8012B0B4((u32 *)buf, ang + 0x2AA, 0x20);
-        d = buf[0];
-        v[1].vx = base[0] + d;
+        v[2].vz = base[2] + ((ofs.b * k) >> 12);
+        ofs = func_8012B0B4(ang + 0x2AA, 0x20);
+        v[1].vx = base[0] + ofs.a;
         v[1].vy = base[1];
-        v[1].vz = base[2] + (d >> 16);
-        v[3].vx = base[0] + (((s16)d * k) >> 12);
+        v[1].vz = base[2] + ofs.b;
+        v[3].vx = base[0] + ((ofs.a * k) >> 12);
         v[3].vy = base[1] - A;
-        v[3].vz = base[2] + (((d >> 16) * k) >> 12);
+        v[3].vz = base[2] + ((ofs.b * k) >> 12);
         prim = func_80010A08(0x24);
         prim[1] = D_80186FF8[i];
         prim[3] = D_80186FF8[i + 1];
@@ -3010,7 +3008,7 @@ void func_80182290(u8 *param_1)
 // Derivation, in the order the levers had to be applied:
 //  (1) STRUCTURAL TWIN IN THIS TU — func_8017D468 (:3968) is the same "build a ring of
 //      SVECTORs from a 16.16 base position" body: `struct {s16 vx,vy,vz,pad;} v[]` +
-//      `u16 base[3]` + `s32 buf[2]` + func_8012B0B4((unsigned int*)buf, ang, r).  Frame
+//      `u16 base[3]` + the pair from func_8012B0B4(ang, r).  Frame
 //      proves the declaration ORDER: base@0x10, v@0x18, buf@0x98 (0x00..0x10 is the o32
 //      outgoing-arg area), saved regs from 0xA0, frame 0xC8.
 //  (2) The inner-loop 3rd argument is HOISTED (`w`) and `ang` is an EXPLICIT biv.  Left as
@@ -3049,11 +3047,10 @@ void func_80182290(u8 *param_1)
 void func_8018230C(s32 arg0) {
     u16 base[3];
     struct { s16 vx, vy, vz, pad; } v[16];
-    s32 buf[2];
+    Rot1CDC ofs;
     u16 *bp;
     s32 i;
     s32 j;
-    s32 d;
     s32 c;
     s32 acc;
     s32 w;
@@ -3072,11 +3069,10 @@ void func_8018230C(s32 arg0) {
         base[1] = base[1] - D_8018A302 * c;
         w = D_8018A304 + D_8018A306 * c;
         for (i = 0, ang = 0; i < 16; i++, ang += 0x100) {
-            func_8012B0B4((u32 *)buf, ang, w);
-            d = buf[0];
-            v[i].vx = bp[0] + d;
+            ofs = func_8012B0B4(ang, w);
+            v[i].vx = bp[0] + ofs.a;
             v[i].vy = bp[1];
-            v[i].vz = bp[2] + (d >> 16);
+            v[i].vz = bp[2] + ofs.b;
         }
         i = 0;
         do {

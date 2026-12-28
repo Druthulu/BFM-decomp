@@ -291,11 +291,10 @@ void func_80184AA4(s32 arg0)
 void func_80184E4C(s32 a0) {
     s32 p;
     s32 ent;
-    s32 t;
     s32 m;
     s32 q;
     register s32 n __asm__("$16");  // !FAKE: pin $16 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-priority
-    u32 sp10;
+    Rot1CDC ofs;
 
     p = *(s32 *)(a0 + 0x20);                       /* owner's actor */
     *(u16 *)(p + 0x14) = *(u16 *)(p + 0x14) + 0x200;
@@ -309,12 +308,11 @@ void func_80184E4C(s32 a0) {
         return;
     }
     /* polar scatter: angle in [0,0x1000), radius in [0, actor_r*3/512) */
-    func_8012B0B4(&sp10, rand() % 0x1000,
+    ofs = func_8012B0B4(rand() % 0x1000,
                   rand() % ((*(s16 *)(*(s32 *)(a0 + 0x20) + 0x18) * 3) >> 9));
-    t = (s32)sp10;                                 /* packed dx (lo16) / dz (hi16) */
-    ((Unkstruct_8011DB30 *)ent)->unk4.i.hi.u = *(u16 *)(a0 + 6) + t;      /* X */
+    ((Unkstruct_8011DB30 *)ent)->unk4.i.hi.u = *(u16 *)(a0 + 6) + ofs.a;      /* X */
     ((Unkstruct_8011DB30 *)ent)->unk8.i.hi.u = *(u16 *)(a0 + 0xA);      /* Y */
-    ((Unkstruct_8011DB30 *)ent)->unkC.i.hi.u = *(u16 *)(a0 + 0xE) + (t >> 16); /* Z */
+    ((Unkstruct_8011DB30 *)ent)->unkC.i.hi.u = *(u16 *)(a0 + 0xE) + ofs.b; /* Z */
 
     /* vel X = +/- (rand() % 4) << 16 */
     q = rand();

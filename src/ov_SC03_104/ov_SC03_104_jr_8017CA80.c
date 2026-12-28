@@ -624,7 +624,7 @@ void func_80181BDC(void *arg0)
 
 /* func_80181D58 — ov_SC03_090, 82 ins.
  * Banked twin (seed_ref): ov_SC02_035:func_801834BC (0.7356 sim) — same opening block
- * (func_8018271C out-buffer copy, sh 0x10, guess_GetAngleStepToward damage calc, sh/lhu accumulate
+ * (func_8018271C result copy, sh 0x10, guess_GetAngleStepToward damage calc, sh/lhu accumulate
  * at 0x12, guess_SetForwardVelocity, func_8012CBF4). This target diverges from the twin after that:
  *   - guess_SetForwardVelocity's second arg reads *(s32*)(a0+0xE0), NOT a0+0xE4 (twin's field).
  *   - the guard chain is guess_TickWaitTimer -> func_80182898 -> func_801827EC -> func_8012BE54,
@@ -639,7 +639,7 @@ void func_80181BDC(void *arg0)
  * guess_TickWaitTimer/func_80182898/func_801827EC/func_8012BE54 have a FILE-SCOPE declaration
  * before this function's INCLUDE_ASM position (line 5601) in the destination TU, so all
  * are declared block-scope here using the canonical forms found used LATER in the same TU:
- *   func_8018271C  -> src/ov_SC03_090/..._8017CA80.c:5646 `void func_8018271C(s32 out, s32 a1, s32 a2)`
+ *   func_8018271C  -> src/ov_SC03_090/..._8017CA80.c:5646 `Rot1CDC func_8018271C(s32 a1, s32 a2)`
  *   guess_GetAngleStepToward  -> :5123/5201/6380  `s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2)`
  *   guess_SetForwardVelocity  -> :5643/6087/6377  `void guess_SetForwardVelocity(s32 a0, s32 a1)`
  *   func_8012CBF4  -> :5638/6601       `void func_8012CBF4(s32 a0)` (canonical void; cast at use site when $v0 is read — not needed here)
@@ -663,16 +663,16 @@ void func_80181BDC(void *arg0)
 
 void func_80181D58(s32 a0)
 {
-    extern s32 *func_8018271C(s32 out, s32 a1, s32 a2);
+    extern Rot1CDC func_8018271C(s32, s32);
 
-    s32 sp10[2];
-    s32 t;
+    Rot1CDC rot;
+    s32 yaw;
     s32 r;
 
-    func_8018271C(sp10, a0, a0 + 0x102);
-    t = sp10[0];
-    ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)a0)->unk20.p)->head.unk10.w.unk10.u = t;
-    r = guess_GetAngleStepToward(*(s16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x12), t >> 16,
+    rot = func_8018271C(a0, a0 + 0x102);
+    yaw = rot.b;
+    ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)a0)->unk20.p)->head.unk10.w.unk10.u = rot.a;
+    r = guess_GetAngleStepToward(*(s16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x12), yaw,
                        ((Unkstruct_801202A0 *)a0)->unkFE.h);
     ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)a0)->unk20.p)->head.unk10.w.unk12.u =
         ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)a0)->unk20.p)->head.unk10.w.unk12.u + r;
@@ -709,26 +709,25 @@ void func_80181F54(s32 a0)
 {
     s32 vin;
     extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-    extern s32 *func_8018271C(s32 out, s32 a1, s32 a2);
+    extern Rot1CDC func_8018271C(s32, s32);
 
     s16 sp10[4];
-    s32 sp18[2];
-    s32 t;
+    Rot1CDC ofs;
+    Rot1CDC rot;
+    s32 yaw;
     s32 u;
 
-    func_8012B0B4((u32 *)sp18,
-                  guess_g_PlayerModelPtr->head.unk10.w.unk12.s + 0x800,
+    ofs = func_8012B0B4(guess_g_PlayerModelPtr->head.unk10.w.unk12.s + 0x800,
                   (s16)(((s16)vin) % 128) + 0x100);
 
-    t = sp18[0];
     sp10[1] = -0x20;
-    sp10[0] = t;
-    sp10[2] = t >> 16;
-    func_8018271C(sp18, a0, (s32)sp10);
+    sp10[0] = ofs.a;
+    sp10[2] = ofs.b;
+    rot = func_8018271C(a0, (s32)sp10);
+    yaw = rot.b;
 
-    u = sp18[0];
-    ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk10.u = u;
-    ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = u >> 16;
+    ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk10.u = rot.a;
+    ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = yaw;
     func_8012B200((void *)a0);
     guess_UpdateActorModelMatrix(a0);
     guess_SetForwardVelocity(a0, ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_089_80183FF0.unkE0 + 0xFFFE0000);

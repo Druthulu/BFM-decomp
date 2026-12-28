@@ -2209,9 +2209,7 @@ void func_80183C7C(void *a0) {
  *
  * Other levers (kept from pass 1): the two divide blocks are genuine r%48 /
  * r%24; the r1%4096 is hand-expanded as ternary-round + shift (writing `%`
- * makes gcc insert a spurious v0->v1 copy); pins hold $s3/$s4/$s0/$a3/$v1;
- * the func_8012B0B4 stack result is cached into a plain local so it stays in
- * a callee-saved reg instead of being reloaded each use.
+ * makes gcc insert a spurious v0->v1 copy); pins hold $s3/$s4/$s0/$a3/$v1.
  *
  * Decls copied verbatim from the destination TU's file-scope declarations
  * (func_80143BDC returns s32 there, TU L11414 — not void).
@@ -2220,14 +2218,9 @@ void func_80183C7C(void *a0) {
 void func_80183CC4(s32 a0) {
     s32 obj;
     s32 i;
-    s32 t4;
-    s32 tmp;
-    s32 q1;
-    u32 *pbuf;
-    s32 r1, r2, r4;
-    s32 ang1, dist;
+    s32 r4;
     s32 base, v3;
-    s32 buf;
+    Rot1CDC ofs;
     u16 pos[3];
 
     obj = a0;
@@ -2242,20 +2235,9 @@ void func_80183CC4(s32 a0) {
     }
 
     i = 0;
-    pbuf = (u32 *)&buf;
     for (; i < 10;) {
-        r1 = rand();
-        tmp = (r1 >= 0) ? r1 : (r1 + 0xFFF);
-        ang1 = r1 - ((tmp >> 12) << 12);
-
-        r2 = rand();
-        q1 = r2 / 48;
-        dist = r2 - q1 * 48;
-
-        func_8012B0B4(pbuf, ang1, dist);
-        t4 = buf;
-
-        pos[0] = ((Unkstruct_801202A0 *)obj)->unk4.i.hi.u + t4;
+        ofs = func_8012B0B4(rand() % 4096, rand() % 48);
+        pos[0] = ((Unkstruct_801202A0 *)obj)->unk4.i.hi.u + ofs.a;
 
         v3 = rand() % 24;
 
@@ -2268,7 +2250,7 @@ void func_80183CC4(s32 a0) {
 
             {
                 s32 hi4;
-                hi4 = t4 >> 16;
+                hi4 = ofs.b;
                 pos[2] = ((Unkstruct_801202A0 *)obj)->unkC.i.hi.u + hi4;
             }
             func_80143BDC(pos);
@@ -2434,8 +2416,7 @@ s32 func_801841F8(s32 a0, s32 a1) {
     s32 state;
     u8 *p;
     s32 i;
-    s32 ang;
-    s32 buf[2];
+    Rot1CDC ofs;
 
     state = ((s32 (*)(s32, s32))func_8012CC1C)(a0, a1);
 
@@ -2456,23 +2437,12 @@ s32 func_801841F8(s32 a0, s32 a1) {
                 CAST_WIDTH(s32, a0, 8) = *(s32 *)(a0 + 0x3C);
                 CAST_WIDTH(s32, a0, 0xC) = *(s32 *)(a0 + 0x40);
 
-                ang = func_8012B6D4((s16 *)(a0 + 4), (s16 *)(p + 4));
-                func_8012B0B4((u32 *)buf, ang, 0x41);
+                ofs = func_8012B0B4(func_8012B6D4((s16 *)(a0 + 4), (s16 *)(p + 4)), 0x41);
 
-                {
-                    s32 t1 = *(s32 *)(p + 4);
-                    s32 v1 = buf[0];
-                    s32 t2;
-                    s32 t3;
-
-                    CAST_WIDTH(s32, a0, 4) = t1;
-
-                    t2 = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + v1;
-                    t3 = *(s32 *)(p + 0xC);
-                    CAST_WIDTH(s32, a0, 0xC) = t3;
-                    ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = t2;
-                    ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u += v1 >> 16;
-                }
+                CAST_WIDTH(s32, a0, 4) = *(s32 *)(p + 4);
+                CAST_WIDTH(s32, a0, 0xC) = *(s32 *)(p + 0xC);
+                ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u += ofs.a;
+                ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u += ofs.b;
                 goto found;
             }
         }

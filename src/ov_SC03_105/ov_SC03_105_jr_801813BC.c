@@ -237,7 +237,9 @@ extern void func_80183F0C(void *a0);                   /* defined in this TU */
 void func_801818E8(s32 a0) {
     s32 s0 = a0;
     s32 sp10[3];   /* world-space "to" vector handed to func_8012B77C */
-    s32 sp20;      /* func_8012B77C output (packed angle pair)        */
+    Rot1CDC rot;
+    s32 yaw;
+    s32 endYaw;
     s32 t;
     s32 v;
     s32 p;
@@ -250,9 +252,10 @@ void func_801818E8(s32 a0) {
         *(s16 *)((s32)sp10 + 0x6) = *(u16 *)(t + 0x2);
         *(s16 *)((s32)sp10 + 0xA) = *(u16 *)(t + 0x4);
         D_801BA594 = (u16 *)t;
-        func_8012B77C((s32)&sp20, s0 + 4, (s32)sp10);
-        *(s16 *)&D_801BA5A0 = sp20;
-        *(s16 *)&D_801BA5A2 = sp20 >> 16;
+        rot = func_8012B77C(&((Unkstruct_801202A0 *)s0)->unk4, (HiLo32 *)sp10);
+        yaw = rot.b;
+        *(s16 *)&D_801BA5A0 = rot.a;
+        *(s16 *)&D_801BA5A2 = yaw;
         func_8018373C((void *)s0, 0xFFFC0000);
         ((Unkstruct_801202A0 *)s0)->unk34 += 1;
         break;
@@ -301,9 +304,10 @@ void func_801818E8(s32 a0) {
             sp10[0] = 0xFFF80000;
             sp10[1] = 0xFE5E0000;
             sp10[2] = 0xFE380000;
-            func_8012B77C((s32)&sp20, s0 + 4, (s32)sp10);
-            *(s16 *)&D_801BA5A0 = sp20;
-            *(s16 *)&D_801BA5A2 = sp20 >> 16;
+            rot = func_8012B77C(&((Unkstruct_801202A0 *)s0)->unk4, (HiLo32 *)sp10);
+            endYaw = rot.b;
+            *(s16 *)&D_801BA5A0 = rot.a;
+            *(s16 *)&D_801BA5A2 = endYaw;
             func_8018373C((void *)s0, 0xFFFC0000);
         }
         break;

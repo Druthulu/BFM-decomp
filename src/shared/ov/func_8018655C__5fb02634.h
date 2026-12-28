@@ -3,7 +3,6 @@
 extern u8 D_80126B5C;
 void func_8018655C(Unkstruct_801202A0 *a0) {
     HiLo32 target[3];
-    Rot1CDC out;
     Rot1CDC angle;
     s32 speed;
 
@@ -14,8 +13,7 @@ void func_8018655C(Unkstruct_801202A0 *a0) {
     target[0].val = *(s32 *)&D_80126B5C;
     target[1].val = D_80126B60 - 0x400000;
     target[2].val = D_80126B64;
-    func_8012B77C(&out, &a0->unk4, target);
-    angle = out;
+    angle = func_8012B77C(&a0->unk4, target);
     a0->unkFC.h += guess_GetAngleStepToward(a0->unkFC.h, angle.a, 10);
     a0->unkFE.h += guess_GetAngleStepToward(a0->unkFE.h, angle.b, 10);
     a0->unk20.h->unk10.w.unk10.s = a0->unkFC.h;

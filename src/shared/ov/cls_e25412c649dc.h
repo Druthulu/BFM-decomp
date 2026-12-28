@@ -4,18 +4,14 @@ void SHARED_FN(Unkstruct_801202A0 *arg0) {
     s32 i;
     Unkstruct_801202A0 *q;
     u16 sp10[3];
-    u32 buf[2];
-    s32 v;
-    u32 *bp;
+    Rot1CDC ofs;
 
     if (arg0->unkAA <= 0) {
         for (i = 0; i < 20; i++) {
-            bp = buf;
-            func_8012B0B4(bp, rand() % 4096, 64);
-            v = buf[0];
-            sp10[0] = arg0->unk4.i.hi.u + v;
+            ofs = func_8012B0B4(rand() % 4096, 64);
+            sp10[0] = arg0->unk4.i.hi.u + ofs.a;
             sp10[1] = arg0->unk8.i.hi.u - 0x60;
-            sp10[2] = arg0->unkC.i.hi.u + (v >> 16);
+            sp10[2] = arg0->unkC.i.hi.u + ofs.b;
             q = func_80143BDC(sp10);
             if (q != 0) {
                 q->unkCC.s->head.unk24.b.unk27.u = 0x5B;

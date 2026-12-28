@@ -6,33 +6,27 @@ extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerP
 extern SVECTOR D_80126BE0[];
 void func_80132F40(Unkstruct_801202A0 *arg0)
 {
-    Svec_80132F40 v[4];
-    register Svec_80132F40 *q __asm__("$17");  // !FAKE: pin $17 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
-    register s16 *p __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
-    register s32 h __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
-    register s32 c __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
-    register s32 hh __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
-    s32 w;
-    s32 m;
-    q = &v[1];
-    v[0].unk0.v1.unk0 = guess_g_PlayerPosX;
-    v[0].unk0.v1.unk2 = guess_g_PlayerPosY;
-    v[0].unk0.v1.unk4 = guess_g_PlayerPosZ;
-    v[1] = v[0];
-    if (func_80135888(arg0->unk20.val, arg0->unk58,
-                      (s32)D_80126BE0, (s32)q) != 0) {
-        do { } while (0);
-        p = (s16 *)((arg0->unk58 & 0x0FFFFFFF) | 0x80000000);
-        w = p[4];
-        h = p[5];
-        hh = h;
-        c = (h < w);
-        if (c) { m = hh; } else { m = w; }
-        func_8012F038(arg0->unk20.val + 0x34, &v[0], q);
-        v[1].unk0.v1.unk2 = m;
-        guess_RotTransSVWithMatrix(arg0->unk20.val + 0x34, q, &v[0]);
-        guess_g_PlayerPosX = v[0].unk0.v1.unk0;
-        guess_g_PlayerPosY = v[0].unk0.v1.unk2;
-        guess_g_PlayerPosZ = v[0].unk0.v1.unk4;
+    SVECTOR pos;
+    SVECTOR local;
+    Unkstruct_80135EB0 *box;
+    s16 y;
+
+    pos.vx = guess_g_PlayerPosX;
+    pos.vy = guess_g_PlayerPosY;
+    pos.vz = guess_g_PlayerPosZ;
+    local = pos;
+    if (func_80135888(arg0->unk20.val, arg0->unk58, (s32)D_80126BE0, (s32)&local) != 0) {
+        box = (Unkstruct_80135EB0 *)((arg0->unk58 & 0xFFFFFFF) | 0x80000000);
+        if (box->unkA.s < box->unk8.s) {
+            y = box->unkA.s;
+        } else {
+            y = box->unk8.s;
+        }
+        func_8012F038(&arg0->unk20.m->unk34.coord, &pos.vx, &local.vx);
+        local.vy = y;
+        guess_RotTransSVWithMatrix(&arg0->unk20.m->unk34.coord, &local, &pos);
+        guess_g_PlayerPosX = pos.vx;
+        guess_g_PlayerPosY = pos.vy;
+        guess_g_PlayerPosZ = pos.vz;
     }
 }

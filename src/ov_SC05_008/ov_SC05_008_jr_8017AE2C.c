@@ -303,8 +303,6 @@ void func_8017D03C(s32 a0) {
     }
 }
 
-extern B16 D_800A5E88, D_801A1158, D_800A5E98, D_801A1168, D_800A5EA8, D_801A1178;
-
 void func_8017D098(s32 param_1) {
     s32 s1 = ((Unkstruct_80126B58 *)param_1)->unk20.val;
     Unkstruct_80126948 *wp = guess_g_ActiveCamera;
@@ -322,7 +320,7 @@ void func_8017D098(s32 param_1) {
     CAST_WIDTH(s32, s1, 0x80) = (s32)&D_801A1158;
     ((Unkstruct_8001C9D0 *)s1)->head.unk2C.u = flags | 0x20;
 
-    D_801A1158 = D_800A5E88;
+    D_801A1158 = D_800A5E88[0];
     D_801A1168 = D_800A5E98;
     D_801A1178 = D_800A5EA8;
 
@@ -467,8 +465,6 @@ void func_8017D48C(s32 a0) {
     }
 }
 
-extern B16 D_800A5E88, D_801A1158, D_800A5E98, D_801A1168, D_800A5EA8, D_801A1178;
-
 void func_8017D4E8(void *param_1) {
     s32 s1 = ((Unkstruct_80126B58 *)param_1)->unk20.val;
 
@@ -483,7 +479,7 @@ void func_8017D4E8(void *param_1) {
     CAST_WIDTH(s32, s1, 0x80) = (s32)&D_801A1158;
     ((Unkstruct_8001C9D0 *)s1)->head.unk2C.u |= 0x20;
 
-    D_801A1158 = D_800A5E88;
+    D_801A1158 = D_800A5E88[0];
     D_801A1168 = D_800A5E98;
     D_801A1178 = D_800A5EA8;
 
@@ -503,8 +499,6 @@ void func_8017D60C(s32 a0) {
     }
 }
 
-extern B16 D_800A5E88, D_801A1158, D_800A5E98, D_801A1168, D_800A5EA8, D_801A1178;
-
 void func_8017D668(void *param_1) {
     s32 s1 = ((Unkstruct_80126B58 *)param_1)->unk20.val;
 
@@ -519,7 +513,7 @@ void func_8017D668(void *param_1) {
     CAST_WIDTH(s32, s1, 0x80) = (s32)&D_801A1158;
     ((Unkstruct_8001C9D0 *)s1)->head.unk2C.u |= 0x20;
 
-    D_801A1158 = D_800A5E88;
+    D_801A1158 = D_800A5E88[0];
     D_801A1168 = D_800A5E98;
     D_801A1178 = D_800A5EA8;
 

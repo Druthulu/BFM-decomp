@@ -648,7 +648,7 @@ void func_8017F3E4(void *a0) {
  *   guess_UpdateActorModelMatrix — this TU already declares it (matches decl_prior "tu" row exactly).
  *   func_8012B77C — no TU row; fleet modal ('s32', ('s32','s32','s32')) n=115, confirmed
  *                   verbatim at src/ov_MAIN_012/*.c and src/ov_SC03_090/ov_SC03_090_jr_8017CA80.c:5809
- *                   ("s32 sp10[4]" / "s32 sp20[2]" shared-buffer idiom — identical frame shape here).
+ *                   ("s32 sp10[4]" idiom — identical frame shape here).
  *   guess_SetLocalVelocity — no TU row; fleet modal ('void', ('s32','s32')) n=1531, confirmed verbatim
  *                   at src/ov_MAIN_012/*.c and src/ov_SC01_000/*.c (call site casts pointer args to s32).
  * D_801897B8 / D_80189828 have no decl_prior row (data symbols aren't tracked there); declared
@@ -663,7 +663,6 @@ void func_8017F3E4(void *a0) {
 
 void func_8017F5A4(s32 a0) {
     s32 sp10[4];  /* 0x10: the func_8012B77C "to" record */
-    s32 sp20[2];  /* 0x20: the 8-byte out buffer for func_8012B77C */
     s32 p;
     s16 *row;
     s16 divisor;
@@ -674,9 +673,8 @@ void func_8017F5A4(s32 a0) {
     sp10[1] = (((Unkstruct_801202A0 *)a0)->unk64->unk8.i.hi.s + row[1]) << 16;
     sp10[2] = (((Unkstruct_801202A0 *)a0)->unk64->unkC.i.hi.s + row[2]) << 16;
 
-    func_8012B77C((s32)sp20, a0 + 4, (s32)sp10);
+    ((Unkstruct_801202A0 *)a0)->unk20.h->unk10.pair = func_8012B77C(&((Unkstruct_801202A0 *)a0)->unk4, (HiLo32 *)sp10);
 
-    *(s32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x10) = sp20[0];
 
     guess_UpdateActorModelMatrix(a0);
 
@@ -2564,13 +2562,11 @@ s32 func_801829B0(s32 arg0) {
 
     SVEC_29B0 in;
     SVEC_29B0 out;
-    SVEC_29B0 buf;
+    Rot1CDC ofs;
     s32 v;
-    s32 d;
     s32 i;
     u8 *p;
     u16 px, pz;
-    u32 *bp;
 
     v = func_8012CBA4(arg0);
     if ((v & 0xFF) == 2) {
@@ -2595,17 +2591,14 @@ s32 func_801829B0(s32 arg0) {
     for (i = 0; i < 0x60; i++, p += 0x10C) {
         if (*(u16 *)p != 0 && *(s32 *)(p + 0x58) != 0 && arg0 != (s32)p) {
             if (((s32 (*)(s32, s32))func_8012BC60)(arg0 + 4, (s32)(p + 4)) < 0x2400) {
-                bp = (u32 *)&buf;
-                func_8012B0B4(bp,
-                              func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(p + 4)), 0x61);
-                d = *(s32 *)&buf;
+                ofs = func_8012B0B4(func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(p + 4)), 0x61);
                 px = *(u16 *)(p + 6);
                 out.vx = px;
                 out.vy = *(u16 *)(p + 0xA);
                 pz = *(u16 *)(p + 0xE);
                 out.vz = pz;
-                out.vx = px + d;
-                out.vz = pz + (d >> 16);
+                out.vx = px + ofs.a;
+                out.vz = pz + ofs.b;
                 in.vx = ((Unkstruct_801202A0 *)arg0)->unk38.h.unk3A;
                 in.vy = ((Unkstruct_801202A0 *)arg0)->unk38.h.unk3E;
                 in.vz = ((Unkstruct_801202A0 *)arg0)->unk38.h.unk42;

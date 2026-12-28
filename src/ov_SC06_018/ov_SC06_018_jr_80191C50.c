@@ -197,7 +197,7 @@ void func_80191C50(s32 _arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u = sp10[0];
         ((Unkstruct_801202A0 *)arg0)->unk8.i.hi.u = sp10[1];
         ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u = sp10[2];
-        func_8012B77C(sp10, (void *)(arg0 + 4), (&D_80126B5C));
+        ((void (*)(void *, HiLo32 *, HiLo32 *))func_8012B77C)(sp10, (HiLo32 *)(arg0 + 4), (HiLo32 *)&D_80126B5C);
         tmp = *(s32 *)sp10;
         ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)arg0)->unk20.p)->head.unk10.w.unk10.u = tmp;
         ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)arg0)->unk20.p)->head.unk10.w.unk12.u = tmp >> 16;
@@ -258,7 +258,7 @@ void func_80191C50(s32 _arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u = sp10[0];
         ((Unkstruct_801202A0 *)arg0)->unk8.i.hi.u = sp10[1];
         ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u = sp10[2];
-        func_8012B77C(sp10, (void *)(arg0 + 4), (&D_80126B5C));
+        ((void (*)(void *, HiLo32 *, HiLo32 *))func_8012B77C)(sp10, (HiLo32 *)(arg0 + 4), (HiLo32 *)&D_80126B5C);
         tmp = *(s32 *)sp10;
         ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)arg0)->unk20.p)->head.unk10.w.unk10.u = tmp;
         ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)arg0)->unk20.p)->head.unk10.w.unk12.u = tmp >> 16;

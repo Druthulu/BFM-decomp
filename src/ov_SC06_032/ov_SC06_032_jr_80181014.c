@@ -577,31 +577,27 @@ out:
 void func_801820C4(s32 a0) {
     u8 *p;
     s16 *self4;
-    u32 *sc;
     s32 i;
     s16 y;
     s32 z;
-    s32 ang;
     s16 v10[4];
     s16 v18[4];
-    s32 sp20[2];
+    Rot1CDC ofs;
 
     p = guess_g_ObjectTable;
     i = 0;
     self4 = (s16 *)(a0 + 4);
-    sc = (u32 *)sp20;
     do {
         if ((u8 *)a0 != p) {
             switch (*(u16 *)p) {
             case 0x27A:
                 if (func_8012BC60((VECTOR *)self4, (VECTOR *)(p + 4)) < 0x6400) {
-                    ang = func_8012B6D4(self4, (s16 *)(p + 4));
-                    func_8012B0B4(sc, ang, 0xA1);
+                    ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0xA1);
                     v18[0] = *(u16 *)(p + 6);
                     v18[1] = *(u16 *)(p + 0xA);
                     v18[2] = *(u16 *)(p + 0xE);
-                    v18[0] += sp20[0];
-                    v18[2] += sp20[0] >> 16;
+                    v18[0] += ofs.a;
+                    v18[2] += ofs.b;
                     v18[1] = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
                     v10[0] = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3A;
                     v10[1] = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3E;

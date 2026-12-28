@@ -556,10 +556,10 @@ extern u8  D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");      /* TU
 
 void func_8017E7E8(s32 a0) {
     s32 sp10[3];   /* world-space "to" vector handed to func_8012B77C */
-    s32 sp20;      /* func_8012B77C output (packed angle pair)        */
+    Rot1CDC rot;
+    s32 yaw;
     s32 obj;
     s32 r;
-    s32 v;
     s32 w;
 
     obj = guess_AllocModelObject();
@@ -584,12 +584,12 @@ void func_8017E7E8(s32 a0) {
             sp10[2] = D_80126B64;                               /* Z             */
             *(u16 *)((s32)sp10 + 0x6) -= 0x40;                  /* Y integer half */
 
-            func_8012B77C((s32)&sp20, a0 + 4, (s32)sp10);
+            rot = func_8012B77C(&((Unkstruct_801202A0 *)a0)->unk4, (HiLo32 *)sp10);
+            yaw = rot.b;
 
-            v = sp20;
             /* the sh kills the cse of *(s32*)(a0+0x20), so it is re-loaded (§193-E) */
-            ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk10.u = v;
-            ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = v >> 16;
+            ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk10.u = rot.a;
+            ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = yaw;
             guess_UpdateActorModelMatrix(a0);
             guess_SetForwardVelocity(a0, ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val);
         } else {
@@ -672,16 +672,14 @@ LAB_8017EAD8:
 }
 
 void func_8017EB08(s32 param_1) {
-    s32 sp10[2];
+    Rot1CDC ofs;
     s32 ang;
-    s32 t;
 
     ang = ((Unkstruct_801202A0 *)param_1)->extD.kSC03_105_8017E794.unk100 + 0x40;
     ((Unkstruct_801202A0 *)param_1)->extD.kSC03_105_8017E794.unk100 = ang;
-    func_8012B0B4((u32 *)sp10, (s16)ang, ((Unkstruct_801202A0 *)param_1)->unkFC.h);
-    t = sp10[0];
-    ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.s = ((Unkstruct_801202A0 *)param_1)->unk88.w.unk88 + t;
-    ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.s = ((Unkstruct_801202A0 *)param_1)->unk88.w.unk8C + (t >> 16);
+    ofs = func_8012B0B4((s16)ang, ((Unkstruct_801202A0 *)param_1)->unkFC.h);
+    ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.s = ((Unkstruct_801202A0 *)param_1)->unk88.w.unk88 + ofs.a;
+    ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.s = ((Unkstruct_801202A0 *)param_1)->unk88.w.unk8C + ofs.b;
     if (func_8012D5E4(param_1, (s32)D_8018E038, (s32)D_8018E038 + 8, 10) == 1) {
         u16 *flagp = &D_80126B96;
         *flagp |= 0x4200;
@@ -723,7 +721,7 @@ void func_8017EC98(void *a0) {
     s16 sp20[3];
     s32 sp28[3];
     s32 sp38[8];
-    s32 sp58;
+    Rot1CDC rot;
     s32 obj;
 
     obj = guess_AllocModelObject();
@@ -749,14 +747,14 @@ void func_8017EC98(void *a0) {
         sp10[0] = CAST_WIDTH(s32, a0, 0x4);
         sp10[1] = 0xFEFE0000;
         sp10[2] = D_80126B64;
-        func_8012B77C((s32)&sp58, (s32)(a0 + 4), (s32)sp10);
+        rot = func_8012B77C(&((Unkstruct_801202A0 *)a0)->unk4, (HiLo32 *)sp10);
 
         sp20[2] = 0;
         sp28[1] = 0;
         sp28[0] = 0;
         sp28[2] = -0x8000;
-        sp20[0] = sp58;
-        sp20[1] = sp58 >> 16;
+        sp20[0] = rot.a;
+        sp20[1] = rot.b;
         RotMatrixZYX((s32)sp20, (s32)sp38);
         ApplyMatrixLV(sp38, sp28, (a0 + 0x44));
     }
@@ -1706,7 +1704,9 @@ void func_801806F8(s32 a0)
 {
     s32 s0 = a0;
     s32 sp18[3];
-    s32 sp28;
+    Rot1CDC rot;
+    s32 yaw;
+    s32 endYaw;
     s32 s4;
     s32 pA;
     s32 pB;
@@ -1725,10 +1725,10 @@ void func_801806F8(s32 a0)
         *(u16 *)((s32)sp18 + 0x2) = D_8018E81C;
         *(u16 *)((s32)sp18 + 0x6) = D_8018E81E;
         *(u16 *)((s32)sp18 + 0xA) = D_8018E820;
-        func_8012B77C((s32)&sp28, s0 + 4, (s32)sp18);
-        v = sp28;
-        *(s16 *)&D_801BA5A0 = v;
-        *(s16 *)&D_801BA5A2 = v >> 16;
+        rot = func_8012B77C(&((Unkstruct_801202A0 *)s0)->unk4, (HiLo32 *)sp18);
+        yaw = rot.b;
+        *(s16 *)&D_801BA5A0 = rot.a;
+        *(s16 *)&D_801BA5A2 = yaw;
         func_8018373C((void *)s0, 0xFFFC0000);
         if (rand() & 1) {
             dir = 1;
@@ -1788,10 +1788,10 @@ void func_801806F8(s32 a0)
             sp18[0] = 0xFFF80000;
             sp18[1] = 0xFE5E0000;
             sp18[2] = 0xFE380000;
-            func_8012B77C((s32)&sp28, s0 + 4, (s32)sp18);
-            v = sp28;
-            *(s16 *)&D_801BA5A0 = v;
-            *(s16 *)&D_801BA5A2 = v >> 16;
+            rot = func_8012B77C(&((Unkstruct_801202A0 *)s0)->unk4, (HiLo32 *)sp18);
+            endYaw = rot.b;
+            *(s16 *)&D_801BA5A0 = rot.a;
+            *(s16 *)&D_801BA5A2 = endYaw;
             func_8018373C((void *)s0, 0xFFFC0000);
             ((Unkstruct_801202A0 *)s0)->blkDC.f.extC.kSC03_105_80180100.unkE0 &= ~1;
             (((Unkstruct_801202A0 *)s0)->unk34)++;
@@ -1851,8 +1851,8 @@ void func_80180ABC(s32 a0)
 {
     s32 s1 = a0;
     s32 sp18[3];
-    s32 sp28[2];
-    struct S8012C658 local;
+    Rot1CDC rot;
+    s32 yaw;
     u16 sc;
     s32 v;
     u16 t0;
@@ -1885,9 +1885,10 @@ void func_80180ABC(s32 a0)
             sp18[0] = 0xFFF80000;
             sp18[1] = 0xFE5E0000;
             sp18[2] = 0xFE380000;
-            func_8012B77C((s32)sp28, s1 + 4, (s32)sp18);
-            *(s16 *)&D_801BA5A0 = sp28[0];
-            *(s16 *)&D_801BA5A2 = sp28[0] >> 16;
+            rot = func_8012B77C(&((Unkstruct_801202A0 *)s1)->unk4, (HiLo32 *)sp18);
+            yaw = rot.b;
+            *(s16 *)&D_801BA5A0 = rot.a;
+            *(s16 *)&D_801BA5A2 = yaw;
             func_8018373C((void *)s1, 0xFFFC0000);
             *(u16 *)(s1 + 0x34) = *(u16 *)(s1 + 0x34) + 1;
         }
@@ -1938,6 +1939,8 @@ void func_80180ABC(s32 a0)
         func_80182BD8(s1, D_8018E61C, 4, 1);
         if (*(s32 *)(s1 + 0x1C) % 50 == 0) {
             if (*(s32 *)(s1 + 0xE4) != 0) {
+                struct S8012C658 local;
+
                 local.unk0.s = *(u16 *)(s1 + 0x6);
                 local.unk2.s = *(u16 *)(s1 + 0xA);
                 local.unk4.s = *(u16 *)(s1 + 0xE);
@@ -2011,7 +2014,8 @@ void func_80180EC0(s32 a0)
     s32 v10;
     s32 v11;
     s32 sp10[3];   /* world-space "to" vector */
-    s32 sp20;      /* func_8012B77C output (packed angle pair) */
+    Rot1CDC rot;
+    s32 yaw;
 
     b58 = (u8 *)&guess_g_PlayerActor;
 
@@ -2143,9 +2147,10 @@ void func_80180EC0(s32 a0)
             sp10[0] = 0xFFF80000;
             sp10[1] = 0xFE5E0000;
             sp10[2] = 0xFE380000;
-            func_8012B77C((s32)&sp20, s0 + 4, (s32)sp10);
-            *(s16 *)&D_801BA5A0 = sp20;
-            *(s16 *)&D_801BA5A2 = sp20 >> 16;
+            rot = func_8012B77C((HiLo32 *)(s0 + 4), (HiLo32 *)sp10);
+            yaw = rot.b;
+            *(s16 *)&D_801BA5A0 = rot.a;
+            *(s16 *)&D_801BA5A2 = yaw;
             func_8018373C((void *)s0, -0x40000);
         }
         break;

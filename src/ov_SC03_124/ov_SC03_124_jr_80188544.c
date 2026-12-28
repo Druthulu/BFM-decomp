@@ -1163,8 +1163,7 @@ void func_8018A470(s32 arg0)
 
 void func_8018A4B8(s32 arg0) {
     s32 s1;
-    s32 val;
-    u32 buf[2];
+    Rot1CDC ofs;
 
     s1 = func_8012E544(0x17E);
     switch (((Unkstruct_801202A0 *)arg0)->unk34) {
@@ -1173,10 +1172,9 @@ void func_8018A4B8(s32 arg0) {
     case 1:
         if (s1 != 0) {
             if (func_80013328(s1 + 4, arg0 + 4) >= 0x60) {
-                func_8012B0B4(buf, func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(s1 + 4)), 0x60);
-                val = *(s32 *)buf;
-                ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)s1)->unk4.i.hi.u + val;
-                ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)s1)->unkC.i.hi.u + (val >> 16);
+                ofs = func_8012B0B4(func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(s1 + 4)), 0x60);
+                ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)s1)->unk4.i.hi.u + ofs.a;
+                ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)s1)->unkC.i.hi.u + ofs.b;
             }
         }
         break;

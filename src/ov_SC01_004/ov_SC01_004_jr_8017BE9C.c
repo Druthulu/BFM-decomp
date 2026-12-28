@@ -193,7 +193,7 @@ s32 func_8017D308(s32 a0, s32 a1) {
 
     D_800B9A15 = 1;
     guess_g_ActiveMenu = 4;
-    guess_g_OpenMenuId = 3;
+    guess_g_OpenMenuId.unk0 = 3;
     func_ptr = func_8017D3AC;
     guess_g_MenuStep = 0;
     D_80115126 = (s16)a0;
@@ -211,7 +211,7 @@ s32 func_8017D35C(s32 a0) {
     guess_g_MenuStep = 7;
     guess_g_ActiveMenu = 1;
     func_ptr = func_8013E5E8;
-    guess_g_OpenMenuId = 0;
+    guess_g_OpenMenuId.unk0 = 0;
     D_80115126 = (s16)a0;
     D_80190118 = 0;
     D_8011DB24 = func_ptr;

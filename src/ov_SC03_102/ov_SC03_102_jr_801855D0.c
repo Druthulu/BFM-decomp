@@ -5,77 +5,52 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 
-// STEP 0 magic-literal grep: (*(LBlk16 *)&D_800A5E88) / func_8002850C / guess_SetFlatLightOrDefault / func_8012AD44
-// all found together in this same TU (ov_SC02_027_jr_8017D898.c). Siblings func_8018A758,
-// func_8018A808, func_8018A8B8, func_8018A970 (all banked, same TU) establish the byte-proven
-// idioms reused here: struct-assignment for 16-byte Blk16 records (`dst[0]=src[0];` etc.),
-// and `extern void func_8012AD44(s32 *a0, s16 a1);` cast-at-call. func_8018A8B8/func_8018A970
-// also already declare (*(LBlk16 *)&D_801B6E5C) / (*(LBlk16 *)&D_801B6E94) as a *singular* Blk16_8018A8B8 elsewhere in
-// this TU, and (*(LBlk16 *)&D_800A5E88) likewise — since my splice point (replacing the func_801855D0
-// INCLUDE_ASM stub) sits ABOVE those file-scope decls/typedef, I cannot reuse the
-// Blk16_8018A8B8 name here (typedef not yet visible) without a forward-reference problem, and
-// per §138 (reconcile direction) redeclaring those two symbols with an INCOMPATIBLE type at
-// file scope risks a clash once banked. So every symbol here is declared block-scoped (function
-// body) using a locally-named struct type — block-scope externs don't collide with another
-// function's block-scope externs for the same symbol (§S38/D2).
-
- /* 16-byte record, block-scoped local name only */
-
 void func_801855D0(void *a0)
 {
 
-    extern Blk16_8018A8B8 D_800A5E88;
-
     s32 v1 = ((Unkstruct_801202A0 *)a0)->unkFC.h;
-    LBlk16 *s0;
+    GsF_LIGHT *s0;
 
     ((Unkstruct_801202A0 *)a0)->unkFE.h = 0;
 
     switch (v1) {
     case 0:
         func_8002850C(D_801B6DE4, D_801B6DE6, D_801B6DE8);
-        s0 = &D_801B6DEC;
+        s0 = D_801B6DEC;
         func_8012AD44((s32 *)a0, 1);
         break;
     case 1:
         func_8002850C(D_801B6E1C, D_801B6E1E, D_801B6E20);
-        s0 = &D_801B6E24;
+        s0 = D_801B6E24;
         func_8012AD44((s32 *)a0, 2);
         break;
     case 2:
         func_8002850C(D_801B6E54, D_801B6E56, D_801B6E58);
-        s0 = &(*(GsF_LIGHT *)&D_801B6E5C);
+        s0 = D_801B6E5C;
         func_8012AD44((s32 *)a0, 3);
         break;
     case 3:
         func_8002850C(D_801B6DE4, D_801B6DE6, D_801B6DE8);
-        s0 = &D_801B6DEC;
+        s0 = D_801B6DEC;
         func_8012AD44((s32 *)a0, 4);
         break;
     case 4:
         func_8002850C(D_801B6E8C, D_801B6E8E, D_801B6E90);
-        s0 = &(*(GsF_LIGHT *)&D_801B6E94);
+        s0 = D_801B6E94;
         func_8012AD44((s32 *)a0, 5);
         break;
     }
 
-    {
-        LBlk16 *dst = &(*(LBlk16 *)&D_800A5E88);
-        LBlk16 *src = s0;
+    D_800A5E88[0] = s0[0];
+    D_800A5E88[1] = s0[1];
+    D_800A5E88[2] = s0[2];
 
-        dst[0] = src[0];
-        dst[1] = src[1];
-        dst[2] = src[2];
-
-        guess_SetFlatLightOrDefault(0, &dst[0]);
-        guess_SetFlatLightOrDefault(1, &dst[1]);
-        guess_SetFlatLightOrDefault(2, &dst[2]);
-    }
+    guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+    guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
+    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
 }
 
 void func_801857C4(void *a0) {
-
-    extern B16_80185634 D_800A5EA8;
     D_800A5EA8 = D_801B6E0C;
     D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
@@ -83,8 +58,6 @@ void func_801857C4(void *a0) {
 }
 
 void func_80185874(void *a0) {
-
-    extern B16_80185634 D_800A5EA8;
     D_800A5EA8 = D_801B6E44;
     D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
     ((Unkstruct_801831C8 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
@@ -100,12 +73,10 @@ void func_80185874(void *a0) {
  * emits `lui $at; sw %lo(..)($at)` rather than folding onto the $s1 record base. */
 
 void func_80185924(void *a0) {
-
-    extern B16_80185794 D_800A5E88;
-    D_800A5E88 = D_801B6E5C;
+    D_800A5E88[0] = D_801B6E5C[0];
     D_800A5E90 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
-    guess_SetFlatLightOrDefault(0, &D_800A5E88);
+    guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
 }
 
 
@@ -114,25 +85,15 @@ void func_80185924(void *a0) {
 #undef SHARED_FN
 
 
-/* §37 data asm-label alias: the TU already declares
- *   extern struct B16_80185794 D_800A5E88;
- * at file scope (that tag is defined next to func_80185794).  Re-declaring the
- * symbol with this function's own 16-byte record tag is a `conflicting types`
- * error, and the tag cannot be re-defined either.  Aliasing a private C
- * identifier onto the same linker symbol sidesteps the collision at zero blast
- * radius and emits the identical %hi/%lo(D_800A5E88) pair. */
-
 void func_801859DC(void *a0) {
-
-    extern B16_8018584C D_800A5E88;
     s32 t;
 
-    D_800A5E88 = D_801B6E94;
+    D_800A5E88[0] = D_801B6E94[0];
     t = rsin(CAST_SIGN(s16, (s32)a0, 0xFE));
     if (t < 0) t += 0x1FF;
     D_800A5E90 = (t >> 9) + 8;
     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
-    guess_SetFlatLightOrDefault(0, &D_800A5E88);
+    guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
 }
 
 #define SHARED_FN func_80185A80

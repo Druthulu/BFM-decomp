@@ -469,11 +469,13 @@ extern u8 D_800A5BD0[];
 extern s32 D_800A5E58[];
 extern s32 D_800A5E5C;
 extern s32 D_800A5E78;
+extern GsF_LIGHT D_800A5E98; /* D_800A5E88[1]; the names from here to D_800A5EB6 are members inside D_800A5E88 */
 extern s32 D_800A5E9C;
 extern s32 D_800A5EA0;
 extern u8 D_800A5EA4;
 extern u8 D_800A5EA5;
 extern u8 D_800A5EA6;
+extern GsF_LIGHT D_800A5EA8; /* D_800A5E88[2] */
 extern s32 D_800A5EAC;
 extern s32 D_800A5EB0;
 extern u8 D_800A5EB4;
@@ -1703,7 +1705,7 @@ extern void func_80020598(s32 *, OBJ598 *, MTX_80020248 *, MTX_80020248 *);
 extern s32 func_80020A28(s32 *, OBJ598 *, MTX_80020248 *, MTX_80020248 *, s32);
 extern void func_80020DA4(s32, s32);
 extern void func_80020F34(s32, s32);
-extern void func_80021008(void *);
+extern void func_80021008(GsF_LIGHT *);
 extern void func_80021050(void);
 extern void func_8002109C(s32, s16 **);
 extern void func_80021120(s32 *);
@@ -1744,7 +1746,8 @@ extern void func_80028428(s32, s32, s32, s32);
 extern void func_8002850C(s32, s32, s32);
 extern void func_80028558(s32, s32, s32, s32);
 extern void SsUtReverbOff(void);
-extern void guess_SetFlatLightOrDefault(s32, void *);
+extern GsF_LIGHT D_800A5E88[3]; /* flat lights 0..2, as given to guess_SetFlatLightOrDefault */
+extern void guess_SetFlatLightOrDefault(s32, GsF_LIGHT *);
 extern s32 func_80028D58(void);
 extern void func_80028D78(s32);
 extern u8 func_80028D9C(void);

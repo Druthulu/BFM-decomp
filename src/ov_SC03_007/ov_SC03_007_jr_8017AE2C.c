@@ -968,12 +968,10 @@ s32 func_8017E83C(s32 arg0) {
     s32 v;
     u8 *p;
     s32 i;
-    s32 d;
     u16 px, pz;
     SVEC_E83C in;
     SVEC_E83C out;
-    SVEC_E83C buf;
-    u32 *bp;
+    Rot1CDC ofs;
 
     ret = 1;
     v = ((s32 (*)(s32))func_8012CBA4)(arg0);
@@ -993,16 +991,14 @@ s32 func_8017E83C(s32 arg0) {
     for (i = 0; i < 0x60; i++, p += 0x10C) {
         if (((Unkstruct_801202A0 *)p)->unk0 != 0 && ((Unkstruct_801202A0 *)p)->unk58 != 0 && arg0 != (s32)p) {
             if (func_8012BC60((void *)(arg0 + 4), (void *)(p + 4)) < 0x1000) {
-                bp = (u32 *)&buf;
-                func_8012B0B4(bp, func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(p + 4)), 0x41);
-                d = *(s32 *)&buf;
+                ofs = func_8012B0B4(func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(p + 4)), 0x41);
                 px = ((Unkstruct_801202A0 *)p)->unk4.i.hi.u;
                 out.vx = px;
                 out.vy = ((Unkstruct_801202A0 *)p)->unk8.i.hi.u;
                 pz = ((Unkstruct_801202A0 *)p)->unkC.i.hi.u;
                 out.vz = pz;
-                out.vx = px + d;
-                out.vz = pz + (d >> 16);
+                out.vx = px + ofs.a;
+                out.vz = pz + ofs.b;
                 in.vx = ((Unkstruct_801202A0 *)arg0)->unk38.h.unk3A;
                 in.vy = ((Unkstruct_801202A0 *)arg0)->unk38.h.unk3E;
                 in.vz = ((Unkstruct_801202A0 *)arg0)->unk38.h.unk42;
@@ -1849,7 +1845,7 @@ tail:
  * Declarations already fixed by THIS TU (law 2 — copied verbatim, see the file's
  * own func_801858D4 / func_80185948 / func_80187214):
  *   func_8012B6D4 : extern s32  func_8012B6D4(s16 *a0, s16 *a1);      (line 5923)
- *   func_8012B0B4 : extern void func_8012B0B4(unsigned int *param_1, int param_2, int param_3); (line 5904)
+ *   func_8012B0B4 : extern Rot1CDC func_8012B0B4(s32 angle, s32 speed); (line 5904)
  *   guess_g_ObjectTable    : extern u8 guess_g_ObjectTable[];                            (line 6393, func_80187214)
  *   D_801270C8    : extern s32 D_801270C8[];  used as D_801270C8[0]     (lines 4480/4948)
  * func_8012BC60 / func_8012CEB0 / func_8012ADE4 / func_8012AF0C / func_8012CC1C /
@@ -1860,10 +1856,8 @@ tail:
 s32 func_80180064(s32 arg0, s32 arg1) {
     SVEC_80064 in;
     SVEC_80064 out;
-    SVEC_80064 buf;
-    u32 *bp;
+    Rot1CDC ofs;
     s32 v;
-    s32 d;
     s32 i;
     u8 *p;
     u16 px, pz;
@@ -1877,16 +1871,14 @@ s32 func_80180064(s32 arg0, s32 arg1) {
     for (i = 0; i < 0x60; i++, p += 0x10C) {
         if (((Unkstruct_801202A0 *)arg0)->unk0 != 0 && arg0 != (s32)p && ((Unkstruct_801202A0 *)arg0)->unk0 == ((Unkstruct_801202A0 *)p)->unk0) {
             if (func_8012BC60((void *)(arg0 + 4), (void *)(p + 4)) < 0x1000) {
-                bp = (u32 *)&buf;
-                func_8012B0B4(bp, func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(p + 4)), 0x41);
-                d = *(s32 *)&buf;
+                ofs = func_8012B0B4(func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(p + 4)), 0x41);
                 px = ((Unkstruct_801202A0 *)p)->unk4.i.hi.u;
                 out.vx = px;
                 out.vy = ((Unkstruct_801202A0 *)p)->unk8.i.hi.u;
                 pz = ((Unkstruct_801202A0 *)p)->unkC.i.hi.u;
                 out.vz = pz;
-                out.vx = px + d;
-                out.vz = pz + (d >> 16);
+                out.vx = px + ofs.a;
+                out.vz = pz + ofs.b;
                 in.vx = ((Unkstruct_801202A0 *)arg0)->unk38.h.unk3A;
                 in.vy = ((Unkstruct_801202A0 *)arg0)->unk38.h.unk3E;
                 in.vz = ((Unkstruct_801202A0 *)arg0)->unk38.h.unk42;

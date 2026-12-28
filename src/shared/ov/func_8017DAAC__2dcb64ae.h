@@ -5,7 +5,7 @@ s32 func_8017DAAC(s32 a0, s32 a1)
     void *func_ptr;
     D_800B9A15 = 1;
     guess_g_ActiveMenu = 4;
-    guess_g_OpenMenuId = 3;
+    guess_g_OpenMenuId.unk0 = 3;
     func_ptr = func_8017DB50;
     guess_g_MenuStep = 0;
     D_80115126 = (s16)a0;

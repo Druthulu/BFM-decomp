@@ -3702,9 +3702,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 void func_80183748(u8 *param_1)
 {
 
-    extern u8 D_800A5E88;
-    extern u8 D_800A5E8C;
-    extern u8 D_800A5E90;
     s32 j;
     s32 k;
     u8 *p;
@@ -3716,10 +3713,10 @@ loop:
     (&D_800A5E94)[k] = p[0];
     (&D_800A5E95)[k] = p[1];
     (&D_800A5E96)[k] = p[2];
-    *(s32 *)(&D_800A5E88 + k) = ((Unkstruct_80183748 *)p)->unk4;
-    *(s32 *)(&D_800A5E8C + k) = ((Unkstruct_80183748 *)p)->unk6;
-    *(s32 *)(&D_800A5E90 + k) = ((Unkstruct_80183748 *)p)->unk8;
-    guess_SetFlatLightOrDefault(j, (void *)(&D_800A5E88 + k));
+    *(s32 *)((u8 *)D_800A5E88 + k) = ((Unkstruct_80183748 *)p)->unk4;
+    *(s32 *)((u8 *)&D_800A5E8C + k) = ((Unkstruct_80183748 *)p)->unk6;
+    *(s32 *)((u8 *)&D_800A5E90 + k) = ((Unkstruct_80183748 *)p)->unk8;
+    guess_SetFlatLightOrDefault(j, (GsF_LIGHT *)((u8 *)D_800A5E88 + k));
     j++;
     p += 10;
     k += 16;

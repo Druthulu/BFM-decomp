@@ -1,6 +1,6 @@
 /* func_8012B77C — shared body (overlay slot 0x80128158, h_exact 5c649b51). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-s32 func_8012B77C(Rot1CDC *out, HiLo32 *from, HiLo32 *to) {
+Rot1CDC func_8012B77C(HiLo32 *from, HiLo32 *to) {
     Rot1CDC t;
     s32 dx, dy, dz;
     s32 ang;
@@ -14,6 +14,5 @@ s32 func_8012B77C(Rot1CDC *out, HiLo32 *from, HiLo32 *to) {
     r2 = rsin(ang);
     dz = (dz * r1 + dx * r2) >> 12;
     t.a = ratan2(dy, -dz);
-    *out = t;
-    return (s32)out;
+    return t;
 }

@@ -9,7 +9,6 @@ extern s32 D_80078E90;
 extern u16 D_80078E92;
 extern s16 g_PlayerHp;
 extern s16 D_80078EB8;
-extern GsF_LIGHT D_800A5E88[];
 extern s32 D_800A5E8C[][4];
 extern s32 D_800A5E90[][4];
 extern u8 D_800A5E94[][16];

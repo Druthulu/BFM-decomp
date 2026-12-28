@@ -53,7 +53,7 @@ void func_8012A418(void);                           /* extern (Phase-18 reconcil
 M2C_UNK func_8017D900();                            /* extern */
 void func_8017D98C();                            /* extern */
 void func_8017F240();                            /* extern */
-extern void func_8012B0B4(u32 *param_1, int param_2, int param_3);
+extern Rot1CDC func_8012B0B4(s32 angle, s32 speed);
 extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
 // @class: struct
@@ -906,9 +906,8 @@ extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
 void func_80185428(s32 param_1) {
     s32 iVar1;
     VECTOR in;
-    s32 out[2];
+    Rot1CDC rot;
     s32 t;
-    s32 o;
 
     iVar1 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.p = iVar1;
@@ -930,18 +929,17 @@ void func_80185428(s32 param_1) {
     HIH(in.vy) -= 0x20;
     in.vx = (aD80126B5C_w);
     in.vz = D_80126B64;
-    func_8012B77C(out, param_1 + 4, &in);
+    rot = func_8012B77C(&((Unkstruct_801202A0 *)param_1)->unk4, (HiLo32 *)&in);
 
-    o = out[0];
     t = CAST_SIGN(u16, param_1, 0x70) & 0xF;
     switch (t) {
     case 0:
-        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk10.u = (s16)o;
+        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk10.u = rot.a;
         break;
     case 1:
-        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk10.u = (s16)o;
+        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk10.u = rot.a;
     case 3:
-        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk12.u = (s16)(o >> 16);
+        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk12.u = rot.b;
         break;
     case 2:
         break;
@@ -1163,21 +1161,21 @@ void func_80185AD4(int param_1)
 /* Declarations conformed to this TU's own existing spellings
  * (ov_SC01_077_jr_80183CF4.c:2328 rsin, :2615 guess_g_DoubleBufferIndex, :2826 RotTransPers,
  * :3006 func_8012B0B4). func_8012B0B4 is spelled with an UNSPECIFIED parameter list so
- * it cannot conflict with the TU's own `extern void func_8012B0B4(SVEC *, s32, s32);`
+ * it cannot conflict with the TU's own `extern Rot1CDC func_8012B0B4(s32 angle, s32 speed);`
  * (SVEC lives in ../shared/engine_core.h, unreachable from a standalone compile).
  * The vertex struct is BLOCK-scope on purpose. */
-extern void func_8012B0B4(u32 *param_1, int param_2, int param_3);
+extern Rot1CDC func_8012B0B4(s32 angle, s32 speed);
 extern OtPair_800A651C D_800A651C[];
 
 void func_80185BA4(void* p)
 {
     struct { s16 vx, vy, vz, pad; } v[4];
     u16 base[3];
-    s32 buf[2];
+    Rot1CDC ofs;
     s32 sp40;
     s32 sp44;
     s32 A;
-    s32 rs, i, ang, k, d, r;
+    s32 rs, i, ang, k, r;
     u32 *prim;
 
     func_8012E32C();
@@ -1189,23 +1187,21 @@ void func_80185BA4(void* p)
     ang = *(s32 *)(p + 0x1C) << 4;
     i = 0;
     do {
-        func_8012B0B4((u32 *)buf, ang, 0x20);
+        ofs = func_8012B0B4(ang, 0x20);
         k = rs * 3 + 0x1000;
-        d = buf[0];
-        v[0].vx = base[0] + d;
+        v[0].vx = base[0] + ofs.a;
         v[0].vy = base[1];
-        v[0].vz = base[2] + (d >> 16);
-        v[2].vx = base[0] + (((s16)d * k) >> 12);
+        v[0].vz = base[2] + ofs.b;
+        v[2].vx = base[0] + ((ofs.a * k) >> 12);
         v[2].vy = base[1] - A;
-        v[2].vz = base[2] + (((d >> 16) * k) >> 12);
-        func_8012B0B4((u32 *)buf, ang + 0x2AA, 0x20);
-        d = buf[0];
-        v[1].vx = base[0] + d;
+        v[2].vz = base[2] + ((ofs.b * k) >> 12);
+        ofs = func_8012B0B4(ang + 0x2AA, 0x20);
+        v[1].vx = base[0] + ofs.a;
         v[1].vy = base[1];
-        v[1].vz = base[2] + (d >> 16);
-        v[3].vx = base[0] + (((s16)d * k) >> 12);
+        v[1].vz = base[2] + ofs.b;
+        v[3].vx = base[0] + ((ofs.a * k) >> 12);
         v[3].vy = base[1] - A;
-        v[3].vz = base[2] + (((d >> 16) * k) >> 12);
+        v[3].vz = base[2] + ((ofs.b * k) >> 12);
         prim = func_80010A08(0x24);
         prim[1] = D_801D55F4[i];
         prim[3] = D_801D55F4[i + 1];

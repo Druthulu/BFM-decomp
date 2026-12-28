@@ -60,21 +60,16 @@ extern void *D_801274CC;
 
 void func_8017CDE4(void)
 {
-    extern B16_8017CDE4 D_800A5E88;
-    B16_8017CDE4 *s0;
-
     func_8002850C(D_80190DA4, D_80190DA6, D_80190DA8);
 
-    s0 = &D_800A5E88;
+    D_800A5E88[0] = D_80190DAC;
+    guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
 
-    s0[0] = D_80190DAC;
-    guess_SetFlatLightOrDefault(0, &s0[0]);
+    D_800A5E88[1] = D_80190DBC;
+    guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
 
-    s0[1] = D_80190DBC;
-    guess_SetFlatLightOrDefault(1, &s0[1]);
-
-    s0[2] = D_80190DCC;
-    guess_SetFlatLightOrDefault(2, &s0[2]);
+    D_800A5E88[2] = D_80190DCC;
+    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
 
     func_8002931C(0x3C00000);
 
@@ -477,7 +472,7 @@ void func_8017DC0C(s32 param_1) {
 
 
 void func_8017DCA4(s32 arg0) {
-    s32 sp10;
+    Rot1CDC ofs;
     Unkstruct_8011DB30 *temp_v1;
     s32 var_s1;
     Unkstruct_801202A0 *var_s0;
@@ -508,9 +503,9 @@ void func_8017DCA4(s32 arg0) {
                     for (var_s1 = 0; var_s1 < 4; var_s1++) {
                         var_s0 = guess_SpawnActor(0x32, 1, arg0);
                         if (var_s0 != 0) {
-                            func_8012B0B4(&sp10, rand() % 4096, 0x40);
-                            var_s0->unk4.i.hi.u += sp10;
-                            var_s0->unkC.i.hi.u += sp10 >> 16;
+                            ofs = func_8012B0B4(rand() % 4096, 0x40);
+                            var_s0->unk4.i.hi.u += ofs.a;
+                            var_s0->unkC.i.hi.u += ofs.b;
                             var_s0->unk8.i.hi.u -= 0x80;
                         }
                     }
@@ -519,9 +514,9 @@ void func_8017DCA4(s32 arg0) {
                     for (var_s1 = 0; var_s1 < 4; var_s1++) {
                         var_s0 = guess_SpawnActor(0x33, 1, arg0);
                         if (var_s0 != 0) {
-                            func_8012B0B4(&sp10, rand() % 4096, 0x40);
-                            var_s0->unk4.i.hi.u += sp10;
-                            var_s0->unkC.i.hi.u += sp10 >> 16;
+                            ofs = func_8012B0B4(rand() % 4096, 0x40);
+                            var_s0->unk4.i.hi.u += ofs.a;
+                            var_s0->unkC.i.hi.u += ofs.b;
                             var_s0->unk8.i.hi.u -= 0x80;
                         }
                     }
@@ -780,14 +775,13 @@ void func_8017E330(s32 param_1)
 void func_8017E448(s32 param_1) {
 
     s32 unused[2]; /* dead 8-byte local — frame padding (cookbook idiom 6) */
-    u8 auStack_18[8];
+    Rot1CDC ofs;
     s32 obj;
     s16 raw;
     s32 r;
     s32 r2;
     s32 sgn;
     s32 v;
-    s32 t;
     s16 *p;
     s32 q;
     s32 w;
@@ -814,10 +808,9 @@ void func_8017E448(s32 param_1) {
     *(s16 *)(obj + 0x10) = sgn * (r % 128) - 0x300;
     *(s16 *)(obj + 0x12) = r % 4096;
 
-    func_8012B0B4((u32 *)auStack_18, (s16)(r % 4096) + 0x800, 0x60);
-    t = *(s32 *)auStack_18;
-    ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u = ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u + t;
-    ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u = ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u + (t >> 16);
+    ofs = func_8012B0B4((s16)(r % 4096) + 0x800, 0x60);
+    ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u = ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u + ofs.a;
+    ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u = ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u + ofs.b;
 
     r2 = rand();
     CAST_ALIAS(s16, param_1, 0xA) = ((Unkstruct_801202A0 *)param_1)->unk8.i.hi.u - 0x50 - r2 % 64;
@@ -1973,7 +1966,6 @@ void func_801809F4(s32 p) {
 
     extern u8  D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");    /* canonical engine_core.h spelling; s32 view at use site */
     s32 vec[3];
-    s32 out[2];
     s32 e;
     s32 r;
 
@@ -2017,10 +2009,9 @@ void func_801809F4(s32 p) {
         vec[0] = aD80126B5C_w;
         vec[1] = D_80126B60 - 0x480000;
         vec[2] = D_80126B64;
-        func_8012B77C(out, (s32)&((Unkstruct_801202A0 *)p)->unk64->unk4, vec);
-        ((Unkstruct_801202A0 *)p)->blkDC.f.extC.kSC06_022_80180EA4.unkE0 = out[0];
-        func_80180F30(CAST_WIDTH(s16, p, 0xE0), (u16 *)(((Unkstruct_801202A0 *)p)->unk20.p + 0x10), 0x20);
-        func_80180F30(*(s16 *)(p + 0xE2), (u16 *)(((Unkstruct_801202A0 *)p)->unk20.p + 0x12), 0x20);
+        ((Unkstruct_801202A0 *)p)->blkDC.f.extC.kSC06_022_80180EA4.unkE0 = func_8012B77C(&((Unkstruct_801202A0 *)p)->unk64->unk4, (HiLo32 *)vec);
+        func_80180F30(((Unkstruct_801202A0 *)p)->blkDC.f.extC.kSC06_022_80180EA4.unkE0.a, (u16 *)(((Unkstruct_801202A0 *)p)->unk20.p + 0x10), 0x20);
+        func_80180F30(((Unkstruct_801202A0 *)p)->blkDC.f.extC.kSC06_022_80180EA4.unkE0.b, (u16 *)(((Unkstruct_801202A0 *)p)->unk20.p + 0x12), 0x20);
         if (((Unkstruct_801202A0 *)p)->extD.kSC06_022_80180EA4.unk102 != 0) {
             ((Unkstruct_801202A0 *)p)->extD.kSC06_022_80180EA4.unk102 = ((Unkstruct_801202A0 *)p)->extD.kSC06_022_80180EA4.unk102 - 1;
         } else {

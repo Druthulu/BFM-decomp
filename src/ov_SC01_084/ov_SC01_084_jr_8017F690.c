@@ -344,13 +344,10 @@ void func_8017FF68(s32 param_1)
 // @unstuck(P36): none — MATCH (111/111 ins, match_one confirmed), 2nd compile.
 //
 // Levers that carry the byte match:
-//  (1) §2 of func_8018270C / §250 — the two `guess_SetFlatLightOrDefault` record bases are bound by
-//      ASM-INITIALISATION, `__asm__("la %0, SYM" : "=r"(p))`. This is what makes the
-//      base-relative accesses fold into `off($reg)` while the neighbouring members stay
-//      DIRECT `lui $at; sw %lo(sym)` globals (§216: a separate `lui` per adjacent byte
-//      means DISTINCT scalar objects, which is why D_800A5E94/95/96/EA4/EA5 are spelled as
-//      independent `extern u8`s and not as one struct).
-//      - Block A anchors at D_800A5E88 (offset 0 store + `base+0x10` for the 2nd record) -> $s0.
+//  (1) The neighbouring members stay DIRECT `lui $at; sw %lo(sym)` globals (§216: a separate `lui` per
+//      adjacent byte means DISTINCT scalar objects), which is why D_800A5E94/95/96/EA4/EA5 are still
+//      spelled by their own names and not as members of D_800A5E88's lights.
+//      - Block A anchors at D_800A5E88 (offset 0 store + 0x10 for the 2nd light) -> $s0.
 //      - Block B anchors at D_800A5E90 and reaches the record base as `rec - 8`, which is
 //        exactly the target's `addiu $a1, $v1, -0x8`. A plain `&D_800A5E88` there const-folds
 //        to its own lui/addiu pair and loses the -8.
@@ -370,28 +367,26 @@ void func_8017FF68(s32 param_1)
 //      switch's own reload) — copied verbatim from func_8017F690 in this same TU.
 
 extern s32 D_801270D8;
-extern s32 D_800A5E88;
 
 void func_80180000(s32 param_1) {
     extern s32 aD_801270D8[] __asm__("D_801270D8"); /* one-word view without a struct cast (T18.c20, was E4) */
     if (((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC01_084_801801BC.unkE0 != 0 && --((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC01_084_801801BC.unkE0 == 0) {
-        u8 *base;
-        base = (s32)&D_800A5E88;
-        *(s32 *)base = 0;
+        long *vx = &D_800A5E88[0].vx;
+        *vx = 0;
         D_800A5E8C = 0x1E;
         D_800A5E94 = 0x99;
         D_800A5E90 = 0;
         D_800A5E95 = 0xB2;
         D_800A5E96 = 0xB2;
-        guess_SetFlatLightOrDefault(0, base);
+        guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
         D_800A5EA4 = 0x19;
         D_800A5EA5 = 0x19;
-        guess_SetFlatLightOrDefault(1, base + 0x10);
+        guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
         guess_FreeActor((void *)param_1);
     } else {
         if (--((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC01_084_801801BC.unkE4 == 0) {
             u8 *rec;
-            D_800A5E88 = (rand() - 0x4000) >> 10;
+            D_800A5E88[0].vx = (rand() - 0x4000) >> 10;
             if ((s32)(s16)guess_g_PlayerPosY >= -0x2A0) {
                 D_800A5E8C = 0x1E;
             } else if ((s32)(s16)guess_g_PlayerPosY >= -0x4A0) {
@@ -748,41 +743,14 @@ s32 func_801807D8(s16 *arg0) {
  * both into D_800A651C[guess_g_DoubleBufferIndex].a at otz*4 and closes with
  * func_8012E28C(otz, 1).
  *
- * Byte-forced shape notes (the four levers that got this from 183 -> 0):
- *
- *  1. §190-A — the second vertex of each pair is reached as
- *     `k = (i + 3) * 8; e = (SVec *)((u8 *)base + k);` with the offset as its
- *     OWN NAMED STATEMENT.  Writing `base[i + 3].x` instead lets combine_givs
- *     merge both groups into ONE address giv (all six MEMs off $s0), which
- *     drops `$fp` entirely and shrinks the frame by 8 (obj then stays in a
- *     callee-saved reg instead of spilling to 0x70(sp)).  The named form is
- *     what produces the target's `addiu $fp,$sp,0x10` + `addu $s0,$fp,$zero`
- *     + `addu $v1,$fp,$s4` triple.
- *
- *  2. sched.c true_dependence (NEW, see index_gap) — `D_8018A9A4/6` must be
+ *     sched.c true_dependence — `D_8018A9A4/6` must be
  *     declared as ARRAYS and read as `[0]`.  As plain scalar globals their
  *     MEM is (not-in-struct, non-varying address), so true_dependence()'s
  *     second drop-clause kills the dependence against the in-struct varying
- *     stores to base[i] and sched1 hoists `lh $a2,%lo(D_8018A9A6)` eight slots,
+ *     stores to v[i] and sched1 hoists `lh $a2,%lo(D_8018A9A6)` eight slots,
  *     above the three `sh`.  An ARRAY_REF sets MEM_IN_STRUCT_P on the load,
  *     the drop-clause no longer applies, and the load lands where the target
  *     has it — immediately before the jal.  Same symbol, same reloc, 0 bytes.
- *
- *  3. Chained assignment `p[0]->f = p[1]->f = val;` for the four paired
- *     zero/colour writes.  Written as two separate statements gcc reloads one
- *     pointer per store (load, store, load, store + hazard nops); the chained
- *     form evaluates both lvalue addresses first, giving the target's
- *     `lw 0x58 / lw 0x5C / <store p[1]> / <store p[0]>` pairing.  `p` is a
- *     2-element local ARRAY on purpose: that is what forces the pointers to
- *     memory and makes every store re-kill the cse of the next read (§193-E).
- *
- *  4. Two register pins.  `c` -> $v0 collapses c and c>>16 (and the colour
- *     ramp's or/and/srl chain) onto one register exactly as the target does;
- *     `pb` -> $s1 with a "memory"-clobbering zero-byte re-tie (§189-C) both
- *     stops reload from rematerialising `la $17,guess_g_DoubleBufferIndex` after the first
- *     AddPrim AND pins the `la` into the last load-delay slot instead of an
- *     earlier one.  Without the clobber the la floats 4 slots early
- *     (position in the source is irrelevant — verified at 4 sites).
  */
 
       /* 0x14 stride */
@@ -792,13 +760,16 @@ s32 func_801807D8(s16 *arg0) {
 void func_801809C4(Obj_801809C4 *obj) {
     /* All four data externs are BLOCK scope: engine_core.h's DEFINE_ macros
      * declare D_800A651C scalar inside their own bodies, and the overlay
-     * table trio is spelled as arrays only here (see note 2 above), so keeping
+     * table trio is spelled as arrays only here (see the note above), so keeping
      * them local avoids a file-scope clash with any sibling function. */
 
     SVec_801809C4 v[6];       /* 0x10 */
     s32 sxy[6];               /* 0x40 */
     u8 *p[2];                 /* 0x58 */
-    u32 buf[2];               /* 0x60 */
+    Rot1CDC ofs;              /* 0x60 */
+    Rot1CDC far;
+    s32 z;
+    s32 farZ;
     s32 pp;                   /* 0x68 */
     s32 flag;                 /* 0x6C */
     s32 i;
@@ -808,30 +779,20 @@ void func_801809C4(Obj_801809C4 *obj) {
     u32 c2;
     u32 col;
     u16 *pb;
-    SVec_801809C4 *base;
-    SVec_801809C4 *e;
-    s32 k;
 
     cy = obj->unk0;
     ang = obj->unk2;
-    base = v;
     for (i = 0; i < 3; i++) {
-        u32 c;
-        u32 d;
-        func_8012B0B4(buf, ang - D_8018A998[i], D_8018A9A4[0]);
-        c = buf[0];
-        base[i].vx = c;
-        base[i].vy = cy;
-        c = (s32)c >> 16;
-        base[i].vz = c;
-        func_8012B0B4(buf, ang - D_8018A998[i + 3], D_8018A9A6[0]);
-        d = buf[0];
-        k = (i + 3) * 8;
-        e = (SVec_801809C4 *)((u8 *)base + k);
-        e->vx = d;
-        e->vy = cy;
-        d = (s32)d >> 16;
-        e->vz = d;
+        ofs = func_8012B0B4(ang - D_8018A998[i], D_8018A9A4[0]);
+        z = ofs.b;
+        v[i].vx = ofs.a;
+        v[i].vy = cy;
+        v[i].vz = z;
+        far = func_8012B0B4(ang - D_8018A998[i + 3], D_8018A9A6[0]);
+        farZ = far.b;
+        v[i + 3].vx = far.a;
+        v[i + 3].vy = cy;
+        v[i + 3].vz = farZ;
     }
 
     func_8012E32C();

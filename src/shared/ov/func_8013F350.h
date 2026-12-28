@@ -122,7 +122,7 @@ s32 func_8013F350(void) {
         case 3:
             break;
         }
-        if (guess_g_MenuCategory != 0 && (guess_g_MenuPadPressed & 0x10) != 0 && guess_g_OpenMenuId != 1) {
+        if (guess_g_MenuCategory != 0 && (guess_g_MenuPadPressed & 0x10) != 0 && guess_g_OpenMenuId.unk0 != 1) {
             guess_g_MenuPadPressed &= ~0x10;
             guess_g_MenuPanel = 1;
             guess_g_MenuSwapSlot = 0;

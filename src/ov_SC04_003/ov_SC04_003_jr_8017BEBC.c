@@ -1088,16 +1088,13 @@ void func_8017EE80(s32 param_1, s32 param_2)
 {
 
     s16 quad[4][4];
-    u32 buf[2];
+    Rot1CDC ofs;
     s32 p, flag;
     s32 iVar1;
     s32 iVar2;
-    u32 *bufPtr;
     s32 fp;
     s32 ang;
     s32 ang2;
-    s32 packed0;
-    s32 packed1;
     s32 y0;
     s32 y1;
     s32 otz;
@@ -1111,32 +1108,29 @@ void func_8017EE80(s32 param_1, s32 param_2)
         iVar1 = rsin((param_2 << 11) / 30);
         iVar2 = (iVar1 << 8) >> 12;
         ang = param_2 << 4;
-        bufPtr = buf;
 
         for (; fp < 6; ) {
-            func_8012B0B4(bufPtr, ang, 0x20);
-            packed0 = buf[0];
+            ofs = func_8012B0B4(ang, 0x20);
 
-            quad[0][0] = *(u16 *)(param_1 + 0) + packed0;
-            y0 = packed0 >> 16;
+            quad[0][0] = *(u16 *)(param_1 + 0) + ofs.a;
+            y0 = ofs.b;
             quad[0][1] = *(u16 *)(param_1 + 2);
             quad[0][2] = *(u16 *)(param_1 + 4) + y0;
 
-            quad[2][0] = *(u16 *)(param_1 + 0) + (((s16)packed0 * (iVar1 * 3 + 0x1000)) >> 12);
+            quad[2][0] = *(u16 *)(param_1 + 0) + ((ofs.a * (iVar1 * 3 + 0x1000)) >> 12);
             quad[2][1] = *(u16 *)(param_1 + 2) - iVar2;
             quad[2][2] = *(u16 *)(param_1 + 4) + ((y0 * (iVar1 * 3 + 0x1000)) >> 12);
 
             ang2 = ang + 0x2AA;
-            func_8012B0B4(bufPtr, ang2, 0x20);
+            ofs = func_8012B0B4(ang2, 0x20);
 
-            packed1 = buf[0];
 
-            quad[1][0] = *(u16 *)(param_1 + 0) + packed1;
-            y1 = packed1 >> 16;
+            quad[1][0] = *(u16 *)(param_1 + 0) + ofs.a;
+            y1 = ofs.b;
             quad[1][1] = *(u16 *)(param_1 + 2);
             quad[1][2] = *(u16 *)(param_1 + 4) + y1;
 
-            quad[3][0] = *(u16 *)(param_1 + 0) + (((s16)packed1 * (iVar1 * 3 + 0x1000)) >> 12);
+            quad[3][0] = *(u16 *)(param_1 + 0) + ((ofs.a * (iVar1 * 3 + 0x1000)) >> 12);
             quad[3][1] = *(u16 *)(param_1 + 2) - iVar2;
             quad[3][2] = *(u16 *)(param_1 + 4) + ((y1 * (iVar1 * 3 + 0x1000)) >> 12);
 
@@ -2330,9 +2324,8 @@ void func_80181518(s32 param_1) {
     extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
     s32 iVar1;
     VECTOR in;
-    s32 out[2];
+    Rot1CDC rot;
     s32 t;
-    s32 o;
 
     iVar1 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.p = iVar1;
@@ -2354,18 +2347,17 @@ void func_80181518(s32 param_1) {
     HIH(in.vy) -= 0x20;
     in.vx = (aD80126B5C_w);
     in.vz = D_80126B64;
-    func_8012B77C(out, param_1 + 4, &in);
+    rot = func_8012B77C(&((Unkstruct_801202A0 *)param_1)->unk4, (HiLo32 *)&in);
 
-    o = out[0];
     t = CAST_SIGN(u16, param_1, 0x70) & 0xF;
     switch (t) {
     case 0:
-        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk10.u = (s16)o;
+        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk10.u = rot.a;
         break;
     case 1:
-        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk10.u = (s16)o;
+        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk10.u = rot.a;
     case 3:
-        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk12.u = (s16)(o >> 16);
+        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk12.u = rot.b;
         break;
     case 2:
         break;

@@ -1317,16 +1317,13 @@ void func_80180894(s32 param_1, s32 param_2)
 {
 
     s16 quad[4][4];
-    u32 buf[2];
+    Rot1CDC ofs;
     s32 p, flag;
     s32 iVar1;
     s32 iVar2;
-    u32 *bufPtr;
     s32 fp;
     s32 ang;
     s32 ang2;
-    s32 packed0;
-    s32 packed1;
     s32 y0;
     s32 y1;
     s32 otz;
@@ -1340,32 +1337,29 @@ void func_80180894(s32 param_1, s32 param_2)
         iVar1 = rsin((param_2 << 11) / 30);
         iVar2 = (iVar1 << 8) >> 12;
         ang = param_2 << 4;
-        bufPtr = buf;
 
         for (; fp < 6; ) {
-            func_8012B0B4(bufPtr, ang, 0x20);
-            packed0 = buf[0];
+            ofs = func_8012B0B4(ang, 0x20);
 
-            quad[0][0] = *(u16 *)(param_1 + 0) + packed0;
-            y0 = packed0 >> 16;
+            quad[0][0] = *(u16 *)(param_1 + 0) + ofs.a;
+            y0 = ofs.b;
             quad[0][1] = *(u16 *)(param_1 + 2);
             quad[0][2] = *(u16 *)(param_1 + 4) + y0;
 
-            quad[2][0] = *(u16 *)(param_1 + 0) + (((s16)packed0 * (iVar1 * 3 + 0x1000)) >> 12);
+            quad[2][0] = *(u16 *)(param_1 + 0) + ((ofs.a * (iVar1 * 3 + 0x1000)) >> 12);
             quad[2][1] = *(u16 *)(param_1 + 2) - iVar2;
             quad[2][2] = *(u16 *)(param_1 + 4) + ((y0 * (iVar1 * 3 + 0x1000)) >> 12);
 
             ang2 = ang + 0x2AA;
-            func_8012B0B4(bufPtr, ang2, 0x20);
+            ofs = func_8012B0B4(ang2, 0x20);
 
-            packed1 = buf[0];
 
-            quad[1][0] = *(u16 *)(param_1 + 0) + packed1;
-            y1 = packed1 >> 16;
+            quad[1][0] = *(u16 *)(param_1 + 0) + ofs.a;
+            y1 = ofs.b;
             quad[1][1] = *(u16 *)(param_1 + 2);
             quad[1][2] = *(u16 *)(param_1 + 4) + y1;
 
-            quad[3][0] = *(u16 *)(param_1 + 0) + (((s16)packed1 * (iVar1 * 3 + 0x1000)) >> 12);
+            quad[3][0] = *(u16 *)(param_1 + 0) + ((ofs.a * (iVar1 * 3 + 0x1000)) >> 12);
             quad[3][1] = *(u16 *)(param_1 + 2) - iVar2;
             quad[3][2] = *(u16 *)(param_1 + 4) + ((y1 * (iVar1 * 3 + 0x1000)) >> 12);
 
@@ -2122,27 +2116,23 @@ s32 func_80181F80(s32 a0) {
 void func_80182074(s32 a0) {
     u8 *p;
     s16 *self4;
-    u32 *sc;
     s32 i;
-    s32 ang;
     s16 v10[4];
     s16 v18[4];
-    s32 sp20[2];
+    Rot1CDC ofs;
 
     i = 0;
     p = guess_g_ObjectTable;
     self4 = (s16 *)(a0 + 4);
-    sc = (u32 *)sp20;
     do {
         if ((*(u16 *)p == 0x1DC) && ((u8 *)a0 != p)) {
             if (func_8012BC60((VECTOR *)self4, (VECTOR *)(p + 4)) < 0x900) {
-                ang = func_8012B6D4(self4, (s16 *)(p + 4));
-                func_8012B0B4(sc, ang, 0x31);
+                ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0x31);
                 v18[0] = *(u16 *)(p + 6);
                 v18[1] = *(u16 *)(p + 0xA);
                 v18[2] = *(u16 *)(p + 0xE);
-                v18[0] += sp20[0];
-                v18[2] += sp20[0] >> 16;
+                v18[0] += ofs.a;
+                v18[2] += ofs.b;
                 v10[0] = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3A;
                 v10[1] = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3E;
                 v10[2] = ((Unkstruct_801202A0 *)a0)->unk38.h.unk42;

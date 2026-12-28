@@ -291,7 +291,7 @@ void func_8018C2D8(void *arg)
             ((Unkstruct_801202A0 *)s1)->unk4.i.hi.u = buf[0];
             ((Unkstruct_801202A0 *)s1)->unk8.i.hi.u = buf[1];
             ((Unkstruct_801202A0 *)s1)->unkC.i.hi.u = buf[2];
-            func_8012B77C((s32)buf, (s32)(s1 + 4), (s32)D_80126B5C);
+            ((void (*)(void *, HiLo32 *, HiLo32 *))func_8012B77C)(buf, (HiLo32 *)(s1 + 4), (HiLo32 *)D_80126B5C);
             w = *(s32 *)buf;
             ((Unkstruct_801202A0 *)s1)->unk20.h->unk10.w.unk10.u = (u16)w;
             ((Unkstruct_801202A0 *)s1)->unk20.h->unk10.w.unk12.u = (u16)(w >> 16);
@@ -427,7 +427,7 @@ void func_8018C2D8(void *arg)
             ((Unkstruct_801202A0 *)s1)->unk4.i.hi.u = buf[0];
             ((Unkstruct_801202A0 *)s1)->unk8.i.hi.u = buf[1];
             ((Unkstruct_801202A0 *)s1)->unkC.i.hi.u = buf[2];
-            func_8012B77C((s32)buf, (s32)(s1 + 4), (s32)D_80126B5C);
+            ((void (*)(void *, HiLo32 *, HiLo32 *))func_8012B77C)(buf, (HiLo32 *)(s1 + 4), (HiLo32 *)D_80126B5C);
             w = *(s32 *)buf;
             ((Unkstruct_801202A0 *)s1)->unk20.h->unk10.w.unk10.u = (u16)w;
             ((Unkstruct_801202A0 *)s1)->unk20.h->unk10.w.unk12.u = (u16)(w >> 16);

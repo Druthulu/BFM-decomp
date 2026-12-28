@@ -546,24 +546,22 @@ void func_80182D88(s32 arg0) {
     u8 *p;
     s32 i;
     s16 *self4;
-    u32 *sc;
     s16 v10[4];  /* sp+0x10 */
     s16 v18[4];  /* sp+0x18 */
-    s32 sp20[2]; /* sp+0x20 */
+    Rot1CDC ofs;
 
     p = guess_g_ObjectTable;
     i = 0;
     self4 = (s16 *)(arg0 + 4);
-    sc = (u32 *)sp20;
     do {
         if (((Unkstruct_801202A0 *)p)->unk0 != 0 && ((Unkstruct_801202A0 *)p)->unk58 != 0 && (u8 *)arg0 != p) {
             if (func_8012BC60((void *)self4, (void *)(p + 4)) < 0x1000) {
-                func_8012B0B4(sc, func_8012B6D4(self4, (s16 *)(p + 4)), 0x41);
+                ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0x41);
                 v18[0] = ((Unkstruct_801202A0 *)p)->unk4.i.hi.u;
                 v18[1] = ((Unkstruct_801202A0 *)p)->unk8.i.hi.u;
                 v18[2] = ((Unkstruct_801202A0 *)p)->unkC.i.hi.u;
-                v18[0] += sp20[0];
-                v18[2] += sp20[0] >> 16;
+                v18[0] += ofs.a;
+                v18[2] += ofs.b;
                 v10[0] = ((Unkstruct_801202A0 *)arg0)->unk38.h.unk3A;
                 v10[1] = ((Unkstruct_801202A0 *)arg0)->unk38.h.unk3E;
                 v10[2] = ((Unkstruct_801202A0 *)arg0)->unk38.h.unk42;

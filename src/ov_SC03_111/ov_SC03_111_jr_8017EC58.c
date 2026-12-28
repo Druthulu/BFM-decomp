@@ -1790,16 +1790,16 @@ s32 a0;
 
 void func_80183404(void *a0) {
     s32 sp10[4];  /* 0x10: the func_8012B77C "to" record — fields at +0x2/+0x6/+0xA */
-    s32 sp20[2];  /* 0x20: the 8-byte out buffer */
-    s32 t;
+    Rot1CDC rot;
+    s32 yaw;
 
     *(s16 *)((s32)sp10 + 0x2) = guess_g_ActiveCamera->unk5C;
     { s32 *q = &guess_g_ActiveCamera->unk60; *(s16 *)((s32)sp10 + 0x6) = *q; }
     { s32 *q = &guess_g_ActiveCamera->unk64; *(s16 *)((s32)sp10 + 0xA) = *q; }
-    func_8012B77C((s32)sp20, (s32)a0 + 4, (s32)sp10);
-    t = sp20[0];
-    *(s16 *)(*(s32 *)((s32)a0 + 0x20) + 0x10) = t;
-    *(s16 *)(*(s32 *)((s32)a0 + 0x20) + 0x12) = t >> 16;
+    rot = func_8012B77C((HiLo32 *)(a0 + 4), (HiLo32 *)sp10);
+    yaw = rot.b;
+    *(s16 *)(*(s32 *)((s32)a0 + 0x20) + 0x10) = rot.a;
+    *(s16 *)(*(s32 *)((s32)a0 + 0x20) + 0x12) = yaw;
     ((void (*)(void *))D_801B1D20[*(u16 *)((s32)a0 + 2)])(a0);
 }
 
@@ -1948,14 +1948,12 @@ void func_80183844(s32 a0)
 
 void func_801839EC(void *a0) {
     extern u8 D_80126B5C;
-    s32 sp10[2];
-    s32 t;
+    Rot1CDC rot;
     u16 v;
 
-    func_8012B77C((s32)sp10, (s32)a0 + 4, (s32)&D_80126B5C);
-    t = sp10[0];
-    ((RenderHead *)*(s32 *)((s32)a0 + 0x20))->unk10.w.unk12.s = t >> 16;
-    ((RenderHead *)*(s32 *)((s32)a0 + 0x20))->unk10.w.unk10.s = t;
+    rot = func_8012B77C(&((Unkstruct_801202A0 *)a0)->unk4, (HiLo32 *)&D_80126B5C);
+    ((RenderHead *)*(s32 *)((s32)a0 + 0x20))->unk10.w.unk12.s = rot.b;
+    ((RenderHead *)*(s32 *)((s32)a0 + 0x20))->unk10.w.unk10.s = rot.a;
     v = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - 8;
     ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = v;
     if (((Unkstruct_801202A0 *)a0)->unk88.w.unk8A - (s16)v >= 0x81) {

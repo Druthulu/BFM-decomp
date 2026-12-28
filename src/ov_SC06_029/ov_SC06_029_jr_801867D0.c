@@ -427,8 +427,8 @@ s32 func_8018743C(void) {
     s16 sv[4];               /* sp+0x40 */
     Pair16 from;     /* sp+0x48 */
     Pair16 to;       /* sp+0x58 */
-    s32 ang[2];              /* sp+0x68 */
-    s32 w;
+    Rot1CDC rot;
+    s32 yaw;
     s32 n;
 
     if (((Unkstruct_801202A0 *)D_801DFF88)->unk34 == 0) {
@@ -444,12 +444,11 @@ s32 func_8018743C(void) {
         to.x.vy = sv[0];
         to.x.pad = sv[1];
         to.y.vy = sv[2];
-        func_8012B77C((s32)ang, (s32)&from, (s32)&to);
-
-        w = ang[0];
-        ((Unkstruct_8001C9D0 *)*(s32 *)(D_801DFF88 + 0x20))->head.unk10.w.unk12.u = w >> 16;
-        sv[0] = w;
-        sv[1] = w >> 16;
+        rot = func_8012B77C((HiLo32 *)&from, (HiLo32 *)&to);
+        yaw = rot.b;
+        ((Unkstruct_8001C9D0 *)*(s32 *)(D_801DFF88 + 0x20))->head.unk10.w.unk12.u = yaw;
+        sv[0] = rot.a;
+        sv[1] = yaw;
         sv[2] = 0;
         vec[0] = 0;
         vec[1] = -0x100000;

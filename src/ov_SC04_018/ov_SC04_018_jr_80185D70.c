@@ -333,7 +333,7 @@ s32 func_80186460(s32 a0) {
 
     D_800B9A15 = 1;
     guess_g_ActiveMenu = 4;
-    guess_g_OpenMenuId = 3;
+    guess_g_OpenMenuId.unk0 = 3;
     func_ptr = func_801864AC;
     guess_g_MenuStep = 0;
     D_80115126 = (s16)a0;

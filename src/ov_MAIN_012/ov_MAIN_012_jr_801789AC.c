@@ -406,7 +406,7 @@ void func_8017C008(s32 a0, s32 a1) {
 
     D_800B9A15 = 1;
     guess_g_ActiveMenu = 5;
-    guess_g_OpenMenuId = 4;
+    guess_g_OpenMenuId.unk0 = 4;
     func_ptr = func_8017C080;
     D_80115126 = a0;
     D_801857F0 = a1;

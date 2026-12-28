@@ -543,14 +543,14 @@ void func_8017E32C(void *a0) {
 }
 
 void func_8017E3B8(s32 a0) {
-    s32 sp10[2];
-    s32 t;
+    Rot1CDC rot;
+    s32 yaw;
     s32 r;
 
-    ((void (*)(s32 *, s32, s32))func_8017E8D8)(sp10, a0, a0 + 0x102);
-    t = sp10[0];
-    ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.w.unk10.s = t;
-    r = guess_GetAngleStepToward(((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.w.unk12.s, t >> 16,
+    rot = func_8017E8D8(a0, a0 + 0x102);
+    yaw = rot.b;
+    ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.w.unk10.s = rot.a;
+    r = guess_GetAngleStepToward(((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.w.unk12.s, yaw,
                       *(s16 *)(a0 + 0xFE));
     ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.w.unk12.u =
         ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.w.unk12.u + r;
@@ -575,23 +575,23 @@ void func_8017E3B8(s32 a0) {
 
 void func_8017E4B4(s32 a0) {
     s16 sp10[4];
-    s32 sp18[2];
+    Rot1CDC ofs;
+    Rot1CDC rot;
+    s32 yaw;
     s16 r;
-    s32 t;
     s32 u;
 
     r = rand();
-    func_8012B0B4((u32 *)sp18, (s16)(r % 4095), (s16)(r % 128) + 0xC0);
+    ofs = func_8012B0B4((s16)(r % 4095), (s16)(r % 128) + 0xC0);
 
-    t = sp18[0];
     sp10[1] = -0x30;
-    sp10[0] = t;
-    sp10[2] = t >> 16;
-    ((void (*)(s32 *, s32, s32))func_8017E8D8)(sp18, a0, (s32)sp10);
+    sp10[0] = ofs.a;
+    sp10[2] = ofs.b;
+    rot = func_8017E8D8(a0, (s32)sp10);
+    yaw = rot.b;
 
-    u = sp18[0];
-    ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.w.unk10.s = u;
-    ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.w.unk12.s = u >> 16;
+    ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.w.unk10.s = rot.a;
+    ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.w.unk12.s = yaw;
     func_8012B200((void *)a0);
     func_8012B370(a0);
     guess_SetForwardVelocity(a0, CAST_WIDTH(s32, a0, 0xE4) + 0xFFFE0000);
@@ -603,12 +603,12 @@ void func_8017E4B4(s32 a0) {
 #include "common.h"
 
 void func_8017E5C0(s32 a0) {
-    s32 sp10[2];
+    Rot1CDC rot;
+    s32 yaw;
     s32 s0 = a0;
     s16 lim;
     s16 y;
     s32 r;
-    s32 t;
 
     switch (CAST_WIDTH(u16, s0, 0x34)) {
     case 0:
@@ -640,10 +640,10 @@ void func_8017E5C0(s32 a0) {
         }
         return;
     case 2:
-        ((void (*)(s32 *, s32, s32))func_8017E8D8)(sp10, s0, (s32)D_80183D84);
-        t = sp10[0];
-        ((Unkstruct_80126B58 *)s0)->unk20.m->head.unk10.w.unk10.s = t;
-        ((Unkstruct_80126B58 *)s0)->unk20.m->head.unk10.w.unk12.s = t >> 16;
+        rot = func_8017E8D8(s0, (s32)D_80183D84);
+        yaw = rot.b;
+        ((Unkstruct_80126B58 *)s0)->unk20.m->head.unk10.w.unk10.s = rot.a;
+        ((Unkstruct_80126B58 *)s0)->unk20.m->head.unk10.w.unk12.s = yaw;
         guess_SetForwardVelocity(s0, CAST_WIDTH(s32, s0, 0xE4) + 0xFFF80000);
         func_8012CBF4(s0);
         if (func_8017E8AC(s0) == 1) {
@@ -722,7 +722,7 @@ Rot1CDC func_8017E8D8(Unkstruct_801202A0 *obj, SVECTOR *ofs) {
     target[0].i.hi.u = pos->vx + ofs->vx;
     obj->extD.kSC02_035_80183258.unk100 = target[1].i.hi.u = pos->vy + ofs->vy;
     target[2].i.hi.u = pos->vz + ofs->vz;
-    return ((Rot1CDC (*)(HiLo32 *, HiLo32 *))func_8012B77C)((HiLo32 *)&obj->unk4, target);
+    return func_8012B77C(&obj->unk4, target);
 }
 
 #define SHARED_FN func_8017E9A8

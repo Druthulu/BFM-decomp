@@ -1748,11 +1748,9 @@ void func_80180C1C(s32 a0) {
  *  2. do-while with `i++` BEFORE `p += 0x10C` — strength_reduce puts the reduced
  *     giv's addiu immediately before its biv's increment, giving the target's
  *     `addiu $s4,$s4,1` / `addiu $s2,$s2,0x10C` / (delay) `addiu $s0,$s0,0x10C`.
- *  3. `self4` and `sc` are REAL pre-loop locals, declared in the order
- *     (p, i, self4, sc) — that is the preheader emission order $s0/$s4/$s5/$s6
+ *  3. `self4` is a REAL pre-loop local, declared after p and i:
+ *     that is the preheader emission order $s0/$s4/$s5
  *     (§190-A: source biv inits, then hoisted invariants, then reduced-giv inits).
- *  4. `s32 sp20[2]` — an EIGHT-byte func_8012B0B4 output buffer, the fleet's
- *     canonical shape; the >>16 half is read back as an arithmetic shift.
  */
 
 struct Vec;
@@ -1762,13 +1760,11 @@ s32 func_80180C88(s32 param_1)
 
     u8 *p;
     s16 *self4;
-    u32 *sc;
     s32 i;
     s32 st;
-    s32 ang;
     s16 v10[4];  /* sp+0x10 */
     s16 v18[4];  /* sp+0x18 */
-    s32 sp20[2]; /* sp+0x20 — func_8012B0B4 output */
+    Rot1CDC ofs;
 
     st = func_8012CBA4(param_1);
     if ((st & 0xff) == 2) {
@@ -1790,17 +1786,15 @@ s32 func_80180C88(s32 param_1)
     p = guess_g_ObjectTable;
     i = 0;
     self4 = (s16 *)(param_1 + 4);
-    sc = (u32 *)sp20;
     do {
         if (((Unkstruct_801202A0 *)p)->unk0 != 0 && ((Unkstruct_801202A0 *)p)->unk58 != 0 && (u8 *)param_1 != p) {
             if (func_8012BC60((VECTOR *)self4, (VECTOR *)(p + 4)) < 0x2400) {
-                ang = func_8012B6D4(self4, (s16 *)(p + 4));
-                func_8012B0B4(sc, ang, 0x61);
+                ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0x61);
                 v18[0] = ((Unkstruct_801202A0 *)p)->unk4.i.hi.u;
                 v18[1] = ((Unkstruct_801202A0 *)p)->unk8.i.hi.u;
                 v18[2] = ((Unkstruct_801202A0 *)p)->unkC.i.hi.u;
-                v18[0] += sp20[0];
-                v18[2] += sp20[0] >> 16;
+                v18[0] += ofs.a;
+                v18[2] += ofs.b;
                 v10[0] = ((Unkstruct_801202A0 *)param_1)->unk38.h.unk3A;
                 v10[1] = ((Unkstruct_801202A0 *)param_1)->unk38.h.unk3E;
                 v10[2] = ((Unkstruct_801202A0 *)param_1)->unk38.h.unk42;

@@ -611,15 +611,9 @@ out:
  *     (delay) `addiu $s2,$s2,0x10C`. A `for (i = 0; i < 0x60; i++)` with `p += 0x10C`
  *     last puts the giv add first and swaps the pair.
  *
- *  4. `self4` and `sc` are REAL pre-loop locals, in that order. Both are loop
- *     invariants; written inline as `(s16 *)(a0 + 4)` / `(unsigned int *)sp20` at the
- *     call, combine folds the address straight into the argument move
- *     (`addiu $a0,$sp,0x20`) and the target's `$s6 = $sp + 0x20` hoist never happens.
- *     Assigning them in a *different basic block* from their uses is what keeps the
- *     pseudos alive; the declaration ORDER (p, i, self4, sc) is what gives
- *     $s2/$s4/$s5/$s6 in the target's prologue emission order.
+ *  4. `self4` is a REAL pre-loop local, a loop invariant.
  *
- *  5. `s16 y` (a SHORT local), and `s32 sp20[2]` (an EIGHT-byte scratch).
+ *  5. `s16 y` (a SHORT local).
  *     - The short local is why `y` gets a second pseudo: gcc-2.7.2 emits
  *       `(set (reg:HI B) (subreg:HI (reg:SI A)))` for the HImode assignment, i.e. the
  *       target's `addu $a1,$a0,$zero` in the branch delay slot, with the two `- 0x60`
@@ -630,38 +624,34 @@ out:
  *       That is exactly why the func_8012B0B4 buffer is 8 bytes, not 16: 0x10 + 8
  *       (v10) + 8 (v18) + 8 (sp20) + 4 (dead) rounds to 0x30 = the target's first
  *       saved-register slot. 8 bytes also matches the fleet's canonical shape for a
- *       func_8012B0B4 output buffer (`unsigned int buf[2]`).
+ *       func_8012B0B4 output buffer (one Rot1CDC).
  */
 
 void func_80185DA8(s32 a0) {
 
     u8 *p;
     s16 *self4;
-    u32 *sc;
     s32 i;
     s16 y;
     s32 z;
-    s32 ang;
     s16 v10[4];  /* sp+0x10 */
     s16 v18[4];  /* sp+0x18 */
-    s32 sp20[2]; /* sp+0x20 — func_8012B0B4 output */
+    Rot1CDC ofs;
 
     p = guess_g_ObjectTable;
     i = 0;
     self4 = (s16 *)(a0 + 4);
-    sc = (u32 *)sp20;
     do {
         if ((u8 *)a0 != p) {
             switch (*(u16 *)p) {
             case 0x27A:
                 if (func_8012BC60((void *)self4, (void *)(p + 4)) < 0x6400) {
-                    ang = func_8012B6D4(self4, (s16 *)(p + 4));
-                    func_8012B0B4(sc, ang, 0xA1);
+                    ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0xA1);
                     v18[0] = *(u16 *)(p + 6);
                     v18[1] = *(u16 *)(p + 0xA);
                     v18[2] = *(u16 *)(p + 0xE);
-                    v18[0] += sp20[0];
-                    v18[2] += sp20[0] >> 16;
+                    v18[0] += ofs.a;
+                    v18[2] += ofs.b;
                     v18[1] = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
                     v10[0] = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3A;
                     v10[1] = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3E;

@@ -55,7 +55,7 @@ void func_801E2980(s32 arg0, s32 arg1)
 
     D_800B9A15 = 1;
     guess_g_ActiveMenu = 5;
-    guess_g_OpenMenuId = 4;
+    guess_g_OpenMenuId.unk0 = 4;
     D_80115126 = arg0;
     D_801EA958 = arg1;
     D_801EA954 = arg1;

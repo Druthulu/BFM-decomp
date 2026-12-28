@@ -523,46 +523,14 @@ void func_8017DF74(s32 a0, s32 a1)
 // (src/ov_SC07_009/ov_SC07_009_jr_8017AE2C.c:4092-4102) — same five tests, same
 // literals; ours differs only in setting D_801C79CC and RETURNING from the arm.
 //
-// FOUR LOAD-BEARING LEVERS (do NOT "clean these up" — each was byte-measured):
-//
-//  (1) §249 asm-INITIALISATION of the record base.  `__asm__("la %0, D_800A5E88" : "=r"(p))`
-//      gives one pseudo whose single SET is ASM_OPERANDS, so it is never CONSTANT_P: no
-//      REG_EQUIV, update_equiv_regs' absolute fold stays blocked, and the three first-field
-//      stores keep the target's base-relative `sw $v0,0/0x10/0x20($s0)` form.  A plain
-//      `s32 *p = &D_800A5E88;` const-folds the +0x10/+0x20 stores back to
-//      `lui $at; sw %lo(D_800A5E98)($at)` (+2 ins each) — measured, closeness 45.
-//
-//  (2) §385 PRIORITY-DONOR inputs on that same asm.  The `la` insn is dependence-free, so
-//      sched1 hoists it to the top of the block (it landed before the `jalr`, closeness 66).
-//      The dead `"r"(x0),"r"(y0),"r"(z0)` inputs release it only after the three `lh`s, and
-//      the dead `"r"(ab)` input additionally releases it after the next call's $a1 setup —
-//      which is what pulls `addu $a0,$s1,$zero` / `addiu $a1,$s2,0x8` ahead of the loads
-//      (target idx 59-60).  Dropping just `"r"(ab)` costs 8 instructions of rotation.
-//
-//  (3) $a0/$a1 PINS (aa/ab) give the second func_800139C8 call's argument copies a source
-//      statement — hence an early LUID and an addressable name for lever (2).  The call's
-//      own copies degenerate to self-moves and are deleted, so this is zero bytes.
-//
-//  (4) §385 donor asm for the pointer bump.  `p += 0x20; guess_SetFlatLightOrDefault(2, p);` is folded by
-//      combine into a single `addiu $a1,$s0,0x20` (-1 ins); spelling the bump as a one-
-//      instruction asm keeps `addiu $s0,$s0,0x20` + `addu $a1,$s0,$zero`, and its dead
-//      `"r"(aa)` input orders it AFTER `addiu $a0,$zero,0x2` (target idx 99-100).
-//      The trailing zero-byte use-barrier keeps p live so the bump cannot be dead-coded.
 #include "common.h"
 
 extern s32 guess_TestGameFlag(s32 arg);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 
 void func_8017DFB8(void *a0) {
-    u8 *p;
-    u8 *tbl;
-    register s32 aa __asm__("$4");  // !FAKE: pin $4 — gives `aa = idx` (the second call's a0 copy) an early LUID that cse would otherwise fold away, and makes `aa = 2` the asm input in $a0 (P36 S105 f6 minimum-lever) wall:cse-copy-merge
-    u8 *ab;
     s32 idx;
     s16 v[3];
-    s32 x0, y0, z0;
-    s32 x1, y1, z1;
-    s32 x2, y2, z2;
 
     if ((u8)guess_TestGameFlag(0x123) != 0 && (s16)func_8002AE60() == 0 &&
         ((s16)func_80014C54(0, 0, 0x800) != 0 || (s16)func_80014C54(0, 0, 0x40) != 0) &&
@@ -573,30 +541,21 @@ void func_8017DFB8(void *a0) {
     }
     D_801882B8[*(u16 *)((u8 *)a0 + 2)](a0);
     idx = func_8012A758();
-    tbl = D_80187C60;
-    func_800139C8(idx, tbl, v);
-    aa = idx;
-    ab = tbl + 8;
-    x0 = v[0]; y0 = v[1]; z0 = v[2];
-    __asm__("la %0, D_800A5E88" : "=r"(p) : "r"(x0), "r"(y0), "r"(z0), "r"(ab));  // !FAKE: instruction la — cse find_best_addr (cse.c:2622) folds (plus p K) to the absolute symbol whenever p is a known constant; the dead inputs place it after the lh loads (sched1 LUID) (P36 S105 f6 minimum-lever) wall:no-c-spelling
-    ((GsF_LIGHT *)p)->vx = x0;
-    D_800A5E8C = y0;
-    D_800A5E90 = z0;
-    func_800139C8(aa, ab, v);
-    x1 = v[0]; y1 = v[1]; z1 = v[2];
-    ((GsF_LIGHT *)p + 1)->vx = x1;
-    D_800A5E9C = y1;
-    D_800A5EA0 = z1;
-    func_800139C8(idx, tbl + 0x10, v);
-    x2 = v[0]; y2 = v[1]; z2 = v[2];
-    ((GsF_LIGHT *)p + 2)->vx = x2;
-    D_800A5EAC = y2;
-    D_800A5EB0 = z2;
-    guess_SetFlatLightOrDefault(0, p);
-    guess_SetFlatLightOrDefault(1, p + 0x10);
-    aa = 2;
-    __asm__("addiu %0,%1,0x20" : "=r"(p) : "0"(p), "r"(aa));  // !FAKE: instruction addiu — combine folds `p += 0x20; f(2, p)` into `addiu a1,s0,32` unless a CALL_INSN separates add and copy (combine.c:929); the "r"(aa) input orders it after `li a0,2` (P36 S105 f6 minimum-lever) wall:no-c-spelling
-    guess_SetFlatLightOrDefault(aa, p);
+    func_800139C8(idx, D_80187C60, v);
+    D_800A5E88[0].vx = v[0];
+    D_800A5E8C = v[1];
+    D_800A5E90 = v[2];
+    func_800139C8(idx, &D_80187C60[8], v);
+    D_800A5E88[1].vx = v[0];
+    D_800A5E9C = v[1];
+    D_800A5EA0 = v[2];
+    func_800139C8(idx, &D_80187C60[16], v);
+    D_800A5E88[2].vx = v[0];
+    D_800A5EAC = v[1];
+    D_800A5EB0 = v[2];
+    guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
+    guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
+    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
 }
 
 

@@ -533,7 +533,6 @@ extern u8  D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");    /* cano
 
 void func_80182ECC(s32 p) {
     s32 vec[3];
-    s32 out[2];
     s32 e;
     s32 r;
 
@@ -577,10 +576,9 @@ void func_80182ECC(s32 p) {
         vec[0] = aD80126B5C_w;
         vec[1] = D_80126B60 - 0x480000;
         vec[2] = D_80126B64;
-        func_8012B77C(out, (s32)&((Unkstruct_801202A0 *)p)->unk64->unk4, vec);
-        ((Unkstruct_801202A0 *)p)->blkDC.f.extC.kSC06_024_8018337C.unkE0 = out[0];
-        func_80183408(CAST_WIDTH(s16, p, 0xE0), (u16 *)(((Unkstruct_801202A0 *)p)->unk20.p + 0x10), 0x20);
-        func_80183408(*(s16 *)(p + 0xE2), (u16 *)(((Unkstruct_801202A0 *)p)->unk20.p + 0x12), 0x20);
+        ((Unkstruct_801202A0 *)p)->blkDC.f.extC.kSC06_024_8018337C.unkE0 = func_8012B77C(&((Unkstruct_801202A0 *)p)->unk64->unk4, (HiLo32 *)vec);
+        func_80183408(((Unkstruct_801202A0 *)p)->blkDC.f.extC.kSC06_024_8018337C.unkE0.a, (u16 *)(((Unkstruct_801202A0 *)p)->unk20.p + 0x10), 0x20);
+        func_80183408(((Unkstruct_801202A0 *)p)->blkDC.f.extC.kSC06_024_8018337C.unkE0.b, (u16 *)(((Unkstruct_801202A0 *)p)->unk20.p + 0x12), 0x20);
         if (((Unkstruct_801202A0 *)p)->extD.kSC06_024_8018337C.unk102 != 0) {
             ((Unkstruct_801202A0 *)p)->extD.kSC06_024_8018337C.unk102 = ((Unkstruct_801202A0 *)p)->extD.kSC06_024_8018337C.unk102 - 1;
         } else {

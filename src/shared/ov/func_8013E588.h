@@ -6,7 +6,7 @@ void func_8013E588(void * _arg0)
     if (func_800D0EC4() == 0) {
         D_800B9A15 = 1;
         guess_g_ActiveMenu = 2;
-        guess_g_OpenMenuId = 1;
+        guess_g_OpenMenuId.unk0 = 1;
         guess_g_MenuStep = 0;
         D_8011DB24 = func_80141874;
     }

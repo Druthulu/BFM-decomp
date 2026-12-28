@@ -319,18 +319,18 @@ void func_801842B4(s32 a0)
 
 void func_80184318(void *a0) {
     s16 arrA[8];
-    s32 bufB[2];
+    Rot1CDC rot;
+    s32 yaw;
     Unkstruct_80126948 *base;
-    s32 t;
 
     base = guess_g_ActiveCamera;
     arrA[1] = base->unk5C;
     arrA[3] = base->unk60;
     arrA[5] = base->unk64;
-    func_8012B77C((s32)bufB, (s32)a0 + 4, (s32)arrA);
-    t = bufB[0];
-    *(s16 *)(*(s32 *)(a0 + 0x20) + 0x10) = t;
-    *(s16 *)(*(s32 *)(a0 + 0x20) + 0x12) = t >> 16;
+    rot = func_8012B77C((HiLo32 *)(a0 + 4), (HiLo32 *)arrA);
+    yaw = rot.b;
+    *(s16 *)(*(s32 *)(a0 + 0x20) + 0x10) = rot.a;
+    *(s16 *)(*(s32 *)(a0 + 0x20) + 0x12) = yaw;
     D_801A8BFC[*(u16 *)((s32)a0 + 2)](a0);
 }
 
@@ -482,12 +482,12 @@ void func_80184758(s32 a0)
 extern u8 D_80126B5C;
 
 void func_80184900(s32 a0) {
-    s32 buf;
+    Rot1CDC rot;
     u16 u;
 
-    func_8012B77C((s32)&buf, a0 + 4, (s32)&D_80126B5C);
-    ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = buf >> 16;
-    ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk10.u = buf;
+    rot = func_8012B77C(&((Unkstruct_801202A0 *)a0)->unk4, (HiLo32 *)&D_80126B5C);
+    ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = rot.b;
+    ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk10.u = rot.a;
     u = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
     u = u - 8;
     ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = u;

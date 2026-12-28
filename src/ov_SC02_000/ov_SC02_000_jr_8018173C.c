@@ -2020,13 +2020,13 @@ void func_801861D8(s32 a0) {
 
 #include "common.h"
 
-extern void func_8012B0B4(u32 *param_1, int param_2, int param_3);
+extern Rot1CDC func_8012B0B4(s32 angle, s32 speed);
 
 void func_8018626C(void) {
     s32 *ctr = &D_801270D0;
     struct S8012C658 pkt;
     s16 pos[3];
-    s32 buf[2];
+    Rot1CDC ofs;
     s32 angle;
 
     *ctr = *ctr + 1;
@@ -2036,7 +2036,7 @@ void func_8018626C(void) {
         pos[1] = guess_g_PlayerPosY;
         pos[2] = guess_g_PlayerPosZ;
         angle = ratan2(*(s16 *)D_800D391C - (s16)guess_g_PlayerPosZ, (s16)guess_g_PlayerPosX - *(s16 *)D_800D3918);
-        func_8012B0B4((u32 *)buf, (angle - 0x400) & 0xFFF, 0x110);
+        ofs = func_8012B0B4((angle - 0x400) & 0xFFF, 0x110);
         pkt.unk2.s = -0x1004;
         pkt.unk6.s = 0x2F;
         pkt.unk8.s = 0x400;
@@ -2044,8 +2044,8 @@ void func_8018626C(void) {
         pkt.unkC.s = 0x7FFF;
         pkt.unk10 = 0;
         pkt.unkE.s = 0;
-        pkt.unk0.s = (s16)buf[0];
-        pkt.unk4.s = (s16)(buf[0] >> 16);
+        pkt.unk0.s = ofs.a;
+        pkt.unk4.s = ofs.b;
         if (func_8012C51C(&pkt, 0) != 0) {
             D_801270CC = D_801270CC + 1;
         }

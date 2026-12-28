@@ -383,8 +383,6 @@ src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c	func_8017DC80	pin	delever B t8_tus2	or
 src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c	func_8017E1E8	pin	delever R t8_r2	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) sig:ok(T45) wall:cse-const-fold
 src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c	func_801849AC	pin	delever R t8_r2	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) sig:ok(T45) wall:combine-copy-merge
 src/ov_SC07_006/ov_SC07_006_jr_8017BEBC.c	func_8017D040	pin	delever R t8_r2	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 probe	scratch-pin($4-$7) sig:ok(T45) wall:lreg-copy-pref
-src/ov_SC07_007/ov_SC07_007_jr_8017BEBC.c	func_8017DFB8	instruction	T11 parked (instruction)	delever B t8_rj1 (no lever-free attempt)	singleton(instruction) sig:weak(T45) wall:no-c-spelling
-src/ov_SC07_007/ov_SC07_007_jr_8017BEBC.c	func_8017DFB8	pin	delever B t8_rj1	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) sig:weak(T45) wall:cse-copy-merge
 src/ov_SC07_010/ov_SC07_010_jr_8017AE2C.c	func_80180480	pin	T11 crack G07	delever_search --try best 19/57; T11 wall lreg-v0-local-first	singleton(pin) sig:ok(T45) wall:lreg-priority
 src/ov_SC07_010/ov_SC07_010_jr_8017AE2C.c	func_801810F8	pin	delever R t8_r2	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) sig:ok(T45) wall:lreg-priority
 src/ov_SC07_010/ov_SC07_010_jr_8017AE2C.c	func_801817D0	pin	T11 crack O05x	delever_search --try best 21/68; T11 wall lreg-qty-priority	singleton(pin) sig:weak(T45) wall:lreg-priority
@@ -399,8 +397,6 @@ src/shared/ov/func_80128ED8.h	guess_StepPairSequence	keepalive	T11 crack WH1	del
 src/shared/ov/func_80128ED8.h	guess_StepPairSequence	launder	T11 crack WH1	delever_search --try best 10/3	singleton(launder) sig:ok(T45) wall:combine-copy-merge
 src/shared/ov/func_80128ED8.h	guess_StepPairSequence	pin	delever B headers1	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) sig:ok(T45) wall:cse-copy-merge
 src/shared/ov/func_801298F4.h	func_801298F4	pin	delever B headers1	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) sig:ok(T45) wall:cse-copy-merge
-src/shared/ov/func_8012B0B4.h	func_8012B0B4	instruction	T11 parked (instruction)	delever B headers1 (no lever-free attempt)	singleton(instruction) sig:ok(T45) wall:no-c-spelling
-src/shared/ov/func_8012B0B4.h	func_8012B0B4	pin	T11 parked (instruction)	delever B headers1 (no lever-free attempt)	singleton(pin) sig:ok(T45) wall:no-c-spelling
 src/shared/ov/func_8012B4B8.h	func_8012B4B8	launder	T11 crack G16	delever_search --try best 2/71; T11 wall reload-hardreg-across-call	singleton(launder) sig:ok(T45) wall:reload-reg-choice
 src/shared/ov/func_8012B4B8.h	func_8012B4B8	pin	delever B headers1	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) sig:ok(T45) wall:lreg-priority
 src/shared/ov/func_8012B8E4.h	guess_TurnStepToTarget	pin	T11 crack W50x	delever_search --try best 25/9+32; T11 wall lreg-qty-priority	singleton(pin) sig:ok(T45) wall:lreg-priority
@@ -415,7 +411,6 @@ src/shared/ov/func_8012DBD0.h	func_8012DBD0	pin	T11 crack G23x	delever_search --
 src/shared/ov/func_8012E688.h	func_8012E688	pin	delever replay headers1	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) sig:ok(T45) wall:cse-const-addr
 src/shared/ov/func_80132288.h	func_80132288	pin	delever B headers1	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) sig:ok(T45) wall:greg-copy-pref
 src/shared/ov/func_801325B8.h	func_801325B8	pin	delever B headers1	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) sig:ok(T45) wall:greg-copy-pref
-src/shared/ov/func_80132F40.h	func_80132F40	pin	delever B headers1	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) sig:ok(T45) wall:cse-copy-merge
 src/shared/ov/func_80136F3C.h	func_80136F3C	launder	T11 crack G23x	delever_search --try best 22/122; T11 wall lreg-qty-priority	singleton(launder) sig:ok(T45) wall:lreg-priority
 src/shared/ov/func_80136F3C.h	func_80136F3C	pin	T11 crack G23x	delever_search --try best 22/122; T11 wall lreg-qty-priority	singleton(pin) sig:ok(T45) wall:lreg-priority
 src/shared/ov/func_801372B0.h	func_801372B0	launder	T11 crack G16	delever_search --try best 2/80; T11 wall sched1-birth-order	singleton(launder) sig:weak(T45) wall:sched1-order
@@ -445,7 +440,5 @@ src/shared/ov/func_80188790.h	func_80188790	launder	T11 crack G23x	delever_searc
 src/shared/ov/func_80188790.h	func_80188790	pin	T11 crack G23x	delever_search --try best 22/40	singleton(pin) sig:ok(T45) wall:cse-const-addr
 src/shared/ov/func_80148D44.h	func_80148D44	pin	delever B t8_rj0	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) sig:ok(T45) wall:cse-copy-merge
 src/shared/ov/func_80177B5C.h	func_80177B5C	launder	delever B t8_rj2	oracle DIFFERS on removal	head-class(4a789ceca27f, n=133) sig:ok(T45) wall:sched1-birth-boost
-src/shared/ov/func_80140958.h	func_80140958	keepalive	delever B t8_rj3	oracle DIFFERS on removal	head-class(125a1f54cf5d, n=129) sig:weak(T45) wall:greg-copy-pref
-src/shared/ov/func_80140958.h	func_80140958	pin	delever B t8_rj3	oracle DIFFERS on removal	head-class(125a1f54cf5d, n=129) sig:weak(T45) wall:greg-copy-pref
 src/shared/ov/model_parts_draw_waves.h	SHARED_FN	barrier	delever R t8_r2	oracle DIFFERS on removal	head-class(98903885f4ac, n=2) sig:ok(T45) wall:greg-priority
 src/shared/ov/model_parts_draw_waves.h	SHARED_FN	launder	delever R t8_r2	oracle DIFFERS on removal	head-class(98903885f4ac, n=2) sig:ok(T45) wall:greg-priority

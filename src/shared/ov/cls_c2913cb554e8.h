@@ -2,13 +2,10 @@
  * exemplar src/ov_SC03_108/ov_SC03_108_jr_8017F83C.c:750 · rank 1/4 by (casts of every form + !FAKE markers + pins, lowest address): casts 1, markers 0 */
 void SHARED_FN(s32 arg0) {
     struct { s16 f0, f2, f4, f6, f8, fA, fC, fE; s32 f10; } s;
-    u32 buf[2];
+    Rot1CDC ofs;
     s32 i;
-    u32 *bp;
-    s32 x;
 
     i = 0;
-    bp = buf;
 
     s.f6 = 0x33;
     s.fA = 0;
@@ -18,11 +15,10 @@ void SHARED_FN(s32 arg0) {
     s.fC = 0x7FFF;
 
     for (; i < 5; i++) {
-        func_8012B0B4(bp, rand() % 4096, rand() % 64);
-        x = *(s32 *)buf;
-        s.f0 = ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u + x;
+        ofs = func_8012B0B4(rand() % 4096, rand() % 64);
+        s.f0 = ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u + ofs.a;
         s.f2 = ((Unkstruct_801202A0 *)arg0)->unk8.i.hi.u - 0x60;
-        s.f4 = ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u + (x >> 16);
+        s.f4 = ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u + ofs.b;
         func_8012C51C(&s, arg0);
     }
 }

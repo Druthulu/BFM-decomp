@@ -394,22 +394,20 @@ s32 func_8017F860(void* a0)
     s16 vec[4];
     s32 rot[4];
     s16 in[8];
-    s32 ang;
+    Rot1CDC ang;
     u16 *base;
     s32 idx;
-    s32 t;
 
     base = D_801860C4;
     idx = (u16)((Unkstruct_801202A0 *)a0)->unk70 >> 12;
     in[1] = base[idx * 4 + 0];
     in[3] = base[idx * 4 + 1];
     in[5] = base[idx * 4 + 2];
-    func_8012B77C((s32)&ang, (s32)(a0 + 4), (s32)in);
-    t = ang;
+    ang = func_8012B77C(&((Unkstruct_801202A0 *)a0)->unk4, (HiLo32 *)in);
     mat = *(Mat32 *)&D_800AE620;
     vec[2] = 0;
-    vec[0] = t;
-    vec[1] = t >> 16;
+    vec[0] = ang.a;
+    vec[1] = ang.b;
     RotMatrixZYX((s32)vec, (s32)&mat);
     rot[1] = 0;
     rot[0] = 0;

@@ -3037,9 +3037,7 @@ void func_8018D52C(void *a0) {
  *
  * Other levers (kept from pass 1): the two divide blocks are genuine r%48 /
  * r%24; the r1%4096 is hand-expanded as ternary-round + shift (writing `%`
- * makes gcc insert a spurious v0->v1 copy); pins hold $s3/$s4/$s0/$a3/$v1;
- * the func_8012B0B4 stack result is cached into a plain local so it stays in
- * a callee-saved reg instead of being reloaded each use.
+ * makes gcc insert a spurious v0->v1 copy); pins hold $s3/$s4/$s0/$a3/$v1.
  *
  * Decls copied verbatim from the destination TU's file-scope declarations
  * (func_80143BDC returns s32 there, TU L11414 — not void).
@@ -3048,14 +3046,9 @@ void func_8018D52C(void *a0) {
 void func_8018D574(s32 a0) {
     s32 obj;
     s32 i;
-    s32 t4;
-    s32 tmp;
-    s32 q1;
-    u32 *pbuf;
-    s32 r1, r2, r4;
-    s32 ang1, dist;
+    s32 r4;
     s32 base, v3;
-    s32 buf;
+    Rot1CDC ofs;
     u16 pos[3];
 
     obj = a0;
@@ -3070,20 +3063,9 @@ void func_8018D574(s32 a0) {
     }
 
     i = 0;
-    pbuf = (u32 *)&buf;
     for (; i < 10;) {
-        r1 = rand();
-        tmp = (r1 >= 0) ? r1 : (r1 + 0xFFF);
-        ang1 = r1 - ((tmp >> 12) << 12);
-
-        r2 = rand();
-        q1 = r2 / 48;
-        dist = r2 - q1 * 48;
-
-        func_8012B0B4(pbuf, ang1, dist);
-        t4 = buf;
-
-        pos[0] = ((Unkstruct_801202A0 *)obj)->unk4.i.hi.u + t4;
+        ofs = func_8012B0B4(rand() % 4096, rand() % 48);
+        pos[0] = ((Unkstruct_801202A0 *)obj)->unk4.i.hi.u + ofs.a;
 
         v3 = rand() % 24;
 
@@ -3096,7 +3078,7 @@ void func_8018D574(s32 a0) {
 
             {
                 s32 hi4;
-                hi4 = t4 >> 16;
+                hi4 = ofs.b;
                 pos[2] = ((Unkstruct_801202A0 *)obj)->unkC.i.hi.u + hi4;
             }
             func_80143BDC(pos);
@@ -3264,8 +3246,7 @@ s32 func_8018DAA8(s32 a0, s32 a1) {
     s32 state;
     u8 *p;
     s32 i;
-    s32 ang;
-    s32 buf[2];
+    Rot1CDC ofs;
 
     state = ((s32 (*)(s32, s32))func_8012CC1C)(a0, a1);
 
@@ -3286,14 +3267,12 @@ s32 func_8018DAA8(s32 a0, s32 a1) {
                 CAST_WIDTH(s32, a0, 8) = *(s32 *)(a0 + 0x3C);
                 CAST_WIDTH(s32, a0, 0xC) = *(s32 *)(a0 + 0x40);
 
-                ang = func_8012B6D4((s16 *)(a0 + 4), (s16 *)(p + 4));
-                func_8012B0B4((u32 *)buf, ang, 0x41);
+                ofs = func_8012B0B4(func_8012B6D4((s16 *)(a0 + 4), (s16 *)(p + 4)), 0x41);
                 {
-                    s32 v1 = buf[0];
                     CAST_WIDTH(s32, a0, 4) = *(s32 *)(p + 4);
                     CAST_WIDTH(s32, a0, 0xC) = *(s32 *)(p + 0xC);
-                    ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u += v1;
-                    ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u += v1 >> 16;
+                    ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u += ofs.a;
+                    ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u += ofs.b;
                 }
                 goto found;
             }
@@ -4566,9 +4545,8 @@ void func_8018F9D8(s32 param_1) {
     extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
     s32 iVar1;
     VECTOR in;
-    s32 out[2];
+    Rot1CDC rot;
     s32 t;
-    s32 o;
 
     iVar1 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.p = iVar1;
@@ -4590,18 +4568,17 @@ void func_8018F9D8(s32 param_1) {
     HIH(in.vy) -= 0x20;
     in.vx = (aD80126B5C_w);
     in.vz = D_80126B64;
-    func_8012B77C(out, param_1 + 4, &in);
+    rot = func_8012B77C(&((Unkstruct_801202A0 *)param_1)->unk4, (HiLo32 *)&in);
 
-    o = out[0];
     t = CAST_SIGN(u16, param_1, 0x70) & 0xF;
     switch (t) {
     case 0:
-        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk10.u = (s16)o;
+        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk10.u = rot.a;
         break;
     case 1:
-        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk10.u = (s16)o;
+        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk10.u = rot.a;
     case 3:
-        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk12.u = (s16)(o >> 16);
+        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk12.u = rot.b;
         break;
     case 2:
         break;

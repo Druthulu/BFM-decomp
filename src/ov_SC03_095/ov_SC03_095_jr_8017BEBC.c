@@ -1299,7 +1299,7 @@ void func_8017FCE4(s32 a0) {
 }
 
 void func_8017FEB8(s32 a0) {
-    s32 sp10[2];
+    Rot1CDC ofs;
     s16 t;
     s32 u;
     s32 w;
@@ -1308,10 +1308,9 @@ void func_8017FEB8(s32 a0) {
     switch (((Unkstruct_801202A0 *)a0)->unk34) {
     case 0:
         t = rand() % 0x1000;
-        func_8012B0B4((u32 *)sp10, (s16)t, rand() % CAST_WIDTH(s16, a0, 0xDC));
-        u = sp10[0];
-        ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88.w.unk88 + u;
-        ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88.w.unk8C + (u >> 16);
+        ofs = func_8012B0B4((s16)t, rand() % CAST_WIDTH(s16, a0, 0xDC));
+        ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88.w.unk88 + ofs.a;
+        ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88.w.unk8C + ofs.b;
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = t;
         guess_UpdateActorModelMatrix(a0);
         guess_SetForwardVelocity(a0, 0xFFFE0000);

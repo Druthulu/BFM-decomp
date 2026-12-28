@@ -145,7 +145,7 @@ extern void func_8012A8E8(Unkstruct_801202A0 *);
 extern void func_8012AD44(Unkstruct_801202A0 *, s16);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *);
 extern void func_8012ADE4(u8 *);
-extern void func_8012B0B4(u32 *, s32, s32);
+extern Rot1CDC func_8012B0B4(s32 angle, s32 speed);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *, s32);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *);
 extern void func_8012B260(u8 *);

@@ -35,7 +35,7 @@ extern M2C_UNK D_800D5880;
 extern s32 D_8010EDE8[];
 extern s32 D_80114EB0;
 extern s32 D_80114EC8;
-extern u16 guess_g_OpenMenuId; // Names ledger: config/names.tsv guess_g_OpenMenuId
+extern Unkstruct_80115110 guess_g_OpenMenuId; // Names ledger: config/names.tsv guess_g_OpenMenuId
 extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 extern s16 guess_g_MenuExitRequest; // Names ledger: config/names.tsv guess_g_MenuExitRequest
 extern u8 guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
@@ -321,21 +321,21 @@ extern Blk8_80183084 D_8019B1C4;
 extern s16 D_8019B1CC;
 extern s16 D_8019B1CE;
 extern s16 D_8019B1D0;
-extern LBlk16 D_8019B1D4;
-extern B16_80185634 D_8019B1F4;
+extern GsF_LIGHT D_8019B1D4[3];
+extern GsF_LIGHT D_8019B1F4;
 extern s16 D_8019B204;
 extern s16 D_8019B206;
 extern s16 D_8019B208;
-extern LBlk16 D_8019B20C;
-extern B16_801856E4 D_8019B22C;
+extern GsF_LIGHT D_8019B20C[3];
+extern GsF_LIGHT D_8019B22C;
 extern s16 D_8019B23C;
 extern s16 D_8019B23E;
 extern s16 D_8019B240;
-extern B16_80185794 D_8019B244;
+extern GsF_LIGHT D_8019B244[3];
 extern s16 D_8019B274;
 extern s16 D_8019B276;
 extern s16 D_8019B278;
-extern B16_8018584C D_8019B27C;
+extern GsF_LIGHT D_8019B27C[3];
 extern void (*D_8019B2AC[])(void);
 extern char D_8019C678[];
 extern Blk4_80181EDC_80180400 D_8019C978;
@@ -463,7 +463,7 @@ extern s32 func_801345F8(Map_80133AB0 *);
 extern s32 func_801347A0(s32, S0_801347A0 *, SVECTOR *, s32 *);
 extern int func_80134A74(int, s16, s16, Map_80133AB0 *);
 extern s32 func_80134C20(s16, S0_801347A0 *, SVECTOR *, s32 *);
-extern s32 func_80135004(s32, SVECTOR *, SVECTOR *);
+extern s32 func_80135004(u16, SVECTOR *, SVECTOR *);
 extern s32 func_80135260(s32, s32, s16 *, s16 *);
 extern s32 func_80135480(Unkstruct_8001C9D0 *, s32, Vec3s *, Vec3s *);
 extern s32 func_80135888(s32, s32, s32, s32);

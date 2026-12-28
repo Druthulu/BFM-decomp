@@ -2,14 +2,9 @@
  * exemplar src/ov_SC03_010/ov_SC03_010_jr_8017F6C0.c:3048 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 11, markers 0 */
 void SHARED_FN(Unkstruct_801202A0 *a0)
 {
-    s32 result[2];
-    s32 result2[2];
-    s32 result3[2];
-    s32 temp;
+    HiLo32 before;
 
-    func_8012B0B4((u32 *)result, a0->blkDC.f.unkDC.val, 0x100);
-
-    a0->unk8.val = result[0];
+    a0->unk8.pair = func_8012B0B4(a0->blkDC.f.unkDC.val, 0x100);
     a0->unk8.i.hi.s += a0->blkDC.f.extC.kcls_74cf3dd7a1fc.unkE2;
     a0->blkDC.f.unkDC.val += 0x18;
 
@@ -17,11 +12,9 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
         return;
     }
 
-    func_8012B0B4((u32 *)result2, a0->blkDC.f.unkDC.val, 0x100);
-    a0->unk14.val = result2[0];
-    func_8012B0B4((u32 *)result3, a0->blkDC.f.unkDC.val - 0x18, 0x100);
+    a0->unk14.pair = func_8012B0B4(a0->blkDC.f.unkDC.val, 0x100);
+    before.pair = func_8012B0B4(a0->blkDC.f.unkDC.val - 0x18, 0x100);
 
-    temp = result3[0];
-    a0->unk14.val -= temp;
+    a0->unk14.val -= before.val;
     a0->unk2 = 9;
 }

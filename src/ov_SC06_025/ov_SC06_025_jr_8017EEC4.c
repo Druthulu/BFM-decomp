@@ -1655,11 +1655,11 @@ void func_801817A8(void)
 void func_801818D8(u16 *pv, s32 arg1, s32 n, s32 col) {
 
     V8_SC06_025_801818D8 sv[4];   /* sp+0x10 .. 0x2F */
-    s32 v[2];   /* sp+0x30 */
+    Rot1CDC v;
     s32 p;      /* sp+0x38 */
     s32 flag;   /* sp+0x3C */
     Blk36_800296F8 *q;  /* POLY_G4 packet (tag, rgb0, xy0 .. rgb3, xy3) */
-    s32 i, ang, t, r, sc, dy, otz;
+    s32 i, ang, r, sc, dy, otz;
 
     if (n >= 1 && n <= 9) {
         func_8012E32C();
@@ -1667,23 +1667,21 @@ void func_801818D8(u16 *pv, s32 arg1, s32 n, s32 col) {
         dy = (r * 192) >> 12;
         sc = r + 0x1000;
         for (i = 0, ang = 0; i < 16; i++, ang += 0x100) {
-            func_8012B0B4((u32 *)v, ang, arg1);
-            t = v[0];
-            sv[0].vx = pv[0] + t;
+            v = func_8012B0B4(ang, arg1);
+            sv[0].vx = pv[0] + v.a;
             sv[0].vy = pv[1];
-            sv[0].vz = pv[2] + (t >> 16);
-            sv[2].vx = pv[0] + (((s16)t * sc) >> 12);
+            sv[0].vz = pv[2] + v.b;
+            sv[2].vx = pv[0] + ((v.a * sc) >> 12);
             sv[2].vy = pv[1] - dy;
-            sv[2].vz = pv[2] + (((t >> 16) * sc) >> 12);
+            sv[2].vz = pv[2] + ((v.b * sc) >> 12);
 
-            func_8012B0B4((u32 *)v, ang + 0x100, arg1);
-            t = v[0];
-            sv[1].vx = pv[0] + t;
+            v = func_8012B0B4(ang + 0x100, arg1);
+            sv[1].vx = pv[0] + v.a;
             sv[1].vy = pv[1];
-            sv[1].vz = pv[2] + (t >> 16);
-            sv[3].vx = pv[0] + (((s16)t * sc) >> 12);
+            sv[1].vz = pv[2] + v.b;
+            sv[3].vx = pv[0] + ((v.a * sc) >> 12);
             sv[3].vy = pv[1] - dy;
-            sv[3].vz = pv[2] + (((t >> 16) * sc) >> 12);
+            sv[3].vz = pv[2] + ((v.b * sc) >> 12);
 
             q = func_80010A08(0x24);
             /* chained, neighbour-verified store order (see func_80181E08 in this TU):
@@ -1767,26 +1765,22 @@ void func_80181C74(s32 *a0, s32 a1) {
  * evicts a5. Declared s32 it keeps the REG_EQUIV, loses the seat, and reload
  * narrows the equivalent MEM back to the target's `lhu 0x64($sp)`. */
 void func_80181CA4(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
-    s32 sp10[2];
-    s32 sp18[2];
+    Rot1CDC ofs;
     s32 ang;
     s32 i;
-    s32 t;
 
     /* both counters init'd in the for-init and both bumped in the for-increment:
      * i must be emitted before ang on BOTH sides (init order and bump order). */
     for (i = 0, ang = 0; i < 0xC; i++, ang += 0x155) {
-        func_8012B0B4((u32 *)sp10, ang, a2);
-        t = sp10[0];
-        *(s16 *)(a0 + 0x2C + i * 8) = *(u16 *)(a1 + 0x0) + (t >> 16);
+        ofs = func_8012B0B4(ang, a2);
+        *(s16 *)(a0 + 0x2C + i * 8) = *(u16 *)(a1 + 0x0) + ofs.b;
         *(s16 *)(a0 + 0x2E + i * 8) = *(u16 *)(a1 + 0x2);
-        *(s16 *)(a0 + 0x30 + i * 8) = *(u16 *)(a1 + 0x4) + t;
+        *(s16 *)(a0 + 0x30 + i * 8) = *(u16 *)(a1 + 0x4) + ofs.a;
 
-        func_8012B0B4((u32 *)sp18, ang, a5);
-        t = sp18[0];
-        *(s16 *)(a0 + 0x8C + i * 8) = *(u16 *)(a4 + 0x0) + (t >> 16);
+        ofs = func_8012B0B4(ang, a5);
+        *(s16 *)(a0 + 0x8C + i * 8) = *(u16 *)(a4 + 0x0) + ofs.b;
         *(s16 *)(a0 + 0x8E + i * 8) = *(u16 *)(a4 + 0x2);
-        *(s16 *)(a0 + 0x90 + i * 8) = *(u16 *)(a4 + 0x4) + t;
+        *(s16 *)(a0 + 0x90 + i * 8) = *(u16 *)(a4 + 0x4) + ofs.a;
     }
 
     *(s32 *)(a0 + 0xEC) = a3;

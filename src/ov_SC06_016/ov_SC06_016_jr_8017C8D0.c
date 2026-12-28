@@ -2112,7 +2112,7 @@ void func_80181290(void *a0)
     Pt_80187940_80180D24 localA;
     Pt_80187940_80180D24 localB;
     s32 dist;
-    s32 outVal;
+    Rot1CDC outVal;
 
     if (func_8012BD14((s32)a0) >= 0x57E5) {
         return;
@@ -2132,9 +2132,9 @@ void func_80181290(void *a0)
     if (func_80135888((s32)guess_g_PlayerModelPtr, (s32)D_80126B90, (s32)&localA, (s32)&localB) != 0) {
         guess_SetPlayerHit(1, 0x4201, dist, 0x5A, &localB, &guess_g_BoxHitNormalX);
         D_80126B9A = dist;
-        func_8012B0B4((u32 *)&outVal, dist, 0x9E);
-        guess_g_PlayerPosX = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u - (u16)outVal;
-        guess_g_PlayerPosZ = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u - (s16)(outVal >> 16);
+        outVal = func_8012B0B4(dist, 0x9E);
+        guess_g_PlayerPosX = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u - outVal.a;
+        guess_g_PlayerPosZ = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u - outVal.b;
     }
 }
 

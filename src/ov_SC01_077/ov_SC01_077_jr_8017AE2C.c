@@ -1409,7 +1409,7 @@ void func_8017FAAC(void *arg0)
 
     if (func_8012BC60(a0 + 4, (s32)v) >= 0x401) {
         s32 t;
-        func_8012B77C((s32)out, a0 + 4, (s32)v);
+        ((void (*)(s32 *, HiLo32 *, HiLo32 *))func_8012B77C)(out, (HiLo32 *)(a0 + 4), (HiLo32 *)v);
         t = out[0];
         *(u16 *)(*(s32 *)(a0 + 0x20) + 0x10) = t;
         *(u16 *)(*(s32 *)(a0 + 0x20) + 0x12) +=
@@ -1816,7 +1816,7 @@ void func_80180910(void) {
 #include "../shared/ov/cycle_palette_16.h"
 #undef SHARED_FN
 
-extern void func_8012B0B4(SVEC *, s32, s32);
+extern Rot1CDC func_8012B0B4(s32 angle, s32 speed);
 
 #define SHARED_FN func_801809BC
 #include "../shared/ov/actor_keep_0x41_from_actor.h"

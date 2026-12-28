@@ -243,7 +243,7 @@ void func_8017DB00(void *a0) {
     guess_g_MenuStep = 7;
     guess_g_ActiveMenu = 1;
     func_ptr = func_8013E5E8;
-    guess_g_OpenMenuId = 0;
+    guess_g_OpenMenuId.unk0 = 0;
     D_80115126 = (s16)a0;
     D_801CD878 = 0;
     D_8011DB24 = func_ptr;

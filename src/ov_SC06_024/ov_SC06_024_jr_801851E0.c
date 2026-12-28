@@ -442,44 +442,39 @@ void func_80185EB0(s32 a0) {
 
 extern s32  func_80013478(s32 a0, s32 a1);
 
-void func_80185EF8(s32 param_1) {
-
+/* an angle up to 0x400 to either side of the player's back */
+static inline s32 AngleBehindPlayer(void) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
     extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+    s32 off;
+    s32 yaw;
+
+    off = rand() % 0x400;
+    yaw = guess_g_PlayerModelPtr->head.unk10.w.unk12.s + 0x800;
+    if ((rand() & 1) == 0) {
+        return yaw - off;
+    }
+    return yaw + off;
+}
+
+void func_80185EF8(s32 param_1) {
+
     u8  auStack_38[8];
     s16 sp20[3];
-    u8  auStack_28[8];
+    Rot1CDC ofs;
     Unkstruct_80126B58 *b58 = &guess_g_PlayerActor;   /* $s4 */
     short *psVar7 = (short *)(param_1 + 0xec);
-    s32 sVar1;
     s32 r_b608;
 
     if (guess_TickWaitTimer(param_1) != 0) {
-        u32 *p28 = (u32 *)auStack_28; /* $s5 */
-        s32 r0 = rand();
-        s32 coord;
-        s32 s2v;
         s32 r3;
-        s32 tmp;
 
-        coord = r0 % 0x400;
-        sVar1 = CAST_NONSTRUCT(s16, (*(s32 *)&(*(s32 *)&guess_g_PlayerModelPtr)), 0x12);
-        s2v   = sVar1 + 0x800;
-        if ((rand() & 1) == 0) {
-            coord = s2v - coord;
-        } else {
-            s32 c = coord;   /* fresh pseudo so gcc keeps s2v first in the addu (§10 A1) */
-            coord = s2v + c;
-        }
-
-        func_8012B0B4(p28, coord, rand() % 0x200 + 0x200);
-
-        tmp = *(s32 *)auStack_28;
-        psVar7[0] = b58->unk4.i.hi.u + tmp;
+        ofs = func_8012B0B4(AngleBehindPlayer(), rand() % 0x200 + 0x200);
+        psVar7[0] = b58->unk4.i.hi.u + ofs.a;
         psVar7[1] = b58->unk8.i.hi.u;
-        psVar7[2] = b58->unkC.i.hi.u + (tmp >> 16);
+        psVar7[2] = b58->unkC.i.hi.u + ofs.b;
 
         r3 = rand();
         ((Unkstruct_801202A0 *)param_1)->unk1C = 0x80;

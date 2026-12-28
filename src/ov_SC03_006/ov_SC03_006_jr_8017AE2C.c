@@ -522,43 +522,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 
 
-/* func_8017E5C0 -- ov_SC03_002 / ov_SC03_002_jr_8017AE2C
- *
- * func_8012B0B4 (the polar->cartesian helper) is NOT declared anywhere in this TU
- * (grep of the WHOLE file: 0 hits for "8012B0B4", including below the splice point),
- * so the project-canonical engine-core prototype is used VERBATIM and no conflict
- * is possible.  It writes ONE packed u32 (lo half = x, hi half = z) through param_1.
- *
- * Three non-obvious shape choices, all byte-forced:
- *
- *  1. `u32 buf[4]` (16 bytes of locals) -- NOT the 8-byte scratch the sibling
- *     func_8012B0B4 callers use.  frame = args(0x10) + var(0x10) + gp(0xC) = 0x2C
- *     -> rounded 0x30, putting $s0/$s1/$ra at 0x20/0x24/0x28 exactly as the target.
- *     An 8-byte buffer gives 0x28 (§135-6, the dead-locals/frame-padding lever).
- *
- *  2. The two reads of buf must be TWO DISTINCT memory refs (`*(s16*)buf` and
- *     `*(s32*)buf`) AND the store to a0+0x10 must sit BETWEEN the SImode load and
- *     its `>> 16` in SOURCE order.  gcc-2.7.2's combine narrows `(mem:SI >> 16)`
- *     into a sign-extending `lh` at +2 (that is §135-11 / T5 seen from the other
- *     side); can_combine_p refuses to sink the load across the intervening store,
- *     which is what keeps the target's `lw 0x10($sp)` + `sra 16`.  Every ordering
- *     that puts the two shifts adjacent to their loads collapses to 28 ins.
- *
- *  3. The `$2` pin on `hi`.  Post-sched1 the block is
- *        lh(lo) lw(hi) sll(lo) sw(0x10) sra(hi) sll(hi) sw(0x18)
- *     so local-alloc's qty densities (local-alloc.c:1579 qty_compare,
- *     floor_log2(refs)*refs/(death-birth)) are lo = 2*4/5 = 16000 vs
- *     hi = 2*6/9 = 13333 -> lo allocates FIRST and takes $v0, the mirror image of
- *     the target.  sched1 normalises every statement permutation to the same
- *     stream, so the §136 local-variable lever is inert here (8 no-pin variants
- *     tested -- decl order, scope, split temps, s16/u16 lo, `* 0x1000`, an early
- *     `t = a2`: all land on the identical 7-insn $v0<->$v1 permutation).  Pinning
- *     the SImode load to $v0 short-circuits the density contest (RC-3): its init
- *     is `pinned = expr`, so it computes directly into the hard reg with NO extra
- *     move, $v0 is live across lo's whole range so lo is pushed to $v1, and the
- *     shift results are born after $v0 dies and reclaim it.
- */
-
 #define SHARED_FN func_8017E5C0
 #include "../shared/ov/cls_4771362e4429.h"
 #undef SHARED_FN
@@ -2162,18 +2125,16 @@ void func_801828B0(s32 a0) {
     s32 obj;
     s16 *tbl;
     s32 q;
-    u32 buf[2];
-    s32 v;
+    Rot1CDC ofs;
 
     obj = a0;
     if ((guess_g_FrameCounter & 3) == 0) {
         for (tbl = D_80190C40; *tbl != -1; tbl++) {
             q = (s32)func_8012913C(0x22);
             if (q != 0) {
-                func_8012B0B4(buf, *tbl, rand() % 80 + 0x118);
-                v = (s32)buf[0];
-                ((Unkstruct_8011DB30 *)q)->unk4.i.hi.u = *(u16 *)(obj + 0x6) + v;
-                ((Unkstruct_8011DB30 *)q)->unkC.i.hi.u = *(u16 *)(obj + 0xE) + (v >> 16);
+                ofs = func_8012B0B4(*tbl, rand() % 80 + 0x118);
+                ((Unkstruct_8011DB30 *)q)->unk4.i.hi.u = *(u16 *)(obj + 0x6) + ofs.a;
+                ((Unkstruct_8011DB30 *)q)->unkC.i.hi.u = *(u16 *)(obj + 0xE) + ofs.b;
                 ((Unkstruct_8011DB30 *)q)->unk8.i.hi.u = *(u16 *)(obj + 0xA) + 0x40;
                 ((Unkstruct_8011DB30 *)q)->unk14.val.s = (rand() % 9) * 0x10000 - 0x100000;
                 ((Unkstruct_8011DB30 *)q)->unk34.i.lo.u = (rand() & 1) | 0x7FF0;
@@ -2579,9 +2540,8 @@ void func_801831A8(s32 param_1) {
 
 void func_801833E4(s32 a0)
 {
-    u32 buf[2];
+    Rot1CDC ofs;
     s32 ang;
-    s32 full;
     Unkstruct_8011DB30 *s1;
 
     if ((guess_g_FrameCounter & 7) == 0) {
@@ -2589,10 +2549,9 @@ void func_801833E4(s32 a0)
         if (s1 != 0) {
             s1->unk34.i.lo.u = 0x1000;
             ang = *(s16 *)(*(s32 *)(a0 + 0x20) + 0x12);
-            func_8012B0B4(buf, ang, D_801910D8);
-            full = *(s32 *)buf;
-            s1->unk4.i.hi.u = s1->unk4.i.hi.u + full;
-            s1->unkC.i.hi.u = s1->unkC.i.hi.u + (full >> 16);
+            ofs = func_8012B0B4(ang, D_801910D8);
+            s1->unk4.i.hi.u = s1->unk4.i.hi.u + ofs.a;
+            s1->unkC.i.hi.u = s1->unkC.i.hi.u + ofs.b;
             s1->unk10.val.s = rcos(ang) * D_801910DA;
             s1->unk18.val.s = rsin(ang) * D_801910DA;
         }
@@ -3982,14 +3941,9 @@ void func_80185658(void *arg0) {
 void func_801856A0(s32 a0) {
     s32 obj;
     s32 i;
-    s32 t4;
-    s32 tmp;
-    s32 q1;
-    u32 *pbuf;
-    s32 r1, r2, r4;
-    s32 ang1, dist;
+    s32 r4;
     s32 base, v3;
-    s32 buf;
+    Rot1CDC ofs;
     u16 pos[3];
 
     obj = a0;
@@ -4004,20 +3958,9 @@ void func_801856A0(s32 a0) {
     }
 
     i = 0;
-    pbuf = (u32 *)&buf;
     for (; i < 10;) {
-        r1 = rand();
-        tmp = (r1 >= 0) ? r1 : (r1 + 0xFFF);
-        ang1 = r1 - ((tmp >> 12) << 12);
-
-        r2 = rand();
-        q1 = r2 / 48;
-        dist = r2 - q1 * 48;
-
-        func_8012B0B4(pbuf, ang1, dist);
-        t4 = buf;
-
-        pos[0] = ((Unkstruct_801202A0 *)obj)->unk4.i.hi.u + t4;
+        ofs = func_8012B0B4(rand() % 4096, rand() % 48);
+        pos[0] = ((Unkstruct_801202A0 *)obj)->unk4.i.hi.u + ofs.a;
 
         v3 = rand() % 24;
 
@@ -4030,7 +3973,7 @@ void func_801856A0(s32 a0) {
 
             {
                 s32 hi4;
-                hi4 = t4 >> 16;
+                hi4 = ofs.b;
                 pos[2] = ((Unkstruct_801202A0 *)obj)->unkC.i.hi.u + hi4;
             }
             func_80143BDC(pos);
@@ -4224,7 +4167,7 @@ sync:
  * verbatim from ov_SC03_006_jr_8017AE2C.c:
  *   func_8012ADE4(u8 *a0)                              (line 4801)
  *   func_8012BC60(struct Vec *a0, struct Vec *a1)       (line 4805)
- *   func_8012B0B4(unsigned int*, int, int)              (line 5119)
+ *   func_8012B0B4(s32 angle, s32 speed)              (line 5119)
  *   func_8012B6D4(s16 *a0, s16 *a1)                     (line 5138)
  *   func_80131E00()  (K&R empty-proto, called through a cast elsewhere)
  *                                                        (lines 7266/8756)
@@ -4237,8 +4180,7 @@ s32 func_80185BD4(s32 a0, s32 a1) {
     s32 state;
     u8 *p;
     s32 i;
-    s32 ang;
-    s32 buf[2];
+    Rot1CDC ofs;
 
     state = ((s32 (*)(s32, s32))func_8012CC1C)(a0, a1);
 
@@ -4259,14 +4201,12 @@ s32 func_80185BD4(s32 a0, s32 a1) {
                 CAST_WIDTH(s32, a0, 8) = *(s32 *)(a0 + 0x3C);
                 CAST_WIDTH(s32, a0, 0xC) = *(s32 *)(a0 + 0x40);
 
-                ang = func_8012B6D4((s16 *)(a0 + 4), (s16 *)(p + 4));
-                func_8012B0B4((u32 *)buf, ang, 0x41);
+                ofs = func_8012B0B4(func_8012B6D4((s16 *)(a0 + 4), (s16 *)(p + 4)), 0x41);
                 {
-                    s32 v1 = buf[0];
                     CAST_WIDTH(s32, a0, 4) = *(s32 *)(p + 4);
                     CAST_WIDTH(s32, a0, 0xC) = *(s32 *)(p + 0xC);
-                    ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u += v1;
-                    ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u += v1 >> 16;
+                    ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u += ofs.a;
+                    ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u += ofs.b;
                 }
                 goto found;
             }
@@ -6980,10 +6920,10 @@ s32 func_8018A698(s32 a0) {
  *  1. NO SECOND WALKED POINTER. All of +0x6/+0xA/+0xE written off the single
  *     biv `p` (twin note 1): an explicit q = p + 0xE excludes the bare *q from
  *     givs and yields THREE IVs / wrong anchor.
- *  2. `self4` and `sc` are REAL pre-loop locals, in that order (twin note 4):
- *     written inline at the calls they fold into the argument moves and the
- *     $s5/$s6 hoists never happen. Declaration ORDER (p, i, self4, sc) gives
- *     $s2/$s4/$s5/$s6 in the target's prologue emission order.
+ *  2. `self4` is a REAL pre-loop local (twin note 4): written inline at the
+ *     calls it folds into the argument moves and the $s5 hoist never happens.
+ *     $s6 is the address of `ofs`: func_8012B0B4 returns a Rot1CDC by value,
+ *     and gcc makes and hoists that address itself.
  *  3. do-while with `i++` BEFORE `p += 0x10C` (twin note 3): strength_reduce
  *     emits the giv addiu immediately before ITS biv increment =>
  *     addiu $s4,1 / addiu $s3,0x10C / (delay) addiu $s0,0x10C.
@@ -6999,27 +6939,23 @@ s32 func_80188250_body(s32 a0) __asm__("func_8018A6F4");
 s32 func_80188250_body(s32 a0) {
     u8 *p;
     s16 *self4;
-    u32 *sc;
     s32 i;
-    s32 ang;
     s16 v10[4];  /* sp+0x10 */
     s16 v18[4];  /* sp+0x18 */
-    s32 sp20[2]; /* sp+0x20 - func_8012B0B4 output */
+    Rot1CDC ofs;
 
     p = guess_g_ObjectTable;
     i = 0;
     self4 = (s16 *)(a0 + 4);
-    sc = (u32 *)sp20;
     do {
         if (*(u16 *)a0 == ((Unkstruct_801202A0 *)p)->unk0 && (u8 *)a0 != p) {
             if (func_8012BC60(self4, (VECTOR *)(p + 4)) < 0x1000) {
-                ang = func_8012B6D4(self4, (s16 *)(p + 4));
-                func_8012B0B4(sc, ang, 0x41);
+                ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0x41);
                 v18[0] = ((Unkstruct_801202A0 *)p)->unk4.i.hi.u;
                 v18[1] = ((Unkstruct_801202A0 *)p)->unk8.i.hi.u;
                 v18[2] = ((Unkstruct_801202A0 *)p)->unkC.i.hi.u;
-                v18[0] += sp20[0];
-                v18[2] += sp20[0] >> 16;
+                v18[0] += ofs.a;
+                v18[2] += ofs.b;
                 v10[0] = CAST_NONSTRUCT(u16, a0, 0x3A);
                 v10[1] = CAST_NONSTRUCT(u16, a0, 0x3E);
                 v10[2] = CAST_NONSTRUCT(u16, a0, 0x42);

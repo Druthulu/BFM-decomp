@@ -464,14 +464,12 @@ void func_8018F704(void) {
  * func_8018CA74 in this same TU): guess_AllocModelObject is `void` returning; the
  * value in $v0 is taken via a cast at the call site. */
 
-extern s32 D_800A5E88;
-
 void func_8018F72C(void *a0)
 {
     s32 v0;
-    s32 *s0;
-    s32 *p1;
-    s32 *p2;
+    long *vx0;
+    long *vx1;
+    long *vx2;
     s32 s1v;
     s32 s2v;
 
@@ -486,17 +484,17 @@ void func_8018F72C(void *a0)
     ((Unkstruct_801202A0 *)a0)->unk2 = 1;
     *(u32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x4) |= 0x80000000;
 
-    s0 = &D_800A5E88;
-    s0[0] = 0;
+    vx0 = &D_800A5E88[0].vx;
+    *vx0 = 0;
     D_800A5E8C = 0xA;
     D_800A5E90 = -0xA;
     D_800A5E94 = 0xCC;
     D_800A5E95 = 0x99;
     D_800A5E96 = 0x99;
-    guess_SetFlatLightOrDefault(0, s0);
+    guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
 
-    p1 = &s0[4];
-    *p1 = 0;
+    vx1 = &D_800A5E88[1].vx;
+    *vx1 = 0;
     D_800A5E9C = -0xE;
     D_800A5EA0 = -0x8;
     s2v = 0x33;
@@ -504,16 +502,16 @@ void func_8018F72C(void *a0)
     D_800A5EA5 = 0x19;
     s1v = 0x4C;
     D_800A5EA6 = s1v;
-    guess_SetFlatLightOrDefault(1, p1);
+    guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
 
-    p2 = &s0[8];
-    *p2 = 0;
+    vx2 = &D_800A5E88[2].vx;
+    *vx2 = 0;
     D_800A5EAC = 0x14;
     D_800A5EB0 = 0xF;
     D_800A5EB4 = s1v;
     D_800A5EB5 = s2v;
     D_800A5EB6 = 0x7F;
-    guess_SetFlatLightOrDefault(2, p2);
+    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
 
     if (KR_AS(s32, func_800CF854)()) {
         ((Unkstruct_801202A0 *)a0)->unk2 = 0xA;
@@ -556,13 +554,11 @@ void func_8018F91C(s32 param_1)
 
 #include "common.h"
 
-extern s32 D_800A5E88;
-
 void func_8018F944(void *a0)
 {
     s32 v0;
-    s32 *s0;
-    s32 *p;
+    long *vx0;
+    long *vx2;
 
     v0 = ((Unkstruct_801202A0 *)a0)->unk1C - 1;
     ((Unkstruct_801202A0 *)a0)->unk1C = v0;
@@ -571,58 +567,54 @@ void func_8018F944(void *a0)
     }
 
     ((Unkstruct_801202A0 *)a0)->unk2 = 4;
-    s0 = &D_800A5E88;
-    s0[0] = 0;
+    vx0 = &D_800A5E88[0].vx;
+    *vx0 = 0;
     D_800A5E8C = -4;
     D_800A5E90 = -4;
     D_800A5E94 = 0xFF;
     D_800A5E95 = 0x4C;
     D_800A5E96 = 0;
-    guess_SetFlatLightOrDefault(0, s0);
+    guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
 
     D_800A5EA0 = -0xE;
     D_800A5EA5 = 0;
-    guess_SetFlatLightOrDefault(1, &s0[4]);
+    guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
 
-    p = &s0[8];
-    *p = 0;
+    vx2 = &D_800A5E88[2].vx;
+    *vx2 = 0;
     D_800A5EAC = 0xA;
     D_800A5EB0 = 0xA;
     D_800A5EB4 = 0xCC;
     D_800A5EB5 = 0x99;
     D_800A5EB6 = 0x99;
-    guess_SetFlatLightOrDefault(2, p);
+    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
 }
 
 
 #include "common.h"
 
 extern s32 D_801270C8;
-extern s32 D_800A5E88;
 
 void func_8018FA34(s32 *a0)
 {
-    s32 *s0;
     s32 *s1;
     s32 v0;
 
     s1 = a0;
-    s0 = &D_800A5E88;
-
     v0 = rand();
-    s0[0] = (v0 & 0x1F) - 0x10;
+    D_800A5E88[0].vx = (v0 & 0x1F) - 0x10;
 
     v0 = rand();
     D_800A5E90 = (v0 & 0x1F) - 0x14;
 
-    guess_SetFlatLightOrDefault(0, s0);
+    guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
 
     if (D_801270C8 == 0xA) {
         *(s16 *)((u8 *)s1 + 2) = 5;
         D_800A5EA0 = 0xE;
-        guess_SetFlatLightOrDefault(1, (void *)((u8 *)s0 + 0x10));
+        guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
         D_800A5EB0 = -0xA;
-        guess_SetFlatLightOrDefault(2, (void *)((u8 *)s0 + 0x20));
+        guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
     }
 }
 
@@ -630,30 +622,26 @@ void func_8018FA34(s32 *a0)
 #include "common.h"
 
 extern s32 D_801270C8;
-extern s32 D_800A5E88;
 
 void func_8018FAE0(s32 a0) {
-    s32 *s0;
     s32 *s1;
     s32 v0;
 
     s1 = (s32 *)a0;
-    s0 = &D_800A5E88;
-
     v0 = rand();
-    s0[0] = (v0 & 0x1F) - 0x10;
+    D_800A5E88[0].vx = (v0 & 0x1F) - 0x10;
 
     v0 = rand();
     D_800A5E90 = (v0 & 0x1F) - 0xC;
 
-    guess_SetFlatLightOrDefault(0, s0);
+    guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
 
     if (D_801270C8 == 0xB) {
         *(s16 *)((u8 *)s1 + 2) = 6;
         D_800A5EA0 = -0xE;
-        guess_SetFlatLightOrDefault(1, (void *)((u8 *)s0 + 0x10));
+        guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
         D_800A5EB0 = 0xA;
-        guess_SetFlatLightOrDefault(2, (void *)((u8 *)s0 + 0x20));
+        guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
     }
 }
 
@@ -661,73 +649,54 @@ void func_8018FAE0(s32 a0) {
 #include "common.h"
 
 extern s32 D_801270C8;
-extern s32 D_800A5E88;
 
 void func_8018FB8C(void *a0) {
-    s32 *s0;
     s32 *s1;
     s32 tmp;
 
     s1 = (s32 *)a0;
-    s0 = &D_800A5E88;
-
     tmp = rand();
-    s0[0] = (tmp & 0x1F) - 0x10;
+    D_800A5E88[0].vx = (tmp & 0x1F) - 0x10;
 
     tmp = rand();
     D_800A5E90 = (tmp & 0x1F) - 0x14;
 
-    guess_SetFlatLightOrDefault(0, s0);
+    guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
 
     if (D_801270C8 == 0xC) {
         *(s16 *)((u8 *)s1 + 2) = 7;
         D_800A5EA0 = 0xE;
-        guess_SetFlatLightOrDefault(1, (void *)((u8 *)s0 + 0x10));
+        guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
         D_800A5EB0 = -0xA;
-        guess_SetFlatLightOrDefault(2, (void *)((u8 *)s0 + 0x20));
+        guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
     }
 }
 
 
 #include "common.h"
 
-/* Tag renamed per the project convention (src/shared/engine_types.h already carries
- * struct B16_801856E4, B16_80185794, ...): the destination TU pulls in engine_types.h,
- * which defines `struct B16 { s32 w[4]; };` at line 295, so a file-scope `struct B16`
- * contributed by this draft is a hard "redefinition of `struct B16'" at cc1.  A unique
- * per-function tag is the sanctioned spelling. */
-
-/* §183 TYPE-adopted-TU: the destination TU already declares this symbol
- * `extern s32 D_800A5E88;` at file scope ABOVE this insertion offset (the
- * func_8018FA34 / func_8018FAE0 / func_8018FB8C group all spell it that way), so
- * the TU's spelling is adopted verbatim here and the 16-byte view is applied by a
- * cast AT THE USE SITE.  `&D_800A5E88` is unchanged by the move, so §183.3's
- * scalar-vs-array base-register trap does not apply — verified MATCH 43/43. */
-extern s32 D_800A5E88;
 
 void func_8018FC38(s32 a0) {
     s32 s1 = a0;
-    B16_8018FC38 *s0;
     s32 v0;
 
     v0 = rand();
-    s0 = (B16_8018FC38 *)&D_800A5E88;
-    s0->unk0.v0.w[0] = ((v0 & 0x1F) - 0x10);
+    D_800A5E88[0].vx = (v0 & 0x1F) - 0x10;
     v0 = rand();
 
     a0 = 0;
     v0 = (v0 & 0x1F) - 0xC;
     D_800A5E90 = v0;
 
-    guess_SetFlatLightOrDefault(a0, s0);
+    guess_SetFlatLightOrDefault(a0, &D_800A5E88[0]);
 
     if (D_80126D6C == 0xD) {
         *(s16*)(s1 + 0x2) = 0x8;
         D_800A5EA0 = -0xE;
-        guess_SetFlatLightOrDefault(1, &s0[1]);
+        guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
 
         D_800A5EB0 = 0xA;
-        guess_SetFlatLightOrDefault(2, &s0[2]);
+        guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
     }
 }
 
@@ -735,48 +704,46 @@ void func_8018FC38(s32 a0) {
 #include "common.h"
 
 extern s32 D_801270C8;
-extern s32 D_800A5E88;
 
 void func_8018FCE4(void *a0)
 {
     void *s1;
-    s32 *s0;
-    s32 *p;
     s32 v0;
+    long *vx0;
+    long *vx2;
 
     s1 = a0;
-    s0 = &D_800A5E88;
-
     v0 = rand();
-    s0[0] = (v0 & 0x1F) - 0x10;
+    D_800A5E88[0].vx = (v0 & 0x1F) - 0x10;
 
     v0 = rand();
     D_800A5E90 = (v0 & 0x1F) - 0x14;
 
-    guess_SetFlatLightOrDefault(0, s0);
+    guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
 
     if (D_801270C8 == 0xD) {
         *(s16 *)((u8 *)s1 + 2) = 9;
-        s0[0] = 0;
+        vx0 = &D_800A5E88[0].vx;
+        *vx0 = 0;
         D_800A5E8C = 0xA;
         D_800A5E90 = -0xA;
         D_800A5E94 = 0xCC;
         D_800A5E95 = 0x99;
         D_800A5E96 = 0x99;
-        guess_SetFlatLightOrDefault(0, s0);
+        guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
 
         D_800A5EA0 = -8;
         D_800A5EA5 = 0x19;
-        guess_SetFlatLightOrDefault(1, &s0[4]);
+        guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
 
-        p = &s0[8];
-        *p = 0;
+        vx2 = &D_800A5E88[2].vx;
+        *vx2 = 0;
         D_800A5EAC = 0x14;
         D_800A5EB0 = 0xF;
         D_800A5EB4 = 0x4C;
         D_800A5EB5 = 0x33;
         D_800A5EB6 = 0x7F;
-        guess_SetFlatLightOrDefault(2, p);
+        guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
     }
 }
 
@@ -804,50 +771,47 @@ void func_8018FE18(void *a0) {
 
 extern s32 D_801270C8;
 
-extern s32 D_800A5E88;
-
 void func_8018FEA0(void *a0)
 {
-    s32 *s0;
-    s32 *p1;
-    s32 *p2;
+    long *vx0;
+    long *vx1;
+    long *vx2;
     s32 s1v;
     s32 s2v;
     s32 s3v;
 
     if (D_801270C8 >= 0x14) {
-        s0 = &D_800A5E88;
-
         *(s16 *)((u8 *)a0 + 0x2) = 0xB;
 
         s3v = 0x16;
-        s0[0] = 0;
+        vx0 = &D_800A5E88[0].vx;
+        *vx0 = 0;
         D_800A5E8C = s3v;
         D_800A5E90 = 0;
         D_800A5E94 = 0xB2;
         D_800A5E95 = 0x66;
         s1v = 0x33;
         D_800A5E96 = s1v;
-        guess_SetFlatLightOrDefault(0, s0);
+        guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
 
-        p1 = &s0[4];
-        *p1 = 0;
+        vx1 = &D_800A5E88[1].vx;
+        *vx1 = 0;
         D_800A5E9C = -0xE;
         D_800A5EA0 = -0xE;
         D_800A5EA4 = s1v;
         D_800A5EA5 = 0;
         s2v = 0x4C;
         D_800A5EA6 = s2v;
-        guess_SetFlatLightOrDefault(1, p1);
+        guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
 
-        p2 = &s0[8];
-        *p2 = 0;
+        vx2 = &D_800A5E88[2].vx;
+        *vx2 = 0;
         D_800A5EB0 = 0xF;
         D_800A5EAC = s3v;
         D_800A5EB4 = s2v;
         D_800A5EB5 = s1v;
         D_800A5EB6 = 0x7F;
-        guess_SetFlatLightOrDefault(2, p2);
+        guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
     }
 }
 

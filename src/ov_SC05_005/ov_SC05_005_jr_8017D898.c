@@ -1184,19 +1184,17 @@ extern void ApplyMatrixSV(void*, void*, void*);
 void func_80180F60(Unkstruct_801202A0 *arg) {
     u16 sp10[4];
     u16 sp18[4];
-    s32 sp20;
+    Rot1CDC ofs;
     s32 s1;
     s32 s2;
     s32 v0;
-    s32 v1;
 
     sp10[1] = arg->unk8.i.hi.u;
     s1 = ((RenderHead *)*(s32 *)((u8 *)arg + 0x20))->unk10.w.unk12.s;
     for (s2 = 0; s2 < 0x20; s2++) {
-        func_8012B0B4(&sp20, s1, 0x10);
-        v1 = sp20;
-        sp10[0] = sp18[0] = arg->unk4.i.hi.u + v1;
-        sp10[2] = sp18[2] = arg->unkC.i.hi.u + (v1 >> 16);
+        ofs = func_8012B0B4(s1, 0x10);
+        sp10[0] = sp18[0] = arg->unk4.i.hi.u + ofs.a;
+        sp10[2] = sp18[2] = arg->unkC.i.hi.u + ofs.b;
         sp18[1] = arg->unk8.i.hi.u + 8;
         if (func_80133784(1, sp10, sp18) & 0x2000) {
             arg->unk4.i.hi = sp18[0];

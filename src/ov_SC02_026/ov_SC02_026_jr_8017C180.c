@@ -2716,9 +2716,7 @@ void func_801823E8(s32 a0) {
     Unkstruct_801202A0 *e;
     s32 i;
     s16 *mover;
-    s32 off;
-    u32 *offp;
-    s32 ang;
+    Rot1CDC off;
     s32 v0;
     SVECTOR sp10;
     SVECTOR sp18;
@@ -2726,17 +2724,15 @@ void func_801823E8(s32 a0) {
     e = guess_g_ObjectTable;
     i = 0;
     mover = (s16 *)(a0 + 4);
-    offp = (u32 *)&off;
     for (; i < 0x60; i++, e++) {
         if (e->unk0 == 0x17F && a0 != (s32)e &&
             func_8012BC60((VECTOR *)mover, (VECTOR *)&e->unk4.i.lo) < 0x1000) {
-            ang = func_8012B6D4(mover, (s16 *)&e->unk4.i.lo);
-            func_8012B0B4(offp, ang, 0x41);
+            off = func_8012B0B4(func_8012B6D4(mover, (s16 *)&e->unk4.i.lo), 0x41);
             sp18.vx = e->unk4.i.hi.u;
             sp18.vy = e->unk8.i.hi.u;
             sp18.vz = e->unkC.i.hi.u;
-            sp18.vx += off;
-            sp18.vz += (off >> 16);
+            sp18.vx += off.a;
+            sp18.vz += off.b;
             sp10.vx = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3A;
             sp10.vy = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3E;
             sp10.vz = ((Unkstruct_801202A0 *)a0)->unk38.h.unk42;
@@ -3856,7 +3852,7 @@ void func_80184044(u8 *s0) {
 void func_801840FC(s32 param_1)
 {
     s32 sp10[4];
-    s32 sp20;
+    Rot1CDC rot;
     s32 v0;
     s32 v1;
     Unkstruct_80126948 *cam;                 /* T22.c50: the camera lifetime of v1, split */
@@ -3867,9 +3863,9 @@ void func_801840FC(s32 param_1)
     *(s16 *)((s32)sp10 + 0x2) = cam->unk5C;
     { s32 *q = &cam->unk60; *(s16 *)((s32)sp10 + 0x6) = *q; }
     { s32 *q = &cam->unk64; *(s16 *)((s32)sp10 + 0xA) = *q; }
-    func_8012B77C((s32)&sp20, param_1 + 4, (s32)sp10);
+    rot = func_8012B77C(&((Unkstruct_801202A0 *)param_1)->unk4, (HiLo32 *)sp10);
 
-    ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk10.u = (sp20 + 0x400) & 0xFFF;
+    ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk10.u = (rot.a + 0x400) & 0xFFF;
     ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk18.w.unk18.u += 0x55;
     ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk18.w.unk1A.u += 0x55;
 
