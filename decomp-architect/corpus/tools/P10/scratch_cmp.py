@@ -559,11 +559,14 @@ def renamed_verdict(old, new, names):
 
 
 def read_linked(text):
-    """(pure) The pairs that may match only once linked (TSV with a header line, columns `family object ..`) -> {object: {function}}."""
-    out = collections.defaultdict(set)
+    """(pure) The pairs that may match only once linked (TSV: `#` lines at its head, a header line, columns `family object ..`) -> {object: {function}}."""
+    out, head = collections.defaultdict(set), True
     for n, ln in enumerate(text.splitlines(), 1):
         f = ln.split("\t")
-        if n == 1 and f[:2] == ["family", "object"]:
+        if head and ln.startswith("#"):
+            continue
+        first, head = head, False
+        if first and f[:2] == ["family", "object"]:
             continue
         if len(f) < 2 or not re.fullmatch(r"[0-9A-F]{8}", f[0]) or not re.fullmatch(r"build/src/[\w/]+\.o", f[1]):
             raise MapError(f"line {n}: not `family object ..`")
@@ -703,7 +706,8 @@ def linked_checks(tmp):
             ("linked: another instruction in a listed function", v(obj(6, "engData_1+4", ins="addu $3,$2,$3")).startswith("DIFFER func_80120000: instructions")),
             ("linked: other data beside a listed function", v(obj(7, "engData_1+4", data="2")).startswith("DIFFER .data")),
             ("linked: a symbol without an address", v(obj(8, "nowhere+4")).startswith("DIFFER func_80120000: address")),
-            ("linked: a list line that is no pair", bad(table + "80120000\n") and bad(table + "*\tbuild/src/ov_A/x.o\n"))]
+            ("linked: a list line that is no pair", bad(table + "80120000\n") and bad(table + "*\tbuild/src/ov_A/x.o\n")),
+            ("linked: `#` lines at the head only", read_linked("# made by\n" + table) == pairs and bad(table + "# made by\n"))]
 
 
 def renamed_checks(tmp):
