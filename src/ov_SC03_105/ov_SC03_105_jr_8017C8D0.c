@@ -680,8 +680,8 @@ void func_8017EB08(s32 param_1) {
     ((Unkstruct_801202A0 *)param_1)->extD.kSC03_105_8017E794.unk100 = ang;
     func_8012B0B4((unsigned int *)sp10, (s16)ang, ((Unkstruct_801202A0 *)param_1)->unkFC.h);
     t = sp10[0];
-    ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.s = ((Unkstruct_801202A0 *)param_1)->unk88 + t;
-    ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.s = ((Unkstruct_801202A0 *)param_1)->unk8C + (t >> 16);
+    ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.s = ((Unkstruct_801202A0 *)param_1)->unk88.w.unk88 + t;
+    ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.s = ((Unkstruct_801202A0 *)param_1)->unk88.w.unk8C + (t >> 16);
     if (func_8012D5E4(param_1, (s32)D_8018E038, (s32)D_8018E038 + 8, 10) == 1) {
         u16 *flagp = &D_80126B96;
         *flagp |= 0x4200;

@@ -1255,7 +1255,7 @@ extern int func_801807C0(int);
 extern void func_80180810(s32);
 extern void func_80180964(void *, s32);
 extern s32 func_801811F0(s32);
-extern s32 func_80181260(s32, s16);
+extern s32 func_80181260(SVECTOR *, s16);
 extern void func_801815D4(void *);
 extern void func_80185BE4(int, int);
 extern void func_80185C9C(void *);

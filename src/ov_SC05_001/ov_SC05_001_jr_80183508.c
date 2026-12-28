@@ -746,9 +746,9 @@ void func_80184580(s32 a0) {
             CAST_WIDTH(u16, s0, 0x5E) = 0;
             ((Unkstruct_801202A0 *)s0)->unk5C.h.unk5C = *(u16 *)((u8 *)((Unkstruct_801202A0 *)s0)->unk78 + 2);
             guess_HideObjectModel((u8 *)a0);
-            ((Unkstruct_801202A0 *)s0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)s0)->unk88;
-            ((Unkstruct_801202A0 *)s0)->unk8.i.hi.u = ((Unkstruct_801202A0 *)s0)->unk8A;
-            ((Unkstruct_801202A0 *)s0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)s0)->unk8C;
+            ((Unkstruct_801202A0 *)s0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)s0)->unk88.w.unk88;
+            ((Unkstruct_801202A0 *)s0)->unk8.i.hi.u = ((Unkstruct_801202A0 *)s0)->unk88.w.unk8A;
+            ((Unkstruct_801202A0 *)s0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)s0)->unk88.w.unk8C;
             ((Unkstruct_8001C9D0 *)*(s32 *)(s0 + 0x20))->head.unk10.w.unk10.u = 0;
             ((Unkstruct_8001C9D0 *)*(s32 *)(s0 + 0x20))->head.unk10.w.unk12.u = 0;
             guess_UpdateActorModelMatrix(s0);
@@ -870,8 +870,8 @@ void func_80184AF8(s32 arg0) {
 
     func_8012B0B4(sp10, rand() % 0x1000, 0x30);
     temp = sp10[0];
-    ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)arg0)->unk88 + temp;
-    ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)arg0)->unk8C + (temp >> 16);
+    ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)arg0)->unk88.w.unk88 + temp;
+    ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)arg0)->unk88.w.unk8C + (temp >> 16);
 }
 
 #define SHARED_FN func_80184B68

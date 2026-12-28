@@ -85,12 +85,12 @@ void func_80181ABC(s32 a0, void* _arg1, s32 _arg2, s32 _arg3)
         }
 
         {
-            u16 t88 = ((Unkstruct_801202A0 *)s0)->unk88;
+            u16 t88 = ((Unkstruct_801202A0 *)s0)->unk88.w.unk88;
             *(s16 *)(s0 + 0xDE) = 0;
             ((Unkstruct_801202A0 *)s0)->unkAA = 0;
             ((Unkstruct_801202A0 *)s0)->unk4.i.hi.u = t88;
-            ((Unkstruct_801202A0 *)s0)->unk8.i.hi.u = (((Unkstruct_801202A0 *)s0)->unk8A);
-            ((Unkstruct_801202A0 *)s0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)s0)->unk8C;
+            ((Unkstruct_801202A0 *)s0)->unk8.i.hi.u = (((Unkstruct_801202A0 *)s0)->unk88.w.unk8A);
+            ((Unkstruct_801202A0 *)s0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)s0)->unk88.w.unk8C;
             guess_StartActorSequence(s0, (s32)&D_801A69B8);
         }
         guess_UpdateActorModelMatrix(s0);

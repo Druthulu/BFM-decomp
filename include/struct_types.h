@@ -408,10 +408,7 @@ typedef struct Unkstruct_801202A0 {
     /* 0x007c */ union { struct { s16 unk7C; s16 unk7E; s16 unk80; s16 unk82; } w; SVECTOR sv; } unk7C; /* sv: a position (T22.c90: was a copy unit beside it; written from an event argument, src/shared/ov/func_8014C4AC.h:30) */
     /* 0x0084 */ s16 unk84;
     /* 0x0086 */ u16 unk86;
-    /* 0x0088 */ u16 unk88;
-    /* 0x008a */ u16 unk8A;
-    /* 0x008c */ u16 unk8C;
-    /* 0x008e */ u8 pad8E[0x2];
+    /* 0x0088 */ union { struct { s16 unk88; s16 unk8A; s16 unk8C; u8 pad8E[0x2]; } w; SVECTOR sv; } unk88; /* sv: the three halfwords as a vector, copied whole (ov_SC03_102 func_80180A38) */
     /* 0x0090 */ Unkstruct_80185680_2 *unk90;
     /* 0x0094 */ s32 unk94;
     /* 0x0098 */ s16 unk98;

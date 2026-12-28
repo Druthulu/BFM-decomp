@@ -336,9 +336,9 @@ void func_80183A00(void *a0) {
     void *a1;
 
     if (--((Unkstruct_801202A0 *)a0)->unk1C == 0) {
-        ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88;
-        ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk8A;
-        ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk8C;
+        ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88.w.unk88;
+        ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88.w.unk8A;
+        ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88.w.unk8C;
         a1 = CAST_SIGN(void *, (s32)a0, 0x20);
         CAST_WIDTH(u32, (s32)a1, 0x4) &= 0x7fffffff;
         func_8012E688(a0, 0x679, 0);
@@ -624,7 +624,7 @@ void func_80184444(s32 a0) {
         if (func_8014CB0C() == 0) {
             func_80184CB0(a0, 0xFFFD8000);
             func_8012CBF4(a0);
-            ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk8A;
+            ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88.w.unk8A;
         }
         if (((Unkstruct_801202A0 *)a0)->unk1C == (((Unkstruct_801202A0 *)a0)->unk1C / 24) * 24) {
             sp10[0] = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
@@ -652,8 +652,8 @@ void func_80184618(s32 a0) {
         t = rand() % 0x1000;
         func_8012B0B4((unsigned int *)sp10, (s16)t, rand() % CAST_WIDTH(s16, a0, 0xDC));
         u = sp10[0];
-        ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88 + u;
-        ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk8C + (u >> 16);
+        ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88.w.unk88 + u;
+        ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88.w.unk8C + (u >> 16);
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = t;
         guess_UpdateActorModelMatrix(a0);
         guess_SetForwardVelocity(a0, 0xFFFE0000);
@@ -822,9 +822,9 @@ void func_80184AE8(void *arg0) {
             ((Unkstruct_8001C9D0 *)q)->head.unk18.w.unk1A.u = 0x2000;
             ((Unkstruct_8001C9D0 *)q)->head.unk18.w.unk18.u = 0x2000;
             a = ((Unkstruct_801202A0 *)s0)->unkD4.p;
-            h1 = ((Unkstruct_801202A0 *)s0)->unk88;
-            h2 = ((Unkstruct_801202A0 *)s0)->unk8A;
-            h3 = ((Unkstruct_801202A0 *)s0)->unk8C;
+            h1 = ((Unkstruct_801202A0 *)s0)->unk88.w.unk88;
+            h2 = ((Unkstruct_801202A0 *)s0)->unk88.w.unk8A;
+            h3 = ((Unkstruct_801202A0 *)s0)->unk88.w.unk8C;
             ((Unkstruct_801202A0 *)s0)->extD.kSC03_093_801813E0.unk108 = 0;
             ((Unkstruct_801202A0 *)s0)->extD.kSC03_093_801813E0.unk106 = 0;
             ((Unkstruct_801202A0 *)s0)->extD.kSC03_093_801813E0.unk104 = 0;

@@ -1626,9 +1626,9 @@ void func_80182BCC(s32 e) {
                 ((Unkstruct_801202A0 *)e)->unk2 = 1;
                 ((Unkstruct_801202A0 *)e)->unk34 = 1;
                 ((Unkstruct_801202A0 *)e)->unk70 = 0;
-                ((Unkstruct_801202A0 *)e)->unk88 = t1;
-                ((Unkstruct_801202A0 *)e)->unk8A = t2;
-                ((Unkstruct_801202A0 *)e)->unk8C = t3;
+                ((Unkstruct_801202A0 *)e)->unk88.w.unk88 = t1;
+                ((Unkstruct_801202A0 *)e)->unk88.w.unk8A = t2;
+                ((Unkstruct_801202A0 *)e)->unk88.w.unk8C = t3;
                 guess_ClearVelocityAndSetGravity(e);
                 guess_SetVelocityXZFromLocal(e, &D_801B1C64);
                 p = (s32)((Unkstruct_801202A0 *)e)->unk6C;
@@ -1834,9 +1834,9 @@ void func_80183498(s32 a0)
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unk34 = 1;
         ((Unkstruct_801202A0 *)a0)->unk70 = 0;
-        ((Unkstruct_801202A0 *)a0)->unk88 = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
-        ((Unkstruct_801202A0 *)a0)->unk8A = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
-        ((Unkstruct_801202A0 *)a0)->unk8C = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
+        ((Unkstruct_801202A0 *)a0)->unk88.w.unk88 = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
+        ((Unkstruct_801202A0 *)a0)->unk88.w.unk8A = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
+        ((Unkstruct_801202A0 *)a0)->unk88.w.unk8C = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
         guess_ClearVelocityAndSetGravity(a0);
         guess_SetVelocityXZFromLocal(a0, D_801B1C64);
 
@@ -1958,7 +1958,7 @@ void func_801839EC(void *a0) {
     ((RenderHead *)*(s32 *)((s32)a0 + 0x20))->unk10.w.unk10.s = t;
     v = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - 8;
     ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = v;
-    if ((s16)((Unkstruct_801202A0 *)a0)->unk8A - (s16)v >= 0x81) {
+    if (((Unkstruct_801202A0 *)a0)->unk88.w.unk8A - (s16)v >= 0x81) {
         ((Unkstruct_801202A0 *)a0)->unk2 = 0xA;
         ((Unkstruct_801202A0 *)a0)->unkFC.h = 0xC;
     }
@@ -1984,7 +1984,7 @@ void func_80183AF0(void *a0) {
 
     w = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u + 8;
     ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = w;
-    if ((s16)((Unkstruct_801202A0 *)a0)->unk8A - (s16)w <= 0) {
+    if (((Unkstruct_801202A0 *)a0)->unk88.w.unk8A - (s16)w <= 0) {
         ((Unkstruct_801202A0 *)a0)->unk2 = 8;
         ((Unkstruct_801202A0 *)a0)->unkFC.h = 0x1E;
     }

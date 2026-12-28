@@ -3303,13 +3303,13 @@ void func_801846D0(void *a0) {
         }
 
         {
-            u16 t88 = ((Unkstruct_801202A0 *)s0)->unk88;
-            u16 t8A = ((Unkstruct_801202A0 *)s0)->unk8A;
+            u16 t88 = ((Unkstruct_801202A0 *)s0)->unk88.w.unk88;
+            u16 t8A = ((Unkstruct_801202A0 *)s0)->unk88.w.unk8A;
             *(s16 *)(s0 + 0xDE) = 0;
             ((Unkstruct_801202A0 *)s0)->unkAA = 0;
             ((Unkstruct_801202A0 *)s0)->unk4.i.hi.u = t88;
             ((Unkstruct_801202A0 *)s0)->unk8.i.hi.u = t8A;
-            ((Unkstruct_801202A0 *)s0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)s0)->unk8C;
+            ((Unkstruct_801202A0 *)s0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)s0)->unk88.w.unk8C;
             guess_StartActorSequence(s0, (void *)&D_801C553C);
         }
         guess_UpdateActorModelMatrix(s0);
@@ -4150,9 +4150,9 @@ void func_801859E4(s32 a0) {
     from.vz = ((Unkstruct_801202A0 *)obj)->unk38.h.unk42;
 
     if (func_80185EFC(obj) == 0) {
-        ((Unkstruct_801202A0 *)obj)->unk4.i.hi.u = ((Unkstruct_801202A0 *)obj)->unk88;
-        ((Unkstruct_801202A0 *)obj)->unk8.i.hi.u = ((Unkstruct_801202A0 *)obj)->unk8A;
-        ((Unkstruct_801202A0 *)obj)->unkC.i.hi.u = ((Unkstruct_801202A0 *)obj)->unk8C;
+        ((Unkstruct_801202A0 *)obj)->unk4.i.hi.u = ((Unkstruct_801202A0 *)obj)->unk88.w.unk88;
+        ((Unkstruct_801202A0 *)obj)->unk8.i.hi.u = ((Unkstruct_801202A0 *)obj)->unk88.w.unk8A;
+        ((Unkstruct_801202A0 *)obj)->unkC.i.hi.u = ((Unkstruct_801202A0 *)obj)->unk88.w.unk8C;
         return;
     }
 
@@ -4320,9 +4320,9 @@ void func_80185D20(s32 a0) {
     }
 
     {
-        u16 f88 = ((Unkstruct_801202A0 *)a0)->unk88;
-        u16 f8A = ((Unkstruct_801202A0 *)a0)->unk8A;
-        u16 f8C = ((Unkstruct_801202A0 *)a0)->unk8C;
+        u16 f88 = ((Unkstruct_801202A0 *)a0)->unk88.w.unk88;
+        u16 f8A = ((Unkstruct_801202A0 *)a0)->unk88.w.unk8A;
+        u16 f8C = ((Unkstruct_801202A0 *)a0)->unk88.w.unk8C;
 
         ((Unkstruct_801202A0 *)a0)->unk1C = 0x40;
         ((Unkstruct_801202A0 *)a0)->unkAA = 0;

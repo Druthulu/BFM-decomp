@@ -18,7 +18,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
 
     t = a0->unk8.i.hi.u - 2;
     a0->unk8.i.hi.s = t;
-    if ((s16)a0->unk8A >= t) {
+    if (a0->unk88.w.unk8A >= t) {
         a0->unk2 = 1;
     }
 
@@ -27,7 +27,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         obj = a0->unk6C;
         if (obj != 0) {
             s32 diff;
-            diff = a0->unk8.i.hi.s - (s16)a0->unk8A;
+            diff = a0->unk8.i.hi.s - a0->unk88.w.unk8A;
             if (diff > 0) {
                 Unkstruct_800B5BD8 *dst;
                 s32 v;

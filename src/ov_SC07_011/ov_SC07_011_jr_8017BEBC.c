@@ -521,7 +521,7 @@ void func_8017DE9C(void *param_1) {
         if (r < 0) {
             r += 0xFF;
         }
-        ((Unkstruct_801202A0 *)param_1)->unk8.i.hi.u = ((Unkstruct_801202A0 *)param_1)->unk8A + (r >> 8);
+        ((Unkstruct_801202A0 *)param_1)->unk8.i.hi.u = ((Unkstruct_801202A0 *)param_1)->unk88.w.unk8A + (r >> 8);
         break;
     case 1:
         w = CAST_SIGN(u16, (s32)param_1, 0xFC) + 0x22;
@@ -530,7 +530,7 @@ void func_8017DE9C(void *param_1) {
         if (r < 0) {
             r += 0xFF;
         }
-        ((Unkstruct_801202A0 *)param_1)->unk8.i.hi.u = ((Unkstruct_801202A0 *)param_1)->unk8A + (r >> 8);
+        ((Unkstruct_801202A0 *)param_1)->unk8.i.hi.u = ((Unkstruct_801202A0 *)param_1)->unk88.w.unk8A + (r >> 8);
         func_8017E078(param_1);
         break;
     }
@@ -594,15 +594,15 @@ void func_8017E078(void *param_1) {
     }
     func_800159E4((s32)param_1 + 4, sp10);
     ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u =
-        ((Unkstruct_801202A0 *)param_1)->unk88 +
+        ((Unkstruct_801202A0 *)param_1)->unk88.w.unk88 +
         (*(s16 *)(p + 0x8) - *(s16 *)(p + 0x0)) * ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC07_011_8017DD78.unkE0 /
             ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC07_011_8017DD78.unkE4;
     ((Unkstruct_801202A0 *)param_1)->unk8.i.hi.u =
-        ((Unkstruct_801202A0 *)param_1)->unk8A +
+        ((Unkstruct_801202A0 *)param_1)->unk88.w.unk8A +
         (*(s16 *)(p + 0xA) - *(s16 *)(p + 0x2)) * ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC07_011_8017DD78.unkE0 /
             ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC07_011_8017DD78.unkE4;
     ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u =
-        ((Unkstruct_801202A0 *)param_1)->unk8C +
+        ((Unkstruct_801202A0 *)param_1)->unk88.w.unk8C +
         (*(s16 *)(p + 0xC) - *(s16 *)(p + 0x4)) * ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC07_011_8017DD78.unkE0 /
             ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC07_011_8017DD78.unkE4;
     r = func_8012BB3C((s32)sp10, (s32)param_1 + 4,

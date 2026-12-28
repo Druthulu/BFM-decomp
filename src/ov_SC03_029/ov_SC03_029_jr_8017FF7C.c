@@ -1573,9 +1573,9 @@ void func_80182D70(s32 arg) {
     m = D_800AE620;
     RotMatrixY(((Unkstruct_801202A0 *)s1)->unkFC.h, &m);
     ApplyMatrixLV(&m, vec, out);
-    ((Unkstruct_801202A0 *)s1)->unk4.i.hi.s = ((Unkstruct_801202A0 *)s1)->unk88 + (out[0] >> 12);
-    ((Unkstruct_801202A0 *)s1)->unk8.i.hi.s = ((Unkstruct_801202A0 *)s1)->unk8A + (out[1] >> 12);
-    ((Unkstruct_801202A0 *)s1)->unkC.i.hi.s = ((Unkstruct_801202A0 *)s1)->unk8C + (out[2] >> 12);
+    ((Unkstruct_801202A0 *)s1)->unk4.i.hi.s = ((Unkstruct_801202A0 *)s1)->unk88.w.unk88 + (out[0] >> 12);
+    ((Unkstruct_801202A0 *)s1)->unk8.i.hi.s = ((Unkstruct_801202A0 *)s1)->unk88.w.unk8A + (out[1] >> 12);
+    ((Unkstruct_801202A0 *)s1)->unkC.i.hi.s = ((Unkstruct_801202A0 *)s1)->unk88.w.unk8C + (out[2] >> 12);
 }
 
 void func_80182E84(s32 a0) {
@@ -2370,9 +2370,9 @@ void func_80184008(s32 a0) {
         goto body;
     }
 
-    ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88;
-    ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk8A;
-    ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk8C;
+    ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88.w.unk88;
+    ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88.w.unk8A;
+    ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88.w.unk8C;
     return;
 
 found:
@@ -2534,9 +2534,9 @@ void func_80184344(s32 a0) {
     }
 
     {
-        u16 f88 = ((Unkstruct_801202A0 *)a0)->unk88;
-        u16 f8A = ((Unkstruct_801202A0 *)a0)->unk8A;
-        u16 f8C = ((Unkstruct_801202A0 *)a0)->unk8C;
+        u16 f88 = ((Unkstruct_801202A0 *)a0)->unk88.w.unk88;
+        u16 f8A = ((Unkstruct_801202A0 *)a0)->unk88.w.unk8A;
+        u16 f8C = ((Unkstruct_801202A0 *)a0)->unk88.w.unk8C;
 
         ((Unkstruct_801202A0 *)a0)->unk1C = 0x40;
         ((Unkstruct_801202A0 *)a0)->unkAA = 0;

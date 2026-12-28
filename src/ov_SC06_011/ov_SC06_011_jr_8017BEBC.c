@@ -628,7 +628,7 @@ void func_8017E394(s32 arg0) {
             temp = ((Unkstruct_801202A0 *)s0)->unk8.i.hi.u;
             ((Unkstruct_801202A0 *)s0)->unk2 = 2;
             ((Unkstruct_801202A0 *)s0)->unkFE.h = 0;
-            ((Unkstruct_801202A0 *)s0)->unk8A = temp + 0x40;
+            ((Unkstruct_801202A0 *)s0)->unk88.w.unk8A = temp + 0x40;
         }
     }
 }
@@ -641,7 +641,7 @@ void func_8017E3F8(s32 a0) {
 
     ((Unkstruct_801202A0 *)a0)->unkFE.h = (u16)((Unkstruct_801202A0 *)a0)->unkFE.h + 0x80;
     q = rcos((s16) ((Unkstruct_801202A0 *)a0)->unkFE.h);
-    ((Unkstruct_801202A0 *)a0)->unk8.i.hi.s = ((Unkstruct_801202A0 *)a0)->unk8A - (q * 0x50 >> 12);
+    ((Unkstruct_801202A0 *)a0)->unk8.i.hi.s = ((Unkstruct_801202A0 *)a0)->unk88.w.unk8A - (q * 0x50 >> 12);
     if (CAST_SIGN(s16, a0, 0xFE) >= 0x400) {
         val = (u16)((Unkstruct_801202A0 *)a0)->unkFC.h - 1;
         ((Unkstruct_801202A0 *)a0)->unkFC.h = val;

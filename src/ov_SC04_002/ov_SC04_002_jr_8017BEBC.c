@@ -931,7 +931,7 @@ void func_80180190(void *a0) {
     if (((Unkstruct_801202A0 *)a0)->unk10A.h != 0) {
         ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u -= 2;
         ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u ^= 2;
-        if ((s16)((Unkstruct_801202A0 *)a0)->unk8A - (s16)((Unkstruct_801202A0 *)a0)->unk8.i.hi.u >= 0x121) {
+        if (((Unkstruct_801202A0 *)a0)->unk88.w.unk8A - (s16)((Unkstruct_801202A0 *)a0)->unk8.i.hi.u >= 0x121) {
             ((Unkstruct_801202A0 *)a0)->unk10A.h = 0;
             guess_RequestSound(4, 0xB1D);
         }

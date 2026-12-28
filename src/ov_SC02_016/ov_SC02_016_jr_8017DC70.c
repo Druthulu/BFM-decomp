@@ -1022,9 +1022,9 @@ void func_8018099C(s32 param_1)
     s32 tmp0;
 
     if ((CAST_SIGN(u16, param_1, 0x34) == 0) && ((((Unkstruct_801202A0 *)param_1)->unk72 & 0x4000) != 0)) {
-        d.a = ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.s - (s16)((Unkstruct_801202A0 *)param_1)->unk88;
+        d.a = ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.s - ((Unkstruct_801202A0 *)param_1)->unk88.w.unk88;
         d.b = 0;
-        d.c = ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.s - (s16)((Unkstruct_801202A0 *)param_1)->unk8C;
+        d.c = ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.s - ((Unkstruct_801202A0 *)param_1)->unk88.w.unk8C;
         Square0(&d.a, &d.a);
 
         if (d.a + d.c > 0x8FFFF) {
@@ -1049,7 +1049,7 @@ void func_8018099C(s32 param_1)
 
         p->b = 0;
         p->a = dx - dz;
-        p->c = ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.s - (s16)((Unkstruct_801202A0 *)param_1)->unk8C;
+        p->c = ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.s - ((Unkstruct_801202A0 *)param_1)->unk88.w.unk8C;
         Square0(&p->a, &p->a);
 
         s1_ptr = (void *)(param_1 + 0x88);

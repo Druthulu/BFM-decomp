@@ -513,9 +513,9 @@ void func_8017E120(s32 a0) {
             obj = guess_SpawnActorNoArg(0x30B, a0);
             if (obj != 0) {
                 guess_RotTransSVWithObjMatrix(a0, (s32)&D_80185D70, (s32)L.pos);
-                obj->unk4.i.hi.s = obj->unk88 = L.pos[0];
-                obj->unk8.i.hi.s = obj->unk8A = L.pos[1];
-                obj->unkC.i.hi.s = obj->unk8C = L.pos[2];
+                obj->unk4.i.hi.s = obj->unk88.w.unk88 = L.pos[0];
+                obj->unk8.i.hi.s = obj->unk88.w.unk8A = L.pos[1];
+                obj->unkC.i.hi.s = obj->unk88.w.unk8C = L.pos[2];
                 obj->unk10.val =
                     (D_80185B18[D_80185B6C[CAST_WIDTH(s32, a0, 0xEC)]] - obj->unk4.i.hi.s) << 11;
                 obj->unk14.val = (-0x182 - obj->unk8.i.hi.s) << 11;
@@ -764,9 +764,9 @@ void func_8017F0A0(s32 a0) {
                 guess_RotTransSVWithObjMatrix(a0, (s32)&D_80185D78, (s32)pos);
                 obj = guess_SpawnActorNoArg(0x30D, a0);
                 if (obj != 0) {
-                    obj->unk4.i.hi.s = obj->unk88 = pos[0];
-                    obj->unk8.i.hi.s = obj->unk8A = pos[1];
-                    obj->unkC.i.hi.s = obj->unk8C = pos[2];
+                    obj->unk4.i.hi.s = obj->unk88.w.unk88 = pos[0];
+                    obj->unk8.i.hi.s = obj->unk88.w.unk8A = pos[1];
+                    obj->unkC.i.hi.s = obj->unk88.w.unk8C = pos[2];
                     t = func_8012B864(obj);
                     obj->unk10.val = -rsin(t) * 0x180;
                     obj->unk18.val = -rcos(t) * 0x180;

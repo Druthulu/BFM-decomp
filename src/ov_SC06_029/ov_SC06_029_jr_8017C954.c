@@ -4479,9 +4479,9 @@ void func_80184FF8(s32 param_1)
     }
 join:
     if ((((Unkstruct_801202A0 *)param_1)->unk1C & 0xF) == 0) {
-        rec.unk0.u = ((Unkstruct_801202A0 *)param_1)->unk88;
-        rec.unk2.u = ((Unkstruct_801202A0 *)param_1)->unk8A;
-        rec.unk4.u = ((Unkstruct_801202A0 *)param_1)->unk8C;
+        rec.unk0.u = ((Unkstruct_801202A0 *)param_1)->unk88.w.unk88;
+        rec.unk2.u = ((Unkstruct_801202A0 *)param_1)->unk88.w.unk8A;
+        rec.unk4.u = ((Unkstruct_801202A0 *)param_1)->unk88.w.unk8C;
         rec.unk6.s = 0x31C;
         rec.unk8.s = CAST_SIGN(u16, param_1, 0x70) | 0x8000;
         rec.unkA.s = 0;

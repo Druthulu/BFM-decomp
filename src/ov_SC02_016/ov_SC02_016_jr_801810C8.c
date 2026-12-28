@@ -370,9 +370,9 @@ void func_80181AE8(s32 param_1) {
         if (CAST_SIGN(u16, param_1, 0x70) & 0x1000) {
             flag = ((D_80078EB1 >= 7) && (D_80078EB1 <= 18));
             if (((Unkstruct_801202A0 *)param_1)->extD.kSC02_016_80181AE8.unk102 != flag) {
-                ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u = ((Unkstruct_801202A0 *)param_1)->unk88;
-                ((Unkstruct_801202A0 *)param_1)->unk8.i.hi.u = ((Unkstruct_801202A0 *)param_1)->unk8A;
-                ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u = ((Unkstruct_801202A0 *)param_1)->unk8C;
+                ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u = ((Unkstruct_801202A0 *)param_1)->unk88.w.unk88;
+                ((Unkstruct_801202A0 *)param_1)->unk8.i.hi.u = ((Unkstruct_801202A0 *)param_1)->unk88.w.unk8A;
+                ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u = ((Unkstruct_801202A0 *)param_1)->unk88.w.unk8C;
                 if (flag == 1) {
                     ((Unkstruct_801202A0 *)param_1)->unk8.i.hi.u += 0x78;
                     ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u += 0x78;
@@ -401,9 +401,9 @@ void func_80181AE8(s32 param_1) {
                 ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk10.w.unk12.u =
                     ((Unkstruct_801202A0 *)param_1)->unk68->unkC.u;
                 ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk2C.u &= ~0x10;
-                ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u = ((Unkstruct_801202A0 *)param_1)->unk88;
-                ((Unkstruct_801202A0 *)param_1)->unk8.i.hi.u = ((Unkstruct_801202A0 *)param_1)->unk8A;
-                ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u = ((Unkstruct_801202A0 *)param_1)->unk8C;
+                ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u = ((Unkstruct_801202A0 *)param_1)->unk88.w.unk88;
+                ((Unkstruct_801202A0 *)param_1)->unk8.i.hi.u = ((Unkstruct_801202A0 *)param_1)->unk88.w.unk8A;
+                ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u = ((Unkstruct_801202A0 *)param_1)->unk88.w.unk8C;
                 guess_UpdateActorModelMatrix(param_1);
                 ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C &= ~1;
                 ((Unkstruct_801202A0 *)param_1)->unkC1 = 0;

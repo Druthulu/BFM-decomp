@@ -391,72 +391,35 @@ void func_80180810(s32 arg)
         *(s16 *)(param_1 + 0x2) += 1;
     }
 
+/* Fires a three-way spread every unkFC frames while the player is in range; after three volleys it rests for 30 frames. */
+void func_80180A38(Unkstruct_801202A0 *actor) {
+    SVECTOR rot;
+    SVECTOR pos;
 
-void func_80180A38(s32 param_1)
-{
+    pos.vx = guess_g_PlayerPosX;
+    pos.vy = guess_g_PlayerPosY;
+    pos.vz = guess_g_PlayerPosZ;
 
-    ElemK pos;
-    u16 buf[3];
-    s32 d;
-    s32 timer;
-
-    buf[0] = guess_g_PlayerPosX;
-    buf[1] = guess_g_PlayerPosY;
-    buf[2] = guess_g_PlayerPosZ;
-
-    if (((s32 (*)(s32, u16 *))guess_DistSqXZToPoint)(param_1, buf) > 0x9C400) {
-        goto TAIL;
+    if (guess_DistSqXZToPoint(actor, &pos) <= 640000 && ABS(actor->unk8.i.hi.s - pos.vy) <= 512 &&
+        actor->blkDC.f.extC.kSC03_102_801809C4.unkE0 == 0) {
+        if (actor->unk1C % actor->unkFC.h == 0) {
+            rot = actor->unk88.sv;
+            func_80181260(&rot, actor->unk68->unkC.s);
+            rot.vx += 40;
+            func_80181260(&rot, actor->unk68->unkC.s);
+            rot.vx -= 80;
+            func_80181260(&rot, actor->unk68->unkC.s);
+            actor->unkFE.h++;
+        }
+        if (actor->unkFE.h >= 3) {
+            actor->blkDC.f.extC.kSC03_102_801809C4.unkE0 = 30;
+            actor->unkFE.h = 0;
+        }
     }
-
-    d = ((Unkstruct_801202A0 *)param_1)->unk8.i.hi.s - *(s16 *)&buf[1];
-    if (d >= 0) {
-        if (d > 0x200) goto TAIL;
-    } else {
-        d = *(s16 *)&buf[1] - ((Unkstruct_801202A0 *)param_1)->unk8.i.hi.s;
-        if (d > 0x200) goto TAIL;
-        /* §5a zero-byte cross-jump barrier: keeps this arm's slti/beqz test
-         * a separate RTL block from the sibling arm's identical-looking test
-         * below, so gcc's cross-jump pass does not re-merge the two tails
-         * into one (which drops 2 instructions and swaps which arm is the
-         * branch target vs. the fallthrough). LOAD-BEARING — do not remove. */
-        __asm__ __volatile__("" ::: "memory");  // !FAKE: barrier memory — NEEDED DIFFERS (P36 rung B t8_tus2) wall:jump2-crossjump
+    if (actor->blkDC.f.extC.kSC03_102_801809C4.unkE0 != 0) {
+        actor->blkDC.f.extC.kSC03_102_801809C4.unkE0--;
     }
-
-    timer = ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC03_102_801809C4.unkE0;
-    if (timer != 0) {
-        timer -= 1;
-        ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC03_102_801809C4.unkE0 = timer;
-        goto INCR;
-    }
-
-    if (((Unkstruct_801202A0 *)param_1)->unk1C % ((Unkstruct_801202A0 *)param_1)->unkFC.h == 0) {
-        pos = *(ElemK *)(param_1 + 0x88);
-
-        func_80181260((s32)&pos, ((struct S8012C658 *)*(s32 *)(param_1 + 0x68))->unkC.s);
-        pos.vx += 0x28;
-
-        func_80181260((s32)&pos, ((struct S8012C658 *)*(s32 *)(param_1 + 0x68))->unkC.s);
-        pos.vx += -0x50;
-
-        func_80181260((s32)&pos, ((struct S8012C658 *)*(s32 *)(param_1 + 0x68))->unkC.s);
-
-        ((Unkstruct_801202A0 *)param_1)->unkFE.h += 1;
-    }
-
-    if (((Unkstruct_801202A0 *)param_1)->unkFE.h >= 3) {
-        ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC03_102_801809C4.unkE0 = 0x1E;
-        ((Unkstruct_801202A0 *)param_1)->unkFE.h = 0;
-    }
-
-TAIL:
-    timer = ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC03_102_801809C4.unkE0;
-    if (timer != 0) {
-        timer -= 1;
-        ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC03_102_801809C4.unkE0 = timer;
-    }
-
-INCR:
-    ((Unkstruct_801202A0 *)param_1)->unk1C += 1;
+    actor->unk1C++;
 }
 
 #define SHARED_FN func_80180BFC
@@ -711,7 +674,7 @@ s32 func_801811F0(s32 a0)
 
 /* func_80181260 (ov_SC03_102, 79 ins). */
 
-s32 func_80181260(s32 param_1, s16 param_2)
+s32 func_80181260(SVECTOR *param_1, s16 param_2)
 {
 
     s32 out[4];
@@ -722,7 +685,7 @@ s32 func_80181260(s32 param_1, s16 param_2)
 
     mtx = D_800AE620;
 
-    obj = func_801290DC(0x3C, (u8 *)param_1);
+    obj = func_801290DC(0x3C, param_1);
     if (obj == 0) {
         return 0;
     }
@@ -1374,9 +1337,9 @@ void func_80182988(void *a0) {
     void *a1;
 
     if (--((Unkstruct_801202A0 *)a0)->unk1C == 0) {
-        ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88;
-        ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk8A;
-        ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk8C;
+        ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88.w.unk88;
+        ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88.w.unk8A;
+        ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88.w.unk8C;
         a1 = CAST_SIGN(void *, (s32)a0, 0x20);
         CAST_WIDTH(u32, (s32)a1, 0x4) &= 0x7fffffff;
         func_8012E688(a0, 0x679, 0);
@@ -2459,9 +2422,9 @@ void func_8018453C(void *a0) {
         ((Unkstruct_801202A0 *)a0)->unkBC = (s32)&D_80199A04;
         ((Unkstruct_801202A0 *)a0)->unkFC.h = 0;
         ((Unkstruct_801202A0 *)a0)->unk58 = (s32)&D_8019989C | 0x40000000 | 0x20000000;
-        ((Unkstruct_801202A0 *)a0)->unk88 = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
-        ((Unkstruct_801202A0 *)a0)->unk8A = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
-        ((Unkstruct_801202A0 *)a0)->unk8C = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
+        ((Unkstruct_801202A0 *)a0)->unk88.w.unk88 = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
+        ((Unkstruct_801202A0 *)a0)->unk88.w.unk8A = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
+        ((Unkstruct_801202A0 *)a0)->unk88.w.unk8C = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
     }
 }
 

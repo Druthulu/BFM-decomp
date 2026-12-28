@@ -847,13 +847,13 @@ void func_8017F4FC(void *a0) {
         }
 
         {
-            u16 t88 = ((Unkstruct_801202A0 *)s0)->unk88;
-            u16 t8A = ((Unkstruct_801202A0 *)s0)->unk8A;
+            u16 t88 = ((Unkstruct_801202A0 *)s0)->unk88.w.unk88;
+            u16 t8A = ((Unkstruct_801202A0 *)s0)->unk88.w.unk8A;
             *(s16 *)(s0 + 0xDE) = 0;
             ((Unkstruct_801202A0 *)s0)->unkAA = 0;
             ((Unkstruct_801202A0 *)s0)->unk4.i.hi.u = t88;
             ((Unkstruct_801202A0 *)s0)->unk8.i.hi.u = t8A;
-            ((Unkstruct_801202A0 *)s0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)s0)->unk8C;
+            ((Unkstruct_801202A0 *)s0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)s0)->unk88.w.unk8C;
             guess_StartActorSequence(s0, (s32)&D_801A410C);
         }
         guess_UpdateActorModelMatrix(s0);

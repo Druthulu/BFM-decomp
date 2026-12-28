@@ -12,9 +12,9 @@ void SHARED_FN(Unkstruct_801202A0 *arg0) {
     arg0->unk2 = 1;
     t = arg0->unk78;
     a = *(u16 *)((u8 *)t + 2);
-    b = arg0->unk88;
-    c = arg0->unk8A;
-    d = arg0->unk8C;
+    b = arg0->unk88.w.unk88;
+    c = arg0->unk88.w.unk8A;
+    d = arg0->unk88.w.unk8C;
     e = (u16)arg0->unk70;
     arg0->unk4.i.hi.u = b;
     arg0->unk8.i.hi.u = c;

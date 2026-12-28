@@ -15,10 +15,10 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
                 s32 x;
                 s32 z;
 
-                x = (s16)a0->unk88 - 0x200;
+                x = a0->unk88.w.unk88 - 0x200;
                 x += (r & 0x7F) << 3;
                 engData_801EB43C[0].val = x << 16;
-                z = (s16)a0->unk8C - 0x200;
+                z = a0->unk88.w.unk8C - 0x200;
                 z += (u32)(r & 0x7F00) >> 5;
                 engData_801EB444.val = z << 16;
             } else {

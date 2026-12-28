@@ -3195,9 +3195,9 @@ void func_8018D8B8(s32 a0) {
         goto body;
     }
 
-    ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88;
-    ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk8A;
-    ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk8C;
+    ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88.w.unk88;
+    ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88.w.unk8A;
+    ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88.w.unk8C;
     return;
 
 found:
@@ -3346,9 +3346,9 @@ void func_8018DBF4(s32 a0) {
     }
 
     {
-        u16 f88 = ((Unkstruct_801202A0 *)a0)->unk88;
-        u16 f8A = ((Unkstruct_801202A0 *)a0)->unk8A;
-        u16 f8C = ((Unkstruct_801202A0 *)a0)->unk8C;
+        u16 f88 = ((Unkstruct_801202A0 *)a0)->unk88.w.unk88;
+        u16 f8A = ((Unkstruct_801202A0 *)a0)->unk88.w.unk8A;
+        u16 f8C = ((Unkstruct_801202A0 *)a0)->unk88.w.unk8C;
 
         ((Unkstruct_801202A0 *)a0)->unk1C = 0x40;
         ((Unkstruct_801202A0 *)a0)->unkAA = 0;

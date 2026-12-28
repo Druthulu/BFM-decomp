@@ -336,9 +336,9 @@ void func_8018739C(void *a0) {
     void *a1;
 
     if (--((Unkstruct_801202A0 *)a0)->unk1C == 0) {
-        ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88;
-        ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk8A;
-        ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk8C;
+        ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88.w.unk88;
+        ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88.w.unk8A;
+        ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88.w.unk8C;
         a1 = CAST_SIGN(void *, (s32)a0, 0x20);
         CAST_WIDTH(u32, (s32)a1, 0x4) &= 0x7fffffff;
         func_8012E688(a0, 0x679, 0);
@@ -1418,9 +1418,9 @@ void func_80188F50(void *a0) {
         ((Unkstruct_801824C8 *)a0)->unkBC = (s32)&D_8019F744;
         ((Unkstruct_801824C8 *)a0)->unkFC.h = 0;
         ((Unkstruct_801824C8 *)a0)->unk58 = (s32)&D_8019F5DC | 0x40000000 | 0x20000000;
-        ((Unkstruct_801824C8 *)a0)->unk88 = ((Unkstruct_801824C8 *)a0)->unk4.i.hi.u;
-        ((Unkstruct_801824C8 *)a0)->unk8A = ((Unkstruct_801824C8 *)a0)->unk8.i.hi.u;
-        ((Unkstruct_801824C8 *)a0)->unk8C = ((Unkstruct_801824C8 *)a0)->unkC.i.hi.u;
+        ((Unkstruct_801824C8 *)a0)->unk88.w.unk88 = ((Unkstruct_801824C8 *)a0)->unk4.i.hi.u;
+        ((Unkstruct_801824C8 *)a0)->unk88.w.unk8A = ((Unkstruct_801824C8 *)a0)->unk8.i.hi.u;
+        ((Unkstruct_801824C8 *)a0)->unk88.w.unk8C = ((Unkstruct_801824C8 *)a0)->unkC.i.hi.u;
     }
 }
 

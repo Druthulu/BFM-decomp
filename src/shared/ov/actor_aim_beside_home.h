@@ -8,10 +8,10 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     dir = func_8012B6D4((s16 *)&a0->unk4, (s16 *)engData_801EB430);
     dir = engData_80194A94[side | ((dir >> 9) & 7)];
     r = rand();
-    x = (s16)a0->unk88 + engData_80194AB4[dir * 2] - 0x100;
+    x = a0->unk88.w.unk88 + engData_80194AB4[dir * 2] - 0x100;
     x += (r & 0x7F) << 2;
     engData_801EB43C[0].val = x << 16;
-    z = (s16)a0->unk8C + engData_80194AB6[dir * 2] - 0x100;
+    z = a0->unk88.w.unk8C + engData_80194AB6[dir * 2] - 0x100;
     z += (u32)(r & 0x7F00) >> 6;
     engData_801EB444.val = z << 16;
 }

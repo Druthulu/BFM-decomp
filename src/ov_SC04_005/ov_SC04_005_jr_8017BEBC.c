@@ -547,7 +547,7 @@ void func_8017F390(void *arg0) {
     if (((Unkstruct_801202A0 *)arg0)->unk10A.h != 0) {
         ((Unkstruct_801202A0 *)arg0)->unk8.i.hi.u -= 2;
         ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u ^= 2;
-        if ((s16)((Unkstruct_801202A0 *)arg0)->unk8A - CAST_SIGN(s16, (s32)arg0, 0xA) >= 0x121) {
+        if (((Unkstruct_801202A0 *)arg0)->unk88.w.unk8A - CAST_SIGN(s16, (s32)arg0, 0xA) >= 0x121) {
             ((Unkstruct_801202A0 *)arg0)->unk10A.h = 0;
             guess_RequestSound(4, 0xB1D);
         }
@@ -2753,10 +2753,10 @@ void func_80183564(s32 a0)
 
     func_8012CBCC(a0);
 
-    if ((s16)(((Unkstruct_801202A0 *)a0)->unk4.i.hi.u - ((Unkstruct_801202A0 *)a0)->unk88) >= -0x10 &&
-        (s16)(((Unkstruct_801202A0 *)a0)->unk4.i.hi.u - ((Unkstruct_801202A0 *)a0)->unk88) <= 0x10 &&
-        (s16)(((Unkstruct_801202A0 *)a0)->unkC.i.hi.u - ((Unkstruct_801202A0 *)a0)->unk8C) >= -0x10 &&
-        (s16)(((Unkstruct_801202A0 *)a0)->unkC.i.hi.u - ((Unkstruct_801202A0 *)a0)->unk8C) <= 0x10) {
+    if ((s16)(((Unkstruct_801202A0 *)a0)->unk4.i.hi.u - ((Unkstruct_801202A0 *)a0)->unk88.w.unk88) >= -0x10 &&
+        (s16)(((Unkstruct_801202A0 *)a0)->unk4.i.hi.u - ((Unkstruct_801202A0 *)a0)->unk88.w.unk88) <= 0x10 &&
+        (s16)(((Unkstruct_801202A0 *)a0)->unkC.i.hi.u - ((Unkstruct_801202A0 *)a0)->unk88.w.unk8C) >= -0x10 &&
+        (s16)(((Unkstruct_801202A0 *)a0)->unkC.i.hi.u - ((Unkstruct_801202A0 *)a0)->unk88.w.unk8C) <= 0x10) {
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
     }
 }

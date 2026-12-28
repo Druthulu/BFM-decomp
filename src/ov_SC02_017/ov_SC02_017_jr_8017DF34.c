@@ -976,9 +976,9 @@ void func_80180B00(s32 param_1) {
 
 void func_80180C44(s32 param_1)
 {
-    u16 v0 = ((Unkstruct_801202A0 *)param_1)->unk88;
-    u16 v1 = ((Unkstruct_801202A0 *)param_1)->unk8A;
-    u16 v2 = ((Unkstruct_801202A0 *)param_1)->unk8C;
+    u16 v0 = ((Unkstruct_801202A0 *)param_1)->unk88.w.unk88;
+    u16 v1 = ((Unkstruct_801202A0 *)param_1)->unk88.w.unk8A;
+    u16 v2 = ((Unkstruct_801202A0 *)param_1)->unk88.w.unk8C;
 
     ((Unkstruct_801202A0 *)param_1)->blkDC.f.unkDC.val = 0;
     ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u = v0;
@@ -2921,9 +2921,9 @@ void func_8018457C(s32 param_1) {
     }
     guess_ApplyAccelAndVelocity(param_1);
     if (guess_TickWaitTimer(param_1) != 0) {
-        v1 = ((Unkstruct_801202A0 *)param_1)->unk88;
-        a1 = ((Unkstruct_801202A0 *)param_1)->unk8A;
-        a2 = ((Unkstruct_801202A0 *)param_1)->unk8C;
+        v1 = (u16)((Unkstruct_801202A0 *)param_1)->unk88.w.unk88;
+        a1 = ((Unkstruct_801202A0 *)param_1)->unk88.w.unk8A;
+        a2 = ((Unkstruct_801202A0 *)param_1)->unk88.w.unk8C;
         a3 = ((Unkstruct_801202A0 *)param_1)->unk20.p;
         ((Unkstruct_801202A0 *)param_1)->unk2 = 2;
         ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u = v1;

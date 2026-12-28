@@ -602,9 +602,9 @@ void func_801806D4(s32 a0) {
 
 void func_8018081C(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unk1C = ((Unkstruct_801202A0 *)a0)->unk1C + 1;
-    ((Unkstruct_801202A0 *)a0)->unk4.val = ((s16)((Unkstruct_801202A0 *)a0)->unk88 * 0x10000) + ((Unkstruct_801202A0 *)a0)->unk10.val * ((Unkstruct_801202A0 *)a0)->unk1C;
-    ((Unkstruct_801202A0 *)a0)->unk8.val = ((s16)((Unkstruct_801202A0 *)a0)->unk8A * 0x10000) + ((Unkstruct_801202A0 *)a0)->unk14.val * ((Unkstruct_801202A0 *)a0)->unk1C;
-    ((Unkstruct_801202A0 *)a0)->unkC.val = ((s16)((Unkstruct_801202A0 *)a0)->unk8C * 0x10000) + ((Unkstruct_801202A0 *)a0)->unk18.val * ((Unkstruct_801202A0 *)a0)->unk1C;
+    ((Unkstruct_801202A0 *)a0)->unk4.val = (((Unkstruct_801202A0 *)a0)->unk88.w.unk88 * 0x10000) + ((Unkstruct_801202A0 *)a0)->unk10.val * ((Unkstruct_801202A0 *)a0)->unk1C;
+    ((Unkstruct_801202A0 *)a0)->unk8.val = (((Unkstruct_801202A0 *)a0)->unk88.w.unk8A * 0x10000) + ((Unkstruct_801202A0 *)a0)->unk14.val * ((Unkstruct_801202A0 *)a0)->unk1C;
+    ((Unkstruct_801202A0 *)a0)->unkC.val = (((Unkstruct_801202A0 *)a0)->unk88.w.unk8C * 0x10000) + ((Unkstruct_801202A0 *)a0)->unk18.val * ((Unkstruct_801202A0 *)a0)->unk1C;
     ((Unkstruct_801202A0 *)a0)->unk8.val = ((Unkstruct_801202A0 *)a0)->unk8.val - (rsin(((Unkstruct_801202A0 *)a0)->unk1C << 6) << 11);
     if (((Unkstruct_801202A0 *)a0)->unk1C == 0x20) {
         ((Unkstruct_801202A0 *)a0)->unk2 = 2;

@@ -326,13 +326,13 @@ void func_8017D918(s32 a0) {
                 if (s0 == 0) {
                     continue;
                 }
-                s0->unk88 = rand() % 384 + 0x200;
-                s0->unk8A = rand() % 160 - 0x1B0;
+                s0->unk88.w.unk88 = rand() % 384 + 0x200;
+                s0->unk88.w.unk8A = rand() % 160 - 0x1B0;
                 s0->unkC.i.hi.s = -0x60;
                 s0->unkFC.h = rand();
                 s0->unkFE.h = (rand() & 0x3F) + 0x20;
-                s0->unk4.i.hi.u = s0->unk88 + (rsin(s0->unkFC.h) >> 8);
-                s0->unk8.i.hi.u = s0->unk8A + (rcos(s0->unkFC.h) >> 8);
+                s0->unk4.i.hi.u = s0->unk88.w.unk88 + (rsin(s0->unkFC.h) >> 8);
+                s0->unk8.i.hi.u = s0->unk88.w.unk8A + (rcos(s0->unkFC.h) >> 8);
             }
             ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         }
@@ -373,8 +373,8 @@ void func_8017DB10(s32 a0) {
     s16 sp20[4];
 
     CAST_SIGN(u16, a0, 0xFC) += CAST_SIGN(u16, a0, 0xFE);
-    ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88 + (rsin(((Unkstruct_801202A0 *)a0)->unkFC.h) >> 8);
-    ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk8A + (rcos(((Unkstruct_801202A0 *)a0)->unkFC.h) >> 8);
+    ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88.w.unk88 + (rsin(((Unkstruct_801202A0 *)a0)->unkFC.h) >> 8);
+    ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88.w.unk8A + (rcos(((Unkstruct_801202A0 *)a0)->unkFC.h) >> 8);
     pB62 = &guess_g_PlayerPosY;
     t = CAST_SIGN(s16, a0, 0xA);
     if ((u32)((*(s16 *)pB62 - t) + 0xF) < 0x7F) {

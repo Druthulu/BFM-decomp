@@ -1493,8 +1493,8 @@ void func_80180854(s32 arg0)
     D_80192724[((Unkstruct_801202A0 *)arg0)->unk2]();
     if (((Unkstruct_801202A0 *)arg0)->unk0 != 0) {
         if (D_80126CC8 == (void *)arg0) {
-            CAST_ALIAS(s16, arg0, 6) = ((Unkstruct_801202A0 *)arg0)->unk88;
-            CAST_ALIAS(s16, arg0, 0xE) = ((Unkstruct_801202A0 *)arg0)->unk8C;
+            CAST_ALIAS(s16, arg0, 6) = ((Unkstruct_801202A0 *)arg0)->unk88.w.unk88;
+            CAST_ALIAS(s16, arg0, 0xE) = ((Unkstruct_801202A0 *)arg0)->unk88.w.unk8C;
             guess_g_PlayerPosY = guess_g_PlayerPosY - 0x40;
         }
         p = &D_801922B0[((Unkstruct_801202A0 *)arg0)->unk70 * 8];
@@ -1502,7 +1502,7 @@ void func_80180854(s32 arg0)
         if (val < 0) {
             val += 0xFFF;
         }
-        ((Unkstruct_801202A0 *)arg0)->unk8.i.hi.s = (s16)(((Unkstruct_801202A0 *)arg0)->unk8A + (val >> 12) - p[4]);
+        ((Unkstruct_801202A0 *)arg0)->unk8.i.hi.s = (s16)(((Unkstruct_801202A0 *)arg0)->unk88.w.unk8A + (val >> 12) - p[4]);
         func_8012DFD4((u8 *)arg0);
         if (((Unkstruct_801202A0 *)D_801C7E30)->unk2 < 0xA) {
             x = ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.s;
@@ -1542,7 +1542,7 @@ void func_80180AA0(short *param_1) {
         if (val < 0) {
             val += 0xFFF;
         }
-        ((Unkstruct_801202A0 *)arg)->unk8.i.hi.s = (s16)(((Unkstruct_801202A0 *)arg)->unk8A + (val >> 12) - D_80192734);
+        ((Unkstruct_801202A0 *)arg)->unk8.i.hi.s = (s16)(((Unkstruct_801202A0 *)arg)->unk88.w.unk8A + (val >> 12) - D_80192734);
         func_8012DFD4(arg);
     }
 }

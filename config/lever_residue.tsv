@@ -281,7 +281,6 @@ src/ov_SC03_101/ov_SC03_101_jr_8017CA80.c	func_80181914	keepalive	delever R t8_r
 src/ov_SC03_101/ov_SC03_101_jr_8017CA80.c	func_80181914	pin	delever R t8_r2	oracle DIFFERS on removal	head-class(0438fbf5646f, n=5) wall:flow-unused-result
 src/ov_SC03_101/ov_SC03_101_jr_8017CA80.c	func_80182254	pin	delever R t8_r2	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) wall:combine-copy-merge
 src/ov_SC03_102/ov_SC03_102_jr_8017BEBC.c	func_80180558	pin	delever R t8_r2	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) wall:cse-const-fold
-src/ov_SC03_102/ov_SC03_102_jr_8017BEBC.c	func_80180A38	barrier	T11 crack G18x	delever_search --try best 3/38; T11 wall jump2-crossjump-arms	singleton(barrier) wall:jump2-crossjump
 src/ov_SC03_102/ov_SC03_102_jr_8017BEBC.c	func_8018110C	barrier	T11 crack G18x	delever_search --try best 10/39; T11 wall cse-fixed-global-cache	singleton(barrier) wall:cse-value-forward
 src/ov_SC03_102/ov_SC03_102_jr_8017BEBC.c	func_80183438	pin	delever R t8_r2	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) wall:cse-const-addr
 src/ov_SC03_103/ov_SC03_103_jr_8017C294.c	func_801813E8	pin	delever R t8_r2	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) wall:cse-const-addr

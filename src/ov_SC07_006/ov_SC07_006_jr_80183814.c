@@ -2280,9 +2280,9 @@ void func_801890FC(void *a0) {
         ((Unkstruct_801202A0 *)a0)->unkFE.h = 0xB;
         ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u - 0x40;
         ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - 0xEE;
-        ((Unkstruct_801202A0 *)a0)->unk88 = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u - 0x20;
-        ((Unkstruct_801202A0 *)a0)->unk8A = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - 0x44;
-        ((Unkstruct_801202A0 *)a0)->unk8C = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u - 0x37;
+        ((Unkstruct_801202A0 *)a0)->unk88.w.unk88 = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u - 0x20;
+        ((Unkstruct_801202A0 *)a0)->unk88.w.unk8A = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - 0x44;
+        ((Unkstruct_801202A0 *)a0)->unk88.w.unk8C = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u - 0x37;
         break;
     case 3:
         guess_InitModelObject(((Unkstruct_801202A0 *)a0)->unk20.p, (s32)D_801BF728);
@@ -2468,9 +2468,9 @@ void func_8018984C(void *a0) {
             t2 = (y >> 14) - 0x44;
             sp10[1] = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u + t2;
             sp10[2] = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u - 0x37;
-            sp18[0] = ((Unkstruct_801202A0 *)a0)->unk88 + (x >> 12);
-            sp18[1] = ((Unkstruct_801202A0 *)a0)->unk8A + (y >> 12);
-            sp18[2] = ((Unkstruct_801202A0 *)a0)->unk8C;
+            sp18[0] = ((Unkstruct_801202A0 *)a0)->unk88.w.unk88 + (x >> 12);
+            sp18[1] = ((Unkstruct_801202A0 *)a0)->unk88.w.unk8A + (y >> 12);
+            sp18[2] = ((Unkstruct_801202A0 *)a0)->unk88.w.unk8C;
             func_8012D3B4((s32)sp10, (s32)sp18, 0x6000);
         }
     }

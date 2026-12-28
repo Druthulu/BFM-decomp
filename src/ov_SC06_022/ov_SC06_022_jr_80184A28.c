@@ -4171,7 +4171,7 @@ void func_8018C28C(s32 param_1)
         if (sVar1 == 0) {
             ((Unkstruct_801202A0 *)param_1)->unk2 = 1;
             ((Unkstruct_801202A0 *)param_1)->extD.kSC06_008_8017F9FC.unk100 = 0x3c;
-            ((Unkstruct_801202A0 *)param_1)->unk8A = CAST_SIGN(s16, param_1, 0xa) - 0x140;
+            ((Unkstruct_801202A0 *)param_1)->unk88.w.unk8A = CAST_SIGN(s16, param_1, 0xa) - 0x140;
         } else {
             ((Unkstruct_801202A0 *)param_1)->unk1C = (sVar1 == 1) ? 0x3c : 3;
 
@@ -4283,7 +4283,7 @@ void func_8018C534(s32 a0)
                 s16 z;
                 z = guess_g_PlayerPosZ;
                 ((Unkstruct_801202A0 *)a0)->unk34 = (t + 1);
-                ((Unkstruct_801202A0 *)a0)->unk8C = z;
+                ((Unkstruct_801202A0 *)a0)->unk88.w.unk8C = z;
                 ((Unkstruct_801202A0 *)a0)->unkC.i.hi.s  = z;
             }
         }
@@ -4295,7 +4295,7 @@ void func_8018C534(s32 a0)
 
         v = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u + 8;
         ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = v;
-        if (v < (s16)((Unkstruct_801202A0 *)a0)->unk8A) {
+        if (v < ((Unkstruct_801202A0 *)a0)->unk88.w.unk8A) {
             break;
         }
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
