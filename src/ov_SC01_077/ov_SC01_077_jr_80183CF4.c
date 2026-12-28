@@ -725,85 +725,67 @@ void func_80184D50(s32 *self)
         *(s32 *)(((Unkstruct_801202A0 *)tgt)->unk20.p + 0x4);
 }
 
-s32 func_80184ED8(s32 a0, s32 a1) {
+s32 func_80184ED8(s32 a0, SVECTOR *a1) {
     D_801DA908 = a1;
     return (s32)guess_SpawnActorNoArg(0x85, a0);
 }
 
-// @class: regalloc-order
-// @stuck: none — MATCH (145/145 ins, match_one confirmed)
+/* First step of the actor that func_80184ED8 spawns: places the model at an offset from its parent, with a random roll, and sets a
+ * matrix facing the camera there; sets a second one flat on the ground when there is ground below. */
+void func_80184F08(Unkstruct_801202A0 *self) {
+    SVECTOR pos;
+    SVECTOR rot;
+    SVECTOR ground;
+    MATRIX mtx;
+    Unkstruct_8001C9D0 *model;
+    MATRIX *parent;
+    MATRIX *m;
+    s16 y;
 
-
-
-
-/* $v0 at exit: addiu $v0, $v0, 0x1 at ov_SC01_077:0x8018511C; asm body, no C return */
-s32 func_80184F08(s32 param_1) {
-
-    Unkstruct_8013B83C s60;
-    SVECTOR_80184F08 sStack_58;
-    Unkstruct_8013B83C s50;
-    int auStack_48[8];
-    s32 iVar5, iVar8;
-    char *puVar2, *puVar4;
-    u16 uVar3;
-
-    if (((s32 (*)(s32, void *))guess_InitActorModel)(param_1, &D_8019918C) == 0) {
-        ((void (*)(s32))guess_FreeActor)(param_1);
+    if (guess_InitActorModel(self, &D_8019918C) == 0) {
+        guess_FreeActor(self); /* no return: the setup below still runs */
     }
-    ((void(*)(s32, void *))guess_StartActorSequence)(param_1, &(engData_8017EF34[0]));
-    iVar5 = ((Unkstruct_801202A0 *)param_1)->unk20.p;
-    ((Unkstruct_801202A0 *)param_1)->unk70 = 0x80;
-    *(s32 *)(iVar5 + 4) |= 0x50000040;
-    *(u16 *)(iVar5 + 0x2c) |= 1;
-    iVar8 = *(s32 *)((s32)((Unkstruct_801202A0 *)param_1)->unk64 + 0x20) + 0x34;
-    ((void (*)(s32, s32, void *))guess_RotTransSVWithMatrix)(iVar8, D_801DA908, &s60);
-    s50 = s60;
-    sStack_58.vz = 0x1800;
-    sStack_58.vy = 0x1800;
-    sStack_58.vx = 0x1800;
-    ((void (*)(void *, void *))func_80017DC4)(&sStack_58, auStack_48);
-    RotMatrixZ(rand() & 0xfff, auStack_48);
-    MulMatrix0(iVar8, auStack_48, iVar5 + 0x34);
-    ((void (*)(void *, s32))func_80017E68)(&s50, iVar5 + 0x34);
+    guess_StartActorSequence(self, engData_8017EF34);
+    model = self->unk20.m;
+    self->unk70 = 128;
+    model->head.unk4.s |= 0x50000040;
+    model->head.unk2C.u |= 1;
 
-    /* pool-alloc: gcc routes the loaded pointer through a caller-saved reg ($v0)
-       before the callee-saved home ($s1) — pin it to reproduce the extra move. */
-    {
-        register char *tmp __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:combine-copy-merge
-        tmp = D_801991C0;
-        puVar2 = tmp;
-    }
-    puVar4 = puVar2 + 0x20;
-    D_801991C0 = puVar4;
-    *(char **)(param_1 + 0xcc) = puVar2;
-    if (D_801DA8E8 < puVar4) {
-        D_801991C0 = D_801DA8E8 - 0x120;
-    }
-    func_800D20C0(&s60, &sStack_58, 7);
-    func_800D23D0(&sStack_58);
-    ((void(*)(void *, void *))RotMatrixYXZ)(&sStack_58, puVar2);
-    ((void (*)(void *, s32))func_80017E68)(&s60, (s32)puVar2);
+    parent = &self->unk64->unk20.m->unk34.coord;
+    guess_RotTransSVWithMatrix(parent, D_801DA908, &pos);
+    ground = pos;
 
-    uVar3 = CAST_NONSTRUCT(u16, (char *)&s50, 2);
-    if (((s32 (*)(void *))func_80134510)(&s50) != 0 &&
-        (s32)(s16)uVar3 - (s32)CAST_NONSTRUCT(s16, (char *)&s50, 2) < 0x80) {
-        CAST_NONSTRUCT(s16, (char *)&s50, 2) = CAST_NONSTRUCT(s16, (char *)&s50, 2) - 4;
-        {
-            register char *tmp __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:combine-copy-merge
-            tmp = D_801991C0;
-            puVar2 = tmp;
+    /* rot holds the scale here, then the direction to the camera */
+    rot.vx = rot.vy = rot.vz = 0x1800;
+    func_80017DC4(&rot, &mtx);
+    RotMatrixZ(rand() & 0xFFF, &mtx);
+    MulMatrix0(parent, &mtx, &model->unk34.coord);
+    func_80017E68(&ground, &model->unk34.coord);
+
+    /* take the next matrix of the pool, wrap after the last */
+    m = D_801991C0++;
+    self->unkCC.p = m;
+    if (D_801991C0 > D_801DA8E8) {
+        D_801991C0 = D_801DA8E8 - 9;
+    }
+    func_800D20C0(&pos, &rot, 7);
+    func_800D23D0(&rot);
+    RotMatrixYXZ(&rot, m);
+    func_80017E68(&pos, m);
+
+    y = ground.vy;
+    if (func_80134510(&ground) && y - ground.vy < 128) {
+        ground.vy -= 4;
+        m = D_801991C0++;
+        self->unkD0.p = m;
+        if (D_801991C0 > D_801DA8E8) {
+            D_801991C0 = D_801DA8E8 - 9;
         }
-        puVar4 = puVar2 + 0x20;
-        D_801991C0 = puVar4;
-        *(char **)(param_1 + 0xd0) = puVar2;
-        if (D_801DA8E8 < puVar4) {
-            D_801991C0 = D_801DA8E8 - 0x120;
-        }
-        func_800D23D0(&(*(s32 *)&guess_g_BoxHitNormalX));
-        ((void(*)(void *, void *))RotMatrixYXZ)(&(*(s32 *)&guess_g_BoxHitNormalX), puVar2);
-        ((void (*)(void *, s32))func_80017E68)(&s50, (s32)puVar2);
+        func_800D23D0(&guess_g_BoxHitNormalX);
+        RotMatrixYXZ(&guess_g_BoxHitNormalX, m);
+        func_80017E68(&ground, m);
     }
-    ((Unkstruct_801202A0 *)param_1)->unk2 = (s16)((Unkstruct_801202A0 *)param_1)->unk2 + 1;
+    self->unk2++;
 }
 
 

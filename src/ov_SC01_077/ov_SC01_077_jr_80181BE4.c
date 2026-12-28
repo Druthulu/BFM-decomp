@@ -58,7 +58,6 @@ extern char D_801AFFC0[];
 
 #include "common.h"
 
-extern u8   D_8018AA6C[];
 extern char D_801AFD28[];
 extern char D_801AFFC0[];
 
@@ -93,7 +92,7 @@ void func_80181BE4(s32 p)
             struct S8012C658 sp;
             s16 buf[4];
             s32 tv0;
-            guess_RotTransSVWithObjMatrix(p, (s32)D_8018AA6C, (s32)buf);
+            guess_RotTransSVWithObjMatrix(p, D_8018AA6C, (s32)buf);
             sp.unk6.s = 0x20;
             sp.unk8.s = 2;
             sp.unkA.s = 0;
@@ -109,7 +108,7 @@ void func_80181BE4(s32 p)
                 guess_UpdateActorModelMatrix(tv0);
             }
         } else if (s1c == 0xF) {
-            func_80184ED8(p, (s32)D_8018AA6C);
+            func_80184ED8(p, D_8018AA6C);
         }
         break;
     }

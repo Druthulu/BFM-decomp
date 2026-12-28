@@ -1421,7 +1421,7 @@ void func_8017FA18(s32 p)
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    s16 v18[4];   /* sp+0x18 */
+    SVECTOR v18;   /* sp+0x18 */
     s32 mat[8];   /* sp+0x20 - MATRIX: 3x3 s16 + pad, 3 s32 at +0x14 */
     s32 s0;
 
@@ -1484,8 +1484,8 @@ void func_8017FA18(s32 p)
         }
 
         func_8012EA90(p, 0xB, mat);
-        ((void (*)(void *, void *, void *))guess_RotTransSVWithMatrix)(mat, D_801A6604, v18);
-        ((void (*)(s32, void *))func_80184F14)(p, v18);
+        ((void (*)(void *, void *, void *))guess_RotTransSVWithMatrix)(mat, D_801A6604, &v18);
+        func_80184F14(p, &v18);
 
         /* gte_SetRotMatrix */
         gte_SetRotMatrix(((Unkstruct_801202A0 *)p)->unk20.p + 0x34);
@@ -1513,10 +1513,10 @@ void func_8017FA18(s32 p)
         gte_rtv0tr();
         gte_stlvnl(&mat[5]);
 
-        ((void (*)(void *, void *, void *))guess_RotTransSVWithMatrix)(mat, D_801A6604, v18);
-        func_801840C0(p, v18, 0x282, 2, -0x120, 0);
-        func_801840C0(p, v18, 0x282, 2, 0, 0);
-        func_801840C0(p, v18, 0x282, 2, 0x120, 0);
+        ((void (*)(void *, void *, void *))guess_RotTransSVWithMatrix)(mat, D_801A6604, &v18);
+        func_801840C0(p, &v18, 0x282, 2, -0x120, 0);
+        func_801840C0(p, &v18, 0x282, 2, 0, 0);
+        func_801840C0(p, &v18, 0x282, 2, 0x120, 0);
         ((s32 (*)())func_80184C04)(p, 0x8BD);
         return;
 

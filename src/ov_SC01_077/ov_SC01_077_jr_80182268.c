@@ -364,8 +364,6 @@ void func_801829E0(int param_1)
 
 /* $v0 at exit: result of guess_StartActorSequence or result of guess_TickWaitTimer or result of func_80182988 or result of func_801829E0 or result of func_8018301C or slti $v0, $v1, 0x2 at ov_SC01_077:0x80182AD4 or addiu $v0, $zero, 0x2 at ov_SC01_077:0x80182AF0 or andi $v0, $v0, 0x4000 at ov_SC01_077:0x80182B0C or slt $v0, $v0, $s0 at ov_SC01_077:0x80182B34 or addiu $v0, $zero, 0x1E at ov_SC01_077:0x80182C2C; no byte-neutral return: `return 0;` moved `move v0,zero` at +0xC0, ov_SC01_077 objdump */
 s32 func_80182A24(s32 arg0) {
-    extern s32 D_8018AA6C[];
-
     s32 cond;
     s32 flag;
     s32 d;
@@ -422,7 +420,7 @@ lab_ab0:
             struct S8012C658 sp;
             s16 buf[4];
             s32 tv0;
-            guess_RotTransSVWithObjMatrix(arg0, (s32)&(*(s32 *)&D_8018AA6C), (s32)buf);
+            guess_RotTransSVWithObjMatrix(arg0, D_8018AA6C, (s32)buf);
             sp.unk6.s = 0x20;
             sp.unk8.s = 2;
             sp.unkA.s = 0;
@@ -438,7 +436,7 @@ lab_ab0:
                 guess_UpdateActorModelMatrix(tv0);
             }
         } else if (s1c == 0xf) {
-            func_80184ED8(arg0, (s32)&(*(s32 *)&D_8018AA6C));
+            func_80184ED8(arg0, D_8018AA6C);
         }
         if (guess_TickWaitTimer(arg0) != 0) {
             s32 c = CAST_WIDTH(u8, arg0, 0x102) + 1;
