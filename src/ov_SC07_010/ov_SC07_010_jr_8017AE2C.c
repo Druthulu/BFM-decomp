@@ -187,7 +187,15 @@ extern void RotTransSV(void *a0, void *a1, void *a2);
 #include "../shared/multi/cls_767854057419.h"
 #undef SHARED_FN
 
-#include "../shared/ov/func_8017BEBC__b0ea1ff1.h"
+#define SHARED_FN func_8017BEBC
+#define SHARED_SLOT func_8017C294
+#define SHARED_SLOT_B func_8017C338
+#define SHARED_SLOT_C func_8017C530
+#include "../shared/ov/screen_rect_to_ground_rect.h"
+#undef SHARED_SLOT_C
+#undef SHARED_SLOT_B
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017C294

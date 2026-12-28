@@ -207,7 +207,15 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 
 #include "../shared/ov/func_8017BFA4.h"
 
-#include "../shared/ov/func_8017C014.h"
+#define SHARED_FN func_8017C014
+#define SHARED_SLOT func_8017C3EC
+#define SHARED_SLOT_B func_8017C490
+#define SHARED_SLOT_C func_8017C688
+#include "../shared/ov/screen_rect_to_ground_rect.h"
+#undef SHARED_SLOT_C
+#undef SHARED_SLOT_B
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 #define SHARED_FN func_8017C3EC

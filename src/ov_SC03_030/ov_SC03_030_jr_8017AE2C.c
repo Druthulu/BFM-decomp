@@ -245,7 +245,15 @@ extern void func_800D23D0(void *a0);
 #include "../shared/ov/sprite_grow_0x1E0_and_darken.h"
 #undef SHARED_FN
 
-#include "../shared/ov/func_8017C294__720317ef.h"
+#define SHARED_FN func_8017C294
+#define SHARED_SLOT func_8017C66C
+#define SHARED_SLOT_B func_8017C710
+#define SHARED_SLOT_C func_8017C908
+#include "../shared/ov/screen_rect_to_ground_rect.h"
+#undef SHARED_SLOT_C
+#undef SHARED_SLOT_B
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #define SHARED_FN func_8017C66C
