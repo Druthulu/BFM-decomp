@@ -52,6 +52,12 @@ takes more sites: name it again in slots.tsv; its group `S_<body>` keeps the mem
   the targets relative to the function first. DIR/objects.tsv (name, overlay, address) joins the objects over all addresses; the slot body then says `engData_` names, its
   site SHARED_FN and the function slots only (`-` in slots.tsv when there is none). Names first, as for engData_ bodies.
 
+### `--linked`: equal only once linked (T40.c20)
+`scratch_cmp.py`, `share_twins.py --joint` and `--land` take `--linked docs/evidence/3.45/t40/linked.tsv`: 993 (function, object) pairs that spell an address with
+another symbol + addend (`engData_X+0xC` for `engData_Y`). Verdict IDENTICAL-LINKED: same instructions, every relocation at the same address, all else in the object equal.
+Only for pairs approved by name, each function in each object. There is no general tolerance: any other pair DIFFERs, and a new one is a question to the developer
+first, never a new row. R22 proves the link. `linked.py` beside the table makes it again; `linked_control.tsv` shows that a moved address fails.
+
 ### Landing twins: the names first, then the bodies (T40.c3)
 An overlay names its own address for a shared object `engData_<8 hex>` (hex = the address in ov_SC01_000) in `config/symbols.<overlay>.txt` and
 `src/<ov>/<ov>.h`. It is a placeholder: tools read an overlay's address from its symbol file (`lint_symbol_refs.engine_data`), no names.tsv row.

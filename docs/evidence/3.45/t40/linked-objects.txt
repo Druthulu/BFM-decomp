@@ -1,3 +1,4 @@
+# the 285 objects of linked.tsv (T40.c21)
 build/src/ov_MAIN_012/ov_MAIN_012.o
 build/src/ov_MAIN_012/ov_MAIN_012_jr_8013C98C.o
 build/src/ov_MAIN_012/ov_MAIN_012_jr_8016AE5C.o
