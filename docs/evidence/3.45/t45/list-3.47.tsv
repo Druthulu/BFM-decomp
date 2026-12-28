@@ -1,0 +1,325 @@
+# 3.45 T45.c15: functions that still have a lever, for 3.47 (docs/evidence/3.45/t45/counts.py --list). Bodies more than one binary holds first, by instances, then fewest instructions; private ones after. instances = binaries that hold the body; instructions = words of the original (0 = file-scope asm); wall = tags of config/lever_walls.tsv; sig = signature state after T45. hint = a lead from a text test, not compiled unless it says so
+file	func	instances	instructions	levers	wall	sig	t45_attempt	hint
+src/shared/ov/func_8012C2D0.h	func_8012C2D0	141	19	launderx2	cse-const-addr	ok	none	-
+src/shared/ov/func_801468C8.h	func_801468C8	141	23	pin	sched1-order	ok	none	-
+src/shared/ov/func_80128564.h	func_80128564	141	28	instruction	no-c-spelling	weak	none	-
+src/shared/ov/func_80177F84.h	func_80177F84	141	32	pinx5	expand-hardreg-var	ok	none	-
+src/shared/ov/func_8013F1BC.h	func_8013F1BC	141	34	barrier	cse-value-forward	ok	none	-
+src/shared/ov/func_8012B0B4.h	func_8012B0B4	141	38	instruction,pin	no-c-spelling	ok	none	T37; struct by value: returns its first argument as the hidden result pointer (C0765; header-worklist.tsv)
+src/shared/ov/func_80145C54.h	func_80145C54	141	38	pin	cse-copy-merge	ok	none	-
+src/shared/ov/func_8014A59C.h	func_8014A59C	141	39	barrier	dbr-delay-fill	ok	none	-
+src/shared/ov/func_8014C308.h	func_8014C308	141	39	pin	cse-const-fold	ok	none	-
+src/shared/ov/func_801535F4.h	func_801535F4	141	42	pin	greg-hardreg-reserve	corrected	method E no match	candidate without levers: candidates/func_801535F4.c; what differs: method-e.tsv
+src/shared/ov/func_8014DF94.h	func_8014DF94	141	45	barrierx3	flow-unused-result	ok	none	-
+src/shared/ov/func_80146750.h	func_80146750	141	47	pin	cse-copy-merge	ok	none	-
+src/shared/ov/func_8014680C.h	func_8014680C	141	47	pin	cse-const-addr	ok	none	-
+src/shared/ov/func_801497A8.h	func_801497A8	141	47	launder	cse-const-addr	ok	none	-
+src/shared/ov/func_8012C750.h	func_8012C750	141	52	launderx2	cse-const-addr	ok	none	-
+src/shared/ov/func_80128ED8.h	guess_StepPairSequence	141	53	keepalive,launderx2,pinx4	combine-copy-merge,cse-copy-merge	ok	none	-
+src/shared/ov/func_801298F4.h	func_801298F4	141	53	pinx4	cse-copy-merge	ok	none	-
+src/shared/ov/func_8012E688.h	func_8012E688	141	60	pinx2	cse-const-addr	ok	none	-
+src/shared/ov/func_80136F3C.h	func_80136F3C	141	61	launder,pinx3	lreg-priority	ok	none	-
+src/shared/ov/func_80148D44.h	func_80148D44	141	68	pin	cse-copy-merge	ok	none	-
+src/shared/ov/func_80132F40.h	func_80132F40	141	72	pinx5	cse-copy-merge	ok	none	T37
+src/shared/ov/func_8012BB3C.h	func_8012BB3C	141	73	keepalive,pin	lreg-priority	weak	none	-
+src/shared/ov/func_801536DC.h	func_801536DC	141	73	pin	greg-hardreg-reserve	weak	none	-
+src/shared/ov/func_8012B8E4.h	guess_TurnStepToTarget	141	75	pin	lreg-priority	ok	none	-
+src/shared/ov/func_8012BA10.h	func_8012BA10	141	75	keepalive,pin	lreg-priority	ok	none	-
+src/shared/ov/func_8012B4B8.h	func_8012B4B8	141	84	launder,pinx2	lreg-priority,reload-reg-choice	ok	none	-
+src/shared/ov/func_80132288.h	func_80132288	141	97	pinx3	greg-copy-pref	ok	none	-
+src/shared/ov/func_80177940.h	func_80177940	141	101	launderx2,pinx5	callee-saved-order,cse-copy-merge	weak	none	-
+src/shared/ov/func_801325B8.h	func_801325B8	141	113	pinx2	greg-copy-pref	ok	none	-
+src/shared/ov/func_8012DBD0.h	func_8012DBD0	141	117	launder,pinx3	cse-copy-merge	ok	none	-
+src/shared/ov/func_80137DD4.h	func_80137DD4	141	129	pinx3	cse-copy-merge	ok	none	-
+src/shared/ov/func_80177B5C.h	func_80177B5C	141	147	launder	sched1-birth-boost	ok	none	-
+src/shared/ov/func_8013A530.h	func_8013A530	141	204	keepalivex3,pinx3	greg-priority,lreg-hardreg-conflict	ok	none	-
+src/shared/ov/func_801372B0.h	func_801372B0	141	207	launderx3,pinx2	greg-priority,sched1-order	weak	none	-
+src/shared/ov/func_80140958.h	func_80140958	141	260	keepalive,pin	greg-copy-pref	weak	none	T37
+src/shared/ov/model_parts_draw_waves.h	SHARED_FN (as func_8017D174)	5	793	barrier,launderx2	greg-priority	ok	none	-
+src/shared/ov/cls_359ef9c3a7ce.h	SHARED_FN (as func_80181A30)	4	148	pin	sched1-order	ok	none	-
+src/ov_SC04_018/ov_SC04_018_jr_80183E6C.c	func_80184B70	2	15	pin	greg-copy-pref	ok	none	-
+src/ov_SC02_000/ov_SC02_000_jr_80187B40.c	func_80188680	2	23	pin	lreg-priority	weak	none	-
+src/ov_SC04_018/ov_SC04_018_jr_80188E1C.c	func_8018A168	2	26	keepalive,pin	expand-void-return	ok	none	-
+src/shared/ov/cls_b0ef21e92162.h	SHARED_FN (as func_8017DC50)	2	37	pinx3	sched1-hoist-sink	ok	none	-
+src/ov_SC02_000/ov_SC02_000_jr_80187B40.c	func_80189750	2	38	pin	cse-copy-merge	ok	none	-
+src/ov_SC03_118/ov_SC03_118_jr_80183830.c	func_80184E78	2	40	pin	combine-copy-merge	weak	none	-
+src/ov_SC03_118/ov_SC03_118_jr_801863CC.c	func_80188DE4	2	42	launder,pin	lreg-hardreg-conflict	ok	none	-
+src/ov_SC02_000/ov_SC02_000_jr_80187B40.c	func_80188A18	2	53	pinx2	lreg-priority	ok	none	-
+src/shared/ov/cls_f4c7d88b96f1.h	SHARED_FN (as func_8018C7A8)	2	55	pin	lreg-priority	ok	none	-
+src/shared/ov/func_80180D38__505c2aa4.h	func_80180D38	2	60	barrier	jump2-crossjump	ok	none	-
+src/ov_SC04_018/ov_SC04_018_jr_80185D70.c	func_801862A8	2	67	barrier	dbr-delay-fill	ok	none	-
+src/ov_SC01_005/ov_SC01_005_jr_8017ED5C.c	func_80181784	2	68	launderx2,pin	lreg-priority	ok	none	-
+src/shared/ov/func_80188790.h	func_80188790	2	79	launder,pin	cse-const-addr	ok	none	-
+src/ov_SC04_018/ov_SC04_018_jr_8017AE2C.c	func_801821D4	2	90	pin	cse-const-fold	ok	none	-
+src/ov_SC01_005/ov_SC01_005_jr_8017ED5C.c	func_8017FBCC	2	97	pinx3	combine-copy-merge	ok	none	-
+src/ov_SC03_014/ov_SC03_014_jr_801848E4.c	func_80185380	2	111	launderx2	reload-reg-choice	corrected	method E no match	candidate without levers: candidates/func_80185380.c; what differs: method-e.tsv
+src/ov_SC02_000/ov_SC02_000_jr_8018173C.c	func_8018483C	2	115	launder	cse-const-addr	ok	none	-
+src/shared/ov/func_8017ED5C__d800c6d0.h	func_8017ED5C	2	147	barrier,launder	greg-priority	weak	none	-
+src/ov_SC03_014/ov_SC03_014_jr_801848E4.c	func_8018AA98	2	177	pin	combine-copy-merge	ok	none	-
+src/ov_SC03_118/ov_SC03_118_jr_80183830.c	func_80185944	2	177	pin	combine-copy-merge	ok	none	-
+src/ov_SC04_018/ov_SC04_018_jr_80188E1C.c	func_80189540	2	551	barrier,instruction,launderx5,pinx11	greg-priority,no-c-spelling	weak	none	-
+src/shared/ov/func_8017C730__tc0f85567.h	func_8017C730	2	1061	keepalive	flow-unused-result	ok	none	-
+src/md_MAIN_003/md_MAIN_003_jr_800D1E18.c	(file scope)	1	0	instructionx2	no-c-spelling	ok	none	-
+src/md_SC07_004/md_SC07_004.c	(file scope)	1	0	instructionx5	no-c-spelling	ok	none	-
+src/ov_SC02_031/ov_SC02_031_jr_8017AE2C.c	func_80181EF0	1	12	pinx2	lreg-priority	ok	none	-
+src/md_MAIN_046/md_MAIN_046.c	func_800CD240	1	18	launder	dbr-delay-fill	ok	none	-
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_801896EC	1	22	pinx2	cse-copy-merge	ok	none	-
+src/800.c	func_80029E30	1	25	instructionx2,pinx2	lreg-copy-pref,no-c-spelling	ok	none	-
+src/ov_SC03_001/ov_SC03_001_jr_8017AE2C.c	func_8017F1F0	1	26	keepalive,pin	expand-void-return	ok	none	-
+src/ov_SC03_124/ov_SC03_124_jr_80181B44.c	func_80182420	1	26	keepalive,pin	expand-void-return	ok	none	-
+src/ov_SC05_017/ov_SC05_017_jr_80188B1C.c	func_80189E68	1	26	keepalive,pin	expand-void-return	ok	none	-
+src/md_MAIN_003/md_MAIN_003_jr_800D1E18.c	func_800D2A24	1	31	keepalivex2,pin	expand-void-return	ok	none	-
+src/800.c	func_8001BADC	1	33	pinx3	loop-const-hoist	ok	none	C0765: loop-const-hoist, compare the loop's instruction count (cc1 -dL)
+src/ov_SC02_039/ov_SC02_039_jr_8017BEBC.c	func_8017DE00	1	33	pinx2	sched1-hoist-sink	ok	none	-
+src/ov_SC03_108/ov_SC03_108_jr_8017BEBC.c	func_8017D8E8	1	33	pinx2	sched1-hoist-sink	ok	none	-
+src/ov_SC05_008/ov_SC05_008_jr_8017AE2C.c	func_80182334	1	33	barrier,pin	cse-copy-merge	ok	none	-
+src/ov_SC04_002/ov_SC04_002_jr_8017BEBC.c	func_80183790	1	36	barrier,keepalivex2,pinx2	lreg-hardreg-conflict	ok	none	-
+src/ov_SC04_003/ov_SC04_003_jr_8017BEBC.c	func_80180CC0	1	36	barrier,keepalivex2,pinx2	lreg-hardreg-conflict	ok	none	-
+src/ov_SC04_004/ov_SC04_004_jr_8017AE2C.c	func_80181D1C	1	36	barrier,keepalivex2,pinx2	lreg-hardreg-conflict	ok	none	-
+src/ov_SC04_005/ov_SC04_005_jr_8017BEBC.c	func_80187250	1	36	barrier,keepalivex2,pinx2	lreg-hardreg-conflict	ok	none	-
+src/resident/resident_jr_800D00E4.c	func_800D0E30	1	37	pinx2	cse-copy-merge	ok	none	-
+src/800.c	func_8002AC00	1	38	launder,pinx4	cse-copy-merge,sched1-birth-boost	ok	none	-
+src/ov_SC05_008/ov_SC05_008_jr_8017AE2C.c	func_8017D214	1	38	pin	cse-copy-merge	ok	none	-
+src/ov_SC06_025/ov_SC06_025_jr_8017EEC4.c	func_80183490	1	38	pinx2	sched1-order	weak	none	-
+src/ov_SC05_018/ov_SC05_018_jr_8017D604.c	func_801815AC	1	39	pin	lreg-copy-pref	ok	none	-
+src/ov_SC03_089/ov_SC03_089_jr_8017CA80.c	func_801854DC	1	41	pin	loop-iv	ok	none	-
+src/ov_SC03_090/ov_SC03_090_jr_8017CA80.c	func_801851B8	1	41	pin	loop-iv	ok	none	-
+src/ov_SC03_104/ov_SC03_104_jr_80182038.c	func_8018304C	1	41	pin	loop-iv	ok	none	-
+src/ov_SC04_016/ov_SC04_016_jr_8017F03C.c	func_8017F4A0	1	41	instructionx2,pinx4	cse-copy-merge,no-c-spelling	ok	none	-
+src/ov_SC05_010/ov_SC05_010_jr_8017C8D0.c	func_80180AA0	1	41	barrier	sched1-birth-boost	ok	none	-
+src/ov_SC02_005/ov_SC02_005_jr_80181D30.c	func_80184358	1	43	pinx2	cse-copy-merge	ok	none	-
+src/ov_SC03_094/ov_SC03_094_jr_8017BEBC.c	func_80181448	1	43	pinx4	sched1-hoist-sink	ok	none	-
+src/800.c	func_8001BBBC	1	44	launder,pinx3	sched1-birth-boost	ok	none	-
+src/ov_SC06_016/ov_SC06_016_jr_8017C8D0.c	func_80180F68	1	44	barrier,pin	sched1-order	ok	none	-
+src/md_SC07_004/md_SC07_004.c	func_801AB694	1	45	pin	loop-iv	ok	none	-
+src/ov_SC07_006/ov_SC07_006_jr_8017BEBC.c	func_8017D040	1	45	pin	lreg-copy-pref	ok	none	-
+src/resident/resident_jr_800D00E4.c	func_800D0D7C	1	45	pin	cse-copy-merge	ok	none	-
+src/ov_SC01_080/ov_SC01_080_jr_8017AE2C.c	func_80181918	1	46	pin	lreg-copy-pref	ok	none	-
+src/ov_SC05_010/ov_SC05_010_jr_8018473C.c	func_801854B8	1	46	pinx2	lreg-priority	ok	none	-
+src/ov_SC01_084/ov_SC01_084_jr_80182A00.c	func_8018528C	1	47	pin	sched1-hoist-sink	ok	none	-
+src/ov_SC02_026/ov_SC02_026_jr_8017C180.c	func_8017F6B0	1	47	keepalivex2	lreg-priority	ok	none	-
+src/ov_SC02_027/ov_SC02_027_jr_8017D898.c	func_80186CE0	1	47	pinx2	lreg-priority	ok	none	-
+src/ov_SC02_028/ov_SC02_028_jr_80184BD8.c	func_801876C4	1	47	pinx2	lreg-priority	ok	none	-
+src/md_SC07_004/md_SC07_004.c	func_801AB5D4	1	48	pin	loop-iv	weak	none	-
+src/ov_SC03_105/ov_SC03_105_jr_8017C8D0.c	func_8017FAE8	1	49	pinx2	lreg-priority	ok	none	-
+src/ov_SC03_091/ov_SC03_091_jr_8018326C.c	func_801870CC	1	51	pin	loop-const-hoist	weak	none	C0765: loop-const-hoist, compare the loop's instruction count (cc1 -dL)
+src/ov_SC03_105/ov_SC03_105_jr_80181C84.c	func_80185680	1	51	pinx2	cse-copy-merge	ok	none	-
+src/ov_SC04_004/ov_SC04_004_jr_8017AE2C.c	func_80183130	1	51	keepalive,pin	cse-copy-merge,sched1-hoist-sink	ok	none	-
+src/ov_SC04_005/ov_SC04_005_jr_8017BEBC.c	func_80182424	1	51	keepalive,pin	combine-copy-merge,cse-copy-merge	ok	none	-
+src/ov_SC04_007/ov_SC04_007_jr_8017BEBC.c	func_80183E80	1	51	keepalive,pin	cse-copy-merge,sched1-argcopy-hoist	ok	none	-
+src/ov_SC03_102/ov_SC03_102_jr_8017BEBC.c	func_80180558	1	52	pinx2	cse-const-fold	ok	none	-
+src/ov_SC06_018/ov_SC06_018_jr_80186270.c	func_80187250	1	52	pin	cse-const-fold	weak	none	-
+src/ov_SC07_010/ov_SC07_010_jr_8017AE2C.c	func_801810F8	1	52	pin	lreg-priority	ok	none	-
+src/ov_SC01_077/ov_SC01_077_jr_8017AE2C.c	func_8017EF50	1	53	pinx2	lreg-priority	ok	none	-
+src/md_MAIN_046/md_MAIN_046.c	func_800CD5CC	1	54	keepalive,pin	expand-void-return	ok	none	-
+src/ov_SC02_005/ov_SC02_005_jr_80185060.c	func_8018592C	1	54	pinx2	cse-copy-merge	ok	none	-
+src/ov_SC02_011/ov_SC02_011_jr_80183178.c	func_801852B0	1	54	barrier,launderx2,pinx2	cse-copy-merge,dbr-delay-fill	ok	none	-
+src/ov_SC07_000/ov_SC07_000_jr_8017F8B8.c	func_80180ED0	1	54	pin	loop-iv	weak	none	-
+src/ov_SC07_010/ov_SC07_010_jr_8017AE2C.c	func_80180480	1	54	pin	lreg-priority	ok	none	-
+src/ov_SC03_028/ov_SC03_028_jr_8017DF98.c	func_80182B3C	1	57	pinx2	cse-copy-merge	ok	none	-
+src/ov_SC03_102/ov_SC03_102_jr_8017BEBC.c	func_8018110C	1	57	barrier	cse-value-forward	ok	none	-
+src/ov_SC03_093/ov_SC03_093_jr_8017D898.c	func_8017EE38	1	58	pin	greg-priority	ok	none	-
+src/ov_SC01_008/ov_SC01_008_jr_8017E6F0.c	func_8017F470	1	60	pin	cse-copy-merge	ok	none	-
+src/ov_SC02_011/ov_SC02_011_jr_80183178.c	func_8018567C	1	60	pin	lreg-priority	ok	none	-
+src/md_SC07_004/md_SC07_004.c	func_801A8B64	1	61	pin	lreg-priority	ok	none	-
+src/ov_SC01_000/ov_SC01_000_jr_8017BEBC.c	func_8017E4A0	1	61	instruction,pinx2	cse-const-fold,no-c-spelling	ok	none	-
+src/ov_SC01_084/ov_SC01_084_jr_80182A00.c	func_8018353C	1	61	pinx2	sched1-order	ok	none	C0765: a load order wall and guess_g_PlayerPosX, guess_g_PlayerPosY, guess_g_PlayerPosZ in the body, a struct member declared as a scalar (header-worklist.tsv)
+src/ov_SC03_023/ov_SC03_023_jr_8017AE2C.c	func_8017E614	1	62	pin	lreg-priority	ok	none	-
+src/ov_SC06_000/ov_SC06_000_jr_8017AE2C.c	func_80182614	1	62	instruction	no-c-spelling	ok	none	-
+src/ov_SC02_004/ov_SC02_004_jr_8017AE2C.c	func_8017DA30	1	63	launder,pinx2	cse-copy-merge,sched1-argcopy-hoist	ok	none	-
+src/md_SC07_004/md_SC07_004.c	func_801A5094	1	64	barrier	sched2-unit-hazard	ok	none	-
+src/800_c.c	func_800383A4	1	65	instruction,pin	no-c-spelling	weak	none	-
+src/md_SC07_004/md_SC07_004.c	func_801ADF5C	1	65	barrierx2,pinx3	combine-copy-merge,sched1-birth-boost	ok	none	-
+src/ov_SC05_018/ov_SC05_018_jr_8017D604.c	func_80180BE0	1	65	pinx2	lreg-priority	ok	none	-
+src/ov_SC03_113/ov_SC03_113_jr_8017C294.c	func_8017F394	1	67	pin	cse-copy-merge	ok	none	-
+src/800.c	func_800241C0	1	68	pinx3	lreg-copy-pref	ok	none	-
+src/md_MAIN_001/md_MAIN_001.c	func_800CF180	1	68	pinx4	lreg-priority	ok	none	-
+src/800.c	func_80016110	1	69	pin	sched1-order	ok	none	-
+src/ov_SC04_011/ov_SC04_011_jr_8017D494.c	func_8018C14C	1	69	pin	cse-copy-merge	ok	none	-
+src/800.c	func_800242D0	1	71	pin	cse-copy-merge	weak	none	-
+src/ov_SC03_013/ov_SC03_013_jr_801806F8.c	func_801806F8	1	72	pin	expand-hardreg-var	ok	none	-
+src/800_c.c	func_80038698	1	74	pin	greg-priority	ok	none	-
+src/ov_SC04_016/ov_SC04_016_jr_8017BEBC.c	func_8017D924	1	75	pin	lreg-priority	ok	none	-
+src/ov_SC03_090/ov_SC03_090_jr_8017CA80.c	func_80181970	1	76	pin	greg-priority	weak	none	-
+src/ov_SC03_090/ov_SC03_090_jr_8017CA80.c	func_80181B50	1	76	pin	greg-priority	weak	none	-
+src/md_MAIN_046/md_MAIN_046.c	func_800CD494	1	78	keepalive	expand-void-return	ok	none	-
+src/md_SC05_026/md_SC05_026_jr_801F0748.c	func_801F0C4C	1	79	pin	expand-void-return	weak	none	-
+src/ov_SC01_084/ov_SC01_084_jr_8017F690.c	func_80180D38	1	79	pin	lreg-priority	ok	none	-
+src/ov_SC02_005/ov_SC02_005_jr_8017CF90.c	func_80180610	1	79	barrier	sched-load-delay-fill	ok	none	-
+src/ov_SC03_028/ov_SC03_028_jr_80185C14.c	func_8018726C	1	79	barrier	sched1-hoist-sink	ok	none	-
+src/md_MAIN_047/md_MAIN_047.c	func_800CD314	1	81	barrier,pinx2	lreg-priority	ok	none	-
+src/ov_SC02_037/ov_SC02_037_jr_8017AE2C.c	func_8017F2B4	1	81	instructionx5,pinx2	cse-copy-merge,no-c-spelling	weak	none	-
+src/ov_SC04_011/ov_SC04_011_jr_8017D494.c	func_80184978	1	81	barrierx2,pinx4	cse-const-fold,sched-load-delay-fill	ok	none	-
+src/ov_SC06_032/ov_SC06_032_jr_8017C24C.c	func_8017D4A0	1	81	pinx4	sched1-order	ok	none	-
+src/md_MAIN_001/md_MAIN_001.c	func_800CF290	1	86	pinx4	sched1-hoist-sink	ok	none	-
+src/ov_SC02_021/ov_SC02_021_jr_8017C294.c	func_8017D81C	1	89	launderx2,pin	cse-const-addr,lreg-priority	ok	none	-
+src/ov_SC07_001/ov_SC07_001_jr_8017BEBC.c	func_8017EA84	1	89	pin	sched1-hoist-sink	ok	none	-
+src/ov_SC06_016/ov_SC06_016_jr_8017C8D0.c	func_8017EFBC	1	90	pinx4	greg-priority	ok	none	-
+src/800.c	func_80015498	1	92	pinx4	sched1-hoist-sink	ok	none	C0765: $5 holds a 24 bit mask in a function with a loop, try setaddr twice in place of addPrim
+src/ov_SC03_028/ov_SC03_028_jr_80185C14.c	func_80185ED4	1	92	pinx3	lreg-priority	ok	none	-
+src/ov_SC07_001/ov_SC07_001_jr_8017BEBC.c	func_8017E4DC	1	92	launder	loop-iv	ok	none	-
+src/md_SC07_004/md_SC07_004.c	func_801A0230	1	93	pin	greg-priority	ok	none	-
+src/md_MAIN_013/md_MAIN_013.c	func_800CB56C	1	94	barrierx5,launderx5,pinx4	cse-const-addr,sched1-order	ok	none	-
+src/ov_SC03_007/ov_SC03_007_jr_80183894.c	func_801850B4	1	95	launder,pin	flow-known-value	weak	none	-
+src/ov_SC04_011/ov_SC04_011_jr_8017D494.c	func_801873F8	1	95	pin	greg-priority	ok	none	-
+src/ov_SC03_112/ov_SC03_112_jr_8017C294.c	func_8017EA24	1	97	launderx2	sched1-order	ok	none	-
+src/resident/resident_jr_800D128C.c	func_800D2650	1	99	pinx3	reload-reg-choice	ok	none	-
+src/ov_SC01_000/ov_SC01_000_jr_8017BEBC.c	func_8017E210	1	100	pin	lreg-copy-pref	ok	none	-
+src/ov_SC01_080/ov_SC01_080_jr_8017AE2C.c	func_80180728	1	100	barrierx2,launderx3	sched1-order	ok	none	-
+src/ov_SC04_011/ov_SC04_011_jr_8017D494.c	func_80184DB8	1	101	pin	lreg-priority	weak	none	-
+src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c	func_8017E1E8	1	101	pin	cse-const-fold	ok	none	-
+src/md_MAIN_041/md_MAIN_041.c	func_800CB118	1	103	pinx2	lreg-copy-pref	ok	none	-
+src/ov_SC05_010/ov_SC05_010_jr_80181CDC.c	func_80183098	1	104	launder	cse-const-addr	ok	none	-
+src/800_c.c	func_8003A234	1	105	pinx2	lreg-copy-pref	ok	none	-
+src/ov_SC02_037/ov_SC02_037_jr_8017AE2C.c	func_8017EBC4	1	105	pinx2	lreg-priority	ok	none	-
+src/ov_SC03_105/ov_SC03_105_jr_80181C84.c	func_801834A4	1	106	launder,pinx2	cse-copy-merge	ok	none	-
+src/md_MAIN_008/md_MAIN_008.c	func_800CEF50	1	107	barrier,instructionx2,launderx5,pinx10	no-c-spelling,sched1-order	ok	none	-
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_80181EA0	1	108	barrier	cse-value-forward	ok	none	-
+src/ov_SC06_016/ov_SC06_016_jr_8017C8D0.c	func_801810A4	1	108	barrierx3	sched1-order	weak	none	-
+src/ov_SC04_003/ov_SC04_003_jr_8017BEBC.c	func_8017DE58	1	109	pin	sched1-hoist-sink	ok	none	-
+src/ov_SC04_005/ov_SC04_005_jr_8017BEBC.c	func_801809B8	1	109	pin	sched1-hoist-sink	ok	none	-
+src/ov_SC04_007/ov_SC04_007_jr_8017BEBC.c	func_8017F86C	1	109	pin	sched1-hoist-sink	ok	none	-
+src/800.c	func_80015D4C	1	110	pin	sched1-hoist-sink	ok	none	-
+src/ov_SC02_005/ov_SC02_005_jr_80185060.c	func_80185214	1	110	barrier,pinx3	cse-copy-merge,sched1-argcopy-hoist	ok	none	-
+src/ov_SC07_007/ov_SC07_007_jr_8017BEBC.c	func_8017DFB8	1	110	instructionx2,pin	cse-copy-merge,no-c-spelling	weak	none	-
+src/resident/resident_jr_800D00E4.c	func_800D02D0	1	110	pin	lreg-priority	weak	none	-
+src/ov_SC02_005/ov_SC02_005_jr_80181D30.c	func_80184828	1	111	launder	combine-operand-order	weak	none	-
+src/ov_SC03_105/ov_SC03_105_jr_80181C84.c	func_801848A4	1	111	pinx4	lreg-priority	ok	none	-
+src/ov_SC06_030/ov_SC06_030_jr_8017F65C.c	func_8017FE9C	1	111	pinx2	cse-const-addr	ok	none	C0759: 1 pinned &guess_g_CameraWsMatrix before SetRotMatrix, use a static inline SetMatrix helper
+src/ov_SC02_026/ov_SC02_026_jr_8017C180.c	func_8017D508	1	114	barrier	jump2-crossjump	ok	none	-
+src/ov_SC02_031/ov_SC02_031_jr_8017AE2C.c	func_80183BB0	1	117	pin	cse-copy-merge	ok	none	-
+src/ov_SC05_010/ov_SC05_010_jr_8018473C.c	func_80184E4C	1	117	pin	greg-priority	ok	none	-
+src/ov_SC06_025/ov_SC06_025_jr_8017EEC4.c	func_8017FB50	1	118	pinx2	greg-priority	ok	none	-
+src/800.c	func_80023570	1	119	pinx3	loop-iv	ok	none	C0765: $9 holds a 24 bit mask in a function with a loop, try setaddr twice in place of addPrim
+src/800_b_2.c	func_8003500C	1	119	pinx2	lreg-priority	weak	none	-
+src/ov_SC06_006/ov_SC06_006_jr_8017BEBC.c	func_8017D730	1	119	keepalivex2,pinx2	flow-unused-result	ok	none	-
+src/800.c	func_80015B6C	1	120	barrierx3,pinx2	lreg-priority,sched1-order	ok	none	-
+src/ov_SC01_084/ov_SC01_084_jr_8017F690.c	func_8017F9F4	1	120	barrierx2	loop-const-hoist	ok	none	C0765: loop-const-hoist, compare the loop's instruction count (cc1 -dL)
+src/ov_SC01_080/ov_SC01_080_jr_8017AE2C.c	func_801820AC	1	121	pin	cse-copy-merge	ok	none	-
+src/ov_SC07_001/ov_SC07_001_jr_8017BEBC.c	func_80180570	1	121	pin	sched1-order	ok	none	-
+src/ov_SC05_001/ov_SC05_001_jr_8017BEBC.c	func_8017FE0C	1	123	pin	cse-value-forward	ok	none	-
+src/800_c.c	func_80037144	1	124	barrier	sched1-birth-boost	weak	none	-
+src/md_SC03_076/md_SC03_076.c	func_801F1520	1	124	pin	sched1-hoist-sink	ok	none	-
+src/md_SC03_135/md_SC03_135.c	func_801E46A0	1	124	pin	sched1-hoist-sink	ok	none	-
+src/md_SC04_027/md_SC04_027.c	func_801E9BE0	1	124	pin	sched1-hoist-sink	ok	none	-
+src/md_SC05_026/md_SC05_026.c	func_801EFA40	1	124	pin	sched1-hoist-sink	ok	none	-
+src/ov_MAIN_012/ov_MAIN_012_jr_8017CF3C.c	func_8017DD28	1	124	pin	sched1-hoist-sink	ok	none	-
+src/ov_SC02_005/ov_SC02_005_jr_8017CF90.c	func_801816FC	1	129	pinx2	lreg-priority	ok	none	-
+src/800.c	func_80015F04	1	131	instruction,launder,pinx3	no-c-spelling,sched1-hoist-sink	ok	none	-
+src/800.c	LoaderInitFileTable	1	133	pinx7	greg-priority	ok	none	-
+src/ov_SC03_007/ov_SC03_007_jr_80183894.c	func_80184E8C	1	138	barrier	jump2-crossjump	weak	none	-
+src/800.c	func_80016224	1	139	barrierx2,launder,pinx3	cse-copy-merge,sched-load-delay-fill	ok	none	-
+src/md_MAIN_013/md_MAIN_013.c	func_800CB138	1	142	barrierx4,launderx5,pinx4	cse-const-addr,sched1-order	ok	none	-
+src/ov_SC02_011/ov_SC02_011_jr_80183178.c	func_80186868	1	142	pinx4	cse-copy-merge	ok	none	-
+src/ov_SC01_004/ov_SC01_004_jr_8017E5B8.c	func_8017E5B8	1	147	barrier,launder	greg-priority	ok	none	-
+src/ov_SC01_008/ov_SC01_008_jr_8017E6F0.c	func_8017E6F0	1	147	barrier,launder	greg-priority	ok	none	-
+src/ov_SC01_009/ov_SC01_009_jr_8017E590.c	func_8017E590	1	147	barrier,launder	greg-priority	ok	none	-
+src/ov_SC06_029/ov_SC06_029_jr_8017C954.c	func_80182388	1	148	pinx4	sched1-order	ok	none	-
+src/ov_SC06_029/ov_SC06_029_jr_8017C954.c	func_801857A4	1	148	barrier,pinx7	greg-copy-pref,sched-load-delay-fill	ok	none	-
+src/ov_SC02_026/ov_SC02_026_jr_8017C180.c	func_8018389C	1	154	launder,pinx2	cse-const-addr,sched1-birth-boost	ok	none	C0759: 1 pinned &guess_g_CameraWsMatrix before SetRotMatrix, use a static inline SetMatrix helper
+src/ov_SC02_011/ov_SC02_011_jr_80183178.c	func_8018576C	1	157	pin	greg-priority	ok	none	-
+src/ov_SC06_029/ov_SC06_029_jr_8017C954.c	func_801859F4	1	158	pinx2	combine-copy-merge	ok	none	-
+src/md_MAIN_018/md_MAIN_018.c	func_800CB328	1	161	pin	greg-priority	ok	none	-
+src/resident/resident.c	func_800CFE60	1	161	launder,pin	greg-priority	ok	none	-
+src/ov_SC04_016/ov_SC04_016_jr_8017BEBC.c	func_8017DA50	1	163	pinx3	greg-hardreg-reserve	ok	none	-
+src/800.c	func_80023138	1	165	pinx3	greg-priority	ok	none	C0765: $9 holds a 24 bit mask in a function with a loop, try setaddr twice in place of addPrim; C0765: $10 holds a 24 bit mask in a function with a loop, try setaddr twice in place of addPrim
+src/md_MAIN_009/md_MAIN_009.c	func_800CD674	1	174	pinx5	cse-copy-merge	ok	none	-
+src/ov_SC01_004/ov_SC01_004_jr_8017BE9C.c	func_8017DF18	1	175	barrierx2,pin	dbr-delay-fill	ok	none	-
+src/ov_SC02_011/ov_SC02_011_jr_80188E3C.c	func_8018AB20	1	177	pin	combine-copy-merge	ok	none	-
+src/ov_SC02_028/ov_SC02_028_jr_8017D898.c	func_80183D30	1	177	pin	combine-copy-merge	ok	none	-
+src/ov_SC03_024/ov_SC03_024_jr_80183BF8.c	func_80185E38	1	177	pin	combine-copy-merge	ok	none	-
+src/ov_SC03_097/ov_SC03_097_jr_8017D898.c	func_80181CF4	1	177	pin	combine-copy-merge	ok	none	-
+src/ov_SC03_101/ov_SC03_101_jr_8017CA80.c	func_80182254	1	177	pin	combine-copy-merge	ok	none	-
+src/ov_SC03_104/ov_SC03_104_jr_80182038.c	func_80185690	1	177	pin	combine-copy-merge	ok	none	-
+src/ov_SC04_011/ov_SC04_011_jr_8017D494.c	func_8018E428	1	177	pin	combine-copy-merge	ok	none	-
+src/ov_SC06_000/ov_SC06_000_jr_8017AE2C.c	func_80186B70	1	177	pin	combine-copy-merge	ok	none	-
+src/ov_SC06_016/ov_SC06_016_jr_801839D0.c	func_80184174	1	177	pin	combine-copy-merge	ok	none	-
+src/ov_SC07_000/ov_SC07_000_jr_8017F8B8.c	func_80181BA8	1	177	pin	combine-copy-merge	ok	none	-
+src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c	func_801849AC	1	177	pin	combine-copy-merge	ok	none	-
+src/ov_SC06_024/ov_SC06_024_jr_8017BEBC.c	func_8017FCFC	1	180	pinx2	greg-priority	ok	none	-
+src/ov_SC01_080/ov_SC01_080_jr_8017AE2C.c	func_801810E4	1	188	barrier,pin	sched1-hoist-sink	ok	none	-
+src/ov_SC03_092/ov_SC03_092_jr_8017AE2C.c	func_8017E780	1	200	launder	sched1-order	ok	none	C0765: a load order wall and guess_g_PlayerPosX, guess_g_PlayerPosZ in the body, a struct member declared as a scalar (header-worklist.tsv)
+src/ov_SC06_022/ov_SC06_022_jr_8017BEBC.c	func_8017FB9C	1	205	pin	lreg-priority	ok	none	-
+src/ov_SC06_024/ov_SC06_024_jr_80181D34.c	func_80182074	1	205	pin	lreg-priority	ok	none	-
+src/ov_SC03_107/ov_SC03_107_jr_801789AC.c	func_8017CF48	1	206	launderx3,pin	cse-const-addr	weak	none	-
+src/ov_SC02_011/ov_SC02_011_jr_80188E3C.c	func_8018E8A0	1	211	pinx3	greg-priority	ok	none	-
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_801869CC	1	211	pinx3	greg-priority	ok	none	-
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_80184FF0	1	211	pinx3	greg-priority	ok	none	-
+src/ov_SC07_010/ov_SC07_010_jr_8017AE2C.c	func_801817D0	1	215	pin	lreg-priority	weak	none	-
+src/md_SC04_027/md_SC04_027.c	func_801E8DF4	1	218	barrier	dbr-delay-fill	weak	none	-
+src/ov_SC03_028/ov_SC03_028_jr_8017DF98.c	func_80181EBC	1	220	barrier,instruction,launder,pin	no-c-spelling	ok	none	-
+src/ov_SC02_016/ov_SC02_016_jr_8017DC70.c	func_80180BD8	1	229	pin	lreg-copy-pref	ok	none	-
+src/ov_SC02_026/ov_SC02_026_jr_8017C180.c	func_80181688	1	230	pinx2	combine-copy-merge	ok	none	-
+src/ov_SC02_026/ov_SC02_026_jr_8017C180.c	func_801832A8	1	237	launder,pinx2	cse-const-addr,sched1-birth-boost	ok	none	C0759: 1 pinned &guess_g_CameraWsMatrix before SetRotMatrix, use a static inline SetMatrix helper
+src/ov_SC02_028/ov_SC02_028_jr_801884D8.c	func_801886FC	1	237	pinx2	cse-const-addr	ok	none	C0759: 1 pinned &guess_g_CameraWsMatrix before SetRotMatrix, use a static inline SetMatrix helper
+src/ov_SC02_037/ov_SC02_037_jr_8017AE2C.c	func_8017FBEC	1	237	pinx2	cse-const-addr	ok	none	C0759: 1 pinned &guess_g_CameraWsMatrix before SetRotMatrix, use a static inline SetMatrix helper
+src/ov_SC03_089/ov_SC03_089_jr_80185E50.c	func_80186074	1	237	pinx2	cse-const-addr	ok	none	C0759: 1 pinned &guess_g_CameraWsMatrix before SetRotMatrix, use a static inline SetMatrix helper
+src/ov_SC03_090/ov_SC03_090_jr_80188274.c	func_80188498	1	237	launder,pinx2	cse-const-addr,sched1-order	ok	none	C0759: 1 pinned &guess_g_CameraWsMatrix before SetRotMatrix, use a static inline SetMatrix helper
+src/ov_SC03_091/ov_SC03_091_jr_8018911C.c	func_80189340	1	237	launder,pinx2	cse-const-addr,sched1-order	ok	none	C0759: 1 pinned &guess_g_CameraWsMatrix before SetRotMatrix, use a static inline SetMatrix helper
+src/ov_SC03_093/ov_SC03_093_jr_801825B8.c	func_801827DC	1	237	launder,pinx2	cse-const-addr,sched1-order	ok	none	C0759: 1 pinned &guess_g_CameraWsMatrix before SetRotMatrix, use a static inline SetMatrix helper
+src/ov_SC03_094/ov_SC03_094_jr_8018501C.c	func_80185240	1	237	launder,pinx2	cse-const-addr,sched1-order	ok	none	C0759: 1 pinned &guess_g_CameraWsMatrix before SetRotMatrix, use a static inline SetMatrix helper
+src/ov_SC03_098/ov_SC03_098_jr_8017D898.c	func_80182C8C	1	237	launder,pinx2	cse-const-addr,sched1-order	ok	none	C0759: 1 pinned &guess_g_CameraWsMatrix before SetRotMatrix, use a static inline SetMatrix helper
+src/ov_SC03_099/ov_SC03_099_jr_8017BEBC.c	func_801806D8	1	237	pinx2	cse-const-addr	ok	none	C0759: 1 pinned &guess_g_CameraWsMatrix before SetRotMatrix, use a static inline SetMatrix helper
+src/ov_SC03_100/ov_SC03_100_jr_8017D898.c	func_801813C4	1	237	pinx2	cse-const-addr	ok	none	C0759: 1 pinned &guess_g_CameraWsMatrix before SetRotMatrix, use a static inline SetMatrix helper
+src/ov_SC03_102/ov_SC03_102_jr_8017BEBC.c	func_80183438	1	237	pinx2	cse-const-addr	ok	none	C0759: 1 pinned &guess_g_CameraWsMatrix before SetRotMatrix, use a static inline SetMatrix helper
+src/ov_SC03_103/ov_SC03_103_jr_8017C294.c	func_801813E8	1	237	pinx2	cse-const-addr	ok	none	C0759: 1 pinned &guess_g_CameraWsMatrix before SetRotMatrix, use a static inline SetMatrix helper
+src/ov_SC03_104/ov_SC03_104_jr_80186538.c	func_80187E4C	1	237	pinx2	cse-const-addr	ok	none	C0759: 1 pinned &guess_g_CameraWsMatrix before SetRotMatrix, use a static inline SetMatrix helper
+src/ov_SC01_001/ov_SC01_001_jr_8017D2DC.c	func_80181A4C	1	238	instructionx2,pinx8	cse-copy-merge,no-c-spelling	ok	none	-
+src/ov_SC06_030/ov_SC06_030_jr_8017C8D0.c	func_8017F268	1	253	pin	cse-const-addr	ok	none	C0759: 1 pinned &guess_g_CameraWsMatrix before SetRotMatrix, use a static inline SetMatrix helper (seen IDENTICAL here, T45.c12)
+src/ov_SC01_009/ov_SC01_009_jr_8017E590.c	func_8017FFD0	1	261	barrierx2,keepalive,pin	expand-ret-entry-live	weak	none	-
+src/ov_SC06_011/ov_SC06_011_jr_8017BEBC.c	func_8017E5D0	1	265	pinx3	greg-priority	ok	none	-
+src/ov_SC06_013/ov_SC06_013_jr_8017BEBC.c	func_8017D9F0	1	265	launderx3,pinx3	loop-iv	ok	none	-
+src/ov_SC06_014/ov_SC06_014_jr_8017BEBC.c	func_8017ED54	1	265	launderx3,pinx3	loop-iv	ok	none	-
+src/ov_SC06_015/ov_SC06_015_jr_8017BEBC.c	func_8017D8AC	1	265	launderx3,pinx3	loop-iv	ok	none	-
+src/800.c	func_80023BF0	1	281	barrierx15,pin	greg-hardreg-reserve	ok	none	-
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_801804A0	1	281	pin	greg-priority	ok	none	-
+src/ov_SC05_010/ov_SC05_010_jr_80181CDC.c	func_8018340C	1	288	pinx3	lreg-copy-pref	ok	none	-
+src/md_SC07_004/md_SC07_004.c	func_801AF368	1	296	pinx2	sched1-hoist-sink	ok	none	-
+src/ov_SC01_000/ov_SC01_000_jr_8017BEBC.c	func_8017DD04	1	297	keepalive,pin	greg-priority	weak	none	-
+src/ov_SC06_008/ov_SC06_008_jr_8017C294.c	func_8018165C	1	305	pinx2	cse-const-addr	ok	none	C0759: 2 pinned &guess_g_CameraWsMatrix before SetRotMatrix, use a static inline SetMatrix helper
+src/ov_SC06_010/ov_SC06_010_jr_8017A4AC.c	func_80183B10	1	305	pinx2	cse-const-addr	ok	none	C0759: 2 pinned &guess_g_CameraWsMatrix before SetRotMatrix, use a static inline SetMatrix helper
+src/ov_SC06_018/ov_SC06_018_jr_8017C24C.c	func_80181468	1	305	pinx2	cse-const-addr	ok	none	C0759: 2 pinned &guess_g_CameraWsMatrix before SetRotMatrix, use a static inline SetMatrix helper
+src/ov_SC06_022/ov_SC06_022_jr_80184A28.c	func_80189318	1	305	pinx2	cse-const-addr	ok	none	C0759: 2 pinned &guess_g_CameraWsMatrix before SetRotMatrix, use a static inline SetMatrix helper
+src/ov_SC06_024/ov_SC06_024_jr_80186F00.c	func_8018B7F0	1	305	pinx2	cse-const-addr	ok	none	C0759: 2 pinned &guess_g_CameraWsMatrix before SetRotMatrix, use a static inline SetMatrix helper
+src/ov_SC06_032/ov_SC06_032_jr_80182890.c	func_801891A8	1	305	pinx2	cse-const-addr	ok	none	C0759: 2 pinned &guess_g_CameraWsMatrix before SetRotMatrix, use a static inline SetMatrix helper
+src/ov_SC06_033/ov_SC06_033_jr_8017C24C.c	func_8017FEF0	1	305	pinx2	cse-const-addr	ok	none	C0759: 2 pinned &guess_g_CameraWsMatrix before SetRotMatrix, use a static inline SetMatrix helper
+src/ov_SC05_010/ov_SC05_010_jr_80180F84.c	func_80181670	1	311	pinx3	lreg-copy-pref	ok	none	-
+src/md_SC07_003/md_SC07_003.c	func_801A293C	1	313	instruction	no-c-spelling	ok	none	-
+src/ov_SC02_028/ov_SC02_028_jr_8017D898.c	func_801833F0	1	328	keepalivex6,pin	flow-unused-result	ok	none	-
+src/ov_SC03_089/ov_SC03_089_jr_80185E50.c	func_80188C04	1	328	keepalivex6,pin	flow-unused-result	ok	none	-
+src/ov_SC03_090/ov_SC03_090_jr_80188274.c	func_8018B028	1	328	keepalivex6,pin	flow-unused-result	ok	none	-
+src/ov_SC03_091/ov_SC03_091_jr_8018911C.c	func_8018BED0	1	328	keepalivex6,pin	flow-unused-result	ok	none	-
+src/ov_SC03_092/ov_SC03_092_jr_80181694.c	func_8018478C	1	328	keepalivex6,pin	flow-unused-result	ok	none	-
+src/ov_SC03_097/ov_SC03_097_jr_8017D898.c	func_801813B4	1	328	keepalivex6,pin	dead-set-delete	ok	none	-
+src/ov_SC03_101/ov_SC03_101_jr_8017CA80.c	func_80181914	1	328	keepalivex6,pin	flow-unused-result	ok	none	-
+src/ov_SC03_104/ov_SC03_104_jr_80182038.c	func_80184D50	1	328	keepalivex6,pin	dead-set-delete	ok	none	-
+src/ov_SC04_003/ov_SC04_003_jr_8017BEBC.c	func_8017E910	1	328	keepalivex6,pin	flow-unused-result	ok	none	-
+src/ov_SC04_005/ov_SC04_005_jr_8017BEBC.c	func_80181470	1	328	keepalivex6,pin	flow-unused-result	ok	none	-
+src/ov_SC04_007/ov_SC04_007_jr_8017BEBC.c	func_80180324	1	328	keepalivex6,pin	flow-unused-result	ok	none	-
+src/800_b_2.c	func_80030F80	1	343	barrier	cse-value-forward	ok	none	-
+src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c	func_8017DC80	1	346	launderx3,pinx6	greg-copy-pref,jump2-crossjump	ok	none	C0765: $23 holds a 24 bit mask in a function with a loop, try setaddr twice in place of addPrim
+src/800_c.c	func_80038A58	1	347	barrier,instruction,pinx3	loop-iv,no-c-spelling	ok	none	-
+src/ov_SC01_000/ov_SC01_000_jr_8017BEBC.c	func_8017E594	1	357	pinx2	lreg-priority	ok	none	-
+src/md_SC07_004/md_SC07_004.c	func_801AEC38	1	365	pin	cse-copy-merge	ok	none	-
+src/ov_SC06_018/ov_SC06_018_jr_80187AEC.c	func_8018D870	1	380	pin	cse-value-forward	ok	none	-
+src/ov_SC06_032/ov_SC06_032_jr_80182890.c	func_8018D5C0	1	380	pin	cse-value-forward	ok	none	-
+src/ov_SC06_033/ov_SC06_033_jr_80186574.c	func_801895AC	1	380	pin	cse-value-forward	ok	none	-
+src/ov_SC06_018/ov_SC06_018_jr_8018FF98.c	func_8018FF98	1	385	launder	cse-const-addr	ok	none	-
+src/ov_SC06_033/ov_SC06_033_jr_8018BCD4.c	func_8018BCD4	1	385	launder	cse-const-addr	ok	none	-
+src/800.c	func_800215F4	1	465	pinx5	loop-iv	ok	none	-
+src/800.c	func_8001EFE0	1	468	barrier,keepalive,pinx3	cse-const-fold,lreg-priority	ok	none	C0765: $5 holds a 24 bit mask in a function with a loop, try setaddr twice in place of addPrim; C0765: $6 holds a 24 bit mask in a function with a loop, try setaddr twice in place of addPrim
+src/md_MAIN_003/md_MAIN_003.c	func_800CF3E8	1	469	pinx3	greg-hardreg-reserve	ok	none	-
+src/ov_SC02_021/ov_SC02_021_jr_8017C294.c	func_8017DC10	1	512	keepalive,pinx2	cse-value-forward,flow-unused-result	ok	none	-
+src/ov_SC03_001/ov_SC03_001_jr_8018B8DC.c	func_8018C000	1	551	barrier,instruction,launderx5,pinx11	greg-priority,no-c-spelling	weak	none	-
+src/ov_SC03_124/ov_SC03_124_jr_80188544.c	func_80188C68	1	551	barrier,instruction,launderx5,pinx11	greg-priority,no-c-spelling	weak	none	-
+src/ov_SC05_017/ov_SC05_017_jr_80188B1C.c	func_80189240	1	551	barrier,instruction,launderx5,pinx11	greg-priority,no-c-spelling	weak	none	-
+src/800_b_2.c	func_8003388C	1	663	pinx13	sched1-hoist-sink	corrected	method E no match	candidate without levers: candidates/func_8003388C.c; what differs: method-e.tsv
+src/800.c	func_800226C0	1	670	pinx11	loop-iv	ok	none	C0765: $4 holds a 24 bit mask in a function with a loop, try setaddr twice in place of addPrim; C0765: $5 holds a 24 bit mask in a function with a loop, try setaddr twice in place of addPrim
+src/ov_SC06_018/ov_SC06_018_jr_8019059C.c	func_8019059C	1	673	pinx2	lreg-priority	ok	none	-
+src/ov_SC06_018/ov_SC06_018_jr_80191C50.c	func_80191C50	1	710	pinx2	lreg-priority	ok	none	-
+src/ov_SC06_032/ov_SC06_032_jr_801919A0.c	func_801919A0	1	710	pinx2	lreg-priority	ok	none	-
+src/ov_SC03_092/ov_SC03_092_jr_8017AE2C.c	func_8017CE58	1	733	barrier,keepalivex3,pinx7	greg-priority,sched1-hoist-sink	ok	none	-
+src/ov_SC03_107/ov_SC03_107_jr_801789AC.c	func_8017BEBC	1	741	barrierx4	greg-priority	ok	none	-
+src/ov_SC06_000/ov_SC06_000_jr_8017AE2C.c	func_8017EF68	1	969	launder	sched2-unit-hazard	ok	none	-
+src/800_b.c	func_8002B0B4	1	1179	launderx2	cse-const-addr	ok	none	-
+src/ov_SC03_116/ov_SC03_116_jr_8017AE2C.c	func_8017BF14	1	4763	keepalivex2,pinx2	greg-priority,lreg-copy-pref	ok	none	-

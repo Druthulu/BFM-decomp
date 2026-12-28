@@ -232,6 +232,8 @@ def side(rev, want, jobs, only=None):
 
 def load_census():
     out = {}
+    if not (S.OUT_DIR / "census.jsonl").exists():
+        raise SystemExit("sig_levers: no build/sig_evidence/census.jsonl: run `.venv/bin/python tools/sig_evidence.py -j 16` first (after a build)")
     with (S.OUT_DIR / "census.jsonl").open() as fh:
         for ln in fh:
             r = json.loads(ln)

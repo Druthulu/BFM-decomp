@@ -343,6 +343,10 @@ $(VENV_PY) tools/sig_evidence.py -j 16          # fresh census (make clean delet
 $(VENV_PY) tools/sig_evidence.py --check -j 16  # --compare + the three ledgers; rc 1 fails tools-health
 ```
 
+Since 3.45 T45 the same `--check` also fails on an unledgered `DECL-SHORT` row (a prototype with fewer arguments than the original
+code reads, Sony's library included) and on an unledgered `ARG-THROUGH` row (a definition that forwards an argument its callers
+prove and does not name it). An exception to either is a row of config/lying_exceptions.tsv with that kind.
+
 It needs a built tree (the `.d` files and linked ELFs of every binary, as after R22). Green = check.txt shows 0 unledgered
 (every rule), 0 failed cites, 0 unused rows in config/lying_exceptions.tsv, and 0 unbacked / unused / wrong-def_file /
 failed-cite counts for config/ret_view_casts.tsv and config/kr_view_casts.tsv.
@@ -354,13 +358,14 @@ declaration retyped against its definition gives rc 1 (unledgered 1, DECL-RET); 
 
 Ledgers at a glance (all hand-edited config, tab-separated, `#` header comment, one header line, `cites` last):
 - `config/lying_exceptions.tsv` `callee def_file kind cause task cites`: a disagreement the C keeps (kind = rule id;
-  `return` = DECL-RET). Cause codes in use at T9 (rows): `SHARED-DECL-SPLIT` (one shared declaration serves definitions
-  that disagree; return 8, DECL-EMPTY 2,831), `DECL-EMPTY-CONFLICT` (the prototype's objects differ from HEAD; DECL-EMPTY
-  144, +136 combined with SHARED-DECL-SPLIT), `UNINIT-LOCAL` (ARG-OVER 141: an uninitialised local the compiler put in
-  `$aN`), `STRUCT-RETURN` (DECL-ARITY 4), `SDK-ASM-READ` (3.45 T45, DECL-SHORT 1: ApplyRotMatrix returns $a2, which no caller sets). `RET-MOVES-BYTES` (a width/sign lie whose fix moves bytes) was the P39 code;
-  no row carries it at T9.
-- `config/ret_view_casts.tsv` `callee def_file view cause task cites`: one row per `RET_AS(view, fn, …)` callee.
-- `config/kr_view_casts.tsv` `callee def_file cause task cites`: one row per `KR_AS(T, fn)` callee.
+  `return` = DECL-RET). 26 rows at 3.45 T45, by cause code: `UNINIT-LOCAL` (ARG-OVER 10: an uninitialised local the
+  compiler put in `$aN`), `DECL-EMPTY-CONFLICT` (DECL-EMPTY 8: the prototype's objects differ from HEAD), `PENDING-TYPE`
+  (DECL-PARAM 7: the parameter's struct type is not settled), `SDK-ASM-READ` (DECL-SHORT 1: ApplyRotMatrix returns $a2,
+  which no caller sets). ARG-THROUGH has no exception. Codes without a row today: `SHARED-DECL-SPLIT` (one shared
+  declaration serves definitions that disagree; 2,839 rows at 3.44 T9), `STRUCT-RETURN` (DECL-ARITY), `RET-MOVES-BYTES` (P39).
+- `config/ret_view_casts.tsv` `callee def_file view cause task cites`: one row per `RET_AS(view, fn, …)` callee (24 rows, all `RET-VIEW`).
+- `config/kr_view_casts.tsv` `callee def_file cause task cites`: one row per `KR_AS(T, fn)` callee (234 rows: `KR-SHORT` 155,
+  `KR-OVER` 57, `KR-SHORT-UNREAD` 20, `KR-VIEW` 2).
 
 How to add an exception (only after the edit ladder above failed: the definition's prototype everywhere, then a marked
 cast, each proven by scratch compile against HEAD and R22):

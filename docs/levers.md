@@ -652,7 +652,14 @@ OK with residue-unused 0, unwalled 0 and unknown-tag 0.
 wrong signature (C0764). After T45 corrected those, every remaining lever was taken out again on the original bytes: all of a
 function's at once, each alone, and the largest set that holds (`docs/evidence/3.45/t45/retry.py`, verdicts in `retry.tsv`). 48
 sites in 23 functions came out, 5 functions became lever-free, and 11 residue rows left (530 to 519), with ENGINE_SHB and its
-`hand-asm` tag. `e-list.tsv` lists the functions with a corrected signature that still have levers.
+`hand-asm` tag. `e-list.tsv` lists the 53 functions with a corrected signature that still had levers then.
+
+**What the signature check was worth (Phase 3.45 T45, 2026-12-28).** Class A+B sites went from 1,169 to 926 (pins 753 to 580, asm
+416 to 346), residue rows from 558 to 449, functions with a lever from 394 to 323 (`docs/evidence/3.45/t45/counts.tsv`). The
+corrected signatures took out 41 sites by themselves: missing returns 26, missing arguments 8, a wrong return type 4, wrong
+parameter types 3. The plain retry took 48. The other 154 fell when 50 of the 53 functions of `e-list.tsv` were written again
+from the assembly with the right signature (C0765); 3 found no match. So the signature is the first thing to check, but it seldom frees a
+body that was shaped around the pins: the body has to be written again. `docs/evidence/3.45/t45/list-3.47.tsv` lists the 323 left.
 
 **The drop from de-duplication (Phase 3.42).** `lever_census` counts a site in a shared header once, however many
 binaries include it. A private copy counts once per copy. So when a duplicated body moves into one header, its lever

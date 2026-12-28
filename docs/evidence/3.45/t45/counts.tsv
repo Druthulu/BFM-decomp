@@ -1,0 +1,112 @@
+# 3.45 T45.c15: lever sites, residue rows and functions (file + name) before and after T45, by cause (docs/evidence/3.45/t45/counts.py --counts). step = T45 commit (base = dcf7180b1d); functions of a `removed` row = functions that lost a site or row to that cause, freed = no lever left
+section	name	step	sites	rows	functions	note
+before	all	base	1169	558	394	-
+before	shared	base	210	112	83	-
+before	private	base	959	446	311	-
+after	all	c14	926	449	323	-
+after	shared	c14	144	80	59	-
+after	private	c14	782	369	264	-
+after each step	all	c1	1169	558	394	-
+after each step	all	c2	1169	558	394	-
+after each step	all	c3	1138	534	383	-
+after each step	all	c4	1128	530	379	-
+after each step	all	c5	1080	519	373	-
+after each step	all	c14	926	449	323	-
+removed, all	missing argument	-	7	6	5	freed 3
+removed, all	missing return	-	26	19	13	freed 9
+removed, all	wrong return type	-	4	1	1	freed 1
+removed, all	wrong parameter type	-	3	1	2	freed 1
+removed, all	missing argument, weak evidence	-	1	1	1	freed 1
+removed, all	plain retry after the corrections	-	48	10	23	freed 5
+removed, all	method E	-	154	70	50	freed 50
+removed, all	unused definition deleted	-	0	1	1	freed 1
+removed, all	sum	-	243	109	81	freed 71
+removed, shared	missing argument	-	3	2	2	freed 1
+removed, shared	missing return	-	2	1	1	freed 1
+removed, shared	wrong return type	-	4	1	1	freed 1
+removed, shared	wrong parameter type	-	3	1	2	freed 1
+removed, shared	missing argument, weak evidence	-	0	0	0	freed 0
+removed, shared	plain retry after the corrections	-	9	5	6	freed 3
+removed, shared	method E	-	45	22	17	freed 17
+removed, shared	unused definition deleted	-	0	0	0	freed 0
+removed, shared	sum	-	66	32	25	freed 24
+removed, private	missing argument	-	4	4	3	freed 2
+removed, private	missing return	-	24	18	12	freed 8
+removed, private	wrong return type	-	0	0	0	freed 0
+removed, private	wrong parameter type	-	0	0	0	freed 0
+removed, private	missing argument, weak evidence	-	1	1	1	freed 1
+removed, private	plain retry after the corrections	-	39	5	17	freed 2
+removed, private	method E	-	109	48	33	freed 33
+removed, private	unused definition deleted	-	0	1	1	freed 1
+removed, private	sum	-	177	77	56	freed 47
+freed	func_801AE908	c3	1	1	1	missing argument; private; src/md_SC07_004/md_SC07_004.c
+freed	func_80180A54	c3	2	2	1	missing return; private; src/ov_SC02_027/ov_SC02_027_jr_8017D898.c
+freed	func_80180AC4	c3	2	2	1	missing return; private; src/ov_SC03_028/ov_SC03_028_jr_8017DF98.c
+freed	func_80186874	c3	1	1	1	missing return; private; src/ov_SC03_090/ov_SC03_090_jr_8017CA80.c
+freed	func_80182288	c3	4	2	1	missing return; private; src/ov_SC03_093/ov_SC03_093_jr_8017D898.c
+freed	func_80180850	c3	4	2	1	missing return; private; src/ov_SC03_095/ov_SC03_095_jr_8017BEBC.c
+freed	func_801803D0	c3	4	2	1	missing return; private; src/ov_SC03_096/ov_SC03_096_jr_8017BEBC.c
+freed	func_80184FB0	c3	2	2	1	missing return; private; src/ov_SC03_097/ov_SC03_097_jr_80182B9C.c
+freed	func_80186CD8	c3	1	1	1	missing argument; private; src/ov_SC04_011/ov_SC04_011_jr_8017D494.c
+freed	func_80180390	c3	1	1	1	missing argument, weak evidence; private; src/ov_SC06_006/ov_SC06_006_jr_8017DB90.c
+freed	func_8012A860	c3	1	1	1	missing argument; shared; src/shared/ov/func_8012A860.h
+freed	func_801A9C00	c4	1	1	1	missing return; private; src/md_SC07_004/md_SC07_004.c
+freed	func_8018C730	c4	2	1	1	missing return; shared; src/ov_SC04_018/ov_SC04_018_jr_80188E1C.c
+freed	func_80139D04	c4	4	1	1	wrong return type; shared; src/shared/ov/func_80139D04.h
+freed	guess_SwapGameVarSlots	c4	2	1	1	wrong parameter type; shared; src/shared/ov/func_801415C0.h
+freed	func_800CB900	c5	1	1	1	plain retry after the corrections; private; src/md_MAIN_026/md_MAIN_026.c
+freed	func_80180BDC	c5	1	1	1	plain retry after the corrections; shared; src/ov_SC01_005/ov_SC01_005_jr_8017ED5C.c
+freed	func_80183174	c5	1	1	1	plain retry after the corrections; private; src/ov_SC03_105/ov_SC03_105_jr_80181C84.c
+not a function	ENGINE_SHB	c5	0	1	1	unused definition deleted; private; src/shared/engine_prelude.h
+freed	func_8012EF34	c5	2	1	1	plain retry after the corrections; shared; src/shared/ov/func_8012EF34.h
+freed	func_80160C28	c5	1	1	1	plain retry after the corrections; shared; src/shared/ov/func_80160C28.h
+freed	func_80015608	c14	3	1	1	method E; private; src/800.c
+freed	func_8001DA34	c14	5	2	1	method E; private; src/800.c
+freed	func_80035270	c14	4	1	1	method E; private; src/800_c.c
+freed	main	c14	6	1	1	method E; private; src/boot.c
+freed	func_800CFC1C	c14	3	2	1	method E; private; src/md_MAIN_003/md_MAIN_003.c
+freed	func_800CFEB4	c14	4	2	1	method E; private; src/md_MAIN_003/md_MAIN_003.c
+freed	func_800D1E9C	c14	1	1	1	method E; private; src/md_MAIN_003/md_MAIN_003_jr_800D1E18.c
+freed	func_8017E804	c14	4	2	1	method E; private; src/ov_SC01_004/ov_SC01_004_jr_8017E5B8.c
+freed	func_8017EFA8	c14	5	3	1	method E; shared; src/ov_SC01_005/ov_SC01_005_jr_8017ED5C.c
+freed	func_8017E93C	c14	4	2	1	method E; private; src/ov_SC01_008/ov_SC01_008_jr_8017E6F0.c
+freed	func_8017E7DC	c14	4	2	1	method E; private; src/ov_SC01_009/ov_SC01_009_jr_8017E590.c
+freed	func_8017EA98	c14	4	1	1	method E; private; src/ov_SC01_084/ov_SC01_084_jr_8017CA80.c
+freed	func_80183E68	c14	1	1	1	method E; private; src/ov_SC02_035/ov_SC02_035_jr_8017BEBC.c
+freed	func_801808E0	c14	1	1	1	method E; private; src/ov_SC02_041/ov_SC02_041_jr_8017BEBC.c
+freed	func_8018BCD4	c14	3	2	1	method E; private; src/ov_SC03_001/ov_SC03_001_jr_8018B8DC.c
+freed	func_8018D0E4	c14	1	1	1	method E; private; src/ov_SC03_001/ov_SC03_001_jr_8018B8DC.c
+freed	func_8017E6F4	c14	2	1	1	method E; private; src/ov_SC03_013/ov_SC03_013_jr_8017C730.c
+freed	func_8017F5D8	c14	3	1	1	method E; private; src/ov_SC03_030/ov_SC03_030_jr_8017AE2C.c
+freed	func_80180054	c14	9	2	1	method E; private; src/ov_SC03_030/ov_SC03_030_jr_8017AE2C.c
+freed	func_80183A98	c14	5	1	1	method E; private; src/ov_SC03_105/ov_SC03_105_jr_80181C84.c
+freed	func_80181BF0	c14	1	1	1	method E; private; src/ov_SC03_110/ov_SC03_110_jr_8017FBC8.c
+freed	func_80180E64	c14	2	2	1	method E; private; src/ov_SC03_121/ov_SC03_121_jr_8017E1D0.c
+freed	func_8018893C	c14	3	2	1	method E; private; src/ov_SC03_124/ov_SC03_124_jr_80188544.c
+freed	func_8018A788	c14	1	1	1	method E; private; src/ov_SC03_124/ov_SC03_124_jr_80188544.c
+freed	func_8018298C	c14	6	2	1	method E; private; src/ov_SC04_000/ov_SC04_000_jr_801818E8.c
+freed	func_8018DBF0	c14	6	2	1	method E; private; src/ov_SC04_011/ov_SC04_011_jr_8017D494.c
+freed	func_80189214	c14	4	2	1	method E; shared; src/ov_SC04_018/ov_SC04_018_jr_80188E1C.c
+freed	func_8018CDEC	c14	1	1	1	method E; shared; src/ov_SC04_018/ov_SC04_018_jr_8018CC40.c
+freed	func_8017F0D0	c14	1	1	1	method E; private; src/ov_SC05_002/ov_SC05_002_jr_8017BEBC.c
+freed	func_8017E464	c14	6	2	1	method E; private; src/ov_SC05_008/ov_SC05_008_jr_8017AE2C.c
+freed	func_80188F14	c14	4	2	1	method E; private; src/ov_SC05_017/ov_SC05_017_jr_80188B1C.c
+freed	func_8018CDB0	c14	1	1	1	method E; private; src/ov_SC05_017/ov_SC05_017_jr_8018C694.c
+freed	func_8017E8D8	c14	1	1	1	method E; private; src/ov_SC06_014/ov_SC06_014_jr_8017BEBC.c
+freed	func_8017E3F0	c14	1	1	1	method E; private; src/ov_SC06_018/ov_SC06_018_jr_8017C24C.c
+freed	func_8017DD80	c14	2	2	1	method E; private; src/ov_SC06_025/ov_SC06_025_jr_8017BEBC.c
+freed	func_8017E120	c14	7	1	1	method E; private; src/ov_SC06_030/ov_SC06_030_jr_8017C8D0.c
+freed	func_8012EF70	c14	2	1	1	method E; shared; src/shared/ov/func_8012EF70.h
+freed	func_80138ED0	c14	1	1	1	method E; shared; src/shared/ov/func_80138ED0.h
+freed	func_80148824	c14	2	1	1	method E; shared; src/shared/ov/func_80148824.h
+freed	func_8014E048	c14	2	2	1	method E; shared; src/shared/ov/func_8014E048.h
+freed	func_8014FD54	c14	1	1	1	method E; shared; src/shared/ov/func_8014FD54.h
+freed	func_8015126C	c14	1	1	1	method E; shared; src/shared/ov/func_8015126C.h
+freed	func_8016432C	c14	1	1	1	method E; shared; src/shared/ov/func_8016432C.h
+freed	func_80176D94	c14	1	1	1	method E; shared; src/shared/ov/func_80176D94.h
+freed	func_801770E0	c14	1	1	1	method E; shared; src/shared/ov/func_801770E0.h
+freed	func_801777BC	c14	1	1	1	method E; shared; src/shared/ov/func_801777BC.h
+freed	func_801778A8	c14	2	1	1	method E; shared; src/shared/ov/func_801778A8.h
+freed	func_80177EA4	c14	10	2	1	method E; shared; src/shared/ov/func_80177EA4.h
+freed	func_80178004	c14	8	1	1	method E; shared; src/shared/ov/func_80178004.h
+freed	func_8018655C	c14	2	1	1	method E; shared; src/shared/ov/func_8018655C__5fb02634.h
