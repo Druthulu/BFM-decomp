@@ -67,6 +67,8 @@ TU list of build/src/*.d, the #include lines and the ELFs' names. It fails on
   (d) a config/decl_local.tsv row whose symbol its scope no longer declares, or whose header declares it after all; an `include` row whose file
       is gone or includes the header
   (e) a .c file that does not include its dir's header and has no `include` row
+  (f) an engData_ name in an overlay's own header that overlay.h declares too, whatever its type; and (in the full run) one that overlay.h lacks though
+      the declarations agree by apply's own vote. That vote also hears the .c files, the shared bodies and the overlay rows of config/decl_local.tsv
 `apply` writes the ratchet rows of a dir that gets its first header and lowers the others; it never raises one.
 
 THE CITES. `remap`, before the commit: `git diff -U0 HEAD` of src/ and include/ says where each of HEAD's lines is now. It renumbers every cite of
@@ -1547,7 +1549,7 @@ def group_cause(causes):
 
 
 def _check_worker(d):
-    """dict(fails, rows, causes, bodies) of one source dir that has a header."""
+    """(fails, rows, causes, bodies, engData_ votes {name: (rows, C definitions' types, header line or None, a function too)}) of one dir with a header."""
     w, ledger = G["w"], G["ledger"]
     E, scope, own = analyze(w, d), scope_of(d), header_of(d)
     fails, rows, causes, have = [], {}, collections.Counter(), {}
@@ -1558,6 +1560,8 @@ def _check_worker(d):
                     have.setdefault((name, kind), (tree, h))
                 if h == own and not (E.get((name, kind)) or Entry(*[()] * 12)).use:
                     fails.append((h, ln, f"no .c of {scope} uses {name}: delete the line"))
+                if h == own and is_overlay(d) and is_engine_data((name, kind)) and name in G["eng_up"]:
+                    fails.append((h, ln, f"{name} is declared in {OVERLAY} (line {G['eng_up'][name]}) for every overlay: delete the line"))
                 if h == own and (scope, name, kind) in ledger:
                     fails.append((LOCAL, G["ledger_at"][scope, name, kind], f"{name} was refused in {h}, which declares it (line {ln}): delete one of the two"))
     for s, n, k in ledger:
@@ -1623,7 +1627,14 @@ def _check_worker(d):
                 used = any(c in E[k].use for c in inc[f])
                 covered = k in have and one_type(late(tree, f), have[k][0]) and not keep(k)
                 bodies.setdefault(f, {}).setdefault(k, set()).add((used, covered, cause(k) if used and not covered else None))
-    return fails, rows, causes, bodies
+    eng = {}
+    for k, x in E.items() if is_overlay(d) else ():
+        if is_engine_data(k) and x.use and (x.rows or x.hdr):
+            o, t, sp = E.get((k[0], "func")), x.hdr.get(own) or x.hdr.get(OVERLAY), x.said.get(own) or x.said.get(OVERLAY)
+            line = [(t, False, False, "M2C_UNK" in sp, ((sp, 1),), True, ())] if t else []
+            at = next((ln for n, _, kind, _, _, _, _, ln in w.load(own)["decls"] if (n, kind) == k), None) if own in x.hdr else None
+            eng[k[0]] = ([r for r in x.rows if stands(k, r)] + line, {t for t, _ in x.defs}, at, bool(o and (o.rows or o.hdr)))
+    return fails, rows, causes, bodies, eng
 
 
 def _body_worker(f):
@@ -1668,6 +1679,7 @@ def run_check(w, only=None, write_ratchet=False, reason=None, say=print):
     for i, ln in enumerate(read(w.root, LOCAL).split("\n") if ledger else (), 1):
         at[tuple(ln.split("\t")[:3])] = i
     lines = {h: [(x[0], x[2], x[7]) for x in w.load(h)["decls"]] if (w.root / h).is_file() else [] for h in (GAME, OVERLAY)}
+    G["eng_up"] = {n: ln for n, k, ln in lines[OVERLAY] if is_engine_data((n, k))}
     G.update(w=w, ledger=ledger, ledger_at=at, asked={x[0] for v in lines.values() for x in v} | {k[1] for k in ledger if k[0] in ("game", "overlay")})
     used, declared, fleet_defs = set(), set(), {}
     for u, dc, df in pool_map(_survey_worker, sorted(w.dirs, key=lambda d: -len(w.dir_tus[d])), w.jobs):
@@ -1687,14 +1699,23 @@ def run_check(w, only=None, write_ratchet=False, reason=None, say=print):
     bodies = {h: {} for h in w.includers if h.startswith("src/") and h not in D.CANON and h not in gen and w.includers[h] & tu_d}
     refused = refused_files(ledger, w.dirs)
     G.update(fleet_defs=fleet_defs, bodies=bodies, refused=refused, closed={h for h in bodies if w.includers[h] <= tu_d - refused})
-    have, causes = {}, collections.Counter()
-    for fl, rows, cs, bd in pool_map(_check_worker, sorted(dirs, key=lambda d: -len(w.dir_tus[d])), w.jobs):
+    have, causes, eng = {}, collections.Counter(), collections.defaultdict(list)
+    order = sorted(dirs, key=lambda d: -len(w.dir_tus[d]))
+    for d, (fl, rows, cs, bd, en) in zip(order, pool_map(_check_worker, order, w.jobs)):
+        for n, x in en.items():
+            eng[n].append((d, x))
         fails += fl
         have.update(rows)
         causes.update(cs)
         for f, ks in bd.items():
             for k, v in ks.items():
                 bodies[f].setdefault(k, set()).update(v)
+    for n, vs in sorted(eng.items()) if only is None else ():
+        at = [(header_of(d), x[2]) for d, x in vs if x[2]]
+        if at and n not in G["eng_up"] and ("overlay", n, "data") not in ledger and not any(x[3] for _, x in vs) and \
+                choose([r for _, x in vs for r in x[0]], None, {t for _, x in vs for t in x[1]}, w.vis, False, w.canon, True)[0]:
+            fails.append((*min(at), f"{n} has one type in the {len(at)} overlay headers that declare it: its one line belongs in {OVERLAY}, "
+                                    "theirs go: decl_headers.py hoist"))
     for fl, cs in pool_map(_body_worker, sorted(bodies), w.jobs):
         fails += fl
         causes.update(cs)
@@ -2429,6 +2450,18 @@ def selftest():
            and f"  {en('8')}  width-sign: s16 in 1 (ov_T2); s32 in 1 (ov_T1)" in txt, txt)
         put(root, t)
         ok("a second run changes nothing", not go(root, two, 24)[0])
+        check("--check passes on engData_ names in both places", 0)
+        h1, h2 = "src/ov_T1/ov_T1.h", "src/ov_T2/ov_T2.h"
+        check("--check f: an engData_ name of overlay.h in a dir header, with its type or another", 1, [f"{en('4')} is declared in include/overlay.h"],
+              files={h1: line(f"extern u8 {en('4')}[];")})
+        check("--check f: the same with another type", 1, [f"{en('0')} is declared in include/overlay.h"], files={h1: line(f"extern s16 {en('0')};")})
+        drop = lambda x: lambda text: "\n".join(ln for ln in text.split("\n") if x not in ln)
+        moved = {OVERLAY: drop(en("4")), h1: line(f"extern u8 {en('4')}[4];"), h2: line(f"extern u8 {en('4')}[];")}
+        check("--check f: one type in every dir header that has it, no line in overlay.h", 1, [f"{en('4')} has one type in the 2 overlay headers"], files=moved)
+        check("--check f: also when one overlay has the name", 1, [f"{en('0')} has one type in the 1 overlay headers"], files={OVERLAY: drop(en("0")), h1: line(f"extern s32 {en('0')};")})
+        check("--check f: two types are no finding", 0, files={**moved, h1: line(f"extern s16 {en('4')}[4];")})
+        check("--check f: a refused name is no finding", 0, files={**moved, LOCAL: row("overlay", en("4"), "data")})
+        check("--check f: a part of the fleet can't say that all agree", 0, files=moved, kw=dict(only={"src/ov_T1"}))
         # a landed tree whose overlay.h has functions only: the lines move, the first data goes before the functions
         up = [f"extern {t % en(x)};" for x, t in E1.items() if x in "04"]
         first = "\n" + "\n".join(up) + "\n\n"

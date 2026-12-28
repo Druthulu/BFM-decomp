@@ -44,6 +44,8 @@ Order inside: by address (engData_: the hex in the name), data first, then funct
 - a file whose count of declaration lines is not its row in `config/decl_ratchet.tsv` (no row = 0);
 - a header line no .c uses: delete the line;
 - a .c file without its dir's header and without an `include` row: add the #include after the prelude;
+- an engData_ name in an overlay's own header that overlay.h declares too: delete the line; one that overlay.h lacks though all declarations agree
+  (full run only): `decl_headers.py hoist`;
 - a `config/decl_local.tsv` row that no longer says anything true.
 Counts that went down: `--check --write-ratchet`. A count that must go up: `--check --write-ratchet --raise "<reason>"`; first try the
 header. `apply` writes the rows of a dir's first header and lowers others, never raises.

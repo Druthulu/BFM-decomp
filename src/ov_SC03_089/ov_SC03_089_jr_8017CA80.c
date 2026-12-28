@@ -170,7 +170,6 @@ extern void RotTransSV(void *a0, void *a1, void *a2);
                                       /* 0x34 */
 
 /* ---- the three light-volume descriptors ---------------------------------- */
-extern s32 engData_801A57CC;
 
 /* ---- the box-containment test for one vertex against one light box ------- */
 #define BOXTEST(F, X, Y, Z, LX, HX, LY, HY, LZ, HZ) \

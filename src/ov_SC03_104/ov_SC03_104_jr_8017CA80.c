@@ -173,7 +173,6 @@ extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv
                                       /* 0x34 */
 
 /* ---- the three light-volume descriptors ---------------------------------- */
-extern s32 engData_801A57CC;
 
 /* ---- the box-containment test for one vertex against one light box ------- */
 #define BOXTEST(F, X, Y, Z, LX, HX, LY, HY, LZ, HZ) \

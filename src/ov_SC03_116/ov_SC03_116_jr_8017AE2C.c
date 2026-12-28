@@ -421,7 +421,6 @@ void func_8017BEBC(s32 arg0)
 
 
 /* ---- the four light-volume descriptors (stride 0x1C) --------------------- */
-extern s32 engData_801A57CC;
 
 /* ---- the box-containment test for one vertex against one light box ------- */
 #define BOXTEST(F, X, Y, Z, LX, HX, LY, HY, LZ, HZ) \

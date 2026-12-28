@@ -1012,7 +1012,6 @@ void func_8017F220(int param_1) {
                                       /* 0x34 */
 
 /* ---- the single light-volume descriptor ---------------------------------- */
-extern s32 engData_801A57CC;
 
 /* ---- the box-containment test for one vertex ----------------------------- */
 #define BOXTEST(F, X, Y, Z) \

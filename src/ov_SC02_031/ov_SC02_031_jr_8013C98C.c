@@ -65,8 +65,6 @@ extern s32 D_800A5E60;
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (match_one 90/90); base &guess_g_PlayerRecord cached in a pointer local so gcc pins it into callee-saved $s1 and hoists the addr to the prologue (live across all 4 calls); direct array access guess_g_PlayerRecord[0x37] instead folds %lo per use (no $s1, frame 0x18 not 0x20)
 
-extern s32 engData_801A57CC[];
-
 #include "../shared/ov/func_8013D3D4.h"
 
 

@@ -942,7 +942,6 @@ void func_8017F590(void *a0) {
                                       /* 0x34 */
 
 /* ---- the single light-volume descriptor ---------------------------------- */
-extern s32 engData_801A57CC;
 
 void func_8017F5B4(s32 arg0, s32 arg1, s32 arg2)
 {
