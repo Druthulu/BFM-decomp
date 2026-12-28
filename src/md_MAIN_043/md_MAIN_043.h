@@ -12,7 +12,6 @@ extern MATRIX D_800CD744;
 extern Poly12Obj D_800CD764[]; /* one per ring, a0->f50 (func_800CD404) */
 extern u8 D_800CD964[];
 
-extern void func_80013F3C(void *);
 extern s32 func_800CCEA0(Unkstruct_80126B58 *);
 extern s32 func_800CCEAC(Unkstruct_80126B58 *);
 extern void guess_FreeObjectAndSubObject_23(Ent_80164930_80164930 *);

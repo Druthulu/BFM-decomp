@@ -21,7 +21,6 @@ extern void (*D_800CE268[])(void);
 extern u8 D_800CEBEC;
 extern Poly12Obj D_800CEBF4[];
 
-extern void func_80013F3C(void *);
 extern void func_80015954(SVECTOR *, s32 *);
 extern void ApplyMatrixSV(void *, void *, void *);
 extern void guess_FreeObjectAndSubObject_21(Ent_80164930_80164930 *);

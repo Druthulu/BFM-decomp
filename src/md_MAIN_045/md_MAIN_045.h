@@ -17,7 +17,6 @@ extern s16 D_800CE050;
 
 extern s32 func_80012ABC(s32, s32, s32);
 extern void func_800139C8(s16, void *, void *);
-extern void func_80013F3C(void *);
 extern void func_80015954(SVECTOR *, s32 *);
 extern void guess_FreeObjectAndSubObject_20(Ent_80164930_80164930 *);
 extern void func_800CCE80(Ent_80164930_80164930 *);

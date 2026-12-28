@@ -37,7 +37,6 @@ extern s32 D_800CC834;
 extern s32 D_8011F9D0;
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 
-extern void func_80013F3C(void *);
 extern void func_80015954(SVECTOR *, s32 *);
 extern void func_800CAEC0(Unkstruct_80126B58 *);
 extern s32 func_800CB170(Unkstruct_80126B58 *);

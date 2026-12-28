@@ -130,7 +130,6 @@ extern s32 func_80013478(s16 *, s16 *);
 extern void guess_ZeroMemory(void *, s32);
 extern void func_8001C97C(s32 *);
 extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *, void *);
-extern void func_8002A790(u8 *);
 extern void RotTransSV(s32, s32, void *);
 extern MATRIX *RotMatrixZYX(SVECTOR *, MATRIX *);
 extern s32 RotMatrixX(s32, void *);

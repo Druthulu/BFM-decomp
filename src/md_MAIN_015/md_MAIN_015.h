@@ -22,7 +22,6 @@ extern s16 D_80126B1A[];
 extern s16 D_80126B1C;
 
 extern s32 func_80012ABC(s32, s32, s32);
-extern void func_80013F3C(void *);
 extern void func_800CAEC0(Unkstruct_80126B58 *);
 extern void guess_FreeObjectAndSubObject_8(Ent_80164930_80164930 *);
 extern s32 func_800CB6FC(Unkstruct_8011D030 *);

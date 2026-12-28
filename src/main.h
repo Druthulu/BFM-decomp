@@ -24,7 +24,6 @@ extern u16 D_80126D10;
 extern u16 D_80126D12;
 
 extern s32 func_80013478(s16 *, s16 *);
-extern void func_80013F3C(void *);
 extern void guess_ZeroMemory(void *, s32);
 extern s32 guess_RequestResourceLoad(s32, s32, s32, s32, s32);
 extern s32 guess_TestGameFlag(u32);

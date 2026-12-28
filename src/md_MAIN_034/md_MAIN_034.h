@@ -36,7 +36,6 @@ extern u8 D_800CCB12;
 extern CVECTOR D_800CCB14;
 extern s32 D_800CCB18;
 
-extern void func_80013F3C(void *);
 extern void func_800CB00C(GsDOBJ5 *, GsOT *, s32);
 extern F3_27058_t *func_800CB1F8(Face10_800CB1F8 *, SVEC8_800CB1F8 *, SVEC8_800CB1F8 *, F3_27058_t *, s32, s32, s32);
 extern POLY_F4 *func_800CB3C0(FaceF4_800CB3C0 *, SVEC8_800CB3C0 *, SVEC8_800CB3C0 *, POLY_F4 *, s32, s32, s32);

@@ -375,13 +375,11 @@ extern s16 D_801F8A14; /* shake Z out */
 extern s32 D_801F8AEC;
 
 extern s32 func_80012ABC(s32, s32, s32);
-extern void func_80013F3C(void *);
 extern void func_8001534C(s32, s32, s16, s16, u8, u8);
 extern void guess_ZeroMemory(void *, s32);
 extern void func_8001739C(void *);
 extern s32 guess_RequestResourceLoad(s32, s32, s32, s32, s32);
 extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *, void *);
-extern void func_8002A790(u8 *);
 extern s32 VectorNormalSS(void *, void *);
 extern void ApplyMatrixSV(void *, void *, void *);
 extern s32 func_800491EC(void);

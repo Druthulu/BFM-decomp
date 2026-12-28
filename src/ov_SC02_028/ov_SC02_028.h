@@ -496,14 +496,12 @@ extern u8 D_801D34C8[];
 extern u8 D_801D34CC[];
 
 extern s32 func_80012ABC(s32, s32, s32);
-extern void func_80013F3C(void *);
 extern void func_8001534C(s32, s32, s16, s16, u8, u8);
 extern void func_80015D4C(s32, s32, s32, s32, u8, u8, u8, u16, u16);
 extern void guess_ZeroMemory(void *, s32);
 extern void func_8001739C(void *);
 extern s32 guess_RequestResourceLoad(s32, s32, s32, s32, s32);
 extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *, void *);
-extern void func_8002A790(u8 *);
 extern void func_8002AC00(s32);
 extern s32 VectorNormalSS(void *, void *);
 extern void ApplyMatrixSV(void *, void *, void *);
