@@ -52,6 +52,8 @@ Counts that went down: `--check --write-ratchet`. A count that must go up: `--ch
 header. `apply` writes the rows of a dir's first header and lowers others, never raises.
 `config/decl_local.tsv` = what the judge refused: `scope name kind cause evidence`. A refusal in `game` or `overlay` sends the name to the
 dir headers, one in a dir leaves it per file; kind `include` = a .c file that refused the #include itself. Rows are not retried without `apply --retry`.
+Evidence `today's line stays; ...`: a new type (the definition's) was refused and the dir's header keeps the line it had. Such a row stands beside its line;
+the check wants it gone once the types agree. `apply` stops with `refusing no further symbol helps` when a round only repeats rows: it prints them, with the error.
 
 ## By hand
 - Add: one line, `extern <type> <name>;`, in the header of the narrowest scope that fits the rules above, at its address. Not in the .c.
@@ -69,6 +71,7 @@ dir headers, one in a dir leaves it per file; kind `include` = a .c file that re
 - `def-conflict`: callers agree with each other, not with the C definition, whose type the compiler or the bytes refused.
 - `asm-alias`: only the `extern T alias asm("label")` declarations differ: one object under a second type on purpose.
 - `array-or-scalar`, `width-sign`, `qualifier`, `void-return`, `wave-type`, `kr-empty`: the files declare different types.
+- `placeholder`: `SHARED_SLOT` in a shared body, a macro each including site defines: no object, never in a header.
 - `ledgered-lie`: a declaration kept wrong on purpose, with a row in `config/lying_exceptions.tsv`.
 - `file-local-type`: its type is defined in that .c.
 - `include-refused`: the file refused its header, so it keeps every declaration it uses.
@@ -76,6 +79,7 @@ dir headers, one in a dir leaves it per file; kind `include` = a .c file that re
 `plan` and `--check` print the counts by cause. Each is a real disagreement to settle (retype, then `apply` again), not a format matter.
 
 ## Traps
+- `apply` does not delete rows of `config/decl_local.tsv`. When a name a dir refused moves up to overlay.h, `--check` lists the dir's rows ("no file of ... declares"): delete them.
 - `src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c` has 5 `#line` lines that change cc1's code: keep them (cookbook, tag line-directive).
 - When the last dir lands, names whose type is now the same everywhere move up to game.h and overlay.h: run `apply --all` until it writes 0.
 - A scratch tree whose `ledgers/` is a symlink writes the real ledgers.

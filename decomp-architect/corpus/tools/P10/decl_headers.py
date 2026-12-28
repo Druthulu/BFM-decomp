@@ -30,13 +30,18 @@ only when it says what the object is (object_comment); a comment that is already
 WHAT AGREES. One type over the declarations that survive the run: an unused extern is deleted, so it has no vote (decl_census's class
 counts it). Exceptions: overlay.h also asks every declaration of the overlays not yet applied, used or not. A binary not yet applied votes
 on game.h with the declarations it uses, so game.h is complete from the first run. A line already in a header is the header's own vote.
+A line that stands may be the only declaration of its name (T23). So an asm-label alias has no vote against it, and a dir whose vote ends without
+a type, or whose new type is refused, keeps the line of today: the ledger row then says `today's line stays`, and rule d of the check accepts
+the two together for as long as apply would try another type.
 A shared body (any src/ header outside the canonical ones) loses an extern only when every TU that includes it is in an applied dir.
 
 NOT IN game.h, in the dir headers instead: engine-type (the type lives in src/shared/engine_types.h, which main, resident and most modules
-do not include; 4 symbols at T33) and name-collision (an overlay or module has its own object of that name).
+do not include; 4 symbols at T33) and name-collision (an overlay or module has its own object of that name;
+a binary whose ELF lacks the name has none, also when a macro of the engine types mentions it).
 KEPT PER FILE, by cause: decl_census's causes, and
   def-conflict             the callers agree with each other, not with the C definition, and the definition's type was refused
   data-and-function        one name declared both ways
+  placeholder              SHARED_SLOT and its like: a macro that each including site of a shared body defines, no object
   compile | asm            refused by the judge (config/decl_local.tsv)
   includer-without-header  the extern of a shared body that some TU outside the applied dirs includes
   held                     other text on the declaration's lines
@@ -99,6 +104,8 @@ COMMON = ("include_asm", "common", "gte_inline", "struct_types")      # common.h
 MAX_ROUNDS = 40
 FN = {"func": 1, "data": 0}
 OTHER = {"func": "data", "data": "func"}
+STANDS = "today's line stays; "                                       # evidence of a dir's row: the new type was refused, not the header line that is there
+PLACEHOLDER = re.compile(r"SHARED_[A-Z]")                             # a macro each including site of a shared body defines (SHARED_SLOT): no object
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -487,7 +494,9 @@ Line = collections.namedtuple("Line", "key name kind tree resolved via_def comme
 def choose(rows, header, defs, vis, led, canon, strict_def=False, fixed=()):
     """((tree to write, its resolved type, via_def, reach), None) or (None, cause). rows: Entry rows that have a vote; header: the resolved type
     of the line a header already has, or None; defs: the resolved types of the C definitions that count here; fixed: the resolved types that
-    shared bodies used outside the applied dirs go on declaring."""
+    shared bodies used outside the applied dirs go on declaring. An asm-label alias has no vote on a line that stands: it compiles beside it."""
+    if header is not None:
+        rows = [r for r in rows if not r[1]]
     trees = {r[0] for r in rows}
     ts = D.distinct(trees)
     if len(ts) > 1:
@@ -605,8 +614,9 @@ class Plan:
 
     @staticmethod
     def onlooker(x):
-        """The binary only sees a declaration (a line of game.h, an unused extern): its ELF has no such name, so it has no object to disagree about."""
-        return x.idt == "noaddr" and not x.use
+        """The binary only sees a declaration (a line of game.h, an unused extern): its ELF has no such name, so it has no object to disagree about.
+        x.use proves nothing here: a macro of engine_types.h that the TU never expands counts as a use."""
+        return x.idt == "noaddr" and not x.own
 
     def voted(self, d, x, h=None):
         """What d's own header (or h) already says of the symbol, as a row for the vote on game.h and overlay.h."""
@@ -629,6 +639,15 @@ class Plan:
 
     def fixed(self, x):
         return {r[0] for r in x.rows if not r[1] and any(h not in self.closed for h, _ in r[6])}
+
+    def standing(self, d, k):
+        """The line of the header that gives d's TUs k today, or None. It may be the only declaration some of them have."""
+        x = self.E[d].get(k)
+        for h in (header_of(d), OVERLAY, GAME) if x else ():
+            if h in x.hdr and k in self.old[h]:
+                tree = self.old[h][k][1]
+                return self._line(k, (tree, D.resolve(tree, self.w.canon.get), False, reach(tree, self.w.vis) or 0), x.addrs[0] if x.addrs else None, [x.comments])
+        return None
 
     def _ledger_cause(self, scope, k):
         r = self.ledger.get((scope, *k))
@@ -707,7 +726,10 @@ class Plan:
                 if not x.use or not (x.rows or x.hdr) or self.visible(d, k):
                     continue
                 o = self.E[d].get((k[0], OTHER[k[1]]))
-                why = self._ledger_cause(scope_of(d), k)
+                row = self.ledger.get((scope_of(d), *k))
+                why = row and row[0]
+                if not why and PLACEHOLDER.match(k[0]):
+                    why = "placeholder"
                 if not why and o and (o.rows or o.hdr):
                     why = "data-and-function"
                 got = None
@@ -725,6 +747,8 @@ class Plan:
                     got, why = choose(rows, h, defs, w.vis, x.led, w.canon, fixed=self.fixed(x))
                 if got:
                     own[k] = self._line(k, got, x.addrs[0] if x.addrs else None, [x.comments])
+                elif (not row or row[1].startswith(STANDS)) and (ln := self.standing(d, k)):
+                    own[k] = ln
                 else:
                     local[k] = why
             self.own[d], self.local[d] = own, local
@@ -762,9 +786,9 @@ class Plan:
             if at:
                 return "data in one binary, a function in another", f"{OTHER[k[1]]} in {first(at)}"
         if scope == "game":
-            if cause in (None, "name-collision"):              # an onlooker is no witness: its ELF has no such name and its files do not use it
-                at = [f"{scope_of(d)} ({next((f'{a:#x}' for a in x.addrs if a is not None), 'defined there' if x.own else 'used there, no address')})"
-                      for d, x in seen if x.idt not in D.FLEET and (any(a is not None for a in x.addrs) or x.use or x.own and d not in fleet)]
+            if cause in (None, "name-collision"):              # an onlooker is no witness: its ELF has no such name
+                at = [f"{scope_of(d)} ({next((f'{a:#x}' for a in x.addrs if a is not None), 'defined there')})"
+                      for d, x in seen if x.idt not in D.FLEET and (any(a is not None for a in x.addrs) or x.own and d not in fleet)]
                 return ("name-collision: a binary has its own object of this name", first(at)) if at else None
             two = [x.names for _, x in seen if x.idt in D.FLEET and len(x.names) > 1]
             if cause == "asm-alias" and two:
@@ -1192,6 +1216,9 @@ def refusals(plan, judge, failed):
             cause = "def-conflict"
         used = k in plan.E[d] and c in plan.E[d][k].use
         pre = "unused in " if not used and not v else ""
+        old = plan.standing(d, k) if scope == scope_of(d) and line else None
+        if old and D.diff(old.resolved, line.resolved):
+            pre = STANDS
         with judge.lock:
             out.setdefault((scope, *k), (cause, re.sub(r"\s+", " ", f"{pre}{c}: {ev}").replace(f"{c}: {c}:", f"{c}:")[:240]))
 
@@ -1333,7 +1360,8 @@ def run_apply(w, wanted, work, retry=False, say=print, allow=None):
             break
         fresh = {k: v for k, v in got.items() if k not in ledger}
         if not fresh:
-            raise SystemExit("decl_headers: no symbol to refuse for:\n  " + "\n  ".join(lost[:10] or sorted(failed)[:10]))
+            raise SystemExit(f"decl_headers: {len(failed)} units still fail and refusing no further symbol helps:\n  " + "\n  ".join(
+                (lost + [f"{' '.join(k)}, refused already: {': '.join(v)}" for k, v in sorted(got.items())])[:20]))
         ledger.update(fresh)
     else:
         raise SystemExit(f"decl_headers: still failing after {MAX_ROUNDS} rounds")
@@ -1568,6 +1596,16 @@ def _check_worker(d):
     w, ledger = G["w"], G["ledger"]
     E, scope, own = analyze(w, d), scope_of(d), header_of(d)
     fails, rows, causes, have = [], {}, collections.Counter(), {}
+    stands = lambda k, r: r[5] or any(u or h not in G["closed"] for h, u in r[6])
+
+    def retype_refused(k, tree):
+        """The ledger row says that the header's line stands because a new type was refused, and apply would still try one."""
+        if k not in E or not ledger[scope, *k][1].startswith(STANDS):
+            return False
+        x = E[k]
+        defs = {t for t, _ in x.defs} or (G["fleet_defs"].get(k, set()) if x.idt in D.FLEET else set())
+        got = choose([r for r in x.rows if stands(k, r)], tree, defs, w.vis, x.led, w.canon)[0]
+        return got is None or bool(D.diff(got[1], tree))
     for h in w.closure(own):
         if h in (own, GAME, OVERLAY):
             for name, cname, kind, _, tree, _, _, ln in w.load(h)["decls"]:
@@ -1577,7 +1615,7 @@ def _check_worker(d):
                     fails.append((h, ln, f"no .c of {scope} uses {name}: delete the line"))
                 if h == own and is_overlay(d) and is_engine_data((name, kind)) and name in G["eng_up"]:
                     fails.append((h, ln, f"{name} is declared in {OVERLAY} (line {G['eng_up'][name]}) for every overlay: delete the line"))
-                if h == own and (scope, name, kind) in ledger:
+                if h == own and (scope, name, kind) in ledger and not retype_refused((name, kind), tree):
                     fails.append((LOCAL, G["ledger_at"][scope, name, kind], f"{name} was refused in {h}, which declares it (line {ln}): delete one of the two"))
     for s, n, k in ledger:
         if s == scope and k == "include":
@@ -1587,7 +1625,6 @@ def _check_worker(d):
         elif s == scope and have.get((n, k), (0, 0))[1] != own and not ((n, k) in E and E[n, k].rows):
             fails.append((LOCAL, G["ledger_at"][s, n, k], f"no file of {scope} declares {n} any more: delete the row"))
     keep = lambda k: ledger.get((scope, *k), ("", ""))[1].startswith("unused ")
-    stands = lambda k, r: r[5] or any(u or h not in G["closed"] for h, u in r[6])
 
     @functools.lru_cache(maxsize=None)
     def cause(k):
@@ -1595,6 +1632,8 @@ def _check_worker(d):
         x, o = E[k], E.get((k[0], OTHER[k[1]]))
         if (scope, *k) in ledger:
             return ledger[scope, *k][0]
+        if PLACEHOLDER.match(k[0]):
+            return "placeholder"
         if o and (o.rows or o.hdr):
             return "data-and-function"
         rs = [r for n in x.names if (n, k[1]) in E for r in E[n, k[1]].rows if stands((n, k[1]), r)]
@@ -2267,7 +2306,7 @@ class Fixture(World):
 
     def records(self, a):
         # as in a linked ELF, a name that this binary only declares has no address
-        names = {m for _, deps in self.tus[a] for f in deps for ln in read(self.root, f).split("\n") for m in re.findall(r"\b(?:D|func|engData)_80\w+", re.sub(r"extern [^;]*;", "", ln))}
+        names = {m for _, deps in self.tus[a] for f in deps for ln in read(self.root, f).split("\n") for m in re.findall(r"\b(?:D|func|engData)_80\w+", re.sub(r"extern [^;]*;|^#define .*", "", ln))}
         ident = lambda ad: ("noaddr", None) if ad is None else ("main", None) if ad < 0x80100000 else ("binary", "own")
         return D.join_binary(a, self.tus[a], self.load, {n: int(n[-8:], 16) + 0x100 * (n[0] == "e" and a == "ov_T2") for n in names if n != "D_800110a0"}, ident, {})[0]
 
@@ -2580,6 +2619,34 @@ def selftest():
         put(root, t)
         t, _, _ = go(root, one, 22)
         ok("a second run leaves those lines alone", not t, sorted(t))
+        # lines that stand in a header and nowhere else (T23): an asm alias beside one, a macro nobody expands, a definition's type the caller refuses
+        root, two, A, B, C = tmp / "s", {"src/ov_T1", "src/ov_T2"}, "src/ov_T1/a.c", "src/ov_T1/b.c", "src/ov_T2/c.c"
+        slot = '#define SHARED_SLOT %s\n#define SHARED_FN %s\n#include "../shared/ov/slot.h"\n#undef SHARED_SLOT\n#undef SHARED_FN\n'
+        put(root, {**FIXTURE, "src/shared/ov/slot.h": "extern s32 SHARED_SLOT;\nvoid SHARED_FN(void) { SHARED_SLOT = 1; }\n",
+                   C: FIXTURE[C] + "s32 D_80200090;\ns32 D_80200094;\n" + slot % ("D_80200090", "func_80121400") + slot % ("D_80200094", "func_80121500")})
+        t, led, _ = go(root, two, 40)
+        ok("a shared body's placeholder is no object", not any("SHARED_SLOT" in x for f, x in t.items() if f.endswith(".h")) and not any(k[1] == "SHARED_SLOT" for k in led), led)
+        put(root, t)
+        check("--check passes on a placeholder", 0)
+        write(root, D.CANON[0], FIXTURE[D.CANON[0]] + "#define SEEN D_80011018\n")
+        write(root, A, read(root, A) + 'extern u8 gPair[1] __asm__("D_80200098");\ns32 func_80121600(void) { return gPair[0]; }\n')
+        write(root, B, read(root, B) + "s32 func_80121700(void) { return D_80200098 + func_80121800(1, 2); }\n")
+        write(root, "src/ov_T1/h.c", '#include "common.h"\n#include "../shared/engine_prelude.h"\n#include "ov_T1.h"\ns32 func_80121800(s32 a) { return a; }\n')
+        HT, F = "src/ov_T1/ov_T1.h", ("ov_T1", "func_80121800", "func")
+        write(root, HT, read(root, HT).replace("\n#endif", "\nextern s32 D_80200098;\nextern s32 func_80121800();\n#endif"))
+        run_check(Fixture(root), write_ratchet=True, reason="planted", say=hush)
+        try:
+            t, led2, r = go(root, two, 41)
+        except SystemExit as e:
+            t, led2, r = {}, {}, str(e.code)
+        ok("a line that only a header has stands: beside an asm alias, and when the definition's type is refused", set(t) == {LOCAL} and set(led2) - set(led) == {F}
+           and led2[F][0] == "def-conflict" and led2[F][1].startswith(STANDS) and "too many arguments" in led2[F][1], (sorted(t), led2, r))
+        ok("a macro of the engine types makes no name collision", isinstance(r, dict) and ("D_80011018", "data") in r["plan"].game, r)
+        put(root, t)
+        ok("a second run leaves them alone", not go(root, two, 42)[0])
+        check("--check d: the row of a refused new type stands beside its line", 0)
+        check("--check d: until the types agree", 1, ["func_80121800 was refused in src/ov_T1/ov_T1.h"],
+              files={HT: lambda x: x.replace("func_80121800()", "func_80121800(s32)"), B: lambda x: x.replace("(1, 2)", "(1)")})
         # a shared body loses its externs when every includer has a header, and keeps them when one of them refused it
         own = '#include "common.h"\n' + "typedef struct { s32 z; } Eng;\n" + '#include "../shared/ov/body.h"\n'
         for i, (text, gone) in enumerate(((own.replace("Eng", "Mine"), True), (own, False))):

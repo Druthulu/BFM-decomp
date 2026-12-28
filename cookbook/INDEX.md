@@ -1221,3 +1221,4 @@ C0767 | Loop counter one register off: one local with two jobs gives it the uses
 C0768 | Constant or address hoisted out of a loop: loop.c's arithmetic, and arrays declared as scalars | loop,loop-const-hoist,hoist,array,volatile,struct,natural-c,lever,t37 | 2026-12-28 | 3.45/T37 | P3.45 T37
 C0769 | Correcting a struct-by-value return fleet-wide: what the callers look like in natural C | struct-return,no-c-spelling,callers,prototype,bit-field,natural-c,lever,t37 | 2026-12-28 | 3.45/T37 | P3.45 T37.c1, c5
 C0770 | Landing a linked-only change: member spelling of a neighbour's symbol, its proof and a plant that really bites | linked,relocation,array,proof,control,symbols,t46 | 2026-12-28 | 3.45/T46 | P3.45 T46
+C0771 | A refuse-and-retry engine that repeats one refusal: the fallback state must compile | headers,declarations,tool,retry,asm-alias,decl_headers,t23 | 2026-12-28 | 3.45/T23 | P3.45 T23
