@@ -26,3 +26,16 @@ Against `blind-key.tsv`: all 8 picks are method E. Seconds: C 4, A 3, D 1. Firme
 - 6: `ABS` in a shared header. `unk88` as `SVECTOR` and `func_80181260` taking `SVECTOR *` drop the remaining casts.
 - 7: real prototypes for `func_800CD1F4` and `guess_FreeObjectAndSubObject_23`, now empty `()`.
 - 8: `D_80189928`, `D_80189930`, `D_80189938` are 8 bytes apart, one `SVECTOR` each. `D_80189928` as `SVECTOR` removes three casts.
+
+## What became of the cleanup list (T42, 2026-12-27; each tried by rebuild and compare)
+- All, local externs: done. The headers have the right types; no T42 body has an extern of its own. Rows: `header-worklist.tsv`.
+- 1, clamp: not done. A macro with its own temporary, inline functions and `?:` all move bytes (best 8 lines). `limit` stays.
+- 2, the pool as `[10]`: right (ten matrices in every stage), not done: `&pool[9]` gives the same instructions but relocates against another symbol,
+  so it matches only once linked. `D_801DA908` is a stored pointer, `SVECTOR *`, not an `SVECTOR`; the cast is gone. Macro for the pool step: matches, reads worse.
+- 3, the block elsewhere: yes, 55 other sites (`sound-helper-sites.tsv`). The whole block is one inline helper, `src/shared/ov/play_sound_at_position.h`.
+  `unk36` is `s16`: done for the whole tree.
+- 4 is func_8013CF68, T37's.
+- 5: done. No private struct; `func_8017D8A4` takes three `struct Vec *`.
+- 6: done. `ABS` is in `include/common.h`, `unk88` has an `SVECTOR` view, `func_80181260` takes `SVECTOR *`; no cast left.
+- 7: done, both prototypes.
+- 8: `D_80189928` and `D_80189930` are `SVECTOR`: done. `D_80189938` is a 0x14-byte model record, typed as that.
