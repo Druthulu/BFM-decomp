@@ -1056,7 +1056,7 @@ void func_8017E9B8(void) {
     rec = D_801B12F0;
     for (i = 0; i < 4; i++) {
         if ((rec->unk0 != 0) && (*(s32 *)((u8 *)rec + 0xC) != 0)) {
-            func_80181E08((s32)rec);
+            func_80181E08(rec);
         }
         rec++;
     }

@@ -1817,111 +1817,54 @@ void func_80181CA4(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a
 
 #include "common.h"
 
-/* engine_types.h:525 `OtBlk` VERBATIM (typedef struct { s32 a; s32 b[4]; } OtBlk;).  The real TU
- * reaches it through engine_core.h -> engine_types.h, so the bank driver strips this local copy;
- * match_one's standalone -Iinclude compile cannot see that header, hence the restatement.  Spelled
- * IDENTICALLY in every draft of this wave that touches D_800A651C (func_8017E4E0 / func_8017FB50 /
- * func_80181E08) so the merged TU ends with one declaration of the symbol (wave law 4).  The
- * array-of-struct form is load-bearing: the raw-word `extern s32 D_800A651C;` + &-arithmetic
- * spelling costs the %lo fold (lui $at/addu/lw %lo -> la + addu + lw) inside a loop. */
-
-extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
-
-
-/* ov_SC06_025 : func_80181E08   (162 ins, byte-exact)
- *
- * Ring emitter for the entity at arg0.  Two 12-entry 8-byte vertex rings live at
- * arg0+0x2C (inner/"a") and arg0+0x8C (outer/"b"); the apex vertex is at arg0+0xF4.
- *
- *   loop 1 : 12 semi-transparent POLY_G4 (tag 0x08000000, code 0x3A, 0x24 bytes)
- *            bridging a[i],a[i+1],b[i],b[i+1]; the i==11 quad wraps to entry 0.
- *            Two colour words: arg0+0xEC -> rgb0/rgb1, arg0+0xF0 -> rgb2/rgb3.
- *   loop 2 : 12 semi-transparent POLY_G3 (tag 0x06000000, code 0x32, 0x1C bytes)
- *            fanning a[i], a[(i+1)%12] and the apex; all three rgb words come from
- *            func_80182090(arg0->0xEC, 0x2800).
- *
- * Each primitive is depth-sorted with func_801823D4(otz, -0x1A) and linked into the
- * live OT via D_800A651C[guess_g_DoubleBufferIndex].a + otz*4, then handed to func_8012E28C with the
- * s16 at arg0+6.
- */
-void func_80181E08(s32 arg0) {
-    /* --- packet layouts (word offsets verified against the target's sw/sb) ------ */
-   /* 8-byte ring stride */
-
-    extern s32 RotTransPers(s32, s32, s32 *, s32 *);
-    extern short guess_g_DoubleBufferIndex;      /* TU's own spelling (see line 2466/2820 of the TU) */ // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-
-    V8_SC06_025_80181E08 *pa, *pb;
-    Blk36_800296F8 *q;  /* POLY_G4 packet (tag, rgb0, xy0 .. rgb3, xy3) */
-    S800D22E4 *t;
-    s32 p;                        /* sp+0x28 : RotTransPers* `p`   out-param */
-    s32 flag;                     /* sp+0x2C : RotTransPers* `flag` out-param */
-    s32 i;
+/* Draws a 12-segment gouraud ring (inner to outer edge) and the disc that fills its inside. */
+void func_80181E08(Unkstruct_80181E08 *ring) {
+    s32 p;
+    s32 flag;
+    SVECTOR *inner;
+    SVECTOR *outer;
+    POLY_G4 *g4;
+    POLY_G3 *g3;
+    s32 fadeColor;
     s32 otz;
-    s32 c;
-    s32 c2;
-    s32 col;
-    s32 v0p, v1p, v2p, v3p;
-    s32 *pp;                      /* &p    */
-    s32 *pf;                      /* &flag */
-    s32 zpush;
+    s32 mode;
+    s32 i;
 
     func_8012E32C();
-    pa = (V8_SC06_025_80181E08 *)(arg0 + 0x2C);
-    pb = (V8_SC06_025_80181E08 *)(arg0 + 0x8C);
-    i = 0;
-    pp = &p;
-    pf = &flag;
-    zpush = ((Unkstruct_80181E08 *)arg0)->unk6;
-
-    for (; i < 12; ) {
-        q = (Blk36_800296F8 *)func_80010A08(0x24);
-        c = ((Unkstruct_80181E08 *)arg0)->unkEC;
-        q->unk0.v0.w[1] = q->unk0.v0.w[3] = c;          /* chained: stores 0xC then 0x4 */
-        c2 = ((Unkstruct_80181E08 *)arg0)->unkF0;
-        *((u8 *)q + 7) = 0x3A;
-        q->unk0.v0.w[0] = 0x08000000;
-        q->unk0.v0.w[5] = q->unk0.v0.w[7] = c2;         /* chained: stores 0x1C then 0x14 */
+    mode = ring->unk6;
+    inner = ring->unk2C;
+    outer = ring->unk8C;
+    for (i = 0; i < 12; i++, inner++, outer++) {
+        g4 = (POLY_G4 *)func_80010A08(sizeof(POLY_G4));
+        *(s32 *)&g4->r0 = *(s32 *)&g4->r1 = ring->unkEC;
+        *(s32 *)&g4->r2 = *(s32 *)&g4->r3 = ring->unkF0;
+        setcode(g4, 0x3A); /* POLY_G4, semi-transparent */
+        g4->tag = 8 << 24;
         if (i != 11) {
-            v0p = (s32)pa;
-            v1p = (s32)pa + 8;
-            v2p = (s32)pb;
-            v3p = (s32)pb + 8;
+            otz = RotTransPers4(inner, inner + 1, outer, outer + 1,
+                                (s32 *)&g4->x0, (s32 *)&g4->x1, (s32 *)&g4->x2, (s32 *)&g4->x3, &p, &flag);
         } else {
-            v0p = arg0 + 0x84;          /* a[11] */
-            v1p = arg0 + 0x2C;          /* a[0]  */
-            v2p = arg0 + 0xE4;          /* b[11] */
-            v3p = arg0 + 0x8C;          /* b[0]  */
+            otz = RotTransPers4(&ring->unk2C[11], &ring->unk2C[0], &ring->unk8C[11], &ring->unk8C[0],
+                                (s32 *)&g4->x0, (s32 *)&g4->x1, (s32 *)&g4->x2, (s32 *)&g4->x3, &p, &flag);
         }
-        do {
-            otz = RotTransPers4(v0p, v1p, v2p, v3p,
-                            &q->unk0.v0.w[2], &q->unk0.v0.w[4], &q->unk0.v0.w[6], &q->unk0.v0.w[8], pp, pf);
-        } while (0);  // !FAKE: do-while
-        __asm__("" : "=r"(otz) : "0"(otz));  // !FAKE: launder — pass: 3.40 T11 crack G23; instrument: delever_search --try partial (29 tries) wall:combine-copy-merge
-        otz = func_801823D4(otz, -0x1A);
-        AddPrim(((s32)aOrderingTables[aD800B9A02].unk4.v0.org) + otz * 4, q);
-        func_8012E28C(otz, zpush);
-        i++;
-        pa++;
-        pb++;
+        otz = func_801823D4(otz, -26);
+        AddPrim((s32)&aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org[otz], g4);
+        func_8012E28C(otz, mode);
     }
 
-    col = func_80182090(((Unkstruct_80181E08 *)arg0)->unkEC, 0x2800);
-    pa = (V8_SC06_025_80181E08 *)(arg0 + 0x2C);
-
+    fadeColor = func_80182090(ring->unkEC, 0x2800);
+    inner = ring->unk2C;
     for (i = 0; i < 12; i++) {
-        t = (S800D22E4 *)func_80010A08(0x1C);
-        t->f4 = col;
-        *((u8 *)t + 7) = 0x32;
-        t->f14 = col;
-        t->fC = col;
-        t->f0 = 0x06000000;
-        otz = RotTransPers((s32)&pa[i], (s32)&t->f8, &p, &flag);
-        RotTransPers((s32)&pa[(i + 1) % 12], (s32)&t->f10, &p, &flag);
-        RotTransPers(arg0 + 0xF4, (s32)&t->f18, &p, &flag);
-        otz = func_801823D4(otz, -0x1A);
-        AddPrim(((s32)aOrderingTables[aD800B9A02].unk4.v0.org) + otz * 4, t);
-        func_8012E28C(otz, zpush);
+        g3 = (POLY_G3 *)func_80010A08(sizeof(POLY_G3));
+        *(s32 *)&g3->r0 = *(s32 *)&g3->r1 = *(s32 *)&g3->r2 = fadeColor;
+        setcode(g3, 0x32); /* POLY_G3, semi-transparent */
+        g3->tag = 6 << 24;
+        otz = RotTransPers((s32)&inner[i], (s32)&g3->x0, &p, &flag);
+        RotTransPers((s32)&inner[(i + 1) % 12], (s32)&g3->x1, &p, &flag);
+        RotTransPers((s32)&ring->unkF4, (s32)&g3->x2, &p, &flag);
+        otz = func_801823D4(otz, -26);
+        AddPrim((s32)&aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org[otz], g3);
+        func_8012E28C(otz, mode);
     }
 }
 

@@ -449,7 +449,6 @@ src/ov_SC06_024/ov_SC06_024_jr_80186F00.c	func_8018B7F0	pin	delever replay t8_ma
 src/ov_SC06_025/ov_SC06_025_jr_8017BEBC.c	func_8017DD80	barrier	T11 crack WH1	delever_search --try best 2/10	singleton(barrier) wall:dbr-delay-fill
 src/ov_SC06_025/ov_SC06_025_jr_8017BEBC.c	func_8017DD80	pin	delever R t8_r2	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) wall:sched1-order
 src/ov_SC06_025/ov_SC06_025_jr_8017EEC4.c	func_8017FB50	pin	T11 crack G06	delever_search --try best 2/48; T11 wall global-alloc-nrefs-prio	singleton(pin) wall:greg-priority
-src/ov_SC06_025/ov_SC06_025_jr_8017EEC4.c	func_80181E08	launder	T11 crack G23	delever_search --try partial keeps launder (29 tries)	singleton(launder) wall:combine-copy-merge
 src/ov_SC06_025/ov_SC06_025_jr_8017EEC4.c	func_80183490	pin	delever R t8_r2	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) wall:sched1-order
 src/ov_SC06_029/ov_SC06_029_jr_8017C954.c	func_80182388	pin	delever R t8_r2	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) wall:sched1-order
 src/ov_SC06_029/ov_SC06_029_jr_8017C954.c	func_801857A4	barrier	T11 crack O02	delever_search --try partial keeps barrier (36 tries); T11 wall sched1-load-delay-fill	singleton(barrier) wall:sched-load-delay-fill

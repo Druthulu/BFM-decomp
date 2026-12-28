@@ -4031,10 +4031,13 @@ typedef struct {
     /* 0x0000 */ s16 unk0;
     /* 0x0002 */ u8 pad2[0x4];
     /* 0x0006 */ s16 unk6;
-    /* 0x0008 */ u8 pad8[0xe4];
-    /* 0x00ec */ s32 unkEC;
-    /* 0x00f0 */ s32 unkF0;
-    /* 0x00f4 */ u8 padF4[0x10];
+    /* 0x0008 */ u8 pad8[0x24];
+    /* 0x002c */ SVECTOR unk2C[12]; /* ring, inner edge */
+    /* 0x008c */ SVECTOR unk8C[12]; /* ring, outer edge */
+    /* 0x00ec */ s32 unkEC; /* inner colour */
+    /* 0x00f0 */ s32 unkF0; /* outer colour */
+    /* 0x00f4 */ SVECTOR unkF4; /* centre */
+    /* 0x00fc */ u8 padFC[0x8];
 } Unkstruct_80181E08; /* size = 0x104 */
 
 
