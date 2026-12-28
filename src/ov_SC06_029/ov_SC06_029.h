@@ -751,7 +751,7 @@ extern u8 D_801D78E4[];
 extern u8 D_801D79E4[];
 extern s32 D_801D812C[];
 extern signed char D_801D9934[];
-extern s32 D_801D9948;
+extern Unkstruct_80186C30 D_801D9948;
 extern MATRIX *D_801D997C; /* matrix pool cursor */
 extern void (*D_801D9980[])(void);
 extern s32 engData_801A3234;
@@ -1051,8 +1051,8 @@ extern u8 D_801E1ED0;
 extern u8 D_801E1ED1;
 extern u8 D_801E1ED2;
 extern int D_801E1ED4;
-extern MATRIX D_801E1FF8[]; /* matrix pool end */
-extern s32 D_801E2018;
+extern MATRIX D_801E1FF8[]; /* last of the ten matrices of the pool at 0x801E1ED8 */
+extern SVECTOR *D_801E2018;
 extern u8 engData_801A5778;
 extern RECT engData_801A5780;
 extern s16 engData_801A5782;
@@ -1516,6 +1516,6 @@ extern void func_8018B8F8(s32);
 extern void func_8018BA5C(int, s16 *, M8_801312D0 *, M8_801312D0 *, M8_801312D0 *, M8_801312D0 *, s16 *, PW8017E6D8 *);
 extern void func_8018BE68(s32);
 extern void func_8018BF88(Unkstruct_80126B58 *);
-extern s32 func_8018BFC8(s32, s32);
+extern s32 func_8018BFC8(s32, SVECTOR *);
 
 #endif

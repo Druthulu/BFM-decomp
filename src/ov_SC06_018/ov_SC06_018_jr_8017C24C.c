@@ -1243,7 +1243,7 @@ void func_8017F430(s32 param_1)
         } else {
             ((Unkstruct_801202A0 *)param_1)->unk1C = (sVar1 == 1) ? 0x3c : 3;
 
-            ((s32 (*)(s32, s32))func_80180354)(param_1, (s32)&D_801AAF24);
+            func_80180354(param_1, &D_801AAF24);
 
             s0 = guess_SpawnActorNoArg(0x260, param_1);
             if (s0 != 0) {
@@ -1768,76 +1768,67 @@ void func_8018025C(s32 param_1)
     }
 }
 
-void func_80180354(s32 a0, s32 a1) {
+void func_80180354(s32 a0, SVECTOR *a1) {
     D_801D55A0 = a1;
     ((void (*)(s32, s32))guess_SpawnActorNoArg)(0x85, a0);
 }
 
-extern void func_800D23D0(void *a0);
-
-// @class: regalloc-order
-// @unstuck(P36): none — MATCH (145/145 ins, match_one confirmed)
-
-
-
-
-/* $v0 at exit: addiu $v0, $v0, 0x1 at ov_SC06_018:0x80180598; no byte-neutral return: `return 0;` moved `lhu v1,2(s3)` at +0x20C, ov_SC06_018 objdump */
-s32 func_80180384(s32 param_1) {
-
-
-    Unkstruct_8013B83C s60;
-    SVECTOR_80184F08 sStack_58;
-    Unkstruct_8013B83C s50;
-    int auStack_48[8];
-    s32 iVar5, iVar8;
+/* First step of the actor that func_80180354 spawns: places the model at an offset from its parent, with a random roll, and sets a
+ * matrix facing the camera there; sets a second one flat on the ground when there is ground below. */
+void func_80180384(Unkstruct_801202A0 *self) {
+    SVECTOR pos;
+    SVECTOR rot;
+    SVECTOR ground;
+    MATRIX mtx;
+    Unkstruct_8001C9D0 *model;
+    MATRIX *parent;
     MATRIX *m;
-    u16 uVar3;
+    s16 y;
 
-    if (((s32 (*)(s32, void *))guess_InitActorModel)(param_1, &D_801ACD24) == 0) {
-        ((void (*)(s32))guess_FreeActor)(param_1);
+    if (guess_InitActorModel(self, &D_801ACD24) == 0) {
+        guess_FreeActor(self); /* no return: the setup below still runs */
     }
-    ((void(*)(s32, void *))guess_StartActorSequence)(param_1, &(*(s32 *)&engData_8017EF34));
-    iVar5 = ((Unkstruct_801202A0 *)param_1)->unk20.p;
-    ((Unkstruct_801202A0 *)param_1)->unk70 = 0x80;
-    ((Unkstruct_8001C9D0 *)iVar5)->head.unk4.s |= 0x50000040;
-    ((Unkstruct_8001C9D0 *)iVar5)->head.unk2C.u |= 1;
-    iVar8 = ((Unkstruct_801202A0 *)*(s32 *)(param_1 + 0x64))->unk20.val + 0x34;
-    ((void (*)(s32, s32, void *))guess_RotTransSVWithMatrix)(iVar8, D_801D55A0, &s60);
-    s50 = s60;
-    sStack_58.vz = 0x1800;
-    sStack_58.vy = 0x1800;
-    sStack_58.vx = 0x1800;
-    ((void (*)(void *, void *))func_80017DC4)(&sStack_58, auStack_48);
-    RotMatrixZ(rand() & 0xfff, auStack_48);
-    MulMatrix0(iVar8, auStack_48, iVar5 + 0x34);
-    ((void (*)(void *, s32))func_80017E68)(&s50, iVar5 + 0x34);
+    guess_StartActorSequence(self, engData_8017EF34);
+    model = self->unk20.m;
+    self->unk70 = 128;
+    model->head.unk4.s |= 0x50000040;
+    model->head.unk2C.u |= 1;
 
-    /* take the next matrix from the pool (wraps near the end); the post-increment
-       is what keeps the load in $v0 and the copy into $s1. */
+    parent = &self->unk64->unk20.m->unk34.coord;
+    guess_RotTransSVWithMatrix(parent, D_801D55A0, &pos);
+    ground = pos;
+
+    /* rot holds the scale here, then the direction to the camera */
+    rot.vx = rot.vy = rot.vz = 0x1800;
+    func_80017DC4(&rot, &mtx);
+    RotMatrixZ(rand() & 0xFFF, &mtx);
+    MulMatrix0(parent, &mtx, &model->unk34.coord);
+    func_80017E68(&ground, &model->unk34.coord);
+
+    /* take the next matrix of the pool, wrap after the last */
     m = D_801ACD58++;
-    *(MATRIX **)(param_1 + 0xcc) = m;
+    self->unkCC.p = m;
     if (D_801ACD58 > D_801D5580) {
         D_801ACD58 = D_801D5580 - 9;
     }
-    func_800D20C0(&s60, &sStack_58, 7);
-    func_800D23D0(&sStack_58);
-    ((void(*)(void *, void *))RotMatrixYXZ)(&sStack_58, m);
-    ((void (*)(void *, s32))func_80017E68)(&s60, (s32)m);
+    func_800D20C0(&pos, &rot, 7);
+    func_800D23D0(&rot);
+    RotMatrixYXZ(&rot, m);
+    func_80017E68(&pos, m);
 
-    uVar3 = CAST_NONSTRUCT(u16, (char *)&s50, 2);
-    if (((s32 (*)(void *))func_80134510)(&s50) != 0 &&
-        (s32)(s16)uVar3 - (s32)CAST_NONSTRUCT(s16, (char *)&s50, 2) < 0x80) {
-        CAST_NONSTRUCT(s16, (char *)&s50, 2) = CAST_NONSTRUCT(s16, (char *)&s50, 2) - 4;
+    y = ground.vy;
+    if (func_80134510(&ground) && y - ground.vy < 128) {
+        ground.vy -= 4;
         m = D_801ACD58++;
-        *(MATRIX **)(param_1 + 0xd0) = m;
+        self->unkD0.p = m;
         if (D_801ACD58 > D_801D5580) {
             D_801ACD58 = D_801D5580 - 9;
         }
-        func_800D23D0(&(*(s32 *)&guess_g_BoxHitNormalX));
-        ((void(*)(void *, void *))RotMatrixYXZ)(&(*(s32 *)&guess_g_BoxHitNormalX), m);
-        ((void (*)(void *, s32))func_80017E68)(&s50, (s32)m);
+        func_800D23D0(&guess_g_BoxHitNormalX);
+        RotMatrixYXZ(&guess_g_BoxHitNormalX, m);
+        func_80017E68(&ground, m);
     }
-    ((Unkstruct_801202A0 *)param_1)->unk2 = (s16)((Unkstruct_801202A0 *)param_1)->unk2 + 1;
+    self->unk2++;
 }
 
 // @class: regalloc-order
@@ -4256,7 +4247,7 @@ s32 a0;
 
 void func_80184C74(s32 p)
 {
-    s16 v18[4];   /* sp+0x18 */
+    SVECTOR v18;   /* sp+0x18 */
     s32 mat[8];   /* sp+0x20 - MATRIX: 3x3 s16 + pad, 3 s32 at +0x14 */
     s32 s0;
 
@@ -4319,8 +4310,8 @@ void func_80184C74(s32 p)
         }
 
         func_8012EA90(p, 0xB, mat);
-        ((void (*)(void *, void *, void *))guess_RotTransSVWithMatrix)(mat, D_801B5174, v18);
-        ((void (*)(s32, void *))func_80180354)(p, v18);
+        ((void (*)(void *, void *, void *))guess_RotTransSVWithMatrix)(mat, D_801B5174, &v18);
+        func_80180354(p, &v18);
 
         /* gte_SetRotMatrix */
         gte_SetRotMatrix(((Unkstruct_801202A0 *)p)->unk20.p + 0x34);
@@ -4348,10 +4339,10 @@ void func_80184C74(s32 p)
         gte_rtv0tr();
         gte_stlvnl(&mat[5]);
 
-        ((void (*)(void *, void *, void *))guess_RotTransSVWithMatrix)(mat, D_801B5174, v18);
-        func_8018931C(p, v18, 0x282, 2, -0x120, 0);
-        func_8018931C(p, v18, 0x282, 2, 0, 0);
-        func_8018931C(p, v18, 0x282, 2, 0x120, 0);
+        ((void (*)(void *, void *, void *))guess_RotTransSVWithMatrix)(mat, D_801B5174, &v18);
+        func_8018931C(p, &v18, 0x282, 2, -0x120, 0);
+        func_8018931C(p, &v18, 0x282, 2, 0, 0);
+        func_8018931C(p, &v18, 0x282, 2, 0x120, 0);
         ((s32 (*)())func_80189E60)(p, 0x8BD);
         return;
 

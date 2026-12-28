@@ -1738,7 +1738,7 @@ void func_80182328(s32 param_1) {
         if (state == 0xC) {
             func_801845EC(param_1, 0);
         } else if (state == 0xF) {
-            func_80185E68(param_1, (s32)D_8018AA6C);
+            func_80185E68(param_1, D_8018AA6C);
         }
         if (guess_TickWaitTimer(param_1) != 0) {
             c = CAST_WIDTH(u16, param_1, 0xE0) + 1;

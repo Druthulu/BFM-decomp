@@ -821,12 +821,12 @@ void func_80188240(void)
 }
 
 void func_801883A0(void) {
-    s16 vec[3];   /* sp+0x10..0x15 */
-    s32 buf[8];   /* sp+0x18..0x37 */
+    SVECTOR vec;
+    s32 buf[8];
 
     func_8012EA90(*(s32 *)&D_801DFF78, 4, (s32 *)buf);
-    guess_RotTransSVWithMatrix((s32)buf, (s32)D_801921AC, (s32)vec);
-    func_8018BFC8(*(s32 *)&D_801DFF78, (s32)vec);
+    guess_RotTransSVWithMatrix((s32)buf, (s32)D_801921AC, (s32)&vec);
+    func_8018BFC8(D_801DFF78, &vec);
 }
 
 void func_801883FC(void)

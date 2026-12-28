@@ -521,7 +521,6 @@ void func_8017F5E4(s32 param_1) {
 //   (s16 f0..fE, s32 f10) — spelled as a local anonymous struct so the banked TU's
 //   engine_types.h definition cannot collide.
 
-extern u16 D_8018E66C[];
 extern char D_801A6534[];
 
 void func_8017F62C(s32 a0)
@@ -554,7 +553,7 @@ void func_8017F62C(s32 a0)
         }
         if (((Unkstruct_801202A0 *)a0)->unk1C == 0xC) {
             s32 o;
-            guess_RotTransSVWithObjMatrix(a0, (s32) D_8018E66C, (s32) &vec[0]);
+            guess_RotTransSVWithObjMatrix(a0, D_8018E66C, (s32) &vec[0]);
             sp.f6 = 0x20;
             sp.f8 = 2;
             sp.fA = 0;
@@ -570,7 +569,7 @@ void func_8017F62C(s32 a0)
                 guess_UpdateActorModelMatrix(o);
             }
         } else if (((Unkstruct_801202A0 *)a0)->unk1C == 0xF) {
-            func_8018A660(a0, (s32) D_8018E66C);
+            func_8018A660(a0, D_8018E66C);
         }
         break;
     }

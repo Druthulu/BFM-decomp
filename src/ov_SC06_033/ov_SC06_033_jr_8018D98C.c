@@ -1235,7 +1235,7 @@ void func_8018FDBC(s32 param_1)
         } else {
             ((Unkstruct_801202A0 *)param_1)->unk1C = (sVar1 == 1) ? 0x3c : 3;
 
-            func_80188BF8(param_1, (s32)&D_801C959C);
+            func_80188BF8(param_1, &D_801C959C);
 
             s0 = guess_SpawnActorNoArg(0x260, param_1);
             if (s0 != 0) {

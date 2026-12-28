@@ -331,8 +331,6 @@ void func_80180428(int param_1)
 #include "common.h"
 
 void func_8018046C(s32 arg0) {
-    extern s32 D_8018E66C[];
-
     s32 cond;
     s32 flag;
     s32 d;
@@ -389,7 +387,7 @@ lab_ab0:
             Prim_SC02_000_8017FCB0 sp;
             s16 buf[4];
             s32 tv0;
-            guess_RotTransSVWithObjMatrix(arg0, (s32)&(*(s32 *)&D_8018E66C), (s32)buf);
+            guess_RotTransSVWithObjMatrix(arg0, D_8018E66C, (s32)buf);
             sp.unk6.s = 0x20;
             sp.unk8.s = 2;
             sp.unkA.s = 0;
@@ -405,7 +403,7 @@ lab_ab0:
                 guess_UpdateActorModelMatrix(tv0);
             }
         } else if (s1c == 0xf) {
-            func_8018A660(arg0, (s32)&(*(s32 *)&D_8018E66C));
+            func_8018A660(arg0, D_8018E66C);
         }
         if (guess_TickWaitTimer(arg0) != 0) {
             s32 c = CAST_WIDTH(u8, arg0, 0x102) + 1;
