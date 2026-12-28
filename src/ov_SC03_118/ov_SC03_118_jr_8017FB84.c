@@ -493,7 +493,7 @@ void func_80181B44(s32 a0) {
 
 /* Structural sibling of ov_SC03_014:func_80188670 (banked, DEFINE_func_80188670 in
  * src/shared/engine_core.h), and of the TU-local func_8018523C which shares the exact
- * `if ((*(s32*)(a0+0x20) = ((s32(*)(void))guess_AllocModelObject)()) == 0) { guess_FreeActorDuringSpawn(a0); return; }`
+ * `if ((a0->unk20 = guess_AllocModelObject()) == 0) { guess_FreeActorDuringSpawn(a0); return; }`
  * fold idiom (L4518-4521 of the destination TU) for the guess_AllocModelObject/guess_FreeActorDuringSpawn pair. */
 
 #include "../shared/ov/func_80181E58__beb530ef.h"

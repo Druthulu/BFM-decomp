@@ -376,7 +376,7 @@ extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv
  *     ($s1/$s4), so plain literals — no §37 S2-kill re-tie needed.
  *
  * DECLS: the destination TU already declares D_800A5E60 (`extern s32`, line 846),
- * guess_g_DoubleBufferIndex (line 718 + the u16 asm-alias aD800B9A02 line 730) and
+ * guess_g_DoubleBufferIndex (u16, include/game.h) and
  * ApplyMatrixSV (line 725); those spellings are used verbatim below.
  * ========================================================================== */
 

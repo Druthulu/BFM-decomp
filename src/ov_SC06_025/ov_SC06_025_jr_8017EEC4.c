@@ -1819,8 +1819,8 @@ void func_80181E08(Unkstruct_80181E08 *ring) {
     outer = ring->unk8C;
     for (i = 0; i < 12; i++, inner++, outer++) {
         g4 = func_80010A08(sizeof(POLY_G4));
-        *(s32 *)&g4->r0 = *(s32 *)&g4->r1 = ring->unkEC;
-        *(s32 *)&g4->r2 = *(s32 *)&g4->r3 = ring->unkF0;
+        LOW(g4->r0) = LOW(g4->r1) = ring->unkEC;
+        LOW(g4->r2) = LOW(g4->r3) = ring->unkF0;
         setcode(g4, 0x3A); /* POLY_G4, semi-transparent */
         g4->tag = 8 << 24;
         if (i != 11) {
@@ -1839,7 +1839,7 @@ void func_80181E08(Unkstruct_80181E08 *ring) {
     inner = ring->unk2C;
     for (i = 0; i < 12; i++) {
         g3 = func_80010A08(sizeof(POLY_G3));
-        *(s32 *)&g3->r0 = *(s32 *)&g3->r1 = *(s32 *)&g3->r2 = fadeColor;
+        LOW(g3->r0) = LOW(g3->r1) = LOW(g3->r2) = fadeColor;
         setcode(g3, 0x32); /* POLY_G3, semi-transparent */
         g3->tag = 6 << 24;
         otz = RotTransPers(&inner[i], &g3->x0, &p, &flag);

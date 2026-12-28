@@ -3046,9 +3046,9 @@ s32 func_80181ED4(s32 a0, s32 a1) {
    §195-H  guess_g_DoubleBufferIndex must be the ARRAY spelling + a constant index — that is the
            MEM_IN_STRUCT_P (/s) reload dial that produces the 13 per-statement
            `lhu 0($t1)` reloads.  The scalar spelling collapses them (measured:
-           142 -> 115 ins).  The TU already declares `extern s16 guess_g_DoubleBufferIndex;` at
-           file scope, so the array view is reached through this TU's own
-           __asm__-alias idiom (cf. `aD800B9A02` @L564) — no C-level conflict.
+           142 -> 115 ins).  include/game.h declares `extern u16 guess_g_DoubleBufferIndex;` at
+           file scope, so the array view is reached through a block-scope
+           __asm__ alias (`aB9A02` below) — no C-level conflict.
 
    §238-ish The +3 store MUST name D_801C7877 (its own symbol, exactly as the .s
            spells it).  Written as D_801C7874[idx+3] the constant `D_801C7874+3`

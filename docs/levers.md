@@ -673,3 +673,9 @@ switch is asm, in the macros of `include/spad_stack.h`. `lever_census` counts th
 functions), beside the GTE operations and outside the lever count; the same write inline, or in a macro of another file, is
 still a lever. func_80020F34 is listed as hand-written (PERMANENT-VERBATIM), so its residue row left: asm 875 to 874, 1,164
 residue rows. Five bodies once listed as hand assembly are Sony's (`docs/evidence/3.45/t36/sdk_compare.txt`).
+
+**Natural bodies took levers out (Phase 3.45 T42, 2026-12-27).** T42 rewrote functions whose text was shaped by the match (raw
+offsets, reused variables, casts at every call) as the source would have read, with typed tables and prototypes. The bytes then
+matched with no lever: 21 residue rows left (579 to 558: 9 pin, 8 launder, 3 barrier, 1 keepalive), and class A+B sites went
+from 1,202 to 1,169 (pins 771 to 753, asm 431 to 416). Lever searches had left all of these standing. Read a wall row as "no crack at this text", not as "no C": the
+wall may belong to the text around it. `sp-stack-switch` left the vocabulary, as T36 had shown it wrong (no row named it).

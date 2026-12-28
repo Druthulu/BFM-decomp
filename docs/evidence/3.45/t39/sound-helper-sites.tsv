@@ -1,0 +1,57 @@
+# The 55 functions that play a sound for a world position with this text written out (from T42.c7's search). 2026-12-27. `pan`: the projection, the volume and the pan of PlaySoundAtPosition; `volume only`: the projection and the volume, no pan (a second helper). PlaySoundAtPosition in src/shared/ov/play_sound_at_position.h matches at its one shared body, src/shared/ov/actor_rise_turn_and_fly_off.h. No other site is tried yet.
+file	function	kind	sound
+src/ov_SC02_026/ov_SC02_026_jr_8017C180.c	func_801832A8	pan	0xA9B
+src/ov_SC02_026/ov_SC02_026_jr_8017C180.c	func_8018389C	pan	0xA9B
+src/ov_SC02_026/ov_SC02_026_jr_8017C180.c	func_80183CAC	volume only	0x702
+src/ov_SC02_027/ov_SC02_027_jr_8017D898.c	func_80187D18	pan	0xA9B
+src/ov_SC02_027/ov_SC02_027_jr_8017D898.c	func_8018830C	pan	0xA9B
+src/ov_SC02_027/ov_SC02_027_jr_8017D898.c	func_8018871C	volume only	0x702
+src/ov_SC02_028/ov_SC02_028_jr_801884D8.c	func_801886FC	pan	0xA9B
+src/ov_SC02_028/ov_SC02_028_jr_801884D8.c	func_80188CF0	pan	0xA9B
+src/ov_SC02_028/ov_SC02_028_jr_801884D8.c	func_80189100	volume only	0x702
+src/ov_SC02_035/ov_SC02_035_jr_8017BEBC.c	func_801810FC	pan	0xA9B
+src/ov_SC02_035/ov_SC02_035_jr_8017BEBC.c	func_801816F0	pan	0xA9B
+src/ov_SC02_035/ov_SC02_035_jr_8017BEBC.c	func_80181B00	volume only	0x702
+src/ov_SC02_037/ov_SC02_037_jr_8017AE2C.c	func_8017FBEC	pan	0xA9B
+src/ov_SC02_037/ov_SC02_037_jr_8017AE2C.c	func_801801E0	pan	0xA9B
+src/ov_SC02_037/ov_SC02_037_jr_8017AE2C.c	func_801805F0	volume only	0x702
+src/ov_SC03_089/ov_SC03_089_jr_80185E50.c	func_80186074	pan	0xA9B
+src/ov_SC03_089/ov_SC03_089_jr_80185E50.c	func_80186668	pan	0xA9B
+src/ov_SC03_089/ov_SC03_089_jr_80185E50.c	func_80186A78	volume only	0x702
+src/ov_SC03_090/ov_SC03_090_jr_80188274.c	func_80188498	pan	0xA9B
+src/ov_SC03_090/ov_SC03_090_jr_80188274.c	func_80188A8C	pan	0xA9B
+src/ov_SC03_090/ov_SC03_090_jr_80188274.c	func_80188E9C	volume only	0x702
+src/ov_SC03_091/ov_SC03_091_jr_8018911C.c	func_80189340	pan	0xA9B
+src/ov_SC03_091/ov_SC03_091_jr_8018911C.c	func_80189934	pan	0xA9B
+src/ov_SC03_091/ov_SC03_091_jr_8018911C.c	func_80189D44	volume only	0x702
+src/ov_SC03_093/ov_SC03_093_jr_801825B8.c	func_801827DC	pan	0xA9B
+src/ov_SC03_093/ov_SC03_093_jr_801825B8.c	func_80182DD0	pan	0xA9B
+src/ov_SC03_093/ov_SC03_093_jr_801825B8.c	func_801831E0	volume only	0x702
+src/ov_SC03_094/ov_SC03_094_jr_8018501C.c	func_80185240	pan	0xA9B
+src/ov_SC03_094/ov_SC03_094_jr_8018501C.c	func_80185834	pan	0xA9B
+src/ov_SC03_094/ov_SC03_094_jr_8018501C.c	func_80185C44	volume only	0x702
+src/ov_SC03_098/ov_SC03_098_jr_8017D898.c	func_80182C8C	pan	0xA9B
+src/ov_SC03_098/ov_SC03_098_jr_8017D898.c	func_80183280	pan	0xA9B
+src/ov_SC03_098/ov_SC03_098_jr_8017D898.c	func_80183690	volume only	0x702
+src/ov_SC03_099/ov_SC03_099_jr_8017BEBC.c	func_801806D8	pan	0xA9B
+src/ov_SC03_099/ov_SC03_099_jr_8017BEBC.c	func_80180CCC	pan	0xA9B
+src/ov_SC03_099/ov_SC03_099_jr_8017BEBC.c	func_801810DC	volume only	0x702
+src/ov_SC03_100/ov_SC03_100_jr_8017D898.c	func_801813C4	pan	0xA9B
+src/ov_SC03_100/ov_SC03_100_jr_8017D898.c	func_801819B8	pan	0xA9B
+src/ov_SC03_100/ov_SC03_100_jr_8017D898.c	func_80181DC8	volume only	0x702
+src/ov_SC03_102/ov_SC03_102_jr_8017BEBC.c	func_80183438	pan	0xA9B
+src/ov_SC03_102/ov_SC03_102_jr_8017BEBC.c	func_80183A2C	pan	0xA9B
+src/ov_SC03_102/ov_SC03_102_jr_8017BEBC.c	func_80183E3C	volume only	0x702
+src/ov_SC03_103/ov_SC03_103_jr_8017C294.c	func_801813E8	pan	0xA9B
+src/ov_SC03_103/ov_SC03_103_jr_8017C294.c	func_801819DC	pan	0xA9B
+src/ov_SC03_103/ov_SC03_103_jr_8017C294.c	func_80181DEC	volume only	0x702
+src/ov_SC03_104/ov_SC03_104_jr_80186538.c	func_80187E4C	pan	0xA9B
+src/ov_SC03_104/ov_SC03_104_jr_80186538.c	func_80188440	pan	0xA9B
+src/ov_SC03_104/ov_SC03_104_jr_80186538.c	func_80188850	volume only	0x702
+src/ov_SC06_018/ov_SC06_018_jr_80187AEC.c	func_8018E5DC	volume only	0xB32
+src/ov_SC06_018/ov_SC06_018_jr_80187AEC.c	func_8018E9BC	volume only	0xB32
+src/ov_SC06_030/ov_SC06_030_jr_8017F65C.c	func_8017FE9C	pan	0x93E
+src/ov_SC06_032/ov_SC06_032_jr_80182890.c	func_8018E32C	volume only	0xB32
+src/ov_SC06_032/ov_SC06_032_jr_80182890.c	func_8018E70C	volume only	0xB32
+src/ov_SC06_033/ov_SC06_033_jr_80186574.c	func_8018A318	volume only	0xB32
+src/ov_SC06_033/ov_SC06_033_jr_80186574.c	func_8018A6F8	volume only	0xB32

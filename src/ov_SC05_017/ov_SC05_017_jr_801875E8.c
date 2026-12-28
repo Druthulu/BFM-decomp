@@ -559,8 +559,8 @@ s32 func_80188128(void) {
  *    func_8018BCD4 in this TU. The Flag_S40 spelling below is deliberately a
  *    draft-local type (§100/§120) so it cannot collide; keep it draft-local
  *    when propagating.
- *  - aD800B9A02 is the fleet's standard unsigned-access alias for the
- *    `extern short guess_g_DoubleBufferIndex` canon (§37); 864 sites already use that spelling.
+ *  - guess_g_DoubleBufferIndex is u16 in include/game.h: the plain name gives the lhu here,
+ *    no unsigned alias is needed.
  */
 
    /* 0x14 stride */

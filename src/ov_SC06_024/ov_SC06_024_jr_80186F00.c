@@ -600,9 +600,9 @@ s32 func_80187DB0(s32 a0, s32 a1) {
  * guess_FreeActorDuringSpawn(a0); return; else guess_InitModelObject(v0, TABLE[idx]) — and the
  * same shared-engine-core template also lives at
  * src/shared/engine_core.h:10060 DEFINE_func_80144A98(). Both establish the
- * house style used here: `extern void guess_AllocModelObject(void);` called through
- * a `(s32 (*)(void))` cast (the canonical decl elsewhere is void-returning;
- * §161c — cast at the call site rather than fighting it), and
+ * house style used here: guess_AllocModelObject() called plainly, its
+ * Unkstruct_8001C9D0 * result (include/overlay.h) stored to a0+0x20,
+ * and
  * guess_FreeActorDuringSpawn/guess_InitModelObject declared exactly as they already appear
  * in this TU (grep hits at src/ov_SC06_018/ov_SC06_018_jr_80186270.c
  * lines 2783/2790/2849/2895/2896).

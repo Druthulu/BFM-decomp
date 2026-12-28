@@ -99,6 +99,8 @@ P2 was built in all 141 objects. P4 and O2 were built in one object each; the ot
 
 ## Files
 - `blind/index.html`: 8 functions, five versions side by side, shuffled; the same as `.c` files. `blind-key.tsv`: the key. Read it last.
+- `header-worklist.tsv`, `name-proposals.tsv`, `sound-helper-sites.tsv`: from T42, which landed the winners: declarations to correct, names for 3.46,
+  and the 55 other sites of the sound helper.
 - `winners/`: E's better run per function, with its non-matching but nicer `lead.c` and its `unnatural.txt` where it wrote them.
 - `other-runs/`: E's other run and both C runs per function.
 - `bench/`: the scripts and method texts, as used (they expect `env/`, `judge/` and `snap/` beside `bin/` in a scratch folder), for a repeat such as
