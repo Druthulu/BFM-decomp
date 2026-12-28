@@ -217,7 +217,7 @@ typedef struct {
     s16 kind;
 } SpotDef_8018A278;
 typedef SpotDef_8018A278 Prim4;
-typedef struct { u8 c[9]; } Rec9; /* three colours, copied whole; faded byte by byte (func_8013D178; T22.c88) */
+typedef struct { u8 c[3][3]; } Rec9; /* three colours, copied whole; faded byte by byte (func_8013D178; T22.c88) */
 typedef S0_801347A0 S0;
 typedef struct {
     unsigned short field0;   /* 0x00  guess_g_MenuTransitionTimer */

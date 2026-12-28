@@ -688,7 +688,7 @@ extern s16 D_801A9EE0;
 extern s16 D_801A9F5C;
 extern s16 D_801A9FFC;
 extern s16 D_801AA660;
-extern s16 D_801AB098;
+extern Unkstruct_80185680_2 D_801AB098[];
 extern s32 D_801B1090[];
 extern s32 D_801BD8B0;
 extern s32 D_801BDBB8;

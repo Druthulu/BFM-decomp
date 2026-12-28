@@ -1350,7 +1350,7 @@ ret0:
 
     void func_8018151C(void * arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk2 = 11;
-        guess_StartActorSequence((int)arg0, (int)&D_801AB098);
+        guess_StartActorSequence((int)arg0, D_801AB098);
     }
 
 void func_80181548(void *a0) {

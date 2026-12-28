@@ -58,14 +58,14 @@ void func_801816F0(Unkstruct_801202A0 *actor) {
         } else if (progress < 120) {
             actor->unk2 = 7;
             guess_ShowObjectModel(actor);
-            guess_StartActorSequence(actor, &D_801AB098);
+            guess_StartActorSequence(actor, D_801AB098);
             func_8018323C(actor);
             guess_SetObjectPosAndYaw(actor, &D_80189930);
             func_80183480(actor, &D_801A4304, 1, 0x70);
         } else if (progress < 130) {
             actor->unk2 = 11;
             guess_ShowObjectModel(actor);
-            guess_StartActorSequence(actor, &D_801AB098);
+            guess_StartActorSequence(actor, D_801AB098);
             func_8018323C(actor);
             guess_SetObjectPosAndYaw(actor, &D_80189930);
             func_80183480(actor, &D_801A4304, 1, 0x70);
