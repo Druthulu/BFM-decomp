@@ -18,7 +18,7 @@ Each row is dated and carries the commit it was taken at, so the chart is reprod
 (R75: a published number is generated). Append a row with `--snapshot "<label>"`; `--check` asserts the last row is
 this tree's.
 """
-import argparse, collections, datetime, json, pathlib, re, shutil, subprocess, sys
+import argparse, collections, datetime, gzip, json, pathlib, re, shutil, subprocess, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import argcheck
@@ -35,6 +35,30 @@ CAST = tc.FORM_P                       # 3.45 T43: the census's `*(T *)(`; `unsi
 MEMBER = re.compile(r"->[A-Za-z_]\w*|\.[A-Za-z_]\w*\s*=")
 
 
+def text_counts(root):
+    """(raw_casts, struct_members) of the tree at `root`: the two regexes over the raw text of src/."""
+    casts = members = 0
+    for f in [*(root / "src").glob("**/*.c"), *(root / "src" / "shared").glob("**/*.h")]:
+        t = f.read_text(errors="surrogateescape")
+        casts += len(CAST.findall(t))
+        members += len(MEMBER.findall(t))
+    return casts, members
+
+
+def census_cols(ts):
+    """The row's columns that come from a type_census.json summary."""
+    c, d, sm = ts["casts"], ts["definitions"], ts["struct_map"]
+    # P3.41 T13: return-type lies — a declaration whose return type differs from the definition's (argcheck's return rows, the census's
+    # decls.return_lies); blank when the census predates the key
+    rl = ts.get("decls", {}).get("return_lies")
+    return dict(deref_all=c["deref_total"], form_P=c["by_form"].get("P", 0), form_I=c["by_form"].get("I", 0), form_X=c["by_form"].get("X", 0),
+                form_M=c["by_form"].get("M", 0), addr_form=c["addr_form"], typed_cast_member=c["typed_cast_member"],
+                struct_defs=d["total"], canon_defs=d["canon"], in_c_defs=d["in_c_file_scope"] + d["in_c_block_scope"],
+                distinct_layouts=d["distinct_layouts"], dup_classes=d["dup_layout_classes"], dup_names=d["dup_layout_names"],
+                map_types=sm["types"], map_pct=sm["explained_pct"],
+                return_lie_fns=rl["functions"] if rl else "", return_lie_sites=rl["sites"] if rl else "")
+
+
 def counts():
     decl = decl_counts()          # first: a missing or stale census refuses before the slow parts run
     defs = argcheck.definitions()
@@ -44,15 +68,7 @@ def counts():
     kr_rows = [r for r in rows_all if r.get("kr_marked")]
     cross_rows = [r for r in rows_all if r.get("cross_binary") and not r.get("kr_marked")]   # R48: the fleet disagrees, no own definition
     rows = [r for r in rows_all if not r.get("kr_marked") and not r.get("cross_binary")]
-    casts = members = 0
-    for f in (REPO / "src").glob("**/*.c"):
-        t = f.read_text(errors="surrogateescape")
-        casts += len(CAST.findall(t))
-        members += len(MEMBER.findall(t))
-    for f in (REPO / "src" / "shared").glob("**/*.h"):
-        t = f.read_text(errors="surrogateescape")
-        casts += len(CAST.findall(t))
-        members += len(MEMBER.findall(t))
+    casts, members = text_counts(REPO)
     pinned = [r for r in rows if r["argpin"]]
     out = dict(definitions=len(defs), narrow_decls=len(rows),
                callees=len({r["callee"] for r in rows}),
@@ -79,12 +95,7 @@ def counts():
     import lever_census
     if not head.startswith(ts.get("head", "?")) and ts.get("src_stamp") != lever_census.src_stamp():
         sys.exit(f"readability_progress: the type census is STALE (census {ts.get('head')} vs HEAD {head[:9]}, src stamp differs) — rerun tools/type_census.py")
-    c, d, sm = ts["casts"], ts["definitions"], ts["struct_map"]
-    out.update(deref_all=c["deref_total"], form_P=c["by_form"].get("P", 0), form_I=c["by_form"].get("I", 0), form_X=c["by_form"].get("X", 0),
-               form_M=c["by_form"].get("M", 0), addr_form=c["addr_form"], typed_cast_member=c["typed_cast_member"],
-               struct_defs=d["total"], canon_defs=d["canon"], in_c_defs=d["in_c_file_scope"] + d["in_c_block_scope"],
-               distinct_layouts=d["distinct_layouts"], dup_classes=d["dup_layout_classes"], dup_names=d["dup_layout_names"],
-               map_types=sm["types"], map_pct=sm["explained_pct"])
+    out.update(census_cols(ts))
     # P3.40 T12: `uncovered` = sum over P/I/X/M of residue_census.json by_form[f].uncovered — the cast gate's measure (raw sites with no
     # ledgered RESIDUAL(<cause>)), recorded beside the raw counts so green-by-ledger never reads as debt gone. Source: the residue census
     # beside this census, else the newest; used only when its sibling type_census.json is fresh (HEAD or src stamp) and not newer than
@@ -103,11 +114,6 @@ def counts():
         else:
             print(f"readability_progress: residue census {rj.relative_to(REPO)} is stale — `uncovered` left blank "
                   "(run tools/type_census.py --check-casts --residue)", file=sys.stderr)
-    # P3.41 T13: return-type lies — a declaration whose return type differs from the definition's (argcheck's return rows, the census's
-    # decls.return_lies); blank when the census predates the key
-    rl = ts.get("decls", {}).get("return_lies")
-    out["return_lie_fns"] = rl["functions"] if rl else ""
-    out["return_lie_sites"] = rl["sites"] if rl else ""
     out.update(names_counts("HEAD"))
     out.update(sig_counts())
     out.update(cons_counts())
@@ -401,6 +407,49 @@ def decl_counts_at(rev, tree):
         shutil.rmtree(tree)
 
 
+# --backfill-recount (P3.45 T43): the columns the cast pattern touches; the rest of the row is the old row's
+RECOUNT_COLS = ["raw_casts", "deref_all", "form_P", "form_I", "form_X", "form_M", "addr_form", "typed_cast_member", "map_types", "map_pct",
+                "cast_total", "cast_C", "cast_P", "cast_I", "cast_X", "cast_M", "cast_pending"]
+WIDE_LABEL = "P3.45 T40: shape twins (recount, multi-word casts included)"       # the first row whose counts hold them
+
+
+def recount_at(rev, tree, old):
+    """P3.45 T43: `old` (the row of commit `rev`) with RECOUNT_COLS counted again by today's type_census over that commit's own sources,
+    extracted at `tree` (removed again). The source census needs a built tree, but its cast sites per form are the type census's, so cast_*
+    comes from there. `uncovered` stays blank: the ledger it reads is not in the commit. Refuses when a column the pattern cannot touch
+    comes out different from the old row: then the count is not the same count."""
+    if tree.exists():
+        sys.exit(f"readability_progress --backfill-recount: {tree} exists; name a directory that does not")
+    (tree / "cache").mkdir(parents=True)
+    try:
+        tar = subprocess.Popen(["git", "archive", rev, "src", "include", "config", "Makefile", "docs/struct-twins.md", "docs/evidence/P36",
+                                "docs/ledgers"],
+                               cwd=REPO, stdout=subprocess.PIPE)
+        ok = subprocess.run(["tar", "-x", "-C", str(tree)], stdin=tar.stdout).returncode == 0
+        if tar.wait() or not ok:
+            sys.exit(f"readability_progress --backfill-recount: git archive {rev} failed")
+        shutil.copytree(REPO / "tools", tree / "tools", ignore=lambda d, names: [n for n in names if not n.endswith(".py")])
+        (tree / "ledgers").mkdir()                           # the census lists the P36 parked classes from it; no column reads that list
+        lz = max((tree / "docs/ledgers").glob("delever-ledger-P*.jsonl.gz"), key=lambda q: [int(x) for x in re.findall(r"\d+", q.name)])
+        with gzip.open(lz, "rb") as src, open(tree / "ledgers/delever.jsonl", "wb") as dst:
+            shutil.copyfileobj(src, dst)
+        r = subprocess.run([sys.executable, "tools/type_census.py", "--no-cache", "--quiet", "--out-dir", "cache/census/types"], cwd=tree)
+        if r.returncode:
+            sys.exit(f"readability_progress --backfill-recount: type_census at {rev} exited {r.returncode}")
+        ts = json.loads((tree / "cache/census/types/type_census.json").read_text())["summary"]
+        new = census_cols(ts)
+        new["raw_casts"], new["struct_members"] = text_counts(tree)
+    finally:
+        shutil.rmtree(tree)
+    new.update({f"cast_{f}": new["typed_cast_member" if f == "C" else f"form_{f}"] for f in "CPIXM"}, cast_kept=ts["casts"]["by_form"].get("K", 0))
+    new["cast_total"] = sum(new[f"cast_{f}"] for f in "CPIXM")
+    new["cast_pending"] = new["cast_total"] - int(old["cast_reinterp"]) - int(old["cast_wall"])
+    off = [f"{k} {old[k]} -> {v}" for k, v in new.items() if k not in RECOUNT_COLS and str(v) != old[k]]
+    if off:
+        sys.exit(f"readability_progress --backfill-recount: columns the cast pattern cannot touch differ at {rev[:9]}: {', '.join(off)}")
+    return dict(old, uncovered="", **{k: str(new[k]) for k in RECOUNT_COLS})
+
+
 COLS = ["date", "label", "commit", "definitions", "narrow_decls", "callees", "kr_empty", "narrow", "pinned_rows", "pinned_bodies",
         "raw_casts", "struct_members",
         # P37 columns (appended 2026-09-12; older rows carry blanks — the renderer reads by name, never by position)
@@ -524,12 +573,18 @@ def render_sig_svg(rows):
     _svg_lines(SIG_SVG, "BFM-decomp — call signatures vs the original bytes (from docs/readability-progress.tsv)", panels)
 
 
+def wide_step(rows):
+    """(old row, recount row) of WIDE_LABEL's commit, or None: how much the casts to multi-word types add there."""
+    new = next((r for r in rows if r["label"] == WIDE_LABEL), None)
+    return new and (next(r for r in rows if r["commit"] == new["commit"] and r is not new), new)
+
+
 def render_cons_svg(rows):
     """P3.45 T5: the consolidation graph — placeholder types by outcome, then the cast views (rows with a cast_total only)."""
-    trows = [r for r in rows if r.get("cons_placeholders")]
+    trows = [r for r in rows if r.get("cons_placeholders") and r["label"] != WIDE_LABEL]
     if not trows:
         return
-    xl = lambda rs: [f'{r["date"]} {r["label"].split(":")[0]}' for r in rs]
+    xl = lambda rs: [f'{r["date"]} {r["label"].split(":")[0]}' + (" recount" if r["label"] == WIDE_LABEL else "") for r in rs]
     n = lambda rs, *cs: [sum(int(r[c]) for c in cs) for r in rs]
     last = trows[-1]
     panels = [{"title": "Placeholder struct types by outcome",
@@ -544,8 +599,10 @@ def render_cons_svg(rows):
                           ("scalars", "#17becf", [int(r["cons_scalar"] or 0) for r in trows])]}]
     crows = [r for r in rows if r.get("cast_total")]
     if crows:
-        cl = crows[-1]
-        panels.append({"title": "Cast views by source census",
+        cl, w = crows[-1], wide_step(crows)
+        step = (f' (step up at "T40 recount": {int(w[1]["cast_total"]) - int(w[0]["cast_total"]):,} casts to multi-word types not counted '
+                "before; the counting, not the code)") if w else ""
+        panels.append({"title": "Cast views by source census" + step,
                        "subtitle": f'{int(cl["cast_pending"]):,} of {int(cl["cast_total"]):,} cast sites pending at {cl["commit"][:9]} '
                                    f'(struct_twins --sources; kept-cast K apart, not in the total)',
                        "xlabels": xl(crows),
@@ -588,6 +645,7 @@ def render_decl_svg(rows):
 
 def render():
     rows = _rows()
+    once = [r for r in rows if r["label"] != WIDE_LABEL]    # the recount row is a second count of the casts alone
     g = lambda r, k: r.get(k, "") or "—"
     out = ["# Readability of the matched C — the Gen3 series",
            "",
@@ -616,14 +674,31 @@ def render():
             "binary, only inferred from consistent base+offset+width evidence, so this figure falls as that work lands.",
             "A *return-type lie* is a declaration whose return type differs from the definition's; the calls still match",
             "because what a caller does with the return register is a caller byte fact (C0543), not the callee's type.",
-            "",
+            ""]
+    w = wide_step(rows)
+    if w:
+        o, n = w
+        d = lambda c: f"{int(o[c]):,} before, {int(n[c]):,} now"
+        out += [f"**A change in the counting.** The row *{WIDE_LABEL}* and every row after it count one kind of cast that the rows",
+                "before it miss: the casts to a type written in more than one word, such as `*(unsigned short *)(p + 2)` or `*(volatile s32 *)p`:",
+                "the pattern knew one-word types only (P3.45 T43 corrected it). So the numbers go up at that row while the code did not",
+                f"change. The commit of P3.45 T40 (`{n['commit'][:9]}`) has both rows, and the difference between them is what was missed there:",
+                f"{int(n['deref_all']) - int(o['deref_all']):,} raw dereferences (all four forms: {d('deref_all')}) and {int(n['addr_form']) - int(o['addr_form']):,} casts that only form an address",
+                f"({d('addr_form')}). The other columns that move with it: the one-form count ({d('raw_casts')}), the types of",
+                f"the struct map ({d('map_types')}; {o['map_pct']} % and {n['map_pct']} % of the sites explained), and in *Consolidation* the",
+                f"cast sites ({d('cast_total')}). An earlier row can miss far more: at the end of P3.45 T35 it was 12,803 raw",
+                "dereferences (`docs/evidence/3.45/t40/waves.tsv`), before T40 merged most of the code they stood in. The",
+                "recount row has T43's tools over that commit's own sources, is dated by the day of the count, and is not",
+                "repeated in the sections on names, signatures and declarations, which it does not change.",
+                ""]
+    out += [
             "## Names",
             "",
             "![Names in the matched C over time](readability-names.svg)",
             "",
             "| date | label | commit | function units | cited | `guess_` | other | placeholder | data units | cited | `guess_` | other | placeholder |",
             "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
-    for r in rows:
+    for r in once:
         if r.get("names_fn_units"):
             out.append(f"| {g(r,'date')} | {g(r,'label')} | `{r.get('commit', '')[:9]}` | "
                        + " | ".join(g(r, f"names_{k}_{c}") for k in ("fn", "data")
@@ -646,7 +721,7 @@ def render():
             "",
             "| date | label | commit | unledgered | RET-VOID-READ | RET-NONE | DECL-RET | DECL-EMPTY | ARG-OVER | DECL-ARITY | lying ledger | `RET_AS` views | `KR_AS` views |",
             "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
-    for r in rows:
+    for r in once:
         if r.get("sig_unl_total"):
             out.append(f"| {g(r,'date')} | {g(r,'label')} | `{r.get('commit', '')[:9]}` | "
                        + " | ".join(g(r, c) for c in SIG_COLS) + " |")
@@ -711,7 +786,7 @@ def render():
             "| date | label | commit | lines of src/ | declaration lines in .c files | in shared bodies | in include/ and binary headers "
             "| private copies | functions copied | copies at different addresses only |",
             "|---|---|---|" + "---:|" * (len(DECL_COLS) + 1)]
-    for r in rows:
+    for r in once:
         if r.get("decl_src_lines"):
             out.append(f"| {g(r,'date')} | {g(r,'label')} | `{r.get('commit', '')[:9]}` | " + " | ".join(g(r, c) for c in DECL_COLS + ["decl_copies_cross"]) + " |")
     out += ["",
@@ -764,10 +839,10 @@ def render():
             "counted at its milestone gate's present commit, in a row of its own.",
             ""]
     DOC.write_text("\n".join(out) + "\n")
-    render_names_svg(rows)
-    render_sig_svg(rows)
+    render_names_svg(once)
+    render_sig_svg(once)
     render_cons_svg(rows)
-    render_decl_svg(rows)
+    render_decl_svg(once)
 
 
 def main():
@@ -784,7 +859,10 @@ def main():
     ap.add_argument("--backfill-decl", metavar="REV[=LABEL]", nargs="+",
                     help="fill the blank declaration cells of the row at each commit, counted in that commit's sources; a commit without a row "
                          "gets a dated one with LABEL; a filled cell is compared, never changed; needs --tree-dir; renders")
-    ap.add_argument("--tree-dir", metavar="DIR", help="with --backfill-decl: a directory that does not exist yet, for each commit's tree; removed again")
+    ap.add_argument("--backfill-recount", metavar="REV=LABEL",
+                    help="append a second row for REV, dated today: its row with the cast columns counted again by today's census in that "
+                         "commit's sources; idempotent; needs --tree-dir; renders")
+    ap.add_argument("--tree-dir", metavar="DIR", help="with --backfill-decl or --backfill-recount: a directory that does not exist yet, for each commit's tree; removed again")
     a = ap.parse_args()
     head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO, capture_output=True, text=True).stdout.strip()
     if a.backfill_sig:
@@ -859,6 +937,22 @@ def main():
             TSV.write_text(HEAD + "".join("\t".join(v) + "\n" for v in lines))
             print(f"readability_progress: {v[0]} {v[1]!r} at {full[:9]}: " + " ".join(f"{x[5:]} {c[x]}" for x in cols), flush=True)
         print(f"PROGRESS: commits {len(a.backfill_decl)}/{len(a.backfill_decl)}")
+        render()
+        return 0
+    if a.backfill_recount:
+        rev, _, label = a.backfill_recount.partition("=")
+        full = _git("rev-parse", "--verify", rev + "^{commit}").stdout.strip()
+        rows = _rows()
+        old = next((r for r in rows if r["commit"] == full and r["label"] != label), None)
+        if not a.tree_dir or not label or old is None:
+            ap.error("--backfill-recount needs REV=LABEL, --tree-dir, and a row at REV")
+        if any(r["label"] == label for r in rows):
+            print(f"readability_progress --backfill-recount: {label!r} is there already")
+        else:
+            new = dict(recount_at(full, pathlib.Path(a.tree_dir).resolve(), old), date=datetime.date.today().isoformat(), label=label)
+            with TSV.open("a") as f:
+                f.write("\t".join(new[c] for c in COLS) + "\n")
+            print(f"readability_progress: {label!r} at {full[:9]}: " + ", ".join(f"{c} {old[c]} -> {new[c]}" for c in COLS[3:] if new[c] != old[c]))
         render()
         return 0
     if a.backfill_names:

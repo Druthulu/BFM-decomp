@@ -147,6 +147,7 @@
 | 2026-12-26 | P3.45 T41: plain actor fields | `2f590e21b` | 0 | 0 | 0 | 0 | 88289 | 588471 | **131573** | 257664 | 1115 (330 / 721) | 376 | 1 / 2 | 12722 (97.9 %) | 23 | 91 | 0 / 0 |
 | 2026-12-27 | P3.45 T40: shape twins | `aa7400250` | 0 | 0 | 0 | 0 | 27663 | 152561 | **28460** | 65075 | 630 (328 / 262) | 372 | 1 / 2 | 5454 (97.5 %) | 6 | 67 | 0 / 0 |
 | 2026-12-27 | P3.45 T42: natural bodies | `8c3c15227` | 0 | 0 | 0 | 0 | 27107 | 153627 | **27795** | 63797 | 628 (329 / 259) | 372 | 1 / 2 | 5340 (97.4 %) | 6 | 67 | 0 / 0 |
+| 2026-12-28 | P3.45 T40: shape twins (recount, multi-word casts included) | `aa7400250` | 0 | 0 | 0 | 0 | 29306 | 152561 | **30184** | 65075 | 630 (328 / 262) | 372 | 1 / 2 | 5630 (97.3 %) | 6 | 67 | 0 / 0 |
 
 **How to read it.** A *lying declaration* is a call site whose in-scope declaration names fewer parameters
 than the callee's own definition. It is not a style problem: on this processor an argument travels in a
@@ -155,6 +156,18 @@ exactly that instruction. *Raw cast derefs* is the struct debt — a struct cann
 binary, only inferred from consistent base+offset+width evidence, so this figure falls as that work lands.
 A *return-type lie* is a declaration whose return type differs from the definition's; the calls still match
 because what a caller does with the return register is a caller byte fact (C0543), not the callee's type.
+
+**A change in the counting.** The row *P3.45 T40: shape twins (recount, multi-word casts included)* and every row after it count one kind of cast that the rows
+before it miss: the casts to a type written in more than one word, such as `*(unsigned short *)(p + 2)` or `*(volatile s32 *)p`:
+the pattern knew one-word types only (P3.45 T43 corrected it). So the numbers go up at that row while the code did not
+change. The commit of P3.45 T40 (`aa7400250`) has both rows, and the difference between them is what was missed there:
+1,724 raw dereferences (all four forms: 28,460 before, 30,184 now) and 13 casts that only form an address
+(1,521 before, 1,534 now). The other columns that move with it: the one-form count (27,663 before, 29,306 now), the types of
+the struct map (5,454 before, 5,630 now; 97.5 % and 97.3 % of the sites explained), and in *Consolidation* the
+cast sites (93,535 before, 95,259 now). An earlier row can miss far more: at the end of P3.45 T35 it was 12,803 raw
+dereferences (`docs/evidence/3.45/t40/waves.tsv`), before T40 merged most of the code they stood in. The
+recount row has T43's tools over that commit's own sources, is dated by the day of the count, and is not
+repeated in the sections on names, signatures and declarations, which it does not change.
 
 ## Names
 
@@ -240,6 +253,7 @@ To snapshot after a clean R22 (`make clean` empties `build/`), regenerate the si
 | 2026-12-26 | P3.45 T41: plain actor fields | `2f590e21b` | 4165 | 369 | 477 | 674 | 2314 | 296 | 12 | 0 | 23 | 389237 | 257664 | 85742 | 34752 | 7610 | 3469 | 29185 | 0 | 0 | 389237 |
 | 2026-12-27 | P3.45 T40: shape twins | `aa7400250` | 4163 | 369 | 477 | 674 | 2314 | 295 | 11 | 0 | 23 | 93535 | 65075 | 25970 | 2028 | 398 | 64 | 14846 | 0 | 0 | 93535 |
 | 2026-12-27 | P3.45 T42: natural bodies | `8c3c15227` | 4163 | 369 | 477 | 674 | 2314 | 295 | 11 | 0 | 23 | 91592 | 63797 | 25419 | 1914 | 398 | 64 | 14609 | 0 | 0 | 91592 |
+| 2026-12-28 | P3.45 T40: shape twins (recount, multi-word casts included) | `aa7400250` | 4163 | 369 | 477 | 674 | 2314 | 295 | 11 | 0 | 23 | 95259 | 65075 | 27612 | 2061 | 447 | 64 | 14846 | 0 | 0 | 95259 |
 
 **How to read the consolidation columns.** The first nine count the *placeholder* struct and union types (types
 the decompiler invented, not PsyQ's and not already ledgered: `tools/struct_twins.py --inventory`) through their

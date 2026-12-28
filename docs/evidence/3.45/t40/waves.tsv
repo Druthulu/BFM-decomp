@@ -1,30 +1,31 @@
-# Cast sites per typing wave before (459faa4afd, T35 end) and after (04bfb5dad1) the shape twins; type_census --sites on both trees, the same tool (today's). Made by counts.py.
+# Cast sites per typing wave before (459faa4afd, T35 end) and after (45a045e7b8) the shape twins (T40) and what followed; type_census --sites on both trees, the same tool (today's). Made by counts.py.
 # C ((T *)b)->f; raw P I X M; K kept-cast macros (CAST_*, LO*/HI*, RET_AS, KR_AS). files: at least one site of C, P, I, X, M or K. T30 (residue) has no region of its own.
 # The lines `src/shared (..)` split the line src/shared: by who includes a file (counts.py says how).
-# NOT counted here nor in the snapshot rows: casts to a type of two words, `*(unsigned short *)(p + 2)`; type_census has no pattern for them. Before -> after,
-# all 12803 -> 1724: T23 ov_SC01, ov_SC07 1740 -> 133; T24 ov_SC02 1625 -> 275; T25 ov_SC04 1469 -> 194; T26 ov_SC05 1170 -> 69; T27 ov_SC06 2066 -> 481; T28 ov_SC03_001-096 2105 -> 108; T29 ov_SC03_097-126 2225 -> 175; main, resident, md_*, ov_MAIN 112 -> 67; src/shared 291 -> 222.
+# Since 3.45 T43 (40201f30ed) the counts include the casts to a type of two or more words, `*(unsigned short *)(p + 2)`, `*(volatile s32 *)p`; the tables of T35 and T40
+# before it did not (T40's lacked 12,803 before and 1,724 after; per region, before_raw_PIXM is that table's plus the number its head gave as missing). A text search finds 12807 such casts of forms P, I and X before and 52 after (T43 respelled `unsigned short` to `u16`, one word); the census lacks
+# before: 4 `(Rec * volatile *)`; after: 4 `(Rec * volatile *)`.
 region	before_struct_view_C	before_raw_PIXM	before_kept_macros_K	before_sites	before_files	before_files_without_K	after_struct_view_C	after_raw_PIXM	after_kept_macros_K	after_sites	after_files	after_files_without_K
-T23 ov_SC01, ov_SC07	31969	17417	3172	52558	482	480	4909	2730	1157	8796	39	38
-T24 ov_SC02	33791	17019	4135	54945	414	412	10012	4032	2338	16382	43	41
-T25 ov_SC04	28454	14677	2701	45832	396	396	5699	2563	1122	9384	26	26
-T26 ov_SC05	24495	12306	2400	39201	352	352	4758	1699	953	7410	29	29
-T27 ov_SC06	42158	21564	5496	69218	505	505	15061	6928	3513	25502	54	54
-T28 ov_SC03_001-096	49403	24441	5262	79106	637	637	12795	5333	2566	20694	71	71
-T29 ov_SC03_097-126	46935	23872	4915	75722	627	627	11411	4890	2331	18632	62	62
-T23-T29 together	257205	131296	28081	416582	3413	3409	64645	28175	13980	106800	324	321
-main, resident, md_*, ov_MAIN	12	102	573	687	71	22	12	81	523	616	62	18
-src/shared	447	169	517	1133	587	246	418	198	329	945	304	112
+T23 ov_SC01, ov_SC07	31969	19157	3172	54298	482	480	4844	2796	1162	8802	40	39
+T24 ov_SC02	33791	18644	4135	56570	415	413	9757	4181	2296	16234	42	40
+T25 ov_SC04	28454	16146	2701	47301	396	396	5699	2757	1122	9578	26	26
+T26 ov_SC05	24495	13476	2400	40371	352	352	4758	1765	953	7476	29	29
+T27 ov_SC06	42158	23630	5496	71284	505	505	14832	7310	3397	25539	54	54
+T28 ov_SC03_001-096	49403	26546	5262	81211	637	637	12425	5255	2529	20209	70	70
+T29 ov_SC03_097-126	46935	26097	4915	77947	627	627	11052	4881	2289	18222	62	62
+T23-T29 together	257205	143696	28081	428982	3414	3410	63367	28945	13748	106060	323	320
+main, resident, md_*, ov_MAIN	12	214	573	799	73	29	12	148	515	675	62	20
+src/shared	447	460	517	1424	668	341	418	420	332	1170	369	186
 src/shared (a) one stage: MAIN	0	0	0	0	0	0	0	0	0	0	0	0
 src/shared (a) one stage: SC01	2	2	4	8	6	3	0	2	2	4	2	1
-src/shared (a) one stage: SC02	33	4	14	51	19	7	32	4	9	45	13	6
-src/shared (a) one stage: SC03	46	10	38	94	44	26	31	10	31	72	22	11
-src/shared (a) one stage: SC04	24	15	7	46	13	8	23	15	6	44	11	7
-src/shared (a) one stage: SC05	15	7	4	26	10	6	14	7	3	24	8	5
-src/shared (a) one stage: SC06	57	13	8	78	11	8	56	13	1	70	8	7
+src/shared (a) one stage: SC02	33	5	14	52	20	8	32	5	9	46	14	7
+src/shared (a) one stage: SC03	46	21	38	105	45	29	31	13	31	75	23	13
+src/shared (a) one stage: SC04	24	27	7	58	17	12	23	27	6	56	15	11
+src/shared (a) one stage: SC05	15	21	4	40	12	9	14	13	3	30	10	7
+src/shared (a) one stage: SC06	57	29	8	94	13	11	56	21	6	83	11	9
 src/shared (a) one stage: SC07	1	0	8	9	5	1	0	0	6	6	2	0
-src/shared (b) several stages	269	118	432	819	477	187	173	114	234	521	220	67
-src/shared (c) slot bodies	0	0	0	0	0	0	89	33	35	157	16	8
+src/shared (b) several stages	269	354	432	1055	547	267	173	297	232	702	273	128
+src/shared (c) slot bodies	0	0	0	0	0	0	89	41	35	165	16	9
 src/shared (d) main and resident	0	0	0	0	0	0	0	0	0	0	0	0
 src/shared md_ modules only	0	0	2	2	2	0	0	0	2	2	2	0
-src/shared type headers	0	0	0	0	0	0	0	0	0	0	0	0
-all	257664	131567	29171	418402	4071	3677	65075	28454	14832	108361	690	451
+src/shared type headers	0	1	0	1	1	1	0	1	0	1	1	1
+all	257664	144370	29171	431205	4155	3780	63797	29513	14595	107905	754	526

@@ -1,11 +1,11 @@
 rank	type	file_line	reach	sites	holders
-1	Unkstruct_801202A0	include/struct_types.h:370	8012	50579	27
+1	Unkstruct_801202A0	include/struct_types.h:370	8013	50580	27
 2	Unkstruct_800B5BD8	include/struct_types.h:445	839	1803	2
 3	Unkstruct_8001C9D0	include/struct_types.h:56	572	1684	0
 4	Unkstruct_80126B58	include/struct_types.h:75	523	2222	2
 5	Unkstruct_8011DB30	include/struct_types.h:464	410	1869	0
 6	S0_801347A0	include/struct_types.h:2253	402	6	0
-7	Unkstruct_8011D030	include/struct_types.h:522	339	338	0
+7	Unkstruct_8011D030	include/struct_types.h:522	343	346	0
 8	Cmd_80178D40	include/struct_types.h:2897	266	2	0
 9	SVECTOR	include/struct_types.h:8	215	620	35
 10	DVECTOR	include/struct_types.h:9	194	154	5
@@ -15,8 +15,8 @@ rank	type	file_line	reach	sites	holders
 14	Rec14_80156044	include/struct_types.h:4617	133	3	396
 15	Unkstruct_8011F7A8	include/struct_types.h:2226	133	1	0
 16	Unkstruct_80126948	include/struct_types.h:1973	130	943	2
-17	CVECTOR	include/struct_types.h:355	107	292	93
-18	Unkstruct_801343C4	include/struct_types.h:14	107	552	0
+17	Unkstruct_801343C4	include/struct_types.h:14	111	557	0
+18	CVECTOR	include/struct_types.h:355	107	292	93
 19	Unkstruct_8017DF78	include/struct_types.h:2545	61	241	0
 20	PrimTag	include/struct_types.h:851	55	143	1
 21	Unkstruct_80181970	include/struct_types.h:2645	52	304	1

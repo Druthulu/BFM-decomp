@@ -1,28 +1,35 @@
-# Cast sites of every shared file that has one, 04bfb5dad1; type_census --sites; sorted by casts (C, P, I, X, M), then by all sites. Made by counts.py.
-# from_T35 = how many of `casts` come from the 567 casts T35 brought to src/shared (one of the 50 older ones went: the "about 566" of T35's summary is the difference). Matching:
+# Cast sites of every shared file that has one, 45a045e7b8; type_census --sites; sorted by casts (C, P, I, X, M), then by all sites. Made by counts.py.
+# from_T35 = how many of `casts` come from the 578 casts T35 brought to src/shared (15 of the 344 older ones went; T35's summary says "about 566", the
+# difference in the count without multi-word types). Matching:
 # each function is followed by binary and address from the header it had at T35's end (459faa4afd) to today's; there a site counts when form, cast type,
-# member or offset and expression agree, or all but the expression. Of the 567: 427 stand as they were, 0 with another expression, 140 are gone.
-# Copies that became one body bring the same site several times, so from_T35 adds up to 427. The other 189 casts of today came with T40's own landings or were there before T35.
-# Not counted: 222 casts to a type of two words (`unsigned short *`) in 79 shared files; type_census has no pattern for them.
+# member or offset and expression agree, or all but the expression. Of the 578: 436 stand as they were, 0 with another expression, 142 are gone.
+# Copies that became one body bring the same site several times, so from_T35 adds up to 436. The other 402 casts of today came with T40's landings or later ones, or were there before T35.
+# The counts include the casts to a type of two or more words (`unsigned short *`, `volatile s32 *`) since 3.45 T43 (40201f30ed); waves.tsv says what a text search finds.
 file	group	C	P	I	X	M	K	casts	sites	from_T35
 src/shared/ov/model_parts_draw_94.h	(c) slot bodies	46	7	11	0	0	5	64	69	0
 src/shared/ov/model_parts_draw_waves.h	(c) slot bodies	41	0	6	0	0	7	47	54	0
 src/shared/ov/cls_23e079374d27.h	(b) several stages	0	37	0	0	0	0	37	37	37
 src/shared/ov/cls_2fd7daec62e4.h	(a) one stage: SC06	34	0	0	0	0	0	34	34	34
 src/shared/ov/cls_32817d15ac90.h	(a) one stage: SC02	18	3	0	0	0	0	21	21	21
+src/shared/ov/cls_85ad99c7456a.h	(b) several stages	0	18	0	0	0	0	18	18	0
+src/shared/ov/func_8012E9C0.h	(b) several stages	9	6	0	0	0	0	15	15	0
 src/shared/ov/cls_4a1438a03200.h	(b) several stages	9	5	0	0	0	1	14	15	14
 src/shared/ov/cls_359ef9c3a7ce.h	(b) several stages	6	5	2	0	0	11	13	24	13
+src/shared/ov/cls_fb4a8f5306bd.h	(b) several stages	0	12	1	0	0	0	13	13	0
 src/shared/ov/cls_3af14b357f27.h	(b) several stages	6	6	0	0	0	0	12	12	12
 src/shared/ov/func_80140958.h	(b) several stages	0	11	0	0	0	1	11	12	0
 src/shared/ov/cls_2fe902243a4f.h	(b) several stages	10	1	0	0	0	0	11	11	11
 src/shared/ov/cls_b57ba03ec4ee.h	(a) one stage: SC04	5	5	0	0	0	0	10	10	10
 src/shared/ov/cls_be407a5fefe1.h	(b) several stages	9	1	0	0	0	0	10	10	10
-src/shared/ov/func_8012E9C0.h	(b) several stages	9	1	0	0	0	0	10	10	0
 src/shared/ov/func_8016BD78.h	(b) several stages	8	0	2	0	0	0	10	10	0
 src/shared/ov/func_8016BBE0.h	(b) several stages	6	0	2	0	0	4	8	12	0
+src/shared/ov/sprite_grow_0x1E0_and_darken.h	(c) slot bodies	0	8	0	0	0	1	8	9	0
 src/shared/ov/cls_962117a4d87d.h	(a) one stage: SC05	8	0	0	0	0	0	8	8	8
 src/shared/ov/cls_ee9f14f05bbe.h	(b) several stages	8	0	0	0	0	0	8	8	8
+src/shared/ov/func_8013B274.h	(b) several stages	0	8	0	0	0	0	8	8	0
+src/shared/ov/func_801555F4.h	(b) several stages	0	8	0	0	0	0	8	8	0
 src/shared/ov/cls_96f6177d2023.h	(a) one stage: SC03	1	6	0	0	0	5	7	12	7
+src/shared/ov/func_80130AF0.h	(b) several stages	0	7	0	0	0	3	7	10	0
 src/shared/ov/cls_5273c753bcf0.h	(b) several stages	7	0	0	0	0	2	7	9	7
 src/shared/ov/cls_c8811ddf0eac.h	(b) several stages	4	2	1	0	0	2	7	9	7
 src/shared/ov/cls_0a2acff3db9d.h	(b) several stages	4	3	0	0	0	1	7	8	7
@@ -31,45 +38,70 @@ src/shared/ov/cls_442a1f6e36f1.h	(a) one stage: SC06	4	3	0	0	0	0	7	7	7
 src/shared/ov/cls_49c7c560f5e3.h	(b) several stages	7	0	0	0	0	0	7	7	7
 src/shared/ov/cls_55181dab7037.h	(a) one stage: SC03	7	0	0	0	0	0	7	7	7
 src/shared/ov/cls_68c8e4512caf.h	(b) several stages	7	0	0	0	0	0	7	7	7
+src/shared/ov/cls_7a5c432eacac.h	(b) several stages	6	1	0	0	0	0	7	7	7
 src/shared/ov/cls_b39d52db8642.h	(a) one stage: SC06	6	1	0	0	0	0	7	7	7
 src/shared/ov/cls_ebc2bc418f61.h	(a) one stage: SC04	7	0	0	0	0	0	7	7	7
 src/shared/ov/cls_0068bc438753.h	(a) one stage: SC06	6	0	0	0	0	0	6	6	6
 src/shared/ov/cls_080e61a27cea.h	(a) one stage: SC03	4	2	0	0	0	0	6	6	6
 src/shared/ov/cls_519da4c73fec.h	(a) one stage: SC05	4	2	0	0	0	0	6	6	6
-src/shared/ov/cls_7a5c432eacac.h	(b) several stages	6	0	0	0	0	0	6	6	6
 src/shared/ov/cls_dd48d1b25c81.h	(a) one stage: SC06	0	6	0	0	0	0	6	6	6
 src/shared/ov/cls_f4c7d88b96f1.h	(a) one stage: SC06	6	0	0	0	0	0	6	6	6
+src/shared/ov/func_80156ECC.h	(b) several stages	0	6	0	0	0	0	6	6	0
 src/shared/ov/cls_03b488b0bf60.h	(a) one stage: SC04	4	1	0	0	0	2	5	7	5
 src/shared/ov/cls_15340afa69be.h	(b) several stages	5	0	0	0	0	0	5	5	5
 src/shared/ov/cls_258b42413985.h	(a) one stage: SC04	4	1	0	0	0	0	5	5	5
 src/shared/ov/cls_8cd0aebfbf6a.h	(a) one stage: SC02	4	1	0	0	0	0	5	5	5
 src/shared/ov/cls_d98486c8eb79.h	(a) one stage: SC03	4	1	0	0	0	0	5	5	5
+src/shared/ov/cls_0228b75912a3.h	(b) several stages	0	4	0	0	0	0	4	4	4
+src/shared/ov/cls_1f7b411847d9.h	(b) several stages	3	1	0	0	0	0	4	4	4
 src/shared/ov/cls_2b9622e6587e.h	(b) several stages	2	0	0	2	0	0	4	4	4
 src/shared/ov/cls_36a2d445f669.h	(b) several stages	4	0	0	0	0	0	4	4	4
 src/shared/ov/cls_37db636c5fe7.h	(a) one stage: SC02	4	0	0	0	0	0	4	4	4
 src/shared/ov/cls_3dd3f730cfa0.h	(b) several stages	3	1	0	0	0	0	4	4	4
+src/shared/ov/cls_3f8e330ae6d3.h	(b) several stages	0	4	0	0	0	0	4	4	0
 src/shared/ov/cls_65510921b642.h	(a) one stage: SC05	0	3	1	0	0	0	4	4	4
 src/shared/ov/cls_6fc432ca3671.h	(b) several stages	4	0	0	0	0	0	4	4	4
+src/shared/ov/cls_a7e3762fd99e.h	(b) several stages	1	3	0	0	0	0	4	4	4
+src/shared/ov/cls_b62547151680.h	(a) one stage: SC06	0	4	0	0	0	0	4	4	0
 src/shared/ov/cls_c2913cb554e8.h	(b) several stages	3	0	1	0	0	0	4	4	4
 src/shared/ov/cls_cb7f2447f20c.h	(b) several stages	2	2	0	0	0	0	4	4	4
+src/shared/ov/func_801325B8.h	(b) several stages	0	4	0	0	0	0	4	4	0
 src/shared/ov/func_80145CEC.h	(b) several stages	0	4	0	0	0	0	4	4	0
+src/shared/ov/func_8014A51C.h	(b) several stages	0	4	0	0	0	0	4	4	0
+src/shared/ov/func_80171928.h	(b) several stages	0	4	0	0	0	0	4	4	0
+src/shared/ov/func_8017BF84.h	(b) several stages	0	4	0	0	0	0	4	4	0
+src/shared/ov/func_8017BFA4.h	(b) several stages	0	4	0	0	0	0	4	4	0
+src/shared/ov/func_8017C1DC.h	(a) one stage: SC06	0	4	0	0	0	0	4	4	0
+src/shared/ov/func_8017CD9C__85f5930d.h	(b) several stages	0	4	0	0	0	0	4	4	0
+src/shared/ov/func_8017CE64__c7294b5c.h	(a) one stage: SC05	0	4	0	0	0	0	4	4	0
+src/shared/ov/func_8017D060__bc3c5cd3.h	(b) several stages	0	4	0	0	0	0	4	4	0
+src/shared/ov/func_8017D174__63f2a03f.h	(b) several stages	0	4	0	0	0	0	4	4	0
+src/shared/ov/func_8017DC7C__674c410a.h	(a) one stage: SC04	0	4	0	0	0	0	4	4	0
+src/shared/ov/func_8017DF98__2161be24.h	(a) one stage: SC04	0	4	0	0	0	0	4	4	0
 src/shared/ov/cls_b96e19cf2ca6.h	(a) one stage: SC03	3	0	0	0	0	3	3	6	3
+src/shared/ov/func_80130514.h	(b) several stages	0	3	0	0	0	2	3	5	0
 src/shared/ov/cls_b621bc94ed34.h	(b) several stages	1	1	1	0	0	1	3	4	3
+src/shared/ov/cls_04352458e8b4.h	(b) several stages	0	3	0	0	0	0	3	3	0
 src/shared/ov/cls_1e4b7e74954a.h	(b) several stages	3	0	0	0	0	0	3	3	3
-src/shared/ov/cls_1f7b411847d9.h	(b) several stages	3	0	0	0	0	0	3	3	3
 src/shared/ov/cls_4825b37ccfa4.h	(b) several stages	3	0	0	0	0	0	3	3	3
 src/shared/ov/cls_50cf54f9c5dd.h	(a) one stage: SC02	3	0	0	0	0	0	3	3	3
+src/shared/ov/cls_8dd04c3ce13b.h	(b) several stages	0	3	0	0	0	0	3	3	0
 src/shared/ov/cls_923b91381340.h	(b) several stages	3	0	0	0	0	0	3	3	3
 src/shared/ov/cls_a55925d5f2f6.h	(a) one stage: SC06	0	2	1	0	0	0	3	3	3
 src/shared/ov/cls_d92eb9e15e10.h	(a) one stage: SC03	3	0	0	0	0	0	3	3	3
 src/shared/ov/cls_e3366abf02f6.h	(b) several stages	2	1	0	0	0	0	3	3	3
 src/shared/ov/cls_fee86c351314.h	(a) one stage: SC03	3	0	0	0	0	0	3	3	3
 src/shared/ov/counter_panel_update.h	(c) slot bodies	0	0	3	0	0	0	3	3	0
+src/shared/ov/func_8012D664.h	(b) several stages	0	0	3	0	0	0	3	3	0
+src/shared/ov/func_80146750.h	(b) several stages	0	3	0	0	0	0	3	3	0
+src/shared/ov/func_80155458.h	(b) several stages	0	3	0	0	0	0	3	3	0
+src/shared/ov/func_80156A1C.h	(b) several stages	0	3	0	0	0	0	3	3	0
 src/shared/ov/func_80176D00.h	(b) several stages	0	3	0	0	0	0	3	3	0
 src/shared/ov/cls_2f5d706d3024.h	(b) several stages	2	0	0	0	0	1	2	3	2
+src/shared/ov/func_8012F828.h	(b) several stages	0	2	0	0	0	1	2	3	0
+src/shared/ov/func_8012F8C8.h	(b) several stages	0	2	0	0	0	1	2	3	0
 src/shared/ov/func_8017ED5C__d800c6d0.h	(a) one stage: SC01	0	2	0	0	0	1	2	3	0
 src/shared/ov/beam_draw_2_halves.h	(c) slot bodies	0	0	2	0	0	0	2	2	0
-src/shared/ov/cls_0228b75912a3.h	(b) several stages	0	2	0	0	0	0	2	2	2
 src/shared/ov/cls_063aab9807ec.h	(a) one stage: SC04	1	1	0	0	0	0	2	2	2
 src/shared/ov/cls_27f0c092209a.h	(a) one stage: SC04	0	2	0	0	0	0	2	2	2
 src/shared/ov/cls_373bf7de560b.h	(a) one stage: SC03	1	1	0	0	0	0	2	2	2
@@ -80,42 +112,85 @@ src/shared/ov/cls_59b71c23a41b.h	(b) several stages	2	0	0	0	0	0	2	2	2
 src/shared/ov/cls_5ee52ebf13e5.h	(b) several stages	2	0	0	0	0	0	2	2	2
 src/shared/ov/cls_61a817931067.h	(b) several stages	2	0	0	0	0	0	2	2	2
 src/shared/ov/cls_7d0cdae03069.h	(b) several stages	2	0	0	0	0	0	2	2	2
+src/shared/ov/cls_7d23846950fc.h	(b) several stages	0	2	0	0	0	0	2	2	0
 src/shared/ov/cls_8d8a7d244575.h	(a) one stage: SC02	2	0	0	0	0	0	2	2	2
+src/shared/ov/cls_a43335e76e75.h	(a) one stage: SC03	0	2	0	0	0	0	2	2	0
 src/shared/ov/cls_b942c7200f81.h	(a) one stage: SC05	2	0	0	0	0	0	2	2	2
 src/shared/ov/cls_d43aa6bd9c33.h	(b) several stages	2	0	0	0	0	0	2	2	2
+src/shared/ov/cls_d4bf69947077.h	(b) several stages	0	2	0	0	0	0	2	2	2
 src/shared/ov/cls_fd3b1917a08d.h	(b) several stages	2	0	0	0	0	0	2	2	2
 src/shared/ov/cls_fdf619c0c6a1.h	(b) several stages	2	0	0	0	0	0	2	2	2
+src/shared/ov/func_80138BE0.h	(b) several stages	0	2	0	0	0	0	2	2	0
+src/shared/ov/func_801392FC.h	(b) several stages	0	2	0	0	0	0	2	2	0
 src/shared/ov/func_8013E6AC.h	(b) several stages	0	1	0	1	0	0	2	2	0
+src/shared/ov/func_80151DB0.h	(b) several stages	0	2	0	0	0	0	2	2	0
+src/shared/ov/func_80155A44.h	(b) several stages	0	2	0	0	0	0	2	2	0
+src/shared/ov/func_8015A2D8.h	(b) several stages	0	2	0	0	0	0	2	2	0
 src/shared/ov/func_80176D94.h	(b) several stages	2	0	0	0	0	0	2	2	0
 src/shared/ov/func_801770E0.h	(b) several stages	2	0	0	0	0	0	2	2	0
+src/shared/ov/func_801778A8.h	(b) several stages	0	2	0	0	0	0	2	2	0
+src/shared/ov/func_80177AD4.h	(b) several stages	0	2	0	0	0	0	2	2	0
+src/shared/ov/func_8017C1CC__14ad4527.h	(b) several stages	0	2	0	0	0	0	2	2	0
+src/shared/ov/func_8017CFE4__5b6b9682.h	(b) several stages	0	2	0	0	0	0	2	2	0
+src/shared/ov/func_8017D0AC__5610933d.h	(a) one stage: SC05	0	2	0	0	0	0	2	2	0
+src/shared/ov/func_8017D2A8__83337f12.h	(b) several stages	0	2	0	0	0	0	2	2	0
+src/shared/ov/func_8017D3BC__ba800c4d.h	(b) several stages	0	2	0	0	0	0	2	2	0
+src/shared/ov/func_8017DEC4__b128b825.h	(a) one stage: SC04	0	2	0	0	0	0	2	2	0
+src/shared/ov/func_8017E1E0__3e882029.h	(a) one stage: SC04	0	2	0	0	0	0	2	2	0
 src/shared/ov/lightning_draw_piece.h	(c) slot bodies	2	0	0	0	0	0	2	2	0
 src/shared/ov/player_thrown_back.h	(c) slot bodies	0	2	0	0	0	0	2	2	0
 src/shared/ov/func_8013F350.h	(b) several stages	0	0	1	0	0	2	1	3	0
+src/shared/ov/func_8012FDA8.h	(b) several stages	0	1	0	0	0	1	1	2	0
+src/shared/ov/func_80137DD4.h	(b) several stages	0	1	0	0	0	1	1	2	0
+src/shared/ov/func_8017F8A8__c4911ca7.h	(a) one stage: SC03	0	1	0	0	0	1	1	2	0
+src/shared/engine_types.h	type headers	0	0	1	0	0	0	1	1	0
 src/shared/ov/actor_vanish_9_records.h	(c) slot bodies	0	1	0	0	0	0	1	1	0
 src/shared/ov/alloc_circle_size_0x50.h	(c) slot bodies	0	0	1	0	0	0	1	1	0
+src/shared/ov/cls_111359fc9b50.h	(b) several stages	0	1	0	0	0	0	1	1	0
+src/shared/ov/cls_12ad2555fa71.h	(a) one stage: SC02	0	1	0	0	0	0	1	1	0
 src/shared/ov/cls_208db74d4560.h	(b) several stages	1	0	0	0	0	0	1	1	1
 src/shared/ov/cls_2bf292786f8a.h	(b) several stages	1	0	0	0	0	0	1	1	1
+src/shared/ov/cls_3108fa41b0b5.h	(b) several stages	0	1	0	0	0	0	1	1	0
 src/shared/ov/cls_46abbb513362.h	(b) several stages	1	0	0	0	0	0	1	1	1
 src/shared/ov/cls_4d6a124e7a31.h	(b) several stages	0	1	0	0	0	0	1	1	1
 src/shared/ov/cls_5d4731a87d1b.h	(b) several stages	0	1	0	0	0	0	1	1	1
+src/shared/ov/cls_65c892e09b07.h	(b) several stages	0	1	0	0	0	0	1	1	0
 src/shared/ov/cls_682ad43df8f9.h	(b) several stages	1	0	0	0	0	0	1	1	1
+src/shared/ov/cls_7fb34a62d78c.h	(b) several stages	0	1	0	0	0	0	1	1	0
 src/shared/ov/cls_8bc87e72d16f.h	(a) one stage: SC05	0	1	0	0	0	0	1	1	1
 src/shared/ov/cls_8e38eefefb27.h	(b) several stages	1	0	0	0	0	0	1	1	1
 src/shared/ov/cls_966e4d16d3dc.h	(a) one stage: SC03	1	0	0	0	0	0	1	1	1
 src/shared/ov/cls_981b4c9251c5.h	(b) several stages	0	1	0	0	0	0	1	1	1
-src/shared/ov/cls_a7e3762fd99e.h	(b) several stages	1	0	0	0	0	0	1	1	1
 src/shared/ov/cls_ad7f692270b1.h	(b) several stages	1	0	0	0	0	0	1	1	1
 src/shared/ov/cls_c189ebe75e03.h	(a) one stage: SC02	1	0	0	0	0	0	1	1	1
 src/shared/ov/cls_cf8729bca2de.h	(b) several stages	0	1	0	0	0	0	1	1	1
+src/shared/ov/cls_f6ecb3d86793.h	(b) several stages	0	1	0	0	0	0	1	1	0
 src/shared/ov/func_801298F4.h	(b) several stages	0	1	0	0	0	0	1	1	0
+src/shared/ov/func_8012AD6C.h	(b) several stages	0	1	0	0	0	0	1	1	0
+src/shared/ov/func_8012BF54.h	(b) several stages	0	1	0	0	0	0	1	1	0
+src/shared/ov/func_8012C890.h	(b) several stages	0	0	1	0	0	0	1	1	0
 src/shared/ov/func_8013E83C.h	(b) several stages	0	0	1	0	0	0	1	1	0
 src/shared/ov/func_8013E958.h	(b) several stages	0	0	0	1	0	0	1	1	0
 src/shared/ov/func_8013EF88.h	(b) several stages	0	1	0	0	0	0	1	1	0
+src/shared/ov/func_80140D68.h	(b) several stages	0	0	1	0	0	0	1	1	0
 src/shared/ov/func_801418F8.h	(b) several stages	0	0	1	0	0	0	1	1	0
+src/shared/ov/func_801424E4.h	(b) several stages	0	0	1	0	0	0	1	1	0
+src/shared/ov/func_80142E38.h	(b) several stages	0	1	0	0	0	0	1	1	0
+src/shared/ov/func_8014680C.h	(b) several stages	0	0	1	0	0	0	1	1	0
+src/shared/ov/func_80147054.h	(b) several stages	0	1	0	0	0	0	1	1	0
+src/shared/ov/func_801470A0.h	(b) several stages	0	1	0	0	0	0	1	1	0
 src/shared/ov/func_80149954.h	(b) several stages	0	0	1	0	0	0	1	1	0
+src/shared/ov/func_8014FD54.h	(b) several stages	0	1	0	0	0	0	1	1	0
 src/shared/ov/func_80150EC4.h	(b) several stages	0	1	0	0	0	0	1	1	0
+src/shared/ov/func_80151B98.h	(b) several stages	0	1	0	0	0	0	1	1	0
+src/shared/ov/func_80152500.h	(b) several stages	0	1	0	0	0	0	1	1	0
+src/shared/ov/func_80157B74.h	(b) several stages	0	1	0	0	0	0	1	1	0
+src/shared/ov/func_801620C4.h	(b) several stages	0	0	1	0	0	0	1	1	0
+src/shared/ov/func_801626B8.h	(b) several stages	0	0	1	0	0	0	1	1	0
 src/shared/ov/func_80164E40.h	(b) several stages	0	0	1	0	0	0	1	1	0
 src/shared/ov/func_8016B234.h	(b) several stages	0	0	1	0	0	0	1	1	0
+src/shared/ov/func_8016DA30.h	(b) several stages	0	1	0	0	0	0	1	1	0
+src/shared/ov/func_8016E778.h	(b) several stages	0	1	0	0	0	0	1	1	0
 src/shared/ov/func_801719A4.h	(b) several stages	0	1	0	0	0	0	1	1	0
 src/shared/ov/func_80141100.h	(b) several stages	0	0	0	0	0	8	0	8	0
 src/shared/ov/func_8017C730__tc0f85567.h	(a) one stage: SC03	0	0	0	0	0	7	0	7	0
@@ -125,6 +200,7 @@ src/shared/ov/model_parts_draw.h	(c) slot bodies	0	0	0	0	0	6	0	6	0
 src/shared/ov/model_parts_draw_depth_0x20.h	(c) slot bodies	0	0	0	0	0	6	0	6	0
 src/shared/ov/func_8012CFA8.h	(b) several stages	0	0	0	0	0	5	0	5	0
 src/shared/ov/func_8017CDF0__922320b0.h	(a) one stage: SC07	0	0	0	0	0	5	0	5	0
+src/shared/ov/play_sound_at_position.h	(a) one stage: SC06	0	0	0	0	0	5	0	5	0
 src/shared/ov/cls_158ee3996c2b.h	(b) several stages	0	0	0	0	0	4	0	4	0
 src/shared/ov/cls_2baade5fdce2.h	(b) several stages	0	0	0	0	0	4	0	4	0
 src/shared/ov/cls_534c6ebf26eb.h	(b) several stages	0	0	0	0	0	3	0	3	0
@@ -133,7 +209,6 @@ src/shared/ov/cls_90253c91f7aa.h	(a) one stage: SC03	0	0	0	0	0	3	0	3	0
 src/shared/ov/cls_b9f76fb1fade.h	(a) one stage: SC02	0	0	0	0	0	3	0	3	0
 src/shared/ov/cls_eeb60d4631f0.h	(b) several stages	0	0	0	0	0	3	0	3	0
 src/shared/ov/func_8012FCC4.h	(b) several stages	0	0	0	0	0	3	0	3	0
-src/shared/ov/func_80130AF0.h	(b) several stages	0	0	0	0	0	3	0	3	0
 src/shared/ov/func_80130C08.h	(b) several stages	0	0	0	0	0	3	0	3	0
 src/shared/ov/func_801380E0.h	(b) several stages	0	0	0	0	0	3	0	3	0
 src/shared/ov/func_80140608.h	(b) several stages	0	0	0	0	0	3	0	3	0
@@ -149,7 +224,6 @@ src/shared/ov/func_8012F5F4.h	(b) several stages	0	0	0	0	0	2	0	2	0
 src/shared/ov/func_8012F75C.h	(b) several stages	0	0	0	0	0	2	0	2	0
 src/shared/ov/func_8012FC30.h	(b) several stages	0	0	0	0	0	2	0	2	0
 src/shared/ov/func_8012FE70.h	(b) several stages	0	0	0	0	0	2	0	2	0
-src/shared/ov/func_80130514.h	(b) several stages	0	0	0	0	0	2	0	2	0
 src/shared/ov/func_80139FE8.h	(b) several stages	0	0	0	0	0	2	0	2	0
 src/shared/ov/func_80148648.h	(b) several stages	0	0	0	0	0	2	0	2	0
 src/shared/ov/func_8014B6F0.h	(b) several stages	0	0	0	0	0	2	0	2	0
@@ -157,7 +231,6 @@ src/shared/ov/func_80158638.h	(b) several stages	0	0	0	0	0	2	0	2	0
 src/shared/ov/func_80178298.h	(b) several stages	0	0	0	0	0	2	0	2	0
 src/shared/multi/cls_0f2ecbb48e58.h	(b) several stages	0	0	0	0	0	1	0	1	0
 src/shared/multi/cls_2248c219e580.h	md_ modules only	0	0	0	0	0	1	0	1	0
-src/shared/multi/cls_3baca933b06d.h	(b) several stages	0	0	0	0	0	1	0	1	0
 src/shared/ov/actor_keep_0x41_from_actor.h	(c) slot bodies	0	0	0	0	0	1	0	1	0
 src/shared/ov/camera_pad_follow_front.h	(c) slot bodies	0	0	0	0	0	1	0	1	0
 src/shared/ov/cls_235175c0f9c0.h	(a) one stage: SC06	0	0	0	0	0	1	0	1	0
@@ -194,14 +267,11 @@ src/shared/ov/func_8012EF34.h	(b) several stages	0	0	0	0	0	1	0	1	0
 src/shared/ov/func_8012EF70.h	(b) several stages	0	0	0	0	0	1	0	1	0
 src/shared/ov/func_8012F68C.h	(b) several stages	0	0	0	0	0	1	0	1	0
 src/shared/ov/func_8012F7B4.h	(b) several stages	0	0	0	0	0	1	0	1	0
-src/shared/ov/func_8012F828.h	(b) several stages	0	0	0	0	0	1	0	1	0
 src/shared/ov/func_8012F87C.h	(b) several stages	0	0	0	0	0	1	0	1	0
-src/shared/ov/func_8012F8C8.h	(b) several stages	0	0	0	0	0	1	0	1	0
 src/shared/ov/func_8012F91C.h	(b) several stages	0	0	0	0	0	1	0	1	0
 src/shared/ov/func_8012F968.h	(b) several stages	0	0	0	0	0	1	0	1	0
 src/shared/ov/func_8012FB54.h	(b) several stages	0	0	0	0	0	1	0	1	0
 src/shared/ov/func_8012FCA4.h	(b) several stages	0	0	0	0	0	1	0	1	0
-src/shared/ov/func_8012FDA8.h	(b) several stages	0	0	0	0	0	1	0	1	0
 src/shared/ov/func_8012FF00.h	(b) several stages	0	0	0	0	0	1	0	1	0
 src/shared/ov/func_8012FF4C.h	(b) several stages	0	0	0	0	0	1	0	1	0
 src/shared/ov/func_8012FF98.h	(b) several stages	0	0	0	0	0	1	0	1	0
@@ -225,10 +295,8 @@ src/shared/ov/func_80131E38.h	(b) several stages	0	0	0	0	0	1	0	1	0
 src/shared/ov/func_80131E7C.h	(b) several stages	0	0	0	0	0	1	0	1	0
 src/shared/ov/func_80132EC4.h	(b) several stages	0	0	0	0	0	1	0	1	0
 src/shared/ov/func_801376E8.h	(b) several stages	0	0	0	0	0	1	0	1	0
-src/shared/ov/func_80137DD4.h	(b) several stages	0	0	0	0	0	1	0	1	0
 src/shared/ov/func_8013A448.h	(b) several stages	0	0	0	0	0	1	0	1	0
 src/shared/ov/func_8013A4C4.h	(b) several stages	0	0	0	0	0	1	0	1	0
-src/shared/ov/func_80140D68.h	(b) several stages	0	0	0	0	0	1	0	1	0
 src/shared/ov/func_801433F0.h	(b) several stages	0	0	0	0	0	1	0	1	0
 src/shared/ov/func_8014350C.h	(b) several stages	0	0	0	0	0	1	0	1	0
 src/shared/ov/func_80144090.h	(b) several stages	0	0	0	0	0	1	0	1	0
@@ -297,7 +365,6 @@ src/shared/ov/func_8017D960__c5477afd.h	(b) several stages	0	0	0	0	0	1	0	1	0
 src/shared/ov/func_8017E468.h	(a) one stage: SC04	0	0	0	0	0	1	0	1	0
 src/shared/ov/func_8017E784__03254837.h	(a) one stage: SC04	0	0	0	0	0	1	0	1	0
 src/shared/ov/func_8017EF4C__34215dc7.h	(b) several stages	0	0	0	0	0	1	0	1	0
-src/shared/ov/func_8017F8A8__c4911ca7.h	(a) one stage: SC03	0	0	0	0	0	1	0	1	0
 src/shared/ov/func_801803B0__c0330a34.h	(a) one stage: SC02	0	0	0	0	0	1	0	1	0
 src/shared/ov/func_80180B20.h	(a) one stage: SC03	0	0	0	0	0	1	0	1	0
 src/shared/ov/func_80180D38__505c2aa4.h	(a) one stage: SC04	0	0	0	0	0	1	0	1	0
@@ -306,7 +373,6 @@ src/shared/ov/func_801829F8__d45e43ee.h	(a) one stage: SC02	0	0	0	0	0	1	0	1	0
 src/shared/ov/func_80183754__243cfc61.h	(a) one stage: SC02	0	0	0	0	0	1	0	1	0
 src/shared/ov/func_8018621C__cd1fab6b.h	(a) one stage: SC02	0	0	0	0	0	1	0	1	0
 src/shared/ov/set_unkE4_func_80184DD0.h	(c) slot bodies	0	0	0	0	0	1	0	1	0
-src/shared/ov/sprite_grow_0x1E0_and_darken.h	(c) slot bodies	0	0	0	0	0	1	0	1	0
 src/shared/ov/start_sequence_func_80180BDC.h	(c) slot bodies	0	0	0	0	0	1	0	1	0
 src/shared/slot_800CAE08/cls_f92011837a51.h	md_ modules only	0	0	0	0	0	1	0	1	0
-all		418	154	40	4	0	329	616	945	427
+all		418	365	51	4	0	332	838	1170	436
