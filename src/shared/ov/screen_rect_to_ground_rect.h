@@ -2,10 +2,6 @@
  * world point, SHARED_SLOT_B finds where the line from the eye through it meets the ground and reports a hit further than limit away; that corner is
  * then taken from the screen point of the limited hit (SHARED_SLOT_C), kept within 5% of src. The including site defines SHARED_FN, SHARED_SLOT,
  * SHARED_SLOT_B and SHARED_SLOT_C. */
-#define MIN(a, b) ((a) < (b) ? (a) : (b))
-#define MAX(a, b) ((a) > (b) ? (a) : (b))
-#define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : (v) > (hi) ? (hi) : (v))
-
 void SHARED_FN(RECT *src, RECT *dst, int limit)
 {
     SVECTOR corner[4];

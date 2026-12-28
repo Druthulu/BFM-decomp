@@ -12903,7 +12903,7 @@ Unkstruct_8ec2a491	residual	TYPE-CANON-TWIN	layout-twin:DRM	the flat def would f
 Unkstruct_91403aff	residual	TYPE-SCALAR	layout:one-field@0	layout class TYPE-SCALAR (struct_map record)
 Unkstruct_931c6637	residual	TYPE-SCALAR	layout:one-field@0	layout class TYPE-SCALAR (struct_map record)
 Unkstruct_9a6d3674	residual	TYPE-SCALAR	layout:one-field@0	layout class TYPE-SCALAR (struct_map record)
-Unkstruct_9d7e18ab	define	Unkstruct_8017C8B0_2	owner:func_8017C8B0	no E1/E2 evidence; flat layout of the struct map record; 4 TNC sites in 1 bodies; P3.40 T17 drift
+Unkstruct_9d7e18ab	define	RECT	owner:func_8017C8B0	no E1/E2 evidence; flat layout of the struct map record; 4 TNC sites in 1 bodies; P3.40 T17 drift
 Unkstruct_9d88c082	residual	TYPE-SCALAR	layout:one-field@0	layout class TYPE-SCALAR (struct_map record)
 Unkstruct_9d9273f1	residual	TYPE-SCALAR	layout:one-field@0	layout class TYPE-SCALAR (struct_map record)
 Unkstruct_9e503d30	residual	TYPE-CANON-TWIN	layout-twin:DRM	the flat def would form a tier-1 dup class with canonical DRM; no fold (G62: layout identity is no entity evidence)

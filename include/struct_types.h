@@ -774,6 +774,12 @@ typedef struct { u32 addr : 24; u32 len : 8; u8 r0, g0, b0, code; } P_TAG;
 #define setaddr(p, _addr) (((P_TAG *)(p))->addr = (u32)(_addr))
 #define getaddr(p) (u32)(((P_TAG *)(p))->addr)
 #define setcode(p, _code) (((P_TAG *)(p))->code = (u8)(_code)) /* PsyQ libgpu.h setcode: the primitive code byte (+7) */
+/* PsyQ libgpu.h: the sprite primitive and the packet macros */
+typedef struct { u32 tag; u8 r0, g0, b0, code; s16 x0, y0; u8 u0, v0; u16 clut; s16 w, h; } SPRT; /* size = 0x14 */
+#define getTPage(tp, abr, x, y) \
+    ((((tp) & 3) << 7) | (((abr) & 3) << 5) | (((y) & 0x100) >> 4) | (((x) & 0x3FF) >> 6) | (((y) & 0x200) << 2))
+#define getClut(x, y) (((y) << 6) | (((x) >> 4) & 0x3F))
+#define addPrim(ot, p) setaddr(p, getaddr(ot)), setaddr(ot, p)
 typedef MATRIX Blk32;
 typedef struct {
     /* 0x0000 */ union {
@@ -4523,8 +4529,6 @@ typedef Unkstruct_801202A0 Unkstruct_8017D6B0_2; /* size = 0x74 */
 typedef Unkstruct_801202A0 Unkstruct_4409ae68; /* size = 0x100 */
 
 typedef DVECTOR Unkstruct_80181854_2; /* size = 0x4 */
-
-typedef RECT Unkstruct_8017C8B0_2; /* size = 0x8 */
 
 typedef struct {
     /* Unkstruct_0796654b: P3.40 T17 drift rank 299; 3 TNC sites in 1 bodies; struct map 3 sites; restruct.py --decide-band */
