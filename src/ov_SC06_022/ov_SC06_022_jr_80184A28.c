@@ -1882,7 +1882,6 @@ void func_80187CBC(void *a0)
 #undef SHARED_FN
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 func_800132BC(void *a0, void *a1);
 
 s32 func_80187EF4(s32 arg0, u16 arg1) {

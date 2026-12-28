@@ -1,6 +1,5 @@
 /* func_8012E778 — shared body (overlay slot 0x80128158, h_exact fba658ee). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 s32 func_8012E778(Unkstruct_801202A0 *param_1, int param_2)
 {
     MATRIX *r0; /* T21.c18: was MATRIX_L48; gte_SetTransMatrix reads t at +0x14 (MATRIX) */
@@ -12,7 +11,7 @@ s32 func_8012E778(Unkstruct_801202A0 *param_1, int param_2)
     sp.in.vx = (int)param_1->unk4.i.hi.s;
     sp.in.vy = (int)param_1->unk8.i.hi.s;
     sp.in.vz = (int)param_1->unkC.i.hi.s;
-    r0 = (MATRIX *)&guess_g_CameraWsMatrix;
+    r0 = &guess_g_CameraWsMatrix;
     gte_SetRotMatrix(r0);
     gte_SetTransMatrix(r0);
     gte_ldlv0(&sp.in);

@@ -11,7 +11,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern s32 guess_TestGameFlag(s32 a0);
@@ -683,7 +682,6 @@ K:
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 /* Three levers, all byte-proven on this body:
  *
@@ -1117,7 +1115,6 @@ void func_8017FDF4(void *a0) {
     guess_SetGameFlag(D_8019CABC[idx], 1);
 }
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 #define SHARED_FN func_8017FE34
 #include "../shared/ov/cls_7d0cdae03069.h"
 #undef SHARED_FN

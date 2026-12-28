@@ -11,7 +11,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
@@ -80,7 +79,6 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
 #undef SHARED_FN
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 s32 func_8017CF58(void) {
     if (func_800D1EBC() != 0) {
@@ -138,7 +136,6 @@ void func_8017D030(void) {
 
 
 void func_8017D104(s32 param_1) {
-    extern Blk8L_SC06_027_8017D104 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     SVECTOR pad; /* frame slot only */
     SVECTOR a;
     SVECTOR b;
@@ -301,7 +298,6 @@ void func_8017D5BC(void *a0) {
 }
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_8017D688(s32 arg0)
 {

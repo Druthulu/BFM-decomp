@@ -2,7 +2,6 @@
 #include "../shared/engine_prelude.h"
 #include "ov_SC07_010.h"
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 #include "../shared/ov/func_801789AC.h"
 

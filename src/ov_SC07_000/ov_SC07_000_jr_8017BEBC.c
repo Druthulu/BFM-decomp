@@ -181,7 +181,6 @@ void func_8017DAC8(void) {
 #undef SHARED_FN
 
 void func_8017DBA0(s32 param_1) {
-    extern Blk8_80126940_8017D20C guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017D20C sp10;
 
     sp10 = guess_g_CameraFollowPos;

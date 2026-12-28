@@ -151,7 +151,6 @@ s32 func_8017EAEC(s32 arg0)
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 #define SHARED_FN func_8017EC38
 #include "../shared/ov/cls_0af86c3955a3.h"
@@ -352,8 +351,6 @@ void func_8017F230(void) {
 
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern Blk8_80126940_8017D6D0_8017F48C guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 
 void func_8017F304(s32 a0) {
     Blk8_80126940_8017D6D0_8017F48C sp10;
@@ -382,8 +379,6 @@ void func_8017F304(s32 a0) {
 
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern Blk8_80126940_8017D6D0_8017F48C guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 
 void func_8017F3D4(s32 a0) {
     Blk8_80126940_8017D6D0_8017F48C sp10;
@@ -409,9 +404,7 @@ void func_8017F48C(s32 a0) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
-    extern Blk8_80126940_8017D6D0_8017F48C guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017D6D0_8017F48C sp10;
     u8 t;
 
@@ -466,7 +459,6 @@ int func_8017F6D4(int param_1)
 
 void func_8017F7E4(void *a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
     s16 *p = (s16 *)&guess_g_PlayerActor;
     s32 flag;
@@ -1928,7 +1920,6 @@ void func_80181CF4(s32 arg0)
 
     extern s32 D_800A5E60;
     extern s32 D_800A651C;
-    extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
     extern s16 D_801AAC72;
     extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
@@ -2004,7 +1995,7 @@ void func_80181CF4(s32 arg0)
                                    (*bidx * 20)), 0x40) & 0xFFFFFF);
     ot = CAST_ALIAS(s32, (u8 *)&D_800A651C, (*bidx * 20));
     ((PrimTag *)(ot + 0x40))->w = (((PrimTag *)(ot + 0x40))->w & 0xFF000000) | ((u32)p & 0xFFFFFF);
-    func_80016638(&guess_g_OrderingTables[*bidx * 20], 0x10, 1);
+    func_80016638(&guess_g_OrderingTables[*bidx], 0x10, 1);
 }
 
 
@@ -2323,8 +2314,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 void func_80182498(s32 a0) {
 
     extern u8 *D_800A5E60;
-    extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
 
     s32 m[8];       /* sp+0x10 */
     u8 sv[8];       /* sp+0x30 */
@@ -2388,9 +2377,9 @@ void func_80182498(s32 a0) {
 
         /* addPrim(&D_800A651C[bp->f].a[0x10], q) */
         ((PTag_8018B23C_80182498 *)q)->b.addr =
-            ((PTag_8018B23C_80182498 *)(((s32)aOrderingTables[bp->h].unk4.v0.org) + 0x40))->b.addr;
-        ((PTag_8018B23C_80182498 *)(((s32)aOrderingTables[bp->h].unk4.v0.org) + 0x40))->b.addr = (u32)q;
-        func_80016638(&guess_g_OrderingTables[bp->h * 20], 0x10, 1);
+            ((PTag_8018B23C_80182498 *)(((s32)guess_g_OrderingTables[bp->h].unk4.v0.org) + 0x40))->b.addr;
+        ((PTag_8018B23C_80182498 *)(((s32)guess_g_OrderingTables[bp->h].unk4.v0.org) + 0x40))->b.addr = (u32)q;
+        func_80016638(&guess_g_OrderingTables[bp->h], 0x10, 1);
     }
 }
 

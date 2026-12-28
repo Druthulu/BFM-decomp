@@ -173,7 +173,6 @@ static inline void bandsetup(SVECTOR2 *o, SVECTOR2 *out)
                  /* 0x08 */
      /* 0x20 */
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
@@ -910,7 +909,6 @@ void func_8017CE58(s32 arg0)
 #undef SHARED_FN
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 #define SHARED_FN func_8017DC88
 #include "../shared/ov/cls_0af86c3955a3.h"
@@ -968,7 +966,6 @@ void func_8017DDA4(s32 arg0) {
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern Blk8 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
@@ -996,7 +993,6 @@ void func_8017DE74(void) {
 
 #include "common.h"
 
-extern Blk8 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
@@ -1027,8 +1023,6 @@ void func_8017DF40(void) {
 
 
 
-extern Blk8 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_8017E044(s32 param_1) {
     Blk8 sp10;
@@ -1443,7 +1437,6 @@ void func_8017F01C(s32 a0) {
 void func_8017F0A8(s32 arg0)
 {
     extern s16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     extern s32 func_800D0F8C(u8 arg0);
 
     s32 v0;
@@ -1744,7 +1737,6 @@ s32 func_8017F87C(void) {
 }
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 guess_TestGameFlag(s32 a0);
 
 void func_8017F8D8(s32 arg0)

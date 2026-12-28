@@ -10,7 +10,6 @@
                  /* 0x08 */
      /* 0x20 */
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80015954(SVECTOR *a0, s32 a1);
@@ -996,7 +995,6 @@ extern s16 D_80126B3A; extern u16 aD80126B3A_u __asm__("D_80126B3A");
 #include "../shared/multi/cls_767854057419.h"
 #undef SHARED_FN
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 #define SHARED_FN func_80180218
 #include "../shared/ov/cls_83305271f179.h"
@@ -1901,7 +1899,6 @@ void func_80182344(s32 param_1) {
     ((Unkstruct_80126B58 *)param_1)->unk4.i.hi.s = func_80012F74(((Unkstruct_80126B58 *)param_1)->unk4.i.hi.s, -0xE0, 10, 1);
 }
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_80182380(void) {
     ((void (*)(void *, s32))guess_ReturnPlayerToStandingState)(&D_80195028, 0x1000000);
@@ -1966,7 +1963,7 @@ void func_80182488(void) {
     guess_g_MainCameraRefOffsetTargetZ = -0x80;
     guess_SetMainCameraHandler((s32)func_801826D8, 1);
     func_8012A094((s32)((u8 *)guess_g_MainCamera));
-    *(UnalignedShortBlock *)&D_801274E8 = *(UnalignedShortBlock *)&guess_g_CameraFollowPos;
+    *(UnalignedShortBlock *)&D_801274E8 = guess_g_CameraFollowPos;
     D_801269E8 = 0xA0;
     func_801826D8((void *)((u8 *)guess_g_MainCamera));
 }
@@ -1991,7 +1988,7 @@ void func_80182564(s32 a0) {
     guess_g_MainCameraRefOffsetTargetY = 0;
     D_80126974 = 0;
     guess_g_MainCameraRefOffsetTargetZ = 0;
-    D_801274E8 = guess_g_CameraFollowPos;
+    D_801274E8 = guess_g_CameraFollowPos.vx;
     D_801274EA = D_80126942;
     D_801274EC = D_80126944;
     guess_SetMainCameraHandler((s32)func_801826D8, 2);
@@ -2056,7 +2053,6 @@ s32 func_8018263C(void)
 #include "common.h"
 
 void func_80182714(s32 param_1) {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
     u16 buf[8];
     s16 *base;

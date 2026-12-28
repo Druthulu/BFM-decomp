@@ -17,7 +17,6 @@
 #include "common.h"
 #include "ov_SC03_105.h"
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern u8 D_8018EDF4[];
 
 /* func_8018624C — MATCH (269 ins). State machine on *(u16 *)(ent+0x34), dispatched

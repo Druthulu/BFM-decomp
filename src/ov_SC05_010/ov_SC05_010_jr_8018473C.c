@@ -43,7 +43,6 @@ extern u8  *D_801C7E54;
  * `beqz docall`, while `if (v < 0xA1) break;` inverts to `bnez tail`.
  */
 
-extern Unkstruct_80126B58 guess_g_PlayerActor;              /* TU spelling (line 5767) */ // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_8018473C(void *a0) {
     u16 in3[3];   /* 0x10 */

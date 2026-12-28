@@ -6,7 +6,6 @@ typedef void (*Handler)(Entry_tag *);
 extern s32 guess_TestGameFlag(s32);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern Unkstruct_80126948 guess_g_MainCamera[];          /* canonical (sibling): u8[] — cast (s32*) at use */ // Names ledger: config/names.tsv guess_g_MainCamera
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern u8 D_80126B5C;
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
@@ -820,7 +819,7 @@ void func_8017CDD8(void) {
     guess_g_MainCameraRefOffsetTargetY = -0x32;
     guess_g_MainCameraRefOffsetTargetZ = 0;
     guess_SetMainCameraHandler((s32)func_8017CF0C, 0);
-    *(Blk8 *)&D_801274E8 = *(Blk8 *)&guess_g_CameraFollowPos;
+    *(Blk8 *)&D_801274E8 = guess_g_CameraFollowPos;
     func_8012A094((s32)((u8 *)guess_g_MainCamera));
     func_8017CF0C(((u8 *)guess_g_MainCamera));
     func_8012A094((s32)((u8 *)guess_g_MainCamera));
@@ -863,7 +862,7 @@ void func_8017CF48(s32 a0) {
     s32 flag, t;
     s32 t0, t1, u1, u2;
 
-    *(Blk8_8017CF48 *)buf = *(Blk8_8017CF48 *)&guess_g_CameraFollowPos;
+    *(Blk8_8017CF48 *)buf = guess_g_CameraFollowPos;
     if (buf[2] < 0x101) goto B;
     if (buf[0] < -0x740) buf[0] = -0x740;
     if (buf[0] < 0xA41) { flag = 0; goto L00C; }

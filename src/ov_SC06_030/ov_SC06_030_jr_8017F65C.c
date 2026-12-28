@@ -407,7 +407,6 @@ void func_80180228(s32 a0)
     /* §183 TYPE-shadowed-block-scope: adopt the twin's spelling for D_800A651C.
      * The typedef is declared BLOCK-SCOPE here so it shadows (never redefines)
      * the file-scope copy in src/shared/engine_types.h, which is byte-identical. */
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
 
     Src_80016C28 pkt;
     s32 tail[1]; /* T21.c18: frame tail of the 0x38 request (never touched) */   /* sp+0x10 .. sp+0x47 */
@@ -469,7 +468,7 @@ void func_80180228(s32 a0)
 
     if (otz > 0 && flag1 >= 0 &&
         !((u32)&D_800AE610 <
-          (u32)(((s32)aOrderingTables[aD800B9A02].unk4.v0.org)
+          (u32)(((s32)guess_g_OrderingTables[aD800B9A02].unk4.v0.org)
                 + otz * 4)) &&
         (flag1 & 0xFFFFEFFF) == 0) {
         pkt.unk0.v0.v[0].vz = (s16)otz;

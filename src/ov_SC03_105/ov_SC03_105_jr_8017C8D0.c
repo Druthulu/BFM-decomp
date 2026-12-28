@@ -361,7 +361,6 @@ void func_8017E170(s32 a0) {
     D_801BA588 = a0;
 }
 
-extern SVECTOR guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 
 void func_8017E180(s32 param_1) {
     SVECTOR arr[3];
@@ -1578,7 +1577,6 @@ void func_801802E0(s32 a0) {
 
 #include "common.h"
 
-extern Unkstruct_80126B58 guess_g_PlayerActor;                        /* TU:7037 house spelling; base taken as (u8 *)& like TU:7059 */ // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_801803A0(s32 a0)
 {
@@ -1995,7 +1993,6 @@ void func_80180ABC(s32 a0)
 
 #include "common.h"
 
-extern Unkstruct_80126B58 guess_g_PlayerActor;                        /* TU:5051 house spelling; base taken as (u8 *)& */ // Names ledger: config/names.tsv guess_g_PlayerActor
 
 extern void func_80183F0C(s32 a0);            /* TU house spelling */
 

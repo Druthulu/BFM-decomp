@@ -11,7 +11,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern u8 D_80126B5C;
@@ -160,9 +159,7 @@ void func_8017E06C(void) {
 
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern SVECTOR guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 
 void func_8017E160(s32 param_1) {
     SVECTOR pos;
@@ -505,7 +502,6 @@ void func_8017EA24(void *a0)
 
 /* data -- guess_g_PlayerActor / D_80126B5C adopted VERBATIM from the destination TU (lines 55 / 363),
  * the rest declared in the rawest form and cast at the use site (law 4). */
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern u8  D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
 
 /* --- GTE inline-asm macros -----------------------------------------------------------------

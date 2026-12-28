@@ -11,7 +11,6 @@
  * this TU on purpose (reach-1 names like func_801809BC differ across overlays, so NOT in the
  * shared engine_core.h). Whole-binary harvest_verify byte-gate remains the sole arbiter (G3/P9). */
 /* ==== end canonical-sig layer ==================================================== */
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 M2C_UNK func_80010DE0();                            /* extern */
 s32 func_8002AF08();                                /* extern */
 s32 func_800CFBE8();                                /* extern */

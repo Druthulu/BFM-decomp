@@ -375,8 +375,6 @@ void func_8017EA9C(void) {
 
 void func_8017EB74(s32 a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017EB74 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017EB74 sp10;
     u8 t;
     s16 v0;
@@ -428,7 +426,6 @@ void func_8017EB74(s32 a0) {
 void func_8017EE0C(s32 a0)
 {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
     /* Frame-pad induction (cookbook §5/§163e lever 3): the target reserves
        0x28 = 16 (arg area) + 16 (s0/s1/s2/ra) + 8 unused var_size bytes that

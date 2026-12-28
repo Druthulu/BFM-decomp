@@ -124,8 +124,6 @@ extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.ts
 
 
 void func_8017D130(s32 a0) {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern SVECTOR guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     SVECTOR sp10;
     u8 t;
 
@@ -227,7 +225,6 @@ void func_8017D52C(s32 a0)
 #undef SHARED_FN
 
 s32 func_8017D59C(void *a0) {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 r;
     u16 w;
     u16 t;

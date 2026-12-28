@@ -962,7 +962,6 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
 
 
 void func_80183DA4(SVec_80183DA4 *arg0) {
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
 
     SVec_80183DA4 tmp;      /* 0x10 */
     SVec_80183DA4 vec;      /* 0x18 */
@@ -1014,7 +1013,7 @@ void func_80183DA4(SVec_80183DA4 *arg0) {
         if (flag < 0) {
             return;
         }
-        ot = ((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4;
+        ot = ((s32)guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4;
         w = (d << 3) / (otz * 4);
         if ((s16)((DVECTOR *)&sxy0)->vy < 120) {
             if ((s16)((DVECTOR *)&sxy1)->vy < -119) {
@@ -1099,7 +1098,6 @@ void func_80184090(void *a0) {
 
 void func_80184138(SVec_80184138 *arg0) {
 
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
 
     SVec_80184138 tmp;      /* 0x10 */
     SVec_80184138 vec;      /* 0x18 */
@@ -1151,7 +1149,7 @@ void func_80184138(SVec_80184138 *arg0) {
         if (flag < 0) {
             return;
         }
-        ot = ((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4;
+        ot = ((s32)guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4;
         w = (d << 3) / (otz * 4);
         if ((s16)(u16)((DVec_80184138 *)&sxy0)->vy < 120) {
             if ((s16)(u16)((DVec_80184138 *)&sxy1)->vy < -119) {
@@ -2034,7 +2032,6 @@ void func_80185834(s32 param_1) {
  * TU row, so the fleet-consensus u8 *(s32, u8 *) (n=1494) is used.
  */
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_8018599C(s32 param_1)
 {

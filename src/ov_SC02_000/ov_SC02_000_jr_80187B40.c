@@ -4,13 +4,11 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern B16 D_800A5E98;
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u16 D_800B99DC;
-extern u8  guess_g_CameraWsMatrix[]; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 
 #include "common.h"
 
@@ -511,7 +509,6 @@ void func_80188F30(void *arg0)
 
 #include "common.h"
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern B16 D_800A5E98;   /* AGREES with the TU's file-scope decl (line 2167) */
 
 void func_80188F60(s32 self)
@@ -655,7 +652,6 @@ tail:
  *   D_8018F6E4 is overlay-local data: the ~2 family sibling needs its own symbol remapped.
  */
 
-extern u8  guess_g_CameraWsMatrix[]; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern OtPair_800A651C D_800A651C[];
 
@@ -680,8 +676,8 @@ void func_80189340(s32 p)
     s32 i, j;
     u8  mask;
 
-    SetRotMatrix(guess_g_CameraWsMatrix);
-    SetTransMatrix(guess_g_CameraWsMatrix);
+    SetRotMatrix(&guess_g_CameraWsMatrix);
+    SetTransMatrix(&guess_g_CameraWsMatrix);
 
     mask = 1;
     q = (u8 *)(p + 0x103);

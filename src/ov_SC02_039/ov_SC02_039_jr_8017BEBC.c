@@ -11,7 +11,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern u8 D_80126B5C;
@@ -120,9 +119,7 @@ extern void RotTransSV(void *a0, void *a1, void *a2);
 
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern SVECTOR guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 
 #define SHARED_FN func_8017D110
 #include "../shared/ov/camera_pad_follow_front.h"
@@ -506,7 +503,6 @@ void func_8017DE84(Unkstruct_801202A0 *actor)
 
 /* data -- guess_g_PlayerActor / D_80126B5C adopted VERBATIM from the destination TU (lines 55 / 363);
  * the rest declared in the rawest form and cast at the use site (law 4). */
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern u8  D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
 
 /* --- GTE inline-asm macros (project-standard spelling) -------------------------------------- */

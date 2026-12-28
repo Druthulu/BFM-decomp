@@ -5,7 +5,6 @@
 
    /* 12-byte sub-table record (stride 0xC) */
  /* 0x20 bytes */
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80015954(SVECTOR *a0, s32 a1);
@@ -514,7 +513,6 @@ extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 // @class: schedule
 // @unstuck(P36): none — MATCH
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 #include "../shared/ov/func_8016F1C4.h"
 

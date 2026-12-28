@@ -72,7 +72,6 @@
 //   remat; register __asm__("$4") forces the a0 allocation (gcc otherwise picks v0). Both levers
 //   required — pin-alone folds, volatile-alone lands in v0.
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 
 #include "../shared/ov/func_801287B8.h"

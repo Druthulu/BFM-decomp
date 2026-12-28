@@ -9,7 +9,6 @@
                  /* 0x08 */
      /* 0x20 */
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80015954(SVECTOR *a0, s32 a1);
@@ -835,7 +834,6 @@ void func_8017EC34(s32 a0) {
 }
 
 void func_8017ECA8(void) {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 s0;
     s32 s1;
     s32 r;
@@ -1168,7 +1166,6 @@ void func_8017F670(int param_1)
 #include "../shared/ov/cls_7a77436ed05c.h"
 #undef SHARED_FN
 
-extern u8 guess_g_CameraWsMatrix[]; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 
 void func_8017F6E0(int param_1)
 {
@@ -1180,7 +1177,7 @@ void func_8017F6E0(int param_1)
     u8 *m;
 
     rec = (u8 *)D_80186464[((Unkstruct_801202A0 *)param_1)->unkFC.h];
-    m = guess_g_CameraWsMatrix;
+    m = &guess_g_CameraWsMatrix;
     gte_SetRotMatrix(m);
     gte_SetTransMatrix(m);
 
@@ -1462,7 +1459,6 @@ void func_8017FCBC(void) {
 
 
 
-extern u8 guess_g_CameraWsMatrix[]; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 extern Blk8 D_80126CAC;
 
 
@@ -1482,8 +1478,8 @@ s32 func_80180054(SVec_80180054 *p, s32 dist)
     register s32 xb __asm__("$5");  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B tus7) wall:greg-copy-pref
 
     best = 0xFFFF;
-    gte_SetRotMatrix(guess_g_CameraWsMatrix);
-    gte_SetTransMatrix(guess_g_CameraWsMatrix);
+    gte_SetRotMatrix(&guess_g_CameraWsMatrix);
+    gte_SetTransMatrix(&guess_g_CameraWsMatrix);
 
     while (p->pad == 0) {
         if (best == 0) {
@@ -2307,7 +2303,6 @@ s32 func_80181824(s32 param_1, s32 param_2)
 
 void func_80181A60(SVec_80181A60 *v)
 { extern u16 aB9A02[] __asm__("guess_g_DoubleBufferIndex");
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
     LineF2_80181A60 *p;
     u8 *mx;
     u32 m24;
@@ -2321,7 +2316,7 @@ void func_80181A60(SVec_80181A60 *v)
     p = func_80010A08(0x10);
     m24 = 0x00FFFFFF;
     p->unk0.v0.len = 3;
-    mx = guess_g_CameraWsMatrix;
+    mx = &guess_g_CameraWsMatrix;
     *(u32 *)&p->r0 = m24;
     p->code = 0x40;
 
@@ -2343,8 +2338,8 @@ void func_80181A60(SVec_80181A60 *v)
             tag0 = *(u32 *)p;
             tag0 = tag0 & mFF;
             sh = otz * 4;
-            *(u32 *)p = tag0 | (*(u32 *)(sh + ((s32)aOrderingTables[ix].unk4.v0.org)) & m24);
-            sh = sh + ((s32)aOrderingTables[aB9A02[0]].unk4.v0.org);
+            *(u32 *)p = tag0 | (*(u32 *)(sh + ((s32)guess_g_OrderingTables[ix].unk4.v0.org)) & m24);
+            sh = sh + ((s32)guess_g_OrderingTables[aB9A02[0]].unk4.v0.org);
             *(u32 *)sh = (*(u32 *)sh & mFF) | ((u32)p & m24);
         }
     }

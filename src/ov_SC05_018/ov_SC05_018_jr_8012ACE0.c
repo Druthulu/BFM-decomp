@@ -2,7 +2,6 @@
 #include "../shared/engine_prelude.h"
 #include "ov_SC05_018.h"
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
 extern void *memcpy(void *, const void *, unsigned int);
 

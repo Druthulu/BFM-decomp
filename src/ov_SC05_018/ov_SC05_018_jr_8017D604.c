@@ -726,12 +726,12 @@ void func_8017FC74(void) {
     guess_g_MainCameraRefOffsetTargetY = 0;
     guess_g_MainCameraRefOffsetTargetZ = 0;
     guess_SetMainCameraHandler((s32)func_8017FF9C, 2);
-    (*(Blk8_SC05_018_8017FC74 *)&D_801274E8) = (*(Blk8_SC05_018_8017FC74 *)&guess_g_CameraFollowPos);
+    (*(Blk8_SC05_018_8017FC74 *)&D_801274E8) = guess_g_CameraFollowPos;
     val = 0x5A;
     D_801269E6 = val;
     ((void (*)(void *))func_8017FF9C)(((u8 *)guess_g_MainCamera));
     func_8012A094((s32)((u8 *)guess_g_MainCamera));
-    (*(Blk8_SC05_018_8017FC74 *)&D_801274E8) = (*(Blk8_SC05_018_8017FC74 *)&guess_g_CameraFollowPos);
+    (*(Blk8_SC05_018_8017FC74 *)&D_801274E8) = guess_g_CameraFollowPos;
     D_801269E4 = 0x40;
     D_801269E6 = val;
 }
@@ -820,7 +820,7 @@ void func_80180014(void *arg0) {
 void func_8018003C(void *a0) {
     extern s32 D_801274E8;
     if (((Unkstruct_80126948 *)a0)->unk9C.v1.unk2 != 0) {
-        (*(Blk8 *)&D_801274E8) = (*(Blk8 *)&guess_g_CameraFollowPos);
+        (*(Blk8 *)&D_801274E8) = guess_g_CameraFollowPos;
         ((Unkstruct_80126948 *)a0)->unk9C.v1.unk2 = CAST_SIGN(u16, (s32)a0, 0x9E) - 1;
     }
     func_80180220((s32)a0, (s32)&(*(Blk8 *)&D_801274E8));
@@ -835,7 +835,6 @@ void func_801800B8(void *arg0) {
 void func_801800E0(void *a0, u8 *a1)
 {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     /* Dead aggregate local (idiom 6): args(0x10) + saves(7*4) alone give a 0x30
      * frame; the target is 0x38, i.e. vars != 0.  gcc-2.7.2 rounds the var area
      * to 8, so ONE dead word reproduces it (s32 pad[2] overshoots to 0x40). */

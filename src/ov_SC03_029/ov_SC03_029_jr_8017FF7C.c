@@ -4,7 +4,6 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
@@ -1101,7 +1100,6 @@ void func_80182050(u8 *a0, u8 *a1) {
 
 #include "common.h"
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_801820E4(u8 *arg0)
 {
@@ -2719,7 +2717,6 @@ void func_80184764(void *a0) {
 
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 s32 func_801847FC(arg0)
 void *arg0;
@@ -2794,7 +2791,6 @@ void *arg0;
  * relocation).
  */
 
-extern Unkstruct_80126B58 guess_g_PlayerActor;                                     /* TU:55   verbatim */ // Names ledger: config/names.tsv guess_g_PlayerActor
 extern void RotTransSV(void *a0, void *a1, void *a2);       /* TU:2650 verbatim */
 
 /* not declared anywhere in src/; func_80020DA4 takes the (s32, s32) form of
@@ -3334,7 +3330,6 @@ void func_801857F0(void *a0) {
 
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 #define SHARED_FN func_80185830
 #include "../shared/ov/cls_7d0cdae03069.h"

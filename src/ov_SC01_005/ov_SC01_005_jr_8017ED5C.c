@@ -4,7 +4,6 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
@@ -298,7 +297,7 @@ s32 func_8017F2D4(s16 menu, s16 sel) {
     case 4:
         if (sel != 2) {
             if (sel != 0) {
-                if (progress < 10 || (s16)D_8011515A == 0x100) {
+                if (progress < 10 || D_8011515A == 0x100) {
                     D_801CD9A8 = D_801C3BA8;
                     guess_RequestSound(1119, 0);
                     break;
@@ -549,7 +548,6 @@ s32 func_8017F9F8(s32 a0in) {
 }
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_8017FBCC(s32 arg0) {
     s32 addr;
@@ -728,7 +726,6 @@ void func_80180010(s32 param_1)
 
 
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 guess_TestGameFlag(s32);
 
 void func_801800C0(s32 arg0)
@@ -1001,7 +998,6 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 #include "../shared/multi/cls_767854057419.h"
 #undef SHARED_FN
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_80180808(s32 a0) {
     s32 p0;
@@ -1905,7 +1901,6 @@ void func_801822B0(void *a0) {
 }
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 void func_80182324(void) {
 
     func_8017303C((void *)D_801CA6EC);

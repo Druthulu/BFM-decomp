@@ -4,7 +4,6 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
@@ -1634,7 +1633,6 @@ void func_80187EE8(s32 a0)
      * file-scope copy in src/shared/engine_types.h:2810, which is byte-identical.
      * `(u8 *)&D_800A651C` is the same address under either element type, so the
      * emitted code is unchanged (re-verified MATCH with match_one). */
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
 
     Src_80016C28 pkt;
     s32 tail[1]; /* T21.c18: frame tail of the 0x38 request (never touched) */   /* sp+0x10 .. sp+0x47 */
@@ -1692,7 +1690,7 @@ void func_80187EE8(s32 a0)
 
     if (otz > 0 && flag1 >= 0 &&
         !((u32)&D_800AE610 <
-          (u32)(((s32)aOrderingTables[aD800B9A02].unk4.v0.org)
+          (u32)(((s32)guess_g_OrderingTables[aD800B9A02].unk4.v0.org)
                 + otz * 4)) &&
         (flag1 & 0xFFFFEFFF) == 0) {
         pkt.unk0.v0.v[0].vz = (s16)otz;
@@ -2712,7 +2710,6 @@ void func_80189F34(void *a0) {
 
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 #define SHARED_FN func_80189F74
 #include "../shared/ov/cls_7d0cdae03069.h"
@@ -3331,7 +3328,6 @@ void func_8018AA98(s32 arg0)
 
     extern s32 D_800A5E60;
     extern s32 D_800A651C;
-    extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
     extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
@@ -3407,7 +3403,7 @@ void func_8018AA98(s32 arg0)
                                    (*bidx * 20)), 0x40) & 0xFFFFFF);
     ot = CAST_ALIAS(s32, (u8 *)&D_800A651C, (*bidx * 20));
     ((PrimTag *)(ot + 0x40))->w = (((PrimTag *)(ot + 0x40))->w & 0xFF000000) | ((u32)p & 0xFFFFFF);
-    func_80016638(&guess_g_OrderingTables[*bidx * 20], 0x10, 1);
+    func_80016638(&guess_g_OrderingTables[*bidx], 0x10, 1);
 }
 
 
@@ -3719,8 +3715,6 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
 void func_8018B23C(s32 a0) {
 
     extern u8 *D_800A5E60;
-    extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
 
     s32 m[8];       /* sp+0x10 */
     u8 sv[8];       /* sp+0x30 */
@@ -3784,9 +3778,9 @@ void func_8018B23C(s32 a0) {
 
         /* addPrim(&D_800A651C[bp->f].a[0x10], q) */
         ((PTag_8018B23C *)q)->b.addr =
-            ((PTag_8018B23C *)(((s32)aOrderingTables[bp->h].unk4.v0.org) + 0x40))->b.addr;
-        ((PTag_8018B23C *)(((s32)aOrderingTables[bp->h].unk4.v0.org) + 0x40))->b.addr = (u32)q;
-        func_80016638(&guess_g_OrderingTables[bp->h * 20], 0x10, 1);
+            ((PTag_8018B23C *)(((s32)guess_g_OrderingTables[bp->h].unk4.v0.org) + 0x40))->b.addr;
+        ((PTag_8018B23C *)(((s32)guess_g_OrderingTables[bp->h].unk4.v0.org) + 0x40))->b.addr = (u32)q;
+        func_80016638(&guess_g_OrderingTables[bp->h], 0x10, 1);
     }
 }
 

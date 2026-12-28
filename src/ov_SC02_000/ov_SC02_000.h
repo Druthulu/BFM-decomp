@@ -52,7 +52,6 @@ extern struct S8013A4C4 D_8011DA80[2];
 extern void *D_8011DB24;
 extern s16 D_8011DB30;
 extern s16 D_8011F9C8;
-extern s16 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 extern s16 D_80126942;
 extern s16 D_80126944;
 extern u16 D_80126970; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX, guess_g_MainCameraRefOffsetTargetY, guess_g_MainCameraRefOffsetTargetZ

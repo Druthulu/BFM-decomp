@@ -439,7 +439,6 @@ void func_8017EE8C(void) {
 
 void func_8017EF60(s32 a0) {
 
-    extern Blob8_8018A47C_8017EF60 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blob8_8018A47C_8017EF60 tmp;
 
     tmp = guess_g_CameraFollowPos;
@@ -647,7 +646,6 @@ void func_8017F744(void *a0)
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
     extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
     s16 v1;
@@ -715,7 +713,6 @@ void func_8017F894(void *a0) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
     s32 t;
     u8 *r;
@@ -1944,7 +1941,6 @@ void func_80181998(void *arg0, s32 arg1) {
 
 void func_801819E0(s32 param_1, s32 param_2)
 {
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
 
     s16 quad[4][4];
     u32 buf[2];
@@ -2014,7 +2010,7 @@ void func_801819E0(s32 param_1, s32 param_2)
             RotTransPers(&quad[2], (prim + 0x18), &p, &flag);
             RotTransPers(&quad[3], (prim + 0x20), &p, &flag);
 
-            AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + (otz * 4), prim);
+            AddPrim(((s32)guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + (otz * 4), prim);
             func_8012E28C(otz, 1);
             fp++;
             ang = ang2;
@@ -3493,7 +3489,6 @@ void func_801849F0(void *arg0) {
 
 void func_80184A38(s32 a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
     V8_80182044_80184A38 sp10;
     V8_80182044_80184A38 sp18;
@@ -3925,7 +3920,6 @@ s32 func_801856C0(s32 arg0) {
 
 void func_80185774(s32 a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *base = &guess_g_PlayerActor;
     s32 s1;
     SV_80182D80_80185774 v1;   /* also reused below as the angle-delta ("delta") vector */
@@ -4140,7 +4134,6 @@ s32 func_80185B70(s32 a0) {
 }
 
 extern s32 func_800132BC(s32 a0, s32 a1);
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 s32 func_80185CEC(s32 a0, u16 a1) {
     s16 sp10[4];
@@ -4739,7 +4732,6 @@ void func_801871D0(void *a0) {
 
 
 s32 func_80187250(s32 arg0) {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *base = &guess_g_PlayerActor;
     s32 t;
     s32 r;
@@ -4816,7 +4808,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
        /* 8-byte, align-2 quad of s16 */
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_80187548(s32 arg0, s32 arg1) {
     u16 w5e;

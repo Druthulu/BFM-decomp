@@ -12,7 +12,6 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
 
 extern s32 guess_TestGameFlag(s32 arg);
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_8017EB00(s32 arg0) {
     s32 ret;

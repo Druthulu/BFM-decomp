@@ -1267,7 +1267,6 @@ void func_801886B0(void *a0)
  * is L3921 `func_801888E8(a0, 0x95e);`, which is value-safe under u16.
  */
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 func_800132BC(void *a0, void *a1);
 
 s32 func_801888E8(s32 arg0, u16 arg1) {
@@ -1596,7 +1595,6 @@ void func_80189250(s32 arg0) {
 
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern u16 guess_g_PlayerPosX[0]; // Names ledger: config/names.tsv guess_g_PlayerPosX
 
 void func_80189390(void *arg) {

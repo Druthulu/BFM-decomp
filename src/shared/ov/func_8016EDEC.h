@@ -1,6 +1,5 @@
 /* func_8016EDEC — shared body (overlay slot 0x80128158, h_exact 45ec89ce). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 void func_8016EDEC(s32 _arg0, s32 _arg1, s32 _arg2)
 {
   unsigned short *new_var;

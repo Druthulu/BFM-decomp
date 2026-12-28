@@ -11,7 +11,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
@@ -674,8 +673,6 @@ void func_8017E1E4(void) {
 
 void func_8017E2B8(s32 a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017E2B8 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017E2B8 sp10;
     u8 t;
     s32 sel;
@@ -754,7 +751,6 @@ void func_8017E7A4(void *);
    (guess_SetWaitTimer @3566 above the splice; guess_TickWaitTimer @4244/@4260 below it).
    All type disagreement is pushed to a cast at the use site -> zero bytes change. */
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_8017E654(void *a0)
 {
@@ -822,7 +818,6 @@ end_func:
 
 #include "common.h"
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_8017E7A4(void *a0) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
@@ -2485,7 +2480,6 @@ void func_8018171C(void *a0) {
 
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 #define SHARED_FN func_8018175C
 #include "../shared/ov/cls_7d0cdae03069.h"
@@ -2836,7 +2830,6 @@ void func_80181FFC(void *arg0) {
  */
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_80182044(s32 a0) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
@@ -3361,7 +3354,6 @@ s32 func_80182CCC(s32 arg0) {
  /* 0x20 bytes, align 4 */
   /* 16 bytes, align 4 */
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_80182D80(s32 a0) {
     s32 *base = &guess_g_PlayerActor;
@@ -3580,7 +3572,6 @@ s32 func_8018317C(s32 a0) {
 }
 
 extern s32 func_800132BC(s32 a0, s32 a1);
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 s32 func_801832F8(s32 a0, u16 a1) {
     s16 sp10[4];

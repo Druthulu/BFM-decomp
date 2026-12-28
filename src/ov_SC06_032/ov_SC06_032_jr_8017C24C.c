@@ -120,8 +120,6 @@ void func_8017D3CC(void) {
 
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern Blk8_80126940_8017D4A0 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 
 void func_8017D4A0(s32 a0) {
     Blk8_80126940_8017D4A0 sp10;
@@ -1842,7 +1840,6 @@ extern s32  func_80013478(s32 a0, s32 a1);
 
 void func_80180730(s32 param_1) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */

@@ -9,7 +9,6 @@
                  /* 0x08 */
      /* 0x20 */
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
@@ -565,7 +564,6 @@ extern s16 D_80126B3A;
 #include "../shared/multi/cls_767854057419.h"
 #undef SHARED_FN
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 #define SHARED_FN func_8017DD7C
 #include "../shared/ov/cls_83305271f179.h"
@@ -2411,8 +2409,6 @@ void func_801819F4(void) {
 
 void func_80181AB4(s32 a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017D474 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk16_80126940 sp10;
     s16 ang;
     s32 t;
@@ -2422,7 +2418,7 @@ void func_80181AB4(s32 a0) {
         *(u8 *)(a0 + 5) = t;
         *(s32 *)(a0 + 0x14) = *(s16 *)(D_8018C114 + t * 2);
     }
-    *(Blk8_80126940_8017D474 *)&sp10 = *(Blk8_80126940_8017D474 *)&guess_g_CameraFollowPos.vx;
+    *(Blk8_80126940_8017D474 *)&sp10 = guess_g_CameraFollowPos;
 
     ang = ratan2(sp10.v[0], sp10.v[2]) & 0xFFF;
     if (sp10.v[1] > -0x200) {
@@ -2956,7 +2952,6 @@ void func_80182CD8(int param_1)
 
 void func_80182E38(int param_1)
 {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
     short *dst;
     char mat[0x20];
@@ -3257,7 +3252,6 @@ void func_801837DC(void *a0) {
  */
 void func_8018381C(void *param_1)
 {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
     if ((*(s16 *)((s32)param_1 + 0x102) == 0) && ((u32)(guess_g_PlayerActor.unk0 - 2) >= 2)) {
         func_80178B18(param_1, D_8018C5A0);
@@ -5264,7 +5258,6 @@ void func_80186B70(s32 arg0)
 
     extern s32 D_800A5E60;
     extern s32 D_800A651C;
-    extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
     extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
     Blk32_8018AA98_80186B70 m;                    /* sp+0x10 */
@@ -5338,7 +5331,7 @@ void func_80186B70(s32 arg0)
                                    (*bidx * 20)), 0x40) & 0xFFFFFF);
     ot = CAST_ALIAS(s32, (u8 *)&D_800A651C, (*bidx * 20));
     ((PrimTag *)(ot + 0x40))->w = (((PrimTag *)(ot + 0x40))->w & 0xFF000000) | ((u32)p & 0xFFFFFF);
-    func_80016638(&guess_g_OrderingTables[*bidx * 20], 0x10, 1);
+    func_80016638(&guess_g_OrderingTables[*bidx], 0x10, 1);
 }
 
 
@@ -5657,8 +5650,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 void func_80187314(s32 a0) {
 
     extern u8 *D_800A5E60;
-    extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
 
     s32 m[8];       /* sp+0x10 */
     u8 sv[8];       /* sp+0x30 */
@@ -5722,9 +5713,9 @@ void func_80187314(s32 a0) {
 
         /* addPrim(&D_800A651C[bp->f].a[0x10], q) */
         ((PTag_8018B23C_80187314 *)q)->b.addr =
-            ((PTag_8018B23C_80187314 *)(((s32)aOrderingTables[bp->h].unk4.v0.org) + 0x40))->b.addr;
-        ((PTag_8018B23C_80187314 *)(((s32)aOrderingTables[bp->h].unk4.v0.org) + 0x40))->b.addr = (u32)q;
-        func_80016638(&guess_g_OrderingTables[bp->h * 20], 0x10, 1);
+            ((PTag_8018B23C_80187314 *)(((s32)guess_g_OrderingTables[bp->h].unk4.v0.org) + 0x40))->b.addr;
+        ((PTag_8018B23C_80187314 *)(((s32)guess_g_OrderingTables[bp->h].unk4.v0.org) + 0x40))->b.addr = (u32)q;
+        func_80016638(&guess_g_OrderingTables[bp->h], 0x10, 1);
     }
 }
 

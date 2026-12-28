@@ -633,8 +633,6 @@ void func_80180C2C(void)
 
 void func_80180DA8(s32 a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_80180D08 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_80180D08 sp10;
     u8 t;
     s16 v0;

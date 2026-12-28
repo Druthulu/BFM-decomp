@@ -59,7 +59,6 @@
 
                         /* guess_g_MainCamera */
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern Dst D_800AE6A8;
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern Blob36 D_80078E50;

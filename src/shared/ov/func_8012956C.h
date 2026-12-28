@@ -1,6 +1,5 @@
 /* func_8012956C: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 void func_8012956C(void) {
-    extern GsOT guess_g_OrderingTables[];
     GsBG *bg;
     Unkstruct_8012956C *work;
     GsMAP *map;

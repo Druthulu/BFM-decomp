@@ -453,7 +453,6 @@ void func_8017FADC(void) {
 
 #include "common.h"
 
-extern s16 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 
 void func_8017FBE0(s32 param_1) {
     s16 buf[3];
@@ -462,7 +461,7 @@ void func_8017FBE0(s32 param_1) {
     s16 z;
     s16 z2;
 
-    x = guess_g_CameraFollowPos;
+    x = guess_g_CameraFollowPos.vx;
     if (x < -0x80) {
         buf[0] = -0x80;
     } else if (x > 0x80) {
@@ -504,7 +503,6 @@ void func_8017FBE0(s32 param_1) {
     func_8017FF68(param_1, buf);
 }
 
-extern s16 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 
 void func_8017FD64(s32 arg0) {
     ((Unkstruct_80126948 *)arg0)->unk2A = guess_EaseToward(((Unkstruct_80126948 *)arg0)->unk2A, ((Unkstruct_80126948 *)arg0)->unk30, 4);
@@ -531,10 +529,8 @@ void func_8017FDC0(s32 param_1) {
 
 #include "common.h"
 
-extern s16 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 
 void func_8017FE18(s32 param_1) {
-    extern SVECTOR aCameraFollowPos __asm__("guess_g_CameraFollowPos"); /* 8-byte copy unit held by the global (T18.c20) */
     s16 buf[3];
     s32 sp18[2];
     s16 x;
@@ -542,7 +538,7 @@ void func_8017FE18(s32 param_1) {
     s16 z;
     s32 var;
 
-    x = guess_g_CameraFollowPos;
+    x = guess_g_CameraFollowPos.vx;
     if (x < -0x200) {
         buf[0] = -0x200;
     } else if (x > 0x40) {
@@ -567,7 +563,7 @@ void func_8017FE18(s32 param_1) {
         buf[2] = z;
     }
 
-    *(SVECTOR *)buf = aCameraFollowPos;
+    *(SVECTOR *)buf = guess_g_CameraFollowPos;
 
     guess_CopyVec3HighHalves(func_8012E544(0x82) + 4, sp18);
 

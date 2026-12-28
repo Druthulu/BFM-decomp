@@ -11,7 +11,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
@@ -297,7 +296,6 @@ void func_8017E2C8(void) {
 #undef SHARED_FN
 
 void func_8017E3A8(s32 param_1) {
-    extern Blk8_80126940_8017E3A8 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017E3A8 sp10;
 
     sp10 = guess_g_CameraFollowPos;
@@ -577,7 +575,6 @@ void func_8017EBC8(s32 param_1)
 #include "../shared/ov/cls_492294a0f4c8.h"
 #undef SHARED_FN
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_8017ECC4(s16 *a0) {
     s32 in[3];

@@ -296,7 +296,7 @@ void func_8017FE64(void *a0) {
         sv[2] = 0x600;
     }
 
-    func_8004974C((void *)&guess_g_CameraWsMatrix, (void *)buf);
+    func_8004974C(&guess_g_CameraWsMatrix, (void *)buf);
     ApplyMatrixSV((void *)buf, (void *)sv, (void *)sv);
 
     ((Unkstruct_8011DB30 *)s0)->unk4.i.hi.s = sv[0];
@@ -797,7 +797,6 @@ void func_801809C4(Obj_801809C4 *obj) {
      * table trio is spelled as arrays only here (see note 2 above), so keeping
      * them local avoids a file-scope clash with any sibling function. */
     extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex");                  /* TU spelling, line 2470 */ // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
 
     SVec_801809C4 v[6];       /* 0x10 */
     s32 sxy[6];               /* 0x40 */
@@ -874,8 +873,8 @@ void func_801809C4(Obj_801809C4 *obj) {
     *(s32 *)(p[1] + 0x20) = sxy[4];
 
     pb = &aD800B9A02;
-    AddPrim(((s32)aOrderingTables[*pb].unk4.v0.org) + otz * 4, p[0]);
-    AddPrim(((s32)aOrderingTables[*pb].unk4.v0.org) + otz * 4, p[1]);
+    AddPrim(((s32)guess_g_OrderingTables[*pb].unk4.v0.org) + otz * 4, p[0]);
+    AddPrim(((s32)guess_g_OrderingTables[*pb].unk4.v0.org) + otz * 4, p[1]);
     func_8012E28C(otz, 1);
 }
 

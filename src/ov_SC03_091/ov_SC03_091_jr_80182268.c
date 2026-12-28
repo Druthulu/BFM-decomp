@@ -2,7 +2,6 @@
 #include "../shared/engine_prelude.h"
 #include "ov_SC03_091.h"
 
-extern SVECTOR guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 
 
    /* 12-byte sub-table record (stride 0xC) */

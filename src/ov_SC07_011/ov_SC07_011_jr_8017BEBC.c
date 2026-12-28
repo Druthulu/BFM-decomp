@@ -369,7 +369,6 @@ void func_8017D8FC(void) {
 
 void func_8017D96C(s32 a0) {
 
-    extern Blob8_8018A47C_8017D96C guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blob8_8018A47C_8017D96C tmp;
 
     tmp = guess_g_CameraFollowPos;

@@ -5998,8 +5998,6 @@ void func_801AB1A8(Unkstruct_801202A0 *a0) {
 void func_801AB21C(s32 a0, s32 a1, s32 a2, s32 a3)
 {
     extern u16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
-    extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTables"); // Names ledger: config/names.tsv guess_g_FrontOrderingTables
     extern u8 guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
 
@@ -6025,11 +6023,11 @@ void func_801AB21C(s32 a0, s32 a1, s32 a2, s32 a3)
         /* addPrim(otp, p) == setaddr(p, getaddr(otp)), setaddr(otp, p) */
         tag = p->tag;
         tag &= 0xFF000000;
-        tag |= aOrderingTables[guess_g_DoubleBufferIndex].unk4.v1.unk0[idx] & 0xFFFFFF;
+        tag |= guess_g_OrderingTables[guess_g_DoubleBufferIndex].unk4.v1.unk0[idx] & 0xFFFFFF;
         LOWU(*p) = tag;
-        otp = (u32 *)(i4 + (s32)aOrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org);
+        otp = (u32 *)(i4 + (s32)guess_g_OrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org);
         *otp = (*otp & 0xFF000000) | ((u32)p & 0xFFFFFF);
-        func_80016638(&guess_g_OrderingTables[guess_g_DoubleBufferIndex * 20], idx, 1);
+        func_80016638(&guess_g_OrderingTables[guess_g_DoubleBufferIndex], idx, 1);
     } else {
         u32 tag;
         tag = p->tag;

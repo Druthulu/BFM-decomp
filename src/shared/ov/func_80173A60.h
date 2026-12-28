@@ -1,7 +1,6 @@
 /* func_80173A60 — shared body (overlay slot 0x80128158, h_exact d62e1dd5). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80173A60(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg5) {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     extern SVECTOR D_80126B38;
     extern s16 D_80126B3A;
     extern s16 D_8011F9C8;

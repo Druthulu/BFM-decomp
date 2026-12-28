@@ -11,7 +11,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 func_8012EF70(s32 a0, Vec3s *a1);
 /* canonical TU type (engine_core) — read via *(u16*) cast */
@@ -158,7 +157,6 @@ void func_8017DB5C(void) {
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern Blk8_80126940_8017DC34 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 
 void func_8017DC34(s32 a0) {
     Blk8_80126940_8017DC34 sp10;
@@ -333,7 +331,6 @@ void func_8017E1D8(s32 arg0)
     ((Unkstruct_801202A0 *)arg0)->unk84 = 0;
 }
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_8017E26C(s32 arg0) {
     s32 pad[2];
@@ -1645,7 +1642,6 @@ extern s32 aF8012EF70(s32 a0, void *a1) __asm__("func_8012EF70");
 
 extern u8 D_8019E28C[];
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
 
 void func_80180894(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
@@ -1692,7 +1688,7 @@ void func_80180894(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
         *(DVec_80180894 *)(p + 0x20) = xy[3];
         p[7] = 0x3A;
         *(u32 *)p = 0x8000000;
-        AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + (z << 2), p);
+        AddPrim(((s32)guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + (z << 2), p);
         func_8012E28C(z, 1);
 
         p = func_80010A08(0x24);
@@ -1710,7 +1706,7 @@ void func_80180894(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
         *(DVec_80180894 *)(p + 0x20) = xy[5];
         p[7] = 0x3A;
         *(u32 *)p = 0x8000000;
-        AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + (z << 2), p);
+        AddPrim(((s32)guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + (z << 2), p);
         func_8012E28C(z, 1);
     }
 }

@@ -2,8 +2,6 @@
  * exemplar src/md_SC07_004/md_SC07_004.c:5926 · rank 1/4 by (casts of every form + !FAKE markers + pins, lowest address): casts 0, markers 0 */
 void SHARED_FN(s32 arg0, s32 arg1, s32 arg2)
 {
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
-    extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
     extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     s32 sp10;
@@ -29,11 +27,11 @@ void SHARED_FN(s32 arg0, s32 arg1, s32 arg2)
         depth4 = temp_v0_2 * 4;
         tag = temp_v0->unk0.v1.unk0;
         tag &= 0xFF000000;
-        tag |= aOrderingTables[*bidx].unk4.v1.unk0[temp_v0_2] & 0xFFFFFF;
+        tag |= guess_g_OrderingTables[*bidx].unk4.v1.unk0[temp_v0_2] & 0xFFFFFF;
         LOWU(*temp_v0) = tag;
-        ot = (u32 *)(depth4 + (s32)aOrderingTables[*bidx].unk4.v0.org);
+        ot = (u32 *)(depth4 + (s32)guess_g_OrderingTables[*bidx].unk4.v0.org);
         *ot =
             (*ot & 0xFF000000) | ((u32)temp_v0 & 0xFFFFFF);
-        func_80016638(&guess_g_OrderingTables[*bidx * 20], temp_v0_2, 1);
+        func_80016638(&guess_g_OrderingTables[*bidx], temp_v0_2, 1);
     }
 }

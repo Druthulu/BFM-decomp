@@ -824,7 +824,6 @@ extern void func_8013373C(s16 a0);
 extern s32  D_801C7E30[];
 extern s32  D_801C7E50[];  /* == &D_801C7E30[8]; the target .s relocates against THIS symbol */
 extern s32  D_801C7E4C;
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_8018388C(s32 param_1) {
     s32 i;

@@ -1313,8 +1313,6 @@ void func_80183980(void) {
 
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern SVECTOR guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 
 void func_80183A54(s32 a0) {
     SVECTOR sp10;

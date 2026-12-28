@@ -160,7 +160,6 @@ void func_8017D6CC(void) {
     extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
     extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
     extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
-    extern Blk8 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     extern Blk8 D_801274E8;
     extern Blk8 D_801274F0;
 
@@ -191,8 +190,6 @@ void func_8017D6CC(void) {
 
 void func_8017D7E0(s32 param_1) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern UnalignedShortBlock guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     extern s16 D_801274E8;
     extern s16 D_801274F0;
 

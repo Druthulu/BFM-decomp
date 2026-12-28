@@ -129,9 +129,7 @@ extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.ts
 
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern SVECTOR guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 
 #define SHARED_FN func_8017D110
 #include "../shared/ov/camera_pad_follow_front.h"
@@ -287,7 +285,6 @@ void func_8017D96C(Unkstruct_801202A0 *actor)
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern u8  D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
 
 void func_8017DB0C(s32 a0)

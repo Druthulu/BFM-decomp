@@ -214,8 +214,6 @@ void func_8017EC24(void) {
 
 void func_8017EE38(s32 a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017EE38 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017EE38 sp10;
     register s16 c __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B tus9) wall:greg-priority
     u8 t;
@@ -336,11 +334,9 @@ void func_8017F23C(s32 a0) {
 
 #include "common.h"
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_8017F398(void *a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
     s16 *p = (s16 *)&guess_g_PlayerActor;
     s32 flag;

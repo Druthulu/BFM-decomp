@@ -4,7 +4,6 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
@@ -697,7 +696,6 @@ void func_8018316C(void)
     }
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_801831F8(void) {
     ((void (*)(void *))func_8016F0E4)((void *)&guess_g_PlayerActor);
@@ -1360,7 +1358,6 @@ void func_8018483C(s32 a0) {
 #include "common.h"
 
 extern u16 D_800B99DC;
-extern u8  guess_g_CameraWsMatrix[]; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 
 extern void func_8013C9C4(s32);
 
@@ -1502,8 +1499,8 @@ void func_80184BD8(s32 p) {
         return;
     }
     *(s16 *)(p + 0xF8) = 8;
-    SetRotMatrix(guess_g_CameraWsMatrix);
-    SetTransMatrix(guess_g_CameraWsMatrix);
+    SetRotMatrix(&guess_g_CameraWsMatrix);
+    SetTransMatrix(&guess_g_CameraWsMatrix);
     sv.vx = *(u16 *)(p + 0x6);
     sv.vy = *(u16 *)(p + 0xA);
     sv.vz = *(u16 *)(p + 0xE);
@@ -1746,7 +1743,6 @@ void func_80185840(s32 param_1) {
 
 
 extern s32 D_800A5E60;
-extern u8  guess_g_CameraWsMatrix[]; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 void func_80185910(SVECTOR *a0, SVECTOR *a1, SVECTOR *a2, SVECTOR *a3)
@@ -1759,8 +1755,8 @@ void func_80185910(SVECTOR *a0, SVECTOR *a1, SVECTOR *a2, SVECTOR *a3)
     u32 *ot;
     u32 *ot2;
 
-    SetRotMatrix(guess_g_CameraWsMatrix);
-    SetTransMatrix(guess_g_CameraWsMatrix);
+    SetRotMatrix(&guess_g_CameraWsMatrix);
+    SetTransMatrix(&guess_g_CameraWsMatrix);
 
     gte_ldv3(a0, a1, a2);
     gte_rtpt();
@@ -2243,7 +2239,6 @@ void func_80186A9C(s32 *param_1)
  * D_801E801C / D_801E8018 are not referenced anywhere else in the repo yet (first user) -> typed
  * by access width: both touched only via 4-byte lw/sw -> s32.
  */
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 struct Vec;
 

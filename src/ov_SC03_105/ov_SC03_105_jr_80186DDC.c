@@ -14,10 +14,8 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u8 D_8012694C;
 extern void RotTransSV(void *a0, void *a1, void *a2);
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 extern u8 D_8018EDF4[];
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_80186DDC(void *arg0)
 {

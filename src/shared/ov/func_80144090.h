@@ -1,8 +1,6 @@
 /* func_80144090 — shared body (overlay slot 0x80128158, h_exact 47b7d4a0). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80144090(Unkstruct_801202A0 *param_1) {
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
-    extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
     extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     POLY_F3 *iVar1;
     s32 iVar2;
@@ -52,7 +50,7 @@ void func_80144090(Unkstruct_801202A0 *param_1) {
             iVar1->y2 = L.sxy[1] + ((iVar4 + (iVar3 >> 6)) >> 0xc);
             iVar1->x1 = L.sxy[0] + ((iVar3 - (iVar4 >> 6)) >> 0xc);
             iVar1->y1 = L.sxy[1] + ((iVar4 - (iVar3 >> 6)) >> 0xc);
-            AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + (iVar2 * 4), iVar1);
+            AddPrim(((s32)guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + (iVar2 * 4), iVar1);
             iVar1 = (POLY_F3 *)((u8 *)iVar1 + 0x14);
         } while (iVar6 < 0x1000);
     }

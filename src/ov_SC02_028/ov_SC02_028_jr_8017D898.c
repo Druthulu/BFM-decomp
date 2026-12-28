@@ -402,8 +402,6 @@ void func_8017F34C(void) {
 
 void func_8017F420(s32 param_1) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017D6D0 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017D6D0 sp10;
     u8 t;
     s16 k;
@@ -441,8 +439,6 @@ void func_8017F420(s32 param_1) {
 
 void func_8017F558(s32 a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017D6D0_8017F558 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017D6D0_8017F558 sp10;
     u8 t;
 
@@ -458,8 +454,6 @@ void func_8017F558(s32 a0) {
 }
 
 void func_8017F608(void *arg0) {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017F608 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017F608 sp10;
     u8 t;
 
@@ -527,8 +521,6 @@ void func_8017F608(void *arg0) {
 
 void func_8017F794(s32 a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017D6D0_8017F794 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017D6D0_8017F794 sp10;
     u8 t;
 
@@ -549,8 +541,6 @@ void func_8017F794(s32 a0) {
 
 void func_8017F844(s32 a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017D6D0_8017F844 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017D6D0_8017F844 sp10;
     u8 t;
 
@@ -570,8 +560,6 @@ void func_8017F844(s32 a0) {
 
 void func_8017F8F4(s32 a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017D6D0 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017D6D0 sp10;
     u8 t;
 
@@ -1163,7 +1151,6 @@ void func_80180BAC(void *a0)
  * Both read $0, so the guard is semantically the retail always-true test.
  */
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_80180C04(void *arg0)
 {
@@ -1224,7 +1211,6 @@ void func_80180C04(void *arg0)
     }
 }
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_80180D80(void *a0)
 {
@@ -1255,7 +1241,6 @@ void func_80180D80(void *a0)
 
 /* guess_g_PlayerActor already declared in TU as `extern s32`; accessed here as a small header
  * struct: u16 state @+0x0, u16 field @+0xA. Raw form kept, cast at each use site. */
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 /* guess_g_PlayerPosX already declared file-scope in the TU as `extern u16` (TU:1789), read
  * via `lh` (signed) at the use sites. */
@@ -3304,7 +3289,6 @@ void func_80183D30(s32 arg0)
 
     extern s32 D_800A5E60;
     extern s32 D_800A651C;
-    extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
     extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
     Blk32_8018AA98_80183D30 m;                    /* sp+0x10 */
@@ -3379,7 +3363,7 @@ void func_80183D30(s32 arg0)
                                    (*bidx * 20)), 0x40) & 0xFFFFFF);
     ot = CAST_ALIAS(s32, (u8 *)&D_800A651C, (*bidx * 20));
     ((PrimTag *)(ot + 0x40))->w = (((PrimTag *)(ot + 0x40))->w & 0xFF000000) | ((u32)p & 0xFFFFFF);
-    func_80016638(&guess_g_OrderingTables[*bidx * 20], 0x10, 1);
+    func_80016638(&guess_g_OrderingTables[*bidx], 0x10, 1);
 }
 
 
@@ -3695,8 +3679,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 void func_801844D4(s32 a0) {
 
     extern u8 *D_800A5E60;
-    extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
 
     s32 m[8];       /* sp+0x10 */
     u8 sv[8];       /* sp+0x30 */
@@ -3760,9 +3742,9 @@ void func_801844D4(s32 a0) {
 
         /* addPrim(&D_800A651C[bp->f].a[0x10], q) */
         ((PTag_8018B23C_801844D4 *)q)->b.addr =
-            ((PTag_8018B23C_801844D4 *)(((s32)aOrderingTables[bp->h].unk4.v0.org) + 0x40))->b.addr;
-        ((PTag_8018B23C_801844D4 *)(((s32)aOrderingTables[bp->h].unk4.v0.org) + 0x40))->b.addr = (u32)q;
-        func_80016638(&guess_g_OrderingTables[bp->h * 20], 0x10, 1);
+            ((PTag_8018B23C_801844D4 *)(((s32)guess_g_OrderingTables[bp->h].unk4.v0.org) + 0x40))->b.addr;
+        ((PTag_8018B23C_801844D4 *)(((s32)guess_g_OrderingTables[bp->h].unk4.v0.org) + 0x40))->b.addr = (u32)q;
+        func_80016638(&guess_g_OrderingTables[bp->h], 0x10, 1);
     }
 }
 

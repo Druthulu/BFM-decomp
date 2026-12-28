@@ -1029,8 +1029,8 @@ void func_800D24A0(s16 arg0) {
     func_80018FC8();
     func_800596F4(0);
 
-    src = (u32 *)&guess_g_OrderingTables[(guess_g_DoubleBufferIndex ^ 1) * 20];
-    dst = (u32 *)&guess_g_OrderingTables[guess_g_DoubleBufferIndex * 20];
+    src = (u32 *)&guess_g_OrderingTables[guess_g_DoubleBufferIndex ^ 1];
+    dst = (u32 *)&guess_g_OrderingTables[guess_g_DoubleBufferIndex];
     for (i = 0; i < 5; i++) {
         *dst++ = *src++;
     }

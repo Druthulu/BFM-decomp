@@ -63,7 +63,6 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
 #undef SHARED_FN
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 s32 func_8017CE7C(void *a0) {
     s32 *base = &guess_g_PlayerActor;
@@ -111,7 +110,6 @@ void func_8017D000(u8 *arg0)
     }
 }
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_8017D04C(s32 arg0) {
     s32 *base = &guess_g_PlayerActor;

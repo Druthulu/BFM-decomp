@@ -4,7 +4,6 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s16 guess_g_BackgroundLayerPriority[]; // Names ledger: config/names.tsv guess_g_BackgroundLayerPriority
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
@@ -403,7 +402,6 @@ void func_8017E8E4(void) {
  * engine_types.h, so the bank driver strips this local copy; match_one's standalone
  * compile cannot see that header, hence the restatement. */
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_8017E9B8(void *a0) {
     Blk8 buf1;
@@ -442,7 +440,6 @@ void func_8017EA9C(void *param_1)
 
 void func_8017EAD4(void *param_1)
 {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
     Unkstruct_801202A0 *ptr;
 
@@ -484,7 +481,6 @@ void func_8017EB8C(void) {
 
 #include "common.h"
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_8017ECAC(void *param_1)
 {
@@ -504,7 +500,6 @@ void func_8017ECAC(void *param_1)
 
 #include "common.h"
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_8017ED28(void *a0) {
     Blk8 buf1;
@@ -573,7 +568,6 @@ void func_8017EDF8(s32 param_1, s32 param_2)
 }
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_8017EFB4(s32 param_1) {
     s32 k;

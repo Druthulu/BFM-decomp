@@ -580,7 +580,6 @@ void func_8017D7B4(void) {
 
 
 void func_8017D900(s32 param_1) {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
     u8 *self = (u8 *)param_1;
     s16 sp10[3];
@@ -862,7 +861,6 @@ void func_8017E464(s32 param_1) {
        func_8017E6A4()/func_8017EAE4(s32)/D_801A10xx at file scope above the
        INCLUDE_ASM, and defines func_8017E850(s32,s32)/func_8017EAB0(s32)
        BELOW it -- so every spelling here is the TU's own (law 2). */
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
     s32 p;
     s32 *q;
@@ -1038,7 +1036,6 @@ void func_8017E840(void *a0) {
 
 
 void func_8017E850(s32 arg0, s32 arg1) {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     extern u16 D_80126980[0];
 
     s32 self = arg0;
@@ -1415,7 +1412,6 @@ done:
 }
 
 void func_8017F554(s32 *p) {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *q;
 
     q = &guess_g_PlayerActor;
@@ -1455,7 +1451,6 @@ void func_8017F6A4(void *a0) {
 }
 
 void func_8017F724(s32 *p) {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *q;
 
     q = &guess_g_PlayerActor;
@@ -1495,7 +1490,6 @@ void func_8017F874(void *a0) {
 }
 
 void func_8017F8F4(s32 *p) {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *q;
 
     q = &guess_g_PlayerActor;
@@ -1535,7 +1529,6 @@ void func_8017FA44(void *a0) {
 }
 
 void func_8017FAC4(s32 *p) {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *q;
 
     q = &guess_g_PlayerActor;
@@ -1575,7 +1568,6 @@ void func_8017FC14(void *a0) {
 }
 
 void func_8017FC94(s32 *p) {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *q;
 
     q = &guess_g_PlayerActor;
@@ -1620,7 +1612,6 @@ void func_8017FE64(s32 *p) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *q;
 
     q = &guess_g_PlayerActor;
@@ -1670,7 +1661,6 @@ void func_8017FF80(void *a0) {
 
 void func_8018000C(s32 *p) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *q;
 
     q = &guess_g_PlayerActor;
@@ -1706,7 +1696,6 @@ void func_801800D8(s32 arg0) {
 
 void func_80180164(s32 *p) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *q;
 
     q = &guess_g_PlayerActor;
@@ -1791,7 +1780,6 @@ void func_801802EC(void *param_1) {
 
 void func_801803B8(s32 *p) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *q;
 
     q = &guess_g_PlayerActor;
@@ -1827,7 +1815,6 @@ void func_80180484(s32 arg0) {
 
 void func_80180510(s32 *p) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *q;
 
     q = &guess_g_PlayerActor;
@@ -1912,7 +1899,6 @@ void func_80180698(void *param_1) {
 
 void func_80180764(s32 *p) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *q;
 
     q = &guess_g_PlayerActor;
@@ -1950,7 +1936,6 @@ s32 arg0;
 
 void func_801808BC(s32 *p) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *q;
 
     q = &guess_g_PlayerActor;
@@ -1989,7 +1974,6 @@ void func_80180988(s32 arg0) {
 
 void func_80180A14(s32 *p) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *q;
 
     q = &guess_g_PlayerActor;
@@ -2063,7 +2047,6 @@ void func_80180BD0(s32 arg0) {
 
 void func_80180CDC(s32 *p) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *q;
 
     q = &guess_g_PlayerActor;
@@ -2135,7 +2118,6 @@ void func_80180E84(s32 a0)
 
 void func_80180F84(s32 *p) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *q;
 
     q = &guess_g_PlayerActor;
@@ -2208,7 +2190,6 @@ void func_8018112C(s32 a0)
 
 void func_8018122C(s32 *p) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *q;
 
     q = &guess_g_PlayerActor;
@@ -2281,7 +2262,6 @@ void func_801813D4(s32 a0)
 
 void func_801814D4(s32 *p) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *q;
 
     q = &guess_g_PlayerActor;
@@ -2353,7 +2333,6 @@ void func_8018167C(s32 a0)
 
 void func_8018177C(s32 *p) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *q;
 
     q = &guess_g_PlayerActor;
@@ -2414,7 +2393,6 @@ void func_80181928(s32 arg0) {
 
 void func_801819D8(s32 *p) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *q;
 
     q = &guess_g_PlayerActor;
@@ -2476,7 +2454,6 @@ void func_80181B84(s32 arg0) {
 
 void func_80181C38(s32 *p) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *q;
 
     q = &guess_g_PlayerActor;
@@ -2514,7 +2491,6 @@ void func_80181D4C(s32 arg0) {
 
 void func_80181DBC(s32 *p) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *q;
 
     q = &guess_g_PlayerActor;
@@ -2554,7 +2530,6 @@ void func_80181ED0(s32 arg0) {
 
 void func_80181F40(s32 *p) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *q;
 
     q = &guess_g_PlayerActor;
@@ -2596,7 +2571,6 @@ void func_80182054(void *a0) {
 
 void func_801820C0(s32 *p) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *q;
 
     q = &guess_g_PlayerActor;
@@ -2750,7 +2724,6 @@ s32 func_801823B8(void *a0, s32 a1, void *a2) {
 
 void func_80182490(s32 *p) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *q;
 
     q = &guess_g_PlayerActor;

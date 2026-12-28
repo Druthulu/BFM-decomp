@@ -1923,7 +1923,6 @@ void func_8018A194(void *a0)
  */
 #include "common.h"
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 func_800132BC(void *a0, void *a1);
 
 s32 func_8018A3CC(s32 arg0, u16 arg1) {

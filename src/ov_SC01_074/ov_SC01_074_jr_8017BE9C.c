@@ -494,7 +494,7 @@ void func_8017DC3C(void) {
     func_8012A094(&guess_g_MainCamera);
     D_801269E4 = 0x5A;
     func_8017DD1C(&guess_g_MainCamera);
-    *(Blk8_dc3c *)&D_801274E8 = *(Blk8_dc3c *)&guess_g_CameraFollowPos;
+    *(Blk8_dc3c *)&D_801274E8 = guess_g_CameraFollowPos;
     D_801269E4 = 0x5A;
 }
 
@@ -511,7 +511,7 @@ void func_8017DD58(s32 a0) {
     s16 t1;
     s16 t2;
 
-    *(Blk8_dd58 *)&guess_g_CameraFollowPos = *(Blk8_dd58 *)&D_80182234;
+    guess_g_CameraFollowPos = *(Blk8_dd58 *)&D_80182234;
 
     t1 = CAST_SIGN(u16, a0, 0x20) - 5;
     ((Unkstruct_80126948 *)a0)->unk20.s = t1;
@@ -537,7 +537,7 @@ void func_8017DD58(s32 a0) {
 
 void func_8017DE0C(s32 param_1) {
     if (((Unkstruct_80126948 *)param_1)->unk9C.v0.unk9C != 0) {
-        *(Blk8_dd58 *)&D_801274E8 = *(Blk8_dd58 *)&guess_g_CameraFollowPos;
+        *(Blk8_dd58 *)&D_801274E8 = guess_g_CameraFollowPos;
         ((Unkstruct_80126948 *)param_1)->unk9C.v0.unk9C += -1;
     }
     func_8017DE88(param_1, &D_801274E8);

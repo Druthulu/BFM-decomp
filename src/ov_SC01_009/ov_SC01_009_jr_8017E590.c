@@ -380,7 +380,7 @@ s32 func_8017EB08(s16 menu, s16 sel) {
     case 4:
         if (sel != 2) {
             if (sel != 0) {
-                if (progress < 10 || (s16)D_8011515A == 0x100) {
+                if (progress < 10 || D_8011515A == 0x100) {
                     D_801F32B8 = D_801EEF68;
                     guess_RequestSound(1119, 0);
                     break;
@@ -858,7 +858,6 @@ void func_8017F8E4(void *a0) {
 }
 
 s32 func_8017F900(void *a0) {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s16 pos[3];
     s32 old;
 

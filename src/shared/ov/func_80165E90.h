@@ -1,6 +1,5 @@
 /* func_80165E90 — shared body (overlay slot 0x80128158, h_exact 3b09d941). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 void func_80165E90(void) {
     Unkstruct_80126B58 *s1 = (Unkstruct_80126B58 *)((s32)&guess_g_PlayerActor);

@@ -11,7 +11,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 guess_TestGameFlag(s32 arg);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32 a0);
@@ -283,7 +282,7 @@ void func_8017F4C4(void) {
     guess_g_MainCameraRefOffsetTargetZ = 0;
     guess_SetMainCameraHandler((s32)func_8017F724, 0);
     func_8012A094((s32)((u8 *)guess_g_MainCamera));
-    *(UShortBlk_F4C4 *)&D_801274E8 = *(UShortBlk_F4C4 *)&guess_g_CameraFollowPos;
+    *(UShortBlk_F4C4 *)&D_801274E8 = guess_g_CameraFollowPos;
     func_8017F724((void *)((u8 *)guess_g_MainCamera));
 }
 
@@ -305,7 +304,7 @@ void func_8017F590(void) {
     guess_g_MainCameraRefOffsetTargetZ = 0;
     guess_SetMainCameraHandler((s32)func_8017F724, 1);
     func_8012A094((s32)((u8 *)guess_g_MainCamera));
-    *(UnalignedShortBlock *)&D_801274E8 = *(UnalignedShortBlock *)&guess_g_CameraFollowPos;
+    *(UnalignedShortBlock *)&D_801274E8 = guess_g_CameraFollowPos;
     func_8017F724((void *)((u8 *)guess_g_MainCamera));
 }
 
@@ -326,7 +325,7 @@ void func_8017F658() {
     guess_g_MainCameraRefOffsetTargetZ = 0;
     guess_SetMainCameraHandler((s32)func_8017F724, 0);
     func_8012A094((s32)((u8 *)guess_g_MainCamera));
-    *(UShortBlk_F4C4 *)&D_801274E8 = *(UShortBlk_F4C4 *)&guess_g_CameraFollowPos;
+    *(UShortBlk_F4C4 *)&D_801274E8 = guess_g_CameraFollowPos;
     func_8017F724((void *)((u8 *)guess_g_MainCamera));
 }
 
@@ -339,7 +338,6 @@ void func_8017F658() {
 
 #include "common.h"
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_8017F760(s32 a0)
 {
@@ -357,7 +355,7 @@ void func_8017F760(s32 a0)
     }
     *(s32 *)(a0 + 0x14) = D_8018B62C[*(u8 *)(a0 + 5)];
 
-    sp10 = *(UShortBlk_F760 *)&guess_g_CameraFollowPos;
+    sp10 = guess_g_CameraFollowPos;
     ang = ratan2(sp10.vx, sp10.vz) & 0xFFF;
 
     if ((sp10.vx >= 0x601 && sp10.vx <= 0x8FF) && (sp10.vz >= -0x23F && sp10.vz <= 0x11F)) {

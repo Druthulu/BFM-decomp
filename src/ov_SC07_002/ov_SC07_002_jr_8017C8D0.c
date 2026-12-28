@@ -1354,7 +1354,6 @@ void func_8017F9EC(void) {
 
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 /* $v0 at exit: result of func_8012A62C; no byte-neutral return: `return 0;` moved `move v0,zero` at +0xA0, ov_SC07_002 objdump */
 s32 func_8017FA94(void)
@@ -1401,7 +1400,6 @@ void func_8017FB84(s32 a0) {
 
 
 void func_8017FBD0(s32 s0) {
-    extern SVfbd0 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 
     SVfbd0 base;
     SVfbd0 target;
@@ -1425,7 +1423,6 @@ void func_8017FBD0(s32 s0) {
 
 void func_8017FCA8(s32 a0)
 {
-    extern s16 guess_g_CameraFollowPos[4]; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 
     PosFCA8 cur;
     PosFCA8 target;
@@ -1435,7 +1432,7 @@ void func_8017FCA8(s32 a0)
     s16 va;
     s16 vb;
 
-    cur = *(PosFCA8 *) guess_g_CameraFollowPos;
+    cur = guess_g_CameraFollowPos;
     ret = func_8012E544(0x306);
     if (ret != 0) {
         guess_CopyVec3HighHalves(ret + 4, (s32 *) &target);
@@ -1459,7 +1456,7 @@ void func_8017FCA8(s32 a0)
         ret = ((clamped * 800) / 0x300) + 0x190;
         *(s32 *) (a0 + 0x14) = (s16) ret;
     } else {
-        target = *(PosFCA8 *) guess_g_CameraFollowPos;
+        target = guess_g_CameraFollowPos;
     }
 
     func_80181394(a0, &cur, ratan2(cur.vx - target.vx, cur.vz - target.vz) & 0xfff);
@@ -1476,7 +1473,6 @@ void func_8017FE78(s32 a0) {
 
 
 void func_8017FEC4(s32 s0) {
-    extern SVfec4 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 
     SVfec4 base;
     SVfec4 target;
@@ -1494,18 +1490,17 @@ void func_8017FEC4(s32 s0) {
 
 
 void func_8017FF84(s32 s1) {
-    extern s16 guess_g_CameraFollowPos[4]; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 
     SVff84 base;
     SVff84 target;
     s32 ret;
 
-    base = (*(SVff84 *)guess_g_CameraFollowPos);
+    base = guess_g_CameraFollowPos;
     ret = func_8012E544(0x306);
     if (ret != 0) {
         guess_CopyVec3HighHalves(ret + 4, (s32 *)&target);
     } else {
-        target = (*(SVff84 *)guess_g_CameraFollowPos);
+        target = guess_g_CameraFollowPos;
     }
     func_80181394(s1, &base, ratan2(base.vx - target.vx, base.vz - target.vz) & 0xfff);
 }
@@ -1522,7 +1517,6 @@ void func_80180044(s32 a0) {
 
 void func_80180090(s32 a0)
 {
-    extern SV180090 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 
     SV180090 base;
     SV180090 target;
@@ -1557,7 +1551,6 @@ void func_80180090(s32 a0)
 
 void func_80180248(s32 s0)
 {
-    extern s16 guess_g_CameraFollowPos[4]; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 
     SVfbd0 pos;
     s32 ret;
@@ -1566,7 +1559,7 @@ void func_80180248(s32 s0)
     if (ret != 0) {
         guess_CopyVec3HighHalves(ret + 4, (s32 *)&pos);
     } else {
-        pos = (*(SVfbd0 *)guess_g_CameraFollowPos);
+        pos = guess_g_CameraFollowPos;
     }
     switch (D_8019F038) {
     case 0:
@@ -1735,18 +1728,17 @@ void func_801808E0(s32 param_1, s32 param_2)
 /* $v0 at exit: result of func_80181394; no byte-neutral return: `return 0;` moved `move v0,zero` at +0xA8, ov_SC07_002 objdump */
 s32 func_8018094C(s32 s1)
 {
-    extern s16 guess_g_CameraFollowPos[4]; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 
     SVfbd0 base;
     SVfbd0 target;
     s32 ret;
 
-    base = (*(SVfbd0 *)guess_g_CameraFollowPos);
+    base = guess_g_CameraFollowPos;
     ret = func_8012E544(0x306);
     if (ret != 0) {
         guess_CopyVec3HighHalves(ret + 4, (s32 *)&target);
     } else {
-        target = (*(SVfbd0 *)guess_g_CameraFollowPos);
+        target = guess_g_CameraFollowPos;
     }
     func_80181394(s1, &base, ratan2(base.vx - target.vx, base.vz - target.vz) & 0xfff);
 }
@@ -1758,18 +1750,17 @@ s32 func_8018094C(s32 s1)
 
 /* $v0 at exit: result of func_80181394; no byte-neutral return: `return 0;` moved `move v0,zero` at +0xA8, ov_SC07_002 objdump */
 s32 func_80180A2C(s32 s1) {
-    extern s16 guess_g_CameraFollowPos[4]; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 
     SVfbd0 base;
     SVfbd0 target;
     s32 ret;
 
-    base = (*(SVfbd0 *)guess_g_CameraFollowPos);
+    base = guess_g_CameraFollowPos;
     ret = func_8012E544(0x306);
     if (ret != 0) {
         guess_CopyVec3HighHalves(ret + 4, (s32 *)&target);
     } else {
-        target = (*(SVfbd0 *)guess_g_CameraFollowPos);
+        target = guess_g_CameraFollowPos;
     }
     func_80181394(s1, &base, ratan2(base.vx - target.vx, base.vz - target.vz) & 0xfff);
 }
@@ -1780,18 +1771,17 @@ void func_80180AEC(void) {
 
 
 void func_80180B0C(s32 s1) {
-    extern s16 guess_g_CameraFollowPos[4]; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 
     SVfbd0 base;
     SVfbd0 target;
     s32 ret;
 
-    base = (*(SVfbd0 *)guess_g_CameraFollowPos);
+    base = guess_g_CameraFollowPos;
     ret = func_8012E544(0x306);
     if (ret != 0) {
         guess_CopyVec3HighHalves(ret + 4, (s32 *)&target);
     } else {
-        target = (*(SVfbd0 *)guess_g_CameraFollowPos);
+        target = guess_g_CameraFollowPos;
     }
     func_80181394(s1, &base, ratan2(base.vx - target.vx, base.vz - target.vz) & 0xfff);
 }
@@ -1826,18 +1816,17 @@ void func_80180BCC(s32 a0) {
  * ov_SC07_002_jr_8017C8D0.c is cc1 rc=0 with 0 masked diffs for this function.
  */
 void func_80180BEC(s32 s1) {
-    extern s16 guess_g_CameraFollowPos[4]; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 
     SVfbd0 base;
     SVfbd0 target;
     s32 ret;
 
-    base = (*(SVfbd0 *)guess_g_CameraFollowPos);
+    base = guess_g_CameraFollowPos;
     ret = func_8012E544(0x306);
     if (ret != 0) {
         guess_CopyVec3HighHalves(ret + 4, (s32 *)&target);
     } else {
-        target = (*(SVfbd0 *)guess_g_CameraFollowPos);
+        target = guess_g_CameraFollowPos;
     }
     func_80181394(s1, &base, ratan2(base.vx - target.vx, base.vz - target.vz) & 0xfff);
 }
@@ -1850,18 +1839,17 @@ void func_80180CAC(void) {
 #include "common.h"
 
 void func_80180CCC(s32 s1) {
-    extern s16 guess_g_CameraFollowPos[4]; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 
     SVfbd0 base;
     SVfbd0 target;
     s32 ret;
 
-    base = (*(SVfbd0 *)guess_g_CameraFollowPos);
+    base = guess_g_CameraFollowPos;
     ret = func_8012E544(0x306);
     if (ret != 0) {
         guess_CopyVec3HighHalves(ret + 4, (s32 *)&target);
     } else {
-        target = (*(SVfbd0 *)guess_g_CameraFollowPos);
+        target = guess_g_CameraFollowPos;
     }
     func_80181394(s1, &base, ratan2(base.vx - target.vx, base.vz - target.vz) & 0xfff);
 }
@@ -1872,7 +1860,6 @@ void func_80180CCC(s32 s1) {
 
 
 
-extern s16 guess_g_CameraFollowPos[4]; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 
 /* $v0 at exit: result of func_80180F7C; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x1B0, ov_SC07_002 objdump */
 s32 func_80180DAC(s32 a0)
@@ -1885,7 +1872,7 @@ s32 func_80180DAC(s32 a0)
     s16 ang;
     s32 sc;
 
-    cur = *(Pos *) guess_g_CameraFollowPos;
+    cur = guess_g_CameraFollowPos;
     ret = func_8012E544(0x306);
     if (ret != 0) {
         guess_CopyVec3HighHalves(ret + 4, (s32 *) &target);
@@ -1907,7 +1894,7 @@ s32 func_80180DAC(s32 a0)
         *(s32 *) (a0 + 0x14) = (s16) sc;
         *(s16 *) (a0 + 0x30) = ang;
     } else {
-        target = *(Pos *) guess_g_CameraFollowPos;
+        target = guess_g_CameraFollowPos;
     }
 
     cur.vx = (cur.vx + target.vx) / 2;
@@ -3870,7 +3857,6 @@ void func_801849AC(s32 arg0)
 
     extern s32 D_800A5E60;
     extern s32 D_800A651C;
-    extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
     extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
     Blk32_8018AA98_801849AC m;                    /* sp+0x10 */
@@ -3945,7 +3931,7 @@ void func_801849AC(s32 arg0)
                                    (*bidx * 20)), 0x40) & 0xFFFFFF);
     ot = CAST_ALIAS(s32, (u8 *)&D_800A651C, (*bidx * 20));
     ((PrimTag *)(ot + 0x40))->w = (((PrimTag *)(ot + 0x40))->w & 0xFF000000) | ((u32)p & 0xFFFFFF);
-    func_80016638(&guess_g_OrderingTables[*bidx * 20], 0x10, 1);
+    func_80016638(&guess_g_OrderingTables[*bidx], 0x10, 1);
 }
 
 
@@ -4264,8 +4250,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 void func_80185150(s32 a0) {
 
     extern u8 *D_800A5E60;
-    extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
 
     s32 m[8];       /* sp+0x10 */
     u8 sv[8];       /* sp+0x30 */
@@ -4329,9 +4313,9 @@ void func_80185150(s32 a0) {
 
         /* addPrim(&D_800A651C[bp->h].a[0x10], q) */
         ((PTag_8018B23C_80185150 *)q)->b.addr =
-            ((PTag_8018B23C_80185150 *)(((s32)aOrderingTables[bp->h].unk4.v0.org) + 0x40))->b.addr;
-        ((PTag_8018B23C_80185150 *)(((s32)aOrderingTables[bp->h].unk4.v0.org) + 0x40))->b.addr = (u32)q;
-        func_80016638(&guess_g_OrderingTables[bp->h * 20], 0x10, 1);
+            ((PTag_8018B23C_80185150 *)(((s32)guess_g_OrderingTables[bp->h].unk4.v0.org) + 0x40))->b.addr;
+        ((PTag_8018B23C_80185150 *)(((s32)guess_g_OrderingTables[bp->h].unk4.v0.org) + 0x40))->b.addr = (u32)q;
+        func_80016638(&guess_g_OrderingTables[bp->h], 0x10, 1);
     }
 }
 

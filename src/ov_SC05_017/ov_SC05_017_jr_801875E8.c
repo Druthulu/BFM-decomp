@@ -239,7 +239,6 @@ extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
 void func_80187DEC(void)
 {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
     extern s32 D_801B93CC;
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every

@@ -40,7 +40,6 @@ void func_80180A64(s32 param_1)
 
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern unsigned char D_8018E68C[];
 extern unsigned char D_801A648C[];
 

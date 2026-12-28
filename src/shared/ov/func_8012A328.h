@@ -4,10 +4,8 @@ void func_8012A328(void)
 {
     extern s8 D_801152C0;
     extern u8 aD801152C0_u __asm__("D_801152C0");
-    extern s16 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     extern s16 D_80126942;
     extern s16 D_80126944;
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     Unkstruct_80126B58 *p = &guess_g_PlayerActor;
     s16 *q;
     s32 a, b;
@@ -24,6 +22,6 @@ void func_8012A328(void)
         s16 *r = &D_80126942;
         *r = func_80012F74(*r, D_80126CAE, 4, 1);
     }
-    guess_g_CameraFollowPos = p->unk154.u.vx;
+    guess_g_CameraFollowPos.vx = p->unk154.u.vx;
     D_80126944 = p->unk154.u.vz;
 }

@@ -9,7 +9,6 @@
                  /* 0x08 */
      /* 0x20 */
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
@@ -1551,7 +1550,6 @@ void func_8018112C(void) {
  * match_one; the host TU already includes engine_core.h and has the real MATRIX/SVECTOR types.
  * Layout: m[3][3] (18B) + 2B pad + t[3] s32 (12B) = 0x20; vx/vy/vz/pad s16 = 8B. */
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 /* $v0 at exit: lh $v0, 0x3C($sp) at ov_SC03_006:0x801813F4; no byte-neutral return: `return 0;` moved `lh v1,60(sp)` at +0x1CC, ov_SC03_006 objdump */
 s32 func_80181228(s32 param_1)
@@ -4479,7 +4477,6 @@ void func_80186140(s32 a0)
 
 #include "common.h"
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 s32 func_801861D8(void *arg0) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
@@ -4543,7 +4540,6 @@ s32 func_801861D8(void *arg0) {
  * vertex-pair pointers (D_801C5B74 / D_801C5B74+0x20), same
  * func_80135888 hit test. */
 
-extern Unkstruct_80126B58 guess_g_PlayerActor;                                     /* TU:52   verbatim */ // Names ledger: config/names.tsv guess_g_PlayerActor
 extern void RotTransSV(void *a0, void *a1, void *a2);      /* TU:3111 verbatim */
 
 /* neither is declared anywhere in this TU; func_80020DA4 takes the
@@ -5081,7 +5077,6 @@ void func_801871CC(void *a0) {
 
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 #define SHARED_FN func_8018720C
 #include "../shared/ov/cls_7d0cdae03069.h"

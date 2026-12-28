@@ -17,7 +17,6 @@ void func_80185C98(void) {
     extern s16 guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
     extern s32 D_80115134;
     extern u8  guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
-    extern u16 D_8011515A;
     extern s32 D_801E23CC[];
     extern u16 D_801E23E4;
     extern u16 D_801E23EC;
@@ -263,7 +262,6 @@ void func_80185C98(void) {
 
 /* phase 2 — mode dispatch */
 extern s32 guess_TestGameFlag(s32);
-extern s16 D_8011515A;
 
 /* phase 3 — item name + quantity render */
 extern u8   D_8010EDE8[];   /* stride 12, +0 = char *name  */

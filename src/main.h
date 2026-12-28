@@ -22,13 +22,11 @@ extern s32 D_800A5E90[][4];
 extern u8 D_800A5E94[][16];
 extern u8 D_800A5E95[][16];
 extern u8 D_800A5E96[][16];
-extern GsOT guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
 extern u16 D_800A6588[];
 extern u8 D_800AA60C[];
 extern u32 D_800AE610;
 extern s32 D_800AE6A8;
 extern s32 cdFileLocTable[][2]; /* {CdlLOC pos; u32 size} per sub-file, 8B stride */
-extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 extern u16 D_800AF7CE;
 extern s16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern u16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex

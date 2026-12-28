@@ -1,6 +1,5 @@
 /* the pad switches the camera between two values (+0x14, index +0x5); then as camera_ease_and_place, without the yaw. The including site defines SHARED_FN. */
 void SHARED_FN(Unkstruct_80126948 *a0, s16 *pos) {
-    extern Unkstruct_80126B58 guess_g_PlayerActor;
     MATRIX mat;
     SVECTOR in;
     SVECTOR out;

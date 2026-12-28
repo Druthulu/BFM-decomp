@@ -8,7 +8,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
  /* 0x1D0 */
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern Unkstruct_80126B58 guess_g_PlayerActor;                        /* TU:7037 house spelling; base taken as (u8 *)& like TU:7059 */ // Names ledger: config/names.tsv guess_g_PlayerActor
 
 /* func_801813BC — ov_SC03_105 boss/actor state machine, 331 ins.
  * switch on *(u16*)(a0+0x34), 11 arms (jtbl_801B81B4); arm 0 FALLS THROUGH to arm 10,
@@ -43,7 +42,6 @@ extern Unkstruct_80126B58 guess_g_PlayerActor;                        /* TU:7037
  */
 #include "common.h"
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern void func_80183F0C(void *a0);
 
 void func_801813BC(s32 a0) {

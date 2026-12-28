@@ -4,7 +4,6 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80147364(u16, s32);
@@ -1215,7 +1214,6 @@ void func_80182E70(s32 param_1)
 #undef SHARED_FN
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 void func_80182D54(void *a0);
 
 void func_801831F0(s32 *a0) {
@@ -1227,7 +1225,6 @@ void func_801831F0(s32 *a0) {
 }
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_80183248(s32 arg0) {
     if (func_80172688(&guess_g_PlayerActor) == 0) {
@@ -1420,7 +1417,6 @@ void func_801836B0(void *a0) {
 
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 #define SHARED_FN func_801836F0
 #include "../shared/ov/cls_7d0cdae03069.h"

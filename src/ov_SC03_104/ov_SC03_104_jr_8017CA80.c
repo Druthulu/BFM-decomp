@@ -11,7 +11,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
@@ -391,8 +390,6 @@ void func_8018136C(void) {
 
 
 void func_80181440(s32 a0) {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern s16 guess_g_CameraFollowPos[4]; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_80181440 sp10;
     u8 t;
     s16 v0, v1, lim;
@@ -402,7 +399,7 @@ void func_80181440(s32 a0) {
         *(u8 *)(a0 + 5) = t;
         *(s32 *)(a0 + 0x14) = D_8018E7F4[t];
     }
-    sp10 = *(Blk8_80126940_80181440 *)guess_g_CameraFollowPos;
+    sp10 = guess_g_CameraFollowPos;
 
     lim = -0x40;
     v0 = sp10.vx;
@@ -427,8 +424,6 @@ void func_80181440(s32 a0) {
 
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern s16 guess_g_CameraFollowPos[4]; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 
 void func_80181528(s32 a0) {
     s16 buf[4];
@@ -440,7 +435,7 @@ void func_80181528(s32 a0) {
         *(s32 *)(a0 + 0x14) = D_8018E7F8[t];
     }
 
-    *(ElemK *)buf = *(ElemK *)guess_g_CameraFollowPos;
+    *(ElemK *)buf = guess_g_CameraFollowPos;
     buf[0] = 0;
     buf[1] = -0x82;
     buf[2] = -0x5A0;

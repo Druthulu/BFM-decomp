@@ -9,7 +9,6 @@
                  /* 0x08 */
      /* 0x20 */
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80147364(u16, s32);
@@ -27,7 +26,6 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80178BF8(void);
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 #include "../shared/ov/func_8017A4AC.h"
 
@@ -1517,7 +1515,6 @@ void func_8017E474(void) {
 
 void func_8017E54C(s32 a0) {
 
-    extern Blk8_80126940_8017E54C guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017E54C sp10;
 
     sp10 = guess_g_CameraFollowPos;
@@ -5877,7 +5874,6 @@ void func_801865BC(void *a0) {
     guess_SetGameFlag(D_801AECB8[idx], 1);
 }
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 #define SHARED_FN func_801865FC
 #include "../shared/ov/cls_7d0cdae03069.h"
 #undef SHARED_FN

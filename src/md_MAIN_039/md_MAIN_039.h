@@ -5,7 +5,6 @@
 #include "game.h"
 
 extern u8 D_80078EC1;
-extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 extern SVECTOR D_800CAE0C;
 extern void (*D_800CBE34[])(void);
 extern void (*D_800CBE40[])(void);

@@ -440,7 +440,6 @@ void func_8017DFB4(void) {
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern SVECTOR_8016E7C8 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 extern u16 D_80126942;
 
 void func_8017E088(s32 arg0) {

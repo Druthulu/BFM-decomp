@@ -13,7 +13,6 @@ extern s32 guess_TestGameFlag(s32);
 extern s16 guess_g_BackgroundLayerPriority[]; // Names ledger: config/names.tsv guess_g_BackgroundLayerPriority
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_8017DB90(s32 d)
 {
@@ -849,7 +848,6 @@ extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_D
 
 void func_8017F074(void *arg0)
 {
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
     u8 *p = (u8 *)arg0;
     Fade_8017F074 *e;
     u8 *prim;
@@ -905,7 +903,7 @@ void func_8017F074(void *arg0)
         *(s16 *)(prim + 0x16) = 120;            /* y3 */
         *(s16 *)(prim + 0x14) = 160;            /* x3 */
         *(u8 *)(prim + 7) = 0x2A;               /* POLY_F4, semi-transparent */
-        AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + (e->f2 * 4), prim);
+        AddPrim(((s32)guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + (e->f2 * 4), prim);
         func_8012E28C(e->f2, e->f0);
     }
 }

@@ -11,7 +11,6 @@ extern u16 g_PlayerHp;
 extern u16 D_80078EB8;
 extern u8 D_80078EC1;
 extern s32 D_800A2E20;
-extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
 extern u8 D_800AA60C[];
 extern s32 D_800AE6A8;
 extern Unkstruct_80180CD4 cdFileLocTable[];
@@ -30,7 +29,6 @@ extern E4 guess_g_MenuPanelSlide[]; // Names ledger: config/names.tsv guess_g_Me
 extern u8 *guess_g_MenuPacketBases; // Names ledger: config/names.tsv guess_g_MenuPacketBases
 extern s16 D_801152BA;
 extern void (*D_8011DB24)(void);
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern u8 D_80159698;
 
 extern void guess_ZeroMemory(void *, s32);

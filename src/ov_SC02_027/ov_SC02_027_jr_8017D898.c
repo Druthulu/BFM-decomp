@@ -11,7 +11,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
@@ -401,11 +400,9 @@ void func_8017F1E4(void) {
 
 /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy (cookbook §48-C2) */
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_8017F2B8(s32 a0) {
 
-    extern Blk8_80126940_8017D6D0_8017F2B8 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017D6D0_8017F2B8 sp10;
     u8 t;
     s16 lim;
@@ -449,7 +446,6 @@ void func_8017F2B8(s32 a0) {
 
 void func_8017F3E8(s32 a0) {
 
-    extern Blk8_80126940_8017D6D0_8017F3E8 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017D6D0_8017F3E8 sp10;
     u8 t;
 
@@ -467,7 +463,6 @@ void func_8017F3E8(s32 a0) {
 
 /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy (cookbook §48-C2) */
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 /* @class: regalloc — MATCH (99 ins). Three coupled levers, all cookbook:
  *  1. §156 MERGE pole: ONE `s16 lim` scratch carries -0x540 AND both tail clamps.
@@ -488,7 +483,6 @@ extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv
 
 void func_8017F498(s32 a0) {
 
-    extern Blk8_80126940_8017D6D0_8017F498 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017D6D0_8017F498 sp10;
     u8 t;
     s16 lim;
@@ -545,7 +539,6 @@ void func_8017F498(s32 a0) {
 
 void func_8017F624(s32 a0) {
 
-    extern Blk8_80126940_8017D6D0_8017F624 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017D6D0_8017F624 sp10;
     u8 t;
 
@@ -564,8 +557,6 @@ void func_8017F624(s32 a0) {
 
 void func_8017F6D4(s32 a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017D6D0_8017F6D4 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017D6D0_8017F6D4 sp10;
     u8 t;
 
@@ -582,8 +573,6 @@ void func_8017F6D4(s32 a0) {
 
 void func_8017F780(s32 a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017D6D0_8017F6D4 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017D6D0_8017F6D4 sp10;
     u8 t;
     s16 lim;
@@ -608,8 +597,6 @@ void func_8017F780(s32 a0) {
 
 void func_8017F858(s32 a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017D6D0_8017F6D4 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017D6D0_8017F6D4 sp10;
     u8 t;
     s16 lim;
@@ -798,7 +785,6 @@ void func_8017FFB4(void *a0)
 
 
 extern unsigned short D_801270C0; extern s16 aD801270C0_s __asm__("D_801270C0");
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
@@ -2248,7 +2234,6 @@ void func_80182AA4(void *a0) {
 
 #include "common.h"
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_80182AFC(s32 arg0)
 {
@@ -2310,7 +2295,6 @@ void func_80182AFC(s32 arg0)
 
 void func_80182C78(s32 a0)
 {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     void (*fn)(void);
 
     func_8013C9C4(&D_8018B9C0);
@@ -2337,7 +2321,6 @@ void func_80182C78(s32 a0)
 /* guess_g_PlayerActor already declared in TU (src/ov_SC02_027/ov_SC02_027_jr_8017D898.c:55) as `extern s32`.
  * Accessed here as a small header struct: u16 state @+0x0, u16 field @+0xA. Raw form kept, cast
  * at each use site per law 4. */
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 /* guess_g_PlayerPosX is declared file-scope in the TU as `extern u16` and read via `lh` (signed) at every
  * use site elsewhere in this TU (e.g. TU:1789 + the s16* cast pattern near TU:4217/6431). */

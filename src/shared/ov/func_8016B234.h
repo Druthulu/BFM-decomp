@@ -1,7 +1,6 @@
 /* func_8016B234: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 void func_8016B234(Unkstruct_8011D030 *param_1) {
 
-    extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
     short input[3];
     S16F18 prim;
     s32 tail[1]; /* T21.c18: frame tail of the 0x40 request (never touched) */

@@ -9,7 +9,6 @@
                  /* 0x08 */
      /* 0x20 */
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern u8 D_80126B5C;
@@ -451,7 +450,6 @@ void func_8017DB84(void)
  * zero risk of colliding with the host's globals at integration time). Layout: m[3][3] (18B) + 2B
  * pad + t[3] s32 (12B) = 0x20; vx/vy/vz/pad s16 = 8B. */
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_8017DBC4(int param_1, short *param_2) {
     MATRIX_8017DBC4 m1;
@@ -649,7 +647,6 @@ void func_8017E3A8(s32 a0) {
 
 extern volatile s32 D_801270C8;
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_8017E414(s32 arg0) {
     s32 *pa;

@@ -11,7 +11,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 guess_TestGameFlag(s32 arg);
 extern SVECTOR D_80126BE0[];
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
@@ -311,10 +310,9 @@ void func_8017F66C(void) {
    (lines 3506 / 6304) with exactly these signatures; forward-declared here. */
 
 /* TU already declares guess_g_PlayerActor as scalar s32 (used elsewhere as &guess_g_PlayerActor) */
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 /* Not declared anywhere in the destination TU; typed by access width (law 2). */
-extern s16 guess_g_CameraFollowPos[]; /* Names ledger: config/names.tsv guess_g_CameraFollowPos */ /* lhu/lh/sh at +0 and +4 off ONE $s3 base: must be an
+/* Names ledger: config/names.tsv guess_g_CameraFollowPos */ /* lhu/lh/sh at +0 and +4 off ONE $s3 base: must be an
                              array so +4 rides guess_g_CameraFollowPos's own relocation and
                              emits no second lui. */
 
@@ -331,9 +329,9 @@ void func_8017F768(s32 a0) {
         *(s32 *)(a0 + 0x14) = D_8018E1E0[t];
     }
 
-    pt[0] = guess_g_CameraFollowPos[0];
+    pt[0] = guess_g_CameraFollowPos.vx;
     pt[1] = 0;
-    pt[2] = guess_g_CameraFollowPos[2];
+    pt[2] = guess_g_CameraFollowPos.vz;
 
     dist = func_80013294((void *)&D_8018E1D0, (void *)pt);
 
@@ -348,7 +346,7 @@ void func_8017F768(s32 a0) {
     } else {
         *(s16 *)(a0 + 0x22) = 0;
 
-        angle = ratan2((s32)guess_g_CameraFollowPos[0] << 16, (s32)guess_g_CameraFollowPos[2] << 16) & 0xFFF;
+        angle = ratan2((s32)guess_g_CameraFollowPos.vx << 16, (s32)guess_g_CameraFollowPos.vz << 16) & 0xFFF;
         dir = angle;
 
         *(s16 *)(a0 + 0x20) = 0x1C7;
@@ -370,16 +368,16 @@ void func_8017F768(s32 a0) {
 
             func_801898A4(angle, tmp, tmp);
 
-            guess_g_CameraFollowPos[0] = (s16)tmp[0] >> 3;
+            guess_g_CameraFollowPos.vx = (s16)tmp[0] >> 3;
             D_80126942 = (s16)tmp[1] >> 3;
-            guess_g_CameraFollowPos[2] = (s16)tmp[2] >> 3;
+            guess_g_CameraFollowPos.vz = (s16)tmp[2] >> 3;
         }
     }
 
     D_801274EA = dir;
     ret = func_80012DBC((s32)D_801EF9F0, dir, 0x14, 1);
     D_801EF9F0 = (s16)ret;
-    func_8017F92C(a0, (s16)ret, guess_g_CameraFollowPos);
+    func_8017F92C(a0, (s16)ret, &guess_g_CameraFollowPos);
 }
 
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
@@ -1048,7 +1046,6 @@ s32 func_80180CEC(s32 param_1, s32 param_2) {
  */
 
 extern s32 gVecX __asm__("D_80126B5C");
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_80180D8C(s32 param_1) {
     s32 in[4];
@@ -2204,7 +2201,6 @@ void func_80183168(u8 *a0, u8 *a1) {
     }
 }
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_801831FC(s32 arg0) {
     s16 buf[4];
@@ -2288,7 +2284,6 @@ void func_801833FC(s32 arg0) {
 }
 
 extern void func_800139C8(s32 a0, void *a1, void *a2);
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 s32 func_8018347C(s32 *arg0, s32 arg1, s32 arg2) {
     s16 buf[4];

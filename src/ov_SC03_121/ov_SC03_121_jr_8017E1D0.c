@@ -4,7 +4,6 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
@@ -1112,7 +1111,6 @@ void func_80180254(s32 param_1) {
 #include "common.h"
 
 /* ---- decls copied verbatim from the destination TU (wave law 2) ---------- */
-extern Unkstruct_80126B58 guess_g_PlayerActor;                                    /* TU line 55   */ // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_80180568(s32 a0) {
     /* [T51] scoped in: these three are NEW to this TU, so they are declared in
@@ -1205,7 +1203,6 @@ void func_80180568(s32 a0) {
 
 
 void func_80180850(s32 a0) {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
     u8 *p = &guess_g_PlayerRecord;
     s16 count0;
@@ -1285,7 +1282,6 @@ void func_80180850(s32 a0) {
     }
 }
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_80180B1C(s32 a0) {
 
@@ -1381,7 +1377,6 @@ void func_80180B1C(s32 a0) {
 
 
 /* ---- decls copied verbatim from the destination TU (wave law 2) ---------- */
-extern Unkstruct_80126B58 guess_g_PlayerActor;                                    /* TU line 53   */ // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_80180E64(s32 a0) {
 

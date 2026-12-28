@@ -221,8 +221,6 @@ void func_8017D2C8(void)
 void func_8017D388(s32 a0) {
 
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017D388 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017D388 sp10;
     u8 t;
     s16 v0, v1;
@@ -261,8 +259,6 @@ void func_8017D388(s32 a0) {
 
 void func_8017D474(s32 a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017D474 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017D474 sp10;
     u8 t;
     s16 v0, v1;
@@ -298,8 +294,6 @@ void func_8017D474(s32 a0) {
 
 void func_8017D550(s32 a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017D474 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017D474 sp10;
     u8 t;
     s16 v0, v1;
@@ -470,7 +464,6 @@ void func_8017DAE0(s32 param_1)
     }
 }
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_8017DBFC(s32 arg0)
 {
@@ -1657,7 +1650,6 @@ void func_80180220(int param_1)
     }
 }
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
 /* §37 aliases: the TU canon for these two is `u16`, but this function reads and

@@ -975,7 +975,6 @@ void func_8017E640(void) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
     func_8017303C((void *)D_801900B4);
     D_80126B30.vx = 0;
@@ -1042,7 +1041,6 @@ void func_8017E770(void) {
 #undef SHARED_FN
 
 void func_8017E83C(s32 a0) {
-    extern Blk8_80126940_8017E8DC guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017E8DC sp10a;
     Blk8_80126940_8017E8DC sp10b;
     s32 v0;
@@ -1057,7 +1055,6 @@ void func_8017E83C(s32 a0) {
 }
 
 void func_8017E8DC(s32 a0) {
-    extern Blk8_80126940_8017E8DC guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017E8DC sp10a;
     Blk8_80126940_8017E8DC sp10b;
 
@@ -5190,7 +5187,6 @@ void func_80185E00(void *a0) {
 
 #include "common.h"
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_80185F4C(void *a0) {
     ((void (*)(s32))func_8014BEC0)((s32) &guess_g_PlayerActor);
@@ -5212,7 +5208,6 @@ void func_80185F4C(void *a0) {
     func_8012AD50(a0);
 }
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_80186044(void *a0) {
     s32 ret;

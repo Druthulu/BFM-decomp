@@ -372,7 +372,6 @@ s32 func_80184688(void)
 }
 
 void func_801846BC(void) {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     func_8014BCEC((s32)&guess_g_PlayerActor, 0x32);
     func_8014BD24((s32)&guess_g_PlayerActor, D_80078EB6);
 }
@@ -786,7 +785,6 @@ void func_801853BC(void *a0) {
 
 #include "common.h"
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_8018546C(void *a0) {
     guess_ClearHideRequest221(&guess_g_PlayerActor);
@@ -841,7 +839,6 @@ void func_8018555C(u8 *a0) {
 
 
 void func_801855AC(s32 a0) {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 v1;
     s16 val;
     s32 count;
@@ -1368,7 +1365,6 @@ void func_80185E38(s32 arg0)
 
     extern s32 D_800A5E60;
     extern s32 D_800A651C;
-    extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
     extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
     Blk32_8018AA98_80185E38 m;                    /* sp+0x10 */
@@ -1443,7 +1439,7 @@ void func_80185E38(s32 arg0)
                                    (*bidx * 20)), 0x40) & 0xFFFFFF);
     ot = CAST_ALIAS(s32, (u8 *)&D_800A651C, (*bidx * 20));
     ((PrimTag *)(ot + 0x40))->w = (((PrimTag *)(ot + 0x40))->w & 0xFF000000) | ((u32)p & 0xFFFFFF);
-    func_80016638(&guess_g_OrderingTables[*bidx * 20], 0x10, 1);
+    func_80016638(&guess_g_OrderingTables[*bidx], 0x10, 1);
 }
 
 
@@ -1762,8 +1758,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 void func_801865DC(s32 a0) {
 
     extern u8 *D_800A5E60;
-    extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
 
     s32 m[8];       /* sp+0x10 */
     u8 sv[8];       /* sp+0x30 */
@@ -1827,9 +1821,9 @@ void func_801865DC(s32 a0) {
 
         /* addPrim(&D_800A651C[bp->f].a[0x10], q) */
         ((PTag_8018B23C_801865DC *)q)->b.addr =
-            ((PTag_8018B23C_801865DC *)(((s32)aOrderingTables[bp->h].unk4.v0.org) + 0x40))->b.addr;
-        ((PTag_8018B23C_801865DC *)(((s32)aOrderingTables[bp->h].unk4.v0.org) + 0x40))->b.addr = (u32)q;
-        func_80016638(&guess_g_OrderingTables[bp->h * 20], 0x10, 1);
+            ((PTag_8018B23C_801865DC *)(((s32)guess_g_OrderingTables[bp->h].unk4.v0.org) + 0x40))->b.addr;
+        ((PTag_8018B23C_801865DC *)(((s32)guess_g_OrderingTables[bp->h].unk4.v0.org) + 0x40))->b.addr = (u32)q;
+        func_80016638(&guess_g_OrderingTables[bp->h], 0x10, 1);
     }
 }
 
@@ -1837,7 +1831,6 @@ void func_801865DC(s32 a0) {
 #include "common.h"
 
 /* -- declarations (law 2: adopt the destination TU's existing spellings) -- */
-extern Unkstruct_80126B58 guess_g_PlayerActor;                    /* TU L4463/5371 (raw scalar, law 4) */ // Names ledger: config/names.tsv guess_g_PlayerActor
 
 /* 16-byte-stride table; only the leading u16 field is read here.
    No prior declaration exists anywhere in src/, so the shape is free. */

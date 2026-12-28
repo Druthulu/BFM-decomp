@@ -1,6 +1,5 @@
 /* func_801718AC — shared body (overlay slot 0x80128158, h_exact 42c81ec5). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 void func_801718AC(void *arg0) {
     s32 *p = arg0; D_80126D54 = (s32)arg0;
     D_80126D6C = 0;

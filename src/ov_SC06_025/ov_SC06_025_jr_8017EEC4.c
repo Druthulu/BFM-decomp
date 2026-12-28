@@ -4,7 +4,6 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80147364(u16, s32);
@@ -16,7 +15,6 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
 extern void func_80178BF8(void);
 extern void RotTransSV(void *a0, void *a1, void *a2);
 extern s32 D_801270C8;
-extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
 
 void func_8017EEC4(void) {
     V_8017EEC4 v;
@@ -261,7 +259,6 @@ void func_8017EF94(V_8017EEC4 *arg0, s32 arg1) {
  * standalone -Iinclude compile cannot reach engine_types.h (only the real TU does, via
  * engine_core.h), so restate it locally -- see func_8017F788 / func_8017FB50 in this same TU. */
 
-extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 void func_8017F424(s16 *param_1)
@@ -300,7 +297,7 @@ void func_8017F424(s16 *param_1)
     LOW(((POLY_FT4 *)p)->x3) = ((Quad_8017EF94 *)s)->v[3].w32;
 
     otz = func_801823D4(((Quad_8017EF94 *)s)->unk1C, -0x1A);
-    AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4, p);
+    AddPrim(((s32)guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4, p);
 }
 
 
@@ -368,7 +365,6 @@ void func_8017F664(s32 a0, s32 a1) {
 
 /* LINE_F2 packet, 0x10 bytes: tag(4) + rgb/code(4, code byte at +3) + xy0(4) + xy1(4). */
 
-extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 void func_8017F788(void* param_1, void* param_2, s32 param_3)
@@ -388,7 +384,7 @@ void func_8017F788(void* param_1, void* param_2, s32 param_3)
     if (otz > 0 && flag >= 0) {
         if (RotTransPers(param_2, &obj->x1, &p, &flag) > 0 && flag >= 0) {
             otz = func_801823D4(otz, -0x1A);
-            AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4, obj);
+            AddPrim(((s32)guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4, obj);
             func_8012E28C(otz, 1);
         }
     }
@@ -518,7 +514,6 @@ void func_8017F9D8(s32 param_1) {
  * array-of-struct form is load-bearing: the raw-word `extern s32 D_800A651C;` + &-arithmetic
  * spelling costs the %lo fold (lui $at/addu/lw %lo -> la + addu + lw) inside a loop. */
 
-extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
 
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
@@ -567,7 +562,7 @@ void func_8017FB50(s32 arg0, s32 arg1)
 
     idx = func_801823D4(tmp, -0x1A);
 
-    AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + idx * 4, obj);
+    AddPrim(((s32)guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + idx * 4, obj);
 }
 
 
@@ -1662,7 +1657,6 @@ void func_801817A8(void)
  * this same TU) so the merged TU ends with one declaration of the symbol. */
 
 
-extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 void func_801818D8(u16 *pv, s32 arg1, s32 n, s32 col) {
@@ -1713,7 +1707,7 @@ void func_801818D8(u16 *pv, s32 arg1, s32 n, s32 col) {
             RotTransPers(&sv[2], &q->unk0.v0.w[6], &p, &flag);
             RotTransPers(&sv[3], &q->unk0.v0.w[8], &p, &flag);
             otz = func_801823D4(otz, -0x1A);
-            AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4, q);
+            AddPrim(((s32)guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4, q);
             func_8012E28C(otz, 1);
         }
     }
@@ -1844,7 +1838,7 @@ void func_80181E08(Unkstruct_80181E08 *ring) {
                                 (s32 *)&g4->x0, (s32 *)&g4->x1, (s32 *)&g4->x2, (s32 *)&g4->x3, &p, &flag);
         }
         otz = func_801823D4(otz, -26);
-        AddPrim(&aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org[otz], g4);
+        AddPrim(&guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org[otz], g4);
         func_8012E28C(otz, mode);
     }
 
@@ -1859,7 +1853,7 @@ void func_80181E08(Unkstruct_80181E08 *ring) {
         RotTransPers(&inner[(i + 1) % 12], &g3->x1, &p, &flag);
         RotTransPers(&ring->unkF4, &g3->x2, &p, &flag);
         otz = func_801823D4(otz, -26);
-        AddPrim(&aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org[otz], g3);
+        AddPrim(&guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org[otz], g3);
         func_8012E28C(otz, mode);
     }
 }
@@ -1997,7 +1991,6 @@ s32 func_801823D4(s32 param_1, s32 param_2)
 #include "../shared/ov/cls_72ad176429c2.h"
 #undef SHARED_FN
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     void func_80182448(void) {
         ((void (*)(void *))guess_ClearMoveVector)(&guess_g_PlayerActor);
     }
@@ -3474,7 +3467,6 @@ void func_80184860(void *a0) {
     guess_SetGameFlag(D_801ADEE0[idx], 1);
 }
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 #define SHARED_FN func_801848A0
 #include "../shared/ov/cls_7d0cdae03069.h"
 #undef SHARED_FN

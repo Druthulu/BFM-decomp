@@ -9,7 +9,6 @@
                  /* 0x08 */
      /* 0x20 */
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
@@ -569,7 +568,6 @@ void func_8017DD44(void) {
 
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_8017DE40(s32 param_1)
 {
@@ -597,12 +595,12 @@ void func_8017DE40(s32 param_1)
     *(s16 *)(p1 + 0x2A) = guess_EaseToward((s32)*(s16 *)(p1 + 0x2A), (s32)*(s16 *)(p1 + 0x30), 0x10);
     *(s16 *)(p1 + 0x2C) = guess_EaseToward((s32)*(s16 *)(p1 + 0x2C), (s32)*(s16 *)(p1 + 0x32), 0x10);
 
-    if ((s32)guess_g_CameraFollowPos < (s32)D_801274E8 - 0x280) {
+    if ((s32)guess_g_CameraFollowPos.vx < (s32)D_801274E8 - 0x280) {
         vec[0] = (s32)D_801274E8 - 0x280;
-    } else if ((s32)D_801274E8 + 0x280 < (s32)guess_g_CameraFollowPos) {
+    } else if ((s32)D_801274E8 + 0x280 < (s32)guess_g_CameraFollowPos.vx) {
         vec[0] = (s32)D_801274E8 + 0x280;
     } else {
-        vec[0] = guess_g_CameraFollowPos;
+        vec[0] = guess_g_CameraFollowPos.vx;
     }
 
     if ((s32)D_80126944 < (s32)D_801274EC - 0x280) {

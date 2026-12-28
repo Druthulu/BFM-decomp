@@ -3,7 +3,6 @@
 void func_8012CFA8(s32 arg0)
 {
     extern OtPair_800A651C aD800A651C[] __asm__("D_800A651C");
-    extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
     extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     s32 sp10;
     s32 sp14;

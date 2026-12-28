@@ -4,7 +4,6 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
@@ -402,7 +401,6 @@ void func_8017E2F0(void) {
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern SVECTOR_8016E7C8 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 extern u16 D_80126942;
 
 void func_8017E3C4(s32 arg0) {
@@ -651,7 +649,6 @@ save:
 
 
 void func_8017EBA0(s32 a0, s32 a1) {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     u16 in[3];
     s16 out[3];
     s16 *dst = (s16 *)&guess_g_PlayerActor;
@@ -728,7 +725,6 @@ s32 func_8017EE28(s32 a0, s32 a1, s32 a2) {
     return 0;
 }
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 s32 func_8017EEA4(s32 a0, s32 a1, s32 a2)
 {

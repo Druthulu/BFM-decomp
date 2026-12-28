@@ -11,7 +11,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 /* canonical TU type (engine_core) — read via *(u16*) cast */
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
@@ -122,7 +121,6 @@ void func_8017ED80(void) {
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_8017EE60(s32 param_1) {
     s16 sp10[3];
@@ -136,16 +134,16 @@ void func_8017EE60(s32 param_1) {
     } else {
         ((Unkstruct_80126948 *)param_1)->unk20.s = 0x18D;
     }
-    if (guess_g_CameraFollowPos < -0x380) {
+    if (guess_g_CameraFollowPos.vx < -0x380) {
         sp10[0] = -0x380;
-    } else if (guess_g_CameraFollowPos < 0x2A1) {
+    } else if (guess_g_CameraFollowPos.vx < 0x2A1) {
         goto c1mid;
     } else {
         sp10[0] = 0x2A0;
     }
     goto c1end;
 c1mid:
-    sp10[0] = guess_g_CameraFollowPos;
+    sp10[0] = guess_g_CameraFollowPos.vx;
 c1end:
     if (D_80126942 < -0x460) {
         sp10[1] = -0x460;
@@ -717,7 +715,6 @@ void func_801800E4(int param_1)
 #undef SHARED_FN
 
 
-extern u8 guess_g_CameraWsMatrix[]; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 
 void func_80180154(s32 param_1)
 {
@@ -727,7 +724,7 @@ void func_80180154(s32 param_1)
     long flag;
 
     rec = D_8018850C[((Unkstruct_801202A0 *)param_1)->unkFC.h];
-    m = (s32 *)guess_g_CameraWsMatrix;
+    m = (s32 *)&guess_g_CameraWsMatrix;
     gte_SetRotMatrix(m);
     gte_SetTransMatrix(m);
     guess_CopyVec3HighHalves(param_1 + 4, (s32 *)sv);

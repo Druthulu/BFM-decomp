@@ -22,7 +22,6 @@ extern MATRIX D_800AE620;
 extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
 extern Unkstruct_80180CD4 cdFileLocTable[];
 extern int D_800AF560;
-extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern s16 D_800B9A0A;
 extern u8 D_800B9A10;
@@ -43,7 +42,6 @@ extern s16 guess_g_MenuExitRequest; // Names ledger: config/names.tsv guess_g_Me
 extern Unkstruct_8017C120 *D_80115134;
 extern u8 guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
 extern s16 D_8011514E;
-extern u16 D_8011515A;
 extern u16 D_8011515E;
 extern u16 D_80115162;
 extern u16 D_80115166;
@@ -55,7 +53,6 @@ extern struct S8013A4C4 D_8011DA80[2];
 extern void *D_8011DB24;
 extern s16 D_8011DB30;
 extern s16 D_8011F9C8;
-extern s16 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 extern s16 D_80126942;
 extern s16 D_80126944;
 extern Blk8 D_80126960; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget

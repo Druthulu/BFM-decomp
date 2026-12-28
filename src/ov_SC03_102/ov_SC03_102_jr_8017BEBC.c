@@ -11,7 +11,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern u16 D_801270C0;
@@ -291,8 +290,6 @@ void func_80180484(void) {
 
 void func_80180558(s32 param_1)
 {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern SVECTOR guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     SVECTOR sp10;
     u8 t;
 
@@ -500,7 +497,6 @@ INCR:
                /* 0x20 */
 
 extern u16 D_801270C0; extern s16 aD801270C0_s __asm__("D_801270C0");
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 
 extern void RotTransSV(void *a0, void *a1, void *a2);
@@ -786,7 +782,6 @@ s32 func_80181260(s32 param_1, s16 param_2)
  */
 void func_8018139C(s32 param_1)
 {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     extern void func_8002D59C(s32 a0, u16 a1, s32 a2);
 
     s32 t;

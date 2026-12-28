@@ -1322,7 +1322,6 @@ void func_801849CC(void *a0)
  * MATCH is not a bank).
  */
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 func_800132BC(void *a0, void *a1);
 
 s32 func_80184C04(s32 arg0, u16 arg1) {
@@ -5713,7 +5712,6 @@ void func_8018D264(s32 arg0) {
 
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_8018D3A4(Unkstruct_801202A0 *self) {
     s16 v[4];                   /* 0x10(sp); gcc adds the other 8 bytes */

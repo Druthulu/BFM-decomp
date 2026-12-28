@@ -983,7 +983,6 @@ void func_8017FCF8(void *a0)
 {
 
     extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s16 v1;
     s32 v0;
     s32 s0;
@@ -1047,7 +1046,6 @@ end_func:
 
 void func_8017FE48(void *a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 t;
     u8 *r;
     u8 *p;
@@ -2022,7 +2020,6 @@ void func_80181C9C(void *a0) {
 
 
 s32 func_80181D1C(s32 arg0) {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *base = &guess_g_PlayerActor;
     s32 t;
     s32 r;
@@ -2090,7 +2087,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 #undef SHARED_FN
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_80182014(s32 arg0, s32 arg1) {
     u16 w5e;

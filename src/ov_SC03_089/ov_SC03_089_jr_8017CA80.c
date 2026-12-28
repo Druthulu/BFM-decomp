@@ -11,7 +11,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
@@ -297,7 +296,6 @@ extern s32 engData_801A57CC;
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 #define SHARED_FN func_80181174
 #include "../shared/ov/cls_0af86c3955a3.h"
@@ -493,7 +491,6 @@ void func_80181708(void) {
 #undef SHARED_FN
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_801817E0(s32 param_1) {
     V4_801817E0 sp10;
@@ -503,7 +500,7 @@ void func_801817E0(s32 param_1) {
         ((Unkstruct_80126948 *)param_1)->unk5 = (((Unkstruct_80126948 *)param_1)->unk5 + 1) & 1;
         ((Unkstruct_80126948 *)param_1)->unk14.v0.unk14 = D_8018D358[((Unkstruct_80126948 *)param_1)->unk5];
     }
-    sp10 = *(V4_801817E0 *)&guess_g_CameraFollowPos;
+    sp10 = guess_g_CameraFollowPos;
     s1 = &sp10.vx;
     sp10.vx = 0;
     sp10.vz = -0x920;
@@ -512,7 +509,6 @@ void func_801817E0(s32 param_1) {
 
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 
 void func_8018188C(s32 param_1) {
@@ -528,7 +524,7 @@ void func_8018188C(s32 param_1) {
         ((Unkstruct_80126948 *)param_1)->unk5 = (((Unkstruct_80126948 *)param_1)->unk5 + 1) & 1;
         ((Unkstruct_80126948 *)param_1)->unk14.v0.unk14 = D_8018D35C[((Unkstruct_80126948 *)param_1)->unk5];
     }
-    sp10 = *(V4_88 *)&guess_g_CameraFollowPos;
+    sp10 = guess_g_CameraFollowPos;
 
     t = -rsin(guess_g_PlayerModelPtr->head.unk10.w.unk12.s);
     if (t < 0) {
@@ -572,7 +568,6 @@ void func_8018188C(s32 param_1) {
 }
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_80181A68(s32 param_1) {
     V4_80181A68 sp10;
@@ -582,7 +577,7 @@ void func_80181A68(s32 param_1) {
         ((Unkstruct_80126948 *)param_1)->unk5 = (((Unkstruct_80126948 *)param_1)->unk5 + 1) & 1;
         ((Unkstruct_80126948 *)param_1)->unk14.v0.unk14 = D_8018D360[((Unkstruct_80126948 *)param_1)->unk5];
     }
-    sp10 = *(V4_80181A68 *)&guess_g_CameraFollowPos;
+    sp10 = guess_g_CameraFollowPos;
     s1 = &sp10.vx;
     sp10.vx = 0;
     sp10.vz = 0x3A0;
@@ -590,7 +585,6 @@ void func_80181A68(s32 param_1) {
 }
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_80181B14(s32 param_1) {
     V4_80181B14 sp10;
@@ -601,7 +595,7 @@ void func_80181B14(s32 param_1) {
         ((Unkstruct_80126948 *)param_1)->unk5 = (((Unkstruct_80126948 *)param_1)->unk5 + 1) & 1;
         ((Unkstruct_80126948 *)param_1)->unk14.v0.unk14 = D_8018D364[((Unkstruct_80126948 *)param_1)->unk5];
     }
-    sp10 = *(V4_80181B14 *)&guess_g_CameraFollowPos;
+    sp10 = guess_g_CameraFollowPos;
     s1 = &sp10.vx;
     sp10.vx = 0;
     a0 = 0x2A0 + 0;

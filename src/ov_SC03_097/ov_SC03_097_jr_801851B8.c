@@ -4,7 +4,6 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
@@ -325,7 +324,6 @@ void func_80185A60(void *a0) {
     guess_SetGameFlag(D_801A7470[idx], 1);
 }
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 #define SHARED_FN func_80185AA0
 #include "../shared/ov/cls_7d0cdae03069.h"
 #undef SHARED_FN

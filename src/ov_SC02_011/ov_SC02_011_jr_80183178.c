@@ -528,7 +528,6 @@ void func_80184134(s32 param_1) {
  * register allocation" — with a new lever: a shared tail reached by `goto`
  * vs. duplicated in the source is a REGALLOC dial, not just a jump dial.) */
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_8018418C(s32 a0) {
     s32 s0 = a0;
@@ -622,7 +621,6 @@ void func_80184414(void *arg0) {
 
 
 void func_8018446C(s32 param_1) {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
     s32 *s0 = (s32 *)param_1;
 
@@ -681,7 +679,6 @@ void func_801845C0(s32 param_1) {
 
 
 s32 func_801845F4(s32 param_1) {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
     s32 *s0 = (s32 *)param_1;
     s32 *s1 = &guess_g_PlayerActor;
@@ -1337,7 +1334,6 @@ s32 func_80185548(s32 param_1) {
      * assembler symbol, so every access stays a direct lw/sw. */
     extern s32 D_80126B5C;
     extern s32 gVecZ __asm__("D_80126B64");
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 in[4];
     s32 out[4];
     s32 tmp[4];
@@ -1370,7 +1366,6 @@ s32 func_80185548(s32 param_1) {
 
 #include "common.h"
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 func_80013478(s32 a0, s32 a1);
 
 s32 func_8018567C(s32 a0, s32 a1) {
@@ -2836,7 +2831,6 @@ void func_80187FA0(u8 *a0, u8 *a1) {
 
 #include "common.h"
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_80188034(s32 a0) {
     s32 idx;

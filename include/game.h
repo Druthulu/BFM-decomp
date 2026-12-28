@@ -487,6 +487,7 @@ extern MtxDA34 D_800A63F0;
 extern u8 *D_800A6428;
 extern s16 D_800A6434;
 extern Timer_800A64B0 D_800A64B0[8];
+extern GsOT guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
 extern s32 D_800A6520[][5];
 extern s32 D_800A6524[][5];
 extern s32 D_800A6528[][5];
@@ -620,6 +621,7 @@ extern u8 D_800AF608[];
 extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern VECTOR guess_g_PacketBufferUsed[]; // Names ledger: config/names.tsv guess_g_PacketBufferUsed
 extern VECTOR guess_g_PacketBufferBase[]; // Names ledger: config/names.tsv guess_g_PacketBufferBase
+extern MATRIX guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 extern u16 D_800AF670;
 extern u16 D_800AF672;
 extern u16 D_800AF678;
@@ -1116,6 +1118,7 @@ extern u8 D_80115143;
 extern u8 D_80115149[];
 extern u8 D_8011514D;
 extern u8 D_80115159[];
+extern s16 D_8011515A;
 extern DVECTOR D_8011516A[];
 extern unsigned short D_80115172;
 extern u8 *D_801151CC;
@@ -1211,6 +1214,7 @@ extern u8 D_80126838;
 extern u8 D_80126848;
 extern s16 D_80126938;
 extern u16 D_8012693A;
+extern SVECTOR guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 extern u8 D_8012694D;
 extern s32 D_80126950;
 extern s32 D_80126954;
@@ -1265,6 +1269,7 @@ extern s16 D_80126B3C;
 extern s16 D_80126B3E;
 extern s16 D_80126B40;
 extern s32 D_80126B50;
+extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 D_80126B60;
 extern s32 D_80126B68;
 extern u16 D_80126B6A;

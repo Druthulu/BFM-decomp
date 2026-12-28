@@ -9,7 +9,6 @@ extern s32 guess_TestGameFlag(s32);
 extern s16 guess_g_BackgroundLayerPriority[]; // Names ledger: config/names.tsv guess_g_BackgroundLayerPriority
 /* canonical (sibling): u8[] — cast (s32*) at use */
 extern u16 D_801270C0;
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
@@ -423,7 +422,7 @@ void func_8017DAE8(void *a0, void *a1)
 
     if (D_801C7800 != -1) {
         if (D_801C7800 == 0) {
-            loc0 = *(SV4 *)&guess_g_CameraFollowPos;
+            loc0 = guess_g_CameraFollowPos;
         } else {
             s32 v = func_8012E544(D_801C7800);
             if (v != 0) {
@@ -2567,7 +2566,6 @@ void func_80181470(s32 a0, void *a1, s32 a2) {
 }
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_80181494(s32 a0, u16 *arg1, void *a2)
 {
@@ -2610,7 +2608,6 @@ ret1:
 }
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 /* $v0 at exit: result of func_80181614; no byte-neutral return: `return func_80181614(...);` moved `sll v0,v0,0x10` at +0x48, ov_SC07_007 objdump */
 s32 func_801815B8(s32 arg0, s32 arg1) {

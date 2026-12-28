@@ -506,7 +506,7 @@ void aF8017E3F0(s32 param_1)
     *(s16 *)(param_1 + 0x2c) = guess_EaseToward((s32)*(s16 *)(param_1 + 0x2c), (s32)*(s16 *)(param_1 + 0x32), 0x10);
 
     {
-        s16 t = guess_g_CameraFollowPos;
+        s16 t = guess_g_CameraFollowPos.vx;
         if (t >= 0x371) {
             out.vx = 0x370;
         } else {

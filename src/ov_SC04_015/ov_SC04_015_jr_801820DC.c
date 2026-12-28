@@ -956,7 +956,6 @@ void func_801835DC(s32 param_1) {
 void func_801837C4(void)
 {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *p = &guess_g_PlayerActor;
     s32 sxy, pv, flag;
     s16 x;

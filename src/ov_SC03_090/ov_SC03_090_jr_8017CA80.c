@@ -311,7 +311,6 @@ void func_80180E88(void)
 #undef SHARED_FN
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 #define SHARED_FN func_801811B4
 #include "../shared/ov/cls_0af86c3955a3.h"
@@ -529,8 +528,6 @@ void func_801817DC(void) {
 
 void func_801818B0(s32 a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017D6D0_80181C80 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017D6D0_80181C80 sp10;
     u8 t;
     s16 v0, v1;
@@ -584,8 +581,6 @@ void func_801818B0(s32 a0) {
 
 void func_80181970(s32 a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017D6D0_80181C80 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017D6D0_80181C80 sp10;
     u8 t;
     s16 v1;
@@ -642,8 +637,6 @@ void func_80181970(s32 a0) {
 
 void func_80181AA0(s32 a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017D6D0_80181AA0 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017D6D0_80181AA0 sp10;
     u8 t;
 
@@ -663,8 +656,6 @@ void func_80181AA0(s32 a0) {
 
 void func_80181B50(s32 a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017D6D0_80181C80 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017D6D0_80181C80 sp10;
     u8 t;
     s16 v1;
@@ -721,8 +712,6 @@ void func_80181B50(s32 a0) {
 
 void func_80181C80(s32 a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017D6D0_80181C80 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017D6D0_80181C80 sp10;
     u8 t;
 

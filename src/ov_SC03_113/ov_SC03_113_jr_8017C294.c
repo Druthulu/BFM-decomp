@@ -358,7 +358,6 @@ K:
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 /* Three levers, all byte-proven on this body:
  *

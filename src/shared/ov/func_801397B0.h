@@ -58,6 +58,6 @@ void func_801397B0(s32 arg0)
     buf.s.unk18 = 0;
     buf.s.unk20 = 0;
 
-    GsSortSprite(&buf.s, &guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex * 20],
+    GsSortSprite(&buf.s, &guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex],
                  e->unk1A);
 }

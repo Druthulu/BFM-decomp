@@ -848,7 +848,6 @@ void func_8017EA1C(void *a0) {
 void func_8017EA58(void *a0, u8 *a1)
 {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     /* Dead aggregate local (idiom 6): args(0x10) + saves(7*4) alone give a 0x30
      * frame; the target is 0x38, i.e. vars != 0.  gcc-2.7.2 rounds the var area
      * to 8, so ONE dead word reproduces it (s32 pad[2] overshoots to 0x40). */
@@ -1492,7 +1491,6 @@ void func_8017FA18(s32 param_1) {
 void func_8017FC00(void)
 {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *p = &guess_g_PlayerActor;
     s32 sxy, pv, flag;
     s16 x;

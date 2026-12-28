@@ -305,8 +305,6 @@ void func_8017D08C(void) {
 
 void func_8017D168(s32 a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017D168 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017D168 sp10;
     u8 t;
 
@@ -382,7 +380,6 @@ int func_8017D3A8(int param_1)
 
 void func_8017D3F8(s32 param_1)
 {
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
     extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     struct { s16 a[4]; s16 b[4]; s32 p; s32 flag; } L;
@@ -447,10 +444,10 @@ void func_8017D3F8(s32 param_1)
             if (L.flag < 0) {
                 return;
             }
-            AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4, line);
+            AddPrim(((s32)guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4, line);
             p += 2;
             i++;
-            AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4, prim);
+            AddPrim(((s32)guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4, prim);
         } while (i < 8);
     }
 }
@@ -726,7 +723,6 @@ void func_8017DEE0(void *a0)
 {
 
     extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s16 v1;
     s32 v0;
     s32 s0;
@@ -790,7 +786,6 @@ end_func:
 
 void func_8017E030(void *a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 t;
     u8 *r;
     u8 *p;

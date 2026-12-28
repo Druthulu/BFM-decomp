@@ -7,7 +7,6 @@ void func_8013E83C(void) {
     extern s16 guess_g_MenuSwapSlot; // Names ledger: config/names.tsv guess_g_MenuSwapSlot
     extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
     extern u8 guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
-    extern u16 D_8011515A;
     extern u16 D_8011515C;
     extern u16 D_8011515E;
     extern u16 D_80115162;

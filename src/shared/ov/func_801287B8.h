@@ -1,6 +1,5 @@
 /* func_801287B8: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 void func_801287B8(void) {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
     guess_UpdateCamera();
     func_8017849C();

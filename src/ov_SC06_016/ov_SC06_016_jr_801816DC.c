@@ -7,7 +7,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
    /* 4 bytes, align 1 -> lwl/lwr + swl/swr copy */
    /* 8 bytes, align 2 -> lwl/lwr copy */
              /* 4 bytes, align 1 -> lwl/lwr copy */
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
@@ -206,7 +205,6 @@ void func_80181998(s32 param_1)
 #include "../shared/multi/cls_767854057419.h"
 #undef SHARED_FN
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_80181B68(s32 arg0) {
     s32 s0;
@@ -465,7 +463,6 @@ void func_80182224(s32 arg0) {
     }
 
 void func_801822C4(void) {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 p;
     s32 r;
 
@@ -475,7 +472,6 @@ void func_801822C4(void) {
 }
 
 void func_801822FC(void) {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 p;
     p = &guess_g_PlayerActor;
     ((void (*)(void *))guess_ClearHideRequest221)((void *)p);

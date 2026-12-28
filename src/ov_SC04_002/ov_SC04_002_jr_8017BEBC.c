@@ -811,8 +811,6 @@ void func_8017FBC4(void) {
 
 
 void func_8017FD38(s32 a0) {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017FC98 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     Blk8_80126940_8017FC98 sp10;
     u8 t;
     s16 v1;
@@ -974,7 +972,6 @@ void func_8018032C(void *a0)
 {
 
     extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s16 v1;
     s32 v0;
     s32 s0;
@@ -1038,7 +1035,6 @@ end_func:
 
 void func_8018047C(void *a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 t;
     u8 *r;
     u8 *p;
@@ -2891,7 +2887,6 @@ void func_80183710(void *a0) {
 
 
 s32 func_80183790(s32 arg0) {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *base = &guess_g_PlayerActor;
     s32 t;
     s32 r;
@@ -2960,7 +2955,6 @@ extern void ApplyMatrixSV(void *m, void *vin, void *vout);
        /* 8-byte, align-2 quad of s16 */
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_80183A88(s32 arg0, s32 arg1) {
     u16 w5e;
@@ -4002,7 +3996,6 @@ void *arg0;
 
 void func_80185668(s32 a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
     V8_80182044_80185668 sp10;
     V8_80182044_80185668 sp18;
@@ -4451,7 +4444,6 @@ s32 func_801862F0(s32 arg0) {
 
 void func_801863A4(s32 a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *base = &guess_g_PlayerActor;
     s32 s1;
     SV_80182D80_801863A4 v1;   /* also reused below as the angle-delta ("delta") vector */
@@ -4689,7 +4681,6 @@ s32 func_801867A0(s32 a0) {
 //  at :10425 and calls it at :10494.  Return type (void vs s32) AND param 2 (s32 vs u16) conflict —
 //  run cast_self_callers --sync-decls before building.
 extern s32 func_800132BC(s32 a0, s32 a1);
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 s32 func_8018691C(s32 a0, u16 a1) {
     s16 sp10[4];

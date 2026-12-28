@@ -611,7 +611,6 @@ void func_8018178C(void *a0) {
 
 void func_801817F4(void) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     func_8014BCEC((s32)&guess_g_PlayerActor, 0x5);
     func_8014BD24((s32)&guess_g_PlayerActor, 0x270F);
     guess_RequestSound(0x45C, 0);
@@ -620,7 +619,6 @@ void func_801817F4(void) {
 
 void func_80181840(void) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     func_8014B2A8();
     func_8014BB24((s32)&guess_g_PlayerActor, 0x3E7, 1);
     func_8014BD24((s32)&guess_g_PlayerActor, 0x270F);
@@ -629,7 +627,6 @@ void func_80181840(void) {
 
 void func_80181894(void) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     func_8014BD24((s32)&guess_g_PlayerActor, 0xA);
     guess_RequestSound(0x45C, 0);
 }

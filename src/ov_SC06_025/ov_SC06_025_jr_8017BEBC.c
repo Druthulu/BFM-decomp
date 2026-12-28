@@ -11,7 +11,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
@@ -260,7 +259,7 @@ extern void func_8017D8C8(s32 param_1, s16 *param_2, s32 param_3); /* K&R: real 
                                  ignores the extras — see cookbook §61 */
 
 void func_8017D4F0(void *param_1) {
-    Buf8_8017D4F0 buf = *(Buf8_8017D4F0 *)&guess_g_CameraFollowPos;
+    Buf8_8017D4F0 buf = guess_g_CameraFollowPos;
     s32 state = D_801270C8;
     void *a0;
 
@@ -317,7 +316,6 @@ void func_8017D4F0(void *param_1) {
 
 void func_8017D654(s32 a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     Blk8_80126940_8017D654 sp10;
     u8 t;
     s16 v0, v1;
@@ -327,7 +325,7 @@ void func_8017D654(s32 a0) {
         ((Unkstruct_80126948 *)a0)->unk5 = t;
         ((Unkstruct_80126948 *)a0)->unk14.v0.unk14 = D_801887A4[t];
     }
-    sp10 = *(Blk8_80126940_8017D654 *)&guess_g_CameraFollowPos;
+    sp10 = guess_g_CameraFollowPos;
 
     /* Clamp sp10.v[0] */
     v1 = sp10.vx;

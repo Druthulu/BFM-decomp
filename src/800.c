@@ -9263,7 +9263,7 @@ void func_8001FB8C(Unkstruct_8001C9D0 *a0, s32 *a1)
  *     — UNLESS it lands in $a0, because the param copy `addu $s0,$a0,$zero` READS
  *     $a0 and pins it below.  So the fix is two independent moves that must be
  *     made TOGETHER:
- *       (a) make `otp = &guess_g_OrderingTables[guess_g_DoubleBufferIndex * 20];` the FIRST statement (LUID), and
+ *       (a) make `otp = &guess_g_OrderingTables[guess_g_DoubleBufferIndex];` the FIRST statement (LUID), and
  *       (b) get the value out of $a0 — which lever 1 does for free: once `ot` is a
  *           spilled pseudo it leaves local-alloc's pool, so the index temp takes
  *           $v1 instead and nothing anchors it.

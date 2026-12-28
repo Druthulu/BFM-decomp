@@ -379,7 +379,7 @@ s32 func_8017EC68(s16 menu, s16 sel) {
     case 4:
         if (sel != 2) {
             if (sel != 0) {
-                if (progress < 10 || (s16)D_8011515A == 0x100) {
+                if (progress < 10 || D_8011515A == 0x100) {
                     D_801A3458 = D_8019F644;
                     guess_RequestSound(1119, 0);
                     break;

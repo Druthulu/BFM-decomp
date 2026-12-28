@@ -192,7 +192,6 @@ void func_8017E968(void) {
 void func_8017EAA4(void *a0, u8 *a1)
 {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     /* Dead aggregate local (idiom 6): args(0x10) + saves(7*4) alone give a 0x30
      * frame; the target is 0x38, i.e. vars != 0.  gcc-2.7.2 rounds the var area
      * to 8, so ONE dead word reproduces it (s32 pad[2] overshoots to 0x40). */
@@ -1322,7 +1321,6 @@ void func_801812B4(void *arg0, s32 arg1) {
 
 void func_801812FC(s32 param_1, s32 param_2)
 {
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
 
     s16 quad[4][4];
     u32 buf[2];
@@ -1392,7 +1390,7 @@ void func_801812FC(s32 param_1, s32 param_2)
             RotTransPers(&quad[2], (prim + 0x18), &p, &flag);
             RotTransPers(&quad[3], (prim + 0x20), &p, &flag);
 
-            AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + (otz * 4), prim);
+            AddPrim(((s32)guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + (otz * 4), prim);
             func_8012E28C(otz, 1);
             fp++;
             ang = ang2;

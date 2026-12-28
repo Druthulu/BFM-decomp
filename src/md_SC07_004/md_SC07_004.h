@@ -7,13 +7,11 @@
 extern u8 *D_800A5E60;
 extern u8 D_800A6610[];
 extern Mtx32_801A90D8 D_800AE620;
-extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern s16 D_800B9AB8;
 extern s16 D_800B9ABA;
 extern void *D_800B9AC4;
 extern void *D_800B9AC8;
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 D_80126B5C;
 extern s16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern s16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY

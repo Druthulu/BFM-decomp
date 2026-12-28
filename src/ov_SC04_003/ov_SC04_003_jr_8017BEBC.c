@@ -11,7 +11,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
@@ -1089,7 +1088,6 @@ void func_8017EE38(s32 a0)
 
 void func_8017EE80(s32 param_1, s32 param_2)
 {
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
 
     s16 quad[4][4];
     u32 buf[2];
@@ -1159,7 +1157,7 @@ void func_8017EE80(s32 param_1, s32 param_2)
             RotTransPers(&quad[2], (prim + 0x18), &p, &flag);
             RotTransPers(&quad[3], (prim + 0x20), &p, &flag);
 
-            AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + (otz * 4), prim);
+            AddPrim(((s32)guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + (otz * 4), prim);
             func_8012E28C(otz, 1);
             fp++;
             ang = ang2;
@@ -2021,7 +2019,6 @@ void func_80180C40(void *a0) {
 
 
 s32 func_80180CC0(s32 arg0) {
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     s32 *base = &guess_g_PlayerActor;
     s32 t;
     s32 r;
@@ -2095,7 +2092,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
        /* 8-byte, align-2 quad of s16 */
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 void func_80180FB8(s32 arg0, s32 arg1) {
     u16 w5e;
@@ -2660,7 +2656,6 @@ void func_80181D58(void *a0) {
 
 
 
-extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 #define SHARED_FN func_80181D98
 #include "../shared/ov/cls_7d0cdae03069.h"
