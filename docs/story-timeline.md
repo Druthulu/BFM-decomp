@@ -16,7 +16,8 @@
 - **After 100 % (Gen3, Phase 35 →) the axes change:** the match metrics stay at 100.0 % and the story moves to the two
   debts the readability phases pay down — **levers** (register pins + asm statements, `docs/lever-progress.tsv`, Phase 36 →)
   and **raw casts** (pointer-cast dereferences, `docs/readability-progress.tsv`; the one-form regex count until the
-  Phase-37 census's four-form count takes over on 2026-09-12 — the step up on that day is the counting, not the code).
+  Phase-37 census's four-form count takes over on 2026-09-12 — the step up on that day is the counting, not the code; the same
+  on 2026-12-28: from then on casts to multi-word types such as `unsigned short *` count too, `docs/readability.md`).
   The chart's lower panel draws them. **Struct definitions** (`struct_defs` in `docs/readability-progress.tsv`, the
   type census's count, 2026-09-12 →) is the structs phases' series: one definition per layout is the goal.
 
@@ -119,6 +120,7 @@
 | 2026-12-20 | 64 |  | 218 | 100.0% | 100.0% | 100.0% | 100.0% | 0 | — | — | — | — |
 | 2026-12-25 | 86 |  | 218 | 100.0% | 100.0% | 100.0% | 100.0% | 0 | — | — | 132,436 | 1,121 |
 | 2026-12-26 | 126 |  | 218 | 100.0% | 100.0% | 100.0% | 100.0% | 0 | 789 / 2091 | — | 131,573 | 1,115 |
-| 2026-12-27 | 111 |  | 218 | 100.0% | 100.0% | 100.0% | 100.0% | 0 | — | 1,169 | 27,795 | 628 |
+| 2026-12-27 | 118 |  | 218 | 100.0% | 100.0% | 100.0% | 100.0% | 0 | — | 1,169 | 27,795 | 628 |
+| 2026-12-28 | 2 |  | 218 | 100.0% | 100.0% | 100.0% | 100.0% | 0 | — | — | 29,519 | 628 |
 
-98 dated rows · phase ticks from the 38 PhaseEnds · the chart: `docs/story-timeline.svg`.
+99 dated rows · phase ticks from the 38 PhaseEnds · the chart: `docs/story-timeline.svg`.

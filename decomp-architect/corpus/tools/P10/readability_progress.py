@@ -600,8 +600,8 @@ def render_cons_svg(rows):
     crows = [r for r in rows if r.get("cast_total")]
     if crows:
         cl, w = crows[-1], wide_step(crows)
-        step = (f' (step up at "T40 recount": {int(w[1]["cast_total"]) - int(w[0]["cast_total"]):,} casts to multi-word types not counted '
-                "before; the counting, not the code)") if w else ""
+        step = (f' (+{int(w[1]["cast_total"]) - int(w[0]["cast_total"]):,} at "T40 recount": casts to multi-word types, not counted before)'
+                if w else "")
         panels.append({"title": "Cast views by source census" + step,
                        "subtitle": f'{int(cl["cast_pending"]):,} of {int(cl["cast_total"]):,} cast sites pending at {cl["commit"][:9]} '
                                    f'(struct_twins --sources; kept-cast K apart, not in the total)',
