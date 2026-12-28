@@ -1,10 +1,6 @@
 # Tables of the same kind the approval of 2026-12-28 does not cover (T46.c3; unchanged in the source)
 Each is read as three u16 arrays (+0, +2, +4) and, unlike the spawn table, has a fourth name at +6 (`s16 []`) with readers of its own: `SVECTOR` would put data in `.pad`; a struct of its own is the other choice.
 Retyping them would match only once linked, so it needs the developer. Below: overlay, symbols and functions.
-- First plant was void: config/symbols.ov_SC02_037.txt has no newline at its end, the planted line joined the last one, extract failed, the old image stayed (all yes). Start the appended text with a newline.
-- `decl_headers.py remap --apply`: 35 rows of config/struct_dispositions.tsv. By hand: Unkstruct_8012E688, ov_SC03_099.h lines 255-257 -> line 255.
-- Gates rc 0: decl_headers --check, lever_census, sig_evidence (census, --check), type_census. No ratchet touched.
-- Not touched: docs/leverage.tsv (generated ranking) still lists the +2/+4 names.
 ## Not approved, left as `u16 []`: for the developer
 - The table 0xF0 bytes on, three names (+0 / +2 / +4), one function per overlay:
   - ov_SC02_026 D_801AA24C / 4E / 50, func_80181030
