@@ -211,7 +211,8 @@ Inputs and the join:
   label`). An object label `extern T obj __asm__("S");` is no function declaration: skipped and counted (`asm-label C
   names (per file)` line). Rows name the label; `decl_text` keeps the C spelling. SHARED_BIND
   (`#define SHARED_FN <own>` + `#include`) makes the header's SHARED_FN body `<own>`'s definition in that TU: `def_file`
-  = the header holding the text, `bind_tu` = the binding TU.
+  = the header holding the text, `bind_tu` = the binding TU. A body written `SHARED_FN(SHARED_ARGS)` has the parameters
+  the site gives it in `#define SHARED_ARGS <list>`, between the two lines (3.45 T23).
 - Name to address: B's ELF symtab (`mipsel-linux-gnu-nm -S --defined-only`, absolute included; main
   build/us/SLUS_007.26.elf, others build/<B>/<B>.elf). Owner: B's own image, else the first image of B's splat stack
   holding the address, else fleet-wide by function start (OUTSIDE-STACK, unique class only). Then the class is looked up

@@ -28,7 +28,7 @@ void func_800CAEF8(Unkstruct_80126B58 *a0) {
 }
 
 void func_800CAF30(Unkstruct_80126B58 *a0) {
-    if (func_80165910() == 0) {
+    if (func_80165910(a0) == 0) {
         func_801655E4((s32)a0);
     }
     func_800CAFB4(a0);

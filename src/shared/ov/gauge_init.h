@@ -21,7 +21,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
             return;
         }
         bank = engData_801E42D0;
-        guess_SjisToGlyphCodes(a0->blkDC.f.unkDC.p, bank);
+        guess_SjisToGlyphCodes(a0->unkDC.p, bank);
         func_8001CE28(obj, bank);
         obj->head.unk8.w.unk8.u = a0->unk4.i.hi.u + 6;
         {

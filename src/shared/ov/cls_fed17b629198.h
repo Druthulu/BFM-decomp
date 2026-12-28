@@ -2,9 +2,9 @@
  * exemplar src/ov_SC06_020/ov_SC06_020_jr_801803E0.c:2943 · rank 1/3 by (raw casts + !FAKE markers, lowest address): casts 2, markers 0 */
 void SHARED_FN(Unkstruct_801202A0 *param_1) {
     if (param_1->unkC1 != 0) {
-        param_1->unk20.m->head.unk10.w.unk10.u = rcos(param_1->blkDC.f.extC.kcls_fed17b629198.unkE4 << 7) >> 5;
-        param_1->unk20.m->head.unk10.w.unk14.s = rsin(param_1->blkDC.f.extC.kcls_fed17b629198.unkE4 << 7) >> 4;
+        param_1->unk20.m->head.unk10.m.vx = rcos(param_1->extC.kcls_fed17b629198.unkE4 << 7) >> 5;
+        param_1->unk20.m->head.unk10.m.vz = rsin(param_1->extC.kcls_fed17b629198.unkE4 << 7) >> 4;
         func_8012B370(param_1);
-        param_1->blkDC.f.extC.kcls_fed17b629198.unkE4 += 1;
+        param_1->extC.kcls_fed17b629198.unkE4 += 1;
     }
 }

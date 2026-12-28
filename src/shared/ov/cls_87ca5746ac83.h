@@ -4,8 +4,8 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     s32 ret;
 
     ret = guess_TurnStepToTarget(a0, 8);
-    a0->unk20.m->head.unk10.w.unk12.u = a0->unk20.m->head.unk10.w.unk12.u + ret;
-    a0->unk20.m->head.unk10.w.unk12.u = a0->unk20.m->head.unk10.w.unk12.u & 0xFFF;
+    a0->unk20.m->head.unk10.m.vy = a0->unk20.m->head.unk10.m.vy + ret;
+    a0->unk20.m->head.unk10.m.vy = a0->unk20.m->head.unk10.m.vy & 0xFFF;
     if ((u32)(ret + 0x1F) < 0x3F) {
         a0->unk2 = 3;
     }

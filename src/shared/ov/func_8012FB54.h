@@ -15,7 +15,7 @@ void func_8012FB54(s32 a0) {
         } else {
             p = guess_SpawnActorType1C(s0, 1);
             if (p != 0) {
-                p->unk8.i.hi.s = p->unk8.i.hi.u + (u16)s0->extE.kSC06_024_8018EDC4.unkAC;
+                p->unk8.i.hi.s = p->unk8.i.hi.u + (u16)s0->unkAC;
             }
             if (s0->unk1C == 0x13) {
                 guess_RequestSound(0x8F2, 0);

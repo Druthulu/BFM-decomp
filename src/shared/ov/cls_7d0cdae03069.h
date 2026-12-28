@@ -3,6 +3,6 @@
 void SHARED_FN(void * arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val;
+    temp_v0 = ((Unkstruct_801202A0 *)arg0)->unkDC.val;
     ((void (*)(s32 *, s32))func_8014ADA8)((s32 *)&guess_g_PlayerActor, ((Unkstruct_8017DF78 *)temp_v0)->unkC);
 }

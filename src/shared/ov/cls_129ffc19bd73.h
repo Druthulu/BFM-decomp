@@ -10,7 +10,7 @@ void SHARED_FN(Unkstruct_801202A0 *param_1) {
         return;
     }
     guess_CopyVec3HighHalves((u8 *)param_1 + 4, (s32 *)delta);
-    if (param_1->blkDC.f.unkDC.val != 0) {
+    if (param_1->unkDC.val != 0) {
         t = rand() % 352;
         d = t;
         if (t & 1) {

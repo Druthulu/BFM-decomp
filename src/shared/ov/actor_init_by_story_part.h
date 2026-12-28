@@ -32,7 +32,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         if (guess_InitActorModel(a0, (Unkstruct_80186C30 *)engData_80194A60) == 0) {
             return;
         }
-        a0->extE.kSC02_011_8017CF54.unkAE = -4;
+        a0->unkAE = -4;
         a0->unkCC.val = func_80143970((s32)a0);
         a0->unk2 = 7;
     }

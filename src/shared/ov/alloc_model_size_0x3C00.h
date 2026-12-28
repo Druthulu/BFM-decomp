@@ -12,8 +12,8 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     a0->unk20.m = model;
     model->head.unk18.w.unk1A.s = 0x3C00;
     model->head.unk18.w.unk18.s = 0x3C00;
-    model->head.unk10.w.unk10.s = -0x20;
-    model->head.unk10.w.unk12.s = -1;
+    model->head.unk10.m.vx = -0x20;
+    model->head.unk10.m.vy = -1;
     model->head.unk4.s |= 0x8040;
     model->head.unk2C.u |= 0x10;
     func_8012B260(a0);

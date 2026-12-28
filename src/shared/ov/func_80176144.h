@@ -5,15 +5,13 @@ void func_80176144(s32 a0)
     extern s16 guess_g_HudGoldPanelX; extern u16 aHudGoldPanelX_u __asm__("guess_g_HudGoldPanelX"); // Names ledger: config/names.tsv guess_g_HudGoldPanelX
     extern s16 guess_g_HudGoldPanelY; extern u16 aHudGoldPanelY_u __asm__("guess_g_HudGoldPanelY"); // Names ledger: config/names.tsv guess_g_HudGoldPanelY
     u32 *slot;
-    u32 *p;
+    Sp_80175DA8 *p;
     s16 param_1 = (s16)a0;
-    p = (u32 *)(guess_g_PacketBufferBase[param_1].vx + guess_g_PacketBufferUsed[param_1].vx * 4);
+    p = (Sp_80175DA8 *)(guess_g_PacketBufferBase[param_1].vx + guess_g_PacketBufferUsed[param_1].vx * 4);
     slot = (u32 *)(param_1 * 4 + (s32)&guess_g_HudState);
     do { slot[14] = (u32)p; } while (0);
-    p = (u32 *)func_80178004((s32)p,
-                             (s16)((aHudGoldPanelX_u) - 0x17),
-                             (s16)((aHudGoldPanelY_u) + 0x65));
-    slot[16] = (u32)p - 0x14;
-    p += 5;
+    p = func_80178004(p, (s16)(aHudGoldPanelX_u - 0x17), aHudGoldPanelY_u + 0x65);
+    slot[16] = (u32)(p - 1);
+    p++;
     guess_g_PacketBufferUsed[param_1].vx += ((s32)p - (s32)slot[14]) >> 2;
 }

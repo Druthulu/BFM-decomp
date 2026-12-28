@@ -12,7 +12,7 @@ void func_800CCB20(s32 a0)
     v0 = s0->unk20.h;
     s0->unk234.val = 0;
     s0->unk238.val = 0;
-    v1 = v0->unk10.w.unk12.u;
+    v1 = v0->unk10.m.vy;
     s0->unk246.s = 0;
     s0->unk248.s = 0x100;
     s0->unk23C = 0;
@@ -61,13 +61,13 @@ void func_800CCBF0(Unkstruct_80126B58 *a0) {
             if (a0->unk246.s < 0x1000) {
                 a0->unk248.u += 30;
                 a0->unk246.u += a0->unk248.u;
-                a0->unk24A.s = a0->unk20.m->head.unk10.w.unk12.u;
-                a0->unk20.m->head.unk10.w.unk12.u =
+                a0->unk24A.s = a0->unk20.m->head.unk10.m.vy;
+                a0->unk20.m->head.unk10.m.vy =
                     a0->unk244.u + a0->unk246.u;
                 func_80155FB0(a0, (p[0x48] & 0x7F) - 1);
             } else {
                 a0->unkB8.u = 1;
-                a0->unk20.m->head.unk10.w.unk12.u = a0->unk244.u;
+                a0->unk20.m->head.unk10.m.vy = a0->unk244.u;
                 a0->unk234.val += 1;
             }
         }

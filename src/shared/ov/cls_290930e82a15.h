@@ -10,7 +10,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     obj->head.unk8.w.unkA.u = a0->unk8.i.hi.u;
     obj->head.unk8.w.unkC.u = a0->unkC.i.hi.u;
     if (((u32)a0->unk1C & 7) == 0) {
-        guess_StepPairSequence(owner, (s32 *)((u8 *)a0 + 0xD0));
+        guess_StepPairSequence(owner, &a0->unkD0.seq);
     }
     if (guess_TickWaitTimer(a0) != 0) {
         guess_ZeroMemory((void *)owner, 0x38);

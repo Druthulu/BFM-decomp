@@ -340,8 +340,8 @@ void func_80180580(s32 *a0)
     if (((Unkstruct_80126B58 *)a0)->unk8.i.hi.s > -0x83) {
         i = 0;
         func_80183094();
-        ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.w.unk12.s = 0;
-        ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.w.unk10.s = 0xC00;
+        ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.m.vy = 0;
+        ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.m.vx = 0xC00;
         func_8014706C(a0);
         guess_SetAnimScript(a0, (s32)&D_800D5904);
         guess_SetTexAnim((s32)a0, 0x20);
@@ -726,7 +726,7 @@ void func_80181230(void *a0)
         func_8001CD50(obj, p);
         guess_BuildCircle12Points(p, 0x90);
         *p = 0xC0;
-        ((Unkstruct_800B5BD8 *)obj)->head.unk10.w.unk10.u = 0x400;
+        ((Unkstruct_800B5BD8 *)obj)->head.unk10.m.vx = 0x400;
         D_801C1284 = 0;
         q[1] |= 0x50000000;
         func_8012AD50(a0);
@@ -812,7 +812,7 @@ void func_801813D0(int param_1)
     v = (r1 & 3) * 1024;
     v += (r2 & 3) * 250;
     v += (r3 & 3) * 68;
-    ((Unkstruct_800B5BD8 *)p)->head.unk10.w.unk10.s = v;
+    ((Unkstruct_800B5BD8 *)p)->head.unk10.m.vx = v;
     r4 = rand();
     v2 = (r4 & 3) * 2048 + 0x1000;
     ((Unkstruct_800B5BD8 *)p)->head.unk18.w.unk1A.s = v2;
@@ -1032,7 +1032,7 @@ L_ce4:
     func_801826B4(self);
     ((Unkstruct_800B5BD8 *)obj)->head.unk18.w.unk18.u = 0x2400;
     ((Unkstruct_800B5BD8 *)obj)->head.unk18.w.unk1A.u = 0x1C00;
-    ((Unkstruct_800B5BD8 *)obj)->head.unk10.w.unk12.u = *(u16 *)(*(s32 *)((s32)self + 0x20) + 0x12);
+    ((Unkstruct_800B5BD8 *)obj)->head.unk10.m.vy = *(u16 *)(*(s32 *)((s32)self + 0x20) + 0x12);
     CAST_WIDTH(u32, (s32)obj, 4) |= 0x51000000;
     ((Unkstruct_800B5BD8 *)obj)->head.unk24.b.unk27.u = 0xED;
     guess_StartPairSequence((s32)obj, (s32)&D_801C1350, (s32)&D_8018B124);
@@ -1502,7 +1502,7 @@ void func_80182A34(s32 *a0) {
     if (((Unkstruct_801202A0 *)a0)->unk34 == 0) {
         guess_ApplyAccelAndVelocity((s32)a0);
         if (guess_TickWaitTimer((s32)a0) != 0) {
-            ((Unkstruct_801202A0 *)a0)->extD.kSC03_024_801824F8.unk100 = 0x80;
+            ((Unkstruct_801202A0 *)a0)->unk100.h = 0x80;
             ((Unkstruct_801202A0 *)a0)->unk1C = 0x30;
             (((Unkstruct_801202A0 *)a0)->unk34)++;
             ((void (*)(s32 *))func_8018264C)(a0);

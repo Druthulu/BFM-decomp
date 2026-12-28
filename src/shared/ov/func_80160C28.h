@@ -7,11 +7,11 @@ void func_80160C28(Unkstruct_80126B58 *arg0)
     if (func_80161208(arg0) == 0) {
         arg0->unk238.val += 0x1c000;
         p = (RenderHead *)arg0->unk20.val;
-        p->unk10.w.unk10.u =
-            (p->unk10.w.unk10.u - arg0->unk238.i.hi) & 0xfff;
+        p->unk10.m.vx =
+            (p->unk10.m.vx - arg0->unk238.i.hi) & 0xfff;
         q = (RenderHead *)arg0->unk20.val;
-        if (q->unk10.w.unk10.s < 0xc00) {
-            q->unk10.w.unk10.u = 0xc00;
+        if (q->unk10.m.vx < 0xc00) {
+            q->unk10.m.vx = 0xc00;
             arg0->unkB8.u = 1;
             guess_NextStep(arg0);
         }

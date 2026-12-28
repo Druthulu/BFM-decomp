@@ -995,7 +995,7 @@ extern u8 guess_g_ClockMinute; // Names ledger: config/names.tsv guess_g_ClockMi
 #include "../shared/ov/func_80162B1C.h"
 
 #define SHARED_FN func_80162CC4
-#include "../shared/multi/cls_767854057419.h"
+#include "../shared/multi/cls_767854057419_80164930.h"
 #undef SHARED_FN
 
 #include "../shared/ov/func_80162CCC.h"

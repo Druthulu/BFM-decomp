@@ -26,7 +26,7 @@ s32 func_8016BD78(s32 param_1)
         ((Unkstruct_800B5BD8 *)iVar2)->head.unk18.w.unk18.u = 0;
         ((Unkstruct_8011D030 *)param_1)->unk2.s = ((Unkstruct_8011D030 *)param_1)->unk2.s + 1;
     }
-    ((Unkstruct_800B5BD8 *)iVar2)->head.unk10.w.unk12.u = (((Unkstruct_800B5BD8 *)iVar2)->head.unk10.w.unk12.u + 0x22) & 0xfff;
+    ((Unkstruct_800B5BD8 *)iVar2)->head.unk10.m.vy = (((Unkstruct_800B5BD8 *)iVar2)->head.unk10.m.vy + 0x22) & 0xfff;
 
     ((void (*)(s32, u8 *, u8 *, s32))func_8016BFA8)(param_1, p1, p2, iVar2 + 0x18);
 }

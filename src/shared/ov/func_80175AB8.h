@@ -9,7 +9,7 @@ void func_80175AB8(param_1)
     extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 
     u8 local[24];
-    u8 *base;
+    Unkstruct_80078E78 *base;
     Unkstruct_8011F7A8 *arr;
     u32 *slot;
     u32 *p;
@@ -22,14 +22,14 @@ void func_80175AB8(param_1)
 
     p = (u32 *)(guess_g_PacketBufferBase[param_1].vx + guess_g_PacketBufferUsed[param_1].vx * 4);
     base = &guess_g_HudPlayerRecord;
-    arr = (Unkstruct_8011F7A8 *)(base - 0x48);
+    arr = (Unkstruct_8011F7A8 *)((u8 *)base - 0x48);
     slot = (u32 *)(param_1 * 4 + (s32)arr);
     *(volatile u32 *)&slot[6] = (u32)p;
     p = func_80176D94(p, (s16)(guess_g_HudHpPanelX - 0x71), guess_g_HudHpPanelY + 0x51);
     p = func_801770E0(p, (s16)(guess_g_HudHpPanelX - 0x71), guess_g_HudHpPanelY + 0x65);
     t = guess_IntToBcd(D_8011F804, 0);
     p = func_80177EA4(p, t,
-                      (s16)(guess_g_HudGoldPanelX + 0x39), (s16)(guess_g_HudGoldPanelY + 0x51));
+                      (s16)(guess_g_HudGoldPanelX + 0x39), guess_g_HudGoldPanelY + 0x51);
     sv = guess_IntToBcd((D_8011F824 < 1000) ? D_8011F824 : 0x3E7, 4);
     p = func_80177B5C(p, sv, D_8011F832,
                       (s16)(arr->unk14 + 0x39),

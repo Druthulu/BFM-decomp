@@ -347,7 +347,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 /* Declarations copied VERBATIM from the TU (ov_SC02_027_jr_8017AE2C.c):
  *   guess_GetGameVarByte  TU:59
  *   currentLocationId TU:349
- *   D_80126B5C     TU:361  (scalar u8 -> pass (s32)&D_80126B5C)
  *   guess_g_ObjectTable     TU:385
  *   func_80013328  TU:520
  *   guess_g_FrameCounter     TU:615
@@ -406,7 +405,7 @@ void func_8017DD00(void *a0) {
     s32 rand_val;
     s32 pads[4];  /* Force stack frame to 0x30 bytes */
 
-    v1 = ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.p;
+    v1 = ((Unkstruct_801202A0 *)a0)->unkDC.p;
     s2 = CAST_SIGN(void *, a0, 0xCC);
     s1 = CAST_SIGN(void *, a0, 0xD0);
 

@@ -35,7 +35,7 @@ void func_800CCC54(Ent_80164930_80164930 *param_1)
     param_1->unk20.h->unk4.s &= 0x7FFFFFFF;
     param_1->unk20.h->unk4.s |= iVar1->unk20.h->unk4.s & 0x80000000;
     param_1->unk60.u = 0;
-    D_800CE050 = func_80012ABC(D_800CE050, iVar1->unk20.h->unk10.w.unk12.s, 10);
+    D_800CE050 = func_80012ABC(D_800CE050, iVar1->unk20.h->unk10.m.vy, 10);
     func_8014ACC0(iVar1, 1);
     if (func_80161A00(iVar1) == 0) {
         func_80147364(0x4, 0x8E0);
@@ -60,7 +60,7 @@ void func_800CCD2C(Ent_80164930_80164930 *s1) {
         s0->head.unk18.w.unk1A.u = 0;
         s0->head.unk18.w.unk18.u = 0;
         ((void (*)(void *))func_800CCE80)(s1);
-        D_800CE050 = s2->unk20.m->head.unk10.w.unk12.u;
+        D_800CE050 = s2->unk20.m->head.unk10.m.vy;
         guess_NextStep((void *)s1);
     } else {
         guess_FreeObjectAndSubObject_20(s1);
@@ -149,7 +149,7 @@ void func_800CD010(Ent_80164930_80164930 *param_1)
         iVar1->head.unk24.b.unk25.u = 0x40;
         iVar1->head.unk24.b.unk26 = 0x40;
         iVar1->head.unk4.u = iVar1->head.unk4.u | 0x50000000;
-        iVar1->head.unk10.w.unk10.u = p1->f50.val << 10;
+        iVar1->head.unk10.m.vx = p1->f50.val << 10;
         p1->unk60.s = p1->f50.val << 10;
         ((void (*)(void *))func_800CD204)(p1);
         ((void (*)(void *))guess_NextStep)((void *)p1);
@@ -202,7 +202,7 @@ void func_800CD204(Ent_80164930_80164930 *arg0) {
     y = arg0->unk4C.p;
     x = arg0->unk20.h;
     ang = func_8012A758();
-    func_80013694(x->unk10.w.unk10.s, D_800CD6BC, sp10);
+    func_80013694(x->unk10.m.vx, D_800CD6BC, sp10);
     func_800139C8((s16)(ang + 0x400), sp10, sp10);
     w = y->unk20.m;
     sp10[0] = sp10[0] + w->unk34.f.unk48;
@@ -248,10 +248,10 @@ void func_800CD390(Ent_80164930_80164930 *param_1) {
         s0->head.unk24.b.unk26 = 0x40;
         s0->head.unk4.u |= 0x50000000;
         guess_TransformPosByObjMatrix(s2, (u8 *)param_1 + 4);
-        temp = s2->unk20.m->head.unk10.w.unk10.u;
-        s0->head.unk10.w.unk12.s = D_800CE050;
-        s0->head.unk10.w.unk10.u = temp;
-        s0->head.unk10.w.unk14.u = s2->unk20.m->head.unk10.w.unk14.u;
+        temp = s2->unk20.m->head.unk10.m.vx;
+        s0->head.unk10.m.vy = D_800CE050;
+        s0->head.unk10.m.vx = temp;
+        s0->head.unk10.m.vz = s2->unk20.m->head.unk10.m.vz;
         param_1->unk60.u = s2->unk100.u;
         param_1->unk62.u = s2->unk102.u;
         param_1->unk64.u = s2->unk104.u;

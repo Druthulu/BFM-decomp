@@ -4,7 +4,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     u16 v = (u16)a0->unkFC.h;
     a0->unk2 = 2;
     a0->unk1C = 0x50;
-    p->head.unk10.w.unk12.u = v;
+    p->head.unk10.m.vy = v;
     guess_UpdateActorModelMatrix((s32)a0);
     func_8012B200(a0);
     guess_SetForwardVelocity((s32)a0, 0xFFF20000);

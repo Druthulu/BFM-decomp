@@ -11,7 +11,7 @@ void func_8016BCC0(Unkstruct_8011D030 *arg0) {
     temp_v0 = temp_s0->unk18.w.unk1A.u + temp_a2;
     temp_s0->unk18.w.unk1A.u = temp_v0;
     temp_s0->unk18.w.unk18.u = temp_v0;
-    temp_s0->unk10.w.unk12.u = (u16) ((temp_s0->unk10.w.unk12.u + 0x71) & 0xFFF);
+    temp_s0->unk10.m.vy = (u16) ((temp_s0->unk10.m.vy + 0x71) & 0xFFF);
     func_8016BFA8(arg0, &engData_801A4B1C, &engData_801A4B20, ((void *)temp_s0) + 0x18);
     if ((s16) temp_s0->unk18.w.unk1A.u >= 0x1001) {
         temp_s0->unk18.w.unk18.u = 0x1000U;

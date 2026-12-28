@@ -7,7 +7,7 @@ void func_8015E288(Unkstruct_80126B58 *a0) {
     if (func_8014A850(a0) != 0) {
         guess_SetAnimScript((s32 *)a0, (s32)D_800D5098);
         func_8015E40C(a0);
-        ((void (*)(void *))func_8015E588)(a0);
+        func_8015E588(a0);
         func_8015E4B0(a0);
         guess_SpawnSmallObjectAtOrigin(5, a0, 0xB, 0);
         guess_NextStep((void *)a0);

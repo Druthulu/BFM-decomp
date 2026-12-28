@@ -1,5 +1,5 @@
 /* func_80159464: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
-s32 func_80159464(void) {
+s32 func_80159464(Unkstruct_80126B58 *a0) {
 
     DVECTOR *e;
 

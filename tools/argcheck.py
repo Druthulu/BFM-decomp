@@ -110,14 +110,15 @@ def definitions():
         # Registered after the SHARED_FN binds below (aF801848DC -> func_801842C0 has its body via a cross header).
         aliases += [(m.group(1), m.group(2), rel) for m in FN_ASM_ALIAS.finditer(masked) if m.group(1) != m.group(2)]
         for m in SHARED_BIND.finditer(txt):
-            binds.append((m.group(1), str((f.parent / m.group(2)).resolve().relative_to(REPO)), rel))
+            binds.append((m.group(1), str((f.parent / m.group(2)).resolve().relative_to(REPO)), rel, m.group(0)))
     # 3.42 T4.c2: a cross header (C0557) defines SHARED_FN; each `#define SHARED_FN <own>` / `#include` site is <own>'s definition
     # in the including TU's binary (where = that TU) — without it the callers resolve to another binary's same-named body.
-    for own, hdr, rel in binds:
+    for own, hdr, rel, site in binds:
         for d in _ALL.get("SHARED_FN", []):
             if d[2] == hdr:
-                out.setdefault(own, (d[0], d[1], rel, d[3]))
-                _ALL[own].append((d[0], d[1], rel, d[3]))
+                ps = bind_params(site, d[1])
+                out.setdefault(own, (arity(ps), ps, rel, d[3]))
+                _ALL[own].append((arity(ps), ps, rel, d[3]))
     _ALIAS.clear()
     for cname, sym, rel in aliases:
         for d in [d for d in _ALL.get(cname, []) if d[2] == rel]:
@@ -126,7 +127,14 @@ def definitions():
     return out
 
 
-SHARED_BIND = re.compile(r'^#define SHARED_FN (\w+)\s*\n(?:#define SHARED_SLOT\w* .*\n)*#include "([^"]+)"', re.M)   # slots: T40.c6
+SHARED_BIND = re.compile(r'^#define SHARED_FN (\w+)\s*\n(?:#define SHARED_(?:SLOT\w*|ARGS) .*\n)*#include "([^"]+)"', re.M)   # slots: T40.c6
+SHARED_ARGS = re.compile(r"^#define SHARED_ARGS (.*?)\s*(?:/\*.*|//.*)?$", re.M)   # 3.45 T23: `void SHARED_FN(SHARED_ARGS) {`, the site's own parameter list
+
+
+def bind_params(site, params):
+    """The parameters of a shared body at one SHARED_BIND site (its text): SHARED_ARGS is what the site defines it to be."""
+    m = SHARED_ARGS.search(site)
+    return m.group(1) if m and params.strip() == "SHARED_ARGS" else params
 FN_ASM_ALIAS = re.compile(r"\b(" + NAME + r")\s*\([^;{)]*\)\s*__asm__\s*\(\s*\"(\w+)\"\s*\)\s*;")   # = type_census's (b70efb06e0)
 
 

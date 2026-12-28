@@ -38,8 +38,8 @@ void SHARED_FN(Unkstruct_8011D030 *a0) {
         a0->unk14.i.lo = 0x1000;
         spr->head.unk28.w.unk28.s = 0x240;
         spr->head.unk28.w.unk2A.u = 0x180;
-        spr->head.unk10.w.unk10.s = rot.vx;
-        spr->head.unk10.w.unk12.u = rot.vy;
+        spr->head.unk10.m.vx = rot.vx;
+        spr->head.unk10.m.vy = rot.vy;
         a0->unk2.u++;
     } else {
         guess_FreeSmallObject(a0);

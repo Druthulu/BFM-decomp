@@ -105,13 +105,13 @@ void func_801E2ED8(Unkstruct_801202A0 *a0) {
         } else {
             idx = 4;
         }
-        a0->blkDC.f.extC.kSC03_077_801EFCB4.unkE4 = D_801E3328[idx];
+        a0->extC.kSC03_077_801EFCB4.unkE4 = D_801E3328[idx];
     } else if (v1 < 0x384) {
         s32 v0 = func_801844F8();
-        a0->blkDC.f.extC.kSC03_077_801EFCB4.unkE4 = D_801E333C[v0];
+        a0->extC.kSC03_077_801EFCB4.unkE4 = D_801E333C[v0];
     } else {
         s32 v0 = func_8018456C();
-        a0->blkDC.f.extC.kSC03_077_801EFCB4.unkE4 = D_801E3358[v0];
+        a0->extC.kSC03_077_801EFCB4.unkE4 = D_801E3358[v0];
         func_801845C8();
     }
 }

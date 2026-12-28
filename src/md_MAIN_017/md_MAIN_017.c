@@ -19,7 +19,7 @@ void func_800CAE44(Unkstruct_80126B58 *a0) {
 
 void func_800CAEC0(Unkstruct_80126B58 *a0) {
     func_801657A0();
-    if (KR_AS(s32, func_80165910)((s32)a0) == 0) {
+    if (func_80165910(a0) == 0) {
         func_801655E4((s32)a0);
     }
     guess_PlaySoundUnlessSkipped(0x47C);

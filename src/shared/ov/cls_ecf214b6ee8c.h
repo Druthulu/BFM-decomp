@@ -5,5 +5,5 @@
  * rank 4 src/ov_SC04_018/ov_SC04_018_jr_80188E1C.c:4787 rejected by type_census --check */
 void SHARED_FN(Unkstruct_801202A0 *arg0)
 {
-    arg0->unk20.h->unk10.w.unk10.s = (u32)rsin(guess_g_FrameCounter * 48) >> 5;
+    arg0->unk20.h->unk10.m.vx = (u32)rsin(guess_g_FrameCounter * 48) >> 5;
 }

@@ -331,7 +331,7 @@ void func_8017D708(void *a0)
         *(u16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x1C) = 0x800;
         ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
         ((Unkstruct_801202A0 *)a0)->unkB4 = -1;
-        ((Unkstruct_801202A0 *)a0)->extE.kcls_ffd29a8c26ea.unkAE = -1;
+        ((Unkstruct_801202A0 *)a0)->unkAE = -1;
         ((Unkstruct_801202A0 *)a0)->unk2  = 1;
         ((Unkstruct_801202A0 *)a0)->unk75 = 0;
 

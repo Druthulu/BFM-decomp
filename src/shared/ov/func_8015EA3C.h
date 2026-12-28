@@ -47,12 +47,12 @@ void func_8015EA3C(Unkstruct_80126B58 *arg0) {
         return;
     }
     if (func_800CF8B4() != 0) {
-        arg0->unk20.h->unk10.w.unk12.u =
+        arg0->unk20.h->unk10.m.vy =
             (guess_g_CameraRelativeYaw + guess_GetCameraYaw(arg0)) & 0xFFF;
     }
     temp = func_80148E54(arg0);
     if ((s16)temp >= 0) {
-        s32 d = temp - arg0->unk20.h->unk10.w.unk12.u;
+        s32 d = temp - (u16)arg0->unk20.h->unk10.m.vy;
         invec[0] = 0;
         invec[1] = 0;
         invec[2] = 0xFFFC0000;

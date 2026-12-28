@@ -21,7 +21,7 @@ void func_800CAE44(Unkstruct_80126B58 *a0) {
 
 void func_800CAEC0(Unkstruct_80126B58 *arg0) {
 
-    if (func_80165910() == 0) {
+    if (func_80165910(arg0) == 0) {
         func_801655E4((s32)arg0);
         guess_PlaySoundUnlessSkipped(0x7B8);
     }

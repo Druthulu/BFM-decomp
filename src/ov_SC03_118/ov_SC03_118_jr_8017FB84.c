@@ -925,7 +925,7 @@ void func_80182B18(s32 *a0) {
     if (((Unkstruct_801202A0 *)a0)->unk34 == 0) {
         guess_ApplyAccelAndVelocity((s32)a0);
         if (guess_TickWaitTimer((s32)a0) != 0) {
-            ((Unkstruct_801202A0 *)a0)->extD.kSC03_118_801825B0.unk100 = 0x80;
+            ((Unkstruct_801202A0 *)a0)->unk100.h = 0x80;
             ((Unkstruct_801202A0 *)a0)->unk1C = 0x30;
             (((Unkstruct_801202A0 *)a0)->unk34)++;
             ((void (*)(s32 *))func_80182704)(a0);

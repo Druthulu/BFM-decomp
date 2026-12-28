@@ -31,6 +31,6 @@ s32 SHARED_FN(Unkstruct_801202A0 *arg0) {
     diff[2] = pointA[2] - pointB[2];
 
     ((void (*)(s16 *, s16 *))VectorNormalSS)(diff, diff);
-    guess_SetPlayerHit(1, 8193, arg0->blkDC.f.unkDC.i.lo, 14, (s32)pointA, (s32)diff);
+    guess_SetPlayerHit(1, 8193, arg0->unkDC.i.lo, 14, (s32)pointA, (s32)diff);
     return 1;
 }

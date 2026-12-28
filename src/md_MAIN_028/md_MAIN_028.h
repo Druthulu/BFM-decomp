@@ -37,7 +37,7 @@ extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *, HiLo32 *);
 extern void func_8014964C(Unkstruct_80126B58 *, s32);
 extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
 extern void func_801655E4(void *);
-extern s32 func_80165910(void);
+extern s32 func_80165910(Unkstruct_80126B58 *);
 extern s32 func_80165A20(Unkstruct_80126B58 *);
 
 #endif

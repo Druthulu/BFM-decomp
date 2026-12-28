@@ -11,7 +11,7 @@ void func_80173A60(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg5) {
     } else {
         D_80127508 = 0;
     }
-    v0 = &s1->unk20.h->unk10.w.unk12.u;
+    v0 = &s1->unk20.h->unk10.m.vy;
     __builtin_memcpy(&D_80126B30, arg5, 8);
     (D_80126B38.vx) = a0;
     D_80126B3A = a1;

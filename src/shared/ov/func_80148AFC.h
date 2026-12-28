@@ -14,7 +14,7 @@ int func_80148AFC(Unkstruct_80126B58 *a0) {
             return 0;
         }
         tmp = ratan2((a0->unkAE & 0xFF) - 0x80, 0x80 - (a0->unkAE >> 8));
-        model->unk10.w.unk12.u = (ang + tmp) & 0xFFF;
+        model->unk10.m.vy = (ang + tmp) & 0xFFF;
         return 1;
     }
 }

@@ -2,14 +2,10 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void func_8012F1A4(s32 *a0, s32 a1, s32 *a2);
 void func_8012E014(Unkstruct_801202A0 *a0) {
-    /* asm-label alias (cookbook § "BANKING PATTERNS": `extern u16 X __asm__("D_x")`).
-     * The TU already carries `extern u8 D_80126B5C;` from DEFINE_func_8012BD14()/
-     * DEFINE_func_80149954(), so a plain `extern s32 D_80126B5C;` is a conflicting-types
-     * hard error, and the `*(s32 *)&D_80126B5C` cast-at-use form makes gcc force_reg the
-     * constant address (memory_address(), explow.c) -> 3 CSE'd `la` pseudos pinned in
-     * $s2/$s3/$s4 across the calls = +6 ins. The alias gives a real s32 object at the
-     * same assembler symbol, so each access stays a direct `lw/sw sym` MEM. */
-    extern s32 gVecX __asm__("D_80126B5C");
+    /* plain s32 objects: each access stays a direct `lw/sw sym` MEM. The `*(s32 *)&D_80126B5C` cast-at-use form makes
+     * gcc force_reg the constant address (memory_address(), explow.c) -> 3 CSE'd `la` pseudos pinned in
+     * $s2/$s3/$s4 across the calls = +6 ins. */
+    extern s32 D_80126B5C;
     extern s32 gVecY __asm__("D_80126B60");
     extern s32 gVecZ __asm__("D_80126B64");
     s32 in[4];
@@ -18,7 +14,7 @@ void func_8012E014(Unkstruct_801202A0 *a0) {
     s32 v;
     Unkstruct_8001C9D0 *w;
     s16 t;
-    in[0] = gVecX;
+    in[0] = D_80126B5C;
     in[1] = gVecY;
     in[2] = gVecZ;
     func_8012F0BC((s32 *)(a0->unk20.val + 0x34), in, tmp);
@@ -38,7 +34,7 @@ void func_8012E014(Unkstruct_801202A0 *a0) {
         w->unk34.f.unk50 = t;
     }
     func_8012F1A4((s32 *)(a0->unk20.val + 0x34), (s32)tmp, out);
-    gVecX = out[0];
+    D_80126B5C = out[0];
     gVecY = out[1];
     gVecZ = out[2];
 }

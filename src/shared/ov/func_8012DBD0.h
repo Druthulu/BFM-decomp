@@ -75,7 +75,7 @@ LAB_8012dcf8:
         if ((uVar6 & 0x8000) != 0) {
             if ((uVar6 & 0x4000) == 0) {
                 if (iVar1->unk5C.h.unk5E != param_4) {
-                    if ((iVar1->extE.kMAIN_012_8012DBD0.unkAE & 1) == 0) {
+                    if ((iVar1->unkAE & 1) == 0) {
                         if (((s32(*)(s32, s32))func_80013350)((u8 *)param_1 + 4, (s32)&iVar1->unk4) < iVar5) {
                             iVar1->unk5C.h.unk60 = param_2;
                             iVar1->unk5C.h.unk62 = param_3;

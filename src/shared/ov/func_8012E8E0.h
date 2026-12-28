@@ -18,7 +18,7 @@ void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1)
     a0->unk4.i.lo = 0;
     a0->unkC.i.hi.s = e;
     if (v1 != 0) {
-        v1->unk10.w.unk12.s = a1->pad;
+        v1->unk10.m.vy = a1->pad;
         m = a0->unk20.m;
         if (m != 0) {
             RotMatrixZYX((s32)m + 0x10, (s32)m + 0x34);

@@ -662,14 +662,14 @@ extern u16 guess_g_TargetTimeDigits; // Names ledger: config/names.tsv guess_g_T
 extern s16 guess_g_TargetTimeDigitsX; // Names ledger: config/names.tsv guess_g_TargetTimeDigitsX
 extern s16 guess_g_TargetTimeDigitsY; // Names ledger: config/names.tsv guess_g_TargetTimeDigitsY
 extern s16 D_800B5C74;
-extern u8 D_800B5CB8;
+extern Unkstruct_800B5BD8 D_800B5CB8[2];
 extern s32 D_800B5CBC;
 extern u8 D_800B5CDF;
 extern s32 D_800B5CEC;
-extern u8 D_800B5D28;
-extern u8 D_800B60A8;
-extern u8 D_800B6968;
-extern u8 D_800B7768;
+extern Unkstruct_800B5BD8 D_800B5D28[16];
+extern Unkstruct_800B5BD8 D_800B60A8[40];
+extern Unkstruct_800B5BD8 D_800B6968[64];
+extern Unkstruct_800B5BD8 D_800B7768[130];
 extern s16 D_800B93D8[];
 extern Rec_800 D_800B97D8[];
 extern u16 D_800B99D8;
@@ -813,7 +813,7 @@ extern s32 D_800D3850[];
 extern u8 D_800D387C[];
 extern u8 D_800D3888[];
 extern u16 *D_800D38D8[];
-extern u8 D_800D3918[];
+extern SVECTOR D_800D3918; /* a zero point: +0, +2, +4 read as x, y, z (func_8012CC88), copied whole (func_8014F4C0) */
 extern u8 D_800D391C[];
 extern void (*D_800D3920[])(void);
 extern void (*D_800D3928[])(void);
@@ -1164,7 +1164,7 @@ extern u8 D_8011F7B0;
 extern u8 D_8011F7B1;
 extern s16 D_8011F7B8;
 extern s16 D_8011F7BA;
-extern u8 guess_g_HudPlayerRecord; // Names ledger: config/names.tsv guess_g_HudPlayerRecord
+extern Unkstruct_80078E78 guess_g_HudPlayerRecord; // Names ledger: config/names.tsv guess_g_HudPlayerRecord
 extern s32 D_8011F804;
 extern u16 D_8011F80A;
 extern s16 D_8011F81E;
@@ -1615,7 +1615,7 @@ extern void CdReadSectorReadyCB(u8);
 extern s32 func_8001A9D8(void);
 extern void func_8001A9F8(s32);
 extern s32 func_8001AA78(void);
-extern void func_8001AA98(void);
+extern void func_8001AA98(const char *);
 extern int func_8001AAA0(s32);
 extern void func_8001AAD0(s32, s32);
 extern s32 func_8001ACF0(s32, s32, s32 *, s32, s32);
@@ -1694,7 +1694,7 @@ extern s32 func_80020A28(s32 *, OBJ598 *, MTX_80020248 *, MTX_80020248 *, s32);
 extern void func_80020DA4(s32, s32);
 extern void func_80020F34(s32, s32);
 extern void func_80021008(GsF_LIGHT *);
-extern void func_80021050(void);
+extern void func_80021050(GsF_LIGHT *);
 extern void func_8002109C(s32, s16 **);
 extern void func_80021120(s32 *);
 extern s32 func_80021174(s32, s32);

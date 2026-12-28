@@ -12,12 +12,12 @@ s32 func_8015C128(Unkstruct_80126B58 *param_1) {
         sp10[0] = 0;
         sp10[1] = 0;
         sp10[2] = -0x4000;
-        func_8001382C(param_1->unk20.h->unk10.w.unk12.s, sp10, sp20);
+        func_8001382C(param_1->unk20.h->unk10.m.vy, sp10, sp20);
         param_1->unk234.val += sp20[0];
         param_1->unk238.val += sp20[1];
         param_1->unk23C += sp20[2];
     }
-    func_8001382C(-param_1->unk20.h->unk10.w.unk12.u, &param_1->unk234, sp20);
+    func_8001382C(-param_1->unk20.h->unk10.m.vy, &param_1->unk234, sp20);
     guess_SetMoveVector(param_1, sp20);
     guess_SetVelocityFromMoveVector(param_1);
     guess_ApplyVelocity(param_1);

@@ -2,7 +2,7 @@
  * exemplar src/shared/ov/func_8017CB68.h · rank 1/3 by (casts of every form + !FAKE markers + pins, lowest address): casts 0, markers 0 */
 void SHARED_FN(Unkstruct_801202A0 *a0) {
     Unkstruct_800B5BD8 *ptr1 = a0->unkD0.s;
-    Unkstruct_8017D0D0_2 *ptr2 = (Unkstruct_8017D0D0_2 *)a0->blkDC.f.unkDC.val;
+    Unkstruct_8017D0D0_2 *ptr2 = (Unkstruct_8017D0D0_2 *)a0->unkDC.val;
     s16 val = ptr1->head.unk18.w.unk1A.u - 0xC0;
     ptr1->head.unk18.w.unk1A.s = val;
     ptr1->head.unk18.w.unk18.s = val;

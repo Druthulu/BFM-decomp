@@ -4,7 +4,7 @@ void func_80184B14(Unkstruct_801202A0 *a0) {
     RenderHead *ptr;
     s32 v1;
     ptr = a0->unk20.h;
-    ptr->unk10.w.unk12.u = ptr->unk10.w.unk12.u + 0x20;
+    ptr->unk10.m.vy = ptr->unk10.m.vy + 0x20;
     a0->unk8.val = a0->unk8.val + 0xFFFA0000;
     if (a0->unk8.i.hi.s < -0x4F0) {
         a0->unk18.val = 0xFFF24000;
@@ -13,10 +13,10 @@ void func_80184B14(Unkstruct_801202A0 *a0) {
         v1 = 0xFFF46667;
         a0->unk18.val = v1;
         v1 = a0->unk2;
-        a0->blkDC.f.unkDC.i.lo = 0x10;
+        a0->unkDC.i.lo = 0x10;
         D_801E874C = 0x20;
         a0->unk14.val = 0xFFF80000;
-        a0->blkDC.f.unkDC.i.hi = 0;
+        a0->unkDC.i.hi = 0;
         D_801E873C = 0;
         a0->unk44.w.unk44 = 0;
         a0->unk44.w.unk48 = 0x8000;

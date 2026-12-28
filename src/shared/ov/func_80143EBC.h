@@ -35,9 +35,9 @@ void func_80143EBC(Unkstruct_801202A0 *a0) {
         s0->unk10.i.hi.s = ratan2(guess_g_BoxHitNormalX.vx, guess_g_BoxHitNormalY);
     }
     v0 = (RenderHead *)s1->unk20.val;
-    s0->unk14.i.lo = -(v0->unk10.w.unk12.u);
+    s0->unk14.i.lo = -(v0->unk10.m.vy);
     v0 = (RenderHead *)s1->unk20.val;
-    s0->unk18.i.lo = rsin((v0->unk10.w.unk14.u & 0x3FF) << 1) + 0x4000;
+    s0->unk18.i.lo = rsin((v0->unk10.m.vz & 0x3FF) << 1) + 0x4000;
     v0 = (RenderHead *)s1->unk20.val;
-    s0->unk18.i.hi.s = rsin((v0->unk10.w.unk10.u & 0x3FF) << 1) + 0x4000;
+    s0->unk18.i.hi.s = rsin((v0->unk10.m.vx & 0x3FF) << 1) + 0x4000;
 }

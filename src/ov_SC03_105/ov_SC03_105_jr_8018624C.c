@@ -241,7 +241,7 @@ void func_801867D0(s32 a0)
         if (*(s32 *)(s0 + 0x1C) >= 0x12C) {
             v0 = func_8012E544(0x222);
             if (v0 != 0) {
-                ((Unkstruct_801202A0 *)v0)->extD.kSC03_105_801867D0.unk100 = 1;
+                ((Unkstruct_801202A0 *)v0)->unk100.h = 1;
             }
             guess_StartActorSequence(s0, D_8018EACC);
             guess_StartActorSequence(*(s32 *)(s0 + 0x6C), D_8018EC24);

@@ -113,19 +113,19 @@ void func_80144B9C(void) {
         p10->unk4.i.hi.u = p10->unk88.u.vx = p10->unk90.u.vx = p18->unk20;
         p10->unk8.i.hi.u = p10->unk88.u.vy = p10->unk90.u.vy = p18->unk22;
         p10->unkC.i.hi.u = p10->unk88.u.vz = p10->unk90.u.vz = p18->unk24;
-        p10->unk20.h->unk10.w.unk12.u = p18->unk26;
+        p10->unk20.h->unk10.m.vy = p18->unk26;
         p18->unk18 = 0;
     } else {
         p10->unk4.i.hi.u = p10->unk88.u.vx = p10->unk90.u.vx = ent->unk0.v1.unk10;
         p10->unk8.i.hi.u = p10->unk88.u.vy = p10->unk90.u.vy = ent->unk0.v1.unk12;
         p10->unkC.i.hi.u = p10->unk88.u.vz = p10->unk90.u.vz = ent->unk0.v1.unk14;
-        p10->unk20.h->unk10.w.unk12.u = ent->unk0.v1.unk16;
+        p10->unk20.h->unk10.m.vy = ent->unk0.v1.unk16;
     }
     p10->unk154.u.vx = p10->unk15C.u.vx = p10->unk4.i.hi.u;
     p10->unk154.v.vy = p10->unk15C.u.vy = p10->unk8.i.hi.u;
     p10->unk154.u.vz = p10->unk15C.u.vz = p10->unkC.i.hi.u;
     guess_CopyVec3HighHalves((void *)((s32)p10 + 4), D_80126DB0);
-    D_80126DB6 = p10->unk20.h->unk10.w.unk12.u;
+    D_80126DB6 = p10->unk20.h->unk10.m.vy;
     if (p->unkA3DA == 0x1000 &&
         (p->unkA3DC == 0x1000 || p->unkA3DC == 0x2000) && flag == 0) {
         ent->unk0.v1.unk18();

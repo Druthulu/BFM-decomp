@@ -9,7 +9,7 @@ extern void (*D_800CD6EC[])(void);
 extern void (*D_800CD6F8[])(void);
 extern Poly12Obj D_800CD704[];
 extern MATRIX D_800CD744;
-extern u8 D_800CD764[];
+extern Poly12Obj D_800CD764[]; /* one per ring, a0->f50 (func_800CD404) */
 extern u8 D_800CD964[];
 
 extern void func_80013F3C(void *);
@@ -21,7 +21,7 @@ extern s32 func_800CD258(void *, Poly12Obj *);
 extern void func_800CD27C(Ent_80164930_80164930 *);
 extern void guess_FreeObjectAndSubObject_25(Ent_80164930_80164930 *);
 extern void func_800CD670(s32, Poly12Obj *);
-extern void func_800CD6D4(void);
+extern void func_800CD6D4(Ent_80164930_80164930 *, Poly12Obj *);
 extern void func_8013C9C4(void *);
 extern Unkstruct_800B5BD8 *func_80146578(void);
 extern s32 guess_SpawnObject(s32, void *, s32, s32, s32, s32, s32, s32);

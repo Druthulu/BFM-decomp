@@ -6,24 +6,24 @@ void func_8018419C(Unkstruct_801202A0 *a0) {
     s16 val16;
     u16 val;
     u16 temp;
-    if (a0->blkDC.f.unkDC.i.hi != 0) {
-        val = a0->blkDC.f.extC.kSC02_000_8018419C.unkE0;
+    if (a0->unkDC.i.hi != 0) {
+        val = a0->unkE0.i.lo;
         val--;
-        a0->blkDC.f.extC.kSC02_000_8018419C.unkE0 = val;
+        a0->unkE0.i.lo = val;
         val16 = (s16)val;
         if (val16 == 0) {
             func_8013C9C4((s32)D_8018B358);
             temp = D_800B99DC;
             temp = (temp & 7) + 3;
-            a0->blkDC.f.extC.kSC02_000_8018419C.unkE0 = temp;
+            a0->unkE0.i.lo = temp;
         }
-        val = (u16)a0->blkDC.f.unkDC.i.hi;
+        val = (u16)a0->unkDC.i.hi;
         val--;
-        a0->blkDC.f.unkDC.i.hi = val;
+        a0->unkDC.i.hi = val;
     }
-    val = (u16)a0->blkDC.f.unkDC.i.lo;
+    val = (u16)a0->unkDC.i.lo;
     val--;
-    a0->blkDC.f.unkDC.i.lo = val;
+    a0->unkDC.i.lo = val;
     val16 = (s16)val;
     if (val16 == 0) {
         a0->unk2 = a0->unk2 + 1;

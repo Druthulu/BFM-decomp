@@ -17,7 +17,7 @@ void func_801519C8(Unkstruct_80126B58 *arg0) {
         func_80151204(arg0, arg0->unkF2.s);
     }
     v0w = arg0->unk20.h;
-    r = (s16)func_80012A60(v0w->unk10.w.unk12.s, arg0->unkF4.s);
+    r = (s16)func_80012A60(v0w->unk10.m.vy, arg0->unkF4.s);
     if (r >= 0x401) {
         guess_SetAnimScript((s32 *)arg0, (s32)&D_800D5880);
     } else {

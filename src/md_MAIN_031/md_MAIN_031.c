@@ -91,7 +91,7 @@ void func_800CB0B0(Unkstruct_80126B58 *arg) {
     sp18[0] = arg->unk234.i.lo;
     sp18[2] = arg->unk234.i.hi;
     sp18[1] = sp18[2];
-    KR_AS(void, func_800CB428)(arg, sp10, sp18);
+    func_800CB428(arg, sp10, sp18);
     func_800CB6A0(arg, sp10, sp18, 1);
     func_800CB6A0(arg, sp10, sp18, 0);
     func_800CB964(arg, sp10, sp18);
@@ -132,7 +132,7 @@ void func_800CB1CC(Unkstruct_80126B58 *arg0) {
     sp18[0] = arg0->unk234.i.lo;
     sp18[2] = arg0->unk234.i.hi;
     sp18[1] = sp18[2];
-    KR_AS(void, func_800CB428)(arg0, sp10, sp18);
+    func_800CB428(arg0, sp10, sp18);
     func_800CB6A0(arg0, sp10, sp18, 1);
     func_800CB6A0(arg0, sp10, sp18, 0);
     func_800CB964(arg0, sp10, sp18);
@@ -155,7 +155,7 @@ void func_800CB288(Unkstruct_80126B58 *arg0)
         sp18[0] = arg0->unk234.i.lo;
         sp18[2] = arg0->unk234.i.hi;
         sp18[1] = sp18[2];
-        KR_AS(void, func_800CB428)(arg0, sp10, sp18);
+        func_800CB428(arg0, sp10, sp18);
         func_800CB6A0(arg0, sp10, sp18, 1);
         func_800CB6A0(arg0, sp10, sp18, 0);
         func_800CB964(arg0, sp10, sp18);
@@ -201,7 +201,7 @@ void func_800CB3B4(void) {
 }
 
 
-void func_800CB428(void *a0) {
+void func_800CB428(Unkstruct_80126B58 *a0, u16 *a1, u16 *a2) {
     u16 sp10[3];
     u16 *s0;
     s32 *s1;
@@ -223,7 +223,7 @@ loop1:
         sp10[0] = *s0 & 0x1F;
         sp10[1] = (*s0 >> 5) & 0x1F;
         sp10[2] = (*s0 >> 10) & 0x1F;
-        func_800CB5C8(sp10, (u8 *)a0 + 0xBE);
+        func_800CB5C8(sp10, &a0->unkBE);
         *s0 = ((sp10[2] << 10 | sp10[1] << 5) | sp10[0]) | 0x8000;
         flag = 1;
     }
@@ -245,7 +245,7 @@ loop2:
         sp10[0] = *s0 & 0x1F;
         sp10[1] = (*s0 >> 5) & 0x1F;
         sp10[2] = (*s0 >> 10) & 0x1F;
-        func_800CB5C8(sp10, (u8 *)a0 + 0xBF);
+        func_800CB5C8(sp10, &a0->unkBF);
         *s0 = ((sp10[2] << 10 | sp10[1] << 5) | sp10[0]) | 0x8000;
         flag = 1;
     }
@@ -453,10 +453,10 @@ void func_800CBCD4(Ent_80164930_80164930 *s0) {
     v0 = s0->unk54;
     s1 = (Unkstruct_800B5BD8 *)((u32 *)s0->unk20.p);
     if (v0 == 0) {
-        v0 = func_80012ABC(s1->head.unk10.w.unk14.s, s0->unk60.s, 0xA);
-        s1->head.unk10.w.unk14.s = v0;
+        v0 = func_80012ABC(s1->head.unk10.m.vz, s0->unk60.s, 0xA);
+        s1->head.unk10.m.vz = v0;
         func_80162F08(s0, 0, 0xC00, 0);
-        func_80013B64(s1->head.unk10.w.unk14.s, (u8 *)s0 + 0x24, sp10);
+        func_80013B64(s1->head.unk10.m.vz, (u8 *)s0 + 0x24, sp10);
         s0->unk10.w.unk10 = sp10[0];
         s0->unk10.w.unk14 = sp10[1];
         s0->unk10.w.unk18 = sp10[2];
@@ -487,7 +487,7 @@ void func_800CBCD4(Ent_80164930_80164930 *s0) {
         D_800CC13C->vx = s0->unk4.i.hi.u;
         D_800CC13C->vy = s0->unk8.i.hi.u;
         D_800CC140[0] = s0->unkC.i.hi.u;
-        D_800CC140[1] = s1->head.unk10.w.unk14.u;
+        D_800CC140[1] = s1->head.unk10.m.vz;
     } else {
         v0 = s0->unk54;
         v0 = (v0 - 1) << 4;
@@ -504,7 +504,7 @@ void func_800CBCD4(Ent_80164930_80164930 *s0) {
         v0 = s0->unk54;
         v0 = (v0 - 1) << 4;
         w = *(u16 *)((u8 *)D_800CC140 + 2 + v0);
-        s1->head.unk10.w.unk14.u = w;
+        s1->head.unk10.m.vz = w;
     }
 }
 

@@ -2,36 +2,36 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 /* $v0 at exit: result of func_8014E048 or result of func_8014E284; asm body, no C return */
 s32 func_8014DF94(Unkstruct_80126B58 *arg0) {
-    s16 a[3];
-    s16 b[3];
+    Vec3s a;
+    Vec3s b;
     s32 u88;
     s32 u8C;
     s32 t;
     s32 t2;
     u88 = arg0->unk88.u.vx;
-    a[0] = u88;
-    a[1] = arg0->unk88.u.vy - 0x10;
+    a.x = u88;
+    a.y = arg0->unk88.u.vy - 0x10;
     u8C = arg0->unk88.u.vz;
-    a[2] = u8C;
+    a.z = u8C;
     t = arg0->unk4.i.hi.u;
-    b[0] = t;
-    b[1] = arg0->unk8.i.hi.u - 0x10;
+    b.x = t;
+    b.y = arg0->unk8.i.hi.u - 0x10;
     t = t - u88;
     t2 = arg0->unkC.i.hi.u;
     u88 = u88 - t;
-    b[0] = t;
+    b.x = t;
     __asm__ __volatile__("" : : : "memory");  // !FAKE: barrier memory — NEEDED DIFFERS (P36 rung B headers1) wall:flow-unused-result
-    b[0] = u88;
-    b[2] = t2;
+    b.x = u88;
+    b.z = t2;
     __asm__ __volatile__("" : : : "memory");  // !FAKE: barrier memory — NEEDED DIFFERS (P36 rung B headers1) wall:flow-unused-result
     t2 = t2 - u8C;
     u8C = u8C - t2;
-    b[2] = t2;
+    b.z = t2;
     __asm__ __volatile__("" : : : "memory");  // !FAKE: barrier memory — NEEDED DIFFERS (P36 rung B headers1) wall:flow-unused-result
-    b[2] = u8C;
+    b.z = u8C;
     if (arg0->unk170 == 0) {
-        func_8014E284(arg0, a, b);
+        func_8014E284(arg0, &a.x, &b.x);
     } else {
-        func_8014E048(arg0, a, b);
+        func_8014E048(arg0, &a, &b);
     }
 }

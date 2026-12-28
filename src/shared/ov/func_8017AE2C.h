@@ -10,12 +10,12 @@ void func_8017AE2C(Unkstruct_801202A0 *pv)
     case 1:
         g->timer--;
         if (g->timer <= 0) {
-            pv->unk20.h->unk10.w.unk12.u = g->yaw;
+            pv->unk20.h->unk10.m.vy = g->yaw;
             g->kind = 0;
             g->timer = 0;
             return;
         }
-        pv->unk20.h->unk10.w.unk12.u += guess_GetAngleStepToward(pv->unk20.h->unk10.w.unk12.s, g->yaw, 6);
+        pv->unk20.h->unk10.m.vy += guess_GetAngleStepToward(pv->unk20.h->unk10.m.vy, g->yaw, 6);
         return;
     case 2:
         guess_SetForwardVelocity(pv, g->speed << 8);
@@ -26,10 +26,10 @@ void func_8017AE2C(Unkstruct_801202A0 *pv)
     case 3:
         if (g->timer != 0) {
             if (g->walk != 0) {
-                if ((s16)func_80012A60(pv->unk20.h->unk10.w.unk12.s, guess_YawToPoint(&pv->unk4, &g->target)) < 0x100) {
+                if ((s16)func_80012A60(pv->unk20.h->unk10.m.vy, guess_YawToPoint(&pv->unk4, &g->target)) < 0x100) {
                     g->timer = 0;
                 }
-                pv->unk20.h->unk10.w.unk12.s = guess_YawToPoint(&pv->unk4, &engData_801A584C);
+                pv->unk20.h->unk10.m.vy = guess_YawToPoint(&pv->unk4, &engData_801A584C);
                 guess_SetForwardVelocity(pv, 0xFFFA0000);
                 guess_ApplyAccelAndVelocity(pv);
                 pv->unk8.i.hi.u -= 8;
@@ -39,7 +39,7 @@ void func_8017AE2C(Unkstruct_801202A0 *pv)
                     engData_801A5842 = 0;
                 }
             }
-            pv->unk20.h->unk10.w.unk12.u += guess_GetAngleStepToward(pv->unk20.h->unk10.w.unk12.s, guess_YawToPoint(&pv->unk4, &g->target), g->turnStep);
+            pv->unk20.h->unk10.m.vy += guess_GetAngleStepToward(pv->unk20.h->unk10.m.vy, guess_YawToPoint(&pv->unk4, &g->target), g->turnStep);
             g->timer--;
             if (g->timer > 0) {
                 return;
@@ -47,7 +47,7 @@ void func_8017AE2C(Unkstruct_801202A0 *pv)
             g->timer = 0;
             return;
         }
-        pv->unk20.h->unk10.w.unk12.s = guess_YawToPoint(&pv->unk4, &engData_801A584C);
+        pv->unk20.h->unk10.m.vy = guess_YawToPoint(&pv->unk4, &engData_801A584C);
         guess_SetForwardVelocity(pv, 0xFFFA0000);
         guess_ApplyAccelAndVelocity(pv);
         pv->unk8.i.hi.u -= 8;

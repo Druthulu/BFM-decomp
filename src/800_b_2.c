@@ -1206,7 +1206,7 @@ void func_8002E5F8(void) {
     D_800A4F19 = 1;
 }
 
-extern s32 D_80078F10;
+extern s32 D_80078F10[5];
 
 void func_8002E638(s32 a0) {
     s32 s0;
@@ -1224,7 +1224,7 @@ void func_8002E638(s32 a0) {
         }
     }
 
-    if (D_80078F10 == 0) {
+    if (D_80078F10[0] == 0) {
         return;
     }
 
@@ -5887,11 +5887,11 @@ s32 CdQueueBusy(void) {
     return 8;
 }
 
-extern s32 D_80078F10;
+extern s32 D_80078F10[5];
 extern void D_800C7D30();
 
 void func_80034C24(void) {
-    s32 *p = &D_80078F10;
+    s32 *p = D_80078F10;
     s32 i;
 
     D_8006AEF8 = 0;

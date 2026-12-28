@@ -8,12 +8,12 @@ s32 SHARED_FN(s32 a0) {
 
     t = ((Unkstruct_801202A0 *)*(s32 *)(a0 + 0x204))->unk20.val;
     if (((Unkstruct_80126B58 *)a0)->unk204.s != 0) {
-        ((Unkstruct_8001C9D0 *)t)->head.unk10.w.unk12.u += 0x80;
+        ((Unkstruct_8001C9D0 *)t)->head.unk10.m.vy += 0x80;
         guess_RotTransSVWithMatrix(t + 0x34, a0 + 0x20C, out);
         func_80015954((s32)out, a0 + 4);
     }
     t = (s32)((Unkstruct_80126B58 *)a0)->unk20.m;
-    ((Unkstruct_8001C9D0 *)t)->head.unk10.w.unk12.u += 0x80;
+    ((Unkstruct_8001C9D0 *)t)->head.unk10.m.vy += 0x80;
     w = ((Unkstruct_80126B58 *)a0)->unk208.i.lo;
     w = w + 0x80;
     ((Unkstruct_80126B58 *)a0)->unk208.i.lo = w;

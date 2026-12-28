@@ -10,6 +10,6 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         a0->unk2 = 1;
         a0->unk5C.h.unk5C = 0x20;
         a0->unk58 = (u32)&SHARED_SLOT | 0x40000000;
-        a0->unk20.m->head.unk10.w.unk12.s = a0->unkFC.h;
+        a0->unk20.m->head.unk10.m.vy = a0->unkFC.h;
     }
 }

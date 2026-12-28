@@ -4,6 +4,6 @@ void func_8016FC64(Unkstruct_80126B58 *a0) {
     RenderHead *v1 = a0->unk20.h;
     u16 v0 = a0->unk132.u;
     a0->unk136.s = 0;
-    v1->unk10.w.unk12.s = v0;
+    v1->unk10.m.vy = v0;
     func_80171928(a0);
 }

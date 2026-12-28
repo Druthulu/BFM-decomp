@@ -4,10 +4,10 @@ void func_801701C8(Unkstruct_80126B58 *a0)
 {
     RenderHead *p;
     s32 r;
-    r = func_80012B04(a0->unk20.h->unk10.w.unk12.s, (s16)(s32)D_8011F738, 4);
+    r = func_80012B04(a0->unk20.h->unk10.m.vy, (s16)(s32)D_8011F738, 4);
     if ((s16)r == 0) {
         func_80171928(a0);
     }
     p = (RenderHead *)((s16 *)a0->unk20.m);
-    p->unk10.w.unk12.u = (p->unk10.w.unk12.u + r) & 0xFFF;
+    p->unk10.m.vy = (p->unk10.m.vy + r) & 0xFFF;
 }

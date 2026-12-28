@@ -3,13 +3,13 @@
  * rank 2 src/ov_SC03_099/ov_SC03_099_jr_8017BEBC.c:5832 rejected by type_census --check */
 void SHARED_FN(s32 a0) {
     Unkstruct_801202A0 *s0 = a0;
-    u16 v0 = s0->extD.kSC03_099_80181474.unk100;
+    u16 v0 = s0->unk100.h;
     u16 v1 = (u16)s0->unk5C.h.unk60;
 
     v0 |= 0x8000;
     v1 <<= 2;
 
-    s0->extD.kSC03_099_80181474.unk100 = v0;
+    s0->unk100.h = v0;
     s0->unk5C.h.unk60 = v1;
     KR_AS(void, func_80131B14)();
 

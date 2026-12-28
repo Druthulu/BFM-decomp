@@ -7,7 +7,7 @@ void func_8014462C(Unkstruct_801202A0 *a0) {
     s1->head.unk8.w.unk8.u = a0->unk4.i.hi.u;
     s1->head.unk8.w.unkA.u = a0->unk8.i.hi.u;
     s1->head.unk8.w.unkC.u = a0->unkC.i.hi.u;
-    if (guess_StepPairSequence(&s1->head, (u8 *)a0 + 0xD0)) {
+    if (guess_StepPairSequence(&s1->head, &a0->unkD0.seq)) {
         guess_ZeroMemory(s1, 0x38);
         guess_FreeActor(a0);
     }

@@ -572,7 +572,7 @@ void func_8018089C(s32 a0) {
     guess_AddVelocityToPos_2((s32 *)a0);
     if ((CAST_SIGN(s16, a0, 0x60) == 0) && (0 < ((Unkstruct_80126B58 *)a0)->unk28)) {
         u16 uVar1;
-        ((Unkstruct_8001C9D0 *)iVar2)->head.unk10.w.unk10.u = 0;
+        ((Unkstruct_8001C9D0 *)iVar2)->head.unk10.m.vx = 0;
         uVar1 = ((Unkstruct_80126B58 *)a0)->unk60.u;
         ((Unkstruct_80126B58 *)a0)->unk60.u = uVar1 + 1;
     }
@@ -737,7 +737,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 /* Declarations copied VERBATIM from the TU (ov_SC02_027_jr_8017AE2C.c):
  *   guess_GetGameVarByte  TU:59
  *   currentLocationId TU:349
- *   D_80126B5C     TU:361  (scalar u8 -> pass (s32)&D_80126B5C)
  *   guess_g_ObjectTable     TU:385
  *   func_80013328  TU:520
  *   guess_g_FrameCounter     TU:615
@@ -796,7 +795,7 @@ void func_80181C58(void *a0) {
     s32 rand_val;
     s32 pads[4];  /* Force stack frame to 0x30 bytes */
 
-    v1 = ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.p;
+    v1 = ((Unkstruct_801202A0 *)a0)->unkDC.p;
     s2 = CAST_SIGN(void *, a0, 0xCC);
     s1 = CAST_SIGN(void *, a0, 0xD0);
 

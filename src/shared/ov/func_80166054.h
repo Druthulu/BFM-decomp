@@ -18,7 +18,7 @@ void func_80166054(Unkstruct_8011D030 *param_1) {
     if (v1 != 0) {
         s1 = 8;
         if (v1 != 3) {
-            s0 = obj->unk20.h->unk10.w.unk12.u;
+            s0 = obj->unk20.h->unk10.m.vy;
         } else {
             u32 fld = param_1->unk30.val.u;
             s0 = fld & 0xfff;

@@ -2,7 +2,7 @@
 void func_80159C84(Unkstruct_80126B58 *p) {
     if (func_80149D9C(p) != 0) {
         engData_801812A4[p->unk0](p);
-        ((void (*)(void *))func_80149FA8)(p);
+        func_80149FA8(p);
         return;
     }
 

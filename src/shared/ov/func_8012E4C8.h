@@ -8,7 +8,7 @@ void func_8012E4C8(Unkstruct_801202A0 *a0) {
     v1->unk18.w.unk18.s = 0x1000;
     a0->unk5C.h.unk60 = 0;
     a0->unk5C.h.unk5C = a0->unk5C.h.unk5C | 1;
-    t = a0->unk20.h->unk10.w.unk12.u;
+    t = (u16)a0->unk20.h->unk10.m.vy;
     a0->unk5C.h.unk5E = 1;
     a0->unk5C.h.unk62 = t + 0x800;
 }

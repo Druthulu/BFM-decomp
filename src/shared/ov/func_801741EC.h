@@ -6,12 +6,12 @@ void func_801741EC(Unkstruct_80126B58 *a0) {
     s32 s1;
     Unkstruct_8001C9D0 *t;
     v0 = a0->unk20.m;
-    s1 = func_80012B04(v0->head.unk10.w.unk12.s, D_80126B3C, 4);
+    s1 = func_80012B04(v0->head.unk10.m.vy, D_80126B3C, 4);
     if ((s16)s1 == 0) {
         D_8011F9C8 = 1;
         func_80171A1C(a0);
         func_80174650((s32)a0);
     }
     t = a0->unk20.m;
-    t->head.unk10.w.unk12.u = (t->head.unk10.w.unk12.u + s1) & 0xFFF;
+    t->head.unk10.m.vy = (t->head.unk10.m.vy + s1) & 0xFFF;
 }

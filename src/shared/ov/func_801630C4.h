@@ -15,9 +15,9 @@ void func_801630C4(Ent_80164930_80164930 *a0, s32 a1, s32 a2, s32 a3) {
     func_80162FA0(s2, s3);
     q = &sp[8];
     func_80013F3C((s32)q);
-    func_80012558((s32)q, s1->unk10.w.unk12.s);
-    func_800126C4((s32)q, s1->unk10.w.unk10.s);
-    func_800123F0((s32)q, s1->unk10.w.unk14.s);
+    func_80012558((s32)q, s1->unk10.m.vy);
+    func_800126C4((s32)q, s1->unk10.m.vx);
+    func_800123F0((s32)q, s1->unk10.m.vz);
     ApplyMatrixLV(q, (u8 *)s2 + 0x24, &sp[4]);
     aD_80127090 = sp[4];
     aD_80127094 = sp[5];

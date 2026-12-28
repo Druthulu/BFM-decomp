@@ -149,9 +149,9 @@ void func_800CCF50(Ent_80164930_80164930 *ent) {
         spr->head.unk4.s |= 0x50000000;
         spr->head.unk18.w.unk1C.s = 0;
         guess_TransformPosByObjMatrix(owner, &ent->unk4);
-        spr->head.unk10.w.unk10.u = owner->unk100.u;
-        spr->head.unk10.w.unk14.u = owner->unk104.u;
-        spr->head.unk10.w.unk12.u = owner->unk20.h->unk10.w.unk12.u;
+        spr->head.unk10.m.vx = owner->unk100.u;
+        spr->head.unk10.m.vz = owner->unk104.u;
+        spr->head.unk10.m.vy = owner->unk20.h->unk10.m.vy;
         guess_SetWaitTimer_2(ent, 16);
         ent->unk60.u = 0;
         ent->unk62.u = 0;
@@ -257,9 +257,9 @@ void func_800CD27C(Ent_80164930_80164930 *a0) {
 
     obj = a0->unk20.s;
     func_80013F3C((s32)&buf);
-    func_800126C4((s32)&buf, obj->head.unk10.w.unk10.s);
-    func_800123F0((s32)&buf, obj->head.unk10.w.unk14.s);
-    func_80012558((s32)&buf, obj->head.unk10.w.unk12.s);
+    func_800126C4((s32)&buf, obj->head.unk10.m.vx);
+    func_800123F0((s32)&buf, obj->head.unk10.m.vz);
+    func_80012558((s32)&buf, obj->head.unk10.m.vy);
     func_800126C4((s32)&buf, 0x400);
     *obj->unk34.mat = buf;
 }
@@ -297,18 +297,12 @@ void func_800CD404(Ent_80164930_80164930 *a0) {
     Unkstruct_800B5BD8 *s0;
     s32 s1;
     Ent_80164930_80164930 *s2;
-    s32 s3;
+    Poly12Obj *s3;
 
     s32 v;
 
     s2 = a0->unk4C.val;
-    {
-        s32 base;
-        s32 val;
-        base = (s32)&D_800CD764;
-        val = a0->f50.val << 6;
-        s3 = val + base;
-    }
+    s3 = &D_800CD764[a0->f50.val];
     func_8013C9C4(&D_800D3428);
     s0 = func_80146578();
     a0->unk20.s = s0;
@@ -335,23 +329,21 @@ void func_800CD404(Ent_80164930_80164930 *a0) {
         a0->unkC.i.hi.s = s2->unkC.i.hi.u;
         a0->unk62.u = s2->unk10.w.unk1C;
         guess_SetWaitTimer_2((s32 *)a0, 0x20);
-        func_800CD670(a0, (void *)s3);
-        ((void (*)(void *, void *))func_800CD6D4)((void *)a0, (void *)s3);
+        func_800CD670(a0, s3);
+        func_800CD6D4(a0, s3);
         guess_NextStep((void *)a0);
     } else {
         guess_FreeObjectAndSubObject_25(a0);
     }
 }
 
-void func_800CD57C(Unkstruct_80126B58 *arg0) {
+void func_800CD57C(Ent_80164930_80164930 *arg0) {
     RenderHead *s0;
     s32 v0;
     s32 t;
 
     s0 = arg0->unk20.h;
-    ((void (*)(void *, void *))func_800CD6D4)(
-        arg0,
-        (void *)(D_800CD764 + (arg0->unk50 << 6)));
+    func_800CD6D4(arg0, &D_800CD764[arg0->f50.val]);
     v0 = func_80012FC8(s0->unk18.w.unk1A.s, 0x5000, 0xA, 1);
     t = s0->unk18.w.unk1A.u + v0;
     s0->unk18.w.unk1A.u = t;
@@ -399,7 +391,9 @@ void func_800CD670(s32 arg0, Poly12Obj *arg1)
 
 
 #define SHARED_FN func_800CD6D4
-#include "../shared/multi/cls_767854057419.h"
+#define SHARED_ARGS Ent_80164930_80164930 *a0, Poly12Obj *a1
+#include "../shared/multi/cls_767854057419_args.h"
+#undef SHARED_ARGS
 #undef SHARED_FN
 
 INCLUDE_RODATA("asm/md_MAIN_043/nonmatchings/md_MAIN_043", D_800CCB1C);

@@ -2,9 +2,9 @@
 void SHARED_FN(Unkstruct_801202A0 *a0) {
     Unkstruct_80078E78 *rec = &guess_g_PlayerRecord;
 
-    if (a0->extD.kSC03_002_8017CF30.unk100 == 0 && a0->unk5C.h.unk5E != 0) {
+    if (a0->unk100.h == 0 && a0->unk5C.h.unk5E != 0) {
         func_80178B18(a0, &engData_80194B38);
-        a0->extD.kSC03_002_8017CF30.unk100 = 1;
+        a0->unk100.h = 1;
         a0->unk2 = 8;
         return;
     }

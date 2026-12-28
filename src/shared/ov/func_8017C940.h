@@ -12,7 +12,7 @@ void func_8017C940(Unkstruct_801202A0 *a0) {
     s32 v0;
     s32 rand_val;
     s32 pads[4];  /* Force stack frame to 0x30 bytes */
-    v1 = a0->blkDC.f.unkDC.k;
+    v1 = a0->unkDC.k;
     s2 = a0->unkCC.a;
     s1 = a0->unkD0.s;
     if (v1->unk1 != 0) {

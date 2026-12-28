@@ -3,6 +3,6 @@
 s32 func_8014C2B0(Unkstruct_80126B58 *a0, void *a1, s32 a2) {
     s16 r1 = (s16)func_8014C59C(a0, a1);
     RenderHead *v1 = a0->unk20.h;
-    s16 r2 = (s16)func_80012A60(r1, v1->unk10.w.unk12.s);
+    s16 r2 = (s16)func_80012A60(r1, v1->unk10.m.vy);
     return r2 < (a2 & 0xFFFF);
 }

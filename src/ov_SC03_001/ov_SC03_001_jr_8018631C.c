@@ -18,28 +18,28 @@ void func_8018631C(s32 a0) {
     idx = func_801877C0(a0);
     switch (idx) {
     case 0:
-        ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_001_801862B4.unkE4 = (s32)&D_80195268[0];
+        ((Unkstruct_801202A0 *)a0)->extC.kSC03_001_801862B4.unkE4 = (s32)&D_80195268[0];
         break;
     case 1:
         if ((guess_GetGameVarByte(0xDB) & 0xFF) == 0) {
-            ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_001_801862B4.unkE4 = (s32)&D_80195114[0];
+            ((Unkstruct_801202A0 *)a0)->extC.kSC03_001_801862B4.unkE4 = (s32)&D_80195114[0];
             func_800291A0(0xDB, 1);
         } else {
-            ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_001_801862B4.unkE4 = (s32)&D_8019515C;
+            ((Unkstruct_801202A0 *)a0)->extC.kSC03_001_801862B4.unkE4 = (s32)&D_8019515C;
         }
         break;
     case 2:
-        ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_001_801862B4.unkE4 = (s32)&D_801951A8[0];
+        ((Unkstruct_801202A0 *)a0)->extC.kSC03_001_801862B4.unkE4 = (s32)&D_801951A8[0];
         break;
     case 3:
-        ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_001_801862B4.unkE4 = (s32)&D_801953B4;
+        ((Unkstruct_801202A0 *)a0)->extC.kSC03_001_801862B4.unkE4 = (s32)&D_801953B4;
         break;
     case 4:
         t = guess_GetStoryProgress();
         if (t < 0x87) {
-            ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_001_801862B4.unkE4 = (s32)&D_801953B4;
+            ((Unkstruct_801202A0 *)a0)->extC.kSC03_001_801862B4.unkE4 = (s32)&D_801953B4;
         } else {
-            ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_001_801862B4.unkE4 = (s32)&D_80195214[0];
+            ((Unkstruct_801202A0 *)a0)->extC.kSC03_001_801862B4.unkE4 = (s32)&D_80195214[0];
         }
         break;
     }
@@ -91,7 +91,7 @@ void func_801864E8(void *a0) {
         func_80187778(a0, &D_80192970);
         v1 = CAST_SIGN(void *, (char *)a0, 0x68);
         *(s16 *)((char *)v1 + 0xC) = 0x7FFF;
-        ((Unkstruct_801202A0 *)a0)->unkD4.p = func_801788B8(a0, &func_80186568);
+        ((Unkstruct_801202A0 *)a0)->unkD0.w.unkD4.p = func_801788B8(a0, &func_80186568);
     }
 }
 
@@ -120,7 +120,7 @@ extern void func_80178BF8(void);
 void func_80186674(s32 a0) {
 
     s32 idx = func_801877C0(a0);
-    ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_001_801862B4.unkE4 = D_80192A04[idx];
+    ((Unkstruct_801202A0 *)a0)->extC.kSC03_001_801862B4.unkE4 = D_80192A04[idx];
 }
 
 void func_801866B4(s32 *a0) {
@@ -158,7 +158,7 @@ void func_801867A8(void *a0) {
         }
         func_80187778(a0, &D_801929E8);
         ((Unkstruct_801202A0 *)a0)->unk68->unkC.s = 0x7FFF;
-        ((Unkstruct_801202A0 *)a0)->unkD4.p = func_801788B8(a0, func_80186828);
+        ((Unkstruct_801202A0 *)a0)->unkD0.w.unkD4.p = func_801788B8(a0, func_80186828);
     }
 }
 
@@ -272,7 +272,7 @@ void func_80186A8C(void *arg0) {
         guess_StartActorSequence((s32)arg0, (s32)&D_801C3C90);
         func_8001C97C(&D_801EB318);
         ((Unkstruct_801202A0 *)arg0)->unk68->unkC.s = 0x7FFF;
-        ((Unkstruct_801202A0 *)arg0)->unkD4.p = func_801788B8(arg0, func_80186C54);
+        ((Unkstruct_801202A0 *)arg0)->unkD0.w.unkD4.p = func_801788B8(arg0, func_80186C54);
     }
 }
 
@@ -395,7 +395,7 @@ void func_80186DDC(void *arg0) {
                 s32 *q = CAST_SIGN(s32 *, (char *)arg0, 0x20);
                 ((Unkstruct_801202A0 *)arg0)->unk2 = 3;
                 ((Unkstruct_801202A0 *)arg0)->unk34 = 0;
-                ((Unkstruct_8001C9D0 *)q)->head.unk10.w.unk12.u = 0;
+                ((Unkstruct_8001C9D0 *)q)->head.unk10.m.vy = 0;
                 ((Unkstruct_801202A0 *)arg0)->unk1C = 0x30;
             }
         } else {
@@ -407,7 +407,7 @@ void func_80186DDC(void *arg0) {
             } else {
                 p = CAST_SIGN(s32 *, (char *)arg0, 0x20);
                 ((Unkstruct_801202A0 *)arg0)->unk2 = 4;
-                ((Unkstruct_8001C9D0 *)p)->head.unk10.w.unk12.u = 0x600;
+                ((Unkstruct_8001C9D0 *)p)->head.unk10.m.vy = 0x600;
                 guess_UpdateActorModelMatrix((s32)arg0);
             }
         }

@@ -7,5 +7,5 @@ void SHARED_FN(Unkstruct_801202A0 *param_1)
     guess_SetForwardVelocity(param_1, 0xFFFD8000);
     param_1->unk2 = 2;
     param_1->unk34 = 0;
-    param_1->blkDC.f.extC.kcls_b6ccd7c343f8.unkE4 = 0x20;
+    param_1->extC.kcls_b6ccd7c343f8.unkE4 = 0x20;
 }

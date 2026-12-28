@@ -487,7 +487,7 @@ void func_8017D3F8(s32 param_1)
  */
 void func_8017D77C(s32 a0) {
 
-    extern u8 D_80126B5C;
+    extern s32 D_80126B5C;
 
     s16 buf[4];
     s32 i;
@@ -524,7 +524,7 @@ void func_8017D77C(s32 a0) {
 
 
 void func_8017D8C4(s32 a0) {
-    extern u8 D_80126B5C;
+    extern s32 D_80126B5C;
 
     s16 buf[4];
     s32 i;
@@ -603,7 +603,7 @@ void func_8017D9CC(int param_1)
     c4 = rand();
 
     s0v = ((c1 & 3) << 10) + ((c2 & 0x1F) << 5) + ((c3 & 3) << 8) + (c4 & 0xFF);
-    ((Unkstruct_800B5BD8 *)p)->head.unk10.w.unk12.u = s0v;
+    ((Unkstruct_800B5BD8 *)p)->head.unk10.m.vy = s0v;
 
     r = rand();
     *(s16 *)(param_1 + 0x2E) = (r & 7) * 11;
@@ -628,7 +628,7 @@ void func_8017DB64(int param_1)
     v.y = 0;
     v.x = 0;
     v.z = o[0x16];
-    func_800139C8(((RenderHead *)p)->unk10.w.unk12.s = *(u16 *)(p + 0x12) + o[0x17], &v, &v);
+    func_800139C8(((RenderHead *)p)->unk10.m.vy = *(u16 *)(p + 0x12) + o[0x17], &v, &v);
 
     o[3] = o[9] + v.x;
     o[7] = o[0xD] + v.z;
@@ -903,10 +903,10 @@ void func_8017E394(s32 a0) {
             }
             d = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - guess_g_PlayerPosY;
             if ((d >= 0) && (d <= lim)) {
-                ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = func_8012B8A4(a0);
+                ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.m.vy = func_8012B8A4(a0);
                 ((Unkstruct_801202A0 *)a0)->unkFC.h = (rand() & 0xFF) - 0x80;
                 ((Unkstruct_801202A0 *)a0)->unkFE.h = (rand() & 0xFF) - 0x80;
-                ((Unkstruct_801202A0 *)a0)->extD.kSC02_041_80180ED4.unk100 = (rand() & 0xFF) - 0x80;
+                ((Unkstruct_801202A0 *)a0)->unk100.h = (rand() & 0xFF) - 0x80;
                 guess_UpdateActorModelMatrix(a0);
                 guess_SetVelocityXZFromLocal(a0, &D_8018ED38);
                 *(s16 *)(a0 + 0x16) = -0x18;
@@ -925,10 +925,10 @@ void func_8017E394(s32 a0) {
                         if (e != 0) {
                             s32 r = rand();
                             s32 b = *(u16 *)(e->unk64->unk20.p + 0x12) - 0x200;
-                            ((Unkstruct_8001C9D0 *)e->unk20.val)->head.unk10.w.unk12.u = b + (r & 0x3FF);
+                            ((Unkstruct_8001C9D0 *)e->unk20.val)->head.unk10.m.vy = b + (r & 0x3FF);
                             e->unkFC.h = (rand() & 0xFF) - 0x80;
                             e->unkFE.h = (rand() & 0xFF) - 0x80;
-                            e->extD.kSC04_008_8017E628.unk100 = (rand() & 0xFF) - 0x80;
+                            e->unk100.h = (rand() & 0xFF) - 0x80;
                             guess_UpdateActorModelMatrix(e);
                             guess_SetVelocityXZFromLocal(e, &D_8018ED38);
                             e->unk14.i.hi.s = -0x18;
@@ -1013,11 +1013,11 @@ void func_8017E780(s32 a0) {
     v1 = ((Unkstruct_801202A0 *)a0)->unk70;
     switch (v1) {
     case 0:
-        ((Unkstruct_801202A0 *)a0)->extE.kSC02_041_80180ED4.unkAE = -5;
+        ((Unkstruct_801202A0 *)a0)->unkAE = -5;
         ((Unkstruct_801202A0 *)a0)->unk75 = 0xC;
         break;
     case 1:
-        ((Unkstruct_801202A0 *)a0)->extE.kSC02_041_80180ED4.unkAE = -1;
+        ((Unkstruct_801202A0 *)a0)->unkAE = -1;
         ((Unkstruct_801202A0 *)a0)->unk75 = 8;
         ((void (*)(s32, s32))guess_InitModelObject)(((Unkstruct_801202A0 *)a0)->unk20.p, (s32)D_8018F488);
         ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C | 0xC00;

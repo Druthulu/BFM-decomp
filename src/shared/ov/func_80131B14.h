@@ -39,11 +39,11 @@ void func_80131B14(u8 *a0v) {
 
     {
         RenderHead *r = p->unk20.h;
-        r->unk10.w.unk12.s = (p->unk5C.h.unk62 + 0x800) & 0xFFF;
+        r->unk10.m.vy = (p->unk5C.h.unk62 + 0x800) & 0xFFF;
         {
             RenderHead *r2 = p->unk20.h;
-            r2->unk10.w.unk14.s = 0;
-            r2->unk10.w.unk10.s = 0;
+            r2->unk10.m.vz = 0;
+            r2->unk10.m.vx = 0;
         }
     }
 

@@ -7,7 +7,7 @@ extern s16 guess_g_BackgroundLayerPriority[]; // Names ledger: config/names.tsv 
 extern u16 D_801270C0;
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 extern s32 guess_TestGameFlag(s32 arg);
-s32 func_8012EF70(s32 a0, Vec3s *a1);
+s32 func_8012EF70(SVECTOR *a0, Vec3s *a1);
 extern s32 guess_TestGameFlag(s32 a0);
 
 #include "../shared/ov/func_801594E8.h"

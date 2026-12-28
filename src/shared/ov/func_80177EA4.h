@@ -1,8 +1,8 @@
 /* func_80177EA4 — shared body (overlay slot 0x80128158, h_exact cae296e7). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-uint *func_80177EA4(uint *packet, int value, uint x, s16 y)
+Sp_80175DA8 *func_80177EA4(Sp_80175DA8 *packet, int value, uint x, s16 y)
 {
-    Sp_80175DA8 *p = (Sp_80175DA8 *)packet;
+    Sp_80175DA8 *p = packet;
     s16 i;
     s32 hide = 0x1000000;
     s16 glyph;
@@ -32,5 +32,5 @@ uint *func_80177EA4(uint *packet, int value, uint x, s16 y)
         p++;
         x += 8;
     }
-    return (uint *)p;
+    return p;
 }

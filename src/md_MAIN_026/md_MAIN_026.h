@@ -44,7 +44,7 @@ extern Ent_80164930_80164930 *func_8014C088(void *, s32);
 extern Unkstruct_801202A0 *func_8014C168(s32 *, s32);
 extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
 extern void func_801655E4(void *);
-extern s32 func_80165910(void);
+extern s32 func_80165910(Unkstruct_80126B58 *);
 extern s32 func_80165A20(Unkstruct_80126B58 *);
 
 #endif

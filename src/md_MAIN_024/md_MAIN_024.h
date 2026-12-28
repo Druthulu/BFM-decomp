@@ -9,6 +9,6 @@ extern s32 D_800CAF34;
 
 extern void func_800CAEB0(Unkstruct_80126B58 *);
 extern void func_801655E4(void *);
-extern s32 func_80165910(void);
+extern s32 func_80165910(Unkstruct_80126B58 *);
 
 #endif

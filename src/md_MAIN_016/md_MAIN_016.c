@@ -23,7 +23,7 @@ void func_800CAE34(Unkstruct_80126B58 *a0) {
 s32 func_800CAE8C(Unkstruct_80126B58 *arg0)
 {
     s32 v;
-    if (func_80165910() == 0) {
+    if (func_80165910(arg0) == 0) {
         func_801655E4(arg0);
     }
     guess_SpawnSmallObject(0x4B, arg0, 0, 0, 0, 0, 0);

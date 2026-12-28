@@ -9,7 +9,7 @@ void func_80160BB4(Unkstruct_80126B58 *a0) {
     guess_SetTexAnim((s32)a0, 0x1E);
     v1 = (s32 *)a0->unk20.h;
     a0->unk234.val = 0;
-    v1->unk10.w.unk10.s = 0xFE9;
+    v1->unk10.m.vx = 0xFE9;
     a0->unk238.val = 0;
     guess_NextStep(a0);
 }

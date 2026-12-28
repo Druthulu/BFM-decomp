@@ -9,7 +9,7 @@ void SHARED_FN(Unkstruct_8011D030 *a0) {
     r = rsin(a0->unk2C.val.s);
     p = &engData_80196FF4;
     *p = r / 256;
-    func_800139C8(spr->head.unk10.w.unk14.s, p - 2, pos);
+    func_800139C8(spr->head.unk10.m.vz, p - 2, pos);
     a0->unk4.i.hi.s = a0->unk10.i.hi.u + pos[0];
     a0->unkC.i.hi.s = a0->unk18.i.hi.u + pos[2];
     if (--a0->unk1C.s == -1) {

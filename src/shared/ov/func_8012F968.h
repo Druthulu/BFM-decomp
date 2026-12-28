@@ -17,22 +17,22 @@ void func_8012F968(Unkstruct_801202A0 *param_1) {
         param_1->unk50.w.unk54 = 0;
         param_1->unk50.w.unk52 = 0;
         param_1->unk50.w.unk50 = 0;
-        iVar2->unk10.w.unk14.s = 0;
-        iVar2->unk10.w.unk10.s = 0;
-        param_1->unk20.h->unk10.w.unk12.s = ((s16 (*)(s32, s32))guess_YawToPoint)((u8 *)param_1 + 4, (s32)&sp);
+        iVar2->unk10.m.vz = 0;
+        iVar2->unk10.m.vx = 0;
+        param_1->unk20.h->unk10.m.vy = ((s16 (*)(s32, s32))guess_YawToPoint)((u8 *)param_1 + 4, (s32)&sp);
         param_1->unk1C = 0x2d;
         if ((u32)param_1->unk58 != 0) {
             uVar4 = (Unkstruct_80135EB0 *)((u32)param_1->unk58 & 0xfffffff | 0x80000000);
-            param_1->extE.kMAIN_012_8012F968.unkAC =
+            param_1->unkAC =
                 (s16)((s32)uVar4->unk8.s + (s32)uVar4->unkA.s >> 1);
         } else {
-            param_1->extE.kMAIN_012_8012F968.unkAC = 0;
+            param_1->unkAC = 0;
         }
         param_1->unk10.val =
             ((iVar3->unk5C - (s32)param_1->unk4.i.hi.s) * 0x10000) / 0x1e;
         param_1->unk14.val =
             (((iVar3->unk60 - (s32)param_1->unk8.i.hi.s) -
-              (s32)param_1->extE.kMAIN_012_8012F968.unkAC) * 0x10000) / 0x1e;
+              (s32)param_1->unkAC) * 0x10000) / 0x1e;
         param_1->unk18.val =
             ((iVar3->unk64 - (s32)param_1->unkC.i.hi.s) * 0x10000) / 0x1e;
         param_1->unk98 = 0;

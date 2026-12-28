@@ -36,11 +36,11 @@ void func_8017F390(Unkstruct_801202A0 *a0)
         a0->unk1C = a0->unk1C + 1;
         {
             RenderHead *p20 = a0->unk20.h;
-            v0 = guess_GetAngleStepToward(p20->unk10.w.unk12.s, 0x800, 4);
+            v0 = guess_GetAngleStepToward(p20->unk10.m.vy, 0x800, 4);
         }
         {
             RenderHead *p20b = a0->unk20.h;
-            p20b->unk10.w.unk12.u = p20b->unk10.w.unk12.u + v0;
+            p20b->unk10.m.vy = p20b->unk10.m.vy + v0;
         }
         if (a0->unk1C >= 8) {
             guess_SetLocalVelocity(a0, (s32) D_8018E6B0);

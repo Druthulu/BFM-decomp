@@ -23,7 +23,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
                 engData_801EB444.val = z << 16;
             } else {
                 SHARED_SLOT(a0);
-                a0->unk20.m->head.unk10.w.unk12.u += 0xC00;
+                a0->unk20.m->head.unk10.m.vy += 0xC00;
             }
         } else {
             for (i = 0; i < 2; i++) {
@@ -34,8 +34,8 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         if ((s16)a0->extD.kSC03_002_8017CF30.unk108 >= 0xD) {
             i = 2;
         }
-        turn = func_8012BB3C(&a0->unk4, engData_801EB43C, a0->unk20.m->head.unk10.w.unk12.s, i);
-        a0->unk20.m->head.unk10.w.unk12.u += turn;
+        turn = func_8012BB3C(&a0->unk4, engData_801EB43C, a0->unk20.m->head.unk10.m.vy, i);
+        a0->unk20.m->head.unk10.m.vy += turn;
         speed = -3 - (u16)a0->extD.kSC03_002_8017CF30.unk104;
         SHARED_SLOT_B(a0, speed, 0x50);
         if (a0->extD.kSC03_002_8017CF30.unk104 != 0) {
@@ -47,7 +47,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         s16 target = a0->extD.kSC03_002_8017CF30.unk102;
 
         if (target != 0) {
-            a0->unk20.m->head.unk10.w.unk12.u += guess_TurnStepToTarget(a0, target);
+            a0->unk20.m->head.unk10.m.vy += guess_TurnStepToTarget(a0, target);
         }
     }
 }

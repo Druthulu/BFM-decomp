@@ -78,7 +78,7 @@ void func_800CB038(Ent_80164930_80164930 *a0) {
     a0->unk20.val = (s32)s1;
     if (s1 != 0) {
         guess_InitModelObject(s1, (s32)&D_800CBD74);
-        s1->head.unk10.w.unk12.u = s2->unk20.m->head.unk10.w.unk12.u;
+        s1->head.unk10.m.vy = s2->unk20.m->head.unk10.m.vy;
         guess_TransformPosByObjMatrix((s32)s2, (s32)a0 + 4);
         func_80146DE8((s32 *)a0, 0, -0xC0000, -0x100000);
         guess_SetWaitTimer_2((s32 *)a0, 100);

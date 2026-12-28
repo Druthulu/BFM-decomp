@@ -5882,7 +5882,9 @@ void func_8001AA88(s32 arg0) {
 }
 
 #define SHARED_FN func_8001AA98
-#include "shared/multi/cls_767854057419.h"
+#define SHARED_ARGS const char *a0
+#include "shared/multi/cls_767854057419_args.h"
+#undef SHARED_ARGS
 #undef SHARED_FN
 
 s32 func_8001AAA0(s32 arg0) {
@@ -7329,9 +7331,9 @@ void func_8001C9D0(Unkstruct_8001C9D0 *a0v) {
     a0v->head.unk18.w.unk1A.s = v;
     a0v->head.unk18.w.unk18.s = v;
     v = 0xC8;
-    a0v->head.unk10.w.unk14.s = 0;
-    a0v->head.unk10.w.unk12.s = 0;
-    a0v->head.unk10.w.unk10.s = 0;
+    a0v->head.unk10.m.vz = 0;
+    a0v->head.unk10.m.vy = 0;
+    a0v->head.unk10.m.vx = 0;
     a0v->head.unk8.w.unkC.s = 0;
     a0v->head.unk8.w.unkA.s = 0;
     a0v->head.unk8.w.unk8.s = 0;
@@ -7519,9 +7521,9 @@ void func_8001CF48(Unkstruct_800B5BD8 *a0) {
     a0->head.unk2C.u = 0;
     a0->head.unk24.b.unk27.u = 0;
     a0->head.unk18.w.unk1E.s = 0;
-    a0->head.unk10.w.unk14.s = 0;
-    a0->head.unk10.w.unk12.u = 0;
-    a0->head.unk10.w.unk10.u = 0;
+    a0->head.unk10.m.vz = 0;
+    a0->head.unk10.m.vy = 0;
+    a0->head.unk10.m.vx = 0;
     a0->head.unk8.w.unkE.u = 0;
     a0->head.unk8.w.unkC.u = 0;
     a0->head.unk8.w.unkA.u = 0;
@@ -7641,72 +7643,72 @@ void func_8001D16C(s32 *arg0, s32 *arg1)
     *arg1 = 0;
 }
 
-void func_8001D388();
+void func_8001D388(Unkstruct_800B5BD8 *, s32 *);
 
 void func_8001D1C4(void) {
     u8 *base;
-    u8 *p;
+    Unkstruct_800B5BD8 *p;
     s32 sp10;
     u8 flags;
 
     base = &D_800B9A11;
     sp10 = 0;
     flags = *base;
-    p = base - 0x3E39;
-    if (p < base - 0x3D59) {
+    p = (Unkstruct_800B5BD8 *)(base - 0x3E39);
+    if (p < (Unkstruct_800B5BD8 *)(base - 0x3D59)) {
         do {
             func_8001D388(p, &sp10);
-            p += 0x38;
-        } while (p < base - 0x3D59);
+            p++;
+        } while (p < (Unkstruct_800B5BD8 *)(base - 0x3D59));
     }
     if (!(flags & 4)) {
-        p = &D_800B5CB8;
-        if (p < &D_800B5CB8 + 0x70) {
+        p = D_800B5CB8;
+        if (p < D_800B5CB8 + 2) {
             do {
                 func_8001D388(p, &sp10);
-                p += 0x38;
-            } while (p < &D_800B5CB8 + 0x70);
+                p++;
+            } while (p < D_800B5CB8 + 2);
         }
     }
     if (!(flags & 0x10)) {
-        p = &D_800B5D28;
-        if (p < &D_800B5D28 + 0x380) {
+        p = D_800B5D28;
+        if (p < D_800B5D28 + 16) {
             do {
                 func_8001D388(p, &sp10);
-                p += 0x38;
-            } while (p < &D_800B5D28 + 0x380);
+                p++;
+            } while (p < D_800B5D28 + 16);
         }
     }
     if (!(flags & 0x20)) {
-        p = &D_800B60A8;
-        if (p < &D_800B60A8 + 0x8C0) {
+        p = D_800B60A8;
+        if (p < D_800B60A8 + 40) {
             do {
                 func_8001D388(p, &sp10);
-                p += 0x38;
-            } while (p < &D_800B60A8 + 0x8C0);
+                p++;
+            } while (p < D_800B60A8 + 40);
         }
     }
     if (!(flags & 0x40)) {
-        p = &D_800B6968;
-        if (p < &D_800B6968 + 0xE00) {
+        p = D_800B6968;
+        if (p < D_800B6968 + 64) {
             do {
                 func_8001D388(p, &sp10);
-                p += 0x38;
-            } while (p < &D_800B6968 + 0xE00);
+                p++;
+            } while (p < D_800B6968 + 64);
         }
     }
     if (!(flags & 0x80)) {
-        p = &D_800B7768;
-        if (p < &D_800B7768 + 0x1C70) {
+        p = D_800B7768;
+        if (p < D_800B7768 + 130) {
             do {
                 func_8001D388(p, &sp10);
-                p += 0x38;
-            } while (p < &D_800B7768 + 0x1C70);
+                p++;
+            } while (p < D_800B7768 + 130);
         }
     }
 }
 
-void func_8001D388(Unkstruct_800B5BD8 *param_1)
+void func_8001D388(Unkstruct_800B5BD8 *param_1, s32 *a1)
 {
     if ((param_1->head.unk4.s >= 0) &&
         (param_1->head.unk20.s != 0) &&
@@ -9139,8 +9141,8 @@ void func_8001FB8C(Unkstruct_8001C9D0 *a0, s32 *a1)
  *
  * The callee externs stay deliberately UNPROTOTYPED `f()` forms (C89-compatible
  * with every later prototype in the TU), which is what lets this function call
- * func_80021050 / func_80021120 with more arguments than their later same-TU
- * definitions declare — the target really does set those registers (lever 3).
+ * func_80021120 with more arguments than its later same-TU
+ * definition declares (func_80021050 takes the lights and ignores them) — the target really does set those registers (lever 3).
  *
  * LAW 1c VERIFIED BY HAND (match_one masks relocations, so MATCH alone proves
  * nothing about symbol identity).  Against this target's OWN relocation lines:
@@ -9245,7 +9247,7 @@ void func_8001FC08(Unkstruct_8001C9D0 *obj)
     u16 flags;
     u32 fpc;
     s32 ot;
-    s32 spr;
+    GsF_LIGHT *spr;
 
     otp = &guess_g_OrderingTables[guess_g_DoubleBufferIndex];
     attrv = obj->head.unk4.u;
@@ -9267,7 +9269,7 @@ void func_8001FC08(Unkstruct_8001C9D0 *obj)
 
     spr = 0;
     if (flags & 0x20) {
-        spr = obj->unk80.val;
+        spr = obj->unk80.light;
     }
     if (flags & 0x80) {
         if (spr != 0) {
@@ -9419,7 +9421,7 @@ void func_8001FC08(Unkstruct_8001C9D0 *obj)
     }
 
     if (spr != 0) {
-        KR_AS(void, func_80021050)(spr);
+        func_80021050(spr);
     }
 }
 
@@ -9966,7 +9968,7 @@ void func_80021008(GsF_LIGHT *a0)
     guess_SetFlatLightOrDefault(2, &a0[2]);
 }
 
-void func_80021050(void) {
+void func_80021050(GsF_LIGHT *a0) {
     GsF_LIGHT *s0 = D_800A5E88;
     guess_SetFlatLightOrDefault(0, s0);
     guess_SetFlatLightOrDefault(1, s0 + 1);

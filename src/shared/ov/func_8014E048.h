@@ -1,7 +1,7 @@
 /* func_8014E048 — shared body (overlay slot 0x80128158, h_exact eab8167e). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
-s32 func_8014E048(Unkstruct_80126B58 *arg0, u16 *arg1, u16 *arg2) {
+s32 func_8014E048(Unkstruct_80126B58 *arg0, Vec3s *arg1, Vec3s *arg2) {
     SVECTOR from;
     SVECTOR to;
     Unkstruct_801202A0 *target;
@@ -11,17 +11,17 @@ s32 func_8014E048(Unkstruct_80126B58 *arg0, u16 *arg1, u16 *arg2) {
     s16 tz;
     s32 hit;
 
-    dx = arg2[0] - arg1[0];
-    dz = arg2[2] - arg1[2];
+    dx = arg2->x - arg1->x;
+    dz = arg2->z - arg1->z;
     if ((dx | dz) != 0) {
         to.vx = dx;
-        to.vy = arg2[1] - arg1[1];
-        to.vz = arg2[2] - arg1[2];
+        to.vy = arg2->y - arg1->y;
+        to.vz = arg2->z - arg1->z;
         to.vx = -to.vx;
         to.vz = -to.vz;
         target = arg0->unk170;
         if (target->unk0 != 0 && (target->unk5C.h.unk5C & 0x1000) && target->unk58 != 0 &&
-            func_80135A4C(target->unk20.m, target->unk58, (Vec3s *)arg1, (Vec3s *)arg2) != 0) {
+            func_80135A4C(target->unk20.m, target->unk58, arg1, arg2) != 0) {
             tx = target->unk4.i.hi.u - arg0->unk4.i.hi.u;
             tz = target->unkC.i.hi.u - arg0->unkC.i.hi.u;
             if ((s16)func_80012A60(ratan2(dz, dx), ratan2(tz, tx)) < 0x400) {
@@ -37,9 +37,9 @@ s32 func_8014E048(Unkstruct_80126B58 *arg0, u16 *arg1, u16 *arg2) {
                     target->unk8.i.hi.u = to.vy;
                     target->unkC.i.hi.u = to.vz;
                 } else {
-                    arg0->unk4.i.hi.u = arg1[0];
-                    arg0->unk8.i.hi.u = arg1[1] + 0x10;
-                    arg0->unkC.i.hi.u = arg1[2];
+                    arg0->unk4.i.hi.u = arg1->x;
+                    arg0->unk8.i.hi.u = arg1->y + 0x10;
+                    arg0->unkC.i.hi.u = arg1->z;
                 }
                 return 1;
             }

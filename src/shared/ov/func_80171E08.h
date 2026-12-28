@@ -11,10 +11,10 @@ s32 func_80171E08(Unkstruct_80126B58 *arg0, SVECTOR *arg1, s32 arg2) {
     a1v = (ratan2((s32)arg1->vx - (s32)arg0->unk4.i.hi.s,
                   (s32)arg1->vz - (s32)arg0->unkC.i.hi.s) + 0x800) & 0xFFF;
     if (arg2 != 0) {
-        a1v = (s16)func_80012DBC((s32)arg0->unk20.h->unk10.w.unk12.s,
+        a1v = (s16)func_80012DBC((s32)arg0->unk20.h->unk10.m.vy,
                                  a1v, (s32)(s16)arg2, 1);
     }
-    arg0->unk20.h->unk10.w.unk12.s = a1v;
+    arg0->unk20.h->unk10.m.vy = a1v;
     func_80171EC8(arg0);
     return 0;
 }

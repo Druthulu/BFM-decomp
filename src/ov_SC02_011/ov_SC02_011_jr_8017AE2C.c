@@ -310,7 +310,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 /* Declarations copied VERBATIM from the TU (ov_SC02_027_jr_8017AE2C.c):
  *   guess_GetGameVarByte  TU:59
  *   currentLocationId TU:349
- *   D_80126B5C     TU:361  (scalar u8 -> pass (s32)&D_80126B5C)
  *   guess_g_ObjectTable     TU:385
  *   func_80013328  TU:520
  *   guess_g_FrameCounter     TU:615
@@ -369,7 +368,7 @@ void func_8017CFDC(void *a0) {
     s32 rand_val;
     s32 pads[4];  /* Force stack frame to 0x30 bytes */
 
-    v1 = ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.p;
+    v1 = ((Unkstruct_801202A0 *)a0)->unkDC.p;
     s2 = CAST_SIGN(void *, a0, 0xCC);
     s1 = CAST_SIGN(void *, a0, 0xD0);
 
@@ -2208,25 +2207,25 @@ void func_80182D60(void *a0) {
 
 s32 func_80182DB8(s32 arg0) {
     if (((Unkstruct_801202A0 *)arg0)->extD.kSC02_011_80182D60.unk104 != 0) {
-        if (((Unkstruct_801202A0 *)arg0)->blkDC.f.extC.kSC02_011_80182D60.unkE4 == 0) {
+        if (((Unkstruct_801202A0 *)arg0)->extC.kSC02_011_80182D60.unkE4 == 0) {
             ((Unkstruct_801202A0 *)arg0)->extD.kSC02_011_80182D60.unk104 = 0;
             ((Unkstruct_801202A0 *)arg0)->unkFE.h = 1;
         } else {
-            ((Unkstruct_801202A0 *)arg0)->blkDC.f.extC.kSC02_011_80182D60.unkE4 -= 1;
+            ((Unkstruct_801202A0 *)arg0)->extC.kSC02_011_80182D60.unkE4 -= 1;
         }
         goto ret1;
     }
     if (((Unkstruct_801202A0 *)arg0)->unkFE.h == 0) {
         goto ret1;
     }
-    if (((s32 (*)(s32))func_8001AAA0)(((Unkstruct_801202A0 *)arg0)->blkDC.f.extC.kSC02_011_80182D60.unkE0) == 0) {
-        if ((((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val & 0x100) == 0) {
+    if (((s32 (*)(s32))func_8001AAA0)(((Unkstruct_801202A0 *)arg0)->unkE0.val) == 0) {
+        if ((((Unkstruct_801202A0 *)arg0)->unkDC.val & 0x100) == 0) {
             goto ret1;
         }
         return 0;
     }
     ((Unkstruct_801202A0 *)arg0)->unkFE.h = 0;
-    ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val &= ~0x100;
+    ((Unkstruct_801202A0 *)arg0)->unkDC.val &= ~0x100;
 ret1:
     return 1;
 }

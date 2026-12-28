@@ -238,7 +238,7 @@ void func_800CD2EC(Ent_80164930_80164930 *s1) {
             func_800CD57C(s1);
         }
         guess_SpawnSmallObject(0x26, s1, s1->unk4.i.hi.s, s1->unk8.i.hi.s,
-                      s1->unkC.i.hi.s, s2->head.unk10.w.unk12.s, 0);
+                      s1->unkC.i.hi.s, s2->head.unk10.m.vy, 0);
         func_800CD848((s32)s1);
         func_800CD780((s32)s1);
         p = buf + 0x20;

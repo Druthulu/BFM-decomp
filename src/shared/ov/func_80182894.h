@@ -8,7 +8,7 @@ void func_80182894(Unkstruct_80126B58 *a0) {
     if (func_80171CC4(a0, (void *)&buffer)) {
         func_8014BB0C();
         func_8014BDC8();
-        ((void (*)(void *))func_8014BEC0)(a0);
+        func_8014BEC0(a0);
         v0 = (s32 *)a0;
         guess_SetAnimScript(v0, (s32)&D_8018EAE8);
         guess_SetTexAnimScript((u8 *)a0, (s32)&D_8018ECF0);

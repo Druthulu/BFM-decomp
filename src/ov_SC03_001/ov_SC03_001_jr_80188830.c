@@ -107,7 +107,7 @@ void aF80185EEC(s32 a0) {
     v0 = (u16)((Unkstruct_801202A0 *)a0)->unkFE.h;
     v1 = ((Unkstruct_801202A0 *)a0)->unk20.val;
     v0 = -v0;
-    ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_001_80187DAC.unkF4 = v0;
+    ((Unkstruct_801202A0 *)a0)->extC.kSC03_001_80187DAC.unkF4 = v0;
     ((Unkstruct_8001C9D0 *)v1)->head.unk20.s = a0 + 0xEC;
     func_801889E0((void *)a0);
 }
@@ -244,7 +244,7 @@ void func_80188BFC(void *a0)
         *(Unkstruct_8013B83C *)(v1 + 0x10) = *(Unkstruct_8013B83C *)(v0 + 0x10);
 
         a0p = *(u8 **)(s2 + 0x20);
-        ((Unkstruct_8001C9D0 *)a0p)->head.unk10.w.unk12.u = ((Unkstruct_8001C9D0 *)a0p)->head.unk10.w.unk12.u - (u16)((Unkstruct_801202A0 *)s0)->unkFE.h;
+        ((Unkstruct_8001C9D0 *)a0p)->head.unk10.m.vy = ((Unkstruct_8001C9D0 *)a0p)->head.unk10.m.vy - (u16)((Unkstruct_801202A0 *)s0)->unkFE.h;
 
         ((Unkstruct_801202A0 *)s2)->unk5C.h.unk5C = 0x800;
     }

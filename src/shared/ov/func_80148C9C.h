@@ -5,6 +5,6 @@
  * Names ledger: config/names.tsv guess_SetYawToAnglePlus90_2 */
 s32 guess_SetYawToAnglePlus90_2(Unkstruct_80126B58 *a0, s32 a1) {
     RenderHead *p = a0->unk20.h;
-    p->unk10.w.unk12.s = (a1 + 0x400) & 0xFFF;
+    p->unk10.m.vy = (a1 + 0x400) & 0xFFF;
     return 1;
 }

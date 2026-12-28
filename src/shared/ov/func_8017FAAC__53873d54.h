@@ -4,7 +4,7 @@ void func_8017FAAC(Unkstruct_801202A0 *a0) {
     Unkstruct_801202A0 *v1;
     s32 result;
     v1 = a0->unkCC.a;
-    v1->extE.kSC04_018_8017FAAC.unkB0 = 0x2;
+    v1->unkB0 = 0x2;
     result = func_80184BD0(0xE, 0xF, 0x17, 0);
     if (result == 0) {
         a0->unk2 = 1;

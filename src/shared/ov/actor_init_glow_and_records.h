@@ -2,7 +2,7 @@
 void SHARED_FN(Unkstruct_801202A0 *a0) {
     extern s16 D_80115214;
     extern u16 D_801152BA;
-    u8 *v1 = a0->blkDC.f.unkDC.b;
+    u8 *v1 = a0->unkDC.b;
     Unkstruct_800B5BD8 *spr;
     u8 *p;
     s32 y;
@@ -26,7 +26,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         a0->unk20.m->head.unk2C.u |= 0x20;
         a0->unk20.m->unk80 = (SVECTOR *)&engData_801EB1B0;
         a0->unk20.m->head.unk4.s |= 0x40000000;
-        a0->extE.kSC02_011_8017CF54.unkAE = -3;
+        a0->unkAE = -3;
     }
     spr = (Unkstruct_800B5BD8 *)func_8001D074(0x7E, 0x100);
     if (spr == NULL) {
@@ -45,7 +45,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     rec = engData_801EB260;
     n = (s16)D_801152BA;
     dst = &rec[n];
-    spr->head.unk10.w.unk10.s = 0x400;
+    spr->head.unk10.m.vx = 0x400;
     spr->head.unk8.w.unk8.s = a0->unk4.i.hi.u;
     y = a0->unk8.i.hi.u - 4;
     a0->unk8.i.hi.u = y;

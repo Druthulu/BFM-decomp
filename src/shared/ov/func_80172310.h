@@ -3,5 +3,5 @@
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 void func_80172310(SVECTOR *a0) {
     func_80172358((u8 *)&guess_g_PlayerActor, a0);
-    guess_g_PlayerModelPtr->head.unk10.w.unk12.u = (u16)a0->pad;
+    guess_g_PlayerModelPtr->head.unk10.m.vy = (u16)a0->pad;
 }

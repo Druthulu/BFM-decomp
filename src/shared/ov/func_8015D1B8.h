@@ -13,11 +13,11 @@ void func_8015D1B8(Unkstruct_80126B58 *a0)
 
     func_80149FB0(a0);
     obj = a0->unk20.h;
-    sum = obj->unk10.w.unk10.u + a0->unk234.i.hi;
-    obj->unk10.w.unk10.u = sum & 0xFFF;
+    sum = (u16)obj->unk10.m.vx + a0->unk234.i.hi;
+    obj->unk10.m.vx = sum & 0xFFF;
     keep = sum;
 
-    cur = a0->unk20.h->unk10.w.unk10.s;
+    cur = a0->unk20.h->unk10.m.vx;
     prev = a0->unk244.s;
     if (cur - prev >= 0) {
         d = cur - prev;
@@ -27,7 +27,7 @@ void func_8015D1B8(Unkstruct_80126B58 *a0)
     if (d > 0x800) {
         guess_PlaySoundUnlessSkipped(0x5E9);
     }
-    a0->unk244.u = a0->unk20.h->unk10.w.unk10.u;
+    a0->unk244.u = a0->unk20.h->unk10.m.vx;
 
     if (guess_GetPadPressed(a0) & 0x40) {
         engData_801812A4[a0->unk0](a0);

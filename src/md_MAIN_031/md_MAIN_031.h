@@ -28,7 +28,7 @@ extern s32 func_80012ABC(s32, s32, s32);
 extern s32 guess_TestGameFlag(u32);
 extern void func_800CAE74(Unkstruct_800CAE74 *, Unkstruct_800CAE74 *, s32 *);
 extern void func_800CAFE4(Unkstruct_80126B58 *);
-extern void func_800CB428(void *);
+extern void func_800CB428(Unkstruct_80126B58 *, u16 *, u16 *);
 extern void func_800CB5C8(s16 *, u8 *);
 extern void func_800CB6A0(void *, DVECTOR *, void *, s32);
 extern void func_800CB964(void *, DVECTOR *, void *);

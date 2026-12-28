@@ -11,7 +11,7 @@ void SHARED_FN(Unkstruct_8011D030 *a0) {
     spr->head.unk24.b.unk27.u = 0x64;
     spr->head.unk18.w.unk1A.s = 0x2000;
     spr->head.unk18.w.unk18.s = 0x2000;
-    spr->head.unk10.w.unk14.s = -0xE3;
+    spr->head.unk10.m.vz = -0xE3;
     spr->head.unk4.s |= 0x8000000;
     guess_SetWaitTimer_2(a0, 4);
     a0->unk2.u++;

@@ -10,7 +10,7 @@ u8 arg1;
     arg0->unkA9 = 0x41;
     ang = ratan2(p->unk68 - p->unk5C,
                  p->unk70 - p->unk64);
-    idx = ((arg0->unk20.h->unk10.w.unk12.s - ((ang + 0x800) & 0xFFF)) + 0x100) & 0xE00;
+    idx = ((arg0->unk20.h->unk10.m.vy - ((ang + 0x800) & 0xFFF)) + 0x100) & 0xE00;
     switch (idx / 0x200) {
     case 0: arg0->unkAA.u = 0x1000; break;
     case 1: arg0->unkAA.u = 0x3000; break;

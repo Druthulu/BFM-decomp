@@ -1070,13 +1070,13 @@ void func_80182634(void *arg0) {
 
     if ((func_8017F2A0(arg0) << 16) != 0) {
         if (((Unkstruct_801202A0 *)arg0)->unkFC.h == 0 &&
-            ((Unkstruct_801202A0 *)arg0)->extD.kSC01_009_80182634.unk100 < D_801F32D8 - 1) {
+            ((Unkstruct_801202A0 *)arg0)->unk100.h < D_801F32D8 - 1) {
             w = CAST_SIGN(u16, (s32)arg0, 0xFE);
             ((Unkstruct_801202A0 *)arg0)->unkFE.h = w + 1;
             if ((s16)w >= 8) {
                 cnt = CAST_SIGN(u16, (s32)arg0, 0x100);
                 ((Unkstruct_801202A0 *)arg0)->unkFE.h = 0;
-                ((Unkstruct_801202A0 *)arg0)->extD.kSC01_009_80182634.unk100 = cnt + 1;
+                ((Unkstruct_801202A0 *)arg0)->unk100.h = cnt + 1;
                 blk.unk6.s = 0x1AB;
                 blk.unk8.s = 0x2B;
                 blk.unk0.s = -0x1C0;

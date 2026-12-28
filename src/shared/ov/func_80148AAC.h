@@ -5,6 +5,6 @@ s32 func_80148AAC(Unkstruct_80126B58 *a0) {
     RenderHead *v1;
     if ((func_80148AFC(a0) & 0xff) != 0) {
         v1 = a0->unk20.h;
-        v1->unk10.w.unk12.u = (v1->unk10.w.unk12.u + 0xFA) & 0xFF8;
+        v1->unk10.m.vy = (v1->unk10.m.vy + 0xFA) & 0xFF8;
     }
 }

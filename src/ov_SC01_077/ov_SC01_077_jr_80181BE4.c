@@ -83,7 +83,7 @@ void func_80181BE4(s32 p)
         if (((Unkstruct_801202A0 *)p)->unk1C >= 0x19) {
             s32 r = guess_TurnStepToTarget(p, 4);
             s32 o = ((Unkstruct_801202A0 *)p)->unk20.p;
-            ((Unkstruct_8001C9D0 *)o)->head.unk10.w.unk12.u = ((Unkstruct_8001C9D0 *)o)->head.unk10.w.unk12.u + r;
+            ((Unkstruct_8001C9D0 *)o)->head.unk10.m.vy = ((Unkstruct_8001C9D0 *)o)->head.unk10.m.vy + r;
         }
         s1c = ((Unkstruct_801202A0 *)p)->unk1C;
         if (s1c == 0xC) {
@@ -99,10 +99,10 @@ void func_80181BE4(s32 p)
             sp.unk0.s = buf[0];
             sp.unk2.s = buf[1];
             sp.unk4.s = buf[2];
-            sp.unkC.s = ((Unkstruct_8001C9D0 *)*(s32 *)(p + 0x20))->head.unk10.w.unk12.u;
+            sp.unkC.s = ((Unkstruct_8001C9D0 *)*(s32 *)(p + 0x20))->head.unk10.m.vy;
             tv0 = func_8012C51C(&sp, p);
             if (tv0 != 0) {
-                ((Unkstruct_8001C9D0 *)*(s32 *)(tv0 + 0x20))->head.unk10.w.unk12.u = ((Unkstruct_8001C9D0 *)*(s32 *)(p + 0x20))->head.unk10.w.unk12.u;
+                ((Unkstruct_8001C9D0 *)*(s32 *)(tv0 + 0x20))->head.unk10.m.vy = ((Unkstruct_8001C9D0 *)*(s32 *)(p + 0x20))->head.unk10.m.vy;
                 guess_UpdateActorModelMatrix(tv0);
             }
         } else if (s1c == 0xF) {

@@ -1,7 +1,7 @@
 /* moves the shown value towards the counter +0xD4 points to and sets the gauge polygons; it blinks while +0xFC is 0xB. The including site defines SHARED_FN. */
 void SHARED_FN(Unkstruct_801202A0 *a0) {
     s16 cur = a0->extD.kSC02_005_8017C0F4.unk108;
-    s32 lo = *a0->unkD4.h;
+    s32 lo = *a0->unkD0.w.unkD4.h;
     s32 hi = *a0->unkD8.h;
     s32 hw;
     s16 h;

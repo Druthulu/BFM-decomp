@@ -105,7 +105,7 @@ case_A: {
     s1 = r0 & 0xF000;
     v1 = func_80148E54(s0);
     if ((s16)v1 > 0) {
-        ((RenderHead *)sub)->unk10.w.unk12.u = v1;
+        ((RenderHead *)sub)->unk10.m.vy = v1;
     }
     v0 = s1 & 0xFFFF;
     goto tail;
@@ -365,11 +365,11 @@ u32 func_8017D788(s32 arg0, s16 arg1, s16 arg2) {
     s32 x;
     s32 y;
 
-    t = rsin(((RenderHead *)*(u32 *)(arg0 + 0x20))->unk10.w.unk12.u & 0xFFF);
+    t = rsin(((RenderHead *)*(u32 *)(arg0 + 0x20))->unk10.m.vy & 0xFFF);
     x = ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u - (t * arg1 >> 12);
     vec1[0] = x;
     vec1[1] = ((Unkstruct_801202A0 *)arg0)->unk8.i.hi.u - 0x10;
-    t = rcos(((RenderHead *)*(u32 *)(arg0 + 0x20))->unk10.w.unk12.u & 0xFFF);
+    t = rcos(((RenderHead *)*(u32 *)(arg0 + 0x20))->unk10.m.vy & 0xFFF);
     y = ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u - (t * arg1 >> 12);
     vec1[2] = y;
     vec2[0] = vec1[0];
@@ -377,9 +377,9 @@ u32 func_8017D788(s32 arg0, s16 arg1, s16 arg2) {
     vec2[2] = y;
     ret = func_80133784(1, vec1, vec2);
     if (((ret & 0x6000) == 0) && (arg2 != 0)) {
-        t = rsin(((RenderHead *)*(u32 *)(arg0 + 0x20))->unk10.w.unk12.u & 0xFFF);
+        t = rsin(((RenderHead *)*(u32 *)(arg0 + 0x20))->unk10.m.vy & 0xFFF);
         ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u = vec2[0] + (t * arg1 >> 12);
-        t = rcos(((RenderHead *)*(u32 *)(arg0 + 0x20))->unk10.w.unk12.u & 0xFFF);
+        t = rcos(((RenderHead *)*(u32 *)(arg0 + 0x20))->unk10.m.vy & 0xFFF);
         ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u = vec2[2] + (t * arg1 >> 12);
     }
     return ret;
@@ -679,19 +679,19 @@ void func_8017DDB4(s32 a0) {
     sv1.vy = CAST_SIGN(s16, s0, 0xA) + -0x20;
     sv1.vz = CAST_SIGN(s16, s0, 0xE);
 
-    iVar1 = rsin(((Unkstruct_8001C9D0 *)*(s32 *)(s0 + 0x20))->head.unk10.w.unk12.u & 0xFFF);
+    iVar1 = rsin(((Unkstruct_8001C9D0 *)*(s32 *)(s0 + 0x20))->head.unk10.m.vy & 0xFFF);
     sv2.vx = sv1.vx - (s16)(iVar1 * 0x20 >> 0xC);
     sv2.vy = sv1.vy;
 
-    iVar1 = rcos(((Unkstruct_8001C9D0 *)*(s32 *)(s0 + 0x20))->head.unk10.w.unk12.u & 0xFFF);
+    iVar1 = rcos(((Unkstruct_8001C9D0 *)*(s32 *)(s0 + 0x20))->head.unk10.m.vy & 0xFFF);
     sv2.vz = sv1.vz - (s16)(iVar1 * 0x20 >> 0xC);
 
     uVar2 = ((s32 (*)(s32, SVECTOR *, SVECTOR *))func_80133784)(1, &sv1, &sv2);
     if ((uVar2 & 0x8000) != 0) {
-        iVar1 = rsin(((Unkstruct_8001C9D0 *)*(s32 *)(s0 + 0x20))->head.unk10.w.unk12.u & 0xFFF);
+        iVar1 = rsin(((Unkstruct_8001C9D0 *)*(s32 *)(s0 + 0x20))->head.unk10.m.vy & 0xFFF);
         ((Unkstruct_801202A0 *)s0)->unk4.i.hi.u = sv2.vx + (s16)(iVar1 * 0x20 >> 0xC);
 
-        iVar1 = rcos(((Unkstruct_8001C9D0 *)*(s32 *)(s0 + 0x20))->head.unk10.w.unk12.u & 0xFFF);
+        iVar1 = rcos(((Unkstruct_8001C9D0 *)*(s32 *)(s0 + 0x20))->head.unk10.m.vy & 0xFFF);
         ((Unkstruct_801202A0 *)s0)->unkC.i.hi.u = sv2.vz + (s16)(iVar1 * 0x20 >> 0xC);
     }
 }

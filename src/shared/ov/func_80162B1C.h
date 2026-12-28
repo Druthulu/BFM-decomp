@@ -21,7 +21,7 @@ void func_80162B1C(void) {
 
                 f(s0);
             } else {
-                ((void (*)(void *))func_80162CC4)(s0);
+                func_80162CC4(s0);
             }
             a0 = s0->unk20.s; mo = s0->unk20.p;
             if (a0 != 0) {

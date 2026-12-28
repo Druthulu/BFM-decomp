@@ -11,17 +11,17 @@ s32 SHARED_FN(Unkstruct_801202A0 *a0, s32 a1) {
     sp10.vx = a0->unk4.i.hi.u;
     sp10.vy = a0->unk8.i.hi.u - 0x20;
     sp10.vz = a0->unkC.i.hi.u;
-    t = rsin(a0->unk20.m->head.unk10.w.unk12.u & 0xFFF);
+    t = rsin(a0->unk20.m->head.unk10.m.vy & 0xFFF);
     r = (s16)a1;
     sp18.vy = sp10.vy;
     sp18.vx = sp10.vx - ((t * r) >> 12);
-    t = rcos(a0->unk20.m->head.unk10.w.unk12.u & 0xFFF);
+    t = rcos(a0->unk20.m->head.unk10.m.vy & 0xFFF);
     sp18.vz = sp10.vz - ((t * r) >> 12);
     if ((func_80133784(1, &sp10, (s32)&sp18) & 0x8000) == 0) {
-        t = rsin(a0->unk20.m->head.unk10.w.unk12.u & 0xFFF);
+        t = rsin(a0->unk20.m->head.unk10.m.vy & 0xFFF);
         sp10.vx = a0->unk4.i.hi.u - ((t * 8) >> 12);
         sp10.vy = a0->unk8.i.hi.u - 0x10;
-        t = rcos(a0->unk20.m->head.unk10.w.unk12.u & 0xFFF);
+        t = rcos(a0->unk20.m->head.unk10.m.vy & 0xFFF);
         sp10.vz = a0->unkC.i.hi.u - ((t * 8) >> 12);
         sp18.vx = sp10.vx;
         sp18.vy = sp10.vy + 0x20;

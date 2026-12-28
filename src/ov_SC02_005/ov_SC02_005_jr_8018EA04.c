@@ -196,7 +196,7 @@ void func_8018EE34(s32 param_1)
         return;
     }
     guess_StartActorSequence(param_1, (void *)&engData_8017EF34);
-    ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk12.u = CAST_SIGN(u16, param_1, 0x70) * 0x200;
+    ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.m.vy = CAST_SIGN(u16, param_1, 0x70) * 0x200;
     guess_UpdateActorModelMatrix(param_1);
     sp10[0] = 0;
     sp10[1] = 0xFFF20000;
@@ -251,7 +251,7 @@ void func_8018EFEC(s32 param_1)
     pb[0] = (s32)&D_801D91CC;
     if (guess_InitActorModel(param_1, (s32)(pb - 1)) != 0) {
         guess_StartActorSequence(param_1, (void *)&engData_8017EF34);
-        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk12.u = CAST_SIGN(u16, param_1, 0x70) * 0x200;
+        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.m.vy = CAST_SIGN(u16, param_1, 0x70) * 0x200;
         guess_UpdateActorModelMatrix(param_1);
         sp10[0] = 0;
         sp10[1] = 0xFFF00000;
@@ -287,7 +287,7 @@ void func_8018F164(void *a0) {
     s32 t;
 
     guess_ApplyAccelAndVelocity((s32)a0);
-    ((Unkstruct_8001C9D0 *)p)->head.unk10.w.unk10.u = ((Unkstruct_8001C9D0 *)p)->head.unk10.w.unk10.u + CAST_WIDTH(u16, (s32)a0, 0xDC);
+    ((Unkstruct_8001C9D0 *)p)->head.unk10.m.vx = ((Unkstruct_8001C9D0 *)p)->head.unk10.m.vx + CAST_WIDTH(u16, (s32)a0, 0xDC);
 
     t = ((Unkstruct_801202A0 *)a0)->unk1C - 1;
     ((Unkstruct_801202A0 *)a0)->unk1C = t;
@@ -987,10 +987,10 @@ void func_80190538(s32 arg0) {
 
     func_80149020((s32 *)s0);
 
-    ((Unkstruct_80126B58 *)s0)->unk20.m->head.unk10.w.unk12.u = (((Unkstruct_80126B58 *)s0)->unk20.m->head.unk10.w.unk12.u + 0x5B) & 0xFFF;
-    ((Unkstruct_80126B58 *)s0)->unk20.m->head.unk10.w.unk10.u = (((Unkstruct_80126B58 *)s0)->unk20.m->head.unk10.w.unk10.u - 0x16) & 0xFFF;
-    if (((Unkstruct_80126B58 *)s0)->unk20.m->head.unk10.w.unk10.s < 0xC00) {
-        ((Unkstruct_80126B58 *)s0)->unk20.m->head.unk10.w.unk10.s = -0x400;
+    ((Unkstruct_80126B58 *)s0)->unk20.m->head.unk10.m.vy = (((Unkstruct_80126B58 *)s0)->unk20.m->head.unk10.m.vy + 0x5B) & 0xFFF;
+    ((Unkstruct_80126B58 *)s0)->unk20.m->head.unk10.m.vx = (((Unkstruct_80126B58 *)s0)->unk20.m->head.unk10.m.vx - 0x16) & 0xFFF;
+    if (((Unkstruct_80126B58 *)s0)->unk20.m->head.unk10.m.vx < 0xC00) {
+        ((Unkstruct_80126B58 *)s0)->unk20.m->head.unk10.m.vx = -0x400;
     }
 
     t = func_8014C168((s32 *)s0, 0x3D);

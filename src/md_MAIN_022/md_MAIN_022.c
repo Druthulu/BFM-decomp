@@ -21,8 +21,8 @@ void func_800CAE34(Unkstruct_80126B58 *a0) {
 #include "../shared/slot_800CAE08/cls_ceb56c6cb0db.h"
 #undef SHARED_FN
 
-void func_800CAEE8(void *a0) {
-    func_8014B2F8();
+void func_800CAEE8(Unkstruct_80126B58 *a0) {
+    func_8014B2F8(a0);
     guess_SpawnSmallObjectAtOrigin(0x41, (s32)a0, 0, 0);
     guess_PlaySoundUnlessSkipped(0x836);
     func_801599A4(a0);
@@ -95,7 +95,7 @@ void func_800CB10C(Ent_80164930_80164930 *a0) {
         return;
     }
     func_800CB3F0(a0);
-    KR_AS(void, func_800CB4AC)(a0);
+    func_800CB4AC(a0);
     D_800CBCA8[a0->unk2.u](a0);
 }
 
@@ -128,10 +128,10 @@ void func_800CB1BC(Unkstruct_80126B58 *a0)
 
             a0->unk62.u = 0x1000;
             a0->unk60.u = 0;
-            s2->head.unk10.w.unk14.s = -0x155;
+            s2->head.unk10.m.vz = -0x155;
 
             v0 = a0->unk54;
-            { s16 *q = &s2->head.unk10.w.unk12.s; *q =
+            { s16 *q = &s2->head.unk10.m.vy; *q =
                 v0 * 1365 + a0->unk50 * 11; }
 
             s0->c0.r = 0xF0;
@@ -177,7 +177,7 @@ void func_800CB354(Ent_80164930_80164930 *a0) {
         guess_NextStep((s32)a0);
         return;
     }
-    v1->unk10.w.unk12.u = (v1->unk10.w.unk12.u - 0x71) & 0xFFF;
+    v1->unk10.m.vy = (v1->unk10.m.vy - 0x71) & 0xFFF;
     guess_SpawnSmallObject(0x3E, a0, a0->unk4.i.hi.s, a0->unk8.i.hi.s,
                   a0->unkC.i.hi.s, 0, 0);
 }
@@ -217,7 +217,7 @@ void func_800CB3F0(Ent_80164930_80164930 *a0) {
 }
 
 
-void func_800CB4AC(void) {
+void func_800CB4AC(Ent_80164930_80164930 *a0) {
     u8 colA;
     u8 colB;
 

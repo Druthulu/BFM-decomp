@@ -6,6 +6,6 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
     a0->unk1C = 0x40;
     a0->unk2 = 2;
     a0->unk34 = 0;
-    a0->blkDC.f.extC.kcls_725f5619f306.unkE4 = 0;
-    a0->blkDC.f.extC.kcls_725f5619f306.unkE8 = 0x40;
+    a0->extC.kcls_725f5619f306.unkE4 = 0;
+    a0->extC.kcls_725f5619f306.unkE8 = 0x40;
 }

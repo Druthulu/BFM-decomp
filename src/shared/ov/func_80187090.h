@@ -6,7 +6,7 @@ void func_80187090(Unkstruct_801202A0 *a0) {
     func_8012CBCC(a0);
     switch (a0->unk34) {
     case 0:
-        a0->unk20.h->unk10.w.unk12.u += func_8012BA10(a0, 4);
+        a0->unk20.h->unk10.m.vy += func_8012BA10(a0, 4);
         if (a0->unk72 & 0x4000) {
             a0->unk34 = 1;
             guess_StartActorSequence(a0, D_801E2910);
@@ -26,12 +26,12 @@ void func_80187090(Unkstruct_801202A0 *a0) {
                           sp10);
             t = guess_SpawnActor(0x265, 4, a0);
             if (t != 0) {
-                t->unk20.h->unk10.w.unk12.u =
-                    a0->unk20.h->unk10.w.unk12.u;
+                t->unk20.h->unk10.m.vy =
+                    a0->unk20.h->unk10.m.vy;
                 t->unk10.val =
-                    -(rsin(a0->unk20.h->unk10.w.unk12.s) << 8);
+                    -(rsin(a0->unk20.h->unk10.m.vy) << 8);
                 t->unk18.val =
-                    -(rcos(a0->unk20.h->unk10.w.unk12.s) << 8);
+                    -(rcos(a0->unk20.h->unk10.m.vy) << 8);
                 t->unk4.i.hi.u = sp10[0];
                 t->unk8.i.hi.u = sp10[1];
                 t->unkC.i.hi.u = sp10[2];
@@ -49,7 +49,7 @@ void func_80187090(Unkstruct_801202A0 *a0) {
             a0->unkFC.h = 0x1E;
             a0->unk2 = 9;
             guess_StartActorSequence(a0, D_801E2170);
-            a0->extE.kSC06_018_80183A00.unkAE = 0x2900;
+            a0->unkAE = 0x2900;
         }
         break;
     }

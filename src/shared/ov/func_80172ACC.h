@@ -4,7 +4,7 @@ void func_80172ACC(Unkstruct_80126B58 *a0) {
     RenderHead *p = a0->unk20.h;
     u16 v = a0->unk132.u;
     a0->unk136.s = 0;
-    p->unk10.w.unk12.u = v;
+    p->unk10.m.vy = v;
     func_80171A1C(a0);
     func_80174650((s32)a0);
 }

@@ -74,8 +74,8 @@ void func_801816F0(Unkstruct_801202A0 *actor) {
             func_80183264(actor, &D_80189928);
         }
         actor->unk68->unkC.s = 0x7FFF;
-        actor->unkD4.p = func_801788B8(actor, func_80181990);
-        guess_SetObjectPosAndYaw(actor->unkD4.p, &D_80189928);
+        actor->unkD0.w.unkD4.p = func_801788B8(actor, func_80181990);
+        guess_SetObjectPosAndYaw(actor->unkD0.w.unkD4.p, &D_80189928);
         actor->unkD8.a = func_801788B8(actor, func_801813E4);
     }
 }
@@ -145,7 +145,7 @@ s32 func_80181990(void *a0)
 void func_80181A10(void *a0)
 {
     s32 v0;
-    ((Unkstruct_801202A0 *)*(s32 *)((s32)a0 + 0xCC))->extE.kSC03_001_80187DAC.unkB0 = 2;
+    ((Unkstruct_801202A0 *)*(s32 *)((s32)a0 + 0xCC))->unkB0 = 2;
     v0 = func_8018317C(5, 0, 5, 0x1E);
     if (v0 != 0) {
         func_80181548(a0);

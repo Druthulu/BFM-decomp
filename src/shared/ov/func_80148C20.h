@@ -2,6 +2,6 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 func_80148C20(Unkstruct_80126B58 *a0, s16 a1) {
     RenderHead *p = a0->unk20.h;
-    p->unk10.w.unk12.s = a1;
+    p->unk10.m.vy = a1;
     return 1;
 }

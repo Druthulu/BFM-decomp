@@ -241,10 +241,6 @@ extern u16 D_801270C0;
 
 // @class: struct
 // @unstuck(P36): none — MATCH (array-of-fnptr %lo-fold + signed-halfword guard)
-// @reconcile: func_80142A80 is DEFINED later in this TU as `void func_80142A80(void)`.
-//   The uc2 draft declared it `extern void func_80142A80(int)` -> conflicting types.
-//   Escape §17a-1/§20: conform the declaration to the TU's, cast at the use site
-//   (codegen-neutral: the argument still lands in $a0).
 
 #include "../shared/ov/func_80142A10.h"
 

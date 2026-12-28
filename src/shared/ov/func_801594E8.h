@@ -26,7 +26,7 @@ void func_801594E8(Unkstruct_80126B58 *param_1, s32 param_2)
         func_800291A0(0x2C, t.d);
         func_800291A0(0x2D, t.e);
         p->unk4.v2.unk0 = saved;
-        ((void (*)(Unkstruct_80126B58 *))func_8014BEC0)(param_1);
+        func_8014BEC0(param_1);
         func_8002AB64();
         func_80029514(2);
         func_800D185C(D_800D3A44);

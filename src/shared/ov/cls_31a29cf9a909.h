@@ -6,10 +6,10 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
     Unkstruct_8001C9D0 *ptr;
 
     a0->unk5C.h.unk5C = a0->unk5C.h.unk5C & 0xFFFE;
-    a0->unk20.m->head.unk10.w.unk12.u = (a0->unk5C.h.unk62 + 0x800) & 0xFFF;
+    a0->unk20.m->head.unk10.m.vy = (a0->unk5C.h.unk62 + 0x800) & 0xFFF;
     ptr = a0->unk20.m;
-    ptr->head.unk10.w.unk14.u = 0;
-    ptr->head.unk10.w.unk10.u = 0;
+    ptr->head.unk10.m.vz = 0;
+    ptr->head.unk10.m.vx = 0;
     a0->unk1C = 0;
     guess_UpdateActorModelMatrix((s32)a0);
     guess_ClearVelocityAndSetGravity((s32)a0);

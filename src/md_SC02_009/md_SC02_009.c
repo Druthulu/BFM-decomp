@@ -26,7 +26,7 @@ void func_801E4CA0(Unkstruct_801202A0 *a0) {
 void func_801E4D14(Unkstruct_801202A0 *a0) {
 
     if (D_801270C8 == 3) {
-        a0->extE.kSC02_009_801E4C64.unkB0 = guess_OpenTextWindow((s32)D_8019702C);
+        a0->unkB0 = guess_OpenTextWindow((s32)D_8019702C);
         guess_StartActorSequence(a0, &D_801E5E0C);
         a0->unk2 += 1;
     }
@@ -37,8 +37,8 @@ void func_801E4D7C(s32 *a0) {
     Unkstruct_801202A0 *s0 = a0;
 
     func_801E53E0(s0);
-    if (guess_GetTextWindowResult(s0->extE.kSC02_009_801E4C64.unkB0) != 0) {
-        guess_CloseTextWindow(s0->extE.kSC02_009_801E4C64.unkB0);
+    if (guess_GetTextWindowResult(s0->unkB0) != 0) {
+        guess_CloseTextWindow(s0->unkB0);
         D_801270C8 = 4;
         guess_StartActorSequence((s32)s0, &D_801E5DB4);
         (s0->unk2)++;
@@ -49,7 +49,7 @@ void func_801E4D7C(s32 *a0) {
 void func_801E4DF0(Unkstruct_801202A0 *a0) {
 
     if (D_801270C8 == 5) {
-        a0->extE.kSC02_009_801E4C64.unkB0 = guess_OpenTextWindow((s32)D_801970B0);
+        a0->unkB0 = guess_OpenTextWindow((s32)D_801970B0);
         guess_StartActorSequence((s32)a0, D_801E60D4);
         a0->unk2 += 1;
     }
@@ -60,8 +60,8 @@ void func_801E4E58(void *a0) {
 
     Unkstruct_801202A0 *s0 = (s32 *)a0;
     func_801E53E0(a0);
-    if (guess_GetTextWindowResult(s0->extE.kSC02_009_801E4C64.unkB0) != 0) {
-        guess_CloseTextWindow(s0->extE.kSC02_009_801E4C64.unkB0);
+    if (guess_GetTextWindowResult(s0->unkB0) != 0) {
+        guess_CloseTextWindow(s0->unkB0);
         D_801270C8 = 6;
         s0->unk1C = 8;
         s0->unk2 += 1;
@@ -110,7 +110,7 @@ void func_801E4FC8(Unkstruct_801202A0 *a0) {
     extern u8 D_801E5F04[];
 
     if (D_801270C8 == 9) {
-        a0->extE.kSC02_009_801E4C64.unkB0 = guess_OpenTextWindow((s32)D_801971DC);
+        a0->unkB0 = guess_OpenTextWindow((s32)D_801971DC);
         guess_StartActorSequence(a0, D_801E5F04);
         a0->unk2 += 1;
     }
@@ -121,8 +121,8 @@ void func_801E5030(s32 *a0) {
     Unkstruct_801202A0 *s0 = a0;
 
     func_801E53E0(s0);
-    if (guess_GetTextWindowResult(s0->extE.kSC02_009_801E4C64.unkB0) != 0) {
-        guess_CloseTextWindow(s0->extE.kSC02_009_801E4C64.unkB0);
+    if (guess_GetTextWindowResult(s0->unkB0) != 0) {
+        guess_CloseTextWindow(s0->unkB0);
         D_801270C8 = 10;
         { u16 *q = &s0->unk2; (*q)++; }
     }
@@ -156,7 +156,7 @@ void func_801E514C(Unkstruct_801202A0 *a0) {
     if (D_801270C8 == 16) {
         func_8017E424();
         guess_StartActorSequence(a0, D_801E60D4);
-        a0->extE.kSC02_009_801E4C64.unkB0 = guess_OpenTextWindow((s32)D_80197480);
+        a0->unkB0 = guess_OpenTextWindow((s32)D_80197480);
         a0->unk2 += 1;
     }
 }
@@ -165,11 +165,11 @@ void func_801E514C(Unkstruct_801202A0 *a0) {
 void func_801E51C0(Unkstruct_801202A0 *a0) {
 
     func_801E53E0(a0);
-    if (guess_GetTextWindowResult(a0->extE.kSC02_009_801E4C64.unkB0) != 0) {
-        guess_CloseTextWindow(a0->extE.kSC02_009_801E4C64.unkB0);
+    if (guess_GetTextWindowResult(a0->unkB0) != 0) {
+        guess_CloseTextWindow(a0->unkB0);
         guess_StartActorSequence(a0, D_801E5FFC);
         func_8017E454();
-        a0->extE.kSC02_009_801E4C64.unkB0 = guess_OpenTextWindow((s32)D_801974DC);
+        a0->unkB0 = guess_OpenTextWindow((s32)D_801974DC);
         a0->unk2 += 1;
     }
 }
@@ -180,8 +180,8 @@ void func_801E5240(Unkstruct_801202A0 *a0) {
     if (a0->unk94 >= 0x19) {
         guess_StartActorSequence(a0, &D_801E5DB4);
     }
-    if (guess_GetTextWindowResult(a0->extE.kSC02_009_801E4C64.unkB0) != 0) {
-        guess_CloseTextWindow(a0->extE.kSC02_009_801E4C64.unkB0);
+    if (guess_GetTextWindowResult(a0->unkB0) != 0) {
+        guess_CloseTextWindow(a0->unkB0);
         a0->unk1C = 0x18;
         a0->unk2 += 1;
     }
@@ -217,13 +217,13 @@ void func_801E5338(Unkstruct_801202A0 *a0) {
         w -= 0x200;
         a1->unk18.w.unk1C.u = w;
         a1->unk18.w.unk18.u = w;
-        w = a1->unk10.w.unk12.u;
+        w = a1->unk10.m.vy;
         x += 0x200;
         a1->unk18.w.unk1A.u = x;
         x = a1->unk2C.u;
         w += 0x100;
         x |= 0x10;
-        a1->unk10.w.unk12.u = w;
+        a1->unk10.m.vy = w;
         a1->unk2C.u = x;
     } else {
         a1->unk4.s = 0x80000000;
@@ -284,7 +284,7 @@ void func_801E548C(Unkstruct_801202A0 *a0) {
 void func_801E5518(Unkstruct_801202A0 *a0) {
 
     if (D_801270C8 == 4) {
-        a0->extE.kSC02_009_801E5450.unkB0 = guess_OpenTextWindow((s32)D_80197080);
+        a0->unkB0 = guess_OpenTextWindow((s32)D_80197080);
         guess_StartActorSequence(a0, D_801E644C);
         a0->unk2 += 1;
     }
@@ -295,8 +295,8 @@ void func_801E5580(s32 *a0) {
     Unkstruct_801202A0 *s0 = a0;
 
     func_801E590C(s0);
-    if (guess_GetTextWindowResult(s0->extE.kSC02_009_801E5450.unkB0) != 0) {
-        guess_CloseTextWindow(s0->extE.kSC02_009_801E5450.unkB0);
+    if (guess_GetTextWindowResult(s0->unkB0) != 0) {
+        guess_CloseTextWindow(s0->unkB0);
         D_801270C8 = 5;
         guess_StartActorSequence((s32)s0, &D_801E63C4);
         (s0->unk2)++;
@@ -308,7 +308,7 @@ void func_801E55F4(Unkstruct_801202A0 *a0) {
 
     func_801E590C(a0);
     if (D_801270C8 == 11) {
-        a0->extE.kSC02_009_801E5450.unkB0 = guess_OpenTextWindow((s32)D_8019729C);
+        a0->unkB0 = guess_OpenTextWindow((s32)D_8019729C);
         guess_StartActorSequence(a0, D_801E644C);
         a0->unk2 += 1;
     }
@@ -319,8 +319,8 @@ void func_801E5664(s32 *a0) {
     Unkstruct_801202A0 *s0 = a0;
 
     func_801E590C(s0);
-    if (guess_GetTextWindowResult(s0->extE.kSC02_009_801E5450.unkB0) != 0) {
-        guess_CloseTextWindow(s0->extE.kSC02_009_801E5450.unkB0);
+    if (guess_GetTextWindowResult(s0->unkB0) != 0) {
+        guess_CloseTextWindow(s0->unkB0);
         D_801270C8 = 12;
         guess_StartActorSequence((s32)s0, &D_801E63C4);
         (s0->unk2)++;
@@ -332,7 +332,7 @@ void func_801E56D8(Unkstruct_801202A0 *a0) {
 
     func_801E590C(a0);
     if (D_801270C8 == 14) {
-        a0->extE.kSC02_009_801E5450.unkB0 = guess_OpenTextWindow((s32)D_80197418);
+        a0->unkB0 = guess_OpenTextWindow((s32)D_80197418);
         guess_StartActorSequence(a0, D_801E644C);
         a0->unk2 += 1;
     }
@@ -343,8 +343,8 @@ void func_801E5748(s32 *a0) {
     Unkstruct_801202A0 *s0 = a0;
 
     func_801E590C(s0);
-    if (guess_GetTextWindowResult(s0->extE.kSC02_009_801E5450.unkB0) != 0) {
-        guess_CloseTextWindow(s0->extE.kSC02_009_801E5450.unkB0);
+    if (guess_GetTextWindowResult(s0->unkB0) != 0) {
+        guess_CloseTextWindow(s0->unkB0);
         D_801270C8 = 15;
         s0->unk1C = 18;
         guess_StartActorSequence((s32)s0, &D_801E63C4);
@@ -494,9 +494,9 @@ void func_801E5B3C(Unkstruct_801202A0 *a0) {
     s0->head.unk8.w.unkA.u = sp[1];
     { s16 *q = &s0->head.unk8.sv.vz; *q = sp[2]; }
     { s32 *q = &s0->head.unk4.s; *q = s0->head.unk4.s & 0x7FFFFFFF; }
-    s0->head.unk10.w.unk10.s = ratan2(guess_g_BoxHitNormalZ, guess_g_BoxHitNormalY) + 0x400;
-    s0->head.unk10.w.unk12.u = ratan2(guess_g_BoxHitNormalX.vx, guess_g_BoxHitNormalY);
-    s0->head.unk10.w.unk14.s = s1->unk20.m->head.unk10.w.unk12.u + 0x200;
+    s0->head.unk10.m.vx = ratan2(guess_g_BoxHitNormalZ, guess_g_BoxHitNormalY) + 0x400;
+    s0->head.unk10.m.vy = ratan2(guess_g_BoxHitNormalX.vx, guess_g_BoxHitNormalY);
+    s0->head.unk10.m.vz = s1->unk20.m->head.unk10.m.vy + 0x200;
 }
 
 
@@ -525,7 +525,7 @@ void func_801E5CA8(Unkstruct_801202A0 *param_1) {
         func_8001CB6C((u8 *)iVar3, (s32)&D_801921F8, 0x250, 0x1A0);
         iVar3->head.unk4.s = 0x60000000;
         iVar3->head.unk24.b.unk27.u = 0x14;
-        iVar3->head.unk10.w.unk10.u = 0x400;
+        iVar3->head.unk10.m.vx = 0x400;
         iVar3->head.unk8.w.unk8.u = (u32)param_1->unk64->unk20.m->unk54.f.unk68;
         iVar3->head.unk8.w.unkA.u = (u32)param_1->unk64->unk20.m->unk54.f.unk6C;
         iVar3->head.unk8.w.unkC.u = (u32)param_1->unk64->unk20.m->unk54.f.unk70;

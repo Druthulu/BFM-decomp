@@ -6,7 +6,7 @@ void SHARED_FN(Unkstruct_8011D030 *a0) {
     a0->unk8.val += a0->unk14.val;
     a0->unkC.val += a0->unk18.val;
     p = a0->unk20.h;
-    p->unk10.w.unk10.u += a0->unk38.f.unk4C;
-    p->unk10.w.unk12.u += a0->unk38.f.unk50;
-    p->unk10.w.unk14.u += a0->unk38.f.unk54;
+    p->unk10.m.vx += a0->unk38.f.unk4C;
+    p->unk10.m.vy += a0->unk38.f.unk50;
+    p->unk10.m.vz += a0->unk38.f.unk54;
 }

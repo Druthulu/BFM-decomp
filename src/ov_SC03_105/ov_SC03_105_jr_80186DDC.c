@@ -73,7 +73,7 @@ void func_80186DDC(void *arg0)
         ((Unkstruct_801202A0 *)ent)->unk34 += 1;
         break;
     case 7:
-        ((Unkstruct_801202A0 *)ent)->unkD4.p = (s32)guess_SpawnActorNoArg(0x222, ent);
+        ((Unkstruct_801202A0 *)ent)->unkD0.w.unkD4.p = (s32)guess_SpawnActorNoArg(0x222, ent);
         ((Unkstruct_801202A0 *)ent)->unk34 += 1;
         break;
     case 9:
@@ -577,7 +577,7 @@ void func_8018807C(s32 a0) {
     }
 
     guess_InitModelObject(obj, 0);
-    ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.w.unk14.u = CAST_SIGN(u16, a0, 0xFC);
+    ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.m.vz = CAST_SIGN(u16, a0, 0xFC);
     guess_UpdateActorModelMatrix(a0);
 
     *(u16 *)(a0 + 0xFE) = rand() % 32 + 0x20;
@@ -643,15 +643,15 @@ void func_80188114(s32 param_1)
     s32 a, b, t;
     s16 h;
 
-    t = ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC03_105_80188040.unkE0 - 0x40;
-    ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC03_105_80188040.unkE0 = t;
+    t = ((Unkstruct_801202A0 *)param_1)->unkE0.val - 0x40;
+    ((Unkstruct_801202A0 *)param_1)->unkE0.val = t;
     if (t < -0x300) {
-        ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC03_105_80188040.unkE0 = -0x300;
+        ((Unkstruct_801202A0 *)param_1)->unkE0.val = -0x300;
     }
 
     prim.unk0.v0.v[0].vx = -0x10;
     prim.unk0.v0.v[1].vx = 0x10;
-    h = ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC03_105_80188040.unkE0;
+    h = ((Unkstruct_801202A0 *)param_1)->unkE0.val;
     prim.unk0.v0.v[3].vz = 0;
     prim.unk0.v0.v[2].vz = 0;
     prim.unk0.v0.v[1].vz = 0;
@@ -898,7 +898,7 @@ void func_80188828(s32 arg0)
         }
         break;
     case 1:
-        ((Unkstruct_80126B58 *)arg0)->unk20.m->head.unk10.w.unk10.s += 0x20;
+        ((Unkstruct_80126B58 *)arg0)->unk20.m->head.unk10.m.vx += 0x20;
         if (((Unkstruct_80126B58 *)arg0)->unkC.i.hi.s < -0x1E9) {
             ((Unkstruct_80126B58 *)arg0)->unk18.val = 0;
             ((Unkstruct_80126B58 *)arg0)->unkC.i.hi.s = -0x1EA;
@@ -927,7 +927,7 @@ void func_801889D4(s32 arg0)
     u16 out[4];
     s16 *ptr;
 
-    if (((Unkstruct_801202A0 *)arg0)->extD.kSC03_105_8018868C.unk100 != 0) {
+    if (((Unkstruct_801202A0 *)arg0)->unk100.h != 0) {
         func_80188B64(arg0);
         return;
     }
@@ -1013,7 +1013,7 @@ void func_80188C34(s32 param_1)
 
     ((Unkstruct_80188C34 *)param_1)->unk8.i.hi.u -= 0x100;
     ((Unkstruct_80188C34_2 *)*(s32 *)(param_1 + 0x20))->head.unk4.u |= 0x50000000;
-    ((Unkstruct_80188C34_2 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk10.s = 0x400;
+    ((Unkstruct_80188C34_2 *)*(s32 *)(param_1 + 0x20))->head.unk10.m.vx = 0x400;
     ((Unkstruct_80188C34 *)param_1)->unk2C.i.lo.s = 0x10;
 
     guess_BuildCircle12Points(&D_801BCA08, 0x10);
@@ -1107,10 +1107,10 @@ void func_80188EAC(s32 param_1)
         ((Unkstruct_8001C9D0 *)p20)->head.unk18.w.unk1C.u = v1;
         ((Unkstruct_8001C9D0 *)p20)->head.unk18.w.unk1A.u = v1;
 
-        v0 = ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk12.u;
-        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk12.u = v0 + 0x100;
+        v0 = ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.m.vy;
+        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.m.vy = v0 + 0x100;
 
-        ((Unkstruct_8001C9D0 *)a1)->head.unk10.w.unk12.u = ((Unkstruct_8001C9D0 *)a1)->head.unk10.w.unk12.u - 0x100;
+        ((Unkstruct_8001C9D0 *)a1)->head.unk10.m.vy = ((Unkstruct_8001C9D0 *)a1)->head.unk10.m.vy - 0x100;
 
         ((Unkstruct_8001C9D0 *)a1)->head.unk8.w.unk8.u = ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u + ((Unkstruct_801202A0 *)param_1)->unk50.w.unk50;
         ((Unkstruct_8001C9D0 *)a1)->head.unk8.w.unkA.u = ((Unkstruct_801202A0 *)param_1)->unk8.i.hi.u + ((Unkstruct_801202A0 *)param_1)->unk50.w.unk52;
@@ -1248,7 +1248,7 @@ s32 func_801892B4(s32 arg0)
 
 
 s32 func_80189308(void *a0, s32 *p) {
-    s32 cur = ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val;
+    s32 cur = ((Unkstruct_801202A0 *)a0)->unkDC.val;
 
     if (p[0] != cur) {
         p += 2;
@@ -1280,7 +1280,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 void func_801893BC(void *a0) {
     if (guess_GetStoryProgress() == 0x258) {
         if ((guess_TestGameFlag(0x132) & 0xFF) == 0) {
-            ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val = func_80189308(a0, &D_8018F2F4);
+            ((Unkstruct_801202A0 *)a0)->unkDC.val = func_80189308(a0, &D_8018F2F4);
         }
     }
 }

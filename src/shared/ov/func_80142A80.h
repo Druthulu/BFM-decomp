@@ -1,5 +1,5 @@
 /* func_80142A80: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
-void func_80142A80(void)
+void func_80142A80(Unkstruct_801202A0 *a0)
 {
 
     u16 flags;

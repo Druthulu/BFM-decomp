@@ -19,7 +19,7 @@ s32 func_80138DE0(struct S8013A0A4 *arg0, u8 arg1, s32 arg2) {
         }
         *p = *p + 2;
     } else if (arg1 >= 0x20) {
-        arg2 = func_80138ED0(arg0, (u16)(arg1 - 0x20), D_800D3AB4);
+        arg2 = func_80138ED0(arg0, arg1 - 0x20, D_800D3AB4);
         if (arg2 != 0) {
             return 0;
         }

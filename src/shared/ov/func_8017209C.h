@@ -16,10 +16,10 @@ s32 func_8017209C(Unkstruct_80126B58 *arg0, SVECTOR *arg1, s32 arg2, s32 arg3) {
                          (s32)arg1->vz - (s32)arg0->unkC.i.hi.s)
            + 0x800) & 0xFFF;
     if (a3p != 0) {
-        ang = (s16)func_80012DBC((s32)arg0->unk20.h->unk10.w.unk12.s,
+        ang = (s16)func_80012DBC((s32)arg0->unk20.h->unk10.m.vy,
                                  ang, (s16)a3p, 1);
     }
-    arg0->unk20.h->unk10.w.unk12.s = ang;
+    arg0->unk20.h->unk10.m.vy = ang;
     func_80172170((s32)arg0, a2p & 0xFF);
     return 0;
 }

@@ -92,8 +92,8 @@ void func_800CB058(Ent_80164930_80164930 *arg0)
     s0a->head.unk4.u = (v0w | maska) & ~0x40;
     fptr = p->unk20.m;
     cnt = D_800CB984++;
-    s0a->head.unk10.w.unk12.u = fptr->head.unk10.w.unk12.s;
-    s0a->head.unk10.w.unk10.u = 0x400;
+    s0a->head.unk10.m.vy = fptr->head.unk10.m.vy;
+    s0a->head.unk10.m.vx = 0x400;
     s0a->unk34.s = (s32)D_800CB988 + ((cnt & 7) * 32);
     guess_TransformPosByObjMatrix(p, q);
     func_80146DE8(s1a, 0, 0, -0x100000);
@@ -135,9 +135,9 @@ void func_800CB190(Ent_80164930_80164930 *arg0) {
     }
 
     {
-        s32 r = func_80012ABC(p->unk10.w.unk12.s,
-                              ptr->unk20.h->unk10.w.unk12.s, 0x10);
-        p->unk10.w.unk12.s = r;
+        s32 r = func_80012ABC(p->unk10.m.vy,
+                              ptr->unk20.h->unk10.m.vy, 0x10);
+        p->unk10.m.vy = r;
         func_8001382C((s16)r, &arg0->unk24, out);
     }
 
@@ -182,9 +182,9 @@ void func_800CB2C8(Ent_80164930_80164930 *arg0) {
     }
     t = raw;
     s1->unk24.b.unk24.u = s1->unk24.b.unk25.u = s1->unk24.b.unk26 = t;
-    r = func_80012ABC(s1->unk10.w.unk12.s,
-                      p->unk20.h->unk10.w.unk12.s, 0x10);
-    s1->unk10.w.unk12.s = r;
+    r = func_80012ABC(s1->unk10.m.vy,
+                      p->unk20.h->unk10.m.vy, 0x10);
+    s1->unk10.m.vy = r;
     func_8001382C((s16)r, &arg0->unk24, buf);
     arg0->unk10.w.unk10 = buf[0];
     arg0->unk10.w.unk14 = buf[1];
@@ -284,10 +284,10 @@ void func_800CB5DC(Unkstruct_8011D030 *arg0) {
 
         { s32 *q = &s1->head.unk4.s; *q |= 0x50000000; }
 
-        v1 = s3->unk20.h->unk10.w.unk12.u;
-        s1->head.unk10.w.unk10.s = 0x400;
+        v1 = s3->unk20.h->unk10.m.vy;
+        s1->head.unk10.m.vx = 0x400;
         s1->unk34.s = (s32)((u8 *)arg0 + 0x38);
-        s1->head.unk10.w.unk12.s = v1;
+        s1->head.unk10.m.vy = v1;
 
         arg0->unk2.u = arg0->unk2.u + 1;
     } else {
@@ -330,13 +330,13 @@ void func_800CB76C(void *arg0) {
     s0 = s2->unk20.s;
     s1 = s3->unk20.h;
     if (s0 != 0) {
-        s0->head.unk10.w.unk12.u = s1->unk10.w.unk12.u;
+        s0->head.unk10.m.vy = s1->unk10.m.vy;
         RotMatrixZYX((s32)s0 + 0x10, s0->unk34.s);
         v = s1->unk18.w.unk1A.s;
         q = (v * 180) / 100;
         s0->head.unk18.w.unk1A.s = q;
         s0->head.unk18.w.unk18.s = q;
-        func_800139C8(s0->head.unk10.w.unk12.s, D_800CB8FC, (s32)&sp10[0]);
+        func_800139C8(s0->head.unk10.m.vy, D_800CB8FC, (s32)&sp10[0]);
         s2->unk4.i.hi.u = s3->unk4.i.hi.s + sp10[0];
         s2->unk8.i.hi.u = s3->unk8.i.hi.s + sp10[1];
         s2->unkC.i.hi.u = s3->unkC.i.hi.s + sp10[2];

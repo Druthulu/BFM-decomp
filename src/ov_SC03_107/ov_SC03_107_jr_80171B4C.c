@@ -13,7 +13,7 @@ extern void func_80015954(SVECTOR *a0, s32 a1);
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 extern M2C_UNK func_800153CC(M2C_UNK, u16, M2C_UNK, M2C_UNK, s32, s32);
 extern s32 guess_TestGameFlag(s32 arg);
-s32 func_8012EF70(s32 a0, Vec3s *a1);
+s32 func_8012EF70(SVECTOR *a0, Vec3s *a1);
 extern s32 guess_TestGameFlag(s32 a0);
 extern u16 D_80078EA6;
 extern u16 g_PlayerHp;

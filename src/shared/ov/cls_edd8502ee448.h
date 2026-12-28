@@ -5,7 +5,7 @@
 s32 SHARED_FN(Unkstruct_801202A0 *param_1) {
     RenderHead *p;
     p = param_1->unk20.h;
-    p->unk10.w.unk12.s = p->unk10.w.unk12.u + 0x100;
+    p->unk10.m.vy = p->unk10.m.vy + 0x100;
     if (((s32 (*)(void))func_8012CBCC)() != 0) {
         param_1->unk18.val = 0xFFE80000;
         param_1->unk14.val = 0xFFC80000;

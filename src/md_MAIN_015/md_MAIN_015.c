@@ -54,7 +54,7 @@ void func_800CAF9C(Unkstruct_80126B58 *a0) {
     case 0x41:
         value = func_80148E54((void *)a0);
         if (value > 0) {
-            p->unk10.w.unk12.s = func_80012ABC(p->unk10.w.unk12.s, value, 4);
+            p->unk10.m.vy = func_80012ABC(p->unk10.m.vy, value, 4);
         }
         break;
     case 0x53:
@@ -111,9 +111,9 @@ void func_800CB21C(Ent_80164930_80164930 *a0) {
         func_8001C2C4(iVar2);
         iVar2->head.unk4.u |= 0x80000000;
         guess_TransformPosByObjMatrix(iVar1, (u8 *)a0 + 4);
-        iVar2->head.unk10.w.unk10.u = iVar1->unk100.u;
-        iVar2->head.unk10.w.unk14.u = iVar1->unk104.u;
-        iVar2->head.unk10.w.unk12.u = iVar1->unk20.m->head.unk10.w.unk12.u;
+        iVar2->head.unk10.m.vx = iVar1->unk100.u;
+        iVar2->head.unk10.m.vz = iVar1->unk104.u;
+        iVar2->head.unk10.m.vy = iVar1->unk20.m->head.unk10.m.vy;
         func_80146DE8((s32 *)a0, 0, 0, (s32)0xFFC00000);
         guess_SetWaitTimer_2((s32 *)a0, 0x10);
         guess_NextStep((void *)a0);
@@ -140,9 +140,9 @@ void func_800CB2E0(void *arg0) {
         u8 *bp;
         bp = buf + 0x20;
         func_80013F3C(bp);
-        func_800126C4((s32)bp, fp->unk10.w.unk10.s);
-        func_800123F0((s32)bp, fp->unk10.w.unk14.s);
-        func_80012558((s32)bp, fp->unk10.w.unk12.s);
+        func_800126C4((s32)bp, fp->unk10.m.vx);
+        func_800123F0((s32)bp, fp->unk10.m.vz);
+        func_80012558((s32)bp, fp->unk10.m.vy);
         func_80163194((s32)a0v, 0, 0, 0, (s32)bp);
         guess_AddVelocityToPos_2((s32 *)a0v);
         func_80163408((s32)a0v, 0x10, 0x80, 0x200);

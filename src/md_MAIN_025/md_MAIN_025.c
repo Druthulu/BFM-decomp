@@ -149,9 +149,9 @@ void func_800CB23C(Ent_80164930_80164930 *a0) {
     if (v0 != 0) {
         guess_InitModelObjectKind3((void *)v0, D_800CBE98);
         guess_TransformPosByObjMatrix(s1, (s32)a0 + 4);
-        a0->unk20.p->head.unk10.w.unk10.u = s1->unk100.u;
-        a0->unk20.p->head.unk10.w.unk14.u = s1->unk104.u;
-        a0->unk20.p->head.unk10.w.unk12.u = s1->unk20.m->head.unk10.w.unk12.u;
+        a0->unk20.p->head.unk10.m.vx = s1->unk100.u;
+        a0->unk20.p->head.unk10.m.vz = s1->unk104.u;
+        a0->unk20.p->head.unk10.m.vy = s1->unk20.m->head.unk10.m.vy;
         func_80146DE8((s32 *)a0, 0, 0x80000, 0xFFF00000);
         guess_SetWaitTimer_2((s32 *)a0, 0x60);
         func_800CB758(a0);
@@ -182,9 +182,9 @@ void func_800CB300(s32 arg0) {
         goto L6A8;
     }
     func_80013F3C(&mat.m);
-    func_800126C4((s32)&mat.m, s0->head.unk10.w.unk10.s);
-    func_800123F0((s32)&mat.m, s0->head.unk10.w.unk14.s);
-    func_80012558((s32)&mat.m, s0->head.unk10.w.unk12.s);
+    func_800126C4((s32)&mat.m, s0->head.unk10.m.vx);
+    func_800123F0((s32)&mat.m, s0->head.unk10.m.vz);
+    func_80012558((s32)&mat.m, s0->head.unk10.m.vy);
     s0->unk34.q[0] = mat.q[0];
     s0->unk34.q[1] = mat.q[1];
     s0->head.unk2C.u = s0->head.unk2C.u | 1;

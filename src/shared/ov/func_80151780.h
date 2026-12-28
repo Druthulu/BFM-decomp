@@ -19,7 +19,7 @@ void func_80151780(Unkstruct_80126B58 *a0) {
             (*(void (**)(s32))((s32)tbl + (s32)(a0->unkDD) * 4 - 4))(a0);
             D_801151FC = D_80127518;
         } else {
-            ((void (*)(void *))func_80151878)(a0);
+            func_80151878(a0);
         }
     } else {
         (*(void (**)(s32))((s32)tbl + 8))(a0);

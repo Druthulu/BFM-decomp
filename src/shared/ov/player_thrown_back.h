@@ -3,7 +3,7 @@ void SHARED_FN(Unkstruct_80126B58 *a0) {
     s32 yaw;
 
     yaw = (a0->unkF4.u + 0x800) & 0xFFF;
-    a0->unk20.m->head.unk10.w.unk12.s = yaw;
+    a0->unk20.m->head.unk10.m.vy = yaw;
     a0->unk244.u = yaw;
     guess_SetAnimScript(a0, (s32)&engData_80188800);
     a0->unk234.val = 0;

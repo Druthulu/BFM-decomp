@@ -8,7 +8,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 extern s32 guess_TestGameFlag(s32 arg);
 extern u8 D_80078E50;
-s32 func_8012EF70(s32 a0, Vec3s *a1);
+s32 func_8012EF70(SVECTOR *a0, Vec3s *a1);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s16 g_PlayerHp;
 extern void func_800139C8(s32 a0, void *a1, void *a2);
@@ -315,10 +315,10 @@ extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
  *     compiles to `lh` => WIDTH/lh!=lhu, closeness 1. A `(u16)` cast does NOT fix it (gcc-2.7.2
  *     folds the zero_extend away for a !=0 test and keeps `lh`); the pointer pun does, and it is
  *     correct under EITHER declared signedness.
- *  2) `(s16)func_80159464(...)` with the fleet-canonical `extern s32 func_80159464();` decl.
+ *  2) `(s16)func_80159464(...)` with the fleet-canonical `extern s32 func_80159464(Unkstruct_80126B58 *);` decl.
  *     The target truncates the return to 16 bits at BOTH call sites (`sll 16` + `blez`, then
  *     `sll 16`/`sra 16`/`slti 6`). Declaring the callee `s16` also matches, but the fleet's carried
- *     decl layer spells it `extern s32 func_80159464(void);` in 1600 places — if reconcile_tu wins
+ *     decl layer spells it `extern s32 func_80159464(Unkstruct_80126B58 *);` in 1600 places — if reconcile_tu wins
  *     that conflict the truncation vanishes and the match dies. The explicit cast makes the body
  *     independent of which decl survives.
  *

@@ -13,7 +13,7 @@ void func_8017F03C(int param_1)
     if (((Unkstruct_801202A0 *)param_1)->unk90 == (s32)&D_8018458C && ((Unkstruct_801202A0 *)param_1)->unk98 == 0) {
         guess_StartActorSequence(param_1, &D_8018445C);
     }
-    if (((Unkstruct_801202A0 *)param_1)->blkDC.f.unkDC.val == 0) {
+    if (((Unkstruct_801202A0 *)param_1)->unkDC.val == 0) {
         func_8017DD18(param_1);
     } else {
         func_8017DDA0(param_1);
@@ -41,9 +41,9 @@ void func_8017F140(s32 param_1) {
     s16 i;
 
     for (i = 0; i < 2; i++) {
-        func_8017DE80(param_1, (u16)((Unkstruct_801202A0 *)param_1)->extD.kSC04_016_8017DCDC.unk100 + (i * 1024));
+        func_8017DE80(param_1, (u16)((Unkstruct_801202A0 *)param_1)->unk100.h + (i * 1024));
     }
-    ((Unkstruct_801202A0 *)param_1)->extD.kSC04_016_8017DCDC.unk100 += 0xE3;
+    ((Unkstruct_801202A0 *)param_1)->unk100.h += 0xE3;
 }
 
 
@@ -158,7 +158,7 @@ void func_8017F4A0(void *a0) {
 
         func_8017F5D0((void *)s1, (void *)s2);
 
-        ((Unkstruct_801202A0 *)s1)->extD.kSC04_016_8017F4A0.unk100 = 0;
+        ((Unkstruct_801202A0 *)s1)->unk100.h = 0;
         func_8012AD50((void *)s1);
     } else {
         func_8012C098((void *)s1);
@@ -314,7 +314,7 @@ void func_8017F8A8(void *a0)
             ((Unkstruct_8017E2EC_3 *)stk)->unk20 = 0;
             ((Unkstruct_8017E2EC_3 *)stk)->unk1C = 0;
 
-            RotMatrixZ(((Unkstruct_800B5BD8 *)a0)->head.unk10.w.unk14.s, d);
+            RotMatrixZ(((Unkstruct_800B5BD8 *)a0)->head.unk10.m.vz, d);
             gte_SetRotMatrix((void *)d);
             gte_SetTransMatrix((void *)d);
 

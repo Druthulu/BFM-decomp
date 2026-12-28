@@ -94,14 +94,14 @@ void func_800CB0B4(Ent_80164930_80164930 *param_1) {
     param_1->unk20.p = obj;
     if (obj != 0) {
         guess_InitModelObject(obj, (s32)&D_800CC444);
-        obj->head.unk10.w.unk10.u = iVar2->unk20.m->head.unk10.w.unk10.u;
+        obj->head.unk10.m.vx = iVar2->unk20.m->head.unk10.m.vx;
         {
             s32 prod;
             prod = (param_1->f50.val - 1) * 0x155;
-            obj->head.unk10.w.unk12.u =
-                (iVar2->unk20.m->head.unk10.w.unk12.u + prod) & 0xFFF;
+            obj->head.unk10.m.vy =
+                (iVar2->unk20.m->head.unk10.m.vy + prod) & 0xFFF;
         }
-        obj->head.unk10.w.unk14.u = iVar2->unk20.m->head.unk10.w.unk14.u;
+        obj->head.unk10.m.vz = iVar2->unk20.m->head.unk10.m.vz;
         param_1->unk58.sv.vx = iVar2->unk100.u;
         param_1->unk58.sv.vy = iVar2->unk102.u;
         param_1->unk58.sv.vz = iVar2->unk104.u;
@@ -139,9 +139,9 @@ void func_800CB228(Ent_80164930_80164930 *param_1) {
     func_80012558(&m.m, param_1->unk58.sv.vy);
     func_800126C4(&m.m, param_1->unk58.sv.vx);
     func_800123F0(&m.m, param_1->unk58.sv.vz);
-    func_80012558(&m.m, obj->head.unk10.w.unk12.s);
-    func_800126C4(&m.m, obj->head.unk10.w.unk10.s);
-    func_800123F0(&m.m, obj->head.unk10.w.unk14.s);
+    func_80012558(&m.m, obj->head.unk10.m.vy);
+    func_800126C4(&m.m, obj->head.unk10.m.vx);
+    func_800123F0(&m.m, obj->head.unk10.m.vz);
     func_80163194(param_1, 0, 0, -0x3000, &m.m);
     guess_AddVelocityToPos_2(param_1);
     obj->unk34.q[0] = m.q[0];
@@ -255,11 +255,11 @@ void func_800CB61C(Unkstruct_80126B58 *a0, Unkstruct_801202A0 *a1)
         buf.vy = -0x1AB;
     }
     r1 = func_8014C59C((void *)a0, (void *)a1);
-    x = func_80012DBC(s2->unk10.w.unk12.s, (s16)r1, 0x10, 1);
-    s2->unk10.w.unk12.s = x;
+    x = func_80012DBC(s2->unk10.m.vy, (s16)r1, 0x10, 1);
+    s2->unk10.m.vy = x;
     r2 = func_8014C5FC(a0, a1, &buf);
-    y = func_80012DBC(s2->unk10.w.unk10.s, (s16)r2, 0x10, 1);
-    s2->unk10.w.unk10.s = y;
+    y = func_80012DBC(s2->unk10.m.vx, (s16)r2, 0x10, 1);
+    s2->unk10.m.vx = y;
 }
 
 s32 func_800CB6F4(Unkstruct_80126B58 *param_1, int param_2)

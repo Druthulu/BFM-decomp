@@ -10,8 +10,8 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
         a0->unkCC.u.lo = a0->unk64->unkCC.u.lo;
         a0->unkCC.u.hi = a0->unk64->unkCC.u.hi;
         a0->unkD0.u.lo = a0->unk64->unkD0.u.lo;
-        a0->unkD4.u.lo = a0->unk64->unkD4.u.lo;
-        a0->unkD4.u.hi = a0->unk64->unkD4.u.hi;
+        a0->unkD0.w.unkD4.u.lo = a0->unk64->unkD0.w.unkD4.u.lo;
+        a0->unkD0.w.unkD4.u.hi = a0->unk64->unkD0.w.unkD4.u.hi;
         a0->unkD8.u.lo = a0->unk64->unkD8.u.lo;
         a0->unk34 += 1;
     }
@@ -22,15 +22,15 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
     {
         u8 v = (u8)(c * 30);
 
-        a0->blkDC.f.extC.kSC06_024_80189F64.unkEC =
-        a0->blkDC.f.extC.kSC06_024_80189F64.unkED =
-        a0->blkDC.f.extC.kSC06_024_80189F64.unkEE =
-        a0->blkDC.f.extC.kSC06_024_80189F64.unkF0 =
-        a0->blkDC.f.extC.kSC06_024_80189F64.unkF1 =
-        a0->blkDC.f.extC.kSC06_024_80189F64.unkF2 =
-        a0->blkDC.f.extC.kSC06_024_80189F64.unkF4 =
-        a0->blkDC.f.extC.kSC06_024_80189F64.unkF5 =
-        a0->blkDC.f.extC.kSC06_024_80189F64.unkF6 =
+        a0->extC.kSC06_024_80189F64.unkEC =
+        a0->extC.kSC06_024_80189F64.unkED =
+        a0->extC.kSC06_024_80189F64.unkEE =
+        a0->extC.kSC06_024_80189F64.unkF0 =
+        a0->extC.kSC06_024_80189F64.unkF1 =
+        a0->extC.kSC06_024_80189F64.unkF2 =
+        a0->extC.kSC06_024_80189F64.unkF4 =
+        a0->extC.kSC06_024_80189F64.unkF5 =
+        a0->extC.kSC06_024_80189F64.unkF6 =
         a0->unkF8.b.b0 =
         a0->unkF8.b.b1 =
         a0->unkF8.b.b2 = v;

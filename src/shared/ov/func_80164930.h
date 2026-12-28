@@ -6,7 +6,7 @@ void func_80164930(Ent_80164930_80164930 *param_1) {
         short nv;
         { short *q = &iVar3->unk18.m.vz; *q = sVar1; }
         { short *q = &iVar3->unk18.m.vx; *q = sVar1; }
-        { short *q = &iVar3->unk10.m.vy; *q = iVar3->unk10.w.unk12.u + 0x71; }
+        { short *q = &iVar3->unk10.m.vy; *q = iVar3->unk10.m.vy + 0x71; }
         nv = engData_80181808 - 8;
         engData_80181808 = nv;
         engData_80181806 = nv;
@@ -34,6 +34,6 @@ void func_80164930(Ent_80164930_80164930 *param_1) {
         if ((int)((u32)uVar2 << 0x10) < 0) {
             iVar3->unk18.w.unk1A.u = 0;
         }
-        iVar3->unk10.w.unk12.s = iVar3->unk10.w.unk12.u - 0x71;
+        iVar3->unk10.m.vy = iVar3->unk10.m.vy - 0x71;
     }
 }

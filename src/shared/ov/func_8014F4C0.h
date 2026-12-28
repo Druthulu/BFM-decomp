@@ -45,7 +45,7 @@ s32 func_8014F4C0(Unkstruct_80126B58 *arg0)
         return ret;
     }
     /* ret == 0 */
-    __builtin_memcpy((void *)((u8 *)arg0 + 0x120), (void *)D_800D3918, 8);
+    __builtin_memcpy((void *)((u8 *)arg0 + 0x120), (void *)&D_800D3918, 8);
     surf = (u8)sp18.pad; if (surf != 0) {
         arg0->unk16C = surf;
     }

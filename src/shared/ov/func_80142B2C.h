@@ -3,10 +3,10 @@
 void func_80142B2C(Unkstruct_801202A0 *arg0) {
     arg0->unk1C = 0x180;
     arg0->unk5C.h.unk5C = 0x100;
-    arg0->extD.kMAIN_012_80142B2C.unk100 = (u16)arg0->unk70 & 0x100;
+    arg0->unk100.h = (u16)arg0->unk70 & 0x100;
     arg0->unk70 = (u16)arg0->unk70 & 3;
     arg0->unk72 = arg0->unk72 | 0x1000;
-    if (arg0->extD.kMAIN_012_80142B2C.unk100 == 0) {
+    if (arg0->unk100.h == 0) {
         ((void (*)(void))func_80142C84)();
     }
     arg0->unkCC.val =

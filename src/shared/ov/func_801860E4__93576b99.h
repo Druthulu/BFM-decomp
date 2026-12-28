@@ -16,7 +16,7 @@ void func_801860E4(Unkstruct_801202A0 *a0) {
         a0->unk44.w.unk48 = 0x20000;
         a0->unk44.w.unk44 = 0;
         a0->unk4C = 0;
-        a0->blkDC.f.unkDC.i.lo = 0x40;
+        a0->unkDC.i.lo = 0x40;
         a0->unk2 = a0->unk2 + 1;
     }
 }

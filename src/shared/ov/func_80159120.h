@@ -7,7 +7,7 @@ void func_80159120(Unkstruct_80126B58 *a0) {
     RenderHead *base;
     guess_GetStoryProgress();
     base = a0->unk20.h;
-    base->unk10.w.unk12.u = (base->unk10.w.unk12.u + 0x16) & 0xFFF;
+    base->unk10.m.vy = (base->unk10.m.vy + 0x16) & 0xFFF;
     r = guess_GetTextWindowResult(a0->unk198);
     if (r == 0) {
         return;

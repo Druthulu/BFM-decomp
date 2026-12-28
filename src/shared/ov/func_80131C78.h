@@ -3,7 +3,7 @@
 void func_80131C78(Unkstruct_801202A0 *a0) {
     RenderHead *v0 = a0->unk20.h;
     a0->unkC1 = 0;
-    v0->unk10.w.unk10.s = 0;
+    v0->unk10.m.vx = 0;
     a0->unk5C.h.unk5E = 0;
     guess_CallActorEventHandler(a0, 0xE);
 }

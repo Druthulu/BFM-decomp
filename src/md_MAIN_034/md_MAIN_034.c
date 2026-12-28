@@ -724,9 +724,9 @@ void func_800CC310(Ent_80164930_80164930 *a0)
         s1->head.unk4.s |= 0x50000000;
         s1->head.unk18.w.unk1A.s = 0;
         s1->head.unk18.w.unk18.s = 0;
-        s1->head.unk10.w.unk10.s = 0;
-        s1->head.unk10.w.unk12.s = 0;
-        s1->head.unk10.w.unk14.s = 0;
+        s1->head.unk10.m.vx = 0;
+        s1->head.unk10.m.vy = 0;
+        s1->head.unk10.m.vz = 0;
 
         a0->unk58.sv.vy = 0;
         { s16 *q = &a0->unk58.sv.vx; *q = 0; }
@@ -755,8 +755,8 @@ void func_800CC424(Ent_80164930_80164930 *a0) {
     a2->unk18.w.unk18.u = a2->unk18.w.unk1A.u;
     a0->unk58.sv.vy += a0->unk60.u;
     a0->unk58.sv.vx = a0->unk58.sv.vy;
-    a2->unk10.w.unk10.u = (a2->unk10.w.unk10.u + 0x9F) & 0xFFF;
-    a2->unk10.w.unk12.u = (a2->unk10.w.unk12.u + 0x71) & 0xFFF;
+    a2->unk10.m.vx = (a2->unk10.m.vx + 0x9F) & 0xFFF;
+    a2->unk10.m.vy = (a2->unk10.m.vy + 0x71) & 0xFFF;
     func_800CC6C4(a0, &D_800CCB10, &D_800CCB14, &a0->unk58.sv);
     if (a0->unk58.sv.vy >= 0x1001) {
         a0->unk58.sv.vx = 0x1000;
@@ -805,10 +805,10 @@ void func_800CC4E8(Ent_80164930_80164930 *a0) {
     }
 
     {
-        s32 x = (s1->head.unk10.w.unk10.u + 0x2d) & 0xfff;
-        s32 y = (s1->head.unk10.w.unk12.u + 0x16) & 0xfff;
-        s1->head.unk10.w.unk10.u = x;
-        s1->head.unk10.w.unk12.u = y;
+        s32 x = ((u16)s1->head.unk10.m.vx + 0x2d) & 0xfff;
+        s32 y = ((u16)s1->head.unk10.m.vy + 0x16) & 0xfff;
+        s1->head.unk10.m.vx = x;
+        s1->head.unk10.m.vy = y;
         func_800CC6C4(a0, &D_800CCB10, &D_800CCB14, (u8 *)a0 + 0x58);
     }
 }
@@ -860,7 +860,7 @@ void func_800CC6C4(Ent_80164930_80164930 *a0, void *a1, void *a2, SVECTOR *a3) {
     Unkstruct_800B5BD8 *v4;
 
     v4 = (Unkstruct_800B5BD8 *)((void *)a0->unk20.p);
-    a3->pad = v4->head.unk10.w.unk12.u;
+    a3->pad = v4->head.unk10.m.vy;
     func_800CC7FC((s32)a0, a1, a2, a3, &D_800CCA9C);
 
     a3->pad = (a3->pad + 0x555) & 0xFFF;
@@ -869,7 +869,7 @@ void func_800CC6C4(Ent_80164930_80164930 *a0, void *a1, void *a2, SVECTOR *a3) {
     a3->pad = (a3->pad + 0x555) & 0xFFF;
     func_800CC7FC((s32)a0, a1, a2, a3, &D_800CCA9C);
 
-    a3->pad = v4->head.unk10.w.unk10.u;
+    a3->pad = v4->head.unk10.m.vx;
     func_800CC7FC((s32)a0, a1, a2, a3, &D_800CCA9C);
 
     a3->pad = (a3->pad - 0x555) & 0xFFF;

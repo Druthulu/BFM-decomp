@@ -25,7 +25,7 @@ void SHARED_FN(void *a0) {
 
     // Call rand, mask to 0xFF0, store at offset 0x14
     rand_val = rand();
-    s0->unk10.w.unk14.u = (u16)(rand_val & 0xFF0);
+    s0->unk10.m.vz = (u16)(rand_val & 0xFF0);
 
     // Load halfword at offset 0x2 of s1, increment, store back
     val_ptr = (u16 *)((u8 *)s1 + 0x2);

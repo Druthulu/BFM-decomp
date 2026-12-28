@@ -2154,6 +2154,9 @@ def selftest():
     checks.append(("a shared body's site is its function's definition, with a data slot too (T40.c6)", argcheck.SHARED_BIND.findall(
         '#define SHARED_FN f\n#include "a.h"\n#undef SHARED_FN\n#define SHARED_FN g\n#define SHARED_SLOT D_1\n#define SHARED_SLOT_B D_2\n#include "b.h"\n')
         == [("f", "a.h"), ("g", "b.h")]))
+    site = '#define SHARED_FN f\n#define SHARED_ARGS s32 a, u8 *b /* why */\n#include "a.h"\n'
+    checks.append(("a shared body's SHARED_ARGS is the site's parameter list (3.45 T23)", argcheck.SHARED_BIND.findall(site) == [("f", "a.h")]
+                   and argcheck.bind_params(site, "SHARED_ARGS") == "s32 a, u8 *b" and argcheck.bind_params(site, "void") == "void"))
     # 3.45 T33: declarations in headers. g(): two binaries define it differently under one game.h line; own(): the file's own line wins;
     # D_1: one header line weighs as its two users; a line nobody uses stays the header's and is still held against its binary
     tree = {"include/game.h": "extern s32 g(s32 a);\nextern u16 D_1;\n",

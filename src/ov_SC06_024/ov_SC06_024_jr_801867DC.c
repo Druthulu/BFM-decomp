@@ -199,7 +199,7 @@ void func_80186C40(s32 *a0) {
 
 void func_80186CA4(s32 param_1) {
     guess_StartActorSequence(param_1, (void *)D_801BC3F8[CAST_SIGN(u16, param_1, 0x70) & 0xF]);
-    ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC06_018_80183A00.unkE4 = 0;
+    ((Unkstruct_801202A0 *)param_1)->extC.kSC06_018_80183A00.unkE4 = 0;
 }
 
 
@@ -218,8 +218,8 @@ void func_80186D6C(s32 a0) {
 
 void func_80186DBC(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unk50.w.unk52 = 0;
-    ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC06_018_80183A00.unkE0 |= 0x28;
-    ((Unkstruct_801202A0 *)a0)->extE.kSC06_018_80183A00.unkAE |= 1;
+    ((Unkstruct_801202A0 *)a0)->unkE0.val |= 0x28;
+    ((Unkstruct_801202A0 *)a0)->unkAE |= 1;
     ((Unkstruct_801202A0 *)a0)->unkC4 |= 4;
     func_80186E94(a0);
 }

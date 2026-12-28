@@ -9,8 +9,8 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     } else {
         a0->unk5C.h.unk5C = 0x800;
     }
-    if (model->head.unk10.w.unk12.s != engData_801EE880) {
-        model->head.unk10.w.unk12.s = engData_801EE880;
+    if (model->head.unk10.m.vy != engData_801EE880) {
+        model->head.unk10.m.vy = engData_801EE880;
         RotMatrixZYX((s32)&a0->unk20.m->head.unk10, (s32)&a0->unk20.m->unk34);
         model->head.unk2C.u |= 0x11;
     }

@@ -30,5 +30,5 @@ void func_801439FC(Unkstruct_801202A0 *a0) {
     s0->unk10.i.lo = ratan2(guess_g_BoxHitNormalZ, guess_g_BoxHitNormalY) + 0x400;
     s0->unk10.i.hi.s = ratan2(guess_g_BoxHitNormalX.vx, guess_g_BoxHitNormalY);
     v0 = (RenderHead *)s1->unk20.val;
-    s0->unk14.i.lo = -(v0->unk10.w.unk12.u);
+    s0->unk14.i.lo = -(v0->unk10.m.vy);
 }

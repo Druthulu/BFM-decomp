@@ -8,7 +8,7 @@ void func_8015D414(Unkstruct_80126B58 *param_1)
     param_1->unk13C = 0;
     param_1->unk13E = 0;
     param_1->unk8.i.hi.s = param_1->unk8.i.hi.s + 0x48;
-    param_1->unk20.h->unk10.w.unk10.s = 0;
+    param_1->unk20.h->unk10.m.vx = 0;
     func_801553C0(param_1);
     guess_SetTexAnim(param_1, 0x11);
 }

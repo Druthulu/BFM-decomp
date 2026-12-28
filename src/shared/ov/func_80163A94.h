@@ -22,9 +22,9 @@ void func_80163A94(Ent_80164930_80164930 *param_1) {
         iVar2 = iVar7->unk20.m;
         iVar3->unk34.q[0] = iVar2->unk34.q[0];
         iVar3->unk34.q[1] = iVar2->unk34.q[1];
-        iVar1->head.unk10.w.unk10.s = iVar7->unk20.h->unk10.w.unk10.s;
-        iVar1->head.unk10.w.unk12.s = iVar7->unk20.h->unk10.w.unk12.s;
-        iVar1->head.unk10.w.unk14.s = iVar7->unk20.h->unk10.w.unk14.s;
+        iVar1->head.unk10.m.vx = iVar7->unk20.h->unk10.m.vx;
+        iVar1->head.unk10.m.vy = iVar7->unk20.h->unk10.m.vy;
+        iVar1->head.unk10.m.vz = iVar7->unk20.h->unk10.m.vz;
         param_1->unk60.s = iVar7->unk100.s;
         param_1->unk62.s = iVar7->unk102.s;
         param_1->unk64.s = iVar7->unk104.s;

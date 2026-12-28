@@ -10,7 +10,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     }
     guess_SpawnSmallObject(2, a0, 0, 0, 0, 0, 0);
     guess_StartActorSequence(a0, &engData_8019491C);
-    a0->unk20.m->head.unk10.w.unk12.u += 0xB00;
+    a0->unk20.m->head.unk10.m.vy += 0xB00;
     vel[0] = 0;
     vel[1] = 0;
     vel[2] = -0xC0000;

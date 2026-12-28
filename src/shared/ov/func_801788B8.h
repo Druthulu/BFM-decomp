@@ -12,12 +12,12 @@ Unkstruct_801202A0 *func_801788B8(Unkstruct_801202A0 *arg0, s32 (*arg1)(void *))
     pos.vy = arg0->unk8.i.hi.u;
     pos.vz = arg0->unkC.i.hi.u;
     if (arg0->unk20.val != 0) {
-        pos.pad = arg0->unk20.h->unk10.w.unk12.u;
+        pos.pad = arg0->unk20.h->unk10.m.vy;
     } else {
         pos.pad = 0;
     }
     guess_SetObjectPosAndYaw(iVar1, &pos);
     guess_UpdateActorModelMatrix(iVar1);
-    iVar1->blkDC.f.unkDC.p = arg1;
+    iVar1->unkDC.p = arg1;
     return iVar1;
 }

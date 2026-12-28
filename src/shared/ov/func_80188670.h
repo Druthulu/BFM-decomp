@@ -15,7 +15,7 @@ void func_80188670(void *a0)
         goto L_da8;
     }
     guess_InitModelObject(h, (s32)&D_801E450C);
-    self->unk20.h->unk10.w.unk12.u = 0;
+    self->unk20.h->unk10.m.vy = 0;
     obj = (void *)guess_AllocSpriteObjectHigh();
     self->unkCC.val = (s32)obj;
     if (obj != 0) {
@@ -29,7 +29,7 @@ L_ce4:
     func_80188F80(self);
     obj->head.unk18.w.unk18.u = 0x2400;
     obj->head.unk18.w.unk1A.u = 0x1C00;
-    obj->head.unk10.w.unk12.u = self->unk20.h->unk10.w.unk12.u;
+    obj->head.unk10.m.vy = self->unk20.h->unk10.m.vy;
     obj->head.unk4.u |= 0x51000000;
     obj->head.unk24.b.unk27.u = 0xED;
     guess_StartPairSequence((s32)obj, (s32)&D_801EAC88, (s32)&D_801918C8);
@@ -37,7 +37,7 @@ L_ce4:
     self->unkBC = D_80191918;
     self->unk58 = (s32)&D_801918F8 | 0x40000000;
     self->unk5C.h.unk5C = 0x8000;
-    self->extE.kSC03_014_80188670.unkAE = -3;
+    self->unkAE = -3;
     {
         s32 v0 = self->unkC4;
         u16 v1 = self->unk8.i.hi.u;

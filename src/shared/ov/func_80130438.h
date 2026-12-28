@@ -25,7 +25,7 @@ void func_80130438(Unkstruct_801202A0 *a0) {
     if (flag == 0) {
         { s16 *q = (s16 *)&a0->unk5C.h.unk5E; *q = 2; }
         { s16 *q = &a0->unk5C.h.unk60; *q = 1; }
-        a0->unk5C.h.unk62 = guess_g_PlayerModelPtr->head.unk10.w.unk12.u;
+        a0->unk5C.h.unk62 = guess_g_PlayerModelPtr->head.unk10.m.vy;
         ((void (*)(void *, s32))func_80131E00)(a0, 1);
     }
 }

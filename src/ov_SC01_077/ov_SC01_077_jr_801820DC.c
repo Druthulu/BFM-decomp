@@ -82,7 +82,7 @@ void func_801820DC(int arg0)
             ((Unkstruct_801202A0 *)arg0)->unk34 = 0;
             ((Unkstruct_801202A0 *)arg0)->unk1C = (rand() & 0x1f) + 0x46;
             CAST_WIDTH(u16, arg0, 0xe0) = 0;
-            *(u16 *)(arg0 + 0xe2) = ((Unkstruct_8001C9D0 *)*(int *)(arg0 + 0x20))->head.unk10.w.unk12.u;
+            *(u16 *)(arg0 + 0xe2) = ((Unkstruct_8001C9D0 *)*(int *)(arg0 + 0x20))->head.unk10.m.vy;
             idx = (int)((u32)CAST_SIGN(u16, arg0, 0x70) << 16) >> 24;
             switch (idx) {
             case 0:

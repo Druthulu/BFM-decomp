@@ -27,7 +27,7 @@ void SHARED_FN(void *a0)
         if (p != 0) {
             t = rand() & 0xFFF;
             q = ((Unkstruct_801202A0 *)p)->unk20.p;
-            ((Unkstruct_8001C9D0 *)q)->head.unk10.w.unk12.u = t;
+            ((Unkstruct_8001C9D0 *)q)->head.unk10.m.vy = t;
             {
                 s32 rr = rand() & 0x7F;
                 s32 xx = ((Unkstruct_801202A0 *)p)->unk4.i.hi.u - 0x40;

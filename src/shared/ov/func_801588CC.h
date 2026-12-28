@@ -28,7 +28,7 @@ void func_801588CC(Unkstruct_80126B58 *param_1) {
         break;
     case 4:
         engData_801A45BC = 0;
-        sVar1 = ((s32 (*)(Unkstruct_80126B58 *))func_80159464)(param_1);
+        sVar1 = func_80159464(param_1);
         if (sVar1 != 0) {
             engData_801A45B4 = 0xd2;
         } else {

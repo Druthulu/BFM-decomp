@@ -11,9 +11,9 @@ void func_80158D60(Unkstruct_80126B58 *a0) {
     }
     for (i = count; i > 0; i--) {
         func_80159434(a0, arg);
-        if (a0->unk20.h->unk10.w.unk10.s < 0xC00) {
+        if (a0->unk20.h->unk10.m.vx < 0xC00) {
             guess_PlaySoundUnlessSkipped(0x454);
-            a0->unk20.h->unk10.w.unk10.s = 0xC00;
+            a0->unk20.h->unk10.m.vx = 0xC00;
             a0->unk238.val = 0xFFEA0000;
             guess_NextStep((void *)a0);
             i = 0;

@@ -12,15 +12,15 @@ void SHARED_FN(Unkstruct_8011D030 *a0) {
     if (spr != NULL) {
         pos = &a0->unk4;
         guess_TransformPosByObjMatrix(parent, pos);
-        spr->head.unk10.w.unk10.s = func_8012A68C();
-        spr->head.unk10.w.unk12.s = func_8012A758();
-        func_8004978C(&spr->head.unk10.w.unk10.s, mat);
+        spr->head.unk10.m.vx = func_8012A68C();
+        spr->head.unk10.m.vy = func_8012A758();
+        func_8004978C(&spr->head.unk10.m.vx, mat);
         ApplyMatrixSV(mat, engData_80194CB0, vec);
         a0->unk4.i.hi.s = a0->unk4.i.hi.u + vec[0];
         a0->unk8.i.hi.s = a0->unk8.i.hi.u + vec[1];
         a0->unkC.i.hi.s = a0->unkC.i.hi.u + vec[2];
         guess_CopyVec3HighHalves(pos, (SVECTOR *)vec);
-        func_8012EF70((s32)vec, (Vec3s *)vec);
+        func_8012EF70((SVECTOR *)vec, (Vec3s *)vec);
         func_80015954((s32)vec, (s32)pos);
         func_8001CB00(spr, engData_80194C8C, 0x280, 0x100);
         spr->head.unk24.b.unk27.u = 0x80;

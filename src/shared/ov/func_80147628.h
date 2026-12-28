@@ -10,16 +10,16 @@ void func_80147628(Unkstruct_80126B58 *a0) {
     if (a0->unk136.u & 2) {
         func_80012558(s1, a0->unk132.s);
     } else {
-        func_80012558(s1, s2->unk10.w.unk12.s);
+        func_80012558(s1, s2->unk10.m.vy);
     }
     if (a0->unk136.u & 1) {
         func_800126C4((u8 *)s2 + 0x34, a0->unk130.s);
     } else {
-        func_800126C4((u8 *)s2 + 0x34, s2->unk10.w.unk10.s);
+        func_800126C4((u8 *)s2 + 0x34, s2->unk10.m.vx);
     }
     if (a0->unk136.u & 4) {
         func_800123F0((u8 *)s2 + 0x34, a0->unk134);
     } else {
-        func_800123F0((u8 *)s2 + 0x34, s2->unk10.w.unk14.s);
+        func_800123F0((u8 *)s2 + 0x34, s2->unk10.m.vz);
     }
 }

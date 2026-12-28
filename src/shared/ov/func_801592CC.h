@@ -3,7 +3,7 @@
 void func_801592CC(Unkstruct_80126B58 *a0) {
     Unkstruct_80126B58 *s0 = a0;
     RenderHead *v1 = s0->unk20.h;
-    v1->unk10.w.unk12.s = (v1->unk10.w.unk12.u + 0x16) & 0xFFF;
+    v1->unk10.m.vy = (v1->unk10.m.vy + 0x16) & 0xFFF;
     if (guess_GetTextWindowResult(s0->unk198) != 0) {
         guess_CloseTextWindow(s0->unk198);
         s0->unk198 = guess_OpenTextWindow((s32)guess_g_StartPromptText);

@@ -9,8 +9,8 @@ void SHARED_FN(Unkstruct_80126948 *a0) {
         a0->unk14.v0.unk14 = engData_80182BC4[a0->unk5];
     }
     pos = guess_g_CameraFollowPos;
-    front.vx = pos.vx - rsin(guess_g_PlayerModelPtr->head.unk10.w.unk12.s) / 128;
-    d = rcos(guess_g_PlayerModelPtr->head.unk10.w.unk12.s) / 128;
+    front.vx = pos.vx - rsin(guess_g_PlayerModelPtr->head.unk10.m.vy) / 128;
+    d = rcos(guess_g_PlayerModelPtr->head.unk10.m.vy) / 128;
     front.vz = pos.vz - d;
     front.vy = pos.vy;
     a0->unkA0.s = KR_AS(s32, func_8017D484)(&engData_80182B7C, &pos.vx, &front.vx);

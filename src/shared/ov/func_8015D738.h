@@ -51,7 +51,7 @@ void func_8015D738(Unkstruct_80126B58 *arg0) {
     s1->unk8.i.hi.s = engData_801814E8[arg0->unk234.val + 1] + s1->unk78->unkE.u;
     s1->unkC.i.hi.s = engData_801814E8[arg0->unk234.val + 2] + s1->unk78->unk10.u;
     guess_TransformPosByObjMatrix(arg0, &s1->unk4);
-    s1->unk20.h->unk10.w.unk12.s = (arg0->unk20.h->unk10.w.unk12.u + 0x800) & 0xFFF;
+    s1->unk20.h->unk10.m.vy = (arg0->unk20.h->unk10.m.vy + 0x800) & 0xFFF;
     if (func_8014D738(arg0) != 0) {
         engData_801812A4[arg0->unk0](arg0);
         guess_SetState(arg0, 9);

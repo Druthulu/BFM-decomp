@@ -8,7 +8,7 @@ void SHARED_FN(Unkstruct_801202A0 *param_1, s32 param_2)
     param_1->extD.kcls_0b021a360555.unk106 =
         param_1->extD.kcls_0b021a360555.unk106 +
         guess_GetAngleStepToward(param_1->extD.kcls_0b021a360555.unk106, func_8012B864(param_1),
-                      param_1->blkDC.f.extC.kcls_0b021a360555.unkE8);
+                      param_1->extC.kcls_0b021a360555.unkE8);
     sp30[1] = 0;
     sp30[0] = 0;
     sp30[2] = param_2;

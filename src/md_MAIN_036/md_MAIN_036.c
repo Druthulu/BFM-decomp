@@ -150,7 +150,7 @@ void func_800CB218(Ent_80164930_80164930 *arg0) {
         break;
     }
 
-    s1->head.unk10.w.unk14.s = func_80012DBC(s1->head.unk10.w.unk14.s, arg0->unk60.s, 10, 1);
+    s1->head.unk10.m.vz = func_80012DBC(s1->head.unk10.m.vz, arg0->unk60.s, 10, 1);
 
     if (arg0->f50.val == 0) {
         if (guess_TickWaitTimer_2((s32)arg0) != 0) {

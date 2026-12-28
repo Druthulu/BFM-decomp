@@ -4,7 +4,7 @@ extern Rot1CDC func_8012B0B4(s32 angle, s32 speed);
 void SHARED_FN(Unkstruct_801202A0 *a0, s16 a1, s16 a2) {
     Rot1CDC ofs;
 
-    ofs = func_8012B0B4(a0->unk20.h->unk10.w.unk12.s, a1 << 4);
+    ofs = func_8012B0B4(a0->unk20.h->unk10.m.vy, a1 << 4);
 
     a0->unk10.val = ofs.a << 12;
     a0->unk18.val = ofs.b << 12;

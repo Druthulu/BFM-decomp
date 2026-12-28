@@ -15,11 +15,11 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
             v1->head.unk18.w.unk1A.u = 1;
             v1->head.unk18.w.unk18.u = 1;
             v2 = a0->unk20.m;
-            v2->head.unk10.w.unk14.u = 0;
-            v2->head.unk10.w.unk10.u = 0;
+            v2->head.unk10.m.vz = 0;
+            v2->head.unk10.m.vx = 0;
             v0 = a0->unk68;
             v1 = a0->unk20.m;
-            v1->head.unk10.w.unk12.u = v0->unkC.u;
+            v1->head.unk10.m.vy = v0->unkC.u;
             guess_UpdateActorModelMatrix(a0);
         }
     }

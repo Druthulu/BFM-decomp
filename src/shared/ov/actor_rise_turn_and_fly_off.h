@@ -16,7 +16,7 @@ void SHARED_FN(Unkstruct_801202A0 *self)
         self->unk8.i.hi.u -= 56;
         self->unkFC.h = (rand() & 0xFF) - 128;
         self->unkFE.h = (rand() & 0xFF) - 128;
-        self->extD.kSC06_033_8018CD5C.unk100 = (rand() & 0xFF) - 128;
+        self->unk100.h = (rand() & 0xFF) - 128;
         self->unk1C = 60;
         return;
     }

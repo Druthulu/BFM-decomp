@@ -11,7 +11,7 @@ void SHARED_FN(s32 a0)
     if (v0 != 0) {
         s0->unkFC.h = -(u16)s0->unkFC.h;
         s0->unkFE.h = -(u16)s0->unkFE.h;
-        s0->extD.kcls_62ffa82e5d5f.unk100 = -(u16)s0->extD.kcls_62ffa82e5d5f.unk100;
+        s0->unk100.h = -(u16)s0->unk100.h;
         if (v0 & 0x8000) {
             s0->unk10.val = -s0->unk10.val;
             s0->unk18.val = -s0->unk18.val;
@@ -21,9 +21,9 @@ void SHARED_FN(s32 a0)
         }
     }
 
-    s0->unk20.m->head.unk10.w.unk10.u += (u16)s0->unkFC.h;
-    s0->unk20.m->head.unk10.w.unk12.u += (u16)s0->unkFE.h;
-    s0->unk20.m->head.unk10.w.unk14.u += (u16)s0->extD.kcls_62ffa82e5d5f.unk100;
+    s0->unk20.m->head.unk10.m.vx += (u16)s0->unkFC.h;
+    s0->unk20.m->head.unk10.m.vy += (u16)s0->unkFE.h;
+    s0->unk20.m->head.unk10.m.vz += (u16)s0->unk100.h;
 
     v1 = s0->unk1C - 1;
     s0->unk1C = v1;

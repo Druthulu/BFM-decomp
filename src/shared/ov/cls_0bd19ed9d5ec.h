@@ -3,5 +3,5 @@
 void SHARED_FN(s32 a0) {
     Unkstruct_801202A0 *s0 = a0;
     s0->unk2 = 0xF;
-    s0->unk20.m->head.unk10.w.unk12.u = (func_8012B864(s0) + 0x800) & 0xFFF;
+    s0->unk20.m->head.unk10.m.vy = (func_8012B864(s0) + 0x800) & 0xFFF;
 }

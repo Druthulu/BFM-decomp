@@ -3,8 +3,8 @@
 void SHARED_FN(void *a0)
 {
     if (((Unkstruct_801202A0 *)a0)->unk76 <= 0) {
-        ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val |= 0x2;
+        ((Unkstruct_801202A0 *)a0)->unkDC.val |= 0x2;
     }
-    ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_107_8017D92C.unkE4 = 0;
+    ((Unkstruct_801202A0 *)a0)->extC.kSC03_107_8017D92C.unkE4 = 0;
     { s16 v = -0x30; ((Unkstruct_801202A0 *)a0)->unk50.w.unk52 = v; }
 }

@@ -13,7 +13,7 @@ void func_80144558(Unkstruct_801202A0 *param_1) {
         s0->head.unk18.w.unk1A.u = 0x3000;
         s0->head.unk18.w.unk18.u = 0x3000;
         s0->head.unk4.u = s0->head.unk4.u | 0x50000000;
-        guess_StartPairSequence(&s0->head, (s32)((u8 *)param_1 + 0xD0), (s32)D_800D3888);
+        guess_StartPairSequence(&s0->head, &param_1->unkD0.seq, (s32)D_800D3888);
         s0->head.unk8.w.unk8.u = param_1->unk4.i.hi.u;
         s0->head.unk8.w.unkA.u = param_1->unk8.i.hi.u;
         s0->head.unk8.w.unkC.u = param_1->unkC.i.hi.u;

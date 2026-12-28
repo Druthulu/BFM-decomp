@@ -22,9 +22,9 @@ void func_80147E44(s32 a0, s32 a1, s32 a2, s32 a3) {
     func_8014799C(r_a0, r_a2);
     func_80147A10(r_a0, r_a3);
     func_80013F3C((s32)m);
-    RotMatrixY(v->unk10.w.unk12.s, (void *)m);
-    RotMatrixX(v->unk10.w.unk10.s, (void *)m);
-    RotMatrixZ(v->unk10.w.unk14.s, (void *)m);
+    RotMatrixY(v->unk10.m.vy, (void *)m);
+    RotMatrixX(v->unk10.m.vx, (void *)m);
+    RotMatrixZ(v->unk10.m.vz, (void *)m);
     ApplyMatrixLV(m, (u8 *)r_a0 + 0x24, out);
     D_80127090 = out[0];
     D_80127094 = out[1];

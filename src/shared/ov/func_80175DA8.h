@@ -3,7 +3,7 @@ void func_80175DA8(param_1)
     u16 param_1;
 {
 
-    Unkstruct_80078E78 *base = (Unkstruct_80078E78 *)(&guess_g_HudPlayerRecord);
+    Unkstruct_80078E78 *base = &guess_g_HudPlayerRecord;
     Unkstruct_8011F7A8 *s = (Unkstruct_8011F7A8 *)((u8 *)base - 0x48);
     u16 *src = engData_801822C8;
     Sp_80175DA8 *p;

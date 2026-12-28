@@ -21,7 +21,7 @@ void func_80164BDC(Ent_80164930_80164930 *param_1)
         engData_801A4687 = 0;
         engData_801A4683 = 0;
         { s16 *q = &iVar1->head.unk18.w.unk1E.s; *q = 0xccc; }
-        iVar1->head.unk10.w.unk10.s = 0x400;
+        iVar1->head.unk10.m.vx = 0x400;
         param_1->unk60.s = 0x700;
         param_1->unk62.s = -0x60;
         func_80164DD0(param_1);

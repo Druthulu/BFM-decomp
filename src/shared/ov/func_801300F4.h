@@ -9,7 +9,7 @@ void func_801300F4(Unkstruct_801202A0 *a0) {
         a0->unk5C.h.unk5C = 0;
         a0->unk1C = 0x1E;
         a0->unk98 = 0;
-        a0->unk20.h->unk10.w.unk10.u = 0;
+        a0->unk20.h->unk10.m.vx = 0;
         r = guess_StartActorSequenceById(a0, 0x27);
         if (r != 0) {
             a0->unkC3 = 1;

@@ -47,7 +47,7 @@ void func_8017DB90(s32 d)
 
     func_8001D0E8(((Unkstruct_801202A0 *)d)->unk20.val, 0x7FFF, 0x7FFF);
     ((RenderHead *)*(s32 *)(d + 0x20))->unk2C.u |= 0x10;
-    ((Unkstruct_801202A0 *)d)->blkDC.w[0] = 0x1000;
+    ((Unkstruct_801202A0 *)d)->unkDC.val = 0x1000;
     ((Unkstruct_801202A0 *)d)->unk34 = 0;
     ((Unkstruct_801202A0 *)d)->unk4.val = 0;
     ((Unkstruct_801202A0 *)d)->unk8.val = 0;
@@ -252,7 +252,7 @@ void func_8017E330(Unkstruct_801202A0 *a0) {
         return;
     }
 
-    a0->blkDC.f.unkDC.val = 0x200;
+    a0->unkDC.val = 0x200;
     i = (u8)a0->unk70;
 
     if ((p->unk2 == 1) && (p->unk34 == 1)) {
@@ -293,9 +293,9 @@ void func_8017E330(Unkstruct_801202A0 *a0) {
             a0->unk20.h->unk18.m = p->unk20.h->unk18.m;   /* 8-byte align-2 copy: lwl/lwr + swl/swr */
         }
 
-        a0->unk20.h->unk10.w.unk10.u = D_801F8428[i].a;
-        a0->unk20.h->unk10.w.unk12.u = D_801F8428[i].b;
-        a0->unk20.h->unk10.w.unk14.u = D_801F8428[i].c;
+        a0->unk20.h->unk10.m.vx = D_801F8428[i].a;
+        a0->unk20.h->unk10.m.vy = D_801F8428[i].b;
+        a0->unk20.h->unk10.m.vz = D_801F8428[i].c;
     } else {
         guess_HideObjectModel((u8 *)a0);
         a0->unk98 = 0;
@@ -341,9 +341,9 @@ void func_8017E550(Unkstruct_801202A0 *a0) {
             a0->unk20.h->unk18.m = p->unk20.h->unk18.m;
         }
 
-        a0->unk20.h->unk10.w.unk10.u = pp->a;
-        a0->unk20.h->unk10.w.unk12.u = pp->b;
-        a0->unk20.h->unk10.w.unk14.u = pp->c;
+        a0->unk20.h->unk10.m.vx = pp->a;
+        a0->unk20.h->unk10.m.vy = pp->b;
+        a0->unk20.h->unk10.m.vz = pp->c;
     } else {
         guess_HideObjectModel((u8 *)a0);
         a0->unk98 = 0;
@@ -437,9 +437,9 @@ void func_8017E878(Unkstruct_801202A0 *a0) {
             a0->unk20.h->unk18.m = p->unk20.h->unk18.m;   /* 8-byte align-2 copy: lwl/lwr + swl/swr */
         }
 
-        a0->unk20.h->unk10.w.unk10.u = pp->a;
-        a0->unk20.h->unk10.w.unk12.u = pp->b;
-        a0->unk20.h->unk10.w.unk14.u = pp->c;
+        a0->unk20.h->unk10.m.vx = pp->a;
+        a0->unk20.h->unk10.m.vy = pp->b;
+        a0->unk20.h->unk10.m.vz = pp->c;
     } else {
         guess_HideObjectModel((u8 *)a0);
         a0->unk98 = 0;
@@ -1336,7 +1336,7 @@ void func_801800B8(void *a0) {
             ((Unkstruct_801202A0 *)obj)->unk34 = 2;
             break;
         case 3:
-            ((Unkstruct_801202A0 *)obj)->blkDC.f.unkDC.val = p->arg;
+            ((Unkstruct_801202A0 *)obj)->unkDC.val = p->arg;
             break;
         }
         p++;
@@ -1570,7 +1570,7 @@ void func_8018097C(void *arg0) {
         func_8017DD64(arg0);
     }
 
-    prod = D_801F8090 * ((Unkstruct_801202A0 *)e)->blkDC.f.unkDC.val;
+    prod = D_801F8090 * ((Unkstruct_801202A0 *)e)->unkDC.val;
     q = ((Unkstruct_801202A0 *)e)->unk20.p;
     t = prod >> 12;
     CAST_WIDTH(u16, q, 0x1C) = t;
@@ -2029,7 +2029,7 @@ void func_80181658(void *a0)
             ((Unkstruct_8017E2EC_3 *)stk)->unk20 = 0;
             ((Unkstruct_8017E2EC_3 *)stk)->unk1C = 0;
 
-            RotMatrixZ(((Unkstruct_800B5BD8 *)a0)->head.unk10.w.unk14.s, d);
+            RotMatrixZ(((Unkstruct_800B5BD8 *)a0)->head.unk10.m.vz, d);
             gte_SetRotMatrix((void *)d);
             gte_SetTransMatrix((void *)d);
 

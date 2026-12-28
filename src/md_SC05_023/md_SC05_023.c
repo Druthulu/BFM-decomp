@@ -218,13 +218,13 @@ void func_801EE17C(Unkstruct_801202A0 *a0) {
 
     if (v1 < 0xC8) {
         s32 v0 = ((s32 (*)(void))func_80184A00)();
-        a0->blkDC.f.extC.kSC03_073_801EFB84.unkE4 = D_801EE50C[v0];
+        a0->extC.kSC03_073_801EFB84.unkE4 = D_801EE50C[v0];
     } else if (v1 < 0x384) {
         s32 v0 = func_80184AD0();
-        a0->blkDC.f.extC.kSC03_073_801EFB84.unkE4 = D_801EE520[v0];
+        a0->extC.kSC03_073_801EFB84.unkE4 = D_801EE520[v0];
     } else {
         s32 v0 = func_80184B44();
-        a0->blkDC.f.extC.kSC03_073_801EFB84.unkE4 = D_801EE53C[v0];
+        a0->extC.kSC03_073_801EFB84.unkE4 = D_801EE53C[v0];
         func_80184BA0();
     }
 }

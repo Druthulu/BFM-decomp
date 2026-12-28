@@ -9,7 +9,7 @@ void func_8017F1B8(Unkstruct_801202A0 *arg0) {
     if ((result << 16) != 0) {
         v0 = func_800CF8B4();
         if (v0 != 0) {
-            a0 = arg0->blkDC.f.unkDC.val;
+            a0 = arg0->unkDC.val;
             D_8018FB28 = 1;
             func_800D1724(a0);
             func_8012AD50(arg0);

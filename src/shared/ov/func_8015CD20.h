@@ -20,7 +20,7 @@ s32 func_8015CD20(Unkstruct_80126B58 *arg0) {
             guess_SetVelocityFromMoveVector(arg0);
             guess_ApplyVelocity(arg0);
             guess_SetAnim(arg0, 0x15);
-            arg0->unk20.h->unk10.w.unk12.u = (arg0->unk20.h->unk10.w.unk12.u - 0xAA) & 0xFFF;
+            arg0->unk20.h->unk10.m.vy = (arg0->unk20.h->unk10.m.vy - 0xAA) & 0xFFF;
         } else {
         if (func_8014891C(arg0) != 0) {
             guess_SetMoveVector(arg0, engData_80181458);
@@ -30,9 +30,9 @@ s32 func_8015CD20(Unkstruct_80126B58 *arg0) {
             arg0->unkB8.s = 1;
         }
         if (func_801489E8(arg0) != 0) {
-            arg0->unk20.h->unk10.w.unk12.u = (arg0->unk20.h->unk10.w.unk12.u + 0x71) & 0xFFF;
+            arg0->unk20.h->unk10.m.vy = (arg0->unk20.h->unk10.m.vy + 0x71) & 0xFFF;
         } else if (func_80148A48(arg0) != 0) {
-            arg0->unk20.h->unk10.w.unk12.u = (arg0->unk20.h->unk10.w.unk12.u - 0x71) & 0xFFF;
+            arg0->unk20.h->unk10.m.vy = (arg0->unk20.h->unk10.m.vy - 0x71) & 0xFFF;
         }
         }
     } else {

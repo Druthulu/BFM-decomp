@@ -25,10 +25,10 @@ void func_800CAE44(Unkstruct_80126B58 *a0) {
 
 void func_800CAEC0(Unkstruct_80126B58 *a0) {
     func_801657A0();
-    if (KR_AS(s32, func_80165910)((s32)a0) == 0) {
+    if (func_80165910(a0) == 0) {
         func_801655E4((s32)a0);
     }
-    KR_AS(void, func_8014B33C)((s32)a0);
+    func_8014B33C(a0);
     a0->unk44.u |= 0x100;
     a0->unk1AC.u = 0;
     guess_SpawnSmallObjectAtOrigin(0x37, (s32)a0, 0x8000, 0);

@@ -13,18 +13,18 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
     m = D_800AE620;
     mp = &m;
 
-    RotMatrixY(a0->unk20.h->unk10.w.unk12.s, mp);
+    RotMatrixY(a0->unk20.h->unk10.m.vy, mp);
 
     m.t[0] = a0->unkFE.h;
     m.t[1] = a0->unk8.i.hi.s;
-    m.t[2] = a0->extD.kcls_9212f2c13ba1.unk100;
+    m.t[2] = a0->unk100.h;
 
     SetRotMatrix(mp);
     SetTransMatrix(mp);
 
     sv.vx = 0;
     sv.vy = 0;
-    sv.vz = a0->blkDC.f.extC.kcls_9212f2c13ba1.unkE2;
+    sv.vz = a0->unkE0.i.hi;
 
     RotTransSV(&sv, &sv, &out);
 

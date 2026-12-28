@@ -13,8 +13,8 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     rot = func_8012B77C(&a0->unk4, (HiLo32 *)sp10);
     yaw = rot.b;
 
-    a0->unk20.m->head.unk10.w.unk10.u = rot.a;
-    a0->unk20.m->head.unk10.w.unk12.u = yaw;
+    a0->unk20.m->head.unk10.m.vx = rot.a;
+    a0->unk20.m->head.unk10.m.vy = yaw;
     guess_UpdateActorModelMatrix(a0);
 
     func_8012B200((u8 *)a0);

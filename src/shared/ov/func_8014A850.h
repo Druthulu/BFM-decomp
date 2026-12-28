@@ -27,7 +27,7 @@ s32 func_8014A850(Unkstruct_80126B58 *param_1) {
                         out[3] = 0;
                         uVar2 = func_80029AF4();
                         guess_PostActorEvent(e, 0x1B, uVar2, po,
-                                      (s32)param_1->unk20.h->unk10.w.unk12.s);
+                                      (s32)param_1->unk20.h->unk10.m.vy);
                         return 1;
                     }
                 }

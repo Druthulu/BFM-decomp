@@ -27,6 +27,6 @@ void SHARED_FN(Unkstruct_801202A0 *arg0) {
         ((Unkstruct_8001C9D0 *)p)->head.unk18.w.unk1C.u = 0x1666;
         ((Unkstruct_8001C9D0 *)p)->head.unk18.w.unk1A.u = 0x1666;
         ((Unkstruct_8001C9D0 *)p)->head.unk18.w.unk18.u = 0x1666;
-        arg0->extD.kSC02_027_80185760.unk100 = 0x1666;
+        arg0->unk100.h = 0x1666;
     }
 }

@@ -14,7 +14,7 @@ void func_80130650(Unkstruct_801202A0 *a0) {
         }
         if (a0->unkC4 & 0x4) {
             RenderHead *v1 = a0->unk20.h;
-            v1->unk10.w.unk10.s = v1->unk10.w.unk10.u - 0x100;
+            v1->unk10.m.vx = v1->unk10.m.vx - 0x100;
         }
         s1 = ((s32 (*)(void *))func_8012CBF4)(a0);
         if (guess_HandleActorEventDefault(a0, s1) == 1) {

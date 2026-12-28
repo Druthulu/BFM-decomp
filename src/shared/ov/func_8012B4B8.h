@@ -22,9 +22,9 @@ s32 func_8012B4B8(int param_1)
         t0 = src[0]; t1 = src[1]; t2 = src[2]; m.w[0] = t0; m.w[1] = t1; m.w[2] = t2;
         t0 = src[3]; t1 = src[4]; t2 = src[5]; m.w[3] = t0; m.w[4] = t1; m.w[5] = t2;
         t0 = src[6]; t1 = src[7];              m.w[6] = t0; m.w[7] = t1;
-        RotMatrixX((int)obj->head.unk10.w.unk10.s, &m.m);
-        RotMatrixZ((int)obj->head.unk10.w.unk14.s, &m.m);
-        RotMatrixY((int)obj->head.unk10.w.unk12.s, &m.m);
+        RotMatrixX((int)obj->head.unk10.m.vx, &m.m);
+        RotMatrixZ((int)obj->head.unk10.m.vz, &m.m);
+        RotMatrixY((int)obj->head.unk10.m.vy, &m.m);
         obj->unk34.coord = m.m;
         o2 = self->unk20.m;
         sVar1 = self->unk4.i.hi.u + self->unk50.w.unk50;

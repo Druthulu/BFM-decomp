@@ -40,7 +40,7 @@ void SHARED_FN(Unkstruct_8011D030 *a0) {
         r2 = rand();
         ang32 = ang32 - 0x1C7;
         ang = ang32 + (r2 & 7) * 113;
-        spr->head.unk10.w.unk14.s = ang;
+        spr->head.unk10.m.vz = ang;
         func_8001382C(ang, engData_80196FE0, vec);
         a0->unk10.val = vec[0];
         a0->unk18.val = vec[2];

@@ -7,11 +7,11 @@ s32 SHARED_FN(Unkstruct_801202A0 *a0) {
 
     p1 = a0->unk20.h;
     p2 = a0->unk6C;
-    val = p1->unk10.w.unk12.u;
+    val = p1->unk10.m.vy;
     p2 = ((Unkstruct_801202A0 *)p2)->unk20.p;
     val += 0x800;
     val &= 0xFFF;
-    ((RenderHead *)p2)->unk10.w.unk12.u = val;
+    ((RenderHead *)p2)->unk10.m.vy = val;
     x = 2;
     a0->unk2 = x;
     return x;

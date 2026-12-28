@@ -9,5 +9,5 @@ void *a0;
     ((Unkstruct_80183104 *)a0)->unk2 = 4;
     r = rand();
     q = r % 64;
-    ((Unkstruct_80183104 *)a0)->blkDC.f.extC.kSC03_093_801813E0.unkE8 = q + 64;
+    ((Unkstruct_80183104 *)a0)->extC.kSC03_093_801813E0.unkE8 = q + 64;
 }

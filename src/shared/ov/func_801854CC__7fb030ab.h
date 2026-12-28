@@ -22,7 +22,7 @@ void func_801854CC(Unkstruct_801202A0 *a0) {
     D_8018EFF4 = 0xFF;
     D_8018EFF5 = 0x10;
     D_8018EFF6 = 0x10;
-    a0->blkDC.f.unkDC.i.lo = 6;
-    a0->blkDC.f.unkDC.i.hi = 0xFF;
+    a0->unkDC.i.lo = 6;
+    a0->unkDC.i.hi = 0xFF;
     a0->unk2 = a0->unk2 + 1;
 }

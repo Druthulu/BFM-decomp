@@ -7,7 +7,7 @@ void func_80187300(Unkstruct_801202A0 *a0) {
     state = a0->unk34;
     switch (state) {
     case 0:
-        a0->unk20.h->unk10.w.unk12.u += func_8012BA10(a0, 4);
+        a0->unk20.h->unk10.m.vy += func_8012BA10(a0, 4);
         if (a0->unk72 & 0x4000) {
             a0->unk34 = 1;
             guess_StartActorSequence(a0, D_801E2B50);
@@ -33,7 +33,7 @@ void func_80187300(Unkstruct_801202A0 *a0) {
             guess_StartActorSequence(a0, D_801E2170);
             a0->unk2 = 0xA;
             a0->unkFC.h = 4;
-            a0->extE.kSC03_014_80187300.unkAE = -1;
+            a0->unkAE = -1;
         }
         break;
     }

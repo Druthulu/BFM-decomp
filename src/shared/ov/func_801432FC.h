@@ -6,7 +6,7 @@ void func_801432FC(Unkstruct_801202A0 *a0) {
         func_80142BB4(a0, 1, 3);
         return;
     }
-    if (a0->extD.kMAIN_012_801432FC.unk100 != 0) {
+    if (a0->unk100.h != 0) {
         if (func_8012C044(a0) == 0) {
             return;
         }

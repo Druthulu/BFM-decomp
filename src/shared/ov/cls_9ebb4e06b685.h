@@ -7,12 +7,12 @@ void SHARED_FN(Unkstruct_801202A0 *param_1) {
     if (param_1->unkFE.h == 0) {
         a0 = param_1->unk20.h;
         v1 = param_1->unk64;
-        a0->unk10.w.unk12.u = a0->unk10.w.unk12.u + (u16)v1->unkFC.h;
+        a0->unk10.m.vy = a0->unk10.m.vy + (u16)v1->unkFC.h;
         func_8012DFD4((u8 *)param_1);
         if (param_1->unk74 != 0) {
             a0 = (s32)guess_g_PlayerModelPtr;
             v1 = param_1->unk64;
-            a0->unk10.w.unk12.u = a0->unk10.w.unk12.u + (u16)v1->unkFC.h;
+            a0->unk10.m.vy = a0->unk10.m.vy + (u16)v1->unkFC.h;
         }
     }
 }

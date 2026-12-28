@@ -8,8 +8,8 @@ void func_80143D28(Unkstruct_801202A0 *param_1) {
     s32 sVar4;
     s32 iVar1;
 
-    iVar3->unk10.w.unk14.s = uVar5;
-    iVar3->unk10.w.unk12.u = iVar3->unk10.w.unk12.u + p->fa;
+    iVar3->unk10.m.vz = uVar5;
+    iVar3->unk10.m.vy = iVar3->unk10.m.vy + p->fa;
     sVar4 = 0x1000;
     ((void (*)(void *, void *, void *))ApplyMatrixSV)((void *)(param_1->unk20.val + 0x34), p, (void *)((u8 *)param_1 + 0x50));
 

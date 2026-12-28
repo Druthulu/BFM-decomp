@@ -11,7 +11,7 @@ void func_80160410(Unkstruct_80126B58 *a0)
     guess_StartPadVibration((void *)&guess_g_RumblePatternShort);
     func_80149020(a0);
     {
-        s32 t = (s32)(a0->unk20.h->unk10.w.unk12.u);
+        s32 t = (s32)((u16)a0->unk20.h->unk10.m.vy);
         angle = (s32)(a0->unk42.u) - t;
     }
     func_80013E94((void *)((s32)a0 + 0xE8), buf);

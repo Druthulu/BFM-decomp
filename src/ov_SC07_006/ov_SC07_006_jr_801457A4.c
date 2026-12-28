@@ -857,7 +857,7 @@ extern void func_8012E5CC(s32 param_1, u16 param_2, u16 param_3);
 
 
 #define SHARED_FN func_80149FA8
-#include "../shared/multi/cls_767854057419.h"
+#include "../shared/multi/cls_767854057419_80126B58.h"
 #undef SHARED_FN
 
 
@@ -1879,9 +1879,9 @@ extern void func_800139C8(s32 a0, void *a1, void *a2);
  * keep the canonical (void) signature and read the incoming argument through a $a0 pin.
  * The decl below is reproduced verbatim so this file compiles the real conflict. */
 
-extern void func_80153C18(void);  /* fleet canon: K&R empty prototype (engine_core.h:75, :1682 defines it (void));
-                                 * a prototyped (s32) decl is `conflicting types` in this TU. Arg still
-                                 * passes in $a0 under default promotions -> codegen unchanged. */
+extern void func_80153C18(Unkstruct_80126B58 *);  /* takes the player and ignores it: every caller
+                                 * sets $a0 for this call alone, and nothing else reads it
+                                 * (3.45 T23). */
 
 #include "../shared/ov/func_80151664.h"
 
@@ -1896,7 +1896,7 @@ extern void func_80153C18(void);  /* fleet canon: K&R empty prototype (engine_co
 
 
 #define SHARED_FN func_80151878
-#include "../shared/multi/cls_767854057419.h"
+#include "../shared/multi/cls_767854057419_80126B58.h"
 #undef SHARED_FN
 
 #include "../shared/ov/func_80151880.h"

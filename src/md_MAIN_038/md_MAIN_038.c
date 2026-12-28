@@ -46,7 +46,7 @@ void func_800CAFAC(Unkstruct_80126B58 *a0) {
         case 0x41: {
             s16 r = func_80148E54(a0);
             if (r > 0) {
-                temp->unk10.w.unk12.s = func_80012ABC(temp->unk10.w.unk12.s, r, 4);
+                temp->unk10.m.vy = func_80012ABC(temp->unk10.m.vy, r, 4);
             }
             break;
         }
@@ -108,7 +108,7 @@ void func_800CB270(Ent_80164930_80164930 *a0) {
         guess_TransformPosByObjMatrix(iVar1, (u8 *)a0 + 4);
         a0->unk60.u = iVar1->unk100.u;
         a0->unk62.u = iVar1->unk104.u;
-        uVar1 = iVar1->unk20.m->head.unk10.w.unk12.u;
+        uVar1 = iVar1->unk20.m->head.unk10.m.vy;
         a0->unk64.u = (uVar1 + a0->f50.val * 0xAA - 0xAA) & 0xFFF;
         func_80146DE8((s32 *)a0, 0, 0, 0xFFC00000);
         guess_SetWaitTimer_2((s32 *)a0, 0x10);
@@ -124,7 +124,7 @@ void func_800CB360(Ent_80164930_80164930 *arg0) {
     u8 mat[0x40];
 
     Unkstruct_8001C9D0 *v1 = arg0->unk20.p;
-    v1->head.unk10.w.unk14.u += 0x200;
+    v1->head.unk10.m.vz += 0x200;
     if (guess_TickWaitTimer_2((s32)arg0)) {
         guess_SpawnSmallObject(3, arg0, arg0->unk4.i.hi.s, arg0->unk8.i.hi.s,
                       arg0->unkC.i.hi.s, 0, 0x1C00);

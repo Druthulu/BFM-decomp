@@ -13,7 +13,7 @@ s32 func_8014C308(Unkstruct_80126B58 *arg0, Unkstruct_801202A0 *arg1, s32 arg2, 
         if ((arg1->unk5C.w.w5C & 0xC100) != 0x8000) {
             return 0;
         }
-        if ((arg1->extE.kSC02_005_801831A4.unkAE & (u16)arg3) == 0) {
+        if ((arg1->unkAE & (u16)arg3) == 0) {
             v0 = 1;
             v1 = 9;
             if (arg2 == v1) return v0;

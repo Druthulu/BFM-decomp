@@ -45,7 +45,7 @@ void func_8017A4AC(void) {
         func_80172B14(arg); return; }
     case 4:
         { s16 arg = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
-        { s32 t = w->unk20.m->head.unk10.w.unk12.u + arg; func_80172B14(t & 0xFFF); } return; }
+        { s32 t = (u16)w->unk20.m->head.unk10.m.vy + arg; func_80172B14(t & 0xFFF); } return; }
     case 5:
         pos.vx = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;
         pos.vy = engData_801A5268[engData_801A5668]; engData_801A5668 = (engData_801A5668 + 1) & 0x1FF;

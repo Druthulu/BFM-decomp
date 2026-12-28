@@ -20,7 +20,7 @@ void func_800CAE44(Unkstruct_80126B58 *a0) {
 void func_800CAEC0(Unkstruct_80126B58 *a0) {
     func_801599A4((void *)a0);
     func_800CAF5C((s32 *)a0);
-    if (KR_AS(s32, func_80165910)(a0) == 0) {
+    if (func_80165910(a0) == 0) {
         func_801655E4(a0);
     }
     a0->unk197 += 1;
@@ -70,7 +70,7 @@ void func_800CAFEC(Unkstruct_80126B58 *a0) {
     guess_SetAnim((s32)a0, 0x26);
     guess_SetTexAnim((s32)a0, 0x1E);
     v1 = (Unkstruct_8001C9D0 *)((s32 *)a0->unk20.val);
-    v1->head.unk10.w.unk10.s = 0xFE9;
+    v1->head.unk10.m.vx = 0xFE9;
     a0->unk238.val = 0;
     guess_NextStep(a0);
 }
@@ -85,12 +85,12 @@ void func_800CB06C(Unkstruct_80126B58 *arg0) {
     }
     arg0->unk238.val += 0x1c000;
     p = arg0->unk20.m;
-    p->head.unk10.w.unk10.u =
-        (p->head.unk10.w.unk10.u - arg0->unk238.i.hi) & 0xfff;
+    p->head.unk10.m.vx =
+        (p->head.unk10.m.vx - arg0->unk238.i.hi) & 0xfff;
     q = arg0->unk20.m;
-    if (q->head.unk10.w.unk10.s < 0xc00) {
+    if (q->head.unk10.m.vx < 0xc00) {
         a = arg0;
-        q->head.unk10.w.unk10.u = 0xc00;
+        q->head.unk10.m.vx = 0xc00;
         a->unkB8.u = 1;
         guess_NextStep(a);
     }
@@ -127,7 +127,7 @@ void func_800CB1A0(Unkstruct_80126B58 *a0) {
 }
 
 void func_800CB234(Unkstruct_80126B58 *a0) {
-    a0->unk20.m->head.unk10.w.unk10.u = 0;
+    a0->unk20.m->head.unk10.m.vx = 0;
     func_801553C0((s32)a0);
     guess_SetTexAnim((s32)a0, 0x11);
 }
@@ -153,11 +153,11 @@ void func_800CB2CC(Ent_80164930_80164930 *arg0) {
     if (s0 != 0) {
         func_8001C2C4(s0);
         v = s2->unk20.h;
-        h = v->unk10.w.unk12.u;
+        h = v->unk10.m.vy;
         s0->head.unk18.w.unk1A.u = 0;
         s0->head.unk18.w.unk18.u = 0;
         s0->head.unk18.w.unk1C.u = 0x1000;
-        s0->head.unk10.w.unk12.u = h;
+        s0->head.unk10.m.vy = h;
         guess_SetWaitTimer_2((s32 *)arg0, 0x20);
         guess_TransformPosByObjMatrix(s2, (u8 *)arg0 + 4);
         arg0->unk58.box = &D_800CC150;
@@ -229,7 +229,7 @@ void func_800CB4A4(Ent_80164930_80164930 *a0) {
         s1->unk10.w.unk18 = 0;
         s1->unk10.w.unk14 = 0;
         v0 = func_80148D44((s1->unk10.w.unk10 = 0, s1));
-        s1->unk20.h->unk10.w.unk12.u = v0;
+        s1->unk20.h->unk10.m.vy = v0;
         func_80162FF4(s1, 0, 0, 0xFFFE4000);
         s2 = (s32 *)((u8 *)s1 + 0x10);
         if (currentLocationId == 0x3038) {

@@ -1318,6 +1318,15 @@ def param_words(params, kr_types=None, hidden=0):
     return w, va, sv
 
 
+def site_def(d, args):
+    """The definition d of a shared body whose parameter list is SHARED_ARGS, as one site sees it (3.45 T23)."""
+    if d["params"] != "SHARED_ARGS" or args in (None, "SHARED_ARGS"):
+        return d
+    ps = " ".join(args.split())
+    w, va, sv = param_words(ps, hidden=d["words"] - 1)              # the macro's name counted as one word
+    return dict(d, params=ps, arity=ac().arity(ps), words=w, varargs=va, sv=sv)
+
+
 def parse_text(rel, raw):
     """One pass over one file: {defs, decls, binds, inner}. Lines are 1-based and match the raw file."""
     A = ac()
@@ -1422,6 +1431,7 @@ def parse_text(rel, raw):
         aliases[n.group(1)] = m.group(1)
     decls.sort(key=lambda dc: dc["line"])
     binds = [(m.group(1), m.group(2)) for m in A.SHARED_BIND.finditer(raw)]
+    bind_args = {(m.group(1), m.group(2)): A.bind_params(m.group(0), "SHARED_ARGS") for m in A.SHARED_BIND.finditer(raw)}   # 3.45 T23
     ret_as, kr_as = [], []                                          # 3.44 T5/T6: [(line, fn, T)]; a `#define` line is no site
     for m in RET_AS_RX.finditer(masked):
         if ml[line(m.start()) - 1].lstrip().startswith("#"):
@@ -1436,7 +1446,7 @@ def parse_text(rel, raw):
             j += 1
         want, out = (3, ret_as) if m.group(1) == "RET_AS" else (2, kr_as)
         out.append((line(m.start()), args[1] if len(args) == want else "?", args[0] if args else "?"))   # malformed: no row backs it
-    return {"defs": defs, "decls": decls, "binds": binds, "inner": inner, "aliases": aliases, "objlabels": objlabels,
+    return {"defs": defs, "decls": decls, "binds": binds, "bind_args": bind_args, "inner": inner, "aliases": aliases, "objlabels": objlabels,
             "ret_as": ret_as, "kr_as": kr_as}
 
 
@@ -1537,7 +1547,7 @@ def join_fns(parsed, tus, symtab, images, stacks, cls_of):
                     for d in parsed[hdr]["defs"]:
                         if d["name"] == "SHARED_FN":
                             dinst.setdefault((b, hdr, d["line"], amap.get(own, own)),
-                                             {"objs": set(), "bind": f})["objs"].add(obj)
+                                             {"objs": set(), "bind": f, "args": P["bind_args"].get((own, inc))})["objs"].add(obj)
     defrec = {}
     for f, P in parsed.items():
         if P:
@@ -1545,7 +1555,7 @@ def join_fns(parsed, tus, symtab, images, stacks, cls_of):
                 defrec[(f, d["line"])] = d
     defs, def_at = [], collections.defaultdict(list)
     for (b, f, ln, name), I in sorted(dinst.items()):
-        d = defrec[(f, ln)]
+        d = site_def(defrec[(f, ln)], I.get("args"))
         va, why = resolve(b, name)
         if why is None and not images[b][0] <= va < images[b][1]:
             why = "definition address outside own image"
@@ -2340,6 +2350,19 @@ def selftest():
     check("a header declaration is compared per including binary",
           [(r["rule"], r["binary"], r["decl_file"], r["def_file"]) for r in rows6 if "decl_file" in r] ==
           [("DECL-RET", "B", "include/game.h:1", "src/B/b.c:1"), ("DECL-ARITY", "B", "include/game.h:1", "src/B/b.c:1")], rows6)
+
+    # 3.45 T23: a shared body with SHARED_ARGS has the parameters its site gives it, a different list at each site
+    sa = {"src/ov/s.c": parse_text("src/ov/s.c", "extern void g2(s32 *a, s32 b);\nextern void g1(s32 *a, s32 b);\nextern void g0(void);\n" + "".join(
+              f'#define SHARED_FN {n}\n#define SHARED_ARGS {a}\n#include "../shared/e.h"\n#undef SHARED_ARGS\n#undef SHARED_FN\n'
+              for n, a in (("g2", "s32 *a, s32 b"), ("g1", "s32 *a"), ("g0", "void")))),
+          "src/shared/e.h": parse_text("src/shared/e.h", "void SHARED_FN(SHARED_ARGS) {\n}\n")}
+    clsa = {("ov", O + 16 * i): f"ha_g{i}" for i in range(3)}
+    rowsa, _ = compare_core(sa, {"main": [], "ov": [("build/src/ov/s.o", "src/ov/s.c", ["src/ov/s.c", "src/shared/e.h"])]},
+                            {"ov": {f"g{i}": {O + 16 * i} for i in range(3)}, "main": {}}, {"main": (M, M + 0x100), "ov": (O, O + 0x100)},
+                            {"main": ["main"], "ov": ["main", "ov"]}, clsa, {h: ("unused", None, 0, None, [], True) for h in clsa.values()}, set(), [])
+    check("SHARED_ARGS: each site's own parameter list is its definition's: two, one and no parameters; only the declaration that disagrees",
+          [(r["rule"], r["name"], r["decl_args"], r["def_args"], r["def_params"], r["bind_tu"]) for r in rowsa] ==
+          [("DECL-ARITY", "g1", 2, 1, "s32 *a", "src/ov/s.c")], rowsa)
 
     # 3.45 T45 DECL-SHORT: a declaration of a function with no C definition, against the words its original code reads
     d_c = ["extern void two(s32 a);", "extern void two(s32 a, s32 b);", "extern void two();", "extern void two(char *f, ...);",

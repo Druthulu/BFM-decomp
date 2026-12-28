@@ -65,7 +65,7 @@ block_15:
     }
 block_22:
     if (((s32(*)(void *))guess_TickWaitTimer_2)(arg0) == 0) {
-        ((void(*)(s16, void *, void *))func_8001382C)((s16) -(s32) arg0->unk20.m->head.unk10.w.unk12.u, &arg0->unk234, &sp10);
+        ((void(*)(s16, void *, void *))func_8001382C)((s16) -(s32) arg0->unk20.m->head.unk10.m.vy, &arg0->unk234, &sp10);
         ((void(*)(void *, void *))guess_SetMoveVector)(arg0, &sp10);
         ((void(*)(void *))guess_SetVelocityFromMoveVector)(arg0);
         guess_ApplyVelocity(arg0);

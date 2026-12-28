@@ -2,7 +2,7 @@
 void SHARED_FN(Unkstruct_801202A0 *a0) {
     Rec_8017C738 *q = engData_801E5E30.r;
     Rec_8017C738 *p = (Rec_8017C738 *)a0->unkD8.p;
-    u8 *v1 = a0->blkDC.f.unkDC.b;
+    u8 *v1 = a0->unkDC.b;
     Unkstruct_800B5BD8 *spr = a0->unkD0.s;
     Unkstruct_8001C9D0 *model = a0->unk20.m;
     s16 size;

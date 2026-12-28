@@ -14,10 +14,10 @@ void func_801522CC(Unkstruct_80126B58 *a0) {
     a0->unk42.s = 0;
     a0->unkDD = 0;
     a0->unk3C = a0->unk3C & 0xFFFE;
-    v1->unk10.w.unk10.s = 0;
+    v1->unk10.m.vx = 0;
     a0->unk60.u = 0x1000;
     a0->unk62.u = 0x1000;
     a0->unk64.u = 0x1000;
     guess_SetVertSpeed((s32 *)a0, 0);
-    KR_AS(void, func_80153C18)(a0);
+    func_80153C18(a0);
 }

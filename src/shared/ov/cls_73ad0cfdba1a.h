@@ -7,7 +7,7 @@ void SHARED_FN(Unkstruct_801202A0 *arg0) {
     arg0->unk8.val += arg0->unk14.val;
     if (arg0->unk8.i.hi.s >= -365 - arg0->unk14.i.hi.s) {
         arg0->unk2 = 10;
-        arg0->blkDC.f.unkDC.val = 0xC00;
-        arg0->blkDC.f.extC.kSC03_010_8017F7E0.unkE2 = -365;
+        arg0->unkDC.val = 0xC00;
+        arg0->unkE0.i.hi = -365;
     }
 }

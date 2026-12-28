@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80160DEC(Unkstruct_80126B58 *a0) {
     a0->unk1AC.s = 0;
-    a0->unk20.h->unk10.w.unk10.s = 0;
+    a0->unk20.h->unk10.m.vx = 0;
     func_801553C0((s32)a0);
     a0->unk44.s = a0->unk44.s & -0x181;
     guess_SetTexAnim((s32)a0, 0x11);

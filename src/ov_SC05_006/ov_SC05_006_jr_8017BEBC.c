@@ -190,7 +190,6 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 /* Declarations copied VERBATIM from the TU (ov_SC02_027_jr_8017AE2C.c):
  *   guess_GetGameVarByte  TU:59
  *   currentLocationId TU:349
- *   D_80126B5C     TU:361  (scalar u8 -> pass (s32)&D_80126B5C)
  *   guess_g_ObjectTable     TU:385
  *   func_80013328  TU:520
  *   guess_g_FrameCounter     TU:615
@@ -466,7 +465,7 @@ void func_8017EE0C(s32 a0)
             }
         }
         {
-            s32 t4 = D_80183098[((Unkstruct_801202A0 *)s0)->extD.kSC03_024_80186A1C.unk100].value - 1;
+            s32 t4 = D_80183098[((Unkstruct_801202A0 *)s0)->unk100.h].value - 1;
             s32 t5 = ((Unkstruct_801202A0 *)s0)->unk8.i.hi.u + t4;
             ((Unkstruct_80126B58 *)anchor)->unk8.i.hi.s = t5;   /* guess_g_PlayerActor + 0xA */
         }
@@ -544,7 +543,7 @@ void func_8017EFA4(void *a0)
     s32 a1;
     s16 s1;
 
-    tbl = (s32 *)((Unkstruct_801202A0 *)a0)->unk64->blkDC.f.unkDC.val;
+    tbl = (s32 *)((Unkstruct_801202A0 *)a0)->unk64->unkDC.val;
 
     s1 = (rand() & 1) + 1;
 
@@ -577,7 +576,7 @@ void func_8017EFA4(void *a0)
     CAST_ALIAS(u16, (s32)a0, 0xFE) = guess_g_PlayerPosX;
     CAST_ALIAS(u16, (s32)a0, 0x6) = guess_g_PlayerPosX;
     CAST_ALIAS(u16, (s32)a0, 0xA) = guess_g_PlayerPosY;
-    ((Unkstruct_801202A0 *)a0)->extD.kSC05_006_8017F130.unk100 = guess_g_PlayerPosZ;
+    ((Unkstruct_801202A0 *)a0)->unk100.h = guess_g_PlayerPosZ;
     ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = guess_g_PlayerPosZ;
 
     *(u16 *)((s32)a0 + 0xE2) = (rand() & 0x1C) + 0x18;
@@ -660,17 +659,17 @@ void func_8017F25C(void *a0)
         CAST_WIDTH(u16, v1, 0x1C) = CAST_SIGN(u16, (s32)a0, 0x70);
     }
 
-    ((Unkstruct_801202A0 *)a0)->extD.kSC03_024_80186A1C.unk100 = 0;
+    ((Unkstruct_801202A0 *)a0)->unk100.h = 0;
     ((Unkstruct_801202A0 *)a0)->extD.kSC03_024_80186A1C.unk102 = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
     if (((Unkstruct_801202A0 *)a0)->unk70 >= 0x1001) {
-        ((Unkstruct_801202A0 *)a0)->extD.kSC03_024_80186A1C.unk100 = 1;
+        ((Unkstruct_801202A0 *)a0)->unk100.h = 1;
     }
 
     ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = 0x8400;
     ((Unkstruct_801202A0 *)a0)->unk75 = 2;
 
     {
-        s32 idx = ((Unkstruct_801202A0 *)a0)->extD.kSC03_024_80186A1C.unk100;
+        s32 idx = ((Unkstruct_801202A0 *)a0)->unk100.h;
         ((Unkstruct_801202A0 *)a0)->unk58 = (s32)&D_80183090[idx << 4];
         func_8012AD50(a0);
     }
@@ -690,18 +689,18 @@ void func_8017F354(void *a0)
 
     {
         s32 p = ((Unkstruct_801202A0 *)a0)->unk20.p;
-        ((Unkstruct_8001C9D0 *)p)->head.unk10.w.unk12.u += 0x30;
+        ((Unkstruct_8001C9D0 *)p)->head.unk10.m.vy += 0x30;
     }
     {
         s32 p = ((Unkstruct_801202A0 *)a0)->unk20.p;
-        ((Unkstruct_8001C9D0 *)p)->head.unk10.w.unk10.u += CAST_SIGN(u16, (s32)a0, 0x106);
+        ((Unkstruct_8001C9D0 *)p)->head.unk10.m.vx += CAST_SIGN(u16, (s32)a0, 0x106);
     }
     {
         s32 p = ((Unkstruct_801202A0 *)a0)->unk20.p;
         CAST_WIDTH(u16, p, 0x14) += ((Unkstruct_801202A0 *)a0)->extD.kSC03_024_80186BE4.unk108;
     }
 
-    ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_024_80186BE4.unkE0 += CAST_WIDTH(s32, (s32)a0, 0x18);
+    ((Unkstruct_801202A0 *)a0)->unkE0.val += CAST_WIDTH(s32, (s32)a0, 0x18);
     func_8017F16C(a0);
 }
 

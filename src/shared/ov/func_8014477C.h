@@ -29,6 +29,6 @@ void func_8014477C(Unkstruct_801202A0 *param_1) {
     ((void (*)(void *, void *))guess_StartActorSequence)(param_1, &engData_80180554);
     v1 = (s32)param_1->unk70 << 0xC;
     param_1->unk2 = 1;
-    param_1->unk20.h->unk10.w.unk12.s = v1 / 3;
+    param_1->unk20.h->unk10.m.vy = v1 / 3;
     param_1->unk1C = 0x78;
 }

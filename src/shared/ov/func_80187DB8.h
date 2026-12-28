@@ -2,22 +2,22 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80187DB8(Unkstruct_801202A0 *param_1) {
     u16 sp10[3];
-    param_1->unk20.h->unk10.w.unk12.u =
-        param_1->unk20.h->unk10.w.unk12.u + 0x100;
-    param_1->unk20.h->unk10.w.unk10.u =
-        param_1->unk20.h->unk10.w.unk10.u + 0x40;
-    param_1->unk20.h->unk10.w.unk14.u =
-        param_1->unk20.h->unk10.w.unk14.u + 0x58;
+    param_1->unk20.h->unk10.m.vy =
+        param_1->unk20.h->unk10.m.vy + 0x100;
+    param_1->unk20.h->unk10.m.vx =
+        param_1->unk20.h->unk10.m.vx + 0x40;
+    param_1->unk20.h->unk10.m.vz =
+        param_1->unk20.h->unk10.m.vz + 0x58;
     if (((s32 (*)(void *, s32))func_80187F30)(param_1, 1) != 0) {
         s32 t0, t1, t2, t3;
         sp10[0] = param_1->unk4.i.hi.u;
         sp10[1] = param_1->unk8.i.hi.u;
         sp10[2] = param_1->unkC.i.hi.u;
         ((void (*)(u16 *))func_80143BDC)(sp10);
-        t0 = param_1->blkDC.f.extC.kSC02_000_80187DB8.unkE0;
-        t1 = param_1->blkDC.f.extC.kSC02_000_80187DB8.unkE4;
-        t2 = param_1->blkDC.f.extC.kSC02_000_80187DB8.unkE8;
-        t3 = param_1->blkDC.f.unkDC.val;
+        t0 = param_1->unkE0.val;
+        t1 = param_1->extC.kSC02_000_80187DB8.unkE4;
+        t2 = param_1->extC.kSC02_000_80187DB8.unkE8;
+        t3 = param_1->unkDC.val;
         param_1->unk4C = 0;
         param_1->unk44.w.unk44 = 0;
         param_1->unk10.val = t0;

@@ -1112,7 +1112,7 @@ void func_80181030(s32 a0)
     func_801812AC(a0, buf, D_8018631C, 1, color);
     if (((Unkstruct_801202A0 *)a0)->unkFC.h >= 0x20) {
         ((Unkstruct_801202A0 *)a0)->unkFE.h = 1;
-        ((Unkstruct_801202A0 *)a0)->extD.kSC03_116_80180FBC.unk100 = 0;
+        ((Unkstruct_801202A0 *)a0)->unk100.h = 0;
         guess_RequestSound(4, 0xA27);
         guess_RequestSound(0xA28, 0);
         func_8012AD50((void *)a0);
@@ -1130,7 +1130,7 @@ void func_801810C8(s32 a0) {
     angle = &D_80186320;
     t1 = CAST_SIGN(u16, a0, 0x100) + 0x40;
     t2 = CAST_SIGN(u16, a0, 0xFE) + t1;
-    ((Unkstruct_801202A0 *)a0)->extD.kSC03_116_80180FBC.unk100 = t1;
+    ((Unkstruct_801202A0 *)a0)->unk100.h = t1;
     ((Unkstruct_801202A0 *)a0)->unkFE.h = t2;
     w = *(u16 *)angle + t2;
     *(u16 *)angle = w;
@@ -1151,7 +1151,7 @@ void func_8018117C(s32 a0)
     s32 color;
 
     if (guess_TickWaitTimer(a0) != 0) {
-        ((Unkstruct_801202A0 *)a0)->extD.kSC03_116_80180FBC.unk100 = 0xF0;
+        ((Unkstruct_801202A0 *)a0)->unk100.h = 0xF0;
         func_8012AD50((void *)a0);
     }
     color = (guess_g_FrameCounter & 1) ? 0x4020FF : 0x4020F0;
@@ -1169,7 +1169,7 @@ void func_80181204(s32 a0)
     s32 color;
 
     t = CAST_SIGN(u16, a0, 0x100) - 8;
-    ((Unkstruct_801202A0 *)a0)->extD.kSC03_116_80180FBC.unk100 = t;
+    ((Unkstruct_801202A0 *)a0)->unk100.h = t;
     m = (u8)t;
     comp[0] = t;
     if (m != 0) {
@@ -1421,7 +1421,7 @@ void func_80181864(Unkstruct_801202A0 *a0, s32 *a1)
 
     void func_801818B8(void *a0) {
         ((Unkstruct_801202A0 *)a0)->unkFE.h = 0;
-        ((Unkstruct_801202A0 *)a0)->extD.kSC03_116_801814B0.unk100 = 0;
+        ((Unkstruct_801202A0 *)a0)->unk100.h = 0;
         ((void (*)(void))func_801818DC)();
     }
 
@@ -1512,7 +1512,7 @@ void func_80181A5C(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = 0x8000;
     CAST_SIGN(u16, a0, 2) += 1;
     guess_StartActorSequence(a0, (s32)&D_80186424);
-    ((Unkstruct_801202A0 *)a0)->extE.kSC03_116_801819F4.unkAE = -9;
+    ((Unkstruct_801202A0 *)a0)->unkAE = -9;
 }
 
 void func_80181B44(s32 a0) {

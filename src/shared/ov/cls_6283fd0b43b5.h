@@ -6,9 +6,9 @@ void SHARED_FN(Unkstruct_801202A0 *param_1)
 
     result = (Unkstruct_8011DB30 *)func_80132EF4(param_1, 0x23);
     if (result != 0) {
-        result->unk4.i.hi.u = param_1->blkDC.f.extC.kcls_6283fd0b43b5.unkE0;
-        result->unk8.i.hi.u = param_1->blkDC.f.extC.kcls_6283fd0b43b5.unkE2;
-        val_e4 = param_1->blkDC.f.extC.kcls_6283fd0b43b5.unkE4;
+        result->unk4.i.hi.u = param_1->unkE0.i.lo;
+        result->unk8.i.hi.u = param_1->unkE0.i.hi;
+        val_e4 = param_1->extC.kcls_6283fd0b43b5.unkE4;
         result->unk34.i.lo.u = 0x3001;
         result->unkC.i.hi.u = val_e4;
         result->unk20.spr->head.unk2C.u = 0xC008;

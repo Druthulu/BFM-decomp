@@ -159,7 +159,7 @@ s32 func_8017E590(s32 param_1, s32 param_2) {
 /* func_8017E7DC: HUD "gauge box" primitive emitter: the cursor sprite of menu panel idx and,
  * on a long list, the blinking scroll arrows above and below it.  Returns the next free packet. */
 
-SPRT *func_8017E7DC(SPRT *p, void *pos, s16 idx, Unkstruct_8018893C *box, s32 color) {
+SPRT *func_8017E7DC(SPRT *p, DVECTOR *pos, s16 idx, Unkstruct_8018893C *box, s32 color) {
     extern u8 guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
     extern s8 guess_g_MenuPanelSizes[][2]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     s32 rows = D_80115138[idx];
@@ -177,8 +177,8 @@ SPRT *func_8017E7DC(SPRT *p, void *pos, s16 idx, Unkstruct_8018893C *box, s32 co
     } else {
         row = (guess_g_MenuPanelCursors[idx * 2] - guess_g_MenuPanelScrollTops[idx]) << 1;
     }
-    p->x0 = ((u16 *)pos)[row] - 8;
-    p->y0 = ((u16 *)pos)[row + 1];
+    p->x0 = (&pos->vx)[row] - 8;
+    p->y0 = (&pos->vx)[row + 1];
     p->w = p->h = 8;
     addPrim(&guess_g_FrontOrderingTables[*(volatile u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org[2], p);
     p++;
@@ -493,7 +493,7 @@ s32 a0;
             return 0;
         }
         ((Unkstruct_801202A0 *)a0)->unk1C = v;
-        ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = *(u16 *)cmd;
+        ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.m.vy = *(u16 *)cmd;
         cmd += 2;
         *(u16 *)(a0 + 0xE6) = *(u16 *)cmd;
         cmd += 2;
@@ -532,7 +532,7 @@ void func_8017F39C(s32 arg0)
         rec.unk2.s = -0x82;
         rec.unk4.s = -0x200;
     }
-    ((Unkstruct_801202A0 *)arg0)->unkD4.val = func_8012C51C(&rec, arg0);
+    ((Unkstruct_801202A0 *)arg0)->unkD0.w.unkD4.val = func_8012C51C(&rec, arg0);
 }
 
     void func_8017F440(void) {
@@ -1157,7 +1157,7 @@ void func_801803E4(s32 param_1) {
         }
     }
 
-    ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk12.u =
+    ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.m.vy =
         func_80012ABC(*(s16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12),
                       *(s16 *)(param_1 + 0xFA), 4);
 }

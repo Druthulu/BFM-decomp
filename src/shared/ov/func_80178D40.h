@@ -23,7 +23,7 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         arg1->a.call(arg0);
         if (engData_801A5788 != 0) {
             guess_CloseTextWindowIfOpen(engData_801A5678);
-            engData_801A5678 = guess_OpenTextWindowWithFlags(arg0->blkDC.w[1], engData_801A567C, engData_801A5680 ? 0x48 : 0x40);
+            engData_801A5678 = guess_OpenTextWindowWithFlags(arg0->unkE0.val, engData_801A567C, engData_801A5680 ? 0x48 : 0x40);
             engData_801A58E4 = 1;
         } else {
             engData_801A58E4 = 3;
@@ -31,7 +31,7 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         break;
     case 0x32:
         guess_CloseTextWindowIfOpen(engData_801A5678);
-        engData_801A5678 = guess_OpenTextWindowWithFlags(arg0->blkDC.w[arg1->a.w], engData_801A567C,
+        engData_801A5678 = guess_OpenTextWindowWithFlags((&arg0->unkDC.val)[arg1->a.w], engData_801A567C,
                                    engData_801A5680 ? 0x48 : 0x40);
         engData_801A58E4 = 1;
         break;
@@ -81,7 +81,7 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         v10.vx = arg1->a.uh[0];
         v10.vy = 0;
         v10.vz = arg1->a.uh[1];
-        guess_RotTransSVWithObjMatrix(arg0->unkD4.p, &v10, &v18);
+        guess_RotTransSVWithObjMatrix(arg0->unkD0.w.unkD4.p, &v10, &v18);
         func_80179D30(&v18);
         engData_801A58E4 = 3;
         break;
@@ -112,7 +112,7 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         engData_801A58E4 = 3;
         break;
     case 0x16: {
-        Unkstruct_801202A0 *p = arg0->unkD4.p;
+        Unkstruct_801202A0 *p = arg0->unkD0.w.unkD4.p;
         v10.vx = p->unk4.i.hi.u;
         v10.vy = p->unk8.i.hi.u;
         v10.vz = p->unkC.i.hi.u;
@@ -223,16 +223,16 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         engData_801A58E4 = 3;
         break;
     case 0x31:
-        guess_StartActorSequence(arg0, arg0->blkDC.w[arg1->a.w]);
+        guess_StartActorSequence(arg0, (&arg0->unkDC.val)[arg1->a.w]);
         engData_801A58E4 = 3;
         break;
     case 0x24:
         engData_801A58E4 = 3;
-        arg0->unk20.m->head.unk10.w.unk12.u = arg1->a.w;
+        arg0->unk20.m->head.unk10.m.vy = arg1->a.w;
         break;
     case 0x25:
         g->kind = 1;
-        g->yaw = arg0->unk20.m->head.unk10.w.unk12.u + arg1->a.uh[0];
+        g->yaw = arg0->unk20.m->head.unk10.m.vy + arg1->a.uh[0];
         g->timer = 0x1E;
         engData_801A58E4 = 3;
         g->turnStep = arg1->a.uh[1];

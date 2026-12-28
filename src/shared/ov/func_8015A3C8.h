@@ -22,7 +22,7 @@ s32 func_8015A3C8(Unkstruct_80126B58 *arg0)
 
     if (func_80149D9C(arg0) != 0) {
         engData_801812A4[arg0->unk0](arg0);
-        ((void (*)(void *))func_80149FA8)(arg0);
+        func_80149FA8(arg0);
         return;
     }
     func_80149FB0(arg0);

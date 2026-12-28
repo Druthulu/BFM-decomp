@@ -3,6 +3,6 @@
 void SHARED_FN(Unkstruct_801202A0 *param_1) {
     RenderHead *ptr = param_1->unk20.h;
     param_1->unk44.w.unk48 = 0;
-    ptr->unk10.w.unk12.u = 0;
+    ptr->unk10.m.vy = 0;
     guess_UpdateActorModelMatrix(param_1);
 }

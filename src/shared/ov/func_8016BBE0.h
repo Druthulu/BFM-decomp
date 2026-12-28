@@ -11,12 +11,12 @@ s32 func_8016BBE0(s32 param_1) {
         ((void (*)(s32))func_8016BF34)(((int)param_1));
         guess_UpdateAttachedPos(((int)param_1));
         func_8001CF00(iVar1);
-        ((Unkstruct_800B5BD8 *)iVar1)->head.unk10.w.unk10.s = 0;
+        ((Unkstruct_800B5BD8 *)iVar1)->head.unk10.m.vx = 0;
         temp = CAST_WIDTH(int, ((int)param_1), 0x2c);
-        ((Unkstruct_800B5BD8 *)iVar1)->head.unk10.w.unk14.s = 0;
+        ((Unkstruct_800B5BD8 *)iVar1)->head.unk10.m.vz = 0;
         ((Unkstruct_800B5BD8 *)iVar1)->head.unk18.w.unk1A.s = 0;
         ((Unkstruct_800B5BD8 *)iVar1)->head.unk18.w.unk18.s = 0;
-        ((Unkstruct_800B5BD8 *)iVar1)->head.unk10.w.unk12.s = temp * 0x555;
+        ((Unkstruct_800B5BD8 *)iVar1)->head.unk10.m.vy = temp * 0x555;
         CAST_ALIAS(s16, ((int)param_1), 0x10) = 0;
         CAST_ALIAS(s16, ((int)param_1), 0x14) = 0;
         engData_801A4B1C.r = 0x20;

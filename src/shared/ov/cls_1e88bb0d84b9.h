@@ -4,10 +4,10 @@ void SHARED_FN(s32 a0)
 {
     u32 d = guess_GetAngleStepToward(*(s16 *)(((Unkstruct_801202A0 *)a0)->unk20.val + 0x12),
                           guess_YawToPoint((void *)(a0 + 4), (void *)(a0 + 0x88)), 8);
-    ((RenderHead *)*(s32 *)(a0 + 0x20))->unk10.w.unk12.u =
-        ((RenderHead *)*(s32 *)(a0 + 0x20))->unk10.w.unk12.u + d;
-    ((RenderHead *)*(s32 *)(a0 + 0x20))->unk10.w.unk12.u =
-        ((RenderHead *)*(s32 *)(a0 + 0x20))->unk10.w.unk12.u & 0xFFF;
+    ((RenderHead *)*(s32 *)(a0 + 0x20))->unk10.m.vy =
+        ((RenderHead *)*(s32 *)(a0 + 0x20))->unk10.m.vy + d;
+    ((RenderHead *)*(s32 *)(a0 + 0x20))->unk10.m.vy =
+        ((RenderHead *)*(s32 *)(a0 + 0x20))->unk10.m.vy & 0xFFF;
     if (d + 0x1F < 0x3F) {
         ((Unkstruct_801202A0 *)a0)->unk2 = 8;
     }

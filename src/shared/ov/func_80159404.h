@@ -3,7 +3,7 @@
 s32 func_80159404(Unkstruct_80126B58 *a0, s32 a1) {
     RenderHead *a2 = a0->unk20.h;
     u16 v1 = a0->unk234.i.hi;
-    u16 v0 = a2->unk10.w.unk12.u;
-    a2->unk10.w.unk12.u = (v0 + v1) & 0xFFF;
+    u16 v0 = a2->unk10.m.vy;
+    a2->unk10.m.vy = (v0 + v1) & 0xFFF;
     return (a0->unk234.val -= a1);
 }

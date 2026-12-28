@@ -2,8 +2,8 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80144AEC(Unkstruct_801202A0 *a0) {
     s32 old;
-    old = a0->blkDC.f.unkDC.val;
-    a0->blkDC.f.unkDC.val = (s32)&func_80144B14;
+    old = a0->unkDC.val;
+    a0->unkDC.val = (s32)&func_80144B14;
     a0->unk0 = 0x83;
     a0->unk2 = 1;
     a0->unkCC.val = old;

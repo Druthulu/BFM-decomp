@@ -10,7 +10,7 @@ typedef void (*Handler)(struct Entry_8016E95C *);
  /* 0x0C */
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern u8 D_80126B5C;
+extern s32 D_80126B5C;
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 void func_80180358(Unkstruct_801202A0 *a0);
@@ -62,8 +62,8 @@ void func_80180B68(void *a0) {
         break;
     case 4:
         v0 = guess_GetAngleStepToward(*(s16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x12), 0xC00, 6);
-        ((Unkstruct_8001C9D0 *)*(s32 *)((s32)a0 + 0x20))->head.unk10.w.unk12.u =
-            ((Unkstruct_8001C9D0 *)*(s32 *)((s32)a0 + 0x20))->head.unk10.w.unk12.u + v0;
+        ((Unkstruct_8001C9D0 *)*(s32 *)((s32)a0 + 0x20))->head.unk10.m.vy =
+            ((Unkstruct_8001C9D0 *)*(s32 *)((s32)a0 + 0x20))->head.unk10.m.vy + v0;
         v0 = ((Unkstruct_801202A0 *)a0)->unk1C + 1;
         ((Unkstruct_801202A0 *)a0)->unk1C = v0;
         v0 = v0 < 0x10;
@@ -121,14 +121,14 @@ void func_80180E04(void) {
 
 
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern u8 D_80126B5C; extern s16 aD80126B5C_s __asm__("D_80126B5C");
+extern s32 D_80126B5C;
 
 void func_80180E4C(void *arg0) {
     s32 r;
 
-    r = func_8012B6D4(&aD80126B5C_s, (s16 *)((s32)arg0 + 4));
-    r = guess_GetAngleStepToward(guess_g_PlayerModelPtr->head.unk10.w.unk12.s, r, 6);
-    guess_g_PlayerModelPtr->head.unk10.w.unk12.s = guess_g_PlayerModelPtr->head.unk10.w.unk12.u + r;
+    r = func_8012B6D4((s16 *)&D_80126B5C, (s16 *)((s32)arg0 + 4));
+    r = guess_GetAngleStepToward(guess_g_PlayerModelPtr->head.unk10.m.vy, r, 6);
+    guess_g_PlayerModelPtr->head.unk10.m.vy = guess_g_PlayerModelPtr->head.unk10.m.vy + r;
 }
 
 void func_80180EA8(void) {
@@ -163,12 +163,12 @@ void func_80180F90(void *a0) {
     u16 state;
 
     state = ((Unkstruct_801202A0 *)a0)->unk34;
-    ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val += 1;
+    ((Unkstruct_801202A0 *)a0)->unkDC.val += 1;
     cnt = ((Unkstruct_801202A0 *)a0)->unk1C - 1;
     ((Unkstruct_801202A0 *)a0)->unk1C = cnt;
     switch (state) {
     case 0:
-        if (((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val == 0xE6) {
+        if (((Unkstruct_801202A0 *)a0)->unkDC.val == 0xE6) {
             ((Unkstruct_801202A0 *)a0)->unk34 = state + 1;
         }
         break;

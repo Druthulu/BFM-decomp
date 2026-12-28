@@ -27,7 +27,7 @@ void SHARED_FN(Unkstruct_80126B58 *param_1)
     v.unk0.v1.unk4 = rsin(ang) / 256;
     v.unk0.v1.unk2 = 0;
     v.unk0.v1.unk0 = 0;
-    func_800139C8(p->unk10.w.unk12.s, &v, &v);
+    func_800139C8(p->unk10.m.vy, &v, &v);
 
     *(u16 *)((u8 *)param_1 + 6) = *(u16 *)((u8 *)param_1 + 0x12) + v.unk0.v1.unk0;
     *(u16 *)((u8 *)param_1 + 0xe) = *(u16 *)((u8 *)param_1 + 0x1a) + v.unk0.v1.unk4;

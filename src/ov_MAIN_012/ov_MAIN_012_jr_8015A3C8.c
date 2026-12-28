@@ -1256,7 +1256,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 
 #define SHARED_FN func_80162CC4
-#include "../shared/multi/cls_767854057419.h"
+#include "../shared/multi/cls_767854057419_80164930.h"
 #undef SHARED_FN
 
 #include "../shared/ov/func_80162CCC.h"

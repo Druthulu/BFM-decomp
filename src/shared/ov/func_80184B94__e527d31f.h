@@ -5,7 +5,7 @@ void func_80184B94(Unkstruct_801202A0 *s0) {
     s32 v1;
     s32 state;
     s32 msg;
-    s0->unk20.h->unk10.w.unk12.u = (u16)guess_YawToPoint((void *)((u8 *)s0 + 4), s1);
+    s0->unk20.h->unk10.m.vy = (u16)guess_YawToPoint((void *)((u8 *)s0 + 4), s1);
     guess_SetForwardVelocity(s0, 0xFFFA0000);
     guess_ApplyAccelAndVelocity(s0);
     if (guess_DistSqXZToPoint(s0, s1) < 0x41) {
@@ -21,9 +21,9 @@ void func_80184B94(Unkstruct_801202A0 *s0) {
         s0->unk2 = 1;
         s0->unkC.i.hi.u = tmp2;
         base = s0->unk64;
-        base->blkDC.f.extC.kSC03_118_80184B94.unkE0 |= D_8018EF88[idx];
+        base->unkE0.val |= D_8018EF88[idx];
     }
-    if (!(s0->blkDC.f.extC.kSC03_118_80184B94.unkE0 & 0x20000000)) {
+    if (!(s0->unkE0.val & 0x20000000)) {
         if (!((u16)s0->unk70 & 1)) {
             state = s0->unk94;
             if (state == 9) {

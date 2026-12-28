@@ -3,7 +3,7 @@
 void func_80184460(Unkstruct_801202A0 *arg0) {
     Unkstruct_801202A0 *v1;
     v1 = arg0->unkCC.a;
-    v1->extE.kSC04_018_80184460.unkB0 = 2;
+    v1->unkB0 = 2;
     if (func_80184BAC(6, 0x14) != 0) {
         func_80183E20(arg0);
     }

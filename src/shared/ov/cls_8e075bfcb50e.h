@@ -34,7 +34,7 @@ next:
         goto loop;
     }
     if (found != NULL) {
-        func_800D1724(found->blkDC.f.unkDC.val);
+        func_800D1724(found->unkDC.val);
     }
     func_80171928(arg0);
 }

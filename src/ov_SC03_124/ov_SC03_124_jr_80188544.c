@@ -157,10 +157,10 @@ s32 func_80188544(s32 param_1, s32 param_2) {
  * ov_SC05_017/func_80188F14; all normalize byte-identical to this shape). Only the two
  * overlay-local data symbols differ (D_801BC522/D_801BC536 here vs D_801C11BA/D_801C11CE
  * there). Caller in this TU (func_801880E0) already declares the matching prototype:
- *   extern SPRT *func_8018893C(SPRT *, void *, s16, Unkstruct_8018893C *, s32);
+ *   extern SPRT *func_8018893C(SPRT *, DVECTOR *, s16, Unkstruct_8018893C *, s32);
  */
 
-SPRT *func_8018893C(SPRT *p, void *pos, s16 idx, Unkstruct_8018893C *box, s32 color) {
+SPRT *func_8018893C(SPRT *p, DVECTOR *pos, s16 idx, Unkstruct_8018893C *box, s32 color) {
     extern s8 guess_g_MenuPanelSizes[][2]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
     s32 rows = D_80115138[idx];
@@ -178,8 +178,8 @@ SPRT *func_8018893C(SPRT *p, void *pos, s16 idx, Unkstruct_8018893C *box, s32 co
     } else {
         row = (guess_g_MenuPanelCursors[idx * 2] - guess_g_MenuPanelScrollTops[idx]) << 1;
     }
-    p->x0 = ((u16 *)pos)[row] - 8;
-    p->y0 = ((u16 *)pos)[row + 1];
+    p->x0 = (&pos->vx)[row] - 8;
+    p->y0 = (&pos->vx)[row + 1];
     p->w = p->h = 8;
     addPrim(&guess_g_FrontOrderingTables[*(volatile u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org[2], p);
     p++;
@@ -909,21 +909,21 @@ s32 func_80189D4C(s32 a0, s16 a1, s16 a2) {
     p1[1] = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
     p1[2] = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
 
-    t = rsin(((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u & 0xFFF) * a1;
+    t = rsin(((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.m.vy & 0xFFF) * a1;
     p2[1] = p1[1];
     p2[0] = p1[0] - (t >> 12);
 
-    t = rcos(((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u & 0xFFF) * a1;
+    t = rcos(((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.m.vy & 0xFFF) * a1;
     p2[2] = p1[2] - (t >> 12);
 
     result = func_80133784(1, p1, (s32)p2);
 
     if ((result & 0x8000) && a2) {
-        t = rsin(((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u & 0xFFF) * a1;
+        t = rsin(((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.m.vy & 0xFFF) * a1;
         p1[1] = p2[1];
         p1[0] = p2[0] + (t >> 12);
 
-        t = rcos(((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u & 0xFFF) * a1;
+        t = rcos(((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.m.vy & 0xFFF) * a1;
         p1[2] = p2[2] + (t >> 12);
 
         result = func_80133784(1, p2, (s32)p1);
@@ -1232,7 +1232,7 @@ void func_8018A6C0(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = v0;
     ((Unkstruct_801202A0 *)a0)->unk1C = v1;
     if (v1 == 0) {
-        ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk10.u = 0;
+        ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.m.vx = 0;
         CAST_ALIAS(s16, a0, 0x2) = 1;
         CAST_ALIAS(s32, a0, 0x1C) = 2;
         CAST_ALIAS(u16, a0, 0xFC) = 0x3C;

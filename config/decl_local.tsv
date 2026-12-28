@@ -15,9 +15,9 @@ game	func_800D02D0	func	compile	src/ov_SC01_077/ov_SC01_077_jr_80154C24.c:65: co
 game	guess_BcdToDigitCodes	func	def-conflict	src/resident/resident_jr_800D128C.c:1787: argument `val' doesn't match prototype
 game	guess_g_MenuStep	data	asm	src/ov_MAIN_012/ov_MAIN_012_jr_8013F350.c: func_80141A60: li $3,0x0000fff8 # 65528 -> li $4,0x0000fff8 # 65528
 overlay	func_8012C098	func	compile	src/ov_SC01_077/ov_SC01_077_jr_80182268.c:72: too few arguments to function `func_8012C098'
-overlay	func_8012DEB8	func	compile	src/ov_SC04_004/ov_SC04_004_jr_8017AE2C.c:1658: conflicting types for `func_8012DEB8'
+overlay	func_8012DEB8	func	compile	src/ov_SC04_004/ov_SC04_004_jr_8017AE2C.c:1657: conflicting types for `func_8012DEB8'
 overlay	guess_FreeActor	func	compile	src/ov_SC01_009/ov_SC01_009_jr_8018057C.c:1038: too few arguments to function `guess_FreeActor'
-overlay	guess_TickWaitTimer	func	compile	src/ov_SC02_031/ov_SC02_031_jr_8017AE2C.c:1850: too few arguments to function `guess_TickWaitTimer'
+overlay	guess_TickWaitTimer	func	compile	src/ov_SC02_031/ov_SC02_031_jr_8017AE2C.c:1849: too few arguments to function `guess_TickWaitTimer'
 overlay	guess_YawToPoint	func	compile	src/ov_SC06_025/ov_SC06_025_jr_8017EEC4.c:1596: too few arguments to function `guess_YawToPoint'
 main	func_80040DE8	func	def-conflict	src/sgap_4.c: func_8003DC90: or $2,$7,$2 -> or $17,$7,$2
 main	func_80041354	func	def-conflict	src/sgap_4.c: func_8003DC90: move $20,$7 -> move $19,$7
@@ -284,7 +284,7 @@ ov_SC02_031	func_800D29F8	func	def-conflict	src/ov_SC02_031/ov_SC02_031_jr_8013F
 ov_SC02_031	func_80161D88	func	def-conflict	src/ov_SC02_031/ov_SC02_031_after.c: src/ov_SC02_031/../shared/ov/func_801463A0.h:42: too many arguments to function `func_80161D88'
 ov_SC02_031	guess_SpawnSmallObject	func	def-conflict	src/ov_SC02_031/ov_SC02_031_jr_8017AE2C.c: func_8017BEBC: lh $3,36($sp) -> lhu $3,36($sp)
 ov_SC02_031	guess_TestGameFlag	func	def-conflict	src/ov_SC02_031/ov_SC02_031.c: src/ov_SC02_031/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC02_031	guess_TickWaitTimer	func	compile	src/ov_SC02_031/ov_SC02_031_jr_8017AE2C.c:1850: too few arguments to function `guess_TickWaitTimer'
+ov_SC02_031	guess_TickWaitTimer	func	compile	src/ov_SC02_031/ov_SC02_031_jr_8017AE2C.c:1849: too few arguments to function `guess_TickWaitTimer'
 ov_SC02_035	func_800132BC	func	def-conflict	src/ov_SC02_035/ov_SC02_035_jr_8013C98C.c: src/ov_SC02_035/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
 ov_SC02_035	func_80013478	func	def-conflict	src/ov_SC02_035/ov_SC02_035_jr_8012ACE0.c: src/ov_SC02_035/../shared/ov/func_8012AE00.h:4: conflicting types for `func_80013478'
 ov_SC02_035	func_800139C8	func	def-conflict	src/ov_SC02_035/ov_SC02_035_jr_80154C24.c: src/ov_SC02_035/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
@@ -938,7 +938,7 @@ ov_SC04_004	func_80015954	func	def-conflict	src/ov_SC04_004/ov_SC04_004_jr_80173
 ov_SC04_004	func_800D0F8C	func	def-conflict	src/ov_SC04_004/ov_SC04_004_jr_80154C24.c: src/ov_SC04_004/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
 ov_SC04_004	func_800D27DC	func	def-conflict	src/ov_SC04_004/ov_SC04_004_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_004	func_800D29F8	func	def-conflict	src/ov_SC04_004/ov_SC04_004_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
-ov_SC04_004	func_8012DEB8	func	compile	src/ov_SC04_004/ov_SC04_004_jr_8017AE2C.c:1658: conflicting types for `func_8012DEB8'
+ov_SC04_004	func_8012DEB8	func	compile	src/ov_SC04_004/ov_SC04_004_jr_8017AE2C.c:1657: conflicting types for `func_8012DEB8'
 ov_SC04_004	func_80161D88	func	def-conflict	src/ov_SC04_004/ov_SC04_004_after.c: src/ov_SC04_004/../shared/ov/func_801463A0.h:42: too many arguments to function `func_80161D88'
 ov_SC04_004	guess_SpawnSmallObject	func	def-conflict	src/ov_SC04_004/ov_SC04_004_jr_8017AE2C.c: func_80182764: lh $2,14($16) -> lhu $2,14($16)
 ov_SC04_004	guess_TestGameFlag	func	def-conflict	src/ov_SC04_004/ov_SC04_004.c: src/ov_SC04_004/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'

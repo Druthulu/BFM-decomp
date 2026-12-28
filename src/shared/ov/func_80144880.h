@@ -21,7 +21,7 @@ void func_80144880(s32 param_1)
         }
         obj->head.unk24.b.unk27.u = (u8)b;
         obj->head.unk4.s = 0x60000000;
-        obj->head.unk10.w.unk10.u = 0x400;
+        obj->head.unk10.m.vx = 0x400;
         obj->head.unk8.w.unk8.u = self->unk64->unk4.i.hi.u;
         obj->head.unk8.w.unkA.u = self->unk64->unk8.i.hi.u;
         e = self->unk64->unkC.i.hi.u;

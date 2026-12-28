@@ -17,7 +17,7 @@ void func_8016BFD0(Unkstruct_8011D030 *a0, CVECTOR *a1, CVECTOR *a2, SVECTOR *a3
     v1.z = a0->unkC.i.hi.u;
     guess_WorldToScreenFlag(&v1, &v1);
     func_80013F3C(&buf);
-    func_800123F0(&buf, iVar5->unk10.w.unk12.s);
+    func_800123F0(&buf, iVar5->unk10.m.vy);
 
     v2.x = a3->vx;
     v2.y = a3->vy;

@@ -4,16 +4,16 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
 {
     HiLo32 before;
 
-    a0->unk8.pair = func_8012B0B4(a0->blkDC.f.unkDC.val, 0x100);
-    a0->unk8.i.hi.s += a0->blkDC.f.extC.kcls_74cf3dd7a1fc.unkE2;
-    a0->blkDC.f.unkDC.val += 0x18;
+    a0->unk8.pair = func_8012B0B4(a0->unkDC.val, 0x100);
+    a0->unk8.i.hi.s += a0->unkE0.i.hi;
+    a0->unkDC.val += 0x18;
 
-    if (a0->blkDC.f.unkDC.val < 0xC00) {
+    if (a0->unkDC.val < 0xC00) {
         return;
     }
 
-    a0->unk14.pair = func_8012B0B4(a0->blkDC.f.unkDC.val, 0x100);
-    before.pair = func_8012B0B4(a0->blkDC.f.unkDC.val - 0x18, 0x100);
+    a0->unk14.pair = func_8012B0B4(a0->unkDC.val, 0x100);
+    before.pair = func_8012B0B4(a0->unkDC.val - 0x18, 0x100);
 
     a0->unk14.val -= before.val;
     a0->unk2 = 9;

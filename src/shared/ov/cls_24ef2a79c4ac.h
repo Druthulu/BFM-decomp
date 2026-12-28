@@ -12,5 +12,5 @@ void SHARED_FN(Unkstruct_801202A0 *arg0)
     arg0->unkFC.h = temp;
     q = rsin(temp) / 0x100;
     arg0->unk8.i.hi.s = arg0->unk14.i.hi.u + q;
-    sp20->unk10.w.unk12.u = sp20->unk10.w.unk12.u + 8;
+    sp20->unk10.m.vy = sp20->unk10.m.vy + 8;
 }

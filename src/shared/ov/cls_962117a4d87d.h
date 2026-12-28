@@ -26,7 +26,7 @@ void SHARED_FN(void *arg0) {
         sp.u70 = (u16)((Unkstruct_801202A0 *)arg0)->unk70;
         sp.zero1A = 0;
         sp.unk1E = ((Unkstruct_801202A0 *)arg0)->unk68->unkC.u;
-        sp.unk20 = ((Unkstruct_801202A0 *)arg0)->blkDC.w[0];
+        sp.unk20 = ((Unkstruct_801202A0 *)arg0)->unkDC.val;
         sp.unk1C = 0x7FFF;
         func_8012C51C(&sp, (s32)arg0);
     }

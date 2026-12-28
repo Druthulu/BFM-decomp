@@ -5,8 +5,8 @@ void SHARED_FN(Unkstruct_801202A0 *param_1) {
 
     param_1->unk44.w.unk48 = 0xC000;
     v1 = param_1->unk64;
-    param_1->unk20.m->head.unk10.w.unk12.u =
-        v1->unk20.m->head.unk10.w.unk12.u;
+    param_1->unk20.m->head.unk10.m.vy =
+        v1->unk20.m->head.unk10.m.vy;
     guess_UpdateActorModelMatrix(param_1);
     guess_SetForwardVelocity(param_1, 0x20000);
     param_1->unk2 = 4;

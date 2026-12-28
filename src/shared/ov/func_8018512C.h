@@ -8,16 +8,16 @@ void func_8018512C(Unkstruct_801202A0 *p) {
         Unkstruct_800B5BD8 *q2;
         if (D_801E873C == 0) {
             q = p->unk20.s;
-            q->head.unk10.w.unk12.s = q->head.unk10.w.unk12.u + D_801E874C;
+            q->head.unk10.m.vy = q->head.unk10.m.vy + D_801E874C;
         } else {
             q2 = p->unk20.s;
-            q2->head.unk10.w.unk12.s = q2->head.unk10.w.unk12.u + 0x80;
+            q2->head.unk10.m.vy = q2->head.unk10.m.vy + 0x80;
         }
     }
     ((void (*)(void *))func_80185F8C)(p);
     a0 = func_80185D58(p);
     if (a0 != 0) {
-        p->blkDC.f.unkDC.i.hi = a0;
+        p->unkDC.i.hi = a0;
     }
     {
         s32 idx;
@@ -29,7 +29,7 @@ void func_8018512C(Unkstruct_801202A0 *p) {
         t = (idx >= 0x10) ? (0x1F - idx) : idx;
         idx = t << 2;
         q = p->unk20.s;
-        q->head.unk10.w.unk14.s = -0x420 - idx;
+        q->head.unk10.m.vz = -0x420 - idx;
     }
     if (p->unkC.i.hi.s < (s32)(s16)guess_g_PlayerPosZ + 0x80) {
         func_8012DB84();
@@ -40,10 +40,10 @@ void func_8018512C(Unkstruct_801202A0 *p) {
         Unkstruct_800B5BD8 *q2;
         if (D_801E873C == 0) {
             q = p->unk20.s;
-            q->head.unk10.w.unk12.s = q->head.unk10.w.unk12.u + D_801E874C;
+            q->head.unk10.m.vy = q->head.unk10.m.vy + D_801E874C;
         } else {
             q2 = p->unk20.s;
-            q2->head.unk10.w.unk12.s = q2->head.unk10.w.unk12.u + 0x80;
+            q2->head.unk10.m.vy = q2->head.unk10.m.vy + 0x80;
         }
     }
     if (func_80185C48(p, 1) != 0) {
@@ -54,9 +54,9 @@ void func_8018512C(Unkstruct_801202A0 *p) {
         p->unk44.w.unk48 = 0;
         p->unk44.w.unk44 = 0;
         p->unk14.val = 0;
-        q->head.unk10.w.unk14.s = -0x400;
+        q->head.unk10.m.vz = -0x400;
         func_80187354(p);
-        func_8018623C((p->blkDC.f.unkDC.i.hi != 0x100) ? 0x4D7 : 0x4DE, 0);
+        func_8018623C((p->unkDC.i.hi != 0x100) ? 0x4D7 : 0x4DE, 0);
         func_8018623C(0x4DF, 0x107F);
         p->unk2 = p->unk2 - 1;
     }

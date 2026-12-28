@@ -10,7 +10,7 @@ void SHARED_FN(Ent_80164930_80164930 *a0, s32 a1)
     func_800126C4(a1, a0->unk60.s);
     func_800123F0(a1, a0->unk64.s);
     func_80012558(a1, a0->unk62.s);
-    func_80012558(a1, q->unk10.w.unk12.s);
-    func_800126C4(a1, q->unk10.w.unk10.s);
-    func_800123F0(a1, q->unk10.w.unk14.s);
+    func_80012558(a1, q->unk10.m.vy);
+    func_800126C4(a1, q->unk10.m.vx);
+    func_800123F0(a1, q->unk10.m.vz);
 }

@@ -4,13 +4,13 @@ void SHARED_FN(Unkstruct_80126B58 *a0) {
     s16 yaw;
 
     func_80149020(a0);
-    yaw = model->head.unk10.w.unk12.s;
-    model->head.unk10.w.unk12.s = a0->unk244.u;
+    yaw = model->head.unk10.m.vy;
+    model->head.unk10.m.vy = a0->unk244.u;
     guess_SetVelocityFromMoveVector(a0);
     guess_ApplyVelocity(a0);
     guess_AddVertSpeed(a0, engData_801887C0[a0->unkF2.s].next);
     guess_ApplyVertSpeed(a0);
-    model->head.unk10.w.unk12.s = yaw;
+    model->head.unk10.m.vy = yaw;
     if (a0->unk234.val == 0) {
         if (a0->unk34 >= 0) {
             if ((a0->unkB8.u & 0x8000) != 0) {

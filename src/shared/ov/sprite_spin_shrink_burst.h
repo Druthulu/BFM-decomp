@@ -8,8 +8,8 @@ void SHARED_FN(Unkstruct_8011D030 *a0) {
     } else {
         spr->head.unk4.s &= 0x7FFFFFFF;
     }
-    v = (spr->head.unk10.w.unk12.u + 0x80) & 0xFFF;
-    spr->head.unk10.w.unk12.u = v;
+    v = (spr->head.unk10.m.vy + 0x80) & 0xFFF;
+    spr->head.unk10.m.vy = v;
     if (v == 0 || v == 0x800) {
         if (a0->unk24.w.unk24.s != 0) {
             a0->unk24.w.unk24.s--;

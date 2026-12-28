@@ -12,7 +12,7 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern u8 D_80126B5C;
+extern s32 D_80126B5C;
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 
@@ -402,7 +402,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 
 /* --- copied VERBATIM from the TU (src/ov_SC03_002/ov_SC03_002_jr_8017AE2C.c) --- */
-extern u8 D_80126B5C; extern s16 aD80126B5C_s __asm__("D_80126B5C");   /* TU line 361 */
+extern s32 D_80126B5C;
 
 /* --- project-standard engine-core prototype (src/shared/engine_core.h DEFINE_func_8012B6D4);
        NOT declared in this TU, so no conflict. --- */

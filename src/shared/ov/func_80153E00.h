@@ -48,7 +48,7 @@ LAB_EC8:
     uVar3 = t >> 0xc;
     if ((((u16)uVar3 != 0) && (((u16)uVar3 & param_1->unkDF) == 0)) &&
         (iVar4 = param_1->unkDE.u - 1, param_1->unkDE.u = (u8)iVar4, (u8)iVar4 == 0)) {
-        ((void (*)(void *))func_80153C18)(param_1);
+        func_80153C18(param_1);
     }
     param_1->unkDF = (u8)uVar3;
     if (D_80127518 == 0) {

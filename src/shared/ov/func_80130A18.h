@@ -15,6 +15,6 @@ void func_80130A18(Unkstruct_801202A0 *a0) {
     b2[2] = a0->unkC.i.hi.u;
     if ((func_80133784(0x11, b1, (s32)b2) & 0x6000) != 0) {
         a0->unkC1 = 0x11;
-        a0->extE.kMAIN_012_80130A18.unkAC = 0x78;
+        a0->unkAC = 0x78;
     }
 }

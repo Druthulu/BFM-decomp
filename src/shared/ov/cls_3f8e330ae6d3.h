@@ -8,5 +8,5 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         *(u8 *)((char *)a0 + 0xfe) = 2;
         *(u8 *)((char *)a0 + 0xfd) = 0;
         *(u8 *)((char *)a0 + 0xff) = 4;
-        a0->blkDC.f.unkDC.i.lo = 0;
+        a0->unkDC.i.lo = 0;
     }

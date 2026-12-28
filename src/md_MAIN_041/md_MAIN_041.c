@@ -83,7 +83,7 @@ void func_800CB028(Ent_80164930_80164930 *a0) {
         s0->head.unk18.w.unk1C.u = 0x2000;
         s0->head.unk18.w.unk1A.u = 0x2000;
         s0->head.unk18.w.unk18.u = 0x2000;
-        s0->head.unk10.w.unk12.u = s2->unk20.m->head.unk10.w.unk12.u;
+        s0->head.unk10.m.vy = s2->unk20.m->head.unk10.m.vy;
         guess_TransformPosByObjMatrix(s2, (u8 *)a0 + 4);
         func_80146DE8((s32 *)a0, 0, 0, 0xFFE80000);
         guess_SetWaitTimer_2((s32 *)a0, 0x3C);

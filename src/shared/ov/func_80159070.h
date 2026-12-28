@@ -6,7 +6,7 @@ void func_80159070(Unkstruct_80126B58 *a0) {
     s32 v;
     u8 *tbl;
     obj = a0->unk20.h;
-    obj->unk10.w.unk12.u = (obj->unk10.w.unk12.u + 0x16) & 0xFFF;
+    obj->unk10.m.vy = (obj->unk10.m.vy + 0x16) & 0xFFF;
     r = guess_GetTextWindowResult(a0->unk198);
     a0->unk244.s = r;
     if ((s16)r != 0) {

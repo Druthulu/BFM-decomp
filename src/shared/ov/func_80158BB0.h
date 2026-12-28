@@ -7,7 +7,7 @@ void func_80158BB0(Unkstruct_80126B58 *arg0) {
     guess_SetAnimScript(arg0, &D_800D58D8);
     guess_SetTexAnim(arg0, 0x16);
     arg0->unk234.val = 0xE30000;
-    arg0->unk20.h->unk10.w.unk10.s = 0;
+    arg0->unk20.h->unk10.m.vx = 0;
     guess_ClearTiltVectors(arg0);
     func_801474D8(arg0);
     func_801472C8(arg0);

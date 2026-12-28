@@ -4,7 +4,7 @@ file	count
 src/800.c	98
 src/800_b.c	3
 src/800_b_2.c	54
-src/800_c.c	45
+src/800_c.c	43
 src/boot.c	16
 src/md_MAIN_001/md_MAIN_001.c	5
 src/md_MAIN_003/md_MAIN_003.c	2
@@ -2253,7 +2253,7 @@ src/ov_SC06_016/ov_SC06_016_jr_8016AB6C.c	12
 src/ov_SC06_016/ov_SC06_016_jr_80171B4C.c	1
 src/ov_SC06_016/ov_SC06_016_jr_801734BC.c	10
 src/ov_SC06_016/ov_SC06_016_jr_8017AE2C.c	5
-src/ov_SC06_016/ov_SC06_016_jr_8017C8D0.c	27
+src/ov_SC06_016/ov_SC06_016_jr_8017C8D0.c	26
 src/ov_SC06_016/ov_SC06_016_jr_801816DC.c	6
 src/ov_SC06_016/ov_SC06_016_jr_801839D0.c	10
 src/ov_SC06_018/ov_SC06_018_after.c	6

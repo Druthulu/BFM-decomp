@@ -2,6 +2,6 @@
 void SHARED_FN(Unkstruct_801202A0 *arg0) {
     if (arg0->unk72 & 0x4000) {
         arg0->unk2 = 9;
-        arg0->extD.kcls_43c2c594289f.unk100 = 3;
+        arg0->unk100.h = 3;
     }
 }

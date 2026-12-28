@@ -26,7 +26,7 @@ extern s32 D_8011F9D0;
 extern s32 D_80127090;
 extern s32 D_80127094;
 extern s32 D_80127098;
-s32 func_8012EF70(s32 a0, Vec3s *a1);
+s32 func_8012EF70(SVECTOR *a0, Vec3s *a1);
 extern s32 guess_TestGameFlag(s32 a0);
 extern void func_801577C8(Unkstruct_80126B58 *);
 extern s16 D_80078EB8;
@@ -1271,7 +1271,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 
 #define SHARED_FN func_80162CC4
-#include "../shared/multi/cls_767854057419.h"
+#include "../shared/multi/cls_767854057419_80164930.h"
 #undef SHARED_FN
 
 #include "../shared/ov/func_80162CCC.h"

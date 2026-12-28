@@ -16,15 +16,15 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         }
     }
 
-    if (a0->blkDC.f.unkDC.val != 0) {
-        a0->blkDC.f.unkDC.val = a0->blkDC.f.unkDC.val - 0x8000;
+    if (a0->unkDC.val != 0) {
+        a0->unkDC.val = a0->unkDC.val - 0x8000;
         w = (u16)a0->unkFC.h + 0x200;
         a0->unkFC.h = w;
         v = rsin((s16)w);
         if (v < 0) {
             v = -v;
         }
-        a0->unk50.w.unk52 = -(s16)(v * a0->blkDC.f.unkDC.val >> 0x1C);
+        a0->unk50.w.unk52 = -(s16)(v * a0->unkDC.val >> 0x1C);
     }
 
     if (a0->unk98 == 0) {

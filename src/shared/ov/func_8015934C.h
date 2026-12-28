@@ -11,5 +11,5 @@ void func_8015934C(Unkstruct_80126B58 *arg0) {
         guess_g_EventSubStep += 1;
     }
     temp_v1 = arg0->unk20.h;
-    temp_v1->unk10.w.unk12.u = (u16) ((temp_v1->unk10.w.unk12.u + 0x16) & 0xFFF);
+    temp_v1->unk10.m.vy = (u16) ((temp_v1->unk10.m.vy + 0x16) & 0xFFF);
 }

@@ -289,12 +289,12 @@ void func_8017C18C(s32 *a0) {
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-void func_8017C2A4(void *a0) {
+void func_8017C2A4(Unkstruct_80126B58 *a0) {
     func_8014706C(a0);
     guess_SetAnim((s32)a0, 0x24);
     guess_SetTexAnim((s32)a0, 0x1D);
     func_80171A1C((u8 *)a0);
-    KR_AS(void, func_8017C338)((s32)a0);
+    func_8017C338(a0);
 }
 
 #define SHARED_FN func_8017C2F4
@@ -303,6 +303,6 @@ void func_8017C2A4(void *a0) {
 
 
 #define SHARED_FN func_8017C338
-#include "../shared/multi/cls_767854057419.h"
+#include "../shared/multi/cls_767854057419_80126B58.h"
 #undef SHARED_FN
 

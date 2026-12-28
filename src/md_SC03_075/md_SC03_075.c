@@ -225,13 +225,13 @@ void func_801EFCD0(Unkstruct_801202A0 *a0) {
 
     if (v1 < 0xC8) {
         s32 v0 = ((s32 (*)(void))func_801877C0)();
-        a0->blkDC.f.extC.kSC03_075_801EFB84.unkE4 = D_801F0594[v0];
+        a0->extC.kSC03_075_801EFB84.unkE4 = D_801F0594[v0];
     } else if (v1 < 0x384) {
         s32 v0 = func_80187890();
-        a0->blkDC.f.extC.kSC03_075_801EFB84.unkE4 = D_801F05A8[v0];
+        a0->extC.kSC03_075_801EFB84.unkE4 = D_801F05A8[v0];
     } else {
         s32 v0 = func_80187904();
-        a0->blkDC.f.extC.kSC03_075_801EFB84.unkE4 = D_801F05C4[v0];
+        a0->extC.kSC03_075_801EFB84.unkE4 = D_801F05C4[v0];
         func_80187960();
     }
 }
@@ -305,8 +305,8 @@ void func_801EFF54(Unkstruct_801202A0 *param_1) {
         s32 v0 = func_8012BA10((s32)param_1, 0x10);
         s32 cur;
         s32 target;
-        param_1->unk20.m->head.unk10.w.unk12.u =
-            (param_1->unk20.m->head.unk10.w.unk12.u + v0) & 0xFFF;
+        param_1->unk20.m->head.unk10.m.vy =
+            (param_1->unk20.m->head.unk10.m.vy + v0) & 0xFFF;
         cur = param_1->unk90;
         target = D_801F0658[param_1->unk70];
         if (cur != target) {
@@ -318,8 +318,8 @@ void func_801EFF54(Unkstruct_801202A0 *param_1) {
         s32 v0 = func_8012BA10((s32)param_1, 0x10);
         s32 cur;
         s32 target;
-        param_1->unk20.m->head.unk10.w.unk12.u =
-            (param_1->unk20.m->head.unk10.w.unk12.u + v0) & 0xFFF;
+        param_1->unk20.m->head.unk10.m.vy =
+            (param_1->unk20.m->head.unk10.m.vy + v0) & 0xFFF;
         cur = param_1->unk90;
         target = D_801F064C[param_1->unk70];
         if (cur != target) {
@@ -328,11 +328,11 @@ void func_801EFF54(Unkstruct_801202A0 *param_1) {
         break;
     }
     case 2: {
-        s32 v0 = guess_GetAngleStepToward(param_1->unk20.m->head.unk10.w.unk12.s, 0x600, 8);
+        s32 v0 = guess_GetAngleStepToward(param_1->unk20.m->head.unk10.m.vy, 0x600, 8);
         s32 cur;
         s32 target;
-        param_1->unk20.m->head.unk10.w.unk12.u =
-            (param_1->unk20.m->head.unk10.w.unk12.u + v0) & 0xFFF;
+        param_1->unk20.m->head.unk10.m.vy =
+            (param_1->unk20.m->head.unk10.m.vy + v0) & 0xFFF;
         cur = param_1->unk90;
         target = D_801F064C[param_1->unk70];
         if (cur != target) {

@@ -14,7 +14,7 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern u8 D_80126B5C;
+extern s32 D_80126B5C;
 extern s32 guess_TestGameFlag(s32 a0);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32);
@@ -117,7 +117,7 @@ void func_8017E7FC(void *a0)
         return;
     }
     func_8001C2C4(v0);
-    ((Unkstruct_8001C9D0 *)*(s32 *)((s32)s0 + 0x20))->head.unk10.w.unk10.u = 0x400;
+    ((Unkstruct_8001C9D0 *)*(s32 *)((s32)s0 + 0x20))->head.unk10.m.vx = 0x400;
     guess_UpdateActorModelMatrix((s32)s0);
     arr[1] = 0;
     arr[0] = 0;
@@ -129,7 +129,7 @@ void func_8017E7FC(void *a0)
 }
 
 extern s32 guess_TestGameFlag(s32 a0);
-extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
+extern s32 D_80126B5C;
 
 void func_8017E8B0(void *a0) {
     s32 v1;
@@ -145,10 +145,10 @@ void func_8017E8B0(void *a0) {
     guess_ClearVelocityAndSetGravity((s32)a0);
     guess_StartActorSequence((s32)a0, (s32)&D_801A7F4C);
     v1 = ((Unkstruct_801202A0 *)a0)->unk20.p;
-    CAST_WIDTH(s32, (s32)a0, 4) = aD80126B5C_w;
+    CAST_WIDTH(s32, (s32)a0, 4) = D_80126B5C;
     CAST_WIDTH(s32, (s32)a0, 8) = D_80126B60;
     CAST_WIDTH(s32, (s32)a0, 0xC) = D_80126B64;
-    ((Unkstruct_8001C9D0 *)v1)->head.unk10.w.unk12.u = 0xF00;
+    ((Unkstruct_8001C9D0 *)v1)->head.unk10.m.vy = 0xF00;
     guess_UpdateActorModelMatrix((s32)a0);
     guess_SetVelocityXZFromLocal(a0, &D_801892FC);
     ((Unkstruct_801202A0 *)a0)->unk1C = 6;
@@ -261,8 +261,6 @@ void func_8017EBD0(void *a0) {
 /* identical layout to SVECTOR_8016E7C8 (src/shared/engine_types.h) */
 
 void func_8017EC98(SVEC_8017EC98 *p0, SVEC_8017EC98 *p1) {
-    /* conform to the TU's file-scope canon (`extern void func_8012EF70(s32, s32);`)
-       and read the GTE flag through a cast at the call — the §138 "use is cast" lane. */
 
     SVEC_8017EC98 prev;
     SVEC_8017EC98 cur;
@@ -571,12 +569,12 @@ void func_8017FB24(s32 param_1)
         return;
     }
     guess_InitModelObject(v0, (s32)D_801BFCB4);
-    ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk12.u = 0xE00;
+    ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.m.vy = 0xE00;
     guess_StartActorSequence(param_1, (s32)&D_80189440);
     ((Unkstruct_801202A0 *)param_1)->unk68->unkC.s = 0x7FFF;
     ((Unkstruct_801202A0 *)param_1)->unk58 = (s32)D_80189540 | 0x40000000;
     ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C = 0x800;
-    ((Unkstruct_801202A0 *)param_1)->unkD4.p = func_801788B8(param_1, func_8017FCD0);
+    ((Unkstruct_801202A0 *)param_1)->unkD0.w.unkD4.p = func_801788B8(param_1, func_8017FCD0);
     ((Unkstruct_801202A0 *)param_1)->unk2 = (s16)((Unkstruct_801202A0 *)param_1)->unk2 + 1;
 }
 
@@ -848,7 +846,7 @@ int param_1;
     u64 vec;
     u32 out;
 
-    func_800139C8(((Unkstruct_80126B58 *)param_1)->unk20.m->head.unk10.w.unk12.s, D_80189838, &vec);
+    func_800139C8(((Unkstruct_80126B58 *)param_1)->unk20.m->head.unk10.m.vy, D_80189838, &vec);
     func_80013E94(&vec, &out);
     out |= 0x80000000;
     if ((guess_g_FrameCounter & 3) == 0) {
@@ -1173,7 +1171,7 @@ void func_80180F1C(void *a0) {
         ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = 0;
     }
 
-    ((Unkstruct_801202A0 *)a0)->unkD4.p = func_801788B8(a0, func_8018118C);
+    ((Unkstruct_801202A0 *)a0)->unkD0.w.unkD4.p = func_801788B8(a0, func_8018118C);
 }
 
 #define SHARED_FN func_80181054
@@ -1189,11 +1187,11 @@ void func_80181090(s32 param_1) {
     v &= 0xFF;
     guess_SetGameFlag(0xDE, 1);
     if (v == 0) {
-        ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC03_002_80181054.unkE4 = (s32)&D_801A9EE0;
+        ((Unkstruct_801202A0 *)param_1)->extC.kSC03_002_80181054.unkE4 = (s32)&D_801A9EE0;
     } else if (v & 1) {
-        ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC03_002_80181054.unkE4 = (s32)&D_801A9F5C;
+        ((Unkstruct_801202A0 *)param_1)->extC.kSC03_002_80181054.unkE4 = (s32)&D_801A9F5C;
     } else {
-        ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC03_002_80181054.unkE4 = (s32)&D_801A9FFC;
+        ((Unkstruct_801202A0 *)param_1)->extC.kSC03_002_80181054.unkE4 = (s32)&D_801A9FFC;
     }
     v = v + 1;
     if ((v & 0xFF) == 0) {

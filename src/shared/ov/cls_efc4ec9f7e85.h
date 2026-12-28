@@ -4,7 +4,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     s32 v0;
     s32 *s0_ptr;
     u16 sp[8];
-    s0_ptr = (s32 *)a0->blkDC.f.unkDC.p;
+    s0_ptr = (s32 *)a0->unkDC.p;
     v0 = guess_AllocModelObject();
     a0->unk20.val = v0;
     if (v0 == 0) {
@@ -19,6 +19,6 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     sp[2] = a0->unkC.i.hi.u;
     func_800D20C0(&sp[0], &sp[4], 0);
     func_800D23D0(&sp[4]);
-    a0->unk20.h->unk10.w.unk12.s = sp[5] + 0x800;
+    a0->unk20.h->unk10.m.vy = sp[5] + 0x800;
     a0->unk2 += 1;
 }

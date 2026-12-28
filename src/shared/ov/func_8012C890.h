@@ -27,7 +27,7 @@ s32 func_8012C890(s32 a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2) {
     dst->unkFC.h = src->unkE.u;
     v10 = src->unk10;
     dst->unk78 = &engData_80182418;
-    dst->blkDC.f.unkDC.val = v10;
+    dst->unkDC.val = v10;
 
     {
         u16 *pc;
@@ -83,7 +83,7 @@ s32 func_8012C890(s32 a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2) {
         if (o->unk0.u == 1) {
             s16 c = src->unkC.s;
             if (c != 0x7FFF) {
-                o->unk10.w.unk12.s = c;
+                o->unk10.m.vy = c;
             }
         }
     }

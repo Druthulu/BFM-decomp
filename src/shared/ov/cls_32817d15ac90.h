@@ -9,12 +9,12 @@ s32 a0;
     sp18 = ((Unkstruct_801202A0 *)a0)->unk20.val;
     ret = rcos((((Unkstruct_801202A0 *)a0)->unk1C << 9) >> 4);
     ((Unkstruct_8001C9D0 *)sp18)->head.unk18.w.unk18.s = ((Unkstruct_8001C9D0 *)sp18)->head.unk18.w.unk1A.s = ((Unkstruct_8001C9D0 *)sp18)->head.unk18.w.unk1C.s = ret * 2;
-    if (((Unkstruct_801202A0 *)a0)->extD.kSC02_026_8017E130.unk100 <= ((Unkstruct_8001C9D0 *)sp18)->head.unk18.w.unk18.s) {
-        ((Unkstruct_8001C9D0 *)sp18)->head.unk18.w.unk18.s = ((Unkstruct_8001C9D0 *)sp18)->head.unk18.w.unk1A.s = ((Unkstruct_8001C9D0 *)sp18)->head.unk18.w.unk1C.s = ((Unkstruct_801202A0 *)a0)->extD.kSC02_026_8017E130.unk100;
+    if (((Unkstruct_801202A0 *)a0)->unk100.h <= ((Unkstruct_8001C9D0 *)sp18)->head.unk18.w.unk18.s) {
+        ((Unkstruct_8001C9D0 *)sp18)->head.unk18.w.unk18.s = ((Unkstruct_8001C9D0 *)sp18)->head.unk18.w.unk1A.s = ((Unkstruct_8001C9D0 *)sp18)->head.unk18.w.unk1C.s = ((Unkstruct_801202A0 *)a0)->unk100.h;
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = ((Elem52_801B5094 *)*(s32 *)(a0 + 0x78))->unk2;
         ((Unkstruct_801202A0 *)a0)->unk76 = *(u16 *)((Unkstruct_801202A0 *)a0)->unk78;
-        ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC02_026_8017E130.unkE0 &= ~1;
+        ((Unkstruct_801202A0 *)a0)->unkE0.val &= ~1;
         if (!((u16)((Unkstruct_801202A0 *)a0)->unk70 & 1)) {
             ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk2C.u &= ~0x10;
         }

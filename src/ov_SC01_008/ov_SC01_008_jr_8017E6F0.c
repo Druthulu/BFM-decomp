@@ -157,7 +157,7 @@ s32 func_8017E6F0(s32 param_1, s32 param_2) {
  * on a long list, the blinking scroll arrows above and below it.  Returns the next free packet. */
 
 
-SPRT *func_8017E93C(SPRT *p, void *pos, s16 idx, Unkstruct_8018893C *box, s32 color) {
+SPRT *func_8017E93C(SPRT *p, DVECTOR *pos, s16 idx, Unkstruct_8018893C *box, s32 color) {
     extern u8 guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
     extern s8 guess_g_MenuPanelSizes[][2]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     s32 rows = D_80115138[idx];
@@ -175,8 +175,8 @@ SPRT *func_8017E93C(SPRT *p, void *pos, s16 idx, Unkstruct_8018893C *box, s32 co
     } else {
         row = (guess_g_MenuPanelCursors[idx * 2] - guess_g_MenuPanelScrollTops[idx]) << 1;
     }
-    p->x0 = ((u16 *)pos)[row] - 8;
-    p->y0 = ((u16 *)pos)[row + 1];
+    p->x0 = (&pos->vx)[row] - 8;
+    p->y0 = (&pos->vx)[row + 1];
     p->w = p->h = 8;
     addPrim(&guess_g_FrontOrderingTables[*(volatile u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org[2], p);
     p++;

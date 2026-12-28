@@ -6,16 +6,16 @@ extern u16 guess_g_HudHpPanelY; // Names ledger: config/names.tsv guess_g_HudHpP
 void func_80176D00(s32 a0) {
     u8 *arr = (u8 *)&guess_g_HudState;
     u8 *base;
-    s32 tmp;
+    Sp_80175DA8 *tmp;
     s32 a1v, a2v;
     if (D_8011F7B1 != 0) {
         return;
     }
     base = arr + (s16)a0 * 4;
-    tmp = *(s32 *)(base + 0x20) + 0x14;
-    *(s32 *)(base + 0x38) = tmp;
+    tmp = *(Sp_80175DA8 **)(base + 0x20) + 1;
+    *(Sp_80175DA8 **)(base + 0x38) = tmp;
     a1v = (s16)(guess_g_HudHpPanelX - 0x17);
     a2v = (s16)(guess_g_HudHpPanelY + 0x65);
     D_8011F81E = D_80078EA6;
-    *(s32 *)(base + 0x40) = func_80178004(tmp, a1v, a2v) - 0x14;
+    *(Sp_80175DA8 **)(base + 0x40) = func_80178004(tmp, a1v, a2v) - 1;
 }

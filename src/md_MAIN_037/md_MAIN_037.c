@@ -95,8 +95,8 @@ void func_800CB09C(Ent_80164930_80164930 *a0) {
     a0->unk20.p = iVar2;
     if (iVar2 != 0) {
         guess_InitModelObjectKind3(iVar2, (s32)&D_800CB61C);
-        uVar1 = iVar1->unk20.m->head.unk10.w.unk12.u;
-        iVar2->head.unk10.w.unk12.u = uVar1;
+        uVar1 = iVar1->unk20.m->head.unk10.m.vy;
+        iVar2->head.unk10.m.vy = uVar1;
         guess_TransformPosByObjMatrix(iVar1, (u8 *)a0 + 4);
         func_80146DE8((s32 *)a0, 0, 0xFFF40000, 0xFFE80000);
         guess_SetWaitTimer_2((s32 *)a0, 0x3C);
@@ -139,7 +139,7 @@ alloc:
     if (spr != 0) {
         func_8001CB6C((u8 *)spr, (s32)D_800CB628, 0x1A0, 0x100);
         spr->head.unk24.b.unk27.u = 0x1B;
-        spr->head.unk10.w.unk10.u = 0x400;
+        spr->head.unk10.m.vx = 0x400;
         guess_SetWaitTimer_2((s32 *)a0, 0x20);
         for (t = 0; t < 4; t++) {
             guess_SpawnSmallObject(0x45, a0, a0->unk4.i.hi.s, a0->unk8.i.hi.s,

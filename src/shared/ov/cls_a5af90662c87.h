@@ -7,9 +7,9 @@ void SHARED_FN(s32 a0) {
     guess_ApplyAccelAndVelocity(a0);
     s0 = (u8 *)a0;
 
-    s0->unk20.m->head.unk10.w.unk10.u += (u16)s0->unkFC.h;
-    s0->unk20.m->head.unk10.w.unk12.u += (u16)s0->unkFE.h;
-    s0->unk20.h->unk10.w.unk14.u += s0->extD.kcls_a5af90662c87.unk100;
+    s0->unk20.m->head.unk10.m.vx += (u16)s0->unkFC.h;
+    s0->unk20.m->head.unk10.m.vy += (u16)s0->unkFE.h;
+    s0->unk20.h->unk10.m.vz += s0->unk100.h;
 
     val1 = s0->unk64->unk8.i.hi.s;
     val2 = s0->unk8.i.hi.s;

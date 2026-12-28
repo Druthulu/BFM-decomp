@@ -1,7 +1,7 @@
 /* turns, and sets D_80115214 higher the nearer the player is; a hit listed in engData_801947B4 ends the state, the player coming near starts a script, unless a game variable stops it. SHARED_SLOT sets the glow. The including site defines SHARED_FN and SHARED_SLOT. */
 void SHARED_FN(Unkstruct_801202A0 *a0) {
     extern s16 D_80115214;
-    extern u8 D_80126B5C;
+    extern s32 D_80126B5C;
     Unkstruct_8001C9D0 *model = a0->unk20.m;
     s16 found;
     s32 vol;
@@ -17,7 +17,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
                 break;
             }
         }
-        vol = func_80013328(&a0->unk4.val, (s32 *)&D_80126B5C);
+        vol = func_80013328(&a0->unk4.val, &D_80126B5C);
         if (vol < 0x800) {
             vol = 0x44 - ((vol >> 5) & 0x38);
         } else {
@@ -27,7 +27,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
             D_80115214 = vol;
         }
     }
-    model->head.unk10.w.unk12.u += 0x20;
+    model->head.unk10.m.vy += 0x20;
     SHARED_SLOT(a0, rand() & 0xF);
     if (a0->unk5C.h.unk5E != 0) {
         for (i = 0; (u16)i < 8; i++) {

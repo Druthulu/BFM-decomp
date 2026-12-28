@@ -614,7 +614,7 @@ L474:
             }
             func_8002D59C(D_80183C68[((Unkstruct_801202A0 *)a0)->unk70], vol,
                           ((Unkstruct_801202A0 *)a0)->unk70 & 0xFFFF);
-            ((Unkstruct_801202A0 *)a0)->extD.kSC03_010_8017E3B8.unk100 = 1;
+            ((Unkstruct_801202A0 *)a0)->unk100.h = 1;
         }
     }
 
@@ -678,9 +678,9 @@ void func_8017E744(s32 a0)
     v1 = D_80183C0C[((Unkstruct_801202A0 *)a0)->unk70];
     ((Unkstruct_801202A0 *)a0)->unkFC.h = (v1 & 0xF000) >> 12;
     ((Unkstruct_801202A0 *)a0)->unkFE.h = v1 & 0xF;
-    ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = v1 & 0xFF0;
+    ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.m.vy = v1 & 0xFF0;
     if (((Unkstruct_801202A0 *)a0)->unkFE.h == 2) {
-        ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk10.u = 0x100;
+        ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.m.vx = 0x100;
     }
     guess_UpdateActorModelMatrix(a0);
     st.f1 = 0;
@@ -695,7 +695,7 @@ void func_8017E744(s32 a0)
 void func_8017E848(int param_1)
 {
     func_8017E3B8();
-    if (((Unkstruct_801202A0 *)param_1)->extD.kSC03_010_8017E660.unk102 != 0 && ((Unkstruct_801202A0 *)param_1)->extD.kSC03_010_8017E660.unk100 == 0) {
+    if (((Unkstruct_801202A0 *)param_1)->extD.kSC03_010_8017E660.unk102 != 0 && ((Unkstruct_801202A0 *)param_1)->unk100.h == 0) {
         func_8002D59C(4, D_80183C68[((Unkstruct_801202A0 *)param_1)->unk70], CAST_SIGN(u16, param_1, 0x70));
     }
 }
@@ -842,11 +842,11 @@ void func_8017EDD8(void) {
 void func_8017EE30(void) {
     s32 v0 = func_8012E544(0xC7);
     if (v0 != 0) {
-        if (((Unkstruct_801202A0 *)v0)->blkDC.f.unkDC.val != 0) {
-            guess_ZeroMemory((void *)((Unkstruct_801202A0 *)v0)->blkDC.f.unkDC.val, 0x38);
+        if (((Unkstruct_801202A0 *)v0)->unkDC.val != 0) {
+            guess_ZeroMemory((void *)((Unkstruct_801202A0 *)v0)->unkDC.val, 0x38);
         }
-        if (((Unkstruct_801202A0 *)v0)->blkDC.f.extC.kSC03_010_8017EE30.unkE0 != 0) {
-            guess_ZeroMemory((void *)((Unkstruct_801202A0 *)v0)->blkDC.f.extC.kSC03_010_8017EE30.unkE0, 0x38);
+        if (((Unkstruct_801202A0 *)v0)->unkE0.val != 0) {
+            guess_ZeroMemory((void *)((Unkstruct_801202A0 *)v0)->unkE0.val, 0x38);
         }
         ((Unkstruct_801202A0 *)v0)->unk2 = 0;
     }
@@ -918,7 +918,7 @@ void func_8017F090(s32 param_1) {
         func_8001CB6C((u8 *)v0, (s32)D_80183D4C, 0x2F0, 0x198);
         v1 = ((Unkstruct_801202A0 *)param_1)->unk68->unkC.u;
         v0->head.unk24.b.unk27.u = 0x3C;
-        v0->head.unk10.w.unk12.u = v1;
+        v0->head.unk10.m.vy = v1;
         func_8012AD50((void *)param_1);
     }
 }

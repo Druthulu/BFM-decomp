@@ -3,7 +3,7 @@
 #include "ov_SC03_107.h"
 
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
-s32 func_8012EF70(s32 a0, Vec3s *a1);
+s32 func_8012EF70(SVECTOR *a0, Vec3s *a1);
 
 // @class: other
 // @unstuck(P36): none — MATCH

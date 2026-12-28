@@ -24,7 +24,7 @@ void func_80158638(Unkstruct_80126B58 *a0) {
     if (ag_PlayerHp_u != 0) {
         return;
     }
-    if (((s16)KR_AS(s32, func_80159464)(a0) <= 0 || (s16)KR_AS(s32, func_80159464)(a0) >= 6) &&
+    if (((s16)func_80159464(a0) <= 0 || (s16)func_80159464(a0) >= 6) &&
         func_8014C98C() == 0 && func_800D0F8C(0xA) != 0) {
         func_801599A4(a0);
         ((void (*)(void *))func_8016F0E4)(a0);

@@ -24,7 +24,7 @@ void func_800CAE44(Unkstruct_80126B58 *a0) {
 #include "common.h"
 
 void func_800CAEC0(Unkstruct_80126B58 *a0) {
-    if (func_80165910() == 0) {
+    if (func_80165910(a0) == 0) {
         func_801655E4(a0);
     }
     guess_SpawnSmallObjectAtOrigin(0x35, a0, 0, 0);
@@ -219,7 +219,7 @@ s32 func_800CB6D4(Ent_80164930_80164930 *a0) {
     a0->unkC.i.hi.s = v0;
 
     v0 = ratan2(a0->unk4.i.hi.s - (s16)a0->unk44.h.unk44, (s16)a0->unk44.h.unk46 - a0->unk8.i.hi.s);
-    s1->unk10.w.unk14.u = (v0 - 0x200) & 0xFFF;
+    s1->unk10.m.vz = (v0 - 0x200) & 0xFFF;
 
     {
         s32 f50 = a0->f50.val;

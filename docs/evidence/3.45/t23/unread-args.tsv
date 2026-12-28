@@ -1,0 +1,34 @@
+callee	verdict	old	new	binaries	evidence	attempts
+func_8001AA98	landed	void (void)	void (const char *)	main	md_MAIN_007:0x800CF070 addiu $a0, $a0, -0x1204	2: own header (registry refuses one member), SHARED_ARGS
+func_8001D388	landed	void (Unkstruct_800B5BD8 *param_1)	void (Unkstruct_800B5BD8 *, s32 *)	main	main:0x8001D208 addiu $a1, $sp, 0x10	1
+func_80021050	landed	void (void)	void (GsF_LIGHT *)	main	main:0x80020208 lw $a0, 0xD0($sp)	2: union member before GsF_LIGHT was defined (ERR), typedef moved ahead
+func_800CB428	landed	void (void *a0)	void (Unkstruct_80126B58 *, u16 *, u16 *)	md_MAIN_031	md_MAIN_031:0x800CB0E4 addu $a2, $s0, $zero; $a1 too: md_MAIN_031:0x800CB2E4's block, addiu $a1, $sp, 0x10	1
+func_800CB4AC	landed	void (void)	void (Ent_80164930_80164930 *)	md_MAIN_022	md_MAIN_022:0x800CB148 addu $a0, $s0, $zero	1
+func_800CD6D4	landed	void (void)	void (Ent_80164930_80164930 *, Poly12Obj *)	md_MAIN_043	md_MAIN_043:0x800CD540 addu $a1, $s3, $zero; $a0 too: addu $a0, $s1, $zero before md_MAIN_043:0x800CD53C	2: own header (registry refuses one member), SHARED_ARGS
+func_801A2C88	landed	void (void)	void (Unkstruct_801202A0 *)	md_SC07_004	md_SC07_004:0x801A2574 addu $a0, $s1, $zero	1
+func_801A2CA4	landed	void (void)	void (Unkstruct_801202A0 *)	md_SC07_004	md_SC07_004:0x801A257C addu $a0, $s1, $zero	1
+func_80142A80	landed	void (void)	void (Unkstruct_801202A0 *)	all 141 ov_* (engine)	ov_MAIN_012:0x80142A68 addu $a0, $s0, $zero	1
+func_80149FA8	landed	void (void)	void (Unkstruct_80126B58 *)	all 141 ov_* (engine)	ov_MAIN_012:0x80159CCC addu $a0, $s0, $zero	1
+func_8014B2F8	landed	void (void)	void (Unkstruct_80126B58 *)	all 141 ov_* (engine)	ov_MAIN_012:0x8014B2B4 addiu $a0, $a0, 0x6B58; the other 142 sites forward the caller's own $a0, still in its register (ov_MAIN_012:0x8014B16C, md_MAIN_022:0x800CAEF4)	1
+func_8014B33C	landed	void (void)	void (Unkstruct_80126B58 *)	all 141 ov_* (engine)	md_MAIN_030:0x800CAEF0 addu $a0, $s0, $zero; the 141 sites in func_8014B310 forward its $a0 untouched, and all 4 callers of func_8014B310 set $a0 (ov_SC01_077:0x8014B2E0 0x80151558 0x80153FA0 0x80153FF8)	1
+func_8014B4C4	landed	void (void)	void (Unkstruct_80126B58 *)	all 141 ov_* (engine)	ov_MAIN_012:0x8014B178 addu $a0, $s0, $zero	1
+func_8014BEC0	landed	void (void)	void (Unkstruct_80126B58 *)	all 141 ov_* (engine)	ov_MAIN_012:0x801595DC addu $a0, $s2, $zero; the one other site forwards the caller's own $a0 (ov_SC06_029:0x8017E4A0)	1
+func_80151878	landed	void (void)	void (Unkstruct_80126B58 *)	all 141 ov_* (engine)	ov_MAIN_012:0x80151828 addu $a0, $s0, $zero	1
+func_80153C18	landed	void (void)	void (Unkstruct_80126B58 *)	all 141 ov_* (engine)	ov_MAIN_012:0x801516D8 addu $a0, $s0, $zero	1
+func_80159464	landed	int (void)	s32 (Unkstruct_80126B58 *)	all 141 ov_* (engine)	ov_MAIN_012:0x801586B4 addu $a0, $s0, $zero	1
+func_8015E588	landed	void (void)	void (Unkstruct_80126B58 *)	all 141 ov_* (engine)	ov_MAIN_012:0x8015E2D0 addu $a0, $s0, $zero	1
+func_80162CC4	landed	void (void)	void (Ent_80164930_80164930 *)	all 141 ov_* (engine)	ov_MAIN_012:0x80162B9C addu $a0, $s0, $zero	1
+func_80165910	landed	int (void)	s32 (Unkstruct_80126B58 *)	all 141 ov_* (engine)	md_MAIN_017:0x800CAED8 addu $a0, $s0, $zero; the other 7 sites forward the caller's own $a0 (md_MAIN_018:0x800CAF3C)	1
+func_80171238	landed	void (void)	void (Unkstruct_80126B58 *)	all 141 ov_* (engine)	ov_MAIN_012:0x80171220 addu $a0, $s0, $zero	1
+func_8017C338	landed	void (void)	void (Unkstruct_80126B58 *)	ov_SC01_005 ov_SC01_006	ov_SC01_005:0x8017C2DC addu $a0, $s0, $zero	1
+func_8017DF04	landed	void (void)	void (Unkstruct_80126948 *)	ov_SC07_007	ov_SC07_007:0x8017D718 addu $a0, $s1, $zero; the other site forwards the caller's own $a0 (ov_SC07_007:0x8017DAB4)	1
+func_8017E70C	landed	void (void)	void (Unkstruct_801202A0 *)	ov_SC07_010	ov_SC07_010:0x8017E3B0 addu $a0, $s0, $zero	1
+func_80180930	landed	void (void)	void (Unkstruct_801202A0 *)	ov_SC02_028	ov_SC02_028:0x80180918 addu $a0, $s0, $zero	1
+func_80181224	landed	void (void)	void (Unkstruct_801202A0 *)	ov_SC07_010	ov_SC07_010:0x80180D54 addu $a0, $s0, $zero	1
+func_801813D0	landed	void (void)	void (Unkstruct_801202A0 *)	ov_SC07_010	ov_SC07_010:0x8018137C addu $a0, $s0, $zero	1
+func_80181DEC	landed	void (s16 *param_1)	void (s16 *, s32)	ov_SC02_031	ov_SC02_031:0x80181BE8 addu $a1, $s0, $zero	1
+func_80181E38	landed	void (s32 a0)	void (s32, s32)	ov_SC07_007	ov_SC07_007:0x80181C34 lw $a1, 0x79B0($a1)	1
+func_80182828	landed	void (void)	void (Unkstruct_801202A0 *)	ov_SC02_027	ov_SC02_027:0x80182810 addu $a0, $s0, $zero	1
+func_80182CB4	landed	void (void)	void (Unkstruct_80126B58 *)	ov_SC02_000 ov_SC02_003	ov_SC02_000:0x80182A9C addu $a0, $s0, $zero; SC03_104 has its own function there, untouched; the class's third member func_8017E898 has no argument (ov_SC02_005:0x80181090, bare nop after a call)	2: own header (left the other member alone), SHARED_ARGS
+func_801860F4	landed	int (s16 *arg0)	s32 (Unkstruct_801202A0 *, s16)	ov_SC02_005	ov_SC02_005:0x80185F34 sra $a1, $a1, 16	1
+func_80186BB8	landed	void (void)	void (Unkstruct_801202A0 *)	ov_SC02_005	ov_SC02_005:0x801826C0 addu $a0, $s0, $zero	1

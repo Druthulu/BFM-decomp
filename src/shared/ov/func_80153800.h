@@ -24,7 +24,7 @@ ret0:
         func_80015954(base, (s32)s1 + 4);
         memcpy((void *)((s32)s1 + 0x88), (void *)base, 8);
         memcpy((void *)((s32)s1 + 0x90), (void *)((s32)s1 + 0x88), 8);
-        s1->unk20.h->unk10.w.unk12.s = D_80126DB6;
+        s1->unk20.h->unk10.m.vy = D_80126DB6;
         return 0;
     }
     {

@@ -43,7 +43,7 @@ void func_801818E8(s32 param_1, s32 param_2) {
         CAST_WIDTH(s16, param_1, 0xDC) = (func_8012B864(param_1) + 0x800) & 0xFFF;
         break;
     case 5:
-        pd = (s32)D_800D3918;
+        pd = (s32)&D_800D3918;
         *(s16 *)&stack[4] = CAST_WIDTH(s32, param_1, 0x10) >> 8;
         *(s16 *)&stack[5] = CAST_WIDTH(s32, param_1, 0x18) >> 8;
         q = func_8012B70C((s16 *)pd, &D_801152B0);
@@ -62,7 +62,7 @@ void func_80181ABC(s32 a0, void* _arg1, s32 _arg2, s32 _arg3)
 
     ((Unkstruct_801202A0 *)s0)->unk76 = 0;
 
-    if (((Unkstruct_801202A0 *)s0)->blkDC.f.extC.kSC04_000_80180FBC.unkE4 == 0) {
+    if (((Unkstruct_801202A0 *)s0)->extC.kSC04_000_80180FBC.unkE4 == 0) {
         p20a = ((Unkstruct_801202A0 *)s0)->unk20.p;
         ((Unkstruct_801202A0 *)s0)->unkC1 = 0;
         ((Unkstruct_801202A0 *)s0)->unk2 = 1;
@@ -73,8 +73,8 @@ void func_80181ABC(s32 a0, void* _arg1, s32 _arg2, s32 _arg3)
             CAST_WIDTH(s16, s0, 0x5E) = 0;
             ((Unkstruct_801202A0 *)s0)->unk5C.h.unk5C = 0;
             CAST_WIDTH(s16, p20b, 0x14) = 0;
-            ((Unkstruct_8001C9D0 *)p20b)->head.unk10.w.unk12.u = 0;
-            ((Unkstruct_8001C9D0 *)p20b)->head.unk10.w.unk10.u = 0;
+            ((Unkstruct_8001C9D0 *)p20b)->head.unk10.m.vy = 0;
+            ((Unkstruct_8001C9D0 *)p20b)->head.unk10.m.vx = 0;
         }
 
         {
@@ -704,7 +704,7 @@ void func_80182DE8(s32 param_1) {
             }
         } else {
             ((Unkstruct_801202A0 *)param_1)->unk2 = 5;
-            ((Unkstruct_801202A0 *)param_1)->extD.kSC04_000_80182DAC.unk100 = ((Unkstruct_801202A0 *)param_1)->unk64->unk36;
+            ((Unkstruct_801202A0 *)param_1)->unk100.h = ((Unkstruct_801202A0 *)param_1)->unk64->unk36;
             ((void (*)(s32, void *))guess_StartActorSequence)(param_1, D_8019D7F0);
         }
     }
@@ -735,7 +735,7 @@ void func_80182F5C(void *a0) {
 
     s16 mode;
 
-    if (((Unkstruct_801202A0 *)a0)->extD.kSC04_000_80182DAC.unk100 != ((Unkstruct_801202A0 *)a0)->unk64->unk36) {
+    if (((Unkstruct_801202A0 *)a0)->unk100.h != ((Unkstruct_801202A0 *)a0)->unk64->unk36) {
         ((void (*)(void))guess_FreeActor)();
         return;
     }

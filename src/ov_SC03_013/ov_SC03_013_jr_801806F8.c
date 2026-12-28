@@ -4,7 +4,7 @@
 
 
 typedef void (*Handler)(struct Entry_8016E95C *);
-extern u8 D_80126B5C;
+extern s32 D_80126B5C;
 static inline void bandsetup(SVECTOR2 *o, SVECTOR2 *out);
 
 void func_801806F8(void *a0)
@@ -23,33 +23,33 @@ void func_801806F8(void *a0)
             return;
         case 1:
             ((Unkstruct_801202A0 *)a1)->unk2 = 2;
-            ((Unkstruct_801202A0 *)a1)->blkDC.f.unkDC.val = 0;
-            ((Unkstruct_801202A0 *)a1)->blkDC.f.extC.kSC03_010_8017F7E0.unkE2 = -0x16D;
+            ((Unkstruct_801202A0 *)a1)->unkDC.val = 0;
+            ((Unkstruct_801202A0 *)a1)->unkE0.i.hi = -0x16D;
             break;
         case 2:
             ((Unkstruct_801202A0 *)a1)->unk2 = 3;
-            ((Unkstruct_801202A0 *)a1)->blkDC.f.unkDC.val = 0;
-            ((Unkstruct_801202A0 *)a1)->blkDC.f.extC.kSC03_010_8017F7E0.unkE2 = -0x361;
+            ((Unkstruct_801202A0 *)a1)->unkDC.val = 0;
+            ((Unkstruct_801202A0 *)a1)->unkE0.i.hi = -0x361;
             break;
         case 3:
             ((Unkstruct_801202A0 *)a1)->unk2 = 4;
-            ((Unkstruct_801202A0 *)a1)->blkDC.f.unkDC.val = 0;
-            ((Unkstruct_801202A0 *)a1)->blkDC.f.extC.kSC03_010_8017F7E0.unkE2 = -0x561;
+            ((Unkstruct_801202A0 *)a1)->unkDC.val = 0;
+            ((Unkstruct_801202A0 *)a1)->unkE0.i.hi = -0x561;
             break;
         case 4:
             ((Unkstruct_801202A0 *)a1)->unk2 = 7;
-            ((Unkstruct_801202A0 *)a1)->blkDC.f.unkDC.val = 0x800;
-            ((Unkstruct_801202A0 *)a1)->blkDC.f.extC.kSC03_010_8017F7E0.unkE2 = -0x16D;
+            ((Unkstruct_801202A0 *)a1)->unkDC.val = 0x800;
+            ((Unkstruct_801202A0 *)a1)->unkE0.i.hi = -0x16D;
             break;
         case 5:
             ((Unkstruct_801202A0 *)a1)->unk2 = 6;
-            ((Unkstruct_801202A0 *)a1)->blkDC.f.unkDC.val = 0x800;
-            ((Unkstruct_801202A0 *)a1)->blkDC.f.extC.kSC03_010_8017F7E0.unkE2 = -0x361;
+            ((Unkstruct_801202A0 *)a1)->unkDC.val = 0x800;
+            ((Unkstruct_801202A0 *)a1)->unkE0.i.hi = -0x361;
             break;
         case 6:
             ((Unkstruct_801202A0 *)a1)->unk2 = 5;
-            ((Unkstruct_801202A0 *)a1)->blkDC.f.unkDC.val = 0x800;
-            ((Unkstruct_801202A0 *)a1)->blkDC.f.extC.kSC03_010_8017F7E0.unkE2 = -0x561;
+            ((Unkstruct_801202A0 *)a1)->unkDC.val = 0x800;
+            ((Unkstruct_801202A0 *)a1)->unkE0.i.hi = -0x561;
             break;
         default:
             return;
@@ -60,7 +60,7 @@ void func_801806F8(void *a0)
 
 void func_80180818(void *a0)
 {
-    extern u8 D_80126B5C; extern s16 aD80126B5C_s __asm__("D_80126B5C");
+    extern s32 D_80126B5C;
     void **p;
     s32 s0;
     s32 v1;
@@ -84,7 +84,7 @@ void func_80180818(void *a0)
         p = &D_801AD3D8;
         *p = 0;
         D_801AD3E0 = 0;
-        v1 = func_8012B6D4((s16 *)p, &aD80126B5C_s);
+        v1 = func_8012B6D4((s16 *)p, (s16 *)&D_80126B5C);
         if (v1 >= 0x801) {
             v1 = 0x1000 - v1;
         }

@@ -3,7 +3,7 @@
 void func_8018C038(Unkstruct_801202A0 *arg0) {
     Unkstruct_801202A0 *s0 = (s32 *)arg0;
     s32 v0, v1;
-    s0->unkCC.a->extE.kSC04_018_8018B660.unkB0 = 2;
+    s0->unkCC.a->unkB0 = 2;
     v0 = func_80184BAC(6, 0x12);
     if (v0 != 0) {
         v1 = 1;

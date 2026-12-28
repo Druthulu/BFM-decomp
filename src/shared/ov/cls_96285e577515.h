@@ -3,5 +3,5 @@
 void SHARED_FN(arg0)
 void *arg0;
 {
-    guess_g_PlayerModelPtr->head.unk10.w.unk10.s = 0;
+    guess_g_PlayerModelPtr->head.unk10.m.vx = 0;
 }

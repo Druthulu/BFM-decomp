@@ -16,7 +16,7 @@
  * will compile.
  */
 
-extern s32 D_80078F10;
+extern s32 D_80078F10[5];
 
 s32 func_80035270(Unkstruct_80034DFC *arg0) {
     u8 result[8];
@@ -46,7 +46,7 @@ s32 func_80035270(Unkstruct_80034DFC *arg0) {
         arg0->unk7 = 0;
         arg0->unk3 = 17;
         if (arg0->unkC == 0) return 1;
-        queue = &D_80078F10;
+        queue = D_80078F10;
         if (arg0->unk2C + 1 != queue[0]) {
             for (i = 1; i < 5; i++) {
                 if (queue[i] == arg0->unk2C + 1) break;
@@ -54,7 +54,7 @@ s32 func_80035270(Unkstruct_80034DFC *arg0) {
             if (i == 5) return 1;
             if (i < D_8006AEE8) {
                 for (n = 0; i < D_8006AEE8; i++, n++)
-                    (&D_80078F10)[n] = (&D_80078F10)[i];
+                    D_80078F10[n] = D_80078F10[i];
                 D_8006AEE8 = n;
             }
         }
@@ -342,7 +342,7 @@ void func_800359B0(Unkstruct_80034DFC *arg0) {
     }
 }
 
-extern s32 D_80078F10;
+extern s32 D_80078F10[5];
 extern s32 D_800C7D30[];
 
 s32 func_80035C4C(Unkstruct_80034DFC *arg0) {
@@ -438,7 +438,7 @@ s32 func_80035C4C(Unkstruct_80034DFC *arg0) {
             func_8003EDE8(0, 0, 0);
             func_80043704(9, 0);
             D_8007620C = 0;
-            D_80078F10 = 0;
+            D_80078F10[0] = 0;
         } else {
             if (D_8007610C == 0) {
                 return 0;
@@ -453,7 +453,7 @@ s32 func_80035C4C(Unkstruct_80034DFC *arg0) {
             func_8003621C();
             func_8003EDE8(0, 0, 0);
             D_8007620C = 0;
-            D_80078F10 = 0;
+            D_80078F10[0] = 0;
             if (D_80076214 != 0) {
                 return 1;
             }
@@ -1117,9 +1117,9 @@ int StreamLoadStateMachine(int arg0, void *loc, int n) {
 }
 #endif
 
-extern s32 D_80078F10;
+extern s32 D_80078F10[5];
 
-void func_80036AF8(CdlLOC *loc, s32 flags) { extern union { s32 w; s16 h[2]; } aD80078F10_u[] __asm__("D_80078F10");
+void func_80036AF8(CdlLOC *loc, s32 flags) {
     Unkstruct_80034DFC req;
     s16 mode;
     s16 idx;
@@ -1165,8 +1165,8 @@ void func_80036AF8(CdlLOC *loc, s32 flags) { extern union { s32 w; s16 h[2]; } a
         }
         if ((b & 0xF) == 1) {
             for (i = 0; i < D_8006AEE8; i++) {
-                func_80034DFC(aD80078F10_u[i].h[0]);
-                aD80078F10_u[i].w = 0;
+                func_80034DFC((s16)D_80078F10[i]);
+                D_80078F10[i] = 0;
             }
             D_8006AEE8 = 0;
         }
@@ -1189,24 +1189,24 @@ void func_80036AF8(CdlLOC *loc, s32 flags) { extern union { s32 w; s16 h[2]; } a
     req.unk28 = (s32)func_80036FB0;
     ret = func_80034CF0((u8 *)&req);
     if (ret != 0) {
-        (&D_80078F10)[D_8006AEE8] = ret;
+        D_80078F10[D_8006AEE8] = ret;
         D_8006AEE8 = D_8006AEE8 + 1;
     }
     D_800A4F1A = 1;
 }
 
-extern s32 D_80078F10;
+extern s32 D_80078F10[5];
 
 void func_80036D24(void) {
     s32 v0 = D_8006AEE8;
-    D_80078F10 = 0;
+    D_80078F10[0] = 0;
     if (v0 < 2) {
         D_8006AEE8 = 0;
         D_800A4F1A = 0;
     }
 }
 
-extern s32 D_80078F10; 
+extern s32 D_80078F10[5]; 
 
 void func_80036D58(s16 arg0)
 {
@@ -1223,7 +1223,7 @@ void func_80036D58(s16 arg0)
         if (D_8006AEE8 != 0) {
             i = 0;
             if (D_8006AEE8 > 0) {
-                p = &D_80078F10;
+                p = D_80078F10;
                 do {
                     func_80034DFC((s16)*p);
                     i++;
@@ -1242,7 +1242,7 @@ void func_80036D58(s16 arg0)
         req.unk28 = (s32)func_80036FB0;
         r = func_80034CF0((u8 *)&req);
         n = D_8006AEE8;
-        (&D_80078F10)[n] = r;
+        D_80078F10[n] = r;
         if (r != 0) {
             D_8006AEE8 = n + 1;
         }
@@ -1267,25 +1267,25 @@ void func_80036EE8(void) {
     D_800A4F1A = 0;
 }
 
-extern s32 D_80078F10;
+extern s32 D_80078F10[5];
 
-void func_80036F18(void) { extern union { s32 w; s16 h[2]; } aD80078F10_u[] __asm__("D_80078F10");
+void func_80036F18(void) {
     s32 i;
 
     if (D_8006AEE8 != 0) {
         D_800C6D28 = D_800A63E8;
         for (i = 0; i < D_8006AEE8; i++) {
-            func_80034DFC(aD80078F10_u[i].h[0]);
-            aD80078F10_u[i].w = 0;
+            func_80034DFC((s16)D_80078F10[i]);
+            D_80078F10[i] = 0;
         }
         D_8006AEE8 = 0;
     }
 }
 
-extern s32 D_80078F10;
+extern s32 D_80078F10[5];
 
 void func_80036F98(void) {
-    D_80078F10 = 0;
+    D_80078F10[0] = 0;
     D_8006AEE8 = 0;
 }
 
@@ -1293,8 +1293,8 @@ void func_80036FB0(s32 arg0, s32 arg1) {
     s32 i;
 
     for (i = 0; i < D_8006AEE8; i++) {
-        if ((&D_80078F10)[i] == arg0) {
-            (&D_80078F10)[i] = arg1;
+        if (D_80078F10[i] == arg0) {
+            D_80078F10[i] = arg1;
         }
     }
 }

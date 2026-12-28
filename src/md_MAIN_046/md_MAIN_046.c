@@ -61,7 +61,7 @@ void func_800CCD50(Unkstruct_80126B58 *a0) {
     s0 = (s32)a0;
     guess_SetAnimScript((s32 *)s0, (s32)&D_800CE010);
     v0 = s0->unk20.m;
-    v1 = v0->head.unk10.w.unk12.u;
+    v1 = v0->head.unk10.m.vy;
     s0->unk246.u = 0x200;
     s0->unk244.u = v1;
     guess_ClearMoveVector(s0);
@@ -246,7 +246,7 @@ void func_800CD288(Unkstruct_80126B58 *arg0) {
     s1 = (u8 *) arg0->unk20.h;
     if (KR_AS(s32, guess_IsDirectionHeld)() != 0) {
         guess_ClearMoveVector(arg0);
-        s1->unk10.w.unk12.s = func_80148D44(arg0);
+        s1->unk10.m.vy = func_80148D44(arg0);
         guess_AddMoveVectorThenSetVelocity(arg0, 0, 0, -0xC000);
 
         arg0->unk234.val += arg0->unk10.val;
@@ -371,7 +371,7 @@ s32 func_800CD494(void *a0) {
     v0 = v0 + v1;
     v0 = v0 & 0xFFF;
     s0->unk244.u = v0;
-    s1->unk10.w.unk12.u = v0;
+    s1->unk10.m.vy = v0;
     if (s0->unk246.s == 0) {
         func_801599A4((void *)s0);
         func_80159B3C((void *)s0);
@@ -432,7 +432,7 @@ void func_800CD708(Ent_80164930_80164930 *param_1)
     param_1->unk60.s = 0;
 
     iVar1 = s0->unk20.h;
-    D_800CE8D4 = func_80012ABC(D_800CE8D4, iVar1->unk10.w.unk12.s, 0xA);
+    D_800CE8D4 = func_80012ABC(D_800CE8D4, iVar1->unk10.m.vy, 0xA);
 
     func_8014ACC0(s0, 1);
     if (func_80161A30(s0) != 0) {
@@ -454,7 +454,7 @@ void func_800CD7D8(Ent_80164930_80164930 *a0) {
         s0->head.unk18.w.unk1A.s = 0;
         s0->head.unk18.w.unk18.s = 0;
         func_800CD96C(a0);
-        D_800CE8D4 = s2->unk20.m->head.unk10.w.unk12.u;
+        D_800CE8D4 = s2->unk20.m->head.unk10.m.vy;
         guess_NextStep((void *)a0);
     } else {
         guess_FreeObjectAndSubObject_26(a0);
@@ -487,7 +487,7 @@ void func_800CD884(Unkstruct_80126B58 *arg0) {
     t2 = s0->unk18.w.unk18.u;
     s0->unk18.w.unk1C.u = t2;
     s0->unk18.w.unk1A.u = t2;
-    s0->unk10.w.unk12.u += 0x1C7;
+    s0->unk10.m.vy += 0x1C7;
     func_800CD96C((s32)arg0);
 }
 
@@ -588,13 +588,13 @@ void func_800CDCA8(Ent_80164930_80164930 *arg0) {
         if ((rand() & 0x1F) == 0) {
             guess_SetWaitTimer_2((s32 *)arg0, (rand() & 0x1F) | 0x20);
         }
-        val = ptr->unk10.w.unk12.u;
+        val = (u16)ptr->unk10.m.vy;
         val += 0x38;
     } else {
-        val = ptr->unk10.w.unk12.u;
+        val = (u16)ptr->unk10.m.vy;
         val += 0x155;
     }
-    ptr->unk10.w.unk12.u = val & 0xFFF;
+    ptr->unk10.m.vy = val & 0xFFF;
 }
 
 void func_800CDD34(Ent_80164930_80164930 *param_1)
@@ -622,10 +622,10 @@ void func_800CDD9C(Ent_80164930_80164930 *param_1) {
         iVar2->head.unk4.u = iVar2->head.unk4.u | 0x50000000;
         guess_TransformPosByObjMatrix(iVar1, (u8 *)param_1 + 4);
         d = D_800CE8D4;
-        x = iVar1->unk20.m->head.unk10.w.unk10.u;
-        iVar2->head.unk10.w.unk12.u = d;
-        iVar2->head.unk10.w.unk10.u = x;
-        iVar2->head.unk10.w.unk14.u = iVar1->unk20.m->head.unk10.w.unk14.u;
+        x = iVar1->unk20.m->head.unk10.m.vx;
+        iVar2->head.unk10.m.vy = d;
+        iVar2->head.unk10.m.vx = x;
+        iVar2->head.unk10.m.vz = iVar1->unk20.m->head.unk10.m.vz;
         param_1->unk60.u = iVar1->unk100.u;
         param_1->unk62.u = iVar1->unk102.u;
         param_1->unk64.u = iVar1->unk104.u;

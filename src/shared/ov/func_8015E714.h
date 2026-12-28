@@ -20,7 +20,7 @@ void func_8015E714(Unkstruct_80126B58 *a0) {
             }
             guess_CopyVec3HighHalves((u8 *)s0 + 0x4, (s32 *)sp18);
             sp18[3] = 0;
-            guess_PostActorEvent(s0, 0x1C, 0, sp18, a0->unk20.h->unk10.w.unk12.s);
+            guess_PostActorEvent(s0, 0x1C, 0, sp18, a0->unk20.h->unk10.m.vy);
             a0->unk18C = 0;
         }
     }

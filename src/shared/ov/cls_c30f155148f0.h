@@ -2,6 +2,6 @@
     void SHARED_FN(Unkstruct_801202A0 *a0) {
         a0->unkFC.h = 0;
         a0->unkFE.h = 0;
-        a0->extD.kcls_c30f155148f0.unk100 = 0;
+        a0->unk100.h = 0;
         ((void (*)(void))func_8012AD50)();
     }

@@ -24,7 +24,7 @@ void func_800CAE34(Unkstruct_80126B58 *a0) {
 void func_800CAEB0(Unkstruct_80126B58 *a0) {
     func_801599A4(a0);
     func_800CAF6C(a0);
-    if (KR_AS(s32, func_80165910)(a0) == 0) {
+    if (func_80165910(a0) == 0) {
         func_801655E4((s32)a0);
     }
     func_8016629C(a0);

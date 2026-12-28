@@ -22,6 +22,6 @@ void SHARED_FN(void *a0)
     st = e->unk70;
     e->unk1C = r + 0x2D;
     if (st == 0x18 && o != 0) {
-        o->unk20.m->head.unk10.w.unk12.u = 0x400;
+        o->unk20.m->head.unk10.m.vy = 0x400;
     }
 }

@@ -334,7 +334,7 @@ void func_8017D5B0(void) {
 
 #include "common.h"
 
-void func_8017D684(s32 a0) {
+void func_8017D684(Unkstruct_80126948 *a0) {
     u8 *base = D_801274E8;
     Blk8_80133CD4 buffer;
 
@@ -342,7 +342,7 @@ void func_8017D684(s32 a0) {
     buffer = CAST_WIDTH(Blk8_80133CD4, base, 8);
     ((void (*)(void *, void *))func_8017DAE8)((void *)a0, &buffer);
     CAST_WIDTH(Blk8_80133CD4, base, 8) = buffer;
-    ((void (*)(void *))func_8017DF04)((void *)a0);
+    func_8017DF04(a0);
     func_8017DC20((void *)a0, base, base + 8);
 }
 
@@ -367,12 +367,12 @@ void func_8017D684(s32 a0) {
 
 #include "common.h"
 
-void func_8017D86C(void *a0) {
+void func_8017D86C(Unkstruct_80126948 *a0) {
     u8 *s1 = D_801274E8;
 
     *(Blk8 *)s1 = *(Blk8 *)D_80186A08;
 
-    KR_AS(void, func_8017DF04)(a0);
+    func_8017DF04(a0);
     func_8017DC20(a0, s1, s1 + 8);
 }
 
@@ -404,8 +404,8 @@ void func_8017D86C(void *a0) {
 
 #include "common.h"
 
-void func_8017DAA8(void *a0) {
-    KR_AS(void, func_8017DF04)(a0);
+void func_8017DAA8(Unkstruct_80126948 *a0) {
+    func_8017DF04(a0);
     func_8017DC20(a0, D_80186A10, D_80186A18);
 }
 
@@ -478,7 +478,7 @@ void func_8017DC20(void *param_1, void *param_2, void *param_3) {
 #include "../shared/ov/cls_001ead61eeb5.h"
 #undef SHARED_FN
 
-void func_8017DF04(void)
+void func_8017DF04(Unkstruct_80126948 *a0)
 {
     short sVar1;
     int iVar2;
@@ -2221,7 +2221,7 @@ void func_80180C6C(s32 param_1)
 
     s0 = ((Unkstruct_801202A0 *)param_1)->unk20.p;
     if (func_80180F84() == 0x18) {
-        ((Unkstruct_8001C9D0 *)s0)->head.unk10.w.unk12.u = 0xC00;
+        ((Unkstruct_8001C9D0 *)s0)->head.unk10.m.vy = 0xC00;
         CAST_WIDTH(s32, s0, 4) &= 0x7FFFFFFF;
         ((Unkstruct_8001C9D0 *)s0)->head.unk2C.u |= 0x10;
         func_8017D5B0();
@@ -2239,7 +2239,7 @@ void func_80180CE8(void *a0) {
     CAST_WIDTH(s16, s0, 0x1C) = 0xB33;
     ((Unkstruct_8001C9D0 *)s0)->head.unk18.w.unk1A.u = 0xB33;
     ((Unkstruct_8001C9D0 *)s0)->head.unk18.w.unk18.u = 0xB33;
-    ((Unkstruct_8001C9D0 *)s0)->head.unk10.w.unk12.u = (((Unkstruct_8001C9D0 *)s0)->head.unk10.w.unk12.u + ret) & 0xFFF;
+    ((Unkstruct_8001C9D0 *)s0)->head.unk10.m.vy = (((Unkstruct_8001C9D0 *)s0)->head.unk10.m.vy + ret) & 0xFFF;
     if ((s16)ret == 0) {
         func_8012AD50(a0);
     }
@@ -2328,7 +2328,7 @@ void func_80180EC8(s32 param_1)
 
 
 void func_80180F38(void *a0) {
-    ((Unkstruct_8001C9D0 *)*(s32 *)((s32)a0 + 0x20))->head.unk10.w.unk12.u = *(u16 *)(((Unkstruct_801202A0 *)*(s32 *)((s32)a0 + 0x64))->unk20.p + 0x12);
+    ((Unkstruct_8001C9D0 *)*(s32 *)((s32)a0 + 0x20))->head.unk10.m.vy = *(u16 *)(((Unkstruct_801202A0 *)*(s32 *)((s32)a0 + 0x64))->unk20.p + 0x12);
 }
 
     void func_80180F54(void) {
@@ -2541,7 +2541,7 @@ void func_80181494(s32 a0, u16 *arg1, void *a2)
 
 
 void func_80181524(s32 *a0, s32 a1) {
-    ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC07_007_801802BC.unkF4 = a1;
+    ((Unkstruct_801202A0 *)a0)->extC.kSC07_007_801802BC.unkF4 = a1;
 }
 
 s32 func_8018152C(s32 a0) {
@@ -2550,7 +2550,7 @@ s32 func_8018152C(s32 a0) {
     if (((s32 (*)(s32, u16 *))guess_DistSqXZToPoint)(a0, (u16 *)s1) < 0x101) {
         goto ret1;
     }
-    ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = guess_YawToPoint((void *)(a0 + 4), (void *)s1);
+    ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.m.vy = guess_YawToPoint((void *)(a0 + 4), (void *)s1);
     guess_SetForwardVelocity(a0, CAST_MISALIGNED(s16, s1, 3) << 16);
     guess_ApplyAccelAndVelocity(a0);
     ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - 8;
@@ -2585,7 +2585,7 @@ s16 func_80181614_body(s32 param_1, s32 param_2)
 
     s0 = *(s32 *)(param_1 + 0x20);
     ret = guess_GetAngleStepToward(CAST_SIGN(s16, s0, 0x12), (s16)param_2, 4);
-    ((RenderHead *)s0)->unk10.w.unk12.u = (((RenderHead *)s0)->unk10.w.unk12.u + ret) & 0xFFF;
+    ((RenderHead *)s0)->unk10.m.vy = (((RenderHead *)s0)->unk10.m.vy + ret) & 0xFFF;
     return (ret << 16) == 0;
 }
 
@@ -2837,10 +2837,10 @@ void func_80181B28(s32 a0) {
  *       the aliased object keeps the folded `lui %hi` / `lw %lo(..)` pair.
  *       (The TU's own idiom, cf. `aB9A02` in func_80181F4C.)
  *
- * §195-A: func_80181E38 is called with TWO arguments here even though the TU
- * defines it as `void func_80181E38(s32)`; the unspecified-parameter-list
- * declaration below is C89-compatible with that definition and is what puts
- * D_801C79B0 in $a1 at both call sites.
+ * func_80181E38 takes D_801C79B0 as its second argument, like func_80181E50 and
+ * func_80181ED4, and ignores it: both call sites set $a1 (3.45 T23).
+ *
+ *
  */
 
 extern s32 vD_801C79A0 __asm__("D_801C79A0"); /* §5a cross-jump barrier */
@@ -2865,8 +2865,8 @@ s32 func_80181B8C(void) {
         }
         if (p[0] <= D_801C799C) {
             D_801C79AC = p[1];
-            KR_AS(void, func_80181E38)(0, D_801C79B0);
-            KR_AS(void, func_80181E38)(1, D_801C79B0);
+            func_80181E38(0, D_801C79B0);
+            func_80181E38(1, D_801C79B0);
             D_801C79A0 = D_801C79A0 + 1;
         }
         return 0;
@@ -2937,7 +2937,7 @@ void func_80181DFC(s32 arg0) {
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-void func_80181E38(s32 a0) {
+void func_80181E38(s32 a0, s32 a1) {
     D_801C7994[a0] = 0;
 }
 
@@ -3372,7 +3372,7 @@ void func_80182B50(s32 a0) {
 
 void func_80182BA8(s32 a0) {
     u8 *p = CAST_SIGN(u8 *, a0, 0x20);
-    ((RenderHead *)p)->unk10.w.unk12.u = ((RenderHead *)p)->unk10.w.unk12.u - 0x2D;
+    ((RenderHead *)p)->unk10.m.vy = ((RenderHead *)p)->unk10.m.vy - 0x2D;
     if (func_80171A88(a0) != 0) {
         func_80180F94(0x18);
         func_80171928((void *)a0);

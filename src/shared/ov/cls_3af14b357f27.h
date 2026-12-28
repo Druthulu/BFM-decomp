@@ -4,7 +4,7 @@ void SHARED_FN(void *a0, void *a1) {
     ((Unkstruct_80126B58 *)a0)->unk4.i.hi.s = *(u16 *)((s32)a1 + 0x0);
     ((Unkstruct_80126B58 *)a0)->unk8.i.hi.s = *(u16 *)((s32)a1 + 0x2);
     ((Unkstruct_80126B58 *)a0)->unkC.i.hi.s = *(u16 *)((s32)a1 + 0x4);
-    ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.w.unk10.u = *(u16 *)((s32)a1 + 0x6);
-    ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.w.unk12.u = *(u16 *)((s32)a1 + 0x8);
-    ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.w.unk14.u = *(u16 *)((s32)a1 + 0xA);
+    ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.m.vx = *(u16 *)((s32)a1 + 0x6);
+    ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.m.vy = *(u16 *)((s32)a1 + 0x8);
+    ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.m.vz = *(u16 *)((s32)a1 + 0xA);
 }

@@ -6,7 +6,7 @@ void SHARED_FN(s32 a0, s32 a1, s32 a2) {
     for (i = 0; i < 0x60; i++) {
         if (p->unk0 == 0x6B) {
             p->unk70 = a2;
-            p->unkD4.val = a0;
+            p->unkD0.w.unkD4.val = a0;
             p->unkD8.val = a1;
             return;
         }

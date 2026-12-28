@@ -409,8 +409,8 @@ void func_8017DCD0(s32 param_1)
     s16 sVar1;
     u16 uVar2;
 
-    ((RenderHead *)*(s32 *)(param_1 + 0x20))->unk10.w.unk14.u =
-        ((RenderHead *)*(s32 *)(param_1 + 0x20))->unk10.w.unk14.u + (u16)((Unkstruct_801202A0 *)param_1)->unkFC.h;
+    ((RenderHead *)*(s32 *)(param_1 + 0x20))->unk10.m.vz =
+        ((RenderHead *)*(s32 *)(param_1 + 0x20))->unk10.m.vz + (u16)((Unkstruct_801202A0 *)param_1)->unkFC.h;
 
     obj = (s32)&guess_g_PlayerPosY;
     /* §137 zero-byte barrier: closes the $s2<->$s3 REGALLOC-PERM. global.c:allocno_compare
@@ -517,7 +517,7 @@ void func_8017E080(void *a0) {
 
         ((Unkstruct_801202A0 *)a0)->unk2 = CAST_SIGN(u16, (s32)a0, 0x2) + 1;
         guess_ClearVelocityAndSetGravity(a0);
-        ((Unkstruct_801202A0 *)a0)->extE.kSC06_011_8017F09C.unkAE = -1;
+        ((Unkstruct_801202A0 *)a0)->unkAE = -1;
     }
 }
 
@@ -597,7 +597,7 @@ void *a0;
 {
     if (guess_InitActorModel((s32)a0, (s32)&D_8018F870) != 0) {
         ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
-        ((Unkstruct_801202A0 *)a0)->extE.kSC06_013_8017E534.unkAE = -1;
+        ((Unkstruct_801202A0 *)a0)->unkAE = -1;
         guess_StartActorSequence((s32 *)a0, (s32)engData_8017EF34);
         ((Unkstruct_801202A0 *)a0)->unk2 = CAST_SIGN(u16, (s32)a0, 0x2) + 1;
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk2C.u |= 0x10;
@@ -697,7 +697,7 @@ void func_8017E6A4(void *a0)
     if (p != 0) {
         rot = *(u16 *)((s32)s2 + 0x12) + 0x800;
         p = ((Unkstruct_801202A0 *)p)->unk20.p;
-        flag = ((Unkstruct_8001C9D0 *)p)->head.unk10.w.unk12.u & 0x400;
+        flag = ((Unkstruct_8001C9D0 *)p)->head.unk10.m.vy & 0x400;
         angle = rot & 0xFFF;
         if (flag) {
             a = func_80012A60(angle, 0x400);

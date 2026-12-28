@@ -20,12 +20,12 @@ void func_80188028(Unkstruct_801202A0 *a0) {
     }
     guess_StartActorSequence(a0, (void *)&D_801A7164);
     p = &D_800B99DC;
-    a0->unk20.h->unk10.w.unk12.s = -0x800;
-    a0->blkDC.f.unkDC.val = 0x30;
-    a0->blkDC.f.extC.kSC02_000_80188028.unkE0 = (*p & 0xF) + 0x20;
+    a0->unk20.h->unk10.m.vy = -0x800;
+    a0->unkDC.val = 0x30;
+    a0->unkE0.val = (*p & 0xF) + 0x20;
     a0->unkC.i.hi.s = a0->unkC.i.hi.u + 0xC0;
-    a0->blkDC.f.extC.kSC02_000_80188028.unkE8 = (*p & 0x1F) + 0xE0;
-    a0->blkDC.f.extC.kSC02_000_80188028.unkE4 = 0;
+    a0->extC.kSC02_000_80188028.unkE8 = (*p & 0x1F) + 0xE0;
+    a0->extC.kSC02_000_80188028.unkE4 = 0;
     guess_RequestSound(0x6A9, 0);
     a0->unk2 += 1;
     func_80143970(a0);
