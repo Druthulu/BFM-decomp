@@ -199,7 +199,6 @@ src/ov_SC02_037/ov_SC02_037_jr_8017AE2C.c	func_8017F2B4	instruction	T11 parked (
 src/ov_SC02_037/ov_SC02_037_jr_8017AE2C.c	func_8017F2B4	pin	delever S+A P37-t4_S1	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) wall:cse-copy-merge
 src/ov_SC02_037/ov_SC02_037_jr_8017AE2C.c	func_8017FBEC	pin	delever R t8_r2	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) wall:cse-const-addr
 src/ov_SC02_039/ov_SC02_039_jr_8017BEBC.c	func_8017DE00	pin	delever R t8_r2	oracle DIFFERS on removal; T7 SCRATCH (written before read); 3.43 T4 probe: first rtl, dies at combine, reborn sched1 ($4 scratch sunk)	scratch-pin($4-$7) wall:sched1-hoist-sink
-src/ov_SC02_039/ov_SC02_039_jr_8017BEBC.c	func_8017DE84	launder	T11 crack RM2x	delever_search --try best 6/51; T11 wall cse-join-fold	singleton(launder) wall:cse-const-fold
 src/ov_SC02_041/ov_SC02_041_jr_8017BEBC.c	func_801808E0	pin	delever R t8_r2	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) wall:cse-copy-merge
 src/shared/ov/cls_b0ef21e92162.h	SHARED_FN	pin	delever R t8_r2	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) wall:sched1-hoist-sink
 src/ov_SC03_001/ov_SC03_001_jr_8017AE2C.c	func_8017F1F0	keepalive	T11 crack G26x	delever_search --try best 15/34	singleton(keepalive) wall:expand-void-return
@@ -306,7 +305,6 @@ src/ov_SC03_107/ov_SC03_107_jr_801789AC.c	func_8017BEBC	barrier	T11 crack G30x	d
 src/ov_SC03_107/ov_SC03_107_jr_801789AC.c	func_8017CF48	launder	T11 crack W50	delever_search --try best 46/32	singleton(launder) wall:cse-const-addr
 src/ov_SC03_107/ov_SC03_107_jr_801789AC.c	func_8017CF48	pin	T11 crack W50	delever_search --try best 46/32	singleton(pin) wall:cse-const-addr
 src/ov_SC03_108/ov_SC03_108_jr_8017BEBC.c	func_8017D8E8	pin	delever R t8_r2	oracle DIFFERS on removal; T7 SCRATCH (written before read); 3.43 T4 probe: first rtl, dies at combine, reborn sched1 ($4 scratch sunk)	scratch-pin($4-$7) wall:sched1-hoist-sink
-src/ov_SC03_108/ov_SC03_108_jr_8017BEBC.c	func_8017D96C	launder	T11 crack G14	delever_search --try best 2/179; T11 wall sched1-order-li-load	singleton(launder) wall:sched1-order
 src/ov_SC03_110/ov_SC03_110_jr_8017FBC8.c	func_80181BF0	keepalive	T11 crack W49x	delever_search --try best 1/75	singleton(keepalive) wall:expand-void-return
 src/ov_SC03_110/ov_SC03_110_jr_8017FBC8.c	func_80181BF0	pin	T11 crack W49x	delever_search --try best 1/75	singleton(pin) wall:expand-void-return
 src/ov_SC03_112/ov_SC03_112_jr_8017C294.c	func_8017EA24	launder	T11 crack G14	delever_search --try best 2/151; T11 wall sched1-order-li-load	singleton(launder) wall:sched1-order

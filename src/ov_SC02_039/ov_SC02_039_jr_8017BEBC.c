@@ -436,85 +436,41 @@ s32 a0p;
 
 #include "common.h"
 
-/* §183 SIGNATURE-cast-at-call: house style (3240 sites) is the void spelling,
- * called through an (s32(*)(void)) cast.  Adopted to agree with the sibling
- * draft func_8017EA20 landing in the same TU.  Byte-neutral (re-verified). */
-
-void func_8017DE84(void *a0)
+void func_8017DE84(Unkstruct_801202A0 *actor)
 {
-    void *s0 = a0;
-    s32 v0 = ((s32 (*)(void))guess_AllocModelObject)();
-
-    ((Unkstruct_801202A0 *)s0)->unk20.p = v0;
-
-    if (!v0) {
-        guess_FreeActorDuringSpawn(s0);
-    } else {
-        s32 mode = CAST_SIGN(u16, (u8 *)s0, 0x70) & 3;
-        s32 v1;
-        s32 e;
-        s32 argmode;
-        s32 callarg0;
-
-        ((Unkstruct_801202A0 *)s0)->unkFE.h = mode;
-        v1 = mode;
-        __asm__("" : "=r"(v1) : "0"(v1));  // !FAKE: launder — NEEDED DIFFERS (P36 rung B tus10) wall:cse-const-fold
-
-        if (v1 == 1)
-            goto case1;
-        if (v1 >= 2)
-            goto check4;
-        if (v1 == 0)
-            goto case0;
-        goto tail;
-
-    check4:
-        if (v1 >= 4)
-            goto tail;
-        goto case23;
-
-    case0:
-        func_8001C810(((Unkstruct_801202A0 *)s0)->unk20.p, (s32)D_8019CDBC);
-        callarg0 = 0x199;
-        e = ((Unkstruct_801202A0 *)s0)->unk20.p;
-        argmode = 2;
-        goto shared;
-
-    case1:
-        func_8001C810(((Unkstruct_801202A0 *)s0)->unk20.p, (s32)D_8019D81C);
-        callarg0 = 0x199;
-        e = ((Unkstruct_801202A0 *)s0)->unk20.p;
-        __asm__("" : "=r"(e) : "0"(e));  // !FAKE: launder — NEEDED DIFFERS (P36 rung B tus10) wall:cse-const-fold
-        argmode = 3;
-
-    shared:
-        {
-            s32 t = CAST_WIDTH(s32, e, 4);
-            t |= 0x8040;
-            CAST_WIDTH(s32, e, 4) = t;
-            guess_SpawnActor(callarg0, argmode, (s32)s0);
-        }
-        goto tail;
-
-    case23:
-        func_8001C2C4(((Unkstruct_801202A0 *)s0)->unk20.p);
-        v0 = ((Unkstruct_801202A0 *)s0)->unk64;
-        func_8001C1E4(((Unkstruct_801202A0 *)s0)->unk20.p, *(s32 *)(v0 + 0x20));
-        ((Unkstruct_801202A0 *)s0)->unk8.i.hi.u = 0x90;
-        ((Unkstruct_801202A0 *)s0)->unk58 = (s32)D_8019B57C | 0x40000000;
-        ((Unkstruct_801202A0 *)s0)->unk5C.h.unk5C = 0x4400;
-        ((Unkstruct_801202A0 *)s0)->unk4.i.hi.u = 0;
-        ((Unkstruct_801202A0 *)s0)->unkC.i.hi.u = 0;
-        ((Unkstruct_801202A0 *)s0)->unk75 = 4;
-
-    tail:
-        v0 = CAST_SIGN(u16, (u8 *)s0, 0x70) & 0xFF0;
-        ((Unkstruct_801202A0 *)s0)->extD.kSC02_039_8017DFE8.unk100 = v0;
-        e = ((Unkstruct_801202A0 *)s0)->unk20.p;
-        v0 = CAST_WIDTH(s32, e, 4) | 0x8000;
-        CAST_WIDTH(s32, e, 4) = v0;
-        func_8012AD50(s0);
+    actor->unk20.m = (Unkstruct_8001C9D0 *)guess_AllocModelObject();
+    if (actor->unk20.m == NULL) {
+        guess_FreeActorDuringSpawn(actor);
+        return;
     }
+
+    actor->unkFE.h = actor->unk70 & 3;
+    switch (actor->unkFE.h) {
+    case 0:
+        func_8001C810(actor->unk20.m, D_8019CDBC);
+        actor->unk20.m->head.unk4.s |= 0x8040;
+        guess_SpawnActor(409, 2, actor);
+        break;
+    case 1:
+        func_8001C810(actor->unk20.m, D_8019D81C);
+        actor->unk20.m->head.unk4.s |= 0x8040;
+        guess_SpawnActor(409, 3, actor);
+        break;
+    case 2:
+    case 3:
+        func_8001C2C4(actor->unk20.m);
+        func_8001C1E4(actor->unk20.m, actor->unk64->unk20.val);
+        actor->unk4.i.hi.s = 0;
+        actor->unk8.i.hi.s = 0x90;
+        actor->unkC.i.hi.s = 0;
+        actor->unk58 = (s32)D_8019B57C | 0x40000000;
+        actor->unk5C.h.unk5C = 0x4400;
+        actor->unk75 = 4;
+        break;
+    }
+    actor->extD.kSC02_039_8017DFE8.unk100 = actor->unk70 & 0xFF0;
+    actor->unk20.m->head.unk4.s |= 0x8000;
+    func_8012AD50(actor);
 }
 
 #define SHARED_FN func_8017DFE8
