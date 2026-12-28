@@ -4,17 +4,17 @@
 # cross-binary collapsible-byte leverage: docs/duplicates.cross.md.
 
 # THREE progress metrics (all matter — see the labels):
-FLEET fn-count byte-ident: 363678 / 363678 = 100.00%   (REAL+LINKED+empties; FUNCTION-count, ×134-inflated — one crack counts per overlay)
+FLEET fn-count byte-ident: 363683 / 363683 = 100.00%   (REAL+LINKED+empties; FUNCTION-count, ×134-inflated — one crack counts per overlay)
 FLEET instr-weighted     : 13492113 / 13492113 = 100.0%   (shipped .text across main + resident + 216 overlays; the decomp.dev-DISPLAY number)
 FLEET distinct-code(uniq): 5820205 / 5820205 = 100.0%   (90984/90984 unique fns; the DISTINCT-RE number)
 MAIN game-code weighted  :   45150 / 45150 = 100.0%   (INCLUDED in the fleet numbers above since 2026-07-22 — roadmap §1 metrics contract; build-derived sig (make sig-main) dated 2026-12-28; boundaries INDEPENDENTLY VERIFIED since P31 S77 — `make sig-main-oracle` + `make audit-corpus`: 0 phantom, 0 truncated, 0 pad-tail)
   (fleet EXCLUDING main, for continuity with pre-2026-07-22 readings: 13446963 / 13446963 = 100.0%)
 
-FLEET REAL substantive   : 350531   (of which dedup-shared 333386 via 3160 groups / 345240 instances)
+FLEET REAL substantive   : 350536   (of which dedup-shared 333386 via 3160 groups / 345240 instances)
 FLEET LINKED PsyQ objs   :   1256
 FLEET NON_MATCHING       :      0   (0 in any default build — G4)
 FLEET INCLUDE_ASM stubs  :      0
-FLEET matchable          : 363678
+FLEET matchable          : 363683
 
 | binary | REAL | shared | LINKED | byte-ident | matchable | byte-ident % |
 |---|---:|---:|---:|---:|---:|---:|
@@ -106,7 +106,7 @@ FLEET matchable          : 363678
 | ov_SC01_074 | 2350 | 2322 | 0 | 2427 | 2427 | 100.0% |
 | ov_SC01_077 | 2504 | 2360 | 0 | 2585 | 2585 | 100.0% |
 | ov_SC01_080 | 2435 | 2336 | 0 | 2514 | 2514 | 100.0% |
-| ov_SC01_084 | 2497 | 2347 | 0 | 2581 | 2581 | 100.0% |
+| ov_SC01_084 | 2500 | 2347 | 0 | 2584 | 2584 | 100.0% |
 | ov_SC02_000 | 2597 | 2439 | 0 | 2683 | 2683 | 100.0% |
 | ov_SC02_003 | 2597 | 2439 | 0 | 2683 | 2683 | 100.0% |
 | ov_SC02_004 | 2324 | 2314 | 0 | 2403 | 2403 | 100.0% |
@@ -139,7 +139,7 @@ FLEET matchable          : 363678
 | ov_SC03_024 | 2551 | 2431 | 0 | 2642 | 2642 | 100.0% |
 | ov_SC03_028 | 2583 | 2372 | 0 | 2666 | 2666 | 100.0% |
 | ov_SC03_029 | 2557 | 2411 | 0 | 2646 | 2646 | 100.0% |
-| ov_SC03_030 | 2416 | 2332 | 0 | 2497 | 2497 | 100.0% |
+| ov_SC03_030 | 2417 | 2332 | 0 | 2498 | 2498 | 100.0% |
 | ov_SC03_031 | 2434 | 2363 | 0 | 2516 | 2516 | 100.0% |
 | ov_SC03_089 | 2497 | 2392 | 0 | 2583 | 2583 | 100.0% |
 | ov_SC03_090 | 2540 | 2404 | 0 | 2627 | 2627 | 100.0% |
@@ -224,7 +224,7 @@ FLEET matchable          : 363678
 | ov_SC06_025 | 2490 | 2340 | 0 | 2574 | 2574 | 100.0% |
 | ov_SC06_027 | 2330 | 2310 | 0 | 2410 | 2410 | 100.0% |
 | ov_SC06_029 | 2574 | 2354 | 0 | 2665 | 2665 | 100.0% |
-| ov_SC06_030 | 2379 | 2331 | 0 | 2458 | 2458 | 100.0% |
+| ov_SC06_030 | 2380 | 2331 | 0 | 2459 | 2459 | 100.0% |
 | ov_SC06_032 | 2574 | 2369 | 0 | 2660 | 2660 | 100.0% |
 | ov_SC06_033 | 2546 | 2360 | 0 | 2632 | 2632 | 100.0% |
 | ov_SC07_000 | 2440 | 2327 | 0 | 2521 | 2521 | 100.0% |

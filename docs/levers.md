@@ -136,6 +136,7 @@ counted, not marked). E, F and G belong to the canonical type layer and are the 
 | 2026-11-12 | P3.43 T15: milestone gate | 971 | 878 | **1849** | 851 | 417 | 0 | 1 | 1056 | 50 | 5978 | 300 | 26 | `f88462bafc` |
 | 2026-11-13 | P3.44 T10: milestone gate | 971 | 878 | **1849** | 851 | 417 | 0 | 1 | 1056 | 50 | 5978 | 300 | 26 | `8bac8eee31` |
 | 2026-12-27 | P3.45 T42: natural bodies | 753 | 416 | **1169** | 391 | 373 | 0 | 1 | 121 | 50 | 2235 | 40 | 1 | `8c3c152274` |
+| 2026-12-28 | P3.45 T45 signatures | 580 | 346 | **926** | 321 | 305 | 0 | 0 | 135 | 50 | 2211 | 40 | 1 | `89d2418706` |
 
 ### The campaign — every batch, from the ledger (derived on every render)
 
