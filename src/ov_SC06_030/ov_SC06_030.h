@@ -585,7 +585,7 @@ extern s16 D_80185C14;
 extern u8 D_80185C2C[];
 extern u8 D_80185C9C;
 extern u8 D_80185D14[];
-extern u8 D_80185D48;
+extern s32 D_80185D48[];
 extern u8 D_80185D60;
 extern s16 D_80185D62;
 extern u8 D_80185D68;

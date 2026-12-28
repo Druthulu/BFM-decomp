@@ -3475,7 +3475,7 @@ L_ce4:
     *(u8 *)((s32)obj + 0x27) = 0xED;
     guess_StartPairSequence((s32)obj, (s32)D_801AECB8, (s32)D_8018C97C);
     ((Unkstruct_801202A0 *)self)->unkC0 = 1;
-    ((Unkstruct_801202A0 *)self)->unkBC = (s32)D_8018C9CC;
+    ((Unkstruct_801202A0 *)self)->unkBC = D_8018C9CC;
     ((Unkstruct_801202A0 *)self)->unk58 = (s32)D_8018C9AC | 0x40000000;
     ((Unkstruct_801202A0 *)self)->unk5C.h.unk5C = 0x8000;
     ((Unkstruct_801202A0 *)self)->extE.kSC06_000_801846BC.unkAE = -3;

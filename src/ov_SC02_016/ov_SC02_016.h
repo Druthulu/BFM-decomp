@@ -593,7 +593,7 @@ extern void (*D_801884B0[])(void);
 extern u8 *D_8018850C[];
 extern code_fn D_80188514[];
 extern u8 D_8018852C[];
-extern void (*D_801885C8[])(void);
+extern s32 D_801885C8[];
 extern void (*D_80188618)(void *);
 extern s32 D_8018861C;
 extern char D_80188620;

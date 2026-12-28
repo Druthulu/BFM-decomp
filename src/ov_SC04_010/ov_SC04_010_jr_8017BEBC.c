@@ -376,7 +376,7 @@ void func_8017DA58(s32 a0) {
         if (guess_InitActorModel(a0, (s32)D_80181CBC) != 0) {
             ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk10.u = 0x400;
             ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
-            ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_80181C9C;
+            ((Unkstruct_801202A0 *)a0)->unkBC = D_80181C9C;
             ((Unkstruct_801202A0 *)a0)->extE.kcls_7edb30ee0251.unkAE = -4;
             ((Unkstruct_801202A0 *)a0)->unkC4 |= 2;
             ((Unkstruct_801202A0 *)a0)->unkB4 = 0;

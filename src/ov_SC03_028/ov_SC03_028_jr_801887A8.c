@@ -560,7 +560,7 @@ void func_8018966C(void *a0)
         guess_StartActorSequence((s32)a0, &D_80190738);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
-        ((Unkstruct_801202A0 *)a0)->unkBC = (s32)&D_801907D4;
+        ((Unkstruct_801202A0 *)a0)->unkBC = D_801907D4;
         ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = 0x8000;
         do { t = ((Unkstruct_801202A0 *)a0)->unkC4; } while (0);  // !FAKE: do-while
         ((Unkstruct_801202A0 *)a0)->unk58 = (s32)&D_801907C4;
@@ -701,7 +701,7 @@ void func_80189AF4(void *a0)
         guess_StartActorSequence((s32)a0, (void *)&D_8019080C);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
-        ((Unkstruct_801202A0 *)a0)->unkBC = (s32)&D_80190898;
+        ((Unkstruct_801202A0 *)a0)->unkBC = D_80190898;
         ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = 0x8000;
         ((Unkstruct_801202A0 *)a0)->unkC1 = 0;
         ((Unkstruct_801202A0 *)a0)->unkB4 = 0;
@@ -839,7 +839,7 @@ void func_80189F7C(void *a0)
         guess_StartActorSequence((s32)a0, (void *)&D_801908D0);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
-        ((Unkstruct_801202A0 *)a0)->unkBC = (s32)&D_8019095C;
+        ((Unkstruct_801202A0 *)a0)->unkBC = D_8019095C;
         ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = 0x8000;
         do { t = ((Unkstruct_801202A0 *)a0)->unkC4; } while (0);  // !FAKE: do-while
         ((Unkstruct_801202A0 *)a0)->unk58 = (s32)&D_801907C4;
@@ -970,7 +970,7 @@ void func_8018A404(void *a0)
         guess_StartActorSequence((s32)a0, (void *)&D_80190994);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
-        ((Unkstruct_801202A0 *)a0)->unkBC = (s32)&D_80190A20;
+        ((Unkstruct_801202A0 *)a0)->unkBC = D_80190A20;
         ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = 0x8000;
         ((Unkstruct_801202A0 *)a0)->unkC1 = 0;
         ((Unkstruct_801202A0 *)a0)->unkB4 = 0;

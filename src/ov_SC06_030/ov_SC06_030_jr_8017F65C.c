@@ -520,7 +520,7 @@ void func_80180508(void *a0) {
             ((Unkstruct_801202A0 *)a0)->unk2 = 1;
             guess_StartActorSequence((s32)a0, (void *)&D_8019EC8C);
             ((Unkstruct_801202A0 *)a0)->unk75 = 0;
-            ((Unkstruct_801202A0 *)a0)->unkBC = (s32)&D_80185D48;
+            ((Unkstruct_801202A0 *)a0)->unkBC = D_80185D48;
             func_80143970((s32)a0);
             ((Unkstruct_801202A0 *)a0)->unk44.w.unk48 = 0xFFFE8000;
             guess_UpdateActorModelMatrix((s32)a0);

@@ -1073,7 +1073,7 @@ void func_8017FA44(s32 a0) {
 void func_8017FAD0(s32 param_1) {
     if (guess_InitActorModel(param_1, (s32)&D_801A2E04) != 0) {
         ((Unkstruct_801202A0 *)param_1)->unkC0 = 1;
-        ((Unkstruct_801202A0 *)param_1)->unkBC = (s32)&D_801A2E38;
+        ((Unkstruct_801202A0 *)param_1)->unkBC = D_801A2E38;
         ((Unkstruct_801202A0 *)param_1)->unkB4 = 0xFFFBDFD9;
         ((Unkstruct_801202A0 *)param_1)->blkDC.f.unkDC.val = 0;
         ((Unkstruct_801202A0 *)param_1)->extD.kSC03_107_8017D92C.unk100 = 0x1000;

@@ -648,7 +648,7 @@ extern u16 D_80194912[];
 extern u16 D_80194914[];
 extern u8 D_80194940[];
 extern unsigned char D_80194950;
-extern u8 D_80194960[];
+extern s32 D_80194960[];
 extern s16 D_80194978[][4];
 extern s16 D_8019497A[][4];
 extern s16 D_8019497C[][4];

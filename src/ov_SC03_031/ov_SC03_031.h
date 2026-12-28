@@ -628,7 +628,7 @@ extern s32 D_801B570C;
 extern s32 D_801B6E30;
 extern s32 D_801B6E34;
 extern u8 D_801B6E48[];
-extern u8 D_801B6E7C[];
+extern s32 D_801B6E7C[];
 extern u8 D_801B6EC4[];
 extern s32 D_801B6ED4;
 extern u8 D_801B6ED8[];

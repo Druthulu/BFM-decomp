@@ -580,7 +580,7 @@ extern const void D_8018781C;
 extern const void D_80187858;
 extern void (*const D_801878E4)(void);
 extern s16 D_80195FF4[];
-extern u8 D_80196454[];
+extern s32 D_80196454[];
 extern u8 D_80196474[];
 extern u16 D_801964A8[];
 extern u16 D_801964D0[];

@@ -331,7 +331,7 @@ void func_801874E8(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
     ((Unkstruct_801202A0 *)a0)->unkB4 = -1;
     ((Unkstruct_801202A0 *)a0)->unkC1 = 0;
-    ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_801D6158;
+    ((Unkstruct_801202A0 *)a0)->unkBC = D_801D6158;
 
     if ((CAST_SIGN(u16, a0, 0x70) & 0x6000) != 0) {
         ((Unkstruct_801202A0 *)a0)->unk2 = 6;
@@ -1101,7 +1101,7 @@ void func_801888BC(s32 s0) {
     ((Unkstruct_801202A0 *)s0)->unkB4 = v1;
     v1 = ((Unkstruct_801202A0 *)s0)->unk20.p;
     ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
-    ((Unkstruct_801202A0 *)s0)->unkBC = (s32)&D_801E2090;
+    ((Unkstruct_801202A0 *)s0)->unkBC = D_801E2090;
     ((Unkstruct_801202A0 *)s0)->unkC4 = 1;
     v0 = ((Unkstruct_8001C9D0 *)v1)->head.unk2C.u;
     v0 |= 0x10;

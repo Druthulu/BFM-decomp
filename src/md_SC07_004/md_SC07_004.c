@@ -36,7 +36,7 @@ void func_801A0230(Unkstruct_801202A0 *a0) {
         a0->unkC0 = 1;
         a0->extE.kSC07_004_801A2D78.unkAE = -1;
         a0->unkB4 = 0;
-        a0->unkBC = (s32) D_801AFC18;
+        a0->unkBC = D_801AFC18;
         a0->unkC1 = 0;
         v1 |= 2;
         a0->unkC4 = v1;
@@ -3462,7 +3462,7 @@ void func_801A6A38(Unkstruct_801202A0 *a0) {
     a0->unkC0 = 1;
     a0->unkB4 = 0;
     a0->extE.kSC07_004_801A4420.unkAE = 0;
-    a0->unkBC = (s32)D_801AFF24;
+    a0->unkBC = D_801AFF24;
     a0->unkC1 = 0;
     a0->unkC4 |= 2;
     func_8012AD50(a0);

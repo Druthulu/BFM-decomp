@@ -1889,7 +1889,7 @@ void func_80184EC0(void *a0)
 
     flags = ((Unkstruct_801202A0 *)a0)->unkC4;
     ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
-    ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_80196490;
+    ((Unkstruct_801202A0 *)a0)->unkBC = D_80196490;
     CAST_WIDTH(s32, (u8 *)a0, 0xC) = 0;
     CAST_WIDTH(s32, (u8 *)a0, 0x8) = 0;
     CAST_WIDTH(s32, (u8 *)a0, 0x4) = 0;

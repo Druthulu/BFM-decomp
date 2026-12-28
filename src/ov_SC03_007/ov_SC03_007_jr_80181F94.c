@@ -505,7 +505,7 @@ void func_80182BFC(s32 a0)
             return;
         }
         ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
-        ((Unkstruct_801202A0 *)a0)->unkBC = (s32)&D_8018C2B0;
+        ((Unkstruct_801202A0 *)a0)->unkBC = D_8018C2B0;
         ((Unkstruct_801202A0 *)a0)->unkC4 = 1;
         s0 = 1;
         t0 = 0x28;

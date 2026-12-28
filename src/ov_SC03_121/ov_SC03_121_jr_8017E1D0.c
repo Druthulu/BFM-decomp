@@ -803,7 +803,7 @@ void func_8017FB28(s32 param_1) {
     ((Unkstruct_801202A0 *)param_1)->unk2 = 10;
     ((Unkstruct_801202A0 *)param_1)->unk1C = rand() & 7;
     guess_ClearVelocityAndSetGravity(param_1);
-    ((Unkstruct_801202A0 *)param_1)->unkBC = (s32)&D_80185D10;
+    ((Unkstruct_801202A0 *)param_1)->unkBC = D_80185D10;
     ((Unkstruct_801202A0 *)param_1)->unkFC.h = rand() & 0x3FFF;
 }
 

@@ -655,7 +655,7 @@ extern s32 D_801C36A0;
 extern s32 D_801C36A8;
 extern s32 D_801C36B0;
 extern s32 D_801C36B8;
-extern u8 D_801C36C0[];
+extern s32 D_801C36C0[];
 extern void (*D_801C36F0[])(void);
 extern void (*D_801C3740[])(void);
 extern void (*D_801C3748[])(void *);

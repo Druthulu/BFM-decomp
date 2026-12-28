@@ -1784,10 +1784,10 @@ s32 a0;
         ((Unkstruct_801202A0 *)a0)->unk2 = CAST_SIGN(u16, a0, 0x2) + 1;
         guess_ClearVelocityAndSetGravity(a0);
         if (((Unkstruct_801202A0 *)a0)->unk70 == 3) {
-            ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_80198E90;
+            ((Unkstruct_801202A0 *)a0)->unkBC = D_80198E90;
             ((Unkstruct_801202A0 *)a0)->unk76 = 0x280;
         } else {
-            ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_80198E50;
+            ((Unkstruct_801202A0 *)a0)->unkBC = D_80198E50;
         }
     }
 }
@@ -2602,7 +2602,7 @@ void func_80182EA0(void *arg0) {
 
         ((Unkstruct_801202A0 *)arg0)->unkC0 = 1;
         ((Unkstruct_801202A0 *)arg0)->unkB4 = -0x801;
-        ((Unkstruct_801202A0 *)arg0)->unkBC = (s32)D_801A1E60;
+        ((Unkstruct_801202A0 *)arg0)->unkBC = D_801A1E60;
 
         func_80143970((s32)arg0);
         guess_SnapActorToGround((u8 *)arg0);
@@ -3690,7 +3690,7 @@ void func_80184E8C(s32 s0) {
 
     ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
     ((Unkstruct_801202A0 *)s0)->unkB4 = -1;
-    ((Unkstruct_801202A0 *)s0)->unkBC = (s32)&D_801A9528;
+    ((Unkstruct_801202A0 *)s0)->unkBC = D_801A9528;
     ((Unkstruct_801202A0 *)s0)->unkC4 = 1;
     ((Unkstruct_801202A0 *)s0)->extE.kSC04_002_80184E8C.unkAE = 8;
 
@@ -3808,7 +3808,7 @@ void func_80185264(s32 a0) {
 
     if (guess_InitActorModel(a0, (s32)D_801B4F00) != 0) {
         ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
-        ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_801B501C;
+        ((Unkstruct_801202A0 *)a0)->unkBC = D_801B501C;
         ((Unkstruct_801202A0 *)a0)->unkB4 = -1;
         guess_StartActorSequence(a0, (void *)&D_801BD950);
         func_80143994(a0, 0x2000);

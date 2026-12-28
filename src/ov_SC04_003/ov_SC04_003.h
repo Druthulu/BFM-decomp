@@ -589,7 +589,7 @@ extern void (*D_80190CE4)(void);
 extern void (*D_80190D18[])(void);
 extern s32 D_80190D28[];
 extern u8 D_80190D54[];
-extern s32 D_80190D88;
+extern s32 D_80190D88[];
 extern u32 D_80190E00[];
 extern s16 D_80190E2C;
 extern s16 D_80190E2E;

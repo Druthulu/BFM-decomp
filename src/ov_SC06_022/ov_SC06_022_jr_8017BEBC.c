@@ -1758,7 +1758,7 @@ void func_801800CC(s32 a0) {
     case 2:
         ((Unkstruct_801202A0 *)a0)->unk78 = (s32)D_801AD360;
         ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
-        ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_801AD348;
+        ((Unkstruct_801202A0 *)a0)->unkBC = D_801AD348;
         ((Unkstruct_801202A0 *)a0)->unk75 = 8;
         ((Unkstruct_801202A0 *)a0)->unk76 = 0x708;
         ((Unkstruct_801202A0 *)a0)->unkB4 = 0;

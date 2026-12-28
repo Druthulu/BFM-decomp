@@ -314,7 +314,7 @@ void func_801825A4(s32 a0) {
     case 2:
         ((Unkstruct_801825A4 *)a0)->unk78 = (s32)D_801AC4A4;
         ((Unkstruct_801825A4 *)a0)->unkC0 = 1;
-        ((Unkstruct_801825A4 *)a0)->unkBC = (s32)D_801AC48C;
+        ((Unkstruct_801825A4 *)a0)->unkBC = D_801AC48C;
         ((Unkstruct_801825A4 *)a0)->unk75 = 8;
         ((Unkstruct_801825A4 *)a0)->unk76 = 0x708;
         ((Unkstruct_801825A4 *)a0)->unkB4 = 0;

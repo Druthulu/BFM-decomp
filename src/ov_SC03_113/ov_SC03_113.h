@@ -622,7 +622,7 @@ extern s32 D_8019F2A0;
 extern s32 D_8019F2A8;
 extern s32 D_8019F2B0;
 extern s32 D_8019F2B8;
-extern u8 D_8019F2C0[];
+extern s32 D_8019F2C0[];
 extern void (*D_8019F2F0[])(void);
 extern void (*D_8019F340[])(void);
 extern void (*D_8019F348[1])(s32);

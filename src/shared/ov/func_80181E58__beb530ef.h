@@ -35,7 +35,7 @@ void func_80181E58(void *a0)
             guess_StartPairSequence((s32)obj, (s32)p1, (s32)p2);
         }
         self->unkC0 = 1;
-        self->unkBC = (s32)&D_8018DE70;
+        self->unkBC = D_8018DE70;
         self->unk58 = (s32)&D_8018DE50 | 0x40000000;
         self->unk5C.h.unk5C = 0x8000;
         self->extE.kSC03_118_80181E58.unkAE = -3;

@@ -1846,7 +1846,7 @@ void func_801816FC(Unkstruct_801202A0 *s0) {
     v0 = 1;
     ((Unkstruct_801202A0 *)s0)->unkC0 = (u8)v0;
     v0 = (s32)D_80196218;
-    ((Unkstruct_801202A0 *)s0)->unkBC = v0;
+    ((Unkstruct_801202A0 *)s0)->unkBC = (s32 *)v0;
     v0 = 8;
     ((Unkstruct_801202A0 *)s0)->unk75 = (u8)v0;
     v0 = ((Unkstruct_801202A0 *)s0)->unkC4;

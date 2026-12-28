@@ -2776,7 +2776,7 @@ void func_801838FC(void *a0) {
 void func_801839A4(s32 param_1) {
     if (guess_InitActorModel(param_1, (s32)&D_801BFE40) != 0) {
         ((Unkstruct_801202A0 *)param_1)->unkC0 = 1;
-        ((Unkstruct_801202A0 *)param_1)->unkBC = (s32)&D_801BFE74;
+        ((Unkstruct_801202A0 *)param_1)->unkBC = D_801BFE74;
         ((Unkstruct_801202A0 *)param_1)->unkB4 = 0xFFFBDFDD;
         *(s16 *)(param_1 + 0xDE) = 0;
         ((Unkstruct_801202A0 *)param_1)->unkC4 |= 1;
@@ -3378,7 +3378,7 @@ void func_801848E4(s32 a0)
     }
 
     ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
-    ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_801C5A68;
+    ((Unkstruct_801202A0 *)a0)->unkBC = D_801C5A68;
     ((Unkstruct_801202A0 *)a0)->unkB4 = -0x20AD;
     ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC02_011_8018C734.unkE0 = 0;
     ((Unkstruct_801202A0 *)a0)->unkC4 |= 1;
@@ -5257,7 +5257,7 @@ void func_80187628(s32 a0) {
     }
 
     ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
-    ((Unkstruct_801202A0 *)s0)->unkBC = (s32)D_801CA0F8;
+    ((Unkstruct_801202A0 *)s0)->unkBC = D_801CA0F8;
     ((Unkstruct_801202A0 *)s0)->unkB4 = -0x48D;
 
     v0 = ((Unkstruct_801202A0 *)s0)->unkC4;
@@ -6017,7 +6017,7 @@ void func_80188C90(s32 a0) {
 void func_80188D1C(s32 param_1) {
     if (guess_InitActorModel(param_1, (s32)&D_801D2A40) != 0) {
         ((Unkstruct_801202A0 *)param_1)->unkC0 = 1;
-        ((Unkstruct_801202A0 *)param_1)->unkBC = (s32)&D_801D2A74;
+        ((Unkstruct_801202A0 *)param_1)->unkBC = D_801D2A74;
         ((Unkstruct_801202A0 *)param_1)->unkB4 = 0xFFFBDFD9;
         ((Unkstruct_801202A0 *)param_1)->blkDC.f.unkDC.val = 0;
         ((Unkstruct_801202A0 *)param_1)->extD.kSC02_017_80184B18.unk100 = 0x1000;
@@ -7197,7 +7197,7 @@ void func_8018ACD0(s32 param_1) {
         ((Unkstruct_801202A0 *)param_1)->unkC0 = 1;
         ((Unkstruct_801202A0 *)param_1)->unkB4 = -1;
         ((Unkstruct_801202A0 *)param_1)->unkC1 = 0;
-        ((Unkstruct_801202A0 *)param_1)->unkBC = (u32)D_801D7ECC;
+        ((Unkstruct_801202A0 *)param_1)->unkBC = D_801D7ECC;
         func_80143970(param_1);
         guess_SnapActorToGround((u8 *)param_1);
         if (CAST_SIGN(u16, param_1, 0x70) & 0x6000) {
@@ -7597,7 +7597,7 @@ void func_8018B740(s32 s0) {
     ((Unkstruct_801202A0 *)s0)->unkB4 = v1;
     v1 = ((Unkstruct_801202A0 *)s0)->unk20.p;
     ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
-    ((Unkstruct_801202A0 *)s0)->unkBC = (s32)&D_801E00E8;
+    ((Unkstruct_801202A0 *)s0)->unkBC = D_801E00E8;
     ((Unkstruct_801202A0 *)s0)->unkC4 = 1;
     v0 = ((Unkstruct_8001C9D0 *)v1)->head.unk2C.u;
     v0 |= 0x10;

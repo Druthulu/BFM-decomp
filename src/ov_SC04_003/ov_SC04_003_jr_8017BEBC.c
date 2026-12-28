@@ -1757,7 +1757,7 @@ void func_801803D0(void *param_1)
     *(s32 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x24) = (s32)(D_8019BA34 - 0x14);
     ((Unkstruct_801202A0 *)param_1)->unkC0 = 1;
     ((Unkstruct_801202A0 *)param_1)->unkB4 = -0x801;
-    ((Unkstruct_801202A0 *)param_1)->unkBC = (s32)&D_80190D88;
+    ((Unkstruct_801202A0 *)param_1)->unkBC = D_80190D88;
     func_80143970((s32)param_1);
     guess_SnapActorToGround((u8 *)param_1);
 

@@ -1176,7 +1176,7 @@ void func_8018A250(s32 a0) {
         func_800291C8(0xA, (s16)v0);
         ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
         ((Unkstruct_801202A0 *)a0)->unkB4 = -0x489;
-        ((Unkstruct_801202A0 *)a0)->unkBC = (s32)&D_801DE49C;
+        ((Unkstruct_801202A0 *)a0)->unkBC = D_801DE49C;
         ((Unkstruct_801202A0 *)a0)->unkC1 = 0;
         ((Unkstruct_801202A0 *)a0)->unkC4 = 1;
         guess_ClearVelocityAndSetGravity(a0);

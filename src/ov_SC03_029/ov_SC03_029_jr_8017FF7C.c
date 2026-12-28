@@ -461,7 +461,7 @@ void func_80180B84(void *a0) {
     ((Unkstruct_801202A0 *)a0)->unkB4 = -0x808A;
     ((Unkstruct_801202A0 *)a0)->unkC4 |= 3;
     ((Unkstruct_801202A0 *)a0)->unkC1 = 0;
-    ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_8018B818;
+    ((Unkstruct_801202A0 *)a0)->unkBC = D_8018B818;
     arg = (s32)a0;
     guess_ClearVelocityAndSetGravity(arg);
     s4 = 0;
@@ -1612,7 +1612,7 @@ void func_80182F08(s32 a0) {
         ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
 
         v1 = ((Unkstruct_801202A0 *)a0)->unkC4;
-        ((Unkstruct_801202A0 *)a0)->unkBC = (s32)&D_801C4850;
+        ((Unkstruct_801202A0 *)a0)->unkBC = D_801C4850;
         ((Unkstruct_801202A0 *)a0)->unkB4 = -0x20AD;
         ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC02_011_8018C734.unkE0 = 0;
         v1 = v1 | 0x1;
@@ -3510,7 +3510,7 @@ void func_80185C4C(s32 a0) {
     }
 
     ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
-    ((Unkstruct_801202A0 *)s0)->unkBC = (s32)D_801C9330;
+    ((Unkstruct_801202A0 *)s0)->unkBC = D_801C9330;
     ((Unkstruct_801202A0 *)s0)->unkB4 = -0x48D;
 
     v0 = ((Unkstruct_801202A0 *)s0)->unkC4;

@@ -358,7 +358,7 @@ void func_80181B4C(void *a0)
         ((Unkstruct_801202A0 *)a0)->unk76 = 10000;
         ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
         ((Unkstruct_801202A0 *)a0)->extE.kSC05_010_80181B4C.unkAE = -1;
-        ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_801928C8;
+        ((Unkstruct_801202A0 *)a0)->unkBC = D_801928C8;
         CAST_WIDTH(s32, (s32)a0, 0x4)  = 0x25B0000;
         CAST_WIDTH(s32, (s32)a0, 0x8)  = 0xFF900000;
         ((Unkstruct_801202A0 *)a0)->unkB4 = 0;

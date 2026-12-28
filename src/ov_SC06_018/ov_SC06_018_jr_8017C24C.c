@@ -1588,7 +1588,7 @@ void func_8017FE0C(s32 a0) {
     guess_StartActorSequence(a0, D_801ACB68);
     CAST_SIGN(u16, a0, 0x2) += 1;
     func_8012B200((u8 *)a0);
-    ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_801AAE5C;
+    ((Unkstruct_801202A0 *)a0)->unkBC = D_801AAE5C;
 
     s0 = guess_AllocModelObject();
     if (s0 == 0) {
@@ -2240,7 +2240,7 @@ void func_8018102C(int param_1) {
     return;
 big:
     ((Unkstruct_801202A0 *)param_1)->unkD0.val = iVar1;
-    ((Unkstruct_801202A0 *)param_1)->unkBC = (u32)D_801AD4B0;
+    ((Unkstruct_801202A0 *)param_1)->unkBC = D_801AD4B0;
     ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk2C.u =
         ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk2C.u | 0x10;
     ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk18.w.unk18.u = 0x2400;
@@ -3628,7 +3628,7 @@ void func_80183A70(Unkstruct_801202A0 *actor) {
         return;
     }
     actor->unkC0 = 1;
-    actor->unkBC = (s32)D_801B522C;
+    actor->unkBC = D_801B522C;
     actor->unkB4 = ~0x8AC;
     actor->unkC4 |= 2;
     actor->unk20.m->head.unk2C.u |= 0x80;

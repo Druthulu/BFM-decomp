@@ -777,7 +777,7 @@ void func_80180040(s32 a0)
             }
         }
         ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
-        ((Unkstruct_801202A0 *)a0)->unkBC = (s32)&D_801A4C0C;
+        ((Unkstruct_801202A0 *)a0)->unkBC = D_801A4C0C;
         ((Unkstruct_801202A0 *)a0)->unk58 = (s32)&D_801A4BFC | 0x40000000;
         ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = 0x8800;
         ((Unkstruct_801202A0 *)a0)->unkB4 = 0;
@@ -1860,7 +1860,7 @@ void func_80181EDC(s32 s1)
         t0 = 1;
         ((Unkstruct_801202A0 *)s1)->unkC0 = t0;
         t0 = (s32)&D_801A4E70;
-        ((Unkstruct_801202A0 *)s1)->unkBC = t0;
+        ((Unkstruct_801202A0 *)s1)->unkBC = (s32 *)t0;
         t0 = ((Unkstruct_801202A0 *)s1)->unkC4;
         v1 = 0x14;
         ((Unkstruct_801202A0 *)s1)->unk75 = v1;

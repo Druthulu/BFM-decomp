@@ -172,7 +172,7 @@ void func_80183B58(s32 a0)
     ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
     ((Unkstruct_801202A0 *)s0)->unkB4 = -1;
     ((Unkstruct_801202A0 *)s0)->unkC1 = 0;
-    ((Unkstruct_801202A0 *)s0)->unkBC = (s32)D_8018C4CC;
+    ((Unkstruct_801202A0 *)s0)->unkBC = D_8018C4CC;
     func_80143970(s0);
     guess_SnapActorToGround((u8 *)s0);
     ((Unkstruct_801202A0 *)s0)->unk86 = 1;

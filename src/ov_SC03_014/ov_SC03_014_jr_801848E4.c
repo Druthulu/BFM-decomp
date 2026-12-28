@@ -656,7 +656,7 @@ void func_80185B44(s32 a0) {
         guess_ClearVelocityAndSetGravity(a0);
         func_80143970(a0);
         ((Unkstruct_801202A0 *)a0)->unkB4 = -0x2032;
-        ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_801904C4;
+        ((Unkstruct_801202A0 *)a0)->unkBC = D_801904C4;
         ((Unkstruct_801202A0 *)a0)->extE.kSC03_014_80187CA8.unkAE = -1;
         ((Unkstruct_801202A0 *)a0)->unk75 = 0;
         CAST_SIGN(u32, a0, 0xC4) |= 1;
@@ -676,7 +676,7 @@ void func_80185B44(s32 a0) {
         *(u32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 4) |= 0x8000000;
         ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
         ((Unkstruct_801202A0 *)a0)->unk2 = 3;
-        ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_801905B4;
+        ((Unkstruct_801202A0 *)a0)->unkBC = D_801905B4;
         ((Unkstruct_801202A0 *)a0)->unk75 = 0;
         ((Unkstruct_801202A0 *)a0)->unkB4 = 0;
         ((Unkstruct_801202A0 *)a0)->unk1C = 0x5A;

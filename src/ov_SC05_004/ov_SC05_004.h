@@ -613,7 +613,7 @@ extern s32 D_8019AEB8;
 extern s32 D_8019AEC0;
 extern s32 D_8019AEC8;
 extern s32 D_8019AED0;
-extern u8 D_8019AED8[];
+extern s32 D_8019AED8[];
 extern void (*D_8019AF08[])(void);
 extern void (*D_8019AF58[])(void);
 extern void (*D_8019AF60[])(void *);

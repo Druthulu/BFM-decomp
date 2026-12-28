@@ -631,7 +631,7 @@ extern s32 D_801B1C78;
 extern s32 D_801B1C80;
 extern s32 D_801B1C88;
 extern s32 D_801B1C90;
-extern u8 D_801B1C98[];
+extern s32 D_801B1C98[];
 extern void (*D_801B1CC8[])(void);
 extern void (*D_801B1D18[])(void);
 extern s32 D_801B1D20[];

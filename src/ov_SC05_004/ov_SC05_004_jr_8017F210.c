@@ -28,7 +28,7 @@ void func_8017F210(void *a0v)
         }
         ((Unkstruct_801202A0 *)e)->unkC0 = 1;
         ((Unkstruct_801202A0 *)e)->unkB4 = -1;
-        ((Unkstruct_801202A0 *)e)->unkBC = (s32)D_8019AED8;
+        ((Unkstruct_801202A0 *)e)->unkBC = D_8019AED8;
         guess_StartActorSequence(e, D_8019C234);
         ((Unkstruct_801202A0 *)e)->unk2 = 1;
         ((Unkstruct_801202A0 *)e)->unk34 = 1;
@@ -99,7 +99,7 @@ void func_8017F210(void *a0v)
         guess_BuildCircle12Points(q, 0x20);
         ((Unkstruct_801202A0 *)e)->unkC0 = 1;
         ((Unkstruct_801202A0 *)e)->unkB4 = -1;
-        ((Unkstruct_801202A0 *)e)->unkBC = (s32)D_8019AED8;
+        ((Unkstruct_801202A0 *)e)->unkBC = D_8019AED8;
         guess_StartActorSequence(e, D_8019C234);
         ((Unkstruct_801202A0 *)e)->unk2 = 8;
         ((Unkstruct_801202A0 *)e)->unk34 = 0xB;
@@ -200,7 +200,7 @@ void func_8017F210(void *a0v)
         }
         ((Unkstruct_801202A0 *)e)->unkC0 = 1;
         ((Unkstruct_801202A0 *)e)->unkB4 = -1;
-        ((Unkstruct_801202A0 *)e)->unkBC = (s32)D_8019AED8;
+        ((Unkstruct_801202A0 *)e)->unkBC = D_8019AED8;
         guess_StartActorSequence(e, D_8019C234);
         ((Unkstruct_801202A0 *)e)->unk2 = 0xD;
         ((Unkstruct_801202A0 *)e)->unk34 = 0xD;

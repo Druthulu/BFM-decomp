@@ -566,7 +566,7 @@ extern void (*D_80181BE0[])(void);
 extern void (*D_80181C8C[])(void);
 extern unsigned char D_80181C90[];
 extern void (*D_80181C94[])(void);
-extern u8 D_80181C9C[];
+extern s32 D_80181C9C[];
 extern u8 D_80181CBC[];
 extern u8 D_80181D00[];
 extern void (*D_80181D60[])(void);

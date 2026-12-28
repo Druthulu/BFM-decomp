@@ -632,7 +632,7 @@ extern SVECTOR D_8018AA6C[];
 extern char D_8018AA80[];
 extern char D_8018AA98[];
 extern char D_8018AAB0[];
-extern u8 D_8018AABC[];
+extern s32 D_8018AABC[];
 extern s16 D_8018AACC;
 extern s16 D_8018AAD0;
 extern u8 D_8018AAD4;

@@ -511,7 +511,7 @@ void func_80180BFC(s32 a0)
             }
         }
         ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
-        ((Unkstruct_801202A0 *)a0)->unkBC = (s32)&D_801AC600;
+        ((Unkstruct_801202A0 *)a0)->unkBC = D_801AC600;
         ((Unkstruct_801202A0 *)a0)->unk58 = (s32)&D_801AC5F0 | 0x40000000;
         ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = 0x8800;
         ((Unkstruct_801202A0 *)a0)->unkB4 = 0;

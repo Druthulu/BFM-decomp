@@ -1875,7 +1875,7 @@ void func_8018176C(s32 a0) {
 void func_801817F8(s32 param_1) {
     if (guess_InitActorModel(param_1, (s32)&D_801A8E6C)) {
         ((Unkstruct_801202A0 *)param_1)->unkC0 = 1;
-        ((Unkstruct_801202A0 *)param_1)->unkBC = (s32)&D_801A8EA0;
+        ((Unkstruct_801202A0 *)param_1)->unkBC = D_801A8EA0;
         ((Unkstruct_801202A0 *)param_1)->unkB4 = -270375;
         ((Unkstruct_801202A0 *)param_1)->blkDC.f.unkDC.val = 0;
         ((Unkstruct_801202A0 *)param_1)->extD.kSC03_107_8017D92C.unk100 = 0x1000;

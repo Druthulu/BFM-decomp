@@ -1206,7 +1206,7 @@ void func_8017D92C(s32 a0) {
 void func_8017D9B8(s32 a0) {
     if (guess_InitActorModel(a0, (s32)&D_80191F80) != 0) {
         ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
-        ((Unkstruct_801202A0 *)a0)->unkBC = (s32)&D_80191FB4;
+        ((Unkstruct_801202A0 *)a0)->unkBC = D_80191FB4;
         ((Unkstruct_801202A0 *)a0)->unkB4 = 0xFFFBDFD9;
         ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val = 0;
         ((Unkstruct_801202A0 *)a0)->extD.kSC03_107_8017D92C.unk100 = 0x1000;
@@ -3421,7 +3421,7 @@ void func_80181850(s32 a0) {
         func_800291C8(0xA, (s16)v0);
         ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
         ((Unkstruct_801202A0 *)a0)->unkB4 = -0x489;
-        ((Unkstruct_801202A0 *)a0)->unkBC = (s32)&D_80198BB8;
+        ((Unkstruct_801202A0 *)a0)->unkBC = D_80198BB8;
         ((Unkstruct_801202A0 *)a0)->unkC1 = 0;
         ((Unkstruct_801202A0 *)a0)->unkC4 = 1;
         guess_ClearVelocityAndSetGravity(a0);

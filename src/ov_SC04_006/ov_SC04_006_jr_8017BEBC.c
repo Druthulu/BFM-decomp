@@ -959,7 +959,7 @@ s32 param_1;
     }
 
     ((Unkstruct_801202A0 *)param_1)->unkC0 = 1;
-    ((Unkstruct_801202A0 *)param_1)->unkBC = (s32)&D_8019575C;
+    ((Unkstruct_801202A0 *)param_1)->unkBC = D_8019575C;
     ((Unkstruct_801202A0 *)param_1)->unkB4 = -0x2021;
     *(s16 *)(param_1 + 0xDE) = 0;
     ((Unkstruct_801202A0 *)param_1)->unkC4 |= 1;

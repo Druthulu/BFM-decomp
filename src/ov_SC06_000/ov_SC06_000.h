@@ -647,7 +647,7 @@ extern void (*D_8018C964[])(void);
 extern u8 D_8018C970[];
 extern u8 D_8018C97C[];
 extern s8 D_8018C9AC[];
-extern u8 D_8018C9CC[];
+extern s32 D_8018C9CC[];
 extern u8 D_8018C9DC[];
 extern void (*D_8018CAA8[])(void *);
 extern void (*D_8018CB50[])(void);

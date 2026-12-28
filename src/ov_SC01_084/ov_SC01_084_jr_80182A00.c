@@ -406,7 +406,7 @@ void func_80183244(s32 param_1) {
     ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u = tmp[2];
 
     func_80143970(param_1);
-    ((Unkstruct_801202A0 *)param_1)->unkBC = (s32)D_8018AA7C;
+    ((Unkstruct_801202A0 *)param_1)->unkBC = D_8018AA7C;
 
     if (((Unkstruct_801202A0 *)param_1)->unk70 == 2) {
         ((Unkstruct_801202A0 *)param_1)->unk2 = 0xD;

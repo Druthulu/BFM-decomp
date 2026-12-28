@@ -1556,7 +1556,7 @@ void func_80190798(s32 a0)
     guess_StartActorSequence(a0, D_801CB1E0);
     CAST_SIGN(u16, a0, 0x2) += 1;
     func_8012B200((u8 *)a0);
-    ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_801C94D4;
+    ((Unkstruct_801202A0 *)a0)->unkBC = D_801C94D4;
 
     s0 = guess_AllocModelObject();
     if (s0 == 0) {
@@ -1774,7 +1774,7 @@ void func_80190CE0(s32 a0) {
         guess_StartActorSequence(a0, D_801CB4E4);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unk75 = 0;
-        ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_801CB51C;
+        ((Unkstruct_801202A0 *)a0)->unkBC = D_801CB51C;
         func_8001D0E8(((Unkstruct_801202A0 *)a0)->unk20.p, 0x280, 0x1E0);
         return;
     } else {

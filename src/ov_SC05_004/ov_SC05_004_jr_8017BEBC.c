@@ -357,7 +357,7 @@ void func_8017E5D8(void *a0) {
         w0 = 1;
         ((Unkstruct_801202A0 *)a0)->unkC0 = w0;
         w0 = (s32)&D_801853F8;
-        ((Unkstruct_801202A0 *)a0)->unkBC = w0;
+        ((Unkstruct_801202A0 *)a0)->unkBC = (s32 *)w0;
         w0 = -4;
         ((Unkstruct_801202A0 *)a0)->extE.kcls_592a9370d0bd.unkAE = w0;
 

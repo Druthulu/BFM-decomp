@@ -568,7 +568,7 @@ extern void (*D_801829E4[])(void);
 extern void (*D_801829EC[])(void);
 extern short D_801829F4[];
 extern u8 D_80182A08;
-extern u8 D_80182A3C;
+extern s32 D_80182A3C[];
 extern void (*D_80182A64[])(void);
 extern u8 D_80182A84;
 extern u8 D_80182AB8[];

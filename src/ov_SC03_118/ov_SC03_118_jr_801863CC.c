@@ -32,7 +32,7 @@ void func_801863CC(void *a0v)
         }
         ((Unkstruct_801202A0 *)e)->unkC0 = 1;
         ((Unkstruct_801202A0 *)e)->unkB4 = -1;
-        ((Unkstruct_801202A0 *)e)->unkBC = (s32)D_801C6FDC;
+        ((Unkstruct_801202A0 *)e)->unkBC = D_801C6FDC;
         ((void (*)(s32, void *))guess_StartActorSequence)(e, D_801C8338);
         ((Unkstruct_801202A0 *)e)->unk2 = 1;
         ((Unkstruct_801202A0 *)e)->unk34 = 1;
@@ -103,7 +103,7 @@ void func_801863CC(void *a0v)
         guess_BuildCircle12Points(q, 0x20);
         ((Unkstruct_801202A0 *)e)->unkC0 = 1;
         ((Unkstruct_801202A0 *)e)->unkB4 = -1;
-        ((Unkstruct_801202A0 *)e)->unkBC = (s32)D_801C6FDC;
+        ((Unkstruct_801202A0 *)e)->unkBC = D_801C6FDC;
         ((void (*)(s32, void *))guess_StartActorSequence)(e, D_801C8338);
         ((Unkstruct_801202A0 *)e)->unk2 = 8;
         ((Unkstruct_801202A0 *)e)->unk34 = 0xB;
@@ -204,7 +204,7 @@ void func_801863CC(void *a0v)
         }
         ((Unkstruct_801202A0 *)e)->unkC0 = 1;
         ((Unkstruct_801202A0 *)e)->unkB4 = -1;
-        ((Unkstruct_801202A0 *)e)->unkBC = (s32)D_801C6FDC;
+        ((Unkstruct_801202A0 *)e)->unkBC = D_801C6FDC;
         ((void (*)(s32, void *))guess_StartActorSequence)(e, D_801C8338);
         ((Unkstruct_801202A0 *)e)->unk2 = 0xD;
         ((Unkstruct_801202A0 *)e)->unk34 = 0xD;
@@ -1384,7 +1384,7 @@ join:
     func_800291C8(10, (s16)t);
     ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
     ((Unkstruct_801202A0 *)s0)->unkB4 = -0x489;
-    ((Unkstruct_801202A0 *)s0)->unkBC = (s32)D_801D09A4;
+    ((Unkstruct_801202A0 *)s0)->unkBC = D_801D09A4;
     ((Unkstruct_801202A0 *)s0)->unkC1 = 0;
     ((Unkstruct_801202A0 *)s0)->unkC4 = 1;
     guess_ClearVelocityAndSetGravity(s0);

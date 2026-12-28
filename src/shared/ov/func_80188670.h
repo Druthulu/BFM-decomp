@@ -34,7 +34,7 @@ L_ce4:
     obj->head.unk24.b.unk27.u = 0xED;
     guess_StartPairSequence((s32)obj, (s32)&D_801EAC88, (s32)&D_801918C8);
     self->unkC0 = 1;
-    self->unkBC = (s32)&D_80191918;
+    self->unkBC = D_80191918;
     self->unk58 = (s32)&D_801918F8 | 0x40000000;
     self->unk5C.h.unk5C = 0x8000;
     self->extE.kSC03_014_80188670.unkAE = -3;

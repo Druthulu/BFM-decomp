@@ -655,7 +655,7 @@ void func_8017E124(s32 a0)
     }
 
     ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
-    ((Unkstruct_801202A0 *)s0)->unkBC = (s32)D_8018BC84;
+    ((Unkstruct_801202A0 *)s0)->unkBC = D_8018BC84;
     ((Unkstruct_801202A0 *)s0)->unkB4 = 0xFFFBDFDD;
     *(s16 *)(s0 + 0xDE) = 0;
     ((Unkstruct_801202A0 *)s0)->unkC4 |= 1;
@@ -1232,7 +1232,7 @@ void func_8017EFD4(s32 a0)
     }
 
     ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
-    ((Unkstruct_801202A0 *)s0)->unkBC = (s32)D_8018BE58;
+    ((Unkstruct_801202A0 *)s0)->unkBC = D_8018BE58;
     ((Unkstruct_801202A0 *)s0)->unkB4 = -0xA9;
     func_80143970(s0);
     ((Unkstruct_801202A0 *)s0)->blkDC.f.extC.kSC03_007_8017EF98.unkE0 = 0;
@@ -2283,7 +2283,7 @@ void func_80180C74(s32 a0)
 
     ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
     ((Unkstruct_801202A0 *)s0)->unkB4 = 0x4000;
-    ((Unkstruct_801202A0 *)s0)->unkBC = (s32)D_8018C014;
+    ((Unkstruct_801202A0 *)s0)->unkBC = D_8018C014;
     ((Unkstruct_801202A0 *)s0)->unkC1 = 0;
     ((Unkstruct_801202A0 *)s0)->unkC4 = 3;
 

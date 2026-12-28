@@ -1512,7 +1512,7 @@ void func_80188404(void *a0)
     func_80132784((s32)a0, ((Unkstruct_801202A0 *)a0)->unk64, 0);
     *(s32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x28) = 0xE000E0;
     ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
-    ((Unkstruct_801202A0 *)a0)->unkBC = (s32)&D_8019637C;
+    ((Unkstruct_801202A0 *)a0)->unkBC = D_8019637C;
     ((Unkstruct_801202A0 *)a0)->unkB4 = 0;
     ((Unkstruct_801202A0 *)a0)->unk75 = 8;
     ((Unkstruct_801202A0 *)a0)->unkC4 |= 2;
@@ -1809,7 +1809,7 @@ void func_80188BF0(void *a0)
     } else {
         s32 flags = ((Unkstruct_801202A0 *)a0)->unkC4;
         ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
-        ((Unkstruct_801202A0 *)a0)->unkBC = (s32)&D_80196578;
+        ((Unkstruct_801202A0 *)a0)->unkBC = D_80196578;
         ((Unkstruct_801202A0 *)a0)->unkB4 = 0;
         ((Unkstruct_801202A0 *)a0)->unkC1 = 0;
         ((Unkstruct_801202A0 *)a0)->extE.kcls_b4ff33593fa2.unkAE = -1;
@@ -4069,7 +4069,7 @@ void func_8018CA74(s32 d)
     *(s16 *)(obj + 0x1c) = 0x2800;
     *(s16 *)(obj + 0x1a) = 0x2800;
     *(s16 *)(obj + 0x18) = 0x2800;
-    ((Unkstruct_801202A0 *)d)->unkBC = (s32)&D_80196B68;
+    ((Unkstruct_801202A0 *)d)->unkBC = D_80196B68;
     ((Unkstruct_801202A0 *)d)->unkC0 = 1;
     ((Unkstruct_801202A0 *)d)->unk58 = (s32)&D_80196B58 | 0x20000000;
     ((Unkstruct_801202A0 *)d)->unk75 = 1;

@@ -573,7 +573,7 @@ extern void (*D_8018260C[])(void);
 extern s32 D_80182614[];
 extern s32 D_801826D4;
 extern u8 D_8018275C[];
-extern u8 D_8018276C[];
+extern s32 D_8018276C[];
 extern u16 D_8018277C[][4];
 extern u16 D_8018277E[][4];
 extern u16 D_80182780[][4];

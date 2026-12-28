@@ -2208,9 +2208,9 @@ void func_801822E4(s32 a0) {
     guess_ClearVelocityAndSetGravity(a0);
 
     if (((Unkstruct_801202A0 *)a0)->unk70 == 3) {
-        ((Unkstruct_801202A0 *)a0)->unkBC = (s32)&D_80199C28;
+        ((Unkstruct_801202A0 *)a0)->unkBC = D_80199C28;
     } else {
-        ((Unkstruct_801202A0 *)a0)->unkBC = (s32)&D_80199BC0;
+        ((Unkstruct_801202A0 *)a0)->unkBC = D_80199BC0;
     }
 }
 
@@ -2450,11 +2450,11 @@ void func_80182B7C(s32 a0) {
     v1 = ((Unkstruct_801202A0 *)a0)->unk70;
     switch (v1) {
     case 3:
-        ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_801A4C64;
+        ((Unkstruct_801202A0 *)a0)->unkBC = D_801A4C64;
         ((Unkstruct_801202A0 *)a0)->unk76 = 0x280;
         break;
     default:
-        ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_801A4C24;
+        ((Unkstruct_801202A0 *)a0)->unkBC = D_801A4C24;
         break;
     }
 }
@@ -2709,7 +2709,7 @@ void func_8018323C(s32 a0) {
         guess_StartActorSequence(a0, (s32)D_801B0434);
         ((Unkstruct_801202A0 *)a0)->unk2 = CAST_SIGN(u16, a0, 0x2) + 1;
         func_8012B200((u8 *)a0);
-        ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_801ADC34;
+        ((Unkstruct_801202A0 *)a0)->unkBC = D_801ADC34;
         ((Unkstruct_801202A0 *)a0)->extE.kSC04_005_801831B4.unkAE = -1;
         ((Unkstruct_801202A0 *)a0)->unk75 = 2;
     }
@@ -3220,7 +3220,7 @@ void func_80184200(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
     ((Unkstruct_801202A0 *)a0)->unkB4 = 0;
     ((Unkstruct_801202A0 *)a0)->unkC4 = 3;
-    ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_801B1230;
+    ((Unkstruct_801202A0 *)a0)->unkBC = D_801B1230;
     ((Unkstruct_801202A0 *)a0)->unk2 = CAST_SIGN(u16, a0, 0x2) + 1;
     guess_ClearVelocityAndSetGravity(a0);
 
@@ -3314,7 +3314,7 @@ void func_80184634(s32 a0) {
 
     if (guess_InitActorModel(a0, (s32)D_801B598C) != 0) {
         ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
-        ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_801B5AA8;
+        ((Unkstruct_801202A0 *)a0)->unkBC = D_801B5AA8;
         ((Unkstruct_801202A0 *)a0)->unkB4 = -1;
         guess_StartActorSequence(a0, (s32)D_801BE3DC);
         func_80143994(a0, 0x2000);

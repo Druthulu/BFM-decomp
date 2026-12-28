@@ -522,7 +522,7 @@ void func_8017E29C(void *a0) {
     if (guess_InitActorModel(s0, (s32)D_80183D48) != 0) {
         ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
         ((Unkstruct_801202A0 *)s0)->unkB4 = -1;
-        ((Unkstruct_801202A0 *)s0)->unkBC = (s32)D_80183D8C;
+        ((Unkstruct_801202A0 *)s0)->unkBC = D_80183D8C;
         ((Unkstruct_801202A0 *)s0)->unkFE.h = 8;
         v0 = ((Unkstruct_801202A0 *)s0)->unkC4;
         ((Unkstruct_801202A0 *)s0)->blkDC.f.extC.kSC06_014_8017E220.unkE4 = (s32)0xFFEC0000;

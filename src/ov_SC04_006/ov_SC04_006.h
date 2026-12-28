@@ -596,7 +596,7 @@ extern u8 D_80195600[];
 extern u8 D_80195708[];
 extern s32 D_80195728;
 extern u16 D_8019572A;
-extern s32 D_8019575C;
+extern s32 D_8019575C[];
 extern void (*D_801957C4[])(void);
 extern short D_8019ADFC;
 extern u8 D_8019AE0C;

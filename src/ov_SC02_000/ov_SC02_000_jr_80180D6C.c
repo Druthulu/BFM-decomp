@@ -41,7 +41,7 @@ void func_80180D6C(s32 param_1) {
     guess_SnapActorToGround((u8 *)param_1);
 
     ((Unkstruct_801202A0 *)param_1)->extD.kSC01_077_80183834.unk100 = 0;
-    ((Unkstruct_801202A0 *)param_1)->unkBC = (s32)&D_8018E6BC;
+    ((Unkstruct_801202A0 *)param_1)->unkBC = D_8018E6BC;
     CAST_WIDTH(s32, param_1, 0x38) = CAST_WIDTH(s32, param_1, 0x4);
     *(s32 *)(param_1 + 0x3c) = CAST_WIDTH(s32, param_1, 0x8);
     *(s32 *)(param_1 + 0x40) = CAST_WIDTH(s32, param_1, 0xc);

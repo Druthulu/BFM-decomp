@@ -571,7 +571,7 @@ extern s32 D_80184010;
 extern s32 D_801840B0;
 extern void (*D_80184110[])(void);
 extern s32 D_8018AA74;
-extern s32 D_8018AAA8;
+extern s32 D_8018AAA8[];
 extern u32 D_8018AB80[];
 extern char D_8018ABB0;
 extern u8 D_8018C7D8;

@@ -524,7 +524,7 @@ void func_8017DD34(Unkstruct_801202A0 *a0) {
         a0->unk58 = (s32)&D_80196CDC;
         a0->unk5C.h.unk5C = 0x8000;
         a0->extE.kSC02_037_80182B58.unkAE = -9;
-        a0->unkBC = (s32)D_80196D00;
+        a0->unkBC = D_80196D00;
         a0->unkB4 = 0;
         a0->unk78 = &D_801969B4;
         a0->unkC4 |= 2;
@@ -719,7 +719,7 @@ void func_8017E8A0(s32 a0) {
         ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
 
         t = ((Unkstruct_801202A0 *)a0)->unkC4;
-        ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_801968D0;
+        ((Unkstruct_801202A0 *)a0)->unkBC = D_801968D0;
         ((Unkstruct_801202A0 *)a0)->unkC4 = t | 0x2;
 
         ((void (*)(s32, s32))guess_StartActorSequence)(a0, (s32)engData_8017EF34);
@@ -747,7 +747,7 @@ void func_8017E960(void *a0) {
         *(s32 *)((char *)a2 + 0x4) |= 0x80000000;
         ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
 
-        ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_801968D0;
+        ((Unkstruct_801202A0 *)a0)->unkBC = D_801968D0;
         ((Unkstruct_801202A0 *)a0)->unkC4 |= 0x2;
 
         ((void (*)(s32, s32))guess_StartActorSequence)((s32)a0, (s32)engData_8017EF34);
@@ -1015,7 +1015,7 @@ void func_8017F32C(s32 a0) {
     }
 
     ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
-    ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_80198DA0;
+    ((Unkstruct_801202A0 *)a0)->unkBC = D_80198DA0;
     ((Unkstruct_801202A0 *)a0)->unkB4 = -2;
     ((Unkstruct_801202A0 *)a0)->unkC4 |= 1;
     ((Unkstruct_801202A0 *)a0)->unkFE.h = (rand() % 16) + 8;
@@ -1996,7 +1996,7 @@ void func_80180ED8(void *a0) {
                 ((Unkstruct_801202A0 *)a0)->unk2 = 1;
                 guess_ClearVelocityAndSetGravity((void *)a0);
                 saved = CAST_SIGN(u16, (s32)a0, 0xFC);
-                ((Unkstruct_801202A0 *)a0)->unkBC = (s32)&D_8019C320;
+                ((Unkstruct_801202A0 *)a0)->unkBC = D_8019C320;
                 ((Unkstruct_801202A0 *)a0)->unkFC.h = 0;
                 ((Unkstruct_801202A0 *)a0)->extD.kSC02_035_80181E98.unk100 = saved;
                 break;
@@ -2004,20 +2004,20 @@ void func_80180ED8(void *a0) {
                 ((void (*)(s32, s32))guess_StartActorSequence)((s32)a0, (s32)D_801A8490);
                 saved = CAST_SIGN(u16, (s32)a0, 0xFC);
                 ((Unkstruct_801202A0 *)a0)->unk2 = 9;
-                ((Unkstruct_801202A0 *)a0)->unkBC = (s32)&D_8019C3C0;
+                ((Unkstruct_801202A0 *)a0)->unkBC = D_8019C3C0;
                 ((Unkstruct_801202A0 *)a0)->extD.kSC02_035_80181E98.unk100 = saved;
                 break;
             case 1:
             case 3:
                 ((void (*)(s32, s32))guess_StartActorSequence)((s32)a0, (s32)&D_801A9B40);
                 ((Unkstruct_801202A0 *)a0)->unk2 = 6;
-                ((Unkstruct_801202A0 *)a0)->unkBC = (s32)&D_8019C408;
+                ((Unkstruct_801202A0 *)a0)->unkBC = D_8019C408;
                 break;
             case 4:
                 ((void (*)(s32, s32))guess_StartActorSequence)((s32)a0, (s32)D_801A8BC8);
                 ((Unkstruct_801202A0 *)a0)->unk2 = 0xD;
                 guess_ClearVelocityAndSetGravity((void *)a0);
-                ((Unkstruct_801202A0 *)a0)->unkBC = (s32)&D_8019C320;
+                ((Unkstruct_801202A0 *)a0)->unkBC = D_8019C320;
                 ((Unkstruct_801202A0 *)a0)->unkFC.h = 0x1E;
                 break;
             case 5:
@@ -2030,7 +2030,7 @@ void func_80180ED8(void *a0) {
                     ((Unkstruct_801202A0 *)a0)->unk2 = 1;
                 }
                 guess_ClearVelocityAndSetGravity((void *)a0);
-                ((Unkstruct_801202A0 *)a0)->unkBC = (s32)&D_8019C320;
+                ((Unkstruct_801202A0 *)a0)->unkBC = D_8019C320;
                 ((Unkstruct_801202A0 *)a0)->unkFE.h = 1;
                 do {
                     guess_SpawnActor(0x12F, 5, (s32)a0);
@@ -2796,7 +2796,7 @@ void func_80182200(void *a0) {
         ((void (*)(s32, s32))guess_StartActorSequence)((s32)a0, (s32)&D_801A9A58);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = (u16)0xAA10;
-        ((Unkstruct_801202A0 *)a0)->unkBC = (s32)&D_8019C320;
+        ((Unkstruct_801202A0 *)a0)->unkBC = D_8019C320;
         ((Unkstruct_801202A0 *)a0)->unkFC.h = 0;
         ((Unkstruct_801202A0 *)a0)->unk58 = (s32)&D_8019C1B8 | 0x40000000 | 0x20000000;
         ((Unkstruct_801202A0 *)a0)->unk88.w.unk88 = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;

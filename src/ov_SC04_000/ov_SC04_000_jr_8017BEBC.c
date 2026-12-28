@@ -940,7 +940,7 @@ void func_8017FEBC(s32 a0) {
     }
 
     ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
-    ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_80199820;
+    ((Unkstruct_801202A0 *)a0)->unkBC = D_80199820;
     ((Unkstruct_801202A0 *)a0)->unk75 = 2;
     ((Unkstruct_801202A0 *)a0)->extE.kSC04_000_801803BC.unkAE = -5;
     ((Unkstruct_801202A0 *)a0)->unkB4 = 0;
@@ -1598,7 +1598,7 @@ void func_80180FF8(s32 param_1) {
     }
 
     ((Unkstruct_801202A0 *)param_1)->unkC0 = 1;
-    ((Unkstruct_801202A0 *)param_1)->unkBC = (s32)&D_801A1318;
+    ((Unkstruct_801202A0 *)param_1)->unkBC = D_801A1318;
     ((Unkstruct_801202A0 *)param_1)->unkB4 = -0x2021;
     *(s16 *)(param_1 + 0xDE) = 0;
     ((Unkstruct_801202A0 *)param_1)->unkC4 |= 1;

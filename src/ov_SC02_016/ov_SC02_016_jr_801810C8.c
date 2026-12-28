@@ -297,7 +297,7 @@ void func_801818F8(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
     ((Unkstruct_801202A0 *)a0)->unkB4 = -1;
     ((Unkstruct_801202A0 *)a0)->unkC1 = 0;
-    ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_801885C8;
+    ((Unkstruct_801202A0 *)a0)->unkBC = D_801885C8;
     func_80143970(a0);
 
     if ((CAST_SIGN(u16, a0, 0x70) & 0x6000) != 0) {

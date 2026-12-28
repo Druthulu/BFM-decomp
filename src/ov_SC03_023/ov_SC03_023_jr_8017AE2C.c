@@ -637,7 +637,7 @@ void func_8017E3A8(s32 a0) {
         ((Unkstruct_801202A0 *)s0)->unkB4 = 1;
         guess_StartActorSequence(s0, &engData_8017EF34);
         ((Unkstruct_801202A0 *)s0)->unk2 = 1;
-        ((Unkstruct_801202A0 *)s0)->unkBC = (s32)&D_80182A3C;
+        ((Unkstruct_801202A0 *)s0)->unkBC = D_80182A3C;
         ((Unkstruct_801202A0 *)s0)->unk75 = 0;
     }
 }
@@ -717,7 +717,7 @@ void func_8017E614(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unkB4 = 0x4000;
     ((Unkstruct_801202A0 *)a0)->unkC4 = 3;
     ((Unkstruct_801202A0 *)a0)->unkC1 = 0;
-    ((Unkstruct_801202A0 *)a0)->unkBC = (s32)&D_80182A3C;
+    ((Unkstruct_801202A0 *)a0)->unkBC = D_80182A3C;
 
     ok = guess_GetGameVarByte(0xCC);
     ok &= 0xFF;

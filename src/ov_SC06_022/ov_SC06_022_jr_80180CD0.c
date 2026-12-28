@@ -493,7 +493,7 @@ void func_80181B04(Unkstruct_801202A0 *actor) {
         return;
     }
     actor->unkC0 = 1;
-    actor->unkBC = (s32)D_801BD184;
+    actor->unkBC = D_801BD184;
     actor->unkB4 = ~0x8AC;
     actor->unkC4 |= 2;
     actor->unk20.m->head.unk2C.u |= 0x80;

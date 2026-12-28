@@ -155,7 +155,7 @@ s32 func_8018FCE8(s32 arg0) {
         ((void(*)(s32, s32))guess_InitModelObject)(((Unkstruct_801202A0 *)arg0)->unk20.p, (s32)D_801CD324);
         ((Unkstruct_801202A0 *)arg0)->unk58 = (s32)D_801CC6A0 | 0x40000000 | 0x20000000;
         ((Unkstruct_801202A0 *)arg0)->unk2 = 2;
-        ((Unkstruct_801202A0 *)arg0)->unkBC = (s32)D_801CC82C;
+        ((Unkstruct_801202A0 *)arg0)->unkBC = D_801CC82C;
         ((Unkstruct_801202A0 *)arg0)->unk75 = 4;
         break;
     case 1:
@@ -213,7 +213,7 @@ s32 func_8018FCE8(s32 arg0) {
         ((void(*)(s32, s32))guess_InitModelObject)(((Unkstruct_801202A0 *)arg0)->unk20.p, (s32)D_801CD184);
         ((Unkstruct_801202A0 *)arg0)->unk58 = (s32)D_801CC690 | 0x40000000 | 0x20000000;
         ((Unkstruct_801202A0 *)arg0)->unk2 = 7;
-        ((Unkstruct_801202A0 *)arg0)->unkBC = (s32)D_801CC83C;
+        ((Unkstruct_801202A0 *)arg0)->unkBC = D_801CC83C;
         ((Unkstruct_801202A0 *)arg0)->unk75 = 8;
         ((Unkstruct_801202A0 *)arg0)->unk76 = 0x258;
         CAST_WIDTH(s16, arg0, 0xE8) = 0x100;
@@ -230,7 +230,7 @@ s32 func_8018FCE8(s32 arg0) {
         ((void(*)(s32, void *))guess_StartActorSequence)(arg0, D_801CC7C4);
         ((Unkstruct_801202A0 *)arg0)->unk58 = (s32)D_801CC6C0 | 0x40000000 | 0x20000000;
         ((Unkstruct_801202A0 *)arg0)->unk2 = 8;
-        ((Unkstruct_801202A0 *)arg0)->unkBC = (s32)D_801CC84C;
+        ((Unkstruct_801202A0 *)arg0)->unkBC = D_801CC84C;
         ((Unkstruct_801202A0 *)arg0)->unk75 = 8;
         ((Unkstruct_801202A0 *)arg0)->unk76 = 0x258;
         CAST_WIDTH(s16, arg0, 0xE8) = 0x100;
@@ -247,7 +247,7 @@ s32 func_8018FCE8(s32 arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk58 = (s32)D_801CC670 | 0x40000000 | 0x20000000;
         ((void(*)(s32, void *))guess_StartActorSequence)(arg0, D_801CC788);
         ((Unkstruct_801202A0 *)arg0)->unk75 = 8;
-        ((Unkstruct_801202A0 *)arg0)->unkBC = (s32)D_801CC85C;
+        ((Unkstruct_801202A0 *)arg0)->unkBC = D_801CC85C;
         ((Unkstruct_801202A0 *)arg0)->unk2 = 9;
         goto tail;
     case 7:
@@ -255,7 +255,7 @@ s32 func_8018FCE8(s32 arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk58 = (s32)D_801CC670 | 0x40000000 | 0x20000000;
         ((void(*)(s32, void *))guess_StartActorSequence)(arg0, D_801CC788);
         ((Unkstruct_801202A0 *)arg0)->unk75 = 8;
-        ((Unkstruct_801202A0 *)arg0)->unkBC = (s32)D_801CC86C;
+        ((Unkstruct_801202A0 *)arg0)->unkBC = D_801CC86C;
         ((Unkstruct_801202A0 *)arg0)->unk2 = 0xC;
         ((Unkstruct_801202A0 *)arg0)->extE.kSC06_032_8019303C.unkAE = 0;
         ((Unkstruct_801202A0 *)arg0)->unk76 = 0x28;
@@ -265,7 +265,7 @@ s32 func_8018FCE8(s32 arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk58 = (s32)D_801CC670 | 0x40000000 | 0x20000000;
         ((void(*)(s32, void *))guess_StartActorSequence)(arg0, D_801CC788);
         ((Unkstruct_801202A0 *)arg0)->unk75 = 8;
-        ((Unkstruct_801202A0 *)arg0)->unkBC = (s32)D_801CC87C;
+        ((Unkstruct_801202A0 *)arg0)->unkBC = D_801CC87C;
         ((Unkstruct_801202A0 *)arg0)->unk2 = 0xD;
         ((Unkstruct_801202A0 *)arg0)->extE.kSC06_032_8019303C.unkAE = 0;
         ((Unkstruct_801202A0 *)arg0)->unk76 = 0x28;
@@ -274,7 +274,7 @@ s32 func_8018FCE8(s32 arg0) {
         ((void(*)(s32, s32))guess_InitModelObject)(((Unkstruct_801202A0 *)arg0)->unk20.p, (s32)D_801CD6A0);
         ((Unkstruct_801202A0 *)arg0)->unk58 = (s32)D_801CC6D0 | 0x40000000 | 0x20000000;
         ((Unkstruct_801202A0 *)arg0)->unk75 = 8;
-        ((Unkstruct_801202A0 *)arg0)->unkBC = (s32)D_801CC88C;
+        ((Unkstruct_801202A0 *)arg0)->unkBC = D_801CC88C;
         ((Unkstruct_801202A0 *)arg0)->extE.kSC06_032_8019303C.unkAE = 0;
         ((Unkstruct_801202A0 *)arg0)->unk78 = (s32)D_801CC748;
         /* fallthrough */

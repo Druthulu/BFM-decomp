@@ -1423,7 +1423,7 @@ void func_8017FAB4(int param_1) {
     return;
 big:
     ((Unkstruct_801202A0 *)param_1)->unkD0.val = iVar1;
-    ((Unkstruct_801202A0 *)param_1)->unkBC = (u32)D_801A7CD4;
+    ((Unkstruct_801202A0 *)param_1)->unkBC = D_801A7CD4;
     ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk2C.u =
         ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk2C.u | 0x10;
     ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk18.w.unk18.u = 0x2400;
@@ -2815,7 +2815,7 @@ void func_801824F8(Unkstruct_801202A0 *actor) {
         return;
     }
     actor->unkC0 = 1;
-    actor->unkBC = (s32)D_801AFA50;
+    actor->unkBC = D_801AFA50;
     actor->unkB4 = ~0x8AC;
     actor->unkC4 |= 2;
     actor->unk20.m->head.unk2C.u |= 0x80;

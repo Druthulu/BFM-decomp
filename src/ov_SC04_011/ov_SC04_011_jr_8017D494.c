@@ -6878,7 +6878,7 @@ void func_80189578(void *a0)
     }
 
     ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
-    ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_80194960;
+    ((Unkstruct_801202A0 *)a0)->unkBC = D_80194960;
     ((Unkstruct_801202A0 *)a0)->extE.kSC04_011_801896BC.unkAE = -5;
     ((Unkstruct_801202A0 *)a0)->unk58 = (s32)D_80194940 | 0x20000000;
     ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = 0x8C00;

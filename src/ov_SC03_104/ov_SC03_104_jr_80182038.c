@@ -934,7 +934,7 @@ void func_8018383C(s32 s1)
         t0 = 1;
         ((Unkstruct_801202A0 *)s1)->unkC0 = t0;
         t0 = (s32)&D_8019C9E0;
-        ((Unkstruct_801202A0 *)s1)->unkBC = t0;
+        ((Unkstruct_801202A0 *)s1)->unkBC = (s32 *)t0;
         t0 = ((Unkstruct_801202A0 *)s1)->unkC4;
         v1 = 0x14;
         ((Unkstruct_801202A0 *)s1)->unk75 = v1;

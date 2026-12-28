@@ -385,7 +385,7 @@ void func_80185158(s32 a0)
         } else {
             ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
             ((Unkstruct_801202A0 *)a0)->unk58 = (s32)D_80190600 | 0x40000000 | 0x20000000;
-            ((Unkstruct_801202A0 *)a0)->unkBC = (s32)&D_80190610;
+            ((Unkstruct_801202A0 *)a0)->unkBC = D_80190610;
             ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = 0xCA00;
             ((Unkstruct_801202A0 *)a0)->unk2 = 4;
             ((Unkstruct_801202A0 *)a0)->unkB4 = 0;

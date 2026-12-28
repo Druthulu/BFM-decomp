@@ -577,7 +577,7 @@ extern SVECTOR D_8018E66C[];
 extern char D_8018E680[];
 extern char D_8018E698[];
 extern char D_8018E6B0[];
-extern u8 D_8018E6BC[];
+extern s32 D_8018E6BC[];
 extern s16 D_8018E6CC;
 extern s16 D_8018E6D0;
 extern void (*D_8018E6D4[])(void);

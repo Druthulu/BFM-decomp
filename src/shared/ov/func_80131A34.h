@@ -7,7 +7,7 @@ s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1)
 {
     extern s32 guess_LookupIdValue(s32 *a0, s32 a1);
     void *p;
-    p = (void *)((int (*)(int, int))guess_LookupIdValue)(a0->unkBC, a1);
+    p = (void *)guess_LookupIdValue(a0->unkBC, a1);
     if (p != 0) {
         if (a1 == 0xB || a1 == 8 || a1 == 0x20) {
             a0->unkC4 |= 4;

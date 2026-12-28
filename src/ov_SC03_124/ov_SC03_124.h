@@ -819,7 +819,7 @@ extern s32 D_801DE488;
 extern u16 D_801DE494;
 extern u16 D_801DE496;
 extern u16 D_801DE498;
-extern s32 D_801DE49C;
+extern s32 D_801DE49C[];
 extern void (*D_801DE4DC[])(s32);
 extern s32 D_801DE4EC;
 extern void (*D_801DE7D8[])(void);

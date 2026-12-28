@@ -655,7 +655,7 @@ void func_80180360(void *a0) {
         ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
         ((Unkstruct_801202A0 *)a0)->unkB4 = -1;
         ((Unkstruct_801202A0 *)a0)->unkC1 = 0;
-        ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_801A0800;
+        ((Unkstruct_801202A0 *)a0)->unkBC = D_801A0800;
         func_80143970((s32)a0);
         guess_SnapActorToGround((u8 *)a0);
         if (CAST_SIGN(u16, (s32)a0, 0x70) & 0x6000) {

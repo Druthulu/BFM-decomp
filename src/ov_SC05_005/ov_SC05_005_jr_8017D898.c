@@ -478,7 +478,7 @@ void func_8017F840(void *a0) {
     }
 
     ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
-    ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_801A6140;
+    ((Unkstruct_801202A0 *)a0)->unkBC = D_801A6140;
     ((Unkstruct_801202A0 *)a0)->unkB4 = 0xFFFF5FFF;
     ((Unkstruct_801202A0 *)a0)->unkC4 |= 3;
 

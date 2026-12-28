@@ -952,7 +952,7 @@ void func_8017F378(s32 param_1)
     ((s32 (*)(s32, void *))guess_InitModelObject)(iVar1, D_801BB3C0);
     func_8001D0E8(((Unkstruct_801202A0 *)param_1)->unk20.p, 0xAA, 0xD0);
     ((Unkstruct_801202A0 *)param_1)->unk58 = (s32)D_8018A714;
-    ((Unkstruct_801202A0 *)param_1)->unkBC = (s32)D_8018A6B8;
+    ((Unkstruct_801202A0 *)param_1)->unkBC = D_8018A6B8;
     ((Unkstruct_801202A0 *)param_1)->unk78 = (s32)D_8018A724;
     uVar2 = ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C | 0x8000;
     sVar3 = ((Unkstruct_801202A0 *)param_1)->unk70 & 0xFF00;

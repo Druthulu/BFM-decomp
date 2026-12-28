@@ -1760,7 +1760,7 @@ void func_8018142C(void *arg0) {
 
         ((Unkstruct_801202A0 *)arg0)->unkC0 = 1;
         ((Unkstruct_801202A0 *)arg0)->unkB4 = -0x801;
-        ((Unkstruct_801202A0 *)arg0)->unkBC = (s32)D_80192DC0;
+        ((Unkstruct_801202A0 *)arg0)->unkBC = D_80192DC0;
 
         func_80143970((s32)arg0);
         guess_SnapActorToGround((u8 *)arg0);
@@ -2639,9 +2639,9 @@ void func_80182FF0(s32 a0) {
     guess_ClearVelocityAndSetGravity(a0);
 
     if (((Unkstruct_801202A0 *)a0)->unk70 == 3) {
-        ((Unkstruct_801202A0 *)a0)->unkBC = (s32)&D_8019DBA8;
+        ((Unkstruct_801202A0 *)a0)->unkBC = D_8019DBA8;
     } else {
-        ((Unkstruct_801202A0 *)a0)->unkBC = (s32)&D_8019DB40;
+        ((Unkstruct_801202A0 *)a0)->unkBC = D_8019DB40;
     }
 }
 
@@ -3086,7 +3086,7 @@ void func_80183D04(s32 s0) {
 
     ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
     ((Unkstruct_801202A0 *)s0)->unkB4 = -1;
-    ((Unkstruct_801202A0 *)s0)->unkBC = (s32)&D_801A8BB4;
+    ((Unkstruct_801202A0 *)s0)->unkBC = D_801A8BB4;
     ((Unkstruct_801202A0 *)s0)->unkC4 = 1;
 
     a1v = ((Unkstruct_801202A0 *)s0)->unk70;

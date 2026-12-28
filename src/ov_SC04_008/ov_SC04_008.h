@@ -575,7 +575,7 @@ extern void (*D_801825AC[])(void);
 extern s32 D_80182694;
 extern s32 D_80182B6C;
 extern u8 D_8018ECE4[];
-extern u8 D_8018ED18[];
+extern s32 D_8018ED18[];
 extern u8 D_8018ED38;
 extern u8 D_8018ED50;
 extern u8 D_8018ED58[];

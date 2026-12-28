@@ -583,7 +583,7 @@ extern s32 D_801A60D0[];
 extern s32 D_801A60D8[];
 extern u8 D_801A60E8[]; /* two 0x10-byte records: +0x00 and +0x10 */
 extern u8 D_801A6100[];
-extern u8 D_801A6140[];
+extern s32 D_801A6140[];
 extern void (*D_801A6190[])(void);
 extern s32 D_801A61C8;
 extern s32 D_801A61D8[];

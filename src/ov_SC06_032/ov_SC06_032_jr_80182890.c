@@ -3322,7 +3322,7 @@ void func_80188D6C(int param_1) {
     return;
 big:
     ((Unkstruct_801202A0 *)param_1)->unkD0.val = iVar1;
-    ((Unkstruct_801202A0 *)param_1)->unkBC = (u32)D_801C2CCC;
+    ((Unkstruct_801202A0 *)param_1)->unkBC = D_801C2CCC;
     ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk2C.u =
         ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk2C.u | 0x10;
     ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk18.w.unk18.u = 0x2400;
@@ -4494,7 +4494,7 @@ void func_8018B1A4(int param_1) {
         guess_StartActorSequence(param_1, D_801CA2A8);
         ((Unkstruct_801202A0 *)param_1)->unk2 = CAST_SIGN(u16, param_1, 2) + 1;
         guess_ClearVelocityAndSetGravity(param_1);
-        ((Unkstruct_801202A0 *)param_1)->unkBC = (u32)D_801C2D64;
+        ((Unkstruct_801202A0 *)param_1)->unkBC = D_801C2D64;
         ((Unkstruct_801202A0 *)param_1)->unkC4 = CAST_SIGN(u32, param_1, 0xc4) | 2;
         ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk2C.u =
             ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk2C.u | 0x10;
@@ -4606,7 +4606,7 @@ void func_8018B470(int param_1) {
         ((Unkstruct_801202A0 *)param_1)->unkC0 = 1;
         ((Unkstruct_801202A0 *)param_1)->unkB4 = 0xffffdfdf;
         guess_SnapActorToGround(param_1);
-        ((Unkstruct_801202A0 *)param_1)->unkBC = (u32)D_801C2DDC;
+        ((Unkstruct_801202A0 *)param_1)->unkBC = D_801C2DDC;
         ((Unkstruct_801202A0 *)param_1)->extE.kSC06_008_80182E8C.unkAE = 0x2100;
         ((Unkstruct_801202A0 *)param_1)->unkC4 = CAST_SIGN(u32, param_1, 0xc4) | 2;
         guess_StartActorSequence(param_1, D_801CA3A8);
@@ -5369,7 +5369,7 @@ void func_8018CAF8(s32 a0) {
     guess_StartActorSequence(a0, D_801CC4C8);
     CAST_SIGN(u16, a0, 0x2) += 1;
     func_8012B200((u8 *)a0);
-    ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_801CA7BC;
+    ((Unkstruct_801202A0 *)a0)->unkBC = D_801CA7BC;
 
     s0 = guess_AllocModelObject();
     if (s0 == 0) {

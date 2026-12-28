@@ -323,7 +323,7 @@ void func_8017E728(void *a0) {
 void func_8017E7D0(s32 param_1) {
     if (guess_InitActorModel(param_1, (s32)&(*(s32 *)&D_8019EA10)) != 0) {
         ((Unkstruct_801202A0 *)param_1)->unkC0 = 1;
-        ((Unkstruct_801202A0 *)param_1)->unkBC = (s32)&D_8019EA44;
+        ((Unkstruct_801202A0 *)param_1)->unkBC = D_8019EA44;
         ((Unkstruct_801202A0 *)param_1)->unkB4 = 0xFFFBDFDD;
         *(s16 *)(param_1 + 0xDE) = 0;
         ((Unkstruct_801202A0 *)param_1)->unkC4 |= 1;
@@ -911,7 +911,7 @@ void func_8017F738(void *a0) {
     }
 
     ((Unkstruct_801202A0 *)a0)->unkC0 = 1;
-    ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_801A461C;
+    ((Unkstruct_801202A0 *)a0)->unkBC = D_801A461C;
     ((Unkstruct_801202A0 *)a0)->unkB4 = 0xFFFF5FFF;
     ((Unkstruct_801202A0 *)a0)->unkC4 |= 3;
 

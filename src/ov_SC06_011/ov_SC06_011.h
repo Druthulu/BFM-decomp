@@ -623,7 +623,7 @@ extern void (*D_801A07A8[])(void);
 extern s32 D_801A07B4;
 extern s32 D_801A07B8;
 extern s32 D_801A07CC;
-extern u8 D_801A0800[];
+extern s32 D_801A0800[];
 extern u8 D_801A0848[];
 extern s32 D_801A0858;
 extern s32 D_801A085C[];
