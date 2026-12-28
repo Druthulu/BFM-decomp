@@ -1408,7 +1408,6 @@ void func_8017EE8C(s32 arg0) {
     }
 }
 
-extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, void *a1);
 
 void func_8017EF54(s32 param_1)
 {

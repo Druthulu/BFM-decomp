@@ -164,7 +164,6 @@ extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuH
 // @class: schedule
 // @unstuck(P36): none — MATCH expected; CAE4 block fallthrough, AD50 block goto-tail
 
-extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, s32 a1);
 
 #include "../shared/ov/func_80142608.h"
 
@@ -268,7 +267,6 @@ extern u16 D_801270C0;
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (combined store-assign `*(p)=v0=call()` keeps test/store on $v0, copy to $s0 for the else)
 
-extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, s32 a1);
 
 #include "../shared/ov/func_80142DC4.h"
 
@@ -278,7 +276,6 @@ extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, s32 a1);
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH
 
-extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, s32 a1);
 
 #include "../shared/ov/func_80142E38.h"
 
@@ -287,7 +284,6 @@ extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, s32 a1);
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH
 
-extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, s32 a1);
 
 #include "../shared/ov/func_80142EC0.h"
 
@@ -302,7 +298,6 @@ extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, s32 a1);
 //         survives across guess_InitModelObjectKind3 while $v0 serves the pre-call store/test;
 //         store BEFORE the s1 copy so the store keeps $v0 (not the saved copy).
 
-extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, s32 a1);
 
 #include "../shared/ov/func_8014305C.h"
 
@@ -451,7 +446,6 @@ extern void ApplyMatrixSV(void *, void *, void *);
 
 // @class: struct
 // @unstuck(P36): none — MATCH (65 ins, match_one). Levers: uVar2/$2 + addr/$3 pins; split (uVar2&0xFFFFFFF) into addr then (addr|0x80000000)+8 deref; %hi/%lo of 0x80000008 via plain 0x80000000+8 (match_one masks the target's D_80000008 reloc, real bytes identical); v1/3 magic-divide; gv+fv reassoc (field-0x30 in own temp) loads field first
-extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, s32 a1);
 
 #include "../shared/ov/func_8014477C.h"
 
