@@ -347,7 +347,7 @@
     },
     "tools/status.py": {
       "base": null,
-      "sha": "03b6052ff517ea0a20b16f46c2dbe8d684822a4e5444e69754728e8f20537d45",
+      "sha": "13952cc040ffb737c391afdc869eb3b2d5fb47ecc4019c19dec9e2ab704896df",
       "user": null
     },
     "tools/task_log.py": {
@@ -357,9 +357,9 @@
     }
   },
   "format": 1,
-  "git": "544e05da",
-  "installed": "2026-12-27T06:24:56Z",
+  "git": "ea0b3774",
+  "installed": "2026-12-28T05:52:06Z",
   "package": null,
-  "phase": "3.39.3",
-  "upstream_version": "3.39.3"
+  "phase": "3.39.4",
+  "upstream_version": "3.39.4"
 }
