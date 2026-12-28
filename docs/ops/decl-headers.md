@@ -52,9 +52,9 @@ dir headers, one in a dir leaves it per file; kind `include` = a .c file that re
 
 ## By hand
 - Add: one line, `extern <type> <name>;`, in the header of the narrowest scope that fits the rules above, at its address. Not in the .c.
-- An engData_ name with one type: one line in overlay.h, its lines in the dir headers deleted. A per-file extern of another type, unused ones too,
-  must go first: `conflicting types` (engData_801A57CC, 8 files). `apply --all` would do all of it, but at T44 it stopped at HEAD in round 3
-  (`no symbol to refuse for`, 191 units), with the tool from before T44 too: pending moves of other names, not engData_.
+- An engData_ name with one type: not by hand. `PY tools/decl_headers.py hoist` (fresh census; `--dry-run` counts) writes its line in overlay.h, deletes
+  its lines in the dir headers and its externs in .c files, unused ones of another type too, and touches nothing else. A used extern of another type
+  keeps the name out. It judges no bytes: go on with "A landing" from step 3, as it prints. A second run writes 0 files.
 - Retype: edit the header line, then `scratch_cmp.py -j 16` (it compiles only the units that use the name). A game.h or overlay.h line
   speaks for every binary that includes it; if one refuses the type, move the line to the dir headers.
 - Engines that do it for you: `restruct` rungs D and T, `type_wave` (docs/ops/type-wave.md), `rename_sym`. A rename that covers only some

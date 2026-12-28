@@ -8,11 +8,12 @@ The delta: the writer, and its byte judge.
 
   decl_headers.py plan  --binary B [--binary B2 ...] | --all     # writes nothing: symbols per header, kept-local by cause, lines
   decl_headers.py apply --binary B [...] | --all [--dry-run] [--out DIR] [--keep] [--retry] [--allow-shrink REASON] [-j 16]
+  decl_headers.py hoist [--dry-run] [-j 16]                      # only the engData_ names the plan puts in overlay.h, out of all other files (THE HOIST)
   decl_headers.py --check [--binary B] [--write-ratchet [--raise REASON]] [-j 16]     # rc 1 when a declaration came back into a .c file
   decl_headers.py remap [--apply]                                # the ledgers' file:line cites, after apply or any edit of src/ (THE CITES)
   decl_headers.py --selftest
 
-plan and apply need a census of the current tree (tools/decl_census.py) and its build/src/*.d; stops when they are stale. After `apply`: build, then
+plan, apply and hoist need a census of the current tree (tools/decl_census.py) and its build/src/*.d; they stop when it is stale. After `apply`: build, then
 run the census again before the next `apply` or `plan`.
 
 THE HEADERS
@@ -51,6 +52,11 @@ Results are kept in cache/decl_headers/judge by sha256 of tools, command and pre
 THE GUARD. The judge cannot see a name that leaves game.h or overlay.h: the files just keep their externs. So before anything is written each leaver
 needs a reason found in the scans, not only the plan's word for it: a decl_local row, no use left, types that disagree, a binary with its own object,
 a type the header cannot show, too few overlays (functions only). One without a reason stops the run; so do more than 5% of a header without --allow-shrink REASON.
+
+THE HOIST. How a new shared name (rename_sym --bulk, share_twins --land) reaches overlay.h: plan's vote over the whole fleet, and of its result only
+the engData_ lines. overlay.h gains them in their own words; the dir headers lose the same names; a .c file or shared body loses its externs of them,
+the unused ones of another type too (a used one is a vote: the name stays out). No other line moves, no #include comes. It does not compile: the
+bytes are scratch_cmp's to judge, and it prints that and the other steps. A second run (after a new census) writes nothing.
 
 THE CHECK. For the source dirs that have a header, from the files at hand: no census, only decl_census's scans (kept by content), the
 TU list of build/src/*.d, the #include lines and the ELFs' names. It fails on
@@ -823,11 +829,16 @@ class Plan:
         return "includer-without-header" if f not in self.dir_of and f not in self.closed else "other"
 
 
-def edit(plan, f):
-    """(new text or None when unchanged, groups that go [(first, last, names)], counts, blanks collapsed) of one file."""
+def edit(plan, f, only=None):
+    """(new text or None when unchanged, groups that go [(first, last, names)], counts, blanks collapsed) of one file. only: the symbols whose
+    declarations may go; then the file gets no #include, and keeps what it uses when it has none."""
     raw = read(plan.w.root, f)
     kinds, groups = D.line_info(f, raw)
-    why = D.judge(groups, plan.look(f), 0)
+    look = plan.look(f)
+    if only is not None:
+        every, bare = look, plan.lacks_header(f)
+        look = lambda n, k: (True, 2) if (n, k) not in only else (True, 2) if bare and (every(n, k) or (0,))[0] else every(n, k)
+    why = D.judge(groups, look, 0)
     st, gone, out = collections.Counter(), set(), []
     st["lines before"] = len(kinds)
     for i, (a, b, _, sts, _) in enumerate(groups):
@@ -843,7 +854,7 @@ def edit(plan, f):
             r = "stays: " + {"label": "asm-alias"}.get(r, r)
         st[r] += b - a + 1
     at = None
-    if plan.lacks_header(f) and f not in plan.refused:
+    if only is None and plan.lacks_header(f) and f not in plan.refused:
         at = D.include_line(raw)
         st["include"], st["only the include"] = 1, int(not gone)
     if not gone and at is None:
@@ -1365,6 +1376,47 @@ def report(plan, stats, texts=None):
                f"refused by {len(plan.refused)}")
     out += [f"  {f}  " + ": ".join(plan.ledger[scope_of(posixpath.dirname(f)), posixpath.basename(f), "include"]) for f in sorted(plan.refused)]
     return "\n".join(out)
+
+
+def _hoist_worker(f):
+    t, out, _ = edit(G["plan"], f, G["up"]) if "engData_" in read(G["w"].root, f) else (None, [], None)
+    return f, t, sorted({n for _, _, names in out for n, _ in names})
+
+
+def run_hoist(w, say=print):
+    """THE HOIST: {file: new text}. A line of overlay.h that is no engData_ line of the plan stays as it is, whatever the plan says of it."""
+    plan = G["plan"] = Plan(w, set(w.dirs), read_ledger(w.root)).build()
+    up = G["up"] = {k: ln for k, ln in plan.overlay.items() if is_engine_data(k)}
+    have, texts, left = plan.old[OVERLAY], {}, 0
+    pin = lambda k, tree: Line((False, int(k[0][-8:], 16) if is_engine_data(k) else 0, k[0]), *k, tree, D.resolve(tree, w.canon.get), False, "", 0)
+    old = read(w.root, OVERLAY) if (w.root / OVERLAY).is_file() else None
+    if up:
+        t = header_text(OVERLAY, old, {**{k: pin(k, x[1]) for k, x in have.items()}, **up}, [], TITLE[OVERLAY], w.canon)
+        if t != old:
+            texts[OVERLAY] = t
+    for d in filter(is_overlay, plan.D):
+        h = header_of(d)
+        drop = {i for k, (i, _, _) in plan.old[h].items() if k in up}
+        if drop:
+            texts[h], left = "\n".join(ln for i, ln in enumerate(read(w.root, h).split("\n")) if i not in drop), left + len(drop)
+    files = [(f, t, names) for f, t, names in pool_map(_hoist_worker, plan.files(), w.jobs, "files") if t is not None]
+    texts.update((f, t) for f, t, _ in files)
+    for ln in engine_data_report(plan):
+        say(ln)
+    for k in sorted(k for k in have if is_engine_data(k) and k not in up):
+        say(f"  {k[0]}  stays in {OVERLAY}, though its declarations no longer agree or no .c uses it")
+    say(f"hoist: {sum(k not in have for k in up)} names into {OVERLAY}, {left} lines out of dir headers, externs out of {len(files)} other files")
+    for f, _, names in files:
+        say(f"  {f}  {' '.join(names)}")
+    return texts
+
+
+HOIST_NEXT = f"""Next (docs/ops/decl-headers.md, A landing, from step 3):
+  tools/scratch_cmp.py --full -j 16                  0 differ, 0 fail; else restore src/ and include/
+  tools/decl_headers.py remap --apply                once, before the commit
+  make clean && make extract-all && make check-all, then tools/sig_evidence.py -j 16
+  tools/decl_headers.py --check --write-ratchet -j 16
+  the ledger gates and generated docs, make tools-health, one commit; {D.CENSUS_HOW} before the next plan, apply or hoist"""
 
 
 def make_patch(texts, work, out):
@@ -2024,10 +2076,10 @@ def run_remap(root, apply=False, say=print):
 
 def main():
     ap = argparse.ArgumentParser(description="Moves src/'s extern declarations into headers, judged on cc1's assembly.")
-    ap.add_argument("cmd", nargs="?", choices=["plan", "apply", "remap"])
+    ap.add_argument("cmd", nargs="?", choices=["plan", "apply", "hoist", "remap"])
     ap.add_argument("--binary", action="append", default=[])
     ap.add_argument("--all", action="store_true")
-    ap.add_argument("--dry-run", action="store_true", help="judge in the scratch tree, write DIR/apply.patch, leave the repo")
+    ap.add_argument("--dry-run", action="store_true", help="judge in the scratch tree, write DIR/apply.patch, leave the repo; with hoist: count only")
     ap.add_argument("--out", help="where --dry-run leaves apply.patch (default .run/<phase>/decl_headers)")
     ap.add_argument("--keep", action="store_true", help="keep the scratch trees (base/, new/)")
     ap.add_argument("--retry", action="store_true", help="forget the ledger's refusals for game, overlay and the named binaries first")
@@ -2055,6 +2107,14 @@ def main():
         if bad:
             sys.exit(f"decl_headers: no binary {bad[0]}")
         return run_check(w, {d for d, al in w.dirs.items() if set(al) & set(a.binary)} if a.binary else None, a.write_ratchet, a.reason)
+    if a.cmd == "hoist":
+        if a.binary or a.all:
+            ap.error("hoist speaks for the whole fleet: no --binary, no --all")
+        texts = run_hoist(World(a.jobs))
+        for f, t in {} if a.dry_run else texts.items():
+            write(REPO, f, t)
+        print(f"{'dry run: would write' if a.dry_run else 'written:'} {len(texts)} files" + ("" if a.dry_run or not texts else "\n" + HOIST_NEXT))
+        return 0
     if not a.cmd or not (a.binary or a.all):
         ap.error("plan or apply, with --binary B or --all")
     if a.cmd == "apply" and subprocess.run(["git", "status", "--porcelain", "--", "src", "include", LOCAL, RATCHET], cwd=REPO, capture_output=True, text=True).stdout.strip():
@@ -2378,6 +2438,35 @@ def selftest():
         first = "\n" + "\n".join(up) + "\n\n"
         for x, ls in (("ov_T1", up), ("ov_T2", up[1:])):
             write(root, f"src/{x}/{x}.h", t[f"src/{x}/{x}.h"].replace("\n#endif", "\n".join(["", *ls, "#endif"])))
+        # hoist on that tree: the same move and nothing else; g.c has externs of its own beside it
+        rv, g = tmp / "v", "src/ov_T2/g.c"
+        shutil.copytree(root, rv)
+        put(rv, {A: read(rv, A) + f"s32 func_80121100(void) {{ return {en('14')} + {en('18')}; }}\n", g: '#include "common.h"\n#include "../shared/engine_prelude.h"\n#include "ov_T2.h"\n'
+                 f"extern s32 D_80011004;\nextern u8 {en('4')}[];\nextern s32 {en('14')}[];\nextern s16 {en('18')};\ns32 func_80121200(void) {{ return {en('4')}[1] + {en('18')}; }}\n",
+                 "src/ov_T1/ov_T1.h": read(rv, "src/ov_T1/ov_T1.h").replace("\n#endif", f"\nextern s32 {en('14')};\nextern s32 {en('18')};\n#endif"),
+                 OVERLAY: read(rv, OVERLAY).replace("extern void func_80130000(s32);", "extern void func_80130000(int); /* mine */\nextern s32 func_80139999(void);")})
+        was, out = {f: read(rv, f) for f in (OVERLAY, A, C, g, "src/ov_T1/ov_T1.h", "src/ov_T2/ov_T2.h")}, []
+
+        def hoist():
+            with open(os.devnull, "w") as null:
+                keep, sys.stdout = sys.stdout, null
+                try:
+                    return run_hoist(Fixture(rv), out.append)
+                finally:
+                    sys.stdout = keep
+        t2 = hoist()
+        cut = lambda f, *xs: "\n".join(ln for ln in was[f].split("\n") if not (ln.startswith("extern") and any(en(x) in ln for x in xs)))
+        ok("hoist: overlay.h gains the lines in their own words, its functions stay as they are, used or not", t2.get(OVERLAY) ==
+           was[OVERLAY].replace("extern void func_80130000", "\n".join([*up, f"extern s32 {en('14')};"]) + "\n\nextern void func_80130000"), t2.get(OVERLAY))
+        ok("hoist: the dir headers lose those names; one with two types, a ledger row or a used extern of another type stays",
+           [t2.get(f) for f in ("src/ov_T1/ov_T1.h", "src/ov_T2/ov_T2.h")] == [cut("src/ov_T1/ov_T1.h", "0", "4", "14"), cut("src/ov_T2/ov_T2.h", "4")]
+           and all(en(x) in t2["src/ov_T1/ov_T1.h"] for x in ("8", "10", "18")), t2)
+        ok("hoist: a file loses the agreeing extern and the unused one of another type, no other line", t2.get(g) == cut(g, "4", "14"), t2.get(g))
+        ok("hoist: nothing else is written", set(t2) == {OVERLAY, g, "src/ov_T1/ov_T1.h", "src/ov_T2/ov_T2.h"}, sorted(t2))
+        ok("hoist: the count", f"hoist: 3 names into {OVERLAY}, 4 lines out of dir headers, externs out of 1 other files" in out, out)
+        put(rv, t2)
+        t2 = hoist()
+        ok("hoist: a second run writes nothing", not t2, sorted(t2))
         t2, _, r = go(root, two, 25, allow="x")
         ok("lines move from landed dir headers in their own words, the data before the functions", first + "extern void func_80130000" in t2.get(OVERLAY, "") and
            not any(en("4") in t2[f"src/{x}/{x}.h"] for x in ("ov_T1", "ov_T2")), t2)

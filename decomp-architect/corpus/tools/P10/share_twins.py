@@ -1594,6 +1594,9 @@ def main():
     if a.land:
         done = run_land(Fleet(a.jobs), pathlib.Path(a.land), pathlib.Path(a.out or RUN / "out"), a.jobs, a.label, a.dry_run, a.linked)
         log(f"share_twins: landing {'done' if done else 'NOT CLEAN'}; {time.time() - t0:.0f} s")
+        if done and not a.dry_run and any(NAME.fullmatch(n) for n, _d, only in read_decls(pathlib.Path(a.land)) if not only):
+            log("  next, before remap: build, tools/decl_census.py -j 16, tools/decl_headers.py hoist: decls.tsv wrote engData_ lines in dir headers, "
+                "those with one type go to include/overlay.h")
         sys.exit(0 if done else 1)
     if a.joint:
         bad = run_joint(Fleet(a.jobs), pathlib.Path(a.joint), pathlib.Path(a.out or RUN / "out"), a.jobs, a.linked)

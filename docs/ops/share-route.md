@@ -70,10 +70,10 @@ DIR holds `picks.tsv`, `decls.tsv`, `edits.tsv` and the texts (share_twins docst
    `--propose` declares what most headers say; a refusal it can't explain goes into DIR/decls.tsv or edits.tsv by hand. Then `--joint` again.
 2. `share_twins.py --map MAP --joint DIR` (or `--core`), `rename_sym.py --bulk MAP --dry-run`, then without `--dry-run` (7 s). A refusal writes nothing.
 3. `scratch_cmp.py --full --renamed MAP -j 16` (2 min): only IDENTICAL and IDENTICAL-RENAMED. Then R22, commit.
-   The rename leaves the new names in N dir headers: those with one type belong in overlay.h (T44). `decl_census.py -j 16`, then
-   `decl_headers.py plan --all` lists what may go up; move the lines (decl-headers.md, By hand), `scratch_cmp.py --full`, `remap --apply`, commit.
+   The rename leaves the new names in N dir headers: `decl_census.py -j 16`, then `decl_headers.py hoist` moves those with one type to overlay.h (T44);
+   `scratch_cmp.py --full`, `remap --apply`, R22, commit.
 4. `share_twins.py --land DIR --label L` (8 min) on that committed, built tree: every object must equal HEAD's.
-5. `decl_headers.py --check`: delete the lines it names, first. Then `remap --apply > LOG` and `share_twins.py --settle LOG`, each once.
+5. `decls.tsv` can leave engData_ lines in dir headers: build, `decl_census.py -j 16`, `decl_headers.py hoist`. `decl_headers.py --check`: delete the lines it names. Then `remap --apply > LOG` and `share_twins.py --settle LOG`, each once.
 6. "The order of a landing" above from step 5, then `decl_headers.py --check --write-ratchet` and `struct_twins.py --gate --write-ratchet` (both only lower).
 Traps:
 - Cut a batch by objects, not functions: once an object is renamed, every private copy that uses it reads the same in all overlays, and

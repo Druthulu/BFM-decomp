@@ -9,7 +9,7 @@
 tree's size, not the number of pairs. The same D_ name is another object in another overlay: each dir gets its own overlay's names; a file under
 src/shared or include/ gets a name only when all binaries that include it (fleet headers: that use the name from it) agree, else it is refused, and
 a refusal writes nothing. Also: symbol files (line, count, one note on the prefix), config/ ledgers by the overlay a line names (what stays is
-listed), ledgers/restruct.jsonl by `tu`. Not: names.tsv (an engData name is a placeholder, no curated name), docs, cookbook, logs.
+listed), ledgers/restruct.jsonl by `tu`. The new names stand in the dir headers afterwards: decl_headers.py hoist, a commit of its own. Not: names.tsv (an engData name is a placeholder, no curated name), docs, cookbook, logs.
 
 Spec TSV (tab, header line): old new addr binary kind basis confidence evidence conflict citation.
   binary  an alias (main, resident, ov_SC01_077, ...) or `class:<config/dedup.us.yaml id>`: one row per
@@ -814,6 +814,7 @@ def bulk(a):
     tick("%s: %d pairs in %d overlays, %d files, %d refused" % ("written" if go else "dry run" if a.dry_run else "NOTHING WRITTEN", n_pairs, len(per), len(writes), len(errors)))
     if go:
         print("  regenerate: make extract BINARY=<each overlay>; judge first: tools/scratch_cmp.py --full --renamed %s" % a.bulk)
+        print("  then build, commit, tools/decl_census.py -j 16, tools/decl_headers.py hoist: new engData_ names with one type go to include/overlay.h")
     return 1 if errors else 0
 
 
