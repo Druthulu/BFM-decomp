@@ -2,6 +2,8 @@
 #include "../shared/engine_prelude.h"
 #include "ov_SC03_091.h"
 
+extern SVECTOR guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
+
 
    /* 12-byte sub-table record (stride 0xC) */
  /* 0x20 bytes */
@@ -162,9 +164,7 @@ void func_801825F4(void) {
 void func_801826C8(s32 a0) {
 
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017D6D0_801826C8 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
-    Blk8_80126940_8017D6D0_801826C8 sp10;
+    SVECTOR sp10;
     u8 t;
 
     if (guess_GetPadPressed(&guess_g_PlayerActor) & 3) {
@@ -186,58 +186,36 @@ void func_801826C8(s32 a0) {
 
 #include "../shared/engine_prelude.h"
 
-void func_80182788(s32 a0) {
-
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017D6D0_80182A98 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
-    Blk8_80126940_8017D6D0_80182A98 sp10;
-    u8 t;
-    s16 v1;
-    register s16 c __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B tus10) wall:greg-priority
+void func_80182788(Unkstruct_80126948 *cam) {
+    SVECTOR pos;
+    s16 limit;
 
     if (guess_GetPadPressed(&guess_g_PlayerActor) & 3) {
-        t = (((Unkstruct_80126948 *)a0)->unk5 + 1) & 1;
-        ((Unkstruct_80126948 *)a0)->unk5 = t;
-        ((Unkstruct_80126948 *)a0)->unk14.v0.unk14 = D_80190714[t];
+        cam->unk5 = (cam->unk5 + 1) & 1;
+        cam->unk14.v0.unk14 = D_80190714[cam->unk5];
     }
-    sp10 = guess_g_CameraFollowPos;
-
-    v1 = sp10.vx;
-    if (v1 >= 0x700) {
-        if (v1 < 0x7C0) {
-            ((Unkstruct_80126948 *)a0)->unk2E = 0x7C0 - v1;
-        } else {
-            ((Unkstruct_80126948 *)a0)->unk2E = 0;
-        }
+    pos = guess_g_CameraFollowPos;
+    if (pos.vx < 0x700) {
+        cam->unk2E = 0;
+    } else if (pos.vx < 0x7C0) {
+        cam->unk2E = 0x7C0 - pos.vx;
     } else {
-        ((Unkstruct_80126948 *)a0)->unk2E = 0;
+        cam->unk2E = 0;
     }
-
-    ((Unkstruct_80126948 *)a0)->unk28 = (s16)func_80012F74(((Unkstruct_80126948 *)a0)->unk28, ((Unkstruct_80126948 *)a0)->unk2E, 4, 1);
-
-    {
-        s16 lo = 0x540;
-        if (sp10.vx < lo) {
-            c = lo;
-            sp10.vx = c;
-        }
+    cam->unk28 = func_80012F74(cam->unk28, cam->unk2E, 4, 1);
+    limit = 0x540;
+    if (pos.vx < limit) {
+        pos.vx = limit;
     }
-    {
-        s16 lim = 0x800;
-        if (lim < sp10.vx) {
-            c = lim;
-            sp10.vx = c;
-        }
+    limit = 0x800;
+    if (pos.vx > limit) {
+        pos.vx = limit;
     }
-    {
-        s16 lo2 = -0x3C0;
-        if (sp10.vz < lo2) {
-            c = lo2;
-            sp10.vz = c;
-        }
+    limit = -0x3C0;
+    if (pos.vz < limit) {
+        pos.vz = limit;
     }
-
-    func_80182B48(a0, &sp10.vx);
+    func_80182B48(cam, &pos.vx);
 }
 
 
@@ -246,9 +224,7 @@ void func_80182788(s32 a0) {
 
 void func_801828B8(s32 a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017D6D0_801828B8 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
-    Blk8_80126940_8017D6D0_801828B8 sp10;
+    SVECTOR sp10;
     u8 t;
 
     if (guess_GetPadPressed(&guess_g_PlayerActor) & 3) {
@@ -265,60 +241,36 @@ void func_801828B8(s32 a0) {
 
 
 
-/* 8 bytes, align 2 -> lwl/lwr/swl/swr copy (cookbook §48-C2) */
-
-void func_80182968(s32 a0) {
-
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017D6D0_80182A98 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
-    Blk8_80126940_8017D6D0_80182A98 sp10;
-    u8 t;
-    s16 v1;
-    register s16 c __asm__("$4"); /* clamp store value — target stores every bound from $a0 */  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B tus10) wall:greg-priority
+void func_80182968(Unkstruct_80126948 *cam) {
+    SVECTOR pos;
+    s16 limit;
 
     if (guess_GetPadPressed(&guess_g_PlayerActor) & 3) {
-        t = (((Unkstruct_80126948 *)a0)->unk5 + 1) & 1;
-        ((Unkstruct_80126948 *)a0)->unk5 = t;
-        ((Unkstruct_80126948 *)a0)->unk14.v0.unk14 = D_8019071C[t];
+        cam->unk5 = (cam->unk5 + 1) & 1;
+        cam->unk14.v0.unk14 = D_8019071C[cam->unk5];
     }
-    sp10 = guess_g_CameraFollowPos;
-
-    v1 = sp10.vx;
-    if (v1 >= 0x440) {
-        if (v1 < 0x500) {
-            ((Unkstruct_80126948 *)a0)->unk2E = 0x500 - v1;
-        } else {
-            ((Unkstruct_80126948 *)a0)->unk2E = 0;
-        }
+    pos = guess_g_CameraFollowPos;
+    if (pos.vx < 0x440) {
+        cam->unk2E = 0;
+    } else if (pos.vx < 0x500) {
+        cam->unk2E = 0x500 - pos.vx;
     } else {
-        ((Unkstruct_80126948 *)a0)->unk2E = 0;
+        cam->unk2E = 0;
     }
-
-    ((Unkstruct_80126948 *)a0)->unk28 = (s16)func_80012F74(((Unkstruct_80126948 *)a0)->unk28, ((Unkstruct_80126948 *)a0)->unk2E, 4, 1);
-
-    {
-        s16 lo = 0x380;
-        if (sp10.vx < lo) {
-            c = lo;
-            sp10.vx = c;
-        }
+    cam->unk28 = func_80012F74(cam->unk28, cam->unk2E, 4, 1);
+    limit = 0x380;
+    if (pos.vx < limit) {
+        pos.vx = limit;
     }
-    {
-        s16 lim = 0x580;
-        if (lim < sp10.vx) {
-            c = lim;
-            sp10.vx = c;
-        }
+    limit = 0x580;
+    if (pos.vx > limit) {
+        pos.vx = limit;
     }
-    {
-        s16 lo2 = 0xC0;
-        if (sp10.vz < lo2) {
-            c = lo2;
-            sp10.vz = c;
-        }
+    limit = 0xC0;
+    if (pos.vz < limit) {
+        pos.vz = limit;
     }
-
-    func_80182B48(a0, &sp10.vx);
+    func_80182B48(cam, &pos.vx);
 }
 
 
@@ -327,9 +279,7 @@ void func_80182968(s32 a0) {
 
 void func_80182A98(s32 a0) {
 
-    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern Blk8_80126940_8017D6D0_80182A98 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
-    Blk8_80126940_8017D6D0_80182A98 sp10;
+    SVECTOR sp10;
     u8 t;
 
     if (guess_GetPadPressed(&guess_g_PlayerActor) & 3) {

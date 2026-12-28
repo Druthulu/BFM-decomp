@@ -4,6 +4,13 @@
 #define MAIN_H
 #include "game.h"
 
+/* PsyQ libgpu.h: the sprite primitive and the packet macros (setaddr/getaddr/setcode are in struct_types.h) */
+typedef struct { u32 tag; u8 r0, g0, b0, code; s16 x0, y0; u8 u0, v0; u16 clut; s16 w, h; } SPRT; /* size = 0x14 */
+#define getTPage(tp, abr, x, y) \
+    ((((tp) & 3) << 7) | (((abr) & 3) << 5) | (((y) & 0x100) >> 4) | (((x) & 0x3FF) >> 6) | (((y) & 0x200) << 2))
+#define getClut(x, y) (((y) << 6) | (((x) >> 4) & 0x3F))
+#define addPrim(ot, p) setaddr(p, getaddr(ot)), setaddr(ot, p)
+
 extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
 extern s32 D_80078E90;
 extern u16 D_80078E92;
@@ -15,6 +22,7 @@ extern s32 D_800A5E90[][4];
 extern u8 D_800A5E94[][16];
 extern u8 D_800A5E95[][16];
 extern u8 D_800A5E96[][16];
+extern GsOT guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
 extern u16 D_800A6588[];
 extern u8 D_800AA60C[];
 extern u32 D_800AE610;

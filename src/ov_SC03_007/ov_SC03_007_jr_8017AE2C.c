@@ -956,7 +956,7 @@ void func_8017E750(s32 a0) {
      through a function-pointer cast to recover the s32 return value (line 5967 style).
    - func_8012B0B4 / func_8012B6D4 match the TU's existing declarations verbatim
      (lines 5904 / 5923).
-   - func_8012ADE4, func_8012BC60, func_8012CEB0, func_8017EC90 are not declared
+   - func_8012ADE4, func_8012BC60, func_8012CEB0 are not declared
      anywhere in this TU; use the fleet-modal signatures from decl_prior. */
 
 s32 func_8017E83C(s32 arg0) {
@@ -1109,59 +1109,47 @@ s32 func_8017EA48(s32 param_1)
     return ret;
 }
 
-void func_8017EC90(a0, a1)
-s32 a0;
-s32 a1;
+void func_8017EC90(Unkstruct_801202A0 *actor, s32 mode)
 {
-    register s32 a0v __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B tus7) wall:expand-hardreg-var
-    register s32 a1v __asm__("$5");  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B tus7) wall:expand-hardreg-var
-    register s32 p __asm__("$18");  // !FAKE: pin $18 — NEEDED DIFFERS (P36 rung B tus7) wall:expand-hardreg-var
-    s32 vec[3];
-    MTX_8017EA48 m;
-    s32 d;
-    s32 angle;
-    s32 idx;
+    VECTOR speed;
+    MATRIX m;
+    s32 yaw;
+    u32 spread;
+    s16 newYaw;
 
-    p = a0v;
-    idx = a1v;
+    speed.vx = speed.vy = 0;
+    speed.vz = -0x40000;
 
-    vec[2] = (s32)0xFFFC0000;
-    vec[1] = 0;
-    vec[0] = 0;
-
-    switch (idx) {
-    default:
-        goto join;
+    switch (mode) {
     case 0:
         if (rand() & 1) {
-            goto join;
+            break;
         }
         /* fallthrough */
     case 1:
-        ((Unkstruct_801202A0 *)p)->blkDC.f.unkDC.i.lo = func_8017EEA4(p);
-        goto join;
+        actor->blkDC.f.unkDC.i.lo = func_8017EEA4(actor);
+        break;
     case 2:
-        d = rand() % 80;
-        angle = ((Unkstruct_801202A0 *)p)->blkDC.f.unkDC.i.lo;
+        spread = rand() % 80;
+        yaw = actor->blkDC.f.unkDC.i.lo;
         if ((rand() & 1) == 0) {
-            s32 t = angle + 0x800;
-            ((Unkstruct_801202A0 *)p)->blkDC.f.unkDC.i.lo = t - d;
+            newYaw = yaw + 0x800 - spread;
         } else {
-            s32 t = angle + 0x800;
-            ((Unkstruct_801202A0 *)p)->blkDC.f.unkDC.i.lo = t + d;
+            newYaw = yaw + 0x800 + spread;
         }
+        actor->blkDC.f.unkDC.i.lo = newYaw;
         break;
     case 3:
-        ((Unkstruct_801202A0 *)p)->blkDC.f.unkDC.i.lo = rand() % 4096;
+        actor->blkDC.f.unkDC.i.lo = rand() % 4096;
         break;
     case 4:
-        ((Unkstruct_801202A0 *)p)->blkDC.f.unkDC.i.lo = (func_8017EEA4(p) + 0x800) & 0xFFF;
+        actor->blkDC.f.unkDC.i.lo = (func_8017EEA4(actor) + 0x800) & 0xFFF;
         break;
     }
-join:
+
     m = D_800AE620;
-    RotMatrixY(((Unkstruct_801202A0 *)p)->blkDC.f.unkDC.i.lo, &m);
-    ApplyMatrixLV((s32)&m, (s32)&vec, p + 0x10);
+    RotMatrixY(actor->blkDC.f.unkDC.i.lo, &m);
+    ApplyMatrixLV(&m, &speed, (VECTOR *)&actor->unk10);
 }
 
 #define SHARED_FN func_8017EE20
@@ -1177,7 +1165,7 @@ s32 func_8017EE50(s32 arg0)
     } return r;
 }
 
-s32 func_8017EEA4(s32 a0) {
+s32 func_8017EEA4(Unkstruct_801202A0 *a0) {
     s16 buf[3]; s32 r;
 
     if (func_8017EF68() != 1) {
@@ -1186,7 +1174,7 @@ s32 func_8017EEA4(s32 a0) {
         buf[0] = *(u16 *)(D_801270C8[0] + 0x6);
         buf[1] = *(u16 *)(D_801270C8[0] + 0xA);
         buf[2] = *(u16 *)(D_801270C8[0] + 0xE);
-        r = guess_YawToPoint((void *)(a0 + 4), buf);
+        r = guess_YawToPoint(&a0->unk4, buf);
     } return r;
 }
 

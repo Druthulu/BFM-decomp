@@ -193,30 +193,17 @@ void func_801871C0(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-
-/* named key local + while-form tail ordering */
-
 void func_801873C8(void) {
-    register u8 *q __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:loop-iv
-    u8 *p;
+    Unkstruct_801202A0 *obj = guess_g_ObjectTable;
+    s32 count = 0;
     s32 i;
-    s32 count;
-    s32 key;
 
-    p = guess_g_ObjectTable;
-    count = 0;
-    i = 0;
-    key = 0x1F3;
-    q = p + 0x1C;
-    while (i < 0x60) {
-        if (((Unkstruct_80126B58 *)p)->unk0 == key && (*(u16 *)(q + 0x54) & 0x2000)) {
-            *(s32 *)q = count << 4;
-            *(u16 *)(q + 0x18) += 1;
+    for (i = 0; i < 96; i++, obj++) {
+        if (obj->unk0 == 499 && (obj->unk70 & 0x2000)) {
+            obj->unk34++;
+            obj->unk1C = count << 4;
             count++;
         }
-        i++;
-        q += 0x10C;
-        p += 0x10C;
     }
 }
 

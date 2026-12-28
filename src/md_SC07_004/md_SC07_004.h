@@ -382,7 +382,7 @@ extern void func_801A36F0(Unkstruct_801202A0 *);
 extern void func_801A370C(Unkstruct_801202A0 *);
 extern void func_801A3744(Unkstruct_801202A0 *);
 extern s32 func_801A3798(Unkstruct_801202A0 *, s32);
-extern s32 func_801A395C(Unkstruct_801202A0 *, s32);
+extern s32 func_801A395C(Unkstruct_801202A0 *, s16);
 extern void func_801A39D0(Unkstruct_801202A0 *);
 extern void func_801A3A6C(Unkstruct_801202A0 *);
 extern void func_801A3B08(Unkstruct_801202A0 *);

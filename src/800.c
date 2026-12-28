@@ -921,14 +921,12 @@ void func_80014390(void) {
 }
 
 extern u8 D_800A6610[];
-extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
 
 void func_800143AC(void)
 {
     extern s32 D_800A651C[][5];   /* GsOT org words of guess_g_OrderingTables[2] (+4), written raw beside D_800A6520/D_800A6524 */
     s32 ptr;
     s32 i;
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
     s32 c;
 
     func_800145EC(1);
@@ -946,7 +944,7 @@ void func_800143AC(void)
     do {
         D_800A651C[i][0] = ptr;
         ptr += 0x4000;
-        aOrderingTables[i].length = c;
+        guess_g_OrderingTables[i].length = c;
         D_800A6520[i][0] = 0;
         D_800A6524[i][0] = 0;
 
@@ -1622,7 +1620,6 @@ extern u8 *D_800A5E60;
 
 void func_80015498(void)
 {
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
     u8 *base;
     u32 *ot;
     Obj_80015760 *entry;
@@ -1634,7 +1631,7 @@ void func_80015498(void)
     register u32 maskLo __asm__("$5");  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B tus9) wall:sched1-hoist-sink
 
     base = ((u8 *)guess_g_RenderWork);
-    ot = (u32 *)aOrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org;
+    ot = (u32 *)guess_g_OrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org;
 
     if (D_800B9A11 != 1) {
         entry = (Obj_80015760 *)(base + 0x9DA8);
@@ -2134,11 +2131,9 @@ void func_80015B6C(s32 x, s32 y, s32 w_, s32 h_, u8 c1, u8 c2, u8 c3, u8 c4, u8 
  * src/800.c declares none of these, so no TU-declaration conflict (law 2/3).
  */
 
-extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
 
 void func_80015D4C(s32 a0, s32 a1, s32 a2, s32 a3, u8 arg4, u8 arg5, u8 arg6, u16 arg7, u16 arg8)
 {
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");   /* block scope: engine_core.h's DEFINE_ macros declare this symbol scalar in their own bodies */
     POLY_F4 *temp_v0;
     s16 vx;
     s16 vy;
@@ -2170,12 +2165,12 @@ void func_80015D4C(s32 a0, s32 a1, s32 a2, s32 a3, u8 arg4, u8 arg5, u8 arg6, u1
 
     depth4 = arg7 * 4;
     LOWU(temp_v0->tag) = (tag0 & 0xFF000000) |
-        (aOrderingTables[guess_g_DoubleBufferIndex].unk4.v1.unk0[arg7] & 0xFFFFFF);
-    *(u32 *)(depth4 + ((s32)aOrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org)) =
-        (aOrderingTables[guess_g_DoubleBufferIndex].unk4.v1.unk0[arg7] & 0xFF000000) |
+        (guess_g_OrderingTables[guess_g_DoubleBufferIndex].unk4.v1.unk0[arg7] & 0xFFFFFF);
+    *(u32 *)(depth4 + ((s32)guess_g_OrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org)) =
+        (guess_g_OrderingTables[guess_g_DoubleBufferIndex].unk4.v1.unk0[arg7] & 0xFF000000) |
         ((u32)temp_v0 & 0xFFFFFF);
     if (arg8 < 4) {
-        func_80016638(&guess_g_OrderingTables[guess_g_DoubleBufferIndex * 20], arg7, arg8);
+        func_80016638(&guess_g_OrderingTables[guess_g_DoubleBufferIndex], arg7, arg8);
     }
 }
 
@@ -2345,11 +2340,9 @@ void func_80015D4C(s32 a0, s32 a1, s32 a2, s32 a3, u8 arg4, u8 arg5, u8 arg6, u1
 
              /* stack corner list */
 
-extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
 
 void func_80015F04(s32 a0, s32 a1, s32 a2, s32 a3, u8 arg4, u8 arg5, u8 arg6, u16 arg7, u16 arg8)
 {
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");   /* block scope: engine_core.h's DEFINE_ macros declare this symbol scalar in their own bodies */
     DVECTOR pts[4];
     LineF2_80015F04 *p;
     Unkstruct_8012956C *base;
@@ -2421,8 +2414,8 @@ void func_80015F04(s32 a0, s32 a1, s32 a2, s32 a3, u8 arg4, u8 arg5, u8 arg6, u1
         m24 = 0x00FFFFFF;
         mFF = 0xFF000000;
         p->unk0.v1.unk0 = (p->unk0.v1.unk0 & mFF) |
-                    (aOrderingTables[base->unkA3D2].unk4.v1.unk0[i4 >> 2] & m24);
-        ob = ((s32)aOrderingTables[base->unkA3D2].unk4.v0.org);
+                    (guess_g_OrderingTables[base->unkA3D2].unk4.v1.unk0[i4 >> 2] & m24);
+        ob = ((s32)guess_g_OrderingTables[base->unkA3D2].unk4.v0.org);
         otp = (u32 *)(i4 + ob);
         *otp = (*otp & mFF) | ((u32)p & m24);
         p++;
@@ -2432,7 +2425,7 @@ void func_80015F04(s32 a0, s32 a1, s32 a2, s32 a3, u8 arg4, u8 arg5, u8 arg6, u1
     p[-1].y1.s = pts[0].vy;
 
     if (arg8 < 4) {
-        func_80016638(&guess_g_OrderingTables[base->unkA3D2 * 20], arg7, arg8);
+        func_80016638(&guess_g_OrderingTables[base->unkA3D2], arg7, arg8);
     }
 }
 
@@ -2449,11 +2442,9 @@ void func_80015F04(s32 a0, s32 a1, s32 a2, s32 a3, u8 arg4, u8 arg5, u8 arg6, u1
  * scheduler hoist that read arbitrarily early; plain casts keep everything
  * on the same alias footing so the load stays where source order puts it. */
 
-extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
 
 void func_80016110(void)
 {
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");   /* block scope: engine_core.h's DEFINE_ macros declare this symbol scalar in their own bodies */
     POLY_F4 *p;
     u32 *ot;
     u32 m24;
@@ -2471,10 +2462,10 @@ void func_80016110(void)
     *(s16 *)((u8 *)p + 0x12) = *(s16 *)((u8 *)p + 0x16) = 120;
 
     pv = p->tag;
-    { u32 *q = &p->tag; *q = (pv & 0xFF000000) | (*aOrderingTables[guess_g_DoubleBufferIndex].unk4.v1.unk0 & m24); }
-    ot = aOrderingTables[guess_g_DoubleBufferIndex].unk4.v1.unk0;
+    { u32 *q = &p->tag; *q = (pv & 0xFF000000) | (*guess_g_OrderingTables[guess_g_DoubleBufferIndex].unk4.v1.unk0 & m24); }
+    ot = guess_g_OrderingTables[guess_g_DoubleBufferIndex].unk4.v1.unk0;
     *ot = (*ot & 0xFF000000) | ((u32)p & m24);
-    func_80016638(&guess_g_OrderingTables[guess_g_DoubleBufferIndex * 20], 0, 0);
+    func_80016638(&guess_g_OrderingTables[guess_g_DoubleBufferIndex], 0, 0);
 }
 
 /* Bank-safe form: NO file-scope typedef (src/800.c:92 already defines
@@ -2484,7 +2475,6 @@ void func_80016110(void)
  * compiles standalone here. File-scope externs below reproduce decls that
  * already exist in src/800.c (:553/:652/:653/:1255/:1429/:1432) purely so
  * this unit compiles alone; compatible redeclaration is warning-only. */
-extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
 
 void func_80016224(s32 a0, s32 a1)
 {
@@ -2529,7 +2519,7 @@ void func_80016224(s32 a0, s32 a1)
         { u32 *q = &p->tag; *q = (pv & mFF) | (((u32 *)D_800A651C[guess_g_DoubleBufferIndex].a)[i4 >> 2] & m24); }
         otp = (u32 *)(i4 + D_800A651C[guess_g_DoubleBufferIndex].a);
         *otp = (*otp & mFF) | ((u32)p & m24);
-        func_80016638(&guess_g_OrderingTables[guess_g_DoubleBufferIndex * 20], idx, 2);
+        func_80016638(&guess_g_OrderingTables[guess_g_DoubleBufferIndex], idx, 2);
     } else {
         u32 m24 = 0x00FFFFFF;
         register u32 pv __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B tus9) wall:cse-copy-merge
@@ -2627,13 +2617,11 @@ void func_80016224(s32 a0, s32 a1)
 
 /* 0x18-byte POLY_F4 */
 
-extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
 extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTables"); // Names ledger: config/names.tsv guess_g_FrontOrderingTables
 extern u8 guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
 
 void func_80016450(s32 a0, s32 a1)
 {
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");   /* block scope: engine_core.h's DEFINE_ macros declare this symbol scalar inside their own bodies */
     POLY_F4 *p;
     u32 *ot;
     s32 idx;
@@ -2655,11 +2643,11 @@ void func_80016450(s32 a0, s32 a1)
         u32 pv; u32 *otp;
         pv = p->tag;
         pv &= mFF;
-        pv |= aOrderingTables[guess_g_DoubleBufferIndex].unk4.v1.unk0[idx] & m24;
+        pv |= guess_g_OrderingTables[guess_g_DoubleBufferIndex].unk4.v1.unk0[idx] & m24;
         LOWU(*p) = pv;
-        otp = (u32 *)(i4 + (s32)aOrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org);
+        otp = (u32 *)(i4 + (s32)guess_g_OrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org);
         *otp = (*otp & mFF) | ((u32)p & m24);
-        func_80016638(&guess_g_OrderingTables[guess_g_DoubleBufferIndex * 20], idx, 1);
+        func_80016638(&guess_g_OrderingTables[guess_g_DoubleBufferIndex], idx, 1);
     } else {
         u32 m24 = 0x00FFFFFF;
         u32 pv; u32 *otp;
@@ -3587,159 +3575,37 @@ void func_80017930(Src_80017930 *arg0, s32 arg1, s32 arg2)
 }
 
 
-/* func_80017B98 — main/800: build one 0x2C-byte GPU packet holding a PSY-Q SPRT
- * (code 0x64) preceded by an E1 draw-mode word, fill it from the caller's
- * 0x1C-byte sprite-request block (== engine_types.h T8016EC0C, the struct
- * func_8016EC0C fills before calling here), then link it into the current
- * double-buffer's OT at depth `otz` with the open-coded PSY-Q addPrim() RMW pair.
- *
- * Packet layout (prim = the 0x2C alloc; sp = (SPRT *)(prim + 4)):
- *   prim+0x00  u32 tag        = 0x05000000   (len 5, addr filled by addPrim)
- *   sp +0x00   u32 tag        = 0xE1000000 | tpage bits   (GP0 E1 draw mode)
- *   sp +0x04   r0,g0,b0,code  = 0x64<<24 | b<<16 | g<<8 | b   (NOTE: r0 == b0 ==
- *                               src->b at +0x12; src->r at +0x10 is never read)
- *   sp +0x08   x0,y0          = src->x - src->w/2, src->y - src->h/2
- *   sp +0x0C   u0,v0,clut
- *   sp +0x10   w,h
- *
- * @class: was regalloc-order + IOR-tree reassociation
- * @stuck: none — MATCH (128 ins), byte-exact under match_one.
- *
- * LEVERS (each verified by removing it and re-scoring):
- *  1. `sp->code = 0x64;` must sit AFTER the `sp->tag = ...` statement (51 -> 36).
- *     Source order is the sched1 tie-break that lets the three tag operand loads
- *     hoist above the code sb, which is what fixes the whole temp-register naming
- *     of the tag chain.  (cookbook §175 lever A: statement order.)
- *  2. THE CONSTANT 0x64000000 MUST BE A LOCAL VARIABLE, NOT A LITERAL.  Written
- *     literally, gcc-2.7.2's fold `associate` rewrites  X | (Y | C)  into
- *     (X | C) | Y  — it emits `or (b<<16), C` first, where the target emits
- *     `or (g<<8), C` first.  split_tree() only pulls a constant that is a DIRECT
- *     operand, so binding it to `u32 code` (a VAR_DECL at tree level, folded back
- *     to the same `lui` by RTL cse) leaves the source tree untouched.  51 -> 35
- *     with the correct or-tree.  (`+ 0x64000000` also blocks the rewrite but
- *     emits `addu` instead of `or` — 1 permanent mismatch.)
- *  3. `t = (n + 0x100) << 6;` must be its own local.  Inline in the ternary, gcc
- *     folds (n+0x100)<<6 | 0x16 into `sll n,6` + `ori 0x4016` (2 ins, wrong
- *     shape); the shared temp keeps the target's addiu/sll/ori triple.
- *  4. The clut value needs its own local `cl` too — otherwise cse carries the
- *     `sp = prim+4` equivalence into the join block and rewrites the store as
- *     0x12(prim) instead of the target's 0xE(sp).  (1 ins.)
- *  5. The 0xFF000000 / 0x00FFFFFF masks must be LOCALS (m24/mFF), not literals:
- *     as locals their `lui` is a join-block insn that delay-slot-fills the otz
- *     clamp branch; as literals they are rematerialised per use and reorg
- *     duplicates `sll d4,2` into the delay slot instead.  Same lever as
- *     func_80016450 in this file.
- *  6. `d4 += D_800A651C[...].a;` (self-accumulate) reproduces `addu $a1,$a1,$v0`
- *     — the second addPrim half reusing the depth*4 register.  Operand order
- *     `d4 + D_800A651C[...].a` (not the reverse) gives `addu $v0,$a1,$v0`.
- *     Both inherited from func_80016450's header.
- *  7. `*(u32 *)prim` / `*(u32 *)&sp->r0`, never a struct member, wherever the
- *     store has to kill CSE — that is what forces the two reloads of
- *     `s->flags` (0x14) and the two reloads of the guess_g_RenderWork index.
- *
- * PIN-TRIM LOG (all re-scored; four pins are the verified minimum):
- *   drop `m24` $6 pin                 — MATCH  (dropped)
- *   drop `mFF` $7 pin                 — MATCH  (dropped)
- *   drop both mask pins together      — MATCH  <= this file
- *   drop `d4` $5 pin alone            — MATCH, but 13/11/16 mismatched in every
- *                                       combination with a mask pin dropped, so
- *                                       it is kept (it is what makes otz land in
- *                                       $a1 and the masks in $a2/$a3)
- *   drop `pv` $4 pin                  — 4 mismatched
- *   drop `bb` $5 pin                  — 5 mismatched
- *   drop `pbase` $17 pin              — 126 ins, 124 mismatched (guess_g_RenderWork base
- *                                       must live in a callee-saved reg)
- *   pin `prim` to $8                  — 28 mismatched (never pin prim; it lands
- *                                       in $t0 by itself once d4/masks are pinned)
- *
- * SYMBOL AUDIT (§174 law 1c, done after MATCH) — every symbol re-checked against
- * asm/nonmatchings/800/func_80017B98.s's own relocation lines:
- *   jal func_80010A08 (0x83AC)  •  %hi/%lo(guess_g_RenderWork) -> $s1 (0x8468/0x846C),
- *   dereferenced at $s1+0x10000-0x5C2E == 0x800B9A02 (guess_g_DoubleBufferIndex), the same u16 frame index
- *   src/boot.c reads as `*(u16 *)(p + 0xA3D2)`  •  %hi/%lo(D_800A651C) via `lw`,
- *   twice (0x8514/0x851C and 0x8558/0x8560).  No other relocations exist.
- *   Store sides: `sw $a0,0($t0)` is the packet tag, `sw $v0,0($a1)` is the OT
- *   slot, `sw $v1,0x8($t0)`/`sw $v0,4($a0)` are both the r0g0b0code word.
- *   Load sides: the colour word takes 0x12 ($a1) TWICE (low byte and byte 2) and
- *   0x11 ($v0) once — src->r at 0x10 is genuinely never read by this function.
- *
- * BANK NOTE (§174 law 2): src/800.c already defines
- *     typedef struct { s32 a; s32 b[4]; } OtBlk_80016450;      (file scope)
- * and both func_80015D4C and func_80016450 declare
- *     extern OtBlk_80016450 D_800A651C[];                      (block scope)
- * This draft reuses THAT name so the third block-scope extern agrees with them
- * (a differently-named but structurally identical typedef only produces
- * "type mismatch with previous external decl" warnings, but agreeing is free).
- * ==> DROP the OtBlk_80016450 typedef line below when banking into src/800.c;
- *     it is present only so this file compiles standalone under match_one.
- * src/800.c also already declares `extern void *func_80010A08(s32 a0);` (L694)
- * — adopted verbatim.  guess_g_RenderWork is not declared anywhere in that TU nor in any
- * header it includes, so the `extern u8 guess_g_RenderWork[];` below is the canonical
- * repo-wide form (src/boot.c L14/L37, every ov_* sibling).
- * src/800.c contains no prototype for func_80017B98 itself, so the definition's
- * `void func_80017B98(void *arg0)` is unconstrained (law 3 clear); it matches the
- * callers' `extern void func_80017B98(void *a0);`.
- */
-
-/* DROP WHEN BANKING — already defined at file scope in src/800.c */
-
-/* PSY-Q SPRT laid at prim+4; its `tag` word doubles as the E1 draw-mode command */
-
-/* the caller's request block == engine_types.h T8016EC0C */
-
-void func_80017B98(void *arg0)
+/* func_80017B98: builds one sprite packet (draw-mode word + SPRT) from the caller's request block and links it into
+ * the current buffer's ordering table at depth otz */
+void func_80017B98(void *request)
 {
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");   /* block scope: matches func_80015D4C / func_80016450 in this TU */
-    Src_80017B98 *s = (Src_80017B98 *)arg0;
-    Sprt24 *prim;
-    u8 *sp; /* T21.c19: the tpage word of the Sprt24 packet at prim (sp = prim + 4); fields through the packet base, wall ADDRESS-FOLD (config/cast_views.tsv) */
-    register Unkstruct_8012956C *pbase __asm__("$17");  // !FAKE: pin $17 — NEEDED DIFFERS (P36 rung B tus9) wall:cse-copy-merge
-    u32 n;
-    u32 t;
-    u32 m24;
-    u32 mFF;
-    register u32 pv __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B tus9) wall:cse-copy-merge
-    register s32 d4 __asm__("$5"); u32 *ot;  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B tus9) wall:cse-copy-merge
+    Src_80017B98 *src = request;
+    Unkstruct_8012956C *work = guess_g_RenderWork;
+    PktTpSprt_8013DD68 *pkt;
+    SPRT *sprt; /* its tag is the packet's draw-mode word */
+    s32 otz;
 
-    prim = (Sprt24 *)((u8 *)func_80010A08(0x2C));
-    prim->unk0.tag = 0x05000000;
-    sp = (u8 *)prim + 4;
-    ((Sprt24 *)((s32)sp - 4))->tpage = ((s->flags.u >> 23) & 0x60) | ((s->v.u >> 4) & 0x10) |
-              ((s->u.u >> 8) & 0xF) | ((s->v.u & 0x200) << 2) | 0xE1000000;
-    ((Sprt24 *)((s32)sp - 4))->code = 0x64;
-    {
-        u32 code = 0x64000000;
-        register u32 bb __asm__("$5") = s->b;  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B tus9) wall:cse-copy-merge
-        LOWU(((Sprt24 *)((s32)sp - 4))->r0) = (bb << 16) | ((s->g << 8) | code) | bb;
+    pkt = func_80010A08(44);
+    sprt = (SPRT *)&pkt->tpage;
+    pkt->tag = 0x05000000;
+    pkt->tpage = 0xE1000000 | getTPage(0, src->flags.u >> 28, src->u.u >> 2, src->v.u);
+    setcode(sprt, 0x64);
+    LOWU(sprt->r0) = 0x64000000 | (src->b << 16) | (src->g << 8) | src->b; /* red is taken from b too */
+    sprt->x0 = src->x.u - (src->w.u >> 1);
+    sprt->y0 = src->y.u - (src->h.u >> 1);
+    sprt->u0 = src->u.u;
+    sprt->v0 = src->v.u;
+    sprt->clut = getClut((src->tp < 224) ? 352 : 256, src->tp + 256);
+    sprt->w = src->w.u;
+    sprt->h = src->h.u;
+    if (src->flags.u & 0x40000000) {
+        LOWU(sprt->r0) |= 0x02000000; /* semi-transparent */
     }
-    ((Sprt24 *)((s32)sp - 4))->x0 = s->x.u - (s->w.u >> 1);
-    ((Sprt24 *)((s32)sp - 4))->y0 = s->y.u - (s->h.u >> 1);
-    ((Sprt24 *)((s32)sp - 4))->u0 = s->u.u;
-    pbase = ((u8 *)guess_g_RenderWork);
-    ((Sprt24 *)((s32)sp - 4))->v0 = s->v.u;
-    n = s->tp;
-    t = (n + 0x100) << 6;
-    {
-        u16 cl = (n < 0xE0) ? (t | 0x16) : (t | 0x10);
-        ((Sprt24 *)((s32)sp - 4))->clut = cl;
+    otz = src->otz;
+    if (otz >= 0x1000) {
+        otz = 0xFFF;
     }
-    ((Sprt24 *)((s32)sp - 4))->w = s->w.u;
-    ((Sprt24 *)((s32)sp - 4))->h = s->h.u;
-    if (s->flags.u & 0x40000000) {
-        LOWU(((Sprt24 *)((s32)sp - 4))->r0) = LOWU(((Sprt24 *)((s32)sp - 4))->r0) | 0x02000000;
-    }
-    d4 = s->otz;
-    if (d4 >= 0x1000) {
-        d4 = 0xFFF;
-    }
-    m24 = 0x00FFFFFF;
-    mFF = 0xFF000000;
-    d4 = d4 * 4;
-    pv = prim->unk0.tag;
-    prim->unk0.tag = (pv & mFF) |
-        (aOrderingTables[pbase->unkA3D2].unk4.v1.unk0[d4 >> 2] & m24);
-    ot = (u32 *)(d4 + ((s32)aOrderingTables[pbase->unkA3D2].unk4.v0.org));
-    *ot = (*ot & mFF) | ((u32)prim & m24);
+    addPrim(&guess_g_OrderingTables[work->unkA3D2].unk4.v0.org[otz], pkt);
 }
 
 
@@ -3830,7 +3696,6 @@ void func_80017F14(POLY_G4 *a0, s32 a1, s32 a2)
 
 void func_80018094(void *a0, s32 a1, u32 a2_p) {
     s32 a2 = (s32)a2_p;
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
     void *p2; P_TAG *p = a0;
     s32 sz;
     s32 tp;
@@ -3840,14 +3705,14 @@ void func_80018094(void *a0, s32 a1, u32 a2_p) {
         sz = 0xFFF;
     }
 
-    AddPrim(((s32)aOrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org) + sz * 4, a0);
+    AddPrim(((s32)guess_g_OrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org) + sz * 4, a0);
 
     if (a2 & 0x40000000) {
         p->code = p->code | 2;
         p2 = func_80010A08(0xC);
         tp = GetTPage(2, ((u32)a2 >> 28) & 3, 0x280, 0);
         func_8005A600((s32)p2, 0, 0, (u16)tp, 0);
-        AddPrim(((s32)aOrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org) + sz * 4, p2);
+        AddPrim(((s32)guess_g_OrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org) + sz * 4, p2);
     }
 }
 
@@ -3873,7 +3738,6 @@ void func_80018194(void *arg0, s32 arg1, u32 arg2)
 
 void func_8001820C(PolyGT4 *a0, s32 a1, u32 a2)
 {
-    extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
 
     void *p2;
     s32 sz;
@@ -3890,14 +3754,14 @@ void func_8001820C(PolyGT4 *a0, s32 a1, u32 a2)
     p2 = func_80010A08(0xC);
     tp = GetTPage(2, ((u32)a2 >> 28) & 3, 0x280, 0);
     func_8005A600((s32)p2, 0, 0, (u16)tp, 0);
-    AddPrim(((s32)aOrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org) + sz * 4, p2);
+    AddPrim(((s32)guess_g_OrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org) + sz * 4, p2);
 
-    AddPrim(((s32)aOrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org) + sz * 4, a0);
+    AddPrim(((s32)guess_g_OrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org) + sz * 4, a0);
 
     p2 = func_80010A08(0xC);
     tp = GetTPage(2, ((u32)a2 >> 28) & 3, 0x280, 0);
     func_8005A600((s32)p2, 0, 1, (u16)tp, 0);
-    AddPrim(((s32)aOrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org) + sz * 4, p2);
+    AddPrim(((s32)guess_g_OrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org) + sz * 4, p2);
 }
 
 void func_80018384(void *a0, void *a1) {
@@ -8457,13 +8321,12 @@ s32 func_8001E668(Unkstruct_800B5BD8 *a0, RecDA34 *a1, SVECTOR *a2, s32 *a3)
     return otz;
 }
 
-extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
 
 void func_8001E7E0(Unkstruct_800B5BD8 *arg0)
 {
     Unkstruct_801397B0 buf;
     u16 ox, oy;
-    u8 *otp;
+    GsOT *otp;
     RecDA34 *p;
     u32 attr;
     u32 pri;
@@ -8484,7 +8347,7 @@ void func_8001E7E0(Unkstruct_800B5BD8 *arg0)
         attr = arg0->head.unk4.u;
         mode = (attr >> 24) & 3;
         shift = 2 - mode;
-        otp = &guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex * 20];
+        otp = &guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex];
         do {
             id = p->unk0.v0.unk0.v0.id;
             sx = arg0->head.unk28.w.unk28.u + (p->unk4.v0.dx.s >> shift);
@@ -9429,7 +9292,6 @@ void func_8001FB8C(Unkstruct_8001C9D0 *a0, s32 *a1)
 
    /* 0xB0 */
 
-extern u8  guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
 
 void func_8001FC08(Unkstruct_8001C9D0 *obj)
 {
@@ -9438,7 +9300,7 @@ void func_8001FC08(Unkstruct_8001C9D0 *obj)
     MTX_8001FC08 *om;
     s32 *list;
     GsDOBJ5 *sp5;
-    u8 *otp;
+    GsOT *otp;
     u32 attrv;
     u32 objs;
     u32 w;
@@ -9451,7 +9313,7 @@ void func_8001FC08(Unkstruct_8001C9D0 *obj)
     s32 ot;
     s32 spr;
 
-    otp = &guess_g_OrderingTables[guess_g_DoubleBufferIndex * 20];
+    otp = &guess_g_OrderingTables[guess_g_DoubleBufferIndex];
     attrv = obj->head.unk4.u;
     mode = obj->head.unk2.u;
     flags = obj->head.unk2C.u;

@@ -869,7 +869,7 @@ void func_801A1C7C(Unkstruct_801202A0 *s0) {
     s32 *q;
     u16 f9;
 
-    v0 = ((s32 (*)(void *, s32))func_801A395C)(s0, -0x240);
+    v0 = func_801A395C(s0, -0x240);
     switch (s0->unk34) {
     case 0:
         q = &D_801F8730;
@@ -1240,7 +1240,7 @@ void func_801A2400(Unkstruct_801202A0 *arg0) {
         v0 = rsin((s16)v0);
         s1->unk8.i.hi.u = s1->unk8.i.hi.u + (v0 >> 10);
         func_801A4060(s1);
-        if (((s32 (*)(void *, s32))func_801A395C)(s1, -0x2A0) != 0) {
+        if (func_801A395C(s1, -0x2A0) != 0) {
             guess_SpawnActorNoArg(0x1FE, s1);
             s1->unk1C = 0x70;
             s1->unk34 = s1->unk34 + 1;
@@ -1859,7 +1859,7 @@ s32 func_801A3798(Unkstruct_801202A0 *s0, s32 arg1) {
     u16 f9;
 
     y = arg1 + 0;
-    v0 = ((s32 (*)(void *, s32))func_801A395C)(s0, (s16)(s0->extD.kSC07_004_801A2D78.unk100.u - 0x240));
+    v0 = func_801A395C(s0, s0->extD.kSC07_004_801A2D78.unk100.u - 0x240);
     v1 = s0->blkDC.f.extC.kSC07_004_801A2D78.unkE6;
     if (v1 >= 0) {
         func_8013240C((s32)&D_801F8724);
@@ -1909,35 +1909,24 @@ s32 func_801A3798(Unkstruct_801202A0 *s0, s32 arg1) {
 
 #include "common.h"
 
-/* $v0 at exit: addiu $v0, $zero, 0x1 at md_SC07_004:0x801A397C or addu $v0, $zero, $zero at md_SC07_004:0x801A39B8; asm body, no C return */
-s32 func_801A395C(Unkstruct_801202A0 *a0, s32 a1) {
-    s32 ret;
-    s16 cur;
-    s16 t;
-    s32 overshot;
-
-    t = (s16)a1;
-    cur = a0->unk8.i.hi.s;
-    if (cur == t) {
-        ret = 1;
-    } else {
-        if (t < cur) {
-            cur -= 2;
-            a0->unk8.i.hi.u = cur;
-            overshot = (t < cur);
-        } else {
-            cur += 2;
-            a0->unk8.i.hi.u = cur;
-            overshot = (cur < t);
+s32 func_801A395C(Unkstruct_801202A0 *actor, s16 target) {
+    if (actor->unk8.i.hi.s == target) {
+        return 1;
+    }
+    if (actor->unk8.i.hi.s > target) {
+        actor->unk8.i.hi.s -= 2;
+        if (actor->unk8.i.hi.s <= target) {
+            actor->unk8.i.hi.s = target;
+            return 1;
         }
-        if (!overshot) {
-            a0->unk8.i.hi.u = t;
-            ret = 1;
-        } else {
-            ret = 0;
+    } else {
+        actor->unk8.i.hi.s += 2;
+        if (actor->unk8.i.hi.s >= target) {
+            actor->unk8.i.hi.s = target;
+            return 1;
         }
     }
-    __asm__ __volatile__("" :: "r"(ret));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B t8_tus2) wall:flow-unused-result
+    return 0;
 }
 
 void func_801A39D0(Unkstruct_801202A0 *param_1)
@@ -3397,17 +3386,8 @@ void func_801A66DC(Unkstruct_801202A0 *a0) {
 
 #include "common.h"
 
-/* Destination TU declares func_801A395C as ('void', ('s32','s32')) at
- * src/md_SC07_004/md_SC07_004.c:56, but this function's asm checks $v0
- * immediately after the jal (beqz $v0, .L801A6820) -- the only call site
- * of func_801A395C in the whole fleet -- proving the real signature
- * returns s32. The existing void call site (func_801A19C0, line 103)
- * discards the value, so widening void->s32 there is byte-neutral.
- * TU EDIT NEEDED: change line 56 to `extern void func_801A395C(s32 a0, s32 a1);`
- */
-
 void func_801A67F8(Unkstruct_801202A0 *a0) {
-    if (((s32 (*)(void *, s32))func_801A395C)(a0, -0x250) != 0) {
+    if (func_801A395C(a0, -0x250) != 0) {
         func_801A36A8(a0);
     }
     func_801AAA6C(a0);
