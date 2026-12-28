@@ -926,9 +926,9 @@ void func_801839C4(void *a0) {
 #include "../shared/ov/func_80183A80__ef4ae028.h"
 
 void func_80183B64(Unkstruct_80126B58 *a0) {
-    { u16 *q = &a0->unk20E.u; *q = D_800A5E94 << 8; }
-    { u16 *q = &a0->unk210.u; *q = D_800A5E95 << 8; }
-    a0->unk212.u = D_800A5E96 << 8;
+    { u16 *q = &a0->unk20E.u; *q = D_800A5E88[0].r << 8; }
+    { u16 *q = &a0->unk210.u; *q = D_800A5E88[0].g << 8; }
+    a0->unk212.u = D_800A5E88[0].b << 8;
 }
 
 void func_80183BA4(Unkstruct_80126B58 *arg0)

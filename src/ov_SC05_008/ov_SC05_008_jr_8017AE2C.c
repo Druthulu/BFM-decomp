@@ -321,8 +321,8 @@ void func_8017D098(s32 param_1) {
     ((Unkstruct_8001C9D0 *)s1)->head.unk2C.u = flags | 0x20;
 
     D_801A1158 = D_800A5E88[0];
-    D_801A1168 = D_800A5E98;
-    D_801A1178 = D_800A5EA8;
+    D_801A1168 = D_800A5E88[1];
+    D_801A1178 = D_800A5E88[2];
 
     wp->unk10.val = 0xDA;
     wp->unk14.v0.unk14 = 0xDA;
@@ -480,8 +480,8 @@ void func_8017D4E8(void *param_1) {
     ((Unkstruct_8001C9D0 *)s1)->head.unk2C.u |= 0x20;
 
     D_801A1158 = D_800A5E88[0];
-    D_801A1168 = D_800A5E98;
-    D_801A1178 = D_800A5EA8;
+    D_801A1168 = D_800A5E88[1];
+    D_801A1178 = D_800A5E88[2];
 
     func_8016F264();
     func_80171990((u8 *)param_1);
@@ -514,8 +514,8 @@ void func_8017D668(void *param_1) {
     ((Unkstruct_8001C9D0 *)s1)->head.unk2C.u |= 0x20;
 
     D_801A1158 = D_800A5E88[0];
-    D_801A1168 = D_800A5E98;
-    D_801A1178 = D_800A5EA8;
+    D_801A1168 = D_800A5E88[1];
+    D_801A1178 = D_800A5E88[2];
 
     func_8016F264();
     func_80171990((u8 *)param_1);
@@ -1063,9 +1063,9 @@ void func_8017EAE4(s32 arg0) {
         col = (D_801A10C0 << 4) + 0x40;
         color[0] = color[1] = color[2] = col;
     } else {
-        color[0] = D_800A5E94;
-        color[1] = D_800A5E95;
-        color[2] = D_800A5E96;
+        color[0] = D_800A5E88[0].r;
+        color[1] = D_800A5E88[0].g;
+        color[2] = D_800A5E88[0].b;
         col = 0x40;
     }
     ((Unkstruct_801202A0 *)arg0)->unkCC.i.lo = col;

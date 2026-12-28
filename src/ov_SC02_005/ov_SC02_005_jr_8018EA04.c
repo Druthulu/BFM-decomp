@@ -467,9 +467,6 @@ void func_8018F704(void) {
 void func_8018F72C(void *a0)
 {
     s32 v0;
-    long *vx0;
-    long *vx1;
-    long *vx2;
     s32 s1v;
     s32 s2v;
 
@@ -484,33 +481,30 @@ void func_8018F72C(void *a0)
     ((Unkstruct_801202A0 *)a0)->unk2 = 1;
     *(u32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x4) |= 0x80000000;
 
-    vx0 = &D_800A5E88[0].vx;
-    *vx0 = 0;
-    D_800A5E8C = 0xA;
-    D_800A5E90 = -0xA;
-    D_800A5E94 = 0xCC;
-    D_800A5E95 = 0x99;
-    D_800A5E96 = 0x99;
+    D_800A5E88[0].vx = 0;
+    D_800A5E88[0].vy = 0xA;
+    D_800A5E88[0].vz = -0xA;
+    D_800A5E88[0].r = 0xCC;
+    D_800A5E88[0].g = 0x99;
+    D_800A5E88[0].b = 0x99;
     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
 
-    vx1 = &D_800A5E88[1].vx;
-    *vx1 = 0;
-    D_800A5E9C = -0xE;
-    D_800A5EA0 = -0x8;
+    D_800A5E88[1].vx = 0;
+    D_800A5E88[1].vy = -0xE;
+    D_800A5E88[1].vz = -0x8;
     s2v = 0x33;
-    D_800A5EA4 = s2v;
-    D_800A5EA5 = 0x19;
+    D_800A5E88[1].r = s2v;
+    D_800A5E88[1].g = 0x19;
     s1v = 0x4C;
-    D_800A5EA6 = s1v;
+    D_800A5E88[1].b = s1v;
     guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
 
-    vx2 = &D_800A5E88[2].vx;
-    *vx2 = 0;
-    D_800A5EAC = 0x14;
-    D_800A5EB0 = 0xF;
-    D_800A5EB4 = s1v;
-    D_800A5EB5 = s2v;
-    D_800A5EB6 = 0x7F;
+    D_800A5E88[2].vx = 0;
+    D_800A5E88[2].vy = 0x14;
+    D_800A5E88[2].vz = 0xF;
+    D_800A5E88[2].r = s1v;
+    D_800A5E88[2].g = s2v;
+    D_800A5E88[2].b = 0x7F;
     guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
 
     if (KR_AS(s32, func_800CF854)()) {
@@ -522,22 +516,19 @@ void func_8018F72C(void *a0)
 #include "common.h"
 
 void func_8018F894(void *a0) {
-    s32 *s0;
-
     if (D_80126D6C != 3) {
         return;
     }
 
-    s0 = (s32 *)&D_800A5E90;
     *(s16 *)((s32)a0 + 2) = 2;
-    *s0 = 10;
-    guess_SetFlatLightOrDefault(0, (void *)((s32)s0 - 8));
+    D_800A5E88[0].vz = 10;
+    guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
 
-    D_800A5EA0 = 8;
-    guess_SetFlatLightOrDefault(1, (void *)((s32)s0 + 8));
+    D_800A5E88[1].vz = 8;
+    guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
 
-    D_800A5EB0 = -15;
-    guess_SetFlatLightOrDefault(2, (void *)((s32)s0 + 0x18));
+    D_800A5E88[2].vz = -15;
+    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
 }
 
 
@@ -557,8 +548,6 @@ void func_8018F91C(s32 param_1)
 void func_8018F944(void *a0)
 {
     s32 v0;
-    long *vx0;
-    long *vx2;
 
     v0 = ((Unkstruct_801202A0 *)a0)->unk1C - 1;
     ((Unkstruct_801202A0 *)a0)->unk1C = v0;
@@ -567,26 +556,24 @@ void func_8018F944(void *a0)
     }
 
     ((Unkstruct_801202A0 *)a0)->unk2 = 4;
-    vx0 = &D_800A5E88[0].vx;
-    *vx0 = 0;
-    D_800A5E8C = -4;
-    D_800A5E90 = -4;
-    D_800A5E94 = 0xFF;
-    D_800A5E95 = 0x4C;
-    D_800A5E96 = 0;
+    D_800A5E88[0].vx = 0;
+    D_800A5E88[0].vy = -4;
+    D_800A5E88[0].vz = -4;
+    D_800A5E88[0].r = 0xFF;
+    D_800A5E88[0].g = 0x4C;
+    D_800A5E88[0].b = 0;
     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
 
-    D_800A5EA0 = -0xE;
-    D_800A5EA5 = 0;
+    D_800A5E88[1].vz = -0xE;
+    D_800A5E88[1].g = 0;
     guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
 
-    vx2 = &D_800A5E88[2].vx;
-    *vx2 = 0;
-    D_800A5EAC = 0xA;
-    D_800A5EB0 = 0xA;
-    D_800A5EB4 = 0xCC;
-    D_800A5EB5 = 0x99;
-    D_800A5EB6 = 0x99;
+    D_800A5E88[2].vx = 0;
+    D_800A5E88[2].vy = 0xA;
+    D_800A5E88[2].vz = 0xA;
+    D_800A5E88[2].r = 0xCC;
+    D_800A5E88[2].g = 0x99;
+    D_800A5E88[2].b = 0x99;
     guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
 }
 
@@ -605,15 +592,15 @@ void func_8018FA34(s32 *a0)
     D_800A5E88[0].vx = (v0 & 0x1F) - 0x10;
 
     v0 = rand();
-    D_800A5E90 = (v0 & 0x1F) - 0x14;
+    D_800A5E88[0].vz = (v0 & 0x1F) - 0x14;
 
     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
 
     if (D_801270C8 == 0xA) {
         *(s16 *)((u8 *)s1 + 2) = 5;
-        D_800A5EA0 = 0xE;
+        D_800A5E88[1].vz = 0xE;
         guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
-        D_800A5EB0 = -0xA;
+        D_800A5E88[2].vz = -0xA;
         guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
     }
 }
@@ -632,15 +619,15 @@ void func_8018FAE0(s32 a0) {
     D_800A5E88[0].vx = (v0 & 0x1F) - 0x10;
 
     v0 = rand();
-    D_800A5E90 = (v0 & 0x1F) - 0xC;
+    D_800A5E88[0].vz = (v0 & 0x1F) - 0xC;
 
     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
 
     if (D_801270C8 == 0xB) {
         *(s16 *)((u8 *)s1 + 2) = 6;
-        D_800A5EA0 = -0xE;
+        D_800A5E88[1].vz = -0xE;
         guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
-        D_800A5EB0 = 0xA;
+        D_800A5E88[2].vz = 0xA;
         guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
     }
 }
@@ -659,15 +646,15 @@ void func_8018FB8C(void *a0) {
     D_800A5E88[0].vx = (tmp & 0x1F) - 0x10;
 
     tmp = rand();
-    D_800A5E90 = (tmp & 0x1F) - 0x14;
+    D_800A5E88[0].vz = (tmp & 0x1F) - 0x14;
 
     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
 
     if (D_801270C8 == 0xC) {
         *(s16 *)((u8 *)s1 + 2) = 7;
-        D_800A5EA0 = 0xE;
+        D_800A5E88[1].vz = 0xE;
         guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
-        D_800A5EB0 = -0xA;
+        D_800A5E88[2].vz = -0xA;
         guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
     }
 }
@@ -686,16 +673,16 @@ void func_8018FC38(s32 a0) {
 
     a0 = 0;
     v0 = (v0 & 0x1F) - 0xC;
-    D_800A5E90 = v0;
+    D_800A5E88[0].vz = v0;
 
     guess_SetFlatLightOrDefault(a0, &D_800A5E88[0]);
 
     if (D_80126D6C == 0xD) {
         *(s16*)(s1 + 0x2) = 0x8;
-        D_800A5EA0 = -0xE;
+        D_800A5E88[1].vz = -0xE;
         guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
 
-        D_800A5EB0 = 0xA;
+        D_800A5E88[2].vz = 0xA;
         guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
     }
 }
@@ -709,40 +696,36 @@ void func_8018FCE4(void *a0)
 {
     void *s1;
     s32 v0;
-    long *vx0;
-    long *vx2;
 
     s1 = a0;
     v0 = rand();
     D_800A5E88[0].vx = (v0 & 0x1F) - 0x10;
 
     v0 = rand();
-    D_800A5E90 = (v0 & 0x1F) - 0x14;
+    D_800A5E88[0].vz = (v0 & 0x1F) - 0x14;
 
     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
 
     if (D_801270C8 == 0xD) {
         *(s16 *)((u8 *)s1 + 2) = 9;
-        vx0 = &D_800A5E88[0].vx;
-        *vx0 = 0;
-        D_800A5E8C = 0xA;
-        D_800A5E90 = -0xA;
-        D_800A5E94 = 0xCC;
-        D_800A5E95 = 0x99;
-        D_800A5E96 = 0x99;
+        D_800A5E88[0].vx = 0;
+        D_800A5E88[0].vy = 0xA;
+        D_800A5E88[0].vz = -0xA;
+        D_800A5E88[0].r = 0xCC;
+        D_800A5E88[0].g = 0x99;
+        D_800A5E88[0].b = 0x99;
         guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
 
-        D_800A5EA0 = -8;
-        D_800A5EA5 = 0x19;
+        D_800A5E88[1].vz = -8;
+        D_800A5E88[1].g = 0x19;
         guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
 
-        vx2 = &D_800A5E88[2].vx;
-        *vx2 = 0;
-        D_800A5EAC = 0x14;
-        D_800A5EB0 = 0xF;
-        D_800A5EB4 = 0x4C;
-        D_800A5EB5 = 0x33;
-        D_800A5EB6 = 0x7F;
+        D_800A5E88[2].vx = 0;
+        D_800A5E88[2].vy = 0x14;
+        D_800A5E88[2].vz = 0xF;
+        D_800A5E88[2].r = 0x4C;
+        D_800A5E88[2].g = 0x33;
+        D_800A5E88[2].b = 0x7F;
         guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
     }
 }
@@ -752,17 +735,15 @@ void func_8018FCE4(void *a0)
 
 void func_8018FE18(void *a0) {
     if (D_80126D6C == 0x11) {
-        s32 *s0 = &D_800A5E90;
-
         *(s16 *)((s32)a0 + 0x2) = 0xA;
-        *s0 = 0xA;
-        guess_SetFlatLightOrDefault(0, (void *)((s32)s0 - 0x8));
+        D_800A5E88[0].vz = 0xA;
+        guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
 
-        D_800A5EA0 = 0x8;
-        guess_SetFlatLightOrDefault(1, (void *)((s32)s0 + 0x8));
+        D_800A5E88[1].vz = 0x8;
+        guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
 
-        D_800A5EB0 = -0xF;
-        guess_SetFlatLightOrDefault(2, (void *)((s32)s0 + 0x18));
+        D_800A5E88[2].vz = -0xF;
+        guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
     }
 }
 
@@ -773,9 +754,6 @@ extern s32 D_801270C8;
 
 void func_8018FEA0(void *a0)
 {
-    long *vx0;
-    long *vx1;
-    long *vx2;
     s32 s1v;
     s32 s2v;
     s32 s3v;
@@ -784,33 +762,30 @@ void func_8018FEA0(void *a0)
         *(s16 *)((u8 *)a0 + 0x2) = 0xB;
 
         s3v = 0x16;
-        vx0 = &D_800A5E88[0].vx;
-        *vx0 = 0;
-        D_800A5E8C = s3v;
-        D_800A5E90 = 0;
-        D_800A5E94 = 0xB2;
-        D_800A5E95 = 0x66;
+        D_800A5E88[0].vx = 0;
+        D_800A5E88[0].vy = s3v;
+        D_800A5E88[0].vz = 0;
+        D_800A5E88[0].r = 0xB2;
+        D_800A5E88[0].g = 0x66;
         s1v = 0x33;
-        D_800A5E96 = s1v;
+        D_800A5E88[0].b = s1v;
         guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
 
-        vx1 = &D_800A5E88[1].vx;
-        *vx1 = 0;
-        D_800A5E9C = -0xE;
-        D_800A5EA0 = -0xE;
-        D_800A5EA4 = s1v;
-        D_800A5EA5 = 0;
+        D_800A5E88[1].vx = 0;
+        D_800A5E88[1].vy = -0xE;
+        D_800A5E88[1].vz = -0xE;
+        D_800A5E88[1].r = s1v;
+        D_800A5E88[1].g = 0;
         s2v = 0x4C;
-        D_800A5EA6 = s2v;
+        D_800A5E88[1].b = s2v;
         guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
 
-        vx2 = &D_800A5E88[2].vx;
-        *vx2 = 0;
-        D_800A5EB0 = 0xF;
-        D_800A5EAC = s3v;
-        D_800A5EB4 = s2v;
-        D_800A5EB5 = s1v;
-        D_800A5EB6 = 0x7F;
+        D_800A5E88[2].vx = 0;
+        D_800A5E88[2].vz = 0xF;
+        D_800A5E88[2].vy = s3v;
+        D_800A5E88[2].r = s2v;
+        D_800A5E88[2].g = s1v;
+        D_800A5E88[2].b = 0x7F;
         guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
     }
 }
@@ -821,25 +796,22 @@ void func_8018FEA0(void *a0)
 extern s32 D_801270C8;
 
 void func_8018FFC4(void *a0) {
-    u8 *s0;
-
     if (D_801270C8 != 0x1B) {
         return;
     }
 
-    s0 = &D_800A5E94;
     *(s16 *)((s32)a0 + 2) = 0xC;
-    *s0 = 0xFF;
-    D_800A5E96 = 0;
-    guess_SetFlatLightOrDefault(0, (void *)((s32)s0 - 0xC));
+    D_800A5E88[0].r = 0xFF;
+    D_800A5E88[0].b = 0;
+    guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
 
-    D_800A5E9C = 0;
-    D_800A5EA0 = -0x18;
-    guess_SetFlatLightOrDefault(1, (void *)((s32)s0 + 4));
+    D_800A5E88[1].vy = 0;
+    D_800A5E88[1].vz = -0x18;
+    guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
 
-    D_800A5EAC = 0xB;
-    D_800A5EB0 = 0x1C;
-    guess_SetFlatLightOrDefault(2, (void *)((s32)s0 + 0x14));
+    D_800A5E88[2].vy = 0xB;
+    D_800A5E88[2].vz = 0x1C;
+    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
 }
 
 

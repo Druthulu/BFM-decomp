@@ -4,15 +4,14 @@ void func_801716AC(s32 a0, void * a1, s32 * a2)
 {
     s32 d;
     GsF_LIGHT *p;
-    a0 = a0 * 0x10;
-    p = (GsF_LIGHT *)(a0 + (s32)a1);
-    d = (s16)func_80012FC8(p->r, (&D_800A5E94)[a0], 10, 1);
+    p = (GsF_LIGHT *)(a0 * 0x10 + (s32)a1);
+    d = (s16)func_80012FC8(p->r, D_800A5E88[a0].r, 10, 1);
     *a2 += d;
     p->r = p->r + d;
-    d = (s16)func_80012FC8(p->g, (&D_800A5E95)[a0], 10, 1);
+    d = (s16)func_80012FC8(p->g, D_800A5E88[a0].g, 10, 1);
     *a2 += d;
     p->g = p->g + d;
-    d = (s16)func_80012FC8(p->b, (&D_800A5E96)[a0], 10, 1);
+    d = (s16)func_80012FC8(p->b, D_800A5E88[a0].b, 10, 1);
     *a2 += d;
     p->b = p->b + d;
 }

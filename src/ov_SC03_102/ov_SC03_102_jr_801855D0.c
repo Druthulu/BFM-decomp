@@ -51,30 +51,30 @@ void func_801855D0(void *a0)
 }
 
 void func_801857C4(void *a0) {
-    D_800A5EA8 = D_801B6E0C;
-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
+    D_800A5E88[2] = D_801B6E0C;
+    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
+    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
 }
 
 void func_80185874(void *a0) {
-    D_800A5EA8 = D_801B6E44;
-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
+    D_800A5E88[2] = D_801B6E44;
+    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
     ((Unkstruct_801831C8 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
+    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
 }
 
 
 
 /* §71 sibling-first: func_80185634 (same TU, already MATCHed) is the exact template.
- * Deltas: record D_800A5EA8<-D_801CCBF8 becomes D_800A5E88<-D_801B6E5C,
+ * Deltas: record D_800A5E88[2]<-D_801CCBF8 becomes D_800A5E88[0]<-D_801B6E5C,
  *         *10/4096-5 becomes *20/4096-10, slot 2 becomes slot 0.
- * The scaled member (D_800A5E90) is record base +8, written as a DIRECT global so it
- * emits `lui $at; sw %lo(..)($at)` rather than folding onto the $s1 record base. */
+ * The scaled member (D_800A5E88[0].vz) is record base +8: its store emits its own
+ * `lui $at; sw %lo(D_800A5E88+8)($at)` rather than folding onto the $s1 record base. */
 
 void func_80185924(void *a0) {
     D_800A5E88[0] = D_801B6E5C[0];
-    D_800A5E90 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
+    D_800A5E88[0].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 20 / 4096 - 10;
     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
 }
@@ -91,7 +91,7 @@ void func_801859DC(void *a0) {
     D_800A5E88[0] = D_801B6E94[0];
     t = rsin(CAST_SIGN(s16, (s32)a0, 0xFE));
     if (t < 0) t += 0x1FF;
-    D_800A5E90 = (t >> 9) + 8;
+    D_800A5E88[0].vz = (t >> 9) + 8;
     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
 }

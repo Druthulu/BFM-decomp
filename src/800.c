@@ -14120,11 +14120,11 @@ void func_8002823C(void) {
 
     do {
         D_800A5E88[i].vx = a;
-        D_800A5E8C[i][0] = a;
-        D_800A5E90[i][0] = 0;
-        D_800A5E94[i][0] = b;
-        D_800A5E95[i][0] = b;
-        D_800A5E96[i][0] = b;
+        D_800A5E88[i].vy = a;
+        D_800A5E88[i].vz = 0;
+        D_800A5E88[i].r = b;
+        D_800A5E88[i].g = b;
+        D_800A5E88[i].b = b;
         guess_SetFlatLightOrDefault(i, p);
         p++;
         i++;
@@ -14147,11 +14147,11 @@ void func_80028304(s32 a0, s32 a1, s32 a2, s32 a3, u8 a4, u8 a5, u8 a6) {
 
 
     D_800A5E88[a0].vx = a1;
-    D_800A5E8C[a0][0] = a2;
-    D_800A5E90[a0][0] = a3;
-    D_800A5E94[a0][0] = a4;
-    D_800A5E95[a0][0] = a5;
-    D_800A5E96[a0][0] = a6;
+    D_800A5E88[a0].vy = a2;
+    D_800A5E88[a0].vz = a3;
+    D_800A5E88[a0].r = a4;
+    D_800A5E88[a0].g = a5;
+    D_800A5E88[a0].b = a6;
 
     guess_SetFlatLightOrDefault(a0, &D_800A5E88[a0]);
 }
@@ -14167,8 +14167,8 @@ void func_80028394(s32 a0, s32 a1, s32 a2, s32 a3) {
 
 
     D_800A5E88[a0].vx += a1;
-    D_800A5E8C[a0][0] += a2;
-    D_800A5E90[a0][0] += a3;
+    D_800A5E88[a0].vy += a2;
+    D_800A5E88[a0].vz += a3;
 
     guess_SetFlatLightOrDefault(a0, &D_800A5E88[a0]);
 }
@@ -14183,9 +14183,9 @@ void func_80028428(s32 a0, s32 a1, s32 a2, s32 a3) {
 
 
 
-    D_800A5E94[a0][0] = (u8)a1;
-    D_800A5E95[a0][0] = (u8)a2;
-    D_800A5E96[a0][0] = (u8)a3;
+    D_800A5E88[a0].r = (u8)a1;
+    D_800A5E88[a0].g = (u8)a2;
+    D_800A5E88[a0].b = (u8)a3;
 
     guess_SetFlatLightOrDefault(a0, &D_800A5E88[a0]);
 }
@@ -14200,12 +14200,12 @@ void func_80028488(s32 a0) {
 
 
 
-    D_800A5E90[a0][0] = 100;
+    D_800A5E88[a0].vz = 100;
     D_800A5E88[a0].vx = 0;
-    D_800A5E8C[a0][0] = 0;
-    D_800A5E94[a0][0] = 0;
-    D_800A5E95[a0][0] = 0;
-    D_800A5E96[a0][0] = 0;
+    D_800A5E88[a0].vy = 0;
+    D_800A5E88[a0].r = 0;
+    D_800A5E88[a0].g = 0;
+    D_800A5E88[a0].b = 0;
 
     guess_SetFlatLightOrDefault(a0, &D_800A5E88[a0]);
 }
@@ -14225,9 +14225,9 @@ void func_80028558(s32 a0, s32 a1, s32 a2, s32 a3) {
     a0 &= 0xFFFF;
 
 
-    D_800A5E94[a0][0] = a1;
-    D_800A5E95[a0][0] = a2;
-    D_800A5E96[a0][0] = a3;
+    D_800A5E88[a0].r = a1;
+    D_800A5E88[a0].g = a2;
+    D_800A5E88[a0].b = a3;
 
     guess_SetFlatLightOrDefault(a0, &D_800A5E88[a0]);
 }

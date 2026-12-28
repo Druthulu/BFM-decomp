@@ -1704,10 +1704,10 @@ void func_8018AF48(void *a0)
 }
 
 void func_8018B13C(s32 a0) {
-    D_800A5EA8 = D_801D0320;
-    D_800A5EB0 = rsin(((Unkstruct_801202A0 *)a0)->unkFE.h) * 10 / 4096 - 5;
+    D_800A5E88[2] = D_801D0320;
+    D_800A5E88[2].vz = rsin(((Unkstruct_801202A0 *)a0)->unkFE.h) * 10 / 4096 - 5;
     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_SIGN(u16, a0, 0xFE) + 0x71) & 0xFFF;
-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
+    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
 }
 
 
@@ -1715,15 +1715,15 @@ void func_8018B13C(s32 a0) {
 
 
 void func_8018B1EC(void *a0) {
-    D_800A5EA8 = D_801D0358;
-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
+    D_800A5E88[2] = D_801D0358;
+    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
+    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
 }
 
 void func_8018B29C(s32 a0) {
     D_800A5E88[0] = D_801D0370[0];
-    D_800A5E90 = rsin(((Unkstruct_8018B29C *)a0)->unkFE.h) * 20 / 4096 - 10;
+    D_800A5E88[0].vz = rsin(((Unkstruct_8018B29C *)a0)->unkFE.h) * 20 / 4096 - 10;
     ((Unkstruct_8018B29C *)a0)->unkFE.h = (CAST_SIGN(u16, a0, 0xFE) + 0x71) & 0xFFF;
     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
 }
@@ -1735,7 +1735,7 @@ void func_8018B29C(s32 a0) {
 
 void func_8018B354(s32 a0) {
     D_800A5E88[0] = D_801D03A8[0];
-    D_800A5E90 = rsin(((Unkstruct_801202A0 *)a0)->unkFE.h) / 512 + 8;
+    D_800A5E88[0].vz = rsin(((Unkstruct_801202A0 *)a0)->unkFE.h) / 512 + 8;
     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_SIGN(u16, a0, 0xFE) + 0x71) & 0xFFF;
     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
 }

@@ -2763,11 +2763,10 @@ void func_80181BB0(s16 *arg) {
         a = 0xFFF - a;
         t = a << 8;
     }
-    a1 = &D_800A5E94;
-    a1[0] = (u8)((t - a) / 2048);
-    D_800A5E95 = (u8)(a * 3 * 17 * 4 / 2048);
-    D_800A5E96 = (u8)(a * 127 / 2048);
-    guess_SetFlatLightOrDefault(0, a1 - 0xC);
+    D_800A5E88[0].r = (u8)((t - a) / 2048);
+    D_800A5E88[0].g = (u8)(a * 3 * 17 * 4 / 2048);
+    D_800A5E88[0].b = (u8)(a * 127 / 2048);
+    guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
 }
 
 #define SHARED_FN func_80181C68

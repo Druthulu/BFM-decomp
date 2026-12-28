@@ -469,18 +469,6 @@ extern u8 D_800A5BD0[];
 extern s32 D_800A5E58[];
 extern s32 D_800A5E5C;
 extern s32 D_800A5E78;
-extern GsF_LIGHT D_800A5E98; /* D_800A5E88[1]; the names from here to D_800A5EB6 are members inside D_800A5E88 */
-extern s32 D_800A5E9C;
-extern s32 D_800A5EA0;
-extern u8 D_800A5EA4;
-extern u8 D_800A5EA5;
-extern u8 D_800A5EA6;
-extern GsF_LIGHT D_800A5EA8; /* D_800A5E88[2] */
-extern s32 D_800A5EAC;
-extern s32 D_800A5EB0;
-extern u8 D_800A5EB4;
-extern u8 D_800A5EB5;
-extern u8 D_800A5EB6;
 extern s32 D_800A5F1C;
 extern u16 D_800A5F60;
 extern u8 D_800A63E4;

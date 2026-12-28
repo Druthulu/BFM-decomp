@@ -344,20 +344,18 @@ void func_8017FF68(s32 param_1)
 // @unstuck(P36): none — MATCH (111/111 ins, match_one confirmed), 2nd compile.
 //
 // Levers that carry the byte match:
-//  (1) The neighbouring members stay DIRECT `lui $at; sw %lo(sym)` globals (§216: a separate `lui` per
-//      adjacent byte means DISTINCT scalar objects), which is why D_800A5E94/95/96/EA4/EA5 are still
-//      spelled by their own names and not as members of D_800A5E88's lights.
+//  (1) The lights are plain members of D_800A5E88[]; no local holds an address. Each neighbouring member
+//      still gets its own `lui $at; sw/sb %lo(D_800A5E88+n)($at)`: a separate `lui` per adjacent byte does
+//      not mean distinct scalar objects here.
 //      - Block A anchors at D_800A5E88 (offset 0 store + 0x10 for the 2nd light) -> $s0.
-//      - Block B anchors at D_800A5E90 and reaches the record base as `rec - 8`, which is
-//        exactly the target's `addiu $a1, $v1, -0x8`. A plain `&D_800A5E88` there const-folds
-//        to its own lui/addiu pair and loses the -8.
-//      Two SEPARATE locals (one per arm) — sharing one would drag block B's base into $s0.
+//      - Block B anchors at D_800A5E88[0].vz ($v1) and gcc itself reaches the record base from it for
+//        the plain `&D_800A5E88[0]` argument: the target's `addiu $a1, $v1, -0x8`.
 //  (2) The guard is the short-circuit decrement `x != 0 && --x == 0`: `beqz` on the loaded
 //      value with the `addiu -1` in its delay slot, then `bnez` with the `sw` in ITS delay slot.
 //  (3) guess_g_PlayerPosY is the TU's `u16` house spelling (law 2) read as `(s32)(s16)` so combine
 //      folds sign_extend(zero_extend(mem:HI)) back into a single `lh`. The three-way ladder is
 //      written with `>=` (not `<`) so do_jump emits `slti`+`bnez`-to-the-else, and cross-jumping
-//      tail-merges the 0x1E and -0x1E stores onto the shared `sw $v0, %lo(D_800A5E8C)($at)`.
+//      tail-merges the 0x1E and -0x1E stores onto the shared `sw $v0, %lo(D_800A5E88+4)($at)`.
 //  (4) §164-54 / §193-G DISPATCH-TOPOLOGY ORACLE — the construct, not the body density, picks
 //      the compare shape. With only `case 2/4/6` gcc emitted a 3-way compare chain (closeness
 //      22, +1 ins). Spelling the EMPTY `case 3: case 5: break;` makes 5 labels over the range
@@ -371,32 +369,29 @@ extern s32 D_801270D8;
 void func_80180000(s32 param_1) {
     extern s32 aD_801270D8[] __asm__("D_801270D8"); /* one-word view without a struct cast (T18.c20, was E4) */
     if (((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC01_084_801801BC.unkE0 != 0 && --((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC01_084_801801BC.unkE0 == 0) {
-        long *vx = &D_800A5E88[0].vx;
-        *vx = 0;
-        D_800A5E8C = 0x1E;
-        D_800A5E94 = 0x99;
-        D_800A5E90 = 0;
-        D_800A5E95 = 0xB2;
-        D_800A5E96 = 0xB2;
+        D_800A5E88[0].vx = 0;
+        D_800A5E88[0].vy = 0x1E;
+        D_800A5E88[0].r = 0x99;
+        D_800A5E88[0].vz = 0;
+        D_800A5E88[0].g = 0xB2;
+        D_800A5E88[0].b = 0xB2;
         guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
-        D_800A5EA4 = 0x19;
-        D_800A5EA5 = 0x19;
+        D_800A5E88[1].r = 0x19;
+        D_800A5E88[1].g = 0x19;
         guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
         guess_FreeActor((void *)param_1);
     } else {
         if (--((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC01_084_801801BC.unkE4 == 0) {
-            u8 *rec;
             D_800A5E88[0].vx = (rand() - 0x4000) >> 10;
             if ((s32)(s16)guess_g_PlayerPosY >= -0x2A0) {
-                D_800A5E8C = 0x1E;
+                D_800A5E88[0].vy = 0x1E;
             } else if ((s32)(s16)guess_g_PlayerPosY >= -0x4A0) {
-                D_800A5E8C = 0;
+                D_800A5E88[0].vy = 0;
             } else {
-                D_800A5E8C = -0x1E;
+                D_800A5E88[0].vy = -0x1E;
             }
-            rec = (s32)&D_800A5E90;
-            *(s32 *)rec = (rand() - 0x4000) >> 10;
-            guess_SetFlatLightOrDefault(0, rec - 8);
+            D_800A5E88[0].vz = (rand() - 0x4000) >> 10;
+            guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
             ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC01_084_801801BC.unkE4 = (rand() & 1) + 1;
         }
         if (((Unkstruct_801202A0 *)param_1)->blkDC.f.unkDC.val != aD_801270D8[0]) {

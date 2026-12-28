@@ -511,7 +511,6 @@ void func_80188F60(s32 self)
     u8 *dst = (u8 *)(self + 0x103);
     u8 *src = D_8018F6CC;
     s16 *tp = (s16 *)&guess_g_PlayerActor;
-    s32 *rec;
     s32 i;
     s32 t;
 
@@ -530,13 +529,12 @@ void func_80188F60(s32 self)
         } while (i < 0x18);
     }
     if (((Unkstruct_801202A0 *)self)->unk70 != 0) {
-        rec = (s32 *)&D_800A5E98;
-        *rec = -0x12;
-        D_800A5E9C = rand() % 31 + 10;
-        D_800A5EA4 = CAST_SIGN(u16, self, 0xA8);
-        D_800A5EA5 = CAST_ALIAS(s16, self, 0xA8) * 5 / 127;
-        D_800A5EA6 = CAST_ALIAS(s16, self, 0xA8) * 51 / 127;
-        guess_SetFlatLightOrDefault(1, rec);
+        D_800A5E88[1].vx = -0x12;
+        D_800A5E88[1].vy = rand() % 31 + 10;
+        D_800A5E88[1].r = CAST_SIGN(u16, self, 0xA8);
+        D_800A5E88[1].g = CAST_ALIAS(s16, self, 0xA8) * 5 / 127;
+        D_800A5E88[1].b = CAST_ALIAS(s16, self, 0xA8) * 51 / 127;
+        guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
     }
     t = (s16)CAST_SIGN(u16, self, 0xA8) >> 1;
     CAST_ALIAS(s16, self, 0xA8) = t;
@@ -574,13 +572,12 @@ void func_80188F60(s32 self)
             ((Unkstruct_801202A0 *)self)->extB4.kSC02_000_80189304.unkA4 = 0;
         }
         if (D_801270D4 == 1) {
-            s32 *rec2 = &D_800A5E9C;
             guess_FreeActor((void *)self);
-            *rec2 = 0x18;
-            D_800A5EA4 = 0x7F;
-            D_800A5EA5 = 0x66;
-            D_800A5EA6 = 0x7F;
-            guess_SetFlatLightOrDefault(1, rec2 - 1);
+            D_800A5E88[1].vy = 0x18;
+            D_800A5E88[1].r = 0x7F;
+            D_800A5E88[1].g = 0x66;
+            D_800A5E88[1].b = 0x7F;
+            guess_SetFlatLightOrDefault(1, &D_800A5E88[1]);
             return;
         }
     }

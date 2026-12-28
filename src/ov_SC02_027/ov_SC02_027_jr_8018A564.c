@@ -62,28 +62,28 @@ void func_8018A564(void *a0)
 
 
 void func_8018A758(void *a0) {
-    D_800A5EA8 = D_801D6964;
-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
+    D_800A5E88[2] = D_801D6964;
+    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 10 / 4096 - 5;
     ((Unkstruct_801841C8 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
+    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
 }
 
 
 /* §71 sibling-first: func_8018A758 (this same TU, banked) is the exact template — same struct
- * shape, same D_800A5EA8/D_800A5EB0 targets, same offset 0xFE, same slot 2. Deltas: record source
+ * shape, same D_800A5E88[2] and D_800A5E88[2].vz targets, same offset 0xFE, same slot 2. Deltas: record source
  * D_801D699C (this overlay's own record) instead of D_801D6964, and the *6/4096-3 formula instead
  * of *10/4096-5. */
 
 void func_8018A808(void *a0) {
-    D_800A5EA8 = D_801D699C;
-    D_800A5EB0 = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
+    D_800A5E88[2] = D_801D699C;
+    D_800A5E88[2].vz = rsin(CAST_SIGN(s16, (s32)a0, 0xFE)) * 6 / 4096 - 3;
     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_ALIAS(u16, (s32)a0, 0xFE) + 0x71) & 0xFFF;
-    guess_SetFlatLightOrDefault(2, &D_800A5EA8);
+    guess_SetFlatLightOrDefault(2, &D_800A5E88[2]);
 }
 
 void func_8018A8B8(s32 a0) {
     D_800A5E88[0] = D_801D69B4[0];
-    D_800A5E90 = rsin(((Unkstruct_801202A0 *)a0)->unkFE.h) * 20 / 4096 - 10;
+    D_800A5E88[0].vz = rsin(((Unkstruct_801202A0 *)a0)->unkFE.h) * 20 / 4096 - 10;
     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_SIGN(u16, a0, 0xFE) + 0x71) & 0xFFF;
     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
 }
@@ -97,7 +97,7 @@ void func_8018A8B8(s32 a0) {
 
 void func_8018A970(s32 a0) {
     D_800A5E88[0] = D_801D69EC[0];
-    D_800A5E90 = rsin(((Unkstruct_801202A0 *)a0)->unkFE.h) / 512 + 8;
+    D_800A5E88[0].vz = rsin(((Unkstruct_801202A0 *)a0)->unkFE.h) / 512 + 8;
     ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_SIGN(u16, a0, 0xFE) + 0x71) & 0xFFF;
     guess_SetFlatLightOrDefault(0, &D_800A5E88[0]);
 }

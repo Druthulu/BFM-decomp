@@ -3674,53 +3674,29 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
 
 /* func_80183748 — copies 3 packed 10-byte source records into the 3 consecutive
- * 16-byte records at D_800A5E88[0..2] ({s32 a,b,c; u8 d,e,f,g}) and registers
- * each one with guess_SetFlatLightOrDefault(i, &rec[i]).  Sibling of func_8013CF68
+ * 16-byte lights D_800A5E88[0..2] and registers each one with
+ * guess_SetFlatLightOrDefault(j, &D_800A5E88[j]).  Sibling of func_8013CF68
  * (ov_SC03_099/jr_8013C98C), which writes the same three records unrolled.
  *
- * TWO load-bearing shape facts (cookbook §164-06 + §148-A, both read off `cc1 -dL`):
- *
- * 1. The preheader order is  j=0 ; $s1=param_1 ; $s0=0 .  A loop.c giv-init is
- *    ALWAYS emitted immediately before loop_start, i.e. AFTER every source-level
- *    preheader insn, so no source ordering can put the source pointer BETWEEN the
- *    two counters.  Both $s1 and $s0 therefore have to be giv inits, and
- *    `strength_reduce` walks `loop_iv_list` = the REVERSE of the increment order
- *    (loop.c:4295 prepends, :3717 walks).  Hence `j++` is written BEFORE `m += 10`
- *    so j's class is processed LAST and its giv (k) is emitted after m's giv (the
- *    pointer).  `k = j * 16;` must be an explicit statement: without the pseudo the
- *    six symbol addresses are recomputed from the biv as an inline `sll` (-1 ins).
- *
- * 2. loop.c:1631 hoists an invariant iff `threshold * savings * lifetime >= insn_count`,
- *    and threshold = (loop_has_call ? 1 : 2) * (1 + n_non_fixed_regs) = 29 here.
- *    This loop is 29 RTL insns, so `&D_800A5E88` (savings 1, lifetime 1) hoists into
- *    a callee-saved register that the target rematerializes inline — +3 instructions.
- *    The zero-byte `__asm__("" : :)` below is ONE extra RTL insn: 29 -> 30, so
- *    29 >= 30 is false and the address stays in the loop.  Solo-proven: deleting
- *    that one line takes this body from MATCH to closeness 48 / 52 ins.
+ * Shape: the plain indexed `for` loop is enough.  gcc reduces `j * 10` and `j * 16` to the
+ * two extra counters itself, in the target's preheader order (j=0 ; $s1=param_1 ; $s0=0),
+ * and `&D_800A5E88[j]` for the call is rebuilt inside the loop, as in the target.
  */
 
 void func_80183748(u8 *param_1)
 {
 
     s32 j;
-    s32 k;
-    u8 *p;
 
-    j = 0;
-    p = param_1;
-    k = 0;
-loop:
-    (&D_800A5E94)[k] = p[0];
-    (&D_800A5E95)[k] = p[1];
-    (&D_800A5E96)[k] = p[2];
-    *(s32 *)((u8 *)D_800A5E88 + k) = ((Unkstruct_80183748 *)p)->unk4;
-    *(s32 *)((u8 *)&D_800A5E8C + k) = ((Unkstruct_80183748 *)p)->unk6;
-    *(s32 *)((u8 *)&D_800A5E90 + k) = ((Unkstruct_80183748 *)p)->unk8;
-    guess_SetFlatLightOrDefault(j, (GsF_LIGHT *)((u8 *)D_800A5E88 + k));
-    j++;
-    p += 10;
-    k += 16;
-    if (j < 3) goto loop;
+    for (j = 0; j < 3; j++) {
+        D_800A5E88[j].r = param_1[j * 10];
+        D_800A5E88[j].g = param_1[j * 10 + 1];
+        D_800A5E88[j].b = param_1[j * 10 + 2];
+        D_800A5E88[j].vx = ((Unkstruct_80183748 *)&param_1[j * 10])->unk4;
+        D_800A5E88[j].vy = ((Unkstruct_80183748 *)&param_1[j * 10])->unk6;
+        D_800A5E88[j].vz = ((Unkstruct_80183748 *)&param_1[j * 10])->unk8;
+        guess_SetFlatLightOrDefault(j, &D_800A5E88[j]);
+    }
 }
 
 

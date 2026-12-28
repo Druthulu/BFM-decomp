@@ -10,11 +10,6 @@ extern u8 guess_g_RumblePatternShort; // Names ledger: config/names.tsv guess_g_
 extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
 extern u16 D_80078EAC;
 extern int D_800A2E20;
-extern s32 D_800A5E8C;
-extern s32 D_800A5E90;
-extern u8 D_800A5E94;
-extern u8 D_800A5E95;
-extern u8 D_800A5E96;
 extern u8 D_800A6610[];
 extern Blk20 D_800AE620;
 extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
