@@ -599,7 +599,7 @@ void func_80182DCC(void *arg0) {
     }
 }
 
-void func_80183174(s32 a0) {
+void func_80183174(s32 a0, s32 a1) {
     u16 *p = &D_801BA628;
     u16 local_10[3];
     u16 local_18[3];
@@ -609,7 +609,7 @@ void func_80183174(s32 a0) {
     local_10[1] = D_801BA62A;
     c1 = D_801BA62C;
     local_10[2] = c1;
-    KR_AS(void, func_801831E0)(a0);
+    func_801831E0(a0, a1);
     local_18[0] = *p;
     local_18[1] = D_801BA62A;
     local_18[2] = D_801BA62C;

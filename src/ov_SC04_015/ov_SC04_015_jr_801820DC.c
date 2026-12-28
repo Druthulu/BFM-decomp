@@ -978,7 +978,7 @@ void func_801837C4(void)
             }
             x = *(s16 *)&sxy;
             pan = (x * 15) / 320;
-            dist = ((s32 (*)(s32, s32))func_80013450)((s32)(p + 1), (s32)&D_801C44EC);
+            dist = func_80013450((s16 *)(p + 1), (s16 *)&D_801C44EC);
             if (dist >= 0x240) {
                 dist = 0x23F;
             }

@@ -31,7 +31,7 @@ extern void func_80015954(SVECTOR *, s32 *);
 extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *, void *);
 extern MATRIX *RotMatrixZYX(s32, s32);
 extern void func_800CAEE0(Unkstruct_80126B58 *);
-extern void func_800CB5A8(void);
+extern void func_800CB5A8(Ent_80164930_80164930 *);
 extern void guess_FreeObjectAndSubObject_14(Ent_80164930_80164930 *);
 extern void func_800CB794(s32);
 extern void func_800CBD2C(Unkstruct_8011D030 *);

@@ -323,7 +323,7 @@ void func_8018074C(s32 param_1, s32 param_2)
         sp10[0] = (s16)guess_g_MainCameraAppliedViewPointX;
         sp10[1] = (s16)guess_g_MainCameraAppliedViewPointY;
         sp10[2] = (s16)guess_g_MainCameraAppliedViewPointZ;
-        dist = ((s32 (*)(s32, s32))func_80013450)(param_1 + 4, (s32)sp10);
+        dist = func_80013450(param_1 + 4, (s16 *)sp10);
         if (dist >= 0x8C0) {
             guess_HideObjectModel((u8 *)param_1);
         } else {
@@ -364,7 +364,7 @@ void func_80180874(void)
                 sp10[0] = (s16)guess_g_MainCameraAppliedViewPointX;
                 sp10[1] = (s16)guess_g_MainCameraAppliedViewPointY;
                 sp10[2] = (s16)guess_g_MainCameraAppliedViewPointZ;
-                dist = ((s32 (*)(s32, s32))func_80013450)(param_1 + 4, (s32)sp10);
+                dist = func_80013450(param_1 + 4, (s16 *)sp10);
                 if (dist >= 0x8C0) {
                     guess_HideObjectModel((u8 *)param_1);
                 } else {

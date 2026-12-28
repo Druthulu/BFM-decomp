@@ -3,14 +3,14 @@
 void func_8013001C(void *a0) {
     s32 v0 = guess_DistSqToPlayer((s32)a0);
     if (v0 <= 0x8FFF) {
-        if (((s32 (*)(void *, s32))guess_PlayActorSound)(a0, 0x30)) {
+        if (guess_PlayActorSound(a0, 0x30)) {
             return;
         }
-        ((s32 (*)(void *, s32))guess_PlayActorSound)(a0, 0x31);
+        guess_PlayActorSound(a0, 0x31);
     } else {
-        if (((s32 (*)(void *, s32))guess_PlayActorSound)(a0, 0x31)) {
+        if (guess_PlayActorSound(a0, 0x31)) {
             return;
         }
-        ((s32 (*)(void *, s32))guess_PlayActorSound)(a0, 0x30);
+        guess_PlayActorSound(a0, 0x30);
     }
 }

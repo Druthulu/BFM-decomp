@@ -822,7 +822,7 @@ extern void func_801814C4(void *);
 extern void func_80181514(void *);
 extern void func_80181668(void);
 extern void func_80181700(void *);
-extern void func_80181750(void *);
+extern void func_80181750(void *, SVECTOR *);
 extern void func_801817A8(void);
 extern void func_801818D8(u16 *, s32, s32, s32);
 extern void func_80181B90(s32);

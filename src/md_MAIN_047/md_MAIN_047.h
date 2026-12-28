@@ -29,7 +29,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32, void *, s32, s32)
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *);
 extern void guess_PlaySoundUnlessSkipped(s32);
 extern void guess_GetPlayerFramePointsB(s16 *, s16 *);
-extern void guess_ObjRotTransSV(Unkstruct_80126B58 *);
+extern void guess_ObjRotTransSV(Unkstruct_80126B58 *, SVECTOR *, SVECTOR *);
 extern void func_801599A4(Unkstruct_80126B58 *);
 extern void func_80159B3C(void *);
 extern void func_80165FA4(Unkstruct_80126B58 *, s32, s32);

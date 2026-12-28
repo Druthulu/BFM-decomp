@@ -4,8 +4,8 @@ extern s32 guess_LookupIdValue(s32 *a0, s32 a1);
 /* guess_PlayActorSound: looks key a1 up in actor a0's id table (+0xBC) and requests that sound; returns the id or 0
  * Confidence medium, xref chain: id = guess_LookupIdValue(+0xBC, a1) & 0xFFFF; id != 0 -> guess_RequestSound(id, 0); callers pass keys 0x30/0x31 by player distance
  * Names ledger: config/names.tsv guess_PlayActorSound */
-s32 guess_PlayActorSound(Unkstruct_801202A0 *a0) {
-    s32 s0 = KR_AS(s32, guess_LookupIdValue)(a0->unkBC) & 0xFFFF;
+s32 guess_PlayActorSound(Unkstruct_801202A0 *a0, s32 a1) {
+    s32 s0 = guess_LookupIdValue(a0->unkBC, a1) & 0xFFFF;
     if (s0 != 0) {
         guess_RequestSound(s0, 0);
         return s0;

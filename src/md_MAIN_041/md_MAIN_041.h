@@ -30,7 +30,7 @@ extern void func_80146DE8(void *, s32, s32, s32);
 extern void guess_SetWaitTimer_2(void *, s32);
 extern s32 guess_TickWaitTimer_2(void *);
 extern void guess_PlaySoundUnlessSkipped(s32);
-extern void guess_ObjRotTransSV(Unkstruct_80126B58 *);
+extern void guess_ObjRotTransSV(Unkstruct_80126B58 *, SVECTOR *, SVECTOR *);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *, HiLo32 *);
 extern void guess_SetAnimScript(Unkstruct_80126B58 *, s32);
 extern void func_801599A4(Unkstruct_80126B58 *);

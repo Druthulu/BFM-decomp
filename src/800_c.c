@@ -516,7 +516,7 @@ s32 func_80035C4C(Unkstruct_80034DFC *arg0) {
         func_8003EDE8(0, vol & 0xFF, vol & 0xFF);
         func_8003D650(0, 1, 0);
         func_80043704(3, (u8 *)&D_800C7D30[arg0->unkC]);
-        KR_AS(void, func_800361CC)(func_80036130);
+        func_800361CC(func_80036130);
         arg0->unk3 += 1;
         /* fall through */
     case 2:
@@ -683,11 +683,11 @@ void func_80036130(s32 a0, u8 *a1) {
     }
 }
 
-void func_800361CC(void) {
+void func_800361CC(void *a0) {
     if (streamLoad_cbActive == 0) {
-        streamLoad_savedReadyCB = ((void *(*)(void))CdReadyCallback)();
+        streamLoad_savedReadyCB = CdReadyCallback(a0);
     } else {
-        ((void *(*)(void))CdReadyCallback)();
+        CdReadyCallback(a0);
     }
     streamLoad_cbActive = 1;
 }

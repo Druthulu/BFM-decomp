@@ -9,6 +9,6 @@ int guess_TryStartCircleAction(void *param_1)
         return 0;
     }
     func_801599A4(param_1);
-    ((void (*)(void *))func_80149864)(param_1);
+    func_80149864(param_1);
     return 1;
 }

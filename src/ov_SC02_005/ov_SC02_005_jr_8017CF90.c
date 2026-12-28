@@ -1149,7 +1149,7 @@ void func_80180328(s32 param_1) {
     guess_g_BackgroundLayerPriority[0] = 0x7FFF;
     func_8014C6AC();
     ((void (*)(s32))func_8016F0E4)(param_1);
-    ((void (*)(s32))func_80165770)(param_1);
+    func_80165770(param_1);
 }
 
 #define SHARED_FN func_80180380
@@ -1191,7 +1191,7 @@ void func_80180454(s32 a0) {
     guess_g_BackgroundLayerPriority[0] = 0x7FFF;
     func_8014C6AC();
     ((void (*)(s32))func_8016F0E4)(s0);
-    ((void (*)(s32))func_80165770)(s0);
+    func_80165770(s0);
     ((void (*)(void))func_80175414)();
 }
 
@@ -1423,7 +1423,7 @@ void func_80180A3C(s32 a0) {
     func_80175414(a0);
     func_8014C6AC();
     ((void (*)(s32))func_8016F0E4)(a0);
-    ((void (*)(s32))func_80165770)(a0);
+    func_80165770(a0);
 }
 
     void func_80180A7C(void) {
@@ -1474,7 +1474,7 @@ void func_80180B90(u8 *a0)
 void func_80180C04(void *a0) {
     ((void (*)(void *))func_8014C6AC)(a0);
     ((s32 (*)(Unkstruct_80126B58 *))func_8016F0E4)((Unkstruct_80126B58 *)a0);
-    ((void (*)(void *))func_80165770)(a0);
+    func_80165770(a0);
 }
 
 void func_80180C3C(void) {

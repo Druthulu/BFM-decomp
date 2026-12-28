@@ -3,5 +3,5 @@
     void SHARED_FN(s32 arg0) {
         func_80175414(arg0);
         ((s32 (*)(s32))func_8016F0E4)(arg0);
-        ((void (*)(s32))func_80165770)(arg0);
+        func_80165770(arg0);
     }

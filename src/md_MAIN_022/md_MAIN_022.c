@@ -206,7 +206,7 @@ void func_800CB3F0(Ent_80164930_80164930 *a0) {
 
     func_80017DC4(ang, ((u8 *)&mat));
     func_80017DF8((s16 *)(s2v + 0x10), ((u8 *)&mat));
-    KR_AS(void, guess_ObjRotTransSV)(s3v, (s32)D_800CBCBC, (s32)ang);
+    guess_ObjRotTransSV(s3v, (SVECTOR *)D_800CBCBC, (SVECTOR *)ang);
 
     mat.t[0] = ang[0];
     mat.t[1] = ang[1];

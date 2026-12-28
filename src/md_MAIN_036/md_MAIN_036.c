@@ -51,7 +51,7 @@ void func_800CAFD4(Ent_80164930_80164930 *arg0) {
         u16 v0 = arg0->unk2.u;
         D_800CBFB8[v0]();
     } else {
-        func_800CB5A8();
+        func_800CB5A8(arg0);
     }
 }
 
@@ -81,7 +81,7 @@ void func_800CB030(Ent_80164930_80164930 *param_1) {
         D_800CC12C = 0x384;
         guess_NextStep((void *)param_1);
     } else {
-        ((void (*)(void *))func_800CB5A8)(param_1);
+        func_800CB5A8(param_1);
     }
 }
 
@@ -234,8 +234,8 @@ void func_800CB570(int param_1)
     }
 }
 
-void func_800CB5A8(void) {
-    KR_AS(void, guess_ClearObjectAndSubObject)();
+void func_800CB5A8(Ent_80164930_80164930 *a0) {
+    guess_ClearObjectAndSubObject(a0);
     func_80165A20((s32)&guess_g_PlayerActor);
 }
 

@@ -699,8 +699,8 @@ void func_8017DED8(void *a0) {
     func_8017DF30(s0);
 }
 
-    void func_8017DF30(void) {
-        KR_AS(s32, func_8017E05C)();
+    void func_8017DF30(void *a0) {
+        func_8017E05C(a0);
     }
 
 void func_8017DF50(void *arg0) {

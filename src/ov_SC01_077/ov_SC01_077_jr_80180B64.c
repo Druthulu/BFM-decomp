@@ -79,7 +79,7 @@ void func_80180B64(int param_1)
         }
         goto L_default;
     case 5:
-        KR_AS(void, func_80182968)(param_1);
+        func_80182968(param_1);
         break;
     case 4:
     case 6:
@@ -133,7 +133,7 @@ void func_80180C90(int param_1)
             }
             goto L_defA;
         case 5:
-            KR_AS(void, func_80182968)(param_1);
+            func_80182968(param_1);
             break;
         case 4:
         case 6:
@@ -172,7 +172,7 @@ void func_80180C90(int param_1)
             }
             goto L_defB;
         case 5:
-            KR_AS(void, func_80182968)(param_1);
+            func_80182968(param_1);
             break;
         case 4:
         case 6:

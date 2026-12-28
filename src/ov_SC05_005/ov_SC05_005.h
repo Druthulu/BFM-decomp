@@ -650,7 +650,7 @@ extern s32 func_80180C0C(Unkstruct_801202A0 *, SVECTOR *, s32);
 extern s32 func_80180D4C(Unkstruct_801202A0 *, void *, s32);
 extern void func_80180DF0(s32, s32, s32);
 extern void func_80180E78(Unkstruct_801202A0 *, SVECTOR *);
-extern void func_80180F3C(s32);
+extern void func_80180F3C(s32, void *, void *);
 extern void func_80180F60(Unkstruct_801202A0 *);
 extern void func_801815E0(s32, s32);
 extern s32 func_80181828(void *);

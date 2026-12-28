@@ -1297,7 +1297,7 @@ void func_8017F414(s32 param_1)
     func_80175414(param_1);
     guess_g_MainCameraPitchTarget = *(s16 *)(param_1 + 0x20E);
     ((void (*)(s32))func_8016F0E4)(param_1);
-    ((void (*)(s32))func_80165770)(param_1);
+    func_80165770(param_1);
 }
 
 #define SHARED_FN func_8017F458

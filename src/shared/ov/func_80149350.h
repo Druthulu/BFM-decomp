@@ -3,6 +3,6 @@
 /* guess_ObjRotTransSV: RotTransSV of a1 into a2 with object a0's model matrix: tail-calls guess_RotTransSVWithMatrix(*(a0 + 0x20) + 0x34) keeping a1, a2
  * Confidence medium, xref chain: K&R call guess_RotTransSVWithMatrix(*(a0 + 0x20) + 0x34) with the caller's a1/a2 left in place; guess_UpdateAttachedPos calls it (obj, buf, buf)
  * Names ledger: config/names.tsv guess_ObjRotTransSV */
-void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0) {
-    ((void (*)())guess_RotTransSVWithMatrix)(arg0->unk20.val + 0x34);
+void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0, SVECTOR *a1, SVECTOR *a2) {
+    guess_RotTransSVWithMatrix((MATRIX *)(arg0->unk20.val + 0x34), a1, a2);
 }

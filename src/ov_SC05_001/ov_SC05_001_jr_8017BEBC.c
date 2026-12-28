@@ -1493,7 +1493,7 @@ void func_80180CC4(s32 arg0)
         func_80180D38(arg0);
         func_80159B3C(arg0);
         if (((Unkstruct_80126B58 *)arg0)->unkB4.val == (s32)&D_800D5880) {
-            ((void (*)(s32, s32, s32))func_801542DC)(arg0, (s32)D_800D46E4, 0xE);
+            func_801542DC(arg0, (s32)D_800D46E4, 0xE);
         }
         func_80165718(arg0);
     }

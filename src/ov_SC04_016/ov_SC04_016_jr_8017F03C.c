@@ -205,7 +205,7 @@ void func_8017F62C(void *a0, s16 a1)
     pos[3] = 8;
     func_8001382C(a1, D_801A35CC, buf);
     buf[3] = D_801A35D8;
-    ret = KR_AS(s32, func_8017FED4)(pos, buf, D_801A35DC);
+    ret = func_8017FED4(pos, buf, D_801A35DC);
     if (ret != 0) {
         ((RenderHead *)*(s32 *)(ret + 0x20))->unk18.w.unk18.s = 0x200;
     }
@@ -417,8 +417,8 @@ void func_8017FD48(u16 *param_1, short *param_2, short *param_3,
     *param_1 = *param_1 + 1;
 }
 
-s32 func_8017FED4(void) {
-    s32 v1 = ((s32 (*)(void))func_8017FF08)();
+s32 func_8017FED4(short *a0, Blk16_956C *a1, int a2) {
+    s32 v1 = func_8017FF08(a0, a1, a2);
     if (v1 != 0) {
         ((Unkstruct_8011DB30 *)v1)->unk30.i.hi.s = 1;
     }

@@ -293,7 +293,7 @@ void func_8018281C(int param_1)
             }
             goto do_default;
         case 5:
-            ((void (*)(int))func_80182968)(param_1);
+            func_80182968(param_1);
             break;
         case 4:
         case 6:
@@ -316,8 +316,8 @@ void func_8018281C(int param_1)
 #include "../shared/ov/cls_93666547fd3c.h"
 #undef SHARED_FN
 
-void func_80182968(void) {
-    KR_AS(void, func_80182988)();
+void func_80182968(int a0) {
+    func_80182988(a0);
 }
 
 // @class: loose-typing

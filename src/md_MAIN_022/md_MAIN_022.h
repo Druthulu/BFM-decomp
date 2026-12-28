@@ -55,7 +55,7 @@ extern void guess_SetWaitTimer_2(void *, s32);
 extern s32 guess_TickWaitTimer_2(void *);
 extern void guess_SetState(Unkstruct_80126B58 *, s16);
 extern void guess_PlaySoundUnlessSkipped(s32);
-extern void guess_ObjRotTransSV(Unkstruct_80126B58 *);
+extern void guess_ObjRotTransSV(Unkstruct_80126B58 *, SVECTOR *, SVECTOR *);
 extern void func_8014B2F8(void);
 extern Unkstruct_8011D030 *func_8014C050(void *, s32);
 extern Ent_80164930_80164930 *func_8014C088(void *, s32);

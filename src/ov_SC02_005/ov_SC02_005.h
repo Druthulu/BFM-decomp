@@ -1110,7 +1110,7 @@ extern void func_8018C204(void *);
 extern void func_8018C2B0(u8 *, s8);
 extern void func_8018C394(s32 *);
 extern void func_8018C3C4(Unkstruct_801202A0 *);
-extern void func_8018C3EC(void);
+extern void func_8018C3EC(Unkstruct_801202A0 *);
 extern void func_8018D43C(void);
 extern void func_8018D488(void);
 extern void func_8018DEB8(s16);

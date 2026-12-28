@@ -290,11 +290,11 @@ void func_80180200(void *a0) {
         } else {
             sp.z = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u + 0xC0;
         }
-        KR_AS(void, func_801803F0)(a0, &sp);
+        func_801803F0(a0, &sp);
         ret = rand();
         i++;
         sp.x = (((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + 0x80) + (ret & 0x1F);
-        KR_AS(void, func_801803F0)(a0, &sp);
+        func_801803F0(a0, &sp);
         var_s1 += 0x20;
     }
 }
@@ -314,14 +314,14 @@ void func_801802E4(void *a0) {
     } else {
         sp.z = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u + (rand() % 0x140) - 0xA0;
     }
-    KR_AS(void, func_801803F0)(a0, &sp);
+    func_801803F0(a0, &sp);
 }
 
-void func_801803F0() {
+void func_801803F0(s32 a0, SVECTOR *a1) {
     u8 *rec;
     s32 r;
 
-    rec = KR_AS(u8 *, func_801290DC)(0x22);
+    rec = func_801290DC(0x22, a1);
     if (rec != NULL) {
         ((Unkstruct_8011DB30 *)rec)->unk34.val.s = 0x4000;
         r = rand();

@@ -91,6 +91,13 @@ requirements-python.txt:21). gcc cites are file:line in tools/reference/gcc-2.7.
   $sp+16 (C0584; mips.h:1785 ACCUMULATE_OUTGOING_ARGS, 1809-1828). Site arity = highest set argument index + 1. Per
   callee class: min and max over its sites. An argument-register copy in the `jal`'s own delay slot is a setup for that
   call (C0284).
+- Site proof (3.45 T45, `args.sites_proven`, `args.sites_weak`): per argument register $a_k, the credited sites that set it.
+  Proven: some write of $a_k since entry or the previous call event reaches this call, no path from that write reads it, and
+  this is the only call event it reaches. gcc 2.7.2 -O2 deletes a dead register write, so it can only be an argument. The
+  last condition is there because a branch's delay slot can hold the other path's instruction (reorg.c
+  fill_eager_delay_slots): on this path the register is set for nobody. An unresolved jump or a path out of the body on the
+  way also ends the proof. Weak: set on every path, but not proven (the value is also read, or a second call shares it).
+  A register still holding the caller's own incoming argument is neither.
 - DImode and double arguments start on an even register (mips.c:2890-2891, 2925-2928); function_arg_partial_nregs
   disagrees at arg_words 3 (mips.c:3017-3023): the asm decides, the census reports registers only.
 - Struct returns (pcc, calls.c:919-921, toplev.c:328-334) put the hidden pointer in $a0: the census reports it as
@@ -163,7 +170,7 @@ sig rows that split one function (a fragment whose epilogue reads its parent's f
 ## Comparison (3.44 T4)
 
 `--compare` sets the C beside the census: every definition and `extern` declaration in a linked TU is joined to its
-census class and checked against eight rules. It reads `build/sig_evidence/census.jsonl` and needs no ROM bytes outside
+census class and checked against nine rules. It reads `build/sig_evidence/census.jsonl` and needs no ROM bytes outside
 build/ (R74).
 
 ```
@@ -189,6 +196,8 @@ Sony's library in main, whose ELF symbols are sizeless or absolute (`T LoadImage
 - `args.through` [[k, call cite, callee vaddr]] (only on rows that have one): an incoming $a_k the body never reads itself but
   leaves unwritten at a call or tail jump whose callee reads it, to the least fixed point. A varargs callee's reads from its
   first spilled register on (never word 0) are the home-area spill and prove nothing. `args.read` and `arity_lb` are unchanged.
+- `args.sites_proven`, `args.sites_weak` {k: [sites, cite]} (only on rows that have one; see Argument evidence): the cite is the
+  least site's unread write (proven) or its call (weak).
 
 Inputs and the join:
 - TUs: per binary B, `build/src/*.d` (main, top level) or `build/src/<B>/*.d`. A TU's files are the `src/` and `include/`
@@ -222,12 +231,18 @@ Rules (a row per (binary, definition site) or per (binary, declaration line)):
 | DECL-ARITY | non-`()` declaration whose `arity()` (`(void)` = 0) != the definition's (K&R: names); varargs definition only when fewer than its named count | both arities | C0508, C0581 |
 | DECL-PARAM | (3.45 T8, outcome R179) per placed declaration/definition pair, each position i < min(arity) (stops at `...`; function-pointer params, K&R by-value params (promoted, untypeable) and ambiguous type names skipped and counted): `two types` = both sides struct/union and the resolved type or pointer depth differs; `word vs struct` = one side a struct/union pointer, the other a non-pointer integer/enum. Resolution (`ptypes`, struct_twins' type universe: type_census `walk_file` of the canonical headers and `include/`): typedef names, tags (`Foo` == `struct Foo`), pointer typedefs, alias chains; a name with two resolutions is ambiguous; scalars via `norm_ret`. A struct vs `void *` / a scalar pointer is no row: counted `DECL-PARAM not compared: struct vs void*/scalar-pointer` (anything else against a struct, e.g. by value vs a word: `... struct vs other`) | the census `args.read` entry of the definition's argument word of i (the callee's read of `$a<i>` / its slot), else null | R179, docs/ops/p345-t2-struct-merge-evidence.md |
 | DECL-SHORT | (3.45 T45) placed declaration, not `()` and not varargs, of a callee with no placed C definition, whose argument words (counted as ARG-OVER's, the hidden struct-return word included) are fewer than the callee reads: `args.read` without a varargs spill, plus `args.through`; by-value struct parameter skipped and counted | the highest word's read, or the call that passes it on | mips.h:1881-1886, C0508 |
+| ARG-THROUGH | (3.45 T45) placed definition, not varargs, whose words are fewer than an `args.through` read needs (it only forwards the register), where `args.sites_proven` has at least one site for such a register; a by-value struct return is skipped as in ARG-OVER | the proving site's write of the highest proven word; `through` = the forwarding call | mips.h:1881-1886; main 0x80013450 |
 
 Unplaced, counted by reason and never guessed: file in no TU, file missing, name not in the symtab, name has several
 addresses, definition address outside own image, address in no class, >1 class (OUTSIDE-STACK), SHARED_FN header not in
 the TU. Placed declarations whose callee has no placed C definition (INCLUDE_ASM) feed RET-VOID-READ, DECL-EMPTY and DECL-SHORT.
-A definition with fewer words than a nested callee reads through it is counted, not ruled (compare.txt, `definitions with fewer
-words than a nested callee reads through them`: 310 names, 3.45 T45): the short call inside it is the original's own.
+A definition with fewer words than a nested callee reads through it, where no site proves the argument, is counted, not ruled
+(compare.txt, `definitions with fewer words than a nested callee reads through them`: 273 names, 3.45 T45): the short call
+inside it may be the original's own and stays a K&R call. The names a caller sets the register for without proof are printed
+there first (1: docs/evidence/3.45/t45/through-weak.tsv).
+How to correct an ARG-THROUGH row: give the definition every word up to the highest one read, typed as the callee takes them;
+one prototype in the headers; plain calls inside and at the callers. A caller that sets nothing passes its own parameter when
+that parameter is still in the register, else it is a `KR_AS` call with its row.
 Known blind spot: a by-value parameter of an anonymous-struct typedef (`typedef struct {...} SVECTOR;`) is not in
 argcheck's typedef map, so it counts as one word.
 
@@ -235,7 +250,7 @@ Outputs:
 - `compare.jsonl`: one row per disagreement, sorted (rule, binary, vaddr, def_file, decl_file, name), keys sorted. Fields:
   rule, binary (the C's binary), owner (the instance's binary), vaddr, h, name, def_file `path:line`, bind_tu, def_ret,
   decl_file, decl_text, decl_ret, kr_marked, cite, objects (TUs including the file in that binary); ARG-OVER: arity_lb,
-  def_words, def_params; DECL-SHORT: decl_words, reads; DECL-ARITY: decl_args, def_args, def_params; DECL-PARAM: those + i, decl_param, def_param,
+  def_words, def_params; DECL-SHORT: decl_words, reads; ARG-THROUGH: def_words, def_params, reads, through, callee, sites {k: proven sites}, n_sites; DECL-ARITY: decl_args, def_args, def_params; DECL-PARAM: those + i, decl_param, def_param,
   sub (`two types` | `word vs struct`); RET-VOID-READ: tail.
 - `compare.txt` (also printed): per rule rows, functions (classes), names, def sites, declaration lines, files, objects,
   and RETURN-LIE rows of config/dedup_exceptions.tsv whose h_exact is a touched class. Then the coverage block: files, TUs,
@@ -261,8 +276,8 @@ census decoder and `cite()`, compared whitespace-normalized: a mismatch, an unkn
 or a row with no cites is a failed cite; (b) a row is used when a current disagreement matches it: `name` == callee,
 `def_file` path or `bind_tu` == def_file, rule == kind; an unmatched row is an unused row; (c) a disagreement matched by
 no row is unledgered. Prints the three counts (unledgered per rule) and the first 20 of each; since 3.44 T14 also one line
-`unledgered by rule: RET-VOID-READ n RET-NONE n DECL-RET n DECL-EMPTY n ARG-OVER n DECL-ARITY n DECL-PARAM n DECL-SHORT n` (every rule,
-this order; DECL-PARAM since 3.45 T8, DECL-SHORT since T45),
+`unledgered by rule: RET-VOID-READ n RET-NONE n DECL-RET n DECL-EMPTY n ARG-OVER n DECL-ARITY n DECL-PARAM n DECL-SHORT n ARG-THROUGH n` (every rule,
+this order; DECL-PARAM since 3.45 T8, DECL-SHORT and ARG-THROUGH since T45),
 which `tools/readability_progress.py --snapshot` parses. Exit 1 on any failed cite,
 unused row or unledgered disagreement, else 0. Gated in `make tools-health` since 3.44 T9 (see "The gate" below).
 def_file `-` (3.44 T6) = no C definition (asm-only callee): the row matches a disagreement of its callee+kind whose

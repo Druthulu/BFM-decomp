@@ -668,9 +668,9 @@ void func_801A10B0(Unkstruct_801202A0 *a0) {
  *     asm-label alias `aD_80126B78` instead because it has no local; here the
  *     local supplies the pointer, so the canon array spelling is correct.
  *
- *  4. func_8012CBCC and func_8012A8E8 are called through the TU's house
+ *  4. func_8012CBCC is called through the TU's house
  *     fn-ptr cast (`((s32 (*)(s32))f)(x)`), because the TU canon / fleet canon
- *     spell them `void func_8012CBCC(s32)` and `void func_8012A8E8(void)`.
+ *     spell it `void func_8012CBCC(s32)` (func_8012A8E8 too, until its parameter was declared: 3.45 T45).
  *     Byte-neutral: gcc-2.7.2 folds the constant address back to a `jal`.
  *     func_8012A8E8 DOES take arg0 here — the target's `jal func_8012A8E8`
  *     delay slot holds a real `addu $a0,$s1,$zero` argument set-up, not a
@@ -712,7 +712,7 @@ void func_801A10B0(Unkstruct_801202A0 *a0) {
  * guess_g_PlayerModelPtr:895, func_80135888:3042, guess_SetPlayerHit:3043, D_800D3918:3035,
  * D_801A68F4:3036, guess_g_BoxHitNormalX:3037.  Only func_8012A8E8 and func_801830D8 are
  * absent from the TU; both take the card's fleet-modal spelling
- * (`void func_8012A8E8(void)` n=1456, `void func_801830D8(void *)` n=3).
+ * (`void func_8012A8E8(void)` n=1456, then; `void func_801830D8(void *)` n=3).
  */
 
 extern s32 guess_g_PlayerModelPtr[]; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
@@ -745,7 +745,7 @@ void func_801A1120(Unkstruct_801202A0 *arg0) {
 
     case 2:
         if (guess_TickWaitTimer(arg0) != 0) {
-            ((void (*)(void *))func_8012A8E8)(arg0);
+            func_8012A8E8(arg0);
             arg0->unk34 += 1;
         }
         /* fallthrough */

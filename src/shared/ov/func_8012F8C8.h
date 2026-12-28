@@ -6,5 +6,5 @@ void func_8012F8C8(int param_1)
     if (*(u32 *)(param_1 + 0xB4) & 128) {
         func_80131170(param_1, engData_8017EF84, 0xB);
     }
-    KR_AS(s32, guess_CallActorEventHandler)(param_1, 22);
+    guess_CallActorEventHandler(param_1, 22);
 }

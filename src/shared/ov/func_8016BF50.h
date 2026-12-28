@@ -12,6 +12,6 @@ void guess_UpdateAttachedPos(Unkstruct_8011D030 *param)
     buf[0] = param->unk10.i.hi.u;
     buf[1] = param->unk14.i.hi.u;
     buf[2] = param->unk18.i.hi.u;
-    ((void (*)(s32, void *, void *))guess_ObjRotTransSV)(arg, buf, buf);
+    guess_ObjRotTransSV(arg, buf, buf);
     ((void (*)(void *, s32))func_80015954)(buf, (u8 *)param + 4);
 }

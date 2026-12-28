@@ -30,9 +30,8 @@ typedef void (*Handler)(struct Entry_8016E95C *);
  *
  * Decls follow the TU's house spellings; func_801831E0/func_80183174/func_80183CA4/
  * func_80185628 are declared UNPROTOTYPED exactly as this TU already does at TU:5202/5659/
- * 5929/6841 — func_80183174 is DEFINED later in the TU with one parameter but the target
- * passes $a1 = 1 (it forwards the mode to func_801831E0), so a prototyped 2-arg extern here
- * would be `conflicting types` against TU:5661.
+ * 5929/6841 — the target passes $a1 = 1 to func_80183174, which forwards the mode to
+ * func_801831E0: its definition takes both parameters since 3.45 T45.
  *
  * Verified: match_one 331/331 closeness 0, and tools/reloc_verify.py resolves all 36 jal
  * callees, 16 %hi/%lo addresses and 13 internal j destinations (0 mismatches).
@@ -153,7 +152,7 @@ void func_801813BC(s32 a0) {
             ((Unkstruct_801202A0 *)a0)->unk34 += 1;
             guess_RequestSound(0x7A8, 0);
         }
-        KR_AS(void, func_80183174)(a0, 1);
+        func_80183174(a0, 1);
         break;
     case 6:
         if (guess_TickWaitTimer(a0) != 0) {
@@ -161,18 +160,18 @@ void func_801813BC(s32 a0) {
             ((Unkstruct_801202A0 *)a0)->unk34 = 5;
             ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = *(u16 *)((u8 *)((Unkstruct_801202A0 *)a0)->unk78 + 2);
         }
-        KR_AS(void, func_80183174)(a0, 1);
+        func_80183174(a0, 1);
         break;
     case 7:
         if (func_80183CA4(a0) & 0x2000) {
             ((Unkstruct_801202A0 *)a0)->unk1C = 0x18;
             ((Unkstruct_801202A0 *)a0)->unk34 += 1;
         }
-        KR_AS(void, func_80183174)(a0, 1);
+        func_80183174(a0, 1);
         break;
     case 8:
         if (guess_TickWaitTimer(a0) == 0) {
-            KR_AS(void, func_80183174)(a0, 1);
+            func_80183174(a0, 1);
             break;
         }
         ((Unkstruct_801202A0 *)a0)->unk1C = 0x1E;

@@ -1105,7 +1105,7 @@ s32 aF80161208(void *a0) __asm__("func_80161208");
 
 s32 func_801497A8(Unkstruct_80126B58 *a0);
 void func_801599A4(Unkstruct_80126B58 *a0);
-void func_80149864(void);
+void func_80149864(s32 *);
 
 /* guess_TryStartCircleAction: when func_801497A8 sees Circle newly pressed (+0xAC & 0x20) and the action allowed, ends the current state and enters state 0x17; returns 1, else 0
  * Confidence low, xref chain: func_801497A8: +0xAC & 0x20 (Circle) unless state 0x1A or +0x44 & 0x404; then engData_801812A4[state](a0), func_801653B8: guess_SetState(a0, 0x17)

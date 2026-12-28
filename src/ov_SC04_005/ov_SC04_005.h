@@ -433,7 +433,7 @@ extern void func_8012956C(void);
 extern void func_801299C8(s16, s16, Ent_956C *);
 extern s32 func_8012A048(Unkstruct_80126948 *, s32, u8);
 extern void func_8012A100(s8);
-extern void func_8012A8E8(void);
+extern void func_8012A8E8(Unkstruct_801202A0 *);
 extern void func_8012ADE4(Unkstruct_801202A0 *);
 extern void func_8012B0B4(u32 *, int, int);
 extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *, VECTOR *);

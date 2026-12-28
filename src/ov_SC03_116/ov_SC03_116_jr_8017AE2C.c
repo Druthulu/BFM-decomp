@@ -1287,7 +1287,7 @@ void func_80181580(s32 arg0) {
     ptr = D_80197B60 + (((Unkstruct_801202A0 *)arg0)->unk70 * 0x40);
     func_8001CD50(var_s2, ptr);
     guess_BuildCircle12Points(ptr, 0x80);
-    KR_AS(void, func_80181844)(arg0, ptr);
+    func_80181844(arg0, ptr);
     ((Unkstruct_800B5BD8 *)var_s2)->head.unk2C.u = 0xC040;
     CAST_WIDTH(s32, var_s2, 4) |= 0x50000000;
     func_801818B8(arg0);
@@ -1347,7 +1347,7 @@ void func_8018172C(s32 arg0)
     ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u += 0x40;
     func_8001CD50(var_s2, ptr);
     guess_BuildCircle12Points(ptr, 0x80);
-    KR_AS(void, func_80181844)(arg0, ptr);
+    func_80181844(arg0, ptr);
     *(s32 *)(ptr + 0) = 0xF0;
     *(s32 *)(ptr + 4) = 0;
     ((Unkstruct_800B5BD8 *)var_s2)->head.unk2C.u = 0x8040;
@@ -1371,9 +1371,9 @@ void func_801817D8(void *a0) {
     *(s32 *)s0 = t * 63 / 4096 + 0xC0;
 }
 
-    void func_80181844(s32 *a0) {
-        ((Unkstruct_801202A0 *)a0)->unkFC.h = 0;
-        KR_AS(void, func_80181864)();
+    void func_80181844(Unkstruct_801202A0 *a0, s32 *a1) {
+        a0->unkFC.h = 0;
+        func_80181864(a0, a1);
     }
 
 
@@ -1382,6 +1382,8 @@ void func_801817D8(void *a0) {
  * COOKBOOK ESCAPE 4 (matching-cookbook L23505, indexed at cookbook-index.md:15):
  * "(void)-PARAMETERISED DEFINITION + register __asm__("$4") CAPTURE".
  *
+ * SETTLED (3.45 T45): func_80181844 takes and passes on both arguments (its callers set $a1), so both prototypes are
+ * plain two-argument ones now.  Before that:
  * DO NOT 'fix' this signature back to (void *a0, void *a1).  The destination TU
  * src/ov_SC03_116/ov_SC03_116_jr_8017AE2C.c:4785 carries a FILE-SCOPE
  *     extern void func_80181864(void);
@@ -1534,7 +1536,7 @@ void func_80181B88(s32 a0) {
         sp10[2] = ((Unkstruct_801202A0 *)s0)->unkC.i.hi.u;
         sp10[1] -= 0x10;
         func_80143BDC(sp10);
-        func_8018232C((s16 *)(s32)((Unkstruct_801202A0 *)s0)->unk70);
+        func_8018232C(((Unkstruct_801202A0 *)s0)->unk70);
         guess_FreeActor((void *)s0);
     }
 }
@@ -1748,8 +1750,8 @@ void func_801822A0(void) {
     }
 }
 
-    void func_8018232C(void) {
-        KR_AS(void, func_8013B7AC)();
+    void func_8018232C(s32 a0) {
+        func_8013B7AC(a0);
     }
 
 void func_8018234C(void) {

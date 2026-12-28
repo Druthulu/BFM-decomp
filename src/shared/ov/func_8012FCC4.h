@@ -5,7 +5,7 @@ void func_8012FCC4(Unkstruct_801202A0 *param_1) {
     param_1->unkC1 = 8;
     if (v1 & 2) {
         param_1->unkC1 = 1;
-        KR_AS(s32, guess_CallActorEventHandler)(param_1, 3);
+        guess_CallActorEventHandler(param_1, 3);
         return;
     }
     if (v1 & 1) {
@@ -26,8 +26,8 @@ void func_8012FCC4(Unkstruct_801202A0 *param_1) {
         }
         ((void (*)(void *, void *))guess_SetLocalVelocity)(param_1, &engData_8017EF90);
         param_1->unk1C = 0;
-        KR_AS(s32, guess_CallActorEventHandler)(param_1, 0x1C);
+        guess_CallActorEventHandler(param_1, 0x1C);
         return;
     }
-    KR_AS(s32, guess_CallActorEventHandler)(param_1, 0x1C);
+    guess_CallActorEventHandler(param_1, 0x1C);
 }

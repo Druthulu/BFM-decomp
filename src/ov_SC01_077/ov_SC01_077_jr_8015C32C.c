@@ -1255,7 +1255,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
  * Other levers:
  *  - Blk8 struct-assign for the engData_801A3E5C 8-byte copy => lwl/lwr/swl/swr (real-TU-safe; a
  *    memcpy() would lower to `jal memcpy` in-TU, §42a).
- *  - guess_ObjRotTransSV cast to 3-arg (its in-TU DEFINE is 1-arg), like sibling func_80166994.
+ *  - guess_ObjRotTransSV called with 3 args, like sibling func_80166994.
  *  - func_801656D0 kept u8 (its in-TU def) => the +uVar3 use emits the byte zero-extend `andi`.
  *  - if/else polarity matched to the target fall-through (§3): `>=` forms, not `<`.
  *  - ONE register pin: uVar5 -> $v0 (natural return-value reg; the reused v0 temp). PIN FLAGGED

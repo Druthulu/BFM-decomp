@@ -479,8 +479,8 @@ s32 func_800133E4(s16 *a0, s16 *a1) {
     return result[0] + result[1] + result[2];
 }
 
-s32 func_80013450(s32 arg0) {
-    s32 result = KR_AS(s32, func_80013478)();
+s32 func_80013450(s16 *a0, s16 *a1) {
+    s32 result = func_80013478(a0, a1);
     return func_80047D3C(result);
 }
 
@@ -9403,7 +9403,7 @@ void func_8001FC08(Unkstruct_8001C9D0 *obj)
                     if (mode == 0) {
                         func_80057094((GsDOBJ2 *)&L, otp, 0, (u32 *)ot);
                     } else if (mode == 5) {
-                        KR_AS(void, func_800243EC)((s32)&L, (s32)otp, 0);
+                        func_800243EC((GsDOBJ2 *)&L, (GsOT *)otp, 0);
                     }
                 }
                 if (L.lp != 0) {
@@ -9461,7 +9461,7 @@ void func_8001FC08(Unkstruct_8001C9D0 *obj)
                         func_80057094((GsDOBJ2 *)&L, otp, 0, (u32 *)ot);
                     } else if (mode == 1) {
                         if (fpc < 2) {
-                            KR_AS(void, func_80027BF0)((s32)&L, (s32)otp, 0);
+                            func_80027BF0((GsDOBJ5 *)&L, (GsOT *)otp, 0);
                             fpc++;
                         } else {
                             func_80055D40((GsDOBJ5 *)&L, otp, 0, (u32 *)ot);
@@ -9469,7 +9469,7 @@ void func_8001FC08(Unkstruct_8001C9D0 *obj)
                     } else if (mode == 6) {
                         func_800CAE80((s32)&L, (s32)otp, 0);
                     } else if (mode == 5) {
-                        KR_AS(void, func_800243EC)((s32)&L, (s32)otp, 0);
+                        func_800243EC((GsDOBJ2 *)&L, (GsOT *)otp, 0);
                     }
                 }
                 if ((flags & 0x40) == 0 && L.lp != 0) {
@@ -12346,16 +12346,16 @@ void func_800242D0(s32 arg0, u16* arg1, s32 arg2) {
     *(s16*)arg1 = -1;
 }
 
-void func_800243EC(s32 *a0) {
-    s32 v = *a0;
+void func_800243EC(GsDOBJ2 *a0, GsOT *a1, s32 a2) {
+    s32 v = a0->attribute;
 
     D_80078D88[0] = v;
     D_800A2B78 = (v >> 28) & 7;
 
     if (v & 0x40) {
-        KR_AS(void, func_80026D64)();
+        func_80026D64(a0, a1, a2);
     } else {
-        KR_AS(void, func_80024448)();
+        func_80024448(a0, a1, a2);
     }
 }
 
@@ -14026,9 +14026,9 @@ POLY_FT4 *func_800279AC(SrcQ *src, Vtx8 *vb, s32 unused, POLY_FT4 *prim, s32 n, 
     return p;
 }
 
-void func_80027BF0(void)
+void func_80027BF0(GsDOBJ5 *a0, GsOT *a1, s32 a2)
 {
-    func_80027C10();
+    func_80027C10(a0, a1, a2);
 }
 
 void func_80027C10(GsDOBJ5 *a0, GsOT *a1, s32 a2)

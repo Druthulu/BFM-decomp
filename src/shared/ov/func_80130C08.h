@@ -25,14 +25,14 @@ void func_80130C08(Unkstruct_801202A0 *arg0) {
                     func_80131C78(arg0);
                 }
             }
-            KR_AS(s32, guess_CallActorEventHandler)(arg0, 5);
+            guess_CallActorEventHandler(arg0, 5);
         }
         if (!((u32)arg0->unkC4 & 2)) {
             goto mode_38;
         }
     }
-    KR_AS(s32, guess_CallActorEventHandler)(arg0, 5);
+    guess_CallActorEventHandler(arg0, 5);
     return;
 mode_38:
-    KR_AS(s32, guess_CallActorEventHandler)(arg0, 0x38);
+    guess_CallActorEventHandler(arg0, 0x38);
 }

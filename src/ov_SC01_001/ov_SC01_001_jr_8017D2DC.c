@@ -78,11 +78,9 @@ extern s32 guess_g_PlayerTmdList[]; // Names ledger: config/names.tsv guess_g_Pl
 /* ---- shared (resident) callees ------------------------------------------------ */
 
 /* ---- overlay-local callees ---------------------------------------------------- */
-extern void func_8017EBA4(void);      /* §17a-1 PAIR: the TU DEFINES `void func_8017EBA4(void)` (a
-                                   * pass-through: its body calls guess_OpenTextWindow with no args, so
-                                   * $a0 flows straight through).  A `(void *)` prototype here is a
-                                   * hard conflict with that definition; the K&R `()` form is
-                                   * compatible in either order and the CALLS carry the cast. */
+extern void func_8017EBA4(s32);      /* its body passes $a0 on to guess_OpenTextWindow untouched;
+                                   * the callers set it, so the parameter is the original's
+                                   * own (3.45 T45; was `(void)`, with a cast at every call). */
 
 /* ---- scalars ------------------------------------------------------------------ */
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
@@ -144,7 +142,7 @@ void func_8017D2DC(void)
         s32 lim = 0x8A;
         D_801ED9F4++;
         if (lim < D_801ED9F4) {
-            ((void (*)(void *))func_8017EBA4)(D_80188F54);
+            func_8017EBA4((s32)D_80188F54);
             D_801ED9F4 = 0;
             engData_801A585C++;
         }
@@ -160,7 +158,7 @@ void func_8017D2DC(void)
         s32 lim = 0x1E;
         D_801ED9F4++;
         if (lim < D_801ED9F4) {
-            ((void (*)(void *))func_8017EBA4)(D_80188FC0);
+            func_8017EBA4((s32)D_80188FC0);
             D_801ED9F4 = 0;
             engData_801A585C++;
         }
@@ -174,7 +172,7 @@ void func_8017D2DC(void)
         }
         break;
     case 8:
-        ((void (*)(void *))func_8017EBA4)(D_80189018);
+        func_8017EBA4((s32)D_80189018);
         func_8017F1C8(D_801C565C);
         D_801ED9E4 = 0x30;
         D_801ED9F4 = 0;
@@ -193,7 +191,7 @@ void func_8017D2DC(void)
         break;
     case 13:
         func_8017F1C8(D_801C5BC8);
-        ((void (*)(void *))func_8017EBA4)(D_80189064);
+        func_8017EBA4((s32)D_80189064);
         func_80182C10();
         func_80183748(D_80188B34);
         D_801ED9F4 = 0;
@@ -207,7 +205,7 @@ void func_8017D2DC(void)
         break;
     case 15:
         func_8017F1C8(D_801C5E94);
-        ((void (*)(void *))func_8017EBA4)(D_80189088);
+        func_8017EBA4((s32)D_80189088);
         func_8017EC28(0xF);
         D_801ED9F4 = 0;
         engData_801A585C++;
@@ -254,7 +252,7 @@ void func_8017D2DC(void)
         }
         break;
     case 23:
-        ((void (*)(void *))func_8017EBA4)(D_801891A4);
+        func_8017EBA4((s32)D_801891A4);
         D_801ED9F4 = 0;
         engData_801A585C++;
         break;
@@ -308,7 +306,7 @@ void func_8017D2DC(void)
         }
         break;
     case 33:
-        ((void (*)(void *))func_8017EBA4)(D_801890EC);
+        func_8017EBA4((s32)D_801890EC);
         D_801ED9F4 = 0;
         engData_801A585C++;
         break;
@@ -319,7 +317,7 @@ void func_8017D2DC(void)
         }
         break;
     case 35:
-        ((void (*)(void *))func_8017EBA4)(D_80189168);
+        func_8017EBA4((s32)D_80189168);
         D_801ED9F4 = 0;
         engData_801A585C++;
         break;
@@ -345,7 +343,7 @@ void func_8017D2DC(void)
     case 39:
         func_8017F1C8(D_801C62A4);
         func_8017EC28(4);
-        ((void (*)(void *))func_8017EBA4)(D_80189208);
+        func_8017EBA4((s32)D_80189208);
         D_801ED9F4 = 0;
         engData_801A585C++;
         break;
@@ -465,7 +463,7 @@ void func_8017D2DC(void)
             func_80016450(*(u8 *)&D_801ED9E4, 0);
             D_801ED9E4 -= 4;
             if (D_801ED9E4 < 0) {
-                ((void (*)(void *))func_8017EBA4)(D_8018922C);
+                func_8017EBA4((s32)D_8018922C);
                 D_801EDA3C = 0;
                 D_801EDA40 = 0;
                 D_801F3034++;
@@ -474,7 +472,7 @@ void func_8017D2DC(void)
         case 1:
             if (func_8017EC18() == 0) {
                 func_8017F1C8(D_801CC914);
-                ((void (*)(void *))func_8017EBA4)(D_80189264);
+                func_8017EBA4((s32)D_80189264);
                 func_801831EC();
                 D_801F3034++;
             }
@@ -490,7 +488,7 @@ void func_8017D2DC(void)
         break;
     case 49:
         func_8017F1C8(D_801CC940);
-        ((void (*)(void *))func_8017EBA4)(D_8018928C);
+        func_8017EBA4((s32)D_8018928C);
         D_801ED9F4 = 0;
         engData_801A585C++;
         break;
@@ -521,7 +519,7 @@ void func_8017D2DC(void)
         }
         break;
     case 55:
-        ((void (*)(void *))func_8017EBA4)(D_801892D4);
+        func_8017EBA4((s32)D_801892D4);
         D_801ED9F4 = 0;
         engData_801A585C++;
         break;
@@ -554,7 +552,7 @@ void func_8017D2DC(void)
     case 61:
         func_8017F1C8(D_801CD7F8);
         func_8017EC28(0x3031);
-        ((void (*)(void *))func_8017EBA4)(D_80189318);
+        func_8017EBA4((s32)D_80189318);
         func_80182B68(2);
         D_801ED9F4 = 0;
         engData_801A585C++;
@@ -566,7 +564,7 @@ void func_8017D2DC(void)
         }
         break;
     case 63:
-        ((void (*)(void *))func_8017EBA4)(D_801893A0);
+        func_8017EBA4((s32)D_801893A0);
         func_8017EC28(0x30B);
         D_801ED9F4 = 0;
         engData_801A585C++;
@@ -580,7 +578,7 @@ void func_8017D2DC(void)
         break;
     case 65:
         func_80182B68(3);
-        ((void (*)(void *))func_8017EBA4)(D_801893C8);
+        func_8017EBA4((s32)D_801893C8);
         func_8017EC28(0x3131);
         D_801F3034 = 0;
         D_801ED9F4 = 0;
@@ -613,7 +611,7 @@ void func_8017D2DC(void)
         switch (D_801F3034) {
         case 0:
             func_8017F1C8(D_801CD824);
-            ((void (*)(void *))func_8017EBA4)(D_80189420);
+            func_8017EBA4((s32)D_80189420);
             func_8017EC28(0x10);
             func_80182C10();
             D_801F3034++;
@@ -649,7 +647,7 @@ void func_8017D2DC(void)
     }
     case 69:
         func_8017F1C8(D_801CDBA8);
-        ((void (*)(void *))func_8017EBA4)(D_80189458);
+        func_8017EBA4((s32)D_80189458);
         func_8017EC28(0x3636);
         D_801ED9F4 = 0;
         engData_801A585C++;
@@ -664,7 +662,7 @@ void func_8017D2DC(void)
     case 71:
         func_8017F1C8(D_801CDBD4);
         func_80182BD0(0);
-        ((void (*)(void *))func_8017EBA4)(D_801894C0);
+        func_8017EBA4((s32)D_801894C0);
         D_801ED9E4 = 0x64;
         D_801ED9E8 = 0x28;
         D_801ED9F4 = 0;
@@ -688,7 +686,7 @@ void func_8017D2DC(void)
     case 73:
         func_8017F1C8(D_801CE38C);
         func_8017EC28(0x38A);
-        ((void (*)(void *))func_8017EBA4)(D_80189524);
+        func_8017EBA4((s32)D_80189524);
         D_801ED9F4 = 0;
         engData_801A585C++;
         break;
@@ -701,7 +699,7 @@ void func_8017D2DC(void)
     case 75:
         func_8017F1C8(D_801CE3B8);
         func_8017EC28(0x38B);
-        ((void (*)(void *))func_8017EBA4)(D_8018957C);
+        func_8017EBA4((s32)D_8018957C);
         D_801ED9F4 = 0;
         engData_801A585C++;
         break;
@@ -714,7 +712,7 @@ void func_8017D2DC(void)
     case 77:
         func_8017F1C8(D_801CE3E4);
         func_8017EC28(0x3939);
-        ((void (*)(void *))func_8017EBA4)(D_801895B8);
+        func_8017EBA4((s32)D_801895B8);
         D_801ED9F4 = 0;
         engData_801A585C++;
         break;
@@ -727,7 +725,7 @@ void func_8017D2DC(void)
         break;
     case 79:
         func_8017F1C8(D_801CE410);
-        ((void (*)(void *))func_8017EBA4)(D_80189618);
+        func_8017EBA4((s32)D_80189618);
         D_801ED9F4 = 0;
         engData_801A585C++;
         break;
@@ -740,7 +738,7 @@ void func_8017D2DC(void)
     case 81:
         func_8017F1C8(D_801CE43C);
         func_8017EC28(0x4141);
-        ((void (*)(void *))func_8017EBA4)(D_80189678);
+        func_8017EBA4((s32)D_80189678);
         D_801ED9F4 = 0;
         engData_801A585C++;
         break;
@@ -754,7 +752,7 @@ void func_8017D2DC(void)
         func_8017F1C8(D_801CE468);
         func_80182B9C(1);
         func_8017EC28(0x4242);
-        ((void (*)(void *))func_8017EBA4)(D_801896D8);
+        func_8017EBA4((s32)D_801896D8);
         D_801ED9F4 = 0;
         engData_801A585C++;
         break;
@@ -797,7 +795,7 @@ void func_8017D2DC(void)
         break;
     case 91:
         func_8017F1C8(D_801CE494);
-        ((void (*)(void *))func_8017EBA4)(D_80189758);
+        func_8017EBA4((s32)D_80189758);
         func_8017EC28(0x4747);
         D_801ED9F4 = 0;
         engData_801A585C++;
@@ -806,7 +804,7 @@ void func_8017D2DC(void)
         if (func_8017EC18() == 0) {
             func_8017EC28(0x4848);
             func_8017F1C8(D_801CE4C0);
-            ((void (*)(void *))func_8017EBA4)(D_80189874);
+            func_8017EBA4((s32)D_80189874);
             D_801ED9F4 = 0;
             engData_801A585C++;
         }
@@ -835,7 +833,7 @@ void func_8017D2DC(void)
             s32 lim = 0x3C;
             D_801ED9F4++;
             if (lim < D_801ED9F4) {
-                ((void (*)(void *))func_8017EBA4)(D_801898F8);
+                func_8017EBA4((s32)D_801898F8);
                 D_801ED9F4 = 0;
                 engData_801A585C++;
             }
@@ -850,7 +848,7 @@ void func_8017D2DC(void)
     case 97:
         if (func_8017EC18() == 0) {
             func_8017F1C8(D_801CE544);
-            ((void (*)(void *))func_8017EBA4)(D_8018996C);
+            func_8017EBA4((s32)D_8018996C);
             func_8017EC28(0x5151);
             D_801ED9E4 = 0xAA;
             D_801ED9E8 = 0x12C;
@@ -875,7 +873,7 @@ void func_8017D2DC(void)
     case 99:
         D_801ED9F0 = 1;
         func_80182B9C(0);
-        ((void (*)(void *))func_8017EBA4)(D_80189A18);
+        func_8017EBA4((s32)D_80189A18);
         func_8017EC28(0x5252);
         D_801ED9E4 = 0x13;
         D_801ED9F4 = 0;
@@ -894,7 +892,7 @@ void func_8017D2DC(void)
     case 101:
         func_8017F1C8(D_801CF700);
         func_8017EC28(0x53A);
-        ((void (*)(void *))func_8017EBA4)(D_80189A58);
+        func_8017EBA4((s32)D_80189A58);
         D_801ED9F4 = 0;
         engData_801A585C++;
         break;
@@ -907,7 +905,7 @@ void func_8017D2DC(void)
     case 103:
         func_8017F1C8(D_801CF72C);
         func_8017EC28(0x53B);
-        ((void (*)(void *))func_8017EBA4)(D_80189B34);
+        func_8017EBA4((s32)D_80189B34);
         D_801ED9F4 = 0;
         engData_801A585C++;
         break;
@@ -919,7 +917,7 @@ void func_8017D2DC(void)
         break;
     case 105:
         func_8017F1C8(D_801CF758);
-        ((void (*)(void *))func_8017EBA4)(D_80189B64);
+        func_8017EBA4((s32)D_80189B64);
         func_8017EC28(0x53C);
         D_801ED9E4 = 0;
         D_801ED9F4 = 0;
@@ -956,7 +954,7 @@ void func_8017D2DC(void)
     case 107:
         func_8017F1C8(D_801CF784);
         func_8017EC28(0x5555);
-        ((void (*)(void *))func_8017EBA4)(D_80189BD4);
+        func_8017EBA4((s32)D_80189BD4);
         D_801ED9F4 = 0;
         D_801ED9E4 = 0x59;
         engData_801A585C++;
@@ -974,7 +972,7 @@ void func_8017D2DC(void)
     case 109:
         func_8017F1C8(D_801CF7B0);
         func_8017EC28(0x5656);
-        ((void (*)(void *))func_8017EBA4)(D_80189C28);
+        func_8017EBA4((s32)D_80189C28);
         func_80182C10();
         D_801ED9F4 = 0;
         engData_801A585C++;
@@ -988,7 +986,7 @@ void func_8017D2DC(void)
     case 111:
         func_8017F1C8(D_801CFCAC);
         func_8017EC28(0x57A);
-        ((void (*)(void *))func_8017EBA4)(D_80189C54);
+        func_8017EBA4((s32)D_80189C54);
         D_801ED9F4 = 0;
         engData_801A585C++;
         break;
@@ -1000,7 +998,7 @@ void func_8017D2DC(void)
         break;
     case 113:
         func_8017F1C8(D_801D113C);
-        ((void (*)(void *))func_8017EBA4)(D_80189D2C);
+        func_8017EBA4((s32)D_80189D2C);
         D_801ED9E4 = 0x1E;
         D_801ED9F4 = 0;
         engData_801A585C++;
@@ -1021,7 +1019,7 @@ void func_8017D2DC(void)
         if (lim < D_801ED9F4) {
             func_8017F1C8(D_801D1938);
             func_8017EC28(0x5858);
-            ((void (*)(void *))func_8017EBA4)(D_80189D6C);
+            func_8017EBA4((s32)D_80189D6C);
             D_801ED9F4 = 0;
             engData_801A585C++;
         }
@@ -1037,7 +1035,7 @@ void func_8017D2DC(void)
         func_8017F1C8(D_801D2470);
         func_8017EC28(0x5959);
         func_80182BD0(3);
-        ((void (*)(void *))func_8017EBA4)(D_80189DDC);
+        func_8017EBA4((s32)D_80189DDC);
         D_801ED9F4 = 0;
         engData_801A585C++;
         break;
@@ -1048,7 +1046,7 @@ void func_8017D2DC(void)
         }
         break;
     case 119:
-        ((void (*)(void *))func_8017EBA4)(D_80189E4C);
+        func_8017EBA4((s32)D_80189E4C);
         func_8017F1C8(D_801D2534);
         func_80182C10();
         func_8017EC28(0x6060);
@@ -1062,7 +1060,7 @@ void func_8017D2DC(void)
         }
         break;
     case 121:
-        ((void (*)(void *))func_8017EBA4)(D_80189E8C);
+        func_8017EBA4((s32)D_80189E8C);
         D_801ED9F4 = 0;
         engData_801A585C++;
         break;
@@ -1085,8 +1083,8 @@ void func_8017D2DC(void)
     func_80182D04(D_801ED9F0);
 }
 
-void func_8017EBA4(void) {
-    D_801EDA20 = (void *)((s32 (*)(void))guess_OpenTextWindow)();
+void func_8017EBA4(s32 a0) {
+    D_801EDA20 = (void *)guess_OpenTextWindow(a0);
 }
 
 void func_8017EBCC(void)

@@ -742,7 +742,7 @@ void func_8017E424(s32 s0) {
     if (((Unkstruct_8017E634 *)s0)->unk8.s == 0) {
         s1 = ((Unkstruct_8017E634 *)s0)->unk10;
         if (((Unkstruct_80180CD4 *)s1)->unk0 != 0) {
-            KR_AS(void, func_80181120)(0, ((Unkstruct_80180CD4 *)s1)->unk0);
+            func_80181120(0, ((Unkstruct_80180CD4 *)s1)->unk0);
             ((Unkstruct_8017E634 *)s0)->unk8.s = ((Unkstruct_80180CD4 *)s1)->unk4;
             ((Unkstruct_8017E634 *)s0)->unk10 = ((Unkstruct_8017E634 *)s0)->unk10 + 8;
         } else {
@@ -858,7 +858,7 @@ void func_8017E634(void *arg0) {
         if (((Unkstruct_8017E634 *)arg0)->unkE == 0) {
             CAST_ALIAS(s16, arg0, 10) = -1;
         } else {
-            KR_AS(void, func_80181120)(0, *(s32 *)entry);
+            func_80181120(0, *(s32 *)entry);
             ((Unkstruct_8017E634 *)arg0)->unkA.u += 1;
         }
         break;
@@ -917,7 +917,7 @@ void func_8017E838(s32 a0) {
 
     if (v0 != 0) {
         ((void (*)(s32, s32))func_80181048)(a0, (s32)&(*(s32 *)D_80186B50));
-        ((void (*)(s32, s32))func_80181120)(a0, (s32)&(*(s32 *)D_80187E28));
+        func_80181120(a0, (s32)&(*(s32 *)D_80187E28));
         ((void (*)(s32, s32))guess_SetWaitTimer)(a0, 0x1E);
         func_801813CC(a0);
         ((s32 (*)(s32))func_8012AD50)(a0);
@@ -939,7 +939,7 @@ void func_8017E8A4(s32 a0) {
     }
 
     ((void (*)(s32, s32))func_80181048)(a0, (s32)&D_80186AA8);
-    ((void (*)(s32, s32))func_80181120)(a0, (s32)&D_80187D88);
+    func_80181120(a0, (s32)&D_80187D88);
     ((void (*)(s32, s32))func_80181524)(a0, (s32)&D_8018854C);
     func_80180F94(2);
 
@@ -1043,7 +1043,7 @@ void func_8017EB34(s32 a0) {
     func_801813EC((s32)s0);
     func_8018122C((s32)s0, &D_80188AA8);
     ((void (*)(s32, void *))func_80181048)((void *)s0, (void *)&D_80186BC8);
-    ((void (*)(s32, void *))func_80181120)((s32)s0, (void *)&D_80187DA8);
+    func_80181120((s32)s0, (s32)&D_80187DA8);
     func_8012AD50((void *)s0);
 }
 
@@ -1059,7 +1059,7 @@ void func_8017EBCC(s32 a0) {
 
     if (func_80181280(s0) != 0) {
         ((s32 (*)(s32, void *))func_80181048)(s0, (void *)&D_80187C98);
-        ((void (*)(s32, void *))func_80181120)(s0, (void *)&D_80187D88);
+        func_80181120(s0, (s32)&D_80187D88);
         func_80180F94(0x7);
         ((void (*)(s32))func_8012AD50)(s0);
     }
@@ -1226,7 +1226,7 @@ void func_8017EFB8(void* arg0) {
 void func_8017F008(s32 a0) {
     if (guess_TickWaitTimer(a0) != 0) {
         func_8018122C(a0, &D_80188D50);
-        ((void (*)(s32, void *))func_80181120)(a0, &(*(void * *)D_80187E28));
+        func_80181120(a0, (s32)&(*(void * *)D_80187E28));
         ((void (*)(s32, void *))func_80181048)(a0, &D_80186E28);
         func_8012AD50((void *)a0);
     }
@@ -1297,11 +1297,8 @@ void func_8017F1BC(s32 a0)
     void **v1;
 
     if (func_80181334(a0, 0) != 0) {
-        /* func_80181120 is already banked in this TU as `void func_80181120(void)`
-         * (a register-passthrough tail-call wrapper, TU-committed and non-conflictable);
-         * cast-call it here so this call site can pass its real (s32, void*) args
-         * without producing a conflicting declaration in the TU. */
-        ((void (*)(s32, void *))func_80181120)(a0, &D_80187D88);
+        /* func_80181120 passes both arguments on to func_80181140 untouched (3.45 T45; was `(void)` with a cast here). */
+        func_80181120(a0, (s32)&D_80187D88);
         ((void (*)(s32, void *))func_80181048)(a0, &D_80187C98);
 
         fn_ptr = func_801826F0;
@@ -2443,14 +2440,14 @@ s32 func_8018107C(s32 a0, s32 a1, s32 a2) {
 s32 func_801810CC_body(s32 a0, s32 a1, s32 a2) __asm__("func_801810CC");
 s32 func_801810CC_body(s32 a0, s32 a1, s32 a2) {
     if (func_80181384(a0, a2) != 0) {
-        ((void (*)(s32, s32))func_80181120)(a0, a1);
+        func_80181120(a0, a1);
         return 1;
     }
     return 0;
 }
 
-void func_80181120(void) {
-    KR_AS(void, func_80181140)();
+void func_80181120(s32 a0, s32 a1) {
+    func_80181140(a0, a1);
 }
 
 
@@ -3503,7 +3500,7 @@ void func_80182E7C(s32 a0) {
 
 void func_80182EBC(void) {
 
-    ((void (*)(void *, s32))func_8016EFA8)((void *)D_801A34B8, 0x1000000);
+    func_8016EFA8((s32 *)D_801A34B8, 0x1000000);
 }
 
 

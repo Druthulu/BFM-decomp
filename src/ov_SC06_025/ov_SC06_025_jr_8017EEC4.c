@@ -1178,7 +1178,7 @@ void func_80180B7C(s32 a0) {
     s32 p = (s32)&D_80189074;
 
     if (state >= 0x15) {
-        KR_AS(void, func_80181750)(a0, p);
+        func_80181750(a0, p);
         func_80181C74((s32 *)a0, (s32)&D_801A19BC);
         return;
     }
@@ -1186,7 +1186,7 @@ void func_80180B7C(s32 a0) {
     if (state == 0x14) {
         s32 vx;
         s32 vz;
-        KR_AS(void, func_80181750)(a0, p);
+        func_80181750(a0, p);
         vx = (((s32)*(s16 *)p - (s32)CAST_SIGN(s16, a0, 0x6)) << 16) / state;
         vz = (((s32)D_80189078 - (s32)CAST_SIGN(s16, a0, 0xE)) << 16) / state;
         /* velocity triple 0x10/0x14/0x18, then the 0x44/0x48/0x4C triple —
@@ -1205,7 +1205,7 @@ void func_80180B7C(s32 a0) {
             CAST_ALIAS(s16, a0, 0xA) = -0x1EE;
         }
     } else if (state >= 7) {
-        KR_AS(void, func_80181750)(a0, p);
+        func_80181750(a0, p);
         guess_ApplyAccelAndVelocity(a0);
         if (CAST_SIGN(s16, a0, 0xA) >= -0x1ED) {
             CAST_ALIAS(s16, a0, 0xA) = -0x1EE;
@@ -1591,13 +1591,13 @@ void func_80181700(void *a0)
 }
 
 
-void func_80181750(void *a0)
+void func_80181750(void *a0, SVECTOR *a1)
 {
     s32 *p = (s32 *)a0;
     s32 *q1, *q2;
     s32 r, t;
 
-    t = guess_YawToPoint(p + 1);
+    t = guess_YawToPoint((HiLo32 *)(p + 1), a1);
     q1 = *(s32 **)((u8 *)p + 0x20);
     r = guess_GetAngleStepToward(((Unkstruct_8001C9D0 *)q1)->head.unk10.w.unk12.s, t, 4);
     q2 = *(s32 **)((u8 *)p + 0x20);

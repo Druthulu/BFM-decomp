@@ -702,7 +702,7 @@ void func_8017F628(void *a0) {
     r = &D_801870F8[t * 8];
     switch (t) {
     case 0:
-        ((void (*)(void *, void *, void *))guess_ObjRotTransSV)(&guess_g_PlayerActor, r, out);
+        guess_ObjRotTransSV(&guess_g_PlayerActor, r, out);
         func_801290DC(0x56, (u8 *)out);
         break;
     case 1:

@@ -30,7 +30,7 @@ extern s32 D_800D58AC;
 extern void guess_SetAnimScript(s32 *a0, s32 a1);
 extern void func_801519C8(s32 arg0);
 extern void func_80151C54(s32 a0);
-extern void func_801542DC(s32 *a0, s32 a1);
+extern void func_801542DC(Unkstruct_80126B58 *, s32, s32);
 extern void func_8015BDD0(s32 *a0);
 extern void func_80165718(s32 a0);
 extern u8 D_800D46E4[];

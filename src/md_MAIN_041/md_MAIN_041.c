@@ -213,7 +213,7 @@ void func_800CB3BC(Unkstruct_8011D030 *arg0, s16 arg1, s16 arg2, s16 arg3) {
     pos.vz = arg3;
     req.unk20.v1.unk0[1].g = cv;
     req.unk20.v1.unk0[1].r = cv;
-    ((void (*)(s32, void *, void *))guess_ObjRotTransSV)(node, (u8 *)&pos, (u8 *)&pos);
+    guess_ObjRotTransSV(node, (SVECTOR *)&pos, (SVECTOR *)&pos);
     p = D_800CB820;
     i = 0;
 

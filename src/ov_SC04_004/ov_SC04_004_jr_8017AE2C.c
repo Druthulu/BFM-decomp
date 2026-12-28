@@ -754,7 +754,7 @@ void func_8017F228(s32 param_1) {
     }
     iVar1 = guess_TickWaitTimer_2(param_1);
     if ((iVar1 != 0) && (iVar1 = func_8017FBFC((void *)D_801883A8), iVar1 != 0)) {
-        ((void (*)(s32))func_8014ABF0)(0x40);
+        func_8014ABF0(0x40);
         ((void (*)(s32))guess_FreeSmallObject)(param_1);
     }
 }
@@ -1055,7 +1055,7 @@ void func_8017FE48(void *a0) {
     r = &D_80188700[t * 8];
     switch (t) {
     case 0:
-        ((void (*)(void *, void *, void *))guess_ObjRotTransSV)(&guess_g_PlayerActor, r, out);
+        guess_ObjRotTransSV(&guess_g_PlayerActor, r, out);
         func_801290DC(0x56, (u8 *)out);
         break;
     case 1:

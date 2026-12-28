@@ -450,7 +450,7 @@ extern void func_80146074(void);
 extern s32 guess_SpawnObject(s32, void *, s32, s32, s32, s32, s32, s32);
 extern void func_80146F58(s32, s32);
 extern void func_80147364(u16, u16);
-extern void func_80147B18(s32);
+extern void func_80147B18(s32, s32, s32, s32);
 extern int func_80148AFC(Unkstruct_80126B58 *);
 extern s32 func_80148E54(Unkstruct_80126B58 *);
 extern s32 func_80149F2C(Unkstruct_80126B58 *, Unkstruct_801202A0 *);

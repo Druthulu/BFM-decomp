@@ -584,7 +584,7 @@ void func_8017DE80(s32 param_1, s16 param_2)
     pos[3] = 5;
     func_8001382C(param_2, D_80184C74, buf);
     buf[3] = D_80184C80;
-    ret = KR_AS(s32, func_8017FED4)(pos, buf, D_80184C84);
+    ret = func_8017FED4(pos, buf, D_80184C84);
     if (ret != 0) {
         ((RenderHead *)*(s32 *)(ret + 0x20))->unk18.w.unk18.s = 0x124;
     }

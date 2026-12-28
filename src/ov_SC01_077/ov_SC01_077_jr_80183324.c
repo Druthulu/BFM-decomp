@@ -126,7 +126,7 @@ void func_80183324(s32 param_1) {
             }
             goto seq0;
         case 5:
-            ((void (*)(s32))func_80182968)(param_1);
+            func_80182968(param_1);
             break;
         case 4:
         case 6:
@@ -169,7 +169,7 @@ void func_80183324(s32 param_1) {
             }
             goto seq1;
         case 5:
-            ((void (*)(s32))func_80182968)(param_1);
+            func_80182968(param_1);
             break;
         case 4:
         case 6:
@@ -203,7 +203,7 @@ void func_80183324(s32 param_1) {
             }
             goto seq2;
         case 5:
-            ((void (*)(s32))func_80182968)(param_1);
+            func_80182968(param_1);
             break;
         case 4:
         case 6:
@@ -252,7 +252,7 @@ void func_80183324(s32 param_1) {
             }
             goto seq4;
         case 5:
-            ((void (*)(s32))func_80182968)(param_1);
+            func_80182968(param_1);
             break;
         case 4:
         case 6:

@@ -23,5 +23,5 @@ void func_8012F68C(Unkstruct_801202A0 *arg0) {
             func_80131C78(arg0);
         }
     }
-    KR_AS(s32, guess_CallActorEventHandler)(arg0, 5);
+    guess_CallActorEventHandler(arg0, 5);
 }

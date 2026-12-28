@@ -95,7 +95,7 @@ void func_801820DC(int arg0)
                 }
                 break;
             case 5:
-                ((void (*)(int))func_80182968)(arg0);
+                func_80182968(arg0);
                 return;
             case 4:
             case 6:

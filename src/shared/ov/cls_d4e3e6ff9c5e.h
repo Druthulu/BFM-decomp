@@ -2,6 +2,6 @@
 void SHARED_FN(s32 param_1)
 {
     KR_AS(void, func_8016F0E4)();
-    ((void (*)(s32))func_80165770)(param_1);
+    func_80165770(param_1);
     ((void (*)(void))func_80175414)();
 }

@@ -9,11 +9,11 @@ int func_8014FD54(Unkstruct_80126B58 *param_1)
     buf1[0] = 0;
     buf1[1] = 0;
     buf1[2] = 7;
-    ((void (*)(void *, void *, void *))func_80149290)(param_1, buf1, buf1);
+    func_80149290(param_1, buf1, buf1);
     buf2[0] = 0;
     buf2[1] = 0;
     buf2[2] = (short)0xffe8;
-    ((void (*)(void *, void *, void *))func_80149290)(param_1, buf2, buf2);
+    func_80149290(param_1, buf2, buf2);
     ret = func_80133784(1, buf1, (int)buf2);
     if (ret != 0) {
         result = 0;

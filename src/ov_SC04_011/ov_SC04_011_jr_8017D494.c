@@ -474,7 +474,7 @@ void func_8017EF0C(s32 param_1) {
     }
     iVar1 = guess_TickWaitTimer_2(param_1);
     if ((iVar1 != 0) && (iVar1 = func_8017F8E0((void *)D_80193F7C), iVar1 != 0)) {
-        ((void (*)(s32))func_8014ABF0)(0x40);
+        func_8014ABF0(0x40);
         ((void (*)(s32))guess_FreeSmallObject)(param_1);
     }
 }
@@ -7172,7 +7172,7 @@ void func_80189EFC(s32 arg0) {
     arr[0] = ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u + (rand() & 0x3F) - 0x20;
     arr[1] = ((Unkstruct_801202A0 *)arg0)->unk8.i.hi.u - 0x40;
     arr[2] = ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u + (rand() & 0xFF) - 0x80;
-    KR_AS(void, func_80189F6C)(arg0, arr);
+    func_80189F6C(arg0, arr);
 }
 
 
@@ -7183,12 +7183,10 @@ void func_80189EFC(s32 arg0) {
  *   func_801290DC : L6521/L7315   rand : L954/L3182/L7316
  */
 
-void func_80189F6C(void) {
+void func_80189F6C(s32 a0, SVECTOR *a1) {
     s32 s0;
 
-    /* TU prototype is (s32, u8*) but this site sets up only $a0=0x22 —
-     * §165-15/§17a-1 call-site cast keeps the bare jal. */
-    s0 = (s32)((u8 *(*)(s32))func_801290DC)(0x22);
+    s0 = (s32)func_801290DC(0x22, a1);
     if (s0 == 0) {
         return;
     }
@@ -9309,7 +9307,7 @@ void func_8018D1F0(void *a0) {
     r = &D_80194CEC[t * 8];
     switch (t) {
     case 0:
-        ((void (*)(void *, void *, void *))guess_ObjRotTransSV)(&guess_g_PlayerActor, r, out);
+        guess_ObjRotTransSV(&guess_g_PlayerActor, r, out);
         func_801290DC(0x56, (u8 *)out);
         break;
     case 1:

@@ -388,6 +388,30 @@ def analyze(words, start, img_base, img_data):
             stack.extend(succ[m])
         return first, terms
 
+    @functools.lru_cache(None)
+    def only_call(m, k):
+        """3.45 T45 ARG-THROUGH: the one call event (ds index) the write of $a_k by m can reach, when nothing reads it on any path;
+        else None. A write that also reaches a second call or a read is no proof: reorg fills a branch's delay slot from the
+        branch target (reorg.c fill_eager_delay_slots), so on the other path the register is set for nobody."""
+        bit, hit, seen, stack = 1 << (A0 + k), set(), set(), [m] if m in call_ds else list(succ[m])
+        while stack:
+            q = stack.pop()
+            if q in (LEAVE, UNRES):
+                return None
+            if q < 0 or q in seen:
+                continue
+            seen.add(q)
+            if q != m or m not in call_ds:                          # m in the call's own delay slot: its reads precede its write
+                if ins[q].reads & bit:
+                    return None
+                if ins[q].writes & bit:
+                    continue
+            if q in call_ds:
+                hit.add(q)
+                continue
+            stack.extend(succ[q])
+        return hit.pop() if len(hit) == 1 else None
+
     out_sites = []
     for d, si in sorted(call_ds.items()):
         c, kind, t = sites[si]
@@ -420,7 +444,14 @@ def analyze(words, start, img_base, img_data):
                 cls = {narrow(m, A0 + k) for m in pre[1 + k]}
                 if len(cls) == 1 and None not in cls:
                     widths[k] = cls.pop()
-        out_sites.append([c, kind, t, oc, setup.bit_length(), widths])
+        proof = {}                                      # 3.45 T45: {k: the unread write | None = set, but no proof}
+        for k in range(4):
+            ws = [m for m in (pre[1 + k] if pre is not None else ()) if m >= 0 and only_call(m, k) == d]
+            if ws:
+                proof[k] = min(ws)
+            elif setup >> k & 1:
+                proof[k] = None
+        out_sites.append([c, kind, t, oc, setup.bit_length(), widths, proof])
 
     exits = []
     for c in rets:
@@ -867,7 +898,8 @@ def census(fleet, measured, jobs):
     # sites, per caller instance
     S = collections.Counter()
     agg = {h: {"direct": 0, "read": [], "reads": collections.Counter(), "ret64": False, "tail": set(),
-               "reasons": set(), "ar": [], "sw": collections.defaultdict(collections.Counter)} for h in order}
+               "reasons": set(), "ar": [], "sw": collections.defaultdict(collections.Counter),
+               "proven": collections.defaultdict(list), "weak": collections.defaultdict(list)} for h in order}
     for h in order:
         r = res[h]
         S["jump tables resolved (classes)"] += r["tabs"][0]
@@ -877,7 +909,7 @@ def census(fleet, measured, jobs):
             if b not in measured:
                 continue
             st = bins[b]["stack"]
-            for c, kind, t, oc, arity, widths in r["sites"]:
+            for c, kind, t, oc, arity, widths, proof in r["sites"]:
                 S["sites"] += 1
                 S[f"sites {kind}"] += 1
                 if kind == "jalr":
@@ -916,6 +948,8 @@ def census(fleet, measured, jobs):
                 A["ar"].append(arity)
                 for k, wc in widths.items():
                     A["sw"][k][wc] += 1
+                for k, m in proof.items():
+                    A["weak" if m is None else "proven"][k].append((b, va + 4 * (c if m is None else m)))
                 if "read" in oc:
                     S["sites outcome read"] += 1
                     A["read"].append((b, va + 4 * oc["read"][0]))
@@ -997,6 +1031,9 @@ def census(fleet, measured, jobs):
         if through.get(h):                                          # 3.45 T45: read only by a callee the body passes it on to
             row["args"]["through"] = [[k, cite(fleet, rb, rv + 4 * c), hx(t)] for k, (c, t) in sorted(through[h].items())]
             X["args read through a nested callee"] += 1
+        for key, src in (("sites_proven", A["proven"]), ("sites_weak", A["weak"])):         # 3.45 T45 ARG-THROUGH
+            if src:
+                row["args"][key] = {str(k): [len(v), cite(fleet, *min(v))] for k, v in sorted(src.items())}
         rows.append(row)
         V[verdict[h].split(":")[0]] += 1
         if rsn[h]:
@@ -1033,7 +1070,7 @@ def dump(row):
 # Spec: docs/ops/sig-evidence.md "## Comparison (3.44 T4)". The C is read through argcheck's own patterns (DEF, KR_DEF +
 # kr_params, SHARED_BIND, arity, norm_ret) on comment-masked text (lc.sc.mask_text, C0206); declarations through a
 # balanced-paren `extern` parser (also the nested-paren and multi-line forms DECL misses, C0581).
-RULES = ["RET-VOID-READ", "RET-NONE", "DECL-RET", "DECL-EMPTY", "ARG-OVER", "DECL-ARITY", "DECL-PARAM", "DECL-SHORT"]
+RULES = ["RET-VOID-READ", "RET-NONE", "DECL-RET", "DECL-EMPTY", "ARG-OVER", "DECL-ARITY", "DECL-PARAM", "DECL-SHORT", "ARG-THROUGH"]
 SHAPES = ["(void)", "() unmarked", "() K&R-marked", "nested-paren", "multi-line", "other"]
 KW = {"if", "for", "while", "switch", "return", "sizeof"}
 DECL_HEAD = re.compile(r"\bextern\s+([A-Za-z_][\w \t\n*]*?)\b([A-Za-z_]\w*)\s*\(")
@@ -1048,6 +1085,7 @@ V0_EXIT = "$v0 at exit:"
 _AC = None
 ARG_READS = {}          # 3.45 T8: {h: {arg word k: census args.read cite}}, filled by compare_inputs (DECL-PARAM's cite)
 CALLEE_READS = {}       # 3.45 T45: {h: {arg word k: cite}}, filled by compare_inputs — every word the callee reads (DECL-SHORT)
+ARG_THROUGH = {}        # 3.45 T45: {h: (args.through {k: (cite, callee)}, args.sites_proven, args.sites_weak, args.sites.n)}, k int (ARG-THROUGH)
 _PT = None              # 3.45 T8: ptypes() — type name -> struct identity (DECL-PARAM)
 C_SCALAR = {"void", "char", "short", "int", "long", "unsigned", "signed", "float", "double"}
 PQUAL = {"const", "volatile", "register"}
@@ -1068,6 +1106,13 @@ def callee_reads(row):
     out = {k: c for k, c in reversed(row["args"]["read"]) if v is None or k < max(v, 1) or k > 3}
     out.update({k: c for k, c, _ in row["args"].get("through", ())})
     return out
+
+
+def arg_through(row):
+    """3.45 T45 ARG-THROUGH: a census row's ({k: (call cite, callee vaddr)}, {k: [sites, cite]} proven, the same weak, sites)."""
+    a = row["args"]
+    return ({k: (c, t) for k, c, t in a.get("through", ())}, *({int(k): v for k, v in a.get(x, {}).items()}
+            for x in ("sites_proven", "sites_weak")), a["sites"]["n"])
 
 
 def nret(t):
@@ -1576,7 +1621,7 @@ def compare_core(parsed, tus, symtab, images, stacks, cls_of, info, return_lie, 
                              def_args=d["arity"] - d["varargs"], def_params=d["params"], i=i, decl_param=a, def_param=f,
                              sub=sub))
 
-    through = set()                                             # 3.45 T45: definitions a passed-through read goes past
+    through = set()                                             # 3.45 T45: definitions a passed-through read goes past, unproven
     f_none = lambda owners, va: not any(J["def_at"].get((o, va)) for o in owners)     # no placed C definition at all
 
     seen_files = {f for b in tus for _, _, deps in tus[b] for f in deps}
@@ -1593,9 +1638,19 @@ def compare_core(parsed, tus, symtab, images, stacks, cls_of, info, return_lie, 
         if not d["varargs"]:
             if d["sv"]:
                 cov["ARG-OVER skipped: struct by value"] += 1
-            elif max(CALLEE_READS.get(h, ()), default=-1) >= d["words"] >= alb:          # 3.45 T45: counted, no rule
-                k = max(CALLEE_READS[h])
-                through.add((name, f"{f}:{ln}", d["words"], k + 1, CALLEE_READS[h][k]))
+            elif max(CALLEE_READS.get(h, ()), default=-1) >= d["words"] >= alb:          # 3.45 T45
+                th, proven, weak, n = ARG_THROUGH.get(h, ({}, {}, {}, 0))
+                short = [k for k in sorted(th) if k >= d["words"]]
+                ks = [k for k in short if k in proven]
+                if ks:                                          # a caller sets the register: the parameter is the original's own
+                    rows.append(dict(base, rule="ARG-THROUGH", cite=proven[ks[-1]][1], through=th[ks[-1]][0], callee=th[ks[-1]][1],
+                                     def_words=d["words"], reads=sorted(CALLEE_READS[h]), def_params=d["params"],
+                                     sites={str(k): proven[k][0] for k in ks}, n_sites=n))
+                else:
+                    k = max(CALLEE_READS[h])
+                    w = max((k for k in short if k in weak), default=None)
+                    through.add((name, f"{f}:{ln}", d["words"], k + 1, CALLEE_READS[h][k],
+                                 f"$a{w} set at {weak[w][0]} of {n} sites ({weak[w][1]})" if w is not None else ""))
             elif alb > d["words"]:
                 rows.append(dict(base, rule="ARG-OVER", cite=hi_read[1] if hi_read else None, arity_lb=alb,
                                  def_words=d["words"], def_params=d["params"]))
@@ -1665,10 +1720,11 @@ def compare_core(parsed, tus, symtab, images, stacks, cls_of, info, return_lie, 
     for k in sorted(cov):
         if k not in ("definitions placed", "declarations placed"):
             L.append(f"  {k}: {cov[k]}")
-    L.append(f"  definitions with fewer words than a nested callee reads through them (no rule): sites {len({t[1] for t in through})}, "
-             f"names {len({t[0] for t in through})}")
-    for t in sorted(through)[:3]:
-        L.append(f"    {t[0]} {t[1]}: words {t[2]}, read {t[3]} ({t[4]})")
+    L.append(f"  definitions with fewer words than a nested callee reads through them, no caller proves the argument (no rule): "
+             f"sites {len({t[1] for t in through})}, names {len({t[0] for t in through})}, "
+             f"names a caller sets the register for without proof {len({t[0] for t in through if t[5]})}")
+    for t in sorted(through, key=lambda t: (not t[5], t))[:max(3, len({t for t in through if t[5]}))]:
+        L.append(f"    {t[0]} {t[1]}: words {t[2]}, read {t[3]} ({t[4]}){'; ' + t[5] if t[5] else ''}")
     L.append("  unplaced (instances, by reason):")
     for (w, r), n in sorted(U.items()):
         L.append(f"    {w}: {r}: {n}")
@@ -1722,6 +1778,8 @@ def compare_inputs(jobs):
             for b, va, _ in r["instances"]:
                 cls_of[(b, int(va, 16))] = r["h"]
             CALLEE_READS[r["h"]] = callee_reads(r)
+            if "through" in a:
+                ARG_THROUGH[r["h"]] = arg_through(r)
             ARG_READS[r["h"]] = {}
             for k, c in a["read"]:
                 ARG_READS[r["h"]].setdefault(k, c)
@@ -2302,10 +2360,59 @@ def selftest():
           [(r["decl_file"].rsplit(":", 1)[1], r["name"], r["decl_words"], r["cite"]) for r in rows7 if r["rule"] == "DECL-SHORT"] ==
           [("1", "two", 1, "c1"), ("5", "thru", 0, "jal"), ("7", "stk", 4, "c4")] and "DECL-SHORT skipped: struct by value: 1" in txt7,
           [r for r in rows7 if r["rule"] == "DECL-SHORT"])
-    check("a definition with fewer words than a nested callee reads through it: counted, no row",
-          "(no rule): sites 1, names 1" in txt7 and not any(r["rule"] == "ARG-OVER" for r in rows7), txt7)
+    check("a definition with fewer words than a nested callee reads through it, nothing proven: counted, no row",
+          "(no rule): sites 1, names 1" in txt7 and not any(r["rule"] == "ARG-THROUGH" for r in rows7) and not any(r["rule"] == "ARG-OVER" for r in rows7), txt7)
     check("--check an unledgered DECL-SHORT is counted and in the by-rule line",
           "DECL-SHORT 3" in check_core([], rows7, lambda b, va: None)[3].split("unledgered by rule:")[1], "")
+
+    # 3.45 T45 ARG-THROUGH: a write of $a1 that reaches only the call and is never read proves the argument; anything else is weak
+    C1 = M + 0x500
+    rd2 = [E.addu(V0, A0, a1)] + E.ret                                            # G reads $a0 and $a1
+    fw = [E.jal(G), E.nop] + E.ret                                                # F passes both on
+    set1 = E.addiu(a1, 0, 7)
+    prove = lambda ws, callee=rd2, f=fw: one([(F, f, "F"), (G, callee, "G"), (C1, ws, "C1"), (H, fret(3), "H")])[0]["F"]
+    pw = lambda r: (r["args"].get("sites_proven", {}).get("1"), r["args"].get("sites_weak", {}).get("1"))
+    r_ = prove([E.move(s0, a1), set1, E.jal(F), E.nop] + E.ret)
+    check("ARG-THROUGH proven: $a1 written, never read, one call", pw(r_) == ([1, f"main:{hx(C1 + 4)} addiu $a1, $zero, 0x7"], None) and
+          [x[0] for x in r_["args"]["through"]] == [0, 1], r_["args"])
+    check("ARG-THROUGH proven: the write in the jal's own delay slot", pw(prove([E.jal(F), set1] + E.ret))[0] is not None, "")
+    r_ = prove([set1, E.sw(a1, 0, s0), E.jal(F), E.nop] + E.ret)
+    check("ARG-THROUGH weak: the value is read before the call (cite = the call)", pw(r_) == (None, [1, f"main:{hx(C1 + 8)} jal func_{F:08X}"]), r_["args"])
+    r_ = prove([set1, E.beq(s0, 0, 5), E.nop, E.jal(F), E.nop, E.beq(0, 0, 3), E.nop, E.jal(H), E.nop] + E.ret)
+    check("ARG-THROUGH weak: the write reaches a second call too", pw(r_)[0] is None and pw(r_)[1] is not None, r_["args"])
+    check("ARG-THROUGH nothing set: the register is the caller's own incoming one, or written before an earlier call",
+          pw(prove([E.jal(F), E.nop] + E.ret)) == (None, None) and pw(prove([set1, E.jal(H), E.nop, E.jal(F), E.nop] + E.ret)) == (None, None), "")
+    va_ = [E.sw(A0 + k, 4 * k, 29) for k in range(4)] + [E.addiu(29, 29, -8), E.addiu(29, 29, 8)] + E.ret
+    r_ = prove([set1, E.jal(F), E.nop] + E.ret, va_)
+    check("ARG-THROUGH varargs callee: its home-area spill is no read of $a1", [x[0] for x in r_["args"].get("through", ())] == [0], r_["args"])
+
+    def through_rule(row, text):                                                  # F's definition `text` against its census row
+        CALLEE_READS["h8"], ARG_THROUGH["h8"] = callee_reads(row), arg_through(row)
+        rows8, txt8 = compare_core({"src/ov/t.c": parse_text("src/ov/t.c", text)},
+                                   {"main": [], "ov": [("build/src/ov/t.o", "src/ov/t.c", ["src/ov/t.c"])]}, {"ov": {"f8": {O}}, "main": {}},
+                                   {"main": (M, M + 0x100), "ov": (O, O + 0x100)}, {"main": ["main"], "ov": ["main", "ov"]},
+                                   {("ov", O): "h8"}, {"h8": ("unused", None, row["args"]["arity_lb"], None, [], True)}, set(), [])
+        CALLEE_READS.clear()
+        ARG_THROUGH.clear()
+        return [(x["def_words"], x["reads"], x["sites"], x["cite"]) for x in rows8 if x["rule"] == "ARG-THROUGH"], txt8
+
+    r_ = prove([set1, E.jal(F), E.nop] + E.ret)
+    hit = [(1, [0, 1], {"1": 1}, f"main:{hx(C1)} addiu $a1, $zero, 0x7")]
+    check("ARG-THROUGH rule: short definition a row; two parameters, varargs none",
+          through_rule(r_, "void f8(s32 a) { }\n")[0] == hit and not through_rule(r_, "void f8(s32 a, s32 b) { }\n")[0]
+          and not through_rule(r_, "void f8(s32 a, ...) { }\n")[0], through_rule(r_, "void f8(s32 a) { }\n")[0])
+    r_ = prove([set1, E.sw(a1, 0, s0), E.jal(F), E.nop] + E.ret)
+    x, txt8 = through_rule(r_, "void f8(s32 a) { }\n")
+    check("ARG-THROUGH rule: a weak site is counted, no row", x == [] and "without proof 1" in txt8 and "$a1 set at 1 of 1 sites" in txt8, (x, txt8))
+    # the real control: func_80013450 (main 0x80013450, 10 words) as src/800.c wrote it until 3.45 T45, called as ov_SC03_001 0x8017FCCC does
+    real = [0x27BDFFE8, 0xAFBF0010, 0x0C004D1E, 0, 0x0C011F4F, 0x00402021, 0x8FBF0010, 0x27BD0018, 0x03E00008, 0]
+    sq = [_i(0x21, A0, V0, 2), _i(0x21, a1, 3, 0)] + E.ret
+    by, _ = _rows({"main": (M, 0x4000, ["main"], [(0x80013450, real, "R"), (0x80013478, sq, "Q"),
+                   (C1, [E.lui(a1, 0x8019), E.addiu(A0, A0, 4), E.jal(0x80013450), E.addiu(a1, a1, 0x1968)] + E.ret, "C1")], [])})
+    old = "s32 f8(s32 arg0) {\n    s32 result = KR_AS(s32, func_80013478)();\n    return func_80047D3C(result);\n}\n"
+    new = "s32 f8(s16 *a0, s16 *a1) {\n    s32 result = func_80013478(a0, a1);\n    return func_80047D3C(result);\n}\n"
+    check("ARG-THROUGH control: func_80013450's old one-parameter form a row, its corrected form none",
+          [y[:3] for y in through_rule(by["R"], old)[0]] == [(1, [0, 1], {"1": 1})] and not through_rule(by["R"], new)[0], by["R"]["args"])
 
     # 3.44 T4 --check: the ledger's cites decode from the image with cite(); a row is used by a matching disagreement
     fl = _fleet({"ov": (O, 0x100, ["ov"], [(O, [E.andi(V0, V0, 0xFF)] + E.ret, "f_ret")], [])})

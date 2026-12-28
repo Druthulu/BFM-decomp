@@ -3793,12 +3793,10 @@ void func_8018C2B0(u8 *a0, s8 a1) {
 #undef SHARED_FN
 
 extern s32 D_801270C8[0];
-void func_8018C3EC(void)
+void func_8018C3EC(Unkstruct_801202A0 *a0)
 {
-  int new_var;
   D_801270C8[0] = 0x21;
-  ((void (*)(s32, s32)) func_8012AD44)(new_var, 0x3);
-  new_var = 0 & 0xFFu;
+  func_8012AD44(a0, 3);
 }
 
 #define SHARED_FN func_8018C418
@@ -4295,7 +4293,8 @@ void func_8018D04C(s32 param_1)
 
 #include "common.h"
 
-/* §183 SIGNATURE-cast-at-call.  The destination TU DEFINES this function at line 6190
+/* SETTLED (3.45 T45): func_8018C3EC takes the actor it passes on to func_8012AD44, so the call below is plain.  Before that:
+ * §183 SIGNATURE-cast-at-call.  The destination TU DEFINES this function at line 6190
  * as `void func_8018C3EC(void)` — an explicit ZERO-parameter prototype, ABOVE this
  * insertion point — so the unspecified-list escape (`extern void func_8018C3EC();`)
  * does NOT save the one-argument call: gcc-2.7.2 rejects it with "too many arguments
@@ -4321,7 +4320,7 @@ void func_8018D144(s32 param_1)
     }
     case 1:
         if (guess_TickWaitTimer(param_1) != 0) {
-            ((void (*)(s32))func_8018C3EC)(param_1);
+            func_8018C3EC(param_1);
         }
         break;
     }

@@ -220,8 +220,8 @@ void func_8017F1C8(void *a0) {
     }
 }
 
-void func_8017F228() {
-    if (KR_AS(s32, func_8017F264)() != 0) {
+void func_8017F228(s32 a0) {
+    if (func_8017F264(a0) != 0) {
         D_80126B96 = 0x4018;
         D_80126B98 = 0x10;
     }
@@ -460,14 +460,14 @@ void func_8017F78C(s32 a0) {
         }
     }
 
-    KR_AS(void, func_8017F228)(a0);
+    func_8017F228(a0);
 }
 
 void func_8017F880(s32 a0) {
     if (guess_TickWaitTimer(a0) != 0) {
         func_8012AD44((s32 *)a0, 1);
     }
-    KR_AS(void, func_8017F228)(a0);
+    func_8017F228(a0);
 }
 
 
@@ -508,7 +508,7 @@ void func_8017F8C0(void *a0) {
 
     *(s16 *)(((Unkstruct_801202A0 *)s0)->unk20.val + 0x12) = (u16)((Unkstruct_801202A0 *)s0)->unkFC.h - 0x400;
     ((Unkstruct_801202A0 *)s0)->unkFC.h = (u16)((Unkstruct_801202A0 *)s0)->unkFC.h + 0x40;
-    KR_AS(void, func_8017F228)(s0);
+    func_8017F228(s0);
 }
 
 void func_8017F9F4(s32 a0) {

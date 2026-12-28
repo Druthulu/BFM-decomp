@@ -4,7 +4,7 @@ extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 void func_8012F5F4(Unkstruct_801202A0 *arg0) {
     arg0->unkC1 = 1;
     if ((arg0->unkC4 & 2) != 0) {
-        KR_AS(s32, guess_CallActorEventHandler)(arg0, 3);
+        guess_CallActorEventHandler(arg0, 3);
         return;
     }
     ((void (*)(void *))func_80131B14)(arg0);
@@ -19,5 +19,5 @@ void func_8012F5F4(Unkstruct_801202A0 *arg0) {
         arg0->unkC2 = 1;
         arg0->unk1C = 0x10;
     }
-    KR_AS(s32, guess_CallActorEventHandler)(arg0, 3);
+    guess_CallActorEventHandler(arg0, 3);
 }

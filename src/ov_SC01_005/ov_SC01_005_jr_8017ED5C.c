@@ -778,7 +778,7 @@ void func_801800C0(s32 arg0)
         sp.x = 0x20;
         sp.y = 0;
         sp.z = -0x80;
-        ((void (*)(void*, void*))func_80171B10)(&guess_g_PlayerActor, &sp);
+        func_80171B10(&guess_g_PlayerActor, &sp);
     }
     if (!(guess_TestGameFlag(0x126) & 0xFF)) goto block_126;
     switch (*(s16*)(arg0 + 0xdc)) {

@@ -197,7 +197,7 @@ void func_800CB574(Unkstruct_8011D030 *param_1) {
         arr[0] = 0;
         arr[1] = -6;
         arr[2] = (param_1->unkC.i.hi.u) - 0x24;
-        ((void (*)(void *, void *, void *))guess_ObjRotTransSV)(src, arr, arr);
+        guess_ObjRotTransSV(src, arr, arr);
 
         iVar3 = src->unk20.p;
         param_1->unk38.q[0] = iVar3->unk34.q[0];

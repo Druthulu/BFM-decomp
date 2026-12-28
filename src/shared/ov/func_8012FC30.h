@@ -10,5 +10,5 @@ void func_8012FC30(Unkstruct_801202A0 *a0) {
         guess_StartActorSequenceById(a0, 8);
         guess_RequestSound(0xA74, 0);
     }
-    KR_AS(s32, guess_CallActorEventHandler)(a0, 0x1A);
+    guess_CallActorEventHandler(a0, 0x1A);
 }

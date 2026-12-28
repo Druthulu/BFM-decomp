@@ -204,7 +204,7 @@ void func_800CB4F0(Unkstruct_8011D030 *arg0) {
     sv[0] = 0;
     sv[1] = -6;
     sv[2] = arg0->unkC.i.hi.u - 0x24;
-    KR_AS(void, guess_ObjRotTransSV)(s3, sv, sv);
+    guess_ObjRotTransSV(s3, sv, sv);
 
     t = s3->unk20.m;
     arg0->unk38.q[0] = t->unk34.q[0];

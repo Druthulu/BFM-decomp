@@ -228,7 +228,7 @@ extern void func_800D298C(St *);
 extern s32 func_800D2A24(s32);
 extern void func_800D2AA0(u8 *);
 extern void func_800D2C0C(s32 *, s32);
-extern void func_800D2C88(void);
+extern void func_800D2C88(s32, s32);
 extern void func_800D2D44(s32);
 extern void func_800D2E64(s32, s32);
 extern void func_800D2EF8(s32, s32);

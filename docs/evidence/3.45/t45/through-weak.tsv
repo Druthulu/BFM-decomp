@@ -1,0 +1,3 @@
+# 3.45 T45: definitions with fewer words than a nested callee reads through them, where a caller sets the register but no site proves the argument (the written value is also read, or the write reaches a second call); docs/ops/sig-evidence.md, rule ARG-THROUGH. No code change. words = argument words of the definition; reads = the words its original code reads, itself or through the callee
+function	def_file	words	reads	nested_callee	sites_set/total	cite
+func_800CDDA8	src/md_MAIN_044/md_MAIN_044.c	0	0	func_800CE004	1/1	md_MAIN_044:0x800CDD7C jal func_800CDDA8

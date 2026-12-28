@@ -100,7 +100,7 @@ void func_80182E7C(s32 param_1)
                 }
                 goto seq;
             case 5:
-                ((void (*)(s32))func_80182968)(param_1);
+                func_80182968(param_1);
                 break;
             case 4:
             case 6:
@@ -235,7 +235,7 @@ void func_8018308C(s32 param_1)
                     }
                     goto seq;
                 case 5:
-                    ((void (*)(s32))func_80182968)(param_1);
+                    func_80182968(param_1);
                     break;
                 case 4:
                 case 6:

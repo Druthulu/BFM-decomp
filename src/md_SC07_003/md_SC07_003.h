@@ -141,7 +141,7 @@ extern void func_801292C8(u8 *);
 extern void guess_AddVelocityToPos(S800D22E4 *);
 extern void func_8012A568(void *);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *, void *);
-extern void func_8012A8E8(void);
+extern void func_8012A8E8(Unkstruct_801202A0 *);
 extern void func_8012AD44(Unkstruct_801202A0 *, s16);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *);
 extern void func_8012ADE4(u8 *);

@@ -7,5 +7,5 @@ void func_8012F75C(Unkstruct_801202A0 *a0) {
         a0->unk1C = 0x10;
         a0->unk98 = 0;
     }
-    KR_AS(s32, guess_CallActorEventHandler)(a0, 6);
+    guess_CallActorEventHandler(a0, 6);
 }

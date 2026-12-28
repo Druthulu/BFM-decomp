@@ -707,7 +707,7 @@ extern void func_8017FE9C(void *);
 extern void func_8018000C(s32);
 extern void func_80180200(void *);
 extern void func_801802E4(void *);
-extern void func_801803F0(void);
+extern void func_801803F0(s32, SVECTOR *);
 extern void func_80180440(s32);
 extern void func_801805C0(s32, s32);
 extern void func_80180704(void *);

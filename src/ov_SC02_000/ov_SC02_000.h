@@ -887,7 +887,7 @@ extern void func_80185E00(void);
 extern s32 func_80185E88(void);
 extern void func_80185F8C(s32);
 extern void func_801861D8(s32);
-extern void func_8018621C(void);
+extern void func_8018621C(Unkstruct_8017FA5C_2 *);
 extern void func_8018623C(u16, u16);
 extern void func_8018626C(void);
 extern void func_80186424(Unkstruct_801202A0 *);

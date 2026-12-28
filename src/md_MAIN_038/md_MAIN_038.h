@@ -41,7 +41,7 @@ extern void guess_PlaySoundUnlessSkipped(s32);
 extern u16 guess_GetPadHeld(Unkstruct_80126B58 *);
 extern int func_80148AFC(void *);
 extern s32 func_80148E54(void *);
-extern void guess_ObjRotTransSV(Unkstruct_80126B58 *);
+extern void guess_ObjRotTransSV(Unkstruct_80126B58 *, SVECTOR *, SVECTOR *);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *, HiLo32 *);
 extern void guess_SetAnimScript(Unkstruct_80126B58 *, s32);
 extern void guess_SetTexAnim(Unkstruct_80126B58 *, s32);

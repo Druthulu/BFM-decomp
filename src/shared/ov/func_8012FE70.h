@@ -6,13 +6,13 @@ void func_8012FE70(Unkstruct_801202A0 *a0) {
     a0->unkC1 = 9;
     if (v1 & 2) {
         a0->unkC1 = 1;
-        KR_AS(s32, guess_CallActorEventHandler)(a0, 3);
+        guess_CallActorEventHandler(a0, 3);
     } else if (v1 & 1) {
         func_80131E00(a0, 1);
     } else {
         if (a0->unkB4 & 0x200) {
             func_80131170(a0, 0, 0);
         }
-        KR_AS(s32, guess_CallActorEventHandler)(a0, 0x1E);
+        guess_CallActorEventHandler(a0, 0x1E);
     }
 }

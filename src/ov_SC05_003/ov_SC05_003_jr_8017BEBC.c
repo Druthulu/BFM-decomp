@@ -1082,7 +1082,7 @@ void func_8017FD08(s32 a0) {
 
     v1 = func_80180B04(s0, (s32)D_800D3918, 1);
     if ((v1 & 0xE000) == 0) {
-        ((void (*)(s32, void *, void *))func_80180E34)(s0, D_801A45C4, sp10);
+        func_80180E34(s0, D_801A45C4, sp10);
         v1 = func_801808E8(s0, sp10, 1, 1);
         if ((v1 & 0xE000) == 0) {
             guess_FreeActor((void *)s0);
@@ -1129,7 +1129,7 @@ s32 arg0;
     s32 v1;
 
     ((void (*)(vecr *))guess_ApplyAccelAndVelocity)((vecr *)arg0);
-    ((void (*)(s32, void *, void *))func_80180E34)(arg0, &D_801A45C4[0], &sp10);
+    func_80180E34(arg0, &D_801A45C4[0], &sp10);
     ret = func_801808E8(arg0, &sp10, 1, 1);
     v1 = ret & 0xFF;
     if (v1 == 0x1A || v1 == 0x1C || ret == 0) {
@@ -1192,9 +1192,9 @@ void func_8017FF60(s32 a0) {
     switch (((Unkstruct_801202A0 *)a0)->unk34) {
     case 0:
         guess_ApplyAccelAndVelocity((S800D22E4 *)a0);
-        ((void (*)(s32, void *, void *))func_80180E34)(a0, &D_801A45C4[0], &sp10);
+        func_80180E34(a0, &D_801A45C4[0], &sp10);
         func_801808E8(a0, &sp10, 1, 1);
-        ((void (*)(s32, void *, void *))func_80180E34)(a0, &D_801A45C4[0x10], &sp10);
+        func_80180E34(a0, &D_801A45C4[0x10], &sp10);
         if (func_80180C44(a0, &sp10, 1) & 0x2000) {
             func_8012B21C((void *)a0);
             ((Unkstruct_801202A0 *)a0)->unk34 = ((Unkstruct_801202A0 *)a0)->unk34 + 1;
@@ -1244,7 +1244,7 @@ void func_8017FF60(s32 a0) {
 
     case 3:
         guess_ApplyAccelAndVelocity((S800D22E4 *)a0);
-        ((void (*)(s32, void *, void *))func_80180E34)(a0, &D_801A45C4[0], &sp10);
+        func_80180E34(a0, &D_801A45C4[0], &sp10);
         if ((func_801808E8(a0, &sp10, 1, 1) & 0xE000) == 0) {
             guess_FreeActor((void *)a0);
         }
@@ -1458,7 +1458,7 @@ void func_801805E4(s32 a0) {
             return;
         }
         s1 = 0;
-        ((void (*)())func_80180E34)(a0, D_801A45C4, buf);
+        func_80180E34(a0, D_801A45C4, buf);
         flags = func_80180C44(a0, buf, 1);
         if (flags & 0xC000) {
             s1 = &D_801152B0;

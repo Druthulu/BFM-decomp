@@ -14,7 +14,7 @@ void func_8016C2C4(s32 param)
     buf[0] = s1->unk10.i.hi.u;
     buf[1] = s1->unk14.i.hi.u;
     buf[2] = s1->unk18.i.hi.u;
-    ((void (*)(s32, void *, void *))guess_ObjRotTransSV)(arg, buf, buf);
+    guess_ObjRotTransSV(arg, buf, buf);
     ((void (*)(void *, s32))func_80015954)(buf, (u8 *)s1 + 4);
     v = s1->unk10.i.lo.s + 0x10;
     s1->unk10.i.lo.s = v;

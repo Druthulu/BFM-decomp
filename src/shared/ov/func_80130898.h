@@ -5,5 +5,5 @@ void func_80130898(Unkstruct_801202A0 *a0) {
         a0->unkAA = 0x100;
         a0->unk5C.h.unk5C = a0->unk5C.h.unk5C & 0xFFFE;
     }
-    KR_AS(s32, guess_CallActorEventHandler)((int)a0, 0x28);
+    guess_CallActorEventHandler((Unkstruct_801202A0 *)a0, 0x28);
 }

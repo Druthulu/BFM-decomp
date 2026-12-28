@@ -4,5 +4,5 @@
 s32 func_8016F0AC(void) {
     extern u8 aD80126B58 __asm__("guess_g_PlayerActor"); // Names ledger: config/names.tsv guess_g_PlayerActor
     ((void (*)(void *))func_8016F0E4)(&aD80126B58);
-    ((void (*)(void *))func_80165770)(&aD80126B58);
+    func_80165770(&aD80126B58);
 }

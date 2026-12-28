@@ -13,5 +13,5 @@ void func_801308DC(Unkstruct_801202A0 *a0) {
         a0->unk20.h->unk2C.u |= 0x10;
         guess_RequestSound(0x68A, 0);
     }
-    KR_AS(s32, guess_CallActorEventHandler)(a0, 0x2A);
+    guess_CallActorEventHandler(a0, 0x2A);
 }

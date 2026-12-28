@@ -116,7 +116,7 @@
     "census": "cache/census/P38/residue_census.json",
     "date": "2026-12-28",
     "head": "dcf7180b1d",
-    "gate_line": "check-casts: raw P=27056 I=1942 X=447 M=63 (uncovered P=0 I=0 X=0 M=0); macros CAST_ALIAS=1453 CAST_SIGN=6724 CAST_WIDTH=4722 CAST_MISALIGNED=112 CAST_NONSTRUCT=309 LOBU=28 LOH=20 HIH=51 LOHU=112 HIHU=26 LOW=123 LOWU=283 RET_AS=50 KR_AS=583 (unbacked 0); lying=0 (ledgered 0)",
+    "gate_line": "check-casts: raw P=27056 I=1942 X=447 M=63 (uncovered P=0 I=0 X=0 M=0); macros CAST_ALIAS=1453 CAST_SIGN=6724 CAST_WIDTH=4722 CAST_MISALIGNED=112 CAST_NONSTRUCT=309 LOBU=28 LOH=20 HIH=51 LOHU=112 HIHU=26 LOW=123 LOWU=283 RET_AS=50 KR_AS=583 (unbacked 96); lying=0 (ledgered 0)",
     "what": "type_census --check-casts --residue: raw dereference sites per form, split into covered (a rung-S RESIDUAL(<cause>) ledger entry) and uncovered; reinterpret-macro sites KEPT (backed by a rung-S KEPT entry) and unbacked; lying declarations ledgered",
     "raw": {
      "P": 27056,
@@ -137,7 +137,7 @@
      "M": 0
     },
     "macro_sites": 14596,
-    "macro_unbacked": 0,
+    "macro_unbacked": 96,
     "lying": 0,
     "lying_ledgered": 0
    }

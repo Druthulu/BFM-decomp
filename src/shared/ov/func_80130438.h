@@ -19,7 +19,7 @@ void func_80130438(Unkstruct_801202A0 *a0) {
             a0->unk98 = 0;
         }
     }
-    if (((s32 (*)(void *, s32))guess_CallActorEventHandler)(a0, 0x12) != 0) {
+    if (guess_CallActorEventHandler(a0, 0x12) != 0) {
         flag = 1;
     }
     if (flag == 0) {

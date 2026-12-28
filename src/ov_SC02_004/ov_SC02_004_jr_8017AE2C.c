@@ -314,7 +314,7 @@ void func_8017D6F0(s32 param_1) {
     buf10 = D_80194F04;
     buf18 = D_80194F0C;
 
-    if (((s32 (*)(s32, s32))func_801724EC)(param_1, (s32)&buf18)) {
+    if (func_801724EC(param_1, (s16 *)&buf18)) {
         if (func_80172664((s32 *)param_1) == 0) {
             ((Unkstruct_80126B58 *)param_1)->unkAC.u = 0x40;
             ((Unkstruct_80126B58 *)param_1)->unkAA.u = 0x40;

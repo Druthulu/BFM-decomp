@@ -10,7 +10,7 @@ void guess_SetSegmentMatrixFacingCamera(Unkstruct_80126B58 *param_1, s16 *param_
     mid[0] = (param_2[0] + param_3[0]) >> 1;
     mid[1] = (param_2[1] + param_3[1]) >> 1;
     mid[2] = (param_2[2] + param_3[2]) >> 1;
-    ((void (*)(void *, void *, void *))guess_ObjRotTransSV)(param_1, mid, mid);
+    guess_ObjRotTransSV(param_1, mid, mid);
     func_800D20C0(mid, dir, 8);
     func_80017E68(mid, param_4);
     dir[0] = (u16)param_3[0] - (u16)param_2[0];

@@ -934,14 +934,14 @@ void func_80180408(void *arg0) {
     switch (state) {
     case 0:
         if (timer + 1 == D_8018A978) {
-            ((void (*)(s32, s32))func_801812FC)((s32)arg0, (s32)&D_801B3DC4);
+            func_801812FC((s32)arg0, (void *)&D_801B3DC4);
         }
         break;
     case 1:
         if (timer + 1 >= D_8018A97A) {
             ((Unkstruct_801202A0 *)arg0)->unk34 = state + 1;
             func_80174E9C((s32)&D_801B44DC);
-            ((void (*)(s32, s32))func_801812FC)((s32)arg0, (s32)&D_801CB724);
+            func_801812FC((s32)arg0, (void *)&D_801CB724);
             ((Unkstruct_801202A0 *)arg0)->unk1C = 0;
         }
         break;
@@ -1036,7 +1036,7 @@ void func_8018069C(s32 a0) {
     if (s1 == 0x488) {
         ((Unkstruct_801202A0 *)a0)->unk2 = 2;
         guess_SetObjectPosAndYaw(a0, (s32)D_8018A960);
-        ((void (*)(s32, s32))func_801812FC)(a0, (s32)&D_801B3DC4);
+        func_801812FC(a0, (void *)&D_801B3DC4);
         ((Unkstruct_801202A0 *)a0)->unk1C = 0;
         ((Unkstruct_801202A0 *)a0)->unk34 = 0;
         return;
@@ -1046,9 +1046,9 @@ void func_8018069C(s32 a0) {
     v = CAST_SIGN(u16, a0, 0xFC) ^ 1;
     ((Unkstruct_801202A0 *)a0)->unkFC.h = v;
     if (v != 0) {
-        ((void (*)(s32, s32))func_801812FC)(a0, (s32)D_801BBAB8);
+        func_801812FC(a0, (void *)D_801BBAB8);
     } else {
-        ((void (*)(s32, s32))func_801812FC)(a0, (s32)D_801C29C4);
+        func_801812FC(a0, (void *)D_801C29C4);
     }
     ((Unkstruct_801202A0 *)a0)->unk1C = 0;
 }
@@ -1427,10 +1427,10 @@ s32 func_80181294(u16 a0, s32 a1) {
     return (out | (b & 0x7C00)) & 0xFFFF;
 }
 
-void func_801812FC(s32 arg0) {
+void func_801812FC(s32 arg0, void *a1) {
 
     extern s16 D_801E6508;
-    KR_AS(void, guess_StartActorSequence)();
+    guess_StartActorSequence((Unkstruct_801202A0 *)arg0, a1);
     D_801E6508 = 0;
 }
 
@@ -1476,9 +1476,9 @@ void func_80181474(s32 *a0) {
         v = CAST_SIGN(u16, (s32)a0, 0xFC) ^ 1;
         ((Unkstruct_801202A0 *)a0)->unkFC.h = v;
         if (v != 0) {
-            ((void (*)(s32, s32))func_801812FC)((s32)a0, (s32)D_801BBAB8);
+            func_801812FC((s32)a0, (void *)D_801BBAB8);
         } else {
-            ((void (*)(s32, s32))func_801812FC)((s32)a0, (s32)D_801C29C4);
+            func_801812FC((s32)a0, (void *)D_801C29C4);
         }
         ((Unkstruct_801202A0 *)a0)->unk1C = 0;
     }

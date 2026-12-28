@@ -22,5 +22,5 @@ void func_8012FB54(s32 a0) {
             }
         }
     }
-    KR_AS(s32, guess_CallActorEventHandler)(s0, 0x36);
+    guess_CallActorEventHandler(s0, 0x36);
 }

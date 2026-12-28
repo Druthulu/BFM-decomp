@@ -18,7 +18,7 @@ void func_8015BF48(s32 *a0);
 void func_80015954(SVECTOR *a0, s32 a1);
 void guess_SpawnSmallObjectType2(void *a0, s32 a1);
 s32 func_801497A8(Unkstruct_80126B58 *a0);
-void func_80149864(void);
+void func_80149864(s32 *);
 s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 void func_80168BDC(Unkstruct_8011D030 *param_1, s32 param_2, s32 param_3, s32 param_4);

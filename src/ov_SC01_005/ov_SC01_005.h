@@ -635,7 +635,7 @@ extern void func_8016E95C(void);
 extern void func_8016EC0C(struct Entry_8016E95C *, s32);
 extern s32 func_8016F1C4(void);
 extern void func_80170AD8(Unkstruct_80126B58 *);
-extern void func_80171B10(Unkstruct_80126B58 *);
+extern void func_80171B10(Unkstruct_80126B58 *, s16 *);
 extern s32 func_80171B4C(Unkstruct_80126B58 *, s32);
 extern void func_801727D0(Unkstruct_80126B58 *);
 extern void func_801728E4(Unkstruct_80126B58 *);

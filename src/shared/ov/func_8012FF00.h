@@ -4,5 +4,5 @@ void func_8012FF00(Unkstruct_801202A0 *a0) {
     if (a0->unkB4 & 0x200) {
         func_80131340(a0);
     }
-    KR_AS(s32, guess_CallActorEventHandler)(a0, 0x1F);
+    guess_CallActorEventHandler(a0, 0x1F);
 }

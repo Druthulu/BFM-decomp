@@ -207,5 +207,5 @@ void func_80131340(Unkstruct_801202A0 *a0)
         break;
     }
 
-    KR_AS(s32, guess_CallActorEventHandler)(a0, 0x2F);
+    guess_CallActorEventHandler(a0, 0x2F);
 }

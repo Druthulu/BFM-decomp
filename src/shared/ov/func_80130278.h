@@ -13,7 +13,7 @@ void func_80130278(Unkstruct_801202A0 *arg0) {
         func_80131170(arg0, 0, 0);
         flag = 1;
     }
-    if (((s32 (*)(void *, int))guess_CallActorEventHandler)(arg0, 0x2C) != 0) {
+    if (guess_CallActorEventHandler(arg0, 0x2C) != 0) {
         flag = 1;
     }
     if (flag == 0) {

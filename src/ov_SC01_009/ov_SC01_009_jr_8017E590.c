@@ -863,7 +863,7 @@ s32 func_8017F900(void *a0) {
         pos[0] = ((Unkstruct_801202A0 *)*(s32 *)((char *)a0 + 0xD4))->unk4.i.hi.u;
         pos[1] = 0;
         pos[2] = ((Unkstruct_801202A0 *)*(s32 *)((char *)a0 + 0xD4))->unkC.i.hi.u;
-        ((void (*)(void *, void *))func_80171B10)(&guess_g_PlayerActor, pos);
+        func_80171B10(&guess_g_PlayerActor, pos);
         old = ((Unkstruct_801202A0 *)a0)->unk1C;
         ((Unkstruct_801202A0 *)a0)->unk1C = old + 1;
         if (old >= 0x56) {

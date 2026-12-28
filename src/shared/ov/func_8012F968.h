@@ -46,5 +46,5 @@ void func_8012F968(Unkstruct_801202A0 *param_1) {
         }
         ((void (*)(s32, void *))guess_SpawnActorNoArg)(0x289, param_1);
     }
-    KR_AS(s32, guess_CallActorEventHandler)(param_1, 0x35);
+    guess_CallActorEventHandler(param_1, 0x35);
 }

@@ -80,7 +80,7 @@ void func_800D1E9C(void *arg0) {
     }
     for (;;) {
         func_800D2C0C(D_800EC9A4[D_800EC9AC], p[1] ? 3 : 2);
-        ((void (*)()) func_800D2C88)((&D_800EC9A4[3])[D_800EC9B8],
+        func_800D2C88((&D_800EC9A4[3])[D_800EC9B8],
                                      ((LOH(D_800EC9A4[12]) << 4) *
                                       ((HIH(D_800EC9A4[12]) - 1) / 16 + 1)) >> 1);
         if (func_800D2704(D_800EC9A4, p) != 0) {
@@ -213,7 +213,7 @@ void func_800D24D0(void) {
     p = (s16 *)((u8 *)D_800EC9A4 + 0x2C);
     idx = D_800EC9CC;
     if (*p < D_800EC9BC[idx * 4] + D_800EC9C0[idx * 4]) {
-        ((void (*)()) func_800D2C88)((&D_800EC9A4[3])[D_800EC9B8],
+        func_800D2C88((&D_800EC9A4[3])[D_800EC9B8],
                                     ((D_800EC9D4 << 4) * ((D_800EC9D6 - 1) / 16 + 1)) >> 1);
     } else {
         D_800EC9D8 = 1;
@@ -450,8 +450,8 @@ void func_800D2C0C(s32 *a0, s32 a1) {
     func_800D2E64(a0, (u16)*a0);
 }
 
-void func_800D2C88(void) {
-    KR_AS(void, func_800D2EF8)();
+void func_800D2C88(s32 a0, s32 a1) {
+    func_800D2EF8(a0, a1);
 }
 
 s32 func_800D2CA8(s32 a0, s32 a1) {

@@ -9,7 +9,7 @@ extern u8 guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_Me
 void guess_RequestSound(s32 a0, s32 a1);
 s32 func_801497A8(Unkstruct_80126B58 *a0);
 void func_801599A4(Unkstruct_80126B58 *a0);
-void func_80149864(void);
+void func_80149864(s32 *);
 extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 

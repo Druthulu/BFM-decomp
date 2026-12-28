@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 func_8017248C(Unkstruct_80126B58 *arg0, SVECTOR *arg1)
 {
-    if (((s32 (*)(void*, void*))func_801724EC)(arg0, arg1) != 0) {
+    if (func_801724EC(arg0, arg1) != 0) {
         arg0->unk4.i.hi.u = (u16)arg1->vx;
         arg0->unk8.i.hi.u = (u16)arg1->vy;
         arg0->unkC.i.hi.u = (u16)arg1->vz;

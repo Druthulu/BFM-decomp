@@ -18,20 +18,20 @@ void func_801300F4(Unkstruct_801202A0 *a0) {
         }
         r = guess_DistSqToPlayer(a0);
         if (r < 0x9000) {
-            r = ((s32 (*)(void *, s32))guess_PlayActorSound)(a0, 0x30);
+            r = guess_PlayActorSound(a0, 0x30);
             done = 1;
             if (r != 0) goto skip;
-            ((s32 (*)(void *, s32))guess_PlayActorSound)(a0, 0x31);
+            guess_PlayActorSound(a0, 0x31);
         } else {
-            r = ((s32 (*)(void *, s32))guess_PlayActorSound)(a0, 0x31);
+            r = guess_PlayActorSound(a0, 0x31);
             done = 1;
             if (r != 0) goto skip;
-            ((s32 (*)(void *, s32))guess_PlayActorSound)(a0, 0x30);
+            guess_PlayActorSound(a0, 0x30);
         }
         done = 1;
     }
 skip:
-    r = ((s32 (*)(void *, s32))guess_CallActorEventHandler)(a0, 0x25);
+    r = guess_CallActorEventHandler(a0, 0x25);
     if (r != 0) {
         done = 1;
     }

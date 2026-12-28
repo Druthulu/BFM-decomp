@@ -616,7 +616,7 @@ void func_8017F2D0(void *a0) {
     r = &D_80189868[t * 8];
     switch (t) {
     case 0:
-        ((void (*)(void *, void *, void *))guess_ObjRotTransSV)(&guess_g_PlayerActor, r, out);
+        guess_ObjRotTransSV(&guess_g_PlayerActor, r, out);
         func_801290DC(0x56, (u8 *)out);
         break;
     case 1:
@@ -1590,7 +1590,7 @@ void *arg0;
  *                   the disagreement is pushed to a zero-byte cast at the use site.
  *   func_8012CBA4 / func_8012A8E8 — NOT declared in the TU; the fleet-dominant spellings
  *                (1651x `extern void func_8012CBA4(s32 a0);`, 1457x
- *                `extern void func_8012A8E8(void);`) are used with use-site casts so the
+ *                `extern void func_8012A8E8(void);`, one parameter since 3.45 T45) are used with use-site casts so the
  *                body stays compatible if a DEFINE_ macro or another region is ever spliced.
  *   func_80181DE0 / func_80181F80 / D_801A0C5C / D_801A1094 / D_80126B84 — declared NOWHERE
  *                in the TU or in any src/ TU, so these spellings are free.
@@ -1624,7 +1624,7 @@ void func_801810A4(s32 a0) {
                 ((Unkstruct_801202A0 *)a0)->unkD0.val = 0;
             }
         } else if (((Unkstruct_801202A0 *)a0)->unk98 == 0) {
-            ((void (*)(s32))func_8012A8E8)(a0);
+            func_8012A8E8(a0);
         }
     } else if (D_8011F730 == 2) {
         ((Unkstruct_801202A0 *)a0)->unkD0.val = ((Unkstruct_801202A0 *)a0)->unk90;

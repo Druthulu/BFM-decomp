@@ -64,7 +64,7 @@ s32 func_80166994(param_1, param_2, param_3, param_4)
         guess_GetPlayerFramePointsB(v10, v18);
     }
     func_80165FA4(uVar6, (s32)v10, (s32)v18);
-    ((void (*)(s32, s32, s32))guess_ObjRotTransSV)(uVar6, (s32)v10, (s32)v10);
+    guess_ObjRotTransSV(uVar6, (SVECTOR *)v10, (SVECTOR *)v10);
     RotTransSV(v18, v18, out);
 
     if (param_2 != 0) {

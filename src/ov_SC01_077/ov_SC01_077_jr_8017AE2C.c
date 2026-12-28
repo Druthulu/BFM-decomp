@@ -775,7 +775,7 @@ void func_8017E6F4(s32 param_1) {
     if (guess_GetTextWindowResult(*(s32 *)(param_1 + 0x198)) != 0) {
         guess_CloseTextWindow(*(s32 *)(param_1 + 0x198));
         ((void (*)(s32))func_8016F0E4)(param_1);
-        ((void (*)(s32))func_80165770)(param_1);
+        func_80165770(param_1);
     }
     return;
 }

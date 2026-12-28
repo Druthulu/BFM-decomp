@@ -17,11 +17,11 @@ void func_80130514(Unkstruct_801202A0 *param_1)
             if ((uVar1 & 0x2000) != 0) {
                 *(u8 *)((u8 *)param_1 + 0xc1) = 0;
                 *(u16 *)((u8 *)param_1 + 0x5e) = 0;
-                KR_AS(s32, guess_CallActorEventHandler)(param_1, 0xe);
+                guess_CallActorEventHandler(param_1, 0xe);
             }
         }
     }
     /* Scheduling barrier: blocks gcc-2.7.2 reorg from hoisting the join-block
        `move $a0,$s0` into the first branch's delay slot (target keeps a nop there). */
-    KR_AS(s32, guess_CallActorEventHandler)(param_1, 0x13);
+    guess_CallActorEventHandler(param_1, 0x13);
 }

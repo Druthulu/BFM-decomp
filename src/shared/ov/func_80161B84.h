@@ -4,7 +4,7 @@ s32 func_80161B84(Unkstruct_80126B58 *a0) {
     if ((a0->unk44.s & 0x100) != 0) {
         if (func_80149884() != 0) {
             func_801599A4(a0);
-            (*(void (*)(void *))func_801498C0)(a0);
+            func_801498C0(a0);
             return 1;
         }
     }

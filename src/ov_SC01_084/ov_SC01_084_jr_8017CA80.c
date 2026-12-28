@@ -426,7 +426,7 @@ void func_8017E4E4(s32 arg0)
     s0 = arg0;
     func_8017DCAC();
     ((void (*)(s32))func_8016F0E4)(s0);
-    ((void (*)(s32))func_80165770)(s0);
+    func_80165770(s0);
     ((void (*)())func_80175414)();
 }
 
@@ -568,7 +568,7 @@ void func_8017EA4C(s32 param_1) {
     guess_RequestSound(0x13, 2);
     func_8017DBDC();
     ((void (*)(s32))func_8016F0E4)(param_1);
-    ((void (*)(s32))func_80165770)(param_1);
+    func_80165770(param_1);
 }
 
 

@@ -14,7 +14,7 @@ int guess_HandleActorEventDefault(int a0, int a1)
         return 1;
     }
     if (c == 0x1A || c == 0x1C) {
-        if (((s32 (*)(void *, int))guess_CallActorEventHandler)(s0, 0x11) != 0) {
+        if (guess_CallActorEventHandler(s0, 0x11) != 0) {
             return 1;
         }
         if (s0->unk78 != 0) {

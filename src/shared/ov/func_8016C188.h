@@ -24,7 +24,7 @@ void func_8016C188(s32 param)
         buf[0] = s1->unk10.i.hi.u;
         buf[1] = s1->unk14.i.hi.u;
         buf[2] = s1->unk18.i.hi.u;
-        ((void (*)(s32, void *, void *))guess_ObjRotTransSV)(t34, buf, buf);
+        guess_ObjRotTransSV(t34, buf, buf);
         ((void (*)(void *, s32))func_80015954)(buf, (u8 *)s1 + 4);
         s0 = engData_801A4ADC;
         ((void (*)(void *, void *))guess_InitObjectKind6)(s2, s0);

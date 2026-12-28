@@ -11,7 +11,7 @@ void func_80173E1C(Unkstruct_80126B58 *a0)
     s0 = a0;
     if (*s1 != 0) {
         guess_GetPlayerFramePointsA(sp10, sp18);
-        ((void (*)(void *, s32, s32))guess_ObjRotTransSV)(s0, (s32)sp10, (s32)sp10);
+        guess_ObjRotTransSV(s0, (SVECTOR *)sp10, (SVECTOR *)sp10);
         func_80015954((s32)sp10, *s1 + 4);
     }
     if (s0->unk198 != 0) {

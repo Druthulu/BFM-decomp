@@ -325,7 +325,7 @@ void func_8018103C(s32 a0)
             case 6:
                 goto shared_4_6_a;
             case 5:
-                ((void(*)(s32)) func_80182968)(a0);
+                func_80182968(a0);
                 goto after_aa10_a;
             }
             shared_4_6_a:
@@ -414,7 +414,7 @@ void func_8018103C(s32 a0)
             case 6:
                 goto shared_4_6_b;
             case 5:
-                ((void(*)(s32)) func_80182968)(a0);
+                func_80182968(a0);
                 return;
             }
             shared_4_6_b:
@@ -497,7 +497,7 @@ void func_8018103C(s32 a0)
             case 6:
                 goto shared_4_6_c;
             case 5:
-                ((void(*)(s32)) func_80182968)(a0);
+                func_80182968(a0);
                 goto after_aa10_c;
             }
             shared_4_6_c:

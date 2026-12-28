@@ -5,7 +5,7 @@ extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 void func_80130AF0(Unkstruct_801202A0 *param_1) {
     *(u8 *)((u8 *)param_1 + 0xc1) = 0x13;
     if ((*(u32 *)((u8 *)param_1 + 0xc4) & 2) != 0) {
-        KR_AS(s32, guess_CallActorEventHandler)(param_1, 3);
+        guess_CallActorEventHandler(param_1, 3);
         return;
     }
     if ((*(u32 *)((u8 *)param_1 + 0xb4) & 0x20000) != 0) {
@@ -27,7 +27,7 @@ void func_80130AF0(Unkstruct_801202A0 *param_1) {
                 param_1->unk1C = 0x10;
             }
         }
-        KR_AS(s32, guess_CallActorEventHandler)(param_1, 3);
+        guess_CallActorEventHandler(param_1, 3);
     }
-    KR_AS(s32, guess_CallActorEventHandler)(param_1, 0x37);
+    guess_CallActorEventHandler(param_1, 0x37);
 }
