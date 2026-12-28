@@ -277,7 +277,7 @@ void func_801843FC(s32 param_1)
     s32 s0;
 
     s0 = ((Unkstruct_8011DB30 *)param_1)->unk20.val;
-    func_8001CD50(s0, (s32)&D_801903C0);
+    func_8001CD50(s0, &D_801903C0);
     ((Unkstruct_800B5BD8 *)s0)->head.unk10.w.unk10.s = 0x400;
     ((Unkstruct_800B5BD8 *)s0)->head.unk4.u |= 0x50000000;
     ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk1E.s = 0;

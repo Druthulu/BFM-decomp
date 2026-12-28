@@ -564,7 +564,7 @@ void func_8017DEA4(s32 a0) {
     SVECTOR tmp;
 
     tmp = D_801274E8;
-    ((void (*)(s32, SVECTOR *))func_8017DEEC)(a0, &tmp);
+    func_8017DEEC(a0, &tmp);
 }
 
 

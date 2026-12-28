@@ -27,6 +27,6 @@ void func_80164BDC(Ent_80164930_80164930 *param_1)
         func_80164DD0(param_1);
         ((void (*)(void *))guess_NextStep)(param_1);
     } else {
-        ((void (*)(void *))guess_FreeObjectAndSubObject)(param_1);
+        guess_FreeObjectAndSubObject(param_1);
     }
 }

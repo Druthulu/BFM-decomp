@@ -438,7 +438,7 @@ void func_800CD708(Ent_80164930_80164930 *param_1)
     if (func_80161A30(s0) != 0) {
         return;
     }
-    ((void (*)(void *))guess_FreeObjectAndSubObject_26)(param_1);
+    guess_FreeObjectAndSubObject_26(param_1);
 }
 
 void func_800CD7D8(Ent_80164930_80164930 *a0) {
@@ -457,7 +457,7 @@ void func_800CD7D8(Ent_80164930_80164930 *a0) {
         D_800CE8D4 = s2->unk20.m->head.unk10.w.unk12.u;
         guess_NextStep((void *)a0);
     } else {
-        ((void (*)(void *))guess_FreeObjectAndSubObject_26)(a0);
+        guess_FreeObjectAndSubObject_26(a0);
     }
 }
 
@@ -523,7 +523,7 @@ void func_800CDA4C(Ent_80164930_80164930 *param_1)
     iVar1 = param_1->unk4C.val;
     D_800CE0AC[param_1->unk2.u]();
     if (func_80161A30(iVar1) == 0) {
-        ((void (*)(void *))guess_FreeObjectAndSubObject_27)(param_1);
+        guess_FreeObjectAndSubObject_27(param_1);
     }
 }
 
@@ -545,7 +545,7 @@ void func_800CDAB4(Unkstruct_80126B58 *param_1) {
         ((void (*)(void *))func_800CDBF4)(param_1);
         guess_NextStep(param_1);
     } else {
-        ((void (*)(void *))guess_FreeObjectAndSubObject_27)(param_1);
+        guess_FreeObjectAndSubObject_27(param_1);
     }
 }
 
@@ -603,7 +603,7 @@ void func_800CDD34(Ent_80164930_80164930 *param_1)
     iVar1 = param_1->unk4C.val;
     D_800CE0C0[param_1->unk2.u]();
     if (func_80161A30(iVar1) == 0) {
-        ((void (*)(void *))guess_FreeObjectAndSubObject_28)(param_1);
+        guess_FreeObjectAndSubObject_28(param_1);
     }
 }
 
@@ -636,7 +636,7 @@ void func_800CDD9C(Ent_80164930_80164930 *param_1) {
         guess_NextStep((void *)param_1);
         func_8014ACC0(iVar1, 1);
     } else {
-        ((void (*)(void *))guess_FreeObjectAndSubObject_28)(param_1);
+        guess_FreeObjectAndSubObject_28(param_1);
     }
 }
 

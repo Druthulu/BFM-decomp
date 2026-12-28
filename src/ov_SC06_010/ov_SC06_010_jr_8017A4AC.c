@@ -1528,7 +1528,7 @@ void func_8017E54C(s32 a0) {
     if (sp10.vz < 0x340) {
         sp10.vz = 0x340;
     }
-    func_8017E5CC(a0, &sp10.vx);
+    func_8017E5CC(a0, &sp10);
 }
 
 

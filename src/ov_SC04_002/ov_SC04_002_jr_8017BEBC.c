@@ -836,7 +836,7 @@ void func_8017FD38(s32 a0) {
         ((Unkstruct_80126948 *)a0)->unk20.s = (n >> 9) + 0x1C7;
     }
 
-    func_8017FE28(a0, &sp10.vx);
+    func_8017FE28(a0, &sp10);
 }
 
 

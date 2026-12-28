@@ -573,7 +573,7 @@ void func_80184CB0(s32 a0) {
     }
     p = &D_801C1418;
     ((Unkstruct_801202A0 *)a0)->unkD0.val = s3;
-    func_8001CD50(s3, (s32)p);
+    func_8001CD50(s3, p);
     D_801C1419 = 0xFF;
     D_801C141A = 0xFF;
     *p = 0xFF;
@@ -624,7 +624,7 @@ void func_80184FA0(s32 a0) {
 
     p = &D_801C1418;
     ((Unkstruct_801202A0 *)a0)->unkD0.val = v0;
-    func_8001CD50(v0, (s32)p);
+    func_8001CD50(v0, p);
 
     D_801C1419 = 0xFF;
     D_801C141A = 0xFF;
@@ -706,7 +706,7 @@ void func_8018520C(s32 a0) {
 
     p = &D_801C13D8;
     ((Unkstruct_801202A0 *)a0)->unkCC.val = v;
-    func_8001CD50(v, (s32)p);
+    func_8001CD50(v, p);
 
     D_801C13DA = 0x80;
     *p = 0x80;

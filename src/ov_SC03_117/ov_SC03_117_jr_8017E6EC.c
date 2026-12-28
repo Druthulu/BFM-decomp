@@ -153,7 +153,7 @@ void func_8017EA1C(s32 a0) {
     ((Unkstruct_801202A0 *)s2)->unkD0.val = s1;
     if (s1 != 0) {
         s0 = (u8 *)&D_801CE398;
-        func_8001CD50(s1, (s32 *)s0);
+        func_8001CD50(s1, s0);
         guess_BuildCircle12Points(s0, 0xE0);
         *(CVECTOR *)s0 = D_801CCEF8;
         D_801CE39C = (*(CVECTOR *)D_801CCEFC);
@@ -1029,7 +1029,7 @@ void func_80180394(void *a0)
 
     s1 = ((Unkstruct_8011DB30 *)a0)->unk20.val;
     p = D_801CE458 + ((Unkstruct_8011DB30 *)a0)->unk2C.val.s * 0x40;
-    func_8001CD50(s1, (s32)p);
+    func_8001CD50(s1, p);
     ((Unkstruct_800B5BD8 *)s1)->head.unk18.w.unk1E.s = 0xCCC;
     ((Unkstruct_800B5BD8 *)s1)->head.unk10.w.unk10.s = 0x400;
     ((Unkstruct_800B5BD8 *)s1)->head.unk18.w.unk1A.s = 0;

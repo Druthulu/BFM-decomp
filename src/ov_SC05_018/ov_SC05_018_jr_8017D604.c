@@ -1571,7 +1571,7 @@ void func_801816A4(void *arg0) {
     }
 
     *(s16 *)(s0 + 2) = 1;
-    func_8018469C((void *)s0, (s32)&D_8018AA24);
+    func_8018469C(s0, &D_8018AA24);
 }
 
 
@@ -2019,7 +2019,7 @@ void func_80182384(void *arg0) {
             ((void (*)(s32))func_80178D18)((s32)arg0);
             ((Unkstruct_801202A0 *)arg0)->unk2 = 1;
             ((Unkstruct_801202A0 *)arg0)->unk34 = 0;
-            ((void (*)(s32, s32))func_8018469C)((s32)arg0, (s32)&D_8018AD84);
+            func_8018469C(arg0, &D_8018AD84);
         }
         break;
     }

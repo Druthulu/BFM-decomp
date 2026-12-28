@@ -39,7 +39,7 @@ extern void ApplyMatrixSV(void *, void *, void *);
 extern void func_800CAEB0(Unkstruct_80126B58 *);
 extern void func_800CAFAC(Unkstruct_80126B58 *);
 extern void func_800CB008(s32 *);
-extern void guess_FreeObjectAndSubObject_7(void);
+extern void guess_FreeObjectAndSubObject_7(Ent_80164930_80164930 *);
 extern void func_800CB3F0(Ent_80164930_80164930 *);
 extern void func_800CB4AC(void);
 extern void func_800CBAA4(Unkstruct_8011D030 *);

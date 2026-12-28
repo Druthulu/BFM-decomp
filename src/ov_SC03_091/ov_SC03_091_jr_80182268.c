@@ -180,7 +180,7 @@ void func_801826C8(s32 a0) {
             sp10.vz = lim;
         }
     }
-    func_80182B48(a0, &sp10.vx);
+    func_80182B48(a0, &sp10);
 }
 
 
@@ -215,7 +215,7 @@ void func_80182788(Unkstruct_80126948 *cam) {
     if (pos.vz < limit) {
         pos.vz = limit;
     }
-    func_80182B48(cam, &pos.vx);
+    func_80182B48(cam, &pos);
 }
 
 
@@ -235,7 +235,7 @@ void func_801828B8(s32 a0) {
     sp10 = guess_g_CameraFollowPos;
     sp10.vx = 0x800;
     sp10.vz = 0x3F0;
-    func_80182B48(a0, &sp10.vx);
+    func_80182B48(a0, &sp10);
 }
 
 
@@ -270,7 +270,7 @@ void func_80182968(Unkstruct_80126948 *cam) {
     if (pos.vz < limit) {
         pos.vz = limit;
     }
-    func_80182B48(cam, &pos.vx);
+    func_80182B48(cam, &pos);
 }
 
 
@@ -290,7 +290,7 @@ void func_80182A98(s32 a0) {
     sp10 = guess_g_CameraFollowPos;
     sp10.vx = 0x340;
     sp10.vz = 0x780;
-    func_80182B48(a0, &sp10.vx);
+    func_80182B48(a0, &sp10);
 }
 
 

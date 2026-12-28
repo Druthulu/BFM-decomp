@@ -90,7 +90,7 @@ void func_800CB214(Ent_80164930_80164930 *arg0) {
         u16 v0 = arg0->unk2.u;
         D_800CBBC8[v0]();
     } else {
-        guess_FreeObjectAndSubObject_11();
+        guess_FreeObjectAndSubObject_11(arg0);
     }
 }
 

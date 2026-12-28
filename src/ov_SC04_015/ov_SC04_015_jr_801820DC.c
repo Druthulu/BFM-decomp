@@ -601,7 +601,7 @@ void func_80182D00() {
         D_801C90A0[i] = ((s32 (*)(s32, s32))func_8001D074)(0x3E, 0x7D);
         (&D_801C90BC)[i * 0x10] = 0;
         guess_BuildCircle12Points(&(&D_801C90BC)[i * 0x10] - 1, 0x30);
-        func_8001CD50(D_801C90A0[i], (s32)(&(&D_801C90BC)[i * 0x10] - 1));
+        func_8001CD50(D_801C90A0[i], (&(&D_801C90BC)[i * 0x10] - 1));
         ((s32 *)D_801C90A0[i])[1] |= 0xD0000040;
         i++;
     } while (i < 6);

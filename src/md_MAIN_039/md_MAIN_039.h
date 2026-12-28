@@ -23,7 +23,7 @@ extern Ent_80164930_80164930 D_8011F9D0[];
 extern void func_80013F3C(void *);
 extern MATRIX *RotMatrixZYX(s32, s32);
 extern void func_800CAED8(Unkstruct_80126B58 *);
-extern void guess_FreeObjectAndSubObject_10(void);
+extern void guess_FreeObjectAndSubObject_10(Ent_80164930_80164930 *);
 extern s32 func_800CB4D4(s32);
 extern void func_800CB5CC(Unkstruct_80126B58 *);
 extern s32 func_800CB6F4(Unkstruct_80126B58 *, int);

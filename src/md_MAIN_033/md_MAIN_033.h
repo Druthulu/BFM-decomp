@@ -32,7 +32,7 @@ extern void func_800139C8(s16, void *, void *);
 extern void func_80015954(SVECTOR *, s32 *);
 extern MATRIX *RotMatrixZYX(s32, s32);
 extern void func_800CAED0(Unkstruct_80126B58 *);
-extern void guess_FreeObjectAndSubObject_5(void);
+extern void guess_FreeObjectAndSubObject_5(Ent_80164930_80164930 *);
 extern void func_800CB3A4(Ent_80164930_80164930 *);
 extern s32 func_800CB4EC(s32);
 extern void func_800CB76C(void *);

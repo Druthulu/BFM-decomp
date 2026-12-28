@@ -170,7 +170,7 @@ void func_8017DB94(s32 a0) {
         sp10.vz = -0xE0;
     }
 
-    func_8017DC70(a0, &sp10.vx);
+    func_8017DC70(a0, &sp10);
 }
 
 

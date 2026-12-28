@@ -376,7 +376,7 @@ void func_8017F304(s32 a0) {
     if (sp10.vx > lo) {
         sp10.vx = lo;
     }
-    func_8017F53C(a0, &sp10.vx);
+    func_8017F53C(a0, &sp10);
 }
 
 
@@ -398,7 +398,7 @@ void func_8017F3D4(s32 a0) {
     sp10.vx = -0x1720;
     sp10.vy = -0x202;
     sp10.vz = 0xF00;
-    func_8017F53C(a0, &sp10.vx);
+    func_8017F53C(a0, &sp10);
 }
 
 
@@ -423,7 +423,7 @@ void func_8017F48C(s32 a0) {
     sp10 = guess_g_CameraFollowPos;
     sp10.vx = -0x1280;
     sp10.vz = 0x11A0;
-    func_8017F53C(a0, &sp10.vx);
+    func_8017F53C(a0, &sp10);
 }
 
 

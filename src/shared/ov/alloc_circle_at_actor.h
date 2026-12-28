@@ -10,7 +10,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     }
     p = &engData_801EB220;
     a0->unkD0.s = spr;
-    func_8001CD50(spr, (s32)p);
+    func_8001CD50(spr, p);
     engData_801EB221 = 0xFF;
     engData_801EB222 = 0xFF;
     *p = 0xFF;
@@ -21,7 +21,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     pos[0] = a0->unk4.i.hi.u;
     pos[1] = a0->unk8.i.hi.u - 0x38;
     pos[2] = a0->unkC.i.hi.u;
-    func_800D20C0((Pos800D20C0 *)&pos[0], (SVECTOR_800 *)&pos[4], 5);
+    func_800D20C0(&pos[0], (SVECTOR_800 *)&pos[4], 5);
     engData_801EB424[0] = pos[0];
     engData_801EB424[1] = pos[1];
     engData_801EB424[2] = pos[2];

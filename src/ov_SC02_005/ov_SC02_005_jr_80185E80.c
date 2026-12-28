@@ -4118,7 +4118,7 @@ void func_8018CB70(void *arg0) {
 
 void func_8018CC28(s32 param_1)
 {
-    func_8001CD50(((Unkstruct_8011DB30 *)param_1)->unk20.val, (s32)&D_801E4958);
+    func_8001CD50(((Unkstruct_8011DB30 *)param_1)->unk20.val, &D_801E4958);
 
     ((Unkstruct_8011DB30 *)param_1)->unk8.i.hi.u -= 0x100;
     *(u32 *)(((Unkstruct_8011DB30 *)param_1)->unk20.val + 4) |= 0x50000000;
@@ -4185,7 +4185,7 @@ void func_8018CD80(s32 param_1)
 
 void func_8018CE04(s32 param_1)
 {
-    func_8001CD50(((Unkstruct_8011DB30 *)param_1)->unk20.val, (s32)&D_801E4918);
+    func_8001CD50(((Unkstruct_8011DB30 *)param_1)->unk20.val, &D_801E4918);
 
     ((Unkstruct_8011DB30 *)param_1)->unk8.i.hi.u -= 0x100;
     ((Unkstruct_800B5BD8 *)*(s32 *)(param_1 + 0x20))->head.unk4.u |= 0x50000000;

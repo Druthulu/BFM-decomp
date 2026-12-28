@@ -310,7 +310,7 @@ void func_8017E3A8(s32 param_1) {
             sp10.vx = -0x240;
         }
     }
-    func_8017E440(param_1, &sp10.vx);
+    func_8017E440(param_1, &sp10);
 }
 
 

@@ -699,7 +699,7 @@ void func_80181338(void *a0)
 
     s1 = ((Unkstruct_8011DB30 *)a0)->unk20.val;
     p = D_801D9760 + ((Unkstruct_8011DB30 *)a0)->unk2C.val.s * 0x40;
-    func_8001CD50(s1, (s32)p);
+    func_8001CD50(s1, p);
     ((Unkstruct_800B5BD8 *)s1)->head.unk18.w.unk1E.s = 0xCCC;
     ((Unkstruct_800B5BD8 *)s1)->head.unk10.w.unk10.s = 0x400;
     ((Unkstruct_800B5BD8 *)s1)->head.unk18.w.unk1A.s = 0;
@@ -2331,7 +2331,7 @@ u8 *func_80183F70(s32 a0, s32 a1, s32 a2) {
     }
 
     sub = CAST_SIGN(u8 *, obj, 0x20);
-    func_8001CD50((s32)sub, (s32)((u8 *)D_801C4770 + (a2 << 6)));
+    func_8001CD50(sub, ((u8 *)D_801C4770 + (a2 << 6)));
 
     *(u16 *)(sub + 0x1E) = 0xC00;
     ((Unkstruct_800B5BD8 *)sub)->head.unk18.w.unk1A.u = 0x1000;

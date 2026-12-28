@@ -141,7 +141,7 @@ void func_8017D130(s32 a0) {
         sp10.vy = -0x100;
     }
 
-    func_8017D1E8(a0, &sp10.vx);
+    func_8017D1E8(a0, &sp10);
 }
 
 

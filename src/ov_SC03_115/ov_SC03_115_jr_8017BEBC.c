@@ -215,7 +215,7 @@ void func_8017D3B0(s32 a0) {
         sp10.vx = -0x170;
     }
     sp10.vz = -0x20;
-    func_8017D420(a0, &sp10.vx);
+    func_8017D420(a0, &sp10);
 }
 
 

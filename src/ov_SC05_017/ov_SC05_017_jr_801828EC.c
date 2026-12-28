@@ -50,7 +50,7 @@ void func_801828EC(void *a0)
             return;
         }
         ((Unkstruct_801202A0 *)a0)->unk2 = 5;
-        func_801849B8((s32 *)a0, (s32)&D_80191C44);
+        func_801849B8(a0, &D_80191C44);
         return;
     }
 }

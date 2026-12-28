@@ -193,7 +193,7 @@ void func_8017E130(void *a0) {
     if (sp10.vy >= -0xFF) {
         sp10.vy = -0x100;
     }
-    func_8017E1E8((s32)a0, &sp10.vx);
+    func_8017E1E8(a0, &sp10);
 }
 
 

@@ -408,7 +408,7 @@ void func_8017EB74(s32 a0) {
         sp10.vz = -0x100;
     }
 
-    func_8017EC74(a0, &sp10.vx);
+    func_8017EC74(a0, &sp10);
 }
 
 

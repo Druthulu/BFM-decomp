@@ -59,7 +59,7 @@ void func_800CAFE8(Ent_80164930_80164930 *arg0) {
         D_800CB8BC[arg0->unk2.u]();
         ((void (*)(void *))func_800CB3A4)(arg0);
     } else {
-        ((void (*)(void *))guess_FreeObjectAndSubObject_5)(arg0);
+        guess_FreeObjectAndSubObject_5(arg0);
     }
 }
 
@@ -103,7 +103,7 @@ void func_800CB058(Ent_80164930_80164930 *arg0)
     guess_PlaySoundUnlessSkipped(0x8EF);
     return;
 fail:
-    ((void (*)(void *))guess_FreeObjectAndSubObject_5)(s1a);
+    guess_FreeObjectAndSubObject_5(s1a);
 }
 
 
@@ -272,7 +272,7 @@ void func_800CB5DC(Unkstruct_8011D030 *arg0) {
 
     if (s1 != NULL) {
         s0 = &D_800CBA88;
-        func_8001CD50((s32)s1, (s32)s0);
+        func_8001CD50(s1, s0);
         guess_BuildCircle12Points(s0, 0x20);
 
         s0->c0.r = 0x20;

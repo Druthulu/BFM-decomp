@@ -146,7 +146,7 @@ void func_8017D524(s32 a0) {
     if (sp10.vz > 0x2140) {
         sp10.vz = 0x2140;
     }
-    func_8017D5A4(a0, &sp10.vx);
+    func_8017D5A4(a0, &sp10);
 }
 
 

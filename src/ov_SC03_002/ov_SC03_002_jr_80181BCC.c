@@ -52,7 +52,7 @@ void func_80181BCC(void *a0) {
     case 6:
         if (func_800D0CE0() == 1) {
             ((void (*)(s32))func_80178D18)((s32)a0);
-            func_80183264(a0, (s32)D_80189A40);
+            func_80183264(a0, D_80189A40);
             ((Unkstruct_801202A0 *)a0)->unk2 = 4;
         }
         break;

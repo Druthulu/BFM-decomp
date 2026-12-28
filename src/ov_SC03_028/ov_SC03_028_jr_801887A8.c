@@ -1059,7 +1059,7 @@ extern void guess_AddVelocityToPos(S800D22E4 *);
 void func_8018A724(s32 param_1)
 {
 
-    func_8001CD50(((Unkstruct_8018A724 *)param_1)->unk20.val, (s32)&D_801EC458);
+    func_8001CD50(((Unkstruct_8018A724 *)param_1)->unk20.val, &D_801EC458);
 
     ((Unkstruct_8018A724 *)param_1)->unk8.i.hi.u -= 0x100;
     ((Unkstruct_8018A724_2 *)*(s32 *)(param_1 + 0x20))->head.unk4.u |= 0x50000000;

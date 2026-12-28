@@ -25,7 +25,7 @@ extern s32 func_80012ABC(s32, s32, s32);
 extern void func_80013F3C(void *);
 extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *, void *);
 extern void func_800CAED0(Unkstruct_80126B58 *);
-extern void guess_FreeObjectAndSubObject_11(void);
+extern void guess_FreeObjectAndSubObject_11(Ent_80164930_80164930 *);
 extern void func_800CB780(Unkstruct_8011D030 *);
 extern void func_800CBA0C(Unkstruct_8011D030 *);
 extern Unkstruct_8001C9D0 *func_8014659C(void);

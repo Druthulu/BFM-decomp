@@ -71,7 +71,7 @@ void func_800CB350(Ent_80164930_80164930 *param_1)
     s32 pad[2];
 
     if (D_80078EC1 != 21) {
-        guess_FreeObjectAndSubObject_13();
+        guess_FreeObjectAndSubObject_13(param_1);
     } else {
         D_800CBEB8[param_1->unk2.u]();
     }
@@ -98,7 +98,7 @@ void func_800CB3AC(Ent_80164930_80164930 *a0) {
         func_800CB620(a0);
         guess_NextStep((void *)a0);
     } else {
-        KR_AS(s32, guess_FreeObjectAndSubObject_13)(a0);
+        guess_FreeObjectAndSubObject_13(a0);
     }
 }
 
@@ -131,7 +131,7 @@ void func_800CB484(Unkstruct_80126B58 *a0) {
 void func_800CB564(int param_1)
 {
     if (((int (*)(void))func_800CB6D4)() != 0) {
-        ((void (*)(int))guess_FreeObjectAndSubObject_13)(param_1);
+        guess_FreeObjectAndSubObject_13(param_1);
     }
 }
 

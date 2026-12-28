@@ -200,7 +200,7 @@ void func_8017D4A0(s32 param_1) {
     if (sp10.vx > 0x2D0) {
         sp10.vx = 0x2D0;
     }
-    func_8017D538(param_1, &sp10.vx);
+    func_8017D538(param_1, &sp10);
 }
 
 

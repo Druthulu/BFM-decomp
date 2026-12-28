@@ -1013,7 +1013,7 @@ void func_80188BA8(s32 a0) {
 void func_80188C34(s32 param_1)
 {
 
-    func_8001CD50(((Unkstruct_80188C34 *)param_1)->unk20.val, (s32)&D_801BCA08);
+    func_8001CD50(((Unkstruct_80188C34 *)param_1)->unk20.val, &D_801BCA08);
 
     ((Unkstruct_80188C34 *)param_1)->unk8.i.hi.u -= 0x100;
     ((Unkstruct_80188C34_2 *)*(s32 *)(param_1 + 0x20))->head.unk4.u |= 0x50000000;

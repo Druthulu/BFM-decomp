@@ -254,7 +254,7 @@ void func_8017D388(s32 a0) {
         sp10.vz = 0x480;
     }
 
-    func_8017D63C(a0, &sp10.vx);
+    func_8017D63C(a0, &sp10);
 }
 
 
@@ -290,7 +290,7 @@ void func_8017D474(s32 a0) {
         sp10.vz = 0x900;
     }
 
-    func_8017D63C(a0, &sp10.vx);
+    func_8017D63C(a0, &sp10);
 }
 
 
@@ -331,7 +331,7 @@ void func_8017D550(s32 a0) {
         sp10.vz = 0x480;
     }
 
-    func_8017D63C(a0, &sp10.vx);
+    func_8017D63C(a0, &sp10);
 }
 
 

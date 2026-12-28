@@ -539,7 +539,7 @@ void func_8017E218(s32 a0) {
         v = 0x400;
     }
     ((Unkstruct_80126948 *)a0)->unk22.s = v;
-    func_8017E300(a0, &sp10.vx);
+    func_8017E300(a0, &sp10);
 }
 
 

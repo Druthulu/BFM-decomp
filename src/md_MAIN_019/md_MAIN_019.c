@@ -121,7 +121,7 @@ void func_800CB2C8(Ent_80164930_80164930 *arg0) {
         u16 v0 = arg0->unk2.u;
         D_800CC124[v0]();
     } else {
-        guess_FreeObjectAndSubObject_9();
+        guess_FreeObjectAndSubObject_9(arg0);
     }
 }
 
@@ -145,7 +145,7 @@ void func_800CB324(Ent_80164930_80164930 *a0) {
         guess_SetWaitTimer_2((s32 *)a0, 0x40);
         guess_NextStep((void *)a0);
     } else {
-        ((void (*)(void *))guess_FreeObjectAndSubObject_9)(a0);
+        guess_FreeObjectAndSubObject_9(a0);
     }
 }
 
@@ -405,7 +405,7 @@ void func_800CBEC0(Unkstruct_80126B58 *arg0)
 
     s1 = arg0->unk20.h;
     if (guess_TickWaitTimer_2((s32)arg0) != 0) {
-        KR_AS(void, guess_FreeObjectAndSubObject_17)(arg0);
+        guess_FreeObjectAndSubObject_17(arg0);
         return;
     }
     func_800CBF80(arg0);

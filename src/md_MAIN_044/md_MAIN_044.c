@@ -28,7 +28,7 @@ void func_800CCBE4(Ent_80164930_80164930 *param_1) {
     param_1->unk20.h->unk4.s &= 0x7FFFFFFF;
     param_1->unk20.h->unk4.s |= iVar1->unk20.h->unk4.s & 0x80000000;
     if (func_801619D0(iVar1) == 0) {
-        ((void (*)(void *))guess_FreeObjectAndSubObject_21)(param_1);
+        guess_FreeObjectAndSubObject_21(param_1);
         guess_SpawnSmallObjectAtOrigin(0x3A, iVar1, 0, 0);
         guess_PlaySoundUnlessSkipped(0xA13);
     }
@@ -48,7 +48,7 @@ void func_800CCCA0(Ent_80164930_80164930 *param_1) {
         param_1->unk60.s = 0;
         ((s32 (*)(void *))guess_NextStep)(param_1);
     } else {
-        ((void (*)(void *))guess_FreeObjectAndSubObject_21)(param_1);
+        guess_FreeObjectAndSubObject_21(param_1);
     }
 }
 
@@ -92,7 +92,7 @@ void func_800CCDB0(Ent_80164930_80164930 *param_1) {
         return;
     }
     if (s2->unk1C8.s == 0) {
-        ((void (*)(void *))guess_FreeObjectAndSubObject_21)(param_1);
+        guess_FreeObjectAndSubObject_21(param_1);
     } else {
         s2->unk1C8.s -= 1;
         func_800CCE88(param_1);
@@ -146,7 +146,7 @@ void func_800CCFC8(Ent_80164930_80164930 *param_1)
     iVar1 = param_1->unk4C.val;
     D_800CE204[param_1->unk2.u]();
     if (func_801619D0(iVar1) == 0) {
-        ((void (*)(void *))guess_FreeObjectAndSubObject_22)(param_1);
+        guess_FreeObjectAndSubObject_22(param_1);
     }
 }
 

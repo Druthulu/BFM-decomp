@@ -992,7 +992,7 @@ void func_80180020(s32 a0) {
         *(u16 *)(p + 0x6) = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + 0x80;
         *(u16 *)(p + 0xA) = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - 0x38;
         *(u16 *)(p + 0xE) = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u - 0x28;
-        func_8001CD50(*(s32 *)(p + 0x20), (s32)q);
+        func_8001CD50(*(s32 *)(p + 0x20), q);
         D_801A9CE9 = 0;
         D_801A9CEA = 0;
         D_801A9CEC = 0;
@@ -1019,7 +1019,7 @@ void func_80180020(s32 a0) {
         *(u16 *)(p + 0x6) = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + 0x68;
         *(u16 *)(p + 0xA) = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - 0x20;
         *(u16 *)(p + 0xE) = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u - 0x28;
-        func_8001CD50(*(s32 *)(p + 0x20), (s32)q);
+        func_8001CD50(*(s32 *)(p + 0x20), q);
         D_801A9D69 = 0;
         D_801A9D6A = 0;
         D_801A9D6C = 0;
@@ -1046,7 +1046,7 @@ void func_80180020(s32 a0) {
         *(u16 *)(p + 0x6) = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + 0x9C;
         *(u16 *)(p + 0xA) = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - 0x20;
         *(u16 *)(p + 0xE) = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u - 0x28;
-        func_8001CD50(*(s32 *)(p + 0x20), (s32)q);
+        func_8001CD50(*(s32 *)(p + 0x20), q);
         D_801A9D29 = 0;
         D_801A9D2A = 0;
         D_801A9D2C = 0;

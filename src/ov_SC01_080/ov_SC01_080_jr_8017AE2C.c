@@ -2332,7 +2332,7 @@ void func_80180FA8(void *a0)
     s1 = *(s32 **)((s8 *)a0 + 0x20);
     ((Unkstruct_8011DB30 *)a0)->unkC.i.hi.u = 0;
     ((Unkstruct_8011DB30 *)a0)->unk8.i.hi.u = v0 - 0x150;
-    func_8001CD50((s32)s1, (s32)D_801C5AC0);
+    func_8001CD50(s1, D_801C5AC0);
     ((Unkstruct_800B5BD8 *)s1)->head.unk18.w.unk1E.s = -0x7334;
     ((Unkstruct_800B5BD8 *)s1)->head.unk10.w.unk10.u = 0x400;
     ((Unkstruct_800B5BD8 *)s1)->head.unk4.u |= 0x50000000;
@@ -2586,7 +2586,7 @@ void func_801816E4(void *a0)
     ((Unkstruct_8011DB30 *)s0)->unkC.i.hi.u = 0;
     v0 += -0x154;
     ((Unkstruct_8011DB30 *)s0)->unk8.i.hi.u = v0;
-    func_8001CD50((s32)s1, (s32)&D_801C5CC0);
+    func_8001CD50(s1, &D_801C5CC0);
 
     v0 = -0x7800;
     ((Unkstruct_800B5BD8 *)s1)->head.unk18.w.unk1E.u = v0;
@@ -2723,7 +2723,7 @@ void func_80181A70(void *a0)
     s0 = *(s32 *)((s32)a0 + 0x20);
     *(s16 *)((s32)a0 + 0xA) = -0x680;
     *(s16 *)((s32)a0 + 0xE) = 0xF0;
-    func_8001CD50((s32)s0, (s32)D_801C5D00);
+    func_8001CD50(s0, D_801C5D00);
     if (*(s16 *)((s32)a0 + 0x2C) == 0) {
         *(u16 *)((s32)a0 + 6) = 0;
         ((Unkstruct_800B5BD8 *)s0)->head.unk10.w.unk12.s = -0x200;

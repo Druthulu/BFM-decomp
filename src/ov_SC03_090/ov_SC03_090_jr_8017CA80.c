@@ -552,7 +552,7 @@ void func_801818B0(s32 a0) {
         sp10.vz = v0;
     }
 
-    func_80181D30(a0, &sp10.vx);
+    func_80181D30(a0, &sp10);
 }
 
 
@@ -633,7 +633,7 @@ void func_80181970(s32 a0) {
         }
     }
 
-    func_80181D30(a0, &sp10.vx);
+    func_80181D30(a0, &sp10);
 }
 
 
@@ -655,7 +655,7 @@ void func_80181AA0(s32 a0) {
     sp10 = guess_g_CameraFollowPos;
     sp10.vx = -0x800;
     sp10.vz = 0x3F0;
-    func_80181D30(a0, &sp10.vx);
+    func_80181D30(a0, &sp10);
 }
 
 
@@ -712,7 +712,7 @@ void func_80181B50(s32 a0) {
         }
     }
 
-    func_80181D30(a0, &sp10.vx);
+    func_80181D30(a0, &sp10);
 }
 
 
@@ -734,7 +734,7 @@ void func_80181C80(s32 a0) {
     sp10 = guess_g_CameraFollowPos;
     sp10.vx = -0x340;
     sp10.vz = 0x780;
-    func_80181D30(a0, &sp10.vx);
+    func_80181D30(a0, &sp10);
 }
 
 

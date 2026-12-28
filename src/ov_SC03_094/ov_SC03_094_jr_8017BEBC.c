@@ -265,7 +265,7 @@ void func_8017D458(s32 a0) {
         sp10.vz = lim;
     }
 
-    func_8017D6D0(a0, &sp10.vx);
+    func_8017D6D0(a0, &sp10);
 }
 
 
@@ -307,7 +307,7 @@ void func_8017D544(s32 a0) {
         sp10.vz = 0x18C0;
     }
 
-    func_8017D6D0(a0, &sp10.vx);
+    func_8017D6D0(a0, &sp10);
 }
 
 

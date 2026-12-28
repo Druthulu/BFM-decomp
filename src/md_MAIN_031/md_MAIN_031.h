@@ -32,7 +32,7 @@ extern void func_800CB428(void *);
 extern void func_800CB5C8(s16 *, u8 *);
 extern void func_800CB6A0(void *, DVECTOR *, void *, s32);
 extern void func_800CB964(void *, DVECTOR *, void *);
-extern void guess_FreeObjectAndSubObject_16(void);
+extern void guess_FreeObjectAndSubObject_16(Ent_80164930_80164930 *);
 extern s32 func_800CBED8(Ent_80164930_80164930 *);
 extern Unkstruct_800B5BD8 *func_80146578(void);
 extern void guess_NextStep(void *);

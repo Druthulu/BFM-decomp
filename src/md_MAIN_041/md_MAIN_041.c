@@ -61,9 +61,9 @@ void func_800CAF9C(Ent_80164930_80164930 *a0) {
         if (value < 0x401) {
             return;
         }
-        ((void (*)(void *))guess_FreeObjectAndSubObject_3)(a0);
+        guess_FreeObjectAndSubObject_3(a0);
     } else {
-        ((void (*)(void *))guess_FreeObjectAndSubObject_3)(a0);
+        guess_FreeObjectAndSubObject_3(a0);
     }
 }
 
@@ -91,7 +91,7 @@ void func_800CB028(Ent_80164930_80164930 *a0) {
         guess_PlaySoundUnlessSkipped(0x8E5);
         guess_NextStep((void *)a0);
     } else {
-        ((void (*)(void *))guess_FreeObjectAndSubObject_3)(a0);
+        guess_FreeObjectAndSubObject_3(a0);
     }
 }
 

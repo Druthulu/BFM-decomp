@@ -47,7 +47,7 @@ void func_80184DDC(void *a0)
             return;
         }
         ((Unkstruct_801202A0 *)a0)->unk2 = 5;
-        func_80187778((s32 *)a0, (s32)&D_80192640);
+        func_80187778(a0, &D_80192640);
         return;
     }
 }

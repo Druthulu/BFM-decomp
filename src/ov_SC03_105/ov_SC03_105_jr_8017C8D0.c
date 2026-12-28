@@ -411,7 +411,7 @@ void func_8017E180(s32 param_1) {
         ((Unkstruct_80126948 *)param_1)->unk30 = -0x40;
         break;
     }
-    func_8017E33C(param_1, (s16*)arr);
+    func_8017E33C(param_1, arr);
 }
 
 

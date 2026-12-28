@@ -314,7 +314,7 @@ void func_8017D5D8(s32 a0) {
         sp10.vz = -0x900;
     }
 
-    func_8017D9C0(a0, &sp10.vx);
+    func_8017D9C0(a0, &sp10);
     func_8017DB58(a0);
 }
 
@@ -352,7 +352,7 @@ void func_8017D6E0(s32 a0) {
         sp10.vz = 0x700;
     }
 
-    func_8017D9C0(a0, &sp10.vx);
+    func_8017D9C0(a0, &sp10);
 }
 
 
@@ -392,7 +392,7 @@ void func_8017D7CC(s32 a0) {
         sp10.vz = -0x900;
     }
 
-    func_8017D9C0(a0, &sp10.vx);
+    func_8017D9C0(a0, &sp10);
     func_8017DB58(a0);
 }
 
@@ -431,7 +431,7 @@ void func_8017D8D4(s32 a0) {
         sp10.vz = 0x700;
     }
 
-    func_8017D9C0(a0, &sp10.vx);
+    func_8017D9C0(a0, &sp10);
 }
 
 

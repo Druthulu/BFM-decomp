@@ -1778,7 +1778,7 @@ void func_80182038(void *a0)
         ((Unkstruct_8011DB30 *)v1)->unk4.i.hi.u = *(u16 *)((s32)a0 + 6);
         ((Unkstruct_8011DB30 *)v1)->unk8.i.hi.u = *(u16 *)((s32)a0 + 0xA);
         ((Unkstruct_8011DB30 *)v1)->unkC.i.hi.u = *(u16 *)((s32)a0 + 0xE);
-        func_8001CD50(((Unkstruct_8011DB30 *)v1)->unk20.val, (s32)D_801A5A40);
+        func_8001CD50(((Unkstruct_8011DB30 *)v1)->unk20.val, D_801A5A40);
     }
 }
 
@@ -2087,7 +2087,7 @@ void func_80182B80(void *a0)
 
     s1 = ((Unkstruct_8011DB30 *)a0)->unk20.val;
     p = D_801A5A80 + ((Unkstruct_8011DB30 *)a0)->unk2C.val.s * 0x40;
-    func_8001CD50(s1, (s32)p);
+    func_8001CD50(s1, p);
     ((Unkstruct_800B5BD8 *)s1)->head.unk18.w.unk1E.s = 0xCCC;
     ((Unkstruct_800B5BD8 *)s1)->head.unk10.w.unk10.s = 0x400;
     ((Unkstruct_800B5BD8 *)s1)->head.unk18.w.unk1A.s = 0;

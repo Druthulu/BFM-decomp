@@ -3162,7 +3162,7 @@ u8 *func_8018D820(s16 a0, u8 *a1, s32 a2) {
     }
 
     sub = CAST_SIGN(u8 *, obj, 0x20);
-    func_8001CD50((s32)sub, (s32)((u8 *)D_801DF5CC + (a2 << 6)));
+    func_8001CD50(sub, ((u8 *)D_801DF5CC + (a2 << 6)));
 
     *(u16 *)(sub + 0x1E) = 0xC00;
     ((Unkstruct_800B5BD8 *)sub)->head.unk18.w.unk1A.u = 0x1000;

@@ -919,7 +919,7 @@ LEND:
     u2 = buf[2];
     *(s16 *)(tp - 6) = t1;
     *(s16 *)(tp - 4) = func_80012F74(*(s16 *)(tp - 4), u2, 4, 1);
-    func_8017D280(a0, (s16 *)(tp - 8));
+    func_8017D280(a0, (tp - 8));
 }
 
 
@@ -2809,7 +2809,7 @@ s32 a0;
         ((Unkstruct_8011DB30 *)result)->unk4.i.hi.u = *(u16 *)(a0 + 0x6);
         ((Unkstruct_8011DB30 *)result)->unk8.i.hi.u = *(u16 *)(a0 + 0xA);
         ((Unkstruct_8011DB30 *)result)->unkC.i.hi.u = *(u16 *)(a0 + 0xE);
-        func_8001CD50(((Unkstruct_8011DB30 *)result)->unk20.val, (s32)D_8019BA88);
+        func_8001CD50(((Unkstruct_8011DB30 *)result)->unk20.val, D_8019BA88);
     }
 }
 
@@ -3115,7 +3115,7 @@ void func_80181140(void *a0)
 
     s1 = ((Unkstruct_8011DB30 *)a0)->unk20.val;
     p = D_8019BAC8 + ((Unkstruct_8011DB30 *)a0)->unk2C.val.s * 0x40;
-    func_8001CD50(s1, (s32)p);
+    func_8001CD50(s1, p);
     ((Unkstruct_800B5BD8 *)s1)->head.unk18.w.unk1E.s = 0xCCC;
     ((Unkstruct_800B5BD8 *)s1)->head.unk10.w.unk10.s = 0x400;
     ((Unkstruct_800B5BD8 *)s1)->head.unk18.w.unk1A.s = 0;

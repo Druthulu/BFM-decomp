@@ -694,7 +694,7 @@ void func_8017E2B8(s32 a0) {
         sel = 0x600;
     ((Unkstruct_80126948 *)a0)->unk22.s = sel;
 
-    func_8017E414(a0, &sp10.vx);
+    func_8017E414(a0, &sp10);
 }
 
 

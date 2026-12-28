@@ -373,7 +373,7 @@ void func_8017D96C(s32 a0) {
     Blob8_8018A47C_8017D96C tmp;
 
     tmp = guess_g_CameraFollowPos;
-    ((void (*)(s32, Blob8_8018A47C_8017D96C *))func_8017D9B4)(a0, &tmp);
+    func_8017D9B4(a0, &tmp);
 }
 
 

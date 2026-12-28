@@ -654,7 +654,7 @@ extern void func_80164418(Ent_80164930_80164930 *);
 extern void func_80164530(Ent_80164930_80164930 *);
 extern void func_80164A74(s32 *);
 extern void func_80164ACC(s32);
-extern void guess_FreeObjectAndSubObject(void);
+extern void guess_FreeObjectAndSubObject(Ent_80164930_80164930 *);
 extern void func_80164DD0(Ent_80164930_80164930 *);
 extern void func_80165124(Ent_80164930_80164930 *);
 extern void func_8016533C(void);

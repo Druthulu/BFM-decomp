@@ -440,7 +440,7 @@ void func_8017F2B8(s32 a0) {
     if (sp10.vz < lim) {
         sp10.vz = lim;
     }
-    func_8017F918(a0, &sp10.vx);
+    func_8017F918(a0, &sp10);
 }
 
 
@@ -461,7 +461,7 @@ void func_8017F3E8(s32 a0) {
     sp10 = guess_g_CameraFollowPos;
     sp10.vx = -0x740;
     sp10.vz = 0x1020;
-    func_8017F918(a0, &sp10.vx);
+    func_8017F918(a0, &sp10);
 }
 
 
@@ -536,7 +536,7 @@ void func_8017F498(s32 a0) {
     if (lim < sp10.vy) {
         sp10.vy = lim;
     }
-    func_8017F918(a0, &sp10.vx);
+    func_8017F918(a0, &sp10);
 }
 
 
@@ -557,7 +557,7 @@ void func_8017F624(s32 a0) {
     sp10 = guess_g_CameraFollowPos;
     sp10.vx = -0x240;
     sp10.vz = 0x18E0;
-    func_8017F918(a0, &sp10.vx);
+    func_8017F918(a0, &sp10);
 }
 
 
@@ -577,7 +577,7 @@ void func_8017F6D4(s32 a0) {
     sp10 = guess_g_CameraFollowPos;
     sp10.vx = 0;
     sp10.vz = 0x18E0;
-    func_8017F918(a0, &sp10.vx);
+    func_8017F918(a0, &sp10);
 }
 
 void func_8017F780(s32 a0) {
@@ -603,7 +603,7 @@ void func_8017F780(s32 a0) {
     if (lim < sp10.vz) {
         sp10.vz = lim;
     }
-    func_8017F918(a0, &sp10.vx);
+    func_8017F918(a0, &sp10);
 }
 
 void func_8017F858(s32 a0) {
@@ -625,7 +625,7 @@ void func_8017F858(s32 a0) {
     if (sp10.vz < lim) {
         sp10.vz = lim;
     }
-    func_8017F918(a0, &sp10.vx);
+    func_8017F918(a0, &sp10);
 }
 
 
@@ -6352,7 +6352,7 @@ void func_8018A090(void *a0)
     iVar2 = (s32)guess_AllocSpriteObjectHigh();
     ((Unkstruct_801202A0 *)a0)->unk20.p = iVar2;
     if (iVar2 != 0) {
-        func_8001CD50(iVar2, (s32)puVar3);
+        func_8001CD50(iVar2, puVar3);
         ((Unkstruct_800B5BD8 *)iVar2)->head.unk10.w.unk10.u = 0x400;
         CAST_WIDTH(u32, iVar2, 4) = CAST_WIDTH(u32, iVar2, 4) | 0x60000000;
         guess_BuildCircle12Points(puVar3, 0x40);

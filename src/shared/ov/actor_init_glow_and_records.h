@@ -35,7 +35,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     }
     p = &engData_801EB1E0;
     a0->unkCC.s = spr;
-    func_8001CD50(spr, (s32)p);
+    func_8001CD50(spr, p);
     engData_801EB1E2 = 0x80;
     *p = 0x80;
     engData_801EB1E1 = 0xE0;

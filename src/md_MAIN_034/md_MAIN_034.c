@@ -681,7 +681,7 @@ void func_800CC260(s32 a0) {
 void func_800CC298(Ent_80164930_80164930 *a0) {
 
     if (D_80078EC1 != 0x10) {
-        guess_FreeObjectAndSubObject_19();
+        guess_FreeObjectAndSubObject_19(a0);
     } else {
         func_800CC968(a0);
         func_800CC9AC(a0);
@@ -702,7 +702,7 @@ void func_800CC298(Ent_80164930_80164930 *a0) {
  * word copy (fields are u8, so the struct's natural alignment is 1, matching the
  * "Quad" block-copy idiom noted on the seed_ref twin ov_SC02_011:func_8017FB14). */
 
-extern void guess_FreeObjectAndSubObject_19(void);   /* TU later defines this void(void) at line 78; call with an
+extern void guess_FreeObjectAndSubObject_19(Ent_80164930_80164930 *);   /* TU later defines this void(void) at line 78; call with an
                                  * unspecified-arglist decl here (house style, see func_800CC1E8
                                  * above) avoids a 1-arg-vs-0-arg prototype conflict when this
                                  * function's INCLUDE_ASM slot (earlier in file) is replaced. */
@@ -744,7 +744,7 @@ void func_800CC310(Ent_80164930_80164930 *a0)
 
         guess_NextStep(a0);
     } else {
-        KR_AS(void, guess_FreeObjectAndSubObject_19)(a0);
+        guess_FreeObjectAndSubObject_19(a0);
     }
 }
 
@@ -842,7 +842,7 @@ void func_800CC658(Ent_80164930_80164930 *a0) {
     v = v1->unk18.w.unk1E.u + 0x80;
     v1->unk18.w.unk1E.u = v;
     if (v >= 0x1000) {
-        KR_AS(void, guess_FreeObjectAndSubObject_19)(a0);
+        guess_FreeObjectAndSubObject_19(a0);
     }
 }
 

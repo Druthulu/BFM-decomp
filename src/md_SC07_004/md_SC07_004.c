@@ -7238,7 +7238,7 @@ void func_801AD31C(Unkstruct_8011DB30 *s1)
         guess_BuildCircle12Points(s0, 0x80);
         s0->c0 = D_801A021C;
         s0->c1 = D_801A021C;
-        func_8001CD50(s1->unk20.val, (s32)s0);
+        func_8001CD50(s1->unk20.val, s0);
         sub = s1->unk20.spr;
         c = 0x5000;
         sub->head.unk18.w.unk1A.u = c;
@@ -7254,7 +7254,7 @@ void func_801AD31C(Unkstruct_8011DB30 *s1)
         guess_BuildCircle12Points(s0, 0x80);
         s0->c0 = D_801A0224;
         s0->c1 = D_801A0228;
-        func_8001CD50(s1->unk20.val, (s32)s0);
+        func_8001CD50(s1->unk20.val, s0);
         sub = s1->unk20.spr;
         c = 0x100;
         sub->head.unk18.w.unk1A.u = c;

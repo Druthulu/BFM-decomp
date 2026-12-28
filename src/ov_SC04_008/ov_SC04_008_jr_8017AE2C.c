@@ -317,7 +317,7 @@ void func_8017D168(s32 a0) {
     }
     sp10 = guess_g_CameraFollowPos;
     sp10.vz = -0x480;
-    func_8017D210(a0, &sp10.vx);
+    func_8017D210(a0, &sp10);
 }
 
 

@@ -1288,7 +1288,7 @@ void func_80181580(s32 arg0) {
 
     var_s2 = ((Unkstruct_801202A0 *)arg0)->unk20.p;
     ptr = D_80197B60 + (((Unkstruct_801202A0 *)arg0)->unk70 * 0x40);
-    func_8001CD50(var_s2, (s32) ptr);
+    func_8001CD50(var_s2, ptr);
     guess_BuildCircle12Points(ptr, 0x80);
     KR_AS(void, func_80181844)(arg0, ptr);
     ((Unkstruct_800B5BD8 *)var_s2)->head.unk2C.u = 0xC040;
@@ -1348,7 +1348,7 @@ void func_8018172C(s32 arg0)
     var_s2 = ((Unkstruct_801202A0 *)arg0)->unk20.p;
     ptr = D_80197B60 + (((Unkstruct_801202A0 *)arg0)->unk70 * 0x40);
     ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u += 0x40;
-    func_8001CD50(var_s2, (s32) ptr);
+    func_8001CD50(var_s2, ptr);
     guess_BuildCircle12Points(ptr, 0x80);
     KR_AS(void, func_80181844)(arg0, ptr);
     *(s32 *)(ptr + 0) = 0xF0;

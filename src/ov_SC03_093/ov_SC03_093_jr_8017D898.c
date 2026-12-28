@@ -241,7 +241,7 @@ void func_8017EE38(s32 a0) {
         c = 0x480;
         sp10.vz = c;
     }
-    func_8017EF20(a0, &sp10.vx);
+    func_8017EF20(a0, &sp10);
 }
 
 

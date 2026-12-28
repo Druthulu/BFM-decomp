@@ -369,7 +369,7 @@ void func_8018236C() {
         D_801E1A30[i] = ((s32 (*)(s32, s32))func_8001D074)(0x3E, 0x7D);
         (&D_801E1A4C)[i * 0x10] = 0;
         guess_BuildCircle12Points(&(&D_801E1A4C)[i * 0x10] - 1, 0x30);
-        func_8001CD50(D_801E1A30[i], (s32)(&(&D_801E1A4C)[i * 0x10] - 1));
+        func_8001CD50(D_801E1A30[i], (&(&D_801E1A4C)[i * 0x10] - 1));
         ((s32 *)D_801E1A30[i])[1] |= 0xD0000040;
         i++;
     } while (i < 6);
@@ -1374,8 +1374,7 @@ void func_801843B8(s32 a0)
 #include "../shared/ov/cls_3aa0211c9ea3.h"
 #undef SHARED_FN
 
-void aF801843E0(Unkstruct_801202A0 *a0, s32 a1) __asm__("func_801843E0");
-#define SHARED_FN aF801843E0
+#define SHARED_FN func_801843E0
 #include "../shared/ov/cls_e15e89635674.h"
 #undef SHARED_FN
 

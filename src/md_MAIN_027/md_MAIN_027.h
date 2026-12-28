@@ -33,7 +33,7 @@ extern void func_800CB82C(Unkstruct_80126B58 *, Base_CBA44_t *);
 extern s32 func_800CBA44(SV_CBA44_t *, P2_CBA44_t *, Base_CBA44_t *, P2_CBA44_t *, s32 *, s32 *);
 extern void func_800CBBF8(Src_80017930 *, DVECTOR *);
 extern void func_800CBCB4(void *);
-extern void guess_FreeObjectAndSubObject_18(void);
+extern void guess_FreeObjectAndSubObject_18(Ent_80164930_80164930 *);
 extern void func_800CC024(Ent_80164930_80164930 *);
 extern void func_8012A62C(s32);
 extern s32 func_8012EF34(s32, Vec3s *);

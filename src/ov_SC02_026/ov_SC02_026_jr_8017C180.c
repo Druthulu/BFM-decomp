@@ -229,7 +229,7 @@ void func_8017D508(s32 a0) {
     if (sp10.vy >= -0x101) {
         sp10.vy = -0x102;
     }
-    func_8017D780(a0, &sp10.vx);
+    func_8017D780(a0, &sp10);
 }
 
 
@@ -250,7 +250,7 @@ void func_8017D6D0(s32 a0) {
     sp10 = guess_g_CameraFollowPos;
     sp10.vx = 0x400;
     sp10.vz = 0xE20;
-    func_8017D780(a0, &sp10.vx);
+    func_8017D780(a0, &sp10);
 }
 
 

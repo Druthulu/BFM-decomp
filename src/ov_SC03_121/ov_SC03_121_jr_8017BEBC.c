@@ -295,7 +295,7 @@ void func_8017D3C4(void) {
 void func_8017D49C(s32 param_1) {
     s16 unused[4];
 
-    func_8017D4C4(param_1, (s16 *)&D_80185C5C);
+    func_8017D4C4(param_1, &D_80185C5C);
 }
 
 

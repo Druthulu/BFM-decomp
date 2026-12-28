@@ -651,7 +651,7 @@ void func_80180DA8(s32 a0) {
         sp10.vy = -0x220;
     }
 
-    func_80180EA8(a0, &sp10.vx);
+    func_80180EA8(a0, &sp10);
 }
 
 
@@ -664,7 +664,7 @@ void func_80180E60(s32 a0) {
     Blob8_8018A47C_80180E60 tmp;
 
     tmp = D_801BFD88;
-    ((void (*)(s32, Blob8_8018A47C_80180E60 *))func_80180EA8)(a0, &tmp);
+    func_80180EA8(a0, &tmp);
 }
 
 
@@ -764,7 +764,7 @@ void func_80181230(void *a0)
     if (obj != 0) {
         s32 *q = (s32 *)obj;
 
-        func_8001CD50(obj, (s32)p);
+        func_8001CD50(obj, p);
         guess_BuildCircle12Points(p, 0x90);
         *p = 0xC0;
         ((Unkstruct_800B5BD8 *)obj)->head.unk10.w.unk10.u = 0x400;

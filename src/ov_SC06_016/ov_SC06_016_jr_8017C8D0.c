@@ -184,7 +184,7 @@ void func_8017DC34(s32 a0) {
     if (sp10.vz >= 0x241) {
         sp10.vz = 0x240;
     }
-    func_8017DD14(a0, &sp10.vx);
+    func_8017DD14(a0, &sp10);
 }
 
 
@@ -1599,7 +1599,7 @@ void func_801806FC(void *a0)
     (&D_8019FB58)[(s32)s2 >> 2] = (void *)obj;
 
     if (obj != 0) {
-        func_8001CD50((s32)obj, (s32)s3);
+        func_8001CD50(obj, s3);
         CAST_WIDTH(s32, (s32)obj, 4) |= 0xD0000000;
     }
 }

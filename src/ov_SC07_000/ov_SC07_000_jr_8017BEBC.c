@@ -200,7 +200,7 @@ void func_8017DBA0(s32 param_1) {
         sp10.vy = -0x400;
     }
 
-    func_8017DC68(param_1, &sp10.vx);
+    func_8017DC68(param_1, &sp10);
 }
 
 

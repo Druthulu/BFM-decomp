@@ -422,7 +422,7 @@ void func_80181440(s32 a0) {
         sp10.vz = lim;
     }
 
-    func_801815DC(a0, &sp10.vx);
+    func_801815DC(a0, &sp10);
 }
 
 

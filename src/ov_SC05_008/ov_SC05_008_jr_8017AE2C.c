@@ -625,7 +625,7 @@ void func_8017D900(s32 param_1) {
     sp10[1] = rec[1];
     sp10[2] = rec[2];
     *(u16 *)(self + 0x38) = *(u16 *)(self + 0x38) + 1;
-    func_8017DAB8((s32)self, sp10);
+    func_8017DAB8(self, sp10);
 }
 
 

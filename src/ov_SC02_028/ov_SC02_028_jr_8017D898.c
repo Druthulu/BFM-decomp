@@ -432,7 +432,7 @@ void func_8017F420(s32 param_1) {
     if (sp10.vz < k) {
         sp10.vz = k;
     }
-    func_8017F9AC(param_1, &sp10.vx);
+    func_8017F9AC(param_1, &sp10);
 }
 
 
@@ -454,7 +454,7 @@ void func_8017F558(s32 a0) {
     sp10 = guess_g_CameraFollowPos;
     sp10.vx = 0x380;
     sp10.vz = 0x1320;
-    func_8017F9AC(a0, &sp10.vx);
+    func_8017F9AC(a0, &sp10);
 }
 
 void func_8017F608(void *arg0) {
@@ -518,7 +518,7 @@ void func_8017F608(void *arg0) {
         }
     }
 
-    func_8017F9AC((s32)arg0, &sp10.vx);
+    func_8017F9AC(arg0, &sp10);
 }
 
 
@@ -540,7 +540,7 @@ void func_8017F794(s32 a0) {
     sp10 = guess_g_CameraFollowPos;
     sp10.vx = 0x880;
     sp10.vz = 0x980;
-    func_8017F9AC(a0, &sp10.vx);
+    func_8017F9AC(a0, &sp10);
 }
 
 
@@ -562,7 +562,7 @@ void func_8017F844(s32 a0) {
     sp10 = guess_g_CameraFollowPos;
     sp10.vx = 0x880;
     sp10.vz = 0xC40;
-    func_8017F9AC(a0, &sp10.vx);
+    func_8017F9AC(a0, &sp10);
 }
 
 
@@ -584,7 +584,7 @@ void func_8017F8F4(s32 a0) {
     sp10.vx = 0x880;
     sp10.vy = -0xAC2;
     sp10.vz = 0xA00;
-    func_8017F9AC(a0, &sp10.vx);
+    func_8017F9AC(a0, &sp10);
 }
 
 

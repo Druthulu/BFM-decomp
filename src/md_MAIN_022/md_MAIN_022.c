@@ -91,7 +91,7 @@ void func_800CB0B8(void *a0) {
 void func_800CB10C(Ent_80164930_80164930 *a0) {
 
     if (D_80078EC1 != 4) {
-        KR_AS(void, guess_FreeObjectAndSubObject_7)(a0);
+        guess_FreeObjectAndSubObject_7(a0);
         return;
     }
     func_800CB3F0(a0);
@@ -145,7 +145,7 @@ void func_800CB1BC(Unkstruct_80126B58 *a0)
 
             guess_NextStep((s32)a0);
         } else {
-            KR_AS(void, guess_FreeObjectAndSubObject_7)(a0);
+            guess_FreeObjectAndSubObject_7(a0);
         }
     }
 }

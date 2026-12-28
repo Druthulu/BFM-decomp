@@ -177,7 +177,7 @@ void func_8017D1AC(s32 a0) {
         ((Unkstruct_80126948 *)a0)->unk20.s = 0x2AA;
     }
 
-    func_8017D288(a0, &sp10.vx);
+    func_8017D288(a0, &sp10);
 }
 
 

@@ -160,7 +160,7 @@ void func_8017D130(s32 a0) {
 
     sp10.vz = 0x480;
 
-    func_8017D238(a0, &sp10.vx);
+    func_8017D238(a0, &sp10);
 }
 
 

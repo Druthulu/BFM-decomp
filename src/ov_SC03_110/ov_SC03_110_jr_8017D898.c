@@ -154,7 +154,7 @@ void func_8017EB14(s32 a0) {
         sp10.vy = -0x300;
     }
 
-    func_8017EBFC(a0, &sp10.vx);
+    func_8017EBFC(a0, &sp10);
 }
 
 

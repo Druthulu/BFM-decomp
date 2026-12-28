@@ -66,7 +66,7 @@ void func_8018644C(void *arg0)
 {
     if (func_8018766C(8, 0x14) == 0) {
         ((Unkstruct_801202A0 *)arg0)->unk2 = 1;
-        func_80187778((s32 *)arg0, (s32)&D_80192970);
+        func_80187778(arg0, &D_80192970);
     }
 }
 
@@ -75,7 +75,7 @@ void func_80186498(void * arg0) {
     if (func_80178970(arg0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 2;
-        ((void (*)(s32, s32))func_80187778)((int)arg0, (int)&D_80192970);
+        func_80187778(arg0, &D_80192970);
     }
 }
 
@@ -90,7 +90,7 @@ void func_801864E8(void *a0) {
         } else {
             ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         }
-        func_80187778((s32 *)a0, (s32)&D_80192970);
+        func_80187778(a0, &D_80192970);
         v1 = CAST_SIGN(void *, (char *)a0, 0x68);
         *(s16 *)((char *)v1 + 0xC) = 0x7FFF;
         ((Unkstruct_801202A0 *)a0)->unkD4.p = func_801788B8(a0, &func_80186568);
@@ -105,7 +105,7 @@ extern void func_80178BF8(void);
 
     void func_801865E0(short *a0) {
         ((Unkstruct_801202A0 *)a0)->unk2 = 0x2;
-        func_80187778((s32 *)a0, (s32)&D_801929E8);
+        func_80187778(a0, &D_801929E8);
     }
 
 #define SHARED_FN func_8018660C
@@ -137,7 +137,7 @@ void func_80186700(s32 *a0) {
     *(s32 *)((s32)a0[0x33] + 0xB0) = 2;
     if (func_8018766C(0xB, 0x17) != 0) {
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
-        ((void (*)(s32 *, void *))func_80187778)(a0, (void *)&(*(s32 *)&D_801929E8));
+        func_80187778(a0, (void *)&(*(s32 *)&D_801929E8));
     }
 }
 
@@ -146,7 +146,7 @@ void func_80186758(void * arg0) {
     if (func_80178970(arg0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)arg0);
         ((Unkstruct_801202A0 *)arg0)->unk2 = 2;
-        ((void (*)(s32, s32))func_80187778)((int)arg0, (int)&D_801929E8);
+        func_80187778(arg0, &D_801929E8);
     }
 }
 
@@ -158,7 +158,7 @@ void func_801867A8(void *a0) {
         } else {
             ((Unkstruct_801202A0 *)a0)->unk2 = 2;
         }
-        func_80187778((s32 *)a0, (s32)&D_801929E8);
+        func_80187778(a0, &D_801929E8);
         ((Unkstruct_801202A0 *)a0)->unk68->unkC.s = 0x7FFF;
         ((Unkstruct_801202A0 *)a0)->unkD4.p = func_801788B8(a0, func_80186828);
     }

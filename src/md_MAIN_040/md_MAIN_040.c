@@ -64,9 +64,9 @@ void func_800CAFC4(Ent_80164930_80164930 *a0) {
         if (value < 0x401) {
             return;
         }
-        ((void (*)(void *))guess_FreeObjectAndSubObject_6)(a0);
+        guess_FreeObjectAndSubObject_6(a0);
     } else {
-        ((void (*)(void *))guess_FreeObjectAndSubObject_6)(a0);
+        guess_FreeObjectAndSubObject_6(a0);
     }
 }
 
@@ -87,7 +87,7 @@ void func_800CB038(Ent_80164930_80164930 *a0) {
         guess_PlaySoundUnlessSkipped(0x8F3);
         guess_NextStep(a0);
     } else {
-        ((void (*)(void *))guess_FreeObjectAndSubObject_6)(a0);
+        guess_FreeObjectAndSubObject_6(a0);
     }
 }
 
@@ -109,7 +109,7 @@ void func_800CB114(Unkstruct_80126B58 *a0) {
     save.vz += 0x71;
     memcpy((void *)(obj + 0x10), &save, 8);
     if (guess_TickWaitTimer_2((s32)a0) != 0) {
-        ((void (*)(void *))guess_FreeObjectAndSubObject_6)(a0);
+        guess_FreeObjectAndSubObject_6(a0);
         return;
     }
     f = (func_80163950((s32)a0) != 0) << 13;

@@ -3577,9 +3577,8 @@ void func_80017930(Src_80017930 *arg0, s32 arg1, s32 arg2)
 
 /* func_80017B98: builds one sprite packet (draw-mode word + SPRT) from the caller's request block and links it into
  * the current buffer's ordering table at depth otz */
-void func_80017B98(void *request)
+void func_80017B98(Src_80017B98 *src)
 {
-    Src_80017B98 *src = request;
     Unkstruct_8012956C *work = guess_g_RenderWork;
     PktTpSprt_8013DD68 *pkt;
     SPRT *sprt; /* its tag is the packet's draw-mode word */
@@ -7461,9 +7460,9 @@ void func_8001CD04(Unkstruct_800B5BD8 *a0, s32 a1)
     a0->head.unk2C.u = 0;
 }
 
-void func_8001CD50(Unkstruct_800B5BD8 *a0, s32 a1) {
+void func_8001CD50(Unkstruct_800B5BD8 *a0, void *a1) {
     Unkstruct_800B5BD8 *s0 = a0;
-    s32 s1 = a1;
+    s32 s1 = (s32)a1;
     func_8001CF48(s0);
     s0->head.unk2.s = 5;
     s0->head.unk20.s = s1;

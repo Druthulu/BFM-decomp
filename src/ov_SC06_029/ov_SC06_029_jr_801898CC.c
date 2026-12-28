@@ -620,7 +620,7 @@ void func_8018A7C4(s32 a0)
         guess_BuildCircle12Points(base, 0x80);
         *base = 0x00402040;
         D_801E0004 = 0;
-        func_8001CD50(obj, (s32)base);
+        func_8001CD50(obj, base);
         *(s16 *)(obj + 0x10) = -0x400;
         *(u16 *)(obj + 0x2C) = 0xC008;
         *(s16 *)(obj + 0xA) = -0x102;

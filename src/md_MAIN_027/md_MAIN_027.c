@@ -519,7 +519,7 @@ after:
 void func_800CBECC(Ent_80164930_80164930 *param_1)
 {
     if (D_80078EC1 != 24) {
-        guess_FreeObjectAndSubObject_18();
+        guess_FreeObjectAndSubObject_18(param_1);
     } else {
         D_800CC1C4[param_1->unk2.u]();
     }
@@ -547,7 +547,7 @@ void func_800CBF28(Ent_80164930_80164930 *p1)
         func_800CC024(p1);
         guess_NextStep((void *)p1);
     } else {
-        KR_AS(void, guess_FreeObjectAndSubObject_18)(p1);
+        guess_FreeObjectAndSubObject_18(p1);
     }
 }
 

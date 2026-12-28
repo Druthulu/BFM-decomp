@@ -17,7 +17,7 @@ extern s32 D_800CBF14;
 extern s32 D_800CBF54;
 
 extern void func_800CAEC0(Unkstruct_80126B58 *);
-extern void guess_FreeObjectAndSubObject_13(void);
+extern void guess_FreeObjectAndSubObject_13(Ent_80164930_80164930 *);
 extern void func_800CB620(Ent_80164930_80164930 *);
 extern void func_800CB684(Ent_80164930_80164930 *, s32);
 extern s32 func_800CB6D4(Ent_80164930_80164930 *);

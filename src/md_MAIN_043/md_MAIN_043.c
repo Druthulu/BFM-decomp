@@ -160,7 +160,7 @@ void func_800CCF50(Ent_80164930_80164930 *ent) {
         func_800CD27C(ent);
         guess_NextStep(ent);
     } else {
-        ((void (*)(void *))guess_FreeObjectAndSubObject_23)(ent);
+        guess_FreeObjectAndSubObject_23(ent);
     }
 }
 
@@ -339,7 +339,7 @@ void func_800CD404(Ent_80164930_80164930 *a0) {
         ((void (*)(void *, void *))func_800CD6D4)((void *)a0, (void *)s3);
         guess_NextStep((void *)a0);
     } else {
-        ((void (*)(void *))guess_FreeObjectAndSubObject_25)((void *)a0);
+        guess_FreeObjectAndSubObject_25(a0);
     }
 }
 

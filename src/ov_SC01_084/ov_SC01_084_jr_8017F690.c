@@ -199,7 +199,7 @@ void func_8017FC10(void *a0)
     s32 obj;
 
     obj = ((Unkstruct_8011DB30 *)a0)->unk20.val;
-    func_8001CD50(obj, (s32)&D_801C7AC0);
+    func_8001CD50(obj, &D_801C7AC0);
 
     ((Unkstruct_800B5BD8 *)obj)->unk34.s = D_801C7B80;
     ((Unkstruct_800B5BD8 *)obj)->head.unk4.s |= 0x50000100;

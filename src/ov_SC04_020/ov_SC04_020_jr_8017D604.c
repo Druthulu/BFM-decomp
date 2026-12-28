@@ -333,7 +333,7 @@ void func_8017EE50(s32 obj) {
         func_801823BC(1);
         if (func_80181780(obj) != 0) {
             ((Unkstruct_801202A0 *)obj)->unk2 = 1;
-            func_80181494((s32 *)obj, (s32)&D_801871F8);
+            func_80181494(obj, &D_801871F8);
         }
         break;
     case 5:
@@ -381,7 +381,7 @@ void func_8017F0DC(s32 obj) {
         ((Unkstruct_801202A0 *)*(s32 *)(obj + 0xCC))->extE.kSC03_001_80187DAC.unkB0 = 2;
         if (func_80181388(7, 0x15) == 0) {
             ((Unkstruct_801202A0 *)obj)->unk2 = 1;
-            func_80181494((s32 *)obj, (s32)&D_801871F8);
+            func_80181494(obj, &D_801871F8);
         }
         break;
     case 1:

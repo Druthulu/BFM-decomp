@@ -1369,7 +1369,7 @@ extern void func_801844A8(Unkstruct_801202A0 *);
 extern s32 func_801844E8(Unkstruct_801202A0 *);
 extern s32 func_80184590(s32, s32);
 extern void func_80184674(s32);
-extern void func_8018469C(Unkstruct_801202A0 *, s32);
+extern void func_8018469C(Unkstruct_801202A0 *, SVECTOR *);
 extern s32 func_801846E4(void);
 extern s32 func_80184828(void);
 extern void func_801848B8(s32, s32, s32, s32);

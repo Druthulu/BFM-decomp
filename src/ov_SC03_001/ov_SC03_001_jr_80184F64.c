@@ -54,7 +54,7 @@ void func_80184F64(void *a0)
             return;
         }
         ((Unkstruct_801202A0 *)a0)->unk2 = 0xC;
-        func_80187778((s32 *)a0, (s32)&D_80192640);
+        func_80187778(a0, &D_80192640);
         return;
     }
 }
@@ -130,7 +130,7 @@ void func_801852E4(void * arg0) {
     if (func_80178970(arg0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)arg0);
         *(short *)((char *)arg0 + 0x2) = 6;
-        ((void (*)(s32, s32))func_80187778)((int)arg0, (int)&D_80192640);
+        func_80187778(arg0, &D_80192640);
     }
 }
 
@@ -150,7 +150,7 @@ void func_80185380(void * arg0) {
     if (func_80178970(arg0) != 0) {
         ((void (*)(s32))func_80178D18)((s32)arg0);
         *(short *)((char *)arg0 + 0x2) = 0xC;
-        ((void (*)(s32, s32))func_80187778)((int)arg0, (int)&D_80192640);
+        func_80187778(arg0, &D_80192640);
     }
 }
 
@@ -170,7 +170,7 @@ void func_801853D0(void *arg0) {
             return;
         }
         ((Unkstruct_801202A0 *)a0)->unk2 = 6;
-        ((void (*)(s32 *, void *))func_80187778)(a0, (void *)&(*(s32 *)&D_80192640));
+        func_80187778(a0, (void *)&(*(s32 *)&D_80192640));
     }
 
 void func_80185474(void *arg0) {
@@ -216,7 +216,7 @@ void *arg0;
             v = 5;
         }
         do { ((Unkstruct_801202A0 *)arg0)->unk2 = v; } while (0);
-        func_80187778((s32 *)arg0, (s32)&D_80192640);
+        func_80187778(arg0, &D_80192640);
         v1 = CAST_SIGN(void *, (char *)arg0, 0x68);
         *(s16 *)((char *)v1 + 0xC) = 0x7FFF;
         func_801788B8(arg0, &func_801855CC);
@@ -363,7 +363,7 @@ s32 func_801856A8(void *a0)
 
     void func_80185874(short *param_1) {
         ((Unkstruct_801202A0 *)param_1)->unk2 = 0x2;
-        ((void (*)(int, int))func_80187778)((int)param_1, (int)&D_80192864);
+        func_80187778(param_1, &D_80192864);
     }
 
     void func_801858A0(short *param_1) {
@@ -373,7 +373,7 @@ s32 func_801856A8(void *a0)
 
     void func_801858CC(short *param_1) {
         ((Unkstruct_801202A0 *)param_1)->unk2 = 0x12;
-        func_80187778((s32 *)param_1, (int)&D_80192864);
+        func_80187778(param_1, &D_80192864);
     }
 
     void func_801858F8(short *param_1) {
@@ -383,7 +383,7 @@ s32 func_801856A8(void *a0)
 
     void func_80185924(short *a0) {
         ((Unkstruct_801202A0 *)a0)->unk2 = 0x1F;
-        func_80187778((s32 *)a0, (s32)&D_80192864);
+        func_80187778(a0, &D_80192864);
     }
 
 void func_80185950(void *arg0) {
@@ -491,7 +491,7 @@ void func_80185B54(void *arg0) {
             }
         }
         ((Unkstruct_801202A0 *)s0)->unk2 = tt;
-        func_80187778((s32 *)s0, (s32)&D_80192864);
+        func_80187778(s0, &D_80192864);
         goto after;
     after:
         p68 = ((Unkstruct_801202A0 *)s0)->unk68;

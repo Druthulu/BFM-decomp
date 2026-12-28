@@ -63,7 +63,7 @@ void func_800CB054(Ent_80164930_80164930 *arg0) {
         u16 v0 = arg0->unk2.u;
         D_800CB2A8[v0]();
     } else {
-        guess_FreeObjectAndSubObject_2();
+        guess_FreeObjectAndSubObject_2(arg0);
     }
 }
 
@@ -90,7 +90,7 @@ void func_800CB0B0(Ent_80164930_80164930 *arg0) {
         s0->unk34.q[1] = src->unk34.q[1];
         guess_NextStep(arg0);
     } else {
-        ((void (*)(void *))guess_FreeObjectAndSubObject_2)(arg0);
+        guess_FreeObjectAndSubObject_2(arg0);
     }
 }
 

@@ -193,7 +193,7 @@ void func_8017EC84(s32 a0) {
         ((Unkstruct_80126948 *)a0)->unk22.s = 0x600;
     }
 
-    func_8017ED90(a0, &sp10.vx);
+    func_8017ED90(a0, &sp10);
 }
 
 
@@ -2631,7 +2631,7 @@ void func_8018373C(void *a0)
     iVar2 = (s32)guess_AllocSpriteObjectHigh();
     ((Unkstruct_801202A0 *)a0)->unk20.p = iVar2;
     if (iVar2 != 0) {
-        func_8001CD50(iVar2, (s32)puVar3);
+        func_8001CD50(iVar2, puVar3);
         ((Unkstruct_800B5BD8 *)iVar2)->head.unk10.w.unk10.u = 0x400;
         CAST_WIDTH(u32, iVar2, 4) = CAST_WIDTH(u32, iVar2, 4) | 0x60000000;
         guess_BuildCircle12Points(puVar3, 0x40);

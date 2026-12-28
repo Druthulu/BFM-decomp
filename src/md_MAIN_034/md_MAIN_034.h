@@ -49,7 +49,7 @@ extern PktGT4_800CBE28 *func_800CBE28(FaceGT4_800CBE28 *, SVEC8_800CBE28 *, SVEC
 extern s32 func_800CC0A0(F3_27058_t *);
 extern void func_800CC110(s32, s32, s32, F3_27058_t *, u32);
 extern void func_800CC1E8(Unkstruct_80126B58 *);
-extern void guess_FreeObjectAndSubObject_19(void);
+extern void guess_FreeObjectAndSubObject_19(Ent_80164930_80164930 *);
 extern void func_800CC6C4(Ent_80164930_80164930 *, void *, void *, SVECTOR *);
 extern void func_800CC7FC(s32, W *, W *, SVECTOR *, Src_80016C28 *);
 extern void func_800CC968(Ent_80164930_80164930 *);

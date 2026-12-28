@@ -245,7 +245,7 @@ void func_800CB5D8(Ent_80164930_80164930 *arg0) {
         u16 v0 = arg0->unk2.u;
         D_800CBFD4[v0]();
     } else {
-        guess_FreeObjectAndSubObject_14();
+        guess_FreeObjectAndSubObject_14(arg0);
     }
 }
 
@@ -273,7 +273,7 @@ void func_800CB634(Unkstruct_80126B58 *a0) {
         guess_SetWaitTimer_2((s32 *)a0, 0x40);
         guess_NextStep(a0);
     } else {
-        ((void (*)(void *))guess_FreeObjectAndSubObject_14)(a0);
+        guess_FreeObjectAndSubObject_14(a0);
     }
 }
 

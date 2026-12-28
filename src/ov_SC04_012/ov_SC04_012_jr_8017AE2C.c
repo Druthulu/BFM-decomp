@@ -336,7 +336,7 @@ void func_8017D190(s32 a0) {
         sp10.vz = 0x180;
     }
 
-    func_8017D248(a0, &sp10.vx);
+    func_8017D248(a0, &sp10);
 }
 
 

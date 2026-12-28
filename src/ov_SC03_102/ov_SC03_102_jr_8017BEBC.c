@@ -318,7 +318,7 @@ void func_80180558(s32 param_1)
         }
     }
 
-    func_80180628(param_1, &sp10.vx);
+    func_80180628(param_1, &sp10);
 }
 
 

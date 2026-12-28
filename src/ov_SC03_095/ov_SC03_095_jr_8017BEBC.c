@@ -203,7 +203,7 @@ void func_8017D2A8(s32 a0) {
         sp10.vz = lim;
     }
 
-    func_8017D390(a0, &sp10.vx);
+    func_8017D390(a0, &sp10);
 }
 
 

@@ -141,7 +141,7 @@ void func_8017D3C0(s32 param_1) {
             sp10.vx = 0x240;
         }
     }
-    func_8017D48C(param_1, &sp10.vx);
+    func_8017D48C(param_1, &sp10);
 }
 
 

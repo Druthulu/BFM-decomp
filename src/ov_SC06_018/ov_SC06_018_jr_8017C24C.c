@@ -176,7 +176,7 @@ void func_8017D4DC(s32 arg0) {
     }
     ((Unkstruct_80126948 *)arg0)->unk2E = p;
     ((Unkstruct_80126948 *)arg0)->unk32 = q;
-    func_8017D648(arg0, &sp10.vx);
+    func_8017D648(arg0, &sp10);
 }
 
 
