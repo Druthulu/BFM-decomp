@@ -1,7 +1,6 @@
 /* the circle grows while half of the table's values is added to the nine records in +0xD8; when the timer +0x1C is over, the model goes. SHARED_SLOT sets the glow. The including site defines SHARED_FN and SHARED_SLOT. */
 void SHARED_FN(Unkstruct_801202A0 *a0) {
-    extern Rec_8017C738 engData_801E5E30[];
-    Rec_8017C738 *q = engData_801E5E30;
+    Rec_8017C738 *q = engData_801E5E30.r;
     Rec_8017C738 *p = (Rec_8017C738 *)a0->unkD8.p;
     u8 *v1 = a0->blkDC.f.unkDC.b;
     Unkstruct_800B5BD8 *spr = a0->unkD0.s;

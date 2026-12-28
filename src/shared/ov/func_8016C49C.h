@@ -1,8 +1,6 @@
 /* func_8016C49C: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 /* $v0 at exit: result of guess_AllocSpriteObject or addiu $v0, $zero, 0x5 at ov_SC07_006:0x8016C648 or addiu $v0, $v0, 0x1 at ov_SC07_006:0x8016C71C; no byte-neutral return: `return 0;` moved `beqz s2,<func_8016C49C+0x28c>` at +0x1BC, ov_SC07_006 objdump */
 s32 func_8016C49C(s32 param_1_arg) {
-    extern u8 engData_801A4BF8;
-
     Unkstruct_8011D030 *param_1 = ((Unkstruct_8011D030 *)param_1_arg);
     Unkstruct_801202A0 *iVar5;
     Unkstruct_801202A0 *iVar6;
@@ -43,7 +41,7 @@ s32 func_8016C49C(s32 param_1_arg) {
         func_800D23D0(sv);
         sv[0] = 0;
         RotMatrixYXZ(sv, &param_1->unk38.mat);
-        ((void(*)(void *, s32))guess_ZeroMemory)(&engData_801A4BF8, 0x620);
+        ((void(*)(void *, s32))guess_ZeroMemory)(engData_801A4BF8, 0x620);
         ((s32(*)(s32, void *, s32, s32, s32, s32, s32))guess_SpawnSmallObject)(0x32, param_1, 0, 0, 0, 0, param_1->unk30.val.s);
         sVar1 = 5;
     } else {

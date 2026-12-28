@@ -285,8 +285,6 @@ extern void func_80015954(SVECTOR *a0, s32 a1);
 
 extern void func_80015954(SVECTOR *a0, s32 a1);
 
-extern u8 engData_801A4B24[];
-extern u8 engData_801A4B2C[];
 
 #include "../shared/ov/func_8016C2C4.h"
 

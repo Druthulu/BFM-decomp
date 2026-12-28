@@ -1,10 +1,9 @@
 /* func_80161E08: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 void func_80161E08(s32 param_1) {
     extern s16 guess_g_ClockMinute[]; // Names ledger: config/names.tsv guess_g_ClockMinute
-    extern u8 * engData_801A45C8[];
 
     u8 *base = &(guess_g_RenderWork->unk0);
-    u8 *p;
+    Unkstruct_800B5BD8 *p;
     s32 a2;
 
     if (*((u16 *)param_1) != 0x1A &&

@@ -15,7 +15,7 @@ void func_801397B0(s32 arg0)
     s32 vv;
 
     e = (u8 *)arg0;
-    b164 = (DVECTOR *)((u8 *)&engData_8017F250);
+    b164 = engData_8017F250;
     off = ((s32)e->unk20 - 1) << 2;
     b164 = (DVECTOR *)(off + (s32)b164);
 

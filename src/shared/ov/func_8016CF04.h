@@ -1,8 +1,5 @@
 /* func_8016CF04: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 short func_8016CF04(Unkstruct_8011D030 *param_1, s32 param_2) {
-    extern Blk_8016CF04_8016CF04 engData_801A4BF8[];
-
-
     Blk_8016CF04_8016CF04 *p = &engData_801A4BF8[param_1->unk24.w.unk2A.s];
     u16 rot[4];
     u16 out[4];

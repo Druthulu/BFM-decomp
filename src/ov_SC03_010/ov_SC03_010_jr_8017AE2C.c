@@ -221,7 +221,6 @@ extern s32 guess_SjisToGlyphCodes(u8 *, s16 *);
 extern void func_8001CE28(struct Unkstruct_800B5BD8 *, s32);
 
 /* --- data ------------------------------------------------------------- */
-extern s16 engData_8019FF38;
 
 #define SHARED_FN func_8017C004
 #include "../shared/ov/counter_panel_init.h"
@@ -230,8 +229,6 @@ extern s16 engData_8019FF38;
 #include "../shared/ov/func_8017C214.h"
 
 
-extern s16 engData_8019FF38;
-extern u16 D_8019FF38_u __asm__("engData_8019FF38");
 extern void func_80147364(u16 a0, s32 a1);
 
 #define SHARED_FN func_8017C234

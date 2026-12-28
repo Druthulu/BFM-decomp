@@ -880,7 +880,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 // @class: schedule
 // @unstuck(P36): none — MATCH (do-while scan over 3-entry global; increments placed AFTER the call so p++ schedules between load and jal, i++ into the delay slot)
 
-extern int engData_801A45C8[];
 
 #include "../shared/ov/func_8016216C.h"
 
@@ -893,7 +892,6 @@ extern u8 guess_g_ClockMinute; extern s16 aClockMinute_s __asm__("guess_g_ClockM
 
 // @class: schedule
 // @unstuck(P36): none — MATCH
-extern int engData_801A45C8[];
 
 #include "../shared/ov/func_801622C4.h"
 
@@ -1057,7 +1055,6 @@ extern int engData_801A45C8[];
 // @class: struct
 // @unstuck(P36): none — MATCH (unaligned 8-byte memcpy from global into stack buffer, then forward to callee)
 
-extern char engData_801A3E54[8];
 
 extern void *memcpy(void *dst, const void *src, u32 n);
 

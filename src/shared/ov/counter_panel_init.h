@@ -1,6 +1,5 @@
 /* makes the five sprites of the counter panel: two boxes and three lines of text. The including site defines SHARED_FN. */
 void SHARED_FN(Unkstruct_8011D030 *a0) {
-    extern s16 engData_8019FF38;
     Unkstruct_800B5BD8 *spr;
 
     a0->unk20.p = NULL;

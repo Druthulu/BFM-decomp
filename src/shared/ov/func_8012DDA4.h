@@ -1,9 +1,6 @@
 /* func_8012DDA4: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 s32 func_8012DDA4()
 {
-    extern Unkstruct_801202A0 * engData_801A43FC;
-    extern Unkstruct_801202A0 * engData_801A43F8;
-
     Unkstruct_801202A0 *p;
     Unkstruct_801202A0 *end = ((Unkstruct_801202A0 *)&guess_g_BoxHitCenterX);
 

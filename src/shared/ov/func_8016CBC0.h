@@ -1,8 +1,6 @@
 /* func_8016CBC0: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 short func_8016CBC0(void)
 {
-
-    extern Blk_8016CF04_8016CF04 engData_801A4BF8[];
   Src_80016C28 p0;
   Src_80016C28 p1;
   Mtx8_8016CBC0 mtx;

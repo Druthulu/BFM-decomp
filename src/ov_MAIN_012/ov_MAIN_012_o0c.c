@@ -32,8 +32,6 @@
 
 
 
-extern void (*engData_8017EBC0[])(void *);
-
 #include "../shared/ov/func_8013BC7C.h"
 
                     /* size 0x14 */

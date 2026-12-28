@@ -47,8 +47,8 @@ void SHARED_FN(Unkstruct_8011D030 *a0) {
     x1 = *shown;
     engData_801838EA = 0x61 - x1;
     x2 = *shown;
-    engData_8018395A = 0x61 - D_8019FF38_u;
-    engData_8018395E = D_8019FF38_u;
+    engData_8018395A = 0x61 - engData_8019FF38;
+    engData_8018395E = engData_8019FF38;
     engData_801838EE = x2;
     c = rsin((frame & 0xF) << 8) / 64 + 0x40;
     engData_80183961 = c;

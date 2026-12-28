@@ -25,7 +25,7 @@ s32 func_80148D44(void) {
     }
     goto final;
 call:
-    return (s32)(s16)((s16 (*)(s32))(engData_80180740[D_80126C02 >> 0xc]))(a);
+    return engData_80180740[D_80126C02 >> 0xc](a);
 final:
     {
         u32 e = guess_g_PadLeftStick;

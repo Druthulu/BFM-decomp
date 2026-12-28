@@ -90,14 +90,10 @@ extern s16 D_80126D10;
 extern s16 D_80126D12;
 extern s32 D_80126E60[];
 extern s32 D_80127058;
-extern Unkstruct_80185680_2 engData_8017EF34[];
-extern u8 engData_8017EF44[];
-extern void (*engData_8017F130[])(void);
 extern void (*D_8017E8F0[])(void);
 extern void (*D_8017E8F8[])(void);
 extern void (*D_8017E900[])(void);
 extern void (*D_8017E908[])(void);
-extern DVECTOR engData_8017F250;
 extern void (*D_8017F7B4[])(void);
 extern void (*D_8017F7C8[])();
 extern void (*D_8017F7E4[])();
@@ -110,9 +106,6 @@ extern void (*D_8017FD00[])(void);
 extern void (*D_8017FD14[])(void);
 extern void (*D_8017FD24[])(void);
 extern void (*D_8017FD2C[])(void);
-extern s16 (*engData_80180740[])(s32);
-extern s16 (*engData_80180780[])(s32);
-extern s32 engData_80180848;
 extern void (*D_80180090[])(void);
 extern void (*D_801800A0[])(void);
 extern void (*D_801800C4[])(void);
@@ -154,9 +147,7 @@ extern void (*D_80180E0C[])(void);
 extern void (*D_80180E18[])(void);
 extern void (*D_80180E28[])(void);
 extern void (*D_80180EE0[])(void);
-extern void (*engData_801817AC[])(u8 *); /* word-stride table of dispatch fn pointers; each takes the ctl block */
 extern void (*D_80180F30[])(void);
-extern u16 engData_80181808;
 extern void (*D_80180F90[])(void);
 extern void (*D_80180FA0[])(void);
 extern u8 D_80181060[];
@@ -187,8 +178,6 @@ extern void (*D_801815E8[])(void);
 extern void (*D_801815F0[])(void);
 extern void (*D_8018160C[])(void);
 extern void (*D_80181614[])(void);
-extern s32 engData_80181F0C;
-extern s32 engData_80181F18;
 extern void (*D_801816B0[])(void);
 extern void (*D_801816B8[])(void);
 extern void (*D_8018170C[])(void);
@@ -246,7 +235,6 @@ extern void (*D_801819F4[])(void);
 extern void (*D_80181A00[])(void);
 extern void (*D_80181B78[])();
 extern void (*D_80181B84[])();
-extern s32 engData_80182418;
 extern void (*D_80181D60[])(void);
 extern void (*D_80181D6C[10])(void);
 extern char *D_8018251C[]; /* label strings */
@@ -269,8 +257,6 @@ extern char D_80183F30[3]; /* SJIS full-width space + NUL, copied by 3-byte bloc
 extern s32 D_801840B4;
 extern int D_80184248;
 extern int D_8018424C;
-extern CVECTOR engData_801A4B1C;
-extern CVECTOR engData_801A4B20;
 
 
 extern s16 D_801853F2;
@@ -294,7 +280,6 @@ extern u8 D_80185AE5;
 extern s32 D_80185AEC;
 extern s16 D_80185B02;
 extern s16 D_80185B08;
-extern s32 engData_801A5788;
 
 extern s32 func_80012ABC(s32, s32, s32);
 extern void func_80013F3C(void *);

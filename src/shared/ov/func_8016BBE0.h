@@ -19,10 +19,10 @@ s32 func_8016BBE0(s32 param_1) {
         ((Unkstruct_800B5BD8 *)iVar1)->head.unk10.w.unk12.s = temp * 0x555;
         CAST_ALIAS(s16, ((int)param_1), 0x10) = 0;
         CAST_ALIAS(s16, ((int)param_1), 0x14) = 0;
-        (*(u8 *)&engData_801A4B1C) = 0x20;
+        engData_801A4B1C.r = 0x20;
         engData_801A4B1D = 0x20;
         engData_801A4B1E = 0;
-        (*(u8 *)&engData_801A4B20) = 0xc0;
+        engData_801A4B20.r = 0xc0;
         engData_801A4B21 = 0xc0;
         engData_801A4B22 = 0;
         CAST_SIGN(u16, ((int)param_1), 2) += 1;

@@ -1,9 +1,6 @@
 /* func_8016C2C4: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 void func_8016C2C4(s32 param)
 {
-
-    extern u8 engData_801A4B24[];
-    extern u8 engData_801A4B2C[];
     Unkstruct_8011D030 *s1;
     Unkstruct_800B5BD8 *s0;
     u16 buf[3];

@@ -2,7 +2,6 @@
 void SHARED_FN(Unkstruct_801202A0 *a0) {
     extern s16 D_80115214;
     extern u16 D_801152BA;
-    extern Blk027 engData_801E5E30;
     u8 *v1 = a0->blkDC.f.unkDC.b;
     Unkstruct_800B5BD8 *spr;
     u8 *p;

@@ -896,13 +896,6 @@ extern s32 func_8012CC64(s32 a0, s32 a1);
 
 #include "common.h"
 
-/* §37 asm-label aliases: engData_8017F130 is declared in this TU as `void (*[])(void)`
- * (func_80131EEC's dispatch table) — a conflicting type. The 20-byte-stride view
- * below is this function's own. engData_8017F134 == engData_8017F130 + 4 is a SEPARATE
- * per-overlay symbol and is referenced BY NAME, never as base+literal (§84). */
-extern int tbl_D_80187044[][5] __asm__("engData_8017F130");
-extern int tbl_D_80187048[][5] __asm__("engData_8017F134");
-
 #include "../shared/ov/func_80132018.h"
 
 

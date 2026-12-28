@@ -1,0 +1,4 @@
+# T44.c3: what is left of the 25 engData_ names that `decl_headers.py hoist` kept out of include/overlay.h. All 25 are in overlay.h now.
+# One row per name with something still outside: here a second view of a name that is itself in overlay.h.
+name	types	lines	cause	attempt1	attempt2
+engData_801A5788	s32 in all 136 overlay headers (now once in overlay.h); s32 [] as the asm alias aD_<address> in 9 .c files (10 overlays: ov_SC04_019 compiles ov_SC04_018's file)	9	the alias stays, cc1 orders the store by it: a store to the plain s32 is scheduled away from the table load that follows, as an array element it stays in front. Refused by func_80187420 (ov_SC03_001_jr_801870B0.o) and its copies in ov_SC03_002, SC03_124, SC03_125, SC04_015, SC04_018/019, SC04_020, SC05_017, SC05_018	`engData_801A5788 = 1;` before the return: 10 of 10 objects differ	the table value read into s0 first, then the store, then `return s0;`: 10 of 10 objects differ
