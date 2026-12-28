@@ -1,5 +1,5 @@
 # Journal records -- rebuilt by tools/records.py index; one line per outcome
-# filed through: 2026-12-28T04:06:25.669Z
+# filed through: 2026-12-28T06:09:38.235Z
 # id | date | kind | status | topic | first sentence | entry
 R1 | 2026-11-05 | finding | in force | T11 coder routing: DeepSeek cracks, in-house banks | T11 banks run on one in-house coder, with every DeepSeek cracking lane idle until the bank commits. | .claude-state/journal/2026-11-05.md#183347-014r-claude-record
 R2 | 2026-11-05 | finding | in force | DeepSeek learning mode in T11 | DeepSeek's re-entry into learning mode is earned friction, not a PA3 bug. | .claude-state/journal/2026-11-05.md#195407-017r-claude-record
@@ -607,3 +607,11 @@ R603 | 2026-12-27 | finding | in force | Wrong signatures behind the remaining c
 R604 | 2026-12-27 | finding | in force | Wrong signatures behind the remaining compiler tricks (T45) | What still cheats on 2026-12-27: 559 residue rows in 388 functions: 335 pins, 70 launders, 64 barri… | .claude-state/journal/2026-12-27/190333-055r-claude-record.md
 R605 | 2026-12-27 | finding | in force | Wrong signatures behind the remaining compiler tricks (T45) | sig_evidence has no row for 93 functions declared in the main address range, mostly Sony library co… | .claude-state/journal/2026-12-27/190333-055r-claude-record.md
 R606 | 2026-12-27 | open | in force | Wrong signatures behind the remaining compiler tricks (T45) | Relay how many functions still cheat after T45 and T37, with an updated cost for the 3.47 rewrite (… | .claude-state/journal/2026-12-27/190333-055r-claude-record.md
+R607 | 2026-12-27 | decision | in force | Two-word types in the cast census (T43) | T43 respells only multi-word types (such as unsigned short) and bare unsigned to the u8/s8/u16/s16/… | .claude-state/journal/2026-12-27/221928-066r-claude-record.md
+R608 | 2026-12-27 | finding | in force | Two-word types in the cast census (T43) | T43's expert counted, by rough text search, 1,938 pointer casts to multi-word or qualified types in… | .claude-state/journal/2026-12-27/221928-066r-claude-record.md
+R609 | 2026-12-27 | open | retired by .claude-state/journal/2026-12-27/232511-003r-claude-record.md (the developer gave his word and T43 was released with the note it asked for) | Two-word types in the cast census (T43) | T43 waits for the developer's word to go on. | .claude-state/journal/2026-12-27/221928-066r-claude-record.md
+R610 | 2026-12-27 | finding | superseded by R611 | Two-word types in the cast census (T43) | T42 is done: its log says T39's natural bodies are landed in every copy. | .claude-state/journal/2026-12-27/221928-066r-claude-record.md
+R611 | 2026-12-27 | finding | in force | Decomp method test: cookbook and habits against plain | T42 landed all 21 natural bodies in every copy, none kept its old one. | .claude-state/journal/2026-12-27/232511-003r-claude-record.md
+R612 | 2026-12-27 | finding | in force | Decomp method test: cookbook and habits against plain | Two coders must not run tools/scratch_cmp.py at once: it uses one fixed temp folder, so each breaks… | .claude-state/journal/2026-12-27/232511-003r-claude-record.md
+R613 | 2026-12-27 | open | in force | Decomp method test: cookbook and habits against plain | Two of T42's cleanups are equal only once linked and need the developer's approval by name: the mat… | .claude-state/journal/2026-12-27/232511-003r-claude-record.md
+R614 | 2026-12-27 | open | in force | Decomp method test: cookbook and habits against plain | The sound helper (src/shared/ov/play_sound_at_position.h) has 55 candidate sites in docs/evidence/3… | .claude-state/journal/2026-12-27/232511-003r-claude-record.md
