@@ -3381,7 +3381,6 @@ void func_8018D654(Unkstruct_801202A0 *self) {
 // the two unconditional guess_FreeActor tail calls.
 
 extern void func_8002A790(int);
-extern u8 D_801D1200;
 
 void func_8018D870(void *arg) {
     u8 *p;   /* $s2 */
@@ -3728,7 +3727,6 @@ void func_8018DFF4(void *arg) {
 //   fall-through) — the OR/De-Morgan form inverted the 2nd branch (bnez v1) and drifted +1 ins.
 
 extern void func_8002A790(int);
-extern u8 D_801D1200;
 
 void func_8018E188(void *arg) {
     u8 *p;   /* $s1 */

@@ -5807,7 +5807,6 @@ extern void func_8002A790(int);
 
 void func_8018D5C0(void *arg) {
 
-    extern u8 D_801CC7D4;
     u8 *p;   /* $s2 */
     s32 e;
     s32 i;
@@ -6160,7 +6159,6 @@ extern void func_8002A790(int);
 
 void func_8018DED8(void *arg) {
 
-    extern u8 D_801CC7D4;
     u8 *p;   /* $s1 */
     s32 e;
     s32 i;

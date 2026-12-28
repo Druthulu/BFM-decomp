@@ -354,96 +354,11 @@ L80191000:
 
 #include "common.h"
 
-/* §161c: the call site passes NO argument (the target sets up no $a0 — the param lives in $s0
-   and is never moved), yet the fleet-dominant spelling is `void guess_ClearVelocityAndSetGravity(s32 a0)`.  The
-   K&R form (34 fleet uses) is the only one that both permits the 0-arg call AND stays
-   COMPATIBLE with the prototyped form if this TU ever gains one. */
-extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
-
-extern u8 D_801D1200[];
-
-void func_80191020(s32 a0) {
-    struct {
-        s16 v[3];   /* sp+0x10 */
-        s16 pad;    /* sp+0x16 */
-        u16 sxy[2]; /* sp+0x18 */
-        s32 z;      /* sp+0x1C */
-        s32 flag;   /* sp+0x20 */
-    } L;
-
-    if (((Unkstruct_801202A0 *)a0)->unkFC.h != (s16)((Unkstruct_801202A0 *)a0)->unk64->unk36) {
-        ((Unkstruct_801202A0 *)a0)->unk2 = 5;
-        ((Unkstruct_801202A0 *)a0)->unk34 = 0;
-        KR_AS(void, guess_ClearVelocityAndSetGravity)();
-        guess_SetVelocityXZFromLocal(a0, (s32)D_801D1200);
-        *(s16 *)(a0 + 0x16) = (rand() & 3) - 0x1B;
-        ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - 0x38;
-        ((Unkstruct_801202A0 *)a0)->unkFC.h = (rand() & 0xFF) - 0x80;
-        ((Unkstruct_801202A0 *)a0)->unkFE.h = (rand() & 0xFF) - 0x80;
-        ((Unkstruct_801202A0 *)a0)->extD.kSC06_018_801932EC.unk100 = (rand() & 0xFF) - 0x80;
-        ((Unkstruct_801202A0 *)a0)->unk1C = 0x3C;
-        return;
-    }
-
-    switch (((Unkstruct_801202A0 *)a0)->unk34) {
-    case 0:
-        if (((Unkstruct_801202A0 *)a0)->unk1C != 0) {
-            ((Unkstruct_801202A0 *)a0)->unk1C = ((Unkstruct_801202A0 *)a0)->unk1C - 1;
-            ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - 4;
-            return;
-        }
-        ((Unkstruct_801202A0 *)a0)->unk1C = 0x14;
-        ((Unkstruct_801202A0 *)a0)->unk34 = ((Unkstruct_801202A0 *)a0)->unk34 + 1;
-        L.v[0] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk48;
-        L.v[1] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk4C;
-        L.v[2] = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk50;
-        /* $a0-pinned scopes: rematerialise &guess_g_CameraWsMatrix (lui/addiu) before EACH call */
-        { register void *r4 __asm__("$4"); r4 = &guess_g_CameraWsMatrix; SetRotMatrix(r4); }  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_mac1) wall:cse-const-addr
-        { void *r4; r4 = &guess_g_CameraWsMatrix; SetTransMatrix(r4); }
-        RotTransPers((s32)L.v, (s32)L.sxy, &L.z, &L.flag);
-        if (L.flag >= 0 && (u32)((L.sxy[0] + 0x9F) & 0xFFFF) < 0x13F
-                        && (u32)((L.sxy[1] + 0x77) & 0xFFFF) < 0xEF) {
-            s32 sx;                        /* screen X, then REUSED as the pan field */
-            register s32 av __asm__("$5"); /* |X| */  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B t8_mac1) wall:cse-const-addr
-            s32 vol;
-            sx = (s16)L.sxy[0];
-            av = sx;
-            if (sx < 0) {
-                av = -sx;
-            }
-            vol = ((0xA0 - av) * 0x7F) / 0xA0;
-            /* sched1 otherwise hoists the PAN multiply ahead of this one */
-            __asm__("" : "=r"(vol) : "0"(vol));  // !FAKE: launder — NEEDED DIFFERS (P36 rung B t8_mac1) wall:dbr-delay-fill
-            sx = (sx + 0xA0) / 0x14;
-            if (sx == 0x10) {
-                sx = 0xF;
-            }
-            sx = sx << 8; /* in place, so reorg can steal it into the bne delay slot */
-            guess_RequestSound(0x9E5, (vol | (0x3000 | sx)) & 0xFFFF);
-        }
-        return;
-
-    case 1:
-        if (((Unkstruct_801202A0 *)a0)->unk1C != 0) {
-            ((Unkstruct_801202A0 *)a0)->unk1C = ((Unkstruct_801202A0 *)a0)->unk1C - 1;
-            CAST_WIDTH(s32, a0, 4) =
-                CAST_WIDTH(s32, a0, 4) - (rsin(*(s16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x12)) << 5);
-            CAST_WIDTH(s32, a0, 0xC) =
-                CAST_WIDTH(s32, a0, 0xC) - (rcos(*(s16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x12)) << 5);
-            return;
-        }
-        ((Unkstruct_801202A0 *)a0)->unk34 = ((Unkstruct_801202A0 *)a0)->unk34 + 1;
-        return;
-
-    case 2:
-        ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk10.u = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk10.u + 0x20;
-        if (*(s16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x10) != 0x380) {
-            return;
-        }
-        ((Unkstruct_801202A0 *)a0)->unk34 = ((Unkstruct_801202A0 *)a0)->unk34 + 1;
-        return;
-    }
-}
+#define SHARED_FN func_80191020
+#define SHARED_SLOT D_801D1200
+#include "../shared/ov/actor_rise_turn_and_fly_off.h"
+#undef SHARED_SLOT
+#undef SHARED_FN
 
 
 #include "common.h"

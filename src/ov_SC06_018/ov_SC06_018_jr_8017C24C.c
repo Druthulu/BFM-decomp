@@ -3636,65 +3636,55 @@ void func_80183A00(void *a0) {
     }
 }
 
-
-// @class: struct
-// @unstuck(P36): none — MATCH (135/135 ins, match_one confirmed)
-
-void func_80183A70(s32 param_1) {
-    s32 iVar1;
-    u16 uVar2;
-
-    iVar1 = guess_InitActorModel(param_1, &D_801B5094[CAST_SIGN(u16, param_1, 0x70) & 0xf]);
-    if (iVar1 != 0) {
-        ((Unkstruct_801202A0 *)param_1)->unkC0 = 1;
-        CAST_SIGN(u8 *, param_1, 0xbc) = D_801B522C;
-        ((Unkstruct_801202A0 *)param_1)->unkB4 = -0x8ad;
-        CAST_SIGN(u32, param_1, 0xc4) |= 2;
-        ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk2C.u |= 0x80;
-        *(u8 **)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x80) = D_801B51B4;
-        func_80143994(param_1, 0x4000);
-        ((Unkstruct_801202A0 *)param_1)->unk44.w.unk48 = 0x18000;
-        uVar2 = CAST_SIGN(u16, param_1, 0x70) & 0xf;
-        switch (uVar2) {
-        case 0: {
-            s32 t;
-            CAST_SIGN(u32, param_1, 0xe0) |= 1;
-            t = (s32)*(u16 *)(((Unkstruct_801202A0 *)param_1)->unk78) << 0x10;
-            ((Unkstruct_801202A0 *)param_1)->unkFE.h = (s16)((t >> 0x10) / 2);
-            if (((s32)((Unkstruct_801202A0 *)param_1)->unk70 & 0x8000) == 0) {
-                ((Unkstruct_801202A0 *)param_1)->unk2 = 2;
-            } else {
-                ((Unkstruct_801202A0 *)param_1)->unk2 = 1;
-                ((Unkstruct_801202A0 *)param_1)->unk1C = 0x1e;
-                guess_StartActorSequence(param_1, &D_801CC180);
-            }
-            break;
-        }
-        case 1:
-            CAST_ALIAS(s16, param_1, 2) = 0x13;
-            D_801CC674 = 0x28;
-            if (((s32)CAST_ALIAS(s16, param_1, 0x70) & 0x8000) != 0) {
-                CAST_SIGN(u32, param_1, 0xe0) |= 0x400;
-            }
-            break;
-        case 2:
-            ((Unkstruct_801202A0 *)param_1)->unk2 = 0x18;
-            D_801CC4CC = 0x28;
-            break;
-        case 3:
-            ((Unkstruct_801202A0 *)param_1)->unk2 = 0x1f;
-            if (guess_SpawnActor(0x27f, 5, param_1) == 0) {
-                guess_FreeActorDuringSpawn(param_1);
-                return;
-            }
-            break;
-        }
-        guess_SnapActorToGround(param_1);
-        CAST_WIDTH(s32, param_1, 0x38) = CAST_WIDTH(s32, param_1, 4);
-        *(s32 *)(param_1 + 0x3c) = CAST_WIDTH(s32, param_1, 8);
-        *(s32 *)(param_1 + 0x40) = CAST_WIDTH(s32, param_1, 0xc);
-        guess_UpdateActorModelMatrix(param_1);
+/* starts the actor: its model, its flags and the first state, from the kind in the low four bits of +0x70 (bit 0x8000 picks a variant). */
+void func_80183A70(Unkstruct_801202A0 *actor) {
+    if (guess_InitActorModel(actor, &D_801B5094[actor->unk70 & 0xF]) == 0) {
+        return;
     }
+    actor->unkC0 = 1;
+    actor->unkBC = (s32)D_801B522C;
+    actor->unkB4 = ~0x8AC;
+    actor->unkC4 |= 2;
+    actor->unk20.m->head.unk2C.u |= 0x80;
+    actor->unk20.m->unk80.sv = &D_801B51B4;
+    func_80143994(actor, 0x4000);
+    actor->unk44.w.unk48 = 0x18000;
+    switch (actor->unk70 & 0xF) {
+    case 0:
+        actor->blkDC.w[1] |= 1;
+        actor->unkFE.h = actor->unk78->unk0.s / 2;
+        if ((actor->unk70 & 0x8000) == 0) {
+            actor->unk2 = 2;
+        } else {
+            actor->unk2 = 1;
+            actor->unk1C = 30;
+            guess_StartActorSequence(actor, D_801CC180);
+        }
+        break;
+    case 1:
+        actor->unk2 = 19;
+        D_801CC674[0] = 40;
+        if (actor->unk70 & 0x8000) {
+            actor->blkDC.w[1] |= 0x400;
+        }
+        break;
+    case 2:
+        actor->unk2 = 24;
+        D_801CC4CC[0] = 40;
+        break;
+    case 3:
+        actor->unk2 = 31;
+        if (guess_SpawnActor(639, 5, actor) == NULL) {
+            guess_FreeActorDuringSpawn(actor);
+            return;
+        }
+        break;
+    }
+    guess_SnapActorToGround(actor);
+    actor->unk38.w.w38 = actor->unk4.val;
+    actor->unk38.w.w3C = actor->unk8.val;
+    actor->unk38.w.w40 = actor->unkC.val;
+    guess_UpdateActorModelMatrix(actor);
 }
 
 
