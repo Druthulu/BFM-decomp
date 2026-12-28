@@ -26,6 +26,5 @@ s32 func_801535F4(Unkstruct_80126B58 *arg0) {
             ret = var_s1;
         }
     }
-    __asm__ __volatile__("" : : "r"(flags));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B headers1) wall:greg-hardreg-reserve
     return ret;
 }

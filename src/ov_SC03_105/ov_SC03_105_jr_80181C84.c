@@ -603,12 +603,10 @@ void func_80183174(s32 a0, s32 a1) {
     u16 *p = &D_801BA628;
     u16 local_10[3];
     u16 local_18[3];
-    register u16 c1 __asm__("$6");  // !FAKE: pin $6 — NEEDED DIFFERS (P36 rung B tus10) wall:lreg-priority
 
     local_10[0] = *p;
     local_10[1] = D_801BA62A;
-    c1 = D_801BA62C;
-    local_10[2] = c1;
+    local_10[2] = D_801BA62C;
     func_801831E0(a0, a1);
     local_18[0] = *p;
     local_18[1] = D_801BA62A;

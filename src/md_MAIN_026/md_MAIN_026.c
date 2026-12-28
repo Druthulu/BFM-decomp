@@ -370,7 +370,6 @@ void func_800CB900(void *arg0, SVECTOR *trns, u16 *vsrc, u16 *dsrc, u32 *oncep, 
     gte_rtv0tr();
     gte_stsv(L.o3);
 
-    __asm__ __volatile__("" : : "r"(twicep));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-copy-pref
 
     L.q2A = 0x13F;
     L.q2E = 0x100;

@@ -2345,8 +2345,8 @@ void func_80182178(void) {
  *      Pin-trim log (all re-scored): dropping the $a2 `bidx` pin — MATCH;
  *      dropping the $a3 0xFFFFFF pin — MATCH; dropping `ang` — 4 mismatches
  *      (a dead-volatile boost-kill on `ang` does NOT substitute); dropping
- *      `pv` — 11; dropping the second SET of `pv` — 11.  Two pins are the
- *      minimum found.
+ *      `pv` — 11; dropping the second SET of `pv` — 11.  3.45 T45: judged
+ *      again, the `pv` pin comes out (same bytes); `ang` stays.
  *
  * ---------------------------------------------------------------------------
  * DECLARATIONS: ApplyMatrixSV, guess_g_DoubleBufferIndex and D_8019DE84/E6/EA/EC are declared
@@ -2381,7 +2381,7 @@ void func_80182254(s32 arg0)
     register s32 ang __asm__("$4");      /* §17 pin — see residual (a) */  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:combine-copy-merge
     volatile u16 *bidx;
     s32 t;
-    register u32 pv __asm__("$3");       /* §17 pin — see residual (b) */  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:combine-copy-merge
+    u32 pv;
 
     m = D_800AE620;
     mp = &m;

@@ -1,5 +1,6 @@
 # P40 T19 — 2026-11-07: the lever wall rule (`lever_census --walls`)
 
+- 3.45 T45: the cause also carries ` sig:ok|corrected|weak(T45)` just before ` wall:` (docs/levers.md).
 - Rule: every `config/lever_residue.tsv` row's cause ends ` wall:<tag>`, the tag a row of `config/lever_walls.tsv` (vocabulary,
   tag = column 1, `#` lines and the `tag` header skipped; 32 tags, each with pass, what, evidence).
 - `tools/lever_census.py --check --strict --residue PATH [--walls config/lever_walls.tsv]` prints

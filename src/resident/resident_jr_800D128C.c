@@ -1077,7 +1077,7 @@ u32 *func_800D2650(Unkstruct_8017DD28 *param_1, u8 *param_2, short param_3, shor
 {
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTablesOrg-4"); /* base by the Org symbol: this binary references no 0x800AE7B8 (splat undefined_syms) */ // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
 
-    register int cw __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B tus10) wall:reload-reg-choice
+    int cw;
     register u32 s_a6 __asm__("$8") = a6;  // !FAKE: pin $8 — NEEDED DIFFERS (P36 rung B tus10) wall:reload-reg-choice
     register u32 code __asm__("$14");  // !FAKE: pin $14 — NEEDED DIFFERS (P36 rung B tus10) wall:reload-reg-choice
     int clut;

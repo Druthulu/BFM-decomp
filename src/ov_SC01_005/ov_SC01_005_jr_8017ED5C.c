@@ -1159,14 +1159,6 @@ s32 func_80180BDC(Unkstruct_801202A0 *a0) {
             guess_UpdateActorModelMatrix(a0);
             a0->unkCC.val = (s32)p;
         }
-        /* LOAD-BEARING zero-byte fence (§5a / §34 toolkit) -- do not delete.
-         * Without it reorg's `fill_eager_delay_slots` steals this join block's head
-         * insn (`addu $a0,$s1,$zero`, the guess_SetVelocityXZFromLocal arg copy sched1 hoisted here,
-         * §193-D/§201-C) into the `bnez` delay slot above and redirects the branch
-         * past the now-redundant `lw $v0,0x1C($s1)` -- 2 mismatches (branch offset
-         * 0x16 vs 0x14 + a stolen slot the target leaves `nop`). An ASM_INPUT insn at
-         * the head of the thread makes reorg.c `stop_search_p` halt the filler. */
-        __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B t8_tus2) wall:dbr-delay-fill
         a0->unk1C -= 1;
         guess_SetVelocityXZFromLocal(a0, (u8 *)a0 + 0xDC);
         guess_ApplyAccelAndVelocity(a0);

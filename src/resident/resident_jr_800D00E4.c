@@ -643,7 +643,7 @@ s16 func_800D0E30(u8 *p) {
     u32 hi;
     u32 lo;
     register u32 b __asm__("$5");  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B tus10) wall:cse-copy-merge
-    register u32 t2 __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B tus10) wall:cse-copy-merge
+    u32 t2;
     register u32 t3 __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B tus10) wall:cse-copy-merge
     u32 h;
 

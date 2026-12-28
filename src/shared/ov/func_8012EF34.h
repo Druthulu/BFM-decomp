@@ -2,12 +2,8 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 func_8012EF34(s32 a0, Vec3s *a1) {
     s32 sp10, r;
-    register s32 v1 __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B t8_hdr1) wall:decl-change
     r = guess_WorldToScreenFlag((void *)a0, a1);
-    {
-        register s32 *p __asm__("$3") = &sp10;  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B t8_hdr1) wall:decl-change
-        gte_stsz(p);
-    }
-    v1 = sp10;
-    a1->z = v1; return r;
+    gte_stsz(&sp10);
+    a1->z = sp10;
+    return r;
 }

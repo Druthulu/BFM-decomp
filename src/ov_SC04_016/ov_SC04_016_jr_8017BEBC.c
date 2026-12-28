@@ -414,7 +414,7 @@ void func_8017DA50(void *arg) {
     register s32 var_t7 __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-hardreg-reserve
     s32 var_v1;
     s32 k40;
-    register s32 k50 __asm__("$20");  // !FAKE: pin $20 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-hardreg-reserve
+    s32 k50;
     register s32 kF0 __asm__("$18");  // !FAKE: pin $18 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-hardreg-reserve
     register s32 k100 __asm__("$19");  // !FAKE: pin $19 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-hardreg-reserve
 

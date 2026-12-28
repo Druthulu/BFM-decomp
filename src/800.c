@@ -1690,7 +1690,7 @@ void func_80015608(s32 arg0, s32 arg1)
   s32 x0;
   s32 flags;
 register s32 blockSize __asm__("$22");  // !FAKE: pin $22 — NEEDED DIFFERS (P36 rung B tus9) wall:loop-const-hoist
-register u32 code __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B tus9) wall:loop-const-hoist
+u32 code;
 s32 htmp;
   u8 *cur;
   u32 rgbc;
@@ -1983,8 +1983,9 @@ subtract:
  *    front of the colours — and, without the first fence, hoists the trailer's
  *    `lui 0xE100` all the way to the top of the post-call region.  Source
  *    order alone is INERT against this (measured: colours-first and
- *    colours-last both give the same schedule).  The four empty volatile asms
- *    partition block 2 into exactly the target's five phases:
+ *    colours-last both give the same schedule).  The empty volatile asms
+ *    partition block 2 into the target's phases (three are left: the one
+ *    between the v0 corners came out in 3.45 T45):
  *      colours | v0/v1 corners | tag load + x += w_ + v1/v2 | y += h_ + v3
  *      | the addPrim pair.
  *    They cost nothing: the load-delay slots the fences would otherwise strand
@@ -2045,7 +2046,6 @@ void func_80015B6C(s32 x, s32 y, s32 w_, s32 h_, u8 c1, u8 c2, u8 c3, u8 c4, u8 
     setlen(g, 8);
     vx = x;
     g->code = 0x38;
-    __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B tus9) wall:sched1-order
     vy = y;
     g->r0 = c1; g->g0 = c2; g->b0 = c3;
     g->r1 = c1; g->g1 = c2; g->b1 = c3;
@@ -7968,6 +7968,7 @@ void func_8001D8C4(Unkstruct_800B5BD8 *a0, u8 * a1_p, u8 * a2_p) {
  *  - §194-A / §3-B scheduling fences + the $a0 pin on pxv: a pinned hard-reg SET
  *    is placed FIRST in its block, so the fences pick which block it heads and
  *    thereby the loop-head load order (id, dx, px, py, dy) and the $a0/$a1 pair.
+ *    (3.45 T45: the pin and the fence between dx and px are gone, same bytes.)
  *  - Frame 0xB8 needs 0x7C of locals in declaration order: mtx[3] (0x10, only
  *    mtx[1] used), cin[2] (0x70), cout[2] (0x78), nrm (0x80), flag (0x88).
  */
@@ -8060,7 +8061,6 @@ void func_8001DA34(Unkstruct_800B5BD8 *param_1)
         prim = (POLY_FT4 *)D_800A5E60;
         id = rec->unk0.v0.unk0.v0.id;
         dxv = rec->unk4.v0.dx.s;
-        __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P37 S+A t5_main_S1) wall:dbr-delay-fill
         pxv = param_1->head.unk28.w.unk28.u;
         x = pxv + (dxv >> sh);
         sx = x;
@@ -10324,8 +10324,8 @@ void func_800215F4(Unkstruct_800B5BD8 *obj)
     s32 oc2;
     s32 oc1;
     register DVECTOR *qc __asm__("$9");  // !FAKE: pin $9 — NEEDED DIFFERS (P36 rung B tus9) wall:loop-iv
-    register u32 dm __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B tus9) wall:loop-iv
-    register s32 oz __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B tus9) wall:loop-iv
+    u32 dm;
+    s32 oz;
     u16 qx;
     u32 k;
     s32 *pd;
@@ -11259,7 +11259,7 @@ void func_800226C0(Unkstruct_800B5BD8 *arg0, u8 *col, DVec_80021D38 *pts, u32 *o
     } else {
         u32 maskAddr;
         u32 maskLen;
-        register DVECTOR *ss __asm__("$10");  // !FAKE: pin $10 — NEEDED DIFFERS (P36 rung B tus9) wall:loop-iv
+        DVECTOR *ss;
 
 
         i = 1;
@@ -12299,9 +12299,8 @@ void func_800242D0(s32 arg0, u16* arg1, s32 arg2) {
     s32 frame_pad[1];
     s16 t0;
     s32 t1;
-    s32 v0;
     s32 v1;
-    register s32 a3 __asm__("$7");  // !FAKE: pin $7 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-copy-merge
+    s32 a3;
     s16* t4;
     u16* t2;
     s32 t3;
@@ -12323,8 +12322,7 @@ void func_800242D0(s32 arg0, u16* arg1, s32 arg2) {
         do {
             divisor = t4[t0];
             v1 = v1 >> 16;
-            v0 = v1 / divisor;
-            a3 = v0;
+            a3 = v1 / divisor;
             v1 = divisor;
             if (((a3 << 16) >> 16) != 0) {
                 *arg1 = t2[(s16)a3];

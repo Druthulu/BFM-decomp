@@ -103,7 +103,7 @@ s32 func_80138ED0(struct S8013A0A4 *param_1, u32 param_2, u8 *param_3)
         dp = dp + 1;
         ba = (u16 *)(tmp + (u8 *)dp);
         {
-            register u16 *dst __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B headers1) wall:sched1-hoist-sink
+            u16 *dst;
             dst = ba;
             do {
                 tv = *src; src++;

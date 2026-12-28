@@ -21,7 +21,7 @@ This is sotn-decomp's shape, verified from its tree before we adopted it (stage 
 
 ```
 src/shared/
-  engine_prelude.h        # what every overlay/module TU includes at line 2 (the types header and the ENGINE_SHB line)
+  engine_prelude.h        # what every overlay/module TU includes at line 2 (the types header)
   engine_types.h          # the shared struct/typedef layer (tools/build_engine_types.py owns it)
   ov/    func_80128EA8.h · func_80150000__2905b55f.h · func_8012AAAC__t6631232b.h   # the overlay slot 0x80128158
   slot_800CAE08/ … slot_801EF468/   # the module slots, one directory per address space

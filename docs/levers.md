@@ -622,6 +622,9 @@ P36 1,817, P37 35, PA3 1, unattributed 0.
 ends ` wall:<tag>`, and the tag is a row of `config/lever_walls.tsv` (the vocabulary: tag, pass, what, evidence).
 `tools/lever_census.py --check --strict --residue config/lever_residue.tsv` (`--walls` defaults to that file) fails on an
 unwalled row, an unknown tag, or an unused row, and prints the count by tag and the unwalled count by cause class.
+Before the wall the cause says that the function's signatures were checked (3.45 T45), `<class> sig:<state>(T45) wall:<tag>`:
+`sig:ok` no fault, `sig:corrected` a wrong one was corrected and the lever still stays, `sig:weak` a doubt left unproven
+(`docs/evidence/3.45/t45/sig-levers.tsv`). No tool reads the field; the gate reads only the class and the wall.
 `--write-residue` writes new rows unwalled on purpose, so they fail until someone names the wall. Shipped with its wiring and
 docs per R127 (`docs/ops/p40-t19-2026-11-07-lever-wall-rule.md`).
 
@@ -645,6 +648,12 @@ The largest are greg-copy-pref 272, cse-const-addr 190, sched1-birth-boost 149, 
 cse-copy-merge 65, no-c-spelling 45 and hand-asm 2. The gate `--check --strict --residue config/lever_residue.tsv` reads
 OK with residue-unused 0, unwalled 0 and unknown-tag 0.
 
+**Every lever retried after the signature check (Phase 3.45 T45).** A pin on an argument or result register can be the trace of a
+wrong signature (C0764). After T45 corrected those, every remaining lever was taken out again on the original bytes: all of a
+function's at once, each alone, and the largest set that holds (`docs/evidence/3.45/t45/retry.py`, verdicts in `retry.tsv`). 48
+sites in 23 functions came out, 5 functions became lever-free, and 11 residue rows left (530 to 519), with ENGINE_SHB and its
+`hand-asm` tag. `e-list.tsv` lists the functions with a corrected signature that still have levers.
+
 **The drop from de-duplication (Phase 3.42).** `lever_census` counts a site in a shared header once, however many
 binaries include it. A private copy counts once per copy. So when a duplicated body moves into one header, its lever
 count falls by (copies - 1) x sites, and no lever is removed from what the compiler sees: every binary still compiles the
@@ -662,7 +671,7 @@ ledger. The `// !FAKE:` marker of every site excused by a `config/lever_residue.
 after the instrument text (which attribution still reads), for example
 `register s32 a0 __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:sched1-hoist-sink`.
 The wall's meaning is that tag's row in `config/lever_walls.tsv`. A marker for an asm `#define` sits on the line above it
-(ENGINE_SHB: `src/shared/engine_prelude.h:8`), because a comment on the `#define` line would join the macro body.
+(ENGINE_SHB was one until 3.45 T45 deleted it, unused), because a comment on the `#define` line would join the macro body.
 `lever_census.py --check --strict --residue` (in `make tools-health`) keeps the comments and the ledger in step. Per marker
 line, the tags must equal those of the residue rows whose sites use it. The gate fails on a missing marker, a marker with
 no wall, a wrong wall, or a stale wall on a site no row excuses, and it prints the expected tag. When a row is re-tagged

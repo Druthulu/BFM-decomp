@@ -1327,13 +1327,11 @@ void func_8018A788(void) {
         s32 slot = i + 0x2F;
         s32 id = guess_GetGameVarByte(slot) & 0xFF;
         if (id != 0) {
-            register s32 tmp __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B tus9) wall:cse-copy-merge
             s32 t;
-            register s32 rb __asm__("$6");  // !FAKE: pin $6 — NEEDED DIFFERS (P36 rung B tus9) wall:cse-copy-merge
+            s32 rb;
             s16 flags;
             s32 m;
-            tmp = (id << 1) + id;
-            t = tmp << 2;
+            t = id * 12;
             flags = *(s16 *)((u8 *)&D_8010EDEC + t);
             if (flags < 0) {
                 rb = *(u8 *)((u8 *)&D_8010EDF1 + t);
@@ -1346,12 +1344,10 @@ void func_8018A788(void) {
                     D_801E2498.unk00 = 2;
                     return;
                 } else {
-                    register s32 sc __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B tus9) wall:cse-copy-merge
-                    register s32 d __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B tus9) wall:cse-copy-merge
+                    s32 sc;
                     sc = slot;
                     __asm__("" : "=r"(sc) : "0"(sc));  // !FAKE: launder — NEEDED DIFFERS (P36 rung B tus9) wall:greg-priority
-                    d = rb - 0x14;
-                    D_801E2498.unk04 = (&D_801DE990)[d >> 1];
+                    D_801E2498.unk04 = (&D_801DE990)[(rb - 0x14) >> 1];
                     func_800D0F0C(sc, m);
                     D_801E2498.unk00 = 1;
                     return;
