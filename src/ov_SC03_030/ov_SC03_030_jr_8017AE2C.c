@@ -2392,7 +2392,7 @@ void func_80181D48(s32 param_1) {
     s32 iVar1;
     s32 pad[2];
 
-    if (((Unkstruct_801202A0 *)param_1)->unkFC.h != (s16)((Unkstruct_801202A0 *)param_1)->unk64->unk36) {
+    if (((Unkstruct_801202A0 *)param_1)->unkFC.h != ((Unkstruct_801202A0 *)param_1)->unk64->unk36) {
         func_80181DC0(param_1);
     } else {
         iVar1 = ((Unkstruct_801202A0 *)param_1)->unkCC.val;

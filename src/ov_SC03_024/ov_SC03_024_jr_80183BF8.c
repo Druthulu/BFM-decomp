@@ -316,7 +316,7 @@ void func_801844D0(s32 param_1) {
     s32 p;
     s16 t;
 
-    if (((Unkstruct_801202A0 *)param_1)->unkFE.h != (s16)((Unkstruct_801202A0 *)param_1)->unk64->unk36) {
+    if (((Unkstruct_801202A0 *)param_1)->unkFE.h != ((Unkstruct_801202A0 *)param_1)->unk64->unk36) {
         guess_FreeActor((void *)param_1);
         return;
     }

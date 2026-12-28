@@ -14,7 +14,7 @@ void func_80143D28(Unkstruct_801202A0 *param_1) {
     ((void (*)(void *, void *, void *))ApplyMatrixSV)((void *)(param_1->unk20.val + 0x34), p, (void *)((u8 *)param_1 + 0x50));
 
     if (param_1->unkFE.h == 0 &&
-        (iVar2 == 0 || (s16)iVar2->unk36 != param_1->unkFC.h ||
+        (iVar2 == 0 || iVar2->unk36 != param_1->unkFC.h ||
          iVar2->unkC1 != 6)) {
         if (0x10 < param_1->unk1C) {
             param_1->unk1C = 0x10;

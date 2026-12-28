@@ -757,7 +757,7 @@ s32 func_8018D05C(s32 arg0) {
     u32 col[2];
     s32 pad1[2];
 
-    if (((Unkstruct_801202A0 *)arg0)->extD.kSC06_033_8018D05C.unk100 != (s16)((Unkstruct_801202A0 *)arg0)->unk64->unk36) {
+    if (((Unkstruct_801202A0 *)arg0)->extD.kSC06_033_8018D05C.unk100 != ((Unkstruct_801202A0 *)arg0)->unk64->unk36) {
         h = ((Unkstruct_801202A0 *)arg0)->unkCC.val;
         if (h != 0) {
             ((void(*)(void *, s32))guess_ZeroMemory)((void *)h, 0x38);

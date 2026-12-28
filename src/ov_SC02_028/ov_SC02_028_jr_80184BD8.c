@@ -1100,7 +1100,7 @@ void func_80187190(s32 a0) {
 s32 func_80187414(void *a0) {
     u8 *a0_byte = (u8 *)a0;
     s32 *v0 = *(s32 **)(a0_byte + 0x64);
-    s16 v1 = (s16)((Unkstruct_801202A0 *)v0)->unk36;
+    s16 v1 = ((Unkstruct_801202A0 *)v0)->unk36;
     s16 v2 = ((Unkstruct_801202A0 *)a0_byte)->unkFC.h;
 
     if (v1 == v2) {

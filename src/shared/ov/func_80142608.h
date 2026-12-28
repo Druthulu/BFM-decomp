@@ -18,7 +18,7 @@ void func_80142608(Unkstruct_801202A0 *param_1)
             goto ad50;
         }
         if (param_1->unk64 != 0) {
-            param_1->unkFE.h = (s16)param_1->unk64->unk36;
+            param_1->unkFE.h = param_1->unk64->unk36;
             goto ad50;
         }
     }

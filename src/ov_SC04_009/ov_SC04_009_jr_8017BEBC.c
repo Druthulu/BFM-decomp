@@ -784,7 +784,7 @@ void func_8017E3F0(void *a0) {
 
     s16 mode;
 
-    if (((Unkstruct_801202A0 *)a0)->unkFC.h != (s16)((Unkstruct_801202A0 *)a0)->unk64->unk36) {
+    if (((Unkstruct_801202A0 *)a0)->unkFC.h != ((Unkstruct_801202A0 *)a0)->unk64->unk36) {
         ((void (*)(void))guess_FreeActor)();
         return;
     }
@@ -921,7 +921,7 @@ void func_8017E7C8(void *a0) {
 
     s16 mode;
 
-    if (((Unkstruct_801202A0 *)a0)->extD.kSC04_009_8017E618.unk100 != (s16)((Unkstruct_801202A0 *)a0)->unk64->unk36) {
+    if (((Unkstruct_801202A0 *)a0)->extD.kSC04_009_8017E618.unk100 != ((Unkstruct_801202A0 *)a0)->unk64->unk36) {
         ((void (*)(void))guess_FreeActor)();
         return;
     }

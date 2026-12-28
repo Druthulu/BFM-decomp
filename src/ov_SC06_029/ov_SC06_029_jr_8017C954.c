@@ -3074,7 +3074,7 @@ void func_8018280C(s32 param_1) {
     ((Unkstruct_801202A0 *)param_1)->unk75 = 0;
     ((Unkstruct_801202A0 *)param_1)->unk34 = 0;
     ((Unkstruct_801202A0 *)param_1)->unk2 = CAST_SIGN(u16, param_1, 2) + 1;
-    CAST_WIDTH(s32, param_1, 0xEC) = (s16)((Unkstruct_801202A0 *)param_1)->unk64->unk36;
+    CAST_WIDTH(s32, param_1, 0xEC) = ((Unkstruct_801202A0 *)param_1)->unk64->unk36;
 }
 
 
@@ -4579,7 +4579,7 @@ void func_801852E4(s32 arg0)
     s32 t;
     s32 h;
 
-    if ((s16)((Unkstruct_801202A0 *)arg0)->unk64->unk36 != ((Unkstruct_801202A0 *)arg0)->extD.kSC06_029_8018562C.unk100) {
+    if (((Unkstruct_801202A0 *)arg0)->unk64->unk36 != ((Unkstruct_801202A0 *)arg0)->extD.kSC06_029_8018562C.unk100) {
         guess_FreeActor((void *)arg0);
         return;
     }

@@ -649,7 +649,7 @@ void func_80184CCC(int param_1)
         ((void (*)(int))guess_FreeActorDuringSpawn)(param_1);
     } else {
         guess_InitModelObject(iVar2, D_8018AFA8[((Unkstruct_801202A0 *)param_1)->unk70]);
-        uVar1 = (s16)((Unkstruct_801202A0 *)*(int *)(param_1 + 100))->unk36;
+        uVar1 = ((Unkstruct_801202A0 *)*(int *)(param_1 + 100))->unk36;
         ((Unkstruct_801202A0 *)param_1)->unk2 = 1;
         ((Unkstruct_801202A0 *)param_1)->unkFE.h = 0x7fff;
         ((Unkstruct_801202A0 *)param_1)->unkFC.h = uVar1;
@@ -687,7 +687,7 @@ void func_80184D50(s32 *self)
     }
 
     if (((Unkstruct_801202A0 *)self)->unkFC.h !=
-        (s16)((Unkstruct_801202A0 *)self)->unk64->unk36) {
+        ((Unkstruct_801202A0 *)self)->unk64->unk36) {
         guess_FreeActor(self);
         return;
     }

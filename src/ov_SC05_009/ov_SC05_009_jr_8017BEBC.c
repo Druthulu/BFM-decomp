@@ -839,7 +839,7 @@ void func_8017E598(s32 param_1) {
 #undef SHARED_FN
 
 void func_8017E70C(s32 param_1) {
-    if (((Unkstruct_801202A0 *)param_1)->extD.kSC05_009_8017E55C.unk100 != (s16)((Unkstruct_801202A0 *)param_1)->unk64->unk36) {
+    if (((Unkstruct_801202A0 *)param_1)->extD.kSC05_009_8017E55C.unk100 != ((Unkstruct_801202A0 *)param_1)->unk64->unk36) {
         guess_FreeActor(param_1);
     } else if (((Unkstruct_801202A0 *)param_1)->unkFE.h == 1) {
         ((Unkstruct_801202A0 *)param_1)->unk2 = 6;

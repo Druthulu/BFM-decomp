@@ -495,7 +495,7 @@ void func_80191320(s32 arg0) {
     u32 col[2];
     s32 pad1[2];
 
-    if (((Unkstruct_801202A0 *)arg0)->extD.kSC06_018_801932EC.unk100 != (s16)((Unkstruct_801202A0 *)arg0)->unk64->unk36) {
+    if (((Unkstruct_801202A0 *)arg0)->extD.kSC06_018_801932EC.unk100 != ((Unkstruct_801202A0 *)arg0)->unk64->unk36) {
         h = ((Unkstruct_801202A0 *)arg0)->unkCC.val;
         if (h != 0) {
             guess_ZeroMemory((void *)h, 0x38);

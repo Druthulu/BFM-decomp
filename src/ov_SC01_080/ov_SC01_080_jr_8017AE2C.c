@@ -2918,15 +2918,15 @@ void func_80181FAC(s32 arg0) {
         }
         if (((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val == 0) {
             if (dist < 700) {
-                func_8002D59C(id, (u16)(vol | 0x5000), ((Unkstruct_801202A0 *)arg0)->unk36);
+                func_8002D59C(id, (u16)(vol | 0x5000), (u16)((Unkstruct_801202A0 *)arg0)->unk36);
                 ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val = 1;
             }
         } else {
             if (dist < 700) {
-                func_8002D59C(id, (u16)(vol | 0x5000), ((Unkstruct_801202A0 *)arg0)->unk36);
+                func_8002D59C(id, (u16)(vol | 0x5000), (u16)((Unkstruct_801202A0 *)arg0)->unk36);
                 ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val = 1;
             } else {
-                func_8002D59C(4, id, ((Unkstruct_801202A0 *)arg0)->unk36);
+                func_8002D59C(4, id, (u16)((Unkstruct_801202A0 *)arg0)->unk36);
                 ((Unkstruct_801202A0 *)arg0)->blkDC.f.unkDC.val = 0;
             }
         }
@@ -3165,7 +3165,7 @@ void func_801826E8(s32 arg0)
             if (((Unkstruct_801202A0 *)arg0)->unk70 == 2) {
                 id = 0x4A5;
             }
-            func_8002D59C(4, id, ((Unkstruct_801202A0 *)arg0)->unk36);
+            func_8002D59C(4, id, (u16)((Unkstruct_801202A0 *)arg0)->unk36);
         }
         guess_FreeActor((void *)arg0);
     }

@@ -1778,11 +1778,11 @@ void func_8018547C(s32 a0) {
                     d = 40000;
                 }
                 func_8002D59C(0x6F0, (0x7F - (d * 127) / 40000) | 0x1000,
-                              ((Unkstruct_801202A0 *)a0)->unk36);
+                              (u16)((Unkstruct_801202A0 *)a0)->unk36);
             } else {
                 if (((Unkstruct_801202A0 *)a0)->unk84 != 0) {
                     ((Unkstruct_801202A0 *)a0)->unk84 = 0;
-                    func_8002D59C(4, 0x6F0, ((Unkstruct_801202A0 *)a0)->unk36);
+                    func_8002D59C(4, 0x6F0, (u16)((Unkstruct_801202A0 *)a0)->unk36);
                 }
             }
         }

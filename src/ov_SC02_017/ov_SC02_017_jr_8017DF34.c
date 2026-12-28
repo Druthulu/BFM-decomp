@@ -889,7 +889,7 @@ void func_801809A8(void *arg0) {
     fn = (FuncPtr)D_8018E39C[CAST_SIGN(u16, (char *)arg0, 2)];
     fn();
 
-    if (((Unkstruct_801202A0 *)arg0)->unkFC.h != (s16)((Unkstruct_801202A0 *)arg0)->unk64->unk36) {
+    if (((Unkstruct_801202A0 *)arg0)->unkFC.h != ((Unkstruct_801202A0 *)arg0)->unk64->unk36) {
         guess_FreeActor(arg0);
     }
 }
@@ -914,7 +914,7 @@ void func_80180A10(void *a0) {
     guess_InitModelObject(v0, (s32)D_801CA2D0);
 
     ((Unkstruct_801202A0 *)a0)->unk58 = (s32)D_8018E374 | 0x40000000 | 0x20000000;
-    v1 = ((Unkstruct_801202A0 *)a0)->unk64->unk36;
+    v1 = (u16)((Unkstruct_801202A0 *)a0)->unk64->unk36;
     ((Unkstruct_801202A0 *)a0)->unk75 = 4;
     ((Unkstruct_801202A0 *)a0)->unk2 = 1;
     ((Unkstruct_801202A0 *)a0)->unkFC.h = v1;
@@ -1534,7 +1534,7 @@ void func_80181B0C(s32 a0)
 
     void func_80181B48(s32 arg0) {
         s32 v0;
-        if (((Unkstruct_801202A0 *)arg0)->unkFC.h != (s16)((Unkstruct_801202A0 *)*(s32 *)(arg0 + 0x64))->unk36) {
+        if (((Unkstruct_801202A0 *)arg0)->unkFC.h != ((Unkstruct_801202A0 *)*(s32 *)(arg0 + 0x64))->unk36) {
             ((void (*)(void))func_8012C098)();
         }
     }
@@ -3033,7 +3033,7 @@ void func_801848B4(s32 param_1) {
         return;
     }
     guess_InitModelObject(a0, D_801CC3B4[CAST_SIGN(u16, s0, 0x70) & 1]);
-    v1 = ((Unkstruct_801202A0 *)s0)->unk64->unk36;
+    v1 = (u16)((Unkstruct_801202A0 *)s0)->unk64->unk36;
     ((Unkstruct_801202A0 *)s0)->unk2 = 1;
     ((Unkstruct_801202A0 *)s0)->unkFC.h = v1;
     guess_StartActorSequence(s0, engData_8017EF34);

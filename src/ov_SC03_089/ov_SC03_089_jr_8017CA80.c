@@ -2168,7 +2168,7 @@ void func_80184F98(s32 a0)
 
 void func_80185098(void *a0)
 {
-    if (((Unkstruct_801202A0 *)a0)->unkFE.h != (s16)((Unkstruct_801202A0 *)a0)->unk64->unk36) {
+    if (((Unkstruct_801202A0 *)a0)->unkFE.h != ((Unkstruct_801202A0 *)a0)->unk64->unk36) {
         func_80185144((s32)a0);
         return;
     }

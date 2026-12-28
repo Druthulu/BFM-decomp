@@ -503,7 +503,7 @@ void func_8017E224(s32 a0)
         if (s0 != 0) {
             s0->unkFC.h = 0x60;
             ((Unkstruct_801202A0 *)a0)->unkCC.a = s0;
-            t = s0->unk36;
+            t = (u16)s0->unk36;
             ((Unkstruct_801202A0 *)a0)->unk34 = 1;
             ((Unkstruct_801202A0 *)a0)->unk10A.h = t;
         }

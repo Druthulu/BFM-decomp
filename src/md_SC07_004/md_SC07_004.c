@@ -3689,7 +3689,7 @@ void func_801A70D0(Unkstruct_801202A0 *arg0) {
 
 void func_801A7184(Unkstruct_801202A0 *arg0)
 {
-    if (arg0->extD.kSC07_004_801A5B20.unk104 != (s16)arg0->unk64->unk36) {
+    if (arg0->extD.kSC07_004_801A5B20.unk104 != arg0->unk64->unk36) {
         func_801A63A8(arg0);
     } else {
         func_801A5C44((s32)arg0);

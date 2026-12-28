@@ -1818,7 +1818,7 @@ void func_80180724(s32 arg0) {
         break;
     case 2:
         s0 = ((Unkstruct_801202A0 *)s1)->unkCC.val;
-        if (((Unkstruct_801202A0 *)s1)->unkFC.h == (s16)s0->unk36) {
+        if (((Unkstruct_801202A0 *)s1)->unkFC.h == s0->unk36) {
             v0 = ((Unkstruct_801202A0 *)s1)->unk8.i.hi.u;
             v1 = 0x19;
             s0->unkFC.h = v1;
@@ -1836,7 +1836,7 @@ void func_80180724(s32 arg0) {
         break;
     case 3:
         s0 = ((Unkstruct_801202A0 *)s1)->unkCC.val;
-        if (((Unkstruct_801202A0 *)s1)->unkFC.h == (s16)s0->unk36) {
+        if (((Unkstruct_801202A0 *)s1)->unkFC.h == s0->unk36) {
             func_8012CBCC(s0);
             if (s0->unkFC.h == 0) {
                 ((Unkstruct_801202A0 *)s1)->unk34 = 4;

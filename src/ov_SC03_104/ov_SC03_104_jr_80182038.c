@@ -470,7 +470,7 @@ void func_80182B08(s32 a0)
 }
 
 void func_80182C08(void *a0) {
-    if (((Unkstruct_801202A0 *)a0)->unkFE.h != (s16)((Unkstruct_801202A0 *)a0)->unk64->unk36) {
+    if (((Unkstruct_801202A0 *)a0)->unkFE.h != ((Unkstruct_801202A0 *)a0)->unk64->unk36) {
         func_80182CB4((s32)a0);
     } else if (((Unkstruct_801202A0 *)a0)->unkFC.h == 0) {
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;

@@ -1277,7 +1277,7 @@ void func_80181128(s32 a0)
     s32 flag;        /* sp+0x28 */
     s16 *p;
 
-    if ((s16)((Unkstruct_801202A0 *)a0)->unk64->unk36 != ((Unkstruct_801202A0 *)a0)->unkFE.h) {
+    if (((Unkstruct_801202A0 *)a0)->unk64->unk36 != ((Unkstruct_801202A0 *)a0)->unkFE.h) {
         ((void (*)(void))guess_FreeActor)();
         return;
     }
@@ -1653,7 +1653,7 @@ void func_80181C24(s32 a0)
     s32 flag;        /* sp+0x28 */
     s16 *p;
 
-    if ((s16)((Unkstruct_801202A0 *)a0)->unk64->unk36 != ((Unkstruct_801202A0 *)a0)->unkFE.h) {
+    if (((Unkstruct_801202A0 *)a0)->unk64->unk36 != ((Unkstruct_801202A0 *)a0)->unkFE.h) {
         ((void (*)(void))guess_FreeActor)();
         return;
     }

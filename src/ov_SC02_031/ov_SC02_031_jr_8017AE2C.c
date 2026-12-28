@@ -2133,7 +2133,7 @@ void func_801829F8(void *a0) {
 
     void func_80182A7C(s32 arg0) {
         s32 v0;
-        if (((Unkstruct_801202A0 *)arg0)->unkFC.h != (s16)((Unkstruct_801202A0 *)*(s32 *)(arg0 + 0x64))->unk36) {
+        if (((Unkstruct_801202A0 *)arg0)->unkFC.h != ((Unkstruct_801202A0 *)*(s32 *)(arg0 + 0x64))->unk36) {
             ((void (*)(void))guess_FreeActor)();
         }
     }
@@ -3176,7 +3176,7 @@ void func_8018496C(void *a0) {
 
     s16 mode;
 
-    if (((Unkstruct_801202A0 *)a0)->unkFC.h != (s16)((Unkstruct_801202A0 *)a0)->unk64->unk36) {
+    if (((Unkstruct_801202A0 *)a0)->unkFC.h != ((Unkstruct_801202A0 *)a0)->unk64->unk36) {
         ((void (*)(void))guess_FreeActor)();
         return;
     }

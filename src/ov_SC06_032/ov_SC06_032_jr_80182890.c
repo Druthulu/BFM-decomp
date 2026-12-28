@@ -118,7 +118,7 @@ void func_80182890(s32 param_1)
         }
         return;
     case 3:
-        if ((s16)((Unkstruct_801202A0 *)param_1)->unk64->unk36 != ((Unkstruct_801202A0 *)param_1)->unk10A.h &&
+        if (((Unkstruct_801202A0 *)param_1)->unk64->unk36 != ((Unkstruct_801202A0 *)param_1)->unk10A.h &&
             ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC06_032_801826C8.unkE0 == 0) {
             ((Unkstruct_801202A0 *)param_1)->unk1C = 0x1E;
             uVar1 = 2;
@@ -6551,7 +6551,7 @@ void func_8018E70C(void *arg) {
         } while (i < 8);
 
         t = ((Unkstruct_801202A0 *)p)->unk64;
-        if ((s16)t->unk36 == ((Unkstruct_801202A0 *)p)->unkFC.h) {
+        if (t->unk36 == ((Unkstruct_801202A0 *)p)->unkFC.h) {
             t->unkCC.val = 0;
         }
 

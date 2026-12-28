@@ -20,7 +20,7 @@ void func_801424E4(Unkstruct_801202A0 *param_1) {
         } else {
             unsigned short a;
             iVar2 = param_1->unk64;
-            if ((iVar2 != 0) && ((s16)iVar2->unk36 == param_1->unkFE.h)) {
+            if ((iVar2 != 0) && (iVar2->unk36 == param_1->unkFE.h)) {
                 param_1->unk4.val = iVar2->unk4.val;
                 a = param_1->unk64->unk8.i.hi.u;
                 param_1->unk8.i.hi.s = (a + ((unsigned short)param_1->unkFC.h));

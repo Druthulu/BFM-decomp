@@ -252,13 +252,13 @@ void func_8017D73C(s32 a0) {
     ret = func_8012BD14(a0);
     if (ret > 0x3FFFF) {
         ((Unkstruct_801202A0 *)a0)->unkFE.h = 1;
-        func_8002D59C(4, 0x609, ((Unkstruct_801202A0 *)a0)->unk36);
+        func_8002D59C(4, 0x609, (u16)((Unkstruct_801202A0 *)a0)->unk36);
     } else {
         ((Unkstruct_801202A0 *)a0)->unkFE.h = CAST_SIGN(u16, a0, 0xFE) - 1;
         if (((Unkstruct_801202A0 *)a0)->unkFE.h == 0) {
             ((Unkstruct_801202A0 *)a0)->unkFE.h = 4;
             func_8002D59C(0x609, ((0x40000 - ret) * 127) / 0x40000 | 0x1000,
-                          ((Unkstruct_801202A0 *)a0)->unk36);
+                          (u16)((Unkstruct_801202A0 *)a0)->unk36);
         }
     }
 }
@@ -4370,7 +4370,7 @@ void func_80184D0C(void *a0) {
 
     s16 mode;
 
-    if (((Unkstruct_801202A0 *)a0)->extD.kSC06_008_80184B5C.unk100 != (s16)((Unkstruct_801202A0 *)a0)->unk64->unk36) {
+    if (((Unkstruct_801202A0 *)a0)->extD.kSC06_008_80184B5C.unk100 != ((Unkstruct_801202A0 *)a0)->unk64->unk36) {
         ((void (*)(void))guess_FreeActor)();
         return;
     }
@@ -4707,7 +4707,7 @@ void func_801855A0(void *a0) {
 
     s16 mode;
 
-    if (((Unkstruct_801202A0 *)a0)->unkFC.h != (s16)((Unkstruct_801202A0 *)a0)->unk64->unk36) {
+    if (((Unkstruct_801202A0 *)a0)->unkFC.h != ((Unkstruct_801202A0 *)a0)->unk64->unk36) {
         ((void (*)(void))guess_FreeActor)();
         return;
     }

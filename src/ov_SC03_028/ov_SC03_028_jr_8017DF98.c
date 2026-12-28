@@ -2093,7 +2093,7 @@ void func_80183104(s32 param_1) {
     ApplyMatrixSV((void *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x34), p, (void *)(param_1 + 0x50));
     if (((Unkstruct_801202A0 *)param_1)->unkFE.h == 0) {
         if (((Unkstruct_801202A0 *)param_1)->unk64 == 0 ||
-            (s16)((Unkstruct_801202A0 *)param_1)->unk64->unk36 != ((Unkstruct_801202A0 *)param_1)->unkFC.h ||
+            ((Unkstruct_801202A0 *)param_1)->unk64->unk36 != ((Unkstruct_801202A0 *)param_1)->unkFC.h ||
             ((Unkstruct_801202A0 *)param_1)->unk64->unk2 != 0x1d) {
             ((Unkstruct_801202A0 *)param_1)->unkFE.h = 1;
         }

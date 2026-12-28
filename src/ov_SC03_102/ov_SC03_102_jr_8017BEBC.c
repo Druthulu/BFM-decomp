@@ -771,7 +771,7 @@ void func_8018139C(s32 param_1)
         if ((u32)c >= 0x4FF ||
             (u32)((cv = cam[7], fv = ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.s, t = cv - fv, c = t + 0x27F)) >= 0x4FF) {
             if (((Unkstruct_801202A0 *)param_1)->unk84 != 0) {
-                func_8002D59C(4, 0x76E, ((Unkstruct_801202A0 *)param_1)->unk36);
+                func_8002D59C(4, 0x76E, (u16)((Unkstruct_801202A0 *)param_1)->unk36);
                 ((Unkstruct_801202A0 *)param_1)->unk84 = 0;
             }
         } else {
@@ -783,7 +783,7 @@ void func_8018139C(s32 param_1)
             }
             t = t * 127 / 640;
             func_8002D59C(0x76E, val | 0x3000 | (0x7F - t),
-                          ((Unkstruct_801202A0 *)param_1)->unk36);
+                          (u16)((Unkstruct_801202A0 *)param_1)->unk36);
             ((Unkstruct_801202A0 *)param_1)->unk84 = 1;
         }
     } else {

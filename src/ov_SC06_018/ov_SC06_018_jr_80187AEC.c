@@ -120,7 +120,7 @@ void func_80187AEC(s32 param_1)
         }
         return;
     case 3:
-        if ((s16)((Unkstruct_801202A0 *)param_1)->unk64->unk36 != ((Unkstruct_801202A0 *)param_1)->unk10A.h &&
+        if (((Unkstruct_801202A0 *)param_1)->unk64->unk36 != ((Unkstruct_801202A0 *)param_1)->unk10A.h &&
             ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC06_018_80187924.unkE0 == 0) {
             ((Unkstruct_801202A0 *)param_1)->unk1C = 0x1E;
             uVar1 = 2;
@@ -2372,7 +2372,7 @@ void func_8018B9D4(s32 param_1)
 void func_8018BB18(void *a0) {
     D_801CD4D0[CAST_SIGN(u16, (s32)a0, 0x2)]();
     if (((Unkstruct_801202A0 *)a0)->unk0 != 0) {
-        if (((s16)((Unkstruct_801202A0 *)a0)->unk64->unk36 != ((Unkstruct_801202A0 *)a0)->extD.kSC06_018_8018BB18.unk100) ||
+        if ((((Unkstruct_801202A0 *)a0)->unk64->unk36 != ((Unkstruct_801202A0 *)a0)->extD.kSC06_018_8018BB18.unk100) ||
             (((Unkstruct_801202A0 *)a0)->unk64->unk2 == 4)) {
             if (((Unkstruct_801202A0 *)a0)->unkCC.val != 0) {
                 guess_ZeroMemory((void *)(((Unkstruct_801202A0 *)a0)->unkCC.val), 0x38);
@@ -4164,7 +4164,7 @@ void func_8018E9BC(void *arg) {
         } while (i < 8);
 
         t = CAST_WIDTH(s32, p, 0x64);
-        if ((s16)t->unk36 == ((Unkstruct_80126B58 *)p)->unkFC) {
+        if (t->unk36 == ((Unkstruct_80126B58 *)p)->unkFC) {
             t->unkCC.val = 0;
         }
 

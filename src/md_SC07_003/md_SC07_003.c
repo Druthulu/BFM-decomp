@@ -1903,7 +1903,7 @@ void func_801A31CC(Unkstruct_801202A0 *arg0) {
     a1 = (Unkstruct_80135EB0 *)((u8 *)arg0 + 0xCC);
     arg0->unk58 = (s32)a1 | 0x50000000;
     arg0->unk75 = 2;
-    arg0->unkF8.val = (s16)arg0->unk64->unk36;
+    arg0->unkF8.val = arg0->unk64->unk36;
     switch (arg0->unk70) {
     case 0: {
         s32 link;
@@ -2167,7 +2167,7 @@ void func_801A3788(Unkstruct_801202A0 *arg0) {
 
     s1 = arg0->unk64;
 
-    if ((s16)s1->unk36 != arg0->unkF8.val) {
+    if (s1->unk36 != arg0->unkF8.val) {
         guess_FreeActor((void *)arg0);
         return;
     }
@@ -2594,7 +2594,7 @@ void func_801A4590(Unkstruct_801202A0 *a0) {
     Unkstruct_801202A0 *v0 = a0->unk64;
     s16 sp[3];
 
-    if ((s16)v0->unk36 != a0->unk10A.h) {
+    if (v0->unk36 != a0->unk10A.h) {
         guess_FreeActor((void *)a0);
         return;
     }
@@ -2852,7 +2852,7 @@ void func_801A4A78(Unkstruct_801202A0 *arg0) {
 void func_801A4CF4(Unkstruct_801202A0 *a0) {
     Unkstruct_801202A0 *a1 = a0->unk64;
 
-    if ((s16)a1->unk36 != a0->unk10A.h) {
+    if (a1->unk36 != a0->unk10A.h) {
         guess_FreeActor((void *)a0);
         return;
     }
@@ -3114,7 +3114,7 @@ void func_801A52DC(Unkstruct_801202A0 *param_1)
     s32 a, b, t;
     s16 h;
 
-    if ((s16)param_1->unk64->unk36 != param_1->unk10A.h) {
+    if (param_1->unk64->unk36 != param_1->unk10A.h) {
         if (param_1->unkCC.val != 0) {
             guess_ZeroMemory((s8 *)(param_1->unkCC.val), 0x38);
         }
@@ -3231,7 +3231,7 @@ void func_801A5674(void *arg0) {
     switch (e->unk34) {
     case 0:
         p = e->unk64;
-        if (e->unk10A.h == (s16)p->unk36) {
+        if (e->unk10A.h == p->unk36) {
             func_8012EC04(p, e->unkFC.h, buf);
             guess_RotTransSVWithMatrix(buf, e->blkDC.f.unkDC.val, out);
             e->unk4.i.hi.u = out[0];

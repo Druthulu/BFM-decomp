@@ -381,7 +381,7 @@ typedef struct Unkstruct_801202A0 {
     /* 0x0020 */ union { void *p; Unkstruct_8001C9D0 *m; struct Unkstruct_800B5BD8 *s; RenderHead *h; s32 val; } unk20; /* render pointer: slot init tags model 1 / sprite 2 (func_8012C890__1bddfa15.h:55-70) */
     /* 0x0024 */ union { u8 raw[0x10]; struct { s16 unk24; s16 unk26; s16 unk28; s16 unk2A; } kcls_08c5824beac9; struct { u8 pad0[0x8]; u16 unk2C; u16 unk2E; } kcls_ae1124e6e4cc; struct { u8 pad0[0x4]; s16 unk28; } kSC01_077_801867E0; struct { u8 unk24; u8 unk25; u8 unk26; u8 unk27; u8 pad4[0x2]; u16 unk2A; u16 unk2C; u16 unk2E; } kSC04_003_8017E040; struct { u8 pad0[0x8]; u16 unk2C; u16 unk2E; } kSC04_007_8017FF08; struct { u8 pad0[0x4]; s16 unk28; } kcls_fbecc647cdc0; struct { u8 unk24; u8 unk25; u8 unk26; u8 unk27; u8 pad4[0x2]; u16 unk2A; } kSC04_007_80180324; } extA;
     /* 0x0034 */ u16 unk34;
-    /* 0x0036 */ u16 unk36;
+    /* 0x0036 */ s16 unk36;
     /* 0x0038 */ union { /* X01 (T22.c48, j17:9): three s32 words (func_8012AF0C.h:25-27) over s16 lo / u16|s16 hi pairs; 12 B, BLKmode */
         struct {
             s16 unk38; u16 unk3A; s16 unk3C; u16 unk3E;

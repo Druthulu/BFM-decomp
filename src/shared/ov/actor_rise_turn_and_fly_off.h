@@ -7,7 +7,7 @@ void SHARED_FN(Unkstruct_801202A0 *self)
 {
     SVECTOR pos;
 
-    if (self->unkFC.h != (s16)self->unk64->unk36) {
+    if (self->unkFC.h != self->unk64->unk36) {
         self->unk2 = 5;
         self->unk34 = 0;
         guess_ClearVelocityAndSetGravity(self);

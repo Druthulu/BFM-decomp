@@ -5136,7 +5136,7 @@ void func_8018738C(void *a0) {
 
     s16 mode;
 
-    if (((Unkstruct_801202A0 *)a0)->unkFC.h != (s16)((Unkstruct_801202A0 *)a0)->unk64->unk36) {
+    if (((Unkstruct_801202A0 *)a0)->unkFC.h != ((Unkstruct_801202A0 *)a0)->unk64->unk36) {
         ((void (*)(void))guess_FreeActor)();
         return;
     }
@@ -7653,7 +7653,7 @@ void func_8018B868(int param_1)
         ((Unkstruct_801202A0 *)param_1)->unkFE.h = ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk12.u;
     }
 
-    if (((Unkstruct_801202A0 *)param_1)->unkFC.h != (s16)((Unkstruct_801202A0 *)param_1)->unk64->unk36) {
+    if (((Unkstruct_801202A0 *)param_1)->unkFC.h != ((Unkstruct_801202A0 *)param_1)->unk64->unk36) {
         guess_FreeActor((void *)param_1);
         return;
     }

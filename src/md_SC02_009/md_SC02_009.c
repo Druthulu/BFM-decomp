@@ -479,7 +479,7 @@ void func_801E5B3C(Unkstruct_801202A0 *a0) {
     Unkstruct_801202A0 *s1 = a0->unk64;
     Unkstruct_800B5BD8 *s0 = a0->unkCC.s;
     s16 sp[3];
-    if ((s16)s1->unk36 != a0->unkFC.h) {
+    if (s1->unk36 != a0->unkFC.h) {
         func_801439C0((void *)a0);
         return;
     }

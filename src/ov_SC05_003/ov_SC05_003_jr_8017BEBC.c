@@ -1711,7 +1711,7 @@ void func_8018111C(s32 param_1)
     s32 w;
 
     vec = ((Unkstruct_801202A0 *)param_1)->unk20.p;
-    if (((Unkstruct_801202A0 *)param_1)->unkFE.h != (s16)((Unkstruct_801202A0 *)*(s32 *)(param_1 + 0x64))->unk36 ||
+    if (((Unkstruct_801202A0 *)param_1)->unkFE.h != ((Unkstruct_801202A0 *)*(s32 *)(param_1 + 0x64))->unk36 ||
         ((Unkstruct_801202A0 *)*(s32 *)(param_1 + 0x64))->unk90 == (s32)&D_801A9850) {
         ((Unkstruct_801202A0 *)param_1)->unk44.w.unk48 = 0xC000;
         ((Unkstruct_801202A0 *)param_1)->unk2 = 3;

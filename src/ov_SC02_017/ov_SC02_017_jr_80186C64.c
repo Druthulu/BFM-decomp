@@ -1160,7 +1160,7 @@ void func_801889E4(s32 *self)
     }
 
     if (((Unkstruct_801202A0 *)self)->unkFC.h !=
-        (s16)((Unkstruct_801202A0 *)self)->unk64->unk36) {
+        ((Unkstruct_801202A0 *)self)->unk64->unk36) {
         guess_FreeActor(self);
         return;
     }
@@ -1440,7 +1440,7 @@ void func_8018912C(void *a0) {
 
     s16 mode;
 
-    if (((Unkstruct_801202A0 *)a0)->unkFC.h != (s16)((Unkstruct_801202A0 *)a0)->unk64->unk36) {
+    if (((Unkstruct_801202A0 *)a0)->unkFC.h != ((Unkstruct_801202A0 *)a0)->unk64->unk36) {
         ((void (*)(void))guess_FreeActor)();
         return;
     }

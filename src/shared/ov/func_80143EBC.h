@@ -8,7 +8,7 @@ void func_80143EBC(Unkstruct_801202A0 *a0) {
     Unkstruct_801202A0 *s0 = a0->unkCC.a;
     s16 sp[3];
     RenderHead *v0;
-    if ((s16)s1->unk36 != a0->unkFC.h) {
+    if (s1->unk36 != a0->unkFC.h) {
         if (a0 == 0) {
             return;
         }
