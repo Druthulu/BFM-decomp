@@ -1276,7 +1276,7 @@ void func_8017E780(void *arg0) {
             * *(u16 *)((u8 *)engData_80182318 + 0x756 + ((Unkstruct_80126B58 *)p)->unk70 * 8);
         ((Unkstruct_80126B58 *)p)->unk2.u = 5;
     } else {
-        func_801788B8((s32)p, (s32)func_8017EDDC);
+        func_801788B8(p, func_8017EDDC);
     }
     *(u8 *)(p + 0x75) = 0;
 }
@@ -1402,7 +1402,7 @@ void func_8017EE8C(s32 arg0) {
         ((Unkstruct_80126B58 *)a1)->unk2.u = 1;
         ((Unkstruct_80126B58 *)a1)->unkFC = 0;
         *(s16 *)(a1 + 0x52) = 0;
-        func_801788B8(a1, (s32)func_8017EDDC);
+        func_801788B8(a1, func_8017EDDC);
     }
 }
 
@@ -1411,7 +1411,7 @@ void func_8017EF54(s32 param_1)
 {
     s32 v0;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_80126B58 *)param_1)->unk20.val = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn((void *)param_1);
@@ -1534,7 +1534,7 @@ void func_8017F2F8(void *a0)
     s32 off;
     s16 buf[4];
 
-    handle = ((s32 (*)(void))guess_AllocModelObject)();
+    handle = guess_AllocModelObject();
     ((Unkstruct_80126B58 *)a0)->unk20.val = handle;
     if (handle == 0) {
         guess_FreeActorDuringSpawn((void *)a0);
@@ -1603,7 +1603,7 @@ void func_8017F544(s32 param_1)
 
     s32 v0;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_80126B58 *)param_1)->unk20.val = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn((void *)param_1);
@@ -1906,7 +1906,7 @@ void func_8017FC44(void *a0)
         return;
     }
 
-    ((Unkstruct_80126B58 *)a0)->unk20.val = ((s32 (*)(void))guess_AllocModelObject)();
+    ((Unkstruct_80126B58 *)a0)->unk20.val = guess_AllocModelObject();
     if (((Unkstruct_80126B58 *)a0)->unk20.val == 0) {
         guess_FreeActorDuringSpawn(a0);
     }
@@ -1939,7 +1939,7 @@ void func_8017FC44(void *a0)
     D_801B2E70 = 0;
     ((Unkstruct_801202A0 *)a0)->unk68->unkC.s = 0x7FFF;
 
-    t = func_801788B8((s32)a0, (s32)func_80180150);
+    t = func_801788B8(a0, func_80180150);
     CAST_WIDTH(s32, (s32)a0, 0xD4) = t;
     guess_SetObjectPosAndYaw(t, (s32)&D_80188EF8);
 

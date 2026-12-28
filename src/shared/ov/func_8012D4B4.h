@@ -12,7 +12,7 @@ void func_8012D4B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     LineF2_80015F04 *temp_v0;
     guess_RotTransSVWithObjMatrix(arg0, arg1, (s32)sp10);
     guess_RotTransSVWithObjMatrix(arg0, arg2, (s32)sp18);
-    temp_v0 = (LineF2_80015F04 *)func_80010A08(0x10);
+    temp_v0 = func_80010A08(0x10);
     LOW(temp_v0->r0) = arg3;
     SetLineF2(temp_v0);
     SetRotMatrix(&guess_g_CameraWsMatrix);

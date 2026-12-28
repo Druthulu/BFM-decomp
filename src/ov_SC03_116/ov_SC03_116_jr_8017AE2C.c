@@ -1641,7 +1641,7 @@ void func_80181FA8(void *arg0) {
         guess_FreeActorDuringSpawn(arg0);
         return;
     }
-    ((Unkstruct_801202A0 *)arg0)->unk20.p = (u32)guess_AllocModelObject();
+    ((Unkstruct_801202A0 *)arg0)->unk20.p = guess_AllocModelObject();
     if (CAST_SIGN(u32, (s32)arg0, 0x20) == 0) {
         guess_FreeActorDuringSpawn(arg0);
         return;

@@ -664,7 +664,6 @@ extern u16 g_PlayerHp;
 
 
 
-extern s32 guess_AllocModelObject(void);
 
 /* §37 asm-label aliases: engData_8017F130 is declared in this TU as `void (*[])(void)`
  * (func_80131EEC's dispatch table) — a conflicting type. The 20-byte-stride view
@@ -679,7 +678,6 @@ extern s32 guess_AllocModelObject(void);
 #undef SHARED_FN
 
 
-extern s32 guess_AllocModelObject(void);
 
 #define SHARED_FN func_801320D8
 #define SHARED_SLOT engData_8017F138
@@ -698,7 +696,6 @@ extern s32 guess_AllocModelObject(void);
 
 
 
-extern s32 guess_AllocModelObject(void);
 
 #define SHARED_FN func_801321B0
 #define SHARED_SLOT engData_8017F158
@@ -708,7 +705,6 @@ extern s32 guess_AllocModelObject(void);
 
 
 
-extern s32 guess_AllocModelObject(void);
 
 #define SHARED_FN func_8013221C
 #define SHARED_SLOT engData_8017F168

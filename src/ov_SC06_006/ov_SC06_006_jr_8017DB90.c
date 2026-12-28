@@ -19,7 +19,7 @@ void func_8017DB90(s32 d)
 {
     s32 obj;
 
-    ((Unkstruct_801202A0 *)d)->unk20.val = obj = ((s32 (*)(void))guess_AllocModelObject)();
+    ((Unkstruct_801202A0 *)d)->unk20.val = obj = guess_AllocModelObject();
     if (obj == 0) {
         ((void (*)(s32))guess_FreeActorDuringSpawn)(d);
         return;
@@ -520,7 +520,7 @@ void func_8017EA18(s32 d)
     s32 obj;
     s16 h;
 
-    *(s32 *)(d + 0x20) = obj = ((s32 (*)(void))guess_AllocModelObject)();
+    *(s32 *)(d + 0x20) = obj = guess_AllocModelObject();
     if (obj == 0) {
         ((void (*)(s32))guess_FreeActorDuringSpawn)(d);
         return;
@@ -893,7 +893,7 @@ void func_8017F074(void *arg0)
             a.b = tb;
         }
         ((Unkstruct_80180C34 *)p)->unk50.u = *(u32 *)&a;
-        prim = (u8 *)func_80010A08(0x18);
+        prim = func_80010A08(0x18);
         *(u32 *)prim = 0x05000000;              /* tag: 5 words follow */
         *(s16 *)(prim + 0x08) = -160;           /* x0 */
         *(s16 *)(prim + 0x0A) = -120;           /* y0 */
@@ -1546,7 +1546,7 @@ void func_801808C0(s32 arg0)
     s32 param_1;
     s32 obj;
 
-    obj = ((s32 (*)(void))guess_AllocModelObject)();
+    obj = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)arg0)->unk20.val = obj;
     if (obj == 0) {
         ((void (*)(s32))guess_FreeActorDuringSpawn)(arg0);

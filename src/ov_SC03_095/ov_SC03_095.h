@@ -900,7 +900,6 @@ extern s32 func_8012BE54(s32);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *);
 extern s32 func_8012C044(s32);
 extern s32 func_8012C098(Unkstruct_801202A0 *);
-extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActor(Unkstruct_801202A0 *);
 extern s32 func_8012C890(s32, Unkstruct_801202A0 *, Unkstruct_801202A0 *);
 extern s32 func_8012CC64(s32, s32);

@@ -45,7 +45,7 @@ void SHARED_FN(s16 *arg0)
     mtx.t[1] = arg0[1];
     mtx.t[2] = arg0[2];
 
-    poly = (u8 *)func_80010A08(0x24);
+    poly = func_80010A08(0x24);
     LOWU(((POLY_G4 *)poly)->r0) = *(u32 *)(arg0 + 8);
     LOWU(((POLY_G4 *)poly)->r1) = *(u32 *)(arg0 + 8);
     LOWU(((POLY_G4 *)poly)->r2) = CAST_MISALIGNED(u32, arg0, 0xA);
@@ -76,7 +76,7 @@ void SHARED_FN(s16 *arg0)
 
     if (CAST_MISALIGNED(u32, arg0, 0xE) & 0x40000000) {
         poly[7] |= 2;                       /* semi-transparent */
-        q = (u8 *)func_80010A08(8);
+        q = func_80010A08(8);
         q[3] = 1;                           /* setlen(q, 1) */
         qt = *(u32 *)q;
         *(u32 *)(q + 4) = ((CAST_MISALIGNED(u32, arg0, 0xE) >> 23) & 0x60) | 0xE1000200;

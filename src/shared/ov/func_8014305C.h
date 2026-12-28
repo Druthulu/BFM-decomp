@@ -6,7 +6,7 @@ void func_8014305C(int param_1)
     Unkstruct_8001C9D0 *iVar2;
     short sVar1;
 
-    do { iVar2 = ((Unkstruct_8001C9D0 *(*)(void))guess_AllocModelObject)(); } while (0);
+    do { iVar2 = guess_AllocModelObject(); } while (0);
     s1_copy = iVar2;
     s0_param->unk20.m = iVar2;
     if (iVar2 == 0) {

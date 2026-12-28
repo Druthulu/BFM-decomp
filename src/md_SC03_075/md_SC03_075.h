@@ -53,7 +53,7 @@ extern void func_8012A094(Unkstruct_80126948 *);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *, s32);
 extern s32 guess_GetAngleStepToward(s32, s32, s32);
 extern s32 func_8012BA10(Unkstruct_801202A0 *, s32);
-extern s32 guess_AllocModelObject(void);
+extern Unkstruct_8001C9D0 *guess_AllocModelObject(void);
 extern Unkstruct_801202A0 *guess_SpawnActor(s32, s32, Unkstruct_801202A0 *);
 extern void guess_FreeActorDuringSpawn(void *);
 extern void guess_ShowObjectModel(u8 *);

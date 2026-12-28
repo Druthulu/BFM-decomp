@@ -472,21 +472,21 @@ void func_8017DDB4(void *param_1) {
     ((Unkstruct_801202A0 *)param_1)->unkCC.val = 0;
     ((Unkstruct_801202A0 *)param_1)->unkD0.val = 0;
 
-    iVar2 = ((s32 (*)(void))guess_AllocModelObject)();
+    iVar2 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.p = iVar2;
     if (iVar2 == 0) {
         goto fail;
     }
     func_8001C2C4(iVar2);
 
-    iVar2 = ((s32 (*)(void))guess_AllocModelObject)();
+    iVar2 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unkCC.val = iVar2;
     if (iVar2 == 0) {
         goto fail;
     }
     func_8001C2C4(iVar2);
 
-    iVar2 = ((s32 (*)(void))guess_AllocModelObject)();
+    iVar2 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unkD0.val = iVar2;
     if (iVar2 == 0) {
         goto fail;

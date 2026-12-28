@@ -82,7 +82,7 @@ void func_800CB3AC(Ent_80164930_80164930 *a0) {
     Unkstruct_800B5BD8 *s1;
 
     s2 = a0->unk4C.val;
-    s1 = ((s32 (*)(void))func_80146578)();
+    s1 = func_80146578();
     a0->unk20.s = s1;
     if (s1 != 0) {
         if (a0->unk54 == 0) {

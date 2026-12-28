@@ -324,7 +324,7 @@ void func_8017FF68(s32 param_1)
     s32 v0;
     s32 v1;
 
-    ((Unkstruct_801202A0 *)param_1)->unk20.p = v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    ((Unkstruct_801202A0 *)param_1)->unk20.p = v0 = guess_AllocModelObject();
     if (v0 == 0) {
         guess_FreeActorDuringSpawn((void *)param_1);
         return;
@@ -845,7 +845,7 @@ void func_801809C4(Obj_801809C4 *obj) {
     }
     otz = otz / 6;
 
-    p[0] = (u8 *)func_80010A08(0x48);   /* two POLY_G4 back to back */
+    p[0] = func_80010A08(0x48);   /* two POLY_G4 back to back */
     p[1] = p[0] + 0x24;
 
     col = obj->unk4;

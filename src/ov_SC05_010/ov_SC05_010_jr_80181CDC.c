@@ -449,7 +449,7 @@ void func_80182BD0(Unkstruct_801202A0 *obj) {
 void func_80182CA0(s32 p)
 {
 
-    ((Unkstruct_80126B58 *)p)->unk20.val = guess_AllocModelObject(p);
+    ((Unkstruct_80126B58 *)p)->unk20.m = guess_AllocModelObject();
     if (((Unkstruct_80126B58 *)p)->unk20.val == 0) {
         guess_FreeActorDuringSpawn(p);
         return;
@@ -767,7 +767,7 @@ void func_8018340C(void *a0)
         ys[3] = y + e;
         ys[4] = y + d;
 
-        prim = (u8 *)func_80010A08(0x9C);
+        prim = func_80010A08(0x9C);
         if (prim != 0) {
             s32 tp;
             tp = GetTPage(0, 1, 0, 0);

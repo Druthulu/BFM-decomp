@@ -32,7 +32,7 @@ extern void guess_FreeObjectAndSubObject_15(void);
 extern void func_800CB8C4(Unkstruct_801202A0 *, void *);
 extern void func_800CB900(void *, SVECTOR *, u16 *, u16 *, u32 *, u32 *, s16 *);
 extern s32 guess_WorldToScreenFlag(void *, void *);
-extern s32 func_80146578(void);
+extern Unkstruct_800B5BD8 *func_80146578(void);
 extern s32 guess_SpawnObject(s32, void *, s32, s32, s32, s32, s32, s32);
 extern void guess_NextStep(void *);
 extern void guess_SetWaitTimer_2(void *, s32);

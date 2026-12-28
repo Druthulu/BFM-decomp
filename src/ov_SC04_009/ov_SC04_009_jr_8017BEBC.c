@@ -280,7 +280,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 void func_8017D6A8(s32 a0) {
     s32 v0;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn((void *)a0);
@@ -582,7 +582,7 @@ void func_8017DE74(void *a0) {
     res1 = guess_TestGameFlag(arr_elem);
 
     if ((res1 & 0xFF) == 0) {
-        res2 = func_801788B8((s32)a0, (s32)func_8017E520);
+        res2 = func_801788B8(a0, func_8017E520);
         ((Unkstruct_801202A0 *)a0)->unkCC.val = res2;
     } else {
         val = ((Unkstruct_801202A0 *)a0)->unk70;
@@ -892,7 +892,7 @@ void func_8017E654(s32 param_1) {
             } else {
                 ((Unkstruct_801202A0 *)param_1)->unk2 = 1;
                 ((Unkstruct_801202A0 *)param_1)->unkCC.val =
-                    ((s32 (*)(s32, void *))func_801788B8)(param_1, func_8017E950);
+                    func_801788B8(param_1, func_8017E950);
             }
         } else {
             ((Unkstruct_801202A0 *)param_1)->unk2 = 5;

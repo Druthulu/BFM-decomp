@@ -2033,7 +2033,7 @@ void func_80015B6C(s32 x, s32 y, s32 w_, s32 h_, u8 c1, u8 c2, u8 c3, u8 c4, u8 
     register u32 tag2 __asm__("$6");  // !FAKE: pin $6 — NEEDED DIFFERS (P36 rung B tus9) wall:lreg-priority
 
     otp = D_800A651C[guess_g_DoubleBufferIndex].a;
-    g = (POLY_G4 *)func_80010A08(0x34);
+    g = func_80010A08(0x34);
     mFF = 0xFF000000;
 
     setlen(g, 1);
@@ -2390,7 +2390,7 @@ void func_80015F04(s32 a0, s32 a1, s32 a2, s32 a3, u8 arg4, u8 arg5, u8 arg6, u1
     pts[3].vx = x0;
     pts[3].vy = a1;
 
-    p = (LineF2_80015F04 *)func_80010A08(sz);
+    p = func_80010A08(sz);
 
     i = 0;
     semi = (arg8 < 4);
@@ -2626,7 +2626,7 @@ void func_80016450(s32 a0, s32 a1)
     u32 *ot;
     s32 idx;
 
-    p = (POLY_F4 *)func_80010A08(0x18);
+    p = func_80010A08(0x18);
 
     setlen(p, 5);
     p->code = 0x2A;
@@ -2893,7 +2893,7 @@ void func_80016A7C(Src_80016A7C *arg0, s32 arg1)
     s32 flag;
     s32 otz;
 
-    p = (Unkstruct_8017E3A0 *)func_80010A08(0x14);
+    p = func_80010A08(0x14);
     p->rgb0 = arg0->unk10.v0.unk10.v0.rgb0;
     p->rgb1 = arg0->unk14.v0.unk14.v0.rgb1;
     SetLineG2(p);
@@ -2922,7 +2922,7 @@ void func_80016B60(Src_80016B60 *arg0, s32 arg1)
     s32 otz_unused;
     s32 otz;
 
-    p = (Blk32_801898F4 *)func_80010A08(0x20);
+    p = func_80010A08(0x20);
     p->w[1] = arg0->rgb0;
     p->w[3] = arg0->rgb1;
     p->w[5] = arg0->rgb2;
@@ -2968,7 +2968,7 @@ void func_80016C28(Src_80016C28 *arg0, s32 arg1)
     s32 flag2;
     s32 otz;
 
-    p = (LINE_G4 *)func_80010A08(0x28);
+    p = func_80010A08(0x28);
     SetLineG4(p);
     LOWU(p->r0) = arg0->unk20.v0.unk20.v0.rgb0.u;
     LOWU(p->r1) = arg0->unk20.v0.unk24.v0.rgb1.u;
@@ -3022,7 +3022,7 @@ void func_80016D78(S16D78 *arg0, s32 arg1)
     s32 flag;
     s32 otz;
 
-    p = (PolyFT3 *)func_80010A08(0x20);
+    p = func_80010A08(0x20);
     p->unk4.v0.rgbc = arg0->rgbc;
     SetPolyFT3(p);
 
@@ -3090,7 +3090,7 @@ void func_80016F18(S16F18 *arg0, s32 arg1, s32 arg2)
     u32 t;
     u32 c;
 
-    p = (POLY_FT4 *)func_80010A08(0x28);
+    p = func_80010A08(0x28);
     LOWU(p->r0) = arg0->unk30.v0.rgbc;
     SetPolyFT4(p);
 
@@ -3163,7 +3163,7 @@ void func_80017168(Unkstruct_80175AB8_2 *arg0, s32 arg1)
     s32 otzp;
     s32 otz;
 
-    p = (F3_27058_t *)func_80010A08(0x14);
+    p = func_80010A08(0x14);
     p->rgb = arg0->unk18;
     SetPolyF3(p);
 
@@ -3224,7 +3224,7 @@ void func_80017294(Src_80017294 *arg0, s32 arg1)
     s32 flag;
     s32 opz;
 
-    p = (POLY_F4 *)func_80010A08(0x18);
+    p = func_80010A08(0x18);
     LOWU(p->r0) = arg0->unk20.v0.rgbc;
     SetPolyF4(p);
 
@@ -3284,7 +3284,7 @@ void func_800173DC(Src_800173DC *arg0, s32 arg1)
     s32 flg;
     s32 otz;
 
-    p = (POLY_G3 *)func_80010A08(0x1C);
+    p = func_80010A08(0x1C);
     LOWU(p->r0) = arg0->unk18.v0.rgbc0;
     LOWU(p->r1) = arg0->unk1C.v0.rgbc1;
     LOWU(p->r2) = arg0->unk20.v0.rgbc2;
@@ -3439,7 +3439,7 @@ void func_80017778(Src_80016C28 *arg0, s32 arg1, s32 arg2)
     s32 opz;
     s32 flag;
 
-    p = (G4_80017778 *)func_80010A08(0x24);
+    p = func_80010A08(0x24);
     LOWU(p->r0) = arg0->unk20.v0.unk20.v0.rgb0.u;
     LOWU(p->r1) = arg0->unk20.v0.unk24.v0.rgb1.u;
     LOWU(p->r2) = arg0->unk20.v0.unk28.v0.rgb2.u;
@@ -3515,7 +3515,7 @@ void func_80017930(Src_80017930 *arg0, s32 arg1, s32 arg2)
     u32 f;
     u32 c;
 
-    p = (PolyGT4 *)func_80010A08(0x34);
+    p = func_80010A08(0x34);
     p->unk4.v0.rgb0 = arg0->unk30.v0.rgb[0];
     p->unk10.v0.rgb1 = arg0->unk30.v0.rgb[1];
     p->unk1C.v0.rgb2 = arg0->unk30.v0.rgb[2];

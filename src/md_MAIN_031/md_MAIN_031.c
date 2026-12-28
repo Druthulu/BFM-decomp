@@ -421,7 +421,7 @@ void func_800CBBB8(Ent_80164930_80164930 *arg0) {
 void func_800CBC14(Unkstruct_80126B58 *arg0) {
     Unkstruct_800B5BD8 *v0;
 
-    v0 = ((s32 (*)(void))func_80146578)();
+    v0 = func_80146578();
     arg0->unk20.val = (s32)v0;
     if (v0 != 0) {
         func_8001CB00(v0,

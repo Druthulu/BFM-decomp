@@ -15,7 +15,7 @@ void SHARED_FN(s32 arg0, s32 arg1, s32 arg2)
     u16 *bidx;
     u32 tag;
 
-    temp_v0 = (LineF2_80015F04 *)func_80010A08(0x10);
+    temp_v0 = func_80010A08(0x10);
     LOW(temp_v0->r0) = arg2;
     temp_v0->unk0.v0.len = 3;
     temp_v0->code = 0x42;

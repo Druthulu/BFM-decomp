@@ -251,7 +251,7 @@ void func_8017D754(void *a0) {
     s32 v0;
 
     s1 = guess_GetStoryProgress();
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn(a0);
@@ -440,7 +440,7 @@ void func_8017DCD8(s32 a0) {
         ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
         ((Unkstruct_801202A0 *)s0)->unk2 = 1;
         guess_StartActorSequence((s32 *)s0, (s32)engData_8017EF34);
-        func_801788B8(s0, (s32)func_8017DE70);
+        func_801788B8(s0, func_8017DE70);
     }
 }
 
@@ -463,7 +463,7 @@ void func_8017DDBC(s32 param_1)
     s32 v0;
     s32 a0;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.p = v0;
     if (v0 == 0) {
         ((void (*)(s32))guess_FreeActorDuringSpawn)(param_1);

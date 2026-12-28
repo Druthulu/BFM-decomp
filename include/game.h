@@ -1439,7 +1439,7 @@ extern u8 D_811CDE20[];
 
 extern void func_8001096C(void);
 extern void func_8001099C(void);
-extern s32 func_80010A08(s32);
+extern void *func_80010A08(s32);
 extern void func_80010A98(void);
 extern void func_80010AE0(s32);
 extern s32 func_80010B10(void);
@@ -2192,7 +2192,7 @@ extern void *func_80058A4C(void *, s32, s32, s32, s32);
 extern DISPENV *SetDefDispEnv(void *, s32, s32, s32, s32);
 extern u16 GetTPage(s32, s32, s32, s32);
 extern s32 GetClut(s32, s32);
-extern s32 AddPrim(s32, void *);
+extern void AddPrim(void *, void *);
 extern void CatPrim(s32, s32);
 extern void SetSemiTrans(void *, s32);
 extern void SetPolyFT3(PolyFT3 *);

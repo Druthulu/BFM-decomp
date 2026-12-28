@@ -3139,7 +3139,7 @@ void func_801A5E60(s32 a0, u8 *v)
         u32 bv = (u32)&D_800A6610;
         pot = (u32 *)((tv << 14) + bv);
     }
-    pkt = (POLY_G4 *)func_80010A08(0x24);
+    pkt = func_80010A08(0x24);
     setlen(pkt, 8);
     pkt->code = 0x38;
 
@@ -3189,7 +3189,7 @@ void func_801A5E60(s32 a0, u8 *v)
                 pkt->code |= 2;
                 setaddr(pkt, otp->addr);
                 otp->addr = (u32)pkt;
-                q = (P_TAG *)func_80010A08(8);
+                q = func_80010A08(8);
                 q->len = 1;
                 LOWU(q->r0) = 0xE1000020;
                 q->addr = otp->addr;
@@ -3756,7 +3756,7 @@ void func_801A7358(Unkstruct_801202A0 *s2)
     u16 sv[4];
     s32 flag;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     s2->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn(s2);
@@ -6007,7 +6007,7 @@ void func_801AB21C(s32 a0, s32 a1, s32 a2, s32 a3)
     u32 *ot;
     s32 idx;
 
-    p = (POLY_F4 *)func_80010A08(0x18);
+    p = func_80010A08(0x18);
 
     setlen(p, 5);
     p->code = 0x2A;
@@ -7799,7 +7799,7 @@ void func_801AE138(void *param_1)
     Unkstruct_8001C9D0 *obj;
     s32 w;
 
-    obj = ((s32 (*)(void))guess_AllocModelObject)();
+    obj = guess_AllocModelObject();
     do { d->unk20.m = obj; } while (0);
     if (obj == 0) {
         guess_FreeActorDuringSpawn((void *)d);
@@ -7814,7 +7814,7 @@ void func_801AE138(void *param_1)
     obj->head.unk18.w.unk18.s = w;
     d->unk8.i.hi.s -= 0x40;
     d->unkC.i.hi.s += 0x20;
-    obj = ((s32 (*)(void))guess_AllocModelObject)();
+    obj = guess_AllocModelObject();
     if (obj != 0) {
         d->unkCC.m = obj;
         obj->head.unk18.w.unk1A.s = 0x300;
@@ -7995,7 +7995,7 @@ void func_801AE624(void *a0) {
     Unkstruct_8001C9D0 *q;
     Unkstruct_8001C9D0 *r;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     s0 = a0;
     s0->unk20.val = v0;
     if (v0 == 0) {
@@ -8307,7 +8307,7 @@ void func_801AEC38(Unkstruct_801AE990 *a0, Unkstruct_801AE734 *a1, s32 a2)
     sv[2].vz = w2;
     sv[3].vz = a1->unk2;
 
-    pkt = (POLY_G4 *)func_80010A08(0x24);
+    pkt = func_80010A08(0x24);
     setlen(pkt, 8);
     pkt->code = 0x38;
     if (s3 & 0x40000000) {

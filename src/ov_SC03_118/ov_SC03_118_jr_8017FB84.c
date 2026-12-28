@@ -897,7 +897,7 @@ void *a0;
 {
     s32 v0;
 
-    if ((((Unkstruct_801202A0 *)a0)->unk20.p = v0 = ((s32 (*)(void))guess_AllocModelObject)()) == 0 ||
+    if ((((Unkstruct_801202A0 *)a0)->unk20.p = v0 = guess_AllocModelObject()) == 0 ||
         (guess_TestGameFlag(0x17) & 0xFF) != 0) {
         guess_FreeActorDuringSpawn(a0);
         return;

@@ -938,7 +938,7 @@ void func_80189BF8(s32 a0) {
         ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
         ((Unkstruct_801202A0 *)s0)->unk2 = 1;
         ((void (*)(s32*, s32))guess_StartActorSequence)((s32 *)s0, (s32)engData_8017EF34);
-        func_801788B8(s0, (s32)func_80189CF0);
+        func_801788B8(s0, func_80189CF0);
     }
 }
 

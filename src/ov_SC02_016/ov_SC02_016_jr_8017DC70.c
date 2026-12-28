@@ -386,7 +386,7 @@ void func_8017F630(s32 param_1)
     s32 v0;
     s32 v1;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.val = v0;
     if (v0 == 0) {
         ((void (*)(s32))guess_FreeActorDuringSpawn)(param_1);
@@ -405,7 +405,7 @@ void func_8017F6A4(s32 param_1) {
     s32 v1;
     s32 t;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     inst = v0;
     *(s32 *)(param_1 + 0x20) = v0;
     if (v0 == 0) {

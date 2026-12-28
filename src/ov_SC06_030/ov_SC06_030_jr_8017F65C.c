@@ -510,7 +510,7 @@ void func_80180508(void *a0) {
     s32 s1;
 
     if (guess_InitActorModel((s32)a0, (s32)D_80185D14) != 0) {
-        s1 = ((s32 (*)(void))guess_AllocModelObject)();
+        s1 = guess_AllocModelObject();
         if (s1 == 0) {
             guess_FreeActorDuringSpawn(a0);
         } else {
@@ -592,7 +592,7 @@ void func_801806D4(s32 a0) {
 }
 
     void func_801807B4(void *a0) {
-        s32 v0 = ((s32 (*)(void *))guess_AllocModelObject)(a0);
+        s32 v0 = guess_AllocModelObject();
         ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
         if (v0 == 0) {
             guess_FreeActorDuringSpawn(a0);
@@ -666,7 +666,7 @@ void func_801809DC(s32 a0)
 void func_80180ABC(s32 a0) {
     s32 v1;
 
-    v1 = ((s32 (*)(void))guess_AllocModelObject)();
+    v1 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v1;
     if (v1 == 0) {
         guess_FreeActorDuringSpawn((void *)a0);
@@ -700,7 +700,7 @@ void func_80180B50(s32 a0) {
 void func_80180BBC(s32 a0) {
     s32 v1;
 
-    v1 = ((s32 (*)(void))guess_AllocModelObject)();
+    v1 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v1;
     if (v1 == 0) {
         guess_FreeActorDuringSpawn((void *)a0);
@@ -979,7 +979,7 @@ void func_80181164(a0)
         ys[3] = y + e;
         ys[4] = y + d;
 
-        prim = (u8 *)func_80010A08(0x9C);
+        prim = func_80010A08(0x9C);
         if (prim != 0) {
             s32 tp;
             tp = GetTPage(0, 1, 0, 0);

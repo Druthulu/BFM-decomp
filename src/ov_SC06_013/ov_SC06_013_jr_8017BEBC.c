@@ -292,7 +292,7 @@ void func_8017D700(void *a0)
         return;
     }
 
-    do { v0 = ((s32 (*)(void))guess_AllocModelObject)(); } while (0);
+    do { v0 = guess_AllocModelObject(); } while (0);
     ((Unkstruct_801202A0 *)s0)->unk20.p = v0;
 
     if (!v0) {

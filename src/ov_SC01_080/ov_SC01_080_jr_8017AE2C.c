@@ -302,7 +302,7 @@ void func_8017D468(void* p)
         v[3].vx = base[0] + (((s16)d * k) >> 12);
         v[3].vy = base[1] - A;
         v[3].vz = base[2] + (((d >> 16) * k) >> 12);
-        prim = (u32 *)func_80010A08(0x24);
+        prim = func_80010A08(0x24);
         prim[1] = D_80186FF8[i];
         prim[3] = D_80186FF8[i + 1];
         *((u8 *)prim + 7) = 0x3A;
@@ -553,7 +553,7 @@ void func_8017DCF8(s32 arg0) {
     s32 ret;
     s32 iVar2;
 
-    ret = ((s32 (*)(void))guess_AllocModelObject)();
+    ret = guess_AllocModelObject();
     iVar1 = ret;
     ((Unkstruct_801202A0 *)param_1)->unk20.val = ret;
     if (ret == 0) {
@@ -617,7 +617,7 @@ void func_8017DEB0(s32 arg0) {
     s32 ang;
     s32 v;
 
-    ret = ((s32 (*)(void))guess_AllocModelObject)();
+    ret = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)arg0)->unk20.p = ret;
     if (ret == 0) {
         guess_FreeActorDuringSpawn((void *)arg0);
@@ -1343,7 +1343,7 @@ void func_8017F53C(s32 arg0)
     struct S8012C658 b2;
     s32 b2_tail[1]; /* T21.c18: frame tail of the 0x18 spawn request (never touched) */
 
-    do { ret = ((s32 (*)(void))guess_AllocModelObject)(); } while (0);  // !FAKE: do-while — a LOOP-note scheduling barrier (sched.c:2058-2074; P36 R7)
+    do { ret = guess_AllocModelObject(); } while (0);  // !FAKE: do-while — a LOOP-note scheduling barrier (sched.c:2058-2074; P36 R7)
     handle = ret;
     ((Unkstruct_801202A0 *)param_1)->unk20.p = ret;
     if (ret == 0) {
@@ -1701,7 +1701,7 @@ void func_8017FFB4(s32 arg0)
     s32 s2 = arg0;
     s32 v0;
 
-    do { v0 = ((s32 (*)(void))guess_AllocModelObject)(); } while (0);
+    do { v0 = guess_AllocModelObject(); } while (0);
     s0 = v0;
     ((Unkstruct_801202A0 *)s2)->unk20.p = v0;
     if (v0 == 0) {
@@ -1836,7 +1836,7 @@ void func_8018045C(s32 arg0)
     s32 s1;
     s32 v0;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     s1 = v0;
     ((Unkstruct_801202A0 *)arg0)->unk20.p = v0;
     if (v0 == 0) {
@@ -1874,7 +1874,7 @@ void func_80180598(s32 arg0)
     s32 ret;
     s32 v;
 
-    ret = ((s32 (*)(void))guess_AllocModelObject)();
+    ret = guess_AllocModelObject();
     obj = ret;
     ((Unkstruct_801202A0 *)arg0)->unk20.p = ret;
     if (ret == 0) {
@@ -3114,7 +3114,7 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 void func_801824FC(s32 arg0) {
     s32 v0;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     *(s32 *)(arg0 + 0x20) = v0;
     if (v0 == 0) {
         ((void (*)(s32))guess_FreeActorDuringSpawn)(arg0);
@@ -3180,7 +3180,7 @@ void func_801826E8(s32 arg0)
 void func_801827B4(void *a0) {
     s32 ret;
 
-    ret = ((s32 (*)(void))guess_AllocModelObject)();
+    ret = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = ret;
     if (ret == 0) {
         guess_FreeActorDuringSpawn(a0);
@@ -3246,7 +3246,7 @@ extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, void *a1);
 void func_80182A00(void *a0) {
     s32 v0;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn(a0);

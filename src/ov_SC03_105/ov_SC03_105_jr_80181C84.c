@@ -2332,7 +2332,7 @@ void func_801860D0(int param_1)
     s32 v0;
     u16 flags;
 
-    v0 = ((int (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.p = v0;
     if (v0 == 0) {
         ((void (*)(int))guess_FreeActorDuringSpawn)(param_1);

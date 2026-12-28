@@ -80,7 +80,7 @@ void func_800CB058(Ent_80164930_80164930 *arg0)
 
     s1a = (s32)arg02;
     s2a = s1a->unk4C.p;
-    s0a = ((s32 (*)(void))func_80146578)();
+    s0a = func_80146578();
     s1a->unk20.s = s0a;
     if (s0a == 0) goto fail;
     func_8001CB6C((u8 *)s0a, (s32)D_800CB8B0, 0x1A0, 0x100);

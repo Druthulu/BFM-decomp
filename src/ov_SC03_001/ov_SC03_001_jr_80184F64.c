@@ -219,7 +219,7 @@ void *arg0;
         func_80187778((s32 *)arg0, (s32)&D_80192640);
         v1 = CAST_SIGN(void *, (char *)arg0, 0x68);
         *(s16 *)((char *)v1 + 0xC) = 0x7FFF;
-        func_801788B8((s32)arg0, (s32)&func_801855CC);
+        func_801788B8(arg0, &func_801855CC);
     }
 }
 
@@ -496,7 +496,7 @@ void func_80185B54(void *arg0) {
     after:
         p68 = ((Unkstruct_801202A0 *)s0)->unk68;
         *(s16 *)(p68 + 0xC) = 32767;
-        tt = ((Unkstruct_801202A0 *)s0)->unkD4.p = func_801788B8((s32)s0, (s32)&func_801856A8);
+        tt = ((Unkstruct_801202A0 *)s0)->unkD4.p = func_801788B8(s0, &func_801856A8);
         guess_SetObjectPosAndYaw(tt, (s32)&D_80192864);
     }
 }
@@ -627,7 +627,7 @@ void func_80186124(void *a0)
 {
     s32 v0;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
 
     if (v0 == 0) {

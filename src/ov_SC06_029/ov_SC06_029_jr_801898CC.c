@@ -464,7 +464,7 @@ void func_8018A41C(void *a0) {
 
     mtx = D_800AE620;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn(a0);
@@ -529,7 +529,7 @@ void func_8018A5F0(s32 a0)
     u32 flags;
     u16 half;
 
-    s0 = (((s32 (*)(void))guess_AllocModelObject)());
+    s0 = (guess_AllocModelObject());
     s1 = a0;
     ((Unkstruct_801202A0 *)s1)->unk20.p = s0;
     if (s0 == 0) {

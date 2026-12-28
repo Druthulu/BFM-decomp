@@ -930,7 +930,7 @@ void func_8017EC84(s32 a0) {
 }
 
     void func_8017ECC8(void *a0) {
-        s32 v0 = ((s32 (*)(void *))guess_AllocModelObject)(a0);
+        s32 v0 = guess_AllocModelObject();
         ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
         if (v0 == 0) {
             guess_FreeActorDuringSpawn(a0);
@@ -961,7 +961,7 @@ void func_8017EDAC(void *a0)
 
     s0 = a0;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)s0)->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn(s0);

@@ -16,7 +16,7 @@ extern void RotTransSV(void *a0, void *a1, void *a2);
 #include "common.h"
 
 void func_80181694(Unkstruct_801202A0 *a0) {
-    a0->unk20.m = (Unkstruct_8001C9D0 *)guess_AllocModelObject();
+    a0->unk20.m = guess_AllocModelObject();
     if (a0->unk20.m == NULL) {
         guess_FreeActorDuringSpawn(a0);
         return;
@@ -449,7 +449,7 @@ void func_80182978(s32 param_1)
     s32 v0;
     s16 sVar1;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.val = v0;
     if (v0 == 0) {
         ((void (*)(s32))guess_FreeActorDuringSpawn)(param_1);
@@ -687,7 +687,7 @@ void func_80183128(void *a0) {
     res1 = guess_TestGameFlag(arr_elem);
 
     if ((res1 & 0xFF) == 0) {
-        res2 = func_801788B8((s32)a0, (s32)func_801837D4);
+        res2 = func_801788B8(a0, func_801837D4);
         ((Unkstruct_801202A0 *)a0)->unkCC.val = res2;
     } else {
         val = ((Unkstruct_801202A0 *)a0)->unk70;
@@ -997,7 +997,7 @@ void func_80183908(s32 param_1) {
             } else {
                 ((Unkstruct_801202A0 *)param_1)->unk2 = 1;
                 ((Unkstruct_801202A0 *)param_1)->unkCC.val =
-                    ((s32 (*)(s32, void *))func_801788B8)(param_1, func_80183C04);
+                    func_801788B8(param_1, func_80183C04);
             }
         } else {
             ((Unkstruct_801202A0 *)param_1)->unk2 = 5;

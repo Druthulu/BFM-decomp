@@ -651,7 +651,7 @@ void func_8017FDBC(s32 arg0) {
     s32 s0 = arg0;
     s32 ret;
 
-    ret = ((s32 (*)())guess_AllocModelObject)();
+    ret = guess_AllocModelObject();
     do { ((Unkstruct_801202A0 *)s0)->unk20.p = ret; } while (0);
     if (ret == 0) {
         guess_FreeActorDuringSpawn((void *)s0);
@@ -1054,7 +1054,7 @@ void func_801808F0(s32 arg0) {
     s32 s0 = arg0;
     s32 ret;
 
-    ret = ((s32 (*)())guess_AllocModelObject)();
+    ret = guess_AllocModelObject();
     do { ((Unkstruct_801202A0 *)s0)->unk20.p = ret; } while (0);
     if (ret == 0) {
         guess_FreeActorDuringSpawn((void *)s0);

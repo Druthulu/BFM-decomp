@@ -1513,7 +1513,7 @@ void func_8017FC34(s32 a0)
     Unkstruct_801202A0 *s0;
 
     if (((Unkstruct_801202A0 *)a0)->unk0 != 0) {
-        s0 = ((s32 (*)(s32, s32))func_80143C74)(a0, 0);
+        s0 = func_80143C74(a0, 0);
         if (s0 != 0) {
             s0->unk4.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + (rand() & 0x3F) - 0x20;
             s0->unk8.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u + (rand() & 0x3F) - 0x30;
@@ -1595,7 +1595,7 @@ void func_8017FE0C(s32 a0) {
     func_8012B200((u8 *)a0);
     ((Unkstruct_801202A0 *)a0)->unkBC = (s32)D_801AAE5C;
 
-    s0 = ((s32 (*)(void))guess_AllocModelObject)();
+    s0 = guess_AllocModelObject();
     if (s0 == 0) {
         goto fail;
     }
@@ -1605,7 +1605,7 @@ void func_8017FE0C(s32 a0) {
     ((Unkstruct_8001C9D0 *)s0)->head.unk20.s = *(s32 *)engData_8017EF34;
     ((Unkstruct_8001C9D0 *)s0)->head.unk2C.u = t;
 
-    s0 = ((s32 (*)(void))guess_AllocModelObject)();
+    s0 = guess_AllocModelObject();
     if (s0 == 0) {
         guess_ZeroMemory((void *)((Unkstruct_801202A0 *)a0)->unkCC.val, 0x84);
 fail:
@@ -1673,7 +1673,7 @@ void func_801800C8(s32 param_1) {
 
     s32 v0;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn(param_1);
@@ -1720,7 +1720,7 @@ void func_80180188(s32 a0)
 
 void func_8018025C(s32 param_1)
 {
-    ((Unkstruct_801202A0 *)param_1)->unk20.p = ((s32 (*)(void))guess_AllocModelObject)();
+    ((Unkstruct_801202A0 *)param_1)->unk20.p = guess_AllocModelObject();
     if (((Unkstruct_801202A0 *)param_1)->unk20.p == 0) {
         guess_FreeActorDuringSpawn(param_1);
     } else {
@@ -2731,7 +2731,7 @@ void func_80181CEC(s32 a0)
             }
 
             if ((((Unkstruct_801202A0 *)a0)->unk76 < 5) && ((rand() & 3) == 0)) {
-                s32 iVar2 = ((s32 (*)(s32, s32))func_80143C74)(a0, 0);
+                s32 iVar2 = func_80143C74(a0, 0);
                 s32 r;
 
                 if (iVar2 != 0) {

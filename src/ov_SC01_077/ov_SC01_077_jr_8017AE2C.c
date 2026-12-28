@@ -1491,7 +1491,7 @@ void func_8017FD14(void *a0)
         base = (u8 *)tags;
         i = 0;
 
-        prim = (u8 *)func_80010A08(0x9C);
+        prim = func_80010A08(0x9C);
         func_8005A600((s32)prim, 0, 0, (u16)GetTPage(0, 1, 0, 0), 0);
 
         tags[0] = (s32)(prim + 0xC);
@@ -1536,7 +1536,7 @@ void func_801800F8(int param_1) {
     u16 tmp;
     int sp10[4]; /* 16-byte stack local (dead in final codegen) -> 0x28 frame */
 
-    iVar3 = ((s32 (*)(void))guess_AllocModelObject)();
+    iVar3 = guess_AllocModelObject();
     arg = iVar3;
     ((Unkstruct_801202A0 *)param_1)->unk20.p = iVar3;
     if (iVar3 == 0) {
@@ -1625,7 +1625,7 @@ void func_801803B0(int param_1)
 {
     int iVar1;
 
-    iVar1 = ((int (*)(void))guess_AllocModelObject)();
+    iVar1 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.p = iVar1;
     if (iVar1 == 0) {
         ((void (*)(int))guess_FreeActorDuringSpawn)(param_1);
@@ -1695,7 +1695,7 @@ void func_80180590(int param_1)
 {
     int iVar2;
 
-    iVar2 = ((int (*)(void))guess_AllocModelObject)();
+    iVar2 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.p = iVar2;
     if (iVar2 == 0) {
         ((void (*)(int))guess_FreeActorDuringSpawn)(param_1);
@@ -1772,7 +1772,7 @@ void func_801806D8(int param_1) {
 void func_801807B8(int param_1) {
     int iVar1;
 
-    iVar1 = ((int (*)(void))guess_AllocModelObject)();
+    iVar1 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.p = iVar1;
     if (iVar1 == 0) {
         ((void (*)(int))guess_FreeActorDuringSpawn)(param_1);

@@ -165,7 +165,7 @@ extern s32 func_8012BE54(s32);
 extern s32 guess_DistSqXZToPoint(Unkstruct_801202A0 *, u16 *);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *);
 extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
-extern s32 guess_AllocModelObject(void);
+extern Unkstruct_8001C9D0 *guess_AllocModelObject(void);
 extern void guess_FreeActor(void *);
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *, Unkstruct_80186C30 *);
 extern s32 func_8012C51C(void *, Unkstruct_801202A0 *);

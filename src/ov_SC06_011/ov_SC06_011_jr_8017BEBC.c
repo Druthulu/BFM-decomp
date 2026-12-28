@@ -696,7 +696,7 @@ s32 func_8017E4EC(void *a0, s32 *p) {
 
 void func_8017E534(void *a0) {
 
-    s32 v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    s32 v0 = guess_AllocModelObject();
     s32 g;
 
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;

@@ -1049,7 +1049,7 @@ void func_80181DB0(void *a0)
     s32 h;
     s32 pad[8];
 
-    h = ((s32 (*)(void))guess_AllocModelObject)();
+    h = guess_AllocModelObject();
     *(s32 *)((s32)self + 0x20) = h;
     if (h == 0) {
         goto L_fail;
@@ -1507,7 +1507,7 @@ void func_8018295C(void *a0)
 {
     s32 v0;
 
-    if ((((Unkstruct_801202A0 *)a0)->unk20.p = v0 = ((s32 (*)(void))guess_AllocModelObject)()) == 0) {
+    if ((((Unkstruct_801202A0 *)a0)->unk20.p = v0 = guess_AllocModelObject()) == 0) {
         goto L_fail;
     }
     if ((u8)guess_TestGameFlag(0x19) != 0) {

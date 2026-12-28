@@ -6,7 +6,7 @@ void func_80142EC0(s32 param_1) {
     Unkstruct_8001C9D0 *ret;
     s16 sVar2;
 
-    do { ret = ((Unkstruct_8001C9D0 *(*)(void))guess_AllocModelObject)(); } while (0);
+    do { ret = guess_AllocModelObject(); } while (0);
     obj = ret;
     d->unk20.m = ret;
     if (ret == 0) {

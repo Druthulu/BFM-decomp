@@ -4,7 +4,7 @@ void func_80186764(Unkstruct_801202A0 *param_1)
 {
     s32 v0;
     Unkstruct_8001C9D0 *s0;
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     param_1->unk20.val = v0;
     if (v0 == 0) {
         ((void (*)(void *))guess_FreeActorDuringSpawn)(param_1);
@@ -26,7 +26,7 @@ void func_80186764(Unkstruct_801202A0 *param_1)
     D_801E827D = 0xFF;
     D_801E827E = 0xFF;
     D_801E827C = 0xFF;
-    s0 = ((s32 (*)(void))guess_AllocModelObject)();
+    s0 = guess_AllocModelObject();
     param_1->unkCC.m = s0;
     ((void (*)(void *, void *))guess_InitModelObject)(s0, &D_801DD528);
     s0->head.unk20.s = engData_8017EF34[0].unk0;

@@ -2,7 +2,7 @@
 void SHARED_FN(Unkstruct_801202A0 *a0) {
     Unkstruct_8001C9D0 *model;
 
-    model = (Unkstruct_8001C9D0 *)guess_AllocModelObject();
+    model = guess_AllocModelObject();
     if (model == NULL) {
         guess_FreeActorDuringSpawn(a0);
         return;

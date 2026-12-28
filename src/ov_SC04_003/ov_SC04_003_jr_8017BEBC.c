@@ -260,7 +260,7 @@ void func_8017D5B4(s32 a0) {
         ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
         ((Unkstruct_801202A0 *)s0)->unk2 = 1;
         ((void (*)(s32*, s32))guess_StartActorSequence)((s32 *)s0, (s32)engData_8017EF34);
-        func_801788B8(s0, (s32)func_8017D698);
+        func_801788B8(s0, func_8017D698);
     }
 }
 
@@ -525,7 +525,7 @@ void func_8017DC20(void *a0) {
             return;
         }
 
-        v0 = ((s32 (*)(void))guess_AllocModelObject)();
+        v0 = guess_AllocModelObject();
         ((Unkstruct_801202A0 *)s1)->unk20.p = v0;
         if (v0 == 0) {
             guess_FreeActorDuringSpawn(s1);
@@ -1144,7 +1144,7 @@ void func_8017EE80(s32 param_1, s32 param_2)
             quad[3][1] = *(u16 *)(param_1 + 2) - iVar2;
             quad[3][2] = *(u16 *)(param_1 + 4) + ((y1 * (iVar1 * 3 + 0x1000)) >> 12);
 
-            prim = (u8 *)func_80010A08(0x24);
+            prim = func_80010A08(0x24);
             c0 = D_80190D28[fp];
             *(s32 *)(prim + 4) = c0;
             c1 = D_80190D28[fp + 1];
@@ -1701,7 +1701,7 @@ void func_8018025C(s32 param_1) {
     s32 fill;
     u16 v1;
 
-    iVar1 = ((s32 (*)(void))guess_AllocModelObject)();
+    iVar1 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.p = iVar1;
     if (iVar1 == 0) {
         guess_FreeActorDuringSpawn((void *)param_1);
@@ -2224,7 +2224,7 @@ void func_801812C4(void *param_1)
     param_12 = param_1;
 
     ent = (s32)param_12;
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)ent)->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn((void *)ent);
@@ -2340,7 +2340,7 @@ void func_80181518(s32 param_1) {
     s32 t;
     s32 o;
 
-    iVar1 = ((s32 (*)(void))guess_AllocModelObject)();
+    iVar1 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.p = iVar1;
     if (iVar1 == 0) {
         ((void (*)(s32))guess_FreeActorDuringSpawn)(param_1);
@@ -2469,7 +2469,7 @@ void func_80181904(int param_1)
 {
     int v0;
 
-    v0 = ((int (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.val = v0;
     if (v0 == 0) {
         ((void (*)(int))guess_FreeActorDuringSpawn)(param_1);
@@ -2514,7 +2514,7 @@ void func_8018199C(void *a0) {
     res1 = guess_TestGameFlag(arr_elem);
 
     if ((res1 & 0xFF) == 0) {
-        res2 = func_801788B8((s32)a0, (s32)func_80182048);
+        res2 = func_801788B8(a0, func_80182048);
         ((Unkstruct_801202A0 *)a0)->unkCC.val = res2;
     } else {
         val = ((Unkstruct_801202A0 *)a0)->unk70;

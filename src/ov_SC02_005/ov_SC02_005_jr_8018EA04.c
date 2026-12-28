@@ -319,7 +319,7 @@ void func_8018F230(void *param_1)
     extern u8 D_801270CC_b __asm__("D_801270CC");
     s32 v0;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.p = v0;
     if (v0 != 0) {
         func_8001C2C4(v0);
@@ -478,7 +478,7 @@ void func_8018F72C(void *a0)
     s32 s1v;
     s32 s2v;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
 
     if (v0 == 0) {

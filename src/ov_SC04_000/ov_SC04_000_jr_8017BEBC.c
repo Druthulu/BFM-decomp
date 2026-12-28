@@ -541,7 +541,7 @@ void func_8017F224(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unk2 = 1;
     ((Unkstruct_801202A0 *)a0)->unkC4 |= 3;
     ((void (*)(s32, void *))guess_StartActorSequence)(a0, engData_8017EF34);
-    ((Unkstruct_801202A0 *)a0)->unk6C = func_801788B8(a0, (s32)func_8017F3F4);
+    ((Unkstruct_801202A0 *)a0)->unk6C = func_801788B8(a0, func_8017F3F4);
     *(u32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 4) |= 0x1000000;
 }
 
@@ -962,7 +962,7 @@ void func_8017FEBC(s32 a0) {
         ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = 0;
         ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u += 0x100;
     } else {
-        ((Unkstruct_801202A0 *)a0)->unk6C = func_801788B8(a0, (s32)func_801806B8);
+        ((Unkstruct_801202A0 *)a0)->unk6C = func_801788B8(a0, func_801806B8);
         ((Unkstruct_801202A0 *)a0)->unkCC.a = guess_SpawnActor(0x246, 1, a0);
     }
 
@@ -1303,7 +1303,7 @@ void func_80180818(void *a0) {
     res1 = guess_TestGameFlag(arr_elem);
 
     if ((res1 & 0xFF) == 0) {
-        res2 = func_801788B8((s32)a0, (s32)func_80180EC4);
+        res2 = func_801788B8(a0, func_80180EC4);
         ((Unkstruct_801202A0 *)a0)->unkCC.val = res2;
     } else {
         val = ((Unkstruct_801202A0 *)a0)->unk70;

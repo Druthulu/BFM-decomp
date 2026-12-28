@@ -246,7 +246,7 @@ int func_8017D584(int param_1)
 void func_8017D5B4(void *param_1) {
     s32 ret;
     if (CAST_SIGN(u16, (s32)param_1, 2) == 0) {
-        ret = ((s32 (*)(void))guess_AllocModelObject)();
+        ret = guess_AllocModelObject();
         ((Unkstruct_801202A0 *)param_1)->unk20.p = ret;
         if (ret == 0) {
             guess_FreeActorDuringSpawn(param_1);
@@ -663,7 +663,7 @@ void func_8017E0B0(void *a0) {
     res1 = guess_TestGameFlag(arr_elem);
 
     if ((res1 & 0xFF) == 0) {
-        res2 = func_801788B8((s32)a0, (s32)func_8017E75C);
+        res2 = func_801788B8(a0, func_8017E75C);
         ((Unkstruct_801202A0 *)a0)->unkCC.val = res2;
     } else {
         val = ((Unkstruct_801202A0 *)a0)->unk70;

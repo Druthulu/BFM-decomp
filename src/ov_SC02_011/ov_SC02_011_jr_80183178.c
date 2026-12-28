@@ -874,7 +874,7 @@ void func_80184B08(s32 param_1) {
 
     ((Unkstruct_801202A0 *)param_1)->unk76 = 10;
     ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C = 0x8C00;
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn((void *)param_1);
@@ -1104,7 +1104,7 @@ void func_8018515C(void *param_1)
     if ((f & 0x80) != 0) {
         ((Unkstruct_801202A0 *)param_1)->unk78 = (s32)s1;
         ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C = *(u16 *)(s1 + 2);
-        v0 = ((s32 (*)(void))guess_AllocModelObject)();
+        v0 = guess_AllocModelObject();
         ((Unkstruct_801202A0 *)param_1)->unk20.p = v0;
         if (v0 == 0) {
             guess_FreeActorDuringSpawn(param_1);
@@ -1504,7 +1504,7 @@ void func_8018576C(u8 *vb)
 void func_80185A1C(void *a0) {
     s32 ret;
 
-    ret = ((s32 (*)(void))guess_AllocModelObject)();
+    ret = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = ret;
     if (ret == 0) {
         guess_FreeActorDuringSpawn(a0);
@@ -1587,7 +1587,7 @@ void func_80185C7C(s32 a0) {
     u16 v1;
     s32 pad[8];
 
-    h = ((s32 (*)(void))guess_AllocModelObject)();
+    h = guess_AllocModelObject();
     *(s32 *)(self + 0x20) = h;
     if (h == 0) {
         goto L_fail;
@@ -2136,7 +2136,7 @@ void func_80186BB0(void *a0) {
     s32 v0;
     s32 sp10[3];
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
 
     if (!v0) {
@@ -2165,7 +2165,7 @@ void func_80186C30(s32 a0) {
     if ((guess_TestGameFlag(0x16) & 0xFF) != 0) {
         goto L88;
     }
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)self)->unk20.p = v0;
     if (v0 == 0) {
         goto L88;
@@ -2509,7 +2509,7 @@ void func_801874E4(s32 a0)
     s32 s1 = a0;
     s32 s0;
 
-    if ((*(s32 *)(s1 + 0x20) = s0 = ((s32 (*)(void))guess_AllocModelObject)()) == 0) goto L_end;
+    if ((*(s32 *)(s1 + 0x20) = s0 = guess_AllocModelObject()) == 0) goto L_end;
     guess_InitModelObject(s0, (s32)&D_801DF580);
     ((Unkstruct_8001C9D0 *)s0)->head.unk20.s = (s32)&D_81195D48;
     func_80187654((u8 *)s1);

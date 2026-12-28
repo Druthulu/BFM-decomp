@@ -630,7 +630,7 @@ void func_8017FD50(s32 param_1) {
     u8 c1, c2;
 
     pbh = &aD800B9A02;
-    p = (u32 *)func_80010A08(0x34);
+    p = func_80010A08(0x34);
 
     ((PTag_8017FD50 *)p)->b.len = 1;
     p[1] = 0xE1000015;

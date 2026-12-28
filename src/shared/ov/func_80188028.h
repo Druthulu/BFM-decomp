@@ -5,7 +5,7 @@ void func_80188028(Unkstruct_801202A0 *a0) {
     s32 v0;
     s32 v1;
     volatile u16 *p;
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     v1 = v0;
     a0->unk20.val = v0;
     if (v0 == 0) {

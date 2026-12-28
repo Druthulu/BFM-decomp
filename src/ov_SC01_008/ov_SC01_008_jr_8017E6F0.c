@@ -614,7 +614,7 @@ void func_8017F380(int param_1)
 {
     int v0;
 
-    v0 = ((int (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.p = v0;
     if (v0 != 0) {
         guess_InitModelObject(v0, (int)&D_8019E198);

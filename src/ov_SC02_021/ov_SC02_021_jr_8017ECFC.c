@@ -99,7 +99,7 @@ void func_8017EF3C(s32 arg0) {
     func_80029514(0x118);
     guess_SetGameFlag(0xF9, 0);
     guess_SetGameFlag(0xFA, 1);
-    func_801788B8(arg0, (s32)func_8017F1B4);
+    func_801788B8(arg0, func_8017F1B4);
 }
 
 #define SHARED_FN func_8017EF90

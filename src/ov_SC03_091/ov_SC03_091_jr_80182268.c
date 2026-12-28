@@ -336,7 +336,7 @@ void func_80182D9C(s32 param_1) {
     int iVar1;
 
     if (CAST_SIGN(u16, param_1, 2) == 0) {
-        iVar1 = ((s32 (*)(void))guess_AllocModelObject)();
+        iVar1 = guess_AllocModelObject();
         ((Unkstruct_801202A0 *)param_1)->unk20.p = iVar1;
         if (iVar1 == 0) {
             guess_FreeActorDuringSpawn((void *)param_1);

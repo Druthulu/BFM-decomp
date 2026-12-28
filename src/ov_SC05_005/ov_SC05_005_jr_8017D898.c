@@ -1235,7 +1235,7 @@ extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, void *a1);
 
 void func_80181164(s32 arg0)
 {
-    s32 v0 = ((s32 (*)(s32))guess_AllocModelObject)(arg0);
+    s32 v0 = guess_AllocModelObject();
 
     if (v0 == 0) {
         ((void (*)(s32))guess_FreeActorDuringSpawn)(arg0);

@@ -827,7 +827,7 @@ void func_8017F3F4(s32 a0) {
         ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
         ((Unkstruct_801202A0 *)s0)->unk2 = 1;
         guess_StartActorSequence((s32 *)s0, (s32)engData_8017EF34);
-        func_801788B8(s0, (s32)func_8017F4D8);
+        func_801788B8(s0, func_8017F4D8);
     }
 }
 

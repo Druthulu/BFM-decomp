@@ -303,7 +303,7 @@ extern s32 guess_YawToPoint(HiLo32 *, void *);
 extern s32 func_8012B8A4(Unkstruct_801202A0 *);
 extern s32 func_8012BE54(s32);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *);
-extern s32 guess_AllocModelObject(void);
+extern Unkstruct_8001C9D0 *guess_AllocModelObject(void);
 extern void guess_FreeActor(void *);
 extern s32 func_8012C2D0(void);
 extern s32 func_8012C31C(void);

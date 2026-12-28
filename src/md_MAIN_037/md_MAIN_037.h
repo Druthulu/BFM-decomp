@@ -25,7 +25,7 @@ extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *, void *);
 extern void func_800CAF4C(Unkstruct_80126B58 *);
 extern void guess_FreeObjectAndSubObject_4(void);
 extern void func_800CB378(s32);
-extern s32 func_80146578(void);
+extern Unkstruct_800B5BD8 *func_80146578(void);
 extern Unkstruct_8001C9D0 *func_8014659C(void);
 extern void *guess_AllocSpriteObject(void);
 extern s32 guess_SpawnObject(s32, void *, s32, s32, s32, s32, s32, s32);

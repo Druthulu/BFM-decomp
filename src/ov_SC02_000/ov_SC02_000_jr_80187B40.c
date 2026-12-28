@@ -436,7 +436,7 @@ void func_80188D54(s32 param_1) {
     s32 v0;
     s32 iVar1;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     iVar1 = v0;
     ((Unkstruct_801202A0 *)param_1)->unk20.p = v0;
     if (v0 == 0) {
@@ -691,7 +691,7 @@ void func_80189340(s32 p)
     ret = RotTransPers(sv, &xy[2], &rgb, &flag);
     if (ret > 0 && flag >= 0) {
         ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a + ret * 4;
-        prim = (u8 *)func_80010A08(0x3FC);
+        prim = func_80010A08(0x3FC);
         if (prim != 0) {
             tp = GetTPage(0, 1, 0, 0);
             func_8005A600((s32)prim, 0, 0, (u16)tp, 0);
@@ -766,7 +766,7 @@ void func_80189750(s32 param_1)
     register s32 t __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-copy-merge
 
     p0 = param_1;
-    t = ((s32 (*)(void))guess_AllocModelObject)();
+    t = guess_AllocModelObject();
     iVar1 = t;
     ((Unkstruct_80126B58 *)p0)->unk20.val = t;
     if (t == 0 || func_80189888() != 0) {
@@ -1024,7 +1024,7 @@ void func_80189E58(s32 param_1) {
     s32 t;
     s32 o;
 
-    iVar1 = ((s32 (*)(void))guess_AllocModelObject)();
+    iVar1 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.p = iVar1;
     if (iVar1 == 0) {
         ((void (*)(s32))guess_FreeActorDuringSpawn)(param_1);
@@ -1153,7 +1153,7 @@ void func_8018A244(int param_1)
 {
     int v0;
 
-    v0 = ((int (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.val = v0;
     if (v0 == 0) {
         ((void (*)(int))guess_FreeActorDuringSpawn)(param_1);

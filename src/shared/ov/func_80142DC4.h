@@ -3,7 +3,7 @@ void func_80142DC4(Unkstruct_801202A0 *param_1)
 {
     Unkstruct_8001C9D0 *v0;
 
-    param_1->unk20.m = v0 = ((Unkstruct_8001C9D0 *(*)(void))guess_AllocModelObject)();
+    param_1->unk20.m = v0 = guess_AllocModelObject();
     if (v0 == 0) {
         ((void (*)(void *))guess_FreeActorDuringSpawn)(param_1);
     } else {

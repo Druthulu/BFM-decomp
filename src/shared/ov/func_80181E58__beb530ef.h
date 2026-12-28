@@ -8,7 +8,7 @@ void func_80181E58(void *a0)
     void *a02;
     a02 = a0;
     self = a02;
-    if ((self->unk20.val = ((s32 (*)(void))guess_AllocModelObject)()) == 0) {
+    if ((self->unk20.val = guess_AllocModelObject()) == 0) {
         guess_FreeActorDuringSpawn(self);
         return;
     }

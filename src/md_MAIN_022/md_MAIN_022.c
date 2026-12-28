@@ -113,7 +113,7 @@ void func_800CB1BC(Unkstruct_80126B58 *a0)
     s32 vtemp;
 
     if (guess_TickWaitTimer_2((s32)a0) != 0) {
-        s2 = ((void *(*)(void))func_80146578)();
+        s2 = func_80146578();
         a0->unk20.h = &s2->head;
 
         if (s2 != NULL) {

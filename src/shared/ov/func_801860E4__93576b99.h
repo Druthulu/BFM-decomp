@@ -3,7 +3,7 @@
 void func_801860E4(Unkstruct_801202A0 *a0) {
     s32 s1;
     s32 v0;
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     s1 = v0;
     a0->unk20.val = v0;
     if (v0 == 0) {

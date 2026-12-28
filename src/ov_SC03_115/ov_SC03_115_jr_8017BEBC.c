@@ -322,7 +322,7 @@ void func_8017D7CC(s32 a0) {
     obj->unkC0 = 1;
     obj->unk2 = 1;
     if ((u32)guess_GetStoryProgress() >= 0x280) {
-        func_801788B8((s32)a0, (s32)func_8017D9C4);
+        func_801788B8(a0, func_8017D9C4);
     }
 }
 

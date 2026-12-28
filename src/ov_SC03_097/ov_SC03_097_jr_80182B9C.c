@@ -11,7 +11,7 @@ extern void RotTransSV(void *a0, void *a1, void *a2);
 #include "common.h"
 
 void func_80182B9C(Unkstruct_801202A0 *a0) {
-    a0->unk20.m = (Unkstruct_8001C9D0 *)guess_AllocModelObject();
+    a0->unk20.m = guess_AllocModelObject();
     if (a0->unk20.m == NULL) {
         guess_FreeActorDuringSpawn(a0);
         return;
@@ -444,7 +444,7 @@ void func_80183E80(s32 param_1)
     s32 v0;
     s16 sVar1;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.val = v0;
     if (v0 == 0) {
         ((void (*)(s32))guess_FreeActorDuringSpawn)(param_1);
@@ -526,7 +526,7 @@ void func_80184198(s32 a0) {
 
     guess_InitActorModel(a0, (s32)D_8019E984);
 
-    child = ((s32 (*)(void))guess_AllocModelObject)();
+    child = guess_AllocModelObject();
     if (child == 0) {
         ((void (*)(s32))guess_FreeActorDuringSpawn)(a0);
         return;

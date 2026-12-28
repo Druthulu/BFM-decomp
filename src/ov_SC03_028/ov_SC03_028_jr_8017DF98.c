@@ -744,7 +744,7 @@ void func_80180494(void *a0)
         ys[3] = y + e;
         ys[4] = y + d;
 
-        prim = (u8 *)func_80010A08(0x9C);
+        prim = func_80010A08(0x9C);
         if (prim != 0) {
             s32 tp;
             tp = GetTPage(0, 1, 0, 0);

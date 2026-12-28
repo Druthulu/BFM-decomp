@@ -22,7 +22,7 @@ void func_80137DD4(struct S8013A0A4 *ent, CVECTOR *arg, GsOT *work) {
     sub = d - (u32)ent->unk21;
     c1 = c + 1;
     y = (u32)ent->unk32 + (s16)(sub + c1) * 0xe;
-    q = (P_TAG_80137DD4 *)func_80010A08(0x48);
+    q = func_80010A08(0x48);
     arg->cd = 0;
     func_80137FD8(ent, (s32)arg, (s32)q, (s16)y);
     q->addr = ((P_TAG_80137DD4 *)((u32)ent->unk1A * 4 + (s32)work->unk4.v0.org))->addr;
@@ -32,7 +32,7 @@ void func_80137DD4(struct S8013A0A4 *ent, CVECTOR *arg, GsOT *work) {
     func_80137FD8(ent, (s32)arg, (s32)q, (s16)y);
     q->addr = ((P_TAG_80137DD4 *)((u32)ent->unk1A * 4 + (s32)work->unk4.v0.org))->addr;
     ((P_TAG_80137DD4 *)((u32)ent->unk1A * 4 + (s32)work->unk4.v0.org))->addr = (u32)q;
-    r = (P_TAG_80137DD4 *)func_80010A08(8);
+    r = func_80010A08(8);
     r->len = 1;
     CAST_WIDTH(u32, (u8 *)r, 4) = 0xe100000a;
     r->addr = ((P_TAG_80137DD4 *)((u32)ent->unk1A * 4 + (s32)work->unk4.v0.org))->addr;

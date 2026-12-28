@@ -132,7 +132,7 @@ void func_8017D118(s32 a0) {
     unsigned char *pk;
 
     if (((Unkstruct_801202A0 *)a0)->unk70 & 0x8000) {
-        t = ((s32 (*)(void))guess_AllocModelObject)();
+        t = guess_AllocModelObject();
         ((Unkstruct_801202A0 *)a0)->unk20.p = t;
         if (t == 0) {
             return;
@@ -191,7 +191,7 @@ void func_8017D118(s32 a0) {
             ((Unkstruct_801202A0 *)a0)->unk2 = CAST_SIGN(u16, a0, 2) + 1;
         }
     } else {
-        t = ((s32 (*)(void))guess_AllocModelObject)();
+        t = guess_AllocModelObject();
         ((Unkstruct_801202A0 *)a0)->unk20.p = t;
         if (t == 0) {
             return;

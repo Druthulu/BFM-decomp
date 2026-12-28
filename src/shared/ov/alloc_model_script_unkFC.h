@@ -1,6 +1,6 @@
 /* gives the actor a model with the data SHARED_SLOT, turned to the angle in +0xFC. The including site defines SHARED_FN and SHARED_SLOT. */
 void SHARED_FN(Unkstruct_801202A0 *a0) {
-    Unkstruct_8001C9D0 *model = ((Unkstruct_8001C9D0 *(*)(Unkstruct_801202A0 *))guess_AllocModelObject)(a0);
+    Unkstruct_8001C9D0 *model = guess_AllocModelObject();
 
     a0->unk20.m = model;
     if (model == 0) {

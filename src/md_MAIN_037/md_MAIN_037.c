@@ -134,7 +134,7 @@ void func_800CB150(Ent_80164930_80164930 *a0) {
 alloc:
     guess_ZeroMemory((s8 *)a0->unk20.p, 0x84);
     a0->unk20.val = 0;
-    spr = ((Unkstruct_800B5BD8 *(*)(void))func_80146578)();
+    spr = func_80146578();
     a0->unk20.s = spr;
     if (spr != 0) {
         func_8001CB6C((u8 *)spr, (s32)D_800CB628, 0x1A0, 0x100);

@@ -341,7 +341,7 @@ void func_800CB8A4(void *a0) {
     s1 = a0;
     s1->unk20.val = 0;
     s1->unk4C.val = 0;
-    s0 = ((s32 (*)(void))func_80146578)();
+    s0 = func_80146578();
     if (s0) {
         s1->unk20.s = s0;
         func_8001CEC0(s0, D_800CBECC);
@@ -349,7 +349,7 @@ void func_800CB8A4(void *a0) {
         s0->head.unk4.s |= 0x80000000;
         s1->unk4.i.hi.s = -0x28;
         s1->unk8.i.hi.s = -0x40;
-        s0 = ((s32 (*)(void))func_80146578)();
+        s0 = func_80146578();
         if (s0) {
             s1->unk10.w.unk10 = (s32)s0;
             func_8001CB00(s0, D_800CBF20, 0x1A0, 0x170);

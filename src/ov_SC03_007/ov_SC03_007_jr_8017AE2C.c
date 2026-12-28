@@ -2879,7 +2879,7 @@ L_setup:
     ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
     ((Unkstruct_801202A0 *)s0)->unk2 = 1;
     guess_StartActorSequence(s0, (s32)engData_8017EF34);
-    func_801788B8(s0, (s32)func_80181E30);
+    func_801788B8(s0, func_80181E30);
 }
 
 
@@ -2920,7 +2920,7 @@ void func_80181EC8(int param_1)
 {
     int v0;
 
-    v0 = ((int (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.val = v0;
     if (v0 == 0) {
         ((void (*)(int))guess_FreeActorDuringSpawn)(param_1);

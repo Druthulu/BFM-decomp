@@ -897,7 +897,7 @@ void func_801863E8(void *a0) {
     s32 v0;
     s32 m;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn((s32)a0);

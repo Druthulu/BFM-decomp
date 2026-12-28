@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8018B388(Unkstruct_801202A0 *a0) {
     s32 v0;
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     a0->unk20.val = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn((void *)a0);

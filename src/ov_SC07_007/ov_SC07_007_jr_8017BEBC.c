@@ -896,7 +896,7 @@ void func_8017E798(s32 a0) {
     s32 s1;
 
     func_801812BC();
-    s1 = ((s32 (*)(void))guess_AllocModelObject)();
+    s1 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = s1;
 
     if (s1) {
@@ -1388,7 +1388,7 @@ void func_8017F390(int param_1)
 void func_8017F3F8(s32 a0) {
     s32 v0;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
 
     if (v0 == 0) {
@@ -1710,7 +1710,7 @@ void func_8017FCAC(s32 a0) {
     s32 s0;
     s32 s1 = a0;
 
-    s0 = ((s32 (*)(void))guess_AllocModelObject)();
+    s0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)s1)->unk20.p = s0;
     if (s0 != 0) {
         guess_InitModelObject(s0, (s32)&D_801B5C84);
@@ -1932,7 +1932,7 @@ void func_80180324(s32 a0) {
     s32 s1;
 
     s1 = a0;
-    s0 = ((s32 (*)(void))guess_AllocModelObject)();
+    s0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)s1)->unk20.p = s0;
 
     if (s0 != 0) {
@@ -2237,7 +2237,7 @@ void func_80180BC0(void *a0) {
     s32 s1;
     s32 s0;
 
-    s1 = ((s32 (*)(void))guess_AllocModelObject)();
+    s1 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)s2)->unk20.p = s1;
 
     if (!s1) {
@@ -2349,7 +2349,7 @@ void func_80180DCC(s32 a0) {
 #undef SHARED_FN
 
 void func_80180E74(void *a0) {
-    s32 v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    s32 v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
     if (v0 != 0) {
         guess_InitModelObject(v0, (s32)D_801C4C44);

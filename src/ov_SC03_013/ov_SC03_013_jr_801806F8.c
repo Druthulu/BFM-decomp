@@ -116,7 +116,7 @@ void func_80180958(s32 a0) {
     CAST_ALIAS(s16, a0, 0x76) = v0;
     CAST_ALIAS(s16, a0, 0x5C) = D_801A52E6;
     if (D_801A52E8 != 0) {
-        v0 = ((s32 (*)(void))guess_AllocModelObject)();
+        v0 = guess_AllocModelObject();
         ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
         if (v0 == 0) {
             guess_FreeActorDuringSpawn((void *)a0);

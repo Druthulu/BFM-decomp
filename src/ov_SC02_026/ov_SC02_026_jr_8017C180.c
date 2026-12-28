@@ -350,7 +350,7 @@ void func_8017DAB8(s32 a0)
 {
     s32 s0;
 
-    if ((((Unkstruct_801202A0 *)a0)->unk20.p = ((s32 (*)(void))guess_AllocModelObject)()) == 0) {
+    if ((((Unkstruct_801202A0 *)a0)->unk20.p = guess_AllocModelObject()) == 0) {
         guess_FreeActorDuringSpawn((void *)a0);
         return;
     }
@@ -459,7 +459,7 @@ void func_8017DDC4(void *a0)
 
     /* §162: fold the store AND the test into ONE expression so cc1 keeps both
      * on the call's native $v0 instead of coalescing them into a fresh copy. */
-    if ((((Unkstruct_801202A0 *)a0)->unk20.p = ((s32 (*)(void))guess_AllocModelObject)()) == 0) {
+    if ((((Unkstruct_801202A0 *)a0)->unk20.p = guess_AllocModelObject()) == 0) {
         guess_FreeActorDuringSpawn(a0);
         return;
     }
@@ -960,7 +960,7 @@ void func_8017EDBC(s32 a0)
 {
     s32 v0;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn((void *)a0);
@@ -1601,7 +1601,7 @@ void func_8017FD58(void *arg0) {
 #include "common.h"
 
 void func_8017FEE0(Unkstruct_801202A0 *a0) {
-    a0->unk20.m = (Unkstruct_8001C9D0 *)guess_AllocModelObject();
+    a0->unk20.m = guess_AllocModelObject();
     if (a0->unk20.m == NULL) {
         guess_FreeActorDuringSpawn(a0);
         return;
@@ -2082,7 +2082,7 @@ void func_801811C4(s32 param_1)
     s32 v0;
     s16 sVar1;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.p = v0;
     if (v0 == 0) {
         ((void (*)(s32))guess_FreeActorDuringSpawn)(param_1);
@@ -4432,7 +4432,7 @@ void func_801850E4(s32 param_1)
 {
     s32 v0;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.p = v0;
     if (v0 == 0) {
         ((void (*)(s32))guess_FreeActorDuringSpawn)(param_1);
@@ -4475,7 +4475,7 @@ void func_80185254(s32 a0)
 {
     s32 v0;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
 
     if (v0 == 0) {

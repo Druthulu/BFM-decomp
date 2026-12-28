@@ -1555,7 +1555,7 @@ void func_801815E8(s32 a0)
     SVECTOR vec1;
     s32 v0;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     if (v0 == 0) {
         guess_FreeActorDuringSpawn((void *)a0);
         return;
@@ -1624,7 +1624,7 @@ void func_80181894(s32 a0)
     s32 s2;
     s32 pad[2];
 
-    s2 = ((s32 (*)(void))guess_AllocModelObject)();
+    s2 = guess_AllocModelObject();
     if (s2 == 0) {
         guess_FreeActorDuringSpawn((void *)a0);
         return;
@@ -1696,7 +1696,7 @@ void func_80181B20(s32 a0)
     s32 s2;
     s32 idx;
 
-    s2 = ((s32 (*)(void))guess_AllocModelObject)();
+    s2 = guess_AllocModelObject();
     if (s2 == 0) {
         guess_FreeActorDuringSpawn((void *)a0);
         return;
@@ -1868,7 +1868,7 @@ void func_80181F38(s32 a0)
 {
     s32 s0;
 
-    if ((((Unkstruct_801202A0 *)a0)->unk20.p = ((s32 (*)(void))guess_AllocModelObject)()) == 0) {
+    if ((((Unkstruct_801202A0 *)a0)->unk20.p = guess_AllocModelObject()) == 0) {
         guess_FreeActorDuringSpawn((void *)a0);
         return;
     }
@@ -1970,7 +1970,7 @@ void func_80182244(void *a0)
 
     /* §162: fold the store AND the test into ONE expression so cc1 keeps both
      * on the call's native $v0 instead of coalescing them into a fresh copy. */
-    if ((((Unkstruct_801202A0 *)a0)->unk20.p = ((s32 (*)(void))guess_AllocModelObject)()) == 0) {
+    if ((((Unkstruct_801202A0 *)a0)->unk20.p = guess_AllocModelObject()) == 0) {
         guess_FreeActorDuringSpawn(a0);
         return;
     }
@@ -2161,7 +2161,7 @@ void func_80182868(void *a0)
     s16 i;
     s16 id;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn(a0);
@@ -2434,7 +2434,7 @@ void func_80182E4C(void *a0)
     s32 v1;
     u16 t;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn(a0);
@@ -2442,7 +2442,7 @@ void func_80182E4C(void *a0)
     }
     guess_InitModelObject(v0, (s32)&D_801ACA00);
 
-    s1 = ((s32 (*)(void))guess_AllocModelObject)();
+    s1 = guess_AllocModelObject();
     if (s1 == 0) {
         guess_FreeActorDuringSpawn(a0);
         return;
@@ -2497,7 +2497,7 @@ void func_80182FC8(void *a0)
     u16 t;
     s32 i;
 
-    if ((((Unkstruct_801202A0 *)a0)->unk20.p = ((s32 (*)(void))guess_AllocModelObject)()) == 0) {
+    if ((((Unkstruct_801202A0 *)a0)->unk20.p = guess_AllocModelObject()) == 0) {
         guess_FreeActorDuringSpawn(a0);
         return;
     }
@@ -2647,7 +2647,7 @@ void func_801834E8(void *a0)
 
     /* §162-style: fold the store AND the test into ONE expression so cc1
      * keeps the call's return value live in $v0 for the following call. */
-    if ((v0 = ((Unkstruct_801202A0 *)a0)->unk20.p = ((s32 (*)(void))guess_AllocModelObject)()) == 0) {
+    if ((v0 = ((Unkstruct_801202A0 *)a0)->unk20.p = guess_AllocModelObject()) == 0) {
         guess_FreeActorDuringSpawn(a0);
         return;
     }
@@ -2856,7 +2856,7 @@ void func_80183ADC(s32 a0)
     s32 v0;
     s32 temp;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn(a0);
@@ -3092,7 +3092,7 @@ void func_8018406C(void *arg0) {
 #include "common.h"
 
 void func_801841F4(Unkstruct_801202A0 *a0) {
-    a0->unk20.m = (Unkstruct_8001C9D0 *)guess_AllocModelObject();
+    a0->unk20.m = guess_AllocModelObject();
     if (a0->unk20.m == NULL) {
         guess_FreeActorDuringSpawn(a0);
         return;
@@ -3524,7 +3524,7 @@ void func_801854D8(s32 param_1)
     s32 v0;
     s16 sVar1;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.p = v0;
     if (v0 == 0) {
         ((void (*)(s32))guess_FreeActorDuringSpawn)(param_1);
@@ -4001,7 +4001,7 @@ void func_801863EC(s32 a0)
 {
     s32 v0;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn((void *)a0);
@@ -6183,7 +6183,7 @@ void func_80189B54(s32 param_1)
 
     s32 v0;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.p = v0;
     if (v0 == 0) {
         ((void (*)(s32))guess_FreeActorDuringSpawn)(param_1);
@@ -6225,7 +6225,7 @@ void func_80189CC4(s32 a0)
 
     s32 v0;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
 
     if (v0 == 0) {

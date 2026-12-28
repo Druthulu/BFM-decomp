@@ -173,7 +173,7 @@ void func_8017D25C(s32 arg0) {
     s32 s4;
 
     if ((((Unkstruct_801202A0 *)arg0)->unk70 & 0x8000) != 0) {
-        var = ((s32 (*)(void))guess_AllocModelObject)();
+        var = guess_AllocModelObject();
         ((Unkstruct_801202A0 *)arg0)->unk20.p = var;
         if (var != 0) {
             func_8001C2C4(var);
@@ -206,7 +206,7 @@ void func_8017D25C(s32 arg0) {
             }
         }
     } else {
-        var = ((s32 (*)(void))guess_AllocModelObject)();
+        var = guess_AllocModelObject();
         ((Unkstruct_801202A0 *)arg0)->unk20.p = var;
         if (var != 0) {
             switch (((Unkstruct_801202A0 *)arg0)->unk70) {

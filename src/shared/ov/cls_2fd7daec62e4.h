@@ -8,7 +8,7 @@ void SHARED_FN(s32 a0)
 
     ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a;
 
-    p = (u8 *)func_80010A08(0x30);
+    p = func_80010A08(0x30);
     if (p != 0) {
         tp = GetTPage(0, 1, 0, 0);
         func_8005A600((s32)p, 0, 0, (u16)tp, 0);

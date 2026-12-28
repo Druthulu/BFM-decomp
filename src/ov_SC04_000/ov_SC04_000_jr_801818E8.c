@@ -719,7 +719,7 @@ void func_80182DE8(s32 param_1) {
             } else {
                 ((Unkstruct_801202A0 *)param_1)->unk2 = 1;
                 ((Unkstruct_801202A0 *)param_1)->unkCC.val =
-                    ((s32 (*)(s32, void *))func_801788B8)(param_1, func_801830E4);
+                    func_801788B8(param_1, func_801830E4);
             }
         } else {
             ((Unkstruct_801202A0 *)param_1)->unk2 = 5;

@@ -268,7 +268,7 @@ void func_801838CC(s32 a0)
     if (RotTransPers(v, &sxy, &otz, &flg) > 0 && flg >= 0) {
         bidx = (aD800B9A02 << 2) + aD800B9A02;
         otp = *(s32 *)((u8 *)&D_800A651C + (bidx << 2)) + 4;
-        pr = (s8 *)func_80010A08(0x20);
+        pr = func_80010A08(0x20);
         if (pr != NULL) {
             t = GetTPage(0, 1, 0, 0);
             func_8005A600((s32)pr, 0, 0, t & 0xFFFF, 0);

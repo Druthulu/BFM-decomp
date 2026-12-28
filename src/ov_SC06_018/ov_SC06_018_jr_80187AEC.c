@@ -307,7 +307,7 @@ void func_801880C4(s32 a0) {
         func_80143994(a0, 0x1800);
         return;
     case 2:
-        obj = ((s32 (*)(void))guess_AllocModelObject)();
+        obj = guess_AllocModelObject();
         ((Unkstruct_801202A0 *)a0)->unk20.p = obj;
         if (obj == 0) {
             guess_FreeActorDuringSpawn(a0);
@@ -1029,7 +1029,7 @@ void func_801894F0(s32 param_1) {
     s32 q;
     s32 w;
 
-    obj = ((s32 (*)(void))guess_AllocModelObject)();
+    obj = guess_AllocModelObject();
     if (obj == 0) {
         guess_FreeActorDuringSpawn(param_1);
         return;
@@ -1205,7 +1205,7 @@ void func_80189A34(s32 param_1) {
     s32 v;
     s32 t;
 
-    obj = ((s32 (*)(void))guess_AllocModelObject)();
+    obj = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.p = obj;
     if (obj == 0) {
         guess_FreeActorDuringSpawn(param_1);
@@ -1550,7 +1550,7 @@ void func_8018A28C(s32 param_1) {
 
     case 1:
     case 3:
-        obj = ((s32 (*)(void))guess_AllocModelObject)();
+        obj = guess_AllocModelObject();
         ((Unkstruct_801202A0 *)param_1)->unk20.p = obj;
         if (obj == 0) {
             ((void (*)(s32))guess_FreeActorDuringSpawn)(param_1);
@@ -1979,7 +1979,7 @@ void func_8018AE64(s32 param_1) {
     s32 o2;
     u16 v;
 
-    iVar2 = ((s32 (*)(void))guess_AllocModelObject)();
+    iVar2 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.p = iVar2;
     if (iVar2 == 0) {
         guess_FreeActorDuringSpawn(param_1);
@@ -2252,7 +2252,7 @@ void func_8018B774(void *a0)
     s32 v1;
     s32 v2;
 
-    do { v0 = ((s32 (*)(void))guess_AllocModelObject)(); } while (0);
+    do { v0 = guess_AllocModelObject(); } while (0);
     ((Unkstruct_801202A0 *)s1)->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn((s32)s1);
@@ -2717,7 +2717,7 @@ void func_8018C3F8(void)
                 func_8018C7A8(&p0, &p1, bp, otp);
 
                 {
-                    DRM *tp = (DRM *) func_80010A08(8);
+                    DRM *tp = func_80010A08(8);
                     setlen(tp, 1);
                     tp->code0 = 0xE1000020;
                     setaddr(tp, otp->b.addr);
@@ -4587,7 +4587,7 @@ void func_8018F694(void)
     bp = D_801D57F0;
 
 #define EMIT_8018F694() { \
-    LineF2_80015F04 *pk = (LineF2_80015F04 *)func_80010A08(0x10); \
+    LineF2_80015F04 *pk = func_80010A08(0x10); \
     setlen(pk, 3); \
     pk->code = 0x42; \
     pk->r0 = bp->r; \
@@ -4654,7 +4654,7 @@ void func_8018F694(void)
                 EMIT_8018F694();
 
                 {
-                    DRM *tp = (DRM *) func_80010A08(8);
+                    DRM *tp = func_80010A08(8);
                     setlen(tp, 1);
                     tp->code0 = 0xE100002A;
                     setaddr(tp, otp->b.addr);

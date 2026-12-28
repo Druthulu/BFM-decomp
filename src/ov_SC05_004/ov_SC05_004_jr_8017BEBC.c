@@ -339,7 +339,7 @@ void func_8017E5D8(void *a0) {
     func_8012AD50(a0);
 
     if (t == 0) {
-        ret = ((s32 (*)(void))guess_AllocModelObject)();
+        ret = guess_AllocModelObject();
         ((Unkstruct_801202A0 *)a0)->unk20.p = ret;
         if (ret == 0) {
             guess_FreeActorDuringSpawn(a0);
@@ -512,7 +512,7 @@ void func_8017EA18(s32 a0) {
         ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
         ((Unkstruct_801202A0 *)s0)->unk2 = 1;
         ((void (*)(s32*, s32))guess_StartActorSequence)((s32 *)s0, (s32)engData_8017EF34);
-        func_801788B8(s0, (s32)func_8017EAFC);
+        func_801788B8(s0, func_8017EAFC);
     }
 }
 
@@ -623,7 +623,7 @@ void func_8017EE14(void *a0)
     s32 v0;
     s32 v1;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)s0)->unk20.p = v0;
 
     if (!v0) {
@@ -722,7 +722,7 @@ void func_8017F0B8(void *arg0) {
     void *s0;
     s0 = arg0;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)s0)->unk20.p = v0;
 
     if (v0 == 0) {

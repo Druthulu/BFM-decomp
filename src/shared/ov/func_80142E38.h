@@ -4,7 +4,7 @@ void func_80142E38(Unkstruct_801202A0 *param_1)
     short sVar1;
     Unkstruct_8001C9D0 *iVar2;
 
-    param_1->unk20.m = iVar2 = ((Unkstruct_8001C9D0 *(*)(void))guess_AllocModelObject)();
+    param_1->unk20.m = iVar2 = guess_AllocModelObject();
     if (iVar2 == 0) {
         ((void (*)(void *))guess_FreeActorDuringSpawn)(param_1);
     } else {

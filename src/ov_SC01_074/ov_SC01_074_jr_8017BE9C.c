@@ -691,7 +691,7 @@ void func_8017E3E0(void *a0, void *a1, void *a2, void *a3)
 #undef SHARED_FN
 
 void func_8017E504(void *a0) {
-    s32 v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    s32 v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
     if (v0 != 0) {
         guess_InitModelObject(v0, (s32)D_80195D14);

@@ -8,7 +8,7 @@ void func_801431E8(Unkstruct_801202A0 *param_1) {
 
     Unkstruct_8001C9D0 *d;
     memcpy(buf, &engData_801A3BC0, 4);
-    iVar5 = ((s32 (*)(void))guess_AllocModelObject)();
+    iVar5 = guess_AllocModelObject();
     d = iVar5;
     param_1->unk20.val = iVar5;
     if (iVar5 == 0) {

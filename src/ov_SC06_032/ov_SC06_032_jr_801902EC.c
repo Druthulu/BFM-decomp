@@ -703,7 +703,7 @@ s32 func_80191070(s32 arg0) {
         sp18.vz = -*(u16 *)(arg0 + 0xE6);
         if (((Unkstruct_801202A0 *)arg0)->extD.kSC06_032_8019303C.unk102 != 0) {
             ((void(*)(s32, s32, s32))guess_RotTransSVWithObjMatrix)(arg0, (s32)&sp18, (s32)&sp28);
-            q = ((s32(*)(s32, s32))func_80143C74)(arg0, 0);
+            q = func_80143C74(arg0, 0);
             if (q != 0) {
                 *(u16 *)(q + 6) = sp28.vx;
                 *(u16 *)(q + 0xA) = sp28.vy;
@@ -739,7 +739,7 @@ s32 func_80191070(s32 arg0) {
         sp18.vz = -*(u16 *)(arg0 + 0xE6);
         if (((Unkstruct_801202A0 *)arg0)->extD.kSC06_032_8019303C.unk102 != 0) {
             ((void(*)(s32, s32, s32))guess_RotTransSVWithObjMatrix)(arg0, (s32)&sp18, (s32)&sp28);
-            q = ((s32(*)(s32, s32))func_80143C74)(arg0, 0);
+            q = func_80143C74(arg0, 0);
             if (q != 0) {
                 *(u16 *)(q + 6) = sp28.vx;
                 *(u16 *)(q + 0xA) = sp28.vy;

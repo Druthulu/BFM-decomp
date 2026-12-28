@@ -1914,7 +1914,7 @@ void func_80180774(s32 a0)
             }
 
             if ((((Unkstruct_801202A0 *)a0)->unk76 < 5) && ((rand() & 3) == 0)) {
-                s32 iVar2 = ((s32 (*)(s32, s32))func_80143C74)(a0, 0);
+                s32 iVar2 = func_80143C74(a0, 0);
                 s32 r;
 
                 if (iVar2 != 0) {

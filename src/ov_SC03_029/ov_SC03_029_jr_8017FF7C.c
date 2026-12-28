@@ -1162,7 +1162,7 @@ void func_8018223C(void *a0) {
     s32 v0;
 
     s1 = guess_GetStoryProgress();
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn(a0);
@@ -1270,7 +1270,7 @@ void func_80182580(void *a0) {
     s32 v0;
     s32 r;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     s0 = a0;
     ((Unkstruct_801202A0 *)s0)->unk20.p = v0;
     if (v0 == 0) {
@@ -1309,7 +1309,7 @@ void func_8018266C(void *a0) {
     a02 = a0;
 
     s0 = a02;
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)s0)->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn(s0);
@@ -1471,7 +1471,7 @@ void func_80182A50(s32 a0) {
         ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
         ((Unkstruct_801202A0 *)s0)->unk2 = 1;
         ((void (*)(s32*, s32))guess_StartActorSequence)((s32 *)s0, (s32)engData_8017EF34);
-        func_801788B8(s0, (s32)func_80182B34);
+        func_801788B8(s0, func_80182B34);
     }
 }
 
@@ -2908,7 +2908,7 @@ void func_80184C48(void *a0)
     u16 out[4];
     s32 v0;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)() + 0;
+    v0 = guess_AllocModelObject() + 0;
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn(a0);
@@ -3188,7 +3188,7 @@ void func_80185434(void *a0) {
     res1 = guess_TestGameFlag(arr_elem);
 
     if ((res1 & 0xFF) == 0) {
-        res2 = func_801788B8((s32)a0, (s32)func_80185AE0);
+        res2 = func_801788B8(a0, func_80185AE0);
         ((Unkstruct_801202A0 *)a0)->unkCC.val = res2;
     } else {
         val = ((Unkstruct_801202A0 *)a0)->unk70;

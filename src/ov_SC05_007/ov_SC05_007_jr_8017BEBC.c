@@ -172,7 +172,7 @@ void func_8017D3BC(void *param_1)
         ((void (*)(void *))func_8012C098)(param_1);
         return;
     }
-    ((Unkstruct_801202A0 *)param_1)->unk20.p = s0 = ((s32 (*)(void))guess_AllocModelObject)();
+    ((Unkstruct_801202A0 *)param_1)->unk20.p = s0 = guess_AllocModelObject();
     if (s0 == 0) {
         return;
     }
@@ -319,7 +319,7 @@ void func_8017D7A0(void *param_1)
     s32 s1;
     s32 v0;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.val = v0;
     if (v0 == 0) {
         ((void (*)(void *))guess_FreeActorDuringSpawn)(param_1);

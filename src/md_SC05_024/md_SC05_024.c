@@ -265,7 +265,7 @@ void func_801EE3E4(Unkstruct_801202A0 *param_1)
     s32 v0;
     struct S8012C658 *v1;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     param_1->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn((void *)param_1);

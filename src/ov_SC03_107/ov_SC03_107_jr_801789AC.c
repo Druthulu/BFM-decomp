@@ -1019,7 +1019,7 @@ void func_8017D5C4(void *a0) {
     s32 t;
 
     s1 = guess_GetStoryProgress();
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn(a0);
@@ -1054,7 +1054,7 @@ void func_8017D698(s32 a0) {
     s32 v1;
 
     if (CAST_SIGN(u16, a0, 0x2) == 0) {
-        r = ((s32 (*)(void))guess_AllocModelObject)();
+        r = guess_AllocModelObject();
         ((Unkstruct_801202A0 *)a0)->unk20.p = r;
         if (r == 0) {
             guess_FreeActorDuringSpawn((void *)a0);
@@ -1115,7 +1115,7 @@ void func_8017D76C(s32 a0) {
         ((Unkstruct_801202A0 *)s0)->unkC0 = 1;
         ((Unkstruct_801202A0 *)s0)->unk2 = 1;
         ((void (*)(s32*, s32))guess_StartActorSequence)((s32 *)s0, (s32)engData_8017EF34);
-        func_801788B8(s0, (s32)func_8017D878);
+        func_801788B8(s0, func_8017D878);
     }
 }
 
@@ -2066,7 +2066,7 @@ void func_8017EF3C(void *a0v)
         return;
 
     case 1:
-        r = ((s32 (*)(void))guess_AllocModelObject)();
+        r = guess_AllocModelObject();
         *(s32 *)(e + 0x20) = r;
         if (r == 0) {
             guess_FreeActorDuringSpawn((void *)e);
@@ -2094,7 +2094,7 @@ void func_8017EF3C(void *a0v)
     case 4:
     case 5:
     case 6:
-        r = ((s32 (*)(void))guess_AllocModelObject)();
+        r = guess_AllocModelObject();
         *(s32 *)(e + 0x20) = r;
         if (r == 0) {
             guess_FreeActorDuringSpawn((void *)e);
@@ -2138,7 +2138,7 @@ void func_8017EF3C(void *a0v)
         return;
 
     case 8:
-        r = ((s32 (*)(void))guess_AllocModelObject)();
+        r = guess_AllocModelObject();
         *(s32 *)(e + 0x20) = r;
         if (r == 0) {
             guess_FreeActorDuringSpawn((void *)e);
@@ -2170,7 +2170,7 @@ void func_8017EF3C(void *a0v)
     case 11:
     case 12:
     case 13:
-        r = ((s32 (*)(void))guess_AllocModelObject)();
+        r = guess_AllocModelObject();
         *(s32 *)(e + 0x20) = r;
         if (r == 0) {
             guess_FreeActorDuringSpawn((void *)e);
@@ -2190,7 +2190,7 @@ void func_8017EF3C(void *a0v)
         return;
 
     case 14:
-        r = ((s32 (*)(void))guess_AllocModelObject)();
+        r = guess_AllocModelObject();
         *(s32 *)(e + 0x20) = r;
         if (r == 0) {
             guess_FreeActorDuringSpawn((void *)e);
@@ -2245,7 +2245,7 @@ void func_8017EF3C(void *a0v)
         return;
 
     case 17:
-        r = ((s32 (*)(void))guess_AllocModelObject)();
+        r = guess_AllocModelObject();
         *(s32 *)(e + 0x20) = r;
         if (r == 0) {
             guess_FreeActorDuringSpawn((void *)e);
@@ -2278,7 +2278,7 @@ void func_8017EF3C(void *a0v)
     case 20:
     case 21:
     case 22:
-        r = ((s32 (*)(void))guess_AllocModelObject)();
+        r = guess_AllocModelObject();
         *(s32 *)(e + 0x20) = r;
         if (r == 0) {
             guess_FreeActorDuringSpawn((void *)e);

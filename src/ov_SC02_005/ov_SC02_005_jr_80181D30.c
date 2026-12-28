@@ -1902,7 +1902,7 @@ void func_80184EC0(void *a0)
     ((Unkstruct_801202A0 *)a0)->extD.kSC02_005_8018550C.unk100 = 0;
     ((Unkstruct_801202A0 *)a0)->unkC4 = flags | 2;
 
-    c1b8 = ((s32 (*)(void))guess_AllocModelObject)();
+    c1b8 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = c1b8;
     if (c1b8 == 0) {
         guess_FreeActorDuringSpawn(a0);

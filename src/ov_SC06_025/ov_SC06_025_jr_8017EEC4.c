@@ -274,7 +274,7 @@ void func_8017F424(s16 *param_1)
     u8 dead[40];   /* §333: .frame is 0x48 = 0x10 args + 0x10 saves + 40 vars */
 
     s = (u8 *)param_1;
-    p = (u8 *)func_80010A08(0x28);
+    p = func_80010A08(0x28);
     ((POLY_FT4 *)p)->clut = GetClut(0, 0x1F0);
     ((POLY_FT4 *)p)->tpage = GetTPage(2, 0,
                                   (s16)(((Quad_8017EF94 *)s)->x.u & 0xFFC0),
@@ -378,7 +378,7 @@ void func_8017F788(void* param_1, void* param_2, s32 param_3)
     s32 flag;
     s32 otz;
 
-    obj = (LineF2_80015F04 *)func_80010A08(0x10);
+    obj = func_80010A08(0x10);
     LOWU(obj->r0) = param_3;
     obj->code = 0x42;
     obj->unk0.v1.unk0 = 0x03000000;
@@ -1415,7 +1415,7 @@ void func_80181148(void *a0)
     s32 iVar2;
     s32 v1;
 
-    iVar2 = ((s32 (*)(void))guess_AllocModelObject)();
+    iVar2 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = iVar2;
     if (iVar2 == 0) {
         guess_FreeActorDuringSpawn(a0);
@@ -1698,7 +1698,7 @@ void func_801818D8(u16 *pv, s32 arg1, s32 n, s32 col) {
             sv[3].vy = pv[1] - dy;
             sv[3].vz = pv[2] + (((t >> 16) * sc) >> 12);
 
-            q = (Blk36_800296F8 *)func_80010A08(0x24);
+            q = func_80010A08(0x24);
             /* chained, neighbour-verified store order (see func_80181E08 in this TU):
              * rgb1=rgb0=col emits 0x4 then 0xC; rgb2=rgb3=0 emits 0x1C then 0x14.
              * The two zero stores MUST follow the colour pair in source order --
@@ -1831,7 +1831,7 @@ void func_80181E08(Unkstruct_80181E08 *ring) {
     inner = ring->unk2C;
     outer = ring->unk8C;
     for (i = 0; i < 12; i++, inner++, outer++) {
-        g4 = (POLY_G4 *)func_80010A08(sizeof(POLY_G4));
+        g4 = func_80010A08(sizeof(POLY_G4));
         *(s32 *)&g4->r0 = *(s32 *)&g4->r1 = ring->unkEC;
         *(s32 *)&g4->r2 = *(s32 *)&g4->r3 = ring->unkF0;
         setcode(g4, 0x3A); /* POLY_G4, semi-transparent */
@@ -1844,14 +1844,14 @@ void func_80181E08(Unkstruct_80181E08 *ring) {
                                 (s32 *)&g4->x0, (s32 *)&g4->x1, (s32 *)&g4->x2, (s32 *)&g4->x3, &p, &flag);
         }
         otz = func_801823D4(otz, -26);
-        AddPrim((s32)&aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org[otz], g4);
+        AddPrim(&aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org[otz], g4);
         func_8012E28C(otz, mode);
     }
 
     fadeColor = func_80182090(ring->unkEC, 0x2800);
     inner = ring->unk2C;
     for (i = 0; i < 12; i++) {
-        g3 = (POLY_G3 *)func_80010A08(sizeof(POLY_G3));
+        g3 = func_80010A08(sizeof(POLY_G3));
         *(s32 *)&g3->r0 = *(s32 *)&g3->r1 = *(s32 *)&g3->r2 = fadeColor;
         setcode(g3, 0x32); /* POLY_G3, semi-transparent */
         g3->tag = 6 << 24;
@@ -1859,7 +1859,7 @@ void func_80181E08(Unkstruct_80181E08 *ring) {
         RotTransPers(&inner[(i + 1) % 12], &g3->x1, &p, &flag);
         RotTransPers(&ring->unkF4, &g3->x2, &p, &flag);
         otz = func_801823D4(otz, -26);
-        AddPrim((s32)&aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org[otz], g3);
+        AddPrim(&aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org[otz], g3);
         func_8012E28C(otz, mode);
     }
 }
@@ -2283,7 +2283,7 @@ void func_801829B4(void *a0)
 void func_80182A78(void *a0) {
     s32 v0;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn(a0);
@@ -2325,7 +2325,7 @@ void func_80182BE8(void *a0)
 {
     s32 iVar2;
 
-    iVar2 = ((s32 (*)(void))guess_AllocModelObject)();
+    iVar2 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = iVar2;
     if (iVar2 == 0) {
         guess_FreeActorDuringSpawn(a0);
@@ -2371,7 +2371,7 @@ void func_80182D4C(void *a0)
     s32 v1;
     s16 v;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
 
     if (v0 == 0) {
@@ -2513,7 +2513,7 @@ void func_80183138(void *a0) {
     s32 v1;
     s16 v;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
 
     if (v0 == 0) {
@@ -2604,7 +2604,7 @@ void func_80183330(void *a0)
 {
     s32 iVar2;
 
-    iVar2 = ((s32 (*)(void))guess_AllocModelObject)();
+    iVar2 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = iVar2;
     if (iVar2 == 0) {
         guess_FreeActorDuringSpawn(a0);
@@ -2675,7 +2675,7 @@ void func_80183528(void *a0)
 {
     s32 v0;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn(a0);
@@ -2703,7 +2703,7 @@ void func_80183604(void *a0) {
     s32 v2;
     s16 v;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
 
     if (v0 == 0) {
@@ -3330,7 +3330,7 @@ void func_801844A4(void *a0) {
     res1 = guess_TestGameFlag(arr_elem);
 
     if ((res1 & 0xFF) == 0) {
-        res2 = func_801788B8((s32)a0, (s32)func_80184B50);
+        res2 = func_801788B8(a0, func_80184B50);
         ((Unkstruct_801202A0 *)a0)->unkCC.val = res2;
     } else {
         val = ((Unkstruct_801202A0 *)a0)->unk70;

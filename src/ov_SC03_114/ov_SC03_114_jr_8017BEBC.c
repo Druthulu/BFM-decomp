@@ -208,7 +208,7 @@ void func_8017D110(s32 param_1)
             ((Unkstruct_801202A0 *)param_1)->unk2 = CAST_SIGN(u16, param_1, 2) + 1;
         }
     } else {
-        v0 = ((s32 (*)(void))guess_AllocModelObject)();
+        v0 = guess_AllocModelObject();
         ((Unkstruct_801202A0 *)param_1)->unk20.p = v0;
         if (v0 != 0) {
             switch (((Unkstruct_801202A0 *)param_1)->unk70) {
@@ -515,7 +515,7 @@ void func_8017DDA0(s32 param_1)
     s32 s0;
     s32 v0;
 
-    s0 = ((s32 (*)(void))guess_AllocModelObject)();
+    s0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.p = s0;
     if (s0 != 0) {
         guess_InitModelObject(s0, D_8018325C[((Unkstruct_801202A0 *)param_1)->unk70]);

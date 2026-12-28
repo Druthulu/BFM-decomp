@@ -6,7 +6,7 @@ void func_80188670(void *a0)
     Unkstruct_800B5BD8 *obj;
     s32 h;
     s32 pad[8];
-    h = ((s32 (*)(void))guess_AllocModelObject)();
+    h = guess_AllocModelObject();
     self->unk20.val = h;
     if (h == 0) {
         goto L_fail;

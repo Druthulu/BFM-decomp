@@ -1047,7 +1047,6 @@ extern s32 guess_YawToPoint(HiLo32 *, SVECTOR *);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *);
 extern s32 func_8012C044(s32);
 extern s32 func_8012C098(Unkstruct_801202A0 *);
-extern s32 guess_AllocModelObject(void);
 extern s32 func_8012C890(s32, Unkstruct_801202A0 *, Unkstruct_801202A0 *);
 extern s32 func_8012CC64(s32, s32);
 extern void func_8012D3B4(s32, s32, s32);

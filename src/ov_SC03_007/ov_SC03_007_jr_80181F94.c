@@ -532,7 +532,7 @@ void func_80182D04(int param_1)
     int iVar2;
     short uVar1;
 
-    iVar2 = ((int (*)(void))guess_AllocModelObject)();
+    iVar2 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.p = iVar2;
     if (iVar2 == 0) {
         ((void (*)(int))guess_FreeActorDuringSpawn)(param_1);

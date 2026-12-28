@@ -23,7 +23,7 @@ extern void guess_FreeObjectAndSubObject_25(void);
 extern void func_800CD670(s32, Poly12Obj *);
 extern void func_800CD6D4(void);
 extern void func_8013C9C4(void *);
-extern s32 func_80146578(void);
+extern Unkstruct_800B5BD8 *func_80146578(void);
 extern s32 guess_SpawnObject(s32, void *, s32, s32, s32, s32, s32, s32);
 extern void guess_NextStep(void *);
 extern void guess_ClearMoveVector(void *);

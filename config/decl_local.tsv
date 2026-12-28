@@ -16,7 +16,6 @@ game	guess_BcdToDigitCodes	func	def-conflict	src/resident/resident_jr_800D128C.c
 game	guess_g_MenuStep	data	asm	src/ov_MAIN_012/ov_MAIN_012_jr_8013F350.c: func_80141A60: li $3,0x0000fff8 # 65528 -> li $4,0x0000fff8 # 65528
 overlay	func_8012C098	func	compile	src/ov_SC01_077/ov_SC01_077_jr_80182268.c:74: too few arguments to function `func_8012C098'
 overlay	func_8012DEB8	func	compile	src/ov_SC04_004/ov_SC04_004_jr_8017AE2C.c:1662: conflicting types for `func_8012DEB8'
-overlay	guess_AllocModelObject	func	compile	src/ov_SC05_010/ov_SC05_010_jr_80181CDC.c:452: too many arguments to function `guess_AllocModelObject'
 overlay	guess_FreeActor	func	compile	src/ov_SC01_009/ov_SC01_009_jr_8018057C.c:1043: too few arguments to function `guess_FreeActor'
 overlay	guess_TickWaitTimer	func	compile	src/ov_SC02_031/ov_SC02_031_jr_8017AE2C.c:1891: too few arguments to function `guess_TickWaitTimer'
 overlay	guess_YawToPoint	func	compile	src/ov_SC06_025/ov_SC06_025_jr_8017EEC4.c:1607: too few arguments to function `guess_YawToPoint'
@@ -1206,7 +1205,6 @@ ov_SC05_010	func_800D0F8C	func	def-conflict	src/ov_SC05_010/ov_SC05_010_jr_80154
 ov_SC05_010	func_800D27DC	func	def-conflict	src/ov_SC05_010/ov_SC05_010_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_010	func_800D29F8	func	def-conflict	src/ov_SC05_010/ov_SC05_010_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_010	func_80161D88	func	def-conflict	src/ov_SC05_010/ov_SC05_010_after.c: src/ov_SC05_010/../shared/ov/func_801463A0.h:43: too many arguments to function `func_80161D88'
-ov_SC05_010	guess_AllocModelObject	func	compile	src/ov_SC05_010/ov_SC05_010_jr_80181CDC.c:452: too many arguments to function `guess_AllocModelObject'
 ov_SC05_010	guess_SpawnSmallObject	func	def-conflict	src/ov_SC05_010/ov_SC05_010_jr_8018473C.c: func_80188334: lh $2,14($16) -> lhu $2,14($16)
 ov_SC05_010	guess_TestGameFlag	func	def-conflict	src/ov_SC05_010/ov_SC05_010.c: src/ov_SC05_010/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
 ov_SC05_011	func_800132BC	func	def-conflict	src/ov_SC05_011/ov_SC05_011_jr_8013C98C.c: src/ov_SC05_011/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'

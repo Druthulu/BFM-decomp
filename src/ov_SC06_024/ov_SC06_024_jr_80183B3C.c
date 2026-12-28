@@ -14,7 +14,7 @@ void func_8017D34C(Unkstruct_80126948 *a0);
 void func_80183B3C(void *a0) {
     s32 v0;
 
-    if ((v0 = ((Unkstruct_80126B58 *)a0)->unk20.val = ((s32 (*)(void))guess_AllocModelObject)()) == 0) {
+    if ((v0 = ((Unkstruct_80126B58 *)a0)->unk20.val = guess_AllocModelObject()) == 0) {
         guess_FreeActorDuringSpawn((s32)a0);
         return;
     }
@@ -100,7 +100,7 @@ void func_80183CB0(s32 a0) {
     VECTOR vec;
     s16 tmp;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
     if (v0 == 0) {
         ((void (*)(s32))guess_FreeActorDuringSpawn)(a0);

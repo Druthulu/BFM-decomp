@@ -565,7 +565,7 @@ void func_8017E7E8(s32 a0) {
     s32 v;
     s32 w;
 
-    obj = ((s32 (*)(void))guess_AllocModelObject)();
+    obj = guess_AllocModelObject();
     if (obj == 0) {
         guess_FreeActorDuringSpawn((void *)a0);
         return;
@@ -729,7 +729,7 @@ void func_8017EC98(void *a0) {
     s32 sp58;
     s32 obj;
 
-    obj = ((s32 (*)(void))guess_AllocModelObject)();
+    obj = guess_AllocModelObject();
     if (obj == 0) {
         guess_FreeActorDuringSpawn((void *)a0);
         return;
@@ -958,7 +958,7 @@ void func_8017F234(s32 a0) {
     s32 m;
     u16 w;
 
-    obj = ((s32 (*)(void))guess_AllocModelObject)();
+    obj = guess_AllocModelObject();
     if (obj == 0) {
         guess_FreeActorDuringSpawn((void *)a0);
         return;
@@ -1316,7 +1316,7 @@ void func_8017FD2C(s32 a0) {
     s32 v1;
     u16 tmp;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn((void *)a0);
@@ -1523,7 +1523,7 @@ void func_801801F8(s32 a0) {
     if (guess_InitActorModel(a0, (s32)&D_8018E2C8) == 0) {
         return;
     }
-    obj = ((s32 (*)(void))guess_AllocModelObject)();
+    obj = guess_AllocModelObject();
     /* LOAD-BEARING: store written BEFORE the test so it dominates both paths;
      * reorg sinks it into the bnez delay slot (§194-M). */
     ((Unkstruct_801202A0 *)a0)->unk20.p = obj;

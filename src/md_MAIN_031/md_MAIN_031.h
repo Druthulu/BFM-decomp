@@ -34,7 +34,7 @@ extern void func_800CB6A0(void *, DVECTOR *, void *, s32);
 extern void func_800CB964(void *, DVECTOR *, void *);
 extern void guess_FreeObjectAndSubObject_16(void);
 extern s32 func_800CBED8(Ent_80164930_80164930 *);
-extern s32 func_80146578(void);
+extern Unkstruct_800B5BD8 *func_80146578(void);
 extern void guess_NextStep(void *);
 extern void func_80146DE8(void *, s32, s32, s32);
 extern void guess_SetWaitTimer_2(void *, s32);

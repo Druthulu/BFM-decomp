@@ -712,7 +712,7 @@ void func_800CC310(Ent_80164930_80164930 *a0)
     Unkstruct_800B5BD8 *s1;
     void *s0;
 
-    s1 = ((void *(*)(void))func_80146578)();
+    s1 = func_80146578();
     a0->unk20.s = s1;
 
     if (s1 != NULL) {

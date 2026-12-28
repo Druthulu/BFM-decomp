@@ -355,7 +355,7 @@ void func_8017DC80(void)
         if (lo >= 2) {
             n = w >> 8;
             if ((*(u16 *)(c - 0x1F) & 0x1000) == 0) {
-                poly = (POLY_G4 *)func_80010A08(0x24);
+                poly = func_80010A08(0x24);
                 setlen(poly, 8);          /* setlen(poly, 8)   */
                 poly->code = 0x38;      /* setcode POLY_G4   */
                 gte_ldv3(vb, r + 0xC, va);
@@ -439,7 +439,7 @@ void func_8017DC80(void)
                         __asm__ ("" : "=r"(n), "=r"(otz) : "0"(n), "1"(otz));  // !FAKE: launder — REFUSED launder with 2 outputs (P36 rung B t8_tus2) wall:jump2-crossjump
 #line 901 "p.c"
                         if (n < 4) {
-                            q = (u8 *)func_80010A08(8);
+                            q = func_80010A08(8);
                             tp = 1;
                             q[3] = tp;
                             qt = *(u32 *)q;
@@ -453,7 +453,7 @@ void func_8017DC80(void)
                     }
                 }
             } else {
-                poly = (POLY_G4 *)func_80010A08(0x14);
+                poly = func_80010A08(0x14);
                 setlen(poly, 4);          /* setlen(poly, 4)   */
                 poly->code = 0x50;      /* setcode LINE_G2   */
                 gte_ldv3(vb, va, va);
@@ -510,7 +510,7 @@ void func_8017DC80(void)
                         __asm__ ("" : "=r"(n), "=r"(otz) : "0"(n), "1"(otz));  // !FAKE: launder — REFUSED launder with 2 outputs (P36 rung B t8_tus2) wall:jump2-crossjump
 #line 901 "p.c"
                         if (n < 4) {
-                            q = (u8 *)func_80010A08(8);
+                            q = func_80010A08(8);
                             tp = 1;
                             q[3] = tp;
                             qt = *(u32 *)q;

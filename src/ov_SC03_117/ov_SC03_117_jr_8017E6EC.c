@@ -631,7 +631,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 void func_8017F894(void *a0) {
     s32 v0;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn(a0);
@@ -663,7 +663,7 @@ void func_8017F894(void *a0) {
 void func_8017F984(void *a0) {
     s32 v0;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn(a0);
@@ -711,7 +711,7 @@ void func_8017FB04(s32 s1)
     s32 s0;
     u32 s2;
 
-    s0 = ((s32 (*)(void))guess_AllocModelObject)();
+    s0 = guess_AllocModelObject();
     if (s0 == 0) {
         goto L_8017FB7C;
     }
@@ -721,7 +721,7 @@ void func_8017FB04(s32 s1)
     CAST_WIDTH(u32, s0, 0x28) = 0x1800180;
     ((Unkstruct_801202A0 *)s1)->unk20.p = s0;
     *(u16 *)(s1 + 0x52) = 0x380;
-    s0 = ((s32 (*)(void))guess_AllocModelObject)();
+    s0 = guess_AllocModelObject();
     if (s0 != 0) {
         goto L_8017FB8C;
     }
@@ -751,7 +751,7 @@ void func_8017FC30(void *param_1)
 {
     s32 v0;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn(param_1);
@@ -780,7 +780,7 @@ void func_8017FCF0(void *a0) {
 
     if ((u32)(v0 = guess_GetStoryProgress()) >= 1000 ||
         (u32)(v0 = guess_GetStoryProgress()) < 900 ||
-        (v0 = ((s32 (*)(void))guess_AllocModelObject)(), ((Unkstruct_801202A0 *)a0)->unk20.p = v0, v0 == 0)) {
+        (v0 = guess_AllocModelObject(), ((Unkstruct_801202A0 *)a0)->unk20.p = v0, v0 == 0)) {
         guess_FreeActorDuringSpawn((void *)a0);
         return;
     }
@@ -1246,7 +1246,7 @@ void func_80180BC4(void *a0)
 {
     s32 v0;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn(a0);

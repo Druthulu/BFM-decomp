@@ -246,7 +246,7 @@ void func_8017D8E8(s32 a0p)
 
 void func_8017D96C(Unkstruct_801202A0 *actor)
 {
-    actor->unk20.m = (Unkstruct_8001C9D0 *)guess_AllocModelObject();
+    actor->unk20.m = guess_AllocModelObject();
     if (actor->unk20.m == NULL) {
         guess_FreeActorDuringSpawn(actor);
         return;
@@ -389,7 +389,7 @@ void func_8017DF10(s32 a0) {
     s32 v1;
     s32 s0;
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn((void *)a0);
@@ -402,7 +402,7 @@ void func_8017DF10(s32 a0) {
     CAST_WIDTH(s32, v1, 0x4) |= 0x8040;
     *(s32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x28) = 0x1800180;
 
-    s0 = ((s32 (*)(void))guess_AllocModelObject)();
+    s0 = guess_AllocModelObject();
     if (s0 != 0) {
         guess_InitModelObject(s0, (s32)&D_8019DA70);
         *(u16 *)(s0 + 0x8) = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
@@ -603,7 +603,7 @@ void func_8017E508(s32 param_1) {
     /* §194-F: the COMBINED `*p = obj = f()` form is a store_expr pseudo SPLITTER and
      * costs an extra `move $a0,$v0` in bb0.  Separate statements keep ONE pseudo in
      * $v0 all the way down to the guess_InitModelObject argument copy. */
-    obj = ((s32 (*)(void))guess_AllocModelObject)();
+    obj = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)param_1)->unk20.p = obj;
     if (obj == 0) {
         guess_FreeActorDuringSpawn((void *)param_1);
@@ -820,7 +820,7 @@ void func_8017EB38(a0)
 void *a0;
 {
     void *s0;
-    s32 v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    s32 v0 = guess_AllocModelObject();
     s32 p;
     s0 = a0;
 

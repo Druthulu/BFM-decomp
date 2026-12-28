@@ -1677,7 +1677,7 @@ void func_80180894(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
         xy[5].vx = r2.vx - dy;
         xy[5].vy = r2.vy + dx;
 
-        p = (u8 *)func_80010A08(0x24);
+        p = func_80010A08(0x24);
         if (arg3 == 0) {
             *(Blk4_8017FE90 *)(p + 4) = *(Blk4_8017FE90 *)D_8019E28C;
         } else {
@@ -1695,7 +1695,7 @@ void func_80180894(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
         AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + (z << 2), p);
         func_8012E28C(z, 1);
 
-        p = (u8 *)func_80010A08(0x24);
+        p = func_80010A08(0x24);
         if (arg3 == 0) {
             *(Blk4_8017FE90 *)(p + 4) = *(Blk4_8017FE90 *)D_8019E28C;
         } else {

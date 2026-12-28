@@ -1076,7 +1076,7 @@ void func_80182268(Unkstruct_801202A0 *actor, s32 t)
 
     func_8017D8A4(&D_801BFCDC[0][8], &D_8018E4B0[0], &D_8018E4B0[1], t, 1);
     if (t > 0) {
-        child = (Unkstruct_801202A0 *)func_80143C74((s32)actor, 0);
+        child = func_80143C74(actor, 0);
         if (child != NULL) {
             ofs = rand() % ((t * 160) >> 12);
             child->unkC.i.hi.s -= D_801BFCDC[0][8].unk0.v0.unk0 - (64 - (rand() & 0x7F));
@@ -1125,7 +1125,7 @@ void func_801826E0(s32 param_1, s32 param_2) {
     func_8017D8A4(*q + 1, D_8018E4D4, &D_8018E4D4[3], param_2, 1);
     func_8017D8A4(*q + 2, &D_8018E4D4[1], &D_8018E4D4[4], param_2, 1);
     func_8017D8A4(*q + 11, &D_8018E4D4[-1], &D_8018E4D4[2], param_2, 1);
-    work = ((s32 (*)())func_80143C74)(param_1, 0);
+    work = func_80143C74(param_1, 0);
     if (work != 0) {
         ((Unkstruct_801202A0 *)work)->unkC.i.hi.u = ((Unkstruct_801202A0 *)work)->unkC.i.hi.u - (u16)D_801BFCE4[0][11].unk0.v0.unk0;
         rnd = rand();
@@ -1178,7 +1178,7 @@ void func_80182B8C(s32 param_1, s32 param_2) {
     func_8017D8A4(*q + 6, D_8018E510, &D_8018E510[3], param_2, 1);
     func_8017D8A4(*q + 7, &D_8018E510[1], &D_8018E510[4], param_2, 1);
     func_8017D8A4(*q + 8, &D_8018E510[2], &D_8018E510[5], param_2, 1);
-    work = ((s32 (*)())func_80143C74)(param_1, 0);
+    work = func_80143C74(param_1, 0);
     if (work != 0) {
         ((Unkstruct_801202A0 *)work)->unkC.i.hi.u = ((Unkstruct_801202A0 *)work)->unkC.i.hi.u - (u16)D_801BFCEC[0][6].unk0.v0.unk0;
         rnd = rand();

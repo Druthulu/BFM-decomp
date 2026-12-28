@@ -531,7 +531,7 @@ void func_800CDAB4(Unkstruct_80126B58 *param_1) {
     Unkstruct_800B5BD8 *s0;
     s32 v0;
 
-    s0 = (Unkstruct_800B5BD8 *)func_80146578();
+    s0 = func_80146578();
     param_1->unk20.val = (s32)s0;
     if (s0 != 0) {
         func_8001CC3C(s0, D_800CE068, 0x234, 0x1C0);
@@ -614,7 +614,7 @@ void func_800CDD9C(Ent_80164930_80164930 *param_1) {
     u16 x;
 
     iVar1 = param_1->unk4C.p;
-    iVar2 = (Unkstruct_800B5BD8 *)func_80146578();
+    iVar2 = func_80146578();
     param_1->unk20.s = iVar2;
     if (iVar2 != 0) {
         func_8001CC3C(iVar2, D_800CE068, 0x200, 0x100);

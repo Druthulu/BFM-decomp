@@ -360,7 +360,7 @@ void func_800CBD68(Ent_80164930_80164930 *a0) {
     void *ptr;
 
     iVar1 = a0->unk4C.val;
-    iVar2 = ((s32 (*)(void))func_80146578)();
+    iVar2 = func_80146578();
     ptr = &D_800CC830;
     a0->unk20.val = (s32)iVar2;
     if (iVar2 != 0) {

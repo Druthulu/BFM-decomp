@@ -5,7 +5,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     s32 *s0_ptr;
     u16 sp[8];
     s0_ptr = (s32 *)a0->blkDC.f.unkDC.p;
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     a0->unk20.val = v0;
     if (v0 == 0) {
         return;

@@ -630,7 +630,7 @@ void func_80181090(void *a0) {
 
     ((Unkstruct_8001C9D0 *)*(s32 *)((s32)a0 + 0x20))->head.unk2C.u |= 0x10;
     if ((u32)guess_GetStoryProgress() < 0xE6) {
-        func_801788B8((s32)a0, (s32)func_801812B4);
+        func_801788B8(a0, func_801812B4);
     }
     ((Unkstruct_801202A0 *)a0)->extD.kSC03_111_80180FB4.unk100 = 0x1000;
 }
@@ -2232,7 +2232,7 @@ void func_80184130(void *a0) {
     res1 = guess_TestGameFlag(arr_elem);
 
     if ((res1 & 0xFF) == 0) {
-        res2 = func_801788B8((s32)a0, (s32)func_801847DC);
+        res2 = func_801788B8(a0, func_801847DC);
         ((Unkstruct_801202A0 *)a0)->unkCC.val = res2;
     } else {
         val = ((Unkstruct_801202A0 *)a0)->unk70;

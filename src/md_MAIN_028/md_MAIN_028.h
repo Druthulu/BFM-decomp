@@ -23,7 +23,7 @@ extern void func_800CB684(Ent_80164930_80164930 *, s32);
 extern s32 func_800CB6D4(Ent_80164930_80164930 *);
 extern void func_800CB8A0(Unkstruct_8011D030 *);
 extern void guess_RotTransSVWithMatrix(MATRIX *, SVECTOR *, SVECTOR *);
-extern s32 func_80146578(void);
+extern Unkstruct_800B5BD8 *func_80146578(void);
 extern s32 guess_SpawnObject(s32, void *, s32, s32, s32, s32, s32, s32);
 extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32, void *, s32, s32);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32, void *, s32, s32, s32, s32, s32);

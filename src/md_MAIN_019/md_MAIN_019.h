@@ -50,7 +50,7 @@ extern void func_800CB9F8(u16 *, u16 *, s32 *, s32 *, s32);
 extern void func_800CBC0C(Ent_80164930_80164930 *);
 extern void guess_FreeObjectAndSubObject_17(void);
 extern void func_800CBF80(void *);
-extern s32 func_80146578(void);
+extern Unkstruct_800B5BD8 *func_80146578(void);
 extern Unkstruct_8001C9D0 *func_8014659C(void);
 extern s32 guess_SpawnObject(s32, void *, s32, s32, s32, s32, s32, s32);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32, void *, s32, s32, s32, s32, s32);

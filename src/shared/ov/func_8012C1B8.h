@@ -4,6 +4,6 @@
 /* guess_AllocModelObject: returns a free 0x84-byte model record of guess_g_RenderWork (slots 0x26-0x84), or 0
  * Confidence medium, xref chain: func_8001CFDC(0x26, 0x85): first 0x84-byte record at guess_g_RenderWork + 0x2A8 + i * 0x84 whose u16 at +0 is 0
  * Names ledger: config/names.tsv guess_AllocModelObject */
-s32 guess_AllocModelObject(void) {
+Unkstruct_8001C9D0 *guess_AllocModelObject(void) {
     func_8001CFDC(0x26, 0x85);
 }

@@ -7536,7 +7536,7 @@ void func_8018A8EC(void *a0)
     s32 s2;
     TableRec_80194A10 *tbl;
 
-    do { v0 = ((s32 (*)(void))guess_AllocModelObject)(); } while (0);
+    do { v0 = guess_AllocModelObject(); } while (0);
     s2 = v0;
     *(s32 *)((s32)ent + 0x20) = v0;
     if (v0 == 0) {
@@ -7735,7 +7735,7 @@ void func_8018AEA8(void *a0)
     s32 v0;
     s32 rec;
 
-    if ((((Unkstruct_801202A0 *)a0)->unk20.p = v0 = ((s32 (*)(void))guess_AllocModelObject)()) == 0) {
+    if ((((Unkstruct_801202A0 *)a0)->unk20.p = v0 = guess_AllocModelObject()) == 0) {
         guess_FreeActorDuringSpawn(a0);
         return;
     }
@@ -8614,7 +8614,7 @@ void func_8018C14C(void *a0)
     u16 v[4];
     u16 out[4];
 
-    v0 = ((s32 (*)(void))guess_AllocModelObject)();
+    v0 = guess_AllocModelObject();
     ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn(a0);

@@ -895,7 +895,7 @@ void func_8017FA14(s32 a0)
     s32 t;
     s32 c;
 
-    if ((((Unkstruct_801202A0 *)a0)->unk20.p = ((s32 (*)(void))guess_AllocModelObject)()) == 0) {
+    if ((((Unkstruct_801202A0 *)a0)->unk20.p = guess_AllocModelObject()) == 0) {
         return;
     }
     guess_InitModelObject(((Unkstruct_801202A0 *)a0)->unk20.p, (s32)D_801AAEDC);
