@@ -3,6 +3,7 @@
 # each function is followed by binary and address from the header it had at T35's end (459faa4afd) to today's; there a site counts when form, cast type,
 # member or offset and expression agree, or all but the expression. Of the 567: 427 stand as they were, 0 with another expression, 140 are gone.
 # Copies that became one body bring the same site several times, so from_T35 adds up to 427. The other 189 casts of today came with T40's own landings or were there before T35.
+# Not counted: 222 casts to a type of two words (`unsigned short *`) in 79 shared files; type_census has no pattern for them.
 file	group	C	P	I	X	M	K	casts	sites	from_T35
 src/shared/ov/model_parts_draw_94.h	(c) slot bodies	46	7	11	0	0	5	64	69	0
 src/shared/ov/model_parts_draw_waves.h	(c) slot bodies	41	0	6	0	0	7	47	54	0

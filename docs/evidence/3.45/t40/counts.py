@@ -73,11 +73,28 @@ for w in ws:
     if w=='src/shared':
         for s in sorted({'src/shared '+g for g in set(GB.values())|set(GA.values())}): row(s,[s])
 row('all',ws)
+# what the census has no pattern for: a pointee of more than one word (`*(unsigned short *)(p + 2)`, `const`), forms P, I and X
+WIDE=r'\(\s*(?:(?:const|volatile|unsigned|signed|struct|union)\s+)*[A-Za-z_]\w*(?:\s+(?:int|char|short|long))*\s*\*+\s*\)'
+ONE=re.compile(r'\(\s*(?:struct\s+|union\s+)?[A-Za-z_]\w*\s*\*+\s*\)')
+FORMS=[re.compile(x) for x in(r'\*\s*('+WIDE+r')\s*\(',r'\*\s*('+WIDE+r')\s*&?\s*(?:[A-Za-z_]\w*|0x[0-9A-Fa-f]+)\b(?!\s*[\(\[])',r'\(\s*('+WIDE+r')\s*[^()\[\]]+?\s*\)\s*\[')]
+def missed(root):
+    d=collections.Counter()
+    for f in [*pathlib.Path(root,'src').rglob('*.[ch]'),*pathlib.Path(root,'include').rglob('*.[ch]')]:
+        t=CMT.sub(' ',f.read_text(errors='replace')); d[str(f.relative_to(root))]=sum(not ONE.fullmatch(m) for r in FORMS for m in r.findall(t))
+    return d
+NB,NA=missed(a.tree_before),missed(a.tree_after)
+def reg(d):
+    c=collections.Counter()
+    for f,n in d.items(): c[wave(f)]+=n
+    return c
+RB,RA=reg(NB),reg(NA); miss='; '.join(f'{w} {RB[w]} -> {RA[w]}' for w in sorted(set(RB)|set(RA)) if RB[w] or RA[w])
 H=['region']+[s+'_'+x for s in('before','after') for x in('struct_view_C','raw_PIXM','kept_macros_K','sites','files','files_without_K')]
 O=pathlib.Path(a.out); tsv=lambda R:''.join('\t'.join(map(str,r))+'\n' for r in R)
 (O/'waves.tsv').write_text(f'''# Cast sites per typing wave before (459faa4afd, T35 end) and after ({a.head}) the shape twins; type_census --sites on both trees, the same tool (today's). Made by counts.py.
 # C ((T *)b)->f; raw P I X M; K kept-cast macros (CAST_*, LO*/HI*, RET_AS, KR_AS). files: at least one site of C, P, I, X, M or K. T30 (residue) has no region of its own.
 # The lines `src/shared (..)` split the line src/shared: by who includes a file (counts.py says how).
+# NOT counted here nor in the snapshot rows: casts to a type of two words, `*(unsigned short *)(p + 2)`; type_census has no pattern for them. Before -> after,
+# all {sum(RB.values())} -> {sum(RA.values())}: {miss}.
 '''+tsv([H]+out))
 # ---- the casts T35 moved
 def members(root):
@@ -128,5 +145,6 @@ tot=['all','',*[sum(r[i] for r in R) for i in range(2,2+len(G)+3)]]
 # each function is followed by binary and address from the header it had at T35's end (459faa4afd) to today's; there a site counts when form, cast type,
 # member or offset and expression agree, or all but the expression. Of the {stat['sites']}: {stat['stand, strict']} stand as they were, {stat['stand, loose']} with another expression, {stat['gone']} are gone.
 # Copies that became one body bring the same site several times, so from_T35 adds up to {tot[-1]}. The other {tot[-3]-tot[-1]} casts of today came with T40's own landings or were there before T35.
+# Not counted: {RA['src/shared']} casts to a type of two words (`unsigned short *`) in {sum(1 for f,n in NA.items() if n and f.startswith('src/shared/'))} shared files; type_census has no pattern for them.
 '''+tsv([['file','group',*G,'casts','sites','from_T35'],*R,tot]))
 print(tot)
