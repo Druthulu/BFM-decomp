@@ -1223,3 +1223,4 @@ C0769 | Correcting a struct-by-value return fleet-wide: what the callers look li
 C0770 | Landing a linked-only change: member spelling of a neighbour's symbol, its proof and a plant that really bites | linked,relocation,array,proof,control,symbols,t46 | 2026-12-28 | 3.45/T46 | P3.45 T46
 C0771 | A refuse-and-retry engine that repeats one refusal: the fallback state must compile | headers,declarations,tool,retry,asm-alias,decl_headers,t23 | 2026-12-28 | 3.45/T23 | P3.45 T23
 C0772 | The wave judge's LINKED group hides new linked-only changes: compare with HEAD's objects | type-wave,judge,linked,relocation,snapshot,verify,t23 | 2026-12-28 | 3.45/T23 | P3.45 T23.c9
+C0773 | Ordering-table insert: keep the depth index in a local, not the entry address | casts,ordering-table,addu-order,addprim | 2026-12-28 | 45/T23 | T23.c20
