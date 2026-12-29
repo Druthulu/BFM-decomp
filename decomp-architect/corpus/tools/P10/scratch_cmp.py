@@ -22,13 +22,15 @@ P3.45 T22.c14 (cookbook C0695):
   (cache/scratch_cmp_cache/<key>.o; --no-cache: off) keyed by sha256 of the pipeline tools (cc1, maspsx, jtbl_rodata_pads, as), the post-cpp
   command, the .i, every file it `.include`s / `.incbin`s (nested), and for `--derive` the splat yaml and its target; a key input not
   found -> no cache for that object. A miss compiles and stores.
+  The cache is capped (CACHE_CAP, 3.45 T47): a hit sets the object's mtime, and each cached run ends by dropping the objects unused
+  longest until the folder fits (cache_prune). A dropped object is compiled again; no verdict depends on what the cache holds.
 - --renamed MAP (T40.c3): the judge of a symbol rename. HEAD's object and the new one must be the same but for the names MAP gives, per binary
   (renamed_verdict): same section bytes, relocations, addends, .pdr and symbol table order. An object equal only once linked is a difference.
 - --linked FILE (T40.c20): the (function, object) pairs of FILE (docs/evidence/3.45/t40/linked.tsv, approved by name) may spell an address by another
   symbol + addend, IDENTICAL-LINKED (linked_verdict): same instructions, every relocation at the same address. All else in the object stays under the rule
   above. No tolerance for any other pair: a new one needs a new approval, and R22 is the proof of the link.
 """
-import argparse, collections, difflib, filecmp, glob, hashlib, os, re, shlex, shutil, struct, subprocess, sys, threading, time
+import argparse, collections, difflib, fcntl, filecmp, glob, hashlib, os, re, shlex, shutil, struct, subprocess, sys, threading, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -360,6 +362,70 @@ def cache_dir():
     return os.path.join(ROOT, "cache", "scratch_cmp_cache")
 
 
+CACHE_CAP = 5 * 10**9                   # bytes on disk
+
+
+def cache_get(cache, key, dst):
+    """Copy a cached object to `dst` and mark it used (mtime: the disk is mounted relatime). False when it is absent, empty or dropped by a
+    parallel run's cache_prune meanwhile: the caller compiles."""
+    p = os.path.join(cache, key + ".o")
+    try:
+        shutil.copyfile(p, dst)
+        if not os.path.getsize(dst):
+            return False
+    except OSError:
+        return False
+    try:
+        os.utime(p)
+    except OSError:
+        pass
+    return True
+
+
+def cache_put(cache, key, src):
+    """Store an object whole or not at all (a full disk costs the entry, never the run)."""
+    tmpo = os.path.join(cache, "%s.o.%d.%d" % (key, os.getpid(), threading.get_ident()))
+    try:
+        shutil.copyfile(src, tmpo)
+        os.replace(tmpo, os.path.join(cache, key + ".o"))
+    except OSError:
+        try:
+            os.unlink(tmpo)
+        except OSError:
+            pass
+
+
+def cache_prune(cache, cap=CACHE_CAP):
+    """Drop the files with the oldest mtime until the folder holds at most `cap` bytes on disk; return (files, bytes) dropped. One pruner at a
+    time (flock; a second one leaves it to the first)."""
+    n = freed = 0
+    try:
+        with open(os.path.join(cache, ".lock"), "w") as lk:
+            fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            fs = []
+            with os.scandir(cache) as it:
+                for e in it:
+                    if e.name == ".lock":
+                        continue
+                    try:
+                        s = e.stat(follow_symlinks=False)
+                    except OSError:
+                        continue
+                    fs.append((s.st_mtime_ns, e.name, s.st_blocks * 512))
+            over = sum(f[2] for f in fs) - cap
+            for _t, name, size in sorted(fs):
+                if freed >= over:
+                    break
+                try:
+                    os.unlink(os.path.join(cache, name))
+                except OSError:
+                    continue
+                n, freed = n + 1, freed + size
+    except OSError:                     # another run holds the lock, or the folder is gone
+        pass
+    return n, freed
+
+
 def binary_of(obj):
     parts = obj.split("/")
     return "main" if len(parts) == 3 else parts[2]
@@ -451,8 +517,7 @@ def run_side(cwd, outdir, cmds, jobs, pp=None, cache=None, stats=None):
             sp, ip, key = split_cmd(c), (pp or {}).get(o), None
             if cache and sp and ip:
                 key = cache_key(stamp, sp[1], open(ip, "rb").read(), cwd)
-                if key and os.path.isfile(os.path.join(cache, key + ".o")):
-                    shutil.copyfile(os.path.join(cache, key + ".o"), os.path.join(outdir, n))
+                if key and cache_get(cache, key, os.path.join(outdir, n)):
                     with lock:
                         stats["hit"] += 1
                     return
@@ -466,9 +531,7 @@ def run_side(cwd, outdir, cmds, jobs, pp=None, cache=None, stats=None):
                 with lock:
                     fails.add(o)
             elif key:
-                tmpo = os.path.join(cache, key + ".o.%d" % threading.get_ident())
-                shutil.copyfile(os.path.join(outdir, n), tmpo)
-                os.replace(tmpo, os.path.join(cache, key + ".o"))
+                cache_put(cache, key, os.path.join(outdir, n))
                 with lock:
                     stats["miss"] += 1
 
@@ -824,6 +887,27 @@ def selftest():
         checks.append(("cache: a miss compiles and stores", not r1[0] and r1[1] == {"miss": 1} and r1[2].endswith("one\n")))
         checks.append(("cache: a hit reuses the stored object (same bytes)", not r2[0] and r2[1] == {"hit": 1} and r2[2] == r1[2]))
         checks.append(("cache: an .include'd file changed -> a miss, the new bytes", r3[1] == {"miss": 1} and r3[2].endswith("two\n")))
+        # the cap (3.45 T47): the object unused longest goes, a hit counts as use, a dropped or empty object is compiled again
+        cdir = os.path.join(tmp, "cap"); os.makedirs(cdir)
+        blob = os.path.join(tmp, "blob"); open(blob, "wb").write(b"x" * 4096)
+        for k, age in (("old", 300), ("hit", 200), ("recent", 100)):
+            cache_put(cdir, k, blob)
+            os.utime(os.path.join(cdir, k + ".o"), (time.time() - age,) * 2)
+        size = os.stat(os.path.join(cdir, "old.o")).st_blocks * 512
+        left = lambda: sorted(f for f in os.listdir(cdir) if f != ".lock")
+        checks.append(("cap: nothing dropped under the cap", cache_prune(cdir, 3 * size) == (0, 0) and len(left()) == 3))
+        checks.append(("cap: the old entry is dropped, the recent ones kept", cache_prune(cdir, 2 * size) == (1, size) and left() == ["hit.o", "recent.o"]))
+        got = cache_get(cdir, "hit", os.path.join(tmp, "got"))
+        checks.append(("cap: a hit marks an object used", got and cache_prune(cdir, size) == (1, size) and left() == ["hit.o"]))
+        with open(os.path.join(cdir, ".lock"), "w") as lk:
+            fcntl.flock(lk, fcntl.LOCK_EX)
+            checks.append(("cap: a second pruner leaves it to the first", cache_prune(cdir, 0) == (0, 0) and left() == ["hit.o"]))
+        cache_prune(cdir, 0)
+        checks.append(("cap: a dropped object is a miss", not left() and not cache_get(cdir, "hit", os.path.join(tmp, "got"))))
+        open(os.path.join(tmp, "inc.s"), "w").write("one\n")
+        for f in os.listdir(cache): open(os.path.join(cache, f), "w").close()
+        r4 = side(4)
+        checks.append(("cache: an emptied object is compiled again", not r4[0] and r4[1] == {"miss": 1} and r4[2] == r1[2]))
         # a pipeline with no input file fails fast (stdin /dev/null; was: cc1 blocked on the caller's stdin)
         hang = [("build/src/y.o", "set -o pipefail; ./fakecpp missing.c | cat - > OUTDIR/build__src__y.o"),
                 ("build/src/z.o", "set -o pipefail; cat | cat > OUTDIR/build__src__z.o")]
@@ -900,6 +984,10 @@ def main():
             os.makedirs(cache, exist_ok=True)
         ppb = run_cpp(base, os.path.join(tmp, "basei"), cmds, jobs)
         fb = run_side(base, os.path.join(tmp, "baseo"), cmds, jobs, pp=ppb, cache=cache, stats=st) | set(missing)
+        if cache:
+            n, freed = cache_prune(cache)
+            if n:
+                print("base cache: dropped the %d objects unused longest, %.2f GB (cap %.0f GB)" % (n, freed / 1e9, CACHE_CAP / 1e9))
         fn = run_side(ROOT, os.path.join(tmp, "newo"), cmds, jobs, pp=ppn) | set(missing)
         print("affected %d of %d (narrowed headers %d: %s); base cache hit %d miss %d"
               % (len(objs), n0, len(plan), ",".join(sorted(plan))[:120] or "-", st["hit"], st["miss"]))

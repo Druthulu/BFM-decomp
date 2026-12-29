@@ -75,7 +75,8 @@ outside src/shared/. Both are informational until T7.
 ORACLES (derived, never hand-listed — R33): the fleet and each binary's source dir from the Makefile (`compile_only.src_dirs`, asserted
 equal to the set of config/check.*.sha contracts, R32); address spaces from `<alias>_VRAM_BASE`; twin sets from equal contracts;
 names from each binary's own symbol stack (`corpus.symbols`) else func_<ADDR>; groups through the ONE registry parser
-`dedup_integrate.group_members`. Outputs: the small summary JSON + the human table are tracked evidence; classes.jsonl (every class)
+`dedup_integrate.group_members`. Outputs: the small summary JSON + the human table are tracked evidence; classes.jsonl (every class, its
+`groups` as registry ids: the full rows, `binaries` lists included, made the file 5.2 GB, 3.45 T47)
 and the per-TU scan cache stay ignored scratch. R41: every number in the summary names its denominator.
 """
 import argparse
@@ -632,11 +633,16 @@ def classify(sigs, forms, groups, spaces, dirs, twins, twin_of, verbatim, except
                    excepted=(excepted or {}).get("reason"), deferred=deferred, unshared=unshared, violation=violation,
                    names=sorted({i["name"] for i in insts})[:4])
         if keep_instances:
-            row["insts"] = insts                      # for share_body.py: the per-instance records (never written to classes.jsonl)
-            row["groups"] = gs
+            row["insts"] = insts                      # for share_body.py and --copies: the per-instance records
+            row["groups"] = gs                         # full registry rows, in memory only (class_line)
         out.append(row)
     out.sort(key=lambda c: (-c["instances"] * c["nins"], c["h"]))
     return out, dict(instances=n_inst, classified=n_inst - len(unaccounted), unaccounted=unaccounted)
+
+
+def class_line(c):
+    """One classes.jsonl line: the class with its groups as registry ids, never the rows (they repeat per class; config/dedup.us.yaml has them)."""
+    return json.dumps(dict(c, groups=[g.get("id") for g in c.get("groups") or []])) + "\n"
 
 
 def stale_exceptions(classes, exceptions):
@@ -3475,7 +3481,7 @@ def main():
     (out / "share_census.json").write_text(json.dumps(summary, indent=1, sort_keys=True) + "\n")
     with open(out / "classes.jsonl", "w") as f:
         for c in classes:
-            f.write(json.dumps(c) + "\n")
+            f.write(class_line(c))
     (out / "coverage_notes.txt").write_text("\n".join(
         ["# unaccounted sig instances (alias:addr:name:nins)"] + cov["unaccounted"] +
         ["# instances with >=2 non-stub forms"] + notes["multi_form"] +
