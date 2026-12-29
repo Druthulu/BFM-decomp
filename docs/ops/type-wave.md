@@ -15,7 +15,7 @@ What it is for: type a region's open sources all at once, judge them away from t
    - `o1.add` not empty: a shared prototype reaches bodies the list lacks. Append it to the keys, never drop the key.
    - `o1.drop` = keys in functions that DIFF. The function is blamed, not the key: `T solve --work W W/k1 W/o1.solved --drop W/o1.drop`, then
      `plan ... --keep W/o1.solved`, with `--drop` only for keys solve reports as DIFF. ERR: read the line, usually a name clash or a missing member.
-   - Repeat until the fleet judge has no DIFF and no ERR.
+   - Repeat until the fleet judge has no DIFF, ERR, NEW or UNCHECKED.
 5. `plan` first puts the texts from before the last plan back. When the judge is clean, `T apply --work W --settle`: the tree's texts are the next
    plan's start. Also before and after hand edits in `W/wt`. A body typed by hand: list its key with a third column `hand`, and its declarations
    follow. `--fixes` = TSV of file, old, new put on top of the plans.
@@ -42,8 +42,11 @@ A symbol's declaration may live in `include/game.h` (fleet objects), `include/ov
 - A type the header does not see is an ERR at the header's own line: include the type's header there.
 
 ## Verdicts
-IDENTICAL: same object. LINKED: another object, the same binary; it never counts as identical, `W/linked.txt` lists it and landing it needs its own
-named proof (C0746). DIFF, ERR: rc 1. The judge reads objects; a stale prototype in a file that never sees the body is found by `gates` only.
+IDENTICAL: same object. LINKED: another object, the same binary, and the object is HEAD's own (section bytes and relocations): the wave did not
+make it so; it never counts as identical, `W/linked.txt` lists it. rc 1 for the rest: DIFF; ERR; NEW: linked-only and not HEAD's object, so this
+wave made it (`W/new.txt`; put the text back, or landing it needs its own named proof, C0746); UNCHECKED: linked-only, but HEAD's object under
+`build/` is missing or older than its sources (`make check-all`), or the tree is older than HEAD (`T tree` again).
+The judge reads objects; a stale prototype in a file that never sees the body is found by `gates` only.
 
 ## Checks
 `T selftest --work W` (3 min, 3 GB): a tree of c8314b3ca3 with planted faults. Run it after a change here or in restruct.py's planner: `plan` patches

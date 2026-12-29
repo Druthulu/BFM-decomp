@@ -1,8 +1,10 @@
 """type_wave judge: compiles objects from the private tree and compares each with the baseline snapshot. Per object one verdict:
-IDENTICAL (same bytes) | LINKED (other object, the linked binary has the wanted SHA1) | DIFF | ERR (does not compile). LINKED is never
-counted as identical: those objects are listed, their landing needs a named proof of its own (C0746)."""
+IDENTICAL (same bytes) | LINKED (other object, the linked binary has the wanted SHA1, and the object is HEAD's own) | NEW (the same, but not
+HEAD's object: this wave made it so) | UNCHECKED (linked, and HEAD's object is missing or stale) | DIFF | ERR (does not compile). NEW and
+UNCHECKED fail like DIFF. LINKED and NEW are never counted as identical: those objects are listed, landing a NEW one needs a named proof (C0746)."""
 import collections
 import concurrent.futures as cf
+import itertools
 import os
 import re
 import subprocess
@@ -12,6 +14,9 @@ from .common import progress
 
 TAG = f"tw{os.getpid()}"
 REG = re.compile(r"\b(zero|at|v[01]|a[0-3]|t[0-9]|s[0-8]|k[01]|gp|sp|fp|ra)\b")
+FAILS = ("ERR", "DIFF", "NEW", "UNCHECKED")
+SECTIONS = (".text", ".rodata", ".data", ".sdata", ".bss", ".sbss")
+HEAD_ROOT = None                                                          # selftest: a planted build; else head_root()
 WIDTHS = {"lh", "lhu", "lb", "lbu", "lw", "li", "sh", "sb", "sw"}
 
 
@@ -35,20 +40,61 @@ def one(rec, cwd=None, tag=""):
     return ("LINKED" if v == "IDENTICAL" else "DIFF"), le or "", data
 
 
+def head_root(w):
+    """the repo whose build/ holds HEAD's own objects (the tree's build/src links there)"""
+    return HEAD_ROOT or (w.tree / "build/src").resolve().parents[1]
+
+
+def content(path):
+    """section bytes and relocations (symbol; a MIPS addend is in the bytes) of an object, section sizes too (.bss has no bytes)"""
+    get = lambda *a: subprocess.run(["mipsel-linux-gnu-objdump", *a, str(path)], capture_output=True, text=True).stdout.splitlines()
+    size = [" ".join(x[1:3]) for l in get("-h") if len(x := l.split()) > 2 and x[1] in SECTIONS]
+    return size + [l for l in get("-s", "-r", *(y for s in SECTIONS for y in ("-j", s))) if l and "file format" not in l]
+
+
+def against_head(w, obj):
+    """(verdict, why) of a linked-only object left in WORK/cand: LINKED = HEAD's own object, NEW = another one, UNCHECKED = HEAD's object is
+    missing or older than a file it was made from (as make sees it, by its .d), so it is no witness"""
+    root = head_root(w)
+    o, d = root / obj, (root / obj).with_suffix(".d")
+    if not o.exists() or not d.exists():
+        return "UNCHECKED", f"no {o if d.exists() else d}; run make check-all in {root}"
+    deps = d.read_text().replace("\\\n", " ").split("\n")[0].split(":", 1)[1].split()
+    t = o.stat().st_mtime_ns
+    if late := [f for f in deps if not (root / f).exists() or (root / f).stat().st_mtime_ns > t]:
+        return "UNCHECKED", f"HEAD's object is older than {late[0]}; run make check-all in {root}"
+    a, b = content(o), content(cand(w, obj))
+    if not a or not b:
+        return "UNCHECKED", "objdump read no section"
+    if a == b:
+        return "LINKED", ""
+    if moved := [f for f in deps if (w.base / f).exists() and (w.base / f).read_bytes() != (root / f).read_bytes()]:
+        return "UNCHECKED", f"the tree was built from another {moved[0]} than HEAD's; build it again: {c.tree_cmd(w)}"
+    x, y = next(((x, y) for x, y in itertools.zip_longest(a, b, fillvalue="-") if x != y))
+    return "NEW", f"{x.strip()} -> {y.strip()}"
+
+
+def failed(n):
+    """a tally holds a verdict that keeps a wave from landing"""
+    return any(n.get(v) for v in FAILS)
+
+
 def judge(w, recs, jobs=8, quiet=False):
     """{object: (verdict, message)}; objects that differ are left in WORK/cand"""
     w.cand.mkdir(parents=True, exist_ok=True)
     out, n = {}, len(recs)
     if not quiet:
         progress("objects", 0, n)
+
+    def done(o, r):
+        v, msg, data = one(r)
+        if v in ("DIFF", "LINKED"):
+            cand(w, o).write_bytes(data)
+        return against_head(w, o) if v == "LINKED" else (v, msg)
     with cf.ThreadPoolExecutor(jobs) as ex:
-        todo = {ex.submit(one, r): o for o, r in recs.items()}
+        todo = {ex.submit(done, o, r): o for o, r in recs.items()}
         for k, f in enumerate(cf.as_completed(todo), 1):
-            o = todo[f]
-            v, msg, data = f.result()
-            out[o] = (v, msg)
-            if v in ("DIFF", "LINKED"):
-                cand(w, o).write_bytes(data)
+            out[todo[f]] = f.result()
             if not quiet and (k % 100 == 0 or k == n):
                 progress("objects", k, n)
     return dict(sorted(out.items()))
@@ -156,17 +202,24 @@ def tally(res):
 
 
 def report(w, res, plan_tsv=None, limit=40):
-    """prints the tally, the LINKED objects, compile errors by line and the functions that differ; WORK/{linked,bad}.txt; with a plan's
+    """prints the tally, the linked-only objects (as HEAD or NEW), compile errors by line and the functions that differ; WORK/{linked,new,bad}.txt; with a plan's
     .tsv its keys in those functions go to <plan>.drop (key, type, why) for the next plan --drop"""
-    (w.dir / "linked.txt").write_text("".join(f"{o}\n" for o, (v, _) in res.items() if v == "LINKED"))
+    (w.dir / "linked.txt").write_text("".join(f"{o}\n" for o, (v, _) in res.items() if v in ("LINKED", "NEW", "UNCHECKED")))
+    (w.dir / "new.txt").write_text("".join(f"{v}\t{o}\t{m}\n" for o, (v, m) in res.items() if v in ("NEW", "UNCHECKED")))
     with open(w.dir / "bad.txt", "w") as f:
         for o, (v, m) in res.items():
-            if v in ("ERR", "DIFF"):
+            if v in FAILS:
                 f.write(f"{v} {o} " + m.replace("\n", " | ") + "\n")
     n = tally(res)
     print("objects", len(res), n)
     if n.get("LINKED"):
-        print(f"LINKED, not identical: {n['LINKED']} objects, listed in {w.dir / 'linked.txt'}; landing them needs a named proof (C0746)")
+        print(f"LINKED, as HEAD: {n['LINKED']} objects, not identical to the baseline but HEAD's own bytes and relocations")
+    for v, say in (("NEW", "linked-only by this wave; landing them needs a named proof (C0746)"), ("UNCHECKED", "linked-only, not compared with HEAD's object")):
+        if n.get(v):
+            why = collections.Counter(m for x, m in res.values() if x == v)
+            print(f"{v}: {n[v]} objects, {say}; listed in {w.dir / 'new.txt'}")
+            for m, k in sorted(why.items(), key=lambda x: (-x[1], x[0]))[:5]:
+                print("   ", k, m[:200])
     err = collections.Counter()
     for v, m in res.values():
         if v == "ERR":
@@ -212,7 +265,7 @@ def drop_list(plan_tsv, bad):
 
 
 def run(w, files, fleet=False, jobs=8, plan_tsv=None, names=None):
-    """the command: 1 when an object is DIFF or ERR"""
+    """the command: 1 when an object is DIFF, ERR, NEW or UNCHECKED"""
     c.engine(w)
     changed = [f for f in files or c.changed(w) if f.startswith(("src/", "include/"))]
     recs = dict(c.R.recipes()[0]) if fleet else recs_of(changed)
@@ -221,4 +274,4 @@ def run(w, files, fleet=False, jobs=8, plan_tsv=None, names=None):
     if names:                                                             # one object's proof by name
         recs = {o: r for o, r in recs.items() if o in names}
     n = report(w, judge(w, recs, jobs), plan_tsv)
-    return 1 if n.get("ERR") or n.get("DIFF") else 0
+    return 1 if failed(n) else 0

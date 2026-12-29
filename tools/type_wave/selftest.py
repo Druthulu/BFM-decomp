@@ -1,10 +1,12 @@
 """type_wave selftest: every command on a private tree of a landed commit's parent (so the fixtures never move), with planted faults: a wrong
-type is a DIFF or a refusal, a name clash is an ERR, a respelled relocation is LINKED and not identical, a good key holds. --proof KEYS REV:
+type is a DIFF or a refusal, a name clash is an ERR, a respelled relocation is LINKED, NEW or UNCHECKED by HEAD's object and never identical, a good key holds. --proof KEYS REV:
 the texts `plan` wrote for a landed key list against the commit that landed them."""
 import argparse
 import json
+import os
 import random
 import re
+import shutil
 import subprocess
 
 from . import common as c
@@ -43,6 +45,24 @@ def plant(w):
             put(f, t if h == "include/game.h" else t.replace('#include "common.h"', f'#include "common.h"\n#include "{h.split("/")[-1]}"', 1))
 
 
+def own_reference(w):
+    """the snapshot's objects carry today's symbol names. A fixture object that names a symbol renamed since REV differs from it untouched, so its
+    reference is what the untouched tree compiles to; an object the snapshot still matches keeps the snapshot"""
+    o, ref = c.R.oracle, {}
+    snap_bytes, snap_path = o.baseline_bytes, o.baseline_path
+    for obj, rec in J.recs_of([F, CALLER, CALLER_H, OWN_H, *(k.split(":")[0] for k, _ in GOOD)]).items():
+        data, _, err = o.compile_obj(rec, None, tag=J.TAG)
+        if data is None:
+            c.stop(f"{obj} of the untouched tree does not compile: {err[:200]}")
+        if data != snap_bytes(obj):
+            ref[obj] = w.dir / "reference" / obj
+            ref[obj].parent.mkdir(parents=True, exist_ok=True)
+            ref[obj].write_bytes(data)
+    o.baseline_bytes = lambda obj: ref[obj].read_bytes() if obj in ref else snap_bytes(obj)
+    o.baseline_path = lambda obj: ref.get(obj) or snap_path(obj)
+    print("objects whose symbols were renamed since", REV, "compared with the untouched tree:", len(ref))
+
+
 def run(w, a):
     if a.proof:
         return proof(w, *a.proof)
@@ -78,11 +98,34 @@ def run(w, a):
     c.engine(w)
     base = c.read(w, F)
     out = str(w.dir / "st")
-    # the judge's four verdicts, each planted
+    # the judge's verdicts, each planted
     check("judge: the untouched text is IDENTICAL", set(verdicts().values()) == {"IDENTICAL"})
     check("judge: a changed constant is a DIFF", (v := edited("D_800CBD6D = 0x20;", "D_800CBD6D = 0x21;")) == {"DIFF"}, v)
     check("judge: a name clash is an ERR", (v := edited("void func_800CB1BC(Unkstruct_80126B58 *a0)\n", "s32 func_800CB1BC(); void func_800CB1BC(Unkstruct_80126B58 *a0)\n")) == {"ERR"}, v)
-    check("judge: a relocation against the neighbour is LINKED, not IDENTICAL", (v := edited("D_800CBD69 = 0xF0;\n        ", "(&D_800CBD68)[1] = 0xF0;\n        ")) == {"LINKED"}, v)
+    # a linked-only object against HEAD's own, planted: none, the same object, the baseline's (so the edit is new), one older than its source
+    neighbour = ("D_800CBD69 = 0xF0;\n        ", "(&D_800CBD68)[1] = 0xF0;\n        ")
+    J.HEAD_ROOT = head = w.dir / "head"
+    shutil.rmtree(head, ignore_errors=True)
+    check("judge: a linked-only object without HEAD's object is UNCHECKED", (v := edited(*neighbour)) == {"UNCHECKED"}, v)
+    objs = list(J.recs_of([F]))
+
+    def head_has(get, age=0):
+        """HEAD's build holds get(object), made `age` seconds before its source was written"""
+        for o in objs:
+            (head / o).parent.mkdir(parents=True, exist_ok=True)
+            (head / "made_from.c").write_text("")
+            (head / o).write_bytes(get(o))
+            (head / o).with_suffix(".d").write_text(f"{o}: made_from.c\n")
+            s = (head / "made_from.c").stat().st_mtime_ns - age * 10**9
+            os.utime(head / o, ns=(s, s))
+    head_has(lambda o: J.cand(w, o).read_bytes())
+    check("judge: a linked-only object that is HEAD's own is LINKED, not IDENTICAL", (v := edited(*neighbour)) == {"LINKED"}, v)
+    head_has(c.R.oracle.baseline_bytes)
+    check("judge: a relocation against the neighbour that HEAD does not have is NEW, and NEW fails", (v := edited(*neighbour)) == {"NEW"} and J.failed({"NEW": 1}), v)
+    head_has(c.R.oracle.baseline_bytes, 60)
+    check("judge: HEAD's object older than its source is no witness: UNCHECKED, and it fails", (v := edited(*neighbour)) == {"UNCHECKED"} and J.failed({"UNCHECKED": 1}), v)
+    J.HEAD_ROOT = None
+    own_reference(w)
     # plan, apply, blame, solve
     rows = plan.plan(w, keys("good.keys", GOOD), out, jobs=2)
     plan.apply(w)

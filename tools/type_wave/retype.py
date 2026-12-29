@@ -81,7 +81,7 @@ def run(w, name, decl, of, subs, show, jobs):
     for f, t in new.items():
         c.write(w, f, t)
     n = J.report(w, J.judge(w, J.recs_of(new), jobs))
-    if n.get("ERR") or n.get("DIFF"):
+    if J.failed(n):
         for f, t in old.items():
             c.write(w, f, t)
         print("put back: not every object holds")

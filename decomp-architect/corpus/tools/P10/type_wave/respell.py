@@ -590,7 +590,7 @@ def run(w, a):
         print("held", sum(len(u["ok"]) for u in us), "| did not", sum(len(u["bad"]) for u in us), "| files written", len(by))
         if by:                                                            # the search judged one body in two objects: now every object
             n = J.report(w, J.judge(w, J.recs_of(by), a.j))
-            rc = 1 if n.get("ERR") or n.get("DIFF") else 0
+            rc = 1 if J.failed(n) else 0
     with open(a.out, "w") as o:
         for u in us:
             o.write(json.dumps(u) + "\n")

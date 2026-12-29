@@ -13,7 +13,7 @@ attempts before a KEPT row (C0745). Nothing here writes the repo: a wave lands a
                                                     tree's texts as the next plan's start | everything since `tree` as a patch
     solve   --work W KEYS OUT --drop FILE           second attempt, site by site, for the keys in --drop; OUT feeds plan --keep
     respell --work W (--files FILE | --region R... --census D) --out OUT [--judge]    raw accesses through typed bases; --judge: what holds stays
-    judge   --work W [FILE...] [--fleet] [--object O...] [--blame OUT.tsv]    per object IDENTICAL / LINKED / DIFF / ERR
+    judge   --work W [FILE...] [--fleet] [--object O...] [--blame OUT.tsv]    per object IDENTICAL / LINKED (as HEAD) / NEW / DIFF / ERR
     global  --work W --name N --decl "T N[]" [--of BIN|HEADER...] [--sub OLD NEW]... [--show N]   one global, every declaration
     kept    --work W --census D --replay SPEC --tag TAG --out ROWS     KEPT rows, only where two spellings compile and DIFF today
     kept    --work W --reback [--causes TSV] [--write]                 KEPT macro sites whose base was retyped get their row again
@@ -21,7 +21,7 @@ attempts before a KEPT row (C0745). Nothing here writes the repo: a wave lands a
     open    --work W --census D --region R... --out OUT [--later TSV]  cast sites by region, source and end (KEPT, REINTERP, later, open)
     selftest --work W [--proof KEYS REV]            controls on a tree of a landed commit's parent | a landed plan's texts compared with REV
 
-Key lists: `file:function:variable<TAB>--type T[<TAB>hand]`. @FILE arguments are lists of files. rc 1: a DIFF, an ERR, a red gate."""
+Key lists: `file:function:variable<TAB>--type T[<TAB>hand]`. @FILE arguments are lists of files. rc 1: a DIFF, an ERR, a NEW, a red gate."""
 import argparse
 import pathlib
 import sys
