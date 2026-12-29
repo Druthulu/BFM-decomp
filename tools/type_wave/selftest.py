@@ -261,13 +261,18 @@ def idle_casts(w, check):
     goes = [("t((void *)p);", "t(p);"), ("w((u8 *)p, 1);", "w(p, 1);"), ("v((void *)(u8 *)p);", "v(p);"), ("l = (T *)p;", "l = p;"),
             ("if (l == (T *)p) t(l);", "if (l == p) t(l);"), ("return (T *)(p + 1);", "return p + 1;"), ("t(((s32 *)p));", "t(p);"),
             ("cb((void (*)(T *))me);", "cb(me);"), ("if (m) p->n[1] = (T *)p;", "if (m) p->n[1] = p;"), ("t((void *)same);", "t(same);"),
-            ("t((void *)((u8 *)p));", "t(p);"), ("v((void *)&table);", "v(&table);")]
+            ("t((void *)((u8 *)p));", "t(p);"), ("v((void *)&table);", "v(&table);"),
+            ("m = *(u8 *)q;", "m = *q;"), ("m = *(u8 *)&q[2];", "m = q[2];"), ("m = ((T *)p)->a;", "m = p->a;"), ("m = ((T *)&rec)->a;", "m = rec.a;"),
+            ("m = ((T *)(p + 1))->a;", "m = (p + 1)->a;"), ("m = ((T *)*pp)->a;", "m = (*pp)->a;"), ("m = (*(T **)&l)->a;", "m = l->a;"),
+            ("v((u8 *)q + 4);", "v(q + 4);"), ("m = q - (u8 *)(q + m);", "m = q - (q + m);"), ("old((T *)p);", "old(p);"), ("m = i((s32)(T *)p);", "m = i((s32)p);"),
+            ("m = AT((u8 *)q, 4);", "m = AT(q, 4);"), ("((void (*)(T *))me)(p);", "me(p);")]          # T24.c10: the operand's own type goes everywhere
     stays = [("v((u8 *)p + 4);", "arithmetic"), ("m = *(s8 *)q;", "read or called"), ("m = ((R *)p)->c;", "read or called"), ("m = ((s8 *)q)[1];", "read or called"),
              ("v((void *)m);", "from an int"), ("r((void *)p);", "two record types"), ("v((R *)p);", "two record types"), ("r((void *)(u8 *)p);", "two record types"), ("old((void *)p);", "no prototype"),
-             ("m = AT((u8 *)p, 4);", "argument of a macro"), ("m = i((s32)(u8 *)p);", "under another cast"), ("m = *(u8 *)q;", "read or called"),
+             ("m = AT((u8 *)p, 4);", "argument of a macro"), ("m = i((s32)(u8 *)p);", "under another cast"),
+             ("m = *(u8 *)cq;", "read or called"), ("m = *(volatile u8 *)q;", "read or called"),
              ("cb((void (*)(T *))other);", "converts"), ("v((void *)me);", "converts"), ("l = (T *)q;", "converts"), ("v((void *)cq);", "back")]
     head = head.replace("s32 b; } T;", "s32 b; void *n[2]; } T;")
-    body = lambda lines: "void other(R *);\nT *f(T *p, s32 m, u8 *q, Same *same, const u8 *cq) {\n T *l;\n" + "".join(f" {x}\n" for x in lines) + "}\n"
+    body = lambda lines: "void other(R *);\nT *f(T *p, s32 m, u8 *q, Same *same, const u8 *cq, T **pp) {\n T *l; T rec;\n" + "".join(f" {x}\n" for x in lines) + "}\n"
     c.put(top / "include/t.h", head)
     c.put(top / "src/ov_X/a.c", '#include "t.h"\n#include "b.h"\n')
     c.put(top / "src/ov_X/b.h", body([a for a, _ in goes] + [a for a, _ in stays]))

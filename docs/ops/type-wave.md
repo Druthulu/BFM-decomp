@@ -64,10 +64,11 @@ commands, allocators and frees, along every call and static table that still car
 
 ## Idle casts (3.45 T24)
 `plan` types sources, `respell` makes members; `idle` removes the `(void *)a0` that is left where a0's own type fits. A cast goes when its operand has the
-cast's type already, or when its place (argument of a prototyped callee, assignment target, return, comparison partner) has the operand's type or is a
+cast's type already, qualifiers included (then everywhere, also under a read, in arithmetic, under another cast and to a callee without a prototype; `*(T *)&e`
+becomes `e`, `((T *)&e)->m` becomes `e.m`; T24.c10), or when its place (argument of a prototyped callee, assignment target, return, comparison partner) has the operand's type or is a
 `void *` and the operand a data pointer. Types are host gcc's; casts of casts are judged by the innermost operand. Line numbers never move.
-- Never touched: under `*`, `[]`, `->`, in arithmetic, under another cast, in a macro's argument, to a callee without a prototype, on an int. The same type
-  under a read (`*(u16 *)&buf[2]`) changes nothing and stays too.
+- Never touched when the types differ: under `*`, `[]`, `->`, in arithmetic, under another cast, in a macro's argument, to a callee without a prototype. Never
+  on an int. `(u8 *)p` on a `const u8 *` or a `volatile u8 *` is another type.
 - `W/idle.wrong`: casts between two record types, also through a `void *`: one of the types is wrong. A reader's, never dropped. A typedef that only renames
   a record is the same type.
 - `W/idle.left`: every other cast with its reason and both types. `from an int` and `converts` name the source to type; run `idle` again after it.

@@ -1,9 +1,9 @@
 """type_wave idle: takes away the pointer casts that change nothing, and says of every other cast why it stays (T24.c6). `(T *)e` goes when its place
 still gets the type it needs without it, by the declarations host gcc sees:
-  (a) e is a T * already, or
+  (a) e is a T * already, qualifiers included: then everywhere, also under a read, in arithmetic, under another cast, to a callee without a prototype, or
   (b) the place (argument of a prototyped callee, assignment target, return, comparison partner) has e's own type, or is a void * and e is a data pointer.
-It stays under `*`, `[]`, `->`, in pointer arithmetic, under another cast, as an argument of a macro or of a callee without a prototype, and when e is no
-pointer. Casts of casts are judged as one, by the innermost operand. A cast between two record types stays too, also into a void *: one of the two is wrong, OUT.wrong lists it.
+With another type it stays under `*`, `[]`, `->`, in pointer arithmetic, under another cast, as an argument of a macro or of a callee without a prototype, and
+always when e is no pointer. Casts of casts are judged as one, by the innermost operand. A cast between two record types stays too, also into a void *: one of the two is wrong, OUT.wrong lists it.
 Types are gcc's (casts.probed), the shape of the place is read from the text. Then two checks put lines back: a conversion the compiler now makes that it
 did not make before (silent's scan of every .c file that reads the text), and with --judge an object that is not what it was.
 OUT: went|back (why), file, line, function, type to, type from, place, type of the place, what is cast. OUT.left: the same columns for every cast that
@@ -216,6 +216,11 @@ def split(params):
     return [x.strip() for x in out]
 
 
+def same(to, frm):
+    """the operand has exactly the cast's type, qualifiers included: the cast does nothing wherever it stands"""
+    return pointer(frm) and norm(to) == norm(frm)
+
+
 def verdict(to, frm, pl, k, slot):
     """(why the cast stays or "", type of the place) of one cast; slot: the type gcc gave for the place's expression"""
     if frm == "?":
@@ -280,7 +285,7 @@ def scan(root, f, includer, macros):
         pl, e, k, s2, b2 = pls[i]
         slot = "int0" if pl == "comparison" and re.fullmatch(r"\(*\s*(?:0|NULL)\s*\)*", e.strip()) else ty.get(len(ss) + i, "?")
         asked, inner, j, what = slot, [], i, one(text[a:b])
-        why, slot = verdict(to, ty.get(i, "?"), pl, k, asked)
+        why, slot = ("", slot) if same(to, ty.get(i, "?")) else verdict(to, ty.get(i, "?"), pl, k, asked)
         while why == "converts" and pl != "comparison" and (j := cast_in(*ss[j][1:3])) is not None:
             inner.append(j)
             if (v := verdict(ss[j][3], ty.get(j, "?"), pl, k, asked)[0]) in ("", "two record types"):
@@ -289,12 +294,44 @@ def scan(root, f, includer, macros):
     return [x._replace(inner=[out[j] for j in x.inner]) for x in out]
 
 
+def postfix_only(x):
+    """x binds at least as tight as `->`: a name, a call, members, or anything in parentheses"""
+    t = ";" + casts.blank(x)                                              # `;`: postfix() needs a character before its expression
+    return bool(re.fullmatch(r"[\w)\]]", t[-1:])) and "\n" not in x and postfix(t, len(t) - 1) == 1
+
+
+def bare(text, s, b, x):
+    """(start, end, new text) for an operand x of the cast's own type at s..b, where precedence counts: `*&e` is `e`, `(&e)->m` is `e.m`"""
+    t = casts.blank(text)
+    p, n = back(t, s), on(t, b)
+    e = x[1:].strip() if x[0] == "&" and postfix_only(x[1:].strip()) else None
+    y = x[1:-1].strip() if x[0] == "(" and opened(casts.blank(x), len(x) - 1) == 0 else ""
+    x = y if y and postfix_only(y) else x
+    if t[n:n + 2] == "->" or t[n] in "[(.":
+        if e and t[n:n + 2] == "->" and not re.search(r"[\n/]", text[b:n]):
+            return s, n + 2, e + "."
+        return s, b, x if postfix_only(x) else f"({x})"
+    if e and t[p] == "*" and not re.search(r"[\n/]", text[p:s]):
+        q, m = back(t, p), on(t, b)
+        after = t[on(t, m + 1):][:2]
+        if t[q] == "(" and t[m] == ")" and not word(t, back(t, q))[1] and t[back(t, q)] not in ")]" and (after == "->" or after[:1] in (".", "[")) \
+                and not re.search(r"[\n/]", text[q:p] + text[b:m]):          # `(*&e)->m`
+            return q, m + 1, e
+        return p, b, e
+    return s, b, (" " if text[s - 1] == x[0] and x[0] in "+-&" else "") + x
+
+
 def dropped(text, site):
     """(start, end, new text) without the cast and the parentheses only it needed; a cast that a line end or a comment cuts keeps them"""
     s, a, b, s2, b2 = site[-5:]
     if re.search(r"[\n/]", text[s:a]):
         return None
     x = text[a:b]
+    if same(site.to, site.frm) and not re.match(r"assignment|return|argument \d", site.place) and site.place != "comparison":
+        if re.search(r"[\n/]", text[s2:s] + text[b:b2]):
+            s2, b2 = s, b
+        s, b, x = bare(text, s2, b2, x)
+        return s, b, (" " if text[s - 1].isalnum() and (x[0].isalnum() or x[0] == "_") else "") + x
     if site.place == "comparison" or re.search(r"[\n/]", text[s2:s] + text[b:b2]):
         return s, b, x
     t = casts.blank(x)
