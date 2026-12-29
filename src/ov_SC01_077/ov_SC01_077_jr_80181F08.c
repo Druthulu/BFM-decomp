@@ -52,27 +52,27 @@ void func_8017F240();                            /* extern */
 
 #include "common.h"
 
-void func_80181F08(s32 arg0)
+void func_80181F08(Unkstruct_801202A0 *arg0)
 {
     St801D9204 local = D_801D9204;
 
-    if ((u8)((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5E == 5) {
+    if ((u8)arg0->unk5C.h.unk5E == 5) {
         guess_StartPadVibration(&D_80062BDC);
     }
-    if (CAST_WIDTH(u16, arg0, 0x5E) == 0x1F) {
+    if (arg0->unk5C.h.unk5E == 0x1F) {
         func_8018301C(arg0);
         return;
     }
-    ((Unkstruct_801202A0 *)arg0)->unkC1 = 0;
+    arg0->unkC1 = 0;
     func_8012E9C0(arg0);
-    ((Unkstruct_801202A0 *)arg0)->unk76 = CAST_SIGN(u16, arg0, 0x76) - CAST_SIGN(u16, arg0, 0x60);
-    ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C &= 0xFFFE;
-    ((Unkstruct_8001C9D0 *)*(s32 *)(arg0 + 0x20))->head.unk10.m.vy = (((Unkstruct_801202A0 *)arg0)->unk5C.h.unk62 + 0x800) & 0xFFF;
+    arg0->unk76 = (u16)arg0->unk76 - (u16)arg0->unk5C.h.unk60;
+    arg0->unk5C.h.unk5C &= 0xFFFE;
+    arg0->unk20.m->head.unk10.m.vy = (arg0->unk5C.h.unk62 + 0x800) & 0xFFF;
     guess_UpdateActorModelMatrix(arg0);
     guess_ClearVelocityAndSetGravity(arg0);
-    ((Unkstruct_801202A0 *)arg0)->unk2 = 3;
+    arg0->unk2 = 3;
     guess_SpawnActorType1C(arg0, 0);
-    switch ((u8)((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5E) {
+    switch ((u8)arg0->unk5C.h.unk5E) {
     case 13:
         func_80182254(arg0);
         return;
@@ -92,15 +92,15 @@ void func_80181F08(s32 arg0)
         func_801822E4(arg0);
         return;
     case 15:
-        if (((Unkstruct_801202A0 *)arg0)->unk76 > 0) {
+        if (arg0->unk76 > 0) {
             func_801827A4(arg0);
             return;
         }
         break;
     default:
-        if (((Unkstruct_801202A0 *)arg0)->unk76 > 0) {
-            ((Unkstruct_801202A0 *)arg0)->unk34 = 0;
-            ((Unkstruct_801202A0 *)arg0)->unk1C = 0x10;
+        if (arg0->unk76 > 0) {
+            arg0->unk34 = 0;
+            arg0->unk1C = 0x10;
             guess_StartActorSequence(arg0, D_801B02A8);
             return;
         }

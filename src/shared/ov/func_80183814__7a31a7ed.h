@@ -37,7 +37,7 @@ void func_80183814(Unkstruct_80126B58 *a0_) {
     }
     func_801839C4(a0);
     func_80183BA4(a0);
-    func_80183C9C((s32)a0);
+    func_80183C9C(a0);
     if ((u32)(a0->unkC.i.hi.u - 1) < 0xEFF) {
         guess_g_BackgroundLayerPriority[0] = 0x7FFF;
     }

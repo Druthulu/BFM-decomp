@@ -1,8 +1,8 @@
 /* gives the sprite its image, by +0x2E one way or the other, and the matrix in +0x30. The including site defines SHARED_FN. */
-void SHARED_FN(Unkstruct_8011D030 *a0) {
-    Unkstruct_800B5BD8 *spr = a0->unk20.s;
+void SHARED_FN(Unkstruct_8011DB30 *a0) {
+    Unkstruct_800B5BD8 *spr = a0->unk20.spr;
 
-    if ((s16)a0->unk2C.i.hi == 0) {
+    if (a0->unk2C.i.hi.s == 0) {
         func_8001CB6C(spr, (s32)engData_80190EF8, 0x3C0, 0xA0);
     } else {
         func_8001CC3C(spr, engData_80190EF8, 0x3C0, 0xA0);

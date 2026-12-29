@@ -63,14 +63,14 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-s32 func_8017CEC4(u8 *a0) {
-    if (--(((Dst *)a0)->unk28) == -1) {
+s32 func_8017CEC4(Dst *a0) {
+    if (--(a0->unk28) == -1) {
         guess_RequestSound(0x1C, 0);
         func_8001BFD0();
         guess_RequestSound(0x1D, 0);
         func_800D0C48(1);
         func_8017EB28();
-        ((Dst *)a0)->unk15 += 1;
+        a0->unk15 += 1;
     }
     return 0;
 }
@@ -200,14 +200,14 @@ extern s16 D_801826A0;
 extern s16 D_801826A2;
 extern s16 D_801826A4;
 
-void func_8017D428(s32 param_1)
+void func_8017D428(Unkstruct_80126948 *param_1)
 {
-    CAST_ALIAS(s32, param_1, 0x3C) = D_80182698;
-    CAST_ALIAS(s32, param_1, 0x40) = D_8018269A;
-    CAST_ALIAS(s32, param_1, 0x44) = D_8018269C;
-    CAST_ALIAS(s32, param_1, 0x48) = D_801826A0;
-    CAST_ALIAS(s32, param_1, 0x4C) = D_801826A2;
-    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk50 = D_801826A4;
+    CAST_ALIAS(s32, (u8 *)param_1, 0x3C) = D_80182698;
+    CAST_ALIAS(s32, (u8 *)param_1, 0x40) = D_8018269A;
+    CAST_ALIAS(s32, (u8 *)param_1, 0x44) = D_8018269C;
+    CAST_ALIAS(s32, (u8 *)param_1, 0x48) = D_801826A0;
+    CAST_ALIAS(s32, (u8 *)param_1, 0x4C) = D_801826A2;
+    param_1->unk3C.w.unk50 = D_801826A4;
 }
 
 
@@ -267,9 +267,9 @@ void func_8017D490(void)
     s32 *r1;
     s32 *r2;
     s32 *r3;
-    u8 *p;
+    Unkstruct_80126948 *p;
 
-    p = ((u8 *)guess_g_MainCamera);
+    p = guess_g_MainCamera;
     v = func_800149E0(0);
     if ((engData_801A585C < 0xE) && (v & 0x840)) {
         func_800D1724((s32)D_8018263C);
@@ -280,7 +280,7 @@ void func_8017D490(void)
     case 0:
         q0 = &D_801A5724;
         q1 = &D_801A572C;
-        ((Unkstruct_80126948 *)p)->unk8.v0.unk8 = 0x190;
+        p->unk8.v0.unk8 = 0x190;
         D_801A5718 = 0xFB550000;
         D_801A571C = 0xFAC10000;
         *q0 = 0x4C8;
@@ -709,7 +709,7 @@ void func_8017E3A0(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, s32 arg5)
     extern u8 *D_800A5E60;
 
     u8 *prim;
-    u8 *fl;
+    Unkstruct_8012956C *fl;
     u32 *q;
     u32 *addrw;
     u32 v1;
@@ -718,7 +718,7 @@ void func_8017E3A0(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, s32 arg5)
     volatile s32 pad;
 
     prim = D_800A5E60;
-    fl = ((u8 *)guess_g_RenderWork);
+    fl = guess_g_RenderWork;
     prim[3] = 4;
     prim[7] = 0x50;
     if (arg5 == 0) {
@@ -741,9 +741,9 @@ void func_8017E3A0(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, s32 arg5)
     ((Unkstruct_8017E3A0 *)prim)->unk8.h.lo = a0;
     ((Unkstruct_8017E3A0 *)prim)->unk10.h.lo = a2;
     ((Unkstruct_8017E3A0 *)prim)->unk10.h.hi = a3;
-    ((Unkstruct_8017E3A0 *)prim)->unk0 = (((Unkstruct_8017E3A0 *)prim)->unk0 & mhi) | (*(u32 *)&D_800AA608[((Unkstruct_8012956C *)fl)->unkA3D2 << 14] & mlo);
+    ((Unkstruct_8017E3A0 *)prim)->unk0 = (((Unkstruct_8017E3A0 *)prim)->unk0 & mhi) | (*(u32 *)&D_800AA608[fl->unkA3D2 << 14] & mlo);
     q = (u32 *)D_800AA608;
-    addrw = (u32 *)((s32)q + (((Unkstruct_8012956C *)fl)->unkA3D2 << 14));
+    addrw = (u32 *)((s32)q + (fl->unkA3D2 << 14));
     v1 = (u32)prim & mlo;
     val = *addrw;
     D_800A5E60 = (prim += 20);

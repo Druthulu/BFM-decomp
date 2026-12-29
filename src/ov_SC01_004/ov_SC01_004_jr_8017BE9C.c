@@ -154,26 +154,26 @@ void func_8017D1B4(void) {
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-    void func_8017D234(void *a0) {
-        func_8017D254((s32)a0);
+    void func_8017D234(Unkstruct_80126948 *a0) {
+        func_8017D254(a0);
     }
 
 
-void func_8017D254(s32 param_1) {
+void func_8017D254(Unkstruct_80126948 *param_1) {
     u8 t;
     s32 pad[12];
 
     if (guess_GetPadPressed(&guess_g_PlayerActor) & 3) {
-        t = (((Unkstruct_80126948 *)param_1)->unk5 + 1) & 1;
-        ((Unkstruct_80126948 *)param_1)->unk5 = t;
-        ((Unkstruct_80126948 *)param_1)->unk14.v0.unk14 = D_80182E10[t];
+        t = (param_1->unk5 + 1) & 1;
+        param_1->unk5 = t;
+        param_1->unk14.v0.unk14 = D_80182E10[t];
     }
-    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk3C = -0xBE;
-    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk40 = -0xB0;
-    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk44 = 0x644;
-    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk48 = -0x82;
-    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk4C = -0xE8;
-    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk50 = 0x51A;
+    param_1->unk3C.w.unk3C = -0xBE;
+    param_1->unk3C.w.unk40 = -0xB0;
+    param_1->unk3C.w.unk44 = 0x644;
+    param_1->unk3C.w.unk48 = -0x82;
+    param_1->unk3C.w.unk4C = -0xE8;
+    param_1->unk3C.w.unk50 = 0x51A;
 }
 
 

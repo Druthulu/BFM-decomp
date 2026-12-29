@@ -451,7 +451,7 @@ extern s32 func_80181CFC(s32, s32);
 extern void func_80181DCC(s32);
 extern s32 func_80181F34(void);
 extern s32 func_80181F88(void *, s32, s32, s32);
-extern s32 func_80182574(Unkstruct_801202A0 *, SVECTOR *, s32);
+extern s32 func_80182574(Unkstruct_8011DB30 *, SVECTOR *, s32);
 extern s32 func_801826C8(s32, s32);
 extern void func_801827A0(s32);
 extern s32 D_80188F64(void *);

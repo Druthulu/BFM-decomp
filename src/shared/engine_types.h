@@ -85,7 +85,7 @@ typedef struct S8014C010 S_8014AD30;
 
 
 
-typedef Unkstruct_80126B58 SubED80;
+
 
 
 
@@ -403,17 +403,17 @@ typedef struct
     s32 f20;
   } Desc;
 /* T17.c20: Ent_801202A0 (x +0x6, z +0xE, state +0xC1 of the actor slot) folded into Unkstruct_801202A0 (func_8014A738.h). */
-typedef Unkstruct_8011D030 Ent_8017BFE0;
-typedef Unkstruct_8011D030 Ent_8017BFE0_8017BFE0;
-typedef Unkstruct_8011D030 Ent_8017BFE0_8017CDF8;
-typedef Unkstruct_8011D030 Ent_8017BFE0_8017CEC0;
-typedef Unkstruct_8011D030 Ent_8017BFE0_8017D0BC;
-typedef Unkstruct_8011D030 Ent_8017BFE0_8017D1D0;
-typedef Unkstruct_8011D030 Ent_8017BFE0_8017DCD8;
-typedef Unkstruct_8011D030 Ent_8017BFE0_8017DFF4;
-typedef Unkstruct_8011D030 Ent_8017BFE0_8017E1B8;
-typedef Unkstruct_8011D030 Ent_8017BFE0_8017FFB0;
-typedef Unkstruct_8011D030 Ent_8017BFE0_80182110;
+
+
+
+
+
+
+
+
+
+
+
 typedef Ent_8017D6EC Ent_8017D6EC_8017F5F8;
 typedef Unkstruct_801202A0 Ent_8017FD58_8017D6B8;
 typedef Unkstruct_801202A0 Ent_8017FD58_8017D9A0;
@@ -1428,10 +1428,10 @@ typedef PrimTag W_S40_8018B238_80188778;
 typedef Pair16 Work_8017E550;
 typedef Pair16 Work_8017E878;
 typedef struct S8012C658 buf_801873B0;
-typedef struct {
-    void (*fn)(void *);
-    u8 unk4[0x14];
-} S_801C7808_Entry;
+
+
+
+
 typedef struct {
     void (*fn[3])(void *);
 } Tbl_801E6CA4;

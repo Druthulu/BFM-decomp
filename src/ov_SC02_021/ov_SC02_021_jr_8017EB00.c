@@ -11,7 +11,7 @@ extern s32 guess_TestGameFlag(s32);
 extern s32 guess_TestGameFlag(s32 arg);
 
 
-void func_8017EB00(s32 arg0) {
+void func_8017EB00(Unkstruct_801202A0 *arg0) {
     s32 ret;
     s32 ret2;
     s32 var;
@@ -55,7 +55,7 @@ void func_8017EB00(s32 arg0) {
             return;
         }
         if (p[3] >= -159) {
-            func_8017ECFC((void *)arg0);
+            func_8017ECFC(arg0);
         }
         break;
     case 3:
@@ -78,7 +78,7 @@ void func_8017EB00(s32 arg0) {
             return;
         }
         if (p[3] < -32) {
-            func_8017ECFC((void *)arg0);
+            func_8017ECFC(arg0);
         }
         break;
     case 5:

@@ -309,6 +309,6 @@ extern int func_8017C338(SVECTOR *, SVECTOR *, SVECTOR *, int);
 extern void func_8017C530(SVECTOR *, SVECTOR *);
 extern void func_8017D670(Unkstruct_80126B58 *);
 extern void func_8017D804(Unkstruct_80126B58 *);
-extern void func_8017D9C4(void *);
+extern void func_8017D9C4(Unkstruct_801202A0 *);
 
 #endif

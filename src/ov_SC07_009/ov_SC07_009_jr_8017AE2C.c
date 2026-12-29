@@ -355,18 +355,18 @@ void func_8017D304(void) {
 #undef SHARED_FN
 
 
-void func_8017D374(int param_1) {
+void func_8017D374(Unkstruct_80126948 *param_1) {
     func_8017D39C(param_1, &D_801274E8, &D_801274E8 + 4);
 }
 
 
-void func_8017D39C(int param_1, short *param_2, short *param_3) {
-    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk48 = param_3[0];
-    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk4C = param_3[1];
-    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk50 = param_3[2];
-    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk3C = param_2[0];
-    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk40 = param_2[1];
-    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk44 = param_2[2];
+void func_8017D39C(Unkstruct_80126948 *param_1, short *param_2, short *param_3) {
+    param_1->unk3C.w.unk48 = param_3[0];
+    param_1->unk3C.w.unk4C = param_3[1];
+    param_1->unk3C.w.unk50 = param_3[2];
+    param_1->unk3C.w.unk3C = param_2[0];
+    param_1->unk3C.w.unk40 = param_2[1];
+    param_1->unk3C.w.unk44 = param_2[2];
 }
 
 s32 func_8017D3E4(void) {
@@ -376,14 +376,14 @@ s32 func_8017D3E4(void) {
 
 extern s32 guess_TestGameFlag(s32 arg);
 
-void func_8017D3EC(int param_1)
+void func_8017D3EC(Unkstruct_801202A0 *param_1)
 {
     if ((u8)guess_TestGameFlag(0x123) != 0 && (s16)func_8002AE60() == 0 &&
         ((s16)func_80014C54(0, 0, 0x800) != 0 || (s16)func_80014C54(0, 0, 0x40) != 0) &&
         func_800CF8B4() != 0) {
         func_800D1724((s32)&D_801817D8);
     }
-    D_8018199C[*(u16 *)(param_1 + 2)](param_1);
+    D_8018199C[param_1->unk2](param_1);
 }
 
 #define SHARED_FN func_8017D4AC
@@ -392,7 +392,7 @@ void func_8017D3EC(int param_1)
 
 void func_8017D4CC(s32 a0) {
     extern void (*D_8018187C[])(void);
-    func_8017D980((s32)D_8018187C);
+    func_8017D980((Src_80017930 *)D_8018187C);
     func_8012AD50((void *)a0);
 }
 
@@ -441,7 +441,7 @@ void func_8017D5EC(s32 a0) {
 
     result = guess_TickWaitTimer(a0);
     if (result != 0) {
-        func_8017D980((s32 *)&D_801818C4);
+        func_8017D980((Src_80017930 *)&D_801818C4);
         func_8012AD50((void *)a0);
     }
 }
@@ -483,7 +483,7 @@ void func_8017D718(s32 a0) {
 
     result = guess_TickWaitTimer(a0);
     if (result != 0) {
-        func_8017D980((s32 *)&D_8018190C);
+        func_8017D980((Src_80017930 *)&D_8018190C);
         func_8012AD50((void *)a0);
     }
 }
@@ -533,7 +533,7 @@ void func_8017D844(s32 a0) {
 
     result = guess_TickWaitTimer(a0);
     if (result != 0) {
-        func_8017D980((s32 *)&D_80181954);
+        func_8017D980((Src_80017930 *)&D_80181954);
         func_8012AD50((void *)a0);
     }
 }
@@ -571,11 +571,11 @@ void func_8017D924(s32 arg0) {
 #include "../shared/multi/cls_767854057419.h"
 #undef SHARED_FN
 
-void func_8017D980(s32 *a0) {
-        ((Src_80017930 *)a0)->unk30.v1.unk0 = 0;
-        ((Src_80017930 *)a0)->unk30.v1.unk4 = 0;
-        ((Src_80017930 *)a0)->unk30.v1.unk8 = 0;
-        ((Src_80017930 *)a0)->unk30.v1.unkC = 0;
+void func_8017D980(Src_80017930 *a0) {
+        a0->unk30.v1.unk0 = 0;
+        a0->unk30.v1.unk4 = 0;
+        a0->unk30.v1.unk8 = 0;
+        a0->unk30.v1.unkC = 0;
     }
 
 s32 func_8017D994(s32 *arg0) {
@@ -646,38 +646,38 @@ void func_8017DB34(void)
     D_800B9AB8[0] = (short)(iVar2 >> 12);
 }
 
-void func_8017DB80(void *a0) {
-    if (*(s16 *)((s32)a0 + 0x70) == 0) {
-        D_801819EC[*(u16 *)((s32)a0 + 0x2)]();
+void func_8017DB80(Unkstruct_801202A0 *a0) {
+    if (a0->unk70 == 0) {
+        D_801819EC[a0->unk2]();
     }
 }
 
-void func_8017DBCC(s32 param_1) {
-    s32 v0;
+void func_8017DBCC(Unkstruct_801202A0 *param_1) {
+    Unkstruct_800B5BD8 *v0;
 
-    v0 = ((s32 (*)(void))guess_AllocSpriteObjectHigh)();
-    ((Unkstruct_801202A0 *)param_1)->unk20.p = v0;
+    v0 = guess_AllocSpriteObjectHigh();
+    param_1->unk20.s = v0;
     if (v0 != 0) {
         func_8001CB6C((u8 *)v0, (s32)D_801819F4, 0x1E8, 0x190);
-        ((Unkstruct_800B5BD8 *)v0)->head.unk24.b.unk27.u = 0x3C;
-        ((Unkstruct_800B5BD8 *)v0)->head.unk18.w.unk1A.u = 0x2000;
-        ((Unkstruct_800B5BD8 *)v0)->head.unk18.w.unk18.u = 0x2000;
-        ((Unkstruct_801202A0 *)param_1)->unkFC.h = 0;
+        v0->head.unk24.b.unk27.u = 0x3C;
+        v0->head.unk18.w.unk1A.u = 0x2000;
+        v0->head.unk18.w.unk18.u = 0x2000;
+        param_1->unkFC.h = 0;
         func_8012AD50((void *)param_1);
     }
 }
 
-void func_8017DC40(s32 param_1)
+void func_8017DC40(Unkstruct_801202A0 *param_1)
 {
     void *p;
 
-    p = &D_80181A00[((Unkstruct_801202A0 *)param_1)->unkFC.h * 8];
+    p = &D_80181A00[param_1->unkFC.h * 8];
     if (*(s16 *)p == 0) {
         p = D_80181A00;
-        ((Unkstruct_801202A0 *)param_1)->unkFC.h = 0;
+        param_1->unkFC.h = 0;
     }
     MoveImage(p, 0x1E8, 0x190);
-    ((Unkstruct_801202A0 *)param_1)->unkFC.h = CAST_SIGN(u16, param_1, 0xFC) + 1;
+    param_1->unkFC.h = (u16)param_1->unkFC.h + 1;
 }
 
 #define SHARED_FN func_8017DCA8

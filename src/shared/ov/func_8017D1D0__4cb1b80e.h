@@ -1,6 +1,6 @@
 /* func_8017D1D0 — shared body (overlay slot 0x80128158, h_exact 4cb1b80e). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8017D1D0(Ent_8017BFE0_8017D1D0 *param_1)
+void func_8017D1D0(Unkstruct_8011D030 *param_1)
 {
     s32 t;
 

@@ -501,7 +501,7 @@ typedef struct Unkstruct_8011DB30 {
         PairSeqCur_80128D60 seq;
     } unk24;
     /* 0x002c */ union {
-        union { s32 s; u32 u; } val; void *p; /* p: effect handle (md_SC07_004 func_801ACA88; T22.c93) */
+        union { s32 s; u32 u; } val; void *p; struct Unkstruct_801202A0 *a; struct Unkstruct_8011DB30 *fx; /* p: effect handle (md_SC07_004 func_801ACA88; T22.c93); a: owner actor (ov_SC02_005 func_8018B554), fx: head of an effect chain (ov_SC02_026 func_80182CE4; T24.c2) */
         struct { union { u16 u; s16 s; } lo; union { u16 u; s16 s; } hi; } i;
     } unk2C;
     /* 0x0030 */ union {
@@ -3135,9 +3135,9 @@ typedef Src_80016C28 Unkstruct_80189FF0; /* size = 0x34 */
 typedef Src_80016C28 Unkstruct_8018AC00; /* size = 0x34 */
 
 
-typedef struct {
+typedef struct Unkstruct_8017E634 {
     /* Unkstruct_06b85f92: P3.40 T3 band rank 1159; 15 TNC sites in 1 bodies; struct map 15 sites; restruct.py --decide-band */
-    /* 0x0000 */ u8 pad0[0x4];
+    /* 0x0000 */ void (*fn)(struct Unkstruct_8017E634 *); /* the task's step, called with its slot; 0 = free */
     /* 0x0004 */ u16 unk4;
     /* 0x0006 */ union {
         u16 u;
@@ -3150,8 +3150,8 @@ typedef struct {
     /* 0x000a */ union { u16 u; s16 s; } unkA;
     /* 0x000c */ u16 unkC;
     /* 0x000e */ s16 unkE;
-    /* 0x0010 */ s32 unk10;
-} Unkstruct_8017E634; /* size = 0x14 */
+    /* 0x0010 */ s32 unk10; u8 pad14[0x4];
+} Unkstruct_8017E634; /* size = 0x18 */
 
 
 

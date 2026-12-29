@@ -889,7 +889,7 @@ void func_801820B4(int param_1)
  *   0x30 s32   suppress flag
  */
 
-void func_80182110(Ent_8017BFE0_80182110 *param_1)
+void func_80182110(Unkstruct_8011D030 *param_1)
 {
     s32 t;
 
@@ -904,7 +904,7 @@ void func_80182110(Ent_8017BFE0_80182110 *param_1)
         param_1->unk1C.s = 0;
         param_1->unk2.u = param_1->unk2.u + 1;
     }
-    ((void (*)(Ent_8017BFE0_80182110 *))func_80182348)(param_1);
+    ((void (*)(Unkstruct_8011D030 *))func_80182348)(param_1);
 }
 
 
