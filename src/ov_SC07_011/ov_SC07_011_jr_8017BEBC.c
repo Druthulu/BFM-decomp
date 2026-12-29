@@ -6,29 +6,10 @@
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
 /* canonical (sibling): u8[] — cast (s32*) at use */
-extern struct S8012C658 *D_801274CC;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #define SHARED_FN func_8017BEBC
 #include "../shared/ov/model_parts_draw.h"
 #undef SHARED_FN
-
-extern struct S8012C658 *D_801274C8;
-extern struct S8012C658 *D_801274CC;
 
 void func_8017CD9C()
 {
@@ -40,9 +21,6 @@ void func_8017CD9C()
     }
 }
 
-extern struct S8012C658 *D_801274C8;
-extern struct S8012C658 *D_801274CC;
-
 void func_8017CDD8()
 {
     D_801274C8 = D_80189DF4;
@@ -52,10 +30,6 @@ void func_8017CDD8()
         *p |= 0x50000000;
     }
 }
-
-
-extern struct S8012C658 *D_801274C8;
-extern struct S8012C658 *D_801274CC;
 
 void func_8017CE14(void)
 {

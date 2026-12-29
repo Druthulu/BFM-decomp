@@ -211,8 +211,6 @@ extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv
 
 void func_80180DC8(void) {
 
-    extern struct S8012C658 *D_801274C8;
-    extern struct S8012C658 *D_801274CC;
     D_801274C8 = D_8018EB90;
     D_801274CC = D_8018EC1C;
     func_80181774(1);

@@ -40,9 +40,6 @@ extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv
 
 #include "common.h"
 
-extern struct S8012C658 *D_801274C8;
-extern struct S8012C658 *D_801274CC;
-
 #define SHARED_FN func_8017CD9C
 #define SHARED_SLOT D_801911DC
 #define SHARED_SLOT_B D_801912F4
@@ -54,9 +51,6 @@ extern struct S8012C658 *D_801274CC;
 #undef SHARED_FN
 
 extern s16 guess_g_BackgroundLayerPriority[]; // Names ledger: config/names.tsv guess_g_BackgroundLayerPriority
-extern struct S8012C658 *D_801274C8;
-extern struct S8012C658 *D_801274CC;
-
 
 void func_8017CDE4(void)
 {

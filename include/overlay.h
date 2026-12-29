@@ -815,6 +815,7 @@ extern s32 guess_DistSqToPlayer(Unkstruct_801202A0 *);
 extern s32 func_8012BDBC(Unkstruct_801202A0 *, s32);
 extern s32 guess_DistSqXZToPoint(Unkstruct_801202A0 *, SVECTOR *);
 extern s32 func_8012BF10(Unkstruct_801202A0 *, s32);
+extern s32 func_8012C044(Unkstruct_801202A0 *);
 extern s32 func_8012C0EC(Unkstruct_801202A0 *);
 extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern Unkstruct_8001C9D0 *guess_AllocModelObject(void);

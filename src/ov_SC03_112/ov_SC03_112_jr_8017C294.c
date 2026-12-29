@@ -1027,9 +1027,6 @@ s32 func_8017F998(u32 a0v)
      * the beqz delay slot, and the 0 the caller sees is the sltiu result. */
 }
 
-
-extern s32 func_8012C044(Unkstruct_801202A0 *);
-
 void func_8017FA44(s32 a0) {
     s32 *s0 = (s32 *)a0;
     u32 v0;
@@ -1856,9 +1853,6 @@ s32 func_80180E84(s32 a0, s32 a1) {
 #define SHARED_FN func_80180FC0
 #include "../shared/ov/cls_7d23846950fc.h"
 #undef SHARED_FN
-
-
-extern s32 func_8012C044(Unkstruct_801202A0 *);
 
 void func_80181054(void *a0)
 {

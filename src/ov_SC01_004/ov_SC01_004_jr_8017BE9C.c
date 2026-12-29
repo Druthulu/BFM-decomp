@@ -471,7 +471,6 @@ void func_8017D758(void) {
 
 void func_8017D964(void) {
 
-    extern u32 *guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
     extern s16 xf168c(s32 a0) __asm__("guess_GetMenuPanelCursorIndex");
 
     s32 pad[2];
@@ -518,7 +517,6 @@ void func_8017D964(void) {
 
 
 void func_8017DAB4(void) {
-    extern u32 *guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
 
     u16 idx;
     s32 pad[2];

@@ -1327,8 +1327,6 @@ s32 func_801887DC(s32 a0, s16 a1, s16 a2) {
 
 #include "../shared/ov/func_80188990.h"
 
-extern s32 func_80143970(Unkstruct_801202A0 *);
-
 void func_80188C8C(s32 arg0)
 {
     s32 s0;

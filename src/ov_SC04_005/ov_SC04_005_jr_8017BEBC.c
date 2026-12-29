@@ -285,8 +285,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 void func_8017EA94(void)
 {
 
-    extern struct S8012C658 *D_801274C8;
-    extern struct S8012C658 *D_801274CC;
     D_8011F9C4 = 1;
     guess_SetGameFlag(0xCE, 1);
     func_800291F0(4, 0xCE);
@@ -295,9 +293,6 @@ void func_8017EA94(void)
     D_801274CC = D_8018BE50;
     func_8017F1E0(0);
 }
-
-extern struct S8012C658 *D_801274C8;
-extern struct S8012C658 *D_801274CC;
 
 void func_8017EB04(void)
 {

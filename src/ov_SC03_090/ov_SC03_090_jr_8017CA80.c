@@ -225,8 +225,6 @@ void func_80180E88(void)
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern struct S8012C658 *D_801274C8;
-    extern struct S8012C658 *D_801274CC;
     D_801274C8 = D_8018FCD0;
     D_801274CC = D_8018FDD4;
     func_80181ED0(4);

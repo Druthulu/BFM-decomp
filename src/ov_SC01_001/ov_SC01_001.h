@@ -45,9 +45,7 @@ extern s32 D_801151D8;
 extern u8 D_80115214;
 extern s16 guess_g_CameraRelativeYaw; // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
 extern s16 D_801152BA;
-extern Cursor_8013A9B4 D_8011DA80[2];
 extern void *D_8011DB24;
-extern Unkstruct_8011DB30 D_8011DB30[];
 extern s16 D_8011F9C8;
 extern Ent_80164930_80164930 D_8011F9D0[];
 extern s16 D_80126942;
@@ -607,7 +605,6 @@ extern s32 func_8012A048(Unkstruct_80126948 *, s32, u8);
 extern void func_8012A100(s8);
 extern s32 guess_YawToPoint(HiLo32 *, SVECTOR *);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *);
-extern s32 func_8012C044(Unkstruct_801202A0 *);
 extern s32 func_8012C098(Unkstruct_801202A0 *);
 extern void guess_FreeActor(Unkstruct_801202A0 *);
 extern s32 func_8012CC64(s32, s32);

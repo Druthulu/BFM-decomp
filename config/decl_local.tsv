@@ -16,7 +16,7 @@ game	func_800D02D0	func	compile	src/ov_SC01_077/ov_SC01_077_jr_80154C24.c:62: co
 game	guess_BcdToDigitCodes	func	def-conflict	src/resident/resident_jr_800D128C.c:1787: argument `val' doesn't match prototype
 game	guess_g_MenuStep	data	asm	src/ov_MAIN_012/ov_MAIN_012_jr_8013F350.c: func_80141A60: li $3,0x0000fff8 # 65528 -> li $4,0x0000fff8 # 65528
 overlay	func_8012C098	func	compile	src/ov_SC01_077/ov_SC01_077_jr_80182268.c:69: too few arguments to function `func_8012C098'
-overlay	func_8012DEB8	func	compile	src/ov_SC04_004/ov_SC04_004_jr_8017AE2C.c:1651: conflicting types for `func_8012DEB8'
+overlay	func_8012DEB8	func	compile	src/ov_SC04_004/ov_SC04_004_jr_8017AE2C.c:1646: conflicting types for `func_8012DEB8'
 overlay	guess_AddVelocityToPos	func	compile	src/ov_SC07_010/ov_SC07_010_jr_8017AE2C.c:2631: too few arguments to function `guess_AddVelocityToPos'
 overlay	guess_FreeActor	func	compile	src/ov_SC01_009/ov_SC01_009_jr_8018057C.c:1038: too few arguments to function `guess_FreeActor'
 overlay	guess_TickWaitTimer	func	compile	src/ov_SC02_031/ov_SC02_031_jr_8017AE2C.c:1839: too few arguments to function `guess_TickWaitTimer'
@@ -812,7 +812,7 @@ ov_SC04_004	func_80015954	func	def-conflict	src/ov_SC04_004/ov_SC04_004_jr_80173
 ov_SC04_004	func_800D0F8C	func	def-conflict	src/ov_SC04_004/ov_SC04_004_jr_80154C24.c: src/ov_SC04_004/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
 ov_SC04_004	func_800D27DC	func	def-conflict	src/ov_SC04_004/ov_SC04_004_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_004	func_800D29F8	func	def-conflict	src/ov_SC04_004/ov_SC04_004_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
-ov_SC04_004	func_8012DEB8	func	compile	src/ov_SC04_004/ov_SC04_004_jr_8017AE2C.c:1651: conflicting types for `func_8012DEB8'
+ov_SC04_004	func_8012DEB8	func	compile	src/ov_SC04_004/ov_SC04_004_jr_8017AE2C.c:1646: conflicting types for `func_8012DEB8'
 ov_SC04_004	guess_SpawnSmallObject	func	def-conflict	src/ov_SC04_004/ov_SC04_004_jr_8017AE2C.c: func_80182764: lh $2,14($16) -> lhu $2,14($16)
 ov_SC04_004	guess_TestGameFlag	func	def-conflict	src/ov_SC04_004/ov_SC04_004.c: src/ov_SC04_004/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
 ov_SC04_005	func_800132BC	func	def-conflict	src/ov_SC04_005/ov_SC04_005_jr_8013C98C.c: src/ov_SC04_005/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
@@ -1191,7 +1191,7 @@ ov_SC06_022	func_80015954	func	def-conflict	src/ov_SC06_022/ov_SC06_022_jr_80173
 ov_SC06_022	func_800D0F8C	func	def-conflict	src/ov_SC06_022/ov_SC06_022_jr_80154C24.c: src/ov_SC06_022/../shared/ov/func_80158638.h:3: conflicting types for `func_800D0F8C'
 ov_SC06_022	func_800D27DC	func	def-conflict	src/ov_SC06_022/ov_SC06_022_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_022	func_800D29F8	func	def-conflict	src/ov_SC06_022/ov_SC06_022_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
-ov_SC06_022	func_8017EFE0	func	def-conflict	src/ov_SC06_022/ov_SC06_022_jr_8017BEBC.c:480: too few arguments to function `func_8017EFE0'
+ov_SC06_022	func_8017EFE0	func	def-conflict	src/ov_SC06_022/ov_SC06_022_jr_8017BEBC.c:474: too few arguments to function `func_8017EFE0'
 ov_SC06_022	guess_SpawnSmallObject	func	def-conflict	src/ov_SC06_022/ov_SC06_022_jr_8012ACE0.c: func_80130740: sll $2,$2,16 -> andi $2,$2,0xffff
 ov_SC06_022	guess_TestGameFlag	func	def-conflict	src/ov_SC06_022/ov_SC06_022.c: src/ov_SC06_022/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
 ov_SC06_024	func_800139C8	func	def-conflict	src/ov_SC06_024/ov_SC06_024_jr_80154C24.c: src/ov_SC06_024/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'

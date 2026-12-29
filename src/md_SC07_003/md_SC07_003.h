@@ -126,7 +126,6 @@ extern s32 D_801F44C8;
 extern s32 D_801F44CC;
 extern s32 D_801F44D0;
 
-extern s32 func_80013478(HiLo32 *, SVECTOR *);
 extern void guess_ZeroMemory(void *, s32);
 extern void func_8001C97C(s32 *);
 extern void RotTransSV(s32, s32, void *);

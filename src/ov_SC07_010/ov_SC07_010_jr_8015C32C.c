@@ -4,10 +4,8 @@
 
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32  guess_TestGameFlag(s32 a0);
-extern void *memcpy(void *, const void *, u32);
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern void *memcpy(void *dst, const void *src, u32 n);
 extern s32 D_80127098;
 extern s32 D_80127094;
 extern s32 D_80127090;
@@ -169,8 +167,6 @@ extern s32 guess_TestGameFlag(s32);
 
 // @class: regalloc-order
 // @unstuck(P36): pinning a0->$s1 and buffer-ptr->$s0; body copy already matches
-extern void *memcpy(void *dst, const void *src, u32 n);
-
 
 #include "../shared/ov/func_8015D380.h"
 
@@ -1109,9 +1105,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 // @class: struct
 // @unstuck(P36): none — MATCH (unaligned 8-byte memcpy from global into stack buffer, then forward to callee)
-
-
-extern void *memcpy(void *dst, const void *src, u32 n);
 
 #include "../shared/ov/func_801634D8.h"
 

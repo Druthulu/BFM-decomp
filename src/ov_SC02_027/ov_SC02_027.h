@@ -40,9 +40,7 @@ extern u16 D_8011515E;
 extern u32 *guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
 extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 extern s16 guess_g_CameraRelativeYaw; // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
-extern Cursor_8013A9B4 D_8011DA80[2];
 extern void *D_8011DB24;
-extern Unkstruct_8011DB30 D_8011DB30[];
 extern s16 D_8011F9C8;
 extern Ent_80164930_80164930 D_8011F9D0[];
 extern s16 D_80126942;
@@ -538,7 +536,6 @@ extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *, s32);
 extern s32 func_8012BD14(Unkstruct_801202A0 *);
 extern s32 func_8012BD3C(Unkstruct_801202A0 *, s32, s32);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *);
-extern s32 func_8012C044(Unkstruct_801202A0 *);
 extern s32 func_8012C098(Unkstruct_801202A0 *);
 extern void guess_FreeActor(Unkstruct_801202A0 *);
 extern s32 func_8012CC1C(s32, s32);

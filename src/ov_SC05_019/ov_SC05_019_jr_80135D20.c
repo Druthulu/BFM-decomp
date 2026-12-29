@@ -218,7 +218,6 @@ s32 aF801376E8(int a0, DVECTOR *a1) __asm__("guess_OpenTextWindowCenteredAt");
 
 // @class: remat
 // @stuck: target CSEs &guess_g_TextBoxes once for load+call arg; force via local pointer
-extern struct S8013A0A4 guess_g_TextBoxes[]; // Names ledger: config/names.tsv guess_g_TextBoxes
 
 #include "../shared/ov/func_80137B80.h"
 
@@ -230,7 +229,6 @@ extern struct S8013A0A4 guess_g_TextBoxes[]; // Names ledger: config/names.tsv g
 // @stuck: none — MATCH (51 ins). Three globals stored/loaded around 3 calls; &guess_g_TextBoxes held in $s1, arg1 in $s0 across calls; return reloads global D_800A5E60.
 
 extern int D_800A5E60;
-extern struct S8013A0A4 guess_g_TextBoxes[]; // Names ledger: config/names.tsv guess_g_TextBoxes
 
 #include "../shared/ov/func_80137D08.h"
 

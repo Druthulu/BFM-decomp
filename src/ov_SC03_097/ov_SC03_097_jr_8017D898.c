@@ -46,8 +46,6 @@ extern s32 guess_TestGameFlag(s32);
 
 void func_8017E7B8(void)
 {
-    extern struct S8012C658 *D_801274C8;
-    extern struct S8012C658 *D_801274CC;
     D_801274C8 = D_8018A07C;
     D_801274CC = D_8018A108;
     func_8017F6D4(1);

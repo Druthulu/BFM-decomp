@@ -24,9 +24,6 @@ extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv
 
 #include "common.h"
 
-extern struct S8012C658 *D_801274C8;
-extern struct S8012C658 *D_801274CC;
-
 #define SHARED_FN func_8017CD9C
 #define SHARED_SLOT D_8018436C
 #define SHARED_SLOT_B D_801844AC
@@ -36,9 +33,6 @@ extern struct S8012C658 *D_801274CC;
 #undef SHARED_SLOT_B
 #undef SHARED_SLOT
 #undef SHARED_FN
-
-extern struct S8012C658 *D_801274C8;
-extern struct S8012C658 *D_801274CC;
 
 #define SHARED_FN func_8017CDE4
 #define SHARED_SLOT D_801844C0
@@ -53,9 +47,6 @@ extern struct S8012C658 *D_801274CC;
 
 #include "common.h"
 
-extern struct S8012C658 *D_801274C8;
-extern struct S8012C658 *D_801274CC;
-
 void func_8017CE2C(void)
 {
     func_8002931C(0x1A40000);
@@ -63,9 +54,6 @@ void func_8017CE2C(void)
     D_801274CC = D_80184650;
     func_8017DA88(2);
 }
-
-extern struct S8012C658 *D_801274C8;
-extern struct S8012C658 *D_801274CC;
 
 void func_8017CE74(void)
 {
@@ -76,9 +64,6 @@ void func_8017CE74(void)
     func_8017DA88(3);
 }
 
-extern struct S8012C658 *D_801274C8;
-extern struct S8012C658 *D_801274CC;
-
 void func_8017CEC4(void)
 {
     func_8002931C(0x1A40000);
@@ -87,9 +72,6 @@ void func_8017CEC4(void)
     D_801274CC = D_801846B4;
     func_8017DA88(3);
 }
-
-extern struct S8012C658 *D_801274C8;
-extern struct S8012C658 *D_801274CC;
 
 void func_8017CF18(void)
 {

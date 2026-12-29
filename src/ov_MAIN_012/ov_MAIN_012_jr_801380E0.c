@@ -4,10 +4,7 @@
 
 extern s32 guess_TestGameFlag(s32);
 /* canonical (sibling): u8[] — cast (s32*) at use */
-extern void *memcpy(void *, const void *, u32);
 extern s32 D_800A651C;
-extern void *memcpy(void *, const void *, u32);
-extern void *func_8005C324(int dst, int src, int n) __asm__("memcpy"); /* Phase-24: 0x8005C324 is named memcpy for overlays (whale needs it); keep the non-builtin C name here (else built-in codegen), emit via asm-label */
 
 extern s32 guess_TestGameFlag(s32 arg);
 
@@ -169,8 +166,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 #include "../shared/ov/func_8013A4C4.h"
 
-
-extern void *memcpy(void *, const void *, u32);
 #include "../shared/ov/func_8013A530.h"
 
 

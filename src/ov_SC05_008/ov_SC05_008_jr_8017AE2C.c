@@ -642,7 +642,6 @@ void func_8017DC50(s32 arg0, s32 arg1) {
     s32 c;
     s32 d;
     u16 a;
-    extern Unkstruct_8011DB30 D_8011DB30[];
 
     t0 = (u8 *)arg1;
     t1 = *(u16 **)(D_801864E4 + (arg0 << 2));

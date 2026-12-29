@@ -67,8 +67,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 
 void func_8017DE58(void)
 {
-    extern struct S8012C658 *D_801274C8;
-    extern struct S8012C658 *D_801274CC;
 
     D_801274C8 = D_801884D8;
     D_801274CC = D_801884EC;

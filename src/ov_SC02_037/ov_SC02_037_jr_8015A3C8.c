@@ -3,15 +3,12 @@
 #include "ov_SC02_037.h"
 
 extern s32 guess_TestGameFlag(s32);
-extern void *memcpy(void *, const void *, u32);
 extern u16 D_801270C0;
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern MATRIX D_800AE620;
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern void func_80015954(SVECTOR *a0, s32 a1);
-extern void *memcpy(void *, const void *, u32);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void *func_8005C324(int dst, int src, int n) __asm__("memcpy"); /* Phase-24: 0x8005C324 is named memcpy for overlays (whale needs it); keep the non-builtin C name here (else built-in codegen), emit via asm-label */
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 extern M2C_UNK func_800153CC(M2C_UNK, u16, M2C_UNK, M2C_UNK, s32, s32);
 extern s32 guess_TestGameFlag(s32 arg);
@@ -20,7 +17,6 @@ void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 void guess_FreeActor(Unkstruct_801202A0 *a0);
 s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
-extern void *memcpy(void *dst, const void *src, u32 n);
 extern s32 D_80127098;
 extern s32 D_80127094;
 extern s32 D_80127090;
@@ -423,8 +419,6 @@ void guess_SetMoveVector(Unkstruct_80126B58 *a0, s32 *a1);
 
 // @class: regalloc-order
 // @unstuck(P36): pinning a0->$s1 and buffer-ptr->$s0; body copy already matches
-extern void *memcpy(void *dst, const void *src, u32 n);
-
 
 #include "../shared/ov/func_8015D380.h"
 
@@ -1333,9 +1327,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 // @class: struct
 // @unstuck(P36): none — MATCH (unaligned 8-byte memcpy from global into stack buffer, then forward to callee)
 
-
-extern void *memcpy(void *dst, const void *src, u32 n);
-
 #include "../shared/ov/func_801634D8.h"
 
 
@@ -1354,7 +1345,6 @@ extern void *memcpy(void *dst, const void *src, u32 n);
 #include "../shared/ov/func_8016380C.h"
 
 extern void func_80015954(SVECTOR *a0, s32 a1);
-extern void *memcpy(void *, const void *, u32);
 #include "../shared/ov/func_801638A0.h"
 
 

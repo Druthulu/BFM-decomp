@@ -42,9 +42,7 @@ extern u32 *guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g
 extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 extern s32 D_801151D8;
 extern s16 guess_g_CameraRelativeYaw; // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
-extern Cursor_8013A9B4 D_8011DA80[2];
 extern void *D_8011DB24;
-extern Unkstruct_8011DB30 D_8011DB30[];
 extern s16 D_8011F9C8;
 extern Ent_80164930_80164930 D_8011F9D0[];
 extern s16 D_80126942;

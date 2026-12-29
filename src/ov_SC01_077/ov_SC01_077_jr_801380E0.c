@@ -22,13 +22,10 @@ s32 func_800CFBE8();                                /* extern */
 M2C_UNK func_8001534C(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_800153CC(M2C_UNK, u16, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 s32 func_8012A048(Unkstruct_80126948 *a0, s32 a1, u8 a2);
-extern void *memcpy(void *, const void *, u32);
 extern s32 D_800A651C;
-extern void *memcpy(void *, const void *, u32);
 void func_801319E0(Unkstruct_801202A0 *arg0);
 void func_80131C78(Unkstruct_801202A0 *a0);
 s32 guess_CallActorEventHandler(Unkstruct_801202A0 *, s32);
-extern void *func_8005C324(int dst, int src, int n) __asm__("memcpy"); /* Phase-24: 0x8005C324 is named memcpy for overlays (whale needs it); keep the non-builtin C name here (else built-in codegen), emit via asm-label */
 extern struct S8013A0A4 guess_g_TextBoxes[]; // Names ledger: config/names.tsv guess_g_TextBoxes
 extern int D_800A5E60;
 

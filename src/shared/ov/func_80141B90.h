@@ -1,6 +1,5 @@
 /* func_80141B90 — shared body (overlay slot 0x80128158, h_exact a8e23f54). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern u32 *guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
 extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 void func_80141B90(void)

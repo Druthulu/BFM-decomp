@@ -1827,9 +1827,6 @@ void func_80181574(s32 a0) {
     D_801A8E20 = col;
 }
 
-
-extern s32 func_8012C044(Unkstruct_801202A0 *);
-
 void func_8018176C(s32 a0) {
     s32 *s0 = (s32 *)a0;
     u32 v0;
@@ -2649,9 +2646,6 @@ s32 func_80182BAC(s32 a0, s32 a1) {
 #define SHARED_FN func_80182CE8
 #include "../shared/ov/cls_7d23846950fc.h"
 #undef SHARED_FN
-
-
-extern s32 func_8012C044(Unkstruct_801202A0 *);
 
 void func_80182D7C(void *a0)
 {

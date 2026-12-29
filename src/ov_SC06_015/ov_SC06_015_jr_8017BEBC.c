@@ -53,9 +53,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 #include "../shared/ov/sprite_grow_0x1E0_and_darken.h"
 #undef SHARED_FN
 
-extern struct S8012C658 *D_801274C8;
-extern struct S8012C658 *D_801274CC;
-
 #define SHARED_FN func_8017D174
 #define SHARED_SLOT D_80182698
 #define SHARED_SLOT_B D_8018274C

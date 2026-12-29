@@ -642,8 +642,6 @@ ret1:
 void func_8017F7C8(void)
 {
 
-    extern struct S8012C658 *D_801274C8;
-    extern struct S8012C658 *D_801274CC;
     D_8011F9C4 = 1;
     guess_SetGameFlag(0xC8, 1);
     func_800291F0(4, 0xC8);
@@ -652,9 +650,6 @@ void func_8017F7C8(void)
     D_801274CC = D_8018C9CC;
     func_8017FFC0(0);
 }
-
-extern struct S8012C658 *D_801274C8;
-extern struct S8012C658 *D_801274CC;
 
 void func_8017F838(void)
 {

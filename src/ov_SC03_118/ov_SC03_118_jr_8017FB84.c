@@ -584,8 +584,6 @@ void func_8018219C(s32 arg0)
 /* Same skeleton family as ov_SC02_011:func_80186070 (seed_sim 1.0) — mirrors its structure,
    with symbols/offsets/constants taken from this target's own .s (wave law 1). */
 
-extern s32 func_80143970(Unkstruct_801202A0 *);
-
 void func_8018226C(s32 a0) {
 
     s32 obj;            /* $s0 */

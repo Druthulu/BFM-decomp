@@ -2,7 +2,6 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
-extern void *memcpy(void *, const void *, u32);
 s32 func_801638A0(u8 *a0, SVECTOR *a1) {
     u8 buf[8];
     s16 d;

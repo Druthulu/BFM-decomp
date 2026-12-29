@@ -29,8 +29,6 @@ extern void func_80178BF8(void);
 
 /* NOTE: func_8017D540 is DEFINED later in this TU as `int func_8017D540(int)`.
  * Conform to that signature (byte-neutral: return value unused, $a0 = 0). */
-extern struct S8012C658 *D_801274C8;
-extern struct S8012C658 *D_801274CC;
 
 void func_8017CD9C(void)
 {
@@ -45,9 +43,6 @@ void func_8017CD9C(void)
 
 
 #include "common.h"
-
-extern struct S8012C658 *D_801274C8;
-extern struct S8012C658 *D_801274CC;
 
 void func_8017CE0C(void)
 {

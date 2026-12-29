@@ -23,9 +23,6 @@ extern u16 D_801270C0;
 
 #include "common.h"
 
-extern struct S8012C658 *D_801274C8;
-extern struct S8012C658 *D_801274CC;
-
 #define SHARED_FN func_8017E778
 #define SHARED_SLOT D_8018F724
 #define SHARED_SLOT_B D_8018F8DC
@@ -52,8 +49,6 @@ extern struct S8012C658 *D_801274CC;
 void func_8017E7F8(void)
 {
 
-    extern struct S8012C658 *D_801274C8;
-    extern struct S8012C658 *D_801274CC;
     extern u8 *D_801151D8;
     D_801274C8 = D_8018F9A4;
     D_801274CC = D_8018FAF8;
@@ -77,8 +72,6 @@ void func_8017E884(void)
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern struct S8012C658 *D_801274C8;
-    extern struct S8012C658 *D_801274CC;
     D_801274C8 = D_8018FBD4;
     D_801274CC = D_8018FC38;
     func_8017FAB0(4);
@@ -90,8 +83,6 @@ void func_8017E8C4(void)
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern struct S8012C658 *D_801274C8;
-    extern struct S8012C658 *D_801274CC;
     D_801274C8 = D_8018FC4C;
     D_801274CC = D_8018FCD8;
     func_8017FAB0(5);
@@ -100,8 +91,6 @@ void func_8017E8C4(void)
 void func_8017E904(void)
 {
 
-    extern struct S8012C658 *D_801274C8;
-    extern struct S8012C658 *D_801274CC;
     D_801274C8 = D_8018FCEC;
     D_801274CC = D_8018FD8C;
     func_8017FAB0(6);

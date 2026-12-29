@@ -66,7 +66,6 @@ extern s16 D_80126DB6;
 extern s16 guess_g_BackgroundLayerPriority, D_800B9B00; // Names ledger: config/names.tsv guess_g_BackgroundLayerPriority
 extern s16 D_800B9AB2, D_800B9B06, D_800B9AB6, D_800B9B0A;
 extern void (**D_80126728)(Unkstruct_8011D030 *); extern s32 D_8011DB08, D_80126AEC;
-extern struct S8012C658 *D_801274C8, *D_801274CC;
 extern s32 D_801274D0, D_801274D4, D_801270B8, D_80127520;
 extern s32 D_801151D8, D_8011DB28;
 
