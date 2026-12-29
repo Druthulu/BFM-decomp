@@ -10,7 +10,7 @@ ov_SC02_005 bodies: most bases are actor or player pointers read from unk64, unk
 ## Next 5 steps
 1. ov_SC02_005_jr_80185E80.c: func_8018ADF0, func_8018AAAC, func_80185E80, func_801895E0, func_8018B96C, func_8018D04C.
 2. D_801270CC as Unkstruct_801202A0 * in ov_SC02_005.h (five local externs and an asm alias in 8018EA04.c go).
-3. The rest of open.tsv by group sites.
+3. D_801AAD6C in ov_SC07_001 func_8017E4DC; the rest of open.tsv by group sites.
 4. The 19 silent rows; those that need a shared prototype are covered by headers.tsv.
 5. D_80126B60: rebuild attempt 2 and read the class from dd.py.
 ## Gotchas
