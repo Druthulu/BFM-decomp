@@ -65,7 +65,7 @@ void func_80180818(void *a0)
 
     ((void (*)(void *))D_801A5318[*(u16 *)((s32)a0 + 2)])((void *)a0);
     if (*(u16 *)((s32)a0 + 0) != 0) {
-        func_8012DFD4((u8 *)a0);
+        func_8012DFD4(a0);
     }
     if (*(s32 *)((s32)a0 + 0x3C) != *(s32 *)((s32)a0 + 8)) {
         s0 = (*(s16 *)&guess_g_PlayerPosY) - *(s16 *)((s32)a0 + 0xA);

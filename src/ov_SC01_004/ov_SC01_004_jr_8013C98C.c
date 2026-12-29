@@ -119,7 +119,7 @@ extern s32 D_800A5E60;
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (90 ins, relocation-masked)
 
-extern u8 guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
+extern MenuPanelRowCol guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
 
 #include "../shared/ov/func_8013E6AC.h"
 

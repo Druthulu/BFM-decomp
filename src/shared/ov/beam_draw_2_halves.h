@@ -8,8 +8,8 @@ void SHARED_FN(Unkstruct_8011D030 *a0, SVECTOR_8017C290 *a1, SVECTOR_8017C290 *a
     engData_801EB4F8 = 0x50000000;
     engData_801EB4E8 = engData_80194BCC[a0->unk2C.val.s];
     engData_801EB4EC = engData_80194BE0[a0->unk2C.val.s];
-    *(PW8017C290 *)&engData_801EB4F0 = engData_80194BCC[a0->unk2C.val.s];
-    *(PW8017C290 *)&engData_801EB4F4 = engData_80194BE0[a0->unk2C.val.s];
+    engData_801EB4F0 = engData_80194BCC[a0->unk2C.val.s];
+    engData_801EB4F4 = engData_80194BE0[a0->unk2C.val.s];
 
     func_80013F3C(&m);
     RotMatrixZ((s16)a3, &m);

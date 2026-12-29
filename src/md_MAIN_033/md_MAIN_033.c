@@ -203,7 +203,7 @@ void func_800CB3A4(Ent_80164930_80164930 *arg0) {
     Unkstruct_800B5BD8 *temp_v0 = arg0->unk20.s;
 
     if (temp_v0 != 0) {
-        RotMatrixZYX((u8 *)temp_v0 + 0x10, temp_v0->unk34.s);
+        RotMatrixZYX((SVECTOR *)((u8 *)temp_v0 + 0x10), temp_v0->unk34.s);
     }
 }
 
@@ -331,7 +331,7 @@ void func_800CB76C(void *arg0) {
     s1 = s3->unk20.h;
     if (s0 != 0) {
         s0->head.unk10.m.vy = s1->unk10.m.vy;
-        RotMatrixZYX((s32)s0 + 0x10, s0->unk34.s);
+        RotMatrixZYX((SVECTOR *)((s32)s0 + 0x10), s0->unk34.s);
         v = s1->unk18.w.unk1A.s;
         q = (v * 180) / 100;
         s0->head.unk18.w.unk1A.s = q;

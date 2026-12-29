@@ -3,5 +3,5 @@
 void func_80142C84(Unkstruct_801202A0 *a0) {
     a0->unk14.val = 0xFFF40000;
     a0->unk44.w.unk48 = 0x20000;
-    a0->extD.kSC04_018_80185978.unk102 = 0;
+    a0->unk100.kSC04_018_80185978.unk102 = 0;
 }

@@ -91,7 +91,7 @@ void func_8018EA04(s32 param_1) {
 
 
 void func_8018EB60(s16 arg0, u16 *arg1, void *arg2, s16 arg3) {
-    u8 *s0;
+    Unkstruct_8011DB30 *s0;
     u32 r;
     s16 rot[3];
     s16 mat[16];
@@ -112,12 +112,12 @@ void func_8018EB60(s16 arg0, u16 *arg1, void *arg2, s16 arg3) {
                 rot[2] = 0;
                 RotMatrixYXZ(rot, m);
                 ApplyMatrixSV(m, arg2, rot);
-                ((Unkstruct_8011DB30 *)s0)->unk4.i.hi.u = arg1[0] + rot[0];
-                ((Unkstruct_8011DB30 *)s0)->unk8.i.hi.u = arg1[1] + rot[1];
-                ((Unkstruct_8011DB30 *)s0)->unkC.i.hi.u = arg1[2] + rot[2];
-                CAST_WIDTH(s32, s0, 0x10) = rot[0] << 11;
-                ((Unkstruct_8011DB30 *)s0)->unk14.val.s = rot[1] << 11;
-                CAST_WIDTH(s32, s0, 0x18) = rot[2] << 11;
+                s0->unk4.i.hi.u = arg1[0] + rot[0];
+                s0->unk8.i.hi.u = arg1[1] + rot[1];
+                s0->unkC.i.hi.u = arg1[2] + rot[2];
+                s0->unk10.val.s = rot[0] << 11;
+                s0->unk14.val.s = rot[1] << 11;
+                s0->unk18.val.s = rot[2] << 11;
             }
             i++;
         } while (i < bound);
@@ -1060,7 +1060,7 @@ void func_80190538(s32 arg0) {
         break;
     case 2:
         func_8019084C(s0);
-        func_8015BF48((s32 *)s0);
+        func_8015BF48((Unkstruct_80126B58 *)s0);
         break;
     default:
         return;

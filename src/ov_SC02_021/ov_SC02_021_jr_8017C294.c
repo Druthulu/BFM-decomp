@@ -692,7 +692,7 @@ s32 func_8017E608(s32 a0, s32 a1, s16 a2) {
 /* ==== func_8017E734 ==== */
 
 void func_8017E734(s32 arg0) {
-    u8 *ptr;
+    Unkstruct_8011DB30 *ptr;
     s32 i;
     s16 scale;
     s32 t;
@@ -703,12 +703,12 @@ void func_8017E734(s32 arg0) {
             ptr = func_8012913C(0x22);
             if (ptr != NULL) {
                 t = (*(s16 *)(arg0 + 0x12) - *(s16 *)(arg0 + 0x10)) * scale >> 12;
-                ((Unkstruct_8011DB30 *)ptr)->unk4.i.hi.u = *(s16 *)(arg0 + 0x10) + t;
-                ((Unkstruct_8011DB30 *)ptr)->unk8.i.hi.u = *(s32 *)(arg0 + 8);
+                ptr->unk4.i.hi.u = *(s16 *)(arg0 + 0x10) + t;
+                ptr->unk8.i.hi.u = *(s32 *)(arg0 + 8);
                 t = (*(s16 *)(arg0 + 0x16) - *(s16 *)(arg0 + 0x14)) * scale >> 12;
-                ((Unkstruct_8011DB30 *)ptr)->unkC.i.hi.u = *(s16 *)(arg0 + 0x14) + t;
-                ((Unkstruct_8011DB30 *)ptr)->unk34.i.lo.u = (rand() & 0x7F0) + 0x2C00;
-                ((Unkstruct_800B5BD8 *)*(s32 *)(ptr + 0x20))->head.unk2C.u = 0xC010;
+                ptr->unkC.i.hi.u = *(s16 *)(arg0 + 0x14) + t;
+                ptr->unk34.i.lo.u = (rand() & 0x7F0) + 0x2C00;
+                ptr->unk20.spr->head.unk2C.u = 0xC010;
             }
             scale += 0x400;
         }
@@ -719,20 +719,20 @@ void func_8017E734(s32 arg0) {
 #include "common.h"
 
 void func_8017E824(s32 arg0) {
-    u8 *ptr;
+    Unkstruct_8011DB30 *ptr;
     s16 diff;
 
     if ((D_800B99D8 & 3) == 0) {
         ptr = func_8012913C(0x37);
         if (ptr != NULL) {
-            ((Unkstruct_8011DB30 *)ptr)->unk4.i.hi.u = (*(s16 *)(arg0 + 0x10) + *(s16 *)(arg0 + 0x12)) >> 1;
-            ((Unkstruct_8011DB30 *)ptr)->unk8.i.hi.u = *(s32 *)(arg0 + 0x8);
-            ((Unkstruct_8011DB30 *)ptr)->unkC.i.hi.u = (*(s16 *)(arg0 + 0x14) + *(s16 *)(arg0 + 0x16)) >> 1;
+            ptr->unk4.i.hi.u = (*(s16 *)(arg0 + 0x10) + *(s16 *)(arg0 + 0x12)) >> 1;
+            ptr->unk8.i.hi.u = *(s32 *)(arg0 + 0x8);
+            ptr->unkC.i.hi.u = (*(s16 *)(arg0 + 0x14) + *(s16 *)(arg0 + 0x16)) >> 1;
             diff = *(u16 *)(arg0 + 0x10) - *(u16 *)(arg0 + 0x12);
             if (diff < 0) {
                 diff = -diff;
             }
-            ((Unkstruct_8011DB30 *)ptr)->unk2C.i.lo.u = diff;
+            ptr->unk2C.i.lo.u = diff;
         }
     }
 }

@@ -385,16 +385,16 @@ void func_8017D910(void *a0) {
 
 void func_8017D9C4(void *a0)
 {
-    u8 *var_s0;
+    Unkstruct_8011DB30 *var_s0;
     u8 *var_s1;
 
     var_s1 = a0;
     var_s0 = func_8012913C(5);
     if (var_s0 != NULL) {
-        ((Unkstruct_8011DB30 *)var_s0)->unk4.i.hi.u = *(u16 *)(var_s1 + 6);
-        ((Unkstruct_8011DB30 *)var_s0)->unk8.i.hi.u = *(u16 *)(var_s1 + 0xA);
-        ((Unkstruct_8011DB30 *)var_s0)->unkC.i.hi.u = *(u16 *)(var_s1 + 0xE);
-        ((Unkstruct_8011DB30 *)var_s0)->unk2C.i.hi.u = rand() & 3;
+        var_s0->unk4.i.hi.u = *(u16 *)(var_s1 + 6);
+        var_s0->unk8.i.hi.u = *(u16 *)(var_s1 + 0xA);
+        var_s0->unkC.i.hi.u = *(u16 *)(var_s1 + 0xE);
+        var_s0->unk2C.i.hi.u = rand() & 3;
     }
 }
 

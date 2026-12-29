@@ -607,7 +607,7 @@ typedef struct Rec_8018A550 {
     s16 f4;      /* 0x04 */
     s16 f6;      /* 0x06 */
     s32 f8;      /* 0x08 */
-    s32 fC;      /* 0x0C */
+    struct Poly12Obj *fC;      /* 0x0C */
 } Rec_8018A550;
 typedef Rec_8018A550 Rec_8018A550_801878A8;
 typedef SVECTOR Rec_8018A6A4_801817B4;
@@ -868,7 +868,7 @@ typedef struct {
     Unkstruct_8013B83C b;
 } Entry16;
 typedef Entry16 Blk16A1;
-typedef struct { s16 v[8]; } Blk16_80126940;
+typedef struct { SVECTOR pos; s16 pad8[4]; } Blk16_80126940; /* the camera follow point clamped (ov_SC06_000 func_80181AB4) */
 typedef Blk16_8018A8B8 Blk16_8018A1D8;
 typedef MATRIX Blk20_8017E3F8;
 typedef MATRIX Blk20_80180B38;
@@ -1060,7 +1060,6 @@ typedef MATRIX MTX_801851A8_80184E84;
 typedef MATRIX MTX_801851A8_80185D2C;
 typedef MATRIX MTX_801875E4;
 typedef MATRIX MTX_801875E4_8018848C;
-typedef MATRIX MTX_80187C64;
 typedef MATRIX MTX_8018FE20;
 typedef MATRIX MTX_C59C;
 typedef MATRIX MTX_D538;
@@ -1380,7 +1379,6 @@ typedef Blk16_956C V32_80182D80_80185774;
 typedef Blk16_956C V32_80182D80_801863A4;
 typedef VECTOR V32_801875E4;
 typedef VECTOR V32_801875E4_8018848C;
-typedef VECTOR V32_80187C64;
 typedef Vec3s V3_8017F4E4;
 typedef Vec3s V3_801812AC;
 typedef SVECTOR V3_F428;

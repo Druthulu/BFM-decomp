@@ -186,7 +186,7 @@ void func_80188BEC(s32 a0) {
     ((Unkstruct_801202A0 *)s0)->unk4.i.hi.u += rsin(CAST_SIGN(s16, s0, 0xFC)) >> 10;
     ((Unkstruct_801202A0 *)s0)->unkC.i.hi.u += rsin(CAST_SIGN(s16, s0, 0xFE)) >> 10;
     ((Unkstruct_801202A0 *)s0)->unk8.i.hi.u += 0xC;
-    if (((((s32 (*)(s32))func_8012CBCC)(s0)) & 0x2000) != 0) {
+    if (((func_8012CBCC((Unkstruct_801202A0 *)s0)) & 0x2000) != 0) {
         ((Unkstruct_801202A0 *)s0)->unk2 = 3;
         ((Unkstruct_801202A0 *)s0)->unk1C = 0x78;
     }
@@ -1031,7 +1031,7 @@ void func_8018A500(void *a0)
 }
 
 void func_8018A618(s32 arg0) {
-    if ((((s32 (*)(s32))func_8012CBCC)(arg0) != 0) || (CAST_SIGN(s16, (s32)arg0, 0xA) >= 0x200)) {
+    if ((func_8012CBCC((Unkstruct_801202A0 *)arg0) != 0) || (CAST_SIGN(s16, (s32)arg0, 0xA) >= 0x200)) {
         guess_FreeActor((void *)arg0);
     }
 }
@@ -1243,7 +1243,7 @@ void func_8018ABC4(void *a0)
 
 void func_8018AC5C(s32 a0) {
     s32 s0 = a0;
-    s32 v0 = ((s32 (*)(s32))func_8012CBCC)(a0);
+    s32 v0 = func_8012CBCC((Unkstruct_801202A0 *)a0);
     s32 cnt;
 
     if (v0 != 0) {
@@ -1507,7 +1507,7 @@ void func_8018B390(void *a0) {
         break;
     case 2:
         func_8018B540(s0);
-        func_8015BF48((s32 *)s0);
+        func_8015BF48(s0);
         guess_SpawnSmallObject(2, s0, 0, 0, 0, 1, 0);
         break;
     case 0:
@@ -1619,7 +1619,7 @@ case1:
     goto join;
 case2:
     func_8018B87C(param_1);
-    func_8015BF48((s32 *)param_1);
+    func_8015BF48((Unkstruct_80126B58 *)param_1);
 join:
     (s32)guess_SpawnSmallObject(2, (void *)param_1, 0, 0, 0, one, 0);
     func_80165718(param_1);

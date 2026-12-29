@@ -1124,7 +1124,7 @@ void func_8017F934(void) {
         sp50[0] = D_801F824E;
         sp50[1] = D_801F8250;
         sp50[2] = D_801F8252;
-        RotMatrixZYX((s32)sp50, (s32)&sp10);
+        RotMatrixZYX((SVECTOR *)sp50, (MATRIX *)&sp10);
         sp10.x = (D_801F8248 * D_801F8090) >> 12;
         sp10.y = (D_801F824A * D_801F8090) >> 12;
         sp10.z = (D_801F824C * D_801F8090) >> 12;

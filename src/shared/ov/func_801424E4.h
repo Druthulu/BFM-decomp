@@ -6,7 +6,7 @@ void func_801424E4(Unkstruct_801202A0 *param_1) {
     u16 t;
 
     (*engData_8018002C[(u16)param_1->unk2])();
-    if (*(u16 *)param_1 != 0) {
+    if (param_1->unk0 != 0) {
         if (param_1->unk70 != 0) {
             iVar2 = param_1->unk64;
             if (iVar2 == 0) {
@@ -28,7 +28,7 @@ void func_801424E4(Unkstruct_801202A0 *param_1) {
                 param_1->unkC.val = iVar2->unkC.val;
                 return;
             }
-            ((void (*)(void *))guess_FreeActor)(param_1);
+            guess_FreeActor(param_1);
         }
     }
     return;

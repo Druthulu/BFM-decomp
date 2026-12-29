@@ -729,7 +729,7 @@ void func_8017E5F8(s32 param_1, s16 *param_2) {
     *(s32 *)(param_1 + 0x48) = (s32)*(s16 *)(param_1 + 0x28) + (s32)param_2[0];
     *(s32 *)(param_1 + 0x4C) = (s32)*(s16 *)(param_1 + 0x2A) + (s32)param_2[1];
     *(s32 *)(param_1 + 0x50) = (s32)*(s16 *)(param_1 + 0x2C) + (s32)param_2[2];
-    RotMatrixZYX(param_1 + 0x18, (s32)&m1);
+    RotMatrixZYX(param_1 + 0x18, &m1);
 
     m1.t[0] = *(s16 *)(param_1 + 0x28) + param_2[0];
     m1.t[1] = *(s16 *)(param_1 + 0x2A) + param_2[1];
@@ -1928,14 +1928,14 @@ void func_8018141C(void *a0) {
         ((Unkstruct_801202A0 *)a0)->unk100.h = angle;
         if (angle >= 0xE5) {
             angle = 0xE4;
-            dir = ((Unkstruct_801202A0 *)a0)->extD.kSC03_030_801814F4.unk102;
+            dir = ((Unkstruct_801202A0 *)a0)->unk100.kSC03_030_801814F4.unk102;
             ((Unkstruct_801202A0 *)a0)->unk100.h = angle;
-            ((Unkstruct_801202A0 *)a0)->extD.kSC03_030_801814F4.unk102 = dir ^ 1;
+            ((Unkstruct_801202A0 *)a0)->unk100.kSC03_030_801814F4.unk102 = dir ^ 1;
         } else if (angle < -0xE4) {
             angle = -0xE4;
-            dir = ((Unkstruct_801202A0 *)a0)->extD.kSC03_030_801814F4.unk102;
+            dir = ((Unkstruct_801202A0 *)a0)->unk100.kSC03_030_801814F4.unk102;
             ((Unkstruct_801202A0 *)a0)->unk100.h = angle;
-            ((Unkstruct_801202A0 *)a0)->extD.kSC03_030_801814F4.unk102 = dir ^ 1;
+            ((Unkstruct_801202A0 *)a0)->unk100.kSC03_030_801814F4.unk102 = dir ^ 1;
         }
         func_80181708(a0);
         if (((Unkstruct_801202A0 *)*(u32 *)((s32)a0 + 0x64))->unk2 == 2) {

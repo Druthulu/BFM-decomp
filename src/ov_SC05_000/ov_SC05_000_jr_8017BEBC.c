@@ -571,7 +571,7 @@ case1:
     goto join;
 case2:
     func_8017E1A0(param_1);
-    func_8015BF48((s32 *)param_1);
+    func_8015BF48((Unkstruct_80126B58 *)param_1);
 join:
     (s32)guess_SpawnSmallObject(2, (void *)param_1, 0, 0, 0, one, 0);
     func_80165718(param_1);

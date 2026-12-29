@@ -12,5 +12,5 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         t = t * t;
         var_s0 = 0x7F - ret / ((0x40000 - t) / 0x50);
     }
-    do { func_8002D59C(0x64E, var_s0 | 0x5000, a0->extD.kcls_f3ae3c3e3269.unk104); } while (0);
+    do { func_8002D59C(0x64E, var_s0 | 0x5000, a0->unk100.kcls_f3ae3c3e3269.unk104); } while (0);
 }

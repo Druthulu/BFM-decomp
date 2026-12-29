@@ -2,16 +2,16 @@
  * exemplar src/ov_SC03_096/ov_SC03_096_jr_8017BEBC.c:4518 · rank 1/5 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0 */
 void SHARED_FN(Unkstruct_801202A0 *param_1, s32 param_2)
 {
-    u8 sp10[0x20];
+    MATRIX sp10;
     s32 sp30[3];
 
-    param_1->extD.kcls_0b021a360555.unk106 =
-        param_1->extD.kcls_0b021a360555.unk106 +
-        guess_GetAngleStepToward(param_1->extD.kcls_0b021a360555.unk106, func_8012B864(param_1),
+    param_1->unk100.kcls_0b021a360555.unk106 =
+        param_1->unk100.kcls_0b021a360555.unk106 +
+        guess_GetAngleStepToward(param_1->unk100.kcls_0b021a360555.unk106, func_8012B864(param_1),
                       param_1->extC.kcls_0b021a360555.unkE8);
     sp30[1] = 0;
     sp30[0] = 0;
     sp30[2] = param_2;
-    RotMatrixZYX((u8 *)param_1 + 0x104, sp10);
-    ApplyMatrixLV(sp10, sp30, (u8 *)param_1 + 0x10);
+    RotMatrixZYX((SVECTOR *)((u8 *)param_1 + 0x104), &sp10);
+    ApplyMatrixLV(&sp10, sp30, (u8 *)param_1 + 0x10);
 }

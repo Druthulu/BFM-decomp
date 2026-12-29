@@ -12,7 +12,7 @@ void func_80188418(Unkstruct_801202A0 *a0)
         if (v1 != 0) {
             v1->unkFE.h = a0->unk36;
             a0->unk6C = v1;
-            v1->extD.kSC03_118_80188DE4.unk108 = ((u16)a0->unk70 - 0x11) << 9;
+            v1->unk100.kSC03_118_80188DE4.unk108 = ((u16)a0->unk70 - 0x11) << 9;
         }
     }
     cnt = (u16)a0->unk70 - 1;

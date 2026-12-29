@@ -12,7 +12,7 @@
  * rank 11 src/ov_SC04_004/ov_SC04_004_jr_8017AE2C.c:5623 rejected by type_census --check
  * rank 12 src/ov_SC04_002/ov_SC04_002_jr_8017BEBC.c:5301 rejected by type_census --check
  * rank 13 src/ov_SC04_011/ov_SC04_011_jr_8017D494.c:14159 rejected by type_census --check */
-void SHARED_FN(Unkstruct_80126B58 *param_1)
+void SHARED_FN(Unkstruct_8011DB30 *param_1)
 {
     UVec_8017EA1C_8017DA78 v;
     RenderHead *p;
@@ -22,29 +22,29 @@ void SHARED_FN(Unkstruct_80126B58 *param_1)
     int col;
 
     p = param_1->unk20.h;
-    ang = *(u16 *)((u8 *)param_1 + 0x2c) + 0x40;
-    *(u16 *)((u8 *)param_1 + 0x2c) = ang;
+    ang = param_1->unk2C.i.lo.u + 0x40;
+    param_1->unk2C.i.lo.u = ang;
     v.unk0.v1.unk4 = rsin(ang) / 256;
     v.unk0.v1.unk2 = 0;
     v.unk0.v1.unk0 = 0;
     func_800139C8(p->unk10.m.vy, &v, &v);
 
-    *(u16 *)((u8 *)param_1 + 6) = *(u16 *)((u8 *)param_1 + 0x12) + v.unk0.v1.unk0;
-    *(u16 *)((u8 *)param_1 + 0xe) = *(u16 *)((u8 *)param_1 + 0x1a) + v.unk0.v1.unk4;
-    *(u16 *)((u8 *)param_1 + 0xa) = *(u16 *)((u8 *)param_1 + 0xa) - *(u16 *)((u8 *)param_1 + 0x30);
-    siz = *(u16 *)((u8 *)param_1 + 0x2e) + 0x10;
-    *(u16 *)((u8 *)param_1 + 0x2e) = siz;
+    param_1->unk4.i.hi.u = param_1->unk10.i.hi.u + v.unk0.v1.unk0;
+    param_1->unkC.i.hi.u = param_1->unk18.i.hi.u + v.unk0.v1.unk4;
+    param_1->unk8.i.hi.u = param_1->unk8.i.hi.u - param_1->unk30.i.lo.u;
+    siz = param_1->unk2C.i.hi.u + 0x10;
+    param_1->unk2C.i.hi.u = siz;
 
-    wid = *(u16 *)((u8 *)p + 0x1a) + siz;
-    *(u16 *)((u8 *)p + 0x1a) = wid;
-    *(u16 *)((u8 *)p + 0x18) = wid;
+    wid = p->unk18.w.unk1A.u + siz;
+    p->unk18.w.unk1A.u = wid;
+    p->unk18.w.unk18.u = wid;
 
-    col = *(u8 *)((u8 *)p + 0x26) - 4;
-    *(u8 *)((u8 *)p + 0x26) = col;
-    *(u8 *)((u8 *)p + 0x25) = col;
-    *(u8 *)((u8 *)p + 0x24) = col;
+    col = p->unk24.b.unk26 - 4;
+    p->unk24.b.unk26 = col;
+    p->unk24.b.unk25.u = col;
+    p->unk24.b.unk24.u = col;
 
     if (guess_TickWaitTimer_2(param_1) != 0) {
-        ((void (*)(void *))func_801292C8)(param_1);
+        func_801292C8(param_1);
     }
 }

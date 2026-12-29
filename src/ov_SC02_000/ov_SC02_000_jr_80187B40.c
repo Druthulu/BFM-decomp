@@ -102,7 +102,7 @@ void func_80187B40(s32 p) {
 
 void func_80188414(void *a0) {
 
-    if (((s32 (*)(s32))func_8012CBCC)((s32)a0) != 0) {
+    if (func_8012CBCC(a0) != 0) {
         if (((Unkstruct_801202A0 *)a0)->unk70 == 0) {
             guess_StartActorSequence((s32)a0, ((u8 *)&D_801A7604));
         } else {
@@ -451,11 +451,11 @@ void func_80188D54(s32 param_1) {
 #undef SHARED_FN
 
 void func_80188DF8(s32 param_1) {
-    func_8018A3C8(D_801E8830);
+    func_8018A3C8(&D_801E8830);
     guess_BuildCircle12Points(D_8018F5C4, 0x20);
     guess_BuildCircle12Points(D_8018F5C4 + 0x40, 0x20);
     guess_BuildCircle12Points(D_8018F5C4 + 0x80, 0x20);
-    ((void (*)(void *, void *))func_8018A550)(D_801E8830, D_8018F684);
+    func_8018A550(&D_801E8830, D_8018F684);
     ((void (*)(s32))func_8012AD50)(param_1);
 }
 
@@ -463,7 +463,7 @@ void func_80188DF8(s32 param_1) {
 #include "common.h"
 
 void func_80188E80(void) {
-    (*(s16 *)D_801E8830) = -D_800B9AB8[0];
+    D_801E8830.f0.h.lo = -D_800B9AB8[0];
     D_801E8832 = 16 - D_800B9ABA[0];
     func_8018A2A0();
 }
@@ -1071,7 +1071,7 @@ void func_8018A048(s32 param_1) {
     Unkstruct_8011DB30 *v;
 
     guess_SetLocalVelocity(s0, (s32)&D_801A7804);
-    if (((s32 (*)(s32))func_8012CBF4)(s0) != 0) {
+    if (func_8012CBF4(s0) != 0) {
         guess_SpawnSmallObject(6, (void *)s0, CAST_SIGN(s16, s0, 0x6), CAST_SIGN(s16, s0, 0xA),
                       CAST_SIGN(s16, s0, 0xE), 0, 0);
         v = func_80132EF4(s0, 0x22);
@@ -1163,7 +1163,7 @@ void func_8018A2A0(void) {
 
     flag = 0;
     y = D_801E8832;
-    x = *(u16 *)D_801E8830;
+    x = (u16)D_801E8830.f0.h.lo;
 
     if ((y > -((guess_g_ScreenHeight >> 1) + 0x10)) && (y < (guess_g_ScreenHeight >> 1) + 0x10)) {
         if ((-((guess_g_ScreenWidth >> 1) + 0x10) < (s16)x)) {

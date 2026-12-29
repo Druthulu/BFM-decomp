@@ -6,7 +6,7 @@ s32 func_80140608(s32 a0) {
     u16 uVar4;
     s32 uVar5 = 1;
 
-    switch (guess_g_MenuPanelCursors[(s16)a0 * 2]) {
+    switch (guess_g_MenuPanelCursors[(s16)a0].b.row) {
     case 0:
         t = func_80028D58() ^ 1;
         func_80028D78(t);

@@ -6,9 +6,9 @@ void SHARED_FN(Unkstruct_80126948 *param_1, SVECTOR *param_2) {
 
     param_1->unk8.v0.unk8  = (s16)guess_EaseToward((s32)param_1->unk8.v1.unk0,  (s32)param_1->unkC.v0.unkC.i.lo,  4);
     param_1->unk10.val = (s16)guess_EaseToward((s32)param_1->unk10.i.lo, (s32)param_1->unk14.v1.unk0, 4);
-    param_1->unk18.s = func_80012ABC((s32)param_1->unk18.s, (s32)param_1->unk20.s, 4);
-    param_1->unk1A.s = func_80012ABC((s32)param_1->unk1A.s, (s32)param_1->unk22.s, 4);
-    param_1->unk1C.s = func_80012ABC((s32)param_1->unk1C.s, (s32)param_1->unk24.s, 4);
+    param_1->unk18.vx = func_80012ABC((s32)param_1->unk18.vx, (s32)param_1->unk20.vx, 4);
+    param_1->unk18.vy = func_80012ABC((s32)param_1->unk18.vy, (s32)param_1->unk20.vy, 4);
+    param_1->unk18.vz = func_80012ABC((s32)param_1->unk18.vz, (s32)param_1->unk20.vz, 4);
     param_1->unk28 = guess_EaseToward((s32)param_1->unk28, (s32)param_1->unk2E, 0x10);
     param_1->unk2A = guess_EaseToward((s32)param_1->unk2A, (s32)param_1->unk30, 0x10);
     param_1->unk2C = guess_EaseToward((s32)param_1->unk2C, (s32)param_1->unk32, 0x10);
@@ -16,7 +16,7 @@ void SHARED_FN(Unkstruct_80126948 *param_1, SVECTOR *param_2) {
     param_1->unk3C.w.unk48 = (s32)param_1->unk28 + param_2->vx;
     param_1->unk3C.w.unk4C = (s32)param_1->unk2A + param_2->vy;
     param_1->unk3C.w.unk50 = (s32)param_1->unk2C + param_2->vz;
-    RotMatrixZYX((u8 *)param_1 + 0x18, (s32)&m1);
+    RotMatrixZYX(&param_1->unk18, &m1);
 
     m1.t[0] = param_1->unk28 + param_2->vx;
     m1.t[1] = param_1->unk2A + param_2->vy;

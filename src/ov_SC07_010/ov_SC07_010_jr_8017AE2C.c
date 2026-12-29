@@ -370,8 +370,8 @@ void func_8017D898(s32 param_1) {
 void func_8017D91C(u8 *a0) {
     Unkstruct_80126948 *ws = guess_g_ActiveCamera;
     if (((Unkstruct_80126B58 *)a0)->unkB8.u & 0x8000) {
-        ws->unk22.s = 0x200;
-        ws->unk1A.s = 0x200;
+        ws->unk20.vy = 0x200;
+        ws->unk18.vy = 0x200;
         func_801542A4((s32 *)a0, (s32)&D_80185AC8);
         func_80171990(a0);
     }
@@ -382,8 +382,8 @@ u8 *a0;
 {
     Unkstruct_80126948 *ws = guess_g_ActiveCamera;
     if (((Unkstruct_80126B58 *)a0)->unkB8.u & 0x8000) {
-        ws->unk22.s = 0x600;
-        ws->unk1A.s = 0x600;
+        ws->unk20.vy = 0x600;
+        ws->unk18.vy = 0x600;
         func_801542A4((s32 *)a0, (s32)&D_80185AC8);
         func_80171990(a0);
     }
@@ -392,10 +392,10 @@ u8 *a0;
 void func_8017D9CC(u8 *a0) {
     Unkstruct_80126948 *ws = guess_g_ActiveCamera;
     if (((Unkstruct_80126B58 *)a0)->unkB8.u & 0x8000) {
-        ws->unk20.s = -0x38;
-        ws->unk18.s = -0x38;
-        ws->unk22.s = 0x400;
-        ws->unk1A.s = 0x400;
+        ws->unk20.vx = -0x38;
+        ws->unk18.vx = -0x38;
+        ws->unk20.vy = 0x400;
+        ws->unk18.vy = 0x400;
         func_801542A4((s32 *)a0, (s32)&D_80185AC8);
         func_80171990(a0);
     }
@@ -453,8 +453,8 @@ void func_8017DB14(void *arg0) {
     func_80171A80((s32 *)arg0, 0x7F);
     func_8014708C(arg0);
     func_801472C8((Unkstruct_80126B58 *)arg0);
-    p->unk20.s = 0x38;
-    p->unk18.s = 0x38;
+    p->unk20.vx = 0x38;
+    p->unk18.vx = 0x38;
     func_80171990((u8 *)arg0);
 }
 
@@ -925,7 +925,7 @@ void func_8017EAF4(s32 arg0) {
     s32 pv = arg0;
     s32 wp;
     u16 flag;
-    u8 *a;
+    Unkstruct_8011DB30 *a;
     s32 t;
 
     flag = guess_g_FrameCounter;
@@ -933,11 +933,11 @@ void func_8017EAF4(s32 arg0) {
     if ((flag & 3) == 0) {
         a = func_8012913C(0x75);
         if (a != 0) {
-            *(s32 *)(a + 4) = CAST_WIDTH(s32, pv, 4);
-            *(s32 *)(a + 8) = CAST_WIDTH(s32, pv, 8);
+            a->unk4.val.s = CAST_WIDTH(s32, pv, 4);
+            a->unk8.val.s = CAST_WIDTH(s32, pv, 8);
             t = CAST_WIDTH(s32, pv, 0xC);
-            *(s32 *)(a + 0x34) = 1;
-            *(s32 *)(a + 0xC) = t;
+            a->unk34.val.s = 1;
+            a->unkC.val.s = t;
         }
     }
     ((Unkstruct_8001C9D0 *)wp)->head.unk10.m.vx += 0x38;
@@ -1951,8 +1951,8 @@ void func_80180944(s32 param_1)
     code = *(s32 *)(prim + 4) & 0xCFFFFFFF;
     hi = 0x40000000;
     *(s32 *)(prim + 4) = code | (mode | hi);
-    val = ((Unkstruct_801202A0 *)param_1)->extD.kSC07_010_80180138.unk108 + 0x80;
-    ((Unkstruct_801202A0 *)param_1)->extD.kSC07_010_80180138.unk108 = val;
+    val = ((Unkstruct_801202A0 *)param_1)->unk100.kSC07_010_80180138.unk108 + 0x80;
+    ((Unkstruct_801202A0 *)param_1)->unk100.kSC07_010_80180138.unk108 = val;
     vec.vx = val;
     val = CAST_SIGN(u16, param_1, 0x10A) + 0x100;
     ((Unkstruct_801202A0 *)param_1)->unk10A.h = val;

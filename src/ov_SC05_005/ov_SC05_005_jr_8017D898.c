@@ -932,7 +932,7 @@ void func_801805D4(s32 a0) {
     s32 s1;
 
     s1 = 0;
-    v1 = ((s32 (*)(s32))func_8012CBCC)(a0) & 0xFF;
+    v1 = func_8012CBCC((Unkstruct_801202A0 *)a0) & 0xFF;
     if (v1 == 2) {
         func_80131E00(a0, 0x12);
     } else if (v1 == 0x1A) {
@@ -1306,7 +1306,7 @@ void func_801812F4(s32 a0) {
  *                     src/shared/engine_core.h DEFINE_func_8012CBF4); callers
  *                     that need its $v0 side value cast the call, e.g.
  *                     src/ov_SC03_099/ov_SC03_099_jr_8017BEBC.c:4793.
- *   - func_80132EF4 : extern s32 func_80132EF4(void *a0, s32 a1); (used earlier
+ *   - func_80132EF4 : extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1); (used earlier
  *                     in this same TU, e.g. line 4553/4586).
  *   - ratan2, func_80047D3C : per this TU's own externs (lines 247/270 area).
  *   - func_80181DE4 : DEFINED earlier in this same TU (line 4454) as
@@ -1341,7 +1341,7 @@ void func_801813B4(s32 a0) {
         return;
     }
 
-    v1 = ((s32 (*)(s32))func_8012CBF4)(obj);
+    v1 = func_8012CBF4(obj);
     if (v1 & 0xC000) {
         s1 = &D_801152B0;
     } else if (v1 & 0x2000) {
@@ -1379,7 +1379,7 @@ void func_80181540(s32 a0) {
         return;
     }
 
-    if (((s32 (*)(s32))func_8012CBF4)(obj) & 0x6000) {
+    if (func_8012CBF4(obj) & 0x6000) {
         s0 = func_80132EF4(obj, 0x50);
         if (s0 != 0) {
             ((Unkstruct_800B5BD8 *)s0->unk20.val)->head.unk10.m.vx = 0x400;
@@ -1588,7 +1588,7 @@ void func_801819C0(s32 arg0) {
     t5 = rand();
     v.vz = -0x60000 - ((t5 % 4) << 16);
 
-    RotMatrixZYX((s32)&sv, (s32)&m);
+    RotMatrixZYX(&sv, &m);
     ApplyMatrixLV(&m, &v, arg0 + 0x10);
 
     ((Unkstruct_8011DB30 *)arg0)->unk1C.s = 0x2D;

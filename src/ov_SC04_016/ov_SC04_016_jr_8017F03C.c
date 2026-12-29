@@ -18,11 +18,11 @@ void func_8017F03C(int param_1)
     } else {
         func_8017DDA0(param_1);
     }
-    var = ((Unkstruct_801202A0 *)param_1)->extD.kSC04_016_8017DCDC.unk108;
-    ((Unkstruct_801202A0 *)param_1)->extD.kSC04_016_8017DCDC.unk108 = var - 1;
+    var = ((Unkstruct_801202A0 *)param_1)->unk100.kSC04_016_8017DCDC.unk108;
+    ((Unkstruct_801202A0 *)param_1)->unk100.kSC04_016_8017DCDC.unk108 = var - 1;
     switch (var) {
     case 0:
-        ((Unkstruct_801202A0 *)param_1)->extD.kSC04_016_8017DCDC.unk108 = (rand() & 0x3F) + 0x28;
+        ((Unkstruct_801202A0 *)param_1)->unk100.kSC04_016_8017DCDC.unk108 = (rand() & 0x3F) + 0x28;
         return;
     case 1:
         guess_AllocRenderWorkRecord((s32)&D_801A1280);
@@ -167,7 +167,7 @@ void func_8017F4A0(void *a0) {
 
 void func_8017F544(void *a0) {
     void *s1 = a0;
-    func_8017F5D0(s1, D_801AC130);
+    func_8017F5D0(s1, &D_801AC130);
     if (guess_g_FrameCounter & 1) {
         s32 i;
         for (i = 0; i < 4; i++) {

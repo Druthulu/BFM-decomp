@@ -82,7 +82,7 @@ s32 func_80188E1C(s32 param_1, s32 param_2) {
     }
 
     case 8:
-        if (guess_g_MenuPanelCursors[0] != 0) {
+        if (guess_g_MenuPanelCursors[0].b.row != 0) {
             s32 t = guess_GetGameVarByte(engData_8017FCBC[(short)param_2]) & 0xFF;
             if (t != 0) {
                 s32 idx = t * 0xC;
@@ -128,7 +128,7 @@ s32 func_80188E1C(s32 param_1, s32 param_2) {
 
     case 11:
         if (D_80115126 == 4) {
-            if (guess_g_MenuPanelCursors[0] == 0) {
+            if (guess_g_MenuPanelCursors[0].b.row == 0) {
                 result = D_801ECAA8;
                 if (D_801E7774[(short)param_2] == 0) {
                     result = D_801B93F0[(short)param_2];
@@ -162,7 +162,7 @@ s32 func_80188E1C(s32 param_1, s32 param_2) {
 extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
 
 SPRT *func_80189214(SPRT *p, DVECTOR *pos, s16 idx, Unkstruct_8018893C *box, s32 color) {
-    extern s8 guess_g_MenuPanelSizes[][2]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
+    extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
     s32 rows = D_80115138[idx];
     s16 row;
@@ -177,7 +177,7 @@ SPRT *func_80189214(SPRT *p, DVECTOR *pos, s16 idx, Unkstruct_8018893C *box, s32
     if (rows < 10) {
         row = guess_GetMenuPanelCursorIndex(idx) << 1;
     } else {
-        row = (guess_g_MenuPanelCursors[idx * 2] - guess_g_MenuPanelScrollTops[idx]) << 1;
+        row = (guess_g_MenuPanelCursors[idx].b.row - guess_g_MenuPanelScrollTops[idx]) << 1;
     }
     p->x0 = (&pos->vx)[row] - 8;
     p->y0 = (&pos->vx)[row + 1];
@@ -195,7 +195,7 @@ SPRT *func_80189214(SPRT *p, DVECTOR *pos, s16 idx, Unkstruct_8018893C *box, s32
                 p->v0 = 48;
                 p->y0 = D_801B8DDA - 2;
             } else {
-                if (guess_g_MenuPanelSizes[panel][0] - (s8)guess_g_MenuPanelScrollTops[panel] <= 6) {
+                if ((s8)guess_g_MenuPanelSizes[panel].b.row - (s8)guess_g_MenuPanelScrollTops[panel] <= 6) {
                     continue;
                 }
                 p->v0 = 56;
@@ -561,7 +561,7 @@ s32 func_80189540(s16 arg0, s16 arg1)
         register s32 cv __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-priority
         u8 *p8;
         u16 *c;
-        if ((*(u8 *)guess_g_MenuPanelCursors) != 0) {
+        if (guess_g_MenuPanelCursors[0].b.row != 0) {
             goto L801899B0;
         }
         k8 = ((u8 (*)(s32))guess_GetGameVarByte)((s32)arg1 + 0x2F);
@@ -632,7 +632,7 @@ s32 func_80189540(s16 arg0, s16 arg1)
         s32 t;
         s32 u;
         if (D_80115126 == 4) {
-            if ((*(u8 *)guess_g_MenuPanelCursors) == 0) {
+            if (guess_g_MenuPanelCursors[0].b.row == 0) {
                 s32 i11 = arg1;
                 if (D_801E7774[i11] != 0) {
                     goto bad472;

@@ -25,16 +25,16 @@ void func_80137DD4(struct S8013A0A4 *ent, CVECTOR *arg, GsOT *work) {
     q = func_80010A08(0x48);
     arg->cd = 0;
     func_80137FD8(ent, (s32)arg, (s32)q, (s16)y);
-    q->addr = ((P_TAG_80137DD4 *)((u32)ent->unk1A * 4 + (s32)work->unk4.v0.org))->addr;
-    ((P_TAG_80137DD4 *)((u32)ent->unk1A * 4 + (s32)work->unk4.v0.org))->addr = (u32)q;
+    q->addr = work->unk4.v0.org[ent->unk1A].p;
+    work->unk4.v0.org[ent->unk1A].p = (u32)q;
     q = (P_TAG_80137DD4 *)((u8 *)q + 0x24);
     arg->cd = 1;
     func_80137FD8(ent, (s32)arg, (s32)q, (s16)y);
-    q->addr = ((P_TAG_80137DD4 *)((u32)ent->unk1A * 4 + (s32)work->unk4.v0.org))->addr;
-    ((P_TAG_80137DD4 *)((u32)ent->unk1A * 4 + (s32)work->unk4.v0.org))->addr = (u32)q;
+    q->addr = work->unk4.v0.org[ent->unk1A].p;
+    work->unk4.v0.org[ent->unk1A].p = (u32)q;
     r = func_80010A08(8);
     r->len = 1;
-    CAST_WIDTH(u32, (u8 *)r, 4) = 0xe100000a;
-    r->addr = ((P_TAG_80137DD4 *)((u32)ent->unk1A * 4 + (s32)work->unk4.v0.org))->addr;
-    ((P_TAG_80137DD4 *)((u32)ent->unk1A * 4 + (s32)work->unk4.v0.org))->addr = (u32)r;
+    LOWU(r->r0) = 0xe100000a;
+    r->addr = work->unk4.v0.org[ent->unk1A].p;
+    work->unk4.v0.org[ent->unk1A].p = (u32)r;
 }

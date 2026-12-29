@@ -10,7 +10,7 @@ void func_80142608(Unkstruct_801202A0 *param_1)
     }
     param_1->unk20.m = iVar1;
     if (iVar1 != 0) {
-        guess_InitModelObjectKind3((s32)iVar1, (s32)&engData_80180020);
+        guess_InitModelObjectKind3(iVar1, &engData_80180020);
         iVar1->head.unk18.w.unk1A.s = 0x200;
         iVar1->head.unk18.w.unk18.s = 0x200;
         param_1->unkFC.h = 0x40;

@@ -570,7 +570,7 @@ void func_800CDBF4(Ent_80164930_80164930 *s0) {
 
     outer = s0->unk4C.p;
     s0->unk62.u = (s0->unk62.u + s0->unk66.u) & 0xFFF;
-    RotMatrixZYX((u8 *)s0 + 0x60, sp18);
+    RotMatrixZYX((SVECTOR *)((u8 *)s0 + 0x60), (MATRIX *)sp18);
     ApplyMatrixSV(sp18, D_800CE0B8, sp10);
     m = outer->unk20.m;
     sp10[0] = sp10[0] + m->unk34.f.unk48;

@@ -54,9 +54,9 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     } else if (func_8012BD14(a0) < 0x2A40) {
         if (currentLocationId == 0x3028) {
             if ((u16)(a0->unk8.i.hi.u - guess_g_PlayerPosY + 4) < 4) {
-                a0->extD.kSC02_011_8017CF54.unk106++;
+                a0->unk100.kSC02_011_8017CF54.unk106++;
             }
-            if (a0->extD.kSC02_011_8017CF54.unk106 < 2) {
+            if (a0->unk100.kSC02_011_8017CF54.unk106 < 2) {
                 return;
             }
         }
@@ -64,6 +64,6 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         a0->unk10A.h = 1;
         a0->unk2 = 0xA;
     } else {
-        a0->extD.kSC02_011_8017CF54.unk106 = 0;
+        a0->unk100.kSC02_011_8017CF54.unk106 = 0;
     }
 }

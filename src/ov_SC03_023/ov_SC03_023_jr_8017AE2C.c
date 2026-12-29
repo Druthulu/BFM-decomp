@@ -470,7 +470,7 @@ void func_8017DBC4(int param_1, short *param_2) {
     *(int *)(param_1 + 0x48) = (int)*(short *)(param_1 + 0x28) + (int)*p_D_80126940;
     *(int *)(param_1 + 0x4C) = (int)*(short *)(param_1 + 0x2A) + (int)D_80126942;
     *(int *)(param_1 + 0x50) = (int)*(short *)(param_1 + 0x2C) + (int)D_80126944;
-    RotMatrixZYX(param_1 + 0x18, (int)&m1);
+    RotMatrixZYX(param_1 + 0x18, &m1);
 
     m1.t[0] = *(short *)(param_1 + 0x28) + *p_D_80126940;
     m1.t[1] = *(short *)(param_1 + 0x2A) + D_80126942;
@@ -509,7 +509,7 @@ void func_8017DF1C(s32 a0) {
 
     if (tag != 0) {
         if (((Unkstruct_801202A0 *)a0)->unk76 < 0x3d4) {
-            D_80182ADC[((Unkstruct_801202A0 *)a0)->extD.kSC03_023_8017DF1C.unk102]();
+            D_80182ADC[((Unkstruct_801202A0 *)a0)->unk100.kSC03_023_8017DF1C.unk102]();
         } else {
             D_80182AC4[tag]();
         }
@@ -724,7 +724,7 @@ void func_8017E614(s32 a0) {
     if ((ok & 0xFF) == 0) {
         guess_FreeActor((void *)a0);
     } else {
-        ((Unkstruct_801202A0 *)a0)->extD.kSC03_023_8017DF1C.unk102 = 0;
+        ((Unkstruct_801202A0 *)a0)->unk100.kSC03_023_8017DF1C.unk102 = 0;
         func_80143970(a0);
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         guess_ClearVelocityAndSetGravity(a0);
@@ -835,7 +835,7 @@ void func_8017E988(s32 param_1) {
         ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.m.vy = 0;
     }
     ((Unkstruct_801202A0 *)param_1)->unk84 = 0xA;
-    ((Unkstruct_801202A0 *)param_1)->extD.kSC03_023_8017DF1C.unk102 = 1;
+    ((Unkstruct_801202A0 *)param_1)->unk100.kSC03_023_8017DF1C.unk102 = 1;
     ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C = 0;
     if ((guess_GetGameVarByte(0xCC) & 0xFF) != 0xF) {
         func_800291A0(0xCC, 1);
@@ -853,7 +853,7 @@ void func_8017EA40(s32 s0) {
     } else if (v1 >= 0x61) {
         ((Unkstruct_8001C9D0 *)*(s32 *)(s0 + 0x20))->head.unk10.m.vy = 0x400;
     } else {
-        ((Unkstruct_801202A0 *)s0)->extD.kSC03_023_8017DF1C.unk102 = 2;
+        ((Unkstruct_801202A0 *)s0)->unk100.kSC03_023_8017DF1C.unk102 = 2;
     }
     guess_SetVelocityXZFromLocal(s0, D_80182AB8);
     a0 = func_8012CBCC(s0);

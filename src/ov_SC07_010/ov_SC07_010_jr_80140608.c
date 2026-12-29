@@ -3,7 +3,7 @@
 #include "ov_SC07_010.h"
 
 extern s16 D_8011514C;
-extern u8 guess_g_MenuPanelSizes[];   /* macro-canonical (§8e) */ // Names ledger: config/names.tsv guess_g_MenuPanelSizes
+extern MenuPanelRowCol guess_g_MenuPanelSizes[];   /* macro-canonical (§8e) */ // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 extern s32 guess_TestGameFlag(s32 arg);
 
 #include "common.h"
@@ -87,7 +87,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 #include "../shared/ov/func_80141874.h"
 
-extern u8 guess_g_MenuPanelSizes[]; extern s16 aMenuPanelSizes_hs __asm__("guess_g_MenuPanelSizes"); // Names ledger: config/names.tsv guess_g_MenuPanelSizes
+extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 
 extern s32  guess_TestGameFlag(s32 a0);
 

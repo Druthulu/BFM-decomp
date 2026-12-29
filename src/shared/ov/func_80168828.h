@@ -3,9 +3,9 @@ void func_80168828(Unkstruct_8011D030 *param_1)
 {
 
     Src_800173DC thing;
-    s16 matA[16];
-    s16 matB[16];
-    s16 svec[4];
+    MATRIX matA;
+    MATRIX matB;
+    SVECTOR svec;
     u16 *p;
     short i;
 
@@ -29,28 +29,28 @@ void func_80168828(Unkstruct_8011D030 *param_1)
     thing.unk1C.v1.unk1 = 0xc0;
     thing.attr = 0x50000000;
 
-    svec[0] = param_1->unk4.i.hi.u;
-    svec[1] = param_1->unk8.i.hi.u;
-    svec[2] = param_1->unkC.i.hi.u;
-    func_80017E68(svec, matA);
+    svec.vx = param_1->unk4.i.hi.u;
+    svec.vy = param_1->unk8.i.hi.u;
+    svec.vz = param_1->unkC.i.hi.u;
+    func_80017E68(&svec, &matA);
 
-    svec[0] = svec[1] = svec[2] = (param_1->unk1C.s << 11) + 0x1000;
-    func_80017DC4(svec, matA);
+    svec.vx = svec.vy = svec.vz = (param_1->unk1C.s << 11) + 0x1000;
+    func_80017DC4(&svec, &matA);
 
-    svec[0] = param_1->unk10.i.hi.u;
-    svec[1] = param_1->unk14.i.hi.u;
-    svec[2] = param_1->unk18.i.hi.u;
-    RotMatrixYXZ(svec, matB);
+    svec.vx = param_1->unk10.i.hi.u;
+    svec.vy = param_1->unk14.i.hi.u;
+    svec.vz = param_1->unk18.i.hi.u;
+    RotMatrixYXZ(&svec, &matB);
 
-    func_80048EAC(matA, matB);
+    func_80048EAC(&matA, &matB);
 
-    svec[1] = 0;
+    svec.vy = 0;
     p = engData_80181BEC;
     for (i = 0; i < 4; i++) {
-        svec[0] = *p++;
-        svec[2] = *p++;
-        ((void (*)(void *, void *))RotMatrixZYX)(svec, matA);
-        func_80048EAC(matB, matA);
-        func_800173BC(&thing, matA);
+        svec.vx = *p++;
+        svec.vz = *p++;
+        RotMatrixZYX(&svec, &matA);
+        func_80048EAC(&matB, &matA);
+        func_800173BC(&thing, &matA);
     }
 }

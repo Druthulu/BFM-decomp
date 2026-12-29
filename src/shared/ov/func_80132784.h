@@ -1,113 +1,107 @@
 /* func_80132784 — shared body (overlay slot 0x80128158, h_exact 040f7b51). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_80132784(s32 a0, s32 a1, u32 a2)
+void func_80132784(Unkstruct_801202A0 *a0, Unkstruct_801202A0 *a1, u32 a2)
 {
-  s32 s7 = a0;
-  s32 s0p = a1;
-  u32 s2v = a2;
-  s32 s6;
-  s32 s1m;
-  s16 sVar1;
-  u8 buf[0xC0];
-  if (((*((s32 *) (s7 + 0x20))) != 0) || ((*((s32 *) (s0p + 0x20))) != 0))
+  COORD2_8001EFE0 base; /* the parent's frame */
+  MATRIX lw;
+  MATRIX key;
+  MATRIX part;
+  SVECTOR rot;
+  s32 unused[2]; /* the frame holds 8 bytes more, never touched */
+  Unkstruct_8001C9D0 *m;
+  u32 v;
+  s16 t;
+  if (a0->unk20.m != 0 || a1->unk20.m != 0)
   {
-    s6 = *((s32 *) (s0p + 0x20));
-    s1m = *((s32 *) (s6 + 0x20));
-    if (s1m != 0)
+    m = a1->unk20.m;
+    v = m->head.unk20.u;
+    if (v != 0)
     {
-      *((s32 *) (buf + 0x48)) = *((s32 *) (s6 + 0x78));
-      *((s32 *) (buf + 0x00)) = 0;
-      if (((*((u16 *) (s6 + 0x2C))) & 1) != 0)
+      base.super = m->unk78;
+      base.flg.s = 0;
+      if ((m->head.unk2C.u & 1) != 0)
       {
-        *((Blk16 *) (buf + 0x04)) = *((Blk16 *) (s6 + 0x34));
-        *((Blk16 *) (buf + 0x14)) = *((Blk16 *) (s6 + 0x44));
+        base.coord = m->unk34.coord;
       }
       else
       {
-        RotMatrixZYX(s6 + 0x10, (s32) (buf + 0x04));
-        sVar1 = (*((s16 *) (s0p + 6))) + (*((s16 *) (s0p + 0x50)));
-        *((s16 *) (s6 + 8)) = sVar1;
-        *((s32 *) (buf + 0x18)) = (s32) sVar1;
-        sVar1 = (*((s16 *) (s0p + 0xA))) + (*((s16 *) (s0p + 0x52)));
-        *((s16 *) (s6 + 0xA)) = sVar1;
-        *((s32 *) (buf + 0x1C)) = (s32) sVar1;
-        sVar1 = (*((s16 *) (s0p + 0xE))) + (*((s16 *) (s0p + 0x54)));
-        *((s16 *) (s6 + 0xC)) = sVar1;
-        *((s32 *) (buf + 0x20)) = (s32) sVar1;
-        *((Blk16 *) (s6 + 0x34)) = *((Blk16 *) (buf + 0x04));
-        *((Blk16 *) (s6 + 0x44)) = *((Blk16 *) (buf + 0x14));
-        *((u16 *) (s6 + 0x2C)) = (*((u16 *) (s6 + 0x2C))) | 1;
+        RotMatrixZYX(&m->head.unk10.m, &base.coord);
+        t = a1->unk4.i.hi.s + a1->unk50.m.vx;
+        m->head.unk8.sv.vx = t;
+        base.coord.t[0] = t;
+        t = a1->unk8.i.hi.s + a1->unk50.m.vy;
+        m->head.unk8.sv.vy = t;
+        base.coord.t[1] = t;
+        t = a1->unkC.i.hi.s + a1->unk50.m.vz;
+        m->head.unk8.sv.vz = t;
+        base.coord.t[2] = t;
+        m->unk34.coord = base.coord;
+        m->head.unk2C.u |= 1;
       }
-      if (((*((u16 *) (s6 + 0x2C))) & 0x10) != 0)
+      if ((m->head.unk2C.u & 0x10) != 0)
       {
-        func_80020F34((s32) (buf + 0x04), s6 + 0x18);
+        func_80020F34((s32)&base.coord, (s32)&m->head.unk18.m);
       }
-      GsGetLw((s32) (buf + 0x00), (s32) (buf + 0x50));
-      if (((s1m & 0x1000000) == 0) && (((*((u16 *) (s6 + 0x2C))) & 0x40) == 0))
+      GsGetLw((s32)&base, (s32)&lw);
+      if ((v & 0x1000000) == 0 && (m->head.unk2C.u & 0x40) == 0)
       {
-        s1m = s1m + ((s2v & 0xFFFF) * 0xC);
-        RotMatrixZYX(s1m + 6, (s32) (buf + 0x70));
-        *((s32 *) (buf + 0x84)) = (s32) (*((s16 *) (s1m + 0)));
-        *((s32 *) (buf + 0x88)) = (s32) (*((s16 *) (s1m + 2)));
-        *((s32 *) (buf + 0x8C)) = (s32) (*((s16 *) (s1m + 4)));
+        RotKey_8012EA90 *k;
+        v += (a2 & 0xFFFF) * sizeof(RotKey_8012EA90);
+        k = (RotKey_8012EA90 *)v;
+        RotMatrixZYX((SVECTOR *)&k->rx, &key);
+        key.t[0] = k->tx;
+        key.t[1] = k->ty;
+        key.t[2] = k->tz;
       }
       else
       {
-        u32 *pu = (u32 *) ((s1m & 0xFEFFFFFF) + ((s2v & 0xFFFF) * 8));
+        RotKeyPk_8012EA90 *k = (RotKeyPk_8012EA90 *)(v & 0xFEFFFFFF) + (a2 & 0xFFFF);
         u32 w;
-        *((u16 *) (buf + 0xB0)) = *((u16 *) (((s32) pu) + 6));
-        w = *pu;
-        *((u16 *) (buf + 0xB2)) = ((u16) (*((u8 *) (((s32) pu) + 1)))) | ((u16) ((w & 0xF) << 8));
-        *((u16 *) (buf + 0xB4)) = ((u16) (w >> 0x10)) & 0xFF;
-        *((u16 *) (buf + 0xB4)) = (*((u16 *) (buf + 0xB4))) | ((u16) ((w & 0xF0) << 4));
-        RotMatrixZYX((s32) (buf + 0xB0), (s32) (buf + 0x70));
-        *((s32 *) (buf + 0x84)) = (s32) (*((s8 *) (((s32) pu) + 3)));
-        *((s32 *) (buf + 0x88)) = (s32) ((s8) pu[1]);
-        *((s32 *) (buf + 0x8C)) = (s32) (*((s8 *) (((s32) pu) + 5)));
+        rot.vx = k->rx;
+        w = k->u.w;
+        rot.vy = k->u.b.b1 | ((w & 0xF) << 8);
+        rot.vz = (w >> 0x10) & 0xFF;
+        rot.vz |= (w & 0xF0) << 4;
+        RotMatrixZYX(&rot, &key);
+        key.t[0] = k->u.b.tx;
+        key.t[1] = k->ty;
+        key.t[2] = k->tz;
       }
-      {
-gte_SetRotMatrix((s32 *)(buf + 0x50));
-gte_ldclmv((s16 *)(buf + 0x70)); gte_rtir();
-gte_stclmv((s16 *)(buf + 0x90));
-gte_ldclmv((s16 *)(buf + 0x72)); gte_rtir();
-gte_stclmv((s16 *)(buf + 0x92));
-gte_ldclmv((s16 *)(buf + 0x74)); gte_rtir();
-gte_stclmv((s16 *)(buf + 0x94));
-gte_SetTransMatrix((s32 *)(buf + 0x50));
-gte_ldlv0((s16 *)(buf + 0x84)); gte_rtv0tr();
-gte_stlvnl((s32 *)(buf + 0xA4));
-      }
-      s6 = *((s32 *) (s7 + 0x20));
-      RotMatrixZYX(s6 + 0x10, (s32) (buf + 0x70));
-      sVar1 = (*((s16 *) (s7 + 6))) + (*((s16 *) (s7 + 0x50)));
-      *((s16 *) (s6 + 8)) = sVar1;
-      *((s32 *) (buf + 0x84)) = (s32) sVar1;
-      sVar1 = (*((s16 *) (s7 + 0xA))) + (*((s16 *) (s7 + 0x52)));
-      *((s16 *) (s6 + 0xA)) = sVar1;
-      *((s32 *) (buf + 0x88)) = (s32) sVar1;
-      sVar1 = (*((s16 *) (s7 + 0xE))) + (*((s16 *) (s7 + 0x54)));
-      *((s16 *) (s6 + 0xC)) = sVar1;
-      *((s32 *) (buf + 0x8C)) = (s32) sVar1;
-      {
-gte_SetRotMatrix((s32 *)(buf + 0x90));
-gte_ldclmv((s16 *)(buf + 0x70)); gte_rtir();
-gte_stclmv((s16 *)(buf + 0x50));
-gte_ldclmv((s16 *)(buf + 0x72)); gte_rtir();
-gte_stclmv((s16 *)(buf + 0x52));
-gte_ldclmv((s16 *)(buf + 0x74)); gte_rtir();
-gte_stclmv((s16 *)(buf + 0x54));
-gte_SetTransMatrix((s32 *)(buf + 0x90));
-gte_ldlv0((s16 *)(buf + 0x84)); gte_rtv0tr();
-gte_stlvnl((s32 *)(buf + 0x64));
-      }
-      *((Blk16 *) (s6 + 0x34)) = *((Blk16 *) (buf + 0x50));
-      *((Blk16 *) (s6 + 0x44)) = *((Blk16 *) (buf + 0x60));
-      s0p = 0x30;
-      *((Blk16 *) (s6 + 0x54)) = *((Blk16 *) (buf + 0x50));
-      *((Blk16 *) (s6 + 0x64)) = *((Blk16 *) (buf + 0x60));
-      *((s32 *) (s6 + s0p)) = 1;
-      *((u16 *) (s6 + 0x2C)) = (*((u16 *) (s6 + 0x2C))) | 1;
+      gte_SetRotMatrix(&lw);
+      gte_ldclmv(&key.m[0][0]); gte_rtir();
+      gte_stclmv(&part.m[0][0]);
+      gte_ldclmv(&key.m[0][1]); gte_rtir();
+      gte_stclmv(&part.m[0][1]);
+      gte_ldclmv(&key.m[0][2]); gte_rtir();
+      gte_stclmv(&part.m[0][2]);
+      gte_SetTransMatrix(&lw);
+      gte_ldlv0(key.t); gte_rtv0tr();
+      gte_stlvnl(part.t);
+      m = a0->unk20.m;
+      RotMatrixZYX(&m->head.unk10.m, &key);
+      t = a0->unk4.i.hi.s + a0->unk50.m.vx;
+      m->head.unk8.sv.vx = t;
+      key.t[0] = t;
+      t = a0->unk8.i.hi.s + a0->unk50.m.vy;
+      m->head.unk8.sv.vy = t;
+      key.t[1] = t;
+      t = a0->unkC.i.hi.s + a0->unk50.m.vz;
+      m->head.unk8.sv.vz = t;
+      key.t[2] = t;
+      gte_SetRotMatrix(&part);
+      gte_ldclmv(&key.m[0][0]); gte_rtir();
+      gte_stclmv(&lw.m[0][0]);
+      gte_ldclmv(&key.m[0][1]); gte_rtir();
+      gte_stclmv(&lw.m[0][1]);
+      gte_ldclmv(&key.m[0][2]); gte_rtir();
+      gte_stclmv(&lw.m[0][2]);
+      gte_SetTransMatrix(&part);
+      gte_ldlv0(key.t); gte_rtv0tr();
+      gte_stlvnl(lw.t);
+      m->unk34.coord = lw;
+      m->unk54.workm = lw;
+      m->unk30 = 1;
+      m->head.unk2C.u |= 1;
     }
   }
-  return;
 }

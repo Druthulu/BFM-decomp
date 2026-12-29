@@ -6,13 +6,13 @@ void func_80142E38(Unkstruct_801202A0 *param_1)
 
     param_1->unk20.m = iVar2 = guess_AllocModelObject();
     if (iVar2 == 0) {
-        ((void (*)(void *))guess_FreeActorDuringSpawn)(param_1);
+        guess_FreeActorDuringSpawn(param_1);
     } else {
-        ((void (*)(void *, void *))guess_InitModelObjectKind3)(iVar2, &engData_80180060);
-        sVar1 = (*(u16 *)((u8 *)param_1 + 0x70) & 0xf) * 0x600 + 0x1200;
+        guess_InitModelObjectKind3(iVar2, &engData_80180060);
+        sVar1 = ((u16)param_1->unk70 & 0xf) * 0x600 + 0x1200;
         iVar2->head.unk18.w.unk1A.s = sVar1;
         iVar2->head.unk18.w.unk18.s = sVar1;
         param_1->unkFC.h = 0;
-        ((void (*)(void *))func_80142B2C)(param_1);
+        func_80142B2C(param_1);
     }
 }

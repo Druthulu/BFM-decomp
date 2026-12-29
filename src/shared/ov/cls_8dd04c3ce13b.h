@@ -2,11 +2,11 @@
  * exemplar src/ov_SC02_017/ov_SC02_017_jr_8017DF34.c:7869 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0 */
 void SHARED_FN(Unkstruct_801202A0 *a0)
 {
-    s32 v1;
+    struct S8012C658 *v1;
 
-    if (a0->extD.kcls_8dd04c3ce13b.unk102 == 0) {
-        ((void (*)(s32))func_8002A04C)((s32)a0);
-        if (*(u8 *)((char *)a0 + 0xC1) == 0xE) {
+    if (a0->unk100.kcls_8dd04c3ce13b.unk102 == 0) {
+        func_8002A04C(a0);
+        if (a0->unkC1 == 0xE) {
             func_8002AC00(0xB);
         }
     }
@@ -14,7 +14,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
     if (!((a0->unk70 & 0x8000))) {
         v1 = a0->unk68;
         if (v1 != 0 && (((short)a0->unk72 & 0x8000))) {
-            *(u16 *)(v1 + 0xA) = *(u16 *)(v1 + 0xA) & 0x7FFF;
+            v1->unkA.u = v1->unkA.u & 0x7FFF;
         }
     }
 

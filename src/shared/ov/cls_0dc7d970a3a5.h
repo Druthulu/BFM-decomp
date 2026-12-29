@@ -8,13 +8,13 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     if (v1->unk1 == 0) {
         v0 = 1;
     } else {
-        v0 = a0->extD.kcls_0dc7d970a3a5.unk108;
+        v0 = a0->unk100.kcls_0dc7d970a3a5.unk108;
         if (v0 == 0) {
             u16 arg = v1->unk2;
             v0 = func_80128CFC(arg);
-            a0->extD.kcls_0dc7d970a3a5.unk108 = v0;
+            a0->unk100.kcls_0dc7d970a3a5.unk108 = v0;
         }
-        v0 = a0->extD.kcls_0dc7d970a3a5.unk108;
+        v0 = a0->unk100.kcls_0dc7d970a3a5.unk108;
     }
 
     if (v0 != 0) {

@@ -523,13 +523,13 @@ void func_8017E218(s32 a0) {
         sp10.vz = 0x100;
     }
     if (sp10.vz >= 0x1341) {
-        ((Unkstruct_80126948 *)a0)->unk20.s = 0x155;
+        ((Unkstruct_80126948 *)a0)->unk20.vx = 0x155;
         v = 0x600;
     } else {
-        ((Unkstruct_80126948 *)a0)->unk20.s = 0xE3;
+        ((Unkstruct_80126948 *)a0)->unk20.vx = 0xE3;
         v = 0x400;
     }
-    ((Unkstruct_80126948 *)a0)->unk22.s = v;
+    ((Unkstruct_80126948 *)a0)->unk20.vy = v;
     func_8017E300(a0, &sp10);
 }
 

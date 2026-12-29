@@ -157,8 +157,8 @@ s32 func_8017E6F0(s32 param_1, s32 param_2) {
 
 
 SPRT *func_8017E93C(SPRT *p, DVECTOR *pos, s16 idx, Unkstruct_8018893C *box, s32 color) {
-    extern u8 guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
-    extern s8 guess_g_MenuPanelSizes[][2]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
+    extern MenuPanelRowCol guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
+    extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     s32 rows = D_80115138[idx];
     s16 row;
     s16 i;
@@ -172,7 +172,7 @@ SPRT *func_8017E93C(SPRT *p, DVECTOR *pos, s16 idx, Unkstruct_8018893C *box, s32
     if (rows < 6) {
         row = guess_GetMenuPanelCursorIndex(idx) << 1;
     } else {
-        row = (guess_g_MenuPanelCursors[idx * 2] - guess_g_MenuPanelScrollTops[idx]) << 1;
+        row = (guess_g_MenuPanelCursors[idx].b.row - guess_g_MenuPanelScrollTops[idx]) << 1;
     }
     p->x0 = (&pos->vx)[row] - 8;
     p->y0 = (&pos->vx)[row + 1];
@@ -190,7 +190,7 @@ SPRT *func_8017E93C(SPRT *p, DVECTOR *pos, s16 idx, Unkstruct_8018893C *box, s32
                 p->v0 = 48;
                 p->y0 = D_8019EBFA - 2;
             } else {
-                if (guess_g_MenuPanelSizes[panel][0] - (s8)guess_g_MenuPanelScrollTops[panel] <= 6) {
+                if ((s8)guess_g_MenuPanelSizes[panel].b.row - (s8)guess_g_MenuPanelScrollTops[panel] <= 6) {
                     continue;
                 }
                 p->v0 = 56;
@@ -527,10 +527,10 @@ case1:
     goto store;
 
 case2:
-    if (((Unkstruct_801202A0 *)a0)->extD.kSC01_008_8017F124.unk108 == 0) {
+    if (((Unkstruct_801202A0 *)a0)->unk100.kSC01_008_8017F124.unk108 == 0) {
         mode = guess_GetGameVarByte(0xDF) & 0xFF;
         cnt = mode + 1;
-        ((Unkstruct_801202A0 *)a0)->extD.kSC01_008_8017F124.unk108 = cnt;
+        ((Unkstruct_801202A0 *)a0)->unk100.kSC01_008_8017F124.unk108 = cnt;
         mode = cnt + zr;
         if (cnt >= 0xD) {
             mode = 0;

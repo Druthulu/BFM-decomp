@@ -5,9 +5,9 @@ int func_8012D664(int arg0, int arg1, int arg2) {
     int ret;
     int t;
 
-    s.x = (*(u16*)&guess_g_PlayerPosX);
-    s.y = (*(u16*)&guess_g_PlayerPosY) - 0x40;
-    s.z = (*(u16*)&guess_g_PlayerPosZ);
+    s.x = guess_g_PlayerPosX;
+    s.y = guess_g_PlayerPosY - 0x40;
+    s.z = guess_g_PlayerPosZ;
     ret = ((int(*)())func_800132BC)(arg0, &s);
     t = arg1 + 0x20;
     if (ret < t * t) {

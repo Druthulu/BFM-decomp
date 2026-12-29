@@ -2867,7 +2867,7 @@ void func_80181E04(void)
     s32 i;
     s32 z;
 
-    func_800547D8((s32)&engData_801A5888, &mtx);
+    func_800547D8(&engData_801A5888, &mtx);
     func_80052E38(&mtx);
 
     ot = &D_800A6610[guess_g_DoubleBufferIndex << 14];
@@ -3566,7 +3566,7 @@ void func_801832BC(s32 param_1) {
         l.vec[0] = ((Rec_80166690_80166690 *)temp + 22)->h[3];
         l.vec[1] = ((Rec_80166690_80166690 *)temp + 22)->h[4];
         l.vec[2] = ((Rec_80166690_80166690 *)temp + 22)->h[5];
-        RotMatrixZYX(l.vec, l.mat);
+        RotMatrixZYX((SVECTOR *)l.vec, (MATRIX *)l.mat);
         l.pos[0] = LOH(((Rec_80166690_80166690 *)temp + 22)->h[0]);
         l.pos[1] = LOH(((Rec_80166690_80166690 *)temp + 22)->h[1]);
         l.pos[2] = LOH(((Rec_80166690_80166690 *)temp + 22)->h[2]);

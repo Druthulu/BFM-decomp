@@ -413,7 +413,7 @@ void func_800CB910(Unkstruct_8011D030 *param_1) {
             vel.c = ((rand() & 0x1f) - 0x10) << 18;
         }
 
-        RotMatrixZYX((s32)&rot, (s32)&m);
+        RotMatrixZYX(&rot, &m);
         ApplyMatrixLV(&m, &vel, &vel);
 
         param_1->unk10.val = vel.a;

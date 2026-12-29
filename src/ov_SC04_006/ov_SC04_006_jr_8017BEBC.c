@@ -188,9 +188,9 @@ void func_8017D3E4(Unkstruct_80126948 *self, s16 *pos) {
 
     self->unk8.v0.unk8 = (s16)guess_EaseToward(self->unk8.v1.unk0, self->unkC.v0.unkC.i.lo, 4);
     self->unk10.val = (s16)guess_EaseToward(self->unk10.i.lo, self->unk14.v1.unk0, 4);
-    self->unk18.s = func_80012ABC(self->unk18.s, self->unk20.s, 4);
-    self->unk1A.s = func_80012ABC(self->unk1A.s, self->unk22.s, 4);
-    self->unk1C.s = func_80012ABC(self->unk1C.s, self->unk24.s, 4);
+    self->unk18.vx = func_80012ABC(self->unk18.vx, self->unk20.vx, 4);
+    self->unk18.vy = func_80012ABC(self->unk18.vy, self->unk20.vy, 4);
+    self->unk18.vz = func_80012ABC(self->unk18.vz, self->unk20.vz, 4);
     self->unk28 = guess_EaseToward(self->unk28, self->unk2E, 0x10);
     self->unk2A = guess_EaseToward(self->unk2A, self->unk30, 0x10);
     self->unk2C = guess_EaseToward(self->unk2C, self->unk32, 0x10);
@@ -199,7 +199,7 @@ void func_8017D3E4(Unkstruct_80126948 *self, s16 *pos) {
     self->unk3C.w.unk4C = self->unk2A + pos[1];
     self->unk3C.w.unk50 = self->unk2C + pos[2];
 
-    func_8017DD28(&self->unk18.u, (s16 *)sp10);
+    func_8017DD28(&self->unk18.vx, (s16 *)sp10);
 
     sp30[0] = 0;
     sp30[1] = 0;

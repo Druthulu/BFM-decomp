@@ -9,7 +9,7 @@ s32 func_8016130C(void *a0, s32 a1)
     }
     if ((a1 & 0x4000) != 0) {
         func_801599A4(a0);
-        ((void (*)(void *))func_8015BF48)(a0);
+        func_8015BF48(a0);
         return 1;
     }
     return 0;

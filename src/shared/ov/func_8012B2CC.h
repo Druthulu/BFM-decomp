@@ -5,12 +5,12 @@
  * Names ledger: config/names.tsv guess_UpdateActorModelMatrix */
 void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0)
 {
-    s32 a1;
+    Unkstruct_8001C9D0 *a1;
     Unkstruct_8001C9D0 *p;
     s16 v;
-    a1 = a0->unk20.val;
+    a1 = a0->unk20.m;
     if (a1 != 0) {
-        RotMatrixZYX(a1 + 0x10, a1 + 0x34);
+        RotMatrixZYX(&a1->head.unk10.m, &a1->unk34.coord);
         p = a0->unk20.m;
         v = a0->unk4.i.hi.u + a0->unk50.w.unk50;
         p->head.unk8.w.unk8.s = v;

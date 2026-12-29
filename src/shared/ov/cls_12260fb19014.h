@@ -6,9 +6,9 @@ void SHARED_FN(Unkstruct_8017CA80 *a0) {
 
     GsInitCoordinate2(0, (void *)a0);
     GsGetLw((s32)a0, (s32)sp10);
-    a0->unk18 = 0;
-    a0->unk1C = 0;
-    a0->unk20 = 0;
+    a0->frame.coord.t[0] = 0;
+    a0->frame.coord.t[1] = 0;
+    a0->frame.coord.t[2] = 0;
     a0->unk50 = 0;
     a0->unk52 = 0;
     a0->unk54 = 0;

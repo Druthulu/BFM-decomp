@@ -520,7 +520,7 @@ void func_8017EBC8(s32 param_1)
     D_801986F8[*(u16 *)(param_1 + 2)](param_1);
     a1 = *(s32 *)(param_1 + 0x20);
     *(u16 *)(a1 + 0x12) = *(u16 *)(a1 + 0x12) + *(u16 *)(param_1 + 0xFC);
-    func_8012DFD4((u8 *)param_1);
+    func_8012DFD4((Unkstruct_801202A0 *)param_1);
     if (*(u8 *)(param_1 + 0x74) != 0) {
         v0 = (s32)guess_g_PlayerModelPtr;
         ((Unkstruct_8001C9D0 *)v0)->head.unk10.m.vy = CAST_SIGN(u16, v0, 0x12) + *(u16 *)(param_1 + 0xFC);

@@ -765,7 +765,7 @@ void func_8017E6A0(void *a0) {
         i++;
     } while (i < 0x14);
     ((Unkstruct_801202A0 *)a0)->unk100.h = 0;
-    ((Unkstruct_801202A0 *)a0)->extD.kSC04_016_8017DCDC.unk102 = 0x40;
+    ((Unkstruct_801202A0 *)a0)->unk100.kSC04_016_8017DCDC.unk102 = 0x40;
 }
 
 
@@ -809,22 +809,22 @@ s32 func_8017E6E0(void *arg0) {
     if (((Unkstruct_801202A0 *)arg0)->unk100.h >= 0xC) {
         return 1;
     }
-    t = ((Unkstruct_801202A0 *)arg0)->extD.kSC04_016_8017DCDC.unk102 - 1;
-    ((Unkstruct_801202A0 *)arg0)->extD.kSC04_016_8017DCDC.unk102 = t;
+    t = ((Unkstruct_801202A0 *)arg0)->unk100.kSC04_016_8017DCDC.unk102 - 1;
+    ((Unkstruct_801202A0 *)arg0)->unk100.kSC04_016_8017DCDC.unk102 = t;
     if (t == -1) {
         /* two explicit stores, NOT a ternary/temp: the cross-jumped tail is what
            keeps the `sh 0x102` at the merge label instead of letting sched2 sink it */
         if (((Unkstruct_801202A0 *)arg0)->unk100.h < 4) {
-            ((Unkstruct_801202A0 *)arg0)->extD.kSC04_016_8017DCDC.unk102 = 8;
+            ((Unkstruct_801202A0 *)arg0)->unk100.kSC04_016_8017DCDC.unk102 = 8;
         } else {
-            ((Unkstruct_801202A0 *)arg0)->extD.kSC04_016_8017DCDC.unk102 = 1;
+            ((Unkstruct_801202A0 *)arg0)->unk100.kSC04_016_8017DCDC.unk102 = 1;
         }
         i = 0;
         pt = (s32 *)D_801ABB44;
         pc = (s32 *)(D_801ABB44 + 4);
         pf = (s32 *)(D_801ABB44 - 4);
         off2 = 0;
-        ((Unkstruct_801202A0 *)arg0)->extD.kSC04_016_8017DCDC.unk104 = ((Unkstruct_801202A0 *)arg0)->extD.kSC04_016_8017DCDC.unk104 + 4;
+        ((Unkstruct_801202A0 *)arg0)->unk100.kSC04_016_8017DCDC.unk104 = ((Unkstruct_801202A0 *)arg0)->unk100.kSC04_016_8017DCDC.unk104 + 4;
         do {
             if (*pf == 0) {
                 r = ((s32 (*)(s32, s32))func_8001D074)(0x3E, 0x7D);

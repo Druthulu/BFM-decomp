@@ -198,9 +198,9 @@ void func_8017D278(Unkstruct_80126948 *param_1, s16 *param_2)
 
     param_1->unk8.v0.unk8 = D_801F8AEC;
     param_1->unk10.val = (s16)guess_EaseToward((s32)param_1->unk10.i.lo, (s32)param_1->unk14.v1.unk0, 4);
-    param_1->unk18.s = func_80012ABC((s32)param_1->unk18.s, (s32)param_1->unk20.s, 4);
-    param_1->unk1A.s = func_80012ABC((s32)param_1->unk1A.s, (s32)param_1->unk22.s, 4);
-    param_1->unk1C.s = func_80012ABC((s32)param_1->unk1C.s, (s32)param_1->unk24.s, 4);
+    param_1->unk18.vx = func_80012ABC((s32)param_1->unk18.vx, (s32)param_1->unk20.vx, 4);
+    param_1->unk18.vy = func_80012ABC((s32)param_1->unk18.vy, (s32)param_1->unk20.vy, 4);
+    param_1->unk18.vz = func_80012ABC((s32)param_1->unk18.vz, (s32)param_1->unk20.vz, 4);
     param_1->unk28 = guess_EaseToward((s32)param_1->unk28, (s32)param_1->unk2E, 0x10);
     param_1->unk2A = guess_EaseToward((s32)param_1->unk2A, (s32)param_1->unk30, 0x10);
     param_1->unk2C = guess_EaseToward((s32)param_1->unk2C, (s32)param_1->unk32, 0x10);
@@ -209,7 +209,7 @@ void func_8017D278(Unkstruct_80126948 *param_1, s16 *param_2)
     param_1->unk3C.w.unk4C = (s32)param_1->unk2A + (s32)param_2[1];
     param_1->unk3C.w.unk50 = (s32)param_1->unk2C + (s32)param_2[2];
 
-    RotMatrixZYX(&param_1->unk18, (s32)&mtx);
+    RotMatrixZYX(&param_1->unk18, &mtx);
 
     mtx.t[0] = (s32)param_1->unk28 + (s32)param_2[0];
     mtx.t[1] = (s32)param_1->unk2A + (s32)param_2[1];

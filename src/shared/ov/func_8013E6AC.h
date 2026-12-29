@@ -7,18 +7,14 @@ void func_8013E6AC(void) {
     guess_g_MenuPanel = 0;
     D_80115124 = D_80078EC0;
     for (i = 0; i < 8; i++) {
-        *(s16 *)(guess_g_MenuPanelCursors + (i << 1)) = 0;
+        guess_g_MenuPanelCursors[i].h = 0;
         guess_g_MenuPanelScrollTops[i] = 0;
     }
     if (!((u32)guess_GetStoryProgress() < 5 || currentLocationId == 0x302A || currentLocationId == 0x3073)) {
         u16 *menuStep;
 
         for (i = 0; i < 5; i++) {
-            s32 *slide = &((s32 *)&guess_g_OpenMenuId)[i];
-            s32 step = engData_8017FFA8[i] * 3 >> 2;
-
-            slide[0x16] = step;
-            guess_g_MenuPanelSlideStep[i].f0 = step;
+            guess_g_MenuPanelSlideStep[i].f0 = guess_g_OpenMenuId.unk58[i].f0 = engData_8017FFA8[i] * 3 >> 2;
         }
         engData_8017FF80 = 2;
         engData_8017FF82 = 1;

@@ -415,7 +415,7 @@ void func_801859AC(void *a0)
         }
         func_80187994((s32)a0, (s32)D_801B9614, 1, 0x70);
         ((Unkstruct_801202A0 *)a0)->unk34 = 2;
-        ((Unkstruct_801202A0 *)*(s32 *)((s32)a0 + 0xCC))->extD.kSC03_001_80187DAC.unk108 = 0;
+        ((Unkstruct_801202A0 *)*(s32 *)((s32)a0 + 0xCC))->unk100.kSC03_001_80187DAC.unk108 = 0;
         ((Unkstruct_801202A0 *)*(s32 *)((s32)a0 + 0xCC))->unkB0 = 2;
         return;
     case 2:

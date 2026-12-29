@@ -36,7 +36,7 @@ void func_8017C730(Unkstruct_8017FA5C *arg0)
     s32 cd;
 
     lim = func_800491EC();
-    func_800547D8((u8 *)arg0 + 0x10, &mtx);
+    func_800547D8(&arg0->unk10, &mtx);
     func_80052E38(&mtx);
 
     org.vx = 0;

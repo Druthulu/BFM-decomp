@@ -618,7 +618,7 @@ void func_80180F08(void *a0)
     ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = 0;
     ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = 0;
     ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = 0;
-    func_80132784((s32)a0, ((Unkstruct_801202A0 *)a0)->unk64, CAST_SIGN(u16, (s32)a0, 0x70));
+    func_80132784(a0, ((Unkstruct_801202A0 *)a0)->unk64, CAST_SIGN(u16, (s32)a0, 0x70));
 
     ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = ((Unkstruct_8001C9D0 *)*(s32 *)((s32)a0 + 0x20))->unk34.f.unk48;
     ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = ((Unkstruct_8001C9D0 *)*(s32 *)((s32)a0 + 0x20))->unk34.f.unk4C;
@@ -674,7 +674,7 @@ void func_80181170(s32 arg0)
     *(u16 *)(((Unkstruct_801202A0 *)arg0)->unk20.p + 0x14) =
         *(u16 *)(((Unkstruct_801202A0 *)arg0)->unk20.p + 0x14) + CAST_SIGN(u16, arg0, 0x100);
 
-    s1 = ((s32 (*)(s32))func_8012CBF4)(arg0);
+    s1 = func_8012CBF4(arg0);
 
     if (CAST_SIGN(s16, arg0, 0xA) >= 0x101) {
         guess_FreeActor((void *)arg0);

@@ -18,7 +18,7 @@ void func_80155C64(Unkstruct_80126B58 *a0) {
     if (flags & 0x4000) {
         func_801599A4((void *)a0);
         guess_SpawnSmallObjectType2(a0, 1);
-        ((void (*)(void *))func_8015BF48)((void *)a0);
+        func_8015BF48(a0);
         return;
     }
     if (flags & 0x2000) {

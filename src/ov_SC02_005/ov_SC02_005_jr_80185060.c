@@ -14,8 +14,8 @@ void func_80185060(s32 a0, s32 a1)
     func_80187280(a0, t);
     ((Unkstruct_801202A0 *)a0)->unkC1 = 0;
     ((Unkstruct_801202A0 *)a0)->unkDC.val = 1;
-    if (((Unkstruct_801202A0 *)a0)->extD.kSC02_005_8018550C.unk104 == 0) {
-        ((Unkstruct_801202A0 *)a0)->extD.kSC02_005_8018550C.unk104 = (s16)a1;
+    if (((Unkstruct_801202A0 *)a0)->unk100.kSC02_005_8018550C.unk104 == 0) {
+        ((Unkstruct_801202A0 *)a0)->unk100.kSC02_005_8018550C.unk104 = (s16)a1;
     }
 
     flag = 0;
@@ -132,7 +132,7 @@ void func_80185214(s32 arg0) {
         ((Unkstruct_801202A0 *)self)->unk4.i.hi.u = ((Unkstruct_8001C9D0 *)*(void **)(self + 0x20))->unk34.f.unk48;
         ((Unkstruct_801202A0 *)self)->unk8.i.hi.u = ((Unkstruct_8001C9D0 *)*(void **)(self + 0x20))->unk34.f.unk4C;
         ((Unkstruct_801202A0 *)self)->unkC.i.hi.u = ((Unkstruct_8001C9D0 *)*(void **)(self + 0x20))->unk34.f.unk50;
-        ((Unkstruct_801202A0 *)self)->extD.kSC02_005_8018550C.unk102 = ((Unkstruct_801202A0 *)self)->unk8.i.hi.u;
+        ((Unkstruct_801202A0 *)self)->unk100.kSC02_005_8018550C.unk102 = ((Unkstruct_801202A0 *)self)->unk8.i.hi.u;
 
         func_8012B21C((void *)self);
 
@@ -335,25 +335,25 @@ void func_801858C4(void) {
 
 extern s16 D_80195B24[];
 
-void func_8018592C(u8 *arg0) {
+void func_8018592C(Unkstruct_801202A0 *arg0) {
     s16 val;
-    register u8 *a2 __asm__("$6");  // !FAKE: pin $6 — NEEDED DIFFERS (P36 rung B tus9) wall:cse-copy-merge
+    register Unkstruct_801202A0 *a2 __asm__("$6");  // !FAKE: pin $6 — NEEDED DIFFERS (P36 rung B tus9) wall:cse-copy-merge
     u32 idx;
     register s32 flags __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B tus9) wall:cse-copy-merge
 
     a2 = arg0;
-    flags = (s32)((Unkstruct_801202A0 *)a2)->extC.kSC02_005_801831A4.unkE8;
+    flags = (s32)a2->extC.kSC02_005_801831A4.unkE8;
     idx = D_801E4BBC;
-    ((Unkstruct_801202A0 *)a2)->extD.kSC02_005_801831A4.unk102 = 0;
+    a2->unk100.kSC02_005_801831A4.unk102 = 0;
     flags &= ~8;
-    ((Unkstruct_801202A0 *)a2)->extC.kSC02_005_801831A4.unkE8 = flags;
+    a2->extC.kSC02_005_801831A4.unkE8 = flags;
 
     if (idx < 2) {
         D_801E4BBC++;
     }
 
     val = D_80195B24[D_801E4BBC];
-    ((Unkstruct_801202A0 *)a2)->unk76 = val;
+    a2->unk76 = val;
     D_801E439C = val;
     D_801E4398 = val;
 
@@ -524,7 +524,7 @@ u16 func_80185E54(s32 arg0)
     u16 val;
 
     val = D_801E4BBC;
-    ((Unkstruct_801202A0 *)arg0)->extD.kSC02_005_80185E54.unk102 = 0;
+    ((Unkstruct_801202A0 *)arg0)->unk100.kSC02_005_80185E54.unk102 = 0;
     val = *(u16 *)D_801959E0[val];
     ((Unkstruct_801202A0 *)arg0)->unk100.h = val;
     return val;

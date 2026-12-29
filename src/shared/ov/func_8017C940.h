@@ -16,10 +16,10 @@ void func_8017C940(Unkstruct_801202A0 *a0) {
     s2 = a0->unkCC.a;
     s1 = a0->unkD0.s;
     if (v1->unk1 != 0) {
-        if (a0->extD.kSC02_027_8017C940.unk108 == 0) {
+        if (a0->unk100.kSC02_027_8017C940.unk108 == 0) {
             arg = v1->unk2;
             v0_s16 = func_80128CFC(arg);
-            a0->extD.kSC02_027_8017C940.unk108 = v0_s16;
+            a0->unk100.kSC02_027_8017C940.unk108 = v0_s16;
         }
     }
     tmp = s1->head.unk18.w.unk1A.u + 0x20;

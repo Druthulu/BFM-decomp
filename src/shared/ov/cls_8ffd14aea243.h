@@ -2,7 +2,7 @@
 s32 SHARED_FN(void *a0) {
     Unkstruct_801202A0 *a0_byte = (u8 *)a0;
     Unkstruct_801202A0 *v0 = a0_byte->unk64;
-    s16 v1 = a0_byte->extD.kcls_8ffd14aea243.unk108;
+    s16 v1 = a0_byte->unk100.kcls_8ffd14aea243.unk108;
     s16 v2 = v0->unk36;
 
     if (v1 == v2) {

@@ -102,7 +102,7 @@ timeout:
             func_80131E00(s0, 0xD);
             break;
         }
-        s1 = ((s32 (*)(s32))func_8012CBCC)(s0);
+        s1 = func_8012CBCC((Unkstruct_801202A0 *)s0);
         v0 = s1 & 0x2000;
 merge2:
         if (v0) {

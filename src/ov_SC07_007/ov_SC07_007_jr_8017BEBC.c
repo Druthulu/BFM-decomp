@@ -735,16 +735,16 @@ void func_8017E4C4(s32 a0) {
 void func_8017E51C(s32 arg0)
 {
     Unkstruct_80126948 *ptr = guess_g_ActiveCamera;
-    ptr->unk1A.u = 0xE00;
-    ptr->unk22.u = 0xE00;
+    ptr->unk18.vy = 0xE00;
+    ptr->unk20.vy = 0xE00;
     *(u16 *)(arg0 + 6) = 0;
     *(u16 *)(arg0 + 4) = *(u16 *)(arg0 + 4) + 1;
 }
 
 void func_8017E544(void) {
     Unkstruct_80126948 *p = guess_g_ActiveCamera;
-    p->unk1A.u -= 2;
-    p->unk22.u = p->unk1A.u;
+    p->unk18.vy -= 2;
+    p->unk20.vy = p->unk18.vy;
 }
 
 void func_8017E568(void *arg0) {
@@ -753,16 +753,16 @@ void func_8017E568(void *arg0) {
     p = guess_g_ActiveCamera;
     p->unk10.val = 0x190;
     p->unk14.v0.unk14 = 0x190;
-    p->unk1A.u = 0x200;
-    p->unk22.u = 0x200;
+    p->unk18.vy = 0x200;
+    p->unk20.vy = 0x200;
     M2C_FIELD(arg0, u16 *, 4) = (u16)(M2C_FIELD(arg0, u16 *, 4) + 1);
     M2C_FIELD(arg0, s16 *, 0x6) = 0;
 }
 
 void func_8017E59C(void) {
     Unkstruct_80126948 *p = guess_g_ActiveCamera;
-    p->unk1A.u += 2;
-    p->unk22.u = p->unk1A.u;
+    p->unk18.vy += 2;
+    p->unk20.vy = p->unk18.vy;
 }
 
 
@@ -996,8 +996,8 @@ void func_8017EB34(s32 a0) {
     func_8017D158();
 
     v0 = 0x11C;
-    s1->unk1A.u = v0;
-    s1->unk22.u = v0;
+    s1->unk18.vy = v0;
+    s1->unk20.vy = v0;
 
     func_801813EC((s32)s0);
     func_8018122C((s32)s0, &D_80188AA8);

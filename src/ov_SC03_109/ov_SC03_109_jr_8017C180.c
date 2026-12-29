@@ -155,7 +155,7 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 void func_8017D694(s32 *a0) {
     D_80181E64[((Unkstruct_801202A0 *)a0)->unk2]();
     *(u16 *)(((Unkstruct_801202A0 *)a0)->unk20.val + 0x12) += (u16)((Unkstruct_801202A0 *)a0)->unkFC.h;
-    func_8012DFD4((u8 *)a0);
+    func_8012DFD4((Unkstruct_801202A0 *)a0);
     if (((Unkstruct_801202A0 *)a0)->unk74 != 0) {
         guess_g_PlayerModelPtr->head.unk10.m.vy += (u16)((Unkstruct_801202A0 *)a0)->unkFC.h;
     }
@@ -253,7 +253,7 @@ void func_8017D9D8(s32 a0)
     if (guess_TickWaitTimer() != 0) {
         ((Unkstruct_801202A0 *)a0)->unkFC.h = (u16)((Unkstruct_801202A0 *)a0)->unkFC.h + 4;
         if ((s16)((Unkstruct_801202A0 *)a0)->unkFC.h >= 0x11) {
-            ((void (*)(void *))func_8017D66C)((void *)a0);
+            func_8017D66C((Unkstruct_801202A0 *)a0);
         }
     } else {
         v0 = CAST_SIGN(s16, a0, 0xFC);

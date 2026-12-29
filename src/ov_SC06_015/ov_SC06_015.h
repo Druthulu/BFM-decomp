@@ -35,7 +35,7 @@ extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPane
 extern s16 D_80115124;
 extern s16 guess_g_MenuExitRequest; // Names ledger: config/names.tsv guess_g_MenuExitRequest
 extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
-extern u8 guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
+extern MenuPanelRowCol guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
 extern s16 D_8011514E;
 extern u16 D_8011515C;
 extern u16 D_8011515E;
@@ -285,11 +285,11 @@ extern s32 VectorNormalSS(void *, void *);
 extern void ApplyMatrixSV(void *, void *, void *);
 extern s32 func_800491EC(void);
 extern void RotTransSV(void *, void *, void *);
-extern MATRIX *RotMatrixZYX(s32, s32);
+extern MATRIX *RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void RotMatrixX(s32, void *);
 extern void GsInitCoordinate2(s32, void *);
 extern void func_80052E38(MATRIX2 *);
-extern void func_800547D8(s32, MATRIX2 *);
+extern void func_800547D8(COORD2_8001EFE0 *, MATRIX2 *);
 extern void SetPolyF3(void *);
 extern void StoreImage(s32, void *);
 extern void MoveImage(void *, s32, s32);

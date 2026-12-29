@@ -520,8 +520,8 @@ void func_80182BD0(u8 *a0) {
             a0[0x20D] = a0[0x20D] + 1;
             *(Blk_0xA4 *) D_80126E60 = *(Blk_0xA4 *) t0;
 
-            ((Unkstruct_80126948 *)t0)->unk18.s = 0x71;
-            ((Unkstruct_80126948 *)t0)->unk20.s = 0x71;
+            ((Unkstruct_80126948 *)t0)->unk18.vx = 0x71;
+            ((Unkstruct_80126948 *)t0)->unk20.vx = 0x71;
             ((Unkstruct_80126948 *)t0)->unk10.val = 0x100;
             ((Unkstruct_80126948 *)t0)->unk14.v0.unk14 = 0x100;
             ((Unkstruct_80126948 *)t0)->unk2A = 0x40;
@@ -541,8 +541,8 @@ void func_80182BD0(u8 *a0) {
             t3 = t3 + 0x16;
             ((Unkstruct_80126948 *)t0)->unk2A = t2;
             ((Unkstruct_80126948 *)t0)->unk30 = t2;
-            ((Unkstruct_80126948 *)t0)->unk1A.u = t3;
-            ((Unkstruct_80126948 *)t0)->unk22.u = t3;
+            ((Unkstruct_80126948 *)t0)->unk18.vy = t3;
+            ((Unkstruct_80126948 *)t0)->unk20.vy = t3;
         }
     }
 }
@@ -1299,7 +1299,7 @@ void func_8018483C(s32 a0) {
         s32 c0;
 
         *q = *p & 0xFFF;
-        RotMatrixZYX((s32)q - 2, (s32)&D_801E8788);
+        RotMatrixZYX((SVECTOR *)((s32)q - 2), (MATRIX *)&D_801E8788);
 
         a0 = *p;
         if ((a0 & 3) == 0) {

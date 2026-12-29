@@ -566,8 +566,8 @@ void func_8017EAB0(s32 a0) {
     s16 v0;
 
     v0 = CAST_SIGN(u16, a0, 0x22) + 0xB;
-    ((Unkstruct_80126948 *)a0)->unk22.s = v0;
-    ((Unkstruct_80126948 *)a0)->unk1A.s = v0;
+    ((Unkstruct_80126948 *)a0)->unk20.vy = v0;
+    ((Unkstruct_80126948 *)a0)->unk18.vy = v0;
     func_8017EAE4(a0, &D_80192288);
 }
 
@@ -1498,7 +1498,7 @@ void func_80180854(s32 arg0)
             val += 0xFFF;
         }
         ((Unkstruct_801202A0 *)arg0)->unk8.i.hi.s = (s16)(((Unkstruct_801202A0 *)arg0)->unk88.w.unk8A + (val >> 12) - p[4]);
-        func_8012DFD4((u8 *)arg0);
+        func_8012DFD4((Unkstruct_801202A0 *)arg0);
         if (((Unkstruct_801202A0 *)D_801C7E30)->unk2 < 0xA) {
             x = ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.s;
             if (x + p[2] <= *b5e && *b5e <= x + p[3]) {
@@ -1531,13 +1531,13 @@ void func_80180AA0(short *param_1) {
     s32 val;
     D_80192770[((Unkstruct_801202A0 *)param_1)->unk2]();
     if (((Unkstruct_801202A0 *)param_1)->unk0 != 0) {
-        u8 *arg = (u8 *)param_1;
+        Unkstruct_801202A0 *arg = (Unkstruct_801202A0 *)param_1;
         __asm__("" ::: "$4");  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B tus9) wall:sched1-birth-boost
-        val = (s32)*(s16 *)(((Unkstruct_801202A0 *)arg)->unk64->unk20.val + 0x1A) * (s32)D_80192734;
+        val = (s32)*(s16 *)(arg->unk64->unk20.val + 0x1A) * (s32)D_80192734;
         if (val < 0) {
             val += 0xFFF;
         }
-        ((Unkstruct_801202A0 *)arg)->unk8.i.hi.s = (s16)(((Unkstruct_801202A0 *)arg)->unk88.w.unk8A + (val >> 12) - D_80192734);
+        arg->unk8.i.hi.s = (s16)(arg->unk88.w.unk8A + (val >> 12) - D_80192734);
         func_8012DFD4(arg);
     }
 }

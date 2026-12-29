@@ -564,7 +564,7 @@ void func_801825DC(void *a0) {
     CAST_WIDTH(s32, (u8 *)s0, 0xC) = 0;
     CAST_WIDTH(s32, (u8 *)s0, 0x8) = 0;
     CAST_WIDTH(s32, (u8 *)s0, 0x4) = 0;
-    func_80132784((s32)s0, ((Unkstruct_801202A0 *)s0)->unk64, 4);
+    func_80132784(s0, ((Unkstruct_801202A0 *)s0)->unk64, 4);
 
     if (*(u16 *)((u8 *)(((Unkstruct_801202A0 *)s0)->unk64) + 2) != 10) {
         guess_FreeActor(s0);
@@ -600,7 +600,7 @@ void func_801826B4(void *a0)
     *(s32 *)((u8 *)s0 + 0xC) = 0;
     *(s32 *)((u8 *)s0 + 0x8) = 0;
     *(s32 *)((u8 *)s0 + 0x4) = 0;
-    func_80132784((s32)s0, *(s32 *)((u8 *)s0 + 0x64), 4);
+    func_80132784(s0, *(s32 *)((u8 *)s0 + 0x64), 4);
 
     guess_RotTransSVWithObjMatrix((s32)s0, (s32)&D_801890D8, (s32)out);
     *(u16 *)((u8 *)s0 + 0x6) = out[0];

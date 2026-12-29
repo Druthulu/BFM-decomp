@@ -80,7 +80,7 @@ typedef void (*Handler)(struct Entry_8016E95C *);
  */
 
 s32 func_8017E378(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
-    extern u8  guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
+    extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 
     s32 *p = (s32 *)arg0;
     s32 ret;
@@ -88,7 +88,7 @@ s32 func_8017E378(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
 
     *arg4 = 0x808080;
     lim = D_80115159[(s16)arg2 * 2];
-    lim = lim * guess_g_MenuPanelSizes[(s16)arg2 * 2];
+    lim = lim * guess_g_MenuPanelSizes[(s16)arg2].b.row;
     ret = 0;
 
     switch ((s16)arg1) {                            /* jtbl_801CC4B4 */

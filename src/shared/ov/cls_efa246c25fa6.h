@@ -3,7 +3,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
 {
     Unkstruct_8001C9D0 *v1;
 
-    if ((((s32 (*)(void *))func_8012CBCC)(a0) & 0x2000) != 0) {
+    if ((func_8012CBCC(a0) & 0x2000) != 0) {
         a0->unk2 = 2;
         a0->unk1C = 0x3C;
         a0->unk98 = 1;

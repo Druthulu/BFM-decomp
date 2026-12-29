@@ -9,7 +9,7 @@ void func_80130C08(Unkstruct_801202A0 *arg0) {
     if (!((u32)arg0->unkC4 & 2)) {
         if ((u32)arg0->unkB4 & 0x20000) {
             if ((u32)arg0->unkB4 & 1) {
-                if ((u8)((s32 (*)(void *))func_8012CBCC)(arg0) == 2) {
+                if ((u8)func_8012CBCC(arg0) == 2) {
                     ((void (*)(void *, s32))func_80131E00)((void *)arg0, 0x12);
                     return;
                 }

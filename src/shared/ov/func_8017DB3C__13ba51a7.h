@@ -19,10 +19,10 @@ void func_8017DB3C(Unkstruct_801202A0 *a0) {
     s1 = a0->unkD0.s;
 
     if (v1->unk1 != 0) {
-        if (a0->extD.kSC04_002_8017DB3C.unk108 == 0) {
+        if (a0->unk100.kSC04_002_8017DB3C.unk108 == 0) {
             arg = v1->unk2;
             v0_s16 = func_80128CFC(arg);
-            a0->extD.kSC04_002_8017DB3C.unk108 = v0_s16;
+            a0->unk100.kSC04_002_8017DB3C.unk108 = v0_s16;
         }
     }
 

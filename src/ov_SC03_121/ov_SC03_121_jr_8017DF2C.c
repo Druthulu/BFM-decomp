@@ -23,7 +23,7 @@ void func_8017DF2C(s32 a0) {
         }
         ((Unkstruct_8001C9D0 *)*(s32 *)(s0 + 0x20))->head.unk10.m.vy += guess_TurnStepToTarget((s32)s0, 0x10);
         ((Unkstruct_8001C9D0 *)*(s32 *)(s0 + 0x20))->head.unk10.m.vy &= 0xFFF;
-        func_8012CBCC((s32)s0);
+        func_8012CBCC((Unkstruct_801202A0 *)s0);
         t = guess_DistSqToPlayer((s32)s0);
         arr[2] = t * -0x20;
         arr[0] = 0;

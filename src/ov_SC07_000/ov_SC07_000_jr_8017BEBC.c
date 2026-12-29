@@ -227,19 +227,19 @@ void func_8017DE00(void)
             D_801861C8[i] = 1;
         }
         D_801D0598 = 1;
-        func_8013C0F8((s32)&D_801A3560);
-        func_8017CD9C((s32)&D_801D0540);
+        func_8013C0F8(&D_801A3560);
+        func_8017CD9C(&D_801D0540);
         engData_801A585C = engData_801A585C + 1;
         break;
 
     case 1:
         for (i = 0; i < 30; i++) {
             if (D_801861C8[i] != 0) {
-                func_8017CDF0((s32)&engData_801A5878, D_801860D8[i], D_80186150[i]);
+                func_8017CDF0(&engData_801A5878, D_801860D8[i], D_80186150[i]);
             }
         }
         if (D_801D0598 != 0) {
-            func_8017CDF0((s32)&engData_801A5878, (s32)&D_801A3560, (s32)&D_801D0540);
+            func_8017CDF0(&engData_801A5878, &D_801A3560, &D_801D0540);
         }
         break;
     }
@@ -250,10 +250,10 @@ void func_8017DE00(void)
     }
 
 void func_8017DF94(s32 arg0, s16 *arg1, s32 arg2) {
-    *(s32 *)(D_80186150[arg0] + 6) = arg1[0];
-    *(s32 *)(D_80186150[arg0] + 7) = arg1[1];
-    *(s32 *)(D_80186150[arg0] + 8) = arg1[2];
-    *D_80186150[arg0] = 0;
+    D_80186150[arg0]->frame.coord.t[0] = arg1[0];
+    D_80186150[arg0]->frame.coord.t[1] = arg1[1];
+    D_80186150[arg0]->frame.coord.t[2] = arg1[2];
+    D_80186150[arg0]->frame.flg.s = 0;
     D_801861C8[arg0] = arg2;
 }
 
@@ -535,8 +535,8 @@ void func_8017E658(void *a0) {
 void func_8017E7A0(s32 arg0) {
     s16 var_a0;
 
-    var_a0 = ((Unkstruct_801202A0 *)arg0)->extD.kcls_d736d5fea74c.unk102 + 0x20;
-    ((Unkstruct_801202A0 *)arg0)->extD.kcls_d736d5fea74c.unk102 = var_a0;
+    var_a0 = ((Unkstruct_801202A0 *)arg0)->unk100.kcls_d736d5fea74c.unk102 + 0x20;
+    ((Unkstruct_801202A0 *)arg0)->unk100.kcls_d736d5fea74c.unk102 = var_a0;
     *(s16 *)(arg0 + 0x52) = rsin(var_a0) >> 8;
 }
 
@@ -545,7 +545,7 @@ void func_8017E7E8(void *a0) {
         s32 v0 = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
         s32 v1 = *(u16 *)((s32)a0 + 0x52);
         *(u16 *)((s32)a0 + 0x52) = 0;
-        ((Unkstruct_801202A0 *)a0)->extD.kcls_d736d5fea74c.unk102 = 0;
+        ((Unkstruct_801202A0 *)a0)->unk100.kcls_d736d5fea74c.unk102 = 0;
         ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = v0 + v1;
     }
 

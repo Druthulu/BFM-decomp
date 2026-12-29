@@ -57,7 +57,7 @@ LAB_EC8:
             param_1->unk88.u.vy = param_1->unk246.u;
             param_1->unk88.u.vz = param_1->unk248.u;
         }
-        ((void (*)(void *))func_8015410C)(param_1);
+        func_8015410C(param_1);
         func_80159B3C((void *)param_1);
         func_80165718(param_1);
         return;
@@ -86,7 +86,7 @@ LAB_9C:
     D_8011F748 = 0;
 LAB_AC:
     if (D_8011F748 != 0) {
-        ((void (*)(void *))func_8015410C)(param_1);
+        func_8015410C(param_1);
         func_80159B3C((void *)param_1);
         func_8014BC44(param_1, s3->hp_current.u);
         D_8011DB0C = 0;

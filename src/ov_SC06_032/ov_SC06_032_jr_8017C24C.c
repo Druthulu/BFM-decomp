@@ -1720,7 +1720,7 @@ void func_8018029C(s32 p) {
         g28[0] = 0x40;
         g28[1] = ((Unkstruct_8001C9D0 *)*(s32 *)(p + 0x20))->head.unk10.m.vy;
         g28[2] = 0;
-        ((void (*)(void *, void *))RotMatrixZYX)(g28, buf58);
+        RotMatrixZYX((SVECTOR *)g28, (MATRIX *)buf58);
         i = 0;
         do {
             e = func_80132EF4(p, 0x22);

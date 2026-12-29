@@ -2,7 +2,7 @@
 void SHARED_FN(Unkstruct_8017FA5C *arg0) {
     extern u8 *D_800A5E60;
 
-    DVECTOR2 tmpxy[4];
+    union { DVECTOR2 v[4]; u32 w[4]; } tmpxy;
     SVECTOR2 box[8];
     SVECTOR2 sxy[8];
     MATRIX2 mtx;
@@ -13,7 +13,7 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0) {
     u32 i;
     u8 *vd;
     u32 ot;
-    u8 *pkt;
+    union { u8 *b; PolyFT3 *ft3; PolyGT3 *gt3; POLY_FT4 *ft4; PolyGT4 *gt4; u32 *w; u32 a; } pkt;
     s16 x3, z3, y3;
     Prim_SC03_090_8017D960 *prim;
     u32 nprim;
@@ -38,7 +38,7 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0) {
     s32 xmn1, xmx1, xmn2, xmx2;
     s32 mnc, mxc;
     s16 my, mny, mx, mn;
-    u8 *base;
+    Unkstruct_8012956C *base;
     s32 f0, f1, f2;
     s16 x0, y0, z0, x1, y1, z1, x2, y2, z2;
     s32 a0v, a1v, a2v;
@@ -49,9 +49,9 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0) {
     u32 cb;
     u32 rgbw;
 
-    base = ((u8 *)guess_g_RenderWork);
+    base = guess_g_RenderWork;
     lim = func_800491EC() + arg0->unk64;
-    func_800547D8((s32)&arg0->unk10, &mtx);
+    func_800547D8(&arg0->unk10, &mtx);
     func_80052E38(&mtx);
 
     r2lo = 0;
@@ -105,11 +105,11 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0) {
     lo2y = cy2 - r2;  hi2y = cy2 + r2;
     lo2z = cz2 - r2;  hi2z = cz2 + r2;
 
-    pkt = D_800A5E60;
+    pkt.b = D_800A5E60;
     part = arg0->unkC;
     nparts = arg0->unk8->unk8;
     vtx = arg0->unk8->unk10;
-    ot = (u32)&D_800A6610[(((Unkstruct_8012956C *)base)->unkA3D2) << 14];
+    ot = (u32)&D_800A6610[base->unkA3D2 << 14];
 
     for (j = 0; j < nparts; j++, part++) {
         wx = part->xx;
@@ -212,17 +212,17 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0) {
                                 case 6:
                                 case 7:
                                     /* ---------------- TRI (FT3 / GT3) ---------------- */
-                                    gte_stsxy3c(&tmpxy[0]);
+                                    gte_stsxy3c(&tmpxy.v[0]);
                                     gte_stsz3(&g.sz0, &g.sz1, &g.sz2);
-                                    if (tmpxy[0].vx > tmpxy[1].vx) { mx = tmpxy[0].vx; mn = tmpxy[1].vx; }
-                                    else { mn = tmpxy[0].vx; mx = tmpxy[1].vx; }
-                                    if (tmpxy[2].vx > mx) mx = tmpxy[2].vx;
-                                    else if (tmpxy[2].vx < mn) mn = tmpxy[2].vx;
+                                    if (tmpxy.v[0].vx > tmpxy.v[1].vx) { mx = tmpxy.v[0].vx; mn = tmpxy.v[1].vx; }
+                                    else { mn = tmpxy.v[0].vx; mx = tmpxy.v[1].vx; }
+                                    if (tmpxy.v[2].vx > mx) mx = tmpxy.v[2].vx;
+                                    else if (tmpxy.v[2].vx < mn) mn = tmpxy.v[2].vx;
                                     if (mx >= -0xA0 && mn < 0xA1) {
-                                        if (tmpxy[0].vy > tmpxy[1].vy) { my = tmpxy[0].vy; mny = tmpxy[1].vy; }
-                                        else { mny = tmpxy[0].vy; my = tmpxy[1].vy; }
-                                        if (tmpxy[2].vy > my) my = tmpxy[2].vy;
-                                        else if (tmpxy[2].vy < mny) mny = tmpxy[2].vy;
+                                        if (tmpxy.v[0].vy > tmpxy.v[1].vy) { my = tmpxy.v[0].vy; mny = tmpxy.v[1].vy; }
+                                        else { mny = tmpxy.v[0].vy; my = tmpxy.v[1].vy; }
+                                        if (tmpxy.v[2].vy > my) my = tmpxy.v[2].vy;
+                                        else if (tmpxy.v[2].vy < mny) mny = tmpxy.v[2].vy;
                                         if (my >= -0x6E && mny < 0x6F) {
                                             s32 za, zb;
                                             if (g.sz0 > g.sz1) { za = g.sz0; if (za < g.sz2) za = g.sz2; }
@@ -265,39 +265,39 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0) {
                                                 ATTEN(a2v, f2, x2, y2, z2, cx2, cy2, cz2, r2, r2lo);
                                                 CLAMP80(c2, a0v, a1v, a2v);
 
-                                                *(u32 *)&((PolyGT3 *)pkt)->unk8.v0.unk8.v0.x0 = *(u32 *)&tmpxy[0];
-                                                *(u32 *)&((PolyGT3 *)pkt)->unk14.v0.unk14.v0.x1 = *(u32 *)&tmpxy[1];
-                                                *(u32 *)&((PolyGT3 *)pkt)->unk20.v0.unk20.v0.x2 = *(u32 *)&tmpxy[2];
+                                                pkt.gt3->unk8.v0.unk8.v1.unk0 = tmpxy.w[0];
+                                                pkt.gt3->unk14.v0.unk14.v1.unk0 = tmpxy.w[1];
+                                                pkt.gt3->unk20.v0.unk20.v1.unk0 = tmpxy.w[2];
                                                 tp = (u32 *)prim->unk0.v0.a;
                                                 cb = 0x34000000;
                                                 rgbw = (c0 | cb) | (c0 << 8) | (c0 << 16);
-                                                ((PolyGT3 *)pkt)->unk4.v0.rgb0 = rgbw;
+                                                pkt.gt3->unk4.v0.rgb0 = rgbw;
                                                 rgbw = (c1 | cb) | (c1 << 8) | (c1 << 16);
-                                                ((PolyGT3 *)pkt)->unk10.v0.rgb1 = rgbw;
+                                                pkt.gt3->unk10.v0.rgb1 = rgbw;
                                                 rgbw = (c2 | cb) | (c2 << 8) | (c2 << 16);
-                                                ((PolyGT3 *)pkt)->unk1C.v0.rgb2 = rgbw;
-                                                ((PolyGT3 *)pkt)->unkC.v0.unkC.v0.uv0 = tp[1];
-                                                ((PolyGT3 *)pkt)->unk18.v0.unk18.v0.uv1 = tp[2];
-                                                ((PolyGT3 *)pkt)->unk24.v0.uv2 = tp[3];
+                                                pkt.gt3->unk1C.v0.rgb2 = rgbw;
+                                                pkt.gt3->unkC.v0.unkC.v0.uv0 = tp[1];
+                                                pkt.gt3->unk18.v0.unk18.v0.uv1 = tp[2];
+                                                pkt.gt3->unk24.v0.uv2 = tp[3];
                                                 otp = (u32 *)(((g.opz >> 2) << 2) + ot);
-                                                *(u32 *)pkt = (*otp & 0xFFFFFF) | 0x9000000;
-                                                *otp = (*otp & 0xFF000000) | ((u32)pkt & 0xFFFFFF);
-                                                pkt += 0x28;
+                                                *pkt.w = (*otp & 0xFFFFFF) | 0x9000000;
+                                                *otp = (*otp & 0xFF000000) | (pkt.a & 0xFFFFFF);
+                                                pkt.b += 0x28;
                                             } else {
                                             u32 *otp;
-                                                *(u32 *)&((PolyFT3 *)pkt)->unk8.v0.x0 = *(u32 *)&tmpxy[0];
-                                                *(u32 *)&((PolyFT3 *)pkt)->unk10.v0.x1 = *(u32 *)&tmpxy[1];
-                                                *(u32 *)&((PolyFT3 *)pkt)->unk18.v0.x2 = *(u32 *)&tmpxy[2];
+                                                pkt.ft3->unk8.v1.unk0 = tmpxy.w[0];
+                                                pkt.ft3->unk10.v1.unk0 = tmpxy.w[1];
+                                                pkt.ft3->unk18.v1.unk0 = tmpxy.w[2];
                                                 tp = (u32 *)prim->unk0.v0.a;
                                                 cb = tp[0] & 0xFF000000;
-                                                ((PolyFT3 *)pkt)->unk4.v0.rgbc = cb;
-                                                ((PolyFT3 *)pkt)->unkC.v0.uvc0 = tp[1];
-                                                ((PolyFT3 *)pkt)->unk14.v0.uvp1 = tp[2];
-                                                ((PolyFT3 *)pkt)->unk1C.v0.uv2 = tp[3];
+                                                pkt.ft3->unk4.v0.rgbc = cb;
+                                                pkt.ft3->unkC.v0.uvc0 = tp[1];
+                                                pkt.ft3->unk14.v0.uvp1 = tp[2];
+                                                pkt.ft3->unk1C.v0.uv2 = tp[3];
                                                 otp = (u32 *)(((g.opz >> 2) << 2) + ot);
-                                                *(u32 *)pkt = (*otp & 0xFFFFFF) | 0x7000000;
-                                                *otp = (*otp & 0xFF000000) | ((u32)pkt & 0xFFFFFF);
-                                                pkt += 0x20;
+                                                *pkt.w = (*otp & 0xFFFFFF) | 0x7000000;
+                                                *otp = (*otp & 0xFF000000) | (pkt.a & 0xFFFFFF);
+                                                pkt.b += 0x20;
                                             }
                                         }
                                     }
@@ -305,26 +305,26 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0) {
                                 case 2:
                                 case 3:
                                     /* ---------------- QUAD (FT4 / GT4) ---------------- */
-                                    gte_stsxy3c(&tmpxy[0]);
+                                    gte_stsxy3c(&tmpxy.v[0]);
                                     gte_ldv0(vd);
                                     gte_rtps();
-                                    if (tmpxy[0].vx > tmpxy[1].vx) { mx = tmpxy[0].vx; mn = tmpxy[1].vx; }
-                                    else { mn = tmpxy[0].vx; mx = tmpxy[1].vx; }
-                                    if (tmpxy[2].vx > mx) mx = tmpxy[2].vx;
-                                    else if (tmpxy[2].vx < mn) mn = tmpxy[2].vx;
-                                    if (tmpxy[0].vy > tmpxy[1].vy) { my = tmpxy[0].vy; mny = tmpxy[1].vy; }
-                                    else { mny = tmpxy[0].vy; my = tmpxy[1].vy; }
-                                    if (tmpxy[2].vy > my) my = tmpxy[2].vy;
-                                    else if (tmpxy[2].vy < mny) mny = tmpxy[2].vy;
+                                    if (tmpxy.v[0].vx > tmpxy.v[1].vx) { mx = tmpxy.v[0].vx; mn = tmpxy.v[1].vx; }
+                                    else { mn = tmpxy.v[0].vx; mx = tmpxy.v[1].vx; }
+                                    if (tmpxy.v[2].vx > mx) mx = tmpxy.v[2].vx;
+                                    else if (tmpxy.v[2].vx < mn) mn = tmpxy.v[2].vx;
+                                    if (tmpxy.v[0].vy > tmpxy.v[1].vy) { my = tmpxy.v[0].vy; mny = tmpxy.v[1].vy; }
+                                    else { mny = tmpxy.v[0].vy; my = tmpxy.v[1].vy; }
+                                    if (tmpxy.v[2].vy > my) my = tmpxy.v[2].vy;
+                                    else if (tmpxy.v[2].vy < mny) mny = tmpxy.v[2].vy;
                                     gte_stflg(&g.flag);
                                     if (!(g.flag & 0x7F85E000)) {
                                         gte_stsz4(&g.sz0, &g.sz1, &g.sz2, &g.sz3);
-                                        gte_stsxy((long *)&((POLY_FT4 *)pkt)->x3);
-                                        if (((POLY_FT4 *)pkt)->x3 < mn) mn = ((POLY_FT4 *)pkt)->x3;
-                                        else if (mx < ((POLY_FT4 *)pkt)->x3) mx = ((POLY_FT4 *)pkt)->x3;
+                                        gte_stsxy(&pkt.w[8]);
+                                        if (pkt.ft4->x3 < mn) mn = pkt.ft4->x3;
+                                        else if (mx < pkt.ft4->x3) mx = pkt.ft4->x3;
                                         if (mx >= -0xA0 && mn < 0xA1) {
-                                            if (((POLY_FT4 *)pkt)->y3 < mny) mny = ((POLY_FT4 *)pkt)->y3;
-                                            else if (my < ((POLY_FT4 *)pkt)->y3) my = ((POLY_FT4 *)pkt)->y3;
+                                            if (pkt.ft4->y3 < mny) mny = pkt.ft4->y3;
+                                            else if (my < pkt.ft4->y3) my = pkt.ft4->y3;
                                             if (my >= -0x6E && mny < 0x6F) {
                                                 s32 za, zb;
                                                 zb = g.sz2;
@@ -380,46 +380,46 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0) {
                                                     ATTEN(a2v, f2, x3, y3, z3, cx2, cy2, cz2, r2, r2lo);
                                                     CLAMP80(c3, a0v, a1v, a2v);
 
-                                                    *(u32 *)&((PolyGT4 *)pkt)->x0.s = *(u32 *)&tmpxy[0];
-                                                    *(u32 *)&((PolyGT4 *)pkt)->x1.s = *(u32 *)&tmpxy[1];
-                                                    *(u32 *)&((PolyGT4 *)pkt)->x2.s = *(u32 *)&tmpxy[2];
-                                                    gte_stsxy((long *)&((PolyGT4 *)pkt)->unk2C.v0.x3);
+                                                    pkt.w[2] = tmpxy.w[0];
+                                                    pkt.w[5] = tmpxy.w[1];
+                                                    pkt.w[8] = tmpxy.w[2];
+                                                    gte_stsxy(&pkt.gt4->unk2C.v2.unk0);
                                                     tp = (u32 *)prim->unk0.v0.a;
                                                     cb = 0x3C000000;
                                                     rgbw = (c0 | cb) | (c0 << 8) | (c0 << 16);
-                                                    ((PolyGT4 *)pkt)->unk4.v0.rgb0 = rgbw;
+                                                    pkt.gt4->unk4.v0.rgb0 = rgbw;
                                                     rgbw = (c1 | cb) | (c1 << 8) | (c1 << 16);
-                                                    ((PolyGT4 *)pkt)->unk10.v0.rgb1 = rgbw;
+                                                    pkt.gt4->unk10.v0.rgb1 = rgbw;
                                                     rgbw = (c2 | cb) | (c2 << 8) | (c2 << 16);
-                                                    ((PolyGT4 *)pkt)->unk1C.v0.rgb2 = rgbw;
+                                                    pkt.gt4->unk1C.v0.rgb2 = rgbw;
                                                     rgbw = (c3 | cb) | (c3 << 8) | (c3 << 16);
-                                                    ((PolyGT4 *)pkt)->unk28.v0.rgb3 = rgbw;
-                                                    ((PolyGT4 *)pkt)->unkC.v0.uv0 = tp[1];
-                                                    ((PolyGT4 *)pkt)->unk18.v0.uv1 = tp[2];
+                                                    pkt.gt4->unk28.v0.rgb3 = rgbw;
+                                                    pkt.gt4->unkC.v0.uv0 = tp[1];
+                                                    pkt.gt4->unk18.v0.uv1 = tp[2];
                                                     uvw = tp[3];
-                                                    ((PolyGT4 *)pkt)->unk24.v0.uv2 = uvw;
-                                                    ((PolyGT4 *)pkt)->unk30.v0.uv3 = uvw >> 16;
+                                                    pkt.gt4->unk24.v0.uv2 = uvw;
+                                                    pkt.gt4->unk30.v0.uv3 = uvw >> 16;
                                                     otp = (u32 *)(((g.opz >> 2) << 2) + ot);
-                                                    *(u32 *)pkt = (*otp & 0xFFFFFF) | 0xC000000;
-                                                    *otp = (*otp & 0xFF000000) | ((u32)pkt & 0xFFFFFF);
-                                                    pkt += 0x34;
+                                                    *pkt.w = (*otp & 0xFFFFFF) | 0xC000000;
+                                                    *otp = (*otp & 0xFF000000) | (pkt.a & 0xFFFFFF);
+                                                    pkt.b += 0x34;
                                                 } else {
                                                 u32 *otp;
-                                                    *(u32 *)&((POLY_FT4 *)pkt)->x0 = *(u32 *)&tmpxy[0];
-                                                    *(u32 *)&((POLY_FT4 *)pkt)->x1 = *(u32 *)&tmpxy[1];
-                                                    *(u32 *)&((POLY_FT4 *)pkt)->x2 = *(u32 *)&tmpxy[2];
+                                                    pkt.w[2] = tmpxy.w[0];
+                                                    pkt.w[4] = tmpxy.w[1];
+                                                    pkt.w[6] = tmpxy.w[2];
                                                     tp = (u32 *)prim->unk0.v0.a;
                                                     cb = tp[0] & 0xFF000000;
-                                                    LOWU(((POLY_FT4 *)pkt)->r0) = cb;
-                                                    LOWU(((POLY_FT4 *)pkt)->u0) = tp[1];
-                                                    LOWU(((POLY_FT4 *)pkt)->u1) = tp[2];
+                                                    pkt.w[1] = cb;
+                                                    pkt.w[3] = tp[1];
+                                                    pkt.w[5] = tp[2];
                                                     uvw = tp[3];
-                                                    LOHU(((POLY_FT4 *)pkt)->u2) = uvw;
-                                                    LOHU(((POLY_FT4 *)pkt)->u3) = uvw >> 16;
+                                                    LOHU(pkt.ft4->u2) = uvw;
+                                                    LOHU(pkt.ft4->u3) = uvw >> 16;
                                                     otp = (u32 *)(((g.opz >> 2) << 2) + ot);
-                                                    *(u32 *)pkt = (*otp & 0xFFFFFF) | 0x9000000;
-                                                    *otp = (*otp & 0xFF000000) | ((u32)pkt & 0xFFFFFF);
-                                                    pkt += 0x28;
+                                                    *pkt.w = (*otp & 0xFFFFFF) | 0x9000000;
+                                                    *otp = (*otp & 0xFF000000) | (pkt.a & 0xFFFFFF);
+                                                    pkt.b += 0x28;
                                                 }
                                             }
                                         }
@@ -433,5 +433,5 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0) {
             }
         }
     }
-    D_800A5E60 = pkt;
+    D_800A5E60 = pkt.b;
 }

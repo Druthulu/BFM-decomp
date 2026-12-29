@@ -457,7 +457,7 @@ void func_8017E6F4(s32 a0) {
     s16 angle;
     u16 *flags;
 
-    CAST_WIDTH(s16, (u8 *)actor, 0x104) = actor->extD.kSC03_013_8017E9CC.unk102;
+    CAST_WIDTH(s16, (u8 *)actor, 0x104) = actor->unk100.kSC03_013_8017E9CC.unk102;
     CAST_WIDTH(s16, (u8 *)actor, 0x102) = 0;
     CAST_WIDTH(s32, (u8 *)actor, 0x1C) += 1;
 
@@ -503,7 +503,7 @@ void func_8017E6F4(s32 a0) {
             volume = ((0x200 - diff) >> 2) - (height >> 2);
             level = ((volume < 0) ? 0 : volume) | 0x1000;
             func_8002D59C(D_80184D2C[actor->unk70], level, actor->unk70);
-            actor->extD.kSC03_013_8017E9CC.unk102 = 1;
+            actor->unk100.kSC03_013_8017E9CC.unk102 = 1;
         }
     }
     if (actor->unkFE.h != 0 || (actor->unk1C & 0x1F) >= 8) {
@@ -702,7 +702,7 @@ extern void func_8002D59C(u16 a0, u16 a1, u16 a2);
 
 void func_8017EF34(s32 a0) {
     func_8017E6F4(a0);
-    if (((Unkstruct_801202A0 *)a0)->extD.kSC03_013_8017E9CC.unk104 != 0 && ((Unkstruct_801202A0 *)a0)->extD.kSC03_013_8017E9CC.unk102 == 0) {
+    if (((Unkstruct_801202A0 *)a0)->unk100.kSC03_013_8017E9CC.unk104 != 0 && ((Unkstruct_801202A0 *)a0)->unk100.kSC03_013_8017E9CC.unk102 == 0) {
         func_8002D59C(4, D_80184D2C[((Unkstruct_801202A0 *)a0)->unk70], CAST_SIGN(u16, a0, 0x70));
     }
 }

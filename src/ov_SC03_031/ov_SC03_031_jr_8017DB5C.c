@@ -392,7 +392,7 @@ s32 func_8017F860(void* a0)
     vec[2] = 0;
     vec[0] = ang.a;
     vec[1] = ang.b;
-    RotMatrixZYX((s32)vec, (s32)&mat);
+    RotMatrixZYX((SVECTOR *)vec, (MATRIX *)&mat);
     rot[1] = 0;
     rot[0] = 0;
     rot[2] = 0xFFFE8000;
@@ -1431,7 +1431,7 @@ void func_801819D0(s32 a0) {
         }
         ((void (*)(s32))func_8012C098)(a0);
     } else {
-        result = ((s32 (*)(s32))func_8012CBF4)(a0);
+        result = func_8012CBF4(a0);
         if ((result & 0x2000) != 0) {
             if ((result & 0x1000) != 0) {
                 func_80131E00((Unkstruct_801202A0 *)a0, 0x12);

@@ -1,6 +1,6 @@
 /* moves the shown value towards the counter +0xD4 points to and sets the gauge polygons; it blinks while +0xFC is 0xB. The including site defines SHARED_FN. */
 void SHARED_FN(Unkstruct_801202A0 *a0) {
-    s16 cur = a0->extD.kSC02_005_8017C0F4.unk108;
+    s16 cur = a0->unk100.kSC02_005_8017C0F4.unk108;
     s32 lo = *a0->unkD0.w.unkD4.h;
     s32 hi = *a0->unkD8.h;
     s32 hw;
@@ -14,11 +14,11 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         if (lo < cur) {
             s32 d;
             s16 *r;
-            a0->extD.kSC02_005_8017C0F4.unk108 = cur - hi * 3 / a0->unk70;
-            if (a0->extD.kSC02_005_8017C0F4.unk108 < lo) {
-                a0->extD.kSC02_005_8017C0F4.unk108 = lo;
+            a0->unk100.kSC02_005_8017C0F4.unk108 = cur - hi * 3 / a0->unk70;
+            if (a0->unk100.kSC02_005_8017C0F4.unk108 < lo) {
+                a0->unk100.kSC02_005_8017C0F4.unk108 = lo;
             }
-            d = a0->extD.kSC02_005_8017C0F4.unk108 * a0->unk70 / hi;
+            d = a0->unk100.kSC02_005_8017C0F4.unk108 * a0->unk70 / hi;
             r = &engData_801942D4.vx;
             *r = d;
             if (*r == 0) {
@@ -27,11 +27,11 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
                 }
             }
         } else if (cur < a0->unk10A.h) {
-            a0->extD.kSC02_005_8017C0F4.unk108 = cur + hi * 3 / a0->unk70;
-            if (lo < a0->extD.kSC02_005_8017C0F4.unk108) {
-                a0->extD.kSC02_005_8017C0F4.unk108 = hi;
+            a0->unk100.kSC02_005_8017C0F4.unk108 = cur + hi * 3 / a0->unk70;
+            if (lo < a0->unk100.kSC02_005_8017C0F4.unk108) {
+                a0->unk100.kSC02_005_8017C0F4.unk108 = hi;
             }
-            engData_801942D4.vx = a0->extD.kSC02_005_8017C0F4.unk108 * a0->unk70 / hi;
+            engData_801942D4.vx = a0->unk100.kSC02_005_8017C0F4.unk108 * a0->unk70 / hi;
         } else if (a0->unk10A.h < hi) {
             a0->unk10A.h += hi * 3 / a0->unk70;
             if (hi < a0->unk10A.h) {

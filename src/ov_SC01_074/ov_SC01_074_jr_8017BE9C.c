@@ -512,19 +512,19 @@ void func_8017DD58(s32 a0) {
     guess_g_CameraFollowPos = *(Blk8_dd58 *)&D_80182234;
 
     t1 = CAST_SIGN(u16, a0, 0x20) - 5;
-    ((Unkstruct_80126948 *)a0)->unk20.s = t1;
-    ((Unkstruct_80126948 *)a0)->unk18.s = t1;
+    ((Unkstruct_80126948 *)a0)->unk20.vx = t1;
+    ((Unkstruct_80126948 *)a0)->unk18.vx = t1;
     if (t1 < 0) {
-        ((Unkstruct_80126948 *)a0)->unk20.s = 0;
-        ((Unkstruct_80126948 *)a0)->unk18.s = 0;
+        ((Unkstruct_80126948 *)a0)->unk20.vx = 0;
+        ((Unkstruct_80126948 *)a0)->unk18.vx = 0;
     }
 
     t2 = CAST_SIGN(u16, a0, 0x22) + 6;
-    ((Unkstruct_80126948 *)a0)->unk22.s = t2;
-    ((Unkstruct_80126948 *)a0)->unk1A.s = t2;
+    ((Unkstruct_80126948 *)a0)->unk20.vy = t2;
+    ((Unkstruct_80126948 *)a0)->unk18.vy = t2;
     if (t2 > 0xFE0) {
-        ((Unkstruct_80126948 *)a0)->unk22.s = 0xFE0;
-        ((Unkstruct_80126948 *)a0)->unk1A.s = 0xFE0;
+        ((Unkstruct_80126948 *)a0)->unk20.vy = 0xFE0;
+        ((Unkstruct_80126948 *)a0)->unk18.vy = 0xFE0;
     }
 
     func_8017DE88(a0, &guess_g_CameraFollowPos);

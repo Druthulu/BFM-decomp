@@ -15,7 +15,7 @@ extern s32 D_801270D8;
 void func_8017F690(s32 param_1)
 {
     extern s32 aD_801270D8[] __asm__("D_801270D8"); /* one-word view without a struct cast (T18.c20, was E4) */
-    u8 *s0;
+    Unkstruct_8011DB30 *s0;
 
     if (*(s32 *)(param_1 + 0xDC) != aD_801270D8[0]) {
         *(s32 *)(param_1 + 0xDC) = aD_801270D8[0];
@@ -28,8 +28,8 @@ void func_8017F690(s32 param_1)
             if (s0 == NULL) {
                 return;
             }
-            func_80129350((s32)s0, param_1);
-            ((Unkstruct_8011DB30 *)s0)->unk8.i.hi.u -= 0x30;
+            func_80129350(s0, param_1);
+            s0->unk8.i.hi.u -= 0x30;
             break;
 
         case 3:
@@ -78,12 +78,12 @@ void func_8017F8B8(void *a0) {
     u8 *p40;
     u8 *p00;
 
-    u8 *v1 = func_8012913C(7);
+    Unkstruct_8011DB30 *v1 = func_8012913C(7);
 
     if (v1 != NULL) {
-        ((Unkstruct_8011DB30 *)v1)->unk4.i.hi.u = 0x20;
-        ((Unkstruct_8011DB30 *)v1)->unk8.i.hi.u = 0x80;
-        ((Unkstruct_8011DB30 *)v1)->unkC.i.hi.u = 0;
+        v1->unk4.i.hi.u = 0x20;
+        v1->unk8.i.hi.u = 0x80;
+        v1->unkC.i.hi.u = 0;
     }
 
     func_8012913C(8);
@@ -136,23 +136,23 @@ extern s32 D_801270D8;
    Loops 1 and 2 are 32 and 36 real insns, already above the bound, so they need no dial. */
 void func_8017F9F4(void *a0) {
     s16 i;
-    u8 *p;
+    Unkstruct_8011DB30 *p;
 
     if (D_801270D8 > 5) {
         for (i = 0x80; i < 0x1000; i += 0x200) {
             p = func_8012913C(6);
             if (p != NULL) {
-                ((Unkstruct_8011DB30 *)p)->unk4.i.hi.u = (u32)(rcos(i) * 0x37) >> 8;
-                CAST_ALIAS(s16, p, 0xA) = -0x220;
-                ((Unkstruct_8011DB30 *)p)->unkC.i.hi.u = (u32)(rsin(i) * 0x37) >> 8;
+                p->unk4.i.hi.u = (u32)(rcos(i) * 0x37) >> 8;
+                p->unk8.i.hi.s = -0x220;
+                p->unkC.i.hi.u = (u32)(rsin(i) * 0x37) >> 8;
             }
         }
         for (i = 0x180; i < 0x1000; i += 0x200) {
             p = func_8012913C(6);
             if (p != NULL) {
-                ((Unkstruct_8011DB30 *)p)->unk4.i.hi.u = (u32)(rcos(i) * 0x67) >> 9;
-                CAST_ALIAS(s16, p, 0xA) = -0x388;
-                ((Unkstruct_8011DB30 *)p)->unkC.i.hi.u = (u32)(rsin(i) * 0x67) >> 9;
+                p->unk4.i.hi.u = (u32)(rcos(i) * 0x67) >> 9;
+                p->unk8.i.hi.s = -0x388;
+                p->unkC.i.hi.u = (u32)(rsin(i) * 0x67) >> 9;
             }
         }
         for (i = 0x180; i < 0x1000; i += 0x400) {
@@ -160,9 +160,9 @@ void func_8017F9F4(void *a0) {
             __asm__("");  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B t8_tus2) wall:loop-const-hoist
             p = func_8012913C(6);
             if (p != NULL) {
-                ((Unkstruct_8011DB30 *)p)->unk4.i.hi.u = (u32)(rcos(i) * 3) >> 4;
-                CAST_ALIAS(s16, p, 0xA) = -0x4F0;
-                ((Unkstruct_8011DB30 *)p)->unkC.i.hi.u = (u32)(rsin(i) * 3) >> 4;
+                p->unk4.i.hi.u = (u32)(rcos(i) * 3) >> 4;
+                p->unk8.i.hi.s = -0x4F0;
+                p->unkC.i.hi.u = (u32)(rsin(i) * 3) >> 4;
             }
         }
         guess_FreeActor(a0);
@@ -1769,7 +1769,7 @@ void func_801826C4(s32 param_1) {
         ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.m.vx -= 0x100;
         if (++((Unkstruct_801202A0 *)param_1)->unk1C < 0x29) {
             if (((Unkstruct_801202A0 *)param_1)->unk14.val <= 0) {
-                r = ((s32 (*)(s32))func_8012CBF4)(param_1);
+                r = func_8012CBF4(param_1);
             } else {
                 r = func_8012CC64(param_1, &D_8018AAB4);
             }
@@ -1808,7 +1808,7 @@ void func_801826C4(s32 param_1) {
                 break;
             }
         } else {
-            r = ((s32 (*)(s32))func_8012CBF4)(param_1);
+            r = func_8012CBF4(param_1);
             if ((r & 0x2000) != 0) {
                 ((Unkstruct_801202A0 *)param_1)->unkC3 |= 1;
             }

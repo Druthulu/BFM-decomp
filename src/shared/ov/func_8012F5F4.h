@@ -7,7 +7,7 @@ void func_8012F5F4(Unkstruct_801202A0 *arg0) {
         guess_CallActorEventHandler(arg0, 3);
         return;
     }
-    ((void (*)(void *))func_80131B14)(arg0);
+    func_80131B14(arg0);
     if (arg0->unk76 < 1) {
         func_80131E00(arg0, 0xC);
         return;

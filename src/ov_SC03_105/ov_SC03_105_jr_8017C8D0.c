@@ -397,11 +397,11 @@ void func_8017E180(s32 param_1) {
     arr[0].vx = t - t * (s16)(((Unkstruct_80126948 *)param_1)->unk10.val - 0x320) / 640;
     switch (D_801BA588) {
     case 0:
-        ((Unkstruct_80126948 *)param_1)->unk20.s = 0;
+        ((Unkstruct_80126948 *)param_1)->unk20.vx = 0;
         ((Unkstruct_80126948 *)param_1)->unk30 = -0xB0;
         break;
     case 1:
-        ((Unkstruct_80126948 *)param_1)->unk20.s = 0xE3;
+        ((Unkstruct_80126948 *)param_1)->unk20.vx = 0xE3;
         ((Unkstruct_80126948 *)param_1)->unk30 = -0x40;
         break;
     }
@@ -427,14 +427,14 @@ void func_8017E180(s32 param_1) {
 
 s32 func_8017E4D4(s32 arg0, s16 *arg1, s32 arg2)
 {
-    u8 *p;
+    Unkstruct_8011DB30 *p;
     u8 *q;
 
     p = func_8012913C(0x39);
     if (p == NULL) {
         return 0;
     }
-    q = CAST_SIGN(u8 *, p, 0x20);
+    q = p->unk20.p;
     ((Unkstruct_800B5BD8 *)q)->head.unk2.s = 2;
     *(void (**)(void))(q + 0x20) = D_8018DE68;
     ((Unkstruct_800B5BD8 *)q)->head.unk24.b.unk27.u = 0x74;
@@ -452,7 +452,7 @@ s32 func_8017E4D4(s32 arg0, s16 *arg1, s32 arg2)
         CAST_ALIAS(s16, q, 0x18) = -0x800;
         ((Unkstruct_800B5BD8 *)q)->head.unk18.w.unk1A.u = 0x800;
     }
-    CAST_WIDTH(s32, p, 0x2C) = arg0;
+    p->unk2C.val.s = arg0;
     return (s32)p;
 }
 
@@ -749,7 +749,7 @@ void func_8017EC98(void *a0) {
         sp28[2] = -0x8000;
         sp20[0] = rot.a;
         sp20[1] = rot.b;
-        RotMatrixZYX((s32)sp20, (s32)sp38);
+        RotMatrixZYX((SVECTOR *)sp20, (MATRIX *)sp38);
         ApplyMatrixLV(sp38, sp28, (a0 + 0x44));
     }
 
@@ -785,7 +785,7 @@ void func_8017EE34(s32 a0) {
             cnt = ((Unkstruct_801202A0 *)s0)->unk34 + 1;
             ((Unkstruct_801202A0 *)s0)->unkFE.h = t6;
             ((Unkstruct_801202A0 *)s0)->unk100.h = tA;
-            ((Unkstruct_801202A0 *)s0)->extD.kSC03_105_8017EC5C.unk102 = tE;
+            ((Unkstruct_801202A0 *)s0)->unk100.kSC03_105_8017EC5C.unk102 = tE;
             ((Unkstruct_801202A0 *)s0)->unk34 = cnt;
             if (fc < 0) {
                 guess_RequestSound(0xC07, 0);

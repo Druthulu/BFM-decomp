@@ -128,9 +128,9 @@ void func_8017EE60(s32 param_1) {
         ((Unkstruct_80126948 *)param_1)->unk14.v0.unk14 = D_801880B0[((Unkstruct_80126948 *)param_1)->unk5];
     }
     if (D_80126942 < -0x200) {
-        ((Unkstruct_80126948 *)param_1)->unk20.s = 0xAA;
+        ((Unkstruct_80126948 *)param_1)->unk20.vx = 0xAA;
     } else {
-        ((Unkstruct_80126948 *)param_1)->unk20.s = 0x18D;
+        ((Unkstruct_80126948 *)param_1)->unk20.vx = 0x18D;
     }
     if (guess_g_CameraFollowPos.vx < -0x380) {
         sp10[0] = -0x380;
@@ -201,7 +201,7 @@ s32 a0;
 void func_8017F190(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unkFE.h = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
     ((Unkstruct_801202A0 *)a0)->unk100.h = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
-    ((Unkstruct_801202A0 *)a0)->extD.kSC02_016_8017F1C8.unk102 = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
+    ((Unkstruct_801202A0 *)a0)->unk100.kSC02_016_8017F1C8.unk102 = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
     func_8012AD44((s32 *)a0, 3);
 }
 
@@ -490,7 +490,7 @@ void func_8017F8C0(void *a0) {
 
     mtx.t[0] = ((Unkstruct_801202A0 *)s0)->unkFE.h;
     mtx.t[1] = ((Unkstruct_801202A0 *)s0)->unk100.h;
-    mtx.t[2] = ((Unkstruct_801202A0 *)s0)->extD.kSC02_016_8017F1C8.unk102;
+    mtx.t[2] = ((Unkstruct_801202A0 *)s0)->unk100.kSC02_016_8017F1C8.unk102;
 
     func_8004978C(angle, &mtx);
 
@@ -852,7 +852,7 @@ void func_801804F8(int param_1)
     short val;
     int *prims;
 
-    if (((Unkstruct_801202A0 *)param_1)->extD.kSC02_016_80181AE8.unk106 == 0) {
+    if (((Unkstruct_801202A0 *)param_1)->unk100.kSC02_016_80181AE8.unk106 == 0) {
         func_8002A04C(param_1);
     }
     if (*(u16 *)(param_1 + 0x70) & 1) {

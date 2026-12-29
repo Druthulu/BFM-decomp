@@ -237,7 +237,7 @@ void func_80187298(s32 a0) {
         func_80143970(a0);
         return;
     case 1:
-        if ((((s32 (*)(s32))func_8012CBCC)(a0) & 0x2000) == 0) return;
+        if ((func_8012CBCC((Unkstruct_801202A0 *)a0) & 0x2000) == 0) return;
         guess_SpawnActorType1C(a0, 1);
         ((Unkstruct_801202A0 *)a0)->unk34 = ((Unkstruct_801202A0 *)a0)->unk34 + 1;
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk2C.u = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk2C.u | 0x10;
@@ -507,7 +507,7 @@ void func_801879A4(s32 a0) {
     if (CAST_SIGN(s16, a0, 0xA) >= 0x10) {
         KR_AS(void, func_80186124)();
     } else {
-        ret = ((s32 (*)(s32))func_8012CBF4)(a0);
+        ret = func_8012CBF4(a0);
         if ((ret & 0x2000) != 0) {
             if ((ret & 0x1000) != 0) {
                 ((void (*)(s32, s32))func_80131E00)(a0, 0x12);
@@ -612,7 +612,7 @@ void func_80187CA0(s32 param_1) {
     Unkstruct_8011DB30 *v;
 
     guess_SetLocalVelocity(s0, (s32)&D_801E1D64);
-    if (((s32 (*)(s32))func_8012CBF4)(s0) != 0) {
+    if (func_8012CBF4(s0) != 0) {
         guess_SpawnSmallObject(6, (void *)s0, CAST_SIGN(s16, s0, 0x6), CAST_SIGN(s16, s0, 0xA),
                       CAST_SIGN(s16, s0, 0xE), 0, 0);
         v = func_80132EF4(s0, 0x22);
@@ -734,7 +734,7 @@ void func_8018800C(s32 arg0) {
     if (temp == 0) {
         ((Unkstruct_801202A0 *)arg0)->unk100.h = *(u16 *)(((Unkstruct_801202A0 *)arg0)->unk20.val + 0x18);
     } else {
-        ((Unkstruct_801202A0 *)arg0)->extD.kSC02_011_8018BFBC.unk102 = *(u16 *)(((Unkstruct_801202A0 *)arg0)->unk20.val + 0x18);
+        ((Unkstruct_801202A0 *)arg0)->unk100.kSC02_011_8018BFBC.unk102 = *(u16 *)(((Unkstruct_801202A0 *)arg0)->unk20.val + 0x18);
     }
 }
 
@@ -771,7 +771,7 @@ void func_80188050(s32 param_1) {
     if (((Unkstruct_801202A0 *)param_1)->unkAA == 0) {
         m = ((Unkstruct_801202A0 *)param_1)->unk100.h;
     } else {
-        m = ((Unkstruct_801202A0 *)param_1)->extD.kSC02_011_8018BFBC.unk102;
+        m = ((Unkstruct_801202A0 *)param_1)->unk100.kSC02_011_8018BFBC.unk102;
     }
     p = ((Unkstruct_801202A0 *)param_1)->unk20.p;
     t = (v * m) / 0x1000;
@@ -968,7 +968,7 @@ s32 param_1;
 {
     s32 v0;
 
-    v0 = ((s32 (*)(s32))func_8012CBF4)(param_1);
+    v0 = func_8012CBF4(param_1);
     if (v0 != 0) {
         guess_FreeActor((void *)param_1);
         return;

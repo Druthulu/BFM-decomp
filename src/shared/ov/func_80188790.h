@@ -15,7 +15,7 @@ void func_80188790(Unkstruct_801202A0 *a0) {
     __asm__ __volatile__("" : "=r"(tp) : "0"(tp));  // !FAKE: launder — NEEDED DIFFERS (P36 rung B headers2) wall:cse-const-addr
     s4 = a0->unk1C;
     kind = (r0 & 1) ? 0xF : 0xE;
-    v1 = (Unkstruct_8011DB30 *)func_8012913C(kind);
+    v1 = func_8012913C(kind);
     if (v1 != 0) {
         r2 = rand();
         s1 = r2 - (r2 / 256) * 256;

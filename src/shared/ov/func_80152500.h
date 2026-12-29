@@ -3,11 +3,11 @@
 void func_80152500(Unkstruct_80126B58 *param_1)
 {
     int iVar1;
-    ((int (*)(void *))func_80149020)(param_1);
+    func_80149020(param_1);
     if (param_1->unk1C == 0) {
-        if (*(u16 *)((u8 *)param_1 + 0xb8) == 0x8000) {
+        if (param_1->unkB8.u == 0x8000) {
             func_801525F4(param_1);
-            ((void (*)(void *))func_80159B3C)(param_1);
+            func_80159B3C(param_1);
             goto LAB_801525d8;
         }
     } else {
@@ -17,18 +17,18 @@ void func_80152500(Unkstruct_80126B58 *param_1)
     guess_ApplyVelocity(param_1);
     guess_AddVertSpeed(param_1, 0x8000);
     guess_ApplyVertSpeed(param_1);
-    iVar1 = ((int (*)(void *))func_801535F4)(param_1);
+    iVar1 = func_801535F4(param_1);
     if (iVar1 == 1) goto LAB_801525a4;
     if (iVar1 < 2) return;
     if (iVar1 == 2) goto LAB_801525bc;
     return;
 LAB_801525a4:
     func_801525F4(param_1);
-    ((void (*)(void *))func_80159B3C)(param_1);
+    func_80159B3C(param_1);
     goto LAB_801525d0;
 LAB_801525bc:
     func_801525F4(param_1);
-    ((void (*)(void *))func_8015BF48)(param_1);
+    func_8015BF48(param_1);
 LAB_801525d0:
     guess_SpawnSmallObjectType2(param_1, 1);
 LAB_801525d8:

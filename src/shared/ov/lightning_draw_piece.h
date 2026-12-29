@@ -1,5 +1,5 @@
 /* draws one piece of a bolt from c to c + f, wide by a random part of f, as two quads turned by g[0] at b; the ends go on in d and e. The including site defines SHARED_FN. */
-void SHARED_FN(Unkstruct_8011D030 *a, s16 *b, SVECTOR_8017C290 *c, SVECTOR_8017C290 *d,
+void SHARED_FN(Unkstruct_8011D030 *a, SVECTOR *b, SVECTOR_8017C290 *c, SVECTOR_8017C290 *d,
                    SVECTOR_8017C290 *e, SVECTOR_8017C290 *f, s16 *g) {
     MATRIX m;
     SVECTOR_8017C290 *p0;
@@ -10,8 +10,8 @@ void SHARED_FN(Unkstruct_8011D030 *a, s16 *b, SVECTOR_8017C290 *c, SVECTOR_8017C
 
     func_80013F3C(&m);
     RotMatrixZ(g[0], &m);
-    m.t[0] = b[0];
-    m.t[1] = b[1];
+    m.t[0] = b->vx;
+    m.t[1] = b->vy;
     m.t[2] = 0;
     SetRotMatrix(&m);
     SetTransMatrix(&m);
@@ -21,10 +21,10 @@ void SHARED_FN(Unkstruct_8011D030 *a, s16 *b, SVECTOR_8017C290 *c, SVECTOR_8017C
         engData_801EB4F8 = 0x50000000;
         engData_801EB4E8 = engData_80194BA4[a->unk2C.val.s];
         engData_801EB4EC = engData_80194BA4[a->unk2C.val.s];
-        engData_801EB4F0 = 0;
+        engData_801EB4F0.r = 0;
         engData_801EB4F1 = 0;
         engData_801EB4F2 = 0;
-        engData_801EB4F4 = 0;
+        engData_801EB4F4.r = 0;
         engData_801EB4F5 = 0;
         engData_801EB4F6 = 0;
     }
@@ -62,7 +62,7 @@ void SHARED_FN(Unkstruct_8011D030 *a, s16 *b, SVECTOR_8017C290 *c, SVECTOR_8017C
     p3 = p0 + 3;
     gte_stsv(p3);
 
-    p0->unk0.v1.unk4 = ((SVECTOR *)b)->vz;
+    p0->unk0.v1.unk4 = b->vz;
     func_80017714(p0);
 
     gte_ldv0(e);
@@ -77,7 +77,7 @@ void SHARED_FN(Unkstruct_8011D030 *a, s16 *b, SVECTOR_8017C290 *c, SVECTOR_8017C
     gte_rtv0tr();
     gte_stsv(p3);
 
-    p0->unk0.v1.unk4 = ((SVECTOR *)b)->vz;
+    p0->unk0.v1.unk4 = b->vz;
     func_80017714(p0);
 
     *c = *f;

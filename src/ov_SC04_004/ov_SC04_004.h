@@ -35,7 +35,7 @@ extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPane
 extern s16 D_80115124;
 extern s16 guess_g_MenuExitRequest; // Names ledger: config/names.tsv guess_g_MenuExitRequest
 extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
-extern u8 guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
+extern MenuPanelRowCol guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
 extern s16 D_8011514E;
 extern u16 D_8011515C;
 extern u16 D_8011515E;
@@ -244,7 +244,7 @@ extern u8 D_80188354;
 extern s32 D_8018835C;
 extern void (*D_80188378[])(void *);
 extern u8 D_80188384[];
-extern u8 D_80188390[];
+extern Unkstruct_80175AB8_2 D_80188390;
 extern s32 D_801883A8[2];
 extern void (*D_801883B0[])(void);
 extern void *D_801883C0[];
@@ -361,11 +361,11 @@ extern s32 VectorNormalSS(void *, void *);
 extern void ApplyMatrixSV(void *, void *, void *);
 extern s32 func_800491EC(void);
 extern void RotTransSV(void *, void *, void *);
-extern MATRIX *RotMatrixZYX(s32, s32);
+extern MATRIX *RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void RotMatrixX(s32, void *);
 extern void GsInitCoordinate2(s32, void *);
 extern void func_80052E38(MATRIX2 *);
-extern void func_800547D8(s32, MATRIX2 *);
+extern void func_800547D8(COORD2_8001EFE0 *, MATRIX2 *);
 extern void SetPolyF3(void *);
 extern void StoreImage(s32, void *);
 extern void MoveImage(void *, s32, s32);
@@ -450,7 +450,7 @@ extern void func_8017EFF4(s32);
 extern void func_8017F5C4(Unkstruct_80126B58 *);
 extern void func_8017F5E0(s32 *);
 extern void func_8017F9F4(s32);
-extern void func_8017FA1C(s32, s32);
+extern void func_8017FA1C(Unkstruct_8011D030 *, Unkstruct_80175AB8_2 *);
 extern void func_8017FB78(Unkstruct_8011D030 *);
 extern void func_8017FBEC(s32 *);
 extern s32 func_8017FBFC(void *);
@@ -484,8 +484,8 @@ extern s32 func_801829BC(Unkstruct_801202A0 *, s32);
 extern void func_801833EC(s32);
 extern void func_8018342C(s32);
 extern void func_8018352C(s32);
-extern void func_80183588(void *);
-extern void func_80183B64(s32);
+extern void func_80183588(Unkstruct_801202A0 *);
+extern void func_80183B64(Unkstruct_801202A0 *);
 extern s32 func_801844FC(Unkstruct_801202A0 *);
 extern void func_80184554(Unkstruct_801202A0 *);
 extern void func_801845D0(void *);

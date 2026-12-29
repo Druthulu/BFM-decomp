@@ -22,7 +22,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         guess_SetLocalVelocity(a0, (s32)vel);
         a0->unk44.w.unk48 = 0x10000;
         a0->unk1C = 0x40;
-        a0->extD.kSC03_002_8017CF30.unk108 = 0;
+        a0->unk100.kSC03_002_8017CF30.unk108 = 0;
         a0->unk2 = 4;
     }
 }

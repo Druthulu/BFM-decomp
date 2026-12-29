@@ -947,7 +947,7 @@ void func_8017FEBC(s32 a0) {
 }
 
 void func_80180020(s32 a0) {
-    u8 *p;
+    Unkstruct_8011DB30 *p;
     s32 pad[2];
 
     switch (((Unkstruct_801202A0 *)a0)->unk10A.h) {
@@ -960,11 +960,11 @@ void func_80180020(s32 a0) {
         }
         {
         u8 *q = &D_801A9CE8;
-        ((Unkstruct_801202A0 *)a0)->unkD0.val = (s32)p;
-        *(u16 *)(p + 0x6) = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + 0x80;
-        *(u16 *)(p + 0xA) = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - 0x38;
-        *(u16 *)(p + 0xE) = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u - 0x28;
-        func_8001CD50(*(s32 *)(p + 0x20), q);
+        ((Unkstruct_801202A0 *)a0)->unkD0.p = p;
+        p->unk4.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + 0x80;
+        p->unk8.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - 0x38;
+        p->unkC.i.hi.u = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u - 0x28;
+        func_8001CD50(p->unk20.val, q);
         D_801A9CE9 = 0;
         D_801A9CEA = 0;
         D_801A9CEC = 0;
@@ -987,11 +987,11 @@ void func_80180020(s32 a0) {
         }
         {
         u8 *q = &D_801A9D68;
-        ((Unkstruct_801202A0 *)a0)->unkD8.val = (s32)p;
-        *(u16 *)(p + 0x6) = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + 0x68;
-        *(u16 *)(p + 0xA) = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - 0x20;
-        *(u16 *)(p + 0xE) = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u - 0x28;
-        func_8001CD50(*(s32 *)(p + 0x20), q);
+        ((Unkstruct_801202A0 *)a0)->unkD8.p = p;
+        p->unk4.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + 0x68;
+        p->unk8.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - 0x20;
+        p->unkC.i.hi.u = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u - 0x28;
+        func_8001CD50(p->unk20.val, q);
         D_801A9D69 = 0;
         D_801A9D6A = 0;
         D_801A9D6C = 0;
@@ -1014,11 +1014,11 @@ void func_80180020(s32 a0) {
         }
         {
         u8 *q = &D_801A9D28;
-        ((Unkstruct_801202A0 *)a0)->unkD0.w.unkD4.p = (s32)p;
-        *(u16 *)(p + 0x6) = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + 0x9C;
-        *(u16 *)(p + 0xA) = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - 0x20;
-        *(u16 *)(p + 0xE) = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u - 0x28;
-        func_8001CD50(*(s32 *)(p + 0x20), q);
+        ((Unkstruct_801202A0 *)a0)->unkD0.w.unkD4.fx = p;
+        p->unk4.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + 0x9C;
+        p->unk8.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - 0x20;
+        p->unkC.i.hi.u = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u - 0x28;
+        func_8001CD50(p->unk20.val, q);
         D_801A9D29 = 0;
         D_801A9D2A = 0;
         D_801A9D2C = 0;
@@ -1035,12 +1035,12 @@ void func_80180020(s32 a0) {
             ((Unkstruct_801202A0 *)a0)->unkFC.h -= 1;
             break;
         }
-        p = CAST_SIGN(u8 *, a0, 0xD0);
-        *(u16 *)(p + 0x2) += 1;
-        p = CAST_SIGN(u8 *, a0, 0xD4);
-        *(u16 *)(p + 0x2) += 1;
-        p = CAST_SIGN(u8 *, a0, 0xD8);
-        *(u16 *)(p + 0x2) += 1;
+        p = ((Unkstruct_801202A0 *)a0)->unkD0.p;
+        p->unk2.u += 1;
+        p = ((Unkstruct_801202A0 *)a0)->unkD0.w.unkD4.fx;
+        p->unk2.u += 1;
+        p = ((Unkstruct_801202A0 *)a0)->unkD8.p;
+        p->unk2.u += 1;
         ((Unkstruct_801202A0 *)a0)->unk10A.h = 5;
         ((Unkstruct_801202A0 *)a0)->unkFC.h = 0x20;
         break;

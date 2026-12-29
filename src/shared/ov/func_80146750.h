@@ -1,34 +1,22 @@
 /* func_80146750 — shared body (overlay slot 0x80128158, h_exact ee236ac9). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern int D_8011FA1C; extern Ent_80164930_80164930 aD8011F9D0[0x14] __asm__("D_8011F9D0");
-u16 *func_80146750(D_87298 *a0)
+extern Ent_80164930_80164930 D_8011F9D0[];
+extern int   D_8011FA1C;
+Ent_80164930_80164930 *func_80146750(D_87298 *a0)
 {
-    int a6;
-    register u16 *a7 __asm__("7");  // !FAKE: pin 7 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
-    int a5;
-    u16 *v1;
-    u16 *v0;
-    a6 = 0x8;
-    a7 = &D_8011FD10;
-    v1 = a7;
-    a5 = 0x340;
-    do {
-        v0 = v1;
-        if (*v0 != 0) {
-            a7 = (u16 *)((char *)a7 + 0x68);
-            v1 = (u16 *)((char *)v1 + 0x68);
-            a6 = a6 + 1;
-            a5 = a5 + 0x68;
-        } else {
-            aD8011F9D0[a6].unk4C.val = a0->vx;
-            *v1 = a0->x;
-            aD8011F9D0[a6].unk4.i.hi.u = *(u16 *)((char *)a0 + 0x2);
-            aD8011F9D0[a6].unk8.i.hi.u = *(u16 *)((char *)a0 + 0x4);
-            aD8011F9D0[a6].unkC.i.hi.u = *(u16 *)((char *)a0 + 0x6);
-            aD8011F9D0[a6].f50.val = a0->vy;
-            aD8011F9D0[a6].unk54 = a0->vz;
-            return a7;
+    s32 i;
+
+    for (i = 8; i < 0x14; i++) {
+        if (D_8011FD10[i - 8].f0 == 0) {
+            D_8011F9D0[i].unk4C.val = a0->vx;
+            D_8011FD10[i - 8].f0 = a0->x;
+            D_8011F9D0[i].unk4.i.hi.s = a0->unk2;
+            D_8011F9D0[i].unk8.i.hi.s = a0->z;
+            D_8011F9D0[i].unkC.i.hi.s = a0->unk6;
+            D_8011F9D0[i].f50.val = a0->vy;
+            D_8011F9D0[i].unk54 = a0->vz;
+            return &D_8011FD10[i - 8];
         }
-    } while (a6 < 0x14);
-    return (u16 *)0;
+    }
+    return NULL;
 }

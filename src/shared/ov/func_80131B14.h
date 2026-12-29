@@ -1,8 +1,5 @@
 /* func_80131B14: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
-void func_80131B14(u8 *a0v) {
-    Unkstruct_801202A0 *p = a0v;
-
-
+void func_80131B14(Unkstruct_801202A0 *p) {
     s32 e = (u8)p->unk5C.h.unk5E;
 
     if (p->unk5C.h.unk60 != 0) {
@@ -23,8 +20,8 @@ void func_80131B14(u8 *a0v) {
         }
         ((void (*)(void *))func_8016AA50)(p);
         if (p->unk7C.sv.pad & 1) {
-            ((void (*)(void *))guess_RespawnSmallObjectType1E)(p);
-            ((void(*)(void *))guess_StartPadVibration)(&engData_8017F0C8);
+            guess_RespawnSmallObjectType1E(p);
+            guess_StartPadVibration(&engData_8017F0C8);
         }
     }
 
@@ -47,6 +44,6 @@ void func_80131B14(u8 *a0v) {
         }
     }
 
-    ((void (*)(void *))guess_UpdateActorModelMatrix)(p);
-    ((void (*)(void *))guess_ClearVelocityAndSetGravity)(p);
+    guess_UpdateActorModelMatrix(p);
+    guess_ClearVelocityAndSetGravity(p);
 }

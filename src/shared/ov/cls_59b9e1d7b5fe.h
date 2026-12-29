@@ -3,21 +3,21 @@
  * rank 1 src/ov_SC06_020/ov_SC06_020_jr_80180B04.c:4211 rejected by type_census --check */
 void SHARED_FN(Unkstruct_801202A0 *p) {
     s32 g10[4];   /* sp+0x10 */
-    u16 g20[4];   /* sp+0x20 */
-    s32 buf28[8]; /* sp+0x28 */
+    SVECTOR g20;   /* sp+0x20 */
+    MATRIX buf28; /* sp+0x28 */
     u16 v;
 
     g10[2] = 0xFFF00000;
     g10[1] = 0;
     g10[0] = 0;
-    g20[0] = 0x10;
+    g20.vx = 0x10;
     v = p->unk64->unk20.h->unk10.m.vy +
         (u16)p->unkFC.h;
-    g20[1] = v;
+    g20.vy = v;
     p->unkFE.h = v;
-    g20[2] = 0;
-    ((void (*)(void *, void *))RotMatrixZYX)(g20, buf28);
-    ApplyMatrixLV(buf28, g10, (u8 *)p + 0x10);
+    g20.vz = 0;
+    RotMatrixZYX(&g20, &buf28);
+    ApplyMatrixLV(&buf28, g10, (u8 *)p + 0x10);
     p->unk2 = 8;
     p->unk1C = 0x40;
     ((void (*)(void *))func_8012B260)(p);

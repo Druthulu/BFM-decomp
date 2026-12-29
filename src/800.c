@@ -3620,11 +3620,11 @@ void func_80017DF8(s16 *a0, void *a1) {
     func_80048EAC(temp, a1);
 }
 
-void func_80017E30(s32 a0, s32 a1) {
-    s32 local_buf[8]; /* 0x20 bytes at sp+0x10 */
+void func_80017E30(SVECTOR *a0, MATRIX *a1) {
+    MATRIX local_buf;
 
-    RotMatrixZYX(a0, (s32)local_buf);
-    func_80048EAC(local_buf, (void *)a1);
+    RotMatrixZYX(a0, &local_buf);
+    func_80048EAC(&local_buf, a1);
 }
 
 void func_80017E68(SVECTOR *arg0, MATRIX *arg1) {
@@ -7428,11 +7428,11 @@ void func_8001CCA0(Unkstruct_800B5BD8 *a0, s32 a1, s32 a2, s32 a3) {
     a0->head.unk2C.u = 0;
 }
 
-void func_8001CD04(Unkstruct_800B5BD8 *a0, s32 a1)
+void func_8001CD04(Unkstruct_800B5BD8 *a0, Poly12Obj *a1)
 {
     func_8001CF48(a0);
     a0->head.unk2.s = 4;
-    a0->head.unk20.s = a1;
+    a0->head.unk20.poly = a1;
     a0->head.unk8.w.unkE.u = 0;
     a0->head.unk18.w.unk1E.s = 0;
     a0->head.unk2C.u = 0;
@@ -8772,7 +8772,7 @@ void func_8001EFE0(Unkstruct_8001C9D0 *arg0)
         arg0->head.unk2C.u &= 0xFFFE;
         c2.coord = arg0->unk34.coord;
     } else {
-        RotMatrixZYX((s32)&arg0->head.unk10, (s32)&c2.coord);
+        RotMatrixZYX(&arg0->head.unk10.m, &c2.coord);
         c2.coord.t[0] = arg0->head.unk8.w.unk8.s;
         c2.coord.t[1] = arg0->head.unk8.w.unkA.s;
         c2.coord.t[2] = arg0->head.unk8.w.unkC.s;
@@ -8782,7 +8782,7 @@ void func_8001EFE0(Unkstruct_8001C9D0 *arg0)
     scale.c = arg0->head.unk18.w.unk1C.s;
     func_8004901C(&c2.coord, &scale);
     mp = &ls;
-    func_800547D8((s32)&c2, mp);
+    func_800547D8(&c2, mp);
     arg0->unk34.coord = c2.coord;
     arg0->unk54.workm = c2.workm;
 
@@ -10785,7 +10785,7 @@ void func_800221A8(Unkstruct_8001C9D0 *o) {
         o->head.unk2C.u &= 0xFFFE;
         cd.coord = o->unk34.coord;
     } else {
-        RotMatrixZYX((s32)&o->head.unk10, (s32)&cd.coord);
+        RotMatrixZYX(&o->head.unk10.m, &cd.coord);
         cd.coord.t[0] = o->head.unk8.w.unk8.s;
         cd.coord.t[1] = o->head.unk8.w.unkA.s;
         cd.coord.t[2] = o->head.unk8.w.unkC.s;
@@ -10797,7 +10797,7 @@ void func_800221A8(Unkstruct_8001C9D0 *o) {
     func_8004901C(&cd.coord, &vv);
 
     mp = &m;
-    func_800547D8((s32)&cd, mp);
+    func_800547D8(&cd, mp);
 
     o->unk34.coord = cd.coord;
     o->unk54.workm = cd.workm;

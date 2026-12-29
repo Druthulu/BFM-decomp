@@ -10,16 +10,16 @@ void func_8012E014(Unkstruct_801202A0 *a0) {
     s32 in[4];
     s32 out[4];
     s32 tmp[4];
-    s32 v;
+    Unkstruct_8001C9D0 *v;
     Unkstruct_8001C9D0 *w;
     s16 t;
     in[0] = D_80126B5C;
     in[1] = gVecY;
     in[2] = gVecZ;
     func_8012F0BC((s32 *)(a0->unk20.val + 0x34), in, tmp);
-    v = a0->unk20.val;
+    v = a0->unk20.m;
     if (v != 0) {
-        RotMatrixZYX(v + 0x10, v + 0x34);
+        RotMatrixZYX(&v->head.unk10.m, &v->unk34.coord);
         w = a0->unk20.m;
         t = a0->unk4.i.hi.u + a0->unk50.w.unk50;
         w->head.unk8.w.unk8.s = t;

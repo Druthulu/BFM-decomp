@@ -15,7 +15,7 @@ void SHARED_FN(Ctl_8018A550_801878A8 *ctl, Rec_8018A550_801878A8 *rec)
         }
         m = (Obj_8018A550_801878A8 *)((s32 (*)(s32, s32))func_8001D074)(0x7E, 0x100);
         if (m != 0) {
-            ((void (*)(Obj_8018A550_801878A8 *, s32))func_8001CD04)(m, rec->fC);
+            func_8001CD04(m, rec->fC);
             m->head.unk4.u |= 0xF0000000;
             v = rec->f6;
             m->head.unk18.w.unk1C.s = v;

@@ -24,7 +24,7 @@ extern void *memcpy(void *dst, const void *src, u32 n);
 extern s32 D_80127098;
 extern s32 D_80127094;
 extern s32 D_80127090;
-extern s32 D_8011F9D0;
+extern Ent_80164930_80164930 D_8011F9D0[];
 extern s32 D_80127090;
 extern s32 D_80127094;
 extern s32 D_80127098;
@@ -1032,7 +1032,7 @@ s32 aF80161208(void *a0) __asm__("func_80161208");
 
 void func_801599A4(Unkstruct_80126B58 *a0);
 void func_8015BDD0(Unkstruct_80126B58 *a0);
-void func_8015BF48(s32 *a0);
+void func_8015BF48(Unkstruct_80126B58 *a0);
 void func_80015954(SVECTOR *a0, s32 a1);
 
 #include "../shared/ov/func_80161374.h"

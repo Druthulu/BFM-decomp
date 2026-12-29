@@ -3,6 +3,6 @@
  * rank 2 src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c:6803 rejected by type_census --check */
     void SHARED_FN(Unkstruct_801202A0 *param_1) {
         param_1->unkFC.h = 0;
-        *(u16 *)((u8 *)param_1 + 0x72) |= 0x1000;
+        param_1->unk72 |= 0x1000;
         ((void (*)(void))func_8012AD50)();
     }

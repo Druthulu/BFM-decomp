@@ -39,8 +39,8 @@ Sp_80175DA8 *func_80140D68(out, src, idx, dx, ofs)
     out->wh.s.w = 0x10;
 
     idxp = &guess_g_DoubleBufferIndex;
-    setaddr(out, ((PTag_80140D68 *)&aFrontOrderingTables[*idxp].unk4.v0.org[2])->w);
-    ((PTag_80140D68 *)&aFrontOrderingTables[*(volatile u16 *)idxp].unk4.v0.org[2])->b.addr = (u32)out;
+    setaddr(out, aFrontOrderingTables[*idxp].unk4.v1.unk0[2]);
+    aFrontOrderingTables[*(volatile u16 *)idxp].unk4.v0.org[2].p = (u32)out;
 
     return out + 1;
 }

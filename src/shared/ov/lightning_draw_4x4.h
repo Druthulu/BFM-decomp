@@ -1,6 +1,6 @@
 /* draws four bolts of four pieces each (SHARED_SLOT) from the points of the table. The including site defines SHARED_FN and SHARED_SLOT. */
 void SHARED_FN(Unkstruct_8011D030 *a0) {
-    s16 pos[4];
+    SVECTOR pos;
     SVECTOR_8017C290 c;
     SVECTOR_8017C290 d;
     SVECTOR_8017C290 e;
@@ -8,7 +8,7 @@ void SHARED_FN(Unkstruct_8011D030 *a0) {
     s32 i, j;
 
     a0->unk10.i.lo.s = a0->unk30.val.s;
-    guess_CopyVec3HighHalves(&a0->unk4, (SVECTOR *)pos);
+    guess_CopyVec3HighHalves(&a0->unk4, &pos);
     for (j = 0; j < 4; j++) {
         c.unk0.v1.unk0 = 0;
         c.unk0.v1.unk2 = 0;
@@ -18,7 +18,7 @@ void SHARED_FN(Unkstruct_8011D030 *a0) {
         for (i = 0; i < 4; i++) {
             f = engData_80194C6C[i];
             a0->unk10.i.hi.s = i + j;
-            SHARED_SLOT(a0, pos, &c, &d, &e, &f, &a0->unk10.i.lo.s);
+            SHARED_SLOT(a0, &pos, &c, &d, &e, &f, &a0->unk10.i.lo.s);
         }
     }
 }

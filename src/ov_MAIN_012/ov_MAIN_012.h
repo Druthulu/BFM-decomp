@@ -36,7 +36,7 @@ extern s16 D_80115124;
 extern s16 guess_g_MenuExitRequest; // Names ledger: config/names.tsv guess_g_MenuExitRequest
 extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 extern Unkstruct_8017C120 *D_80115134;
-extern u8 guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
+extern MenuPanelRowCol guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
 extern s16 D_8011514C;
 extern s16 D_8011514E;
 extern u16 D_8011515C;
@@ -287,7 +287,7 @@ extern s32 guess_RequestResourceLoad(s32, s32, s32, s32, s32);
 extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *, void *);
 extern s32 VectorNormalSS(void *, void *);
 extern void RotTransSV(void *, void *, void *);
-extern MATRIX *RotMatrixZYX(s32, s32);
+extern MATRIX *RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void RotMatrixX(int, void *);
 extern void GsInitCoordinate2(s32, void *);
 extern void SetPolyF3(void *);

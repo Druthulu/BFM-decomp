@@ -477,7 +477,7 @@ void func_8018144C(s32 a0) {
     s32 v1;
 
     guess_ApplyAccelAndVelocity(a0);
-    if (((Unkstruct_801202A0 *)a0)->extD.kSC01_009_8018144C.unk104 == 1) {
+    if (((Unkstruct_801202A0 *)a0)->unk100.kSC01_009_8018144C.unk104 == 1) {
         v1 = ((Unkstruct_801202A0 *)a0)->unk1C;
         if (v1 < 4) {
             CAST_WIDTH(s32, a0, 0x10) = 0x40000;
@@ -509,7 +509,7 @@ void func_8018144C(s32 a0) {
             if (CAST_SIGN(s16, a0, 6) >= 0x71) {
                 ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = 0x70;
                 func_8012B200((u8 *)a0);
-                ((Unkstruct_801202A0 *)a0)->extD.kSC01_009_8018144C.unk104 = 0;
+                ((Unkstruct_801202A0 *)a0)->unk100.kSC01_009_8018144C.unk104 = 0;
             }
         }
     } else {
@@ -524,7 +524,7 @@ void func_8018144C(s32 a0) {
                 CAST_ALIAS(s16, a0, 0xA) = -0xB2;
                 ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = 0x100;
                 func_8012B200((u8 *)a0);
-                ((Unkstruct_801202A0 *)a0)->extD.kSC01_009_8018144C.unk104 = 0;
+                ((Unkstruct_801202A0 *)a0)->unk100.kSC01_009_8018144C.unk104 = 0;
             }
         }
     }
@@ -654,13 +654,13 @@ void func_801818EC(void) {
 #include "common.h"
 
 void func_80181960(u8 *a0) {
-    ((Unkstruct_801202A0 *)a0)->extD.kSC01_009_80181960.unk104 = 1;
+    ((Unkstruct_801202A0 *)a0)->unk100.kSC01_009_80181960.unk104 = 1;
     ((Unkstruct_801202A0 *)a0)->unk1C = 0;
     func_8012B200(a0);
 }
 
     void func_80181988(u8 *param_1) {
-        ((Unkstruct_801202A0 *)param_1)->extD.kSC01_009_80181988.unk104 = 2;
+        ((Unkstruct_801202A0 *)param_1)->unk100.kSC01_009_80181988.unk104 = 2;
         ((Unkstruct_801202A0 *)param_1)->unk1C = 0;
         func_8012B200(param_1);
     }
@@ -754,11 +754,11 @@ void func_80181C14(s32 a0) {
 
 void func_80181C64(s32 a0) {
 
-    if (((Unkstruct_801202A0 *)a0)->extD.kSC01_009_80181C64.unk106 != 0) {
+    if (((Unkstruct_801202A0 *)a0)->unk100.kSC01_009_80181C64.unk106 != 0) {
         func_8017B368(
-            a0, (s32)(D_801ED890 + (((Unkstruct_801202A0 *)a0)->extD.kSC01_009_80181C64.unk106 - 1) * 0x10));
+            a0, (s32)(D_801ED890 + (((Unkstruct_801202A0 *)a0)->unk100.kSC01_009_80181C64.unk106 - 1) * 0x10));
     }
-    if (((Unkstruct_801202A0 *)a0)->extD.kSC01_009_80181C64.unk104 != 0) {
+    if (((Unkstruct_801202A0 *)a0)->unk100.kSC01_009_80181C64.unk104 != 0) {
         func_8018144C(a0);
     }
     if (func_801789AC(a0) != 0) {
@@ -1106,7 +1106,7 @@ void func_80182740(void *arg0) {
             return;
         }
     } else {
-        if (((Unkstruct_801202A0 *)arg0)->extD.kSC01_009_80182740.unk102 == 0) {
+        if (((Unkstruct_801202A0 *)arg0)->unk100.kSC01_009_80182740.unk102 == 0) {
             return;
         }
     }

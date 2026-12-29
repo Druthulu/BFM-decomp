@@ -206,7 +206,7 @@ void func_80182E14(s32 a0) {
         ((Unkstruct_8001C9D0 *)*(s32 *)(s0 + 0x20))->head.unk10.m.vx =
             ((Unkstruct_8001C9D0 *)*(s32 *)(s0 + 0x20))->head.unk10.m.vx + 0xE0;
         ((Unkstruct_8001C9D0 *)*(s32 *)(s0 + 0x20))->head.unk10.m.vy = 0;
-        if (((s32 (*)(s32))func_8012CBCC)(s0) == 0) {
+        if (func_8012CBCC((Unkstruct_801202A0 *)s0) == 0) {
             return;
         }
         {
@@ -237,7 +237,7 @@ void func_80182E14(s32 a0) {
     case 1: {
         s32 p;
 
-        if (((s32 (*)(s32))func_8012CBCC)(s0) == 0) {
+        if (func_8012CBCC((Unkstruct_801202A0 *)s0) == 0) {
             return;
         }
         guess_ClearVelocityAndSetGravity(s0);
@@ -2507,7 +2507,7 @@ void func_801865A8(s32 param_1) {
     Unkstruct_8011DB30 *v;
 
     guess_SetLocalVelocity(s0, (s32)&D_801A2D88);
-    if (((s32 (*)(s32))func_8012CBF4)(s0) != 0) {
+    if (func_8012CBF4(s0) != 0) {
         guess_SpawnSmallObject(6, (void *)s0, CAST_SIGN(s16, s0, 0x6), CAST_SIGN(s16, s0, 0xA),
                       CAST_SIGN(s16, s0, 0xE), 0, 0);
         v = func_80132EF4(s0, 0x22);

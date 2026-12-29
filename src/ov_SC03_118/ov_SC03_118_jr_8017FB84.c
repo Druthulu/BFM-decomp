@@ -525,7 +525,7 @@ void func_8018201C(s32 a0) {
     {
         s32 t;
         t = D_801D4300;
-        ((Unkstruct_801202A0 *)self)->extD.kSC03_118_801825B0.unk102 = CAST_SIGN(u16, self, 0x102) + 1;
+        ((Unkstruct_801202A0 *)self)->unk100.kSC03_118_801825B0.unk102 = CAST_SIGN(u16, self, 0x102) + 1;
         if (t == 0) {
             D_801D4300 = func_80183178();
         }
@@ -752,7 +752,7 @@ void func_801825EC(s32 a0) {
             val = val + 1;
             *(u16 *)(ptr + 0xE) = val;
             ((Unkstruct_801202A0 *)a0)->unk1C = 0x50;
-            ((Unkstruct_801202A0 *)a0)->extD.kSC03_118_801825EC.unk102 = 0;
+            ((Unkstruct_801202A0 *)a0)->unk100.kSC03_118_801825EC.unk102 = 0;
             ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u + 1;
             func_8012AD44((s32 *)a0, 2);
 

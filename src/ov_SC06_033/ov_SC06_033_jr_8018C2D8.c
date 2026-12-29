@@ -821,7 +821,7 @@ s32 func_8018D05C(s32 arg0) {
             e->head.unk18.w.unk1A.u = e->head.unk18.w.unk1A.u + 0xC0;
         }
         if (guess_TickWaitTimer(arg0) != 0) {
-            ((Unkstruct_801202A0 *)arg0)->extD.kSC06_033_8018D05C.unk102 = 0;
+            ((Unkstruct_801202A0 *)arg0)->unk100.kSC06_033_8018D05C.unk102 = 0;
             ((Unkstruct_801202A0 *)arg0)->unk34 = ((Unkstruct_801202A0 *)arg0)->unk34 + 1;
             guess_RequestSound(0x9B9, 0);
         }
@@ -865,7 +865,7 @@ s32 func_8018D05C(s32 arg0) {
                 *(s32 *)(e2->unk20.val + 4) = *(s32 *)(e2->unk20.val + 4) | 0x50000000;
             }
             ((Unkstruct_801202A0 *)arg0)->unk1C = 0x1E;
-            ((Unkstruct_801202A0 *)arg0)->extD.kSC06_033_8018D05C.unk102 = 1;
+            ((Unkstruct_801202A0 *)arg0)->unk100.kSC06_033_8018D05C.unk102 = 1;
             break;
         }
         if (*(s16 *)(arg0 + 0xE6) < 0x800) {
@@ -885,7 +885,7 @@ s32 func_8018D05C(s32 arg0) {
         sp10.vz = -CAST_WIDTH(u16, arg0, 0xE4);
         sp18.vx = sp18.vy = 0;
         sp18.vz = -*(u16 *)(arg0 + 0xE6);
-        if (((Unkstruct_801202A0 *)arg0)->extD.kSC06_033_8018D05C.unk102 != 0) {
+        if (((Unkstruct_801202A0 *)arg0)->unk100.kSC06_033_8018D05C.unk102 != 0) {
             ((void(*)(s32, s32, s32))guess_RotTransSVWithObjMatrix)(arg0, (s32)&sp18, (s32)&sp28);
             q = func_80143C74(arg0, 0);
             if (q != 0) {
@@ -921,7 +921,7 @@ s32 func_8018D05C(s32 arg0) {
         sp10.vz = -CAST_WIDTH(u16, arg0, 0xE4);
         sp18.vx = sp18.vy = 0;
         sp18.vz = -*(u16 *)(arg0 + 0xE6);
-        if (((Unkstruct_801202A0 *)arg0)->extD.kSC06_033_8018D05C.unk102 != 0) {
+        if (((Unkstruct_801202A0 *)arg0)->unk100.kSC06_033_8018D05C.unk102 != 0) {
             ((void(*)(s32, s32, s32))guess_RotTransSVWithObjMatrix)(arg0, (s32)&sp18, (s32)&sp28);
             q = func_80143C74(arg0, 0);
             if (q != 0) {

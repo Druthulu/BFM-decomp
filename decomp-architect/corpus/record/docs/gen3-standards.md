@@ -102,7 +102,7 @@ failure modes are different:
    `.i.hi`, because the shipped code reads the word and its integer half), velocity, the render pointer at +0x20, parent at
    +0x64, flags, sequence. The **per-kind data does not form one tail** (unlike SOTN's `Entity.ext`): it sits in four gaps
    between common fields (0x24-0x34, 0xA0-0xD4, 0xE0-0xF8, 0x100-0x10A), so each gap is a **named union of per-kind variant
-   structs** (`extA`..`extD`; cc1 has no anonymous unions), one variant per kind, named by its owning handler
+   structs** (`extA`..`extC`, `extF`, and `unk100` for the last; cc1 has no anonymous unions), one variant per kind, named by its owning handler
    (`kSC05_007_8017E7D0`), a copied body in several overlays sharing one variant; a view reading common fields only absorbs
    at +0x0 with no variant. Access: `a0->extC.kSC02_005_80181BE8.unkE8`. A field has one plain type, the sign most
    reads use tree-wide; a read that needs the other sign converts the value (`(s16)a0->unk36`), and a store is plain.

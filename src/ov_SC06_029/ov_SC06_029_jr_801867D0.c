@@ -149,7 +149,7 @@ s32 func_80186B6C(void) {
     s32 v0;
     s32 v1;
 
-    if ((((s32 (*)(s32))func_8012CBCC)(D_801DFF6C) & 0x2000) != 0) {
+    if ((func_8012CBCC((Unkstruct_801202A0 *)D_801DFF6C) & 0x2000) != 0) {
         func_8013C9C4(&D_8018CCE8);
         v0 = -0x180;
         v1 = D_801DFF6C;
@@ -448,7 +448,7 @@ s32 func_8018743C(void) {
         vec[0] = 0;
         vec[1] = -0x100000;
         vec[2] = -0x180000;
-        RotMatrixZYX((s32)sv, (s32)mtx);
+        RotMatrixZYX((SVECTOR *)sv, (MATRIX *)mtx);
         ApplyMatrixLV(mtx, vec, D_801DFF88 + 0x10);
         guess_ShowObjectModel((u8 *)D_801DFF88);
 
@@ -682,7 +682,7 @@ void func_80187D64(s32 arg0) {
     s16 vec[3];   /* sp+0x18..0x1D */
     s32 buf[8];   /* sp+0x20 .. sp+0x3F, filled by func_8012EC04 */
     s32 i;
-    u8 *ent;
+    Unkstruct_8011DB30 *ent;
 
     ang[1] = 0x20;
     ang[0] = 0;
@@ -694,13 +694,13 @@ void func_80187D64(s32 arg0) {
         ent = func_8012913C(0x22);
         if (ent != 0) {
             s32 s0 = i << 9;
-            ((Unkstruct_8011DB30 *)ent)->unk4.i.hi.u = vec[0];
-            ((Unkstruct_8011DB30 *)ent)->unk8.i.hi.u = vec[1];
-            ((Unkstruct_8011DB30 *)ent)->unkC.i.hi.u = vec[2];
-            CAST_WIDTH(s32, ent, 0x10) = rcos(s0) * 320;
-            CAST_WIDTH(s32, ent, 0x18) = rsin(s0) * 320;
-            ((Unkstruct_8011DB30 *)ent)->unk34.i.lo.u = (((rand() % 3) << 12) + 0x4000) | 1;
-            ((Unkstruct_800B5BD8 *)*(s32 *)(ent + 0x20))->head.unk2C.u = 0xC004;
+            ent->unk4.i.hi.u = vec[0];
+            ent->unk8.i.hi.u = vec[1];
+            ent->unkC.i.hi.u = vec[2];
+            ent->unk10.val.s = rcos(s0) * 320;
+            ent->unk18.val.s = rsin(s0) * 320;
+            ent->unk34.i.lo.u = (((rand() % 3) << 12) + 0x4000) | 1;
+            ent->unk20.spr->head.unk2C.u = 0xC004;
         }
     }
 }
@@ -871,17 +871,17 @@ s32 func_80188568(s32 arg0) {
 
 void func_801885C0(s32 *a0, s32 *a1)
 {
-    u8 *ent;
+    Unkstruct_8011DB30 *ent;
 
     ent = func_8012913C(0x22);
     if (ent != 0) {
-        CAST_WIDTH(s32, ent, 0x4) = a0[0];
-        CAST_WIDTH(s32, ent, 0x8) = a0[1];
-        CAST_WIDTH(s32, ent, 0xC) = a0[2];
-        CAST_WIDTH(s32, ent, 0x10) = -(a1[0] >> 1);
-        CAST_WIDTH(s32, ent, 0x18) = -(a1[2] >> 1);
-        ((Unkstruct_8011DB30 *)ent)->unk34.i.lo.u = 0x3000;
-        ((Unkstruct_800B5BD8 *)*(s32 *)(ent + 0x20))->head.unk2C.u = 0xC004;
+        ent->unk4.val.s = a0[0];
+        ent->unk8.val.s = a0[1];
+        ent->unkC.val.s = a0[2];
+        ent->unk10.val.s = -(a1[0] >> 1);
+        ent->unk18.val.s = -(a1[2] >> 1);
+        ent->unk34.i.lo.u = 0x3000;
+        ent->unk20.spr->head.unk2C.u = 0xC004;
     }
 }
 

@@ -6,12 +6,12 @@ void SHARED_FN(Unkstruct_801202A0 *arg0) {
     u16 c;
     u16 d;
     u16 e;
-    void *t;
-    void *p;
+    Unkstruct_80186C30 *t;
+    Unkstruct_8001C9D0 *p;
 
     arg0->unk2 = 1;
     t = arg0->unk78;
-    a = *(u16 *)((u8 *)t + 2);
+    a = t->unk2;
     b = arg0->unk88.w.unk88;
     c = arg0->unk88.w.unk8A;
     d = arg0->unk88.w.unk8C;
@@ -21,12 +21,12 @@ void SHARED_FN(Unkstruct_801202A0 *arg0) {
     arg0->unkC.i.hi.u = d;
     arg0->unk5C.h.unk5C = a;
     if (e & 1) {
-        p = arg0->unk20.p;
-        ((Unkstruct_8001C9D0 *)p)->head.unk2C.u |= 0x10;
-        p = arg0->unk20.p;
-        ((Unkstruct_8001C9D0 *)p)->head.unk18.w.unk1C.u = 0x1666;
-        ((Unkstruct_8001C9D0 *)p)->head.unk18.w.unk1A.u = 0x1666;
-        ((Unkstruct_8001C9D0 *)p)->head.unk18.w.unk18.u = 0x1666;
+        p = arg0->unk20.m;
+        p->head.unk2C.u |= 0x10;
+        p = arg0->unk20.m;
+        p->head.unk18.w.unk1C.u = 0x1666;
+        p->head.unk18.w.unk1A.u = 0x1666;
+        p->head.unk18.w.unk18.u = 0x1666;
         arg0->unk100.h = 0x1666;
     }
 }

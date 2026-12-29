@@ -397,10 +397,10 @@ void func_8017D504(void *a0) {
     s1 = CAST_SIGN(void *, a0, 0xD0);
 
     if (*(u8 *)(v1 + 1) != 0) {
-        if (((Unkstruct_801202A0 *)a0)->extD.kSC02_011_8017CF54.unk108 == 0) {
+        if (((Unkstruct_801202A0 *)a0)->unk100.kSC02_011_8017CF54.unk108 == 0) {
             arg = *(u16 *)(v1 + 2);
             v0_s16 = func_80128CFC(arg);
-            ((Unkstruct_801202A0 *)a0)->extD.kSC02_011_8017CF54.unk108 = v0_s16;
+            ((Unkstruct_801202A0 *)a0)->unk100.kSC02_011_8017CF54.unk108 = v0_s16;
         }
     }
 

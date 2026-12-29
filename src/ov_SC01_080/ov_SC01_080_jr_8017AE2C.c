@@ -1340,7 +1340,7 @@ void func_8017F53C(s32 arg0)
         guess_InitModelObject(handle, (s32)&D_801A37A4);
         func_8001D0E8(handle, 0x7FFF, 0x7FFF);
         guess_StartActorSequence(param_1, &D_801899C4);
-        ((Unkstruct_801202A0 *)param_1)->unkFC.b = 0;
+        ((Unkstruct_801202A0 *)param_1)->unkFC.b.lo = 0;
         b1.unk6.u = 0xB;
         b1.unkA.u = 0;
         b1.unk8.u = 0;
@@ -1357,7 +1357,7 @@ void func_8017F53C(s32 arg0)
         ((Unkstruct_801202A0 *)param_1)->unk100.h = 0x90;
         cnt = ((Unkstruct_801202A0 *)param_1)->unk2;
         ((Unkstruct_801202A0 *)param_1)->unkFE.h = 0;
-        ((Unkstruct_801202A0 *)param_1)->extD.kSC01_080_8017F500.unk102 = 0xFF;
+        ((Unkstruct_801202A0 *)param_1)->unk100.kSC01_080_8017F500.unk102 = 0xFF;
         ((Unkstruct_801202A0 *)param_1)->unk2 = cnt + 1;
     }
 }
@@ -1883,7 +1883,7 @@ void func_80180598(s32 arg0)
 }
 
 void func_80180654(void *a0) {
-    if (((Unkstruct_801202A0 *)a0)->unk64->unkFC.b != 0) {
+    if (((Unkstruct_801202A0 *)a0)->unk64->unkFC.b.lo != 0) {
         CAST_ALIAS(s32, (s32)a0, 0xDC) = 0x60;
         D_80127190 = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.s;
         CAST_ALIAS(u16, (s32)a0, 0x2) += 1;
@@ -2033,7 +2033,7 @@ void func_80180728(s32 a0) {
 void func_801808B8(s32 param_1) {
     s16 i;
     u8 *p;
-    u8 *q;
+    Unkstruct_8011DB30 *q;
     i = 0;
     do {
         p = func_801291C0();
@@ -2052,11 +2052,11 @@ void func_801808B8(s32 param_1) {
         func_8012913C(0x14);
         q = func_8012913C(0x14);
         if (q != 0) {
-            ((Unkstruct_8011DB30 *)q)->unk2C.i.hi.u = 0x71;
+            q->unk2C.i.hi.u = 0x71;
         }
         q = func_8012913C(0x14);
         if (q != 0) {
-            ((Unkstruct_8011DB30 *)q)->unk2C.i.hi.u = 0xE3;
+            q->unk2C.i.hi.u = 0xE3;
         }
         *(s32 *)(param_1 + 0x1C) = 0x10;
         if (D_80127188 != 0) {
@@ -2237,7 +2237,7 @@ void func_80180D54(s32 param_1) {
     u16 *p1;
     s16 i;
     u8 *p;
-    u8 *q;
+    Unkstruct_8011DB30 *q;
     s32 cnt;
 
     sp10[2] = 0;
@@ -2291,7 +2291,7 @@ void func_80180D54(s32 param_1) {
         func_8012913C(0x1C);
         q = func_8012913C(0x1C);
         if (q != 0) {
-            ((Unkstruct_8011DB30 *)q)->unk2C.i.lo.u = 1;
+            q->unk2C.i.lo.u = 1;
         }
         *(u16 *)(param_1 + 0x2) = *(u16 *)(param_1 + 0x2) + 1;
     }

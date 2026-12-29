@@ -478,13 +478,13 @@ void func_8017EC00(s32 arg0) {
     if (((Unkstruct_801202A0 *)arg0)->unkAA == 0) {
         q1 = ((Unkstruct_801202A0 *)arg0)->unk20.val;
         t1 = ((Unkstruct_8001C9D0 *)q1)->head.unk18.w.unk18.u;
-        ((Unkstruct_801202A0 *)arg0)->extD.kSC03_006_801838FC.unk106 = 0;
+        ((Unkstruct_801202A0 *)arg0)->unk100.kSC03_006_801838FC.unk106 = 0;
         ((Unkstruct_801202A0 *)arg0)->unk100.h = t1;
     } else {
         q2 = ((Unkstruct_801202A0 *)arg0)->unk20.val;
         t2 = ((Unkstruct_8001C9D0 *)q2)->head.unk18.w.unk18.u;
-        ((Unkstruct_801202A0 *)arg0)->extD.kSC03_006_801838FC.unk106 = 1;
-        ((Unkstruct_801202A0 *)arg0)->extD.kSC03_006_801838FC.unk104 = t2;
+        ((Unkstruct_801202A0 *)arg0)->unk100.kSC03_006_801838FC.unk106 = 1;
+        ((Unkstruct_801202A0 *)arg0)->unk100.kSC03_006_801838FC.unk104 = t2;
     }
 }
 
@@ -521,7 +521,7 @@ void func_8017EC68(s32 param_1) {
     if (((Unkstruct_801202A0 *)param_1)->unkAA == 0) {
         m = ((Unkstruct_801202A0 *)param_1)->unk100.h;
     } else {
-        m = ((Unkstruct_801202A0 *)param_1)->extD.kSC03_006_801838FC.unk104;
+        m = ((Unkstruct_801202A0 *)param_1)->unk100.kSC03_006_801838FC.unk104;
     }
     p = ((Unkstruct_801202A0 *)param_1)->unk20.p;
     t = (v * m) / 0x1000;
@@ -549,11 +549,11 @@ void func_8017ED1C(s32 param_1) {
     u16 h;
 
     if (guess_TickWaitTimer(param_1) != 0) {
-        if (((Unkstruct_801202A0 *)param_1)->extD.kSC03_006_801838FC.unk106 != 0) {
+        if (((Unkstruct_801202A0 *)param_1)->unk100.kSC03_006_801838FC.unk106 != 0) {
             p = ((Unkstruct_801202A0 *)param_1)->unk20.p;
             *(s16 *)(p + 0x1C) = 0x1000;
             *(s16 *)(p + 0x18) = 0x1000;
-            ((Unkstruct_801202A0 *)param_1)->extD.kSC03_006_801838FC.unk106 = 0;
+            ((Unkstruct_801202A0 *)param_1)->unk100.kSC03_006_801838FC.unk106 = 0;
         } else {
             p = ((Unkstruct_801202A0 *)param_1)->unk20.p;
             h = CAST_SIGN(u16, param_1, 0x100);
@@ -1391,7 +1391,7 @@ void func_801804CC(s32 a0) {
     s32 s1;
 
     s1 = 0;
-    v1 = ((s32 (*)(s32))func_8012CBCC)(a0) & 0xFF;
+    v1 = func_8012CBCC((Unkstruct_801202A0 *)a0) & 0xFF;
     if (v1 == 2) {
         func_80131E00(a0, 0x12);
     } else if (v1 == 0x1A) {
@@ -1761,7 +1761,7 @@ void func_801811EC(s32 a0)
  *                     src/shared/engine_core.h DEFINE_func_8012CBF4); callers
  *                     that need its $v0 side value cast the call, e.g.
  *                     src/ov_SC03_099/ov_SC03_099_jr_8017BEBC.c:4793.
- *   - func_80132EF4 : extern s32 func_80132EF4(void *a0, s32 a1); (used earlier
+ *   - func_80132EF4 : extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1); (used earlier
  *                     in this same TU, e.g. line 4553/4586).
  *   - ratan2, func_80047D3C : per this TU's own externs (lines 247/270 area).
  *   - func_80181CDC : DEFINED earlier in this same TU (line 4454) as
@@ -1796,7 +1796,7 @@ void func_801812AC(s32 a0) {
         return;
     }
 
-    v1 = ((s32 (*)(s32))func_8012CBF4)(obj);
+    v1 = func_8012CBF4(obj);
     if (v1 & 0xC000) {
         s1 = &D_801152B0;
     } else if (v1 & 0x2000) {
@@ -1833,7 +1833,7 @@ void func_80181438(s32 a0) {
         guess_FreeActor((void *)s1);
         return;
     }
-    if (((s32 (*)(s32))func_8012CBF4)(s1) & 0x6000) {
+    if (func_8012CBF4(s1) & 0x6000) {
         q = func_80132EF4(s1, 0x50);
         i = 0;
         if (q != 0) {
@@ -2046,7 +2046,7 @@ void func_801818B8(s32 arg0) {
     t5 = rand();
     v.vz = -0x60000 - ((t5 % 4) << 16);
 
-    RotMatrixZYX((s32)&sv, (s32)&m);
+    RotMatrixZYX(&sv, &m);
     ApplyMatrixLV(&m, &v, arg0 + 0x10);
 
     ((Unkstruct_8011DB30 *)arg0)->unk1C.s = 0x2D;

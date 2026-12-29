@@ -8,5 +8,5 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
             (a0->unkFC.h)++;
         }
     }
-    a0->extD.kcls_6d2ffa14de65.unk106 = (u16)a0->unkFC.h;
+    a0->unk100.kcls_6d2ffa14de65.unk106 = (u16)a0->unkFC.h;
 }

@@ -8,7 +8,7 @@ void func_80143640(u16 *a0, SVECTOR *a1, SVECTOR *a2, s32 a3) {
     s32 pad[6];
     (void)pad;
     if ((*a0 & (s16)((1 << a3) - 1)) == 0) {
-        s0 = (Unkstruct_8011DB30 *)func_8012913C(0x22);
+        s0 = func_8012913C(0x22);
         if (s0 != 0) {
             r = rand();
             d0 = a2->vx;

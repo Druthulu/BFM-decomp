@@ -8,8 +8,8 @@ void SHARED_FN(Unkstruct_80126B58 *a0) {
     guess_SetAnimScript(a0, (s32)&engData_80188800);
     a0->unk234.val = 0;
     guess_SetTexAnim(a0, 0x1C);
-    func_80146DE8(a0, 0, 0, *(s32 *)((s32)&engData_801887B8 + (a0->unkF2.s << 4)));
-    guess_SetVertSpeed(a0, *(s32 *)((s32)&engData_801887BC + (a0->unkF2.s << 4)));
+    func_80146DE8(a0, 0, 0, engData_801887B8[a0->unkF2.s][0]);
+    guess_SetVertSpeed(a0, engData_801887BC[a0->unkF2.s][0]);
     func_80149020(a0);
     guess_SetWaitTimer_2(a0, 0x96);
     guess_NextStep(a0);

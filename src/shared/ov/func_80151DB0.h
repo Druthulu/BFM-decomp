@@ -4,23 +4,23 @@ extern M2C_UNK D_800D5880;
 void func_80151DB0(Unkstruct_80126B58 *param_1)
 {
     short sVar1;
-    int iVar3;
+    RenderHead *iVar3;
     guess_StartPadVibration(&D_80062C14);
     ((void (*)(void *, int))func_80151204)(param_1, (int)param_1->unkF2.s);
     sVar1 = ((short (*)(int, int))func_80012A60)((int)param_1->unk20.h->unk10.m.vy,
                           (int)param_1->unkF4.s);
     if (sVar1 >= 0x401) {
         ((void (*)(void *, void *))guess_SetAnimScript)(param_1, &D_800D5880);
-        iVar3 = param_1->unk20.val;
-        *(u16 *)(iVar3 + 0x10) = (0xc00);
+        iVar3 = param_1->unk20.h;
+        iVar3->unk10.m.vx = (0xc00);
     } else {
         ((void (*)(void *, void *))guess_SetAnimScript)(param_1, &D_800D58AC);
-        iVar3 = param_1->unk20.val;
-        *(u16 *)(iVar3 + 0x10) = (0x400);
+        iVar3 = param_1->unk20.h;
+        iVar3->unk10.m.vx = (0x400);
     }
     param_1->unk64.u = 0xcc;
-    ((void (*)(void *))func_80149020)(param_1);
+    func_80149020(param_1);
     guess_PlaySoundUnlessSkipped(0x436);
-    ((void (*)(void *))guess_NextStep)(param_1);
-    ((void (*)(void *))func_80172630)(param_1);
+    guess_NextStep(param_1);
+    func_80172630(param_1);
 }

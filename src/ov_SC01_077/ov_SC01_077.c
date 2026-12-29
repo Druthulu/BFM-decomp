@@ -239,7 +239,7 @@ extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 #include "../shared/ov/func_8013F244.h"
 
 extern s16 D_8011514C; extern u8 aD8011514C_b __asm__("D_8011514C");
-extern u8 guess_g_MenuPanelSizes[]; extern u16 aMenuPanelSizes_h __asm__("guess_g_MenuPanelSizes");   /* macro-canonical redecl (§8e) */ // Names ledger: config/names.tsv guess_g_MenuPanelSizes
+extern MenuPanelRowCol guess_g_MenuPanelSizes[];   /* macro-canonical redecl (§8e) */ // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 
 extern s32 guess_TestGameFlag(s32 arg);
 
@@ -283,7 +283,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 #include "../shared/ov/func_801407F4.h"
 
-extern u8 guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
+extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 #include "../shared/ov/func_80140958.h"
 
 /* func_80140D68 — SPRT (0x14) primitive builder + PsyQ addPrim() into OT_800D29F8[2].

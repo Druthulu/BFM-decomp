@@ -1,28 +1,22 @@
 /* func_8014680C — shared body (overlay slot 0x80128158, h_exact 41135668). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 D_8011F9D0;
-extern int   D_8011FA1C; extern Ent_80164930_80164930 aD8011F9D0[0x14] __asm__("D_8011F9D0");
-u16 *func_8014680C(Rec801466F0 *param_1)
+extern Ent_80164930_80164930 D_8011F9D0[];
+extern int   D_8011FA1C;
+Ent_80164930_80164930 *func_8014680C(Rec801466F0 *param_1)
 {
-    int iVar1, iVar2;
-    u16 *psVar3;
-    register u16 *psVar4 __asm__("$7");  // !FAKE: pin $7 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-const-addr
-    iVar2 = 0;
-    psVar4 = (u16 *)&(*(u16 *)&D_8011F9D0);
-    psVar3 = psVar4;
-    iVar1 = 0;
-    for (; iVar2 < 8;
-         psVar4 = psVar4 + 0x34, psVar3 = psVar3 + 0x34, iVar2 = iVar2 + 1, iVar1 = iVar1 + 0x68) {
-        if (*psVar3 == 0) {
-            aD8011F9D0[iVar2].unk4C.val = param_1->vx;
-            *psVar3 = param_1->x;
-            aD8011F9D0[iVar2].unk4.i.hi.s = param_1->unk2;
-            aD8011F9D0[iVar2].unk8.i.hi.s = param_1->z;
-            aD8011F9D0[iVar2].unkC.i.hi.s = param_1->unk6;
-            aD8011F9D0[iVar2].f50.val = param_1->vy;
-            aD8011F9D0[iVar2].unk54 = param_1->vz;
-            return psVar4;
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        if (D_8011F9D0[i].f0 == 0) {
+            D_8011F9D0[i].unk4C.val = param_1->vx;
+            D_8011F9D0[i].f0 = param_1->x;
+            D_8011F9D0[i].unk4.i.hi.s = param_1->unk2;
+            D_8011F9D0[i].unk8.i.hi.s = param_1->z;
+            D_8011F9D0[i].unkC.i.hi.s = param_1->unk6;
+            D_8011F9D0[i].f50.val = param_1->vy;
+            D_8011F9D0[i].unk54 = param_1->vz;
+            return &D_8011F9D0[i];
         }
     }
-    return (u16 *)0;
+    return NULL;
 }

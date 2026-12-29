@@ -159,8 +159,8 @@ s32 func_8017E590(s32 param_1, s32 param_2) {
  * on a long list, the blinking scroll arrows above and below it.  Returns the next free packet. */
 
 SPRT *func_8017E7DC(SPRT *p, DVECTOR *pos, s16 idx, Unkstruct_8018893C *box, s32 color) {
-    extern u8 guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
-    extern s8 guess_g_MenuPanelSizes[][2]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
+    extern MenuPanelRowCol guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
+    extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     s32 rows = D_80115138[idx];
     s16 row;
     s16 i;
@@ -174,7 +174,7 @@ SPRT *func_8017E7DC(SPRT *p, DVECTOR *pos, s16 idx, Unkstruct_8018893C *box, s32
     if (rows < 6) {
         row = guess_GetMenuPanelCursorIndex(idx) << 1;
     } else {
-        row = (guess_g_MenuPanelCursors[idx * 2] - guess_g_MenuPanelScrollTops[idx]) << 1;
+        row = (guess_g_MenuPanelCursors[idx].b.row - guess_g_MenuPanelScrollTops[idx]) << 1;
     }
     p->x0 = (&pos->vx)[row] - 8;
     p->y0 = (&pos->vx)[row + 1];
@@ -192,7 +192,7 @@ SPRT *func_8017E7DC(SPRT *p, DVECTOR *pos, s16 idx, Unkstruct_8018893C *box, s32
                 p->v0 = 48;
                 p->y0 = D_801E8C4E - 2;
             } else {
-                if (guess_g_MenuPanelSizes[panel][0] - (s8)guess_g_MenuPanelScrollTops[panel] <= 6) {
+                if ((s8)guess_g_MenuPanelSizes[panel].b.row - (s8)guess_g_MenuPanelScrollTops[panel] <= 6) {
                     continue;
                 }
                 p->v0 = 56;
@@ -525,7 +525,7 @@ void func_8017F39C(s32 arg0)
         rec.unk0.s = -0x1C0;
         rec.unk2.s = -0xB2;
         rec.unk4.s = 0x188;
-        ((Unkstruct_801202A0 *)arg0)->extD.kSC01_009_8017F360.unk108 = 1;
+        ((Unkstruct_801202A0 *)arg0)->unk100.kSC01_009_8017F360.unk108 = 1;
     } else {
         rec.unk0.s = -0x18;
         rec.unk2.s = -0x82;
@@ -554,11 +554,11 @@ s32 func_8017F488(s32 arg0) {
 }
 
 s32 func_8017F4D0(void *a0) {
-    ((Unkstruct_801202A0 *)a0)->extD.kSC01_009_8017F360.unk104 = 4;
+    ((Unkstruct_801202A0 *)a0)->unk100.kSC01_009_8017F360.unk104 = 4;
     if ((guess_GetGameVarByte(0x45) & 0xFF) != 0) {
         return 0;
     }
-    ((Unkstruct_801202A0 *)a0)->extD.kSC01_009_8017F360.unk104 -= 1;
+    ((Unkstruct_801202A0 *)a0)->unk100.kSC01_009_8017F360.unk104 -= 1;
     return 1;
 }
 
@@ -760,7 +760,7 @@ void func_8017FA14(s32 a0)
     t = guess_GetStoryProgress();
     c = guess_GetGameVarByte(0x3B);
     if (((u16)(t - 0x2DA) < 0x14) && ((c & 0xFF) < 9)) {
-        ((Unkstruct_801202A0 *)a0)->extD.kSC01_009_8017FA14.unk102 = 1;
+        ((Unkstruct_801202A0 *)a0)->unk100.kSC01_009_8017FA14.unk102 = 1;
         func_8017EFC4(a0);
         arr[0] = 0;
         arr[1] = -0x82;
@@ -784,12 +784,12 @@ void func_8017FAFC(s32 param_1) {
         return;
     }
     if (guess_GetPlayerControlScript() != 0) {
-        h = ((Unkstruct_801202A0 *)param_1)->extD.kSC01_009_8017F360.unk102;
+        h = ((Unkstruct_801202A0 *)param_1)->unk100.kSC01_009_8017F360.unk102;
         if (h == 0) {
             return;
         }
     }
-    h = ((Unkstruct_801202A0 *)param_1)->extD.kSC01_009_8017F360.unk102;
+    h = ((Unkstruct_801202A0 *)param_1)->unk100.kSC01_009_8017F360.unk102;
     if (h == 0) {
         func_80178B18(param_1, &D_801E91A8);
     } else {
@@ -870,9 +870,9 @@ extern s32 func_8017F2A0(s32 a0);
 
 void func_8017FDAC(s32 param_1) {
 
-    if (((Unkstruct_801202A0 *)param_1)->extD.kSC01_009_8017FDAC.unk106 != 0) {
-        ((Unkstruct_801202A0 *)param_1)->extD.kSC01_009_8017FDAC.unk106 = 0;
-        ((Unkstruct_801202A0 *)param_1)->extD.kSC01_009_8017FDAC.unk108 = 0;
+    if (((Unkstruct_801202A0 *)param_1)->unk100.kSC01_009_8017FDAC.unk106 != 0) {
+        ((Unkstruct_801202A0 *)param_1)->unk100.kSC01_009_8017FDAC.unk106 = 0;
+        ((Unkstruct_801202A0 *)param_1)->unk100.kSC01_009_8017FDAC.unk108 = 0;
         ((Unkstruct_801202A0 *)param_1)->unk1C = 0;
         guess_StartActorSequence(param_1, &D_801E90E0);
         ((Unkstruct_801202A0 *)param_1)->unkCC.val = (s32)D_801E99D8;
@@ -891,7 +891,7 @@ void func_8017FE10(s32 param_1) {
     }
     ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u = 0;
     ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u = 0x100;
-    ((Unkstruct_801202A0 *)param_1)->extD.kSC01_009_8017F360.unk108 = 0;
+    ((Unkstruct_801202A0 *)param_1)->unk100.kSC01_009_8017F360.unk108 = 0;
     guess_StartActorSequence(param_1, &D_801E9088);
     func_80178CBC(param_1, &D_801E9178);
     ((Unkstruct_801202A0 *)param_1)->unk2 = 3;
@@ -1072,13 +1072,13 @@ s32 func_8017FFD0(s32 param_1)
     }
     D_801F32DC = tmp1;
     D_801F32E0 = tmp2;
-    ((Unkstruct_801202A0 *)param_1)->extD.kSC01_009_8017FFD0.unk108 =
+    ((Unkstruct_801202A0 *)param_1)->unk100.kSC01_009_8017FFD0.unk108 =
         (guess_GetGameVarByte(engData_8017FCD0[i70b]) & 0xFF) - 1;
     func_8001C2C4(((Unkstruct_801202A0 *)param_1)->unk20.p);
     if (CAST_SIGN(s16, param_1, 0x108) == 0) {
         D_801ED8D8 = (u8 *)D_8018670C;
         func_80181724(CAST_ALIAS(s16, param_1, 0x70), 2);
-        ((Unkstruct_801202A0 *)param_1)->extD.kSC01_009_8017FFD0.unk108 = 1;
+        ((Unkstruct_801202A0 *)param_1)->unk100.kSC01_009_8017FFD0.unk108 = 1;
         t = ((Unkstruct_801202A0 *)param_1)->unk70;
         if ((t == 9) || (t == 0x1B) || (t == 0x21)) {
             D_801F32D0 = 1;

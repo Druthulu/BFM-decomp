@@ -960,7 +960,7 @@ void func_8017E628(s32 a0)
 
     s0 = a0;
     D_8018EE98[CAST_SIGN(u16, s0, 0x2)]();
-    if (((Unkstruct_801202A0 *)s0)->extD.kSC04_008_8017E628.unk102 != 0) {
+    if (((Unkstruct_801202A0 *)s0)->unk100.kSC04_008_8017E628.unk102 != 0) {
         v0 = ((Unkstruct_801202A0 *)s0)->unk20.p;
         ((Unkstruct_8001C9D0 *)v0)->head.unk18.w.unk18.u -= 0x80;
         v1 = ((Unkstruct_801202A0 *)s0)->unk20.p;
@@ -970,8 +970,8 @@ void func_8017E628(s32 a0)
             ((Unkstruct_8001C9D0 *)v1)->head.unk18.w.unk1A.u -= 0x80;
             v1 = ((Unkstruct_801202A0 *)s0)->unk20.p;
             CAST_WIDTH(u16, v1, 0x1C) -= 0x80;
-            if (--((Unkstruct_801202A0 *)s0)->extD.kSC04_008_8017E628.unk102 == 0) {
-                ((Unkstruct_801202A0 *)s0)->extD.kSC04_008_8017E628.unk102 = 3;
+            if (--((Unkstruct_801202A0 *)s0)->unk100.kSC04_008_8017E628.unk102 == 0) {
+                ((Unkstruct_801202A0 *)s0)->unk100.kSC04_008_8017E628.unk102 = 3;
                 s0 = func_80143C74(s0, 0);
                 if (s0 != 0) {
                     *(s16 *)(s0 + 0x16) = -8;

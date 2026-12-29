@@ -37,7 +37,7 @@ extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPane
 extern s16 D_80115124;
 extern s16 guess_g_MenuExitRequest; // Names ledger: config/names.tsv guess_g_MenuExitRequest
 extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
-extern u8 guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
+extern MenuPanelRowCol guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
 extern s16 D_8011514E;
 extern u16 D_8011515C;
 extern u16 D_8011515E;
@@ -343,7 +343,7 @@ extern void (*D_8018F5A0[])(void);
 extern u8 D_8018F5A4;
 extern void (*D_8018F5BC[])(void);
 extern u8 D_8018F5C4[];
-extern u8 D_8018F684[];
+extern Rec_8018A550 D_8018F684[];
 extern void (*D_8018F6C4[])(void);
 extern u8 D_8018F6CC[];
 extern u16 D_8018F6E4[];
@@ -454,7 +454,7 @@ extern s32 D_801E8784;
 extern s32 D_801E8788;
 extern Blk8_8018453C D_801E87B0;
 extern s16 D_801E87B2;
-extern u8 D_801E8830[];
+extern Ctl_8018A550 D_801E8830;
 extern s16 D_801E8832;
 extern u8 D_801E8844[];
 
@@ -470,11 +470,11 @@ extern void ApplyMatrixSV(void *, void *, void *);
 extern s32 func_800491EC(void);
 extern void RotTransSV(void *, void *, void *);
 extern void func_8004974C(void *, void *);
-extern MATRIX *RotMatrixZYX(s32, s32);
+extern MATRIX *RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void RotMatrixX(s32, void *);
 extern void GsInitCoordinate2(s32, void *);
 extern void func_80052E38(MTX_D538 *);
-extern void func_800547D8(s32, MTX_D538 *);
+extern void func_800547D8(COORD2_8001EFE0 *, MTX_D538 *);
 extern void SetPolyF3(void *);
 extern void StoreImage(s32, void *);
 extern void MoveImage(void *, s32, s32);
@@ -512,7 +512,7 @@ extern s32 func_8012D5E4(Unkstruct_801202A0 *, s32, s32, s32);
 extern s32 func_8012DDA4(void);
 extern s32 func_8012DEB8(Unkstruct_801202A0 *, s32, s32);
 extern s32 func_8012E544(s32);
-extern void func_8012E9C0(s32);
+extern void func_8012E9C0(Unkstruct_801202A0 *);
 extern void func_8012F1A4(s32 *, s32, s32 *);
 extern void guess_SetPlayerHit(s32, s32, s32, s32, s32, s32);
 extern void func_80130740(void *, u16 *);
@@ -636,7 +636,7 @@ extern void func_80189C6C(void);
 extern void func_80189D10(s32);
 extern u32 func_80189DB8(u32, u32);
 extern void func_8018A2A0(void);
-extern void func_8018A3C8(void *);
+extern void func_8018A3C8(Ctl_8018A550 *);
 extern void func_8018A3FC(Ctl_8018A550 *);
 extern void func_8018A550(Ctl_8018A550 *, Rec_8018A550 *);
 extern s32 func_8018A660(s32, SVECTOR *);

@@ -243,7 +243,7 @@ void func_8017D4D8(s32 param_1, s16 *param_2) {
     *(s32 *)(param_1 + 0x48) = (s32)*(s16 *)(param_1 + 0x28) + (s32)param_2[0];
     *(s32 *)(param_1 + 0x4C) = (s32)*(s16 *)(param_1 + 0x2A) + (s32)param_2[1];
     *(s32 *)(param_1 + 0x50) = (s32)*(s16 *)(param_1 + 0x2C) + (s32)param_2[2];
-    RotMatrixZYX(param_1 + 0x18, (s32)&m1);
+    RotMatrixZYX(param_1 + 0x18, &m1);
 
     m1.t[0] = *(s16 *)(param_1 + 0x28) + param_2[0];
     m1.t[1] = *(s16 *)(param_1 + 0x2A) + param_2[1];
@@ -599,7 +599,7 @@ void func_8017DF5C(s32 a0)
     }
 
     {
-        s32 t7 = ((Unkstruct_801202A0 *)s0)->extD.kcls_4a3ca2577184.unk102 + 0xA0;
+        s32 t7 = ((Unkstruct_801202A0 *)s0)->unk100.kcls_4a3ca2577184.unk102 + 0xA0;
         if (t7 < CAST_SIGN(s16, (u8 *)s0, 0xA)) {
             ((void (*)(s32))guess_FreeActor)(s0);
         }
@@ -623,7 +623,7 @@ void func_8017DF5C(s32 a0)
  * Declarations: guess_AllocModelObject / guess_FreeActorDuringSpawn / guess_InitModelObject are already
  * file-scope in this TU with these EXACT signatures (grepped), so re-declared
  * identically here (law 2). func_80132EF4 is declared identically across many
- * sibling TUs (extern s32 func_80132EF4(void *a0, s32 a1);) though not yet in
+ * sibling TUs (extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);) though not yet in
  * THIS TU — adopting that convention. func_8017E2BC is defined later in this
  * same TU (INCLUDE_ASM) with no separate prototype anywhere else, so this is
  * a fresh forward declaration by access shape (one pointer arg, no return
@@ -686,8 +686,8 @@ void func_8017E0F4(void *a0)
     ((Unkstruct_801202A0 *)a0)->unk44.w.unk48 = 0x8000;
     CAST_WIDTH(s32, (s32)a0, 0x18) = 0x50000;
 
-    ((Unkstruct_801202A0 *)a0)->extD.kcls_8d77555e2e34.unk106 = rand() & 0xF0;
-    ((Unkstruct_801202A0 *)a0)->extD.kcls_8d77555e2e34.unk108 = rand() & 0xF0;
+    ((Unkstruct_801202A0 *)a0)->unk100.kcls_8d77555e2e34.unk106 = rand() & 0xF0;
+    ((Unkstruct_801202A0 *)a0)->unk100.kcls_8d77555e2e34.unk108 = rand() & 0xF0;
 
     func_8017E2BC(a0);
 
@@ -740,7 +740,7 @@ void func_8017E3AC(void *a0)
     }
 
     ((Unkstruct_801202A0 *)a0)->unk100.h = 0;
-    ((Unkstruct_801202A0 *)a0)->extD.kcls_4a3ca2577184.unk102 = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
+    ((Unkstruct_801202A0 *)a0)->unk100.kcls_4a3ca2577184.unk102 = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
     if (((Unkstruct_801202A0 *)a0)->unk70 >= 0x1001) {
         ((Unkstruct_801202A0 *)a0)->unk100.h = 1;
     }
@@ -765,7 +765,7 @@ void func_8017E4A4(s32 a0) {
 
     ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.m.vy += 0x30;
     ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.m.vx += CAST_SIGN(u16, a0, 0x106);
-    *(u16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x14) += ((Unkstruct_801202A0 *)a0)->extD.kcls_8d77555e2e34.unk108;
+    *(u16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x14) += ((Unkstruct_801202A0 *)a0)->unk100.kcls_8d77555e2e34.unk108;
 
     ((Unkstruct_801202A0 *)a0)->unkE0.val += CAST_WIDTH(s32, a0, 0x18);
     func_8017E2BC((void *)a0);

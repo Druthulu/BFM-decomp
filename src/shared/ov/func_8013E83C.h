@@ -3,7 +3,7 @@ void func_8013E83C(void) {
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
     extern s32 guess_TestGameFlag(s32);
     extern u16 guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
-    extern u8 guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
+    extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     extern u16 D_8011515C;
     extern u16 D_8011515E;
 
@@ -12,7 +12,7 @@ void func_8013E83C(void) {
     if (guess_g_MenuPanel >= 4) {
         guess_g_MenuPanel -= 3;
     }
-    *(u16 *)guess_g_MenuPanelSizes = 0x106;
+    guess_g_MenuPanelSizes[0].h = 0x106;
     if ((guess_TestGameFlag(0x1C) & 0xFF) == 0) {
         engData_801A4520 = engData_8017FC20;
         engData_801A4524 = engData_8017FCAC;

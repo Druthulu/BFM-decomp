@@ -385,7 +385,7 @@ void func_8017D8C8(s32 param_1, s16 *param_2, s32 param_3) {
     *(s32 *)(param_1 + 0x4C) = (s16)guess_EaseToward((s32)*(s16 *)(param_1 + 0x4C), (s16)(*(s16 *)(param_1 + 0x2A) + param_2[1]), ang);
     *(s32 *)(param_1 + 0x50) = (s16)guess_EaseToward((s32)*(s16 *)(param_1 + 0x50), (s16)(*(s16 *)(param_1 + 0x2C) + param_2[2]), ang);
 
-    RotMatrixZYX(param_1 + 0x18, (s32)&m1);
+    RotMatrixZYX(param_1 + 0x18, (MATRIX *)&m1);
 
     m1.t[0] = *(s16 *)(param_1 + 0x28) + param_2[0];
     m1.t[1] = *(s16 *)(param_1 + 0x2A) + param_2[1];

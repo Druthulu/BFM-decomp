@@ -4,7 +4,7 @@ void func_80188990(Unkstruct_801202A0 *a0) {
     s32 pad[4];
     switch (a0->unkC2) {
     case 0:
-        D_801D46D8 = ((s32 (*)(void *))func_8012CBCC)(a0);
+        D_801D46D8 = func_8012CBCC(a0);
         if (D_801D46D8 & 0x6000) {
             if (D_801D46D8 & 0x1000) {
                 a0->unk2 = 2;
@@ -32,7 +32,7 @@ void func_80188990(Unkstruct_801202A0 *a0) {
         break;
     case 1:
         D_801D46DC = a0->unk14.val;
-        D_801D46D8 = ((s32 (*)(void *))func_8012CBCC)(a0);
+        D_801D46D8 = func_8012CBCC(a0);
         if (D_801D46D8 & 0x6000) {
             if (D_801D46D8 & 0x1000) {
                 a0->unk2 = 2;
@@ -63,7 +63,7 @@ void func_80188990(Unkstruct_801202A0 *a0) {
     case 2:
         a0->unk10.val = (a0->unk10.val * 15) >> 4;
         a0->unk18.val = (a0->unk18.val * 15) >> 4;
-        D_801D46D8 = ((s32 (*)(void *))func_8012CBCC)(a0);
+        D_801D46D8 = func_8012CBCC(a0);
         if (D_801D46D8 & 0x6000) {
             a0->unk14.val = 0;
             if (D_801D46D8 & 0x1000) {
@@ -92,8 +92,8 @@ void func_80188990(Unkstruct_801202A0 *a0) {
         }
         break;
     }
-    a0->extD.kSC06_033_8017E594.unk108 = (u16)a0->extD.kSC06_033_8017E594.unk108 - 1;
-    if (a0->extD.kSC06_033_8017E594.unk108 == 0) {
+    a0->unk100.kSC06_033_8017E594.unk108 = (u16)a0->unk100.kSC06_033_8017E594.unk108 - 1;
+    if (a0->unk100.kSC06_033_8017E594.unk108 == 0) {
         func_800291C8(0xA, a0->unkFE.h);
     }
 }

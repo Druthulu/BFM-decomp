@@ -11,7 +11,7 @@ int func_80161374(Unkstruct_80126B58 *param_1, u32 param_2) {
         if ((D_801152BC != 0) ||
             (param_1->unk8.i.hi.s >= param_1->unk88.v.vy)) {
             ((void (*)(void *))func_801599A4)(param_1);
-            ((void (*)(void *))func_8015BF48)(param_1);
+            func_8015BF48(param_1);
             return 1;
         }
         ((int (*)(int, int))func_80015954)((u8 *)param_1 + 0x88, (u8 *)param_1 + 4);

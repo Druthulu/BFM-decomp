@@ -18,7 +18,7 @@ void func_80156044(Unkstruct_80126B58 *param_1, int param_2) {
         if (puVar4->unk10 != 0) {
             func_801567BC(((s32)param_1));
         }
-        func_80156848(((s32)param_1), (s32)puVar4, uVar1);
+        func_80156848(param_1, puVar4, uVar1);
         func_80156A88(((s32)param_1), (s32)puVar4);
         if (func_801565C0(((s32)param_1)) != 0) {
             param_1->unk1C0 = 1;

@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, MATRIX *param_3)
 {
-    struct { s16 h[8]; } buf;
+    Pair16 buf;
     Unkstruct_8001C9D0 *iVar4;
     s32 M;
     s32 c;
@@ -17,11 +17,11 @@ void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, MATRIX *param_3)
         s32 w;
         p = (RotKeyPk_8012EA90 *)((s32)(v & 0xfeffffff));
         p = (RotKeyPk_8012EA90 *)((u8 *)p + param_2 * 8);
-        buf.h[0] = p->rx;
+        buf.x.vx = p->rx;
         w = p->u.w;
-        buf.h[1] = (s16)(p->u.b.b1 | ((w & 0xf) << 8));
-        buf.h[2] = (s16)(((w >> 0x10) & 0xff) | ((w & 0xf0) << 4));
-        RotMatrixZYX((s32)&buf, (s32)param_3);
+        buf.x.vy = (s16)(p->u.b.b1 | ((w & 0xf) << 8));
+        buf.x.vz = (s16)(((w >> 0x10) & 0xff) | ((w & 0xf0) << 4));
+        RotMatrixZYX(&buf.x, param_3);
         param_3->t[0] = p->u.b.tx;
         param_3->t[1] = p->ty;
         param_3->t[2] = p->tz;
@@ -29,10 +29,10 @@ void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, MATRIX *param_3)
         RotKey_8012EA90 *q;
         v = v + param_2 * 0xc;
         q = (s32)v;
-        buf.h[0] = q->rx;
-        buf.h[1] = q->ry;
-        buf.h[2] = q->rz;
-        RotMatrixZYX((s32)&buf, (s32)param_3);
+        buf.x.vx = q->rx;
+        buf.x.vy = q->ry;
+        buf.x.vz = q->rz;
+        RotMatrixZYX(&buf.x, param_3);
         param_3->t[0] = q->tx;
         param_3->t[1] = q->ty;
         param_3->t[2] = q->tz;

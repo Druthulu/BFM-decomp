@@ -22,7 +22,7 @@ void guess_SetMoveVector(Unkstruct_80126B58 *a0, s32 *a1);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32, void*, s32, s32, s32, s32, s32);
 void func_801599A4(Unkstruct_80126B58 *a0);
 void func_8015BDD0(Unkstruct_80126B58 *a0);
-void func_8015BF48(s32 *a0);
+void func_8015BF48(Unkstruct_80126B58 *a0);
 void func_80015954(SVECTOR *a0, s32 a1);
 void guess_SpawnSmallObjectType2(void *a0, s32 a1);
 s32 func_801497A8(Unkstruct_80126B58 *a0);

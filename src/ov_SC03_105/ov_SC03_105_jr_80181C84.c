@@ -401,7 +401,7 @@ void func_801829CC(s32 arg0) {
         if (obj != 0) {
             k = 0x1800;
             sp20[1] = i * 0x2AA;
-            RotMatrixZYX((s32)sp20, (s32)sp38);
+            RotMatrixZYX((SVECTOR *)sp20, (MATRIX *)sp38);
             ApplyMatrixLV(sp38, sp28, obj + 0x10);
             *(s16 *)(obj + 0x3A) = -1;
             *(s16 *)(obj + 0x50) = i;
@@ -828,7 +828,7 @@ void func_8018383C(s32 a0, s32 a1)
 {
     s32 buf[8];
 
-    RotMatrixZYX((s32)&D_801BA5A0, (s32)&buf);
+    RotMatrixZYX((SVECTOR *)&D_801BA5A0, (MATRIX *)&buf);
     ApplyMatrixLV(&buf, a1, a0 + 0x10);
 }
 
@@ -1715,7 +1715,7 @@ void func_80184E74(u8 *param_1)
         }
     }
 
-    b = ((Unkstruct_801202A0 *)s2)->extD.kSC03_105_80180100.unk102;
+    b = ((Unkstruct_801202A0 *)s2)->unk100.kSC03_105_80180100.unk102;
     *(s16 *)(s1 + 0x14) = *(u16 *)(s0 + 0x52) * (b / 10);
 
     func_8018526C((s32)s0, -0x18, 0x48, 0x30);
@@ -1755,7 +1755,7 @@ void func_80184FBC(s32 param_1, s32 param_2, s32 *param_3)
         w = *(s32 *)p;
         buf.x.vy = (s16)(*(u8 *)(p + 1) | ((w & 0xf) << 8));
         buf.x.vz = (s16)(((w >> 0x10) & 0xff) | ((w & 0xf0) << 4));
-        RotMatrixZYX((s32)&buf, (s32)param_3);
+        RotMatrixZYX((SVECTOR *)&buf, (MATRIX *)param_3);
         param_3[5] = *(s8 *)(p + 3);
         param_3[6] = *(s8 *)(p + 4);
         param_3[7] = *(s8 *)(p + 5);
@@ -1764,7 +1764,7 @@ void func_80184FBC(s32 param_1, s32 param_2, s32 *param_3)
         buf.x.vx = ((struct Vec *)param_1)->unk0.v0.unk6;
         buf.x.vy = ((struct Vec *)param_1)->unk0.v0.unk8;
         buf.x.vz = ((struct Vec *)param_1)->unk0.v0.unkA;
-        RotMatrixZYX((s32)&buf, (s32)param_3);
+        RotMatrixZYX((SVECTOR *)&buf, (MATRIX *)param_3);
         param_3[5] = ((struct Vec *)param_1)->unk0.v0.unk0;
         param_3[6] = ((struct Vec *)param_1)->unk0.v0.unk2;
         param_3[7] = ((struct Vec *)param_1)->unk0.v0.unk4;

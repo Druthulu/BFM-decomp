@@ -258,9 +258,9 @@ void func_8017D4A4(void *arg0) {
         guess_SetGameFlag(0x129, 0);
         guess_StartActorSequence(arg0, &D_801819F0);
     }
-    switch ((s16)(((Unkstruct_801202A0 *)arg0)->extD.kSC05_011_8017D4A4.unk108)--) {
+    switch ((s16)(((Unkstruct_801202A0 *)arg0)->unk100.kSC05_011_8017D4A4.unk108)--) {
     case 0:
-        ((Unkstruct_801202A0 *)arg0)->extD.kSC05_011_8017D4A4.unk108 = (rand() & 0x3F) + 0x28;
+        ((Unkstruct_801202A0 *)arg0)->unk100.kSC05_011_8017D4A4.unk108 = (rand() & 0x3F) + 0x28;
         break;
     case 1:
         guess_AllocRenderWorkRecord((s32)D_801920E0);
@@ -311,9 +311,9 @@ void func_8017D610(void *arg0) {
         guess_SetGameFlag(0x12C, 0);
         guess_StartActorSequence(arg0, &D_80182138);
     }
-    switch ((s16)(((Unkstruct_801202A0 *)arg0)->extD.kSC05_011_8017D610.unk108)--) {
+    switch ((s16)(((Unkstruct_801202A0 *)arg0)->unk100.kSC05_011_8017D610.unk108)--) {
     case 0:
-        ((Unkstruct_801202A0 *)arg0)->extD.kSC05_011_8017D610.unk108 = (rand() & 0x3F) + 0x3C;
+        ((Unkstruct_801202A0 *)arg0)->unk100.kSC05_011_8017D610.unk108 = (rand() & 0x3F) + 0x3C;
         break;
     case 1:
         guess_AllocRenderWorkRecord((s32)D_8019A07C);

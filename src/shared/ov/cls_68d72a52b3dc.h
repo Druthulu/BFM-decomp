@@ -4,8 +4,8 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     a0->unk10.val = ((rand() & 0x7F) - 0x40) << 11;
     a0->unk14.val = -((rand() & 0x7F) << 13);
     a0->unk18.val = (rand() & 0x7F) << 13;
-    a0->extD.kcls_68d72a52b3dc.unk106 = rand() & 0x1F0;
-    a0->extD.kcls_68d72a52b3dc.unk108 = rand() & 0x1F0;
+    a0->unk100.kcls_68d72a52b3dc.unk106 = rand() & 0x1F0;
+    a0->unk100.kcls_68d72a52b3dc.unk108 = rand() & 0x1F0;
     a0->extC.kcls_68d72a52b3dc.unkE6 = 8;
     {
         s32 v = a0->unk70;

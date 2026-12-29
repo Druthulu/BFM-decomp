@@ -411,7 +411,7 @@ s32 a0;
     } else {
         *(u16 *)(a0 + 0x5C) |= 0x4400;
         func_8017DB0C(a0);
-        if (*(s16 *)(a0 + 0xFE) == 3 && func_8017DDDC(a0, (s32)D_801847B0)) {
+        if (*(s16 *)(a0 + 0xFE) == 3 && func_8017DDDC(a0, D_801847B0)) {
             D_80126B96 = 0x4007;
             D_80126B98 = 0x20;
         }
@@ -511,7 +511,7 @@ void func_8017E27C(void *a0)
                 pan = 0x7F - (min_abs >> 1);
                 qc = (quotient << 8) | 0x3000;
                 guess_RequestSound(0x6DA, (pan | qc) & 0xFFFF);
-                ((Unkstruct_801202A0 *)a0)->extD.kcls_f24504189a72.unk102 = 1;
+                ((Unkstruct_801202A0 *)a0)->unk100.kcls_f24504189a72.unk102 = 1;
                 return;
             } else {
                 return;
@@ -519,9 +519,9 @@ void func_8017E27C(void *a0)
         }
     }
 
-    if (((Unkstruct_801202A0 *)a0)->extD.kcls_f24504189a72.unk102 == 1) {
+    if (((Unkstruct_801202A0 *)a0)->unk100.kcls_f24504189a72.unk102 == 1) {
         guess_RequestSound(4, 0x6DA);
-        ((Unkstruct_801202A0 *)a0)->extD.kcls_f24504189a72.unk102 = 0;
+        ((Unkstruct_801202A0 *)a0)->unk100.kcls_f24504189a72.unk102 = 0;
     }
 }
 
@@ -585,11 +585,11 @@ void func_8017E508(s32 param_1) {
     guess_InitModelObject(obj, (s32)&D_8019DE28);
 
     n = CAST_SIGN(u16, param_1, 0x70) & 0xF;
-    ((Unkstruct_801202A0 *)param_1)->extD.kcls_1e87b69413a8.unk102 = n;
+    ((Unkstruct_801202A0 *)param_1)->unk100.kcls_1e87b69413a8.unk102 = n;
     if (n != 0) {
         /* §186c: block-local => local_alloc owns it => the rand result stays in $v0 */
         s32 r = rand() & 0xFF;
-        s32 h = D_801847F4[((Unkstruct_801202A0 *)param_1)->extD.kcls_1e87b69413a8.unk102][0];
+        s32 h = D_801847F4[((Unkstruct_801202A0 *)param_1)->unk100.kcls_1e87b69413a8.unk102][0];
         s32 o;
         /* first CSE interval: read+write of 0x2C shares one base load */
         ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk2C.u =
@@ -602,7 +602,7 @@ void func_8017E508(s32 param_1) {
     }
 
     ((Unkstruct_801202A0 *)param_1)->unk44.w.unk48 = 0x18000;
-    ((Unkstruct_801202A0 *)param_1)->unk100.h = 0x1000 / D_8018481A[((Unkstruct_801202A0 *)param_1)->extD.kcls_1e87b69413a8.unk102][0];
+    ((Unkstruct_801202A0 *)param_1)->unk100.h = 0x1000 / D_8018481A[((Unkstruct_801202A0 *)param_1)->unk100.kcls_1e87b69413a8.unk102][0];
 
     {
         s32 t = *(s16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x18);
@@ -615,7 +615,7 @@ void func_8017E508(s32 param_1) {
     }
 
     /* branch sense: target `beq` jumps to the (rand&1) arm, so THAT is the else */
-    if (((Unkstruct_801202A0 *)param_1)->extD.kcls_1e87b69413a8.unk102 != 2) {
+    if (((Unkstruct_801202A0 *)param_1)->unk100.kcls_1e87b69413a8.unk102 != 2) {
         s32 r = rand() & 0xFF;
         ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.m.vy =
             *(u16 *)(((Unkstruct_801202A0 *)param_1)->unk64->unk20.p + 0x12) + r - 0x80;
@@ -627,7 +627,7 @@ void func_8017E508(s32 param_1) {
 
     guess_UpdateActorModelMatrix(param_1);
     ApplyMatrixLV(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x34,
-                  D_801847E8[((Unkstruct_801202A0 *)param_1)->extD.kcls_1e87b69413a8.unk102],
+                  D_801847E8[((Unkstruct_801202A0 *)param_1)->unk100.kcls_1e87b69413a8.unk102],
                   param_1 + 0x10);
 
     {
@@ -741,7 +741,7 @@ void func_8017E71C(void *a0) {
 void func_8017E9C0(s32 arg0) {
     s32 entry;
 
-    entry = D_8018484C[((Unkstruct_801202A0 *)arg0)->extD.kcls_1e87b69413a8.unk102];
+    entry = D_8018484C[((Unkstruct_801202A0 *)arg0)->unk100.kcls_1e87b69413a8.unk102];
     if (entry == 0) {
         return;
     }

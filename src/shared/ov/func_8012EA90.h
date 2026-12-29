@@ -19,7 +19,7 @@ void func_8012EA90(Unkstruct_801202A0 *param_1, s32 param_2, MATRIX *param_3)
         w = p->u.w;
         buf.x.vy = (s16)(p->u.b.b1 | ((w & 0xf) << 8));
         buf.x.vz = (s16)(((w >> 0x10) & 0xff) | ((w & 0xf0) << 4));
-        RotMatrixZYX((s32)&buf, (s32)param_3);
+        RotMatrixZYX(&buf.x, param_3);
         param_3->t[0] = p->u.b.tx;
         param_3->t[1] = p->ty;
         param_3->t[2] = p->tz;
@@ -30,7 +30,7 @@ void func_8012EA90(Unkstruct_801202A0 *param_1, s32 param_2, MATRIX *param_3)
         buf.x.vx = q->rx;
         buf.x.vy = q->ry;
         buf.x.vz = q->rz;
-        RotMatrixZYX((s32)&buf, (s32)param_3);
+        RotMatrixZYX(&buf.x, param_3);
         param_3->t[0] = q->tx;
         param_3->t[1] = q->ty;
         param_3->t[2] = q->tz;

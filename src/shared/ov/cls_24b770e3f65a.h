@@ -4,7 +4,7 @@ void SHARED_FN(Unkstruct_801202A0 *arg0)
     if (arg0->unkFE.h != 0) {
         func_80178D18(arg0);
         arg0->unkFE.h = 0;
-        arg0->extD.kcls_24b770e3f65a.unk102 = 0;
+        arg0->unk100.kcls_24b770e3f65a.unk102 = 0;
     }
     ((void (*)(void *, s32))func_8012AD44)(arg0, 3);
     if (arg0->unkFC.h == 0) {

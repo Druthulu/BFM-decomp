@@ -2,21 +2,21 @@
  * exemplar src/ov_SC02_037/ov_SC02_037_jr_8017AE2C.c:7391 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0 */
 void SHARED_FN(Unkstruct_801202A0 *param_1)
 {
-    s32 result;
+    Unkstruct_801202A0 *result;
 
-    if (*(u16 *)param_1 == 0) {
+    if (param_1->unk0 == 0) {
         return;
     }
 
     if (param_1->unk70 == 4) {
         result = guess_SpawnActor(0x12C, 4, param_1);
         if (result != 0) {
-            *(u16 *)(result + 0x6) = *(u16 *)((u8 *)param_1 + 0x88);
-            *(u16 *)(result + 0x88) = *(u16 *)((u8 *)param_1 + 0x88);
-            *(u16 *)(result + 0xE) = *(u16 *)((u8 *)param_1 + 0x8C);
-            *(u16 *)(result + 0x8C) = *(u16 *)((u8 *)param_1 + 0x8C);
-            *(u16 *)(result + 0xA) = *(u16 *)((u8 *)param_1 + 0x8A) - 0x400;
-            *(u16 *)(result + 0x8A) = *(u16 *)((u8 *)param_1 + 0x8A);
+            result->unk4.i.hi.u = param_1->unk88.w.unk88;
+            result->unk88.w.unk88 = param_1->unk88.w.unk88;
+            result->unkC.i.hi.u = param_1->unk88.w.unk8C;
+            result->unk88.w.unk8C = param_1->unk88.w.unk8C;
+            result->unk8.i.hi.u = param_1->unk88.w.unk8A - 0x400;
+            result->unk88.w.unk8A = param_1->unk88.w.unk8A;
             guess_UpdateActorModelMatrix(result);
         }
     }
@@ -29,5 +29,5 @@ void SHARED_FN(Unkstruct_801202A0 *param_1)
         func_8002A04C(param_1);
     }
 
-    func_8012C098((void *)param_1);
+    func_8012C098(param_1);
 }

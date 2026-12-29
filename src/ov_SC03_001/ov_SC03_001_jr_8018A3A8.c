@@ -26,7 +26,7 @@ void func_8018A3A8(void) {
 
     if (D_80115126 == 4) {
         if (guess_GetTextWindowResult(D_801EF1E4) != 0) {
-            if (guess_g_MenuPanelCursors[0] == 0) {
+            if (guess_g_MenuPanelCursors[0].b.row == 0) {
                 if (D_801EF1E0 == (s32)&D_801F4334) {
                     D_801EF1E8 = 0x60;
                     D_801EF1F0 = 0;
@@ -569,7 +569,7 @@ void func_8018B238(void) {
     extern Panel_S40_8018B238 *D_80115134;
     extern s16                 D_801EF274;
     extern u16                 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
-    extern Flag_S40_8018B238   guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
+    extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);
     Panel_S40_8018B238 *w;
     s32 *ot;
@@ -759,7 +759,7 @@ s32 *func_8018B478(s32 *ot, Panel_8017E978_8018B478 *w0, s16 idx) {
 
 s32 func_8018B644(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
 
-    extern u8  guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
+    extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     extern s32 D_8010EDE8[];
     extern s32 D_8010F468[];
 
@@ -769,7 +769,7 @@ s32 func_8018B644(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
 
     *arg4 = 0x808080;
     n = D_80115159[(s16)arg2 * 2];
-    n = n * guess_g_MenuPanelSizes[(s16)arg2 * 2];
+    n = n * guess_g_MenuPanelSizes[(s16)arg2].b.row;
     ret = 0;
     mode = arg1 + 0;
 

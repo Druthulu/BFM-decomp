@@ -418,7 +418,7 @@ void func_8017ED88(s32 a0) {
 
     switch (CAST_WIDTH(u16, a0, 0x34)) {
     case 0:
-        if (((s32 (*)(s32))func_8012CBF4)(a0)) {
+        if (func_8012CBF4(a0)) {
             ((Unkstruct_80126B58 *)a0)->unk1C = 0x1E;
             ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.m.vx = 0;
             CAST_WIDTH(s16, a0, 0x34) = CAST_WIDTH(u16, a0, 0x34) + 1;

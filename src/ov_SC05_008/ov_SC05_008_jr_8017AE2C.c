@@ -323,8 +323,8 @@ void func_8017D098(s32 param_1) {
 
     wp->unk10.val = 0xDA;
     wp->unk14.v0.unk14 = 0xDA;
-    wp->unk1A.u = 0;
-    wp->unk22.u = 0;
+    wp->unk18.vy = 0;
+    wp->unk20.vy = 0;
     ((Unkstruct_80126B58 *)param_1)->unk200 = 0x80;
     func_80171990((u8 *)param_1);
 }
@@ -357,12 +357,12 @@ void func_8017D214(void *a0)
         ((Unkstruct_80126948 *)wp)->unk10.val -= 1;
         ((Unkstruct_80126948 *)wp)->unk14.v0.unk14 = ((Unkstruct_80126948 *)wp)->unk10.val;
     }
-    t = ((Unkstruct_80126948 *)wp)->unk1A.u + 0xB;
-    ((Unkstruct_80126948 *)wp)->unk1A.u = t;
-    ((Unkstruct_80126948 *)wp)->unk22.u = t;
+    t = ((Unkstruct_80126948 *)wp)->unk18.vy + 0xB;
+    ((Unkstruct_80126948 *)wp)->unk18.vy = t;
+    ((Unkstruct_80126948 *)wp)->unk20.vy = t;
     if (CAST_SIGN(s16, wp, 0x1A) >= 0x801) {
-        ((Unkstruct_80126948 *)wp)->unk1A.u = 0x800;
-        ((Unkstruct_80126948 *)wp)->unk22.u = 0x800;
+        ((Unkstruct_80126948 *)wp)->unk18.vy = 0x800;
+        ((Unkstruct_80126948 *)wp)->unk20.vy = 0x800;
         func_80175414(wp);
         func_8016F264();
         arg = (u8 *)a0;
@@ -388,9 +388,9 @@ void func_8017D2AC(s32 param_1) {
     *(u16 *)(self + 0xAA) = tAA & 0xAF40;
     t130 = *(u16 *)(self + 0x130);
     *(u16 *)(self + 0xAC) = tAC & 0xAF40;
-    wp->unk20.s = t130;
+    wp->unk20.vx = t130;
     t132 = *(u16 *)(self + 0x132);
-    wp->unk22.u = t132;
+    wp->unk20.vy = t132;
 
     if (func_8014BFD4() == 0) {
         func_8016F2A8();
@@ -426,10 +426,10 @@ void func_8017D3C0(void *a0) {
         wp->unk10.val += 1;
         wp->unk14.v0.unk14 = wp->unk10.val;
     }
-    t = wp->unk1A.u + 0xB;
-    wp->unk1A.u = t;
-    wp->unk22.u = t;
-    if (wp->unk1A.s >= 0xF1D) {
+    t = wp->unk18.vy + 0xB;
+    wp->unk18.vy = t;
+    wp->unk20.vy = t;
+    if (wp->unk18.vy >= 0xF1D) {
         *(s32 *)((u8 *)a0 + 0x200) = 60;
         func_80171990((u8 *)a0);
     }
@@ -1653,7 +1653,7 @@ void func_80180164(s32 *p) {
 void func_80180230(arg0)
 s32 arg0;
 {
-    u8 *prims;
+    Unkstruct_8011DB30 *prims;
     s32 i;
     s32 flag;
     s32 ret;
@@ -1669,15 +1669,15 @@ s32 arg0;
         do {
             prims = func_8012913C(0x4B);
             if (prims != 0) {
-                ((Unkstruct_8011DB30 *)prims)->unk2C.i.lo.u = 0;
-                ((Unkstruct_8011DB30 *)prims)->unk2C.i.hi.u = i;
-                ((Unkstruct_8011DB30 *)prims)->unk30.val.s = arg0;
+                prims->unk2C.i.lo.u = 0;
+                prims->unk2C.i.hi.u = i;
+                prims->unk30.val.s = arg0;
             }
             prims = func_8012913C(0x4B);
             if (prims != 0) {
-                ((Unkstruct_8011DB30 *)prims)->unk2C.i.lo.u = flag;
-                ((Unkstruct_8011DB30 *)prims)->unk2C.i.hi.u = i;
-                ((Unkstruct_8011DB30 *)prims)->unk30.val.s = arg0;
+                prims->unk2C.i.lo.u = flag;
+                prims->unk2C.i.hi.u = i;
+                prims->unk30.val.s = arg0;
             }
             i++;
         } while (i < 7);
@@ -1770,7 +1770,7 @@ void func_80180510(s32 *p) {
 #undef SHARED_FN
 
 void func_801805DC(s32 arg0) {
-    u8 *prims;
+    Unkstruct_8011DB30 *prims;
     s32 i;
     s32 flag;
     s32 ret;
@@ -1786,15 +1786,15 @@ void func_801805DC(s32 arg0) {
         do {
             prims = func_8012913C(0x4B);
             if (prims != 0) {
-                ((Unkstruct_8011DB30 *)prims)->unk2C.i.lo.u = 0;
-                ((Unkstruct_8011DB30 *)prims)->unk2C.i.hi.u = i;
-                ((Unkstruct_8011DB30 *)prims)->unk30.val.s = arg0;
+                prims->unk2C.i.lo.u = 0;
+                prims->unk2C.i.hi.u = i;
+                prims->unk30.val.s = arg0;
             }
             prims = func_8012913C(0x4B);
             if (prims != 0) {
-                ((Unkstruct_8011DB30 *)prims)->unk2C.i.lo.u = flag;
-                ((Unkstruct_8011DB30 *)prims)->unk2C.i.hi.u = i;
-                ((Unkstruct_8011DB30 *)prims)->unk30.val.s = arg0;
+                prims->unk2C.i.lo.u = flag;
+                prims->unk2C.i.hi.u = i;
+                prims->unk30.val.s = arg0;
             }
             i++;
         } while (i < 7);

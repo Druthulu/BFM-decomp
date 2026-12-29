@@ -20,15 +20,15 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
 
     m = flags & 0x8000;
     if (m != 0 || (flags & 0x6000) != 0x2000) {
-        if (a0->extD.kSC03_002_8017CF30.unk106 == 0) {
-            a0->extD.kSC03_002_8017CF30.unk106 = 0x111;
+        if (a0->unk100.kSC03_002_8017CF30.unk106 == 0) {
+            a0->unk100.kSC03_002_8017CF30.unk106 = 0x111;
         }
         if (a0->unk1C >= 5) {
             a0->unk1C -= 4;
         }
-        a0->extD.kSC03_002_8017CF30.unk108++;
+        a0->unk100.kSC03_002_8017CF30.unk108++;
     } else {
-        a0->extD.kSC03_002_8017CF30.unk106 = 0;
+        a0->unk100.kSC03_002_8017CF30.unk106 = 0;
     }
 
     v = a0->unk1C - 1;
@@ -39,21 +39,21 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
                 a0->unk1C = 1;
             }
         }
-        if (a0->extD.kSC03_002_8017CF30.unk106 == 0) {
+        if (a0->unk100.kSC03_002_8017CF30.unk106 == 0) {
             s32 r = func_8012BB3C(&a0->unk4, engData_801EB43C, a0->unk20.m->head.unk10.m.vy, 8);
             Unkstruct_8001C9D0 *p = a0->unk20.m;
             s32 ang0;
             p->head.unk10.m.vy = p->head.unk10.m.vy + r;
-            ang0 = -3 - (u16)a0->extD.kSC03_002_8017CF30.unk104;
+            ang0 = -3 - (u16)a0->unk100.kSC03_002_8017CF30.unk104;
             SHARED_SLOT_B(a0, ang0, 0);
         } else {
             Unkstruct_8001C9D0 *q = a0->unk20.m;
             s32 ang1;
-            q->head.unk10.m.vy = q->head.unk10.m.vy + a0->extD.kSC03_002_8017CF30.unk106;
-            ang1 = -3 - (u16)a0->extD.kSC03_002_8017CF30.unk104;
+            q->head.unk10.m.vy = q->head.unk10.m.vy + a0->unk100.kSC03_002_8017CF30.unk106;
+            ang1 = -3 - (u16)a0->unk100.kSC03_002_8017CF30.unk104;
             SHARED_SLOT_B(a0, ang1, 0);
         }
-        if (a0->extD.kSC03_002_8017CF30.unk104 != 0) {
+        if (a0->unk100.kSC03_002_8017CF30.unk104 != 0) {
             if ((u32)a0->unk94 < 0xB) {
                 a0->unk94++;
             }
@@ -66,18 +66,18 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
 
         func_8012B200(a0);
         guess_StartActorSequence(a0, engData_80194894);
-        a0->unk1C = 0x14 - (a0->extD.kSC03_002_8017CF30.unk104 << 1);
+        a0->unk1C = 0x14 - (a0->unk100.kSC03_002_8017CF30.unk104 << 1);
         if (func_8012BD14(a0) <= 0x23FFF) {
-            a0->extD.kSC03_002_8017CF30.unk102 = 0xA - (u16)a0->extD.kSC03_002_8017CF30.unk104;
+            a0->unk100.kSC03_002_8017CF30.unk102 = 0xA - (u16)a0->unk100.kSC03_002_8017CF30.unk104;
         } else {
-            a0->extD.kSC03_002_8017CF30.unk102 = 0;
+            a0->unk100.kSC03_002_8017CF30.unk102 = 0;
         }
-        t = a0->extD.kSC03_002_8017CF30.unk104;
+        t = a0->unk100.kSC03_002_8017CF30.unk104;
         if (t != 0) {
             t = t - 4;
-            a0->extD.kSC03_002_8017CF30.unk104 = t;
+            a0->unk100.kSC03_002_8017CF30.unk104 = t;
             if (t < 0) {
-                a0->extD.kSC03_002_8017CF30.unk104 = 0;
+                a0->unk100.kSC03_002_8017CF30.unk104 = 0;
             }
         }
         a0->unk2 = 1;
@@ -103,7 +103,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         SHARED_SLOT_B(a0, -0xF, 0);
         SHARED_SLOT_C(a0);
         a0->unk5C.h.unk5E = 0;
-        a0->extD.kSC03_002_8017CF30.unk104 = 0xA;
+        a0->unk100.kSC03_002_8017CF30.unk104 = 0xA;
         ret = 1;
     } else {
         s32 d = func_8012BD14(a0);
@@ -121,11 +121,11 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
             }
             if (spd != 0) {
                 SHARED_SLOT_C(a0);
-                if (a0->extD.kSC03_002_8017CF30.unk104 == 0) {
+                if (a0->unk100.kSC03_002_8017CF30.unk104 == 0) {
                     a0->unk20.m->head.unk10.m.vy = func_8012B864(a0) - 0x800;
                     ret = 1;
                 }
-                a0->extD.kSC03_002_8017CF30.unk104 = spd;
+                a0->unk100.kSC03_002_8017CF30.unk104 = spd;
                 SHARED_SLOT_B(a0, -7 - spd, 0);
             }
         }

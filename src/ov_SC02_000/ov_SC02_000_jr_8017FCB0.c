@@ -134,7 +134,7 @@ void func_8017FF18(int param_1)
         ((Unkstruct_801202A0 *)param_1)->unk1C += 1;
         if (((Unkstruct_801202A0 *)param_1)->unk1C < 0x29) {
             if (((Unkstruct_801202A0 *)param_1)->unk14.val < 1)
-                uVar3 = ((s32 (*)(s32))func_8012CBF4)(param_1);
+                uVar3 = func_8012CBF4(param_1);
             else
                 uVar3 = func_8012CC64(param_1, &D_8018E710);
             if ((uVar3 & 0x2000) == 0)
@@ -178,7 +178,7 @@ void func_8017FF18(int param_1)
             if ((uVar3 & 0xFF) == 2)
                 goto LAB_80182750;
         } else {
-            uVar3 = ((s32 (*)(s32))func_8012CBF4)(param_1);
+            uVar3 = func_8012CBF4(param_1);
             if ((uVar3 & 0x2000) != 0)
                 ((Unkstruct_801202A0 *)param_1)->unkC3 |= 1;
         }

@@ -789,7 +789,7 @@ void func_80183CBC(void *a0) {
 
         ((Unkstruct_8001C9D0 *)p)->head.unk10.m.vy = ((Unkstruct_8001C9D0 *)p)->head.unk10.m.vy + 0x20;
         if (((s32 (*)(void))guess_TickWaitTimer)()) {
-            ((void (*)(void *))func_80183884)(a0);
+            func_80183884(a0);
         }
     }
 }

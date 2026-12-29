@@ -639,7 +639,7 @@ void func_80180298(s32 a0) {
         }
         ((void (*)(s32))func_8012C098)(a0);
     } else {
-        result = ((s32 (*)(s32))func_8012CBF4)(a0);
+        result = func_8012CBF4(a0);
         if ((result & 0x2000) != 0) {
             if ((result & 0x1000) != 0) {
                 func_80131E00((Unkstruct_801202A0 *)a0, 0x12);

@@ -173,8 +173,8 @@ void func_80189E64(void *a0)
     ((Unkstruct_801202A0 *)a0)->unkFC.h = 0x7000;
     ((Unkstruct_801202A0 *)a0)->unk100.h = 0;
     ((Unkstruct_801202A0 *)a0)->unkFE.h = 0;
-    ((Unkstruct_801202A0 *)a0)->extD.kSC02_027_80189E74.unk104 = 0;
-    ((Unkstruct_801202A0 *)a0)->extD.kSC02_027_80189E74.unk106 = 0;
+    ((Unkstruct_801202A0 *)a0)->unk100.kSC02_027_80189E74.unk104 = 0;
+    ((Unkstruct_801202A0 *)a0)->unk100.kSC02_027_80189E74.unk106 = 0;
     puVar3 = (u32 *)((u8 *)&D_801BCA60 + (CAST_WIDTH(s16, (s32)a0, 0xDC) * 0x40));
     iVar2 = (s32)guess_AllocSpriteObjectHigh();
     ((Unkstruct_801202A0 *)a0)->unk20.p = iVar2;
@@ -250,14 +250,14 @@ void func_80189F24(void *a0)
     } else {
         s32 dv, sv;
         dv = CAST_SIGN(u16, (s32)a0, 0x106) + 0x400;
-        ((Unkstruct_801202A0 *)a0)->extD.kSC02_027_80189E74.unk106 = dv;
+        ((Unkstruct_801202A0 *)a0)->unk100.kSC02_027_80189E74.unk106 = dv;
         ((Unkstruct_801202A0 *)a0)->unkFE.h = (CAST_SIGN(u16, (s32)a0, 0xFE) + dv);
     }
     {
         s32 d = CAST_SIGN(u16, (s32)a0, 0x104) - 0x80;
         s16 s;
 
-        ((Unkstruct_801202A0 *)a0)->extD.kSC02_027_80189E74.unk104 = d;
+        ((Unkstruct_801202A0 *)a0)->unk100.kSC02_027_80189E74.unk104 = d;
         s = CAST_SIGN(u16, (s32)a0, 0xFC) + d;
         ((Unkstruct_801202A0 *)a0)->unkFC.h = s;
         if (s < 0) {

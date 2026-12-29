@@ -13,7 +13,7 @@ s32 guess_SpawnObject(a0, a1, a2, a3, sp5, sp6, sp7, sp8)
     s32 sp7;
     s32 sp8;
 {
-    u16 *r;
+    Ent_80164930_80164930 *r;
     Rec801466F0 rec;
     rec.x = a0;
     rec.vx = (s32)a1;
@@ -23,9 +23,9 @@ s32 guess_SpawnObject(a0, a1, a2, a3, sp5, sp6, sp7, sp8)
     rec.vy = sp6;
     rec.vz = sp7;
     if (sp8 != 0) {
-        r = func_80146750((u16 *)&rec);
+        r = func_80146750(&rec);
     } else {
-        r = func_8014680C((short *)&rec);
+        r = func_8014680C(&rec);
     }
     return (s32)r;
 }

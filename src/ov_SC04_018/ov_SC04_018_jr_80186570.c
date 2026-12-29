@@ -85,7 +85,7 @@ extern int func_800D0F8C(int a0);
 
 extern s16 guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
 extern s32 D_80115134;
-extern u8  guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
+extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 extern u8 *D_801E3D58;
 extern u8 *D_801E7774[];
 extern u8  D_801E92E0[];
@@ -123,10 +123,10 @@ void func_80186570(void) {
             D_80115138[i] = *(u16 *)(D_80115134 + i * 0x20);
             q[i] = *(u16 *)(D_80115134 + i * 0x20 + 2);
         } else {
-            CAST_ALIAS(s16, guess_g_MenuPanelSizes, ((s32)i << 1)) = 0;
+            guess_g_MenuPanelSizes[i].h = 0;
             D_80115138[i] = 0;
         }
-        *(s16 *)(guess_g_MenuPanelCursors + ((s32)i << 1)) = 0;
+        guess_g_MenuPanelCursors[i].h = 0;
         guess_g_MenuPanelScrollTops[i] = 0;
     }
 

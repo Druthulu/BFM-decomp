@@ -15,7 +15,7 @@ extern s32 D_800CB9B4;
 extern s32 D_800CB9F4;
 extern s32 D_800CBD74;
 
-extern MATRIX *RotMatrixZYX(s32, s32);
+extern MATRIX *RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void func_800CAED0(Unkstruct_80126B58 *);
 extern void guess_FreeObjectAndSubObject_6(Ent_80164930_80164930 *);
 extern void func_800CB3DC(s32);

@@ -7,16 +7,16 @@ void func_8012E138(Unkstruct_801202A0 *model) {
     Vec3s cam;
     int bufB[2];
     int bufA[2];
-    int m;
+    Unkstruct_8001C9D0 *m;
     short s;
     cam.x = guess_g_PlayerPosX;
     cam.y = guess_g_PlayerPosY;
     cam.z = guess_g_PlayerPosZ;
     func_8012F038(model->unk20.val + 0x34, &cam, bufA);
-    m = model->unk20.val;
+    m = model->unk20.m;
     if (m != 0) {
         Unkstruct_8001C9D0 *mm;
-        RotMatrixZYX(m + 0x10, m + 0x34);
+        RotMatrixZYX(&m->head.unk10.m, &m->unk34.coord);
         mm = model->unk20.m;
         s = model->unk4.i.hi.u + model->unk50.w.unk50;
         mm->head.unk8.w.unk8.u = s;

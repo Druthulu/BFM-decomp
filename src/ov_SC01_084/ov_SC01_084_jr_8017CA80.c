@@ -716,7 +716,7 @@ void func_8017EEF4(u8 *a0) {
 
 /* callees/globals — TU-compatible spellings (law 2: identical text to this TU's
    existing file-scope decls; the rest are new and typed by access width). */
-extern void func_8012E9C0(s32 a0);   /* already declared in this TU with an arg;
+extern void func_8012E9C0(Unkstruct_801202A0 *a0);   /* already declared in this TU with an arg;
                                         the .s calls it with NO argument (nop delay
                                         slot, no `move $a0,$s0`) -> cast-call, the
                                         engine_core.h house idiom */

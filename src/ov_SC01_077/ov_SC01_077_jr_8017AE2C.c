@@ -422,9 +422,9 @@ s32 func_8017DAEC(s32 param_1)
 
     *(s32 *)&s->unk8.v1.unk0 = ((s16 (*)(s32, s32, s32))guess_EaseToward)(s->unk8.v1.unk0, s->unkC.v0.unkC.i.lo, 4);
     *(s32 *)&s->unk10.i.lo = ((s16 (*)(s32, s32, s32))guess_EaseToward)(s->unk10.i.lo, s->unk14.v1.unk0, 4);
-    s->unk18.s = func_80012ABC(s->unk18.s, s->unk20.s, 4);
-    s->unk1A.s = func_80012ABC(s->unk1A.s, s->unk22.s, 4);
-    s->unk1C.s = func_80012ABC(s->unk1C.s, s->unk24.s, 4);
+    s->unk18.vx = func_80012ABC(s->unk18.vx, s->unk20.vx, 4);
+    s->unk18.vy = func_80012ABC(s->unk18.vy, s->unk20.vy, 4);
+    s->unk18.vz = func_80012ABC(s->unk18.vz, s->unk20.vz, 4);
     s->unk28 = ((s16 (*)(s32, s32, s32))guess_EaseToward)(s->unk28, s->unk2E, 0x10);
     s->unk2A = ((s16 (*)(s32, s32, s32))guess_EaseToward)(s->unk2A, s->unk30, 0x10);
     s->unk2C = ((s16 (*)(s32, s32, s32))guess_EaseToward)(s->unk2C, s->unk32, 0x10);
@@ -436,9 +436,9 @@ s32 func_8017DAEC(s32 param_1)
     s->unk3C.w.unk50 = s->unk2C + (s16)b66;
     s->unk3C.w.unk4C = s->unk2A + (s16)guess_g_PlayerPosY;
     func_80013F3C((s32)&m);
-    func_800123F0((s32)&m, s->unk1C.s);
-    func_80012558((s32)&m, s->unk1A.s);
-    func_800126C4((s32)&m, s->unk18.s);
+    func_800123F0((s32)&m, s->unk18.vz);
+    func_80012558((s32)&m, s->unk18.vy);
+    func_800126C4((s32)&m, s->unk18.vx);
 
     m.t[0] = s->unk28 + b5e;
     m.t[1] = s->unk2A + (s16)guess_g_PlayerPosY;
@@ -909,7 +909,7 @@ void func_8017EAC0(int param_1)
 void func_8017EB2C(int param_1, int param_2)
 {
     s32 base = (s32)&guess_g_PlayerActor;
-    u8 *p;
+    Unkstruct_8011DB30 *p;
     s32 s1, v;
     if ((param_1 & 1) != 0) {
         p = func_8012913C(2);
@@ -924,16 +924,16 @@ void func_8017EB2C(int param_1, int param_2)
         r = rand();
         d = (s32)CAST_SIGN(u16, base, 0xe) - 0x140;
         d += r % 640;
-        ((Unkstruct_8011DB30 *)p)->unkC.i.hi.u = d;
+        p->unkC.i.hi.u = d;
         if ((param_2 & 1) != 0) {
-            ((Unkstruct_8011DB30 *)p)->unk4.i.hi.u = s1 + 0x7a;
+            p->unk4.i.hi.u = s1 + 0x7a;
             v = (s32)CAST_SIGN(u16, base, 0xa) - 0xe0;
         } else {
-            ((Unkstruct_8011DB30 *)p)->unk4.i.hi.u = s1 - 0xf8;
+            p->unk4.i.hi.u = s1 - 0xf8;
             v = (s32)CAST_SIGN(u16, base, 0xa) - 0xc0;
         }
-        ((Unkstruct_8011DB30 *)p)->unk8.i.hi.u = v;
-        ((Unkstruct_8011DB30 *)p)->unk34.i.hi.u = (s32)CAST_SIGN(u16, base, 0xa) - 0x50;
+        p->unk8.i.hi.u = v;
+        p->unk34.i.hi.u = (s32)CAST_SIGN(u16, base, 0xa) - 0x50;
     }
 }
 

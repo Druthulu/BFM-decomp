@@ -4,7 +4,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
 
     func_80178970(a0);
     if (--a0->unk1C != -1) {
-        if ((func_8012CBCC((s32)a0) & 0x2000) == 0) {
+        if ((func_8012CBCC(a0) & 0x2000) == 0) {
             return;
         }
     }

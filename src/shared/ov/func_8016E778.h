@@ -6,7 +6,7 @@ void func_8016E778(Unkstruct_8011D030 *param_1)
     u32 local_10;
     u16 uVar1;
     int iVar2;
-    uVar1 = *(u16 *)((u8 *)param_1 + 0x12);
+    uVar1 = param_1->unk10.i.hi.u;
     local_18[2] = uVar1;
     local_18[1] = uVar1;
     local_18[0] = uVar1;

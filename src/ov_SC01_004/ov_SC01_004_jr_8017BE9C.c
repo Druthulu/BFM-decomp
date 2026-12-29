@@ -260,8 +260,8 @@ void func_8017D41C(void) {
 
 void func_8017D4A4(void) {
     extern s16 guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
-    extern s16 guess_g_MenuPanelCursors[][1]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
-    extern u8  guess_g_MenuPanelSizes[]; extern s16 aMenuPanelSizes_hs __asm__("guess_g_MenuPanelSizes"); // Names ledger: config/names.tsv guess_g_MenuPanelSizes
+    extern MenuPanelRowCol guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
+    extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 
     /* COMPONENT_REF -> unconditional MEM_IN_STRUCT_P on the base store, so the
        fixed-address D_80115126 load may hoist above it (sched.c true_dependence
@@ -284,7 +284,7 @@ void func_8017D4A4(void) {
            -> /s, so the D_80190118 load hoists above this store. */
         q[i] = *(u16 *)(D_80115134 + i * 0x20 + 2);
         if (D_80190118 == 0) {
-            guess_g_MenuPanelCursors[i][0] = 0;
+            guess_g_MenuPanelCursors[i].h = 0;
             if (*(s16 *)((u8 *)q - 0x32) == 0) {
                 guess_g_MenuPanelScrollTops[i] = 0;
             }
@@ -293,7 +293,7 @@ void func_8017D4A4(void) {
 
     if (D_80115126 == 0) {
         if ((u32)guess_GetStoryProgress() > 0x3B5) {
-            aMenuPanelSizes_hs = 0x106;
+            guess_g_MenuPanelSizes[0].h = 0x106;
         }
     }
 
@@ -322,7 +322,7 @@ void func_8017D4A4(void) {
         }
         D_8011515A = found | 0x100;
         if (D_80190118 != 0) {
-            guess_g_MenuPanelCursors[0][0] = 1;
+            guess_g_MenuPanelCursors[0].h = 1;
             D_8011514A = D_8019011C;
             D_8011514C = D_80190120;
         }
@@ -781,7 +781,7 @@ void func_8017DF18(void) {
 
              /* 0x14 stride */
 
-    extern u8  guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
+    extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 
     extern s32  func_80137D08(s32, void *, s16);
     extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);
@@ -838,7 +838,7 @@ void func_8017DF18(void) {
     if (cnt != 0) {
         do { lim = cnt; } while (0);  // !FAKE: do-while
         do {
-            if (CAST_ALIAS(s16, (u8 *)guess_g_MenuPanelSizes, ((s32)i << 1)) != 0) {   /* [1] */
+            if (guess_g_MenuPanelSizes[i].h != 0) {   /* [1] */
                 __asm__ __volatile__("");                    /* [4] */  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B tus8) wall:dbr-delay-fill
                 ot = xf8017E1D4(ot, panel, (s32)i);
             }

@@ -10,7 +10,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     a0->unkE0.val = 0;
     a0->extC.kcls_e21d5c1a17d3.unkE4 = 0;
     a0->unk100.h = h0;
-    a0->extD.kcls_e21d5c1a17d3.unk102 = h1;
+    a0->unk100.kcls_e21d5c1a17d3.unk102 = h1;
     a0->unkFE.h = (rand() & 0x1F) + (rand() & 0x1F) + 0x3C;
     func_8012AD50((void *)a0);
 }

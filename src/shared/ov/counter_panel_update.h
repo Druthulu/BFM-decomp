@@ -12,10 +12,10 @@ void SHARED_FN(Unkstruct_8011D030 *a0) {
     s32 last;
     u16 *shown;
 
-    w1 = *(u16 *)a0->unk2C.val.s;
+    w1 = *a0->unk2C.p;
     t = w1 - engData_8019FF3C[0];
     last = engData_8019FF40;
-    w2 = *(u16 *)a0->unk30.val.s;
+    w2 = *a0->unk30.p;
     if (last == 0) {
         if (t != 0) {
             if (t > 0) {
@@ -43,7 +43,7 @@ void SHARED_FN(Unkstruct_8011D030 *a0) {
     shown = &a0->unk24.w.unk28.u;
     *shown = r;
     frame = guess_g_FrameCounter;
-    *(u16 *)engData_8019FF3C = r;
+    engData_8019FF3C[0] = r;
     x1 = *shown;
     engData_801838EA = 0x61 - x1;
     x2 = *shown;

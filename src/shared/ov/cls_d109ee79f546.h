@@ -65,8 +65,8 @@ void SHARED_FN(Unkstruct_801202A0 *p)
     gte_stotz(&g.otz);
 
     if ((g.flag & ~0x1000) == 0) {
-        x = p->extD.kSC07_002_80183A70.unk104;
-        y = p->extD.kSC07_002_80183A70.unk106;
+        x = p->unk100.kSC07_002_80183A70.unk104;
+        y = p->unk100.kSC07_002_80183A70.unk106;
         x = x + 0x140;
         a = (y & 0x100) >> 4;
         b = ((x & 0x3C0) >> 6) | 0x80;

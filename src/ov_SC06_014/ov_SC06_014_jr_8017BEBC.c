@@ -285,7 +285,7 @@ void func_8017D9E8(s32 a0) {
             }
         }
     }
-    func_8012DFD4((u8 *)a0);
+    func_8012DFD4((Unkstruct_801202A0 *)a0);
 }
 
 void func_8017DB68(void *a0) {
@@ -758,7 +758,7 @@ void func_8017EADC(s32 a0) {
         ((Unkstruct_801202A0 *)a0)->unk34 = 2;
         ((Unkstruct_801202A0 *)a0)->unk1C = 0xF;
     }
-    func_8012DFD4((u8 *)a0);
+    func_8012DFD4((Unkstruct_801202A0 *)a0);
 }
 
 
@@ -771,7 +771,7 @@ void func_8017EB34(s32 a0) {
     } else {
         ((Unkstruct_801202A0 *)a0)->unk2 = ((Unkstruct_801202A0 *)a0)->unk34;
     }
-    func_8012DFD4((u8 *)a0);
+    func_8012DFD4((Unkstruct_801202A0 *)a0);
 }
 
 

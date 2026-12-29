@@ -157,8 +157,8 @@ s32 func_8017E5B8(s32 param_1, s32 param_2) {
 
 
 SPRT *func_8017E804(SPRT *p, DVECTOR *pos, s16 idx, Unkstruct_8018893C *box, s32 color) {
-    extern u8 guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
-    extern s8 guess_g_MenuPanelSizes[][2]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
+    extern MenuPanelRowCol guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
+    extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     s32 rows = D_80115138[idx];
     s16 row;
     s16 i;
@@ -172,7 +172,7 @@ SPRT *func_8017E804(SPRT *p, DVECTOR *pos, s16 idx, Unkstruct_8018893C *box, s32
     if (rows < 6) {
         row = guess_GetMenuPanelCursorIndex(idx) << 1;
     } else {
-        row = (guess_g_MenuPanelCursors[idx * 2] - guess_g_MenuPanelScrollTops[idx]) << 1;
+        row = (guess_g_MenuPanelCursors[idx].b.row - guess_g_MenuPanelScrollTops[idx]) << 1;
     }
     p->x0 = (&pos->vx)[row] - 8;
     p->y0 = (&pos->vx)[row + 1];
@@ -190,7 +190,7 @@ SPRT *func_8017E804(SPRT *p, DVECTOR *pos, s16 idx, Unkstruct_8018893C *box, s32
                 p->v0 = 48;
                 p->y0 = D_8018BE9A - 2;
             } else {
-                if (guess_g_MenuPanelSizes[panel][0] - (s8)guess_g_MenuPanelScrollTops[panel] <= 6) {
+                if ((s8)guess_g_MenuPanelSizes[panel].b.row - (s8)guess_g_MenuPanelScrollTops[panel] <= 6) {
                     continue;
                 }
                 p->v0 = 56;

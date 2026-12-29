@@ -25,8 +25,8 @@ void SHARED_FN(Unkstruct_801202A0 *param_1)
     param_1->unk10.val = (s32)out.vx << 13;
     param_1->unk18.val = (s32)out.vz << 13;
     param_1->unk14.val = -(((rand() & 0xF) << 15) + 0x80000);
-    param_1->extD.kSC06_018_8018B65C.unk106 = rand() & 0xF0;
-    param_1->extD.kSC06_018_8018B65C.unk108 = rand() & 0xF0;
+    param_1->unk100.kSC06_018_8018B65C.unk106 = rand() & 0xF0;
+    param_1->unk100.kSC06_018_8018B65C.unk108 = rand() & 0xF0;
 
     param_1->unk1C = 0x20;
     func_8012AD44((s32 *)param_1, 3);

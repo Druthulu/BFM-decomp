@@ -538,7 +538,7 @@ void func_8017FE78(void *a0) {
     CAST_WIDTH(s16, s0, 0xE8) = s1;
     CAST_WIDTH(s32, s0, 0xEC) = 0;
     CAST_WIDTH(s16, s0, 0xF0) = -2;
-    ((Unkstruct_801202A0 *)s0)->extD.kSC02_017_8017FE78.unk108 = v1;
+    ((Unkstruct_801202A0 *)s0)->unk100.kSC02_017_8017FE78.unk108 = v1;
     guess_StartActorSequence(s0, (void *)(s0 + 0xE4));
     guess_UpdateActorModelMatrix(s0);
 }
@@ -802,7 +802,7 @@ void func_801806C8(void *a0) {
     CAST_WIDTH(u16, (u8 *)a0, 0xD0) = 1;
     ((Unkstruct_801202A0 *)a0)->unkD0.w.unkD4.p = 0;
     CAST_WIDTH(s16, (u8 *)a0, 0xD8) = -2;
-    ((Unkstruct_801202A0 *)a0)->extD.kSC02_017_8018068C.unk108 = *(u16 *)((u8 *)q + 0x36);
+    ((Unkstruct_801202A0 *)a0)->unk100.kSC02_017_8018068C.unk108 = *(u16 *)((u8 *)q + 0x36);
     guess_StartActorSequence((s32)a0, (void *)((u8 *)a0 + 0xCC));
 }
 
@@ -3098,7 +3098,7 @@ void func_80184B18(s32 a0) {
     if (v0 != v1) {
         return;
     }
-    ((Unkstruct_801202A0 *)s0)->extD.kSC02_017_80184B18.unk102 = (v0 = 1);
+    ((Unkstruct_801202A0 *)s0)->unk100.kSC02_017_80184B18.unk102 = (v0 = 1);
     func_80185EE4(a0);
 }
 
@@ -3461,7 +3461,7 @@ void func_80185574(s32 arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk100.h = *(u16 *)(((Unkstruct_801202A0 *)arg0)->unk20.val + 0x18);
         ((Unkstruct_801202A0 *)arg0)->unkDC.val &= ~0x80;
     } else {
-        ((Unkstruct_801202A0 *)arg0)->extD.kSC02_017_80184B18.unk104 = *(u16 *)(((Unkstruct_801202A0 *)arg0)->unk20.val + 0x18);
+        ((Unkstruct_801202A0 *)arg0)->unk100.kSC02_017_80184B18.unk104 = *(u16 *)(((Unkstruct_801202A0 *)arg0)->unk20.val + 0x18);
         ((Unkstruct_801202A0 *)arg0)->unkDC.val |= 0x80;
     }
 }
@@ -3499,7 +3499,7 @@ void func_801855CC(s32 param_1) {
     if (((Unkstruct_801202A0 *)param_1)->unkAA == 0) {
         m = ((Unkstruct_801202A0 *)param_1)->unk100.h;
     } else {
-        m = ((Unkstruct_801202A0 *)param_1)->extD.kSC02_017_80184B18.unk104;
+        m = ((Unkstruct_801202A0 *)param_1)->unk100.kSC02_017_80184B18.unk104;
     }
     p = ((Unkstruct_801202A0 *)param_1)->unk20.p;
     t = (v * m) / 0x1000;

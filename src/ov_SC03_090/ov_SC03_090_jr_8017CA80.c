@@ -1185,7 +1185,7 @@ void func_801830B0(void *a0)
 }
 
 void func_801830E0(s32 a0) {
-    if (((s32 (*)(s32))func_8012CBCC)(a0) & 0x2000) {
+    if (func_8012CBCC((Unkstruct_801202A0 *)a0) & 0x2000) {
         s16 v = ((Unkstruct_801202A0 *)a0)->unk70;
         if (v != 0) {
             ((Unkstruct_801202A0 *)a0)->unk2 = 2;
@@ -1214,7 +1214,7 @@ void func_80183164(s32 a0) {
         ((Unkstruct_801202A0 *)a0)->unk14.val =
             ((Unkstruct_801202A0 *)a0)->unk14.val +
             ((D_80126CB6 - CAST_SIGN(s16, a0, 0xA)) << 8);
-        if (((s32 (*)(s32))func_8012CBCC)(a0)) {
+        if (func_8012CBCC((Unkstruct_801202A0 *)a0)) {
             *(s16 *)(a0 + 0x16) = -0x18;
             ((void (*)(s32, s32, s32))func_8012E688)(a0, 0xBA2, 0);
         }
@@ -1262,7 +1262,7 @@ void func_80183378(s32 a0) {
         ((Unkstruct_801202A0 *)a0)->unk14.val =
             ((Unkstruct_801202A0 *)a0)->unk14.val +
             ((CAST_SIGN(s16, a0, 0x8A) - CAST_SIGN(s16, a0, 0xA)) << 8);
-        if (((s32 (*)(s32))func_8012CBCC)(a0) & 0x8000) {
+        if (func_8012CBCC((Unkstruct_801202A0 *)a0) & 0x8000) {
             *(s16 *)(a0 + 0x16) = -4;
             ((void (*)(s32, s32, s32))func_8012E688)(a0, 0xBA2, 0);
         }
@@ -1323,7 +1323,7 @@ void func_8018362C(s32 a0) {
         ((Unkstruct_801202A0 *)a1)->unk2 = 1;
         ((Unkstruct_801202A0 *)a1)->unk1C = val;
     }
-    func_8012DFD4((u8 *)a0);
+    func_8012DFD4((Unkstruct_801202A0 *)a0);
 }
 
 void func_801836A8(s32 param_1)
@@ -1701,7 +1701,7 @@ void func_801841A4(s32 a0) {
 
     switch (((Unkstruct_801202A0 *)a0)->unk34) {
     case 0:
-        if (((s32 (*)(s32))func_8012CBF4)(a0) != 0) {
+        if (func_8012CBF4(a0) != 0) {
             ((Unkstruct_801202A0 *)a0)->unk1C = 0x1E;
             ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.m.vx = 0;
             ((Unkstruct_801202A0 *)a0)->unk34 = ((Unkstruct_801202A0 *)a0)->unk34 + 1;
@@ -2108,7 +2108,7 @@ void func_80184C74(s32 a0)
     if (v0 & 0x2000) {
         ((Unkstruct_801202A0 *)a0)->unk2 = 3;
         guess_HideObjectModel((u8 *)a0);
-        func_80185198(((Unkstruct_801202A0 *)a0)->unkCC.val);
+        func_80185198(((Unkstruct_801202A0 *)a0)->unkCC.s);
         s1 = 0;
         guess_SpawnActorNoArg(0x1AA, a0);
         do {
@@ -2119,7 +2119,7 @@ void func_80184C74(s32 a0)
         if (guess_TickWaitTimer(a0) != 0) {
             ((Unkstruct_801202A0 *)a0)->unk2 = 3;
             guess_HideObjectModel((u8 *)a0);
-            func_80185198(((Unkstruct_801202A0 *)a0)->unkCC.val);
+            func_80185198(((Unkstruct_801202A0 *)a0)->unkCC.s);
         } else {
             func_80184E58(a0);
             func_80185138(a0);
@@ -2129,7 +2129,7 @@ void func_80184C74(s32 a0)
 
 void func_80184D74(void *a0) {
     if (((Unkstruct_801202A0 *)a0)->unkFE.h != ((Unkstruct_801202A0 *)a0)->unk64->unk36) {
-        func_80184E20((s32)a0);
+        func_80184E20(a0);
         return;
     }
 
@@ -2200,7 +2200,7 @@ void func_80184E84(s32 param_1)
         w = *(u32 *)p;
         buf.vy = (s16)(*(u8 *)(p + 1) | ((w & 0xf) << 8));
         buf.vz = (s16)(((w >> 0x10) & 0xff) | ((w & 0xf0) << 4));
-        RotMatrixZYX((s32)&buf, mp);
+        RotMatrixZYX(&buf, mp);
         m1.t[0] = *(s8 *)(p + 3);
         m1.t[1] = *(s8 *)(p + 4);
         m1.t[2] = *(s8 *)(p + 5);
@@ -2564,7 +2564,7 @@ void func_80185934(s32 param_1) {
     ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.m.vx =
         ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.m.vx + 0x40;
 
-    if (((s32 (*)(s32))func_8012CBCC)(param_1) != 0 || guess_TickWaitTimer(param_1) != 0) {
+    if (func_8012CBCC((Unkstruct_801202A0 *)param_1) != 0 || guess_TickWaitTimer(param_1) != 0) {
         guess_FreeActor((void *)param_1);
     } else {
         func_80017274(param_1 + 0xDC, ((Unkstruct_801202A0 *)param_1)->unk20.p + 0x34);
@@ -2843,7 +2843,7 @@ void func_80186074(s32 ent) {
         func_8012B21C((void *)ent);
         return;
     case 1:
-        if ((((s32 (*)(s32))func_8012CBCC)(ent) & 0x2000) == 0) {
+        if ((func_8012CBCC((Unkstruct_801202A0 *)ent) & 0x2000) == 0) {
             return;
         }
         ((Unkstruct_801202A0 *)ent)->unk1C = state;
@@ -2972,7 +2972,7 @@ void func_801862F0(s32 a0) {
         }
         break;
     case 2:
-        ret = ((s32(*)(s32))func_8012CBF4)(a0);
+        ret = func_8012CBF4(a0);
         if (ret & 0xFF) {
             func_801867C8(a0);
         } else if (ret & 0x2000) {
@@ -3221,7 +3221,7 @@ s32 func_80186B00(void *a0, s32 a1, s32 a2, s32 a3) {
             srcvec[0] = (s16) (sign * mod128 - 0x300);
             srcvec[1] = (s16) (p1 + sign * (h % 0x300));
 
-            RotMatrixZYX((s32) srcvec, (s32) buf);
+            RotMatrixZYX((SVECTOR *)srcvec, (MATRIX *)buf);
             ApplyMatrixLV(buf, trailing, (obj + 0x10));
             *(s32 *)(obj + 0x1C) = 0x2D;
         }
@@ -3617,7 +3617,7 @@ void func_801875E4(s32 a0)
 
     mp = &mtx;
     *(s16 *)(a0 + 0x52) = (s16)((u32)ang >> 8);
-    RotMatrixZYX(a0 + 0x100, (s32)mp);
+    RotMatrixZYX(a0 + 0x100, mp);
 
     vecIn.vy = 0;
     vecIn.vx = 0;
@@ -3926,7 +3926,7 @@ void func_80187D70(s32 a0) {
     svec[1] = *(u16 *)((s32)a0 + 0x102);
     svec[2] = *(u16 *)((s32)a0 + 0x104);
 
-    RotMatrixZYX((s32)svec, (s32)&mat);
+    RotMatrixZYX((SVECTOR *)svec, (MATRIX *)&mat);
     ApplyMatrixLV(&mat, D_801A907C, buf1);
 
     for (i = 0; i < 3; i++) {
@@ -3955,7 +3955,7 @@ void func_80187D70(s32 a0) {
             s32 t = (r2 & 1) ? (s1 + s0) : (s1 - s0);
             s32 pv = (s32)svec;
             svec[1] = t;
-            RotMatrixZYX(pv, (s32)&mat);
+            RotMatrixZYX(pv, (MATRIX *)&mat);
         }
 
         rv = rand();

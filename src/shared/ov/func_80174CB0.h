@@ -12,9 +12,9 @@ s32 func_80174CB0(Unkstruct_80126948 *param_1, s32 param_2)
     SVECTOR out;
     param_1->unk8.v0.unk8 = (s16)((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)param_1->unk8.v1.unk0, (s32)param_1->unkC.v0.unkC.i.lo, 4);
     param_1->unk10.val = (s16)((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)param_1->unk10.i.lo, (s32)param_1->unk14.v1.unk0, 4);
-    param_1->unk18.s = ((s16 (*)(s32, s32, s32))func_80012ABC)((s32)param_1->unk18.s, (s32)param_1->unk20.s, 4);
-    param_1->unk1A.s = ((s16 (*)(s32, s32, s32))func_80012ABC)((s32)param_1->unk1A.s, (s32)param_1->unk22.s, 4);
-    param_1->unk1C.s = ((s16 (*)(s32, s32, s32))func_80012ABC)((s32)param_1->unk1C.s, (s32)param_1->unk24.s, 4);
+    param_1->unk18.vx = ((s16 (*)(s32, s32, s32))func_80012ABC)((s32)param_1->unk18.vx, (s32)param_1->unk20.vx, 4);
+    param_1->unk18.vy = ((s16 (*)(s32, s32, s32))func_80012ABC)((s32)param_1->unk18.vy, (s32)param_1->unk20.vy, 4);
+    param_1->unk18.vz = ((s16 (*)(s32, s32, s32))func_80012ABC)((s32)param_1->unk18.vz, (s32)param_1->unk20.vz, 4);
     param_1->unk28 = ((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)param_1->unk28, (s32)param_1->unk2E, 0x10);
     param_1->unk2A = ((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)param_1->unk2A, (s32)param_1->unk30, 0x10);
     param_1->unk2C = ((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)param_1->unk2C, (s32)param_1->unk32, 0x10);
@@ -22,9 +22,9 @@ s32 func_80174CB0(Unkstruct_80126948 *param_1, s32 param_2)
     { s32 *q = &param_1->unk3C.w.unk4C; *q = (s32)param_1->unk2A + (s32)D_80126942; }
     param_1->unk3C.w.unk50 = (s32)param_1->unk2C + (s32)D_80126944;
     func_80013F3C((s32)&mtx);
-    func_800123F0((s32)&mtx, (s32)param_1->unk1C.s);
-    func_80012558((s32)&mtx, ((s32)param_1->unk1A.s + (s32)(s16)param_2) & 0xFFF);
-    func_800126C4((s32)&mtx, (s32)param_1->unk18.s);
+    func_800123F0((s32)&mtx, (s32)param_1->unk18.vz);
+    func_80012558((s32)&mtx, ((s32)param_1->unk18.vy + (s32)(s16)param_2) & 0xFFF);
+    func_800126C4((s32)&mtx, (s32)param_1->unk18.vx);
     mtx.t[0] = (s32)param_1->unk28 + (s32)*pv;
     mtx.t[1] = (s32)param_1->unk2A + (s32)D_80126942;
     mtx.t[2] = (s32)param_1->unk2C + (s32)D_80126944;

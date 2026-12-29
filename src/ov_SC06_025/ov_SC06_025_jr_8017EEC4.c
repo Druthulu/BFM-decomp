@@ -3270,7 +3270,7 @@ void func_80184410(s32 a0)
 {
     s32 buf[2];
 
-    ((void (*)(s32))func_80151664)(a0);
+    func_80151664((Unkstruct_80126B58 *)a0);
     guess_CopyVec3HighHalves(a0 + 4, buf);
     guess_SetPlayerHit(1, 0xC018, *(s16 *)(*(s32 *)(a0 + 0x20) + 0x12), 0x5A, buf, buf);
 }

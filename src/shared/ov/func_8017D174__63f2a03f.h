@@ -6,10 +6,10 @@ void func_8017D174(Unkstruct_8011D030 *param_1)
     iVar1 = param_1->unk1C.s;
     param_1->unk1C.s = iVar1 + 1;
     if (iVar1 < 0xc) {
-        *(u16 *)((u8 *)param_1 + 0x12) = *(u16 *)((u8 *)param_1 + 0x12) + 0xe0;
+        param_1->unk10.i.hi.u += 0xe0;
     } else {
         param_1->unk1C.s = 0;
-        *(u16 *)((u8 *)param_1 + 2) = *(u16 *)((u8 *)param_1 + 2) + 1;
+        param_1->unk2.u++;
     }
     func_8017D408(param_1);
     return;

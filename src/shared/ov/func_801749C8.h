@@ -14,9 +14,9 @@ s32 func_801749C8(Unkstruct_80126948 *param_1)
     u32 iVar4;
     param_1->unk8.v0.unk8 = (s16)((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)param_1->unk8.v1.unk0, (s32)param_1->unkC.v0.unkC.i.lo, 4);
     param_1->unk10.val = (s16)((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)param_1->unk10.i.lo, (s32)param_1->unk14.v1.unk0, 4);
-    param_1->unk18.s = ((s16 (*)(s32, s32, s32))func_80012ABC)((s32)param_1->unk18.s, (s32)param_1->unk20.s, 4);
-    param_1->unk1A.s = ((s16 (*)(s32, s32, s32))func_80012ABC)((s32)param_1->unk1A.s, (s32)param_1->unk22.s, 4);
-    param_1->unk1C.s = ((s16 (*)(s32, s32, s32))func_80012ABC)((s32)param_1->unk1C.s, (s32)param_1->unk24.s, 4);
+    param_1->unk18.vx = ((s16 (*)(s32, s32, s32))func_80012ABC)((s32)param_1->unk18.vx, (s32)param_1->unk20.vx, 4);
+    param_1->unk18.vy = ((s16 (*)(s32, s32, s32))func_80012ABC)((s32)param_1->unk18.vy, (s32)param_1->unk20.vy, 4);
+    param_1->unk18.vz = ((s16 (*)(s32, s32, s32))func_80012ABC)((s32)param_1->unk18.vz, (s32)param_1->unk20.vz, 4);
     param_1->unk28 = ((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)param_1->unk28, (s32)param_1->unk2E, 0x10);
     param_1->unk2A = ((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)param_1->unk2A, (s32)param_1->unk30, 0x10);
     param_1->unk2C = ((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)param_1->unk2C, (s32)param_1->unk32, 0x10);
@@ -24,7 +24,7 @@ s32 func_801749C8(Unkstruct_80126948 *param_1)
     { s32 *q = &param_1->unk3C.w.unk48; *q = param_1->unk28 + (iVar5 = (s16)guess_g_PlayerPosX); }
     param_1->unk3C.w.unk4C = param_1->unk2A + (s16)guess_g_PlayerPosY;
     param_1->unk3C.w.unk50 = param_1->unk2C + (s16)iVar4;
-    RotMatrixZYX((u8 *)param_1 + 0x18, (s32)&m);
+    RotMatrixZYX(&param_1->unk18, &m);
     m.t[0] = param_1->unk28 + iVar5;
     m.t[1] = param_1->unk2A + (s16)guess_g_PlayerPosY;
     m.t[2] = param_1->unk2C + (s16)iVar4;

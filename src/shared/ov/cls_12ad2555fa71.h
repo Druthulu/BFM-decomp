@@ -12,7 +12,7 @@ s32 SHARED_FN(Dst *param_1)
         guess_RequestSound(0x4, 0x537);
         guess_RequestSound(0x4, 0x538);
         func_800D1E28();
-        *(u8 *)((u8 *)param_1 + 0x15) += 1;
+        param_1->unk15 += 1;
     }
     return 0;
 }

@@ -6,8 +6,8 @@ void func_801325B8(int dst, int src, int m0, int mm, int arg5)
     register ModelBlk_80132288 *p __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B headers1) wall:greg-copy-pref
     Unkstruct_801325B8 *m;
     int n;
-    register int dv __asm__("$18");  // !FAKE: pin $18 — NEEDED DIFFERS (P36 rung B headers1) wall:greg-copy-pref
-    int sv;
+    register SVECTOR *dv __asm__("$18");  // !FAKE: pin $18 — NEEDED DIFFERS (P36 rung B headers1) wall:greg-copy-pref
+    SVECTOR *sv;
     int ofs;
     int c;
     m = m0;
@@ -15,45 +15,45 @@ void func_801325B8(int dst, int src, int m0, int mm, int arg5)
     if (p->mode == 1) {
         sv = p->vtx.p;
     } else {
-        ofs = (int)((*(u32 *)((u8 *)p + 0xC) >> 2) << 2) + 0xC;
-        sv = (u8 *)p + ofs;
+        ofs = (int)((p->vtx.ofs >> 2) << 2) + 0xC;
+        sv = (SVECTOR *)((u8 *)p + ofs);
     }
     p = dst;
-    sv += m->first * 8;
+    sv += m->first;
     if (p->mode == 1) {
         dv = p->vtx.p;
     } else {
-        ofs = (int)((*(u32 *)((u8 *)p + 0xC) >> 2) << 2) + 0xC;
-        dv = (u8 *)p + ofs;
+        ofs = (int)((p->vtx.ofs >> 2) << 2) + 0xC;
+        dv = (SVECTOR *)((u8 *)p + ofs);
     }
     c = m->first;
-    dv += c * 8;
+    dv += c;
     n = m->count;
     (s32)m += 0x10;
     memcpy(dv, sv, n * 8);
-    gteMIMefunc(dv, (s32)m, n, arg5);
+    gteMIMefunc(dv, (SVECTOR *)m, n, arg5);
     if (mm != 0) {
         m = mm;
         p = src;
         if (p->mode == 1) {
             sv = p->vtx2.p;
         } else {
-            ofs = (int)((*(u32 *)((u8 *)p + 0x14) >> 2) << 2) + 0xC;
-            sv = (u8 *)p + ofs;
+            ofs = (int)((p->vtx2.ofs >> 2) << 2) + 0xC;
+            sv = (SVECTOR *)((u8 *)p + ofs);
         }
         p = dst;
-        sv += m->first * 8;
+        sv += m->first;
         if (p->mode == 1) {
             dv = p->vtx2.p;
         } else {
-            ofs = (int)((*(u32 *)((u8 *)p + 0x14) >> 2) << 2) + 0xC;
-            dv = (u8 *)p + ofs;
+            ofs = (int)((p->vtx2.ofs >> 2) << 2) + 0xC;
+            dv = (SVECTOR *)((u8 *)p + ofs);
         }
         c = m->first;
-        dv += c * 8;
+        dv += c;
         n = m->count;
         (s32)m += 0x10;
         memcpy(dv, sv, n * 8);
-        gteMIMefunc(dv, (s32)m, n, arg5);
+        gteMIMefunc(dv, (SVECTOR *)m, n, arg5);
     }
 }

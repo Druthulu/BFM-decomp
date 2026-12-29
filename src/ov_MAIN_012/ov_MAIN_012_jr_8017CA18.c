@@ -4,7 +4,7 @@
 
 typedef void (*Handler)(Entry_tag *);
 extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
-extern u8 guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
+extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 void guess_RequestSound(s32 a0, s32 a1);
 s32 func_801497A8(Unkstruct_80126B58 *a0);
 void func_801599A4(Unkstruct_80126B58 *a0);
@@ -234,10 +234,10 @@ s32 func_8017CBC8(s32 ot, Unkstruct_8017C120 *s, s16 c) {
 
 s32 func_8017CEB8(s32 *a0, s16 a1, s16 a2, s16 a3, s32* p)
 {
-    extern u8 guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
+    extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     s32 t0 = 0;
     *p = 0x808080;
-    a2 = guess_g_MenuPanelSizes[(s16)a2 * 2];
+    a2 = guess_g_MenuPanelSizes[(s16)a2].b.row;
     if (a1 < 5) {
         if (a1 > 0) {
             if ((s16)a3 < a2) {

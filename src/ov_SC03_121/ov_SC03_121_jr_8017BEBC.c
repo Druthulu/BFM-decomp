@@ -515,7 +515,7 @@ void func_8017D8D4(s32 a0) {
     case 3:
         *(s32 *)(s0 + 0x10) = *(s32 *)(s0 + 0x10) * 0xF / 0x10;
         *(s32 *)(s0 + 0x18) = *(s32 *)(s0 + 0x18) * 0xF / 0x10;
-        D_801AECD0 = ((s32 (*)(s32))func_8012CBF4)(s0);
+        D_801AECD0 = func_8012CBF4(s0);
         if ((D_801AECD0 & 0x2000) != 0) {
             *(u8 *)(s0 + 0xC2) = 4;
             *(s32 *)(s0 + 0x14) = 0;
@@ -663,7 +663,7 @@ void func_8017DDB4(s32 a0) {
 
     s0 = a0;
 
-    if ((((s32 (*)(s32))func_8012CBCC)(s0) & 0x6000) != 0) {
+    if ((func_8012CBCC((Unkstruct_801202A0 *)s0) & 0x6000) != 0) {
         if (func_8017D65C(s0) != 0) {
             guess_StartActorSequence(s0, (s32)D_8018E3F4);
             guess_SetLocalVelocity(s0, (s32)D_80185D98);

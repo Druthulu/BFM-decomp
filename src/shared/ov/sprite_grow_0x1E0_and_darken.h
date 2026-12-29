@@ -1,18 +1,18 @@
 /* the sprite grows by 0x1E0 and darkens by 3 a frame; after 31 frames the object is freed. The including site defines SHARED_FN. */
 void SHARED_FN(Unkstruct_8011D030 *a0) {
     int v0 = a0->unk1C.s;
-    u8 *p;
-    do { p = *(u8 **)((u8 *)a0 + 0x20); } while (0);
+    Unkstruct_800B5BD8 *p;
+    do { p = a0->unk20.s; } while (0);
     a0->unk1C.s = v0 + 1;
     if (v0 >= 0x1F) {
         KR_AS(s32, guess_FreeSmallObject)();
     } else {
-        u16 hv = *(u16 *)(p + 0x1A) + 0x1E0;
-        s8 bv = *(u8 *)(p + 0x26) - 3;
-        *(u16 *)(p + 0x1A) = hv;
-        *(u16 *)(p + 0x18) = hv;
-        *(s8 *)(p + 0x26) = bv;
-        *(s8 *)(p + 0x25) = bv;
-        *(s8 *)(p + 0x24) = bv;
+        u16 hv = p->head.unk18.w.unk1A.u + 0x1E0;
+        u8 bv = p->head.unk24.b.unk26 - 3;
+        p->head.unk18.w.unk1A.u = hv;
+        p->head.unk18.w.unk18.u = hv;
+        p->head.unk24.b.unk26 = bv;
+        p->head.unk24.b.unk25.u = bv;
+        p->head.unk24.b.unk24.u = bv;
     }
 }

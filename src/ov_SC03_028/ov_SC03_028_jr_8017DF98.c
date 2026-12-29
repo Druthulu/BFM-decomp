@@ -470,9 +470,9 @@ void func_8017FBE0(s32 param_1) {
     z2 = D_80126944;
     if (z2 >= 0x281) {
         s16 diff = z2 - 0x280;
-        s16 v1 = func_80012DBC(((Unkstruct_80126948 *)param_1)->unk18.s, (s16)(0x38E - (diff * 2) / 3), 10, 1);
-        ((Unkstruct_80126948 *)param_1)->unk20.s = v1;
-        ((Unkstruct_80126948 *)param_1)->unk18.s = v1;
+        s16 v1 = func_80012DBC(((Unkstruct_80126948 *)param_1)->unk18.vx, (s16)(0x38E - (diff * 2) / 3), 10, 1);
+        ((Unkstruct_80126948 *)param_1)->unk20.vx = v1;
+        ((Unkstruct_80126948 *)param_1)->unk18.vx = v1;
 
         {
             s16 v2 = func_800130D0(CAST_WIDTH(s16, param_1, 0x10), (s16)(0x4B0 - diff / 3), 4);
@@ -502,8 +502,8 @@ void func_8017FDC0(s32 param_1) {
 
     var = CAST_SIGN(u16, param_1, 0x1A) - 5;
     var &= 0xFFF;
-    ((Unkstruct_80126948 *)param_1)->unk1A.s = var;
-    ((Unkstruct_80126948 *)param_1)->unk22.s = var;
+    ((Unkstruct_80126948 *)param_1)->unk18.vy = var;
+    ((Unkstruct_80126948 *)param_1)->unk20.vy = var;
     func_8017FF68(param_1, buf);
 }
 
@@ -1208,9 +1208,9 @@ void func_8018150C(s32 a0) {
 
     t = CAST_SIGN(s16, s1, 0x108);
     if (t != 0) {
-        ((Unkstruct_801202A0 *)s1)->extD.kSC03_028_80182E2C.unk108 = t - 1;
+        ((Unkstruct_801202A0 *)s1)->unk100.kSC03_028_80182E2C.unk108 = t - 1;
     } else {
-        ((Unkstruct_801202A0 *)s1)->extD.kSC03_028_80182E2C.unk108 = 7;
+        ((Unkstruct_801202A0 *)s1)->unk100.kSC03_028_80182E2C.unk108 = 7;
         guess_RequestSound(0x6C1, 0);
     }
 
@@ -1542,7 +1542,7 @@ void func_8018222C(s32 a0) {
         }
     }
 
-    if (((s32 (*)(s32))func_8012CBCC)(a0) & 0x2000) {
+    if (func_8012CBCC((Unkstruct_801202A0 *)a0) & 0x2000) {
         guess_RequestSound(0x560, 0);
         func_8013C9C4(D_8018C134);
         ((void (*)(s32, s32))func_80180B44)(a0, 0);
@@ -1653,7 +1653,7 @@ void func_80182494(void *a0) {
     ((Unkstruct_801202A0 *)s2)->unkC.i.hi.u -= dz >> 5;
 skip_escape:;
 
-    if ((((s32 (*)(s32))func_8012CBCC)(s2) & 0x2000) != 0) {
+    if ((func_8012CBCC((Unkstruct_801202A0 *)s2) & 0x2000) != 0) {
         guess_RequestSound(0x560, 0);
         func_8013C9C4(D_8018C134);
         ((void (*)(s32, s32))func_80180B44)(s2, 1);
@@ -1901,7 +1901,7 @@ void func_80182C20(s32 a0) {
     s32 flags;
     s32 temp;
 
-    flags = ((s32 (*)(s32))func_8012CBCC)(a0);
+    flags = func_8012CBCC((Unkstruct_801202A0 *)a0);
 
     switch (((Unkstruct_801202A0 *)a0)->unk1C) {
     case 0:

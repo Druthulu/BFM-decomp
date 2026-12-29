@@ -690,7 +690,7 @@ void func_8017E744(s32 a0)
 void func_8017E848(int param_1)
 {
     func_8017E3B8();
-    if (((Unkstruct_801202A0 *)param_1)->extD.kSC03_010_8017E660.unk102 != 0 && ((Unkstruct_801202A0 *)param_1)->unk100.h == 0) {
+    if (((Unkstruct_801202A0 *)param_1)->unk100.kSC03_010_8017E660.unk102 != 0 && ((Unkstruct_801202A0 *)param_1)->unk100.h == 0) {
         func_8002D59C(4, D_80183C68[((Unkstruct_801202A0 *)param_1)->unk70], CAST_SIGN(u16, param_1, 0x70));
     }
 }

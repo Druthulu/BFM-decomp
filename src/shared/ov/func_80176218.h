@@ -150,7 +150,7 @@ L558:
         /* L2: copy temp defeats expand_binop's commutative swap; cse folds it back (see header). */
         sum = i4;
         i4 = i6 + sum;
-        func_80177AD4((s32)&st->unk18[(s16)param_1][40],
+        func_80177AD4(&st->unk18[(s16)param_1][40],
                       i4 * 0x10000 >> 0x10);
     }
 L63C:

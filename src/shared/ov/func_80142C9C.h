@@ -3,16 +3,16 @@
 void func_80142C9C(Unkstruct_801202A0 *arg0)
 {
     u32 uVar1;
-    if (arg0->extD.kMAIN_012_80142C9C.unk102 < 2) {
-        uVar1 = ((s32 (*)(void))func_8012CBF4)();
+    if (arg0->unk100.kMAIN_012_80142C9C.unk102 < 2) {
+        uVar1 = func_8012CBF4(arg0);
         if (0x180000 < arg0->unk14.val) {
             arg0->unk14.val = 0x180000;
         }
         if (((uVar1 & 0x6000) != 0) || (0x100 < arg0->unk8.i.hi.s)) {
-            if (arg0->extD.kMAIN_012_80142C9C.unk102 == 0) {
+            if (arg0->unk100.kMAIN_012_80142C9C.unk102 == 0) {
                 arg0->unk14.val = 0xFFF80000;
             }
-            arg0->extD.kMAIN_012_80142C9C.unk102 = arg0->extD.kMAIN_012_80142C9C.unk102 + 1;
+            arg0->unk100.kMAIN_012_80142C9C.unk102 = arg0->unk100.kMAIN_012_80142C9C.unk102 + 1;
         }
     }
 }

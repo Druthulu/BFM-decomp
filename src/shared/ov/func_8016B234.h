@@ -4,7 +4,7 @@ void func_8016B234(Unkstruct_8011D030 *param_1) {
     short input[3];
     S16F18 prim;
     s32 tail[1]; /* T21.c18: frame tail of the 0x40 request (never touched) */
-    struct { s16 xy[2]; s32 sp1c; s32 flag; } out;
+    struct { union { s32 w; DVECTOR h; } xy; s32 sp1c; s32 flag; } out;
     void *dp;
     u32 uVar1; /* the projected screen Y, then the UV column index */
     s16 iVar2;
@@ -19,12 +19,12 @@ void func_8016B234(Unkstruct_8011D030 *param_1) {
     input[0] = param_1->unk4.i.hi.u;
     input[1] = param_1->unk8.i.hi.u;
     input[2] = param_1->unkC.i.hi.u;
-    RotTransPers(input, out.xy, &out.sp1c, &out.flag);
+    RotTransPers(input, &out.xy.w, &out.sp1c, &out.flag);
     if ((out.flag & 0xffffefff) == 0) {
-        sxy = *(s32 *)out.xy;
+        sxy = out.xy.w;
         prim.v[0].vz = 0x10;
         X = param_1->unk24.w.unk2A.u + sxy;
-        uVar1 = (u16)out.xy[1];
+        uVar1 = (u16)out.xy.h.vy;
         prim.v[0].vx = prim.v[2].vx = X;
         prim.v[1].vx = prim.v[3].vx = X + 8;
         Y0 = uVar1 - param_1->unk24.w.unk26.u;

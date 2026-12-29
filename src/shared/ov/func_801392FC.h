@@ -2,11 +2,11 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_801392FC(struct S8013A0A4 *arg0, s32 arg1, u8 *arg2)
 {
-    Unkstruct_801397B0 buf; s32 tail[6];
+    Unkstruct_801397B0 buf; s32 tail[2];
     s32 i;
     s32 acc;
     s32 rem;
-    u16 cnt;
+    s16 cnt;
     s32 a1c;
     buf.unk0 = 0;
     buf.unkC = GetTPage(0, 1,
@@ -18,13 +18,13 @@ void func_801392FC(struct S8013A0A4 *arg0, s32 arg1, u8 *arg2)
     buf.unk15 = 0x80;
     buf.unk14 = 0x80;
     i = 0;
-    cnt = *(volatile u16 *)((u8 *)arg0 + 0x2E);
+    cnt = arg0->field_2E.s;
     if (arg0->field_2E.s > 0) {
         s32 c12 = 0xC;
         s32 c12ma = 0xC - arg1;
         acc = 0;
         do {
-            rem = (arg0->field_16 + i) % ((s16)cnt + 1);
+            rem = (arg0->field_16 + i) % (cnt + 1);
             buf.unk4 = arg0->unk30.u;
             if (i != 0) {
                 buf.unk6 = (arg0->unk32 + acc - arg1) + i * 2;
@@ -48,7 +48,7 @@ void func_801392FC(struct S8013A0A4 *arg0, s32 arg1, u8 *arg2)
             func_80052460((s32)&buf, (s32)arg2, arg0->unk1A);
             acc += 0xC;
             i++;
-            cnt = *(volatile u16 *)((u8 *)arg0 + 0x2E);
+            cnt = arg0->field_2E.s;
         } while (i < arg0->field_2E.s);
     }
     if (arg1 != 0) {

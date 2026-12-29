@@ -6,7 +6,7 @@ void func_80164BDC(Ent_80164930_80164930 *param_1)
     Poly12Obj *base;  /* $s2 */
 
     iVar1 = func_80146578();
-    base = (Poly12Obj *)&engData_801A4680;
+    base = &engData_801A4680;
     param_1->unk20.s = iVar1;
     if (iVar1 != 0) {
         func_8001CD50(iVar1, base);

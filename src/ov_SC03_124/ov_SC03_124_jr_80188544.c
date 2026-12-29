@@ -76,7 +76,7 @@ s32 func_80188544(s32 param_1, s32 param_2) {
     }
 
     case 8:
-        if (guess_g_MenuPanelCursors[0] != 0) {
+        if (guess_g_MenuPanelCursors[0].b.row != 0) {
             s32 t = guess_GetGameVarByte(engData_8017FCBC[(short)param_2]) & 0xFF;
             if (t != 0) {
                 s32 idx = t * 0xC;
@@ -122,7 +122,7 @@ s32 func_80188544(s32 param_1, s32 param_2) {
 
     case 11:
         if (D_80115126 == 4) {
-            if (guess_g_MenuPanelCursors[0] == 0) {
+            if (guess_g_MenuPanelCursors[0].b.row == 0) {
                 result = D_801E7540;
                 if (D_801E23CC[(short)param_2] == 0) {
                     result = D_801BCB38[(short)param_2];
@@ -161,7 +161,7 @@ s32 func_80188544(s32 param_1, s32 param_2) {
  */
 
 SPRT *func_8018893C(SPRT *p, DVECTOR *pos, s16 idx, Unkstruct_8018893C *box, s32 color) {
-    extern s8 guess_g_MenuPanelSizes[][2]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
+    extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
     s32 rows = D_80115138[idx];
     s16 row;
@@ -176,7 +176,7 @@ SPRT *func_8018893C(SPRT *p, DVECTOR *pos, s16 idx, Unkstruct_8018893C *box, s32
     if (rows < 10) {
         row = guess_GetMenuPanelCursorIndex(idx) << 1;
     } else {
-        row = (guess_g_MenuPanelCursors[idx * 2] - guess_g_MenuPanelScrollTops[idx]) << 1;
+        row = (guess_g_MenuPanelCursors[idx].b.row - guess_g_MenuPanelScrollTops[idx]) << 1;
     }
     p->x0 = (&pos->vx)[row] - 8;
     p->y0 = (&pos->vx)[row + 1];
@@ -194,7 +194,7 @@ SPRT *func_8018893C(SPRT *p, DVECTOR *pos, s16 idx, Unkstruct_8018893C *box, s32
                 p->v0 = 48;
                 p->y0 = D_801BC522 - 2;
             } else {
-                if (guess_g_MenuPanelSizes[panel][0] - (s8)guess_g_MenuPanelScrollTops[panel] <= 6) {
+                if ((s8)guess_g_MenuPanelSizes[panel].b.row - (s8)guess_g_MenuPanelScrollTops[panel] <= 6) {
                     continue;
                 }
                 p->v0 = 56;
@@ -421,7 +421,7 @@ s32 func_80188C68(s32 arg0, s16 arg1)
         register s32 cv __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-priority
         u8 *p8;
         u16 *c;
-        if ((*(u8 *)guess_g_MenuPanelCursors) != 0) {
+        if (guess_g_MenuPanelCursors[0].b.row != 0) {
             goto L801899B0;
         }
         k8 = ((u8 (*)(s32))guess_GetGameVarByte)((s32)arg1 + 0x2F);
@@ -492,7 +492,7 @@ s32 func_80188C68(s32 arg0, s16 arg1)
         s32 t;
         s32 u;
         if (D_80115126 == 4) {
-            if ((*(u8 *)guess_g_MenuPanelCursors) == 0) {
+            if (guess_g_MenuPanelCursors[0].b.row == 0) {
                 s32 i11 = arg1;
                 if (D_801E23CC[i11] != 0) {
                     goto bad472;
@@ -976,7 +976,7 @@ void func_80189F00(s32 a0) {
 
     switch (((Unkstruct_801202A0 *)a0)->unkC2) {
     case 0:
-        D_801E2440 = ((s32 (*)(s32))func_8012CBCC)(a0);
+        D_801E2440 = func_8012CBCC((Unkstruct_801202A0 *)a0);
         if (D_801E2440 & 0x6000) {
             if (D_801E2440 & 0x1000) {
                 ((Unkstruct_801202A0 *)a0)->unk2 = 2;
@@ -1005,7 +1005,7 @@ void func_80189F00(s32 a0) {
 
     case 1:
         D_801E2444 = ((Unkstruct_801202A0 *)a0)->unk14.val;
-        D_801E2440 = ((s32 (*)(s32))func_8012CBCC)(a0);
+        D_801E2440 = func_8012CBCC((Unkstruct_801202A0 *)a0);
         if (D_801E2440 & 0x6000) {
             if (D_801E2440 & 0x1000) {
                 ((Unkstruct_801202A0 *)a0)->unk2 = 2;
@@ -1042,7 +1042,7 @@ void func_80189F00(s32 a0) {
     case 2:
         CAST_WIDTH(s32, a0, 0x10) = CAST_WIDTH(s32, a0, 0x10) * 15 / 16;
         CAST_WIDTH(s32, a0, 0x18) = CAST_WIDTH(s32, a0, 0x18) * 15 / 16;
-        D_801E2440 = ((s32 (*)(s32))func_8012CBCC)(a0);
+        D_801E2440 = func_8012CBCC((Unkstruct_801202A0 *)a0);
         if (D_801E2440 & 0x6000) {
             ((Unkstruct_801202A0 *)a0)->unk14.val = 0;
             if (D_801E2440 & 0x1000) {
@@ -1073,7 +1073,7 @@ void func_80189F00(s32 a0) {
     }
 
     func_80189D4C(a0, -0x28, 1);
-    ((Unkstruct_801202A0 *)a0)->extD.kSC03_107_801819C8.unk108 = ((Unkstruct_801202A0 *)a0)->extD.kSC03_107_801819C8.unk108 - 1;
+    ((Unkstruct_801202A0 *)a0)->unk100.kSC03_107_801819C8.unk108 = ((Unkstruct_801202A0 *)a0)->unk100.kSC03_107_801819C8.unk108 - 1;
     if (CAST_SIGN(s16, a0, 0x108) == 0) {
         func_800291C8(0xA, ((Unkstruct_801202A0 *)a0)->unkFE.h);
     }
@@ -1197,7 +1197,7 @@ void func_8018A5B8(s32 arg0) {
     ((Unkstruct_801202A0 *)arg0)->unkC2 = 0;
     guess_SetLocalVelocity(arg0, (s32)&D_801DE488);
     ((Unkstruct_801202A0 *)arg0)->unk1C = 0;
-    ((Unkstruct_801202A0 *)arg0)->extD.kSC03_107_801819C8.unk108 = 0x28;
+    ((Unkstruct_801202A0 *)arg0)->unk100.kSC03_107_801819C8.unk108 = 0x28;
     func_80189D4C(arg0, -0x28, 1);
 }
 

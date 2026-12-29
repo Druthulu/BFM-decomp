@@ -13,7 +13,7 @@ void func_8012FCC4(Unkstruct_801202A0 *param_1) {
         return;
     }
     if (param_1->unkB4 & 0x100) {
-        ((void (*)(void *))func_80131B14)(param_1);
+        func_80131B14(param_1);
         if (param_1->unk76 <= 0) {
             ((void (*)(void *, int))func_80131E00)(param_1, 0xC);
             return;

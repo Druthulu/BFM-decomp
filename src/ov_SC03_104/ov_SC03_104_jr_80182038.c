@@ -44,7 +44,7 @@ void func_80182038(s32 a0) {
 
     switch (((Unkstruct_801202A0 *)a0)->unk34) {
     case 0:
-        if (((s32 (*)(s32))func_8012CBF4)(a0) != 0) {
+        if (func_8012CBF4(a0) != 0) {
             ((Unkstruct_801202A0 *)a0)->unk1C = 0x1E;
             ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.m.vx = 0;
             ((Unkstruct_801202A0 *)a0)->unk34 = ((Unkstruct_801202A0 *)a0)->unk34 + 1;
@@ -445,7 +445,7 @@ void func_80182B08(s32 a0)
     if (v0 & 0x2000) {
         ((Unkstruct_801202A0 *)a0)->unk2 = 3;
         guess_HideObjectModel((u8 *)a0);
-        func_8018302C(((Unkstruct_801202A0 *)a0)->unkCC.val);
+        func_8018302C(((Unkstruct_801202A0 *)a0)->unkCC.s);
         s1 = 0;
         guess_SpawnActorNoArg(0x1AA, a0);
         do {
@@ -456,7 +456,7 @@ void func_80182B08(s32 a0)
         if (guess_TickWaitTimer(a0) != 0) {
             ((Unkstruct_801202A0 *)a0)->unk2 = 3;
             guess_HideObjectModel((u8 *)a0);
-            func_8018302C(((Unkstruct_801202A0 *)a0)->unkCC.val);
+            func_8018302C(((Unkstruct_801202A0 *)a0)->unkCC.s);
         } else {
             func_80182CEC(a0);
             func_80182FCC(a0);
@@ -466,7 +466,7 @@ void func_80182B08(s32 a0)
 
 void func_80182C08(void *a0) {
     if (((Unkstruct_801202A0 *)a0)->unkFE.h != ((Unkstruct_801202A0 *)a0)->unk64->unk36) {
-        func_80182CB4((s32)a0);
+        func_80182CB4(a0);
     } else if (((Unkstruct_801202A0 *)a0)->unkFC.h == 0) {
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         guess_ShowObjectModel((u8 *)a0);
@@ -534,7 +534,7 @@ void func_80182D18(s32 param_1)
         w = *(u32 *)p;
         buf.vy = (s16)(*(u8 *)(p + 1) | ((w & 0xf) << 8));
         buf.vz = (s16)(((w >> 0x10) & 0xff) | ((w & 0xf0) << 4));
-        RotMatrixZYX((s32)&buf, mp);
+        RotMatrixZYX(&buf, mp);
         m1.t[0] = *(s8 *)(p + 3);
         m1.t[1] = *(s8 *)(p + 4);
         m1.t[2] = *(s8 *)(p + 5);
@@ -896,7 +896,7 @@ void func_801837C8(s32 param_1) {
     ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.m.vx =
         ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.m.vx + 0x40;
 
-    if (((s32 (*)(s32))func_8012CBCC)(param_1) != 0 || guess_TickWaitTimer(param_1) != 0) {
+    if (func_8012CBCC((Unkstruct_801202A0 *)param_1) != 0 || guess_TickWaitTimer(param_1) != 0) {
         guess_FreeActor((void *)param_1);
     } else {
         func_80017274(param_1 + 0xDC, ((Unkstruct_801202A0 *)param_1)->unk20.p + 0x34);

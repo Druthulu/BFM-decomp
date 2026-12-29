@@ -754,7 +754,7 @@ void func_801A1120(Unkstruct_801202A0 *arg0) {
             arg0->unkD0.a->unk20.h->unk18.w.unk18.u += 0x12C;
             arg0->unkD0.a->unk20.h->unk18.w.unk1A.u += 0x12C;
         }
-        if (((s32 (*)(void *))func_8012CBCC)(arg0) & 0x2000) {
+        if (func_8012CBCC(arg0) & 0x2000) {
             func_801830D8((void *)arg0);
             func_8013C9C4(D_80186F44);
             func_801A2658(arg0, (s32)D_801A68BC);
@@ -1431,7 +1431,7 @@ s32 func_801A23FC(Unkstruct_801202A0 *arg0) {
         s1->unk20.m->head.unk18.w.unk1A.u += 0x266;
     }
 
-    if (((s32 (*)(void *))func_8012CBCC)(arg0) & 0x2000) {
+    if (func_8012CBCC(arg0) & 0x2000) {
         func_8013C9C4(D_80186F44);
         func_801A2658(arg0, (s32)D_801A68BC);
         func_801A2658(arg0, (s32)(D_801A68BC + 8));
@@ -1510,7 +1510,7 @@ void func_801A2658(Unkstruct_801202A0 *arg0, SVECTOR *arg1) {
     guess_RotTransSVWithMatrix(buf, arg1, vec);
 
     for (i = 0; i < 0x1000; i += 0x100) {
-        ent = (Unkstruct_8011DB30 *)func_8012913C(0x22);
+        ent = func_8012913C(0x22);
         if (ent != 0) {
             ent->unk4.i.hi.s = vec[0];
             ent->unk8.i.hi.s = vec[1];
@@ -1562,7 +1562,7 @@ void func_801A27A4(void *a0, SVECTOR *a1)
     func_8012EC04((s32)a0, a1->pad, buf1);
     guess_RotTransSVWithMatrix(buf1, a1, pos);
 
-    ent = (Unkstruct_8011DB30 *)func_8012913C(0x22);
+    ent = func_8012913C(0x22);
 
     if (ent != NULL) {
         ent->unk4.i.hi.u  = pos[0];
@@ -2840,7 +2840,7 @@ void func_801A4A78(Unkstruct_801202A0 *arg0) {
         }
     }
     func_801A4DFC((void *)arg0);
-    if (((s32 (*)(void *))func_8012CBCC)(arg0) != 0) {
+    if (func_8012CBCC(arg0) != 0) {
         guess_FreeActor((void *)arg0);
     }
 }
@@ -3433,7 +3433,7 @@ void func_801A5C34(Unkstruct_801202A0 *param_1)
     param_1->unkFC.h = 0x100;
     param_1->unkFE.h = 0x100;
     param_1->unk100.h = 0x100;
-    param_1->extD.kSC07_003_801A50FC.unk102 = -2;
+    param_1->unk100.kSC07_003_801A50FC.unk102 = -2;
 
     func_801A5098(param_1);
 }
@@ -3483,8 +3483,8 @@ void func_801A5E44(Unkstruct_801202A0 *param_1)
     switch (state) {
     case 0:
     {
-        u8 v0 = param_1->unkFC.b + 0x10;
-        param_1->unkFC.b = v0;
+        u8 v0 = param_1->unkFC.b.lo + 0x10;
+        param_1->unkFC.b.lo = v0;
         if (v0 >= 0xF1) {
             param_1->unk20.h->unk4.u |= 0x80000000;
             param_1->unkCC.s->head.unk4.u |= 0x80000000;
@@ -3500,7 +3500,7 @@ void func_801A5E44(Unkstruct_801202A0 *param_1)
         break;
     }
 
-    func_80016450(param_1->unkFC.b, 0);
+    func_80016450(param_1->unkFC.b.lo, 0);
 }
 
 

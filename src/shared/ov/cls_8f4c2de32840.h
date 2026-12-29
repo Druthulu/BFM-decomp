@@ -11,5 +11,5 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
         a0->unk1C = 0x1e;
         a0->unk2 = 0x4;
     }
-    func_8012DFD4((u8 *)a0);
+    func_8012DFD4(a0);
 }

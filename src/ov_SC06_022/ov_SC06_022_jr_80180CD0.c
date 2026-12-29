@@ -425,7 +425,7 @@ void func_801818E4(s32 param_1) {
     s32 r;
     Unkstruct_8011DB30 *v;
 
-    r = ((s32 (*)(s32))func_8012CBCC)(s0);
+    r = func_8012CBCC((Unkstruct_801202A0 *)s0);
     if (func_8012D5E4(s0, (s32)&D_801AD444, (s32)&D_800D3918, 0x40) == 0) {
         if (r != 0) {
             guess_SpawnSmallObject(6, (void *)s0, CAST_SIGN(s16, s0, 0x6), CAST_SIGN(s16, s0, 0xA),
@@ -453,7 +453,7 @@ void func_8018199C(s32 arg0) {
     ((Unkstruct_8001C9D0 *)a0)->head.unk10.m.vx = ((Unkstruct_8001C9D0 *)a0)->head.unk10.m.vx + (CAST_SIGN(u16, arg0, 0x106));
 
     a1 = ((Unkstruct_801202A0 *)arg0)->unk20.p;
-    val = ((Unkstruct_801202A0 *)arg0)->extD.kSC06_022_801813C8.unk108;
+    val = ((Unkstruct_801202A0 *)arg0)->unk100.kSC06_022_801813C8.unk108;
     *(u16 *)(a1 + 0x14) = *(u16 *)(a1 + 0x14) + val;
 
     guess_ApplyAccelAndVelocity(arg0);

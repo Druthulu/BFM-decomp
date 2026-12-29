@@ -2,15 +2,15 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8017BFA4(Unkstruct_8011D030 *param_1)
 {
-    int addr;
+    RenderHead *addr;
 
-    addr = (int)param_1->unk20.p;
+    addr = param_1->unk20.h;
     if (param_1->unk1C.u & 1) {
-        *(u32 *)(addr + 4) = *(u32 *)(addr + 4) | 0x80000000;
+        addr->unk4.u = addr->unk4.u | 0x80000000;
     } else {
-        *(u32 *)(addr + 4) = *(u32 *)(addr + 4) & 0x7fffffff;
+        addr->unk4.u = addr->unk4.u & 0x7fffffff;
     }
     if (guess_TickWaitTimer_2(param_1) != 0) {
-        ((void (*)(void *))guess_FreeSmallObject)(param_1);
+        guess_FreeSmallObject(param_1);
     }
 }

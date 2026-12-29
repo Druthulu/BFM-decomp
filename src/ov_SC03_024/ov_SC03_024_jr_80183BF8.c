@@ -1921,7 +1921,7 @@ void func_801868C0(s32 a0)
  * Declarations: guess_AllocModelObject / guess_FreeActorDuringSpawn / guess_InitModelObject are already
  * file-scope in this TU with these EXACT signatures (grepped), so re-declared
  * identically here (law 2). func_80132EF4 is declared identically across many
- * sibling TUs (extern s32 func_80132EF4(void *a0, s32 a1);) though not yet in
+ * sibling TUs (extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);) though not yet in
  * THIS TU — adopting that convention. func_80186C20 is defined later in this
  * same TU (INCLUDE_ASM) with no separate prototype anywhere else, so this is
  * a fresh forward declaration by access shape (one pointer arg, no return
@@ -1984,8 +1984,8 @@ void func_80186A58(void *a0)
     ((Unkstruct_801202A0 *)a0)->unk44.w.unk48 = 0x8000;
     CAST_WIDTH(s32, (s32)a0, 0x18) = 0x50000;
 
-    ((Unkstruct_801202A0 *)a0)->extD.kSC03_024_80186BE4.unk106 = rand() & 0xF0;
-    ((Unkstruct_801202A0 *)a0)->extD.kSC03_024_80186BE4.unk108 = rand() & 0xF0;
+    ((Unkstruct_801202A0 *)a0)->unk100.kSC03_024_80186BE4.unk106 = rand() & 0xF0;
+    ((Unkstruct_801202A0 *)a0)->unk100.kSC03_024_80186BE4.unk108 = rand() & 0xF0;
 
     func_80186C20(a0);
 
@@ -2063,7 +2063,7 @@ void func_80186D10(void *a0)
     }
 
     ((Unkstruct_801202A0 *)a0)->unk100.h = 0;
-    ((Unkstruct_801202A0 *)a0)->extD.kSC03_024_80186A1C.unk102 = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
+    ((Unkstruct_801202A0 *)a0)->unk100.kSC03_024_80186A1C.unk102 = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
     if (((Unkstruct_801202A0 *)a0)->unk70 >= 0x1001) {
         ((Unkstruct_801202A0 *)a0)->unk100.h = 1;
     }
@@ -2094,7 +2094,7 @@ void func_80186E08(void *a0)
     }
     ((Unkstruct_8001C9D0 *)*(s32 *)((s32)a0 + 0x20))->head.unk10.m.vy += 0x30;
     ((Unkstruct_8001C9D0 *)*(s32 *)((s32)a0 + 0x20))->head.unk10.m.vx += CAST_SIGN(u16, (s32)a0, 0x106);
-    *(u16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x14) += ((Unkstruct_801202A0 *)a0)->extD.kSC03_024_80186BE4.unk108;
+    *(u16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x14) += ((Unkstruct_801202A0 *)a0)->unk100.kSC03_024_80186BE4.unk108;
     ((Unkstruct_801202A0 *)a0)->unkE0.val += CAST_WIDTH(s32, (s32)a0, 0x18);
     func_80186C20(a0);
 }

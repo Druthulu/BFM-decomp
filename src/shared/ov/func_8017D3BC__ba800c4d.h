@@ -1,13 +1,13 @@
 /* func_8017D3BC — shared body (overlay slot 0x80128158, h_exact ba800c4d). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8017D3BC(int param_1)
+void func_8017D3BC(Unkstruct_8011D030 *param_1)
 {
     u16 uVar1;
-    uVar1 = *(u16 *)(param_1 + 0x12) - 0x100;
-    *(u16 *)(param_1 + 0x12) = uVar1;
+    uVar1 = param_1->unk10.i.hi.u - 0x100;
+    param_1->unk10.i.hi.u = uVar1;
     if ((short)uVar1 > 0) {
         func_8017D408(param_1);
     } else {
-        ((void (*)(int))guess_FreeSmallObject)(param_1);
+        guess_FreeSmallObject(param_1);
     }
 }
