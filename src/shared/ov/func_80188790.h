@@ -32,6 +32,6 @@ void func_80188790(Unkstruct_801202A0 *a0) {
         v1->unk34.i.hi.u = tp[5] - 0x50;
     }
     if (guess_TickWaitTimer(a0) == 1) {
-        guess_FreeActor((void *)a0);
+        guess_FreeActor(a0);
     }
 }

@@ -6,7 +6,7 @@ void func_801576A8(Unkstruct_80126B58 *arg0) {
     if (arg0->unkB8.u == 0x8000) {
         func_801599A4(arg0);
         func_80159B3C(arg0);
-    } else if (((s32 (*)(void *))func_80161208)(arg0) == 0) {
-        func_80155FF8((int)arg0, arg0->unk1AA);
+    } else if (func_80161208(arg0) == 0) {
+        func_80155FF8(arg0, arg0->unk1AA);
     }
 }

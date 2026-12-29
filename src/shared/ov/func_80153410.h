@@ -2,8 +2,8 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80153410(Unkstruct_80126B58 *a0) {
     func_80149020(a0);
-    guess_AddVertSpeed((s32)a0, 0x18000);
-    guess_ApplyVertSpeed((s32)a0);
+    guess_AddVertSpeed(a0, 0x18000);
+    guess_ApplyVertSpeed(a0);
     if (a0->unk8.i.hi.s < 0x201) {
         u8 v1 = a0->unkDE.u;
         a0->unkDE.u = v1 + 0xFF;
@@ -11,7 +11,7 @@ void func_80153410(Unkstruct_80126B58 *a0) {
             return;
         }
     }
-    func_801470B4((s32)a0);
-    func_8015369C((s32)a0);
+    func_801470B4(a0);
+    func_8015369C(a0);
     guess_NextStep(a0);
 }

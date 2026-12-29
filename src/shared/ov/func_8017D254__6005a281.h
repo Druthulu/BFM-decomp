@@ -11,7 +11,7 @@ void func_8017D254(Unkstruct_8011D030 *a0)
     u16 d;
 
     t = a0->unk1C.s;
-    obj = (Unkstruct_80126B58 *)((void *)a0->unk34.e);
+    obj = (Unkstruct_80126B58 *)(a0->unk34.e);
     a0->unk1C.s = t + 1;
     if (t < 0x20) {
         if (a0->unk30.val.s == 0) {
@@ -45,5 +45,5 @@ void func_8017D254(Unkstruct_8011D030 *a0)
         a0->unk1C.s = 0;
         a0->unk2.s = a0->unk2.u + 1;
     }
-    ((void (*)(void *))func_8017D408)(a0);
+    func_8017D408(a0);
 }

@@ -6,7 +6,7 @@ void func_8015795C(Unkstruct_80126B58 *param_1)
     u32 uVar2;
 
     param_1->unk44.u = param_1->unk44.u | 2;
-    ((int (*)(void *, int))func_80147A10)(param_1, 0x400);
+    func_80147A10(param_1, 0x400);
     if (param_1->unk2C.val >= 0) {
         param_1->unk2C.val = 0;
     }
@@ -14,26 +14,26 @@ void func_8015795C(Unkstruct_80126B58 *param_1)
     guess_ApplyVelocity(param_1);
     guess_AddVertSpeed(param_1, 0x1a000);
     guess_ApplyVertSpeed(param_1);
-    iVar1 = ((int (*)(void *))func_8014ED28)(param_1);
+    iVar1 = func_8014ED28(param_1);
     if (iVar1 != 0) {
         guess_ClearMoveVector(param_1);
     }
-    uVar2 = ((int (*)(void *))func_80161450)(param_1);
+    uVar2 = func_80161450(param_1);
     if ((uVar2 & 5) != 0) {
         func_80157A8C(param_1);
-        ((void (*)(void *, int))guess_SetWaitTimer_2)(param_1, 8);
-        ((void (*)(void *))guess_NextStep)(param_1);
+        guess_SetWaitTimer_2(param_1, 8);
+        guess_NextStep(param_1);
     }
     if (uVar2 == 0) {
-        ((void (*)(void *, int))func_80155FF8)(param_1, param_1->unk1AA);
+        func_80155FF8(param_1, param_1->unk1AA);
         if (param_1->unk1C0 != 0) {
             guess_SetTexAnim(param_1, 0x17);
             ((void (*)(void *, void *))guess_SetAnimScript)(param_1, &D_800D5178);
             ((void (*)(void *, void *))guess_SetMoveVector)(param_1, &engData_80180F04);
-            ((void (*)(void *, int))guess_SetVertSpeed)(param_1, 0xfff40000);
+            guess_SetVertSpeed(param_1, 0xfff40000);
             param_1->unk2.s = 4;
         }
-        ((void (*)(void *))func_801725A4)(param_1);
+        func_801725A4(param_1);
     }
     return;
 }

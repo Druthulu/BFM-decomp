@@ -13,5 +13,5 @@ void func_8017385C(Unkstruct_80126B58 *a0) {
         break;
     }
     func_80171A1C(a0);
-    func_80174650((s32)a0);
+    func_80174650(a0);
 }

@@ -4,7 +4,7 @@ extern s32 guess_TestGameFlag(s32 a0);
 s32 func_80157F64(s32 *a0) {
     if ((guess_TestGameFlag(0x87) & 0xFF) != 0) {
         if ((guess_GetPadPressed(a0) & 0x80) != 0) {
-            ((void (*)(s32 *, s32))func_80149CB4)(a0, 5);
+            func_80149CB4(a0, 5);
             return 1;
         }
     }

@@ -25,5 +25,5 @@ void func_801819F4(void) {
     D_801269E4 = 0;
     D_801269E8 = 0;
     D_801274E8 = v1;
-    guess_SetMainCameraHandler((s32)&func_80181D2C, 0x2);
+    guess_SetMainCameraHandler(&func_80181D2C, 0x2);
 }

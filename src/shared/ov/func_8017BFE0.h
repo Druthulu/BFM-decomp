@@ -14,5 +14,5 @@ void func_8017BFE0(Ent_8017BFE0 *param_1)
         param_1->unk1C.s = 0;
         param_1->unk2.u = param_1->unk2.u + 1;
     }
-    ((void (*)(Ent_8017BFE0 *))func_8017C218)(param_1);
+    func_8017C218(param_1);
 }

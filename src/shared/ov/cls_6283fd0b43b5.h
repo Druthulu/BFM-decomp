@@ -4,7 +4,7 @@ void SHARED_FN(Unkstruct_801202A0 *param_1)
     Unkstruct_8011DB30 *result;
     u16 val_e4;
 
-    result = (Unkstruct_8011DB30 *)func_80132EF4(param_1, 0x23);
+    result = func_80132EF4(param_1, 0x23);
     if (result != 0) {
         result->unk4.i.hi.u = param_1->unkE0.i.lo;
         result->unk8.i.hi.u = param_1->unkE0.i.hi;

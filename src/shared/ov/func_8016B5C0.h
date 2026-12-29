@@ -26,13 +26,13 @@ void func_8016B5C0(Unkstruct_8011D030 *param_1) {
         goto LOOP;
     }
 L984:
-    ((void (*)(void *))guess_FreeSmallObjectAndParts)(param_1);
+    guess_FreeSmallObjectAndParts(param_1);
     return;
 LOOP:
     i = 0;
     psVar5 = engData_80181DE4;
     do {
-        func_8016B6BC(param_1, iVar2, (s32)*psVar5, (s32)(s16)i);
+        func_8016B6BC(param_1, iVar2, *psVar5, (s16)i);
         psVar5 = psVar5 + 1;
         i = i + 1;
     } while (i < 6);

@@ -29,7 +29,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
 
     if (a0->unk98 == 0) {
         a0->unk2 = 6;
-        func_8012B200((u8 *)a0);
+        func_8012B200(a0);
         a0->unk50.w.unk52 = 0;
     }
 }

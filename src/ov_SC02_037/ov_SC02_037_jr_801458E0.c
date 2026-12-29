@@ -737,7 +737,7 @@ void func_8012F038(MATRIX *param_1, short *param_2, short *param_3);
 extern void func_8012E5CC(s32 param_1, u16 param_2, u16 param_3);
 
 /* data (JSON-canonical, verbatim) */
-extern void *D_8012707C;
+extern s32 D_8012707C;
 
 /* not in the JSON data list but required by the asm (%hi/%lo currentLocationId);
    type per src/shared/engine_core.h DEFINE_func_80149954() sibling macro (lh => s16) */

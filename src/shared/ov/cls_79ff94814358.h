@@ -2,5 +2,5 @@
  * exemplar src/shared/ov/func_8017D12C__79ff9481.h · rank 1/4 by (casts of every form + !FAKE markers + pins, lowest address): casts 0, markers 0 */
 /* $v0 at exit: result of func_8002931C; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x14, ov_SC06_018 objdump */
 int SHARED_FN(int arg) {
-    ((void (*)(int))func_8002931C)(0x1A40000);
+    func_8002931C(0x1A40000);
 }

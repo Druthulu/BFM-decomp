@@ -5,6 +5,6 @@ void func_8016FE2C(Unkstruct_80126B58 *a0)
     if (func_80172658(a0) != 0) {
         a0->unkAC.u |= 0x40;
         a0->unkAA.u |= 0x40;
-        func_80171990((u8 *)a0);
+        func_80171990(a0);
     }
 }

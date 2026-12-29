@@ -5,5 +5,5 @@ s32 func_8016FE78(Unkstruct_80126B58 *a0) {
     if (D_8011F73E != 0) {
         guess_SetVertSpeed(a0, D_8011F73E << 16);
     }
-    return func_80171990((u8 *)a0);
+    return func_80171990(a0);
 }

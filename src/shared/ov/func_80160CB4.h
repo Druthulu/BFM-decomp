@@ -3,8 +3,8 @@
 void func_80160CB4(Unkstruct_80126B58 *a0) {
     if (KR_AS(s32, func_80161208)() == 0) {
         if (a0->unkB8.u == 0x8000) {
-            guess_SetAnim((s32)a0, 0x27);
-            guess_SetTexAnim((s32)a0, 0x1F);
+            guess_SetAnim(a0, 0x27);
+            guess_SetTexAnim(a0, 0x1F);
             guess_NextStep(a0);
         }
     }

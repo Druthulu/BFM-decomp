@@ -7,7 +7,7 @@ void func_8013B274(P_TAG *a0, s32 a1, DVECTOR *a2)
     s32 quot;
     s16 ang;
 
-    p = (POLY_FT4 *)((u8 *)func_80010A08(0x28));
+    p = (POLY_FT4 *)(func_80010A08(0x28));
     setlen(p, 9);
     p->code = 0x2C;
     p->r0 = 0x80;
@@ -47,8 +47,8 @@ void func_8013B274(P_TAG *a0, s32 a1, DVECTOR *a2)
     }
     L.unk2 = D_800D45F6;
 
-    gte_ldv0(((s32 *)&L)); gte_rtv0tr();
-    gte_stlvnl((u8 *)((s32 *)&L) + 8);
+    gte_ldv0((s32 *)&L); gte_rtv0tr();
+    gte_stlvnl(&L.unk8);
 
     if (a2->vy > 0)
         L.unkC -= 1;
@@ -57,17 +57,17 @@ void func_8013B274(P_TAG *a0, s32 a1, DVECTOR *a2)
 
     L.unk0 = 9;
     L.unk2 = 9;
-    gte_ldv0(((s32 *)&L)); gte_rtv0();
-    gte_stlvnl((u8 *)((s32 *)&L) + 0x18);
+    gte_ldv0((s32 *)&L); gte_rtv0();
+    gte_stlvnl(&L.unk18);
 
     p->x0 = L.unk8;
     p->y0 = L.unkC;
-    { s16 *q = &p->x1; *q = *(volatile s32 *)((u8 *)((s32 *)&L) + 8) + L.unk18; }
-    { s16 *q = &p->y1; *q = *(volatile s32 *)((u8 *)((s32 *)&L) + 0xC); }
-    p->x2 = *(volatile s32 *)((u8 *)((s32 *)&L) + 8);
-    { s16 *q = &p->y2; *q = *(volatile s32 *)((u8 *)((s32 *)&L) + 0xC) + L.unk1C; }
-    { s16 *q = &p->x3; *q = *(volatile s32 *)((u8 *)((s32 *)&L) + 8) + *(volatile s32 *)((u8 *)((s32 *)&L) + 0x18); }
-    p->y3 = *(volatile s32 *)((u8 *)((s32 *)&L) + 0xC) + *(volatile s32 *)((u8 *)((s32 *)&L) + 0x1C);
+    { s16 *q = &p->x1; *q = L.unk8 + L.unk18; }
+    { s16 *q = &p->y1; *q = L.unkC; }
+    p->x2 = L.unk8;
+    { s16 *q = &p->y2; *q = L.unkC + L.unk1C; }
+    { s16 *q = &p->x3; *q = L.unk8 + L.unk18; }
+    p->y3 = L.unkC + L.unk1C;
 
     setaddr(p, a0->addr);
     a0->addr = (u32)p;

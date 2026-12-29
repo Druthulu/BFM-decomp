@@ -10,7 +10,7 @@ void SHARED_FN(s32 arg0)
     rec = arg0;
     r = rand();
     rec->unk100.kcls_640487f29081.unk104 = (u16)rec->unkFC.h;
-    func_8012B200((u8 *)rec);
+    func_8012B200(rec);
     n = rand();
     rec->unk1C = n % 60 + 0x78;
     rec->unkFE.h = (s16)r % 32 + 0xA;

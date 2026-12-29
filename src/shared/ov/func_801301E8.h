@@ -5,13 +5,13 @@ void func_801301E8(Unkstruct_801202A0 *a0) {
     if (a0->unkB4 & 0x2000) {
         if (a0->unkC3 != 0) {
             if (a0->unk72 & 0x4000) {
-                func_80130D48((s32)a0);
-                func_801319E0((s32)a0);
+                func_80130D48(a0);
+                func_801319E0(a0);
             }
-        } else if (guess_TickWaitTimer((s32)a0) != 0) {
-            func_80130D48((s32)a0);
-            func_801319E0((s32)a0);
+        } else if (guess_TickWaitTimer(a0) != 0) {
+            func_80130D48(a0);
+            func_801319E0(a0);
         }
     }
-    guess_CallActorEventHandler((Unkstruct_801202A0 *)a0, 0x26);
+    guess_CallActorEventHandler(a0, 0x26);
 }

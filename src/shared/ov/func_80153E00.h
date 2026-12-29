@@ -11,7 +11,7 @@ void func_80153E00(Unkstruct_80126B58 *param_1) {
     u32 t;
     s32 iVar4;
     s32 db0c;
-    func_80149020((s32 *)param_1);
+    func_80149020(param_1);
     s3 = &guess_g_PlayerRecord;
     b = param_1->unkA9;
     if (b == 0x53) goto LAB_E74;
@@ -24,13 +24,13 @@ void func_80153E00(Unkstruct_80126B58 *param_1) {
     t = (u16)uVar3;
     goto LAB_EC8;
 LAB_E64:
-    uVar3 = guess_GetPadPressed((s32 *)param_1) & 0xf000;
+    uVar3 = guess_GetPadPressed(param_1) & 0xf000;
     goto LAB_EC4;
 LAB_E74:
     iVar4 = func_8014891C(param_1);
     s2 = (u32)(iVar4 != 0) << 0xc;
     uVar3 = s2;
-    iVar4 = guess_IsDownHeld((u8 *)param_1);
+    iVar4 = guess_IsDownHeld(param_1);
     if (iVar4 != 0) {
         uVar3 = s2 | 0x4000;
     }
@@ -58,7 +58,7 @@ LAB_EC8:
             param_1->unk88.u.vz = param_1->unk248.u;
         }
         func_8015410C(param_1);
-        func_80159B3C((void *)param_1);
+        func_80159B3C(param_1);
         func_80165718(param_1);
         return;
     }
@@ -69,25 +69,25 @@ LAB_EC8:
     if (db0c != 3) goto LAB_AC;
     func_8014B310(param_1);
 LAB_FA8:
-    func_8014BC44(param_1, (s32)D_8011DB1A);
-    guess_SpawnSmallObjectType1DAbove((void *)param_1, 1, (s32)D_8011DB1A);
+    func_8014BC44(param_1, D_8011DB1A);
+    guess_SpawnSmallObjectType1DAbove(param_1, 1, D_8011DB1A);
     goto LAB_9C;
 LAB_FD4:
-    func_8014BC44(param_1, (s32)D_8011DB1A);
-    guess_SpawnSmallObjectType1DAbove((void *)param_1, 1, (s32)D_8011DB1A);
+    func_8014BC44(param_1, D_8011DB1A);
+    guess_SpawnSmallObjectType1DAbove(param_1, 1, D_8011DB1A);
     func_8014B310(param_1);
     guess_SpawnSmallObjectAtOrigin(0x42, param_1, 0, 0);
-    guess_SpawnSmallObject(0x42, (void *)param_1, 0x20, 0, 0, 1, 0);
-    guess_SpawnSmallObject(0x42, (void *)param_1, 0, 0, 0x20, 1, 0);
-    guess_SpawnSmallObject(0x42, (void *)param_1, -0x20, 0, 0, 1, 0);
-    guess_SpawnSmallObject(0x42, (void *)param_1, 0, 0, -0x20, 1, 0);
+    guess_SpawnSmallObject(0x42, param_1, 0x20, 0, 0, 1, 0);
+    guess_SpawnSmallObject(0x42, param_1, 0, 0, 0x20, 1, 0);
+    guess_SpawnSmallObject(0x42, param_1, -0x20, 0, 0, 1, 0);
+    guess_SpawnSmallObject(0x42, param_1, 0, 0, -0x20, 1, 0);
 LAB_9C:
     D_8011DB0C = 0;
     D_8011F748 = 0;
 LAB_AC:
     if (D_8011F748 != 0) {
         func_8015410C(param_1);
-        func_80159B3C((void *)param_1);
+        func_80159B3C(param_1);
         func_8014BC44(param_1, s3->hp_current.u);
         D_8011DB0C = 0;
         D_8011F748 = 0;

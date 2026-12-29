@@ -1,11 +1,11 @@
 /* func_8014E790 — shared body (overlay slot 0x80128158, h_exact dbe2dc59). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-s32 func_8014E790(Unkstruct_80126B58 *arg0, s16 * arg1, s16 * arg2)
+s32 func_8014E790(Unkstruct_80126B58 *arg0, SVECTOR *arg1, SVECTOR *arg2)
 {
     s32 temp_a1;
     Unkstruct_801202A0 *temp_s0;
     temp_s0 = arg0->unk180;
-    if ((temp_s0->unk0 == 0) || !(temp_s0->unk5C.h.unk5C & 0x20) || (temp_a1 = temp_s0->unk58, (temp_a1 == 0)) || (func_80135888(temp_s0->unk20.val, temp_a1, arg1, arg2) == 0)) {
+    if ((temp_s0->unk0 == 0) || !(temp_s0->unk5C.h.unk5C & 0x20) || (temp_a1 = temp_s0->unk58, (temp_a1 == 0)) || (func_80135888(temp_s0->unk20.m, temp_a1, arg1, arg2) == 0)) {
         arg0->unk180 = NULL;
         return 0;
     }

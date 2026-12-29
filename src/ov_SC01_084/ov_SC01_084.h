@@ -483,7 +483,7 @@ extern void func_8012E9C0(Unkstruct_801202A0 *);
 extern s32 func_8012EF34(s32, Vec3s *);
 extern void func_8012F1A4(s32 *, s32, s32 *);
 extern void guess_SetPlayerHit(s32, s32, s32, s32, s32, s32);
-extern void func_80130088(void *);
+extern void func_80130088(Unkstruct_801202A0 *);
 extern void func_80131E00(Unkstruct_801202A0 *, s32);
 extern Unkstruct_8011DB30 *func_80132EF4(void *, s32);
 extern void func_801330E0(void *, s16 *, s32);

@@ -427,7 +427,7 @@ extern void func_80181ABC(s32, void *, s32, s32);
 extern int func_80181BA4(short *);
 extern s32 func_80182178(Unkstruct_801202A0 *);
 extern void func_801821D0(Unkstruct_801202A0 *);
-extern void func_8018224C(void *);
+extern void func_8018224C(Unkstruct_801202A0 *);
 extern void func_80182564(int, int);
 extern void func_80182D78(void *);
 extern s32 func_801830E4(void *);

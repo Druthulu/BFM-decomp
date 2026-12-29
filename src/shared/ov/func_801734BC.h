@@ -2,7 +2,7 @@
 void func_801734BC(s32 arg0) {
 
     s16 temp;
-    switch (((u32)arg0)) {
+    switch ((u32)arg0) {
     case 0: temp = -0x4; break;
     case 1: temp = -0x8; break;
     case 2: temp = -0x12; break;

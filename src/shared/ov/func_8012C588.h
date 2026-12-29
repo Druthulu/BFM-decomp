@@ -8,7 +8,7 @@ Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, Unkstruct_801202A0 *a1) {
     Unkstruct_801202A0 *p;
     Unkstruct_801202A0 *end;
     s32 v0;
-    s32 q;
+    struct S8012C658 *q;
     s16 sp[10];
     if (a1 != 0 && a1->unk0 != 0) {
         sp[0] = a1->unk4.i.hi.u;
@@ -20,7 +20,7 @@ Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, Unkstruct_801202A0 *a1) {
         sp[0] = 0;
     }
     sp[3] = a0;
-    q = (s32)&sp[0];
+    q = (struct S8012C658 *)&sp[0];
     sp[5] = 0;
     sp[4] = 0;
     *(s32*)&sp[8] = 0;
@@ -47,7 +47,7 @@ Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, Unkstruct_801202A0 *a1) {
 found:
     v0 = 0;
     if (p != 0) {
-        v0 = func_8012C890(q, (s32)p, a1);
+        v0 = func_8012C890(q, p, a1);
     }
     return v0;
 }

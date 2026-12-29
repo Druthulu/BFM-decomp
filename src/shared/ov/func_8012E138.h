@@ -4,15 +4,15 @@ extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerP
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
 extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
 void func_8012E138(Unkstruct_801202A0 *model) {
-    Vec3s cam;
-    int bufB[2];
+    SVECTOR cam;
+    SVECTOR bufB;
     int bufA[2];
     Unkstruct_8001C9D0 *m;
     short s;
-    cam.x = guess_g_PlayerPosX;
-    cam.y = guess_g_PlayerPosY;
-    cam.z = guess_g_PlayerPosZ;
-    func_8012F038(model->unk20.val + 0x34, &cam, bufA);
+    cam.vx = guess_g_PlayerPosX;
+    cam.vy = guess_g_PlayerPosY;
+    cam.vz = guess_g_PlayerPosZ;
+    func_8012F038(model->unk20.val + 0x34, &cam.vx, bufA);
     m = model->unk20.m;
     if (m != 0) {
         Unkstruct_8001C9D0 *mm;
@@ -29,10 +29,10 @@ void func_8012E138(Unkstruct_801202A0 *model) {
         mm->head.unk2C.u = mm->head.unk2C.u | 1;
         mm->unk34.f.unk50 = s;
     }
-    guess_RotTransSVWithMatrix(model->unk20.val + 0x34, bufA, bufB);
-    if (func_80135888(model->unk20.val, model->unk58, bufB, &cam)) {
-        guess_g_PlayerPosX = cam.x;
-        guess_g_PlayerPosY = cam.y;
-        guess_g_PlayerPosZ = cam.z;
+    guess_RotTransSVWithMatrix(model->unk20.val + 0x34, bufA, &bufB);
+    if (func_80135888(model->unk20.m, model->unk58, &bufB, &cam)) {
+        guess_g_PlayerPosX = cam.vx;
+        guess_g_PlayerPosY = cam.vy;
+        guess_g_PlayerPosZ = cam.vz;
     }
 }

@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80174714(void) {
     if (func_800CF8CC() == 0) {
-        func_80147060((u8 *)&guess_g_PlayerActor);
+        func_80147060(&guess_g_PlayerActor);
         func_8016F0AC();
     }
 }

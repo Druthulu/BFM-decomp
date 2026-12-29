@@ -6,7 +6,7 @@ void func_8012F038(MATRIX *param_1, short *param_2, short *param_3) {
     in[0] = (int)param_2[0] - param_1->t[0];
     in[1] = (int)param_2[1] - param_1->t[1];
     in[2] = (int)param_2[2] - param_1->t[2];
-    ApplyTransposeMatrixLV((void *)param_1, in, out);
+    ApplyTransposeMatrixLV(param_1, in, out);
     param_3[0] = out[0];
     param_3[1] = out[1];
     param_3[2] = out[2];

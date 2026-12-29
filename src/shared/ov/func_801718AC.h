@@ -4,5 +4,5 @@ void func_801718AC(void *arg0) {
     s32 *p = arg0; D_80126D54 = (s32)arg0;
     D_80126D6C = 0;
     D_80126D50 = *p | (D_80126D50 & 0x7F000000);
-    func_80171A1C((u8 *)&guess_g_PlayerActor);
+    func_80171A1C(&guess_g_PlayerActor);
 }

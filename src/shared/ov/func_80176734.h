@@ -212,6 +212,6 @@ Ltail:
         s32 m5 = m + 5;
         s32 m9 = m + 9;
         b->unk28[0][2].xy.p.y = st->unk12 + m5;
-        func_801775E0((s32)&b->unk28[0][5], (s16)(st->unk12 + m9));
+        func_801775E0(&b->unk28[0][5], (s16)(st->unk12 + m9));
     }
 }

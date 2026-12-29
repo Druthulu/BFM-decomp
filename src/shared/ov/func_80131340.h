@@ -128,7 +128,7 @@ void func_80131340(Unkstruct_801202A0 *a0)
         a0->unk10.val = a0->unk10.val * 15 / 16;
         a0->unk18.val = a0->unk18.val * 15 / 16;
         if (a0->unkC3 & 1) {
-            engData_801A4400 = ((s32 (*)(void *))func_8012CBA4)(a0);
+            engData_801A4400 = func_8012CBA4(a0);
             if (engData_801A4400 & 0x8000) {
                 a0->unk18.val = 0;
                 a0->unk10.val = 0;
@@ -180,7 +180,7 @@ void func_80131340(Unkstruct_801202A0 *a0)
         break;
 
     case 4:
-        engData_801A4400 = ((s32 (*)(void *))func_8012CBA4)(a0);
+        engData_801A4400 = func_8012CBA4(a0);
         if (engData_801A4400 & 0x8000) {
             a0->unk18.val = 0;
             a0->unk10.val = 0;

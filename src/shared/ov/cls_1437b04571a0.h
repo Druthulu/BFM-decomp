@@ -2,6 +2,6 @@
  * exemplar src/ov_SC05_004/ov_SC05_004_jr_8017F210.c:3684 · rank 1/4 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0 */
     void SHARED_FN(Unkstruct_801202A0 *a0) {
         if (a0->unk76 > 0) {
-            func_8012E688((s32)a0, 0x8C6, 0);
+            func_8012E688(a0, 0x8C6, 0);
         }
     }

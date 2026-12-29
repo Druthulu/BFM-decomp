@@ -14,7 +14,7 @@ s32 func_8012EF70(SVECTOR *a0, Vec3s *a1);
 extern s32 guess_TestGameFlag(s32 a0);
 s32 func_801497A8(Unkstruct_80126B58 *a0);
 void func_801599A4(Unkstruct_80126B58 *a0);
-void func_80149864(s32 *);
+void func_80149864(Unkstruct_80126B58 *);
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
 extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
@@ -3580,7 +3580,7 @@ void func_80181DC4(s32 a0) {
         u = ((Unkstruct_801202A0 *)a0)->unk64->unk36;
         ((Unkstruct_801202A0 *)a0)->unk1C = 0x180;
         ((Unkstruct_801202A0 *)a0)->unk2 = v;
-        ((Unkstruct_801202A0 *)a0)->unk10A.h = u;
+        ((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h = u;
         guess_RequestSound(0xAA0, 0);
     }
 }
@@ -3600,7 +3600,7 @@ void func_80181EC0(s32 arg0) {
     u16 w;
 
     p = ((Unkstruct_801202A0 *)arg0)->unk64;
-    if (((Unkstruct_801202A0 *)arg0)->unk10A.h == *(s16 *)(p + 0x36) && *(s16 *)(p + 0x76) > 0) {
+    if (((Unkstruct_801202A0 *)arg0)->unk100.w.unk10A.h == *(s16 *)(p + 0x36) && *(s16 *)(p + 0x76) > 0) {
         if (((Unkstruct_801202A0 *)arg0)->unk1C == (((Unkstruct_801202A0 *)arg0)->unk1C / 0x30) * 0x30 &&
             *(u8 *)(p + 0xC1) == 0) {
             *(s16 *)(p + 0x60) = 0xA;

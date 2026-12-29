@@ -9,7 +9,7 @@ void func_8016C2C4(s32 param)
     s32 arg;
 
     s1 = param;
-    s0 = (s32)s1->unk20.s;
+    s0 = s1->unk20.s;
     arg = s1->unk34.val;
     buf[0] = s1->unk10.i.hi.u;
     buf[1] = s1->unk14.i.hi.u;
@@ -23,6 +23,6 @@ void func_8016C2C4(s32 param)
     s0->head.unk18.w.unk18.s = v;
     r = ((s32 (*)(void *, void *, void *, void *))guess_FadeOutColorPair)(s1, engData_801A4B24, engData_801A4B2C, engData_801A4ADC);
     if (r == 0) {
-        ((void (*)(void *))guess_FreeSmallObject)(s1);
+        guess_FreeSmallObject(s1);
     }
 }

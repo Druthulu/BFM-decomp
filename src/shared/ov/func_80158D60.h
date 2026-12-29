@@ -6,7 +6,7 @@ void func_80158D60(Unkstruct_80126B58 *a0) {
     s32 arg;
     arg = 0x4C000;
     count = 1;
-    if (guess_GetPadHeld((s32 *)a0) & 0xF0) {
+    if (guess_GetPadHeld(a0) & 0xF0) {
         count = 4;
     }
     for (i = count; i > 0; i--) {
@@ -15,7 +15,7 @@ void func_80158D60(Unkstruct_80126B58 *a0) {
             guess_PlaySoundUnlessSkipped(0x454);
             a0->unk20.h->unk10.m.vx = 0xC00;
             a0->unk238.val = 0xFFEA0000;
-            guess_NextStep((void *)a0);
+            guess_NextStep(a0);
             i = 0;
         }
     }

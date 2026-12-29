@@ -581,7 +581,7 @@ extern s32 func_80189E60(s32, u16);
 extern void func_8018A474(Unkstruct_801202A0 *);
 extern void func_8018A5D8(Unkstruct_801202A0 *);
 extern s32 func_8018A86C(s32);
-extern void func_8018A974(s32, s32, s32);
+extern void func_8018A974(SVECTOR *, SVECTOR *, s32);
 extern void func_8018AB00(void);
 extern void func_8018AB74(void);
 extern void func_8018ABD4(s32, u16 *, s32);
@@ -604,13 +604,13 @@ extern void func_8018C3F8(void);
 extern void func_8018C7A8(u16 *, u16 *, u8 *, u32 *);
 extern void func_8018CC88(void *);
 extern void func_8018CD04(void *);
-extern int func_8018D364(short *, Blk16_956C *, int);
+extern int func_8018D364(SVECTOR *, Blk16_956C *, int);
 extern void func_8018D40C(s32);
 extern void func_8018D514(s32);
 extern void func_8018D870(void *);
 extern void func_8018F060(Unkstruct_801202A0 *, u32, u16 *, u32);
 extern void func_8018F694(void);
-extern void func_8018FE0C(s32, s32, s32);
+extern void func_8018FE0C(SVECTOR *, SVECTOR *, s32);
 extern s32 D_80197068(void *);
 
 #endif

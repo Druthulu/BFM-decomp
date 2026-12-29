@@ -27,9 +27,9 @@ void func_80158638(Unkstruct_80126B58 *a0) {
     if (((s16)func_80159464(a0) <= 0 || (s16)func_80159464(a0) >= 6) &&
         func_8014C98C() == 0 && func_800D0F8C(0xA) != 0) {
         func_801599A4(a0);
-        ((void (*)(void *))func_8016F0E4)(a0);
+        func_8016F0E4(a0);
         func_80159B3C(a0);
-        func_80165718((s32)a0);
+        func_80165718(a0);
         func_800D0F4C(0xA);
         func_8014BB0C();
         func_8014BDC8();
@@ -38,7 +38,7 @@ void func_80158638(Unkstruct_80126B58 *a0) {
         D_800B9A17 = 1;
     } else {
         func_801599A4(a0);
-        ((void (*)(void *))func_8016F0E4)(a0);
+        func_8016F0E4(a0);
         func_80158814(a0);
     }
 }

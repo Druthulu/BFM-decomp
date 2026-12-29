@@ -8,10 +8,10 @@ void SHARED_FN(Unkstruct_80126948 *a0)
 
     local_18 = D_801274F0;
 
-    ((void (*)(void *, Blk8 *))func_8017DAE8)(a0, &local_18);
+    func_8017DAE8(a0, &local_18);
 
     D_801274F0 = local_18;
 
     func_8017DF04(a0);
-    ((void (*)(void *, void *, void *))func_8017DC20)(a0, (void *)((u8 *)&D_801274F0 - 8), (void *)&D_801274F0);
+    func_8017DC20(a0, (u8 *)&D_801274F0 - 8, &D_801274F0);
 }

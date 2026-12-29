@@ -1,23 +1,23 @@
 /* func_80169408 — shared body (overlay slot 0x80128158, h_exact e2c32e59). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_80169408(s32 a0) {
+void func_80169408(Unkstruct_8011D030 *a0) {
     Unkstruct_8011D030 *s2 = a0;
-    s32 s1;
+    MATRIX *s1;
     s16 v10[4];   /* sp+0x10 SVECTOR */
     s16 out[4];   /* sp+0x18 SVECTOR */
     s16 m[32];    /* sp+0x20 MATRIX_L48 (+ trailing reserve to 0x60 — matches target frame) */
     if (s2->unk2C.val.s == 0) {
         s32 r = rand();
-        s1 = (u8 *)s2 + 0x38;
+        s1 = &s2->unk38.mat;
         v10[0] = (r & 0x7F) << 5;
-        v10[1] = ((u32)(r & 0x7F00)) >> 3;
+        v10[1] = (u32)(r & 0x7F00) >> 3;
         v10[2] = 0;
         RotMatrixYXZ(v10, m);
-        func_80048EAC((void *)s1, m);
+        func_80048EAC(s1, m);
         v10[0] = 0;
         v10[1] = 0;
         v10[2] = 2;
-        ((void (*)(void *, void *, void *))ApplyMatrixSV)(m, v10, v10);
+        ApplyMatrixSV(m, v10, v10);
         s2->unk10.i.hi.s = v10[0];
         s2->unk14.i.hi.u = v10[1];
         s2->unk18.i.hi.s = v10[2];

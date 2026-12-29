@@ -642,7 +642,7 @@ extern s32 func_80185548(s32);
 extern s32 func_8018567C(s32, s32);
 extern void func_80185A8C(Unkstruct_801202A0 *);
 extern void func_80185BA4(s32);
-extern void func_80185C20(void *);
+extern void func_80185C20(Unkstruct_801202A0 *);
 extern void func_80185FA0(s32);
 extern void func_80186070(s32);
 extern void func_80186184(s32);
@@ -715,6 +715,6 @@ extern void func_8018FE20(s32);
 extern s32 func_801904BC(void *);
 extern s32 func_80190B6C(Unkstruct_801202A0 *);
 extern void func_80190BC4(Unkstruct_801202A0 *);
-extern void func_80190C40(void *);
+extern void func_80190C40(Unkstruct_801202A0 *);
 
 #endif

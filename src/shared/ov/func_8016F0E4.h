@@ -7,7 +7,7 @@ void func_8016F0E4(Unkstruct_80126B58 *p)
     extern u16 ag_PlayerHp_u __asm__("g_PlayerHp");
     p->unk1F8.s = 0;
     p->unk1FC = 0;
-    func_8017196C((s32 *)p, 0);
+    func_8017196C(p, 0);
     func_80147060(p);
     func_801511A8(p);
     if (ag_PlayerHp_u != 0) {

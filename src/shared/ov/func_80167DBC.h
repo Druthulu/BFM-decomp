@@ -1,11 +1,11 @@
 /* func_80167DBC: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
-void func_80167DBC(s32 arg0, s32 arg1, s32 arg2) {
+void func_80167DBC(Unkstruct_80126B58 *arg0, s32 arg1, s32 arg2) {
 
     MATRIX m; Src_80016C28 req;
     u8 *p;
     s16 i;
 
-    guess_SetSegmentMatrixFacingCamera(arg0, ((s16 *)arg1), ((s16 *)arg2), &m);
+    guess_SetSegmentMatrixFacingCamera(arg0, (s16 *)arg1, (s16 *)arg2, &m);
 
     req.unk0.v0.v[3].vz = 0;
     req.unk0.v0.v[2].vz = 0;

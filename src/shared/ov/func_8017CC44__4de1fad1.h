@@ -9,7 +9,7 @@ void func_8017CC44(Unkstruct_8011D030 *a0)
     } else {
         ptr->unk4.s &= 0x7FFFFFFF;
     }
-    if (guess_TickWaitTimer_2((s32)a0)) {
+    if (guess_TickWaitTimer_2(a0)) {
         func_8017DD7C();
         a0->unk2.u += 1;
     }

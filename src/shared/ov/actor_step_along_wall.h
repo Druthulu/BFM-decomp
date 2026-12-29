@@ -13,7 +13,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     out.vx = a0->unk4.i.hi.u;
     out.vy = a0->unk8.i.hi.u + 8;
     out.vz = a0->unkC.i.hi.u;
-    if ((func_80133784(1, &in, (s32)&out) & 0xC000) != 0) {
+    if ((func_80133784(1, &in, &out) & 0xC000) != 0) {
         base = ratan2(D_801152B0.vx, D_801152B4) & 0xFFF;
         ang = ratan2(a0->unk10.val, a0->unk18.val) & 0xFFF;
         d = ang - base;

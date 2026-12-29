@@ -9,9 +9,9 @@ void func_80158AE4(Unkstruct_80126B58 *a0)
     func_80165A20(a0);
     func_80165A78(a0);
     func_8014BF48();
-    guess_ClearStoodOnActor((void *)a0);
+    guess_ClearStoodOnActor(a0);
     func_8014B160(a0);
-    func_80149020((s32 *)a0);
+    func_80149020(a0);
     a0->unk12E = 0;
     a0->unk74 = 0x1000;
     a0->unk72 = 0x1000;
@@ -27,5 +27,5 @@ void func_80158AE4(Unkstruct_80126B58 *a0)
     a0->unkF6 = 0x1000;
     D_80078EC8 = 0;
     a0->unk1C8.s = 0;
-    guess_NextStep((void *)a0);
+    guess_NextStep(a0);
 }

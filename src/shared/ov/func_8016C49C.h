@@ -1,7 +1,7 @@
 /* func_8016C49C: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 /* $v0 at exit: result of guess_AllocSpriteObject or addiu $v0, $zero, 0x5 at ov_SC07_006:0x8016C648 or addiu $v0, $v0, 0x1 at ov_SC07_006:0x8016C71C; no byte-neutral return: `return 0;` moved `beqz s2,<func_8016C49C+0x28c>` at +0x1BC, ov_SC07_006 objdump */
-s32 func_8016C49C(s32 param_1_arg) {
-    Unkstruct_8011D030 *param_1 = ((Unkstruct_8011D030 *)param_1_arg);
+s32 func_8016C49C(Unkstruct_8011D030 *param_1_arg) {
+    Unkstruct_8011D030 *param_1 = param_1_arg;
     Unkstruct_801202A0 *iVar5;
     Unkstruct_801202A0 *iVar6;
     u16 sv[4];
@@ -16,7 +16,7 @@ s32 func_8016C49C(s32 param_1_arg) {
         Unkstruct_8011D030 *psVar3 = (Unkstruct_8011D030 *)&guess_g_SmallObjectPool;
         do {
             if (psVar3 != param_1 && psVar3->unk0 == 0x30) {
-                ((void(*)(void *))guess_FreeSmallObject)(psVar3);
+                guess_FreeSmallObject(psVar3);
             }
             iVar4 = iVar4 + 1;
             psVar3 = psVar3 + 1;
@@ -41,8 +41,8 @@ s32 func_8016C49C(s32 param_1_arg) {
         func_800D23D0(sv);
         sv[0] = 0;
         RotMatrixYXZ(sv, &param_1->unk38.mat);
-        ((void(*)(void *, s32))guess_ZeroMemory)(engData_801A4BF8, 0x620);
-        ((s32(*)(s32, void *, s32, s32, s32, s32, s32))guess_SpawnSmallObject)(0x32, param_1, 0, 0, 0, 0, param_1->unk30.val.s);
+        guess_ZeroMemory(engData_801A4BF8, 0x620);
+        guess_SpawnSmallObject(0x32, param_1, 0, 0, 0, 0, param_1->unk30.val.s);
         sVar1 = 5;
     } else {
         Unkstruct_800B5BD8 *iVar5b = guess_AllocSpriteObject();
@@ -52,22 +52,22 @@ s32 func_8016C49C(s32 param_1_arg) {
         }
         guess_InitObjectKind6(iVar5b, engData_801A4B38);
         iVar5b->head.unk4.u |= 0x50000000;
-        uVar2 = ((int(*)())rand)();
+        uVar2 = rand();
         sv[0] = (uVar2 & 0x7f) * 8 - 0x80;
         sv[1] = ((uVar2 & 0x7f00) >> 4) - 0x400;
         sv[2] = 0;
         RotMatrixYXZ(sv, mat);
-        ((void(*)(void *, void *))func_80048EAC)(&param_1->unk38.mat, mat);
+        func_80048EAC(&param_1->unk38.mat, mat);
         sv[1] = 0;
         sv[0] = 0;
         sv[2] = 0xb;
-        ((void(*)(void *, void *, void *))ApplyMatrixSV)(mat, sv, sv);
+        ApplyMatrixSV(mat, sv, sv);
         param_1->unk10.i.hi.u = sv[0];
         param_1->unk14.i.hi.u = sv[1];
         param_1->unk18.i.hi.u = sv[2];
         param_1->unk20.s = iVar5b;
         param_1->unk1C.s = 8;
-        func_8016CF04((s32)param_1, 0);
+        func_8016CF04(param_1, 0);
         param_1->unk2C.val.s = 0;
         sVar1 = param_1->unk2.u + 1;
     }

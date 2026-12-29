@@ -180,7 +180,7 @@ extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *, SVECTOR *, SVECT
 extern void guess_SetPlayerHit(s32, s32, s32, s32, s32, s32);
 extern Unkstruct_8011DB30 *func_80132EF4(void *, s32);
 extern s32 func_80134510(SVECTOR *);
-extern s32 func_80135888(s32, s32, s32, s32);
+extern s32 func_80135888(Unkstruct_8001C9D0 *, s32, SVECTOR *, SVECTOR *);
 extern void func_8013C9C4(void *);
 extern s32 func_80153BD8(void *);
 extern void func_80153C44(s32, s32, s16);

@@ -519,7 +519,7 @@ extern void func_80184B28(s32, s32, s32);
 extern s32 func_80185704(s32);
 extern Rot1CDC func_80185730(s32, s32);
 extern s32 func_80185800(Unkstruct_801202A0 *);
-extern void func_80185840(void *);
+extern void func_80185840(Unkstruct_801202A0 *);
 extern s32 func_801858AC(s32);
 extern void func_80185CC8(Unkstruct_801202A0 *);
 extern void func_80185D00(s32);

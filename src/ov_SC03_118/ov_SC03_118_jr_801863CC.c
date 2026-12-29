@@ -1346,7 +1346,7 @@ void func_80188C8C(s32 arg0)
         goto close;
     }
 
-    ((Unkstruct_801202A0 *)s0)->unk10A.h = 1;
+    ((Unkstruct_801202A0 *)s0)->unk100.w.unk10A.h = 1;
     w = func_800291DC(10);
     if (w & 0x100) {
         goto fieldset;
@@ -1367,7 +1367,7 @@ fieldset:
     ((Unkstruct_801202A0 *)s0)->unk4.i.hi.u = 0x10BD;
     CAST_ALIAS(s16, s0, 0xA) = -0x282;
     CAST_ALIAS(s16, s0, 0xE) = -0x374;
-    ((Unkstruct_801202A0 *)s0)->unk10A.h = 0;
+    ((Unkstruct_801202A0 *)s0)->unk100.w.unk10A.h = 0;
 
 join:
     t = *(u16 *)(s1 + 0xA3D8);
@@ -1454,7 +1454,7 @@ void func_80188FB0(void *param_1) {
     s16 state;
     s32 ret;
 
-    state = ((Unkstruct_801202A0 *)param_1)->unk10A.h;
+    state = ((Unkstruct_801202A0 *)param_1)->unk100.w.unk10A.h;
 
     switch (state) {
     case 0:
@@ -1466,14 +1466,14 @@ void func_80188FB0(void *param_1) {
             func_801746DC();
             ret = func_8012B8A4((s16 *)param_1);
             *(s16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12) = (s16)ret;
-            ((Unkstruct_801202A0 *)param_1)->unk10A.h = 2;
+            ((Unkstruct_801202A0 *)param_1)->unk100.w.unk10A.h = 2;
             func_80029514(0x1D1);
         }
         break;
     case 2:
         if (func_801789AC(param_1) == 1) {
             func_80178D18(param_1);
-            ((Unkstruct_801202A0 *)param_1)->unk10A.h = 0;
+            ((Unkstruct_801202A0 *)param_1)->unk100.w.unk10A.h = 0;
         }
         break;
     }

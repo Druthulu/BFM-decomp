@@ -9,13 +9,13 @@ void func_8012FCC4(Unkstruct_801202A0 *param_1) {
         return;
     }
     if (v1 & 1) {
-        ((void (*)(void *, int))func_80131E00)(param_1, 1);
+        func_80131E00(param_1, 1);
         return;
     }
     if (param_1->unkB4 & 0x100) {
         func_80131B14(param_1);
         if (param_1->unk76 <= 0) {
-            ((void (*)(void *, int))func_80131E00)(param_1, 0xC);
+            func_80131E00(param_1, 0xC);
             return;
         }
         if (guess_StartActorSequenceById(param_1, 4) != 0) {

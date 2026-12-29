@@ -21,6 +21,6 @@ s32 func_8012C0EC(Unkstruct_801202A0 *a0) {
             p->unkA.u = p->unkA.u & 0x7FFF;
         }
     }
-    guess_FreeActor((void *)a0);
+    guess_FreeActor(a0);
     return 1;
 }

@@ -4148,7 +4148,7 @@ void func_801867AC(s32 a0) {
     }
 }
 
-s32 aF801869C0(s32 param_1) __asm__("func_801869C0");
+s32 aF801869C0(Unkstruct_801202A0 *param_1) __asm__("func_801869C0");
 
 #define SHARED_FN aF801869C0
 #include "../shared/ov/cls_b9f76fb1fade.h"

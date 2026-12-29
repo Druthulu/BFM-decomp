@@ -492,7 +492,7 @@ extern void func_80183F60(VECTOR *, s32);
 extern s32 func_80184B80(s32);
 extern Rot1CDC func_80184BAC(s32, s32);
 extern s32 func_80184C7C(Unkstruct_801202A0 *);
-extern void func_80184CBC(void *);
+extern void func_80184CBC(Unkstruct_801202A0 *);
 extern s32 func_80184D28(s32);
 extern void func_80185144(Unkstruct_801202A0 *);
 extern void func_8018517C(void *);

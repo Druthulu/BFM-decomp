@@ -165,13 +165,13 @@ L63C:
     }
     {
         u8 *arg = engData_80182328[cach->unk4A];
-        u32 *p = &st->unk18[(s16)param_1][45].tag;
+        Sp_80175DA8 *p = (Sp_80175DA8 *)(&st->unk18[(s16)param_1][45].tag);
         guess_SjisToGlyphCodes(arg, (s16 *)buf);
-        p = func_80178298((Sp_80175DA8 *)p, buf,
+        p = (Sp_80175DA8 *)(func_80178298(p, buf,
                           st->unk14 + 0x39,
-                          st->unk16 + 0x5B);
+                          st->unk16 + 0x5B));
         func_8005A600((s32)p, 0, 0, 0x15, 0);
-        *p = ((u32)((u8 *)p - 0x14) & 0xffffff) | 0x2000000;
-        st->unk20[(s16)param_1] = p;
+        p->tag = ((u32)(p - 1) & 0xffffff) | 0x2000000;
+        st->unk20[(s16)param_1] = &p->tag;
     }
 }

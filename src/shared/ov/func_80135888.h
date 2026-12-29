@@ -1,18 +1,18 @@
 /* func_80135888: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
-s32 func_80135888(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 func_80135888(Unkstruct_8001C9D0 *arg0, s32 arg1, SVECTOR *arg2, SVECTOR *arg3) {
     s32 pad_[8];
     void **sp;
     s32 p1;
     s32 mode;
     s32 p0;
     s32 base;
-    s32 p3;
+    SVECTOR *p3;
 
-    p0 = arg0;
+    p0 = (s32)arg0;
     p1 = arg1;
     p3 = arg3;
 
-    switch (func_80135480((Unkstruct_8001C9D0 *)arg0, arg1, (Vec3s *)arg2, (Vec3s *)arg3)) {
+    switch (func_80135480(arg0, arg1, arg2, arg3)) {
     case 0:
         return 0;
     case 1:

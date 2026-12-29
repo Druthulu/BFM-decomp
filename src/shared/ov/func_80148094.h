@@ -14,7 +14,7 @@ void func_80148094(Unkstruct_80126B58 *param_1, short *param_2, int *param_3) {
         t1 = ratan2(-(int)param_2[2], -(int)*param_2) + 0x400;
         bp = (s32)buf;
         func_80013F3C(bp);
-        func_80012558(bp, (s32)s4->unk10.m.vy);
+        func_80012558(bp, s4->unk10.m.vy);
         ApplyMatrixLV(bp, (u8 *)param_1 + 0x24, out);
         sVar1 = (s16)func_80012A60((s16)t1, (s16)(ratan2(out[2], out[0]) + 0x400));
         out[0] = param_1->unk24.val;
@@ -24,7 +24,7 @@ void func_80148094(Unkstruct_80126B58 *param_1, short *param_2, int *param_3) {
         {
             int q = csqrt((int)*param_2 * (int)*param_2 + (int)param_2[2] * (int)param_2[2]);
             if (q < 0) q += 0x3f;
-            fac = ratan2((int)param_2[1], q >> 6);
+            fac = ratan2(param_2[1], q >> 6);
         }
         if (sVar1 < 0x200) {
             if (out[0] == out[2]) {

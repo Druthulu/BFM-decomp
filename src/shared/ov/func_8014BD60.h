@@ -5,7 +5,7 @@ void func_8014BD60(void *param_1, s32 param_2)
 {
   int new_var;
   int v1;
-  v1 = (int) ((u16) D_80078EB8);
+  v1 = (u16) D_80078EB8;
   if (v1 < param_2)
   {
     D_80078EB8 = 0;

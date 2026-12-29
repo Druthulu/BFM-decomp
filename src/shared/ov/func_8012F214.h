@@ -8,5 +8,5 @@ void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, SVECTOR *a1, SVECTOR 
     s32 buf[2];
     SetRotMatrix(p);
     SetTransMatrix(p);
-    RotTransSV((s32)a1, a2, buf);
+    RotTransSV(a1, a2, buf);
 }

@@ -6,7 +6,7 @@ void func_8015C030(Unkstruct_80126B58 *a0, Vec3s *a1)
     a0->unk238.val = 0x80000;
     a0->unk234.val = t;
     a0->unk23C = a1->z << 7;
-    guess_SetAnim((s32)a0, 0x11);
+    guess_SetAnim(a0, 0x11);
     func_801553A8(a0);
-    guess_NextStep((void *)a0);
+    guess_NextStep(a0);
 }

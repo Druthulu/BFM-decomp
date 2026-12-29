@@ -5,5 +5,5 @@ s32 func_8012D624(Unkstruct_801202A0 *a0, s32 arg1, s32 arg2) {
     sp[0] = a0->unk4.i.hi.u;
     sp[1] = a0->unk8.i.hi.u;
     sp[2] = a0->unkC.i.hi.u;
-    return KR_AS(int, func_8012D664)((void *)sp);
+    return KR_AS(int, func_8012D664)(sp);
 }

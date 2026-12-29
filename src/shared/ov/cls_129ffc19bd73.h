@@ -9,7 +9,7 @@ void SHARED_FN(Unkstruct_801202A0 *param_1) {
     if (guess_TickWaitTimer(param_1) == 0) {
         return;
     }
-    guess_CopyVec3HighHalves((u8 *)param_1 + 4, (s32 *)delta);
+    guess_CopyVec3HighHalves(&param_1->unk4, (s32 *)delta);
     if (param_1->unkDC.val != 0) {
         t = rand() % 352;
         d = t;
@@ -25,10 +25,10 @@ void SHARED_FN(Unkstruct_801202A0 *param_1) {
         }
         delta[2] += d;
     }
-    obj = (Unkstruct_8011DB30 *)((s32)func_801290DC(0x27, (u8 *)delta));
+    obj = (Unkstruct_8011DB30 *)(func_801290DC(0x27, (u8 *)delta));
     if (obj == 0) {
         return;
     }
-    guess_SetWaitTimer((s32 *)param_1, (rand() & 0x7F) + 0x60);
+    guess_SetWaitTimer(param_1, (rand() & 0x7F) + 0x60);
     obj->unk2C.i.hi.u = (u16)param_1->unkFC.h;
 }

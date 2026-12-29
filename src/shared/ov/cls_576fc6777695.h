@@ -3,18 +3,18 @@
  * rank 1 src/ov_SC03_029/ov_SC03_029_jr_80186A34.c:3522 rejected by type_census --check */
 s32 SHARED_FN(Unkstruct_801202A0 *a0)
 {
-    short in[4];
-    short out[4];
-    s32 pa, pb;
+    SVECTOR in;
+    SVECTOR out;
+    s32 pa; SVECTOR *pb;
 
-    in[0] = a0->unk4.i.hi.u;
-    in[1] = a0->unk8.i.hi.u;
-    in[2] = a0->unkC.i.hi.u;
-    pa = (s32)in;
-    pb = (s32)out;
-    __builtin_memcpy((void *)pb, (void *)pa, 8);
-    out[1] += 8;
-    if (func_80133784(1, in, pb) & 0x2000) {
+    in.vx = a0->unk4.i.hi.u;
+    in.vy = a0->unk8.i.hi.u;
+    in.vz = a0->unkC.i.hi.u;
+    pa = (s32)&in;
+    pb = &out;
+    __builtin_memcpy(pb, (void *)pa, 8);
+    out.vy += 8;
+    if (func_80133784(1, &in, pb) & 0x2000) {
         return 1;
     }
     return 0;

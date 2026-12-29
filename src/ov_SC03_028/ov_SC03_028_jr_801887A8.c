@@ -17,7 +17,7 @@ void func_801887A8(s32 param_1)
 {
     s32 v0;
 
-    switch (((Unkstruct_801202A0 *)param_1)->unkF8.val) {
+    switch (((Unkstruct_801202A0 *)param_1)->extC.w.unkF8.val) {
     case 1:
         ((Unkstruct_801202A0 *)param_1)->unkDC.val ^= 1;
         break;
@@ -44,7 +44,7 @@ void func_801887A8(s32 param_1)
         break;
     case 9:
         func_800D0C48(1);
-        ((Unkstruct_801202A0 *)param_1)->unkF8.val = 0;
+        ((Unkstruct_801202A0 *)param_1)->extC.w.unkF8.val = 0;
         return;
     case 10:
         v0 = 7;
@@ -57,7 +57,7 @@ void func_801887A8(s32 param_1)
         ((Unkstruct_801202A0 *)param_1)->extC.kSC03_028_80184A40.unkE4 = v0;
         ((Unkstruct_801202A0 *)param_1)->extC.kSC03_028_80184A40.unkE8 = v0;
     }
-    ((Unkstruct_801202A0 *)param_1)->unkF8.val = 0;
+    ((Unkstruct_801202A0 *)param_1)->extC.w.unkF8.val = 0;
 }
 
 
@@ -574,7 +574,7 @@ void func_8018966C(void *a0)
         ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)a0)->unk20.p)->head.unk2C.u |= 0x10;
         *(s32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x4) = 0x01000000;
         ((Unkstruct_801202A0 *)a0)->unk1C = 0x20;
-        ((Unkstruct_801202A0 *)a0)->unk10A.h = 0x5;
+        ((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h = 0x5;
     }
 }
 
@@ -714,7 +714,7 @@ void func_80189AF4(void *a0)
         ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)a0)->unk20.p)->head.unk2C.u |= 0x10;
         *(s32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x4) = 0x01000000;
         ((Unkstruct_801202A0 *)a0)->unk1C = 0x20;
-        ((Unkstruct_801202A0 *)a0)->unk10A.h = 0x5;
+        ((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h = 0x5;
     }
 }
 
@@ -854,7 +854,7 @@ void func_80189F7C(void *a0)
         ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)a0)->unk20.p)->head.unk2C.u |= 0x10;
         *(s32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x4) = 0x01000000;
         ((Unkstruct_801202A0 *)a0)->unk1C = 0x20;
-        ((Unkstruct_801202A0 *)a0)->unk10A.h = 0x5;
+        ((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h = 0x5;
     }
 }
 
@@ -983,7 +983,7 @@ void func_8018A404(void *a0)
         ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)a0)->unk20.p)->head.unk2C.u |= 0x10;
         *(s32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x4) = 0x01000000;
         ((Unkstruct_801202A0 *)a0)->unk1C = 0x20;
-        ((Unkstruct_801202A0 *)a0)->unk10A.h = 0x5;
+        ((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h = 0x5;
     }
 }
 

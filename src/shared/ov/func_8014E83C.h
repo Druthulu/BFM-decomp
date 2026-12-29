@@ -1,17 +1,17 @@
 /* func_8014E83C — shared body (overlay slot 0x80128158, h_exact 37b0c830). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-s32 func_8014E83C(Unkstruct_80126B58 *arg0, s16 * arg1, s16 * arg2)
+s32 func_8014E83C(Unkstruct_80126B58 *arg0, SVECTOR *arg1, SVECTOR *arg2)
 {
     Unkstruct_801202A0 *p;  /* $s1 */
     u8 *end;
     s32 t;
     p = guess_g_ObjectTable;
-    if ((u32)p < (u32)((u8 *)p + 0x6480)) {
+    if ((u32)p < (u32)(p + 96)) {
         end = (u8 *)p + 0x6480;
         do {
             if (p->unk0 != 0 && (p->unk5C.h.unk5C & 0x20) &&
                 (t = p->unk58, t != 0) &&
-                func_80135888(p->unk20.val, t, arg1, arg2) != 0) {
+                func_80135888(p->unk20.m, t, arg1, arg2) != 0) {
                 arg0->unk180 = p;
                 arg0->unk4.i.hi.u = p->unk4.i.hi.u;
                 arg0->unk8.i.hi.u = p->unk8.i.hi.u;

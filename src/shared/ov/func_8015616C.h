@@ -16,10 +16,10 @@ u32 func_8015616C(s32 param_1, u16 param_2) {
     uVar7 = p[5];
     base = uVar1 & 0xFFF;
     if (uVar1 & 0x4000) {
-        uVar12 = func_80029B4C(base, (s32)(s16)uVar2)
-               + func_80029BC8((s32)(s16)uVar3, (s32)(s16)uVar4);
+        uVar12 = func_80029B4C(base, (s16)uVar2)
+               + func_80029BC8((s16)uVar3, (s16)uVar4);
     } else if (uVar1 & 0x2000) {
-        uVar12 = func_80029C44(base, (s32)(s16)uVar2);
+        uVar12 = func_80029C44(base, (s16)uVar2);
     } else {
         uVar12 = base + rand() % (uVar2 + 1);
     }

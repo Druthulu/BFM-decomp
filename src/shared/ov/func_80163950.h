@@ -6,16 +6,16 @@ s32 func_80163950(Ent_80164930_80164930 *a0) {
     SVECTOR sp10;
     SVECTOR sp18;
     Unkstruct_801202A0 *p;
-    guess_CopyVec3HighHalves((u8 *)a0 + 4, ((s32 *)&sp10));
-    guess_CopyVec3HighHalves((u8 *)a0 + 4, &sp18);
+    guess_CopyVec3HighHalves(&a0->unk4, &sp10);
+    guess_CopyVec3HighHalves(&a0->unk4, &sp18);
     sp10.vy = sp10.vy - 0x20;
     sp18.vy = sp18.vy + 0x8;
     for (p = guess_g_ObjectTable; (s32)p < guess_g_ObjectTable + 0x60; p += 1) {
         if (p->unk0 == 0) continue;
         if ((p->unk5C.h.unk5C & 0x400) == 0) continue;
         if (p->unk58 == 0) continue;
-        if (func_80135A4C(p->unk20.m, p->unk58, ((s32 *)&sp10), (s32)&sp18) != 0) {
-            func_80015954((s32)&sp18, (u8 *)a0 + 4);
+        if (func_80135A4C(p->unk20.m, p->unk58, &sp10, &sp18) != 0) {
+            func_80015954(&sp18, (u8 *)a0 + 4);
             return 1;
         }
     }

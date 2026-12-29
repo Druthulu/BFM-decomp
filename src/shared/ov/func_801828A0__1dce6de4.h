@@ -5,10 +5,10 @@ void func_801828A0(Unkstruct_8011D030 *a0)
     Ent_80164930_80164930 *obj;
     s16 v;
     v = a0->unk10.i.hi.u - 0x100;
-    obj = (Ent_80164930_80164930 *)((void *)a0->unk34.e);
+    obj = a0->unk34.e;
     a0->unk10.i.hi.s = v;
     if (v > 0) {
-        ((void (*)(void *))func_80182348)(a0);
+        func_80182348(a0);
     } else {
         obj->unk64.s = 0x1000;
         obj->unk62.s = 0x1000;

@@ -4,7 +4,7 @@ s32 SHARED_FN(Unkstruct_801202A0 *a0)
     Unkstruct_801202A0 *ptr;
     u16 st;
 
-    ptr = (Unkstruct_801202A0 *)a0->unk64;
+    ptr = a0->unk64;
     st = ptr->unk2;
     if (st != 3) {
         return 0;

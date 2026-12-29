@@ -5,9 +5,9 @@ void func_80160BB4(Unkstruct_80126B58 *a0) {
     a0->unk44.s |= 0x80;
     func_801553A8(a0);
     func_80155440(a0);
-    guess_SetAnim((s32)a0, 0x26);
-    guess_SetTexAnim((s32)a0, 0x1E);
-    v1 = (s32 *)a0->unk20.h;
+    guess_SetAnim(a0, 0x26);
+    guess_SetTexAnim(a0, 0x1E);
+    v1 = a0->unk20.h;
     a0->unk234.val = 0;
     v1->unk10.m.vx = 0xFE9;
     a0->unk238.val = 0;

@@ -14,7 +14,7 @@ void func_8017EB4C(Unkstruct_80126B58 *a0)
             temp = s0->unkBA;
             s0->unk198 = result;
             s0->unkB8.u = temp;
-            func_80171990((u8 *)s0);
+            func_80171990(s0);
         }
     }
 }

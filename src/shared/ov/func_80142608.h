@@ -22,10 +22,10 @@ void func_80142608(Unkstruct_801202A0 *param_1)
             goto ad50;
         }
     }
-    ((void (*)(void *))guess_FreeActorDuringSpawn)(param_1);
+    guess_FreeActorDuringSpawn(param_1);
     return;
 ad50:
     param_1->unk98 = 0;
     param_1->unk90 = 0;
-    ((void (*)(void *))func_8012AD50)(param_1);
+    func_8012AD50(param_1);
 }

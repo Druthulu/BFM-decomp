@@ -15,6 +15,6 @@ void func_8013A0A4(struct S8013A0A4 *a0) {
             a0->field_4 = 2;
         }
     }
-    func_80139A8C((s32)a0);
-    func_80139B18((s32)a0);
+    func_80139A8C(a0);
+    func_80139B18(a0);
 }

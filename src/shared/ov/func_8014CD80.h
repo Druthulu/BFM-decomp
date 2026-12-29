@@ -1,12 +1,12 @@
 /* func_8014CD80 — shared body (overlay slot 0x80128158, h_exact 4da9c2da). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-int func_8014CD80(Unkstruct_80126B58 *param_1, u16 *param_2, u16 *param_3)
+int func_8014CD80(Unkstruct_80126B58 *param_1, SVECTOR *param_2, SVECTOR *param_3)
 {
     Unkstruct_801202A0 *psVar4;
     int iVar3;
     u16 uVar1, uVar12, uVar13;
     u16 uVar2;
-    psVar4 = ((short *)param_1->unk174);
+    psVar4 = param_1->unk174;
     if (psVar4->unk0 == 0) goto LAB_ce00;
     if (((psVar4->unk5C.h.unk5C & 0x400) == 0) ||
         (psVar4->unk58 == 0) ||
@@ -18,25 +18,25 @@ LAB_ce00:
         param_1->unk174 = 0;
         return 0;
     }
-    *param_2 = param_1->unk98.u.vx;
-    param_2[1] = param_1->unk98.u.vy - 3;
-    param_2[2] = param_1->unk98.u.vz;
+    param_2->vx = param_1->unk98.u.vx;
+    param_2->vy = param_1->unk98.u.vy - 3;
+    param_2->vz = param_1->unk98.u.vz;
     if ((psVar4->unk5C.h.unk5C & 8) != 0) {
-        param_3[1] = param_2[1] + 0xc;
+        param_3->vy = (u16)param_2->vy + 0xc;
         iVar3 = func_80135A4C(psVar4->unk20.m,
                               psVar4->unk58, param_2, param_3);
         if (iVar3 == 0) goto LAB_cec4;
-        uVar1 = param_3[0];
+        uVar1 = (u16)param_3->vx;
         param_1->unk78.i.lo = uVar1;
         param_1->unk4.i.hi.u = uVar1;
-        uVar12 = param_3[1];
+        uVar12 = (u16)param_3->vy;
         param_1->unk78.i.hi = uVar12;
         param_1->unk8.i.hi.u = uVar12;
-        uVar13 = param_3[2];
+        uVar13 = (u16)param_3->vz;
         param_1->unk7C.u = uVar13;
         param_1->unkC.i.hi.u = uVar13;
     } else {
-        iVar3 = func_80135888(psVar4->unk20.val,
+        iVar3 = func_80135888(psVar4->unk20.m,
                               psVar4->unk58, param_2, param_3);
     }
     if (iVar3 != 0) goto LAB_ced0;

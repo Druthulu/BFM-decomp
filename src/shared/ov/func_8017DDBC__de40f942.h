@@ -6,7 +6,7 @@ void func_8017DDBC(Unkstruct_80126B58 *param_1)
         guess_CloseTextWindow(param_1->unk198);
         { s32 *q = &param_1->unk198; *q = 0; }
         { s32 *q = &param_1->unk200; *q = 0x60; }
-        func_8017D9C8((s32)D_80126B3C);
-        ((void (*)(void *))func_80171A1C)(param_1);
+        func_8017D9C8(D_80126B3C);
+        func_80171A1C(param_1);
     }
 }

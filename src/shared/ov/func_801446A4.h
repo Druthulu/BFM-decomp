@@ -7,18 +7,18 @@ void func_801446A4(int param_1)
     int param_12;
     param_12 = param_1;
     s1 = param_12;
-    iVar1 = ((int (*)(void))guess_AllocSpriteObjectHigh)();
+    iVar1 = guess_AllocSpriteObjectHigh();
     if (iVar1 == 0) {
-        ((void (*)(void *))guess_FreeActorDuringSpawn)(s1);
+        guess_FreeActorDuringSpawn(s1);
     } else {
         s1->unkCC.val = (s32)iVar1;
-        ((void (*)(void *, int, int, int))func_8001CC3C)(iVar1, 0, 0, 0);
+        func_8001CC3C(iVar1, 0, 0, 0);
         iVar1->head.unk20.s = (int)&D_800D387C;
         iVar1->head.unk24.b.unk27.u = 0x9c;
         iVar1->head.unk18.w.unk1A.s = 0x3000;
         iVar1->head.unk18.w.unk18.s = 0x3000;
         iVar1->head.unk4.u = iVar1->head.unk4.u | 0x50000000;
-        guess_StartPairSequence(&iVar1->head, (u8 *)s1 + 0xd0, (int)&D_800D3888);
+        guess_StartPairSequence(&iVar1->head, &s1->unkD0.seq, (int)&D_800D3888);
         iVar1->head.unk8.w.unk8.s = s1->unk4.i.hi.u;
         iVar1->head.unk8.w.unkA.s = s1->unk8.i.hi.u;
         iVar1->head.unk8.w.unkC.s = s1->unkC.i.hi.u;

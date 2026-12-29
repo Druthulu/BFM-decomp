@@ -3675,11 +3675,11 @@ void func_80183560(s32 a0) {
     ((Unkstruct_80183560 *)a0)->extC.kSC02_041_801834B4.unkF0 = (((Unkstruct_80183560 *)a0)->unk100.h + ((Unkstruct_80183560 *)a0)->unkE0.i.lo) >> 1;
     ((Unkstruct_80183560 *)a0)->extC.kSC02_041_801834B4.unkF4 = (((Unkstruct_80183560 *)a0)->unk100.kSC02_041_801834B4.unk104 + ((Unkstruct_80183560 *)a0)->extC.kSC02_041_801834B4.unkE4) >> 1;
     ((Unkstruct_80183560 *)a0)->extC.kSC02_041_801834B4.unkF6 = (((Unkstruct_80183560 *)a0)->unk100.kSC02_041_801834B4.unk106 + ((Unkstruct_80183560 *)a0)->extC.kSC02_041_801834B4.unkE6) >> 1;
-    ((Unkstruct_80183560 *)a0)->unkF8.i.lo = (((Unkstruct_80183560 *)a0)->unk100.kSC02_041_801834B4.unk108 + ((Unkstruct_80183560 *)a0)->extC.kSC02_041_801834B4.unkE8) >> 1;
+    ((Unkstruct_80183560 *)a0)->extC.w.unkF8.i.lo = (((Unkstruct_80183560 *)a0)->unk100.kSC02_041_801834B4.unk108 + ((Unkstruct_80183560 *)a0)->extC.kSC02_041_801834B4.unkE8) >> 1;
 
     ((Unkstruct_80183560 *)a0)->extC.kSC02_041_801834B4.unkEC = ((Unkstruct_80183560 *)a0)->extC.kSC02_041_801834B4.unkEC - ((Unkstruct_80183560 *)a0)->extC.kSC02_041_801834B4.unkF4;
     ((Unkstruct_80183560 *)a0)->extC.kSC02_041_801834B4.unkEE = ((Unkstruct_80183560 *)a0)->extC.kSC02_041_801834B4.unkEE - ((Unkstruct_80183560 *)a0)->extC.kSC02_041_801834B4.unkF6;
-    ((Unkstruct_80183560 *)a0)->extC.kSC02_041_801834B4.unkF0 = ((Unkstruct_80183560 *)a0)->extC.kSC02_041_801834B4.unkF0 - ((Unkstruct_80183560 *)a0)->unkF8.i.lo;
+    ((Unkstruct_80183560 *)a0)->extC.kSC02_041_801834B4.unkF0 = ((Unkstruct_80183560 *)a0)->extC.kSC02_041_801834B4.unkF0 - ((Unkstruct_80183560 *)a0)->extC.w.unkF8.i.lo;
 
     v = (s16 *)(a0 + 0xEC);
     VectorNormalSS(v, v);
@@ -3691,7 +3691,7 @@ void func_80183560(s32 a0) {
 
     ((Unkstruct_80183560 *)a0)->extC.kSC02_041_801834B4.unkEC = ((Unkstruct_80183560 *)a0)->extC.kSC02_041_801834B4.unkF4 + ((Unkstruct_80183560 *)a0)->extC.kSC02_041_801834B4.unkEC / d;
     ((Unkstruct_80183560 *)a0)->extC.kSC02_041_801834B4.unkEE = ((Unkstruct_80183560 *)a0)->extC.kSC02_041_801834B4.unkF6 + ((Unkstruct_80183560 *)a0)->extC.kSC02_041_801834B4.unkEE / d;
-    ((Unkstruct_80183560 *)a0)->extC.kSC02_041_801834B4.unkF0 = ((Unkstruct_80183560 *)a0)->unkF8.i.lo + ((Unkstruct_80183560 *)a0)->extC.kSC02_041_801834B4.unkF0 / d;
+    ((Unkstruct_80183560 *)a0)->extC.kSC02_041_801834B4.unkF0 = ((Unkstruct_80183560 *)a0)->extC.w.unkF8.i.lo + ((Unkstruct_80183560 *)a0)->extC.kSC02_041_801834B4.unkF0 / d;
 }
 
 void func_80183770(s32 a0) {
@@ -4028,7 +4028,7 @@ skip_update:
 
 void func_80183D78(s32 a0, void *a1, s32 a2)
 {
-    extern void func_8018428C(s32 a0, Rec_801AD1B8 *a1, s32 a2, MATRIX *a3);
+    extern void func_8018428C(Unkstruct_801202A0 *a0, Rec_801AD1B8 *a1, s32 a2, MATRIX *a3);
     MATRIX m;               /* sp+0x10 */
     Src_80016C28 pkt;
     s32 tail[1]; /* T21.c18: frame tail of the 0x38 request (never touched) */       /* sp+0x30 */
@@ -4122,7 +4122,7 @@ void func_80183FE0(s32 a0, s32 a1, s32 a2)
 
          /* 0x34 */
 
-    extern void func_8018428C(s32 a0, Rec_801AD1B8 *a1, s32 a2, void *a3);
+    extern void func_8018428C(Unkstruct_801202A0 *a0, Rec_801AD1B8 *a1, s32 a2, MATRIX *a3);
 
     u8 mtx[0x20];
     Prim_80183FE0 p;
@@ -4282,7 +4282,7 @@ void func_801846E8(s32 a0) {
         u = ((Unkstruct_801202A0 *)a0)->unk64->unk36;
         ((Unkstruct_801202A0 *)a0)->unk1C = 0x180;
         ((Unkstruct_801202A0 *)a0)->unk2 = v;
-        ((Unkstruct_801202A0 *)a0)->unk10A.h = u;
+        ((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h = u;
         guess_RequestSound(0xAA0, 0);
     }
 }
@@ -4302,7 +4302,7 @@ void func_801847E4(s32 arg0) {
     u16 w;
 
     p = ((Unkstruct_801202A0 *)arg0)->unk64;
-    if (((Unkstruct_801202A0 *)arg0)->unk10A.h == *(s16 *)(p + 0x36) && *(s16 *)(p + 0x76) > 0) {
+    if (((Unkstruct_801202A0 *)arg0)->unk100.w.unk10A.h == *(s16 *)(p + 0x36) && *(s16 *)(p + 0x76) > 0) {
         if (((Unkstruct_801202A0 *)arg0)->unk1C == (((Unkstruct_801202A0 *)arg0)->unk1C / 0x30) * 0x30 &&
             *(u8 *)(p + 0xC1) == 0) {
             *(s16 *)(p + 0x60) = 0xA;

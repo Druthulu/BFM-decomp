@@ -19,8 +19,8 @@ void func_80181934(void)
     guess_g_MainCameraRefOffsetTargetX = 0;
     guess_g_MainCameraRefOffsetTargetZ = 0x400;
     D_801274E8 = v1;
-    func_8012A094((s32)((u8 *)guess_g_MainCamera));
-    guess_SetMainCameraHandler((s32)func_80181D2C, 2);
+    func_8012A094(guess_g_MainCamera);
+    guess_SetMainCameraHandler(func_80181D2C, 2);
     guess_UpdateCamera();
     aBgLayers[0].unkC = 0xFFB0;
     D_800B9ABA[0] = (s16)0x74;

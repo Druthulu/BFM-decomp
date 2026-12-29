@@ -11,7 +11,7 @@ void func_80130974(Unkstruct_801202A0 *param_1) {
                 param_1->unk20.h->unk18.w.unk1C.u + 0x400;
         }
         if (guess_TickWaitTimer(param_1) != 0) {
-            ((void (*)(void *))func_80166244)(param_1);
+            func_80166244(param_1);
             func_801319E0(param_1);
             return;
         }

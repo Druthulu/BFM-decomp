@@ -7,7 +7,7 @@ void func_801372B0(void) {
     Svec_801372B0 in;
     Svec_801372B0 out;
     GsLINE prim;
-    register u8 *mat __asm__("$23") = ((u8 *)guess_g_RenderWork);            /* $s7 = base; +0x18 after branch */  // !FAKE: pin $23 — NEEDED DIFFERS (P36 rung B headers1) wall:greg-priority
+    register u8 *mat __asm__("$23") = (u8 *)guess_g_RenderWork;            /* $s7 = base; +0x18 after branch */  // !FAKE: pin $23 — NEEDED DIFFERS (P36 rung B headers1) wall:greg-priority
     s32 white;                       /* $s3, assigned lazily in-if */
     s16 ax;                          /* $s0 = out.vx+0x7B */
     s16 ay;                          /* $s1 = out.vx+0x75 */
@@ -73,7 +73,7 @@ void func_801372B0(void) {
         }
         in.vy = in.vy + 6;
         ApplyMatrixSV(mat, &in, &out);
-        aF80137030((s32)(s16)(out.vx + 0x78), (s32)(s16)(out.vy - 0x5A));
+        aF80137030((s16)(out.vx + 0x78), (s16)(out.vy - 0x5A));
         /* --- corner 3: +Z axis, white line + sibling 178 --- */
         in.vy = 0;
         in.vz = 0x10;
@@ -91,7 +91,7 @@ void func_801372B0(void) {
         }
         in.vz = in.vz + 6;
         ApplyMatrixSV(mat, &in, &out);
-        func_80137178((s32)(s16)(out.vx + 0x78), (s32)(s16)(out.vy - 0x5A));
+        func_80137178((s16)(out.vx + 0x78), (s16)(out.vy - 0x5A));
     }
     return;
 }

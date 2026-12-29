@@ -413,16 +413,16 @@ void func_8017DA30(s32 a0) {
         v1 = ((Unkstruct_801202A0 *)a0)->unk90;
         if (v1 == (s32)&D_80182908) {
             guess_StartActorSequence(a0, &D_80182A60);
-            ((Unkstruct_801202A0 *)a0)->unkF8.val = 0;
+            ((Unkstruct_801202A0 *)a0)->extC.w.unkF8.val = 0;
         } else if (v1 == (s32)&D_80182BD0) {
             guess_StartActorSequence(a0, &D_80182C58);
-            ((Unkstruct_801202A0 *)a0)->unkF8.val = 0;
+            ((Unkstruct_801202A0 *)a0)->extC.w.unkF8.val = 0;
             guess_AllocRenderWorkRecord((s32)D_801A1F84);
         } else if (v1 != (s32)&D_80182C58) {
             goto e58_chk;
         } else {
             guess_StartActorSequence(a0, &D_80182E58);
-            ((Unkstruct_801202A0 *)a0)->unkF8.val = 0;
+            ((Unkstruct_801202A0 *)a0)->extC.w.unkF8.val = 0;
         }
     }
     if ((((Unkstruct_801202A0 *)a0)->unk90 != (s32)&D_80182C58)) {
@@ -450,7 +450,7 @@ void func_8017DB74(s32 a0) {
 
     if ((u32)s0[0x90 / 4] == (u32)D_80182F88 && ((Unkstruct_801202A0 *)s0)->unk98 == 0) {
         guess_StartActorSequence((s32)s0, D_80183050);
-        ((Unkstruct_801202A0 *)s0)->unkF8.val = 0;
+        ((Unkstruct_801202A0 *)s0)->extC.w.unkF8.val = 0;
     }
 
     if (((Unkstruct_801202A0 *)s0)->unk1C == 0) {

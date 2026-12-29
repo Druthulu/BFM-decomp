@@ -539,11 +539,11 @@ void func_8017F324(s32 arg0) {
             return;
         }
     }
-    if (((Unkstruct_801202A0 *)arg0)->unk10A.h != 0) {
+    if (((Unkstruct_801202A0 *)arg0)->unk100.w.unk10A.h != 0) {
         ((Unkstruct_801202A0 *)arg0)->unk8.i.hi.u -= 2;
         ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u ^= 2;
         if (CAST_SIGN(s16, arg0, 0x8A) - CAST_SIGN(s16, arg0, 0xA) >= 0xE1) {
-            ((Unkstruct_801202A0 *)arg0)->unk10A.h = 0;
+            ((Unkstruct_801202A0 *)arg0)->unk100.w.unk10A.h = 0;
             *(u32 *)(((Unkstruct_801202A0 *)arg0)->unk20.p + 4) |= 0x80000000;
             guess_RequestSound(4, 0xB1D);
         }
@@ -950,7 +950,7 @@ void func_80180020(s32 a0) {
     Unkstruct_8011DB30 *p;
     s32 pad[2];
 
-    switch (((Unkstruct_801202A0 *)a0)->unk10A.h) {
+    switch (((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h) {
     case 0:
         break;
     case 1:
@@ -973,7 +973,7 @@ void func_80180020(s32 a0) {
         *q = 0xFF;
         guess_BuildCircle12Points(q, 0x40);
         }
-        ((Unkstruct_801202A0 *)a0)->unk10A.h = 2;
+        ((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h = 2;
         ((Unkstruct_801202A0 *)a0)->unkFC.h = 0x20;
         break;
     case 2:
@@ -1000,7 +1000,7 @@ void func_80180020(s32 a0) {
         D_801A9D6A = 0xFF;
         guess_BuildCircle12Points(q, 0x40);
         }
-        ((Unkstruct_801202A0 *)a0)->unk10A.h = 3;
+        ((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h = 3;
         ((Unkstruct_801202A0 *)a0)->unkFC.h = 0x20;
         break;
     case 3:
@@ -1027,7 +1027,7 @@ void func_80180020(s32 a0) {
         D_801A9D29 = 0xFF;
         guess_BuildCircle12Points(q, 0x40);
         }
-        ((Unkstruct_801202A0 *)a0)->unk10A.h = 4;
+        ((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h = 4;
         ((Unkstruct_801202A0 *)a0)->unkFC.h = 0x20;
         break;
     case 4:
@@ -1041,7 +1041,7 @@ void func_80180020(s32 a0) {
         p->unk2.u += 1;
         p = ((Unkstruct_801202A0 *)a0)->unkD8.p;
         p->unk2.u += 1;
-        ((Unkstruct_801202A0 *)a0)->unk10A.h = 5;
+        ((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h = 5;
         ((Unkstruct_801202A0 *)a0)->unkFC.h = 0x20;
         break;
     case 5:
@@ -1049,7 +1049,7 @@ void func_80180020(s32 a0) {
             ((Unkstruct_801202A0 *)a0)->unkFC.h -= 1;
             break;
         }
-        ((Unkstruct_801202A0 *)a0)->unk10A.h = 6;
+        ((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h = 6;
         guess_RequestSound(0xC1F, 0);
         break;
     case 6:
@@ -1061,7 +1061,7 @@ void func_80180020(s32 a0) {
         *(u16 *)(e + 0xA) ^= 2;
         }
         if (CAST_SIGN(s16, a0, 0x88) - CAST_SIGN(s16, a0, 0x6) >= 0x81) {
-            ((Unkstruct_801202A0 *)a0)->unk10A.h = 0;
+            ((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h = 0;
             guess_RequestSound(4, 0xC1F);
         }
         break;

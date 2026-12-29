@@ -25,14 +25,14 @@ void func_80169584(Unkstruct_8011D030 *param_1) {
     req.unk20.v1.unk0[0].g = 0;      /* 0x31 = local_47 */
     if (param_1->unk2C.val.s == 0) {
         v1 = -0x40 - (param_1->unk1C.s << 4);
-        v0 = ((u32)(v1 & 0xff)) >> 2;
+        v0 = (u32)(v1 & 0xff) >> 2;
         req.unk20.v1.unk0[2].g = v1;    /* 0x39 = local_3f */
         req.unk20.v1.unk0[1].g = v1;    /* 0x35 = local_43 */
         req.unk20.v1.unk0[2].b = v0;    /* 0x3A = local_3e */
         req.unk20.v1.unk0[1].b = v0;    /* 0x36 = local_42 */
     } else {
         v1 = -0x40 - (param_1->unk1C.s << 4);
-        v0 = ((u32)(v1 & 0xff)) >> 2;
+        v0 = (u32)(v1 & 0xff) >> 2;
         req.unk20.v1.unk0[2].g = v1;    /* 0x39 */
         req.unk20.v1.unk0[1].g = v1;    /* 0x35 */
         req.unk20.v1.unk0[2].b = v1;    /* 0x3A */
@@ -42,10 +42,10 @@ void func_80169584(Unkstruct_8011D030 *param_1) {
     req.unk20.v1.unk0[1].r = v0;        /* 0x34 = local_44 */
     req.flags.s = 0x50000000;   /* 0x40 = local_38 */
     s0 = (u8 *)param_1 + 0x38;
-    param_1->unk38.f.unk4C = (s32)param_1->unk4.i.hi.s;
-    param_1->unk38.f.unk50 = (s32)param_1->unk8.i.hi.s;
-    param_1->unk38.f.unk54 = (s32)param_1->unkC.i.hi.s;
-    guess_AddPolyG4(&req, (void *)s0);
+    param_1->unk38.f.unk4C = param_1->unk4.i.hi.s;
+    param_1->unk38.f.unk50 = param_1->unk8.i.hi.s;
+    param_1->unk38.f.unk54 = param_1->unkC.i.hi.s;
+    guess_AddPolyG4(&req, s0);
     req.unk0.v0.v[0].vy = 7;     /* 0x12 = local_66 */
     req.unk0.v0.v[3].vy = -7;    /* 0x2A = local_4e */
     req.unk0.v0.v[1].vx = 2;     /* 0x18 = local_60 */
@@ -54,5 +54,5 @@ void func_80169584(Unkstruct_8011D030 *param_1) {
     req.unk0.v0.v[3].vx = 0;     /* 0x28 = local_50 */
     req.unk0.v0.v[0].vx = 0;     /* 0x10 = local_68 */
     req.unk0.v0.v[2].vx = -2;    /* 0x20 = local_58 */
-    guess_AddPolyG4(&req, (void *)s0);
+    guess_AddPolyG4(&req, s0);
 }

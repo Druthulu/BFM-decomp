@@ -4,7 +4,7 @@
  * Confidence high, code inference: if (+0x8 == 0x20) { +0x8 = a0 + 0x20; +0xC, +0x10, +0x14, +0x18, +0x1C += a0 }
  * Names ledger: config/names.tsv guess_RelocateHeaderOffsets */
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0) {
-    if (((s32)a0->cells) == 0x20) {
+    if ((s32)a0->cells == 0x20) {
         a0->cells = (u16 *)(a0 + 1);
         a0->p0C = (void *)((s32)a0->p0C + (s32)a0);
         a0->p10 = (void *)((s32)a0->p10 + (s32)a0);

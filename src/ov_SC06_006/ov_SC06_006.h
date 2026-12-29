@@ -459,7 +459,7 @@ extern void func_8017F824(s32, s32);
 extern void func_8017F8CC(void);
 extern void func_8017F934(void);
 extern void func_8017FA2C(s32, s16 *, s16 *);
-extern void func_8017FD4C(s32, s16 *, s16 *, void *);
+extern void func_8017FD4C(MATRIX *, s16 *, s16 *, MATRIX *);
 extern void func_8017FECC(s32);
 extern void func_8017FF24(void);
 extern void func_8017FFA8(void);
@@ -477,7 +477,7 @@ extern void func_8018146C(s32);
 extern void func_80181498(void);
 extern void func_801815DC(void *);
 extern void func_80181658(void *);
-extern int func_80181CB8(short *, Blk16_956C *, int);
+extern int func_80181CB8(SVECTOR *, Blk16_956C *, int);
 extern s32 D_801857FC(void *);
 extern s32 D_8018580C(void *);
 

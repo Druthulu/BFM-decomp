@@ -455,7 +455,7 @@ extern void func_8017E8F4(void *, s32);
 extern s32 func_80180EE4(s32);
 extern Rot1CDC func_80180F10(s32, s32);
 extern s32 func_80180FBC(s32);
-extern void func_80180FD4(void *);
+extern void func_80180FD4(Unkstruct_801202A0 *);
 extern void func_801836A8(int, int);
 extern void func_80183760(void *);
 extern void func_801838EC(void *);

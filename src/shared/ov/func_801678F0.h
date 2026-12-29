@@ -26,14 +26,14 @@ void func_801678F0(Unkstruct_8011D030 *a0) {
         buf[0] = 0x400;
         buf[1] = 0;
         buf[2] = guess_g_FrameCounter << 8;
-        RotMatrixYXZ((void *)buf, (void *)((u8 *)a0 + 0x38));
+        RotMatrixYXZ((void *)buf, &a0->unk38.mat);
         ((void (*)(s32, s32))func_80048EAC)(p->unk20.val + 0x34, (u8 *)a0 + 0x38);
         func_801670E4(a0, -6, -0x44, -0x18);
-        r = (Unkstruct_8011D030 *)(((s32 (*)(s32, void *, s32, s32, s32, s32, s32))guess_SpawnSmallObject)(0xE, a0, a0->unk4.i.hi.s, a0->unk8.i.hi.s, a0->unkC.i.hi.s, 0, 0));
+        r = guess_SpawnSmallObject(0xE, a0, a0->unk4.i.hi.s, a0->unk8.i.hi.s, a0->unkC.i.hi.s, 0, 0);
         if (r != 0) {
             r->unk38.mat = a0->unk38.mat;
         }
     } else {
-        ((void (*)(void *))guess_FreeSmallObject)(a0);
+        guess_FreeSmallObject(a0);
     }
 }

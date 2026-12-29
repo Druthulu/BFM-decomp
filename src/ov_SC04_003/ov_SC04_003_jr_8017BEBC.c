@@ -531,7 +531,7 @@ void func_8017DDDC(s32 *arg0) {
     s32 *s0 = arg0;
     void (**v1)(void);
 
-    ((Unkstruct_801202A0 *)s0)->unk10A.h = 0;
+    ((Unkstruct_801202A0 *)s0)->unk100.w.unk10A.h = 0;
     func_8012AD44(arg0, 2);
     guess_SetGameFlag(D_80190C90[CAST_SIGN(s16, (s32)s0, 0x108)], 1);
     v1 = &D_80190CE4;
@@ -547,7 +547,7 @@ void func_8017DE58(void *arg0) {
 
     switch (state) {
     case 0:
-        if (((Unkstruct_801202A0 *)arg0)->unk10A.h != 0) {
+        if (((Unkstruct_801202A0 *)arg0)->unk100.w.unk10A.h != 0) {
             ((Unkstruct_801202A0 *)arg0)->unk34 = state + 1;
             ((Unkstruct_801202A0 *)arg0)->unk1C = 0x30;
             guess_RequestSound(0x7F5, 0);

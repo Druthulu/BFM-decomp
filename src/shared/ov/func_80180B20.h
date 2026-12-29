@@ -5,6 +5,6 @@ void func_80180B20(Ent_80164930_80164930 *param_1)
     KR_AS(void, func_80180DB8)();
     D_8018F58C[param_1->unk2.u](param_1);
     if (param_1->unk20.val != 0) {
-        ((void (*)(void *))func_80162D28)(param_1);
+        func_80162D28(param_1);
     }
 }

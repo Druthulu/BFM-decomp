@@ -10,7 +10,7 @@ void func_8016C74C(Unkstruct_8011D030 *a0, SVECTOR *a1, s32 a2, s32 a3, s32 a4) 
     do { a1->vy = a0->unk14.i.hi.u; } while (0);
     a1->vz = a0->unk18.i.hi.u;
     lim = *&a4;
-    r = ((s32 (*)(void *))VectorNormalSS)((void *)a1);
+    r = ((s32 (*)(void *))VectorNormalSS)(a1);
     if (lim < r) {
         a0->unk10.val = a1->vx << (s16)a3;
         a0->unk14.val = a1->vy << (s16)a3;

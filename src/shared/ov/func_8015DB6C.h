@@ -6,7 +6,7 @@ void func_8015DB6C(Unkstruct_80126B58 *a0) {
     a0->unk234.val = 0;
     func_8015DCB8(a0);
     guess_PlaySound(0x5F5);
-    func_801553A8((s32 *)a0);
+    func_801553A8(a0);
     func_8014BD60(a0, 4);
-    guess_NextStep((void *)a0);
+    guess_NextStep(a0);
 }

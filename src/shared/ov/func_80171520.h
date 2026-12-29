@@ -20,6 +20,6 @@ void func_80171520(Unkstruct_80126B58 *a0) {
     p = a0->unk20.m;
     p->head.unk2C.u = p->head.unk2C.u | 0x20;
     a0->unk20.m->unk80.val = (s32)v1;
-    func_80171990((u8 *)a0);
-    func_8017162C((void *)a0);
+    func_80171990(a0);
+    func_8017162C(a0);
 }

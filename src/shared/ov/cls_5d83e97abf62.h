@@ -2,9 +2,9 @@
 void SHARED_FN(Unkstruct_801202A0 *a0) {
     a0->unk50.w.unk52 = 0;
     if ((u8)a0->unk5C.h.unk5E == 0x1D) {
-        if (a0->unk10A.h == 0) {
+        if (a0->unk100.w.unk10A.h == 0) {
             a0->unkC4 |= 1;
-            a0->unk10A.h = 0x3C;
+            a0->unk100.w.unk10A.h = 0x3C;
         }
     }
 }

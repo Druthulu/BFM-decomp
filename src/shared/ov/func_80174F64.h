@@ -2,8 +2,8 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80174F64(Unkstruct_80126948 *a0) {
     s32 r;
-    u16 *p = (u16 *)((u8 *)a0 + 0x38);
-    r = func_80175014(a0, (u8 *)a0->unk34.path, *p & 0x7FFF);
+    u16 *p = &a0->unk38.u;
+    r = func_80175014(a0, a0->unk34.path, *p & 0x7FFF);
     if (r != 0) {
         *p = *p | 0x8000;
     } else {

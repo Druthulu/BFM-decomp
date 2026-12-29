@@ -4,16 +4,16 @@ extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_Frame
 void func_80155EA4(Unkstruct_80126B58 *arg0) {
     s32 spill[4];  /* forces the 0x28 frame the target reserves */
     arg0->unk44.s |= 2;
-    guess_AddMoveVectorThenSetVelocity((s32)arg0, 0, 0, 0x8000);
+    guess_AddMoveVectorThenSetVelocity(arg0, 0, 0, 0x8000);
     guess_ApplyVelocity(arg0);
     if ((guess_g_FrameCounter & 3) == 0) {
-        guess_SpawnSmallObjectType2((s32)arg0, 2);
+        guess_SpawnSmallObjectType2(arg0, 2);
     }
-    func_80155FF8((int)arg0, arg0->unk1AA);
+    func_80155FF8(arg0, arg0->unk1AA);
     if ((arg0->unk2C.val >= 0) || (arg0->unk1C0 != 0)) {
         func_801599A4(arg0);
         func_80159B3C(arg0);
     } else {
-        ((void (*)(void *))func_80161208)(arg0);
+        func_80161208(arg0);
     }
 }

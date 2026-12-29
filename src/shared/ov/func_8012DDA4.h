@@ -2,7 +2,7 @@
 s32 func_8012DDA4()
 {
     Unkstruct_801202A0 *p;
-    Unkstruct_801202A0 *end = ((Unkstruct_801202A0 *)&guess_g_BoxHitCenterX);
+    Unkstruct_801202A0 *end = (Unkstruct_801202A0 *)&guess_g_BoxHitCenterX;
 
     while (engData_801A43FC != end) {
         p = engData_801A43FC;

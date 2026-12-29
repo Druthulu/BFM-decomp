@@ -6,5 +6,5 @@ void func_80131E38(Unkstruct_801202A0 *a0) {
         a0->unk1C = 6;
         a0->unk5C.h.unk5C = 0;
     }
-    guess_CallActorEventHandler((Unkstruct_801202A0 *)a0, 0x39);
+    guess_CallActorEventHandler(a0, 0x39);
 }

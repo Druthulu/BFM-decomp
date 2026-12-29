@@ -24,7 +24,7 @@ void func_80168D94(int a0) {
     v10[0] = 0;
     v10[1] = 0;
     v10[2] = 0x24;
-    ((void (*)(void *, void *, void *))ApplyMatrixSV)(v18, v10, v10);
+    ApplyMatrixSV(v18, v10, v10);
     {
         s32 a = s1->unk4.i.hi.u;
         s32 b = s1->unk8.i.hi.u;

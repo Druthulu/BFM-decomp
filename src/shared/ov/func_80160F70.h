@@ -6,6 +6,6 @@ void func_80160F70(Unkstruct_80126B58 *a0) {
         func_8014BB24(a0, 0x96, 0);
         func_8014BD24(a0, 0x96);
         a0->unk198 = guess_OpenTextWindow(&D_80110EC0);
-        guess_NextStep((void *)a0);
+        guess_NextStep(a0);
     }
 }

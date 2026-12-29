@@ -4,7 +4,7 @@
 void SHARED_FN(Unkstruct_8017CA80 *a0) {
     s32 sp10[8];
 
-    GsInitCoordinate2(0, (void *)a0);
+    GsInitCoordinate2(0, a0);
     GsGetLw((s32)a0, (s32)sp10);
     a0->frame.coord.t[0] = 0;
     a0->frame.coord.t[1] = 0;

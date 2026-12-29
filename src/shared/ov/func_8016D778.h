@@ -9,7 +9,7 @@ void func_8016D778(s32 a0) {
             goto main;
         }
     }
-    ((void (*)(void *))guess_FreeSmallObject)(s0);
+    guess_FreeSmallObject(s0);
     return;
 main:
     p = s0->unk20.s;

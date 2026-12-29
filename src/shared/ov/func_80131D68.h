@@ -20,7 +20,7 @@ int guess_HandleActorEventDefault(int a0, int a1)
         if (s0->unk78 != 0) {
             func_8002A04C(s0);
         }
-        guess_FreeActor((void *)s0);
+        guess_FreeActor(s0);
         return 1;
     }
     return 0;

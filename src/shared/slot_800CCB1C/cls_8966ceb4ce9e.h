@@ -3,7 +3,7 @@
 void SHARED_FN(Ent_80164930_80164930 *arg0) {
     Unkstruct_80126B58 *s2;
     Unkstruct_8001C9D0 *s1;
-    void *s0;
+    MATRIX *s0;
     Unkstruct_8001C9D0 *p;
 
     s2 = arg0->unk4C.p;
@@ -11,11 +11,11 @@ void SHARED_FN(Ent_80164930_80164930 *arg0) {
     s1 = arg0->unk20.p;
     arg0->unk4.i.hi.s = p->unk34.f.unk48;
     arg0->unk8.i.hi.s = p->unk34.f.unk4C - 0x20;
-    s0 = (void *)((u8 *)s1 + 0x34);
+    s0 = &s1->unk34.coord;
     arg0->unkC.i.hi.s = p->unk34.f.unk50;
     func_80013F3C(s0);
     RotMatrixY(s1->head.unk10.m.vy, s0);
-    func_80048D9C(s0, (void *)((u8 *)s2->unk20.m + 0x34));
-    func_80020F34((s32)s0, (s32)((u8 *)s1 + 0x18));
+    func_80048D9C(s0, &s2->unk20.m->unk34.coord);
+    func_80020F34((s32)s0, (s32)(&s1->head.unk18));
     s1->head.unk2C.u |= 1;
 }

@@ -44,7 +44,7 @@ void func_8012F968(Unkstruct_801202A0 *param_1) {
                 param_1->unk98 = 0;
             }
         }
-        ((void (*)(s32, void *))guess_SpawnActorNoArg)(0x289, param_1);
+        guess_SpawnActorNoArg(0x289, param_1);
     }
     guess_CallActorEventHandler(param_1, 0x35);
 }

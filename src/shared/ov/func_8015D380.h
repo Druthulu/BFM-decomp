@@ -4,9 +4,9 @@ void func_8015D380(Unkstruct_80126B58 *a0) {
     s32 buf[8];
     Unkstruct_80126B58 *s1 = a0;
     s32 *s0 = buf;
-    ((void (*)(void *))func_80013F3C)((void *)s0);
-    ((void (*)(void *, s32))func_80012558)((void *)s0, s1->unk20.m->head.unk10.m.vy);
-    ((void (*)(void *, s32))func_800126C4)((void *)s0, s1->unk20.m->head.unk10.m.vx);
-    ApplyMatrixSV((void *)s0, (void *)&engData_801814D4, (void *)out);
-    memcpy((void *)((s32)s1 + 0x138), (void *)out, 8);
+    func_80013F3C(s0);
+    ((void (*)(void *, s32))func_80012558)(s0, s1->unk20.m->head.unk10.m.vy);
+    ((void (*)(void *, s32))func_800126C4)(s0, s1->unk20.m->head.unk10.m.vx);
+    ApplyMatrixSV(s0, &engData_801814D4, out);
+    memcpy((void *)((s32)s1 + 0x138), out, 8);
 }

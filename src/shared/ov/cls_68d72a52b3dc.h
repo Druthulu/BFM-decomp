@@ -11,5 +11,5 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         s32 v = a0->unk70;
         a0->extC.kcls_68d72a52b3dc.unkE4 = v << 1;
     }
-    ((void (*)(void *, s32))func_8012AD44)(a0, 1);
+    func_8012AD44(a0, 1);
 }

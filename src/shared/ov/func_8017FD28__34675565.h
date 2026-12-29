@@ -1,13 +1,13 @@
 /* func_8017FD28 — shared body (overlay slot 0x80128158, h_exact 34675565). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8017FD28(Unkstruct_801202A0 *arg0) {
-    Unkstruct_801202A0 *s0 = (s32)arg0;
+    Unkstruct_801202A0 *s0 = arg0;
     s32 result = func_801789AC(arg0);
     if (result != 0) {
         func_80178D18(s0);
         s0->unk2 = 5;
         s0->unk34 = 1;
-        guess_ShowObjectModel((s32)s0);
-        guess_StartActorSequence((s32 *)s0, (s32)&D_801B99A8);
+        guess_ShowObjectModel(s0);
+        guess_StartActorSequence(s0, &D_801B99A8);
     }
 }

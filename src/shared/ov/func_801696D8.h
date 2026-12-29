@@ -1,7 +1,7 @@
 /* func_801696D8 — shared body (overlay slot 0x80128158, h_exact 30043102). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_801696D8(s32 a0, s32 a1) {
-    Unkstruct_8011DB30 *arg0 = (void *)a0;
+void func_801696D8(Unkstruct_8011DB30 *a0, s32 a1) {
+    Unkstruct_8011DB30 *arg0 = a0;
     void *arg1 = (void *)a1;
     Src_80016C28 req; MATRIX m; u16 sc[2];               /* spans $sp+0x10 .. $sp+0x6B */
     MATRIX *p = &m;          /* $sp+0x48, passed to first 3 calls */
@@ -43,9 +43,9 @@ void func_801696D8(s32 a0, s32 a1) {
     q[0] = t2c;  /* 0x68 */
     func_80017DC4(q, p);
     func_80048EAC(arg1, p);
-    m.t[0] = (s32)arg0->unk4.i.hi.s;   /* 0x5C */
-    m.t[1] = (s32)arg0->unk8.i.hi.s; /* 0x60 */
-    m.t[2] = (s32)arg0->unkC.i.hi.s; /* 0x64 */
+    m.t[0] = arg0->unk4.i.hi.s;   /* 0x5C */
+    m.t[1] = arg0->unk8.i.hi.s; /* 0x60 */
+    m.t[2] = arg0->unkC.i.hi.s; /* 0x64 */
     guess_AddPolyG4(&req, p);
     req.unk0.v0.v[0].vx = 2;    /* 0x10 */
     req.unk0.v0.v[2].vx = 0;    /* 0x20 */

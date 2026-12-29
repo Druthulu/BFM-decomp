@@ -7,19 +7,19 @@ s32 func_8017209C(Unkstruct_80126B58 *arg0, SVECTOR *arg1, s32 arg2, s32 arg3) {
     u8 a2p;
     a3p = arg3;
     a2p = arg2;
-    ret = func_8017248C((s32)arg0, (s32)arg1);
+    ret = func_8017248C(arg0, arg1);
     if (ret != 0) {
-        guess_ClearMoveVector((s32)arg0);
+        guess_ClearMoveVector(arg0);
         return ret;
     }
     ang = (ratan2((s32)arg1->vx - (s32)arg0->unk4.i.hi.s,
                          (s32)arg1->vz - (s32)arg0->unkC.i.hi.s)
            + 0x800) & 0xFFF;
     if (a3p != 0) {
-        ang = (s16)func_80012DBC((s32)arg0->unk20.h->unk10.m.vy,
+        ang = (s16)func_80012DBC(arg0->unk20.h->unk10.m.vy,
                                  ang, (s16)a3p, 1);
     }
     arg0->unk20.h->unk10.m.vy = ang;
-    func_80172170((s32)arg0, a2p & 0xFF);
+    func_80172170(arg0, a2p & 0xFF);
     return 0;
 }

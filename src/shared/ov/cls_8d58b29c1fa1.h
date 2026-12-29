@@ -3,6 +3,5 @@
  * rank 1 src/ov_SC04_015/ov_SC04_015_jr_8017AE2C.c:6565 rejected by ov_SC03_002 */
 void SHARED_FN(Unkstruct_801202A0 *a0)
 {
-  s32 v0 = *((s32 *) (((s32) a0) + 0xD0));
-  guess_StartActorSequence(v0, *((s32 *) ((*((s32 *) ((v0 = (s32) a0) + 0xD0))) + 0x8)));
+  guess_StartActorSequence(a0, a0->unkD0.r->unk8);
 }

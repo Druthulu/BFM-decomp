@@ -1,6 +1,6 @@
 /* func_8014CF04 — shared body (overlay slot 0x80128158, h_exact 22579236). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-s32 func_8014CF04(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2) {
+s32 func_8014CF04(Unkstruct_80126B58 *a0, SVECTOR *a1, SVECTOR *a2) {
     extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
     Unkstruct_801202A0 *p;
     s32 t;
@@ -15,12 +15,12 @@ s32 func_8014CF04(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2) {
                         if (p != a0->unk178) {
                             if (p != a0->unk174) {
                                 if (p->unk8.i.hi.s >= a0->unk8.i.hi.s) {
-                                    if (func_80135A4C(p->unk20.m, t, (s32 *)a1, (s32)a2) != 0) {
+                                    if (func_80135A4C(p->unk20.m, t, a1, a2) != 0) {
                                         a0->unk174 = p;
                                         p->unk74 = 1;
-                                        a0->unk4.i.hi.u = (u16)a2->x;
-                                        a0->unk8.i.hi.u = (u16)a2->y;
-                                        a0->unkC.i.hi.u = (u16)a2->z;
+                                        a0->unk4.i.hi.u = (u16)a2->vx;
+                                        a0->unk8.i.hi.u = (u16)a2->vy;
+                                        a0->unkC.i.hi.u = (u16)a2->vz;
                                         a0->unk16E = func_8014C918(a0, p->unk75) & 0xFF;
                                         return 1;
                                     }

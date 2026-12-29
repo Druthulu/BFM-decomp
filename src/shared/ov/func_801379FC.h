@@ -7,7 +7,7 @@ void func_801379FC(void) {
     if ((D_80127524 != 0) && (D_80127524->unk0.val != 0)) {
         s32 p;
 
-        func_80138BE0((s32)D_80127524);
+        func_80138BE0(D_80127524);
         i = 0;
         p = (s32)guess_g_TextBoxes;
 

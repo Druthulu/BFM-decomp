@@ -17,7 +17,7 @@ void func_80181C10(void) {
     D_801269E4 = 0;
     D_801269E8 = 0;
     D_801274E8 = guess_g_PlayerPosX;
-    guess_SetMainCameraHandler((s32)func_80181D2C, 2);
+    guess_SetMainCameraHandler(func_80181D2C, 2);
     D_80126954 = 0x96;
     D_8012695C = 0x64;
     guess_g_MainCameraPitchTarget = 0x120;

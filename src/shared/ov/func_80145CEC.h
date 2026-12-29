@@ -12,7 +12,7 @@ void func_80145CEC(void) {
 
     guess_ZeroMemory(&guess_g_PlayerActor, 0x254);
     guess_g_PlayerModelPtr[0] = (Unkstruct_8001C9D0 *)&guess_g_PlayerModelObject;
-    D_800AF7C8 = (s32 *)&D_801152C8;
+    D_800AF7C8 = &D_801152C8;
     func_8001C320(&guess_g_PlayerModelObject, &guess_g_PlayerTmdList);
     *(s32 *)((s32)guess_g_PlayerModelPtr[0] + 0x28) = 0x7fff7fff;
     D_80126B90 = (s32 *)engData_801805B8;

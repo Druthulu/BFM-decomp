@@ -16,7 +16,7 @@ void func_80163C2C(Ent_80164930_80164930 *param_1) {
     iVar3 = (Unkstruct_8001C9D0 *)param_1->unk20.val;
     ((void (*)(void))func_80164530)();
     iVar3->head.unk10.m.vz = (param_1->unk20.h->unk10.m.vz + 0x71) & 0xfff;
-    ((void (*)(void *))func_80013F3C)(&buf);
+    func_80013F3C(&buf);
     ((void (*)(void *, s32))func_800126C4)(&buf, param_1->unk60.s);
     ((void (*)(void *, s32))func_800123F0)(&buf, param_1->unk64.s);
     ((void (*)(void *, s32))func_80012558)(&buf, param_1->unk62.s);
@@ -28,41 +28,41 @@ void func_80163C2C(Ent_80164930_80164930 *param_1) {
     iVar3->unk34.coord = buf;
     
     if (param_1->unk24.w.unk2C >= 0) {
-        ((void (*)(void *, s32, s32, s32))func_80146DE8)(param_1, 0, 0, 0xc0000);
-        ((void (*)(void *, s32))guess_SetWaitTimer_2)(param_1, 0x20);
-        ((void (*)(s32, s32))func_80147364)(4, 0x448);
-        ((void (*)(void *))guess_NextStep)(param_1);
-        ((void (*)(void *))guess_NextStep)(param_1);
+        func_80146DE8(param_1, 0, 0, 0xc0000);
+        guess_SetWaitTimer_2(param_1, 0x20);
+        func_80147364(4, 0x448);
+        guess_NextStep(param_1);
+        guess_NextStep(param_1);
         return;
     }
-    func_801634D8(param_1, 0xd, (u16)((s32 (*)(s32))guess_RollActorEventValue)(0xd), 1, 0);
-    flags = ((s32 (*)(void *))func_801632F0)(param_1);
+    func_801634D8(param_1, 0xd, (u16)guess_RollActorEventValue(0xd), 1, 0);
+    flags = func_801632F0(param_1);
     if ((flags & 1) != 0) {
-        obj = ((Unkstruct_801202A0 *(*)(void *))func_801632E0)(param_1);
+        obj = func_801632E0(param_1);
         iVar4->unk184.s = (s32)obj;
         iVar4->unk44.u = iVar4->unk44.u | 0x20;
         tmp = obj->unk36;
         iVar4->unk18A.s = 0;
         iVar4->unk188.s = 0;
         iVar4->unk194 = tmp;
-        ((void (*)(void *, s32, s32, s32))func_80146DE8)(param_1, 0, 0, 0xc0000);
+        func_80146DE8(param_1, 0, 0, 0xc0000);
         if (D_8011DB10 == 0) {
-            ((void (*)(s32, s32))guess_CopyVec3HighHalves)((u8 *)param_1 + 4, (u8 *)param_1 + 0x58);
+            guess_CopyVec3HighHalves(&param_1->unk4, &param_1->unk58.sv);
         } else {
             (*D_8011DB10)((u8 *)param_1 + 0x58);
-            func_80015954((u8 *)param_1 + 0x58, (u8 *)param_1 + 4);
+            func_80015954(&param_1->unk58.sv, (u8 *)param_1 + 4);
         }
         param_1->unk66.u = 0;
-        ((void (*)(s32, s32))func_80147364)(4, 0x448);
+        func_80147364(4, 0x448);
         ((void (*)(s32, void *, s32, s32, s32, s32, s32))func_80146AB4)(0x30, param_1, 0, 0, 0, 0, iVar4->unk184.s);
     } else {
         if ((flags & 6) == 0) goto ret;
-        ((void (*)(void *, s32, s32, s32))func_80146DE8)(param_1, 0, 0, 0xc0000);
-        ((void (*)(void *, s32))guess_SetWaitTimer_2)(param_1, 0x20);
-        ((void (*)(s32, s32))func_80147364)(4, 0x448);
-        ((void (*)(void *))guess_NextStep)(param_1);
+        func_80146DE8(param_1, 0, 0, 0xc0000);
+        guess_SetWaitTimer_2(param_1, 0x20);
+        func_80147364(4, 0x448);
+        guess_NextStep(param_1);
     }
-    ((void (*)(void *))guess_NextStep)(param_1);
+    guess_NextStep(param_1);
 ret:
     func_80163764(param_1);
 }

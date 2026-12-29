@@ -4,12 +4,12 @@
         extern s32 D_801B9AA8;
         RenderHead *v1;
         arg0->unk2 = 0x4;
-        guess_SetObjectPosAndYaw((s32)arg0, (s32)&D_80191C10);
+        guess_SetObjectPosAndYaw(arg0, (s32)&D_80191C10);
         v1 = arg0->unk20.h;
         v1->unk10.m.vy = v1->unk10.m.vy + 0x800;
-        guess_ShowObjectModel((s32)arg0);
+        guess_ShowObjectModel(arg0);
         ((void (*)(s32 *, s32))guess_StartActorSequence)((s32 *)arg0, (s32)&D_801B9AA8);
-        func_80184C90((s32)arg0);
+        func_80184C90(arg0);
         arg0->unk34 = 0;
-        func_80184ED4((s32)arg0, (s32)D_801B66D8, 0x1, 0x40);
+        func_80184ED4(arg0, (s32)D_801B66D8, 0x1, 0x40);
     }

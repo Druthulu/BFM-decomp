@@ -16,7 +16,7 @@ int func_80144B14(Unkstruct_801202A0 *param_s0)
     local_buf2[2] = guess_g_PlayerPosZ;
     call_result = func_80013294(local_buf1, local_buf2);
     if (call_result < param_s0->unkFC.h) {
-        return (u32)param_s0->unkCC.val;
+        return param_s0->unkCC.val;
     }
     return 0;
 }

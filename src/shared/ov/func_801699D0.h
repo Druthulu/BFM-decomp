@@ -5,11 +5,11 @@ void func_801699D0(Unkstruct_8011D030 *arg0) {
     temp_v1 = arg0->unk1C.s;
     if (temp_v1 < 0xF) {
         arg0->unk30.val.s = 0xC0 - temp_v1 * 8;
-        func_80169A4C((s32)arg0, (s32)arg0 + 0x38);
+        func_80169A4C(arg0, &arg0->unk38);
         guess_AddVelocityToPos_4((s32)arg0);
         arg0->unk14.val = arg0->unk14.val + 0x10000;
         arg0->unk1C.s = arg0->unk1C.s + 1;
     } else {
-        ((void (*)(s32))guess_FreeSmallObject)((s32)arg0);
+        guess_FreeSmallObject(arg0);
     }
 }

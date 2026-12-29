@@ -2526,7 +2526,7 @@ void func_801813D0(s32 a0) {
     dur = 0xB4;
     ((Unkstruct_80126B58 *)s0)->unk100.u = (rand() & 3) + 1;
     CAST_WIDTH(s32, s0, 0xE0) = dur;
-    ((Unkstruct_80126B58 *)s0)->unk84 = 1;
+    ((Unkstruct_80126B58 *)s0)->unk80.w.unk84 = 1;
 
     if ((rand() & 3) != 0) {
         v1 = guess_GetGameVarByte(0xCC) & 0xFF;
@@ -2737,7 +2737,7 @@ void func_80181A44(s32 a0) {
         ((Unkstruct_80126B58 *)s0)->unk20.m->head.unk10.m.vy = 0;
     }
 
-    ((Unkstruct_80126B58 *)s0)->unk84 = 0xA;
+    ((Unkstruct_80126B58 *)s0)->unk80.w.unk84 = 0xA;
     ((Unkstruct_80126B58 *)s0)->unk102.u = 1;
     func_800291A0(0xCC, 1);
 

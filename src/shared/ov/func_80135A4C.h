@@ -1,5 +1,5 @@
 /* func_80135A4C: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
-s32 func_80135A4C(Unkstruct_8001C9D0 *a0, s32 a1, Vec3s *a2, Vec3s *a3) {
+s32 func_80135A4C(Unkstruct_8001C9D0 *a0, s32 a1, SVECTOR *a2, SVECTOR *a3) {
     s32 *p;
     MATRIX *base;
     s32 flag;
@@ -53,7 +53,7 @@ docall:
         engData_8017F19C->pad = 0x7FFF;
         engData_801A4458 = 0;
         engData_801A4454 = 0;
-        eq = a2->x == a3->x && a2->y == a3->y && a2->z == a3->z;
+        eq = a2->vx == a3->vx && a2->vy == a3->vy && a2->vz == a3->vz;
 
         while (1) {
             ret = func_80133AB0(0, engData_8017F198->vx, engData_8017F198->vz, (Map_80133AB0 *)p);

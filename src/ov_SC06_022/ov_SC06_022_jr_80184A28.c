@@ -637,7 +637,7 @@ void func_801859F4(void *a0) {
 
     guess_InitModelObject(v0, D_801BD324[(u16)((Unkstruct_801859F4 *)a0)->unk70 & 0xF]);
 
-    ((Unkstruct_801859F4 *)a0)->unk10A.h = ((Unkstruct_801859F4_3 *)*(s32 *)((s32)a0 + 0x64))->unk36;
+    ((Unkstruct_801859F4 *)a0)->unk100.w.unk10A.h = ((Unkstruct_801859F4_3 *)*(s32 *)((s32)a0 + 0x64))->unk36;
 
     if (((u16)((Unkstruct_801859F4 *)a0)->unk70 & 0xF) == 4) {
         *(s32 *)(((Unkstruct_801859F4 *)a0)->unk20.val + 0x20) = (s32)D_811BD33C;
@@ -783,7 +783,7 @@ void func_80185B80(s32 param_1)
         }
         return;
     case 3:
-        if (((Unkstruct_801202A0 *)param_1)->unk64->unk36 != ((Unkstruct_801202A0 *)param_1)->unk10A.h &&
+        if (((Unkstruct_801202A0 *)param_1)->unk64->unk36 != ((Unkstruct_801202A0 *)param_1)->unk100.w.unk10A.h &&
             ((Unkstruct_801202A0 *)param_1)->unkE0.val == 0) {
             ((Unkstruct_801202A0 *)param_1)->unk1C = 0x1E;
             uVar1 = 2;
@@ -817,7 +817,7 @@ void func_80185E64(s32 param_1)
     s32 t1 = ((Unkstruct_801202A0 *)param_1)->unk64;
     s32 pad[2];
 
-    if (*(s16 *)(t1 + 0x36) != ((Unkstruct_801202A0 *)param_1)->unk10A.h) {
+    if (*(s16 *)(t1 + 0x36) != ((Unkstruct_801202A0 *)param_1)->unk100.w.unk10A.h) {
         guess_FreeActor((void *)param_1);
         return;
     }

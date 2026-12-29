@@ -44,7 +44,7 @@ void func_8017F390(Unkstruct_801202A0 *a0)
         }
         if (a0->unk1C >= 8) {
             guess_SetLocalVelocity(a0, (s32) D_8018E6B0);
-            v0 = ((s32 (*)(void *)) func_8012CBA4)(a0);
+            v0 = func_8012CBA4(a0);
             D_801E8008 = v0;
             if (v0 == 0 || (v0 & 0x4000) != 0) {
                 a0->unk4.val = a0->unk38.w.w38;
@@ -60,15 +60,15 @@ void func_8017F390(Unkstruct_801202A0 *a0)
             case 2:
             case 5:
             case 6:
-                func_8012C098((void *)a0);
+                func_8012C098(a0);
                 return;
             case 3:
             case 7:
-                guess_FreeActor((void *)a0);
+                guess_FreeActor(a0);
                 break;
             case 4:
                 D_801270CC = D_801270CC - 1;
-                guess_FreeActor((void *)a0);
+                guess_FreeActor(a0);
                 break;
             }
         }

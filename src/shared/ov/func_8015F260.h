@@ -3,7 +3,7 @@
 void func_8015F260(Unkstruct_80126B58 *a0) {
     s32 v;
     func_801553A8(a0);
-    guess_SetTexAnim((s32)a0, 0x11);
+    guess_SetTexAnim(a0, 0x11);
     v = a0->unk44.s;
     v &= -0x3;
     v &= -0x2;

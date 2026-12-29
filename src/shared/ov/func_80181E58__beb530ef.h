@@ -16,13 +16,13 @@ void func_80181E58(void *a0)
     if (self->unk70 == 0) {
         guess_InitModelObject(self->unk20.val, (s32)&D_801C6410);
         self->unk20.h->unk10.m.vy = 0x400;
-        obj = (void *)guess_AllocSpriteObjectHigh();
+        obj = guess_AllocSpriteObjectHigh();
         self->unkCC.val = (s32)obj;
         if (obj == 0) {
             guess_FreeActorDuringSpawn(self);
             return;
         }
-        func_8001CB6C((u8 *)obj, (s32)&D_8018DE14, 0x2F0, 0x138);
+        func_8001CB6C(obj, (s32)&D_8018DE14, 0x2F0, 0x138);
         func_8018276C((s32)self);
         {
             void *p1 = &D_801D42F8;
@@ -58,5 +58,5 @@ void func_80181E58(void *a0)
     self->unk14.val = 0xFFFE0000;
     self->unkFC.h = 0;
     guess_StartActorSequence(self, &D_8018DF4C);
-    func_8012AD44((s32 *)self, 9);
+    func_8012AD44(self, 9);
 }

@@ -6,17 +6,17 @@ void func_80144880(s32 param_1)
     s32 b;    /* $v0 */
     s32 e;
 
-    obj = ((s32 (*)(void))guess_AllocSpriteObjectHigh)();
+    obj = guess_AllocSpriteObjectHigh();
     if (obj == 0) {
-        ((void (*)(void *))guess_FreeActorDuringSpawn)(self);
+        guess_FreeActorDuringSpawn(self);
     } else {
         self->unkFC.h = self->unk64->unk36;
         self->unkCC.val = (s32)obj;
         if (self->unk70 == 1) {
-            func_8001CB6C((u8 *)obj, (s32)&engData_80180520, 0x250, 0x1A0);
+            func_8001CB6C(obj, (s32)&engData_80180520, 0x250, 0x1A0);
             b = 0x14;
         } else {
-            func_8001CB6C((u8 *)obj, (s32)&engData_80180590, 0x300, 0x1D0);
+            func_8001CB6C(obj, (s32)&engData_80180590, 0x300, 0x1D0);
             b = 0x6A;
         }
         obj->head.unk24.b.unk27.u = (u8)b;

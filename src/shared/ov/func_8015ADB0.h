@@ -5,8 +5,8 @@ void func_8015ADB0(Unkstruct_80126B58 *arg0) {
         arg0->unkA8.u = 0x18;
     }
     func_80161124(arg0);
-    ((void (*)(void *, s32))guess_SetVertSpeed)(arg0, 0xFFEE0000);
+    guess_SetVertSpeed(arg0, 0xFFEE0000);
     guess_SpawnSmallObjectType2(arg0, 2);
     D_8011F730 |= 1;
-    ((void (*)(void *))guess_NextStep)(arg0);
+    guess_NextStep(arg0);
 }

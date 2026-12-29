@@ -395,7 +395,7 @@ extern void func_8017F62C(void *, s16);
 extern void func_8017F82C(void *);
 extern void func_8017F8A8(void *);
 extern s32 func_8017FED4(short *, Blk16_956C *, int);
-extern int func_8017FF08(short *, Blk16_956C *, int);
+extern int func_8017FF08(SVECTOR *, Blk16_956C *, int);
 extern s32 D_80183A4C(void *);
 extern s32 D_80183A58(void *);
 

@@ -2,7 +2,7 @@
  * exemplar src/md_MAIN_041/md_MAIN_041.c:28 · rank 1/3 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0 */
 void SHARED_FN(Unkstruct_80126B58 *a0) {
 
-    guess_SetAnimScript((s32 *)a0, &D_800D57F4);
-    func_801655E4((s32)a0);
+    guess_SetAnimScript(a0, &D_800D57F4);
+    func_801655E4(a0);
     a0->unk197 = a0->unk197 + 1;
 }

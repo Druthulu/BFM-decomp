@@ -49,8 +49,8 @@ void func_80144090(Unkstruct_801202A0 *param_1) {
             iVar1->y2 = L.sxy[1] + ((iVar4 + (iVar3 >> 6)) >> 0xc);
             iVar1->x1 = L.sxy[0] + ((iVar3 - (iVar4 >> 6)) >> 0xc);
             iVar1->y1 = L.sxy[1] + ((iVar4 - (iVar3 >> 6)) >> 0xc);
-            AddPrim(((s32)guess_g_OrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org) + (iVar2 * 4), iVar1);
-            iVar1 = (POLY_F3 *)((u8 *)iVar1 + 0x14);
+            AddPrim((s32)guess_g_OrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org + (iVar2 * 4), iVar1);
+            iVar1 = iVar1 + 1;
         } while (iVar6 < 0x1000);
     }
 }

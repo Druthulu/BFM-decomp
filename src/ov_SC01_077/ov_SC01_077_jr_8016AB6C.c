@@ -20,7 +20,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s16 g_PlayerHp;
-s32 func_80135888(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
+s32 func_80135888(Unkstruct_8001C9D0 *, s32, SVECTOR *, SVECTOR *);      /* extern */
 s32 func_8014ED28(Unkstruct_80126B58 *a0);
 void guess_ClearMoveVector(void *a0);
 s32 func_8014CC28(Unkstruct_80126B58 *a0);

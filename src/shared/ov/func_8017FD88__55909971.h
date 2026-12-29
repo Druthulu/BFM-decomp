@@ -5,7 +5,7 @@ void func_8017FD88(Unkstruct_801202A0 *arg0) {
         func_80178D18(arg0);
         arg0->unk2 = 0xB;
         arg0->unk34 = 0;
-        guess_ShowObjectModel((s32)arg0);
-        guess_StartActorSequence((s32 *)arg0, (s32)&D_801B99A8);
+        guess_ShowObjectModel(arg0);
+        guess_StartActorSequence(arg0, &D_801B99A8);
     }
 }

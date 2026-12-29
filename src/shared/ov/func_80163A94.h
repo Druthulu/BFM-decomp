@@ -8,16 +8,16 @@ void func_80163A94(Ent_80164930_80164930 *param_1) {
     Unkstruct_8001C9D0 *iVar3;
     iVar7 = param_1->unk4C.p;
     iVar7->unk44.u = iVar7->unk44.u | 4;
-    iVar1 = ((s32 (*)(void))func_8014659C)();
+    iVar1 = func_8014659C();
     param_1->unk20.p = iVar1;
     if (iVar1 != 0) {
-        guess_InitModelObject(iVar1, (s32)&D_800DE5A0);
+        guess_InitModelObject(iVar1, &D_800DE5A0);
         iVar1->head.unk20.s = (s32)&D_800636C8;
         iVar1->head.unk18.w.unk1C.s = 0x1800;
         iVar1->head.unk18.w.unk1A.s = 0x1800;
         iVar1->head.unk18.w.unk18.s = 0x1800;
         iVar1->head.unk2C.u = iVar1->head.unk2C.u | 0x10;
-        guess_TransformPosByObjMatrix(iVar7, (u8 *)param_1 + 4);
+        guess_TransformPosByObjMatrix(iVar7, &param_1->unk4);
         iVar3 = param_1->unk20.p;
         iVar2 = iVar7->unk20.m;
         iVar3->unk34.q[0] = iVar2->unk34.q[0];
@@ -29,10 +29,10 @@ void func_80163A94(Ent_80164930_80164930 *param_1) {
         param_1->unk62.s = iVar7->unk102.s;
         param_1->unk64.s = iVar7->unk104.s;
         guess_PlaySoundUnlessSkipped(0x448);
-        guess_SetWaitTimer_2((s32 *)param_1, 0x10);
-        guess_SpawnSmallObject(0xd, (void *)param_1, 0, 0, 0, 0, 0);
-        func_80146DE8((s32 *)param_1, 0, 0, 0xffe00000);
-        guess_NextStep((void *)param_1);
+        guess_SetWaitTimer_2(param_1, 0x10);
+        guess_SpawnSmallObject(0xd, param_1, 0, 0, 0, 0, 0);
+        func_80146DE8(param_1, 0, 0, 0xffe00000);
+        guess_NextStep(param_1);
     }
     return;
 }

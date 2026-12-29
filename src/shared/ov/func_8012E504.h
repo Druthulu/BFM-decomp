@@ -9,7 +9,7 @@ Unkstruct_801202A0 *func_8012E504(Unkstruct_801202A0 *a0, s32 a1) {
     for (; p != end; p++) {
         if ((s32)p != (s32)a0) {
             if (p->unk0 == a1) {
-                return (s32)p;
+                return p;
             }
         }
     }

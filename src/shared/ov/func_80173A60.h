@@ -7,7 +7,7 @@ void func_80173A60(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg5) {
     Unkstruct_80126B58 *s1 = &guess_g_PlayerActor;
     u16 *v0;
     if (a2 != 0) {
-        D_80127508 = ((s32 (*)(s32, s32, s32))func_8014C118)((s32)s1, a2, (s16)a3);
+        D_80127508 = func_8014C118(s1, a2, (s16)a3);
     } else {
         D_80127508 = 0;
     }
@@ -16,7 +16,7 @@ void func_80173A60(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg5) {
     (D_80126B38.vx) = a0;
     D_80126B3A = a1;
     D_80126B3C = *v0;
-    func_80174684((void *)func_80173B4C);
+    func_80174684(func_80173B4C);
     D_8011F9C8 = 0;
     D_80126938 = 0;
     D_8012750C = 0;

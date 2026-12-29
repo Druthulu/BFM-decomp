@@ -8,5 +8,5 @@ void guess_SpawnSmallObjectType1DAbove(Unkstruct_80126B58 *a0, s32 a1, s32 a2) {
     sp[0] = a0->unk4.i.hi.u;
     sp[1] = a0->unk8.i.hi.u - 0x20;
     sp[2] = a0->unkC.i.hi.u;
-    func_8014AD30((s32)a0, sp, a1, a2);
+    func_8014AD30(a0, sp, a1, a2);
 }

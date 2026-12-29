@@ -42,7 +42,7 @@ found:
         v0 = 0;
     } else {
         a0->unkA.u = a0->unkA.u | 0x8000;
-        v0 = func_8012C890(a0, (s32)p, 0);
+        v0 = func_8012C890(a0, p, 0);
     }
     return v0;
 }

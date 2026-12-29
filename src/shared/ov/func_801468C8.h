@@ -21,5 +21,5 @@ u8 *func_801468C8(s32 arg0, u8 arg1) {
             return var_a2;
         }
     } while (var_t0 < 2);
-    return (u8 *)0;
+    return 0;
 }

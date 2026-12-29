@@ -47,7 +47,7 @@ L_not1:
         D_80126AF0[0].vx = 0;
         D_80126AF0[0].vy = -0x1E;
         D_80126AF0[0].vz = -0x52;
-        func_800139C8((s32)(s16)(param_1->unk24A.u - param_1->unk20.h->unk10.m.vy),
+        func_800139C8((s16)(param_1->unk24A.u - param_1->unk20.h->unk10.m.vy),
                       &D_80126AF0[0], &D_80126AF0[0]);
         D_80126AF0[1].vx = 0;
         D_80126AF0[1].vy = -0x1E;

@@ -671,7 +671,7 @@ extern void func_80182EB0(s32, s32);
 extern void func_801831EC(void);
 extern void func_801832BC(s32);
 extern void func_801833A0(s32, s16 *, s16 *, void *);
-extern void func_801835C8(s32, s16 *, s16 *, void *);
+extern void func_801835C8(MATRIX *, s16 *, s16 *, MATRIX *);
 extern void func_80183748(u8 *);
 extern s32 D_801872A8(void *);
 extern s32 D_801872B4(void *);

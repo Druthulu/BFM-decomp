@@ -12,7 +12,7 @@ s32 func_8014FA70(Unkstruct_80126B58 *a0) {
     out.vx = a0->unk4.i.hi.u;
     out.vy = a0->unk8.i.hi.u;
     out.vz = a0->unkC.i.hi.u;
-    s1 = func_80133784(1, &in, (s32)&out);
+    s1 = func_80133784(1, &in, &out);
     if (s1 != 0) {
         a0->unk4.i.hi.s = out.vx;
         a0->unk8.i.hi.s = out.vy;

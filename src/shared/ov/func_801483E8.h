@@ -7,7 +7,7 @@ void guess_SaveGroundedPos(Unkstruct_80126B58 *self) {
     u16 src[4];
     short dst[4];
     int ret;
-    guess_CopyVec3HighHalves((int)((u8 *)self + 4), (int *)src);
+    guess_CopyVec3HighHalves(&self->unk4, (int *)src);
     dst[0] = src[0];
     dst[1] = src[1] + 8;
     dst[2] = src[2];
@@ -17,6 +17,6 @@ void guess_SaveGroundedPos(Unkstruct_80126B58 *self) {
         self->unk8.i.hi.s == dst[1] &&
         self->unkC.i.hi.s == dst[2] &&
         *(u8 *)&dst[3] == 0) {
-        guess_CopyVec3HighHalves((int)((u8 *)self + 4), (int *)((u8 *)self + 0xA0));
+        guess_CopyVec3HighHalves(&self->unk4, (int *)((u8 *)self + 0xA0));
     }
 }

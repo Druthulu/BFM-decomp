@@ -444,7 +444,7 @@ s32 func_8017F2DC(s32 param_1) {
     s32 ret;
 
     x = func_8017D430();
-    ((Unkstruct_801202A0 *)param_1)->unk10A.h = x;
+    ((Unkstruct_801202A0 *)param_1)->unk100.w.unk10A.h = x;
     if (x != 0) {
         type = x >> 8;
         v = (type - 1) * 5 - 1;
@@ -604,7 +604,7 @@ s32 func_8017F6C8(s32 param_1) {
     s32 ret;
 
     x = func_8017D430();
-    ((Unkstruct_801202A0 *)param_1)->unk10A.h = x;
+    ((Unkstruct_801202A0 *)param_1)->unk100.w.unk10A.h = x;
     if (x != 0) {
         type = x >> 8;
         v = (type - 1) * 5 - 1;

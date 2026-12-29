@@ -5,7 +5,7 @@ void SHARED_FN(void) {
     u8 *p;
     s32 i;
 
-    base = ((u8 *)guess_g_RenderWork);
+    base = (u8 *)guess_g_RenderWork;
     p = &base[0x65A8];
     i = 0;
     do {

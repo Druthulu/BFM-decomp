@@ -14,14 +14,14 @@ void SHARED_FN(Unkstruct_8011DB30 *arg0)
     obj->unk18.w.unk1A.u = v;
     obj->unk18.w.unk18.u = v;
     if (guess_StepPairSequence(obj, (PairSeqCur_80128D60 *)&arg0->unk24) != 0) {
-        func_801292C8((u8 *)arg0);
+        func_801292C8(arg0);
     } else {
         timer = arg0->unk1C.s;
         if (timer != 0) {
             timer--;
             arg0->unk1C.s = timer;
             if (timer == 0) {
-                func_801292C8((u8 *)arg0);
+                func_801292C8(arg0);
             }
         }
     }

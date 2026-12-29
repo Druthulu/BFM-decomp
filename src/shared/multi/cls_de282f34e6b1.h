@@ -14,5 +14,5 @@ void SHARED_FN(Unkstruct_8011D030 *a0) {
     a0->unk8.i.hi.s = src[1];
     a0->unkC.i.hi.s = src[2];
     func_800D23D0((void *)mtx);
-    RotMatrixYXZ((void *)mtx, (void *)((u8 *)a0 + 0x38));
+    RotMatrixYXZ((void *)mtx, &a0->unk38.mat);
 }

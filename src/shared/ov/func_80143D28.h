@@ -11,7 +11,7 @@ void func_80143D28(Unkstruct_801202A0 *param_1) {
     iVar3->unk10.m.vz = uVar5;
     iVar3->unk10.m.vy = iVar3->unk10.m.vy + p->fa;
     sVar4 = 0x1000;
-    ((void (*)(void *, void *, void *))ApplyMatrixSV)((void *)(param_1->unk20.val + 0x34), p, (void *)((u8 *)param_1 + 0x50));
+    ApplyMatrixSV((void *)(param_1->unk20.val + 0x34), p, &param_1->unk50.m);
 
     if (param_1->unkFE.h == 0 &&
         (iVar2 == 0 || iVar2->unk36 != param_1->unkFC.h ||
@@ -32,6 +32,6 @@ void func_80143D28(Unkstruct_801202A0 *param_1) {
     iVar3->unk18.w.unk18.s = iVar3->unk18.w.unk1A.s = iVar3->unk18.w.unk1C.s = sVar4;
 
     if (guess_TickWaitTimer(param_1)) {
-        guess_FreeActor((void *)param_1);
+        guess_FreeActor(param_1);
     }
 }

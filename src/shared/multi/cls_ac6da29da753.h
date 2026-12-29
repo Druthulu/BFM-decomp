@@ -2,14 +2,14 @@
  * exemplar src/ov_SC04_011/ov_SC04_011_jr_8017D494.c:15882 · rank 1/3 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0
  * rank 2 src/ov_SC03_114/ov_SC03_114_jr_8017BEBC.c:3759 rejected by type_census --check
  * rank 3 src/md_SC07_004/md_SC07_004.c:10552 rejected by type_census --check */
-int SHARED_FN(short *pos, Blk16_956C *a1, int a2)
+int SHARED_FN(SVECTOR *pos, Blk16_956C *a1, int a2)
 {
     Unkstruct_8011DB30 *v1;
 
     v1 = (Unkstruct_8011DB30 *)(func_801290DC(0x55, (u8 *)pos));
 
     if (v1 != 0) {
-        v1->unk1C.s = pos[3];
+        v1->unk1C.s = pos->pad;
 
         if (a1 != 0) {
             v1->unk10.val.s = a1->a;

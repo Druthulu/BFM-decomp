@@ -8,18 +8,18 @@ void func_80160410(Unkstruct_80126B58 *a0)
     s32 m1[3];
     s32 out[12];
     u32 buf[2];
-    guess_StartPadVibration((void *)&guess_g_RumblePatternShort);
+    guess_StartPadVibration(&guess_g_RumblePatternShort);
     func_80149020(a0);
     {
-        s32 t = (s32)((u16)a0->unk20.h->unk10.m.vy);
+        s32 t = (u16)a0->unk20.h->unk10.m.vy;
         angle = (s32)(a0->unk42.u) - t;
     }
     func_80013E94((void *)((s32)a0 + 0xE8), buf);
     {
-        s32 a2v = (s32)a0->unkE0;
+        s32 a2v = a0->unkE0;
         u32 v6 = buf[0] | 0x80000000;
-        s32 a3v = (s32)a0->unkE2;
-        s32 a5v = (s32)a0->unkE4;
+        s32 a3v = a0->unkE2;
+        s32 a5v = a0->unkE4;
         buf[0] = v6;
         guess_SpawnSmallObject(6, a0, a2v, a3v, a5v, v6, 0);
     }
@@ -33,9 +33,9 @@ void func_80160410(Unkstruct_80126B58 *a0)
     m1[0] = 0;
     m1[1] = 0;
     m1[2] = 0x8000;
-    func_8001382C(angle, m1, (void *)((s32)a0 + 0x234));
+    func_8001382C(angle, m1, &a0->unk234);
     guess_SetWaitTimer_2(a0, 8);
     func_801553A8(a0);
-    guess_g_CameraRelativeYaw = guess_GetCameraRelativeYaw((s32)a0);
+    guess_g_CameraRelativeYaw = guess_GetCameraRelativeYaw(a0);
     guess_NextStep(a0);
 }

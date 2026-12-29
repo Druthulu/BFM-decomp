@@ -19,7 +19,7 @@ void func_8018825C(Unkstruct_801202A0 *param_1) {
             entity->unkDC.val += 0x1E;
             entity->unkFC.h = 0;
             entity->unk64 = param_1->unk64;
-            guess_SnapActorToGround((u8 *)entity);
+            guess_SnapActorToGround(entity);
         }
     }
     v0 = param_1->extC.kSC02_000_8018825C.unkE4 - 1;

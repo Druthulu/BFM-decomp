@@ -2,8 +2,8 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 void func_8014462C(Unkstruct_801202A0 *a0) {
-    Unkstruct_800B5BD8 *s1 = (Unkstruct_800B5BD8 *)((u8 *)a0->unkCC.p);
-    guess_ApplyAccelAndVelocity((s32)a0);
+    Unkstruct_800B5BD8 *s1 = (Unkstruct_800B5BD8 *)(a0->unkCC.p);
+    guess_ApplyAccelAndVelocity(a0);
     s1->head.unk8.w.unk8.u = a0->unk4.i.hi.u;
     s1->head.unk8.w.unkA.u = a0->unk8.i.hi.u;
     s1->head.unk8.w.unkC.u = a0->unkC.i.hi.u;

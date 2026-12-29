@@ -9,6 +9,6 @@ void func_801878B8(Unkstruct_801202A0 *a0) {
         if ((a0->unk70) == 0xF) {
             RotMatrixZYX(&a0->unk20.m->head.unk10.m, &a0->unk20.m->unk34.coord);
         }
-        func_8012B260((u8 *)a0);
+        func_8012B260(a0);
     }
 }

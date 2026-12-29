@@ -7,7 +7,7 @@
  * Confidence medium, xref chain: if (guess_StepPairSequence(+0x20, a0 + 0x24) != 0) guess_FreeSmallObject(a0)
  * Names ledger: config/names.tsv guess_StepPairSequenceAndFree, guess_StepPairSequenceAndFree_2 */
 void SHARED_FN(Unkstruct_8011D030 *a0) {
-    if (((s32 (*)(void *, void *))guess_StepPairSequence)(a0->unk20.s, (void *)((u8 *)a0 + 0x24)) != 0) {
-        ((void (*)(void *))guess_FreeSmallObject)(a0);
+    if (guess_StepPairSequence(a0->unk20.h, &a0->unk24.seq) != 0) {
+        guess_FreeSmallObject(a0);
     }
 }

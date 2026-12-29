@@ -2,8 +2,8 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 void func_80168A14(Unkstruct_8011D030 *a0) {
-    func_80168BDC((s32)a0, 8, 1, 2);
-    guess_SpawnSmallObject(3, (s32)a0,
+    func_80168BDC(a0, 8, 1, 2);
+    guess_SpawnSmallObject(3, a0,
                   a0->unk4.i.hi.s,
                   a0->unk8.i.hi.s,
                   a0->unkC.i.hi.s,

@@ -22,7 +22,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s16 D_80078EB8;
-s32 func_80135888(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
+s32 func_80135888(Unkstruct_8001C9D0 *, s32, SVECTOR *, SVECTOR *);      /* extern */
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 s32 func_8014ED28(Unkstruct_80126B58 *a0);

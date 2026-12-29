@@ -2,7 +2,7 @@
  * exemplar src/ov_SC03_124/ov_SC03_124_jr_8017AE2C.c:3710 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0
  * rank 2 src/shared/ov/func_8017E698__6cd03b3b.h rejected by type_census --check */
 s32 SHARED_FN(Dst *a0) {
-    s32 *p = (s32 *)((u8 *)a0 + 0x28);
+    s32 *p = &a0->unk28;
     *p = *p - 1;
 
     if (*p == -1) {

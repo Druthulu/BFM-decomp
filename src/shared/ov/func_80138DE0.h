@@ -5,11 +5,11 @@ s32 func_80138DE0(struct S8013A0A4 *arg0, u8 arg1, s32 arg2) {
     if (guess_g_GlyphUploadsLeft[0] == 0) {
         return 0;
     }
-    p = (u16 *)((u8 *)arg0 + 0x44);
+    p = &arg0->unk44;
     if (((u32)arg0->field_8 & 0x400) == 0) {
-        p = (u16 *)((u8 *)arg0 + 0x10);
+        p = &arg0->unk10;
         if (arg0->field_4 == 8) {
-            p = (u16 *)((u8 *)arg0 + 0x44);
+            p = &arg0->unk44;
         }
     }
     if (arg1 >= 0xE0) {

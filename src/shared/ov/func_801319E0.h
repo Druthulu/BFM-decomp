@@ -8,6 +8,6 @@ void func_801319E0(Unkstruct_801202A0 *arg0) {
         if (arg0->unk78 != 0) {
             func_8002A04C(arg0);
         }
-        guess_FreeActor((void *)arg0);
+        guess_FreeActor(arg0);
     }
 }

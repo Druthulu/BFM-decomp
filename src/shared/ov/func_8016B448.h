@@ -9,5 +9,5 @@ s32 func_8016B448(Unkstruct_801202A0 *arg0, s32 arg1)
     if (temp_v0 != 0) {
         guess_FreeSmallObjectAndParts(temp_v0);
     }
-    guess_SpawnSmallObject(0x1E, arg0, arg0->unk7C.w.unk7C, arg0->unk7C.w.unk7E, (s32) arg0->unk7C.w.unk80, arg1, 0);
+    guess_SpawnSmallObject(0x1E, arg0, arg0->unk7C.w.unk7C, arg0->unk7C.w.unk7E, arg0->unk7C.w.unk80, arg1, 0);
 }

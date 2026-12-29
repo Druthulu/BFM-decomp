@@ -6,10 +6,10 @@ void func_80158CD8(Unkstruct_80126B58 *a0) {
         i = 4;
     }
     while (i > 0) {
-        if (guess_TickWaitTimer_2((s32)a0)) {
+        if (guess_TickWaitTimer_2(a0)) {
             guess_PlaySoundUnlessSkipped(0x453);
             a0->unk238.val = 0x5B0000;
-            guess_NextStep((void *)a0);
+            guess_NextStep(a0);
             i = 0;
         }
         i--;

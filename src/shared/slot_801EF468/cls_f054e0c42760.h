@@ -3,10 +3,10 @@
     s32 SHARED_FN(Dst *param_1) {
         if ((param_1->unk28 = param_1->unk28 - 1) == -1) {
             func_800D1E28();
-            ((s32 (*)(s32, s32))guess_RequestSound)(0x1C, 0);
+            guess_RequestSound(0x1C, 0);
             func_8001BFD0();
             if ((guess_GetGameVarByte(0xCE) & 0xFF) == 0) {
-                ((s32 (*)(s32, s32))guess_RequestSound)(0x1D, 0);
+                guess_RequestSound(0x1D, 0);
                 func_800D0C48(1);
             }
             param_1->unk15 = param_1->unk15 + 1;

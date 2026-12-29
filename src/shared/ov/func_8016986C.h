@@ -1,6 +1,6 @@
 /* func_8016986C — shared body (overlay slot 0x80128158, h_exact 4dd27671). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8016986C(s32 a0) {
+void func_8016986C(Unkstruct_8011D030 *a0) {
     Unkstruct_8011D030 *s1 = a0;
     s16 v10[4];   /* sp+0x10 SVECTOR */
     s16 v18[4];   /* sp+0x18 SVECTOR */
@@ -13,7 +13,7 @@ void func_8016986C(s32 a0) {
     v10[2] = s1->unkC.i.hi.u;
     func_800D20C0(v10, v18, 1);
     func_800D23D0(v18);
-    RotMatrixYXZ(v18, (void *)((u8 *)s1 + 0x38));
+    RotMatrixYXZ(v18, &s1->unk38.mat);
     v10[0] = s1->unk10.i.hi.u;
     v10[1] = s1->unk14.i.hi.u;
     v10[2] = s1->unk18.i.hi.u;
@@ -21,9 +21,9 @@ void func_8016986C(s32 a0) {
     v1 = rand();
     v10[0] = (v1 & 0x1FC) + 0x180;
     if (s1->unk2C.val.s & 0x2) {
-        v10[1] = (((u32)(v1 & 0x7F00)) >> 6) + 0x200;
+        v10[1] = ((u32)(v1 & 0x7F00) >> 6) + 0x200;
     } else {
-        v10[1] = (((u32)(v1 & 0x7F00)) >> 6) + 0xC00;
+        v10[1] = ((u32)(v1 & 0x7F00) >> 6) + 0xC00;
     }
     v10[2] = 0;
     RotMatrixYXZ(v10, v20);
@@ -36,7 +36,7 @@ void func_8016986C(s32 a0) {
     v10[0] = 0;
     v10[1] = 0;
     v10[2] = 0xA;
-    ((void (*)(void *, void *, void *))ApplyMatrixSV)(v20, v10, v10);
+    ApplyMatrixSV(v20, v10, v10);
     s1->unk10.i.hi.u = v10[0];
     s1->unk14.i.hi.u = v10[1];
     {

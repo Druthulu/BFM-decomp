@@ -8,7 +8,7 @@ void func_80186E6C(Unkstruct_801202A0 *param_1)
     v0 = guess_AllocModelObject();
     param_1->unk20.val = v0;
     if (v0 == 0) {
-        ((void (*)(void *))guess_FreeActorDuringSpawn)(param_1);
+        guess_FreeActorDuringSpawn(param_1);
         return;
     }
     ((void (*)(s32, void *))guess_InitModelObject)(
@@ -23,6 +23,6 @@ void func_80186E6C(Unkstruct_801202A0 *param_1)
         v2 = 1;
     }
     param_1->unk75 = v2;
-    func_8012B200((u8 *)param_1);
+    func_8012B200(param_1);
     param_1->unk2 = param_1->unk2 + 1;
 }

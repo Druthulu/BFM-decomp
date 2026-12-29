@@ -31,11 +31,11 @@ void SHARED_FN(Unkstruct_801202A0 *p)
     D_800A5E60 = (u8 *)(pkt + 1);
     setlen(pkt, 9);
     LOWU(pkt->r0) = 0x808080;
-    va = (u8 *)((u8 *)p + 0xDC);
+    va = (u8 *)p + 0xDC;
     pkt->code = 0x2C;
     ot = (u32)&D_800A6610[d << 14];
 
-    r0 = (MTX_8017FE38 *)&guess_g_CameraWsMatrix;
+    r0 = &guess_g_CameraWsMatrix;
     gte_SetRotMatrix(r0);
     gte_ldclmv(p->unk20.val + 0x34);
     gte_rtir();
@@ -52,15 +52,15 @@ void SHARED_FN(Unkstruct_801202A0 *p)
     gte_stlvnl(&mat.t[0]);
     gte_SetRotMatrix(&mat);
     gte_SetTransMatrix(&mat);
-    gte_ldv3(va, (u8 *)p + 0xE4, (u8 *)p + 0xEC);
+    gte_ldv3(va, &p->extC.kcls_d109ee79f546.unkE4, &p->extC.kcls_d109ee79f546.unkEC);
     gte_rtpt();
     gte_stflg(&g.flag);
-    gte_stsxy3((u8 *)pkt + 8, (u8 *)pkt + 0x10, (u8 *)pkt + 0x18);
-    gte_ldv0((u8 *)p + 0xF4);
+    gte_stsxy3(&pkt->x0, &pkt->x1, &pkt->x2);
+    gte_ldv0(&p->extC.kcls_d109ee79f546.unkF4);
     gte_rtps();
     gte_stflg(&g.flag2);
     g.flag = g.flag | g.flag2;
-    gte_stsxy((u8 *)pkt + 0x20);
+    gte_stsxy(&pkt->x3);
     gte_avsz4();
     gte_stotz(&g.otz);
 
@@ -94,7 +94,7 @@ void SHARED_FN(Unkstruct_801202A0 *p)
             z = 0x1000;
         }
         otp = (u32 *)(z * 4 + ot);
-        pkt->tag = (POLY_FT4 *)((pkt->tag & 0xFF000000) | (*otp & 0xFFFFFF));
+        pkt->tag = (pkt->tag & 0xFF000000) | (*otp & 0xFFFFFF);
         *otp = (*otp & 0xFF000000) | ((u32)pkt & 0xFFFFFF);
     }
 }

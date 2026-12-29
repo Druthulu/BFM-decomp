@@ -9,7 +9,7 @@ void SHARED_FN(Unkstruct_801202A0 *param_1)
     val_fe = val_fe + 1;
     param_1->unkFE.h = val_fe;
     if ((val_fe & 7) == 0) {
-        result = (Unkstruct_8011DB30 *)func_80132EF4(param_1, 0x22);
+        result = func_80132EF4(param_1, 0x22);
         if (result != 0) {
             result->unk14.val.s = 0xFFF80000;
             result->unk34.i.lo.u = 0x4001;

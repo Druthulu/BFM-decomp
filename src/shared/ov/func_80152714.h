@@ -2,14 +2,14 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80152714(Unkstruct_80126B58 *a0) {
     s32 sp[8];
-    guess_StartPadVibration((void *)D_80062BF4);
+    guess_StartPadVibration(D_80062BF4);
     func_80151204(a0, a0->unkF2.s);
     if (D_80078EC1 != 2) {
         a0->unk1AC.s = 0x3C0000;
         a0->unk44.s = a0->unk44.s | 0x100;
     }
     func_80152790(a0);
-    func_80159B3C((void *)a0);
+    func_80159B3C(a0);
     func_80165718(a0);
     (void)sp;
 }

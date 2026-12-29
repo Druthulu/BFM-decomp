@@ -5,7 +5,7 @@ void func_80167714(Unkstruct_8011D030 *param_1) {
     s32 iVar2;
     Unkstruct_8001C9D0 *src;
     u32 uVar4;
-    psVar7 = (Ent_80164930_80164930 *)((s32 *)param_1->unk34.e);
+    psVar7 = param_1->unk34.e;
     if (psVar7->f0 != 1) {
         goto LAB_80167894;
     }
@@ -42,5 +42,5 @@ LAB_801677b0:
     }
     return;
 LAB_80167894:
-    ((void (*)(void *))guess_FreeSmallObject)(param_1);
+    guess_FreeSmallObject(param_1);
 }

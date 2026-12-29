@@ -4,7 +4,7 @@ void func_80130A18(Unkstruct_801202A0 *a0) {
     s16 b1[4];
     s16 b2[4];
     a0->unk5C.h.unk5C = a0->unk5C.h.unk5C & 0xFFFE;
-    if (guess_CallActorEventHandler((Unkstruct_801202A0 *)a0, 0x34) != 0) {
+    if (guess_CallActorEventHandler(a0, 0x34) != 0) {
         return;
     }
     b1[0] = a0->unk4.i.hi.u;

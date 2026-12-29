@@ -5,9 +5,9 @@
  * Names ledger: config/names.tsv guess_SpawnActorType1C */
 Unkstruct_801202A0 *guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1) {
     Unkstruct_801202A0 *iVar1;
-    iVar1 = (Unkstruct_801202A0 *)((s32)guess_SpawnActor(0x1C, arg1, arg0));
+    iVar1 = guess_SpawnActor(0x1C, arg1, arg0);
     if (((iVar1 != 0) && (arg0->unk20.val != 0)) && (arg1 == 0)) {
         iVar1->unkFC.h = arg0->unk20.h->unk10.m.vy;
     }
-    return (void *)iVar1;
+    return iVar1;
 }

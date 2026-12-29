@@ -8,7 +8,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
 
     if (a0->unkAA <= 0) {
         for (i = 0; i < 10; i++) {
-            q = (Unkstruct_8011DB30 *)func_80132EF4(a0, 0x22);
+            q = func_80132EF4(a0, 0x22);
             if (q != 0) {
                 ofs = func_8012B0B4(rand() % 4096, rand() % 64);
                 q->unk4.i.hi.u += ofs.a;

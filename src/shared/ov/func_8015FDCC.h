@@ -12,6 +12,6 @@ void func_8015FDCC(s32 a0) {
                 guess_PlaySoundUnlessSkipped(0x989);
             }
         }
-        guess_NextStep((void *)s0);
+        guess_NextStep(s0);
     }
 }

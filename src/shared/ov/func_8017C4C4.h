@@ -2,12 +2,12 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8017C4C4(Unkstruct_80126B58 *arg0)
 {
-    if (guess_GetPadPressed((s32 *)arg0) & 0x10) {
+    if (guess_GetPadPressed(arg0) & 0x10) {
         arg0->unk216 = 5;
     } else {
-        func_8017C6B8((s32)arg0, arg0->unk218);
-        if (guess_GetPadPressed((s32 *)arg0) & 0x40) {
-            func_80171990((u8 *)arg0);
+        func_8017C6B8(arg0, arg0->unk218);
+        if (guess_GetPadPressed(arg0) & 0x40) {
+            func_80171990(arg0);
         }
     }
 }

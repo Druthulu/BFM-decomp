@@ -1,7 +1,7 @@
 /* func_801775E0 — shared body (overlay slot 0x80128158, h_exact 5b683ae4). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_801775E0(s32 param_1, s32 param_2) {
-    Sp_80175DA8 *s0 = (Sp_80175DA8 *)param_1;
+void func_801775E0(Sp_80175DA8 *param_1, s32 param_2) {
+    Sp_80175DA8 *s0 = param_1;
     s32 pp = param_2;
     Unkstruct_80078E78 *base = &guess_g_HudPlayerRecord;
     s16 sVar1; s32 t; s32 v;

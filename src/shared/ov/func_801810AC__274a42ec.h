@@ -5,6 +5,6 @@ void func_801810AC(Unkstruct_801202A0 *a0)
     if (a0->unk98 != 0) {
         return;
     }
-    guess_StartActorSequence((s32)a0, D_801BC5E0);
+    guess_StartActorSequence(a0, D_801BC5E0);
     a0->unk2 = a0->unk2 + 1;
 }

@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80172F4C(void) {
     func_8017303C(D_800D47F4);
-    guess_SetTexAnim((s32)&guess_g_PlayerActor, 0x13);
+    guess_SetTexAnim(&guess_g_PlayerActor, 0x13);
     D_80126B30.vx = 0;
-    func_80174650((s32)&guess_g_PlayerActor);
+    func_80174650(&guess_g_PlayerActor);
 }

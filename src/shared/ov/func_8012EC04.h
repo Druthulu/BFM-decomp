@@ -15,7 +15,7 @@ void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, MATRIX *param_3)
     } else if ((v & 0x1000000) != 0) {
         RotKeyPk_8012EA90 *p;
         s32 w;
-        p = (RotKeyPk_8012EA90 *)((s32)(v & 0xfeffffff));
+        p = (RotKeyPk_8012EA90 *)(v & 0xfeffffff);
         p = (RotKeyPk_8012EA90 *)((u8 *)p + param_2 * 8);
         buf.x.vx = p->rx;
         w = p->u.w;
@@ -28,7 +28,7 @@ void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, MATRIX *param_3)
     } else {
         RotKey_8012EA90 *q;
         v = v + param_2 * 0xc;
-        q = (s32)v;
+        q = (RotKey_8012EA90 *)v;
         buf.x.vx = q->rx;
         buf.x.vy = q->ry;
         buf.x.vz = q->rz;

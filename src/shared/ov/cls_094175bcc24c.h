@@ -4,5 +4,5 @@ void SHARED_FN(void) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    ((void (*)(void *))func_80171A1C)(&guess_g_PlayerActor);
+    func_80171A1C(&guess_g_PlayerActor);
 }

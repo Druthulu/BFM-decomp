@@ -2,8 +2,8 @@
  * exemplar src/ov_SC06_032/ov_SC06_032_jr_80182890.c:4701 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0 */
 void SHARED_FN(Unkstruct_801202A0 *param_1)
 {
-    guess_ClearVelocityAndSetGravity((void *)param_1);
+    guess_ClearVelocityAndSetGravity(param_1);
     param_1->unk14.val = 0xFFD80000;
     param_1->unk1C = 0x10;
-    func_8012AD44((s32 *)param_1, 4);
+    func_8012AD44(param_1, 4);
 }

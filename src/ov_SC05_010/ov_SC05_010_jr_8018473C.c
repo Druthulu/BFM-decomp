@@ -560,7 +560,7 @@ void func_801854B8(s32 arg_in)
             }
             p = D_801C7E38[i];
             t = D_801C7E78;
-            ((Unkstruct_801202A0 *)p)->unk10A.h = 1;
+            ((Unkstruct_801202A0 *)p)->unk100.w.unk10A.h = 1;
             do {
             var = 60 - t * 15;
             } while (0);  // !FAKE: do-while
@@ -650,7 +650,7 @@ void func_8018568C(s32 a0) {
 
 
 void func_80185744(s32 a0) {
-    switch (((Unkstruct_801202A0 *)a0)->unk10A.h) {
+    switch (((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h) {
     case 0:
         break;
     case 1:
@@ -671,7 +671,7 @@ void func_80185744(s32 a0) {
         ((Unkstruct_801202A0 *)a0)->unkFC.h = 3;
         break;
     }
-    ((Unkstruct_801202A0 *)a0)->unk10A.h = 0;
+    ((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h = 0;
 }
 
 
@@ -719,7 +719,7 @@ void func_80185920(void *a0) {
     s32 a1;
     s16 temp;
 
-    x = ((Unkstruct_801202A0 *)a0)->unk10A.h;
+    x = ((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h;
     if (x == 1) {
     } else if (x < 2) {
     } else if (x == 2) {
@@ -731,7 +731,7 @@ void func_80185920(void *a0) {
     }
 
     a1 = ((Unkstruct_801202A0 *)a0)->unk20.val;
-    ((Unkstruct_801202A0 *)a0)->unk10A.h = 0;
+    ((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h = 0;
     temp = ((Unkstruct_8001C9D0 *)a1)->head.unk18.w.unk1A.s;
     if (temp < 0x1000) {
         ((Unkstruct_8001C9D0 *)a1)->head.unk18.w.unk1A.s = temp + 0x40;
@@ -1047,8 +1047,8 @@ void func_801861D0(s32 a0) {
 void func_8018624C(s32 arg0) {
     s16 temp;
 
-    if (((Unkstruct_801202A0 *)arg0)->unk64->unk10A.h == 3) {
-        temp = ((Unkstruct_801202A0 *)arg0)->unk10A.h;
+    if (((Unkstruct_801202A0 *)arg0)->unk64->unk100.w.unk10A.h == 3) {
+        temp = ((Unkstruct_801202A0 *)arg0)->unk100.w.unk10A.h;
         if (temp == 1 && func_8012DEB8(arg0, D_80192980, &D_80192988) == temp) {
             D_80126B96 = 0x400F;
             D_80126B98 = 0;
@@ -1107,7 +1107,7 @@ void func_8018645C(s32 arg0) {
     s16 temp;
 
     if (CAST_NONSTRUCT(s16, (*(s32 *)D_801C7E50), 0x10A) == 3) {
-        temp = ((Unkstruct_801202A0 *)arg0)->unk10A.h;
+        temp = ((Unkstruct_801202A0 *)arg0)->unk100.w.unk10A.h;
         if (temp == 1 && func_8012DEB8(arg0, D_80192980, &D_80192988) == temp) {
             D_80126B96 = 0x400F;
             D_80126B98 = 0;

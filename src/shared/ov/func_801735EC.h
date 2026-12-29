@@ -4,6 +4,6 @@ void func_801735EC(Unkstruct_80126B58 *a0) {
     if (D_80126B40 != 0) {
         a0->unk44.s |= 0x40000;
     }
-    guess_SetVertSpeed((s32 *)a0, D_80126B32 << 16);
-    func_80171A1C((u8 *)a0);
+    guess_SetVertSpeed(a0, D_80126B32 << 16);
+    func_80171A1C(a0);
 }

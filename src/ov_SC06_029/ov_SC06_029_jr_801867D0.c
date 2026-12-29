@@ -106,19 +106,19 @@ void func_80186980(s32 param_1) {
 }
 
 void func_801869F8(s32 param_1) {
-    guess_StartActorSequence(D_801DFF70, ((Unkstruct_801202A0 *)param_1)->unkF8.val);
+    guess_StartActorSequence(D_801DFF70, ((Unkstruct_801202A0 *)param_1)->extC.w.unkF8.val);
 }
 
 void func_80186A28(s32 param_1) {
-    guess_StartActorSequence(D_801DFF74, ((Unkstruct_801202A0 *)param_1)->unkF8.val);
+    guess_StartActorSequence(D_801DFF74, ((Unkstruct_801202A0 *)param_1)->extC.w.unkF8.val);
 }
 
 void func_80186A58(s32 param_1) {
-    guess_StartActorSequence(D_801DFF78, ((Unkstruct_801202A0 *)param_1)->unkF8.val);
+    guess_StartActorSequence(D_801DFF78, ((Unkstruct_801202A0 *)param_1)->extC.w.unkF8.val);
 }
 
 void func_80186A88(s32 param_1) {
-    guess_StartActorSequence(D_801DFF7C, ((Unkstruct_801202A0 *)param_1)->unkF8.val);
+    guess_StartActorSequence(D_801DFF7C, ((Unkstruct_801202A0 *)param_1)->extC.w.unkF8.val);
 }
 
 s32 func_80186AB8(void) {
@@ -491,7 +491,7 @@ void func_80187660(s32 arg0)
     switch (((Unkstruct_801202A0 *)D_801DFF88)->unk34) {
     case 0:
         guess_RequestSound(0xBD7, 0);
-        ((Unkstruct_801202A0 *)D_801DFF88)->unk10A.h = 1;
+        ((Unkstruct_801202A0 *)D_801DFF88)->unk100.w.unk10A.h = 1;
         ((Unkstruct_801202A0 *)D_801DFF88)->unk34 = ((Unkstruct_801202A0 *)D_801DFF88)->unk34 + 1;
         /* fallthrough */
     case 1:
@@ -550,7 +550,7 @@ void func_80187660(s32 arg0)
             CAST_ALIAS(s16, *(s32 *)(D_801DFF88 + 0x20), 0x10) = -0x200;
             CAST_ALIAS(s16, *(s32 *)(D_801DFF88 + 0x20), 0x12) = -0x80;
             *(s16 *)(((Unkstruct_801202A0 *)D_801DFF88)->unk20.p + 0x14) = 0x400;
-            ((Unkstruct_801202A0 *)D_801DFF88)->unk10A.h = 0;
+            ((Unkstruct_801202A0 *)D_801DFF88)->unk100.w.unk10A.h = 0;
             guess_UpdateActorModelMatrix(arg0);
             guess_HideObjectModel((u8 *)D_801DFF88);
             i = 0;
@@ -1145,7 +1145,7 @@ void func_80188D90(s32 a0) {
 void func_80189148(void *arg0) {
     D_801922C4[((Unkstruct_801202A0 *)arg0)->unk2]();
     if ((*(s32 *)(((Unkstruct_801202A0 *)arg0)->unk20.val + 4) >= 0) &&
-        (((Unkstruct_801202A0 *)arg0)->unk10A.h == 0) &&
+        (((Unkstruct_801202A0 *)arg0)->unk100.w.unk10A.h == 0) &&
         (((Unkstruct_801202A0 *)arg0)->unk0 != 0)) {
         func_80188D90(arg0);
     }

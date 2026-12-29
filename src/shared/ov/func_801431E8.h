@@ -12,7 +12,7 @@ void func_801431E8(Unkstruct_801202A0 *param_1) {
     d = iVar5;
     param_1->unk20.val = iVar5;
     if (iVar5 == 0) {
-        ((void (*)(void *))guess_FreeActorDuringSpawn)(param_1);
+        guess_FreeActorDuringSpawn(param_1);
     } else {
         ((void (*)(void *, void *))func_8001CA88)(d, &engData_801A4528);
         uVar2 = (u16)param_1->unk70;
@@ -28,6 +28,6 @@ void func_801431E8(Unkstruct_801202A0 *param_1) {
         } else {
             param_1->unkFC.h = 0;
         }
-        ((void (*)(void *))func_80142B2C)(param_1);
+        func_80142B2C(param_1);
     }
 }

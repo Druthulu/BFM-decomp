@@ -11,6 +11,6 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
     ptr->head.unk10.m.vz = 0;
     ptr->head.unk10.m.vx = 0;
     a0->unk1C = 0;
-    guess_UpdateActorModelMatrix((s32)a0);
-    guess_ClearVelocityAndSetGravity((s32)a0);
+    guess_UpdateActorModelMatrix(a0);
+    guess_ClearVelocityAndSetGravity(a0);
 }

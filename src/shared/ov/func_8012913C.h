@@ -4,7 +4,7 @@ Unkstruct_8011DB30 *func_8012913C(s32 arg0)
 {
     s32 iVar1;
     Unkstruct_8011DB30 *puVar2;
-    iVar1 = ((s32(*)(s32,s32))func_8001D074)(0x7E, 0x100);
+    iVar1 = func_8001D074(0x7E, 0x100);
     if (iVar1 == 0) {
         return NULL;
     }

@@ -8,18 +8,18 @@ s32 func_80155800(Unkstruct_80126B58 *arg0) {
     s32 var_v1;
     arg0->unk44.s |= 2;
     if (arg0->unkB8.u == 0x8000) {
-        ((void(*)(void *))func_801599A4)(arg0);
-        ((void(*)(void *))func_80159B3C)(arg0);
+        func_801599A4(arg0);
+        func_80159B3C(arg0);
         return;
     }
-    ((void (*)(void *))func_80155A44)(arg0);
-    if (((s32(*)(void *))guess_GetPadPressed)(arg0) & 0x80) {
+    func_80155A44(arg0);
+    if (guess_GetPadPressed(arg0) & 0x80) {
         temp_v1 = arg0->unk1A9;
         if (temp_v1 >= 4U) {
             if (arg0->unk1C0 != 0) {
-                ((void(*)(void *))func_80148AFC)(arg0);
-                ((void (*)(void *))func_80155F80)(arg0);
-                ((void(*)(void *))func_80154134)(arg0);
+                func_80148AFC(arg0);
+                func_80155F80(arg0);
+                func_80154134(arg0);
                 temp_v0 = arg0->unk1AA;
                 var_v1 = temp_v0 + 1;
                 if (temp_v0 == 0) {
@@ -28,7 +28,7 @@ s32 func_80155800(Unkstruct_80126B58 *arg0) {
                     var_v1 = 1;
                 }
                 arg0->unk1AA = var_v1;
-                ((void(*)(void *))func_80149B14)(arg0);
+                func_80149B14(arg0);
                 return;
             }
             if (arg0->unk1AA >= 2U) {
@@ -41,36 +41,36 @@ s32 func_80155800(Unkstruct_80126B58 *arg0) {
                 goto block_22;
             }
 block_13:
-            ((void(*)(void *))func_80148AFC)(arg0);
-            ((void (*)(void *))func_80155F80)(arg0);
-            ((void(*)(void *))func_80154134)(arg0);
-            ((void(*)(void *))guess_StartSquareAction)(arg0);
+            func_80148AFC(arg0);
+            func_80155F80(arg0);
+            func_80154134(arg0);
+            guess_StartSquareAction(arg0);
             D_8011F730 |= 3;
             return;
         }
     }
 block_15:
     if ((arg0->unk1A8 == 0) && (arg0->unk1A9 != 0)) {
-        if (((s32(*)(void *))guess_IsConfirmPressed)(arg0) != 0) {
-            ((void(*)(void *))func_801599A4)(arg0);
+        if (guess_IsConfirmPressed(arg0) != 0) {
+            func_801599A4(arg0);
             guess_EnterJumpState(arg0);
             return;
         }
-        if (!(((s32(*)(void *))guess_GetPadHeld)(arg0) & 8) && (((s32(*)(void *))guess_IsDirectionHeld)(arg0) != 0)) {
-            ((void(*)(void *))func_801599A4)(arg0);
+        if (!(guess_GetPadHeld(arg0) & 8) && (guess_IsDirectionHeld(arg0) != 0)) {
+            func_801599A4(arg0);
             func_8015A230(arg0);
             return;
         }
         goto block_22;
     }
 block_22:
-    if (((s32(*)(void *))guess_TickWaitTimer_2)(arg0) == 0) {
-        ((void(*)(s16, void *, void *))func_8001382C)((s16) -(s32) arg0->unk20.m->head.unk10.m.vy, &arg0->unk234, &sp10);
+    if (guess_TickWaitTimer_2(arg0) == 0) {
+        func_8001382C((s16) -(s32) arg0->unk20.m->head.unk10.m.vy, &arg0->unk234, &sp10);
         ((void(*)(void *, void *))guess_SetMoveVector)(arg0, &sp10);
-        ((void(*)(void *))guess_SetVelocityFromMoveVector)(arg0);
+        guess_SetVelocityFromMoveVector(arg0);
         guess_ApplyVelocity(arg0);
     }
     if (func_80161208(arg0) == 0) {
-        ((void (*)(void *, u8))func_80155FF8)(arg0, arg0->unk1AA);
+        func_80155FF8(arg0, arg0->unk1AA);
     }
 }

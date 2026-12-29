@@ -1,5 +1,5 @@
 /* func_80135260: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
-s32 func_80135260(s32 arg0, s32 arg1, s16 *arg2, s16 *arg3)
+s32 func_80135260(Unkstruct_8001C9D0 *arg0, s32 arg1, SVECTOR *arg2, SVECTOR *arg3)
 {
     u8 dead[56];
     s32 *p;
@@ -12,21 +12,21 @@ s32 func_80135260(s32 arg0, s32 arg1, s16 *arg2, s16 *arg3)
     SVECTOR *pe;
     u16 t;
 
-    switch (func_80135480((Unkstruct_8001C9D0 *)arg0, arg1, (Vec3s *)arg2, (Vec3s *)arg3)) {
+    switch (func_80135480(arg0, arg1, arg2, arg3)) {
     case 0:
         return 0;
     case 1:
-        q = arg0 + 0x34;
+        q = (s32)&arg0->unk34;
         p = (s32 *)((arg1 & 0xFFFFFFF) | 0x80000000);
         flag = 0;
         break;
     case 2:
-        q = arg0 + 0x34;
+        q = (s32)&arg0->unk34;
         p = (s32 *)((arg1 & 0xFFFFFFF) | 0x80000000);
         flag = 1;
         break;
     case 3:
-        q = arg0 + 0x34;
+        q = (s32)&arg0->unk34;
         p = &engData_801A447C;
         flag = 0;
         break;
@@ -51,7 +51,7 @@ loop:
         goto body;
     }
 hit:
-    func_80136A94(flag, arg0, (Vec3s *)arg3, q);
+    func_80136A94(flag, arg0, arg3, q);
     return 1;
 body:
     p = (s32 *)*p;

@@ -2,6 +2,6 @@
 void SHARED_FN(Unkstruct_801202A0 *arg0)
 {
     arg0->unk44.w.unk44 = 0x4000;
-    func_8012AD44((s32 *)arg0, 2);
+    func_8012AD44(arg0, 2);
     guess_RequestSound(0x684, 0);
 }

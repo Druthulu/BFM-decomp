@@ -403,7 +403,7 @@ extern s32 func_8017EA08(void *);
 extern s32 func_8017EAB0(s32);
 extern void func_8017EBA0(s32, s32);
 extern void func_8017ECD0(s32);
-extern void func_8017ED40(void *);
+extern void func_8017ED40(Unkstruct_801202A0 *);
 extern s32 func_8017ED9C(s32);
 extern s32 func_8017EE28(s32, s32, s32);
 extern s32 func_8017EEA4(s32, s32, s32);

@@ -14,7 +14,7 @@ void SHARED_FN(Unkstruct_801202A0 *param_1)
     out.vz = -0x40;
     m = &local_38;
     angle = (((u16)param_1->unk70 & 3) << 10) + (rand() & 0x3F0);
-    t = (u16)param_1->unk64->unk10A.h - 0x200;
+    t = (u16)param_1->unk64->unk100.w.unk10A.h - 0x200;
     RotMatrixY((s16)(angle + t), m);
     ApplyMatrixSV(m, &out, &out);
 
@@ -29,5 +29,5 @@ void SHARED_FN(Unkstruct_801202A0 *param_1)
     param_1->unk100.kSC06_018_8018B65C.unk108 = rand() & 0xF0;
 
     param_1->unk1C = 0x20;
-    func_8012AD44((s32 *)param_1, 3);
+    func_8012AD44(param_1, 3);
 }

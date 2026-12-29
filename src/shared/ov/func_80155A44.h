@@ -7,7 +7,7 @@ int func_80155A44(Unkstruct_80126B58 *param_1)
     switch (x) {
     case 0:
     case 1:
-        if ((((u8 (*)(int))guess_TestGameFlag)(0x85) & 0xFF) &&
+        if ((guess_TestGameFlag(0x85) & 0xFF) &&
             func_8014BEF8(param_1) &&
             param_1->unk1C0 &&
             (guess_GetPadPressed(param_1) & 0x10)) {
@@ -16,7 +16,7 @@ int func_80155A44(Unkstruct_80126B58 *param_1)
         }
         break;
     case 2:
-        if ((((u8 (*)(int))guess_TestGameFlag)(0x86) & 0xFF) &&
+        if ((guess_TestGameFlag(0x86) & 0xFF) &&
             (guess_GetPadPressed(param_1) & 0x10)) {
             func_80149CB4(param_1, 3);
             return 1;

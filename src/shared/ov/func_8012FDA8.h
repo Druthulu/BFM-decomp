@@ -9,13 +9,13 @@ void func_8012FDA8(Unkstruct_801202A0 *param_1)
         iVar1 = param_1->unk1C + 1;
         param_1->unk1C = iVar1;
         if (0x14 < iVar1) {
-            ((void (*)(void *, int))func_80131E00)(param_1, 0xd);
+            func_80131E00(param_1, 0xd);
             return;
         }
         uVar2 = func_8012CBF4(param_1);
         if ((uVar2 & 0x2000) != 0) {
             if ((uVar2 & 0xff) == 2) {
-                ((void (*)(void *, int))func_80131E00)(param_1, 0x12);
+                func_80131E00(param_1, 0x12);
                 return;
             }
             if ((uVar2 & 0xff) == 0x1a) {

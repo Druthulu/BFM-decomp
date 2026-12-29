@@ -5,12 +5,12 @@ void SHARED_FN(SVECTOR *a0, SVECTOR *a1) {
     MATRIX mat;
     s32 buf[8];
     s16 sv[4];
-    ReadRotMatrix((void *)((s32 *)&mat));
+    ReadRotMatrix(&mat);
     PushMatrix();
     sv[0] = (s16)(a0->vx - mat.t[0]);
     sv[1] = (s16)(a0->vy - mat.t[1]);
     sv[2] = (s16)(a0->vz - mat.t[2]);
-    func_8004974C((void *)((s32 *)&mat), (void *)buf);
-    ApplyMatrixSV((void *)buf, (void *)sv, a1);
+    func_8004974C(&mat, buf);
+    ApplyMatrixSV(buf, sv, a1);
     PopMatrix();
 }

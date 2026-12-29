@@ -22,5 +22,5 @@ void func_80183754(Unkstruct_80126B58 *a0) {
     func_80181CE0();
     v0 = a0->unk214.u;
     a0->unk214.u = v0 + 1;
-    ((void (*)(void *))func_80183C94)(a0);
+    func_80183C94(a0);
 }

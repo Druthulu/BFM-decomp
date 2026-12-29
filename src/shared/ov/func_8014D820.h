@@ -1,5 +1,5 @@
 /* func_8014D820: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
-s32 func_8014D820(s32 a0, u16 *a1, u16 *a2)
+s32 func_8014D820(Unkstruct_80126B58 *a0, SVECTOR *a1, SVECTOR *a2)
 {
 
     extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
@@ -27,23 +27,23 @@ s32 func_8014D820(s32 a0, u16 *a1, u16 *a2)
   s32 r;
   s32 t;
   s32 u;
-  s32 a0v;
-  t = a2[0];
-  u = a1[0];
+  Unkstruct_80126B58 *a0v;
+  t = (u16)a2->vx;
+  u = (u16)a1->vx;
   dx = t - u;
 a0v = a0;
-  new_var3 = (s16) dx;
-  t = a2[2];
-  u = a1[2];
+  new_var3 = (s16)dx;
+  t = (u16)a2->vz;
+  u = (u16)a1->vz;
   dz = t - u;
-  if (((s16) (dx | dz)) == 0)
+  if (((s16)(dx | dz)) == 0)
   {
     goto fail;
   }
   desc.x = dx;
-  desc.y = a2[1] - a1[1];
-  desc.z = a2[2] - a1[2];
-  ent = *((Unkstruct_801202A0 **) (a0v + 0x170));
+  desc.y = (u16)a2->vy - (u16)a1->vy;
+  desc.z = (u16)a2->vz - (u16)a1->vz;
+  ent = a0v->unk170;
   if (ent->unk0 == 0)
   {
     goto fail;
@@ -56,15 +56,15 @@ a0v = a0;
   {
     goto fail;
   }
-  if (func_80135A4C(ent->unk20.m, ent->unk58, (s32 *) a1, (s32) a2) == 0)
+  if (func_80135A4C(ent->unk20.m, ent->unk58, a1, a2) == 0)
   {
     goto fail;
   }
-  ex = ent->unk4.i.hi.u - (*((u16 *) (a0v + 6)));
-  ez = ent->unkC.i.hi.u - (*((u16 *) (a0v + 0xE)));
-  r1 = (s16) ratan2((s16) dz, new_var3);
-  r2 = (s16) ratan2((s16) ez, (s16) ex);
-  r3 = (s16) func_80012A60(r1, r2);
+  ex = ent->unk4.i.hi.u - a0v->unk4.i.hi.u;
+  ez = ent->unkC.i.hi.u - a0v->unkC.i.hi.u;
+  r1 = (s16)ratan2((s16)dz, new_var3);
+  r2 = (s16)ratan2((s16)ez, (s16)ex);
+  r3 = (s16)func_80012A60(r1, r2);
   if (0x400 <= r3)
   {
     goto fail;
@@ -104,16 +104,16 @@ a0v = a0;
       {
         continue;
       }
-      func_80135888(p->unk20.val, p->unk58, (s32) (&pos), (s32) (&desc));
+      func_80135888(p->unk20.m, p->unk58, &pos, (SVECTOR *)&desc);
     }
 
   }
   else
   {
-    ang = ratan2(((s16) x0) - ((s16) tx), ((s16) z0) - ((s16) tz)) & 0xFFF;
+    ang = ratan2(((s16)x0) - ((s16)tx), ((s16)z0) - ((s16)tz)) & 0xFFF;
     func_800139C8(ang, engData_80180858, &out[0]);
-    func_800139C8((s16) (ang - 0x155), engData_80180858, &out[1]);
-    func_800139C8((s16) (ang + 0x155), engData_80180858, &out[2]);
+    func_800139C8((s16)(ang - 0x155), engData_80180858, &out[1]);
+    func_800139C8((s16)(ang + 0x155), engData_80180858, &out[2]);
     out[0].vx += pos.vx;
     out[0].vy = pos.vy;
     out[0].vz += pos.vz;
@@ -141,15 +141,15 @@ a0v = a0;
       {
         continue;
       }
-      if (func_8014DCE0((s32) p, (s32) (&pos), (s32) (&out[0])) != 0)
+      if (func_8014DCE0(p, &pos, &out[0]) != 0)
       {
-        __builtin_memcpy((void *) ((s32) (&desc)), (void *) ((s32) (&pos)), 8);
+        __builtin_memcpy((void *)((s32)(&desc)), (void *)((s32)(&pos)), 8);
       }
     }
 
   }
   r = func_80133784(0, &pos, (s32) (&desc));
-  if ((r == 0) || ((r == 0x2000) && ((((u16)guess_g_BoxHitNormalX.vx) | ((u16) guess_g_BoxHitNormalZ)) == 0)))
+  if ((r == 0) || ((r == 0x2000) && ((((u16)guess_g_BoxHitNormalX.vx) | ((u16)guess_g_BoxHitNormalZ)) == 0)))
   {
     ent->unk4.i.hi.u = desc.x - desc.f18;
     ent->unk8.i.hi.u = desc.y;
@@ -157,21 +157,21 @@ a0v = a0;
     desc.x -= pos.vx;
     desc.y -= pos.vy;
     desc.z -= pos.vz;
-    *((u16 *) (a0v + 6)) = a1[0] + desc.x;
+    a0v->unk4.i.hi.u = (u16)a1->vx + desc.x;
     new_var2 = desc.y;
     new_var2 = new_var2 + 0x10;
-    *((u16 *) (a0v + 0xA)) = a1[1] + new_var2;
-    *((u16 *) (a0v + 0xE)) = a1[2] + desc.z;
+    a0v->unk8.i.hi.u = (u16)a1->vy + new_var2;
+    a0v->unkC.i.hi.u = (u16)a1->vz + desc.z;
   }
   else
   {
-    *((u16 *) (a0v + 6)) = a1[0];
-    *((u16 *) (a0v + 0xA)) = a1[1] + 0x10;
-    *((u16 *) (a0v + 0xE)) = a1[2];
+    a0v->unk4.i.hi.u = (u16)a1->vx;
+    a0v->unk8.i.hi.u = (u16)a1->vy + 0x10;
+    a0v->unkC.i.hi.u = (u16)a1->vz;
   }
   return 1;
   fail:
-  *((s32 *) (a0v + 0x170)) = 0;
+  a0v->unk170 = 0;
 
   return 0;
 }

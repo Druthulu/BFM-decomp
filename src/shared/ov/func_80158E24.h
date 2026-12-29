@@ -9,11 +9,11 @@ void func_80158E24(Unkstruct_80126B58 *a0) {
         n = 4;
     }
     while (n > 0) {
-        func_80159434((s32)a0, c);
+        func_80159434(a0, c);
         if (a0->unk20.h->unk10.m.vx < 0xC00) {
             a0->unk20.h->unk10.m.vx = 0xC00;
             guess_SetAnimScript(a0, (s32)&D_800D5904);
-            guess_SetTexAnim((s32)a0, 0x20);
+            guess_SetTexAnim(a0, 0x20);
             guess_RequestSound(0x2A, 0);
             guess_RequestSound(0x1C, 0);
             guess_NextStep(a0);

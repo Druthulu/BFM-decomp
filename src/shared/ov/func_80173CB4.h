@@ -14,28 +14,28 @@ void func_80173CB4(Unkstruct_80126B58 *a0) {
     if (func_80171AB0(a0, tmp) != 0) {
         return;
     }
-    func_8014706C((void *)s0);
+    func_8014706C(s0);
     switch ((u8)D_80126B38.vx) {
     case 0:
-        guess_SetAnimScript((s32 *)s0, (s32)&D_800D5DA8);
+        guess_SetAnimScript(s0, (s32)&D_800D5DA8);
         s0->unk200 = 0x20;
         a = 0x843;
         goto ld0;
     case 1:
-        guess_SetAnimScript((s32 *)s0, (s32)&D_800D5DA8_b);
+        guess_SetAnimScript(s0, (s32)&D_800D5DA8_b);
         goto lb8;
     case 2:
-        guess_SetAnimScript((s32 *)s0, (s32)&D_800D5DA8);
+        guess_SetAnimScript(s0, (s32)&D_800D5DA8);
         goto lb8;
     case 3:
-        guess_SetAnimScript((s32 *)s0, (s32)&D_800D5DB8);
-        func_801553A8((s32 *)s0);
+        guess_SetAnimScript(s0, (s32)&D_800D5DB8);
+        func_801553A8(s0);
         goto lb8;
     default:
         goto ld8;
     }
 lb8:
-    func_8016BADC((void *)s0, -0x40, 0x40);
+    func_8016BADC(s0, -0x40, 0x40);
     s0->unk200 = 0x80;
     a = 0x6A6;
 ld0:
@@ -47,5 +47,5 @@ ld8:
     } else {
         s0->unk198 = 0;
     }
-    func_80171A1C((u8 *)s0);
+    func_80171A1C(s0);
 }

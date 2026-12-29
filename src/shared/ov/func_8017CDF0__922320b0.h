@@ -21,7 +21,7 @@ void func_8017CDF0(Unkstruct_8017FA5C *a0, ModelBlob_8013C0F8 *a1, Unkstruct_801
     Blk12 *prim;
     union { u8 *b; PolyFT3_8017CDF0 *ft3; PolyFT4_8017CDF0 *ft4; u32 *w; u32 a; } pkt;
     u32 ot;
-    u8 *vtx;
+    SVECTOR *vtx;
     SVECTOR *va; SVECTOR *vb; SVECTOR *vc; SVECTOR *vd;
     u32 w;
     s16 code;
@@ -40,7 +40,7 @@ void func_8017CDF0(Unkstruct_8017FA5C *a0, ModelBlob_8013C0F8 *a1, Unkstruct_801
     func_80052E38(&mtx);
 
     pkt.b = D_800A5E60;
-    part = (Part_8017CDF0 *)((u8 *)a1 + 0x14);
+    part = (Part_8017CDF0 *)(a1 + 1);
     nparts = a1->unk8;
     vtx = a1->unk10;
     ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
@@ -122,12 +122,12 @@ void func_8017CDF0(Unkstruct_8017FA5C *a0, ModelBlob_8013C0F8 *a1, Unkstruct_801
                     nprim = part->nprim;
                     for (i = 0; i < nprim; i++, prim++) {
                         w = prim->b;
-                        va = (SVECTOR *)(vtx + (w & 0xFFFF));
-                        vb = (SVECTOR *)(vtx + (w >> 16));
+                        va = (SVECTOR *)((u8 *)vtx + (w & 0xFFFF));
+                        vb = (SVECTOR *)((u8 *)vtx + (w >> 16));
                         w = prim->c;
                         tri[0] = *va;
                         tri[1] = *vb;
-                        vc = (SVECTOR *)(vtx + (w & 0xFFFF));
+                        vc = (SVECTOR *)((u8 *)vtx + (w & 0xFFFF));
                         w = w >> 16;
                         tri[2] = *vc;
                         gte_ldv3c(&tri[0]);
@@ -136,7 +136,7 @@ void func_8017CDF0(Unkstruct_8017FA5C *a0, ModelBlob_8013C0F8 *a1, Unkstruct_801
                         if (!(g.flag & 0x7F85E000)) {
                             gte_nclip();
                             code = w & 7;
-                            vd = (SVECTOR *)(vtx + (w & 0xFFF8));
+                            vd = (SVECTOR *)((u8 *)vtx + (w & 0xFFF8));
                             gte_stopz(&g.opz);
                             if (g.opz > 0) {
                                 switch (code) {

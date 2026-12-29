@@ -20,7 +20,7 @@ void func_80164418(Ent_80164930_80164930 *s0) {
     s1->unk10.m.vz = (s1->unk10.m.vz + 0x71) & 0xFFF;
     s1->unk10.m.vx = func_80012ABC(s1->unk10.m.vx, v[4], 0x2);
     s1->unk10.m.vy = func_80012ABC(s1->unk10.m.vy, v[5], 0x2);
-    ((s32 (*)(void *, s32, s32, s32))func_801630C4)(s0, 0, 0, 0x8000);
+    func_801630C4(s0, 0, 0, 0x8000);
     guess_AddVelocityToPos_2((s32 *)s0);
-    func_80162D88((s32 *)s0);
+    func_80162D88(s0);
 }

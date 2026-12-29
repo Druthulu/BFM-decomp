@@ -15,7 +15,7 @@ void func_80164F44(Ent_80164930_80164930 *arg0) {
         arg0->unk24.h.unk2E = 0x1000;
         arg0->unk24.h.unk2C = 0x1000;
         arg0->unk60.s = 0x80;
-        guess_SetWaitTimer_2((s32 *)arg0, 0xE);
+        guess_SetWaitTimer_2(arg0, 0xE);
         guess_NextStep(arg0);
     }
     func_80165124(arg0);
@@ -28,7 +28,7 @@ void func_80164F44(Ent_80164930_80164930 *arg0) {
     }
     arg0->unk66.s = sVar1;
     if (sVar1 == sVar3) {
-        func_80165140((s32)arg0);
+        func_80165140(arg0);
         arg0->unk66.s = 0;
     }
     func_801651B8(arg0);

@@ -11,10 +11,10 @@ void guess_ReturnPlayerToStandingState(s32 _arg0, s32 _arg1)
   new_var = &guess_g_PlayerActor;
   ((M2C_UNK (*)(void)) func_8016EF78)();
   new_var3 = *new_var;
-  if (((u32) (new_var3 - 0x19)) >= 2U)
+  if ((u32)(new_var3 - 0x19) >= 2U)
   {
-    ((M2C_UNK (*)(u16 *)) func_801599A4)(&guess_g_PlayerActor);
+    func_801599A4(&guess_g_PlayerActor);
     new_var2 = func_80159B3C;
-    ((M2C_UNK (*)(u16 *)) new_var2)(&guess_g_PlayerActor);
+    new_var2(&guess_g_PlayerActor);
   }
 }

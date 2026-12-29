@@ -1,5 +1,5 @@
 /* func_80135480: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
-s32 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, Vec3s *param_3, Vec3s *param_4)
+s32 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, SVECTOR *param_3, SVECTOR *param_4)
 {
 
     Blk16_956C in0, in1, rotout;
@@ -12,8 +12,8 @@ s32 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, Vec3s *param_3, Vec3
     s32 t18, t1A, t1C;
     s32 *m;
 
-    in0.a = param_3->x - param_1->unk34.f.unk48;
-    in0.c = param_3->z - param_1->unk34.f.unk50;
+    in0.a = param_3->vx - param_1->unk34.f.unk48;
+    in0.c = param_3->vz - param_1->unk34.f.unk50;
     if ((param_2 & 0x10000000) == 0) {
         if (in0.a * in0.a + in0.c * in0.c > 0x40000) {
             return 0;
@@ -25,10 +25,10 @@ s32 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, Vec3s *param_3, Vec3
         if (param_2 >= 0) {
             mode &= 0x40000000;
         }
-        in0.b = param_3->y - param_1->unk34.f.unk4C;
-        in1.a = param_4->x - param_1->unk34.f.unk48;
-        in1.b = param_4->y - param_1->unk34.f.unk4C;
-        in1.c = param_4->z - param_1->unk34.f.unk50;
+        in0.b = param_3->vy - param_1->unk34.f.unk4C;
+        in1.a = param_4->vx - param_1->unk34.f.unk48;
+        in1.b = param_4->vy - param_1->unk34.f.unk4C;
+        in1.c = param_4->vz - param_1->unk34.f.unk50;
         switch (mode) {
         case 0x60000000:
             m = &engData_801A445C;
@@ -95,14 +95,14 @@ s32 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, Vec3s *param_3, Vec3
     {
         SVECTOR *p = engData_8017F198;
         p->vx = in0.a;
-        p->vy = (u16)param_3->y - param_1->unk34.f.unk4C;
+        p->vy = (u16)param_3->vy - param_1->unk34.f.unk4C;
         p->vz = in0.c;
     }
     {
         SVECTOR *p = engData_8017F19C;
-        p->vx = (u16)param_4->x - param_1->unk34.f.unk48;
-        p->vy = (u16)param_4->y - param_1->unk34.f.unk4C;
-        p->vz = (u16)param_4->z - param_1->unk34.f.unk50;
+        p->vx = (u16)param_4->vx - param_1->unk34.f.unk48;
+        p->vy = (u16)param_4->vy - param_1->unk34.f.unk4C;
+        p->vz = (u16)param_4->vz - param_1->unk34.f.unk50;
     }
     return 1;
 }

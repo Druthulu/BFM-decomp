@@ -5,7 +5,7 @@ s32 func_801345F8(Map_80133AB0 *param_1)
     u32 c1, c2, cnt, v14;
     u16 uVar6, uVar2, rem;
     u16 *ptmp, *puVar4, uVar1, harg;
-    int hi, iVar9, iVar8, tbl;
+    int hi; S0_801347A0 *iVar9; S0_801347A0 *iVar8; int tbl;
     void *uVar3, *uVar10;
     S0_801347A0 *puVar7;
 
@@ -21,14 +21,14 @@ s32 func_801345F8(Map_80133AB0 *param_1)
         engData_801A4458 = puVar7->f0.u;
         return 1;
       do_mult:
-        tbl = ((int)param_1->cells);
+        tbl = (int)param_1->cells;
         uVar10 = param_1->p0C;
         uVar3 = param_1->p10;
-        iVar9 = ((int)param_1->p18);
-        iVar8 = ((int)param_1->p1C);
+        iVar9 = (S0_801347A0 *)(param_1->p18);
+        iVar8 = (S0_801347A0 *)(param_1->p1C);
         ptmp = (u16 *)((((u32)(u16)uVar2 * (u32)param_1->w + (u32)(u16)uVar6) * 2 & 0xffff) * 2 + tbl);
-        cnt = (u32)ptmp[1];
-        v14 = ((int)param_1->p14);
+        cnt = ptmp[1];
+        v14 = (int)param_1->p14;
         puVar4 = (u16 *)(v14 + (u32)*ptmp + cnt * 2) - 1;
         for (;;) {
             rem = cnt--;
@@ -38,9 +38,9 @@ s32 func_801345F8(Map_80133AB0 *param_1)
             hi = uVar1 & 0x8000;
             harg = hi;
             if (hi == 0)
-                puVar7 = (S0_801347A0 *)(iVar9 + (u32)uVar1 * 0x12);
+                puVar7 = (S0_801347A0 *)((u8 *)iVar9 + (u32)uVar1 * 0x12);
             else
-                puVar7 = (S0_801347A0 *)(iVar8 + (uVar1 & 0x7fff) * 0x16);
+                puVar7 = (S0_801347A0 *)((u8 *)iVar8 + (uVar1 & 0x7fff) * 0x16);
             if (func_801347A0((short)harg, puVar7, uVar3, uVar10) != 0)
                 goto found;
             puVar4 = puVar4 - 1;

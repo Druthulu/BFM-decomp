@@ -6,7 +6,7 @@ void func_80164DD0(Ent_80164930_80164930 *a0) {
     s32 sp18[2];
     s32 s2 = a0->unk4C.val;
     guess_GetPlayerFramePointsB(sp10, sp18);
-    func_80015954((s32)sp10, (u8 *)a0 + 4);
-    guess_TransformPosByObjMatrix(s2, (u8 *)a0 + 4);
+    func_80015954((s32)sp10, (s32)&a0->unk4);
+    guess_TransformPosByObjMatrix(s2, &a0->unk4);
     a0->unk8.i.hi.s = a0->unk8.i.hi.u - 0x40;
 }

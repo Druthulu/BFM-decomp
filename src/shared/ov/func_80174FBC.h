@@ -1,9 +1,9 @@
 /* func_80174FBC — shared body (overlay slot 0x80128158, h_exact b74d9b6b). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80174FBC(Unkstruct_80126948 *a0) {
-    u16 *p = (u16 *)((u8 *)a0 + 0x38);
+    u16 *p = &a0->unk38.u;
     if ((*p & 0x7FFF) != 0) {
-        func_80175014(a0, (u8 *)a0->unk34.path, *p & 0x7FFF);
+        func_80175014(a0, a0->unk34.path, *p & 0x7FFF);
         *p = *p - 1;
     } else {
         *p = *p | 0x8000;

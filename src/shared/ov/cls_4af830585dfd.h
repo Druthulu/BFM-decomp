@@ -3,5 +3,5 @@
 void SHARED_FN(void) {
     func_8014BB0C();
     func_8014BDC8();
-    ((s32 (*)(s32, s32))guess_RequestSound)(0x45C, 0);
+    guess_RequestSound(0x45C, 0);
 }

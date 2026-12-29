@@ -1,7 +1,7 @@
 /* func_80170DA4 — shared body (overlay slot 0x80128158, h_exact 8a43d3ee). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_80170DA4(u8 *a0) {
-    func_801719A4((int)a0, 3);
+void func_80170DA4(Unkstruct_80126B58 *a0) {
+    func_801719A4(a0, 3);
     func_80171990(a0);
     func_80170DE0(a0);
 }

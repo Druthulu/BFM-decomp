@@ -15,7 +15,7 @@ void func_80130D48(Unkstruct_801202A0 *arg0)
     }
 
     if ((u8)arg0->unk5C.h.unk5E == 0xB) {
-        ret = (Unkstruct_801202A0 *)guess_SpawnActor(0x33, 0, arg0);
+        ret = guess_SpawnActor(0x33, 0, arg0);
     } else {
         switch (val & 0xFFFF0000) {
         case 0x10000: {
@@ -93,20 +93,20 @@ void func_80130D48(Unkstruct_801202A0 *arg0)
                     break;
                 }
             }
-            ret = (Unkstruct_801202A0 *)guess_SpawnActor(val, j, arg0);
+            ret = guess_SpawnActor(val, j, arg0);
             break;
         }
         case 0x20000:
-            ret = (Unkstruct_801202A0 *)guess_SpawnActor(0x33, 0, arg0);
+            ret = guess_SpawnActor(0x33, 0, arg0);
             break;
         case 0x30000:
-            ret = (Unkstruct_801202A0 *)guess_SpawnActor(0x31, 0, arg0);
+            ret = guess_SpawnActor(0x31, 0, arg0);
             break;
         case 0x40000:
-            ret = (Unkstruct_801202A0 *)guess_SpawnActor(0x32, 0, arg0);
+            ret = guess_SpawnActor(0x32, 0, arg0);
             break;
         case 0x50000:
-            ret = (Unkstruct_801202A0 *)guess_SpawnActor(0x33, 0, arg0);
+            ret = guess_SpawnActor(0x33, 0, arg0);
             break;
         case 0x60000: {
             s32 rr = rand() & 0xFF;
@@ -119,11 +119,11 @@ void func_80130D48(Unkstruct_801202A0 *arg0)
             if (p->bp_current.u < 4U) {
                 id = 0x33;
             }
-            ret = (Unkstruct_801202A0 *)guess_SpawnActor(id, tbl[2], arg0);
+            ret = guess_SpawnActor(id, tbl[2], arg0);
             break;
         }
         case 0x70000:
-            ret = (Unkstruct_801202A0 *)guess_SpawnActor(0x27B, 0, arg0);
+            ret = guess_SpawnActor(0x27B, 0, arg0);
             break;
         default:
             return;

@@ -6,21 +6,21 @@ s32 func_8016163C(Unkstruct_80126B58 *a0, u32 a1)
     if ((a1 & 1) != 0) {
         func_801599A4(a0);
         func_80159B3C(a0);
-        guess_SpawnSmallObjectType2((s32)a0, 1);
+        guess_SpawnSmallObjectType2(a0, 1);
         func_80161D20(a0, a0->unk16E);
         return 1;
     }
     if ((a1 & 0x4000) != 0) {
         func_801599A4(a0);
         func_8015BF48(a0);
-        guess_SpawnSmallObjectType2((s32)a0, 1);
+        guess_SpawnSmallObjectType2(a0, 1);
         func_80161D20(a0, a0->unk16E);
         return 2;
     }
     if ((a1 & 0x2000) != 0) {
         func_801599A4(a0);
         func_80159B3C(a0);
-        guess_SpawnSmallObjectType2((s32)a0, 1);
+        guess_SpawnSmallObjectType2(a0, 1);
         func_80161D20(a0, a0->unk16E);
         return 4;
     }
@@ -28,7 +28,7 @@ s32 func_8016163C(Unkstruct_80126B58 *a0, u32 a1)
         if (a0->unk16C != 0x15) {
             return 0;
         }
-        if (func_8014A6C4((s32)a0) == 0) {
+        if (func_8014A6C4(a0) == 0) {
             return 0;
         }
         func_801599A4(a0);

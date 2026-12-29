@@ -115,7 +115,7 @@ void func_80181CDC(Unkstruct_801202A0 *obj) {
     Rot1CDC  ta, tb;
     s32  sum;
 
-    switch (obj->unk10A.h) {
+    switch (obj->unk100.w.unk10A.h) {
     case 0:
         break;
 
@@ -179,7 +179,7 @@ void func_80181CDC(Unkstruct_801202A0 *obj) {
             obj->unkFE.h += guess_GetAngleStepToward(tb.b, ta.b, 8);
 
             if ((s16)obj->unk100.kSC05_010_801828E0.unk102 <= 0) {
-                obj->unk10A.h = 2;
+                obj->unk100.w.unk10A.h = 2;
                 obj->unk100.kSC05_010_801828E0.unk102 = 0xF;
             }
         }
@@ -190,7 +190,7 @@ void func_80181CDC(Unkstruct_801202A0 *obj) {
         if (obj->unk100.kSC05_010_801828E0.unk102 != 0) {
             obj->unkFE.h += 0x18;
         } else {
-            obj->unk10A.h = 3;
+            obj->unk100.w.unk10A.h = 3;
             guess_RequestSound(0x89A, 0);
         }
         break;
@@ -204,7 +204,7 @@ void func_80181CDC(Unkstruct_801202A0 *obj) {
 
             if (pos.vz > 0) {
                 if (obj->unk64->unk34 < 4) {
-                    obj->unk10A.h = 1;
+                    obj->unk100.w.unk10A.h = 1;
                     obj->unk64->unk100.h = 0;
                 }
             }
@@ -274,7 +274,7 @@ void func_80181CDC(Unkstruct_801202A0 *obj) {
 
             if (pos.vz > 0) {
                 if (obj->unk64->unk34 < 4) {
-                    obj->unk10A.h = 1;
+                    obj->unk100.w.unk10A.h = 1;
                     obj->unk64->unk100.h = 0;
                 }
             }

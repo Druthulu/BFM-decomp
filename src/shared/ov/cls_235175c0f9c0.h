@@ -31,19 +31,19 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
         a0->extC.kSC06_024_80189F64.unkF4 =
         a0->extC.kSC06_024_80189F64.unkF5 =
         a0->extC.kSC06_024_80189F64.unkF6 =
-        a0->unkF8.b.b0 =
-        a0->unkF8.b.b1 =
-        a0->unkF8.b.b2 = v;
+        a0->extC.w.unkF8.b.b0 =
+        a0->extC.w.unkF8.b.b1 =
+        a0->extC.w.unkF8.b.b2 = v;
     }
 
-    guess_AddPolyG4((u8 *)a0 + 0xCC, &D_800AE620);
+    guess_AddPolyG4(&a0->unkCC, &D_800AE620);
 
     {
         s32 d = a0->unk1C - 1;
 
         a0->unk1C = d;
         if (d == 0) {
-            ((void (*)(void *))guess_FreeActor)(a0);
+            guess_FreeActor(a0);
         }
     }
 }

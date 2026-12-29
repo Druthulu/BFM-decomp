@@ -7,7 +7,7 @@ void func_80129010(void) {
     Unkstruct_8011DB30 *s1;
     s32 idx;
     void (*fp)(void *);
-    s1 = (Unkstruct_8011DB30 *)((s32)&D_8011DB30);
+    s1 = (Unkstruct_8011DB30 *)(&D_8011DB30);
     if (D_8011DB2C == 0) {
         return;
     }

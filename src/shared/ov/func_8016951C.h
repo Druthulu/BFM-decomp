@@ -10,7 +10,7 @@ void func_8016951C(Unkstruct_8011D030 *param_1)
         guess_AddVelocityToPos_4(param_1);
         param_1->unk14.val = param_1->unk14.val + 0x8000;
     } else {
-        ((void (*)(void *))guess_FreeSmallObject)(param_1);
+        guess_FreeSmallObject(param_1);
     }
     return;
 }

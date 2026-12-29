@@ -2,7 +2,7 @@
 s32 func_801759D8(void)
 {
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTables"); // Names ledger: config/names.tsv guess_g_FrontOrderingTables
-    Unkstruct_8011F7A8 *p = (Unkstruct_8011F7A8 *)((u8 *)&guess_g_HudState);
+    Unkstruct_8011F7A8 *p = &guess_g_HudState;
     u32 *ptr;
     u32 old;
     u32 *p2;
@@ -11,7 +11,7 @@ s32 func_801759D8(void)
         return;
     }
     sq = (S2_800B9A02 *)&guess_g_DoubleBufferIndex;
-    ptr = ((u32 *)aFrontOrderingTables[sq->h].unk4.v0.org);
+    ptr = (u32 *)aFrontOrderingTables[sq->h].unk4.v0.org;
     old = ptr[1];
     ptr[1] = (old & 0xff000000) | ((u32)p->unk40[sq->h] & 0xffffff);
     p2 = p->unk38[sq->h];

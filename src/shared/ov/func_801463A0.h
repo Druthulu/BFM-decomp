@@ -10,23 +10,23 @@ void func_801463A0(void)
     extern u16 D_80126BE0_hw __asm__("D_80126BE0");   /* halfword view of BE0 — see NEW IDIOM above */
     Unkstruct_8001C9D0 *obj;
     short v;
-    obj = (s32)guess_g_PlayerModelPtr;
-    func_8014C6F4((s32)&guess_g_PlayerActor);
-    func_80155150((s32)&guess_g_PlayerActor);
-    func_801470C0((s32)&guess_g_PlayerActor);
-    func_80147478((s32)&guess_g_PlayerActor);
-    func_80147118((s32)&guess_g_PlayerActor);
+    obj = guess_g_PlayerModelPtr;
+    func_8014C6F4(&guess_g_PlayerActor);
+    func_80155150(&guess_g_PlayerActor);
+    func_801470C0(&guess_g_PlayerActor);
+    func_80147478(&guess_g_PlayerActor);
+    func_80147118(&guess_g_PlayerActor);
     if (obj != 0) {
         v = guess_g_PlayerPosX + D_80126C90;
         { short *q = &obj->head.unk8.sv.vx; *q = v; }
-        { s32 *q = &obj->unk34.q[1].b; *q = (s32)v; }
+        { s32 *q = &obj->unk34.q[1].b; *q = v; }
         v = guess_g_PlayerPosY + D_80126C92;
         { short *q = &obj->head.unk8.sv.vy; *q = v; }
-        { s32 *q = &obj->unk34.q[1].c; *q = (s32)v; }
+        { s32 *q = &obj->unk34.q[1].c; *q = v; }
         v = guess_g_PlayerPosZ + D_80126C94;
         obj->head.unk8.w.unkC.s = v;
         obj->head.unk2C.u = obj->head.unk2C.u | 0x11;
-        obj->unk34.f.unk50 = (s32)v;
+        obj->unk34.f.unk50 = v;
     }
     func_8014BDE8((s32)&guess_g_PlayerActor);
     D_80126BE8[0] = D_80126BE0[0];
@@ -35,7 +35,7 @@ void func_801463A0(void)
     D_80126BE4 = guess_g_PlayerPosZ;
     D_80126BA0 = D_80126B9C;
     D_80126B9C = D_80126B9C & 0x3FFFFFFF;
-    func_801508F8((s32)&guess_g_PlayerActor);
+    func_801508F8(&guess_g_PlayerActor);
     D_80126C9E = 0;
     func_8014B5B0(&guess_g_PlayerActor);
     func_80161D88((s32)&guess_g_PlayerActor);

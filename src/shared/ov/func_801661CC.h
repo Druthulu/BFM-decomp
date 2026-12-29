@@ -3,7 +3,7 @@
 void func_801661CC(Unkstruct_8011D030 *param_1)
 {
     if (guess_StepPairSequence(param_1->unk20.h, &param_1->unk24.seq) != 0) {
-        ((void (*)(void *))guess_FreeSmallObject)(param_1);
+        guess_FreeSmallObject(param_1);
     } else {
         guess_AddVelocityToPos_4(param_1);
         param_1->unk10.val = (param_1->unk10.val >> 1) + (param_1->unk10.val >> 2);

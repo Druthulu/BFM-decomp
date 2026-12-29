@@ -24,7 +24,7 @@ void guess_UpdateCamera(void)
     } else if (aD801150D6_u == 2) {
         cam = D_80126F04;
     } else {
-        cam = (s32 *)((u8 *)guess_g_MainCamera);
+        cam = (s32 *)(guess_g_MainCamera);
         if (aD801150D6_u == 3) {
             cam = D_80126FA8;
         }

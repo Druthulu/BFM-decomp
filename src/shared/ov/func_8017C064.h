@@ -45,5 +45,5 @@ void func_8017C064(Unkstruct_8011D030 *a0)
         a0->unk1C.s = 0;
         a0->unk2.s = a0->unk2.u + 1;
     }
-    ((void (*)(void *))func_8017C218)(a0);
+    func_8017C218(a0);
 }

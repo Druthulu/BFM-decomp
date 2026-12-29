@@ -3,8 +3,8 @@
 void func_80152E4C(s32 a0) {
     Unkstruct_80126B58 *s0 = a0;
     s32 v0;
-    func_80149020((s32 *)s0);
-    func_80153B58((s32 *)s0);
+    func_80149020(s0);
+    func_80153B58(s0);
     guess_SetVelocityFromMoveVector(s0);
     guess_ApplyVelocity(s0);
     v0 = s0->unkDF;
@@ -24,6 +24,6 @@ void func_80152E4C(s32 a0) {
         func_801472C8(s0);
         func_801470B4(s0);
         func_8015369C(s0);
-        guess_NextStep((void *)s0);
+        guess_NextStep(s0);
     }
 }

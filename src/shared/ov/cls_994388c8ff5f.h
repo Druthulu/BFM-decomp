@@ -2,6 +2,6 @@
  * exemplar src/ov_SC06_022/ov_SC06_022_jr_8017BEBC.c:3545 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0 */
 void SHARED_FN(Unkstruct_8011DB30 *arg0) {
     if (guess_StepPairSequence(arg0->unk20.val, (s32 *)(((s32)arg0) + 0x24)) == 1) {
-        func_801292C8((u8 *)arg0);
+        func_801292C8(arg0);
     }
 }

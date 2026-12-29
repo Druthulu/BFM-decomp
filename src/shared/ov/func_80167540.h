@@ -23,8 +23,8 @@ shared:
         }
         arg0->unk10.i.hi.s = (s16) (arg0->unk10.i.hi.s + arg0->unk1C.s);
         arg0->unk38.mat = node->unk20.p->unk34.coord;
-        ((void (*)(Unkstruct_8011D030 *, s32, s32, s32))func_801670E4)(arg0, 0, 0, 0);
-        ent = ((Unkstruct_8011D030 *(*)(s32, Unkstruct_8011D030 *, s16, s16, s32, s32, s32))guess_SpawnSmallObject)(0xE, arg0, node->unk4.i.hi.s, node->unk8.i.hi.s, node->unkC.i.hi.s, 0, 0);
+        func_801670E4(arg0, 0, 0, 0);
+        ent = guess_SpawnSmallObject(0xE, arg0, node->unk4.i.hi.s, node->unk8.i.hi.s, node->unkC.i.hi.s, 0, 0);
         if (ent != 0) {
             ent->unk38.mat = node->unk20.p->unk34.coord;
         }
@@ -33,6 +33,6 @@ shared:
             arg0->unk2.u = (u16) (arg0->unk2.u + 1);
         }
     } else {
-        ((void(*)(Unkstruct_8011D030 *))guess_FreeSmallObject)(arg0);
+        guess_FreeSmallObject(arg0);
     }
 }

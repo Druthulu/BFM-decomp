@@ -1,5 +1,5 @@
 /* func_8015444C: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
-void func_8015444C(void *a0v, s32 *arg1x, s32 *arg2x, s32 *arg3x) {
+void func_8015444C(Unkstruct_80126B58 *a0v, s32 *arg1x, s32 *arg2x, s32 *arg3x) {
     Unkstruct_80126B58 *arg0 = a0v;
     s32 *arg1 = arg1x;
     s32 *arg2 = arg2x;
@@ -103,7 +103,7 @@ void func_8015444C(void *a0v, s32 *arg1x, s32 *arg2x, s32 *arg3x) {
                     break;
                 case 14:
                     if (*arg3 == 0) {
-                        guess_SetTexAnimScript((u8 *)arg0, arg0->unkB4.p[arg0->unkBC + 1]);
+                        guess_SetTexAnimScript(arg0, arg0->unkB4.p[arg0->unkBC + 1]);
                     }
                     arg0->unkB8.u = 1;
                     arg0->unkBC = arg0->unkBC + 2;
@@ -111,7 +111,7 @@ void func_8015444C(void *a0v, s32 *arg1x, s32 *arg2x, s32 *arg3x) {
                     break;
                 case 15:
                     if (*arg3 == 0) {
-                        guess_SetTexAnim((s32)arg0, arg0->unkB4.p[arg0->unkBC + 1]);
+                        guess_SetTexAnim(arg0, arg0->unkB4.p[arg0->unkBC + 1]);
                     }
                     arg0->unkB8.u = 1;
                     arg0->unkBC = arg0->unkBC + 2;
@@ -119,7 +119,7 @@ void func_8015444C(void *a0v, s32 *arg1x, s32 *arg2x, s32 *arg3x) {
                     break;
                 case 16:
                     if (*arg3 == 0) {
-                        func_801553C0((s32)arg0);
+                        func_801553C0(arg0);
                     }
                     arg0->unkB8.u = 1;
                     arg0->unkBC = arg0->unkBC + 1;
@@ -128,7 +128,7 @@ void func_8015444C(void *a0v, s32 *arg1x, s32 *arg2x, s32 *arg3x) {
                     break;
                 case 17:
                     if (*arg3 == 0) {
-                        func_80155440((s32 *)arg0);
+                        func_80155440(arg0);
                     }
                     arg0->unkB8.u = 1;
                     arg0->unkBC = arg0->unkBC + 1;
@@ -146,7 +146,7 @@ void func_8015444C(void *a0v, s32 *arg1x, s32 *arg2x, s32 *arg3x) {
                     break;
                 case 19:
                     if (*arg3 == 0) {
-                        func_801553A8((s32 *)arg0);
+                        func_801553A8(arg0);
                     }
                     arg0->unkB8.u = 1;
                     arg0->unkBC = arg0->unkBC + 1;
@@ -226,7 +226,7 @@ void func_8015444C(void *a0v, s32 *arg1x, s32 *arg2x, s32 *arg3x) {
                     func_8015444C(arg0, arg1, arg2, arg3);
                     break;
                 default:
-                    p->head.unk20.s = (s32)(op + 0x10);
+                    p->head.unk20.s = op + 0x10;
                     arg0->unkB8.u = (u16)arg0->unkBA;
                     arg0->unkBC++;
                     arg0->unkBD.s++;

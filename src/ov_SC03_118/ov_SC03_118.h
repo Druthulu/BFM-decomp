@@ -546,7 +546,7 @@ extern void func_80182380(s32);
 extern void func_801823F8(void *);
 extern void func_8018244C(s32);
 extern void func_801824A0(int);
-extern void func_80182550(void *);
+extern void func_80182550(Unkstruct_801202A0 *);
 extern void func_80182704(Unkstruct_801202A0 *);
 extern void func_80182714(Unkstruct_801202A0 *);
 extern void func_8018276C(s32);

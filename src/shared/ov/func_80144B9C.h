@@ -70,11 +70,11 @@ extern s32 D_801274C8, D_801274CC, D_801274D0, D_801274D4, D_801270B8, D_8012752
 extern s32 D_801151D8, D_8011DB28;
 
 void func_80144B9C(void) {
-    Unkstruct_80126B58 *p10 = (Unkstruct_80126B58 *)&guess_g_PlayerActor;
+    Unkstruct_80126B58 *p10 = &guess_g_PlayerActor;
     Unkstruct_80078E78 *p14 = &guess_g_PlayerRecord;
-    register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
+    register Unkstruct_8012956C *p = guess_g_RenderWork;
     Dst *p18 = &D_800AE6A8;
-    Unkstruct_80126948 *p1C = (Unkstruct_80126948 *)((u8 *)guess_g_MainCamera);
+    Unkstruct_80126948 *p1C = guess_g_MainCamera;
     HDR *hdr;
     Blob36 *ent;
     Blob36 **tbl;
@@ -124,7 +124,7 @@ void func_80144B9C(void) {
     p10->unk154.u.vx = p10->unk15C.u.vx = p10->unk4.i.hi.u;
     p10->unk154.v.vy = p10->unk15C.u.vy = p10->unk8.i.hi.u;
     p10->unk154.u.vz = p10->unk15C.u.vz = p10->unkC.i.hi.u;
-    guess_CopyVec3HighHalves((void *)((s32)p10 + 4), D_80126DB0);
+    guess_CopyVec3HighHalves(&p10->unk4, D_80126DB0);
     D_80126DB6 = p10->unk20.h->unk10.m.vy;
     if (p->unkA3DA == 0x1000 &&
         (p->unkA3DC == 0x1000 || p->unkA3DC == 0x2000) && flag == 0) {
@@ -141,7 +141,7 @@ void func_80144B9C(void) {
     if (p->unkA3D8 == 0x3069) {
         p1C->unkA0.b = ent->unk0.v1.unk3;
     }
-    guess_g_ActiveCamera = (s32)p1C;
+    guess_g_ActiveCamera = p1C;
     func_8002850C(hdr->f0, hdr->f2, hdr->f4);
     D_800A5E88[0].vx = hdr->f6;
     D_800A5E88[0].vy = hdr->f8;

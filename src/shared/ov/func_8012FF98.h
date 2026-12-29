@@ -7,10 +7,10 @@ void func_8012FF98(Unkstruct_801202A0 *a0) {
         if (p != 0) {
             p->unk4.u ^= 0x80000000;
         }
-        if (guess_TickWaitTimer((s32)a0)) {
-            func_80130D48((s32)a0);
-            func_801319E0((s32)a0);
+        if (guess_TickWaitTimer(a0)) {
+            func_80130D48(a0);
+            func_801319E0(a0);
         }
     }
-    guess_CallActorEventHandler((Unkstruct_801202A0 *)a0, 0x10);
+    guess_CallActorEventHandler(a0, 0x10);
 }

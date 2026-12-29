@@ -4,7 +4,7 @@ s32 func_80146AFC(D_87298 *arg0)
 {
     Unkstruct_8011D030 *p;
     u8 *end;
-    p = (Unkstruct_8011D030 *)((u8 *)&guess_g_SmallObjectPool);
+    p = (Unkstruct_8011D030 *)(&guess_g_SmallObjectPool);
     end = (u8 *)p + 0xA50;
     if ((u32)p < (u32)end) {
         do {

@@ -6,7 +6,7 @@ void func_80186CE8(Unkstruct_801202A0 *a0) {
     v0 = guess_AllocModelObject();
     a0->unk20.val = v0;
     if (v0 == 0) {
-        guess_FreeActorDuringSpawn((void *)a0);
+        guess_FreeActorDuringSpawn(a0);
         return;
     }
     guess_InitModelObject(v0, (s32)D_801E0294);
@@ -15,7 +15,7 @@ void func_80186CE8(Unkstruct_801202A0 *a0) {
     a0->unk58 = v1;
     a0->unk5C.h.unk5C = (u16)((a0->unk5C.h.unk5C) | 0xC00);
     guess_StartActorSequence(a0, engData_8017EF34);
-    func_8012B200((u8 *)a0);
+    func_8012B200(a0);
     v0 = a0->unk2;
     v0 = v0 + 1;
     a0->unk2 = (u16)v0;

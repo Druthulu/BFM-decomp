@@ -19,8 +19,8 @@ s32 func_8016DC20(Unkstruct_8011D030 *param_1) {
         p += 0x2c;
     } while (i < 0x1e);
 
-    guess_TransformPosByObjMatrix(obj, (u8 *)param_1 + 4);
-    r = func_801619D0((void *)obj);
+    guess_TransformPosByObjMatrix(obj, &param_1->unk4);
+    r = func_801619D0(obj);
     i = 0;
     if (r != 0) {
         p = (u16 *)&guess_g_SmallObjectPool;
@@ -30,7 +30,7 @@ s32 func_8016DC20(Unkstruct_8011D030 *param_1) {
             p += 0x2c;
         } while (i < 0x1e);
 
-        guess_SpawnSmallObject(0x11, (void *)param_1, param_1->unk4.i.hi.s,
+        guess_SpawnSmallObject(0x11, param_1, param_1->unk4.i.hi.s,
                       (s16)(param_1->unk8.i.hi.u - 8),
                       param_1->unkC.i.hi.s, 0, 0);
         w[0].vx = param_1->unk4.i.hi.u;
@@ -41,7 +41,7 @@ s32 func_8016DC20(Unkstruct_8011D030 *param_1) {
         func_800D23D0(&w[1].vx);
         i = 0;
         do {
-            e = guess_SpawnSmallObject(0x12, (void *)param_1, obj->unk4.i.hi.s,
+            e = guess_SpawnSmallObject(0x12, param_1, obj->unk4.i.hi.s,
                               obj->unk8.i.hi.s, obj->unkC.i.hi.s,
                               i, 0);
             if (e != 0) {
@@ -55,7 +55,7 @@ s32 func_8016DC20(Unkstruct_8011D030 *param_1) {
     }
 ddb0:
     if (((engData_801A5218 != obj->unk4.i.hi.s) || (engData_801A521C != obj->unkC.i.hi.s))
-        && (node = (Unkstruct_800B5BD8 *)func_800D21C4(param_1, engData_80181F0C, 0x18), node != 0)) {
+        && (node = func_800D21C4(param_1, engData_80181F0C, 0x18), node != 0)) {
         engData_801A5218 = obj->unk4.i.hi.u;
         { u16 *q = &obj->unkC.i.hi.u; engData_801A521C = *q; }
         func_800D1FC8(param_1, 7);
@@ -64,11 +64,11 @@ ddb0:
         node->head.unk18.w.unk18.u = 0x3000;
         node->head.unk24.b.unk26 = 0xFF;
         node->head.unk4.u = node->head.unk4.u | 0x50000000;
-        guess_StartPairSequence(&node->head, (u8 *)param_1 + 0x24, engData_80181F18);
-        ((s32 (*)(void *, void *))guess_StepPairSequence)(node, (u8 *)param_1 + 0x24);
+        guess_StartPairSequence(&node->head, &param_1->unk24.seq, engData_80181F18);
+        guess_StepPairSequence(&node->head, &param_1->unk24.seq);
         param_1->unk2.u = param_1->unk2.u + 1;
         return;
     }
 done:
-    ((void (*)(void *))guess_FreeSmallObject)(param_1);
+    guess_FreeSmallObject(param_1);
 }

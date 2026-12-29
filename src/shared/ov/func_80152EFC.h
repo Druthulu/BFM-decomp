@@ -4,10 +4,10 @@
  * Confidence low, xref chain: func_80149020(a0); if !func_801536DC(a0) (eases +6/+A/+E toward +0xA0/+0xA2/+0xA4, 0 when there): +0xDE = 1, +0xDF = 0, step +0x2 += 1
  * Names ledger: config/names.tsv guess_EaseToSavedPosThenNextStep_3 */
 void guess_EaseToSavedPosThenNextStep_3(Unkstruct_80126B58 *a0) {
-    func_80149020((s32 *)a0);
+    func_80149020(a0);
     if (!func_801536DC(a0)) {
         a0->unkDE.s = 1;
         a0->unkDF = 0;
-        guess_NextStep((void *)a0);
+        guess_NextStep(a0);
     }
 }

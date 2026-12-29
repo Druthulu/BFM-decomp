@@ -61,7 +61,7 @@ extern Unkstruct_801202A0 *func_801632E0(Ent_80164930_80164930 *);
 extern void func_80163328(Ent_80164930_80164930 *);
 extern s32 func_801633A8(s32);
 extern s32 func_8016345C(Ent_80164930_80164930 *, u16, s32, u16, s32);
-extern s32 func_8016380C(Ent_80164930_80164930 *, s32);
+extern s32 func_8016380C(Ent_80164930_80164930 *, SVECTOR *);
 extern s32 func_80163950(Ent_80164930_80164930 *);
 extern void func_8016634C(Ent_80164930_80164930 *);
 

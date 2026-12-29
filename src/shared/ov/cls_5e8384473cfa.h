@@ -4,5 +4,5 @@
     void SHARED_FN(Unkstruct_801202A0 *a0) {
         a0->unk14.val = 0x80000;
         a0->unk1C = 0x50;
-        ((void (*)(void *, s32))func_8012AD44)((void *)a0, 2);
+        func_8012AD44(a0, 2);
     }

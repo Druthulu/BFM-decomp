@@ -3,7 +3,7 @@
 void func_80165FA4(Unkstruct_80126B58 *arg0, s32 arg1, s32 arg2)
 {
     s32 buf[8];
-    func_80013F3C((s32)buf);
+    func_80013F3C(buf);
     func_80020F34((s32)buf, arg0->unk20.val + 0x18);
     ApplyMatrixSV(buf, arg1, arg1);
     ApplyMatrixSV(buf, arg2, arg2);

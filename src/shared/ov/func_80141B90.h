@@ -7,10 +7,10 @@ void func_80141B90(void)
 {
   volatile char pad;
   guess_g_MenuPacketPtr = guess_g_MenuPacketBases[*(&guess_g_DoubleBufferIndex)];
-  ((void (*)(s32, s32))func_8013FAF8)(2, 3);
+  func_8013FAF8(2, 3);
   if (guess_g_MenuFrameCounter == 0)
   {
-    *((s8 *) (&D_800B9A15)) = 0;
+    D_800B9A15 = 0;
     guess_g_MenuStep = guess_g_MenuStep + 1;
   }
 }

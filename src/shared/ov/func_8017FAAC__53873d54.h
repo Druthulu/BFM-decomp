@@ -8,6 +8,6 @@ void func_8017FAAC(Unkstruct_801202A0 *a0) {
     result = func_80184BD0(0xE, 0xF, 0x17, 0);
     if (result == 0) {
         a0->unk2 = 1;
-        func_80184CB8((s32 *)a0, (s32)&D_80191570);
+        func_80184CB8(a0, (s32)&D_80191570);
     }
 }

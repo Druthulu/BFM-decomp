@@ -5,11 +5,11 @@ void func_801305CC(Unkstruct_801202A0 *a0) {
     if (a0->unkB4 & 0x1000) {
         a0->unk1C = 0x3C;
         a0->unkC4 = a0->unkC4 & ~4;
-        if (guess_StartActorSequenceById((s32)a0, 0x20)) {
+        if (guess_StartActorSequenceById(a0, 0x20)) {
             a0->unkC4 = a0->unkC4 | 4;
         } else {
             a0->unk98 = 0;
         }
     }
-    guess_CallActorEventHandler((Unkstruct_801202A0 *)a0, 0x22);
+    guess_CallActorEventHandler(a0, 0x22);
 }

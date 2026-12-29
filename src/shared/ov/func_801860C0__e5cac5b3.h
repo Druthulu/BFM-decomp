@@ -7,7 +7,7 @@ void func_801860C0(Unkstruct_801202A0 *a0)
     v0 = guess_AllocModelObject();
     a0->unk20.val = v0;
     if (v0 == 0) {
-        ((void (*)(void *))guess_FreeActorDuringSpawn)(a0);
+        guess_FreeActorDuringSpawn(a0);
     } else {
         ((void (*)(s32, s32))guess_InitModelObject)(v0, 0);
         a0->unk58 = (s32)&D_801B8A2C | 0x40000000;

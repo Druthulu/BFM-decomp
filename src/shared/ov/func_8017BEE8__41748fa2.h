@@ -6,23 +6,23 @@ void func_8017BEE8() {
     func_80147364(4, 0x542);
     func_80147364(4, 0x543);
     func_80147364(4, 0x541);
-    obj = func_8014C050((s32)&guess_g_PlayerActor, 0x29);
+    obj = func_8014C050(&guess_g_PlayerActor, 0x29);
     if (obj != 0) {
         if (obj->unk34.val != 0) {
-            guess_ZeroMemory((void *)obj->unk34.e, 0x38);
+            guess_ZeroMemory(obj->unk34.e, 0x38);
         }
         if (obj->unk10.val != 0) {
-            guess_ZeroMemory((void *)obj->unk10.s, 0x38);
+            guess_ZeroMemory(obj->unk10.s, 0x38);
         }
         if (obj->unk14.val != 0) {
-            guess_ZeroMemory((void *)obj->unk14.s, 0x38);
+            guess_ZeroMemory(obj->unk14.s, 0x38);
         }
         if (obj->unk18.val != 0) {
-            guess_ZeroMemory((void *)obj->unk18.s, 0x38);
+            guess_ZeroMemory(obj->unk18.s, 0x38);
         }
         if (obj->unk1C.s != 0) {
             guess_ZeroMemory((void *)obj->unk1C.s, 0x38);
         }
-        ((void (*)(void *))guess_FreeSmallObject)((void *)obj);
+        guess_FreeSmallObject(obj);
     }
 }

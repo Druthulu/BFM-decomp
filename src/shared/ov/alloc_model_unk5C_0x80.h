@@ -7,7 +7,7 @@ void SHARED_FN(Unkstruct_801202A0 *param_1)
     v0 = guess_AllocModelObject();
     param_1->unk20.val = v0;
     if (v0 == 0) {
-        ((void (*)(void *))guess_FreeActorDuringSpawn)(param_1);
+        guess_FreeActorDuringSpawn(param_1);
     } else {
         guess_InitModelObject(v0, 0);
         param_1->unk58 = (int)&SHARED_SLOT;

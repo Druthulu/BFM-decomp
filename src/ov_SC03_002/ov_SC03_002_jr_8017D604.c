@@ -584,8 +584,8 @@ void *arg0;
     if ((guess_GetGameVarByte(0x40) & 0xFF) == 1) {
         func_800291A0(0x40, 0x2);
     }
-    if (((Unkstruct_801202A0 *)arg0)->unk10A.h == 0) {
-        ((Unkstruct_801202A0 *)arg0)->unk10A.h = 1;
+    if (((Unkstruct_801202A0 *)arg0)->unk100.w.unk10A.h == 0) {
+        ((Unkstruct_801202A0 *)arg0)->unk100.w.unk10A.h = 1;
         ((Unkstruct_801202A0 *)arg0)->unk58 = (s32)&D_80189550 | 0x40000000;
         a1 = (s32)&D_8018959C;
     } else {

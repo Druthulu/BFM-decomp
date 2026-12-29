@@ -2,8 +2,8 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8015173C(Unkstruct_80126B58 *a0)
 {
-    func_8014C8F0((s32)a0);
-    *((u8 *)a0 + 0xDE) = a0->unk0;
+    func_8014C8F0(a0);
+    a0->unkDE.u = a0->unk0;
     guess_SetState(a0, 0x19);
-    func_80151780((s32)a0);
+    func_80151780(a0);
 }

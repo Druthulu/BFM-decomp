@@ -6,6 +6,6 @@ void func_8015C0C4(Unkstruct_80126B58 *a0) {
     { s32 *q = &a0->unk234.val; *q = t; }
     a0->unk23C = D_801152B4 << 6;
     guess_SetAnim(a0, 0x11);
-    func_801553A8((s32 *)a0);
-    guess_NextStep((void *)a0);
+    func_801553A8(a0);
+    guess_NextStep(a0);
 }

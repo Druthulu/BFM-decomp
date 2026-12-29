@@ -20,7 +20,7 @@ s32 func_8012C51C(void *a0, Unkstruct_801202A0 *a1) {
 found:
     ret = 0;
     if (p != 0) {
-        ret = func_8012C890((s32)a0, (s32)p, a1);
+        ret = func_8012C890((struct S8012C658 *)a0, p, a1);
     }
     return ret;
 }

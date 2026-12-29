@@ -3,11 +3,11 @@
  * rank 2 src/shared/ov/func_8017DEA0__4d9ac626.h rejected by type_census --check */
     s32 SHARED_FN(Dst *param_1) {
         if ((param_1->unk28 = param_1->unk28 - 1) == -1) {
-            ((s32 (*)(void))func_800D1E28)();
-            ((s32 (*)(s32, s32))guess_RequestSound)(0x1C, 0);
-            ((s32 (*)(void))func_8001BFD0)();
+            func_800D1E28();
+            guess_RequestSound(0x1C, 0);
+            func_8001BFD0();
             if ((guess_GetGameVarByte(0xCE) & 0xFF) == 0 && func_80029524() == 0) {
-                ((s32 (*)(s32))func_800D0C48)(1);
+                func_800D0C48(1);
             }
             param_1->unk15 = param_1->unk15 + 1;
         }

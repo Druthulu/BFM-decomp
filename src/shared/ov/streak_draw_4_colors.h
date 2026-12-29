@@ -7,7 +7,7 @@ void SHARED_FN(Unkstruct_8011D030 *a0)
     s32 tail[1]; /* T21.c18: frame tail of the 0x20 request (never touched) */
     Mtx8_8017C910 mtx;
     Unkstruct_8011D030 *p;
-    p = (s32)a0;
+    p = a0;
     if (p->unk2C.val.s != 0) {
         prim.unk0.v0.unk0.v0.v[0].vy = p->unk8.i.hi.u - 0x20;
         prim.unk0.v0.unk0.v0.v[1].vy = p->unk8.i.hi.u + 0x20;

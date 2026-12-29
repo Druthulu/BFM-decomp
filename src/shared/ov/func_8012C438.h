@@ -11,9 +11,9 @@ s32 func_8012C438(Unkstruct_801202A0 *a0, Unkstruct_80186C30 *a1) {
     a0->unk76 = v;
     a0->unk5C.h.unk5C = a1->unk2;
     if (a1->unk4 != 0) {
-        a0->unk20.val = ((s32 (*)(s32, s32))func_8001CFDC)(0x26, 0x85);
+        a0->unk20.p = func_8001CFDC(0x26, 0x85);
         if (a0->unk20.val == 0) {
-            guess_FreeActorDuringSpawn((void *)a0);
+            guess_FreeActorDuringSpawn(a0);
             return 0;
         }
         func_8001C810(a0->unk20.val, a1->unk4);

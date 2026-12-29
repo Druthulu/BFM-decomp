@@ -372,7 +372,7 @@ extern void func_8017F354(s32, void *, s32, s32);
 extern int func_8017F43C(short *);
 extern s32 func_8017FA10(Unkstruct_801202A0 *);
 extern void func_8017FA68(Unkstruct_801202A0 *);
-extern void func_8017FAE4(void *);
+extern void func_8017FAE4(Unkstruct_801202A0 *);
 extern s32 D_801836D0(void *);
 extern s32 D_801836D4(void *);
 

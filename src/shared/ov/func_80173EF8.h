@@ -18,7 +18,7 @@ void func_80173EF8(Unkstruct_80126B58 *param_1)
     case 0x78:
         guess_SetGameFlag(0x8A, 1);
         func_80029514(0xC8);
-        ((void (*)(void *))func_80174158)(param_1);
+        func_80174158(param_1);
         func_8002A088(0x64);
         func_8002A2D4(0x20);
         func_8002A544(0x20);
@@ -27,7 +27,7 @@ void func_80173EF8(Unkstruct_80126B58 *param_1)
     case 0x79:
         guess_SetGameFlag(0x8B, 1);
         func_80029514(0x258);
-        ((void (*)(void *))func_80174158)(param_1);
+        func_80174158(param_1);
         func_8002A088(0xA0);
         func_8002A2D4(0x28);
         func_8002A544(0x40);
@@ -36,7 +36,7 @@ void func_80173EF8(Unkstruct_80126B58 *param_1)
     case 0x7A:
         guess_SetGameFlag(0x8C, 1);
         func_80029514(0x384);
-        ((void (*)(void *))func_80174158)(param_1);
+        func_80174158(param_1);
         func_8002A088(0xF0);
         func_8002A2D4(0x30);
         func_8002A544(0x60);
@@ -45,7 +45,7 @@ void func_80173EF8(Unkstruct_80126B58 *param_1)
     case 0x7B:
         guess_SetGameFlag(0x8D, 1);
         func_80029514(0x4B0);
-        ((void (*)(void *))func_80174158)(param_1);
+        func_80174158(param_1);
         func_8002A088(0x140);
         func_8002A2D4(0x40);
         func_8002A544(0x80);
@@ -63,9 +63,9 @@ void func_80173EF8(Unkstruct_80126B58 *param_1)
         guess_SetGameFlag(0x8E, 1);
         break;
     default:
-        func_800D0F0C(func_800D0EC4(), (s32)D_80126B3A);
+        func_800D0F0C(func_800D0EC4(), D_80126B3A);
         break;
     }
     func_80145EE8(0);
-    ((void (*)(void *))func_80171A1C)(param_1);
+    func_80171A1C(param_1);
 }

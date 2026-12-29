@@ -3,6 +3,6 @@ void SHARED_FN(Unkstruct_80126B58 *param_1)
 {
     u8 pad[0x28];
     func_801495C4(param_1->unk34, (u8 *)param_1 + 0x4);
-    guess_SetWaitTimer_2((s32 *)param_1, 3);
+    guess_SetWaitTimer_2(param_1, 3);
     param_1->unk2.u = param_1->unk2.u + 1;
 }

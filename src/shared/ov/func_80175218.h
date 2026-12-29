@@ -6,5 +6,5 @@ s32 func_80175218(void * param_1)
     s32 i = D_80078EC0 - 1;
 
     engData_80182298[i](param_1);
-    ((void (*)(s32))guess_NextStep)(param_1);
+    guess_NextStep(param_1);
 }

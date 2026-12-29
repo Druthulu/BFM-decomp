@@ -5,6 +5,6 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     a0->unk20.h->unk18.w.unk18.s = a0->unk20.h->unk18.w.unk18.s + 0x200;
     a0->unk20.h->unk18.w.unk1A.s = a0->unk20.h->unk18.w.unk1A.s + -0x200;
     if (a0->unk20.h->unk18.w.unk1A.s < 0x401) {
-        ((void (*)(void *))guess_FreeActor)(a0);
+        guess_FreeActor(a0);
     }
 }

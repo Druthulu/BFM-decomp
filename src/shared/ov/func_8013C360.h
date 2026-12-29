@@ -3,9 +3,9 @@
 void func_8013C360(RelocBlob_8013C414 *a0) {
     RelocEnt_8013C414 *p;
     u32 i;
-    p = (RelocEnt_8013C414 *)((s32 *)((u8 *)a0 + 0x10));
+    p = a0->ent;
     for (i = 0; i < *(&a0->count); i++) {
         *p->dst = *(&p->unk4.val);
-        p = (RelocEnt_8013C414 *)((s32 *)((s32)p + 0xC));
+        p = p + 1;
     }
 }

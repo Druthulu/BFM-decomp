@@ -3,6 +3,6 @@
 void func_801683D8(Unkstruct_8011D030 *a0) {
     func_80166994(a0, 2, a0->unk2C.i.lo.s, 0);
     if ((short)func_80166690(a0->unk2C.i.lo.s, a0->unk24.w.unk28.s) == 0) {
-        ((void (*)(void *))guess_FreeSmallObject)(a0);
+        guess_FreeSmallObject(a0);
     }
 }

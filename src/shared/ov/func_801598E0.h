@@ -11,5 +11,5 @@ void func_801598E0(Unkstruct_80126B58 *a0) {
         a0->unkAE = (u8)a0->unkAE | 0x8000;
         break;
     }
-    func_80159968((void *)a0);
+    func_80159968(a0);
 }

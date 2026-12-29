@@ -12,14 +12,14 @@ s32 func_801749C8(Unkstruct_80126948 *param_1)
     SVECTOR out;
     s32 iVar5;
     u32 iVar4;
-    param_1->unk8.v0.unk8 = (s16)((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)param_1->unk8.v1.unk0, (s32)param_1->unkC.v0.unkC.i.lo, 4);
-    param_1->unk10.val = (s16)((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)param_1->unk10.i.lo, (s32)param_1->unk14.v1.unk0, 4);
-    param_1->unk18.vx = ((s16 (*)(s32, s32, s32))func_80012ABC)((s32)param_1->unk18.vx, (s32)param_1->unk20.vx, 4);
-    param_1->unk18.vy = ((s16 (*)(s32, s32, s32))func_80012ABC)((s32)param_1->unk18.vy, (s32)param_1->unk20.vy, 4);
-    param_1->unk18.vz = ((s16 (*)(s32, s32, s32))func_80012ABC)((s32)param_1->unk18.vz, (s32)param_1->unk20.vz, 4);
-    param_1->unk28 = ((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)param_1->unk28, (s32)param_1->unk2E, 0x10);
-    param_1->unk2A = ((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)param_1->unk2A, (s32)param_1->unk30, 0x10);
-    param_1->unk2C = ((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)param_1->unk2C, (s32)param_1->unk32, 0x10);
+    param_1->unk8.v0.unk8 = (s16)guess_EaseToward(param_1->unk8.v1.unk0, param_1->unkC.v0.unkC.i.lo, 4);
+    param_1->unk10.val = (s16)guess_EaseToward(param_1->unk10.i.lo, param_1->unk14.v1.unk0, 4);
+    param_1->unk18.vx = func_80012ABC(param_1->unk18.vx, param_1->unk20.vx, 4);
+    param_1->unk18.vy = func_80012ABC(param_1->unk18.vy, param_1->unk20.vy, 4);
+    param_1->unk18.vz = func_80012ABC(param_1->unk18.vz, param_1->unk20.vz, 4);
+    param_1->unk28 = guess_EaseToward(param_1->unk28, param_1->unk2E, 0x10);
+    param_1->unk2A = guess_EaseToward(param_1->unk2A, param_1->unk30, 0x10);
+    param_1->unk2C = guess_EaseToward(param_1->unk2C, param_1->unk32, 0x10);
     iVar4 = (u16)guess_g_PlayerPosZ;
     { s32 *q = &param_1->unk3C.w.unk48; *q = param_1->unk28 + (iVar5 = (s16)guess_g_PlayerPosX); }
     param_1->unk3C.w.unk4C = param_1->unk2A + (s16)guess_g_PlayerPosY;

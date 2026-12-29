@@ -28,7 +28,7 @@ void func_80137840(s32 a0) {
     s0->unk46 = 0;
     s0->unk48.s = 0;
     s0->unk4A.s = 0;
-    func_80139634((void *)s0);
+    func_80139634(s0);
     s0->unkD = 0;
     func_80139DC8();
 }

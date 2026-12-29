@@ -5,7 +5,7 @@ Unkstruct_800B5BD8 *SHARED_FN(Unkstruct_801202A0 *a0, s32 a1, s16 a2, s16 a3, s3
     if (obj == 0) {
         return 0;
     }
-    func_8001CB6C((u8 *)obj, a1, a2, a3);
+    func_8001CB6C(obj, a1, a2, a3);
     obj->head.unk10.m.vx = 0xC00;
     obj->head.unk24.b.unk27.u = a4;
     obj->head.unk18.w.unk1A.u = 0x2D00;

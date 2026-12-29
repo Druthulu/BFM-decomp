@@ -253,7 +253,7 @@ void func_80186234(void *arg0) {
     CAST_ALIAS(s16, (s32)D_801EC450, 0x0A) = -0x1C8;
     ((Unkstruct_801202A0 *)D_801EC450)->unkC.i.hi.u = 0x3C0;
     ((Unkstruct_801202A0 *)D_801EC450)->unk100.h = 0x1;
-    ((Unkstruct_801202A0 *)D_801EC450)->unkF8.val = 0xB;
+    ((Unkstruct_801202A0 *)D_801EC450)->extC.w.unkF8.val = 0xB;
     while ((v0 = (s32)func_8012E504(s0, 0xC3)) != 0) {
         guess_FreeActor((void *)v0);
     }
@@ -902,8 +902,8 @@ void func_8018726C(void *a0)
 extern s32 D_801EC450;
 
 void func_801873A8(s32 param_1) {
-    ((Unkstruct_801202A0 *)D_801EC450)->unkF8.val = ((Unkstruct_801202A0 *)param_1)->unkF8.val;
-    ((Unkstruct_801202A0 *)param_1)->unkF8.val = 0;
+    ((Unkstruct_801202A0 *)D_801EC450)->extC.w.unkF8.val = ((Unkstruct_801202A0 *)param_1)->extC.w.unkF8.val;
+    ((Unkstruct_801202A0 *)param_1)->extC.w.unkF8.val = 0;
     if (func_801789AC(param_1) != 0) {
         if (engData_801A5870 == 0) {
             func_80178D18((void *)param_1);

@@ -6,7 +6,7 @@ void SHARED_FN(Unkstruct_80126B58 *a0) {
     s32 v1;
     s32 tmp0;
 
-    if (guess_TickWaitTimer_2((s32)a0) != 0) {
+    if (guess_TickWaitTimer_2(a0) != 0) {
         v1 = 0x7FFFFFFF;
         tmp0 = s1->unk4.s;
         v0 = tmp0;

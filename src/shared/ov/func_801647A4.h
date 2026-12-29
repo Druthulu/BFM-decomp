@@ -2,7 +2,7 @@
 void func_801647A4(Ent_80164930_80164930 *param_1) {
     Unkstruct_8001C9D0 *iVar1;
 
-    iVar1 = (Unkstruct_8001C9D0 *)((s32 (*)(void))func_8014659C)();
+    iVar1 = func_8014659C();
     param_1->unk20.val = (s32)iVar1;
     if (iVar1 != 0) {
         ((void (*)(s32, void *))func_8001C810)(iVar1, &D_800DF2E0);
@@ -16,7 +16,7 @@ void func_801647A4(Ent_80164930_80164930 *param_1) {
         param_1->unk60.u = 0;
         param_1->unk62.u = 0x200;
         ((s32 (*)(void *))func_80164A74)(param_1);
-        ((void (*)(void *))guess_NextStep)(param_1);
+        guess_NextStep(param_1);
     } else {
         func_80164930(param_1);
     }

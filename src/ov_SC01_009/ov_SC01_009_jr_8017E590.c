@@ -432,7 +432,7 @@ s32 func_8017EFC4(s32 a0) {
         }
     }
     if ((u16)(t - 0x2DA) < 0x14 && c < 9) {
-        ((Unkstruct_801202A0 *)a0)->unk10A.h = 0x28;
+        ((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h = 0x28;
         func_80029514(0x2E4);
         func_800291A0(0x3B, 9);
         *(s16 *)(a0 + 0xFA) = 0xA40;
@@ -514,7 +514,7 @@ void func_8017F39C(s32 arg0)
     struct S8012C658 rec;
 
     rec.unk6.s = 0x1AB;
-    rec.unk8.s = (u16)((Unkstruct_801202A0 *)arg0)->unk10A.h;
+    rec.unk8.s = (u16)((Unkstruct_801202A0 *)arg0)->unk100.w.unk10A.h;
     rec.unkA.s = 0;
     rec.unkC.s = -0x400;
     rec.unkE.s = 0;
@@ -1052,7 +1052,7 @@ s32 func_8017FFD0(s32 param_1)
     D_801F32D0 = 0;
     {
         u16 idx = D_801ED4B4[i70a];
-        ((Unkstruct_801202A0 *)param_1)->unk10A.h = idx;
+        ((Unkstruct_801202A0 *)param_1)->unk100.w.unk10A.h = idx;
         /* §137/§158 allocno-priority lever, from the cc1 -dl dump of this block:
          * the six pseudos here form a CONFLICT PATH idx-reload-(idx<<3)-(r<<3)-tmp1-tmp2,
          * so first-fit local-alloc 2-colours it and the ONLY question is which class takes
@@ -1066,7 +1066,7 @@ s32 func_8017FFD0(s32 param_1)
          */
         __asm__ volatile("" : : "r"(idx) : "memory");  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B t8_tus2) wall:expand-ret-entry-live
         tmp1 = D_801ED5F0[idx * 2];
-        tmp2 = D_801ED5EC[((Unkstruct_801202A0 *)param_1)->unk10A.h * 2];
+        tmp2 = D_801ED5EC[((Unkstruct_801202A0 *)param_1)->unk100.w.unk10A.h * 2];
     }
     D_801F32DC = tmp1;
     D_801F32E0 = tmp2;
@@ -1082,7 +1082,7 @@ s32 func_8017FFD0(s32 param_1)
             D_801F32D0 = 1;
         }
     }
-    D_801F32E4 = D_801ED7F0[((Unkstruct_801202A0 *)param_1)->unk10A.h];
+    D_801F32E4 = D_801ED7F0[((Unkstruct_801202A0 *)param_1)->unk100.w.unk10A.h];
     D_801F32E8 = &D_801EDAA8;
     if (D_801F32E4 == 0) {
         D_801F32E4 = func_8018057C(param_1);

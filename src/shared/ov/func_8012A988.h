@@ -36,5 +36,5 @@ void func_8012A988(Unkstruct_801202A0 *a0) {
     } else {
         a0->unk94 = a0->unk94 + 1;
     }
-    ((void (*)(void *))func_8012AAAC)(a0);
+    func_8012AAAC(a0);
 }

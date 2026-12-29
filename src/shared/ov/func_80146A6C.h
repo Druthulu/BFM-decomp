@@ -15,5 +15,5 @@ Unkstruct_8011D030 *aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s
     sp.unk6 = a4;
     sp.vy = a5;
     sp.vz = a6;
-    ((s32 (*)(void *))func_80146AFC)(&sp);
+    func_80146AFC(&sp);
 }

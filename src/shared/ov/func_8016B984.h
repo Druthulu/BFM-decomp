@@ -5,13 +5,13 @@
  * Names ledger: config/names.tsv guess_FreeSmallObjectAndParts */
 void guess_FreeSmallObjectAndParts(Unkstruct_8011D030 *a0) {
     if (a0->unk10.val != 0) {
-        guess_ZeroMemory((void *)a0->unk10.s, 0x38);
+        guess_ZeroMemory(a0->unk10.s, 0x38);
     }
     if (a0->unk14.val != 0) {
-        guess_ZeroMemory((void *)a0->unk14.s, 0x38);
+        guess_ZeroMemory(a0->unk14.s, 0x38);
     }
     if (a0->unk18.val != 0) {
-        guess_ZeroMemory((void *)a0->unk18.s, 0x38);
+        guess_ZeroMemory(a0->unk18.s, 0x38);
     }
-    ((void (*)(void *))guess_FreeSmallObject)(a0);
+    guess_FreeSmallObject(a0);
 }

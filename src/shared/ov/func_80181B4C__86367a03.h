@@ -21,8 +21,8 @@ void func_80181B4C(void)
     D_801269E4 = 0;
     D_801269E8 = 0;
     D_801274E8 = v1;
-    guess_SetMainCameraHandler((s32)func_80181D2C, 0x2);
+    guess_SetMainCameraHandler(func_80181D2C, 0x2);
     guess_g_MainCameraPitchTarget = 0x120;
-    func_8012A094(((u8 *)guess_g_MainCamera));
+    func_8012A094(guess_g_MainCamera);
     guess_UpdateCamera();
 }

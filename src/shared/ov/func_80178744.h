@@ -4,7 +4,7 @@ void func_80178744(Unkstruct_801202A0 *a0, s32 a1) {
     RenderHead *v0;
     s16 sv;
     if (a0->unk6C != 0) {
-        func_80178744(((s32)a0->unk6C), a1);
+        func_80178744(a0->unk6C, a1);
     }
     v0 = (RenderHead *)a0->unk20.val;
     sv = a1;

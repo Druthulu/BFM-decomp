@@ -4,14 +4,14 @@ void SHARED_FN(Unkstruct_80126948 *param_1, SVECTOR *param_2) {
     SVECTOR svec_in;
     SVECTOR svec_out;
 
-    param_1->unk8.v0.unk8  = (s16)guess_EaseToward((s32)param_1->unk8.v1.unk0,  (s32)param_1->unkC.v0.unkC.i.lo,  4);
-    param_1->unk10.val = (s16)guess_EaseToward((s32)param_1->unk10.i.lo, (s32)param_1->unk14.v1.unk0, 4);
-    param_1->unk18.vx = func_80012ABC((s32)param_1->unk18.vx, (s32)param_1->unk20.vx, 4);
-    param_1->unk18.vy = func_80012ABC((s32)param_1->unk18.vy, (s32)param_1->unk20.vy, 4);
-    param_1->unk18.vz = func_80012ABC((s32)param_1->unk18.vz, (s32)param_1->unk20.vz, 4);
-    param_1->unk28 = guess_EaseToward((s32)param_1->unk28, (s32)param_1->unk2E, 0x10);
-    param_1->unk2A = guess_EaseToward((s32)param_1->unk2A, (s32)param_1->unk30, 0x10);
-    param_1->unk2C = guess_EaseToward((s32)param_1->unk2C, (s32)param_1->unk32, 0x10);
+    param_1->unk8.v0.unk8  = (s16)guess_EaseToward(param_1->unk8.v1.unk0,  param_1->unkC.v0.unkC.i.lo,  4);
+    param_1->unk10.val = (s16)guess_EaseToward(param_1->unk10.i.lo, param_1->unk14.v1.unk0, 4);
+    param_1->unk18.vx = func_80012ABC(param_1->unk18.vx, param_1->unk20.vx, 4);
+    param_1->unk18.vy = func_80012ABC(param_1->unk18.vy, param_1->unk20.vy, 4);
+    param_1->unk18.vz = func_80012ABC(param_1->unk18.vz, param_1->unk20.vz, 4);
+    param_1->unk28 = guess_EaseToward(param_1->unk28, param_1->unk2E, 0x10);
+    param_1->unk2A = guess_EaseToward(param_1->unk2A, param_1->unk30, 0x10);
+    param_1->unk2C = guess_EaseToward(param_1->unk2C, param_1->unk32, 0x10);
 
     param_1->unk3C.w.unk48 = (s32)param_1->unk28 + param_2->vx;
     param_1->unk3C.w.unk4C = (s32)param_1->unk2A + param_2->vy;
@@ -26,7 +26,7 @@ void SHARED_FN(Unkstruct_80126948 *param_1, SVECTOR *param_2) {
     svec_in.vz = param_1->unk10.val;
     guess_RotTransSVWithMatrix(&m1, &svec_in, &svec_out);
 
-    param_1->unk3C.w.unk3C = (s32)svec_out.vx;
-    param_1->unk3C.w.unk40 = (s32)svec_out.vy;
-    param_1->unk3C.w.unk44 = (s32)svec_out.vz;
+    param_1->unk3C.w.unk3C = svec_out.vx;
+    param_1->unk3C.w.unk40 = svec_out.vy;
+    param_1->unk3C.w.unk44 = svec_out.vz;
 }

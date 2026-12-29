@@ -11,7 +11,7 @@ void func_8016DF5C(Unkstruct_8011D030 *param_1)
         Unkstruct_800B5BD8 *iNew;
         Poly12Obj *base;
         do {
-            if (psVar6 != (u16 *)((void *)param_1) && (*psVar6 == 0x41 || *psVar6 == 0x48)) {
+            if (psVar6 != (u16 *)(param_1) && (*psVar6 == 0x41 || *psVar6 == 0x48)) {
                 ((void (*)(void *))guess_FreeSmallObject)(psVar6);
             }
             uVar7++;
@@ -21,20 +21,20 @@ void func_8016DF5C(Unkstruct_8011D030 *param_1)
         if (iNew == 0) {
             return;
         }
-        base = (Poly12Obj *)((s32)&engData_801A5220);
+        base = (Poly12Obj *)(&engData_801A5220);
         engData_801A5222 = 0xc0;
         base->c0.r = 0xc0;
         engData_801A5221 = 0;
         engData_801A5226 = 0;
         engData_801A5225 = 0;
         engData_801A5224 = 0;
-        ((void(*)(void *, u16))guess_BuildCircle12Points)((void *)base, 0x40);
+        guess_BuildCircle12Points(base, 0x40);
         func_8001CD50(iNew, base);
-        iNew->unk34.s = (s32)((u8 *)((void *)param_1) + 0x38);
+        iNew->unk34.s = (s32)(&param_1->unk38);
         iNew->head.unk18.w.unk1A.s = 0;
         iNew->head.unk18.w.unk18.s = 0;
         iNew->head.unk4.u = iNew->head.unk4.u | 0x50000000;
-        func_8016E3CC(((void *)param_1));
+        func_8016E3CC(param_1);
         {
             s32 t10;
             t10 = 0x10;
@@ -51,7 +51,7 @@ void func_8016DF5C(Unkstruct_8011D030 *param_1)
         asStack_60[1] = 0;
         asStack_60[2] = 0x20;
         localMatrix = D_800AE620;
-        uVar2 = ((s32(*)())rand)();
+        uVar2 = rand();
         RotMatrixY((uVar2 & 0x7f00) >> 3, &localMatrix);
         ApplyMatrixSV(&localMatrix, asStack_60, asStack_60);
         param_1->unk4.i.hi.s = guess_g_PlayerPosX + asStack_60[0];

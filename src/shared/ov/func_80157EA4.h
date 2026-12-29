@@ -12,8 +12,8 @@ void func_80157EA4(Unkstruct_80126B58 *a0) {
     if (func_80157F64((s32 *)a0) != 0) {
         return;
     }
-    func_80155FF8((int)a0, a0->unk1AA);
-    v1 = (s32 *)func_80156600(a0);
+    func_80155FF8(a0, a0->unk1AA);
+    v1 = func_80156600(a0);
     if (v1 == 0) {
         return;
     }

@@ -5,7 +5,7 @@ void func_8016706C(s32 param_1)
     u16 *puVar1;
     short iVar2;
     iVar2 = 0;
-    puVar1 = ((u16 *)&guess_g_SmallObjectPool);
+    puVar1 = (u16 *)&guess_g_SmallObjectPool;
     do {
         if ((u32)*puVar1 == ((short)param_1)) {
             ((void(*)(u16 *))guess_FreeSmallObject)(puVar1);

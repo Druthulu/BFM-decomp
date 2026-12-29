@@ -19,7 +19,7 @@ s32 SHARED_FN(Unkstruct_801202A0 *a0)
     if ((s16)guess_g_PlayerPosZ < -0x380) {
         return 0;
     }
-    p = (Unkstruct_801202A0 *)(((s32 *)a0->unk64));
+    p = a0->unk64;
     v0 = p->unk2 + 1;
     p->unk2 = v0;
     func_80178BF8();

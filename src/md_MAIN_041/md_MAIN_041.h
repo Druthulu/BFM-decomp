@@ -43,7 +43,7 @@ extern void func_80162FF4(s32, s32, s32, s32);
 extern s32 func_801632F0(Ent_80164930_80164930 *);
 extern void func_80163328(Ent_80164930_80164930 *);
 extern s32 func_80163408(Ent_80164930_80164930 *, s32, s32, s32);
-extern s32 func_801638A0(u8 *, s32);
+extern s32 func_801638A0(u8 *, SVECTOR *);
 extern void func_801655E4(void *);
 
 #endif

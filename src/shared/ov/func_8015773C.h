@@ -4,7 +4,7 @@
 s32 func_8015773C(Unkstruct_80126B58 *arg0)
 {
     arg0->unk44.s = arg0->unk44.s & ~2;
-    guess_SetTexAnim((s32)arg0, 0x11);
-    func_801553C0((s32)arg0);
+    guess_SetTexAnim(arg0, 0x11);
+    func_801553C0(arg0);
     func_801553A8(arg0);
 }

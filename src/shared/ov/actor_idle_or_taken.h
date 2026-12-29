@@ -39,7 +39,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         a0->unk5C.h.unk5E = 0;
         return;
     }
-    if (a0->unk10A.h != 0) {
+    if (a0->unk100.w.unk10A.h != 0) {
         return;
     }
     j = 5;
@@ -50,7 +50,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         j++;
     } while (j < 0x28);
     if (j != 0x28) {
-        a0->unk10A.h = 1;
+        a0->unk100.w.unk10A.h = 1;
     } else if (func_8012BD14(a0) < 0x2A40) {
         if (currentLocationId == 0x3028) {
             if ((u16)(a0->unk8.i.hi.u - guess_g_PlayerPosY + 4) < 4) {
@@ -61,7 +61,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
             }
         }
         func_80178B18(a0, engData_80194818);
-        a0->unk10A.h = 1;
+        a0->unk100.w.unk10A.h = 1;
         a0->unk2 = 0xA;
     } else {
         a0->unk100.kSC02_011_8017CF54.unk106 = 0;

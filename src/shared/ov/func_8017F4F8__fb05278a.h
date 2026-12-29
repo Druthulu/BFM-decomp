@@ -3,6 +3,6 @@
     void func_8017F4F8(Ent_80164930_80164930 *a0) {
         D_8018DA64[a0->unk2.u]();
         if (a0->unk20.val != 0) {
-            ((void (*)(void *))func_80162D28)(a0);
+            func_80162D28(a0);
         }
     }

@@ -6,7 +6,7 @@ s32 func_801469C8(int a0, void *a1, int a2, int a3, u16 arg5, int arg6, int arg7
     Unkstruct_8011D030 *p;
     int end;
     count = 0;
-    p = (Unkstruct_8011D030 *)((int)&guess_g_SmallObjectPool);
+    p = (Unkstruct_8011D030 *)(&guess_g_SmallObjectPool);
     end = (u8 *)p + 0xA50;
     if ((u32)p < (u32)end) {
         int key = a0 & 0xFFFF;

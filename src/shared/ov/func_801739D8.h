@@ -3,6 +3,6 @@
 void func_801739D8(Unkstruct_80126B58 *a0) {
     if ((a0->unk44.s & 2) == 0) {
         func_80171A1C(a0);
-        func_80174650((s32)a0);
+        func_80174650(a0);
     }
 }

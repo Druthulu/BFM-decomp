@@ -15,7 +15,7 @@ void func_8017D0FC(void) {
     guess_g_MainCameraRefOffsetTargetX = 0;
     guess_g_MainCameraRefOffsetTargetY = 0;
     guess_g_MainCameraRefOffsetTargetZ = 0;
-    guess_SetMainCameraHandler((s32)func_8017D22C, 0);
-    func_8012A094((s32)((u8 *)guess_g_MainCamera));
-    func_8017D22C(((u8 *)guess_g_MainCamera));
+    guess_SetMainCameraHandler(func_8017D22C, 0);
+    func_8012A094(guess_g_MainCamera);
+    func_8017D22C(guess_g_MainCamera);
 }

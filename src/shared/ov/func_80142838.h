@@ -13,7 +13,7 @@ void func_80142838(Unkstruct_801202A0 *a0) {
         return;
     }
     func_80142C9C(a0);
-    if (func_8012BF10((s32)a0, 0x30) != 0) {
+    if (func_8012BF10(a0, 0x30) != 0) {
         func_8012AD44(a0, 2);
     }
 }

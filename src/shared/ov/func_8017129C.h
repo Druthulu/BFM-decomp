@@ -9,6 +9,6 @@ void func_8017129C(Unkstruct_80126B58 *param_1) {
     p[2] = D_800A5E88[2];
     param_1->unk20.m->head.unk2C.u |= 0x20;
     param_1->unk20.m->unk80.val = (int)p;
-    ((void (*)(void *))func_80171990)(param_1);
-    ((void (*)(void *))func_80171384)(param_1);
+    func_80171990(param_1);
+    func_80171384(param_1);
 }

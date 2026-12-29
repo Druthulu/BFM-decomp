@@ -10,8 +10,8 @@ void func_80158344(Unkstruct_80126B58 *a0) {
             guess_SetAnimScript(a0, (s32)D_800D52E8);
             a0->unk234.val = 0;
             guess_PlaySoundUnlessSkipped(0x455);
-            guess_SpawnSmallObjectAtOrigin(4, (s32)a0, 9, 0);
-            guess_SpawnSmallObjectAtOrigin(5, (s32)a0, 0xD, 0);
+            guess_SpawnSmallObjectAtOrigin(4, a0, 9, 0);
+            guess_SpawnSmallObjectAtOrigin(5, a0, 0xD, 0);
             guess_SetWaitTimer_2(a0, 0x12C);
             guess_NextStep(a0);
         }
@@ -19,7 +19,7 @@ void func_80158344(Unkstruct_80126B58 *a0) {
             func_801599A4(a0);
             func_80159B3C(a0);
         } else {
-            func_80155FF8((int)a0, a0->unk1AA);
+            func_80155FF8(a0, a0->unk1AA);
         }
     }
 }

@@ -10,5 +10,5 @@ void func_80136DFC(void) {
     ((void (*)(s32, s32, s32, s32, s32, s32))func_800153CC)(0xB, (s16)guess_g_PlayerPosY, 0x110, 0x44, 4, 0);
     ((void (*)(s32, s32, s32, s32, s32, s32))func_800153CC)(0xC, (s16)guess_g_PlayerPosZ, 0x110, 0x4C, 4, 0);
     ((void (*)(s32, s32, s32, s32, s32, s32))func_800153CC)(0xD, guess_g_PlayerModelPtr->head.unk10.m.vy, 0x110, 0x54, 4, 0);
-    ((void (*)(s32, s32, s32, s32, s32, s32))func_800153CC)(0xE, D_80126CC4, 0x110, 0x5C, 4, 0);
+    func_800153CC(0xE, D_80126CC4, 0x110, 0x5C, 4, 0);
 }

@@ -1,30 +1,30 @@
 /* func_80135D20: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
-s32 func_80135D20(s32 arg0, s32 arg1, u16 *arg2)
+s32 func_80135D20(Unkstruct_8001C9D0 *arg0, s32 arg1, SVECTOR *arg2)
 {
     u8 dead[96];
-    u16 sp[3];
+    SVECTOR sp;
     s32 *p;
     s32 flag;
     s32 q;
 
-    sp[0] = arg2[0];
-    sp[1] = arg2[1] + 0x300;
-    sp[2] = arg2[2];
-    switch (func_80135480((Unkstruct_8001C9D0 *)arg0, arg1, (Vec3s *)arg2, (Vec3s *)sp)) {
+    sp.vx = (u16)arg2->vx;
+    sp.vy = (u16)arg2->vy + 0x300;
+    sp.vz = (u16)arg2->vz;
+    switch (func_80135480(arg0, arg1, arg2, &sp)) {
     case 0:
         return 0;
     case 1:
-        q = arg0 + 0x34;
+        q = (s32)&arg0->unk34;
         p = (s32 *)((arg1 & 0xFFFFFFF) | 0x80000000);
         do { flag = 0; } while (0);
         break;
     case 2:
-        q = arg0 + 0x34;
+        q = (s32)&arg0->unk34;
         p = (s32 *)((arg1 & 0xFFFFFFF) | 0x80000000);
         flag = 1;
         break;
     case 3:
-        q = arg0 + 0x34;
+        q = (s32)&arg0->unk34;
         p = &engData_801A447C;
         flag = 0;
         break;
@@ -49,7 +49,7 @@ loop:
         goto body;
     }
 hit:
-    func_80136A94(flag, arg0, (Vec3s *)arg2, q);
+    func_80136A94(flag, arg0, arg2, q);
     return 1;
 body:
     p = (s32 *)*p;

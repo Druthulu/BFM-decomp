@@ -500,7 +500,7 @@ void func_8017E224(s32 a0)
             ((Unkstruct_801202A0 *)a0)->unkCC.a = s0;
             t = (u16)s0->unk36;
             ((Unkstruct_801202A0 *)a0)->unk34 = 1;
-            ((Unkstruct_801202A0 *)a0)->unk10A.h = t;
+            ((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h = t;
         }
         guess_RequestSound(0xB23, 0);
         break;
@@ -652,7 +652,7 @@ void func_8017E69C(s32 a0) {
 
     switch (state) {
     case 0:
-        if (*(s16 *)(((Unkstruct_801202A0 *)a0)->unkCC.val + 0x36) != ((Unkstruct_801202A0 *)a0)->unk10A.h &&
+        if (*(s16 *)(((Unkstruct_801202A0 *)a0)->unkCC.val + 0x36) != ((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h &&
             *(s16 *)(((Unkstruct_801202A0 *)a0)->unkD0.val + 0x36) != ((Unkstruct_801202A0 *)a0)->unk100.kSC06_033_8017E594.unk108) {
             ((Unkstruct_801202A0 *)a0)->unk34 = 1;
         }

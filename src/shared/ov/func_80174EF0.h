@@ -4,5 +4,5 @@ extern u16 D_80126980;
 void func_80174EF0(s32 a0, s16 a1) {
     D_8012697C = a0;
     D_80126980 = a1;
-    guess_SetMainCameraHandler((s32)func_80174F28, 1);
+    guess_SetMainCameraHandler(func_80174F28, 1);
 }

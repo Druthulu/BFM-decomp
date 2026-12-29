@@ -7,9 +7,9 @@ void SHARED_FN(s32 *a0, s32 a1, s32 a2, s32 a3)
   s32 *new_var3;
   new_var2 = a0;
   new_var3 = new_var2 + 0x0;
-  new_var2 = (s8 *) new_var3;
+  new_var2 = (s8 *)new_var3;
   new_var = new_var2;
   *new_var = a1;
-  *((s8 *) (new_var2 + 0x1)) = a2;
-  *((s8 *) (new_var2 + 0x2)) = a3;
+  new_var2[1] = a2;
+  new_var2[2] = a3;
 }

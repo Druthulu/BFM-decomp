@@ -7,9 +7,9 @@ void func_8013AF20(P_TAG *param_1, u16 *param_2, u16 *param_3, u8 *param_4)
     LineF2_80015F04 *puVar5;
     s32 iVar8;
     s32 j;
-    puVar3 = (POLY_F4 *)((u32 *)func_80010A08(0x168));
-    puVar4 = (LineF2_80015F04 *)((u32 *)func_80010A08(0x1e0));
-    puVar5 = (LineF2_80015F04 *)((u32 *)func_80010A08(0x1e0));
+    puVar3 = (POLY_F4 *)(func_80010A08(0x168));
+    puVar4 = (LineF2_80015F04 *)(func_80010A08(0x1e0));
+    puVar5 = (LineF2_80015F04 *)(func_80010A08(0x1e0));
     iVar8 = 0;
     j = 0;
     do {

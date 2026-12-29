@@ -3,13 +3,13 @@
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
 extern void *memcpy(void *, const void *, u32);
-s32 func_801638A0(u8 *a0, s32 a1) {
+s32 func_801638A0(u8 *a0, SVECTOR *a1) {
     u8 buf[8];
     s16 d;
     s32 p;
     __builtin_memcpy(buf, a0 + 0x44, 8);
     p = (s32)(a0 + 4);
-    guess_CopyVec3HighHalves(p, (s32 *)a1);
+    guess_CopyVec3HighHalves(p, a1);
     if (func_80135004(1, buf, a1) != 0) {
         func_80015954(a1, p);
         d = guess_g_BoxHitNormalY;

@@ -5,11 +5,11 @@ void func_80151780(Unkstruct_80126B58 *a0) {
     s32 *tbl;
     s32 fp;
     idx = a0->unkDD;
-    tbl = ((s32 *)a0->unk1F0);
+    tbl = (s32 *)a0->unk1F0;
     if (idx != 0 && idx < 0x21) {
         fp = tbl[idx - 1];
         if (fp != 0) {
-            ((s32 (*)(void *))func_801725CC)(a0);
+            func_801725CC(a0);
             {
                 s32 cur = D_8011DB1A;
                 if (cur != 1000) {
@@ -25,7 +25,7 @@ void func_80151780(Unkstruct_80126B58 *a0) {
         (*(void (**)(s32))((s32)tbl + 8))(a0);
     }
     if ((a0->unkF0 & 0x200) != 0) {
-        ((void (*)(void *))func_80153B58)(a0);
+        func_80153B58(a0);
     }
     return;
 }

@@ -3,11 +3,11 @@
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 void func_8015294C(s32 a0) {
     Unkstruct_80126B58 *s0 = a0;
-    func_80149020((s32 *)s0);
+    func_80149020(s0);
     if (guess_g_FrameCounter & 1) {
         func_801470B4(s0);
     } else {
-        guess_ClearHideRequest222((s32 *)s0);
+        guess_ClearHideRequest222(s0);
     }
     guess_SetVelocityFromMoveVector(s0);
     guess_ApplyVelocity(s0);
@@ -18,10 +18,10 @@ void func_8015294C(s32 a0) {
         s0->unkDE.u = v + 0xFF;
         if (v == 0) {
             s0->unkDE.u = 0x10;
-            func_801472C8((s32 *)s0);
+            func_801472C8(s0);
             func_801470B4(s0);
             func_8015369C(s0);
-            guess_NextStep((void *)s0);
+            guess_NextStep(s0);
         }
     }
 }

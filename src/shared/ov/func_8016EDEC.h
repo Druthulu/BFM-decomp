@@ -7,10 +7,10 @@ void func_8016EDEC(s32 _arg0, s32 _arg1, s32 _arg2)
   {
     ((M2C_UNK (*)(void)) func_8016EE94)();
     new_var = &guess_g_PlayerActor;
-    if (((u32) ((*new_var) - 0x19)) >= 2U)
+    if ((u32)((*new_var) - 0x19) >= 2U)
     {
-      ((M2C_UNK (*)(u16 *)) func_801599A4)(&guess_g_PlayerActor);
-      ((M2C_UNK (*)(u16 *)) func_80159B3C)(&guess_g_PlayerActor);
+      func_801599A4(&guess_g_PlayerActor);
+      func_80159B3C(&guess_g_PlayerActor);
     }
   }
 }

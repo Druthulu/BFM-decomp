@@ -4,10 +4,10 @@ void func_80164D4C(Ent_80164930_80164930 *arg0) {
     Ent_80164930_80164930 *a;
     RenderHead *iVar3;
     s16 sVar1;
-    a = (s32)arg0;
+    a = arg0;
     iVar3 = a->unk20.h;
-    if (((s32 (*)(void))func_80164E40)() != 0) {
-        do { guess_NextStep((void *)a); } while (0);
+    if (func_80164E40() != 0) {
+        do { guess_NextStep(a); } while (0);
     } else {
         sVar1 = iVar3->unk18.w.unk1A.s + 0x100;
         iVar3->unk18.w.unk1A.s = sVar1;

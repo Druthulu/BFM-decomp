@@ -36,7 +36,7 @@ void func_8017DF2C(s32 a0) {
             ((Unkstruct_801202A0 *)s0)->unk34 += 1;
             guess_RequestSound(0x713, 0);
         }
-        if (((Unkstruct_801202A0 *)s0)->unk10A.h == 2) {
+        if (((Unkstruct_801202A0 *)s0)->unk100.w.unk10A.h == 2) {
             ((Unkstruct_801202A0 *)s0)->unk2 = 4;
             ((Unkstruct_801202A0 *)s0)->unk34 = 0;
         }

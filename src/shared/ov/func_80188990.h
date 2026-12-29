@@ -85,7 +85,7 @@ void func_80188990(Unkstruct_801202A0 *a0) {
             a0->unk1C += 1;
             if (a0->unk1C >= 0x11) {
                 func_80131C78(a0);
-                guess_SnapActorToGround((u8 *)a0);
+                guess_SnapActorToGround(a0);
                 a0->unk2 = 1;
                 a0->unk84 &= 0xFFFE;
             }

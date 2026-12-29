@@ -5,6 +5,6 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
 {
     if (((a0->unk72 & 0x4000) != 0) || (a0->unk98 == 0)) {
         a0->unk2 = a0->unk34;
-        ((void (*)(void *, s32))guess_StartActorSequence)(a0, a0->unkCC.val);
+        guess_StartActorSequence(a0, a0->unkCC.a);
     }
 }

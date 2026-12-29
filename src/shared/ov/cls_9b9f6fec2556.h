@@ -13,7 +13,7 @@ void SHARED_FN(Unkstruct_801202A0 *self)
     *(s16 *)&sv[2] = -0x40;
     RotTransSV(&sv[0], &sv[0], &scratch[0]);
 
-    obj = (Unkstruct_8011DB30 *)func_80132EF4(self, 0x23);
+    obj = func_80132EF4(self, 0x23);
     if (obj != 0) {
         u16 c;
         obj->unk4.i.hi.u = sv[0];

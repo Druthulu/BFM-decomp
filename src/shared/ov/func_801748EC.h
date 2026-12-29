@@ -17,5 +17,5 @@ void guess_SetMainCameraDefaults(void) {
     guess_g_MainCameraRefOffsetTargetX = 0;
     guess_g_MainCameraRefOffsetTargetY = 0;
     guess_g_MainCameraRefOffsetTargetZ = 0;
-    guess_SetMainCameraHandler((s32)func_8017496C, 0);
+    guess_SetMainCameraHandler(func_8017496C, 0);
 }

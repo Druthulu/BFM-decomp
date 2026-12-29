@@ -30,7 +30,7 @@ Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg
     if (arg2 == 0) {
         var_a1 = (u16 *)((u8 *)end - 0x6480);
     } else {
-        var_a1 = (u16 *)((u8 *)arg2 + 0x10C);
+        var_a1 = (u16 *)(arg2 + 1);
     }
     while (var_a1 != end) {
         if (*var_a1 == 0) {

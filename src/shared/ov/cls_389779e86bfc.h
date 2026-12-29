@@ -5,6 +5,6 @@ void SHARED_FN(Unkstruct_8011D030 *a0) {
     a0->unk4.val = 0;
     a0->unk8.val = 0;
     a0->unkC.val = 0;
-    guess_TransformPosByObjMatrix(a0->unk34.val, (s32)((u8 *)a0 + 0x4));
-    func_800D1FC8((s32)a0, 5);
+    guess_TransformPosByObjMatrix(a0->unk34.val, &a0->unk4);
+    func_800D1FC8(a0, 5);
 }

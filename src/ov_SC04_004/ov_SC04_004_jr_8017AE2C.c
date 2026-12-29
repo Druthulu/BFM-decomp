@@ -2536,9 +2536,9 @@ void func_80182CAC(s32 a0) {
 
 void func_80182DC4(int a0)
 {
-    if (((Unkstruct_801202A0 *)a0)->unk10A.h != 0) {
-        ((Unkstruct_801202A0 *)a0)->unk10A.h = ((Unkstruct_801202A0 *)a0)->unk10A.h - 1;
-        if (((Unkstruct_801202A0 *)a0)->unk10A.h == 0) {
+    if (((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h != 0) {
+        ((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h = ((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h - 1;
+        if (((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h == 0) {
             ((Unkstruct_801202A0 *)a0)->unkC4 &= ~1;
         }
     }
@@ -3188,7 +3188,7 @@ void func_80183FDC(s32 a0) {
         u = ((Unkstruct_801202A0 *)a0)->unk64->unk36;
         ((Unkstruct_801202A0 *)a0)->unk1C = 0x180;
         ((Unkstruct_801202A0 *)a0)->unk2 = v;
-        ((Unkstruct_801202A0 *)a0)->unk10A.h = u;
+        ((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h = u;
         guess_RequestSound(0xAA0, 0);
     }
 }
@@ -3208,7 +3208,7 @@ void func_801840D8(s32 arg0) {
     u16 w;
 
     p = ((Unkstruct_801202A0 *)arg0)->unk64;
-    if (((Unkstruct_801202A0 *)arg0)->unk10A.h == *(s16 *)(p + 0x36) && *(s16 *)(p + 0x76) > 0) {
+    if (((Unkstruct_801202A0 *)arg0)->unk100.w.unk10A.h == *(s16 *)(p + 0x36) && *(s16 *)(p + 0x76) > 0) {
         if (((Unkstruct_801202A0 *)arg0)->unk1C == (((Unkstruct_801202A0 *)arg0)->unk1C / 0x30) * 0x30 &&
             *(u8 *)(p + 0xC1) == 0) {
             *(s16 *)(p + 0x60) = 0xA;

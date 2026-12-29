@@ -7,8 +7,8 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         s32 speed;
 
         guess_StartActorSequence(a0, &engData_8019491C);
-        t = (u16)a0->unk10A.h + 1;
-        a0->unk10A.h = t;
+        t = (u16)a0->unk100.w.unk10A.h + 1;
+        a0->unk100.w.unk10A.h = t;
         if ((t & 3) != 0) {
             if (a0->unk100.kSC03_002_8017CF30.unk104 == 0) {
                 s32 r = rand();

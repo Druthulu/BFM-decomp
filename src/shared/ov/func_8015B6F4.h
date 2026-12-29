@@ -5,7 +5,7 @@ int func_8015B6F4(Unkstruct_80126B58 *param_1)
     u32 f44;
     u32 bc;
     if (((int (*)(void))guess_IsSquarePressed)() == 0) return 0;
-    ((void (*)(void *))func_80156648)(param_1);
+    func_80156648(param_1);
     param_1->unk1AA = 6;
     f44 = param_1->unk44.u;
     bc = param_1->unkBC;
@@ -19,8 +19,8 @@ int func_8015B6F4(Unkstruct_80126B58 *param_1)
     }
     guess_SetTexAnim(param_1, 0x22);
     param_1->unkDA = 0;
-    ((void (*)(int, void *, int, int))guess_SpawnSmallObjectAtOrigin)(4, param_1, 5, 0);
+    guess_SpawnSmallObjectAtOrigin(4, param_1, 5, 0);
     guess_PlaySoundUnlessSkipped(0x400);
-    ((void (*)(int))guess_PlaySound)(0x5f3);
+    guess_PlaySound(0x5f3);
     return 1;
 }

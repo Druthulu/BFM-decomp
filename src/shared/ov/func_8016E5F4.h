@@ -3,11 +3,11 @@
 extern void func_80015954(SVECTOR *a0, s32 a1);
 void func_8016E5F4(Unkstruct_8011D030 *arg0) {
     s32 sp10;
-    guess_CopyVec3HighHalves((u8 *)arg0 + 4, &sp10);
+    guess_CopyVec3HighHalves(&arg0->unk4, &sp10);
     if ((((s32 (*)(s32, s32))guess_WorldToScreenFlag)((s32)&sp10, (s32)&sp10) & 0xFFFFEFFF) != 0) {
-        ((void (*)(void *))guess_FreeSmallObject)(arg0);
+        guess_FreeSmallObject(arg0);
     } else {
-        func_80015954((s32)&sp10, (u8 *)arg0 + 4);
+        func_80015954((s32)&sp10, (s32)&arg0->unk4);
         arg0->unk10.i.lo.s = 0x100;
         arg0->unk10.i.hi.s = 0;
         arg0->unk14.i.lo = 0;

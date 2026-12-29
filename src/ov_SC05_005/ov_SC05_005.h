@@ -370,7 +370,7 @@ extern u32 func_8017F164(s16 *, s16 *, s16 *);
 extern void func_8017F2E8(s32, s32 *);
 extern void func_8017F448(u16 *, s16 *);
 extern void func_801808A4(s32);
-extern void func_80180900(s32);
+extern void func_80180900(Unkstruct_801202A0 *);
 extern s32 func_8018093C(void *);
 extern s32 func_801809F0(s32, s32, s32, s32);
 extern s32 func_80180C0C(Unkstruct_801202A0 *, SVECTOR *, s32);

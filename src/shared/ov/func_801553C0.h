@@ -3,7 +3,7 @@
 extern s32 guess_TestGameFlag(s32);
 void func_801553C0(Unkstruct_80126B58 *a0) {
     s32 *flags;
-    flags = (s32 *)((u8 *)a0 + 0x44);
+    flags = &a0->unk44.s;
     if ((*flags & 4) != 0 || (guess_TestGameFlag(0x12F) & 0xFF) != 0) {
         *flags = *flags & 0xEFFFFFFF;
     } else {

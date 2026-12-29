@@ -9,7 +9,7 @@ void SHARED_FN(Unkstruct_8011D030 *a0)
     u16 e;
     u16 c;
     u16 d;
-    p = (s32)a0;
+    p = a0;
     obj = p->unk34.pl;
     r = rand();
     p->unk4.i.hi.u = obj->unk4.i.hi.u + ((r & 0x3F) - 0x20);

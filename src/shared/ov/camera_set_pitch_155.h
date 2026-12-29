@@ -11,9 +11,9 @@ void SHARED_FN(void) {
     guess_g_MainCameraRefOffsetTargetX = 0;
     guess_g_MainCameraRefOffsetTargetY = -0x50;
     guess_g_MainCameraRefOffsetTargetZ = 0;
-    guess_SetMainCameraHandler((s32)func_8017EAB0, 0);
-    func_8012A094((s32)guess_g_MainCamera);
+    guess_SetMainCameraHandler(func_8017EAB0, 0);
+    func_8012A094(guess_g_MainCamera);
     func_8017EAB0(guess_g_MainCamera);
-    func_8012A094((s32)guess_g_MainCamera);
+    func_8012A094(guess_g_MainCamera);
     engData_801B5E28 = D_801269E8;
 }

@@ -5,8 +5,8 @@ s32 func_8015CCD0(Unkstruct_80126B58 *param_1)
 {
     guess_SetAnim(param_1, 0x14);
     param_1->unkB8.s = 0;
-    func_801725E0((u8 *)param_1);
+    func_801725E0(param_1);
     param_1->unk234.val = 0xF;
     guess_PlaySoundUnlessSkipped(0x6A7);
-    guess_NextStep((void *)param_1);
+    guess_NextStep(param_1);
 }

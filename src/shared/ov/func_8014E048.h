@@ -1,7 +1,7 @@
 /* func_8014E048 — shared body (overlay slot 0x80128158, h_exact eab8167e). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
-s32 func_8014E048(Unkstruct_80126B58 *arg0, Vec3s *arg1, Vec3s *arg2) {
+s32 func_8014E048(Unkstruct_80126B58 *arg0, SVECTOR *arg1, SVECTOR *arg2) {
     SVECTOR from;
     SVECTOR to;
     Unkstruct_801202A0 *target;
@@ -11,12 +11,12 @@ s32 func_8014E048(Unkstruct_80126B58 *arg0, Vec3s *arg1, Vec3s *arg2) {
     s16 tz;
     s32 hit;
 
-    dx = arg2->x - arg1->x;
-    dz = arg2->z - arg1->z;
+    dx = arg2->vx - arg1->vx;
+    dz = arg2->vz - arg1->vz;
     if ((dx | dz) != 0) {
         to.vx = dx;
-        to.vy = arg2->y - arg1->y;
-        to.vz = arg2->z - arg1->z;
+        to.vy = arg2->vy - arg1->vy;
+        to.vz = arg2->vz - arg1->vz;
         to.vx = -to.vx;
         to.vz = -to.vz;
         target = arg0->unk170;
@@ -37,9 +37,9 @@ s32 func_8014E048(Unkstruct_80126B58 *arg0, Vec3s *arg1, Vec3s *arg2) {
                     target->unk8.i.hi.u = to.vy;
                     target->unkC.i.hi.u = to.vz;
                 } else {
-                    arg0->unk4.i.hi.u = arg1->x;
-                    arg0->unk8.i.hi.u = arg1->y + 0x10;
-                    arg0->unkC.i.hi.u = arg1->z;
+                    arg0->unk4.i.hi.u = arg1->vx;
+                    arg0->unk8.i.hi.u = arg1->vy + 0x10;
+                    arg0->unkC.i.hi.u = arg1->vz;
                 }
                 return 1;
             }

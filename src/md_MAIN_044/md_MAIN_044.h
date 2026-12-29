@@ -43,7 +43,7 @@ extern void func_800CE004(Unkstruct_8011D030 *);
 extern void func_800CE134(s32);
 extern void guess_RotTransSVWithMatrix(MATRIX *, SVECTOR *, SVECTOR *);
 extern s32 func_80135168(u16, u16 *, u16 *);
-extern s32 func_80135260(s32, s32, s32, s32);
+extern s32 func_80135260(Unkstruct_8001C9D0 *, s32, SVECTOR *, SVECTOR *);
 extern Unkstruct_800B5BD8 *func_80146578(void);
 extern Unkstruct_8001C9D0 *func_8014659C(void);
 extern s32 func_80146608(s32, s32, s32, s32, s16, s32, s32, s32, s32);

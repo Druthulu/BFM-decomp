@@ -8,7 +8,7 @@ void func_801854CC(Unkstruct_801202A0 *a0) {
     if (s1 != 0) {
         s0 = &D_8018EFF4;
         guess_BuildCircle12Points(s0, 0x50);
-        guess_InitObjectKind6((s32)s1, s0);
+        guess_InitObjectKind6(s1, s0);
         s1->head.unk4.u = s1->head.unk4.u | 0x50000040;
     }
     s12 = (void *)((s32 (*)(s32, s32))func_8001D074)(0x3E, 0x7D);
@@ -16,7 +16,7 @@ void func_801854CC(Unkstruct_801202A0 *a0) {
     if (s12 != 0) {
         s0 = &D_8018EFF4;
         guess_BuildCircle12Points(s0, 0x40);
-        guess_InitObjectKind6((s32)s12, s0);
+        guess_InitObjectKind6(s12, s0);
         s12->head.unk4.u = s12->head.unk4.u | 0x50000040;
     }
     D_8018EFF4 = 0xFF;

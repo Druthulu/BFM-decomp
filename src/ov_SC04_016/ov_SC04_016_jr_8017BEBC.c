@@ -169,12 +169,12 @@ void func_8017D118(s32 a0) {
             st.unk4.s = 0x60;
             ((Unkstruct_801202A0 *)a0)->unkD8.val = func_8012C51C(&st, a0);
         }
-        if (((Unkstruct_801202A0 *)a0)->unkF8.val == 0) {
+        if (((Unkstruct_801202A0 *)a0)->extC.w.unkF8.val == 0) {
             st.unk8.s = 4;
             st.unk0.s = -0x100;
             st.unk2.s = -0x202;
             st.unk4.s = 0x60;
-            ((Unkstruct_801202A0 *)a0)->unkF8.val = func_8012C51C(&st, a0);
+            ((Unkstruct_801202A0 *)a0)->extC.w.unkF8.val = func_8012C51C(&st, a0);
         }
         if (((Unkstruct_801202A0 *)a0)->extC.kSC04_016_8017DCDC.unkF4 == 0) {
             st.unk8.s = 5;
@@ -185,7 +185,7 @@ void func_8017D118(s32 a0) {
         }
         if (((Unkstruct_801202A0 *)a0)->unkCC.val != 0 && ((Unkstruct_801202A0 *)a0)->unkD0.val != 0 &&
             ((Unkstruct_801202A0 *)a0)->unkD0.w.unkD4.p != 0 && ((Unkstruct_801202A0 *)a0)->unkD8.val != 0 &&
-            ((Unkstruct_801202A0 *)a0)->unkF8.val != 0 && ((Unkstruct_801202A0 *)a0)->extC.kSC04_016_8017DCDC.unkF4 != 0) {
+            ((Unkstruct_801202A0 *)a0)->extC.w.unkF8.val != 0 && ((Unkstruct_801202A0 *)a0)->extC.kSC04_016_8017DCDC.unkF4 != 0) {
             ((Unkstruct_801202A0 *)a0)->unk2 = CAST_SIGN(u16, a0, 2) + 1;
         }
     } else {
@@ -286,9 +286,9 @@ void func_8017D588(void *a0) {
             ((void (*)(s32, s32))guess_StartActorSequence)(((Unkstruct_801202A0 *)a0)->unkCC.val, &D_80183EAC);
         }
         if (guess_TestGameFlag(0x127) & 0xFF) {
-            ((Unkstruct_801202A0 *)*(int *)((char *)a0 + 0xd4))->unk10A.h = -0x7300;
+            ((Unkstruct_801202A0 *)*(int *)((char *)a0 + 0xd4))->unk100.w.unk10A.h = -0x7300;
         } else {
-            ((Unkstruct_801202A0 *)*(int *)((char *)a0 + 0xd4))->unk10A.h = -0x7100;
+            ((Unkstruct_801202A0 *)*(int *)((char *)a0 + 0xd4))->unk100.w.unk10A.h = -0x7100;
         }
         if (guess_TestGameFlag(0x133) & 0xFF) {
             guess_SetGameFlag(0x133, 0);
@@ -969,7 +969,7 @@ void func_8017EBF4(void *a0)
 {
     *(s16 *)(((Unkstruct_801202A0 *)a0)->unkD0.w.unkD4.val + 0xA) = -0x202;
     guess_FreeActor(((Unkstruct_801202A0 *)a0)->unkD8.p);
-    guess_FreeActor(((Unkstruct_801202A0 *)a0)->unkF8.val);
+    guess_FreeActor(((Unkstruct_801202A0 *)a0)->extC.w.unkF8.val);
     *(s16 *)(((Unkstruct_801202A0 *)a0)->extC.kSC04_016_8017DCDC.unkF4 + 0xFC) = 1;
 }
 

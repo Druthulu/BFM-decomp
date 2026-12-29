@@ -1,5 +1,5 @@
 /* func_801397B0: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
-void func_801397B0(s32 arg0)
+void func_801397B0(struct S8013A0A4 *arg0)
 {
     struct S8013A0A4 *e;
     s32 off;
@@ -14,7 +14,7 @@ void func_801397B0(s32 arg0)
     s32 uu;
     s32 vv;
 
-    e = (u8 *)arg0;
+    e = arg0;
     b164 = engData_8017F250;
     off = ((s32)e->unk20 - 1) << 2;
     b164 = (DVECTOR *)(off + (s32)b164);

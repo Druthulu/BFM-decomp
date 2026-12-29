@@ -2,10 +2,10 @@
  * exemplar src/ov_SC05_004/ov_SC05_004_jr_8017F210.c:3930 · rank 3/7 by (raw casts + !FAKE markers, lowest address): casts 4, markers 0
  * rank 1 src/ov_SC03_113/ov_SC03_113_jr_8017C294.c:6024 rejected by ov_SC03_111
  * rank 2 src/ov_SC03_107/ov_SC03_107_jr_801789AC.c:8798 rejected by ov_SC03_111 */
-void SHARED_FN(void *a0)
+void SHARED_FN(Unkstruct_801202A0 *a0)
 {
 
-    Unkstruct_801202A0 *e = (s32)a0;
+    Unkstruct_801202A0 *e = a0;
     Unkstruct_801202A0 *o;
     s32 r;
     s32 st;

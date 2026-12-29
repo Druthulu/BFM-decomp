@@ -21,7 +21,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         if (guess_InitActorModel(a0, (Unkstruct_80186C30 *)engData_80194780) == 0) {
             return;
         }
-        func_8001C810(a0->unk20.m, (s32 *)&engData_801E5E08);
+        func_8001C810(a0->unk20.m, &engData_801E5E08);
         guess_StartActorSequence(a0, &engData_801947BC[(s16)D_801152BA * 16]);
         a0->unk20.m->head.unk2C.u |= 0x20;
         a0->unk20.m->unk80 = (SVECTOR *)&engData_801EB1B0;
@@ -73,7 +73,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         i++;
     }
     if (i != 0x28) {
-        a0->unk10A.h = 1;
+        a0->unk100.w.unk10A.h = 1;
     }
     D_80115214 = 0;
     D_801152BA++;

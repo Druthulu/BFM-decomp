@@ -10,7 +10,7 @@ void func_801741EC(Unkstruct_80126B58 *a0) {
     if ((s16)s1 == 0) {
         D_8011F9C8 = 1;
         func_80171A1C(a0);
-        func_80174650((s32)a0);
+        func_80174650(a0);
     }
     t = a0->unk20.m;
     t->head.unk10.m.vy = (t->head.unk10.m.vy + s1) & 0xFFF;

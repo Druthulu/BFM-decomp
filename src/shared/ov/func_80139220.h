@@ -11,6 +11,6 @@ s32 func_80139220(struct S8013A0A4 *a0) {
             return 0;
         }
     }
-    func_801392C8((void *)a0);
+    func_801392C8(a0);
     return 1;
 }

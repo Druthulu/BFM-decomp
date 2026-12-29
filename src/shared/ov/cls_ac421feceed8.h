@@ -25,7 +25,7 @@ void SHARED_FN(Ent_80164930_80164930 *p) {
     lv2 = lim2;
     if (lim2 < t2) {
         o->unk18.w.unk1A.s = lv2;
-        guess_SetWaitTimer_2((s32 *)p, p->unk58.step->unk4);
-        guess_NextStep((void *)p);
+        guess_SetWaitTimer_2(p, p->unk58.step->unk4);
+        guess_NextStep(p);
     }
 }

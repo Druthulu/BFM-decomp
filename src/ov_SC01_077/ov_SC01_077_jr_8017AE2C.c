@@ -21,7 +21,7 @@
 typedef void (*Handler)(Entry_tag *);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-s32 func_80135888(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
+s32 func_80135888(Unkstruct_8001C9D0 *, s32, SVECTOR *, SVECTOR *);      /* extern */
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 s32 func_8014ED28(Unkstruct_80126B58 *a0);
 void guess_ClearMoveVector(void *a0);

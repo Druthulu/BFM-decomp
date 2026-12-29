@@ -24,8 +24,8 @@ void func_80175AB8(param_1)
     arr = (Unkstruct_8011F7A8 *)((u8 *)base - 0x48);
     slot = (u32 *)(param_1 * 4 + (s32)arr);
     *(volatile u32 *)&slot[6] = (u32)p;
-    p = func_80176D94(p, (s16)(guess_g_HudHpPanelX - 0x71), guess_g_HudHpPanelY + 0x51);
-    p = func_801770E0(p, (s16)(guess_g_HudHpPanelX - 0x71), guess_g_HudHpPanelY + 0x65);
+    p = func_80176D94((Sp_80175DA8 *)p, (s16)(guess_g_HudHpPanelX - 0x71), guess_g_HudHpPanelY + 0x51);
+    p = func_801770E0((Sp_80175DA8 *)p, (s16)(guess_g_HudHpPanelX - 0x71), guess_g_HudHpPanelY + 0x65);
     t = guess_IntToBcd(D_8011F804, 0);
     p = func_80177EA4(p, t,
                       (s16)(guess_g_HudGoldPanelX + 0x39), guess_g_HudGoldPanelY + 0x51);

@@ -7,7 +7,7 @@ s32 func_80187F30(Unkstruct_801202A0 *a0, s32 a1) {
     arr1[0] = a0->unk38.h.unk3A;
     arr1[1] = a0->unk38.h.unk3E + 0x10;
     arr1[2] = a0->unk38.h.unk42;
-    guess_ApplyAccelAndVelocity((s32)a0);
+    guess_ApplyAccelAndVelocity(a0);
     arr2[0] = a0->unk4.i.hi.u;
     arr2[1] = a0->unk8.i.hi.u + 0x10;
     arr2[2] = a0->unkC.i.hi.u;

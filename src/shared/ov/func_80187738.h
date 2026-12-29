@@ -11,7 +11,7 @@ void func_80187738(Unkstruct_801202A0 *param_1) {
     v0 = guess_AllocModelObject();
     param_1->unk20.val = v0;
     if (v0 == 0) {
-        guess_FreeActorDuringSpawn((void *)param_1);
+        guess_FreeActorDuringSpawn(param_1);
         return;
     }
     a1 = &D_801E0CBC;
@@ -24,7 +24,7 @@ void func_80187738(Unkstruct_801202A0 *param_1) {
     guess_InitModelObject(param_1->unk20.val, (s32)a1);
     func_8001D0E8(param_1->unk20.val, 0x140, 0xF0);
     guess_StartActorSequence(param_1, &engData_8017EF34);
-    func_8012B200((u8 *)param_1);
+    func_8012B200(param_1);
     { s32 *q = &param_1->unk18.val; *q = 0xFFDBC000; }
     { s32 *q = &param_1->unk14.val; *q = 0xFFF40000; }
     rng = D_800B99DC;

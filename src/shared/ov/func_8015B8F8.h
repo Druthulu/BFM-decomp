@@ -5,6 +5,6 @@ void func_8015B8F8(Unkstruct_80126B58 *a0) {
     if (v == (s32)&D_800D4A9C || v == (s32)&D_800D4B48) {
         func_801542DC(a0, v, a0->unk244.b.lo);
     } else {
-        guess_SetAnim((s32)a0, 0xF);
+        guess_SetAnim(a0, 0xF);
     }
 }

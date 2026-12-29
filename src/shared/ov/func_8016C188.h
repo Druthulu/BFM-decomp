@@ -45,6 +45,6 @@ void func_8016C188(s32 param)
         ((s32 (*)(void *, void *, void *, void *))guess_FadeOutColorPair)(s1, pBCC, pBD4, s0);
         s1->unk2.u = s1->unk2.u + 1;
     } else {
-        ((void (*)(void *))guess_FreeSmallObject)(s1);
+        guess_FreeSmallObject(s1);
     }
 }

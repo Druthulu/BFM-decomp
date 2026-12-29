@@ -10,8 +10,8 @@ void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2) {
     s32 sVar2;
     s32 t;
     if (param_2 >= 0) {
-        ((s32 (*)(s32, void *, s32, s32, s32, s32, s32))guess_SpawnSmallObject)(
-            0x1d, (void *)param_1,
+        guess_SpawnSmallObject(
+            0x1d, param_1,
             param_1->unk7C.w.unk7C, param_1->unk7C.w.unk7E,
             param_1->unk7C.w.unk80, 0, param_2);
         return;
@@ -22,8 +22,8 @@ void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2) {
         sVar2 = (u16)*psVar3;
         if (sVar2 == 0 || sVar2 == 3 || sVar2 == 9) {
             ((void (*)(void))guess_FreeSmallObject)();
-            ((s32 (*)(s32, void *, s32, s32, s32, s32, s32))guess_SpawnSmallObject)(
-                0x1d, (void *)param_1,
+            guess_SpawnSmallObject(
+                0x1d, param_1,
                 (s16)guess_g_PlayerPosX, (s16)((u16)guess_g_PlayerPosY - 0x20),
                 (s16)guess_g_PlayerPosZ, 7, 0);
             return;

@@ -2,8 +2,8 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8016FD08(Unkstruct_80126B58 *s0) {
     s32 *p;
-    if (func_80172658((s32 *)s0)) {
-        guess_ClearMoveVector((s32)s0);
+    if (func_80172658(s0)) {
+        guess_ClearMoveVector(s0);
         s0->unkAC.u = s0->unkAC.u | 0x40;
         s0->unkAA.u = s0->unkAA.u | 0x40;
         p = &D_8011F738;

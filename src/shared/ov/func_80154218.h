@@ -9,6 +9,6 @@ void func_80154218(Unkstruct_80126B58 *a0, s32 a1, s32 a2) {
     s0->unkBC = a2;
     s0->unkBD.s = a2;
     s0->unkB4.val = v1;
-    s0->unkDC.s = func_801549F8((s32)a0, (s32)&base[a1], a2);
+    s0->unkDC.s = func_801549F8(a0, (s32)&base[a1], a2);
     func_80154418(s0);
 }

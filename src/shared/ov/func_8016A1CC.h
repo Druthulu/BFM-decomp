@@ -23,7 +23,7 @@ void func_8016A1CC(Unkstruct_8011D030 *param_1)
             }
         }
     } else {
-        ((void (*)(int, int))func_80147364)(4, 0x44c);
-        ((void (*)(void *))guess_FreeSmallObject)(param_1);
+        func_80147364(4, 0x44c);
+        guess_FreeSmallObject(param_1);
     }
 }

@@ -5,7 +5,7 @@ s32 func_80171CC4(void * a0, void * a1)
     s32 ret;
     ret = func_80171D78(a0, a1);
     if (func_8017250C(a0, a1) != 0) {
-        guess_ClearMoveVector((s32)a0);
+        guess_ClearMoveVector(a0);
     }
     return ret;
 }

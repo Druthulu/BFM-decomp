@@ -5,13 +5,13 @@ void func_80182894(Unkstruct_80126B58 *a0) {
     Blk8 buffer;
     s32 *v0;
     buffer = D_801E6C7C;
-    if (func_80171CC4(a0, (void *)&buffer)) {
+    if (func_80171CC4(a0, &buffer)) {
         func_8014BB0C();
         func_8014BDC8();
         func_8014BEC0(a0);
         v0 = (s32 *)a0;
         guess_SetAnimScript(v0, (s32)&D_8018EAE8);
-        guess_SetTexAnimScript((u8 *)a0, (s32)&D_8018ECF0);
+        guess_SetTexAnimScript(a0, (s32)&D_8018ECF0);
         guess_SpawnSmallObject(0x18, a0, 0, 0, 0, 0, 0);
         a0->unk4D += 1;
         a0->unk214.u += 1;

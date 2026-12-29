@@ -6,6 +6,6 @@ void func_801687CC(Unkstruct_8011D030 *param_1)
         func_80168828(param_1);
         param_1->unk1C.s = param_1->unk1C.s + 1;
     } else {
-        ((void (*)(void *))guess_FreeSmallObject)(param_1);
+        guess_FreeSmallObject(param_1);
     }
 }

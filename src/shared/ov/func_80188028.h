@@ -9,7 +9,7 @@ void func_80188028(Unkstruct_801202A0 *a0) {
     v1 = v0;
     a0->unk20.val = v0;
     if (v0 == 0) {
-        guess_FreeActorDuringSpawn((void *)a0);
+        guess_FreeActorDuringSpawn(a0);
         return;
     }
     if (a0->unk70 == 0) {
@@ -18,7 +18,7 @@ void func_80188028(Unkstruct_801202A0 *a0) {
         guess_InitModelObject(v1, (s32)&D_80194294);
         a0->unkFC.h = 1;
     }
-    guess_StartActorSequence(a0, (void *)&D_801A7164);
+    guess_StartActorSequence(a0, &D_801A7164);
     p = &D_800B99DC;
     a0->unk20.h->unk10.m.vy = -0x800;
     a0->unkDC.val = 0x30;

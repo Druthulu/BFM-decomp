@@ -20,15 +20,15 @@ void func_80173E1C(Unkstruct_80126B58 *a0)
         }
         guess_CloseTextWindow(s0->unk198);
         s0->unk198 = 0;
-        guess_SetAnimScript((s32 *)s0, (s32)&D_800D5DC0);
-        func_80171A1C((u8 *)s0);
+        guess_SetAnimScript(s0, (s32)&D_800D5DC0);
+        func_80171A1C(s0);
     } else {
         s32 iVar1 = s0->unk200 - 1;
         s0->unk200 = iVar1;
         if (iVar1 != -1) {
             return;
         }
-        guess_SetAnimScript((s32 *)s0, (s32)&D_800D5DC0);
-        func_80171A1C((u8 *)s0);
+        guess_SetAnimScript(s0, (s32)&D_800D5DC0);
+        func_80171A1C(s0);
     }
 }

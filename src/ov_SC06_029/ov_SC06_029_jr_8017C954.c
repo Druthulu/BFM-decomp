@@ -1167,7 +1167,7 @@ void func_8017EBC4(Unkstruct_801202A0 *a0) {
     a0->unk2 = 1;
     D_801DFD50 = 0;
     D_801DDB28 = (s32)a0;
-    a0->unk10A.h = 0xFF;
+    a0->unk100.w.unk10A.h = 0xFF;
     func_80016450(0xFF, 0);
     a0->unk100.h = 2;
 }
@@ -3032,7 +3032,7 @@ void func_8018280C(s32 param_1) {
     }
 
     ((Unkstruct_801202A0 *)param_1)->extC.kSC06_029_801827D0.unkF4 = D_8019EA7C[0];
-    ((Unkstruct_801202A0 *)param_1)->unkF8.val = 0;
+    ((Unkstruct_801202A0 *)param_1)->extC.w.unkF8.val = 0;
     guess_InitModelObject(((Unkstruct_801202A0 *)param_1)->unk20.p, param_1 + 0xF4);
     func_8001D0E8(((Unkstruct_801202A0 *)param_1)->unk20.p, 0x7FFF, 0x7FFF);
 

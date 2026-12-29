@@ -494,7 +494,7 @@ void func_80180B84(void *a0) {
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
     }
     func_800291C8(0xA, 0x3025);
-    ((Unkstruct_801202A0 *)a0)->unk10A.h = 1;
+    ((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h = 1;
 }
 
 
@@ -510,7 +510,7 @@ void func_80180D3C(s32 arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk1C = 2;
     }
 
-    switch (((Unkstruct_801202A0 *)arg0)->unk10A.h) {
+    switch (((Unkstruct_801202A0 *)arg0)->unk100.w.unk10A.h) {
     case 0:
         break;
     case 1:
@@ -518,13 +518,13 @@ void func_80180D3C(s32 arg0) {
             func_80178B18(arg0, &D_8018B878);
             func_801746DC();
             ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)arg0)->unk20.p)->head.unk10.m.vy = func_8012B8A4((s16 *)arg0);
-            ((Unkstruct_801202A0 *)arg0)->unk10A.h = 2;
+            ((Unkstruct_801202A0 *)arg0)->unk100.w.unk10A.h = 2;
         }
         break;
     case 2:
         if (func_801789AC(arg0) == 1) {
             func_80178D18((void *)arg0);
-            ((Unkstruct_801202A0 *)arg0)->unk10A.h = 0;
+            ((Unkstruct_801202A0 *)arg0)->unk100.w.unk10A.h = 0;
             ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C |= 0x200;
         }
         if ((((Unkstruct_801202A0 *)arg0)->unk72 & 0x4000) != 0) {

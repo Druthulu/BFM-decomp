@@ -1,12 +1,12 @@
 /* func_8014AA28 — shared body (overlay slot 0x80128158, h_exact 14044f34). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8014AA28(void) {
-    Unkstruct_80126B58 *base = (Unkstruct_80126B58 *)((s32)&guess_g_PlayerActor);
+    Unkstruct_80126B58 *base = &guess_g_PlayerActor;
     u16 v1 = base->unk0;
     s32 s0 = D_80078EC1;
     if ((u32)(v1 - 0x19) >= 2 && (u32)(v1 - 0x1D) >= 2) {
-        func_801599A4((void *)base);
-        func_80159B3C((void *)base);
+        func_801599A4(base);
+        func_80159B3C(base);
         if (s0 == 0xC || s0 == 0x18 || s0 == 0xA) {
             func_80165A20(base);
         }

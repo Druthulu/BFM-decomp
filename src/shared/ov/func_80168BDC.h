@@ -20,7 +20,7 @@ void func_80168BDC(Unkstruct_8011D030 *param_1, s32 param_2, s32 param_3, s32 pa
         vec[2] = 2;
         vec[1] = -2;
     }
-    ((void (*)(void *, void *, void *))ApplyMatrixSV)(mtx, vec, vec);
+    ApplyMatrixSV(mtx, vec, vec);
     param_1->unk4.i.hi.s = param_1->unk4.i.hi.s + vec[0];
     param_1->unk8.i.hi.s = param_1->unk8.i.hi.s + vec[1];
     param_1->unkC.i.hi.s = param_1->unkC.i.hi.s + vec[2];

@@ -14,7 +14,7 @@ void func_80148648(Unkstruct_80126B58 *a0, s32 a1) {
         }
     } else {
         a0->unkA9 = 0x41;
-        func_800120DC((u8 *)a0 + 0xAA, (u8 *)a0 + 0xAC);
+        func_800120DC(&a0->unkAA.u, &a0->unkAC.u);
     }
     if (a0->unk1C5 != 0) {
         a0->unkAA.s = 0;

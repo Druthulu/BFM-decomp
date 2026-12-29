@@ -7,8 +7,8 @@ void func_801525F4(Unkstruct_80126B58 *a0)
     a0->unkA8.s = 0x20;
     guess_SetTexAnim(a0, 0x11);
     func_801553C0(a0);
-    guess_ClearHideRequest222((s32 *)a0);
-    func_801472B4((void *)a0);
+    guess_ClearHideRequest222(a0);
+    func_801472B4(a0);
     v1 = a0->unk20.h;
     a0->unk3E.s = 0;
     a0->unk40.s = 0;
@@ -19,6 +19,6 @@ void func_801525F4(Unkstruct_80126B58 *a0)
     a0->unk60.s = 0x1000;
     a0->unk62.s = 0x1000;
     a0->unk64.s = 0x1000;
-    guess_SetVertSpeed((s32 *)a0, 0);
+    guess_SetVertSpeed(a0, 0);
     func_80153C18(a0);
 }

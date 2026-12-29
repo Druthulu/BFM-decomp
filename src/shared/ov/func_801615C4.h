@@ -8,7 +8,7 @@ s32 func_801615C4(Unkstruct_80126B58 *arg0, s32 arg1)
         guess_ClearMoveVector(arg0);
     }
     if (arg0->unk34 > 0) {
-        acc |= ((s32 (*)(void *))func_8014CC28)(arg0);
+        acc |= func_8014CC28(arg0);
     }
-    return acc | ((s32 (*)(void *))func_8014FA04)(arg0);
+    return acc | func_8014FA04(arg0);
 }

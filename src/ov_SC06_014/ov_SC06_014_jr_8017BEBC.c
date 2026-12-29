@@ -404,7 +404,7 @@ void func_8017DF08(void *param)
         ((Unkstruct_80126B58 *)s0)->unkC.i.hi.s = var;
         if ((s16)var < -0xBF)
             goto L_AC;
-        flag = ((Unkstruct_80126B58 *)s0)->unk84;
+        flag = ((Unkstruct_80126B58 *)s0)->unk80.w.unk84;
         var = -0xC0;
     } else {
         var = CAST_SIGN(u16, s0, 0xE) - 8;
@@ -412,20 +412,20 @@ void func_8017DF08(void *param)
         if ((s16)var >= -0x1C0)
             goto L_AC;
         var = -0x1C0;
-        flag = ((Unkstruct_80126B58 *)s0)->unk84;
+        flag = ((Unkstruct_80126B58 *)s0)->unk80.w.unk84;
     }
     ((Unkstruct_80126B58 *)s0)->unkC.i.hi.s = var;
     if (flag != 0) {
         guess_RequestSound(0x977, 0);
         guess_RequestSound(4, 0x976);
-        ((Unkstruct_80126B58 *)s0)->unk84 = 0;
+        ((Unkstruct_80126B58 *)s0)->unk80.w.unk84 = 0;
     }
     return;
 
 L_AC:
-    if (((Unkstruct_80126B58 *)s0)->unk84 == 0 && func_8012E778((s32)s0, 0xAA00C8) == 1) {
+    if (((Unkstruct_80126B58 *)s0)->unk80.w.unk84 == 0 && func_8012E778((s32)s0, 0xAA00C8) == 1) {
         guess_RequestSound(0x976, 0);
-        ((Unkstruct_80126B58 *)s0)->unk84 = 1;
+        ((Unkstruct_80126B58 *)s0)->unk80.w.unk84 = 1;
     }
 }
 

@@ -18,5 +18,5 @@ void func_8016E9EC(struct Entry_8016E95C *p)
     p->unk2 = 0;
     p->unk6 = h;
     p->f1 = p->f1 + 1;
-    ((void (*)(void *, s32))func_8016EC0C)(p, 0x80);
+    func_8016EC0C(p, 0x80);
 }

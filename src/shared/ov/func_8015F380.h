@@ -4,14 +4,14 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 void func_8015F380(Unkstruct_80126B58 *arg0) {
     s64 sp20;
     s64 sp28;
-    ((void (*)(void*, s32))guess_SetAnim)(arg0, 0x18);
+    guess_SetAnim(arg0, 0x18);
     arg0->unk244.b.lo = 0;
     arg0->unk244.b.hi = 0;
-    ((void (*)(void*, s32))guess_SetWaitTimer_2)(arg0, 0);
+    guess_SetWaitTimer_2(arg0, 0);
     guess_GetPlayerFramePointsB(&sp20, &sp28);
-    ((void (*)(s32, void*, s16, s16, s16, s32, s32))guess_SpawnSmallObject)(0x25, arg0, arg0->unk4.i.hi.s, (s16)(arg0->unk8.i.hi.u - 0x14), arg0->unkC.i.hi.s, 0, 0);
-    ((void (*)(s32, void*, s16, s16, s16, s32, s32))guess_SpawnSmallObject)(0x25, arg0, arg0->unk4.i.hi.s, (s16)(arg0->unk8.i.hi.u - 0x14), arg0->unkC.i.hi.s, 1, 0);
+    guess_SpawnSmallObject(0x25, arg0, arg0->unk4.i.hi.s, (s16)(arg0->unk8.i.hi.u - 0x14), arg0->unkC.i.hi.s, 0, 0);
+    guess_SpawnSmallObject(0x25, arg0, arg0->unk4.i.hi.s, (s16)(arg0->unk8.i.hi.u - 0x14), arg0->unkC.i.hi.s, 1, 0);
     guess_PlaySoundUnlessSkipped(0x56D);
-    ((void (*)(void*))func_801725B8)(arg0);
+    func_801725B8(arg0);
     guess_NextStep(arg0);
 }

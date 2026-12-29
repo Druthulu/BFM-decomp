@@ -1899,7 +1899,7 @@ extern void (*D_8011DB28)(s32 a0);
 
 void func_80180A50(void)
 {
-    func_801472F0((void *)0x42E);
+    func_801472F0(0x42E);
     func_8014B2A8();
     D_80078EA4 = 0xA00000;
     D_80078EC0 &= 0x7F;

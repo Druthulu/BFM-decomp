@@ -7,6 +7,6 @@ void SHARED_FN(Unkstruct_80126B58 *param_1)
 {
     param_1->unk20.h->unk10.m.vx = 0;
     ((void (*)(void *, void *))guess_SetAnimScript)(param_1, &D_800D4BE0);
-    guess_SetVertSpeed((s32 *)param_1, 0xFFEE0000);
-    func_80171990((u8 *)param_1);
+    guess_SetVertSpeed(param_1, 0xFFEE0000);
+    func_80171990(param_1);
 }

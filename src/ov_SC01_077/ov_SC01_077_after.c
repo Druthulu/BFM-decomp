@@ -1440,7 +1440,7 @@ extern void func_800139C8(s32 a0, void *a1, void *a2);
 
 #include "../shared/ov/func_8014E6F8.h"
 
-s32 func_80135888(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
+s32 func_80135888(Unkstruct_8001C9D0 *, s32, SVECTOR *, SVECTOR *);      /* extern */
 
 #include "../shared/ov/func_8014E790.h"
 

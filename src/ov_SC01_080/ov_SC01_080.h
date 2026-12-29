@@ -432,7 +432,7 @@ extern void func_80147364(u16, u16);
 extern s32 guess_PostActorEvent(Unkstruct_801202A0 *, s32, s32, SVECTOR *, s32);
 extern void func_80163534(Ent_80164930_80164930 *, s32, s32, s32, s32, u16 *);
 extern s32 func_80166994(Unkstruct_8011D030 *, int, int, int);
-extern void func_801696D8(s32, s32);
+extern void func_801696D8(Unkstruct_8011DB30 *, s32);
 extern void func_8016E95C(void);
 extern void func_8016ED8C(s32, s32, s32);
 extern void func_8016F398(void);

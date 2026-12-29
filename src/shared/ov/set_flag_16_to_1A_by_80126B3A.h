@@ -30,6 +30,6 @@ void SHARED_FN(Unkstruct_80126B58 *a0)
         break;
     }
     (aD8011F9C8_w) = 1;
-    func_80174650((s32)a0);
+    func_80174650(a0);
     func_80171A1C(a0);
 }

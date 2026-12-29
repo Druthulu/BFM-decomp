@@ -6,7 +6,7 @@ s32 func_8016BA68(Unkstruct_801202A0 *arg0, s32 arg1) {
     Unkstruct_8011D030 *temp_v0;
     temp_v0 = func_8014C050(&guess_g_PlayerActor, 0x56);
     if (temp_v0 != 0) {
-        ((void (*)(void *))guess_FreeSmallObject)(temp_v0);
+        guess_FreeSmallObject(temp_v0);
     }
-    guess_SpawnSmallObject(0x56, arg0, arg0->unk7C.w.unk7C, arg0->unk7C.w.unk7E, (s32) arg0->unk7C.w.unk80, arg1, 0);
+    guess_SpawnSmallObject(0x56, arg0, arg0->unk7C.w.unk7C, arg0->unk7C.w.unk7E, arg0->unk7C.w.unk80, arg1, 0);
 }

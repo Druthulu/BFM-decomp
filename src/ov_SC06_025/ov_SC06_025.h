@@ -477,7 +477,7 @@ extern void func_8012E688(Unkstruct_801202A0 *, u16, u16);
 extern void func_8012F1A4(s32 *, s32, s32 *);
 extern void guess_SetPlayerHit(s32, s32, s32, s32, s32, s32);
 extern void func_80131E00(Unkstruct_801202A0 *, s32);
-extern void func_80132288(AnimPlayer_80132288 *, AnimStep_80132288 *, int);
+extern void func_80132288(AnimPlayer_80132288 *, AnimStep_80132288 *, ModelBlk_80132288 *);
 extern void func_8013240C(AnimPlayer_80132288 *);
 extern Unkstruct_8011DB30 *func_80132EF4(void *, s32);
 extern void func_801330E0(void *, s16 *, s32);

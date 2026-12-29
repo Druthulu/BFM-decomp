@@ -444,7 +444,7 @@ extern void func_8012ADE4(Unkstruct_801202A0 *);
 extern s32 func_8012AE00(Unkstruct_801202A0 *);
 extern Rot1CDC func_8012B0B4(s32, s32);
 extern void func_8012B21C(Unkstruct_801202A0 *);
-extern s32 func_8012B4B8(int);
+extern s32 func_8012B4B8(Unkstruct_801202A0 *);
 extern s32 guess_YawToPoint(HiLo32 *, SVECTOR *);
 extern Rot1CDC func_8012B77C(HiLo32 *from, HiLo32 *to);
 extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *, s32);

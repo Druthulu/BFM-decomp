@@ -7,5 +7,5 @@ extern s32 func_8012A048(Unkstruct_80126948 *a0, s32 a1, u8 a2);
 void guess_SetMainCameraHandler(void (*a0)(Unkstruct_80126948 *), s32 a1)
 {
     extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
-    func_8012A048(((u8 *)guess_g_MainCamera), a0, a1);
+    func_8012A048(guess_g_MainCamera, a0, a1);
 }

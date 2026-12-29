@@ -5,10 +5,10 @@ void func_8018B388(Unkstruct_801202A0 *a0) {
     v0 = guess_AllocModelObject();
     a0->unk20.val = v0;
     if (v0 == 0) {
-        guess_FreeActorDuringSpawn((void *)a0);
+        guess_FreeActorDuringSpawn(a0);
         return;
     }
-    guess_InitModelObject(v0, (s32)D_801B6418);
+    guess_InitModelObject(v0, D_801B6418);
     func_8001D0E8(a0->unk20.val, 0x7FFF, 0x7FFF);
     guess_SetObjectPosAndYaw(a0, (s32)D_801E052C);
     a0->unk2 = 1;

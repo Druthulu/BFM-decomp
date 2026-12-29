@@ -12,8 +12,8 @@ void func_80143EBC(Unkstruct_801202A0 *a0) {
         if (a0 == 0) {
             return;
         }
-        guess_ZeroMemory((void *)s0, 0x38);
-        guess_FreeActor((void *)a0);
+        guess_ZeroMemory(s0, 0x38);
+        guess_FreeActor(a0);
         return;
     }
     sp[0] = s1->unk4.i.hi.u;

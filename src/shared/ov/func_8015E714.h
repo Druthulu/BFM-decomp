@@ -18,15 +18,15 @@ void func_8015E714(Unkstruct_80126B58 *a0) {
                 s0->unk8.i.hi.s = sp20[1];
                 s0->unkC.i.hi.s = sp20[2];
             }
-            guess_CopyVec3HighHalves((u8 *)s0 + 0x4, (s32 *)sp18);
+            guess_CopyVec3HighHalves(&s0->unk4, (s32 *)sp18);
             sp18[3] = 0;
             guess_PostActorEvent(s0, 0x1C, 0, sp18, a0->unk20.h->unk10.m.vy);
             a0->unk18C = 0;
         }
     }
-    func_801553C0((s32)a0);
+    func_801553C0(a0);
     func_80155440(a0);
     a0->unk44.s = a0->unk44.s & -3;
-    guess_SetTexAnim((s32)a0, 0x11);
+    guess_SetTexAnim(a0, 0x11);
     a0->unk44.s = a0->unk44.s & -3;
 }

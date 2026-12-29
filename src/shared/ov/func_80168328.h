@@ -19,6 +19,6 @@ void func_80168328(Unkstruct_8011D030 *arg0) {
         func_80166994(arg0, a1, a2, a3);
     }
     if ((s16)func_80166690(arg0->unk2C.i.lo.s, arg0->unk24.w.unk28.s) == 0) {
-        ((void (*)(void *))guess_FreeSmallObject)(arg0);
+        guess_FreeSmallObject(arg0);
     }
 }

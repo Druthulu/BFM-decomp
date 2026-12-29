@@ -5,8 +5,8 @@ void func_80152790(s32 a0) {
     func_8014BC44(s0, s0->unkF2.s);
     guess_SetTexAnim(s0, 0x11);
     func_801553C0(s0);
-    guess_ClearHideRequest222((s32 *)s0);
-    func_801472B4((void *)s0);
+    guess_ClearHideRequest222(s0);
+    func_801472B4(s0);
     s0->unk3E.s = 0;
     s0->unk40.s = 0;
     s0->unk42.s = 0;
@@ -16,6 +16,6 @@ void func_80152790(s32 a0) {
     s0->unk60.s = 0x1000;
     s0->unk62.s = 0x1000;
     s0->unk64.s = 0x1000;
-    guess_SetVertSpeed((s32 *)s0, 0);
+    guess_SetVertSpeed(s0, 0);
     func_80153C18(s0);
 }

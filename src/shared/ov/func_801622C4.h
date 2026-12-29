@@ -4,8 +4,8 @@ void func_801622C4(void)
     Unkstruct_800B5BD8 **p;
     int i;
 
-    ((int (*)(int, int))guess_SetGameFlag)(0x141, 1);
-    ((int (*)(int, int))func_800291C8)(8, 0);
+    guess_SetGameFlag(0x141, 1);
+    func_800291C8(8, 0);
     i = 0;
     p = engData_801A45C8;
     do {

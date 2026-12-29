@@ -7,7 +7,7 @@ extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_Menu
 void guess_RequestSound(s32 a0, s32 a1);
 s32 func_801497A8(Unkstruct_80126B58 *a0);
 void func_801599A4(Unkstruct_80126B58 *a0);
-void func_80149864(s32 *);
+void func_80149864(Unkstruct_80126B58 *);
 
 #include "common.h"
 

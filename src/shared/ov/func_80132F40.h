@@ -15,7 +15,7 @@ void func_80132F40(Unkstruct_801202A0 *arg0)
     pos.vy = guess_g_PlayerPosY;
     pos.vz = guess_g_PlayerPosZ;
     local = pos;
-    if (func_80135888(arg0->unk20.val, arg0->unk58, (s32)D_80126BE0, (s32)&local) != 0) {
+    if (func_80135888(arg0->unk20.m, arg0->unk58, D_80126BE0, &local) != 0) {
         box = (Unkstruct_80135EB0 *)((arg0->unk58 & 0xFFFFFFF) | 0x80000000);
         if (box->unkA.s < box->unk8.s) {
             y = box->unkA.s;

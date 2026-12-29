@@ -5,7 +5,7 @@ void func_8015E5B0(Unkstruct_80126B58 *self)
     Unkstruct_801202A0 *obj;
     s16 src[4];
     s16 dst[4];
-    obj = ((u8 *)self->unk18C);
+    obj = self->unk18C;
     if (obj == 0) {
         return;
     }
@@ -20,9 +20,9 @@ void func_8015E5B0(Unkstruct_80126B58 *self)
         obj->unk8.i.hi.u = dst[1];
         obj->unkC.i.hi.u = dst[2];
     }
-    guess_CopyVec3HighHalves((s32)((u8 *)obj + 4), (s32 *)src);
+    guess_CopyVec3HighHalves(&obj->unk4, (s32 *)src);
     src[3] = 0;
-    guess_PostActorEvent((s32)obj, 0x1C, 0, src,
+    guess_PostActorEvent(obj, 0x1C, 0, src,
                   self->unk20.h->unk10.m.vy);
     self->unk18C = 0;
 }

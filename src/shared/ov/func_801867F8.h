@@ -40,5 +40,5 @@ void func_801867F8(Unkstruct_801202A0 *a0) {
             return;
         }
     }
-    guess_FreeActor((void *)a0);
+    guess_FreeActor(a0);
 }

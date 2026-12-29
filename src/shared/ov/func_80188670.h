@@ -16,7 +16,7 @@ void func_80188670(void *a0)
     }
     guess_InitModelObject(h, (s32)&D_801E450C);
     self->unk20.h->unk10.m.vy = 0;
-    obj = (void *)guess_AllocSpriteObjectHigh();
+    obj = guess_AllocSpriteObjectHigh();
     self->unkCC.val = (s32)obj;
     if (obj != 0) {
         goto L_ce4;
@@ -25,14 +25,14 @@ L_fail:
     guess_FreeActorDuringSpawn(self);
     return;
 L_ce4:
-    func_8001CB6C((u8 *)obj, (s32)&D_801918BC, 0x2F0, 0x138);
+    func_8001CB6C(obj, (s32)&D_801918BC, 0x2F0, 0x138);
     func_80188F80(self);
     obj->head.unk18.w.unk18.u = 0x2400;
     obj->head.unk18.w.unk1A.u = 0x1C00;
     obj->head.unk10.m.vy = self->unk20.h->unk10.m.vy;
     obj->head.unk4.u |= 0x51000000;
     obj->head.unk24.b.unk27.u = 0xED;
-    guess_StartPairSequence((s32)obj, (s32)&D_801EAC88, (s32)&D_801918C8);
+    guess_StartPairSequence((s32)obj, (s32)&D_801EAC88, (PairSeqEnt_80128EA8 *)&D_801918C8);
     self->unkC0 = 1;
     self->unkBC = D_80191918;
     self->unk58 = (s32)&D_801918F8 | 0x40000000;
@@ -56,6 +56,6 @@ L_da8:
     self->unk14.val = 0xFFFE0000;
     self->unk18.val = 0xFFFD0000;
     self->unkFC.h = 0;
-    guess_StartActorSequence((s32)self, &D_801919F4);
-    func_8012AD44((s32 *)self, 9);
+    guess_StartActorSequence(self, &D_801919F4);
+    func_8012AD44(self, 9);
 }

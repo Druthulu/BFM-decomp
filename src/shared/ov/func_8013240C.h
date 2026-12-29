@@ -17,7 +17,7 @@ void func_8013240C(AnimPlayer_80132288 *a0) {
     } else {
         v = (a0->pos.h.tick << 12) / ent->len;
     }
-    func_801325B8(a0->model, node[0], node[1], node[2], v);
+    func_801325B8((ModelBlk_80132288 *)a0->model, (ModelBlk_80132288 *)node[0], (Unkstruct_801325B8 *)node[1], (Unkstruct_801325B8 *)node[2], v);
     h6 = ent->rate;
     if (h6 < 0) {
         a0->pos.h.tick = (u16)a0->pos.h.tick - h6;

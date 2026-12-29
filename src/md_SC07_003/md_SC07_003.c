@@ -1388,7 +1388,7 @@ s32 func_801A2318(Unkstruct_801202A0 *arg0) {
     temp = arg0->unkD8.a;
     ((void (*)(void *))guess_ApplyAccelAndVelocity)(temp);
 
-    if (--arg0->unkF8.val == 0) {
+    if (--arg0->extC.w.unkF8.val == 0) {
         temp->unk14.val = 0x60000;
         guess_RequestSound(4, 0xC36);
         return 1;
@@ -1899,7 +1899,7 @@ void func_801A31CC(Unkstruct_801202A0 *arg0) {
     a1 = (Unkstruct_80135EB0 *)((u8 *)arg0 + 0xCC);
     arg0->unk58 = (s32)a1 | 0x50000000;
     arg0->unk75 = 2;
-    arg0->unkF8.val = arg0->unk64->unk36;
+    arg0->extC.w.unkF8.val = arg0->unk64->unk36;
     switch (arg0->unk70) {
     case 0: {
         s32 link;
@@ -2163,7 +2163,7 @@ void func_801A3788(Unkstruct_801202A0 *arg0) {
 
     s1 = arg0->unk64;
 
-    if (s1->unk36 != arg0->unkF8.val) {
+    if (s1->unk36 != arg0->extC.w.unkF8.val) {
         guess_FreeActor((void *)arg0);
         return;
     }
@@ -2579,7 +2579,7 @@ void func_801A4504(Unkstruct_801202A0 *arg0) {
     {
         u16 x = arg0->unk64->unk36;
         arg0->unk2 = arg0->unk2 + 1;
-        arg0->unk10A.h = x;
+        arg0->unk100.w.unk10A.h = x;
     }
 }
 
@@ -2590,7 +2590,7 @@ void func_801A4590(Unkstruct_801202A0 *a0) {
     Unkstruct_801202A0 *v0 = a0->unk64;
     s16 sp[3];
 
-    if (v0->unk36 != a0->unk10A.h) {
+    if (v0->unk36 != a0->unk100.w.unk10A.h) {
         guess_FreeActor((void *)a0);
         return;
     }
@@ -2727,7 +2727,7 @@ void func_801A48A8(void *arg0) {
     s1->head.unk4.s = s1->head.unk4.s | 0x50000000;
     s1->head.unk2C.u = s1->head.unk2C.u | 0x90;
 
-    s0->unk10A.h = s0->unk64->unk36;
+    s0->unk100.w.unk10A.h = s0->unk64->unk36;
 
     if (((u16)s0->unk70 & 0xF) == 0) {
         Unkstruct_8001C9D0 *p = s0->unk64->unk20.m;
@@ -2848,7 +2848,7 @@ void func_801A4A78(Unkstruct_801202A0 *arg0) {
 void func_801A4CF4(Unkstruct_801202A0 *a0) {
     Unkstruct_801202A0 *a1 = a0->unk64;
 
-    if (a1->unk36 != a0->unk10A.h) {
+    if (a1->unk36 != a0->unk100.w.unk10A.h) {
         guess_FreeActor((void *)a0);
         return;
     }
@@ -3077,7 +3077,7 @@ void func_801A5138(Unkstruct_801202A0 *a0) {
     p64 = s2->unk64;
     tmp = p64->unk36;
     s2->unk2 = s2->unk2 + 1;
-    s2->unk10A.h = tmp;
+    s2->unk100.w.unk10A.h = tmp;
 
     s1 = (Unkstruct_800B5BD8 *)((s32)guess_AllocSpriteObjectHigh());
     if (s1 == 0) {
@@ -3110,7 +3110,7 @@ void func_801A52DC(Unkstruct_801202A0 *param_1)
     s32 a, b, t;
     s16 h;
 
-    if (param_1->unk64->unk36 != param_1->unk10A.h) {
+    if (param_1->unk64->unk36 != param_1->unk100.w.unk10A.h) {
         if (param_1->unkCC.val != 0) {
             guess_ZeroMemory((s8 *)(param_1->unkCC.val), 0x38);
         }
@@ -3227,7 +3227,7 @@ void func_801A5674(void *arg0) {
     switch (e->unk34) {
     case 0:
         p = e->unk64;
-        if (e->unk10A.h == p->unk36) {
+        if (e->unk100.w.unk10A.h == p->unk36) {
             func_8012EC04(p, e->unkFC.h, buf);
             guess_RotTransSVWithMatrix(buf, e->unkDC.val, out);
             e->unk4.i.hi.u = out[0];
@@ -3540,7 +3540,7 @@ void func_801A5F6C(Unkstruct_801202A0 *a0) {
     p64 = a0->unk64;
     tmp = p64->unk36;
     a0->unk2 = a0->unk2 + 1;
-    a0->unk10A.h = tmp;
+    a0->unk100.w.unk10A.h = tmp;
 }
 
 void func_801A6038(void *a0) {

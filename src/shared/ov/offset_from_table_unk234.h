@@ -17,5 +17,5 @@ void SHARED_FN(Unkstruct_80126B58 *param_1) {
     param_1->unk234.val = iVar1 + 1;
     iVar2->unkC.i.hi.s = (s16)SHARED_SLOT[iVar1] + iVar2->unk78->unk10.s;
 
-    guess_TransformPosByObjMatrix(param_1, (u8 *)iVar2 + 4);
+    guess_TransformPosByObjMatrix(param_1, &iVar2->unk4);
 }

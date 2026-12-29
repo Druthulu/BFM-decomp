@@ -46,9 +46,9 @@ void func_80169A4C(void *a0, void *a1) {
     q[0] = t2c;  /* 0x68 */
     func_80017DC4(q, p);
     func_80048EAC(arg1, p);
-    m.t[0] = (s32)arg0->unk4.i.hi.s;   /* 0x5C */
-    m.t[1] = (s32)arg0->unk8.i.hi.s; /* 0x60 */
-    m.t[2] = (s32)arg0->unkC.i.hi.s; /* 0x64 */
+    m.t[0] = arg0->unk4.i.hi.s;   /* 0x5C */
+    m.t[1] = arg0->unk8.i.hi.s; /* 0x60 */
+    m.t[2] = arg0->unkC.i.hi.s; /* 0x64 */
     guess_AddPolyG4(&req, p);
     req.unk0.v0.v[0].vx = -7;   /* 0x10 */
     req.unk0.v0.v[2].vx = 0;    /* 0x20 */

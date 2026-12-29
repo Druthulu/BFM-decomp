@@ -4,16 +4,16 @@ void func_80153204(Unkstruct_80126B58 *a0) {
     /* reserved stack local sets frame 0x28 (16-byte local region) */
     s32 pad[4];
     func_80149020(a0);
-    if (func_80153800((s32)a0) == 0) {
+    if (func_80153800(a0) == 0) {
         a0->unk4.i.lo = 0;
         a0->unk8.i.lo = 0;
         a0->unkC.i.lo = 0;
         a0->unk4.i.hi.u = a0->unk88.u.vx;
         a0->unk8.i.hi.u = a0->unk88.u.vy;
         a0->unkC.i.hi.u = a0->unk88.u.vz;
-        guess_ClearMoveVector((s32)a0);
+        guess_ClearMoveVector(a0);
         func_8015327C((s32)a0);
-        func_80159B3C((s32)a0);
-        func_80165718((s32)a0);
+        func_80159B3C(a0);
+        func_80165718(a0);
     }
 }

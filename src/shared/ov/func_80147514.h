@@ -17,5 +17,5 @@ void func_80147514(Unkstruct_80126B58 *arg0) {
     buf.vx = arg0->unk118.u;
     buf.vy = arg0->unk11A.u;
     buf.vz = arg0->unk11C.u;
-    func_800129CC((s32)&buf, (u8 *)arg0 + 0x100);
+    func_800129CC((s32)&buf, &arg0->unk100.s);
 }

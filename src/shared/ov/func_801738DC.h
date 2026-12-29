@@ -2,5 +2,5 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_801738DC(s16 a0) {
     D_80126B30.vx = a0;
-    func_80174684((void *)func_8017390C);
+    func_80174684(func_8017390C);
 }

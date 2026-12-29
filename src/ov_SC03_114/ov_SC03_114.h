@@ -353,7 +353,7 @@ extern void func_8017E014(Unkstruct_801202A0 *, Poly12Obj *);
 extern void func_8017E070(s32, s32);
 extern void func_8017E270(void *);
 extern void func_8017E2EC(void *);
-extern int func_8017E94C(short *, Blk16_956C *, int);
+extern int func_8017E94C(SVECTOR *, Blk16_956C *, int);
 extern s32 D_80182490(void *);
 extern s32 D_8018249C(void *);
 

@@ -43,7 +43,7 @@ void func_801847E8(s32 param_1)
         break;
     case 9:
         func_800D0C48(1);
-        ((Unkstruct_801202A0 *)param_1)->unkF8.val = 0;
+        ((Unkstruct_801202A0 *)param_1)->extC.w.unkF8.val = 0;
         goto check;
     case 10:
         v0 = 7;
@@ -57,7 +57,7 @@ void func_801847E8(s32 param_1)
         ((Unkstruct_801202A0 *)param_1)->extC.kSC03_028_80184A40.unkE8 = v0;
         break;
     }
-    ((Unkstruct_801202A0 *)param_1)->unkF8.val = 0;
+    ((Unkstruct_801202A0 *)param_1)->extC.w.unkF8.val = 0;
 check:
     if (func_801789AC(param_1) != 0) {
         func_80178D18((void *)param_1);

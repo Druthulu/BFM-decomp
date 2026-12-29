@@ -12,5 +12,5 @@ Unkstruct_801202A0 *func_8014C168(s32 * param_1, s32 param_2)
         }
         p = (u16 *)((u8 *)p + 0x10C);
     }
-    return (u16 *)0;
+    return 0;
 }

@@ -7,10 +7,10 @@ void func_8015F080(Unkstruct_80126B58 *a0) {
     a0->unk238.val = -1;
     a0->unk234.val = 0;
     a0->unk44.s = a0->unk44.s & -2;
-    func_80149048((s32 *)a0);
-    func_80156648((s32 *)a0);
+    func_80149048(a0);
+    func_80156648(a0);
     a0->unk1AA = 8;
-    func_80149020((s32 *)a0);
+    func_80149020(a0);
     a0->unkF6 = 0x19EB;
-    guess_NextStep((void *)a0);
+    guess_NextStep(a0);
 }

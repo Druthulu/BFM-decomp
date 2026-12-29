@@ -7,9 +7,9 @@ void func_801860E4(Unkstruct_801202A0 *a0) {
     s1 = v0;
     a0->unk20.val = v0;
     if (v0 == 0) {
-        guess_FreeActorDuringSpawn((void *)a0);
+        guess_FreeActorDuringSpawn(a0);
     } else {
-        guess_InitModelObject(s1, (s32)&D_801DF700);
+        guess_InitModelObject(s1, &D_801DF700);
         func_8001D0E8(s1, 0x800, 0x800);
         guess_StartActorSequence(a0, &D_8018EFDC);
         a0->unk14.val = 0xFFFC0000;

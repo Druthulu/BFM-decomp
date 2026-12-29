@@ -4,6 +4,6 @@ void func_8017DA98(s16 a0, SVECTOR *a1, s32 a2) { extern s32 aD8011F9C8_w __asm_
     D_80126B30 = *a1;
     D_80126B3A = a0;
     D_8012750C = a2;
-    func_80174684((void *)func_8017DB00);
+    func_80174684(func_8017DB00);
     (aD8011F9C8_w) = 0;
 }

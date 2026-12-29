@@ -8,8 +8,8 @@ void func_8016E358(Unkstruct_8011D030 *a0) {
         guess_AddVelocityToPos_4((s32)a0);
         a0->unk14.i.hi.s = a0->unk14.i.hi.u - 3;
         a0->unk30.val.s = a0->unk30.val.s - 0xE;
-        func_8016E460(a0, (void*)((s32)a0 + 0x38));
+        func_8016E460(a0, &a0->unk38);
     } else {
-        ((void (*)(void *))guess_FreeSmallObject)(a0);
+        guess_FreeSmallObject(a0);
     }
 }

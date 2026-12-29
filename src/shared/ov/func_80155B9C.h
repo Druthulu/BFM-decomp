@@ -5,8 +5,8 @@ void func_80155B9C(Unkstruct_80126B58 *a0) {
     guess_AddVertSpeed(a0, 0x30000);
     guess_ApplyVertSpeed(a0);
     if (a0->unk34 >= 0) {
-        guess_SetAnimScript((s32 *)a0, (s32)&D_800D4DB4);
-        guess_NextStep((void *)a0);
+        guess_SetAnimScript(a0, (s32)&D_800D4DB4);
+        guess_NextStep(a0);
         guess_PlaySoundUnlessSkipped(0x447);
     }
 }

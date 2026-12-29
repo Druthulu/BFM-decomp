@@ -28,9 +28,9 @@ s32 func_801380E0(struct S8013A0A4 *arg0) {
         snd = &D_8012752E;
         if (arg0->field_8 & 0x400) {
             base.p = D_80127530[arg0->unk4A.u];
-            p = (u16 *)((u8 *)arg0 + 0x44);
+            p = &arg0->unk44;
         } else {
-            p = (u16 *)((u8 *)arg0 + 0x10);
+            p = &arg0->unk10;
             base.p = arg0->unk0.p;
         }
         pc = *p;
@@ -38,7 +38,7 @@ s32 func_801380E0(struct S8013A0A4 *arg0) {
         sub = pb.p[1];
 
         if (cmd >= 0x20) {
-            cont = ((s32 (*)(void *, s32, s32))func_80138DE0)(arg0, cmd, sub);
+            cont = func_80138DE0(arg0, cmd, sub);
             if (!(arg0->field_8 & 0x80220)) {
                 cont = 0;
             }

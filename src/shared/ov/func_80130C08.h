@@ -10,7 +10,7 @@ void func_80130C08(Unkstruct_801202A0 *arg0) {
         if ((u32)arg0->unkB4 & 0x20000) {
             if ((u32)arg0->unkB4 & 1) {
                 if ((u8)func_8012CBCC(arg0) == 2) {
-                    ((void (*)(void *, s32))func_80131E00)((void *)arg0, 0x12);
+                    func_80131E00(arg0, 0x12);
                     return;
                 }
                 if (arg0->unkC2 != 0) {

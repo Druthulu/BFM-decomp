@@ -35,7 +35,7 @@ void func_8017D820(Unkstruct_801202A0 *a0) {
 
     if (v0 != -1) {
         rand_val = rand();
-        func_8017CD9C((s32)a0, rand_val & 1);
+        func_8017CD9C(a0, rand_val & 1);
     } else {
         D_80115214 = 4;
         D_801152BA -= 1;

@@ -5,6 +5,6 @@ void func_80175184(Unkstruct_80126B58 *arg0) {
     if (v1 < 2) {
         engData_80182290[v1](arg0);
     } else {
-        func_80175268((s32)arg0);
+        func_80175268(arg0);
     }
 }

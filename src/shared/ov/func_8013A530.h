@@ -65,17 +65,17 @@ void func_8013A530(Cursor_8013A9B4 *param_1)
         } else {
             int iVar7, iVar8;
             u32 uVar6, uVar4;
-            memcpy((void *)((u8 *)param_1 + 8), (void *)((s32)iVar11 + 0x28), 4); /* int address: memcpy keeps the lwl/lwr pair (a typed source is word-aligned) */
+            memcpy((u8 *)param_1 + 8, (void *)((s32)iVar11 + 0x28), 4); /* int address: memcpy keeps the lwl/lwr pair (a typed source is word-aligned) */
             uVar6 = ((iVar11->unk34.s + 0x10) * (int)param_1->unk8.v.vx) >> 0xc;
             uVar4 = ((iVar11->unk36.s + 0x10) * (int)param_1->unk8.v.vy) >> 0xc;
             iVar7 = iVar11->unk24.u.vx - ((uVar6 & 0xffff) >> 1);
             iVar8 = iVar11->unk24.u.vy - ((uVar4 & 0xffff) >> 1);
-            func_80015F04((int)(s16)iVar7, (int)(s16)iVar8, (int)(s16)uVar6, (int)(s16)uVar4,
+            func_80015F04((s16)iVar7, (s16)iVar8, (s16)uVar6, (s16)uVar4,
                           0xb3, 0x99, 0x4c, iVar11->unk1A, 4);
-            func_80015F04((int)(s16)(iVar7 + 1), (int)(s16)(iVar8 + 1),
-                          (int)(s16)(uVar6 - 2), (int)(s16)(uVar4 - 2),
+            func_80015F04((s16)(iVar7 + 1), (s16)(iVar8 + 1),
+                          (s16)(uVar6 - 2), (s16)(uVar4 - 2),
                           0xe6, 0xcc, 0x73, iVar11->unk1A, 4);
-            func_80015D4C((int)(s16)iVar7, (int)(s16)iVar8, (int)(s16)uVar6, (int)(s16)uVar4,
+            func_80015D4C((s16)iVar7, (s16)iVar8, (s16)uVar6, (s16)uVar4,
                           0xff, 0xe6, 0x99, iVar11->unk1A, 4);
         }
     }

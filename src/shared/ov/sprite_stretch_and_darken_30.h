@@ -18,6 +18,6 @@ void SHARED_FN(Unkstruct_8011D030 *p) {
     t = p->unk1C.s;
     p->unk1C.s = t + 1;
     if (t >= 0x1E) {
-        ((void (*)(void *))guess_FreeSmallObject)(p);
+        guess_FreeSmallObject(p);
     }
 }

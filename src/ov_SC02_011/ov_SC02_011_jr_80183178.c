@@ -2029,7 +2029,7 @@ void func_801867CC(int param_1)
 #include "common.h"
 
 void func_80186AA0(s32 a0);
-s32 func_80186B1C(void *a0, Unkstruct_80135EB0 *a1);
+s32 func_80186B1C(Unkstruct_801202A0 *a0, Unkstruct_80135EB0 *a1);
 
 void func_80186868(s32 a0)
 {

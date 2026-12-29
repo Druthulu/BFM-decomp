@@ -8,6 +8,6 @@ void SHARED_FN(Unkstruct_80126B58 *arg0)
     guess_ApplyVelocity(arg0);
     if (arg0->unk8.i.hi.s >= -705) {
         arg0->unk8.i.hi.s = -706;
-        func_80171A1C((u8 *)arg0);
+        func_80171A1C(arg0);
     }
 }

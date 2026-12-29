@@ -23,7 +23,7 @@ extern s32 func_80146AB4(s16, s32, s16, s16, u16, s32, s32);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *);
 extern void guess_PlaySoundUnlessSkipped(s32);
 extern void func_80147364(s32, s32);
-extern void func_801493D0(s32, s32, s32);
+extern void func_801493D0(Unkstruct_80126B58 *, HiLo32 *, s32);
 extern void func_801655E4(void *);
 extern void func_801657A0(void);
 extern void func_80165840(Unkstruct_80126B58 *);

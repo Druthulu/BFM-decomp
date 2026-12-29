@@ -718,9 +718,9 @@ void func_80181B04(s32 arg0) {
     arg02 = arg0;
 
     s0 = arg02;
-    flag = D_801ED59C[((Unkstruct_801202A0 *)s0)->unk10A.h];
+    flag = D_801ED59C[((Unkstruct_801202A0 *)s0)->unk100.w.unk10A.h];
     if (flag == 0 || func_80128CFC(flag) != 0) {
-        guess_InitModelObject(((Unkstruct_801202A0 *)s0)->unk20.p, D_801ED4E4[((Unkstruct_801202A0 *)s0)->unk10A.h]);
+        guess_InitModelObject(((Unkstruct_801202A0 *)s0)->unk20.p, D_801ED4E4[((Unkstruct_801202A0 *)s0)->unk100.w.unk10A.h]);
         mat = D_801F32DC;
         CAST_ALIAS(s16, *(s32 *)(s0 + 0x20), 0x12) = -0x400;
         guess_StartActorSequence(s0, mat);

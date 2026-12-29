@@ -1,13 +1,13 @@
 /* func_8014E514 — shared body (overlay slot 0x80128158, h_exact e88ac80c). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-s32 func_8014E514(Unkstruct_80126B58 *a0, s32 a1, s32 a2) {
+s32 func_8014E514(Unkstruct_80126B58 *a0, SVECTOR *a1, SVECTOR *a2) {
     Unkstruct_801202A0 *p;
     s32 q;
     p = a0->unk17C;
     if (p->unk0 != 0 &&
         (p->unk5C.h.unk5C & 0x40) != 0 &&
         (q = p->unk58) != 0 &&
-        func_80135888(p->unk20.val, q, a1, a2) != 0) {
+        func_80135888(p->unk20.m, q, a1, a2) != 0) {
         goto success;
     }
     a0->unk17C = 0;

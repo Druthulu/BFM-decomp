@@ -791,14 +791,14 @@ void func_8017F198(s32 a0) {
 
     if (func_80178970(a0) != 0) {
         func_80178D18((void *)a0);
-        if (((Unkstruct_801202A0 *)a0)->unk10A.h == 2) {
+        if (((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h == 2) {
             guess_SetGameFlag(D_80184E90[((Unkstruct_801202A0 *)a0)->unk70], 1);
             guess_FreeActor(a0);
         } else {
             func_8017ED40(a0);
         }
     } else {
-        if (((Unkstruct_801202A0 *)a0)->unk10A.h != 0) {
+        if (((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h != 0) {
             ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.m.vx =
                 guess_g_PlayerModelPtr->head.unk10.m.vy + 0x400;
             if (((s32 (*)(void))func_80174774)() != 0) {

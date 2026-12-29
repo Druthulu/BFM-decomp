@@ -31,7 +31,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
             return;
         }
     }
-    a0->unk10A.h = 1;
+    a0->unk100.w.unk10A.h = 1;
     func_8012B200(a0);
     guess_StartActorSequence(a0, engData_80194894);
     a0->unk100.kSC03_002_8017CF30.unk104 = 0;

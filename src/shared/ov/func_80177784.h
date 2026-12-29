@@ -5,5 +5,5 @@ inline void *func_80177784(Sp_80175DA8 *a0, s32 a1, s32 a2) {
     a0->code.w = 0x74808080;
     a0->xy.w = a1;
     a0->uv.w = a2;
-    return (void *)((s32)a0 + 0x14);
+    return a0 + 1;
 }

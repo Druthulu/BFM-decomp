@@ -8,8 +8,8 @@ void func_80155E30(Unkstruct_80126B58 *a0) {
         func_80159B3C(a0);
         return;
     }
-    if (((s32 (*)(void *))func_80161208)(a0) != 0) {
+    if (func_80161208(a0) != 0) {
         return;
     }
-    func_80155FF8((int)a0, a0->unk1AA);
+    func_80155FF8(a0, a0->unk1AA);
 }

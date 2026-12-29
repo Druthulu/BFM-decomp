@@ -5,10 +5,10 @@ void func_80151F38(Unkstruct_80126B58 *a0) {
     a0->unk64.s = a0->unk64.u - (a0->unkDE.u << 6);
     a0->unkDE.u = a0->unkDE.u + 8;
     if (a0->unk64.s < 0x1000) {
-        func_80151FB4((s32)a0);
+        func_80151FB4(a0);
         func_80159B3C(a0);
-        func_80165718((s32)a0);
+        func_80165718(a0);
     } else {
-        func_80172630((u8 *)a0);
+        func_80172630(a0);
     }
 }

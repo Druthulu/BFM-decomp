@@ -1483,7 +1483,7 @@ void func_801A2E90(s32 a0)
     guess_AllocRenderWorkRecord((s32)&D_801C6674);
     guess_StartActorSequence(s0, &D_801EF9A8);
     v2 = D_801F8860;
-    s0->unkF8.i.lo = 0;
+    s0->extC.w.unkF8.i.lo = 0;
     if (v2 != 1) {
         func_801A3EEC(1);
     }
@@ -1525,14 +1525,14 @@ void func_801A2F34(Unkstruct_801202A0 *a0) {
         }
     }
     if (s2->unk188.s == 0) {
-        v0 = a0->unkF8.u.lo + 1;
-        a0->unkF8.u.lo = v0;
+        v0 = a0->extC.w.unkF8.u.lo + 1;
+        a0->extC.w.unkF8.u.lo = v0;
         if ((s16)v0 >= 0x19) {
             func_8014CBD8();
             func_801A3114((s32 *)a0);
         }
     } else {
-        a0->unkF8.u.lo = 0;
+        a0->extC.w.unkF8.u.lo = 0;
     }
 }
 
@@ -1545,7 +1545,7 @@ void func_801A30C8(s32 a0)
     v0 = s0->unk5C.h.unk5C;
     s0->unkC1 = 0;
     s0->unk5C.h.unk5E = 0;
-    s0->unk10A.h = 0;
+    s0->unk100.w.unk10A.h = 0;
     s0->unk5C.h.unk5C = v0 & 0xDFFF;
     func_801A46B8(s0);
     func_8012AD44((s32 *)s0, 8);
@@ -1810,10 +1810,10 @@ void func_801A370C(Unkstruct_801202A0 *a0) {
     s32 v0;
     Unkstruct_8001C9D0 *v1;
 
-    do { v0 = (u16)a0->unk10A.h; } while (0);
+    do { v0 = (u16)a0->unk100.w.unk10A.h; } while (0);
     v1 = a0->unk20.m;
     v0 = v0 + 1;
-    a0->unk10A.h = v0;
+    a0->unk100.w.unk10A.h = v0;
     v0 = D_801AFE34[v0 & 7];
     v1->head.unk18.w.unk1C.u = v0;
     v1->head.unk18.w.unk1A.u = v0;

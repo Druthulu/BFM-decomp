@@ -7,5 +7,5 @@ void SHARED_FN(void *a0, u16 a1, u16 a2) {
     buf[0] = a1;
     buf[1] = a2;
     buf[3] = 1;
-    StoreImage((s32)&buf, (void *)a0);
+    StoreImage((s32)&buf, a0);
 }

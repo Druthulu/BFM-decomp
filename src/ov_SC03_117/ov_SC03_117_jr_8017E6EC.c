@@ -79,7 +79,7 @@ void func_8017E6EC(void *arg0) {
         if (guess_TickWaitTimer((s32)arg0)) {
             ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C = 0;
             ((Unkstruct_801202A0 *)arg0)->unk100.kSC03_117_8017E9BC.unk108 = 1;
-            ((Unkstruct_801202A0 *)arg0)->unk10A.h = 1;
+            ((Unkstruct_801202A0 *)arg0)->unk100.w.unk10A.h = 1;
             guess_SpawnActorNoArg(0x23A, (s32)arg0);
             *(u16 *)((s32)arg0 + 0xE2) = 0;
             guess_RequestSound(0x868, 0);
@@ -129,7 +129,7 @@ void func_8017E9BC(s32 s0) {
     fn = (FuncPtr)D_801886FC[((Unkstruct_801202A0 *)s0)->unk2];
     fn();
 
-    v0 = ((Unkstruct_801202A0 *)s0)->unk10A.h;
+    v0 = ((Unkstruct_801202A0 *)s0)->unk100.w.unk10A.h;
     if (v0 != 0) {
         func_8017EE78(s0);
     }
@@ -636,7 +636,7 @@ void func_8017F894(void *a0) {
         guess_InitModelObject(((Unkstruct_801202A0 *)a0)->unk20.p, (s32)D_801B8F08);
         func_8017E99C((s32)a0);
         func_8017EA1C((s32)a0);
-        ((Unkstruct_801202A0 *)a0)->unk10A.h = 1;
+        ((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h = 1;
         guess_SpawnActorNoArg(0x2B0, (s32)a0);
         return;
     }

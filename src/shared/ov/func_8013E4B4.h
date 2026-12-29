@@ -15,9 +15,9 @@ void func_8013E4B4(void) {
             } while (s0->unk6.u != 0);
         }
     }
-    s0 = (struct S8012C658 *)((u8 *)D_801274CC);
+    s0 = (struct S8012C658 *)(D_801274CC);
     if (s0 != 0) {
-        p = (Ent *)((u8 *)s0 + 6);
+        p = (Ent *)(&s0->unk6);
         for (i = 0; p[i].guard != 0; i++) {
             p[i].field &= 0x7FFF;
         }

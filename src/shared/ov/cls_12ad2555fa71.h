@@ -8,7 +8,7 @@ s32 SHARED_FN(Dst *param_1)
         guess_RequestSound(0x1C, 0);
         func_8001BFD0();
         guess_RequestSound(0x1D, 0);
-        ((s32 (*)(s32))func_800D0C48)(0x1);
+        func_800D0C48(0x1);
         guess_RequestSound(0x4, 0x537);
         guess_RequestSound(0x4, 0x538);
         func_800D1E28();

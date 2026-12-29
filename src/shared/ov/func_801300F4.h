@@ -36,6 +36,6 @@ skip:
         done = 1;
     }
     if (!done) {
-        ((void (*)(void *, s32))func_80131E00)(a0, 6);
+        func_80131E00(a0, 6);
     }
 }

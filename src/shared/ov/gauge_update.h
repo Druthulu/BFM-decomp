@@ -26,18 +26,18 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
                     *r = 1;
                 }
             }
-        } else if (cur < a0->unk10A.h) {
+        } else if (cur < a0->unk100.w.unk10A.h) {
             a0->unk100.kSC02_005_8017C0F4.unk108 = cur + hi * 3 / a0->unk70;
             if (lo < a0->unk100.kSC02_005_8017C0F4.unk108) {
                 a0->unk100.kSC02_005_8017C0F4.unk108 = hi;
             }
             engData_801942D4.vx = a0->unk100.kSC02_005_8017C0F4.unk108 * a0->unk70 / hi;
-        } else if (a0->unk10A.h < hi) {
-            a0->unk10A.h += hi * 3 / a0->unk70;
-            if (hi < a0->unk10A.h) {
-                a0->unk10A.h = hi;
+        } else if (a0->unk100.w.unk10A.h < hi) {
+            a0->unk100.w.unk10A.h += hi * 3 / a0->unk70;
+            if (hi < a0->unk100.w.unk10A.h) {
+                a0->unk100.w.unk10A.h = hi;
             }
-            engData_801942E0.vx = a0->unk10A.h * a0->unk70 / hi;
+            engData_801942E0.vx = a0->unk100.w.unk10A.h * a0->unk70 / hi;
             engData_801942EC = engData_801942E0.vx + 2;
         }
     }

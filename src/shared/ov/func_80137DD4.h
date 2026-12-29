@@ -24,12 +24,12 @@ void func_80137DD4(struct S8013A0A4 *ent, CVECTOR *arg, GsOT *work) {
     y = (u32)ent->unk32 + (s16)(sub + c1) * 0xe;
     q = func_80010A08(0x48);
     arg->cd = 0;
-    func_80137FD8(ent, (s32)arg, (s32)q, (s16)y);
+    func_80137FD8(ent, arg, (s32)q, (s16)y);
     q->addr = work->unk4.v0.org[ent->unk1A].p;
     work->unk4.v0.org[ent->unk1A].p = (u32)q;
     q = (P_TAG_80137DD4 *)((u8 *)q + 0x24);
     arg->cd = 1;
-    func_80137FD8(ent, (s32)arg, (s32)q, (s16)y);
+    func_80137FD8(ent, arg, (s32)q, (s16)y);
     q->addr = work->unk4.v0.org[ent->unk1A].p;
     work->unk4.v0.org[ent->unk1A].p = (u32)q;
     r = func_80010A08(8);

@@ -9,7 +9,7 @@ void func_801426D4(Unkstruct_801202A0 *a0) {
         s0->unk18.w.unk1A.u += 0x800;
     } else {
         a0->unk1C = 0xC;
-        func_8012AD50((void *)a0);
+        func_8012AD50(a0);
         s0->unk18.w.unk1A.u = 0x1800;
         s0->unk18.w.unk18.u = 0x1800;
     }

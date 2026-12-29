@@ -2,10 +2,10 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_801601E4(Unkstruct_80126B58 *a0) {
     if (a0->unkB8.u == 0x8000) {
-        guess_SetAnim((s32)a0, 0x22);
-        guess_SetTexAnim((s32)a0, 0x1A);
+        guess_SetAnim(a0, 0x22);
+        guess_SetTexAnim(a0, 0x1A);
         guess_NextStep(a0);
     } else {
-        ((s32 (*)(void *))func_80161208)(a0);
+        func_80161208(a0);
     }
 }

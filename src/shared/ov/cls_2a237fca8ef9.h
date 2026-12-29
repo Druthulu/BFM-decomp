@@ -8,8 +8,8 @@ void SHARED_FN(Unkstruct_80126948 *s0) {
     Blk8 buffer;
 
     buffer = D_801274F0;
-    ((void (*)(void *, Blk8 *))func_8017DAE8)(s0, &buffer);
+    func_8017DAE8(s0, &buffer);
     D_801274F0 = buffer;
     func_8017DF04(s0);
-    func_8017DD6C(s0, (s16 *)&D_801274F0);
+    func_8017DD6C(s0, &D_801274F0);
 }

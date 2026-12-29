@@ -12,6 +12,6 @@ void SHARED_FN(Unkstruct_8011D030 *param_1)
     param_1->unk18.val = 0;
     param_1->unk14.val = 0;
     param_1->unk30.val.s = param_1->unk30.val.u >> 8;
-    guess_SetWaitTimer_2((s32 *)param_1, rand() & 7);
+    guess_SetWaitTimer_2(param_1, rand() & 7);
     param_1->unk2.u = param_1->unk2.u + 1;
 }

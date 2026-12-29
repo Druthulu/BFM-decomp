@@ -31,5 +31,5 @@ void func_8016A8FC(Unkstruct_8011D030 *a0)
     p.unk10.v0.unk10.v1.unk2 = 0;
     p.unk10.v0.unk10.v1.unk0 = 0;
     p.attr.s = 0x50000000;
-    ((s32 (*)(void *, void *))func_80016A5C)(&p, &D_800AE620);
+    func_80016A5C(&p, &D_800AE620);
 }

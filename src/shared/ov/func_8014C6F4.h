@@ -38,9 +38,9 @@ void func_8014C6F4(Unkstruct_80126B58 *a) {
     if (a->unk0 == 0x19) {
         goto done;
     }
-    src = (HiLo32 *)((u8 *)a + 4);
+    src = &a->unk4;
 call:
-    guess_CopyVec3HighHalves((s32)src, (s32 *)((u8 *)a + 0x15C));
+    guess_CopyVec3HighHalves(src, &a->unk15C.v);
 done:
     a->unk15C.v.pad = 0;
 tail:

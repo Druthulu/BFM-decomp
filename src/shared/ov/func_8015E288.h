@@ -5,16 +5,16 @@ void func_8015E288(Unkstruct_80126B58 *a0) {
         return;
     }
     if (func_8014A850(a0) != 0) {
-        guess_SetAnimScript((s32 *)a0, (s32)D_800D5098);
+        guess_SetAnimScript(a0, (s32)D_800D5098);
         func_8015E40C(a0);
         func_8015E588(a0);
         func_8015E4B0(a0);
         guess_SpawnSmallObjectAtOrigin(5, a0, 0xB, 0);
-        guess_NextStep((void *)a0);
+        guess_NextStep(a0);
         return;
     }
     if (a0->unkB8.u & 0x8000) {
-        guess_SetAnimScript((s32 *)a0, (s32)D_800D5060);
-        guess_SetStep((s32 *)a0, 3);
+        guess_SetAnimScript(a0, (s32)D_800D5060);
+        guess_SetStep(a0, 3);
     }
 }

@@ -5,7 +5,7 @@ void func_8017EACC(Unkstruct_80126B58 *a0) {
     s32 result;
     u16 temp;
 
-    func_8017EC2C((s32)a0);
+    func_8017EC2C(a0);
 
     if ((s0->unkB8.u & 0x8000) != 0) {
         if (guess_GetTextWindowResult(s0->unk198) != 0) {
@@ -14,7 +14,7 @@ void func_8017EACC(Unkstruct_80126B58 *a0) {
             temp = s0->unkBA;
             s0->unk198 = result;
             s0->unkB8.u = temp;
-            func_80171990((u8 *)s0);
+            func_80171990(s0);
         }
     }
 }

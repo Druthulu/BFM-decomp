@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern u16 D_800B99DC; extern u8 aD800B99DC_b __asm__("D_800B99DC");
 void func_80188134(Unkstruct_801202A0 *a0) {
-    Unkstruct_801202A0 *s0 = (s32)a0;
+    Unkstruct_801202A0 *s0 = a0;
     s32 v0;
     RenderHead *v1;
     v0 = s0->unkDC.val - 1;

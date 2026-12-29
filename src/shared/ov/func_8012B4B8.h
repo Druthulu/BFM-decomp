@@ -3,7 +3,7 @@
 extern MATRIX D_800AE620;
 extern void RotMatrixX(int r, void *m);
 /* $v0 at exit: entry $v0, unset or sra $v0, $v0, 16 at ov_MAIN_012:0x8012B5E4; asm body, no C return */
-s32 func_8012B4B8(int param_1)
+s32 func_8012B4B8(Unkstruct_801202A0 *param_1)
 {
     Unkstruct_801202A0 *self;
     register Unkstruct_8001C9D0 *obj  __asm__("$16");  // !FAKE: pin $16 — NEEDED DIFFERS (P36 rung B headers1) wall:lreg-priority
@@ -22,20 +22,20 @@ s32 func_8012B4B8(int param_1)
         t0 = src[0]; t1 = src[1]; t2 = src[2]; m.w[0] = t0; m.w[1] = t1; m.w[2] = t2;
         t0 = src[3]; t1 = src[4]; t2 = src[5]; m.w[3] = t0; m.w[4] = t1; m.w[5] = t2;
         t0 = src[6]; t1 = src[7];              m.w[6] = t0; m.w[7] = t1;
-        RotMatrixX((int)obj->head.unk10.m.vx, &m.m);
-        RotMatrixZ((int)obj->head.unk10.m.vz, &m.m);
-        RotMatrixY((int)obj->head.unk10.m.vy, &m.m);
+        RotMatrixX(obj->head.unk10.m.vx, &m.m);
+        RotMatrixZ(obj->head.unk10.m.vz, &m.m);
+        RotMatrixY(obj->head.unk10.m.vy, &m.m);
         obj->unk34.coord = m.m;
         o2 = self->unk20.m;
         sVar1 = self->unk4.i.hi.u + self->unk50.w.unk50;
         o2->head.unk8.w.unk8.s = sVar1;
-        o2->unk34.f.unk48 = (int)sVar1;
+        o2->unk34.f.unk48 = sVar1;
         sVar1 = self->unk8.i.hi.u + self->unk50.w.unk52;
         o2->head.unk8.w.unkA.s = sVar1;
-        o2->unk34.f.unk4C = (int)sVar1;
+        o2->unk34.f.unk4C = sVar1;
         sVar1 = self->unkC.i.hi.u + self->unk50.w.unk54;
         o2->head.unk8.w.unkC.s = sVar1;
         o2->head.unk2C.u = o2->head.unk2C.u | 1;
-        o2->unk34.f.unk50 = (int)sVar1;
+        o2->unk34.f.unk50 = sVar1;
     }
 }

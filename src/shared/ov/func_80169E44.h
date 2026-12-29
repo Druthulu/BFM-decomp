@@ -5,13 +5,13 @@ void func_80169E44(Unkstruct_8011D030 *a0) {
     s32 r;
     Unkstruct_8011D030 *p;
     if (guess_StepPairSequence(a0->unk20.h, &a0->unk24.seq) != 0) {
-        ((void (*)(void *))guess_FreeSmallObject)(a0);
+        guess_FreeSmallObject(a0);
         return;
     }
     r = a0->unk1C.s;
     a0->unk1C.s = r + 1;
     if (r < 3) {
-        p = guess_SpawnSmallObject(9, (void *)a0, a0->unk4.i.hi.s,
+        p = guess_SpawnSmallObject(9, a0, a0->unk4.i.hi.s,
                           a0->unk8.i.hi.s,
                           a0->unkC.i.hi.s,
                           a0->unk1C.s & 1, 0);

@@ -1955,7 +1955,7 @@ void func_80180944(s32 param_1)
     ((Unkstruct_801202A0 *)param_1)->unk100.kSC07_010_80180138.unk108 = val;
     vec.vx = val;
     val = CAST_SIGN(u16, param_1, 0x10A) + 0x100;
-    ((Unkstruct_801202A0 *)param_1)->unk10A.h = val;
+    ((Unkstruct_801202A0 *)param_1)->unk100.w.unk10A.h = val;
     vec.vy = val;
     vec.vz = 0;
     RotMatrixYXZ(&vec, &mtx);

@@ -811,7 +811,7 @@ void func_8017F15C(s32 param_1)
             *(s16 *)(D_801C7E50_p[0] + 0x10A) = 1;
             *(s16 *)(D_801C7E50_p[0] + 0x102) = 0x1E;
             CAST_ALIAS(s16, D_801C7E54, 0x10A) = 1;
-            ((Unkstruct_801202A0 *)D_801C7E5C)->unk10A.h = 1;
+            ((Unkstruct_801202A0 *)D_801C7E5C)->unk100.w.unk10A.h = 1;
             guess_StartActorSequence(param_1, &D_801A3AC4);
             ((Unkstruct_801202A0 *)param_1)->unk34 = 1;
         }
@@ -845,7 +845,7 @@ void func_8017F15C(s32 param_1)
             guess_StartActorSequence(param_1, &D_801A3B74);
             *(s16 *)(D_801C7E50_p[0] + 0x10A) = 5;
             CAST_ALIAS(s16, D_801C7E54, 0x10A) = 0;
-            ((Unkstruct_801202A0 *)D_801C7E5C)->unk10A.h = 0;
+            ((Unkstruct_801202A0 *)D_801C7E5C)->unk100.w.unk10A.h = 0;
             CAST_ALIAS(s16, param_1, 0x34) = 4;
             D_801C7E68 = D_80126B5E_s;
             D_801C7E6A = D_80126B62_s;
@@ -865,7 +865,7 @@ void func_8017F15C(s32 param_1)
             ((Unkstruct_801202A0 *)param_1)->unk2 = 1;
             *(s16 *)(D_801C7E50_p[0] + 0x10A) = 0;
             CAST_ALIAS(s16, D_801C7E54, 0x10A) = 0;
-            ((Unkstruct_801202A0 *)D_801C7E5C)->unk10A.h = 0;
+            ((Unkstruct_801202A0 *)D_801C7E5C)->unk100.w.unk10A.h = 0;
             ((Unkstruct_801202A0 *)param_1)->unk1C = 0x3C;
         }
         break;

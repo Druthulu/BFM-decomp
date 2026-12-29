@@ -6,7 +6,7 @@ void SHARED_FN(s32 arg0) {
         guess_ApplyAccelAndVelocity(s0);
         if (guess_TickWaitTimer(s0) != 0) {
             s0->unk1C = 0x10;
-            func_8012AD44((s32 *)s0, 1);
+            func_8012AD44(s0, 1);
             guess_RequestSound(4, 0x6CA);
             guess_RequestSound(0x6CC, 0);
         }

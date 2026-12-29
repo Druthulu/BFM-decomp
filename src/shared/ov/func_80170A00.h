@@ -3,5 +3,5 @@
 void func_80170A00(void) {
     D_8011F738 = D_800D5934;
     func_80171904((s32)func_80170AD8);
-    func_80170B48((int)&guess_g_PlayerActor);
+    func_80170B48(&guess_g_PlayerActor);
 }

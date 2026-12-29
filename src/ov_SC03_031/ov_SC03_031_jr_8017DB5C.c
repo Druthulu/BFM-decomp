@@ -650,7 +650,7 @@ void func_801801C0(s32 param_1)
 }
 
 void func_80180204(void *arg0) {
-    switch (((Unkstruct_801202A0 *)arg0)->unkF8.val) {
+    switch (((Unkstruct_801202A0 *)arg0)->extC.w.unkF8.val) {
     case 1:
         ((Unkstruct_801202A0 *)arg0)->unkDC.val ^= 1;
         break;
@@ -670,7 +670,7 @@ void func_80180204(void *arg0) {
         ((Unkstruct_801202A0 *)arg0)->extC.kcls_9e05b01e804c.unkE8 = 2;
         break;
     }
-    ((Unkstruct_801202A0 *)arg0)->unkF8.val = 0;
+    ((Unkstruct_801202A0 *)arg0)->extC.w.unkF8.val = 0;
 
     if (func_801789AC(arg0) == 1) {
         func_80029514(0xA0);

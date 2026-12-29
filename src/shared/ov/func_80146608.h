@@ -5,7 +5,7 @@ s32 func_80146608(s32 a0, s32 a1, s32 a2, s32 a3, s16 arg9, s32 arg10, s32 arg11
     u8 *end;
     s32 cnt;
     cnt = 0;
-    p = (Ent_80164930_80164930 *)((u8 *)&D_8011F9D0);
+    p = (Ent_80164930_80164930 *)(&D_8011F9D0);
     end = (u8 *)p + 0x820;
     while ((s32)p < end) {
         if (p->f0 == (a0 & 0xFFFF)) {

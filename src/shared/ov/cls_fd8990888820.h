@@ -4,7 +4,7 @@ void SHARED_FN(Unkstruct_8011DB30 *arg0) {
     Unkstruct_800B5BD8 *iVar1;
 
     iVar1 = arg0->unk20.spr;
-    ((void (*)(void *, s32, s32, s32))func_8001CC3C)(iVar1, (s32)&D_800D387C, 0x270, 0x120);
+    func_8001CC3C(iVar1, &D_800D387C, 0x270, 0x120);
     iVar1->head.unk24.b.unk27.u = 0x9C;
     iVar1->head.unk18.w.unk1A.u = 0x7000;
     iVar1->head.unk18.w.unk18.u = 0x7000;

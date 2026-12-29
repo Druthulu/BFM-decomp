@@ -2461,7 +2461,7 @@ s32 func_80183A3C(s32 arg0) {
 
     void func_80183AD0(void) {
         guess_SetGameFlag(0x96, 1);
-        ((void (*)(s32))func_801472F0)(0x430);
+        func_801472F0(0x430);
     }
 
 

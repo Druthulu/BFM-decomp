@@ -3,7 +3,7 @@
 void func_8014A1B0(Unkstruct_80126B58 *a0, s32 a1) {
     s16 sp18[4];
     u16 tmp;
-    guess_CopyVec3HighHalves((u8 *)a0 + 4, (s32 *)sp18);
+    guess_CopyVec3HighHalves(&a0->unk4, (s32 *)sp18);
     sp18[3] = 0;
     tmp = guess_RollActorEventValue(0xA);
     guess_PostActorEvent(a1, 0xA, tmp, sp18, a0->unk20.h->unk10.m.vy);

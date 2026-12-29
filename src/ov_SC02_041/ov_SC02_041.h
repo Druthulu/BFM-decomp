@@ -505,7 +505,7 @@ extern void func_80183D78(s32, void *, s32);
 extern void func_80183FE0(s32, s32, s32);
 extern s32 func_80184C08(Unkstruct_801202A0 *);
 extern void func_80184C60(Unkstruct_801202A0 *);
-extern void func_80184CDC(void *);
+extern void func_80184CDC(Unkstruct_801202A0 *);
 extern void func_80184D20(s32, u16 *, s16);
 extern s32 D_80188C68(void *);
 extern s32 D_80188C6C(void *);

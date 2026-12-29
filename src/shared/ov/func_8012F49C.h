@@ -2,15 +2,15 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 *func_8012F49C(s32 *param_1, Unkstruct_801202A0 *param_2, s32 param_3) {
     extern u8 D_800AF648_b __asm__("guess_g_CameraWsMatrix"); // Names ledger: config/names.tsv guess_g_CameraWsMatrix
-    s16 sv[4];
+    SVECTOR sv;
     s32 out[2];
     s32 sxy, p, flag;
     s32 m;
-    void *pv;
+    SVECTOR *pv;
     m = param_2->unk20.val + 0x34;
     ((void (*)(s32))SetRotMatrix)(m);
     ((void (*)(s32))SetTransMatrix)(m);
-    pv = (void *)sv;
+    pv = &sv;
     ((void (*)(s32, void *, s32 *))RotTransSV)(param_3, pv, &out[0]);
     sxy = 0;
     /* $a0-pinned scopes force the &guess_g_CameraWsMatrix constant to be rematerialized

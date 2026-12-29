@@ -34,5 +34,5 @@ void func_80139680(struct S8013A0A4 *arg0, u8 * arg1)
     buf.unkA = 0xC;
     buf.unkE = 0xF0;
     buf.unkF = 0;
-    func_80052460((s32)&buf, arg1, (s32)arg0->unk1A);
+    func_80052460((s32)&buf, arg1, arg0->unk1A);
 }

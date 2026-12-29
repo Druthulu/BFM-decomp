@@ -6,26 +6,26 @@ void func_80157BC8(Unkstruct_80126B58 *a0) {
     guess_ApplyVelocity(a0);
     guess_AddVertSpeed(a0, 0x1A000);
     guess_ApplyVertSpeed(a0);
-    if (((s32 (*)(void *))func_8014ED28)(a0) != 0) {
+    if (func_8014ED28(a0) != 0) {
         guess_ClearMoveVector(a0);
     }
-    s1 = ((s32 (*)(void *))func_8016158C)((void *)a0);
+    s1 = func_8016158C(a0);
     if ((s1 & 5) != 0) {
         func_80161D20(a0, a0->unk16E);
         guess_SpawnSmallObjectType2(a0, 1);
         func_8016706C(4);
         func_8016706C(5);
-        func_801599A4((void *)a0);
-        func_80159B3C((void *)a0);
+        func_801599A4(a0);
+        func_80159B3C(a0);
     }
     if (s1 != 0) {
         return;
     }
     if (a0->unk34 > 0) {
-        func_801599A4((void *)a0);
+        func_801599A4(a0);
         guess_ClearMoveVector(a0);
-        func_8015BE04((s32 *)a0);
+        func_8015BE04(a0);
     } else {
-        func_801725A4((u8 *)a0);
+        func_801725A4(a0);
     }
 }

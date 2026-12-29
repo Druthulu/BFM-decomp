@@ -2977,7 +2977,7 @@ void func_801831FC(s32 param_1)
             sub.fE = D_8019FD68++;
             func_8012C51C(&sub, param_1);
         }
-        if (((Unkstruct_801202A0 *)param_1)->unk10A.h == 0) {
+        if (((Unkstruct_801202A0 *)param_1)->unk100.w.unk10A.h == 0) {
             pd = &D_80197DCC;
             GsMapModelingData(*pd);
             func_80132288(D_8019F0E0, (s32 *)&D_8018A4B4, (s32)*pd);
@@ -2985,11 +2985,11 @@ void func_801831FC(s32 param_1)
         pp = (s16 *)(param_1 + 0xF0);
         /* both stores duplicated in each arm: cross-jump merges only the last 3 ins */
         if (((Unkstruct_801202A0 *)param_1)->unkFC.h == 0) {
-            pp[((Unkstruct_801202A0 *)param_1)->unk10A.h * 2 + 1] = 0x38;
-            pp[((Unkstruct_801202A0 *)param_1)->unk10A.h * 2] = 0x600;
+            pp[((Unkstruct_801202A0 *)param_1)->unk100.w.unk10A.h * 2 + 1] = 0x38;
+            pp[((Unkstruct_801202A0 *)param_1)->unk100.w.unk10A.h * 2] = 0x600;
         } else {
-            pp[((Unkstruct_801202A0 *)param_1)->unk10A.h * 2 + 1] = 0x38;
-            pp[((Unkstruct_801202A0 *)param_1)->unk10A.h * 2] = 0x200;
+            pp[((Unkstruct_801202A0 *)param_1)->unk100.w.unk10A.h * 2 + 1] = 0x38;
+            pp[((Unkstruct_801202A0 *)param_1)->unk100.w.unk10A.h * 2] = 0x200;
         }
         ((Unkstruct_801202A0 *)param_1)->unk2 = 1;
     } else {
@@ -3078,8 +3078,8 @@ void func_80183458(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unk1C = cnt;
     if (cnt < 0x70) {
         if (cnt == 0x1C || cnt == 0x38) {
-            if (((Unkstruct_801202A0 *)a0)->unk10A.h < 2) {
-                ((Unkstruct_801202A0 *)a0)->unk10A.h += 1;
+            if (((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h < 2) {
+                ((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h += 1;
                 func_801831FC(a0);
                 func_8013C9C4(&D_8018A4DC);
                 if (((Unkstruct_801202A0 *)a0)->unkFC.h == 0) {

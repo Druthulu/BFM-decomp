@@ -13,8 +13,8 @@ void func_80180B84(Ent_80164930_80164930 *param_1) {
         iVar1->head.unk18.w.unk1C.u = 0;
         iVar1->head.unk18.w.unk1A.u = 0;
         iVar1->head.unk18.w.unk18.u = 0;
-        ((void (*)(void *))guess_NextStep)(param_1);
+        guess_NextStep(param_1);
     } else {
-        ((void (*)(void *))guess_ClearObjectAndSubObject)(param_1);
+        guess_ClearObjectAndSubObject(param_1);
     }
 }

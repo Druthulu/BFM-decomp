@@ -498,7 +498,7 @@ void func_80180D4C(void *a0) {
         ((Unkstruct_800B5BD8 *)*(s32 *)(s0 + 0x20))->head.unk4.s |= 0x80000000;
         ((Unkstruct_801202A0 *)s0)->unk4.i.hi.s = 0x800;
         ((Unkstruct_801202A0 *)s0)->unk2 = (s16)((Unkstruct_801202A0 *)s0)->unk2 + 1;
-        ((Unkstruct_801202A0 *)s0)->unk10A.h = 2;
+        ((Unkstruct_801202A0 *)s0)->unk100.w.unk10A.h = 2;
     }
 
     if (D_80078EB1 >= 3 && D_80078EB1 <= 6) {
@@ -543,10 +543,10 @@ void func_80180D4C(void *a0) {
             func_80029514(0xE6);
             ((Unkstruct_801202A0 *)s0)->unk2 = (s16)((Unkstruct_801202A0 *)s0)->unk2 + 1;
         }
-        if (((Unkstruct_801202A0 *)s0)->unk10A.h == 1) {
+        if (((Unkstruct_801202A0 *)s0)->unk100.w.unk10A.h == 1) {
             if (((s32 (*)(void))func_80174774)() != 0) {
                 ((Unkstruct_800B5BD8 *)*(s32 *)(s0 + 0x20))->head.unk4.s |= 0x80000000;
-                ((Unkstruct_801202A0 *)s0)->unk10A.h = 2;
+                ((Unkstruct_801202A0 *)s0)->unk100.w.unk10A.h = 2;
                 ((Unkstruct_801202A0 *)s0)->unk4.i.hi.s = 0x800;
             }
         }

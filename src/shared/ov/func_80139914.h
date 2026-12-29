@@ -11,7 +11,7 @@ void guess_CloseTextWindow(struct S8013A0A4 *arg0)
     if (arg0->unk18.u != 0) {
         temp_a0 = arg0->unk40;
         if (temp_a0 != 0) {
-            func_8013A8B0((s32)temp_a0);
+            func_8013A8B0(temp_a0);
         }
     }
 }

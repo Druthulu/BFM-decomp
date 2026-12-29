@@ -6,5 +6,5 @@ void func_80183838(Unkstruct_801202A0 *a0) {
         return;
     }
     a0->unk2 = 1;
-    ((void (*)(void *, void *))func_80184CB8)(a0, (void *)&D_80192030);
+    ((void (*)(void *, void *))func_80184CB8)(a0, &D_80192030);
 }

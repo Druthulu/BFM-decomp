@@ -11,6 +11,6 @@ void SHARED_FN(Unkstruct_8011D030 *a0)
         guess_AddVelocityToPos_4((s32)a0);
         a0->unk14.val += 0x1A000;
     } else {
-        ((void (*)(s32))guess_FreeSmallObject)((s32)a0);
+        guess_FreeSmallObject(a0);
     }
 }

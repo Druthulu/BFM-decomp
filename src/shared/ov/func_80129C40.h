@@ -6,14 +6,14 @@ extern s8 D_801150D6;
 extern s8 D_801152C0;
 void func_80129C40(s32 _arg0)
 {
-    guess_ZeroMemory(((u8 *)&D_80126DB8), 0xA4);
-    guess_ZeroMemory(((u8 *)guess_g_MainCamera), 0xA4);
-    guess_ZeroMemory(((u8 *)&D_80114EE8), 0xA4);
-    guess_ZeroMemory(((u8 *)&D_80114EE8) + 0xA4, 0xA4);
-    guess_ZeroMemory(((u8 *)&D_80114EE8) + 0x148, 0xA4);
-    guess_ZeroMemory(((u8 *)D_80126E60), 0xA4);
-    guess_ZeroMemory(((u8 *)D_80126E60) + 0xA4, 0xA4);
-    guess_ZeroMemory(((u8 *)D_80126E60) + 0x148, 0xA4);
+    guess_ZeroMemory(&D_80126DB8, 0xA4);
+    guess_ZeroMemory(guess_g_MainCamera, 0xA4);
+    guess_ZeroMemory(&D_80114EE8, 0xA4);
+    guess_ZeroMemory((u8 *)&D_80114EE8 + 0xA4, 0xA4);
+    guess_ZeroMemory((u8 *)&D_80114EE8 + 0x148, 0xA4);
+    guess_ZeroMemory(D_80126E60, 0xA4);
+    guess_ZeroMemory((u8 *)D_80126E60 + 0xA4, 0xA4);
+    guess_ZeroMemory((u8 *)D_80126E60 + 0x148, 0xA4);
     D_801150D6 = 0;
     D_801152C0 = 0;
     D_80127504 = 0;

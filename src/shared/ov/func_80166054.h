@@ -13,7 +13,7 @@ void func_80166054(Unkstruct_8011D030 *param_1) {
     s32 r2;
     s32 a0;
     obj = param_1->unk34.pl;
-    guess_TransformPosByObjMatrix(obj, (u8 *)param_1 + 4);
+    guess_TransformPosByObjMatrix(obj, &param_1->unk4);
     v1 = param_1->unk2C.val.s;
     if (v1 != 0) {
         s1 = 8;
@@ -39,7 +39,7 @@ void func_80166054(Unkstruct_8011D030 *param_1) {
     }
     param_1->unk14.val = 0xffff0000;
     func_800D1FC8(param_1, 6);
-    v0 = (Unkstruct_800B5BD8 *)func_800D21C4(param_1, D_800D387C, 0x9c);
+    v0 = func_800D21C4(param_1, D_800D387C, 0x9c);
     if (v0 != 0) {
         s32 uVar1;
         param_1->unk20.s = v0;
@@ -50,10 +50,10 @@ void func_80166054(Unkstruct_8011D030 *param_1) {
             v0->head.unk18.w.unk18.u = param_1->unk30.i.hi;
         }
         v0->head.unk18.w.unk1A.u = v0->head.unk18.w.unk18.u;
-        guess_StartPairSequence(&v0->head, (u8 *)param_1 + 0x24, (s32)D_800D3888);
+        guess_StartPairSequence(&v0->head, &param_1->unk24.seq, (s32)D_800D3888);
         func_801661CC(param_1);
         param_1->unk2.s = param_1->unk2.s + 1;
     } else {
-        ((void (*)(void *))guess_FreeSmallObject)(param_1);
+        guess_FreeSmallObject(param_1);
     }
 }

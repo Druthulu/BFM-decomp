@@ -5,8 +5,8 @@ void func_80172BC8(Unkstruct_80126B58 *a0) {
     s32 r = func_80012B04(v0p->unk10.m.vy, D_80126B32, 4);
     RenderHead *v1;
     if (((r << 16) >> 16) == 0) {
-        func_80171A1C((u8 *)a0);
-        func_80174650((s32)a0);
+        func_80171A1C(a0);
+        func_80174650(a0);
     }
     v1 = a0->unk20.h;
     v1->unk10.m.vy = (v1->unk10.m.vy + r) & 0xFFF;

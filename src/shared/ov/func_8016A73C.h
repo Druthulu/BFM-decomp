@@ -7,7 +7,7 @@ s32 func_8016A73C(Unkstruct_8011D030 *arg0) {
     int r;
     short tmp;
 
-    r = ((int(*)())rand)();
+    r = rand();
     v[1] = ((r & 0x7F) << 4) + 0x400;
     v[0] = ((u32)(r & 0x7F00) >> 5) - 0x300;
     v[2] = 0;
@@ -16,7 +16,7 @@ s32 func_8016A73C(Unkstruct_8011D030 *arg0) {
     v[0] = 0;
     v[1] = 0;
     v[2] = -0x50;
-    ((int(*)(void *, short *, short *))ApplyMatrixSV)(sp10, v, v);
+    ApplyMatrixSV(sp10, v, v);
 
     arg0->unk38.mat = D_800AE620;
 

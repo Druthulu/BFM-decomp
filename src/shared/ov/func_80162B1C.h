@@ -3,14 +3,13 @@
 void func_80162B1C(void) {
     void (**s3)(Ent_80164930_80164930 *) = D_80126D40;
     s32 s2 = 0;
-    s32 s1 = 0;
     Ent_80164930_80164930 *s0;
     Unkstruct_800B5BD8 *a0; Unkstruct_8001C9D0 *mo;
     MATRIX *p;
     void (*f)(Ent_80164930_80164930 *);
 
     do {
-        s0 = (Ent_80164930_80164930 *)(s1 + (s32)&D_8011F9D0);
+        s0 = &D_8011F9D0[s2];
         s0->unk44.h.unk44 = s0->unk4.i.hi.u;
         s0->unk44.h.unk46 = s0->unk8.i.hi.u;
         s0->unk44.h.unk48 = s0->unkC.i.hi.u;
@@ -56,6 +55,5 @@ void func_80162B1C(void) {
             }
         }
         s2 += 1;
-        s1 += 0x68;
     } while (s2 < 0x14);
 }

@@ -39,7 +39,7 @@ void func_80175DA8(param_1)
     } while (i < 5);
 
     s->unk7 = guess_g_ActiveMenu;
-    p = (Sp_80175DA8 *)func_8017742C((u32 *)p,
+    p = (Sp_80175DA8 *)func_8017742C(p,
                                      (s16)(s->unk10 - 0x98),
                                      (s16)(s->unk12 + 9));
     func_8005A600((s32)p, 0, 0, 0x16, 0);

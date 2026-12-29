@@ -39,7 +39,7 @@ void func_80184914(void *a0) {
         break;
     case 9:
         func_800D0C48(1);
-        ((Unkstruct_801202A0 *)a0)->unkF8.val = 0;
+        ((Unkstruct_801202A0 *)a0)->extC.w.unkF8.val = 0;
         goto tail;
     case 10:
         v = 7;
@@ -54,7 +54,7 @@ void func_80184914(void *a0) {
         ((Unkstruct_801202A0 *)a0)->extC.kSC03_028_80184A40.unkE8 = v;
         break;
     }
-    ((Unkstruct_801202A0 *)a0)->unkF8.val = 0;
+    ((Unkstruct_801202A0 *)a0)->extC.w.unkF8.val = 0;
 tail:
     if (func_801789AC(a0) != 0) {
         func_80178D18(a0);

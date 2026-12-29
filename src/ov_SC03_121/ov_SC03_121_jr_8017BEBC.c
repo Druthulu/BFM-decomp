@@ -558,7 +558,7 @@ void func_8017DC24(s32 a0) {
         }
     }
 
-    sVar1 = ((Unkstruct_801202A0 *)s0)->unk10A.h;
+    sVar1 = ((Unkstruct_801202A0 *)s0)->unk100.w.unk10A.h;
     if (sVar1 == 2) {
         goto LAB_8017DD78;
     }
@@ -606,7 +606,7 @@ LAB_8017DD60:
     }
 
 LAB_8017DD78:
-    ((Unkstruct_801202A0 *)s0)->unk10A.h = 0;
+    ((Unkstruct_801202A0 *)s0)->unk100.w.unk10A.h = 0;
     return;
 
 LAB_8017DD80:

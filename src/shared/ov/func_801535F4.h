@@ -7,13 +7,13 @@ s32 func_801535F4(Unkstruct_80126B58 *arg0) {
     s32 ret;
     var_s1 = 0;
     if (func_8014ED28(arg0) != 0) {
-        guess_ClearMoveVector((s32)arg0);
+        guess_ClearMoveVector(arg0);
     }
     if ((arg0->unk34 > 0) &&
-        (((s32 (*)(s32))func_8014CC28)((s32)arg0) != 0)) {
+        (func_8014CC28(arg0) != 0)) {
         var_s1 = 1;
     }
-    flags = ((s32 (*)(s32))func_8014FA04)((s32)arg0);
+    flags = func_8014FA04(arg0);
     fcopy = flags;
     if (flags & 0x4000) {
         ret = 2;

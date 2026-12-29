@@ -1,10 +1,10 @@
 /* func_8014B7A4 — shared body (overlay slot 0x80128158, h_exact 1193dabf). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 guess_TestGameFlag(s32 arg);
-void func_8014B7A4(s16 *param_1) {
-    Unkstruct_80126B58 *s0 = (s32)param_1;
-    Unkstruct_8012956C *s2 = ((u8 *)guess_g_RenderWork);
-    Unkstruct_80078E78 *s1 = (s32)&guess_g_PlayerRecord;
+void func_8014B7A4(Unkstruct_80126B58 *param_1) {
+    Unkstruct_80126B58 *s0 = param_1;
+    Unkstruct_8012956C *s2 = guess_g_RenderWork;
+    Unkstruct_80078E78 *s1 = &guess_g_PlayerRecord;
     s32 v0;
     s32 v1;
     if (func_8016F1C4() != 0) {

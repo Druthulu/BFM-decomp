@@ -12,10 +12,10 @@ void func_80151AE4(Unkstruct_80126B58 *arg0)
         }
     } else {
         func_8014E934(arg0);
-        if (((s32 (*)(void *))func_8014F3E8)(arg0) != 0) {
+        if (func_8014F3E8(arg0) != 0) {
             return;
         }
-        if (((s32 (*)(void *))func_8014CC28)(arg0) != 0) {
+        if (func_8014CC28(arg0) != 0) {
             return;
         }
         func_80151C54(arg0);

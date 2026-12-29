@@ -5,7 +5,7 @@ void func_8013E370(void) {
     struct S8012C658 *s0;
 
     s32 r;
-    s0 = (struct S8012C658 *)((u8 *)D_801274CC);
+    s0 = (struct S8012C658 *)(D_801274CC);
     if (s0 == 0) return;
     if (s0->unk6.u == 0) return;
 
@@ -14,7 +14,7 @@ void func_8013E370(void) {
             r = func_8013E410();
             if (r == 0) return;
             if (func_8013E448((s32)s0) != 0) {
-                func_8012C724((s32)s0, r);
+                func_8012C724(s0, r);
             }
         }
 

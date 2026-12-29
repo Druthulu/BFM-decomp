@@ -4,7 +4,7 @@ void func_801608C0(Unkstruct_80126B58 *a0) {
     a0->unk44.s |= 0x41;
     func_801553A8(a0);
     func_80155440(a0);
-    guess_SetAnim((s32)a0, 0x24);
-    guess_SetTexAnim((s32)a0, 0x1D);
+    guess_SetAnim(a0, 0x24);
+    guess_SetTexAnim(a0, 0x1D);
     guess_NextStep(a0);
 }

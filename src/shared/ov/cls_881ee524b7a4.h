@@ -2,13 +2,13 @@
  * exemplar src/ov_SC04_007/ov_SC04_007_jr_8017BEBC.c:4290 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 1, markers 0
  * rank 2 src/ov_SC04_003/ov_SC04_003_jr_8017BEBC.c:3025 rejected by type_census --check */
 s32 SHARED_FN(Unkstruct_801202A0 *a0) {
-    if (((s32 (*)(s32))func_8012BD14)(a0->unk64) >= 0x1001) {
+    if (func_8012BD14(a0->unk64) >= 0x1001) {
         return 0;
     }
     if (guess_GetPlayerControlScript() != 0) {
         return 0;
     }
-    ((Unkstruct_801202A0 *)((s32)a0->unk64))->unk2 = 2;
+    ((Unkstruct_801202A0 *)(a0->unk64))->unk2 = 2;
     func_80178BF8();
     return (s32)func_80172710;
 }

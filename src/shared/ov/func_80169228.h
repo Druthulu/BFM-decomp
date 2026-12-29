@@ -46,10 +46,10 @@ void func_80169228(Unkstruct_8011D030 *arg0)
     sc[0] = v;   /* 0x68 */
     p = &m;
     func_80017DC4(sc, p);
-    func_80048EAC((void *)((u8 *)arg0 + 0x38), p);
-    m.t[0] = (s32)arg0->unk4.i.hi.s;    /* 0x5C */
-    m.t[1] = (s32)arg0->unk8.i.hi.s;  /* 0x60 */
-    m.t[2] = (s32)arg0->unkC.i.hi.s;  /* 0x64 */
+    func_80048EAC(&arg0->unk38.mat, p);
+    m.t[0] = arg0->unk4.i.hi.s;    /* 0x5C */
+    m.t[1] = arg0->unk8.i.hi.s;  /* 0x60 */
+    m.t[2] = arg0->unkC.i.hi.s;  /* 0x64 */
     guess_AddPolyG4(&req, p);
     /* second-draw SVECTOR verts */
     req.unk0.v0.v[0].vx = -7;   /* 0x10 */

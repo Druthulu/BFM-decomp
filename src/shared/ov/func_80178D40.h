@@ -369,11 +369,11 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         break;
     case 0x2F:
         engData_801A58E4 = 3;
-        arg0->unk10A.h = arg1->a.w;
+        arg0->unk100.w.unk10A.h = arg1->a.w;
         break;
     case 0x2E:
         engData_801A58E4 = 3;
-        arg0->unkF8.val = arg1->a.w;
+        arg0->extC.w.unkF8.val = arg1->a.w;
         break;
     case 0x11:
         func_8017A298();

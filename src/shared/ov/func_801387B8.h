@@ -11,9 +11,9 @@ void func_801387B8(struct S8013A0A4 *arg0) {
         cont = 0;
         if (arg0->field_8 & 0x400) {
             base = D_80127530[arg0->unk4A.u];
-            p = (u16 *)((u8 *)arg0 + 0x44);
+            p = &arg0->unk44;
         } else {
-            p = (u16 *)((u8 *)arg0 + 0x10);
+            p = &arg0->unk10;
             base = arg0->unk0.p;
         }
         pc = *p;
@@ -49,7 +49,7 @@ void func_801387B8(struct S8013A0A4 *arg0) {
                     goto loop_end;
                 }
             }
-            func_80138948((void *)arg0);
+            func_80138948(arg0);
         }
     loop_end:
         if (cont == 0) {

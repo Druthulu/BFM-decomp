@@ -29,7 +29,7 @@ void SHARED_FN(Unkstruct_80126948 *param_1) {
     svec_in.vz = param_1->unk10.val;
     guess_RotTransSVWithMatrix(&m1, &svec_in, &svec_out);
 
-    param_1->unk3C.w.unk3C = (s32)svec_out.vx;
-    param_1->unk3C.w.unk40 = (s32)svec_out.vy;
-    param_1->unk3C.w.unk44 = (s32)svec_out.vz;
+    param_1->unk3C.w.unk3C = svec_out.vx;
+    param_1->unk3C.w.unk40 = svec_out.vy;
+    param_1->unk3C.w.unk44 = svec_out.vz;
 }

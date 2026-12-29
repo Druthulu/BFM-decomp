@@ -6,8 +6,8 @@ s32 func_8015B858(Unkstruct_80126B58 *a0) {
     if (KR_AS(int, func_8014A51C)() == 0) return 0;
     a0->unk23C = a0->unkB4.val;
     a0->unk244.b.lo = a0->unkBC;
-    guess_SetVertSpeed((s32 *)a0, 0xFFF20000);
-    guess_SetAnimScript((s32 *)a0, (s32)D_800D4BE0);
+    guess_SetVertSpeed(a0, 0xFFF20000);
+    guess_SetAnimScript(a0, (s32)D_800D4BE0);
     D_8011F730 |= 2;
     return 1;
 }

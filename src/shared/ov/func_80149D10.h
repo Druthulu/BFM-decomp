@@ -11,7 +11,7 @@ s32 func_80149D10(Unkstruct_80126B58 *a0) {
         return 0;
     }
     if (a0->unkAC.u & 0x10) {
-        if ((func_8014B5B8((s32 *)a0) & 0xFF) != 0) {
+        if ((func_8014B5B8(a0) & 0xFF) != 0) {
             return 2;
         }
         return 1;

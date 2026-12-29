@@ -588,7 +588,7 @@ extern void func_80188A80(s32);
 extern void func_80188B94(void *);
 extern void func_80188C60(s32);
 extern void func_80188CB4(int);
-extern void func_80188D64(void *);
+extern void func_80188D64(Unkstruct_801202A0 *);
 extern void func_80188F18(Unkstruct_801202A0 *);
 extern void func_80188F28(Unkstruct_801202A0 *);
 extern void func_80188F80(void *);

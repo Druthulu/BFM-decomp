@@ -9,6 +9,6 @@ void func_80168EC4(Unkstruct_8011D030 *a0) {
         guess_AddVelocityToPos_4(a0);
         a0->unk1C.s += 1;
     } else {
-        ((void (*)(void *))guess_FreeSmallObject)(a0);
+        guess_FreeSmallObject(a0);
     }
 }

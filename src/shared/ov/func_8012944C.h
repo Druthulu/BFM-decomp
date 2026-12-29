@@ -1,21 +1,21 @@
 /* func_8012944C — shared body (overlay slot 0x80128158, h_exact be6759df). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8012944C(void) {
-    s32 base;
+    Ent_956C *base;
     short *p;
     s32 i;
     s32 sh;
-    s32 *g = (s32 *)&D_8005128C;
+    s32 *g = &D_8005128C;
     int v;
     s32 arg;
     if (*g == 0x34420200) {
         *g = 0;
     }
     D_80114EE0 = 1;
-    base = (s32)&guess_g_BackgroundLayers;
+    base = (Ent_956C *)(&guess_g_BackgroundLayers);
     i = 0;
     sh = 0x30000;
-    p = (short *)(base + 0x1E);
+    p = &base->bg.scrolly;
 loop:
     v = (u16)p[0xb];
     if (v == 0x7ffe) goto F0;
@@ -34,7 +34,7 @@ F0:
     func_801299C8(1, arg, base);
     goto L530;
 L504:
-    func_801298F4((void *)base);
+    func_801298F4(base);
     arg = sh >> 0x10;
     *p = p[0x12] + p[0xe];
     func_801299C8(1, arg, base);
@@ -42,6 +42,6 @@ L530:
     p += 0x2a;
     sh += 0x10000;
     i += 1;
-    base += 0x54;
+    base += 1;
     if (i < 2) goto loop;
 }

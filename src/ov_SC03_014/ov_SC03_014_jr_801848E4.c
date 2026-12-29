@@ -1379,7 +1379,7 @@ void func_801874C0(s32 a0) {
 }
 
 void func_80187884(s32 a0) {
-    switch (((Unkstruct_801202A0 *)*(s32 *)(a0 + 0x64))->unkF8.val) {
+    switch (((Unkstruct_801202A0 *)*(s32 *)(a0 + 0x64))->extC.w.unkF8.val) {
     case 0:
         break;
     case 1:
@@ -1391,12 +1391,12 @@ void func_80187884(s32 a0) {
     case 3:
         guess_StartActorSequence(a0, D_801E2EE8);
     set0:
-        ((Unkstruct_801202A0 *)*(s32 *)(a0 + 0x64))->unkF8.val = 0;
+        ((Unkstruct_801202A0 *)*(s32 *)(a0 + 0x64))->extC.w.unkF8.val = 0;
         break;
     case 4:
         guess_StartActorSequence(a0, D_801E2EA0);
         ((Unkstruct_801202A0 *)a0)->unk98 = 0;
-        ((Unkstruct_801202A0 *)*(s32 *)(a0 + 0x64))->unkF8.val = 5;
+        ((Unkstruct_801202A0 *)*(s32 *)(a0 + 0x64))->extC.w.unkF8.val = 5;
         break;
     case 5: {
         s32 t;
@@ -1406,7 +1406,7 @@ void func_80187884(s32 a0) {
     }
     case 6:
         guess_StartActorSequence(a0, D_801E2CE8);
-        ((Unkstruct_801202A0 *)*(s32 *)(a0 + 0x64))->unkF8.val = 7;
+        ((Unkstruct_801202A0 *)*(s32 *)(a0 + 0x64))->extC.w.unkF8.val = 7;
         break;
     case 7: {
         s32 t;
@@ -1418,14 +1418,14 @@ void func_80187884(s32 a0) {
         guess_InitModelObject(((Unkstruct_801202A0 *)a0)->unk20.p, (int)D_801D6D2C);
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.m.vy = func_8012B8A4((s16 *)a0);
         guess_StartActorSequence(a0, D_801E2B50);
-        ((Unkstruct_801202A0 *)*(s32 *)(a0 + 0x64))->unkF8.val = 0;
+        ((Unkstruct_801202A0 *)*(s32 *)(a0 + 0x64))->extC.w.unkF8.val = 0;
         ((Unkstruct_801202A0 *)*(s32 *)(a0 + 0x6C))->unk34 += 1;
         ((Unkstruct_801202A0 *)a0)->unk100.kSC03_014_80187CA8.unk104 = 1;
         ((Unkstruct_801202A0 *)a0)->unk100.kSC03_014_80187CA8.unk106 = 1;
         break;
     case 10:
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
-        ((Unkstruct_801202A0 *)*(s32 *)(a0 + 0x64))->unkF8.val = 0;
+        ((Unkstruct_801202A0 *)*(s32 *)(a0 + 0x64))->extC.w.unkF8.val = 0;
         func_80182BFC((char *)a0 + 0x76, (char *)a0 + 0x76, 3, 0x96);
         break;
     }

@@ -22,12 +22,12 @@ s32 func_8014A850(Unkstruct_80126B58 *param_1) {
             if ((((s16)x < 0) ? -(s16)x : (s16)x) < 0x40) {
                 if (((buf[2] < 0) ? -buf[2] : buf[2]) < 0x40) {
                     if (((buf[1] < 0) ? -buf[1] : buf[1]) < 0x40) {
-                        param_1->unk18C = (s32)e;
-                        guess_CopyVec3HighHalves((u8 *)param_1 + 4, (s32 *)po);
+                        param_1->unk18C = e;
+                        guess_CopyVec3HighHalves(&param_1->unk4, (s32 *)po);
                         out[3] = 0;
                         uVar2 = func_80029AF4();
                         guess_PostActorEvent(e, 0x1B, uVar2, po,
-                                      (s32)param_1->unk20.h->unk10.m.vy);
+                                      param_1->unk20.h->unk10.m.vy);
                         return 1;
                     }
                 }

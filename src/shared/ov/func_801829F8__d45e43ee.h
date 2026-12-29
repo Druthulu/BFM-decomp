@@ -17,8 +17,8 @@ void func_801829F8(Unkstruct_80126B58 *a0) {
     }
     if (a0->unkB8.u == 0x8000) {
         func_80182CB4(a0);
-        guess_SetAnimScript((s32 *)a0, (s32)D_8018EC34);
-        guess_SetTexAnimScript((u8 *)a0, (s32)D_8018ED10);
+        guess_SetAnimScript(a0, (s32)D_8018EC34);
+        guess_SetTexAnimScript(a0, (s32)D_8018ED10);
         a0->unk214.u = a0->unk214.u + 1;
     }
 }

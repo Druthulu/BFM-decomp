@@ -14,5 +14,5 @@ void SHARED_FN(Unkstruct_801202A0 *arg0) {
     }
 
     /* Always call func_8012C098 */
-    ((void (*)(void *))func_8012C098)(arg0);
+    func_8012C098(arg0);
 }

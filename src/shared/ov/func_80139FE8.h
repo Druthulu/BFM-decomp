@@ -16,10 +16,10 @@ void func_80139FE8(struct S8013A0A4 *a0) {
         }
         a0->field_4 = 2;
     } else {
-        func_80139A8C((s32)a0);
+        func_80139A8C(a0);
         if (a0->field_8 & 0x20) {
             a0->field_4 = 2;
         }
     }
-    func_80139B18((s32)a0);
+    func_80139B18(a0);
 }

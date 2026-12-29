@@ -11,7 +11,7 @@ void func_801519C8(Unkstruct_80126B58 *arg0) {
     if (v1 != 1 && v1 == 0x11) {
         s16 v0 = arg0->unkF2.s;
         if (v0 != 0) {
-            guess_SpawnSmallObjectType1DAbove((void *)arg0, 5, (s32)v0 & 0x7FFF);
+            guess_SpawnSmallObjectType1DAbove(arg0, 5, (s32)v0 & 0x7FFF);
         }
     } else {
         func_80151204(arg0, arg0->unkF2.s);
@@ -19,16 +19,16 @@ void func_801519C8(Unkstruct_80126B58 *arg0) {
     v0w = arg0->unk20.h;
     r = (s16)func_80012A60(v0w->unk10.m.vy, arg0->unkF4.s);
     if (r >= 0x401) {
-        guess_SetAnimScript((s32 *)arg0, (s32)&D_800D5880);
+        guess_SetAnimScript(arg0, (s32)&D_800D5880);
     } else {
-        guess_SetAnimScript((s32 *)arg0, (s32)&D_800D58AC);
+        guess_SetAnimScript(arg0, (s32)&D_800D58AC);
     }
     guess_SetTexAnim(arg0, 0x16);
-    func_80149020((s32 *)arg0);
+    func_80149020(arg0);
     guess_PlaySoundUnlessSkipped(0x451);
     de = arg0->unkDE.u;
     if (de == 2 || de == 3 || (de & 0xFF) == 0xB) {
-        guess_NextStep((void *)arg0);
+        guess_NextStep(arg0);
     }
-    guess_NextStep((void *)arg0);
+    guess_NextStep(arg0);
 }

@@ -87,7 +87,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         if (guess_GetPlayerControlScript() != 0) {
             s32 *tbl = &engData_80194AFC;
 
-            a0->unk10A.h = 0;
+            a0->unk100.w.unk10A.h = 0;
             *tbl = (u16)a0->unk88.w.unk88 | (a0->unk88.w.unk8C << 16);
             func_80178B70(a0, (Cmd_80178D40 *)((s32)tbl - 0x1C));
             a0->unk98 = 0;

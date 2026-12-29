@@ -3,8 +3,8 @@
 void func_8017E5CC(Unkstruct_801202A0 *arg0) {
     arg0->unk2 = 5;
     arg0->unk34 = 0;
-    guess_SetObjectPosAndYaw((s32)arg0, (s32)&D_80191074);
-    guess_ShowObjectModel((s32)arg0);
-    guess_StartActorSequence((s32 *)arg0, (s32)&D_801B99A8);
-    func_80184C90((s32)arg0);
+    guess_SetObjectPosAndYaw(arg0, (s32)&D_80191074);
+    guess_ShowObjectModel(arg0);
+    guess_StartActorSequence(arg0, &D_801B99A8);
+    func_80184C90(arg0);
 }

@@ -59,7 +59,7 @@ void func_8017F65C(s32 a0)
             ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = 0x80;
             ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.m.vx = 0;
             ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.m.vy = 0;
-            ((Unkstruct_801202A0 *)a0)->unk10A.h = 3;
+            ((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h = 3;
             CAST_ALIAS(s16, a0, 0x108) = 0x1E;
             v1 = (s32)guess_g_PlayerModelPtr;
             guess_g_PlayerPosZ = -0x80;
@@ -82,7 +82,7 @@ void func_8017F65C(s32 a0)
         func_80178970(a0);
         func_8017DE08(a0);
         if ((((Unkstruct_801202A0 *)a0)->unk1C -= 0x10) <= 0) {
-            ((Unkstruct_801202A0 *)a0)->unk10A.h = 4;
+            ((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h = 4;
             ((Unkstruct_801202A0 *)a0)->unk34 = 4;
         }
         break;
@@ -475,8 +475,8 @@ void func_80180228(s32 a0)
 
 
 s32 func_80180458(s32 a0) {
-    if (((Unkstruct_801202A0 *)a0)->unk10A.h != 0) {
-        ((Unkstruct_801202A0 *)a0)->unk10A.h = 0;
+    if (((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h != 0) {
+        ((Unkstruct_801202A0 *)a0)->unk100.w.unk10A.h = 0;
         return 1;
     }
     return 0;

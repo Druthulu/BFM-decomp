@@ -14,7 +14,7 @@ s32 func_8012C820(struct S8012C658 *a0) {
 found:
     if (p != 0) {
         a0->unkA.u = a0->unkA.u | 0x8000;
-        func_8012C890((s32)a0, (s32)p, 0);
+        func_8012C890(a0, p, 0);
     } else {
         return 0;
     }

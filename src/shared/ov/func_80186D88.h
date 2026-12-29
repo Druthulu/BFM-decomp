@@ -6,7 +6,7 @@ void func_80186D88(Unkstruct_801202A0 *s0) {
     u16 sp[3];
     Unkstruct_801202A0 *result;
     Unkstruct_800B5BD8 *v3;
-    a0 = (Unkstruct_801202A0 *)(((void *)s0->unk64));
+    a0 = s0->unk64;
     v0 = a0->unkC.i.hi.s;
     v1 = s0->unkC.i.hi.s;
     if ((v0 - 0x80) < v1) {

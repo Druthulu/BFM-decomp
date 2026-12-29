@@ -5,7 +5,7 @@ void func_80168AE4(Unkstruct_8011D030 *a0) {
     Unkstruct_8011D030 *s0 = a0;
     func_80168BDC(s0, 9, 3, 2);
     func_80168BDC(s0, 9, 2, 1);
-    guess_SpawnSmallObject(3, (void *)s0, s0->unk4.i.hi.s, s0->unk8.i.hi.s,
+    guess_SpawnSmallObject(3, s0, s0->unk4.i.hi.s, s0->unk8.i.hi.s,
                   s0->unkC.i.hi.s, -5, 0xC0009C00);
     s0->unk1C.s = 1;
     s0->unk2.s = s0->unk2.u + 1;

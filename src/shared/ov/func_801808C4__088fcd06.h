@@ -8,7 +8,7 @@ void func_801808C4(Unkstruct_801202A0 *param_1)
     case 0:
         if ((param_1->unk72 & 0x4000) != 0) {
             param_1->unk34 = 1;
-            ((s32 (*)(void *, void *))guess_StartActorSequence)(param_1, &D_801A629C);
+            guess_StartActorSequence(param_1, &D_801A629C);
             param_1->unk1C = 10;
         }
         break;
@@ -43,7 +43,7 @@ void func_801808C4(Unkstruct_801202A0 *param_1)
                 guess_UpdateActorModelMatrix(param_1);
                 guess_ClearVelocityAndSetGravity(param_1);
                 ((void (*)(void *, void *))guess_SetLocalVelocity)(param_1, D_8018E68C);
-                ((s32 (*)(void *, void *))guess_StartActorSequence)(param_1, D_801A648C);
+                guess_StartActorSequence(param_1, D_801A648C);
                 break;
             }
         }

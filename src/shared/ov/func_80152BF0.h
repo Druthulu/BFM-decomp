@@ -3,7 +3,7 @@
 void func_80152BF0(Unkstruct_80126B58 *a0)
 {
     guess_StartPadVibration(&D_80062C14);
-    func_80151204((int)a0, a0->unkF2.s);
-    func_80149020((s32 *)a0);
+    func_80151204(a0, a0->unkF2.s);
+    func_80149020(a0);
     guess_NextStep(a0);
 }

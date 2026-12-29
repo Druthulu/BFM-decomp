@@ -8,15 +8,15 @@ void SHARED_FN(Unkstruct_801202A0 *self)
     Unkstruct_801202A0 *target;
     s32 i;
 
-    SetRotMatrix((void *)(self->unk20.p + 0x54));
-    SetTransMatrix((void *)(self->unk20.p + 0x54));
+    SetRotMatrix(self->unk20.p + 0x54);
+    SetTransMatrix(self->unk20.p + 0x54);
 
     sv[1] = 0;
     sv[0] = 0;
     *(s16 *)&sv[2] = -0x60;
     RotTransSV(&sv[0], &sv[0], &scratch[0]);
 
-    obj = (Unkstruct_8011DB30 *)func_80132EF4(self, 0x22);
+    obj = func_80132EF4(self, 0x22);
     if (obj != 0) {
         u16 c;
         obj->unk4.i.hi.u = sv[0];
@@ -27,7 +27,7 @@ void SHARED_FN(Unkstruct_801202A0 *self)
         obj->unk20.spr->head.unk2C.u = 0xC008;
     }
     for (i = 0; i < 7; i++) {
-        target = (Unkstruct_801202A0 *)guess_SpawnActor(0x2FE, i, self);
+        target = guess_SpawnActor(0x2FE, i, self);
         if (target != 0) {
             target->unk4.i.hi = sv[0];
             target->unk8.i.hi = sv[1];

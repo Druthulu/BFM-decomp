@@ -16,5 +16,5 @@ void func_8015E40C(Unkstruct_80126B58 *a0) {
     s0->unk4.i.hi.s = sp18[0] + s0->unk78->unkC.u;
     s0->unk8.i.hi.s = sp18[1] + s0->unk78->unkE.u;
     s0->unkC.i.hi.s = sp18[2] + s0->unk78->unk10.u;
-    guess_TransformPosByObjMatrix(s1, (u8 *)s0 + 0x4);
+    guess_TransformPosByObjMatrix(s1, &s0->unk4);
 }

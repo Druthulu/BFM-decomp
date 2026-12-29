@@ -8,7 +8,7 @@ void guess_AddVertSpeedClamped(Unkstruct_80126B58 *a0, s32 a1) {
     a0->unk34 = v0;
     if (a1 < 0) {
         if (v0 < (s32)0xFFE10000) {
-            a0->unk34 = (s32)0xFFE10000;
+            a0->unk34 = 0xFFE10000;
             return;
         }
     }

@@ -30,6 +30,6 @@ void func_8017DE8C(Unkstruct_80126B58 *a0) { extern u16 aD80126B3A_u __asm__("D_
         break;
     }
     (aD8011F9C8_w) = 1;
-    func_80174650((s32)a0);
+    func_80174650(a0);
     func_80171A1C(a0);
 }

@@ -18,6 +18,6 @@ void SHARED_FN(Unkstruct_801202A0 *arg0) {
             }
         }
         func_8002A04C(arg0);
-        guess_FreeActor((void *)arg0);
+        guess_FreeActor(arg0);
     }
 }

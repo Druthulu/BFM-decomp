@@ -6,5 +6,5 @@ void func_80157CCC(s32 a0) {
     s0->unk44.s = s0->unk44.s & ~2;
     guess_SetTexAnim(s0, 0x11);
     func_801553C0(s0);
-    func_801553A8((s32 *)s0);
+    func_801553A8(s0);
 }

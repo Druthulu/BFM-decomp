@@ -6,6 +6,6 @@ void func_80165A78(Unkstruct_80126B58 *arg0)
     func_80165AC8();
     temp_a0 = arg0->unk20.h;
     arg0->unk197 = 0;
-    arg0->unk44.s = (s32) (arg0->unk44.s & ~8);
+    arg0->unk44.s = arg0->unk44.s & ~8;
     temp_a0->unk2C.u = (u16) (temp_a0->unk2C.u & 0xFFDF);
 }

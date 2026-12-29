@@ -14,15 +14,15 @@ void func_80164930(Ent_80164930_80164930 *param_1) {
         if (nv < -0x80) {
             int i, lim;
             Ent_80164930_80164930 *p;
-            for (i = 0, lim = 0x19, p = ((Ent_80164930_80164930 *)&D_8011F9D0); i < 0x14; i++) {
+            for (i = 0, lim = 0x19, p = (Ent_80164930_80164930 *)&D_8011F9D0; i < 0x14; i++) {
                 if (p->f0 == lim && p->f50.val != 0) {
-                    ((void(*)(Ent_80164930_80164930 *))guess_ClearObjectAndSubObject)(p);
+                    guess_ClearObjectAndSubObject(p);
                 }
                 p++;
             }
-            ((void(*)(Ent_80164930_80164930 *))guess_ClearObjectAndSubObject)(param_1);
+            guess_ClearObjectAndSubObject(param_1);
         } else {
-            ((void(*)(void *))func_80164ACC)(param_1);
+            func_80164ACC(param_1);
         }
     } else {
         short sVar1 = iVar3->unk18.w.unk1C.u + 0x40;

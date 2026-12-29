@@ -2,5 +2,5 @@
  * exemplar src/md_SC07_003/md_SC07_003.c:3027 · rank 1/4 by (casts of every form + !FAKE markers + pins, lowest address): casts 0, markers 0 */
     void SHARED_FN(Unkstruct_801202A0 *arg0) {
         arg0->unkFC.b.lo = 0x8;
-        ((void (*)(s32, s32))func_8012AD44)((int)arg0, 0x2);
+        func_8012AD44(arg0, 0x2);
     }

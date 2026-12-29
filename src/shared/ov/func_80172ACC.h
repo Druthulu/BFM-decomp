@@ -6,5 +6,5 @@ void func_80172ACC(Unkstruct_80126B58 *a0) {
     a0->unk136.s = 0;
     p->unk10.m.vy = v;
     func_80171A1C(a0);
-    func_80174650((s32)a0);
+    func_80174650(a0);
 }

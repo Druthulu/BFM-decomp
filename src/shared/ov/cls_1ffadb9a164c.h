@@ -2,7 +2,7 @@
 void SHARED_FN(s32 a0) {
     Unkstruct_801202A0 *p;
 
-    p = (Unkstruct_801202A0 *)((void *)func_8012E57C(0x61, (s16)a0));
+    p = (Unkstruct_801202A0 *)(func_8012E57C(0x61, (s16)a0));
     if (p == 0) {
         return;
     }

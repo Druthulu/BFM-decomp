@@ -10,6 +10,6 @@
         if (q->unk10.m.vx < 0xc00) {
             q->unk10.m.vx = 0xc00;
             arg0->unkB8.u = 1;
-            ((void (*)(void *))func_80171A1C)(arg0);
+            func_80171A1C(arg0);
         }
     }

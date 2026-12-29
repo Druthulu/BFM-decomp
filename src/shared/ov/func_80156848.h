@@ -12,8 +12,8 @@ void func_80156848(Unkstruct_80126B58 *param_1, Rec14_80156044 *param_2, s32 arg
         uVar1 = D_801151E0[uVar3];
         if (uVar1 & 1) {
             func_80013E94(&D_80128120[i], local_20);
-            guess_SpawnSmallObject(param_2->unk8, param_1, (s32)D_80126AF0[i].vx,
-                          (s32)D_80126AF0[i].vy, (s32)D_80126AF0[i].vz, local_20[0],
+            guess_SpawnSmallObject(param_2->unk8, param_1, D_80126AF0[i].vx,
+                          D_80126AF0[i].vy, D_80126AF0[i].vz, local_20[0],
                           param_2->unk9);
         } else if (uVar1 & 6) {
             func_80156A1C(param_1, uVar3);
@@ -21,11 +21,11 @@ void func_80156848(Unkstruct_80126B58 *param_1, Rec14_80156044 *param_2, s32 arg
             if ((D_801151E0[uVar3] & 6) == 4) {
                 local_20[0] = local_20[0] | 0x80000000;
             }
-            guess_SpawnSmallObject(6, param_1, (s32)D_80126AF0[i].vx,
-                          (s32)D_80126AF0[i].vy, (s32)D_80126AF0[i].vz, local_20[0], 0);
+            guess_SpawnSmallObject(6, param_1, D_80126AF0[i].vx,
+                          D_80126AF0[i].vy, D_80126AF0[i].vz, local_20[0], 0);
             if (D_80126730[uVar3] == 0x24) {
                 ((void (*)(s32, void *, s32, s32, s32, s32, s32, s32))func_801469C8)(0x53, param_1, (s32)D_80126AF0[i].vx,
-                              (s32)D_80126AF0[i].vy, (s32)D_80126AF0[i].vz, local_20[0], 0, 0x14);
+                              D_80126AF0[i].vy, D_80126AF0[i].vz, local_20[0], 0, 0x14);
             }
         }
         uVar3 = uVar3 + 1;

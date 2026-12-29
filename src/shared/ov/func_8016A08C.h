@@ -25,8 +25,8 @@ void func_8016A08C(Unkstruct_8011D030 *param_1) {
                 do {
                     sVar2 = sVar2 + 1;
                 } while (sVar2 < 2);
-                ((void (*)(s32, void *, s32, s32, s32, s32, s32))guess_SpawnSmallObject)(0x17, param_1, (s32)param_1->unk4.i.hi.s, (s32)param_1->unk8.i.hi.s,
-                              (s32)param_1->unkC.i.hi.s, 0, 0);
+                guess_SpawnSmallObject(0x17, param_1, param_1->unk4.i.hi.s, param_1->unk8.i.hi.s,
+                              param_1->unkC.i.hi.s, 0, 0);
             } else {
                 if (param_1->unk24.w.unk2A.s == 0) {
                     param_1->unk24.w.unk2A.s = 1;
@@ -38,7 +38,7 @@ void func_8016A08C(Unkstruct_8011D030 *param_1) {
             }
         }
     } else {
-        ((void (*)(s32, s32))func_80147364)(4, 0x44C);
-        ((void (*)(void *))guess_FreeSmallObject)(param_1);
+        func_80147364(4, 0x44C);
+        guess_FreeSmallObject(param_1);
     }
 }

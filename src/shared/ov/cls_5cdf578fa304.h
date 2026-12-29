@@ -4,7 +4,7 @@ void SHARED_FN(void) {
 
     Unkstruct_8011D030 *t;
 
-    t = (Unkstruct_8011D030 *)(func_8014C050((s32)&guess_g_PlayerActor, 0x28));
+    t = func_8014C050(&guess_g_PlayerActor, 0x28);
     if (t != 0) {
         t->unk2.u += 1;
     }

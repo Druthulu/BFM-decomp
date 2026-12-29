@@ -24,9 +24,9 @@ void func_8013AA24(struct S8013A0A4 *a0, Cursor_8013A9B4 *a1) {
         MATRIX *p = &buf.m;
         gte_SetRotTransMatrix(p);
     }
-    func_8013AD38((void *)((u8 *)s0 + 8), s0->unkC, buf.out2, buf.out3);
+    func_8013AD38(&s0->unk8.v, s0->unkC, buf.out2, buf.out3);
     func_8013B204(s2, s0);
     func_8013AF20(aD800A651C[guess_g_DoubleBufferIndex].a +
                       s2->unk1A * 4,
-                  (u8 *)s2 + 0x24, buf.out2, buf.out3);
+                  &s2->unk24.u.vx, buf.out2, buf.out3);
 }

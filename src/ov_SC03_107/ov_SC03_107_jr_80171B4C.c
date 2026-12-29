@@ -20,7 +20,7 @@ extern u16 g_PlayerHp;
 extern void func_80015954(SVECTOR *a0, s32 a1);
 s32 func_801497A8(Unkstruct_80126B58 *a0);
 void func_801599A4(Unkstruct_80126B58 *a0);
-void func_80149864(s32 *);
+void func_80149864(Unkstruct_80126B58 *);
 
 #include "../shared/ov/func_80171B4C.h"
 

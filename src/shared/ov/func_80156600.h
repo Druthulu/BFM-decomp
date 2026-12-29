@@ -11,5 +11,5 @@ SVECTOR *func_80156600(void* _arg0)
         ptr++;
         i++;
     } while (i < 3);
-    return (s8 *)0;
+    return 0;
 }

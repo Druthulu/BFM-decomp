@@ -36,7 +36,7 @@ void func_80159120(Unkstruct_80126B58 *a0) {
         goto L270;
     }
     a0->unk198 = guess_OpenTextWindow((s32)D_80110D0C);
-    guess_SetStep((s32 *)a0, 0xB);
+    guess_SetStep(a0, 0xB);
     return;
 L224:
     if (func_80029A94(0) != 0) {
@@ -46,14 +46,14 @@ L224:
         goto L270;
     }
     a0->unk198 = guess_OpenTextWindow((s32)D_80110D0C);
-    guess_SetStep((s32 *)a0, 0xB);
+    guess_SetStep(a0, 0xB);
     return;
 L270:
-    guess_SetStep((s32 *)a0, 0xC);
+    guess_SetStep(a0, 0xC);
     func_800CF804();
     func_800CF818();
     return;
 L290:
     a0->unk198 = guess_OpenTextWindow((s32)guess_g_StartPromptText);
-    guess_SetStep((s32 *)a0, 0x9);
+    guess_SetStep(a0, 0x9);
 }
