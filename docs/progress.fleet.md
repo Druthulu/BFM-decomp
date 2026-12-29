@@ -10,7 +10,7 @@ FLEET distinct-code(uniq): 5820205 / 5820205 = 100.0%   (90984/90984 unique fns;
 MAIN game-code weighted  :   45150 / 45150 = 100.0%   (INCLUDED in the fleet numbers above since 2026-07-22 — roadmap §1 metrics contract; build-derived sig (make sig-main) dated 2026-12-28; boundaries INDEPENDENTLY VERIFIED since P31 S77 — `make sig-main-oracle` + `make audit-corpus`: 0 phantom, 0 truncated, 0 pad-tail)
   (fleet EXCLUDING main, for continuity with pre-2026-07-22 readings: 13446963 / 13446963 = 100.0%)
 
-FLEET REAL substantive   : 350543   (of which dedup-shared 333386 via 3160 groups / 345240 instances)
+FLEET REAL substantive   : 350543   (of which dedup-shared 333386 via 3163 groups / 345240 instances)
 FLEET LINKED PsyQ objs   :   1256
 FLEET NON_MATCHING       :      0   (0 in any default build — G4)
 FLEET INCLUDE_ASM stubs  :      0
