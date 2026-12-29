@@ -24,6 +24,8 @@ What it is for: type a region's open sources all at once, judge them away from t
    `--show` it changes, judges, and puts everything back unless all objects hold. `--sub OLD NEW`, or `re:<regex>`; write the end form.
 8. What is left: `T kept --work W --census W/now --replay SPEC --tag "P3.45 T23.c1" --out W/rows` (SPEC: `tools/type_wave/kept.py` header). A
    spelling that holds refuses the row; a compile error is no attempt. `T open ... --out W/open.tsv` gives the region's sites by end.
+   End `address` = the pointer casts the census has no typeable row for, read from the text: `untypeable ..`, `address` (`(T *)(p + k)`),
+   `paren` (`*((T *) (e))`, which the census does not count at all) and `plain`. A `--later` line (source prefix, reason) fills their `why`.
 9. `T gates --work W` until GREEN, with `T kept --work W --reback` for macro sites whose base changed. `T apply --work W --patch W/wave.patch` (everything since `tree`).
    In the repo: `git apply`, then `tools/scratch_cmp.py`, R22 and the full gates, as for every landing.
 

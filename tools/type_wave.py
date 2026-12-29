@@ -18,7 +18,7 @@ attempts before a KEPT row (C0745). Nothing here writes the repo: a wave lands a
     kept    --work W --census D --replay SPEC --tag TAG --out ROWS     KEPT rows, only where two spellings compile and DIFF today
     kept    --work W --reback [--causes TSV] [--write]                 KEPT macro sites whose base was retyped get their row again
     gates   --work W [--census D]                   the cheap gates on the private tree | its signature and cast-source census -> D
-    open    --work W --census D --region R... --out OUT [--later TSV]  cast sites by region, source and end (KEPT, REINTERP, later, open)
+    open    --work W --census D --region R... --out OUT [--later TSV]  cast sites by region, source and end (KEPT, REINTERP, later, open, address)
     selftest --work W [--proof KEYS REV]            controls on a tree of a landed commit's parent | a landed plan's texts compared with REV
 
 Key lists: `file:function:variable<TAB>--type T[<TAB>hand]`. @FILE arguments are lists of files. rc 1: a DIFF, an ERR, a NEW, a red gate."""

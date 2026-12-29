@@ -228,6 +228,14 @@ def run(w, a):
     check("apply --settle: the text stays and is in the patch", c.read(w, F) != base and c.changed(w) == [F], c.changed(w))
     opensites.run(w, d, ["r"], out + ".open")
     check("open: the site is listed as open", open(out + ".open").read().split("\n")[1].split("\t")[0] == "open")
+    # T23.c14: what the census has no row for, in the text: an address, a dereference in parentheses, a plain cast; a listed site, a comment, a prototype: none
+    t = ("void f(void *a, s32 b) {\n    g((SVECTOR *)((s32)a + 0x10));\n    *((s16 *) (b + 2)) = 0;\n    h((void *)b, sizeof(s32 *));\n"
+         "    *(s16 *)((u8 *)a + 0x1A) = 0;    /* (s32 *)a */\n    return (u8 *)a;\n}\n")
+    c.write(w, F, t)
+    got = sorted((k[2], k[1], k[0].split(":", 1)[1], v[0].split(":")[1]) for k, v in opensites.address(w, [F], {(f"{F}:5", "s16 *"): 1}).items())
+    check("open: address casts, `*((T *) (e))` and plain casts are listed, a site of the census is not", got == [
+        ("address", "SVECTOR *", "f:((s32)a + 0x10)", "2"), ("paren", "s16 *", "f:(b + 2)", "3"), ("plain", "u8 *", "f:a", "5"), ("plain", "void *", "f:b", "4")], got)
+    c.restore(w)
     print("selftest " + ("OK" if not bad else f"FAIL: {len(bad)}"))
     return 1 if bad else 0
 
