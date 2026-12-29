@@ -85,7 +85,6 @@ extern int func_800D0F8C(int a0);
 
 extern s16 guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
 extern s32 D_80115134;
-extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 extern u8 *D_801E3D58;
 extern u8 *D_801E7774[];
 extern u8  D_801E92E0[];

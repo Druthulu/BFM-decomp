@@ -16,7 +16,6 @@ extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
 extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 extern s16 D_8011514C;
 extern s16 D_8011514E;
-extern MenuPanelRowCol guess_g_MenuPanelSizes[];   /* macro-canonical (§8e) */ // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 
 extern s32 guess_TestGameFlag(s32 arg);
 extern s16 guess_GetMenuPanelCursorIndex(s16 a0);

@@ -220,8 +220,6 @@ void func_8017D3F4(void) {
 
 void func_8017D47C(void) {
     extern s16 guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
-    extern MenuPanelRowCol guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
-    extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 
     /* COMPONENT_REF -> unconditional MEM_IN_STRUCT_P on the base store, so the
        fixed-address D_80115126 load may hoist above it (sched.c true_dependence
@@ -743,7 +741,6 @@ void func_8017DEF0(void) {
              /* 0x14 stride */
 
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
-    extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 
     extern s32  func_80137D08(s32, void *, s16);
     extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);

@@ -162,7 +162,6 @@ s32 func_80188E1C(s32 param_1, s32 param_2) {
 extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
 
 SPRT *func_80189214(SPRT *p, DVECTOR *pos, s16 idx, Unkstruct_8018893C *box, s32 color) {
-    extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
     s32 rows = D_80115138[idx];
     s16 row;

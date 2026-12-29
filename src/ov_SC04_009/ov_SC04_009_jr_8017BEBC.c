@@ -241,9 +241,6 @@ void func_8017D5E4(void *param_1)
     (*(u16 *)((s32)((Unkstruct_801202A0 *)param_1)->unk64 + 0xFE))--;
 }
 
-
-extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, void *a1);
-
 void func_8017D638(void *a0)
 {
 

@@ -576,7 +576,6 @@ void func_80187EA0(void) {
     extern Panel_S40_8018B238_80187EA0 *D_80115134;
     extern s16                 D_801E23EC;
     extern u16                 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
-    extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);
     Panel_S40_8018B238_80187EA0 *w;
     s32 *ot;
@@ -765,7 +764,6 @@ s32 *func_801880E0(s32 *ot, Panel_8017E978_801880E0 *w0, s16 idx) {
 
 s32 func_801882AC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
 
-    extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     extern s32 D_8010EDE8[];
     extern s32 D_8010F468[];
 

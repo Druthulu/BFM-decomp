@@ -89,8 +89,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 #include "../shared/ov/func_80141874.h"
 
-extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
-
 extern s32  guess_TestGameFlag(s32 a0);
 
 #include "../shared/ov/func_801418F8.h"

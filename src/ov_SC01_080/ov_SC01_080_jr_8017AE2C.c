@@ -3222,8 +3222,6 @@ void func_80182990(s32 arg0) {
     }
 }
 
-extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, void *a1);
-
 void func_80182A00(void *a0) {
     s32 v0;
 

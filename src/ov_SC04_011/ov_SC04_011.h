@@ -33,7 +33,6 @@ extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPane
 extern s16 D_80115124;
 extern s16 guess_g_MenuExitRequest; // Names ledger: config/names.tsv guess_g_MenuExitRequest
 extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
-extern MenuPanelRowCol guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
 extern s16 D_8011514E;
 extern u16 D_8011515C;
 extern u16 D_8011515E;
@@ -47,6 +46,7 @@ extern struct S8013A4C4 D_8011DA80[2];
 extern void *D_8011DB24;
 extern s16 D_8011DB30;
 extern s16 D_8011F9C8;
+extern Ent_80164930_80164930 D_8011F9D0[];
 extern s16 D_80126942;
 extern s16 D_80126944;
 extern u8 D_8012694C[];
@@ -477,6 +477,7 @@ extern s32 D_801EFEF4[];
 extern u8 D_801EFF20[];
 extern Unkstruct_80180CD4 D_801F0020[];
 extern Unkstruct_80180CD4 D_801F00A0[];
+extern Unkstruct_8018B1B4 D_801F00C0[];
 extern s16 D_801F00C6[];
 extern s16 D_801F01C0;
 extern s16 D_801F01C4;
@@ -507,14 +508,12 @@ extern void guess_ZeroMemory(void *, s32);
 extern void func_8001739C(void *);
 extern s32 guess_RequestResourceLoad(s32, s32, s32, s32, s32);
 extern void func_8001C1E4(Unkstruct_8001C9D0 *, s32);
-extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *, void *);
 extern void func_8002AC00(s32);
 extern s32 VectorNormalSS(void *, void *);
 extern void ApplyMatrixSV(void *, void *, void *);
 extern s32 func_800491EC(void);
 extern void RotTransSV(void *, void *, void *);
 extern s32 RotTransPers4(void *, void *, void *, void *, void *, void *, void *, void *, s32 *, s32 *);
-extern MATRIX *RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void RotMatrixX(s32, void *);
 extern void GsInitCoordinate2(s32, void *);
 extern void func_80052E38(MATRIX2 *);

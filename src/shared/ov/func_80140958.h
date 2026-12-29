@@ -2,7 +2,6 @@
 /* draws the menu panels first..end-1, and on the fourth panel its scroll arrows */
 Sp_80175DA8 *func_80140958(Sp_80175DA8 *packet, s16 first, s16 end)
 {
-    extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     extern s16 D_8011514E;
     Prim4 *prims;
     s16 line;

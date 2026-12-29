@@ -11,8 +11,6 @@ extern s32 guess_TestGameFlag(s32);
 extern int func_80137D08(int arg0, int arg1, short arg2);
 extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 
-extern MenuPanelRowCol guess_g_MenuPanelSizes[];   /* macro-canonical (§8e) */ // Names ledger: config/names.tsv guess_g_MenuPanelSizes
-
 extern s32 guess_TestGameFlag(s32 arg);
 
 #include "../shared/ov/func_8013F350.h"

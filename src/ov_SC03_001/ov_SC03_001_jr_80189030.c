@@ -13,7 +13,6 @@ void func_80189030(void) {
 
     extern s16 guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
     extern s32 D_80115134;
-    extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     extern s32 D_801F0CEC;
     extern s32 D_801F10B0;
     extern s32 D_801EF254[];

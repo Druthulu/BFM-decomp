@@ -1803,8 +1803,6 @@ void func_80185910(SVECTOR *a0, SVECTOR *a1, SVECTOR *a2, SVECTOR *a3)
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, void *a1);
-
 void func_80185B7C(void *a0) {
     s32 v0;
 

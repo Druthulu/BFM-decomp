@@ -11,7 +11,6 @@ extern s32 guess_TestGameFlag(s32);
 extern s16 D_8011514C;
 
 extern s16 D_8011514C;
-extern MenuPanelRowCol guess_g_MenuPanelSizes[];   /* macro-canonical (§8e) */ // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 
 extern s32 guess_TestGameFlag(s32 arg);
 

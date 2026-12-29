@@ -21,7 +21,6 @@ extern void *memcpy(void *dst, const void *src, u32 n);
 extern s32 D_80127098;
 extern s32 D_80127094;
 extern s32 D_80127090;
-extern Ent_80164930_80164930 D_8011F9D0[];
 extern s32 D_80127090;
 extern s32 D_80127094;
 extern s32 D_80127098;

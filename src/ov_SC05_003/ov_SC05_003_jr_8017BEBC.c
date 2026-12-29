@@ -1667,8 +1667,6 @@ void func_80180F44(void)
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, void *a1);
-
 void func_8018105C(void *param_1)
 {
     s32 v0;

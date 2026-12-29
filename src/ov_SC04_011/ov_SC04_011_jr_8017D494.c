@@ -7858,7 +7858,6 @@ void func_8018B1B4(s32 arg0) {
 
     extern s16 D_80194B6A[];
     extern Blk4_8018B1B4 D_801ED994;
-    extern Unkstruct_8018B1B4 D_801F00C0[];
 
     s32 n;
     s32 i;
@@ -7979,7 +7978,6 @@ void func_8018B1B4(s32 arg0) {
 
 /* spelled exactly as in func_8018B1B4's draft (same TU, same symbols) */
 extern s16 D_80194B6A;
-extern Unkstruct_8018B1B4 D_801F00C0[];
 /* touched by no other draft in this TU */
 
 void func_8018B2F8(s32 *arg0, s32 arg1)

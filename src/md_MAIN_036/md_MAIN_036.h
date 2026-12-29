@@ -27,8 +27,6 @@ extern s16 D_800CC138;
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 
 extern void func_80015954(SVECTOR *, s32 *);
-extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *, void *);
-extern MATRIX *RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void func_800CAEE0(Unkstruct_80126B58 *);
 extern void func_800CB5A8(Ent_80164930_80164930 *);
 extern void guess_FreeObjectAndSubObject_14(Ent_80164930_80164930 *);

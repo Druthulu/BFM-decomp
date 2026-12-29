@@ -13,7 +13,6 @@ extern u16 D_801270C0;
 extern void *memcpy(void *, const void *, u32);
 extern void *func_8005C324(int dst, int src, int n) __asm__("memcpy"); /* Phase-24: 0x8005C324 is named memcpy for overlays (whale needs it); keep the non-builtin C name here (else built-in codegen), emit via asm-label */
 extern s16 D_8011514C;
-extern MenuPanelRowCol guess_g_MenuPanelSizes[];   /* macro-canonical (§8e) */ // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 extern s32 guess_TestGameFlag(s32 arg);
 
 #include "common.h"
@@ -89,8 +88,6 @@ extern s32 guess_TestGameFlag(s32 arg);
 #include "../shared/ov/func_801417F8.h"
 
 #include "../shared/ov/func_80141874.h"
-
-extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 
 extern s32  guess_TestGameFlag(s32 a0);
 

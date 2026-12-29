@@ -1,5 +1,4 @@
 /* func_8012C890: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
-extern s16 D_801270C4[];
 s32 func_8012C890(s32 a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2) {
     struct S8012C658 *src = (u8 *)a0;
     Unkstruct_801202A0 *dst = a1;

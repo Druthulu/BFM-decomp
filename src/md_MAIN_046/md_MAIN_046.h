@@ -20,7 +20,6 @@ extern s16 D_800CE8D4;
 extern s32 func_80012ABC(s32, s32, s32);
 extern void func_80015954(SVECTOR *, s32 *);
 extern void ApplyMatrixSV(void *, void *, void *);
-extern MATRIX *RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void func_800CCCF4(Unkstruct_80126B58 *);
 extern void func_800CCD50(Unkstruct_80126B58 *);
 extern void func_800CCDB0(Unkstruct_80126B58 *);

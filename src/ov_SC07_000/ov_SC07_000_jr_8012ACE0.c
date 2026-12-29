@@ -157,8 +157,6 @@ extern void *memcpy(void *, const void *, u32);
 //   schedules store-before-sll, no extra `move`). count is s16 so `count==0` -> `sll 16;bnez`.
 //   else-block obj must be a BLOCK-LOCAL (gcc then picks $a1, not the shared if-branch $a0).
 
-extern s16 D_801270C4[];
-
 #include "../shared/ov/func_8012C890.h"
 
 

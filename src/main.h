@@ -31,7 +31,6 @@ extern void func_8002AC00(s32);
 extern int func_80043830(int, u8 *, u8 *);
 extern void ApplyMatrixSV(void *, void *, void *);
 extern s32 RotTransPers4(void *, void *, void *, void *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *);
-extern MATRIX *RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void GsInitCoordinate2(s32, void *);
 extern void func_80052E38(MATRIX *);
 extern void func_800547D8(COORD2_8001EFE0 *, void *);

@@ -20,7 +20,6 @@ extern s32 D_800CB73C;
 extern s32 D_800CB95C;
 
 extern void guess_ZeroMemory(void *, s32);
-extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *, void *);
 extern void func_800CAF4C(Unkstruct_80126B58 *);
 extern void guess_FreeObjectAndSubObject_4(Ent_80164930_80164930 *);
 extern void func_800CB378(s32);

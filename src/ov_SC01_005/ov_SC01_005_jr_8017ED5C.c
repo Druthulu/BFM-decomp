@@ -73,10 +73,7 @@ extern s32 guess_TestGameFlag(s32);
 /* func_8017EFA8: HUD "gauge box" primitive emitter: the cursor sprite of menu panel idx and,
  * on a long list, the blinking scroll arrows above and below it.  Returns the next free packet. */
 
-extern MenuPanelRowCol guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
-
 SPRT *func_8017EFA8(SPRT *p, DVECTOR *pos, s16 idx, Unkstruct_8018893C *box, s32 color) {
-    extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     s32 rows = D_80115138[idx];
     s16 row;
     s16 i;

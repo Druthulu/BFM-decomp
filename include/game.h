@@ -1112,9 +1112,11 @@ extern u8 guess_g_MenuPanelScrollTops[]; // Names ledger: config/names.tsv guess
 extern u8 D_80115141;
 extern u8 D_80115142;
 extern u8 D_80115143;
+extern MenuPanelRowCol guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
 extern u8 D_80115149[];
 extern u8 D_8011514D;
 extern s16 D_80115152;
+extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 extern u8 D_80115159[];
 extern s16 D_8011515A;
 extern u16 D_80115162;
@@ -1394,6 +1396,7 @@ extern u16 D_801270B4;
 extern s32 D_801270B8;
 extern s32 D_801270BC;
 extern s16 D_801270C2;
+extern s16 D_801270C4[];
 extern u8 D_801270C6;
 extern u8 D_801270C7;
 extern s32 D_801270D0;
@@ -1676,6 +1679,7 @@ extern void func_8001C320(Unkstruct_8001C9D0 *, s32 *);
 extern void func_8001C810(Unkstruct_8001C9D0 *, s32 *);
 extern void func_8001C924(Unkstruct_8001C9D0 *, s32 *);
 extern void func_8001C9D0(Unkstruct_8001C9D0 *);
+extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *, void *);
 extern void func_8001CA88(s32, s32);
 extern void func_8001CB00(Unkstruct_800B5BD8 *, void *, s32, s32);
 extern void func_8001CB6C(Unkstruct_800B5BD8 *, s32, s32, s32);
@@ -2129,6 +2133,7 @@ extern s32 func_800495EC(s32, s32, s32);
 extern s32 RotNclip4(s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *);
 extern void func_8004978C(s16 *, void *);
 extern MATRIX *RotMatrixYXZ(SVECTOR *, MATRIX *);
+extern MATRIX *RotMatrixZYX(SVECTOR *, MATRIX *);
 extern MATRIX *RotMatrixY(s32, MATRIX *);
 extern MATRIX *RotMatrixZ(s32, MATRIX *);
 extern void *GsPrstF3NL(s32, s32, s32, s32, s32, s32, s32);

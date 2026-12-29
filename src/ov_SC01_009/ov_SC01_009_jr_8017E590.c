@@ -159,8 +159,6 @@ s32 func_8017E590(s32 param_1, s32 param_2) {
  * on a long list, the blinking scroll arrows above and below it.  Returns the next free packet. */
 
 SPRT *func_8017E7DC(SPRT *p, DVECTOR *pos, s16 idx, Unkstruct_8018893C *box, s32 color) {
-    extern MenuPanelRowCol guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
-    extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     s32 rows = D_80115138[idx];
     s16 row;
     s16 i;

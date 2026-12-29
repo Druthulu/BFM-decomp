@@ -14,8 +14,6 @@ extern void ApplyMatrixSV(void *, void *, void *);
 extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 
-extern MenuPanelRowCol guess_g_MenuPanelSizes[];   /* macro-canonical redecl (§8e) */ // Names ledger: config/names.tsv guess_g_MenuPanelSizes
-
 extern s32 guess_TestGameFlag(s32 arg);
 
 #include "../shared/ov/func_8013F350.h"

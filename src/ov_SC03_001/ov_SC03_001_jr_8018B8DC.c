@@ -172,7 +172,6 @@ s32 func_8018B8DC(s32 param_1, s32 param_2) {
  * produces the target's per-use `sll/sra 16` off the raw $a2 kept in $s4. */
 
 SPRT *func_8018BCD4(SPRT *p, DVECTOR *pos, s16 idx, Unkstruct_8018893C *box, s32 color) {
-    extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
     s32 rows = D_80115138[idx];
     s16 row;

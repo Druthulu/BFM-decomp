@@ -254,7 +254,6 @@ void func_8017DA00(void *a0) {
 
 void func_8017DA3C(s32 param_1)
 {
-    extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, void *a1);
 
     s32 pad[4];
 

@@ -11,7 +11,6 @@ extern s16 guess_g_MenuTransitionTimer[0]; // Names ledger: config/names.tsv gue
 extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 extern s32 guess_g_MenuHelpText[]; // Names ledger: config/names.tsv guess_g_MenuHelpText
 extern Unkstruct_8017C120 *D_80115134;
-extern MenuPanelRowCol guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 extern s32 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
 extern void *D_8011DB24;
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
@@ -104,7 +103,6 @@ extern s32 func_80012ABC(s32, s32, s32);
 extern void guess_ZeroMemory(void *, s32);
 extern s32 guess_RequestResourceLoad(s32, s32, s32, s32, s32);
 extern s32 guess_TestGameFlag(u32);
-extern MATRIX *RotMatrixZYX(SVECTOR *, MATRIX *);
 extern u32 *func_800D2650(Unkstruct_8017DD28 *, u8 *, s16, s16, s32, u32);
 extern u8 *func_800D27DC(u32, POLY_FT4 *, u16 *, s16, u16);
 extern u32 *func_800D29F8(s16, u32 *, u16 *, s16, u16);

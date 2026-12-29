@@ -1147,9 +1147,6 @@ void func_801864E4(int a0) {
         }
     }
 
-
-extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, void *a1);
-
 void func_80186624(s32 param_1)
 {
     s32 v0;
@@ -1177,9 +1174,6 @@ void func_80186624(s32 param_1)
         CAST_ALIAS(s16, param_1, 0xE) = -0x40;
     }
 }
-
-
-extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, void *a1);
 
 void func_8018672C(s32 param_1)
 {
@@ -1613,8 +1607,6 @@ void func_8018738C(s32 a0) {
 
 #include "common.h"
 
-extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, void *a1);
-
 void func_80187438(s32 param_1)
 {
     s32 v0;
@@ -1650,8 +1642,6 @@ void func_801874DC(void *param_1) {
 
 
 #include "common.h"
-
-extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, void *a1);
 
 void func_80187540(s32 param_1)
 {

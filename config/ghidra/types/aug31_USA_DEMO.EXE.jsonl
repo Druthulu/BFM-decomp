@@ -191,6 +191,8 @@
 {"k":"type","kind":"typedef","path":"/bfm/MTX_80020248","base":"/bfm/MATRIX"}
 {"k":"type","kind":"typedef","path":"/bfm/MT_EA14","base":"/bfm/MATRIX"}
 {"k":"type","kind":"typedef","path":"/bfm/MX221A8","base":"/bfm/MATRIX"}
+{"k":"type","kind":"union","path":"/bfm/MenuPanelRowCol","size":2,"packed":false,"fields":[{"len":2,"name":"b","type":"/bfm/MenuPanelRowCol__b","comment":null},{"len":2,"name":"h","type":"/bfm/s16","comment":null}]}
+{"k":"type","kind":"struct","path":"/bfm/MenuPanelRowCol__b","size":2,"packed":false,"fields":[{"off":0,"len":1,"name":"row","type":"/bfm/u8","comment":null},{"off":1,"len":1,"name":"col","type":"/bfm/u8","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/MtxDA34","base":"/bfm/MATRIX"}
 {"k":"type","kind":"typedef","path":"/bfm/Mtx_80021D38","base":"/bfm/MATRIX"}
 {"k":"type","kind":"union","path":"/bfm/OBJ598","size":8,"packed":false,"fields":[{"len":8,"name":"f","type":"/bfm/OBJ598__f","comment":null},{"len":4,"name":"w","type":"/bfm/u32","comment":null}]}

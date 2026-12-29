@@ -161,8 +161,6 @@ extern s16 D_8011514C; extern u8 aD8011514C_b __asm__("D_8011514C");
 // @class: schedule
 // @unstuck(P36): none — MATCH expected; CAE4 block fallthrough, AD50 block goto-tail
 
-extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, void *a1);
-
 #include "../shared/ov/func_80142608.h"
 
 
@@ -261,8 +259,6 @@ extern u16 D_801270C0;
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (combined store-assign `*(p)=v0=call()` keeps test/store on $v0, copy to $s0 for the else)
 
-extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, void *a1);
-
 #include "../shared/ov/func_80142DC4.h"
 
 
@@ -271,16 +267,12 @@ extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, void *a1);
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH
 
-extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, void *a1);
-
 #include "../shared/ov/func_80142E38.h"
 
 
 
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH
-
-extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, void *a1);
 
 #include "../shared/ov/func_80142EC0.h"
 
@@ -294,8 +286,6 @@ extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, void *a1);
 // @unstuck(P36): none — MATCH (38 ins). $16=param pin; explicit $17 copy of the call result
 //         survives across guess_InitModelObjectKind3 while $v0 serves the pre-call store/test;
 //         store BEFORE the s1 copy so the store keeps $v0 (not the saved copy).
-
-extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, void *a1);
 
 #include "../shared/ov/func_8014305C.h"
 
@@ -442,7 +432,6 @@ extern void *memcpy(void *, const void *, u32);
 
 // @class: struct
 // @unstuck(P36): none — MATCH (65 ins, match_one). Levers: uVar2/$2 + addr/$3 pins; split (uVar2&0xFFFFFFF) into addr then (addr|0x80000000)+8 deref; %hi/%lo of 0x80000008 via plain 0x80000000+8 (match_one masks the target's D_80000008 reloc, real bytes identical); v1/3 magic-divide; gv+fv reassoc (field-0x30 in own temp) loads field first
-extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, void *a1);
 
 #include "../shared/ov/func_8014477C.h"
 
