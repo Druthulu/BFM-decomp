@@ -14,14 +14,14 @@ Attempt: 1   Agent: pa-expert   Ctx at handoff: threshold   Base of the task: 76
 
 ## In flight
 - c15 (brief .run/3.45/t23/c15/brief.md): cleans c14's patch of silent conversions, applies the audit, lands it alone, writes c15/left.tsv (what is left by source). Tree .run/3.45/t23/c14/wt.
-- b2: blind audit of 69 guessed types -> .run/3.45/t23/audit2/b2.out.tsv. b1 is in: 55 of 66 agree, 11 differ; rulings sent to c15 (103 item record, 97 Unkstruct_8012956C, 32/39/49 tagged words stay integers, 43/44/50 SVECTOR, 105 Trail).
+- Audit 2 complete, .run/3.45/t23/audit2/b1.out.tsv, b2.out.tsv: 117 of 135 scripted types agree, 18 differ (b1 11, b2 7). Rulings for all 18 sent to c15; wrong ones: 101 and 103 (Ent_80164930_80164930, not the player), 54/98/104 (s32 offsets, no pointers), 97 (Unkstruct_8012956C), 8 (Unkstruct_800B5BD8); 32/39/49 tagged words stay integers; 58 a mixed packet cursor. Tables go to docs/evidence/3.45/t23/ as type-audit-2.tsv (not copied yet)
 - Compare: `/usr/bin/python3 .run/3.45/t23/p3/cmp2.py b1|b2` (ours: p3/audit2_key.tsv).
 
 ## Hypotheses rejected
 - "`open --region shared` shows everything left": it hid `untypeable` and address casts, about 1,950 pointer casts in the text of our shared bodies (c14).
 - "The LINKED list is unchanged, so nothing linked-only is new": 141 objects of func_8016BBE0 (C0772).
 - "The cast count fell without more warnings, so the drops are right" (c14's auto.py): int members went silently to pointer parameters, e.g. `guess_ZeroMemory(a0->unk10.s, 0x38)`.
-- "Script-guessed types can be sampled": the hand-read ones agreed 60 of 60, the scripted ones 55 of 66: audit those in full.
+- "Script-guessed types can be sampled": the hand-read ones agreed 60 of 60, the scripted ones 117 of 135: audit those in full.
 
 ## Current hypothesis
 Most of the casts left hang on a few untyped globals and return types (list in logs/T23.c14.progress.md, Next 2 and 3). Typing those with fleet-wide evidence should remove most; the rest gets a missing record arm or an honest recorded reason. c15/left.tsv, sorted by source, would confirm it.
