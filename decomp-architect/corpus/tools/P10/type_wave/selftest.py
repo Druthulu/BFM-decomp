@@ -245,8 +245,51 @@ def run(w, a):
         ("address", "SVECTOR *", "f:((s32)a + 0x10)", "2"), ("paren", "s16 *", "f:(b + 2)", "3"), ("plain", "u8 *", "f:a", "5"), ("plain", "void *", "f:b", "4")], got)
     c.restore(w)
     conversions(w, check)
+    idle_casts(w, check)
     print("selftest " + ("OK" if not bad else f"FAIL: {len(bad)}"))
     return 1 if bad else 0
+
+
+def idle_casts(w, check):
+    """T24.c6: `idle` on a small root: what goes, what stays and why, a conversion put back"""
+    from . import idle, silent
+    top = w.dir / "idle"
+    shutil.rmtree(top, ignore_errors=True)
+    head = ("typedef int s32; typedef signed char s8; typedef unsigned char u8; typedef struct { s32 a; s32 b; } T; typedef struct { s32 c; } R;\ntypedef T Same; extern void (*table[])(void);\n"
+            "void t(T *); void v(void *); void w(void *, s32); void old(); void cb(void (*)(T *)); void r(R *); void me(T *); void b(u8 *); s32 i(s32);\n"
+            "#define AT(p, k) (*(s32 *)((p) + (k)))\n")
+    goes = [("t((void *)p);", "t(p);"), ("w((u8 *)p, 1);", "w(p, 1);"), ("v((void *)(u8 *)p);", "v(p);"), ("l = (T *)p;", "l = p;"),
+            ("if (l == (T *)p) t(l);", "if (l == p) t(l);"), ("return (T *)(p + 1);", "return p + 1;"), ("t(((s32 *)p));", "t(p);"),
+            ("cb((void (*)(T *))me);", "cb(me);"), ("if (m) p->n[1] = (T *)p;", "if (m) p->n[1] = p;"), ("t((void *)same);", "t(same);"),
+            ("t((void *)((u8 *)p));", "t(p);"), ("v((void *)&table);", "v(&table);")]
+    stays = [("v((u8 *)p + 4);", "arithmetic"), ("m = *(s8 *)q;", "read or called"), ("m = ((R *)p)->c;", "read or called"), ("m = ((s8 *)q)[1];", "read or called"),
+             ("v((void *)m);", "from an int"), ("r((void *)p);", "two record types"), ("v((R *)p);", "two record types"), ("r((void *)(u8 *)p);", "two record types"), ("old((void *)p);", "no prototype"),
+             ("m = AT((u8 *)p, 4);", "argument of a macro"), ("m = i((s32)(u8 *)p);", "under another cast"), ("m = *(u8 *)q;", "read or called"),
+             ("cb((void (*)(T *))other);", "converts"), ("v((void *)me);", "converts"), ("l = (T *)q;", "converts"), ("v((void *)cq);", "back")]
+    head = head.replace("s32 b; } T;", "s32 b; void *n[2]; } T;")
+    body = lambda lines: "void other(R *);\nT *f(T *p, s32 m, u8 *q, Same *same, const u8 *cq) {\n T *l;\n" + "".join(f" {x}\n" for x in lines) + "}\n"
+    c.put(top / "include/t.h", head)
+    c.put(top / "src/ov_X/a.c", '#include "t.h"\n#include "b.h"\n')
+    c.put(top / "src/ov_X/b.h", body([a for a, _ in goes] + [a for a, _ in stays]))
+    f, via, gone = "src/ov_X/b.h", {"src/ov_X/b.h": "src/ov_X/a.c"}, []
+    write = lambda g, t: c.put(top / g, t)
+    was = {f: (top / f).read_text()}
+    before = silent.scan(str(top), idle.readers(top, [f]), 1, "files-before")
+    went, _ = idle.drop_idle(top, [f], via, 1, write)
+    idle.check_silent(top, went, was, before, 1, write, gone)
+    now = (top / f).read_text().split("\n")[3:]
+    for (a, b), got in zip(goes, now):
+        check(f"idle: `{a}` goes", got.strip() == b, got)
+    for (a, why), got in zip(stays, now[len(goes):]):
+        check(f"idle: `{a}` stays", got.strip() == a, got)
+    left = idle.drop_idle(top, [f], via, 1, write, {f: set(range(99))})[1][f]
+    why = {x.line: x.why for x in reversed(left)}                         # of two casts on a line the first
+    first = len(goes) + 4
+    under = {n: x.why for n, x in ((x.line, x) for x in left)}
+    got = [(under if "under" in w8 else why).get(first + n, "-") or "back" for n, (_, w8) in enumerate(stays)]
+    check("idle: each names why it stays", got == [w8 for _, w8 in stays], got)
+    check("idle: the conversion put back is const's", len(gone) == 1 and "const" in gone[0][0], gone)
+    shutil.rmtree(top)
 
 
 def conversions(w, check):

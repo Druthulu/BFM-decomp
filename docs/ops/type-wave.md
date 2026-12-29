@@ -34,6 +34,8 @@ What it is for: type a region's open sources all at once, judge them away from t
    A record member the wave renamed is another expression, so its old conversion shows as NEW: read the row. "errors .. the base has not" are read too.
    `T casts --work W --out W/casts.tsv` (or `--repo`; seconds): every pointer cast in the text of the shared bodies, `--region R` for others, with type to
    and type from, `*((T *) (e))` included. `open` says how a cast ends, `casts` what it casts.
+   `T idle --work W --region R --out W/idle --judge` (about 2 min for three stages) after every typing step: takes away the pointer casts that change
+   nothing. See "Idle casts".
 10. `T gates --work W` until GREEN, with `T kept --work W --reback` for macro sites whose base changed. `T apply --work W --patch W/wave.patch` (everything since `tree`).
     In the repo: `git apply`, then `tools/scratch_cmp.py`, R22 and the full gates, as for every landing.
 
@@ -60,6 +62,19 @@ commands, allocators and frees, along every call and static table that still car
 - "free of its own a0 .." paths are read upwards: a function that frees its a0 as a small object owns one, and so does the dispatcher that runs it.
 - A record made for one kind only (`Ent_8017BFE0_*`) is listed as wrong too: whether it stays is a judgement. `T owner --planted` checks the rules.
 
+## Idle casts (3.45 T24)
+`plan` types sources, `respell` makes members; `idle` removes the `(void *)a0` that is left where a0's own type fits. A cast goes when its operand has the
+cast's type already, or when its place (argument of a prototyped callee, assignment target, return, comparison partner) has the operand's type or is a
+`void *` and the operand a data pointer. Types are host gcc's; casts of casts are judged by the innermost operand. Line numbers never move.
+- Never touched: under `*`, `[]`, `->`, in arithmetic, under another cast, in a macro's argument, to a callee without a prototype, on an int. The same type
+  under a read (`*(u16 *)&buf[2]`) changes nothing and stays too.
+- `W/idle.wrong`: casts between two record types, also through a `void *`: one of the types is wrong. A reader's, never dropped. A typedef that only renames
+  a record is the same type.
+- `W/idle.left`: every other cast with its reason and both types. `from an int` and `converts` name the source to type; run `idle` again after it.
+- It puts a line back when gcc reports a conversion or an error there that it did not before (every .c file that reads the text), and with `--judge` when an
+  object fails; every cast of that line comes back. `silent` and `judge --fleet` still run once over the whole wave.
+- A cast into a `void *` variable goes silently: search `W/idle` for place `assignment`, type `void *`, and type the variable (C0774).
+
 ## Verdicts
 IDENTICAL: same object. LINKED: another object, the same binary, and the object is HEAD's own (section bytes and relocations): the wave did not
 make it so; it never counts as identical, `W/linked.txt` lists it. rc 1 for the rest: DIFF; ERR; NEW: linked-only and not HEAD's object, so this
@@ -77,4 +92,4 @@ all 4,469 files byte for byte as that commit (`T selftest --work W --proof KEYS 
 - A type that fits every read can still be the wrong kind: sample and read the code (C0737).
 - `global` compares no meaning: `CAST_*(T, p, k)` scales k by p's type, and only a use on another line of the same change shows it as a DIFF.
 
-Cookbook: C0729, C0735, C0737-C0739, C0743-C0747.
+Cookbook: C0729, C0735, C0737-C0739, C0743-C0747, C0774.

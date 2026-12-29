@@ -21,6 +21,7 @@ attempts before a KEPT row (C0745). Nothing here writes the repo: a wave lands a
     open    --work W --census D --region R... --out OUT [--later TSV]  cast sites by region, source and end (KEPT, REINTERP, later, open, address)
     silent  --work W [--base DIR | --rev REV] --out OUT                conversions without a cast that the base (WORK/base) has not; rc 1 in shared code
     casts   --work W | --repo [--region R...] --out OUT                every pointer cast in the text (default: the shared bodies), type to and type from
+    idle    --work W --region R... --out OUT [--judge]     takes away the pointer casts that change nothing; OUT.left: why each other one stays
     owner   [--work W] --region R... --out OUT [--check [KEYS]] | --planted    the object pool of a first argument, proven from the game's own handler
                                                     tables; --check: declared records (of KEYS, or of the texts) that a proven owner contradicts, rc 1
     selftest --work W [--proof KEYS REV]            controls on a tree of a landed commit's parent | a landed plan's texts compared with REV
@@ -115,6 +116,10 @@ def parser():
     p = cmd("casts", repo=True)
     p.add_argument("--region", nargs="+", default=["shared"])
     p.add_argument("--out", required=True)
+    p = cmd("idle")
+    p.add_argument("--region", nargs="+", required=True)
+    p.add_argument("--out", required=True)
+    p.add_argument("--judge", action="store_true")
     p = sub.add_parser("owner")
     p.add_argument("--work", help="read WORK/wt's sources (never written); without it the repo's")
     p.add_argument("--region", nargs="+")
@@ -192,6 +197,9 @@ def main(argv=None):
     if a.cmd == "casts":
         from type_wave import casts
         return casts.run(w.tree, a.region, a.out, a.j)
+    if a.cmd == "idle":
+        from type_wave import idle
+        return idle.run(w, a.region, a.out, a.judge, a.j)
     from type_wave import selftest
     return selftest.run(w, a)
 

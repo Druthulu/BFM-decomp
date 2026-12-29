@@ -17,10 +17,14 @@ INCLUDE = re.compile(r'(?m)^[ \t]*#[ \t]*include[ \t]+"([^"\n]+)".*$')
 HEAD = "file\tline\tcolumn\tto\tfrom\twhat is cast\ttext\n"
 
 
+def blank(text):
+    """the text at the same offsets without what is no code: comments, strings, preprocessor lines"""
+    return TEXT.sub(lambda m: re.sub(r"[^\n]", " ", m[0]) if m[0][0] != '"' else '"' + "." * (len(m[0]) - 2) + '"', text)
+
+
 def sites(text):
     """[(start, start of the operand, its end, type)] of the pointer casts in a text; comments, strings and #define lines are no code"""
-    t = TEXT.sub(lambda m: re.sub(r"[^\n]", " ", m[0]) if m[0][0] != '"' else '"' + "." * (len(m[0]) - 2) + '"', text)
-    out = []
+    t, out = blank(text), []
     for m in CAST.finditer(t):
         before = t[max(0, m.start() - 200):m.start()].rstrip()
         if not re.search(r"\w$", before) or re.search(r"\b(return|case|else|do)$", before):          # else a prototype's or sizeof's parentheses
@@ -28,17 +32,19 @@ def sites(text):
     return out
 
 
-def probed(text, ss):
-    """the text with each operand in a macro that passes a pointer to the operand's type to a function that wants another: gcc then names it"""
+def probed(text, ss, also=None):
+    """the text with each operand in a macro that passes a pointer to the operand's type to a function that wants another: gcc then names it.
+    also: {site: an expression whose type is asked for at that place too}, numbered len(ss) + site"""
+    also = also or {}
     marks = collections.defaultdict(list)
     for i, (_, a, b, _) in enumerate(ss):
-        marks[a].append((1, i, f"__P{i}("))
-        marks[b].append((0, -i, ")"))
+        marks[a].append((1, i, (f"(__P{len(ss) + i}({also[i]}), " if i in also else "") + f"__P{i}("))
+        marks[b].append((0, -i, "))" if i in also else ")"))
     out, last = [], 0
     for k in sorted(marks):
         out += [text[last:k], *(s for *_, s in sorted(marks[k]))]
         last = k
-    pre = "".join(f"struct __n{i}; int __f{i}(struct __n{i} *);\n#define __P{i}(x) (sizeof(__f{i}((__typeof__((0, (x))) *)0)), (x))\n" for i in range(len(ss)))
+    pre = "".join(f"struct __n{i}; int __f{i}(struct __n{i} *);\n#define __P{i}(x) (sizeof(__f{i}((__typeof__((0, (x))) *)0)), (x))\n" for i in [*range(len(ss)), *(len(ss) + k for k in also)])
     return pre + "".join(out) + text[last:]
 
 
@@ -54,15 +60,7 @@ def rows_of(root, f, includer):
     ss = sites(text)
     if not ss:
         return []
-    ty = {}
-    if includer:
-        body = probed(text, ss)
-        if includer != f:                                                 # the header's text in place of its include line
-            t = c.pathlib.Path(root, includer).read_text(errors="surrogateescape")
-            body = INCLUDE.sub(lambda m: "\n" + body + "\n" if f in reach(includer, m[1]) else m[0], t)
-        for m in re.finditer(r"expected 'struct __n(\d+) \*' but argument is of type '([^']*)'", gcc(root, includer, ["-Wincompatible-pointer-types",
-                             "-ftrack-macro-expansion=0", "-fno-diagnostics-show-caret"], body, [os.path.dirname(f)])):
-            ty.setdefault(int(m[1]), pointee(m[2]))
+    ty = types(root, f, includer, text, ss)
     out = []
     for i, (s, a, b, to) in enumerate(ss):
         ls = text.rfind("\n", 0, s) + 1
@@ -70,13 +68,27 @@ def rows_of(root, f, includer):
     return out
 
 
+def types(root, f, includer, text, ss, also=None):
+    """{number in probed(): type} as host gcc names them, f read through one .c file that includes it (f itself when it is one)"""
+    ty = {}
+    if includer:
+        body = probed(text, ss, also)
+        if includer != f:                                                 # the header's text in place of its include line
+            t = c.pathlib.Path(root, includer).read_text(errors="surrogateescape")
+            body = INCLUDE.sub(lambda m: "\n" + body + "\n" if f in reach(includer, m[1]) else m[0], t)
+        for m in re.finditer(r"expected 'struct __n(\d+) \*' but argument is of type '([^']*)'", gcc(root, includer, ["-Wincompatible-pointer-types",
+                             "-ftrack-macro-expansion=0", "-fno-diagnostics-show-caret"], body, [os.path.dirname(f)])):
+            ty.setdefault(int(m[1]), pointee(m[2]))
+    return ty
+
+
 def reach(src, inc):
     """the files an include line of src can mean"""
     return {os.path.normpath(os.path.join(os.path.dirname(src), inc)), os.path.normpath(os.path.join("include", inc))}
 
 
-def run(root, regions, out, jobs):
-    host_gcc()
+def files_of(root, regions):
+    """([files of the regions], {header of them: the smallest .c file that includes it})"""
     sys.path.insert(0, str(root / "tools"))
     import struct_twins as st
     files = [f"{d}/{f}" for d in ("src", "include") for f in c.files_under(root / d) if f.endswith((".c", ".h"))]
@@ -89,6 +101,12 @@ def run(root, regions, out, jobs):
         for m in INCLUDE.finditer((root / f).read_text(errors="surrogateescape")):
             for h in reach(f, m[1]) & heads:
                 via.setdefault(h, f)
+    return mine, via
+
+
+def run(root, regions, out, jobs):
+    host_gcc()
+    mine, via = files_of(root, regions)
     rows = []
     with ThreadPoolExecutor(jobs) as ex:
         for i, r in enumerate(ex.map(lambda f: rows_of(root, f, f if f.endswith(".c") else via.get(f)), mine), 1):
