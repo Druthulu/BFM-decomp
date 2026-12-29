@@ -1,5 +1,5 @@
 # Journal records -- rebuilt by tools/records.py index; one line per outcome
-# filed through: 2026-12-28T20:11:22.223Z
+# filed through: 2026-12-29T02:06:08.724Z
 # id | date | kind | status | topic | first sentence | entry
 R1 | 2026-11-05 | finding | in force | T11 coder routing: DeepSeek cracks, in-house banks | T11 banks run on one in-house coder, with every DeepSeek cracking lane idle until the bank commits. | .claude-state/journal/2026-11-05.md#183347-014r-claude-record
 R2 | 2026-11-05 | finding | in force | DeepSeek learning mode in T11 | DeepSeek's re-entry into learning mode is earned friction, not a PA3 bug. | .claude-state/journal/2026-11-05.md#195407-017r-claude-record
@@ -493,7 +493,7 @@ R489 | 2026-12-25 | decision | in force | README charts for tech debt and dedupe
 R490 | 2026-12-25 | finding | in force | README charts for tech debt and dedupe | The series has no row between P3.45 T5 (2026-11-14) and P3.45 T32 (2026-12-25), so the consolidatio… | .claude-state/journal/2026-12-25.md#132236-025r-claude-record
 R491 | 2026-12-25 | decision | in force | Phase 3.45 T22 typing wave B1 (2026-12-03) | guess_g_BoxHitCenterY and Z may be spelled as .vy and .vz of the one SVECTOR at 0x80126720, though… | .claude-state/journal/2026-12-25.md#132236-025r-claude-record
 R492 | 2026-12-25 | finding | in force | .run/ catch-up deletion after T31 | T31's list is deleted: 27,187 items, 13.66 GB, all inside .run/. | .claude-state/journal/2026-12-25.md#144403-032r-claude-record
-R493 | 2026-12-25 | finding | in force | .run/ catch-up deletion after T31 | What remains large is cache/ (11 GB, rebuildable tool data the tools use; left alone) and T33's own… | .claude-state/journal/2026-12-25.md#144403-032r-claude-record
+R493 | 2026-12-25 | finding | superseded by R636 | .run/ catch-up deletion after T31 | What remains large is cache/ (11 GB, rebuildable tool data the tools use; left alone) and T33's own… | .claude-state/journal/2026-12-25.md#144403-032r-claude-record
 R494 | 2026-12-25 | finding | in force | .run/ catch-up deletion after T31 | T22's leftover patch for the box-hit centre survives the deletion at docs/evidence/3.45/t22/partB.p… | .claude-state/journal/2026-12-25.md#144403-032r-claude-record
 R495 | 2026-12-25 | open | retired by .claude-state/journal/2026-12-25.md#185508-061r-claude-record (the note is sent to the plan; T13's text names only .run/3.45/, no old ledger path) | .run/ catch-up deletion after T31 | T23-T30's `files:` fields still name .run/P37/restruct/ledger.jsonl "until T31 names its home"; tha… | .claude-state/journal/2026-12-25.md#144403-032r-claude-record
 R496 | 2026-12-25 | open | in force | .run/ catch-up deletion after T31 | The two RAM captures in .run/ (ram_save1.bin and ram_savesel.bin, 2.1 MB each, not in dumps/): move… | .claude-state/journal/2026-12-25.md#144403-032r-claude-record
@@ -635,3 +635,11 @@ R631 | 2026-12-28 | finding | in force | Wrong signatures behind the remaining c
 R632 | 2026-12-28 | finding | in force | Wrong signatures behind the remaining compiler tricks (T45) (2026-12-27) | The body of a lever function is cheap to rewrite; a wrong signature costs by its number of callers. | .claude-state/journal/2026-12-28/132656-050r-claude-record.md
 R633 | 2026-12-28 | open | in force | Wrong signatures behind the remaining compiler tricks (T45) (2026-12-27) | 319 functions still cheat; at T39's average of 0.50 dollars each the rewrite costs about 160 dollar… | .claude-state/journal/2026-12-28/132656-050r-claude-record.md
 R634 | 2026-12-28 | decision | in force | Decomp kit and wiki: the lessons from day 1 (2026-12-26) | T12 also teaches two day-1 lessons in the wiki and docs/how-to-ai-decomp/: shared headers declared… | .claude-state/journal/2026-12-28/132656-050r-claude-record.md
+R635 | 2026-12-28 | decision | in force | WSL disk use and cache growth | The WSL disk stays at 75 GB. | .claude-state/journal/2026-12-28/192153-069r-claude-record.md
+R636 | 2026-12-28 | finding | in force | WSL disk use and cache growth | cache/ is 22 GB. | .claude-state/journal/2026-12-28/192153-069r-claude-record.md
+R637 | 2026-12-28 | finding | in force | WSL disk use and cache growth | A type_wave gate tree costs about 6.8 GB because it copies classes.jsonl too; a plain tree costs 0.… | .claude-state/journal/2026-12-28/192153-069r-claude-record.md
+R638 | 2026-12-28 | decision | in force | WSL disk use and cache growth | T23 was steered to delete .run/3.45/t23/c4/gates/share (5.0 GB) at once and the tree copy c11/m/wt… | .claude-state/journal/2026-12-28/192153-069r-claude-record.md
+R639 | 2026-12-28 | open | in force | WSL disk use and cache growth | /home/musashi/bfm-dry (1.9 GB) and /home/musashi/_pa3-proof (1.1 GB) look like old PA3 test folders… | .claude-state/journal/2026-12-28/192153-069r-claude-record.md
+R640 | 2026-12-28 | decision | in force | Old Claude session files in /tmp | Session transcripts in ~/.claude/projects are never deleted to win disk space. | .claude-state/journal/2026-12-28/192153-069r-claude-record.md
+R641 | 2026-12-28 | finding | in force | Old Claude session files in /tmp | The 371 folders under /tmp/claude-1000/-home-musashi-bfm-decomp idle for more than 7 days were dele… | .claude-state/journal/2026-12-28/192153-069r-claude-record.md
+R642 | 2026-12-28 | finding | in force | Old Claude session files in /tmp | 278 of those 371 sessions have no transcript under their id in ~/.claude/projects/-home-musashi-bfm… | .claude-state/journal/2026-12-28/192153-069r-claude-record.md
