@@ -1386,6 +1386,7 @@ extern s32 D_8012706C;
 extern s32 D_80127070;
 extern s32 D_80127074;
 extern s32 D_80127078;
+extern s32 D_8012707C;
 extern s16 D_80127080;
 extern s32 D_80127084;
 extern void (*D_80127088)(void);

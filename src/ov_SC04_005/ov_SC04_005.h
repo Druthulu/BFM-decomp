@@ -528,6 +528,7 @@ extern s32 func_80185CEC(s32, u16);
 extern void func_801861A4(s32);
 extern void func_8018676C(s32, void *, s32);
 extern void func_801869D4(s32, s32, s32);
+extern void func_80186C80(Unkstruct_801202A0 *, Rec_801AD1B8 *, s32, MATRIX *);
 extern void func_801870A0(Unkstruct_801202A0 *);
 extern void func_801870D4(Unkstruct_801202A0 *);
 extern s32 func_80187250(s32);

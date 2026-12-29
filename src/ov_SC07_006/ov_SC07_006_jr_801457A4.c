@@ -342,7 +342,6 @@ Unkstruct_8011D030 *aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s
 
 
 /* de-macroized: per-overlay-local decl for func_80147364 (byte-true sig); do NOT re-macroize */
-    extern s32 D_8012707C;
 #include "../shared/ov/func_80147324.h"
 
 
@@ -1255,7 +1254,6 @@ s32 aF8014C4AC(Unkstruct_801202A0 *a0, s32 a1, s32 a2, SVECTOR *a3, s32 a4) __as
 
 
 /* de-macroized: per-overlay-local decl for func_80147364 (byte-true sig); do NOT re-macroize */
-    extern s32 D_8012707C;
 #include "../shared/ov/func_8014CA14.h"
 
 
@@ -1263,7 +1261,6 @@ s32 aF8014C4AC(Unkstruct_801202A0 *a0, s32 a1, s32 a2, SVECTOR *a3, s32 a4) __as
 
 
 /* de-macroized: per-overlay-local decl for func_80147364 (byte-true sig); do NOT re-macroize */
-    extern s32 D_8012707C;
 #include "../shared/ov/func_8014CA88.h"
 
 

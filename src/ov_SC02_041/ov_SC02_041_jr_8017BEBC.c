@@ -4028,7 +4028,6 @@ skip_update:
 
 void func_80183D78(s32 a0, void *a1, s32 a2)
 {
-    extern void func_8018428C(Unkstruct_801202A0 *a0, Rec_801AD1B8 *a1, s32 a2, MATRIX *a3);
     MATRIX m;               /* sp+0x10 */
     Src_80016C28 pkt;
     s32 tail[1]; /* T21.c18: frame tail of the 0x38 request (never touched) */       /* sp+0x30 */
@@ -4121,8 +4120,6 @@ void func_80183FE0(s32 a0, s32 a1, s32 a2)
 {
 
          /* 0x34 */
-
-    extern void func_8018428C(Unkstruct_801202A0 *a0, Rec_801AD1B8 *a1, s32 a2, MATRIX *a3);
 
     u8 mtx[0x20];
     Prim_80183FE0 p;

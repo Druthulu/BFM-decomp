@@ -3,7 +3,6 @@ void func_80145CEC(void) {
     extern s32 guess_g_PlayerModelObject; // Names ledger: config/names.tsv guess_g_PlayerModelObject
     extern s32 guess_g_PlayerTmdList; // Names ledger: config/names.tsv guess_g_PlayerTmdList
     extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr[1]; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-    extern s32 D_8012707C;
     extern s32 D_8011DB10;
 
     u32 uVar1;
