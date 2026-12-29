@@ -23,7 +23,7 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         arg1->a.call(arg0);
         if (engData_801A5788 != 0) {
             guess_CloseTextWindowIfOpen(engData_801A5678);
-            engData_801A5678 = guess_OpenTextWindowWithFlags(arg0->unkE0.val, engData_801A567C, engData_801A5680 ? 0x48 : 0x40);
+            engData_801A5678 = guess_OpenTextWindowWithFlags(arg0->unkDC.w.unkE0.val, engData_801A567C, engData_801A5680 ? 0x48 : 0x40);
             engData_801A58E4 = 1;
         } else {
             engData_801A58E4 = 3;

@@ -333,7 +333,7 @@ void func_8017FEE4(s32 param_1)
 
 void func_8017FFD0(s32 param_1)
 {
-    extern s32 func_8012CC64(s32 a0, void *a1);
+    extern s32 func_8012CC64(Unkstruct_801202A0 *a0, SVECTOR *a1);
     extern void func_80131E00(s32 a0, s32 a1);
 
     s32 iVar1;
@@ -489,7 +489,7 @@ void func_8018035C(s32 param_1)
 
 
 void func_801803E0(s32 param_1) {
-    extern s32 func_8012CC64(s32 a0, void *a1);
+    extern s32 func_8012CC64(Unkstruct_801202A0 *a0, SVECTOR *a1);
     extern void func_80131E00(s32 a0, s32 a1);
 
     u8 bVar1;

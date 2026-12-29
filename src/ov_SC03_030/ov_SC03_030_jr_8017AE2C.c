@@ -11,7 +11,7 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
@@ -1218,7 +1218,7 @@ void func_8017FA6C(void *a0)
     }
 }
 
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 
 void func_8017FB04(s32 s1)
 {
@@ -1265,7 +1265,7 @@ void func_8017FB04(s32 s1)
         return;
     }
     CAST_WIDTH(u32, s0, 4) &= 0x7fffffff;
-    func_80015954((s32)&stack[0], s1 + 4);
+    func_80015954(&stack[0], s1 + 4);
     return;
 
 setbit:
@@ -2047,7 +2047,7 @@ s32 func_80181824(s32 param_1, s32 param_2)
     w = p->unk0.w;
     out.vy = (s16)(p->unk0.b.unk1 | ((w & 0xf) << 8));
     out.vz = (s16)(((w >> 0x10) & 0xff) | ((w & 0xf0) << 4));
-    func_80020DA4((s32)&out, mp);
+    func_80020DA4(&out, mp);
     m1.t[0] = p->unk0.b.unk3;
     m1.t[1] = p->unk4;
     m1.t[2] = p->unk5;

@@ -18,7 +18,8 @@ void func_8012A1BC(void) {
     extern s16 D_80120298;
     extern u16 aD80120298_u __asm__("D_80120298");
     extern Blk8 D_80126960, guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
-    extern u16 D_80126970, D_80126972, D_80126974, guess_g_MainCameraRefOffsetTargetX, guess_g_MainCameraRefOffsetTargetY, guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX, guess_g_MainCameraRefOffsetTargetY, guess_g_MainCameraRefOffsetTargetZ
+    extern s16 D_80126970;
+    extern u16 D_80126972, D_80126974, guess_g_MainCameraRefOffsetTargetX, guess_g_MainCameraRefOffsetTargetY, guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX, guess_g_MainCameraRefOffsetTargetY, guess_g_MainCameraRefOffsetTargetZ
     extern s32 D_801269E4;
     extern u16 D_801269E8, D_801269EA;
     s32 r2, r3, r4, r5;

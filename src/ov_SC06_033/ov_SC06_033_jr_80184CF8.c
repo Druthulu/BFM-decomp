@@ -218,7 +218,7 @@ void func_80185288(s32 *a0) {
 
 void func_801852D8(u8 *a0) {
     ((Unkstruct_801202A0 *)a0)->unk50.w.unk52 = 0;
-    ((Unkstruct_801202A0 *)a0)->unkE0.val |= 0x28;
+    ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val |= 0x28;
     ((Unkstruct_801202A0 *)a0)->unkAE |= 1;
     ((Unkstruct_801202A0 *)a0)->unkC4 |= 4;
     func_801853B0(a0);
@@ -460,7 +460,7 @@ void func_80185A00(s32 param_1) {
     CAST_WIDTH(s16, iVar2, 0x14) = 0;
     ((Unkstruct_8001C9D0 *)iVar2)->head.unk10.m.vx = 0;
     uVar1 = *(u16 *)((u8 *)((Unkstruct_801202A0 *)param_1)->unk78 + 2);
-    ((Unkstruct_801202A0 *)param_1)->unkE0.val = (CAST_SIGN(u32, param_1, 0xe0) & 0xffffffd5) | 0x400;
+    ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val = (CAST_SIGN(u32, param_1, 0xe0) & 0xffffffd5) | 0x400;
     CAST_WIDTH(s16, param_1, 0x5e) = 0;
     ((Unkstruct_801202A0 *)param_1)->unkAE = CAST_SIGN(u16, param_1, 0xae) & 0xfffe;
     ((Unkstruct_801202A0 *)param_1)->unkC4 = CAST_SIGN(u32, param_1, 0xc4) & 0xfffffffb;
@@ -471,7 +471,7 @@ void func_80185AC0(s32 a0) {
 
     s32 flags;
 
-    flags = ((Unkstruct_801202A0 *)a0)->unkE0.val;
+    flags = ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val;
     if (flags & 4) {
         goto L_bit4;
     }
@@ -791,7 +791,7 @@ void func_8018626C(s32 a0) {
     } else {
         ((Unkstruct_801202A0 *)s0)->extC.kSC06_018_80183A00.unkE8 -= 0x40;
     }
-    ((Unkstruct_801202A0 *)s0)->unkE0.val |= 0x40;
+    ((Unkstruct_801202A0 *)s0)->unkDC.w.unkE0.val |= 0x40;
 }
 
 
@@ -815,7 +815,7 @@ void func_8018626C(s32 a0) {
  * is taken, so gcc-2.7.2 cannot kill the first store).
  */
 
-extern s32 func_800132BC(void *a0, void *a1);
+extern s32 func_800132BC(SVECTOR *a0, SVECTOR *a1);
 
 s32 func_801862CC(s32 a0, s32 a1) {
 

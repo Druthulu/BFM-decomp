@@ -686,7 +686,7 @@ void func_8017DBEC(int param_1)
     idx = *(s32 *)(param_1 + 0x34);
     dst = (s32)(D_80191CC0 + idx * 0x40);
 
-    guess_InitObjectKind6(p, (void *)dst);
+    guess_InitObjectKind6(p, dst);
     guess_BuildCircle12Points((void *)dst, 0x10);
 
     r = rand();

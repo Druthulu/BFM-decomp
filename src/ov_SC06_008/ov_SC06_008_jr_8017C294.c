@@ -13,7 +13,7 @@ typedef void (*Handler)(struct Entry_8016E95C *);
          /* 16-byte stride array element */
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 extern void func_80147364(u16, s32);
 extern void func_80147364(u16 a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 a0);
@@ -193,7 +193,7 @@ void func_8017D73C(s32 a0) {
             p1.vz = D_80189324[i + 1];
             p2.vx = D_80189324[i + 2];
             p2.vz = D_80189324[i + 3];
-            if (func_8012DEB8(a0, (s32)&p1, (s32)&p2) == 1) {
+            if (func_8012DEB8(a0, &p1, &p2) == 1) {
                 D_80126B96 = 0x4004;
             }
             i += 4;
@@ -208,7 +208,7 @@ void func_8017D73C(s32 a0) {
             p1.vz = D_8018934C[i + 1];
             p2.vx = D_8018934C[i + 2];
             p2.vz = D_8018934C[i + 3];
-            if (func_8012DEB8(a0, (s32)&p1, (s32)&p2) == 1) {
+            if (func_8012DEB8(a0, &p1, &p2) == 1) {
                 D_80126B96 = 0x4004;
             }
             i += 4;
@@ -223,7 +223,7 @@ void func_8017D73C(s32 a0) {
             p1.vz = D_80189374[i + 1];
             p2.vx = D_80189374[i + 2];
             p2.vz = D_80189374[i + 3];
-            if (func_8012DEB8(a0, (s32)&p1, (s32)&p2) == 1) {
+            if (func_8012DEB8(a0, &p1, &p2) == 1) {
                 D_80126B96 = 0x4004;
             }
             i += 4;
@@ -512,7 +512,7 @@ next1:
 dec2:
     ((Unkstruct_801202A0 *)s1)->unkDC.i.hi = v1 - 1;
 next2:
-    v0 = ((Unkstruct_801202A0 *)s1)->unkE0.i.lo;
+    v0 = ((Unkstruct_801202A0 *)s1)->unkDC.w.unkE0.i.lo;
     t = (s16)v0;
     v1 = t;
     if (v0 != 0) goto dec3;
@@ -526,14 +526,14 @@ next2:
         s0 += v0;
         s0 <<= 1;
         s0 += 0x20;
-        ((Unkstruct_801202A0 *)s1)->unkE0.i.lo = s0;
+        ((Unkstruct_801202A0 *)s1)->unkDC.w.unkE0.i.lo = s0;
     } else {
         v0 = CAST_SIGN(u16, s1, 0x100) + 1;
         ((Unkstruct_801202A0 *)s1)->unk100.h = v0;
     }
     goto next3;
 dec3:
-    ((Unkstruct_801202A0 *)s1)->unkE0.i.lo = v1 - 1;
+    ((Unkstruct_801202A0 *)s1)->unkDC.w.unkE0.i.lo = v1 - 1;
 next3:
     ;
 }
@@ -638,14 +638,14 @@ void func_8017E580(s32 a0) {
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 
 void func_8017E62C(s32 param_1) {
     s16 buf[4];
 
     guess_CopyVec3HighHalves(param_1 + 4, (s32 *)buf);
     func_8012EF70((SVECTOR *)buf, (Vec3s *)buf);
-    func_80015954((s32)buf, param_1 + 4);
+    func_80015954(buf, param_1 + 4);
     *(s32 *)(param_1 + 0x1c) = 3;
     *(s16 *)(param_1 + 2) += 1;
 }
@@ -1169,7 +1169,7 @@ end_switch:
     } else {
         s32 ret3;
 
-        ret3 = ((s32 (*)(s32))func_8012BE54)(a0);
+        ret3 = func_8012BE54(a0);
         if (ret3 <= 0x24000) {
             ((Unkstruct_801202A0 *)a0)->unk2 = 2;
             ((Unkstruct_801202A0 *)a0)->unk100.h = 0x3C;
@@ -1673,11 +1673,11 @@ void func_8018037C(s32 a0)
         guess_FreeActor((void *)a0);
     } else {
         ((Unkstruct_801202A0 *)a0)->unkDC.val = CAST_WIDTH(s32, a0, 4);
-        ((Unkstruct_801202A0 *)a0)->unkE0.val = CAST_WIDTH(s32, a0, 0xC);
+        ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val = CAST_WIDTH(s32, a0, 0xC);
         guess_SetLocalVelocity(a0, (s32)&D_8019C954);
         guess_ApplyAccelAndVelocity(a0);
 
-        if (func_8012D5E4(a0, (s32)&D_8019C960, (s32)&D_800D3918, 0x30) != 0) {
+        if (func_8012D5E4(a0, &D_8019C960, &D_800D3918, 0x30) != 0) {
             guess_FreeActor((void *)a0);
         } else {
             v0 = ((Unkstruct_801202A0 *)a0)->unk1C - 1;
@@ -2362,7 +2362,7 @@ void func_801813D0(s32 a0) {
         s16 t = ((Unkstruct_801202A0 *)a0)->unk100.h;
         if (t != 0) {
             ((Unkstruct_801202A0 *)a0)->unk100.h = t - 1;
-        } else if (((s32(*)(s32))func_8012BE54)(a0) <= 0x24000) {
+        } else if (func_8012BE54(a0) <= 0x24000) {
             ((Unkstruct_801202A0 *)a0)->unk2 = 5;
             ((Unkstruct_801202A0 *)a0)->unk100.h = 0x3C;
         }
@@ -3951,7 +3951,7 @@ void func_80184070(int param_1)
     iVar3b = iVar3;
     ((Unkstruct_8011D030 *)param_1)->unk20.s = iVar3;
     if (iVar3 != 0) {
-        ((void (*)(int, int))guess_InitObjectKind6)(iVar3, iVar5);
+        guess_InitObjectKind6(iVar3, iVar5);
         ((void (*)(int, int))guess_BuildCircle12Points)(iVar5, 0x10);
         ((void (*)(int))func_80184264)(iVar5);
         *(u32 *)(iVar3 + 4) = *(u32 *)(iVar3 + 4) | 0x50000000;

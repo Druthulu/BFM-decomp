@@ -599,7 +599,7 @@ void func_80181BDC(void *arg0)
         ((Unkstruct_801202A0 *)arg0)->unkB4 = -1;
         CAST_SIGN(u32, (char *)arg0, 0xC4) |= 1;
         CAST_SIGN(s32 *, (char *)arg0, 0xBC) = &D_80199E1C;
-        ((Unkstruct_801202A0 *)arg0)->unkE0.val = -((rand() % 8 + 8) << 16);
+        ((Unkstruct_801202A0 *)arg0)->unkDC.w.unkE0.val = -((rand() % 8 + 8) << 16);
         guess_StartActorSequence((s32)arg0, D_8019C84C);
         ((Unkstruct_801202A0 *)arg0)->unkCC.a =
             guess_SpawnActor(0x178, ((Unkstruct_801202A0 *)arg0)->unk70, (s32)arg0);
@@ -673,12 +673,12 @@ void func_80181D58(s32 a0)
                        ((Unkstruct_801202A0 *)a0)->unkFE.h);
     ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)a0)->unk20.p)->head.unk10.m.vy =
         ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)a0)->unk20.p)->head.unk10.m.vy + r;
-    guess_SetForwardVelocity(a0, ((Unkstruct_801202A0 *)a0)->unkE0.val);
+    guess_SetForwardVelocity(a0, ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val);
     func_8012CBF4(a0);
     if (guess_TickWaitTimer(a0)) {
         if (func_80182898(a0) != 1) {
             if (func_801827EC(a0) == 1) {
-                if (((s32 (*)(s32))func_8012BE54)(a0) <= 0x8000) {
+                if (func_8012BE54(a0) <= 0x8000) {
                     ((Unkstruct_801202A0 *)a0)->unk2 = 8;
                 } else {
                     ((Unkstruct_801202A0 *)a0)->unk1C = rand() % 60 + 0x78;
@@ -695,7 +695,7 @@ void func_80181D58(s32 a0)
 #undef SHARED_FN
 
 void func_80181EF4(s32 param_1) {
-    if (((s32 (*)(s32))func_8012BE54)(param_1) <= 0x40000 && D_80126CBA == 0 && func_80182898(param_1) == 0) {
+    if (func_8012BE54(param_1) <= 0x40000 && D_80126CBA == 0 && func_80182898(param_1) == 0) {
         ((Unkstruct_801202A0 *)param_1)->unk2 = 5;
     }
 }
@@ -725,7 +725,7 @@ void func_80181F54(s32 a0)
     ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.m.vy = yaw;
     func_8012B200((void *)a0);
     guess_UpdateActorModelMatrix(a0);
-    guess_SetForwardVelocity(a0, ((Unkstruct_801202A0 *)a0)->unkE0.val + 0xFFFE0000);
+    guess_SetForwardVelocity(a0, ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val + 0xFFFE0000);
     ((Unkstruct_801202A0 *)a0)->unk2 = 6;
     ((Unkstruct_801202A0 *)a0)->unk34 = 0;
 }

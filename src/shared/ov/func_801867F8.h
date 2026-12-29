@@ -2,34 +2,34 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_801867F8(Unkstruct_801202A0 *a0) {
     u16 *q;
-    s32 r;
+    SVECTOR *r;
     s32 t;
-    s16 sp10[3];
+    SVECTOR sp10;
     if (a0->unk20.h->unk18.w.unk18.s < 0x4001) {
         a0->unk20.h->unk18.w.unk18.s =
             a0->unk20.h->unk18.w.unk18.s + 0x100;
         a0->unk20.h->unk18.w.unk1A.u =
             a0->unk20.h->unk18.w.unk1A.u + 0x100;
     }
-    r = (s32)D_801907C8;
-    sp10[0] = (D_801907D0 * a0->unk20.h->unk18.w.unk18.s) >> 12;
-    sp10[1] = (D_801907D2 * a0->unk20.h->unk18.w.unk18.s) >> 12;
-    sp10[2] = (D_801907D4 * a0->unk20.h->unk18.w.unk18.s) >> 12;
-    if (func_8012D5E4(a0, r, (s32)sp10, 0x30) != 0) {
+    r = D_801907C8;
+    sp10.vx = (D_801907D0 * a0->unk20.h->unk18.w.unk18.s) >> 12;
+    sp10.vy = (D_801907D2 * a0->unk20.h->unk18.w.unk18.s) >> 12;
+    sp10.vz = (D_801907D4 * a0->unk20.h->unk18.w.unk18.s) >> 12;
+    if (func_8012D5E4(a0, r, &sp10, 0x30) != 0) {
         q = &D_80126B96;
         *q |= 0x4200;
     }
-    sp10[0] = (D_801907D8 * a0->unk20.h->unk18.w.unk18.s) >> 12;
-    sp10[1] = (D_801907DA * a0->unk20.h->unk18.w.unk18.s) >> 12;
-    sp10[2] = (D_801907DC * a0->unk20.h->unk18.w.unk18.s) >> 12;
-    if (func_8012D5E4(a0, r, (s32)sp10, 0x30) != 0) {
+    sp10.vx = (D_801907D8 * a0->unk20.h->unk18.w.unk18.s) >> 12;
+    sp10.vy = (D_801907DA * a0->unk20.h->unk18.w.unk18.s) >> 12;
+    sp10.vz = (D_801907DC * a0->unk20.h->unk18.w.unk18.s) >> 12;
+    if (func_8012D5E4(a0, r, &sp10, 0x30) != 0) {
         q = &D_80126B96;
         *q |= 0x4200;
     }
-    sp10[0] = (D_801907E0 * a0->unk20.h->unk18.w.unk18.s) >> 12;
-    sp10[1] = (D_801907E2 * a0->unk20.h->unk18.w.unk18.s) >> 12;
-    sp10[2] = (D_801907E4 * a0->unk20.h->unk18.w.unk18.s) >> 12;
-    if (func_8012D5E4(a0, r, (s32)sp10, 0x30) != 0) {
+    sp10.vx = (D_801907E0 * a0->unk20.h->unk18.w.unk18.s) >> 12;
+    sp10.vy = (D_801907E2 * a0->unk20.h->unk18.w.unk18.s) >> 12;
+    sp10.vz = (D_801907E4 * a0->unk20.h->unk18.w.unk18.s) >> 12;
+    if (func_8012D5E4(a0, r, &sp10, 0x30) != 0) {
         q = &D_80126B96;
         *q |= 0x4200;
     }

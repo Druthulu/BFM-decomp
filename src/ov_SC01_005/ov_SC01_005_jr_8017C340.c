@@ -147,10 +147,10 @@ void func_8017D624(void) {
     guess_g_MainCameraRefOffsetTargetY = val;
     guess_g_MainCameraRefOffsetTargetZ = 0;
     guess_SetMainCameraHandler((s32)func_8017D7A4, 0);
-    *(s16 *)&D_801274E8 = 13;
+    D_801274E8.vx = 13;
     D_801274EA = val;
     D_801274EC = 138;
-    func_8017D7A4(((u8 *)guess_g_MainCamera));
+    func_8017D7A4(guess_g_MainCamera);
     func_8012A094((s32)((u8 *)guess_g_MainCamera));
 }
 
@@ -171,10 +171,10 @@ void func_8017D6E4(void) {
     guess_g_MainCameraRefOffsetTargetY = -0x82;
     guess_g_MainCameraRefOffsetTargetZ = -0x180;
     guess_SetMainCameraHandler((s32)func_8017D7A4, 0);
-    (*(s16 *)&D_801274E8) = 0xD;
+    D_801274E8.vx = 0xD;
     D_801274EA = -0x82;
     D_801274EC = 0x8A;
-    func_8017D7A4(((u8 *)guess_g_MainCamera));
+    func_8017D7A4(guess_g_MainCamera);
     func_8012A094((s32)((u8 *)guess_g_MainCamera));
 }
 
@@ -295,25 +295,25 @@ void func_8017DC48(void) {
        fixed-address D_80115126 load may hoist above it (sched.c true_dependence
        escape: /s + varying vs non-/s + fixed). */
 
-    u8 *base;
-    u16 *q;
+    s16 *base;
+    s16 *q;
     s16 i;
 
     i = 0;
-    base = (u8 *)&guess_g_MenuTransitionTimer;
-    ((Hd4a4_8017DC48 *)base)->h = 0;
+    base = &guess_g_MenuTransitionTimer;
+    *base = 0;
     D_80115134 = D_801BB8B0[D_80115126];
     D_801CD870 = 0;
-    q = (u16 *)(base + 0x40);
+    q = base + 0x20;
 
     for (; i < 3; i++) {
-        D_80115138[i] = *(u16 *)(D_80115134 + i * 0x20);
+        D_80115138[i] = D_80115134[i].f0;
         /* q[i]: INDIRECT_REF of a top-level PLUS_EXPR through a TYPED pointer
            -> /s, so the D_801CD878 load hoists above this store. */
-        q[i] = *(u16 *)(D_80115134 + i * 0x20 + 2);
+        q[i] = D_80115134[i].f2;
         if (D_801CD878 == 0) {
             guess_g_MenuPanelCursors[i].h = 0;
-            if (*(s16 *)((u8 *)q - 0x32) == 0) {
+            if (q[-0x19] == 0) {
                 guess_g_MenuPanelScrollTops[i] = 0;
             }
         }
@@ -515,7 +515,7 @@ void func_8017E108(void)
     guess_g_MenuPacketPtr = guess_g_MenuPacketBases[guess_g_DoubleBufferIndex];
     r = func_8017E3DC();
     func_8017E6BC();
-    c = guess_GetMenuPanelCursorIndex(*(s16 *)&guess_g_MenuPanel);
+    c = guess_GetMenuPanelCursorIndex(guess_g_MenuPanel);
     b = D_80115138[guess_g_MenuPanel];
     if (D_80115126 != 4) {
         if (D_801CD9A8 != 0) {
@@ -616,7 +616,7 @@ s32 func_8017E3DC(void) {
     }
     val = func_80015018(0);
     p11a = &guess_g_MenuPanel;
-    ret = guess_GetMenuPanelCursorIndex(*(s16 *)p11a);
+    ret = guess_GetMenuPanelCursorIndex((s16)*p11a);
     c = D_80115138[*p11a];
 
     if (flags & 0x40) {
@@ -809,10 +809,10 @@ void func_8017E6BC(void) {
     extern s32  func_80137D08(s32, void *, s16);
     extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);
     extern s32  xf8017EF8C(void) __asm__("func_8017F730");
-    extern s32 *xf8017E1D4(s32 *, s32, s32) __asm__("func_8017E978");
+    extern s32 *xf8017E1D4(s32 *, Panel_8017E978_8017E1D4 *, s32) __asm__("func_8017E978");
 
     s32 *ot;
-    s32 panel;
+    Panel_8017E978_8017E1D4 *panel;
     void *label;
     s32 n;
     s32 cnt;
@@ -845,7 +845,7 @@ void func_8017E6BC(void) {
     }
 
     if (guess_g_MenuPanel != 0) {
-        u32 t = *(u16 *)&D_80115126;
+        u32 t = (u16)D_80115126;
         if (t - 2 < 2) {
             n = 3;
         } else {
@@ -865,7 +865,7 @@ void func_8017E6BC(void) {
                 do { } while (0);  // !FAKE: do-while
             }
             i = i + 1;
-            panel = panel + 0x20;
+            panel++;
         } while ((s32)i < lim);
     }
 

@@ -168,7 +168,7 @@ void func_8018D98C(s32 a0) {
         ((Unkstruct_801202A0 *)a0)->unk1C = t;
         if (t == 0) {
             ((Unkstruct_801202A0 *)a0)->unk1C = 0x10;
-            if (((s32 (*)(s32))func_8012BE54)(a0) <= 0x8FFFF) {
+            if (func_8012BE54(a0) <= 0x8FFFF) {
                 SCAN()
                 ((Unkstruct_801202A0 *)a0)->unk1C = 0x3C;
                 ((Unkstruct_801202A0 *)a0)->unk34 = ((Unkstruct_801202A0 *)a0)->unk34 + 1;
@@ -180,7 +180,7 @@ void func_8018D98C(s32 a0) {
         }
     case 7: {
         s32 t;
-        if (((s32 (*)(s32))func_8012BE54)(a0) > 0x8FFFF) {
+        if (func_8012BE54(a0) > 0x8FFFF) {
             ((Unkstruct_801202A0 *)a0)->unk34 = 6;
             ((Unkstruct_801202A0 *)a0)->unk1C = 0x96;
             return;
@@ -1187,7 +1187,7 @@ end_switch:
     } else {
         s32 ret3;
 
-        ret3 = ((s32 (*)(s32))func_8012BE54)(a0);
+        ret3 = func_8012BE54(a0);
         if (ret3 <= 0x24000) {
             ((Unkstruct_801202A0 *)a0)->unk2 = 2;
             ((Unkstruct_801202A0 *)a0)->unk100.h = 0x3C;
@@ -1659,12 +1659,12 @@ void func_80190B14(s32 param_1) {
     }
 
     ((Unkstruct_801202A0 *)param_1)->unkDC.val = CAST_WIDTH(s32, param_1, 4);
-    ((Unkstruct_801202A0 *)param_1)->unkE0.val = CAST_WIDTH(s32, param_1, 0xC);
+    ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val = CAST_WIDTH(s32, param_1, 0xC);
     guess_SetLocalVelocity(param_1, (s32)&D_801C95EC);
 
     guess_ApplyAccelAndVelocity(param_1);
 
-    v0 = func_8012D5E4(param_1, (s32)&D_801C95F8, (s32)&D_800D3918, 0x30);
+    v0 = func_8012D5E4(param_1, &D_801C95F8, &D_800D3918, 0x30);
     if (v0 != 0) {
         ((void (*)(s32))guess_FreeActor)(param_1);
         return;
@@ -1936,12 +1936,12 @@ void func_8019131C(s32 arg0) {
 
     switch (((Unkstruct_801202A0 *)arg0)->unk34) {
     case 0:
-        if (((s32 (*)(s32))func_8012BE54)(arg0) > 0x9000) {
+        if (func_8012BE54(arg0) > 0x9000) {
             ((Unkstruct_801202A0 *)arg0)->unk34 = 1;
         }
         break;
     case 1:
-        if (((s32 (*)(s32))func_8012BE54)(arg0) <= 0x9000) {
+        if (func_8012BE54(arg0) <= 0x9000) {
             s0 = ((s32 (*)(s32))func_8012B8A4)(arg0);
             D_80126B5C = CAST_WIDTH(s32, arg0, 4) - ((s32 (*)(s32))rsin)(s0) * 0xC00;
             *(s32 *)&D_80126B64 = CAST_WIDTH(s32, arg0, 0xC) - ((s32 (*)(s32))rcos)(s0) * 0xC00;

@@ -392,7 +392,7 @@ void func_800CB910(Unkstruct_8011D030 *param_1) {
         p->head.unk4.s |= 0x80000000;
         guess_CopyVec3HighHalves(obj + 4, (s32 *)buf);
         buf[1] -= 0x40;
-        func_80015954((s32)buf, (u8 *)&param_1->unk4);
+        func_80015954(buf, (u8 *)&param_1->unk4);
 
         if (param_1->unk2C.val.s == 0) {
             func_800CBF24();

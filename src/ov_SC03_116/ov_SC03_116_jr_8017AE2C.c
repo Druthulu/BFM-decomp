@@ -1585,7 +1585,7 @@ s32 func_80181C4C(s32 a0) {
     return 1;
 }
 
-extern s32 func_800132BC(s32 a0, s32 a1);
+extern s32 func_800132BC(SVECTOR *a0, SVECTOR *a1);
 
 s32 func_80181E28(void *arg0)
 {
@@ -1610,7 +1610,7 @@ s32 func_80181E28(void *arg0)
     sp20[2] = guess_g_PlayerPosZ;
     ((void (*)(s32, s32))guess_WorldToScreenFlag)((s32)sp20, (s32)sp28);
     sp28[2] = 0;
-    if ((var = func_800132BC((s32)sp18, (s32)sp28) - 0x400) > 0) {
+    if ((var = func_800132BC(sp18, sp28) - 0x400) > 0) {
         if (var < 0x6E40) {
             ((Unkstruct_801202A0 *)arg0)->unkFE.h = 1;
             x -= var * 111 / 28224;

@@ -3,8 +3,8 @@
 void func_80148094(Unkstruct_80126B58 *param_1, short *param_2, int *param_3) {
     RenderHead *s4 = param_1->unk20.h;
     s32 out[3];
-    s32 buf[8];
-    s32 bp;
+    MATRIX buf;
+    MATRIX *bp;
     s32 t1;
     int sVar1;
     int fac;
@@ -12,7 +12,7 @@ void func_80148094(Unkstruct_80126B58 *param_1, short *param_2, int *param_3) {
     int tmp0;
     if (*param_2 != 0 || param_2[2] != 0) {
         t1 = ratan2(-(int)param_2[2], -(int)*param_2) + 0x400;
-        bp = (s32)buf;
+        bp = &buf;
         func_80013F3C(bp);
         func_80012558(bp, s4->unk10.m.vy);
         ApplyMatrixLV(bp, (VECTOR *)&param_1->unk24, out);

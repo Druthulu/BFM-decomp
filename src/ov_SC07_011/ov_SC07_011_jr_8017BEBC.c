@@ -16,7 +16,7 @@ void func_8017CD9C()
     D_801274C8 = D_80189DA4;
     D_801274CC = D_80189DE0;
     {
-        s32 *p = (s32 *)&D_800B9ADC;
+        s32 *p = &D_800B9ADC;
         *p |= 0x50000000;
     }
 }
@@ -26,7 +26,7 @@ void func_8017CDD8()
     D_801274C8 = D_80189DF4;
     D_801274CC = D_80189E30;
     {
-        s32 *p = (s32 *)&D_800B9ADC;
+        s32 *p = &D_800B9ADC;
         *p |= 0x50000000;
     }
 }
@@ -36,7 +36,7 @@ void func_8017CE14(void)
     D_801274C8 = D_80189E44;
     D_801274CC = D_80189EF8;
     {
-        s32 *p = (s32 *)&D_800B9ADC;
+        s32 *p = &D_800B9ADC;
         *p |= 0x50000000;
     }
 }
@@ -305,7 +305,7 @@ void func_8017D818(void) {
     guess_g_MainCameraRefOffsetTargetZ = 0;
     guess_SetMainCameraHandler((s32)func_8017D930, 0);
     func_8012A094((s32)((u8 *)guess_g_MainCamera));
-    func_8017D930(((u8 *)guess_g_MainCamera));
+    func_8017D930(guess_g_MainCamera);
 }
 
 
@@ -313,7 +313,7 @@ void func_8017D8B0(void) {
     extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 
     D_80126950 = 0x190;
-    func_80175014(((u8 *)guess_g_MainCamera), (u8 *)&D_80189F0C, 0);
+    func_80175014(guess_g_MainCamera, (u8 *)&D_80189F0C, 0);
     func_80129FF4();
     D_800B9B0E = 0;
 }
@@ -472,7 +472,7 @@ fail:
 body:
     func_8017DF70(param_1, param_1->unk20.m, (s32)&D_8018D244);
     func_8017DF70(param_1, param_1->unkCC.m, (s32)&D_8018D51C);
-    func_8017DF70(param_1, param_1->unkD0.p, (s32)&D_8018D7F4);
+    func_8017DF70(param_1, param_1->unkD0.m, (s32)&D_8018D7F4);
 
     param_1->unkFC.h = (rand() & 3) << 10;
     param_1->unkFE.h = 0;
@@ -510,12 +510,12 @@ void func_8017DE9C(Unkstruct_801202A0 *param_1) {
     }
 }
 
-void func_8017DF70(void *a0, Unkstruct_8001C9D0 *a1, s32 a2) {
+void func_8017DF70(Unkstruct_801202A0 *a0, Unkstruct_8001C9D0 *a1, s32 a2) {
     u16 v;
 
     guess_InitModelObject((s32)a1, a2);
     a1->head.unk2C.u |= 0x10;
-    v = *(u16 *)(D_80182330 + ((CAST_SIGN(u16, (s32)a0, 0x70) >> 3) & 0x1E));
+    v = D_80182330[((u16)a0->unk70 >> 4) & 0xF];
     a1->head.unk18.w.unk1C.u = v;
     a1->head.unk18.w.unk1A.u = v;
     a1->head.unk18.w.unk18.u = v;
@@ -524,13 +524,13 @@ void func_8017DF70(void *a0, Unkstruct_8001C9D0 *a1, s32 a2) {
 
 void func_8017DFE8(Unkstruct_801202A0 *arg0)
 {
-    s32 *p1;
-    s32 *p2;
+    Unkstruct_8001C9D0 *p1;
+    Unkstruct_8001C9D0 *p2;
 
-    p1 = (s32 *)arg0->unkCC.p;
-    ((Unkstruct_8001C9D0 *)p1)->head.unk10.m.vy += 0x155;
-    p2 = (s32 *)arg0->unkD0.p;
-    ((Unkstruct_8001C9D0 *)p2)->head.unk10.m.vy -= 0x155;
+    p1 = arg0->unkCC.m;
+    p1->head.unk10.m.vy += 0x155;
+    p2 = arg0->unkD0.m;
+    p2->head.unk10.m.vy -= 0x155;
 }
 
 void func_8017E01C(Unkstruct_801202A0 *arg0)
@@ -548,17 +548,16 @@ void func_8017E01C(Unkstruct_801202A0 *arg0)
 
 
 void func_8017E078(Unkstruct_801202A0 *param_1) {
-    s32 sp10[4];
-    u8 *p;
+    HiLo32 sp10[4];
+    SVECTOR *p;
     s32 n;
     s32 r;
     s16 w;
 
-    p = D_8018233C +
-        ((param_1->unkDC.val * 4 + param_1->unkFE.h) * 8);
+    p = &D_8018233C[param_1->unkDC.val * 4 + param_1->unkFE.h];
     switch (param_1->extC.kSC07_011_8017DD78.unkE8) {
     case 0:
-        param_1->extC.kSC07_011_8017DD78.unkE4 = *(s16 *)(p + 0x6);
+        param_1->extC.kSC07_011_8017DD78.unkE4 = p->pad;
         param_1->extC.kSC07_011_8017DD78.unkE8 += 1;
         break;
     case 1:
@@ -566,32 +565,32 @@ void func_8017E078(Unkstruct_801202A0 *param_1) {
     default:
         return;
     }
-    func_800159E4((s32)param_1 + 4, sp10);
+    func_800159E4((VECTOR *)&param_1->unk4, (VECTOR *)sp10);
     param_1->unk4.i.hi.u =
         param_1->unk88.w.unk88 +
-        (*(s16 *)(p + 0x8) - *(s16 *)(p + 0x0)) * param_1->unkE0.val /
+        (p[1].vx - p->vx) * param_1->unkDC.w.unkE0.val /
             param_1->extC.kSC07_011_8017DD78.unkE4;
     param_1->unk8.i.hi.u =
         param_1->unk88.w.unk8A +
-        (*(s16 *)(p + 0xA) - *(s16 *)(p + 0x2)) * param_1->unkE0.val /
+        (p[1].vy - p->vy) * param_1->unkDC.w.unkE0.val /
             param_1->extC.kSC07_011_8017DD78.unkE4;
     param_1->unkC.i.hi.u =
         param_1->unk88.w.unk8C +
-        (*(s16 *)(p + 0xC) - *(s16 *)(p + 0x4)) * param_1->unkE0.val /
+        (p[1].vz - p->vz) * param_1->unkDC.w.unkE0.val /
             param_1->extC.kSC07_011_8017DD78.unkE4;
-    r = func_8012BB3C((s32)sp10, (s32)param_1 + 4,
+    r = func_8012BB3C(sp10, &param_1->unk4,
                       param_1->unk20.m->head.unk10.m.vy, 4);
     param_1->unk20.m->head.unk10.m.vy += r;
-    n = param_1->unkE0.val + 1;
-    param_1->unkE0.val = n;
+    n = param_1->unkDC.w.unkE0.val + 1;
+    param_1->unkDC.w.unkE0.val = n;
     if (n == param_1->extC.kSC07_011_8017DD78.unkE4) {
-        guess_CopyVec3HighHalves((s32)param_1 + 4, (s32 *)((s32)param_1 + 0x88));
+        guess_CopyVec3HighHalves(&param_1->unk4, &param_1->unk88.sv);
         w = (u16)param_1->unkFE.h + 2;
         param_1->unkFE.h = w;
         if (w == 4) {
             param_1->unkFE.h = 0;
         }
-        param_1->unkE0.val = 0;
+        param_1->unkDC.w.unkE0.val = 0;
     }
 }
 
@@ -652,7 +651,7 @@ void func_8017E32C(Unkstruct_8011D030 *a0) {
            CSE-distinct rtx, so the next copy still recomputes its source
            address. Both spellings relocate to 0x80196E94. */
 #define COND (a0->unk2C.val.s > 0)
-        *(CVECTOR *)((s32)&D_8018BC34 + 4) = D_8018BB0C[a0->unk2C.val.s];
+        (&D_8018BC34)[1] = D_8018BB0C[a0->unk2C.val.s];
         if (COND) { D_8018BC34 = D_8018BC38; } else { D_8018BC34 = D_8018BC38; }
         if (COND) { D_8018BC04 = D_8018BC34; } else { D_8018BC04 = D_8018BC34; }
         if (COND) { D_8018BC00 = D_8018BC04; } else { D_8018BC00 = D_8018BC04; }

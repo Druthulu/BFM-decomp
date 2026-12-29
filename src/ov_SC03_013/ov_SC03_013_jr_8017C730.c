@@ -906,8 +906,8 @@ void func_8017F5FC() {
         if (((Unkstruct_801202A0 *)v0)->unkDC.val != 0) {
             guess_ZeroMemory((void *)((Unkstruct_801202A0 *)v0)->unkDC.val, 0x38);
         }
-        if (((Unkstruct_801202A0 *)v0)->unkE0.val != 0) {
-            guess_ZeroMemory((void *)((Unkstruct_801202A0 *)v0)->unkE0.val, 0x38);
+        if (((Unkstruct_801202A0 *)v0)->unkDC.w.unkE0.val != 0) {
+            guess_ZeroMemory((void *)((Unkstruct_801202A0 *)v0)->unkDC.w.unkE0.val, 0x38);
         }
         ((Unkstruct_801202A0 *)v0)->unk2 = 0;
     }

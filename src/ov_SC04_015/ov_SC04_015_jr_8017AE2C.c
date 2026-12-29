@@ -649,7 +649,7 @@ void func_8017E014(void) {
 extern s32 guess_TestGameFlag(s32 arg);
 extern void func_80178BF8(void);
 
-s32 func_8017E038(void *s0) {
+s32 func_8017E038(Unkstruct_801202A0 *s0) {
     s32 v0;
     s32 v1;
     s32 a0;
@@ -1197,14 +1197,14 @@ void func_8017EE80(s32 a0)
 
 void func_8017F018(s32 a0) {
     extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
-    extern s32 func_800132BC(void *a0, void *a1);
+    extern s32 func_800132BC(SVECTOR *a0, SVECTOR *a1);
     u16 sp18[3];
     u16 *ptr;
 
     sp18[0] = guess_g_PlayerPosX;
     sp18[1] = guess_g_PlayerPosY;
     sp18[2] = guess_g_PlayerPosZ;
-    if (func_800132BC(sp18, (void *)a0) < 0x401) {
+    if (func_800132BC(sp18, a0) < 0x401) {
         ptr = &D_801C8B64;
         ptr[0] = sp18[0] - *(u16 *)((s32)a0 + 0);
         D_801C8B66 = sp18[1] - *(u16 *)((s32)a0 + 2);
@@ -1218,7 +1218,7 @@ void func_8017F018(s32 a0) {
 #include "common.h"
 
 void func_8017F0EC(s32 a0) {
-    extern s32 func_800132BC(void *a0, void *a1);
+    extern s32 func_800132BC(SVECTOR *a0, SVECTOR *a1);
     extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
     extern u16 D_801C8B64_arg __asm__("D_801C8B64");  /* a class-E declaration alias (deferred to the structs phase, like R26): D_801C8B64 (guess_SetPlayerHit's 6th argument) — cse2 would reuse the pre-call address pseudo across VectorNormalSS (cse.c:6776-6803, exp_equiv_p compares SYMBOL_REF names by pointer) (P36 S104 e33 minimum-lever) */
     u16 sp18[3];
@@ -1373,7 +1373,7 @@ void func_8017F588(s32 arg0) {
 void func_8017F600(void *a0) {
     if (((Unkstruct_801202A0 *)a0)->unk64->unk2 == 1 &&
         ((Unkstruct_801202A0 *)*(s32 *)((u8 *)a0 + 0x64))->unk34 == 2) {
-        func_80132EF4((s32)a0, 0x4E);
+        func_80132EF4(a0, 0x4E);
         guess_FreeActor(a0);
     } else {
         switch (((Unkstruct_801202A0 *)a0)->unk34) {
@@ -1524,7 +1524,7 @@ void func_8017FA78(s32 a0) {
 extern s32 guess_TestGameFlag(s32 arg);
 extern void func_80178BF8(void);
 
-s32 func_8017FB40(void *s0) {
+s32 func_8017FB40(Unkstruct_801202A0 *s0) {
     s32 v0;
     s32 v1;
     s32 a0;
@@ -1628,7 +1628,7 @@ void func_8017FD40(s32 a0) {
 extern s32 guess_TestGameFlag(s32 arg);
 extern void func_80178BF8(void);
 
-s32 func_8017FE08(void *s0) {
+s32 func_8017FE08(Unkstruct_801202A0 *s0) {
     s32 v0;
     s32 v1;
     s32 a0;
@@ -1733,7 +1733,7 @@ void func_80180014(s32 a0) {
 extern s32 guess_TestGameFlag(s32 arg);
 extern void func_80178BF8(void);
 
-s32 func_801800DC(void *s0) {
+s32 func_801800DC(Unkstruct_801202A0 *s0) {
     s32 v0;
     s32 v1;
     s32 a0;
@@ -1823,8 +1823,7 @@ void func_80180218(void *arg0) {
 
 extern void func_80178BF8(void);
 
-s32 func_80180290(a0)
-void *a0;
+s32 func_80180290(Unkstruct_801202A0 *a0)
 {
     if (((s32 (*)(s32))func_8012BD14)(((Unkstruct_801202A0 *)a0)->unk64) > 0x1000) {
         return 0;
@@ -2129,7 +2128,7 @@ s32 func_80180CCC(s32 a0) {
 }
 
 void func_80180DFC(void *a0) {
-    ((Unkstruct_801202A0 *)a0)->unkE0.val = func_80180CCC((s32)a0);
+    ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val = func_80180CCC((s32)a0);
     func_80180E30(a0);
 }
 

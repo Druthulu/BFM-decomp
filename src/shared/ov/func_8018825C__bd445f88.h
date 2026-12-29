@@ -6,8 +6,8 @@ void func_8018825C(Unkstruct_801202A0 *param_1) {
     Unkstruct_801202A0 *entity;
     Unkstruct_801202A0 *other;
     s32 r;
-    v0 = param_1->unkE0.val - 1;
-    param_1->unkE0.val = v0;
+    v0 = param_1->unkDC.w.unkE0.val - 1;
+    param_1->unkDC.w.unkE0.val = v0;
     if (v0 == 0) {
         param_1->unk4C = 0x4000;
     }

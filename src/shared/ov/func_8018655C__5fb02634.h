@@ -31,7 +31,7 @@ void func_8018655C(Unkstruct_801202A0 *a0) {
             }
         }
         guess_FreeActor(a0);
-    } else if (func_8012D5E4(a0, (s32)D_801905D4, (s32)D_801905DC, 0x20) == 1) {
+    } else if (func_8012D5E4(a0, &D_801905D4, &D_801905DC, 0x20) == 1) {
         s32 i;
         for (i = 0x600; i < 0xB00; i += 0x100) {
             Unkstruct_801202A0 *spark = guess_SpawnActor(613, 2, a0);

@@ -63,9 +63,9 @@ void func_8018103C(Unkstruct_801202A0 *a0)
     s32 v0;
     s32 state;
 
-    v0 = (u16)a0->unkE0.i.lo;
+    v0 = (u16)a0->unkDC.w.unkE0.i.lo;
     state = a0->unk34;
-    a0->unkE0.i.lo = v0 + 1;
+    a0->unkDC.w.unkE0.i.lo = v0 + 1;
 
     switch (state) {
     case 0:
@@ -77,9 +77,9 @@ void func_8018103C(Unkstruct_801202A0 *a0)
             return;
         }
 
-        if (a0->unkE0.i.lo < 9) {
+        if (a0->unkDC.w.unkE0.i.lo < 9) {
             RenderHead *ptr20 = a0->unk20.h;
-            s32 arg1 = a0->unkE0.i.hi;
+            s32 arg1 = a0->unkDC.w.unkE0.i.hi;
             s32 r;
             r = guess_GetAngleStepToward(ptr20->unk10.m.vy, arg1, 6);
             {
@@ -114,35 +114,35 @@ void func_8018103C(Unkstruct_801202A0 *a0)
         }
 
         {
-            s32 p, end, v;
-            p = (s32) guess_g_ObjectTable;
-            end = (s32) guess_g_ObjectTable + 0x6480;
+            Unkstruct_801202A0 *p, *end;
+            s32 v;
+            p = guess_g_ObjectTable;
+            end = guess_g_ObjectTable + 0x60;
             v = a0->unk0;
-            for (; p != end; p += 0x10C) {
-                if (p != (s32)a0) {
-                    if (((Unkstruct_801202A0 *)p)->unk0 == v) {
+            for (; p != end; p++) {
+                if (p != a0) {
+                    if (p->unk0 == v) {
                         if (func_801809BC(a0, p) != 0) {
                             break;
                         }
                     }
                 }
             }
-            ((void(*)(s32)) func_8012AE00)(p);
+            func_8012AE00(p);
         }
 
-        if (a0->unkE0.i.lo >= 0x3C) {
-            a0->unkE0.i.lo = 0;
+        if (a0->unkDC.w.unkE0.i.lo >= 0x3C) {
+            a0->unkDC.w.unkE0.i.lo = 0;
             if ((u16)a0->unkFE.h & 2) {
-                a0->unkE0.i.hi = 0;
+                a0->unkDC.w.unkE0.i.hi = 0;
             } else {
                 s32 v1;
                 v0 = rand();
-                v1 = a0->unk20.p;
-                v1 = *(u16 *)(v1 + 0x12);
+                v1 = (u16)a0->unk20.m->head.unk10.m.vy;
                 v0 = v0 & 0x800;
                 v1 = v1 + v0;
                 v1 = v1 - 0x400;
-                a0->unkE0.i.hi = v1;
+                a0->unkDC.w.unkE0.i.hi = v1;
             }
         }
 
@@ -206,7 +206,7 @@ void func_8018103C(Unkstruct_801202A0 *a0)
         a0->unk5C.h.unk5C = 0xAA10;
         a0->unk2 = 1;
         a0->unk34 = 2;
-        a0->unkE0.i.lo = 0;
+        a0->unkDC.w.unkE0.i.lo = 0;
         a0->unk5C.h.unk5E = 0;
         a0->unk1C = 0x1E;
         guess_StartActorSequence(a0, &D_801AFFC0);
@@ -243,32 +243,33 @@ void func_8018103C(Unkstruct_801202A0 *a0)
         }
 
         {
-            s32 p, end, v;
-            p = (s32) guess_g_ObjectTable;
-            end = (s32) guess_g_ObjectTable + 0x6480;
+            Unkstruct_801202A0 *p, *end;
+            s32 v;
+            p = guess_g_ObjectTable;
+            end = guess_g_ObjectTable + 0x60;
             v = a0->unk0;
-            for (; p != end; p += 0x10C) {
-                if (p != (s32)a0) {
-                    if (((Unkstruct_801202A0 *)p)->unk0 == v) {
+            for (; p != end; p++) {
+                if (p != a0) {
+                    if (p->unk0 == v) {
                         if (func_801809BC(a0, p) != 0) {
                             break;
                         }
                     }
                 }
             }
-            ((void(*)(s32)) func_8012AE00)(p);
+            func_8012AE00(p);
         }
 
         if ((s32)((u32)(u16)a0->unk70 << 0x10) >> 0x18 == 4 &&
-            *(s16 *)&guess_g_PlayerPosX >= 0x220) {
+            (s16)guess_g_PlayerPosX >= 0x220) {
             s32 ang;
-            s32 v1;
+            RenderHead *head;
             s32 arg1;
             ang = ratan2((s32)a0->unkC.i.hi.s - (s32)D_8018AAE8,
                          (s32)D_8018AAE4 - (s32)a0->unk4.i.hi.s);
             arg1 = (ang - 0x400) & 0xFFF;
-            v1 = a0->unk20.p;
-            v0 = guess_GetAngleStepToward(*(s16 *)(v1 + 0x12), arg1, 6);
+            head = a0->unk20.h;
+            v0 = guess_GetAngleStepToward(head->unk10.m.vy, arg1, 6);
             {
                 Unkstruct_8001C9D0 *v1b = a0->unk20.m;
                 v1b->head.unk10.m.vy = v1b->head.unk10.m.vy + v0;
@@ -292,21 +293,21 @@ void func_8018103C(Unkstruct_801202A0 *a0)
             }
         }
 
-        if (a0->unkE0.i.lo >= 0x5A) {
+        if (a0->unkDC.w.unkE0.i.lo >= 0x5A) {
             s32 sub;
             s32 v1;
-            a0->unkE0.i.lo = 0;
+            a0->unkDC.w.unkE0.i.lo = 0;
             a0->unkC1 = 0;
             a0->unk2 = 1;
             a0->unk34 = 0;
             v0 = rand();
-            v1 = a0->unk20.p;
+            v1 = a0->unk20.val;
             v0 = (v0 & 0x1F) + 0x46;
             a0->unk1C = v0;
             v0 = (u16)a0->unk70;
-            a0->unkE0.i.lo = 0;
-            v1 = *(u16 *)(v1 + 0x12);
-            a0->unkE0.i.hi = v1;
+            a0->unkDC.w.unkE0.i.lo = 0;
+            v1 = (u16)((RenderHead *)v1)->unk10.m.vy;
+            a0->unkDC.w.unkE0.i.hi = v1;
             sub = (s32)((u32)v0 << 0x10) >> 0x18;
             switch (sub) {
             case 0:
@@ -315,7 +316,7 @@ void func_8018103C(Unkstruct_801202A0 *a0)
             case 3:
             case 7:
                 if ((u16)a0->unkFE.h & 2) {
-                    a0->unkE0.i.hi = 0;
+                    a0->unkDC.w.unkE0.i.hi = 0;
                 }
                 break;
             case 4:
@@ -372,7 +373,7 @@ void func_8018103C(Unkstruct_801202A0 *a0)
 
         {
             RenderHead *ptr20 = a0->unk20.h;
-            s32 arg1 = a0->unkE0.i.hi;
+            s32 arg1 = a0->unkDC.w.unkE0.i.hi;
             v0 = guess_GetAngleStepToward(ptr20->unk10.m.vy, arg1, 4);
         }
         {
@@ -388,13 +389,13 @@ void func_8018103C(Unkstruct_801202A0 *a0)
         a0->unk2 = 1;
         a0->unk34 = 0;
         v0 = rand();
-        v1 = a0->unk20.p;
+        v1 = a0->unk20.val;
         v0 = (v0 & 0x1F) + 0x46;
         a0->unk1C = v0;
         v0 = (u16)a0->unk70;
-        a0->unkE0.i.lo = 0;
-        v1 = *(u16 *)(v1 + 0x12);
-        a0->unkE0.i.hi = v1;
+        a0->unkDC.w.unkE0.i.lo = 0;
+        v1 = (u16)((RenderHead *)v1)->unk10.m.vy;
+        a0->unkDC.w.unkE0.i.hi = v1;
         {
             s32 sub = (s32)((u32)v0 << 0x10) >> 0x18;
             switch (sub) {
@@ -404,7 +405,7 @@ void func_8018103C(Unkstruct_801202A0 *a0)
             case 3:
             case 7:
                 if ((u16)a0->unkFE.h & 2) {
-                    a0->unkE0.i.hi = 0;
+                    a0->unkDC.w.unkE0.i.hi = 0;
                 }
                 break;
             case 4:
@@ -433,7 +434,7 @@ void func_8018103C(Unkstruct_801202A0 *a0)
 
         {
             RenderHead *ptr20 = a0->unk20.h;
-            ptr20->unk10.m.vy = (u16)a0->unkE0.i.hi;
+            ptr20->unk10.m.vy = (u16)a0->unkDC.w.unkE0.i.hi;
         }
         guess_UpdateActorModelMatrix(a0);
         guess_SetForwardVelocity(a0, 0xFFF80000);
@@ -447,20 +448,21 @@ void func_8018103C(Unkstruct_801202A0 *a0)
         }
 
         {
-            s32 p, end, v;
-            p = (s32) guess_g_ObjectTable;
-            end = (s32) guess_g_ObjectTable + 0x6480;
+            Unkstruct_801202A0 *p, *end;
+            s32 v;
+            p = guess_g_ObjectTable;
+            end = guess_g_ObjectTable + 0x60;
             v = a0->unk0;
-            for (; p != end; p += 0x10C) {
-                if (p != (s32)a0) {
-                    if (((Unkstruct_801202A0 *)p)->unk0 == v) {
+            for (; p != end; p++) {
+                if (p != a0) {
+                    if (p->unk0 == v) {
                         if (func_801809BC(a0, p) != 0) {
                             break;
                         }
                     }
                 }
             }
-            ((void(*)(s32)) func_8012AE00)(p);
+            func_8012AE00(p);
         }
 
         if (a0->unk4.i.hi.s >= 0x1F8) {
@@ -471,13 +473,13 @@ void func_8018103C(Unkstruct_801202A0 *a0)
         a0->unk2 = 1;
         a0->unk34 = 0;
         v0 = rand();
-        v1 = a0->unk20.p;
+        v1 = a0->unk20.val;
         v0 = (v0 & 0x1F) + 0x46;
         a0->unk1C = v0;
         v0 = (u16)a0->unk70;
-        a0->unkE0.i.lo = 0;
-        v1 = *(u16 *)(v1 + 0x12);
-        a0->unkE0.i.hi = v1;
+        a0->unkDC.w.unkE0.i.lo = 0;
+        v1 = (u16)((RenderHead *)v1)->unk10.m.vy;
+        a0->unkDC.w.unkE0.i.hi = v1;
         {
             s32 sub = (s32)((u32)v0 << 0x10) >> 0x18;
             switch (sub) {
@@ -487,7 +489,7 @@ void func_8018103C(Unkstruct_801202A0 *a0)
             case 3:
             case 7:
                 if ((u16)a0->unkFE.h & 2) {
-                    a0->unkE0.i.hi = 0;
+                    a0->unkDC.w.unkE0.i.hi = 0;
                 }
                 break;
             case 4:
@@ -535,7 +537,7 @@ void func_80181948(Unkstruct_801202A0 *a0)
     state = a0->unk34;
     switch (state) {
     case 0:
-        v0 = (s32) *(s16 *)&guess_g_PlayerPosZ - (s32) a0->unkC.i.hi.s;
+        v0 = (s32) (s16)guess_g_PlayerPosZ - (s32) a0->unkC.i.hi.s;
         if (v0 < 0) {
             v0 = -v0;
         }
@@ -588,15 +590,15 @@ void func_80181948(Unkstruct_801202A0 *a0)
             case 2:
             case 5:
             case 6:
-                func_8012C098((void *)a0);
+                func_8012C098(a0);
                 return;
             case 3:
             case 7:
-                guess_FreeActor((void *)a0);
+                guess_FreeActor(a0);
                 break;
             case 4:
                 D_801270CC = D_801270CC - 1;
-                guess_FreeActor((void *)a0);
+                guess_FreeActor(a0);
                 break;
             }
         }

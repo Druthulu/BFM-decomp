@@ -4,7 +4,7 @@ void func_80165FA4(Unkstruct_80126B58 *arg0, SVECTOR *arg1, SVECTOR *arg2)
 {
     MATRIX buf;
     func_80013F3C(&buf);
-    func_80020F34((s32)&buf, arg0->unk20.val + 0x18);
+    func_80020F34(&buf, &arg0->unk20.h->unk18.m);
     ApplyMatrixSV(&buf, arg1, arg1);
     ApplyMatrixSV(&buf, arg2, arg2);
 }

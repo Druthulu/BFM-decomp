@@ -93,10 +93,10 @@ void func_80182268(void *a0) {
 void func_80182338(Unkstruct_801202A0 *param_1) {
     param_1->unk5C.h.unk5C = 0;
     param_1->unk2 = 6;
-    guess_StartActorSequence(param_1, ((u8 *)&D_801B09D0));
+    guess_StartActorSequence(param_1, &D_801B09D0);
     guess_UpdateActorModelMatrix(param_1);
     guess_ClearVelocityAndSetGravity(param_1);
-    ((void (*)(void *, void *))guess_SetLocalVelocity)(param_1, ((u8 *)&D_8018AAEC));
+    ((void (*)(void *, void *))guess_SetLocalVelocity)(param_1, &D_8018AAEC);
     param_1->unk1C = 0;
     param_1->unkC2 = 0;
     param_1->unkC3 = 0;
@@ -151,7 +151,7 @@ void func_80182420(Unkstruct_801202A0 *param_1)
 //   CSE keeps value in $v0, nop in branch delay); *p = *p*15/16 in-place (no temp → immediate store);
 //   C3&1 if inverted (!= 0 puts CBA4 inline / CBF4 out-of-line); gcc reuses $s2(==2) for the ==2 compare.
 
-extern s32 func_8012CC64(s32 a0, void *a1);
+extern s32 func_8012CC64(Unkstruct_801202A0 *a0, SVECTOR *a1);
 
 void func_801824D0(Unkstruct_801202A0 *param_1)
 {
@@ -277,8 +277,8 @@ void func_8018281C(Unkstruct_801202A0 *param_1)
         param_1->unk34 = 0;
         uVar2 = rand();
         param_1->unk1C = (uVar2 & 0x1f) + 0x46;
-        param_1->unkE0.i.lo = 0;
-        param_1->unkE0.i.hi = param_1->unk20.h->unk10.m.vy;
+        param_1->unkDC.w.unkE0.i.lo = 0;
+        param_1->unkDC.w.unkE0.i.hi = param_1->unk20.h->unk10.m.vy;
         switch ((int)((u32)(u16)param_1->unk70 << 0x10) >> 0x18) {
         case 0:
         case 1:
@@ -286,7 +286,7 @@ void func_8018281C(Unkstruct_801202A0 *param_1)
         case 3:
         case 7:
             if (((u16)param_1->unkFE.h & 2) != 0) {
-                param_1->unkE0.i.hi = 0;
+                param_1->unkDC.w.unkE0.i.hi = 0;
             }
             goto do_default;
         case 5:
@@ -326,7 +326,7 @@ void func_80182988(Unkstruct_801202A0 *param_1)
     param_1->unk34 = 1;
     param_1->unk5C.h.unk5E = 0;
     param_1->unk5C.h.unk5C = 0xaa10;
-    guess_StartActorSequence(param_1, ((u8 *)&D_801B0D50));
+    guess_StartActorSequence(param_1, &D_801B0D50);
     param_1->unk100.kSC07_004_801A7604.unk102.b.lo = 0;
     param_1->unk1C   = 0x1e;
 }
@@ -425,7 +425,7 @@ lab_ab0:
             sp.unk2.s = buf[1];
             sp.unk4.s = buf[2];
             sp.unkC.s = arg0->unk20.m->head.unk10.m.vy;
-            tv0 = (Unkstruct_801202A0 *)func_8012C51C(&sp, arg0);
+            tv0 = func_8012C51C(&sp, arg0);
             if (tv0 != 0) {
                 tv0->unk20.m->head.unk10.m.vy = arg0->unk20.m->head.unk10.m.vy;
                 guess_UpdateActorModelMatrix(tv0);

@@ -1420,8 +1420,8 @@ void func_80180450(s32 arg0) {
 
 void func_8018060C(s32 param_1)
 {
-    if (((Unkstruct_801202A0 *)param_1)->unkE0.val != 0) {
-        ((Unkstruct_801202A0 *)param_1)->unkE0.val -= 1;
+    if (((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val != 0) {
+        ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val -= 1;
     } else {
         if ((((Unkstruct_801202A0 *)param_1)->unkDC.val < 0x20) && (guess_SpawnActorNoArg(0x2B5, param_1) != 0)) {
             ((Unkstruct_801202A0 *)param_1)->unkDC.val += 1;

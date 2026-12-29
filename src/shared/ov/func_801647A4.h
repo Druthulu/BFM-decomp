@@ -15,7 +15,7 @@ void func_801647A4(Ent_80164930_80164930 *param_1) {
         { u16 *q = &iVar1->head.unk18.w.unk1A.u; *q = 0; }
         param_1->unk60.u = 0;
         param_1->unk62.u = 0x200;
-        ((s32 (*)(void *))func_80164A74)(param_1);
+        func_80164A74(param_1);
         guess_NextStep(param_1);
     } else {
         func_80164930(param_1);

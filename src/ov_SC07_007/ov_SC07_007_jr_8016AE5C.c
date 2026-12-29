@@ -6,7 +6,7 @@ extern s32 guess_TestGameFlag(s32);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32  guess_TestGameFlag(s32 a0);
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32, void*, s32, s32, s32, s32, s32);
 extern int guess_TestGameFlag(int);
 
@@ -104,7 +104,7 @@ extern int guess_TestGameFlag(int);
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (result is guess_WorldToScreenFlag's return saved in $s0 across the func_80015954 call; the save-move fills the 2nd call's delay slot. func_80015954's return is discarded.)
 
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 
 #include "../shared/ov/func_8016B9F8.h"
 
@@ -159,7 +159,7 @@ extern void func_80015954(SVECTOR *a0, s32 a1);
 /* §71 sibling-first: this is the head of the already-matched func_8016C2C4
  * (src/ov_SC03_099/ov_SC03_099_jr_8016AB6C.c L2707) lifted into its own leaf. */
 
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 
 void aF8016BF50(Unkstruct_8011D030 *param) __asm__("guess_UpdateAttachedPos");
 #include "../shared/ov/func_8016BF50.h"
@@ -191,7 +191,7 @@ void aF8016BF50(Unkstruct_8011D030 *param) __asm__("guess_UpdateAttachedPos");
 // @class: schedule
 // @unstuck(P36): none — MATCH (44 ins; pins $s0/$s1 + hoist call-arg into a temp so its load fills the buf-store delay slot)
 
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 
 #include "../shared/ov/func_8016C2C4.h"
 
@@ -361,7 +361,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 #include "../shared/ov/func_8016E5F4.h"
 
 

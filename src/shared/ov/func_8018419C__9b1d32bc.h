@@ -7,15 +7,15 @@ void func_8018419C(Unkstruct_801202A0 *a0) {
     u16 val;
     u16 temp;
     if (a0->unkDC.i.hi != 0) {
-        val = a0->unkE0.i.lo;
+        val = a0->unkDC.w.unkE0.i.lo;
         val--;
-        a0->unkE0.i.lo = val;
+        a0->unkDC.w.unkE0.i.lo = val;
         val16 = (s16)val;
         if (val16 == 0) {
             func_8013C9C4((s32)D_8018B358);
             temp = D_800B99DC;
             temp = (temp & 7) + 3;
-            a0->unkE0.i.lo = temp;
+            a0->unkDC.w.unkE0.i.lo = temp;
         }
         val = (u16)a0->unkDC.i.hi;
         val--;

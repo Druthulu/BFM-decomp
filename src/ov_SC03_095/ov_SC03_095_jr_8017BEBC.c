@@ -551,7 +551,7 @@ void func_8017E01C(s32 a0) {
         p1.vz = D_80192AB4[i + 1];
         p2.vx = D_80192AB4[i + 2];
         p2.vz = D_80192AB4[i + 3];
-        if (func_8012DEB8(a0, (s32)&p1, (s32)&p2) == 1) {
+        if (func_8012DEB8(a0, &p1, &p2) == 1) {
             D_80126B96 = 0x4004;
         }
     }
@@ -560,7 +560,7 @@ void func_8017E01C(s32 a0) {
         p1.vz = D_80192ADC[i + 1];
         p2.vx = D_80192ADC[i + 2];
         p2.vz = D_80192ADC[i + 3];
-        if (func_8012DEB8(a0, (s32)&p1, (s32)&p2) == 1) {
+        if (func_8012DEB8(a0, &p1, &p2) == 1) {
             D_80126B96 = 0x4004;
         }
     }
@@ -569,7 +569,7 @@ void func_8017E01C(s32 a0) {
         p1.vz = D_80192B04[i + 1];
         p2.vx = D_80192B04[i + 2];
         p2.vz = D_80192B04[i + 3];
-        if (func_8012DEB8(a0, (s32)&p1, (s32)&p2) == 1) {
+        if (func_8012DEB8(a0, &p1, &p2) == 1) {
             D_80126B96 = 0x4004;
         }
     }
@@ -1220,7 +1220,7 @@ void func_8017FA38(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->extC.kSC03_093_801813E0.unkE4 = 1;
     ((Unkstruct_801202A0 *)a0)->unkD0.val = (s32)D_80194EDC;
     ((Unkstruct_801202A0 *)a0)->unkCC.val = (s32)D_80194EDC;
-    ((Unkstruct_801202A0 *)a0)->unkE0.val = *(s32 *)D_80194EDC;
+    ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val = *(s32 *)D_80194EDC;
 }
 
 #define SHARED_FN func_8017FBC4
@@ -1517,12 +1517,12 @@ s32 func_801805C8(s32 arg0) {
     s32 val;
     s32 next;
 
-    val = ((Unkstruct_801202A0 *)arg0)->unkE0.val;
+    val = ((Unkstruct_801202A0 *)arg0)->unkDC.w.unkE0.val;
     if (val == 0) {
         return 1;
     }
     val = val - 1;
-    ((Unkstruct_801202A0 *)arg0)->unkE0.val = val;
+    ((Unkstruct_801202A0 *)arg0)->unkDC.w.unkE0.val = val;
     if (val > 0) {
         return 0;
     }
@@ -1532,12 +1532,12 @@ s32 func_801805C8(s32 arg0) {
     if ((ptr->unk0 & 0x40000000) != 0) {
         ptr = CAST_SIGN(Unkstruct_80180CD4 *, arg0, 0xCC);
     } else if (ptr->unk0 < 0) {
-        ((Unkstruct_801202A0 *)arg0)->unkE0.val = 0;
+        ((Unkstruct_801202A0 *)arg0)->unkDC.w.unkE0.val = 0;
         return 1;
     }
     next = ptr->unk0;
     CAST_SIGN(Unkstruct_80180CD4 *, arg0, 0xD0) = ptr;
-    ((Unkstruct_801202A0 *)arg0)->unkE0.val = next;
+    ((Unkstruct_801202A0 *)arg0)->unkDC.w.unkE0.val = next;
     guess_AllocRenderWorkRecord((s32)ptr->unk4);
     return 0;
 }

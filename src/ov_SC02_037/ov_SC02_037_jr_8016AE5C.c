@@ -4,7 +4,7 @@
 
 extern s32 guess_TestGameFlag(s32);
 extern MATRIX D_800AE620;
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 extern s32 guess_TestGameFlag(s32 arg);
@@ -23,7 +23,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32, void*, s32, s32, s32, s32
 void func_801599A4(Unkstruct_80126B58 *a0);
 void func_8015BDD0(Unkstruct_80126B58 *a0);
 void func_8015BF48(Unkstruct_80126B58 *a0);
-void func_80015954(SVECTOR *a0, s32 a1);
+void func_80015954(SVECTOR *a0, s32 *a1);
 void guess_SpawnSmallObjectType2(void *a0, s32 a1);
 s32 func_801497A8(Unkstruct_80126B58 *a0);
 void func_80149864(Unkstruct_80126B58 *);
@@ -128,7 +128,7 @@ void func_80168BDC(Unkstruct_8011D030 *param_1, s32 param_2, s32 param_3, s32 pa
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (result is guess_WorldToScreenFlag's return saved in $s0 across the func_80015954 call; the save-move fills the 2nd call's delay slot. func_80015954's return is discarded.)
 
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 
 #include "../shared/ov/func_8016B9F8.h"
 
@@ -214,7 +214,7 @@ extern void func_80015954(SVECTOR *a0, s32 a1);
 // @class: schedule
 // @unstuck(P36): none — MATCH (44 ins; pins $s0/$s1 + hoist call-arg into a temp so its load fills the buf-store delay slot)
 
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 
 #include "../shared/ov/func_8016C2C4.h"
 

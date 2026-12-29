@@ -426,7 +426,7 @@ void func_801818E4(s32 param_1) {
     Unkstruct_8011DB30 *v;
 
     r = func_8012CBCC((Unkstruct_801202A0 *)s0);
-    if (func_8012D5E4(s0, (s32)&D_801AD444, (s32)&D_800D3918, 0x40) == 0) {
+    if (func_8012D5E4(s0, &D_801AD444, &D_800D3918, 0x40) == 0) {
         if (r != 0) {
             guess_SpawnSmallObject(6, (void *)s0, CAST_SIGN(s16, s0, 0x6), CAST_SIGN(s16, s0, 0xA),
                           CAST_SIGN(s16, s0, 0xE), 0, 0);
@@ -501,7 +501,7 @@ void func_80181B04(Unkstruct_801202A0 *actor) {
     actor->unk44.w.unk48 = 0x18000;
     switch (actor->unk70 & 0xF) {
     case 0:
-        actor->unkE0.val |= 1;
+        actor->unkDC.w.unkE0.val |= 1;
         actor->unkFE.h = actor->unk78->unk0.s / 2;
         if ((actor->unk70 & 0x8000) == 0) {
             actor->unk2 = 2;
@@ -515,7 +515,7 @@ void func_80181B04(Unkstruct_801202A0 *actor) {
         actor->unk2 = 19;
         D_801D45CC[0] = 40;
         if (actor->unk70 & 0x8000) {
-            actor->unkE0.val |= 0x400;
+            actor->unkDC.w.unkE0.val |= 0x400;
         }
         break;
     case 2:
@@ -731,9 +731,9 @@ void func_80182228(s32 p)
     s32 v0;
 
     guess_StartActorSequence(p, D_801D41E8);
-    v0 = ((Unkstruct_801202A0 *)p)->unkE0.val;
+    v0 = ((Unkstruct_801202A0 *)p)->unkDC.w.unkE0.val;
     ((Unkstruct_801202A0 *)p)->unk2 = 9;
-    ((Unkstruct_801202A0 *)p)->unkE0.val = (v0 | 2) & ~0x10;
+    ((Unkstruct_801202A0 *)p)->unkDC.w.unkE0.val = (v0 | 2) & ~0x10;
 }
 
 void func_80182274(s32 p)
@@ -771,7 +771,7 @@ void func_80182274(s32 p)
             CAST_SIGN(u32, p, 0xE0) &= ~0x10;
             return;
         } else if (s1 < 0x6400) {
-            if ((((Unkstruct_801202A0 *)p)->unkE0.val & 0x10) == 0) {
+            if ((((Unkstruct_801202A0 *)p)->unkDC.w.unkE0.val & 0x10) == 0) {
                 guess_StartActorSequence(p, D_801D4B00);
                 return;
             }

@@ -208,7 +208,7 @@ void func_80187434(void *a0)
     s16 out[4]; /* sp+0x30 */
     Unkstruct_8011DB30 *s0;
 
-    s0 = func_80132EF4((s32)a0, 0x7A);
+    s0 = func_80132EF4(a0, 0x7A);
     if (s0 != 0) {
         out[1] = -0xC5;
         out[0] = 0;
@@ -493,7 +493,7 @@ void func_80187A30(void *arg0, s32 yy, s32 zz)
             }
             if ((s16)yy - 8 == -428) {
                 if ((rand() & 0xF) == 0) {
-                    p = (s32)func_80132EF4((s32)arg0, 0x4D);
+                    p = (s32)func_80132EF4(arg0, 0x4D);
                     if (p != 0) {
                         *(s16 *)(p + 0x6) = (vt[0].vx + vt[1].vx) >> 1;
                         *(u16 *)(p + 0xA) = vt[0].vy;
@@ -516,7 +516,7 @@ void func_80187A30(void *arg0, s32 yy, s32 zz)
 out:
     if (CAST_SIGN(s16, (s32)arg0, 0x102) >= -188 && (guess_g_FrameCounter & 7) == 0) {
         for (k = 0; k < 4; k++) {
-            w = (s32)func_80132EF4((s32)arg0, 0x4D);
+            w = (s32)func_80132EF4(arg0, 0x4D);
             if (w != 0) {
                 *(s32 *)(w + 0x14) = -0x80000 - ((rand() % 5) << 16);
                 ((Unkstruct_800B5BD8 *)*(s32 *)(w + 0x20))->head.unk18.w.unk18.u = ((Unkstruct_800B5BD8 *)*(s32 *)(w + 0x20))->head.unk18.w.unk1A.u = ((rand() % 4) + 2) << 12;
@@ -640,15 +640,15 @@ void func_80188114(s32 param_1)
     s32 a, b, t;
     s16 h;
 
-    t = ((Unkstruct_801202A0 *)param_1)->unkE0.val - 0x40;
-    ((Unkstruct_801202A0 *)param_1)->unkE0.val = t;
+    t = ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val - 0x40;
+    ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val = t;
     if (t < -0x300) {
-        ((Unkstruct_801202A0 *)param_1)->unkE0.val = -0x300;
+        ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val = -0x300;
     }
 
     prim.unk0.v0.v[0].vx = -0x10;
     prim.unk0.v0.v[1].vx = 0x10;
-    h = ((Unkstruct_801202A0 *)param_1)->unkE0.val;
+    h = ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val;
     prim.unk0.v0.v[3].vz = 0;
     prim.unk0.v0.v[2].vz = 0;
     prim.unk0.v0.v[1].vz = 0;
@@ -843,7 +843,7 @@ void func_801886C8(s32 a0) {
         if (v0 != 0) {
             u8 *ptr = (u8 *)&D_8018F208;
 
-            guess_InitObjectKind6((int)v0, (void *)ptr);
+            guess_InitObjectKind6(v0, ptr);
             *(u16 *)(D_801BCA48 + 0x2C) = 0xC010;
             *(u16 *)(D_801BCA48 + 0x1A) = 0x800;
             *(u16 *)(D_801BCA48 + 0x18) = 0x800;

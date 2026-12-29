@@ -1131,7 +1131,7 @@ void func_8017F934(void) {
         sp58[0] = (u16)D_801F8090;
         sp58[1] = (u16)D_801F8090;
         sp58[2] = (u16)D_801F8090;
-        func_80020F34((s32)&sp10, (s32)sp58);
+        func_80020F34(&sp10, sp58);
         func_8017FA2C(&sp10, &D_80186394, &D_80186394 + 2);
     }
 }
@@ -1633,7 +1633,7 @@ void func_80180AE8(void *arg0)
     *(Unkstruct_800B5BD8 **)((s32)arg0 + 8) = ent;
     if (ent != NULL) {
         func_8017F4C0((void *)((s32)arg0 + 0xC), rec->f02, 0);
-        guess_InitObjectKind6((s32)ent, (void *)((s32)arg0 + 0xC));
+        guess_InitObjectKind6(ent, (s32)arg0 + 0xC);
         ent->head.unk18.w.unk18.u = 0;
         ent->head.unk18.w.unk1A.u = 0;
         ent->head.unk4.u |= 0xD0000000;

@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void (*D_8011DB28)(s32 a0);
 extern u16 D_80126DB6;
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern void *memcpy(void *dst, const void *src, u32 n);
 s32 func_80153800(Unkstruct_80126B58 *a0) {
@@ -21,7 +21,7 @@ ret0:
     bVar1 = s1->unkDE.u;
     if (bVar1 >= 0x21) {
         SVECTOR *base = &D_80126DB0;
-        func_80015954(base, (s32)s1 + 4);
+        func_80015954(base, &s1->unk4.val);
         memcpy(&s1->unk88, base, 8);
         s1->unk90.v = s1->unk88.v;
         s1->unk20.h->unk10.m.vy = D_80126DB6;

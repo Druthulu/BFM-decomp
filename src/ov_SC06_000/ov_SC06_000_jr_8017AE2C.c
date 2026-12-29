@@ -12,7 +12,7 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 extern void func_80147364(u16, s32);
 extern void func_80147364(u16 a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 a0);
@@ -334,7 +334,7 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
  * for §162j1/RC-12 levers -- they can mask a semantic error long enough to look load-bearing.
  */
 
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 
 /* new-to-this-TU data symbols (own address only in this function; payload owned by
  * asm/ov_SC03_014/data/tail.data.s, a data-only splat unit -- extern is correct, not a definition,
@@ -2667,12 +2667,12 @@ void func_80182614(void *a0) {
         *p = 0;
         (((Unkstruct_801202A0 *)a0)->unk2)++;
     }
-    val = ((Unkstruct_801202A0 *)a0)->unkE0.i.lo;
+    val = ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.i.lo;
     val--;
-    ((Unkstruct_801202A0 *)a0)->unkE0.i.lo = val;
+    ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.i.lo = val;
     if ((val << 0x10) == 0) {
         func_8013C9C4(&D_801889E4);
-        ((Unkstruct_801202A0 *)a0)->unkE0.i.lo = (D_800B99DC & 7) + 3;
+        ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.i.lo = (D_800B99DC & 7) + 3;
     }
     base = (s32)&engData_801A5878;
     q = &D_801AEBCC;
@@ -5007,10 +5007,10 @@ void aF8018A860(s32 a0, s16 *a1, u8 *a2, u8 *a3)
     ((Unkstruct_80186938 *)s1)->unk0 = (u16)((Unkstruct_80186938_2 *)a1)->vx;
 
     *(B4_80186938 *)((u8 *)s1 + 6) = *(B4_80186938 *)a2;
-    ((Unkstruct_80186938 *)s1)->unk9 = 0;
+    ((Unkstruct_80186938 *)s1)->unk6.cd = 0;
 
     *(B4_80186938 *)((u8 *)s1 + 10) = *(B4_80186938 *)a3;
-    ((Unkstruct_80186938 *)s1)->unkD = 0;
+    ((Unkstruct_80186938 *)s1)->unkA.cd = 0;
 
     v0 = rand() & 0x3f;
     temp_u16 = (u16)((Unkstruct_80186938_2 *)a1)->vy;
@@ -5025,9 +5025,9 @@ void aF8018A860(s32 a0, s16 *a1, u8 *a2, u8 *a3)
     v0 = ((Unkstruct_80186938_2 *)a1)->pad;
     if (v0 != 0) {
         u16 v1 = ((Unkstruct_80186938 *)s1)->unk4.u;
-        ((Unkstruct_80186938 *)s1)->unk9 = 1;
+        ((Unkstruct_80186938 *)s1)->unk6.cd = 1;
         ((Unkstruct_80186938 *)s1)->unk4.u = 0;
-        ((Unkstruct_80186938 *)s1)->unkD = (u8)v1;
+        ((Unkstruct_80186938 *)s1)->unkA.cd = (u8)v1;
     }
 }
 
@@ -5069,7 +5069,7 @@ void func_80186A48(s32 a0, s32 a1) {
     if (a1 == 0) {
         ((Unkstruct_80181970 *)s1)->unk0 = 0;
     } else {
-        ((Unkstruct_80181970 *)s1)->unk9 = 2;
+        ((Unkstruct_80181970 *)s1)->unk6.cd = 2;
     }
 }
 
@@ -5096,12 +5096,12 @@ void func_80186A94(void) {
     do {
         if (((Unkstruct_80181970 *)p)->unk0 != 0) {
             func_80186B70(i);
-            switch (((Unkstruct_80181970 *)p)->unk9) {
+            switch (((Unkstruct_80181970 *)p)->unk6.cd) {
             case 1:
-                if (((Unkstruct_80181970 *)p)->unk4.s < ((Unkstruct_80181970 *)p)->unkD) {
+                if (((Unkstruct_80181970 *)p)->unk4.s < ((Unkstruct_80181970 *)p)->unkA.cd) {
                     ((Unkstruct_80181970 *)p)->unk4.s = ((Unkstruct_80181970 *)p)->unk4.s + 8;
                 } else {
-                    ((Unkstruct_80181970 *)p)->unk9 = 0;
+                    ((Unkstruct_80181970 *)p)->unk6.cd = 0;
                 }
                 break;
             case 2:

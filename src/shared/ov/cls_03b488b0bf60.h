@@ -4,7 +4,7 @@ s32 SHARED_FN(s32 a0)
 {
     s16 *s1;
     s16 rv[4];
-    s16 vec[4];
+    SVECTOR vec;
     Blk20 m;
     s16 out[4];
 
@@ -12,13 +12,13 @@ s32 SHARED_FN(s32 a0)
     if (s1 != 0) {
         m = D_800AE620;
 
-        vec[2] = 0x1800;
-        vec[1] = 0x1800;
-        vec[0] = 0x1800;
+        vec.vz = 0x1800;
+        vec.vy = 0x1800;
+        vec.vx = 0x1800;
 
         RotMatrixY(*(s16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x12), &m);
 
-        func_80020F34((s32)&m, (s32)vec);
+        func_80020F34(&m, &vec);
 
         SetRotMatrix(&m);
 

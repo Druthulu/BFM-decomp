@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80163C2C(Ent_80164930_80164930 *param_1) {
     extern void func_80147364(u16 param_1, u16 param_2);
-    extern void func_80015954(SVECTOR *a0, s32 a1);
+    extern void func_80015954(SVECTOR *a0, s32 *a1);
     extern void (*D_8011DB10)(s32);
     u8 dead[0x20];
     MATRIX buf;
@@ -17,12 +17,12 @@ void func_80163C2C(Ent_80164930_80164930 *param_1) {
     ((void (*)(void))func_80164530)();
     iVar3->head.unk10.m.vz = (param_1->unk20.h->unk10.m.vz + 0x71) & 0xfff;
     func_80013F3C(&buf);
-    ((void (*)(void *, s32))func_800126C4)(&buf, param_1->unk60.s);
-    ((void (*)(void *, s32))func_800123F0)(&buf, param_1->unk64.s);
-    ((void (*)(void *, s32))func_80012558)(&buf, param_1->unk62.s);
-    ((void (*)(void *, s32))func_80012558)(&buf, iVar3->head.unk10.m.vy);
-    ((void (*)(void *, s32))func_800126C4)(&buf, iVar3->head.unk10.m.vx);
-    ((void (*)(void *, s32))func_800123F0)(&buf, iVar3->head.unk10.m.vz);
+    func_800126C4(&buf, param_1->unk60.s);
+    func_800123F0(&buf, param_1->unk64.s);
+    func_80012558(&buf, param_1->unk62.s);
+    func_80012558(&buf, iVar3->head.unk10.m.vy);
+    func_800126C4(&buf, iVar3->head.unk10.m.vx);
+    func_800123F0(&buf, iVar3->head.unk10.m.vz);
     ((void (*)(void *, s32, s32, s32, void *))func_80163194)(param_1, 0, 0, 0x18000, &buf);
     ((void (*)(void *))guess_AddVelocityToPos_2)(param_1);
     iVar3->unk34.coord = buf;
@@ -50,7 +50,7 @@ void func_80163C2C(Ent_80164930_80164930 *param_1) {
             guess_CopyVec3HighHalves(&param_1->unk4, &param_1->unk58.sv);
         } else {
             (*D_8011DB10)((s32)&param_1->unk58.sv);
-            func_80015954(&param_1->unk58.sv, (s32)&param_1->unk4);
+            func_80015954(&param_1->unk58.sv, &param_1->unk4.val);
         }
         param_1->unk66.u = 0;
         func_80147364(4, 0x448);

@@ -717,7 +717,7 @@ void func_8017E1F0(s32 param_)
         }
         ((Unkstruct_801202A0 *)s1)->unkFE.h = 900;
         ((Unkstruct_801202A0 *)s1)->unk1C = 0;
-        ((Unkstruct_801202A0 *)s1)->unkE0.val = 0;
+        ((Unkstruct_801202A0 *)s1)->unkDC.w.unkE0.val = 0;
         ((Unkstruct_801202A0 *)s1)->unk34 = ((Unkstruct_801202A0 *)s1)->unk34 + 1;
         guess_RequestSound(4, 0x956);
         guess_RequestSound(0x957, 0);
@@ -754,8 +754,8 @@ void func_8017E1F0(s32 param_)
             i++;
         }
         guess_RequestSound(0x953, 0);
-        cnt = ((Unkstruct_801202A0 *)s1)->unkE0.val + 1;
-        ((Unkstruct_801202A0 *)s1)->unkE0.val = cnt;
+        cnt = ((Unkstruct_801202A0 *)s1)->unkDC.w.unkE0.val + 1;
+        ((Unkstruct_801202A0 *)s1)->unkDC.w.unkE0.val = cnt;
         if (cnt < 2) {
             rnd = rand();
             cur = *(s16 *)(((Unkstruct_801202A0 *)s1)->unk20.p + 0x12);
@@ -2384,7 +2384,7 @@ void func_8018150C(int param_1)
     iVar3b = iVar3;
     ((Unkstruct_8011D030 *)param_1)->unk20.s = iVar3;
     if (iVar3 != 0) {
-        ((void (*)(int, int))guess_InitObjectKind6)(iVar3, iVar5);
+        guess_InitObjectKind6(iVar3, iVar5);
         ((void (*)(int, int))guess_BuildCircle12Points)(iVar5, 0x10);
         ((void (*)(int))func_80181700)(iVar5);
         *(u32 *)(iVar3 + 4) = *(u32 *)(iVar3 + 4) | 0x50000000;

@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80147628(Unkstruct_80126B58 *a0) {
     Unkstruct_8001C9D0 *s2 = a0->unk20.m;
-    s32 s1 = (s32)&s2->unk34.coord;
+    MATRIX *s1 = &s2->unk34.coord;
     func_80013F3C(s1);
     func_80012558(s1, a0->unk102.s);
     func_800126C4(s1, a0->unk100.s);
@@ -13,13 +13,13 @@ void func_80147628(Unkstruct_80126B58 *a0) {
         func_80012558(s1, s2->head.unk10.m.vy);
     }
     if (a0->unk136.u & 1) {
-        func_800126C4((s32)&s2->unk34.coord, a0->unk130.s);
+        func_800126C4(&s2->unk34.coord, a0->unk130.s);
     } else {
-        func_800126C4((s32)&s2->unk34.coord, s2->head.unk10.m.vx);
+        func_800126C4(&s2->unk34.coord, s2->head.unk10.m.vx);
     }
     if (a0->unk136.u & 4) {
-        func_800123F0((s32)&s2->unk34.coord, a0->unk134);
+        func_800123F0(&s2->unk34.coord, a0->unk134);
     } else {
-        func_800123F0((s32)&s2->unk34.coord, s2->head.unk10.m.vz);
+        func_800123F0(&s2->unk34.coord, s2->head.unk10.m.vz);
     }
 }

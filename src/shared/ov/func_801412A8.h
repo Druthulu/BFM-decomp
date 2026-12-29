@@ -16,6 +16,7 @@ TILE * guess_DrawGaugeBar(out, a1, a2, a3, a4, a5)
     int y;
     int color;
     int val;
+    volatile u16 *pb;
     p.tile = out;
     y = a5;
     color = 0xF800F8;
@@ -32,24 +33,25 @@ TILE * guess_DrawGaugeBar(out, a1, a2, a3, a4, a5)
     p.w->unk0.v1.unk4 = color | 0x60000000;
     p.w->unk0.v1.unk8 = a4 | (((short)y + 0xA) << 16);
     p.w->unk0.v1.unkC = val | 0x20000;
-    addPrim_1412A8(&OT_1412A8[2], p.w);
+    pb = &guess_g_DoubleBufferIndex;
+    addPrim(&aFrontOrderingTables[*pb].unk4.v0.org[2], p.tile);
     p.tile++;
     p.w->unk0.v1.unk4 = 0x60080808;
     p.w->unk0.v1.unk0 = 0x03000000;
     p.w->unk0.v1.unk8 = a4 | (((short)y + 0xA) << 16);
     p.w->unk0.v1.unkC = 0x2005E;
-    addPrim_1412A8(&OT_1412A8[2], p.w);
+    addPrim(&aFrontOrderingTables[*pb].unk4.v0.org[2], p.tile);
     p.tile++;
     p.w->unk0.v1.unk4 = 0x60FFFFFF;
     p.w->unk0.v1.unk0 = 0x03000000;
     p.w->unk0.v1.unk8 = (((short)y + 9) << 16) | (u16)(a4 - 1);
     p.w->unk0.v1.unkC = 0x20060;
-    addPrim_1412A8(&OT_1412A8[2], p.w);
+    addPrim(&aFrontOrderingTables[*pb].unk4.v0.org[2], p.tile);
     p.tile++;
     p.w->unk0.v1.unk0 = 0x03000000;
     p.w->unk0.v1.unk4 = 0x60E0C0A0;
     p.w->unk0.v1.unk8 = (((short)y + 0xB) << 16) | (u16)(a4 - 1);
     p.w->unk0.v1.unkC = 0x20060;
-    addPrim_1412A8(&OT_1412A8[2], p.w);
+    addPrim(&aFrontOrderingTables[*pb].unk4.v0.org[2], p.tile);
     return p.tile + 1;
 }

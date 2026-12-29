@@ -91,7 +91,7 @@ s32 func_8017E6F0(s32 param_1, s32 param_2) {
             __asm__("" : "=r"(e) : "0"(e));                  /* [5] */  // !FAKE: launder — NEEDED DIFFERS (P36 rung B tus9) wall:greg-priority
             if (t < lim) {
                 if (*(s16 *)((u8 *)e + off + 2) == 0 ||
-                    (((s32(*)(s32))guess_TestGameFlag)(*(s16 *)((u8 *)e + off + 2)) & 0xFF) == 0) {
+                    (guess_TestGameFlag(*(s16 *)((u8 *)e + off + 2)) & 0xFF) == 0) {
                     idx = -1;
                 }
             }
@@ -409,7 +409,7 @@ void func_8017F190(Unkstruct_801202A0 *a0)
 void func_8017F1FC(Unkstruct_801202A0 *param_1) {
     s16 h;
     if (func_801789AC(param_1) != 0) {
-        func_80178D18((void *)param_1);
+        func_80178D18(param_1);
         func_801746A4();
         h = (s16)param_1->unk2;
         param_1->unk1C = 0x10;
@@ -574,7 +574,7 @@ void func_8017F5D4(Unkstruct_801202A0 *a0)
 
 void func_8017F61C(Unkstruct_801202A0 *param_1) {
     if (func_801789AC(param_1) != 0) {
-        func_80178D18((void *)param_1);
+        func_80178D18(param_1);
         func_801746A4();
         param_1->unk1C = 0x10;
         param_1->unk2 = 6;

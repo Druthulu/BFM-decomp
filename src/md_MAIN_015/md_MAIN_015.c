@@ -137,12 +137,12 @@ void func_800CB2E0(void *arg0) {
     if (guess_TickWaitTimer_2((s32)a0v)) {
         do { guess_SpawnSmallObject(3, a0v, a0v->unk4.i.hi.s, a0v->unk8.i.hi.s, a0v->unkC.i.hi.s, 0, 0x80001C00); } while (0);
     } else {
-        u8 *bp;
-        bp = buf + 0x20;
+        MATRIX *bp;
+        bp = (MATRIX *)(buf + 0x20);
         func_80013F3C(bp);
-        func_800126C4((s32)bp, fp->unk10.m.vx);
-        func_800123F0((s32)bp, fp->unk10.m.vz);
-        func_80012558((s32)bp, fp->unk10.m.vy);
+        func_800126C4(bp, fp->unk10.m.vx);
+        func_800123F0(bp, fp->unk10.m.vz);
+        func_80012558(bp, fp->unk10.m.vy);
         func_80163194((s32)a0v, 0, 0, 0, (s32)bp);
         guess_AddVelocityToPos_2((s32 *)a0v);
         func_80163408((s32)a0v, 0x10, 0x80, 0x200);

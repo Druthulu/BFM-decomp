@@ -220,7 +220,7 @@ void func_800CD204(Ent_80164930_80164930 *arg0) {
     }
     sp10[1] = sp10[1] + (v1 >> 8);
     arg0->unk60.s = (arg0->unk60.u + 0x38) & 0xFFF;
-    func_80015954(sp10, (u8 *)arg0 + 4);
+    func_80015954(sp10, &arg0->unk4.val);
 }
 
 void func_800CD328(Ent_80164930_80164930 *param_1)

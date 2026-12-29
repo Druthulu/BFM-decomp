@@ -441,7 +441,7 @@ void func_8017E54C(s32 a0)
         func_8002A520((void *)a0);
     }
     if (((Unkstruct_801202A0 *)a0)->extF.kSC06_016_8017EC50.unkC9 != 0) {
-        func_8002A790((void *)a0);
+        func_8002A790(a0);
     }
 
     if (((Unkstruct_801202A0 *)a0)->unk76 <= 0) {

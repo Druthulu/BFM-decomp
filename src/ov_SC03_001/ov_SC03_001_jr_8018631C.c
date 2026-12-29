@@ -165,7 +165,7 @@ void func_801867A8(void *a0) {
 extern void func_80178BF8(void);
 
 
-s32 func_80186828(void *a0)
+s32 func_80186828(Unkstruct_801202A0 *a0)
 {
     void *s0 = a0;
     void **v0p;
@@ -310,7 +310,7 @@ void func_80186B54(u32 ent, u32 arg1) {
 
 extern void func_80178BF8(void);
 
-s32 func_80186C54(void *a0)
+s32 func_80186C54(Unkstruct_801202A0 *a0)
 {
     s32 ptr;
     u16 st;

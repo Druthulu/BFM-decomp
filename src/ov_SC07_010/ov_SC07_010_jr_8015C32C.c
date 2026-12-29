@@ -10,7 +10,7 @@ extern s32 D_80127098;
 extern s32 D_80127094;
 extern s32 D_80127090;
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 extern s32 D_80127090;
 extern s32 D_80127094;
 extern s32 D_80127098;

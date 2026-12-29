@@ -717,7 +717,7 @@ void func_8017FEA0(s32 s1)
             ((Unkstruct_801202A0 *)s1)->unkCC.val = s2;
             if (s2 != 0) {
                 s32 s0 = (s32)&D_801AAAE0;
-                guess_InitObjectKind6(s2, (void *)s0);
+                guess_InitObjectKind6(s2, s0);
                 guess_BuildCircle12Points((void *)s0, 0x80);
                 *(CVECTOR *)s0 = *(CVECTOR *)&D_801A94BC;
                 *(CVECTOR *)&D_801AAAE4 = *(CVECTOR *)&D_801A94C0;
@@ -1686,10 +1686,10 @@ void aF8018A860(s32 a0, s16 *a1, u8 *a2, u8 *a3)
     ((Unkstruct_80181ABC_2 *)s1)->unk0 = *(u16 *)a1;
 
     *(B4_80181ABC *)((u8 *)s1 + 6) = *(B4_80181ABC *)a2;
-    ((Unkstruct_80181ABC_2 *)s1)->unk9 = 0;
+    ((Unkstruct_80181ABC_2 *)s1)->unk6.cd = 0;
 
     *(B4_80181ABC *)((u8 *)s1 + 10) = *(B4_80181ABC *)a3;
-    ((Unkstruct_80181ABC_2 *)s1)->unkD = 0;
+    ((Unkstruct_80181ABC_2 *)s1)->unkA.cd = 0;
 
     v0 = rand() & 0x3f;
     temp_u16 = *(u16 *)((u8 *)a1 + 2);
@@ -1704,9 +1704,9 @@ void aF8018A860(s32 a0, s16 *a1, u8 *a2, u8 *a3)
     v0 = *(s16 *)((u8 *)a1 + 6);
     if (v0 != 0) {
         u16 v1 = ((Unkstruct_80181ABC_2 *)s1)->unk4.u;
-        ((Unkstruct_80181ABC_2 *)s1)->unk9 = 1;
+        ((Unkstruct_80181ABC_2 *)s1)->unk6.cd = 1;
         ((Unkstruct_80181ABC_2 *)s1)->unk4.u = 0;
-        ((Unkstruct_80181ABC_2 *)s1)->unkD = (u8)v1;
+        ((Unkstruct_80181ABC_2 *)s1)->unkA.cd = (u8)v1;
     }
 }
 
@@ -1748,7 +1748,7 @@ void func_80181BCC(s32 a0, s32 a1) {
     if (a1 == 0) {
         ((Unkstruct_80181970 *)s1)->unk0 = 0;
     } else {
-        ((Unkstruct_80181970 *)s1)->unk9 = 2;
+        ((Unkstruct_80181970 *)s1)->unk6.cd = 2;
     }
 }
 
@@ -1775,12 +1775,12 @@ void func_80181C18(void) {
     do {
         if (((Unkstruct_80181970 *)p)->unk0 != 0) {
             func_80181CF4(i);
-            switch (((Unkstruct_80181970 *)p)->unk9) {
+            switch (((Unkstruct_80181970 *)p)->unk6.cd) {
             case 1:
-                if (((Unkstruct_80181970 *)p)->unk4.s < ((Unkstruct_80181970 *)p)->unkD) {
+                if (((Unkstruct_80181970 *)p)->unk4.s < ((Unkstruct_80181970 *)p)->unkA.cd) {
                     ((Unkstruct_80181970 *)p)->unk4.s = ((Unkstruct_80181970 *)p)->unk4.s + 8;
                 } else {
-                    ((Unkstruct_80181970 *)p)->unk9 = 0;
+                    ((Unkstruct_80181970 *)p)->unk6.cd = 0;
                 }
                 break;
             case 2:
@@ -2414,7 +2414,7 @@ void func_8018277C(s32 a0) {
         p1.vz = D_8019C590[i + 1];
         p2.vx = D_8019C590[i + 2];
         p2.vz = D_8019C590[i + 3];
-        if (func_8012DEB8(a0, (s32)&p1, (s32)&p2) == 1) {
+        if (func_8012DEB8(a0, &p1, &p2) == 1) {
             D_80126B96 = 0x4004;
         }
     }
@@ -2423,7 +2423,7 @@ void func_8018277C(s32 a0) {
         p1.vz = D_8019C5B8[i + 1];
         p2.vx = D_8019C5B8[i + 2];
         p2.vz = D_8019C5B8[i + 3];
-        if (func_8012DEB8(a0, (s32)&p1, (s32)&p2) == 1) {
+        if (func_8012DEB8(a0, &p1, &p2) == 1) {
             D_80126B96 = 0x4004;
         }
     }
@@ -2432,7 +2432,7 @@ void func_8018277C(s32 a0) {
         p1.vz = D_8019C5E0[i + 1];
         p2.vx = D_8019C5E0[i + 2];
         p2.vz = D_8019C5E0[i + 3];
-        if (func_8012DEB8(a0, (s32)&p1, (s32)&p2) == 1) {
+        if (func_8012DEB8(a0, &p1, &p2) == 1) {
             D_80126B96 = 0x4004;
         }
     }

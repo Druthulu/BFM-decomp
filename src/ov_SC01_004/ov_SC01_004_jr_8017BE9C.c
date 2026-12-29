@@ -265,25 +265,25 @@ void func_8017D4A4(void) {
        fixed-address D_80115126 load may hoist above it (sched.c true_dependence
        escape: /s + varying vs non-/s + fixed). */
 
-    u8 *base;
-    u16 *q;
+    s16 *base;
+    s16 *q;
     s16 i;
 
     i = 0;
-    base = (u8 *)&guess_g_MenuTransitionTimer;
-    ((Hd4a4 *)base)->h = 0;
+    base = &guess_g_MenuTransitionTimer;
+    *base = 0;
     D_80115134 = D_8018C12C[D_80115126];
     D_80190110 = 0;
-    q = (u16 *)(base + 0x40);
+    q = base + 0x20;
 
     for (; i < 3; i++) {
-        D_80115138[i] = *(u16 *)(D_80115134 + i * 0x20);
+        D_80115138[i] = D_80115134[i].f0;
         /* q[i]: INDIRECT_REF of a top-level PLUS_EXPR through a TYPED pointer
            -> /s, so the D_80190118 load hoists above this store. */
-        q[i] = *(u16 *)(D_80115134 + i * 0x20 + 2);
+        q[i] = D_80115134[i].f2;
         if (D_80190118 == 0) {
             guess_g_MenuPanelCursors[i].h = 0;
-            if (*(s16 *)((u8 *)q - 0x32) == 0) {
+            if (q[-0x19] == 0) {
                 guess_g_MenuPanelScrollTops[i] = 0;
             }
         }
@@ -529,7 +529,7 @@ void func_8017DAB4(void) {
         }
     } else {
         if ((func_80014ED4(0) & 0x50) != 0) {
-            idx = *(u16 *)&guess_g_MenuPanel;
+            idx = guess_g_MenuPanel;
             if (D_80115138[idx] == 8) {
                 func_8017EB30(0xF, guess_GetMenuPanelCursorIndex(idx));
             }
@@ -585,7 +585,7 @@ s32 func_8017DC38(void) {
     }
     val = func_80015018(0);
     p11a = &guess_g_MenuPanel;
-    ret = guess_GetMenuPanelCursorIndex(*(s16 *)p11a);
+    ret = guess_GetMenuPanelCursorIndex((s16)*p11a);
     c = D_80115138[*p11a];
 
     if (flags & 0x40) {
@@ -780,10 +780,10 @@ void func_8017DF18(void) {
     extern s32  func_80137D08(s32, void *, s16);
     extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);
     extern s16  xf8017EF8C(void) __asm__("func_8017EF8C");
-    extern s32 *xf8017E1D4(s32 *, s32, s32) __asm__("func_8017E1D4");
+    extern s32 *xf8017E1D4(s32 *, Panel_8017E978_8017E1D4 *, s32) __asm__("func_8017E1D4");
 
     s32 *ot;
-    s32 panel;
+    Panel_8017E978_8017E1D4 *panel;
     void *label;
     register s32 zr __asm__("$0");  // !FAKE: pin $0 — NEEDED DIFFERS (P36 rung B tus8) wall:dbr-delay-fill
     s32 n;
@@ -817,7 +817,7 @@ void func_8017DF18(void) {
     }
 
     if (guess_g_MenuPanel != 0) {
-        u32 t = *(u16 *)&D_80115126;
+        u32 t = (u16)D_80115126;
         if (t - 2 < 2) {
             n = 3;
         } else {
@@ -837,7 +837,7 @@ void func_8017DF18(void) {
                 ot = xf8017E1D4(ot, panel, (s32)i);
             }
             i = i + 1;
-            panel = panel + 0x20;
+            panel++;
         } while ((s32)i < lim);
     }
 

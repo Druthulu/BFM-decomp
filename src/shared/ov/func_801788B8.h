@@ -1,6 +1,6 @@
 /* func_801788B8 — shared body (overlay slot 0x80128158, h_exact 3555a568). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-Unkstruct_801202A0 *func_801788B8(Unkstruct_801202A0 *arg0, s32 (*arg1)(void *)) {
+Unkstruct_801202A0 *func_801788B8(Unkstruct_801202A0 *arg0, s32 (*arg1)(Unkstruct_801202A0 *)) {
     Unkstruct_801202A0 *iVar1;
     SVECTOR pos;
     iVar1 = guess_SpawnActor(0x83, arg0->unk70, 0);

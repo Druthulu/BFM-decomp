@@ -55,14 +55,14 @@ void func_801832E0(Unkstruct_801202A0 *work)
     func_8013C0F8((s32)&D_801B5D38);
     func_8013C0F8((s32)&D_801B86B4);
     work->unkDC.i.lo = 0;
-    work->unkE0.val = 0;
+    work->unkDC.w.unkE0.val = 0;
     work->extC.kSC03_118_80183280.unkE4.val = 0;
     work->extC.kSC03_118_80183280.unkE8 = 0;
     if ((guess_TestGameFlag(0xB8) & 0xFF) == 0) {
         work->unk2++;
     } else {
         func_8013373C(0);
-        work->unkE0.i.hi = -0xF7;
+        work->unkDC.w.unkE0.i.hi = -0xF7;
         work->unk2 = 4;
     }
 }
@@ -76,7 +76,7 @@ void func_801833C4(s32 arg0)
 
 #define P ((Unkstruct_801202A0 *)arg0)
 
-    func_80180A64(&engData_801A5878, D_801B5D38, P->unkDC.i.lo, P->unkE0.i.hi);
+    func_80180A64(&engData_801A5878, D_801B5D38, P->unkDC.i.lo, P->unkDC.w.unkE0.i.hi);
     func_80180A64(&engData_801A5878, D_801B86B4, P->unkDC.i.lo, P->extC.kSC03_118_80183280.unkE4.i.hi);
     P->unkDC.i.lo = (u16)P->unkDC.i.lo + 8;
     if (D_801270C8 != 0) {
@@ -95,7 +95,7 @@ void func_801834DC(s32 arg0)
 
 #define P ((Unkstruct_801202A0 *)arg0)
 
-    func_80180A64(&engData_801A5878, D_801B5D38, P->unkDC.i.lo, P->unkE0.i.hi);
+    func_80180A64(&engData_801A5878, D_801B5D38, P->unkDC.i.lo, P->unkDC.w.unkE0.i.hi);
     func_80180A64(&engData_801A5878, D_801B86B4, P->unkDC.i.lo, P->extC.kSC03_118_80183280.unkE4.i.hi);
     if (--P->extC.kSC03_118_80183280.unkEC == 0) {
         func_8013C9C4(D_8018A0C4);
@@ -113,9 +113,9 @@ extern s32 D_801B86B4;
 
 void func_80183634(Unkstruct_801202A0 *work)
 {
-    func_80180A64(&engData_801A5878, &D_801B5D38, work->unkDC.i.lo, work->unkE0.i.hi);
+    func_80180A64(&engData_801A5878, &D_801B5D38, work->unkDC.i.lo, work->unkDC.w.unkE0.i.hi);
     func_80180A64(&engData_801A5878, &D_801B86B4, work->unkDC.i.lo, work->extC.kSC03_118_80183280.unkE4.i.hi);
-    work->unkE0.val = work->unkE0.val + -0x252E5;
+    work->unkDC.w.unkE0.val = work->unkDC.w.unkE0.val + -0x252E5;
     work->extC.kSC03_118_80183280.unkE4.val = work->extC.kSC03_118_80183280.unkE4.val + 0x168D6;
     work->unkDC.i.lo = work->unkDC.i.lo + 0xC;
     if ((s16)(++work->extC.kSC03_118_80183280.unkE8) >= 0x6A) {
@@ -136,7 +136,7 @@ void func_801837B0(s32 arg0)
 
     func_80180A64(&engData_801A5878, &D_801B5D38,
                   ((Unkstruct_801202A0 *)arg0)->unkDC.i.lo,
-                  ((Unkstruct_801202A0 *)arg0)->unkE0.i.hi);
+                  ((Unkstruct_801202A0 *)arg0)->unkDC.w.unkE0.i.hi);
     ((Unkstruct_801202A0 *)arg0)->unkDC.i.lo += 7;
 }
 

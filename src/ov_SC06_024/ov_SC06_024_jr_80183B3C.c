@@ -136,7 +136,7 @@ void func_80183DBC(s32 param_1) {
     Unkstruct_8011DB30 *v;
 
     r = func_8012CBCC(s0);
-    if (func_8012D5E4(s0, (s32)&D_801AC588, (s32)&D_800D3918, 0x40) == 0) {
+    if (func_8012D5E4(s0, &D_801AC588, &D_800D3918, 0x40) == 0) {
         if (r != 0) {
             guess_SpawnSmallObject(6, (void *)s0, ((Unkstruct_80126B58 *)s0)->unk4.i.hi.s, ((Unkstruct_80126B58 *)s0)->unk8.i.hi.s,
                           ((Unkstruct_80126B58 *)s0)->unkC.i.hi.s, 0, 0);
@@ -212,7 +212,7 @@ void func_80183FDC(Unkstruct_801202A0 *actor) {
     actor->unk44.w.unk48 = 0x18000;
     switch (actor->unk70 & 0xF) {
     case 0:
-        actor->unkE0.val |= 1;
+        actor->unkDC.w.unkE0.val |= 1;
         actor->unkFE.h = actor->unk78->unk0.s / 2;
         if ((actor->unk70 & 0x8000) == 0) {
             actor->unk2 = 2;
@@ -226,7 +226,7 @@ void func_80183FDC(Unkstruct_801202A0 *actor) {
         actor->unk2 = 19;
         D_801D3710[0] = 40;
         if (actor->unk70 & 0x8000) {
-            actor->unkE0.val |= 0x400;
+            actor->unkDC.w.unkE0.val |= 0x400;
         }
         break;
     case 2:

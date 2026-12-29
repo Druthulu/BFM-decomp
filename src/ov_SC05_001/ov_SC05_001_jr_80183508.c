@@ -395,7 +395,7 @@ void func_80183BB0(s32 param_1)
 
 void func_80183C9C(s32 param_1)
 {
-    extern s32 func_8012CC64(s32 a0, void *a1);
+    extern s32 func_8012CC64(Unkstruct_801202A0 *a0, SVECTOR *a1);
 
     s32 iVar1;
 
@@ -542,7 +542,7 @@ void func_80184028(s32 param_1)
 
 
 void func_801840AC(s32 param_1) {
-    extern s32 func_8012CC64(s32 a0, void *a1);
+    extern s32 func_8012CC64(Unkstruct_801202A0 *a0, SVECTOR *a1);
 
     u8 bVar1;
     s32 uVar3;
@@ -849,7 +849,7 @@ void func_8018495C(s32 param_1)
 }
 
 void func_801849C4(s32 param_1) {
-    if (((s32 (*)(s32))func_8012BE54)(param_1) < 0x100001) {
+    if (func_8012BE54(param_1) < 0x100001) {
         if ((((Unkstruct_801202A0 *)param_1)->unk1C % ((Unkstruct_801202A0 *)param_1)->unkFC.h) == 0) {
             func_80184AF8(param_1);
             guess_SpawnActor(0x183, 1, param_1);

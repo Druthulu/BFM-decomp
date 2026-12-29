@@ -10,7 +10,7 @@
      /* 0x20 */
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
@@ -276,16 +276,16 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-s32 func_8017D294(Unkstruct_8011D030 *a0) {
-    if (--(*(s32 *)((u8 *)a0 + 0x28)) == -1) {
+s32 func_8017D294(Dst *a0) {
+    if (--a0->unk28 == -1) {
         guess_RequestSound(0x1C, 0);
         func_8001BFD0();
         guess_RequestSound(0x1D, 0);
-        ((void (*)(u16))func_800D0C48)(1);
+        func_800D0C48(1);
         guess_RequestSound(4, 0x574);
         guess_RequestSound(0x20, 0);
         func_800D1E28();
-        *(u8 *)((u8 *)a0 + 0x15) += 1;
+        a0->unk15 += 1;
     }
     return 0;
 }
@@ -301,8 +301,8 @@ s32 func_8017D294(Unkstruct_8011D030 *a0) {
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-s32 func_8017D384(Unkstruct_8011D030 *a0) {
-    if (--(*(s32 *)((u8 *)a0 + 0x28)) == -1) {
+s32 func_8017D384(Dst *a0) {
+    if (--a0->unk28 == -1) {
         guess_RequestSound(0x1C, 0);
         func_8001BFD0();
         guess_RequestSound(0x1D, 0);
@@ -310,7 +310,7 @@ s32 func_8017D384(Unkstruct_8011D030 *a0) {
         guess_RequestSound(4, 0x574);
         guess_RequestSound(0x20, 0);
         func_800D1E28();
-        *(u8 *)((u8 *)a0 + 0x15) += 1;
+        a0->unk15 += 1;
     }
     return 0;
 }
@@ -376,7 +376,7 @@ void func_8017D7E0(Unkstruct_801202A0 *param_1) {
         obj->head.unk2C.u = 1;
         guess_CopyVec3HighHalves(&param_1->unk4, (s32 *)((u8 *)param_1 + 0xFC));
         func_8017D878(param_1);
-        func_8012AD50((void *)param_1);
+        func_8012AD50(param_1);
     }
 }
 
@@ -385,7 +385,7 @@ void func_8017D7E0(Unkstruct_801202A0 *param_1) {
 
 /* 4 bytes, alignment 1 -> struct assignment lowers to lwl/lwr + swl/swr */
 
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 
 void func_8017D878(Unkstruct_801202A0 *a0) {
     s32 sp10[2];
@@ -395,15 +395,13 @@ void func_8017D878(Unkstruct_801202A0 *a0) {
 
     owner = CAST_SIGN(s32 *, (u8 *)a0, 0x20);
 
-    /* the TU spells guess_WorldToScreenFlag as void/(s32); the callee really leaves the
-       GTE flag word in $v0, so call it through a §17a-1 byte-neutral cast */
-    if (((s32 (*)(s32, s32))guess_WorldToScreenFlag)((u8 *)a0 + 0xFC, (s32)sp10) & ~0x1000) {
+    if (guess_WorldToScreenFlag(&a0->unkFC, sp10) & ~0x1000) {
         owner[1] |= 0x80000000;
     } else {
         owner[1] &= 0x7FFFFFFF;
     }
 
-    func_80015954((s32)sp10, (u8 *)a0 + 4);
+    func_80015954((SVECTOR *)sp10, &a0->unk4.val);
 
     t = (guess_g_FrameCounter & 1) << 2;
     col.r = t + 0x40;
@@ -465,7 +463,7 @@ void func_8017DB60(Unkstruct_8011DB30 *a0) {
             CAST_WIDTH(u32, p, 0x2C) = D_80181D90++ & 7;
         }
         guess_RequestSound(0x572, 0);
-        func_801292C8((u8 *)s0);
+        func_801292C8(s0);
     }
 }
 
@@ -548,10 +546,10 @@ void func_8017DE80(Unkstruct_8011DB30 *a0)
 {
 
     Unkstruct_800B5BD8 *s1;
-    u8 *p;
+    Poly12Obj *p;
 
     s1 = a0->unk20.spr;
-    p = D_80190330 + a0->unk2C.val.s * 0x40;
+    p = &D_80190330[a0->unk2C.val.s];
     func_8001CD50(s1, p);
     s1->head.unk18.w.unk1E.s = 0xCCC;
     s1->head.unk10.m.vx = 0x400;
@@ -559,12 +557,12 @@ void func_8017DE80(Unkstruct_8011DB30 *a0)
     s1->head.unk18.w.unk18.s = 0;
     s1->head.unk4.s = s1->head.unk4.s | 0x50000000;
     guess_BuildCircle12Points(p, 0x80);
-    p[2] = 0xFF;
-    p[1] = 0xFF;
-    p[0] = 0xFF;
-    p[5] = 0x40;
-    p[4] = 0x40;
-    p[6] = 0x80;
+    p->c0.b = 0xFF;
+    p->c0.g = 0xFF;
+    p->c0.r = 0xFF;
+    p->c1.g = 0x40;
+    p->c1.r = 0x40;
+    p->c1.b = 0x80;
     a0->unk1C.s = 0x10;
     a0->unk2.u = a0->unk2.u + 1;
 }
@@ -591,7 +589,7 @@ void func_8017DF44(Unkstruct_8011DB30 *a0) {
     s32 v0;
     s32 v1;
     s32 a1;
-    s32 a2;
+    Poly12Obj *a2;
     Unkstruct_800B5BD8 *v1ptr;
 
     v0 = a0->unk1C.s;
@@ -604,8 +602,8 @@ void func_8017DF44(Unkstruct_8011DB30 *a0) {
      * in-place `v1 <<= 6` form (so the shift stays in $v1) AND anchors it after the
      * two loads. Emits no code. */
     v1 = v1 << 6;
-    a2 = (s32)D_80190330 + v1;
-    v1ptr = (Unkstruct_800B5BD8 *)((u8 *)a0->unk20.p);
+    a2 = (Poly12Obj *)((s32)D_80190330 + v1);
+    v1ptr = a0->unk20.spr;
 
     a0->unk1C.s = a1;
 
@@ -621,17 +619,17 @@ void func_8017DF44(Unkstruct_8011DB30 *a0) {
         }
         v0 = (u32)v0 >> 4;
 
-        *(u8 *)(a2 + 0x2) = v0;
-        *(u8 *)(a2 + 0x1) = v0;
-        *(u8 *)(a2 + 0x0) = v0;
+        a2->c0.b = v0;
+        a2->c0.g = v0;
+        a2->c0.r = v0;
 
         v0 = a0->unk1C.s << 2;
-        *(u8 *)(a2 + 0x5) = v0;
-        *(u8 *)(a2 + 0x4) = v0;
+        a2->c1.g = v0;
+        a2->c1.r = v0;
 
-        *(u8 *)(a2 + 0x6) = a0->unk1C.s << 3;
+        a2->c1.b = a0->unk1C.s << 3;
     } else {
-        func_801292C8((u8 *)a0);
+        func_801292C8(a0);
     }
 }
 
@@ -656,7 +654,7 @@ void func_8017DFF8(void) {
 void func_8017E034(Unkstruct_801202A0 *arg0);
 
 void func_8017E09C(void) {
-    if ((D_80126B9C & 0x08000000) && (*(s16 *)&guess_g_PlayerPosX < 0x90)) {
+    if ((D_80126B9C & 0x08000000) && ((s16)guess_g_PlayerPosX < 0x90)) {
         ((void (*)(void))func_8017E034)();
     }
 }
@@ -678,17 +676,17 @@ void func_8017E148(Unkstruct_801202A0 *param) {
 
     x = guess_GetStoryProgress();
     if ((u32)(x - 0xE6) >= 10) {
-        guess_FreeActorDuringSpawn((void *)param);
+        guess_FreeActorDuringSpawn(param);
         return;
     }
     param->unk20.p = guess_AllocModelObject();
     if (param->unk20.p == 0) {
-        guess_FreeActorDuringSpawn((void *)param);
+        guess_FreeActorDuringSpawn(param);
     }
     guess_InitModelObject(param->unk20.p, (s32)D_8018D924);
     param->unk2 = 1;
     guess_SetObjectPosAndYaw(param, (s32)D_80181DBC);
-    guess_StartActorSequence(param, (void *)D_8018B074);
+    guess_StartActorSequence(param, D_8018B074);
     param->unk68->unkC.u = 0x7FFF;
 }
 

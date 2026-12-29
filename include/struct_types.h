@@ -47,10 +47,10 @@ typedef struct {
     /* 0x0008 */ union { struct { union { s16 s; u16 u; } unk8; union { s16 s; u16 u; } unkA; union { s16 s; u16 u; } unkC; union { u16 u; s16 s; } unkE; } w; SVECTOR sv; DVECTOR xy; } unk8; /* xy: screen pair (func_80021D38); sv: 8-byte position copy unit (T21.c10, judge c5 Obj_8018048C: ov_SC06_016 func_8018048C copies an SVECTOR into sprite +0x8) */
     /* T18.c19: grown 0x14 -> 0x30 over the span model and sprite share (judge c12 + expert x: +0x14..+0x1D agree; +0x1E is
        sprite unk1E, unread by the model; +0x24 is model s32 / sprite 4 x u8, held as a union). Was size 0x14. */
-    /* 0x0010 */ union { SVECTOR m; Rot1CDC pair; } unk10; /* pair: unk10 and unk12 as func_8012B77C returns them; m: the rotation as a whole, given to RotMatrixZYX (T22.c90; was a copy unit, T18.c20; copied head to head, e.g. src/ov_SC06_024/ov_SC06_024_jr_80186F00.c:3789) */
+    /* 0x0010 */ union { SVECTOR m; Rot1CDC pair; s32 val; } unk10; /* val: unk10 and unk12 tested as one word (ov_SC01_005 func_80181784; T24); pair: unk10 and unk12 as func_8012B77C returns them; m: the rotation as a whole, given to RotMatrixZYX (T22.c90; was a copy unit, T18.c20; copied head to head, e.g. src/ov_SC06_024/ov_SC06_024_jr_80186F00.c:3789) */
     /* 0x0018 */ union { struct { union { s16 s; u16 u; } unk18; union { s16 s; u16 u; } unk1A; union { s16 s; u16 u; } unk1C; union { s16 s; u16 u; } unk1E; } w; SVECTOR m; s32 val; } unk18; /* m: the scale as a whole (T22.c90; was a copy unit, T18.c20; copied head to head, e.g. src/ov_SC06_024/ov_SC06_024_jr_80186F00.c:3794); val: word copy of unk18/unk1A (T20.c11, judge 800CC024_3) */
-    /* 0x0020 */ union { s32 s; u32 u; struct RecDA34 *rec; struct Poly12Obj *poly; } unk20; /* rec: sprite-table record (src/800.c func_8001DA34; T22.c60 j19:22) */
-    /* 0x0024 */ union { s32 w; struct { union { u8 u; s8 s; } unk24; union { u8 u; s8 s; } unk25; u8 unk26; union { u8 u; s8 s; } unk27; } b; } unk24;
+    /* 0x0020 */ union { s32 s; u32 u; struct RecDA34 *rec; struct Poly12Obj *poly; struct OBJ_80020248 *pose; } unk20; /* pose: one row per part of a TMD model (func_80020248); rec: sprite-table record (src/800.c func_8001DA34; T22.c60 j19:22) */
+    /* 0x0024 */ union { s32 w; s32 *parts; u8 **list; struct { union { u8 u; s8 s; } unk24; union { u8 u; s8 s; } unk25; u8 unk26; union { u8 u; s8 s; } unk27; } b; } unk24; /* parts: the model's list of part addresses, 0 at its end (guess_InitModelObject; T24); list: the same where the reader follows the addresses */
     /* 0x0028 */ union { s32 val; struct { union { s16 s; u16 u; } unk28; union { s16 s; u16 u; } unk2A; } w; } unk28; /* val: packed screen xy word (0x7FFF7FFF = none, func_80021174; T20.c11, judge 8001EFE0) */
     /* 0x002c */ union { u16 u; s16 s; } unk2C;
     /* 0x002e */ union { u16 u; s16 s; } unk2E;
@@ -67,6 +67,14 @@ typedef struct {
     /* 0x007c */ u8 pad7C[0x4];
     /* 0x0080 */ union { SVECTOR *sv; GsF_LIGHT *light; s32 val; } unk80; /* light: 3 flat lights (func_80021008), the light list follows at + 0x30; val: the word read as an address (func_8001FC08 `+ 0x30`; C0626 stores; T21.c10) */
 } Unkstruct_8001C9D0; /* size = 0x84 */
+
+typedef struct { /* what unk80.light of a model points to: three flat lights, then the ambient colour (func_80021008; ov_SC07_002 func_801838FC writes it) */
+    /* 0x0000 */ GsF_LIGHT unk0[3];
+    /* 0x0030 */ u16 unk30;
+    /* 0x0032 */ u16 unk32;
+    /* 0x0034 */ u16 unk34;
+    /* 0x0036 */ u8 pad36[0x2];
+} Unkstruct_8019F0F0; /* size = 0x38 */
 
 /* Packed8: the 8-byte packed copy unit at player +0x140 (D_80126C98 = *a0, src/shared/ov/func_8014CB9C.h; T21.c20 moved here from
    src/shared/engine_types.h so the player record can hold it) */
@@ -284,9 +292,9 @@ typedef struct Unkstruct_80126B58 {
     /* 0x0204 */ union { s32 s; u32 u; struct { u16 lo; s16 hi; } i; } unk204;
     /* 0x0208 */ union { s32 val; struct { u16 lo; u16 hi; } i; } unk208;
     /* 0x020c */ union { s16 s; u16 u; struct { u8 lo; u8 hi; } b; } unk20C;
-    /* 0x020e */ union { s16 s; u16 u; } unk20E;
-    /* 0x0210 */ union { s16 s; u16 u; } unk210;
-    /* 0x0212 */ union { s16 s; u16 u; } unk212;
+    /* 0x020e */ union { s16 s; u16 u; struct { u8 lo; u8 hi; } b; } unk20E;
+    /* 0x0210 */ union { s16 s; u16 u; struct { u8 lo; u8 hi; } b; } unk210;
+    /* 0x0212 */ union { s16 s; u16 u; struct { u8 lo; u8 hi; } b; } unk212;
     /* 0x0214 */ union { u8 u; s8 s; } unk214;
     /* 0x0215 */ union { s8 s; u8 u; } unk215;
     /* 0x0216 */ u8 unk216;
@@ -318,6 +326,17 @@ typedef struct {
     /* 0x0004 */ s16 unk4;
     /* 0x0006 */ s16 unk6;
 } Unkstruct_80185680_2; /* size = 0x8 */
+typedef struct {
+    /* a walk of an actor kind: D_801D61C4 (ov_SC02_017), D_80188634 (ov_SC02_016) */
+    /* 0x0000 */ Unkstruct_80185680_2 *unk0; /* sequence */
+    /* 0x0004 */ s32 unk4; /* forward speed */
+    /* 0x0008 */ s32 unk8; /* frames */
+} Unkstruct_801D61C4; /* size = 0xc */
+typedef struct {
+    /* 0x0000 */ s16 unk0;
+    /* 0x0002 */ s16 unk2;
+    /* 0x0004 */ s32 unk4;
+} Unkstruct_8018A9EC; /* size = 0x8: from and to angle, what to spawn there, -1 ends the list (ov_SC01_084 func_80181310) */
 
 /* T17.c29: the 8-byte record at (actor unk90[i].unk0 & 0xfeffffff) + 0x50 (model data the element's tagged pointer names;
    bit 24 is the tag). Reads: func_80181824 src/ov_SC03_030/ov_SC03_030_jr_8017AE2C.c: u32 +0 whole and u8 +1, s8 +3/+4/+5,
@@ -422,16 +441,16 @@ typedef struct Unkstruct_801202A0 {
     /* 0x00c3 */ u8 unkC3;
     /* 0x00c4 */ s32 unkC4;
     /* 0x00c8 */ union { u8 raw[0x4]; struct { u8 unkC8; } kMAIN_func_8002A520; struct { u8 unkC8; u8 unkC9; } kSC06_018_80183A00; struct { u8 unkC8; u8 unkC9; } kMAIN_012_80131B14; struct { u8 unkC8; u8 unkC9; } kSC02_027_80181328; struct { u8 unkC8; u8 unkC9; } kSC05_010_80181B4C; struct { u8 unkC8; u8 unkC9; } kSC06_016_8017EC50; struct { u8 unkC8; u8 unkC9; } kSC06_018_801932EC; struct { u8 unkC8; u8 unkC9; } kSC06_030_8017DF70; struct { u8 unkC8; u8 unkC9; } kSC06_033_801895AC; struct { u8 unkC8; u8 unkC9; } kSC06_033_80189B9C; struct { u8 unkC8; u8 unkC9; } kSC06_033_80189D30; struct { u8 unkC8; u8 unkC9; } kSC06_033_80189EC4; struct { u8 unkC8; u8 unkC9; } kSC06_033_8018A318; struct { u8 unkC8; u8 unkC9; } kSC06_033_8018A6F8; struct { u8 unkC8; u8 unkC9; } kSC07_003_801A3190; struct { u8 unkC8; u8 unkC9; } kSC06_033_8018AAF4; struct { u8 unkC8; u8 unkC9; } kSC02_026_8017E130; struct { u8 unkC8; } kSC03_028_80183020; struct { u8 unkC8; u8 unkC9; } kSC06_032_8019303C; struct { u8 unkC8; } kSC05_010_80183C84; } extF;
-    /* 0x00cc */ union { s32 val; void *p; struct { s16 lo; s16 hi; } i; struct { u16 lo; u16 hi; } u; struct Unkstruct_801202A0 *a; struct Unkstruct_800B5BD8 *s; Unkstruct_8001C9D0 *m; SVECTOR *v; } unkCC; /* a: actor link (cls_085da4b59da4.h:11), s: sprite (cls_290930e82a15.h:8); T22.c11 */
-    /* 0x00d0 */ union { s32 val; void *p; struct { s16 lo; s16 hi; } i; struct { u16 lo; u16 hi; } u; struct Unkstruct_80180CCC_2 *r; struct Unkstruct_801202A0 *a; struct Unkstruct_800B5BD8 *s; PairSeqCur_80128D60 seq; struct { s32 pad;
-    /* 0x00d4 */ union { struct Unkstruct_801202A0 *p; struct { u16 lo; u16 hi; } u; s32 val; struct Unkstruct_800B5BD8 *s; struct Unkstruct_8011DB30 *fx; s16 *h; } unkD4; } w; } unkD0; /* a: child actor (md_SC07_004 func_801A9674), s: sprite (func_8017E3E4.h:19; T22.c60) */ /* r: cls_30a60e301291.h:10 (T22.c11) */ /* seq: the pair-sequence cursor some kinds keep here (func_80144558) */ /* fx: effect (md_SC07_004 func_801A8528); s: kind 418 (SC03_093-097) keeps a sprite here (func_80180208 and copies); its +0x28/+0x2A writes were extA variants until T18.c15 */
+    /* 0x00cc */ union { s32 val; void *p; MATRIX *mat; s16 *h; struct Unkstruct_8011DB30 *fx; struct { s16 lo; s16 hi; } i; struct { u16 lo; u16 hi; } u; struct Unkstruct_801202A0 *a; struct Unkstruct_800B5BD8 *s; Unkstruct_8001C9D0 *m; SVECTOR *v; struct Unkstruct_801202A0 **slot; HiLo32 hl; struct Unkstruct_8017E37C *e; } unkCC; /* e: segment record of func_8017D7D4 (md_SC07_004 func_801A9EB0, func_801ACA88; T24) */ /* a: actor link (cls_085da4b59da4.h:11), s: sprite (cls_290930e82a15.h:8); T22.c11 */
+    /* 0x00d0 */ union { s32 val; void *p; MATRIX *mat; struct Unkstruct_8011DB30 *fx; struct { s16 lo; s16 hi; } i; struct { u16 lo; u16 hi; } u; struct Unkstruct_80180CCC_2 *r; struct Unkstruct_801202A0 *a; struct Unkstruct_800B5BD8 *s; Unkstruct_8001C9D0 *m; struct Unkstruct_8017E37C *e; PairSeqCur_80128D60 seq; struct { s32 pad;
+    /* 0x00d4 */ union { struct Unkstruct_801202A0 *p; struct { u16 lo; u16 hi; } u; s32 val; struct Unkstruct_800B5BD8 *s; struct Unkstruct_8011DB30 *fx; s16 *h; HiLo32 hl; } unkD4; } w; } unkD0; /* a: child actor (md_SC07_004 func_801A9674), s: sprite (func_8017E3E4.h:19; T22.c60) */ /* r: cls_30a60e301291.h:10 (T22.c11) */ /* seq: the pair-sequence cursor some kinds keep here (func_80144558) */ /* fx: effect (md_SC07_004 func_801A8528); s: kind 418 (SC03_093-097) keeps a sprite here (func_80180208 and copies); its +0x28/+0x2A writes were extA variants until T18.c15 */
     /* 0x00d8 */ union { s32 val; void *p; struct { u16 lo; u16 hi; } u; struct Unkstruct_801202A0 *a; s16 *h; struct Unkstruct_800B5BD8 *s; } unkD8; /* a: spawned actor (md_SC07_003 func_801A1B28; T22.c60); s: sprite (ov_SC06_029 func_80184084) */
-    /* 0x00dc */ union { s32 val; struct { s16 lo; s16 hi; } i; void *p; struct Unkstruct_8017D0D0_2 *k; struct Unkstruct_8017DD84 *c; u8 *b; s16 *h; } unkDC; /* the script interpreter (func_80178D40) indexes the seven words from here to +0xF7 */
-    /* 0x00e0 */ union { s32 val; struct { s16 lo; s16 hi; } i; Rot1CDC pair; } unkE0; /* i: a timer or an angle in some kinds, -1 stored with addiu + sh (ov_SC02_005 func_80182740); pair: as func_8012B0B4 returns it */
-    /* 0x00e4 */ union { u8 raw[0x18]; struct { u8 pad0[0x14]; union { s32 val; struct { s16 lo; u16 hi; } i; struct { u16 lo; u16 hi; } u; struct { u8 b0; u8 b1; u8 b2; u8 b3; } b; } unkF8; } w; struct { SVECTOR unkE4; SVECTOR unkEC; SVECTOR unkF4; } kcls_d109ee79f546; struct { u8 pad0[0x4]; s32 unkE8; } kSC07_003_801A3638; struct { u8 pad0[0xC]; s32 unkF0; } kSC03_105_80183A98; struct { u8 pad0[0x10]; s16 unkF4; } kSC07_004_801A9674; struct { u8 pad0[0x4]; u16 unkE8; u16 unkEA; } kSC07_004_801A3594; struct { u8 pad0[0x4]; u16 unkE8; u16 unkEA; } kSC07_004_801A34FC; struct { u16 unkE4; } kSC07_004_801A19C0; struct { u8 pad0[0x8]; s32 unkEC; } kSC07_003_801A1B28; struct { s32 unkE4; } kSC02_000_8018825C; struct { s32 unkE4; s32 unkE8; } kSC02_000_80188134; struct { s32 unkE4; s32 unkE8; } kSC02_000_80188028; struct { s32 unkE4; s32 unkE8; } kSC02_000_80187DB8; struct { u16 unkE4; } kSC02_000_801808C4; struct { s32 unkE4; } kSC07_004_801AD068; struct { s16 unkE4; s16 unkE6; u32 unkE8; } kSC02_005_801831A4; struct { u8 pad0[0x4]; s32 unkE8; } kSC06_032_80182588; struct { s32 unkE4; s32 unkE8; s32 unkEC; } kSC07_003_801A01D4; struct { u8 pad0[0x4]; s32 unkE8; } kSC05_003_80180E58; struct { u8 pad0[0x4]; s32 unkE8; } kcls_0b021a360555; struct { s32 unkE4; s32 unkE8; } kcls_725f5619f306; struct { s32 unkE4; } kcls_b6ccd7c343f8; struct { s32 unkE4; } kcls_e21d5c1a17d3; struct { s32 unkE4; } kcls_fed17b629198; struct { s32 unkE4; s32 unkE8; } kSC06_014_8017E220; struct { s32 unkE4; u8 pad4[0x8]; s32 unkF0; } kSC01_080_8017F500; struct { s32 unkE4; s32 unkE8; u8 pad8[0x8]; s32 unkF4; } kSC01_080_8017FF78; struct { s32 unkE4; s32 unkE8; u8 pad8[0x8]; s32 unkF4; } kSC02_041_80181B04; struct { u16 unkE4; u16 unkE6; u16 unkE8; } kSC07_002_80182228; struct { s32 unkE4; } kSC03_006_801838FC; struct { u8 pad0[0x2]; u16 unkE6; } kSC02_011_8018C734; struct { s32 unkE4; s32 unkE8; s16 unkEC; s16 unkEE; } kSC06_018_80183A00; struct { u8 pad0[0x2]; s16 unkE6; u8 pad4[0x4]; s16 unkEC; s16 unkEE; } kSC07_004_801A2D78; struct { SVECTOR unkE4; } kSC07_003_801A48A8; struct { s16 unkE4; s16 unkE6; } kSC06_022_801813C8; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_801816FC; struct { u8 pad0[0x4]; s32 unkE8; s32 unkEC; } kSC06_029_8017EB24; struct { s32 unkE4; s32 unkE8; } kSC02_011_80182D60; struct { u16 unkE4; u16 unkE6; u16 unkE8; s16 unkEA; s16 unkEC; s16 unkEE; s16 unkF0; s16 unkF2; u16 unkF4; s16 unkF6; } kSC04_011_801832DC; struct { s32 unkE4; u8 pad4[0xC]; s32 unkF4; } kSC03_105_80180100; struct { s16 unkE4; u8 pad2[0x2]; s16 unkE8; s16 unkEA; } kSC03_006_801875B4; struct { s32 unkE4; } kSC01_077_8017F6D8; struct { u8 pad0[0x4]; s32 unkE8; } kSC01_077_80183834; struct { s32 unkE4; } kSC01_077_80186574; struct { s32 unkE4; } kSC01_084_801801BC; struct { s32 unkE4; } kSC01_084_801814E8; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_80181900; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_801820E4; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_801824D0; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_80182A8C; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_80183610; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_801838A8; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_80185E80; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_8018675C; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_80186F14; struct { s32 unkE4; } kSC02_017_8017FE78; struct { s32 unkE4; } kSC02_035_80183258; struct { s32 unkE4; } kSC03_001_8017FBC4; struct { u8 pad0[0x4]; s32 unkE8; } kSC03_001_80187994; struct { u8 pad0[0x4]; s32 unkE8; } kSC03_001_80187A64; struct { s32 unkE4; } kSC03_089_80183FF0; struct { u8 pad0[0x8]; s16 unkEC; s16 unkEE; } kSC03_089_80185880; struct { s32 unkE4; s32 unkE8; } kSC03_093_801813E0; struct { s32 unkE4; } kSC03_094_801837FC; struct { s32 unkE4; s32 unkE8; } kSC03_107_8017D92C; struct { u8 pad0[0x4]; s32 unkE8; } kSC03_125_8017F554; struct { s32 unkE4; } kSC04_000_80180FBC; struct { u8 pad0[0x10]; s32 unkF4; } kSC04_002_80185264; struct { u8 pad0[0x4]; s32 unkE8; } kSC04_002_801853F8; struct { u8 pad0[0x10]; s32 unkF4; } kSC04_002_8018615C; struct { u8 pad0[0x4]; s32 unkE8; } kSC04_002_80187174; struct { u8 pad0[0x4]; s32 unkE8; } kSC04_002_801871EC; struct { s32 unkE4; } kSC04_006_8017F354; struct { u8 pad0[0x8]; s32 unkEC; u8 padC[0x4]; s32 unkF4; } kSC04_016_8017DCDC; struct { s32 unkE4; } kSC05_005_8017FA1C; struct { s32 unkE4; s32 unkE8; } kSC05_005_8017FABC; struct { u8 pad0[0x8]; s16 unkEC; } kSC05_005_8017FD44; struct { u8 pad0[0xE]; u16 unkF2; } kSC06_018_80188088; struct { s32 unkE4; } kSC06_024_8017D804; struct { u8 pad0[0x4]; s32 unkE8; } kSC06_025_80181260; struct { u8 pad0[0x4]; s32 unkE8; } kSC06_029_80181848; struct { u8 pad0[0x10]; s32 unkF4; } kSC06_029_801827D0; struct { s32 unkE4; s32 unkE8; s16 unkEC; s16 unkEE; u8 padC[0x2]; u16 unkF2; } kSC06_029_80183D48; struct { s32 unkE4; } kSC06_033_8017DDC4; struct { u8 pad0[0x10]; s32 unkF4; } kSC07_007_801802BC; struct { s32 unkE4; s32 unkE8; } kcls_225ef5f3fe50; struct { s32 unkE4; s32 unkE8; } kcls_9e05b01e804c; struct { u8 pad0[0x10]; s32 unkF4; } kcls_f3aff223cfe8; struct { u16 unkE4; u16 unkE6; u16 unkE8; } kSC07_002_801827DC; struct { u8 pad0[0x8]; s16 unkEC; s16 unkEE; u8 padC[0x4]; s32 unkF4; } kSC06_018_801932EC; struct { u8 pad0[0x10]; s32 unkF4; } kSC06_033_80189B9C; struct { u8 pad0[0x10]; s32 unkF4; } kSC06_033_80189D30; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_041_80183AE8; struct { s32 unkE4; s32 unkE8; } kSC03_108_8017F0B0; struct { s32 unkE4; s32 unkE8; s16 unkEC; } kSC05_003_8017F68C; struct { s32 unkE4; s32 unkE8; s32 unkEC; } kSC07_003_801A5860; struct { s32 unkE4; s32 unkE8; } kcls_86815c334e35; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_80181F04; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_8018203C; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_801821C8; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_80183074; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_80187D0C; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_80187E18; struct { s32 unkE4; s32 unkE8; } kSC04_002_8018543C; struct { u8 pad0[0x8]; s16 unkEC; } kSC05_005_80180DF0; struct { u8 pad0[0x4]; s32 unkE8; } kSC05_007_8017F42C; struct { s32 unkE4; } kSC02_005_801894C8; struct { s32 unkE4; s32 unkE8; } kSC02_026_8018144C; struct { s32 unkE4; s32 unkE8; } kSC02_035_8017F2A0; struct { s32 unkE4; s32 unkE8; } kSC03_090_801859A8; struct { s32 unkE4; s32 unkE8; } kSC03_091_80186850; struct { s32 unkE4; s32 unkE8; } kSC03_094_80180628; struct { s32 unkE4; s32 unkE8; } kSC03_098_80180E30; struct { s32 unkE4; } kSC07_004_801AD1E4; struct { s32 unkE4; } kSC03_095_8017F9A8; struct { s32 unkE4; } kSC03_096_8017F528; struct { s32 unkE4; s32 unkE8; } kSC03_110_8017F43C; struct { s32 unkE4; s32 unkE8; } kSC03_112_80181054; struct { u8 pad0[0x4]; s32 unkE8; } kSC04_007_80182B48; struct { s32 unkE4; s32 unkE8; } kSC05_001_80182D7C; struct { s32 unkE4; s32 unkE8; } kSC07_011_8017DD78; struct { union { s32 val; struct { u16 lo; u16 hi; } i; } unkE4; } kSC06_018_8018A61C; struct { u8 pad0[0x4]; s32 unkE8; } kSC04_005_801864DC; struct { union { s32 val; struct { s16 lo; s16 hi; } i; } unkE4; } kSC06_018_8018BB18; struct { u8 pad0[0x8]; s16 unkEC; s16 unkEE; } kSC06_032_8019303C; struct { u8 pad0[0x8]; s16 unkEC; s16 unkEE; } kSC06_033_8018BCD4; struct { s32 unkE4; } kSC03_001_80180A88; struct { s32 unkE4; } kSC03_001_8018190C; struct { s32 unkE4; } kSC03_001_80181ED4; struct { s32 unkE4; } kSC03_001_80182824; struct { s32 unkE4; } kSC03_001_8018333C; struct { s32 unkE4; } kSC03_001_80183A88; struct { s32 unkE4; } kSC03_001_80184210; struct { s32 unkE4; } kSC03_001_80184900; struct { s32 unkE4; } kSC03_001_801850A0; struct { s32 unkE4; } kSC03_001_801862B4; struct { u8 pad0[0x10]; s16 unkF4; } kSC03_001_80187DAC; struct { s32 unkE4; } kSC03_002_80181054; struct { s16 unkE4; } kSC03_011_8017E620; struct { u8 pad0[0x4]; s16 unkE8; } kSC03_011_8017EB4C; struct { u16 unkE4; u16 unkE6; u16 unkE8; } kSC03_012_8017D890; struct { s16 unkE4; u8 pad2[0x2]; s16 unkE8; s16 unkEA; } kSC03_014_80183CF0; struct { u8 pad0[0x4]; u16 unkE8; } kSC03_014_80187D80; struct { u8 pad0[0x4]; u16 unkE8; } kSC03_028_80182E2C; struct { u32 unkE4; u32 unkE8; } kSC03_028_80184A40; struct { union { s32 val; struct { u16 lo; s16 hi; } i; } unkE4; u16 unkE8; u8 pad6[0x2]; s16 unkEC; s16 unkEE; } kSC03_118_80183280; struct { s32 unkE4; } kSC04_018_80180B6C; struct { s32 unkE4; } kSC04_018_80181924; struct { s32 unkE4; } kSC04_018_80182C98; struct { s32 unkE4; } kSC04_018_80183438; struct { s32 unkE4; } kSC04_018_80183A68; struct { s32 unkE4; } kSC04_018_80184130; struct { s32 unkE4; } kSC05_017_8018BB38; struct { u8 pad0[0x4]; u16 unkE8; } kSC06_030_801800D4; struct { u8 pad0[0x4]; u16 unkE8; } kSC02_005_8018550C; struct { s16 unkE4; s16 unkE6; s16 unkE8; u8 pad6[0x2]; s16 unkEC; s16 unkEE; s16 unkF0; u8 padE[0x2]; s16 unkF4; s16 unkF6; } kSC02_041_801834B4; struct { s16 unkE4; s16 unkE6; s16 unkE8; } kSC04_011_8018445C; struct { s32 unkE4; } kSC04_018_8018233C; struct { s32 unkE4; } kSC04_020_80180840; struct { s32 unkE4; } kSC06_018_8017D8F8; struct { s32 unkE4; } kSC06_020_8017D6F0; struct { s32 unkE4; } kSC03_073_801EFB84; struct { s32 unkE4; } kSC03_074_801EFB84; struct { s32 unkE4; } kSC03_075_801EFB84; struct { s32 unkE4; } kSC03_076_801F22D8; struct { s32 unkE4; } kSC03_077_801EFCB4; struct { s32 unkE4; } kSC03_078_801EFB84; struct { s32 unkE4; } kSC03_079_801EFCF0; struct { s16 unkE4; s16 unkE6; s16 unkE8; } kSC04_005_80185EA8; struct { s32 unkE4; } kSC05_017_8017ED1C; struct { s32 unkE4; } kSC05_017_8017F3C4; struct { s32 unkE4; } kSC05_017_8017F98C; struct { s32 unkE4; } kSC05_017_801804F0; struct { s32 unkE4; } kSC05_017_80180DA4; struct { s32 unkE4; } kSC05_017_80181B30; struct { s32 unkE4; } kSC05_017_80182234; struct { s32 unkE4; } kSC05_017_80182BB0; struct { s32 unkE4; } kSC05_018_80183DF0; struct { u8 pad0[0x8]; u8 unkEC; u8 unkED; u8 unkEE; u8 padB; u8 unkF0; u8 unkF1; u8 unkF2; u8 padF; u8 unkF4; u8 unkF5; u8 unkF6; } kSC06_024_80189F64; struct { s16 unkE4; s16 unkE6; } kcls_68d72a52b3dc; struct { u16 unkE4; } kcls_6283fd0b43b5; } extC; /* w.unkF8.b: kind 680 rgb3 bytes (T20.c16); kcls_d109ee79f546: three corners of a quad, given whole to gte_ldv3 and gte_ldv0 */
+    /* 0x00dc */ union { s32 val; struct { s16 lo; s16 hi; } i; void *p; struct Unkstruct_8017D0D0_2 *k; struct Unkstruct_8017DD84 *c; struct Unkstruct_8017DF78 *g; struct Unkstruct_80182E70 *cam; u8 *b; s16 *h; PairSeqCur_80128D60 seq; struct { s32 pad;
+    /* 0x00e0 */ union { s32 val; struct { s16 lo; s16 hi; } i; Rot1CDC pair; } unkE0; } w; } unkDC; /* the script interpreter (func_80178D40) indexes the seven words from here to +0xF7 */ /* seq: the pair-sequence cursor some kinds keep here (ov_SC02_011 func_8019064C) */ /* i: a timer or an angle in some kinds, -1 stored with addiu + sh (ov_SC02_005 func_80182740); pair: as func_8012B0B4 returns it */
+    /* 0x00e4 */ union { u8 raw[0x18]; struct { u8 pad0[0x14]; union { s32 val; struct { s16 lo; u16 hi; } i; struct { u16 lo; u16 hi; } u; struct { u8 b0; u8 b1; u8 b2; u8 b3; } b; } unkF8; } w; struct { SVECTOR unkE4; SVECTOR unkEC; SVECTOR unkF4; } kcls_d109ee79f546; struct { u8 pad0[0x4]; s32 unkE8; } kSC07_003_801A3638; struct { u8 pad0[0xC]; s32 unkF0; } kSC03_105_80183A98; struct { u8 pad0[0x10]; s16 unkF4; } kSC07_004_801A9674; struct { u8 pad0[0x4]; u16 unkE8; u16 unkEA; } kSC07_004_801A3594; struct { u8 pad0[0x4]; u16 unkE8; u16 unkEA; } kSC07_004_801A34FC; struct { u16 unkE4; } kSC07_004_801A19C0; struct { u8 pad0[0x8]; s32 unkEC; } kSC07_003_801A1B28; struct { s32 unkE4; } kSC02_000_8018825C; struct { s32 unkE4; s32 unkE8; } kSC02_000_80188134; struct { s32 unkE4; s32 unkE8; } kSC02_000_80188028; struct { s32 unkE4; s32 unkE8; } kSC02_000_80187DB8; struct { u16 unkE4; } kSC02_000_801808C4; struct { s32 unkE4; } kSC07_004_801AD068; struct { s16 unkE4; s16 unkE6; u32 unkE8; } kSC02_005_801831A4; struct { u8 pad0[0x4]; s32 unkE8; } kSC06_032_80182588; struct { s32 unkE4; s32 unkE8; s32 unkEC; } kSC07_003_801A01D4; struct { u8 pad0[0x4]; s32 unkE8; } kSC05_003_80180E58; struct { u8 pad0[0x4]; s32 unkE8; } kcls_0b021a360555; struct { s32 unkE4; s32 unkE8; } kcls_725f5619f306; struct { s32 unkE4; } kcls_b6ccd7c343f8; struct { s32 unkE4; } kcls_e21d5c1a17d3; struct { s32 unkE4; } kcls_fed17b629198; struct { s32 unkE4; s32 unkE8; } kSC06_014_8017E220; struct { s32 unkE4; u8 pad4[0x8]; s32 unkF0; } kSC01_080_8017F500; struct { s32 unkE4; HiLo32 unkE8; } kSC01_080_8017E1FC; struct { s32 unkE4; s32 unkE8; s32 unkEC; u8 padC[0x4]; struct Unkstruct_800B5BD8 *unkF4; struct Unkstruct_800B5BD8 *unkF8; } kSC01_080_8017FF78; struct { s32 unkE4; s32 unkE8; u8 pad8[0x8]; s32 unkF4; } kSC02_041_80181B04; struct { u16 unkE4; u16 unkE6; u16 unkE8; } kSC07_002_80182228; struct { s32 unkE4; } kSC03_006_801838FC; struct { u8 pad0[0x2]; u16 unkE6; } kSC02_011_8018C734; struct { s32 unkE4; s32 unkE8; s16 unkEC; s16 unkEE; } kSC06_018_80183A00; struct { u8 pad0[0x2]; s16 unkE6; u8 pad4[0x4]; s16 unkEC; s16 unkEE; } kSC07_004_801A2D78; struct { SVECTOR unkE4; } kSC07_003_801A48A8; struct { s16 unkE4; s16 unkE6; } kSC06_022_801813C8; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_801816FC; struct { u8 pad0[0x4]; s32 unkE8; s32 unkEC; } kSC06_029_8017EB24; struct { s32 unkE4; s32 unkE8; } kSC02_011_80182D60; struct { u16 unkE4; u16 unkE6; u16 unkE8; s16 unkEA; s16 unkEC; s16 unkEE; s16 unkF0; s16 unkF2; u16 unkF4; s16 unkF6; } kSC04_011_801832DC; struct { s32 unkE4; u8 pad4[0xC]; s32 unkF4; } kSC03_105_80180100; struct { s16 unkE4; u8 pad2[0x2]; s16 unkE8; s16 unkEA; } kSC03_006_801875B4; struct { s32 unkE4; } kSC01_077_8017F6D8; struct { u8 pad0[0x4]; s32 unkE8; } kSC01_077_80183834; struct { s32 unkE4; } kSC01_077_80186574; struct { s32 unkE4; } kSC01_084_801801BC; struct { s32 unkE4; } kSC01_084_801814E8; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_80181900; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_801820E4; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_801824D0; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_80182A8C; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_80183610; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_801838A8; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_80185E80; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_8018675C; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_80186F14; struct { Unkstruct_80185680_2 unkE4[2]; } kSC02_017_8017FE78; struct { s32 unkE4; } kSC02_035_80183258; struct { s32 unkE4; } kSC03_001_8017FBC4; struct { u8 pad0[0x4]; s32 unkE8; } kSC03_001_80187994; struct { u8 pad0[0x4]; s32 unkE8; } kSC03_001_80187A64; struct { s32 unkE4; } kSC03_089_80183FF0; struct { u8 pad0[0x8]; s16 unkEC; s16 unkEE; } kSC03_089_80185880; struct { s32 unkE4; s32 unkE8; } kSC03_093_801813E0; struct { s32 unkE4; } kSC03_094_801837FC; struct { s32 unkE4; s32 unkE8; } kSC03_107_8017D92C; struct { u8 pad0[0x4]; s32 unkE8; } kSC03_125_8017F554; struct { s32 unkE4; } kSC04_000_80180FBC; struct { u8 pad0[0x10]; s32 unkF4; } kSC04_002_80185264; struct { u8 pad0[0x4]; s32 unkE8; } kSC04_002_801853F8; struct { u8 pad0[0x10]; s32 unkF4; } kSC04_002_8018615C; struct { u8 pad0[0x4]; s32 unkE8; } kSC04_002_80187174; struct { u8 pad0[0x4]; s32 unkE8; } kSC04_002_801871EC; struct { s32 unkE4; } kSC04_006_8017F354; struct { u8 pad0[0x8]; s32 unkEC; u8 padC[0x4]; s32 unkF4; } kSC04_016_8017DCDC; struct { s32 unkE4; } kSC05_005_8017FA1C; struct { s32 unkE4; s32 unkE8; } kSC05_005_8017FABC; struct { u8 pad0[0x8]; s16 unkEC; } kSC05_005_8017FD44; struct { u8 pad0[0xE]; u16 unkF2; } kSC06_018_80188088; struct { s32 unkE4; } kSC06_024_8017D804; struct { u8 pad0[0x4]; s32 unkE8; } kSC06_025_80181260; struct { u8 pad0[0x4]; s32 unkE8; } kSC06_029_80181848; struct { u8 pad0[0x10]; s32 unkF4; } kSC06_029_801827D0; struct { s32 unkE4; s32 unkE8; s16 unkEC; s16 unkEE; u8 padC[0x2]; u16 unkF2; } kSC06_029_80183D48; struct { s32 unkE4; } kSC06_033_8017DDC4; struct { u8 pad0[0x10]; s32 unkF4; } kSC07_007_801802BC; struct { s32 unkE4; s32 unkE8; } kcls_225ef5f3fe50; struct { s32 unkE4; s32 unkE8; } kcls_9e05b01e804c; struct { u8 pad0[0x10]; s32 unkF4; } kcls_f3aff223cfe8; struct { u16 unkE4; u16 unkE6; u16 unkE8; } kSC07_002_801827DC; struct { u8 pad0[0x8]; s16 unkEC; s16 unkEE; u8 padC[0x4]; s32 unkF4; } kSC06_018_801932EC; struct { u8 pad0[0x10]; s32 unkF4; } kSC06_033_80189B9C; struct { u8 pad0[0x10]; s32 unkF4; } kSC06_033_80189D30; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_041_80183AE8; struct { s32 unkE4; s32 unkE8; } kSC03_108_8017F0B0; struct { s32 unkE4; s32 unkE8; s16 unkEC; } kSC05_003_8017F68C; struct { s32 unkE4; s32 unkE8; s32 unkEC; } kSC07_003_801A5860; struct { s32 unkE4; s32 unkE8; } kcls_86815c334e35; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_80181F04; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_8018203C; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_801821C8; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_80183074; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_80187D0C; struct { u8 pad0[0x4]; s32 unkE8; } kSC02_005_80187E18; struct { s32 unkE4; s32 unkE8; } kSC04_002_8018543C; struct { u8 pad0[0x8]; s16 unkEC; } kSC05_005_80180DF0; struct { u8 pad0[0x4]; s32 unkE8; } kSC05_007_8017F42C; struct { s32 unkE4; } kSC02_005_801894C8; struct { s32 unkE4; s32 unkE8; } kSC02_026_8018144C; struct { s32 unkE4; s32 unkE8; } kSC02_035_8017F2A0; struct { s32 unkE4; s32 unkE8; } kSC03_090_801859A8; struct { s32 unkE4; s32 unkE8; } kSC03_091_80186850; struct { s32 unkE4; s32 unkE8; } kSC03_094_80180628; struct { s32 unkE4; s32 unkE8; } kSC03_098_80180E30; struct { s32 unkE4; } kSC07_004_801AD1E4; struct { s32 unkE4; } kSC03_095_8017F9A8; struct { s32 unkE4; } kSC03_096_8017F528; struct { s32 unkE4; s32 unkE8; } kSC03_110_8017F43C; struct { s32 unkE4; s32 unkE8; } kSC03_112_80181054; struct { u8 pad0[0x4]; s32 unkE8; } kSC04_007_80182B48; struct { s32 unkE4; s32 unkE8; } kSC05_001_80182D7C; struct { s32 unkE4; s32 unkE8; } kSC07_011_8017DD78; struct { union { s32 val; struct { u16 lo; u16 hi; } i; } unkE4; } kSC06_018_8018A61C; struct { u8 pad0[0x4]; s32 unkE8; } kSC04_005_801864DC; struct { union { s32 val; struct { s16 lo; s16 hi; } i; } unkE4; } kSC06_018_8018BB18; struct { u8 pad0[0x8]; s16 unkEC; s16 unkEE; } kSC06_032_8019303C; struct { u8 pad0[0x8]; s16 unkEC; s16 unkEE; } kSC06_033_8018BCD4; struct { s32 unkE4; } kSC03_001_80180A88; struct { s32 unkE4; } kSC03_001_8018190C; struct { s32 unkE4; } kSC03_001_80181ED4; struct { s32 unkE4; } kSC03_001_80182824; struct { s32 unkE4; } kSC03_001_8018333C; struct { s32 unkE4; } kSC03_001_80183A88; struct { s32 unkE4; } kSC03_001_80184210; struct { s32 unkE4; } kSC03_001_80184900; struct { s32 unkE4; } kSC03_001_801850A0; struct { s32 unkE4; } kSC03_001_801862B4; struct { u8 pad0[0x10]; s16 unkF4; } kSC03_001_80187DAC; struct { s32 unkE4; } kSC03_002_80181054; struct { s16 unkE4; } kSC03_011_8017E620; struct { u8 pad0[0x4]; s16 unkE8; } kSC03_011_8017EB4C; struct { u16 unkE4; u16 unkE6; u16 unkE8; } kSC03_012_8017D890; struct { s16 unkE4; u8 pad2[0x2]; s16 unkE8; s16 unkEA; } kSC03_014_80183CF0; struct { u8 pad0[0x4]; u16 unkE8; } kSC03_014_80187D80; struct { u8 pad0[0x4]; u16 unkE8; } kSC03_028_80182E2C; struct { u32 unkE4; u32 unkE8; } kSC03_028_80184A40; struct { union { s32 val; struct { u16 lo; s16 hi; } i; } unkE4; u16 unkE8; u8 pad6[0x2]; s16 unkEC; s16 unkEE; } kSC03_118_80183280; struct { s32 unkE4; } kSC04_018_80180B6C; struct { s32 unkE4; } kSC04_018_80181924; struct { s32 unkE4; } kSC04_018_80182C98; struct { s32 unkE4; } kSC04_018_80183438; struct { s32 unkE4; } kSC04_018_80183A68; struct { s32 unkE4; } kSC04_018_80184130; struct { s32 unkE4; } kSC05_017_8018BB38; struct { u8 pad0[0x4]; u16 unkE8; } kSC06_030_801800D4; struct { u8 pad0[0x4]; u16 unkE8; } kSC02_005_8018550C; struct { s16 unkE4; s16 unkE6; s16 unkE8; u8 pad6[0x2]; s16 unkEC; s16 unkEE; s16 unkF0; u8 padE[0x2]; s16 unkF4; s16 unkF6; } kSC02_041_801834B4; struct { s16 unkE4; s16 unkE6; s16 unkE8; } kSC04_011_8018445C; struct { s32 unkE4; } kSC04_018_8018233C; struct { s32 unkE4; } kSC04_020_80180840; struct { s32 unkE4; } kSC06_018_8017D8F8; struct { s32 unkE4; } kSC06_020_8017D6F0; struct { s32 unkE4; } kSC03_073_801EFB84; struct { s32 unkE4; } kSC03_074_801EFB84; struct { s32 unkE4; } kSC03_075_801EFB84; struct { s32 unkE4; } kSC03_076_801F22D8; struct { s32 unkE4; } kSC03_077_801EFCB4; struct { s32 unkE4; } kSC03_078_801EFB84; struct { s32 unkE4; } kSC03_079_801EFCF0; struct { s16 unkE4; s16 unkE6; s16 unkE8; } kSC04_005_80185EA8; struct { s32 unkE4; } kSC05_017_8017ED1C; struct { s32 unkE4; } kSC05_017_8017F3C4; struct { s32 unkE4; } kSC05_017_8017F98C; struct { s32 unkE4; } kSC05_017_801804F0; struct { s32 unkE4; } kSC05_017_80180DA4; struct { s32 unkE4; } kSC05_017_80181B30; struct { s32 unkE4; } kSC05_017_80182234; struct { s32 unkE4; } kSC05_017_80182BB0; struct { s32 unkE4; } kSC05_018_80183DF0; struct { u8 pad0[0x8]; u8 unkEC; u8 unkED; u8 unkEE; u8 padB; u8 unkF0; u8 unkF1; u8 unkF2; u8 padF; u8 unkF4; u8 unkF5; u8 unkF6; } kSC06_024_80189F64; struct { s16 unkE4; s16 unkE6; } kcls_68d72a52b3dc; struct { u16 unkE4; } kcls_6283fd0b43b5; HiLo32 kSC07_001_8017ED50[4]; } extC; /* w.unkF8.b: kind 680 rgb3 bytes (T20.c16); kcls_d109ee79f546: three corners of a quad, given whole to gte_ldv3 and gte_ldv0 */
     /* 0x00fc */ union { s16 h; struct { u8 lo; u8 hi; } b; } unkFC; /* b: +0xFC is stored with sb (SC01_080 func_8017F53C, SC07_003 func_801A5E44); two plain spellings each changed it (T41) */
     /* 0x00fe */ union { s16 h; struct { u8 lo; u8 hi; } b; } unkFE; /* b: +0xFF is read with lbu (SC07_004 func_801A7604); two plain spellings gave lhu + srl (T41) */
-    /* 0x0100 */ union { u8 raw[0xC]; s16 h; struct { u8 lo; u8 hi; } b; SVECTOR rot; struct { u8 pad0[0xA]; union { s16 h; struct { u8 lo; u8 hi; } b; } unk10A; } w; struct { u8 pad0[0x4]; u16 unk104; } kcls_f3ae3c3e3269; struct { u8 pad0[0x5]; u8 unk105; } kcls_c7445a3f6219; struct { u8 pad0[0x2]; u16 unk102; } kSC07_004_801ABA74; struct { u8 pad0[0x2]; u16 unk102; } kSC07_004_801AB9AC; struct { u8 pad0[0x2]; union { u16 u; struct { u8 lo; u8 hi; } b; } unk102; } kSC07_004_801A7604; struct { u8 pad0[0x2]; u16 unk102; } kSC07_004_801A1470; struct { u8 pad0[0x8]; s16 unk108; } kSC05_001_8017E3E4; struct { u8 pad0[0x2]; s16 unk102; } kSC04_018_80185978; struct { u8 pad0[0x8]; s16 unk108; } kSC04_002_8017DB3C; struct { u8 pad0[0x8]; s16 unk108; } kSC04_000_8017D820; struct { u8 pad0[0x8]; s16 unk108; } kSC02_031_8017CC04; struct { u8 pad0[0x8]; s16 unk108; } kSC02_027_8017C940; struct { u8 pad0[0x8]; s16 unk108; } kSC02_016_8017CD18; struct { u8 pad0[0x8]; u16 unk108; } kSC02_000_80186424; struct { u8 pad0[0x2]; s16 unk102; } kMAIN_012_80142C9C; struct { u8 pad0[0x4]; s16 unk104; } kSC03_011_8017EB4C; struct { u8 pad0[0x2]; s16 unk102; } kSC02_011_801894E0; struct { u8 pad0[0x2]; s16 unk102; } kSC07_000_80180200; struct { u8 pad0[0x2]; s16 unk102; } kSC02_005_801831A4; struct { u8 pad0[0x4]; SVECTOR unk104; } kcls_0b021a360555; struct { u8 pad0[0x2]; s16 unk102; } kcls_e21d5c1a17d3; struct { u8 pad0[0x2]; s16 unk102; } kcls_24b770e3f65a; struct { u8 pad0[0x8]; u16 unk108; } kcls_2bf2dadd09e0; struct { u8 pad0[0x8]; u16 unk108; } kcls_435526158d52; struct { u8 pad0[0x4]; s16 unk104; } kcls_640487f29081; struct { u8 pad0[0x6]; s16 unk106; u16 unk108; } kcls_68d72a52b3dc; struct { u8 pad0[0x6]; s16 unk106; } kcls_6d2ffa14de65; struct { u8 pad0[0x2]; s16 unk102; } kcls_7d23846950fc; struct { u8 pad0[0x2]; s16 unk102; } kcls_8dd04c3ce13b; struct { u8 pad0[0x2]; s16 unk102; } kSC02_005_8018C08C; struct { u8 pad0[0x2]; s16 unk102; } kSC02_011_8018C734; struct { u8 pad0[0x2]; u16 unk102; } kSC02_035_80181E98; struct { u8 pad0[0x2]; s16 unk102; u16 unk104; u16 unk106; u16 unk108; } kSC04_011_8018445C; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; u8 pad4[0x2]; u16 unk108; } kSC04_016_8017DCDC; struct { u8 pad0[0x2]; u16 unk102; } kSC06_000_801846BC; struct { u8 pad0[0x2]; s16 unk102; } kSC06_010_80180450; struct { u8 pad0[0x4]; s16 unk104; u16 unk106; u16 unk108; } kSC06_018_8018A61C; struct { u8 pad0[0x2]; u16 unk102; s16 unk104; } kSC06_033_8017DDC4; struct { u8 pad0[0x2]; u16 unk102; s16 unk104; u16 unk106; u16 unk108; } kSC07_002_80182228; struct { u8 pad0[0x2]; u16 unk102; s16 unk104; s16 unk106; u16 unk108; } kSC07_004_801A2D78; struct { u8 pad0[0x2]; s16 unk102; } kSC03_010_8017E660; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; } kSC03_013_8017E9CC; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; u8 pad4[0x2]; u16 unk108; } kSC01_009_8017F360; struct { u8 pad0[0x8]; u16 unk108; } kSC06_030_801800D4; struct { u8 pad0[0x4]; s16 unk104; s16 unk106; s16 unk108; } kSC01_005_8017FF74; struct { u8 pad0[0x6]; u16 unk106; } kSC03_029_80180E94; struct { u8 pad0[0x2]; s16 unk102; } kSC06_008_80182E8C; struct { u8 pad0[0x2]; s16 unk102; u8 pad2[0x2]; s16 unk106; } kSC02_016_80181AE8; struct { u8 pad0[0x2]; s16 unk102; } kSC03_089_80181F60; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; } kSC02_005_8018550C; struct { u8 pad0[0x8]; u16 unk108; } kSC03_014_80187D80; struct { u8 pad0[0x2]; s16 unk102; } kSC07_000_801801C4; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; u16 unk108; } kSC03_002_8017CF30; struct { u8 pad0[0x2]; s16 unk102; } kSC01_080_8017F500; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; } kSC02_017_80184B18; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; } kSC03_006_801838FC; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; } kSC03_107_8017D92C; struct { u8 pad0[0x2]; s16 unk102; } kSC02_011_8018BFBC; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; } kSC03_007_8017E0B4; struct { u8 pad0[0x2]; s16 unk102; } kSC03_007_801827CC; struct { u8 pad0[0x2]; u16 unk102; s16 unk104; s16 unk106; } kSC06_029_8017EB24; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; } kSC03_007_80181668; struct { u8 pad0[0x2]; s16 unk102; } kSC03_023_8017DF1C; struct { u8 pad0[0x4]; s16 unk104; } kSC02_011_80182D60; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; u16 unk108; } kSC04_011_801832DC; struct { u8 pad0[0x2]; s16 unk102; } kSC02_005_801824D0; struct { u8 pad0[0x8]; u16 unk108; } kSC02_017_8017FE78; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; } kSC02_035_80183258; struct { u8 pad0[0x6]; s16 unk106; u8 unk108; u8 unk109; } kSC03_001_80187994; struct { u8 pad0[0x6]; s16 unk106; } kSC03_001_80187A64; struct { u8 pad0[0x4]; s16 unk104; s16 unk106; u16 unk108; } kSC03_093_801813E0; struct { u8 pad0[0x4]; s16 unk104; s16 unk106; u16 unk108; } kSC03_094_801837FC; struct { u8 pad0[0x2]; s16 unk102; } kSC03_105_8017EC5C; struct { u8 pad0[0x6]; s16 unk106; } kSC03_125_8017F554; struct { u8 pad0[0x6]; s16 unk106; u16 unk108; } kSC06_018_8018B65C; struct { u8 pad0[0x2]; s16 unk102; u8 pad2[0x2]; s16 unk106; u16 unk108; } kSC06_024_8017D804; struct { u8 pad0[0x2]; s16 unk102; u8 pad2[0x2]; s16 unk106; u16 unk108; } kSC01_005_80182000; struct { u8 pad0[0x2]; s16 unk102; } kSC01_009_8017FA14; struct { u8 pad0[0x6]; s16 unk106; u16 unk108; } kSC01_009_8017FDAC; struct { u8 pad0[0x4]; s16 unk104; } kSC02_005_80182998; struct { u8 pad0[0x2]; s16 unk102; } kSC02_005_80185E54; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; } kSC02_005_80189AF4; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; u8 pad4[0x2]; u16 unk108; } kSC02_011_8017D50C; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; u16 unk108; } kSC02_011_8017D710; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; u8 pad4[0x2]; u16 unk108; } kSC02_011_8017DB04; struct { u8 pad0[0x8]; u16 unk108; } kSC02_011_8017E024; struct { u8 pad0[0x2]; s16 unk102; } kSC02_016_8017F1C8; struct { u8 pad0[0x8]; u16 unk108; } kSC02_017_8018068C; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; } kSC02_026_8017E130; struct { u8 pad0[0x2]; s16 unk102; u16 unk104; } kSC02_026_8017EEB0; struct { u8 pad0[0x2]; s16 unk102; } kSC02_026_80183CAC; struct { u8 pad0[0x2]; s16 unk102; } kSC02_026_80184DA4; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; } kSC02_027_80183938; struct { u8 pad0[0x4]; s16 unk104; s16 unk106; } kSC02_027_80189E74; struct { u8 pad0[0x2]; s16 unk102; } kSC02_039_8017E758; struct { u8 pad0[0x2]; s16 unk102; } kSC02_039_8017EE9C; struct { u8 pad0[0x2]; s16 unk102; } kSC02_041_80180ED4; struct { u8 pad0[0x4]; s16 unk104; } kSC03_001_8017DA48; struct { u8 pad0[0x2]; s16 unk102; u8 pad2[0x4]; u16 unk108; } kSC03_001_80187DAC; struct { u8 pad0[0x8]; u16 unk108; } kSC03_001_80188618; struct { u8 pad0[0x8]; u16 unk108; } kSC03_001_801886A0; struct { u8 pad0[0x2]; s16 unk102; } kSC03_002_80182298; struct { u8 pad0[0x2]; s16 unk102; } kSC03_002_801822C8; struct { u8 pad0[0x8]; u16 unk108; } kSC03_014_80185144; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; } kSC03_014_80187CA8; struct { u8 pad0[0x2]; s16 unk102; } kSC03_024_80186A1C; struct { u8 pad0[0x6]; s16 unk106; u16 unk108; } kSC03_024_80186BE4; struct { u8 pad0[0x8]; u16 unk108; } kSC03_028_80182E2C; struct { u8 pad0[0x8]; u16 unk108; } kSC03_029_80182708; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; } kSC03_101_8017FEE0; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; u16 unk108; } kSC03_107_80180428; struct { u8 pad0[0x8]; u16 unk108; } kSC03_107_801819C8; struct { u8 pad0[0x2]; u16 unk102; u8 pad2[0x2]; s16 unk106; u16 unk108; } kSC03_117_8017E9BC; struct { u8 pad0[0x2]; s16 unk102; } kSC03_118_801825B0; struct { u8 pad0[0x8]; u16 unk108; } kSC03_118_80188DE4; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; } kSC03_121_8017F4C8; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; } kSC04_002_801831B8; struct { u8 pad0[0x6]; s16 unk106; u16 unk108; } kSC04_003_8017E040; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; } kSC04_003_8017F858; struct { u8 pad0[0x6]; s16 unk106; } kSC04_007_8017FB1C; struct { u8 pad0[0x4]; s16 unk104; } kSC04_011_80188818; struct { u8 pad0[0x8]; u16 unk108; } kSC04_011_8018914C; struct { u8 pad0[0x6]; s16 unk106; u16 unk108; } kSC04_011_8018A3F0; struct { u8 pad0[0x8]; u16 unk108; } kSC04_011_8018AA34; struct { u8 pad0[0x6]; s16 unk106; u16 unk108; } kSC04_011_8018B024; struct { u8 pad0[0x2]; s16 unk102; } kSC04_011_8018FCC8; struct { u8 pad0[0x2]; s16 unk102; } kSC05_001_8017FAC8; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; } kSC05_010_80184AA4; struct { u8 pad0[0x8]; u16 unk108; } kSC05_011_8017D4A4; struct { u8 pad0[0x8]; u16 unk108; } kSC05_011_8017D610; struct { u8 pad0[0x2]; u16 unk102; } kSC06_000_80182950; struct { u8 pad0[0x2]; s16 unk102; } kSC06_008_8017F9FC; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; } kSC06_008_80181EE0; struct { u8 pad0[0x2]; s16 unk102; } kSC06_010_80183884; struct { u8 pad0[0x4]; s16 unk104; } kSC06_010_80183B10; struct { u8 pad0[0x4]; s16 unk104; } kSC06_010_801857F4; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; u16 unk108; } kSC06_018_80187924; struct { u8 pad0[0x4]; s16 unk104; } kSC06_018_80188088; struct { u8 pad0[0x2]; s16 unk102; } kSC06_018_801894B4; struct { u8 pad0[0x2]; s16 unk102; } kSC06_022_8017E40C; struct { u8 pad0[0x6]; s16 unk106; } kSC06_022_80180310; struct { u8 pad0[0x8]; u16 unk108; } kSC06_022_801813C8; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; } kSC06_030_8017E120; struct { u8 pad0[0x2]; s16 unk102; } kSC06_030_8017F0A0; struct { u8 pad0[0x8]; s16 unk108; } kSC06_033_8017E594; struct { u8 pad0[0x6]; s16 unk106; u16 unk108; } kSC07_000_80180584; struct { u8 pad0[0x6]; s16 unk106; u16 unk108; } kSC07_000_80180818; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; u8 pad4[0x2]; u16 unk108; } kSC07_002_801827DC; struct { u8 pad0[0x2]; s16 unk102; u16 unk104; u16 unk106; } kSC07_002_80183A70; struct { u8 pad0[0x8]; s16 unk108; } kSC02_011_8018EBEC; struct { u8 pad0[0x2]; s16 unk102; } kSC07_003_801A50FC; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; } kSC07_004_801A5B20; struct { u8 pad0[0x2]; s16 unk102; } kSC07_004_801A77CC; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; u16 unk108; } kSC07_004_801A8954; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; } kSC07_006_80189098; struct { u8 pad0[0x2]; s16 unk102; } kcls_1e87b69413a8; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; u8 pad4[0x2]; u16 unk108; } kcls_25e5e01a3229; struct { u8 pad0[0x6]; s16 unk106; } kcls_33a5615dfde0; struct { u8 pad0[0x2]; s16 unk102; } kcls_4a3ca2577184; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; } kcls_5046188d617f; struct { u8 pad0[0x4]; s16 unk104; } kcls_8074e7d22391; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; } kcls_817cdb5a1717; struct { u8 pad0[0x6]; s16 unk106; u16 unk108; } kcls_8d77555e2e34; struct { u8 pad0[0x6]; s16 unk106; u16 unk108; } kcls_9151cf12b140; struct { u8 pad0[0x2]; s16 unk102; } kcls_993fd4d01ab4; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; } kcls_9df4729513ee; struct { u8 pad0[0x2]; s16 unk102; } kcls_d736d5fea74c; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; } kcls_e0c08fca20f2; struct { u8 pad0[0x2]; s16 unk102; } kcls_f24504189a72; struct { u8 pad0[0x2]; s16 unk102; } kSC05_010_801828E0; struct { u8 pad0[0x2]; u16 unk102; s16 unk104; u16 unk106; s16 unk108; } kSC02_035_8017D548; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; u16 unk108; } kSC03_007_80185898; struct { u8 pad0[0x8]; u16 unk108; } kSC04_011_8018A748; struct { u8 pad0[0x2]; s16 unk102; } kSC06_022_80180EA4; struct { u8 pad0[0x8]; u16 unk108; } kSC07_010_80180138; struct { u8 pad0[0x2]; s16 unk102; } kcls_b4ff33593fa2; struct { u8 pad0[0x4]; s16 unk104; } kSC01_009_8018144C; struct { u8 pad0[0x4]; s16 unk104; } kSC01_009_80181960; struct { u8 pad0[0x4]; s16 unk104; } kSC01_009_80181988; struct { u8 pad0[0x4]; s16 unk104; s16 unk106; } kSC01_009_80181C64; struct { u8 pad0[0x2]; s16 unk102; } kSC03_118_801825EC; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; } kSC04_002_80181F40; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; } kSC04_011_801837C4; struct { u8 pad0[0x2]; s16 unk102; } kSC04_011_80188650; struct { u8 pad0[0x6]; s16 unk106; } kSC06_030_801806D4; struct { u8 pad0[0x8]; u16 unk108; } kSC01_009_8017FFD0; struct { u8 pad0[0x2]; s16 unk102; } kSC01_009_80182740; struct { u8 pad0[0x2]; u16 unk102; u16 unk104; } kSC02_027_801877E4; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; u16 unk108; } kSC03_112_801840E4; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; u16 unk108; } kSC03_117_8018316C; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; u16 unk108; } kSC03_118_801878B8; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; u16 unk108; } kSC05_004_801806FC; struct { u8 pad0[0x2]; s16 unk102; } kSC06_008_801821F8; struct { u8 pad0[0x2]; s16 unk102; } kSC06_010_801846AC; struct { u8 pad0[0x2]; s16 unk102; } kSC06_018_80182004; struct { u8 pad0[0x2]; s16 unk102; } kSC06_018_801932EC; struct { u8 pad0[0x2]; s16 unk102; } kSC06_022_80189EB4; struct { u8 pad0[0x2]; s16 unk102; } kSC06_024_8018337C; struct { u8 pad0[0x2]; s16 unk102; } kSC06_024_8018C38C; struct { u8 pad0[0x2]; s16 unk102; } kSC06_032_80189D44; struct { u8 pad0[0x2]; s16 unk102; } kSC06_032_8019303C; struct { u8 pad0[0x2]; s16 unk102; } kSC06_033_80180A8C; struct { u8 pad0[0x2]; s16 unk102; } kSC06_033_8018D05C; struct { u8 pad0[0x2]; s16 unk102; } kSC06_024_80187E90; struct { u8 pad0[0x2]; s16 unk102; } kSC06_032_801826C8; struct { u8 pad0[0x6]; s16 unk106; u16 unk108; } kSC06_032_80186834; struct { u8 pad0[0x2]; s16 unk102; } kSC06_033_801863AC; struct { u8 pad0[0x8]; u16 unk108; } kSC02_011_8018EC28; struct { u8 pad0[0x2]; s16 unk102; } kSC03_002_8018225C; struct { u8 pad0[0x8]; u16 unk108; } kSC03_006_80186D18; struct { u8 pad0[0x8]; u16 unk108; } kSC03_029_80185378; struct { u8 pad0[0x2]; u16 unk102; } kSC03_030_801814F4; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; u8 pad4[0x2]; u16 unk108; } kSC03_111_801831D0; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; u8 pad4[0x2]; u16 unk108; } kSC03_113_80181E68; struct { u8 pad0[0x2]; s16 unk102; } kSC04_008_8017E628; struct { u8 pad0[0x6]; s16 unk106; u16 unk108; } kSC05_006_8017F130; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; } kcls_c4a2d38bbd6f; struct { u8 pad0[0x8]; s16 unk108; } kSC02_005_8017C0F4; struct { u8 pad0[0x6]; s16 unk106; s16 unk108; } kSC02_011_8017CF54; struct { u8 pad0[0x2]; s16 unk102; } kSC03_105_80180100; struct { u8 pad0[0x4]; u16 unk104; } kSC02_005_80189204; struct { u8 pad0[0x4]; s16 unk104; s16 unk106; s16 unk108; } kSC02_041_801834B4; struct { u8 pad0[0x2]; u16 unk102; u16 unk104; u16 unk106; u16 unk108; } kSC04_009_8017D450; struct { u8 pad0[0x8]; s16 unk108; } kSC01_008_8017F124; struct { u8 pad0[0x2]; u16 unk102; } kSC05_010_80184084; struct { u8 pad0[0x2]; u16 unk102; u16 unk104; } kSC05_010_80184388; struct { u8 pad0[0x8]; s16 unk108; } kcls_0dc7d970a3a5; struct { u8 pad0[0x8]; s16 unk108; } kcls_8ffd14aea243; } unk100; /* b: +0x101 is read with lbu (SC07_004 func_801A7604); two plain spellings gave lhu + srl; rot: a rotation given whole to RotMatrixZYX (cls_285088f8ef17); kcls_0b021a360555.unk104: the same at +0x104; w.unk10A.b: +0x10A/+0x10B are stored with sb, +0x10B read with lbu (SC04_011 func_80184B3C, func_80184BAC); two plain spellings each changed them (T41) */
+    /* 0x0100 */ union { u8 raw[0xC]; s16 h; struct { u8 lo; u8 hi; } b; SVECTOR rot; struct { u8 pad0[0xA]; union { s16 h; struct { u8 lo; u8 hi; } b; } unk10A; } w; struct { u8 pad0[0x4]; u16 unk104; } kcls_f3ae3c3e3269; struct { u8 pad0[0x5]; u8 unk105; } kcls_c7445a3f6219; struct { u8 pad0[0x2]; u16 unk102; } kSC07_004_801ABA74; struct { u8 pad0[0x2]; u16 unk102; } kSC07_004_801AB9AC; struct { u8 pad0[0x2]; union { u16 u; struct { u8 lo; u8 hi; } b; } unk102; } kSC07_004_801A7604; struct { u8 pad0[0x2]; u16 unk102; } kSC07_004_801A1470; struct { u8 pad0[0x8]; s16 unk108; } kSC05_001_8017E3E4; struct { u8 pad0[0x2]; s16 unk102; } kSC04_018_80185978; struct { u8 pad0[0x8]; s16 unk108; } kSC04_002_8017DB3C; struct { u8 pad0[0x8]; s16 unk108; } kSC04_000_8017D820; struct { u8 pad0[0x8]; s16 unk108; } kSC02_031_8017CC04; struct { u8 pad0[0x8]; s16 unk108; } kSC02_027_8017C940; struct { u8 pad0[0x8]; s16 unk108; } kSC02_016_8017CD18; struct { u8 pad0[0x8]; u16 unk108; } kSC02_000_80186424; struct { u8 pad0[0x2]; s16 unk102; } kMAIN_012_80142C9C; struct { u8 pad0[0x4]; s16 unk104; } kSC03_011_8017EB4C; struct { u8 pad0[0x2]; s16 unk102; } kSC02_011_801894E0; struct { u8 pad0[0x2]; s16 unk102; } kSC07_000_80180200; struct { u8 pad0[0x2]; s16 unk102; } kSC02_005_801831A4; struct { u8 pad0[0x4]; SVECTOR unk104; } kcls_0b021a360555; struct { u8 pad0[0x2]; s16 unk102; } kcls_e21d5c1a17d3; struct { u8 pad0[0x2]; s16 unk102; } kcls_24b770e3f65a; struct { u8 pad0[0x8]; u16 unk108; } kcls_2bf2dadd09e0; struct { u8 pad0[0x8]; u16 unk108; } kcls_435526158d52; struct { u8 pad0[0x4]; s16 unk104; } kcls_640487f29081; struct { u8 pad0[0x6]; s16 unk106; u16 unk108; } kcls_68d72a52b3dc; struct { u8 pad0[0x6]; s16 unk106; } kcls_6d2ffa14de65; struct { u8 pad0[0x2]; s16 unk102; } kcls_7d23846950fc; struct { u8 pad0[0x2]; s16 unk102; } kcls_8dd04c3ce13b; struct { u8 pad0[0x2]; s16 unk102; } kSC02_005_8018C08C; struct { u8 pad0[0x2]; s16 unk102; } kSC02_011_8018C734; struct { u8 pad0[0x2]; u16 unk102; } kSC02_035_80181E98; struct { u8 pad0[0x2]; s16 unk102; u16 unk104; u16 unk106; u16 unk108; } kSC04_011_8018445C; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; u8 pad4[0x2]; u16 unk108; } kSC04_016_8017DCDC; struct { u8 pad0[0x2]; u16 unk102; } kSC06_000_801846BC; struct { u8 pad0[0x2]; s16 unk102; } kSC06_010_80180450; struct { u8 pad0[0x4]; s16 unk104; u16 unk106; u16 unk108; } kSC06_018_8018A61C; struct { u8 pad0[0x2]; u16 unk102; s16 unk104; } kSC06_033_8017DDC4; struct { u8 pad0[0x2]; u16 unk102; s16 unk104; u16 unk106; u16 unk108; } kSC07_002_80182228; struct { u8 pad0[0x2]; u16 unk102; s16 unk104; s16 unk106; u16 unk108; } kSC07_004_801A2D78; struct { u8 pad0[0x2]; s16 unk102; } kSC03_010_8017E660; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; } kSC03_013_8017E9CC; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; u8 pad4[0x2]; u16 unk108; } kSC01_009_8017F360; struct { u8 pad0[0x8]; u16 unk108; } kSC06_030_801800D4; struct { u8 pad0[0x4]; s16 unk104; s16 unk106; s16 unk108; } kSC01_005_8017FF74; struct { u8 pad0[0x6]; u16 unk106; } kSC03_029_80180E94; struct { u8 pad0[0x2]; s16 unk102; } kSC06_008_80182E8C; struct { u8 pad0[0x2]; s16 unk102; u8 pad2[0x2]; s16 unk106; } kSC02_016_80181AE8; struct { u8 pad0[0x2]; s16 unk102; } kSC03_089_80181F60; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; } kSC02_005_8018550C; struct { u8 pad0[0x8]; u16 unk108; } kSC03_014_80187D80; struct { u8 pad0[0x2]; s16 unk102; } kSC07_000_801801C4; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; u16 unk108; } kSC03_002_8017CF30; struct { u8 pad0[0x2]; s16 unk102; } kSC01_080_8017F500; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; } kSC02_017_80184B18; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; } kSC03_006_801838FC; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; } kSC03_107_8017D92C; struct { u8 pad0[0x2]; s16 unk102; } kSC02_011_8018BFBC; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; } kSC03_007_8017E0B4; struct { u8 pad0[0x2]; s16 unk102; } kSC03_007_801827CC; struct { u8 pad0[0x2]; u16 unk102; s16 unk104; s16 unk106; } kSC06_029_8017EB24; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; } kSC03_007_80181668; struct { u8 pad0[0x2]; s16 unk102; } kSC03_023_8017DF1C; struct { u8 pad0[0x4]; s16 unk104; } kSC02_011_80182D60; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; u16 unk108; } kSC04_011_801832DC; struct { u8 pad0[0x2]; s16 unk102; } kSC02_005_801824D0; struct { u8 pad0[0x8]; u16 unk108; } kSC02_017_8017FE78; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; } kSC02_035_80183258; struct { u8 pad0[0x6]; s16 unk106; u8 unk108; u8 unk109; } kSC03_001_80187994; struct { u8 pad0[0x6]; s16 unk106; } kSC03_001_80187A64; struct { u8 pad0[0x4]; s16 unk104; s16 unk106; u16 unk108; } kSC03_093_801813E0; struct { u8 pad0[0x4]; s16 unk104; s16 unk106; u16 unk108; } kSC03_094_801837FC; struct { u8 pad0[0x2]; s16 unk102; } kSC03_105_8017EC5C; struct { u8 pad0[0x6]; s16 unk106; } kSC03_125_8017F554; struct { u8 pad0[0x6]; s16 unk106; u16 unk108; } kSC06_018_8018B65C; struct { u8 pad0[0x2]; s16 unk102; u8 pad2[0x2]; s16 unk106; u16 unk108; } kSC06_024_8017D804; struct { u8 pad0[0x2]; s16 unk102; u8 pad2[0x2]; union { s16 h; struct { u8 lo; u8 hi; } b; } unk106; u16 unk108; } kSC01_005_80182000; struct { u8 pad0[0x2]; s16 unk102; } kSC01_009_8017FA14; struct { u8 pad0[0x6]; s16 unk106; u16 unk108; } kSC01_009_8017FDAC; struct { u8 pad0[0x4]; s16 unk104; } kSC02_005_80182998; struct { u8 pad0[0x2]; s16 unk102; } kSC02_005_80185E54; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; } kSC02_005_80189AF4; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; u8 pad4[0x2]; u16 unk108; } kSC02_011_8017D50C; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; u16 unk108; } kSC02_011_8017D710; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; u8 pad4[0x2]; u16 unk108; } kSC02_011_8017DB04; struct { u8 pad0[0x8]; u16 unk108; } kSC02_011_8017E024; struct { u8 pad0[0x2]; s16 unk102; } kSC02_016_8017F1C8; struct { u8 pad0[0x8]; u16 unk108; } kSC02_017_8018068C; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; } kSC02_026_8017E130; struct { u8 pad0[0x2]; s16 unk102; u16 unk104; } kSC02_026_8017EEB0; struct { u8 pad0[0x2]; s16 unk102; } kSC02_026_80183CAC; struct { u8 pad0[0x2]; s16 unk102; } kSC02_026_80184DA4; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; } kSC02_027_80183938; struct { u8 pad0[0x4]; s16 unk104; s16 unk106; } kSC02_027_80189E74; struct { u8 pad0[0x2]; s16 unk102; } kSC02_039_8017E758; struct { u8 pad0[0x2]; s16 unk102; } kSC02_039_8017EE9C; struct { u8 pad0[0x2]; s16 unk102; } kSC02_041_80180ED4; struct { u8 pad0[0x4]; s16 unk104; } kSC03_001_8017DA48; struct { u8 pad0[0x2]; s16 unk102; u8 pad2[0x4]; u16 unk108; } kSC03_001_80187DAC; struct { u8 pad0[0x8]; u16 unk108; } kSC03_001_80188618; struct { u8 pad0[0x8]; u16 unk108; } kSC03_001_801886A0; struct { u8 pad0[0x2]; s16 unk102; } kSC03_002_80182298; struct { u8 pad0[0x2]; s16 unk102; } kSC03_002_801822C8; struct { u8 pad0[0x8]; u16 unk108; } kSC03_014_80185144; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; } kSC03_014_80187CA8; struct { u8 pad0[0x2]; s16 unk102; } kSC03_024_80186A1C; struct { u8 pad0[0x6]; s16 unk106; u16 unk108; } kSC03_024_80186BE4; struct { u8 pad0[0x8]; u16 unk108; } kSC03_028_80182E2C; struct { u8 pad0[0x8]; u16 unk108; } kSC03_029_80182708; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; } kSC03_101_8017FEE0; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; u16 unk108; } kSC03_107_80180428; struct { u8 pad0[0x8]; u16 unk108; } kSC03_107_801819C8; struct { u8 pad0[0x2]; u16 unk102; u8 pad2[0x2]; s16 unk106; u16 unk108; } kSC03_117_8017E9BC; struct { u8 pad0[0x2]; s16 unk102; } kSC03_118_801825B0; struct { u8 pad0[0x8]; u16 unk108; } kSC03_118_80188DE4; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; } kSC03_121_8017F4C8; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; } kSC04_002_801831B8; struct { u8 pad0[0x6]; s16 unk106; u16 unk108; } kSC04_003_8017E040; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; } kSC04_003_8017F858; struct { u8 pad0[0x6]; s16 unk106; } kSC04_007_8017FB1C; struct { u8 pad0[0x4]; s16 unk104; } kSC04_011_80188818; struct { u8 pad0[0x8]; u16 unk108; } kSC04_011_8018914C; struct { u8 pad0[0x6]; s16 unk106; u16 unk108; } kSC04_011_8018A3F0; struct { u8 pad0[0x8]; u16 unk108; } kSC04_011_8018AA34; struct { u8 pad0[0x6]; s16 unk106; u16 unk108; } kSC04_011_8018B024; struct { u8 pad0[0x2]; s16 unk102; } kSC04_011_8018FCC8; struct { u8 pad0[0x2]; s16 unk102; } kSC05_001_8017FAC8; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; } kSC05_010_80184AA4; struct { u8 pad0[0x8]; u16 unk108; } kSC05_011_8017D4A4; struct { u8 pad0[0x8]; u16 unk108; } kSC05_011_8017D610; struct { u8 pad0[0x2]; u16 unk102; } kSC06_000_80182950; struct { u8 pad0[0x2]; s16 unk102; } kSC06_008_8017F9FC; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; } kSC06_008_80181EE0; struct { u8 pad0[0x2]; s16 unk102; } kSC06_010_80183884; struct { u8 pad0[0x4]; s16 unk104; } kSC06_010_80183B10; struct { u8 pad0[0x4]; s16 unk104; } kSC06_010_801857F4; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; u16 unk108; } kSC06_018_80187924; struct { u8 pad0[0x4]; s16 unk104; } kSC06_018_80188088; struct { u8 pad0[0x2]; s16 unk102; } kSC06_018_801894B4; struct { u8 pad0[0x2]; s16 unk102; } kSC06_022_8017E40C; struct { u8 pad0[0x6]; s16 unk106; } kSC06_022_80180310; struct { u8 pad0[0x8]; u16 unk108; } kSC06_022_801813C8; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; } kSC06_030_8017E120; struct { u8 pad0[0x2]; s16 unk102; } kSC06_030_8017F0A0; struct { u8 pad0[0x8]; s16 unk108; } kSC06_033_8017E594; struct { u8 pad0[0x6]; s16 unk106; u16 unk108; } kSC07_000_80180584; struct { u8 pad0[0x6]; s16 unk106; u16 unk108; } kSC07_000_80180818; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; u8 pad4[0x2]; u16 unk108; } kSC07_002_801827DC; struct { u8 pad0[0x2]; s16 unk102; u16 unk104; u16 unk106; } kSC07_002_80183A70; struct { u8 pad0[0x8]; s16 unk108; } kSC02_011_8018EBEC; struct { u8 pad0[0x2]; s16 unk102; } kSC07_003_801A50FC; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; } kSC07_004_801A5B20; struct { u8 pad0[0x2]; s16 unk102; } kSC07_004_801A77CC; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; u16 unk108; } kSC07_004_801A8954; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; } kSC07_006_80189098; struct { u8 pad0[0x2]; s16 unk102; } kcls_1e87b69413a8; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; u8 pad4[0x2]; u16 unk108; } kcls_25e5e01a3229; struct { u8 pad0[0x6]; s16 unk106; } kcls_33a5615dfde0; struct { u8 pad0[0x2]; s16 unk102; } kcls_4a3ca2577184; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; } kcls_5046188d617f; struct { u8 pad0[0x4]; s16 unk104; } kcls_8074e7d22391; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; } kcls_817cdb5a1717; struct { u8 pad0[0x6]; s16 unk106; u16 unk108; } kcls_8d77555e2e34; struct { u8 pad0[0x6]; s16 unk106; u16 unk108; } kcls_9151cf12b140; struct { u8 pad0[0x2]; s16 unk102; } kcls_993fd4d01ab4; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; } kcls_9df4729513ee; struct { u8 pad0[0x2]; s16 unk102; } kcls_d736d5fea74c; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; } kcls_e0c08fca20f2; struct { u8 pad0[0x2]; s16 unk102; } kcls_f24504189a72; struct { u8 pad0[0x2]; s16 unk102; } kSC05_010_801828E0; struct { u8 pad0[0x2]; u16 unk102; s16 unk104; u16 unk106; s16 unk108; } kSC02_035_8017D548; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; u16 unk108; } kSC03_007_80185898; struct { u8 pad0[0x8]; u16 unk108; } kSC04_011_8018A748; struct { u8 pad0[0x2]; s16 unk102; } kSC06_022_80180EA4; struct { u8 pad0[0x8]; u16 unk108; } kSC07_010_80180138; struct { u8 pad0[0x2]; s16 unk102; } kcls_b4ff33593fa2; struct { u8 pad0[0x4]; s16 unk104; } kSC01_009_8018144C; struct { u8 pad0[0x4]; s16 unk104; } kSC01_009_80181960; struct { u8 pad0[0x4]; s16 unk104; } kSC01_009_80181988; struct { u8 pad0[0x4]; s16 unk104; s16 unk106; } kSC01_009_80181C64; struct { u8 pad0[0x2]; s16 unk102; } kSC03_118_801825EC; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; } kSC04_002_80181F40; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; } kSC04_011_801837C4; struct { u8 pad0[0x2]; s16 unk102; } kSC04_011_80188650; struct { u8 pad0[0x6]; s16 unk106; } kSC06_030_801806D4; struct { u8 pad0[0x8]; u16 unk108; } kSC01_009_8017FFD0; struct { u8 pad0[0x2]; s16 unk102; } kSC01_009_80182740; struct { u8 pad0[0x2]; u16 unk102; u16 unk104; } kSC02_027_801877E4; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; u16 unk108; } kSC03_112_801840E4; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; u16 unk108; } kSC03_117_8018316C; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; u16 unk108; } kSC03_118_801878B8; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; u16 unk108; } kSC05_004_801806FC; struct { u8 pad0[0x2]; s16 unk102; } kSC06_008_801821F8; struct { u8 pad0[0x2]; s16 unk102; } kSC06_010_801846AC; struct { u8 pad0[0x2]; s16 unk102; } kSC06_018_80182004; struct { u8 pad0[0x2]; s16 unk102; } kSC06_018_801932EC; struct { u8 pad0[0x2]; s16 unk102; } kSC06_022_80189EB4; struct { u8 pad0[0x2]; s16 unk102; } kSC06_024_8018337C; struct { u8 pad0[0x2]; s16 unk102; } kSC06_024_8018C38C; struct { u8 pad0[0x2]; s16 unk102; } kSC06_032_80189D44; struct { u8 pad0[0x2]; s16 unk102; } kSC06_032_8019303C; struct { u8 pad0[0x2]; s16 unk102; } kSC06_033_80180A8C; struct { u8 pad0[0x2]; s16 unk102; } kSC06_033_8018D05C; struct { u8 pad0[0x2]; s16 unk102; } kSC06_024_80187E90; struct { u8 pad0[0x2]; s16 unk102; } kSC06_032_801826C8; struct { u8 pad0[0x6]; s16 unk106; u16 unk108; } kSC06_032_80186834; struct { u8 pad0[0x2]; s16 unk102; } kSC06_033_801863AC; struct { u8 pad0[0x8]; u16 unk108; } kSC02_011_8018EC28; struct { u8 pad0[0x2]; s16 unk102; } kSC03_002_8018225C; struct { u8 pad0[0x8]; u16 unk108; } kSC03_006_80186D18; struct { u8 pad0[0x8]; u16 unk108; } kSC03_029_80185378; struct { u8 pad0[0x2]; u16 unk102; } kSC03_030_801814F4; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; u8 pad4[0x2]; u16 unk108; } kSC03_111_801831D0; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; u8 pad4[0x2]; u16 unk108; } kSC03_113_80181E68; struct { u8 pad0[0x2]; s16 unk102; } kSC04_008_8017E628; struct { u8 pad0[0x6]; s16 unk106; u16 unk108; } kSC05_006_8017F130; struct { u8 pad0[0x2]; s16 unk102; s16 unk104; s16 unk106; } kcls_c4a2d38bbd6f; struct { u8 pad0[0x8]; s16 unk108; } kSC02_005_8017C0F4; struct { u8 pad0[0x6]; s16 unk106; s16 unk108; } kSC02_011_8017CF54; struct { u8 pad0[0x2]; s16 unk102; } kSC03_105_80180100; struct { u8 pad0[0x4]; u16 unk104; } kSC02_005_80189204; struct { u8 pad0[0x4]; s16 unk104; s16 unk106; s16 unk108; } kSC02_041_801834B4; struct { u8 pad0[0x2]; u16 unk102; u16 unk104; u16 unk106; u16 unk108; } kSC04_009_8017D450; struct { u8 pad0[0x8]; s16 unk108; } kSC01_008_8017F124; struct { u8 pad0[0x2]; u16 unk102; } kSC05_010_80184084; struct { u8 pad0[0x2]; u16 unk102; u16 unk104; } kSC05_010_80184388; struct { u8 pad0[0x8]; s16 unk108; } kcls_0dc7d970a3a5; struct { u8 pad0[0x8]; s16 unk108; } kcls_8ffd14aea243; } unk100; /* b: +0x101 is read with lbu (SC07_004 func_801A7604); two plain spellings gave lhu + srl; rot: a rotation given whole to RotMatrixZYX (cls_285088f8ef17); kcls_0b021a360555.unk104: the same at +0x104; w.unk10A.b: +0x10A/+0x10B are stored with sb, +0x10B read with lbu (SC04_011 func_80184B3C, func_80184BAC); two plain spellings each changed them (T41) */
 } Unkstruct_801202A0; /* size = 0x10c */
 
 /* Unkstruct_800B5BD8 — the sprite record (0x38, guess_g_RenderWork+0x65A8; render head +0x0..+0x10 shared with the 0x84 model record
@@ -494,25 +513,28 @@ typedef struct Unkstruct_8011DB30 {
     /* 0x0020 */ union { s32 val; void *p; Unkstruct_800B5BD8 *spr; RenderHead *h; } unk20; /* spr: the fx's sprite record; p: untyped pointer views (T20.c11); h: cls_8a0abe57a31e.h:13 (T22.c11) */
     /* 0x0024 */ union { /* w: per-kind fields; seq: pair-sequence cursor (guess_StartPairSequence(RenderHead *, &unk24.seq), func_80143458.h; T23) */
         struct {
-            union { s32 val; struct Poly12Obj *poly; } unk24; /* poly (T22.c60): kind 48: address of a static draw record (md_SC07_004 D_801F88F8/D_801F8938; T20.c11, judge 801A788C) */
+            union { s32 val; struct Poly12Obj *poly; struct Unkstruct_801202A0 *a; } unk24; /* poly (T22.c60): kind 48: address of a static draw record (md_SC07_004 D_801F88F8/D_801F8938; T20.c11, judge 801A788C) */
             union { s16 s; u8 b; } unk28;
             union { u16 u; s16 s; } unk2A;
         } w;
         PairSeqCur_80128D60 seq;
     } unk24;
     /* 0x002c */ union {
-        union { s32 s; u32 u; } val; void *p; struct Unkstruct_801202A0 *a; struct Unkstruct_8011DB30 *fx; /* p: effect handle (md_SC07_004 func_801ACA88; T22.c93); a: owner actor (ov_SC02_005 func_8018B554), fx: head of an effect chain (ov_SC02_026 func_80182CE4; T24.c2) */
+        union { s32 s; u32 u; } val; void *p; struct Unkstruct_801202A0 *a; struct Unkstruct_8011DB30 *fx; struct Unkstruct_8017E37C *e; /* p: effect handle (md_SC07_004 func_801ACA88; T22.c93); a: owner actor (ov_SC02_005 func_8018B554), fx: head of an effect chain (ov_SC02_026 func_80182CE4; T24.c2) */
         struct { union { u16 u; s16 s; } lo; union { u16 u; s16 s; } hi; } i;
     } unk2C;
     /* 0x0030 */ union {
         union { s32 s; u32 u; } val;
         struct { union { u16 u; s16 s; } lo; union { s16 s; u16 u; } hi; } i; /* lo.s: T20.c11 sign views */
-        u8 b; CVECTOR c; /* b: func_801696D8.h:28 (T22.c60); c: draw colour (md_SC07_004 func_801A7D34; T22.c93) */
+        u8 b; CVECTOR c; struct Unkstruct_801202A0 *a; /* a: owner actor (ov_SC02_016 func_8017FABC); b: func_801696D8.h:28 (T22.c60); c: draw colour (md_SC07_004 func_801A7D34; T22.c93) */
     } unk30;
     /* 0x0034 */ union {
         union { s32 s; u32 u; } val;
         struct { union { u16 u; s16 s; } lo; union { u16 u; s16 s; } hi; } i;
+        CVECTOR c; /* draw colour (md_SC07_004 func_801ACB2C hands it to func_8017D858) */
+        MATRIX *mat; /* slot of the matrix table D_801E44F8 (ov_SC02_005 func_8018968C), handed on to the sprite's unk34.mat (func_8018B6E8) */
         struct Unkstruct_801202A0 *act; /* owner actor (md_SC07_004 func_801A8440, func_801AD55C; T22.c60) */
+        struct Unkstruct_800B5BD8 *s; /* second sprite (ov_SC01_080 func_80181A70) */
         struct Unkstruct_801AE734 *e; /* particle entry (md_SC07_004 func_801AE82C; T22.c60) */
     } unk34;
 } Unkstruct_8011DB30; /* size = 0x38 */
@@ -963,6 +985,7 @@ typedef SVECTOR Blk8_80133CD4; /* T17.c24b fold */
 typedef CVECTOR Col4_8017F8BC;
 typedef Col4_8017F8BC CVEC;
 typedef struct { RECT src; s32 x; s32 y; } MoveImageEnt; /* one entry of a zero-ended MoveImage list: y == 0 ends it (func_80146014.h; T23) */
+typedef struct { MoveImageEnt *unk0; s32 unk4; } MoveImageStep; /* size = 0x8: a MoveImage list and the frames to wait after it; unk0 or unk4 == 0 ends the table (ov_SC07_007 func_8017E424, func_8017E634) */
 typedef RECT D24D0_Rect;
 typedef struct {
     /* 0x0000 */ u32 tag;
@@ -1662,8 +1685,8 @@ typedef union {             /* T20.c15: word leaf w (+0 u32 read, absorbed Unkst
     } f;
     /* 0x0 */ u32 w;
 } OBJ598;
-typedef struct {
-    /* 0x0 */ u32 xy;
+typedef struct OBJ_80020248 {
+    /* 0x0 */ union { u32 w; struct { u16 x; u16 y; } h; } xy;
     /* 0x4 */ s16 z;
     /* 0x6 */ s16 rot[3];
 } OBJ_80020248;
@@ -1736,6 +1759,7 @@ typedef struct {
     s16 x2, y2;                 /* 0x10 */
     s16 x3, y3;                 /* 0x14 */
 } POLY_F4;
+typedef struct { u32 tag; u8 r0, g0, b0, code; s16 x0, y0; u8 r1, g1, b1, p1; s16 x1, y1; } LINE_G2; /* size = 0x14: libgpu */
 typedef PrimTag PTag_8001D3FC;
 typedef PrimTag PTag_80021284;
 typedef PrimTag PTag_80023570;
@@ -1842,7 +1866,7 @@ typedef struct {
 } SrcQ;
 typedef struct {
     /* 0x0000 */ union {
-        struct { union { struct { SVECTOR v[2]; } v0; struct { u16 unk0; u16 unk2; u16 unk4; u8 pad6[0x2]; u16 unk8; u16 unkA; u16 unkC; } v1; struct { CVECTOR unk0; u16 unk4; u8 pad6[0x2]; CVECTOR unk8; } v2; struct { short unk0; short unk2; short unk4; u8 pad6[0x2]; short unk8; short unkA; short unkC; } v3; } unk0; } v0;
+        struct { union { struct { SVECTOR v[2]; } v0; struct { u16 unk0; u16 unk2; u16 unk4; u8 pad6[0x2]; u16 unk8; u16 unkA; u16 unkC; } v1; struct { DVECTOR unk0; u16 unk4; u8 pad6[0x2]; DVECTOR unk8; } v2; struct { short unk0; short unk2; short unk4; u8 pad6[0x2]; short unk8; short unkA; short unkC; } v3; } unk0; } v0;
         struct { SVECTOR unk0; SVECTOR unk8; } v1;
     } unk0;
     /* 0x0010 */ union {
@@ -2379,29 +2403,6 @@ typedef struct {
 } Unkstruct_80183480; /* size = 0x38 */
 
 
-typedef struct {
-    /* Unkstruct_30b21035: P37 struct map 3100 sites in 124 bodies; evidence {'L': 1}; type_folds.tsv evidence single-fn; P3.40 T2 */
-    /* 0x0000 */ u8 pad0[0x20];
-    /* 0x0020 */ s16 unk20;
-    /* 0x0022 */ s16 unk22;
-    /* 0x0024 */ s16 unk24;
-    /* 0x0026 */ u8 pad26[0x2];
-    /* 0x0028 */ s16 unk28;
-    /* 0x002a */ s16 unk2A;
-    /* 0x002c */ s16 unk2C;
-    /* 0x002e */ u8 pad2E[0x2];
-    /* 0x0030 */ s16 unk30;
-    /* 0x0032 */ s16 unk32;
-    /* 0x0034 */ s16 unk34;
-    /* 0x0036 */ u8 pad36[0x2];
-    /* 0x0038 */ s16 unk38;
-    /* 0x003a */ s16 unk3A;
-    /* 0x003c */ s16 unk3C;
-    /* 0x003e */ u8 pad3E[0x12];
-    /* 0x0050 */ s32 unk50;
-} Unkstruct_80167DBC; /* size = 0x54 */
-
-
 /* provenance (restruct-band): T3 (P3.40) band defs by tools/restruct.py --decide-band --write, ordered by band rank, last ran at 3cf41bbd60 (P3.40 T3.c3, --ranks 1835-6676); generator retired P3.45 T6; hand-edited since */
 
 
@@ -2531,7 +2532,7 @@ typedef struct {
 
 
 
-typedef struct {
+typedef struct Unkstruct_8017DF78 {
     /* Unkstruct_a82a43aa: P3.40 T3 band rank 136; 224 TNC sites in 28 bodies; struct map 224 sites; restruct.py --decide-band */
     /* 0x0000 */ s32 unk0;
     /* 0x0004 */ s32 unk4;
@@ -2641,10 +2642,8 @@ typedef struct {
         u16 u;
         s16 s;
     } unk4;
-    /* 0x0006 */ u8 pad6[0x3];
-    /* 0x0009 */ u8 unk9;
-    /* 0x000a */ u8 padA[0x3];
-    /* 0x000d */ u8 unkD;
+    /* 0x0006 */ CVECTOR unk6; /* colour of the tip; cd: fade state (func_801849AC; T24) */
+    /* 0x000a */ CVECTOR unkA; /* colour of the base; cd: size limit */
 } Unkstruct_80181970; /* size = 0xe */ /* T18.c17: was 0x10 (padE[2]); record stride 0xE in D_801EB6E4 (judge c8) */
 
 
@@ -2723,13 +2722,8 @@ typedef struct {
     /* 0x0004 */ u16 unk4;
     /* 0x0006 */ u16 unk6;
     /* 0x0008 */ s32 unk8;
-    /* 0x000c */ s16 unkC;
-    /* 0x000e */ s16 unkE;
-    /* 0x0010 */ u8 pad10[0x4];
-    /* 0x0014 */ u16 unk14;
-    /* 0x0016 */ u16 unk16;
-    /* 0x0018 */ u16 unk18;
-    /* 0x001a */ u8 pad1A[0x2];
+    /* 0x000c */ SVECTOR unkC; /* angles, turned into the matrix by func_80017E30 */
+    /* 0x0014 */ SVECTOR unk14; /* scale, 0x1000 = 1 (func_80017DC4) */
     /* 0x001c */ s32 unk1C;
     /* 0x0020 */ s32 unk20;
     /* 0x0024 */ s32 unk24;
@@ -2738,16 +2732,7 @@ typedef struct {
     /* 0x0030 */ s32 unk30;
     /* 0x0034 */ s32 unk34;
     /* 0x0038 */ u8 pad38[0x4];
-    /* 0x003c */ union {
-        s16 s;
-        u16 u;
-    } unk3C;
-    /* 0x003e */ union {
-        s16 s;
-        u16 u;
-    } unk3E;
-    /* 0x0040 */ u16 unk40;
-    /* 0x0042 */ u8 pad42[0x2];
+    /* 0x003c */ SVECTOR unk3C; /* the position */
 } Unkstruct_80182564; /* size = 0x44 */
 
 
@@ -2822,12 +2807,15 @@ typedef struct {
     /* 0x0050 */ union { u8 raw[0xc]; struct { u8 pad0[0x2]; s16 unk52; } kSC03_105_80184E74; struct { s16 unk50; } kSC03_105_801848A4; struct { u8 pad0[0x4]; s16 unk54; s16 unk56; } kSC03_105_80184A60; struct { u8 pad0[0x4]; s32 unk54; } kSC03_105_80184CA8; struct { u8 pad0[0x4]; s16 unk54; s16 unk56; } kSC03_105_80184B50; } ext50;
 } Unkstruct_8018364C; /* size = 0x5c */
 
-typedef struct {
+typedef struct Unkstruct_80182E70 {
     /* Unkstruct_4f43e65d: P3.40 T3 band rank 538; 36 TNC sites in 2 bodies; struct map 36 sites; restruct.py --decide-band */
     /* 0x0000 */ s32 unk0;
-    /* 0x0004 */ u8 pad4[0xc];
+    /* 0x0004 */ s32 unk4;
+    /* 0x0008 */ SVECTOR unk8; /* copied whole to guess_g_MainCameraPitchTarget */
     /* 0x0010 */ s16 unk10;
-    /* 0x0012 */ u8 pad12[0x6];
+    /* 0x0012 */ s16 unk12;
+    /* 0x0014 */ s16 unk14;
+    /* 0x0016 */ u8 pad16[0x2];
     /* 0x0018 */ s16 unk18;
     /* 0x001a */ s16 unk1A;
     /* 0x001c */ s16 unk1C;
@@ -2890,7 +2878,7 @@ typedef struct {
 
 typedef Unkstruct_801202A0 Unkstruct_8017ED80; /* size = 0x100 */
 
-typedef struct {
+typedef struct Unkstruct_8017E37C {
     /* Unkstruct_c8c0b83f: P3.40 T3 band rank 707; 25 TNC sites in 1 bodies; struct map 25 sites; restruct.py --decide-band */
     /* 0x0000 */ union {
         struct { u16 unk0; } v0;
@@ -2932,10 +2920,12 @@ typedef struct {
     /* 0x0030 */ union {
         u32 u;
         s32 s;
+        struct Unkstruct_8017E37C *p; /* the other record of a pair (ov_SC07_002 func_8017E37C) */
     } unk30;
     /* 0x0034 */ union {
         u32 u;
         s32 s;
+        struct Unkstruct_8017E37C *p; /* the other record of a pair (ov_SC07_002 func_8017E37C) */
     } unk34;
 } Unkstruct_8017E37C; /* size = 0x38 */
 
@@ -2963,8 +2953,8 @@ typedef struct {
 
 typedef struct Unkstruct_8017DD84 {
     /* T23: the block actor +0xDC points to in the kinds of ov_SC02_026 func_8017DAB8 and ov_SC02_027 func_8018210C (cls_4d6a124e7a31.h) */
-    /* 0x0000 */ void *unk0; /* model while the game flag is clear (guess_InitModelObject) */
-    /* 0x0004 */ void *unk4; /* model once the flag is set */
+    /* 0x0000 */ s32 *unk0; /* model while the game flag is clear (guess_InitModelObject) */
+    /* 0x0004 */ s32 *unk4; /* model once the flag is set */
     /* 0x0008 */ s32 *unk8; /* models of the five pieces, by actor unk70 (ov_SC02_027 func_80182244) */
     /* 0x000c */ void (*unkC)(struct Unkstruct_801202A0 *, u8 *); /* called with the actor and its extA */
 } Unkstruct_8017DD84;
@@ -3132,7 +3122,6 @@ typedef Src_80016C28 Unkstruct_80189FF0; /* size = 0x34 */
 
 
 
-typedef Src_80016C28 Unkstruct_8018AC00; /* size = 0x34 */
 
 
 typedef struct Unkstruct_8017E634 {
@@ -3186,18 +3175,15 @@ typedef Unkstruct_8018234C Unkstruct_8018B23C; /* size = 0x14 */
 
 typedef Unkstruct_8018234C Unkstruct_8018EBCC; /* size = 0x14 */
 
-typedef Unkstruct_8018234C Unkstruct_8018B2C4; /* size = 0x14 */
 
 typedef Unkstruct_8018234C Unkstruct_80187314; /* size = 0x14 */
 
 
-typedef Unkstruct_8018234C Unkstruct_80185150; /* size = 0x14 */
 
 typedef Unkstruct_8018234C Unkstruct_80184918; /* size = 0x14 */
 
 typedef Unkstruct_8018234C Unkstruct_801865DC; /* size = 0x14 */
 
-typedef Unkstruct_8018234C Unkstruct_801844D4; /* size = 0x14 */
 
 
 
@@ -3329,9 +3315,10 @@ typedef Unkstruct_801202A0 Unkstruct_8017D6B0; /* size = 0x74 */
 
 typedef struct {
     /* Unkstruct_0f314160: P3.40 T3 band rank 1637; 10 TNC sites in 5 bodies; struct map 10 sites; restruct.py --decide-band */
-    /* 0x0000 */ u8 pad0[0x6];
+    /* 0x0000 */ PairSeqEnt_80128EA8 *unk0;
+    /* 0x0004 */ u16 unk4;
     /* 0x0006 */ u16 unk6;
-    /* 0x0008 */ u8 pad8[0x4]; /* table stride 0xC (D_80195EFC) */
+    /* 0x0008 */ Blk16_956C *unk8; /* table stride 0xC (D_80195EFC) */
 } Unkstruct_8017F1B8_2; /* size = 0xC */
 
 typedef Unkstruct_801202A0 Unkstruct_80182928; /* size = 0x60 */
@@ -3498,7 +3485,7 @@ typedef Unkstruct_801202A0 Unkstruct_80181408; /* size = 0x100 */
 
 typedef struct {
     /* Unkstruct_84b5545c: P3.40 T3 band rank 1969; 9 TNC sites in 1 bodies; struct map 9 sites; restruct.py --decide-band */
-    /* 0x0000 */ u8 pad0[0x1];
+    /* 0x0000 */ u8 unk0; /* 0xFF ends the list of frames (ov_SC02_027 func_80180B3C) */
     /* 0x0001 */ u8 unk1;
     /* 0x0002 */ u8 unk2;
     /* 0x0003 */ u8 unk3;
@@ -3621,18 +3608,6 @@ typedef struct Unkstruct_80180FE8 {
 
 
 
-
-typedef struct {
-    /* Unkstruct_111b9066: P3.40 T3 band rank 2374; 7 TNC sites in 1 bodies; struct map 7 sites; restruct.py --decide-band */
-    /* 0x0000 */ u32 unk0;
-    /* 0x0004 */ u8 pad4[0x8];
-    /* 0x000c */ s16 unkC;
-    /* 0x000e */ s16 unkE;
-    /* 0x0010 */ u8 pad10[0x2];
-    /* 0x0012 */ s16 unk12;
-    /* 0x0014 */ s16 unk14;
-    /* 0x0016 */ s16 unk16;
-} Unkstruct_800CF290; /* size = 0x18 */
 
 
 typedef Unkstruct_801202A0 Unkstruct_8018613C; /* size = 0x60 */
@@ -3757,7 +3732,6 @@ typedef Unkstruct_8011DB30 Unkstruct_80187E60; /* size = 0x30 */
 
 typedef Unkstruct_800B5BD8 Unkstruct_801819C0; /* size = 0x2c */
 
-typedef Unkstruct_800B5BD8 Unkstruct_8018A2A0; /* size = 0xc */
 
 
 
@@ -3775,14 +3749,6 @@ typedef struct {
     /* 0x0010 */ union { struct { u16 lo; u16 hi; } h; s32 w; } unk10;  /* xy1 */
 } Unkstruct_8017E3A0; /* size = 0x14 */
 
-
-
-typedef struct {
-    /* Unkstruct_fd6a380f: P3.40 T3 band rank 3100; 6 TNC sites in 1 bodies; struct map 6 sites; restruct.py --decide-band */
-    /* 0x0000 */ u8 pad0[0x4];
-    /* 0x0004 */ u16 unk4;
-    /* 0x0006 */ u8 pad6[0x6]; /* table stride 0xC (D_801A4F08) */
-} Unkstruct_80182CA4_2; /* size = 0xC */
 
 
 typedef Unkstruct_801202A0 Unkstruct_801834A0; /* size = 0x4 */
@@ -3932,7 +3898,7 @@ typedef struct {
     /* 0x000c */ s16 unkC;
     /* 0x000e */ u8 padE[0x2];
     /* 0x0010 */ s32 unk10;
-    /* 0x0014 */ void *unk14;
+    /* 0x0014 */ Unkstruct_8011DB30 *unk14; /* the effect drawn (ov_SC02_027 func_80180B3C) */
 } Unkstruct_801809A8; /* size = 0x18 */
 
 
@@ -3961,12 +3927,10 @@ typedef Unkstruct_8001C9D0 Unkstruct_80186144_2; /* size = 0x30 */
 typedef SVECTOR Unkstruct_801865DC_2; /* size = 0x8 */
 
 
-typedef SVECTOR Unkstruct_80183AF8_2; /* size = 0x8 */
 
 
 
 
-typedef Unkstruct_80181970 Unkstruct_80183D30; /* size = 0x8 */
 
 
 typedef struct {
@@ -4069,7 +4033,6 @@ typedef Unkstruct_801202A0 Unkstruct_8018868C; /* size = 0x68 */
 typedef Unkstruct_801202A0 Unkstruct_80189904; /* size = 0x100 */
 
 
-typedef SVECTOR Unkstruct_80181970_2; /* size = 0x8 */
 
 typedef Unkstruct_801202A0 Unkstruct_80189DC8; /* size = 0xe0 */
 
@@ -4108,7 +4071,6 @@ typedef Unkstruct_80181CF4 Unkstruct_80185944; /* size = 0x8 */
 typedef SVECTOR Unkstruct_8018B23C_2; /* size = 0x8 */
 
 
-typedef Unkstruct_80181970 Unkstruct_8018AB20; /* size = 0x8 */
 
 typedef SVECTOR Unkstruct_801844D4_3; /* size = 0x8 */
 
@@ -4142,13 +4104,6 @@ typedef struct {
     /* 0x0006 */ u16 unk6;
     /* 0x0008 */ u8 pad8[0x18]; /* T16.c8: element of D_801CE2D8[6], stride 0x20 */
 } Unkstruct_8017EBCC_2; /* size = 0x20; was 0x8 */
-
-typedef struct {
-    /* Unkstruct_867e94a0: P3.40 T3 band rank 4820; 3 TNC sites in 2 bodies; struct map 3 sites; restruct.py --decide-band */
-    /* 0x0000 */ u8 pad0[0x3];
-    /* 0x0003 */ u8 unk3;
-    /* 0x0004 */ u8 pad4[0x3C]; /* pool element 0x40 (D_80192D28) */
-} Unkstruct_8017E908; /* size = 0x40 */
 
 typedef Unkstruct_801202A0 Unkstruct_8017E024; /* size = 0xe4 */
 
@@ -4312,19 +4267,13 @@ typedef struct {
     /* 0x0018 */ s32 unk18; /* scale */
 } Unkstruct_800CB00C_2; /* size = 0x1c */
 
-typedef RenderHead Unkstruct_80186434_3; /* size = 0x20 */
 
 typedef struct {
     /* Unkstruct_ba8dbe56: P3.40 T3 band rank 5559; 3 TNC sites in 1 bodies; struct map 3 sites; restruct.py --decide-band */
     /* 0x0000 */ s16 unk0;
     /* 0x0002 */ s16 unk2;
-    /* 0x0004 */ s16 unk4;
-    /* 0x0006 */ s16 unk6;
-    /* 0x0008 */ u8 pad8[0x4];
-    /* 0x000c */ s16 unkC;
-    /* 0x000e */ s16 unkE;
-    /* 0x0010 */ s16 unk10;
-    /* 0x0012 */ u8 pad12[0x2];
+    /* 0x0004 */ SVECTOR unk4; /* angles, turned into the matrix by func_80017E30 */
+    /* 0x000c */ SVECTOR unkC; /* scale, 0x1000 = 1 (func_80017DC4) */
     /* 0x0014 */ s32 unk14;
     /* 0x0018 */ u16 unk18;
     /* 0x001a */ u8 pad1A[0x2];
@@ -4450,7 +4399,6 @@ typedef struct {
 } Unkstruct_800CB00C_3; /* size = 0x8 */
 
 
-typedef DVECTOR Unkstruct_8018393C; /* size = 0x4 */
 
 typedef Unkstruct_801202A0 Unkstruct_8017FCD0_4; /* size = 0x68 */
 
@@ -4462,7 +4410,6 @@ typedef DVECTOR Unkstruct_80185550; /* size = 0x4 */
 
 typedef GroupRec_801EB5C8 Unkstruct_8017E97C_2; /* size = 0x10 */
 
-typedef DVECTOR Unkstruct_8018A72C; /* size = 0x4 */
 
 typedef Unkstruct_801849AC_2 Unkstruct_80185690_2; /* size = 0xc */
 
@@ -4539,7 +4486,6 @@ typedef DVECTOR Unkstruct_801819A0; /* size = 0x4 */
 
 typedef VECTOR Unkstruct_80181CF4_3; /* size = 0xc */
 
-typedef VECTOR Unkstruct_8018AB20_3; /* size = 0xc */
 
 
 
@@ -4625,6 +4571,7 @@ typedef struct { Unkstruct_80036AF8 *unk0; /* blocks of 16 entries, 0x40 bytes *
 typedef struct { s32 count; s32 unk4; void (*fn)(void *); } Timer_800A64B0; /* size = 0xC: D_800A64B0[8] tick timers, fn(slot) at count 1 -> 0 (T22.j18/c53) */
 /* T22.c75 (j50): records judged from the open list; PsyQ ones under their SDK names (libgpu.h, libgs.h, libspu.h, libapi.h, libcd.h) */
 typedef struct { u32 tag; u8 r0, g0, b0, code; s16 x0, y0; s16 w, h; } TILE; /* size = 0x10: libgpu */
+typedef struct { u32 tag; u32 code[1]; } DR_TPAGE; /* size = 0x8: libgpu */
 typedef struct { u32 tag; u32 code[2]; } DR_MODE; /* size = 0xC: libgpu */
 typedef struct { u32 head; CVECTOR c0, c1, c2, c3; u16 n0, v0; u16 n1, v1; u16 n2, v2; u16 n3, v3; } TMD_P_G4G; /* size = 0x24: libgs */
 typedef struct { u8 cellw, cellh; u16 ncellw, ncellh; void *base; u16 *index; } GsMAP; /* size = 0x10: libgs */
@@ -4731,4 +4678,14 @@ typedef struct {
     /* 0x00b8 */ void *unkB8[2]; /* packet buffers */
     /* 0x00c0 */ void *unkC0; /* next packet */
 } Unkstruct_80115110; /* size = 0xc4: the menu state; func_800D2468 clears exactly this */
+/* one of the ten rain streaks at ov_SC02_031 D_801B7840: both ends in screen coordinates, drawn as a line (func_80181E88; T24) */
+typedef struct {
+    /* 0x0000 */ DVECTOR unk0; /* head */
+    /* 0x0004 */ DVECTOR unk4; /* tail, falls after the head */
+    /* 0x0008 */ s32 unk8; /* frames before it starts */
+    /* 0x000c */ s32 unkC; /* frames before the tail falls too */
+    /* 0x0010 */ s32 unk10; /* frames the head falls */
+    /* 0x0014 */ s32 unk14; /* frames of the splash */
+} Unkstruct_80181C2C; /* size = 0x18 */
+
 #endif /* STRUCT_TYPES_H */

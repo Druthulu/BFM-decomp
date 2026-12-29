@@ -21,9 +21,9 @@ void func_80184B94(Unkstruct_801202A0 *s0) {
         s0->unk2 = 1;
         s0->unkC.i.hi.u = tmp2;
         base = s0->unk64;
-        base->unkE0.val |= D_8018EF88[idx];
+        base->unkDC.w.unkE0.val |= D_8018EF88[idx];
     }
-    if (!(s0->unkE0.val & 0x20000000)) {
+    if (!(s0->unkDC.w.unkE0.val & 0x20000000)) {
         if (!((u16)s0->unk70 & 1)) {
             state = s0->unk94;
             if (state == 9) {

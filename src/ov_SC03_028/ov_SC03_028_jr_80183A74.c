@@ -215,7 +215,7 @@ void func_80184230(void *arg0) {
     void *prim;
 
     if (((Unkstruct_801202A0 *)arg0)->unk64->unk2 == 0xD) {
-        if (func_8012D5E4((s32)arg0, (s32)D_80190314, (s32)D_8019031C, 0xC) == 1) {
+        if (func_8012D5E4(arg0, D_80190314, D_8019031C, 0xC) == 1) {
             D_80126B96 = 0x6009;
         }
         func_80184E9C((s32)arg0, (s32)D_80190314, (s32)D_8019031C);

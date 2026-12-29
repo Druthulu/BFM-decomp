@@ -21,13 +21,13 @@ s32 func_8016C49C(Unkstruct_8011D030 *param_1_arg) {
             iVar4 = iVar4 + 1;
             psVar3 = psVar3 + 1;
         } while (iVar4 < 0x1e);
-        engData_801A4B38[1] = 0xff;
-        engData_801A4B38[2] = 0x10;
-        engData_801A4B38[0] = 0x10;
-        engData_801A4B38[6] = 0;
-        engData_801A4B38[5] = 0;
-        engData_801A4B38[4] = 0;
-        ((void(*)(void *, s32))guess_BuildCircle12Points)(engData_801A4B38, 10);
+        engData_801A4B38.c0.g = 0xff;
+        engData_801A4B38.c0.b = 0x10;
+        engData_801A4B38.c0.r = 0x10;
+        engData_801A4B38.c1.b = 0;
+        engData_801A4B38.c1.g = 0;
+        engData_801A4B38.c1.r = 0;
+        guess_BuildCircle12Points(&engData_801A4B38, 10);
         sv[0] = iVar5->unk4.i.hi.u - iVar6->unk4.i.hi.u;
         {
             int t = iVar6->unk8.i.hi.u + 0x28;
@@ -50,7 +50,7 @@ s32 func_8016C49C(Unkstruct_8011D030 *param_1_arg) {
         if (iVar5b == 0) {
             return;
         }
-        guess_InitObjectKind6(iVar5b, engData_801A4B38);
+        guess_InitObjectKind6(iVar5b, &engData_801A4B38);
         iVar5b->head.unk4.u |= 0x50000000;
         uVar2 = rand();
         sv[0] = (uVar2 & 0x7f) * 8 - 0x80;

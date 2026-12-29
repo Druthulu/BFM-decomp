@@ -15,7 +15,7 @@ void func_80142A80(Unkstruct_801202A0 *a0)
         mul = 0x10 - (s8)((flags & 0xf) >> 1);
     }
 
-    engData_801A4528 = mul * (local.r >> 4);
+    engData_801A4528.c0.r = mul * (local.r >> 4);
     engData_801A4529 = mul * (local.g >> 4);
     engData_801A452A = mul * (local.b >> 4);
 }

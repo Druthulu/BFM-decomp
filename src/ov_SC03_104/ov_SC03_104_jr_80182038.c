@@ -76,7 +76,7 @@ void func_80182038(s32 a0) {
         yaw = rot.b;
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.m.vx = rot.a;
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.m.vy = yaw;
-        guess_SetForwardVelocity(a0, ((Unkstruct_801202A0 *)a0)->unkE0.val - 0x80000);
+        guess_SetForwardVelocity(a0, ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val - 0x80000);
         func_8012CBF4(a0);
         if (func_801826F0(a0) != 1) {
             if (guess_TickWaitTimer(a0) == 0) {
@@ -92,7 +92,7 @@ void func_80182038(s32 a0) {
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.m.vx = rot.a;
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.m.vy = homeYaw;
         guess_UpdateActorModelMatrix(a0);
-        guess_SetForwardVelocity(a0, ((Unkstruct_801202A0 *)a0)->unkE0.val - 0x80000);
+        guess_SetForwardVelocity(a0, ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val - 0x80000);
         ((Unkstruct_801202A0 *)a0)->unk1C = 0x80;
         return;
 
@@ -165,7 +165,7 @@ void func_801822A0(s32 a0) {
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.m.vx = pair.a;
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.m.vy = yaw;
         guess_UpdateActorModelMatrix(a0);
-        guess_SetForwardVelocity(a0, ((Unkstruct_801202A0 *)a0)->unkE0.val);
+        guess_SetForwardVelocity(a0, ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val);
     }
 
     ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C = *(u16 *)((u8 *)((Unkstruct_801202A0 *)a0)->unk78 + 0x2);
@@ -234,7 +234,7 @@ void func_8018241C(s32 a0)
             ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.m.vy = yaw;
             func_8012B200((u8 *)a0);
             guess_UpdateActorModelMatrix(a0);
-            guess_SetForwardVelocity(a0, ((Unkstruct_801202A0 *)a0)->unkE0.val - 0x20000);
+            guess_SetForwardVelocity(a0, ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val - 0x20000);
             ((Unkstruct_801202A0 *)a0)->unk34 = ((Unkstruct_801202A0 *)a0)->unk34 + 1;
         }
     } else {
@@ -304,7 +304,7 @@ void func_801826A0(s32 a0) {
 }
 
     s32 func_801826F0(s32 arg0) {
-        return ((s32 (*)(s32, void *, void *, s32))func_8012D5E4)(arg0, &D_80199E78[0], &D_80199E78[8], 5) != 0;
+        return func_8012D5E4(arg0, D_80199E78, &D_80199E78[1], 5) != 0;
     }
 
 Rot1CDC func_8018271C(s32 a1, s32 a2)
@@ -382,7 +382,7 @@ void func_801828EC(s32 param_1)
     if (s0 != 0) {
         ((Unkstruct_801202A0 *)param_1)->unkCC.val = s0;
         a0 = s0;
-        guess_InitObjectKind6(a0, (void *)&D_80199E88);
+        guess_InitObjectKind6(a0, &D_80199E88);
         ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk18.u = 0x800;
         ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk1A.u = 0x800;
         CAST_WIDTH(u32, s0, 4) |= 0x50000000;
@@ -486,7 +486,7 @@ void func_80182C08(void *a0) {
     void func_80182CEC(arg0)
 s32 arg0;
 {
-        ((void (*)(void *, s32, s32, s32))func_8012D5E4)((void *)arg0, &D_80199F10, (s32)&D_80199F10 + 0x8, 0x5);
+        func_8012D5E4(arg0, D_80199F10, &D_80199F10[1], 0x5);
     }
 
 
@@ -713,7 +713,7 @@ s32 func_80185484_body(s32 a0) {
     u16 arr[3];
 
     h = CAST_SIGN(s16, ((Unkstruct_801202A0 *)a0)->unk20.p, 0x18);
-    ret = ((s32 (*)(s32))func_8012BE54)(a0);
+    ret = func_8012BE54(a0);
     s0 = (s16)h >> 8;
     if (ret > s0 * s0) {
         return 0;
@@ -955,7 +955,7 @@ void func_8018383C(s32 s1)
             ((Unkstruct_801202A0 *)s1)->unkCC.val = s2;
             if (s2 != 0) {
                 s32 s0 = (s32)&D_801C00B0;
-                guess_InitObjectKind6(s2, (void *)s0);
+                guess_InitObjectKind6(s2, s0);
                 guess_BuildCircle12Points((void *)s0, 0x80);
                 *(Blk4_80181EDC_8018383C *)s0 = *(Blk4_80181EDC_8018383C *)&D_801BED0C;
                 *(Blk4_80181EDC_8018383C *)&D_801C00B4 = *(Blk4_80181EDC_8018383C *)&D_801BED10;
@@ -1891,10 +1891,10 @@ void aF8018A860(s32 a0, s16 *a1, u8 *a2, u8 *a3)
     ((Unkstruct_80185458 *)s1)->unk0 = (u16)((Unkstruct_80185458_2 *)a1)->vx;
 
     *(B4_80185458 *)((u8 *)s1 + 6) = *(B4_80185458 *)a2;
-    ((Unkstruct_80185458 *)s1)->unk9 = 0;
+    ((Unkstruct_80185458 *)s1)->unk6.cd = 0;
 
     *(B4_80185458 *)((u8 *)s1 + 10) = *(B4_80185458 *)a3;
-    ((Unkstruct_80185458 *)s1)->unkD = 0;
+    ((Unkstruct_80185458 *)s1)->unkA.cd = 0;
 
     v0 = rand() & 0x3f;
     temp_u16 = (u16)((Unkstruct_80185458_2 *)a1)->vy;
@@ -1909,9 +1909,9 @@ void aF8018A860(s32 a0, s16 *a1, u8 *a2, u8 *a3)
     v0 = ((Unkstruct_80185458_2 *)a1)->pad;
     if (v0 != 0) {
         u16 v1 = ((Unkstruct_80185458 *)s1)->unk4.u;
-        ((Unkstruct_80185458 *)s1)->unk9 = 1;
+        ((Unkstruct_80185458 *)s1)->unk6.cd = 1;
         ((Unkstruct_80185458 *)s1)->unk4.u = 0;
-        ((Unkstruct_80185458 *)s1)->unkD = (u8)v1;
+        ((Unkstruct_80185458 *)s1)->unkA.cd = (u8)v1;
     }
 }
 
@@ -1953,7 +1953,7 @@ void func_80185568(s32 a0, s32 a1) {
     if (a1 == 0) {
         ((Unkstruct_80181970 *)s1)->unk0 = 0;
     } else {
-        ((Unkstruct_80181970 *)s1)->unk9 = 2;
+        ((Unkstruct_80181970 *)s1)->unk6.cd = 2;
     }
 }
 
@@ -1980,12 +1980,12 @@ void func_801855B4(void) {
     do {
         if (((Unkstruct_80181970 *)p)->unk0 != 0) {
             func_80185690(i);
-            switch (((Unkstruct_80181970 *)p)->unk9) {
+            switch (((Unkstruct_80181970 *)p)->unk6.cd) {
             case 1:
-                if (((Unkstruct_80181970 *)p)->unk4.s < ((Unkstruct_80181970 *)p)->unkD) {
+                if (((Unkstruct_80181970 *)p)->unk4.s < ((Unkstruct_80181970 *)p)->unkA.cd) {
                     ((Unkstruct_80181970 *)p)->unk4.s = ((Unkstruct_80181970 *)p)->unk4.s + 8;
                 } else {
-                    ((Unkstruct_80181970 *)p)->unk9 = 0;
+                    ((Unkstruct_80181970 *)p)->unk6.cd = 0;
                 }
                 break;
             case 2:
@@ -2622,7 +2622,7 @@ void func_80186118(s32 a0) {
         p1.vz = D_8019D1F4[i + 1];
         p2.vx = D_8019D1F4[i + 2];
         p2.vz = D_8019D1F4[i + 3];
-        if (func_8012DEB8(a0, (s32)&p1, (s32)&p2) == 1) {
+        if (func_8012DEB8(a0, &p1, &p2) == 1) {
             D_80126B96 = 0x4004;
         }
     }
@@ -2631,7 +2631,7 @@ void func_80186118(s32 a0) {
         p1.vz = D_8019D21C[i + 1];
         p2.vx = D_8019D21C[i + 2];
         p2.vz = D_8019D21C[i + 3];
-        if (func_8012DEB8(a0, (s32)&p1, (s32)&p2) == 1) {
+        if (func_8012DEB8(a0, &p1, &p2) == 1) {
             D_80126B96 = 0x4004;
         }
     }
@@ -2640,7 +2640,7 @@ void func_80186118(s32 a0) {
         p1.vz = D_8019D244[i + 1];
         p2.vx = D_8019D244[i + 2];
         p2.vz = D_8019D244[i + 3];
-        if (func_8012DEB8(a0, (s32)&p1, (s32)&p2) == 1) {
+        if (func_8012DEB8(a0, &p1, &p2) == 1) {
             D_80126B96 = 0x4004;
         }
     }

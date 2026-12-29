@@ -21,27 +21,27 @@ void func_80185440(Unkstruct_801202A0 *a0)
     case 0:
         func_8002850C(D_801CCBD0, D_801CCBD2, D_801CCBD4);
         s0 = D_801CCBD8;
-        func_8012AD44((s32 *)a0, 1);
+        func_8012AD44(a0, 1);
         break;
     case 1:
         func_8002850C(D_801CCC08, D_801CCC0A, D_801CCC0C);
         s0 = D_801CCC10;
-        func_8012AD44((s32 *)a0, 2);
+        func_8012AD44(a0, 2);
         break;
     case 2:
         func_8002850C(D_801CCC40, D_801CCC42, D_801CCC44);
         s0 = D_801CCC48;
-        func_8012AD44((s32 *)a0, 3);
+        func_8012AD44(a0, 3);
         break;
     case 3:
         func_8002850C(D_801CCBD0, D_801CCBD2, D_801CCBD4);
         s0 = D_801CCBD8;
-        func_8012AD44((s32 *)a0, 4);
+        func_8012AD44(a0, 4);
         break;
     case 4:
         func_8002850C(D_801CCC78, D_801CCC7A, D_801CCC7C);
         s0 = D_801CCC80;
-        func_8012AD44((s32 *)a0, 5);
+        func_8012AD44(a0, 5);
         break;
     }
 
@@ -125,7 +125,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 void func_8018592C(Unkstruct_801202A0 *a0) {
 
     s32 res1, res2, arr_elem;
-    void *ptr;
+    Unkstruct_8017DF78 *ptr;
     u16 idx;
     s16 val;
 
@@ -134,8 +134,8 @@ void func_8018592C(Unkstruct_801202A0 *a0) {
         return;
     }
 
-    ptr = a0->unkDC.p;
-    idx = *(u16 *)((s32)ptr + 0xA);
+    ptr = a0->unkDC.g;
+    idx = ptr->unkA;
     arr_elem = D_801CCD50[idx];
 
     res1 = guess_TestGameFlag(arr_elem);
@@ -281,7 +281,7 @@ void func_80185B7C(Unkstruct_801202A0 *arg0) {
 
 void func_80185CE8(Unkstruct_801202A0 *a0) {
 
-    u16 idx = ((Unkstruct_8017DF78 *)a0->unkDC.val)->unkA;
+    u16 idx = a0->unkDC.g->unkA;
     guess_SetGameFlag(D_801CCD50[idx], 1);
 }
 
@@ -320,7 +320,7 @@ s32 func_80185D80(void) {
 
 void func_80185E20(Unkstruct_801202A0 *a0) {
 
-    s32 ptr;
+    Unkstruct_801202A0 *ptr;
     u16 v1;
     u16 v0;
 
@@ -329,7 +329,7 @@ void func_80185E20(Unkstruct_801202A0 *a0) {
     }
 
     ptr = a0->unk64;
-    v1 = *(u16 *)(ptr + 0x36);
+    v1 = ptr->unk36;
     v0 = (u16)a0->unk70;
     a0->unkFC.h = v1;
 
@@ -396,27 +396,24 @@ void func_80185F68(Unkstruct_801202A0 *a0) {
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern void func_80178BF8(void);
 
-s32 aF8018A224(void *) __asm__("func_80185FD8");
-
-s32 aF8018A224(param_1)
-    void *param_1;
+s32 func_80185FD8(Unkstruct_801202A0 *param_1)
 {
-    s32 *m;
+    MATRIX *m;
     Unkstruct_801202A0 *obj;
-    s32 sv0[2];
-    s32 sv1[2];
+    SVECTOR sv0;
+    SVECTOR sv1;
     s32 flag;
 
-    m = (s32 *)((u8 *)guess_g_PlayerModelPtr + 0x34);
-    obj = ((Unkstruct_801202A0 *)param_1)->unk64;
+    m = &guess_g_PlayerModelPtr->unk34.coord;
+    obj = param_1->unk64;
 
     gte_SetRotMatrix(m);
     gte_SetTransMatrix(m);
 
-    RotTransSV(D_801CD010, sv0, &flag);
-    RotTransSV(D_801CD010 + 8, sv1, &flag);
+    RotTransSV(&D_801CD010[0], &sv0, &flag);
+    RotTransSV(&D_801CD010[1], &sv1, &flag);
 
-    if (func_80135888(obj->unk20.val, obj->unk58, (s32)sv0, (s32)sv1) == 0) {
+    if (func_80135888(obj->unk20.m, obj->unk58, &sv0, &sv1) == 0) {
         return 0;
     }
     if (func_8012BDBC(obj, 0x300) == 0) {

@@ -3,7 +3,7 @@
 #include "ov_SC07_009.h"
 
 extern s32 guess_TestGameFlag(s32);
-extern s32 func_800132BC(s32 a0, s32 a1);
+extern s32 func_800132BC(SVECTOR *a0, SVECTOR *a1);
 extern int D_800A5E60;
 extern s32 D_800A5E60;
 

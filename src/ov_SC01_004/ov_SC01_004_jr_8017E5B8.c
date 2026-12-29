@@ -91,7 +91,7 @@ s32 func_8017E5B8(s32 param_1, s32 param_2) {
             __asm__("" : "=r"(e) : "0"(e));                  /* [5] */  // !FAKE: launder — NEEDED DIFFERS (P36 rung B tus9) wall:greg-priority
             if (t < lim) {
                 if (*(s16 *)((u8 *)e + off + 2) == 0 ||
-                    (((s32(*)(s32))guess_TestGameFlag)(*(s16 *)((u8 *)e + off + 2)) & 0xFF) == 0) {
+                    (guess_TestGameFlag(*(s16 *)((u8 *)e + off + 2)) & 0xFF) == 0) {
                     idx = -1;
                 }
             }

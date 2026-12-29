@@ -513,7 +513,7 @@ void func_800CBCB4(void *a0) {
         break;
     }
 after:
-    func_80015954(sp, (s32)a0 + 4);
+    func_80015954((SVECTOR *)sp, &((Ent_80164930_80164930 *)a0)->unk4.val);
 }
 
 void func_800CBECC(Ent_80164930_80164930 *param_1)
@@ -583,7 +583,7 @@ void func_800CC024(Ent_80164930_80164930 *a0p) {
         return;
     }
 
-    func_80015954((s32)D_800CC290, (u8 *)obj + 4);
+    func_80015954(D_800CC290, &obj->unk4.val);
 
     v = obj->unk60.u;
     t = obj->unk8.i.hi.u;

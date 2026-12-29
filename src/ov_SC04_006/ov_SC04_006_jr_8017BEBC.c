@@ -1005,7 +1005,7 @@ void func_8017EB54(void *a0) {
     func_8017EF74(s0);
     ((void (*)(s32, void *))guess_StartActorSequence)(s0, (void *)&D_8019AED4);
     ((Unkstruct_801202A0 *)a0)->unk1C = 0x23;
-    ((Unkstruct_801202A0 *)a0)->unkE0.val = 0;
+    ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val = 0;
 }
 
 void func_8017EBA8(void *a0) {

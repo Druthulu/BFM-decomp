@@ -574,9 +574,9 @@ void func_80182ECC(s32 p) {
         vec[0] = D_80126B5C;
         vec[1] = D_80126B60 - 0x480000;
         vec[2] = D_80126B64;
-        ((Unkstruct_801202A0 *)p)->unkE0.pair = func_8012B77C(&((Unkstruct_801202A0 *)p)->unk64->unk4, (HiLo32 *)vec);
-        func_80183408(((Unkstruct_801202A0 *)p)->unkE0.pair.a, (u16 *)(((Unkstruct_801202A0 *)p)->unk20.p + 0x10), 0x20);
-        func_80183408(((Unkstruct_801202A0 *)p)->unkE0.pair.b, (u16 *)(((Unkstruct_801202A0 *)p)->unk20.p + 0x12), 0x20);
+        ((Unkstruct_801202A0 *)p)->unkDC.w.unkE0.pair = func_8012B77C(&((Unkstruct_801202A0 *)p)->unk64->unk4, (HiLo32 *)vec);
+        func_80183408(((Unkstruct_801202A0 *)p)->unkDC.w.unkE0.pair.a, (u16 *)(((Unkstruct_801202A0 *)p)->unk20.p + 0x10), 0x20);
+        func_80183408(((Unkstruct_801202A0 *)p)->unkDC.w.unkE0.pair.b, (u16 *)(((Unkstruct_801202A0 *)p)->unk20.p + 0x12), 0x20);
         if (((Unkstruct_801202A0 *)p)->unk100.kSC06_024_8018337C.unk102 != 0) {
             ((Unkstruct_801202A0 *)p)->unk100.kSC06_024_8018337C.unk102 = ((Unkstruct_801202A0 *)p)->unk100.kSC06_024_8018337C.unk102 - 1;
         } else {

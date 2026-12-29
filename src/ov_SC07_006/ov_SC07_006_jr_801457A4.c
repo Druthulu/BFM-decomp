@@ -707,10 +707,10 @@ Unkstruct_8011D030 *aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s
 
 #include "../shared/ov/func_80149350.h"
 
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 #include "../shared/ov/func_80149374.h"
 
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 #include "../shared/ov/func_801493D0.h"
 
 #include "../shared/ov/func_8014942C.h"

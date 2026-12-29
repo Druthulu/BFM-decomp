@@ -36,7 +36,7 @@ void func_8017F6C0(void *a0)
         ((Unkstruct_801202A0 *)a1)->unk2 = 2;
         ((Unkstruct_801202A0 *)a1)->unkDC.val = 0;
         ret = -0x16D;
-        ((Unkstruct_801202A0 *)a1)->unkE0.i.hi = ret;
+        ((Unkstruct_801202A0 *)a1)->unkDC.w.unkE0.i.hi = ret;
         return;
     }
     case 2: {
@@ -44,7 +44,7 @@ void func_8017F6C0(void *a0)
         ((Unkstruct_801202A0 *)a1)->unk2 = 3;
         ((Unkstruct_801202A0 *)a1)->unkDC.val = 0;
         ret = -0x361;
-        ((Unkstruct_801202A0 *)a1)->unkE0.i.hi = ret;
+        ((Unkstruct_801202A0 *)a1)->unkDC.w.unkE0.i.hi = ret;
         return;
     }
     case 3: {
@@ -52,7 +52,7 @@ void func_8017F6C0(void *a0)
         ((Unkstruct_801202A0 *)a1)->unk2 = 4;
         ((Unkstruct_801202A0 *)a1)->unkDC.val = 0;
         ret = -0x561;
-        ((Unkstruct_801202A0 *)a1)->unkE0.i.hi = ret;
+        ((Unkstruct_801202A0 *)a1)->unkDC.w.unkE0.i.hi = ret;
         return;
     }
     case 4: {
@@ -60,7 +60,7 @@ void func_8017F6C0(void *a0)
         ((Unkstruct_801202A0 *)a1)->unk2 = 7;
         ((Unkstruct_801202A0 *)a1)->unkDC.val = 0x800;
         ret = -0x16D;
-        ((Unkstruct_801202A0 *)a1)->unkE0.i.hi = ret;
+        ((Unkstruct_801202A0 *)a1)->unkDC.w.unkE0.i.hi = ret;
         return;
     }
     case 5: {
@@ -68,7 +68,7 @@ void func_8017F6C0(void *a0)
         ((Unkstruct_801202A0 *)a1)->unk2 = 6;
         ((Unkstruct_801202A0 *)a1)->unkDC.val = 0x800;
         ret = -0x361;
-        ((Unkstruct_801202A0 *)a1)->unkE0.i.hi = ret;
+        ((Unkstruct_801202A0 *)a1)->unkDC.w.unkE0.i.hi = ret;
         return;
     }
     case 6: {
@@ -76,7 +76,7 @@ void func_8017F6C0(void *a0)
         ((Unkstruct_801202A0 *)a1)->unk2 = 5;
         ((Unkstruct_801202A0 *)a1)->unkDC.val = 0x800;
         ret = -0x561;
-        ((Unkstruct_801202A0 *)a1)->unkE0.i.hi = ret;
+        ((Unkstruct_801202A0 *)a1)->unkDC.w.unkE0.i.hi = ret;
         return;
     }
     }

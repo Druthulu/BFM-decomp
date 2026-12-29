@@ -52,7 +52,7 @@ extern s16 D_80126942;
 extern s16 D_80126944;
 extern u8 D_8012694C[];
 extern Blk8 D_80126960; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
-extern u16 D_80126970; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX, guess_g_MainCameraRefOffsetTargetY, guess_g_MainCameraRefOffsetTargetZ
+extern s16 D_80126970; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX, guess_g_MainCameraRefOffsetTargetY, guess_g_MainCameraRefOffsetTargetZ
 extern u16 D_80126972; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX, guess_g_MainCameraRefOffsetTargetY, guess_g_MainCameraRefOffsetTargetZ
 extern u16 D_80126974; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX, guess_g_MainCameraRefOffsetTargetY, guess_g_MainCameraRefOffsetTargetZ
 extern u16 D_80126980;
@@ -237,15 +237,17 @@ extern void (*D_8018180C[])(void);
 extern void (*D_80181818[])(void);
 extern void (*D_80181858[])(void);
 extern void (*D_80181878[])(void);
-extern u8 D_801818C4;
-extern u8 D_80181954;
+extern Src_80017930 D_8018187C;
+extern Src_80017930 D_801818C4;
+extern Src_80017930 D_8018190C;
+extern Src_80017930 D_80181954;
 extern void (*D_8018199C[])(Unkstruct_801202A0 *);
 extern void (*D_801819E4[])(void);
 extern void (*D_801819EC[])(void);
 extern void (*D_801819F4[])(void *);
-extern u8 D_80181A00[];
+extern RECT D_80181A00[];
 extern void (*D_80181A78[])(void);
-extern s32 D_8019EE74;
+extern u16 D_8019EE74;
 extern u16 D_8019EE76;
 extern u16 D_8019EE78;
 extern u16 D_8019EE7A;
@@ -276,7 +278,7 @@ extern void MoveImage(void *, s32, s32);
 extern void func_800CAE0C(s32);
 extern void func_800CAF14(void *);
 extern void func_800CAF6C(Unkstruct_80126B58 *);
-extern void func_800CB0E8(s32);
+extern void func_800CB0E8(Unkstruct_801202A0 *);
 extern void func_800CCB78(Unkstruct_8011D030 *);
 extern void func_800CCCC0(Unkstruct_80126B58 *);
 extern void func_800CCF28(Unkstruct_80126B58 *);
@@ -292,9 +294,9 @@ extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *);
 extern void guess_SetWaitTimer(void *, s32);
 extern s32 func_8012C098(Unkstruct_801202A0 *);
 extern void guess_FreeActor(Unkstruct_801202A0 *);
-extern s32 func_8012CC64(s32, s32);
+extern s32 func_8012CC64(Unkstruct_801202A0 *, SVECTOR *);
 extern Unkstruct_801202A0 *func_8012DDA4(void);
-extern s32 func_8012DEB8(Unkstruct_801202A0 *, s32, s32);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *, SVECTOR *, SVECTOR *);
 extern void func_8012F1A4(MATRIX *, s32, s32 *);
 extern void guess_SetPlayerHit(s32, s32, s32, s32, s32, s32);
 extern void func_80131E00(Unkstruct_801202A0 *, s32);
@@ -323,9 +325,9 @@ extern void func_8017D150(void);
 extern void func_8017D338(Unkstruct_80126948 *);
 extern void func_8017D39C(Unkstruct_80126948 *, short *, short *);
 extern void func_8017D980(Src_80017930 *);
-extern s32 func_8017D994(s32 *);
-extern s32 func_8017DA0C(s32 *);
-extern void func_8017DA7C(s32 *);
+extern s32 func_8017D994(Src_80017930 *);
+extern s32 func_8017DA0C(Src_80017930 *);
+extern void func_8017DA7C(Src_80017930 *);
 extern s32 D_80181824(void *);
 extern s32 D_80181864(void *);
 

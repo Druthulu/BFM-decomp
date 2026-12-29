@@ -15,13 +15,13 @@ void func_8016C2C4(Unkstruct_8011D030 *param)
     buf.vy = s1->unk14.i.hi.u;
     buf.vz = s1->unk18.i.hi.u;
     guess_ObjRotTransSV(arg, &buf, &buf);
-    func_80015954(&buf, (s32)&s1->unk4);
+    func_80015954(&buf, &s1->unk4.val);
     v = s1->unk10.i.lo.s + 0x10;
     s1->unk10.i.lo.s = v;
     v = s0->head.unk18.w.unk1A.s + v;
     s0->head.unk18.w.unk1A.s = v;
     s0->head.unk18.w.unk18.s = v;
-    r = ((s32 (*)(void *, void *, void *, void *))guess_FadeOutColorPair)(s1, engData_801A4B24, engData_801A4B2C, engData_801A4ADC);
+    r = guess_FadeOutColorPair((s32)s1, engData_801A4B24, engData_801A4B2C, &engData_801A4ADC);
     if (r == 0) {
         guess_FreeSmallObject(s1);
     }

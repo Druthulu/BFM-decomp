@@ -7,7 +7,7 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern u16 D_801270C0;
 
-extern s32 func_8012CC64(s32 a0, s32 a1);
+extern s32 func_8012CC64(Unkstruct_801202A0 *a0, SVECTOR *a1);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 
 void func_80184A28(s32 a0) {
@@ -206,7 +206,7 @@ void func_8018500C(s32 param_1) {
     *(s16 *)(iVar2 + 0x14) = 0;
     *(s16 *)(iVar2 + 0x10) = 0;
     uVar1 = *(u16 *)((u8 *)((Unkstruct_801202A0 *)param_1)->unk78 + 2);
-    ((Unkstruct_801202A0 *)param_1)->unkE0.val = (CAST_SIGN(u32, param_1, 0xe0) & 0xffffffd5) | 0x400;
+    ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val = (CAST_SIGN(u32, param_1, 0xe0) & 0xffffffd5) | 0x400;
     CAST_WIDTH(s16, param_1, 0x5e) = 0;
     ((Unkstruct_801202A0 *)param_1)->unkAE = CAST_SIGN(u16, param_1, 0xae) & 0xfffe;
     ((Unkstruct_801202A0 *)param_1)->unkC4 = CAST_SIGN(u32, param_1, 0xc4) & 0xfffffffb;
@@ -218,7 +218,7 @@ void func_801850CC(s32 a0) {
 
     s32 flags;
 
-    flags = ((Unkstruct_801202A0 *)a0)->unkE0.val;
+    flags = ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val;
     if (flags & 4) {
         goto L_bit4;
     }
@@ -537,7 +537,7 @@ void func_80185878(s32 a0) {
     } else {
         ((Unkstruct_801202A0 *)a0)->extC.kSC06_032_80182588.unkE8 -= 0x40;
     }
-    ((Unkstruct_801202A0 *)a0)->unkE0.val |= 0x40;
+    ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val |= 0x40;
 }
 
 
@@ -561,7 +561,7 @@ void func_80185878(s32 a0) {
  * is taken, so gcc-2.7.2 cannot kill the first store).
  */
 
-extern s32 func_800132BC(void *a0, void *a1);
+extern s32 func_800132BC(SVECTOR *a0, SVECTOR *a1);
 
 s32 func_801858D8(s32 a0, s32 a1) {
 
@@ -784,14 +784,14 @@ void func_80185B80(s32 param_1)
         return;
     case 3:
         if (((Unkstruct_801202A0 *)param_1)->unk64->unk36 != ((Unkstruct_801202A0 *)param_1)->unk100.w.unk10A.h &&
-            ((Unkstruct_801202A0 *)param_1)->unkE0.val == 0) {
+            ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val == 0) {
             ((Unkstruct_801202A0 *)param_1)->unk1C = 0x1E;
             uVar1 = 2;
             if ((CAST_SIGN(u16, param_1, 0x70) & 0xF) == 4) {
                 uVar1 = 4;
             }
             ((Unkstruct_801202A0 *)param_1)->unk34 = uVar1;
-            ((Unkstruct_801202A0 *)param_1)->unkE0.val = 1;
+            ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val = 1;
         }
         return;
     case 4:
@@ -975,8 +975,8 @@ void func_80186330(s32 param_1) {
     }
 
     {
-        s32 base = (s32)&D_801BD41C;
-        s32 r = func_8012D5E4(param_1, base, base + 8, 0x78);
+        SVECTOR *base = D_801BD41C;
+        s32 r = func_8012D5E4(param_1, base, base + 1, 0x78);
         if (r == 1 || (((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C & 1) != 0) {
             func_80187094(param_1, 1);
             guess_FreeActor((void *)param_1);
@@ -1061,7 +1061,7 @@ LAB_80188494:
 #include "../shared/ov/cls_31ddb999e7a3.h"
 #undef SHARED_FN
 
-extern s32 func_8012CC64(s32 a0, s32 a1);   /* fleet-canonical: void; $v0 used -> cast at use */
+extern s32 func_8012CC64(Unkstruct_801202A0 *a0, SVECTOR *a1);   /* fleet-canonical: void; $v0 used -> cast at use */
 
 void func_801865E8(s32 param_1) {
 
@@ -1129,7 +1129,7 @@ LAB_tail:
 //       (5) `-((iVar3 << 0x10) / 0x22)` reproduces the 0x78787879/sra-4 magic-divide by 34 + negu.
 //       (6) `*p * 0xc` then `>>4` with the manual `if (x<0) x+=0xf` is the /16 rounding form.
 
-extern s32 func_8012CC64(s32 a0, s32 a1);   /* fleet-canonical: void; $v0 used -> cast at use */
+extern s32 func_8012CC64(Unkstruct_801202A0 *a0, SVECTOR *a1);   /* fleet-canonical: void; $v0 used -> cast at use */
 
 void func_80186744(s32 param_1) {
 
@@ -1781,7 +1781,7 @@ void func_80187CBC(void *a0)
     u8 buf[0x34];
 
     if (((Unkstruct_801202A0 *)a0)->unk34 == 0) {
-        ((Unkstruct_801202A0 *)a0)->unkE0.val = ((Unkstruct_801202A0 *)a0)->unkE0.val - 0x14;
+        ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val = ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val - 0x14;
         if (guess_TickWaitTimer((s32)a0) != 0) {
             ((Unkstruct_801202A0 *)a0)->unk34 = ((Unkstruct_801202A0 *)a0)->unk34 + 1;
         }
@@ -1805,7 +1805,7 @@ void func_80187CBC(void *a0)
     }
     *(s16 *)(buf + 0x12) = 0;
     {
-        s32 t1 = ((Unkstruct_801202A0 *)a0)->unkE0.val;
+        s32 t1 = ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val;
         s32 t2;
         *(s16 *)(buf + 0x18) = -0xC;
         *(s16 *)(buf + 0x1A) = 0;
@@ -1850,7 +1850,7 @@ void func_80187CBC(void *a0)
 #undef SHARED_FN
 
 
-extern s32 func_800132BC(void *a0, void *a1);
+extern s32 func_800132BC(SVECTOR *a0, SVECTOR *a1);
 
 s32 func_80187EF4(s32 arg0, u16 arg1) {
     s16 sp10[3];
@@ -2535,7 +2535,7 @@ void func_8018908C(s32 a0) {
         s16 t = ((Unkstruct_801202A0 *)a0)->unk100.h;
         if (t != 0) {
             ((Unkstruct_801202A0 *)a0)->unk100.h = t - 1;
-        } else if (((s32(*)(s32))func_8012BE54)(a0) <= 0x24000) {
+        } else if (func_8012BE54(a0) <= 0x24000) {
             ((Unkstruct_801202A0 *)a0)->unk2 = 5;
             ((Unkstruct_801202A0 *)a0)->unk100.h = 0x3C;
         }
@@ -4104,7 +4104,7 @@ end_switch:
     } else {
         s32 ret3;
 
-        ret3 = ((s32 (*)(s32))func_8012BE54)(a0);
+        ret3 = func_8012BE54(a0);
         if (ret3 <= 0x24000) {
             ((Unkstruct_801202A0 *)a0)->unk2 = 2;
             ((Unkstruct_801202A0 *)a0)->unk100.h = 0x3C;
@@ -4615,11 +4615,11 @@ void func_8018CFE4(void *param_1) {
     }
 
     ((Unkstruct_801202A0 *)param_1)->unkDC.val = CAST_WIDTH(s32, (s32)param_1, 4);
-    ((Unkstruct_801202A0 *)param_1)->unkE0.val = CAST_WIDTH(s32, (s32)param_1, 0xC);
+    ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val = CAST_WIDTH(s32, (s32)param_1, 0xC);
     guess_SetLocalVelocity((s32)param_1, (s32)&D_801DD6A0);
     guess_ApplyAccelAndVelocity((s32)param_1);
 
-    v0 = func_8012D5E4((s32)param_1, (s32)&D_801DD6AC, (s32)&D_800D3918, 0x30);
+    v0 = func_8012D5E4(param_1, D_801DD6AC, &D_800D3918, 0x30);
     if (v0 != 0) {
         guess_FreeActor(param_1);
         return;

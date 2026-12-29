@@ -19,10 +19,10 @@ void func_80162968(Unkstruct_80162870 *param_1)
     iVar5->head.unk10.m.vz =
         (short)ratan2(iVar4->unk80.v.vx, -(int)sVar2);
     func_80013F3C(iVar3);
-    func_800126C4((s32)iVar3, iVar5->head.unk10.m.vx);
-    func_800123F0((s32)iVar3, iVar5->head.unk10.m.vz);
-    func_80012558((s32)iVar3, iVar4->unk20.h->unk10.m.vy);
-    func_800126C4((s32)iVar3, 0x400);
+    func_800126C4(iVar3, iVar5->head.unk10.m.vx);
+    func_800123F0(iVar3, iVar5->head.unk10.m.vz);
+    func_80012558(iVar3, iVar4->unk20.h->unk10.m.vy);
+    func_800126C4(iVar3, 0x400);
     iVar6 = ((0x300 - (int)(short)(p->unkC.t[1] - (u32)iVar4->unk8.i.hi.u)) * 0x2000) / 0x300;
     sVar2 = (short)iVar6;
     if ((iVar4->unk44.u & 0x400) != 0) {

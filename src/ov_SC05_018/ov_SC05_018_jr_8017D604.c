@@ -13,7 +13,7 @@ typedef void (*Handler)(struct Entry_8016E95C *);
          /* 16-byte stride array element */
 extern s32 guess_TestGameFlag(s32 arg);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 extern s32 guess_TestGameFlag(s32 a0);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 guess_TestGameFlag(s32);
@@ -570,7 +570,7 @@ void func_8017F7BC(void) {
 
 #include "common.h"
 
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 
 void func_8017F818(void *a0, s32 a1, s32 a2, s32 a3) {
     struct {
@@ -583,7 +583,7 @@ void func_8017F818(void *a0, s32 a1, s32 a2, s32 a3) {
     local.z = D_8018A92C + (D_8018A924 - D_8018A92C) * a2 / 800;
     local.y = local.y + a3;
 
-    func_80015954((s32)&local, (s32)a0 + 4);
+    func_80015954(&local, (s32)a0 + 4);
 
     v1 = func_8012E544(0x19C);
     if (v1 != 0) {
@@ -1503,7 +1503,7 @@ s32 func_80181520(void *arg0) {
 
 extern void func_80178BF8(void);
 
-s32 func_801815AC(void *arg)
+s32 func_801815AC(Unkstruct_801202A0 *arg)
 {
     register s32 q __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B tus8) wall:lreg-copy-pref
     s32 ptr;
@@ -1716,7 +1716,7 @@ void func_80181A48(void *arg0) {
 
 extern void func_80178BF8(void);
 
-s32 func_80181B80(void *a0)
+s32 func_80181B80(Unkstruct_801202A0 *a0)
 {
     s32 ptr;
     u16 st;
@@ -1851,7 +1851,7 @@ s32 func_80181E78(void) {
 
 extern void func_80178BF8(void);
 
-s32 func_80181EEC(void *a0)
+s32 func_80181EEC(Unkstruct_801202A0 *a0)
 {
     u16 st;
 
@@ -2970,7 +2970,7 @@ s32 func_80184344(s32 a0) {
 }
 
 void func_80184474(void *a0) {
-    ((Unkstruct_801202A0 *)a0)->unkE0.val = func_80184344((s32)a0);
+    ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val = func_80184344((s32)a0);
     func_801844A8((s32)a0);
 }
 

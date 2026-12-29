@@ -297,7 +297,7 @@ void func_8017DB0C(s32 a0)
             func_8012F0BC((s32 *)(*(s32 *)(a0 + 0x20) + 0x34), (s32 *)&vin, (s32 *)&res);
             if (*(u8 *)(a0 + 0x102) == 0) {
                 owner = *(s32 *)(a0 + 0x64);
-                ((Unkstruct_801202A0 *)owner)->unkE0.val += res.a >> 2;
+                ((Unkstruct_801202A0 *)owner)->unkDC.w.unkE0.val += res.a >> 2;
             }
         }
         func_80132784(a0, *(s32 *)(a0 + 0x64), 0);
@@ -445,7 +445,7 @@ void func_8017E128(void *a0) {
         ((Unkstruct_801202A0 *)a0)->unk1C = v1;
 
         if ((u16)(CAST_SIGN(u16, (s32)a0, 0x100) + 0xFF) < 0x1FF) {
-            if (((Unkstruct_801202A0 *)a0)->unkE0.val < 0x150) {
+            if (((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val < 0x150) {
                 guess_SpawnActor(0x1A9, a1, (s32)a0);
             }
         }
@@ -497,7 +497,7 @@ void func_8017E27C(void *a0)
     ((Unkstruct_801202A0 *)a0)->unk84 = counter;
 
     if (min_abs < 0xA0) {
-        if (((Unkstruct_801202A0 *)best)->unkE0.val < 0x150) {
+        if (((Unkstruct_801202A0 *)best)->unkDC.w.unkE0.val < 0x150) {
             if ((counter & 3) == 0) {
                 s32 quotient;
                 s32 qc;
@@ -639,7 +639,7 @@ void func_8017E508(s32 param_1) {
 
 #include "common.h"
 
-extern s32 func_8012CC64(s32 a0, s32 a1);
+extern s32 func_8012CC64(Unkstruct_801202A0 *a0, SVECTOR *a1);
 
 void func_8017E71C(void *a0) {
     s32 s0 = (s32)a0;
@@ -777,7 +777,7 @@ s32 func_8017EA44(s32 a0, s32 a1) {
             val = *(u16 *)(a1 + 0x8 + j * 2);
             p2.vz = val;
             p1.vz = val;
-            if (func_8012DEB8(a0, (s32)&p1, (s32)&p2) != 0) {
+            if (func_8012DEB8(a0, &p1, &p2) != 0) {
                 return 1;
             }
         }
@@ -1062,7 +1062,7 @@ void func_8017F140(s32 a0) {
         s0 = (s32)guess_AllocSpriteObjectHigh();
         if (s0 != 0) {
             ((Unkstruct_801202A0 *)a0)->unkD0.val = s0;
-            guess_InitObjectKind6((int)s0, (void *)&D_8019E6BC);
+            guess_InitObjectKind6(s0, &D_8019E6BC);
             ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk18.u = 0x555;
             ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk1A.u = 0x555;
             CAST_WIDTH(s32, s0, 0x4) |= 0x50000000;
@@ -1135,7 +1135,7 @@ void func_8017F2E8(s32 param_1)
         if ((iVar1 & 0x6000) == 0) {
             func_8012ADE4((u8 *)param_1);
             ((Unkstruct_801202A0 *)param_1)->unk34 = 2;
-            ((Unkstruct_801202A0 *)param_1)->unkE0.val = *(s16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12) + 0x800;
+            ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val = *(s16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12) + 0x800;
         } else if (--((Unkstruct_801202A0 *)param_1)->extC.kSC03_108_8017F0B0.unkE8 == 0) {
             s32 nVar;
             s32 sVar2;
@@ -1150,13 +1150,13 @@ void func_8017F2E8(s32 param_1)
             } else {
                 uVar2 = sVar2 - nVar;
             }
-            ((Unkstruct_801202A0 *)param_1)->unkE0.val = uVar2;
+            ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val = uVar2;
         }
         break;
     }
 
     case 1: {
-        s32 ret = guess_GetAngleStepToward(*(s16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12), ((Unkstruct_801202A0 *)param_1)->unkE0.val, 0x14);
+        s32 ret = guess_GetAngleStepToward(*(s16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12), ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val, 0x14);
         s32 ptr = ((Unkstruct_801202A0 *)param_1)->unk20.p;
         s32 d = 0x1000 - sVar1;
         s32 arg1;
@@ -1176,7 +1176,7 @@ void func_8017F2E8(s32 param_1)
         if ((iVar1 & 0x6000) == 0) {
             func_8012ADE4((u8 *)param_1);
             ((Unkstruct_801202A0 *)param_1)->unk34 = 2;
-            ((Unkstruct_801202A0 *)param_1)->unkE0.val = *(s16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12) + 0x800;
+            ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val = *(s16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12) + 0x800;
         } else if (guess_TickWaitTimer(param_1) != 0) {
             ((Unkstruct_801202A0 *)param_1)->unk34 = 0;
             ((Unkstruct_801202A0 *)param_1)->extC.kSC03_108_8017F0B0.unkE8 = 0x40;
@@ -1185,7 +1185,7 @@ void func_8017F2E8(s32 param_1)
     }
 
     case 2: {
-        s32 ret = guess_GetAngleStepToward(*(s16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12), ((Unkstruct_801202A0 *)param_1)->unkE0.val, 0xa);
+        s32 ret = guess_GetAngleStepToward(*(s16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12), ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val, 0xa);
         s32 ptr;
 
         if (ret == 0) {

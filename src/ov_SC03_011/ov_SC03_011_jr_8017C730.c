@@ -12,7 +12,7 @@ typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
 extern s32 guess_TestGameFlag(s32 arg);
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s32 guess_TestGameFlag(s32);
 extern s32 D_80127058;
@@ -645,12 +645,12 @@ void func_8017E7D0(void *a0)
 
     t = ((Unkstruct_801202A0 *)a0)->extC.kSC03_011_8017E620.unkE4;
     if (t != 0) {
-        y = ((Unkstruct_801202A0 *)a0)->unkE0.i.hi;
+        y = ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.i.hi;
         ((Unkstruct_801202A0 *)a0)->extC.kSC03_011_8017E620.unkE4 = t - 1;
         y = y - 1;
-        ((Unkstruct_801202A0 *)a0)->unkE0.i.hi = y;
+        ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.i.hi = y;
         if ((y << 0x10) == 0) {
-            ((Unkstruct_801202A0 *)a0)->unkE0.i.hi = (D_800B99DC & 0x3) + 7;
+            ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.i.hi = (D_800B99DC & 0x3) + 7;
             func_8013C9C4((void *)D_801819E8);
         }
     }
@@ -981,25 +981,25 @@ s32 func_8017F14C(s32 a0, s32 a1) {
     p2.vz = ((Unkstruct_8017F14C *)a1)->unkE;
     p1.vy = p2.vy = ((Unkstruct_8017F14C *)a1)->unk8;
     p1.vx = p2.vx = (s16)((Unkstruct_8017F14C *)a1)->unk4 >> 1;
-    if (func_8012DEB8(a0, (s32)&p1, (s32)&p2)) {
+    if (func_8012DEB8(a0, &p1, &p2)) {
         result = 1;
         goto save;
     }
 
     p1.vx = p2.vx = (s16)((Unkstruct_8017F14C *)a1)->unk6 >> 1;
-    if (func_8012DEB8(a0, (s32)&p1, (s32)&p2)) {
+    if (func_8012DEB8(a0, &p1, &p2)) {
         result = 1;
         goto save;
     }
 
     p1.vy = p2.vy = ((Unkstruct_8017F14C *)a1)->unkA;
-    if (func_8012DEB8(a0, (s32)&p1, (s32)&p2)) {
+    if (func_8012DEB8(a0, &p1, &p2)) {
         result = 1;
         goto save;
     }
 
     p1.vx = p2.vx = (s16)((Unkstruct_8017F14C *)a1)->unk4 >> 1;
-    result = func_8012DEB8(a0, (s32)&p1, (s32)&p2) != 0;
+    result = func_8012DEB8(a0, &p1, &p2) != 0;
 
 save:
     return result;
@@ -1213,7 +1213,7 @@ void func_8017F84C(void *a0)
         buf[2] = 0x180000;
         guess_SetLocalVelocity((s32)s0, (s32)buf);
         ((void (*)(void *))func_8012AD50)(s0);
-        v0 = func_80132EF4((s32)s0, 0x23);
+        v0 = func_80132EF4(s0, 0x23);
         if (v0 != 0) {
             v0->unk34.i.lo.s = 0x4000;
             ((Unkstruct_801202A0 *)s0)->unk1C = 8;
@@ -1487,7 +1487,7 @@ extern s32 D_80127058;
 #include "../shared/ov/cls_661cb7950ef8.h"
 #undef SHARED_FN
 
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 
 /* $v0 at exit: lhu $v0, 0x12($v0) at ov_SC03_011:0x80180180; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x94, ov_SC03_011 objdump */
 s32 func_801800F8(s32 *a0)
@@ -1497,7 +1497,7 @@ s32 func_801800F8(s32 *a0)
 
     buf = D_801A0E64;
     guess_RotTransSVWithObjMatrix(a0[0x19], (s32)&buf, (s32)&out);
-    func_80015954((s32)&out, (s32)(a0 + 1));
+    func_80015954(&out, a0 + 1);
     CAST_NONSTRUCT(u16, (u8 *)*(u32 **)((u8 *)a0 + 0x20), 0x10) = CAST_NONSTRUCT(u16, (u8 *)*(u32 **)((u8 *)(*(u32 **)((u8 *)a0 + 0x64)) + 0x20), 0x10);
     CAST_NONSTRUCT(u16, (u8 *)*(u32 **)((u8 *)a0 + 0x20), 0x12) = CAST_NONSTRUCT(u16, (u8 *)*(u32 **)((u8 *)(*(u32 **)((u8 *)a0 + 0x64)) + 0x20), 0x12);
 }
@@ -1805,7 +1805,7 @@ void func_80180830(void *a0) {
 
 
 
-s32 func_8018094C(s32 s0)
+s32 func_8018094C(Unkstruct_801202A0 *s0)
 {
     extern void func_80178BF8(void);
 

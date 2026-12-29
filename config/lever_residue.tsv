@@ -379,7 +379,6 @@ src/ov_SC07_001/ov_SC07_001_jr_8017BEBC.c	func_8017EA84	pin	delever R t8_r2	orac
 src/ov_SC07_001/ov_SC07_001_jr_8017BEBC.c	func_80180570	pin	delever R t8_r2	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) sig:ok(T45) wall:sched1-order
 src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c	func_8017DC80	launder	T11 crack O05	delever_search --try best 43/45; T11 wall jump2-crossjump-arms	singleton(launder) sig:ok(T45) wall:jump2-crossjump
 src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c	func_8017DC80	pin	delever B t8_tus2	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 probe	scratch-pin($4-$7) sig:ok(T45) wall:greg-copy-pref
-src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c	func_8017E1E8	pin	delever R t8_r2	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) sig:ok(T45) wall:cse-const-fold
 src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c	func_801849AC	pin	delever R t8_r2	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) sig:ok(T45) wall:combine-copy-merge
 src/ov_SC07_006/ov_SC07_006_jr_8017BEBC.c	func_8017D040	pin	delever R t8_r2	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 probe	scratch-pin($4-$7) sig:ok(T45) wall:lreg-copy-pref
 src/ov_SC07_010/ov_SC07_010_jr_8017AE2C.c	func_80180480	pin	T11 crack G07	delever_search --try best 19/57; T11 wall lreg-v0-local-first	singleton(pin) sig:ok(T45) wall:lreg-priority

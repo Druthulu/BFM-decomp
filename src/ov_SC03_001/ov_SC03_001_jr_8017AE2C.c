@@ -1439,11 +1439,11 @@ void func_8017FA18(s32 param_1) {
         if ((rand() & 1) == 0) {
             speed = -speed;
         }
-        ((Unkstruct_801202A0 *)param_1)->unkE0.val = speed;
+        ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val = speed;
         ((Unkstruct_801202A0 *)param_1)->extC.kSC03_001_8017FBC4.unkE4 = 0;
         break;
     case 1:
-        step1 = ((Unkstruct_801202A0 *)param_1)->extC.kSC03_001_8017FBC4.unkE4 + ((Unkstruct_801202A0 *)param_1)->unkE0.val;
+        step1 = ((Unkstruct_801202A0 *)param_1)->extC.kSC03_001_8017FBC4.unkE4 + ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val;
         ((Unkstruct_801202A0 *)param_1)->unkDC.val = ((Unkstruct_801202A0 *)param_1)->unkDC.val + step1;
         ((Unkstruct_801202A0 *)param_1)->extC.kSC03_001_8017FBC4.unkE4 = step1;
         ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.m.vy = *(u16 *)(param_1 + 0xde);
@@ -1461,10 +1461,10 @@ void func_8017FA18(s32 param_1) {
         }
         ((Unkstruct_801202A0 *)param_1)->unk1C = 0x40;
         ((Unkstruct_801202A0 *)param_1)->unk34 = ((Unkstruct_801202A0 *)param_1)->unk34 + 1;
-        ((Unkstruct_801202A0 *)param_1)->unkE0.val = -((Unkstruct_801202A0 *)param_1)->unkE0.val;
+        ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val = -((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val;
         break;
     case 3:
-        step3 = ((Unkstruct_801202A0 *)param_1)->extC.kSC03_001_8017FBC4.unkE4 + ((Unkstruct_801202A0 *)param_1)->unkE0.val;
+        step3 = ((Unkstruct_801202A0 *)param_1)->extC.kSC03_001_8017FBC4.unkE4 + ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val;
         ((Unkstruct_801202A0 *)param_1)->unkDC.val = ((Unkstruct_801202A0 *)param_1)->unkDC.val + step3;
         ((Unkstruct_801202A0 *)param_1)->extC.kSC03_001_8017FBC4.unkE4 = step3;
         ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.m.vy = *(u16 *)(param_1 + 0xde);
@@ -1782,7 +1782,7 @@ s32 a0;
         ((Unkstruct_801202A0 *)a0)->unk2 = 1;
         ((Unkstruct_801202A0 *)a0)->unk34 = 0;
         ((Unkstruct_801202A0 *)a0)->unkDC.val = 0;
-        ((Unkstruct_801202A0 *)a0)->unkE0.val = 0;
+        ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val = 0;
         ((Unkstruct_801202A0 *)a0)->extC.kSC03_001_8017FBC4.unkE4 = 0;
     }
 }
@@ -2366,7 +2366,7 @@ tail:
 extern void func_80178BF8(void);
 
 
-s32 func_8018166C(void *arg0)
+s32 func_8018166C(Unkstruct_801202A0 *arg0)
 {
     if (*(u16 *)((s32)((Unkstruct_801202A0 *)arg0)->unk64 + 2) != 3) {
         return 0;
@@ -2713,7 +2713,7 @@ extern void func_80178BF8(void);
 
 extern void func_80178BF8(void);   /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2541) */
 
-s32 func_80182058(void *a0)
+s32 func_80182058(Unkstruct_801202A0 *a0)
 {
 
     void *p;
@@ -3445,7 +3445,7 @@ extern void func_80178BF8(void);
 
 extern void func_80178BF8(void);   /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2541) */
 
-s32 func_801834C0(void *a0)
+s32 func_801834C0(Unkstruct_801202A0 *a0)
 {
 
     extern s16 D_801EEB00;
@@ -3924,7 +3924,7 @@ extern void func_80178BF8(void);
  * (L9106, used address-only by banked func_801840E4), so a plain-name s32
  * definition is "conflicting types". Alias per ov_SC03_001_jr_801870B0.c L3309. */
 
-s32 func_80184350(void *arg0)
+s32 func_80184350(Unkstruct_801202A0 *arg0)
 {
     void *s0 = arg0;
 

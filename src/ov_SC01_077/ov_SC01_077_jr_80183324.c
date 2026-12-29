@@ -72,7 +72,7 @@ extern u8 D_801AFFC0[];
 void func_80183324(Unkstruct_801202A0 *param_1) {
     s32 frame_pad[4];
     s32 idx;
-    u8 *ptr;
+    Unkstruct_80186C30 *ptr;
     u16 mode;
     s32 cond;
     u16 tmp;
@@ -84,11 +84,11 @@ void func_80183324(Unkstruct_801202A0 *param_1) {
     }
     idx = (s32)((u32)(u16)param_1->unk70 << 0x10) >> 0x18;
     guess_InitModelObject(param_1->unk20.p, D_8018AD60[idx]);
-    ptr = &D_8018ABC0[idx * 0x34];
-    param_1->unk78 = (s32)ptr;
-    param_1->unk76 = *(u16 *)ptr;
+    ptr = &D_8018ABC0[idx];
+    param_1->unk78 = ptr;
+    param_1->unk76 = ptr->unk0.u;
     func_80143970(param_1);
-    guess_SnapActorToGround((u8 *)param_1);
+    guess_SnapActorToGround(param_1);
 
     param_1->unk100.h = 0;
     param_1->unkBC = D_8018AABC;
@@ -110,8 +110,8 @@ void func_80183324(Unkstruct_801202A0 *param_1) {
         param_1->unk2 = 1;
         param_1->unk34 = 0;
         param_1->unk1C = (rand() & 0x1f) + 0x46;
-        param_1->unkE0.i.lo = 0;
-        param_1->unkE0.i.hi = param_1->unk20.m->head.unk10.m.vy;
+        param_1->unkDC.w.unkE0.i.lo = 0;
+        param_1->unkDC.w.unkE0.i.hi = param_1->unk20.m->head.unk10.m.vy;
         switch ((s32)((u32)(u16)param_1->unk70 << 0x10) >> 0x18) {
         case 0:
         case 1:
@@ -119,7 +119,7 @@ void func_80183324(Unkstruct_801202A0 *param_1) {
         case 3:
         case 7:
             if (((u16)param_1->unkFE.h & 2) != 0) {
-                param_1->unkE0.i.hi = 0;
+                param_1->unkDC.w.unkE0.i.hi = 0;
             }
             goto seq0;
         case 5:
@@ -153,8 +153,8 @@ void func_80183324(Unkstruct_801202A0 *param_1) {
         param_1->unk2 = 1;
         param_1->unk34 = 0;
         param_1->unk1C = (rand() & 0x1f) + 0x46;
-        param_1->unkE0.i.lo = 0;
-        param_1->unkE0.i.hi = param_1->unk20.m->head.unk10.m.vy;
+        param_1->unkDC.w.unkE0.i.lo = 0;
+        param_1->unkDC.w.unkE0.i.hi = param_1->unk20.m->head.unk10.m.vy;
         switch ((s32)((u32)(u16)param_1->unk70 << 0x10) >> 0x18) {
         case 0:
         case 1:
@@ -162,7 +162,7 @@ void func_80183324(Unkstruct_801202A0 *param_1) {
         case 3:
         case 7:
             if (((u16)param_1->unkFE.h & 2) != 0) {
-                param_1->unkE0.i.hi = 0;
+                param_1->unkDC.w.unkE0.i.hi = 0;
             }
             goto seq1;
         case 5:
@@ -187,8 +187,8 @@ void func_80183324(Unkstruct_801202A0 *param_1) {
         param_1->unk2 = 1;
         param_1->unk34 = 0;
         param_1->unk1C = (rand() & 0x1f) + 0x46;
-        param_1->unkE0.i.lo = 0;
-        param_1->unkE0.i.hi = param_1->unk20.m->head.unk10.m.vy;
+        param_1->unkDC.w.unkE0.i.lo = 0;
+        param_1->unkDC.w.unkE0.i.hi = param_1->unk20.m->head.unk10.m.vy;
         switch ((s32)((u32)(u16)param_1->unk70 << 0x10) >> 0x18) {
         case 0:
         case 1:
@@ -196,7 +196,7 @@ void func_80183324(Unkstruct_801202A0 *param_1) {
         case 3:
         case 7:
             if (((u16)param_1->unkFE.h & 2) != 0) {
-                param_1->unkE0.i.hi = 0;
+                param_1->unkDC.w.unkE0.i.hi = 0;
             }
             goto seq2;
         case 5:
@@ -236,8 +236,8 @@ void func_80183324(Unkstruct_801202A0 *param_1) {
         param_1->unk2 = 1;
         param_1->unk34 = 0;
         param_1->unk1C = (rand() & 0x1f) + 0x46;
-        param_1->unkE0.i.lo = 0;
-        param_1->unkE0.i.hi = param_1->unk20.m->head.unk10.m.vy;
+        param_1->unkDC.w.unkE0.i.lo = 0;
+        param_1->unkDC.w.unkE0.i.hi = param_1->unk20.m->head.unk10.m.vy;
         switch ((s32)((u32)(u16)param_1->unk70 << 0x10) >> 0x18) {
         case 0:
         case 1:
@@ -245,7 +245,7 @@ void func_80183324(Unkstruct_801202A0 *param_1) {
         case 3:
         case 7:
             if (((u16)param_1->unkFE.h & 2) != 0) {
-                param_1->unkE0.i.hi = 0;
+                param_1->unkDC.w.unkE0.i.hi = 0;
             }
             goto seq4;
         case 5:

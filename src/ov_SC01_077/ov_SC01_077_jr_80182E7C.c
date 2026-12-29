@@ -84,8 +84,8 @@ void func_80182E7C(Unkstruct_801202A0 *param_1)
             param_1->unk2 = 1;
             param_1->unk34 = 0;
             param_1->unk1C = (rand() & 0x1f) + 0x46;
-            param_1->unkE0.i.lo = 0;
-            param_1->unkE0.i.hi = param_1->unk20.m->head.unk10.m.vy;
+            param_1->unkDC.w.unkE0.i.lo = 0;
+            param_1->unkDC.w.unkE0.i.hi = param_1->unk20.m->head.unk10.m.vy;
             switch ((s32)((u32)(u16)param_1->unk70 << 0x10) >> 0x18) {
             case 0:
             case 1:
@@ -93,7 +93,7 @@ void func_80182E7C(Unkstruct_801202A0 *param_1)
             case 3:
             case 7:
                 if (((u16)param_1->unkFE.h & 2) != 0) {
-                    param_1->unkE0.i.hi = 0;
+                    param_1->unkDC.w.unkE0.i.hi = 0;
                 }
                 goto seq;
             case 5:
@@ -108,8 +108,8 @@ void func_80182E7C(Unkstruct_801202A0 *param_1)
                 param_1->unk5C.h.unk5C = 0xaa10;
                 guess_UpdateActorModelMatrix(param_1);
                 guess_ClearVelocityAndSetGravity(param_1);
-                ((void (*)(void *, void *))guess_SetLocalVelocity)(param_1, &(*(u8 *)D_8018AA8C));
-                ((s32 (*)(void *, void *))guess_StartActorSequence)(param_1, &(*(u8 *)D_801AFF18));
+                guess_SetLocalVelocity(param_1, (s32)D_8018AA8C);
+                guess_StartActorSequence(param_1, D_801AFF18);
                 break;
             }
         }
@@ -140,7 +140,7 @@ void func_8018301C(Unkstruct_801202A0 *param_1)
     param_1->unk34 = 0;
     param_1->unk5C.h.unk5C = 0;
     param_1->unk1C = 0;
-    ((void (*)(void *, u8 *))guess_StartActorSequence)(param_1, ((u8 *)&D_801B09D0));
+    ((void (*)(void *, u8 *))guess_StartActorSequence)(param_1, &D_801B09D0);
     param_1->unk98 = 0;
     param_1->unk20.m->head.unk2C.u |= 0x10;
     param_1->unk20.m->head.unk18.w.unk1A.u = 0x100;
@@ -155,7 +155,7 @@ extern u8 D_801AFF18[];
 
 void func_8018308C(Unkstruct_801202A0 *param_1)
 {
-    Unkstruct_80126B58 *base = (Unkstruct_80126B58 *)&guess_g_PlayerActor;
+    Unkstruct_80126B58 *base = &guess_g_PlayerActor;
     s32 flag;
     s32 cond;
     s32 t;
@@ -191,7 +191,7 @@ void func_8018308C(Unkstruct_801202A0 *param_1)
         param_1->unk34 = 0;
         param_1->unk5C.h.unk5C = 0;
         param_1->unk1C = 0;
-        ((void (*)(void *, u8 *))guess_StartActorSequence)(param_1, ((u8 *)&D_801B09D0));
+        ((void (*)(void *, u8 *))guess_StartActorSequence)(param_1, &D_801B09D0);
         param_1->unk98 = 0;
         param_1->unk20.m->head.unk2C.u |= 0x10;
         param_1->unk20.m->head.unk18.w.unk1A.u = 0x100;
@@ -219,8 +219,8 @@ void func_8018308C(Unkstruct_801202A0 *param_1)
                 param_1->unk2 = 1;
                 param_1->unk34 = 0;
                 param_1->unk1C = (rand() & 0x1f) + 0x46;
-                param_1->unkE0.i.lo = 0;
-                param_1->unkE0.i.hi = param_1->unk20.m->head.unk10.m.vy;
+                param_1->unkDC.w.unkE0.i.lo = 0;
+                param_1->unkDC.w.unkE0.i.hi = param_1->unk20.m->head.unk10.m.vy;
                 switch ((s32)((u32)(u16)param_1->unk70 << 0x10) >> 0x18) {
                 case 0:
                 case 1:
@@ -228,7 +228,7 @@ void func_8018308C(Unkstruct_801202A0 *param_1)
                 case 3:
                 case 7:
                     if (((u16)param_1->unkFE.h & 2) != 0) {
-                        param_1->unkE0.i.hi = 0;
+                        param_1->unkDC.w.unkE0.i.hi = 0;
                     }
                     goto seq;
                 case 5:

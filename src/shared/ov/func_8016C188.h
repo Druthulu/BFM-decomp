@@ -3,13 +3,13 @@ void func_8016C188(Unkstruct_8011D030 *param)
 {
     Unkstruct_8011D030 *s1;
     Unkstruct_800B5BD8 *s2;
-    u8 *s0;
+    Poly12Obj *s0;
     SVECTOR buf;
     u16 *pBCC;
     u16 *pBD4;
     s32 t34;
 
-    extern void func_80015954(SVECTOR *a0, s32 a1);
+    extern void func_80015954(SVECTOR *a0, s32 *a1);
     Unkstruct_8011D030 *param2;
     param2 = param;
 
@@ -25,12 +25,12 @@ void func_8016C188(Unkstruct_8011D030 *param)
         buf.vy = s1->unk14.i.hi.u;
         buf.vz = s1->unk18.i.hi.u;
         guess_ObjRotTransSV(t34, &buf, &buf);
-        func_80015954(&buf, (s32)&s1->unk4);
-        s0 = engData_801A4ADC;
-        ((void (*)(void *, void *))guess_InitObjectKind6)(s2, s0);
+        func_80015954(&buf, &s1->unk4.val);
+        s0 = &engData_801A4ADC;
+        guess_InitObjectKind6(s2, s0);
         s2->head.unk18.w.unk1E.s = 0xCCC;
         s2->head.unk4.s = s2->head.unk4.s | 0x50000000;
-        ((void (*)(void *, s32))guess_BuildCircle12Points)(s0, 0x80);
+        guess_BuildCircle12Points(s0, 0x80);
         s2->head.unk18.w.unk1A.s = 0;
         s2->head.unk18.w.unk18.s = 0;
         s1->unk10.i.lo.s = 0;

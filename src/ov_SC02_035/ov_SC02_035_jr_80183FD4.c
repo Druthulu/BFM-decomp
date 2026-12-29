@@ -17,27 +17,27 @@ void func_80183FD4(Unkstruct_801202A0 *a0)
     case 0:
         func_8002850C(D_801BBDBC, D_801BBDBE, D_801BBDC0);
         s0 = D_801BBDC4;
-        func_8012AD44((s32 *)a0, 1);
+        func_8012AD44(a0, 1);
         break;
     case 1:
         func_8002850C(D_801BBDF4, D_801BBDF6, D_801BBDF8);
         s0 = D_801BBDFC;
-        func_8012AD44((s32 *)a0, 2);
+        func_8012AD44(a0, 2);
         break;
     case 2:
         func_8002850C(D_801BBE2C, D_801BBE2E, D_801BBE30);
         s0 = D_801BBE34;
-        func_8012AD44((s32 *)a0, 3);
+        func_8012AD44(a0, 3);
         break;
     case 3:
         func_8002850C(D_801BBDBC, D_801BBDBE, D_801BBDC0);
         s0 = D_801BBDC4;
-        func_8012AD44((s32 *)a0, 4);
+        func_8012AD44(a0, 4);
         break;
     case 4:
         func_8002850C(D_801BBE64, D_801BBE66, D_801BBE68);
         s0 = D_801BBE6C;
-        func_8012AD44((s32 *)a0, 5);
+        func_8012AD44(a0, 5);
         break;
     }
 

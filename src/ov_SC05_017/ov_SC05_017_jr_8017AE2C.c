@@ -959,7 +959,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 extern void func_80178BF8(void);
 
-s32 func_8017EE10(void *a0)
+s32 func_8017EE10(Unkstruct_801202A0 *a0)
 {
     s32 p;
     s32 p2;
@@ -1228,7 +1228,7 @@ void func_8017F58C(void *a0) {
 
 extern void func_80178BF8(void);
 
-s32 func_8017F650(void *a0)
+s32 func_8017F650(Unkstruct_801202A0 *a0)
 {
     void *s0 = a0;
     void **v0p;
@@ -1415,7 +1415,7 @@ extern void func_80178BF8(void);
 
 extern void func_80178BF8(void);   /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2541) */
 
-s32 func_8017FB10(void *a0)
+s32 func_8017FB10(Unkstruct_801202A0 *a0)
 {
 
     extern s16 D_801ECE68;

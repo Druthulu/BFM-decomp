@@ -234,7 +234,7 @@ void func_80182418(void *a0)
 
 extern void func_80178BF8(void);
 
-void *func_80182498(void *a0) {
+void *func_80182498(Unkstruct_801202A0 *a0) {
     a0 = (void *)((Unkstruct_801202A0 *)a0)->unk64;
     if (((Unkstruct_801202A0 *)a0)->unk2 != 1) {
         return 0;
@@ -695,7 +695,7 @@ s32 func_80182F0C(s32 a0) {
 }
 
     void func_8018303C(u8 *a0) {
-        ((Unkstruct_801202A0 *)a0)->unkE0.val = func_80182F0C((s32)a0);
+        ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val = func_80182F0C((s32)a0);
         func_80183070(a0);
     }
 

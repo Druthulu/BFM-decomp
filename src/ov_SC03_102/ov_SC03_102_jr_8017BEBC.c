@@ -12,7 +12,7 @@ typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 extern u16 D_801270C0;
 
 #define SHARED_FN func_8017BEBC
@@ -384,7 +384,7 @@ void func_80180A38(Unkstruct_801202A0 *actor) {
     pos.vz = guess_g_PlayerPosZ;
 
     if (guess_DistSqXZToPoint(actor, &pos) <= 640000 && ABS(actor->unk8.i.hi.s - pos.vy) <= 512 &&
-        actor->unkE0.val == 0) {
+        actor->unkDC.w.unkE0.val == 0) {
         if (actor->unk1C % actor->unkFC.h == 0) {
             rot = actor->unk88.sv;
             func_80181260(&rot, actor->unk68->unkC.s);
@@ -395,12 +395,12 @@ void func_80180A38(Unkstruct_801202A0 *actor) {
             actor->unkFE.h++;
         }
         if (actor->unkFE.h >= 3) {
-            actor->unkE0.val = 30;
+            actor->unkDC.w.unkE0.val = 30;
             actor->unkFE.h = 0;
         }
     }
-    if (actor->unkE0.val != 0) {
-        actor->unkE0.val--;
+    if (actor->unkDC.w.unkE0.val != 0) {
+        actor->unkDC.w.unkE0.val--;
     }
     actor->unk1C++;
 }
@@ -809,7 +809,7 @@ void func_8018153C(void *a0)
 
 void func_801815D4(void *a0)
 {
-    extern void func_80015954(SVECTOR *a0, s32 a1);
+    extern void func_80015954(SVECTOR *a0, s32 *a1);
 
     u8 *s0;
     s16 buf[4];
@@ -828,7 +828,7 @@ void func_801815D4(void *a0)
         CAST_WIDTH(u32, s0, 4) = (CAST_WIDTH(u32, s0, 4) & 0x7FFFFFFF);
     }
 
-    func_80015954((s32)buf, (s32)((u8 *)a0 + 4));
+    func_80015954(buf, (u8 *)a0 + 4);
 
     col.b = 0;
     v = -(guess_g_FrameCounter & 1) & 0xF;
@@ -889,7 +889,7 @@ void func_80181704(s32 a0) {
         p1.vz = D_801974B4[i + 1];
         p2.vx = D_801974B4[i + 2];
         p2.vz = D_801974B4[i + 3];
-        if (func_8012DEB8(a0, (s32)&p1, (s32)&p2) == 1) {
+        if (func_8012DEB8(a0, &p1, &p2) == 1) {
             D_80126B96 = 0x4004;
         }
     }
@@ -898,7 +898,7 @@ void func_80181704(s32 a0) {
         p1.vz = D_801974DC[i + 1];
         p2.vx = D_801974DC[i + 2];
         p2.vz = D_801974DC[i + 3];
-        if (func_8012DEB8(a0, (s32)&p1, (s32)&p2) == 1) {
+        if (func_8012DEB8(a0, &p1, &p2) == 1) {
             D_80126B96 = 0x4004;
         }
     }
@@ -907,7 +907,7 @@ void func_80181704(s32 a0) {
         p1.vz = D_80197504[i + 1];
         p2.vx = D_80197504[i + 2];
         p2.vz = D_80197504[i + 3];
-        if (func_8012DEB8(a0, (s32)&p1, (s32)&p2) == 1) {
+        if (func_8012DEB8(a0, &p1, &p2) == 1) {
             D_80126B96 = 0x4004;
         }
     }
@@ -2638,8 +2638,8 @@ void func_80184BC8(s32 a0)
 
 void func_80184C24(s32 a0) {
 
-    extern s32 D_80199B44;
-    extern s32 D_80199B4C;
+    extern SVECTOR D_80199B44;
+    extern SVECTOR D_80199B4C;
     s32 val;
 
     if (func_80153BD8(a0) == 0) {
@@ -2652,7 +2652,7 @@ void func_80184C24(s32 a0) {
     }
 
     if ((((Unkstruct_801202A0 *)a0)->unk94 == 0xA) || (((Unkstruct_801202A0 *)a0)->unk94 == 0x1A)) {
-        if (func_8012DEB8(a0, (s32)&D_80199B44, (s32)&D_80199B4C) == 1) {
+        if (func_8012DEB8(a0, &D_80199B44, &D_80199B4C) == 1) {
             guess_RequestSound(0xCB2, 0);
             val = CAST_SIGN(u16, a0, 0x70) - 2;
             if ((u32)val < 2) {
@@ -2690,8 +2690,8 @@ void func_80184CFC(void *a0) {
 
 void func_80184D90(s32 a0) {
 
-    extern s32 D_80199B44;
-    extern s32 D_80199B4C;
+    extern SVECTOR D_80199B44;
+    extern SVECTOR D_80199B4C;
     u16 val;
 
     if (func_80153BD8(a0) == 0) {
@@ -2703,7 +2703,7 @@ void func_80184D90(s32 a0) {
     }
 
     if (((Unkstruct_801202A0 *)a0)->unk94 == 0x17) {
-        if (func_8012DEB8(a0, (s32)&D_80199B44, (s32)&D_80199B4C) == 1) {
+        if (func_8012DEB8(a0, &D_80199B44, &D_80199B4C) == 1) {
             guess_RequestSound(0xCB2, 0);
             val = CAST_SIGN(u16, a0, 0x70);
             if ((u16)(val - 2) < 2u) {
@@ -2731,7 +2731,7 @@ void func_80184E5C(s32 a0) {
     }
 
     if (((Unkstruct_801202A0 *)a0)->unk94 == 0xF) {
-        result = func_8012D5E4(a0, (s32)D_80199B54, (s32)D_80199B5C, 0x14);
+        result = func_8012D5E4(a0, D_80199B54, D_80199B5C, 0x14);
         if (result == 1) {
             guess_RequestSound(0xCB2, 0);
 
@@ -2786,12 +2786,12 @@ void func_80184FD0(s32 a0) {
 
 void func_80185030(s32 entity) {
 
-    extern u8 D_80199B44[];
-    extern u8 D_80199B4C[];
+    extern SVECTOR D_80199B44;
+    extern SVECTOR D_80199B4C;
 
     s32 result;
 
-    result = func_8012DEB8(entity, (s32)&D_80199B44, (s32)&D_80199B4C);
+    result = func_8012DEB8(entity, &D_80199B44, &D_80199B4C);
 
     if (result == 1) {
         D_80126B96 = 0x400F;
@@ -2825,12 +2825,12 @@ void func_801850D0(s32 a0) {
 
 void func_80185124(s32 a0) {
 
-    extern u8 D_80199B44[];
-    extern u8 D_80199B4C[];
+    extern SVECTOR D_80199B44;
+    extern SVECTOR D_80199B4C;
 
     s32 result;
 
-    result = func_8012DEB8(a0, (s32)&D_80199B44, (s32)&D_80199B4C);
+    result = func_8012DEB8(a0, &D_80199B44, &D_80199B4C);
 
     if (result == 1) {
         D_80126B96 = 0x400F;

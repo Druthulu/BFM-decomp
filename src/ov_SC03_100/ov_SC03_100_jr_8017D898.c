@@ -282,7 +282,7 @@ void func_8017F134(s32 a0) {
         p1.vz = D_801A000C[i + 1];
         p2.vx = D_801A000C[i + 2];
         p2.vz = D_801A000C[i + 3];
-        if (func_8012DEB8(a0, (s32)&p1, (s32)&p2) == 1) {
+        if (func_8012DEB8(a0, &p1, &p2) == 1) {
             D_80126B96 = 0x4004;
         }
     }
@@ -291,7 +291,7 @@ void func_8017F134(s32 a0) {
         p1.vz = D_801A0034[i + 1];
         p2.vx = D_801A0034[i + 2];
         p2.vz = D_801A0034[i + 3];
-        if (func_8012DEB8(a0, (s32)&p1, (s32)&p2) == 1) {
+        if (func_8012DEB8(a0, &p1, &p2) == 1) {
             D_80126B96 = 0x4004;
         }
     }
@@ -300,7 +300,7 @@ void func_8017F134(s32 a0) {
         p1.vz = D_801A005C[i + 1];
         p2.vx = D_801A005C[i + 2];
         p2.vz = D_801A005C[i + 3];
-        if (func_8012DEB8(a0, (s32)&p1, (s32)&p2) == 1) {
+        if (func_8012DEB8(a0, &p1, &p2) == 1) {
             D_80126B96 = 0x4004;
         }
     }
@@ -950,9 +950,9 @@ void func_80180D18(s32 a0) {
     s32 i;
     s32 sum;
     s32 v0;
-    u8 *base;
-    u8 *p0;
-    u8 *p1;
+    SVECTOR *base;
+    SVECTOR *p0;
+    SVECTOR *p1;
     s32 want;
     u16 setval;
 
@@ -975,10 +975,10 @@ void func_80180D18(s32 a0) {
     want = 1;
     setval = 0x4004;
     base = D_801A241C;
-    p1 = base + 8;
+    p1 = base + 1;
     p0 = base;
-    for (; i < 5; p1 += 8, i++, p0 += 8) {
-        if (func_8012D5E4(s2, (s32)p0, (s32)p1, 0x30) == want) {
+    for (; i < 5; p1++, i++, p0++) {
+        if (func_8012D5E4(s2, p0, p1, 0x30) == want) {
             D_80126B96 = setval;
         }
     }
@@ -2209,8 +2209,8 @@ void func_80182B54(s32 a0)
 
 void func_80182BB0(s32 a0) {
 
-    extern s32 D_801A478C;
-    extern s32 D_801A4794;
+    extern SVECTOR D_801A478C;
+    extern SVECTOR D_801A4794;
     s32 val;
 
     if (func_80153BD8(a0) == 0) {
@@ -2223,7 +2223,7 @@ void func_80182BB0(s32 a0) {
     }
 
     if ((((Unkstruct_801202A0 *)a0)->unk94 == 0xA) || (((Unkstruct_801202A0 *)a0)->unk94 == 0x1A)) {
-        if (func_8012DEB8(a0, (s32)&D_801A478C, (s32)&D_801A4794) == 1) {
+        if (func_8012DEB8(a0, &D_801A478C, &D_801A4794) == 1) {
             guess_RequestSound(0xCB2, 0);
             val = CAST_SIGN(u16, a0, 0x70) - 2;
             if ((u32)val < 2) {
@@ -2261,8 +2261,8 @@ void func_80182C88(void *a0) {
 
 void func_80182D1C(s32 a0) {
 
-    extern s32 D_801A478C;
-    extern s32 D_801A4794;
+    extern SVECTOR D_801A478C;
+    extern SVECTOR D_801A4794;
     u16 val;
 
     if (func_80153BD8(a0) == 0) {
@@ -2274,7 +2274,7 @@ void func_80182D1C(s32 a0) {
     }
 
     if (((Unkstruct_801202A0 *)a0)->unk94 == 0x17) {
-        if (func_8012DEB8(a0, (s32)&D_801A478C, (s32)&D_801A4794) == 1) {
+        if (func_8012DEB8(a0, &D_801A478C, &D_801A4794) == 1) {
             guess_RequestSound(0xCB2, 0);
             val = CAST_SIGN(u16, a0, 0x70);
             if ((u16)(val - 2) < 2u) {
@@ -2302,7 +2302,7 @@ void func_80182DE8(s32 a0) {
     }
 
     if (((Unkstruct_801202A0 *)a0)->unk94 == 0xF) {
-        result = func_8012D5E4(a0, (s32)D_801A479C, (s32)D_801A47A4, 0x14);
+        result = func_8012D5E4(a0, D_801A479C, D_801A47A4, 0x14);
         if (result == 1) {
             guess_RequestSound(0xCB2, 0);
 
@@ -2357,12 +2357,12 @@ void func_80182F5C(s32 a0) {
 
 void func_80182FBC(s32 entity) {
 
-    extern u8 D_801A478C[];
-    extern u8 D_801A4794[];
+    extern SVECTOR D_801A478C;
+    extern SVECTOR D_801A4794;
 
     s32 result;
 
-    result = func_8012DEB8(entity, (s32)&D_801A478C, (s32)&D_801A4794);
+    result = func_8012DEB8(entity, &D_801A478C, &D_801A4794);
 
     if (result == 1) {
         D_80126B96 = 0x400F;
@@ -2396,12 +2396,12 @@ void func_8018305C(s32 a0) {
 
 void func_801830B0(s32 a0) {
 
-    extern u8 D_801A478C[];
-    extern u8 D_801A4794[];
+    extern SVECTOR D_801A478C;
+    extern SVECTOR D_801A4794;
 
     s32 result;
 
-    result = func_8012DEB8(a0, (s32)&D_801A478C, (s32)&D_801A4794);
+    result = func_8012DEB8(a0, &D_801A478C, &D_801A4794);
 
     if (result == 1) {
         D_80126B96 = 0x400F;

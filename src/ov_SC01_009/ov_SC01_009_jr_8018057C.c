@@ -57,11 +57,9 @@ extern void func_80139A68(s32, s32);
 /* ---- globals ---- */
 extern u8 *D_801F32E8;
 
-#define H70(p)  (*(s16 *)((s32)(p) + 0x70))
-#define H108(p) (*(s16 *)((s32)(p) + 0x108))
 
 
-u8 *func_8018057C(void *arg0) {
+u8 *func_8018057C(Unkstruct_801202A0 *arg0) {
     Blk8018057C blk;
     int hnd;
     s16 idx;
@@ -75,7 +73,7 @@ u8 *func_8018057C(void *arg0) {
     /* NB: an `s16` switch subject is UN-widened by c_expand_start_case
      * (get_unwidened), so gcc does `lhu; addiu -1; sll; sra; sltiu` in HImode.
      * The target does `lh; addiu -1; sltiu` => the subject was already int. */
-    sel = H70(arg0);
+    sel = arg0->unk70;
 
     switch (sel) {
     case 1: /* .L801805C8 */
@@ -85,7 +83,7 @@ u8 *func_8018057C(void *arg0) {
         return D_801887EC;
 
     case 2: /* .L801805F4 */
-        if (H108(arg0) != 3) {
+        if (arg0->unk100.kSC05_001_8017E3E4.unk108 != 3) {
             if (func_801816FC(0x17) == 0) {
                 return D_801888E0;
             }
@@ -96,7 +94,7 @@ u8 *func_8018057C(void *arg0) {
                     return D_80188954;
                 }
             }
-            func_80181724(H70(arg0), 4);
+            func_80181724(arg0->unk70, 4);
             func_800D0FE0(hnd);
             guess_SetGameFlag(0x83, 1);
             D_801F32E8 = D_801EDB10;
@@ -116,8 +114,8 @@ u8 *func_8018057C(void *arg0) {
         return D_801EE730[idx];
 
     case 8: /* .L80180720 */
-        if (H108(arg0) != 2) {
-            func_80181724(H70(arg0), 3);
+        if (arg0->unk100.kSC05_001_8017E3E4.unk108 != 2) {
+            func_80181724(arg0->unk70, 3);
             guess_SetGameFlag(0x82, 1);
             D_801ED8D8 = D_80188EA0;
             D_801F32E8 = D_801EDEE0;
@@ -184,8 +182,8 @@ u8 *func_8018057C(void *arg0) {
             }
             return D_80189B88;
         }
-        if (H108(arg0) < 2) {
-            func_80181724(H70(arg0), 3);
+        if (arg0->unk100.kSC05_001_8017E3E4.unk108 < 2) {
+            func_80181724(arg0->unk70, 3);
             guess_SetGameFlag(0x85, 1);
             D_801F32E8 = D_801EDFF8;
             return D_80189BC0;
@@ -207,7 +205,7 @@ u8 *func_8018057C(void *arg0) {
         }
         if (g < 0x2F8) {
             if (g < 0x2EE) {
-                func_80181724(H70(arg0), 3);
+                func_80181724(arg0->unk70, 3);
                 func_80181688();
             }
             D_801F32E8 = D_801EE0A0;
@@ -221,7 +219,7 @@ u8 *func_8018057C(void *arg0) {
         }
         if (g < 0x2F8) {
             if (g < 0x2EE) {
-                func_80181724(H70(arg0), 3);
+                func_80181724(arg0->unk70, 3);
                 func_80181688();
             }
             D_801F32E8 = D_801EE0C0;
@@ -235,7 +233,7 @@ u8 *func_8018057C(void *arg0) {
         }
         if (g < 0x2F8) {
             if (g < 0x2EE) {
-                func_80181724(H70(arg0), 3);
+                func_80181724(arg0->unk70, 3);
                 func_80181688();
             }
             D_801F32E8 = D_801EE0E0;
@@ -257,7 +255,7 @@ u8 *func_8018057C(void *arg0) {
             return D_8018A1F0;
         }
         if (g < 0x294) {
-            func_80181724(H70(arg0), 3);
+            func_80181724(arg0->unk70, 3);
             func_80181600();
             return D_8018A254;
         }
@@ -268,7 +266,7 @@ u8 *func_8018057C(void *arg0) {
             return D_8018A680;
         }
         if (g < 0x294) {
-            func_80181724(H70(arg0), 3);
+            func_80181724(arg0->unk70, 3);
             func_80181600();
             return D_8018A6F4;
         }
@@ -279,26 +277,26 @@ u8 *func_8018057C(void *arg0) {
             return D_8018BA84;
         }
         if (g < 0x294) {
-            func_80181724(H70(arg0), 3);
+            func_80181724(arg0->unk70, 3);
             func_80181600();
             return D_8018BB38;
         }
         return D_8018BBB0;
 
     case 15: /* .L80180CCC */
-        switch (H108(arg0)) {
+        switch (arg0->unk100.kSC05_001_8017E3E4.unk108) {
         case 1:
             if (func_801816FC(0x16) == 0) {
                 return D_8018A32C;
             }
-            func_80181724(H70(arg0), 0x25);
+            func_80181724(arg0->unk70, 0x25);
             func_80181724(0x15, 0x25);
             return D_8018A418;
         case 2:
             if (func_801816FC(0x1E) == 0) {
                 return D_8018A4D4;
             }
-            func_80181724(H70(arg0), 4);
+            func_80181724(arg0->unk70, 4);
             func_80181724(0x15, 4);
             guess_SetGameFlag(0x9B, 1);
         case 3:
@@ -307,19 +305,19 @@ u8 *func_8018057C(void *arg0) {
         return D_8018A480;
 
     case 21: /* .L80180DBC */
-        switch (H108(arg0)) {
+        switch (arg0->unk100.kSC05_001_8017E3E4.unk108) {
         case 1:
             if (func_801816FC(0x10) == 0) {
                 return D_8018B040;
             }
-            func_80181724(H70(arg0), 0x25);
+            func_80181724(arg0->unk70, 0x25);
             func_80181724(0xF, 0x25);
             return D_8018B0E4;
         case 2:
             if (func_801816FC(0x1E) == 0) {
                 return D_8018B190;
             }
-            func_80181724(H70(arg0), 4);
+            func_80181724(arg0->unk70, 4);
             func_80181724(0xF, 4);
             guess_SetGameFlag(0x9B, 1);
         case 3:
@@ -334,7 +332,7 @@ u8 *func_8018057C(void *arg0) {
         return D_8018BF44;
 
     case 18: /* .L80180ED8 */
-        switch (H108(arg0)) {
+        switch (arg0->unk100.kSC05_001_8017E3E4.unk108) {
         case 1:
             hnd = func_800D0F8C(0x28);
             if (hnd == 0) {
@@ -344,12 +342,12 @@ u8 *func_8018057C(void *arg0) {
             D_801F32E8 = D_801EE118;
             return D_8018A870;
         case 2:
-            func_80181724(H70(arg0), 5);
+            func_80181724(arg0->unk70, 5);
             guess_SetGameFlag(0x1B, 1);
             D_801F32E8 = D_801EE180;
             return D_8018A9E0;
         case 3:
-            func_80181724(H70(arg0), 5);
+            func_80181724(arg0->unk70, 5);
             guess_SetGameFlag(0x1C, 1);
             D_801F32E8 = D_801EE1A8;
             return D_8018AAFC;
@@ -372,21 +370,21 @@ u8 *func_8018057C(void *arg0) {
         return D_8018AC78;
 
     case 20: /* .L80181070 */
-        if (H108(arg0) < 2) {
+        if (arg0->unk100.kSC05_001_8017E3E4.unk108 < 2) {
             guess_SetGameFlag(0x86, 1);
-            func_80181724(H70(arg0), 3);
+            func_80181724(arg0->unk70, 3);
             D_801F32E8 = D_801EE1F0;
             return D_8018AD8C;
         }
         return D_8018AF74;
 
     case 35: /* .L801810C8 */
-        if (H108(arg0) < 2) {
+        if (arg0->unk100.kSC05_001_8017E3E4.unk108 < 2) {
             if ((u8)guess_TestGameFlag(0x85) == 0) {
                 return D_8018CA0C;
             }
             guess_SetGameFlag(0x87, 1);
-            func_80181724(H70(arg0), 3);
+            func_80181724(arg0->unk70, 3);
             D_801F32E8 = D_801EE418;
             return D_8018C78C;
         }
@@ -400,8 +398,8 @@ u8 *func_8018057C(void *arg0) {
         return D_8018B320;
 
     case 31: /* .L80181188 */
-        if (H108(arg0) < 2) {
-            func_80181724(H70(arg0), 3);
+        if (arg0->unk100.kSC05_001_8017E3E4.unk108 < 2) {
+            func_80181724(arg0->unk70, 3);
             return D_8018C360;
         }
         return D_8018C434;
@@ -411,15 +409,15 @@ u8 *func_8018057C(void *arg0) {
         return D_8018CAF8;
 
     case 39: /* .L801811E8 */
-        if (H108(arg0) < 2) {
-            func_80181724(H70(arg0), 3);
+        if (arg0->unk100.kSC05_001_8017E3E4.unk108 < 2) {
+            func_80181724(arg0->unk70, 3);
             return D_8018D1E8;
         }
         return D_8018D26C;
 
     case 25: /* .L80181228 */
-        if (H108(arg0) < 2) {
-            func_80181724(H70(arg0), 3);
+        if (arg0->unk100.kSC05_001_8017E3E4.unk108 < 2) {
+            func_80181724(arg0->unk70, 3);
             D_801F32E8 = D_801EE280;
             return D_8018B834;
         }
@@ -430,20 +428,20 @@ u8 *func_8018057C(void *arg0) {
         return D_8018CF84;
 
     case 32: /* .L80181298 */
-        if (H108(arg0) < 2) {
+        if (arg0->unk100.kSC05_001_8017E3E4.unk108 < 2) {
             t = func_801816FC(0x10);
             if (t < 3 || t > 0xF) {
                 return D_8018C4B8;
             }
-            func_80181724(H70(arg0), 3);
+            func_80181724(arg0->unk70, 3);
             return D_8018C55C;
         }
         return D_8018C620;
 
     case 37: /* .L80181304 */
-        if (H108(arg0) < 2) {
+        if (arg0->unk100.kSC05_001_8017E3E4.unk108 < 2) {
             guess_SetGameFlag(0x89, 1);
-            func_80181724(H70(arg0), 3);
+            func_80181724(arg0->unk70, 3);
             D_801F32E8 = D_801EE580;
             return D_8018CC20;
         }
@@ -488,7 +486,7 @@ void func_8018144C(Unkstruct_801202A0 *a0) {
             a0->unk14.val = 0xFFE80000;
             a0->unk44.w.unk48 = 0x16000;
         } else if (v1 == 0x1A) {
-            func_8012B200((u8 *)a0);
+            func_8012B200(a0);
             a0->unk10.val = 0x30000;
             a0->unk14.val = 0xFFFE0000;
         } else if (v1 == 0x24) {
@@ -508,7 +506,7 @@ void func_8018144C(Unkstruct_801202A0 *a0) {
             }
             if (a0->unk4.i.hi.s >= 0x71) {
                 a0->unk4.i.hi.u = 0x70;
-                func_8012B200((u8 *)a0);
+                func_8012B200(a0);
                 a0->unk100.kSC01_009_8018144C.unk104 = 0;
             }
         }
@@ -523,7 +521,7 @@ void func_8018144C(Unkstruct_801202A0 *a0) {
             if (a0->unkC.i.hi.s < 0x101) {
                 a0->unk8.i.hi.s = -0xB2;
                 a0->unkC.i.hi.u = 0x100;
-                func_8012B200((u8 *)a0);
+                func_8012B200(a0);
                 a0->unk100.kSC01_009_8018144C.unk104 = 0;
             }
         }
@@ -1086,7 +1084,7 @@ void func_80182634(Unkstruct_801202A0 *arg0) {
                 blk.unkE.s = cnt + 1;
                 blk.unk10 = 0;
                 blk.unk4.s = 0x188;
-                v0 = (Unkstruct_801202A0 *)func_8012C51C(&blk, arg0);
+                v0 = func_8012C51C(&blk, arg0);
                 if (v0 != 0) {
                     v0->unk64 = arg0->unk64;
                 }

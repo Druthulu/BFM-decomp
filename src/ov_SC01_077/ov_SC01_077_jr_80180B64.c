@@ -63,8 +63,8 @@ void func_80180B64(Unkstruct_801202A0 *param_1)
     param_1->unk2 = 1;
     param_1->unk34 = 0;
     param_1->unk1C = (rand() & 0x1f) + 0x46;
-    param_1->unkE0.i.lo = 0;
-    param_1->unkE0.i.hi = param_1->unk20.m->head.unk10.m.vy;
+    param_1->unkDC.w.unkE0.i.lo = 0;
+    param_1->unkDC.w.unkE0.i.hi = param_1->unk20.m->head.unk10.m.vy;
     switch ((s32)((u32)(u16)param_1->unk70 << 0x10) >> 0x18) {
     case 0:
     case 1:
@@ -72,7 +72,7 @@ void func_80180B64(Unkstruct_801202A0 *param_1)
     case 3:
     case 7:
         if ((u16)param_1->unkFE.h & 2) {
-            param_1->unkE0.i.hi = 0;
+            param_1->unkDC.w.unkE0.i.hi = 0;
         }
         goto L_default;
     case 5:
@@ -94,8 +94,8 @@ void func_80180B64(Unkstruct_801202A0 *param_1)
     param_1->unk34 = 3;
     {
         u16 tmp = param_1->unk20.m->head.unk10.m.vy;
-        param_1->unkE0.i.lo = 0;
-        param_1->unkE0.i.hi = (tmp + 0x800) & 0xfff;
+        param_1->unkDC.w.unkE0.i.lo = 0;
+        param_1->unkDC.w.unkE0.i.hi = (tmp + 0x800) & 0xfff;
     }
     CAST_WIDTH(u16, (u8 *)param_1, 0xe4) = (rand() & 0x1f) + 0x1e;
     param_1->unk1C = 0x16;
@@ -117,8 +117,8 @@ void func_80180C90(Unkstruct_801202A0 *param_1)
         param_1->unk2 = 1;
         param_1->unk34 = 0;
         param_1->unk1C = (rand() & 0x1f) + 0x46;
-        param_1->unkE0.i.lo = 0;
-        param_1->unkE0.i.hi = param_1->unk20.m->head.unk10.m.vy;
+        param_1->unkDC.w.unkE0.i.lo = 0;
+        param_1->unkDC.w.unkE0.i.hi = param_1->unk20.m->head.unk10.m.vy;
         switch ((s32)((u32)(u16)param_1->unk70 << 0x10) >> 0x18) {
         case 0:
         case 1:
@@ -126,7 +126,7 @@ void func_80180C90(Unkstruct_801202A0 *param_1)
         case 3:
         case 7:
             if ((u16)param_1->unkFE.h & 2) {
-                param_1->unkE0.i.hi = 0;
+                param_1->unkDC.w.unkE0.i.hi = 0;
             }
             goto L_defA;
         case 5:
@@ -156,8 +156,8 @@ void func_80180C90(Unkstruct_801202A0 *param_1)
         param_1->unk2 = 1;
         param_1->unk34 = 0;
         param_1->unk1C = (rand() & 0x1f) + 0x46;
-        param_1->unkE0.i.lo = 0;
-        param_1->unkE0.i.hi = param_1->unk20.m->head.unk10.m.vy;
+        param_1->unkDC.w.unkE0.i.lo = 0;
+        param_1->unkDC.w.unkE0.i.hi = param_1->unk20.m->head.unk10.m.vy;
         switch ((s32)((u32)(u16)param_1->unk70 << 0x10) >> 0x18) {
         case 0:
         case 1:
@@ -165,7 +165,7 @@ void func_80180C90(Unkstruct_801202A0 *param_1)
         case 3:
         case 7:
             if ((u16)param_1->unkFE.h & 2) {
-                param_1->unkE0.i.hi = 0;
+                param_1->unkDC.w.unkE0.i.hi = 0;
             }
             goto L_defB;
         case 5:
@@ -191,8 +191,8 @@ void func_80180C90(Unkstruct_801202A0 *param_1)
                  0xfff) +
                 r;
     }
-    param_1->unkE0.i.hi = angle;
-    param_1->unkE0.i.lo = 0;
+    param_1->unkDC.w.unkE0.i.hi = angle;
+    param_1->unkDC.w.unkE0.i.lo = 0;
     CAST_WIDTH(u16, (u8 *)param_1, 0xe4) = (rand() & 0x1f) + 0x1e;
     param_1->unk1C = 0x10;
 }
@@ -202,11 +202,11 @@ s32 func_80180F10(Unkstruct_801202A0 *param_1, s32 param_2) {
     s32 iVar1;
     s32 iVar2;
     if ((s32)((u32)(u16)param_1->unk70 << 0x10) >> 0x18 == 4) {
-        iVar1 = ((s32 (*)(s32, void *))func_80013478)((u8 *)param_1 + 4, &D_8018AACC);
+        iVar1 = func_80013478(&param_1->unk4, (SVECTOR *)&D_8018AACC);
         if (param_2 == 1) {
             iVar2 = ratan2((s32)param_1->unkC.i.hi.s - (s32)D_8018AAD0,
                            (s32)D_8018AACC - (s32)param_1->unk4.i.hi.s);
-            if ((((u32)iVar2 - 0x400U) & 0xfff) - 0x381 < 0xff && 0x2df < (*(s16 *)&guess_g_PlayerPosX) &&
+            if ((((u32)iVar2 - 0x400U) & 0xfff) - 0x381 < 0xff && 0x2df < (s16)guess_g_PlayerPosX &&
                 0x3c100 < iVar1) { return 1; }
         }
         if (local_20[param_2] < iVar1 && param_1->extC.kSC01_077_80183834.unkE8 < iVar1) {

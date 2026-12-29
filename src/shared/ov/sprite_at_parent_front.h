@@ -21,7 +21,7 @@ void SHARED_FN(Unkstruct_8011D030 *a0) {
         a0->unkC.i.hi.s = a0->unkC.i.hi.u + vec.vz;
         guess_CopyVec3HighHalves(pos, &vec);
         func_8012EF70(&vec, &vec);
-        func_80015954((s32)&vec, (s32)pos);
+        func_80015954(&vec, &pos->val);
         func_8001CB00(spr, engData_80194C8C, 0x280, 0x100);
         spr->head.unk24.b.unk27.u = 0x80;
         spr->head.unk2C.s = a0->unkC.i.hi.u;

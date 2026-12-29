@@ -1,0 +1,62 @@
+Header: extern SVECTOR D_801B4518[]; D_801B451A and D_801B451C go. Judged NEW: linked bytes the same, the relocations against D_801B451A/1C sit on D_801B4518 +2/+4. Rows of 8 bytes, the fourth halfword is 0.
+--- a/src/ov_SC02_027/ov_SC02_027_jr_8017D898.c
++++ b/src/ov_SC02_027/ov_SC02_027_jr_8017D898.c
+@@ -4467,23 +4467,23 @@
+         if (v1->unk20.m->head.unk10.m.vy != 0) {
+             idx = a0->unk70;
+             a0->unk4.i.hi.u = a0->unk4.i.hi.u -
+-                D_801B4518[idx][0];
++                D_801B4518[idx].vx;
+             idx = a0->unk70;
+             a0->unk8.i.hi.u = a0->unk8.i.hi.u +
+-                D_801B451A[idx][0];
++                D_801B4518[idx].vy;
+             idx = a0->unk70;
+             a0->unkC.i.hi.u = a0->unkC.i.hi.u -
+-                D_801B451C[idx][0];
++                D_801B4518[idx].vz;
+         } else {
+             idx = a0->unk70;
+             a0->unk4.i.hi.u = a0->unk4.i.hi.u +
+-                D_801B4518[idx][0];
++                D_801B4518[idx].vx;
+             idx = a0->unk70;
+             a0->unk8.i.hi.u = a0->unk8.i.hi.u +
+-                D_801B451A[idx][0];
++                D_801B4518[idx].vy;
+             idx = a0->unk70;
+             a0->unkC.i.hi.u = a0->unkC.i.hi.u +
+-                D_801B451C[idx][0];
++                D_801B4518[idx].vz;
+         }
+ 
+         a0->unk20.m->head.unk10.m.vy =
+@@ -4501,22 +4501,22 @@
+ 
+     if (v1->unk20.m->head.unk10.m.vy != 0) {
+         s0->unk4.i.hi.s = v1->unk4.i.hi.u -
+-            D_801B4518[s0->unk70][0];
++            D_801B4518[s0->unk70].vx;
+ 
+         s0->unk8.i.hi.s = s0->unk64->unk8.i.hi.u +
+-            D_801B451A[s0->unk70][0];
++            D_801B4518[s0->unk70].vy;
+ 
+         s0->unkC.i.hi.s = s0->unk64->unkC.i.hi.u -
+-            D_801B451C[s0->unk70][0];
++            D_801B4518[s0->unk70].vz;
+     } else {
+         s0->unk4.i.hi.s = v1->unk4.i.hi.u +
+-            D_801B4518[s0->unk70][0];
++            D_801B4518[s0->unk70].vx;
+ 
+         s0->unk8.i.hi.s = s0->unk64->unk8.i.hi.u +
+-            D_801B451A[s0->unk70][0];
++            D_801B4518[s0->unk70].vy;
+ 
+         s0->unkC.i.hi.s = s0->unk64->unkC.i.hi.u +
+-            D_801B451C[s0->unk70][0];
++            D_801B4518[s0->unk70].vz;
+     }
+ 
+     a0v = (s0->unk100.kSC02_027_801877E4.unk102 + (u16)s0->unkFE.h) & 0xFFF;

@@ -395,7 +395,7 @@ void func_80182E4C(s32 a0) {
         p1.vz = D_801A3B58[i + 1];
         p2.vx = D_801A3B58[i + 2];
         p2.vz = D_801A3B58[i + 3];
-        if (func_8012DEB8(a0, (s32)&p1, (s32)&p2) == 1) {
+        if (func_8012DEB8(a0, &p1, &p2) == 1) {
             D_80126B96 = 0x4004;
         }
     }
@@ -404,7 +404,7 @@ void func_80182E4C(s32 a0) {
         p1.vz = D_801A3B80[i + 1];
         p2.vx = D_801A3B80[i + 2];
         p2.vz = D_801A3B80[i + 3];
-        if (func_8012DEB8(a0, (s32)&p1, (s32)&p2) == 1) {
+        if (func_8012DEB8(a0, &p1, &p2) == 1) {
             D_80126B96 = 0x4004;
         }
     }
@@ -413,7 +413,7 @@ void func_80182E4C(s32 a0) {
         p1.vz = D_801A3BA8[i + 1];
         p2.vx = D_801A3BA8[i + 2];
         p2.vz = D_801A3BA8[i + 3];
-        if (func_8012DEB8(a0, (s32)&p1, (s32)&p2) == 1) {
+        if (func_8012DEB8(a0, &p1, &p2) == 1) {
             D_80126B96 = 0x4004;
         }
     }

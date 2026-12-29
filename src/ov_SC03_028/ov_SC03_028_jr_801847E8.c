@@ -17,7 +17,7 @@ void func_801847E8(s32 param_1)
         ((Unkstruct_801202A0 *)param_1)->unkDC.val ^= 1;
         break;
     case 2:
-        ((Unkstruct_801202A0 *)param_1)->unkE0.val ^= 1;
+        ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val ^= 1;
         break;
     case 3:
         ((Unkstruct_801202A0 *)param_1)->extC.kSC03_028_80184A40.unkE4 ^= 1;
@@ -52,7 +52,7 @@ void func_801847E8(s32 param_1)
         v0 = 8;
     set_all:
         ((Unkstruct_801202A0 *)param_1)->unkDC.val = v0;
-        ((Unkstruct_801202A0 *)param_1)->unkE0.val = v0;
+        ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val = v0;
         ((Unkstruct_801202A0 *)param_1)->extC.kSC03_028_80184A40.unkE4 = v0;
         ((Unkstruct_801202A0 *)param_1)->extC.kSC03_028_80184A40.unkE8 = v0;
         break;

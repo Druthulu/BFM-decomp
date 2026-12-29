@@ -10,25 +10,25 @@ s32 SHARED_FN(s32 a0, Unkstruct_8017F14C *a1) {
     p2.vz = a1->unkE;
     p1.vx = p2.vx = a1->unk4;
     p1.vy = p2.vy = (s16)a1->unk8 >> 1;
-    if (func_8012DEB8(a0, (s32)&p1, (s32)&p2)) {
+    if (func_8012DEB8(a0, &p1, &p2)) {
         result = 1;
         goto save;
     }
 
     p1.vy = p2.vy = (s16)a1->unkA >> 1;
-    if (func_8012DEB8(a0, (s32)&p1, (s32)&p2)) {
+    if (func_8012DEB8(a0, &p1, &p2)) {
         result = 1;
         goto save;
     }
 
     p1.vx = p2.vx = a1->unk6;
-    if (func_8012DEB8(a0, (s32)&p1, (s32)&p2)) {
+    if (func_8012DEB8(a0, &p1, &p2)) {
         result = 1;
         goto save;
     }
 
     p1.vy = p2.vy = (s16)a1->unk8 >> 1;
-    result = func_8012DEB8(a0, (s32)&p1, (s32)&p2) != 0;
+    result = func_8012DEB8(a0, &p1, &p2) != 0;
 
 save:
     return result;

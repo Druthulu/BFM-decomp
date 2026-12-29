@@ -275,40 +275,28 @@ typedef D_87298 Rec801466F0;
 typedef PrimTag PTag_801833F0;
 
 /* --- lift_types.py fleet lift --- */
-typedef Unkstruct_8017D2A4 Hd4a4;
-typedef Unkstruct_8017D2A4 Hd4a4_8017D47C;
-typedef Unkstruct_8017D2A4 Hd4a4_8017D5DC;
-typedef Unkstruct_8017D2A4 Hd4a4_8017DC48;
 typedef struct packed_word PW8017C290;
 typedef struct packed_word PW8017E72C;
 typedef struct Rot1CDC Ang2_8012B77C_80187180;
-typedef CVECTOR B4_80181970;
 typedef CVECTOR B4_80181ABC;
 typedef CVECTOR B4_8018201C;
-typedef CVECTOR B4_80183AF8;
 typedef CVECTOR B4_80183F3C;
-typedef CVECTOR B4_80184774;
 typedef CVECTOR B4_80185458;
 typedef CVECTOR B4_8018570C;
 typedef CVECTOR B4_80185C00;
 typedef CVECTOR B4_80186938;
-typedef CVECTOR B4_8018A8E8;
 typedef CVECTOR B4_8018E1F0;
 typedef CVECTOR B4_8018EDB0;
 typedef CVECTOR B4_8018F060;
 typedef Unkstruct_8013B83C B8_8018EDB0;
 typedef H16 Bidx_8018B23C;
-typedef H16 Bidx_8018B23C_8018234C;
 typedef H16 Bidx_8018B23C_80182498;
 typedef H16 Bidx_8018B23C_801829F8;
-typedef H16 Bidx_8018B23C_801844D4;
 typedef H16 Bidx_8018B23C_80184918;
-typedef H16 Bidx_8018B23C_80185150;
 typedef H16 Bidx_8018B23C_80185E34;
 typedef H16 Bidx_8018B23C_801860E8;
 typedef H16 Bidx_8018B23C_801865DC;
 typedef H16 Bidx_8018B23C_80187314;
-typedef H16 Bidx_8018B23C_8018B2C4;
 typedef H16 Bidx_8018B23C_8018EBCC;
 typedef struct Vec Blk12_801854C4_80181830;
 typedef struct Vec Blk12_801854C4_80181CA0;
@@ -321,17 +309,14 @@ typedef struct Vec Blk12_801854C4_80187F84;
 typedef MATRIX Blk20_8018AF88;
 typedef MATRIX Blk20_8018AF88_80186160;
 typedef MATRIX Blk32_8018AA98;
-typedef MATRIX Blk32_8018AA98_80181BA8;
 typedef MATRIX Blk32_8018AA98_80181CF4;
 typedef MATRIX Blk32_8018AA98_80182254;
 typedef MATRIX Blk32_8018AA98_80183D30;
 typedef MATRIX Blk32_8018AA98_80184174;
-typedef MATRIX Blk32_8018AA98_801849AC;
 typedef MATRIX Blk32_8018AA98_80185690;
 typedef MATRIX Blk32_8018AA98_80185944;
 typedef MATRIX Blk32_8018AA98_80185E38;
 typedef MATRIX Blk32_8018AA98_80186B70;
-typedef MATRIX Blk32_8018AA98_8018AB20;
 typedef MATRIX Blk32_8018AA98_8018E428;
 typedef CVECTOR Blk4_8018CE04;
 typedef SVECTOR Blk8_80126940_8017D130;
@@ -490,31 +475,23 @@ typedef PrimTag PTag_8018478C;
 typedef PrimTag PTag_80188C04;
 typedef PrimTag PTag_8018B028;
 typedef PrimTag PTag_8018B23C;
-typedef PrimTag PTag_8018B23C_8018234C;
 typedef PrimTag PTag_8018B23C_80182498;
 typedef PrimTag PTag_8018B23C_801829F8;
-typedef PrimTag PTag_8018B23C_801844D4;
 typedef PrimTag PTag_8018B23C_80184918;
-typedef PrimTag PTag_8018B23C_80185150;
 typedef PrimTag PTag_8018B23C_80185E34;
 typedef PrimTag PTag_8018B23C_801860E8;
 typedef PrimTag PTag_8018B23C_801865DC;
 typedef PrimTag PTag_8018B23C_80187314;
-typedef PrimTag PTag_8018B23C_8018B2C4;
 typedef PrimTag PTag_8018B23C_8018EBCC;
 typedef PrimTag PTag_8018BCD4;
 typedef PrimTag PTag_8018BED0;
-typedef P P_801820E0;
 typedef P P_8018222C;
 typedef P P_8018278C;
-typedef P P_80184268;
 typedef P P_801846AC;
-typedef P P_80184EE4;
 typedef P P_80185BC8;
 typedef P P_80185E7C;
 typedef P P_80186370;
 typedef P P_801870A8;
-typedef P P_8018B058;
 typedef P P_8018E960;
 typedef Part Part35C;
 typedef Part Part_8017CDF0;
@@ -579,29 +556,21 @@ typedef struct Rec_8018A550 {
     struct Poly12Obj *fC;      /* 0x0C */
 } Rec_8018A550;
 typedef Rec_8018A550 Rec_8018A550_801878A8;
-typedef SVECTOR Rec_8018A6A4_801817B4;
 typedef SVECTOR Rec_8018A6A4_80181900;
 typedef SVECTOR Rec_8018A6A4_80181E60;
-typedef SVECTOR Rec_8018A6A4_8018393C;
 typedef SVECTOR Rec_8018A6A4_80183D80;
-typedef SVECTOR Rec_8018A6A4_801845B8;
 typedef SVECTOR Rec_8018A6A4_8018529C;
 typedef SVECTOR Rec_8018A6A4_80185550;
 typedef SVECTOR Rec_8018A6A4_80185A44;
 typedef SVECTOR Rec_8018A6A4_8018677C;
-typedef SVECTOR Rec_8018A6A4_8018A72C;
 typedef SVECTOR Rec_8018A6A4_8018E034;
-typedef Rec_8018B23C Rec_8018B23C_8018234C;
 typedef Rec_8018B23C Rec_8018B23C_80182498;
 typedef Rec_8018B23C Rec_8018B23C_801829F8;
-typedef Rec_8018B23C Rec_8018B23C_801844D4;
 typedef Rec_8018B23C Rec_8018B23C_80184918;
-typedef Rec_8018B23C Rec_8018B23C_80185150;
 typedef Rec_8018B23C Rec_8018B23C_80185E34;
 typedef Rec_8018B23C Rec_8018B23C_801860E8;
 typedef Rec_8018B23C Rec_8018B23C_801865DC;
 typedef Rec_8018B23C Rec_8018B23C_80187314;
-typedef Rec_8018B23C Rec_8018B23C_8018B2C4;
 typedef Rec_8018B23C Rec_8018B23C_8018EBCC;
 typedef SVECTOR SV4_L_8017C294;
 typedef SVECTOR SVECTOR2_8017CDF0;
@@ -695,14 +664,11 @@ typedef SVECTOR V4_8017FD58_80184A50;
 typedef SVECTOR V4_8017FD58_801863B0;
 typedef CVECTOR V4_80182004;
 typedef CVECTOR V4_80182564;
-typedef CVECTOR V4_80184040;
 typedef CVECTOR V4_80184484;
-typedef CVECTOR V4_80184CBC;
 typedef CVECTOR V4_801859A0;
 typedef CVECTOR V4_80185C54;
 typedef CVECTOR V4_80186148;
 typedef CVECTOR V4_80186E80;
-typedef CVECTOR V4_8018AE30;
 typedef CVECTOR V4_8018E738;
 typedef SVECTOR V8_801806D8;
 typedef SVECTOR V8_80180A8C;
@@ -763,6 +729,7 @@ typedef SVECTOR V8_8018A728;
 typedef SVECTOR Vec8_8017E0B4;
 typedef M8_801312D0 Vec8_80180F98;
 typedef M8_801312D0 Vec8_80182FD4;
+typedef struct { DVECTOR pt[13]; s32 otz[6]; } Unkstruct_801833F0; /* size = 0x4C: a projected 12-point shape: centre and 12 screen points, one depth per quad (func_80182FD4 fills it, func_801833F0 draws it; T24.r3) */
 typedef M8_801312D0 Vec8_80184370;
 typedef M8_801312D0 Vec8_801887E8;
 typedef M8_801312D0 Vec8_8018AC0C;
@@ -776,18 +743,6 @@ typedef Part XPart;
 typedef Blk12 XPrim;
 typedef SVECTOR XSV2;
 
-/* ---- guess_DrawGaugeBar (the P30 S6 giant, 198 ins x 138) -----------------------------------------
- * Lifted from ov_SC01_077.c:2742-2748 so the exemplar's matched body can PROPAGATE. Without them
- * every sibling failed with `parse error before '*'` on the definition line — a 0/137 sweep that
- * looks like a codegen wall and is really a missing type.
- * WHY THE CARRY DID NOT COVER IT: family_remap's `_carry_macros` carries file-scope #defines, but
- * (a) it does not carry TYPEDEFS at all, and (b) it is not TRANSITIVE — it brought addPrim_1412A8
- * and stopped, though that macro calls setaddr/getaddr, and getaddr casts to PTag_1412A8.
- * Types and macros emit no code, so this is byte-neutral; R22-gated like every fleet-shared edit. */
-typedef PrimTag PTag_1412A8;
-#define OT_1412A8            ((u32 *)aFrontOrderingTables[*(volatile u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org)
-#define getaddr_1412A8(t)    (((PTag_1412A8 *)(t))->b.addr)
-#define setaddr_1412A8(t, v) (((PTag_1412A8 *)(t))->b.addr = (u32)(v))
 
 
 /* --- lift_types.py fleet lift --- */
@@ -854,7 +809,6 @@ typedef MATRIX Blk32_8017F76C_80186D9C;
 typedef MATRIX Blk32_8017F76C_80187780;
 typedef MATRIX Blk32_80180770;
 typedef MATRIX Blk32_80180908;
-typedef struct { s32 a[14]; } Blk38;
 typedef CVECTOR Blk4_8017EBCC;
 typedef CVECTOR Blk4_8017FE90;
 typedef CVECTOR Blk4_801800E0;
@@ -867,7 +821,6 @@ typedef CVECTOR Blk4_80191320;
 typedef CVECTOR Blk4_80191320_8018D05C;
 typedef struct packed_word Blk4_fc; /* T18.c19: was W_8016BFD0 (char b[4], folded onto packed_word) */
 typedef struct S8012C658 Blk8018057C;
-typedef SVECTOR Blk8U;
 typedef SVECTOR Blk8_80126940_8017D168;
 typedef SVECTOR Blk8_80126940_8017D1AC;
 typedef SVECTOR Blk8_80126940_8017D348;
@@ -911,7 +864,6 @@ typedef SVECTOR Blk8_8018453C;
 typedef Unkstruct_8013B83C Blk8_80191320_80191070;
 typedef SVECTOR Blk8_dc3c;
 typedef SVECTOR Blk8_dd58;
-typedef Unkstruct_80126948 Blk_0xA4;
 typedef Blk8_80133CD4 Blob8_8018B058;
 typedef BlockData Block8_80181600;
 typedef BlockData Block8_80184C74;
@@ -959,7 +911,6 @@ typedef DVECTOR DV_8017EF94;
 typedef DVECTOR DV_80180B3C;
 typedef DVECTOR DVec_59F4;
 typedef DVECTOR DVec_80180894;
-typedef DVECTOR DVec_80184138;
 typedef Elem52_801B5094 D_80195D74_Entry;
 /* T20.c15: typedef DRM E8_8018E450 dropped (scalar: same u32 TMD-list pairs as Pair8) */
 typedef struct Vec Elem_8018F086;
@@ -1096,16 +1047,14 @@ typedef struct {
 } Obj_80189244;
 typedef MATRIX Oct_801852BC;
 typedef struct { u16 xy[2]; s32 sp1c; s32 flag; } Out_8017EC34;
-typedef PrimTag PTAG_85910;
 typedef PrimTag PTag_8017FD50;
 typedef PrimTag PTag_80180B3C;
-typedef PrimTag PTag_80181E04;
+typedef struct { u32 tag; u32 tpage; u8 r0, g0, b0, code; s16 x0, y0; u8 r1, g1, b1, p1; s16 x1, y1; } PktTpLineG2_80181E04; /* size = 0x18: DR_TPAGE word + LINE_G2 */
 typedef PrimTag PTag_801843D8;
 typedef PrimTag PTag_S40_8018B238;
 typedef PrimTag PTag_S40_8018B238_80187EA0;
 typedef PrimTag PTag_S40_8018B238_80188478;
 typedef PrimTag PTag_S40_8018B238_80188778;
-typedef PrimTag P_TAG_FD64;
 typedef Unkstruct_8017C120 Panel_S40_8018B238;
 typedef Unkstruct_8017C120 Panel_S40_8018B238_80187EA0;
 typedef Unkstruct_8017C120 Panel_S40_8018B238_80188478;
@@ -1147,7 +1096,6 @@ typedef struct {
     u16 h;        /* 0x0A */
     u16 *base;    /* 0x0C */
 } Rec8017DB98;
-typedef struct Rec801806C8_s Rec801806C8;
 typedef struct {
     void *tag;
     s16 flag;
@@ -1422,7 +1370,10 @@ typedef Blk16_956C Vec_80190538;
 typedef Src_800173DC Prim_8017DC24;
 typedef Src_800173DC Prim_8017F6A8;
 typedef Src_800173DC Prim_80185C0C;
-typedef struct { union { s32 v; struct { u16 lo; u16 hi; } h; } w; u8 pad[0x4C]; } W50_80181E04; /* T21.c19: word union: func_80181E04 reads the hi halves of the pos words (+0x8.. via the +2 symbols) */
+typedef struct { union { s32 v; struct { u16 lo; u16 hi; } h; VECTOR vec; } w; u8 pad[0x44]; } W50_80181E04; /* T21.c19: word union: func_80181E04 reads the hi halves of the pos words (+0x8.. via the +2 symbols) */
+typedef struct { u16 unk0; u16 unk2; s16 unk4; s16 unk6; u16 unk8[1]; } Unkstruct_8017EF5C; /* size = 0x8 + 2 * unk0: a hit list, D_8019B618[] points at them: count, box width, the two results of a hit, offsets (func_8017EF5C) */
+typedef struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; s16 unk10; s16 unk12; s16 unk14; s16 unk16; s32 unk18; s32 unk1C; s32 unk20; } Unkstruct_80192CE0; /* size = 0x24: a falling light curtain, D_80192CE0 and D_80192D04: heights 0x0-0xC, x 0x10/0x12 and z 0x14/0x16 of its two edges, state 0x1C (func_8017DC10) */
+typedef struct { Poly12Obj poly; s32 state; Unkstruct_800B5BD8 *obj; s32 radius; } Circle_801F2A50; /* size = 0x4C: D_801F2A50[], the circle of a row; state, obj and radius sit ahead of it (D_801F2A44, 48, 4C), so [i - 1] holds those of row i */
 typedef PrimTag W_S40_8018B238_80188478;
 typedef PrimTag W_S40_8018B238_80188778;
 typedef Pair16 Work_8017E550;
@@ -1435,13 +1386,8 @@ typedef struct S8012C658 buf_801873B0;
 typedef struct {
     void (*fn[3])(void *);
 } Tbl_801E6CA4;
-typedef struct {
-    void (*fp)(void);
-    s32 pad;
-} TblEntry_80189854;
 /* --- lift_types.py --census (P38 T5.1.c2, batch ov-file) --- */
 typedef SVECTOR Blk8_80126940_8018008C;
-typedef SVECTOR Blk8_80126940_8018008C_SC07_006_8017BEBC;
 typedef MATRIX MTX_CF90;
 typedef struct S8012C658 Prim_SC02_000_8017FCB0;
 typedef struct { u8 b[20]; } Stk_SC03_105_80181C84;
@@ -1456,7 +1402,6 @@ typedef H16 Unkstruct_8018F02C;
 /* --- lift_types.py --census (P38 T5.1.c2, batch ov-block) --- */
 typedef MATRIX B20;
 typedef CVECTOR B4_80188094;
-typedef Unkstruct_80126948 Blk164_SC02_005_8017E798;
 typedef MATRIX Blk32_80181708;
 typedef MATRIX Blk32_8018AA98_80183D30_80180450;
 typedef MATRIX Blk32_8018AA98_80183D30_801809B0;
@@ -1476,10 +1421,8 @@ typedef SVECTOR Blk8_8017DC54;
 typedef SVECTOR Blk8_80180450;
 typedef SVECTOR Blk8_80181940;
 typedef SVECTOR Blk8_80183DEC;
-typedef Unkstruct_8013B83C Blk8_80186F78;
 typedef SVECTOR Blk8_80187190;
 typedef SVECTOR Blk8_SC05_018_8017FC74;
-typedef SVECTOR BlkT;
 typedef CVECTOR Block4_SC02_011_80186740;
 typedef E4 Cnt;
 typedef E4 Cnt_80187DE4;
@@ -1516,7 +1459,6 @@ typedef PrimTag PTag_8018C960_801895C8;
 typedef PrimTag PTag_8018C960_80189BA0;
 typedef PrimTag PTag_8018C960_80189EA0;
 typedef PrimTag PTag_85810;
-typedef PrimTag P_TAG_SC01_000_8017DD04;
 /* T20.c15: typedef DRM Pair8 dropped (scalar: ov_SC02_005 D_801E4998/D_801E499C are u32 TMD-list pairs) */
 typedef SVECTOR PosFCA8;
 typedef Blk12 Prim_SC03_006_8017F510;

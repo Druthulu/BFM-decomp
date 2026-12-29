@@ -902,7 +902,7 @@ void func_8017ECF4(void *arg0) {
 
 extern void func_80178BF8(void);
 
-s32 func_8017EDA4(void *a0)
+s32 func_8017EDA4(Unkstruct_801202A0 *a0)
 {
     void *p;
     u16 st;
@@ -1123,7 +1123,7 @@ void *a0;
 
 extern void func_80178BF8(void);
 
-s32 func_8017F35C(void *a0)
+s32 func_8017F35C(Unkstruct_801202A0 *a0)
 {
     s32 t;
     s32 ok;
@@ -1159,7 +1159,7 @@ s32 func_8017F35C(void *a0)
 
 extern void func_80178BF8(void);
 
-s32 func_8017F418(void *a0)
+s32 func_8017F418(Unkstruct_801202A0 *a0)
 {
     void *p;
     u16 st;
@@ -1712,7 +1712,7 @@ void *arg0;
 
 extern void func_80178BF8(void);
 
-s32 func_80180284(void *a0)
+s32 func_80180284(Unkstruct_801202A0 *a0)
 {
     s16 *p;
     s32 r;
@@ -2339,7 +2339,7 @@ void func_801814C4(void *a0)
 
 extern void func_80178BF8(void);
 
-s32 func_80181564(void *a0)
+s32 func_80181564(Unkstruct_801202A0 *a0)
 {
     void *s0 = a0;
     void **v0p;
@@ -2918,7 +2918,7 @@ extern void func_80178BF8(void);
 
 extern void func_80178BF8(void);   /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2541) */
 
-s32 func_801825BC(void *a0)
+s32 func_801825BC(Unkstruct_801202A0 *a0)
 {
 
     void *p;
@@ -3327,8 +3327,7 @@ void func_80183024(void *a0) {
 
 extern void func_80178BF8(void);
 
-s32 func_801830F4(a0)
-void *a0;
+s32 func_801830F4(Unkstruct_801202A0 *a0)
 {
     s32 ptr;
     u16 st;

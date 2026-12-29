@@ -231,7 +231,7 @@ void func_8018305C(void *arg0) {
 
 extern void func_80178BF8(void);
 
-s32 func_80183100(void *a0)
+s32 func_80183100(Unkstruct_801202A0 *a0)
 {
     s32 ok;
 
@@ -266,7 +266,7 @@ s32 func_80183100(void *a0)
 
 extern void func_80178BF8(void);
 
-s32 func_801831C8(void *a0)
+s32 func_801831C8(Unkstruct_801202A0 *a0)
 {
     void *p;
     u16 st;
@@ -781,7 +781,7 @@ void func_80184054(void *arg0) {
 
 extern void func_80178BF8(void);
 
-s32 func_801840DC(void *a0)
+s32 func_801840DC(Unkstruct_801202A0 *a0)
 {
     void *p;
     u16 st;
@@ -903,7 +903,7 @@ extern void func_80178BF8(void);
  * L4097 decl, the alias can be dropped for `s32 func_801843E0(void *a0)` —
  * both spellings are byte-identical (match_one MATCH, 47 ins).
  * T6.c3: that decl now reads `s32 (void *)`, so the alias is dropped. */
-s32 func_801843E0(void *a0)
+s32 func_801843E0(Unkstruct_801202A0 *a0)
 {
     void *p;
     void *arg;
@@ -1079,7 +1079,7 @@ s32 func_80184660(s32 a0) {
 }
 
     void func_80184790(void *a0) {
-        ((Unkstruct_801202A0 *)a0)->unkE0.val = func_80184660((s32)a0);
+        ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val = func_80184660((s32)a0);
         func_801847C4(a0);
     }
 

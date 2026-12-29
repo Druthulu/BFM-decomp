@@ -162,7 +162,7 @@ void func_8017D81C(Unkstruct_801202A0 *a0)
 {
     s32 v;
     s32 s1;
-    u8 *p;
+    Poly12Obj *p;
     s32 x;
     s32 y;
     register s32 z asm("a0");  // !FAKE: pin a0 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-priority
@@ -170,7 +170,7 @@ void func_8017D81C(Unkstruct_801202A0 *a0)
     v = guess_AllocModelObject();
     a0->unk20.p = v;
     if (v == 0) {
-        guess_FreeActorDuringSpawn((void *)a0);
+        guess_FreeActorDuringSpawn(a0);
         return;
     }
     func_8001C2C4(v);
@@ -188,12 +188,12 @@ void func_8017D81C(Unkstruct_801202A0 *a0)
     D_80192D00 = 1;
     D_80192D14 = 0x1F4;
     D_80192D16 = 0x291;
-    D_80192CE0 = x;
+    D_80192CE0.unk0 = x;
     D_80192CE4 = y;
     D_80192CE8 = z;
     D_80192CEC = x;
     D_80192CFC = 0;
-    D_80192D04 = x;
+    D_80192D04.unk0 = x;
     D_80192D08 = y;
     D_80192D0C = z;
     D_80192D10 = x;
@@ -203,10 +203,10 @@ void func_8017D81C(Unkstruct_801202A0 *a0)
     D_80192D1C = 0;
     D_80192D24 = 0;
     do {
-        p[3] = 0;
+        p->c0.cd = 0;
         guess_BuildCircle12Points(p, 0x40);
         s1++;
-        p += 0x40;
+        p++;
     } while (s1 < 0x20);
     a0->unk2 = a0->unk2 + 1;
 }
@@ -247,19 +247,19 @@ void func_8017D81C(Unkstruct_801202A0 *a0)
  */
 
 void func_8017D980(Unkstruct_801202A0 *param_1) {
-    s32 *pa;
-    s32 *pb;
-    s32 *pc;
-    s32 *pd;
+    Unkstruct_80192CE0 *pa;
+    Unkstruct_80192CE0 *pb;
+    Unkstruct_80192CE0 *pc;
+    Unkstruct_80192CE0 *pd;
     s32 *ra;
     s32 *rb;
 
     pa = &D_80192CE0;
     if (func_8017DC10(pa) != 0 && D_80192CE8 + 0x200 < D_80192CE4) {
-        *pa = -0x680;
+        pa->unk0 = -0x680;
         D_80192CE4 = -0xF01;
     } else {
-        ra = &D_80192CE0;
+        ra = &D_80192CE0.unk0;
         *ra += 0x20;
         D_80192CE4 += 0x20;
     }
@@ -275,16 +275,16 @@ void func_8017D980(Unkstruct_801202A0 *param_1) {
         *q = t;
     }
     if (D_80192CFC != 0) {
-        func_8017E734((s32)pb);
-        func_8017E824((s32)pb);
+        func_8017E734(pb);
+        func_8017E824(pb);
     }
 
     pc = &D_80192D04;
     if (func_8017DC10(pc) != 0 && D_80192D0C + 0x200 < D_80192D08) {
-        *pc = -0x708;
+        pc->unk0 = -0x708;
         D_80192D08 = -0xF89;
     } else {
-        rb = &D_80192D04;
+        rb = &D_80192D04.unk0;
         *rb += 0x20;
         D_80192D08 += 0x20;
     }
@@ -300,8 +300,8 @@ void func_8017D980(Unkstruct_801202A0 *param_1) {
         *q = t;
     }
     if (D_80192D20 != 0) {
-        func_8017E734((s32)pd);
-        func_8017E824((s32)pd);
+        func_8017E734(pd);
+        func_8017E824(pd);
     }
 
     if (D_80192CFC == 1 || D_80192D20 == 1) {
@@ -392,7 +392,7 @@ extern u8 *D_800A5E60;
 
 
 
-s32 func_8017DC10(s32 *a)
+s32 func_8017DC10(Unkstruct_80192CE0 *a)
 {
 
     SVEC8 v[4];
@@ -422,14 +422,14 @@ s32 func_8017DC10(s32 *a)
     p = (POLY_FT4 *)D_800A5E60;
     ot = (u32)D_800A6610[guess_g_DoubleBufferIndex];
 
-    bot = a[1];
-    y = a[2];
+    bot = a->unk4;
+    y = a->unk8;
     if (y < bot) {
-        a[7] = 0;
+        a->unk1C = 0;
         return 1;
     }
 
-    top = a[0];
+    top = a->unk0;
     if (y < top) {
         z = y + (top - y) % 128;
         if (top + 0x80 < y) {
@@ -442,15 +442,15 @@ s32 func_8017DC10(s32 *a)
                 if ((top - zb) / 128 == 0) mode1 = 2; else mode1 = 3;
             }
         }
-        v[0].vx = v[2].vx = *(u16 *)((s32)a + 0x10);
-        v[1].vx = v[3].vx = *(u16 *)((s32)a + 0x12);
-        v[0].vz = v[2].vz = *(u16 *)((s32)a + 0x14);
-        v[1].vz = v[3].vz = *(u16 *)((s32)a + 0x16);
+        v[0].vx = v[2].vx = a->unk10;
+        v[1].vx = v[3].vx = a->unk12;
+        v[0].vz = v[2].vz = a->unk14;
+        v[1].vz = v[3].vz = a->unk16;
         z -= 0x80;
         v[0].vy = v[1].vy = z;
-        v[2].vy = v[3].vy = *(u16 *)((s32)a + 0x8);
+        v[2].vy = v[3].vy = (u16)a->unk8;
         func_8017E410(mode1, buf);
-        __asm__ __volatile__ ("" :: "r"((a[2] - z) * buf[5]));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B t8_tus2) wall:flow-unused-result
+        __asm__ __volatile__ ("" :: "r"((a->unk8 - z) * buf[5]));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B t8_tus2) wall:flow-unused-result
 
         gte_ldv3c(&v[0]);
         gte_rtpt();
@@ -477,14 +477,14 @@ s32 func_8017DC10(s32 *a)
         gte_stszotz(&otz);
         if (otz > 0 && cull == 0) {
             LOWU(p->r0) = 0x808080;
-            ((u8 *)p)[3] = 9;
-            ((u8 *)p)[7] = 0x2E;
+            setlen(p, 9);
+            p->code = 0x2E;
             LOWU(p->u0) = buf[1] | (buf[3] << 8) | buf[2];
             LOWU(p->u1) = buf[0] | (buf[3] << 8) | (buf[2] + buf[4]);
             LOWU(p->u2) = ((buf[3] + buf[5]) << 8) | buf[2];
             LOWU(p->u3) = ((buf[3] + buf[5]) << 8) | (buf[2] + buf[4]);
             idx = otz;
-            if (a[8]) idx -= 0x40;
+            if (a->unk20) idx -= 0x40;
             if (idx < 0) idx = 0;
             w = (u32)p & 0xFFFFFF;
             idx *= 4;
@@ -493,29 +493,29 @@ s32 func_8017DC10(s32 *a)
             *otp = (*otp & 0xFF000000) | w;
             p++;
         }
-        if (a[7] == 0) a[7] = 1;
-        else if (a[7] == 1) a[7] = 2;
+        if (a->unk1C == 0) a->unk1C = 1;
+        else if (a->unk1C == 1) a->unk1C = 2;
     } else {
         z = top;
     }
 
     for (;;) {
         mode = 0;
-        top2 = a[0];
+        top2 = a->unk0;
         if (!(top2 - 0x80 < z)) {
             mode = 1;
-            if (!(z < a[1] + 0x80)) {
+            if (!(z < a->unk4 + 0x80)) {
                 zb = z + 0x80;
                 if ((((top2 - zb) / 128) & 1) == 0) mode = 2; else mode = 3;
             }
         }
         func_8017E410(mode, buf);
-        if (z < a[3]) break;
-        if (z < a[1]) break;
-        v[0].vx = v[2].vx = *(u16 *)((s32)a + 0x10);
-        v[1].vx = v[3].vx = *(u16 *)((s32)a + 0x12);
-        v[0].vz = v[2].vz = *(u16 *)((s32)a + 0x14);
-        v[1].vz = v[3].vz = *(u16 *)((s32)a + 0x16);
+        if (z < a->unkC) break;
+        if (z < a->unk4) break;
+        v[0].vx = v[2].vx = a->unk10;
+        v[1].vx = v[3].vx = a->unk12;
+        v[0].vz = v[2].vz = a->unk14;
+        v[1].vz = v[3].vz = a->unk16;
         v[0].vy = v[1].vy = z - 0x80;
         v[2].vy = v[3].vy = z;
 
@@ -544,14 +544,14 @@ s32 func_8017DC10(s32 *a)
         gte_stszotz(&otz);
         if (otz > 0 && cull == 0) {
             LOWU(p->r0) = 0x808080;
-            ((u8 *)p)[3] = 9;
-            ((u8 *)p)[7] = 0x2E;
+            setlen(p, 9);
+            p->code = 0x2E;
             LOWU(p->u0) = buf[1] | (buf[3] << 8) | buf[2];
             LOWU(p->u1) = buf[0] | (buf[3] << 8) | (buf[2] + buf[4]);
             LOWU(p->u2) = ((buf[3] + buf[5]) << 8) | buf[2];
             LOWU(p->u3) = ((buf[3] + buf[5]) << 8) | (buf[2] + buf[4]);
             idx = otz;
-            if (a[8]) idx -= 0x40;
+            if (a->unk20) idx -= 0x40;
             msk = 0xFFFFFF;
             otp = (u32 *)(idx * 4 + ot);
             p->tag = (p->tag & 0xFF000000) | (*otp & msk);
@@ -600,7 +600,7 @@ void func_8017E410(s32 param_1, u32 *param_2) {
 }
 
 
-s32 func_8017E4DC(Unkstruct_801202A0 *arg0, Unkstruct_80135EB0 *arg1, s32 *arg2)
+s32 func_8017E4DC(Unkstruct_801202A0 *arg0, Unkstruct_80135EB0 *arg1, Unkstruct_80192CE0 *arg2)
 {
     s16 r;
     s32 x;
@@ -609,22 +609,22 @@ s32 func_8017E4DC(Unkstruct_801202A0 *arg0, Unkstruct_80135EB0 *arg1, s32 *arg2)
     s32 mx;
     s32 d;
 
-    x = *(u16 *)((s32)arg2 + 0x10);
-    r = x - *(u16 *)((s32)arg2 + 0x12);
+    x = (u16)arg2->unk10;
+    r = x - (u16)arg2->unk12;
     if ((r << 16) < 0) {
         r = -r;
     }
     arg1->unk6.s = r;
-    i1 = arg2[1];
-    if (i1 <= arg2[2]) {
-        mx = arg2[0];
-        d = arg2[3];
+    i1 = arg2->unk4;
+    if (i1 <= arg2->unk8) {
+        mx = arg2->unk0;
+        d = arg2->unkC;
         if (mx < d) {
             mx = d;
             i2 = d;
         } else {
-            if (arg2[7] != 0) {
-                mx = arg2[2];
+            if (arg2->unk1C != 0) {
+                mx = arg2->unk8;
             }
             if (d > i1) {
                 i2 = d;
@@ -633,7 +633,7 @@ s32 func_8017E4DC(Unkstruct_801202A0 *arg0, Unkstruct_80135EB0 *arg1, s32 *arg2)
             }
         }
     } else {
-        i2 = arg2[2];
+        i2 = arg2->unk8;
         mx = i2;
     }
     arg1->unk8.u = i2 - arg0->unk20.m->unk34.f.unk4C;
@@ -652,37 +652,37 @@ s32 func_8017E4DC(Unkstruct_801202A0 *arg0, Unkstruct_80135EB0 *arg1, s32 *arg2)
     return 0;
 }
 
-s32 func_8017E608(s32 a0, Unkstruct_80135EB0 *a1, s16 a2) {
+s32 func_8017E608(Unkstruct_801202A0 *a0, Unkstruct_80135EB0 *a1, s16 a2) {
     Vec4h_8017E608 p1;
     Vec4h_8017E608 p2;
-    s32 p2addr;
+    SVECTOR *p2addr;
 
-    p2addr = (s32)&p2;
+    p2addr = &p2;
     p1.vx = p2.vx = a1->unk4.u;
     p1.vz = p2.vz = a2;
     p1.vy = a1->unk8.u;
     p2.vy = a1->unkA.u;
-    if (func_8012DEB8(a0, (s32)&p1, p2addr)) {
+    if (func_8012DEB8(a0, &p1, p2addr)) {
         return 1;
     }
 
     p1.vx = p2.vx = (a1->unk4.s + a1->unk6.s) >> 2;
-    if (func_8012DEB8(a0, (s32)&p1, p2addr)) {
+    if (func_8012DEB8(a0, &p1, p2addr)) {
         return 1;
     }
 
     p1.vx = p2.vx = (a1->unk4.s + a1->unk6.s) >> 1;
-    if (func_8012DEB8(a0, (s32)&p1, p2addr)) {
+    if (func_8012DEB8(a0, &p1, p2addr)) {
         return 1;
     }
 
     p1.vx = p2.vx = ((a1->unk4.s + a1->unk6.s) >> 2) * 3;
-    if (func_8012DEB8(a0, (s32)&p1, p2addr)) {
+    if (func_8012DEB8(a0, &p1, p2addr)) {
         return 1;
     }
 
     p1.vx = p2.vx = a1->unk6.u;
-    if (func_8012DEB8(a0, (s32)&p1, p2addr)) {
+    if (func_8012DEB8(a0, &p1, p2addr)) {
         return 1;
     }
     return 0;
@@ -691,7 +691,7 @@ s32 func_8017E608(s32 a0, Unkstruct_80135EB0 *a1, s16 a2) {
 
 /* ==== func_8017E734 ==== */
 
-void func_8017E734(s32 arg0) {
+void func_8017E734(Unkstruct_80192CE0 *arg0) {
     Unkstruct_8011DB30 *ptr;
     s32 i;
     s16 scale;
@@ -702,11 +702,11 @@ void func_8017E734(s32 arg0) {
         for (i = 0; i < 4; i++) {
             ptr = func_8012913C(0x22);
             if (ptr != NULL) {
-                t = (*(s16 *)(arg0 + 0x12) - *(s16 *)(arg0 + 0x10)) * scale >> 12;
-                ptr->unk4.i.hi.u = *(s16 *)(arg0 + 0x10) + t;
-                ptr->unk8.i.hi.u = *(s32 *)(arg0 + 8);
-                t = (*(s16 *)(arg0 + 0x16) - *(s16 *)(arg0 + 0x14)) * scale >> 12;
-                ptr->unkC.i.hi.u = *(s16 *)(arg0 + 0x14) + t;
+                t = (arg0->unk12 - arg0->unk10) * scale >> 12;
+                ptr->unk4.i.hi.u = arg0->unk10 + t;
+                ptr->unk8.i.hi.u = arg0->unk8;
+                t = (arg0->unk16 - arg0->unk14) * scale >> 12;
+                ptr->unkC.i.hi.u = arg0->unk14 + t;
                 ptr->unk34.i.lo.u = (rand() & 0x7F0) + 0x2C00;
                 ptr->unk20.spr->head.unk2C.u = 0xC010;
             }
@@ -718,17 +718,17 @@ void func_8017E734(s32 arg0) {
 
 #include "common.h"
 
-void func_8017E824(s32 arg0) {
+void func_8017E824(Unkstruct_80192CE0 *arg0) {
     Unkstruct_8011DB30 *ptr;
     s16 diff;
 
     if ((D_800B99D8 & 3) == 0) {
         ptr = func_8012913C(0x37);
         if (ptr != NULL) {
-            ptr->unk4.i.hi.u = (*(s16 *)(arg0 + 0x10) + *(s16 *)(arg0 + 0x12)) >> 1;
-            ptr->unk8.i.hi.u = *(s32 *)(arg0 + 0x8);
-            ptr->unkC.i.hi.u = (*(s16 *)(arg0 + 0x14) + *(s16 *)(arg0 + 0x16)) >> 1;
-            diff = *(u16 *)(arg0 + 0x10) - *(u16 *)(arg0 + 0x12);
+            ptr->unk4.i.hi.u = (arg0->unk10 + arg0->unk12) >> 1;
+            ptr->unk8.i.hi.u = arg0->unk8;
+            ptr->unkC.i.hi.u = (arg0->unk14 + arg0->unk16) >> 1;
+            diff = (u16)arg0->unk10 - (u16)arg0->unk12;
             if (diff < 0) {
                 diff = -diff;
             }
@@ -744,13 +744,13 @@ void func_8017E824(s32 arg0) {
 #undef SHARED_FN
 
 
-u8 *func_8017E908(void) {
+Poly12Obj *func_8017E908(void) {
     s32 a0;
-    Unkstruct_8017E908 *v1;
-    v1 = (Unkstruct_8017E908 *)((s32)D_80192D28);
+    Poly12Obj *v1;
+    v1 = D_80192D28;
     for (a0 = 0; a0 < 0x20; a0++, v1 += 1) {
-        if (v1->unk3 == 0) {
-            return (u8 *)v1;
+        if (v1->c0.cd == 0) {
+            return v1;
         }
     }
     return 0;
@@ -758,48 +758,48 @@ u8 *func_8017E908(void) {
 
 void func_8017E940(Unkstruct_8011DB30 *a0) {
     Unkstruct_8011DB30 *s1;
-    u8 *s0;
-    Unkstruct_800B5BD8 *p1; Unkstruct_800B5BD8 *p2; Unkstruct_800B5BD8 *p3; s32 *p4; s32 *p5;
+    Poly12Obj *s0;
+    Unkstruct_800B5BD8 *p1; Unkstruct_800B5BD8 *p2; Unkstruct_800B5BD8 *p3; Unkstruct_800B5BD8 *p4; Unkstruct_800B5BD8 *p5;
 
     s1 = a0;
-    s0 = (u8 *)func_8017E908();
+    s0 = func_8017E908();
     if (s0 != 0) {
-        func_8001CD50(s1->unk20.val, s0);
-        *(CVECTOR *)(s0 + 0) = D_80191968;
-        *(CVECTOR *)(s0 + 4) = D_8019196C;
+        func_8001CD50(s1->unk20.spr, s0);
+        s0->c0 = D_80191968;
+        s0->c1 = D_8019196C;
 
-        p1 = (Unkstruct_800B5BD8 *)((s32 *)s1->unk20.p);
+        p1 = s1->unk20.spr;
         p1->head.unk10.m.vx = 0x400;
-        p2 = (Unkstruct_800B5BD8 *)((s32 *)s1->unk20.p);
+        p2 = s1->unk20.spr;
         p2->head.unk18.w.unk18.u = (s1->unk2C.i.lo.s << 12) / 96;
-        p3 = (Unkstruct_800B5BD8 *)((s32 *)s1->unk20.p);
+        p3 = s1->unk20.spr;
         p3->head.unk18.w.unk1A.u = (p3->head.unk18.w.unk18.s >> 2) * 3;
-        p4 = (s32 *)s1->unk20.p;
-        CAST_WIDTH(s32, (s8 *)p4, 0x4) |= 0x50000000;
-        p5 = (s32 *)s1->unk20.p;
-        *(s16 *)((s8 *)p5 + 0x1E) = 0xC00;
+        p4 = s1->unk20.spr;
+        p4->head.unk4.s |= 0x50000000;
+        p5 = s1->unk20.spr;
+        p5->head.unk18.w.unk1E.s = 0xC00;
         s1->unk2.u += 1;
     } else {
-        func_801292C8((u8 *)a0);
+        func_801292C8(a0);
     }
 }
 
 void func_8017EA5C(Unkstruct_8011DB30 *a0) {
-    Unkstruct_800B5BD8 *p1; Unkstruct_800B5BD8 *p2; s32 *p3;
+    Unkstruct_800B5BD8 *p1; Unkstruct_800B5BD8 *p2; Poly12Obj *p3;
 
-    p1 = (Unkstruct_800B5BD8 *)((s32 *)a0->unk20.p);
+    p1 = a0->unk20.spr;
     p1->head.unk18.w.unk18.u = p1->head.unk18.w.unk18.u + 0x280;
-    p2 = (Unkstruct_800B5BD8 *)((s32 *)a0->unk20.p);
-    p3 = (s32 *)p1->head.unk20.rec;
+    p2 = a0->unk20.spr;
+    p3 = p1->head.unk20.poly;
     p2->head.unk18.w.unk1A.u = p2->head.unk18.w.unk1A.u + 0x280;
-    if (*(u8 *)((s8 *)p3 + 1) >= 8) {
-        *(u8 *)((s8 *)p3 + 1) = *(u8 *)((s8 *)p3 + 1) - 8;
+    if (p3->c0.g >= 8) {
+        p3->c0.g = p3->c0.g - 8;
     }
-    if (CAST_WIDTH(u8, (s8 *)p3, 2) >= 8) {
-        CAST_WIDTH(u8, (s8 *)p3, 2) = CAST_WIDTH(u8, (s8 *)p3, 2) - 8;
+    if (p3->c0.b >= 8) {
+        p3->c0.b = p3->c0.b - 8;
     }
-    if ((s16)a0->unk20.spr->head.unk18.w.unk18.u > 0x3800) {
-        *(u8 *)((s8 *)p3 + 3) = 0;
-        func_801292C8((u8 *)a0);
+    if (a0->unk20.spr->head.unk18.w.unk18.s > 0x3800) {
+        p3->c0.cd = 0;
+        func_801292C8(a0);
     }
 }

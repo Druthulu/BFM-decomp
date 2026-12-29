@@ -40,7 +40,7 @@ void func_80132784(Unkstruct_801202A0 *a0, Unkstruct_801202A0 *a1, u32 a2)
       }
       if ((m->head.unk2C.u & 0x10) != 0)
       {
-        func_80020F34((s32)&base.coord, (s32)&m->head.unk18.m);
+        func_80020F34(&base.coord, &m->head.unk18.m);
       }
       GsGetLw((s32)&base, (s32)&lw);
       if ((v & 0x1000000) == 0 && (m->head.unk2C.u & 0x40) == 0)

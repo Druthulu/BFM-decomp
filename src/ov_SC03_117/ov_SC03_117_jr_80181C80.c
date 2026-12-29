@@ -488,7 +488,7 @@ void func_80182A34(s32 a0)
 #include "common.h"
 
 void func_80182B68(s32 e) {
-    extern s32 func_8012CC64(s32 a0, void *a1);
+    extern s32 func_8012CC64(Unkstruct_801202A0 *a0, SVECTOR *a1);
     extern s32 D_801C368C;
 
     s32 p;
@@ -919,7 +919,7 @@ void func_801835C0(s32 a0)
         ((Unkstruct_801202A0 *)a0)->unkC.val -= val << 8;
         if (--((Unkstruct_801202A0 *)a0)->unkFE.h == 0) {
             ((Unkstruct_801202A0 *)a0)->unk2 = 6;
-            func_8012D5E4(a0, (s32)&D_801C3698, (s32)&D_801C36A0, 0xF);
+            func_8012D5E4(a0, &D_801C3698, &D_801C36A0, 0xF);
             ((Unkstruct_801202A0 *)a0)->unkFE.h = 8;
         }
     }
@@ -1005,7 +1005,7 @@ void func_80183ADC(s32 param_1) {
         return;
     }
 
-    v0 = func_8012D5E4(param_1, (s32)&D_801C36B0, (s32)&D_801C36B8, 0xF);
+    v0 = func_8012D5E4(param_1, &D_801C36B0, &D_801C36B8, 0xF);
     if (v0 == 1) {
         ((void (*)(s32))guess_FreeActor)(param_1);
         return;

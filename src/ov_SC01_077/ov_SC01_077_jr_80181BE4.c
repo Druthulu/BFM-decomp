@@ -65,14 +65,14 @@ void func_80181BE4(Unkstruct_801202A0 *p)
     switch (p->unk34) {
     case 0:
         if (p->unk1C == 7) {
-            s32 base = (s32)&D_8018AAD4;
-            func_8012D5E4(p, base, base + 8, 0xB);
+            SVECTOR *base = D_8018AAD4;
+            func_8012D5E4(p, base, base + 1, 0xB);
         }
         break;
     case 2:
         if (p->unk1C == 10) {
-            s32 base = (s32)&D_8018AAD4;
-            func_8012D5E4(p, base, base + 8, 0xB);
+            SVECTOR *base = D_8018AAD4;
+            func_8012D5E4(p, base, base + 1, 0xB);
         }
         break;
     case 3: {
@@ -97,7 +97,7 @@ void func_80181BE4(Unkstruct_801202A0 *p)
             sp.unk2.s = buf[1];
             sp.unk4.s = buf[2];
             sp.unkC.s = p->unk20.m->head.unk10.m.vy;
-            tv0 = (Unkstruct_801202A0 *)func_8012C51C(&sp, p);
+            tv0 = func_8012C51C(&sp, p);
             if (tv0 != 0) {
                 tv0->unk20.m->head.unk10.m.vy = p->unk20.m->head.unk10.m.vy;
                 guess_UpdateActorModelMatrix(tv0);
@@ -142,7 +142,7 @@ void func_80181BE4(Unkstruct_801202A0 *p)
         } else {
             p->unk2 = 2;
             p->unk34 = 3;
-            guess_StartActorSequence(p, (void *)&D_801B0D50);
+            guess_StartActorSequence(p, &D_801B0D50);
         }
         p->unk1C = 0x1E;
         return;
@@ -155,7 +155,7 @@ void func_80181BE4(Unkstruct_801202A0 *p)
         }
         p->unk2 = 2;
         p->unk34 = 3;
-        guess_StartActorSequence(p, (void *)&D_801B0D50);
+        guess_StartActorSequence(p, &D_801B0D50);
         p->unk1C = 0x1E;
         /* fallthrough */
     case 2:

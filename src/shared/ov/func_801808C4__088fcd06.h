@@ -18,8 +18,8 @@ void func_801808C4(Unkstruct_801202A0 *param_1)
             param_1->unk2 = 1;
             param_1->unk34 = 0;
             param_1->unk1C = (rand() & 0x1f) + 0x46;
-            param_1->unkE0.i.lo = 0;
-            param_1->unkE0.i.hi = param_1->unk20.h->unk10.m.vy;
+            param_1->unkDC.w.unkE0.i.lo = 0;
+            param_1->unkDC.w.unkE0.i.hi = param_1->unk20.h->unk10.m.vy;
             switch ((s32)((u32)(u16)param_1->unk70 << 0x10) >> 0x18) {
             case 0:
             case 1:
@@ -27,7 +27,7 @@ void func_801808C4(Unkstruct_801202A0 *param_1)
             case 3:
             case 7:
                 if (((u16)param_1->unkFE.h & 2) != 0) {
-                    param_1->unkE0.i.hi = 0;
+                    param_1->unkDC.w.unkE0.i.hi = 0;
                 }
                 goto seq;
             case 5:

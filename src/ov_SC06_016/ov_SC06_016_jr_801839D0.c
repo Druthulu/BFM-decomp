@@ -265,10 +265,10 @@ void aF8018A860(s32 a0, s16 *a1, u8 *a2, u8 *a3)
     ((Unkstruct_80183F3C *)s1)->unk0 = (u16)((Unkstruct_80183F3C_2 *)a1)->vx;
 
     *(B4_80183F3C *)((u8 *)s1 + 6) = *(B4_80183F3C *)a2;
-    ((Unkstruct_80183F3C *)s1)->unk9 = 0;
+    ((Unkstruct_80183F3C *)s1)->unk6.cd = 0;
 
     *(B4_80183F3C *)((u8 *)s1 + 10) = *(B4_80183F3C *)a3;
-    ((Unkstruct_80183F3C *)s1)->unkD = 0;
+    ((Unkstruct_80183F3C *)s1)->unkA.cd = 0;
 
     v0 = rand() & 0x3f;
     temp_u16 = (u16)((Unkstruct_80183F3C_2 *)a1)->vy;
@@ -283,9 +283,9 @@ void aF8018A860(s32 a0, s16 *a1, u8 *a2, u8 *a3)
     v0 = ((Unkstruct_80183F3C_2 *)a1)->pad;
     if (v0 != 0) {
         u16 v1 = ((Unkstruct_80183F3C *)s1)->unk4.u;
-        ((Unkstruct_80183F3C *)s1)->unk9 = 1;
+        ((Unkstruct_80183F3C *)s1)->unk6.cd = 1;
         ((Unkstruct_80183F3C *)s1)->unk4.u = 0;
-        ((Unkstruct_80183F3C *)s1)->unkD = (u8)v1;
+        ((Unkstruct_80183F3C *)s1)->unkA.cd = (u8)v1;
     }
 }
 
@@ -327,7 +327,7 @@ void func_8018404C(s32 a0, s32 a1) {
     if (a1 == 0) {
         ((Unkstruct_80181970 *)s1)->unk0 = 0;
     } else {
-        ((Unkstruct_80181970 *)s1)->unk9 = 2;
+        ((Unkstruct_80181970 *)s1)->unk6.cd = 2;
     }
 }
 

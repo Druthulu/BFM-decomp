@@ -1225,12 +1225,12 @@ void func_8018150C(s32 a0) {
         sp18.vx = x;
         sp10.vy = k;
         sp18.vy = k;
-        if (func_8012DEB8(s1, (s32)&sp10, (s32)q) == 1) {
+        if (func_8012DEB8(s1, &sp10, q) == 1) {
             D_80126B96 = 4;
         }
         sp10.vy = -0x40;
         sp18.vy = -0x40;
-        if (func_8012D5E4(s1, (s32)&sp10, (s32)q, 0x18) == 1) {
+        if (func_8012D5E4(s1, &sp10, q, 0x18) == 1) {
             D_80126B96 = 4;
         }
     }
@@ -1328,15 +1328,15 @@ void func_80181850(s32 a0) {
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.m.vy += CAST_WIDTH(u16, a0, 0xDC);
         *(u16 *)(a0 + 0xDE) += CAST_WIDTH(u16, a0, 0xDC);
 
-        if (func_8012D5E4(a0, (s32)&D_8018F970, (s32)&D_8018F978, 0x1C) == 1) {
+        if (func_8012D5E4(a0, &D_8018F970, &D_8018F978, 0x1C) == 1) {
             D_80126B96 = 0x400A;
         }
         func_80184E9C(a0, (s32)&D_8018F970, (s32)&D_8018F978);
-        if (func_8012D5E4(a0, (s32)&D_8018F970, (s32)D_8018F980, 0x1C) == 1) {
+        if (func_8012D5E4(a0, &D_8018F970, D_8018F980, 0x1C) == 1) {
             D_80126B96 = 0x400A;
         }
         func_80184E9C(a0, (s32)&D_8018F970, (s32)D_8018F980);
-        if (func_8012D5E4(a0, (s32)&D_8018F970, (s32)&D_8018F988, 0x1C) == 1) {
+        if (func_8012D5E4(a0, &D_8018F970, &D_8018F988, 0x1C) == 1) {
             D_80126B96 = 0x400A;
         }
         func_80184E9C(a0, (s32)&D_8018F970, (s32)&D_8018F988);
@@ -1441,7 +1441,7 @@ void func_80181EBC(s32 a0)
     s32 r;
 
     if (((Unkstruct_801202A0 *)a0)->unk94 == 4) {
-        func_8012DEB8(a0, (s32)D_8018F990, (s32)D_8018F998);
+        func_8012DEB8(a0, D_8018F990, D_8018F998);
         type = 0xA;
         ang = *(s16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x12) + 0x800;
         e = func_8012DE2C(a0);
@@ -1536,7 +1536,7 @@ void func_8018222C(s32 a0) {
         for (z = 0; z < 0x60; z += 0x20) {
             from[2] = z;
             to[2] = z;
-            if (func_8012D5E4(a0, (s32)from, (s32)to, 0x24) == 1) {
+            if (func_8012D5E4(a0, from, to, 0x24) == 1) {
                 D_80126B96 = 0x4002;
             }
         }
@@ -1632,7 +1632,7 @@ void func_80182494(void *a0) {
         for (s0 = -0x80; s0 < 0; s0 += 0x20) {
             sp10.vz = s0;
             sp18.vz = s0;
-            if (func_8012D5E4(s2, (s32)&sp10, (s32)&sp18, 0x24) == 1) {
+            if (func_8012D5E4(s2, &sp10, &sp18, 0x24) == 1) {
                 D_80126B96 = 0x4002;
             }
         }
@@ -2158,19 +2158,19 @@ void func_801833D8(void *a0) {
 
     one = 1;
 
-    if (func_8012D5E4((s32)a0, (s32)D_801901B4, (s32)D_801901BC, 0x10) == one) {
+    if (func_8012D5E4(a0, D_801901B4, D_801901BC, 0x10) == one) {
         u16 *pflags = &D_80126B96;
         *pflags |= 0x4000;
     }
     func_80184E9C((s32)a0, (s32)D_801901B4, (s32)D_801901BC);
 
-    if (func_8012D5E4((s32)a0, (s32)D_801901B4, (s32)D_801901C4, 0x10) == one) {
+    if (func_8012D5E4(a0, D_801901B4, D_801901C4, 0x10) == one) {
         u16 *pflags = &D_80126B96;
         *pflags |= 0x4000;
     }
     func_80184E9C((s32)a0, (s32)D_801901B4, (s32)D_801901C4);
 
-    if (func_8012D5E4((s32)a0, (s32)D_801901B4, (s32)D_801901CC, 0x10) == one) {
+    if (func_8012D5E4(a0, D_801901B4, D_801901CC, 0x10) == one) {
         u16 *pflags = &D_80126B96;
         *pflags |= 0x4000;
     }
@@ -2207,21 +2207,21 @@ void func_80183580(void *arg0) {
     CAST_NONSTRUCT(u16, (s32)(*(void **)((s32)arg0 + 0x20)), 0x18) =
         CAST_NONSTRUCT(u16, (s32)(*(void **)((s32)arg0 + 0x20)), 0x18) + 0x400;
 
-    result = func_8012D5E4((s32)arg0, (s32)D_801901B4, (s32)D_801901BC, 0x10);
+    result = func_8012D5E4(arg0, D_801901B4, D_801901BC, 0x10);
     if (result == 1) {
         q = &D_80126B96;
         *q = *q | 0x4000;
     }
     func_80184E9C((s32)arg0, (s32)D_801901B4, (s32)D_801901BC);
 
-    result = func_8012D5E4((s32)arg0, (s32)D_801901B4, (s32)D_801901C4, 0x10);
+    result = func_8012D5E4(arg0, D_801901B4, D_801901C4, 0x10);
     if (result == 1) {
         q = &D_80126B96;
         *q = *q | 0x4000;
     }
     func_80184E9C((s32)arg0, (s32)D_801901B4, (s32)D_801901C4);
 
-    result = func_8012D5E4((s32)arg0, (s32)D_801901B4, (s32)D_801901CC, 0x10);
+    result = func_8012D5E4(arg0, D_801901B4, D_801901CC, 0x10);
     if (result == 1) {
         q = &D_80126B96;
         *q = *q | 0x4000;

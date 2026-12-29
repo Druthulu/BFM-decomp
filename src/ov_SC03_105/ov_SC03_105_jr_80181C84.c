@@ -1110,8 +1110,8 @@ void func_80183F84(void *a0, void *a1) {
     mtx.t[1] = 0;
     mtx.t[0] = 0;
 
-    func_80020DA4((s32)((u8 *)a1 + 8), (s32)&mtx);
-    func_80020F34((s32)&mtx, (s32)((u8 *)a1 + 0x10));
+    func_80020DA4((u8 *)a1 + 8, &mtx);
+    func_80020F34(&mtx, (u8 *)a1 + 0x10);
 
     gte_SetRotMatrix(&mtx);
     gte_SetTransMatrix(&mtx);
@@ -1144,7 +1144,7 @@ void func_80183F84(void *a0, void *a1) {
         func_80016EF8(&prim, (void *)(*(s32 *)((u8 *)a0 + 0x20) + 0x34));
     } else {
         mtx = D_800AE620;
-        func_80020F34((s32)&mtx, (s32)(*(s32 *)((u8 *)a0 + 0x20) + 0x18));
+        func_80020F34(&mtx, *(s32 *)((u8 *)a0 + 0x20) + 0x18);
         mtx.t[0] = *(s32 *)(*(s32 *)((u8 *)a0 + 0x20) + 0x48);
         mtx.t[1] = *(s32 *)(*(s32 *)((u8 *)a0 + 0x20) + 0x4C);
         mtx.t[2] = *(s32 *)(*(s32 *)((u8 *)a0 + 0x20) + 0x50);
@@ -1423,7 +1423,7 @@ void func_801848A4(void *a0) {
         case 1:
         {
             s32 *p = *(s32 **)((u8 *)a0 + 0x40);
-            if ((((Unkstruct_801202A0 *)p)->unkE0.val & 1) != 0) {
+            if ((((Unkstruct_801202A0 *)p)->unkDC.w.unkE0.val & 1) != 0) {
                 u16 t0 = ((Unkstruct_8018364C *)a0)->unk34.u;
                 u16 t1 = ((Unkstruct_8018364C *)a0)->unk36.u;
                 u16 t2 = ((Unkstruct_8018364C *)a0)->unk38.u;
@@ -1703,7 +1703,7 @@ void func_80184E74(u8 *param_1)
     s32 b;
 
     s2 = *(u8 **)(s0 + 0x40);
-    if (((Unkstruct_801202A0 *)s2)->unkE0.val & 0x10) {
+    if (((Unkstruct_801202A0 *)s2)->unkDC.w.unkE0.val & 0x10) {
         func_80185218(s0);
         return;
     }

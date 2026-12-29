@@ -3,7 +3,7 @@ void func_8016BFD0(Unkstruct_8011D030 *a0, CVECTOR *a1, CVECTOR *a2, SVECTOR *a3
     MATRIX buf;
     s32 rest[8]; /* T21.c18: frame tail of the 0x40 matrix buffer (never touched) */
     Vec3_8016BFD0 v1;
-    Vec3_8016BFD0 v2;
+    SVECTOR v2;
     RenderHead *iVar5 = a0->unk20.h;
 
     a4->flags.u = 0x50000000;
@@ -19,9 +19,9 @@ void func_8016BFD0(Unkstruct_8011D030 *a0, CVECTOR *a1, CVECTOR *a2, SVECTOR *a3
     func_80013F3C(&buf);
     func_800123F0(&buf, iVar5->unk10.m.vy);
 
-    v2.x = a3->vx;
-    v2.y = a3->vy;
-    v2.z = a3->vz;
+    v2.vx = a3->vx;
+    v2.vy = a3->vy;
+    v2.vz = a3->vz;
     func_80020F34(&buf, &v2);
 
     buf.t[0] = v1.x;

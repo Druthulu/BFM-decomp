@@ -1,0 +1,791 @@
+--- ../../../../src/ov_SC01_000/ov_SC01_000_jr_8017BEBC.c	2026-12-29 07:30:34.952894722 -0700
++++ W/wt/src/ov_SC01_000/ov_SC01_000_jr_8017BEBC.c	2026-12-29 08:16:40.685651850 -0700
+@@ -144,20 +144,20 @@
+ }
+ 
+ 
+-void func_8017D164(u16 *arg0, u16 *arg1) {
+-    extern u16 D_80182698;
++void func_8017D164(SVECTOR *arg0, SVECTOR *arg1) {
++    extern SVECTOR D_80182698;
+     extern u16 D_8018269A;
+     extern u16 D_8018269C;
+-    extern u16 D_801826A0;
++    extern SVECTOR D_801826A0;
+     extern u16 D_801826A2;
+     extern u16 D_801826A4;
+ 
+-    D_80182698 = *(u16 *)((s32)arg0 + 0x0);
+-    D_8018269A = *(u16 *)((s32)arg0 + 0x2);
+-    D_8018269C = *(u16 *)((s32)arg0 + 0x4);
+-    D_801826A0 = *(u16 *)((s32)arg1 + 0x0);
+-    D_801826A2 = *(u16 *)((s32)arg1 + 0x2);
+-    D_801826A4 = *(u16 *)((s32)arg1 + 0x4);
++    D_80182698.vx = arg0->vx;
++    D_80182698.vy = arg0->vy;
++    D_80182698.vz = arg0->vz;
++    D_801826A0.vx = arg1->vx;
++    D_801826A0.vy = arg1->vy;
++    D_801826A0.vz = arg1->vz;
+ }
+ 
+ #define SHARED_FN func_8017D1B4
+@@ -252,17 +252,17 @@
+ 
+ extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
+ 
+-#define D_801A5722 (*(s16 *)((s32)&D_801A5720 + 2))
+-#define D_801A574E (*(s16 *)((s32)&D_801A574C + 2))
+-#define D_801A5752 (*(s16 *)((s32)&D_801A5750 + 2))
+-#define D_801A575E (*(s16 *)((s32)&D_801A575C + 2))
+-#define D_801A5762 (*(s16 *)((s32)&D_801A5760 + 2))
++#define D_801A5722 D_801A5720.i.hi.s
++#define D_801A574E D_801A574C.i.hi.s
++#define D_801A5752 D_801A5750.i.hi.s
++#define D_801A575E D_801A575C.i.hi.s
++#define D_801A5762 D_801A5760.i.hi.s
+ 
+ void func_8017D490(void)
+ {
+     s32 v;
+-    u16 *q0;
+-    u16 *q1;
++    SVECTOR *q0;
++    SVECTOR *q1;
+     s32 *r0;
+     s32 *r1;
+     s32 *r2;
+@@ -281,16 +281,16 @@
+         q0 = &D_801A5724;
+         q1 = &D_801A572C;
+         p->unk8.v0.unk8 = 0x190;
+-        D_801A5718 = 0xFB550000;
+-        D_801A571C = 0xFAC10000;
+-        *q0 = 0x4C8;
+-        D_801A5728 = -0x18C;
+-        *q1 = 0x151;
+-        D_801A5730 = -0x18C;
+-        D_801A5726 = D_801A571A;
+-        D_801A572E = D_801A571E;
++        D_801A5718.val = 0xFB550000;
++        D_801A571C.val = 0xFAC10000;
++        q0->vx = 0x4C8;
++        D_801A5724.vz = -0x18C;
++        q1->vx = 0x151;
++        D_801A572C.vz = -0x18C;
++        D_801A5724.vy = D_801A5718.i.hi.u;
++        D_801A572C.vy = D_801A571C.i.hi.u;
+         func_8017D164(q0, q1);
+-        D_801A5720 = 0;
++        D_801A5720.val = 0;
+         D_801A5734 = 0x16F8;
+         func_8017DD04(0, D_801A5722);
+         D_801A5738 = 0x3C;
+@@ -334,12 +334,12 @@
+         D_801A5734 -= 0x50;
+         if (D_801A5734 <= 0x1000) {
+             D_801A5734 = 0x1000;
+-            D_801A574C = 0xFF800000;
+-            D_801A5750 = 0xFF800000;
++            D_801A574C.val = 0xFF800000;
++            D_801A5750.val = 0xFF800000;
+             D_801A5758 = -0x10;
+             D_801A5754 = 0x200000;
+-            D_801A575C = 0x800000;
+-            D_801A5760 = 0x800000;
++            D_801A575C.val = 0x800000;
++            D_801A5760.val = 0x800000;
+             D_801A5768 = 0x10;
+             D_801A5764 = 0xFFE00000;
+             D_801A576C = 0x10;
+@@ -348,7 +348,7 @@
+         break;
+     case 6:
+         func_8017DD04(0, D_801A5722);
+-        r0 = &D_801A5750;
++        r0 = &D_801A5750.val;
+         r1 = &D_801A5754;
+         *r0 += *r1;
+         *r1 += 0xC0000;
+@@ -356,7 +356,7 @@
+             D_801A5752 = 0x80;
+         }
+         func_8017E3A0(D_801A574E, D_801A5758, D_801A5752, D_801A5758, D_801A576C, 0);
+-        r2 = &D_801A5760;
++        r2 = &D_801A5760.val;
+         r3 = &D_801A5764;
+         *r2 += *r3;
+         *r3 -= 0xC0000;
+@@ -415,7 +415,7 @@
+         func_8017DD04(0, D_801A5722);
+         D_801A573C++;
+         if (D_801A573C < 0xA0) {
+-            D_801A5720 += -0x18000;
++            D_801A5720.val += -0x18000;
+         }
+         if ((s16)func_80174ED4() != 0) {
+             D_801A5738 = 0x3C;
+@@ -474,8 +474,8 @@
+ void func_8017DD04(s32 arg0, s32 arg1)
+ {
+     extern u8 *D_800A5E60;
+-    u8 *pkt;
+-    register u8 *ob __asm__("$10");  // !FAKE: pin $10 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-priority
++    POLY_FT4 *pkt;
++    register u32 (*ob)[0x1000] __asm__("$10");  // !FAKE: pin $10 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-priority
+     u32 mlo;
+     u32 c80;
+     u32 cFF;
+@@ -483,123 +483,123 @@
+     u32 pad[2];
+ 
+     func_8017E1A8(D_801826EC, arg0, arg1, D_801A5734);
+-    pkt = D_800A5E60;
++    pkt = (POLY_FT4 *)D_800A5E60;
+ 
+-    *(u8 *)(pkt + 3) = 9;
+-    *(u8 *)(pkt + 7) = 0x2C;
+-    *(s16 *)(pkt + 0x16) = 0x8E;
+-    *(s16 *)(pkt + 0xE) = 0x7DC0;
++    setlen(pkt, 9);
++    pkt->code = 0x2C;
++    pkt->tpage = 0x8E;
++    pkt->clut = 0x7DC0;
+     c80 = 0x80;
+-    *(u8 *)(pkt + 6) = c80;
+-    *(u8 *)(pkt + 5) = c80;
+-    *(u8 *)(pkt + 4) = c80;
+-    *(u8 *)(pkt + 0xC) = 0x0;
+-    *(u8 *)(pkt + 0xD) = 0;
++    pkt->b0 = c80;
++    pkt->g0 = c80;
++    pkt->r0 = c80;
++    pkt->u0 = 0x0;
++    pkt->v0 = 0;
+     cFF = 0xFF;
+-    *(u8 *)(pkt + 0x14) = cFF;
+-    *(u8 *)(pkt + 0x15) = 0;
+-    *(u8 *)(pkt + 0x1C) = 0x0;
+-    *(u8 *)(pkt + 0x1D) = cFF;
+-    *(u8 *)(pkt + 0x24) = cFF;
+-    *(u8 *)(pkt + 0x25) = cFF;
+-    *(s16 *)(pkt + 0x8) = D_801826F0;
+-    *(s16 *)(pkt + 0xA) = D_801826F2;
+-    *(s16 *)(pkt + 0x10) = D_801826F8;
+-    *(s16 *)(pkt + 0x12) = D_801826FA;
+-    *(s16 *)(pkt + 0x18) = D_80182708;
+-    *(s16 *)(pkt + 0x1A) = D_8018270A;
+-    *(s16 *)(pkt + 0x20) = D_80182710;
+-    *(s16 *)(pkt + 0x22) = D_80182712;
++    pkt->u1 = cFF;
++    pkt->v1 = 0;
++    pkt->u2 = 0x0;
++    pkt->v2 = cFF;
++    pkt->u3 = cFF;
++    pkt->v3 = cFF;
++    pkt->x0 = D_801826EC[0].w;
++    pkt->y0 = D_801826EC[0].h;
++    pkt->x1 = D_801826EC[1].w;
++    pkt->y1 = D_801826EC[1].h;
++    pkt->x2 = D_801826EC[3].w;
++    pkt->y2 = D_801826EC[3].h;
++    pkt->x3 = D_801826EC[4].w;
++    pkt->y3 = D_801826EC[4].h;
+     mlo = 0xFFFFFF;
+-    *(u32 *)pkt = (*(u32 *)pkt & 0xFF000000) | (*(u32 *)((s32)D_800AA60C + (guess_g_DoubleBufferIndex << 14)) & mlo);
++    pkt->tag = (pkt->tag & 0xFF000000) | (D_800AA60C[guess_g_RenderWork->unkA3D2][0] & mlo);
+     ob = D_800AA60C;
+-    ((P_TAG_SC01_000_8017DD04 *)((s32)ob + (guess_g_DoubleBufferIndex << 14)))->b.addr = (u32)pkt;
+-    pkt += 0x28;
++    setaddr(ob[guess_g_RenderWork->unkA3D2], pkt);
++    pkt++;
+ 
+-    *(u8 *)(pkt + 3) = 9;
+-    *(u8 *)(pkt + 7) = 0x2C;
+-    *(s16 *)(pkt + 0x16) = 0x9F;
+-    *(s16 *)(pkt + 0xE) = 0x7DC0;
+-    *(u8 *)(pkt + 6) = c80;
+-    *(u8 *)(pkt + 5) = c80;
+-    *(u8 *)(pkt + 4) = c80;
+-    *(u8 *)(pkt + 0xC) = 0x40;
+-    *(u8 *)(pkt + 0xD) = 0;
+-    *(u8 *)(pkt + 0x14) = 0x7F;
+-    *(u8 *)(pkt + 0x15) = 0;
+-    *(u8 *)(pkt + 0x1C) = 0x40;
+-    *(u8 *)(pkt + 0x1D) = cFF;
+-    *(u8 *)(pkt + 0x24) = 0x7F;
+-    *(u8 *)(pkt + 0x25) = cFF;
+-    *(s16 *)(pkt + 0x8) = D_801826F8;
+-    *(s16 *)(pkt + 0xA) = D_801826FA;
+-    *(s16 *)(pkt + 0x10) = D_80182700;
+-    *(s16 *)(pkt + 0x12) = D_80182702;
+-    *(s16 *)(pkt + 0x18) = D_80182710;
+-    *(s16 *)(pkt + 0x1A) = D_80182712;
+-    *(s16 *)(pkt + 0x20) = D_80182718;
+-    *(s16 *)(pkt + 0x22) = D_8018271A;
+-    *(u32 *)pkt = (*(u32 *)pkt & 0xFF000000) | (*(u32 *)((s32)ob + (guess_g_DoubleBufferIndex << 14)) & mlo);
+-    ((P_TAG_SC01_000_8017DD04 *)((s32)ob + (guess_g_DoubleBufferIndex << 14)))->b.addr = (u32)pkt;
+-    pkt += 0x28;
+-
+-    *(u8 *)(pkt + 3) = 9;
+-    *(u8 *)(pkt + 7) = 0x2C;
+-    *(s16 *)(pkt + 0x16) = 0x8C;
+-    *(s16 *)(pkt + 0xE) = 0x7DC0;
+-    *(u8 *)(pkt + 6) = c80;
+-    *(u8 *)(pkt + 5) = c80;
+-    *(u8 *)(pkt + 4) = c80;
+-    *(u8 *)(pkt + 0xC) = 0x0;
+-    *(u8 *)(pkt + 0xD) = 0;
+-    *(u8 *)(pkt + 0x14) = cFF;
+-    *(u8 *)(pkt + 0x15) = 0;
+-    *(u8 *)(pkt + 0x1C) = 0x0;
++    setlen(pkt, 9);
++    pkt->code = 0x2C;
++    pkt->tpage = 0x9F;
++    pkt->clut = 0x7DC0;
++    pkt->b0 = c80;
++    pkt->g0 = c80;
++    pkt->r0 = c80;
++    pkt->u0 = 0x40;
++    pkt->v0 = 0;
++    pkt->u1 = 0x7F;
++    pkt->v1 = 0;
++    pkt->u2 = 0x40;
++    pkt->v2 = cFF;
++    pkt->u3 = 0x7F;
++    pkt->v3 = cFF;
++    pkt->x0 = D_801826EC[1].w;
++    pkt->y0 = D_801826EC[1].h;
++    pkt->x1 = D_801826EC[2].w;
++    pkt->y1 = D_801826EC[2].h;
++    pkt->x2 = D_801826EC[4].w;
++    pkt->y2 = D_801826EC[4].h;
++    pkt->x3 = D_801826EC[5].w;
++    pkt->y3 = D_801826EC[5].h;
++    pkt->tag = (pkt->tag & 0xFF000000) | (ob[guess_g_RenderWork->unkA3D2][0] & mlo);
++    setaddr(ob[guess_g_RenderWork->unkA3D2], pkt);
++    pkt++;
++
++    setlen(pkt, 9);
++    pkt->code = 0x2C;
++    pkt->tpage = 0x8C;
++    pkt->clut = 0x7DC0;
++    pkt->b0 = c80;
++    pkt->g0 = c80;
++    pkt->r0 = c80;
++    pkt->u0 = 0x0;
++    pkt->v0 = 0;
++    pkt->u1 = cFF;
++    pkt->v1 = 0;
++    pkt->u2 = 0x0;
+     cDF = 0xDF;
+-    *(u8 *)(pkt + 0x1D) = cDF;
+-    *(u8 *)(pkt + 0x24) = cFF;
+-    *(u8 *)(pkt + 0x25) = cDF;
+-    *(s16 *)(pkt + 0x8) = D_80182708;
+-    *(s16 *)(pkt + 0xA) = D_8018270A;
+-    *(s16 *)(pkt + 0x10) = D_80182710;
+-    *(s16 *)(pkt + 0x12) = D_80182712;
+-    *(s16 *)(pkt + 0x18) = D_80182720;
+-    *(s16 *)(pkt + 0x1A) = D_80182722;
+-    *(s16 *)(pkt + 0x20) = D_80182728;
+-    *(s16 *)(pkt + 0x22) = D_8018272A;
+-    *(u32 *)pkt = (*(u32 *)pkt & 0xFF000000) | (*(u32 *)((s32)ob + (guess_g_DoubleBufferIndex << 14)) & mlo);
+-    ((P_TAG_SC01_000_8017DD04 *)((s32)ob + (guess_g_DoubleBufferIndex << 14)))->b.addr = (u32)pkt;
+-    pkt += 0x28;
++    pkt->v2 = cDF;
++    pkt->u3 = cFF;
++    pkt->v3 = cDF;
++    pkt->x0 = D_801826EC[3].w;
++    pkt->y0 = D_801826EC[3].h;
++    pkt->x1 = D_801826EC[4].w;
++    pkt->y1 = D_801826EC[4].h;
++    pkt->x2 = D_801826EC[6].w;
++    pkt->y2 = D_801826EC[6].h;
++    pkt->x3 = D_801826EC[7].w;
++    pkt->y3 = D_801826EC[7].h;
++    pkt->tag = (pkt->tag & 0xFF000000) | (ob[guess_g_RenderWork->unkA3D2][0] & mlo);
++    setaddr(ob[guess_g_RenderWork->unkA3D2], pkt);
++    pkt++;
+     __asm__("" :: "r"(mlo), "r"(mlo), "r"(mlo), "r"(mlo), "r"(mlo), "r"(mlo));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-priority
+ 
+-    *(u8 *)(pkt + 3) = 9;
+-    *(u8 *)(pkt + 7) = 0x2C;
+-    *(s16 *)(pkt + 0x16) = 0x9F;
+-    *(s16 *)(pkt + 0xE) = 0x7DC0;
+-    *(u8 *)(pkt + 6) = c80;
+-    *(u8 *)(pkt + 5) = c80;
+-    *(u8 *)(pkt + 4) = c80;
+-    *(u8 *)(pkt + 0xC) = 0x0;
+-    *(u8 *)(pkt + 0xD) = 0;
+-    *(u8 *)(pkt + 0x14) = 0x3F;
+-    *(u8 *)(pkt + 0x15) = 0;
+-    *(u8 *)(pkt + 0x1C) = 0x0;
+-    *(u8 *)(pkt + 0x1D) = cDF;
+-    *(u8 *)(pkt + 0x24) = 0x3F;
+-    *(u8 *)(pkt + 0x25) = cDF;
+-    *(s16 *)(pkt + 0x8) = D_80182710;
+-    *(s16 *)(pkt + 0xA) = D_80182712;
+-    *(s16 *)(pkt + 0x10) = D_80182718;
+-    *(s16 *)(pkt + 0x12) = D_8018271A;
+-    *(s16 *)(pkt + 0x18) = D_80182728;
+-    *(s16 *)(pkt + 0x1A) = D_8018272A;
+-    *(s16 *)(pkt + 0x20) = D_80182730;
+-    *(s16 *)(pkt + 0x22) = D_80182732;
+-    *(u32 *)pkt = (*(u32 *)pkt & 0xFF000000) | (*(u32 *)((s32)ob + (guess_g_DoubleBufferIndex << 14)) & mlo);
+-    ((P_TAG_SC01_000_8017DD04 *)((s32)ob + (guess_g_DoubleBufferIndex << 14)))->b.addr = (u32)pkt;
+-    pkt += 0x28;
++    setlen(pkt, 9);
++    pkt->code = 0x2C;
++    pkt->tpage = 0x9F;
++    pkt->clut = 0x7DC0;
++    pkt->b0 = c80;
++    pkt->g0 = c80;
++    pkt->r0 = c80;
++    pkt->u0 = 0x0;
++    pkt->v0 = 0;
++    pkt->u1 = 0x3F;
++    pkt->v1 = 0;
++    pkt->u2 = 0x0;
++    pkt->v2 = cDF;
++    pkt->u3 = 0x3F;
++    pkt->v3 = cDF;
++    pkt->x0 = D_801826EC[4].w;
++    pkt->y0 = D_801826EC[4].h;
++    pkt->x1 = D_801826EC[5].w;
++    pkt->y1 = D_801826EC[5].h;
++    pkt->x2 = D_801826EC[7].w;
++    pkt->y2 = D_801826EC[7].h;
++    pkt->x3 = D_801826EC[8].w;
++    pkt->y3 = D_801826EC[8].h;
++    pkt->tag = (pkt->tag & 0xFF000000) | (ob[guess_g_RenderWork->unkA3D2][0] & mlo);
++    setaddr(ob[guess_g_RenderWork->unkA3D2], pkt);
++    pkt++;
+ 
+-    D_800A5E60 = pkt;
++    D_800A5E60 = (u8 *)pkt;
+ }
+ 
+ 
+@@ -641,43 +641,43 @@
+ /* $v0 at exit: or $v0, $v0, $a3 at ov_SC01_000:0x8017E384; asm body, no C return */
+ s32 func_8017E210(s32 arg0)
+ {
+-    u8 *p;
+-    u32 *q;
++    PktTpSprt_8013DD68 *p;
++    u32 (*q)[0x1000];
+     register u32 mlo __asm__("$7");  // !FAKE: pin $7 — NEEDED DIFFERS (P36 rung B tus10) wall:lreg-copy-pref
+     u32 mhi;
+     s32 frame_pad[2];
+ 
+ #define EMIT_E210(TAG, UV, VY)                       \
+-    *(u8  *)(p + 0x03) = 5;                     \
+-    *(u32 *)(p + 0x04) = (TAG);                 \
+-    *(u8  *)(p + 0x0B) = 0x64;                  \
+-    *(u8  *)(p + 0x0A) = arg0;                  \
+-    *(u8  *)(p + 0x09) = arg0;                  \
+-    *(u8  *)(p + 0x08) = arg0;                  \
+-    *(s16 *)(p + 0x0C) = -0x50;                 \
+-    *(s16 *)(p + 0x0E) = -0x10;                 \
+-    *(u8  *)(p + 0x10) = 0;                     \
+-    *(u8  *)(p + 0x11) = (VY);                  \
+-    *(s16 *)(p + 0x12) = (UV);                  \
+-    *(s16 *)(p + 0x14) = 0xA0;                  \
+-    *(s16 *)(p + 0x16) = 0x20;                  \
+-    *(u8  *)(p + 0x0B) = 0x66;
++    setlen(p, 5);                    \
++    p->tpage = (TAG);                 \
++    p->code = 0x64;                  \
++    p->b0 = arg0;                  \
++    p->g0 = arg0;                  \
++    p->r0 = arg0;                  \
++    p->x0 = -0x50;                 \
++    p->y0 = -0x10;                 \
++    p->u0 = 0;                     \
++    p->v0 = (VY);                  \
++    p->clut = (UV);                  \
++    p->w = 0xA0;                  \
++    p->h = 0x20;                  \
++    p->code = 0x66;
+ 
+ #define HEAD1_E210()                                                            \
+-    *(u32 *)p = (*(u32 *)p & mhi) |                                        \
+-        (*(u32 *)&D_800AA608[(guess_g_DoubleBufferIndex & 0xFFFF) << 14] & mlo);          \
+-    q = (u32 *)D_800AA608;
++    p->tag = (p->tag & mhi) |                                        \
++        (D_800AA608[guess_g_RenderWork->unkA3D2 & 0xFFFF][0] & mlo);          \
++    q = D_800AA608;
+ 
+ #define HEADN_E210()                                                            \
+-    *(u32 *)p = (*(u32 *)p & mhi) |                                        \
+-        (*(u32 *)((s32)q + ((guess_g_DoubleBufferIndex & 0xFFFF) << 14)) & mlo);
++    p->tag = (p->tag & mhi) |                                        \
++        (q[guess_g_RenderWork->unkA3D2 & 0xFFFF][0] & mlo);
+ 
+ #define TAILL_E210(TAIL)                                                        \
+     {                                                                      \
+     u32 *addrw;                                                            \
+     u32 v1;                                                                \
+     u32 val;                                                               \
+-    addrw = (u32 *)((s32)q + ((guess_g_DoubleBufferIndex & 0xFFFF) << 14));               \
++    addrw = q[guess_g_RenderWork->unkA3D2 & 0xFFFF];               \
+     v1 = (u32)p & mlo;                                                     \
+     val = *addrw;                                                          \
+     TAIL;                                                                  \
+@@ -686,16 +686,16 @@
+ 
+     (void)&frame_pad;
+ 
+-    p = D_800A5E60;
++    p = (PktTpSprt_8013DD68 *)D_800A5E60;
+ 
+     EMIT_E210(0xE100003E, 0x4017, 0)
+     mlo = 0xFFFFFF;
+     mhi = 0xFF000000;
+     HEAD1_E210()
+-    TAILL_E210(p += 0x18)
++    TAILL_E210(p++)
+     EMIT_E210(0xE100005E, 0x4057, 0x20)
+     HEADN_E210()
+-    TAILL_E210(D_800A5E60 = (p += 0x18))
++    TAILL_E210(D_800A5E60 = (u8 *)++p)
+ }
+ 
+ #undef EMIT_E210
+@@ -708,57 +708,57 @@
+ {
+     extern u8 *D_800A5E60;
+ 
+-    u8 *prim;
++    LINE_G2 *prim;
+     Unkstruct_8012956C *fl;
+-    u32 *q;
++    u32 (*q)[0x1000];
+     u32 *addrw;
+     u32 v1;
+     u32 val;
+     u32 mlo, mhi;
+     volatile s32 pad;
+ 
+-    prim = D_800A5E60;
++    prim = (LINE_G2 *)D_800A5E60;
+     fl = guess_g_RenderWork;
+-    prim[3] = 4;
+-    prim[7] = 0x50;
++    setlen(prim, 4);
++    prim->code = 0x50;
+     if (arg5 == 0) {
+-        prim[0xC] = 0xFF;
+-        prim[0xE] = 0;
+-        prim[0xD] = 0;
+-        prim[4] = arg4;
+-        prim[6] = 0;
++        prim->r1 = 0xFF;
++        prim->b1 = 0;
++        prim->g1 = 0;
++        prim->r0 = arg4;
++        prim->b0 = 0;
+     } else {
+-        prim[0xE] = 0xFF;
+-        prim[0xD] = 0;
+-        prim[0xC] = 0;
+-        prim[6] = arg4;
+-        prim[4] = 0;
++        prim->b1 = 0xFF;
++        prim->g1 = 0;
++        prim->r1 = 0;
++        prim->b0 = arg4;
++        prim->r0 = 0;
+     }
+-    do { prim[5] = 0; } while (0);  // !FAKE: do-while — a LOOP-note scheduling barrier (sched.c:2058-2074; P36 R7)
++    do { prim->g0 = 0; } while (0);  // !FAKE: do-while — a LOOP-note scheduling barrier (sched.c:2058-2074; P36 R7)
+     mlo = 0xFFFFFF;
+-    ((Unkstruct_8017E3A0 *)prim)->unk8.h.hi = a1;
++    prim->y0 = a1;
+     mhi = 0xFF000000;
+-    ((Unkstruct_8017E3A0 *)prim)->unk8.h.lo = a0;
+-    ((Unkstruct_8017E3A0 *)prim)->unk10.h.lo = a2;
+-    ((Unkstruct_8017E3A0 *)prim)->unk10.h.hi = a3;
+-    ((Unkstruct_8017E3A0 *)prim)->unk0 = (((Unkstruct_8017E3A0 *)prim)->unk0 & mhi) | (*(u32 *)&D_800AA608[fl->unkA3D2 << 14] & mlo);
+-    q = (u32 *)D_800AA608;
+-    addrw = (u32 *)((s32)q + (fl->unkA3D2 << 14));
++    prim->x0 = a0;
++    prim->x1 = a2;
++    prim->y1 = a3;
++    prim->tag = (prim->tag & mhi) | (D_800AA608[fl->unkA3D2][0] & mlo);
++    q = D_800AA608;
++    addrw = q[fl->unkA3D2];
+     v1 = (u32)prim & mlo;
+     val = *addrw;
+-    D_800A5E60 = (prim += 20);
++    D_800A5E60 = (u8 *)++prim;
+     *addrw = (val & mhi) | v1;
+ }
+ 
+ 
+ void func_8017E4A0(void)
+ {
+-    u8 *p;
++    PktTpSprt_8013DD68 *p;
+     register u32 u __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B tus10) wall:cse-const-fold
+     register u32 w __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B tus10) wall:cse-const-fold
+     u32 mlo;
+     u32 mhi;
+-    u32 ent;
++    u32 *ent;
+     u32 c64;
+     s32 frame_pad[2];
+     extern u8 *D_800A5E60;
+@@ -767,42 +767,42 @@
+     w = 0xE100001E;
+     mlo = 0xFFFFFF;
+ 
+-    p = D_800A5E60;
++    p = (PktTpSprt_8013DD68 *)D_800A5E60;
+     mhi = 0xFF000000;
+-    *(s8 *)(p + 3) = 5;
++    setlen(p, 5);
+     __asm__ __volatile__("li\t%0,0x64\n\tsw\t%1,4(%2)"  // !FAKE: instruction li — REFUSED instruction `li` has no C spelling in the table (P36 rung B tus10) wall:no-c-spelling
+                          : "=&r"(c64)
+                          : "r"(w), "r"(p)
+                          : "memory");
+-    *(s8 *)(p + 0xB) = c64;
++    p->code = c64;
+     w = 0x80;
+-    *(s16 *)(p + 0xC) = -0x40;
+-    *(s16 *)(p + 0xE) = 0x50;
+-    *(s16 *)(p + 0x12) = 0x40D7;
+-    *(s16 *)(p + 0x14) = 0xA0;
+-    *(s16 *)(p + 0x16) = 0x20;
+-    *(s16 *)(p + 0x14) = 0x80;
+-    *(s8 *)(p + 0xA) = w;
+-    *(s8 *)(p + 0x9) = w;
+-    *(s8 *)(p + 0x8) = w;
+-    *(s8 *)(p + 0x10) = 0;
+-    *(s8 *)(p + 0x11) = w;
+-    *(s16 *)(p + 0x16) = 0x10;
+-
+-    u = guess_g_DoubleBufferIndex & 0xFFFF;
+-    w = *(u32 *)p;
+-    u = *(u32 *)(D_800A6614 + (u << 14));
++    p->x0 = -0x40;
++    p->y0 = 0x50;
++    p->clut = 0x40D7;
++    p->w = 0xA0;
++    p->h = 0x20;
++    p->w = 0x80;
++    p->b0 = w;
++    p->g0 = w;
++    p->r0 = w;
++    p->u0 = 0;
++    p->v0 = w;
++    p->h = 0x10;
++
++    u = guess_g_RenderWork->unkA3D2 & 0xFFFF;
++    w = p->tag;
++    u = D_800A6614[u][0];
+     w = (w & mhi) | (u & mlo);
+-    *(u32 *)p = w;
++    p->tag = w;
+ 
+     u = (u32)D_800A6614;
+-    ent = (u32 *)(u + ((guess_g_DoubleBufferIndex & 0xFFFF) << 14));
++    ent = (u32 *)(u + ((guess_g_RenderWork->unkA3D2 & 0xFFFF) << 14));
+     mlo = (u32)p & mlo;
+-    u = *(u32 *)ent;
+-    p += 0x18;
+-    D_800A5E60 = p;
++    u = *ent;
++    p++;
++    D_800A5E60 = (u8 *)p;
+     u = (u & mhi) | mlo;
+-    *(u32 *)ent = u;
++    *ent = u;
+ }
+ 
+ 
+@@ -812,47 +812,47 @@
+ 
+ void func_8017E594(s32 arg0, s32 arg1, s32 arg2, u8 arg3)
+ {
+-    u8 *p;
+-    u32 *q;
++    PktTpSprt_8013DD68 *p;
++    u32 (*q)[0x1000];
+     register u32 mlo __asm__("$10");  // !FAKE: pin $10 — NEEDED DIFFERS (P36 rung B tus10) wall:lreg-priority
+     register u32 mhi __asm__("$12");  // !FAKE: pin $12 — NEEDED DIFFERS (P36 rung B tus10) wall:lreg-priority
+     s32 h0;
+     s32 frame_pad[2];
+ 
+ #define EMIT(TAG, UV, VY, W, H)                 \
+-    *(u8  *)(p + 0x03) = 5;                     \
+-    *(u32 *)(p + 0x04) = (TAG);                 \
+-    *(u8  *)(p + 0x0B) = 0x64;                  \
+-    *(u8  *)(p + 0x0A) = arg3;                  \
+-    *(u8  *)(p + 0x09) = arg3;                  \
+-    *(u8  *)(p + 0x08) = arg3;                  \
+-    *(s16 *)(p + 0x0C) = -0x80;                 \
+-    *(s16 *)(p + 0x0E) = 0;                     \
+-    *(u8  *)(p + 0x10) = 0;                     \
+-    *(u8  *)(p + 0x11) = (VY);                  \
+-    *(s16 *)(p + 0x12) = (UV);                  \
+-    *(s16 *)(p + 0x14) = 0xA0;                  \
+-    *(s16 *)(p + 0x16) = 0x20;                  \
+-    *(u8  *)(p + 0x0B) = 0x66;                  \
+-    *(s16 *)(p + 0x0E) = (W);                   \
+-    *(s16 *)(p + 0x14) = 0x100;                 \
+-    *(s16 *)(p + 0x16) = (H);
++    setlen(p, 5);                    \
++    p->tpage = (TAG);                 \
++    p->code = 0x64;                  \
++    p->b0 = arg3;                  \
++    p->g0 = arg3;                  \
++    p->r0 = arg3;                  \
++    p->x0 = -0x80;                 \
++    p->y0 = 0;                     \
++    p->u0 = 0;                     \
++    p->v0 = (VY);                  \
++    p->clut = (UV);                  \
++    p->w = 0xA0;                  \
++    p->h = 0x20;                  \
++    p->code = 0x66;                  \
++    p->y0 = (W);                   \
++    p->w = 0x100;                 \
++    p->h = (H);
+ 
+ #define HEAD1()                                                             \
+-    *(u32 *)p = (*(u32 *)p & mhi) |                                  \
+-        (*(u32 *)&D_800AA608[(guess_g_DoubleBufferIndex & 0xFFFF) << 14] & mlo);      \
+-    q = (u32 *)D_800AA608;
++    p->tag = (p->tag & mhi) |                                  \
++        (D_800AA608[guess_g_RenderWork->unkA3D2 & 0xFFFF][0] & mlo);      \
++    q = D_800AA608;
+ 
+ #define HEADN()                                                             \
+-    *(u32 *)p = (*(u32 *)p & mhi) |                                  \
+-        (*(u32 *)((s32)q + ((guess_g_DoubleBufferIndex & 0xFFFF) << 14)) & mlo);
++    p->tag = (p->tag & mhi) |                                  \
++        (q[guess_g_RenderWork->unkA3D2 & 0xFFFF][0] & mlo);
+ 
+ #define TAILL(TAIL)                                                         \
+     {                                                                       \
+     u32 *addrw;                                                             \
+     u32 v1;                                                                 \
+     u32 val;                                                                \
+-    addrw = (u32 *)((s32)q + ((guess_g_DoubleBufferIndex & 0xFFFF) << 14));                \
++    addrw = q[guess_g_RenderWork->unkA3D2 & 0xFFFF];                \
+     v1 = (u32)p & mlo;                                                 \
+     val = *addrw;                                                           \
+     TAIL;                                                                   \
+@@ -862,34 +862,34 @@
+     (void)&frame_pad;
+ 
+     h0 = arg0;
+-    p = D_800A5E60;
++    p = (PktTpSprt_8013DD68 *)D_800A5E60;
+ 
+     EMIT(0xE100003E, 0x4097, 0x40, arg1 - arg0, h0)
+     mlo = 0xFFFFFF;
+     mhi = 0xFF000000;
+     HEAD1()
+-    TAILL(p += 0x18)
++    TAILL(p++)
+     EMIT(0xE100005E, 0x4117, 0x90, arg1 - arg0, h0)
+     HEADN()
+-    TAILL(p += 0x18)
++    TAILL(p++)
+     EMIT(0xE100003E, 0x4097, 0x5F - arg0, arg1, arg0 + 1)
+     HEADN()
+-    TAILL(p += 0x18)
++    TAILL(p++)
+     EMIT(0xE100005E, 0x4117, -0x51 - arg0, arg1, arg0 + 1)
+     HEADN()
+-    TAILL(p += 0x18)
++    TAILL(p++)
+     EMIT(0xE100003E, 0x4097, 0x60, arg2 - arg0, h0)
+     HEADN()
+-    TAILL(p += 0x18)
++    TAILL(p++)
+     EMIT(0xE100005E, 0x4117, 0xB0, arg2 - arg0, h0)
+     HEADN()
+-    TAILL(p += 0x18)
++    TAILL(p++)
+     EMIT(0xE100003E, 0x4097, 0x7F - arg0, arg2, arg0 + 1)
+     HEADN()
+-    TAILL(p += 0x18)
++    TAILL(p++)
+     EMIT(0xE100005E, 0x4117, -0x31 - arg0, arg2, arg0 + 1)
+     HEADN()
+-    TAILL(D_800A5E60 = (p += 0x18))
++    TAILL(D_800A5E60 = (u8 *)++p)
+ }
+ 
+     void func_8017EB28(void) {
+--- ../../../../src/ov_SC01_000/ov_SC01_000.h	2026-12-29 02:12:04.814141812 -0700
++++ W/wt/src/ov_SC01_000/ov_SC01_000.h	2026-12-29 08:16:40.685192575 -0700
+@@ -10,7 +10,7 @@
+ extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
+ extern u16 D_80078EAC;
+ extern int D_800A2E20;
+-extern u8 D_800AA60C[];
++extern u32 D_800AA60C[][0x1000];
+ extern Blk20 D_800AE620;
+ extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+ extern CdFileLoc_80128C98 cdFileLocTable[];
+@@ -236,7 +236,7 @@
+ extern void (*D_8018267C[])(void);
+ extern void (*D_801826A8[])(void);
+ extern s16 D_801826B0[];
+-extern u8 D_801826EC[];
++extern RECT D_801826EC[];
+ extern u16 D_801826F0;
+ extern u16 D_801826F2;
+ extern u16 D_801826F8;
+@@ -261,15 +261,15 @@
+ extern s32 D_801A43DC;
+ extern int D_801A4570;
+ extern s32 D_801A4574;
+-extern s32 D_801A5718;
++extern HiLo32 D_801A5718;
+ extern u16 D_801A571A;
+-extern s32 D_801A571C;
++extern HiLo32 D_801A571C;
+ extern u16 D_801A571E;
+-extern s32 D_801A5720;
+-extern u16 D_801A5724;
++extern HiLo32 D_801A5720;
++extern SVECTOR D_801A5724;
+ extern u16 D_801A5726;
+ extern s16 D_801A5728;
+-extern u16 D_801A572C;
++extern SVECTOR D_801A572C;
+ extern u16 D_801A572E;
+ extern s16 D_801A5730;
+ extern s32 D_801A5734;
+@@ -278,12 +278,12 @@
+ extern s32 D_801A5740;
+ extern s32 D_801A5744;
+ extern s32 D_801A5748;
+-extern s32 D_801A574C;
+-extern s32 D_801A5750;
++extern HiLo32 D_801A574C;
++extern HiLo32 D_801A5750;
+ extern s32 D_801A5754;
+ extern s32 D_801A5758;
+-extern s32 D_801A575C;
+-extern s32 D_801A5760;
++extern HiLo32 D_801A575C;
++extern HiLo32 D_801A5760;
+ extern s32 D_801A5764;
+ extern s32 D_801A5768;
+ extern s32 D_801A576C;
+@@ -351,7 +351,7 @@
+ extern void func_80177DA8(Sp_80175DA8 *, u32, int);
+ extern void func_8017CFD4(void);
+ extern void func_8017CFFC(void);
+-extern void func_8017D164(u16 *, u16 *);
++extern void func_8017D164(SVECTOR *, SVECTOR *);
+ extern void func_8017D1B4(Unkstruct_80126948 *);
+ extern void func_8017D290(Unkstruct_80126948 *, SVECTOR *);
+ extern void func_8017DD04(s32, s32);

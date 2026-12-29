@@ -10,7 +10,7 @@
      /* 0x20 */
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 
 
@@ -677,8 +677,8 @@ void func_8017F16C(s32 a0) {
         *(s32 *)(a1 + 0x04) |= 0x48000000;
         *(u16 *)(a1 + 0x2C) = 0xC080;
 
-        func_8017F5C4((s32 *)a0);
-        func_8017F5E0((s32 *)a0);
+        func_8017F5C4(a0);
+        func_8017F5E0(a0);
 
         ((Unkstruct_80126B58 *)a0)->unk2C.val = 0;
         ((Unkstruct_80126B58 *)a0)->unk30 = 0;
@@ -700,7 +700,7 @@ void func_8017F228(s32 param_1) {
     void *puVar2;
 
     iVar3 = ((Unkstruct_80126B58 *)param_1)->unk20.val;
-    func_8017F5E0((s32 *)param_1);
+    func_8017F5E0(param_1);
     if (((Unkstruct_80126B58 *)param_1)->unk30 == 0) {
         puVar2 = D_801883C0[((Unkstruct_80126B58 *)param_1)->unk2C.val];
         if (D_801883C0[((Unkstruct_80126B58 *)param_1)->unk2C.val] == 0) {
@@ -793,7 +793,7 @@ void func_8017F228(s32 param_1) {
  * -> declaration order IS frame order (gcc-2.7.2 MIPS frame grows upward).
  */
 
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 
 void func_8017F65C(s32 param_1) {
 
@@ -815,7 +815,7 @@ void func_8017F65C(s32 param_1) {
         func_8001CF00(p);
         *(s32 *)(p + 0x4) |= 0x80000000;
         guess_CopyVec3HighHalves(obj + 4, (s32 *)buf);
-        func_80015954((s32)buf, param_1 + 4);
+        func_80015954(buf, param_1 + 4);
 
         sc = D_80188434[((Unkstruct_80126B58 *)param_1)->unk30];
         *(u16 *)(p + 0x18) = *(u16 *)(p + 0x1a) = *(u16 *)(p + 0x1c) = sc;
@@ -1643,7 +1643,7 @@ void func_80180FF8(void *param_1) {
     }
 }
 
-s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+s32 func_8012DEB8(s32 a0, SVECTOR *a1, SVECTOR *a2);
 
 void func_80181130(s32 a0, s32 a1) {
     u16 buf[4];
@@ -1653,7 +1653,7 @@ void func_80181130(s32 a0, s32 a1) {
         buf[0] = *(u16 *)(D_80192E6C + off);
         buf[1] = *(u16 *)(D_80192E6E + off);
         buf[2] = *(u16 *)(D_80192E70 + off) - 0x14;
-        if (func_8012DEB8(a0, (s32)(D_80192E6C + off), (s32)buf) != 0) {
+        if (func_8012DEB8(a0, D_80192E6C + off, buf) != 0) {
             D_80126B98 = 0x14;
         }
     }
@@ -2369,7 +2369,7 @@ void func_80182764(s32 param_1) {
             v->unk34.i.lo.u = 0x2000;
         }
     } else {
-        if (func_8012D5E4(s0, (s32)&D_8019A168, (s32)&D_800D3918, 0x19) == 0 &&
+        if (func_8012D5E4(s0, &D_8019A168, &D_800D3918, 0x19) == 0 &&
             (((Unkstruct_801202A0 *)s0)->unk70 == 2 || D_80126D50 == 0) &&
             guess_TickWaitTimer(s0) == 0) {
             return;
@@ -2687,7 +2687,7 @@ s32 arg0;
 void func_801831FC(s32 a0) {
 
     if (((Unkstruct_801202A0 *)a0)->unk94 < 0x3D) {
-        if (func_8012D5E4(a0, (s32)D_8019DC24, (s32)D_8019DC2C, 0x20) == 1) {
+        if (func_8012D5E4(a0, D_8019DC24, D_8019DC2C, 0x20) == 1) {
             D_80126B96 = 4;
         }
     }
@@ -2804,7 +2804,7 @@ void func_8018359C(void *a0) {
 
     if (((Unkstruct_801202A0 *)a0)->unk1C == 9) {
 
-        func_8012D5E4((s32)a0, (s32)D_801A8C54, (s32)(D_801A8C54 + 8), 0x10);
+        func_8012D5E4(a0, D_801A8C54, &D_801A8C54[1], 0x10);
 
         if (((Unkstruct_801202A0 *)a0)->unk70 & 0x8000) {
             u16 out[4];
@@ -2873,7 +2873,7 @@ void func_80183750(u8 *a0) {
         sp10[0] = 2;
         sp10[1] = 0xF;
         sp10[2] = -2;
-        func_80184614((s32)a0, (u16 *)sp10, 0xD);
+        func_80184614(a0, (u16 *)sp10, 0xD);
     }
 }
 
@@ -2988,7 +2988,7 @@ void func_80183AD8(s32 param_1)
     p = ((Unkstruct_801202A0 *)param_1)->unkCC.val;
     *(u16 *)(p + 0x14) = *(u16 *)(p + 0x14) + 0x80;
     if (func_8012CBF4(param_1) == 0) {
-        if (func_8012D5E4(param_1, (s32)&D_801A8CB0, (s32)((u8 *)&D_801A8CB0 + 8), 0x10) == 0 &&
+        if (func_8012D5E4(param_1, &D_801A8CB0, (u8 *)&D_801A8CB0 + 8, 0x10) == 0 &&
             --((Unkstruct_801202A0 *)param_1)->unk1C != 0) {
             return;
         }

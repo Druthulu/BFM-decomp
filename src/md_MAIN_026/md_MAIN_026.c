@@ -137,7 +137,7 @@ void func_800CB278(Unkstruct_80126B58 *param_1)
     param_1->unk20.val = (iVar1 = func_80146578());
     ivar3 = (s32)iVar1;
     if (iVar1 != 0) {
-        guess_InitObjectKind6(iVar1, (void *)base);
+        guess_InitObjectKind6(iVar1, base);
         guess_BuildCircle12Points((void *)base, 0x80);
         iVar1->head.unk18.w.unk18.s = 0;
         iVar1->head.unk18.w.unk1A.s = 0;
@@ -230,7 +230,7 @@ void func_800CB470(Ent_80164930_80164930 *arg0) { s32 *q_0;
 
 
 void func_800CB5F4(Ent_80164930_80164930 *a0) {
-    func_80146EC0(a0->unk4C.val, &a0->unk4, (s32)&D_800CBB40, (s32)&D_800CBB38);
+    func_80146EC0(a0->unk4C.p, &a0->unk4, &D_800CBB40, (SVECTOR *)D_800CBB38);
 }
 
 void func_800CB62C(Ent_80164930_80164930 *arg0) {

@@ -7,5 +7,5 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         a0->unk2 = 1;
     }
     a0->unk5C.h.unk5C = a0->unk78->unk2;
-    a0->unkE0.val = 0;
+    a0->unkDC.w.unkE0.val = 0;
 }

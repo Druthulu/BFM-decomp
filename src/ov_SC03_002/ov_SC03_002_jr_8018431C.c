@@ -563,8 +563,7 @@ void func_80184E84(s32 *a0)
 
 extern void func_80178BF8(void);
 
-s32 func_80184F10(a0)
-void *a0;
+s32 func_80184F10(Unkstruct_801202A0 *a0)
 {
     if (func_8012BD14(((Unkstruct_801202A0 *)a0)->unk64) > 0x1000) {
         return 0;
@@ -674,7 +673,7 @@ void func_80185030(void *arg0) {
 
 extern void func_80178BF8(void);      /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2539) */
 
-s32 func_801851DC(void *a0)
+s32 func_801851DC(Unkstruct_801202A0 *a0)
 {
     if (*(u16 *)((s32)((Unkstruct_801202A0 *)a0)->unk64 + 0x2) != 1) {
         return 0;

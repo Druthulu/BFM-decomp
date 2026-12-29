@@ -423,8 +423,7 @@ void func_80185EDC(s32 *a0)
 
 extern void func_80178BF8(void);
 
-s32 func_80185F68(a0)
-void *a0;
+s32 func_80185F68(Unkstruct_801202A0 *a0)
 {
     if (func_8012BD14(((Unkstruct_801202A0 *)a0)->unk64) > 0x1000) {
         return 0;

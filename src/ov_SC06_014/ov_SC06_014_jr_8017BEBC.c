@@ -12,7 +12,7 @@ typedef void (*Handler)(struct Entry_8016E95C *);
       /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy */
          /* 16-byte stride array element */
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
@@ -274,7 +274,7 @@ void func_8017D9E8(s32 a0) {
         for (j = -0x80; j < 0xC0; j += 0x20) {
             src.vz = j;
             dst.vz = j;
-            if (func_8012D5E4(a0, (s32)&src, (s32)&dst, 0x64) == 1) {
+            if (func_8012D5E4(a0, &src, &dst, 0x64) == 1) {
                 D_80126B96 = 0x4002;
             }
         }
@@ -682,7 +682,7 @@ void func_8017E80C(void *arg0) {
     }
 
     s32 func_8017E8AC(s32 arg0) {
-        return ((s32 (*)(s32, void *, void *, s32))func_8012D5E4)(arg0, &D_80183DCC[0], &D_80183DCC[8], 10) != 0;
+        return func_8012D5E4(arg0, D_80183DCC, &D_80183DCC[1], 10) != 0;
     }
 
 Rot1CDC func_8017E8D8(Unkstruct_801202A0 *obj, SVECTOR *ofs) {
@@ -692,10 +692,10 @@ Rot1CDC func_8017E8D8(Unkstruct_801202A0 *obj, SVECTOR *ofs) {
 
     if (*flag == 0 && obj->unk8.i.hi.s <= obj->unk88.w.unk8A + 0x40 && obj->unk8.i.hi.s >= obj->unk88.w.unk8A - 0x80) {
         pos = (SVECTOR *)(flag - 3);
-        obj->unkE0.val = 0;
+        obj->unkDC.w.unkE0.val = 0;
     } else {
         pos = &obj->unk88.sv;
-        obj->unkE0.val = 1;
+        obj->unkDC.w.unkE0.val = 1;
     }
     target[0].i.hi.u = pos->vx + ofs->vx;
     obj->unk100.h = target[1].i.hi.u = pos->vy + ofs->vy;
@@ -1389,7 +1389,7 @@ loop:
 }
 
 
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 
 #define SHARED_FN func_8017FE50
 #include "../shared/ov/cls_b39d52db8642.h"

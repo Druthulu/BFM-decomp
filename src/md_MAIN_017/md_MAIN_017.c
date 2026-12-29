@@ -121,7 +121,7 @@ void func_800CB2CC(Unkstruct_8011D030 *a0) {
 
     Unkstruct_80126B58 *s2 = a0->unk34.pl;
     if (D_80078EC1 == 0x11) {
-        func_801493D0(s2, (HiLo32 *)&a0->unk10, (s32)&a0->unk4);
+        func_801493D0(s2, (HiLo32 *)&a0->unk10, &a0->unk4);
     } else {
         guess_FreeSmallObject(a0);
     }

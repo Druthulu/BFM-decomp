@@ -17,7 +17,7 @@ void func_80184914(void *a0) {
         ((Unkstruct_801202A0 *)a0)->unkDC.val ^= 1;
         break;
     case 2:
-        ((Unkstruct_801202A0 *)a0)->unkE0.val ^= 1;
+        ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val ^= 1;
         break;
     case 3:
         ((Unkstruct_801202A0 *)a0)->extC.kSC03_028_80184A40.unkE4 ^= 1;
@@ -48,7 +48,7 @@ void func_80184914(void *a0) {
         v = 8;
     multi:
         ((Unkstruct_801202A0 *)a0)->unkDC.val = v;
-        ((Unkstruct_801202A0 *)a0)->unkE0.val = v;
+        ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val = v;
         ((Unkstruct_801202A0 *)a0)->extC.kSC03_028_80184A40.unkE4 = v;
     st_e8:
         ((Unkstruct_801202A0 *)a0)->extC.kSC03_028_80184A40.unkE8 = v;
@@ -73,19 +73,19 @@ void func_80184A40(void *a0) {
                 ((Unkstruct_801202A0 *)a0)->unk34 = state;
                 ((Unkstruct_801202A0 *)a0)->unk2 = 3;
                 ((Unkstruct_801202A0 *)a0)->unkDC.val = mask;
-                ((Unkstruct_801202A0 *)a0)->unkE0.val = mask;
+                ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val = mask;
                 ((Unkstruct_801202A0 *)a0)->extC.kSC03_028_80184A40.unkE4 = mask;
                 ((Unkstruct_801202A0 *)a0)->extC.kSC03_028_80184A40.unkE8 = mask;
             }
         } else {
             if (*(u16 *)((s32)((Unkstruct_801202A0 *)a0)->unk64 + 2) == 0x1D) {
                 ((Unkstruct_801202A0 *)a0)->unkDC.val = 1;
-                ((Unkstruct_801202A0 *)a0)->unkE0.val = 1;
+                ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val = 1;
                 ((Unkstruct_801202A0 *)a0)->extC.kSC03_028_80184A40.unkE4 = 1;
                 ((Unkstruct_801202A0 *)a0)->extC.kSC03_028_80184A40.unkE8 = 1;
             } else {
                 ((Unkstruct_801202A0 *)a0)->unkDC.val = 0;
-                ((Unkstruct_801202A0 *)a0)->unkE0.val = 0;
+                ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val = 0;
                 ((Unkstruct_801202A0 *)a0)->extC.kSC03_028_80184A40.unkE4 = 0;
                 ((Unkstruct_801202A0 *)a0)->extC.kSC03_028_80184A40.unkE8 = 0;
             }

@@ -43,7 +43,7 @@ void func_8017DF2C(s32 a0) {
         break;
     case 1:
         if (((Unkstruct_801202A0 *)s0)->unk94 == 0x16) {
-            if (func_8012DEB8((s32)s0, (s32)D_80185DBC, (s32)D_80185DC4) == 1) {
+            if (func_8012DEB8(s0, D_80185DBC, D_80185DC4) == 1) {
                 D_80126B96 = 0x4010;
                 D_80126B98 = 0;
                 st = CAST_ALIAS(u16, s0, 0x34);
@@ -74,7 +74,7 @@ void func_8017DF2C(s32 a0) {
             guess_StartActorSequence((s32)s0, (s32)D_8018D9F4);
         }
         if (((Unkstruct_801202A0 *)s0)->unk94 == 0xD) {
-            func_8012DEB8((s32)s0, (s32)D_80185DBC, (s32)D_80185DC4);
+            func_8012DEB8(s0, D_80185DBC, D_80185DC4);
         }
         break;
     }

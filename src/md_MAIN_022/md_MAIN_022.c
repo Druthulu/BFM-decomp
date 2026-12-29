@@ -213,7 +213,7 @@ void func_800CB3F0(Ent_80164930_80164930 *a0) {
     mat.t[2] = ang[2];
 
     guess_RotTransSVWithMatrix(((u8 *)&mat), D_800CBCC4, ang);
-    func_80015954((s32)ang, (s32)a0 + 4);
+    func_80015954((SVECTOR *)ang, &a0->unk4.val);
 }
 
 

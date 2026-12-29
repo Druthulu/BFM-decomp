@@ -310,8 +310,8 @@ void func_8017D6F0(Unkstruct_80126B58 *param_1) {
     buf10 = D_80194F04;
     buf18 = D_80194F0C;
 
-    if (func_801724EC(param_1, (s16 *)&buf18)) {
-        if (func_80172664((s32 *)param_1) == 0) {
+    if (func_801724EC(param_1, &buf18)) {
+        if (func_80172664(param_1) == 0) {
             param_1->unkAC.u = 0x40;
             param_1->unkAA.u = 0x40;
         }
@@ -356,7 +356,7 @@ void func_8017D7B4(Unkstruct_80126B58 *a0)
 
 void func_8017D8B0(Unkstruct_801202A0 *a0) {
 
-    if (a0->unkC.i.hi.s > (*(s16 *)&guess_g_PlayerPosZ)) {
+    if (a0->unkC.i.hi.s > (s16)guess_g_PlayerPosZ) {
         a0->unk1C = 0x10;
         a0->unk2 += 1;
         func_8013C9C4(&D_801817E0);
@@ -378,7 +378,7 @@ void func_8017D910(Unkstruct_801202A0 *a0) {
 }
 
     void func_8017D99C(Unkstruct_801202A0 *a0) {
-        if (a0->unkC.i.hi.s < *(s16 *)&guess_g_PlayerPosZ) {
+        if (a0->unkC.i.hi.s < (s16)guess_g_PlayerPosZ) {
             a0->unk2 = 0;
         }
     }
@@ -400,31 +400,31 @@ void func_8017D9C4(Unkstruct_801202A0 *a0)
 
 void func_8017DA30(Unkstruct_8011DB30 *a0) {
     register Unkstruct_8011DB30 *ent __asm__("$16");  // !FAKE: pin $16 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-copy-merge
-    s32 sub;
+    Unkstruct_800B5BD8 *sub;
     s32 hw;
     u32 r;
 
     ent = a0;
-    sub = ent->unk20.val;
+    sub = ent->unk20.spr;
     if (ent->unk2C.i.hi.s != 0) {
-        func_8001CC3C(sub, (s32)D_800D387C, 0, 0);
-        ((Unkstruct_800B5BD8 *)sub)->head.unk24.b.unk27.u = 0x9C;
-        ((Unkstruct_800B5BD8 *)sub)->head.unk18.w.unk1A.u = 0x4000;
-        ((Unkstruct_800B5BD8 *)sub)->head.unk18.w.unk18.u = 0x4000;
-        CAST_WIDTH(s32, (u8 *)sub, 4) |= 0x50000040;
-        guess_StartPairSequence(sub, (s32)((u8 *)ent + 0x24), (s32)D_800D3888);
+        func_8001CC3C(sub, D_800D387C, 0, 0);
+        sub->head.unk24.b.unk27.u = 0x9C;
+        sub->head.unk18.w.unk1A.u = 0x4000;
+        sub->head.unk18.w.unk18.u = 0x4000;
+        sub->head.unk4.s |= 0x50000040;
+        guess_StartPairSequence(&sub->head, &ent->unk24.seq, D_800D3888);
         hw = 0x2C;
     } else {
-        register s32 q __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-copy-merge
-        s32 p;
-        s32 e;
-        func_8001CC3C(sub, (s32)D_801817A4, 0, 0);
+        register Unkstruct_800B5BD8 *q __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-copy-merge
+        PairSeqCur_80128D60 *p;
+        PairSeqEnt_80128EA8 *e;
+        func_8001CC3C(sub, D_801817A4, 0, 0);
         q = sub;
-        p = (s32)((u8 *)ent + 0x24);
-        e = (s32)D_801817B0;
+        p = &ent->unk24.seq;
+        e = D_801817B0;
         __asm__ __volatile__("" : "=r"(q), "=r"(p), "=r"(e) : "0"(q), "1"(p), "2"(e));  // !FAKE: launder — REFUSED launder with 3 outputs (P36 rung B t8_tus2) wall:sched1-argcopy-hoist
-        ((Unkstruct_800B5BD8 *)q)->head.unk24.b.unk27.u = 0x33;
-        guess_StartPairSequence(q, p, e);
+        q->head.unk24.b.unk27.u = 0x33;
+        guess_StartPairSequence(&q->head, p, e);
         hw = 0x1C;
     }
     ent->unk18.i.hi.u = hw;
@@ -442,7 +442,7 @@ void func_8017DB2C(Unkstruct_8011DB30 *a0) {
 
     ret = guess_StepPairSequence(a0->unk20.val, &a0->unk24.seq);
     if (ret != 0) {
-        func_801292C8((u8 *)a0);
+        func_801292C8(a0);
     } else {
         if (a0->unk2C.i.hi.s != 0) {
             guess_AddVelocityToPos((S800D22E4 *)a0);

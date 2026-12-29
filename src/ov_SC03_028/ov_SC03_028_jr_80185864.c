@@ -12,7 +12,7 @@ void func_80185864(s32 arg0) {
     s32 val;
     s32 ptr;
 
-    switch ((s32)((Unkstruct_801202A0 *)*(s32 *)(arg0 + 0x64))->unkE0.val) {
+    switch ((s32)((Unkstruct_801202A0 *)*(s32 *)(arg0 + 0x64))->unkDC.w.unkE0.val) {
     case 0:
         guess_AllocRenderWorkRecord((s32)&D_801D533C);
         break;
@@ -48,7 +48,7 @@ void func_80185864(s32 arg0) {
         break;
     case 7:
     case 8:
-        ((Unkstruct_801202A0 *)*(s32 *)(arg0 + 0x64))->unkE0.val = 0;
+        ((Unkstruct_801202A0 *)*(s32 *)(arg0 + 0x64))->unkDC.w.unkE0.val = 0;
         break;
     }
 }

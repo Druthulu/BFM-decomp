@@ -376,7 +376,7 @@ s32 func_8017E808(u8 *a0) {
     guess_BuildCircle12Points((void *)&D_8019EFF8, 0x40);
     D_8019EFF8 = D_8019DBF8;
     D_8019EFFC = D_8019DBFC;
-    guess_InitObjectKind6((int)s1, (void *)&D_8019EFF8);
+    guess_InitObjectKind6(s1, &D_8019EFF8);
     ((Unkstruct_800B5BD8 *)s1)->head.unk2C.u = 0xC010;
     CAST_WIDTH(s32, s1, 4) |= 0x50000000;
     v0 = *(s32 *)(a0 + 0x64);
@@ -487,8 +487,7 @@ void func_8017EA84(void *arg0) {
 
 extern void func_80178BF8(void);
 
-s32 func_8017EAFC(a0)
-void *a0;
+s32 func_8017EAFC(Unkstruct_801202A0 *a0)
 {
     if (((s32 (*)(s32))func_8012BD14)(((Unkstruct_801202A0 *)a0)->unk64) > 0x1000) {
         return 0;

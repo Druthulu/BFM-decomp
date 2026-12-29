@@ -23,7 +23,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
 
     sv.vx = 0;
     sv.vy = 0;
-    sv.vz = a0->unkE0.i.hi;
+    sv.vz = a0->unkDC.w.unkE0.i.hi;
 
     RotTransSV(&sv, &sv, &out);
 

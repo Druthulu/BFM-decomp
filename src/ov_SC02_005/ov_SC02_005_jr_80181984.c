@@ -20,7 +20,7 @@ void func_80181984(Unkstruct_801202A0 *arg0) {
     }
     switch (arg0->unk34) {
     case 0:
-        if (arg0->unkE0.i.lo >= 0) {
+        if (arg0->unkDC.w.unkE0.i.lo >= 0) {
             func_80185D84(arg0);
         }
         if (arg0->unk94 == 4 && arg0->unk98 == 1) {
@@ -28,9 +28,9 @@ void func_80181984(Unkstruct_801202A0 *arg0) {
         }
         if (guess_TickWaitTimer(arg0) != 0) {
             (arg0->unk34)++;
-            func_80186304((u8 *)arg0, 8, 2);
+            func_80186304(arg0, 8, 2);
             CAST_SIGN(u32, (u8 *)arg0, 0xE8) &= ~1;
-            func_80186F58((void *)arg0);
+            func_80186F58(arg0);
         }
         break;
     case 1:
@@ -65,7 +65,7 @@ void func_80181984(Unkstruct_801202A0 *arg0) {
     case 4:
         if (guess_TickWaitTimer(arg0) != 0) {
             (arg0->unk34)++;
-            func_80186304((u8 *)arg0, 9, 2);
+            func_80186304(arg0, 9, 2);
             func_80184A34(s1);
         }
         break;
@@ -115,7 +115,7 @@ void func_80181BE8(Unkstruct_801202A0 *a0) {
                 s32 a0r;
                 a0r = (s32)s0;
                 s0->unk34 += 1;
-                func_80186304((u8 *)s0, 0xF, 2);
+                func_80186304(s0, 0xF, 2);
             }
             break;
         case 2:

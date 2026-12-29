@@ -1,7 +1,7 @@
 /* func_801536DC — shared body (overlay slot 0x80128158, h_exact fddaaac2). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void (*D_8011DB28)(s32 a0);
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 s32 func_801536DC(Unkstruct_80126B58 *param_1) {
     Unkstruct_80126B58 *s0 = param_1;
     SVECTOR *s1;
@@ -24,7 +24,7 @@ s32 func_801536DC(Unkstruct_80126B58 *param_1) {
         s1 = &s0->unkA0.v;
         q = func_80013294(&sp10, s1);
         if (q < 0x40 || s0->unkDE.u == 0) {
-            func_80015954(s1, (s32)s2);
+            func_80015954(s1, &s2->val);
             return 0;
         }
         s0->unkDE.u = s0->unkDE.u - 1;

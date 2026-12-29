@@ -180,7 +180,7 @@ void func_8018BCD4(s32 arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk8.i.hi.u = sv[1];
         ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u = sv[2];
         ((Unkstruct_801202A0 *)arg0)->unkDC.val = *(s32 *)((s32)((Unkstruct_801202A0 *)arg0)->unk64 + 0xDC);
-        ((Unkstruct_801202A0 *)arg0)->unkE0.val = ((Unkstruct_801202A0 *)arg0)->unk64->unkE0.val;
+        ((Unkstruct_801202A0 *)arg0)->unkDC.w.unkE0.val = ((Unkstruct_801202A0 *)arg0)->unk64->unkDC.w.unkE0.val;
         dz = CAST_WIDTH(s16, arg0, 0xE0) - (s16)sv[2];
         dx = CAST_WIDTH(s16, arg0, 0xDC) - (s16)sv[0];
         dy = *(s16 *)(arg0 + 0xDE) - (s16)sv[1];

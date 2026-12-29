@@ -145,7 +145,7 @@ void func_8017F4A0(void *a0) {
     ((Unkstruct_801202A0 *)s1)->unk20.p = s0;
 
     if (s0 != 0) {
-        guess_InitObjectKind6(s0, (void *)s2);
+        guess_InitObjectKind6(s0, s2);
 
         a0r = s2;
         a1r = 0x80;

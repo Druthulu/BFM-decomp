@@ -7,7 +7,7 @@ typedef void (*Handler)(struct Entry_8016E95C *);
    /* 4 bytes, align 1 -> lwl/lwr + swl/swr copy */
    /* 8 bytes, align 2 -> lwl/lwr copy */
              /* 4 bytes, align 1 -> lwl/lwr copy */
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 
 s32 func_801816DC(s32 hue, s32 val) {
     u32 q;

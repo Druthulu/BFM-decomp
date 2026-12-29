@@ -673,9 +673,9 @@ void func_8017F8E4(void *a0) {
 
     if (dx < 0x201 && dz < 0x201) {
         if ((((Unkstruct_801202A0 *)a0)->unk1C)++ & 1) {
-            s0 = (s32)func_80132EF4((s32)a0, 0x22);
+            s0 = (s32)func_80132EF4(a0, 0x22);
             if (s0 != 0) {
-                func_80129374(s0, (s32)a0);
+                func_80129374(s0, a0);
                 ((Unkstruct_8011DB30 *)s0)->unk34.i.lo.u = 0x4000;
             }
         }
@@ -1522,7 +1522,7 @@ s32 func_80181790(s32 a0) {
 }
 
     void func_801818C0(u8 *a0) {
-        ((Unkstruct_801202A0 *)a0)->unkE0.val = func_80181790((s32)a0);
+        ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val = func_80181790((s32)a0);
         func_801818F4(a0);
     }
 

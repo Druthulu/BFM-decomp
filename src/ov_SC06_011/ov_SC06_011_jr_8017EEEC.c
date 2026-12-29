@@ -449,7 +449,7 @@ void func_8017FCC0(void *a0) {
     switch (((Unkstruct_801202A0 *)base)->unk34) {
     case 0:
         if (((Unkstruct_801202A0 *)base)->unk1C == 7) {
-            func_8012D5E4(base, (s32)D_801A0848, (s32)D_801A0848 + 8, 0xB);
+            func_8012D5E4(base, D_801A0848, &D_801A0848[1], 0xB);
         }
         break;
     case 1:
@@ -459,7 +459,7 @@ void func_8017FCC0(void *a0) {
         break;
     case 2:
         if (((Unkstruct_801202A0 *)base)->unk1C == 0xA) {
-            func_8012D5E4(base, (s32)D_801A0848, (s32)D_801A0848 + 8, 0xB);
+            func_8012D5E4(base, D_801A0848, &D_801A0848[1], 0xB);
         }
         break;
     }

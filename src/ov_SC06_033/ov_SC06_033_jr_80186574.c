@@ -6,7 +6,7 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern u16 guess_g_PlayerPosX[]; // Names ledger: config/names.tsv guess_g_PlayerPosX
-extern s32 func_800132BC(void *a0, void *a1);
+extern s32 func_800132BC(SVECTOR *a0, SVECTOR *a1);
 
 /* ov_SC06_018 :: func_80186574  — actor state machine, jump-table switch on the
  * u16 state word at +0x34.  Jump table = jtbl_801D3AF0 (6 entries, 0..5), which
@@ -116,14 +116,14 @@ void func_80186574(s32 param_1)
         return;
     case 3:
         if (((Unkstruct_801202A0 *)param_1)->unk64->unk36 != ((Unkstruct_801202A0 *)param_1)->unk100.w.unk10A.h &&
-            ((Unkstruct_801202A0 *)param_1)->unkE0.val == 0) {
+            ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val == 0) {
             ((Unkstruct_801202A0 *)param_1)->unk1C = 0x1E;
             uVar1 = 2;
             if ((CAST_SIGN(u16, param_1, 0x70) & 0xF) == 4) {
                 uVar1 = 4;
             }
             ((Unkstruct_801202A0 *)param_1)->unk34 = uVar1;
-            ((Unkstruct_801202A0 *)param_1)->unkE0.val = 1;
+            ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val = 1;
         }
         return;
     case 4:
@@ -307,8 +307,8 @@ void func_80186D24(s32 param_1) {
     }
 
     {
-        s32 base = (s32)&D_801AFCE8;
-        s32 r = func_8012D5E4(param_1, base, base + 8, 0x78);
+        SVECTOR *base = D_801AFCE8;
+        s32 r = func_8012D5E4(param_1, base, base + 1, 0x78);
         if (r == 1 || (((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C & 1) != 0) {
             func_80187A88(param_1, 1);
             guess_FreeActor((void *)param_1);
@@ -1108,7 +1108,7 @@ void func_801886B0(void *a0)
     u8 buf[0x34];
 
     if (((Unkstruct_801202A0 *)a0)->unk34 == 0) {
-        ((Unkstruct_801202A0 *)a0)->unkE0.val = ((Unkstruct_801202A0 *)a0)->unkE0.val - 0x14;
+        ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val = ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val - 0x14;
         if (guess_TickWaitTimer((s32)a0) != 0) {
             ((Unkstruct_801202A0 *)a0)->unk34 = ((Unkstruct_801202A0 *)a0)->unk34 + 1;
         }
@@ -1132,7 +1132,7 @@ void func_801886B0(void *a0)
     }
     *(s16 *)(buf + 0x12) = 0;
     {
-        s32 t1 = ((Unkstruct_801202A0 *)a0)->unkE0.val;
+        s32 t1 = ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val;
         s32 t2;
         *(s16 *)(buf + 0x18) = -0xC;
         *(s16 *)(buf + 0x1A) = 0;
@@ -1245,7 +1245,7 @@ void func_801886B0(void *a0)
  * is L3921 `func_801888E8(a0, 0x95e);`, which is value-safe under u16.
  */
 
-extern s32 func_800132BC(void *a0, void *a1);
+extern s32 func_800132BC(SVECTOR *a0, SVECTOR *a1);
 
 s32 func_801888E8(s32 arg0, u16 arg1) {
     s16 sp10[3];
@@ -1693,7 +1693,7 @@ void func_801895AC(void *arg) {
 
     if (e != 0x1D) {
         if (((Unkstruct_801202A0 *)p)->extF.kSC06_033_801895AC.unkC8) func_8002A520((s32)p);
-        if (((Unkstruct_801202A0 *)p)->extF.kSC06_033_801895AC.unkC9) func_8002A790((s32)p);
+        if (((Unkstruct_801202A0 *)p)->extF.kSC06_033_801895AC.unkC9) func_8002A790(p);
     }
 
     if (((Unkstruct_801202A0 *)p)->unk76 < 0) {

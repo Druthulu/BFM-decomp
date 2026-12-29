@@ -665,10 +665,10 @@ void func_8018A8D4(s32 param_1)
         if ((*(u16 *)&D_801DFFDC) != 3) {
             return;
         }
-        iVar3 = ((Unkstruct_801202A0 *)param_1)->unkE0.val + 1;
-        ((Unkstruct_801202A0 *)param_1)->unkE0.val = iVar3;
+        iVar3 = ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val + 1;
+        ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val = iVar3;
         if (iVar3 >= 10) {
-            ((Unkstruct_801202A0 *)param_1)->unkE0.val = 10;
+            ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val = 10;
             ((Unkstruct_801202A0 *)param_1)->unk34 = ((Unkstruct_801202A0 *)param_1)->unk34 + 1;
         }
         break;
@@ -678,8 +678,8 @@ void func_8018A8D4(s32 param_1)
         }
         break;
     case 2:
-        iVar3 = ((Unkstruct_801202A0 *)param_1)->unkE0.val - 1;
-        ((Unkstruct_801202A0 *)param_1)->unkE0.val = iVar3;
+        iVar3 = ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val - 1;
+        ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val = iVar3;
         if (iVar3 < 1) {
             guess_FreeActor((void *)param_1);
             return;
@@ -1217,7 +1217,7 @@ void func_8018B5B0(int param_1)
     iVar3b = iVar3;
     ((Unkstruct_8011D030 *)param_1)->unk20.s = iVar3;
     if (iVar3 != 0) {
-        ((void (*)(int, int))guess_InitObjectKind6)(iVar3, iVar5);
+        guess_InitObjectKind6(iVar3, iVar5);
         ((void (*)(int, int))guess_BuildCircle12Points)(iVar5, 0x10);
         ((void (*)(int))func_8018B7A4)(iVar5);
         *(u32 *)(iVar3 + 4) = *(u32 *)(iVar3 + 4) | 0x50000000;

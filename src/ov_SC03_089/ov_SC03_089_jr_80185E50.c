@@ -1064,8 +1064,8 @@ void func_80187804(s32 a0)
 
 void func_80187860(s32 a0) {
 
-    extern s32 D_801A68F0;
-    extern s32 D_801A68F8;
+    extern SVECTOR D_801A68F0;
+    extern SVECTOR D_801A68F8;
     s32 val;
 
     if (func_80153BD8(a0) == 0) {
@@ -1078,7 +1078,7 @@ void func_80187860(s32 a0) {
     }
 
     if ((((Unkstruct_801202A0 *)a0)->unk94 == 0xA) || (((Unkstruct_801202A0 *)a0)->unk94 == 0x1A)) {
-        if (func_8012DEB8(a0, (s32)&D_801A68F0, (s32)&D_801A68F8) == 1) {
+        if (func_8012DEB8(a0, &D_801A68F0, &D_801A68F8) == 1) {
             guess_RequestSound(0xCB2, 0);
             val = CAST_SIGN(u16, a0, 0x70) - 2;
             if ((u32)val < 2) {
@@ -1116,8 +1116,8 @@ void func_80187938(void *a0) {
 
 void func_801879CC(s32 a0) {
 
-    extern s32 D_801A68F0;
-    extern s32 D_801A68F8;
+    extern SVECTOR D_801A68F0;
+    extern SVECTOR D_801A68F8;
     u16 val;
 
     if (func_80153BD8(a0) == 0) {
@@ -1129,7 +1129,7 @@ void func_801879CC(s32 a0) {
     }
 
     if (((Unkstruct_801202A0 *)a0)->unk94 == 0x17) {
-        if (func_8012DEB8(a0, (s32)&D_801A68F0, (s32)&D_801A68F8) == 1) {
+        if (func_8012DEB8(a0, &D_801A68F0, &D_801A68F8) == 1) {
             guess_RequestSound(0xCB2, 0);
             val = CAST_SIGN(u16, a0, 0x70);
             if ((u16)(val - 2) < 2u) {
@@ -1157,7 +1157,7 @@ void func_80187A98(s32 a0) {
     }
 
     if (((Unkstruct_801202A0 *)a0)->unk94 == 0xF) {
-        result = func_8012D5E4(a0, (s32)D_801A6900, (s32)D_801A6908, 0x14);
+        result = func_8012D5E4(a0, D_801A6900, D_801A6908, 0x14);
         if (result == 1) {
             guess_RequestSound(0xCB2, 0);
 
@@ -1212,12 +1212,12 @@ void func_80187C0C(s32 a0) {
 
 void func_80187C6C(s32 entity) {
 
-    extern u8 D_801A68F0[];
-    extern u8 D_801A68F8[];
+    extern SVECTOR D_801A68F0;
+    extern SVECTOR D_801A68F8;
 
     s32 result;
 
-    result = func_8012DEB8(entity, (s32)&D_801A68F0, (s32)&D_801A68F8);
+    result = func_8012DEB8(entity, &D_801A68F0, &D_801A68F8);
 
     if (result == 1) {
         D_80126B96 = 0x400F;
@@ -1251,12 +1251,12 @@ void func_80187D0C(s32 a0) {
 
 void func_80187D60(s32 a0) {
 
-    extern u8 D_801A68F0[];
-    extern u8 D_801A68F8[];
+    extern SVECTOR D_801A68F0;
+    extern SVECTOR D_801A68F8;
 
     s32 result;
 
-    result = func_8012DEB8(a0, (s32)&D_801A68F0, (s32)&D_801A68F8);
+    result = func_8012DEB8(a0, &D_801A68F0, &D_801A68F8);
 
     if (result == 1) {
         D_80126B96 = 0x400F;

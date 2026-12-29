@@ -96,7 +96,7 @@ void func_80180F84(s32 arg0)
         if (func_8012CBF4(arg0) & 0x6000) {
             guess_FreeActor((void *)arg0);
         }
-        if (func_8012D5E4(arg0, (s32)D_80192844, (s32)&D_8019284C, 0xC) != 0) {
+        if (func_8012D5E4(arg0, D_80192844, &D_8019284C, 0xC) != 0) {
             ((Unkstruct_801202A0 *)arg0)->unk34 = 5;
             CAST_WIDTH(s32, arg0, 0x10) = -CAST_WIDTH(s32, arg0, 0x10);
             CAST_WIDTH(s32, arg0, 0x18) = -CAST_WIDTH(s32, arg0, 0x18);

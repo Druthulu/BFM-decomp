@@ -10,7 +10,7 @@
      /* 0x20 */
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern s32 guess_TestGameFlag(s32 arg);
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 extern s32 guess_TestGameFlag(s32 a0);
 extern u16 D_80078EA6;
 extern u16 g_PlayerHp;

@@ -118,7 +118,7 @@ void func_8017D024(void) {
     guess_g_MainCameraRefOffsetTargetZ = 0;
     guess_SetMainCameraHandler((s32)func_8017D1B4, 0);
     func_8012A094((s32)((u8 *)guess_g_MainCamera));
-    func_8017D1B4(((u8 *)guess_g_MainCamera));
+    func_8017D1B4(guess_g_MainCamera);
 }
 
 
@@ -140,7 +140,7 @@ void func_8017D0BC(void)
     guess_g_MainCameraRefPointZ = D_801826A4;
     guess_SetMainCameraHandler((s32)func_8017D1B4, 1);
     func_8012A094((s32)((u8 *)guess_g_MainCamera));
-    func_8017D1B4(((u8 *)guess_g_MainCamera));
+    func_8017D1B4(guess_g_MainCamera);
 }
 
 
@@ -227,8 +227,8 @@ s32 func_8017D488(void) {
  *     while engData_801A585C is loaded into $v1; without the pin gcc gives the
  *     engData_801A585C temp $v0 and emits an extra `move $v1,$v0` after the jal.
  *
- *  2. The s16 halves at +2 (D_801A5722/574E/5752/575E/5762) are spelled as
- *     offsets INTO their containing s32 (macros below), not as independent
+ *  2. The s16 halves at +2 (D_801A5720/574C/5750/575C/5760) are spelled as
+ *     members of their containing word (HiLo32 .i.hi.s), not as independent
  *     externs.  gcc-2.7.2's alias analysis keys on the base SYMBOL_REF: with
  *     independent symbols it thinks D_801A5752 cannot alias D_801A5750, and the
  *     scheduler hoists the `lh` past the store that writes it.  The target has
@@ -251,12 +251,6 @@ s32 func_8017D488(void) {
  */
 
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
-
-#define D_801A5722 (*(s16 *)((s32)&D_801A5720 + 2))
-#define D_801A574E (*(s16 *)((s32)&D_801A574C + 2))
-#define D_801A5752 (*(s16 *)((s32)&D_801A5750 + 2))
-#define D_801A575E (*(s16 *)((s32)&D_801A575C + 2))
-#define D_801A5762 (*(s16 *)((s32)&D_801A5760 + 2))
 
 void func_8017D490(void)
 {
@@ -290,22 +284,22 @@ void func_8017D490(void)
         D_801A5726 = D_801A571A;
         D_801A572E = D_801A571E;
         func_8017D164(q0, q1);
-        D_801A5720 = 0;
+        D_801A5720.val = 0;
         D_801A5734 = 0x16F8;
-        func_8017DD04(0, D_801A5722);
+        func_8017DD04(0, D_801A5720.i.hi.s);
         D_801A5738 = 0x3C;
         D_801A5740 = 0;
         guess_RequestSound(0xB5B, 0);
         engData_801A585C++;
         break;
     case 1:
-        func_8017DD04(0, D_801A5722);
+        func_8017DD04(0, D_801A5720.i.hi.s);
         if (--D_801A5738 == 0) {
             engData_801A585C++;
         }
         break;
     case 2:
-        func_8017DD04(0, D_801A5722);
+        func_8017DD04(0, D_801A5720.i.hi.s);
         func_8017E210(D_801A5740);
         D_801A5740 += 8;
         if (D_801A5740 >= 0x80) {
@@ -314,14 +308,14 @@ void func_8017D490(void)
         }
         break;
     case 3:
-        func_8017DD04(0, D_801A5722);
+        func_8017DD04(0, D_801A5720.i.hi.s);
         func_8017E210(D_801A5740);
         if (--D_801A5738 == 0) {
             engData_801A585C++;
         }
         break;
     case 4:
-        func_8017DD04(0, D_801A5722);
+        func_8017DD04(0, D_801A5720.i.hi.s);
         D_801A5740 -= 8;
         if (D_801A5740 <= 0) {
             D_801A5740 = 0;
@@ -330,16 +324,16 @@ void func_8017D490(void)
         func_8017E210(D_801A5740);
         break;
     case 5:
-        func_8017DD04(0, D_801A5722);
+        func_8017DD04(0, D_801A5720.i.hi.s);
         D_801A5734 -= 0x50;
         if (D_801A5734 <= 0x1000) {
             D_801A5734 = 0x1000;
-            D_801A574C = 0xFF800000;
-            D_801A5750 = 0xFF800000;
+            D_801A574C.val = 0xFF800000;
+            D_801A5750.val = 0xFF800000;
             D_801A5758 = -0x10;
             D_801A5754 = 0x200000;
-            D_801A575C = 0x800000;
-            D_801A5760 = 0x800000;
+            D_801A575C.val = 0x800000;
+            D_801A5760.val = 0x800000;
             D_801A5768 = 0x10;
             D_801A5764 = 0xFFE00000;
             D_801A576C = 0x10;
@@ -347,28 +341,28 @@ void func_8017D490(void)
         }
         break;
     case 6:
-        func_8017DD04(0, D_801A5722);
-        r0 = &D_801A5750;
+        func_8017DD04(0, D_801A5720.i.hi.s);
+        r0 = &D_801A5750.val;
         r1 = &D_801A5754;
         *r0 += *r1;
         *r1 += 0xC0000;
-        if (D_801A5752 >= 0x80) {
-            D_801A5752 = 0x80;
+        if (D_801A5750.i.hi.s >= 0x80) {
+            D_801A5750.i.hi.s = 0x80;
         }
-        func_8017E3A0(D_801A574E, D_801A5758, D_801A5752, D_801A5758, D_801A576C, 0);
-        r2 = &D_801A5760;
+        func_8017E3A0(D_801A574C.i.hi.s, D_801A5758, D_801A5750.i.hi.s, D_801A5758, D_801A576C, 0);
+        r2 = &D_801A5760.val;
         r3 = &D_801A5764;
         *r2 += *r3;
         *r3 -= 0xC0000;
-        if (D_801A5762 < -0x7F) {
-            D_801A5762 = -0x80;
+        if (D_801A5760.i.hi.s < -0x7F) {
+            D_801A5760.i.hi.s = -0x80;
             engData_801A585C++;
         }
-        func_8017E3A0(D_801A575E, D_801A5768, D_801A5762, D_801A5768, D_801A576C, 1);
+        func_8017E3A0(D_801A575C.i.hi.s, D_801A5768, D_801A5760.i.hi.s, D_801A5768, D_801A576C, 1);
         D_801A576C += 0x10;
         break;
     case 7:
-        func_8017DD04(0, D_801A5722);
+        func_8017DD04(0, D_801A5720.i.hi.s);
         D_801A576C += 0x10;
         if (D_801A576C >= 0x100) {
             D_801A576C = 0xFF;
@@ -376,13 +370,13 @@ void func_8017D490(void)
             D_801A5748 = 0x80;
             engData_801A585C++;
         }
-        func_8017E3A0(D_801A574E, D_801A5758, D_801A5752, D_801A5758, D_801A576C, 0);
-        func_8017E3A0(D_801A575E, D_801A5768, D_801A5762, D_801A5768, D_801A576C, 1);
+        func_8017E3A0(D_801A574C.i.hi.s, D_801A5758, D_801A5750.i.hi.s, D_801A5758, D_801A576C, 0);
+        func_8017E3A0(D_801A575C.i.hi.s, D_801A5768, D_801A5760.i.hi.s, D_801A5768, D_801A576C, 1);
         break;
     case 8:
-        func_8017DD04(0, D_801A5722);
-        func_8017E3A0(D_801A574E, D_801A5758, D_801A5752, D_801A5758, D_801A576C, 0);
-        func_8017E3A0(D_801A575E, D_801A5768, D_801A5762, D_801A5768, D_801A576C, 1);
+        func_8017DD04(0, D_801A5720.i.hi.s);
+        func_8017E3A0(D_801A574C.i.hi.s, D_801A5758, D_801A5750.i.hi.s, D_801A5758, D_801A576C, 0);
+        func_8017E3A0(D_801A575C.i.hi.s, D_801A5768, D_801A5760.i.hi.s, D_801A5768, D_801A576C, 1);
         ((void (*)(s32, s32, s32, s32))func_8017E594)(D_801A5770, -0x10, 0x10, D_801A5748);
         D_801A5770++;
         if (D_801A5770 >= 0x10) {
@@ -391,14 +385,14 @@ void func_8017D490(void)
         }
         break;
     case 9:
-        func_8017DD04(0, D_801A5722);
+        func_8017DD04(0, D_801A5720.i.hi.s);
         ((void (*)(s32, s32, s32, s32))func_8017E594)(D_801A5770, -0x10, 0x10, D_801A5748);
         if (--D_801A5738 == 0) {
             engData_801A585C++;
         }
         break;
     case 10:
-        func_8017DD04(0, D_801A5722);
+        func_8017DD04(0, D_801A5720.i.hi.s);
         if (D_801A5748 != 0) {
             D_801A5748 -= 8;
             if (D_801A5748 <= 0) {
@@ -412,10 +406,10 @@ void func_8017D490(void)
         }
         break;
     case 11:
-        func_8017DD04(0, D_801A5722);
+        func_8017DD04(0, D_801A5720.i.hi.s);
         D_801A573C++;
         if (D_801A573C < 0xA0) {
-            D_801A5720 += -0x18000;
+            D_801A5720.val += -0x18000;
         }
         if ((s16)func_80174ED4() != 0) {
             D_801A5738 = 0x3C;
@@ -423,7 +417,7 @@ void func_8017D490(void)
         }
         break;
     case 12:
-        func_8017DD04(0, D_801A5722);
+        func_8017DD04(0, D_801A5720.i.hi.s);
         func_8017E4A0();
         if (--D_801A5738 == 0) {
             func_80174E9C((s32)D_801A2770);
@@ -432,25 +426,20 @@ void func_8017D490(void)
         }
         break;
     case 13:
-        func_8017DD04(0, D_801A5722);
+        func_8017DD04(0, D_801A5720.i.hi.s);
         if (((s16)func_80174ED4() != 0) || (--D_801A5738 == 0)) {
             func_800D1724((s32)D_80182618);
             engData_801A585C++;
         }
         break;
     case 14:
-        func_8017DD04(0, D_801A5722);
+        func_8017DD04(0, D_801A5720.i.hi.s);
         break;
     case 15:
         break;
     }
 }
 
-#undef D_801A5722
-#undef D_801A574E
-#undef D_801A5752
-#undef D_801A575E
-#undef D_801A5762
 
 
 /* func_8017DD04 — emit 4 linked 0x28-byte packets (code 0x2C) into the ordering table.
@@ -475,7 +464,7 @@ void func_8017DD04(s32 arg0, s32 arg1)
 {
     extern u8 *D_800A5E60;
     u8 *pkt;
-    register u8 *ob __asm__("$10");  // !FAKE: pin $10 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-priority
+    register u32 (*ob)[0x1000] __asm__("$10");  // !FAKE: pin $10 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-priority
     u32 mlo;
     u32 c80;
     u32 cFF;
@@ -485,23 +474,23 @@ void func_8017DD04(s32 arg0, s32 arg1)
     func_8017E1A8(D_801826EC, arg0, arg1, D_801A5734);
     pkt = D_800A5E60;
 
-    *(u8 *)(pkt + 3) = 9;
-    *(u8 *)(pkt + 7) = 0x2C;
+    *(pkt + 3) = 9;
+    *(pkt + 7) = 0x2C;
     *(s16 *)(pkt + 0x16) = 0x8E;
     *(s16 *)(pkt + 0xE) = 0x7DC0;
     c80 = 0x80;
-    *(u8 *)(pkt + 6) = c80;
-    *(u8 *)(pkt + 5) = c80;
-    *(u8 *)(pkt + 4) = c80;
-    *(u8 *)(pkt + 0xC) = 0x0;
-    *(u8 *)(pkt + 0xD) = 0;
+    *(pkt + 6) = c80;
+    *(pkt + 5) = c80;
+    *(pkt + 4) = c80;
+    *(pkt + 0xC) = 0x0;
+    *(pkt + 0xD) = 0;
     cFF = 0xFF;
-    *(u8 *)(pkt + 0x14) = cFF;
-    *(u8 *)(pkt + 0x15) = 0;
-    *(u8 *)(pkt + 0x1C) = 0x0;
-    *(u8 *)(pkt + 0x1D) = cFF;
-    *(u8 *)(pkt + 0x24) = cFF;
-    *(u8 *)(pkt + 0x25) = cFF;
+    *(pkt + 0x14) = cFF;
+    *(pkt + 0x15) = 0;
+    *(pkt + 0x1C) = 0x0;
+    *(pkt + 0x1D) = cFF;
+    *(pkt + 0x24) = cFF;
+    *(pkt + 0x25) = cFF;
     *(s16 *)(pkt + 0x8) = D_801826F0;
     *(s16 *)(pkt + 0xA) = D_801826F2;
     *(s16 *)(pkt + 0x10) = D_801826F8;
@@ -511,26 +500,26 @@ void func_8017DD04(s32 arg0, s32 arg1)
     *(s16 *)(pkt + 0x20) = D_80182710;
     *(s16 *)(pkt + 0x22) = D_80182712;
     mlo = 0xFFFFFF;
-    *(u32 *)pkt = (*(u32 *)pkt & 0xFF000000) | (*(u32 *)((s32)D_800AA60C + (guess_g_DoubleBufferIndex << 14)) & mlo);
+    *(u32 *)pkt = (*(u32 *)pkt & 0xFF000000) | (D_800AA60C[guess_g_DoubleBufferIndex][0] & mlo);
     ob = D_800AA60C;
-    ((P_TAG_SC01_000_8017DD04 *)((s32)ob + (guess_g_DoubleBufferIndex << 14)))->b.addr = (u32)pkt;
+    setaddr(ob[guess_g_DoubleBufferIndex], pkt);
     pkt += 0x28;
 
-    *(u8 *)(pkt + 3) = 9;
-    *(u8 *)(pkt + 7) = 0x2C;
+    *(pkt + 3) = 9;
+    *(pkt + 7) = 0x2C;
     *(s16 *)(pkt + 0x16) = 0x9F;
     *(s16 *)(pkt + 0xE) = 0x7DC0;
-    *(u8 *)(pkt + 6) = c80;
-    *(u8 *)(pkt + 5) = c80;
-    *(u8 *)(pkt + 4) = c80;
-    *(u8 *)(pkt + 0xC) = 0x40;
-    *(u8 *)(pkt + 0xD) = 0;
-    *(u8 *)(pkt + 0x14) = 0x7F;
-    *(u8 *)(pkt + 0x15) = 0;
-    *(u8 *)(pkt + 0x1C) = 0x40;
-    *(u8 *)(pkt + 0x1D) = cFF;
-    *(u8 *)(pkt + 0x24) = 0x7F;
-    *(u8 *)(pkt + 0x25) = cFF;
+    *(pkt + 6) = c80;
+    *(pkt + 5) = c80;
+    *(pkt + 4) = c80;
+    *(pkt + 0xC) = 0x40;
+    *(pkt + 0xD) = 0;
+    *(pkt + 0x14) = 0x7F;
+    *(pkt + 0x15) = 0;
+    *(pkt + 0x1C) = 0x40;
+    *(pkt + 0x1D) = cFF;
+    *(pkt + 0x24) = 0x7F;
+    *(pkt + 0x25) = cFF;
     *(s16 *)(pkt + 0x8) = D_801826F8;
     *(s16 *)(pkt + 0xA) = D_801826FA;
     *(s16 *)(pkt + 0x10) = D_80182700;
@@ -539,26 +528,26 @@ void func_8017DD04(s32 arg0, s32 arg1)
     *(s16 *)(pkt + 0x1A) = D_80182712;
     *(s16 *)(pkt + 0x20) = D_80182718;
     *(s16 *)(pkt + 0x22) = D_8018271A;
-    *(u32 *)pkt = (*(u32 *)pkt & 0xFF000000) | (*(u32 *)((s32)ob + (guess_g_DoubleBufferIndex << 14)) & mlo);
-    ((P_TAG_SC01_000_8017DD04 *)((s32)ob + (guess_g_DoubleBufferIndex << 14)))->b.addr = (u32)pkt;
+    *(u32 *)pkt = (*(u32 *)pkt & 0xFF000000) | (ob[guess_g_DoubleBufferIndex][0] & mlo);
+    setaddr(ob[guess_g_DoubleBufferIndex], pkt);
     pkt += 0x28;
 
-    *(u8 *)(pkt + 3) = 9;
-    *(u8 *)(pkt + 7) = 0x2C;
+    *(pkt + 3) = 9;
+    *(pkt + 7) = 0x2C;
     *(s16 *)(pkt + 0x16) = 0x8C;
     *(s16 *)(pkt + 0xE) = 0x7DC0;
-    *(u8 *)(pkt + 6) = c80;
-    *(u8 *)(pkt + 5) = c80;
-    *(u8 *)(pkt + 4) = c80;
-    *(u8 *)(pkt + 0xC) = 0x0;
-    *(u8 *)(pkt + 0xD) = 0;
-    *(u8 *)(pkt + 0x14) = cFF;
-    *(u8 *)(pkt + 0x15) = 0;
-    *(u8 *)(pkt + 0x1C) = 0x0;
+    *(pkt + 6) = c80;
+    *(pkt + 5) = c80;
+    *(pkt + 4) = c80;
+    *(pkt + 0xC) = 0x0;
+    *(pkt + 0xD) = 0;
+    *(pkt + 0x14) = cFF;
+    *(pkt + 0x15) = 0;
+    *(pkt + 0x1C) = 0x0;
     cDF = 0xDF;
-    *(u8 *)(pkt + 0x1D) = cDF;
-    *(u8 *)(pkt + 0x24) = cFF;
-    *(u8 *)(pkt + 0x25) = cDF;
+    *(pkt + 0x1D) = cDF;
+    *(pkt + 0x24) = cFF;
+    *(pkt + 0x25) = cDF;
     *(s16 *)(pkt + 0x8) = D_80182708;
     *(s16 *)(pkt + 0xA) = D_8018270A;
     *(s16 *)(pkt + 0x10) = D_80182710;
@@ -567,26 +556,26 @@ void func_8017DD04(s32 arg0, s32 arg1)
     *(s16 *)(pkt + 0x1A) = D_80182722;
     *(s16 *)(pkt + 0x20) = D_80182728;
     *(s16 *)(pkt + 0x22) = D_8018272A;
-    *(u32 *)pkt = (*(u32 *)pkt & 0xFF000000) | (*(u32 *)((s32)ob + (guess_g_DoubleBufferIndex << 14)) & mlo);
-    ((P_TAG_SC01_000_8017DD04 *)((s32)ob + (guess_g_DoubleBufferIndex << 14)))->b.addr = (u32)pkt;
+    *(u32 *)pkt = (*(u32 *)pkt & 0xFF000000) | (ob[guess_g_DoubleBufferIndex][0] & mlo);
+    setaddr(ob[guess_g_DoubleBufferIndex], pkt);
     pkt += 0x28;
     __asm__("" :: "r"(mlo), "r"(mlo), "r"(mlo), "r"(mlo), "r"(mlo), "r"(mlo));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-priority
 
-    *(u8 *)(pkt + 3) = 9;
-    *(u8 *)(pkt + 7) = 0x2C;
+    *(pkt + 3) = 9;
+    *(pkt + 7) = 0x2C;
     *(s16 *)(pkt + 0x16) = 0x9F;
     *(s16 *)(pkt + 0xE) = 0x7DC0;
-    *(u8 *)(pkt + 6) = c80;
-    *(u8 *)(pkt + 5) = c80;
-    *(u8 *)(pkt + 4) = c80;
-    *(u8 *)(pkt + 0xC) = 0x0;
-    *(u8 *)(pkt + 0xD) = 0;
-    *(u8 *)(pkt + 0x14) = 0x3F;
-    *(u8 *)(pkt + 0x15) = 0;
-    *(u8 *)(pkt + 0x1C) = 0x0;
-    *(u8 *)(pkt + 0x1D) = cDF;
-    *(u8 *)(pkt + 0x24) = 0x3F;
-    *(u8 *)(pkt + 0x25) = cDF;
+    *(pkt + 6) = c80;
+    *(pkt + 5) = c80;
+    *(pkt + 4) = c80;
+    *(pkt + 0xC) = 0x0;
+    *(pkt + 0xD) = 0;
+    *(pkt + 0x14) = 0x3F;
+    *(pkt + 0x15) = 0;
+    *(pkt + 0x1C) = 0x0;
+    *(pkt + 0x1D) = cDF;
+    *(pkt + 0x24) = 0x3F;
+    *(pkt + 0x25) = cDF;
     *(s16 *)(pkt + 0x8) = D_80182710;
     *(s16 *)(pkt + 0xA) = D_80182712;
     *(s16 *)(pkt + 0x10) = D_80182718;
@@ -595,8 +584,8 @@ void func_8017DD04(s32 arg0, s32 arg1)
     *(s16 *)(pkt + 0x1A) = D_8018272A;
     *(s16 *)(pkt + 0x20) = D_80182730;
     *(s16 *)(pkt + 0x22) = D_80182732;
-    *(u32 *)pkt = (*(u32 *)pkt & 0xFF000000) | (*(u32 *)((s32)ob + (guess_g_DoubleBufferIndex << 14)) & mlo);
-    ((P_TAG_SC01_000_8017DD04 *)((s32)ob + (guess_g_DoubleBufferIndex << 14)))->b.addr = (u32)pkt;
+    *(u32 *)pkt = (*(u32 *)pkt & 0xFF000000) | (ob[guess_g_DoubleBufferIndex][0] & mlo);
+    setaddr(ob[guess_g_DoubleBufferIndex], pkt);
     pkt += 0x28;
 
     D_800A5E60 = pkt;
@@ -642,7 +631,7 @@ extern u8 *D_800A5E60;
 s32 func_8017E210(s32 arg0)
 {
     u8 *p;
-    u32 *q;
+    u32 (*q)[0x1000];
     register u32 mlo __asm__("$7");  // !FAKE: pin $7 — NEEDED DIFFERS (P36 rung B tus10) wall:lreg-copy-pref
     u32 mhi;
     s32 frame_pad[2];
@@ -665,19 +654,19 @@ s32 func_8017E210(s32 arg0)
 
 #define HEAD1_E210()                                                            \
     *(u32 *)p = (*(u32 *)p & mhi) |                                        \
-        (*(u32 *)&D_800AA608[(guess_g_DoubleBufferIndex & 0xFFFF) << 14] & mlo);          \
-    q = (u32 *)D_800AA608;
+        (D_800AA608[guess_g_DoubleBufferIndex & 0xFFFF][0] & mlo);          \
+    q = D_800AA608;
 
 #define HEADN_E210()                                                            \
     *(u32 *)p = (*(u32 *)p & mhi) |                                        \
-        (*(u32 *)((s32)q + ((guess_g_DoubleBufferIndex & 0xFFFF) << 14)) & mlo);
+        (q[guess_g_DoubleBufferIndex & 0xFFFF][0] & mlo);
 
 #define TAILL_E210(TAIL)                                                        \
     {                                                                      \
     u32 *addrw;                                                            \
     u32 v1;                                                                \
     u32 val;                                                               \
-    addrw = (u32 *)((s32)q + ((guess_g_DoubleBufferIndex & 0xFFFF) << 14));               \
+    addrw = q[guess_g_DoubleBufferIndex & 0xFFFF];               \
     v1 = (u32)p & mlo;                                                     \
     val = *addrw;                                                          \
     TAIL;                                                                  \
@@ -708,45 +697,45 @@ void func_8017E3A0(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, s32 arg5)
 {
     extern u8 *D_800A5E60;
 
-    u8 *prim;
+    LINE_G2 *prim;
     Unkstruct_8012956C *fl;
-    u32 *q;
+    u32 (*q)[0x1000];
     u32 *addrw;
     u32 v1;
     u32 val;
     u32 mlo, mhi;
     volatile s32 pad;
 
-    prim = D_800A5E60;
+    prim = (LINE_G2 *)D_800A5E60;
     fl = guess_g_RenderWork;
-    prim[3] = 4;
-    prim[7] = 0x50;
+    setlen(prim, 4);
+    prim->code = 0x50;
     if (arg5 == 0) {
-        prim[0xC] = 0xFF;
-        prim[0xE] = 0;
-        prim[0xD] = 0;
-        prim[4] = arg4;
-        prim[6] = 0;
+        prim->r1 = 0xFF;
+        prim->b1 = 0;
+        prim->g1 = 0;
+        prim->r0 = arg4;
+        prim->b0 = 0;
     } else {
-        prim[0xE] = 0xFF;
-        prim[0xD] = 0;
-        prim[0xC] = 0;
-        prim[6] = arg4;
-        prim[4] = 0;
+        prim->b1 = 0xFF;
+        prim->g1 = 0;
+        prim->r1 = 0;
+        prim->b0 = arg4;
+        prim->r0 = 0;
     }
-    do { prim[5] = 0; } while (0);  // !FAKE: do-while — a LOOP-note scheduling barrier (sched.c:2058-2074; P36 R7)
+    do { prim->g0 = 0; } while (0);  // !FAKE: do-while — a LOOP-note scheduling barrier (sched.c:2058-2074; P36 R7)
     mlo = 0xFFFFFF;
-    ((Unkstruct_8017E3A0 *)prim)->unk8.h.hi = a1;
+    prim->y0 = a1;
     mhi = 0xFF000000;
-    ((Unkstruct_8017E3A0 *)prim)->unk8.h.lo = a0;
-    ((Unkstruct_8017E3A0 *)prim)->unk10.h.lo = a2;
-    ((Unkstruct_8017E3A0 *)prim)->unk10.h.hi = a3;
-    ((Unkstruct_8017E3A0 *)prim)->unk0 = (((Unkstruct_8017E3A0 *)prim)->unk0 & mhi) | (*(u32 *)&D_800AA608[fl->unkA3D2 << 14] & mlo);
-    q = (u32 *)D_800AA608;
-    addrw = (u32 *)((s32)q + (fl->unkA3D2 << 14));
+    prim->x0 = a0;
+    prim->x1 = a2;
+    prim->y1 = a3;
+    prim->tag = (prim->tag & mhi) | (D_800AA608[fl->unkA3D2][0] & mlo);
+    q = D_800AA608;
+    addrw = q[fl->unkA3D2];
     v1 = (u32)prim & mlo;
     val = *addrw;
-    D_800A5E60 = (prim += 20);
+    D_800A5E60 = (u8 *)++prim;
     *addrw = (val & mhi) | v1;
 }
 
@@ -813,7 +802,7 @@ extern u8 *D_800A5E60;
 void func_8017E594(s32 arg0, s32 arg1, s32 arg2, u8 arg3)
 {
     u8 *p;
-    u32 *q;
+    u32 (*q)[0x1000];
     register u32 mlo __asm__("$10");  // !FAKE: pin $10 — NEEDED DIFFERS (P36 rung B tus10) wall:lreg-priority
     register u32 mhi __asm__("$12");  // !FAKE: pin $12 — NEEDED DIFFERS (P36 rung B tus10) wall:lreg-priority
     s32 h0;
@@ -840,19 +829,19 @@ void func_8017E594(s32 arg0, s32 arg1, s32 arg2, u8 arg3)
 
 #define HEAD1()                                                             \
     *(u32 *)p = (*(u32 *)p & mhi) |                                  \
-        (*(u32 *)&D_800AA608[(guess_g_DoubleBufferIndex & 0xFFFF) << 14] & mlo);      \
-    q = (u32 *)D_800AA608;
+        (D_800AA608[guess_g_DoubleBufferIndex & 0xFFFF][0] & mlo);      \
+    q = D_800AA608;
 
 #define HEADN()                                                             \
     *(u32 *)p = (*(u32 *)p & mhi) |                                  \
-        (*(u32 *)((s32)q + ((guess_g_DoubleBufferIndex & 0xFFFF) << 14)) & mlo);
+        (q[guess_g_DoubleBufferIndex & 0xFFFF][0] & mlo);
 
 #define TAILL(TAIL)                                                         \
     {                                                                       \
     u32 *addrw;                                                             \
     u32 v1;                                                                 \
     u32 val;                                                                \
-    addrw = (u32 *)((s32)q + ((guess_g_DoubleBufferIndex & 0xFFFF) << 14));                \
+    addrw = q[guess_g_DoubleBufferIndex & 0xFFFF];                \
     v1 = (u32)p & mlo;                                                 \
     val = *addrw;                                                           \
     TAIL;                                                                   \

@@ -887,7 +887,7 @@ void func_800CC7FC(s32 a0, W *a1, W *a2, SVECTOR *a3, Src_80016C28 *a4) {
     MATRIX buf;
     s32 rest[8]; /* T21.c18: frame tail of the 0x40 matrix buffer (never touched) */
     Vec3s v1;
-    Vec3s v2;
+    SVECTOR v2;
 
     a4->flags.u = 0x50000000;
     a4->unk20.v3.w[0] = *a1;
@@ -898,12 +898,12 @@ void func_800CC7FC(s32 a0, W *a1, W *a2, SVECTOR *a3, Src_80016C28 *a4) {
     guess_CopyVec3HighHalves(a0 + 4, &v1);
     ((void (*)())guess_WorldToScreenFlag)(&v1, &v1);
     func_80013F3C((s32)&buf);
-    func_800123F0((s32)&buf, a3->pad);
+    func_800123F0(&buf, a3->pad);
 
-    v2.x = a3->vx;
-    v2.y = a3->vy;
-    v2.z = a3->vz;
-    func_80020F34((s32)&buf, (s32)&v2);
+    v2.vx = a3->vx;
+    v2.vy = a3->vy;
+    v2.vz = a3->vz;
+    func_80020F34(&buf, &v2);
 
     buf.t[0] = v1.x;
     buf.t[1] = v1.y;

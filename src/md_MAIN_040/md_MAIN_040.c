@@ -113,7 +113,7 @@ void func_800CB114(Unkstruct_80126B58 *a0) {
         return;
     }
     f = (func_80163950((s32)a0) != 0) << 13;
-    f |= func_801638A0((s32)a0, vec);
+    f |= func_801638A0((u8 *)a0, vec);
     if (f == 0) {
         goto L274;
     }

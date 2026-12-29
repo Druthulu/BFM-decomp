@@ -42,7 +42,7 @@ extern void *memcpy(void *, const void *, u32);
 
 #include "../shared/ov/func_8012AE00.h"
 
-extern s32 func_800132BC(s32 a0, s32 a1);
+extern s32 func_800132BC(SVECTOR *a0, SVECTOR *a1);
 
 /* LOAD-BEARING: the 8-byte sp+0x18->sp+0x20 copy is an alignment-2 struct copy
    (3 shorts written, then copied) -> gcc emits lwl/lwr/swl/swr.  An aligned-2
@@ -749,7 +749,7 @@ extern u16 g_PlayerHp;
 #include "../shared/ov/func_801312D0.h"
 
 
-extern s32 func_8012CC64(s32 a0, s32 a1);
+extern s32 func_8012CC64(Unkstruct_801202A0 *a0, SVECTOR *a1);
 
 #include "../shared/ov/func_80131340.h"
 

@@ -1842,7 +1842,7 @@ tail:
 
 extern void func_80178BF8(void);
 
-s32 func_8018BEE0(void *a0)
+s32 func_8018BEE0(Unkstruct_801202A0 *a0)
 {
     if (*(u16 *)(*(s32 *)((s32)a0 + 0x64) + 0x2) != 3) {
         return 0;

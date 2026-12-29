@@ -1517,7 +1517,7 @@ void func_80181514(void *a0)
         return;
     }
 
-    s0 = (void *)func_80132EF4((s32)a0, 0x22);
+    s0 = (void *)func_80132EF4(a0, 0x22);
     if (s0 == NULL) {
         return;
     }
@@ -2533,7 +2533,7 @@ void func_80183228(void *a0) {
     ((RenderHead *)v0)->unk18.w.unk1C.u = 0xC00;
     ((RenderHead *)v0)->unk18.w.unk1A.u = 0xC00;
     ((RenderHead *)v0)->unk18.w.unk18.u = 0xC00;
-    if (((s32 (*)(s32))func_8012BE54)(a0) < 0x6401) {
+    if (func_8012BE54(a0) < 0x6401) {
         func_80178B18(a0, &D_801892CC);
         ((Unkstruct_801202A0 *)a0)->unk2 = 2;
         ((Unkstruct_801202A0 *)a0)->unk34 = 0;
@@ -2962,7 +2962,7 @@ void func_80183A2C(int param_1)
     iVar3b = iVar3;
     ((Unkstruct_8011D030 *)param_1)->unk20.s = iVar3;
     if (iVar3 != 0) {
-        ((void (*)(int, int))guess_InitObjectKind6)(iVar3, iVar5);
+        guess_InitObjectKind6(iVar3, iVar5);
         ((void (*)(int, int))guess_BuildCircle12Points)(iVar5, 0x10);
         ((void (*)(int))func_80183C20)(iVar5);
         *(u32 *)(iVar3 + 4) = *(u32 *)(iVar3 + 4) | 0x50000000;

@@ -1,0 +1,37 @@
+Header ov_SC02_027.h: extern struct S8012C658 D_801AFBD8[]; D_801AFBDC, E0, E4, E8 go. Judged alone on 2026-12-29: NEW, linked bytes the same, only relocations moved from D_801AFBDC..E8 to D_801AFBD8 +4..+0x10. Both register pins and the do-while fall.
+--- a/src/ov_SC02_027/ov_SC02_027_jr_8017D898.c
++++ b/src/ov_SC02_027/ov_SC02_027_jr_8017D898.c
+@@ -4208,27 +4208,15 @@
+ 
+ 
+ {
+-    s32 sp10[5];
++    struct S8012C658 req;
+     Unkstruct_801202A0 *obj;
+-    register s32 w __asm__("$7");  // !FAKE: pin $7 — the 20-byte record copy is ONE movstrsi_internal insn in the original (mips.md:3587); its four temps are local-alloc SCRATCH qtys (v1,a0,a1,a3 around obj's a2), unreachable from scalar loads (P36 S105 f9 minimum-lever; plain C = scratch/s1.c, parked: one struct table for D_801AFBD8..E8) wall:lreg-priority
+-    s32 x, y, z;
+-    register s32 t __asm__("$3");  // !FAKE: pin $3 — the fifth word reuses the block move's first temp (output_block_move, mips.c:2444) (P36 S105 f9 minimum-lever) wall:lreg-priority
+ 
+     obj = a0;
+-    x = D_801AFBD8[a1 * 5];
+-    y = D_801AFBDC[a1 * 5];
+-    z = D_801AFBE0[a1 * 5];
+-    w = D_801AFBE4[a1 * 5];
+-    sp10[0] = x;
+-    sp10[1] = y;
+-    sp10[2] = z;
+-    sp10[3] = w;
+-    t = D_801AFBE8[a1 * 5];
+-    do { sp10[4] = t; } while (0);  // !FAKE: do-while
+-    ((u16 *)sp10)[0] = ((u16 *)sp10)[0] + obj->unk4.i.hi.u;
+-    ((u16 *)sp10)[1] = ((u16 *)sp10)[1] + CAST_ALIAS(u16, (u8 *)obj, 0xA);
+-    ((u16 *)sp10)[2] = ((u16 *)sp10)[2] + obj->unkC.i.hi.u;
+-    func_8012C51C(sp10, obj);
++    req = D_801AFBD8[a1];
++    req.unk0.u = req.unk0.u + obj->unk4.i.hi.u;
++    req.unk2.u = req.unk2.u + obj->unk8.i.hi.u;
++    req.unk4.u = req.unk4.u + obj->unkC.i.hi.u;
++    func_8012C51C(&req, obj);
+ }
+ 
+ 

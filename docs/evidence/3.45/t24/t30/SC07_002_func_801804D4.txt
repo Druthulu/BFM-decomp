@@ -1,0 +1,27 @@
+D_8019F048 is one record: s16 distance, s16 height, SVECTOR +4 (rotation), SVECTOR +0xC (reference offset). D_8019F04A to 58 are its members. Judged NEW (linked bytes the same). Header: one declaration for the eight symbols; func_8018059C reads the same members. The asm name rr below only stands for that declaration.
+--- a/src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c
++++ b/src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c
+@@ -1598,15 +1598,16 @@
+ 
+ void func_801804D4(Unkstruct_80126948 *a0, s32 a1) {
+     extern SVECTOR aD_8019F04C __asm__("D_8019F04C"); /* 8-byte copy unit held by the global (T18.c20) */
+-    D_8019F048 = a0->unk8.v0.unk8;
+-    D_8019F04A = CAST_ALIAS(s32, (s32)a0, 0x10);
+-    aD_8019F04C = a0->unk18;
+-    D_8019F054 = (u16)a0->unk28;
+-    D_8019F056 = *(u16 *)((s32)a0 + 0x2A);
++    extern struct { s16 unk0; s16 unk2; SVECTOR unk4; SVECTOR unkC; } rr __asm__("D_8019F048");
++    rr.unk0 = a0->unk8.v0.unk8;
++    rr.unk2 = a0->unk10.val;
++    rr.unk4 = a0->unk18;
++    rr.unkC.vx = a0->unk28;
++    rr.unkC.vy = a0->unk2A;
+     D_8019F03C = 0;
+     D_8019F05C = 0;
+-    D_8019F058 = *(u16 *)((s32)a0 + 0x2C);
+-    D_8019F040 = (s32 *)((u8 *)D_8018A31C + a1 * 0x18);
++    rr.unkC.vz = a0->unk2C;
++    D_8019F040 = &D_8018A31C[a1 * 6];
+     if (*D_8019F040 == 1) {
+         func_8018059C(a0);
+     }

@@ -2,7 +2,7 @@
 void SHARED_FN(Unkstruct_801202A0 *a0) {
     a0->unkDC.i.lo  = a0->unk64->unkFC.h;
     a0->unkDC.i.hi  = a0->unk64->unkFE.h;
-    a0->unkE0.i.lo = a0->unk64->unk100.h;
+    a0->unkDC.w.unkE0.i.lo = a0->unk64->unk100.h;
     a0->extC.kSC04_005_80185EA8.unkE4 = a0->unk64->unk100.kSC02_041_801834B4.unk104;
     a0->extC.kSC04_005_80185EA8.unkE6 = a0->unk64->unk100.kSC02_041_801834B4.unk106;
     a0->extC.kSC04_005_80185EA8.unkE8 = a0->unk64->unk100.kSC02_041_801834B4.unk108;

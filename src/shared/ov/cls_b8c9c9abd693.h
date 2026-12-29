@@ -5,9 +5,8 @@
  * rank 4 src/ov_SC03_098/ov_SC03_098_jr_8017D898.c:5072 rejected by type_census --check
  * rank 5 src/ov_SC03_090/ov_SC03_090_jr_8017CA80.c:7443 rejected by type_census --check
  * rank 6 src/ov_SC03_091/ov_SC03_091_jr_8018326C.c:5853 rejected by type_census --check */
-void SHARED_FN(s32 param)
+void SHARED_FN(Unkstruct_8011DB30 *base)
 {
-    Unkstruct_8011DB30 *base = param;
     s32 x = base->unk1C.s;
     s32 r = rsin((x << 7) & 0x780);
     s32 y = base->unk34.val.s;

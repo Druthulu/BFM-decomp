@@ -10,7 +10,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
     s32 r;
     s32 st;
 
-    if (((s32 (*)(void *))func_8012BE54)(e) > 0x23FFFF) {
+    if (func_8012BE54(e) > 0x23FFFF) {
         return;
     }
     if (--e->unk1C != 0) {

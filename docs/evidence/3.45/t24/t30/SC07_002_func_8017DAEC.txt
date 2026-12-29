@@ -1,0 +1,68 @@
+One table D_8019B7B8 (Unkstruct_8017E37C []) in place of the seven asm aliases A_B8..A_E6. Judged NEW: linked bytes the same, the relocations against D_8019B7BA/DC/E0/E2/E4/E6 sit on D_8019B7B8 plus the offset.
+--- a/src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c
++++ b/src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c
+@@ -121,13 +121,6 @@
+     param_1->unk30.u = 0;
+ }
+ 
+-extern Unkstruct_8017E37C A_B8[0xC0] __asm__("D_8019B7B8");
+-extern Unkstruct_8017E37C A_BA[0xC0] __asm__("D_8019B7BA");
+-extern Unkstruct_8017E37C A_DC[0xC0] __asm__("D_8019B7DC");
+-extern Unkstruct_8017E37C A_E0[0xC0] __asm__("D_8019B7E0");
+-extern Unkstruct_8017E37C A_E2[0xC0] __asm__("D_8019B7E2");
+-extern Unkstruct_8017E37C A_E4[0xC0] __asm__("D_8019B7E4");
+-extern Unkstruct_8017E37C A_E6[0xC0] __asm__("D_8019B7E6");
+ 
+ void func_8017DAEC(void)
+ {
+@@ -138,35 +131,35 @@
+     s32 st;
+ 
+     for (i = 0; i < 0xC0; i++) {
+-        st = A_B8[i].unk0.v1.unk0;
++        st = D_8019B7B8[i].unk0.v1.unk0;
+         if (st < 2) {
+             continue;
+         }
+-        t = A_BA[i].unk0.v2.unk0;
++        t = (s16)D_8019B7B8[i].unk2;
+         if (t == 0) {
+             continue;
+         }
+         d = t - 1;
+-        e = &A_B8[i];
++        e = &D_8019B7B8[i];
+         e->unk2 = d;
+-        if (A_BA[i].unk0.v2.unk0 == 0) {
++        if ((s16)D_8019B7B8[i].unk2 == 0) {
+             func_8017E5D4(e);
+             continue;
+         }
+-        if (A_DC[i].unk0.v0.unk0 < A_E2[i].unk0.v0.unk0) {
+-            A_DC[i].unk0.v0.unk0 = 0;
++        if (D_8019B7B8[i].unk24.u < D_8019B7B8[i].unk2A) {
++            D_8019B7B8[i].unk24.u = 0;
+         } else {
+-            A_DC[i].unk0.v0.unk0 = A_DC[i].unk0.v0.unk0 - A_E2[i].unk0.v0.unk0;
+-        }
+-        if (A_DC[i].unk2 < A_E4[i].unk0.v0.unk0) {
+-            A_DC[i].unk2 = 0;
++            D_8019B7B8[i].unk24.u = D_8019B7B8[i].unk24.u - D_8019B7B8[i].unk2A;
++        }
++        if (D_8019B7B8[i].unk26.u < D_8019B7B8[i].unk2C) {
++            D_8019B7B8[i].unk26.u = 0;
+         } else {
+-            A_DC[i].unk2 = A_DC[i].unk2 - A_E4[i].unk0.v0.unk0;
+-        }
+-        if (A_E0[i].unk0.v0.unk0 < A_E6[i].unk0.v0.unk0) {
+-            A_E0[i].unk0.v0.unk0 = 0;
++            D_8019B7B8[i].unk26.u = D_8019B7B8[i].unk26.u - D_8019B7B8[i].unk2C;
++        }
++        if (D_8019B7B8[i].unk28.u < D_8019B7B8[i].unk2E) {
++            D_8019B7B8[i].unk28.u = 0;
+         } else {
+-            A_E0[i].unk0.v0.unk0 = A_E0[i].unk0.v0.unk0 - A_E6[i].unk0.v0.unk0;
++            D_8019B7B8[i].unk28.u = D_8019B7B8[i].unk28.u - D_8019B7B8[i].unk2E;
+         }
+     }
+     func_8017DC80();

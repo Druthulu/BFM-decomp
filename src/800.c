@@ -12,7 +12,7 @@ typedef Unkstruct_80078E78 Blk98_80029274; /* P38 T3: folded onto the canonical 
       /* 0x08 */
 /* hoisted by gate_main so drafts above can reuse them (§181) */
 
-void func_800123F0(s32 param_1, s32 param_2)
+void func_800123F0(MATRIX *param_1, s32 param_2)
 {
     s32 s0;
     s32 s1;
@@ -44,7 +44,7 @@ void func_800123F0(s32 param_1, s32 param_2)
     func_8001282C(s1);
 }
 
-void func_80012558(s32 param_1, s32 param_2)
+void func_80012558(MATRIX *param_1, s32 param_2)
 {
     s32 s0;
     s32 s1;
@@ -76,7 +76,7 @@ void func_80012558(s32 param_1, s32 param_2)
     func_8001282C(s1);
 }
 
-void func_800126C4(s32 param_1, s32 param_2)
+void func_800126C4(MATRIX *param_1, s32 param_2)
 {
     s32 s0;
     s32 s1;
@@ -429,7 +429,7 @@ s32 func_80013294(SVECTOR_80013294 *a0, SVECTOR_80013294 *a1) {
     return func_80047D3C(func_800132BC(a0, a1));
 }
 
-s32 func_800132BC(SVECTOR_800 *a0, SVECTOR_800 *a1) {
+s32 func_800132BC(SVECTOR *a0, SVECTOR *a1) {
     s32 diff[3];
     s32 result[3];
 
@@ -3456,7 +3456,7 @@ void func_80017778(Src_80016C28 *arg0, MATRIX *arg1, s32 arg2)
     }
 }
 
-void func_800178C8(void *arg0)
+void func_800178C8(Src_80017930 *arg0)
 {
     func_80017930(arg0, 0, 1);
 }
@@ -7353,11 +7353,11 @@ void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, void *a1)
     s0->head.unk20.s = (s32)s2;
 }
 
-void func_8001CA88(s32 a0, s32 a1)
+void func_8001CA88(Unkstruct_8001C9D0 *a0, Poly12Obj *a1)
 {
     s32 local_10[8];
     Unkstruct_8001C9D0 *s0_val = a0;
-    s32 s2_val = a1;
+    Poly12Obj *s2_val = a1;
     s32 s1_val;
 
     func_8001C9D0(a0);
@@ -7369,7 +7369,7 @@ void func_8001CA88(s32 a0, s32 a1)
     GsInitCoordinate2(0, (void *)s1_val);
     GsGetLw(s1_val, (s32)&local_10[0]);
 
-    s0_val->head.unk20.s = s2_val;
+    s0_val->head.unk20.poly = s2_val;
     s0_val->unk74.val = 0;
     s0_val->head.unk8.w.unkE.s = 0;
     s0_val->head.unk18.w.unk1E.s = 0;
@@ -7446,10 +7446,10 @@ void func_8001CD50(Unkstruct_800B5BD8 *a0, void *a1) {
 /* guess_InitObjectKind6: resets object a0 (func_8001CF48: +0x0 = 2, scales 0x1000, colour 0x80) and makes it kind 6 (+0x2) with data a1 at +0x20
  * Confidence medium, xref chain: func_8001CF48(a0); +0x2 = 6, +0x20 = a1; the shape of guess_InitModelObjectKind3 (+0x2 = 3); kind 6 itself not known
  * Names ledger: config/names.tsv guess_InitObjectKind6 */
-void guess_InitObjectKind6(Unkstruct_800B5BD8 *a0, s32 a1) {
+void guess_InitObjectKind6(Unkstruct_800B5BD8 *a0, Poly12Obj *a1) {
     func_8001CF48(a0);
     a0->head.unk2.s = 6;
-    a0->head.unk20.s = a1;
+    a0->head.unk20.poly = a1;
     a0->head.unk8.w.unkE.u = 0;
     a0->head.unk18.w.unk1E.s = 0;
     a0->head.unk2C.u = 0;
@@ -8559,7 +8559,7 @@ void func_8001EA14(Unkstruct_800B5BD8 *p)
             pk->x3 = pk->x1;
             pk->y3 = pk->y2;
             if ((p->head.unk4.s & 0x8000000) != 0) {
-                func_8001F730((s32)p + 0x10, &sxy, pk);
+                func_8001F730(&p->head.unk10.m, &sxy, pk);
             }
             ot = (u32 *)((z << 2) + (s32)ob);
             pk->tag = (pk->tag & 0xFF000000) | (*ot & 0xFFFFFF);
@@ -8903,7 +8903,7 @@ void func_8001EFE0(Unkstruct_8001C9D0 *arg0)
                         q->x3 = q->x1;
                         q->y3 = q->y2;
                         if (arg0->head.unk4.u & 0x8000000) {
-                            func_8001F730((s32)&arg0->head.unk10, &sv, q);
+                            func_8001F730(&arg0->head.unk10.m, &sv, q);
                         }
                         m24 = 0xFFFFFF;
                         ot = (u32 *)(d * 4);
@@ -8926,16 +8926,16 @@ void func_8001EFE0(Unkstruct_8001C9D0 *arg0)
  * using the rotation matrix built by func_80020DA4(a0, &m).
  * Fully unrolled in the source: gcc-2.7.2 -O2 does not unroll loops. */
 
-void func_8001F730(s32 a0, void *a1, void *a2)
+void func_8001F730(SVECTOR *a0, void *a1, void *a2)
 {
-    s32  matrix[8];   /* sp+0x10 */
+    MATRIX matrix;   /* sp+0x10 */
     s16  sv[4][4];    /* sp+0x30 */
     s32  out[4][4];   /* sp+0x50 */
     u16 *c = (u16 *)a1;
     POLY_FT4 *p = (u8 *)a2;
 
-    func_80020DA4(a0, (s32)matrix);
-    gte_SetRotMatrix(matrix);
+    func_80020DA4(a0, &matrix);
+    gte_SetRotMatrix(&matrix);
 
     sv[0][0] = p->x0 - c[0];
     sv[0][1] = p->y0 - c[1];
@@ -8984,10 +8984,10 @@ void func_8001F97C(Unkstruct_8001C9D0 *a0)
 {
     s32 t1, t2, t3;
 
-    func_80020DA4((s32)((u8 *)a0 + 0x10), (s32)((u8 *)a0 + 0x34));
+    func_80020DA4(&a0->head.unk10.m, &a0->unk34.coord);
 
     if (a0->head.unk2C.u & 0x10) {
-        func_80020F34((s32)((u8 *)a0 + 0x34), (s32)((u8 *)a0 + 0x18));
+        func_80020F34(&a0->unk34.coord, &a0->head.unk18.m);
     }
 
     t1 = a0->head.unk8.w.unk8.s;
@@ -9237,7 +9237,7 @@ void func_8001FC08(Unkstruct_8001C9D0 *obj)
         obj->head.unk2C.u &= ~1;
         L.mm.a = obj->unk34.coord;
     } else {
-        func_80020DA4((s32)&obj->head.unk10, (s32)&L.mm.a);
+        func_80020DA4(&obj->head.unk10.m, &L.mm.a);
         L.mm.a.t[0] = obj->head.unk8.w.unk8.s;
         L.mm.a.t[1] = obj->head.unk8.w.unkA.s;
         L.mm.a.t[2] = obj->head.unk8.w.unkC.s;
@@ -9259,7 +9259,7 @@ void func_8001FC08(Unkstruct_8001C9D0 *obj)
     L.cnt = 0;
     fpc = 0;
     if (flags & 0x10) {
-        func_80020F34((s32)&L.mm.a, (s32)&obj->head.unk18);
+        func_80020F34(&L.mm.a, &obj->head.unk18.m);
     }
 
     func_80054AAC(&L.f, &L.m0, &L.m1);
@@ -9440,9 +9440,9 @@ s32 func_80020248(s32 *a0, OBJ_80020248 *a1, MTX_80020248 *a2, MTX_80020248 *a3,
     }
 
     while (--n != -1) {
-        func_80020DA4((s32)a1->rot, (s32)&lm);
+        func_80020DA4((SVECTOR *)a1->rot, &lm);
 
-        w = a1->xy;
+        w = a1->xy.w;
         lm.t[0] = w & 0xFFFF;
         lm.t[1] = w >> 16;
         lm.t[2] = a1->z;
@@ -9551,7 +9551,7 @@ s32 func_80020248(s32 *a0, OBJ_80020248 *a1, MTX_80020248 *a2, MTX_80020248 *a3,
 void func_80020598(s32 *a0, OBJ598 *a1, MTX_80020248 *a2, MTX_80020248 *a3)
 {
     MTX_80020248 lm;
-    s16 local[3];
+    SVECTOR local;
     MTX_80020248 *rm;
     s32 i;
     u32 w;
@@ -9562,55 +9562,55 @@ void func_80020598(s32 *a0, OBJ598 *a1, MTX_80020248 *a2, MTX_80020248 *a3)
     while (*a0 != 0) {
         switch (i) {
         case 0:
-            local[0] = a1[3].f.h;
+            local.vx = a1[3].f.h;
             w = *(u32 *)&a1[3];
-            local[1] = ((w >> 8) & 0xFF) | ((w & 0xF) << 8);
-            local[2] = ((w >> 16) & 0xFF) | ((w & 0xF0) << 4);
-            func_80020DA4((s32)local, (s32)&lm);
-            func_80012558((s32)&lm, 0x800);
+            local.vy = ((w >> 8) & 0xFF) | ((w & 0xF) << 8);
+            local.vz = ((w >> 16) & 0xFF) | ((w & 0xF0) << 4);
+            func_80020DA4(&local, &lm);
+            func_80012558(&lm, 0x800);
             lm.t[0] = (s8)a1->f.b0;
             lm.t[1] = (s8)a1->f.b1;
             lm.t[2] = (s8)a1->f.b2;
             break;
         case 1:
-            local[0] = a1[3].f.h;
+            local.vx = a1[3].f.h;
             w = *(u32 *)&a1[3];
-            local[1] = ((w >> 8) & 0xFF) | ((w & 0xF) << 8);
-            local[2] = ((w >> 16) & 0xFF) | ((w & 0xF0) << 4);
-            func_80020DA4((s32)local, (s32)&lm);
+            local.vy = ((w >> 8) & 0xFF) | ((w & 0xF) << 8);
+            local.vz = ((w >> 16) & 0xFF) | ((w & 0xF0) << 4);
+            func_80020DA4(&local, &lm);
             lm.t[0] = a1->f.t[0];
             lm.t[1] = a1->f.t[1];
             lm.t[2] = a1->f.t[2];
             a1++;
             break;
         default:
-            local[0] = a1->f.h;
+            local.vx = a1->f.h;
             w = a1->w;
-            local[1] = ((w >> 8) & 0xFF) | ((w & 0xF) << 8);
-            local[2] = ((w >> 16) & 0xFF) | ((w & 0xF0) << 4);
-            func_80020DA4((s32)local, (s32)&lm);
+            local.vy = ((w >> 8) & 0xFF) | ((w & 0xF) << 8);
+            local.vz = ((w >> 16) & 0xFF) | ((w & 0xF0) << 4);
+            func_80020DA4(&local, &lm);
             lm.t[0] = a1->f.t[0];
             lm.t[1] = a1->f.t[1];
             lm.t[2] = a1->f.t[2];
             a1++;
             if (i == 0x19) {
                 v = D_80126C4E;
-                local[2] = v;
-                local[1] = v;
-                local[0] = v;
-                func_80020F34((s32)&lm, (s32)local);
+                local.vz = v;
+                local.vy = v;
+                local.vx = v;
+                func_80020F34(&lm, &local);
             } else if (i == 0x16) {
                 v = D_80126D10;
-                local[2] = v;
-                local[1] = v;
-                local[0] = v;
-                func_80020F34((s32)&lm, (s32)local);
+                local.vz = v;
+                local.vy = v;
+                local.vx = v;
+                func_80020F34(&lm, &local);
             } else if (i == 8) {
                 v = D_80126D12;
-                local[2] = v;
-                local[1] = v;
-                local[0] = v;
-                func_80020F34((s32)&lm, (s32)local);
+                local.vz = v;
+                local.vy = v;
+                local.vx = v;
+                func_80020F34(&lm, &local);
             }
             break;
         }
@@ -9688,7 +9688,7 @@ void func_80020598(s32 *a0, OBJ598 *a1, MTX_80020248 *a2, MTX_80020248 *a3)
 s32 func_80020A28(s32 *a0, OBJ598 *a1, MTX_80020248 *a2, MTX_80020248 *a3, s32 a4)
 {
     MTX_80020248 lm;            /* sp+0x10 */
-    u16 src[3];                 /* sp+0x30 */
+    SVECTOR src;                /* sp+0x30 */
     MTX_80020248 *rm;
     MTX_80020248 *om;
     u8 *c;
@@ -9712,11 +9712,11 @@ s32 func_80020A28(s32 *a0, OBJ598 *a1, MTX_80020248 *a2, MTX_80020248 *a3, s32 a
     }
 
     while (--n != -1) {
-        src[0] = a1->f.h;
+        src.vx = a1->f.h;
         w = a1->w;
-        src[1] = ((w >> 8) & 0xFF) | ((w & 0xF) << 8);
-        src[2] = ((w >> 16) & 0xFF) | ((w & 0xF0) << 4);
-        func_80020DA4((s32)src, (s32)&lm);
+        src.vy = ((w >> 8) & 0xFF) | ((w & 0xF) << 8);
+        src.vz = ((w >> 16) & 0xFF) | ((w & 0xF0) << 4);
+        func_80020DA4(&src, &lm);
 
         if (a4 == 0) {
             gte_SetRotMatrix(a2);
@@ -9758,7 +9758,7 @@ s32 func_80020A28(s32 *a0, OBJ598 *a1, MTX_80020248 *a2, MTX_80020248 *a3, s32 a
 
 
 /* func_80020DA4 (0x80020DA4): builds a 3x3 Q12 rotation matrix from three angle-table lookups.
- * decl_prior (src/800.c:12196): extern void func_80020DA4(s32 a0, s32 a1); -- callers cast pointers to s32.
+ * Callers give the rotation of a render head and the matrix to fill.
  * a0 -> u16[3] angle indices (a0[0],a0[1],a0[2], each &0xFFF); a1 -> MTX_80020248-shaped s16[9]
  * output (m[0][0..2],m[1][0..2],m[2][0..2], offsets 0x0-0x10). D_800636D4 is a GLOBAL POINTER
  * (loaded via lw, not lui/addiu) to a table of packed {lo:s16, hi:s16} Q12 entries, 4B each.
@@ -9812,7 +9812,7 @@ s32 func_80020A28(s32 *a0, OBJ598 *a1, MTX_80020248 *a2, MTX_80020248 *a3, s32 a
  *   are the priority-slider precedents, §500-H the launder-of-a-pinned-value precedent.
  */
 
-void func_80020DA4(s32 a0, s32 a1) {
+void func_80020DA4(SVECTOR *a0, MATRIX *a1) {
     u16 *src = (u16 *)a0;
     s16 *dst = (s16 *)a1;
     s32 *tbl = D_800636D4;
@@ -9875,7 +9875,7 @@ void func_80020DA4(s32 a0, s32 a1) {
  * Software-pipelined by hand: each column's input loads are issued right after the
  * previous column's GPF (to hide its latency) before that column's result is read back. */
 
-void func_80020F34(s32 a0, s32 a1)
+void func_80020F34(MATRIX *a0, SVECTOR *a1)
 {
     __asm__ __volatile__(
         "lh $8, 0(%1)\n"
@@ -15261,9 +15261,9 @@ s32 func_8002A76C(void) {
     return D_80063902[D_80078EFC][0];
 }
 
-void func_8002A790(u8 *a0)
+void func_8002A790(Unkstruct_801202A0 *a0)
 {
-    func_8002A7B4(a0[0xC9]);
+    func_8002A7B4(a0->extF.kSC06_018_801932EC.unkC9);
 }
 
 s32 func_8002A7B4(s32 a0) {

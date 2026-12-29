@@ -573,7 +573,7 @@ void func_80191320(s32 arg0) {
         sp10.vz = -CAST_WIDTH(u16, arg0, 0xE4);
         sp18.vx = sp18.vy = 0;
         sp18.vz = -*(u16 *)(arg0 + 0xE6);
-        if (func_8012D5E4(arg0, (s32)&sp10, (s32)&sp18, 0x96) != 0) {
+        if (func_8012D5E4(arg0, &sp10, &sp18, 0x96) != 0) {
             D_80126B96 = 0x4018;
         }
         sp10.vx = sp10.vy = 0;
@@ -634,7 +634,7 @@ void func_80191320(s32 arg0) {
                 CAST_WIDTH(s32, e, 0x18) = ((rand() & 0x7F) - 0x40) << 12;
             }
         }
-        if (func_8012D5E4(arg0, (s32)&sp10, (s32)&sp18, 0x96) != 0) {
+        if (func_8012D5E4(arg0, &sp10, &sp18, 0x96) != 0) {
             D_80126B96 = 0x4018;
         }
         cnt = ((Unkstruct_801202A0 *)arg0)->unk1C - 1;
@@ -670,7 +670,7 @@ void func_80191320(s32 arg0) {
                 CAST_WIDTH(s32, e, 0x18) = ((rand() & 0x7F) - 0x40) << 12;
             }
         }
-        if (func_8012D5E4(arg0, (s32)&sp10, (s32)&sp18, 0x96) != 0) {
+        if (func_8012D5E4(arg0, &sp10, &sp18, 0x96) != 0) {
             D_80126B96 = 0x4018;
         }
         hn4 = v[0] + 0x40;

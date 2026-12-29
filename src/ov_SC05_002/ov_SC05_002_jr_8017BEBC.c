@@ -517,7 +517,7 @@ void func_8017EFE0(void *arg0) {
     }
 
     s32 func_8017F0A4(s32 arg0) {
-        return ((s32 (*)(s32, void *, void *, s32))func_8012D5E4)(arg0, &D_80199FF4[0], &D_80199FF4[8], 5) != 0;
+        return func_8012D5E4(arg0, D_80199FF4, &D_80199FF4[1], 5) != 0;
     }
 
 
@@ -533,10 +533,10 @@ Rot1CDC func_8017F0D0(Unkstruct_801202A0 *obj, SVECTOR *ofs) {
 
     if (*flag == 0) {
         pos = (SVECTOR *)(flag - 3);
-        obj->unkE0.val = 0;
+        obj->unkDC.w.unkE0.val = 0;
     } else {
         pos = &obj->unk88.sv;
-        obj->unkE0.val = 1;
+        obj->unkDC.w.unkE0.val = 1;
     }
     target[0].i.hi.u = pos->vx + ofs->vx;
     obj->unk100.h = target[1].i.hi.u = pos->vy + ofs->vy;

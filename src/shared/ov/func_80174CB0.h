@@ -22,9 +22,9 @@ s32 func_80174CB0(Unkstruct_80126948 *param_1, s32 param_2)
     { s32 *q = &param_1->unk3C.w.unk4C; *q = (s32)param_1->unk2A + (s32)D_80126942; }
     param_1->unk3C.w.unk50 = (s32)param_1->unk2C + (s32)D_80126944;
     func_80013F3C(&mtx);
-    func_800123F0((s32)&mtx, param_1->unk18.vz);
-    func_80012558((s32)&mtx, ((s32)param_1->unk18.vy + (s32)(s16)param_2) & 0xFFF);
-    func_800126C4((s32)&mtx, param_1->unk18.vx);
+    func_800123F0(&mtx, param_1->unk18.vz);
+    func_80012558(&mtx, ((s32)param_1->unk18.vy + (s32)(s16)param_2) & 0xFFF);
+    func_800126C4(&mtx, param_1->unk18.vx);
     mtx.t[0] = (s32)param_1->unk28 + (s32)*pv;
     mtx.t[1] = (s32)param_1->unk2A + (s32)D_80126942;
     mtx.t[2] = (s32)param_1->unk2C + (s32)D_80126944;

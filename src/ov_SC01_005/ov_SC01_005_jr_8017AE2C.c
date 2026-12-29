@@ -196,7 +196,7 @@ void func_8017BF00(Unkstruct_80126B58 *a0) {
     guess_SetTexAnim((s32)a0, 0x1E);
     CAST_NONSTRUCT(s16, (u8 *)((s32 *)a0->unk20.m), 0x10) = 0xFE9;
     a0->unk208.val = 0;
-    func_80171A1C((u8 *)a0);
+    func_80171A1C(a0);
     func_8017BF70(a0);
 }
 
@@ -275,7 +275,7 @@ void func_8017C18C(s32 *a0) {
 #undef SHARED_FN
 
     void func_8017C240(void) {
-        func_80174684((void *)func_8017C268);
+        func_80174684(func_8017C268);
     }
 
 
@@ -291,7 +291,7 @@ void func_8017C2A4(Unkstruct_80126B58 *a0) {
     func_8014706C(a0);
     guess_SetAnim((s32)a0, 0x24);
     guess_SetTexAnim((s32)a0, 0x1D);
-    func_80171A1C((u8 *)a0);
+    func_80171A1C(a0);
     func_8017C338(a0);
 }
 

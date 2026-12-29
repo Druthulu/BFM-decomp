@@ -1292,7 +1292,7 @@ void func_8018137C(void *a0) {
 
 extern void func_80178BF8(void);
 
-s32 func_801813E4(void *a0)
+s32 func_801813E4(Unkstruct_801202A0 *a0)
 {
     void *p;
     s32 base;

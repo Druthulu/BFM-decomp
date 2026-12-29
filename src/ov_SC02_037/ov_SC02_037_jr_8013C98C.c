@@ -3,7 +3,7 @@
 #include "ov_SC02_037.h"
 
 extern s32 guess_TestGameFlag(s32);
-extern s32 func_800132BC(s32 a0, s32 a1);
+extern s32 func_800132BC(SVECTOR *a0, SVECTOR *a1);
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 extern s32 D_800A5E60;
 

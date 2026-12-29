@@ -12,7 +12,7 @@ void func_8013E370(void) {
         if ((s0->unkA.u & 0x8000) == 0) {
             r = func_8013E410();
             if (r == 0) return;
-            if (func_8013E448((s32)s0) != 0) {
+            if (func_8013E448((SVECTOR *)s0) != 0) {
                 func_8012C724(s0, r);
             }
         }

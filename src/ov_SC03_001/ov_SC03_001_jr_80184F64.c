@@ -223,7 +223,7 @@ void *arg0;
 
 extern void func_80178BF8(void);
 
-s32 func_801855CC(void *a0)
+s32 func_801855CC(Unkstruct_801202A0 *a0)
 {
     u16 st;
 
@@ -285,7 +285,7 @@ extern void func_80178BF8(void);
  * oracle-MATCH x13 incl. this exact text; idioms verified against BOTH banked
  * twins (func_801855CC this TU; ov_SC04_018:func_8017EDA4).
  */
-s32 func_801856A8(void *a0)
+s32 func_801856A8(Unkstruct_801202A0 *a0)
 {
     u16 st;
 

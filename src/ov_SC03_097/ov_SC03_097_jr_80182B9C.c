@@ -576,7 +576,7 @@ void func_80184198(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->extC.kSC03_093_801813E0.unkE4 = 1;
     ((Unkstruct_801202A0 *)a0)->unkD0.val = (s32)D_8019E9B8;
     ((Unkstruct_801202A0 *)a0)->unkCC.val = (s32)D_8019E9B8;
-    ((Unkstruct_801202A0 *)a0)->unkE0.val = *(s32 *)D_8019E9B8;
+    ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val = *(s32 *)D_8019E9B8;
 }
 
 #define SHARED_FN func_80184324
@@ -876,13 +876,13 @@ s32 func_80184D28(s32 a0)
     s32 v1;
     s32 a1;
 
-    v0 = ((Unkstruct_801202A0 *)a0)->unkE0.val;
+    v0 = ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val;
     if (v0 == 0) {
         v0 = 1;
         goto END;
     }
     v0 = v0 - 1;
-    ((Unkstruct_801202A0 *)a0)->unkE0.val = v0;
+    ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val = v0;
     if (v0 > 0) {
         goto SET0;
     }
@@ -894,13 +894,13 @@ s32 func_80184D28(s32 a0)
         v1 = (s32)((Unkstruct_801202A0 *)a0)->unkCC.p; /* .p: pointer leaf keeps v1 a field flow (C0635) */
     } else if (a1 < 0) {
         v0 = 1;
-        ((Unkstruct_801202A0 *)a0)->unkE0.val = 0;
+        ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val = 0;
         goto END;
     }
 
     v0 = *(s32 *)v1;
     ((Unkstruct_801202A0 *)a0)->unkD0.val = v1;
-    ((Unkstruct_801202A0 *)a0)->unkE0.val = v0;
+    ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val = v0;
     guess_AllocRenderWorkRecord(*(s32 *)(v1 + 4));
 
 SET0:

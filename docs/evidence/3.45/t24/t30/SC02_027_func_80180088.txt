@@ -1,0 +1,109 @@
+=== src/ov_SC02_027/ov_SC02_027_jr_8017D898.c:761
+void func_80180088(Unkstruct_8011DB30 *param_1)
+{
+    extern Mtx32_80180088 D_800AE620[];
+    SVECTOR sp18;
+    SVECTOR sp20;
+    Mtx32_80180088 wk;
+    s32 out[2];
+
+    if (aD801270C0_s != 2) {
+        sp18.vx = param_1->unk4.i.hi.u;
+        sp18.vy = param_1->unk8.i.hi.u;
+        sp18.vz = param_1->unkC.i.hi.u;
+        guess_AddVelocityToPos((S800D22E4 *)param_1);
+        sp20.vx = param_1->unk4.i.hi.u;
+        sp20.vy = param_1->unk8.i.hi.u;
+        sp20.vz = param_1->unkC.i.hi.u;
+        if (func_80133784(1, &sp18, &sp20) != 0) {
+            RenderHead *obj;
+            s32 d;
+            s32 val;
+            param_1->unk2.u = 2;
+            param_1->unk4.i.hi.u = sp20.vx;
+            param_1->unk8.i.hi.u = sp20.vy;
+            param_1->unkC.i.hi.u = sp20.vz;
+            param_1->unk10.val.s = 0;
+            param_1->unk14.val.s = 0;
+            param_1->unk18.val.s = 0;
+            param_1->unk34.val.s = -1;
+            obj = param_1->unk20.h;
+            d = rand() % 256;
+            val = param_1->unk20.h->unk10.m.vx;
+            obj->unk10.m.vx = (rand() & 1) ? val + d : val - d;
+            obj = param_1->unk20.h;
+            d = rand() % 256;
+            val = param_1->unk20.h->unk10.m.vy;
+            obj->unk10.m.vy = (rand() & 1) ? val + d : val - d;
+            {
+                s32 *obj3;
+                s32 val3;
+                obj3 = (s32 *)param_1->unk20.p;
+                d = rand() % 256;
+                val3 = param_1->unk20.h->unk10.m.vz;
+                CAST_WIDTH(short, (char *)obj3, 0x14) = (rand() & 1) ? val3 + d : val3 - d;
+            }
+            return;
+        }
+    }
+
+    wk = D_800AE620[0];
+    wk.t[0] = param_1->unk4.i.hi.s;
+    wk.t[1] = param_1->unk8.i.hi.s;
+    wk.t[2] = param_1->unkC.i.hi.s;
+
+    RotMatrixY(param_1->unk20.h->unk10.m.vz, &wk);
+    {
+        Unkstruct_80126B58 *b58 = (Unkstruct_80126B58 *)(&guess_g_PlayerActor);
+        gte_SetRotMatrix(&wk);
+        gte_SetTransMatrix(&wk);
+
+        RotTransSV(D_8018F210, &sp18, out);
+        RotTransSV(D_8018F210 + 8, &sp20, out);
+
+        if (func_80135888((s32)guess_g_PlayerModelPtr, D_80126B90, &sp18, &sp20) != 0) {
+            guess_SetPlayerHit(1, 0x201,
+                          param_1->unk20.h->unk10.m.vz, 0x1E,
+                          (s32)&sp20, (s32)&guess_g_BoxHitNormalX);
+            if (func_8014A454((s32)b58) == 0 && (D_80126B94 & 0x8000)) {
+                s32 d;
+                s32 dn;
+                func_8012F038((int)((s32)guess_g_PlayerModelPtr + 0x34), &sp20.vx, &sp18.vx);
+                param_1->unk10.i.hi.u = sp18.vx;
+                param_1->unk14.i.hi.u = sp18.vy;
+                param_1->unk18.i.hi.u = sp18.vz;
+                param_1->unk1C.s = 0x3C;
+                param_1->unk2.u = 3;
+                param_1->unk24.w.unk2A.u = ((Unkstruct_80126B58 *)&guess_g_PlayerActor)->unk20.m->head.unk10.m.vy;
+                d = rand() % 256;
+                dn = (rand() & 1) ? d : -d;
+                param_1->unk20.h->unk10.m.vx += dn;
+                param_1->unk20.h->unk10.m.vy += dn;
+                {
+                    u16 *p14;
+                    s32 v14;
+                    p14 = (u16 *)(s32)(s32 *)param_1->unk20.p;
+                    v14 = p14[10];
+                    out[0] = dn;
+                    p14[10] = v14 + dn;
+                }
+                param_1->unk34.val.s = -1;
+            } else {
+                func_801292C8((u8 *)param_1);
+            }
+        } else {
+            s32 cur = 0;
+            do {
+                RotTransSV(D_8018F210 + 0x10 + cur * 0x10, &sp18, out);
+                RotTransSV(D_8018F210 + 0x18 + cur * 0x10, &sp20, out);
+                if (func_80135888(b58->unk20.val,
+                                  b58->unk38,
+                                  (s32)&sp18, (s32)&sp20) != 0) {
+                    guess_SetPlayerHit(1, 0x4204, 0, 0x1E, (s32)&sp20, (s32)&guess_g_BoxHitNormalX);
+                    return;
+                }
+                cur++;
+            } while (cur < 2);
+        }
+    }
+}

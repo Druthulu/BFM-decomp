@@ -2372,7 +2372,7 @@ void func_80181708(s32 param_1) {
             v->unk34.i.lo.u = 0x2000;
         }
     } else {
-        if (func_8012D5E4(s0, (s32)&D_80198268, (s32)&D_800D3918, 0x19) == 0 &&
+        if (func_8012D5E4(s0, &D_80198268, &D_800D3918, 0x19) == 0 &&
             (((Unkstruct_801202A0 *)s0)->unk70 == 2 || D_80126D50 == 0) &&
             guess_TickWaitTimer(s0) == 0) {
             return;

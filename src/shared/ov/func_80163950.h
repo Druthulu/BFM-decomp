@@ -1,7 +1,7 @@
 /* func_80163950 — shared body (overlay slot 0x80128158, h_exact 3f08c26c). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 s32 func_80163950(Ent_80164930_80164930 *a0) {
     SVECTOR sp10;
     SVECTOR sp18;
@@ -15,7 +15,7 @@ s32 func_80163950(Ent_80164930_80164930 *a0) {
         if ((p->unk5C.h.unk5C & 0x400) == 0) continue;
         if (p->unk58 == 0) continue;
         if (func_80135A4C(p->unk20.m, p->unk58, &sp10, &sp18) != 0) {
-            func_80015954(&sp18, (s32)&a0->unk4);
+            func_80015954(&sp18, &a0->unk4.val);
             return 1;
         }
     }

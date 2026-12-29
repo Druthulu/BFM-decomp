@@ -641,11 +641,11 @@ s32 func_8017E69C(s32 a0) {
     sp18.vy = 0;
     sp10.vy = 0;
     sp10.vx = sp18.vx = *(u16 *)(s0 + 0x4);
-    if (func_8012DEB8(a0, (s32)&sp10, (s32)&sp18) != 0) {
+    if (func_8012DEB8(a0, &sp10, &sp18) != 0) {
         return 1;
     }
     sp10.vx = sp18.vx = *(u16 *)(s0 + 0x6);
-    if (func_8012DEB8(a0, (s32)&sp10, (s32)&sp18) != 0) {
+    if (func_8012DEB8(a0, &sp10, &sp18) != 0) {
         return 1;
     }
     return 0;
@@ -837,8 +837,8 @@ void func_8017EE30(void) {
         if (((Unkstruct_801202A0 *)v0)->unkDC.val != 0) {
             guess_ZeroMemory((void *)((Unkstruct_801202A0 *)v0)->unkDC.val, 0x38);
         }
-        if (((Unkstruct_801202A0 *)v0)->unkE0.val != 0) {
-            guess_ZeroMemory((void *)((Unkstruct_801202A0 *)v0)->unkE0.val, 0x38);
+        if (((Unkstruct_801202A0 *)v0)->unkDC.w.unkE0.val != 0) {
+            guess_ZeroMemory((void *)((Unkstruct_801202A0 *)v0)->unkDC.w.unkE0.val, 0x38);
         }
         ((Unkstruct_801202A0 *)v0)->unk2 = 0;
     }

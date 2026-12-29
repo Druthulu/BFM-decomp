@@ -160,7 +160,7 @@ void func_800CCFDC(Unkstruct_80126B58 *arg0) {
         return;
     }
     func_80146DE8((s32 *)arg0, arg0->unk234.val, arg0->unk238.val, arg0->unk23C);
-    func_80147F50((s32)arg0);
+    func_80147F50(arg0);
     guess_ApplyVelocity(arg0);
     guess_AddVertSpeed((s32)arg0, 0x1A000);
     guess_ApplyVertSpeed((s32)arg0);
@@ -189,7 +189,7 @@ void func_800CD0DC(Unkstruct_80126B58 *arg0) {
         return;
     }
     func_80146DE8((s32 *)arg0, arg0->unk234.val, arg0->unk238.val, arg0->unk23C);
-    func_80147F50((s32)arg0);
+    func_80147F50(arg0);
     guess_ApplyVelocity(arg0);
     if (((s32 (*)(void *))func_800CD494)(arg0) != 0) {
         return;
@@ -577,7 +577,7 @@ void func_800CDBF4(Ent_80164930_80164930 *s0) {
     t = sp10[1] - 0x20;
     sp10[1] = t + m->unk34.f.unk4C;
     sp10[2] = sp10[2] + m->unk34.f.unk50;
-    func_80015954(sp10, (u8 *)s0 + 4);
+    func_80015954(sp10, &s0->unk4.val);
 }
 
 void func_800CDCA8(Ent_80164930_80164930 *arg0) {

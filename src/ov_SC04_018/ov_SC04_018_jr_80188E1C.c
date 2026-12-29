@@ -2090,7 +2090,7 @@ void func_8018C6A4(s32 *a0)
 
 extern void func_80178BF8(void);
 
-s32 func_8018C730(void *arg0)
+s32 func_8018C730(Unkstruct_801202A0 *arg0)
 {
     Unkstruct_801202A0 *a0 = arg0;
 

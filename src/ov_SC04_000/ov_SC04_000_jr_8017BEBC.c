@@ -552,7 +552,7 @@ void func_8017F324(s32 arg0) {
 
 extern void func_80178BF8(void);
 
-s32 func_8017F3F4(void *a0)
+s32 func_8017F3F4(Unkstruct_801202A0 *a0)
 {
     if (func_8012BE54(((Unkstruct_801202A0 *)a0)->unk64) >= 0x2401) {
         return 0;
@@ -1205,7 +1205,7 @@ s32 func_8018066C(void) {
 
 extern void func_80178BF8(void);
 
-s32 func_801806B8(void *a0)
+s32 func_801806B8(Unkstruct_801202A0 *a0)
 {
     if ((s16)((Unkstruct_801202A0 *)a0)->unkC.i.hi.s - (s16)guess_g_PlayerPosZ >= 0x50) {
         return 0;
@@ -1648,7 +1648,7 @@ void func_801812BC(void *a0) {
     func_801816DC(s0);
     ((void (*)(s32, void *))guess_StartActorSequence)(s0, (void *)&D_801A6A90);
     ((Unkstruct_801202A0 *)a0)->unk1C = 0x23;
-    ((Unkstruct_801202A0 *)a0)->unkE0.val = 0;
+    ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val = 0;
 }
 
 void func_80181310(void *a0) {

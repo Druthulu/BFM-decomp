@@ -104,7 +104,7 @@ void func_8017DACC(void) {
     guess_g_MainCameraRefOffsetTargetZ = 0;
     guess_SetMainCameraHandler((s32)func_8017DC40, 0);
     func_8012A094((s32)((u8 *)guess_g_MainCamera));
-    func_8017DC40(((u8 *)guess_g_MainCamera));
+    func_8017DC40(guess_g_MainCamera);
 }
 
 void func_8017DB70(void) {
@@ -130,7 +130,7 @@ void func_8017DB70(void) {
     D_80126950 = 0x190;
     guess_g_MainCameraPitchTarget = 0x155;
     D_80126954 = 0x12C;
-    func_8017DC40(((u8 *)guess_g_MainCamera));
+    func_8017DC40(guess_g_MainCamera);
 }
 
 #define SHARED_FN func_8017DC40
@@ -167,7 +167,7 @@ void func_8017DC7C(Unkstruct_80126948 *a0) {
 
     sp10.vx = sp10.vx >> 4;
     sp10.vy = (sp10.vy + 0xF00) * 120 / 2816;
-    func_8017E278(a0, &sp10.vx);
+    func_8017E278(a0, &sp10);
 }
 
 void func_8017DDD4(Unkstruct_80126948 *a0) {
@@ -202,7 +202,7 @@ void func_8017DDD4(Unkstruct_80126948 *a0) {
     }
     sp10.vx = n >> 12;
 
-    func_8017E278(a0, &sp10.vx);
+    func_8017E278(a0, &sp10);
 }
 
 
@@ -283,10 +283,10 @@ void func_8017E0AC(Unkstruct_80126948 *param_1, s16 *param_2, s32 param_3) {
 }
 
 
-void func_8017E278(Unkstruct_80126948 *a0, s32 a1) {
+void func_8017E278(Unkstruct_80126948 *a0, SVECTOR *a1) {
 
-    D_800B9AB8 = D_801AABA0 + ((DVECTOR *)a1)->vx;
-    D_800B9ABA[0] = CAST_ALIAS(u16, a1, 2);
+    D_800B9AB8 = D_801AABA0 + a1->vx;
+    D_800B9ABA[0] = CAST_ALIAS(u16, (s32)a1, 2);
 }
 
 
@@ -358,7 +358,7 @@ void func_8017E448(Unkstruct_801202A0 *a0) {
     D_8018533C[a0->unk2]();
     if (a0->unk0 != 0) {
         func_8017ED50(a0);
-        if ((a0->unkE0.val & 0x10) != 0) {
+        if ((a0->unkDC.w.unkE0.val & 0x10) != 0) {
             guess_g_PlayerPosX = D_801AAD64;
             guess_g_PlayerPosZ = D_801AAD68;
         }
@@ -377,7 +377,7 @@ void func_8017E448(Unkstruct_801202A0 *a0) {
  * keeps the source-order init (`lui/addiu $s0, D_801AAD6C` before `addu $s3,zero,zero`)
  * and the literal 0x6/0x4/0x2 offsets. 6 -> 0.
  *
- * The offset-0 store is deliberately spelled through the symbol + byte offset (§326):
+ * The offset-0 store is deliberately spelled through the symbol and an index of its own (`row`, §326):
  * that is what keeps it out of `q`'s giv class and emits lui/addu $s3/%lo($at).
  *
  * func_8012C51C is declared with an UNSPECIFIED parameter list on purpose: the call
@@ -387,11 +387,11 @@ void func_8017E448(Unkstruct_801202A0 *a0) {
  */
 void func_8017E4DC(Unkstruct_801202A0 *arg0)
 {
-    extern s16 D_801AAD6C[];
+    extern Rec8_8018A390_8018523C D_801AAD6C[];
 
     s32 i;
-    s32 off;
-    s16 *q;
+    s32 row;
+    Rec8_8018A390_8018523C *q;
     struct S8012C658 *rp;
 
     if (guess_InitActorModel(arg0, (s32)D_80185000) == 0) {
@@ -401,7 +401,7 @@ void func_8017E4DC(Unkstruct_801202A0 *arg0)
     func_8001D0E8(arg0->unk20.p, 0x7FFF, 0x7FFF);
     arg0->unk58 = arg0->unk78->unk8 | 0x50000000;
     guess_StartActorSequence(arg0, &D_8019E150);
-    guess_HideObjectModel((u8 *)arg0);
+    guess_HideObjectModel(arg0);
     arg0->unk2 = 1;
     arg0->unk75 = 2;
     arg0->unkAE = -1;
@@ -415,36 +415,36 @@ void func_8017E4DC(Unkstruct_801202A0 *arg0)
     i = 0;
     rp = D_801850BC;
     q = D_801AAD6C;
-    off = 0;
+    row = 0;
     while (i < 4) {
-        q[3] = 0;
-        q[2] = 0;
-        q[1] = 0;
-        *(s16 *)((s32)D_801AAD6C + off) = 0;
+        q->w = 0;
+        q->z = 0;
+        q->y = 0;
+        D_801AAD6C[row].x.s = 0;
         func_8012C51C(rp, arg0);
         rp += 1;
-        q += 4;
+        q += 1;
         __asm__("" : "=r"(q) : "0"(q));  // !FAKE: launder — NEEDED DIFFERS (P36 rung B t8_tus2) wall:loop-iv
         i++;
-        off += 8;
+        row++;
     }
     guess_SpawnActor(0x3C3, 4, arg0);
 }
 
 
-extern s32 func_800132BC(s32 a0, s32 a1);
+extern s32 func_800132BC(SVECTOR *a0, SVECTOR *a1);
 
 void func_8017E64C(Unkstruct_801202A0 *arg0) {
-    u16 sp10[4];
-    u16 sp18[3];
+    SVECTOR sp10;
+    SVECTOR sp18;
 
-    sp10[0] = guess_g_PlayerPosX;
-    sp10[2] = guess_g_PlayerPosZ;
-    sp18[0] = D_801850B4;
-    sp18[2] = D_801850B8;
-    sp10[1] = 0;
-    sp18[1] = 0;
-    if (func_800132BC((s32)sp10, (s32)sp18) < 0x9001) {
+    sp10.vx = guess_g_PlayerPosX;
+    sp10.vz = guess_g_PlayerPosZ;
+    sp18.vx = D_801850B4;
+    sp18.vz = D_801850B8;
+    sp10.vy = 0;
+    sp18.vy = 0;
+    if (func_800132BC(&sp10, &sp18) < 0x9001) {
         s32 ret = func_8012E57C(0x3C3, 4);
         if (ret != 0) {
             guess_FreeActor(ret);
@@ -465,7 +465,7 @@ void func_8017E6EC(Unkstruct_801202A0 *arg0) {
     void func_8017E734(Unkstruct_801202A0 *arg0) {
         arg0->unk1C = 128;
         arg0->unk2 = 0x4;
-        ((s32 (*)(void *))guess_HideObjectModel)((void *)arg0);
+        ((s32 (*)(void *))guess_HideObjectModel)(arg0);
     }
 
 void func_8017E760(Unkstruct_801202A0 *param_1)
@@ -493,16 +493,16 @@ void func_8017E7E8(Unkstruct_801202A0 *param_1)
     param_1->unk2 = 6;
     param_1->unk34 = 0;
     param_1->unk1C = 0x10;
-    guess_ShowObjectModel((u8 *)param_1);
+    guess_ShowObjectModel(param_1);
     ret = guess_YawToPoint((void *)&D_80126B5C, &D_800D3918);
     ofs = func_8012B0B4(ret, 0x480);
     CAST_ALIAS(s16, (u8 *)param_1, 6) = guess_g_PlayerPosX + ofs.a;
     param_1->unk8.i.hi.u = guess_g_PlayerPosY + 0x40;
     param_1->unkC.i.hi.u = guess_g_PlayerPosZ + ofs.b;
-    ret = func_8012B8A4((s16 *)param_1);
+    ret = func_8012B8A4(param_1);
     param_1->unk20.m->head.unk10.m.vy = ret;
     guess_UpdateActorModelMatrix(param_1);
-    func_8012B200((u8 *)param_1);
+    func_8012B200(param_1);
     guess_SetForwardVelocity(param_1, 0xffe60000);
     param_1->unkCC.a->unk20.h->unk18.w.unk18.s = 0x2000;
     param_1->unkCC.a->unk20.h->unk18.w.unk1A.s = 0x2000;
@@ -538,7 +538,7 @@ void func_8017E8DC(Unkstruct_801202A0 *param_1)
     vec[1] = 0;
     vec[0] = 0;
     vec[2] = -0x60;
-    ApplyMatrixSV((void *)(param_1->unk20.p + 0x34), vec, vec);
+    ApplyMatrixSV(param_1->unk20.p + 0x34, vec, vec);
 
     if (((s32 (*)(void *, s32))func_8012CC64)(param_1, (s32)vec) != 0) {
         func_8013C9C4(&D_80181C88);
@@ -550,7 +550,7 @@ void func_8017E8DC(Unkstruct_801202A0 *param_1)
         guess_RequestSound(0xB7A, 0);
     }
 
-    if ((param_1->unkE0.val & 0x10) == 0) {
+    if ((param_1->unkDC.w.unkE0.val & 0x10) == 0) {
         if (func_8017F26C(param_1) == 1) {
             CAST_ALIAS(s32, (u8 *)param_1, 0xE0) |= 0x10;
             D_801AAD64 = guess_g_PlayerPosX;
@@ -597,7 +597,7 @@ void func_8017EA84(Unkstruct_801202A0 *param_1)
         break;
     }
 
-    if ((param_1->unkE0.val & 0x10) == 0) {
+    if ((param_1->unkDC.w.unkE0.val & 0x10) == 0) {
         if (func_8017F26C(param_1) == 1) {
             CAST_ALIAS(s32, (u8 *)param_1, 0xE0) |= 0x10;
             D_801AAD64 = guess_g_PlayerPosX;
@@ -609,7 +609,7 @@ void func_8017EA84(Unkstruct_801202A0 *param_1)
 
 void func_8017EBE8(Unkstruct_801202A0 *a0)
 {
-    if (*(s16 *)&guess_g_PlayerPosY == -0xE82) {
+    if ((s16)guess_g_PlayerPosY == -0xE82) {
         if (func_80172658(&guess_g_PlayerActor) != 0) {
             int v = func_8012E544(0x3BC);
             if (v == 0 || func_8012BE54(v) <= 0x10000) {
@@ -617,7 +617,7 @@ void func_8017EBE8(Unkstruct_801202A0 *a0)
                 a0->unk2 = 0xA;
                 a0->unk34 = 0;
                 a0->unkD8.val = (s32)guess_SpawnActorNoArg(0x3A8, a0);
-                guess_HideObjectModel((u8 *)a0);
+                guess_HideObjectModel(a0);
                 a0->unk1C = 0x1F;
                 func_800D0C48(1);
             }
@@ -636,7 +636,7 @@ void func_8017ECA0(Unkstruct_801202A0 *arg0)
         ret = guess_TickWaitTimer(arg0);
         break;
     case 1:
-        ret = ((s32 (*)(s32))func_8001AAA0)(0x8E);
+        ret = func_8001AAA0(0x8E);
         break;
     default:
         goto after;
@@ -649,7 +649,7 @@ void func_8017ECA0(Unkstruct_801202A0 *arg0)
 after:
     if (func_801789AC(arg0) == 1) {
         D_801AAD60 = 0;
-        func_80178D18((void *)arg0);
+        func_80178D18(arg0);
         guess_FreeActor(arg0);
         func_800D1724((s32)&D_80184F3C);
     }
@@ -657,28 +657,28 @@ after:
 
 void func_8017ED50(Unkstruct_801202A0 *a0)
 {
-    func_8017EDC0(a0, (u8 *)a0 + 0xE4, 1, 0);
-    func_8017EDC0(a0, (u8 *)a0 + 0xE8, 2, 1);
-    func_8017EDC0(a0, (u8 *)a0 + 0xEC, 4, 2);
-    func_8017EDC0(a0, (u8 *)a0 + 0xF0, 8, 3);
+    func_8017EDC0(a0, &a0->extC.kSC07_001_8017ED50[0], 1, 0);
+    func_8017EDC0(a0, &a0->extC.kSC07_001_8017ED50[1], 2, 1);
+    func_8017EDC0(a0, &a0->extC.kSC07_001_8017ED50[2], 4, 2);
+    func_8017EDC0(a0, &a0->extC.kSC07_001_8017ED50[3], 8, 3);
 }
 
 
 extern Rec8_8018A390_8018523C D_801AAD6C[];
-extern s32 func_800132BC(s32 a0, s32 a1);
+extern s32 func_800132BC(SVECTOR *a0, SVECTOR *a1);
 
-void func_8017EDC0(Unkstruct_801202A0 *a0, s32 a1, s32 a2, s32 a3)
+void func_8017EDC0(Unkstruct_801202A0 *a0, HiLo32 *a1, s32 a2, s32 a3)
 {
     Rec8_8018A390_8018523C *rec;
-    u16 sp10[4];
-    u16 sp18[4];
+    SVECTOR sp10;
+    SVECTOR sp18;
 
     rec = &D_801AAD6C[a3];
-    if ((a0->unkE0.val & a2) != 0) {
-        *(s32 *)a1 += 0x1000;
-        rec->y = rec->y + *(u16 *)(a1 + 2);
+    if ((a0->unkDC.w.unkE0.val & a2) != 0) {
+        a1->val += 0x1000;
+        rec->y = rec->y + a1->i.hi.u;
         if ((s16)rec->y >= 0x400) {
-            *(s32 *)a1 = 0;
+            a1->val = 0;
             rec->y = 0x400;
             func_8017E3E8(a3, (s16 *)rec, 0);
         } else {
@@ -689,14 +689,14 @@ void func_8017EDC0(Unkstruct_801202A0 *a0, s32 a1, s32 a2, s32 a3)
             rec->w = 1;
         }
     } else {
-        sp10[0] = guess_g_PlayerPosX;
-        sp10[1] = 0;
-        sp10[2] = guess_g_PlayerPosZ;
-        sp18[0] = D_80185094[a3].x.u;
-        sp18[1] = 0;
-        sp18[2] = D_80185098[a3].x.u;
-        if (func_800132BC((s32)sp10, (s32)sp18) < 0x9001) {
-            a0->unkE0.val |= a2;
+        sp10.vx = guess_g_PlayerPosX;
+        sp10.vy = 0;
+        sp10.vz = guess_g_PlayerPosZ;
+        sp18.vx = D_80185094[a3].x.u;
+        sp18.vy = 0;
+        sp18.vz = D_80185098[a3].x.u;
+        if (func_800132BC(&sp10, &sp18) < 0x9001) {
+            a0->unkDC.w.unkE0.val |= a2;
             func_8013C9C4(&D_80181CAC);
         }
         func_8017E3E8(a3, (s16 *)rec, 1);
@@ -771,17 +771,17 @@ void func_8017F0EC(Unkstruct_801202A0 *param_1)
     guess_RequestSound(4, 0xC04);
 }
 
-s32 func_8017F15C(s32 arg)
+s32 func_8017F15C(Unkstruct_801202A0 *arg)
 {
     Unkstruct_801202A0 *s0;
     s32 timer;
 
-    s0 = (Unkstruct_801202A0 *)(*(s32 *)(arg + 0xD8));
+    s0 = arg->unkD8.a;
     guess_ApplyAccelAndVelocity(s0);
     switch (s0->unk34) {
     case 0:
-        timer = *(s32 *)(arg + 0xF8) - 1;
-        *(s32 *)(arg + 0xF8) = timer;
+        timer = arg->extC.w.unkF8.val - 1;
+        arg->extC.w.unkF8.val = timer;
         if (timer != 0) {
             return 0;
         }
@@ -840,8 +840,8 @@ void func_8017F32C(Unkstruct_801202A0 *a0) {
         D_801AAD8C += 1;
     }
 
-s32 func_8017F38C(s16 *a0) {
-    return (*(s16 *)((char *)a0 + 0x10A) ^ (*(u16 *)&D_801AAD8C)) == 0;
+s32 func_8017F38C(Unkstruct_801202A0 *a0) {
+    return (a0->unk100.w.unk10A.h ^ D_801AAD8C) == 0;
 }
 
 #define SHARED_FN func_8017F3A8
@@ -879,14 +879,14 @@ void func_8017F3E4(Unkstruct_801202A0 *arg0)
 void func_8017F470(Unkstruct_801202A0 *a0)
 {
     s32 pad[2];
-    s32 v1;
+    Unkstruct_801202A0 *v1;
 
     v1 = a0->unk64;
-    if (CAST_SIGN(s16, v1, 0x36) != a0->unkFE.h) {
-        guess_FreeActor((s32)a0);
+    if (v1->unk36 != a0->unkFE.h) {
+        guess_FreeActor(a0);
     } else {
         func_8017F4E4(a0);
-        a0->unk20.m->head.unk10.m.vy = ((Unkstruct_8001C9D0 *)*(s32 *)(v1 + 0x20))->head.unk10.m.vy;
+        a0->unk20.m->head.unk10.m.vy = v1->unk20.m->head.unk10.m.vy;
         func_8017F668(a0);
     }
 }
@@ -904,7 +904,7 @@ void func_8017F4E4(Unkstruct_801202A0 *a0)
     s32 j;
 
     m = D_800AE620_8017F4E4[0];
-    work = (Unkstruct_801202A0 *)((u8 *)a0->unk64);
+    work = a0->unk64;
     RotMatrixY(work->unk20.h->unk10.m.vy, &m);
     t = 0;
     vec.z = 0;
@@ -991,7 +991,7 @@ void func_8017F668(Unkstruct_801202A0 *a0) {
             prim.unk20.v2.u1 += 0xF;
             prim.unk20.v2.u3 += 0xF;
 
-            func_80016EF8(&prim, (void *)(a0->unk20.p + 0x34));
+            func_80016EF8(&prim, a0->unk20.p + 0x34);
 
             prim.v[0].vx = prim.v[1].vx;
             prim.v[2].vx = prim.v[3].vx;
@@ -1025,7 +1025,7 @@ void func_8017F834(Unkstruct_801202A0 *param_1) {
     s16 *p;
     s32 pad[2];
 
-    v0 = (Unkstruct_8001C9D0 *)guess_AllocModelObject();
+    v0 = guess_AllocModelObject();
     if (v0 == 0) {
         guess_FreeActorDuringSpawn(param_1);
         return;
@@ -1397,7 +1397,7 @@ s32 func_80180754(Unkstruct_801202A0 *a0, Unkstruct_801202A0 *a1, void *a2, void
 void func_8018088C(Unkstruct_801202A0 *a0)
 {
     s32 idx;
-    s32 rec;
+    SVECTOR *rec;
     u16 base;
     s16 limit;
     Unkstruct_8011DB30 *ent;
@@ -1415,18 +1415,18 @@ void func_8018088C(Unkstruct_801202A0 *a0)
     }
     base = *(u16 *)&D_801AAD6E[idx * 4];
     limit = D_80185688[idx];
-    while (*(s16 *)(rec + 6) != -1) {
-        if (limit > *(s16 *)(rec + 2) + (s16)base) {
+    while (rec->pad != -1) {
+        if (limit > rec->vy + (s16)base) {
             ent = func_8012913C(0x22);
             if (ent != 0) {
-                ent->unk4.i.hi.u = *(u16 *)rec;
-                ent->unk8.i.hi.u = *(u16 *)(rec + 2) + base;
-                ent->unkC.i.hi.u = *(u16 *)(rec + 4);
+                ent->unk4.i.hi.u = rec->vx;
+                ent->unk8.i.hi.u = rec->vy + base;
+                ent->unkC.i.hi.u = rec->vz;
                 ent->unk34.i.lo.u = (rand() % 4095 + 0x6000) & 0xFFF0;
                 ent->unk20.spr->head.unk2C.u = 0xC00C;
             }
         }
-        rec += 8;
+        rec++;
     }
 }
 
@@ -1461,12 +1461,10 @@ void func_80180A2C(Unkstruct_801202A0 *a0) {
             a0->unk2 = a0->unk2 + 1;
             switch (a0->unk70) {
             case 0:
-                v1 = a0->unk20.val;
-                ((Unkstruct_8001C9D0 *)v1)->head.unk10.m.vz = ((Unkstruct_8001C9D0 *)v1)->head.unk10.m.vz + 0xA0;
+                a0->unk20.m->head.unk10.m.vz = a0->unk20.m->head.unk10.m.vz + 0xA0;
                 break;
             case 2:
-                v1 = a0->unk20.val;
-                ((Unkstruct_8001C9D0 *)v1)->head.unk10.m.vx = ((Unkstruct_8001C9D0 *)v1)->head.unk10.m.vx + 0xA0;
+                a0->unk20.m->head.unk10.m.vx = a0->unk20.m->head.unk10.m.vx + 0xA0;
                 break;
             }
         }
@@ -1507,10 +1505,10 @@ void func_80180C2C(Unkstruct_801202A0 *a0)
 {
     u16 t;
 
-    if (*(u16 *)&D_801AAD8C == 3) {
-        t = *(u16 *)&D_801AAD8C + 1;
+    if (D_801AAD8C == 3) {
+        t = D_801AAD8C + 1;
         a0->unk34 = 0;
-        *(s16 *)&D_801AAD8C = t;
+        D_801AAD8C = t;
     }
     if (a0->unk74 != 0) {
         func_8012E014((s32)a0);
@@ -1534,9 +1532,9 @@ void func_80180CB0(Unkstruct_801202A0 *param_1) {
         param_1->unkC.i.hi.s = -0x1D9;
         param_1->unk20.m->head.unk10.m.vy = 0xD00;
         guess_UpdateActorModelMatrix((s32)param_1);
-        guess_StartActorSequence((s32)param_1, (void *)&D_80184FD0);
+        guess_StartActorSequence((s32)param_1, &D_80184FD0);
         func_80132288((int *)&D_801AAD90, (int *)&D_80185440, D_801A1BDC);
-        guess_HideObjectModel((u8 *)param_1);
+        guess_HideObjectModel(param_1);
         param_1->unk2 = param_1->unk2 + 1;
     }
 }
@@ -1548,14 +1546,14 @@ void func_80180D74(Unkstruct_801202A0 *a0) {
     state = a0->unk34;
     switch (state) {
     case 0:
-        if (*(u16 *)&D_801AAD8C == 1) {
+        if (D_801AAD8C == 1) {
             a0->unk34 = a0->unk34 + 1;
             guess_StartActorSequence((s32)a0, &D_801A3264);
         }
         break;
     case 1:
         func_8013240C((s32)&D_801AAD90);
-        if (*(s32 *)&D_801AAD9C & 0x4000) {
+        if (D_801AAD9C & 0x4000) {
             a0->unk34 = a0->unk34 + 1;
             guess_StartActorSequence((s32)a0, &D_801A7E14);
             a0->unk1C = 0x10;
@@ -1564,7 +1562,7 @@ void func_80180D74(Unkstruct_801202A0 *a0) {
     case 2:
         if (guess_TickWaitTimer((s32)a0)) {
             t = a0->unk34;
-            *(s16 *)&D_801AAD8C = 2;
+            D_801AAD8C = 2;
             a0->unk34 = t + 1;
         }
         break;
@@ -1626,9 +1624,9 @@ void func_80180F7C(s32 a0) {
 void func_80180FD0(s32 a0, void *a1, void *a2) {
     s32 m[8];
 
-    ((void (*)(void *))func_80013F3C)((void *)m);
-    ((void (*)(s32, void *))func_80181034)((s16)a0, (void *)m);
-    ApplyMatrixSV((void *)m, a1, a2);
+    ((void (*)(void *))func_80013F3C)(m);
+    ((void (*)(s32, void *))func_80181034)((s16)a0, m);
+    ApplyMatrixSV(m, a1, a2);
 }
 
 
@@ -1777,16 +1775,16 @@ s32 func_80181434(u32 a0v)
 {
 
     if (a0v < 0x400) {
-        return ((s16 *)D_801A353C)[0x3FF - a0v];
+        return D_801A353C[0x3FF - a0v];
     }
     if (a0v - 0x400 < 0x400) {
-        return (s16)-((s16 *)D_801A353C)[a0v - 0x400];
+        return (s16)-D_801A353C[a0v - 0x400];
     }
     if (a0v - 0x800 < 0x400) {
-        return (s16)-((s16 *)D_801A353C)[0xBFF - a0v];
+        return (s16)-D_801A353C[0xBFF - a0v];
     }
     if (a0v - 0xC00 < 0x400) {
-        return ((s16 *)D_801A353C)[a0v - 0xC00];
+        return D_801A353C[a0v - 0xC00];
     }
     /* no trailing `return 0`: gcc's end-of-function (use $v0) keeps the return
      * register live over the epilogue, so dbr cannot steal `sll $v0,$a0,1` into

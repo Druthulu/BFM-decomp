@@ -63,7 +63,7 @@ void func_8018473C(void *a0) {
             ((Unkstruct_801202A0 *)a0)->unk34 += 1;
             break;
         }
-        t = func_80132EF4((s32)a0, 0x7D);
+        t = func_80132EF4(a0, 0x7D);
         if (t != 0) {
             t->unk8.i.hi.u -= ((Unkstruct_801202A0 *)a0)->unk1C << 6;
             t->unk34.i.lo.u = D_801941E8[((Unkstruct_801202A0 *)a0)->unk1C];

@@ -7,7 +7,7 @@ extern u16 D_801270C0;
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern MATRIX D_800AE620;
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 extern M2C_UNK func_800153CC(M2C_UNK, u16, M2C_UNK, M2C_UNK, s32, s32);
@@ -1026,7 +1026,7 @@ s32 aF80161208(void *a0) __asm__("func_80161208");
 void func_801599A4(Unkstruct_80126B58 *a0);
 void func_8015BDD0(Unkstruct_80126B58 *a0);
 void func_8015BF48(Unkstruct_80126B58 *a0);
-void func_80015954(SVECTOR *a0, s32 a1);
+void func_80015954(SVECTOR *a0, s32 *a1);
 
 #include "../shared/ov/func_80161374.h"
 
@@ -1344,7 +1344,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 #include "../shared/ov/func_8016380C.h"
 
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 #include "../shared/ov/func_801638A0.h"
 
 

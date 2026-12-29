@@ -786,7 +786,7 @@ void func_8017E4E4(void) {
 
 extern void func_80178BF8(void);
 
-s32 func_8017E5C4(s32 param_1)
+s32 func_8017E5C4(Unkstruct_801202A0 *param_1)
 {
     if (((Unkstruct_801202A0 *)*(s32 *)((char *)param_1 + 0x64))->unk2 != 3) {
         return 0;
@@ -1202,7 +1202,7 @@ void func_8017F0A4(void *arg0) {
 
 extern void func_80178BF8(void);
 
-s32 func_8017F1A0(void *param_1)
+s32 func_8017F1A0(Unkstruct_801202A0 *param_1)
 {
     s32 ptr;
 
@@ -1510,7 +1510,7 @@ void func_8017FA54(void) {
 
 extern void func_80178BF8(void);
 
-void * func_8017FA98(void *arg0)
+void * func_8017FA98(Unkstruct_801202A0 *arg0)
 {
     if (*(u16 *)(*(s32 *)((char *)arg0 + 0x64) + 2) != 2) {
         goto ret0;
@@ -2018,7 +2018,7 @@ void *arg0;
 
 extern void func_80178BF8(void);
 
-s32 func_8018095C(void *a0)
+s32 func_8018095C(Unkstruct_801202A0 *a0)
 {
     s16 *p;
     s32 r;
@@ -2149,7 +2149,7 @@ void func_80180C0C(void *a0) {
 
 extern void func_80178BF8(void);      /* TU-canonical */
 
-s32 func_80180CC8(void *arg0)
+s32 func_80180CC8(Unkstruct_801202A0 *arg0)
 {
 
     if (*(u16 *)(*(s32 *)((s32)arg0 + 0x64) + 0x2) != 1) {
@@ -2365,7 +2365,7 @@ void func_801810E4(void *a0)
         break;
     case 4:
         if ((((Unkstruct_801202A0 *)a0)->unk1C & 1) == 0) {
-            t = func_80132EF4((s32)a0, 0x22);
+            t = func_80132EF4(a0, 0x22);
             if (t != 0) {
                 t->unk34.i.lo.u = 0x5001;
                 t->unk14.val.s = 0xFFFA0000;
@@ -2552,7 +2552,7 @@ void func_80181644(void *a0)
 
 extern void func_80178BF8(void);
 
-s32 func_801816C8(void *a0)
+s32 func_801816C8(Unkstruct_801202A0 *a0)
 {
     u8 *p = guess_g_ObjectTable;
     u8 *end = guess_g_ObjectTable + 0x60;

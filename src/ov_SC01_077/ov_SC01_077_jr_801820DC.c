@@ -78,8 +78,8 @@ void func_801820DC(Unkstruct_801202A0 *arg0)
             arg0->unk2  = 1;
             arg0->unk34 = 0;
             arg0->unk1C = (rand() & 0x1f) + 0x46;
-            arg0->unkE0.i.lo = 0;
-            arg0->unkE0.i.hi = arg0->unk20.m->head.unk10.m.vy;
+            arg0->unkDC.w.unkE0.i.lo = 0;
+            arg0->unkDC.w.unkE0.i.hi = arg0->unk20.m->head.unk10.m.vy;
             idx = (int)((u32)(u16)arg0->unk70 << 16) >> 24;
             switch (idx) {
             case 0:
@@ -88,7 +88,7 @@ void func_801820DC(Unkstruct_801202A0 *arg0)
             case 3:
             case 7:
                 if (((u16)arg0->unkFE.h & 2) != 0) {
-                    arg0->unkE0.i.hi = 0;
+                    arg0->unkDC.w.unkE0.i.hi = 0;
                 }
                 break;
             case 5:
@@ -104,8 +104,8 @@ void func_801820DC(Unkstruct_801202A0 *arg0)
             arg0->unk5C.h.unk5C = 0xaa10;
             guess_UpdateActorModelMatrix(arg0);
             guess_ClearVelocityAndSetGravity(arg0);
-            ((void (*)(void *, void *))guess_SetLocalVelocity)(arg0, &(*(char *)D_8018AA8C));
-            guess_StartActorSequence(arg0, &(*(char *)D_801AFF18));
+            guess_SetLocalVelocity(arg0, (s32)D_8018AA8C);
+            guess_StartActorSequence(arg0, D_801AFF18);
         }
         break;
     case 1:

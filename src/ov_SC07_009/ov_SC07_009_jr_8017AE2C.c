@@ -326,21 +326,21 @@ void func_8017D1C8(void) {
     guess_g_MainCameraRefOffsetTargetZ = 0;
     guess_SetMainCameraHandler((s32)func_8017D338, 0);
     func_8012A094((s32)((u8 *)guess_g_MainCamera));
-    func_8017D338(((u8 *)guess_g_MainCamera));
+    func_8017D338(guess_g_MainCamera);
 }
 
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 
 void func_8017D260(void) {
     D_80126950 = 0x16F;
-    D_801274E8 = *(u16 *)&D_8019EE74;
+    D_801274E8 = D_8019EE74;
     D_801274EA = D_8019EE76;
     D_801274EC = D_8019EE78;
     D_801274F0 = D_8019EE7A;
     D_801274F2 = D_8019EE7C;
     D_801274F4 = D_8019EE7E;
     guess_SetMainCameraHandler((s32)func_8017D338, 0);
-    func_8017D338(((u8 *)guess_g_MainCamera));
+    func_8017D338(guess_g_MainCamera);
 }
 
 void func_8017D304(void) {
@@ -391,32 +391,29 @@ void func_8017D3EC(Unkstruct_801202A0 *param_1)
 #undef SHARED_FN
 
 void func_8017D4CC(s32 a0) {
-    extern void (*D_8018187C[])(void);
-    func_8017D980((Src_80017930 *)D_8018187C);
+    func_8017D980(&D_8018187C);
     func_8012AD50((void *)a0);
 }
 
 
 #include "common.h"
 
-extern s32 D_8018187C;
 
 void func_8017D508(s32 a0) {
     s32 result;
 
-    result = func_8017D994((s32 *)&D_8018187C);
+    result = func_8017D994(&D_8018187C);
     if (result != 0) {
         guess_SetWaitTimer(a0, 0x52);
         ((void (*)(void *))func_8012AD50)((void *)a0);
     }
 }
 
-extern s32 D_8018187C;
 
 void func_8017D554(s32 a0) {
     s32 result;
 
-    func_8017DA7C((s32 *)&D_8018187C);
+    func_8017DA7C(&D_8018187C);
     result = guess_TickWaitTimer(a0);
     if (result != 0) {
         func_8012AD50((void *)a0);
@@ -424,12 +421,11 @@ void func_8017D554(s32 a0) {
 }
 
 
-extern s32 D_8018187C;
 
 void func_8017D5A0(s32 a0) {
     s32 result;
 
-    result = func_8017DA0C((s32 *)&D_8018187C);
+    result = func_8017DA0C(&D_8018187C);
     if (result != 0) {
         guess_SetWaitTimer(a0, 0x8);
         ((void (*)(void *))func_8012AD50)((void *)a0);
@@ -441,7 +437,7 @@ void func_8017D5EC(s32 a0) {
 
     result = guess_TickWaitTimer(a0);
     if (result != 0) {
-        func_8017D980((Src_80017930 *)&D_801818C4);
+        func_8017D980(&D_801818C4);
         func_8012AD50((void *)a0);
     }
 }
@@ -449,7 +445,7 @@ void func_8017D5EC(s32 a0) {
 void func_8017D634(s32 a0) {
     s32 result;
 
-    result = func_8017D994((s32 *)&(*(s32 *)&D_801818C4));
+    result = func_8017D994(&D_801818C4);
     if (result != 0) {
         guess_SetWaitTimer(a0, 0x52);
         ((void (*)(void *))func_8012AD50)((void *)a0);
@@ -459,7 +455,7 @@ void func_8017D634(s32 a0) {
 void func_8017D680(s32 a0) {
     s32 result;
 
-    func_8017DA7C((s32 *)&(*(s32 *)&D_801818C4));
+    func_8017DA7C(&D_801818C4);
     result = guess_TickWaitTimer(a0);
     if (result != 0) {
         func_8012AD50((void *)a0);
@@ -469,7 +465,7 @@ void func_8017D680(s32 a0) {
 void func_8017D6CC(s32 a0) {
     s32 result;
 
-    result = func_8017DA0C((s32 *)&(*(s32 *)&D_801818C4));
+    result = func_8017DA0C(&D_801818C4);
     if (result != 0) {
         guess_SetWaitTimer(a0, 0x8);
         ((void (*)(void *))func_8012AD50)((void *)a0);
@@ -477,24 +473,21 @@ void func_8017D6CC(s32 a0) {
 }
 
 void func_8017D718(s32 a0) {
-
-    extern u8 D_8018190C;
     s32 result;
 
     result = guess_TickWaitTimer(a0);
     if (result != 0) {
-        func_8017D980((Src_80017930 *)&D_8018190C);
+        func_8017D980(&D_8018190C);
         func_8012AD50((void *)a0);
     }
 }
 
 
-extern s32 D_8018190C;
 
 void func_8017D760(s32 a0) {
     s32 result;
 
-    result = func_8017D994((s32 *)&D_8018190C);
+    result = func_8017D994(&D_8018190C);
     if (result != 0) {
         guess_SetWaitTimer(a0, 0x52);
         ((void (*)(void *))func_8012AD50)((void *)a0);
@@ -502,12 +495,11 @@ void func_8017D760(s32 a0) {
 }
 
 
-extern s32 D_8018190C;
 
 void func_8017D7AC(s32 a0) {
     s32 result;
 
-    func_8017DA7C((s32 *)&D_8018190C);
+    func_8017DA7C(&D_8018190C);
     result = guess_TickWaitTimer(a0);
     if (result != 0) {
         func_8012AD50((void *)a0);
@@ -515,12 +507,11 @@ void func_8017D7AC(s32 a0) {
 }
 
 
-extern s32 D_8018190C;
 
 void func_8017D7F8(s32 a0) {
     s32 result;
 
-    result = func_8017DA0C((s32 *)&D_8018190C);
+    result = func_8017DA0C(&D_8018190C);
     if (result != 0) {
         guess_SetWaitTimer(a0, 0x8);
         ((void (*)(void *))func_8012AD50)((void *)a0);
@@ -533,7 +524,7 @@ void func_8017D844(s32 a0) {
 
     result = guess_TickWaitTimer(a0);
     if (result != 0) {
-        func_8017D980((Src_80017930 *)&D_80181954);
+        func_8017D980(&D_80181954);
         func_8012AD50((void *)a0);
     }
 }
@@ -541,7 +532,7 @@ void func_8017D844(s32 a0) {
 void func_8017D88C(s32 a0) {
     s32 result;
 
-    result = func_8017D994((s32 *)&(*(s32 *)&D_80181954));
+    result = func_8017D994(&D_80181954);
     if (result != 0) {
         guess_SetWaitTimer(a0, 0x52);
         ((void (*)(void *))func_8012AD50)((void *)a0);
@@ -551,7 +542,7 @@ void func_8017D88C(s32 a0) {
 void func_8017D8D8(s32 a0) {
     s32 result;
 
-    func_8017DA7C((s32 *)&D_80181954);
+    func_8017DA7C(&D_80181954);
     result = guess_TickWaitTimer(a0);
     if (result != 0) {
         func_8012AD50((void *)a0);
@@ -559,7 +550,7 @@ void func_8017D8D8(s32 a0) {
 }
 
 void func_8017D924(s32 arg0) {
-    if (func_8017DA0C((s32 *)&D_80181954) != 0) {
+    if (func_8017DA0C(&D_80181954) != 0) {
         guess_SetWaitTimer(arg0, 0x8);
         func_8017D178();
         ((void (*)(void *))func_8012AD50)((void *)arg0);
@@ -578,48 +569,48 @@ void func_8017D980(Src_80017930 *a0) {
         a0->unk30.v1.unkC = 0;
     }
 
-s32 func_8017D994(s32 *arg0) {
+s32 func_8017D994(Src_80017930 *arg0) {
     s32 v;
 
-    v = *(u8 *)((s32)arg0 + 0x30);
+    v = (u8)arg0->unk30.v0.rgb[0];
     v = v + 2;
     if (v >= 0x80) {
         v = 0x80;
     }
     v = (v << 16) | (v << 8) | v;
-    *(s32 *)((s32)arg0 + 0x30) = v;
-    *(s32 *)((s32)arg0 + 0x34) = v;
-    *(s32 *)((s32)arg0 + 0x38) = v;
-    *(s32 *)((s32)arg0 + 0x3C) = v;
+    arg0->unk30.v0.rgb[0] = v;
+    arg0->unk30.v0.rgb[1] = v;
+    arg0->unk30.v0.rgb[2] = v;
+    arg0->unk30.v0.rgb[3] = v;
     func_8017DA7C(arg0);
-    return *(u8 *)((s32)arg0 + 0x30) == 0x80;
+    return (u8)arg0->unk30.v0.rgb[0] == 0x80;
 }
 
-s32 func_8017DA0C(s32 *arg0) {
+s32 func_8017DA0C(Src_80017930 *arg0) {
     s32 v;
 
-    v = *(u8 *)((s32)arg0 + 0x30);
+    v = (u8)arg0->unk30.v0.rgb[0];
     v = v - 2;
     if (v < 0) {
         v = 0;
     }
     v = (v << 16) | (v << 8) | v;
-    *(s32 *)((s32)arg0 + 0x30) = v;
-    *(s32 *)((s32)arg0 + 0x34) = v;
-    *(s32 *)((s32)arg0 + 0x38) = v;
-    *(s32 *)((s32)arg0 + 0x3C) = v;
+    arg0->unk30.v0.rgb[0] = v;
+    arg0->unk30.v0.rgb[1] = v;
+    arg0->unk30.v0.rgb[2] = v;
+    arg0->unk30.v0.rgb[3] = v;
     func_8017DA7C(arg0);
-    return *(u8 *)((s32)arg0 + 0x30) == 0;
+    return (u8)arg0->unk30.v0.rgb[0] == 0;
 }
 
 
-void func_8017DA7C(s32 *arg0) {
+void func_8017DA7C(Src_80017930 *arg0) {
 
-    *(s16 *)((u8 *)arg0 + 4) = 4;
-    *(s32 *)((u8 *)arg0 + 0x40) = 0x60000000;
+    arg0->unk0.v0.unk0.v0.v[0].vz = 4;
+    arg0->flags.s = 0x60000000;
     func_800178C8(arg0);
-    *(s16 *)((u8 *)arg0 + 4) = 3;
-    *(s32 *)((u8 *)arg0 + 0x40) = 0x50000000;
+    arg0->unk0.v0.unk0.v0.v[0].vz = 3;
+    arg0->flags.s = 0x50000000;
     func_800178C8(arg0);
 }
 
@@ -658,21 +649,21 @@ void func_8017DBCC(Unkstruct_801202A0 *param_1) {
     v0 = guess_AllocSpriteObjectHigh();
     param_1->unk20.s = v0;
     if (v0 != 0) {
-        func_8001CB6C((u8 *)v0, (s32)D_801819F4, 0x1E8, 0x190);
+        func_8001CB6C(v0, (s32)D_801819F4, 0x1E8, 0x190);
         v0->head.unk24.b.unk27.u = 0x3C;
         v0->head.unk18.w.unk1A.u = 0x2000;
         v0->head.unk18.w.unk18.u = 0x2000;
         param_1->unkFC.h = 0;
-        func_8012AD50((void *)param_1);
+        func_8012AD50(param_1);
     }
 }
 
 void func_8017DC40(Unkstruct_801202A0 *param_1)
 {
-    void *p;
+    RECT *p;
 
-    p = &D_80181A00[param_1->unkFC.h * 8];
-    if (*(s16 *)p == 0) {
+    p = &D_80181A00[param_1->unkFC.h];
+    if (p->x == 0) {
         p = D_80181A00;
         param_1->unkFC.h = 0;
     }

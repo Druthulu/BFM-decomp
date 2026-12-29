@@ -99,7 +99,7 @@ void func_8018C2D8(void *arg)
     case 0: {
         /* 8018C31C */
         s32 s0;
-        if (0x3FFFF < ((s32 (*)(s32))func_8012BE54)((s32)s1)) return;
+        if (0x3FFFF < func_8012BE54(s1)) return;
 
         ((Unkstruct_801202A0 *)s1)->unk34 = 9;
         guess_InitModelObject(((Unkstruct_801202A0 *)s1)->unk20.p, (s32)D_801C880C);
@@ -304,7 +304,7 @@ void func_8018C2D8(void *arg)
         }
 
         ((Unkstruct_801202A0 *)s1)->unk1C = 0x10;
-        if (0x8FFFF < ((s32 (*)(s32))func_8012BE54)((s32)s1)) return;
+        if (0x8FFFF < func_8012BE54(s1)) return;
 
         {
             s32 i;
@@ -328,7 +328,7 @@ void func_8018C2D8(void *arg)
 
     case 7: {
         /* 8018C858 */
-        if (0x8FFFF < ((s32 (*)(s32))func_8012BE54)((s32)s1)) goto retry_state6;
+        if (0x8FFFF < func_8012BE54(s1)) goto retry_state6;
 
         {
             s32 i;
@@ -798,7 +798,7 @@ s32 func_8018D05C(s32 arg0) {
             e = guess_AllocSpriteObjectHigh();
             if (e != 0) {
                 ((Unkstruct_801202A0 *)arg0)->unkCC.s = e;
-                ((void(*)(void *, void *))guess_InitObjectKind6)(e, &D_801D0E40);
+                guess_InitObjectKind6(e, &D_801D0E40);
                 e->head.unk8.w.unk8.u = ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u;
                 e->head.unk8.w.unkA.u = ((Unkstruct_801202A0 *)arg0)->unk8.i.hi.u;
                 tmp = ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u;
@@ -836,7 +836,7 @@ s32 func_8018D05C(s32 arg0) {
         sp10.vz = -CAST_WIDTH(u16, arg0, 0xE4);
         sp18.vx = sp18.vy = 0;
         sp18.vz = -*(u16 *)(arg0 + 0xE6);
-        if (func_8012D5E4(arg0, (s32)&sp10, (s32)&sp18, 0x96) != 0) {
+        if (func_8012D5E4(arg0, &sp10, &sp18, 0x96) != 0) {
             D_80126B96 = 0x4018;
         }
         sp10.vx = sp10.vy = 0;
@@ -897,7 +897,7 @@ s32 func_8018D05C(s32 arg0) {
                 *(s32 *)(q + 0x18) = ((rand() & 0x7F) - 0x40) << 12;
             }
         }
-        if (func_8012D5E4(arg0, (s32)&sp10, (s32)&sp18, 0x96) != 0) {
+        if (func_8012D5E4(arg0, &sp10, &sp18, 0x96) != 0) {
             D_80126B96 = 0x4018;
         }
         cnt = ((Unkstruct_801202A0 *)arg0)->unk1C - 1;
@@ -933,7 +933,7 @@ s32 func_8018D05C(s32 arg0) {
                 *(s32 *)(q + 0x18) = ((rand() & 0x7F) - 0x40) << 12;
             }
         }
-        if (func_8012D5E4(arg0, (s32)&sp10, (s32)&sp18, 0x96) != 0) {
+        if (func_8012D5E4(arg0, &sp10, &sp18, 0x96) != 0) {
             D_80126B96 = 0x4018;
         }
         hn4 = v[0] + 0x40;

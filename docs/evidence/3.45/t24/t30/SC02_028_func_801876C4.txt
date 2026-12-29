@@ -1,0 +1,11 @@
+Header ov_SC02_028.h: extern struct S8012C658 D_801A9A78[];
+
+void func_801876C4(Unkstruct_801202A0 *a0, s32 a1) {
+    struct S8012C658 sp10;
+
+    sp10 = D_801A9A78[a1];
+    sp10.unk0.u = sp10.unk0.u + a0->unk4.i.hi.u;
+    sp10.unk2.u = sp10.unk2.u + a0->unk8.i.hi.u;
+    sp10.unk4.u = sp10.unk4.u + a0->unkC.i.hi.u;
+    func_8012C51C(&sp10, a0);
+}

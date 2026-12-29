@@ -227,7 +227,7 @@ s32 func_800CB3D8(Ent_80164930_80164930 *arg0, s32 arg1) {
     arg0->unk8.i.hi.u += out2[1];
     arg0->unkC.i.hi.u += out2[2];
     ret = func_800CB4EC(arg0);
-    func_80015954((s32)out1, (u8 *)arg0 + 4);
+    func_80015954((SVECTOR *)out1, &arg0->unk4.val);
     return ret;
 }
 

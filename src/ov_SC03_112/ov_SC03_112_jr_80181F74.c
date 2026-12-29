@@ -8,7 +8,7 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 void func_80181F74(s32 param_1)
 {
     extern void func_80182858(s32);
-    extern s32 func_8012CC64(s32 a0, void *a1);
+    extern s32 func_8012CC64(Unkstruct_801202A0 *a0, SVECTOR *a1);
 
     s32 iVar1;
 
@@ -152,7 +152,7 @@ void func_80182300(s32 param_1) {
 
 void func_80182384(s32 param_1) {
     extern void func_80182858(s32);
-    extern s32 func_8012CC64(s32 a0, void *a1);
+    extern s32 func_8012CC64(Unkstruct_801202A0 *a0, SVECTOR *a1);
 
     u8 bVar1;
     s32 uVar3;

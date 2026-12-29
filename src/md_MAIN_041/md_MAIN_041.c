@@ -107,7 +107,7 @@ void func_800CB118(Ent_80164930_80164930 *a0) {
         guess_NextStep((void *) a0);
         return;
     }
-    ret = func_801638A0((u8 *) a0, (s32) sp20);
+    ret = func_801638A0((u8 *)a0, sp20);
     if (ret == 0) {
     } else if ((m = ret & 0x8000) != 0) {
         a0->unk24.w.unk2C = 0;

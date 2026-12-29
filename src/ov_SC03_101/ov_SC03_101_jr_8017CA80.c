@@ -330,7 +330,7 @@ void func_8017E518(s32 a0) {
         p1.vz = D_801964A8[i + 1];
         p2.vx = D_801964A8[i + 2];
         p2.vz = D_801964A8[i + 3];
-        if (func_8012DEB8(a0, (s32)&p1, (s32)&p2) == 1) {
+        if (func_8012DEB8(a0, &p1, &p2) == 1) {
             D_80126B96 = 0x4004;
         }
     }
@@ -339,7 +339,7 @@ void func_8017E518(s32 a0) {
         p1.vz = D_801964D0[i + 1];
         p2.vx = D_801964D0[i + 2];
         p2.vz = D_801964D0[i + 3];
-        if (func_8012DEB8(a0, (s32)&p1, (s32)&p2) == 1) {
+        if (func_8012DEB8(a0, &p1, &p2) == 1) {
             D_80126B96 = 0x4004;
         }
     }
@@ -348,7 +348,7 @@ void func_8017E518(s32 a0) {
         p1.vz = D_801964F8[i + 1];
         p2.vx = D_801964F8[i + 2];
         p2.vz = D_801964F8[i + 3];
-        if (func_8012DEB8(a0, (s32)&p1, (s32)&p2) == 1) {
+        if (func_8012DEB8(a0, &p1, &p2) == 1) {
             D_80126B96 = 0x4004;
         }
     }
@@ -1015,9 +1015,9 @@ void func_801800FC(s32 a0) {
     s32 i;
     s32 sum;
     s32 v0;
-    u8 *base;
-    u8 *p0;
-    u8 *p1;
+    SVECTOR *base;
+    SVECTOR *p0;
+    SVECTOR *p1;
     s32 want;
     u16 setval;
 
@@ -1040,10 +1040,10 @@ void func_801800FC(s32 a0) {
     want = 1;
     setval = 0x4004;
     base = D_801988B8;
-    p1 = base + 8;
+    p1 = base + 1;
     p0 = base;
-    for (; i < 5; p1 += 8, i++, p0 += 8) {
-        if (func_8012D5E4(s2, (s32)p0, (s32)p1, 0x30) == want) {
+    for (; i < 5; p1++, i++, p0++) {
+        if (func_8012D5E4(s2, p0, p1, 0x30) == want) {
             D_80126B96 = setval;
         }
     }
@@ -1174,7 +1174,7 @@ void func_80180400(s32 s1)
             ((Unkstruct_801202A0 *)s1)->unkCC.val = s2;
             if (s2 != 0) {
                 s32 s0 = (s32)&D_8019DCF8;
-                guess_InitObjectKind6(s2, (void *)s0);
+                guess_InitObjectKind6(s2, s0);
                 guess_BuildCircle12Points((void *)s0, 0x80);
                 *(Blk4_80181EDC_80180400 *)s0 = *(Blk4_80181EDC_80180400 *)&D_8019C978;
                 *(Blk4_80181EDC_80180400 *)&D_8019DCFC = *(Blk4_80181EDC_80180400 *)&D_8019C97C;
@@ -2115,10 +2115,10 @@ void aF8018A860(s32 a0, s16 *a1, u8 *a2, u8 *a3)
     ((Unkstruct_8018201C *)s1)->unk0 = (u16)((Unkstruct_8018201C_2 *)a1)->vx;
 
     *(B4_8018201C *)((u8 *)s1 + 6) = *(B4_8018201C *)a2;
-    ((Unkstruct_8018201C *)s1)->unk9 = 0;
+    ((Unkstruct_8018201C *)s1)->unk6.cd = 0;
 
     *(B4_8018201C *)((u8 *)s1 + 10) = *(B4_8018201C *)a3;
-    ((Unkstruct_8018201C *)s1)->unkD = 0;
+    ((Unkstruct_8018201C *)s1)->unkA.cd = 0;
 
     v0 = rand() & 0x3f;
     temp_u16 = (u16)((Unkstruct_8018201C_2 *)a1)->vy;
@@ -2133,9 +2133,9 @@ void aF8018A860(s32 a0, s16 *a1, u8 *a2, u8 *a3)
     v0 = ((Unkstruct_8018201C_2 *)a1)->pad;
     if (v0 != 0) {
         u16 v1 = ((Unkstruct_8018201C *)s1)->unk4.u;
-        ((Unkstruct_8018201C *)s1)->unk9 = 1;
+        ((Unkstruct_8018201C *)s1)->unk6.cd = 1;
         ((Unkstruct_8018201C *)s1)->unk4.u = 0;
-        ((Unkstruct_8018201C *)s1)->unkD = (u8)v1;
+        ((Unkstruct_8018201C *)s1)->unkA.cd = (u8)v1;
     }
 }
 
@@ -2177,7 +2177,7 @@ void func_8018212C(s32 a0, s32 a1) {
     if (a1 == 0) {
         ((Unkstruct_80181970 *)s1)->unk0 = 0;
     } else {
-        ((Unkstruct_80181970 *)s1)->unk9 = 2;
+        ((Unkstruct_80181970 *)s1)->unk6.cd = 2;
     }
 }
 
@@ -2204,12 +2204,12 @@ void func_80182178(void) {
     do {
         if (((Unkstruct_80181970 *)p)->unk0 != 0) {
             func_80182254(i);
-            switch (((Unkstruct_80181970 *)p)->unk9) {
+            switch (((Unkstruct_80181970 *)p)->unk6.cd) {
             case 1:
-                if (((Unkstruct_80181970 *)p)->unk4.s < ((Unkstruct_80181970 *)p)->unkD) {
+                if (((Unkstruct_80181970 *)p)->unk4.s < ((Unkstruct_80181970 *)p)->unkA.cd) {
                     ((Unkstruct_80181970 *)p)->unk4.s = ((Unkstruct_80181970 *)p)->unk4.s + 8;
                 } else {
-                    ((Unkstruct_80181970 *)p)->unk9 = 0;
+                    ((Unkstruct_80181970 *)p)->unk6.cd = 0;
                 }
                 break;
             case 2:

@@ -97,7 +97,7 @@ void func_8017CFC8(void) {
     guess_g_MainCameraRefOffsetTargetZ = 0;
     guess_SetMainCameraHandler((s32)func_8017D060, 0);
     func_8012A094((s32)((u8 *)guess_g_MainCamera));
-    func_8017D060(((u8 *)guess_g_MainCamera));
+    func_8017D060(guess_g_MainCamera);
 }
 
 #define SHARED_FN func_8017D060

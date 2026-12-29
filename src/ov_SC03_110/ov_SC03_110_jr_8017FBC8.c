@@ -342,7 +342,7 @@ void func_80180270(s32 param_1) {
 void func_8018035C(s32 param_1)
 {
     extern void func_80180C40(s32);
-    extern s32 func_8012CC64(s32 a0, void *a1);
+    extern s32 func_8012CC64(Unkstruct_801202A0 *a0, SVECTOR *a1);
     extern void func_80131E00(s32 a0, s32 a1);
 
     s32 iVar1;
@@ -495,7 +495,7 @@ void func_801806E8(s32 param_1) {
 
 void func_8018076C(s32 param_1) {
     extern void func_80180C40(s32);
-    extern s32 func_8012CC64(s32 a0, void *a1);
+    extern s32 func_8012CC64(Unkstruct_801202A0 *a0, SVECTOR *a1);
     extern void func_80131E00(s32 a0, s32 a1);
 
     u8 bVar1;
@@ -851,7 +851,7 @@ void func_80181244(s32 a0) {
     func_8012CBF4(a0);
     if ((CAST_SIGN(u16, a0, 0x70) & 2) == 0) {
         if (guess_TickWaitTimer(a0)) {
-            if (((Unkstruct_801202A0 *)a0)->unkE0.val == 0) {
+            if (((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val == 0) {
                 if (func_80181C9C(a0)) {
                     if (CAST_SIGN(u16, a0, 0x70) & 1) {
                         ((Unkstruct_801202A0 *)a0)->unk1C = rand() % 0x708 + 0xE10;
@@ -1084,7 +1084,7 @@ void func_80181B00(void *arg0) {
     }
 
     s32 func_80181BC4(s32 arg0) {
-        return ((s32 (*)(s32, void *, void *, s32))func_8012D5E4)(arg0, &D_8019C7F0[0], &D_8019C7F0[8], 5) != 0;
+        return func_8012D5E4(arg0, D_8019C7F0, &D_8019C7F0[1], 5) != 0;
     }
 
 
@@ -1100,10 +1100,10 @@ Rot1CDC func_80181BF0(Unkstruct_801202A0 *obj, SVECTOR *ofs) {
 
     if (*flag == 0) {
         pos = (SVECTOR *)(flag - 3);
-        obj->unkE0.val = 0;
+        obj->unkDC.w.unkE0.val = 0;
     } else {
         pos = &obj->unk88.sv;
-        obj->unkE0.val = 1;
+        obj->unkDC.w.unkE0.val = 1;
     }
     target[0].i.hi.u = pos->vx + ofs->vx;
     obj->unk100.h = target[1].i.hi.u = pos->vy + ofs->vy;

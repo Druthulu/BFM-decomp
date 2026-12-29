@@ -21,13 +21,13 @@ void func_80185060(Unkstruct_801202A0 *a0, s32 a1)
     flag = 0;
     switch ((s16)((u16)a0->unk70 - 3)) {
     case 0:
-        *(u32 *)(a0->unkCC.val + 0xE8) |= 0x2000;
+        a0->unkCC.a->extC.kSC02_005_80185E80.unkE8 |= 0x2000;
         KR_AS(void, func_80189F64)();
         flag = 1;
         break;
     case 5:
     case 7:
-        *(u16 *)(D_801E43D0[a0->unk70] + 0x5C) = 0x8800;
+        D_801E43D0[a0->unk70]->unk5C.h.unk5C = 0x8800;
         break;
     case 6:
         a0->unk64->extC.kSC02_005_801831A4.unkE8 |= 0x20000;
@@ -53,7 +53,7 @@ void func_80185060(Unkstruct_801202A0 *a0, s32 a1)
     }
 
     a0->unkAE = -1;
-    func_8012AD44((s32 *)a0, 2);
+    func_8012AD44(a0, 2);
 }
 
 void func_801851E0(Unkstruct_801202A0 *a0)
@@ -61,7 +61,7 @@ void func_801851E0(Unkstruct_801202A0 *a0)
     a0->unkDC.val = 1;
     a0->unkC1 = 0;
     a0->unkAE = -1;
-    func_8012AD44((s32 *)a0, 2);
+    func_8012AD44(a0, 2);
 }
 
 
@@ -104,7 +104,7 @@ void func_80185214(Unkstruct_801202A0 *arg0) {
     s32 hi;
     s32 lo2;
     s32 hi2;
-    void *tgt;
+    Unkstruct_801202A0 *tgt;
 
     self = arg0;
     state = self->unk70;
@@ -119,11 +119,11 @@ void func_80185214(Unkstruct_801202A0 *arg0) {
         }
 
         idx = state << 3;
-        *(s32 *)(D_801E4AA0 + idx) = acc;
-        *(s32 *)(D_801E4AA4 + (self->unk70 << 3)) = 0;
+        *(s32 *)((u8 *)D_801E4AA0 + idx) = acc;
+        D_801E4AA4[self->unk70][0] = 0;
 
-        self->unk20.m->head.unk24.w =
-            (s32)(D_801E4AA0 + (self->unk70 << 3));
+        self->unk20.m->head.unk24.parts =
+            D_801E4AA0[self->unk70];
 
         self->unk20.m->head.unk20.s = (s32)D_80063548;
 
@@ -134,27 +134,27 @@ void func_80185214(Unkstruct_801202A0 *arg0) {
         self->unkC.i.hi.u = self->unk20.m->unk34.f.unk50;
         self->unk100.kSC02_005_8018550C.unk102 = self->unk8.i.hi.u;
 
-        func_8012B21C((void *)self);
+        func_8012B21C(self);
 
         self->unk14.val = 0xFFE80000;
 
         lo = self->unk4.i.hi.s;
-        hi = *(s16 *)(self->unkCC.val + 0x6);
+        hi = self->unkCC.a->unk4.i.hi.s;
         p = self;
         acc = lo - hi;
         acc = (acc << 12) + (((u16)p->unk70 & 7) << 16) + 0x40000;
         __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B t8_tus2) wall:sched1-argcopy-hoist
         p->unk10.val = acc;
 
-        tgt = p->unkCC.p;
-        hi2 = CAST_SIGN(s16, (s32)tgt, 0xE);
+        tgt = p->unkCC.a;
+        hi2 = tgt->unkC.i.hi.s;
         lo2 = p->unkC.i.hi.s;
         acc = lo2 - hi2;
         p->unk100.h = (u16)p->unk70;
         acc = (acc << 12) - (((u16)p->unk70 & 7) << 16) + 0x20000;
         p->unk18.val = acc;
 
-        func_8012AD44((s32 *)p, 3);
+        func_8012AD44(p, 3);
     } else {
         self->unk20.m->head.unk4.s |= 0x80000000;
         func_801853CC(self);
@@ -281,7 +281,7 @@ void func_801856E4(void)
     blk1 = D_801E2E9C;
     blk2 = D_801E2EA4;
 
-    ((void (*)(void))func_801858C4)();
+    func_801858C4();
     func_80185858(0x11, &blk1, &blk2);
 }
 
@@ -306,7 +306,7 @@ void func_80185764(void *a0)
 
 void func_80185858(s32 arg0, void *arg1, void *arg2) {
     extern Unkstruct_801202A0 *D_801E43CC[];
-    s32 *p = &D_801E43C0;
+    Unkstruct_801202A0 **p = &D_801E43C0;
 
     if ((*p != 0) && (*(p++ + 1) != 0)) {
         return;
@@ -318,14 +318,14 @@ void func_80185858(s32 arg0, void *arg1, void *arg2) {
 #include "common.h"
 
 void func_801858C4(void) {
-    s32 *ptr = &D_801E43C0;
+    Unkstruct_801202A0 **ptr = &D_801E43C0;
 
     if (*ptr != 0) {
-        guess_FreeActor((void *)*ptr);
+        guess_FreeActor(*ptr);
         *ptr = 0;
     }
     if (D_801E43C4 != 0) {
-        guess_FreeActor((void *)D_801E43C4);
+        guess_FreeActor(D_801E43C4);
         D_801E43C4 = 0;
     }
 }
@@ -419,7 +419,7 @@ void func_80185B38(Unkstruct_801202A0 *a0)
     s16 n6;
     s16 nE;
 
-    if (a0->unkE0.i.lo < 0) {
+    if (a0->unkDC.w.unkE0.i.lo < 0) {
         if (a0->unkDC.i.lo != 1) {
             if ((s32)a0->extC.kSC02_005_801831A4.unkE8 & 0x800) {
                 q = ((s16)(D_80126CB4.vx - a0->unk4.i.hi.s) + 0x2A) / 0x54;
@@ -460,8 +460,8 @@ void func_80185B38(Unkstruct_801202A0 *a0)
             a0->unkC.i.hi.s = nE;
         }
     } else {
-        a0->unk4.i.hi.s = D_80195AF4[a0->unkE0.i.lo].x;
-        a0->unkC.i.hi.s = D_80195AF6[a0->unkE0.i.lo].x;
+        a0->unk4.i.hi.s = D_80195AF4[a0->unkDC.w.unkE0.i.lo].x;
+        a0->unkC.i.hi.s = D_80195AF6[a0->unkDC.w.unkE0.i.lo].x;
     }
 }
 
@@ -470,10 +470,9 @@ void func_80185B38(Unkstruct_801202A0 *a0)
 
 
 
-extern s32 D_801270CC;
 
 s32 func_80185D6C() {
-    return ((Unkstruct_801202A0 *)D_801270CC)->extC.kSC02_005_801816FC.unkE8 & 4;
+    return D_801270CC->extC.kSC02_005_801816FC.unkE8 & 4;
 }
 
 
@@ -525,7 +524,7 @@ u16 func_80185E54(Unkstruct_801202A0 *arg0)
 
     val = D_801E4BBC;
     arg0->unk100.kSC02_005_80185E54.unk102 = 0;
-    val = *(u16 *)D_801959E0[val];
+    val = *D_801959E0[val];
     arg0->unk100.h = val;
     return val;
 }

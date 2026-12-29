@@ -560,7 +560,7 @@ void func_80187180(s32 a0)
 #include "common.h"
 
 void func_801872B4(s32 e) {
-    extern s32 func_8012CC64(s32 a0, void *a1);
+    extern s32 func_8012CC64(Unkstruct_801202A0 *a0, SVECTOR *a1);
     extern s32 D_801C6FA8;
 
     s32 p;
@@ -1081,7 +1081,7 @@ void func_80188228(s32 param_1) {
         return;
     }
 
-    v0 = func_8012D5E4(param_1, (s32)&D_801C6FCC, (s32)&D_801C6FD4, 0xF);
+    v0 = func_8012D5E4(param_1, &D_801C6FCC, &D_801C6FD4, 0xF);
     if (v0 == 1) {
         ((void (*)(s32))guess_FreeActor)(param_1);
         return;

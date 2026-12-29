@@ -7,7 +7,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     h0 = (u16)a0->unkFC.h;
     h1 = (u16)a0->unk70;
     a0->unkDC.val = 0;
-    a0->unkE0.val = 0;
+    a0->unkDC.w.unkE0.val = 0;
     a0->extC.kcls_e21d5c1a17d3.unkE4 = 0;
     a0->unk100.h = h0;
     a0->unk100.kcls_e21d5c1a17d3.unk102 = h1;

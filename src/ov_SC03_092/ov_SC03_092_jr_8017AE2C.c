@@ -1343,9 +1343,9 @@ void func_8017ED38(void *a0) {
 
 extern void func_80178BF8(void);
 
-s32 func_8017EDDC(void *a0)
+s32 func_8017EDDC(Unkstruct_801202A0 *a0)
 {
-    if (((s32 (*)(s32))func_8012BE54)(((Unkstruct_801202A0 *)a0)->unk64) >= 0x2401) {
+    if (func_8012BE54(((Unkstruct_801202A0 *)a0)->unk64) >= 0x2401) {
         return 0;
     }
     *(s16 *)((s32)((Unkstruct_801202A0 *)a0)->unk64 + 0x2) = 3;
@@ -1416,7 +1416,7 @@ void func_8017EF54(s32 param_1)
 }
 
 void func_8017F01C(s32 a0) {
-    if (((s32 (*)(s32))func_8012BE54)(a0) <= 0x400000) {
+    if (func_8012BE54(a0) <= 0x400000) {
         *(u32 *)(*(u32 *)(a0 + 0x20) + 4) &= 0x7FFFFFFF;
     } else {
         *(u32 *)(*(u32 *)(a0 + 0x20) + 4) |= 0x80000000;

@@ -155,7 +155,7 @@ void func_800CB3FC(Ent_80164930_80164930 *arg0)
     arg0->unk10.h.unk14.u -= 6;
     func_800CB578(arg0);
     if (guess_TickWaitTimer_2((s32)arg0) != 0) {
-        func_80015954((s32)arg0 + 0x10, (s32)arg0 + 4);
+        func_80015954(&arg0->unk10.sv, &arg0->unk4.val);
         guess_TransformPosByObjMatrix((s32)arg0, (s32)arg0 + 4);
         guess_SpawnSmallObject(3, arg0,
                       arg0->unk4.i.hi.s,
@@ -320,7 +320,7 @@ void func_800CBC0C(Ent_80164930_80164930 *a0) {
 
     r04 = (u8 *)a0 + 4;
     guess_CopyVec3HighHalves((s32)r04, (s32 *)buf18);
-    func_80015954((s32)a0 + 0x10, (s32)r04);
+    func_80015954(&a0->unk10.sv, (s32 *)r04);
     a0->unk8.i.hi.s = 0;
     guess_TransformPosByObjMatrix((s32)a0, (s32)r04);
     p = guess_g_ObjectTable;
@@ -338,7 +338,7 @@ void func_800CBC0C(Ent_80164930_80164930 *a0) {
             p++;
         } while (p < &guess_g_BoxHitCenterX);
     }
-    func_80015954((s32)buf18, (s32)((u8 *)a0 + 4));
+    func_80015954((SVECTOR *)buf18, &a0->unk4.val);
 }
 
 void func_800CBD0C(Ent_80164930_80164930 *arg0) {
@@ -357,14 +357,14 @@ void func_800CBD68(Ent_80164930_80164930 *a0) {
 
     s32 iVar1;
     Unkstruct_800B5BD8 *iVar2;
-    void *ptr;
+    Poly12Obj *ptr;
 
     iVar1 = a0->unk4C.val;
     iVar2 = func_80146578();
     ptr = &D_800CC830;
     a0->unk20.val = (s32)iVar2;
     if (iVar2 != 0) {
-        guess_InitObjectKind6(iVar2, (s32)ptr);
+        guess_InitObjectKind6(iVar2, ptr);
         guess_BuildCircle12Points(ptr, 0x60);
         iVar2->head.unk18.w.unk1A.u = 0x3000;
         iVar2->head.unk18.w.unk18.u = 0x3000;
@@ -434,6 +434,6 @@ void func_800CBF80(void *a0) {
     if (!(guess_g_FrameCounter & 3)) {
         v = 0xFFFF;
     }
-    D_800CC830 = v;
+    LOW(D_800CC830.c0) = v;
 }
 

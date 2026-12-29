@@ -8,7 +8,7 @@ void SHARED_FN(Unkstruct_801202A0 *arg0) {
     if ((var % (s32)arg0->unkFC.h) != 0) {
         return;
     }
-    if (((s32 (*)(s32))func_8012BE54)((s32)arg0) <= 0x240000) {
+    if (func_8012BE54(arg0) <= 0x240000) {
         sp.unk0.u = arg0->unk4.i.hi.u;
         sp.unk2.u = arg0->unk8.i.hi.u;
         sp.unk4.u = arg0->unkC.i.hi.u;

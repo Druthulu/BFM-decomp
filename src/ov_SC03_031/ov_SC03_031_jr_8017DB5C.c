@@ -655,7 +655,7 @@ void func_80180204(void *arg0) {
         ((Unkstruct_801202A0 *)arg0)->unkDC.val ^= 1;
         break;
     case 2:
-        ((Unkstruct_801202A0 *)arg0)->unkE0.val ^= 1;
+        ((Unkstruct_801202A0 *)arg0)->unkDC.w.unkE0.val ^= 1;
         break;
     case 3:
         ((Unkstruct_801202A0 *)arg0)->extC.kcls_9e05b01e804c.unkE4 ^= 1;
@@ -665,7 +665,7 @@ void func_80180204(void *arg0) {
         break;
     case 5:
         ((Unkstruct_801202A0 *)arg0)->unkDC.val = 2;
-        ((Unkstruct_801202A0 *)arg0)->unkE0.val = 2;
+        ((Unkstruct_801202A0 *)arg0)->unkDC.w.unkE0.val = 2;
         ((Unkstruct_801202A0 *)arg0)->extC.kcls_9e05b01e804c.unkE4 = 2;
         ((Unkstruct_801202A0 *)arg0)->extC.kcls_9e05b01e804c.unkE8 = 2;
         break;
@@ -1169,7 +1169,7 @@ void func_801811EC(void *a0)
         *p = (u16)(*p + v);
 
         if (((Unkstruct_801202A0 *)a0)->unk1C == 0xF) {
-            func_80142414((s32)a0, -0x78);
+            func_80142414(a0, -0x78);
             guess_RequestSound(0x6A9, 0);
         }
 
@@ -1237,7 +1237,7 @@ void func_801813F8(void *a0) {
     switch (((Unkstruct_801202A0 *)base)->unk34) {
     case 0:
         if (((Unkstruct_801202A0 *)base)->unk1C == 7) {
-            func_8012D5E4(base, (s32)D_801B6EC4, (s32)D_801B6EC4 + 8, 0xB);
+            func_8012D5E4(base, D_801B6EC4, &D_801B6EC4[1], 0xB);
         }
         break;
     case 1:
@@ -1247,7 +1247,7 @@ void func_801813F8(void *a0) {
         break;
     case 2:
         if (((Unkstruct_801202A0 *)base)->unk1C == 0xA) {
-            func_8012D5E4(base, (s32)D_801B6EC4, (s32)D_801B6EC4 + 8, 0xB);
+            func_8012D5E4(base, D_801B6EC4, &D_801B6EC4[1], 0xB);
         }
         break;
     }

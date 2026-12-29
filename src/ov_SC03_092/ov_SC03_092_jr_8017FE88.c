@@ -124,7 +124,7 @@ void func_801800DC(void *a0) {
 
 extern void func_80178BF8(void);
 
-s32 func_80180150(void *a0) {
+s32 func_80180150(Unkstruct_801202A0 *a0) {
     if (((Unkstruct_801202A0 *)*(s32 *)((s32)a0 + 0x64))->unk2 != 1) {
         return 0;
     }
@@ -637,7 +637,7 @@ void func_80180F08(void *a0)
     ((Unkstruct_801202A0 *)a0)->unkFE.h = rand() & 0x1F0;
     ((Unkstruct_801202A0 *)a0)->unk100.h = rand() & 0x30;
 
-    v0 = func_80132EF4((s32)a0, 0x22);
+    v0 = func_80132EF4(a0, 0x22);
     if (v0 != 0) {
         v0->unk34.i.lo.u = 0x4001;
         v0->unk10.val.s = CAST_WIDTH(s32, (s32)a0, 0x10) >> 2;
@@ -738,7 +738,7 @@ void func_80181274(s32 a0) {
         p1.vz = D_801AD330[i + 1];
         p2.vx = D_801AD330[i + 2];
         p2.vz = D_801AD330[i + 3];
-        if (func_8012DEB8(a0, (s32)&p1, (s32)&p2) == 1) {
+        if (func_8012DEB8(a0, &p1, &p2) == 1) {
             D_80126B96 = 0x4004;
         }
     }
@@ -747,7 +747,7 @@ void func_80181274(s32 a0) {
         p1.vz = D_801AD358[i + 1];
         p2.vx = D_801AD358[i + 2];
         p2.vz = D_801AD358[i + 3];
-        if (func_8012DEB8(a0, (s32)&p1, (s32)&p2) == 1) {
+        if (func_8012DEB8(a0, &p1, &p2) == 1) {
             D_80126B96 = 0x4004;
         }
     }
@@ -756,7 +756,7 @@ void func_80181274(s32 a0) {
         p1.vz = D_801AD380[i + 1];
         p2.vx = D_801AD380[i + 2];
         p2.vz = D_801AD380[i + 3];
-        if (func_8012DEB8(a0, (s32)&p1, (s32)&p2) == 1) {
+        if (func_8012DEB8(a0, &p1, &p2) == 1) {
             D_80126B96 = 0x4004;
         }
     }

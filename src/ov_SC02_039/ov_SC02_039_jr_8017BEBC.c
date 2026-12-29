@@ -152,9 +152,9 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 void func_8017D76C(s32 a0, void *a1, void *a2) {
     s32 m[8];
 
-    ((void (*)(void *))func_80013F3C)((void *)m);
-    ((void (*)(s32, void *))func_8017D7D0)((s16)a0, (void *)m);
-    ApplyMatrixSV((void *)m, a1, a2);
+    ((void (*)(void *))func_80013F3C)(m);
+    ((void (*)(s32, void *))func_8017D7D0)((s16)a0, m);
+    ApplyMatrixSV(m, a1, a2);
 }
 
 
@@ -303,16 +303,16 @@ s32 func_8017DBD0(u32 a0v)
 {
 
     if (a0v < 0x400) {
-        return ((s16 *)D_8019AD38)[0x3FF - a0v];
+        return D_8019AD38[0x3FF - a0v];
     }
     if (a0v - 0x400 < 0x400) {
-        return (s16)-((s16 *)D_8019AD38)[a0v - 0x400];
+        return (s16)-D_8019AD38[a0v - 0x400];
     }
     if (a0v - 0x800 < 0x400) {
-        return (s16)-((s16 *)D_8019AD38)[0xBFF - a0v];
+        return (s16)-D_8019AD38[0xBFF - a0v];
     }
     if (a0v - 0xC00 < 0x400) {
-        return ((s16 *)D_8019AD38)[a0v - 0xC00];
+        return D_8019AD38[a0v - 0xC00];
     }
     /* no trailing `return 0`: gcc's end-of-function (use $v0) keeps the return
      * register live over the epilogue, so dbr cannot steal `sll $v0,$a0,1` into
@@ -507,7 +507,7 @@ void func_8017E024(Unkstruct_801202A0 *a0)
         /* D_8019F93C is a byte symbol, so this 8-byte struct copy has alignment 2 (< 4) and
          * output_block_move takes the lwl/lwr + swl/swr path, plus the `la` of the constant
          * source address (mips.c:2494 "global or static addresses" case). */
-        sv = *(SVec_8017E024 *)D_8019F93C;
+        sv = D_8019F93C;
         RotMatrixZ(a0->unk100.h, &m);
         gte_SetRotMatrix(&m);
         gte_SetTransMatrix(&m);
@@ -526,7 +526,7 @@ void func_8017E024(Unkstruct_801202A0 *a0)
             func_8012F0BC((MATRIX *)(a0->unk20.val + 0x34), (s32 *)&vin, (s32 *)&res);
             if (a0->unk100.kSC07_004_801A7604.unk102.b.lo == 0) {
                 owner = a0->unk64;
-                owner->unkE0.val += res.a >> 2;
+                owner->unkDC.w.unkE0.val += res.a >> 2;
             }
         }
         func_80132784(a0, a0->unk64, 0);
@@ -550,27 +550,27 @@ void func_8017E25C(Unkstruct_801202A0 *a0)
 
     t = a0->unkDC.i.hi;
     if (t < -2) {
-        a0->unkE0.val += 0x20000;
+        a0->unkDC.w.unkE0.val += 0x20000;
     } else if (t >= 3) {
-        a0->unkE0.val -= 0x20000;
+        a0->unkDC.w.unkE0.val -= 0x20000;
     }
 
-    v1 = a0->unkE0.val;
+    v1 = a0->unkDC.w.unkE0.val;
     if (v1 < 0) {
         v0 = v1 + 0x8000;
-        a0->unkE0.val = v0;
+        a0->unkDC.w.unkE0.val = v0;
         if (v0 > 0) {
-            a0->unkE0.val = 0;
+            a0->unkDC.w.unkE0.val = 0;
         }
     } else if (v1 > 0) {
         v0 = v1 - 0x8000;
-        a0->unkE0.val = v0;
+        a0->unkDC.w.unkE0.val = v0;
         if (v0 < 0) {
-            a0->unkE0.val = 0;
+            a0->unkDC.w.unkE0.val = 0;
         }
     }
 
-    a0->unkDC.val += a0->unkE0.val;
+    a0->unkDC.val += a0->unkDC.w.unkE0.val;
     a0->unk20.h->unk10.m.vz = (u16)a0->unkDC.i.hi;
 }
 
@@ -599,7 +599,7 @@ void func_8017E428(Unkstruct_801202A0 *param_1) {
     obj = guess_AllocModelObject();
     param_1->unk20.p = obj;
     if (obj == 0) {
-        guess_FreeActorDuringSpawn((void *)param_1);
+        guess_FreeActorDuringSpawn(param_1);
         return;
     }
 
@@ -609,7 +609,7 @@ void func_8017E428(Unkstruct_801202A0 *param_1) {
     /* the store killed the base (§193-E): this statement reloads 0x20($s1) */
     param_1->unk20.h->unk28.val = 0x1800180;
 
-    obj2 = (Unkstruct_8001C9D0 *)guess_AllocModelObject();
+    obj2 = guess_AllocModelObject();
     if (obj2 != 0) {
         guess_InitModelObject(obj2, (s32)&D_8019DEE0);
         obj2->head.unk8.w.unk8.u   = param_1->unk4.i.hi.u;
@@ -618,7 +618,7 @@ void func_8017E428(Unkstruct_801202A0 *param_1) {
     }
 
     func_8017DE00(param_1);
-    func_8012AD50((void *)param_1);
+    func_8012AD50(param_1);
 }
 
 void func_8017E500(Unkstruct_801202A0 *a0)
@@ -682,7 +682,7 @@ void func_8017E640(Unkstruct_801202A0 *a0) {
         a0->unk1C = v1;
 
         if ((u16)((u16)a0->unk100.h + 0xFF) < 0x1FF) {
-            if (a0->unkE0.val < 0x150) {
+            if (a0->unkDC.w.unkE0.val < 0x150) {
                 guess_SpawnActor(0x1A9, a1, (s32)a0);
             }
         }
@@ -734,7 +734,7 @@ void func_8017E794(Unkstruct_801202A0 *a0)
     a0->unk84 = counter;
 
     if (min_abs < 0xA0) {
-        if (best->unkE0.val < 0x150) {
+        if (best->unkDC.w.unkE0.val < 0x150) {
             if ((counter & 3) == 0) {
                 s32 quotient;
                 s32 qc;
@@ -809,7 +809,7 @@ void func_8017E910(Unkstruct_801202A0 *a0)
 
     func_8012E32C();
 
-    do { a0->unkE0.val = RotTransPers(input, &sxy, &p, &flag); } while (0);  // !FAKE: do-while — scheduling barrier: keeps the sxy/flag stack loads after the unkE0 store (the Out_8017E910 struct reads did; T21.c21 permuter)
+    do { a0->unkDC.w.unkE0.val = RotTransPers(input, &sxy, &p, &flag); } while (0);  // !FAKE: do-while — scheduling barrier: keeps the sxy/flag stack loads after the unkE0 store (the Out_8017E910 struct reads did; T21.c21 permuter)
 
     {
         u16 xy0 = sxy;
@@ -838,7 +838,7 @@ void func_8017EA20(Unkstruct_801202A0 *param_1) {
     obj = guess_AllocModelObject();
     param_1->unk20.p = obj;
     if (obj == 0) {
-        guess_FreeActorDuringSpawn((void *)param_1);
+        guess_FreeActorDuringSpawn(param_1);
         return;
     }
     guess_InitModelObject(obj, (s32)&D_8019E298);
@@ -896,7 +896,7 @@ void func_8017EA20(Unkstruct_801202A0 *param_1) {
         param_1->unk75 = 0;
         param_1->unkC.i.hi.u = param_1->unkC.i.hi.u - (r & 0x1F);
     }
-    func_8012AD50((void *)param_1);
+    func_8012AD50(param_1);
 }
 
 
@@ -952,7 +952,7 @@ void func_8017EC34(Unkstruct_801202A0 *param_1)
     }
 
     if (param_1->unk8.i.hi.s >= -0x200) {
-        guess_FreeActor((void *)param_1);
+        guess_FreeActor(param_1);
         return;
     }
 
@@ -1035,15 +1035,15 @@ void func_8017EC34(Unkstruct_801202A0 *param_1)
 
 void func_8017EED8(Unkstruct_801202A0 *a0in) {
     Unkstruct_801202A0 *param_1;
-    s32 s1;
+    Unkstruct_8017EF5C *s1;
 
     param_1 = a0in;
     do { s1 = D_8019B618[param_1->unk100.rot.vy]; } while (0);
     if (s1 != 0) {
         ((void (*)(void))guess_UpdateActorModelMatrix)();
         if (func_8017EF5C(param_1, s1) != 0) {
-            D_80126B96 = ((Vec3s *)s1)->z;
-            D_80126B98 = CAST_ALIAS(s16, s1, 6);
+            D_80126B96 = s1->unk4;
+            D_80126B98 = CAST_ALIAS(s16, (s32)s1, 6);
         }
     }
 }
@@ -1059,26 +1059,26 @@ void func_8017EED8(Unkstruct_801202A0 *a0in) {
  * arr[count] @0x8 (fields @0x4/@0x6 exist per the caller in
  * asm/ov_SC02_039/nonmatchings/ov_SC02_039_jr_8017BEBC/func_8017EED8.s but
  * are untouched here, so left un-named / raw-offset). */
-s32 func_8017EF5C(Unkstruct_801202A0 *a0, s32 a1) {
+s32 func_8017EF5C(Unkstruct_801202A0 *a0, Unkstruct_8017EF5C *a1) {
     s16 half;
     V4_8017FAC0_8017D708 p1;
     V4_8017FAC0_8017D708 p2;
     s32 i, j;
     s32 val;
 
-    half = (u16)((Vec3s *)a1)->y >> 1;
+    half = a1->unk2 >> 1;
     p2.vx = half;
     p1.vx = -half;
 
-    for (i = 0; i < (u16)((Vec3s *)a1)->x; i++) {
-        val = *(u16 *)(a1 + 0x8 + i * 2);
+    for (i = 0; i < a1->unk0; i++) {
+        val = a1->unk8[i];
         p2.vy = val;
         p1.vy = val;
-        for (j = 0; j < (u16)((Vec3s *)a1)->x; j++) {
-            val = *(u16 *)(a1 + 0x8 + j * 2);
+        for (j = 0; j < a1->unk0; j++) {
+            val = a1->unk8[j];
             p2.vz = val;
             p1.vz = val;
-            if (func_8012DEB8(a0, (s32)&p1, (s32)&p2) != 0) {
+            if (func_8012DEB8(a0, &p1, &p2) != 0) {
                 return 1;
             }
         }
@@ -1109,7 +1109,7 @@ void func_8017F050(Unkstruct_801202A0 *a0)
         p->unkFE.h = 0;
         p->unk100.rot.vy = 0;
         p->unk1C = t;
-        func_8012AD50((void *)p);
+        func_8012AD50(p);
     }
 }
 

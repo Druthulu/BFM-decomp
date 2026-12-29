@@ -6,7 +6,7 @@ extern s32 guess_TestGameFlag(s32);
 extern void *memcpy(void *, const void *, u32);
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern void func_8012E5CC(s32 param_1, u16 param_2, u16 param_3);
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 extern void *memcpy(void *, const void *, u32);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void *func_8005C324(int dst, int src, int n) __asm__("memcpy"); /* Phase-24: 0x8005C324 is named memcpy for overlays (whale needs it); keep the non-builtin C name here (else built-in codegen), emit via asm-label */
@@ -250,7 +250,7 @@ Unkstruct_8011D030 *aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s
 #include "../shared/ov/func_80146F58.h"
 
 
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 extern void *memcpy(void *dst, const void *src, u32 n);
 #include "../shared/ov/func_80146FC4.h"
 
@@ -2002,7 +2002,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 #include "../shared/ov/func_801536DC.h"
 
 
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern void *memcpy(void *dst, const void *src, u32 n);
 #include "../shared/ov/func_80153800.h"

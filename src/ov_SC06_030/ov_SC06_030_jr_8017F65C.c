@@ -5,7 +5,7 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 
@@ -162,7 +162,7 @@ void func_8017F98C(s32 a0) {
             RotTransSV(&D_80185D68, &L.v2, &L.out);
             guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)a0)->unk20.val + 0x34, &L.v1, &D_801B9F00);
             guess_RotTransSVWithMatrix(((Unkstruct_801202A0 *)a0)->unk20.val + 0x34, &L.v2, &D_801B9F08);
-            if (func_8012D5E4(a0, (s32)&L.v1, (s32)&L.v2, 0x96) != 0) {
+            if (func_8012D5E4(a0, &L.v1, &L.v2, 0x96) != 0) {
                 q = &D_80126B96;
                 *q |= 0x4000;
             }
@@ -248,7 +248,7 @@ void func_8017FDDC(void *a0) {
         while (i < 0x1000) {
             vel[0] = rsin(i) >> 7;
             vel[2] = rcos(i) >> 7;
-            func_8012D5E4((s32)a0, (s32)pos, (s32)vel, 0x40);
+            func_8012D5E4(a0, pos, vel, 0x40);
             i += 0x200;
         }
     }
@@ -889,7 +889,7 @@ void func_80180FF4(void *param_1)
 }
 
 
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 
 #define SHARED_FN func_801810D0
 #include "../shared/ov/cls_b39d52db8642.h"

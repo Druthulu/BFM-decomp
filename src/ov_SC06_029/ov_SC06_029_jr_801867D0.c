@@ -598,7 +598,7 @@ s32 func_80187A04(void)
     CAST_WIDTH(s32, D_801DFF88, 8) += out.vy;
     CAST_WIDTH(s32, D_801DFF88, 0xC) += out.vz;
 
-    if (((s32 (*)(s32))func_8012BE54)(D_801DFF88) < 0x191) {
+    if (func_8012BE54(D_801DFF88) < 0x191) {
         guess_HideObjectModel((u8 *)D_801DFF88);
         guess_RequestSound(4, 0x449);
         return 1;
@@ -1244,7 +1244,7 @@ void func_80189440(s32 arg0, SV_189440 *v)
     v[0].vx = x - *(u16 *)&v[0x35].vy;
     v[1].vx = *(u16 *)&v[0x35].vy + x;
 
-    col = ((Unkstruct_801202A0 *)arg0)->unkE0.val;
+    col = ((Unkstruct_801202A0 *)arg0)->unkDC.w.unkE0.val;
     m = D_800AE620;
     ot = D_800A6610[guess_g_DoubleBufferIndex];
     RotMatrixZ(v[0x35].vx, &m);
@@ -1329,7 +1329,7 @@ void func_80189440(s32 arg0, SV_189440 *v)
          * delay with it; the target issues `addiu $t1,$t1,1` first and leaves a
          * real `nop` in the load-delay slot (the -1 instruction). */
         i++;
-        col += ((Unkstruct_801202A0 *)arg0)->unkE0.val;
+        col += ((Unkstruct_801202A0 *)arg0)->unkDC.w.unkE0.val;
         p += 2;
     }
 }

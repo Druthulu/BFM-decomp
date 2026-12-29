@@ -21,7 +21,7 @@ void SHARED_FN(Unkstruct_80182564 *a0) {
     a0->unk24 = v0;
     stack_vals.vz = v0;
 
-    a0->unk3C.u += HIHU(stack_vals.vx);
-    a0->unk3E.u += HIHU(stack_vals.vy);
-    a0->unk40 += HIHU(stack_vals.vz);
+    a0->unk3C.vx += HIHU(stack_vals.vx);
+    a0->unk3C.vy += HIHU(stack_vals.vy);
+    a0->unk3C.vz += HIHU(stack_vals.vz);
 }

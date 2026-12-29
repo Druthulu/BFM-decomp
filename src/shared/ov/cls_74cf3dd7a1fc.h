@@ -5,7 +5,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
     HiLo32 before;
 
     a0->unk8.pair = func_8012B0B4(a0->unkDC.val, 0x100);
-    a0->unk8.i.hi.s += a0->unkE0.i.hi;
+    a0->unk8.i.hi.s += a0->unkDC.w.unkE0.i.hi;
     a0->unkDC.val += 0x18;
 
     if (a0->unkDC.val < 0xC00) {

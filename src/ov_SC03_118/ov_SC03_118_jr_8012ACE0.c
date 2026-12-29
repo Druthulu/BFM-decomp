@@ -511,7 +511,7 @@ extern u16 g_PlayerHp;
 
 
 
-extern s32 func_8012CC64(s32 a0, s32 a1);
+extern s32 func_8012CC64(Unkstruct_801202A0 *a0, SVECTOR *a1);
 
 #include "../shared/ov/func_80131340.h"
 

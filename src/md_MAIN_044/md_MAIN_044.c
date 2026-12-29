@@ -228,7 +228,7 @@ void func_800CD1D4(Ent_80164930_80164930 *s1) {
 
 void func_800CD2EC(Ent_80164930_80164930 *s1) {
     u8 buf[0x40];
-    u8 *p;
+    MATRIX *p;
     Unkstruct_800B5BD8 *s2;
     s32 v0;
 
@@ -240,12 +240,12 @@ void func_800CD2EC(Ent_80164930_80164930 *s1) {
         guess_SpawnSmallObject(0x26, s1, s1->unk4.i.hi.s, s1->unk8.i.hi.s,
                       s1->unkC.i.hi.s, s2->head.unk10.m.vy, 0);
         func_800CD848((s32)s1);
-        func_800CD780((s32)s1);
-        p = buf + 0x20;
-        func_800CD7A8((s32)s1, (s32)p);
+        func_800CD780(s1);
+        p = (MATRIX *)(buf + 0x20);
+        func_800CD7A8(s1, p);
         func_80163194((s32)s1, 0, -0x1000, 0x14000, (s32)p);
         guess_AddVelocityToPos_2(s1);
-        func_800CD758((s32)s1);
+        func_800CD758(s1);
         func_800CD63C((s32)s1, (s32)p);
         if (currentLocationId == 0x3067) {
             if (func_800CD894(s1) != 0) {
@@ -323,9 +323,9 @@ void func_800CD57C(Unkstruct_80126B58 *arg0) {
 }
 
 
-void func_800CD5EC(Unkstruct_80126B58 *a0) {
-    func_800CD758((s32)a0);
-    a0->unk66.u = (a0->unk50 * 1365) & 0xFFF;
+void func_800CD5EC(Ent_80164930_80164930 *a0) {
+    func_800CD758(a0);
+    a0->unk66.u = (a0->f50.val * 1365) & 0xFFF;
 }
 
 
@@ -350,17 +350,17 @@ void func_800CD63C(Unkstruct_80126B58 *a0, MATRIX *a1)
 
     func_80015A2C((u8 *)a0 + 0x58, (s32)&sp20 + 0x14);
     guess_RotTransSVWithMatrix(&sp20, sp10, sp18);
-    func_80015954((s32)sp18, (u8 *)a0 + 4);
+    func_80015954((SVECTOR *)sp18, &a0->unk4.val);
 
     a0->unk66.u = (a0->unk66.u + 0xE3) & 0xFFF;
 }
 
-void func_800CD758(s32 param_1) {
-    guess_CopyVec3HighHalves(param_1 + 4, param_1 + 0x58);
+void func_800CD758(Ent_80164930_80164930 *param_1) {
+    guess_CopyVec3HighHalves(&param_1->unk4, &param_1->unk58.sv);
 }
 
-void func_800CD780(s32 param_1) {
-    func_80015954(param_1 + 0x58, param_1 + 4);
+void func_800CD780(Ent_80164930_80164930 *param_1) {
+    func_80015954(&param_1->unk58.sv, &param_1->unk4.val);
 }
 
 #define SHARED_FN func_800CD7A8
@@ -613,7 +613,7 @@ void func_800CE004(Unkstruct_8011D030 *param_1)
     guess_CopyVec3HighHalves((s32)p, q);
     if ((s16)func_80135168(1, sp20, sp28) == 0)
         goto L_ret0;
-    func_80015954((s32)q, (s32)p);
+    func_80015954(q, p);
     if ((u8)q->pad != 2)
         goto L_cnt;
     if (param_1->unk2C.val.u < 0x1E01)

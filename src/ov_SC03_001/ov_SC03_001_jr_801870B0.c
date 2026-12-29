@@ -244,7 +244,7 @@ s32 func_80187420(s32 a0) {
 }
 
 void func_80187550(void *a0) {
-    ((Unkstruct_801202A0 *)a0)->unkE0.val = func_80187420((s32)a0);
+    ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val = func_80187420((s32)a0);
     func_80187584(a0);
 }
 

@@ -23,32 +23,32 @@ void func_801806F8(void *a0)
         case 1:
             ((Unkstruct_801202A0 *)a1)->unk2 = 2;
             ((Unkstruct_801202A0 *)a1)->unkDC.val = 0;
-            ((Unkstruct_801202A0 *)a1)->unkE0.i.hi = -0x16D;
+            ((Unkstruct_801202A0 *)a1)->unkDC.w.unkE0.i.hi = -0x16D;
             break;
         case 2:
             ((Unkstruct_801202A0 *)a1)->unk2 = 3;
             ((Unkstruct_801202A0 *)a1)->unkDC.val = 0;
-            ((Unkstruct_801202A0 *)a1)->unkE0.i.hi = -0x361;
+            ((Unkstruct_801202A0 *)a1)->unkDC.w.unkE0.i.hi = -0x361;
             break;
         case 3:
             ((Unkstruct_801202A0 *)a1)->unk2 = 4;
             ((Unkstruct_801202A0 *)a1)->unkDC.val = 0;
-            ((Unkstruct_801202A0 *)a1)->unkE0.i.hi = -0x561;
+            ((Unkstruct_801202A0 *)a1)->unkDC.w.unkE0.i.hi = -0x561;
             break;
         case 4:
             ((Unkstruct_801202A0 *)a1)->unk2 = 7;
             ((Unkstruct_801202A0 *)a1)->unkDC.val = 0x800;
-            ((Unkstruct_801202A0 *)a1)->unkE0.i.hi = -0x16D;
+            ((Unkstruct_801202A0 *)a1)->unkDC.w.unkE0.i.hi = -0x16D;
             break;
         case 5:
             ((Unkstruct_801202A0 *)a1)->unk2 = 6;
             ((Unkstruct_801202A0 *)a1)->unkDC.val = 0x800;
-            ((Unkstruct_801202A0 *)a1)->unkE0.i.hi = -0x361;
+            ((Unkstruct_801202A0 *)a1)->unkDC.w.unkE0.i.hi = -0x361;
             break;
         case 6:
             ((Unkstruct_801202A0 *)a1)->unk2 = 5;
             ((Unkstruct_801202A0 *)a1)->unkDC.val = 0x800;
-            ((Unkstruct_801202A0 *)a1)->unkE0.i.hi = -0x561;
+            ((Unkstruct_801202A0 *)a1)->unkDC.w.unkE0.i.hi = -0x561;
             break;
         default:
             return;

@@ -488,7 +488,7 @@ void func_801800F8(s32 e) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern s32 func_8012CC64(s32 a0, void *a1);
+    extern s32 func_8012CC64(Unkstruct_801202A0 *a0, SVECTOR *a1);
 
     s32 p;
     s32 n;
@@ -917,7 +917,7 @@ void func_80180B50(s32 a0)
         ((Unkstruct_801202A0 *)a0)->unkC.val -= val << 8;
         if (--((Unkstruct_801202A0 *)a0)->unkFE.h == 0) {
             ((Unkstruct_801202A0 *)a0)->unk2 = 6;
-            func_8012D5E4(a0, (s32)&D_8019AEB0, (s32)&D_8019AEB8, 0xF);
+            func_8012D5E4(a0, &D_8019AEB0, &D_8019AEB8, 0xF);
             ((Unkstruct_801202A0 *)a0)->unkFE.h = 8;
         }
     }
@@ -1004,7 +1004,7 @@ void func_8018106C(s32 param_1) {
         return;
     }
 
-    v0 = func_8012D5E4(param_1, (s32)&D_8019AEC8, (s32)&D_8019AED0, 0xF);
+    v0 = func_8012D5E4(param_1, &D_8019AEC8, &D_8019AED0, 0xF);
     if (v0 == 1) {
         ((void (*)(s32))guess_FreeActor)(param_1);
         return;

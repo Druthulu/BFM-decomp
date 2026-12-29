@@ -305,7 +305,7 @@ extern void func_80178BF8(void);
 
 extern void func_80178BF8(void);   /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2541) */
 
-s32 func_80180FB4(void *a0)
+s32 func_80180FB4(Unkstruct_801202A0 *a0)
 {
 
     void *p;
@@ -689,7 +689,7 @@ void func_8018193C(void *a0) {
 
 extern void func_80178BF8(void);
 
-s32 func_80181A4C(void *a0)
+s32 func_80181A4C(Unkstruct_801202A0 *a0)
 {
     s32 ptr;
     s32 t;
@@ -835,8 +835,8 @@ void func_80181D50(void *a0) {
 extern void func_80178BF8(void);
 
 #define func_80181E0C func_80181E0C_definition
-s32 func_80181E0C(void *a0) __asm__("func_80181E0C");
-s32 func_80181E0C(void *a0)
+s32 func_80181E0C(Unkstruct_801202A0 *a0) __asm__("func_80181E0C");
+s32 func_80181E0C(Unkstruct_801202A0 *a0)
 {
     void *s0 = a0;
 

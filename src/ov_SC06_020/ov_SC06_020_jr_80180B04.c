@@ -210,7 +210,7 @@ void func_801810E8(s32 param_1) {
     *(s16 *)(iVar2 + 0x14) = 0;
     *(s16 *)(iVar2 + 0x10) = 0;
     uVar1 = *(u16 *)((u8 *)((Unkstruct_801202A0 *)param_1)->unk78 + 2);
-    ((Unkstruct_801202A0 *)param_1)->unkE0.val = (CAST_SIGN(u32, param_1, 0xe0) & 0xffffffd5) | 0x400;
+    ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val = (CAST_SIGN(u32, param_1, 0xe0) & 0xffffffd5) | 0x400;
     CAST_WIDTH(s16, param_1, 0x5e) = 0;
     ((Unkstruct_801202A0 *)param_1)->unkAE = CAST_SIGN(u16, param_1, 0xae) & 0xfffe;
     ((Unkstruct_801202A0 *)param_1)->unkC4 = CAST_SIGN(u32, param_1, 0xc4) & 0xfffffffb;
@@ -221,7 +221,7 @@ void func_801810E8(s32 param_1) {
 void func_801811A8(s32 a0) {
     s32 flags;
 
-    flags = ((Unkstruct_801202A0 *)a0)->unkE0.val;
+    flags = ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val;
 
     if (!(flags & 4)) {
         if (flags & 0x800) {
@@ -533,7 +533,7 @@ void func_80181954(s32 a0) {
     } else {
         ((Unkstruct_801202A0 *)s0)->extC.kSC06_018_80183A00.unkE8 -= 0x40;
     }
-    ((Unkstruct_801202A0 *)s0)->unkE0.val |= 0x40;
+    ((Unkstruct_801202A0 *)s0)->unkDC.w.unkE0.val |= 0x40;
 }
 
 
@@ -557,7 +557,7 @@ void func_80181954(s32 a0) {
  * is taken, so gcc-2.7.2 cannot kill the first store).
  */
 
-extern s32 func_800132BC(void *a0, void *a1);
+extern s32 func_800132BC(SVECTOR *a0, SVECTOR *a1);
 
 s32 func_801819B4(s32 a0, s32 a1) {
 
@@ -778,14 +778,14 @@ void func_80181C5C(s32 param_1)
         return;
     case 3:
         if (((Unkstruct_801202A0 *)param_1)->unk64->unk36 != ((Unkstruct_801202A0 *)param_1)->unk100.w.unk10A.h &&
-            ((Unkstruct_801202A0 *)param_1)->unkE0.val == 0) {
+            ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val == 0) {
             ((Unkstruct_801202A0 *)param_1)->unk1C = 0x1E;
             uVar1 = 2;
             if ((CAST_SIGN(u16, param_1, 0x70) & 0xF) == 4) {
                 uVar1 = 4;
             }
             ((Unkstruct_801202A0 *)param_1)->unk34 = uVar1;
-            ((Unkstruct_801202A0 *)param_1)->unkE0.val = 1;
+            ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val = 1;
         }
         return;
     case 4:
@@ -993,8 +993,8 @@ void func_8018240C(s32 param_1) {
     }
 
     {
-        s32 base = (s32)&D_8019ECF4;
-        s32 r = func_8012D5E4(param_1, base, base + 8, 0x78);
+        SVECTOR *base = D_8019ECF4;
+        s32 r = func_8012D5E4(param_1, base, base + 1, 0x78);
         if (r == 1 || (((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C & 1) != 0) {
             func_80183170(param_1, 1);
             guess_FreeActor((void *)param_1);
@@ -1790,7 +1790,7 @@ void func_80183D98(void *a0)
     u8 buf[0x34];
 
     if (((Unkstruct_801202A0 *)a0)->unk34 == 0) {
-        ((Unkstruct_801202A0 *)a0)->unkE0.val = ((Unkstruct_801202A0 *)a0)->unkE0.val - 0x14;
+        ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val = ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val - 0x14;
         if (guess_TickWaitTimer((s32)a0) != 0) {
             ((Unkstruct_801202A0 *)a0)->unk34 = ((Unkstruct_801202A0 *)a0)->unk34 + 1;
         }
@@ -1814,7 +1814,7 @@ void func_80183D98(void *a0)
     }
     *(s16 *)(buf + 0x12) = 0;
     {
-        s32 t1 = ((Unkstruct_801202A0 *)a0)->unkE0.val;
+        s32 t1 = ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val;
         s32 t2;
         *(s16 *)(buf + 0x18) = -0xC;
         *(s16 *)(buf + 0x1A) = 0;
@@ -1937,7 +1937,7 @@ void func_80183D98(void *a0)
  * cast_self_callers → --sync-decls) before the byte-gate.
  */
 
-extern s32 func_800132BC(void *a0, void *a1);
+extern s32 func_800132BC(SVECTOR *a0, SVECTOR *a1);
 
 s32 func_80183FD0(s32 arg0, u16 arg1) {
     s16 sp10[3];

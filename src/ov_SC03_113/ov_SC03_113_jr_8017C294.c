@@ -641,7 +641,7 @@ void func_8017FEA0(s32 a0) {
     func_8012CBF4(a0);
     if ((CAST_SIGN(u16, a0, 0x70) & 2) == 0) {
         if (guess_TickWaitTimer(a0)) {
-            if (((Unkstruct_801202A0 *)a0)->unkE0.val == 0) {
+            if (((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val == 0) {
                 if (func_801808F8(a0)) {
                     if (CAST_SIGN(u16, a0, 0x70) & 1) {
                         ((Unkstruct_801202A0 *)a0)->unk1C = rand() % 0x708 + 0xE10;
@@ -874,7 +874,7 @@ void func_8018075C(void *arg0) {
     }
 
     s32 func_80180820(s32 arg0) {
-        return ((s32 (*)(s32, void *, void *, s32))func_8012D5E4)(arg0, &D_8019CBBC[0], &D_8019CBBC[8], 5) != 0;
+        return func_8012D5E4(arg0, D_8019CBBC, &D_8019CBBC[1], 5) != 0;
     }
 
 
@@ -902,10 +902,10 @@ Rot1CDC func_8018084C(s32 a1, s32 a2) {
     q = &D_80126CBA;
     if (*q == 0) {
         p = (u16 *)(q - 3);
-        ((Unkstruct_801202A0 *)a1)->unkE0.val = 0;
+        ((Unkstruct_801202A0 *)a1)->unkDC.w.unkE0.val = 0;
     } else {
         p = (u16 *)(a1 + 0x88);
-        ((Unkstruct_801202A0 *)a1)->unkE0.val = 1;
+        ((Unkstruct_801202A0 *)a1)->unkDC.w.unkE0.val = 1;
     }
     *(s16 *)((s32)sp10 + 0x2) = p[0] + ((SVECTOR *)a2)->vx;
     t = p[1] + CAST_SIGN(u16, a2, 2);
@@ -1410,7 +1410,7 @@ void func_80181730(s32 a0)
 #include "common.h"
 
 void func_80181864(s32 e) {
-    extern s32 func_8012CC64(s32 a0, void *a1);
+    extern s32 func_8012CC64(Unkstruct_801202A0 *a0, SVECTOR *a1);
     extern s32 D_8019F28C;
 
     s32 p;
@@ -1840,7 +1840,7 @@ void func_801822BC(s32 a0)
         ((Unkstruct_801202A0 *)a0)->unkC.val -= val << 8;
         if (--((Unkstruct_801202A0 *)a0)->unkFE.h == 0) {
             ((Unkstruct_801202A0 *)a0)->unk2 = 6;
-            func_8012D5E4(a0, (s32)&D_8019F298, (s32)&D_8019F2A0, 0xF);
+            func_8012D5E4(a0, &D_8019F298, &D_8019F2A0, 0xF);
             ((Unkstruct_801202A0 *)a0)->unkFE.h = 8;
         }
     }
@@ -1926,7 +1926,7 @@ void func_801827D8(s32 param_1) {
         return;
     }
 
-    v0 = func_8012D5E4(param_1, (s32)&D_8019F2B0, (s32)&D_8019F2B8, 0xF);
+    v0 = func_8012D5E4(param_1, &D_8019F2B0, &D_8019F2B8, 0xF);
     if (v0 == 1) {
         ((void (*)(s32))guess_FreeActor)(param_1);
         return;

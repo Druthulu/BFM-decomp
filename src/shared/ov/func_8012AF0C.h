@@ -19,8 +19,8 @@ s32 func_8012AF0C(Unkstruct_801202A0 *a0, s32 a1) {
         spD.vx = s2->unk4.i.hi.u;
         spD.vy = s2->unk8.i.hi.u;
         spD.vz = s2->unkC.i.hi.u;
-        r0 = func_800132BC((s32)&spD, (s32)&spA);
-        r1 = func_800132BC((s32)&spD, (s32)&spB);
+        r0 = func_800132BC(&spD, &spA);
+        r1 = func_800132BC(&spD, &spB);
         if (r0 < r1) return 0;
         s1->unk4.val = s1->unk38.w.w38;
         s1->unk8.val = s1->unk38.w.w3C;

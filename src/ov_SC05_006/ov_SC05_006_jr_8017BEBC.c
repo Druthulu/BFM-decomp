@@ -416,7 +416,7 @@ void func_8017EE0C(s32 a0)
     (void)&pad;
 
     if (((Unkstruct_801202A0 *)s0)->unk74 != 0) {
-        if (((s32 (*)(s32))func_8012BE54)(a0) < 0x4000) {
+        if (func_8012BE54(a0) < 0x4000) {
             if (func_8014CB8C()) {
                 /* increment before the call, store in the call's delay slot */
                 ((Unkstruct_801202A0 *)s0)->unkFE.h = CAST_SIGN(u16, (u8 *)s0, 0xFE) + 1;
@@ -570,7 +570,7 @@ void func_8017EFA4(void *a0)
     func_8017F16C(a0);
 
     if (s1 != 1) {
-        v1 = func_80132EF4((s32)a0, 0x22);
+        v1 = func_80132EF4(a0, 0x22);
         if (v1 != 0) {
             v1->unk34.i.lo.u = 0x3001;
             v1->unk14.val.s = 0xFFFC0000;
@@ -679,7 +679,7 @@ void func_8017F354(void *a0)
         CAST_WIDTH(u16, p, 0x14) += ((Unkstruct_801202A0 *)a0)->unk100.kSC03_024_80186BE4.unk108;
     }
 
-    ((Unkstruct_801202A0 *)a0)->unkE0.val += CAST_WIDTH(s32, (s32)a0, 0x18);
+    ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val += CAST_WIDTH(s32, (s32)a0, 0x18);
     func_8017F16C(a0);
 }
 

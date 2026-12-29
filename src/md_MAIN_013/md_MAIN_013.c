@@ -93,12 +93,12 @@ void func_800CB05C(Unkstruct_80126B58 *a0, s32 a1) {
 }
 
 
-void func_800CB0E8(void *a0) {
+void func_800CB0E8(Unkstruct_801202A0 *a0) {
     Unkstruct_8011D030 *v1;
 
-    v1 = guess_SpawnSmallObjectAtOrigin(0x15, (s32)a0, 0, 0);
+    v1 = guess_SpawnSmallObjectAtOrigin(0x15, a0, 0, 0);
     if (v1 != 0) {
-        v1->unk30.val.s = CAST_SIGN(s16, (u8 *)a0, 0x36);
+        v1->unk30.val.s = a0->unk36;
     }
 }
 

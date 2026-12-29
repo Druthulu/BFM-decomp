@@ -3,7 +3,7 @@
 #include "ov_MAIN_012.h"
 
 extern s32 guess_TestGameFlag(s32);
-extern s32 func_800132BC(s32 a0, s32 a1);
+extern s32 func_800132BC(SVECTOR *a0, SVECTOR *a1);
 extern s32 guess_TestGameFlag(s32 arg);
 
 #include "../shared/ov/func_8013C98C.h"

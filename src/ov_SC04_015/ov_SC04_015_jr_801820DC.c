@@ -906,11 +906,11 @@ void func_801835DC(s32 param_1) {
         if ((rand() & 1) == 0) {
             speed = -speed;
         }
-        ((Unkstruct_801202A0 *)param_1)->unkE0.val = speed;
+        ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val = speed;
         ((Unkstruct_801202A0 *)param_1)->extC.kSC03_001_8017FBC4.unkE4 = 0;
         break;
     case 1:
-        step1 = ((Unkstruct_801202A0 *)param_1)->extC.kSC03_001_8017FBC4.unkE4 + ((Unkstruct_801202A0 *)param_1)->unkE0.val;
+        step1 = ((Unkstruct_801202A0 *)param_1)->extC.kSC03_001_8017FBC4.unkE4 + ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val;
         ((Unkstruct_801202A0 *)param_1)->unkDC.val = ((Unkstruct_801202A0 *)param_1)->unkDC.val + step1;
         ((Unkstruct_801202A0 *)param_1)->extC.kSC03_001_8017FBC4.unkE4 = step1;
         ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.m.vy = *(u16 *)(param_1 + 0xde);
@@ -928,10 +928,10 @@ void func_801835DC(s32 param_1) {
         }
         ((Unkstruct_801202A0 *)param_1)->unk1C = 0x40;
         ((Unkstruct_801202A0 *)param_1)->unk34 = ((Unkstruct_801202A0 *)param_1)->unk34 + 1;
-        ((Unkstruct_801202A0 *)param_1)->unkE0.val = -((Unkstruct_801202A0 *)param_1)->unkE0.val;
+        ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val = -((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val;
         break;
     case 3:
-        step3 = ((Unkstruct_801202A0 *)param_1)->extC.kSC03_001_8017FBC4.unkE4 + ((Unkstruct_801202A0 *)param_1)->unkE0.val;
+        step3 = ((Unkstruct_801202A0 *)param_1)->extC.kSC03_001_8017FBC4.unkE4 + ((Unkstruct_801202A0 *)param_1)->unkDC.w.unkE0.val;
         ((Unkstruct_801202A0 *)param_1)->unkDC.val = ((Unkstruct_801202A0 *)param_1)->unkDC.val + step3;
         ((Unkstruct_801202A0 *)param_1)->extC.kSC03_001_8017FBC4.unkE4 = step3;
         ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.m.vy = *(u16 *)(param_1 + 0xde);
@@ -1241,7 +1241,7 @@ void func_80184138(s32 arg0) {
     ((Unkstruct_801202A0 *)arg0)->unk2 = 1;
     ((Unkstruct_801202A0 *)arg0)->unk34 = 0;
     ((Unkstruct_801202A0 *)arg0)->unkDC.val = 0;
-    ((Unkstruct_801202A0 *)arg0)->unkE0.val = 0;
+    ((Unkstruct_801202A0 *)arg0)->unkDC.w.unkE0.val = 0;
     ((Unkstruct_801202A0 *)arg0)->extC.kSC03_001_8017FBC4.unkE4 = 0;
 }
 

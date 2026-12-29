@@ -182,9 +182,9 @@ void func_800CB300(s32 arg0) {
         goto L6A8;
     }
     func_80013F3C(&mat.m);
-    func_800126C4((s32)&mat.m, s0->head.unk10.m.vx);
-    func_800123F0((s32)&mat.m, s0->head.unk10.m.vz);
-    func_80012558((s32)&mat.m, s0->head.unk10.m.vy);
+    func_800126C4(&mat.m, s0->head.unk10.m.vx);
+    func_800123F0(&mat.m, s0->head.unk10.m.vz);
+    func_80012558(&mat.m, s0->head.unk10.m.vy);
     s0->unk34.q[0] = mat.q[0];
     s0->unk34.q[1] = mat.q[1];
     s0->head.unk2C.u = s0->head.unk2C.u | 1;

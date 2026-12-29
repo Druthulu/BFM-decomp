@@ -11,7 +11,7 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern SVECTOR D_80126BE0[];
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
@@ -928,7 +928,7 @@ void func_8017E464(s32 param_1) {
 // lwl/lwr+swl/swr pair is a delay-slot SPONGE) -> LENGTH-DRIFT/-1. The fence keeps the
 // nop and costs no bytes.
 
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 
 void func_8017E6A4(s32 param_1)
 {
@@ -954,7 +954,7 @@ void func_8017E6A4(s32 param_1)
 
     func_8012B370(param_1);
     guess_RotTransSVWithObjMatrix(param_1, (s32)D_80186544, (s32)&buf[0]);
-    do { func_80015954((s32)&buf[0], (s32)&D_80126B5C); } while (0);
+    do { func_80015954(&buf[0], &D_80126B5C); } while (0);
     *(Unkstruct_8013B83C *)D_80126BE0 = *(Unkstruct_8013B83C *)&buf[0];
 
     CAST_ALIAS(s16, (s32)b78, 8) = guess_g_PlayerPosX;
@@ -997,10 +997,10 @@ void func_8017E850(s32 arg0) {
         break;
     case 0x53:
     case 0x73:
-        oldx = ((Unkstruct_801202A0 *)self)->unkE0.i.lo;
-        oldy = ((Unkstruct_801202A0 *)self)->unkE0.i.hi;
+        oldx = ((Unkstruct_801202A0 *)self)->unkDC.w.unkE0.i.lo;
+        oldy = ((Unkstruct_801202A0 *)self)->unkDC.w.unkE0.i.hi;
         newx = func_80148818(q) & 0xFF;
-        ((Unkstruct_801202A0 *)self)->unkE0.i.lo = newx;
+        ((Unkstruct_801202A0 *)self)->unkDC.w.unkE0.i.lo = newx;
         newy = CAST_ALIAS(s16, self, 0xE2) = func_8014880C(q) & 0xFF;
         flags = 0;
         if (oldx == 0x80) {
@@ -1240,14 +1240,14 @@ void func_8017F17C(s32 param_1) {
     }
 }
 
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 
 void func_8017F20C(s32 param_1)
 {
     s32 buf[2]; /* sp+0x10 : guess_RotTransSVWithObjMatrix out, func_80015954 in */
 
     guess_RotTransSVWithObjMatrix(((Unkstruct_8011DB30 *)param_1)->unk1C.s, CAST_WIDTH(s32, param_1, 0x2C), (s32)&buf[0]);
-    func_80015954((s32)&buf[0], param_1 + 4);
+    func_80015954(&buf[0], param_1 + 4);
 }
 
 #define SHARED_FN func_8017F24C
@@ -2694,7 +2694,7 @@ void func_80182560(s32 param_1)
     s1 = D_801A1108;
     s2 = *(s32 **)((s32)s0 + 0x20);
 
-    guess_InitObjectKind6((s32)s2, (void *)s1);
+    guess_InitObjectKind6(s2, s1);
     CAST_WIDTH(u32, (s32)s2, 4) |= 0x50000000;
     guess_BuildCircle12Points((void *)s1, 0x80);
     *s1 = 0x1820;
@@ -2732,17 +2732,17 @@ void func_80182560(s32 param_1)
 #include "../shared/multi/cls_767854057419.h"
 #undef SHARED_FN
 
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 
 void func_80182654(s32 param_1)
 {
     s32 buf[2]; /* sp+0x10 : guess_RotTransSVWithObjMatrix out, func_80015954 in */
 
     guess_RotTransSVWithObjMatrix(*(s32 *)(param_1 + 0x30), *(s32 *)(param_1 + 0x10), (s32)&buf[0]);
-    func_80015954((s32)&buf[0], param_1 + 4);
+    func_80015954(&buf[0], param_1 + 4);
 }
 
-extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 *a1);
 
 void func_80182694(s32 a0, s32 a1) {
     s32 s0;

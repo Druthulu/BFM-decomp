@@ -3,6 +3,6 @@
 void func_80184174(Unkstruct_801202A0 *arg0) {
     arg0->unkDC.i.lo = 0x5a;
     arg0->unkDC.i.hi = 0x3c;
-    arg0->unkE0.i.lo = 1;
+    arg0->unkDC.w.unkE0.i.lo = 1;
     arg0->unk2 = arg0->unk2 + 1;
 }

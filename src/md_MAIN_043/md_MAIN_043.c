@@ -254,10 +254,10 @@ void func_800CD27C(Ent_80164930_80164930 *a0) {
 
     obj = a0->unk20.s;
     func_80013F3C((s32)&buf);
-    func_800126C4((s32)&buf, obj->head.unk10.m.vx);
-    func_800123F0((s32)&buf, obj->head.unk10.m.vz);
-    func_80012558((s32)&buf, obj->head.unk10.m.vy);
-    func_800126C4((s32)&buf, 0x400);
+    func_800126C4(&buf, obj->head.unk10.m.vx);
+    func_800123F0(&buf, obj->head.unk10.m.vz);
+    func_80012558(&buf, obj->head.unk10.m.vy);
+    func_800126C4(&buf, 0x400);
     *obj->unk34.mat = buf;
 }
 

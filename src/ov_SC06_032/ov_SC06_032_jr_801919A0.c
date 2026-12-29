@@ -146,7 +146,7 @@ void func_801919A0(s32 _arg0) {
             return;
         }
         ((Unkstruct_801202A0 *)arg0)->unk1C = 0x10;
-        if (((s32 (*)(s32))func_8012BE54)(arg0) > 0x8FFFF) {
+        if (func_8012BE54(arg0) > 0x8FFFF) {
             return;
         }
         SCAN_1919A0()
@@ -155,7 +155,7 @@ void func_801919A0(s32 _arg0) {
         guess_RequestSound(0x9BB, 0);
         return;
     case 7:
-        if (((s32 (*)(s32))func_8012BE54)(arg0) > 0x8FFFF) {
+        if (func_8012BE54(arg0) > 0x8FFFF) {
             tmp = 6;
             goto L801921FC;
         }

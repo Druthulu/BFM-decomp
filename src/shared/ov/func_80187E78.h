@@ -10,7 +10,7 @@ void func_80187E78(Unkstruct_801202A0 *a0)
     a0->unkC.val -= val << 8;
     if (--a0->unkFE.h == 0) {
         a0->unk2 = 6;
-        func_8012D5E4(a0, (s32)&D_801C6FB4, (s32)&D_801C6FBC, 0xF);
+        func_8012D5E4(a0, &D_801C6FB4, &D_801C6FBC, 0xF);
         a0->unkFE.h = 8;
     }
 }

@@ -8,7 +8,7 @@ typedef void (*Handler)(struct Entry_8016E95C *);
 #include "common.h"
 
 void func_80183AE0(s32 e) {
-    extern s32 func_8012CC64(s32 a0, void *a1);
+    extern s32 func_8012CC64(Unkstruct_801202A0 *a0, SVECTOR *a1);
     extern s32 D_801A8B40;
 
     s32 p;
@@ -441,7 +441,7 @@ void func_80184538(s32 a0)
         ((Unkstruct_801202A0 *)a0)->unkC.val -= val << 8;
         if (--((Unkstruct_801202A0 *)a0)->unkFE.h == 0) {
             ((Unkstruct_801202A0 *)a0)->unk2 = 6;
-            func_8012D5E4(a0, (s32)&D_801A8B4C, (s32)&D_801A8B54, 0xF);
+            func_8012D5E4(a0, &D_801A8B4C, &D_801A8B54, 0xF);
             ((Unkstruct_801202A0 *)a0)->unkFE.h = 8;
         }
     }
@@ -527,7 +527,7 @@ void func_80184A54(s32 param_1) {
         return;
     }
 
-    v0 = func_8012D5E4(param_1, (s32)&D_801A8B64, (s32)&D_801A8B6C, 0xF);
+    v0 = func_8012D5E4(param_1, &D_801A8B64, &D_801A8B6C, 0xF);
     if (v0 == 1) {
         ((void (*)(s32))guess_FreeActor)(param_1);
         return;

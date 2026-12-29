@@ -83,7 +83,7 @@ void func_8017EB00(Unkstruct_801202A0 *arg0) {
         break;
     case 5:
         if ((guess_TestGameFlag(250) & 0xFF) == 0) {
-            guess_FreeActor((void *)arg0);
+            guess_FreeActor(arg0);
         }
         break;
     }

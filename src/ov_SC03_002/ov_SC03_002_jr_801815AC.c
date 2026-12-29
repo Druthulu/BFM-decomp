@@ -125,7 +125,7 @@ void *arg0;
 
 extern void func_80178BF8(void);
 
-s32 func_80181990(void *a0)
+s32 func_80181990(Unkstruct_801202A0 *a0)
 {
     s32 obj = (s32)a0;
     s32 ptr;

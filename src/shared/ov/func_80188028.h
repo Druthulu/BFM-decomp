@@ -22,7 +22,7 @@ void func_80188028(Unkstruct_801202A0 *a0) {
     p = &D_800B99DC;
     a0->unk20.h->unk10.m.vy = -0x800;
     a0->unkDC.val = 0x30;
-    a0->unkE0.val = (*p & 0xF) + 0x20;
+    a0->unkDC.w.unkE0.val = (*p & 0xF) + 0x20;
     a0->unkC.i.hi.s = a0->unkC.i.hi.u + 0xC0;
     a0->extC.kSC02_000_80188028.unkE8 = (*p & 0x1F) + 0xE0;
     a0->extC.kSC02_000_80188028.unkE4 = 0;

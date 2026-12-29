@@ -218,7 +218,7 @@ void func_80184894(s32 *a0) {
 
 void func_801848E4(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unk50.w.unk52 = 0;
-    ((Unkstruct_801202A0 *)a0)->unkE0.val |= 0x28;
+    ((Unkstruct_801202A0 *)a0)->unkDC.w.unkE0.val |= 0x28;
     ((Unkstruct_801202A0 *)a0)->unkAE |= 1;
     ((Unkstruct_801202A0 *)a0)->unkC4 |= 4;
     func_801849BC(a0);
