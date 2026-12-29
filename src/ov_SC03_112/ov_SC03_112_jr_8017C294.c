@@ -1028,7 +1028,7 @@ s32 func_8017F998(u32 a0v)
 }
 
 
-extern s32 func_8012C044(void*);
+extern s32 func_8012C044(Unkstruct_801202A0 *);
 
 void func_8017FA44(s32 a0) {
     s32 *s0 = (s32 *)a0;
@@ -1858,7 +1858,7 @@ s32 func_80180E84(s32 a0, s32 a1) {
 #undef SHARED_FN
 
 
-extern s32 func_8012C044(void *);
+extern s32 func_8012C044(Unkstruct_801202A0 *);
 
 void func_80181054(void *a0)
 {

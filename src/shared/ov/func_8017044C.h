@@ -2,13 +2,13 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8017044C(Unkstruct_80126B58 *a0)
 {
-    s16 buf[3];
-    s32 *p;
-    p = (s32 *)guess_g_ActiveCamera;
-    buf[0] = (s16)p[0xF];   /* 0x3C */
-    buf[1] = (s16)p[0x10];  /* 0x40 */
-    buf[2] = (s16)p[0x11];  /* 0x44 */
-    if (func_80171AB0(a0, buf) == 0) {
+    SVECTOR buf;
+    Unkstruct_80126948 *p;
+    p = guess_g_ActiveCamera;
+    buf.vx = p->unk3C.w.unk3C;
+    buf.vy = p->unk3C.w.unk40;
+    buf.vz = p->unk3C.w.unk44;
+    if (func_80171AB0(a0, &buf) == 0) {
         func_80171928(a0);
     }
 }

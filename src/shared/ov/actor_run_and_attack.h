@@ -35,7 +35,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     a0->unk1C = v;
     if (v != 0) {
         if ((v & 3) == 0) {
-            if (func_8012BC60((VECTOR *)&a0->unk4, (VECTOR *)engData_801EB43C) < 0x900) {
+            if (func_8012BC60(&a0->unk4, engData_801EB43C) < 0x900) {
                 a0->unk1C = 1;
             }
         }
@@ -111,9 +111,9 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         if (d <= 0xFFFF) {
             spd = 0;
             if (d >= 0x4000) {
-                spd = (func_8012BDBC((s32)a0, 0x500) != 0) << 2;
+                spd = (func_8012BDBC(a0, 0x500) != 0) << 2;
             } else if (d >= 0x1000) {
-                if (func_8012BDBC((s32)a0, 0x680) != 0) {
+                if (func_8012BDBC(a0, 0x680) != 0) {
                     spd = 7;
                 }
             } else {

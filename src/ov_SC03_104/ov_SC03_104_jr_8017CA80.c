@@ -211,10 +211,10 @@ extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv
 
 void func_80180DC8(void) {
 
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
+    extern struct S8012C658 *D_801274C8;
+    extern struct S8012C658 *D_801274CC;
     D_801274C8 = D_8018EB90;
-    D_801274CC = (void *)&D_8018EC1C;
+    D_801274CC = D_8018EC1C;
     func_80181774(1);
     D_8012704C = 1;
 }
@@ -691,7 +691,6 @@ void func_80181D58(s32 a0)
     }
 }
 
-extern s32 func_80013478(s32 a0, s32 a1);
 
 #define SHARED_FN func_80181EA0
 #include "../shared/ov/cls_373bf7de560b.h"

@@ -2,14 +2,14 @@
  * exemplar src/ov_SC03_097/ov_SC03_097_jr_8017D898.c:3557 · rank 1/3 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0 */
 void SHARED_FN(s32 arg0) {
     Unkstruct_801202A0 *p;
-    u8 *end;
-    u8 *t;
+    Unkstruct_801202A0 *end;
+    Unkstruct_801202A0 *t;
     s32 mask;
     void *q;
 
     p = guess_g_ObjectTable;
-    t = (u8 *)p + 0x6480;
-    if ((s32)p < t) {
+    t = p + 0x60;
+    if (p < t) {
         arg0 &= 0xFFFF;
         mask = 0x80000000;
         end = t;
@@ -19,6 +19,6 @@ void SHARED_FN(s32 arg0) {
                 CAST_WIDTH(s32, q, 4) = CAST_WIDTH(s32, q, 4) | mask;
             }
             p += 1;
-        } while ((s32)p < end);
+        } while (p < end);
     }
 }

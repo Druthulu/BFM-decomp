@@ -265,102 +265,102 @@ void func_8017D468(s32 a0) {
     KR_AS(void, func_8017D4C4)(a0);
 }
 
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
+    extern struct S8012C658 *D_801274C8;
+    extern struct S8012C658 *D_801274CC;
     void func_8017D4C4(void) {
-        D_801274C8 = &D_8018CE04;
-        D_801274CC = &D_8018CE90;
+        D_801274C8 = D_8018CE04;
+        D_801274CC = D_8018CE90;
     }
 
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
+    extern struct S8012C658 *D_801274C8;
+    extern struct S8012C658 *D_801274CC;
     void func_8017D4EC(void) {
-        D_801274C8 = &D_8018CEA4;
-        D_801274CC = &D_8018CF1C;
+        D_801274C8 = D_8018CEA4;
+        D_801274CC = D_8018CF1C;
     }
 
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
+    extern struct S8012C658 *D_801274C8;
+    extern struct S8012C658 *D_801274CC;
     void func_8017D514(void) {
-        D_801274C8 = &D_8018CF30;
-        D_801274CC = &D_8018CF94;
+        D_801274C8 = D_8018CF30;
+        D_801274CC = D_8018CF94;
     }
 
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
+    extern struct S8012C658 *D_801274C8;
+    extern struct S8012C658 *D_801274CC;
     void func_8017D53C(void) {
-        D_801274C8 = &D_8018CFA8;
-        D_801274CC = &D_8018D034;
+        D_801274C8 = D_8018CFA8;
+        D_801274CC = D_8018D034;
     }
 
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
+    extern struct S8012C658 *D_801274C8;
+    extern struct S8012C658 *D_801274CC;
     void func_8017D564(void) {
-        D_801274C8 = &D_8018D048;
-        D_801274CC = &D_8018D0AC;
+        D_801274C8 = D_8018D048;
+        D_801274CC = D_8018D0AC;
     }
 
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
+    extern struct S8012C658 *D_801274C8;
+    extern struct S8012C658 *D_801274CC;
     void func_8017D58C(void) {
-        D_801274C8 = &D_8018D0C0;
-        D_801274CC = &D_8018D14C;
+        D_801274C8 = D_8018D0C0;
+        D_801274CC = D_8018D14C;
     }
 
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
+    extern struct S8012C658 *D_801274C8;
+    extern struct S8012C658 *D_801274CC;
     void func_8017D5B4(void) {
-        D_801274C8 = &D_8018D160;
-        D_801274CC = &D_8018D1EC;
+        D_801274C8 = D_8018D160;
+        D_801274CC = D_8018D1EC;
     }
 
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
+    extern struct S8012C658 *D_801274C8;
+    extern struct S8012C658 *D_801274CC;
     void func_8017D5DC(void) {
-        D_801274C8 = &D_8018D200;
-        D_801274CC = &D_8018D2A0;
+        D_801274C8 = D_8018D200;
+        D_801274CC = D_8018D2A0;
     }
 
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
+    extern struct S8012C658 *D_801274C8;
+    extern struct S8012C658 *D_801274CC;
     void func_8017D604(void) {
-        D_801274C8 = &D_8018D2B4;
-        D_801274CC = &D_8018D32C;
+        D_801274C8 = D_8018D2B4;
+        D_801274CC = D_8018D32C;
     }
 
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
+    extern struct S8012C658 *D_801274C8;
+    extern struct S8012C658 *D_801274CC;
     void func_8017D62C(void) {
-        D_801274C8 = &D_8018D340;
-        D_801274CC = &D_8018D3B8;
+        D_801274C8 = D_8018D340;
+        D_801274CC = D_8018D3B8;
     }
 
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
+    extern struct S8012C658 *D_801274C8;
+    extern struct S8012C658 *D_801274CC;
     void func_8017D654(void) {
-        D_801274C8 = &D_8018D3CC;
-        D_801274CC = &D_8018D46C;
+        D_801274C8 = D_8018D3CC;
+        D_801274CC = D_8018D46C;
     }
 
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
+    extern struct S8012C658 *D_801274C8;
+    extern struct S8012C658 *D_801274CC;
     void func_8017D67C(void) {
-        D_801274C8 = &D_8018D480;
-        D_801274CC = &D_8018D4F8;
+        D_801274C8 = D_8018D480;
+        D_801274CC = D_8018D4F8;
     }
 
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
+    extern struct S8012C658 *D_801274C8;
+    extern struct S8012C658 *D_801274CC;
     void func_8017D6A4(void) {
-        D_801274C8 = &D_8018D50C;
-        D_801274CC = &D_8018D584;
+        D_801274C8 = D_8018D50C;
+        D_801274CC = D_8018D584;
     }
 
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
+    extern struct S8012C658 *D_801274C8;
+    extern struct S8012C658 *D_801274CC;
     void func_8017D6CC(void) {
-        D_801274C8 = &D_8018D598;
-        D_801274CC = &D_8018D610;
+        D_801274C8 = D_8018D598;
+        D_801274CC = D_8018D610;
     }
 
 #define SHARED_FN func_8017D6F4
@@ -399,25 +399,25 @@ void func_8017D740(void) {
 #include "../shared/multi/cls_767854057419.h"
 #undef SHARED_FN
 
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
+    extern struct S8012C658 *D_801274C8;
+    extern struct S8012C658 *D_801274CC;
     void func_8017D7EC(void) {
-        D_801274C8 = &D_8018CAA8;
-        D_801274CC = &D_8018CDC8;
+        D_801274C8 = D_8018CAA8;
+        D_801274CC = D_8018CDC8;
     }
 
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
+    extern struct S8012C658 *D_801274C8;
+    extern struct S8012C658 *D_801274CC;
     void func_8017D814(void) {
-        D_801274C8 = &D_8018CB84;
-        D_801274CC = &D_8018CDDC;
+        D_801274C8 = D_8018CB84;
+        D_801274CC = D_8018CDDC;
     }
 
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
+    extern struct S8012C658 *D_801274C8;
+    extern struct S8012C658 *D_801274CC;
     void func_8017D83C(void) {
-        D_801274C8 = &D_8018CCC4;
-        D_801274CC = &D_8018CDF0;
+        D_801274C8 = D_8018CCC4;
+        D_801274CC = D_8018CDF0;
     }
 
 #define SHARED_FN func_8017D864

@@ -18,7 +18,7 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0)
     Blk12 *prim;
     Blk12 *end;
     union { u8 *b; POLY_F4 *f4; PolyFT3 *ft3; Unkstruct_8018234C *f3; POLY_FT4 *ft4; u32 *w; u32 a; } pkt;
-    u32 ot;
+    u32 *ot;
     u8 *vtx;
     u8 *va, *vb, *vc, *vd;
     u32 w, code;
@@ -35,7 +35,7 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0)
     SHARED_SLOT_B(&SHARED_SLOT, &rect, arg0->unk60);
 
     pkt.b = D_800A5E60;
-    ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+    ot = (u32 *)&D_800A6610[guess_g_DoubleBufferIndex << 14];
 
     cx0 = (rect.x + 0x4000) / 512;
     cx1 = (rect.x + rect.w + 0x4000) / 512 + 2;
@@ -46,7 +46,7 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0)
     cy0 = (cy0 < 0) ? 0 : ((cy0 > 0x3F) ? 0x3F : cy0);
     cy1 = (cy1 < 0) ? 0 : ((cy1 > 0x3F) ? 0x3F : cy1);
 
-    rowptr = (Cell126 **)arg0->unkC + (cy0 * 64 + cx0);
+    rowptr = arg0->unkC.cells + (cy0 * 64 + cx0);
 
     for (y = cy0; y < cy1; y++, rowptr += 0x40) {
         for (col = cx0, p = rowptr; col < cx1; col++, p++) {
@@ -172,7 +172,7 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0)
                                 else if (pkt.ft3->unk18.v0.y2 < mny) mny = pkt.ft3->unk18.v0.y2;
                                 if (my >= -0x78 && mny < 0x79) {
                                     s32 za;
-                                    u32 *otp;
+                                    s32 otz;
                                     if (g.sz0 > g.sz1) {
                                         za = g.sz0;
                                         if (za < g.sz2) za = g.sz2;
@@ -183,9 +183,9 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0)
                                     g.opz = za;
                                     if (code != 4) g.opz = za + 0x200;
                                     pkt.f3->unk4.v1.unk0 = prim->unk0.v0.a;
-                                    otp = (u32 *)(((g.opz >> 2) << 2) + ot);
-                                    *pkt.w = (*otp & 0xFFFFFF) | 0x4000000;
-                                    *otp = (*otp & 0xFF000000) | (pkt.a & 0xFFFFFF);
+                                    otz = g.opz >> 2;
+                                    *pkt.w = (ot[otz] & 0xFFFFFF) | 0x4000000;
+                                    ot[otz] = (ot[otz] & 0xFF000000) | (pkt.a & 0xFFFFFF);
                                     pkt.b += 0x14;
                                 }
                             }
@@ -215,7 +215,7 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0)
                                 else if (tmpxy.v[2].vy < mny) mny = tmpxy.v[2].vy;
                                 if (my >= -0x78 && mny < 0x79) {
                                     s32 za;
-                                    u32 *otp;
+                                    s32 otz;
                                     u32 *tp;
                                     gte_avsz3();
                                     if (g.sz0 > g.sz1) {
@@ -230,14 +230,14 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0)
                                     pkt.w[2] = tmpxy.w[0];
                                     pkt.w[4] = tmpxy.w[1];
                                     pkt.w[6] = tmpxy.w[2];
-                                    tp = (u32 *)prim->unk0.v0.a;
+                                    tp = prim->unk0.tp;
                                     pkt.ft3->unk4.v0.rgbc = tp[0];
                                     pkt.ft3->unkC.v0.uvc0 = tp[1];
                                     pkt.ft3->unk14.v0.uvp1 = tp[2];
                                     pkt.ft3->unk1C.v0.uv2 = tp[3];
-                                    otp = (u32 *)(((g.opz >> 2) << 2) + ot);
-                                    *pkt.w = (*otp & 0xFFFFFF) | 0x7000000;
-                                    *otp = (*otp & 0xFF000000) | (pkt.a & 0xFFFFFF);
+                                    otz = g.opz >> 2;
+                                    *pkt.w = (ot[otz] & 0xFFFFFF) | 0x7000000;
+                                    ot[otz] = (ot[otz] & 0xFF000000) | (pkt.a & 0xFFFFFF);
                                     pkt.b += 0x20;
                                 }
                             }
@@ -276,7 +276,7 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0)
                                     else if (my < pkt.f4->y3) my = pkt.f4->y3;
                                     if (my >= -0x78 && mny < 0x79) {
                                         s32 za, zb;
-                                        u32 *otp;
+                                        s32 otz;
                                         zb = g.sz2;
                                         if (zb < g.sz3) zb = g.sz3;
                                         za = g.sz0;
@@ -285,9 +285,9 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0)
                                         g.opz = za;
                                         if (code != 0) g.opz = za + 0x200;
                                         LOWU(pkt.f4->r0) = prim->unk0.v0.a;
-                                        otp = (u32 *)(((g.opz >> 2) << 2) + ot);
-                                        *pkt.w = (*otp & 0xFFFFFF) | 0x5000000;
-                                        *otp = (*otp & 0xFF000000) | (pkt.a & 0xFFFFFF);
+                                        otz = g.opz >> 2;
+                                        *pkt.w = (ot[otz] & 0xFFFFFF) | 0x5000000;
+                                        ot[otz] = (ot[otz] & 0xFF000000) | (pkt.a & 0xFFFFFF);
                                         pkt.b += 0x18;
                                     }
                                 }
@@ -327,7 +327,7 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0)
                                     else if (tmpxy.v[3].vx < mny) mny = tmpxy.v[3].vx;
                                     if (my >= -0x78 && mny < 0x79) {
                                         s32 za, zb;
-                                        u32 *otp;
+                                        s32 otz;
                                         u32 *tp;
                                         u32 uvw;
                                         gte_avsz4();
@@ -342,16 +342,16 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0)
                                         pkt.w[4] = tmpxy.w[1];
                                         pkt.w[6] = tmpxy.w[2];
                                         pkt.w[8] = tmpxy.w[3];
-                                        tp = (u32 *)prim->unk0.v0.a;
+                                        tp = prim->unk0.tp;
                                         LOWU(pkt.ft4->r0) = tp[0];
                                         LOWU(pkt.ft4->u0) = tp[1];
                                         LOWU(pkt.ft4->u1) = tp[2];
                                         uvw = tp[3];
                                         LOHU(pkt.ft4->u2) = uvw;
                                         LOHU(pkt.ft4->u3) = uvw >> 16;
-                                        otp = (u32 *)(((g.opz >> 2) << 2) + ot);
-                                        *pkt.w = (*otp & 0xFFFFFF) | 0x9000000;
-                                        *otp = (*otp & 0xFF000000) | (pkt.a & 0xFFFFFF);
+                                        otz = g.opz >> 2;
+                                        *pkt.w = (ot[otz] & 0xFFFFFF) | 0x9000000;
+                                        ot[otz] = (ot[otz] & 0xFF000000) | (pkt.a & 0xFFFFFF);
                                         pkt.b += 0x28;
                                     }
                                 }

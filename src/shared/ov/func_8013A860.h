@@ -2,12 +2,12 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8013A860(void) {
     s32 i;
-    u8 *p;
+    Cursor_8013A9B4 *p;
     i = 0;
-    p = (u8 *)D_8011DA80;
+    p = D_8011DA80;
     do {
         guess_ZeroMemory(p, 0x10);
         i++;
-        p += 0x10;
+        p++;
     } while (i < 2);
 }

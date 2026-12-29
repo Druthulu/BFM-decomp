@@ -3,13 +3,12 @@
 /* guess_MoveImageList: runs MoveImage over a zero-terminated list of {RECT, dst x, dst y} entries
  * Confidence high, xref chain: calls MoveImage(entry, entry[2], entry[3]) over 16-byte {RECT, x, y} entries until entry[3] == 0
  * Names ledger: config/names.tsv guess_MoveImageList */
-void guess_MoveImageList(s32 a0) {
-    s32 *r = (s32 *)a0;
-    if (r[3] == 0) {
+void guess_MoveImageList(MoveImageEnt *a0) {
+    if (a0->y == 0) {
         return;
     }
     do {
-        MoveImage(r, r[2], r[3]);
-        r += 4;
-    } while (r[3] != 0);
+        MoveImage(&a0->src, a0->x, a0->y);
+        a0++;
+    } while (a0->y != 0);
 }

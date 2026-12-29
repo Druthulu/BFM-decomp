@@ -7,8 +7,8 @@ void func_80146FC4(Unkstruct_80126B58 *a0) {
     Unkstruct_80126B58 *s1 = a0;
     SVECTOR *s0;
     if (s1->unk8.i.hi.s >= 0x401) {
-        s0 = (SVECTOR *)(D_80126DB0);
-        func_80015954(s0, (u8 *)s1 + 0x4);
+        s0 = &D_80126DB0;
+        func_80015954(s0, (s32)&s1->unk4);
         memcpy(&s1->unk88, s0, 8);
         s1->unk20.h->unk10.m.vy = D_80126DB6;
     }

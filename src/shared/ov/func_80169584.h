@@ -4,7 +4,7 @@ void func_80169584(Unkstruct_8011D030 *param_1) {
     Src_80016C28 req; s32 pad[10];   /* spans $sp+0x10 .. (named local_<0x78-off>) */
     s32 v1;
     s32 v0;
-    s32 s0;   /* param_1 + 0x38, held across both calls */
+    MATRIX *s0;   /* held across both calls */
     req.unk0.v0.v[0].vx = 7;     /* 0x10 = local_68 */
     req.unk0.v0.v[3].vx = -7;    /* 0x28 = local_50 */
     req.unk0.v0.v[2].vx = 0;     /* 0x20 = local_58 */
@@ -41,7 +41,7 @@ void func_80169584(Unkstruct_8011D030 *param_1) {
     do { req.unk20.v1.unk0[2].r = v0;        /* 0x38 = local_40 */ } while (0);  // !FAKE: do-while — a LOOP-note scheduling barrier (sched.c:2058-2074; P36 R7)
     req.unk20.v1.unk0[1].r = v0;        /* 0x34 = local_44 */
     req.flags.s = 0x50000000;   /* 0x40 = local_38 */
-    s0 = (u8 *)param_1 + 0x38;
+    s0 = &param_1->unk38.mat;
     param_1->unk38.f.unk4C = param_1->unk4.i.hi.s;
     param_1->unk38.f.unk50 = param_1->unk8.i.hi.s;
     param_1->unk38.f.unk54 = param_1->unkC.i.hi.s;

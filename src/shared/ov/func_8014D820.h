@@ -40,9 +40,9 @@ a0v = a0;
   {
     goto fail;
   }
-  desc.x = dx;
-  desc.y = (u16)a2->vy - (u16)a1->vy;
-  desc.z = (u16)a2->vz - (u16)a1->vz;
+  desc.v.vx = dx;
+  desc.v.vy = (u16)a2->vy - (u16)a1->vy;
+  desc.v.vz = (u16)a2->vz - (u16)a1->vz;
   ent = a0v->unk170;
   if (ent->unk0 == 0)
   {
@@ -77,13 +77,13 @@ a0v = a0;
   y0 = ent->unk8.i.hi.u;
   pos.vy = y0;
   z0 = ent->unkC.i.hi.u;
-  tx = x0 + desc.x;
+  tx = x0 + (u16)desc.v.vx;
   pos.vz = z0;
-  tz = z0 + desc.z;
-  desc.x = tx;
-  desc.z = tz;
-  ty = (y0 + desc.y) + 8;
-  desc.y = ty;
+  tz = z0 + (u16)desc.v.vz;
+  desc.v.vx = tx;
+  desc.v.vz = tz;
+  ty = (y0 + (u16)desc.v.vy) + 8;
+  desc.v.vy = ty;
   if (currentLocationId != 0x3008)
   {
     for (p = guess_g_ObjectTable; p < guess_g_ObjectTable + 0x60; p++)
@@ -104,7 +104,7 @@ a0v = a0;
       {
         continue;
       }
-      func_80135888(p->unk20.m, p->unk58, &pos, (SVECTOR *)&desc);
+      func_80135888(p->unk20.m, p->unk58, &pos, &desc.v);
     }
 
   }
@@ -143,25 +143,25 @@ a0v = a0;
       }
       if (func_8014DCE0(p, &pos, &out[0]) != 0)
       {
-        __builtin_memcpy((void *)((s32)(&desc)), (void *)((s32)(&pos)), 8);
+        desc.v = pos;
       }
     }
 
   }
-  r = func_80133784(0, &pos, (s32) (&desc));
+  r = func_80133784(0, &pos, &desc.v);
   if ((r == 0) || ((r == 0x2000) && ((((u16)guess_g_BoxHitNormalX.vx) | ((u16)guess_g_BoxHitNormalZ)) == 0)))
   {
-    ent->unk4.i.hi.u = desc.x - desc.f18;
-    ent->unk8.i.hi.u = desc.y;
-    ent->unkC.i.hi.u = desc.z - desc.f20;
-    desc.x -= pos.vx;
-    desc.y -= pos.vy;
-    desc.z -= pos.vz;
-    a0v->unk4.i.hi.u = (u16)a1->vx + desc.x;
-    new_var2 = desc.y;
+    ent->unk4.i.hi.u = desc.v.vx - desc.f18;
+    ent->unk8.i.hi.u = desc.v.vy;
+    ent->unkC.i.hi.u = desc.v.vz - desc.f20;
+    desc.v.vx -= pos.vx;
+    desc.v.vy -= pos.vy;
+    desc.v.vz -= pos.vz;
+    a0v->unk4.i.hi.u = (u16)a1->vx + desc.v.vx;
+    new_var2 = (u16)desc.v.vy;
     new_var2 = new_var2 + 0x10;
     a0v->unk8.i.hi.u = (u16)a1->vy + new_var2;
-    a0v->unkC.i.hi.u = (u16)a1->vz + desc.z;
+    a0v->unkC.i.hi.u = (u16)a1->vz + desc.v.vz;
   }
   else
   {

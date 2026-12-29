@@ -8,7 +8,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
  /* 0x1D0 */
  /* 0x28 */
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern s32 func_80013478(s32 a0, s32 a1);
 
 // @class: inlined-helper (cookbook §82.1)
 // @unstuck(P36): none — MATCH (238/238 ins, match_one confirmed, symbol order verified)
@@ -707,7 +706,6 @@ void func_80187D64(s32 arg0) {
 
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 
-extern s32 func_80013478(s32 a0, s32 a1);
 
 s32 func_80187E84(s32 arg) {
     Blk20 m;
@@ -778,7 +776,6 @@ void func_801881D8(void) {
 
 #include "common.h"
 
-extern s32 func_80013478(s32 a0, s32 a1);
 
 void func_80188240(void)
 {

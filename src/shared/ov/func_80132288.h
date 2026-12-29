@@ -10,12 +10,12 @@ void func_80132288(AnimPlayer_80132288 *param_1, AnimStep_80132288 *param_2, Mod
     {
         register ModelBlk_80132288 *node __asm__("$6") = (ModelBlk_80132288 *)*param_2->node;  // !FAKE: pin $6 — NEEDED DIFFERS (P36 rung B headers1) wall:greg-copy-pref
         if (node->mode == 1) src = node->vtx.p;
-        else src = (SVECTOR *)((u8 *)node + ((node->vtx.ofs >> 2 << 2) + 0xC));
+        else src = (SVECTOR *)(&node->vtx.ofs + (node->vtx.ofs >> 2));
     }
     {
         ModelBlk_80132288 *p3 = param_3;
         if (p3->mode == 1) dst = p3->vtx.p;
-        else dst = (SVECTOR *)((u8 *)p3 + ((p3->vtx.ofs >> 2 << 2) + 0xC));
+        else dst = (SVECTOR *)(&p3->vtx.ofs + (p3->vtx.ofs >> 2));
         func_8005C324(dst, src, p3->nvtx << 3);
     }
     {
@@ -24,12 +24,12 @@ void func_80132288(AnimPlayer_80132288 *param_1, AnimStep_80132288 *param_2, Mod
             {
                 register ModelBlk_80132288 *node __asm__("$6") = (ModelBlk_80132288 *)pn[0];  // !FAKE: pin $6 — NEEDED DIFFERS (P36 rung B headers1) wall:greg-copy-pref
                 if (node->mode == 1) src = node->vtx2.p;
-                else src = (SVECTOR *)((u8 *)node + ((node->vtx2.ofs >> 2 << 2) + 0xC));
+                else src = (SVECTOR *)(&node->vtx.ofs + (node->vtx2.ofs >> 2));
             }
             {
                 ModelBlk_80132288 *p3 = param_3;
                 if (p3->mode == 1) dst = p3->vtx2.p;
-                else dst = (SVECTOR *)((u8 *)p3 + ((p3->vtx2.ofs >> 2 << 2) + 0xC));
+                else dst = (SVECTOR *)(&p3->vtx.ofs + (p3->vtx2.ofs >> 2));
                 func_8005C324(dst, src, p3->nvtx2 << 3);
             }
         }

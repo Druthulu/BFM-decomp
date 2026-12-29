@@ -43,14 +43,14 @@ extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv
 void func_8017CD9C(void)
 {
 
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
+    extern struct S8012C658 *D_801274C8;
+    extern struct S8012C658 *D_801274CC;
     D_8011F9C4 = 1;
     guess_SetGameFlag(0xD8, 1);
     func_800291F0(4, 0xD8);
     guess_RequestSound(6, 0);
-    D_801274C8 = (u8 *)&D_80181E98;
-    D_801274CC = (void *)&D_80181EFC;
+    D_801274C8 = D_80181E98;
+    D_801274CC = D_80181EFC;
     func_8017D478(0);
 }
 

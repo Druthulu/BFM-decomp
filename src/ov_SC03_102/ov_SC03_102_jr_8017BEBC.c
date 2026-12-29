@@ -519,7 +519,7 @@ void func_80180C38(void *a0)
         CAST_ALIAS(s16, (s32)a0, 0x1A) = sv_a.vz;
         CAST_ALIAS(s32, (s32)a0, 0x1C) = 60;
         CAST_ALIAS(s16, (s32)a0, 0x2) = 2;
-        ((Unkstruct_8011DB30 *)a0)->unk2A.u = guess_g_PlayerModelPtr->head.unk10.m.vy;
+        ((Unkstruct_8011DB30 *)a0)->unk24.w.unk2A.u = guess_g_PlayerModelPtr->head.unk10.m.vy;
 
         r = rand() % 256;
         /* (2) above: an if/else STATEMENT, not `(rand() & 1) ? r : -r` — the
@@ -610,9 +610,9 @@ void func_8018110C(s32 a0)
 
     obj = ((Unkstruct_8011DB30 *)a0)->unk20.val;
     *(u16 *)(obj + 0x14) = *(u16 *)(obj + 0x14) +
-        (((Unkstruct_8011DB30 *)a0)->unk2A.u - guess_g_PlayerModelPtr->head.unk10.m.vy);
+        (((Unkstruct_8011DB30 *)a0)->unk24.w.unk2A.u - guess_g_PlayerModelPtr->head.unk10.m.vy);
     __asm__ __volatile__("" ::: "memory");  // !FAKE: barrier memory — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-value-forward
-    ((Unkstruct_8011DB30 *)a0)->unk2A.u = guess_g_PlayerModelPtr->head.unk10.m.vy;
+    ((Unkstruct_8011DB30 *)a0)->unk24.w.unk2A.u = guess_g_PlayerModelPtr->head.unk10.m.vy;
 
     if (CAST_WIDTH(s32, a0, 0x2C) == 0) {
         if (--((Unkstruct_8011DB30 *)a0)->unk1C.s != 0) {
@@ -680,7 +680,7 @@ s32 func_80181260(SVECTOR *param_1, s16 param_2)
     ((Unkstruct_800B5BD8 *)sub)->head.unk18.w.unk1A.u = 0x3800;
     ((Unkstruct_800B5BD8 *)sub)->head.unk10.m.vx = 0x400;
     CAST_WIDTH(s16, sub, 0x14) = v;
-    ((Unkstruct_8011DB30 *)obj)->unk28.s = v;
+    ((Unkstruct_8011DB30 *)obj)->unk24.w.unk28.s = v;
 
     RotMatrixY(param_2, &mtx);
 

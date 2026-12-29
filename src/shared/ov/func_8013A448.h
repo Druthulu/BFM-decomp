@@ -3,13 +3,13 @@
 void func_8013A448(Cursor_8013A9B4 *a0) {
     struct S8013A0A4 *a1 = a0->unk4;
     if (a0->unk2 == 0) {
-        a1->unk2A.s = 0x400;
-        a1->unk28.s = 0x400;
+        a1->unk28.w.unk2A.s = 0x400;
+        a1->unk28.w.unk28.s = 0x400;
         a0->unk2 = a0->unk2 + 1;
     } else {
-        a1->unk28.s = a1->unk28.u + 0x200;
-        a1->unk2A.s = a1->unk2A.u + 0x200;
-        if (a1->unk28.s == 0x1000) {
+        a1->unk28.w.unk28.s = a1->unk28.w.unk28.u + 0x200;
+        a1->unk28.w.unk2A.s = a1->unk28.w.unk2A.u + 0x200;
+        if (a1->unk28.w.unk28.s == 0x1000) {
             a0->unk0 = 2;
             a0->unk2 = 0;
         }

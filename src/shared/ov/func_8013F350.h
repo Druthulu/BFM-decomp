@@ -170,8 +170,8 @@ s32 func_8013F350(void) {
     panel = &guess_g_MenuPanel;
     cur = *panel;
     offset = cur * 2;
-    cursors = (u8 *)panel + 0x2E;
-    sizes = (u8 *)panel + 0x3E;
+    cursors = ((Unkstruct_80115110 *)(panel - 5))->unk38[0];
+    sizes = ((Unkstruct_80115110 *)(panel - 5))->unk48[0];
     cursor = cursors + offset;
     size = sizes + offset;
     if (cur == 2 || size[0] > 1) {

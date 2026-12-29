@@ -40,12 +40,12 @@ void func_80166438(Unkstruct_8011D030 *a0) {
         s0->head.unk24.b.unk25.s = h & 0xF0;
         s0->head.unk24.b.unk26 = ((u32)a0->unk2C.val.s >> 12) & 0xF0;
     }
-    guess_StartPairSequence((s32)s0, &a0->unk24.seq, (PairSeqEnt_80128EA8 *)D_800D3888);
+    guess_StartPairSequence((s32)s0, &a0->unk24.seq, D_800D3888);
     {
         a0->unk14.i.hi.u = a0->unk2C.val.s;
         (a0->unk2.u)++;
     }
-    func_801665B4((s32)a0);
+    func_801665B4(a0);
     return;
 tail:
     guess_FreeSmallObject(a0);

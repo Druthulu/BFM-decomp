@@ -31,22 +31,20 @@ void SHARED_FN(Src_80016C28 *a0)
 
     if ((flag1 & 0xFFFFEFFF) == 0) {
         DRM *pkt2;
-        u32 *otp;
         s32 idx;
-        u8 *ot;
+        u32 *ot;
 
-        ot = &D_800A6610[guess_g_DoubleBufferIndex << 14];
+        ot = (u32 *)&D_800A6610[guess_g_DoubleBufferIndex << 14];
         idx = otz + 1;
         if (idx >= 0x1000) idx = 0xFFF;
-        otp = (u32 *)((idx << 2) + (u32)ot);
 
-        addPrim(otp, pkt);
+        addPrim(&ot[idx], pkt);
 
         pkt2 = (DRM *)D_800A5E60;
         D_800A5E60 = (u8 *)(pkt2 + 1);
         setlen(pkt2, 1);
         pkt2->code0 = 0xE100002A;
 
-        addPrim(otp, pkt2);
+        addPrim(&ot[idx], pkt2);
     }
 }

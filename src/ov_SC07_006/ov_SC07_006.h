@@ -40,14 +40,14 @@ extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuH
 extern s16 D_8011514E;
 extern u16 D_8011515C;
 extern u16 D_8011515E;
-extern s32 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
-extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
+extern u32 *guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
+extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 extern s32 D_801151D8;
 extern u8 D_80115214;
 extern s16 D_801152BA;
-extern struct S8013A4C4 D_8011DA80[2];
+extern Cursor_8013A9B4 D_8011DA80[2];
 extern void *D_8011DB24;
-extern s16 D_8011DB30;
+extern Unkstruct_8011DB30 D_8011DB30[];
 extern s16 D_8011F9C8;
 extern Ent_80164930_80164930 D_8011F9D0[];
 extern s16 D_80126942;
@@ -61,7 +61,7 @@ extern u16 D_80126980;
 extern s32 D_801269E4;
 extern u16 D_801269EA;
 extern struct S8013A0A4 guess_g_TextBoxes[]; // Names ledger: config/names.tsv guess_g_TextBoxes
-extern u16 D_80126B18[];
+extern SVECTOR D_80126B18[];
 extern u16 D_80126B1A[];
 extern u16 D_80126B1C;
 extern SVECTOR D_80126B38;
@@ -473,7 +473,7 @@ extern void func_8012A418(void);
 extern void func_8012B21C(Unkstruct_801202A0 *);
 extern s32 guess_YawToPoint(HiLo32 *, SVECTOR *);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *);
-extern s32 func_8012C044(s32);
+extern s32 func_8012C044(Unkstruct_801202A0 *);
 extern s32 func_8012C098(Unkstruct_801202A0 *);
 extern void guess_FreeActor(Unkstruct_801202A0 *);
 extern s32 func_8012CC40(s32, s32);
@@ -489,7 +489,7 @@ extern s32 func_80133CD4(int, S0_801347A0 *, SVECTOR *, s32 *);
 extern int func_80137D08(int, int, short);
 extern void func_8013C9C4(s8 (*)[2]);
 extern Sp_80175DA8 *func_80140D68(Sp_80175DA8 *, Prim4 *, int, s32, int);
-extern Blk16_8018A8B8 *guess_DrawGaugeBar(Blk16_8018A8B8 *, int, int, int, s32, s32);
+extern TILE *guess_DrawGaugeBar(TILE *, int, int, int, s32, s32);
 extern s16 guess_GetMenuPanelCursorIndex(s16);
 extern Unkstruct_801202A0 *func_80143C74(Unkstruct_801202A0 *, s32);
 extern s32 guess_SpawnObject(s32, void *, s32, s32, s32, s32, s32, s32);
@@ -502,7 +502,7 @@ extern void func_8016E95C(void);
 extern s32 func_80171B4C(Unkstruct_80126B58 *, s32);
 extern void func_80175AB8(s32);
 extern void func_80175DA8(s32);
-extern u32 *func_80177B5C(u32 *, u32, int, int, int);
+extern Sp_80175DA8 *func_80177B5C(Sp_80175DA8 *, u32, int, int, int);
 extern void func_80177DA8(Sp_80175DA8 *, u32, int);
 extern int func_80178970(Unkstruct_801202A0 *);
 extern void func_80178B18(Unkstruct_801202A0 *, Cmd_80178D40 *);

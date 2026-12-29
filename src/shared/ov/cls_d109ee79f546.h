@@ -15,25 +15,24 @@ void SHARED_FN(Unkstruct_801202A0 *p)
     MTX_8017FE38 mat;                       /* sp+0x00 */
     struct { s32 flag, flag2, otz; } g;     /* sp+0x20 */
     POLY_FT4 *pkt;
-    u32 ot;
+    u32 *ot;
     u32 d;
     MTX_8017FE38 *r0;
-    u8 *va;
+    s32 *va;
     u32 x, y, tp, a, b, w;
     /* forced copy of the tpage word (§ ov_SC04_005 func_80181470 idiom): the target keeps
      * `addu $v0,$v1,$zero` because the stored/masked value and the `& 0x10` test read two
      * distinct pseudos; every plain spelling gets them coalesced. */
     s32 z;
-    u32 *otp;
 
     pkt = (POLY_FT4 *)(D_800A5E60);
     d = guess_g_DoubleBufferIndex;
     D_800A5E60 = (u8 *)(pkt + 1);
     setlen(pkt, 9);
     LOWU(pkt->r0) = 0x808080;
-    va = (u8 *)p + 0xDC;
+    va = &p->unkDC.val;
     pkt->code = 0x2C;
-    ot = (u32)&D_800A6610[d << 14];
+    ot = (u32 *)&D_800A6610[d << 14];
 
     r0 = &guess_g_CameraWsMatrix;
     gte_SetRotMatrix(r0);
@@ -93,8 +92,6 @@ void SHARED_FN(Unkstruct_801202A0 *p)
         if (z >= 0x1000) {
             z = 0x1000;
         }
-        otp = (u32 *)(z * 4 + ot);
-        pkt->tag = (pkt->tag & 0xFF000000) | (*otp & 0xFFFFFF);
-        *otp = (*otp & 0xFF000000) | ((u32)pkt & 0xFFFFFF);
+        addPrim(ot + z, pkt);
     }
 }

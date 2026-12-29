@@ -25,7 +25,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 
 extern u32 *func_800D2650(Unkstruct_8017DD28 *, u8 *, s16, s16, s32, u32);
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);
-extern u32 *func_800D29F8(s32, s32, void *, s32, s32);
+extern u32 *func_800D29F8(s32, u32 *, void *, s32, s32);
 
 #include "../shared/ov/func_8013FAF8.h"
 

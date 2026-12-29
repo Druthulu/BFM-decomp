@@ -140,7 +140,7 @@ void func_801EDE38(void) {
 
 void func_801EDF80(void)
 {
-    extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
+    extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 
     u16 idx;
     u16 *p;
@@ -479,7 +479,7 @@ void func_801EE730(void) { extern u16 aB9A02[] __asm__("guess_g_DoubleBufferInde
     extern s32 aMenuPacketPtr[] __asm__("guess_g_MenuPacketPtr"); /* one-word view without a struct cast (T18.c20, was E4) */
    /* 0x14 stride */
 
-    extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
+    extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTablesOrg-4"); /* base by the Org symbol: this binary references no 0x800AE7B8 (splat undefined_syms) */ // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
 
     u8 *ot; DR_MODE *dm; /* ot: packet cursor; dm: the draw mode packet at its end */

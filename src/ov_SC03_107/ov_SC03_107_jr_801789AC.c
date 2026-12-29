@@ -10,7 +10,7 @@ void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 extern void ApplyMatrixSV(void *, void *, void *);
 extern s32 guess_TestGameFlag(s32 arg);
 extern void ApplyMatrixSV(void *, void *, void *);
-s32 func_8012EF70(SVECTOR *a0, Vec3s *a1);
+s32 func_8012EF70(SVECTOR *a0, SVECTOR *a1);
 extern s32 guess_TestGameFlag(s32 a0);
 s32 func_801497A8(Unkstruct_80126B58 *a0);
 void func_801599A4(Unkstruct_80126B58 *a0);

@@ -1,5 +1,5 @@
 /* draws the parts of a model like model_parts_draw, with the heights moved by a wave table. The including site defines SHARED_FN. */
-void SHARED_FN(Unkstruct_8017FA5C *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void SHARED_FN(Unkstruct_8017FA5C *arg0, ModelBlob_8013C0F8 *arg1, s32 arg2, s32 arg3) {
     extern u8 *D_800A5E60;
 
     union { DVECTOR2 v[4]; u32 w[4]; } tmpxy;
@@ -11,7 +11,7 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     s32 lim;
     s32 dy;
-    u32 ot;
+    u32 *ot;
     s32 nparts;
     Part *part;
     s32 j;
@@ -20,12 +20,12 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0, s32 arg1, s32 arg2, s32 arg3) {
     Blk12 *prim;
     union { u8 *b; PolyFT3 *ft3; POLY_FT4 *ft4; u32 *w; u32 a; } pkt;
     u8 *vtx;
-    u8 *vd;
+    union { u8 *b; SVECTOR2 *v; } vd;
     u32 w;
     s32 code;
     s32 ang, half;
     u32 wx, wy, wz, wv;
-    u8 *va, *vb, *vc;
+    union { u8 *b; SVECTOR2 *v; } va, vb, vc;
     s32 xa32, xb32, t32;
     s32 xmn1, xmx1, xmn2, xmx2;
     s32 mnc, mxc;
@@ -38,10 +38,10 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_80052E38(&mtx);
 
     pkt.b = D_800A5E60;
-    part = (Part *)(arg1 + 0x14);
-    nparts = CAST_WIDTH(s32, arg1, 8);
-    vtx = CAST_WIDTH(u8 *, arg1, 0x10);
-    ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+    part = arg1->unk14;
+    nparts = arg1->unk8;
+    vtx = arg1->unk10;
+    ot = (u32 *)&D_800A6610[guess_g_DoubleBufferIndex << 14];
     ang = arg2;
     half = ang / 2;
     dy = arg3;
@@ -124,17 +124,17 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0, s32 arg1, s32 arg2, s32 arg3) {
                 mxc = xmx1;
                 if (mxc < xmx2) mxc = xmx2;
                 if ((s16)mxc >= -0x6E && (s16)mnc < 0x6F) {
-                    prim = (Blk12 *)part->unk10.v0.prim;
+                    prim = part->unk10.v0.prim;
                     nprim = part->nprim;
                     for (i = 0; i < nprim; i++, prim++) {
                         w = prim->b;
-                        va = vtx + (w & 0xFFFF);
-                        vb = vtx + (w >> 16);
+                        va.b = vtx + (w & 0xFFFF);
+                        vb.b = vtx + (w >> 16);
                         w = prim->c;
-                        vc = vtx + (w & 0xFFFF);
-                        vv[0] = *(SVECTOR2 *)va;
-                        vv[1] = *(SVECTOR2 *)vb;
-                        vv[2] = *(SVECTOR2 *)vc;
+                        vc.b = vtx + (w & 0xFFFF);
+                        vv[0] = *va.v;
+                        vv[1] = *vb.v;
+                        vv[2] = *vc.v;
                         w = w >> 16;
                         vv[0].vy += engData_80187B44[(vv[0].vz + ang) & 0x1FF] + engData_80187B44[(vv[0].vx + half) & 0x1FF];
                         vv[1].vy += engData_80187B44[(vv[1].vz + ang) & 0x1FF] + engData_80187B44[(vv[1].vx + half) & 0x1FF];
@@ -145,7 +145,7 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0, s32 arg1, s32 arg2, s32 arg3) {
                         if (!(g.flag & 0x7F85E000)) {
                             gte_nclip();
                             code = w & 7;
-                            vd = vtx + (w & 0xFFF8);
+                            vd.b = vtx + (w & 0xFFF8);
                             gte_stopz(&g.opz);
                             if (g.opz > 0) {
                                 switch (code) {
@@ -174,7 +174,7 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0, s32 arg1, s32 arg2, s32 arg3) {
                                         else if (pkt.ft3->unk18.v0.y2 < mny) mny = pkt.ft3->unk18.v0.y2;
                                         if (my >= -0x6E && mny < 0x6F) {
                                             s32 za;
-                                            u32 *otp;
+                                            s32 otz;
                                             u32 *tp;
                                             if (g.sz0 > g.sz1) {
                                                 za = g.sz0;
@@ -185,14 +185,14 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0, s32 arg1, s32 arg2, s32 arg3) {
                                             }
                                             g.opz = za;
                                             if (code == 7) g.opz = za + 0x200;
-                                            tp = (u32 *)prim->unk0.v0.a;
+                                            tp = prim->unk0.tp;
                                             pkt.ft3->unk4.v0.rgbc = tp[0] | 0x2000000;
                                             pkt.ft3->unkC.v0.uvc0 = tp[1];
                                             pkt.ft3->unk14.v0.uvp1 = tp[2];
                                             pkt.ft3->unk1C.v0.uv2 = tp[3];
-                                            otp = (u32 *)(((g.opz >> 2) << 2) + ot);
-                                            *pkt.w = (*otp & 0xFFFFFF) | 0x7000000;
-                                            *otp = (*otp & 0xFF000000) | (pkt.a & 0xFFFFFF);
+                                            otz = g.opz >> 2;
+                                            *pkt.w = (ot[otz] & 0xFFFFFF) | 0x7000000;
+                                            ot[otz] = (ot[otz] & 0xFF000000) | (pkt.a & 0xFFFFFF);
                                             pkt.b += 0x28;
                                         }
                                     }
@@ -200,7 +200,7 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0, s32 arg1, s32 arg2, s32 arg3) {
                                 case 2:
                                 case 3:
                                     gte_stsxy3c(&tmpxy.v[0]);
-                                    vv[3] = *(SVECTOR2 *)vd;
+                                    vv[3] = *vd.v;
                                     vv[3].vy += engData_80187B44[(vv[3].vz + ang) & 0x1FF] + engData_80187B44[(vv[3].vx + half) & 0x1FF];
                                     gte_ldv0(&vv[3]);
                                     gte_rtps();
@@ -233,7 +233,7 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0, s32 arg1, s32 arg2, s32 arg3) {
                                             else if (my < pkt.ft4->y3) my = pkt.ft4->y3;
                                             if (my >= -0x6E && mny < 0x6F) {
                                                 s32 za, zb;
-                                                u32 *otp;
+                                                s32 otz;
                                                 u32 *tp;
                                                 u32 uvw;
                                                 zb = g.sz2;
@@ -246,16 +246,16 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0, s32 arg1, s32 arg2, s32 arg3) {
                                                 pkt.w[2] = tmpxy.w[0];
                                                 pkt.w[4] = tmpxy.w[1];
                                                 pkt.w[6] = tmpxy.w[2];
-                                                tp = (u32 *)prim->unk0.v0.a;
+                                                tp = prim->unk0.tp;
                                                 pkt.w[1] = tp[0] | 0x2000000;
                                                 pkt.w[3] = tp[1];
                                                 pkt.w[5] = tp[2];
                                                 uvw = tp[3];
                                                 LOHU(pkt.ft4->u2) = uvw;
                                                 LOHU(pkt.ft4->u3) = uvw >> 16;
-                                                otp = (u32 *)(((g.opz >> 2) << 2) + ot);
-                                                *pkt.w = (*otp & 0xFFFFFF) | 0x9000000;
-                                                *otp = (*otp & 0xFF000000) | (pkt.a & 0xFFFFFF);
+                                                otz = g.opz >> 2;
+                                                *pkt.w = (ot[otz] & 0xFFFFFF) | 0x9000000;
+                                                ot[otz] = (ot[otz] & 0xFF000000) | (pkt.a & 0xFFFFFF);
                                                 pkt.b += 0x28;
                                             }
                                         }

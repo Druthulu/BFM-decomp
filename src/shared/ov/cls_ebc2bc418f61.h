@@ -6,7 +6,7 @@ void SHARED_FN(s32 a0, void *a1)
         if (((Unkstruct_801202A0 *)a1)->unk5C.h.unk5E != 0x1D) {
             ((Unkstruct_801202A0 *)a1)->unk5C.h.unk5C = ((Unkstruct_801202A0 *)a1)->unk5C.h.unk5C | 1;
             ((Unkstruct_801202A0 *)a1)->unk5C.h.unk60 = 0xa;
-            ((Unkstruct_801202A0 *)a1)->unk5C.h.unk62 = func_8012B6D4((s16 *)(a1 + 4), (s16 *)(a0 + 4));
+            ((Unkstruct_801202A0 *)a1)->unk5C.h.unk62 = func_8012B6D4(&((Unkstruct_801202A0 *)a1)->unk4, (HiLo32 *)(a0 + 4));
             ((Unkstruct_801202A0 *)a1)->unk5C.h.unk5E = 0x1D;
         }
     }

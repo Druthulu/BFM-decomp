@@ -191,7 +191,7 @@ extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_
  *  - D_80126A14 as u16[2] (`lhu` loads, `%lo(D_80126A14 + 0x2)` for element 1).
  */
 
-s32 aF801376E8(int a0, int a1) __asm__("guess_OpenTextWindowCenteredAt");
+s32 aF801376E8(int a0, DVECTOR *a1) __asm__("guess_OpenTextWindowCenteredAt");
 
 #include "../shared/ov/func_801376E8.h"
 

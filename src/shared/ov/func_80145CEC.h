@@ -14,7 +14,7 @@ void func_80145CEC(void) {
     D_800AF7C8 = &D_801152C8;
     func_8001C320(&guess_g_PlayerModelObject, &guess_g_PlayerTmdList);
     *(s32 *)((s32)guess_g_PlayerModelPtr[0] + 0x28) = 0x7fff7fff;
-    D_80126B90 = (s32 *)engData_801805B8;
+    D_80126B90 = engData_801805B8;
     *(u16 *)((s32)guess_g_PlayerModelPtr[0] + 0x18) = 0x1000;
     D_80126BC8 = 0x1000;
     D_80126BC0 = 0x1000;

@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_801495C4(Unkstruct_80126B58 *a0, HiLo32 *a1) {
     SVECTOR in;
-    Vec3s result;
+    SVECTOR result;
     SVECTOR buf;
     SVECTOR *pin;
     SVECTOR *m1;
@@ -18,7 +18,7 @@ void func_801495C4(Unkstruct_80126B58 *a0, HiLo32 *a1) {
     m1 = 0;
     m2 = &buf;                  
     func_8012EF70(m2, &result);
-    a1->i.hi.s = result.x;
-    a1[1].i.hi.s = result.y;
-    a1[2].i.hi.s = result.z;
+    a1->i.hi.s = result.vx;
+    a1[1].i.hi.s = result.vy;
+    a1[2].i.hi.s = result.vz;
 }

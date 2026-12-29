@@ -3,7 +3,7 @@
 #include "ov_SC03_107.h"
 
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
-s32 func_8012EF70(SVECTOR *a0, Vec3s *a1);
+s32 func_8012EF70(SVECTOR *a0, SVECTOR *a1);
 s16 func_8014C5D0(s32 a0, s32 a1);
 s32 func_8014E6A0(Unkstruct_80126B58 *);
 extern void func_80153C18(Unkstruct_80126B58 *);  /* takes the player and ignores it (3.45 T23);

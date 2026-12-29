@@ -3,7 +3,7 @@
 extern int func_800D0F8C(int a0);
 void func_80170EAC(Unkstruct_80126B58 *_arg0)
 {
-  s32 arg;
+  void *arg;
   if (((int (*)(char))func_800D0F8C)(D_8011F738) != 0)
   {
     arg = D_8011F73C;
@@ -12,5 +12,5 @@ void func_80170EAC(Unkstruct_80126B58 *_arg0)
   {
     arg = D_8011F740;
   }
-  ((void (*)(s32)) func_801718AC)(arg);
+  func_801718AC(arg);
 }

@@ -39,8 +39,8 @@ extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv
 
 #include "common.h"
 
-extern u8 *D_801274C8;
-extern void *D_801274CC;
+extern struct S8012C658 *D_801274C8;
+extern struct S8012C658 *D_801274CC;
 
 #define SHARED_FN func_8017CD9C
 #define SHARED_SLOT D_80189E74
@@ -57,8 +57,8 @@ extern void *D_801274CC;
 
 /* Local-file decls (TU adopted verbatim where present; law 2). */
 
-extern u8 *D_801274C8;
-extern void *D_801274CC;
+extern struct S8012C658 *D_801274C8;
+extern struct S8012C658 *D_801274CC;
 
 void func_8017CDE4(void)
 {

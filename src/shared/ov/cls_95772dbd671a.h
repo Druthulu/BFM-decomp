@@ -27,7 +27,7 @@ void SHARED_FN(Unkstruct_8011DB30 *param_1) {
 
     guess_AddVelocityToPos(param_1);
 
-    if (guess_StepPairSequence((void *)q, (void *)((u8 *)param_1 + 0x24)) != 0) {
+    if (guess_StepPairSequence(&q->head, &param_1->unk24.seq) != 0) {
         func_801292C8(param_1);
     }
 }

@@ -1,5 +1,5 @@
 /* func_80141100: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
-int func_80141100(int param_1)
+TILE *func_80141100(TILE *param_1)
 {
     short sVar1;
     int iVar7;

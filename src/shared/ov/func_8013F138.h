@@ -6,7 +6,7 @@ void func_8013F138(void) {
     *timer += 0x10;
     if (*timer >= 0x40) {
         if (guess_g_OpenMenuId.unk0 == 0) {
-            guess_OpenTextWindowCenteredAt((s32)guess_GetStoryGoalText(), (s32)engData_8017FF84);
+            guess_OpenTextWindowCenteredAt((s32)guess_GetStoryGoalText(), engData_8017FF84);
         }
         guess_g_MenuStep++;
     }

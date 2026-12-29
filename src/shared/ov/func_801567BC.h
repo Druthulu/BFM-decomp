@@ -3,14 +3,14 @@
 void func_801567BC(Unkstruct_80126B58 *a0) {
     Unkstruct_80126B58 *obj = a0;
     s32 i = 0;
-    u8 *q = D_8011DAD8;
+    SVECTOR *q = D_8011DAD8;
     s32 *p = D_801151E0;
     do {
         if (*p & 1) {
             obj->unk20.h->unk10.m.vy =
                 ((s32 (*)(void *, void *))func_8014C568)(obj, q);
         }
-        q += 8;
+        q += 1;
         i += 1;
         p += 1;
     } while ((u32)i < 3);

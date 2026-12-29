@@ -285,19 +285,19 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 void func_8017EA94(void)
 {
 
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
+    extern struct S8012C658 *D_801274C8;
+    extern struct S8012C658 *D_801274CC;
     D_8011F9C4 = 1;
     guess_SetGameFlag(0xCE, 1);
     func_800291F0(4, 0xCE);
     guess_RequestSound(6, 0);
-    D_801274C8 = (u8 *)&D_8018BD10;
-    D_801274CC = (void *)&D_8018BE50;
+    D_801274C8 = D_8018BD10;
+    D_801274CC = D_8018BE50;
     func_8017F1E0(0);
 }
 
-extern u8 *D_801274C8;
-extern void *D_801274CC;
+extern struct S8012C658 *D_801274C8;
+extern struct S8012C658 *D_801274CC;
 
 void func_8017EB04(void)
 {
@@ -305,8 +305,8 @@ void func_8017EB04(void)
     guess_SetGameFlag(0xCF, 1);
     func_800291F0(4, 0xCF);
     guess_RequestSound(6, 0);
-    D_801274C8 = (u8 *)&D_8018BEC8;
-    D_801274CC = (void *)&D_8018C0BC;
+    D_801274C8 = D_8018BEC8;
+    D_801274CC = D_8018C0BC;
     ((void (*)(s32))func_8017F1E0)(1);
 }
 

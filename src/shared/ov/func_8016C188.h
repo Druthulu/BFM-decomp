@@ -1,16 +1,16 @@
 /* func_8016C188: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
-void func_8016C188(s32 param)
+void func_8016C188(Unkstruct_8011D030 *param)
 {
     Unkstruct_8011D030 *s1;
     Unkstruct_800B5BD8 *s2;
     u8 *s0;
-    u16 buf[3];
+    SVECTOR buf;
     u16 *pBCC;
     u16 *pBD4;
     s32 t34;
 
     extern void func_80015954(SVECTOR *a0, s32 a1);
-    s32 param2;
+    Unkstruct_8011D030 *param2;
     param2 = param;
 
     s1 = param2;
@@ -21,11 +21,11 @@ void func_8016C188(s32 param)
         s1->unk14.i.hi.u = s1->unk8.i.hi.u;
         s1->unk18.i.hi.u = s1->unkC.i.hi.u;
         t34 = s1->unk34.val;
-        buf[0] = s1->unk10.i.hi.u;
-        buf[1] = s1->unk14.i.hi.u;
-        buf[2] = s1->unk18.i.hi.u;
-        guess_ObjRotTransSV(t34, buf, buf);
-        ((void (*)(void *, s32))func_80015954)(buf, (u8 *)s1 + 4);
+        buf.vx = s1->unk10.i.hi.u;
+        buf.vy = s1->unk14.i.hi.u;
+        buf.vz = s1->unk18.i.hi.u;
+        guess_ObjRotTransSV(t34, &buf, &buf);
+        func_80015954(&buf, (s32)&s1->unk4);
         s0 = engData_801A4ADC;
         ((void (*)(void *, void *))guess_InitObjectKind6)(s2, s0);
         s2->head.unk18.w.unk1E.s = 0xCCC;

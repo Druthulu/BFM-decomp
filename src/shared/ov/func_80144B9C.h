@@ -66,7 +66,8 @@ extern s16 D_80126DB6;
 extern s16 guess_g_BackgroundLayerPriority, D_800B9B00; // Names ledger: config/names.tsv guess_g_BackgroundLayerPriority
 extern s16 D_800B9AB2, D_800B9B06, D_800B9AB6, D_800B9B0A;
 extern void (**D_80126728)(Unkstruct_8011D030 *); extern s32 D_8011DB08, D_80126AEC;
-extern s32 D_801274C8, D_801274CC, D_801274D0, D_801274D4, D_801270B8, D_80127520;
+extern struct S8012C658 *D_801274C8, *D_801274CC;
+extern s32 D_801274D0, D_801274D4, D_801270B8, D_80127520;
 extern s32 D_801151D8, D_8011DB28;
 
 void func_80144B9C(void) {
@@ -85,7 +86,7 @@ void func_80144B9C(void) {
     func_80019018();
     func_80018E78();
     if (p18->w8 == 0) {
-        hdr = (HDR *)func_801457A4(p->unkA3D8);
+        hdr = func_801457A4(p->unkA3D8);
         p18->b16 = 0;
         flag = 1;
         D_8011DB14 = p14->hp_max.u;
@@ -93,7 +94,7 @@ void func_80144B9C(void) {
         D_80128150 = 100;
         func_8002AB64();
     } else {
-        hdr = (HDR *)func_801457A4(p->unkA3D8);
+        hdr = func_801457A4(p->unkA3D8);
         flag = 0;
     }
     p18->unk1C = hdr->fC8;
@@ -124,7 +125,7 @@ void func_80144B9C(void) {
     p10->unk154.u.vx = p10->unk15C.u.vx = p10->unk4.i.hi.u;
     p10->unk154.v.vy = p10->unk15C.u.vy = p10->unk8.i.hi.u;
     p10->unk154.u.vz = p10->unk15C.u.vz = p10->unkC.i.hi.u;
-    guess_CopyVec3HighHalves(&p10->unk4, D_80126DB0);
+    guess_CopyVec3HighHalves(&p10->unk4, &D_80126DB0);
     D_80126DB6 = p10->unk20.h->unk10.m.vy;
     if (p->unkA3DA == 0x1000 &&
         (p->unkA3DC == 0x1000 || p->unkA3DC == 0x2000) && flag == 0) {

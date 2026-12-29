@@ -7,9 +7,9 @@ void func_8014350C(Unkstruct_8011DB30 *a0) {
         return;
     }
     guess_AddVelocityToPos((S800D22E4 *)a0);
-    if (guess_StepPairSequence(a0->unk20.h, (PairSeqCur_80128D60 *)&a0->unk24) != 0) {
+    if (guess_StepPairSequence(a0->unk20.h, &a0->unk24.seq) != 0) {
         func_801292C8(a0);
         return;
     }
-    a0->unk20.h->unk24.b.unk27.u = a0->unk28.b - 0x70;
+    a0->unk20.h->unk24.b.unk27.u = a0->unk24.w.unk28.b - 0x70;
 }

@@ -1,6 +1,5 @@
 /* func_8013A530 — shared body (overlay slot 0x80128158, h_exact 4ab0c4ef). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void *memcpy(void *, const void *, u32);
 extern void func_80015D4C(s32 a0, s32 a1, s32 a2, s32 a3, u8 arg4, u8 arg5, u8 arg6, u16 arg7, u16 arg8);
 void func_8013A530(Cursor_8013A9B4 *param_1)
 {
@@ -29,7 +28,7 @@ void func_8013A530(Cursor_8013A9B4 *param_1)
                 if (iVar11->unk20 != 0) {
                     uVar6 = f34 + 0x38;
                 }
-                sVar5 = (short)((int)((int)iVar11->unk28.s * (uVar6 & 0xffff)) / 0x9a);
+                sVar5 = (short)((int)((int)iVar11->unk28.w.unk28.s * (uVar6 & 0xffff)) / 0x9a);
                 param_1->unk8.v.vx = sVar5;
                 if ((bVar1 & 8) == 0) {
                     param_1->unk8.v.vx = -sVar5;
@@ -37,7 +36,7 @@ void func_8013A530(Cursor_8013A9B4 *param_1)
                 if ((bVar1 & 0x60) == 0 || (bVar1 & 0x80) != 0) {
                     param_1->unk8.v.vx = -param_1->unk8.v.vx;
                 }
-                sVar5 = (short)((int)((int)iVar11->unk2A.s * (uVar2b & 0xffff)) / 0x2a);
+                sVar5 = (short)((int)((int)iVar11->unk28.w.unk2A.s * (uVar2b & 0xffff)) / 0x2a);
                 param_1->unk8.v.vy = sVar5;
                 if ((bVar1 & 0x10) != 0) {
                     param_1->unk8.v.vy = -sVar5;
@@ -65,7 +64,7 @@ void func_8013A530(Cursor_8013A9B4 *param_1)
         } else {
             int iVar7, iVar8;
             u32 uVar6, uVar4;
-            memcpy((u8 *)param_1 + 8, (void *)((s32)iVar11 + 0x28), 4); /* int address: memcpy keeps the lwl/lwr pair (a typed source is word-aligned) */
+            param_1->unk8.v = iVar11->unk28.v;
             uVar6 = ((iVar11->unk34.s + 0x10) * (int)param_1->unk8.v.vx) >> 0xc;
             uVar4 = ((iVar11->unk36.s + 0x10) * (int)param_1->unk8.v.vy) >> 0xc;
             iVar7 = iVar11->unk24.u.vx - ((uVar6 & 0xffff) >> 1);

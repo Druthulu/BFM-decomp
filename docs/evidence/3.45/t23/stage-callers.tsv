@@ -1737,3 +1737,1061 @@ src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c	func_8017FCA8	-	-	Unkstruct_801202A0 *
 src/ov_SC01_001/ov_SC01_001_jr_8017D2DC.c	func_8018183C	-	-	Unkstruct_800B5BD8 *	D_801EDA24 = aF8001D074(0x3E, 0x7D);	stored in s32 (T23.c18)
 src/ov_SC01_001/ov_SC01_001_jr_8017D2DC.c	func_80182284	-	-	Unkstruct_800B5BD8 *	*en = aF8001D074(0x3E, 0x7D);	stored in s32 (T23.c18)
 src/ov_SC01_001/ov_SC01_001_jr_8017D2DC.c	func_801824EC	-	-	Unkstruct_800B5BD8 *	h = aF8001D074(0x3E, 0x7D);	stored in s32 (T23.c18)
+# T23.c24: the implicit conversions the types of T23.c19 to c24 brought to stage files, found as for T23.c16. No cast was added; the stage line itself is as it was.
+src/md_MAIN_026/md_MAIN_026.c	func_800CB5F4	func_80146EC0	4	SVECTOR *	func_80146EC0(a0->unk4C.val, &a0->unk4, (s32)&D_800CBB40, (s32)&D_800CBB38);	given int
+src/md_MAIN_027/md_MAIN_027.c	func_800CB82C	func_8012EF34	1	SVECTOR *	chk = func_8012EF34((s32)src, (s32)D_800CC290);	given int
+src/md_MAIN_035/md_MAIN_035.c	func_800CB1F8	func_8014C1A0	2	Unkstruct_801202A0 *	func_8014C1A0(a0, iVar1);	given s32
+src/md_MAIN_037/md_MAIN_037.c	func_800CB150	func_80162FF4	1	Ent_80164930_80164930 *	func_80162FF4((s32)a0, 0, 0x40000, 0);	given int
+src/md_MAIN_040/md_MAIN_040.c	func_800CB114	func_80162FF4	1	Ent_80164930_80164930 *	func_80162FF4((s32)a0, 0, 0x20000, 0);	given int
+src/md_MAIN_047/md_MAIN_047.c	func_800CCDE8	func_80165FA4	3	SVECTOR *	func_80165FA4(node, (s32)v10, (s32)v18);	given int
+src/md_MAIN_047/md_MAIN_047.c	func_800CCDE8	func_80165FA4	2	SVECTOR *	func_80165FA4(node, (s32)v10, (s32)v18);	given int
+src/md_SC07_003/md_SC07_003.c	func_801A0E28	func_8012C51C	1	struct S8012C658 *	func_8012C51C(&sp48, s1);	given struct <anonymous> *
+src/md_SC07_003/md_SC07_003.c	func_801A0E28	func_8012C51C	1	struct S8012C658 *	func_8012C51C(&sp48, s1);	given struct <anonymous> *
+src/md_SC07_003/md_SC07_003.c	func_801A24E8	-	-	HiLo32 *	if (func_8012BC60((void *)self4, (void *)((u8 *)p + 4)) <= 0x30FFF) {	given void *; request for implicit conversion from .. to .. not permitted 
+src/md_SC07_003/md_SC07_003.c	func_801A24E8	-	-	HiLo32 *	if (func_8012BC60((void *)self4, (void *)((u8 *)p + 4)) <= 0x30FFF) {	given void *; request for implicit conversion from .. to .. not permitted 
+src/md_SC07_003/md_SC07_003.c	func_801A24E8	func_8012B6D4	2	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)((u8 *)p + 4)), 0x1C0);	given s16 *
+src/md_SC07_003/md_SC07_003.c	func_801A24E8	func_8012B6D4	1	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)((u8 *)p + 4)), 0x1C0);	given s16 *
+src/md_SC07_003/md_SC07_003.c	func_801A2658	func_8012C51C	1	struct S8012C658 *	func_8012C51C(&eff, arg0);	given struct <anonymous> *
+src/md_SC07_003/md_SC07_003.c	func_801A27A4	func_8012C51C	1	struct S8012C658 *	func_8012C51C(&tmp, (s32)a0);	given struct <anonymous> *
+src/md_SC07_004/md_SC07_004.c	func_801A6E78	func_80143970	1	Unkstruct_801202A0 *	a0->unkD0.val = func_80143970((s32)a0);	given int
+src/ov_SC01_001/ov_SC01_001_jr_8017D2DC.c	func_80181000	func_80143970	1	Unkstruct_801202A0 *	func_80143970(s0);	given s32
+src/ov_SC01_001/ov_SC01_001_jr_8017D2DC.c	func_80182EB0	func_8012C51C	1	struct S8012C658 *	func_8012C51C(buf, 0);	given s16 *
+src/ov_SC01_004/ov_SC01_004_jr_8017BE9C.c	func_8017D964	guess_OpenTextWindowCenteredAt	2	DVECTOR *	D_8019024C = guess_OpenTextWindowCenteredAt(v, (s32)D_8018C2B8);	given int
+src/ov_SC01_004/ov_SC01_004_jr_8017BE9C.c	func_8017DF18	-	-	u32 *	guess_g_MenuPacketPtr = (s32)ot;	given int; assignment to .. {aka ..} from .. makes pointer from integer
+src/ov_SC01_005/ov_SC01_005_jr_8017AE2C.c	func_8017C18C	-	-	void (*)()	func_80174684((void *)func_8017C268);	given void *; request for implicit conversion from .. to .. not permitted 
+src/ov_SC01_005/ov_SC01_005_jr_8017C340.c	func_8017E108	guess_OpenTextWindowCenteredAt	2	DVECTOR *	D_801CD9AC = guess_OpenTextWindowCenteredAt(p, (s32)D_801BBA3C);	given int
+src/ov_SC01_008/ov_SC01_008_jr_8017BE9C.c	func_8017DA9C	guess_OpenTextWindowCenteredAt	2	DVECTOR *	D_801A345C = guess_OpenTextWindowCenteredAt(v, (s32)D_8019F018);	given int
+src/ov_SC01_009/ov_SC01_009_jr_8017BE9C.c	func_8017D93C	guess_OpenTextWindowCenteredAt	2	DVECTOR *	D_801F32BC[0] = (u32)guess_OpenTextWindowCenteredAt(s0, (s32)&D_801E906C);	given int
+src/ov_SC01_009/ov_SC01_009_jr_8017BE9C.c	func_8017DA8C	-	-	u32 *	guess_g_MenuPacketPtr = *(s32 *)&((u8 *)guess_g_MenuPacketBases)[guess_g_DoubleBufferIndex * 4];	given s32; assignment to .. {aka ..} from .. {aka ..} makes pointer fro
+src/ov_SC01_009/ov_SC01_009_jr_8017BE9C.c	func_8017E1AC	func_800D29F8	2	u32 *	return func_800D29F8(flag4, (s32)ot,	given int
+src/ov_SC01_009/ov_SC01_009_jr_8017E590.c	func_8017F900	func_80171B10	2	SVECTOR *	func_80171B10(&guess_g_PlayerActor, pos);	given s16 *
+src/ov_SC01_077/ov_SC01_077_jr_8018103C.c	func_8018103C	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, flag, 0x3100) == 0) {	given s32
+src/ov_SC01_077/ov_SC01_077_jr_8018103C.c	func_8018103C	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, flag, 0x1000) == 0) {	given s32
+src/ov_SC01_077/ov_SC01_077_jr_80183324.c	func_80183324	func_80143970	1	Unkstruct_801202A0 *	func_80143970(param_1);	given s32
+src/ov_SC01_077/ov_SC01_077_jr_80183324.c	func_80183834	func_8012C044	1	Unkstruct_801202A0 *	if (func_8012C044(param_1) == 0) {	given s32
+src/ov_SC01_077/ov_SC01_077_jr_80183CF4.c	func_80183DE0	func_8012C51C	1	struct S8012C658 *	func_8012C51C(puVar8, 0);	given u8 *
+src/ov_SC01_077/ov_SC01_077_jr_80183CF4.c	func_80183DE0	func_8012C51C	1	struct S8012C658 *	func_8012C51C(puVar8, 0);	given u8 *
+src/ov_SC01_077/ov_SC01_077_jr_80183CF4.c	func_80184A68	func_8012C044	1	Unkstruct_801202A0 *	if (func_8012C044(param_1) != 0) {	given s32
+src/ov_SC01_077/ov_SC01_077_jr_80183CF4.c	func_80184B24	func_8012C044	1	Unkstruct_801202A0 *	if (func_8012C044(param_1) != 0) {	given s32
+src/ov_SC01_080/ov_SC01_080_jr_8017AE2C.c	func_8017E448	func_8012B6D4	1	HiLo32 *	guess_g_MainCameraYawTarget = func_8012B6D4((s16 *)&D_80126B5C, (s16 *)arr);	given s16 *
+src/ov_SC01_080/ov_SC01_080_jr_8017AE2C.c	func_8017E448	func_8012B6D4	2	HiLo32 *	guess_g_MainCameraYawTarget = func_8012B6D4((s16 *)&D_80126B5C, (s16 *)arr);	given s16 *
+src/ov_SC01_080/ov_SC01_080_jr_8017AE2C.c	func_801810E4	func_801696D8	2	MATRIX *	func_801696D8((s32)a0, CAST_WIDTH(s32, (u8 *)a0, 0x34));	given s32
+src/ov_SC01_080/ov_SC01_080_jr_8017AE2C.c	func_80181410	func_801696D8	2	MATRIX *	func_801696D8(param_1, (s32)sp30);	given int
+src/ov_SC01_080/ov_SC01_080_jr_8017AE2C.c	func_801817CC	func_801696D8	2	MATRIX *	func_801696D8((s32)a0, CAST_WIDTH(s32, (u8 *)a0, 0x34));	given s32
+src/ov_SC01_080/ov_SC01_080_jr_8017AE2C.c	func_80181854	func_801696D8	2	MATRIX *	do { func_801696D8((s32)a0, (s32)&mtx); } while (0);	given int
+src/ov_SC01_084/ov_SC01_084_jr_8017F690.c	func_80180E74	func_8012C51C	1	struct S8012C658 *	func_8012C51C(D_8018A9D8, 0);	given u8 *
+src/ov_SC01_084/ov_SC01_084_jr_80182A00.c	func_80183244	func_80143970	1	Unkstruct_801202A0 *	func_80143970(param_1);	given s32
+src/ov_SC01_084/ov_SC01_084_jr_80182A00.c	func_8018392C	func_80013478	1	HiLo32 *	v0 = func_80013478(posPtr, (s32)buf1);	given s32
+src/ov_SC01_084/ov_SC01_084_jr_80182A00.c	func_8018392C	func_80013478	2	SVECTOR *	v0 = func_80013478(posPtr, (s32)buf1);	given int
+src/ov_SC01_084/ov_SC01_084_jr_80182A00.c	func_80183A7C	func_80013478	2	SVECTOR *	v0 = func_80013478(posPtr, (s32)buf1);	given int
+src/ov_SC01_084/ov_SC01_084_jr_80182A00.c	func_80183A7C	func_80013478	1	HiLo32 *	v0 = func_80013478(posPtr, (s32)buf1);	given s32
+src/ov_SC01_084/ov_SC01_084_jr_80182A00.c	func_801845EC	-	-	struct S8012C658 *	s1 = func_8012C51C((void *)&in, a0);	given void *; request for implicit conversion from .. to .. not permitted 
+src/ov_SC01_084/ov_SC01_084_jr_80182A00.c	func_80184B10	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C((s32)a0, 0x400, s1 * s1) != 0) {	given int
+src/ov_SC01_084/ov_SC01_084_jr_80182A00.c	func_80184D90	func_80143970	1	Unkstruct_801202A0 *	func_80143970((s32)a0);	given int
+src/ov_SC01_084/ov_SC01_084_jr_80182A00.c	func_801856D8	-	-	struct S8012C658 *	func_8012C51C(a0pin, (s32)param_1);	given void *; request for implicit conversion from .. to .. not permitted 
+src/ov_SC01_084/ov_SC01_084_jr_80182A00.c	func_80185C0C	func_8012EF34	1	SVECTOR *	if ((func_8012EF34((s32)&wpos, (s32)&spos) & ~0x1000) == 0) {	given int
+src/ov_SC02_000/ov_SC02_000_jr_8017EA84.c	func_8017EA84	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, flag, 0x3100) == 0) {	given s32
+src/ov_SC02_000/ov_SC02_000_jr_8017EA84.c	func_8017EA84	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, flag, 0x1000) == 0) {	given s32
+src/ov_SC02_000/ov_SC02_000_jr_8017EA84.c	func_8017F62C	func_8012C51C	1	struct S8012C658 *	o = func_8012C51C(&sp, a0);	given struct <anonymous> *
+src/ov_SC02_000/ov_SC02_000_jr_80180D6C.c	func_80180D6C	func_80143970	1	Unkstruct_801202A0 *	func_80143970(param_1);	given s32
+src/ov_SC02_000/ov_SC02_000_jr_80180D6C.c	func_8018127C	func_8012C044	1	Unkstruct_801202A0 *	if (func_8012C044(param_1) == 0) {	given s32
+src/ov_SC02_000/ov_SC02_000_jr_8018173C.c	func_80183F0C	func_80162FF4	1	Ent_80164930_80164930 *	func_80162FF4((s32)a0, 0, 0x1C000, 0);	given int
+src/ov_SC02_000/ov_SC02_000_jr_8018173C.c	func_80186AE4	func_8012BC60	2	HiLo32 *	if (func_8012BC60((VECTOR *)(self + 4), (VECTOR *)((u8 *)p + 4)) < 0xC41) {	given VECTOR *
+src/ov_SC02_000/ov_SC02_000_jr_8018173C.c	func_80186AE4	func_8012BC60	1	HiLo32 *	if (func_8012BC60((VECTOR *)(self + 4), (VECTOR *)((u8 *)p + 4)) < 0xC41) {	given VECTOR *
+src/ov_SC02_004/ov_SC02_004_jr_8017AE2C.c	func_8017D6F0	func_801724EC	2	SVECTOR *	if (func_801724EC(param_1, (s16 *)&buf18)) {	given s16 *
+src/ov_SC02_005/ov_SC02_005_jr_80185E80.c	func_80188BF0	func_80143970	1	Unkstruct_801202A0 *	v0 = func_80143970((s32)a0);	given int
+src/ov_SC02_011/ov_SC02_011_jr_8017AE2C.c	func_8017E358	-	-	void (*)()	func_80174684((void *)func_8017E380);	given void *; request for implicit conversion from .. to .. not permitted 
+src/ov_SC02_011/ov_SC02_011_jr_8017AE2C.c	func_8017FF34	-	-	void (*)()	func_80174684((void *)func_8017FF9C);	given void *; request for implicit conversion from .. to .. not permitted 
+src/ov_SC02_011/ov_SC02_011_jr_8017AE2C.c	func_80182FF0	func_80143970	1	Unkstruct_801202A0 *	v0 = func_80143970(s0);	given s32
+src/ov_SC02_011/ov_SC02_011_jr_80183178.c	func_8018567C	func_80013478	1	HiLo32 *	dist = func_80013478(base + 4, v1 + 0x88);	given int
+src/ov_SC02_011/ov_SC02_011_jr_80183178.c	func_8018567C	func_80013478	2	SVECTOR *	dist = func_80013478(base + 4, v1 + 0x88);	given int
+src/ov_SC02_011/ov_SC02_011_jr_80183178.c	func_80186070	func_80143970	1	Unkstruct_801202A0 *	*(s32 *)(self + 0xCC) = func_80143970(self);	given s32
+src/ov_SC02_011/ov_SC02_011_jr_80183178.c	func_80188250_body	func_8012BC60	2	HiLo32 *	if (func_8012BC60(self4, (VECTOR *)(p + 4)) < 0x1000) {	given VECTOR *
+src/ov_SC02_011/ov_SC02_011_jr_80183178.c	func_80188250_body	func_8012B6D4	1	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0x41);	given s16 *
+src/ov_SC02_011/ov_SC02_011_jr_80183178.c	func_80188250_body	func_8012B6D4	2	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0x41);	given s16 *
+src/ov_SC02_011/ov_SC02_011_jr_80183178.c	func_80188654	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(s0, 0x300, 0x10000)) {	given s32
+src/ov_SC02_011/ov_SC02_011_jr_80183178.c	func_80188654	func_8012C044	1	Unkstruct_801202A0 *	if (func_8012C044(s0) != 0) {	given s32
+src/ov_SC02_011/ov_SC02_011_jr_80183178.c	func_80188A10	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x200, 0x1000)) {	given s32
+src/ov_SC02_011/ov_SC02_011_jr_80183178.c	func_80188A10	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x400, 0x40000)) {	given s32
+src/ov_SC02_011/ov_SC02_011_jr_80188E3C.c	func_80188E3C	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x400, 0x4000) != 0) {	given s32
+src/ov_SC02_011/ov_SC02_011_jr_80188E3C.c	func_80189324	func_80143970	1	Unkstruct_801202A0 *	func_80143970(a0);	given s32
+src/ov_SC02_011/ov_SC02_011_jr_80188E3C.c	func_8018951C	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(s0, 0x400, 0x40000) != 0) {	given s32
+src/ov_SC02_011/ov_SC02_011_jr_80188E3C.c	func_801895CC	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x400, 0x40000) == 0) {	given s32
+src/ov_SC02_011/ov_SC02_011_jr_80188E3C.c	func_8018BFBC	func_8012C044	1	Unkstruct_801202A0 *	v0 = func_8012C044((s32)s0);	given int
+src/ov_SC02_011/ov_SC02_011_jr_80188E3C.c	func_8018C1E0	func_8012C51C	1	struct S8012C658 *	func_8012C51C(sp18, arg0);	given u16 *
+src/ov_SC02_011/ov_SC02_011_jr_80188E3C.c	func_8018C1E0	func_8012C51C	1	struct S8012C658 *	func_8012C51C(sp18, arg0);	given u16 *
+src/ov_SC02_011/ov_SC02_011_jr_80188E3C.c	func_8018C1E0	func_8012C51C	1	struct S8012C658 *	func_8012C51C(sp18, arg0);	given u16 *
+src/ov_SC02_011/ov_SC02_011_jr_80188E3C.c	func_8018C734	func_8012C044	1	Unkstruct_801202A0 *	v0 = func_8012C044((s32)a0);	given int
+src/ov_SC02_011/ov_SC02_011_jr_80188E3C.c	func_8018DAA8	func_8012BC60	2	HiLo32 *	if (func_8012BC60((VECTOR *)(a0 + 4), (VECTOR *)(p + 4)) < 0x1000) {	given VECTOR *
+src/ov_SC02_011/ov_SC02_011_jr_80188E3C.c	func_8018DAA8	func_8012BC60	1	HiLo32 *	if (func_8012BC60((VECTOR *)(a0 + 4), (VECTOR *)(p + 4)) < 0x1000) {	given VECTOR *
+src/ov_SC02_011/ov_SC02_011_jr_80188E3C.c	func_8018DAA8	func_8012B6D4	1	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4((s16 *)(a0 + 4), (s16 *)(p + 4)), 0x41);	given s16 *
+src/ov_SC02_011/ov_SC02_011_jr_80188E3C.c	func_8018DAA8	func_8012B6D4	2	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4((s16 *)(a0 + 4), (s16 *)(p + 4)), 0x41);	given s16 *
+src/ov_SC02_011/ov_SC02_011_jr_80188E3C.c	func_8018DD60	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x400) == 0) {	given s32
+src/ov_SC02_011/ov_SC02_011_jr_80188E3C.c	aF8018A224	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC02_011/ov_SC02_011_jr_80188E3C.c	func_801904BC	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC02_015/ov_SC02_015_jr_8017AE2C.c	func_8017DC24	func_8012EF34	1	SVECTOR *	if ((func_8012EF34((s32)&wpos, (s32)&spos) & ~0x1000) == 0) {	given int
+src/ov_SC02_016/ov_SC02_016_jr_8017DC70.c	func_80188250_body	func_8012BC60	2	HiLo32 *	if (func_8012BC60(self4, (VECTOR *)(p + 4)) < 0x1000) {	given VECTOR *
+src/ov_SC02_016/ov_SC02_016_jr_8017DC70.c	func_80188250_body	func_8012B6D4	2	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0x41);	given s16 *
+src/ov_SC02_016/ov_SC02_016_jr_8017DC70.c	func_80188250_body	func_8012B6D4	1	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0x41);	given s16 *
+src/ov_SC02_016/ov_SC02_016_jr_8017DC70.c	func_80180828	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(s0, 0x300, 0x10000)) {	given s32
+src/ov_SC02_016/ov_SC02_016_jr_8017DC70.c	func_80180BD8	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x200, 0x1000) != 0) {	given s32
+src/ov_SC02_016/ov_SC02_016_jr_8017DC70.c	func_80180BD8	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x400, 0x40000) != 0) {	given s32
+src/ov_SC02_016/ov_SC02_016_jr_801810C8.c	func_801810C8	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x400, 0x4000)) {	given s32
+src/ov_SC02_016/ov_SC02_016_jr_801810C8.c	func_801818F8	func_80143970	1	Unkstruct_801202A0 *	func_80143970(a0);	given s32
+src/ov_SC02_016/ov_SC02_016_jr_801810C8.c	func_80181CB8	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x400, 0x40000) != 0) {	given s32
+src/ov_SC02_016/ov_SC02_016_jr_801810C8.c	aF8018A224	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC02_017/ov_SC02_017_jr_8017DF34.c	func_80180EF4	func_8012C51C	1	struct S8012C658 *	v0 = func_8012C51C(D_8018E3B0, (s32)arg0);	given u8 *
+src/ov_SC02_017/ov_SC02_017_jr_8017DF34.c	func_80180EF4	func_8012C51C	1	struct S8012C658 *	v1 = func_8012C51C(D_8018E3B0 + 0x14, (s32)arg0);	given u8 *
+src/ov_SC02_017/ov_SC02_017_jr_8017DF34.c	func_80181E98_impl	func_80013478	2	SVECTOR *	r = func_80013478((s32)&D_80126B5C, (s32)w.in0);	given int
+src/ov_SC02_017/ov_SC02_017_jr_8017DF34.c	func_80181E98_impl	func_80013478	1	HiLo32 *	r = func_80013478((s32)&D_80126B5C, (s32)w.in0);	given int
+src/ov_SC02_017/ov_SC02_017_jr_8017DF34.c	func_8018209C_impl	func_80013478	2	SVECTOR *	if (func_80013478((s32)&D_80126B5C, (s32)&vin) <= 0x41010) {	given int
+src/ov_SC02_017/ov_SC02_017_jr_8017DF34.c	func_8018209C_impl	func_80013478	1	HiLo32 *	if (func_80013478((s32)&D_80126B5C, (s32)&vin) <= 0x41010) {	given int
+src/ov_SC02_017/ov_SC02_017_jr_8017DF34.c	func_8018413C	func_80013478	1	HiLo32 *	s32 r = func_80013478(a0 + 4, (s32)&D_80126CAC);	given int
+src/ov_SC02_017/ov_SC02_017_jr_8017DF34.c	func_8018413C	func_80013478	2	SVECTOR *	s32 r = func_80013478(a0 + 4, (s32)&D_80126CAC);	given int
+src/ov_SC02_017/ov_SC02_017_jr_8017DF34.c	func_80184B18	func_8012C044	1	Unkstruct_801202A0 *	v0 = func_8012C044(a0);	given s32
+src/ov_SC02_017/ov_SC02_017_jr_8017DF34.c	func_80184BA4	func_80143970	1	Unkstruct_801202A0 *	func_80143970(param_1);	given s32
+src/ov_SC02_017/ov_SC02_017_jr_8017DF34.c	func_80184E38	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(s0, 0x400, 0x10000) == 1) {	given s32
+src/ov_SC02_017/ov_SC02_017_jr_8017DF34.c	func_80184F4C	func_8012BDBC	1	Unkstruct_801202A0 *	if ((func_8012BDBC(s0, 0x400)) == 1) {	given s32
+src/ov_SC02_017/ov_SC02_017_jr_8017DF34.c	func_80185064	func_8012BD3C	1	Unkstruct_801202A0 *	} else if (func_8012BD3C(a0, 0x400, 0x4000) == 0) {	given s32
+src/ov_SC02_017/ov_SC02_017_jr_8017DF34.c	func_8018518C	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C((s32)a0, 0x400, 0x8000) == 0) {	given int
+src/ov_SC02_017/ov_SC02_017_jr_8017DF34.c	func_80185F88	func_8012B6D4	2	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0x41);	given s16 *
+src/ov_SC02_017/ov_SC02_017_jr_8017DF34.c	func_80185F88	func_8012B6D4	1	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0x41);	given s16 *
+src/ov_SC02_017/ov_SC02_017_jr_8017DF34.c	func_801863B8	func_8012BD3C	1	Unkstruct_801202A0 *	if (vec.vx + vec.vz <= 0x8FFFF && func_8012BD3C(a0, 0x300, 0x24000) != 0) {	given s32
+src/ov_SC02_017/ov_SC02_017_jr_8017DF34.c	func_80186530	func_8012BD3C	1	Unkstruct_801202A0 *	} else if (func_8012BD3C(param_1, 0x600, 0x24000) == 0) {	given s32
+src/ov_SC02_017/ov_SC02_017_jr_8017DF34.c	func_80186770	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(param_1, 0x400, 0x1000) != 0) {	given s32
+src/ov_SC02_017/ov_SC02_017_jr_8017DF34.c	func_80186770	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(param_1, 0x400, 0x40000) != 0) {	given s32
+src/ov_SC02_017/ov_SC02_017_jr_80186C64.c	func_80186C64	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x400, 0x4000)) {	given s32
+src/ov_SC02_017/ov_SC02_017_jr_80186C64.c	func_80187298	func_80143970	1	Unkstruct_801202A0 *	func_80143970(a0);	given s32
+src/ov_SC02_017/ov_SC02_017_jr_80186C64.c	func_801874E8	func_80143970	1	Unkstruct_801202A0 *	func_80143970(a0);	given s32
+src/ov_SC02_017/ov_SC02_017_jr_80186C64.c	func_801874E8	func_80143970	1	Unkstruct_801202A0 *	func_80143970(a0);	given s32
+src/ov_SC02_017/ov_SC02_017_jr_80186C64.c	func_801876AC	func_8012C044	1	Unkstruct_801202A0 *	v0 = func_8012C044((s32)s0);	given int
+src/ov_SC02_017/ov_SC02_017_jr_80186C64.c	func_80187710	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x400, 0x40000) != 0) {	given s32
+src/ov_SC02_017/ov_SC02_017_jr_80186C64.c	func_801877C0	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x400, 0x40000) == 0) {	given s32
+src/ov_SC02_017/ov_SC02_017_jr_80186C64.c	func_801883FC	func_8012C044	1	Unkstruct_801202A0 *	v0 = func_8012C044((s32)s0);	given int
+src/ov_SC02_017/ov_SC02_017_jr_80186C64.c	func_80188620	func_8012C51C	1	struct S8012C658 *	func_8012C51C(sp18, arg0);	given u16 *
+src/ov_SC02_017/ov_SC02_017_jr_80186C64.c	func_80188620	func_8012C51C	1	struct S8012C658 *	func_8012C51C(sp18, arg0);	given u16 *
+src/ov_SC02_017/ov_SC02_017_jr_80186C64.c	func_80188620	func_8012C51C	1	struct S8012C658 *	func_8012C51C(sp18, arg0);	given u16 *
+src/ov_SC02_017/ov_SC02_017_jr_80186C64.c	aF8018A224	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC02_021/ov_SC02_021_jr_8017ECFC.c	func_8017F6A8	func_8012EF34	1	SVECTOR *	if ((func_8012EF34((s32)&wpos, (s32)&spos) & ~0x1000) == 0) {	given int
+src/ov_SC02_026/ov_SC02_026_jr_8017C180.c	func_8017E3AC	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(act, 0x400, ((Unkstruct_801202A0 *)act)->unkDC.val) == 0) {	given s32
+src/ov_SC02_026/ov_SC02_026_jr_8017C180.c	func_8017F6B0	func_8012C51C	1	struct S8012C658 *	func_8012C51C(sp10, (s32)a0);	given s32 *
+src/ov_SC02_026/ov_SC02_026_jr_8017C180.c	func_8017FD58	func_8012B6D4	2	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC02_026/ov_SC02_026_jr_8017C180.c	func_8017FD58	func_8012B6D4	1	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC02_026/ov_SC02_026_jr_8017C180.c	func_801823E8	func_8012BC60	2	HiLo32 *	func_8012BC60((VECTOR *)mover, (VECTOR *)&e->unk4.i.lo) < 0x1000) {	given VECTOR *
+src/ov_SC02_026/ov_SC02_026_jr_8017C180.c	func_801823E8	func_8012BC60	1	HiLo32 *	func_8012BC60((VECTOR *)mover, (VECTOR *)&e->unk4.i.lo) < 0x1000) {	given VECTOR *
+src/ov_SC02_026/ov_SC02_026_jr_8017C180.c	func_801823E8	func_8012B6D4	1	HiLo32 *	off = func_8012B0B4(func_8012B6D4(mover, (s16 *)&e->unk4.i.lo), 0x41);	given s16 *
+src/ov_SC02_026/ov_SC02_026_jr_8017C180.c	func_801823E8	func_8012B6D4	2	HiLo32 *	off = func_8012B0B4(func_8012B6D4(mover, (s16 *)&e->unk4.i.lo), 0x41);	given s16 *
+src/ov_SC02_026/ov_SC02_026_jr_8017C180.c	func_80182AF4	-	-	struct S8012C658 *	func_8012C51C((void *)&sp10, CAST_WIDTH(s32, a0, 0x24));	given void *; request for implicit conversion from .. to .. not permitted 
+src/ov_SC02_026/ov_SC02_026_jr_8017C180.c	func_80182CE4	func_8012B6D4	1	HiLo32 *	ang = func_8012B6D4((s16 *)(param_1 + 4), (s16 *)(sub + 4));	given s16 *
+src/ov_SC02_026/ov_SC02_026_jr_8017C180.c	func_80182CE4	func_8012B6D4	2	HiLo32 *	ang = func_8012B6D4((s16 *)(param_1 + 4), (s16 *)(sub + 4));	given s16 *
+src/ov_SC02_026/ov_SC02_026_jr_8017C180.c	func_801832A8	func_8012BD3C	1	Unkstruct_801202A0 *	if (((Unkstruct_801202A0 *)a0)->unkFE.h == 0 && func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC02_026/ov_SC02_026_jr_8017C180.c	func_8018365C	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC02_026/ov_SC02_026_jr_8017C180.c	func_8018389C	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC02_026/ov_SC02_026_jr_8017C180.c	func_80183B04	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC02_026/ov_SC02_026_jr_80185440.c	aF8018A224	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC02_027/ov_SC02_027_jr_8017D898.c	func_8017FB58	func_8017FED4	1	u16 *	func_8017FED4(D_801A9564, D_801DA124 * 6);	given s16 *
+src/ov_SC02_027/ov_SC02_027_jr_8017D898.c	func_801810A0	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC((s32)w, 0x380)) {	given int
+src/ov_SC02_027/ov_SC02_027_jr_8017D898.c	func_8018152C	func_8012B6D4	1	HiLo32 *	d = (func_8012B6D4((s16 *)&D_80126B5C, (s16 *)(a0 + 4)) -	given s16 *
+src/ov_SC02_027/ov_SC02_027_jr_8017D898.c	func_8018152C	func_8012B6D4	2	HiLo32 *	d = (func_8012B6D4((s16 *)&D_80126B5C, (s16 *)(a0 + 4)) -	given s16 *
+src/ov_SC02_027/ov_SC02_027_jr_8017D898.c	func_8018406C	func_8012B6D4	1	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC02_027/ov_SC02_027_jr_8017D898.c	func_8018406C	func_8012B6D4	2	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC02_027/ov_SC02_027_jr_8017D898.c	func_801859DC	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x400, ((Unkstruct_801202A0 *)a0)->unkDC.val) == 0) {	given s32
+src/ov_SC02_027/ov_SC02_027_jr_8017D898.c	func_80186CE0	func_8012C51C	1	struct S8012C658 *	func_8012C51C(sp10, obj);	given s32 *
+src/ov_SC02_027/ov_SC02_027_jr_8017D898.c	func_80187D18	func_8012BD3C	1	Unkstruct_801202A0 *	if (((Unkstruct_801202A0 *)a0)->unkFE.h == 0 && func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC02_027/ov_SC02_027_jr_8017D898.c	func_801880CC	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC02_027/ov_SC02_027_jr_8017D898.c	func_8018830C	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC02_027/ov_SC02_027_jr_8017D898.c	func_80188574	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC02_027/ov_SC02_027_jr_8018A564.c	aF8018A224	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC02_028/ov_SC02_028_jr_8017D898.c	func_8017FBDC	func_8017FF68	1	u16 *	func_8017FF68(D_801A4B6C, D_801D30C4 * 6);	given s16 *
+src/ov_SC02_028/ov_SC02_028_jr_8017D898.c	func_8017FD30	func_8017FF68	1	u16 *	func_8017FF68(D_801A4B6C, 0x36);	given s16 *
+src/ov_SC02_028/ov_SC02_028_jr_8017D898.c	func_80184A50	func_8012B6D4	2	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC02_028/ov_SC02_028_jr_8017D898.c	func_80184A50	func_8012B6D4	1	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC02_028/ov_SC02_028_jr_80184BD8.c	func_801863C0	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x400, ((Unkstruct_801202A0 *)a0)->unkDC.val) == 0) {	given s32
+src/ov_SC02_028/ov_SC02_028_jr_80184BD8.c	func_801876C4	func_8012C51C	1	struct S8012C658 *	func_8012C51C(sp10, obj);	given s32 *
+src/ov_SC02_028/ov_SC02_028_jr_801884D8.c	func_801886FC	func_8012BD3C	1	Unkstruct_801202A0 *	if (((Unkstruct_801202A0 *)a0)->unkFE.h == 0 && func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC02_028/ov_SC02_028_jr_801884D8.c	func_80188AB0	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC02_028/ov_SC02_028_jr_801884D8.c	func_80188CF0	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC02_028/ov_SC02_028_jr_801884D8.c	func_80188F58	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC02_031/ov_SC02_031_jr_8017AE2C.c	func_801820E0	func_8012C51C	1	struct S8012C658 *	func_8012C51C(&D_80188ED8, (s32)a0);	given u8 *
+src/ov_SC02_031/ov_SC02_031_jr_8017AE2C.c	aF8018A224	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC02_035/ov_SC02_035_jr_8017BEBC.c	func_8017DBAC	func_8012B6D4	1	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC02_035/ov_SC02_035_jr_8017BEBC.c	func_8017DBAC	func_8012B6D4	2	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC02_035/ov_SC02_035_jr_8017BEBC.c	func_8018023C	func_8012BC60	2	HiLo32 *	func_8012BC60((VECTOR *)mover, (VECTOR *)&e->unk4.i.lo) < 0x1000) {	given VECTOR *
+src/ov_SC02_035/ov_SC02_035_jr_8017BEBC.c	func_8018023C	func_8012BC60	1	HiLo32 *	func_8012BC60((VECTOR *)mover, (VECTOR *)&e->unk4.i.lo) < 0x1000) {	given VECTOR *
+src/ov_SC02_035/ov_SC02_035_jr_8017BEBC.c	func_8018023C	func_8012B6D4	2	HiLo32 *	off = func_8012B0B4(func_8012B6D4(mover, (s16 *)&e->unk4.i.lo), 0x41);	given s16 *
+src/ov_SC02_035/ov_SC02_035_jr_8017BEBC.c	func_8018023C	func_8012B6D4	1	HiLo32 *	off = func_8012B0B4(func_8012B6D4(mover, (s16 *)&e->unk4.i.lo), 0x41);	given s16 *
+src/ov_SC02_035/ov_SC02_035_jr_8017BEBC.c	func_80180948	-	-	struct S8012C658 *	func_8012C51C((void *)&sp10, CAST_WIDTH(s32, a0, 0x24));	given void *; request for implicit conversion from .. to .. not permitted 
+src/ov_SC02_035/ov_SC02_035_jr_8017BEBC.c	func_80180B38	func_8012B6D4	1	HiLo32 *	ang = func_8012B6D4((s16 *)(a0 + 4), (s16 *)(partner + 4));	given s16 *
+src/ov_SC02_035/ov_SC02_035_jr_8017BEBC.c	func_80180B38	func_8012B6D4	2	HiLo32 *	ang = func_8012B6D4((s16 *)(a0 + 4), (s16 *)(partner + 4));	given s16 *
+src/ov_SC02_035/ov_SC02_035_jr_8017BEBC.c	func_801810FC	func_8012BD3C	1	Unkstruct_801202A0 *	if (((Unkstruct_801202A0 *)a0)->unkFE.h == 0 && func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC02_035/ov_SC02_035_jr_8017BEBC.c	func_801814B0	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC02_035/ov_SC02_035_jr_8017BEBC.c	func_801816F0	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC02_035/ov_SC02_035_jr_8017BEBC.c	func_80181958	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC02_037/ov_SC02_037_jr_8017AE2C.c	func_8017F07C	func_8017F1B8	1	u16 *	func_8017F1B8(D_801A041C, D_801C996C * 6);	given u8 *
+src/ov_SC02_037/ov_SC02_037_jr_8017AE2C.c	func_8017FBEC	func_8012BD3C	1	Unkstruct_801202A0 *	if (((Unkstruct_801202A0 *)a0)->unkFE.h == 0 && func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC02_037/ov_SC02_037_jr_8017AE2C.c	func_8017FFA0	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC02_037/ov_SC02_037_jr_8017AE2C.c	func_801801E0	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC02_037/ov_SC02_037_jr_8017AE2C.c	func_80180448	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC02_037/ov_SC02_037_jr_8017AE2C.c	func_80181FE0	func_8012B6D4	2	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC02_037/ov_SC02_037_jr_8017AE2C.c	func_80181FE0	func_8012B6D4	1	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC02_041/ov_SC02_041_jr_8017BEBC.c	func_8017FC70	func_80143970	1	Unkstruct_801202A0 *	func_80143970(a0);	given s32
+src/ov_SC02_041/ov_SC02_041_jr_8017BEBC.c	func_8018023C	func_8012C51C	1	struct S8012C658 *	func_8012C51C(&s, (s32)a0);	given struct <anonymous> *
+src/ov_SC02_041/ov_SC02_041_jr_8017BEBC.c	func_8018023C	func_8012C51C	1	struct S8012C658 *	func_8012C51C(&s, (s32)a0);	given struct <anonymous> *
+src/ov_SC02_041/ov_SC02_041_jr_8017BEBC.c	func_8018023C	func_8012C51C	1	struct S8012C658 *	func_8012C51C(&s, (s32)a0);	given struct <anonymous> *
+src/ov_SC02_041/ov_SC02_041_jr_8017BEBC.c	func_80180438	func_8012C044	1	Unkstruct_801202A0 *	if (func_8012C044((s32)s0)) {	given int
+src/ov_SC02_041/ov_SC02_041_jr_8017BEBC.c	aF8018A224	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC02_041/ov_SC02_041_jr_8017BEBC.c	func_80183014	func_8012B6D4	1	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0x31);	given s16 *
+src/ov_SC02_041/ov_SC02_041_jr_8017BEBC.c	func_80183014	func_8012B6D4	2	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0x31);	given s16 *
+src/ov_SC02_041/ov_SC02_041_jr_8017BEBC.c	func_80183BC8	func_8012B6D4	1	HiLo32 *	v0 = func_8012B6D4((s16 *)((s32)((Unkstruct_801202A0 *)a0)->unk64 + 4), (s16 *)&D_80126B5C);	given s16 *
+src/ov_SC02_041/ov_SC02_041_jr_8017BEBC.c	func_80183BC8	func_8012B6D4	2	HiLo32 *	v0 = func_8012B6D4((s16 *)((s32)((Unkstruct_801202A0 *)a0)->unk64 + 4), (s16 *)&D_80126B5C);	given s16 *
+src/ov_SC03_001/ov_SC03_001_jr_8017AE2C.c	func_8017DB6C	func_80143970	1	Unkstruct_801202A0 *	func_80143970(s0);	given s32
+src/ov_SC03_001/ov_SC03_001_jr_8017AE2C.c	func_8017FC00	func_80013450	2	SVECTOR *	dist = func_80013450((s16 *)(p + 1), (s16 *)&D_80191968);	given s16 *
+src/ov_SC03_001/ov_SC03_001_jr_8017AE2C.c	func_8017FC00	func_80013450	1	HiLo32 *	dist = func_80013450((s16 *)(p + 1), (s16 *)&D_80191968);	given s16 *
+src/ov_SC03_001/ov_SC03_001_jr_8018A3A8.c	func_8018A3A8	guess_OpenTextWindowCenteredAt	2	DVECTOR *	D_801EF1E4 = guess_OpenTextWindowCenteredAt(D_801EF1E0, (s32)&D_801C17F0);	given int
+src/ov_SC03_001/ov_SC03_001_jr_8018A3A8.c	func_8018A3A8	guess_OpenTextWindowCenteredAt	2	DVECTOR *	D_801EF1E4 = guess_OpenTextWindowCenteredAt(D_801EF1E0, (s32)&D_801C17F0);	given int
+src/ov_SC03_001/ov_SC03_001_jr_8018A3A8.c	func_8018ABAC	guess_OpenTextWindowCenteredAt	2	DVECTOR *	D_801EF1E4 = guess_OpenTextWindowCenteredAt(D_801EF1E0, (s32)&D_801C17F0);	given int
+src/ov_SC03_001/ov_SC03_001_jr_8018A3A8.c	func_8018B238	func_80137D08	1	int	ot = (s32 *)func_80137D08(guess_g_MenuPacketPtr, (int)&guess_g_FrontOrderingTables[guess_g_DoubleBufferIndex], 2);	given u32 *
+src/ov_SC03_002/ov_SC03_002_jr_8017D604.c	func_8017E8B0	func_80143970	1	Unkstruct_801202A0 *	func_80143970((s32)a0);	given int
+src/ov_SC03_002/ov_SC03_002_jr_80181D78.c	func_80181D78	func_8012B6D4	2	HiLo32 *	r = func_8012B6D4((s16 *)self, (s16 *)&((Unkstruct_801202A0 *)a0)->unk64->unk4);	given s16 *
+src/ov_SC03_002/ov_SC03_002_jr_80181D78.c	func_80181D78	func_8012B6D4	1	HiLo32 *	r = func_8012B6D4((s16 *)self, (s16 *)&((Unkstruct_801202A0 *)a0)->unk64->unk4);	given s16 *
+src/ov_SC03_002/ov_SC03_002_jr_80181D78.c	func_80181D78	func_8012B6D4	2	HiLo32 *	r = func_8012B6D4((s16 *)self2, (s16 *)&((Unkstruct_801202A0 *)a0)->unk64->unk4);	given s16 *
+src/ov_SC03_002/ov_SC03_002_jr_80181D78.c	func_80181D78	func_8012B6D4	1	HiLo32 *	r = func_8012B6D4((s16 *)self2, (s16 *)&((Unkstruct_801202A0 *)a0)->unk64->unk4);	given s16 *
+src/ov_SC03_002/ov_SC03_002_jr_80181D78.c	func_80181D78	func_8012B6D4	1	HiLo32 *	r = func_8012B6D4((s16 *)self3, (s16 *)&((Unkstruct_801202A0 *)a0)->unk64->unk4);	given s16 *
+src/ov_SC03_002/ov_SC03_002_jr_80181D78.c	func_80181D78	func_8012B6D4	2	HiLo32 *	r = func_8012B6D4((s16 *)self3, (s16 *)&((Unkstruct_801202A0 *)a0)->unk64->unk4);	given s16 *
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_801838FC	func_8012C044	1	Unkstruct_801202A0 *	if (func_8012C044((s32)a0) == 1) {	given int
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_801839A4	func_80143970	1	Unkstruct_801202A0 *	((Unkstruct_801202A0 *)param_1)->unkCC.val = func_80143970(param_1);	given s32
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_80183A70	func_80143970	1	Unkstruct_801202A0 *	CAST_ALIAS(s32, a0, 0xCC) = func_80143970(a0);	given s32
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_80184860	func_8012C044	1	Unkstruct_801202A0 *	v0 = func_8012C044((s32)a0);	given int
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_80185BD4	func_8012BC60	2	HiLo32 *	if (func_8012BC60((VECTOR *)(a0 + 4), (VECTOR *)(p + 4)) < 0x1000) {	given VECTOR *
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_80185BD4	func_8012BC60	1	HiLo32 *	if (func_8012BC60((VECTOR *)(a0 + 4), (VECTOR *)(p + 4)) < 0x1000) {	given VECTOR *
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_80185BD4	func_8012B6D4	1	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4((s16 *)(a0 + 4), (s16 *)(p + 4)), 0x41);	given s16 *
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_80185BD4	func_8012B6D4	2	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4((s16 *)(a0 + 4), (s16 *)(p + 4)), 0x41);	given s16 *
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_80185E8C	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x400) == 0) {	given s32
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	aF8018A224	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_801875B4	func_8012C044	1	Unkstruct_801202A0 *	v0 = func_8012C044((s32)s0);	given int
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_80187628	func_80143970	1	Unkstruct_801202A0 *	func_80143970(s0);	given s32
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_80187A9C	func_8012BDBC	1	Unkstruct_801202A0 *	if (!func_80188A94(obj) || !func_8012BDBC(obj, 0x400)) {	given s32
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_80188C90	func_8012C044	1	Unkstruct_801202A0 *	v0 = func_8012C044(a0);	given s32
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_80188D1C	func_80143970	1	Unkstruct_801202A0 *	func_80143970(param_1);	given s32
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_80188FB0	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(s0, 0x400, 0x10000) == 1) {	given s32
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_801890C4	func_8012BDBC	1	Unkstruct_801202A0 *	v0 = func_8012BDBC(s0, 0x400);	given s32
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_801891DC	func_8012BD3C	1	Unkstruct_801202A0 *	} else if (func_8012BD3C(a0, 0x400, 0x4000) == 0) {	given s32
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_80189304	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C((s32)a0, 0x400, 0x8000) == 0) {	given int
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_8018A1B4	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(s0, 0x300, 0x4000) != 0) {	given s32
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_80188250_body	func_8012BC60	2	HiLo32 *	if (func_8012BC60(self4, (VECTOR *)(p + 4)) < 0x1000) {	given VECTOR *
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_80188250_body	func_8012B6D4	2	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0x41);	given s16 *
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_80188250_body	func_8012B6D4	1	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0x41);	given s16 *
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_8018A96C	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(s0, 0x300, 0x10000) != 0) {	given s32
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_8018A96C	func_8012C044	1	Unkstruct_801202A0 *	if (func_8012C044(s0) != 0) {	given s32
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_8018AA60	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(param_1, 0x300, 0x40000) != 0) {	given s32
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_8018ACD0	func_80143970	1	Unkstruct_801202A0 *	func_80143970(param_1);	given s32
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_8018B280	func_8012C044	1	Unkstruct_801202A0 *	v0 = func_8012C044((s32)s0);	given int
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_8018B4A4	func_8012C51C	1	struct S8012C658 *	func_8012C51C(sp18, arg0);	given u16 *
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_8018B4A4	func_8012C51C	1	struct S8012C658 *	func_8012C51C(sp18, arg0);	given u16 *
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_8018B4A4	func_8012C51C	1	struct S8012C658 *	func_8012C51C(sp18, arg0);	given u16 *
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_8018C154	-	-	void (*)()	func_80174684((void *)func_8018C3A4);	given void *; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_8018C3E0	-	-	void (*)()	func_80174684((void *)func_8018C4BC);	given void *; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_007/ov_SC03_007_jr_8017AE2C.c	func_8017E124	func_80143970	1	Unkstruct_801202A0 *	func_80143970(s0);	given s32
+src/ov_SC03_007/ov_SC03_007_jr_8017AE2C.c	func_8017E83C	func_8012B6D4	1	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(p + 4)), 0x41);	given s16 *
+src/ov_SC03_007/ov_SC03_007_jr_8017AE2C.c	func_8017E83C	func_8012B6D4	2	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(p + 4)), 0x41);	given s16 *
+src/ov_SC03_007/ov_SC03_007_jr_8017AE2C.c	func_8017EFD4	func_80143970	1	Unkstruct_801202A0 *	func_80143970(s0);	given s32
+src/ov_SC03_007/ov_SC03_007_jr_8017AE2C.c	func_80180064	func_8012B6D4	2	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(p + 4)), 0x41);	given s16 *
+src/ov_SC03_007/ov_SC03_007_jr_8017AE2C.c	func_80180064	func_8012B6D4	1	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(p + 4)), 0x41);	given s16 *
+src/ov_SC03_007/ov_SC03_007_jr_8017AE2C.c	func_80180C74	func_80143970	1	Unkstruct_801202A0 *	func_80143970(s0);	given s32
+src/ov_SC03_007/ov_SC03_007_jr_8017AE2C.c	func_80181954	func_8012B6D4	1	HiLo32 *	ret = func_8012B6D4((s16 *)(s0 + 0x4), (s16 *)&D_80126B5C);	given s16 *
+src/ov_SC03_007/ov_SC03_007_jr_8017AE2C.c	func_80181954	func_8012B6D4	2	HiLo32 *	ret = func_8012B6D4((s16 *)(s0 + 0x4), (s16 *)&D_80126B5C);	given s16 *
+src/ov_SC03_007/ov_SC03_007_jr_80181F94.c	func_80182D88	func_8012B6D4	2	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0x41);	given s16 *
+src/ov_SC03_007/ov_SC03_007_jr_80181F94.c	func_80182D88	func_8012B6D4	1	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0x41);	given s16 *
+src/ov_SC03_007/ov_SC03_007_jr_80181F94.c	func_8018335C	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x200, 0x1440) != 0) {	given s32
+src/ov_SC03_007/ov_SC03_007_jr_80183894.c	func_80183894	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(pv, 0x400, 0x4000) != 0) {	given s32
+src/ov_SC03_007/ov_SC03_007_jr_80183894.c	func_80183B58	func_80143970	1	Unkstruct_801202A0 *	func_80143970(s0);	given s32
+src/ov_SC03_007/ov_SC03_007_jr_80183894.c	func_80184AFC	func_8012BDBC	1	Unkstruct_801202A0 *	spd = (func_8012BDBC(a0, 0x500) != 0) << 2;	given s32
+src/ov_SC03_007/ov_SC03_007_jr_80183894.c	func_80184AFC	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x680) != 0) {	given s32
+src/ov_SC03_007/ov_SC03_007_jr_80183894.c	func_80184E8C	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x400, 0x10000) != 1) {	given s32
+src/ov_SC03_007/ov_SC03_007_jr_80183894.c	func_80184E8C	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x2C0, 0x31000) != 1) {	given s32
+src/ov_SC03_007/ov_SC03_007_jr_80183894.c	func_801850B4	func_8012BD3C	1	Unkstruct_801202A0 *	cc = (s16)func_8012BD3C(a0, 0x100, 0x9000);	given s32
+src/ov_SC03_007/ov_SC03_007_jr_80183894.c	func_801850B4	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x100, 0x9000) == one) {	given s32
+src/ov_SC03_011/ov_SC03_011_jr_8017C730.c	func_8017E65C	func_8012C51C	1	struct S8012C658 *	func_8012C51C(buf, a0);	given s16 *
+src/ov_SC03_011/ov_SC03_011_jr_80180B68.c	func_80180E4C	func_8012B6D4	2	HiLo32 *	r = func_8012B6D4((s16 *)&D_80126B5C, (s16 *)((s32)arg0 + 4));	given s16 *
+src/ov_SC03_011/ov_SC03_011_jr_80180B68.c	func_80180E4C	func_8012B6D4	1	HiLo32 *	r = func_8012B6D4((s16 *)&D_80126B5C, (s16 *)((s32)arg0 + 4));	given s16 *
+src/ov_SC03_012/ov_SC03_012_jr_8017AE2C.c	func_8017D8CC	func_8012C51C	1	struct S8012C658 *	((Unkstruct_801202A0 *)a0)->unk6C = func_8012C51C(buf, a0);	given s16 *
+src/ov_SC03_012/ov_SC03_012_jr_8017AE2C.c	func_8017D8CC	func_8012C51C	1	struct S8012C658 *	func_8012C51C(buf, a0);	given s16 *
+src/ov_SC03_013/ov_SC03_013_jr_8017FAA8.c	func_8017FE88	func_80143970	1	Unkstruct_801202A0 *	func_80143970(arg0);	given s32
+src/ov_SC03_014/ov_SC03_014_jr_801848E4.c	func_80185B44	func_80143970	1	Unkstruct_801202A0 *	func_80143970(a0);	given s32
+src/ov_SC03_014/ov_SC03_014_jr_801848E4.c	func_80188A80	func_80143970	1	Unkstruct_801202A0 *	((Unkstruct_801202A0 *)self)->unkCC.val = func_80143970(self);	given s32
+src/ov_SC03_014/ov_SC03_014_jr_801848E4.c	func_8018A224	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC03_023/ov_SC03_023_jr_8017AE2C.c	func_8017E614	func_80143970	1	Unkstruct_801202A0 *	func_80143970(a0);	given s32
+src/ov_SC03_024/ov_SC03_024_jr_8017DF84.c	func_80180748	-	-	void (*)()	func_80174684((void *)func_80180770);	given void *; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_024/ov_SC03_024_jr_8017DF84.c	func_801807AC	-	-	void (*)()	func_80174684((void *)func_80180860);	given void *; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_024/ov_SC03_024_jr_8017DF84.c	func_801809F8	-	-	void (*)()	func_80174684((void *)func_80180A20);	given void *; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_024/ov_SC03_024_jr_8017DF84.c	func_801821D4	func_80143970	1	Unkstruct_801202A0 *	*(s32 *)(self + 0xCC) = func_80143970(self);	given s32
+src/ov_SC03_024/ov_SC03_024_jr_80183BF8.c	func_80184700	func_80143970	1	Unkstruct_801202A0 *	func_80143970(arg0);	given s32
+src/ov_SC03_024/ov_SC03_024_jr_80183BF8.c	func_80184940	func_80143970	1	Unkstruct_801202A0 *	func_80143970(arg0);	given s32
+src/ov_SC03_028/ov_SC03_028_jr_80185C14.c	func_80186894	func_8012C51C	1	struct S8012C658 *	D_801EC450 = func_8012C51C(D_8018F870, (s32)a0);	given u8 *
+src/ov_SC03_028/ov_SC03_028_jr_80185C14.c	func_80188600	func_80143970	1	Unkstruct_801202A0 *	func_80143970(param_1);	given s32
+src/ov_SC03_028/ov_SC03_028_jr_80185C14.c	func_80188600	func_8012C51C	1	struct S8012C658 *	((Unkstruct_801202A0 *)param_1)->unkCC.val = func_8012C51C(D_8018F884, param_1);	given u8 *
+src/ov_SC03_028/ov_SC03_028_jr_80185C14.c	func_80188600	func_8012C51C	1	struct S8012C658 *	((Unkstruct_801202A0 *)param_1)->unkD0.val = func_8012C51C(D_8018F898, param_1);	given u8 *
+src/ov_SC03_028/ov_SC03_028_jr_80185C14.c	func_80188600	func_8012C51C	1	struct S8012C658 *	((Unkstruct_801202A0 *)param_1)->unkD0.w.unkD4.p = func_8012C51C(D_8018F8AC, param_1);	given u8 *
+src/ov_SC03_028/ov_SC03_028_jr_80185C14.c	func_80188600	func_8012C51C	1	struct S8012C658 *	((Unkstruct_801202A0 *)param_1)->unkD8.val = func_8012C51C(D_8018F8C0, param_1);	given u8 *
+src/ov_SC03_029/ov_SC03_029_jr_8017DC70.c	func_8017FCE0	func_80143970	1	Unkstruct_801202A0 *	func_80143970((s32)a0);	given int
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_801804A0	func_8012B6D4	2	HiLo32 *	r2 = func_8012B6D4((s16 *)s3, ent);	given s16 *
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_801804A0	func_8012B6D4	1	HiLo32 *	r2 = func_8012B6D4((s16 *)s3, ent);	given s16 *
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_80180B84	func_80143970	1	Unkstruct_801202A0 *	func_80143970((s32)a0);	given int
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_80180B84	func_8012B6D4	1	HiLo32 *	r2 = func_8012B6D4((s16 *)s3, ent);	given s16 *
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_80180B84	func_8012B6D4	2	HiLo32 *	r2 = func_8012B6D4((s16 *)s3, ent);	given s16 *
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_80180D3C	func_8012B6D4	2	HiLo32 *	func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(((Unkstruct_801202A0 *)arg0)->unkCC.val + 4));	given s16 *
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_80180D3C	func_8012B6D4	1	HiLo32 *	func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(((Unkstruct_801202A0 *)arg0)->unkCC.val + 4));	given s16 *
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_801810BC	func_8012B6D4	2	HiLo32 *	v0 = func_8012B6D4((s16 *)s2, (s16 *)s1);	given s16 *
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_801810BC	func_8012B6D4	1	HiLo32 *	v0 = func_8012B6D4((s16 *)s2, (s16 *)s1);	given s16 *
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_801810BC	func_8012BC60	1	HiLo32 *	if (func_8012BC60((VECTOR *)s2, (VECTOR *)s1) < 0x900) {	given VECTOR *
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_801810BC	func_8012BC60	2	HiLo32 *	if (func_8012BC60((VECTOR *)s2, (VECTOR *)s1) < 0x900) {	given VECTOR *
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_80181600	func_801817D8	2	u16 *	func_801817D8((u8 *)a0, (u8 *)&buffer);	given u8 *
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_80182E84	func_8012C044	1	Unkstruct_801202A0 *	v0 = func_8012C044((s32)s0);	given int
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_801841F8	func_8012BC60	1	HiLo32 *	if (func_8012BC60((VECTOR *)(a0 + 4), (VECTOR *)(p + 4)) < 0x1000) {	given VECTOR *
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_801841F8	func_8012BC60	2	HiLo32 *	if (func_8012BC60((VECTOR *)(a0 + 4), (VECTOR *)(p + 4)) < 0x1000) {	given VECTOR *
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_801841F8	func_8012B6D4	1	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4((s16 *)(a0 + 4), (s16 *)(p + 4)), 0x41);	given s16 *
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_801841F8	func_8012B6D4	2	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4((s16 *)(a0 + 4), (s16 *)(p + 4)), 0x41);	given s16 *
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_801844B0	func_8012BDBC	1	Unkstruct_801202A0 *	if (dist < 0x2001 || (dist <= 0x24000 && func_8012BDBC(obj, 0x400))) {	given s32
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	aF8018A224	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_80185BD8	func_8012C044	1	Unkstruct_801202A0 *	v0 = func_8012C044((s32)s0);	given int
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_80185C4C	func_80143970	1	Unkstruct_801202A0 *	func_80143970(s0);	given s32
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_801860C0	func_80187118	2	VECTOR *	if (func_80187118(obj, (s32)((u8 *)vz - 8)) & 0x2000) {	given int
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_801860C0	func_80187118	1	Unkstruct_801202A0 *	if (func_80187118(obj, (s32)((u8 *)vz - 8)) & 0x2000) {	given s32
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_801860C0	func_8012BDBC	1	Unkstruct_801202A0 *	if (!func_801870B8(obj) || !func_8012BDBC(obj, 0x400)) {	given s32
+src/ov_SC03_030/ov_SC03_030_jr_8017AE2C.c	func_8017E7D4	func_8017EB98	1	u16 *	func_8017EB98(&D_801DA588, var_s1);	given s32 *
+src/ov_SC03_030/ov_SC03_030_jr_8017AE2C.c	func_8017E7D4	func_8017EB98	1	u16 *	func_8017EB98(&D_801DA5E8, var_s1);	given s32 *
+src/ov_SC03_030/ov_SC03_030_jr_8017AE2C.c	func_8017E7D4	func_8017EB98	1	u16 *	func_8017EB98(&D_801DA648, var_s1);	given s32 *
+src/ov_SC03_030/ov_SC03_030_jr_8017AE2C.c	func_8017E7D4	func_8017EB98	1	u16 *	func_8017EB98(&D_801DA6A8, var_s1);	given s32 *
+src/ov_SC03_030/ov_SC03_030_jr_8017AE2C.c	func_8017E7D4	func_8017EB98	1	u16 *	func_8017EB98(&D_801DA708, var_s1);	given s32 *
+src/ov_SC03_030/ov_SC03_030_jr_8017AE2C.c	func_8017E7D4	func_8017EB98	1	u16 *	func_8017EB98(&D_801DA768, var_s1);	given s32 *
+src/ov_SC03_030/ov_SC03_030_jr_8017AE2C.c	func_8017E7D4	func_8017EB98	1	u16 *	func_8017EB98(&D_801DA7C8, var_s1);	given s32 *
+src/ov_SC03_030/ov_SC03_030_jr_8017AE2C.c	func_8017E7D4	func_8017EB98	1	u16 *	func_8017EB98(&D_801DA828, var_s1);	given s32 *
+src/ov_SC03_030/ov_SC03_030_jr_8017AE2C.c	func_8017E7D4	func_8017EB98	1	u16 *	func_8017EB98(&D_801DA888, var_s1);	given s32 *
+src/ov_SC03_030/ov_SC03_030_jr_8017AE2C.c	func_8017E7D4	func_8017EB98	1	u16 *	func_8017EB98(&D_801DA8E8, var_s1);	given s32 *
+src/ov_SC03_030/ov_SC03_030_jr_8017AE2C.c	func_8017E7D4	func_8017EB98	1	u16 *	func_8017EB98(&D_801DA948, var_s1);	given s32 *
+src/ov_SC03_030/ov_SC03_030_jr_8017AE2C.c	func_8017E7D4	func_8017EB98	1	u16 *	func_8017EB98(&D_801DA9A8, var_s1);	given s32 *
+src/ov_SC03_030/ov_SC03_030_jr_8017AE2C.c	func_8017E7D4	func_8017EB98	1	u16 *	func_8017EB98(&D_801DAA08, var_s1);	given s32 *
+src/ov_SC03_030/ov_SC03_030_jr_8017AE2C.c	func_8017E7D4	func_8017EB98	1	u16 *	func_8017EB98(&D_801DAA68, var_s1);	given s32 *
+src/ov_SC03_030/ov_SC03_030_jr_8017AE2C.c	func_8017E7D4	func_8017EB98	1	u16 *	func_8017EB98(&D_801DAAC8, var_s1);	given s32 *
+src/ov_SC03_030/ov_SC03_030_jr_8017AE2C.c	func_8017E7D4	func_8017EB98	1	u16 *	func_8017EB98(&D_801DAB28, var_s1);	given s32 *
+src/ov_SC03_031/ov_SC03_031_jr_8017DB5C.c	func_8018011C	func_8012C51C	1	struct S8012C658 *	func_8012C51C(D_801862FC, (s32)a0);	given u8 *
+src/ov_SC03_031/ov_SC03_031_jr_8017DB5C.c	func_8018011C	func_8012C51C	1	struct S8012C658 *	func_8012C51C(&D_80186310, (s32)a0);	given u8 (*)[]
+src/ov_SC03_031/ov_SC03_031_jr_8017DB5C.c	func_8018011C	func_8012C51C	1	struct S8012C658 *	func_8012C51C(&D_80186324, (s32)a0);	given u8 *
+src/ov_SC03_031/ov_SC03_031_jr_8017DB5C.c	func_8018011C	func_8012C51C	1	struct S8012C658 *	func_8012C51C(&D_80186338, (s32)a0);	given u8 *
+src/ov_SC03_031/ov_SC03_031_jr_8017DB5C.c	func_801811EC	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C((s32)a0, 0x200, 0x1000) != 0) {	given int
+src/ov_SC03_031/ov_SC03_031_jr_8017DB5C.c	func_801813F8	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(base, 0x400, 0x4000) == 0) {	given s32
+src/ov_SC03_031/ov_SC03_031_jr_8017DB5C.c	func_801815EC	func_8012C044	1	Unkstruct_801202A0 *	if (func_8012C044(arg0)) {	given s32
+src/ov_SC03_031/ov_SC03_031_jr_8017DB5C.c	func_80181A98	func_80143970	1	Unkstruct_801202A0 *	func_80143970((s32)a0);	given int
+src/ov_SC03_031/ov_SC03_031_jr_8017DB5C.c	aF8018A224	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC03_089/ov_SC03_089_jr_8017CA80.c	func_80182560	func_8012B6D4	2	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_089/ov_SC03_089_jr_8017CA80.c	func_80182560	func_8012B6D4	1	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_089/ov_SC03_089_jr_80185E50.c	func_80186074	func_8012BD3C	1	Unkstruct_801202A0 *	if (((Unkstruct_801202A0 *)a0)->unkFE.h == 0 && func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC03_089/ov_SC03_089_jr_80185E50.c	func_80186428	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_089/ov_SC03_089_jr_80185E50.c	func_80186668	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC03_089/ov_SC03_089_jr_80185E50.c	func_801868D0	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_090/ov_SC03_090_jr_8017CA80.c	func_8018223C	func_8012B6D4	1	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_090/ov_SC03_090_jr_8017CA80.c	func_8018223C	func_8012B6D4	2	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_090/ov_SC03_090_jr_8017CA80.c	func_80186944	func_8012BC60	2	HiLo32 *	func_8012BC60((VECTOR *)mover, (VECTOR *)&e->unk4.i.lo) < 0x1000) {	given VECTOR *
+src/ov_SC03_090/ov_SC03_090_jr_8017CA80.c	func_80186944	func_8012BC60	1	HiLo32 *	func_8012BC60((VECTOR *)mover, (VECTOR *)&e->unk4.i.lo) < 0x1000) {	given VECTOR *
+src/ov_SC03_090/ov_SC03_090_jr_8017CA80.c	func_80186944	func_8012B6D4	2	HiLo32 *	off = func_8012B0B4(func_8012B6D4(mover, (s16 *)&e->unk4.i.lo), 0x41);	given s16 *
+src/ov_SC03_090/ov_SC03_090_jr_8017CA80.c	func_80186944	func_8012B6D4	1	HiLo32 *	off = func_8012B0B4(func_8012B6D4(mover, (s16 *)&e->unk4.i.lo), 0x41);	given s16 *
+src/ov_SC03_090/ov_SC03_090_jr_8017CA80.c	func_80187240	func_8012B6D4	1	HiLo32 *	func_8012B6D4((s16 *)(param_1 + 4), (s16 *)(var_a2 + 2)),	given s16 *
+src/ov_SC03_090/ov_SC03_090_jr_8017CA80.c	func_80187240	func_8012B6D4	2	HiLo32 *	func_8012B6D4((s16 *)(param_1 + 4), (s16 *)(var_a2 + 2)),	given s16 *
+src/ov_SC03_090/ov_SC03_090_jr_80188274.c	func_80188498	func_8012BD3C	1	Unkstruct_801202A0 *	if (((Unkstruct_801202A0 *)a0)->unkFE.h == 0 && func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC03_090/ov_SC03_090_jr_80188274.c	func_8018884C	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_090/ov_SC03_090_jr_80188274.c	func_80188A8C	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC03_090/ov_SC03_090_jr_80188274.c	func_80188CF4	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_091/ov_SC03_091_jr_80182268.c	func_801830E4	func_8012B6D4	1	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_091/ov_SC03_091_jr_80182268.c	func_801830E4	func_8012B6D4	2	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_091/ov_SC03_091_jr_8018326C.c	func_801877EC	func_8012BC60	1	HiLo32 *	func_8012BC60((VECTOR *)mover, (VECTOR *)&e->unk4.i.lo) < 0x1000) {	given VECTOR *
+src/ov_SC03_091/ov_SC03_091_jr_8018326C.c	func_801877EC	func_8012BC60	2	HiLo32 *	func_8012BC60((VECTOR *)mover, (VECTOR *)&e->unk4.i.lo) < 0x1000) {	given VECTOR *
+src/ov_SC03_091/ov_SC03_091_jr_8018326C.c	func_801877EC	func_8012B6D4	2	HiLo32 *	off = func_8012B0B4(func_8012B6D4(mover, (s16 *)&e->unk4.i.lo), 0x41);	given s16 *
+src/ov_SC03_091/ov_SC03_091_jr_8018326C.c	func_801877EC	func_8012B6D4	1	HiLo32 *	off = func_8012B0B4(func_8012B6D4(mover, (s16 *)&e->unk4.i.lo), 0x41);	given s16 *
+src/ov_SC03_091/ov_SC03_091_jr_8018326C.c	func_80187EF8	-	-	struct S8012C658 *	func_8012C51C((void *)sp10, CAST_WIDTH(s32, s0, 0x24));	given void *; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_091/ov_SC03_091_jr_8018326C.c	func_801880E8	func_8012B6D4	2	HiLo32 *	RotMatrixY(func_8012B6D4((s16 *)(param_1 + 4), spt + 2), &m);	given s16 *
+src/ov_SC03_091/ov_SC03_091_jr_8018326C.c	func_801880E8	func_8012B6D4	1	HiLo32 *	RotMatrixY(func_8012B6D4((s16 *)(param_1 + 4), spt + 2), &m);	given s16 *
+src/ov_SC03_091/ov_SC03_091_jr_8018911C.c	func_80189340	func_8012BD3C	1	Unkstruct_801202A0 *	if (((Unkstruct_801202A0 *)a0)->unkFE.h == 0 && func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC03_091/ov_SC03_091_jr_8018911C.c	func_801896F4	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_091/ov_SC03_091_jr_8018911C.c	func_80189934	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC03_091/ov_SC03_091_jr_8018911C.c	func_80189B9C	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_092/ov_SC03_092_jr_8017FE88.c	func_8018074C	func_80013450	2	SVECTOR *	dist = func_80013450(param_1 + 4, (s16 *)sp10);	given s16 *
+src/ov_SC03_092/ov_SC03_092_jr_8017FE88.c	func_80180874	func_80013450	2	SVECTOR *	dist = func_80013450(param_1 + 4, (s16 *)sp10);	given s16 *
+src/ov_SC03_092/ov_SC03_092_jr_8017FE88.c	func_8018150C	func_8012B6D4	2	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_092/ov_SC03_092_jr_8017FE88.c	func_8018150C	func_8012B6D4	1	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_092/ov_SC03_092_jr_80181694.c	aF8018A224	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC03_092/ov_SC03_092_jr_80181694.c	aF801904E0	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC03_093/ov_SC03_093_jr_8017D898.c	func_8017FCEC	func_8012B6D4	2	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_093/ov_SC03_093_jr_8017D898.c	func_8017FCEC	func_8012B6D4	1	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_093/ov_SC03_093_jr_8017D898.c	func_80182208	func_8012B6D4	1	HiLo32 *	d = (func_8012B6D4((s16 *)&D_80126B5C, (s16 *)(a0 + 4)) -	given s16 *
+src/ov_SC03_093/ov_SC03_093_jr_8017D898.c	func_80182208	func_8012B6D4	2	HiLo32 *	d = (func_8012B6D4((s16 *)&D_80126B5C, (s16 *)(a0 + 4)) -	given s16 *
+src/ov_SC03_093/ov_SC03_093_jr_801825B8.c	func_801827DC	func_8012BD3C	1	Unkstruct_801202A0 *	if (((Unkstruct_801202A0 *)a0)->unkFE.h == 0 && func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC03_093/ov_SC03_093_jr_801825B8.c	func_80182B90	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_093/ov_SC03_093_jr_801825B8.c	func_80182DD0	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC03_093/ov_SC03_093_jr_801825B8.c	func_80183038	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_094/ov_SC03_094_jr_8017BEBC.c	func_8017EF34	func_8012B6D4	1	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_094/ov_SC03_094_jr_8017BEBC.c	func_8017EF34	func_8012B6D4	2	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_094/ov_SC03_094_jr_8017BEBC.c	func_801815C4	func_8012BC60	2	HiLo32 *	func_8012BC60((VECTOR *)mover, (VECTOR *)&e->unk4.i.lo) < 0x1000) {	given VECTOR *
+src/ov_SC03_094/ov_SC03_094_jr_8017BEBC.c	func_801815C4	func_8012BC60	1	HiLo32 *	func_8012BC60((VECTOR *)mover, (VECTOR *)&e->unk4.i.lo) < 0x1000) {	given VECTOR *
+src/ov_SC03_094/ov_SC03_094_jr_8017BEBC.c	func_801815C4	func_8012B6D4	1	HiLo32 *	off = func_8012B0B4(func_8012B6D4(mover, (s16 *)&e->unk4.i.lo), 0x41);	given s16 *
+src/ov_SC03_094/ov_SC03_094_jr_8017BEBC.c	func_801815C4	func_8012B6D4	2	HiLo32 *	off = func_8012B0B4(func_8012B6D4(mover, (s16 *)&e->unk4.i.lo), 0x41);	given s16 *
+src/ov_SC03_094/ov_SC03_094_jr_8017BEBC.c	func_80181EC0	func_8012B6D4	2	HiLo32 *	RotMatrixY(func_8012B6D4((s16 *)(a0 + 4), ptr + 2), &mat);	given s16 *
+src/ov_SC03_094/ov_SC03_094_jr_8017BEBC.c	func_80181EC0	func_8012B6D4	1	HiLo32 *	RotMatrixY(func_8012B6D4((s16 *)(a0 + 4), ptr + 2), &mat);	given s16 *
+src/ov_SC03_094/ov_SC03_094_jr_8017BEBC.c	func_80183C44	func_8012B6D4	2	HiLo32 *	d = (func_8012B6D4((s16 *)&D_80126B5C, (s16 *)(a0 + 4)) -	given s16 *
+src/ov_SC03_094/ov_SC03_094_jr_8017BEBC.c	func_80183C44	func_8012B6D4	1	HiLo32 *	d = (func_8012B6D4((s16 *)&D_80126B5C, (s16 *)(a0 + 4)) -	given s16 *
+src/ov_SC03_094/ov_SC03_094_jr_8018501C.c	func_80185240	func_8012BD3C	1	Unkstruct_801202A0 *	if (((Unkstruct_801202A0 *)a0)->unkFE.h == 0 && func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC03_094/ov_SC03_094_jr_8018501C.c	func_801855F4	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_094/ov_SC03_094_jr_8018501C.c	func_80185834	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC03_094/ov_SC03_094_jr_8018501C.c	func_80185A9C	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_095/ov_SC03_095_jr_8017BEBC.c	func_8017E2B4	func_8012B6D4	2	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_095/ov_SC03_095_jr_8017BEBC.c	func_8017E2B4	func_8012B6D4	1	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_095/ov_SC03_095_jr_8017BEBC.c	func_801807D0	func_8012B6D4	2	HiLo32 *	d = (func_8012B6D4((s16 *)&D_80126B5C, (s16 *)(a0 + 4)) -	given s16 *
+src/ov_SC03_095/ov_SC03_095_jr_8017BEBC.c	func_801807D0	func_8012B6D4	1	HiLo32 *	d = (func_8012B6D4((s16 *)&D_80126B5C, (s16 *)(a0 + 4)) -	given s16 *
+src/ov_SC03_096/ov_SC03_096_jr_8017BEBC.c	func_8017D6B8	func_8012B6D4	2	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_096/ov_SC03_096_jr_8017BEBC.c	func_8017D6B8	func_8012B6D4	1	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_096/ov_SC03_096_jr_8017BEBC.c	func_80180350	func_8012B6D4	1	HiLo32 *	d = (func_8012B6D4((s16 *)&D_80126B5C, (s16 *)(a0 + 4)) -	given s16 *
+src/ov_SC03_096/ov_SC03_096_jr_8017BEBC.c	func_80180350	func_8012B6D4	2	HiLo32 *	d = (func_8012B6D4((s16 *)&D_80126B5C, (s16 *)(a0 + 4)) -	given s16 *
+src/ov_SC03_097/ov_SC03_097_jr_8017D898.c	func_80182A14	func_8012B6D4	1	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_097/ov_SC03_097_jr_8017D898.c	func_80182A14	func_8012B6D4	2	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_097/ov_SC03_097_jr_80182B9C.c	func_80184F30	func_8012B6D4	2	HiLo32 *	d = (func_8012B6D4((s16 *)&D_80126B5C, (s16 *)(a0 + 4)) -	given s16 *
+src/ov_SC03_097/ov_SC03_097_jr_80182B9C.c	func_80184F30	func_8012B6D4	1	HiLo32 *	d = (func_8012B6D4((s16 *)&D_80126B5C, (s16 *)(a0 + 4)) -	given s16 *
+src/ov_SC03_097/ov_SC03_097_jr_801851B8.c	aF8018A224	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC03_098/ov_SC03_098_jr_8017D898.c	func_8017F73C	func_8012B6D4	1	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_098/ov_SC03_098_jr_8017D898.c	func_8017F73C	func_8012B6D4	2	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_098/ov_SC03_098_jr_8017D898.c	func_80181DCC	func_8012BC60	2	HiLo32 *	func_8012BC60((VECTOR *)mover, (VECTOR *)&e->unk4.i.lo) < 0x1000) {	given VECTOR *
+src/ov_SC03_098/ov_SC03_098_jr_8017D898.c	func_80181DCC	func_8012BC60	1	HiLo32 *	func_8012BC60((VECTOR *)mover, (VECTOR *)&e->unk4.i.lo) < 0x1000) {	given VECTOR *
+src/ov_SC03_098/ov_SC03_098_jr_8017D898.c	func_80181DCC	func_8012B6D4	1	HiLo32 *	off = func_8012B0B4(func_8012B6D4(mover, (s16 *)&e->unk4.i.lo), 0x41);	given s16 *
+src/ov_SC03_098/ov_SC03_098_jr_8017D898.c	func_80181DCC	func_8012B6D4	2	HiLo32 *	off = func_8012B0B4(func_8012B6D4(mover, (s16 *)&e->unk4.i.lo), 0x41);	given s16 *
+src/ov_SC03_098/ov_SC03_098_jr_8017D898.c	func_801824D8	-	-	struct S8012C658 *	func_8012C51C((void *)sp10, CAST_WIDTH(s32, s0, 0x24));	given void *; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_098/ov_SC03_098_jr_8017D898.c	func_801826C8	func_8012B6D4	1	HiLo32 *	RotMatrixY(func_8012B6D4((s16 *)(arg0 + 4), ptr + 2), &mat);	given s16 *
+src/ov_SC03_098/ov_SC03_098_jr_8017D898.c	func_801826C8	func_8012B6D4	2	HiLo32 *	RotMatrixY(func_8012B6D4((s16 *)(arg0 + 4), ptr + 2), &mat);	given s16 *
+src/ov_SC03_098/ov_SC03_098_jr_8017D898.c	func_80182C8C	func_8012BD3C	1	Unkstruct_801202A0 *	if (((Unkstruct_801202A0 *)a0)->unkFE.h == 0 && func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC03_098/ov_SC03_098_jr_8017D898.c	func_80183040	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_098/ov_SC03_098_jr_8017D898.c	func_80183280	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC03_098/ov_SC03_098_jr_8017D898.c	func_801834E8	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_099/ov_SC03_099_jr_8017BEBC.c	func_8017D54C	func_8017D688	1	u16 *	func_8017D688(D_8019808C, D_801BF19C * 6);	given s16 *
+src/ov_SC03_099/ov_SC03_099_jr_8017BEBC.c	func_8017D9A0	func_8012B6D4	1	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_099/ov_SC03_099_jr_8017BEBC.c	func_8017D9A0	func_8012B6D4	2	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_099/ov_SC03_099_jr_8017BEBC.c	func_801806D8	func_8012BD3C	1	Unkstruct_801202A0 *	if (((Unkstruct_801202A0 *)a0)->unkFE.h == 0 && func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC03_099/ov_SC03_099_jr_8017BEBC.c	func_80180A8C	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_099/ov_SC03_099_jr_8017BEBC.c	func_80180CCC	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC03_099/ov_SC03_099_jr_8017BEBC.c	func_80180F34	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_100/ov_SC03_100_jr_8017D898.c	func_8017EF78	func_8017F0B4	1	u16 *	func_8017F0B4(D_8019FB58, D_801C86A4 * 6);	given s16 *
+src/ov_SC03_100/ov_SC03_100_jr_8017D898.c	func_8017F3CC	func_8012B6D4	2	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_100/ov_SC03_100_jr_8017D898.c	func_8017F3CC	func_8012B6D4	1	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_100/ov_SC03_100_jr_8017D898.c	func_801813C4	func_8012BD3C	1	Unkstruct_801202A0 *	if (((Unkstruct_801202A0 *)a0)->unkFE.h == 0 && func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC03_100/ov_SC03_100_jr_8017D898.c	func_80181778	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_100/ov_SC03_100_jr_8017D898.c	func_801819B8	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC03_100/ov_SC03_100_jr_8017D898.c	func_80181C20	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_100/ov_SC03_100_jr_80183C10.c	aF8018A224	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC03_101/ov_SC03_101_jr_8017CA80.c	func_8017E35C	func_8017E498	1	u16 *	func_8017E498(D_80195FF4, D_8019DCEC * 6);	given s16 *
+src/ov_SC03_101/ov_SC03_101_jr_8017CA80.c	func_8017E7B0	func_8012B6D4	1	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_101/ov_SC03_101_jr_8017CA80.c	func_8017E7B0	func_8012B6D4	2	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_102/ov_SC03_102_jr_8017BEBC.c	func_80180810	func_80180964	1	u16 *	func_80180964(D_80197280, D_801B9964 * 6);	given s16 *
+src/ov_SC03_102/ov_SC03_102_jr_8017BEBC.c	func_80180810	func_80180964	1	u16 *	func_80180964(D_80197400, D_801B996C * 6);	given s16 *
+src/ov_SC03_102/ov_SC03_102_jr_8017BEBC.c	func_8018199C	func_8012B6D4	1	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_102/ov_SC03_102_jr_8017BEBC.c	func_8018199C	func_8012B6D4	2	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_102/ov_SC03_102_jr_8017BEBC.c	func_80183438	func_8012BD3C	1	Unkstruct_801202A0 *	if (((Unkstruct_801202A0 *)a0)->unkFE.h == 0 && func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC03_102/ov_SC03_102_jr_8017BEBC.c	func_801837EC	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_102/ov_SC03_102_jr_8017BEBC.c	func_80183A2C	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC03_102/ov_SC03_102_jr_8017BEBC.c	func_80183C94	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_103/ov_SC03_103_jr_8017C294.c	func_8017E780	func_8017D174	2	ModelBlob_8013C0F8 *	func_8017D174((s32)&engData_801A5878, (s32)&D_80197F1C,	given int
+src/ov_SC03_103/ov_SC03_103_jr_8017C294.c	func_8017E830	func_8017E8F4	1	u16 *	func_8017E8F4(D_80199260, CAST_SIGN(s16, (char *)a0, 0xDE) * 6);	given u8 *
+src/ov_SC03_103/ov_SC03_103_jr_8017C294.c	func_8017EC0C	func_8012B6D4	1	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_103/ov_SC03_103_jr_8017C294.c	func_8017EC0C	func_8012B6D4	2	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_103/ov_SC03_103_jr_8017C294.c	func_801813E8	func_8012BD3C	1	Unkstruct_801202A0 *	if (((Unkstruct_801202A0 *)a0)->unkFE.h == 0 && func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC03_103/ov_SC03_103_jr_8017C294.c	func_8018179C	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_103/ov_SC03_103_jr_8017C294.c	func_801819DC	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC03_103/ov_SC03_103_jr_8017C294.c	func_80181C44	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_104/ov_SC03_104_jr_80182038.c	func_801863B0	func_8012B6D4	1	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_104/ov_SC03_104_jr_80182038.c	func_801863B0	func_8012B6D4	2	HiLo32 *	ang = func_8012B6D4((s16 *)&p->unk4.i.lo, (s16 *)&e->unk4.i.lo);	given s16 *
+src/ov_SC03_104/ov_SC03_104_jr_80186538.c	func_80187E4C	func_8012BD3C	1	Unkstruct_801202A0 *	if (((Unkstruct_801202A0 *)a0)->unkFE.h == 0 && func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC03_104/ov_SC03_104_jr_80186538.c	func_80188200	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_104/ov_SC03_104_jr_80186538.c	func_80188440	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC03_104/ov_SC03_104_jr_80186538.c	func_801886A8	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_104/ov_SC03_104_jr_80189FE4.c	aF8018A224	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC03_105/ov_SC03_105_jr_8017C8D0.c	func_801806F8	func_80013478	2	SVECTOR *	if (func_80013478(s0 + 4, (s32)q) < 0x101) {	given int
+src/ov_SC03_105/ov_SC03_105_jr_8017C8D0.c	func_801806F8	func_80013478	1	HiLo32 *	if (func_80013478(s0 + 4, (s32)q) < 0x101) {	given int
+src/ov_SC03_105/ov_SC03_105_jr_801813BC.c	func_801818E8	func_80013478	2	SVECTOR *	if (func_80013478(s0 + 4, (s32)D_801BA594) < 0x101) {	given int
+src/ov_SC03_105/ov_SC03_105_jr_801813BC.c	func_801818E8	func_80013478	1	HiLo32 *	if (func_80013478(s0 + 4, (s32)D_801BA594) < 0x101) {	given int
+src/ov_SC03_105/ov_SC03_105_jr_8018624C.c	func_8018624C	func_8012C51C	1	struct S8012C658 *	tmp = func_8012C51C(D_8018EE54 + off, ent);	given u8 *
+src/ov_SC03_105/ov_SC03_105_jr_80186DDC.c	func_80188574	-	-	struct S8012C658 *	func_8012C51C((void *)p1, CAST_WIDTH(s32, s2, 0x64));	given void *; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_105/ov_SC03_105_jr_80186DDC.c	func_80189118	func_80189254	1	u16 *	func_80189254(D_801B6190, D_801BCA54 * 6);	given s16 *
+src/ov_SC03_107/ov_SC03_107_jr_801789AC.c	func_8017D92C	func_8012C044	1	Unkstruct_801202A0 *	v0 = func_8012C044(a0);	given s32
+src/ov_SC03_107/ov_SC03_107_jr_801789AC.c	func_8017D9B8	func_80143970	1	Unkstruct_801202A0 *	func_80143970(a0);	given s32
+src/ov_SC03_107/ov_SC03_107_jr_801789AC.c	func_8017DCA0	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(arg0, 0x400, 0x20000) == 1) {	given s32
+src/ov_SC03_107/ov_SC03_107_jr_801789AC.c	func_8017DD78	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(arg0, 0x400) == 1) {	given s32
+src/ov_SC03_107/ov_SC03_107_jr_801789AC.c	func_8017DEA0	func_8012BD3C	1	Unkstruct_801202A0 *	} else if (func_8012BD3C(a0, 0x400, 0x4000) == 0) {	given s32
+src/ov_SC03_107/ov_SC03_107_jr_801789AC.c	func_8017DFC8	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C((s32)a0, 0x400, 0x8000) == 0) {	given int
+src/ov_SC03_107/ov_SC03_107_jr_801789AC.c	func_8017EB70	func_8012B6D4	2	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(p + 4)), 0x61);	given s16 *
+src/ov_SC03_107/ov_SC03_107_jr_801789AC.c	func_8017EB70	func_8012B6D4	1	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(p + 4)), 0x61);	given s16 *
+src/ov_SC03_107/ov_SC03_107_jr_801789AC.c	func_8017FCF0	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_107/ov_SC03_107_jr_801789AC.c	func_8018087C	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC03_107/ov_SC03_107_jr_801789AC.c	func_80180A9C	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_107/ov_SC03_107_jr_801789AC.c	func_80181850	func_80143970	1	Unkstruct_801202A0 *	func_80143970(a0);	given s32
+src/ov_SC03_107/ov_SC03_107_jr_801789AC.c	func_80181AB8	func_8012B6D4	1	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(v + 4)),	given s16 *
+src/ov_SC03_107/ov_SC03_107_jr_801789AC.c	func_80181AB8	func_8012B6D4	2	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(v + 4)),	given s16 *
+src/ov_SC03_108/ov_SC03_108_jr_8017BEBC.c	func_8017F0B0	-	-	Unkstruct_801202A0 *	result = func_8012C044(s0);	given void *; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_108/ov_SC03_108_jr_8017BEBC.c	func_8017F2E8	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(param_1, 0x400, 0x24000) == 1) {	given s32
+src/ov_SC03_108/ov_SC03_108_jr_8017BEBC.c	func_8017F640	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(param_1, 0x400) == 0) {	given s32
+src/ov_SC03_109/ov_SC03_109_jr_8017C180.c	aF801904E0	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC03_110/ov_SC03_110_jr_8017D898.c	func_8017F2F8	-	-	u16 *	func_8017F3D4((void *)&D_8019BB90, off * 6);	given void *; request for implicit conversion from .. to .. {aka ..} not p
+src/ov_SC03_110/ov_SC03_110_jr_8017D898.c	func_8017F2F8	-	-	u16 *	func_8017F3D4((void *)&D_8019BC50, off * 6);	given void *; request for implicit conversion from .. to .. {aka ..} not p
+src/ov_SC03_110/ov_SC03_110_jr_8017D898.c	func_8017F43C	-	-	Unkstruct_801202A0 *	result = func_8012C044(s0);	given void *; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_110/ov_SC03_110_jr_8017D898.c	func_8017F674	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(param_1, 0x400, 0x24000) == 1) {	given s32
+src/ov_SC03_110/ov_SC03_110_jr_8017D898.c	func_8017F9CC	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(param_1, 0x400) == 0) {	given s32
+src/ov_SC03_111/ov_SC03_111_jr_8017EC58.c	func_80181344	func_80181470	1	u16 *	func_80181470(D_801B1114, temp);	given u8 *
+src/ov_SC03_111/ov_SC03_111_jr_8017EC58.c	func_80181344	func_80181470	1	u16 *	func_80181470(D_801B1174, temp);	given u8 *
+src/ov_SC03_111/ov_SC03_111_jr_8017EC58.c	func_80181344	func_80181470	1	u16 *	func_80181470(D_801B11D4, temp);	given u8 *
+src/ov_SC03_111/ov_SC03_111_jr_8017EC58.c	func_80181344	func_80181470	1	u16 *	func_80181470(D_801B1234, temp);	given u8 *
+src/ov_SC03_111/ov_SC03_111_jr_8017EC58.c	func_80181344	func_80181470	1	u16 *	func_80181470(D_801B1294, temp);	given u8 *
+src/ov_SC03_111/ov_SC03_111_jr_8017EC58.c	func_80181344	func_80181470	1	u16 *	func_80181470(D_801B12F4, temp);	given u8 *
+src/ov_SC03_111/ov_SC03_111_jr_8017EC58.c	func_80181344	func_80181470	1	u16 *	func_80181470(D_801B1354, temp);	given u8 *
+src/ov_SC03_111/ov_SC03_111_jr_8017EC58.c	func_80182A98	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_111/ov_SC03_111_jr_8017EC58.c	func_80183624	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC03_111/ov_SC03_111_jr_8017EC58.c	func_80183844	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_111/ov_SC03_111_jr_8017EC58.c	aF8018A224	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC03_112/ov_SC03_112_jr_8017C294.c	func_8017F314	func_8017D174	2	ModelBlob_8013C0F8 *	func_8017D174((s32)&engData_801A5878, (s32)&D_8019AA74, D_801ACE58, 0);	given int
+src/ov_SC03_112/ov_SC03_112_jr_8017C294.c	func_8017FAD0	func_80143970	1	Unkstruct_801202A0 *	func_80143970(param_1);	given s32
+src/ov_SC03_112/ov_SC03_112_jr_8017C294.c	func_8017FDB8	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(arg0, 0x400, 0x20000) == 1) {	given s32
+src/ov_SC03_112/ov_SC03_112_jr_8017C294.c	func_8017FE90	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(arg0, 0x400) == 1) {	given s32
+src/ov_SC03_112/ov_SC03_112_jr_8017C294.c	func_8017FFB8	func_8012BD3C	1	Unkstruct_801202A0 *	} else if (func_8012BD3C(a0, 0x400, 0x4000) == 0) {	given s32
+src/ov_SC03_112/ov_SC03_112_jr_8017C294.c	func_801800E0	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C((s32)a0, 0x400, 0x8000) == 0) {	given int
+src/ov_SC03_112/ov_SC03_112_jr_8017C294.c	func_80180C88	func_8012BC60	2	HiLo32 *	if (func_8012BC60((VECTOR *)self4, (VECTOR *)(p + 4)) < 0x2400) {	given VECTOR *
+src/ov_SC03_112/ov_SC03_112_jr_8017C294.c	func_80180C88	func_8012BC60	1	HiLo32 *	if (func_8012BC60((VECTOR *)self4, (VECTOR *)(p + 4)) < 0x2400) {	given VECTOR *
+src/ov_SC03_112/ov_SC03_112_jr_8017C294.c	func_80180C88	func_8012B6D4	1	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0x61);	given s16 *
+src/ov_SC03_112/ov_SC03_112_jr_8017C294.c	func_80180C88	func_8012B6D4	2	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0x61);	given s16 *
+src/ov_SC03_112/ov_SC03_112_jr_8017C294.c	func_80181054	-	-	Unkstruct_801202A0 *	result = func_8012C044(s0);	given void *; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_112/ov_SC03_112_jr_8017C294.c	func_8018128C	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(param_1, 0x400, 0x24000) == 1) {	given s32
+src/ov_SC03_112/ov_SC03_112_jr_8017C294.c	func_801815E4	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(param_1, 0x400) == 0) {	given s32
+src/ov_SC03_112/ov_SC03_112_jr_80182BF8.c	func_801839AC	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_112/ov_SC03_112_jr_80183AE0.c	func_80184538	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC03_112/ov_SC03_112_jr_80183AE0.c	func_80184758	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_113/ov_SC03_113_jr_8017C294.c	func_8017FB98	func_8017D174	2	ModelBlob_8013C0F8 *	func_8017D174((s32)&engData_801A5878, (s32)&D_801994F4, D_801A59F8, 0);	given int
+src/ov_SC03_113/ov_SC03_113_jr_8017C294.c	func_80181730	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_113/ov_SC03_113_jr_8017C294.c	func_801822BC	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC03_113/ov_SC03_113_jr_8017C294.c	func_801824DC	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_114/ov_SC03_114_jr_8017BEBC.c	func_8017DCC0	func_80017738	2	MATRIX *	func_80017738(&q, *(s32 *)((s32)arg0 + 0x20) + 0x34);	given int
+src/ov_SC03_114/ov_SC03_114_jr_8017BEBC.c	func_8017E170	-	-	Unkstruct_8011DB30 *	func_8017E270(a0);	given void *; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_115/ov_SC03_115_jr_8017BEBC.c	func_8017D058	-	-	void (*)()	func_80174684((void *)func_8017D09C);	given void *; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_115/ov_SC03_115_jr_8017BEBC.c	func_8017DA3C	func_8012C044	1	Unkstruct_801202A0 *	v0 = func_8012C044(a0);	given s32
+src/ov_SC03_115/ov_SC03_115_jr_8017BEBC.c	func_8017DDB0	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x400, 0x20000) == 1) {	given s32
+src/ov_SC03_115/ov_SC03_115_jr_8017BEBC.c	func_8017DE88	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x400) == 1) {	given s32
+src/ov_SC03_115/ov_SC03_115_jr_8017BEBC.c	func_8017DFB0	func_8012BD3C	1	Unkstruct_801202A0 *	} else if (func_8012BD3C(a0, 0x400, 0x4000) == 0) {	given s32
+src/ov_SC03_115/ov_SC03_115_jr_8017BEBC.c	func_8017E0D8	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C((s32)a0, 0x400, 0x8000) == 0) {	given int
+src/ov_SC03_115/ov_SC03_115_jr_8017BEBC.c	func_8017EC80	func_8012B6D4	1	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(p + 4)), 0x61);	given s16 *
+src/ov_SC03_115/ov_SC03_115_jr_8017BEBC.c	func_8017EC80	func_8012B6D4	2	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(p + 4)), 0x61);	given s16 *
+src/ov_SC03_117/ov_SC03_117_jr_8017E6EC.c	func_8018012C	func_8012EF34	1	SVECTOR *	if ((func_8012EF34((s32)&wpos, (s32)&spos) & ~0x1000) == 0) {	given int
+src/ov_SC03_117/ov_SC03_117_jr_80181C80.c	func_80182A34	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_117/ov_SC03_117_jr_80181C80.c	func_801835C0	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC03_117/ov_SC03_117_jr_80181C80.c	func_801837E0	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_117/ov_SC03_117_jr_80181C80.c	aF8018A224	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC03_118/ov_SC03_118_jr_8017FB84.c	func_8018226C	func_80143970	1	Unkstruct_801202A0 *	((Unkstruct_801202A0 *)self)->unkCC.val = func_80143970(self);	given s32
+src/ov_SC03_118/ov_SC03_118_jr_80183830.c	func_801844A8	func_8012C51C	1	struct S8012C658 *	v0 = func_8012C51C(D_8018EC18, (s32)param_1);	given u8 *
+src/ov_SC03_118/ov_SC03_118_jr_80183830.c	func_801844A8	func_8012C51C	1	struct S8012C658 *	v0 = func_8012C51C(&D_8018EC18[0x14], (s32)param_1);	given u8 *
+src/ov_SC03_118/ov_SC03_118_jr_801863CC.c	func_80187180	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_118/ov_SC03_118_jr_801863CC.c	func_80187D0C	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC03_118/ov_SC03_118_jr_801863CC.c	func_80187F2C	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC03_118/ov_SC03_118_jr_801863CC.c	func_80188C8C	-	-	Unkstruct_801202A0 *	func_80143970((void *)s0);	given void *; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_118/ov_SC03_118_jr_801863CC.c	aF8018A224	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC03_121/ov_SC03_121_jr_8017DF2C.c	func_8017DF2C	func_8012BDBC	1	Unkstruct_801202A0 *	if (t < 0x1001 && func_8012BDBC((s32)s0, 0x100) == 1) {	given int
+src/ov_SC03_121/ov_SC03_121_jr_8017E1D0.c	func_8017E710	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) != s2) {	given s32
+src/ov_SC03_121/ov_SC03_121_jr_8017E1D0.c	func_8017FB28	func_80143970	1	Unkstruct_801202A0 *	func_80143970(param_1);	given s32
+src/ov_SC03_121/ov_SC03_121_jr_8017E1D0.c	func_8017FF8C	func_80143970	1	Unkstruct_801202A0 *	func_80143970(param_1);	given s32
+src/ov_SC03_121/ov_SC03_121_jr_8017E1D0.c	func_80181908	func_80143970	1	Unkstruct_801202A0 *	func_80143970(param_1);	given s32
+src/ov_SC03_124/ov_SC03_124_jr_80181B44.c	func_80182E30	func_80013450	1	HiLo32 *	dist = func_80013450((s16 *)(p + 1), (s16 *)&D_801906E8);	given s16 *
+src/ov_SC03_124/ov_SC03_124_jr_80181B44.c	func_80182E30	func_80013450	2	SVECTOR *	dist = func_80013450((s16 *)(p + 1), (s16 *)&D_801906E8);	given s16 *
+src/ov_SC03_124/ov_SC03_124_jr_80185C98.c	func_80186ED8	guess_OpenTextWindowCenteredAt	2	DVECTOR *	D_801E235C = guess_OpenTextWindowCenteredAt(v, (s32)&D_801BCB58);	given int
+src/ov_SC03_124/ov_SC03_124_jr_80187010.c	func_80187010	guess_OpenTextWindowCenteredAt	2	DVECTOR *	D_801E235C = guess_OpenTextWindowCenteredAt(D_801E2358, (s32)&D_801BCB58);	given int
+src/ov_SC03_124/ov_SC03_124_jr_80187010.c	func_80187010	guess_OpenTextWindowCenteredAt	2	DVECTOR *	D_801E235C = guess_OpenTextWindowCenteredAt(D_801E2358, (s32)&D_801BCB58);	given int
+src/ov_SC03_124/ov_SC03_124_jr_80187010.c	func_80187814	guess_OpenTextWindowCenteredAt	2	DVECTOR *	D_801E235C = guess_OpenTextWindowCenteredAt(D_801E2358, (s32)&D_801BCB58);	given int
+src/ov_SC03_124/ov_SC03_124_jr_80187010.c	func_80187EA0	func_80137D08	1	int	ot = (s32 *)func_80137D08(guess_g_MenuPacketPtr, (int)&guess_g_FrontOrderingTables[guess_g_DoubleBufferIndex], 2);	given u32 *
+src/ov_SC03_124/ov_SC03_124_jr_80188544.c	func_8018A250	func_80143970	1	Unkstruct_801202A0 *	func_80143970(a0);	given s32
+src/ov_SC03_124/ov_SC03_124_jr_80188544.c	func_8018A4B8	func_8012B6D4	2	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(s1 + 4)), 0x60);	given s16 *
+src/ov_SC03_124/ov_SC03_124_jr_80188544.c	func_8018A4B8	func_8012B6D4	1	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(s1 + 4)), 0x60);	given s16 *
+src/ov_SC04_000/ov_SC04_000_jr_8017BEBC.c	func_80180418	func_80143970	1	Unkstruct_801202A0 *	func_80143970(a0);	given s32
+src/ov_SC04_000/ov_SC04_000_jr_8017BEBC.c	aF8018A224	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC04_000/ov_SC04_000_jr_801818E8.c	aF801904E0	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC04_002/ov_SC04_002_jr_8017BEBC.c	func_80181948	func_80143970	1	Unkstruct_801202A0 *	func_80143970(a0);	given s32
+src/ov_SC04_002/ov_SC04_002_jr_8017BEBC.c	func_80182EA0	func_80143970	1	Unkstruct_801202A0 *	func_80143970((s32)arg0);	given int
+src/ov_SC04_002/ov_SC04_002_jr_8017BEBC.c	func_80184724	func_8012C51C	1	struct S8012C658 *	func_8012C51C(&s, (s32)a0);	given struct <anonymous> *
+src/ov_SC04_002/ov_SC04_002_jr_8017BEBC.c	func_80184724	func_8012C51C	1	struct S8012C658 *	func_8012C51C(&s, (s32)a0);	given struct <anonymous> *
+src/ov_SC04_002/ov_SC04_002_jr_8017BEBC.c	func_80184724	func_8012C51C	1	struct S8012C658 *	func_8012C51C(&s, (s32)a0);	given struct <anonymous> *
+src/ov_SC04_002/ov_SC04_002_jr_8017BEBC.c	func_80184920	func_8012C044	1	Unkstruct_801202A0 *	if (func_8012C044((s32)s0)) {	given int
+src/ov_SC04_002/ov_SC04_002_jr_8017BEBC.c	func_80186638	func_8012B6D4	1	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0x31);	given s16 *
+src/ov_SC04_002/ov_SC04_002_jr_8017BEBC.c	func_80186638	func_8012B6D4	2	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0x31);	given s16 *
+src/ov_SC04_002/ov_SC04_002_jr_8017BEBC.c	func_801871EC	func_8012B6D4	1	HiLo32 *	v0 = func_8012B6D4((s16 *)((s32)((Unkstruct_801202A0 *)a0)->unk64 + 4), (s16 *)&D_80126B5C);	given s16 *
+src/ov_SC04_002/ov_SC04_002_jr_8017BEBC.c	func_801871EC	func_8012B6D4	2	HiLo32 *	v0 = func_8012B6D4((s16 *)((s32)((Unkstruct_801202A0 *)a0)->unk64 + 4), (s16 *)&D_80126B5C);	given s16 *
+src/ov_SC04_003/ov_SC04_003_jr_8017BEBC.c	func_801803D0	func_80143970	1	Unkstruct_801202A0 *	func_80143970((s32)param_1);	given int
+src/ov_SC04_003/ov_SC04_003_jr_8017BEBC.c	func_80181454	func_80181114	1	Unkstruct_801202A0 *	func_80181114(a0, ret);	given s32
+src/ov_SC04_003/ov_SC04_003_jr_8017BEBC.c	aF8018A224	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC04_004/ov_SC04_004_jr_8017AE2C.c	func_80180FF8	func_8012C51C	1	struct S8012C658 *	ret = func_8012C51C(pkt, param_1);	given s16 *
+src/ov_SC04_004/ov_SC04_004_jr_8017AE2C.c	func_8018142C	func_80143970	1	Unkstruct_801202A0 *	func_80143970((s32)arg0);	given int
+src/ov_SC04_004/ov_SC04_004_jr_8017AE2C.c	func_80182FF0	func_80143970	1	Unkstruct_801202A0 *	func_80143970(a0);	given s32
+src/ov_SC04_004/ov_SC04_004_jr_8017AE2C.c	func_8018359C	func_8012C51C	1	struct S8012C658 *	func_8012C51C(&s, (s32)a0);	given struct <anonymous> *
+src/ov_SC04_004/ov_SC04_004_jr_8017AE2C.c	func_8018359C	func_8012C51C	1	struct S8012C658 *	func_8012C51C(&s, (s32)a0);	given struct <anonymous> *
+src/ov_SC04_004/ov_SC04_004_jr_8017AE2C.c	func_8018359C	func_8012C51C	1	struct S8012C658 *	func_8012C51C(&s, (s32)a0);	given struct <anonymous> *
+src/ov_SC04_004/ov_SC04_004_jr_8017AE2C.c	func_80183798	func_8012C044	1	Unkstruct_801202A0 *	if (func_8012C044((s32)s0)) {	given int
+src/ov_SC04_005/ov_SC04_005_jr_8017BEBC.c	func_801822E4	func_80143970	1	Unkstruct_801202A0 *	func_80143970(a0);	given s32
+src/ov_SC04_005/ov_SC04_005_jr_8017BEBC.c	func_80182B7C	func_80143970	1	Unkstruct_801202A0 *	func_80143970(a0);	given s32
+src/ov_SC04_005/ov_SC04_005_jr_8017BEBC.c	aF8018A224	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC04_005/ov_SC04_005_jr_8017BEBC.c	func_80185A08	func_8012BC60	2	HiLo32 *	if (func_8012BC60((VECTOR *)self4, (VECTOR *)(p + 4)) < 0x900) {	given VECTOR *
+src/ov_SC04_005/ov_SC04_005_jr_8017BEBC.c	func_80185A08	func_8012BC60	1	HiLo32 *	if (func_8012BC60((VECTOR *)self4, (VECTOR *)(p + 4)) < 0x900) {	given VECTOR *
+src/ov_SC04_005/ov_SC04_005_jr_8017BEBC.c	func_80185A08	func_8012B6D4	2	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0x31);	given s16 *
+src/ov_SC04_005/ov_SC04_005_jr_8017BEBC.c	func_80185A08	func_8012B6D4	1	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0x31);	given s16 *
+src/ov_SC04_005/ov_SC04_005_jr_8017BEBC.c	func_801865BC	func_8012B6D4	1	HiLo32 *	v0 = func_8012B6D4((s16 *)((s32)((Unkstruct_801202A0 *)a0)->unk64 + 4), (s16 *)&D_80126B5C);	given s16 *
+src/ov_SC04_005/ov_SC04_005_jr_8017BEBC.c	func_801865BC	func_8012B6D4	2	HiLo32 *	v0 = func_8012B6D4((s16 *)((s32)((Unkstruct_801202A0 *)a0)->unk64 + 4), (s16 *)&D_80126B5C);	given s16 *
+src/ov_SC04_006/ov_SC04_006_jr_8017BEBC.c	aF8018A224	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC04_007/ov_SC04_007_jr_8017BEBC.c	func_8017FA90	func_8012C51C	1	struct S8012C658 *	func_8012C51C(&s, a0);	given struct <anonymous> *
+src/ov_SC04_007/ov_SC04_007_jr_8017BEBC.c	func_80182074	func_8012BC60	1	HiLo32 *	if (func_8012BC60((VECTOR *)self4, (VECTOR *)(p + 4)) < 0x900) {	given VECTOR *
+src/ov_SC04_007/ov_SC04_007_jr_8017BEBC.c	func_80182074	func_8012BC60	2	HiLo32 *	if (func_8012BC60((VECTOR *)self4, (VECTOR *)(p + 4)) < 0x900) {	given VECTOR *
+src/ov_SC04_007/ov_SC04_007_jr_8017BEBC.c	func_80182074	func_8012B6D4	1	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0x31);	given s16 *
+src/ov_SC04_007/ov_SC04_007_jr_8017BEBC.c	func_80182074	func_8012B6D4	2	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0x31);	given s16 *
+src/ov_SC04_007/ov_SC04_007_jr_8017BEBC.c	func_80182C28	func_8012B6D4	2	HiLo32 *	v0 = func_8012B6D4((s16 *)&((Unkstruct_801202A0 *)a0)->unk64->unk4, (s16 *)&D_80126B5C);	given s16 *
+src/ov_SC04_007/ov_SC04_007_jr_8017BEBC.c	func_80182C28	func_8012B6D4	1	HiLo32 *	v0 = func_8012B6D4((s16 *)&((Unkstruct_801202A0 *)a0)->unk64->unk4, (s16 *)&D_80126B5C);	given s16 *
+src/ov_SC04_007/ov_SC04_007_jr_8017BEBC.c	func_80183D40	func_80143970	1	Unkstruct_801202A0 *	func_80143970(a0);	given s32
+src/ov_SC04_007/ov_SC04_007_jr_8017BEBC.c	aF8018A224	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC04_009/ov_SC04_009_jr_8017BEBC.c	aF8018A224	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC04_009/ov_SC04_009_jr_8017BEBC.c	aF801904E0	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC04_011/ov_SC04_011_jr_8017D494.c	func_80183058	func_80143970	1	Unkstruct_801202A0 *	D_801EFD18 = func_80143970(s1);	given s32
+src/ov_SC04_011/ov_SC04_011_jr_8017D494.c	func_80183C74	func_8012B6D4	2	HiLo32 *	v = func_8012B6D4((s16 *)(a0 + 4), (s16 *)&D_80126B5C);	given s16 *
+src/ov_SC04_011/ov_SC04_011_jr_8017D494.c	func_80183C74	func_8012B6D4	1	HiLo32 *	v = func_8012B6D4((s16 *)(a0 + 4), (s16 *)&D_80126B5C);	given s16 *
+src/ov_SC04_011/ov_SC04_011_jr_8017D494.c	func_80185A30	func_8012B6D4	2	HiLo32 *	uVar3 = func_8012B6D4(iVar5 + 4, p58 + 2);	given s16 *
+src/ov_SC04_011/ov_SC04_011_jr_8017D494.c	func_80188E00	func_80143970	1	Unkstruct_801202A0 *	obj = func_80143970(a0);	given s32
+src/ov_SC04_011/ov_SC04_011_jr_8017D494.c	func_8018EEB0	-	-	Unkstruct_8011DB30 *	func_8018EFB0(a0);	given void *; request for implicit conversion from .. to .. not permitted 
+src/ov_SC04_015/ov_SC04_015_jr_8017AE2C.c	func_8017EE80	func_8012C51C	1	struct S8012C658 *	func_8012C51C(buf, a0);	given u16 *
+src/ov_SC04_015/ov_SC04_015_jr_801820DC.c	func_801837C4	func_80013450	1	HiLo32 *	dist = func_80013450((s16 *)(p + 1), (s16 *)&D_801C44EC);	given s16 *
+src/ov_SC04_015/ov_SC04_015_jr_801820DC.c	func_801837C4	func_80013450	2	SVECTOR *	dist = func_80013450((s16 *)(p + 1), (s16 *)&D_801C44EC);	given s16 *
+src/ov_SC04_016/ov_SC04_016_jr_8017F03C.c	func_8017F72C	-	-	Unkstruct_8011DB30 *	func_8017F82C(a0);	given void *; request for implicit conversion from .. to .. not permitted 
+src/ov_SC04_018/ov_SC04_018_jr_801878E8.c	func_801878E8	guess_OpenTextWindowCenteredAt	2	DVECTOR *	D_801E7704 = guess_OpenTextWindowCenteredAt(D_801E7700, (s32)&D_801B9410);	given int
+src/ov_SC04_018/ov_SC04_018_jr_801878E8.c	func_801878E8	guess_OpenTextWindowCenteredAt	2	DVECTOR *	D_801E7704 = guess_OpenTextWindowCenteredAt(D_801E7700, (s32)&D_801B9410);	given int
+src/ov_SC04_018/ov_SC04_018_jr_801878E8.c	func_801880EC	guess_OpenTextWindowCenteredAt	2	DVECTOR *	D_801E7704 = guess_OpenTextWindowCenteredAt(D_801E7700, (s32)&D_801B9410);	given int
+src/ov_SC04_018/ov_SC04_018_jr_80188E1C.c	func_8018AB78	func_80013450	1	HiLo32 *	dist = func_80013450((s16 *)(p + 1), (s16 *)&D_801E055C);	given s16 *
+src/ov_SC04_018/ov_SC04_018_jr_80188E1C.c	func_8018AB78	func_80013450	2	SVECTOR *	dist = func_80013450((s16 *)(p + 1), (s16 *)&D_801E055C);	given s16 *
+src/ov_SC05_001/ov_SC05_001_jr_8017BEBC.c	func_801817F8	func_80143970	1	Unkstruct_801202A0 *	func_80143970(param_1);	given s32
+src/ov_SC05_001/ov_SC05_001_jr_8017BEBC.c	func_80181AE0	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x400, 0x20000) == 1) {	given s32
+src/ov_SC05_001/ov_SC05_001_jr_8017BEBC.c	func_80181BB8	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x400) == 1) {	given s32
+src/ov_SC05_001/ov_SC05_001_jr_8017BEBC.c	func_80181CE0	func_8012BD3C	1	Unkstruct_801202A0 *	} else if (func_8012BD3C(a0, 0x400, 0x4000) == 0) {	given s32
+src/ov_SC05_001/ov_SC05_001_jr_8017BEBC.c	func_80181E08	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C((s32)a0, 0x400, 0x8000) == 0) {	given int
+src/ov_SC05_001/ov_SC05_001_jr_8017BEBC.c	func_801829B0	func_8012B6D4	1	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(p + 4)), 0x61);	given s16 *
+src/ov_SC05_001/ov_SC05_001_jr_8017BEBC.c	func_801829B0	func_8012B6D4	2	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(p + 4)), 0x61);	given s16 *
+src/ov_SC05_001/ov_SC05_001_jr_8017BEBC.c	func_80182D7C	-	-	Unkstruct_801202A0 *	result = func_8012C044(s0);	given void *; request for implicit conversion from .. to .. not permitted 
+src/ov_SC05_001/ov_SC05_001_jr_8017BEBC.c	func_80182FB4	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(param_1, 0x400, 0x24000) == 1) {	given s32
+src/ov_SC05_001/ov_SC05_001_jr_8017BEBC.c	func_8018330C	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(param_1, 0x400) == 0) {	given s32
+src/ov_SC05_001/ov_SC05_001_jr_80183508.c	aF8018A224	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC05_002/ov_SC05_002_jr_8017BEBC.c	aF8018A224	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC05_003/ov_SC05_003_jr_8017BEBC.c	func_8017E684	func_8017CD9C	2	ModelBlob_8013C0F8 *	func_8017CD9C((s32)&engData_801A5878, (s32)&D_8019B394, D_801AC958, 0);	given int
+src/ov_SC05_003/ov_SC05_003_jr_8017BEBC.c	func_8017E728	func_8012C044	1	Unkstruct_801202A0 *	s32 ret = func_8012C044(s0);	given s32
+src/ov_SC05_003/ov_SC05_003_jr_8017BEBC.c	func_8017E7D0	func_80143970	1	Unkstruct_801202A0 *	((Unkstruct_801202A0 *)param_1)->unkCC.val = func_80143970(param_1);	given s32
+src/ov_SC05_003/ov_SC05_003_jr_8017BEBC.c	func_8017E89C	func_80143970	1	Unkstruct_801202A0 *	CAST_ALIAS(s32, (s32)a0, 0xCC) = func_80143970((s32)a0);	given int
+src/ov_SC05_003/ov_SC05_003_jr_8017BEBC.c	func_8017FB9C	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(param_1, 0x400) == 0) {	given s32
+src/ov_SC05_003/ov_SC05_003_jr_8017BEBC.c	func_8017FF60	func_80013478	1	HiLo32 *	if (func_80013478(a0 + 4, ((Unkstruct_801202A0 *)a0)->unkCC.val) < 0x100) {	given int
+src/ov_SC05_003/ov_SC05_003_jr_8017BEBC.c	func_8017FF60	func_80013478	2	SVECTOR *	if (func_80013478(a0 + 4, ((Unkstruct_801202A0 *)a0)->unkCC.val) < 0x100) {	given s32
+src/ov_SC05_004/ov_SC05_004_jr_8017F210.c	func_8017FFC4	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC05_004/ov_SC05_004_jr_8017F210.c	func_80180B50	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x200, 0x40000) == 1) {	given s32
+src/ov_SC05_004/ov_SC05_004_jr_8017F210.c	func_80180D70	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 1) {	given s32
+src/ov_SC05_005/ov_SC05_005_jr_8017D898.c	func_8017FCA4	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(param_1, 0x400) == 0) {	given s32
+src/ov_SC05_005/ov_SC05_005_jr_8017D898.c	func_80180068	func_80013478	1	HiLo32 *	if (func_80013478(a0 + 4, ((Unkstruct_801202A0 *)a0)->unkCC.val) < 0x100) {	given int
+src/ov_SC05_005/ov_SC05_005_jr_8017D898.c	func_80180068	func_80013478	2	SVECTOR *	if (func_80013478(a0 + 4, ((Unkstruct_801202A0 *)a0)->unkCC.val) < 0x100) {	given s32
+src/ov_SC05_007/ov_SC05_007_jr_8017BEBC.c	func_8017DFEC	func_8012C044	1	Unkstruct_801202A0 *	v0 = func_8012C044(a0);	given s32
+src/ov_SC05_007/ov_SC05_007_jr_8017BEBC.c	func_8017E360	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(a0, 0x400, 0x20000) == 1) {	given s32
+src/ov_SC05_007/ov_SC05_007_jr_8017BEBC.c	func_8017E438	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x400) == 1) {	given s32
+src/ov_SC05_007/ov_SC05_007_jr_8017BEBC.c	func_8017E560	func_8012BD3C	1	Unkstruct_801202A0 *	} else if (func_8012BD3C(a0, 0x400, 0x4000) == 0) {	given s32
+src/ov_SC05_007/ov_SC05_007_jr_8017BEBC.c	func_8017E688	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C((s32)a0, 0x400, 0x8000) == 0) {	given int
+src/ov_SC05_007/ov_SC05_007_jr_8017BEBC.c	func_8017F230	func_8012B6D4	1	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(p + 4)), 0x61);	given s16 *
+src/ov_SC05_007/ov_SC05_007_jr_8017BEBC.c	func_8017F230	func_8012B6D4	2	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4((s16 *)(arg0 + 4), (s16 *)(p + 4)), 0x61);	given s16 *
+src/ov_SC05_009/ov_SC05_009_jr_8017BEBC.c	aF801904E0	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC05_017/ov_SC05_017_jr_80186270.c	func_801874B0	guess_OpenTextWindowCenteredAt	2	DVECTOR *	D_801ED564 = guess_OpenTextWindowCenteredAt(v, (s32)D_801B93CC);	given int
+src/ov_SC05_017/ov_SC05_017_jr_801875E8.c	func_801875E8	guess_OpenTextWindowCenteredAt	2	DVECTOR *	D_801ED564 = guess_OpenTextWindowCenteredAt(D_801ED560, (s32)&D_801B93CC);	given int
+src/ov_SC05_017/ov_SC05_017_jr_801875E8.c	func_801875E8	guess_OpenTextWindowCenteredAt	2	DVECTOR *	D_801ED564 = guess_OpenTextWindowCenteredAt(D_801ED560, (s32)&D_801B93CC);	given int
+src/ov_SC05_017/ov_SC05_017_jr_801875E8.c	func_80187DEC	guess_OpenTextWindowCenteredAt	2	DVECTOR *	D_801ED564 = guess_OpenTextWindowCenteredAt(D_801ED560, (s32)&D_801B93CC);	given int
+src/ov_SC05_017/ov_SC05_017_jr_80188B1C.c	func_8018A878	func_80013450	2	SVECTOR *	dist = func_80013450((s16 *)(p + 1), (s16 *)&D_801E681C);	given s16 *
+src/ov_SC05_017/ov_SC05_017_jr_80188B1C.c	func_8018A878	func_80013450	1	HiLo32 *	dist = func_80013450((s16 *)(p + 1), (s16 *)&D_801E681C);	given s16 *
+src/ov_SC06_000/ov_SC06_000_jr_8017AE2C.c	func_80181F78	func_80182828	1	u16 *	func_80182828(D_801A9528, D_801AE6F8 * 6);	given u8 *
+src/ov_SC06_000/ov_SC06_000_jr_8017AE2C.c	func_801879B8	-	-	Unkstruct_8011DB30 *	func_80187AB8(a0);	given void *; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_006/ov_SC06_006_jr_8017DB90.c	func_801814DC	-	-	Unkstruct_8011DB30 *	func_801815DC(a0);	given void *; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_008/ov_SC06_008_jr_8017C294.c	func_8017DBB0	func_8012B6D4	2	HiLo32 *	x = func_8012B6D4((s16 *)(param_1 + 4), (s16 *)&D_80126B5C);	given s16 *
+src/ov_SC06_008/ov_SC06_008_jr_8017C294.c	func_8017DBB0	func_8012B6D4	1	HiLo32 *	x = func_8012B6D4((s16 *)(param_1 + 4), (s16 *)&D_80126B5C);	given s16 *
+src/ov_SC06_008/ov_SC06_008_jr_8017C294.c	func_8017DFEC	func_8017E140	1	u16 *	func_8017E140(D_8019A568, D_801A9FF4 * 6);	given s16 *
+src/ov_SC06_008/ov_SC06_008_jr_8017C294.c	func_8017DFEC	func_8017E140	1	u16 *	func_8017E140(D_8019A61C, D_801A9FFC * 6);	given s16 *
+src/ov_SC06_008/ov_SC06_008_jr_8017C294.c	func_8017E62C	func_8012EF70	2	SVECTOR *	func_8012EF70((SVECTOR *)buf, (Vec3s *)buf);	given Vec3s *
+src/ov_SC06_008/ov_SC06_008_jr_8017C294.c	func_8017F9FC	func_8012C044	1	Unkstruct_801202A0 *	if (func_8012C044(a0) == 0)	given s32
+src/ov_SC06_008/ov_SC06_008_jr_8017C294.c	func_80181220	func_80143970	1	Unkstruct_801202A0 *	func_80143970(param_1);	given int
+src/ov_SC06_008/ov_SC06_008_jr_8017C294.c	func_80181EE0	func_8012C044	1	Unkstruct_801202A0 *	if (((Unkstruct_801202A0 *)a0)->unk70 == 0 && func_8012C044(a0) != 0) {	given s32
+src/ov_SC06_008/ov_SC06_008_jr_8017C294.c	aF801904E0	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC06_008/ov_SC06_008_jr_8017C294.c	aF8018A224	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC06_010/ov_SC06_010_jr_8017A4AC.c	func_80181EB0	func_8012C044	1	Unkstruct_801202A0 *	if (func_8012C044(a0) == 0)	given s32
+src/ov_SC06_010/ov_SC06_010_jr_8017A4AC.c	func_801836D4	func_80143970	1	Unkstruct_801202A0 *	func_80143970(param_1);	given int
+src/ov_SC06_010/ov_SC06_010_jr_8017A4AC.c	func_80184394	func_8012C044	1	Unkstruct_801202A0 *	if (((Unkstruct_801202A0 *)a0)->unk70 == 0 && func_8012C044(a0) != 0) {	given s32
+src/ov_SC06_010/ov_SC06_010_jr_8017A4AC.c	aF8018A224	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC06_011/ov_SC06_011_jr_8017EEEC.c	func_8017FAB4	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(s0, 0x200, 0x1000) != 0) {	given s32
+src/ov_SC06_011/ov_SC06_011_jr_8017EEEC.c	func_8017FCC0	func_8012BD3C	1	Unkstruct_801202A0 *	if (func_8012BD3C(base, 0x400, 0x4000) == 0) {	given s32
+src/ov_SC06_011/ov_SC06_011_jr_8017EEEC.c	func_8017FEB4	func_8012C044	1	Unkstruct_801202A0 *	if (func_8012C044(arg0) == 0)	given s32
+src/ov_SC06_011/ov_SC06_011_jr_8017EEEC.c	func_80180360	func_80143970	1	Unkstruct_801202A0 *	func_80143970((s32)a0);	given int
+src/ov_SC06_018/ov_SC06_018_jr_8017C24C.c	func_8017F808	func_8012C044	1	Unkstruct_801202A0 *	if (func_8012C044(a0) == 0)	given s32
+src/ov_SC06_018/ov_SC06_018_jr_8017C24C.c	func_8018102C	func_80143970	1	Unkstruct_801202A0 *	func_80143970(param_1);	given int
+src/ov_SC06_018/ov_SC06_018_jr_8017C24C.c	func_80181CEC	func_8012C044	1	Unkstruct_801202A0 *	if (((Unkstruct_801202A0 *)a0)->unk70 == 0 && func_8012C044(a0) != 0) {	given s32
+src/ov_SC06_018/ov_SC06_018_jr_8017C24C.c	func_80183DA4	func_8012BDBC	1	Unkstruct_801202A0 *	r = func_8012BDBC(p, 0x300);	given s32
+src/ov_SC06_018/ov_SC06_018_jr_8017C24C.c	func_80183F50	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(p, 0x300) == 0) {	given s32
+src/ov_SC06_018/ov_SC06_018_jr_8017C24C.c	func_80183F50	func_8012BDBC	1	Unkstruct_801202A0 *	e = func_8012BDBC(p, 0x100);	given s32
+src/ov_SC06_018/ov_SC06_018_jr_8017C24C.c	func_8018410C	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(p, 0x300) != 0) {	given s32
+src/ov_SC06_018/ov_SC06_018_jr_8017C24C.c	func_801841E0	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(p, 0x300) == 0) {	given s32
+src/ov_SC06_018/ov_SC06_018_jr_8017C24C.c	func_8018457C	func_8012B6D4	2	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_018/ov_SC06_018_jr_8017C24C.c	func_8018457C	func_8012B6D4	1	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_018/ov_SC06_018_jr_8017C24C.c	func_80184844	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(p, 0x200) != 0) {	given s32
+src/ov_SC06_018/ov_SC06_018_jr_8017C24C.c	func_801850F4	func_8012B6D4	2	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_018/ov_SC06_018_jr_8017C24C.c	func_801850F4	func_8012B6D4	1	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_018/ov_SC06_018_jr_8017C24C.c	func_801857CC	func_8012B6D4	1	HiLo32 *	uVar4 = func_8012B6D4((s16 *)(param_1 + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_018/ov_SC06_018_jr_8017C24C.c	func_801857CC	func_8012B6D4	2	HiLo32 *	uVar4 = func_8012B6D4((s16 *)(param_1 + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_018/ov_SC06_018_jr_8017C24C.c	func_8018598C	func_80013478	1	HiLo32 *	if (func_80013478(param_1 + 4, (s32)psVar7) < 0x400) {	given int
+src/ov_SC06_018/ov_SC06_018_jr_8017C24C.c	func_8018598C	func_80013478	2	SVECTOR *	if (func_80013478(param_1 + 4, (s32)psVar7) < 0x400) {	given int
+src/ov_SC06_018/ov_SC06_018_jr_8017C24C.c	func_80185C2C	func_8012B6D4	2	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s0 + 4));	given s16 *
+src/ov_SC06_018/ov_SC06_018_jr_8017C24C.c	func_80185C2C	func_8012B6D4	1	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s0 + 4));	given s16 *
+src/ov_SC06_018/ov_SC06_018_jr_80186270.c	func_80187320	func_8012B6D4	1	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0xA1);	given s16 *
+src/ov_SC06_018/ov_SC06_018_jr_80186270.c	func_80187320	func_8012B6D4	2	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0xA1);	given s16 *
+src/ov_SC06_018/ov_SC06_018_jr_80187AEC.c	func_801893CC	func_8012B6D4	2	HiLo32 *	d = (func_8012B6D4((s16 *)&D_80126B5C, (s16 *)(a0 + 4)) -	given s16 *
+src/ov_SC06_018/ov_SC06_018_jr_80187AEC.c	func_801893CC	func_8012B6D4	1	HiLo32 *	d = (func_8012B6D4((s16 *)&D_80126B5C, (s16 *)(a0 + 4)) -	given s16 *
+src/ov_SC06_018/ov_SC06_018_jr_80187AEC.c	func_8018CB88	-	-	Unkstruct_8011DB30 *	func_8018CC88(a0);	given void *; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_020/ov_SC06_020_jr_8017C24C.c	func_8017DF14	func_8012BDBC	1	Unkstruct_801202A0 *	r = func_8012BDBC(p, 0x300);	given s32
+src/ov_SC06_020/ov_SC06_020_jr_8017C24C.c	func_8017E0C0	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(p, 0x300) == 0) {	given s32
+src/ov_SC06_020/ov_SC06_020_jr_8017C24C.c	func_8017E0C0	func_8012BDBC	1	Unkstruct_801202A0 *	e = func_8012BDBC(p, 0x100);	given s32
+src/ov_SC06_020/ov_SC06_020_jr_8017C24C.c	func_8017E27C	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(p, 0x300) != 0) {	given s32
+src/ov_SC06_020/ov_SC06_020_jr_8017C24C.c	func_8017E350	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(p, 0x300) == 0) {	given s32
+src/ov_SC06_020/ov_SC06_020_jr_8017C24C.c	func_8017E6EC	func_8012B6D4	2	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_020/ov_SC06_020_jr_8017C24C.c	func_8017E6EC	func_8012B6D4	1	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_020/ov_SC06_020_jr_8017C24C.c	func_8017E9B4	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(p, 0x200) != 0) {	given s32
+src/ov_SC06_020/ov_SC06_020_jr_8017C24C.c	func_8017F264	func_8012B6D4	2	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_020/ov_SC06_020_jr_8017C24C.c	func_8017F264	func_8012B6D4	1	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_020/ov_SC06_020_jr_8017C24C.c	func_8017F93C	func_8012B6D4	1	HiLo32 *	uVar4 = func_8012B6D4((s16 *)(param_1 + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_020/ov_SC06_020_jr_8017C24C.c	func_8017F93C	func_8012B6D4	2	HiLo32 *	uVar4 = func_8012B6D4((s16 *)(param_1 + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_020/ov_SC06_020_jr_8017C24C.c	func_8017FAFC	func_80013478	2	SVECTOR *	if (func_80013478(param_1 + 4, (s32)psVar7) < 0x400) {	given int
+src/ov_SC06_020/ov_SC06_020_jr_8017C24C.c	func_8017FAFC	func_80013478	1	HiLo32 *	if (func_80013478(param_1 + 4, (s32)psVar7) < 0x400) {	given int
+src/ov_SC06_020/ov_SC06_020_jr_8017C24C.c	func_8017FD9C	func_8012B6D4	2	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s0 + 4));	given s16 *
+src/ov_SC06_020/ov_SC06_020_jr_8017C24C.c	func_8017FD9C	func_8012B6D4	1	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s0 + 4));	given s16 *
+src/ov_SC06_020/ov_SC06_020_jr_80180B04.c	func_80181490	func_8012B6D4	1	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0xA1);	given s16 *
+src/ov_SC06_020/ov_SC06_020_jr_80180B04.c	func_80181490	func_8012B6D4	2	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0xA1);	given s16 *
+src/ov_SC06_020/ov_SC06_020_jr_80180B04.c	func_8018353C	func_8012B6D4	2	HiLo32 *	d = (func_8012B6D4((s16 *)&D_80126B5C, (s16 *)(a0 + 4)) -	given s16 *
+src/ov_SC06_020/ov_SC06_020_jr_80180B04.c	func_8018353C	func_8012B6D4	1	HiLo32 *	d = (func_8012B6D4((s16 *)&D_80126B5C, (s16 *)(a0 + 4)) -	given s16 *
+src/ov_SC06_020/ov_SC06_020_jr_80180B04.c	aF8018A224	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC06_022/ov_SC06_022_jr_80180CD0.c	func_80181E38	func_8012BDBC	1	Unkstruct_801202A0 *	r = func_8012BDBC(p, 0x300);	given s32
+src/ov_SC06_022/ov_SC06_022_jr_80180CD0.c	func_80181FE4	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(p, 0x300) == 0) {	given s32
+src/ov_SC06_022/ov_SC06_022_jr_80180CD0.c	func_80181FE4	func_8012BDBC	1	Unkstruct_801202A0 *	e = func_8012BDBC(p, 0x100);	given s32
+src/ov_SC06_022/ov_SC06_022_jr_80180CD0.c	func_801821A0	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(p, 0x300) != 0) {	given s32
+src/ov_SC06_022/ov_SC06_022_jr_80180CD0.c	func_80182274	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(p, 0x300) == 0) {	given s32
+src/ov_SC06_022/ov_SC06_022_jr_80180CD0.c	func_80182610	func_8012B6D4	2	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_022/ov_SC06_022_jr_80180CD0.c	func_80182610	func_8012B6D4	1	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_022/ov_SC06_022_jr_80180CD0.c	func_801828D8	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(p, 0x200) != 0) {	given s32
+src/ov_SC06_022/ov_SC06_022_jr_80182D08.c	func_80183188	func_8012B6D4	1	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_022/ov_SC06_022_jr_80182D08.c	func_80183188	func_8012B6D4	2	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_022/ov_SC06_022_jr_80182D08.c	func_80183860	func_8012B6D4	1	HiLo32 *	uVar4 = func_8012B6D4((s16 *)(param_1 + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_022/ov_SC06_022_jr_80182D08.c	func_80183860	func_8012B6D4	2	HiLo32 *	uVar4 = func_8012B6D4((s16 *)(param_1 + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_022/ov_SC06_022_jr_80182D08.c	func_80183A20	func_80013478	2	SVECTOR *	if (func_80013478(param_1 + 4, (s32)psVar7) < 0x400) {	given int
+src/ov_SC06_022/ov_SC06_022_jr_80182D08.c	func_80183A20	func_80013478	1	HiLo32 *	if (func_80013478(param_1 + 4, (s32)psVar7) < 0x400) {	given int
+src/ov_SC06_022/ov_SC06_022_jr_80182D08.c	func_80183CC0	func_8012B6D4	1	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s0 + 4));	given s16 *
+src/ov_SC06_022/ov_SC06_022_jr_80182D08.c	func_80183CC0	func_8012B6D4	2	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s0 + 4));	given s16 *
+src/ov_SC06_022/ov_SC06_022_jr_80184A28.c	func_801853B4	func_8012B6D4	2	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0xA1);	given s16 *
+src/ov_SC06_022/ov_SC06_022_jr_80184A28.c	func_801853B4	func_8012B6D4	1	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0xA1);	given s16 *
+src/ov_SC06_022/ov_SC06_022_jr_80184A28.c	func_80187460	func_8012B6D4	1	HiLo32 *	d = (func_8012B6D4((s16 *)&D_80126B5C, (s16 *)(a0 + 4)) -	given s16 *
+src/ov_SC06_022/ov_SC06_022_jr_80184A28.c	func_80187460	func_8012B6D4	2	HiLo32 *	d = (func_8012B6D4((s16 *)&D_80126B5C, (s16 *)(a0 + 4)) -	given s16 *
+src/ov_SC06_022/ov_SC06_022_jr_80184A28.c	func_80188EDC	func_80143970	1	Unkstruct_801202A0 *	func_80143970(param_1);	given int
+src/ov_SC06_022/ov_SC06_022_jr_80184A28.c	func_80189B9C	func_8012C044	1	Unkstruct_801202A0 *	if (((Unkstruct_801202A0 *)a0)->unk70 == 0 && func_8012C044(a0) != 0) {	given s32
+src/ov_SC06_022/ov_SC06_022_jr_80184A28.c	func_8018C664	func_8012C044	1	Unkstruct_801202A0 *	if (func_8012C044(a0) == 0)	given s32
+src/ov_SC06_024/ov_SC06_024_jr_8017BEBC.c	func_8017D804	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(a0, 0x200) == 0) {	given s32
+src/ov_SC06_024/ov_SC06_024_jr_8017BEBC.c	func_8017DBFC	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(s0, 0x100) != 0) {	given s32
+src/ov_SC06_024/ov_SC06_024_jr_8017BEBC.c	func_8017E1F0	func_8012C51C	1	struct S8012C658 *	func_8012C51C(&frm.ax, s1);	given s16 *
+src/ov_SC06_024/ov_SC06_024_jr_80183B3C.c	func_80184310	func_8012BDBC	1	Unkstruct_801202A0 *	r = func_8012BDBC(p, 0x300);	given s32
+src/ov_SC06_024/ov_SC06_024_jr_80183B3C.c	func_801844BC	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(p, 0x300) == 0) {	given s32
+src/ov_SC06_024/ov_SC06_024_jr_80183B3C.c	func_801844BC	func_8012BDBC	1	Unkstruct_801202A0 *	e = func_8012BDBC(p, 0x100);	given s32
+src/ov_SC06_024/ov_SC06_024_jr_80183B3C.c	func_80184678	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(p, 0x300) != 0) {	given s32
+src/ov_SC06_024/ov_SC06_024_jr_80183B3C.c	func_8018474C	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(p, 0x300) == 0) {	given s32
+src/ov_SC06_024/ov_SC06_024_jr_80183B3C.c	func_80184AE8	func_8012B6D4	2	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_024/ov_SC06_024_jr_80183B3C.c	func_80184AE8	func_8012B6D4	1	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_024/ov_SC06_024_jr_80183B3C.c	func_80184DB0	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(p, 0x200) != 0) {	given s32
+src/ov_SC06_024/ov_SC06_024_jr_801851E0.c	func_80185660	func_8012B6D4	1	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_024/ov_SC06_024_jr_801851E0.c	func_80185660	func_8012B6D4	2	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_024/ov_SC06_024_jr_801851E0.c	func_80185D38	func_8012B6D4	2	HiLo32 *	uVar4 = func_8012B6D4((s16 *)(param_1 + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_024/ov_SC06_024_jr_801851E0.c	func_80185D38	func_8012B6D4	1	HiLo32 *	uVar4 = func_8012B6D4((s16 *)(param_1 + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_024/ov_SC06_024_jr_801851E0.c	func_80185EF8	func_80013478	1	HiLo32 *	if (func_80013478(param_1 + 4, (s32)psVar7) < 0x400) {	given int
+src/ov_SC06_024/ov_SC06_024_jr_801851E0.c	func_80185EF8	func_80013478	2	SVECTOR *	if (func_80013478(param_1 + 4, (s32)psVar7) < 0x400) {	given int
+src/ov_SC06_024/ov_SC06_024_jr_801851E0.c	func_80186198	func_8012B6D4	1	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s0 + 4));	given s16 *
+src/ov_SC06_024/ov_SC06_024_jr_801851E0.c	func_80186198	func_8012B6D4	2	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s0 + 4));	given s16 *
+src/ov_SC06_024/ov_SC06_024_jr_80186F00.c	func_8018788C	func_8012B6D4	1	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0xA1);	given s16 *
+src/ov_SC06_024/ov_SC06_024_jr_80186F00.c	func_8018788C	func_8012B6D4	2	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0xA1);	given s16 *
+src/ov_SC06_024/ov_SC06_024_jr_80186F00.c	func_80189938	func_8012B6D4	1	HiLo32 *	d = (func_8012B6D4((s16 *)&D_80126B5C, (s16 *)(a0 + 4)) -	given s16 *
+src/ov_SC06_024/ov_SC06_024_jr_80186F00.c	func_80189938	func_8012B6D4	2	HiLo32 *	d = (func_8012B6D4((s16 *)&D_80126B5C, (s16 *)(a0 + 4)) -	given s16 *
+src/ov_SC06_024/ov_SC06_024_jr_80186F00.c	func_8018B3B4	func_80143970	1	Unkstruct_801202A0 *	func_80143970(param_1);	given int
+src/ov_SC06_024/ov_SC06_024_jr_80186F00.c	func_8018C074	func_8012C044	1	Unkstruct_801202A0 *	if (((Unkstruct_801202A0 *)a0)->unk70 == 0 && func_8012C044(a0) != 0) {	given s32
+src/ov_SC06_024/ov_SC06_024_jr_80186F00.c	func_8018EB3C	func_8012C044	1	Unkstruct_801202A0 *	if (func_8012C044(a0) == 0)	given s32
+src/ov_SC06_025/ov_SC06_025_jr_8017BEBC.c	func_8017DF50	func_8014C568	2	SVECTOR *	*(s16 *)(a + 0x12) = func_8014C568((s16 *)arg0, (s16 *)D_801B12E4);	given s16 *
+src/ov_SC06_025/ov_SC06_025_jr_8017BEBC.c	func_8017DF50	func_8014C568	1	Unkstruct_80126B58 *	*(s16 *)(a + 0x12) = func_8014C568((s16 *)arg0, (s16 *)D_801B12E4);	given s16 *
+src/ov_SC06_025/ov_SC06_025_jr_8017EEC4.c	func_8017EF94	func_8012EF70	2	SVECTOR *	func_8012EF70((SVECTOR *)arg0, (Vec3s *)&sp30);	given Vec3s *
+src/ov_SC06_025/ov_SC06_025_jr_8017EEC4.c	aF8018A224	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(obj, 0x300) == 0) {	given s32
+src/ov_SC06_029/ov_SC06_029_jr_8017C954.c	func_80180030	func_80013478	2	SVECTOR *	valArr[count] = func_80013478((s32)&D_80126B5C, (s32)buf);	given int
+src/ov_SC06_029/ov_SC06_029_jr_8017C954.c	func_80180030	func_80013478	1	HiLo32 *	valArr[count] = func_80013478((s32)&D_80126B5C, (s32)buf);	given int
+src/ov_SC06_029/ov_SC06_029_jr_8017C954.c	func_80182ED8	func_80013478	1	HiLo32 *	*r = func_80013478((s32)&D_80126B5C, (s32)top);	given int
+src/ov_SC06_029/ov_SC06_029_jr_8017C954.c	func_80182ED8	func_80013478	2	SVECTOR *	*r = func_80013478((s32)&D_80126B5C, (s32)top);	given int
+src/ov_SC06_029/ov_SC06_029_jr_801867D0.c	func_801870D4	func_8012B6D4	2	HiLo32 *	temp = func_8012B6D4((s16 *)(D_801DFF70 + 4), (s16 *)(D_801DFF6C + 4));	given s16 *
+src/ov_SC06_029/ov_SC06_029_jr_801867D0.c	func_801870D4	func_8012B6D4	1	HiLo32 *	temp = func_8012B6D4((s16 *)(D_801DFF70 + 4), (s16 *)(D_801DFF6C + 4));	given s16 *
+src/ov_SC06_029/ov_SC06_029_jr_801867D0.c	func_80187148	func_8012B6D4	2	HiLo32 *	temp = func_8012B6D4((s16 *)(D_801DFF70 + 4), (s16 *)(D_801DFF7C + 4));	given s16 *
+src/ov_SC06_029/ov_SC06_029_jr_801867D0.c	func_80187148	func_8012B6D4	1	HiLo32 *	temp = func_8012B6D4((s16 *)(D_801DFF70 + 4), (s16 *)(D_801DFF7C + 4));	given s16 *
+src/ov_SC06_029/ov_SC06_029_jr_801867D0.c	func_80187E84	func_80013478	1	HiLo32 *	if (func_80013478((s32)ent, (s32)rotA) < 0x401) {	given int
+src/ov_SC06_029/ov_SC06_029_jr_801867D0.c	func_80187E84	func_80013478	2	SVECTOR *	if (func_80013478((s32)ent, (s32)rotA) < 0x401) {	given int
+src/ov_SC06_029/ov_SC06_029_jr_801867D0.c	func_80187E84	func_80013478	1	HiLo32 *	if (func_80013478(D_801DFF70 + 4, (s32)rotB) < 0x401) {	given int
+src/ov_SC06_029/ov_SC06_029_jr_801867D0.c	func_80187E84	func_80013478	2	SVECTOR *	if (func_80013478(D_801DFF70 + 4, (s32)rotB) < 0x401) {	given int
+src/ov_SC06_029/ov_SC06_029_jr_801867D0.c	func_80188240	func_80013478	1	HiLo32 *	if (func_80013478(D_801DFF70 + 4, (s32)rotPtr) < 0x401) {	given int
+src/ov_SC06_029/ov_SC06_029_jr_801867D0.c	func_80188240	func_80013478	2	SVECTOR *	if (func_80013478(D_801DFF70 + 4, (s32)rotPtr) < 0x401) {	given int
+src/ov_SC06_030/ov_SC06_030_jr_8017F65C.c	func_80180508	func_80143970	1	Unkstruct_801202A0 *	func_80143970((s32)a0);	given int
+src/ov_SC06_030/ov_SC06_030_jr_8017F65C.c	func_80180ABC	func_80143970	1	Unkstruct_801202A0 *	func_80143970(a0);	given s32
+src/ov_SC06_030/ov_SC06_030_jr_8017F65C.c	func_80180BBC	func_80143970	1	Unkstruct_801202A0 *	func_80143970(a0);	given s32
+src/ov_SC06_032/ov_SC06_032_jr_8017C24C.c	func_8017EB48	func_8012BDBC	1	Unkstruct_801202A0 *	r = func_8012BDBC(p, 0x300);	given s32
+src/ov_SC06_032/ov_SC06_032_jr_8017C24C.c	func_8017ECF4	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(p, 0x300) == 0) {	given s32
+src/ov_SC06_032/ov_SC06_032_jr_8017C24C.c	func_8017ECF4	func_8012BDBC	1	Unkstruct_801202A0 *	e = func_8012BDBC(p, 0x100);	given s32
+src/ov_SC06_032/ov_SC06_032_jr_8017C24C.c	func_8017EEB0	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(s0, 0x300) != 0) {	given s32
+src/ov_SC06_032/ov_SC06_032_jr_8017C24C.c	func_8017EF84	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(p, 0x300) == 0) {	given s32
+src/ov_SC06_032/ov_SC06_032_jr_8017C24C.c	func_8017F320	func_8012B6D4	2	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_032/ov_SC06_032_jr_8017C24C.c	func_8017F320	func_8012B6D4	1	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_032/ov_SC06_032_jr_8017C24C.c	func_8017F5E8	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(p, 0x200) != 0) {	given s32
+src/ov_SC06_032/ov_SC06_032_jr_8017C24C.c	func_8017FE98	func_8012B6D4	1	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_032/ov_SC06_032_jr_8017C24C.c	func_8017FE98	func_8012B6D4	2	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_032/ov_SC06_032_jr_8017C24C.c	func_80180570	func_8012B6D4	2	HiLo32 *	uVar4 = func_8012B6D4((s16 *)(param_1 + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_032/ov_SC06_032_jr_8017C24C.c	func_80180570	func_8012B6D4	1	HiLo32 *	uVar4 = func_8012B6D4((s16 *)(param_1 + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_032/ov_SC06_032_jr_8017C24C.c	func_80180730	func_80013478	2	SVECTOR *	if (func_80013478(param_1 + 4, (s32)psVar7) < 0x400) {	given int
+src/ov_SC06_032/ov_SC06_032_jr_8017C24C.c	func_80180730	func_80013478	1	HiLo32 *	if (func_80013478(param_1 + 4, (s32)psVar7) < 0x400) {	given int
+src/ov_SC06_032/ov_SC06_032_jr_8017C24C.c	func_801809D0	func_8012B6D4	2	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s0 + 4));	given s16 *
+src/ov_SC06_032/ov_SC06_032_jr_8017C24C.c	func_801809D0	func_8012B6D4	1	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s0 + 4));	given s16 *
+src/ov_SC06_032/ov_SC06_032_jr_80181014.c	func_801820C4	func_8012BC60	2	HiLo32 *	if (func_8012BC60((VECTOR *)self4, (VECTOR *)(p + 4)) < 0x6400) {	given VECTOR *
+src/ov_SC06_032/ov_SC06_032_jr_80181014.c	func_801820C4	func_8012BC60	1	HiLo32 *	if (func_8012BC60((VECTOR *)self4, (VECTOR *)(p + 4)) < 0x6400) {	given VECTOR *
+src/ov_SC06_032/ov_SC06_032_jr_80181014.c	func_801820C4	func_8012B6D4	2	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0xA1);	given s16 *
+src/ov_SC06_032/ov_SC06_032_jr_80181014.c	func_801820C4	func_8012B6D4	1	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0xA1);	given s16 *
+src/ov_SC06_032/ov_SC06_032_jr_80182890.c	func_80184170	func_8012B6D4	2	HiLo32 *	d = (func_8012B6D4((s16 *)&D_80126B5C, (s16 *)(a0 + 4)) -	given s16 *
+src/ov_SC06_032/ov_SC06_032_jr_80182890.c	func_80184170	func_8012B6D4	1	HiLo32 *	d = (func_8012B6D4((s16 *)&D_80126B5C, (s16 *)(a0 + 4)) -	given s16 *
+src/ov_SC06_032/ov_SC06_032_jr_80182890.c	func_80187D60	-	-	Unkstruct_8011DB30 *	func_80187E60(a0);	given void *; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_032/ov_SC06_032_jr_80182890.c	func_80188D6C	func_80143970	1	Unkstruct_801202A0 *	func_80143970(param_1);	given int
+src/ov_SC06_032/ov_SC06_032_jr_80182890.c	func_80189A2C	func_8012C044	1	Unkstruct_801202A0 *	if (((Unkstruct_801202A0 *)a0)->unk70 == 0 && func_8012C044(a0) != 0) {	given s32
+src/ov_SC06_032/ov_SC06_032_jr_80182890.c	func_8018C4F4	func_8012C044	1	Unkstruct_801202A0 *	if (func_8012C044(a0) == 0)	given s32
+src/ov_SC06_033/ov_SC06_033_jr_8017C24C.c	func_8017FAB4	func_80143970	1	Unkstruct_801202A0 *	func_80143970(param_1);	given int
+src/ov_SC06_033/ov_SC06_033_jr_8017C24C.c	func_80180774	func_8012C044	1	Unkstruct_801202A0 *	if (((Unkstruct_801202A0 *)a0)->unk70 == 0 && func_8012C044(a0) != 0) {	given s32
+src/ov_SC06_033/ov_SC06_033_jr_8017C24C.c	func_8018282C	func_8012BDBC	1	Unkstruct_801202A0 *	r = func_8012BDBC(p, 0x300);	given s32
+src/ov_SC06_033/ov_SC06_033_jr_8017C24C.c	func_801829D8	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(p, 0x300) == 0) {	given s32
+src/ov_SC06_033/ov_SC06_033_jr_8017C24C.c	func_801829D8	func_8012BDBC	1	Unkstruct_801202A0 *	e = func_8012BDBC(p, 0x100);	given s32
+src/ov_SC06_033/ov_SC06_033_jr_8017C24C.c	func_80182B94	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(p, 0x300) != 0) {	given s32
+src/ov_SC06_033/ov_SC06_033_jr_8017C24C.c	func_80182C68	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(p, 0x300) == 0) {	given s32
+src/ov_SC06_033/ov_SC06_033_jr_8017C24C.c	func_80183004	func_8012B6D4	1	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_033/ov_SC06_033_jr_8017C24C.c	func_80183004	func_8012B6D4	2	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_033/ov_SC06_033_jr_8017C24C.c	func_801832CC	func_8012BDBC	1	Unkstruct_801202A0 *	if (func_8012BDBC(p, 0x200) != 0) {	given s32
+src/ov_SC06_033/ov_SC06_033_jr_801836FC.c	func_80183B7C	func_8012B6D4	2	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_033/ov_SC06_033_jr_801836FC.c	func_80183B7C	func_8012B6D4	1	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_033/ov_SC06_033_jr_801836FC.c	func_80184254	func_8012B6D4	1	HiLo32 *	uVar4 = func_8012B6D4((s16 *)(param_1 + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_033/ov_SC06_033_jr_801836FC.c	func_80184254	func_8012B6D4	2	HiLo32 *	uVar4 = func_8012B6D4((s16 *)(param_1 + 4), (s16 *)(s1 + 4));	given s16 *
+src/ov_SC06_033/ov_SC06_033_jr_801836FC.c	func_80184414	func_80013478	1	HiLo32 *	if (func_80013478(param_1 + 4, (s32)psVar7) < 0x400) {	given int
+src/ov_SC06_033/ov_SC06_033_jr_801836FC.c	func_80184414	func_80013478	2	SVECTOR *	if (func_80013478(param_1 + 4, (s32)psVar7) < 0x400) {	given int
+src/ov_SC06_033/ov_SC06_033_jr_801836FC.c	func_801846B4	func_8012B6D4	1	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s0 + 4));	given s16 *
+src/ov_SC06_033/ov_SC06_033_jr_801836FC.c	func_801846B4	func_8012B6D4	2	HiLo32 *	r = func_8012B6D4((s16 *)(p + 4), (s16 *)(s0 + 4));	given s16 *
+src/ov_SC06_033/ov_SC06_033_jr_80184CF8.c	func_80185DA8	func_8012B6D4	1	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0xA1);	given s16 *
+src/ov_SC06_033/ov_SC06_033_jr_80184CF8.c	func_80185DA8	func_8012B6D4	2	HiLo32 *	ofs = func_8012B0B4(func_8012B6D4(self4, (s16 *)(p + 4)), 0xA1);	given s16 *
+src/ov_SC06_033/ov_SC06_033_jr_80186574.c	func_80187E54	func_8012B6D4	1	HiLo32 *	d = (func_8012B6D4((s16 *)&D_80126B5C, (s16 *)(a0 + 4)) -	given s16 *
+src/ov_SC06_033/ov_SC06_033_jr_80186574.c	func_80187E54	func_8012B6D4	2	HiLo32 *	d = (func_8012B6D4((s16 *)&D_80126B5C, (s16 *)(a0 + 4)) -	given s16 *
+src/ov_SC06_033/ov_SC06_033_jr_8018D98C.c	func_80190194	func_8012C044	1	Unkstruct_801202A0 *	if (func_8012C044(a0) == 0)	given s32
+src/ov_SC07_000/ov_SC07_000_jr_8017F8B8.c	func_801809A4	func_80143970	1	Unkstruct_801202A0 *	func_80143970((s32)a0);	given int
+src/ov_SC07_007/ov_SC07_007_jr_8017BEBC.c	func_8017F3F8	func_80143970	1	Unkstruct_801202A0 *	func_80143970(a0);	given s32
+src/ov_SC07_007/ov_SC07_007_jr_8017BEBC.c	func_8017FCAC	func_80143970	1	Unkstruct_801202A0 *	func_80143970(s1);	given s32
+src/ov_SC07_007/ov_SC07_007_jr_8017BEBC.c	func_801815B8	func_8012B6D4	1	HiLo32 *	var = func_8012B6D4((s16 *) (arg0 + 4), ptr + 2);	given s16 *
+src/ov_SC07_007/ov_SC07_007_jr_8017BEBC.c	func_801815B8	func_8012B6D4	2	HiLo32 *	var = func_8012B6D4((s16 *) (arg0 + 4), ptr + 2);	given s16 *
+src/ov_SC07_007/ov_SC07_007_jr_8017BEBC.c	func_801815B8	func_8012B6D4	1	HiLo32 *	var = func_8012B6D4((s16 *) (arg0 + 4), (s16 *) (arg1 + 4));	given s16 *
+src/ov_SC07_007/ov_SC07_007_jr_8017BEBC.c	func_801815B8	func_8012B6D4	2	HiLo32 *	var = func_8012B6D4((s16 *) (arg0 + 4), (s16 *) (arg1 + 4));	given s16 *
+src/800.c	func_80013328	func_80013350	1	HiLo32 *	result = func_80013350(a0, a1);	given s32 *; converted in HEAD too, from or to another type
+src/md_MAIN_014/md_MAIN_014.c	func_800CAF90	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(&info, s2vec);	given u8 *; converted in HEAD too, from or to another type
+src/md_MAIN_015/md_MAIN_015.c	func_800CB6FC	-	-	MATRIX *	guess_AddPolyG4(((u8 *)&buf), (void *)((s32)param_1 + 0x38));	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/md_MAIN_015/md_MAIN_015.c	func_800CB988	-	-	MATRIX *	guess_AddPolyG4(((u8 *)&buf), (void *)((s32)param_1 + 0x38));	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/md_MAIN_019/md_MAIN_019.c	func_800CB9F8	-	-	MATRIX *	guess_AddPolyG4(pa, (void *)((s16 *)&mat));	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/md_MAIN_028/md_MAIN_028.c	func_800CB8A0	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(&info, s2vec);	given u8 *; converted in HEAD too, from or to another type
+src/md_MAIN_038/md_MAIN_038.c	func_800CB780	-	-	MATRIX *	guess_AddPolyG4(((u8 *)&buf), (void *)((u8 *)param_1 + 0x38));	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/md_MAIN_038/md_MAIN_038.c	func_800CBA0C	-	-	MATRIX *	guess_AddPolyG4(((u8 *)&buf), (void *)((u8 *)param_1 + 0x38));	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/md_MAIN_041/md_MAIN_041.c	func_800CB3BC	-	-	MATRIX *	guess_AddPolyG4(&req, (void *)((u8 *)ent + 0x38));	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/md_SC03_076/md_SC03_076.c	func_801EFBB4	-	-	u8 *	ot = guess_g_MenuPacketPtr;	given u32 *; converted in HEAD too, from or to another type; assignment to .. {aka ..} from incompatible pointer type .. 
+src/md_SC03_135/md_SC03_135.c	func_801E2D34	-	-	u8 *	ot = guess_g_MenuPacketPtr;	given u32 *; converted in HEAD too, from or to another type; assignment to .. {aka ..} from incompatible pointer type .. 
+src/md_SC04_027/md_SC04_027.c	func_801E8274	-	-	u8 *	ot = guess_g_MenuPacketPtr;	given u32 *; converted in HEAD too, from or to another type; assignment to .. {aka ..} from incompatible pointer type .. 
+src/md_SC05_026/md_SC05_026.c	func_801EE0D4	-	-	u8 *	ot = guess_g_MenuPacketPtr;	given u32 *; converted in HEAD too, from or to another type; assignment to .. {aka ..} from incompatible pointer type .. 
+src/md_SC07_003/md_SC07_003.c	func_801A19C8	func_80013478	2	SVECTOR *	if (func_80013478((s32)(m + 1), (s32)o) < 0x4001) {	given int; converted in HEAD too, from or to another type
+src/md_SC07_003/md_SC07_003.c	func_801A19C8	func_80013478	1	HiLo32 *	if (func_80013478((s32)(m + 1), (s32)o) < 0x4001) {	given int; converted in HEAD too, from or to another type
+src/ov_MAIN_012/ov_MAIN_012_jr_8017CA18.c	-	-	-	u32 *	ot = guess_g_MenuPacketPtr;	given s32 *; converted in HEAD too, from or to another type; pointer targets in assignment from .. {aka ..} to .. {aka ..
+src/ov_SC01_001/ov_SC01_001_jr_8017D2DC.c	func_801833A0	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(buf + 0x20, buf);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC01_001/ov_SC01_001_jr_8017D2DC.c	func_801833A0	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(buf + 0x20, buf);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC01_004/ov_SC01_004_jr_8017BE9C.c	func_8017E1D4	func_800D29F8	2	u32 *	return func_800D29F8(flag4, ot, w->f8, w->fE, 0);	given s32 *; converted in HEAD too, from or to another type
+src/ov_SC01_005/ov_SC01_005_jr_8017C340.c	func_8017E978	func_800D29F8	2	u32 *	return func_800D29F8(flag4, ot, w->f8, w->fE, 0);	given s32 *; converted in HEAD too, from or to another type
+src/ov_SC01_005/ov_SC01_005_jr_8017ED5C.c	func_801800C0	func_80171B10	2	SVECTOR *	func_80171B10(&guess_g_PlayerActor, &sp);	given Vec3s *; converted in HEAD too, from or to another type
+src/ov_SC01_008/ov_SC01_008_jr_8017BE9C.c	func_8017E30C	func_800D29F8	2	u32 *	return func_800D29F8(flag4, ot, w->f8, w->fE, 0);	given s32 *; converted in HEAD too, from or to another type
+src/ov_SC01_077/ov_SC01_077_jr_8017AE2C.c	func_8017FAAC	func_8012BC60	1	HiLo32 *	if (func_8012BC60(a0 + 4, (s32)v) >= 0x401) {	given int; converted in HEAD too, from or to another type
+src/ov_SC01_077/ov_SC01_077_jr_8017AE2C.c	func_8017FAAC	func_8012BC60	2	HiLo32 *	if (func_8012BC60(a0 + 4, (s32)v) >= 0x401) {	given int; converted in HEAD too, from or to another type
+src/ov_SC01_077/ov_SC01_077_jr_80183CF4.c	func_8018514C	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC01_077/ov_SC01_077_jr_80183CF4.c	func_8018514C	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC01_084/ov_SC01_084_jr_80182A00.c	func_801860DC	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC01_084/ov_SC01_084_jr_80182A00.c	func_801860DC	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC02_000/ov_SC02_000_jr_80187B40.c	func_8018A8D4	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC02_000/ov_SC02_000_jr_80187B40.c	func_8018A8D4	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC02_011/ov_SC02_011_jr_80183178.c	func_8018754C	func_80187724	2	u16 *	func_80187724((s32)a0, &buffer);	given BlockData *; converted in HEAD too, from or to another type
+src/ov_SC02_011/ov_SC02_011_jr_80183178.c	func_80188250_body	func_8012BC60	1	HiLo32 *	if (func_8012BC60(self4, (VECTOR *)(p + 4)) < 0x1000) {	given s16 *; converted in HEAD too, from or to another type
+src/ov_SC02_011/ov_SC02_011_jr_80188E3C.c	func_8018E8A0	-	-	MATRIX *	guess_AddPolyG4(&prim, (void *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x34));	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC02_011/ov_SC02_011_jr_80188E3C.c	func_8018F6FC	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC02_011/ov_SC02_011_jr_80188E3C.c	func_8018F6FC	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC02_016/ov_SC02_016_jr_8017DC70.c	func_80188250_body	func_8012BC60	1	HiLo32 *	if (func_8012BC60(self4, (VECTOR *)(p + 4)) < 0x1000) {	given s16 *; converted in HEAD too, from or to another type
+src/ov_SC02_016/ov_SC02_016_jr_801810C8.c	func_80184154	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC02_016/ov_SC02_016_jr_801810C8.c	func_80184154	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC02_017/ov_SC02_017_jr_8017DF34.c	func_80185F88	func_8012BC60	1	HiLo32 *	if (func_8012BC60(self4, (s16 *)(p + 4)) < 0x1000) {	given s16 *; converted in HEAD too, from or to another type
+src/ov_SC02_017/ov_SC02_017_jr_8017DF34.c	func_80185F88	func_8012BC60	2	HiLo32 *	if (func_8012BC60(self4, (s16 *)(p + 4)) < 0x1000) {	given s16 *; converted in HEAD too, from or to another type
+src/ov_SC02_017/ov_SC02_017_jr_80186C64.c	func_801895C8	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC02_017/ov_SC02_017_jr_80186C64.c	func_801895C8	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC02_026/ov_SC02_026_jr_8017C180.c	func_80183084	-	-	Unkstruct_801202A0 *	func_80143970((void *)a0);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC02_027/ov_SC02_027_jr_8017D898.c	func_801810A0	func_8012C51C	1	struct S8012C658 *	if (func_8012C51C((s32)&L, (s32)w)) {	given int; converted in HEAD too, from or to another type
+src/ov_SC02_027/ov_SC02_027_jr_8017D898.c	func_80181328	func_8012C51C	1	struct S8012C658 *	func_8012C51C((s32)&req.v[0], arg0);	given int; converted in HEAD too, from or to another type
+src/ov_SC02_027/ov_SC02_027_jr_8017D898.c	func_80181328	func_8012C51C	1	struct S8012C658 *	func_8012C51C((s32)&req.v[0], arg0);	given int; converted in HEAD too, from or to another type
+src/ov_SC02_027/ov_SC02_027_jr_8017D898.c	func_801870F0	-	-	Unkstruct_801202A0 *	func_80143970((void *)a0);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC02_027/ov_SC02_027_jr_8017D898.c	func_80187AF4	-	-	Unkstruct_801202A0 *	func_80143970((void *)a0);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC02_027/ov_SC02_027_jr_8017D898.c	func_80189FD8	func_8012C51C	1	struct S8012C658 *	func_8012C51C(param_2, param_1);	given int; converted in HEAD too, from or to another type
+src/ov_SC02_027/ov_SC02_027_jr_8017D898.c	func_8018A21C	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(vp, p);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC02_027/ov_SC02_027_jr_8017D898.c	func_8018A21C	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(vp, p);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC02_028/ov_SC02_028_jr_80184BD8.c	func_80187AD4	-	-	Unkstruct_801202A0 *	func_80143970((void *)a0);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC02_028/ov_SC02_028_jr_801884D8.c	func_801884D8	-	-	Unkstruct_801202A0 *	func_80143970((void *)a0);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC02_028/ov_SC02_028_jr_801884D8.c	func_8018A9BC	func_8012C51C	1	struct S8012C658 *	func_8012C51C(param_2, param_1);	given int; converted in HEAD too, from or to another type
+src/ov_SC02_028/ov_SC02_028_jr_801884D8.c	func_8018AC00	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(vp, p);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC02_028/ov_SC02_028_jr_801884D8.c	func_8018AC00	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(vp, p);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC02_035/ov_SC02_035_jr_8017BEBC.c	func_80180ED8	-	-	Unkstruct_801202A0 *	func_80143970((void *)a0);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC02_041/ov_SC02_041_jr_8017BEBC.c	func_80182784	func_80013350	1	HiLo32 *	if (func_80013350(a0 + 4, (void *)(((Unkstruct_801202A0 *)a0)->unkCC.val + 4)) < 0x1801) {	given int; converted in HEAD too, from or to another type
+src/ov_SC02_041/ov_SC02_041_jr_8017BEBC.c	func_80183014	-	-	HiLo32 *	if (func_8012BC60((void *)self4, (void *)(p + 4)) < 0x900) {	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC02_041/ov_SC02_041_jr_8017BEBC.c	func_80183014	-	-	HiLo32 *	if (func_8012BC60((void *)self4, (void *)(p + 4)) < 0x900) {	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC02_041/ov_SC02_041_jr_8017BEBC.c	func_80183FE0	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(&p, mtx);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC02_041/ov_SC02_041_jr_8017BEBC.c	func_80183FE0	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(&p, mtx);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC02_041/ov_SC02_041_jr_8017BEBC.c	func_80183FE0	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(&p, mtx);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC03_001/ov_SC03_001_jr_80189030.c	func_8018A270	guess_OpenTextWindowCenteredAt	2	DVECTOR *	D_801EF1E4 = guess_OpenTextWindowCenteredAt(v, &D_801C17F0);	given s32 *; converted in HEAD too, from or to another type
+src/ov_SC03_001/ov_SC03_001_jr_8018A3A8.c	func_8018B478	func_800D29F8	2	u32 *	func_800D27DC(flag4 != 0, ot, w->unk4.v1.unk0, w->unkC, 0),	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC03_002/ov_SC03_002_jr_80181D78.c	func_80181D78	-	-	HiLo32 *	if (func_8012BC60((void *)self, (void *)&((Unkstruct_801202A0 *)a0)->unk64->unk4) < 0x7900) {	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_002/ov_SC03_002_jr_80181D78.c	func_80181D78	-	-	HiLo32 *	if (func_8012BC60((void *)self, (void *)&((Unkstruct_801202A0 *)a0)->unk64->unk4) < 0x7900) {	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_801869CC	-	-	MATRIX *	guess_AddPolyG4(&prim, (void *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x34));	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c	func_80188250_body	func_8012BC60	1	HiLo32 *	if (func_8012BC60(self4, (VECTOR *)(p + 4)) < 0x1000) {	given s16 *; converted in HEAD too, from or to another type
+src/ov_SC03_007/ov_SC03_007_jr_8017AE2C.c	func_8017E83C	-	-	HiLo32 *	if (func_8012BC60((void *)(arg0 + 4), (void *)(p + 4)) < 0x1000) {	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_007/ov_SC03_007_jr_8017AE2C.c	func_8017E83C	-	-	HiLo32 *	if (func_8012BC60((void *)(arg0 + 4), (void *)(p + 4)) < 0x1000) {	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_007/ov_SC03_007_jr_8017AE2C.c	func_8017EE50	-	-	HiLo32 *	r = func_8012BC60((void *)(arg0 + 4), (void *)(D_801270C8[0] + 4));	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_007/ov_SC03_007_jr_8017AE2C.c	func_8017EE50	-	-	HiLo32 *	r = func_8012BC60((void *)(arg0 + 4), (void *)(D_801270C8[0] + 4));	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_007/ov_SC03_007_jr_8017AE2C.c	func_80180064	-	-	HiLo32 *	if (func_8012BC60((void *)(arg0 + 4), (void *)(p + 4)) < 0x1000) {	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_007/ov_SC03_007_jr_8017AE2C.c	func_80180064	-	-	HiLo32 *	if (func_8012BC60((void *)(arg0 + 4), (void *)(p + 4)) < 0x1000) {	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_007/ov_SC03_007_jr_8017AE2C.c	func_80180388	-	-	HiLo32 *	r = func_8012BC60((void *)(arg0 + 4), (void *)(D_801270C8[0] + 4));	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_007/ov_SC03_007_jr_8017AE2C.c	func_80180388	-	-	HiLo32 *	r = func_8012BC60((void *)(arg0 + 4), (void *)(D_801270C8[0] + 4));	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_007/ov_SC03_007_jr_80181F94.c	func_80182D88	-	-	HiLo32 *	if (func_8012BC60((void *)self4, (void *)(p + 4)) < 0x1000) {	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_007/ov_SC03_007_jr_80181F94.c	func_80182D88	-	-	HiLo32 *	if (func_8012BC60((void *)self4, (void *)(p + 4)) < 0x1000) {	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_007/ov_SC03_007_jr_80183894.c	func_80184AFC	-	-	HiLo32 *	if (func_8012BC60((void *)(a0 + 4), (void *)&engData_801EB43C) < 0x900) {	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_007/ov_SC03_007_jr_80183894.c	func_80184AFC	-	-	HiLo32 *	if (func_8012BC60((void *)(a0 + 4), (void *)&engData_801EB43C) < 0x900) {	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_013/ov_SC03_013_jr_8017C730.c	func_8017F0A0	-	-	Unkstruct_801202A0 *	v0 = func_80143970(a0);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_801804A0	-	-	HiLo32 *	if (func_8012BC60((void *)s3, (void *)ent) < 0x4000) {	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_801804A0	-	-	HiLo32 *	if (func_8012BC60((void *)s3, (void *)ent) < 0x4000) {	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_80180B84	-	-	HiLo32 *	if (func_8012BC60((void *)s3, (void *)ent) < 0x4000) {	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_80180B84	-	-	HiLo32 *	if (func_8012BC60((void *)s3, (void *)ent) < 0x4000) {	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	func_80184FF0	-	-	MATRIX *	guess_AddPolyG4(&prim, (void *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x34));	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_089/ov_SC03_089_jr_80185E50.c	func_80185E50	-	-	Unkstruct_801202A0 *	func_80143970((void *)a0);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_090/ov_SC03_090_jr_80188274.c	func_80188274	-	-	Unkstruct_801202A0 *	func_80143970((void *)a0);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_091/ov_SC03_091_jr_8018911C.c	func_8018911C	-	-	Unkstruct_801202A0 *	func_80143970((void *)a0);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_092/ov_SC03_092_jr_8017FE88.c	func_8018074C	func_80013450	1	HiLo32 *	dist = func_80013450(param_1 + 4, (s16 *)sp10);	given int; converted in HEAD too, from or to another type
+src/ov_SC03_092/ov_SC03_092_jr_8017FE88.c	func_80180874	func_80013450	1	HiLo32 *	dist = func_80013450(param_1 + 4, (s16 *)sp10);	given int; converted in HEAD too, from or to another type
+src/ov_SC03_093/ov_SC03_093_jr_801825B8.c	func_801825B8	-	-	Unkstruct_801202A0 *	func_80143970((void *)a0);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_094/ov_SC03_094_jr_8018501C.c	func_8018501C	-	-	Unkstruct_801202A0 *	func_80143970((void *)a0);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_098/ov_SC03_098_jr_8017D898.c	func_80182A68	-	-	Unkstruct_801202A0 *	func_80143970((void *)a0);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_099/ov_SC03_099_jr_8017BEBC.c	func_801804B4	-	-	Unkstruct_801202A0 *	func_80143970((void *)a0);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_099/ov_SC03_099_jr_8017BEBC.c	func_80182998	func_8012C51C	1	struct S8012C658 *	func_8012C51C(param_2, param_1);	given int; converted in HEAD too, from or to another type
+src/ov_SC03_099/ov_SC03_099_jr_8017BEBC.c	func_80182BDC	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(vp, p);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC03_099/ov_SC03_099_jr_8017BEBC.c	func_80182BDC	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(vp, p);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC03_100/ov_SC03_100_jr_8017D898.c	func_801811A0	-	-	Unkstruct_801202A0 *	func_80143970((void *)a0);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_100/ov_SC03_100_jr_8017D898.c	func_80183684	func_8012C51C	1	struct S8012C658 *	func_8012C51C(param_2, param_1);	given int; converted in HEAD too, from or to another type
+src/ov_SC03_100/ov_SC03_100_jr_8017D898.c	func_801838C8	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(vp, p);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC03_100/ov_SC03_100_jr_8017D898.c	func_801838C8	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(vp, p);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC03_101/ov_SC03_101_jr_8017CA80.c	func_80182E40	func_8012C51C	1	struct S8012C658 *	func_8012C51C(param_2, param_1);	given int; converted in HEAD too, from or to another type
+src/ov_SC03_101/ov_SC03_101_jr_8017CA80.c	func_80183084	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(vp, p);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC03_101/ov_SC03_101_jr_8017CA80.c	func_80183084	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(vp, p);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC03_102/ov_SC03_102_jr_8017BEBC.c	func_80183214	-	-	Unkstruct_801202A0 *	func_80143970((void *)a0);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_102/ov_SC03_102_jr_801855D0.c	func_80185BE4	func_8012C51C	1	struct S8012C658 *	func_8012C51C(param_2, param_1);	given int; converted in HEAD too, from or to another type
+src/ov_SC03_102/ov_SC03_102_jr_801855D0.c	func_80185E28	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(vp, p);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC03_102/ov_SC03_102_jr_801855D0.c	func_80185E28	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(vp, p);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC03_103/ov_SC03_103_jr_8017C294.c	func_801811C4	-	-	Unkstruct_801202A0 *	func_80143970((void *)a0);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_103/ov_SC03_103_jr_8017C294.c	func_801836A8	func_8012C51C	1	struct S8012C658 *	func_8012C51C(param_2, param_1);	given int; converted in HEAD too, from or to another type
+src/ov_SC03_103/ov_SC03_103_jr_8017C294.c	func_801838EC	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(vp, p);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC03_103/ov_SC03_103_jr_8017C294.c	func_801838EC	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(vp, p);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC03_104/ov_SC03_104_jr_80186538.c	func_80187C28	-	-	Unkstruct_801202A0 *	func_80143970((void *)a0);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_105/ov_SC03_105_jr_8017C8D0.c	func_801806F8	func_80013350	1	HiLo32 *	if (func_80013350(s0 + 4, (s32)sp18) < 0x101) {	given int; converted in HEAD too, from or to another type
+src/ov_SC03_105/ov_SC03_105_jr_8017C8D0.c	func_80180EC0	func_80013350	1	HiLo32 *	if (func_80013350(s0 + 4, (s32)sp10) < 0x41) {	given int; converted in HEAD too, from or to another type
+src/ov_SC03_105/ov_SC03_105_jr_801813BC.c	func_801818E8	func_80013350	1	HiLo32 *	if (func_80013350(s0 + 4, (s32)sp10) < 0x41) {	given int; converted in HEAD too, from or to another type
+src/ov_SC03_105/ov_SC03_105_jr_80189798.c	func_80189DAC	func_8012C51C	1	struct S8012C658 *	func_8012C51C(param_2, param_1);	given int; converted in HEAD too, from or to another type
+src/ov_SC03_105/ov_SC03_105_jr_80189798.c	func_80189FF0	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(vp, p);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC03_105/ov_SC03_105_jr_80189798.c	func_80189FF0	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(vp, p);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC03_121/ov_SC03_121_jr_8017E1D0.c	func_80181E5C	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_121/ov_SC03_121_jr_8017E1D0.c	func_80181E5C	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC03_124/ov_SC03_124_jr_80187010.c	func_801880E0	func_800D29F8	2	u32 *	return func_800D29F8(flag4, ot, w->f8, w->fE, 0);	given s32 *; converted in HEAD too, from or to another type
+src/ov_SC04_002/ov_SC04_002_jr_8017BEBC.c	func_80185DA8	func_80013350	1	HiLo32 *	if (func_80013350(a0 + 4, (void *)(((Unkstruct_801202A0 *)a0)->unkCC.val + 4)) < 0x1801) {	given int; converted in HEAD too, from or to another type
+src/ov_SC04_002/ov_SC04_002_jr_8017BEBC.c	func_80186638	-	-	HiLo32 *	if (func_8012BC60((void *)self4, (void *)(p + 4)) < 0x900) {	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC04_002/ov_SC04_002_jr_8017BEBC.c	func_80186638	-	-	HiLo32 *	if (func_8012BC60((void *)self4, (void *)(p + 4)) < 0x900) {	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC04_002/ov_SC04_002_jr_8017BEBC.c	func_80187604	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(&p, mtx);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC04_002/ov_SC04_002_jr_8017BEBC.c	func_80187604	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(&p, mtx);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC04_002/ov_SC04_002_jr_8017BEBC.c	func_80187604	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(&p, mtx);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC04_005/ov_SC04_005_jr_8017BEBC.c	func_80185178	func_80013350	1	HiLo32 *	if (func_80013350(a0 + 4, (void *)(((Unkstruct_801202A0 *)a0)->unkCC.val + 4)) < 0x1801) {	given int; converted in HEAD too, from or to another type
+src/ov_SC04_005/ov_SC04_005_jr_8017BEBC.c	func_801869D4	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(&p, mtx);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC04_005/ov_SC04_005_jr_8017BEBC.c	func_801869D4	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(&p, mtx);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC04_005/ov_SC04_005_jr_8017BEBC.c	func_801869D4	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(&p, mtx);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC04_007/ov_SC04_007_jr_8017BEBC.c	func_801817E4	func_80013350	1	HiLo32 *	if (func_80013350(a0 + 4, (void *)(((Unkstruct_801202A0 *)a0)->unkCC.val + 4)) < 0x1801) {	given int; converted in HEAD too, from or to another type
+src/ov_SC04_007/ov_SC04_007_jr_8017BEBC.c	func_80183040	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(&p, mtx);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC04_007/ov_SC04_007_jr_8017BEBC.c	func_80183040	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(&p, mtx);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC04_007/ov_SC04_007_jr_8017BEBC.c	func_80183040	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(&p, mtx);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC04_011/ov_SC04_011_jr_8017D494.c	func_80185A30	func_8012B6D4	1	HiLo32 *	uVar3 = func_8012B6D4(iVar5 + 4, p58 + 2);	given int; converted in HEAD too, from or to another type
+src/ov_SC04_016/ov_SC04_016_jr_8017BEBC.c	func_8017DA50	-	-	MATRIX *	func_80017738(&sp10, (void *)(((Unkstruct_801202A0 *)arg)->unk20.p + 0x34));	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC04_016/ov_SC04_016_jr_8017BEBC.c	func_8017DA50	-	-	MATRIX *	func_80017738(&sp10, (void *)(((Unkstruct_801202A0 *)arg)->unk20.p + 0x34));	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC04_016/ov_SC04_016_jr_8017BEBC.c	func_8017DA50	-	-	MATRIX *	func_80017738(&sp10, (void *)(((Unkstruct_801202A0 *)arg)->unk20.p + 0x34));	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC04_016/ov_SC04_016_jr_8017BEBC.c	func_8017DA50	-	-	MATRIX *	func_80017738(&sp10, (void *)(((Unkstruct_801202A0 *)arg)->unk20.p + 0x34));	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC04_016/ov_SC04_016_jr_8017BEBC.c	func_8017DA50	-	-	MATRIX *	func_80017738(&sp10, (void *)(((Unkstruct_801202A0 *)arg)->unk20.p + 0x34));	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC04_018/ov_SC04_018_jr_80186570.c	func_801877B0	guess_OpenTextWindowCenteredAt	2	DVECTOR *	D_801E7704 = guess_OpenTextWindowCenteredAt(v, &D_801B9410);	given s32 *; converted in HEAD too, from or to another type
+src/ov_SC04_018/ov_SC04_018_jr_801878E8.c	func_801889B8	func_800D29F8	2	u32 *	func_800D27DC(flag4 != 0, ot, w0->f4, w0->fC, 0),	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC05_002/ov_SC05_002_jr_8017BEBC.c	func_8017E41C	func_8017CD9C	2	ModelBlob_8013C0F8 *	func_8017CD9C(&engData_801A5878, &D_80196B4C, D_8019FE48, 0);	given s32 *; converted in HEAD too, from or to another type
+src/ov_SC05_007/ov_SC05_007_jr_8017BEBC.c	func_8017E078	-	-	Unkstruct_801202A0 *	func_80143970(arg0);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC05_017/ov_SC05_017_jr_801875E8.c	func_801886B8	func_800D29F8	2	u32 *	func_800D27DC(flag4 != 0, ot, w0->f4, w0->fC, 0),	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC06_006/ov_SC06_006_jr_8017DB90.c	func_8017FA2C	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(&p, sp10);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC06_006/ov_SC06_006_jr_8017DB90.c	func_8017FA2C	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(&p, sp10);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC06_008/ov_SC06_008_jr_8017C294.c	func_801807BC	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_008/ov_SC06_008_jr_8017C294.c	func_801807BC	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_010/ov_SC06_010_jr_8017A4AC.c	func_80182C70	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_010/ov_SC06_010_jr_8017A4AC.c	func_80182C70	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_018/ov_SC06_018_jr_8017C24C.c	func_801805C8	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_018/ov_SC06_018_jr_8017C24C.c	func_801805C8	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_018/ov_SC06_018_jr_80186270.c	func_80187320	-	-	HiLo32 *	if (func_8012BC60((void *)self4, (void *)(p + 4)) < 0x6400) {	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_018/ov_SC06_018_jr_80186270.c	func_80187320	-	-	HiLo32 *	if (func_8012BC60((void *)self4, (void *)(p + 4)) < 0x6400) {	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_018/ov_SC06_018_jr_80187AEC.c	func_80189C28	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(buf, (u8 *)(CAST_ALIAS(s32, (u8 *)a0, 0x20)) + 0x34);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC06_020/ov_SC06_020_jr_80180B04.c	func_80181490	-	-	HiLo32 *	if (func_8012BC60((void *)self4, (void *)(p + 4)) < 0x6400) {	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_020/ov_SC06_020_jr_80180B04.c	func_80181490	-	-	HiLo32 *	if (func_8012BC60((void *)self4, (void *)(p + 4)) < 0x6400) {	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_020/ov_SC06_020_jr_80180B04.c	func_80183D98	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(buf, (u8 *)(CAST_ALIAS(s32, (u8 *)a0, 0x20)) + 0x34);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC06_020/ov_SC06_020_jr_80180B04.c	func_80184554	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_020/ov_SC06_020_jr_80180B04.c	func_80184554	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_022/ov_SC06_022_jr_80184A28.c	func_801853B4	-	-	HiLo32 *	if (func_8012BC60((void *)self4, (void *)(p + 4)) < 0x6400) {	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_022/ov_SC06_022_jr_80184A28.c	func_801853B4	-	-	HiLo32 *	if (func_8012BC60((void *)self4, (void *)(p + 4)) < 0x6400) {	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_022/ov_SC06_022_jr_80184A28.c	func_80187CBC	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(buf, (u8 *)(CAST_ALIAS(s32, (u8 *)a0, 0x20)) + 0x34);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC06_022/ov_SC06_022_jr_80184A28.c	func_80188478	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_022/ov_SC06_022_jr_80184A28.c	func_80188478	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_024/ov_SC06_024_jr_80186F00.c	func_8018788C	-	-	HiLo32 *	if (func_8012BC60((void *)self4, (void *)(p + 4)) < 0x6400) {	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_024/ov_SC06_024_jr_80186F00.c	func_8018788C	-	-	HiLo32 *	if (func_8012BC60((void *)self4, (void *)(p + 4)) < 0x6400) {	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_024/ov_SC06_024_jr_80186F00.c	func_8018A194	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(buf, (u8 *)(CAST_ALIAS(s32, (u8 *)a0, 0x20)) + 0x34);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC06_024/ov_SC06_024_jr_80186F00.c	func_8018A950	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_024/ov_SC06_024_jr_80186F00.c	func_8018A950	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_029/ov_SC06_029_jr_801867D0.c	func_8018743C	func_80013350	1	HiLo32 *	if (func_80013350(D_801DFF88 + 4, D_801DFF74 + 4) >= 0x4001) {	given int; converted in HEAD too, from or to another type
+src/ov_SC06_029/ov_SC06_029_jr_801867D0.c	func_80188D90	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(&p, mtx);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC06_029/ov_SC06_029_jr_801867D0.c	func_80188D90	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(&p, mtx);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC06_029/ov_SC06_029_jr_801867D0.c	func_80188D90	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(&p, mtx);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC06_029/ov_SC06_029_jr_801898CC.c	func_8018C23C	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_029/ov_SC06_029_jr_801898CC.c	func_8018C23C	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_030/ov_SC06_030_jr_8017F65C.c	func_801809DC	func_80013350	1	HiLo32 *	func_80013350((s32 *)(a0 + 4), (s32 *)(p + 2)) < 0x6400) {	given s32 *; converted in HEAD too, from or to another type
+src/ov_SC06_032/ov_SC06_032_jr_80182890.c	func_801849CC	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(buf, (u8 *)(CAST_ALIAS(s32, (u8 *)a0, 0x20)) + 0x34);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC06_032/ov_SC06_032_jr_80182890.c	func_80185188	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_032/ov_SC06_032_jr_80182890.c	func_80185188	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_033/ov_SC06_033_jr_80184CF8.c	func_80185DA8	-	-	HiLo32 *	if (func_8012BC60((void *)self4, (void *)(p + 4)) < 0x6400) {	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_033/ov_SC06_033_jr_80184CF8.c	func_80185DA8	-	-	HiLo32 *	if (func_8012BC60((void *)self4, (void *)(p + 4)) < 0x6400) {	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_033/ov_SC06_033_jr_80186574.c	func_801886B0	guess_AddPolyG4	2	MATRIX *	guess_AddPolyG4(buf, (u8 *)(CAST_ALIAS(s32, (u8 *)a0, 0x20)) + 0x34);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC06_033/ov_SC06_033_jr_80186574.c	func_80188E6C	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC06_033/ov_SC06_033_jr_80186574.c	func_80188E6C	-	-	MATRIX *	guess_AddPolyG4(buf, (void *)dest);	given void *; converted in HEAD too, from or to another type; request for implicit conversion from .. to .. not permitted 
+src/ov_SC07_010/ov_SC07_010_jr_8017AE2C.c	func_8017FA94	func_80017738	2	MATRIX *	func_80017738(&quad, buf);	given u8 *; converted in HEAD too, from or to another type
+src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c	func_801830D8	func_8012C51C	1	struct S8012C658 *	func_8012C51C(&sub, (s32)a0);	given struct <anonymous> *
+src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c	func_80182940	func_8012B6D4	1	HiLo32 *	((Unkstruct_801202A0 *)param_1)->unk100.h = func_8012B6D4(s1, s0);	given s32; converted in HEAD too, from or to another type
+src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c	func_80182940	func_8012BC60	1	HiLo32 *	((Unkstruct_801202A0 *)param_1)->unkE0.val = func_80047D3C(func_8012BC60(s1, s0));	given s32; converted in HEAD too, from or to another type
+src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c	func_80182940	func_8012BC60	2	HiLo32 *	((Unkstruct_801202A0 *)param_1)->unkE0.val = func_80047D3C(func_8012BC60(s1, s0));	given s32; converted in HEAD too, from or to another type
+src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c	func_801831FC	func_8012C51C	1	struct S8012C658 *	func_8012C51C(&sub, param_1);	given struct <anonymous> *
+src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c	func_80182940	func_8012B6D4	2	HiLo32 *	((Unkstruct_801202A0 *)param_1)->unk100.h = func_8012B6D4(s1, s0);	given s32; converted in HEAD too, from or to another type

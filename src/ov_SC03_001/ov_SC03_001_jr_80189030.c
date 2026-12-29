@@ -537,7 +537,7 @@ void func_801898E4(void)
 
 void func_8018A270(void) {
 
-    extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
+    extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     extern s16 xa __asm__("guess_g_MenuPanel"); // Names ledger: config/names.tsv guess_g_MenuPanel
     extern s16 guess_GetMenuPanelCursorIndex(s32 a0);
 
@@ -550,7 +550,7 @@ void func_8018A270(void) {
     s32 *p30;
     u16 *p12;
 
-    guess_g_MenuPacketPtr = ((s32 *)guess_g_MenuPacketBases)[guess_g_DoubleBufferIndex];
+    guess_g_MenuPacketPtr = guess_g_MenuPacketBases[guess_g_DoubleBufferIndex];
     ret = func_8018AEE8();
     func_8018B238();
     r2 = RET_AS(s32, guess_GetMenuPanelCursorIndex, (s32))(xa);

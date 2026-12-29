@@ -7,7 +7,7 @@ void SHARED_FN(Unkstruct_8011D030 *a0) {
     if (spr != NULL) {
         a0->unk20.s = spr;
         spr->head.unk4.u |= 0x5C000140;
-        func_8001CF30((s32 *)spr);
+        func_8001CF30(spr);
         spr->head.unk10.m.vx = 0x400;
         spr->head.unk18.w.unk18.s = 0x3000;
         spr->head.unk18.w.unk1A.s = 0x3000;

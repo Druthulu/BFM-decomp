@@ -29,7 +29,7 @@ void func_80149864(Unkstruct_80126B58 *);
 s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 void func_80168BDC(Unkstruct_8011D030 *param_1, s32 param_2, s32 param_3, s32 param_4);
-s32 func_8014C568(s16 *a0, s16 *a1);
+s32 func_8014C568(Unkstruct_80126B58 *, SVECTOR *);
 s32 func_80012B04(s32 a0, s32 a1, s32 a2);
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX

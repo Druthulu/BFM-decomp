@@ -36,7 +36,7 @@ s32 func_8014EE14(Unkstruct_80126B58 *arg0, SVECTOR *arg1, SVECTOR *arg2)
                 psVar4 != arg0->unk174 &&
                 (piVar5[1] & 0x1800) != 0) {
                 guess_g_BoxHitFlags = 0;
-                iVar2 = func_80135A4C((Unkstruct_8001C9D0 *)piVar5[-0xe], psVar4->unk58, arg1, param_3);
+                iVar2 = func_80135A4C(psVar4->unk20.m, psVar4->unk58, arg1, param_3);
                 if (iVar2 != 0) {
                     if ((guess_g_BoxHitFlags & 1) != 0) {
                         if (-1 < guess_g_BoxHitCenterX.vx - param_3->vx)
@@ -67,7 +67,7 @@ s32 func_8014EE14(Unkstruct_80126B58 *arg0, SVECTOR *arg1, SVECTOR *arg2)
                 psVar4 != arg0->unk174 &&
                 (piVar5[1] & 0x1800) != 0) {
                 guess_g_BoxHitFlags = 0;
-                iVar2 = func_80135A4C((Unkstruct_8001C9D0 *)piVar5[-0xe], psVar4->unk58, arg1, param_3);
+                iVar2 = func_80135A4C(psVar4->unk20.m, psVar4->unk58, arg1, param_3);
                 if (iVar2 != 0) {
                     if ((guess_g_BoxHitFlags & 1) != 0) {
                         if (-1 < guess_g_BoxHitCenterX.vx - param_3->vx)

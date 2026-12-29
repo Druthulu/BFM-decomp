@@ -30,7 +30,7 @@ s32 func_8014DF94(Unkstruct_80126B58 *arg0) {
     __asm__ __volatile__("" : : : "memory");  // !FAKE: barrier memory — NEEDED DIFFERS (P36 rung B headers1) wall:flow-unused-result
     b.vz = u8C;
     if (arg0->unk170 == 0) {
-        func_8014E284(arg0, &a.vx, &b.vx);
+        func_8014E284(arg0, &a, &b);
     } else {
         func_8014E048(arg0, &a, &b);
     }

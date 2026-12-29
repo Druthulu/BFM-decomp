@@ -3,12 +3,12 @@ void func_8016C998(Unkstruct_8011D030 *param_1)
 {
 
     extern s16 D_80126CE0;
-    u16 *psVar7;
+    Unkstruct_80126B58 *psVar7;
     Unkstruct_8011D030 *r;
     short i;
 
-    psVar7 = (u16 *)param_1->unk34.e;
-    if (*psVar7 != 1) {
+    psVar7 = param_1->unk34.pl;
+    if (psVar7->unk0 != 1) {
         param_1->unk2.s = 6;
     }
     func_8016CBC0();

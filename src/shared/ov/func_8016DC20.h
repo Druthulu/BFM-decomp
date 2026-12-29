@@ -2,7 +2,7 @@
 /* $v0 at exit: result of guess_FreeSmallObject or addiu $v0, $v0, 0x1 at ov_MAIN_012:0x8016DE70; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x264, ov_MAIN_012 objdump */
 s32 func_8016DC20(Unkstruct_8011D030 *param_1) {
 
-    u16 *p;
+    Unkstruct_8011D030 *p;
     short i;
     Unkstruct_80126B58 *obj;
     s32 r;
@@ -11,23 +11,23 @@ s32 func_8016DC20(Unkstruct_8011D030 *param_1) {
     SVECTOR w[2]; /* T21.c16: [0] in, [1] out (was Work8016) */
 
     i = 0;
-    p = (u16 *)&guess_g_SmallObjectPool;
+    p = guess_g_SmallObjectPool;
     obj = param_1->unk34.pl;
     do {
-        if ((p != (u16 *)param_1) && (*p == 0x34)) goto done;
+        if ((p != param_1) && (p->unk0 == 0x34)) goto done;
         i = i + 1;
-        p += 0x2c;
+        p++;
     } while (i < 0x1e);
 
     guess_TransformPosByObjMatrix(obj, &param_1->unk4);
     r = func_801619D0(obj);
     i = 0;
     if (r != 0) {
-        p = (u16 *)&guess_g_SmallObjectPool;
+        p = guess_g_SmallObjectPool;
         do {
-            if (*p == 0x11) goto ddb0;
+            if (p->unk0 == 0x11) goto ddb0;
             i = i + 1;
-            p += 0x2c;
+            p++;
         } while (i < 0x1e);
 
         guess_SpawnSmallObject(0x11, param_1, param_1->unk4.i.hi.s,

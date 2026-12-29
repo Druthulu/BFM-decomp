@@ -8,9 +8,7 @@ s32 SHARED_FN(Unkstruct_801202A0 *param_1, Unkstruct_801202A0 *param_2)
     Rot1CDC ofs;
     s32 ang;
     u16 px, pz;
-    s32 a0v;
-    a0v = (u8 *)p1 + 4;
-    if (((s32 (*)(s32, s32))func_8012BC60)(a0v, (u8 *)p2 + 4) >= 0x1000) {
+    if (func_8012BC60(&p1->unk4, &p2->unk4) >= 0x1000) {
         return 0;
     }
     ang = ratan2((s32)p1->unkC.i.hi.s - (s32)p2->unkC.i.hi.s,

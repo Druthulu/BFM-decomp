@@ -426,7 +426,7 @@ s32 func_8017F2F8(void)
 #undef SHARED_FN
 
 
-extern s32 func_8012C044(void *);
+extern s32 func_8012C044(Unkstruct_801202A0 *);
 
 void func_8017F43C(void *a0)
 {

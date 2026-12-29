@@ -5,7 +5,7 @@ s32 func_80135D20(Unkstruct_8001C9D0 *arg0, s32 arg1, SVECTOR *arg2)
     SVECTOR sp;
     s32 *p;
     s32 flag;
-    s32 q;
+    MATRIX *q;
 
     sp.vx = (u16)arg2->vx;
     sp.vy = (u16)arg2->vy + 0x300;
@@ -14,22 +14,22 @@ s32 func_80135D20(Unkstruct_8001C9D0 *arg0, s32 arg1, SVECTOR *arg2)
     case 0:
         return 0;
     case 1:
-        q = (s32)&arg0->unk34;
+        q = &arg0->unk34.coord;
         p = (s32 *)((arg1 & 0xFFFFFFF) | 0x80000000);
         do { flag = 0; } while (0);
         break;
     case 2:
-        q = (s32)&arg0->unk34;
+        q = &arg0->unk34.coord;
         p = (s32 *)((arg1 & 0xFFFFFFF) | 0x80000000);
         flag = 1;
         break;
     case 3:
-        q = (s32)&arg0->unk34;
+        q = &arg0->unk34.coord;
         p = &engData_801A447C;
         flag = 0;
         break;
     case 4:
-        q = (s32)&engData_801A445C;
+        q = (MATRIX *)&engData_801A445C;
         p = &engData_801A447C;
         flag = 1;
         break;

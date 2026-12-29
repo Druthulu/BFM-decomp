@@ -2,9 +2,9 @@
 void SHARED_FN(Unkstruct_801202A0 *a0, Rec_801AD1B8 *a1, s32 a2, MATRIX *a3)
 {
 
-    s32 mtx1[8];   /* sp+0x10, 0x20 bytes: scratch MATRIX */
-    s16 buf2[4];   /* sp+0x30, 8 bytes: vx,vy,vz,pad */
-    s16 vec[4];    /* sp+0x38, 8 bytes: vx,vy,vz,pad */
+    MATRIX mtx1;   /* sp+0x10 */
+    SVECTOR buf2;  /* sp+0x30 */
+    SVECTOR vec;   /* sp+0x38 */
     s32 diff[3];   /* sp+0x40 */
     Unkstruct_80126948 *base;
     s32 v0;
@@ -12,42 +12,42 @@ void SHARED_FN(Unkstruct_801202A0 *a0, Rec_801AD1B8 *a1, s32 a2, MATRIX *a3)
 
     base = guess_g_ActiveCamera;
 
-    func_8012EC04(a0, a2, mtx1);
+    func_8012EC04(a0, a2, &mtx1);
 
-    guess_RotTransSVWithMatrix(mtx1, &a1->unk18, buf2);
+    guess_RotTransSVWithMatrix(&mtx1, &a1->unk18, &buf2);
 
-    func_800D20C0((void *)buf2, (void *)vec, 8);
+    func_800D20C0(&buf2, &vec, 8);
 
-    func_80017E68((void *)buf2, a3);
+    func_80017E68(&buf2, a3);
 
     v0 = a1->unk8;
     v1 = a1->unk10;
     v0 = v0 - v1;
-    vec[0] = v0;
+    vec.vx = v0;
     v0 = a1->unkA;
     v1 = a1->unk12;
     v0 = v0 - v1;
-    vec[1] = v0;
+    vec.vy = v0;
     v0 = a1->unkC;
     v1 = a1->unk14;
     v0 = v0 - v1;
-    vec[2] = v0;
+    vec.vz = v0;
 
-    ApplyMatrixSV(mtx1, vec, vec);
+    ApplyMatrixSV(&mtx1, &vec, &vec);
 
-    func_800D23D0((void *)vec);
+    func_800D23D0(&vec);
 
-    RotMatrixYXZ((void *)vec, a3);
+    RotMatrixYXZ(&vec, a3);
 
-    diff[0] = base->unk5C - buf2[0];
-    diff[1] = base->unk60 - buf2[1];
-    diff[2] = base->unk64 - buf2[2];
+    diff[0] = base->unk5C - buf2.vx;
+    diff[1] = base->unk60 - buf2.vy;
+    diff[2] = base->unk64 - buf2.vz;
 
     ApplyTransposeMatrixLV(a3, diff, diff);
 
     v0 = ratan2(diff[0], diff[1]);
 
-    vec[2] = -v0;
+    vec.vz = -v0;
 
-    RotMatrixYXZ((void *)vec, a3);
+    RotMatrixYXZ(&vec, a3);
 }

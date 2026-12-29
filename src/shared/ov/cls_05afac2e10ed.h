@@ -9,16 +9,16 @@ void SHARED_FN(Src_80017294 *a0)
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
 
-    gte_ldv3(a0, (char *)a0 + 8, (char *)a0 + 0x10);
+    gte_ldv3(&a0->unk0.v0.v[0], &a0->unk0.v0.v[1], &a0->unk0.v0.v[2]);
     gte_rtpt();
     gte_stflg(&flag1);
-    gte_stsxy3(a0, (char *)a0 + 8, (char *)a0 + 0x10);
+    gte_stsxy3(&a0->unk0.v0.v[0], &a0->unk0.v0.v[1], &a0->unk0.v0.v[2]);
 
-    gte_ldv0((char *)a0 + 0x18);
+    gte_ldv0(&a0->unk0.v0.v[3]);
     gte_rtps();
     gte_stflg(&flag2);
     flag1 = flag1 | flag2;
-    gte_stsxy((char *)a0 + 0x18);
+    gte_stsxy(&a0->unk0.v0.v[3]);
 
     gte_avsz4();
     gte_stotz(&otz);

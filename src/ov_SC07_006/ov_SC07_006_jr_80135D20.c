@@ -246,7 +246,7 @@ extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_
 /* guess_OpenTextWindowCenteredAt: starts text a0 in record 0 of guess_g_TextBoxes (flags 0x6200) and centres the window on the point a1 when given
  * Confidence medium, xref chain: func_801377B4(a0, 0x6200, &guess_g_TextBoxes); +0x24 = a1[0..1]; func_80139BE0; +0x30 = x + 0x28 - (w + 0x28)/2, +0x32 = y - h/2
  * Names ledger: config/names.tsv guess_OpenTextWindowCenteredAt */
-s32 aF801376E8(int a0, int a1) __asm__("guess_OpenTextWindowCenteredAt");
+s32 aF801376E8(int a0, DVECTOR *a1) __asm__("guess_OpenTextWindowCenteredAt");
 
 #include "../shared/ov/func_801376E8.h"
 

@@ -31,7 +31,7 @@ void func_80155E30(Unkstruct_80126B58 *a0);
 void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 s32 func_8015CCD0(Unkstruct_80126B58 *param_1);
 s32 func_80029AAC();
-void func_8014C1A0(Unkstruct_80126B58 *arg0, s32 arg1);
+void func_8014C1A0(Unkstruct_80126B58 *, Unkstruct_801202A0 *);
 void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
 s32 func_80029AAC(void);
 s32 guess_PostActorEvent(Unkstruct_801202A0 *a0, s32 a1, s32 a2, SVECTOR *a3, s32 a4);
@@ -47,7 +47,7 @@ void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 s32 func_80171990(Unkstruct_80126B58 *a0);
 void func_80170B90(Unkstruct_80126B58 *a0);
 void func_801719A4(Unkstruct_80126B58 *a0, int a1);
-void func_80174684(void *);
+void func_80174684(void (*)());
 
 #include "../shared/ov/func_8017A4AC.h"
 

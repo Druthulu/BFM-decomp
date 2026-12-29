@@ -9,7 +9,7 @@
   /* -> frame 0xA0 (gcc adds 0x10 for the struct-copy) */
 extern s32 guess_TestGameFlag(s32);
 extern int func_80137D08(int arg0, int arg1, short arg2);
-extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
+extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 
 extern s32 guess_TestGameFlag(s32 arg);
 
@@ -21,10 +21,10 @@ extern s32 guess_TestGameFlag(s32 arg);
 // @unstuck(P36): none — MATCH (312/312, relocation-masked)
 
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);
-extern u32 *func_800D29F8(s32, s32, void *, s32, s32);
+extern u32 *func_800D29F8(s32, u32 *, void *, s32, s32);
 extern int func_80137D08(int arg0, int arg1, short arg2);
 
-extern s32    guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
+extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 
 #include "../shared/ov/func_8013FAF8.h"
 

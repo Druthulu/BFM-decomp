@@ -5,7 +5,7 @@ void func_8014B350(s32 a0) {
     Unkstruct_80078E78 *s1 = &guess_g_PlayerRecord;
     s32 v0;
     s32 v1;
-    u16 buf[4];
+    SVECTOR buf;
     if (func_8016F1C4() != 0) {
         return;
     }
@@ -24,10 +24,10 @@ void func_8014B350(s32 a0) {
         } else {
             s1->unk1C.v0.unk1C.val = 0x80000000;
             func_8014BC80(s0, 8);
-            buf[0] = s0->unk4.i.hi.u;
-            buf[1] = s0->unk8.i.hi.u - 0x20;
-            buf[2] = s0->unkC.i.hi.u;
-            func_8014AD30(s0, buf, 6, 0);
+            buf.vx = s0->unk4.i.hi.u;
+            buf.vy = s0->unk8.i.hi.u - 0x20;
+            buf.vz = s0->unkC.i.hi.u;
+            func_8014AD30(s0, &buf, 6, 0);
             guess_StartPadVibration(&D_80062BF4);
         }
     }

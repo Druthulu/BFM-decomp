@@ -38,7 +38,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0, s32 bright) {
     ApplyMatrixSV(&mtx, &vec, &vec);
     engData_801EB1D0 = vec.vx;
     engData_801EB1C0 = vec.vx;
-    engData_801EB1B0 = vec.vx;
+    engData_801EB1B0[0].vx = vec.vx;
     engData_801EB1D4 = vec.vy;
     engData_801EB1C4 = vec.vy;
     engData_801EB1B4 = vec.vy;

@@ -3,11 +3,11 @@
 extern s32 guess_TestGameFlag(s32 arg);
 void func_80170DE0(Unkstruct_80126B58 *_arg0)
 {
-    s32 arg;
+    void *arg;
     if (((u8 (*)(s32))guess_TestGameFlag)(D_8011F738)) {
         arg = D_8011F740;
     } else {
         arg = D_8011F73C;
     }
-    ((void (*)(s32))func_801718AC)(arg);
+    func_801718AC(arg);
 }

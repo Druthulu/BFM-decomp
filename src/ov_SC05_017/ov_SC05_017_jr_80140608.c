@@ -13,7 +13,7 @@ extern u16 D_801270C0;
 extern void *memcpy(void *, const void *, u32);
 extern void *func_8005C324(int dst, int src, int n) __asm__("memcpy"); /* Phase-24: 0x8005C324 is named memcpy for overlays (whale needs it); keep the non-builtin C name here (else built-in codegen), emit via asm-label */
 extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
-extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
+extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 extern s16 D_8011514C;
 extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
 extern s32 guess_TestGameFlag(s32 arg);
@@ -118,7 +118,7 @@ extern s32  guess_TestGameFlag(s32 a0);
 #include "../shared/ov/func_801418F8.h"
 
 
-extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
+extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 /* guess_g_MenuPanel: this TU declares it volatile at file scope -> a direct read reloads on every
  * use; the cast-at-use *(u16 *)&guess_g_MenuPanel strips volatile so gcc CSEs the three reads into
  * one load (matches the single-load target). */

@@ -4,9 +4,9 @@
  * Confidence medium, xref chain: pos = (+0x6, +0xA - 0x20, +0xE); func_8014AD30 packs kind 0x1D, a0, a1, a2, pos and calls func_80146AFC as guess_SpawnSmallObject does
  * Names ledger: config/names.tsv guess_SpawnSmallObjectType1DAbove */
 void guess_SpawnSmallObjectType1DAbove(Unkstruct_80126B58 *a0, s32 a1, s32 a2) {
-    u16 sp[4];
-    sp[0] = a0->unk4.i.hi.u;
-    sp[1] = a0->unk8.i.hi.u - 0x20;
-    sp[2] = a0->unkC.i.hi.u;
-    func_8014AD30(a0, sp, a1, a2);
+    SVECTOR sp;
+    sp.vx = a0->unk4.i.hi.u;
+    sp.vy = a0->unk8.i.hi.u - 0x20;
+    sp.vz = a0->unkC.i.hi.u;
+    func_8014AD30(a0, &sp, a1, a2);
 }

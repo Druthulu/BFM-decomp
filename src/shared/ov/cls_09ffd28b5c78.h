@@ -2,26 +2,26 @@
  * exemplar src/ov_SC06_022/ov_SC06_022_jr_80180CD0.c:2959 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 1, markers 0 */
 void SHARED_FN(Unkstruct_801202A0 *self)
 {
-    u16 sv[4];
-    u16 scratch[4];
+    SVECTOR sv;
+    SVECTOR scratch;
     Unkstruct_8011DB30 *obj;
     Unkstruct_801202A0 *target;
     s32 i;
 
-    SetRotMatrix(self->unk20.p + 0x54);
-    SetTransMatrix(self->unk20.p + 0x54);
+    SetRotMatrix(&self->unk20.m->unk54.workm);
+    SetTransMatrix(&self->unk20.m->unk54.workm);
 
-    sv[1] = 0;
-    sv[0] = 0;
-    *(s16 *)&sv[2] = -0x60;
-    RotTransSV(&sv[0], &sv[0], &scratch[0]);
+    sv.vy = 0;
+    sv.vx = 0;
+    sv.vz = -0x60;
+    RotTransSV(&sv, &sv, &scratch);
 
     obj = func_80132EF4(self, 0x22);
     if (obj != 0) {
         u16 c;
-        obj->unk4.i.hi.u = sv[0];
-        obj->unk8.i.hi.u = sv[1];
-        c = sv[2];
+        obj->unk4.i.hi.u = sv.vx;
+        obj->unk8.i.hi.u = sv.vy;
+        c = sv.vz;
         obj->unk34.i.lo.u = 0x4000;
         obj->unkC.i.hi.u = c;
         obj->unk20.spr->head.unk2C.u = 0xC008;
@@ -29,9 +29,9 @@ void SHARED_FN(Unkstruct_801202A0 *self)
     for (i = 0; i < 7; i++) {
         target = guess_SpawnActor(0x2FE, i, self);
         if (target != 0) {
-            target->unk4.i.hi = sv[0];
-            target->unk8.i.hi = sv[1];
-            target->unkC.i.hi = sv[2];
+            target->unk4.i.hi.s = sv.vx;
+            target->unk8.i.hi.s = sv.vy;
+            target->unkC.i.hi.s = sv.vz;
         }
     }
     guess_RequestSound(0xAE6, 0);

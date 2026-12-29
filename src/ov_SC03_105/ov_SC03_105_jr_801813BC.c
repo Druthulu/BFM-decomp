@@ -229,7 +229,6 @@ void func_801813BC(s32 a0) {
  */
 
 /* ---- callees: TU spellings where the TU already has one, fleet-modal otherwise ---- */
-extern s32  func_80013478(s32 a0, s32 a1);             /* fleet modal x1374 */
 extern void func_80183F0C(void *a0);                   /* defined in this TU */
 
 /* ---- data ---- */

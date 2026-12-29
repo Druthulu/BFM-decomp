@@ -281,7 +281,7 @@ void func_8018041C(void *a0)
     func_80171990((u8 *)a0);
 }
 
-extern u8 D_8011DB30[];
+extern Unkstruct_8011DB30 D_8011DB30[];
 
 void func_8018046C(s32 a0) {
     s32 s2 = a0;

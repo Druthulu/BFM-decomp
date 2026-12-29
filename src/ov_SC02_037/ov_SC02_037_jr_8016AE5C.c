@@ -1263,7 +1263,7 @@ typedef void (*Handler)(Entry_tag *);
 #include "../shared/ov/func_80171A88.h"
 
 
-s32 func_8014C568(s16 *a0, s16 *a1);
+s32 func_8014C568(Unkstruct_80126B58 *, SVECTOR *);
 s32 func_80012B04(s32 a0, s32 a1, s32 a2);
 
 #include "../shared/ov/func_80171AB0.h"

@@ -17,10 +17,10 @@ void func_80170CF0(Unkstruct_80126B58 *a0)
     }
     goto done;
 case_1:
-    p = (*(void * *)&D_8011F73C);
+    p = D_8011F73C;
     goto call;
 case_2:
-    p = (*(void * *)&D_8011F740);
+    p = D_8011F740;
 call:
     func_801718AC(p);
 done:

@@ -620,7 +620,7 @@ s16 func_8018957C(s32 a0) {
 
 void func_801895C8(void) {
 
-    extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
+    extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     extern u16 D_801E2364;
     extern s16 D_801E2368;
     /* §100/§120: draft-local, uniquely-named types — they live in the BODY so

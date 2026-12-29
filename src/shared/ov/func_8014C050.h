@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 Unkstruct_8011D030 *func_8014C050(void *a0, s32 a1) {
     u32 i = 0;
-    Unkstruct_8011D030 *p = (Unkstruct_8011D030 *)(&guess_g_SmallObjectPool);
+    Unkstruct_8011D030 *p = guess_g_SmallObjectPool;
     for (; i < 0x1E; i++) {
         if (p->unk0 == a1) {
             return p;

@@ -5,7 +5,7 @@ void func_80145B24(void)
     s32 iVar1;
     s32 uVar2;
     Unkstruct_8012956C *p;
-    p = (Unkstruct_8012956C *)(&guess_g_RenderWork);
+    p = guess_g_RenderWork;
     iVar1 = guess_GetStoryProgress();
     uVar2 = func_800291DC(8);
     if ((uVar2 & 0x8000) != 0) {

@@ -5,13 +5,13 @@ void func_8012F968(Unkstruct_801202A0 *param_1) {
     Unkstruct_80126948 *iVar3;
     RenderHead *iVar2;
     Unkstruct_80135EB0 *uVar4;
-    struct { s16 a; s16 b; s16 c; } sp;
+    SVECTOR sp;
     iVar3 = guess_g_ActiveCamera;
     param_1->unkC1 = 0x12;
     if (((u32)param_1->unkB4 & 0x10000) != 0) {
-        sp.a = iVar3->unk5C;
-        sp.b = iVar3->unk60;
-        sp.c = iVar3->unk64;
+        sp.vx = iVar3->unk5C;
+        sp.vy = iVar3->unk60;
+        sp.vz = iVar3->unk64;
         iVar2 = param_1->unk20.h;
         param_1->unk5C.h.unk5C = 0;
         param_1->unk50.w.unk54 = 0;
@@ -19,7 +19,7 @@ void func_8012F968(Unkstruct_801202A0 *param_1) {
         param_1->unk50.w.unk50 = 0;
         iVar2->unk10.m.vz = 0;
         iVar2->unk10.m.vx = 0;
-        param_1->unk20.h->unk10.m.vy = ((s16 (*)(s32, s32))guess_YawToPoint)((u8 *)param_1 + 4, (s32)&sp);
+        param_1->unk20.h->unk10.m.vy = guess_YawToPoint(&param_1->unk4, &sp);
         param_1->unk1C = 0x2d;
         if ((u32)param_1->unk58 != 0) {
             uVar4 = (Unkstruct_80135EB0 *)((u32)param_1->unk58 & 0xfffffff | 0x80000000);

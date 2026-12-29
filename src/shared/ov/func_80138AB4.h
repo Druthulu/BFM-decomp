@@ -5,7 +5,7 @@ void func_80138AB4(struct S8013A0A4 *a0, s32 arg1) {
     struct S8013A0A4 *s0 = a0;
     s32 s1;
     s32 a0v;
-    s1 = func_80139D04((s32)sp10, D_80127540[s0->unk48.u]);
+    s1 = func_80139D04(sp10, D_80127540[s0->unk48.u]);
     do {
         s32 v1 = s0->unk44;
         a0v = 0;

@@ -1,7 +1,7 @@
 /* fades and moves the four entries; from D_80078EB1 = 9 on it ends when all are over. SHARED_SLOT starts the next one, SHARED_SLOT_B draws. The including site defines SHARED_FN, SHARED_SLOT and SHARED_SLOT_B. */
 void SHARED_FN(Unkstruct_801202A0 *a0) {
     Unkstruct_8012956C *work = guess_g_RenderWork;
-    u8 *rec = (u8 *)&guess_g_PlayerRecord;
+    Unkstruct_80078E78 *rec = &guess_g_PlayerRecord;
     Ent_8017D6EC *p;
     s32 i;
     s32 j;
@@ -58,7 +58,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
             } else if (h > 0x555) {
                 if (p->unk20 == 0) {
                     p->unk20 = 1;
-                    if (rec[0x39] < 9) {
+                    if (rec->unk38.v0.hour < 9) {
                         SHARED_SLOT(p);
                     }
                 }

@@ -6,12 +6,12 @@ extern void func_80015954(SVECTOR *a0, s32 a1);
  * Names ledger: config/names.tsv guess_UpdateAttachedPos */
 void guess_UpdateAttachedPos(Unkstruct_8011D030 *param)
 {
-    u16 buf[3];
+    SVECTOR buf;
     s32 arg;
     arg = param->unk34.val;
-    buf[0] = param->unk10.i.hi.u;
-    buf[1] = param->unk14.i.hi.u;
-    buf[2] = param->unk18.i.hi.u;
-    guess_ObjRotTransSV(arg, buf, buf);
-    ((void (*)(void *, s32))func_80015954)(buf, (u8 *)param + 4);
+    buf.vx = param->unk10.i.hi.u;
+    buf.vy = param->unk14.i.hi.u;
+    buf.vz = param->unk18.i.hi.u;
+    guess_ObjRotTransSV(arg, &buf, &buf);
+    func_80015954(&buf, (s32)&param->unk4);
 }

@@ -1809,7 +1809,6 @@ void func_8017FE58(void *fp, s32 count)
 #include "common.h"
 
 #define CALL_80185C6C ((void *(*)(s32, s32))func_80185C6C)
-extern s32 func_80013478(s32 a0, s32 a1);
 
 /* §37/§124 asm-label alias: the TU's own caller decl at line 4100 says
  * `extern void func_80180030(void *a0, s32 a1);` but the target PROVABLY returns
@@ -3276,7 +3275,6 @@ void func_80182DB0(void *a0) {
  *   Placed at the loop head deliberately: that label has >1 predecessor, so cse's table is
  *   already flushed there (§48-B) and the asm adds no new barrier.  Verified 329/329.
  */
-extern s32 func_80013478(s32 a0, s32 a1);
 
 void func_80182ED8(s32 arg0) {
     s32 val;

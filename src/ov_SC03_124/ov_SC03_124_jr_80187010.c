@@ -20,7 +20,7 @@ void func_80187010(void) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
+    extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     extern s16 D_801E23EC;
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
     s32 s0;
@@ -242,7 +242,7 @@ void func_80187814(void)
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
+    extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
     s16 s0;
     s32 s1;
@@ -571,7 +571,7 @@ s32 func_80187B50(void) {
 
 void func_80187EA0(void) {
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTables"); // Names ledger: config/names.tsv guess_g_FrontOrderingTables
-    extern s32                 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
+    extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     extern struct { s32 v; }   aD801151D0 __asm__("guess_g_MenuPacketPtr"); // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     extern Panel_S40_8018B238_80187EA0 *D_80115134;
     extern s16                 D_801E23EC;
@@ -670,7 +670,7 @@ void func_80187EA0(void) {
  */
 
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);
-extern u32 *func_800D29F8(s32, s32, void *, s32, s32);
+extern u32 *func_800D29F8(s32, u32 *, void *, s32, s32);
 
 s32 *func_801880E0(s32 *ot, Panel_8017E978_801880E0 *w0, s16 idx) {
 

@@ -13,11 +13,11 @@ void func_80176734(s32 param_1)
     s16 amp;        /* s16, and reused as block I's change flag (the target keeps both in $s0) */
     u16 tgt;
     s32 pv;                                  /* the param copy that owns $s6 */
-    Unkstruct_8011F7A8 *ix;                                 /* block A's index, hoisted out of the block */
+    Sp_80175DA8 **ix;                                  /* block A's index, hoisted out of the block */
     Sp_80175DA8 *p;        /* ONE sprite-list pointer for blocks A, B and C: its conflicts leave it $a1 */
 
     st  = &guess_g_HudState;
-    ix  = (Unkstruct_8011F7A8 *)(((param_1 << 16) >> 14) + (s32)st);
+    ix  = &st->unk28[(s16)param_1];
     pv  = param_1;
     cach = &st->unk48;
     flag = &st->unkE0;
@@ -26,7 +26,7 @@ void func_80176734(s32 param_1)
     /* ---- block A: pulse byte ---- */
     {
         Sp_80175DA8 *q;
-        p = ix->unk28[0];
+        p = *ix;
         q = p + 3;              /* must live in the entry BB */
         if (D_801152BA != 0) {
             u8 b = D_8011F7B0;

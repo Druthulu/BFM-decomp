@@ -4,7 +4,7 @@ void func_8013DD68(void)
     extern s32 D_800A5E60;
     Unkstruct_8012956C *work;
     DrawEnv_8013DD68 env;
-    union { u32 *w; PktTpSprt_8013DD68 *spr; } p; /* cursor over the packet buffer: a DR_ENV, the sprites, a DR_ENV */
+    union { s32 a; u32 *w; PktTpSprt_8013DD68 *spr; } p; /* cursor over the packet buffer: a DR_ENV, the sprites, a DR_ENV */
     u16 *data;
     PktTpSprt_8013DD68 *spr;
     s32 n;
@@ -12,7 +12,7 @@ void func_8013DD68(void)
 
     work = guess_g_RenderWork;
     data = engData_801A44D4;
-    p.w = (u32 *)D_800A5E60;
+    p.a = D_800A5E60;
     n = *data++;
 
     env = work->env[D_800AF7B8];
@@ -45,5 +45,5 @@ void func_8013DD68(void)
     setaddr(p.w, *D_800BA0E4[work->unkA3D2]);
     setaddr(D_800BA0E4[work->unkA3D2], p.w);
     p.w += 0x10;
-    D_800A5E60 = (s32)p.w;
+    D_800A5E60 = p.a;
 }

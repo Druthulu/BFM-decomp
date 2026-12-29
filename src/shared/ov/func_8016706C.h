@@ -2,15 +2,15 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8016706C(s32 param_1)
 {
-    u16 *puVar1;
+    Unkstruct_8011D030 *puVar1;
     short iVar2;
     iVar2 = 0;
-    puVar1 = (u16 *)&guess_g_SmallObjectPool;
+    puVar1 = guess_g_SmallObjectPool;
     do {
-        if ((u32)*puVar1 == ((short)param_1)) {
-            ((void(*)(u16 *))guess_FreeSmallObject)(puVar1);
+        if ((u32)puVar1->unk0 == ((short)param_1)) {
+            guess_FreeSmallObject(puVar1);
         }
         iVar2 = iVar2 + 1;
-        puVar1 = puVar1 + 0x2c;
+        puVar1 = puVar1 + 1;
     } while (iVar2 < 0x1e);
 }

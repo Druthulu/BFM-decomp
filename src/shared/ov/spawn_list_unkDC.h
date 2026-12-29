@@ -6,7 +6,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     struct S8012C658 buf;
 
     if (pos != NULL) {
-        mat = (MATRIX *)engData_801EE680;
+        mat = engData_801EE680;
         i = 0;
         buf.unk6.s = 0x158;
         buf.unkA.s = 0;
@@ -28,7 +28,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
                     break;
                 }
             } else {
-                Unkstruct_8011D030 *obj = (Unkstruct_8011D030 *)func_8012913C(0x11);
+                Unkstruct_8011DB30 *obj = func_8012913C(0x11);
 
                 if (obj == NULL) {
                     break;

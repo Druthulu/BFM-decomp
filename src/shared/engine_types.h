@@ -40,7 +40,6 @@ struct Vec;
 
 
 
-struct S8013A4C4;
 
 
 
@@ -69,13 +68,6 @@ struct packed_word;
 
 
 
-struct S8013A4C4 {
-    s16 unk0;      /* 0x0 */
-    s16 unk2;      /* 0x2 */
-    struct S8013A0A4 *unk4;  /* 0x4 */
-    u8 pad_8[6];
-    s16 unkE;      /* 0xE */
-};
 
 typedef struct Vec VecA;
 
@@ -109,12 +101,6 @@ typedef Unkstruct_80126948 BigCopy;
 
 
 
-typedef struct {
-    u16 guard;  /* +0 */
-    u16 pad;    /* +2 */
-    u16 field;  /* +4 */
-    u8  rest[14]; /* +6 .. +0x14 */
-} Ent;
 
 
 
@@ -424,10 +410,7 @@ typedef SVECTOR Data_t_80189D04;
 typedef SVECTOR Data_t_8018A948;
 typedef struct
   {
-    u16 x;
-    u16 y;
-    u16 z;
-    u16 w;
+    SVECTOR v;
     s32 pad[4];
     s32 f18;
     s32 f1C;
@@ -1154,7 +1137,7 @@ typedef struct {
 } Pose_8017E550;
 typedef Pose_8017E550 Pose_8017E330;
 typedef Pose_8017E550 Pose_8017E878;
-typedef struct { u8 *vtx; u32 f4; u32 xx, yy, zz; Blk12 *prim, *end; } Cell126;
+typedef struct Cell126 { u8 *vtx; u32 f4; u32 xx, yy, zz; Blk12 *prim, *end; } Cell126;
 typedef Src_80016C28 Prim34_80190174;
 typedef Src_80017930 Prim_80182080;
 typedef SVECTOR QB_80185B04;

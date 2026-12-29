@@ -1,8 +1,8 @@
 /* func_801696D8 — shared body (overlay slot 0x80128158, h_exact 30043102). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_801696D8(Unkstruct_8011DB30 *a0, s32 a1) {
+void func_801696D8(Unkstruct_8011DB30 *a0, MATRIX *a1) {
     Unkstruct_8011DB30 *arg0 = a0;
-    void *arg1 = (void *)a1;
+    MATRIX *arg1 = a1;
     Src_80016C28 req; MATRIX m; u16 sc[2];               /* spans $sp+0x10 .. $sp+0x6B */
     MATRIX *p = &m;          /* $sp+0x48, passed to first 3 calls */
     u8 v1;

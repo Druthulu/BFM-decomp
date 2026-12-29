@@ -2,9 +2,9 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 func_80146924(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg5) {
     s32 count = 0;
-    Unkstruct_8011D030 *v1 = (Unkstruct_8011D030 *)(&guess_g_SmallObjectPool);
-    u8 *end = (u8 *)v1 + 0xA50;
-    while ((s32)v1 < end) {
+    Unkstruct_8011D030 *v1 = guess_g_SmallObjectPool;
+    Unkstruct_8011D030 *end = v1 + 30;
+    while (v1 < end) {
         if (v1->unk0 == (a0 & 0xFFFF)) count++;
         v1 += 1;
     }

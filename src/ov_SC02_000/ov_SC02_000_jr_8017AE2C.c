@@ -571,7 +571,6 @@ void func_8017E6D8(int param_1)
     ((Unkstruct_801202A0 *)param_1)->unk1C = 0x10;
 }
 
-extern s32 func_80013478(s32 a0, s32 a1);
 s32 func_8017E958(s32 param_1, s32 param_2) {
     s32 local_20[2] = {0x3c100, 0x51000};
     s32 iVar1;

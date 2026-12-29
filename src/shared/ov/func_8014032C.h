@@ -5,7 +5,7 @@ s32 func_8014032C(s16 panel, s16 cursor) {
     s32 item;
     s32 state;
 
-    text = (char *)guess_g_EmptyText;
+    text = guess_g_EmptyText;
     switch (panel) {
     case 0:
         if (guess_TestGameFlag(engData_8017FCA4[cursor]) & 0xFF) {
@@ -30,7 +30,7 @@ s32 func_8014032C(s16 panel, s16 cursor) {
         case 2:
             if (guess_TestGameFlag(engData_801A4524[cursor]) & 0xFF) {
                 if (cursor == 5 && (guess_TestGameFlag(0x1C) & 0xFF)) {
-                    text = (char *)D_801117B4;
+                    text = D_801117B4;
                 } else {
                     text = engData_8017FD10[cursor];
                 }
@@ -57,14 +57,14 @@ s32 func_8014032C(s16 panel, s16 cursor) {
         if (cursor != 0) {
             state = guess_GetGameVarByte(engData_8017FCCF[cursor]) & 0xFF;
             if (state == 0) {
-                text = (char *)D_80112B58;
+                text = D_80112B58;
             } else if (state == 1) {
-                text = (char *)D_80112B90;
+                text = D_80112B90;
             } else {
-                text = (char *)D_80112BA8;
+                text = D_80112BA8;
             }
         } else {
-            text = (char *)D_80112BC8;
+            text = D_80112BC8;
         }
         break;
     case 6:

@@ -23,8 +23,8 @@ extern u16 D_801270C0;
 
 #include "common.h"
 
-extern u8 *D_801274C8;
-extern void *D_801274CC;
+extern struct S8012C658 *D_801274C8;
+extern struct S8012C658 *D_801274CC;
 
 #define SHARED_FN func_8017E778
 #define SHARED_SLOT D_8018F724
@@ -52,8 +52,8 @@ extern void *D_801274CC;
 void func_8017E7F8(void)
 {
 
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
+    extern struct S8012C658 *D_801274C8;
+    extern struct S8012C658 *D_801274CC;
     extern u8 *D_801151D8;
     D_801274C8 = D_8018F9A4;
     D_801274CC = D_8018FAF8;
@@ -77,8 +77,8 @@ void func_8017E884(void)
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
+    extern struct S8012C658 *D_801274C8;
+    extern struct S8012C658 *D_801274CC;
     D_801274C8 = D_8018FBD4;
     D_801274CC = D_8018FC38;
     func_8017FAB0(4);
@@ -90,8 +90,8 @@ void func_8017E8C4(void)
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
+    extern struct S8012C658 *D_801274C8;
+    extern struct S8012C658 *D_801274CC;
     D_801274C8 = D_8018FC4C;
     D_801274CC = D_8018FCD8;
     func_8017FAB0(5);
@@ -100,10 +100,10 @@ void func_8017E8C4(void)
 void func_8017E904(void)
 {
 
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
-    D_801274C8 = (u8 *)D_8018FCEC;
-    D_801274CC = (void *)&D_8018FD8C;
+    extern struct S8012C658 *D_801274C8;
+    extern struct S8012C658 *D_801274CC;
+    D_801274C8 = D_8018FCEC;
+    D_801274CC = D_8018FD8C;
     func_8017FAB0(6);
     D_8012704C = 1;
 }
@@ -942,9 +942,9 @@ void func_801805EC(s32 a0)
     obj = ((Unkstruct_8011DB30 *)a0)->unk20.val;
     cam = guess_g_PlayerModelPtr;
     CAST_WIDTH(u16, obj, 0x14) = CAST_WIDTH(u16, obj, 0x14) +
-        (((Unkstruct_8011DB30 *)a0)->unk2A.u - *(u16 *)((u8 *)cam + 0x12));
+        (((Unkstruct_8011DB30 *)a0)->unk24.w.unk2A.u - *(u16 *)((u8 *)cam + 0x12));
     cam = 0;
-    ((Unkstruct_8011DB30 *)a0)->unk2A.u = guess_g_PlayerModelPtr->head.unk10.m.vy;
+    ((Unkstruct_8011DB30 *)a0)->unk24.w.unk2A.u = guess_g_PlayerModelPtr->head.unk10.m.vy;
     if (CAST_WIDTH(s32, a0, 0x2C) == 0) {
         if (--((Unkstruct_8011DB30 *)a0)->unk1C.s != 0) {
             return;
@@ -4439,7 +4439,7 @@ void func_80187004(s32 a0) {
         if (--((Unkstruct_8011DB30 *)a0)->unk1C.s != 0) {
             return;
         }
-        if (--((Unkstruct_8011DB30 *)a0)->unk28.s != 0) {
+        if (--((Unkstruct_8011DB30 *)a0)->unk24.w.unk28.s != 0) {
             ((Unkstruct_8011DB30 *)a0)->unk1C.s = 0xA;
             ((Unkstruct_8011DB30 *)a0)->unk14.val.s -= 0x10000;
             ((Unkstruct_8011DB30 *)a0)->unk4.i.hi.u = CAST_WIDTH(s32, a0, 0x2C);

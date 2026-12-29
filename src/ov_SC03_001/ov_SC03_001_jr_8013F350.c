@@ -9,7 +9,7 @@
   /* -> frame 0xA0 (gcc adds 0x10 for the struct-copy) */
 extern s32 guess_TestGameFlag(s32);
 extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
-extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
+extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 extern s16 D_8011514C;
 extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
 
@@ -29,9 +29,9 @@ extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
 
 extern s16   guess_GetMenuPanelCursorIndex(s16);
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);
-extern u32 *func_800D29F8(s32, s32, void *, s32, s32);
+extern u32 *func_800D29F8(s32, u32 *, void *, s32, s32);
 
-extern s32    guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
+extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 extern u16    guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 
 #include "../shared/ov/func_8013FAF8.h"

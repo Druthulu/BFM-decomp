@@ -3,14 +3,14 @@
 Unkstruct_801202A0 *func_8014C168(s32 * param_1, s32 param_2)
 {
     u32 i;
-    u16 *p;
+    Unkstruct_801202A0 *p;
     i = 0;
-    p = (u16 *)guess_g_ObjectTable;
+    p = guess_g_ObjectTable;
     for (; i < 0x60; i++) {
-        if (*p == param_2) {
+        if (p->unk0 == param_2) {
             return p;
         }
-        p = (u16 *)((u8 *)p + 0x10C);
+        p++;
     }
     return 0;
 }

@@ -11,7 +11,7 @@ void func_80166F58(Unkstruct_8011D030 *param_1, s32 param_2, s32 param_3, s32 pa
     int eq;
 
     iVar2 = 0;
-    puVar1 = (Unkstruct_8011D030 *)&guess_g_SmallObjectPool;
+    puVar1 = guess_g_SmallObjectPool;
     t2 = (short)param_2;
     p2 = (short)t2;
     t3 = (short)param_3;

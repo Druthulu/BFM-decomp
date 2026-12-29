@@ -4,14 +4,14 @@ void func_80162968(Unkstruct_80162870 *param_1)
 {
     Unkstruct_80162870 *p;
     Unkstruct_80126B58 *iVar4;
-    int iVar3;
+    MATRIX *iVar3;
     Unkstruct_800B5BD8 *iVar5;
     short sVar2;
     int iVar6;
     p = param_1;
     iVar4 = p->unk4;
     iVar5 = p->unk8.s;
-    iVar3 = (u8 *)p + 0xc;
+    iVar3 = &p->unkC;
     iVar5->head.unk10.m.vx =
         (short)ratan2(iVar4->unk80.v.vz, iVar4->unk80.v.vy);
     sVar2 = (short)func_80047D3C((int)iVar4->unk80.v.vz * (int)iVar4->unk80.v.vz +
@@ -19,10 +19,10 @@ void func_80162968(Unkstruct_80162870 *param_1)
     iVar5->head.unk10.m.vz =
         (short)ratan2(iVar4->unk80.v.vx, -(int)sVar2);
     func_80013F3C(iVar3);
-    func_800126C4(iVar3, iVar5->head.unk10.m.vx);
-    func_800123F0(iVar3, iVar5->head.unk10.m.vz);
-    func_80012558(iVar3, iVar4->unk20.h->unk10.m.vy);
-    func_800126C4(iVar3, 0x400);
+    func_800126C4((s32)iVar3, iVar5->head.unk10.m.vx);
+    func_800123F0((s32)iVar3, iVar5->head.unk10.m.vz);
+    func_80012558((s32)iVar3, iVar4->unk20.h->unk10.m.vy);
+    func_800126C4((s32)iVar3, 0x400);
     iVar6 = ((0x300 - (int)(short)(p->unkC.t[1] - (u32)iVar4->unk8.i.hi.u)) * 0x2000) / 0x300;
     sVar2 = (short)iVar6;
     if ((iVar4->unk44.u & 0x400) != 0) {

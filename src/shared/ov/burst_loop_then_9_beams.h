@@ -33,7 +33,7 @@ void SHARED_FN(Unkstruct_8011D030 *a0) {
     } else {
         Unkstruct_8011D030 *p;
 
-        for (p = (Unkstruct_8011D030 *)&guess_g_SmallObjectPool; p < (Unkstruct_8011D030 *)&guess_g_SmallObjectPool + 30; p++) {
+        for (p = guess_g_SmallObjectPool; p < guess_g_SmallObjectPool + 30; p++) {
             if (p->unk0 == 0x2E) {
                 guess_FreeSmallObject(p);
             }

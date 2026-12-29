@@ -20,7 +20,7 @@ ret0:
     }
     bVar1 = s1->unkDE.u;
     if (bVar1 >= 0x21) {
-        SVECTOR *base = (SVECTOR *)(D_80126DB0);
+        SVECTOR *base = &D_80126DB0;
         func_80015954(base, (s32)s1 + 4);
         memcpy(&s1->unk88, base, 8);
         s1->unk90.v = s1->unk88.v;

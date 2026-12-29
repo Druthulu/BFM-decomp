@@ -100,7 +100,7 @@ void func_80163EC8(Ent_80164930_80164930 *param_1)
             guess_PostActorEvent(iVar7, 0x21, uVar4, &buf, iVar8->head.unk10.m.vy);
             if ((iVar7->unkB4 & 0x40000) != 0)
             {
-                func_8014AD30(param_1, (u16 *)&buf, 0, iVar7->unk5C.h.unk60);
+                func_8014AD30(param_1, &buf, 0, iVar7->unk5C.h.unk60);
             }
         }
     }

@@ -4,8 +4,8 @@
  * Confidence low, xref chain: +8 = a1, +0xC = a1 + 0x14; func_8013C0F8 adds the base to the offsets and to the link of each GPU polygon packet (codes 0x24..0x3E)
  * Names ledger: config/names.tsv guess_InitPacketModel */
 void guess_InitPacketModel(Unkstruct_8017FA5C *a0, Unkstruct_8017FA5C_2 *a1) {
-    void *p = a1;
+    Unkstruct_8017FA5C_2 *p = a1;
     a0->unk8 = a1;
-    a0->unkC = (u8 *)p + 0x14;
+    a0->unkC.parts = p->unk14;
     func_8013C0F8(a1);
 }

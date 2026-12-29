@@ -1,7 +1,7 @@
 /* func_801571C4 — shared body (overlay slot 0x80128158, h_exact b04b8b2c). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
-u32 func_801571C4(Unkstruct_80126B58 *a0, u16 a1, u16 a2, SVECTOR *a3, SVECTOR *a4, s32 a5, s32 a6, s32 *a7, s32 a8, s32 a9, u16 a10, u8 *a11, u8 *a12)
+u32 func_801571C4(Unkstruct_80126B58 *a0, u16 a1, u16 a2, SVECTOR *a3, SVECTOR *a4, SVECTOR *a5, SVECTOR *a6, s32 *a7, SVECTOR *a8, s32 a9, u16 a10, u8 *a11, u8 *a12)
 {
   s16 sp18[4];
   u16 local_40;
@@ -20,7 +20,7 @@ u32 func_801571C4(Unkstruct_80126B58 *a0, u16 a1, u16 a2, SVECTOR *a3, SVECTOR *
     *a11 = (u16)a4->pad >> 13;
     *a12 = a4->pad;
     ret = 2;
-    __builtin_memcpy((void *)a6, &guess_g_BoxHitNormalX, 8);
+    *a6 = guess_g_BoxHitNormalX;
   }
   counter = 0;
   s4val = a1;
@@ -37,7 +37,7 @@ u32 func_801571C4(Unkstruct_80126B58 *a0, u16 a1, u16 a2, SVECTOR *a3, SVECTOR *
         {
           *a11 = func_8014C918(a0, e->unk75);
           *a12 = 0;
-          __builtin_memcpy((void *)a6, &guess_g_BoxHitNormalX, 8);
+          *a6 = guess_g_BoxHitNormalX;
           ret |= 4;
           *a7 = (s32)e;
         }
@@ -53,9 +53,9 @@ u32 func_801571C4(Unkstruct_80126B58 *a0, u16 a1, u16 a2, SVECTOR *a3, SVECTOR *
             sp18[3] = 0;
           }
           guess_PostActorEvent(e, a1, a2 & 0x7fff, sp18, a0->unk20.h->unk10.m.vy);
-          __builtin_memcpy((void *)a5, &guess_g_BoxHitNormalX, 8);
+          *a5 = guess_g_BoxHitNormalX;
           *a7 = (s32)e;
-          __builtin_memcpy((void *)a8, &guess_g_BoxHitCenterX, 8);
+          *a8 = guess_g_BoxHitCenterX;
           ret |= 1;
           if ((a9 & 0x7f) != 0)
           {

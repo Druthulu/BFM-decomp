@@ -29,8 +29,8 @@ extern void func_80178BF8(void);
 
 /* NOTE: func_8017D540 is DEFINED later in this TU as `int func_8017D540(int)`.
  * Conform to that signature (byte-neutral: return value unused, $a0 = 0). */
-extern u8 *D_801274C8;
-extern void *D_801274CC;
+extern struct S8012C658 *D_801274C8;
+extern struct S8012C658 *D_801274CC;
 
 void func_8017CD9C(void)
 {
@@ -38,16 +38,16 @@ void func_8017CD9C(void)
     guess_SetGameFlag(0xCA, 1);
     func_800291F0(4, 0xCA);
     guess_RequestSound(6, 0);
-    D_801274C8 = (u8 *)&D_80185E50;
-    D_801274CC = (void *)&D_80185EF0;
+    D_801274C8 = D_80185E50;
+    D_801274CC = D_80185EF0;
     func_8017D540(0);
 }
 
 
 #include "common.h"
 
-extern u8 *D_801274C8;
-extern void *D_801274CC;
+extern struct S8012C658 *D_801274C8;
+extern struct S8012C658 *D_801274CC;
 
 void func_8017CE0C(void)
 {
@@ -55,8 +55,8 @@ void func_8017CE0C(void)
     guess_SetGameFlag(0xCB, 1);
     func_800291F0(4, 0xCB);
     guess_RequestSound(6, 0);
-    D_801274C8 = (u8 *)&D_80185F04;
-    D_801274CC = (void *)&D_80185FE0;
+    D_801274C8 = D_80185F04;
+    D_801274CC = D_80185FE0;
     ((void (*)(s32))func_8017D540)(1);
 }
 

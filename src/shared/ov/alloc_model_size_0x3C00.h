@@ -7,7 +7,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         guess_FreeActorDuringSpawn(a0);
         return;
     }
-    func_8001C810(model, (s32 *)engData_80190F74);
+    func_8001C810(model, engData_80190F74);
     guess_StartActorSequence(a0, engData_8017EF34);
     a0->unk20.m = model;
     model->head.unk18.w.unk1A.s = 0x3C00;

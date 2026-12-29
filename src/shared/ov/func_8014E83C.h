@@ -3,11 +3,11 @@
 s32 func_8014E83C(Unkstruct_80126B58 *arg0, SVECTOR *arg1, SVECTOR *arg2)
 {
     Unkstruct_801202A0 *p;  /* $s1 */
-    u8 *end;
+    Unkstruct_801202A0 *end;
     s32 t;
     p = guess_g_ObjectTable;
     if ((u32)p < (u32)(p + 96)) {
-        end = (u8 *)p + 0x6480;
+        end = p + 96;
         do {
             if (p->unk0 != 0 && (p->unk5C.h.unk5C & 0x20) &&
                 (t = p->unk58, t != 0) &&
@@ -19,7 +19,7 @@ s32 func_8014E83C(Unkstruct_80126B58 *arg0, SVECTOR *arg1, SVECTOR *arg2)
                 return 1;
             }
             p += 1;
-        } while ((u32)p < (u32)end);
+        } while (p < end);
     }
     return 0;
 }

@@ -3,7 +3,7 @@
 void func_8014BDE8(s32 a0) {
     Unkstruct_80126B58 *s0 = a0;
     Blk8_80133CD4 sp10;
-    s16 sp18[4];
+    SVECTOR sp18;
     if (guess_GetPlayerControlScript() != 0) {
         return;
     }
@@ -11,8 +11,8 @@ void func_8014BDE8(s32 a0) {
         return;
     }
     sp10 = s0->unk98.v;
-    guess_CopyVec3HighHalves(&s0->unk4, (s32 *)sp18);
-    sp18[1] = 0;
+    guess_CopyVec3HighHalves(&s0->unk4, &sp18);
+    sp18.vy = 0;
     sp10.vy = 0;
-    func_80029ED4((func_80013294(&sp10, sp18) << 16) >> 16);
+    func_80029ED4((func_80013294(&sp10, &sp18) << 16) >> 16);
 }

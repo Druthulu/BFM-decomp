@@ -5,7 +5,7 @@ extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerP
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
 extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
 void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2) {
-    short *psVar3;
+    Unkstruct_8011D030 *psVar3;
     s32 iVar4;
     s32 sVar2;
     s32 t;
@@ -17,9 +17,9 @@ void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2) {
         return;
     }
     iVar4 = 0;
-    psVar3 = (short *)&guess_g_SmallObjectPool;
+    psVar3 = guess_g_SmallObjectPool;
     do {
-        sVar2 = (u16)*psVar3;
+        sVar2 = psVar3->unk0;
         if (sVar2 == 0 || sVar2 == 3 || sVar2 == 9) {
             ((void (*)(void))guess_FreeSmallObject)();
             guess_SpawnSmallObject(
@@ -30,6 +30,6 @@ void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2) {
         }
         t = iVar4 + 1;
         do { iVar4 = t; } while (0);
-        psVar3 = psVar3 + 0x2c;
+        psVar3++;
     } while ((s16)t < 0x1e);
 }

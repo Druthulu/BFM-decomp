@@ -3,10 +3,10 @@
 void func_8017D6EC(Unkstruct_8011D030 *a0)
 {
     s32 t;
-    s32 *sub;
+    Unkstruct_80126B58 *sub;
 
     t = a0->unk1C.s;
-    sub = (s32 *)a0->unk34.e;
+    sub = a0->unk34.pl;
     a0->unk1C.s = t + 1;
     if (t < 0x20) {
         a0->unk24.w.unk2A.u = a0->unk24.w.unk2A.u - 0x10;

@@ -2,7 +2,7 @@
  * exemplar src/ov_SC03_104/ov_SC03_104_jr_8017CA80.c:1148 · rank 1/3 by (casts of every form + !FAKE markers + pins, lowest address): casts 1, markers 0 */
 void SHARED_FN(Unkstruct_801202A0 *arg0) {
     func_8012CBF4(arg0);
-    if (func_80013478(&arg0->unk4, &arg0->unk88) < 0x101) {
+    if (func_80013478(&arg0->unk4, &arg0->unk88.sv) < 0x101) {
         arg0->unk20.h->unk10.m.vx = 0;
         arg0->unk2 = 4;
     }

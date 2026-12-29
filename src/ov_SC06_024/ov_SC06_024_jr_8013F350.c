@@ -22,7 +22,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 // @unstuck(P36): none — MATCH (312/312, relocation-masked)
 
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);
-extern u32 *func_800D29F8(s32, s32, void *, s32, s32);
+extern u32 *func_800D29F8(s32, u32 *, void *, s32, s32);
 
 #include "../shared/ov/func_8013FAF8.h"
 

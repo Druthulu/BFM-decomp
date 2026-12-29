@@ -3,10 +3,10 @@
 s32 func_80146B9C(D_87298 *arg0)
 {
     Unkstruct_8011D030 *p;
-    u8 *end;
-    p = (Unkstruct_8011D030 *)(&D_8011DA28);
-    end = (u8 *)p - 0x9F8;
-    if ((u32)p >= (u32)end) {
+    Unkstruct_8011D030 *end;
+    p = &D_8011DA28;
+    end = p - 29;
+    if (p >= end) {
         do {
             if (p->unk0 == 0) {
                 p->unk34.val = arg0->vx;
@@ -19,7 +19,7 @@ s32 func_80146B9C(D_87298 *arg0)
                 return (s32)p;
             }
             p -= 1;
-        } while ((u32)p >= (u32)end);
+        } while (p >= end);
     }
     return 0;
 }

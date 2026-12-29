@@ -18,10 +18,10 @@ void func_801775E0(Sp_80175DA8 *param_1, s32 param_2) {
         s0->code.c.g0 = 0x10;
         goto L684;
     }
-    func_801776EC((u8 *)s0);
+    func_801776EC(s0);
     goto L684;
 docall:
-    func_801776EC((u8 *)s0);
+    func_801776EC(s0);
     goto L684;
 store:
     s0->code.c.g0 = 0xff;
@@ -32,7 +32,7 @@ L684:
     t = pp + 0x48;
     s0->uv.tile.h = sVar1;
     s0->xy.p.y = t - sVar1;
-    if (base->unk47 != 0) { s0 = (Sp_80175DA8 *)param_1 + 1; v = 0xa0; } else { s0 = (Sp_80175DA8 *)param_1 + 1; v = 0x40; }
+    if (base->unk47 != 0) { s0 = param_1 + 1; v = 0xa0; } else { s0 = param_1 + 1; v = 0x40; }
     s0->code.c.b0 = v;
     s0->xy.p.y = pp;
 }

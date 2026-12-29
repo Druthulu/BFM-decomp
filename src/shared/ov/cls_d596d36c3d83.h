@@ -8,7 +8,7 @@ void SHARED_FN(Unkstruct_8011DB30 *param_1)
 
     param_1->unk20.spr->head.unk24.b.unk27.u = 0x9c;
 
-    guess_StartPairSequence((u32)param_1->unk20.val, (PairSeqCur_80128D60 *)&param_1->unk24, (s32)&D_800D3888);
+    guess_StartPairSequence((u32)param_1->unk20.val, &param_1->unk24.seq, (s32)&D_800D3888);
 
     param_1->unk2.u = param_1->unk2.u + 1;
 }

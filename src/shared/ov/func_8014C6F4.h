@@ -2,8 +2,9 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8014C6F4(Unkstruct_80126B58 *a) {
     u8 *p = &guess_g_PlayerRecord;
-    u8 *e;
-    u8 *lim;
+    Ent_80164930_80164930 *e;
+    Ent_80164930_80164930 *lim;
+    Ent_80164930_80164930 *ent;
     s32 want;
     HiLo32 *src;
     if ((a->unk44.u & 2) != 0) {
@@ -20,18 +21,18 @@ void func_8014C6F4(Unkstruct_80126B58 *a) {
     }
     if (p[0x49] == 0x17) {
         want = 0x22;
-        src = (HiLo32 *)D_8011F9D0;
-        lim = (u8 *)src + 0xC30;
-        for (; (s32)src < lim; src += 0x1a) {
-            if (src->i.lo == want) {
-                e = (u8 *)src;
+        ent = D_8011F9D0;
+        lim = ent + 0x1E;
+        for (; ent < lim; ent++) {
+            if (ent->f0 == want) {
+                e = ent;
                 goto found;
             }
         }
         e = 0;
     found:
         if (e != 0) {
-            guess_CopyVec3HighHalves((s32)(e + 4), (s32 *)((u8 *)a + 0x15C));
+            guess_CopyVec3HighHalves(&e->unk4, &a->unk15C.v);
             goto done;
         }
     }

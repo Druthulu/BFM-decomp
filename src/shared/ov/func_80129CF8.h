@@ -11,14 +11,14 @@ void guess_UpdateCamera(void)
 {
     MATRIX view; /* unused: reserves the extra 0x20 frame bytes the target has */
     s32 *cam;
-    s32 *p1;
+    Unkstruct_80126948 *p1;
     Unkstruct_8012956C *p2;
     s32 a;
     s32 b;
     s32 iVar2;
     func_8012A328();
     p2 = guess_g_RenderWork;
-    p1 = (s32 *)&D_80126DB8;
+    p1 = &D_80126DB8;
     if (aD801150D6_u == 1) {
         cam = D_80126E60;
     } else if (aD801150D6_u == 2) {
@@ -34,42 +34,42 @@ void guess_UpdateCamera(void)
     }
     GsSetProjection(cam[2]);
     if (D_80127504 != 0) {
-        p1[0xf] = (s16)func_80012F74((s16)p1[0xf], (s16)cam[0xf], 2, 1);
-        p1[0x10] = (s16)func_80012F74((s16)p1[0x10], (s16)cam[0x10], 2, 1);
-        p1[0x11] = (s16)func_80012F74((s16)p1[0x11], (s16)cam[0x11], 2, 1);
-        p1[0x12] = (s16)func_80012F74((s16)p1[0x12], (s16)cam[0x12], 2, 1);
-        p1[0x13] = (s16)func_80012F74((s16)p1[0x13], (s16)cam[0x13], 2, 1);
-        p1[0x14] = (s16)func_80012F74((s16)p1[0x14], (s16)cam[0x14], 2, 1);
-        p1[0x15] = (s16)func_80012F74((s16)p1[0x15], (s16)cam[0x15], 2, 1);
+        p1->unk3C.w.unk3C = (s16)func_80012F74((s16)p1->unk3C.w.unk3C, (s16)cam[0xf], 2, 1);
+        p1->unk3C.w.unk40 = (s16)func_80012F74((s16)p1->unk3C.w.unk40, (s16)cam[0x10], 2, 1);
+        p1->unk3C.w.unk44 = (s16)func_80012F74((s16)p1->unk3C.w.unk44, (s16)cam[0x11], 2, 1);
+        p1->unk3C.w.unk48 = (s16)func_80012F74((s16)p1->unk3C.w.unk48, (s16)cam[0x12], 2, 1);
+        p1->unk3C.w.unk4C = (s16)func_80012F74((s16)p1->unk3C.w.unk4C, (s16)cam[0x13], 2, 1);
+        p1->unk3C.w.unk50 = (s16)func_80012F74((s16)p1->unk3C.w.unk50, (s16)cam[0x14], 2, 1);
+        p1->unk3C.w.unk54 = (s16)func_80012F74((s16)p1->unk3C.w.unk54, (s16)cam[0x15], 2, 1);
         D_80127504 = D_80127504 - 1;
     } else {
-        p1[0xf] = cam[0xf];
-        p1[0x10] = cam[0x10];
-        p1[0x11] = cam[0x11];
-        p1[0x12] = cam[0x12];
-        p1[0x13] = cam[0x13];
-        p1[0x14] = cam[0x14];
-        p1[0x15] = cam[0x15];
+        p1->unk3C.w.unk3C = cam[0xf];
+        p1->unk3C.w.unk40 = cam[0x10];
+        p1->unk3C.w.unk44 = cam[0x11];
+        p1->unk3C.w.unk48 = cam[0x12];
+        p1->unk3C.w.unk4C = cam[0x13];
+        p1->unk3C.w.unk50 = cam[0x14];
+        p1->unk3C.w.unk54 = cam[0x15];
     }
-    a = p1[0xf];
+    a = p1->unk3C.w.unk3C;
     b = cam[0x1f];
     cam[0x17] = a + b;
-    a = p1[0x10];
+    a = p1->unk3C.w.unk40;
     b = cam[0x20];
     cam[0x18] = a + b;
-    a = p1[0x11];
+    a = p1->unk3C.w.unk44;
     b = cam[0x21];
     cam[0x19] = a + b;
-    a = p1[0x12];
+    a = p1->unk3C.w.unk48;
     b = cam[0x22];
     cam[0x1a] = a + b;
-    a = p1[0x13];
+    a = p1->unk3C.w.unk4C;
     b = cam[0x23];
     cam[0x1b] = a + b;
-    a = p1[0x14];
+    a = p1->unk3C.w.unk50;
     b = cam[0x24];
     cam[0x1c] = a + b;
-    iVar2 = p1[0x15] + cam[0x25];
+    iVar2 = p1->unk3C.w.unk54 + cam[0x25];
     cam[0x1e] = cam[0x16];
     cam[0x1d] = iVar2;
     GsSetRefView2L(&cam[0x17]);

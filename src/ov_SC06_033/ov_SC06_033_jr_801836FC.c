@@ -435,7 +435,6 @@ s32 p;
 
 /* holds a pointer value */
 
-extern s32  func_80013478(s32 a0, s32 a1);
 
 /* an angle up to 0x400 to either side of the player's back */
 static inline s32 AngleBehindPlayer(void) {

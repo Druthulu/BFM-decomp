@@ -8,15 +8,12 @@ s32 func_8013A8FC(struct S8013A0A4 *arg0) {
         return 1;
     }
     if (arg0->unk40 == 0) {
-        i = 0;
-        do {
-            if (((Cursor_8013A9B4 *)(i + (s32)D_8011DA80))->unk0 == 0) {
-                p = (Cursor_8013A9B4 *)(i + (s32)D_8011DA80);
+        for (i = 0; i < 2; i++) {
+            if (D_8011DA80[i].unk0 == 0) {
+                p = &D_8011DA80[i];
                 goto post;
             }
-            i += 0x10;
-        } while (i < 0x20);
-        i = 0;
+        }
         p = 0;
     post:
         if (p != 0) {

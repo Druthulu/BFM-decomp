@@ -1,6 +1,6 @@
 /* func_8013914C — shared body (overlay slot 0x80128158, h_exact 636de43a). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-s32 func_8013914C(struct S8013A0A4 *a0, DVECTOR *a1) {
+s32 func_8013914C(struct S8013A0A4 *a0, RECT *a1) {
     s32 t;
     if ((s32)a0->unk14.u >= a0->unk2C) {
         if (func_80139220(a0) != 0) {
@@ -8,9 +8,9 @@ s32 func_8013914C(struct S8013A0A4 *a0, DVECTOR *a1) {
         }
     }
     t = a0->unk14.u;
-    a1->vx = a0->unk38.u + ((u32)(t * 3) >> 1);
+    a1->x = a0->unk38.u + ((u32)(t * 3) >> 1);
     t = a0->unk12.u;
-    a1->vy = a0->unk3A.u + ((t * 3) << 2);
+    a1->y = a0->unk3A.u + ((t * 3) << 2);
     a0->unk14.s = a0->unk14.u + 1;
     return 0;
 }

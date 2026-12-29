@@ -1,6 +1,6 @@
 /* func_8017742C — shared body (overlay slot 0x80128158, h_exact eb5a3490). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-u32 *func_8017742C(Sp_80175DA8 *param_1, s32 param_2, s32 param_3) {
+Sp_80175DA8 *func_8017742C(Sp_80175DA8 *param_1, s32 param_2, s32 param_3) {
     s16 sVar1;
     u32 uVar2;
     Sp_80175DA8 *a3 = param_1;
@@ -66,5 +66,5 @@ u32 *func_8017742C(Sp_80175DA8 *param_1, s32 param_2, s32 param_3) {
     t0->uv.tile.h = 0x48;
     t0->xy.p.x = t1;
     t0->xy.p.y = param_3;
-    return (u32 *)(a3 + 1);
+    return a3 + 1;
 }

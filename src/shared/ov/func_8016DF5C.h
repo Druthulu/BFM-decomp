@@ -7,15 +7,15 @@ void func_8016DF5C(Unkstruct_8011D030 *param_1)
     iVar8 = param_1->unk34.a;
     if ((param_1->unk2C.val.u & 0x8000) == 0) {
         u16 uVar7 = 0;
-        u16 *psVar6 = (u16 *)&guess_g_SmallObjectPool;
+        Unkstruct_8011D030 *psVar6 = guess_g_SmallObjectPool;
         Unkstruct_800B5BD8 *iNew;
         Poly12Obj *base;
         do {
-            if (psVar6 != (u16 *)(param_1) && (*psVar6 == 0x41 || *psVar6 == 0x48)) {
-                ((void (*)(void *))guess_FreeSmallObject)(psVar6);
+            if (psVar6 != param_1 && (psVar6->unk0 == 0x41 || psVar6->unk0 == 0x48)) {
+                guess_FreeSmallObject(psVar6);
             }
             uVar7++;
-            psVar6 += 0x2c;
+            psVar6++;
         } while (uVar7 < 0x1e);
         iNew = ((s32(*)())guess_AllocSpriteObject)();
         if (iNew == 0) {

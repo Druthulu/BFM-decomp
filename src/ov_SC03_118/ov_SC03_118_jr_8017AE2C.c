@@ -583,7 +583,7 @@ extern s16 D_80126B3A;
 #undef SHARED_FN
 
 extern s32 guess_TestGameFlag(s32 arg);
-extern s32  func_80143970(s32 a0);
+extern s32 func_80143970(Unkstruct_801202A0 *);
 
 /* --- overlay-local data; none of these are declared anywhere in the TU. --- */
 

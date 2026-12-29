@@ -3,15 +3,15 @@
 void SHARED_FN(Unkstruct_801202A0 *param_1, s32 param_2)
 {
     MATRIX sp10;
-    s32 sp30[3];
+    VECTOR sp30;
 
     param_1->unk100.kcls_0b021a360555.unk104.vy =
         param_1->unk100.kcls_0b021a360555.unk104.vy +
         guess_GetAngleStepToward(param_1->unk100.kcls_0b021a360555.unk104.vy, func_8012B864(param_1),
                       param_1->extC.kcls_0b021a360555.unkE8);
-    sp30[1] = 0;
-    sp30[0] = 0;
-    sp30[2] = param_2;
+    sp30.vy = 0;
+    sp30.vx = 0;
+    sp30.vz = param_2;
     RotMatrixZYX(&param_1->unk100.kcls_0b021a360555.unk104, &sp10);
-    ApplyMatrixLV(&sp10, sp30, (u8 *)param_1 + 0x10);
+    ApplyMatrixLV(&sp10, &sp30, (VECTOR *)&param_1->unk10);
 }

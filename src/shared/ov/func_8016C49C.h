@@ -13,7 +13,7 @@ s32 func_8016C49C(Unkstruct_8011D030 *param_1_arg) {
     param_1->unk24.w.unk28.u = iVar5->unk36;
     if ((param_1->unk2C.val.u & 0x8000) == 0) {
         short iVar4 = 0;
-        Unkstruct_8011D030 *psVar3 = (Unkstruct_8011D030 *)&guess_g_SmallObjectPool;
+        Unkstruct_8011D030 *psVar3 = guess_g_SmallObjectPool;
         do {
             if (psVar3 != param_1 && psVar3->unk0 == 0x30) {
                 guess_FreeSmallObject(psVar3);

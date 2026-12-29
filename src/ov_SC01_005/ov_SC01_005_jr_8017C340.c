@@ -502,7 +502,7 @@ void func_8017DEFC(void) {
 
 void func_8017E108(void)
 {
-    extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
+    extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 
     s32 b;
     s32 r;
@@ -546,7 +546,7 @@ void func_8017E108(void)
 
 
 void func_8017E258(void) {
-    extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
+    extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 
     s32 flags;
     s32 pad[2];
@@ -804,7 +804,7 @@ void func_8017E6BC(void) {
 
              /* 0x14 stride */
 
-    extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
+    extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 
     extern s32  func_80137D08(s32, void *, s16);
     extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);
@@ -917,7 +917,7 @@ void func_8017E6BC(void) {
  */
 
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);
-extern u32 *func_800D29F8(s32, s32, void *, s32, s32);
+extern u32 *func_800D29F8(s32, u32 *, void *, s32, s32);
 
 s32 *func_8017E978(s32 *ot, Panel_8017E978 *w0, s16 idx) {
     Panel_8017E978 *w;

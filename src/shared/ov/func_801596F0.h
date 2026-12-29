@@ -3,9 +3,9 @@ s32 func_801596F0(Dst *param_1) {
     extern s16 guess_g_BackgroundLayerPriority[]; // Names ledger: config/names.tsv guess_g_BackgroundLayerPriority
     extern u16 D_801270C0;
     extern u32 guess_g_PlayerModelObject[]; // Names ledger: config/names.tsv guess_g_PlayerModelObject
-    u8 *base = &guess_g_RenderWork->unk0;
+    Unkstruct_8012956C *base = guess_g_RenderWork;
     s32 v;
-    u32 *p;
+    Unkstruct_800B5BD8 *p;
     u32 *q;
 
     v = param_1->unk28 - 1;
@@ -15,20 +15,20 @@ s32 func_801596F0(Dst *param_1) {
         guess_g_BackgroundLayerPriority[0] = 0x7fff;
         D_800B9B00 = 0x7fff;
 
-        for (p = (u32 *)(base + 0x65A8); p < (u32 *)(base + 0x9DA8); p += 0xe) {
-            p[1] |= 0x80000000;
+        for (p = base->unk65A8; p < base->unk65A8 + 0x100; p++) {
+            p->head.unk4.u |= 0x80000000;
         }
 
-        if ((u32 *)(base + 0x2A8) < (u32 *)(base + 0x65A8)) {
+        if (base->unk2A8 < base->unk2A8 + 0xC0) {
             u32 orc = 0x80000000;
             u32 *ab = guess_g_PlayerModelObject;
-            q = (u32 *)(base + 0x2AC);
+            q = &base->unk2A8[0].head.unk4.u;
             do {
                 if (q < ab + 1 || q >= ab + 0x22) {
                     *q |= orc;
                 }
                 q += 0x21;
-            } while (q < (u32 *)(base + 0x65AC));
+            } while (q < &base->unk65A8[0].head.unk4.u);
         }
 
         D_801270C0 = 3;

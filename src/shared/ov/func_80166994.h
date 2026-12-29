@@ -10,11 +10,11 @@ s32 func_80166994(param_1, param_2, param_3, param_4)
 
     Trail *p = &engData_801A4740[param_3];
     s32 uVar6 = param_1->unk34.val;
-    s16 v10[4];
-    s16 v18[4];
-    s16 v20[4];
-    s16 v28[4];
-    s16 out[4];
+    SVECTOR v10;
+    SVECTOR v18;
+    SVECTOR v20;
+    SVECTOR v28;
+    SVECTOR out;
     s32 c;
 
     switch (param_2) {
@@ -25,12 +25,12 @@ s32 func_80166994(param_1, param_2, param_3, param_4)
         p->timer = 0xf4;
         break;
     case 1:
-        v20[0] = p->e[p->idx].unk0.v0.unk0;
-        v20[1] = p->e[p->idx].unk0.v0.unk2;
-        v20[2] = p->e[p->idx].unk0.v0.unk4;
-        v28[0] = p->e[p->idx].unk0.v0.unk6;
-        v28[1] = p->e[p->idx].unk0.v0.unk8;
-        v28[2] = p->e[p->idx].unk0.v0.unkA;
+        v20.vx = p->e[p->idx].unk0.v0.unk0;
+        v20.vy = p->e[p->idx].unk0.v0.unk2;
+        v20.vz = p->e[p->idx].unk0.v0.unk4;
+        v28.vx = p->e[p->idx].unk0.v0.unk6;
+        v28.vy = p->e[p->idx].unk0.v0.unk8;
+        v28.vz = p->e[p->idx].unk0.v0.unkA;
         c = p->idx;
         p->idx = c + 1;
         if ((u8)(c + 1) > 0xf) {
@@ -58,34 +58,34 @@ s32 func_80166994(param_1, param_2, param_3, param_4)
     }
 
     if (param_3 < 2) {
-        guess_GetPlayerFramePointsA(v10, v18);
+        guess_GetPlayerFramePointsA(&v10.vx, &v18.vx);
     } else {
-        guess_GetPlayerFramePointsB(v10, v18);
+        guess_GetPlayerFramePointsB(&v10.vx, &v18.vx);
     }
-    func_80165FA4(uVar6, (s32)v10, (s32)v18);
-    guess_ObjRotTransSV(uVar6, (SVECTOR *)v10, (SVECTOR *)v10);
-    RotTransSV(v18, v18, out);
+    func_80165FA4(uVar6, &v10, &v18);
+    guess_ObjRotTransSV(uVar6, &v10, &v10);
+    RotTransSV(&v18, &v18, &out);
 
     if (param_2 != 0) {
-        v20[0] = (v10[0] + v20[0]) >> 1;
-        v20[1] = (v10[1] + v20[1]) >> 1;
-        v20[2] = (v10[2] + v20[2]) >> 1;
-        v28[0] = (v18[0] + v28[0]) >> 1;
-        v28[1] = (v18[1] + v28[1]) >> 1;
-        v28[2] = (v18[2] + v28[2]) >> 1;
-        v20[0] = v20[0] - v28[0];
-        v20[1] = v20[1] - v28[1];
-        v20[2] = v20[2] - v28[2];
-        VectorNormalSS(v20, v20);
-        v20[0] = v28[0] + v20[0] / param_4;
-        v20[1] = v28[1] + v20[1] / param_4;
-        v20[2] = v28[2] + v20[2] / param_4;
-        p->e[p->idx].unk0.v0.unk0 = v20[0];
-        p->e[p->idx].unk0.v0.unk2 = v20[1];
-        p->e[p->idx].unk0.v0.unk4 = v20[2];
-        p->e[p->idx].unk0.v0.unk6 = v28[0];
-        p->e[p->idx].unk0.v0.unk8 = v28[1];
-        p->e[p->idx].unk0.v0.unkA = v28[2];
+        v20.vx = (v10.vx + v20.vx) >> 1;
+        v20.vy = (v10.vy + v20.vy) >> 1;
+        v20.vz = (v10.vz + v20.vz) >> 1;
+        v28.vx = (v18.vx + v28.vx) >> 1;
+        v28.vy = (v18.vy + v28.vy) >> 1;
+        v28.vz = (v18.vz + v28.vz) >> 1;
+        v20.vx = v20.vx - v28.vx;
+        v20.vy = v20.vy - v28.vy;
+        v20.vz = v20.vz - v28.vz;
+        VectorNormalSS(&v20, &v20);
+        v20.vx = v28.vx + v20.vx / param_4;
+        v20.vy = v28.vy + v20.vy / param_4;
+        v20.vz = v28.vz + v20.vz / param_4;
+        p->e[p->idx].unk0.v0.unk0 = v20.vx;
+        p->e[p->idx].unk0.v0.unk2 = v20.vy;
+        p->e[p->idx].unk0.v0.unk4 = v20.vz;
+        p->e[p->idx].unk0.v0.unk6 = v28.vx;
+        p->e[p->idx].unk0.v0.unk8 = v28.vy;
+        p->e[p->idx].unk0.v0.unkA = v28.vz;
         c = p->idx;
         p->idx = c + 1;
         if ((u8)(c + 1) > 0xf) {
@@ -96,11 +96,11 @@ s32 func_80166994(param_1, param_2, param_3, param_4)
         }
     }
 
-    p->e[p->idx].unk0.v0.unk0 = v10[0];
-    p->e[p->idx].unk0.v0.unk2 = v10[1];
-    p->e[p->idx].unk0.v0.unk4 = v10[2];
-    p->e[p->idx].unk0.v0.unk6 = v18[0];
-    p->e[p->idx].unk0.v0.unk8 = v18[1];
-    p->e[p->idx].unk0.v0.unkA = v18[2];
+    p->e[p->idx].unk0.v0.unk0 = v10.vx;
+    p->e[p->idx].unk0.v0.unk2 = v10.vy;
+    p->e[p->idx].unk0.v0.unk4 = v10.vz;
+    p->e[p->idx].unk0.v0.unk6 = v18.vx;
+    p->e[p->idx].unk0.v0.unk8 = v18.vy;
+    p->e[p->idx].unk0.v0.unkA = v18.vz;
     return 0;
 }

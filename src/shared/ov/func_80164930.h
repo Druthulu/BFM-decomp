@@ -14,7 +14,7 @@ void func_80164930(Ent_80164930_80164930 *param_1) {
         if (nv < -0x80) {
             int i, lim;
             Ent_80164930_80164930 *p;
-            for (i = 0, lim = 0x19, p = (Ent_80164930_80164930 *)&D_8011F9D0; i < 0x14; i++) {
+            for (i = 0, lim = 0x19, p = D_8011F9D0; i < 0x14; i++) {
                 if (p->f0 == lim && p->f50.val != 0) {
                     guess_ClearObjectAndSubObject(p);
                 }

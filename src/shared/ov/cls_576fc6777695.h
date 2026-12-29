@@ -5,14 +5,14 @@ s32 SHARED_FN(Unkstruct_801202A0 *a0)
 {
     SVECTOR in;
     SVECTOR out;
-    s32 pa; SVECTOR *pb;
+    SVECTOR *pa; SVECTOR *pb;
 
     in.vx = a0->unk4.i.hi.u;
     in.vy = a0->unk8.i.hi.u;
     in.vz = a0->unkC.i.hi.u;
-    pa = (s32)&in;
+    pa = &in;
     pb = &out;
-    __builtin_memcpy(pb, (void *)pa, 8);
+    *pb = *pa;
     out.vy += 8;
     if (func_80133784(1, &in, pb) & 0x2000) {
         return 1;

@@ -1611,7 +1611,6 @@ s32 func_80181E98_impl(void *arg) __asm__("func_80181E98");
 
 s32 func_80181E98_impl(void *arg)
 {
-    extern s32 func_80013478(s32 a0, s32 a1);
 
     struct {
         s16 in0[4];
@@ -1665,7 +1664,6 @@ s32 func_80181E98_impl(void *arg)
     return 1;
 }
 
-extern s32 func_80013478(s32 a0, s32 a1);
 
 s32 func_8018209C_impl(void *arg0) __asm__("func_8018209C");
 
@@ -2699,7 +2697,6 @@ s32 func_801840F8(s32 a0) {
     return (u32)(t - 0x64001) <= 0x14FFE;
 }
 
-extern s32 func_80013478(s32 a0, s32 a1);
 
 s32 func_8018413C(s32 a0) {
     s32 r = func_80013478(a0 + 4, (s32)&D_80126CAC);

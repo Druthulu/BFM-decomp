@@ -1,6 +1,6 @@
 /* func_8013EB7C: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 void func_8013EB7C(void) {
-    extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
+    extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
     s32 unused[2];
     s16 moved;
@@ -23,7 +23,7 @@ void func_8013EB7C(void) {
             if (text != *shown) {
                 *shown = text;
                 guess_CloseTextWindow0();
-                guess_OpenTextWindowCenteredAt(text, (s32)engData_8017FF84);
+                guess_OpenTextWindowCenteredAt(text, engData_8017FF84);
             }
         }
         func_80137B80();
@@ -31,7 +31,7 @@ void func_8013EB7C(void) {
             guess_g_MenuCategory = 0;
             guess_RequestSound(0x466, 0);
             if (guess_g_MenuPanel != 4) {
-                guess_OpenTextWindowCenteredAt((s32)guess_GetStoryGoalText(), (s32)engData_8017FF84);
+                guess_OpenTextWindowCenteredAt((s32)guess_GetStoryGoalText(), engData_8017FF84);
             }
             guess_g_MenuStep--;
         } else if ((guess_g_MenuPadPressed & 0x800) != 0 || guess_g_MenuExitRequest != 0) {

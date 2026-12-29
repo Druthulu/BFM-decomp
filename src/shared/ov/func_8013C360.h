@@ -5,7 +5,7 @@ void func_8013C360(RelocBlob_8013C414 *a0) {
     u32 i;
     p = a0->ent;
     for (i = 0; i < *(&a0->count); i++) {
-        *p->dst = *(&p->unk4.val);
+        *p->dst.p = *(&p->unk4.val);
         p = p + 1;
     }
 }

@@ -526,19 +526,19 @@ ret1:
 void func_8017DDEC(void)
 {
 
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
+    extern struct S8012C658 *D_801274C8;
+    extern struct S8012C658 *D_801274CC;
     D_8011F9C4 = 1;
     guess_SetGameFlag(0xD4, 1);
     func_800291F0(4, 0xD4);
     guess_RequestSound(6, 0);
-    D_801274C8 = (u8 *)&D_80188E98;
-    D_801274CC = (void *)&D_801890DC;
+    D_801274C8 = D_80188E98;
+    D_801274CC = D_801890DC;
     func_8017E5AC(0);
 }
 
-extern u8 *D_801274C8;
-extern void *D_801274CC;
+extern struct S8012C658 *D_801274C8;
+extern struct S8012C658 *D_801274CC;
 
 void func_8017DE5C(void)
 {
@@ -546,8 +546,8 @@ void func_8017DE5C(void)
     guess_SetGameFlag(0xD5, 1);
     func_800291F0(4, 0xD5);
     guess_RequestSound(6, 0);
-    D_801274C8 = (u8 *)&D_801890F0;
-    D_801274CC = (void *)&D_801893AC;
+    D_801274C8 = D_801890F0;
+    D_801274CC = D_801893AC;
     ((void (*)(s32))func_8017E5AC)(1);
 }
 

@@ -471,7 +471,7 @@ void func_8017D758(void) {
 
 void func_8017D964(void) {
 
-    extern s32 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
+    extern u32 *guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
     extern s16 xf168c(s32 a0) __asm__("guess_GetMenuPanelCursorIndex");
 
     s32 pad[2];
@@ -483,7 +483,7 @@ void func_8017D964(void) {
     s32 *p30;
     u16 *p12;
 
-    guess_g_MenuPacketPtr = ((s32 *)guess_g_MenuPacketBases)[guess_g_DoubleBufferIndex];
+    guess_g_MenuPacketPtr = guess_g_MenuPacketBases[guess_g_DoubleBufferIndex];
     ret = func_8017DC38();
     func_8017DF18();
     r2 = RET_AS(s32, xf168c, (s32))((s16)guess_g_MenuPanel);
@@ -518,12 +518,12 @@ void func_8017D964(void) {
 
 
 void func_8017DAB4(void) {
-    extern u8  guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
+    extern u32 *guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
 
     u16 idx;
     s32 pad[2];
 
-    guess_g_MenuPacketPtr = *(s32 *)&guess_g_MenuPacketBases[guess_g_DoubleBufferIndex * 4];
+    guess_g_MenuPacketPtr = guess_g_MenuPacketBases[guess_g_DoubleBufferIndex];
 
     if (D_80190248 != 0) {
         if (guess_GetTextWindowResult(D_8019024C) != 0) {
@@ -891,7 +891,7 @@ void func_8017DF18(void) {
  */
 
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);
-extern u32 *func_800D29F8(s32, s32, void *, s32, s32);
+extern u32 *func_800D29F8(s32, u32 *, void *, s32, s32);
 
 s32 *func_8017E1D4(s32 *ot, Panel_8017E978_8017E1D4 *w0, s16 idx) {
 

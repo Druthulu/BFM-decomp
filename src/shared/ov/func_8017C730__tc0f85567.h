@@ -23,7 +23,7 @@ void func_8017C730(Unkstruct_8017FA5C *arg0)
     Part *part;
     Prim_8017C730_tc0f85567 *prim;
     union { u8 *b; POLY_F4 *f4; PolyFT3 *ft3; Unkstruct_8018234C *f3; POLY_FT4 *ft4; u32 *w; u32 a; } pkt;
-    u32 ot;
+    u32 *ot;
     u8 *vtx;
     u8 *va, *vb, *vc, *vd;
     u32 w, code;
@@ -49,10 +49,10 @@ void func_8017C730(Unkstruct_8017FA5C *arg0)
     hv.vy = hv.vy - 0x180;
 
     pkt.b = D_800A5E60;
-    part = ((Part *)arg0->unkC);
+    part = arg0->unkC.parts;
     mdl = arg0->unk8; nparts = mdl->unk8;
     vtx = mdl->unk10;
-    ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+    ot = (u32 *)&D_800A6610[guess_g_DoubleBufferIndex << 14];
 
     for (j = 0; j < nparts; j++, part++) {
         wx = part->xx;
@@ -128,7 +128,7 @@ void func_8017C730(Unkstruct_8017FA5C *arg0)
             if ((s16)mxc >= -0x6E && (s16)mnc < 0x6F) {
                 t32 = mid;
                 if (!(hhi < t32)) { mnc = hmid; __asm__ volatile ("" : : "r" (mnc)); }  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B t8_hdr1) wall:flow-unused-result
-                prim = (Prim_8017C730_tc0f85567 *)part->unk10.v0.prim;
+                prim = part->unk10.v0.prim;
                 nprim = part->nprim;
                 for (i = 0; i < nprim; i++, prim++) {
                     w = prim->b;
@@ -172,7 +172,7 @@ void func_8017C730(Unkstruct_8017FA5C *arg0)
                                     else if (pkt.f3->unk12 < mny) mny = pkt.f3->unk12;
                                     if (my >= -0x6E && mny < 0x6F) {
                                         s32 za, zb;
-                                        u32 *otp;
+                                        s32 otz;
                                         if (gsz0 < lim && gsz1 < lim && gsz2 < lim) break;
                                         if (gsz0 > gsz1) {
                                             za = gsz0;
@@ -184,9 +184,9 @@ void func_8017C730(Unkstruct_8017FA5C *arg0)
                                         gopz = za;
                                         if (code != 4) gopz = za + 0x200;
                                         CAST_WIDTH(u32, pkt.b, 4) = prim->unk0.v0.a;
-                                        otp = (u32 *)(((gopz >> 2) << 2) + ot);
-                                        *pkt.w = (*otp & 0xFFFFFF) | 0x4000000;
-                                        *otp = (*otp & 0xFF000000) | (pkt.a & 0xFFFFFF);
+                                        otz = gopz >> 2;
+                                        *pkt.w = (ot[otz] & 0xFFFFFF) | 0x4000000;
+                                        ot[otz] = (ot[otz] & 0xFF000000) | (pkt.a & 0xFFFFFF);
                                         pkt.b += 0x14;
                                     }
                                 }
@@ -216,7 +216,7 @@ void func_8017C730(Unkstruct_8017FA5C *arg0)
                                     else if (pkt.ft3->unk18.v0.y2 < mny) mny = pkt.ft3->unk18.v0.y2;
                                     if (my >= -0x6E && mny < 0x6F) {
                                         s32 za, zb;
-                                        u32 *otp;
+                                        s32 otz;
                                         u32 *tp;
                                         u32 uvw;
                                         gte_avsz3();
@@ -229,17 +229,17 @@ void func_8017C730(Unkstruct_8017FA5C *arg0)
                                         }
                                         gopz = za;
                                         if (code != 6) gopz = za + 0x200;
-                                        tp = (u32 *)prim->unk0.v0.a;
+                                        tp = prim->unk0.tp;
                                         pkt.ft3->unk4.v0.rgbc = tp[0];
                                         uvw = tp[1] & 0x3FC0FFFF;
                                         cd = gopz - 0x174;
                                         if (cd < 0) cd = gopz - 0xF5;
-                                        otp = (u32 *)(((gopz >> 2) << 2) + ot);
+                                        otz = gopz >> 2;
                                         pkt.ft3->unkC.v0.uvc0 = uvw | (((cd >> 7) + 0x30) << 16);
                                         pkt.ft3->unk14.v0.uvp1 = tp[2];
                                         pkt.ft3->unk1C.v0.uv2 = tp[3];
-                                        *pkt.w = (*otp & 0xFFFFFF) | 0x7000000;
-                                        *otp = (*otp & 0xFF000000) | (pkt.a & 0xFFFFFF);
+                                        *pkt.w = (ot[otz] & 0xFFFFFF) | 0x7000000;
+                                        ot[otz] = (ot[otz] & 0xFF000000) | (pkt.a & 0xFFFFFF);
                                         pkt.b += 0x20;
                                     }
                                 }
@@ -278,7 +278,7 @@ void func_8017C730(Unkstruct_8017FA5C *arg0)
                                         else if (my < pkt.f4->y3) my = pkt.f4->y3;
                                         if (my >= -0x6E && mny < 0x6F) {
                                             s32 za, zb;
-                                            u32 *otp;
+                                            s32 otz;
                                             if (gsz0 < lim && gsz1 < lim && gsz2 < lim && gsz3 < lim) break;
                                             zb = gsz2;
                                             if (zb < gsz3) zb = gsz3;
@@ -288,9 +288,9 @@ void func_8017C730(Unkstruct_8017FA5C *arg0)
                                             gopz = za;
                                             if (code != 0) gopz = za + 0x200;
                                             CAST_WIDTH(u32, pkt.b, 4) = prim->unk0.v0.a;
-                                            otp = (u32 *)(((gopz >> 2) << 2) + ot);
-                                            *pkt.w = (*otp & 0xFFFFFF) | 0x5000000;
-                                            *otp = (*otp & 0xFF000000) | (pkt.a & 0xFFFFFF);
+                                            otz = gopz >> 2;
+                                            *pkt.w = (ot[otz] & 0xFFFFFF) | 0x5000000;
+                                            ot[otz] = (ot[otz] & 0xFF000000) | (pkt.a & 0xFFFFFF);
                                             pkt.b += 0x18;
                                         }
                                     }
@@ -330,7 +330,7 @@ void func_8017C730(Unkstruct_8017FA5C *arg0)
                                         else if (my < pkt.ft4->y3) my = pkt.ft4->y3;
                                         if (my >= -0x6E && mny < 0x6F) {
                                             s32 za, zb;
-                                            u32 *otp;
+                                            s32 otz;
                                             u32 *tp;
                                             u32 uvw;
                                             u32 uvm;
@@ -344,19 +344,19 @@ void func_8017C730(Unkstruct_8017FA5C *arg0)
                                             pkt.w[2] = tmpxy.w[0];
                                             pkt.w[4] = tmpxy.w[1];
                                             pkt.w[6] = tmpxy.w[2];
-                                            tp = (u32 *)prim->unk0.v0.a;
+                                            tp = prim->unk0.tp;
                                             LOWU(pkt.ft4->r0) = tp[0];
                                             uvm = tp[1] & 0x3FC0FFFF;
                                             cd = gopz - 0x174;
                                             if (cd < 0) cd = gopz - 0xF5;
-                                            otp = (u32 *)(((gopz >> 2) << 2) + ot);
+                                            otz = gopz >> 2;
                                             LOWU(pkt.ft4->u0) = uvm | (((cd >> 7) + 0x30) << 16);
                                             LOWU(pkt.ft4->u1) = tp[2];
                                             uvw = tp[3];
                                             LOHU(pkt.ft4->u2) = uvw;
                                             LOHU(pkt.ft4->u3) = uvw >> 16;
-                                            *pkt.w = (*otp & 0xFFFFFF) | 0x9000000;
-                                            *otp = (*otp & 0xFF000000) | (pkt.a & 0xFFFFFF);
+                                            *pkt.w = (ot[otz] & 0xFFFFFF) | 0x9000000;
+                                            ot[otz] = (ot[otz] & 0xFF000000) | (pkt.a & 0xFFFFFF);
                                             pkt.b += 0x28;
                                         }
                                     }

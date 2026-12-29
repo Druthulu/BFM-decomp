@@ -32,7 +32,7 @@ void func_80186764(Unkstruct_801202A0 *param_1)
     s0->head.unk20.s = (s32)engData_8017EF34[0].unk0;
     func_8001D0E8(s0, 0xDC, 0x98);
     guess_StartActorSequence(param_1, engData_8017EF34);
-    { s16 *q_2 = (s16 *)&param_1->unk2; *q_2 = 1; }
-    { u16 *q_fc = (u16 *)&param_1->unkFC.h; *q_fc = 0x10; }
+    { u16 *q_2 = &param_1->unk2; *q_2 = 1; }
+    { s16 *q_fc = &param_1->unkFC.h; *q_fc = 0x10; }
     param_1->unkDC.val = D_801270C8;
 }

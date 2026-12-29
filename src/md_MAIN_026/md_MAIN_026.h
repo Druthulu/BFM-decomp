@@ -36,7 +36,7 @@ extern s32 guess_SpawnObject(s32, void *, s32, s32, s32, s32, s32, s32);
 extern void guess_NextStep(void *);
 extern void guess_SetWaitTimer_2(void *, s32);
 extern s32 guess_TickWaitTimer_2(void *);
-extern void func_80146EC0(s32, s32, s32, s32);
+extern void func_80146EC0(s32, s32, s32, SVECTOR *);
 extern void guess_PlaySoundUnlessSkipped(s32);
 extern Ent_80164930_80164930 *func_8014C088(void *, s32);
 extern Unkstruct_801202A0 *func_8014C168(s32 *, s32);

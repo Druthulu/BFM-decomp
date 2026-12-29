@@ -1,5 +1,5 @@
 /* func_801457A4: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
-void *func_801457A4(s32 param_1) {
+HDR *func_801457A4(s32 param_1) {
     switch (param_1) {
     case 0x1010:
     case 0x1052:

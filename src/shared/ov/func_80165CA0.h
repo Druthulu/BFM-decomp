@@ -3,20 +3,20 @@
 void func_80165CA0(void) {
     s32 i;
     s32 off;
-    u16 *q;
+    Unkstruct_8011D030 *q;
     Unkstruct_8011D030 *a1; s32 base;
     Unkstruct_800B5BD8 *p; Unkstruct_8001C9D0 *m;
     short v;
     short w;
     s32 t;
-    i = 0; q = &guess_g_SmallObjectPool;
+    i = 0; q = guess_g_SmallObjectPool;
     do {
-        if (*q != 0) D_80126728[*q](q);
-        i = i + 1; q = q + 0x2c;
+        if (q->unk0 != 0) D_80126728[q->unk0](q);
+        i = i + 1; q++;
     } while (i < 0x1e);
     i = 0; off = 0;
     do {
-        base = (s32)&guess_g_SmallObjectPool; 
+        base = (s32)guess_g_SmallObjectPool; 
         a1 = (Unkstruct_8011D030 *)(off + base);
         p = a1->unk20.s;
         if (p != 0) {

@@ -3223,7 +3223,7 @@ void func_80182EA8(s32 arg0) {
         rv = rand();
         ((Unkstruct_8011DB30 *)arg0)->unk1C.s = 0x10;
         CAST_WIDTH(s32, arg0, 0x2c) = 0x200;
-        ((Unkstruct_8011DB30 *)arg0)->unk28.s = rv % 15;
+        ((Unkstruct_8011DB30 *)arg0)->unk24.w.unk28.s = rv % 15;
         ((Unkstruct_800B5BD8 *)*(s32 *)(arg0 + 0x20))->head.unk18.w.unk18.u = 0x1200;
         ((Unkstruct_800B5BD8 *)*(s32 *)(arg0 + 0x20))->head.unk18.w.unk1A.u = 0x1200;
         ((Unkstruct_8011DB30 *)arg0)->unk2.s = CAST_SIGN(u16, arg0, 2) + 1;
@@ -4644,7 +4644,6 @@ void func_80185944(s32 p) {
 
 /* holds a pointer value */
 
-extern s32  func_80013478(s32 a0, s32 a1);
 
 /* an angle up to 0x400 to either side of the player's back */
 static inline s32 AngleBehindPlayer(void) {

@@ -24,8 +24,8 @@ extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv
 
 #include "common.h"
 
-extern u8 *D_801274C8;
-extern void *D_801274CC;
+extern struct S8012C658 *D_801274C8;
+extern struct S8012C658 *D_801274CC;
 
 #define SHARED_FN func_8017CD9C
 #define SHARED_SLOT D_8018436C
@@ -37,8 +37,8 @@ extern void *D_801274CC;
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern u8 *D_801274C8;
-extern void *D_801274CC;
+extern struct S8012C658 *D_801274C8;
+extern struct S8012C658 *D_801274CC;
 
 #define SHARED_FN func_8017CDE4
 #define SHARED_SLOT D_801844C0
@@ -53,49 +53,49 @@ extern void *D_801274CC;
 
 #include "common.h"
 
-extern u8 *D_801274C8;
-extern void *D_801274CC;
+extern struct S8012C658 *D_801274C8;
+extern struct S8012C658 *D_801274CC;
 
 void func_8017CE2C(void)
 {
     func_8002931C(0x1A40000);
-    D_801274C8 = (u8 *)&D_801845D8;
-    D_801274CC = (void *)&D_80184650;
+    D_801274C8 = D_801845D8;
+    D_801274CC = D_80184650;
     func_8017DA88(2);
 }
 
-extern u8 *D_801274C8;
-extern void *D_801274CC;
+extern struct S8012C658 *D_801274C8;
+extern struct S8012C658 *D_801274CC;
 
 void func_8017CE74(void)
 {
     func_8002931C(0x1A40000);
-    D_801274C8 = (u8 *)&D_80184664;
+    D_801274C8 = D_80184664;
     D_801ABBF4 = 0;
-    D_801274CC = (void *)&D_801846B4;
+    D_801274CC = D_801846B4;
     func_8017DA88(3);
 }
 
-extern u8 *D_801274C8;
-extern void *D_801274CC;
+extern struct S8012C658 *D_801274C8;
+extern struct S8012C658 *D_801274CC;
 
 void func_8017CEC4(void)
 {
     func_8002931C(0x1A40000);
     D_801ABBF4 = 1;
-    D_801274C8 = (u8 *)&D_80184664;
-    D_801274CC = (void *)&D_801846B4;
+    D_801274C8 = D_80184664;
+    D_801274CC = D_801846B4;
     func_8017DA88(3);
 }
 
-extern u8 *D_801274C8;
-extern void *D_801274CC;
+extern struct S8012C658 *D_801274C8;
+extern struct S8012C658 *D_801274CC;
 
 void func_8017CF18(void)
 {
     func_8002931C(0x1A40000);
-    D_801274C8 = (u8 *)&D_801846C8;
-    D_801274CC = (void *)&D_8018472C;
+    D_801274C8 = D_801846C8;
+    D_801274CC = D_8018472C;
     func_8017DA88(4);
 }
 

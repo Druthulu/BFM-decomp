@@ -470,8 +470,8 @@ void func_8017D890(void) {
 
 void func_8017DA9C(void) {
 
-    extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
-    extern s32 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
+    extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
+    extern u32 *guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
     extern s16 xf168c(s32 a0) __asm__("guess_GetMenuPanelCursorIndex");
 
     s32 pad[2];
@@ -483,7 +483,7 @@ void func_8017DA9C(void) {
     s32 *p30;
     u16 *p12;
 
-    guess_g_MenuPacketPtr = ((s32 *)guess_g_MenuPacketBases)[guess_g_DoubleBufferIndex];
+    guess_g_MenuPacketPtr = guess_g_MenuPacketBases[guess_g_DoubleBufferIndex];
     ret = func_8017DD70();
     func_8017E050();
     r2 = RET_AS(s32, xf168c, (s32))((s16)guess_g_MenuPanel);
@@ -518,13 +518,13 @@ void func_8017DA9C(void) {
 
 
 void func_8017DBEC(void) {
-    extern u8  guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
-    extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
+    extern u32 *guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
+    extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 
     u16 idx;
     s32 pad[2];
 
-    guess_g_MenuPacketPtr = *(s32 *)&guess_g_MenuPacketBases[guess_g_DoubleBufferIndex * 4];
+    guess_g_MenuPacketPtr = guess_g_MenuPacketBases[guess_g_DoubleBufferIndex];
 
     if (D_801A3458 != 0) {
         if (guess_GetTextWindowResult(D_801A345C) != 0) {
@@ -775,7 +775,7 @@ void func_8017E050(void) {
 
              /* 0x14 stride */
 
-    extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
+    extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 
     extern s32  func_80137D08(s32, void *, s16);
     extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);
@@ -887,7 +887,7 @@ void func_8017E050(void) {
  */
 
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);
-extern u32 *func_800D29F8(s32, s32, void *, s32, s32);
+extern u32 *func_800D29F8(s32, u32 *, void *, s32, s32);
 
 s32 *func_8017E30C(s32 *ot, Panel_8017E978_8017E30C *w0, s16 idx) {
 

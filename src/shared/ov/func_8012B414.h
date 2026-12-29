@@ -1,11 +1,11 @@
 /* func_8012B414 — shared body (overlay slot 0x80128158, h_exact 9b181a9a). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8012B414(Unkstruct_801202A0 *a0) {
-    int q;
+    Unkstruct_8001C9D0 *q;
     Unkstruct_8001C9D0 *p;
-    q = a0->unk20.val;
+    q = a0->unk20.m;
     if (q != 0) {
-        func_8004978C((s16 *)(q + 0x10), (void *)(q + 0x34));
+        func_8004978C(&q->head.unk10.m.vx, &q->unk34.coord);
         p = a0->unk20.m;
         p->head.unk8.w.unk8.s = a0->unk4.i.hi.u + a0->unk50.w.unk50;
         p->unk34.f.unk48 = p->head.unk8.w.unk8.s;

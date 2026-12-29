@@ -49,8 +49,8 @@ void func_80163C2C(Ent_80164930_80164930 *param_1) {
         if (D_8011DB10 == 0) {
             guess_CopyVec3HighHalves(&param_1->unk4, &param_1->unk58.sv);
         } else {
-            (*D_8011DB10)((u8 *)param_1 + 0x58);
-            func_80015954(&param_1->unk58.sv, (u8 *)param_1 + 4);
+            (*D_8011DB10)((s32)&param_1->unk58.sv);
+            func_80015954(&param_1->unk58.sv, (s32)&param_1->unk4);
         }
         param_1->unk66.u = 0;
         func_80147364(4, 0x448);

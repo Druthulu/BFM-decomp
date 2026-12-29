@@ -11,8 +11,8 @@ void func_8012D3B4(s32 arg0, s32 arg1, s32 arg2) {
     SetLineF2(temp_v0);
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
-    temp_v0_2 = RotTransPers(arg0, (u8 *)temp_v0 + 8, &sp10, &sp14);
-    if ((temp_v0_2 > 0) && (sp14 >= 0) && (RotTransPers(arg1, (u8 *)temp_v0 + 0xC, &sp10, &sp14) > 0) && (sp14 >= 0)) {
+    temp_v0_2 = RotTransPers(arg0, (s32 *)&temp_v0->x0, &sp10, &sp14);
+    if ((temp_v0_2 > 0) && (sp14 >= 0) && (RotTransPers(arg1, (s32 *)&temp_v0->x1, &sp10, &sp14) > 0) && (sp14 >= 0)) {
         AddPrim(aD800A651C[guess_g_DoubleBufferIndex].a + (temp_v0_2 * 4), temp_v0);
     }
 }

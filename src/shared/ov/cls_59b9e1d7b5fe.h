@@ -2,14 +2,14 @@
  * exemplar src/ov_SC06_018/ov_SC06_018_jr_80187AEC.c:3637 · rank 2/2 by (raw casts + !FAKE markers, lowest address): casts 2, markers 0
  * rank 1 src/ov_SC06_020/ov_SC06_020_jr_80180B04.c:4211 rejected by type_census --check */
 void SHARED_FN(Unkstruct_801202A0 *p) {
-    s32 g10[4];   /* sp+0x10 */
+    VECTOR g10;   /* sp+0x10 */
     SVECTOR g20;   /* sp+0x20 */
     MATRIX buf28; /* sp+0x28 */
     u16 v;
 
-    g10[2] = 0xFFF00000;
-    g10[1] = 0;
-    g10[0] = 0;
+    g10.vz = 0xFFF00000;
+    g10.vy = 0;
+    g10.vx = 0;
     g20.vx = 0x10;
     v = p->unk64->unk20.h->unk10.m.vy +
         (u16)p->unkFC.h;
@@ -17,7 +17,7 @@ void SHARED_FN(Unkstruct_801202A0 *p) {
     p->unkFE.h = v;
     g20.vz = 0;
     RotMatrixZYX(&g20, &buf28);
-    ApplyMatrixLV(&buf28, g10, (u8 *)p + 0x10);
+    ApplyMatrixLV(&buf28, &g10, (VECTOR *)&p->unk10);
     p->unk2 = 8;
     p->unk1C = 0x40;
     func_8012B260(p);

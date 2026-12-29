@@ -8,7 +8,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 extern s32 guess_TestGameFlag(s32 arg);
 extern u8 D_80078E50;
-s32 func_8012EF70(SVECTOR *a0, Vec3s *a1);
+s32 func_8012EF70(SVECTOR *a0, SVECTOR *a1);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s16 g_PlayerHp;
 extern void func_800139C8(s32 a0, void *a1, void *a2);

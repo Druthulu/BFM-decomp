@@ -3,7 +3,7 @@
 #include "ov_MAIN_012.h"
 
 typedef void (*Handler)(Entry_tag *);
-extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
+extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 void guess_RequestSound(s32 a0, s32 a1);
 s32 func_801497A8(Unkstruct_80126B58 *a0);
 void func_801599A4(Unkstruct_80126B58 *a0);
@@ -54,7 +54,7 @@ void func_80149864(Unkstruct_80126B58 *);
 
       /* 0x14 stride, per func_8017DD28 */
 
-extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
+extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTables"); // Names ledger: config/names.tsv guess_g_FrontOrderingTables
 
 void func_8017CA18(void) { extern u16 aB9A02[] __asm__("guess_g_DoubleBufferIndex");

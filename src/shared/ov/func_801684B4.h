@@ -1,7 +1,6 @@
 /* func_801684B4 — shared body (overlay slot 0x80128158, h_exact fbef0f0b). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_801684B4(Unkstruct_8011D030 *a0) {
-    s32 *s0 = (s32 *)a0;
     if ((a0->unk34.pl->unk44.s & 0x2) == 0) {
         ((void (*)(void))guess_FreeSmallObject)();
     } else {
@@ -12,5 +11,4 @@ void func_801684B4(Unkstruct_8011D030 *a0) {
             a0->unk2.u = a0->unk2.u + 1;
         }
     }
-    (void)s0;
 }

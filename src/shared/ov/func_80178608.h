@@ -12,6 +12,6 @@ void func_80178608(void) {
     D_801270C7 = 0;
     D_801274DC = 0x271000;
     D_801274E0 = 0x400000;
-    guess_ZeroMemory((u8 *)p + 8, 0x400);
+    guess_ZeroMemory(p + 4, 0x400);
     func_8013E4B4();
 }

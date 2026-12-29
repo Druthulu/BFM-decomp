@@ -3,7 +3,7 @@
  * rank 2 src/shared/ov/func_8017509C.h rejected by type_census --check */
 s32 SHARED_FN(Unkstruct_80180FE8 *a0, s32 a1, SVECTOR *a2, SVECTOR *a3) {
     a1 = (s16)a1;
-    a0 = (u8 *)a0 + a1 * 14;
+    a0 += a1;
     if (a0->unkC == 0x7FFF) {
         return 1;
     }

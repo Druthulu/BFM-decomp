@@ -5,8 +5,8 @@ void func_80137840(s32 a0) {
     s0->unkC = 1;
     s0->unk23 = 1;
     s0->unk1A = 1;
-    s0->unk2A.s = 0x1000;
-    s0->unk28.s = 0x1000;
+    s0->unk28.w.unk2A.s = 0x1000;
+    s0->unk28.w.unk28.s = 0x1000;
     s0->unk2C = 0x24;
     s0->field_2E.s = 3;
     s0->field_4 = 0;

@@ -2,17 +2,17 @@
  * exemplar src/md_MAIN_022/md_MAIN_022.c:531 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0
  * rank 2 src/shared/ov/func_8016E3CC.h rejected by type_census --check */
 void SHARED_FN(Unkstruct_8011D030 *a0) {
-    s16 src[4];
-    u8 mtx[8];
+    SVECTOR src;
+    SVECTOR rot;
     Unkstruct_801202A0 *p;
     p = a0->unk34.act;
-    src[0] = p->unk4.i.hi.u;
-    src[1] = p->unk8.i.hi.u - 0x28;
-    src[2] = p->unkC.i.hi.u;
-    func_800D20C0((void *)src, (void *)mtx, 6);
-    a0->unk4.i.hi.s = src[0];
-    a0->unk8.i.hi.s = src[1];
-    a0->unkC.i.hi.s = src[2];
-    func_800D23D0((void *)mtx);
-    RotMatrixYXZ((void *)mtx, &a0->unk38.mat);
+    src.vx = p->unk4.i.hi.u;
+    src.vy = p->unk8.i.hi.u - 0x28;
+    src.vz = p->unkC.i.hi.u;
+    func_800D20C0(&src, &rot, 6);
+    a0->unk4.i.hi.s = src.vx;
+    a0->unk8.i.hi.s = src.vy;
+    a0->unkC.i.hi.s = src.vz;
+    func_800D23D0(&rot);
+    RotMatrixYXZ(&rot, &a0->unk38.mat);
 }

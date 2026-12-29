@@ -2,10 +2,10 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 Ent_80164930_80164930 *func_8014C088(void *a0, s32 a1) {
     Ent_80164930_80164930 *p;
-    u8 *end;
-    p = (Ent_80164930_80164930 *)(&D_8011F9D0);
-    end = (u8 *)p + 0xC30;
-    if ((s32)p >= end) {
+    Ent_80164930_80164930 *end;
+    p = D_8011F9D0;
+    end = p + 0x1E;
+    if (p >= end) {
         return 0;
     }
     do {
@@ -13,6 +13,6 @@ Ent_80164930_80164930 *func_8014C088(void *a0, s32 a1) {
             return p;
         }
         p += 1;
-    } while ((s32)p < end);
+    } while (p < end);
     return 0;
 }

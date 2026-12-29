@@ -4,7 +4,7 @@ int func_80134A74(int param_1, s16 param_2, s16 param_3, Map_80133AB0 *map)
     u32 X, Y;
     u16 Xc, Yc;
     u16 k, off, cnt;
-    u16 *cp, *lst;
+    u16 *lst;
     u16 raw;
     u32 hib;
     u16 harg;
@@ -26,10 +26,9 @@ int func_80134A74(int param_1, s16 param_2, s16 param_3, Map_80133AB0 *map)
     p18 = map->p18;
     p1C = map->p1C;
     k = (Yc * map->w + Xc) * 2;
-    cp = (u16 *)(k * 2 + (u32)map->cells);
     p14 = map->p14;
-    off = cp[0];
-    cnt = cp[1];
+    off = map->cells[k];
+    cnt = map->cells[k + 1];
     lst = (u16 *)(p14 + off) + cnt - 1;
 
     while (cnt-- != 0) {

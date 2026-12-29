@@ -5,7 +5,7 @@
 
 typedef void (*Handler)(struct Entry_8016E95C *);
 
-extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
+extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 
 extern u16 D_801EF1EC;
 extern s16 D_801EF1F0;
@@ -564,7 +564,7 @@ s32 func_8018AEE8(void) {
 
 void func_8018B238(void) {
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTables"); // Names ledger: config/names.tsv guess_g_FrontOrderingTables
-    extern s32                 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
+    extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     extern struct { s32 v; }   aD801151D0 __asm__("guess_g_MenuPacketPtr"); // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     extern Panel_S40_8018B238 *D_80115134;
     extern s16                 D_801EF274;
@@ -663,7 +663,7 @@ void func_8018B238(void) {
  */
 
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);
-extern u32 *func_800D29F8(s32, s32, void *, s32, s32);
+extern u32 *func_800D29F8(s32, u32 *, void *, s32, s32);
 
 s32 *func_8018B478(s32 *ot, Panel_8017E978_8018B478 *w0, s16 idx) {
 

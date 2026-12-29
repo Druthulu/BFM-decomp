@@ -4,7 +4,7 @@
 
 typedef void (*Handler)(Entry_tag *);
 extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
-extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
+extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 void guess_RequestSound(s32 a0, s32 a1);
 s32 func_801497A8(Unkstruct_80126B58 *a0);
@@ -493,7 +493,7 @@ void func_8017C120(void) {
 
 void func_8017C268(void)
 {
-    extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
+    extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
     s32 r;
     u32 pad[2];

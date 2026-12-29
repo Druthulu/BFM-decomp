@@ -4,7 +4,8 @@ void func_80137DD4(struct S8013A0A4 *ent, CVECTOR *arg, GsOT *work) {
     register s32 t __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
     s32 d, c, c1, sub, y;
     u32 b;
-    P_TAG_80137DD4 *q, *r;
+    POLY_G4 *q;
+    P_TAG_80137DD4 *r;
     {
         register u32 h12 __asm__("$2"), h16 __asm__("$3");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
         h12 = ent->unk12.u;
@@ -24,13 +25,13 @@ void func_80137DD4(struct S8013A0A4 *ent, CVECTOR *arg, GsOT *work) {
     y = (u32)ent->unk32 + (s16)(sub + c1) * 0xe;
     q = func_80010A08(0x48);
     arg->cd = 0;
-    func_80137FD8(ent, arg, (s32)q, (s16)y);
-    q->addr = work->unk4.v0.org[ent->unk1A].p;
+    func_80137FD8(ent, arg, q, (s16)y);
+    setaddr(q, work->unk4.v0.org[ent->unk1A].p);
     work->unk4.v0.org[ent->unk1A].p = (u32)q;
-    q = (P_TAG_80137DD4 *)((u8 *)q + 0x24);
+    q++;
     arg->cd = 1;
-    func_80137FD8(ent, arg, (s32)q, (s16)y);
-    q->addr = work->unk4.v0.org[ent->unk1A].p;
+    func_80137FD8(ent, arg, q, (s16)y);
+    setaddr(q, work->unk4.v0.org[ent->unk1A].p);
     work->unk4.v0.org[ent->unk1A].p = (u32)q;
     r = func_80010A08(8);
     r->len = 1;

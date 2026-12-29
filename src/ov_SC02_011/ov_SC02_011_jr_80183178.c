@@ -1359,7 +1359,6 @@ s32 func_80185548(s32 param_1) {
 
 #include "common.h"
 
-extern s32 func_80013478(s32 a0, s32 a1);
 
 s32 func_8018567C(s32 a0, s32 a1) {
     s32 v1 = a0;

@@ -5,28 +5,28 @@ void func_80145EE8(s32 param_1)
     switch (param_1) {
     case 0:
         if (((u8 (*)(int))guess_TestGameFlag)(0x1F) != 0) {
-            ((void (*)(void *))guess_MoveImageList)(engData_801805C8);
+            guess_MoveImageList(engData_801805C8);
         }
         if (((u8 (*)(int))guess_TestGameFlag)(0x21) != 0) {
-            ((void (*)(void *))guess_MoveImageList)(engData_801805F8);
+            guess_MoveImageList(engData_801805F8);
         }
         if (((u8 (*)(int))guess_TestGameFlag)(0x1E) != 0) {
-            ((void (*)(void *))guess_MoveImageList)(engData_80180648);
+            guess_MoveImageList(engData_80180648);
         }
         if (((u8 (*)(int))guess_TestGameFlag)(0x1D) != 0) {
-            ((void (*)(void *))guess_MoveImageList)(engData_80180678);
+            guess_MoveImageList(engData_80180678);
         }
         if (((u8 (*)(int))guess_TestGameFlag)(0x20) == 0) {
             return;
         }
-        ((void (*)(void *))guess_MoveImageList)(engData_801806A8);
+        guess_MoveImageList(engData_801806A8);
         break;
     case 1:
-        ((void (*)(void *))guess_MoveImageList)(engData_801805C8);
-        ((void (*)(void *))guess_MoveImageList)(engData_801805F8);
-        ((void (*)(void *))guess_MoveImageList)(engData_80180648);
-        ((void (*)(void *))guess_MoveImageList)(engData_80180678);
-        ((void (*)(void *))guess_MoveImageList)(engData_801806A8);
+        guess_MoveImageList(engData_801805C8);
+        guess_MoveImageList(engData_801805F8);
+        guess_MoveImageList(engData_80180648);
+        guess_MoveImageList(engData_80180678);
+        guess_MoveImageList(engData_801806A8);
         break;
     }
 }

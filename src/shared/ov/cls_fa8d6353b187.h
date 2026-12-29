@@ -4,12 +4,12 @@ void SHARED_FN(Unkstruct_801202A0 *a0, s32 a1)
     extern Blk32_8017F76C_80186D9C D_800AE620;
 
     Blk32_8017F76C_80186D9C mtx;
-    s32 vel[3];
+    VECTOR vel;
 
     mtx = D_800AE620;
-    vel[1] = 0;
-    vel[0] = 0;
-    vel[2] = a1;
+    vel.vy = 0;
+    vel.vx = 0;
+    vel.vz = a1;
     RotMatrixY(a0->unk20.h->unk10.m.vy, &mtx);
-    ApplyMatrixLV(&mtx, &vel[0], (u8 *)a0 + 0x10);
+    ApplyMatrixLV(&mtx, &vel, (VECTOR *)&a0->unk10);
 }

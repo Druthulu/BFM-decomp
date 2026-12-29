@@ -1006,7 +1006,7 @@ s32 func_8017F004(u32 a0v)
 
 #include "common.h"
 
-extern s32 func_8012C044(void *);
+extern s32 func_8012C044(Unkstruct_801202A0 *);
 
 void func_8017F0B0(void *a0)
 {

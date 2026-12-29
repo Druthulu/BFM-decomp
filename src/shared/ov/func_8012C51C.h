@@ -1,7 +1,7 @@
 /* func_8012C51C — shared body (overlay slot 0x80128158, h_exact ad674b4e). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern Unkstruct_801202A0 aGBoxHitCenterX[] __asm__("guess_g_BoxHitCenterX"); // Names ledger: config/names.tsv guess_g_BoxHitCenterX (here: the table end, 0x801202A0 + 0x6480)
-Unkstruct_801202A0 *func_8012C51C(void *a0, Unkstruct_801202A0 *a1) {
+Unkstruct_801202A0 *func_8012C51C(struct S8012C658 *a0, Unkstruct_801202A0 *a1) {
     Unkstruct_801202A0 *base = aGBoxHitCenterX;
     Unkstruct_801202A0 *p;
     Unkstruct_801202A0 *ret;
@@ -20,7 +20,7 @@ Unkstruct_801202A0 *func_8012C51C(void *a0, Unkstruct_801202A0 *a1) {
 found:
     ret = 0;
     if (p != 0) {
-        ret = func_8012C890((struct S8012C658 *)a0, p, a1);
+        ret = func_8012C890(a0, p, a1);
     }
     return ret;
 }

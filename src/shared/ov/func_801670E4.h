@@ -89,7 +89,7 @@ void func_801670E4(Unkstruct_8011D030 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         req.unk0.v0.v[2].vz = (s8)*p++;
         req.unk0.v0.v[3].vx = (s8)*p++;
         req.unk0.v0.v[3].vz = (s8)*p--;
-        guess_AddPolyG4(&req, (void *)((u8 *)ent + 0x38));
+        guess_AddPolyG4(&req, &ent->unk38.mat);
     } while ((i = i + 1) < 4);
 
     if (ent->unk30.val.s > 0) {

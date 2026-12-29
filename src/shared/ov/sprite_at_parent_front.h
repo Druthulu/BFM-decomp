@@ -3,8 +3,8 @@ void SHARED_FN(Unkstruct_8011D030 *a0) {
     Unkstruct_800B5BD8 *spr;
     Unkstruct_80126B58 *parent;
     HiLo32 *pos;
-    u8 mat[0x20];
-    u16 vec[4];
+    MATRIX mat;
+    SVECTOR vec;
 
     parent = a0->unk34.pl;
     spr = guess_AllocSpriteObject();
@@ -14,14 +14,14 @@ void SHARED_FN(Unkstruct_8011D030 *a0) {
         guess_TransformPosByObjMatrix(parent, pos);
         spr->head.unk10.m.vx = func_8012A68C();
         spr->head.unk10.m.vy = func_8012A758();
-        func_8004978C(&spr->head.unk10.m.vx, mat);
-        ApplyMatrixSV(mat, engData_80194CB0, vec);
-        a0->unk4.i.hi.s = a0->unk4.i.hi.u + vec[0];
-        a0->unk8.i.hi.s = a0->unk8.i.hi.u + vec[1];
-        a0->unkC.i.hi.s = a0->unkC.i.hi.u + vec[2];
-        guess_CopyVec3HighHalves(pos, (SVECTOR *)vec);
-        func_8012EF70((SVECTOR *)vec, (Vec3s *)vec);
-        func_80015954((s32)vec, (s32)pos);
+        func_8004978C(&spr->head.unk10.m.vx, &mat);
+        ApplyMatrixSV(&mat, engData_80194CB0, &vec);
+        a0->unk4.i.hi.s = a0->unk4.i.hi.u + vec.vx;
+        a0->unk8.i.hi.s = a0->unk8.i.hi.u + vec.vy;
+        a0->unkC.i.hi.s = a0->unkC.i.hi.u + vec.vz;
+        guess_CopyVec3HighHalves(pos, &vec);
+        func_8012EF70(&vec, &vec);
+        func_80015954((s32)&vec, (s32)pos);
         func_8001CB00(spr, engData_80194C8C, 0x280, 0x100);
         spr->head.unk24.b.unk27.u = 0x80;
         spr->head.unk2C.s = a0->unkC.i.hi.u;

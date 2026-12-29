@@ -13,5 +13,5 @@ void SHARED_FN(Unkstruct_80126948 *a0)
     D_801274F0 = local_18;
 
     func_8017DF04(a0);
-    func_8017DC20(a0, (u8 *)&D_801274F0 - 8, &D_801274F0);
+    func_8017DC20(a0, &D_801274F0 - 1, &D_801274F0);
 }

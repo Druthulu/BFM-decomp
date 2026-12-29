@@ -14,7 +14,7 @@ s32 guess_LookupIdValue(s32 *a0, s32 a1)
         } else if (a0[0] == a1) {
             return a0[1];
         } else {
-            a0 = (s32 *)((u8 *)a0 + 8);
+            a0 += 2;
         }
     }
     return 0;

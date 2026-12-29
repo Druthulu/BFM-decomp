@@ -1,10 +1,10 @@
 /* func_8014A1B0 — shared body (overlay slot 0x80128158, h_exact 7012b59d). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8014A1B0(Unkstruct_80126B58 *a0, s32 a1) {
-    s16 sp18[4];
+    SVECTOR sp18;
     u16 tmp;
-    guess_CopyVec3HighHalves(&a0->unk4, (s32 *)sp18);
-    sp18[3] = 0;
+    guess_CopyVec3HighHalves(&a0->unk4, &sp18);
+    sp18.pad = 0;
     tmp = guess_RollActorEventValue(0xA);
-    guess_PostActorEvent(a1, 0xA, tmp, sp18, a0->unk20.h->unk10.m.vy);
+    guess_PostActorEvent(a1, 0xA, tmp, &sp18, a0->unk20.h->unk10.m.vy);
 }

@@ -4,7 +4,7 @@ s32 func_80135260(Unkstruct_8001C9D0 *arg0, s32 arg1, SVECTOR *arg2, SVECTOR *ar
     u8 dead[56];
     s32 *p;
     s32 flag;
-    s32 q;
+    MATRIX *q;
     SVECTOR *pa;
     SVECTOR *pb;
     SVECTOR *pc;
@@ -16,22 +16,22 @@ s32 func_80135260(Unkstruct_8001C9D0 *arg0, s32 arg1, SVECTOR *arg2, SVECTOR *ar
     case 0:
         return 0;
     case 1:
-        q = (s32)&arg0->unk34;
+        q = &arg0->unk34.coord;
         p = (s32 *)((arg1 & 0xFFFFFFF) | 0x80000000);
         flag = 0;
         break;
     case 2:
-        q = (s32)&arg0->unk34;
+        q = &arg0->unk34.coord;
         p = (s32 *)((arg1 & 0xFFFFFFF) | 0x80000000);
         flag = 1;
         break;
     case 3:
-        q = (s32)&arg0->unk34;
+        q = &arg0->unk34.coord;
         p = &engData_801A447C;
         flag = 0;
         break;
     case 4:
-        q = (s32)&engData_801A445C;
+        q = (MATRIX *)&engData_801A445C;
         p = &engData_801A447C;
         flag = 1;
         break;

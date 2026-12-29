@@ -248,7 +248,6 @@ extern int D_800A5E60;
 #undef SHARED_FN
 
 
-struct S8013A4C4;
 
 #include "../shared/ov/func_8013A380.h"
 

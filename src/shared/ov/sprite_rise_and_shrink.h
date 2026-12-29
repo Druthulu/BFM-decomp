@@ -3,7 +3,7 @@ void SHARED_FN(Unkstruct_8011D030 *param_1)
 {
     Unkstruct_800B5BD8 *iVar2;
     iVar2 = param_1->unk20.s;
-    if (((s32 (*)(void *, s32))guess_StepPairSequence)(iVar2, (u8 *)param_1 + 0x24) != 0) {
+    if (guess_StepPairSequence(&iVar2->head, &param_1->unk24.seq) != 0) {
         guess_FreeSmallObject(param_1);
     } else {
         iVar2->head.unk24.b.unk27.s = param_1->unk24.w.unk28.b - 0x70;

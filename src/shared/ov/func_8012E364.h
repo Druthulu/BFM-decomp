@@ -15,7 +15,7 @@ void func_8012E364(s32 arg0_)
     RenderHead *e2;
 
     arg0 = arg0_;
-    { s16 *q = (s16 *)&arg0->unk5C.h.unk5C; *q = 0; }
+    { u16 *q = &arg0->unk5C.h.unk5C; *q = 0; }
     a = D_80126CE0;
     if (a == 0) {
         engData_801A43F0 = 0x1000;

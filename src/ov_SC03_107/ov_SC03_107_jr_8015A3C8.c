@@ -25,7 +25,7 @@ extern s32 D_80127090;
 extern s32 D_80127090;
 extern s32 D_80127094;
 extern s32 D_80127098;
-s32 func_8012EF70(SVECTOR *a0, Vec3s *a1);
+s32 func_8012EF70(SVECTOR *a0, SVECTOR *a1);
 extern s32 guess_TestGameFlag(s32 a0);
 extern s16 D_80078EB8;
 

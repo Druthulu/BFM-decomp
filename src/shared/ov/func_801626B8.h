@@ -4,10 +4,10 @@
  * Confidence medium, xref chain: func_800D0E30(func_800291DC(0x12) & 0x7FFF): stored hour/minute minus D_80078EB1/guess_g_ClockMinute, wrapped; hi * 100 + lo
  * Names ledger: config/names.tsv guess_GetTimeUntilGameVar12 */
 int guess_GetTimeUntilGameVar12(void) {
-    short local;
+    HourMinute local;
     int lo;
-    local = func_800291DC(0x12) & 0x7FFF;
-    local = func_800D0E30(&local);
-    lo = *(u8 *)&local;
-    return (short)(*((u8 *)&local + 1) * 100 + lo);
+    local.w = func_800291DC(0x12) & 0x7FFF;
+    local.w = func_800D0E30(&local.hm.minute);
+    lo = local.hm.minute;
+    return (short)(local.hm.hour * 100 + lo);
 }

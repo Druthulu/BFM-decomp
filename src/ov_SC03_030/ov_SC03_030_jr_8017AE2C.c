@@ -1098,7 +1098,7 @@ void func_8017F5D8(Unkstruct_8011DB30 *obj)
     obj->unk14.val.s += obj->unk30.val.s;
     obj->unk18.val.s += obj->unk34.val.s;
     guess_AddVelocityToPos((S800D22E4 *)obj);
-    if (guess_StepPairSequence(model, (PairSeqCur_80128D60 *)&obj->unk24) != 0 ||
+    if (guess_StepPairSequence(model, &obj->unk24.seq) != 0 ||
         (obj->unk1C.s != 0 && --obj->unk1C.s == 0)) {
         func_801292C8(obj);
     }

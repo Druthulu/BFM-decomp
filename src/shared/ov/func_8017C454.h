@@ -8,7 +8,7 @@ void func_8017C454(Unkstruct_80126B58 *param_1)
     guess_SetAnimScript(param_1, (s32)&D_800D5DF4);
     param_1->unk20C.s = 0;
     param_1->unk20E.s = 0;
-    func_8017BEBC((u8 *)param_1 + 0x20C, (u8 *)param_1 + 0x20E);
+    func_8017BEBC((s32)&param_1->unk20C, (s32)&param_1->unk20E);
     func_80171990(param_1);
     func_8017C4C4(param_1);
 }

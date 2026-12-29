@@ -17,7 +17,7 @@ extern void guess_NextStep(void *);
 extern void guess_SetState(Unkstruct_80126B58 *, s16);
 extern void guess_PlaySoundUnlessSkipped(s32);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *, HiLo32 *);
-extern void func_8014C1A0(Unkstruct_80126B58 *, s32);
+extern void func_8014C1A0(Unkstruct_80126B58 *, Unkstruct_801202A0 *);
 extern s32 guess_PostActorEvent(Unkstruct_801202A0 *, s32, s32, SVECTOR *, s32);
 extern void guess_SetAnim(Unkstruct_80126B58 *, s32);
 extern void guess_SetTexAnim(Unkstruct_80126B58 *, s16);

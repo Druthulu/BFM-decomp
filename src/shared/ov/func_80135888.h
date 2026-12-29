@@ -4,11 +4,11 @@ s32 func_80135888(Unkstruct_8001C9D0 *arg0, s32 arg1, SVECTOR *arg2, SVECTOR *ar
     void **sp;
     s32 p1;
     s32 mode;
-    s32 p0;
-    s32 base;
+    Unkstruct_8001C9D0 *p0;
+    MATRIX *base;
     SVECTOR *p3;
 
-    p0 = (s32)arg0;
+    p0 = arg0;
     p1 = arg1;
     p3 = arg3;
 
@@ -16,22 +16,22 @@ s32 func_80135888(Unkstruct_8001C9D0 *arg0, s32 arg1, SVECTOR *arg2, SVECTOR *ar
     case 0:
         return 0;
     case 1:
-        base = p0 + 0x34;
+        base = &p0->unk34.coord;
         sp = (p1 & 0xFFFFFFF) | 0x80000000;
         mode = 0;
         break;
     case 2:
-        base = p0 + 0x34;
+        base = &p0->unk34.coord;
         sp = (p1 & 0xFFFFFFF) | 0x80000000;
         mode = 1;
         break;
     case 3:
-        base = p0 + 0x34;
+        base = &p0->unk34.coord;
         sp = (s32)&engData_801A447C;
         mode = 0;
         break;
     case 4:
-        base = (s32)&engData_801A445C;
+        base = (MATRIX *)&engData_801A445C;
         sp = (s32)&engData_801A447C;
         mode = 1;
         break;

@@ -641,7 +641,6 @@ void func_801838F0(void *arg0) {
 
 extern s16 D_801C7748;
 
-extern s32  func_80013478(s32 a0, s32 a1);
 
 void func_8018392C(s32 param_1) {
     s32 t;
@@ -720,7 +719,6 @@ void func_8018392C(s32 param_1) {
 
 extern s16 D_801C7748;
 
-extern s32  func_80013478(s32 a0, s32 a1);
 
 void func_80183A7C(s32 param_1) {
     s32 t;

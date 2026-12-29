@@ -7,7 +7,7 @@ void func_8014AC10(s32 arg0) {
     s32 one;
     RenderHead *a0;
     s32 a1;
-    p = (Unkstruct_8011D030 *)&guess_g_SmallObjectPool;
+    p = guess_g_SmallObjectPool;
     t = p + 30; /* 0xA50 bytes: 30 x 0x58 */
     if (p < t) {
         one = 1;

@@ -4,14 +4,14 @@ void func_801758FC(void)
     Unkstruct_8011F7A8 *p = &guess_g_HudState;
     u32 *ptr;
     u32 old;
-    u32 *p2;
+    Sp_80175DA8 *p2;
     S2_800B9A02 *sq;
     sq = (S2_800B9A02 *)&guess_g_DoubleBufferIndex;
-    ptr = (u32 *)aFrontOrderingTables[sq->h].unk4.v0.org;
+    ptr = aFrontOrderingTables[sq->h].unk4.v1.unk0;
     old = ptr[3];
     ptr[3] = (old & 0xff000000) | ((u32)p->unk30[sq->h] & 0xffffff);
     p2 = p->unk28[sq->h];
-    *p2 = (*p2 & 0xff000000) | (old & 0xffffff);
+    p2->tag = (p2->tag & 0xff000000) | (old & 0xffffff);
     {
         s32 acc = guess_g_PacketBufferUsed[sq->h].vx;
         s32 t = (s32)p->unk28[sq->h] - 0x14;

@@ -3,12 +3,12 @@
 s32 func_8014A850(Unkstruct_80126B58 *param_1) {
     s32 cnt;
     s16 buf[3];   /* 0x18, 0x1A, 0x1C */
-    s16 out[4];   /* 0x20 .. 0x27 (s2) */
+    SVECTOR out;   /* 0x20 .. 0x27 (s2) */
     s32 x;
     s32 uVar2;
-    s16 *po;
+    SVECTOR *po;
     cnt = 0;
-    po = out;   /* anchors &out ($s2) materialization between cnt=0 and i=0 (scheduler LUID) */
+    po = &out;   /* anchors &out ($s2) materialization between cnt=0 and the loop (scheduler LUID) */
     do {
         Unkstruct_801202A0 *e = &guess_g_ObjectTable[cnt];
         if (e->unk0 != 0 && e->unk58 != 0 &&
@@ -21,8 +21,8 @@ s32 func_8014A850(Unkstruct_80126B58 *param_1) {
                 if (((buf[2] < 0) ? -buf[2] : buf[2]) < 0x40) {
                     if (((buf[1] < 0) ? -buf[1] : buf[1]) < 0x40) {
                         param_1->unk18C = e;
-                        guess_CopyVec3HighHalves(&param_1->unk4, (s32 *)po);
-                        out[3] = 0;
+                        guess_CopyVec3HighHalves(&param_1->unk4, po);
+                        out.pad = 0;
                         uVar2 = func_80029AF4();
                         guess_PostActorEvent(e, 0x1B, uVar2, po,
                                       param_1->unk20.h->unk10.m.vy);

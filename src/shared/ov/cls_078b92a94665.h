@@ -5,7 +5,7 @@ void SHARED_FN(Unkstruct_801202A0 *param_1)
     if (((u16)param_1->unk70 & 1) != 0) {
         return;
     }
-    if (guess_DistSqXZToPoint(param_1, (u16 *)&D_80126CB4) > 0x240000) {
+    if (guess_DistSqXZToPoint(param_1, (SVECTOR *)&D_80126CB4) > 0x240000) {
         return;
     }
     param_1->unk2 = 0xC;

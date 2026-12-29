@@ -961,7 +961,7 @@ s32 func_80182734(s32 *a0, s32 a1) {
 #undef SHARED_FN
 
 
-void func_801495C4(Unkstruct_80126B58 *a0, s32 a1);
+void func_801495C4(Unkstruct_80126B58 *a0, HiLo32 *a1);
 void guess_SetWaitTimer_2(void *a0, s32 a1);
 
 #define SHARED_FN func_801827D8

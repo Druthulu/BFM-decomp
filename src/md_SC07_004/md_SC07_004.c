@@ -3938,20 +3938,20 @@ void func_801A788C(Unkstruct_8011DB30 *a0) {
         func_801A7C34(a0);
         break;
     case 2:
-        a0->unk24.val = (s32)&D_801F88F8;
+        a0->unk24.w.unk24.val = (s32)&D_801F88F8;
         func_801A7D34(a0);
         break;
     case 3:
-        a0->unk24.val = (s32)&D_801F8938;
+        a0->unk24.w.unk24.val = (s32)&D_801F8938;
         func_801A7D34(a0);
         break;
     case 4:
-        a0->unk24.val = (s32)&D_801F88F8;
+        a0->unk24.w.unk24.val = (s32)&D_801F88F8;
         a0->unk30.val.s = 0x404;
         func_801A7F84(a0);
         break;
     case 5:
-        a0->unk24.val = (s32)&D_801F8938;
+        a0->unk24.w.unk24.val = (s32)&D_801F8938;
         a0->unk30.val.s = 0x40004;
         func_801A7F84(a0);
         break;
@@ -3983,7 +3983,7 @@ void func_801A788C(Unkstruct_8011DB30 *a0) {
 
 void func_801A7AF8(Unkstruct_8011DB30 *a0) {
     a0->unk2.s = 1;
-    a0->unk2A.u = 0;
+    a0->unk24.w.unk2A.u = 0;
 }
 
 void func_801A7B08(s32 arg0) {
@@ -4005,18 +4005,18 @@ void func_801A7B08(s32 arg0) {
         }
         if ((s0->unk20.h->unk18.w.unk18.s < 0x401) &&
             (*p >= 0xF0)) {
-            s0->unk2A.u = 0;
+            s0->unk24.w.unk2A.u = 0;
             s0->unk2C.i.lo.u += 1;
         }
         break;
     }
 
     case 1:
-        s0->unk2A.u += 0x40;
+        s0->unk24.w.unk2A.u += 0x40;
         s0->unk20.h->unk18.w.unk18.s =
-            (rsin(s0->unk2A.s) >> 5) + 0x400;
+            (rsin(s0->unk24.w.unk2A.s) >> 5) + 0x400;
         s0->unk20.h->unk18.w.unk1A.u =
-            (rsin(s0->unk2A.s + 0x800) >> 5) + 0x400;
+            (rsin(s0->unk24.w.unk2A.s + 0x800) >> 5) + 0x400;
         break;
     }
 }
@@ -4102,7 +4102,7 @@ void func_801A7D34(Unkstruct_8011DB30 *a0) {
     Unkstruct_800B5BD8 *v1;
     s32 t;
 
-    s1 = a0->unk24.poly;
+    s1 = a0->unk24.w.unk24.poly;
     guess_BuildCircle12Points(s1, 0x80);
     s1->c0 = a0->unk30.c;
     s1->c1 = D_801A01E8;
@@ -4151,7 +4151,7 @@ void func_801A7D34(Unkstruct_8011DB30 *a0) {
 #include "common.h"
 
 void func_801A7E5C(Unkstruct_8011DB30 *a0) {
-    u8 *obj = (u8 *)a0->unk24.poly;
+    u8 *obj = (u8 *)a0->unk24.w.unk24.poly;
     s32 b;
     s16 t[3];
 
@@ -4198,7 +4198,7 @@ void func_801A7F84(Unkstruct_8011DB30 *a0) {
     Unkstruct_800B5BD8 *t;
     Poly12Obj *buf;
 
-    buf = a0->unk24.poly;
+    buf = a0->unk24.w.unk24.poly;
     guess_BuildCircle12Points((void *)buf, 0x80);
     buf->c0 = D_801A01E8;
     buf->c1 = D_801A01E8;
@@ -4245,8 +4245,8 @@ void func_801A80C0(Unkstruct_8011DB30 *a0) {
 
     func_801A8494(a0);
 
-    v0 = a0->unk2A.u + 8;
-    a0->unk2A.u = v0;
+    v0 = a0->unk24.w.unk2A.u + 8;
+    a0->unk24.w.unk2A.u = v0;
     func_800234E4((void *)&D_801F89B8, 0x80, v0);
 
     if (a0->unk20.spr->head.unk18.w.unk18.s < 0x1E00) {
@@ -6172,7 +6172,7 @@ void func_801AB694(void *arg0) {
         s0->unk1C.s = v0;
         if (v0 == 0) {
             s0->unk2.u = 1;
-            s0->unk2A.u = 0;
+            s0->unk24.w.unk2A.u = 0;
         }
     }
 }
@@ -6227,7 +6227,7 @@ void func_801AB78C(Unkstruct_8011DB30 *a0) {
  * Named uniquely: this TU already defines U16x2 / U16x2L. */
 
 void func_801AB818(Unkstruct_8011DB30 *a0) {
-    Poly12Obj *s1 = a0->unk24.poly;
+    Poly12Obj *s1 = a0->unk24.w.unk24.poly;
 
     if (a0->unk1C.s != 0) {
         CVECTOR tmp;

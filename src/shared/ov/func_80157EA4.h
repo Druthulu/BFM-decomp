@@ -9,7 +9,7 @@ void func_80157EA4(Unkstruct_80126B58 *a0) {
         func_80159B3C(a0);
         return;
     }
-    if (func_80157F64((s32 *)a0) != 0) {
+    if (func_80157F64(a0) != 0) {
         return;
     }
     func_80155FF8(a0, a0->unk1AA);

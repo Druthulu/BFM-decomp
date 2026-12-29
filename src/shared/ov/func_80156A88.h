@@ -20,7 +20,7 @@ void func_80156A88(s32 a0, Rec14_80156044 *a1) {
             if (s5 != 0) {
                 guess_PlaySoundUnlessSkipped(s3 & 0xFFFF);
             } else if (s4 != 0) {
-                func_8014CA88((s32 *)*s0, s3);
+                func_8014CA88((Unkstruct_801202A0 *)*s0, s3);
             } else {
                 func_8014CA14(*s0, s3);
             }

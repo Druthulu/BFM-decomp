@@ -240,7 +240,7 @@ extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_
 
 extern struct S8013A0A4 guess_g_TextBoxes[]; // Names ledger: config/names.tsv guess_g_TextBoxes
 
-s32 aF801376E8(int a0, int a1) __asm__("guess_OpenTextWindowCenteredAt");
+s32 aF801376E8(int a0, DVECTOR *a1) __asm__("guess_OpenTextWindowCenteredAt");
 
 #include "../shared/ov/func_801376E8.h"
 

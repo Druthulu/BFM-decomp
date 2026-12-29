@@ -642,7 +642,7 @@ void func_8017DC50(s32 arg0, s32 arg1) {
     s32 c;
     s32 d;
     u16 a;
-    extern u8 D_8011DB30[];
+    extern Unkstruct_8011DB30 D_8011DB30[];
 
     t0 = (u8 *)arg1;
     t1 = *(u16 **)(D_801864E4 + (arg0 << 2));
@@ -673,7 +673,7 @@ void func_8017DC50(s32 arg0, s32 arg1) {
     }
 
     for (i = 0; i < 0x80; i++) {
-        q = &D_8011DB30[i * 0x38];
+        q = (u8 *)&D_8011DB30[i];
         if (((Unkstruct_801202A0 *)q)->unk0 == 0x4B) {
             ((Unkstruct_801202A0 *)q)->unk4.i.hi.u += delta[0];
             ((Unkstruct_801202A0 *)q)->unk8.i.hi.u += delta[1];

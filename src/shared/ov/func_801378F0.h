@@ -2,27 +2,16 @@
 void func_801378F0(void) {
 
     extern u8 D_80127520[];
-    extern u8 aD801269F0[] __asm__("guess_g_TextBoxes"); /* §37 alias: TU canon is `extern int guess_g_TextBoxes` */ // Names ledger: config/names.tsv guess_g_TextBoxes
+    extern struct S8013A0A4 guess_g_TextBoxes[]; // Names ledger: config/names.tsv guess_g_TextBoxes
     s32 i;
-    s32 si;
-    s32 di;
-    u8 *p;
 
     guess_ZeroMemory(D_80127520, 0xBFC);
-    i = 0;
-    si = 0;
-    p = aD801269F0;
-    di = 0;
-    do {
-        guess_ZeroMemory(p, 0x4C);
-        *(u16 *)&D_80126A28[di]     = *(u16 *)&engData_8017F1BC[si];
-        *(u16 *)&D_80126A28[di + 2] = *(u16 *)&engData_8017F1BC[si + 2];
-        *(u16 *)&D_80126A28[di + 4] = *(u16 *)&engData_8017F1BC[si + 4];
-        *(u16 *)&D_80126A28[di + 6] = *(u16 *)&engData_8017F1BC[si + 6];
-        p += 0x4C;
-        i += 1;
-        si += 8;
-        di += 0x4C;
-    } while (i < 3);
+    for (i = 0; i < 3; i++) {
+        guess_ZeroMemory(&guess_g_TextBoxes[i], 0x4C);
+        D_80126A28[i][0] = engData_8017F1BC[i][0];
+        D_80126A28[i][1] = engData_8017F1BC[i][1];
+        D_80126A28[i][2] = engData_8017F1BC[i][2];
+        D_80126A28[i][3] = engData_8017F1BC[i][3];
+    }
     func_8013A860();
 }

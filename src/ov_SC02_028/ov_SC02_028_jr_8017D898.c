@@ -34,8 +34,8 @@ extern s32 guess_TestGameFlag(s32);
 #include "../shared/ov/model_parts_draw.h"
 #undef SHARED_FN
 
-extern u8 *D_801274C8;
-extern void *D_801274CC;
+extern struct S8012C658 *D_801274C8;
+extern struct S8012C658 *D_801274CC;
 
 #define SHARED_FN func_8017E778
 #include "../shared/ov/cls_75b9026f3eaa.h"
@@ -55,8 +55,8 @@ extern void *D_801274CC;
 #undef SHARED_SLOT
 #undef SHARED_FN
 
-extern u8 *D_801274C8;
-extern void *D_801274CC;
+extern struct S8012C658 *D_801274C8;
+extern struct S8012C658 *D_801274CC;
 extern s32 *D_801151D8;
 
 void func_8017E850(void) {
@@ -82,8 +82,8 @@ void func_8017E8DC(void)
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
+    extern struct S8012C658 *D_801274C8;
+    extern struct S8012C658 *D_801274CC;
     D_801274C8 = D_8018F868;
     D_801274CC = D_8018F91C;
     func_8017FB44(4);
@@ -93,8 +93,8 @@ void func_8017E8DC(void)
 void func_8017E91C(void)
 {
 
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
+    extern struct S8012C658 *D_801274C8;
+    extern struct S8012C658 *D_801274CC;
     D_801274C8 = D_8018F930;
     D_801274CC = D_8018F9BC;
     func_8017FB44(5);

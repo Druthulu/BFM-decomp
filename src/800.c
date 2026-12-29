@@ -448,13 +448,13 @@ s32 func_80013328(s32 *a0, s32 *a1) {
     return func_80047D3C(result);
 }
 
-s32 func_80013350(VECTOR *a0, HiLo32 *a1) {
+s32 func_80013350(HiLo32 *a0, HiLo32 *a1) {
     s32 diff[3];
     s32 result[3];
 
-    diff[0] = HIH(a0->vx) - a1->i.hi.s;
-    diff[1] = HIH(a0->vy) - a1[1].i.hi.s;
-    diff[2] = HIH(a0->vz) - a1[2].i.hi.s;
+    diff[0] = a0->i.hi.s - a1->i.hi.s;
+    diff[1] = a0[1].i.hi.s - a1[1].i.hi.s;
+    diff[2] = a0[2].i.hi.s - a1[2].i.hi.s;
 
     Square0(diff, result);
 
@@ -479,17 +479,17 @@ s32 func_800133E4(s16 *a0, s16 *a1) {
     return result[0] + result[1] + result[2];
 }
 
-s32 func_80013450(s16 *a0, s16 *a1) {
+s32 func_80013450(HiLo32 *a0, SVECTOR *a1) {
     s32 result = func_80013478(a0, a1);
     return func_80047D3C(result);
 }
 
-s32 func_80013478(s16 *a0, s16 *a1) {
+s32 func_80013478(HiLo32 *a0, SVECTOR *a1) {
     s32 diff[3];
     s32 result[3];
-    diff[0] = a0[1] - a1[0];
-    diff[1] = a0[3] - a1[1];
-    diff[2] = a0[5] - a1[2];
+    diff[0] = a0[0].i.hi.s - a1->vx;
+    diff[1] = a0[1].i.hi.s - a1->vy;
+    diff[2] = a0[2].i.hi.s - a1->vz;
     gte_ldlvl(diff);
     gte_sqr_a07d();
     gte_stlvnl(result);
@@ -1256,7 +1256,7 @@ s32 func_80014C54(s32 a0, s32 a1, s32 a2) {
     Unkstruct_80078D98 *p;
     u16 result;
 
-    p = (Unkstruct_80078D98 *)((u8 *)((u32)&D_80078D98 + (a0 & 0xFF) * 76));
+    p = (Unkstruct_80078D98 *)((u8 *)((u32)D_80078D98 + (a0 & 0xFF) * 76));
     a1 &= 0xFF;
 
     if (a1 == 1) {
@@ -1292,7 +1292,7 @@ u8 func_80014D30(u32 a0, u32 a1) {
     v0 = (Unkstruct_80078D98 *)((s32)v0 << 2);
     v0 = (Unkstruct_80078D98 *)((u8 *)v0 - a0);
     v0 = (Unkstruct_80078D98 *)((s32)v0 << 2);
-    v0 = (Unkstruct_80078D98 *)((u8 *)v0 + (u32)&D_80078D98);
+    v0 = (Unkstruct_80078D98 *)((u8 *)v0 + (u32)D_80078D98);
     a1 = a1 & 0xFF;
     v0 = (Unkstruct_80078D98 *)((u8 *)v0 + a1);
     return v0->unk42.b[0];
@@ -1367,7 +1367,7 @@ s32 func_80014ED4(s32 a0) {
     u16 buf[4];
     s32 flags;
 
-    p = (Unkstruct_80078D98 *)((u8 *)((u32)&D_80078D98 + (a0 & 0xFF) * 76));
+    p = (Unkstruct_80078D98 *)((u8 *)((u32)D_80078D98 + (a0 & 0xFF) * 76));
     val = p->unk3A.btn;
     if (val != 0) {
         return val;
@@ -1383,7 +1383,7 @@ s32 func_80014ED4(s32 a0) {
         }
     }
 
-    p2 = (u8 *)((u32)&D_80078D98 + (a0 & 0xFF) * 76);
+    p2 = (u8 *)((u32)D_80078D98 + (a0 & 0xFF) * 76);
     buf[0] = *(p2 + 0x47);
     buf[1] = *(p2 + 0x46);
     buf[2] = *(p2 + 0x37);
@@ -1418,7 +1418,7 @@ s32 func_80015018(s32 a0) {
     u16 tmp[2];
     s32 result;
 
-    p = (Unkstruct_80078D98 *)((u8 *)&D_80078D98 + (a0 & 0xFF) * 76);
+    p = (Unkstruct_80078D98 *)((u8 *)D_80078D98 + (a0 & 0xFF) * 76);
     val = p->unk32.btn;
     if (val != 0) {
         return val;
@@ -1436,7 +1436,7 @@ s32 func_80015018(s32 a0) {
         }
     }
 
-    q = (u8 *)&D_80078D98 + (a0 & 0xFF) * 76;
+    q = (u8 *)D_80078D98 + (a0 & 0xFF) * 76;
     tmp[0] = *(q + 0x37);
     tmp[1] = *(q + 0x36);
     func_80015118(&tmp[0]);
@@ -2883,14 +2883,14 @@ void func_80016A7C(Src_80016A7C *arg0, s32 arg1)
     s32 otz;
 
     p = func_80010A08(0x14);
-    p->rgb0 = arg0->unk10.v0.unk10.v0.rgb0;
-    p->rgb1 = arg0->unk14.v0.unk14.v0.rgb1;
+    p->rgb0.w = arg0->unk10.v0.unk10.v0.rgb0;
+    p->rgb1.w = arg0->unk14.v0.unk14.v0.rgb1;
     SetLineG2(p);
 
     if (arg1 != 0) {
         func_80017E8C(arg1);
         otz = RotTransPers3(&arg0->unk0.v0.unk0.v0.v[0], &arg0->unk0.v0.unk0.v0.v[1], &arg0->unk0.v0.unk0.v0.v[1],
-                             (s32 *)&p->unk8.w, (s32 *)&p->unk10.w, (s32 *)&p->unk10.w,
+                             &p->unk8.w, &p->unk10.w, &p->unk10.w,
                              &opz, &flag);
     } else {
         p->unk8.w = LOWU(arg0->unk0.v0.unk0.v0.v[0].vx);
@@ -3386,10 +3386,10 @@ void func_800176F0(void *arg0)
 }
 
 void func_80017714(void *arg0) {
-    ((void (*)(void *, s32, s32))func_80017778)(arg0, 0, 0);
+    ((void (*)(void *, MATRIX *, s32))func_80017778)(arg0, 0, 0);
 }
 
-void func_80017738(void *a0, s32 a1)
+void func_80017738(void *a0, MATRIX *a1)
 {
     func_80017778(a0, a1, 1);
 }
@@ -3397,7 +3397,7 @@ void func_80017738(void *a0, s32 a1)
 /* guess_AddPolyG4: builds a POLY_G4 from the quad a0 (projected with matrix a1 when non-zero) and submits it through func_80018094
  * Confidence medium, xref chain: func_80017778(a0, a1, 0): SetPolyG4, RotTransPers4 when a1, then func_80018094 (arg2 0), the submit every prim builder of src/800.c uses
  * Names ledger: config/names.tsv guess_AddPolyG4 */
-void guess_AddPolyG4(void *a0, s32 a1)
+void guess_AddPolyG4(void *a0, MATRIX *a1)
 {
     func_80017778(a0, a1, 0);
 }
@@ -3421,7 +3421,7 @@ void guess_AddPolyG4(void *a0, s32 a1)
  * work goes through the SDK helper RotTransPers4 instead of raw gte_* macros.
  */
 
-void func_80017778(Src_80016C28 *arg0, s32 arg1, s32 arg2)
+void func_80017778(Src_80016C28 *arg0, MATRIX *arg1, s32 arg2)
 {
     G4_80017778 *p;
     s32 otz;
@@ -4056,7 +4056,7 @@ void func_80018918(void) {
 
     i = 0;
     w = 8;
-    p = (Unkstruct_80078D98 *)(&D_80078D98);
+    p = D_80078D98;
     D_800AE610 = 0;
     do {
         guess_ZeroMemory(p, 0x4C);
@@ -4072,19 +4072,19 @@ void func_80018918(void) {
 
 void func_800189A8(void) {
     u32 i;
-    u8 *p;
+    Unkstruct_80078D98 *p;
 
     D_800A5E78 = 1;
     i = 0;
-    p = &D_80078D98;
+    p = D_80078D98;
     do {
         if (func_80018A20((s32)i) != 0) {
             func_80018C64(p);
         }
-        func_80018CE8(p);
+        func_80018CE8((u8 *)p);
         func_80018E9C((s32)p);
         i++;
-        p += 0x4C;
+        p++;
     } while (i < 2);
 }
 
@@ -4092,7 +4092,7 @@ s32 func_80018A20(s32 arg0) {
     u8* p;
     s32 chan;
 
-    p = (u8*)((u32)&D_80078D98 + arg0 * 76);
+    p = (u8*)((u32)D_80078D98 + arg0 * 76);
 
     switch (arg0) {
     case 0:
@@ -4237,7 +4237,7 @@ void func_80018E9C(s32 a0)
 {
     s32 s0;
 
-    if (a0 == (s32)&D_80078D98) {
+    if (a0 == (s32)D_80078D98) {
         if (D_80078DCA[0][0] & 0x100) {
             s0 = guess_GetGameVarByte(0xE2) + 1;
             if ((u32)(s0 & 0xFF) >= 0x5A) {
@@ -4298,7 +4298,7 @@ void func_80018FC8(void) {
     D_80062BBD = 0;
 
     for (i = 0; i < 2; i++) {
-        p = (u8 *)&D_80078D98 + i * 0x4C;
+        p = (u8 *)D_80078D98 + i * 0x4C;
         p[0x4B] = 0;
         p[0x4A] = 0;
     }
@@ -7493,8 +7493,8 @@ void func_8001CF00(Unkstruct_800B5BD8 *a0) {
     s0->head.unk2.s = 0xB;
 }
 
-void func_8001CF30(s32 *a0) {
-    a0[1] = (a0[1] & ~0x40) | 0x1000;
+void func_8001CF30(Unkstruct_800B5BD8 *a0) {
+    a0->head.unk4.s = (a0->head.unk4.s & ~0x40) | 0x1000;
 }
 
 void func_8001CF48(Unkstruct_800B5BD8 *a0) {

@@ -12,7 +12,7 @@ extern void func_80178BF8(void);
 extern void func_80178BF8(void);
 extern void func_80178BF8(void);   /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2541) */
 extern void func_80178BF8(void);      /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2539) */
-extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
+extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 extern u16 D_801EF1EC;
 extern s16 D_801EF1F0;
 extern s16 D_801EF274;
@@ -632,7 +632,7 @@ s16 func_8018C914(s32 a0) {
  */
 
 /* ---- TU-visible spellings (file scope of ov_SC03_001_jr_8018A3A8.c) ---- */
-extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
+extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 extern u16 D_801EF1EC;
 extern s16 D_801EF1F0;
 

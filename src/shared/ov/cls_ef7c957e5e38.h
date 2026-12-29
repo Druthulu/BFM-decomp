@@ -7,7 +7,7 @@ void SHARED_FN(Unkstruct_80126B58 *param) {
     RenderHead *s1;
 
     a0 = param->unk1C & 0x3F;
-    s1 = (RenderHead *)(param->unk20.m);
+    s1 = param->unk20.h;
     v0 = rsin(a0 << 6);
 
     v1 = param->unk10.val;

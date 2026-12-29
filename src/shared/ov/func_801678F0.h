@@ -5,7 +5,7 @@ extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_Frame
 void func_801678F0(Unkstruct_8011D030 *a0) {
     Ent_80164930_80164930 *p;
     Unkstruct_8011D030 *r;
-    s16 buf[4];
+    SVECTOR buf;
     p = a0->unk34.e;
     if ((p->unk44.w.w44 & 0x10) != 0) {
         if (a0->unk10.i.hi.s > a0->unk10.i.lo.s) {
@@ -23,11 +23,11 @@ void func_801678F0(Unkstruct_8011D030 *a0) {
         if (a0->unk30.val.s != 0) {
             a0->unk30.val.s = a0->unk30.val.s - 0xC0;
         }
-        buf[0] = 0x400;
-        buf[1] = 0;
-        buf[2] = guess_g_FrameCounter << 8;
-        RotMatrixYXZ((void *)buf, &a0->unk38.mat);
-        ((void (*)(s32, s32))func_80048EAC)(p->unk20.val + 0x34, (u8 *)a0 + 0x38);
+        buf.vx = 0x400;
+        buf.vy = 0;
+        buf.vz = guess_g_FrameCounter << 8;
+        RotMatrixYXZ(&buf, &a0->unk38.mat);
+        func_80048EAC(&p->unk20.p->unk34.coord, &a0->unk38.mat);
         func_801670E4(a0, -6, -0x44, -0x18);
         r = guess_SpawnSmallObject(0xE, a0, a0->unk4.i.hi.s, a0->unk8.i.hi.s, a0->unkC.i.hi.s, 0, 0);
         if (r != 0) {

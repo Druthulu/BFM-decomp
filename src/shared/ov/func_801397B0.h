@@ -15,9 +15,8 @@ void func_801397B0(struct S8013A0A4 *arg0)
     s32 vv;
 
     e = arg0;
-    b164 = engData_8017F250;
-    off = ((s32)e->unk20 - 1) << 2;
-    b164 = (DVECTOR *)(off + (s32)b164);
+    off = e->unk20 - 1;
+    b164 = &engData_8017F250[off];
 
     buf.s.unk0 = 0;
 
@@ -27,7 +26,7 @@ void func_801397B0(struct S8013A0A4 *arg0)
     lo = ((t0 & 0x3C0) >> 6) | 0x20;
     buf.s.unkC = hi | lo | ((t2 & 0x200) << 2);
 
-    b1A8 = (DVECTOR *)((u8 *)&engData_8017F294 + off);
+    b1A8 = &engData_8017F294[off];
     do {
         buf.s.unk10 = b1A8->vx;
         buf.s.unk12 = b1A8->vy;
@@ -47,13 +46,13 @@ void func_801397B0(struct S8013A0A4 *arg0)
     if (e->unk22 & 8) {
         buf.s.unk4 =
             e->unk30.u + e->unk34.u + 0x28;
-        sc = -e->unk28.u;
+        sc = -e->unk28.w.unk28.u;
     } else {
         buf.s.unk4 = e->unk30.u - 0x28;
-        sc = e->unk28.u;
+        sc = e->unk28.w.unk28.u;
     }
     buf.s.unk1C = sc;
-    buf.s.unk1E = e->unk2A.u;
+    buf.s.unk1E = e->unk28.w.unk2A.u;
     buf.s.unk1A = 0;
     buf.s.unk18 = 0;
     buf.s.unk20 = 0;

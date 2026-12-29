@@ -14,7 +14,7 @@ int func_80161374(Unkstruct_80126B58 *param_1, u32 param_2) {
             func_8015BF48(param_1);
             return 1;
         }
-        ((int (*)(int, int))func_80015954)((u8 *)param_1 + 0x88, (u8 *)param_1 + 4);
+        func_80015954(&param_1->unk88.v, (s32)&param_1->unk4);
         return 0;
     }
     return 0;

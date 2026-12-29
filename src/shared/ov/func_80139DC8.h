@@ -6,6 +6,6 @@ void func_80139DC8(void) {
     do {
         *p = 0;
         i--;
-        p = (s16 *)((s32)p - 2);
+        p--;
     } while (i >= 0);
 }

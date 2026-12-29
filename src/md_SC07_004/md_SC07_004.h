@@ -316,7 +316,7 @@ extern void func_80133060(HiLo32 *, s32 *, s32);
 extern s32 func_80135888(Unkstruct_8001C9D0 *, s32, SVECTOR *, SVECTOR *);
 extern void func_8013C9C4(void *);
 extern s32 func_8013D13C(s32);
-extern s32 func_80143970(s32);
+extern s32 func_80143970(Unkstruct_801202A0 *);
 extern s32 func_80143994(Unkstruct_801202A0 *, s32);
 extern s32 func_801439C0(Unkstruct_801202A0 *);
 extern s32 func_8014CB8C(void);
@@ -521,7 +521,7 @@ extern void func_801AEAE4(void *);
 extern void func_801AEB04(Unkstruct_801AE734 *, s16, SVECTOR *, s32);
 extern void func_801AEB94(void);
 extern void func_801AEC38(Unkstruct_801AE990 *, Unkstruct_801AE734 *, s32);
-extern void func_801AF2EC(void *);
+extern void func_801AF2EC(Unkstruct_8011DB30 *);
 extern void func_801AF368(Unkstruct_800B5BD8 *);
 extern int func_801AF9C8(SVECTOR *, Blk16_956C *, int);
 

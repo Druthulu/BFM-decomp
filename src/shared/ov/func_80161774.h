@@ -34,7 +34,7 @@ s32 func_80161774(Unkstruct_80126B58 *a0, u32 a1)
             return 0;
         }
         func_801599A4(a0);
-        func_8015F2F0((s32 *)a0);
+        func_8015F2F0(a0);
         v2 = ratan2(D_801152B0.vx, D_801152B4);
         a0->unk20.h->unk10.m.vy = v2;
         return 8;

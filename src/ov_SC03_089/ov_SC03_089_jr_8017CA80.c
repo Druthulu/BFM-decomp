@@ -1651,7 +1651,6 @@ void func_801841E8(s32 a0)
     }
 }
 
-extern s32 func_80013478(s32 a0, s32 a1);
 
 #define SHARED_FN func_80184330
 #include "../shared/ov/cls_373bf7de560b.h"

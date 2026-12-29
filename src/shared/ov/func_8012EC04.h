@@ -16,7 +16,7 @@ void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, MATRIX *param_3)
         RotKeyPk_8012EA90 *p;
         s32 w;
         p = (RotKeyPk_8012EA90 *)(v & 0xfeffffff);
-        p = (RotKeyPk_8012EA90 *)((u8 *)p + param_2 * 8);
+        p += param_2;
         buf.x.vx = p->rx;
         w = p->u.w;
         buf.x.vy = (s16)(p->u.b.b1 | ((w & 0xf) << 8));

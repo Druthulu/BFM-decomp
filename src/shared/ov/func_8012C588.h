@@ -9,23 +9,23 @@ Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, Unkstruct_801202A0 *a1) {
     Unkstruct_801202A0 *end;
     Unkstruct_801202A0 *v0;
     struct S8012C658 *q;
-    s16 sp[10];
+    struct S8012C658 sp;
     if (a1 != 0 && a1->unk0 != 0) {
-        sp[0] = a1->unk4.i.hi.u;
-        sp[1] = a1->unk8.i.hi.u;
-        sp[2] = a1->unkC.i.hi.u;
+        sp.unk0.s = a1->unk4.i.hi.u;
+        sp.unk2.s = a1->unk8.i.hi.u;
+        sp.unk4.s = a1->unkC.i.hi.u;
     } else {
-        sp[2] = 0;
-        sp[1] = 0;
-        sp[0] = 0;
+        sp.unk4.s = 0;
+        sp.unk2.s = 0;
+        sp.unk0.s = 0;
     }
-    sp[3] = a0;
-    q = (struct S8012C658 *)&sp[0];
-    sp[5] = 0;
-    sp[4] = 0;
-    *(s32*)&sp[8] = 0;
-    sp[7] = 0;
-    sp[6] = 0x7FFF;
+    sp.unk6.s = a0;
+    q = &sp;
+    sp.unkA.s = 0;
+    sp.unk8.s = 0;
+    sp.unk10 = 0;
+    sp.unkE.s = 0;
+    sp.unkC.s = 0x7FFF;
     end = aGObjectTable + 0x60;
     if (a1 == 0) {
         p = aGObjectTable;

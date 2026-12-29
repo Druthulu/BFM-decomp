@@ -14,7 +14,7 @@ s32 func_80138ED0(struct S8013A0A4 *param_1, u16 param_2, u8 *param_3) {
     s32 row;
     s32 bit;
 
-    if (func_8013914C(param_1, (DVECTOR *)&rect) != 0) {
+    if (func_8013914C(param_1, &rect) != 0) {
         return 1;
     }
     x = rect.x - param_1->unk38.u;

@@ -1,6 +1,6 @@
 /* func_80178298 — shared body (overlay slot 0x80128158, h_exact d8d556f5). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-u32 *func_80178298(Sp_80175DA8 *param_1, u8 *param_2, short param_3, short param_4) {
+Sp_80175DA8 *func_80178298(Sp_80175DA8 *param_1, u8 *param_2, short param_3, short param_4) {
     u8 bVar1;
     short sVar2;
     if (*param_2 < 0x80) {
@@ -34,7 +34,7 @@ u32 *func_80178298(Sp_80175DA8 *param_1, u8 *param_2, short param_3, short param
                 }
                 break;
             }
-            param_1->tag = (u32)((u32 *)param_1 + -5) & 0xffffff | 0x4000000;
+            param_1->tag = (u32)(param_1 - 1) & 0xffffff | 0x4000000;
             param_1->code.w = 0x64808080;
             param_1->uv.t.u0 = *param_2;
             param_2 = param_2 + 1;
@@ -44,8 +44,8 @@ u32 *func_80178298(Sp_80175DA8 *param_1, u8 *param_2, short param_3, short param
             param_1->uv.t.v0 = bVar1;
             param_1->wh.s.w = 8;
             param_1->wh.s.h = 8;
-            param_1 = (u32 *)param_1 + 5;
+            param_1++;
         } while (*param_2 < 0x80);
     }
-    return (void *)param_1;
+    return param_1;
 }

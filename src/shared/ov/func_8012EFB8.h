@@ -5,9 +5,9 @@
  * Names ledger: config/names.tsv guess_WorldToScreenFlag */
 s32 guess_WorldToScreenFlag(void *param_1, void *param_2)
 {
-    s32 *m;
+    MATRIX *m;
     s32 flag;
-    m = (s32 *)&guess_g_CameraWsMatrix;
+    m = &guess_g_CameraWsMatrix;
     gte_SetRotMatrix(m);
     gte_SetTransMatrix(m);
     gte_ldv0(param_1);

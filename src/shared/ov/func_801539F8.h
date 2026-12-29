@@ -7,7 +7,7 @@ s32 func_801539F8(Unkstruct_80126B58 *a0, void * a1)
     SVECTOR buf2;
     u8 buf3[8];
     s32 r1, r2, r3;
-    memcpy(&buf1, (void *)((s32)a0 + 0xA0), 8);
+    buf1 = a0->unkA0.v;
     memcpy(&buf2, a1, 8);
     buf1.vy -= 4;
     r1 = func_80133784(0, &buf1, &buf2);

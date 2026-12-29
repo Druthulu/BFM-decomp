@@ -3,8 +3,8 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     s32 unused[2]; /* the frame has 8 bytes nothing reads */
     s32 dir, side, r, x, z;
 
-    side = (func_8012B6D4((s16 *)&D_80126B5C, (s16 *)engData_801EB430) >> 7) & 0x18;
-    dir = func_8012B6D4((s16 *)&a0->unk4, (s16 *)engData_801EB430);
+    side = (func_8012B6D4((HiLo32 *)&D_80126B5C, engData_801EB430) >> 7) & 0x18;
+    dir = func_8012B6D4(&a0->unk4, engData_801EB430);
     dir = engData_80194A94[side | ((dir >> 9) & 7)];
     r = rand();
     x = a0->unk88.w.unk88 + engData_80194AB4[dir * 2] - 0x100;

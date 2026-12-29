@@ -27,7 +27,7 @@ void func_8013AF20(P_TAG *param_1, u16 *param_2, u16 *param_3, u8 *param_4)
         /* addPrim(param_1, puVar4): setaddr(p, getaddr(ot)), setaddr(ot, p) */
         setaddr(puVar4, param_1->addr);
         param_1->addr = (u32)puVar4;
-        puVar4 = (LineF2_80015F04 *)((u32 *)puVar4 + 4);
+        puVar4 = puVar4 + 1;
     } while (iVar8 < 0x1e);
     iVar8 = 0;
     j = 0;
@@ -45,7 +45,7 @@ void func_8013AF20(P_TAG *param_1, u16 *param_2, u16 *param_3, u8 *param_4)
         j += 2;
         setaddr(puVar5, param_1->addr);
         param_1->addr = (u32)puVar5;
-        puVar5 = (LineF2_80015F04 *)((u32 *)puVar5 + 4);
+        puVar5 = puVar5 + 1;
     } while (iVar8 < 0x1e);
     iVar8 = 0;
     j = 0;
@@ -67,6 +67,6 @@ void func_8013AF20(P_TAG *param_1, u16 *param_2, u16 *param_3, u8 *param_4)
         j += 4;
         setaddr(puVar3, param_1->addr);
         param_1->addr = (u32)puVar3;
-        puVar3 = (POLY_F4 *)((u32 *)puVar3 + 6);
+        puVar3 = puVar3 + 1;
     } while (iVar8 < 0x1e);
 }

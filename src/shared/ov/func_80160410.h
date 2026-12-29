@@ -14,7 +14,7 @@ void func_80160410(Unkstruct_80126B58 *a0)
         s32 t = (u16)a0->unk20.h->unk10.m.vy;
         angle = (s32)(a0->unk42.u) - t;
     }
-    func_80013E94((void *)((s32)a0 + 0xE8), buf);
+    func_80013E94(&a0->unkE8.u.vx, buf);
     {
         s32 a2v = a0->unkE0;
         u32 v6 = buf[0] | 0x80000000;

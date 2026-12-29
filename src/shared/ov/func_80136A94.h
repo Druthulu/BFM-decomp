@@ -1,5 +1,5 @@
 /* func_80136A94: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
-void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, SVECTOR *a2, s32 a3) {
+void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, SVECTOR *a2, MATRIX *a3) {
     extern SVECTOR guess_g_BoxHitCenterX;
     extern void ApplyMatrixSV(void *m, void *v0, void *v1);
     extern s16 guess_g_BoxHitNormalY;
@@ -9,8 +9,8 @@ void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, SVECTOR *a2, s32 a3) {
     SVECTOR *pb4;
 
     if (a0) {
-        ApplyMatrixSV((void *)a3, engData_8017F1A0, engData_8017F1A0);
-        ApplyMatrixSV((void *)a3, &guess_g_BoxHitCenterX, &guess_g_BoxHitCenterX);
+        ApplyMatrixSV(a3, engData_8017F1A0, engData_8017F1A0);
+        ApplyMatrixSV(a3, &guess_g_BoxHitCenterX, &guess_g_BoxHitCenterX);
         ApplyRotMatrix(&guess_g_BoxHitNormalX, out);
         guess_g_BoxHitNormalX.vx = out[0];
         guess_g_BoxHitNormalY = out[1];

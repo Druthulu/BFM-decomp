@@ -8,6 +8,6 @@ void func_80181270(Unkstruct_801202A0 *arg0)
         func_80178D18(arg0);
         { u16 *q = &arg0->unk2; *q = D_801E7010; }
         arg0->unk34 = D_801E7012;
-        ((void (*)(s32 *, s32))guess_StartActorSequence)((s32 *)arg0, (s32)&D_801B9AA8);
+        guess_StartActorSequence(arg0, &D_801B9AA8);
     }
 }

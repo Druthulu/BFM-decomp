@@ -65,15 +65,14 @@ void SHARED_FN(Unkstruct_8018B1B4 *arg0)
         return;
     }
 
-    otp = (u32 *)((otz << 2) + (u32)ot);
 
-    addPrim(otp, poly);
+    addPrim(ot + otz, poly);
 
     if (arg0->unk1C & 0x40000000) {
         poly->code |= 2; /* semi-transparent */
         q = func_80010A08(8);
         setlen(q, 1);
         q->code0 = ((arg0->unk1C >> 23) & 0x60) | 0xE1000200;
-        addPrim(otp, q);
+        addPrim(ot + otz, q);
     }
 }

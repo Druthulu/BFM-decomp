@@ -7,9 +7,9 @@ extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_
 Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2) {
     struct S8012C658 sp;
     s32 var_v0;
-    u16 *var_a1;
-    u16 *end;
-    u16 *param;
+    Unkstruct_801202A0 *var_a1;
+    Unkstruct_801202A0 *end;
+    struct S8012C658 *param;
     if ((arg2 != 0) && (arg2->unk0 != 0)) {
         sp.unk0.u = arg2->unk4.i.hi.u;
         sp.unk2.u = arg2->unk8.i.hi.u;
@@ -25,24 +25,24 @@ Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg
     sp.unk10 = 0;
     sp.unkE.s = 0;
     sp.unkC.s = 0x7FFF;
-    param = &sp.unk0.u;
-    end = (u16 *)&guess_g_BoxHitCenterX;
+    param = &sp;
+    end = (Unkstruct_801202A0 *)&guess_g_BoxHitCenterX;
     if (arg2 == 0) {
-        var_a1 = (u16 *)((u8 *)end - 0x6480);
+        var_a1 = end - 0x60;
     } else {
-        var_a1 = (u16 *)(arg2 + 1);
+        var_a1 = arg2 + 1;
     }
     while (var_a1 != end) {
-        if (*var_a1 == 0) {
+        if (var_a1->unk0 == 0) {
             goto found;
         }
-        var_a1 = (u16 *)((u8 *)var_a1 + 0x10C);
+        var_a1++;
     }
     var_a1 = 0;
 found:
     var_v0 = 0;
     if (var_a1 != 0) {
-        var_v0 = ((s32 (*)(u16 *, u16 *))func_8012C890)(param, var_a1);
+        var_v0 = ((s32 (*)(struct S8012C658 *, Unkstruct_801202A0 *))func_8012C890)(param, var_a1);
     }
     return var_v0;
 }

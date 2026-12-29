@@ -1684,7 +1684,6 @@ void func_801803A0(s32 a0)
 
 #include "common.h"
 
-extern s32  func_80013478(s32 a0, s32 a1);
 extern void func_80183F0C(s32 a0);
 
 extern u8  D_8018E7C0[];

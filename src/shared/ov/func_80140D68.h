@@ -19,7 +19,7 @@ Sp_80175DA8 *func_80140D68(out, src, idx, dx, ofs)
 
     u32 mhi;
     s16 *q;
-    u16 *idxp;
+    volatile u16 *idxp;
     s32  a; u32 *tag = &out->tag;
 
     *tag = 0x04000000;
@@ -40,7 +40,7 @@ Sp_80175DA8 *func_80140D68(out, src, idx, dx, ofs)
 
     idxp = &guess_g_DoubleBufferIndex;
     setaddr(out, aFrontOrderingTables[*idxp].unk4.v1.unk0[2]);
-    aFrontOrderingTables[*(volatile u16 *)idxp].unk4.v0.org[2].p = (u32)out;
+    aFrontOrderingTables[*idxp].unk4.v0.org[2].p = (u32)out;
 
     return out + 1;
 }

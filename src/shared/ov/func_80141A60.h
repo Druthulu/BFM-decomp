@@ -4,7 +4,7 @@ s32 func_80141A60(void) {
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
     extern s16 D_8011514C;
     extern u16 D_8011515C;
-    extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
+    extern u32 *guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     s32 text;
     s32 unused[2];
 
@@ -18,7 +18,7 @@ s32 func_80141A60(void) {
     if (text != 0 && text != guess_g_MenuHelpText) {
         guess_g_MenuHelpText = text;
         guess_CloseTextWindow0();
-        guess_OpenTextWindowCenteredAt(text, (s32)engData_8017FF84);
+        guess_OpenTextWindowCenteredAt(text, engData_8017FF84);
     }
     func_80137B80();
     if (func_800D0EC4() != 0) {

@@ -5,12 +5,12 @@ void func_801330E0(param_1, param_2, param_3)
     s16 *param_2;
     s16 param_3;
 {
-    s32 *m;
+    MATRIX *m;
     s32 sxyz[4];
     s32 pos[4];
     s32 flag;
     s32 z;
-    m = (s32 *)&guess_g_CameraWsMatrix;
+    m = &guess_g_CameraWsMatrix;
     gte_SetTransMatrix(m);
     gte_SetRotMatrix(m);
     gte_ldv0(param_1);
@@ -26,9 +26,9 @@ void func_801330E0(param_1, param_2, param_3)
         pos[1] = 0;
         pos[0] = 0;
     }
-    pos[0] -= m[5];
-    pos[1] -= m[6];
-    pos[2] -= m[7];
+    pos[0] -= m->t[0];
+    pos[1] -= m->t[1];
+    pos[2] -= m->t[2];
     ApplyTransposeMatrixLV(m, pos, sxyz);
     param_2[0] = sxyz[0];
     param_2[1] = sxyz[1];

@@ -208,14 +208,14 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 void func_8017CD9C(void)
 {
 
-    extern u8 *D_801274C8;
-    extern void *D_801274CC;
+    extern struct S8012C658 *D_801274C8;
+    extern struct S8012C658 *D_801274CC;
     D_8011F9C4 = 1;
     guess_SetGameFlag(0xD6, 1);
     func_800291F0(4, 0xD6);
     guess_RequestSound(6, 0);
-    D_801274C8 = (u8 *)&D_80182694;
-    D_801274CC = (void *)&D_80182B6C;
+    D_801274C8 = D_80182694;
+    D_801274CC = D_80182B6C;
     func_8017D3A8(0);
 }
 

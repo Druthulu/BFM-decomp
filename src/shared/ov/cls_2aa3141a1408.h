@@ -3,14 +3,14 @@
  * rank 1 src/ov_SC03_096/ov_SC03_096_jr_8017BEBC.c:3977 rejected by ov_SC03_097 */
 void SHARED_FN(s32 arg0) {
     Unkstruct_801202A0 *p;
-    u8 *end;
-    u8 *t;
+    Unkstruct_801202A0 *end;
+    Unkstruct_801202A0 *t;
     s32 mask;
     void *q;
 
     p = guess_g_ObjectTable;
-    t = (u8 *)p + 0x6480;
-    if ((s32)p < t) {
+    t = p + 0x60;
+    if (p < t) {
         arg0 &= 0xFFFF;
         mask = 0x7FFFFFFF;
         end = t;
@@ -20,6 +20,6 @@ void SHARED_FN(s32 arg0) {
                 CAST_WIDTH(s32, q, 4) = CAST_WIDTH(s32, q, 4) & mask;
             }
             p += 1;
-        } while ((s32)p < end);
+        } while (p < end);
     }
 }

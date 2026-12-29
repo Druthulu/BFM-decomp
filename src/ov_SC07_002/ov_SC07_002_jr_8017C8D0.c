@@ -888,8 +888,8 @@ void func_8017E97C(s32 a0, s32 a1) {
     }
 }
 
-extern u8 *D_801274C8;
-extern void *D_801274CC;
+extern struct S8012C658 *D_801274C8;
+extern struct S8012C658 *D_801274CC;
 extern s32 D_8011DB10;
 
 void func_8017EC34(void) {

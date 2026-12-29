@@ -7,11 +7,11 @@ void func_80175AB8(param_1)
     extern s16 guess_g_HudGoldPanelX; // Names ledger: config/names.tsv guess_g_HudGoldPanelX
     extern s16 guess_g_HudGoldPanelY; // Names ledger: config/names.tsv guess_g_HudGoldPanelY
 
-    u8 local[24];
+    union { s16 h[12]; u8 b[24]; } local;
     Unkstruct_80078E78 *base;
     Unkstruct_8011F7A8 *arr;
-    u32 *slot;
-    u32 *p;
+    Unkstruct_8011F7A8 *slot;
+    Sp_80175DA8 *p;
     s16 q;
     s32 a2v;
     s32 t;
@@ -19,13 +19,13 @@ void func_80175AB8(param_1)
     s16 sv;
     u8 **name;
 
-    p = (u32 *)(guess_g_PacketBufferBase[param_1].vx + guess_g_PacketBufferUsed[param_1].vx * 4);
+    p = (Sp_80175DA8 *)(guess_g_PacketBufferBase[param_1].vx + guess_g_PacketBufferUsed[param_1].vx * 4);
     base = &guess_g_HudPlayerRecord;
     arr = (Unkstruct_8011F7A8 *)((u8 *)base - 0x48);
-    slot = (u32 *)(param_1 * 4 + (s32)arr);
-    *(volatile u32 *)&slot[6] = (u32)p;
-    p = func_80176D94((Sp_80175DA8 *)p, (s16)(guess_g_HudHpPanelX - 0x71), guess_g_HudHpPanelY + 0x51);
-    p = func_801770E0((Sp_80175DA8 *)p, (s16)(guess_g_HudHpPanelX - 0x71), guess_g_HudHpPanelY + 0x65);
+    slot = (Unkstruct_8011F7A8 *)(param_1 * 4 + (s32)arr);
+    *(&slot->unk18[0]) = p;
+    p = func_80176D94(p, (s16)(guess_g_HudHpPanelX - 0x71), guess_g_HudHpPanelY + 0x51);
+    p = func_801770E0(p, (s16)(guess_g_HudHpPanelX - 0x71), guess_g_HudHpPanelY + 0x65);
     t = guess_IntToBcd(D_8011F804, 0);
     p = func_80177EA4(p, t,
                       (s16)(guess_g_HudGoldPanelX + 0x39), guess_g_HudGoldPanelY + 0x51);
@@ -43,13 +43,13 @@ void func_80175AB8(param_1)
     idx = D_8011F83A & 0x7F;
     D_8011F83A = idx;
     name = &engData_80182328[idx];
-    guess_SjisToGlyphCodes(*name, (s16 *)local);
-    p = func_80178298(p, local,
+    guess_SjisToGlyphCodes(*name, local.h);
+    p = func_80178298(p, local.b,
                       arr->unk14 + 0x39,
                       arr->unk16 + 0x5B);
     func_8005A600((s32)p, 0, 0, 0x15, 0);
-    *p = (((u32)p - 0x14) & 0xFFFFFF) | 0x2000000;
-    slot[8] = (u32)p;
-    p += 5;
-    guess_g_PacketBufferUsed[param_1].vx += ((s32)p - (s32)slot[6]) >> 2;
+    p->tag = (((u32)p - 0x14) & 0xFFFFFF) | 0x2000000;
+    slot->unk20[0] = p;
+    p++;
+    guess_g_PacketBufferUsed[param_1].vx += ((s32)p - (s32)slot->unk18[0]) >> 2;
 }

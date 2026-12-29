@@ -20,7 +20,7 @@ void func_80143458(Unkstruct_8011DB30 *param_1)
         p->unk18.w.unk18.u = v;
     }
 
-    guess_StartPairSequence(param_1->unk20.h, &param_1->unk24,
+    guess_StartPairSequence(param_1->unk20.h, &param_1->unk24.seq,
                   engData_80180404[param_1->unk34.i.lo.u & 3]);
 
     param_1->unk2.u = param_1->unk2.u + 1;

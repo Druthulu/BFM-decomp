@@ -727,7 +727,7 @@ void func_8017FFC8(s32 a0) {
  *   (same idiom the TU already uses for ApplyMatrixSV / func_8012CBCC).
  */
 
-extern s32  func_80013478(s32 a0, s32 a1);   /* 2nd arg is the +0xCC record: the
+extern s32 func_80013478(HiLo32 *, SVECTOR *);   /* 2nd arg is the +0xCC record: the
                                               * copy-suggestion that puts it in $a1
                                               * (see the note at the use site) */
 

@@ -7,16 +7,16 @@ void func_80142454(s32 a0) {
     s32 s0 = a0;
     u16 *s1 = &guess_g_PlayerPosX;
     Unkstruct_801202A0 *ret;
-    s16 st[10];
-    st[3] = 0x13;
-    st[0] = *s1;
-    st[1] = guess_g_PlayerPosY;
-    st[2] = guess_g_PlayerPosZ;
-    st[4] = 1;
-    st[5] = 0;
-    st[7] = 0;
-    *(s32 *)&st[8] = 0;
-    ret = ((Unkstruct_801202A0 *(*)(void *, s32))func_8012C51C)(st, 0);
+    struct S8012C658 st;
+    st.unk6.s = 0x13;
+    st.unk0.s = *s1;
+    st.unk2.s = guess_g_PlayerPosY;
+    st.unk4.s = guess_g_PlayerPosZ;
+    st.unk8.s = 1;
+    st.unkA.s = 0;
+    st.unkE.s = 0;
+    st.unk10 = 0;
+    ret = ((Unkstruct_801202A0 *(*)(void *, s32))func_8012C51C)(&st, 0);
     if (ret != 0) {
         ret->unk50.w.unk52 = s0;
         ret->unk64 = (Unkstruct_801202A0 *)((s32)s1 - 6);

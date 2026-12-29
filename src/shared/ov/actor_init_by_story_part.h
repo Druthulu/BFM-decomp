@@ -12,7 +12,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         if (a0->unk20.m != NULL) {
             return;
         }
-        if (guess_InitActorModel(a0, (Unkstruct_80186C30 *)engData_80194A2C) == 0) {
+        if (guess_InitActorModel(a0, engData_80194A2C) == 0) {
             return;
         }
         a0->unk5C.h.unk5C |= 0x10;
@@ -21,7 +21,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         engData_801EB430[0].val = a0->unk88.w.unk88 << 16;
         engData_801EB434.val = a0->unk88.w.unk8A << 16;
         engData_801EB438.val = a0->unk88.w.unk8C << 16;
-        a0->unkCC.val = func_80143970((s32)a0);
+        a0->unkCC.val = func_80143970(a0);
         a0->unkFC.h = 0;
         a0->unk1C = 0x10;
         a0->unk2++;
@@ -29,11 +29,11 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         if (a0->unk20.m != NULL) {
             return;
         }
-        if (guess_InitActorModel(a0, (Unkstruct_80186C30 *)engData_80194A60) == 0) {
+        if (guess_InitActorModel(a0, engData_80194A60) == 0) {
             return;
         }
         a0->unkAE = -4;
-        a0->unkCC.val = func_80143970((s32)a0);
+        a0->unkCC.val = func_80143970(a0);
         a0->unk2 = 7;
     }
 }

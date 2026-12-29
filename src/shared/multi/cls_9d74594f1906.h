@@ -3,8 +3,8 @@
  * rank 2 src/ov_SC03_094/ov_SC03_094_jr_8017BEBC.c:7608 rejected by type_census --check */
 void SHARED_FN(Unkstruct_8011DB30 *a0) {
     Unkstruct_8011DB30 *s0 = a0;
-    guess_AddVelocityToPos((void *)a0);
-    if (((s32 (*)(s32, void *))guess_StepPairSequence)(s0->unk20.val, &s0->unk24) != 0) {
+    guess_AddVelocityToPos((S800D22E4 *)a0);
+    if (((s32 (*)(s32, void *))guess_StepPairSequence)(s0->unk20.val, &s0->unk24.seq) != 0) {
         ((void (*)(void *))func_801292C8)(s0);
     }
 }

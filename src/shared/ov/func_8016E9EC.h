@@ -11,7 +11,7 @@ void func_8016E9EC(struct Entry_8016E95C *p)
     off = engData_80181FBC[i];
     buf = engData_80181FA4[i];
     guess_BcdToDigitCodes((guess_IntToBcd_2(p->unk3, 0x1C)), 1, buf + off, 0);
-    guess_SjisToGlyphCodes(buf, (u8 *)p + 8);
+    guess_SjisToGlyphCodes(buf, (s16 *)p->unk8);
     p->unk3 = (i + 0);
     p->unk4.s = -0xD7;
     h = engData_80181FC0[i];

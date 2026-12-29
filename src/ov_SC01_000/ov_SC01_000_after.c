@@ -140,7 +140,7 @@ Unkstruct_8011D030 *aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s
  *      `extern s32 guess_g_SmallObjectPool;` at FILE scope (engine_core.h:10811, above the
  *      `s32 func_801469C8(...) {` line), and this TU expands that macro at :564 —
 
-    extern s32 guess_g_SmallObjectPool;
+    extern Unkstruct_8011D030 guess_g_SmallObjectPool[];
  *      i.e. before the splice point :570. The draft's `extern u16` therefore
  *      redeclared it incompatibly at :592. Conformed to the TU's `extern s32`.
  *      Codegen-neutral: the sole use is `(u8 *)&guess_g_SmallObjectPool`, an address-of, so the

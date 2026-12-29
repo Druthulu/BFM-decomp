@@ -6,7 +6,7 @@ void func_801433F0(Unkstruct_8011DB30 *a0) {
         KR_AS(void, func_80143458)();
     } else {
         guess_AddVelocityToPos((S800D22E4 *)a0);
-        if (guess_StepPairSequence(a0->unk20.p, &a0->unk24) != 0) {
+        if (guess_StepPairSequence(a0->unk20.p, &a0->unk24.seq) != 0) {
             func_801292C8(a0);
         }
     }

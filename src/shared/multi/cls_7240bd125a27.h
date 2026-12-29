@@ -18,9 +18,9 @@ void SHARED_FN(SVECTOR *arg0, SVECTOR *arg1, s32 arg2)
     temp_v0->code = 0x42;
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
-    temp_v0_2 = RotTransPers(arg0, (u8 *)temp_v0 + 8, &sp10, &sp14);
+    temp_v0_2 = RotTransPers(arg0, (s32 *)&temp_v0->x0, &sp10, &sp14);
     if ((temp_v0_2 > 0) && (sp14 >= 0) &&
-        (RotTransPers(arg1, (u8 *)temp_v0 + 0xC, &sp10, &sp14) > 0) && (sp14 >= 0)) {
+        (RotTransPers(arg1, (s32 *)&temp_v0->x1, &sp10, &sp14) > 0) && (sp14 >= 0)) {
         /* addPrim(otp, p) == setaddr(p, getaddr(otp)), setaddr(otp, p) */
         bidx = &guess_g_DoubleBufferIndex;
         depth4 = temp_v0_2 * 4;

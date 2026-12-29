@@ -8,7 +8,7 @@ s32 func_80133AB0(s16 flag, s16 x, s16 y, Map_80133AB0 *map)
     u16 Xc, Yc;
     u16 k, off;
     u16 cnt;
-    u16 *cp, *lst;
+    u16 *lst;
     S0_801347A0 *s0;
     u16 raw;
     u32 hib;
@@ -39,9 +39,8 @@ s32 func_80133AB0(s16 flag, s16 x, s16 y, Map_80133AB0 *map)
     p18 = map->p18;
     p1C = map->p1C;
     k = cell * 2;
-    cp = (u16 *)(k * 2 + (u32)cells);
-    off = cp[0];
-    cnt = cp[1];
+    off = cells[k];
+    cnt = cells[k + 1];
     lst = (u16 *)(p14 + off);
 
     while (cnt-- != 0) {

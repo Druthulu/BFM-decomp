@@ -59,7 +59,7 @@ void func_8015444C(Unkstruct_80126B58 *a0v, s32 *arg1x, s32 *arg2x, s32 *arg3x) 
                     arg0->unkB8.u = 1;
                     arg0->unkDC.s = 0;
                     arg0->unkBC = nbc;
-                    arg0->unkB4.p = (s32 *)nb4;
+                    arg0->unkB4.val = nb4;
                     func_8015444C(arg0, arg1, arg2, arg3);
                     break;
                 case 6:
@@ -137,7 +137,7 @@ void func_8015444C(Unkstruct_80126B58 *a0v, s32 *arg1x, s32 *arg2x, s32 *arg3x) 
                     break;
                 case 18:
                     if (*arg3 == 0) {
-                        func_80155394((s32 *)arg0);
+                        func_80155394(arg0);
                     }
                     arg0->unkB8.u = 1;
                     arg0->unkBC = arg0->unkBC + 1;
