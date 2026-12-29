@@ -21,6 +21,8 @@ attempts before a KEPT row (C0745). Nothing here writes the repo: a wave lands a
     open    --work W --census D --region R... --out OUT [--later TSV]  cast sites by region, source and end (KEPT, REINTERP, later, open, address)
     silent  --work W [--base DIR | --rev REV] --out OUT                conversions without a cast that the base (WORK/base) has not; rc 1 in shared code
     casts   --work W | --repo [--region R...] --out OUT                every pointer cast in the text (default: the shared bodies), type to and type from
+    owner   [--work W] --region R... --out OUT [--check [KEYS]] | --planted    the object pool of a first argument, proven from the game's own handler
+                                                    tables; --check: declared records (of KEYS, or of the texts) that a proven owner contradicts, rc 1
     selftest --work W [--proof KEYS REV]            controls on a tree of a landed commit's parent | a landed plan's texts compared with REV
 
 Key lists: `file:function:variable<TAB>--type T[<TAB>hand]`. @FILE arguments are lists of files. rc 1: a DIFF, an ERR, a NEW, a red gate."""
@@ -113,6 +115,13 @@ def parser():
     p = cmd("casts", repo=True)
     p.add_argument("--region", nargs="+", default=["shared"])
     p.add_argument("--out", required=True)
+    p = sub.add_parser("owner")
+    p.add_argument("--work", help="read WORK/wt's sources (never written); without it the repo's")
+    p.add_argument("--region", nargs="+")
+    p.add_argument("--out")
+    p.add_argument("--check", nargs="?", const="")
+    p.add_argument("--planted", action="store_true", help="the planted cases alone")
+    p.add_argument("-j", type=int, default=8)
     p = cmd("selftest")
     p.add_argument("--proof", nargs=2, metavar=("KEYS", "REV"))
     return ap
@@ -121,7 +130,7 @@ def parser():
 def main(argv=None):
     a = parser().parse_args(argv)
     for k in ("out", "keys", "census", "base", "check", "keep", "fixes", "files", "patch", "blame", "replay", "causes", "later"):
-        if isinstance(v := getattr(a, k, None), str):                     # the engine's cwd is the private tree
+        if isinstance(v := getattr(a, k, None), str) and v:               # the engine's cwd is the private tree
             setattr(a, k, str(pathlib.Path(v).resolve()))
     for k in ("have", "drop"):
         if v := getattr(a, k, None):
@@ -129,6 +138,13 @@ def main(argv=None):
     if a.cmd == "casts" and a.repo:
         from type_wave import casts
         return casts.run(c.REPO, a.region, a.out, a.j)
+    if a.cmd == "owner":
+        from type_wave import owner
+        if a.planted:
+            return owner.planted()
+        if not a.region or not a.out:
+            c.stop("owner needs --region R... and --out OUT (or --planted)")
+        return owner.run(c.work_of(a.work).tree if a.work else c.REPO, a.region, a.out, a.check, a.j)
     w = c.work_of(a.work)
     if a.cmd != "tree" and a.cmd != "selftest":
         c.need(w.tree / "tools/restruct.py", c.tree_cmd(w))

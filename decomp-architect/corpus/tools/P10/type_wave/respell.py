@@ -276,7 +276,7 @@ class Body:
         if w[0] == 4:
             if hit := one([x for x in cand if x[1][2] in ("s", "u")]) or one([x for x in cand if x[1][2] == "p"]):
                 return hit, f"({W})"
-        if T in VECTORS:
+        if T in VECTORS or w[0] < 4 and not store:                        # `(u16)p->unk70`, as the shared bodies write it (T24)
             if hit := one([x for x in cand if x[1][2] in "su"]):
                 return hit, f"({W})"
         return None

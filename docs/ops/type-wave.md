@@ -11,6 +11,8 @@ What it is for: type a region's open sources all at once, judge them away from t
 3. `T infer --work W --census W/now --base W/base --region R --have OLD_KEYS --out W/k1` writes `k1`, `k1.why`, `k1.refused`. A refused or
    "neighbours only" source goes to a reader, never into the list. Hand-made lists: `T infer --work W --check KEYS` first. The refusals also
    hit true types (a `P_TAG *` is a head type): read them, do not delete by count.
+   `T owner --work W --region R --out W/own --check W/k1` (seconds) before `plan`: the object pool of each first argument, proven from the game's own
+   tables. rc 1 and `W/own.wrong`: keys a proven owner contradicts, fix them. Without a list, `--check` reads the texts' own declarations. See "Owners".
 4. `T plan --work W W/k1 W/o1 -j 6`, `T apply --work W`, `T judge --work W --fleet --blame W/o1.tsv` (4 min and 2.5 min).
    - `o1.add` not empty: a shared prototype reaches bodies the list lacks. Append it to the keys, never drop the key.
    - `o1.drop` = keys in functions that DIFF. The function is blamed, not the key: `T solve --work W W/k1 W/o1.solved --drop W/o1.drop`, then
@@ -48,6 +50,15 @@ A symbol's declaration may live in `include/game.h` (fleet objects), `include/ov
 - `judge` compiles every includer of an edited header: one dir for a dir header, the whole fleet (as `--fleet`) for `game.h` / `overlay.h` once all
   dirs include them.
 - A type the header does not see is an ERR at the header's own line: include the type's header there.
+
+## Owners (3.45 T24)
+A blind audit of 120 scripted types found 3 wrong, each a type that fits every read and names the wrong pool. `owner` reads the original payload
+(`extracted/`), never the C text: from the overlay header's tables (+0x58 player, +0x5C small object, +0x60 actor, +0x64 fx), handler setters, script
+commands, allocators and frees, along every call and static table that still carries the function's own a0 (a dataflow over the instructions).
+- `OUT`: file, function, argument, record, path. `OUT.conflict`: two pools reach the function: no verdict, both paths. No row: nothing reaches it.
+- First arguments only. A local, a copy, a handler kept in an object's field (`+0xDC`, `+0xBC` lists) is a reader's. `--region shared` walks every overlay.
+- "free of its own a0 .." paths are read upwards: a function that frees its a0 as a small object owns one, and so does the dispatcher that runs it.
+- A record made for one kind only (`Ent_8017BFE0_*`) is listed as wrong too: whether it stays is a judgement. `T owner --planted` checks the rules.
 
 ## Verdicts
 IDENTICAL: same object. LINKED: another object, the same binary, and the object is HEAD's own (section bytes and relocations): the wave did not

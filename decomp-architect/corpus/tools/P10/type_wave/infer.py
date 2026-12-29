@@ -220,6 +220,16 @@ def load(d):
     return src, fl
 
 
+def copy_views(d):
+    """source -> record types it is only copied through (`*(Blk8 *)p`), where another record is the base of a member access (`((T *)p)->m`):
+    the bytes copied at offset 0 are the object's first member, not the object"""
+    m, p = collections.defaultdict(set), collections.defaultdict(set)
+    for r in tsv(d / "casts.tsv"):
+        if len(r) > 5 and (t := canon(r[5])):
+            (m if r[1] == "C" else p)[r[2]].add(t)
+    return {s: p[s] - m[s] for s in p if m.get(s)}
+
+
 def table_fact(key):
     """the record whose free wrapper stands in the handler's own table; 'two' when tables disagree"""
     rel, fn, v = key.split(":")
@@ -234,8 +244,9 @@ def infer(w, now, base, regions, out, have=()):
     global W
     W = w
     c.engine(w)
-    S, F = load(census(now, "sources", "flows"))
-    S0, F0 = load(census(base, "sources", "flows"))
+    S, F = load(census(now, "sources", "flows", "casts"))
+    S0, F0 = load(census(base, "sources", "flows", "casts"))
+    views, views0 = copy_views(census(now, "casts")), copy_views(census(base, "casts"))
     known, seen = c.first_column(have), {r[2] for r in S.values()}
     if missing := [r for r in regions if not any(c.in_region(s, [r]) for s in seen)]:
         stop(f"no source of region {missing[0]} in {now}/sources.tsv; its regions: {' '.join(sorted(seen))}")
@@ -244,7 +255,7 @@ def infer(w, now, base, regions, out, have=()):
         if not c.in_region(x[2], regions):
             continue
         st, fx = None, collections.defaultdict(set)
-        own = {canon(t) for t in S0[s][3].split(";")} - {None} if s in S0 else set()
+        own = {canon(t) for t in S0[s][3].split(";")} - {None} - views0.get(s, set()) if s in S0 else set()
         typed = any(fl == "decl" and how == "decl" and t for fl, _, t, how in F[s])
         plain = re.fullmatch(r"src/[^:]+:\w+:\w+", s)
         for t in own:
@@ -255,7 +266,9 @@ def infer(w, now, base, regions, out, have=()):
         if plain and not typed and (t := table_fact(s)):
             for y in ("?a", "?b") if t == "two" else (t,):
                 fx[y].add("table")
-        near = {t for fl, _, t, _ in F[s] if t and fl != "decl"} | ({canon(t) for t in x[3].split(";")} - {None})
+        near = {t for fl, _, t, _ in F[s] if t and fl != "decl"} | ({canon(t) for t in x[3].split(";")} - {None} - views.get(s, set()))
+        for y in [y for y in fx if any(t != y and c.R.t_is_head(y, t) and not c.R.t_is_head(t, y) for t in fx)]:
+            del fx[y]                                                     # a callee that takes the head record takes the whole one too
         if "@" in s:
             st = "global"
         elif not plain:

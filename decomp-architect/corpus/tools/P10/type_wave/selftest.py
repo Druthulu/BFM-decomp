@@ -171,9 +171,17 @@ def run(w, a):
     head = "source\tkind\tregion\ttypes\tn_casts\tverdict\treasons\tflows\n"
     (d / "sources.tsv").write_text(head + f"{k1}\tparam\tr\t{GOOD[0][1]}\t1\tj\t-\t-\n{k2}\tparam\tr\t-\t5\tj\t-\t-\n{k3}\tlocal\tr\tBlockData\t2\tj\t-\t-\n")
     (d / "flows.tsv").write_text(f"source\tflow\tpeer\ttype\thow\tcite\n{k2}\targ-in\tx\tRenderHead\tflow\t{F}:1\n")
+    chead = "region\tform\tsource\tkind\tctype\ttype\toff\twidth\tsign\tcite\n"
+    (d / "casts.tsv").write_text(chead)
     infer.infer(w, d, d, ["r"], out + ".inf")
     check("infer: only the key with a hard fact", [k[:2] for k in c.read_keys(out + ".inf")] == [GOOD[0]], open(out + ".inf").read())
     check("infer: a copy unit is refused, not listed", "copy unit" in open(out + ".inf.refused").read())
+    # T24: the 8 bytes copied at offset 0 are no rival to the record a member access names, and a head record none to the whole one
+    (d / "sources.tsv").write_text(head + f"{k1}\tparam\tr\tSVECTOR;{GOOD[0][1]}\t2\tj\t-\t-\n{k2}\tparam\tr\tSVECTOR;Unkstruct_8011DB30\t2\tj\t-\t-\n")
+    (d / "casts.tsv").write_text(chead + f"r\tC\t{k1}\tparam\tx *\t{GOOD[0][1]}\t0x4\t4\ts\t{F}:1\nr\tP\t{k1}\tparam\tBlk8 *\tSVECTOR\t0x0\t-\tagg\t{F}:1\n"
+                                 f"r\tC\t{k2}\tparam\tx *\tUnkstruct_8011DB30\t0x4\t4\ts\t{F}:1\nr\tC\t{k2}\tparam\tx *\tSVECTOR\t0x0\t2\ts\t{F}:1\n")
+    infer.infer(w, d, d, ["r"], out + ".inf")
+    check("infer: a copy view is no rival, a second member view is", [k[:2] for k in c.read_keys(out + ".inf")] == [GOOD[0]], open(out + ".inf").read())
     # T43: a cast to a two-word, bare-unsigned or qualified type is read as its one-word twin
     def reads(ty, body="void f(s32 p, Unkstruct_8011D030 *q) { x; }"):
         z = respell.Body("src/x.c", "f", body, 0, len(body))
