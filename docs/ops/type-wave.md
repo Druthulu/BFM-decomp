@@ -26,8 +26,14 @@ What it is for: type a region's open sources all at once, judge them away from t
    spelling that holds refuses the row; a compile error is no attempt. `T open ... --out W/open.tsv` gives the region's sites by end.
    End `address` = the pointer casts the census has no typeable row for, read from the text: `untypeable ..`, `address` (`(T *)(p + k)`),
    `paren` (`*((T *) (e))`, which the census does not count at all) and `plain`. A `--later` line (source prefix, reason) fills their `why`.
-9. `T gates --work W` until GREEN, with `T kept --work W --reback` for macro sites whose base changed. `T apply --work W --patch W/wave.patch` (everything since `tree`).
-   In the repo: `git apply`, then `tools/scratch_cmp.py`, R22 and the full gates, as for every landing.
+9. `T silent --work W --out W/silent.tsv` (half a minute): what the compiler converts without a cast that the text `tree` built did not (`--rev REV` or
+   `--base DIR`: against another text). A wave is not finished when only the count fell: silent must be 0 NEW. rc 1 on a NEW in `src/shared`, `include` or
+   `src/800.c`, also on a line the wave did not touch (a prototype changed above it). A stage file's rows are counted and listed: type them in that stage.
+   A record member the wave renamed is another expression, so its old conversion shows as NEW: read the row. "errors .. the base has not" are read too.
+   `T casts --work W --out W/casts.tsv` (or `--repo`; seconds): every pointer cast in the text of the shared bodies, `--region R` for others, with type to
+   and type from, `*((T *) (e))` included. `open` says how a cast ends, `casts` what it casts.
+10. `T gates --work W` until GREEN, with `T kept --work W --reback` for macro sites whose base changed. `T apply --work W --patch W/wave.patch` (everything since `tree`).
+    In the repo: `git apply`, then `tools/scratch_cmp.py`, R22 and the full gates, as for every landing.
 
 ## Declarations in headers (3.45 T33)
 A symbol's declaration may live in `include/game.h` (fleet objects), `include/overlay.h` (engine functions) or `src/<dir>/<dir>.h` (one dir; main:

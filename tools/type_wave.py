@@ -19,6 +19,8 @@ attempts before a KEPT row (C0745). Nothing here writes the repo: a wave lands a
     kept    --work W --reback [--causes TSV] [--write]                 KEPT macro sites whose base was retyped get their row again
     gates   --work W [--census D]                   the cheap gates on the private tree | its signature and cast-source census -> D
     open    --work W --census D --region R... --out OUT [--later TSV]  cast sites by region, source and end (KEPT, REINTERP, later, open, address)
+    silent  --work W [--base DIR | --rev REV] --out OUT                conversions without a cast that the base (WORK/base) has not; rc 1 in shared code
+    casts   --work W | --repo [--region R...] --out OUT                every pointer cast in the text (default: the shared bodies), type to and type from
     selftest --work W [--proof KEYS REV]            controls on a tree of a landed commit's parent | a landed plan's texts compared with REV
 
 Key lists: `file:function:variable<TAB>--type T[<TAB>hand]`. @FILE arguments are lists of files. rc 1: a DIFF, an ERR, a NEW, a red gate."""
@@ -39,9 +41,12 @@ def parser():
     ap = argparse.ArgumentParser(prog="type_wave.py", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
 
-    def cmd(name):
+    def cmd(name, repo=False):
         p = sub.add_parser(name)
-        p.add_argument("--work", required=True, help="the work folder (scratch); the private tree is WORK/wt")
+        g = p.add_mutually_exclusive_group(required=True)
+        g.add_argument("--work", help="the work folder (scratch); the private tree is WORK/wt")
+        if repo:
+            g.add_argument("--repo", action="store_true", help="read the repo's files instead")
         p.add_argument("-j", type=int, default=8)
         return p
     p = cmd("tree")
@@ -100,6 +105,14 @@ def parser():
     p.add_argument("--region", nargs="+", required=True)
     p.add_argument("--out", required=True)
     p.add_argument("--later")
+    p = cmd("silent")
+    g = p.add_mutually_exclusive_group()
+    g.add_argument("--base")
+    g.add_argument("--rev")
+    p.add_argument("--out", required=True)
+    p = cmd("casts", repo=True)
+    p.add_argument("--region", nargs="+", default=["shared"])
+    p.add_argument("--out", required=True)
     p = cmd("selftest")
     p.add_argument("--proof", nargs=2, metavar=("KEYS", "REV"))
     return ap
@@ -113,6 +126,9 @@ def main(argv=None):
     for k in ("have", "drop"):
         if v := getattr(a, k, None):
             setattr(a, k, [str(pathlib.Path(x).resolve()) for x in v])
+    if a.cmd == "casts" and a.repo:
+        from type_wave import casts
+        return casts.run(c.REPO, a.region, a.out, a.j)
     w = c.work_of(a.work)
     if a.cmd != "tree" and a.cmd != "selftest":
         c.need(w.tree / "tools/restruct.py", c.tree_cmd(w))
@@ -154,6 +170,12 @@ def main(argv=None):
     if a.cmd == "open":
         from type_wave import opensites
         return opensites.run(w, a.census, a.region, a.out, a.later)
+    if a.cmd == "silent":
+        from type_wave import silent
+        return silent.run(w, a.base, a.rev, a.out, a.j)
+    if a.cmd == "casts":
+        from type_wave import casts
+        return casts.run(w.tree, a.region, a.out, a.j)
     from type_wave import selftest
     return selftest.run(w, a)
 

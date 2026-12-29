@@ -236,8 +236,52 @@ def run(w, a):
     check("open: address casts, `*((T *) (e))` and plain casts are listed, a site of the census is not", got == [
         ("address", "SVECTOR *", "f:((s32)a + 0x10)", "2"), ("paren", "s16 *", "f:(b + 2)", "3"), ("plain", "u8 *", "f:a", "5"), ("plain", "void *", "f:b", "4")], got)
     c.restore(w)
+    conversions(w, check)
     print("selftest " + ("OK" if not bad else f"FAIL: {len(bad)}"))
     return 1 if bad else 0
+
+
+def conversions(w, check):
+    """T23.c27: `silent` and `casts` on two small roots: a shared body, a stage file, a stage file with a #line marker"""
+    from . import casts, silent
+    top = w.dir / "conversions"
+    shutil.rmtree(top, ignore_errors=True)
+    pro = ("typedef int s32; typedef unsigned char u8; typedef struct { s32 a; s32 b; } T;\n"
+           "void z(void *, s32); void t(T *); void i(s32); void *al(void); void w(%s *);\n")
+    body = "void f(T *p, s32 m, u8 *q) {\n T *l;\n z(%s, 1);\n t(%s);\n l = %s;\n i(%s);\n i((s32)p); t(m);\n w(q);\n}\n"
+    old, new = body % ("(void *)m", "(T *)q", "(T *)al()", "p"), body % ("m", "q", "al()", "p->a")          # i(p) goes, so a count could stay
+    texts = lambda b, stage, arg: {"include/t.h": pro % arg, "src/shared/ov/b.h": b, "src/ov_X/a.c": '#include "t.h"\n#include "../shared/ov/b.h"\n',
+                                   "src/ov_X/s.c": '#include "t.h"\n' + stage, "src/ov_X/n.c": '#include "t.h"\n#line 900 "other.c"\n' + stage}
+
+    def rows(name, base, tree):
+        for side, fs in (("a", base), ("b", tree)):
+            for f, t in fs.items():
+                c.put(top / name / side / f, t)
+        got = silent.compare(top / name / "a", top / name / "b", top / f"{name}.tsv", 2)
+        return silent.verdict(got, top / f"{name}.tsv"), sorted((r[2].split("/")[-1], r[0], r[1], r[3]) for r in got)
+    a = texts(old, "", "u8")
+    check("silent: the same text gives no row", (v := rows("same", a, a)) == (0, []), v)
+    v = rows("dropped", a, texts(new, "", "u8"))
+    check("silent: casts that became conversions are NEW and fail, though another conversion went", v == (1, [("b.h", "NEW", "changed", n) for n in (3, 4, 5)]), v)
+    v = rows("moved", a, texts(old, "", "T"))
+    check("silent: a type that changed under an untouched line of a shared body fails", v == (1, [("b.h", "NEW", "same", 8)]), v)
+    v = rows("stage", texts(old, old, "u8"), texts(old, new, "u8"))
+    check("silent: a stage file's are listed, no failure, a #line marker or not", v == (0, [("n.c", "NEW", "changed", n) for n in (5, 6, 7)]
+          + [("s.c", "NEW", "changed", n) for n in (4, 5, 6)]), v)
+    path = os.environ["PATH"]
+    os.environ["PATH"] = str(top)
+    try:
+        said = silent.host_gcc()
+    except SystemExit as e:
+        said = str(e)
+    os.environ["PATH"] = path
+    check("silent: no host gcc is a stop with its name", "host gcc is missing" in str(said), said)
+    t = ("void f(T *p, s32 m, u8 *q) {\n *((T *) (m + 4)) = *p;    /* (T *)m */\n z((void *)(s32)(u8 *)al(), sizeof(T *));\n ((void (*)(void))t)();\n}\n")
+    c.put(top / "same/a/src/shared/ov/b.h", t)
+    got = [(r[1], *r[3:6]) for r in casts.rows_of(top / "same/a", "src/shared/ov/b.h", "src/ov_X/a.c")]
+    check("casts: `*((T *) (e))`, a cast of a cast and a function's cast, each with the type it casts from", got == [
+        (2, "T *", "int", "(m + 4)"), (3, "void *", "int", "(s32)(u8 *)al()"), (3, "u8 *", "void *", "al()"), (4, "void (*)(void)", "void (*)(T *)", "t")], got)
+    shutil.rmtree(top)
 
 
 def proof(w, keyfile, rev):

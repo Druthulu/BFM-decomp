@@ -89,6 +89,6 @@ p345-t16-pilot.md | 3.45 T16 — the tracing pilot: sample judging, the actor pa
 p345-t17-b5cb8-carry.tsv | 3.45 T17 — Unkstruct_800B5CB8 pointer sources wave A1 could not place by code reading (219 residual, 578 sites; 3 held keys), carried to A5/T21 per R211/R234 (T30 owns what T21 cannot close) | 226
 scratch-cites.md | `scratch:<path>` — a cite of a file that lived in deleted scratch (3.45 T31) | 19
 sig-evidence.md | sig-evidence — the asm signature census and its gate (3.44 T3-T9) | 345
-type-wave.md | type_wave.py — a stage's typing wave in a private tree: infer, plan, judge, respell, globals, kept rows, gates (3.45 T22.c91) | 58
+type-wave.md | type_wave.py — a stage's typing wave in a private tree: infer, plan, judge, respell, globals, kept rows, silent conversions, casts with their types, gates (3.45 T22.c91, T23.c27) | 69
 decl-headers.md | decl_headers.py — the declaration headers: landing, checking, editing by hand (3.45 T33) | 62
 share-route.md | share_body.py — giving byte-identical functions one source: probe, land, the order, the ledger (3.45 T35) | 29
