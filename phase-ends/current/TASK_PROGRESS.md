@@ -13,9 +13,12 @@ Attempt: 1   Agent: pa-expert   Ctx at handoff: threshold   Base of the task: 76
 - Developer's disk correction done: c4/gates/share and c11/m/wt deleted.
 
 ## In flight
-- c15 (brief .run/3.45/t23/c15/brief.md): cleans c14's patch of silent conversions, applies the audit, lands it alone, writes c15/left.tsv (what is left by source). Tree .run/3.45/t23/c14/wt.
-- Audit 2 complete, .run/3.45/t23/audit2/b1.out.tsv, b2.out.tsv: 117 of 135 scripted types agree, 18 differ (b1 11, b2 7). Rulings for all 18 sent to c15; wrong ones: 101 and 103 (Ent_80164930_80164930, not the player), 54/98/104 (s32 offsets, no pointers), 97 (Unkstruct_8012956C), 8 (Unkstruct_800B5BD8); 32/39/49 tagged words stay integers; 58 a mixed packet cursor. Tables go to docs/evidence/3.45/t23/ as type-audit-2.tsv (not copied yet)
-- Compare: `/usr/bin/python3 .run/3.45/t23/p3/cmp2.py b1|b2` (ours: p3/audit2_key.tsv).
+Nothing runs. The repo is clean; the unfinished change is a judged patch, NOT landed, and not copied beside this file: do not `git apply` it to the repo before its open points are closed.
+- Patch .run/3.45/t23/c15/part1.patch (1,160 files), same text in the private tree .run/3.45/t23/c14/wt (work folder .run/3.45/t23/c14). Fleet judge: 3,650 IDENTICAL, 634 LINKED as HEAD, 0 DIFF / ERR / NEW / UNCHECKED. Not run: gates, remap, scratch_cmp, R22, ratchets, decl_headers, tools-health.
+- Pointer casts in our shared bodies: 1,953 at HEAD, 1,068 in the tree. No silent conversion is new in a shared body (c15/silent.py, planted case); one ruled exception, func_8014C308(a0, ..) in func_80164ACC.
+- Audit 2: 117 of 135 scripted types agreed; all 18 others settled in the tree but 101 (func_80163EC8, untouched). docs/evidence/3.45/t23/type-audit-2.tsv; per row: logs/T23.c15.progress.md.
+- c15 went wider than my ruling: the whole hit-test family (about 25 functions) takes SVECTOR *. Evidence given: callers pass 8-byte vectors, func_8014EA4C copies 8 bytes. I have not checked it: sample it before the landing.
+- 1,024 int/pointer conversions stand in STAGE files on lines the patch does not change (about 330 at func_80135888). My ruling: no casts for them, as before, but they go into docs/evidence/3.45/t23/stage-callers.tsv before the landing, and func_80135888's parameters are checked once more against the original first.
 
 ## Hypotheses rejected
 - "`open --region shared` shows everything left": it hid `untypeable` and address casts, about 1,950 pointer casts in the text of our shared bodies (c14).
@@ -27,13 +30,14 @@ Attempt: 1   Agent: pa-expert   Ctx at handoff: threshold   Base of the task: 76
 Most of the casts left hang on a few untyped globals and return types (list in logs/T23.c14.progress.md, Next 2 and 3). Typing those with fleet-wide evidence should remove most; the rest gets a missing record arm or an honest recorded reason. c15/left.tsv, sorted by source, would confirm it.
 
 ## Next 5 steps
-1. Read c15's report; check its commit (scratch_cmp, R22, checker proof, audit corrections by sample).
-2. Next coder: globals and returns of left.tsv, one source at a time, fleet judge; then missing arms (seq arm of Unkstruct_8011DB30 +0x24, SVECTOR arms), func_80163EC8 by hand (param_1 Ent_80164930_80164930).
-3. The remainder: honest reasons in docs/evidence/3.45/t23/address-casts.tsv, KEPT rows after two attempts, open-shared.tsv remade; audit every type a script guessed.
-4. Final landing: apply --all writes 0, R22, `make tools-health`, figures; scratch cleanup (`run_cleanup.py --cites`), t30.tsv complete.
-5. logs/T23.md, tasks/T23.md (audit 1 and 2 in it, Deviations below), task_log.py finish T23, commit, report `done`.
+1. Fresh coder, from logs/T23.c15.progress.md, in c14/wt: the raw arms (cls_0b021a360555.h:15, cls_d109ee79f546.h:55, 59 need SVECTOR arms), the pad read as a member in func_801508F8, the up to five casts dropped on `void *` targets (func_80168664, cls_8966ceb4ce9e, func_8012F49C, cls_6f9410f401e1, func_801472DC), every member member.py picked read in the diff.
+2. Land that patch alone, by logs/T23.c12.md: stage-callers.tsv first, then gates, remap once, scratch_cmp --rev HEAD --full 0 differ, R22 218, ratchets, apply --all writes 0. Write left.tsv from c15/casts_now.tsv, ranked by the source whose type removes most casts.
+3. Next coders: globals and returns from the top of left.tsv (candidates: logs/T23.c14.progress.md, Next 2 and 3), missing arms, func_80163EC8 by hand (param_1 Ent_80164930_80164930). Audit every type a script guessed, in full.
+4. The remainder: honest reasons (tagged words 32/39/49, func_8013C0F8's relocation view) in docs/evidence/3.45/t23/address-casts.tsv, KEPT rows after two attempts, open-shared.tsv remade; final apply --all, R22, `make tools-health`, figures; run_cleanup.py --cites.
+5. logs/T23.md, tasks/T23.md (both audits, Deviations below), task_log.py finish T23, commit, report `done`.
 
 ## Gotchas
+- c14/heal.py can restore an offset that scales wrongly on a typed base: fleet judge after every run. More tool pitfalls: logs/T23.c15.progress.md.
 - Judge: LINKED must read "as HEAD"; NEW and UNCHECKED fail. An object equal only once linked never lands: docs/evidence/3.45/t23/t30.tsv.
 - Never touch: tools/type_wave/tree.py's free-space limit, cache/, tools/share_census.py (own task after T23), type_census.py's pattern (ratchet, Claude decides).
 - `type_wave tree --gates` 6.8 GB, plain 0.8 GB. PHASE_PLAN.md and .claude-state/journal may show modified: the router's.

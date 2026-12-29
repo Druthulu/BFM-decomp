@@ -1,0 +1,138 @@
+# Blind audit 2 of 3.45 T23, 2026-12-28: all 135 types that c14's scripts guessed (keys0), read by two coders who saw only the names. `guess` = c14's type.
+# 117 agree, 18 differ (rows 8 32 39 43 44 49 50 54 56 58 66 67 97 98 101 103 104 105); what each became: phase-ends/current/logs/T23.c15.progress.md. The types are not landed yet.
+n	source	audit	basis	evidence	certainty	guess
+1	src/shared/multi/cls_0f2ecbb48e58.h:SHARED_FN:arg0	Unkstruct_801202A0 *	callee	ov_SC03_006:8018BDBC; ov_SC03_099:8012C268	proven	Unkstruct_801202A0
+2	src/shared/multi/cls_7240bd125a27.h:SHARED_FN:arg0	SVECTOR *	callee	us:0x8004955C lwc2 $0,0(a0) (RotTransPers reads VXY0/VZ0); caller ov_SC06_032:0x80185AFC a0 = sp+16, the RotTransSV output	proven	SVECTOR
+3	src/shared/multi/cls_7240bd125a27.h:SHARED_FN:arg1	SVECTOR *	callee	us:0x8004955C lwc2 $0,0(a0); caller ov_SC06_032:0x80185B04 a1 = actor+0xE0, 0x8018FB5C site 0x80190B60 a1 = sp+32	proven	SVECTOR
+4	src/shared/multi/cls_9d74594f1906.h:SHARED_FN:a0	Unkstruct_8011DB30 *	table	ov_SC03_105:801989C8 (fx handler table entry 56); ov_SC03_028:8018A708	proven	Unkstruct_8011DB30
+5	src/shared/multi/cls_ac6da29da753.h:SHARED_FN:pos	SVECTOR *	callee	callee func_801290DC(s32, SVECTOR *) copies +0/+2/+4; own read pos[3] = +6; caller ov_SC06_032:0x80186DA4-0x80186DC8 stores sh at sp+16/18/20/22	proven	SVECTOR
+6	src/shared/ov/cls_0b7436384c65.h:SHARED_FN:a0	Unkstruct_801202A0 *	caller	ov_SC04_005:80185570; ov_SC04_005:80186528	proven	Unkstruct_801202A0
+7	src/shared/ov/cls_0b7436384c65.h:SHARED_FN:a3	MATRIX *	caller	ov_SC04_005:80186770	proven	MATRIX
+8	src/shared/ov/cls_290930e82a15.h:SHARED_FN:owner	Unkstruct_800B5BD8 *	allocation	ov_SC03_124:0x80183464 jal guess_AllocSpriteObjectHigh, 0x80183498 sw s1,204(s0); freed with ZeroMemory(..,0x38) at 0x801835E8	proven	RenderHead
+9	src/shared/ov/cls_576fc6777695.h:SHARED_FN:pb	SVECTOR *	own accesses	ov_SC03_006:80188C3C; ov_SC03_006:80188C74	proven	SVECTOR
+10	src/shared/ov/cls_58d4c216fa82.h:SHARED_FN:p2	Unkstruct_801202A0 *	allocation	ov_SC03_006:0x80186E98 jal guess_SpawnActor, 0x80186EA4 sw v0,108(s0); read ov_SC03_006:0x80186EE8 lw v1,108(a0)	proven	Unkstruct_801202A0
+11	src/shared/ov/cls_6f0784d64fc8.h:SHARED_FN:a0	Unkstruct_801202A0 *	caller	ov_SC05_010:80186F60; ov_SC02_005:8018D030	proven	Unkstruct_801202A0
+12	src/shared/ov/cls_71e15fa3c22d.h:SHARED_FN:a0	Unkstruct_801202A0 *	table	ov_SC03_124:0x8018F474 state table of 0x8017F20C, entry 0x801B8A18 of the actor handler table 0x801B8424 (hdr+0x60) ; actor loop func_8017849C jalr ov_SC03_124:0x80178568 over guess_g_ObjectTable ; callee guess_FreeActor zeroes 0x10C	proven	Unkstruct_801202A0
+13	src/shared/ov/cls_77556eb6c231.h:SHARED_FN:param_1	MATRIX *	caller	ov_SC01_001:8018337C; ov_SC06_006:8017FA08	proven	MATRIX
+14	src/shared/ov/cls_77556eb6c231.h:SHARED_FN:param_4	MATRIX *	caller	ov_SC01_001:801833A4; ov_SC06_006:8017FA30	proven	MATRIX
+15	src/shared/ov/cls_7b85d2ef8e31.h:SHARED_FN:a0	Unkstruct_801202A0 *	table	ov_SC05_004:0x8019AF50 state table of 0x801806FC, entry 0x80194264 of the actor handler table 0x80193ABC (hdr+0x60); callee guess_FreeActor zeroes 0x10C	proven	Unkstruct_801202A0
+16	src/shared/ov/cls_81cf06e4dedd.h:SHARED_FN:a0	Unkstruct_801202A0 *	table	ov_SC01_009:801EEE10; ov_SC01_009:801EEE28	proven	Unkstruct_801202A0
+17	src/shared/ov/cls_8d58b29c1fa1.h:SHARED_FN:v0	Unkstruct_801202A0 *	callee	ov_SC03_124:0x80183FB4-0x80183FC0: a0 reaches guess_StartActorSequence unchanged, only a1 comes from *(a0+0xD0)+8; callee writes +0x90/+0x94/+0x9A/+0x9C of it	proven	Unkstruct_801202A0
+18	src/shared/ov/cls_8e075bfcb50e.h:SHARED_FN:arg0	Unkstruct_80126B58 *	callee	ov_SC03_099:80171934; ov_SC03_099:80171938	proven	Unkstruct_80126B58
+19	src/shared/ov/cls_930dd93cc919.h:SHARED_FN:a0	Unkstruct_801202A0 *	table	ov_SC05_003:0x801A4658 entry of the id/function list stored in actor +0xBC by 0x8017F738 (0x8017F790), handler 0x8017F68C = entry 0x8019E124 of the actor table 0x8019D938; callers 0x80180514, 0x80180778	proven	Unkstruct_801202A0
+20	src/shared/ov/cls_a5af90662c87.h:SHARED_FN:a0	Unkstruct_801202A0 *	table	ov_SC03_014:801E3A28 via ov_SC03_014:801B4BC4	proven	Unkstruct_801202A0
+21	src/shared/ov/cls_aebc1a3cf374.h:SHARED_FN:arg0	Unkstruct_801202A0 *	caller	ov_SC02_028:0x80181060 from state 0x80181044 (table 0x801A4CA0, dispatcher 0x8018077C = entry 0x801A1AE8 of the actor table 0x801A1570); callee func_8012AD44(Unkstruct_801202A0 *)	proven	Unkstruct_801202A0
+22	src/shared/ov/cls_b9f76fb1fade.h:SHARED_FN:param_1	Unkstruct_801202A0 *	caller	ov_SC02_028:80187368; ov_SC02_026:8017F354	proven	Unkstruct_801202A0
+23	src/shared/ov/cls_c58457435f69.h:SHARED_FN:a0	Unkstruct_80126B58 *	table	ov_SC03_006:0x801F25A4 read by 0x8018C2CC, which 0x8018C2B4 installs with func_80174684 (D_80127088); run from func_80172710, the player callback (+0x1F8), jalr ov_SC03_124:0x8016F18C with a0 = player	proven	Unkstruct_80126B58
+24	src/shared/ov/cls_de7db63b6c91.h:SHARED_FN:a0	Unkstruct_80126B58 *	callee	ov_SC03_099:80171A1C; ov_SC03_099:80171A30	proven	Unkstruct_80126B58
+25	src/shared/ov/cls_eeb60d4631f0.h:SHARED_FN:a0	Unkstruct_8011DB30 *	table	ov_SC02_000:0x8018F59C state table of 0x80188754, entry 0x801E39FC of the fx handler table 0x801E39C0 (hdr+0x64, D_80126AEC); jalr ov_SC03_124:0x80129068 over D_8011DB30; freed by func_801292C8	proven	Unkstruct_8011DB30
+26	src/shared/ov/func_8012944C.h:func_8012944C:base	Ent_956C *	own accesses	src/shared/ov/func_8012944C.h:45; src/shared/ov/func_801298F4.h	proven	Ent_956C
+27	src/shared/ov/func_801298F4.h:func_801298F4:arg0	Ent_956C *	caller	ov_SC03_124:0x80129504 with a0 = s0 = 0x800B9A78 stepping 0x54, two entries (0x8012948C, 0x80129548)	proven	Ent_956C
+28	src/shared/ov/func_8012B4B8.h:func_8012B4B8:param_1	Unkstruct_801202A0 *	caller	ov_SC01_077:8017F7B4; ov_SC01_077:801842AC	proven	Unkstruct_801202A0
+29	src/shared/ov/func_8012CE2C.h:func_8012CE2C:pb	SVECTOR *	callee	ov_SC03_124:0x8012CE88 jal func_80133784, a2 = sp+24; callee writes vx/vy/vz and pad through it	proven	SVECTOR
+30	src/shared/ov/func_8012DBD0.h:func_8012DBD0:arg0	Unkstruct_801202A0 *	caller	ov_SC03_099:8013140C; ov_SC01_084:801826E8	proven	Unkstruct_801202A0
+31	src/shared/ov/func_8012EA90.h:func_8012EA90:v	RotKey_8012EA90 *	own accesses	ov_SC03_124:0x8012EB8C-0x8012EBDC: index * 12, lhu +6/+8/+10, lh +0/+2/+4	proven	RotKey_8012EA90
+32	src/shared/ov/func_8012EC04.h:func_8012EC04:v	RotKey_8012EA90 * (bit 24 clear) or RotKeyPk_8012EA90 * (bit 24 set)	own accesses	ov_SC03_099:8012EC94; ov_SC03_099:8012EC98	proven	RotKey_8012EA90
+33	src/shared/ov/func_8012F274.h:func_8012F274:a1	HiLo32 *	callee	ov_SC03_124:0x8012F290 guess_CopyVec3HighHalves(a1, v) reads halves +2/+6/+0xA; 0x8012F2C8 func_80015954(out, a1) writes them back	proven	HiLo32
+34	src/shared/ov/func_80132288.h:func_80132288:param_3	ModelBlk_80132288 *	own accesses	ov_SC03_006:80187708; src/shared/ov/func_80132288.h:16-19	proven	ModelBlk_80132288
+35	src/shared/ov/func_801325B8.h:func_801325B8:dst	ModelBlk_80132288 *	caller	ov_SC03_124:0x801324EC lw a0,8(s0), set by func_80132288 at 0x801322AC; own reads +4 == 1, +0xC, +0x14 (0x801326xx)	proven	ModelBlk_80132288
+36	src/shared/ov/func_801325B8.h:func_801325B8:m0	Unkstruct_801325B8 *	own accesses	ov_SC03_124:0x80132628 lw 8(s0), 0x8013266C lw 12(s0), 0x80132670 +0x10 then gteMIMefunc a1; caller 0x801324F4 lw a2,4(a3)	proven	Unkstruct_801325B8
+37	src/shared/ov/func_801325B8.h:func_801325B8:mm	Unkstruct_801325B8 *	own accesses	ov_SC03_124:0x801326B0 move s0,s3, 0x801326DC lw 8(s0), 0x80132720 lw 12(s0), gteMIMefunc 0x80132748; caller 0x801324F8 lw a3,8(a3)	proven	Unkstruct_801325B8
+38	src/shared/ov/func_801325B8.h:func_801325B8:src	ModelBlk_80132288 *	own accesses	ov_SC03_124:0x801325F0 lw 4(a0), 0x80132600 lw 12(a0), 0x801326B4 lw 20(a0); caller 0x801324F0 lw a1,0(a3)	proven	ModelBlk_80132288
+39	src/shared/ov/func_80132784.h:func_80132784:v	RotKey_8012EA90 * (bit 24 clear) or RotKeyPk_8012EA90 * (bit 24 set)	own accesses	ov_SC03_099:80132964; ov_SC03_099:801329A8	proven	RotKey_8012EA90
+40	src/shared/ov/func_801345F8.h:func_801345F8:iVar8	S0_801347A0 *	callee	ov_SC03_124:0x801346C0 lw s3,28(a1), stride 0x16 at 0x80134728-0x8013473C, passed as a1 of func_801347A0 which reads +0..+0x14	proven	S0_801347A0
+41	src/shared/ov/func_801345F8.h:func_801345F8:iVar9	S0_801347A0 *	callee	ov_SC03_124:0x801346BC lw s4,24(a1), stride 0x12 at 0x80134710-0x80134720, passed as a1 of func_801347A0	proven	S0_801347A0
+42	src/shared/ov/func_80135260.h:func_80135260:arg0	Unkstruct_8001C9D0 *	caller	ov_SC03_099:80157318	proven	Unkstruct_8001C9D0
+43	src/shared/ov/func_80135260.h:func_80135260:arg2	SVECTOR *	caller	src/shared/ov/func_8014A048.h:37; src/shared/ov/func_80156670.h:14	proven	Vec3s
+44	src/shared/ov/func_80135260.h:func_80135260:arg3	SVECTOR *	caller	src/shared/ov/func_801571C4.h; src/shared/ov/func_80156670.h:15	proven	Vec3s
+45	src/shared/ov/func_80135888.h:func_80135888:arg0	Unkstruct_8001C9D0 *	caller	ov_SC03_124:0x8012AF90 lw a0,32(s2) (actor render slot); callee func_80135480 reads +0x48/+0x4C/+0x50; +0x34 matrix used as base	proven	Unkstruct_8001C9D0
+46	src/shared/ov/func_80135888.h:func_80135888:arg2	Vec3s *	callee	ov_SC03_124:0x8013549C lh 0(a2), 0x801354B0 lh 4(a2), 0x8013551C lh 2(a2)	proven	Vec3s
+47	src/shared/ov/func_80135888.h:func_80135888:arg3	Vec3s *	callee	ov_SC03_124:0x80135530/44/58 lh 0/2/4(a3); func_80136A94 writes it at 0x80136B2C, 0x80136B40, 0x80136B58	proven	Vec3s
+48	src/shared/ov/func_80135D20.h:func_80135D20:arg0	Unkstruct_8001C9D0 *	caller	ov_SC03_099:80150098; ov_SC03_099:801503A8	proven	Unkstruct_8001C9D0
+49	src/shared/ov/func_80135D20.h:func_80135D20:arg1	Unkstruct_80135EB0 * (bit 31 set) or Map_80133AB0 * (bit 31 clear)	caller	ov_SC03_099:8015009C; ov_SC03_099:801503AC	proven	Map_80133AB0
+50	src/shared/ov/func_80135D20.h:func_80135D20:arg2	SVECTOR *	caller	ov_SC03_099:801500A4; ov_SC03_099:80150088	proven	Vec3s
+51	src/shared/ov/func_80136D08.h:func_80136D08:arg0	SVECTOR *	callee	ov_SC03_124:0x80136D84 jal RotTransPers with a0 = arg0; us:0x8004955C lwc2 $0,0(a0)	proven	SVECTOR
+52	src/shared/ov/func_80136D08.h:func_80136D08:arg1	SVECTOR *	callee	ov_SC03_124:0x80136D9C jal RotTransPers with a0 = arg1	proven	SVECTOR
+53	src/shared/ov/func_801397B0.h:func_801397B0:arg0	struct S8013A0A4 *	caller	ov_SC03_099:80137C34; ov_SC03_099:80137B48	proven	S8013A0A4
+54	src/shared/ov/func_8013A8FC.h:func_8013A8FC:i	s32	own accesses	ov_SC03_124:0x8013A93C move a1,zero, 0x8013A944 addu at,at,a1, 0x8013A958 addiu a1,a1,16	proven	Cursor_8013A9B4
+55	src/shared/ov/func_8013C08C.h:guess_InitPacketModel:a1	Unkstruct_8017FA5C_2 *	caller	ov_SC03_099:8013BA8C; ov_SC03_099:8013BA90	proven	Unkstruct_8017FA5C_2
+56	src/shared/ov/func_8013C0F8.h:func_8013C0F8:iVar1	Part *	own accesses	src/shared/ov/func_8013C0F8.h:11-22: param_1 + 0x14, walked with stride 0x14 as Part; caller ov_SC03_124:0x8013C0D8 (guess_InitPacketModel)	proven	ModelBlob_8013C0F8
+57	src/shared/ov/func_8013C414.h:func_8013C414:p	RelocEnt_8013C414 *	own accesses	ov_SC03_099:8013C46C; ov_SC03_028:8018ADB8	proven	RelocEnt_8013C414
+58	src/shared/ov/func_8013DD68.h:func_8013DD68:p	u32 *	own accesses	src/shared/ov/func_8013DD68.h:12-49: loaded from the packet cursor D_800A5E60, SetDrawEnv(p) then += 0x40, sprites += 0x18	proven	PktTpSprt_8013DD68
+59	src/shared/ov/func_80142BB4.h:func_80142BB4:new_var	Unkstruct_801202A0 *	caller	ov_SC03_099:80142884 via ov_SC03_099:80197084	proven	Unkstruct_801202A0
+60	src/shared/ov/func_80142D38.h:func_80142D38:a0	Unkstruct_801202A0 *	caller	ov_SC03_124:0x801428F8 a0 = s0, same s0 goes to func_80142BB4 (0x8014290C) which frees it with guess_FreeActor (0x10C bytes); callee guess_TickWaitTimer counts +0x1C	proven	Unkstruct_801202A0
+61	src/shared/ov/func_80146FC4.h:func_80146FC4:a0	Unkstruct_80126B58 *	caller	ov_SC03_099:80146134; ov_SC03_099:80146148	proven	Unkstruct_80126B58
+62	src/shared/ov/func_80146FC4.h:func_80146FC4:s0	SVECTOR *	own accesses	ov_SC03_099:80146FF8; src/shared/ov/func_80146FC4.h	proven	SVECTOR
+63	src/shared/ov/func_80147E44.h:func_80147E44:a0	Unkstruct_80126B58 *	callee	callee func_80147928(Unkstruct_80126B58 *): ov_SC03_124:0x80147948 clamps the move vector +0x24; siblings func_8014799C, func_80147A10 do the same for +0x28/+0x2C	likely	Unkstruct_80126B58
+64	src/shared/ov/func_8014A238.h:func_8014A238:arg0	Unkstruct_80126B58 *	callee	ov_SC03_099:8014C2CC; ov_SC03_099:8014C2D4	likely	Unkstruct_80126B58
+65	src/shared/ov/func_8014D2A0.h:func_8014D2A0:a1	Vec3s *	caller	ov_SC03_124:0x8014D100 a1 = sp+16, filled with three halves of player +0x88; passed on to func_80135A4C as a2	proven	Vec3s
+66	src/shared/ov/func_8014D820.h:func_8014D820:a1	SVECTOR *	caller	ov_SC03_099:8014D7F4; ov_SC03_099:8014D808	likely	Vec3s
+67	src/shared/ov/func_8014D820.h:func_8014D820:a2	SVECTOR *	caller	ov_SC03_099:8014D80C; ov_SC03_099:8014D7C8	likely	Vec3s
+68	src/shared/ov/func_8014EE14.h:func_8014EE14:arg1	Vec3s *	caller	ov_SC03_124:0x8014EDFC, buffer filled from player +0x88 (y - 0x10); passed on to func_80135A4C as a2 (reads lh 0/2/4)	proven	Vec3s
+69	src/shared/ov/func_8014EE14.h:func_8014EE14:arg2	Vec3s *	own accesses	src/shared/ov/func_8014EE14.h:53-68 x/y/z reads; caller ov_SC03_124:0x8014EDF8 a2 = sp+24 (three halves); written by func_80136A94 as the hit point	proven	Vec3s
+70	src/shared/ov/func_801508F8.h:func_801508F8:a0	Unkstruct_80126B58 *	caller	ov_SC03_099:801463AC; ov_SC03_099:801464FC	proven	Unkstruct_80126B58
+71	src/shared/ov/func_80151980.h:func_80151980:a0	Unkstruct_80126B58 *	table	ov_SC03_124:0x8018C8C0 table entry, read by dispatcher 0x80151944, itself entry of the action table 0x800D6244 (hdr+0x58 = player +0x1F0), jalr ov_SC03_124:0x80151804 with a0 = player	proven	Unkstruct_80126B58
+72	src/shared/ov/func_80151E78.h:func_80151E78:a0	Unkstruct_80126B58 *	table	ov_SC03_099:80185148; resident:800D6248	proven	Unkstruct_80126B58
+73	src/shared/ov/func_80152094.h:func_80152094:a0	Unkstruct_80126B58 *	table	ov_SC03_124:0x8018C8F4 table entry, read by dispatcher 0x80152058, itself entry of the action table 0x800D6244 (hdr+0x58 = player +0x1F0), jalr ov_SC03_124:0x80151804 with a0 = player	proven	Unkstruct_80126B58
+74	src/shared/ov/func_80152194.h:func_80152194:a0	Unkstruct_80126B58 *	table	ov_SC03_099:8018516C; resident:800D624C	proven	Unkstruct_80126B58
+75	src/shared/ov/func_801523AC.h:func_801523AC:a0	Unkstruct_80126B58 *	table	ov_SC03_124:0x8018C908 table entry, read by dispatcher 0x80152370, itself entry of the action table 0x800D6244 (hdr+0x58 = player +0x1F0), jalr ov_SC03_124:0x80151804 with a0 = player	proven	Unkstruct_80126B58
+76	src/shared/ov/func_80152868.h:func_80152868:a0	Unkstruct_80126B58 *	table	ov_SC03_099:801851AC; resident:800D625C	proven	Unkstruct_80126B58
+77	src/shared/ov/func_80152BA8.h:func_80152BA8:a0	Unkstruct_80126B58 *	table	ov_SC03_124:0x8018C950 table entry, read by dispatcher 0x80152B6C, itself entry of the action table 0x800D6244 (hdr+0x58 = player +0x1F0), jalr ov_SC03_124:0x80151804 with a0 = player	proven	Unkstruct_80126B58
+78	src/shared/ov/func_80152D60.h:func_80152D60:a0	Unkstruct_80126B58 *	table	ov_SC03_099:801851DC; resident:800D626C	proven	Unkstruct_80126B58
+79	src/shared/ov/func_8015309C.h:func_8015309C:a0	Unkstruct_80126B58 *	table	ov_SC03_124:0x8018C980 table entry, read by dispatcher 0x80153060, itself entry of the action table 0x800D6244 (hdr+0x58 = player +0x1F0), jalr ov_SC03_124:0x80151804 with a0 = player	proven	Unkstruct_80126B58
+80	src/shared/ov/func_8015335C.h:func_8015335C:a0	Unkstruct_80126B58 *	table	ov_SC03_099:80185204; resident:800D6274	proven	Unkstruct_80126B58
+81	src/shared/ov/func_801533A4.h:func_801533A4:a0	Unkstruct_80126B58 *	table	ov_SC03_124:0x8018C998 table entry, read by dispatcher 0x80153320, itself entry of the action table 0x800D6244 (hdr+0x58 = player +0x1F0), jalr ov_SC03_124:0x80151804 with a0 = player	proven	Unkstruct_80126B58
+82	src/shared/ov/func_801536DC.h:func_801536DC:param_1	Unkstruct_80126B58 *	caller	ov_SC03_099:80152220; resident:800D624C	proven	Unkstruct_80126B58
+83	src/shared/ov/func_801536DC.h:func_801536DC:s1	SVECTOR *	own accesses	ov_SC03_099:80153768; src/shared/ov/func_801539F8.h:10	proven	SVECTOR
+84	src/shared/ov/func_80153800.h:func_80153800:a0	Unkstruct_80126B58 *	caller	ov_SC03_124:0x80152268 from func_80152254 (state of dispatcher 0x80152058, player action table 0x800D6244)	proven	Unkstruct_80126B58
+85	src/shared/ov/func_80153800.h:func_80153800:base	SVECTOR *	own accesses	callee func_80015954(SVECTOR *, s32 *) and the 8-byte copy to player +0x88, src/shared/ov/func_80153800.h:23-27; filled by guess_CopyVec3HighHalves(.., D_80126DB0) in func_80144B9C.h:127	proven	SVECTOR
+86	src/shared/ov/func_80153D34.h:func_80153D34:a0	Unkstruct_80126B58 *	table	ov_SC03_099:80185240; resident:800D627C	proven	Unkstruct_80126B58
+87	src/shared/ov/func_8015444C.h:func_8015444C:a0v	Unkstruct_80126B58 *	caller	ov_SC03_124:0x80148504 with a0 = 0x80126B58 (0x801484F8) through func_80154358 0x801543BC	proven	Unkstruct_80126B58
+88	src/shared/ov/func_80156670.h:func_80156670:param_1	Unkstruct_80126B58 *	own accesses	ov_SC03_099:801566A0; ov_SC03_099:80156100	proven	Unkstruct_80126B58
+89	src/shared/ov/func_801567BC.h:func_801567BC:a0	Unkstruct_80126B58 *	caller	ov_SC03_124:0x80156118 from func_80156044, reached via 0x80155FF8 from player state 0x801576A8 (table 0x8018CE94, 0x80157700)	proven	Unkstruct_80126B58
+90	src/shared/ov/func_801571C4.h:func_801571C4:a0	Unkstruct_80126B58 *	caller	ov_SC03_099:801571AC; ov_SC03_099:8015676C	proven	Unkstruct_80126B58
+91	src/shared/ov/func_801571C4.h:func_801571C4:e	Unkstruct_801202A0 *	own accesses	ov_SC03_099:80157290; ov_SC03_099:801574A0	proven	Unkstruct_801202A0
+92	src/shared/ov/func_80157580.h:func_80157580:arg0	Unkstruct_80126B58 *	table	ov_SC03_124:0x8018CE94 state table of 0x80157544 = entry 6 of the player state table 0x8018D2F0, jalr ov_SC03_124:0x80159A6C	proven	Unkstruct_80126B58
+93	src/shared/ov/func_8015BE04.h:func_8015BE04:a0	Unkstruct_80126B58 *	caller	ov_SC03_099:80157C9C; ov_SC03_099:80146388	proven	Unkstruct_80126B58
+94	src/shared/ov/func_8015C788.h:func_8015C788:a0	Unkstruct_80126B58 *	caller	ov_SC03_124:0x8015C76C from 0x8015C750 (table 0x8018D3D8, dispatcher 0x8015C714 = entry 9 of the player state table 0x8018D2F0)	proven	Unkstruct_80126B58
+95	src/shared/ov/func_8015D01C.h:func_8015D01C:param_1	Unkstruct_80126B58 *	own accesses	ov_SC03_099:8015D050; ov_SC03_099:8015CF70	proven	Unkstruct_80126B58
+96	src/shared/ov/func_8015E95C.h:func_8015E95C:a0	Unkstruct_80126B58 *	caller	ov_SC03_124:0x8015E940 from 0x8015E924 (table 0x8018D538, dispatcher 0x8015E8E8 = entry 17 of the player state table 0x8018D2F0)	proven	Unkstruct_80126B58
+97	src/shared/ov/func_80162438.h:func_80162438:base	Unkstruct_8012956C *	own accesses	ov_SC03_099:8016245C; ov_SC03_099:80162480	proven	Unkstruct_800B5BD8
+98	src/shared/ov/func_80162B1C.h:func_80162B1C:s1	s32	own accesses	src/shared/ov/func_80162B1C.h:14-63: s1 = 0, + &D_8011F9D0, += 0x68, 20 turns	proven	Ent_80164930_80164930
+99	src/shared/ov/func_80163764.h:func_80163764:loaded_value	Unkstruct_80126B58 *	caller	ov_SC03_099:80163DC4; ov_SC03_099:801637C8	proven	Unkstruct_80126B58
+100	src/shared/ov/func_80163EC8.h:func_80163EC8:iVar7	Unkstruct_801202A0 *	allocation	ov_SC03_124:0x801640AC lw s3,388(s1) (player +0x184), stored at 0x80163DC4 in func_80163C2C from func_801632E0, which returns the actor hit D_80115100[0]; callee func_8014CA00(Unkstruct_801202A0 *) reads +0x78	proven	Unkstruct_801202A0
+101	src/shared/ov/func_80163EC8.h:func_80163EC8:param_1	Ent_80164930_80164930 *	table	ov_SC03_124:handler table 0x800D61A4 entry 0 = func_80163A58 (hdr+0x54, D_80126D40), jalr ov_SC03_124:0x80162B88 over D_8011F9D0; state table 0x8018D760 +8	proven	Unkstruct_80126B58
+102	src/shared/ov/func_80163EC8.h:func_80163EC8:psVar6	Unkstruct_80126B58 *	allocation	ov_SC03_124:0x80163F10 lw s1,76(s2): owner slot +0x4C, set by func_80146750 from the a1 of guess_SpawnObject(1, player, ..) (func_8015F89C, player state table 0x8018D588)	proven	Unkstruct_80126B58
+103	src/shared/ov/func_80164ACC.h:func_80164ACC:a0	Ent_80164930_80164930 *	caller	ov_SC03_099:80164A0C; ov_SC03_099:801648CC	proven	Unkstruct_80126B58
+104	src/shared/ov/func_80165CA0.h:func_80165CA0:off	s32	own accesses	src/shared/ov/func_80165CA0.h:17-37: off = 0, + base, += 0x58, 30 turns; ov_SC03_124:0x80165D00 move a2,zero	proven	Unkstruct_8011D030
+105	src/shared/ov/func_80166690.h:func_80166690:rec	Trail *	own accesses	ov_SC03_099:80166728; src/shared/ov/func_80166994.h:11	proven	Rec_80166690_80166690
+106	src/shared/ov/func_80167DBC.h:func_80167DBC:arg0	Unkstruct_80126B58 *	caller	ov_SC03_124:0x80165F0C-0x80165F14 a0 = s1 = &guess_g_PlayerActor (func_80165E90.h:5)	proven	Unkstruct_80126B58
+107	src/shared/ov/func_80168070.h:guess_SetSegmentMatrixFacingCamera:param_4	MATRIX *	caller	ov_SC03_099:80167AE4; ov_SC03_099:80167AF0	proven	MATRIX
+108	src/shared/ov/func_80168B70.h:func_80168B70:a0	Unkstruct_8011D030 *	table	ov_SC03_124:0x8018DBB8 state table of 0x80168AA8; that is entry 0x801B9410 of the small-object handler table 0x801B9394 (hdr+0x5C, D_80126728) ; pool loop func_80165CA0 ov_SC03_124:0x80165CE4 jalr, a0 = slot of guess_g_SmallObjectPool	proven	Unkstruct_8011D030
+109	src/shared/ov/func_80169058.h:func_80169058:a0	Unkstruct_8011D030 *	table	ov_SC03_099:80186434 via ov_SC03_099:80197F58	proven	Unkstruct_8011D030
+110	src/shared/ov/func_80169408.h:func_80169408:a0	Unkstruct_8011D030 *	table	ov_SC03_124:0x8018DBCC state table of 0x801693CC; that is entry 0x801B93CC of the small-object handler table 0x801B9394 (hdr+0x5C, D_80126728) ; pool loop func_80165CA0 ov_SC03_124:0x80165CE4 jalr, a0 = slot of guess_g_SmallObjectPool	proven	Unkstruct_8011D030
+111	src/shared/ov/func_80169408.h:func_80169408:s1	MATRIX *	callee	src/shared/ov/func_80169408.h: s1 = a0 + 0x38, second argument of RotMatrixYXZ and first of func_80048EAC (MulMatrix2)	proven	MATRIX
+112	src/shared/ov/func_801696D8.h:func_801696D8:a0	Unkstruct_8011DB30 *	caller	ov_SC01_080:80181368; ov_SC01_080:8018149C	proven	Unkstruct_8011DB30
+113	src/shared/ov/func_8016986C.h:func_8016986C:a0	Unkstruct_8011D030 *	table	ov_SC03_124:0x8018DBD4 state table of 0x80169830; that is entry 0x801B93DC of the small-object handler table 0x801B9394 (hdr+0x5C, D_80126728) ; pool loop func_80165CA0 ov_SC03_124:0x80165CE4 jalr, a0 = slot of guess_g_SmallObjectPool	proven	Unkstruct_8011D030
+114	src/shared/ov/func_8016C49C.h:func_8016C49C:param_1_arg	Unkstruct_8011D030 *	table	ov_SC03_099:80186690 via ov_SC03_099:80197FF4	proven	Unkstruct_8011D030
+115	src/shared/ov/func_8016D5EC.h:func_8016D5EC:a0	Unkstruct_8011D030 *	table	ov_SC03_124:0x8018DE30 state table of 0x8016CB84; that is entry 0x801B9454 of the small-object handler table 0x801B9394 (hdr+0x5C, D_80126728) ; pool loop func_80165CA0 ov_SC03_124:0x80165CE4 jalr, a0 = slot of guess_g_SmallObjectPool	proven	Unkstruct_8011D030
+116	src/shared/ov/func_8016FA44.h:func_8016FA44:a0	Unkstruct_80126B58 *	callee	ov_SC03_099:8016FA28; ov_SC03_099:80171934	proven	Unkstruct_80126B58
+117	src/shared/ov/func_801702B8.h:func_801702B8:a0	Unkstruct_80126B58 *	table	ov_SC07_010:0x80185B9C script entry 0x80170240, whose table ov_SC03_124:0x8018E080 holds this function ; player callback +0x1F8 jalr ov_SC03_124:0x8016F18C with a0 = &guess_g_PlayerActor (0x80146130)	proven	Unkstruct_80126B58
+118	src/shared/ov/func_8017044C.h:func_8017044C:a0	Unkstruct_80126B58 *	callee	ov_SC03_099:80170430; ov_SC03_099:80171934	proven	Unkstruct_80126B58
+119	src/shared/ov/func_8017084C.h:func_8017084C:a0	Unkstruct_80126B58 *	table	ov_SC03_023:0x80182990 script entry 0x80170810, whose table ov_SC03_124:0x8018E0C0 holds this function ; player callback +0x1F8 jalr ov_SC03_124:0x8016F18C with a0 = &guess_g_PlayerActor (0x80146130)	proven	Unkstruct_80126B58
+120	src/shared/ov/func_801708B0.h:func_801708B0:a0	Unkstruct_80126B58 *	callee	ov_SC03_099:80170894; ov_SC03_099:80171934	proven	Unkstruct_80126B58
+121	src/shared/ov/func_80172E20.h:func_80172E20:a0	Unkstruct_80126B58 *	table	ov_SC03_124:0x8018E174 table of 0x80172DAC, installed by func_80172D68 with func_80174684 and run by func_80172710 ; player callback +0x1F8 jalr ov_SC03_124:0x8016F18C with a0 = &guess_g_PlayerActor (0x80146130)	proven	Unkstruct_80126B58
+122	src/shared/ov/func_801730B4.h:func_801730B4:a0	Unkstruct_80126B58 *	callee	ov_SC03_099:80171A1C; ov_SC03_099:801869EC	proven	Unkstruct_80126B58
+123	src/shared/ov/func_80176218.h:func_80176218:p	Sp_80175DA8 *	own accesses	src/shared/ov/func_80176218.h: &st->unk18[..][45].tag, handed to func_80178298 which writes 0x14-byte SPRT packets (code 0x64)	proven	Sp_80175DA8
+124	src/shared/ov/func_80176D94.h:func_80176D94:param_1	Sp_80175DA8 *	caller	ov_SC03_099:80175B48; ov_SC03_099:80175B1C	proven	Sp_80175DA8
+125	src/shared/ov/func_801770E0.h:func_801770E0:param_1	Sp_80175DA8 *	callee	callee func_80177784(Sp_80175DA8 *, ..) writes an SPRT_8 of 0x10 bytes in a 0x14-byte slot; caller ov_SC03_124:0x80175B78	proven	Sp_80175DA8
+126	src/shared/ov/func_8017742C.h:func_8017742C:param_1	Sp_80175DA8 *	own accesses	ov_SC03_099:80177454; ov_SC03_099:80175F3C	proven	Sp_80175DA8
+127	src/shared/ov/func_801775E0.h:func_801775E0:param_1	Sp_80175DA8 *	caller	ov_SC03_124:0x80176CB8-0x80176CCC lw a0,40(a0) + 100 = &unk28[i][5]; packet built by func_8017742C with code 0x60	proven	Sp_80175DA8
+128	src/shared/ov/func_80178840.h:func_80178840:p	Unkstruct_801202A0 *	caller	ov_SC03_099:801787E0; ov_SC03_099:80178810	proven	Unkstruct_801202A0
+129	src/shared/ov/func_8017CDF0__922320b0.h:func_8017CDF0:vtx	SVECTOR *	own accesses	src/shared/ov/func_8017CDF0__922320b0.h: vtx = a1->unk10 (relocated in func_8013C0F8), vtx + (w & 0xFFFF) read as SVECTOR	proven	SVECTOR
+130	src/shared/ov/func_8017CDF4__5508e978.h:func_8017CDF4:a0	Unkstruct_80126B58 *	table	ov_SC04_005:8018B578 via ov_SC04_005:80199A64	proven	Unkstruct_80126B58
+131	src/shared/ov/func_8017D428__db524090.h:func_8017D428:s1	Unkstruct_80126B58 *	callee	ov_SC02_027 body: callee guess_ClearHideRequest221 writes byte +0x221 (ov_SC03_124:0x80147088 sb zero,545(a0)), beyond an actor (0x10C); func_801472B4 clears a bit of +0x7E	proven	Unkstruct_80126B58
+132	src/shared/ov/func_8017ED0C__1c4ee29d.h:func_8017ED0C:self	Unkstruct_80126B58 *	callee	ov_SC03_099:80171934; ov_SC04_021:80182F6C	proven	Unkstruct_80126B58
+133	src/shared/ov/func_80188828__6519c024.h:func_80188828:a0	Unkstruct_801202A0 *	table	ov_SC03_014:0x80191B8C state table of 0x80188DC4, entry 0x801B5260 of the actor handler table; callees guess_TickWaitTimer, func_80178970(Unkstruct_801202A0 *)	proven	Unkstruct_801202A0
+134	src/shared/ov/func_80189898.h:func_80189898:result	Unkstruct_801202A0 *	callee	src/shared/ov/func_8012E544.h; src/shared/ov/func_8012AD50.h	proven	Unkstruct_801202A0
+135	src/shared/ov/set_anim_script.h:SHARED_FN:a0	Unkstruct_80126B58 *	table	ov_SC03_006:0x80190534 table of 0x8017EC58, first word of the script 0x8019052C started by 0x8017EDC8 guess_ReturnPlayerToStandingState ; player callback +0x1F8 jalr ov_SC03_124:0x8016F18C	proven	Unkstruct_80126B58
