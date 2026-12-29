@@ -32,3 +32,4 @@ T44 | done | the engine data names declared once, in the overlay-common header |
 T45 | done | wrong arguments and return types behind the remaining compiler tricks | - | tasks/T45.md | logs/T45.md | -
 T37 | done | natural C forms for the largest lever sites, proven techniques banked | - | tasks/T37.md | logs/T37.md | -
 T46 | done | Linked-only cleanups: light table, matrix pool and spawn table read as real arrays | - | tasks/T46.md | logs/T46.md | R3.45-024,R3.45-025,R3.45-026
+T23 | done | Fleet-wide types: box-hit centre, header worklists and shared bodies typed before the stages | - | tasks/T23.md | logs/T23.md | R3.45-024,R3.45-025,R3.45-026,R3.45-006
