@@ -1,0 +1,216 @@
+# T23 part 3: every cast source of the shared bodies outside the later stages and its end; T23.c7, c8, c10 to c13.
+# basis = what the type rests on: caller | callee | table (state, handler or event table) | allocation | own accesses | declaration (the declared type of the object or member it is read from) | typed before
+# Two outcomes changed after the halves: +0x18/+0x20 of Unkstruct_80126948 are SVECTORs, and the actor's +0x102 arms are in unk100 (T23.c12, c13).
+source	ctype	end	type given	evidence	attempts	basis
+src/shared/ov/model_parts_draw_94.h:SHARED_FN:pkt	POLY_FT4 *	typed	union { u8 *b; PolyFT3 *ft3; PolyGT3 *gt3; POLY_FT4 *ft4; PolyGT4 *gt4; u32 *w; u32 a; }	same cursor as model_parts_draw.h:19; packet lengths 0x20/0x28/0x28/0x34 and tags 7/9/9/0xC (ov_SC03_089 func_8017D960)	members with tmpxy as DVECTOR2 [4]: DIFF; with tmpxy as union { DVECTOR2 v[4]; u32 w[4]; }: holds	own accesses
+src/shared/ov/model_parts_draw_94.h:SHARED_FN:pkt	PolyGT4 *	typed	union { u8 *b; PolyFT3 *ft3; PolyGT3 *gt3; POLY_FT4 *ft4; PolyGT4 *gt4; u32 *w; u32 a; }	same cursor as model_parts_draw.h:19; packet lengths 0x20/0x28/0x28/0x34 and tags 7/9/9/0xC (ov_SC03_089 func_8017D960)	members with tmpxy as DVECTOR2 [4]: DIFF; with tmpxy as union { DVECTOR2 v[4]; u32 w[4]; }: holds	own accesses
+src/shared/ov/model_parts_draw_94.h:SHARED_FN:pkt	PolyGT3 *	typed	union { u8 *b; PolyFT3 *ft3; PolyGT3 *gt3; POLY_FT4 *ft4; PolyGT4 *gt4; u32 *w; u32 a; }	same cursor as model_parts_draw.h:19; packet lengths 0x20/0x28/0x28/0x34 and tags 7/9/9/0xC (ov_SC03_089 func_8017D960)	members with tmpxy as DVECTOR2 [4]: DIFF; with tmpxy as union { DVECTOR2 v[4]; u32 w[4]; }: holds	own accesses
+src/shared/ov/model_parts_draw_94.h:SHARED_FN:pkt	PolyFT3 *	typed	union { u8 *b; PolyFT3 *ft3; PolyGT3 *gt3; POLY_FT4 *ft4; PolyGT4 *gt4; u32 *w; u32 a; }	same cursor as model_parts_draw.h:19; packet lengths 0x20/0x28/0x28/0x34 and tags 7/9/9/0xC (ov_SC03_089 func_8017D960)	members with tmpxy as DVECTOR2 [4]: DIFF; with tmpxy as union { DVECTOR2 v[4]; u32 w[4]; }: holds	own accesses
+src/shared/ov/model_parts_draw_94.h:SHARED_FN:pkt	u32 *	typed	union { u8 *b; PolyFT3 *ft3; PolyGT3 *gt3; POLY_FT4 *ft4; PolyGT4 *gt4; u32 *w; u32 a; }	same cursor as model_parts_draw.h:19; packet lengths 0x20/0x28/0x28/0x34 and tags 7/9/9/0xC (ov_SC03_089 func_8017D960)	members with tmpxy as DVECTOR2 [4]: DIFF; with tmpxy as union { DVECTOR2 v[4]; u32 w[4]; }: holds	own accesses
+src/shared/ov/model_parts_draw_94.h:SHARED_FN:base	Unkstruct_8012956C *	typed	Unkstruct_8012956C *	base = guess_g_RenderWork (game.h: Unkstruct_8012956C [])		declaration
+src/shared/ov/cls_32817d15ac90.h:SHARED_FN:a0	Unkstruct_801202A0 *	typed	Unkstruct_801202A0 *	state 6 of D_801A50D8, called by func_8017E130 (ov_SC02_026), which reads actor unk70/unkAA; model: guess_AllocModelObject in func_8017DAB8		table
+src/shared/ov/cls_32817d15ac90.h:SHARED_FN:sp18	Unkstruct_8001C9D0 *	typed	Unkstruct_8001C9D0 *	state 6 of D_801A50D8, called by func_8017E130 (ov_SC02_026), which reads actor unk70/unkAA; model: guess_AllocModelObject in func_8017DAB8		table
+src/shared/ov/cls_32817d15ac90.h:SHARED_FN:a0	s32 *	typed	Unkstruct_801202A0 *	state 6 of D_801A50D8, called by func_8017E130 (ov_SC02_026), which reads actor unk70/unkAA; model: guess_AllocModelObject in func_8017DAB8		table
+src/shared/ov/cls_32817d15ac90.h:SHARED_FN:a0	u16 *	typed	Unkstruct_801202A0 *	state 6 of D_801A50D8, called by func_8017E130 (ov_SC02_026), which reads actor unk70/unkAA; model: guess_AllocModelObject in func_8017DAB8		table
+src/shared/ov/func_8012E9C0.h:func_8012E9C0:param_1	Unkstruct_801202A0 *	typed	Unkstruct_801202A0 *	callees func_8016AA50 and guess_RespawnSmallObjectType1E take the actor		callee
+src/shared/ov/func_8012E9C0.h:func_8012E9C0:param_1	u16 *	typed	Unkstruct_801202A0 *	callees func_8016AA50 and guess_RespawnSmallObjectType1E take the actor		callee
+src/shared/ov/func_8012E9C0.h:func_8012E9C0:param_1	short *	typed	Unkstruct_801202A0 *	callees func_8016AA50 and guess_RespawnSmallObjectType1E take the actor		callee
+src/shared/ov/func_8012E9C0.h:func_8012E9C0:param_1	u8 *	typed	Unkstruct_801202A0 *	callees func_8016AA50 and guess_RespawnSmallObjectType1E take the actor		callee
+src/shared/ov/cls_fb4a8f5306bd.h:SHARED_FN:param_1	u16 *	typed	Unkstruct_801202A0 *	result = return of guess_SpawnActor(0x12C, 4, param_1)		allocation
+src/shared/ov/cls_fb4a8f5306bd.h:SHARED_FN:result	u16 *	typed	Unkstruct_801202A0 *	result = return of guess_SpawnActor(0x12C, 4, param_1)		allocation
+src/shared/ov/cls_2fe902243a4f.h:SHARED_FN:a0	Unkstruct_801202A0 *	typed	Unkstruct_8011D030 *	HINT WRONG (actor): ov_SC02_041 func_8017DB10 frees it with guess_FreeSmallObject; +0x38 = three Vec3s written by func_8017D7C0 (0x8017DA18 sh v0,0(s0)), new member unk38.f.unk38[3]		callee
+src/shared/ov/cls_2fe902243a4f.h:SHARED_FN:a1	s32 *	typed	Unkstruct_80175AB8_2 *	passed to func_80017168; +0x1C = 0x50000000 (0x8017DBA8); the four data symbols the callers pass typed too		callee
+src/shared/ov/cls_4a1438a03200.h:SHARED_FN:pkt	u32 *	typed	POLY_G4 *	0x24 bytes, len 8, code 0x3A	union cursor: DIFF (register); pointer: holds	own accesses
+src/shared/ov/cls_4a1438a03200.h:SHARED_FN:a0	Unkstruct_801843D8 *	typed	Src_80016C28 *	four SVECTORs +0x0..+0x1F to the GTE, four colour words +0x20..+0x2C (ov_SC02_041 0x801843D8); no caller in any binary	member words: DIFF (the first load passes the store to D_800A5E60); LOWU of the colours: holds	own accesses
+src/shared/ov/cls_4a1438a03200.h:SHARED_FN:pkt	PTag_801843D8 *	typed	POLY_G4 *	0x24 bytes, len 8, code 0x3A	union cursor: DIFF (register); pointer: holds	own accesses
+src/shared/ov/cls_4a1438a03200.h:SHARED_FN:pkt2	PTag_801843D8 *	typed	DRM *	8 bytes, len 1, code word 0xE100002A		own accesses
+src/shared/ov/cls_4a1438a03200.h:SHARED_FN:pkt2	u32 *	typed	DRM *	8 bytes, len 1, code word 0xE100002A		own accesses
+src/shared/ov/func_801555F4.h:func_801555F4:param_1	u8 *	typed	Unkstruct_80126B58 *	parameter was typed before; member spelling only		typed before
+src/shared/ov/func_801555F4.h:func_801555F4:param_1	u16 *	typed	Unkstruct_80126B58 *	parameter was typed before; member spelling only		typed before
+src/shared/ov/func_801555F4.h:func_801555F4:param_1	u32 *	typed	Unkstruct_80126B58 *	parameter was typed before; member spelling only		typed before
+src/shared/ov/sprite_grow_0x1E0_and_darken.h:SHARED_FN:p	s8 *	typed	Unkstruct_800B5BD8 *	small object unk20.s; writes the colour bytes +0x24..+0x26		own accesses
+src/shared/ov/sprite_grow_0x1E0_and_darken.h:SHARED_FN:p	u16 *	typed	Unkstruct_800B5BD8 *	small object unk20.s; writes the colour bytes +0x24..+0x26		own accesses
+src/shared/ov/sprite_grow_0x1E0_and_darken.h:SHARED_FN:a0	u8 **	typed	Unkstruct_8011D030 *	small object unk20.s; writes the colour bytes +0x24..+0x26		own accesses
+src/shared/ov/sprite_grow_0x1E0_and_darken.h:SHARED_FN:p	u8 *	typed	Unkstruct_800B5BD8 *	small object unk20.s; writes the colour bytes +0x24..+0x26		own accesses
+src/shared/ov/cls_5273c753bcf0.h:SHARED_FN:a1	Unkstruct_80135EB0 *	typed	Unkstruct_80135EB0 *	callers pass the box kept at actor +0x58: D_8019B57C (ov_SC02_039), D_801847B0 (ov_SC03_108)		caller
+src/shared/ov/cls_68c8e4512caf.h:SHARED_FN:q	Unkstruct_8001C9D0 *	typed	Unkstruct_8001C9D0 *	event entry 6 of actor list unkBC: D_8018BE58 (ov_SC03_007), D_801C5A68 (ov_SC03_006)		table
+src/shared/ov/cls_68c8e4512caf.h:SHARED_FN:p	Unkstruct_8001C9D0 *	typed	Unkstruct_8001C9D0 *	event entry 6 of actor list unkBC: D_8018BE58 (ov_SC03_007), D_801C5A68 (ov_SC03_006)		table
+src/shared/ov/cls_68c8e4512caf.h:SHARED_FN:param_1	Unkstruct_801202A0 *	typed	Unkstruct_801202A0 *	event entry 6 of actor list unkBC: D_8018BE58 (ov_SC03_007), D_801C5A68 (ov_SC03_006)		table
+src/shared/ov/func_80130AF0.h:func_80130AF0:param_1	u32 *	typed	Unkstruct_801202A0 *	handler of engData_8017F0D8[](actor), called by func_80131E00		table
+src/shared/ov/func_80130AF0.h:func_80130AF0:param_1	u8 *	typed	Unkstruct_801202A0 *	handler of engData_8017F0D8[](actor), called by func_80131E00		table
+src/shared/ov/func_8016BBE0.h:func_8016BBE0:iVar1	Unkstruct_800B5BD8 *	typed	Unkstruct_800B5BD8 *	state 0 of D_80181E40 (ov_SC01_000); guess_AllocSpriteObject return, func_8001CF00(sprite); guess_FreeSmallObject(param_1)		allocation
+src/shared/ov/func_8016BBE0.h:func_8016BBE0:param_1	Unkstruct_8011D030 *	typed	Unkstruct_8011D030 *	state 0 of D_80181E40 (ov_SC01_000); guess_AllocSpriteObject return, func_8001CF00(sprite); guess_FreeSmallObject(param_1)		table
+src/shared/ov/cls_15340afa69be.h:SHARED_FN:a0	Unkstruct_8017FCD0_4 *	typed	Unkstruct_801202A0 *	passed to func_801788B8(actor, handler); func_8012BD14(actor)		callee
+src/shared/ov/cls_15340afa69be.h:SHARED_FN:p	Unkstruct_8017FCD0_3 *	typed	Unkstruct_801202A0 *	passed to func_801788B8(actor, handler); func_8012BD14(actor)		callee
+src/shared/ov/cls_15340afa69be.h:SHARED_FN:ptr	Unkstruct_8017FCD0_3 *	typed	Unkstruct_801202A0 *	passed to func_801788B8(actor, handler); func_8012BD14(actor)		callee
+src/shared/ov/cls_1f7b411847d9.h:SHARED_FN:param_1	Unkstruct_801202A0 *	typed	Unkstruct_801202A0 *	D_8019F3C0[](s0) in func_80181474 = entry 300 of the actor table D_80196FC4 (ov_SC03_099); all 16 instances are called from the same dispatcher shape; the refusal "actor + player" was wrong		table
+src/shared/ov/cls_1f7b411847d9.h:SHARED_FN:param_1	u16 *	typed	Unkstruct_801202A0 *	D_8019F3C0[](s0) in func_80181474 = entry 300 of the actor table D_80196FC4 (ov_SC03_099); all 16 instances are called from the same dispatcher shape; the refusal "actor + player" was wrong		table
+src/shared/ov/cls_2b9622e6587e.h:SHARED_FN:arg0	Ctl_8018A550 *	typed	Ctl_8018A550 *	caller passes D_801E8830 (ov_SC02_000_jr_80187B40.c:454), as to func_8018A550		caller
+src/shared/ov/cls_2b9622e6587e.h:SHARED_FN:arg0	s16 *	typed	Ctl_8018A550 *	caller passes D_801E8830 (ov_SC02_000_jr_80187B40.c:454), as to func_8018A550		caller
+src/shared/ov/cls_2b9622e6587e.h:SHARED_FN:arg0	s32 *	typed	Ctl_8018A550 *	caller passes D_801E8830 (ov_SC02_000_jr_80187B40.c:454), as to func_8018A550		caller
+src/shared/ov/cls_3dd3f730cfa0.h:SHARED_FN:param_1	Unkstruct_801202A0 *	typed	Unkstruct_801202A0 *	state table D_801A83E8 (ov_SC03_112); actor unk44/unk1C		table
+src/shared/ov/cls_3dd3f730cfa0.h:SHARED_FN:param_1	s32 *	typed	Unkstruct_801202A0 *	state table D_801A83E8 (ov_SC03_112); actor unk44/unk1C		table
+src/shared/ov/cls_a7e3762fd99e.h:SHARED_FN:a1	u16 *	typed	Unkstruct_8001C9D0 *	D_801985B8[](a0) in func_8017D708 = entry 302 of the actor table (ov_SC03_099); model from guess_AllocModelObject in func_8017DB28 (ov_SC03_099), func_8017DA3C (ov_SC06_008)		table
+src/shared/ov/cls_a7e3762fd99e.h:SHARED_FN:a0	Unkstruct_801202A0 *	typed	Unkstruct_801202A0 *	D_801985B8[](a0) in func_8017D708 = entry 302 of the actor table (ov_SC03_099); model from guess_AllocModelObject in func_8017DB28 (ov_SC03_099), func_8017DA3C (ov_SC06_008)		table
+src/shared/ov/cls_a7e3762fd99e.h:SHARED_FN:a0	u16 *	typed	Unkstruct_801202A0 *	D_801985B8[](a0) in func_8017D708 = entry 302 of the actor table (ov_SC03_099); model from guess_AllocModelObject in func_8017DB28 (ov_SC03_099), func_8017DA3C (ov_SC06_008)		table
+src/shared/ov/func_8014A51C.h:func_8014A51C:param_1	u8 *	typed	Unkstruct_80126B58 *	reads +0x223 (past the 0x10C actor), player offsets unk44/unkA8/unkAC		own accesses
+src/shared/ov/func_8014A51C.h:func_8014A51C:param_1	u16 *	typed	Unkstruct_80126B58 *	reads +0x223 (past the 0x10C actor), player offsets unk44/unkA8/unkAC		own accesses
+src/shared/ov/func_8014A51C.h:func_8014A51C:param_1	u32 *	typed	Unkstruct_80126B58 *	reads +0x223 (past the 0x10C actor), player offsets unk44/unkA8/unkAC		own accesses
+src/shared/ov/func_8017BF84.h:func_8017BF84:param_1	u16 *	typed	Unkstruct_8011D030 *	state 1 of D_8018E614 (ov_SC02_000), sibling state frees with guess_FreeSmallObject		table
+src/shared/ov/func_8017CD9C__85f5930d.h:func_8017CD9C:param_1	u16 *	typed	Unkstruct_8011D030 *	parameter was typed before; member spelling only		typed before
+src/shared/ov/func_8017D174__63f2a03f.h:func_8017D174:param_1	u16 *	typed	Unkstruct_8011D030 *	parameter was typed before; member spelling only		typed before
+src/shared/ov/cls_4825b37ccfa4.h:SHARED_FN:a0	Unkstruct_801202A0 *	typed	Unkstruct_801202A0 *	never referenced: no jal and no data word in any of its 9 binaries; kind from the callee guess_RotTransSVWithObjMatrix(actor); its typed callers pass actors, two shared callers (cls_528ec07e7704, func_8012D4B4) are still s32		callee
+src/shared/ov/cls_50cf54f9c5dd.h:SHARED_FN:arg0	Unkstruct_801202A0 *	typed	Unkstruct_801202A0 *	guess_StartActorSequence(actor)		callee
+src/shared/ov/cls_923b91381340.h:SHARED_FN:a0	Unkstruct_801202A0 *	typed	Unkstruct_801202A0 *	event entry 0x25 of actor list unkBC D_801A3D0C (ov_SC02_041)		table
+src/shared/ov/cls_b621bc94ed34.h:SHARED_FN:a1	s32 *	typed	Poly12Obj *	func_8017F544 in D_801A35BC (ov_SC04_016); c0 and c1 written as words: LOW(a1->c0), LOW(a1->c1)		table
+src/shared/ov/cls_b621bc94ed34.h:SHARED_FN:a0	Unkstruct_801202A0 *	typed	Unkstruct_801202A0 *	func_8017F544 in D_801A35BC (ov_SC04_016) reads unk100, past the small object and the effect; its sibling frees with func_8012C098 (actor)		table
+src/shared/ov/counter_panel_update.h:SHARED_FN:a0	u16 *	typed	Unkstruct_8011D030 *	+0x2C and +0x30 are dereferenced as u16 *: new pointer members unk2C.p, unk30.p		own accesses
+engData_8019FF3C@shared/ov	u16 *	typed	s16 []	engData_8019FF3C is s16 in include/overlay.h		declaration
+src/shared/ov/func_80130514.h:func_80130514:param_1	u16 *	typed	Unkstruct_801202A0 *	handler of engData_8017EF98[unkC1], func_80130D0C		table
+src/shared/ov/func_80130514.h:func_80130514:param_1	u32 *	typed	Unkstruct_801202A0 *	handler of engData_8017EF98[unkC1], func_80130D0C		table
+src/shared/ov/func_80130514.h:func_80130514:param_1	u8 *	typed	Unkstruct_801202A0 *	handler of engData_8017EF98[unkC1], func_80130D0C		table
+guess_g_MenuPanelSizes@shared/ov	u16 *	typed	Unkstruct_80115158 [] = union { struct { u8 unk0; u8 unk1; } b; s16 h; }	bytes: lbu in guess_GetMenuPanelCursorIndex (the s16 result needs the unsigned product), lb in func_80140958 = (s8) on the read; halfword: sh in func_8013E83C, func_801418F8, func_8013F350, lh in ov_SC01_004 func_8017DF18; 201 declarations, alias names aMenuPanelSizes_h / _hs gone		own accesses
+src/shared/ov/func_80146750.h:func_80146750:a0	u16 *	typed	D_87298 *	caller func_801466F0 packs {kind, x, y, z, ..}		caller
+src/shared/ov/func_80156A1C.h:func_80156A1C:param_1	u8 *	typed	Unkstruct_80126B58 *	func_80156044(player) -> func_80156848 -> func_80156A1C with the same first argument		caller
+src/shared/ov/cls_2f5d706d3024.h:SHARED_FN:a0	Unkstruct_801202A0 *	typed	Unkstruct_801202A0 *	guess_UpdateActorModelMatrix(actor); guess_AllocModelObject around it (ov_SC04_020)		callee
+src/shared/ov/cls_5ee52ebf13e5.h:SHARED_FN:a0	Unkstruct_801202A0 *	typed	Unkstruct_801202A0 *	caller func_80184E2C (ov_SC04_002): guess_TickWaitTimer(actor)		caller
+src/shared/ov/cls_7d0cdae03069.h:SHARED_FN:arg0	Unkstruct_801202A0 *	typed	Unkstruct_801202A0 *	script command of D_801D6D20, run by func_8018AB54 (ov_SC02_027), which reads +0xDC as Unkstruct_8017DF78		table
+src/shared/ov/cls_7d0cdae03069.h:SHARED_FN:temp_v0	Unkstruct_8017DF78 *	typed	Unkstruct_8017DF78 *	script command of D_801D6D20, run by func_8018AB54 (ov_SC02_027), which reads +0xDC as Unkstruct_8017DF78		table
+src/shared/ov/cls_cb7f2447f20c.h:SHARED_FN:a0	s32 *	typed	Unkstruct_801202A0 *	passed to func_801788B8(actor, handler); func_8012BD14(actor)		callee
+src/shared/ov/cls_d4bf69947077.h:SHARED_FN:a0	u16 *	typed	Unkstruct_801202A0 *	event entry 0xE of actor list unkBC D_801AC270 (ov_SC02_026)		table
+src/shared/ov/cls_fdf619c0c6a1.h:SHARED_FN:arg0	Unkstruct_801202A0 *	typed	Unkstruct_801202A0 *	guess_SnapActorToGround(actor); state 3 of D_801AC2B0 (ov_SC02_026)		table
+src/shared/ov/func_8012F8C8.h:func_8012F8C8:param_1	u32 *	typed	Unkstruct_801202A0 *	handler of engData_8017F0D8[](actor)		table
+src/shared/ov/func_8012F8C8.h:func_8012F8C8:param_1	u8 *	typed	Unkstruct_801202A0 *	handler of engData_8017F0D8[](actor)		table
+src/shared/ov/func_801392FC.h:func_801392FC:arg0	u16 *	typed	struct S8013A0A4 *	field_2E.s; frame tail 6 words -> 2; volatile gone		own accesses
+src/shared/ov/func_80155A44.h:func_80155A44:param_1	u8 *	typed	Unkstruct_80126B58 *	caller func_80155800(player)		caller
+src/shared/ov/func_80177AD4.h:func_80177AD4:base	u16 *	typed	Sp_80175DA8 *	caller func_80176218 passes &st->unk18[n][40], Sp_80175DA8 *		caller
+src/shared/ov/func_8017C1CC__14ad4527.h:func_8017C1CC:param_1	u16 *	typed	Unkstruct_8011D030 *	state 4 of D_8018E614 (ov_SC02_000); guess_FreeSmallObject		table
+src/shared/ov/func_8017D2A8__83337f12.h:func_8017D2A8:param_1	u16 *	typed	Unkstruct_8011D030 *	state 4 of D_801887D8 (ov_SC02_031); guess_FreeSmallObject		table
+src/shared/ov/lightning_draw_piece.h:SHARED_FN:b	SVECTOR *	typed	SVECTOR *	caller lightning_draw_4x4.h: guess_CopyVec3HighHalves(&a0->unk4, &pos), pos is an SVECTOR now		caller
+&guess_g_DoubleBufferIndex@src/shared	u16 *	kept	volatile index read	src/shared/engine_types.h:819, used by guess_DrawGaugeBar (ov_SC01_000)	attempt1 plain read: DIFF; attempt2 plain read with the tag linked as words: DIFF; attempt3 through u16 *idx: DIFF; attempt4 org[2].p: DIFF (220 -> 189 words, the reads merge)	-
+src/shared/ov/actor_vanish_9_records.h:SHARED_FN:v1	u16 *	typed	Unkstruct_8017D0D0_2 *	actor unkDC.k, read the same way by cls_0dc7d970a3a5 and five spawners		own accesses
+src/shared/ov/cls_111359fc9b50.h:SHARED_FN:a0	u16 *	typed	Unkstruct_801202A0 *	event entry 0xE of actor list unkBC D_801BFE74 (ov_SC03_006)		table
+src/shared/ov/cls_208db74d4560.h:SHARED_FN:a0	Unkstruct_801202A0 *	typed	Unkstruct_801202A0 *	caller ov_SC04_011_jr_8017D494.c:8465 passes an actor		caller
+src/shared/ov/cls_3108fa41b0b5.h:SHARED_FN:a0	u16 *	typed	Unkstruct_801202A0 *	entry of actor list unkBC D_801A8EA0 (ov_SC05_001)		table
+src/shared/ov/cls_4d6a124e7a31.h:SHARED_FN:a0	s32 **	typed	Unkstruct_801202A0 *	called by func_801820BC = entry 335 of the actor table D_801A623C (ov_SC02_027); ov_SC02_026:0x8017DDAC jalr v0 / addiu a1,a0,36; the block behind +0xDC: new shared record Unkstruct_8017DD84 (unkDC.c), callback unkC; not Unkstruct_8017D0D0_2, whose first word is bytes		table
+src/shared/ov/cls_65c892e09b07.h:SHARED_FN:param_1	u16 *	typed	Unkstruct_801202A0 *	state 0 of D_801819E4, dispatcher = entry 550 of the actor table (ov_SC07_009)		table
+src/shared/ov/cls_7fb34a62d78c.h:SHARED_FN:a0	u16 *	typed	Unkstruct_8011DB30 *	state 0 of D_80183950, dispatcher = entry 0x27 of the effect table; spawned by func_801290DC(0x27) (ov_SC02_021)		table
+src/shared/ov/cls_ad7f692270b1.h:SHARED_FN:arg0	Unkstruct_800B5BD8 *	typed	Unkstruct_800B5BD8 *	callers pass actor unkCC / unkD4, sprite slots; only head.unk4 is read		caller
+src/shared/ov/cls_cf8729bca2de.h:SHARED_FN:a0	s16 *	typed	Unkstruct_801202A0 *	entry of actor list unkBC D_8019F23C (ov_SC03_099)		table
+src/shared/ov/func_8012AD6C.h:func_8012AD6C:a0	u16 *	typed	Unkstruct_801202A0 *	parameter was typed before; member spelling only		typed before
+src/shared/ov/func_8012C890.h:func_8012C890:pc	u16 *	typed	removed: D_801270C4[0]	D_801270C4 is s16 [] in 124 files; alias aD801270C4_u and volatile gone		declaration
+src/shared/ov/func_80137DD4.h:func_80137DD4:ent	u8 *	kept	u32/s8 read of unk1F	ov_SC01_000:80137DD4	attempt1 b = ent->unk1F.u, c = (s8)b: DIFF; attempt2 c = ent->unk1F.s: DIFF; attempt3 c = (s8)ent->unk1F.u: DIFF (lb for lbu, sll, sra)	-
+src/shared/ov/func_80140D68.h:func_80140D68:idxp	u16 *	kept	volatile index read	ov_SC01_000:80140D68	attempt1 *idxp: DIFF; attempt2 guess_g_DoubleBufferIndex by name: DIFF; attempt3 word masks through *idxp: DIFF, 26 changed lines	-
+src/shared/ov/func_80142E38.h:func_80142E38:param_1	u16 *	typed	Unkstruct_801202A0 *	parameter was typed before; member spelling only		typed before
+src/shared/ov/func_80147054.h:func_80147054:a0	s8 *	typed	Unkstruct_80126B58 *	caller ov_SC03_105_jr_8018624C.c:157 passes &guess_g_PlayerActor		caller
+src/shared/ov/func_80151B98.h:func_80151B98:param_1	u16 *	typed	Unkstruct_80126B58 *	func_80165718(player), func_80149020(player)		callee
+src/shared/ov/func_80157B74.h:func_80157B74:param_1	u16 *	typed	Unkstruct_80126B58 *	func_80155800 passes the player to func_80159B3C and func_80161208		caller
+src/shared/ov/func_8016B234.h:func_8016B234:out	s32 *	typed	union { s32 w; DVECTOR h; } xy	RotTransPers writes one word; read as a word and as halfword +2		own accesses
+src/shared/ov/func_8016E778.h:func_8016E778:param_1	u16 *	typed	Unkstruct_8011D030 *	parameter was typed before; member spelling only		typed before
+src/shared/ov/model_parts_draw_waves.h:SHARED_FN:pkt	PolyFT3 *	typed	union { u8 *b; PolyFT3 *ft3; POLY_FT4 *ft4; u32 *w; u32 a; }	cursor form of model_parts_draw.h:19	1: IDENTICAL	own accesses
+src/shared/ov/model_parts_draw_waves.h:SHARED_FN:pkt	POLY_FT4 *	typed	union { u8 *b; PolyFT3 *ft3; POLY_FT4 *ft4; u32 *w; u32 a; }	cursor form of model_parts_draw.h:19	1: IDENTICAL	own accesses
+src/shared/ov/model_parts_draw_waves.h:SHARED_FN:pkt	u32 *	typed	union { u8 *b; PolyFT3 *ft3; POLY_FT4 *ft4; u32 *w; u32 a; }	cursor form of model_parts_draw.h:19	1: IDENTICAL	own accesses
+src/shared/ov/cls_23e079374d27.h:SHARED_FN:param_1	s16 *	typed	Unkstruct_80126948 *	camera handler: ov_SC03_003_jr_8017D5C0.c:222 guess_SetMainCameraHandler(func_8017EF5C), :223 calls it with guess_g_MainCamera; layout as func_80174CB0.h	1: plain members DIFF (order); 2: s32 * to members unk48 and unk4C, as func_80174CB0, holds	caller
+src/shared/ov/cls_23e079374d27.h:SHARED_FN:param_1	s32 *	typed	Unkstruct_80126948 *	camera handler: ov_SC03_003_jr_8017D5C0.c:222 guess_SetMainCameraHandler(func_8017EF5C), :223 calls it with guess_g_MainCamera; layout as func_80174CB0.h	1: plain members DIFF (order); 2: s32 * to members unk48 and unk4C, as func_80174CB0, holds	caller
+src/shared/ov/cls_85ad99c7456a.h:SHARED_FN:param_1	u16 *	typed	Unkstruct_8011DB30 *	callee func_801292C8 takes the fx record; was typed as the player block	1: IDENTICAL	callee
+src/shared/ov/cls_85ad99c7456a.h:SHARED_FN:p	u8 *	typed	RenderHead *	callee func_801292C8 takes the fx record; was typed as the player block	1: IDENTICAL	callee
+src/shared/ov/cls_85ad99c7456a.h:SHARED_FN:p	u16 *	typed	RenderHead *	callee func_801292C8 takes the fx record; was typed as the player block	1: IDENTICAL	callee
+src/shared/ov/cls_359ef9c3a7ce.h:SHARED_FN:poly	POLY_G4 *	typed	POLY_G4 *	caller func_8018B2F8 walks Unkstruct_8018B1B4 D_801F00C0[]; poly: func_80010A08(0x24), code 0x38, linked by addPrim; q: func_80010A08(8), draw mode word 0xE1000200	1: IDENTICAL	own accesses
+src/shared/ov/cls_359ef9c3a7ce.h:SHARED_FN:q	u32 *	typed	DRM *	caller func_8018B2F8 walks Unkstruct_8018B1B4 D_801F00C0[]; poly: func_80010A08(0x24), code 0x38, linked by addPrim; q: func_80010A08(8), draw mode word 0xE1000200	1: IDENTICAL	own accesses
+src/shared/ov/cls_359ef9c3a7ce.h:SHARED_FN:arg0	u16 *	typed	Unkstruct_8018B1B4 *	caller func_8018B2F8 walks Unkstruct_8018B1B4 D_801F00C0[]; poly: func_80010A08(0x24), code 0x38, linked by addPrim; q: func_80010A08(8), draw mode word 0xE1000200	1: IDENTICAL	caller
+src/shared/ov/cls_359ef9c3a7ce.h:SHARED_FN:arg0	u32 *	typed	Unkstruct_8018B1B4 *	caller func_8018B2F8 walks Unkstruct_8018B1B4 D_801F00C0[]; poly: func_80010A08(0x24), code 0x38, linked by addPrim; q: func_80010A08(8), draw mode word 0xE1000200	1: IDENTICAL	caller
+src/shared/ov/cls_3af14b357f27.h:SHARED_FN:a0	Unkstruct_80126B58 *	typed	Unkstruct_801202A0 *	callers ov_SC07_000, ov_SC07_002 pass an actor and a row of six halfwords	1: IDENTICAL	caller
+src/shared/ov/cls_3af14b357f27.h:SHARED_FN:a1	u16 *	typed	u16 *	callers ov_SC07_000, ov_SC07_002 pass an actor and a row of six halfwords	1: IDENTICAL	caller
+src/shared/ov/cls_be407a5fefe1.h:SHARED_FN:a0	Unkstruct_801202A0 *	typed	Unkstruct_801202A0 *	state table ov_SC03_098 D_8019E1D4[4], run by func_80180E30 with an actor (ov_SC03_098_jr_8017D898.c:1012)	1: IDENTICAL	table
+src/shared/ov/cls_be407a5fefe1.h:SHARED_FN:p	Unkstruct_8001C9D0 *	typed	Unkstruct_8001C9D0 *	state table ov_SC03_098 D_8019E1D4[4], run by func_80180E30 with an actor (ov_SC03_098_jr_8017D898.c:1012)	1: IDENTICAL	table
+src/shared/ov/cls_be407a5fefe1.h:SHARED_FN:a0	u16 *	typed	Unkstruct_801202A0 *	state table ov_SC03_098 D_8019E1D4[4], run by func_80180E30 with an actor (ov_SC03_098_jr_8017D898.c:1012)	1: IDENTICAL	table
+src/shared/ov/cls_ee9f14f05bbe.h:SHARED_FN:p	Unkstruct_801202A0 *	typed	Unkstruct_801202A0 *	guess_g_ObjectTable, guess_SpawnActor	1: IDENTICAL	allocation
+src/shared/ov/cls_ee9f14f05bbe.h:SHARED_FN:q	Unkstruct_8001C9D0 *	typed	Unkstruct_8001C9D0 *	guess_g_ObjectTable, guess_SpawnActor	1: IDENTICAL	allocation
+src/shared/ov/func_8016BD78.h:func_8016BD78:iVar2	Unkstruct_800B5BD8 *	typed	Unkstruct_800B5BD8 *	callee guess_UpdateAttachedPos takes the small object	1: IDENTICAL	callee
+src/shared/ov/func_8016BD78.h:func_8016BD78:param_1	Unkstruct_8011D030 *	typed	Unkstruct_8011D030 *	callee guess_UpdateAttachedPos takes the small object	1: IDENTICAL	callee
+src/shared/ov/cls_0a2acff3db9d.h:SHARED_FN:a0	Unkstruct_8017F2A0 *	typed	Unkstruct_801202A0 *	state table ov_SC03_099 D_8019AB1C[1], run by func_8017F224, which gives the same pointer to func_8012DFD4 (actor)	1: IDENTICAL	table
+src/shared/ov/cls_0a2acff3db9d.h:SHARED_FN:a0	u32 *	typed	Unkstruct_801202A0 *	state table ov_SC03_099 D_8019AB1C[1], run by func_8017F224, which gives the same pointer to func_8012DFD4 (actor)	1: IDENTICAL	table
+src/shared/ov/cls_49c7c560f5e3.h:SHARED_FN:a0	Unkstruct_801202A0 *	typed	Unkstruct_801202A0 *	unkCC is set from guess_AllocSpriteObjectHigh (ov_SC03_097_jr_8017D898.c:718)	1: IDENTICAL	allocation
+src/shared/ov/cls_49c7c560f5e3.h:SHARED_FN:v1	RenderHead *	typed	Unkstruct_800B5BD8 *	unkCC is set from guess_AllocSpriteObjectHigh (ov_SC03_097_jr_8017D898.c:718)	1: IDENTICAL	allocation
+src/shared/ov/cls_7a5c432eacac.h:SHARED_FN:a0	Unkstruct_801202A0 *	typed	Unkstruct_801202A0 *	unkBC list of an actor (id/value pairs), called by guess_CallActorEventHandler(actor), func_80131CA8.h:9: ov_SC04_005 D_801B5AA8, ov_SC02_041 D_801AD290	1: IDENTICAL	table
+src/shared/ov/cls_7a5c432eacac.h:SHARED_FN:a0	u16 *	typed	Unkstruct_801202A0 *	unkBC list of an actor (id/value pairs), called by guess_CallActorEventHandler(actor), func_80131CA8.h:9: ov_SC04_005 D_801B5AA8, ov_SC02_041 D_801AD290	1: IDENTICAL	table
+src/shared/ov/cls_c8811ddf0eac.h:SHARED_FN:ent	Unkstruct_8011DB30 *	typed	Unkstruct_8011DB30 *	func_8012913C builds and returns the fx record (return retyped); caller ov_SC03_002 passes a position	1: IDENTICAL	callee
+src/shared/ov/cls_c8811ddf0eac.h:SHARED_FN:a0	u16 *	typed	SVECTOR *	func_8012913C builds and returns the fx record (return retyped); caller ov_SC03_002 passes a position	1: IDENTICAL	caller
+src/shared/ov/func_80156ECC.h:func_80156ECC:param_3	u16 *	typed	SVECTOR *	parameter or local was typed already; pad	1: IDENTICAL	typed before
+src/shared/ov/func_80156ECC.h:func_80156ECC:param_4	u16 *	typed	SVECTOR *	parameter or local was typed already; pad	1: IDENTICAL	typed before
+src/shared/ov/func_80156ECC.h:func_80156ECC:param_5	u16 *	typed	SVECTOR *	parameter or local was typed already; pad	1: IDENTICAL	typed before
+src/shared/ov/cls_8cd0aebfbf6a.h:SHARED_FN:p	Unkstruct_8001C9D0 *	typed	Unkstruct_8001C9D0 *	actor members unk20.m, unk78	1: IDENTICAL	declaration
+src/shared/ov/cls_8cd0aebfbf6a.h:SHARED_FN:t	u16 *	typed	Unkstruct_80186C30 *	actor members unk20.m, unk78	1: IDENTICAL	declaration
+src/shared/ov/cls_0228b75912a3.h:SHARED_FN:a0	u16 *	typed	Unkstruct_801202A0 *	unkBC list of an actor (id/value pairs), called by guess_CallActorEventHandler(actor), func_80131CA8.h:9: ov_SC03_099 D_801984EC, ov_SC06_008 D_801892D0, ov_SC02_027 D_801AD2C0	1: IDENTICAL	table
+src/shared/ov/cls_0228b75912a3.h:SHARED_FN:a0	char *	typed	Unkstruct_801202A0 *	unkBC list of an actor (id/value pairs), called by guess_CallActorEventHandler(actor), func_80131CA8.h:9: ov_SC03_099 D_801984EC, ov_SC06_008 D_801892D0, ov_SC02_027 D_801AD2C0	1: IDENTICAL	table
+src/shared/ov/cls_0228b75912a3.h:SHARED_FN:a0	short *	typed	Unkstruct_801202A0 *	unkBC list of an actor (id/value pairs), called by guess_CallActorEventHandler(actor), func_80131CA8.h:9: ov_SC03_099 D_801984EC, ov_SC06_008 D_801892D0, ov_SC02_027 D_801AD2C0	1: IDENTICAL	table
+src/shared/ov/cls_36a2d445f669.h:SHARED_FN:a0	Unkstruct_801202A0 *	typed	Unkstruct_801202A0 *	unkBC list of an actor (id/value pairs), called by guess_CallActorEventHandler(actor), func_80131CA8.h:9: ov_SC05_001 D_801A8EA0, ov_SC03_112 D_801A2E38	1: IDENTICAL	table
+src/shared/ov/cls_37db636c5fe7.h:SHARED_FN:a0	Dst *	typed	Dst *	twin of cls_12ad2555fa71, typed Dst	1: IDENTICAL	own accesses
+src/shared/ov/cls_3f8e330ae6d3.h:SHARED_FN:a0	u8 *	typed	Unkstruct_801202A0 *	parameter or local was typed already; unkFC.b is lo/hi now	1: IDENTICAL	typed before
+src/shared/ov/cls_6fc432ca3671.h:SHARED_FN:a0	Unkstruct_801202A0 *	typed	Unkstruct_801202A0 *	callee func_8012CBA4 takes the actor	1: IDENTICAL	callee
+src/shared/ov/func_801325B8.h:func_801325B8:p	u32 *	typed	ModelBlk_80132288 *	parameter or local was typed already; vtx.ofs, vtx2.ofs	1: IDENTICAL	typed before
+src/shared/ov/func_80171928.h:func_80171928:a0	u32 *	typed	Unkstruct_80126B58 *	parameter or local was typed already; unk214, unk1FC, unk1F8	1: IDENTICAL	typed before
+src/shared/ov/func_80171928.h:func_80171928:a0	u32 **	typed	Unkstruct_80126B58 *	parameter or local was typed already; unk214, unk1FC, unk1F8	1: IDENTICAL	typed before
+src/shared/ov/func_80171928.h:func_80171928:a0	u8 *	typed	Unkstruct_80126B58 *	parameter or local was typed already; unk214, unk1FC, unk1F8	1: IDENTICAL	typed before
+src/shared/ov/func_8017BFA4.h:func_8017BFA4:addr	u32 *	typed	RenderHead *	small object member unk20.h	1: IDENTICAL	declaration
+src/shared/ov/func_8017D060__bc3c5cd3.h:func_8017D060:param_1	u16 *	typed	Unkstruct_8011D030 *	parameter or local was typed already; unk2, unk10	1: IDENTICAL	typed before
+src/shared/ov/cls_04352458e8b4.h:SHARED_FN:param_1	u16 *	typed	Unkstruct_801202A0 *	parameter or local was typed already; unk20.m	1: IDENTICAL	typed before
+src/shared/ov/cls_1e4b7e74954a.h:SHARED_FN:a0	Unkstruct_801202A0 *	typed	Unkstruct_801202A0 *	callee guess_UpdateActorModelMatrix takes the actor	1: IDENTICAL	callee
+src/shared/ov/cls_1e4b7e74954a.h:SHARED_FN:v1	Unkstruct_8001C9D0 *	typed	Unkstruct_8001C9D0 *	callee guess_UpdateActorModelMatrix takes the actor	1: IDENTICAL	callee
+src/shared/ov/cls_8dd04c3ce13b.h:SHARED_FN:v1	u16 *	typed	struct S8012C658 *	actor member unk68	1: IDENTICAL	own accesses
+src/shared/ov/cls_8dd04c3ce13b.h:SHARED_FN:a0	u8 *	typed	Unkstruct_801202A0 *	actor member unk68	1: IDENTICAL	own accesses
+src/shared/ov/cls_c2913cb554e8.h:SHARED_FN:arg0	Unkstruct_801202A0 *	typed	Unkstruct_801202A0 *	callee func_8012C51C takes the actor	1: IDENTICAL	callee
+src/shared/ov/cls_e3366abf02f6.h:SHARED_FN:s0	Unkstruct_80126B58 *	typed	Unkstruct_80126B58 *	callee func_8014BC44 takes the player block	1: IDENTICAL	callee
+src/shared/ov/cls_e3366abf02f6.h:SHARED_FN:s0	s32 *	typed	Unkstruct_80126B58 *	callee func_8014BC44 takes the player block	1: IDENTICAL	callee
+&guess_g_PlayerPosX@shared/ov	u16 *	typed	u16	declared u16 where the body is included	1: IDENTICAL	declaration
+&guess_g_PlayerPosY@shared/ov	u16 *	typed	u16	declared u16 where the body is included	1: IDENTICAL	declaration
+&guess_g_PlayerPosZ@shared/ov	u16 *	typed	u16	declared u16 where the body is included	1: IDENTICAL	declaration
+&guess_g_OpenMenuId@shared/ov	s32 *	typed	Unkstruct_80115110, member unk58	ov_SC01_000 func_8013E6AC: sw 88(base + i * 4)	1: member with a separate step DIFF; 2: pointer to the state DIFF; 3: chained assignment IDENTICAL	own accesses
+guess_g_MenuPanelCursors@shared/ov	s16 *	typed	MenuPanelCursor []	row and column bytes, both cleared by one sh; all declarations	1: IDENTICAL	own accesses
+src/shared/ov/func_80155458.h:func_80155458:param_1	u8 *	typed	Unkstruct_80126B58 *	caller func_80146128.h:30 passes &guess_g_PlayerActor	1: IDENTICAL	caller
+&engData_801EB4F0@shared/ov	PW8017C290 *	typed	CVECTOR	colour: copied whole here, byte cleared in lightning_draw_piece.h	1: IDENTICAL	own accesses
+&engData_801EB4F4@shared/ov	PW8017C290 *	typed	CVECTOR	as engData_801EB4F0	1: IDENTICAL	own accesses
+src/shared/ov/cls_59b71c23a41b.h:SHARED_FN:a0	Unkstruct_80126B58 *	typed	Unkstruct_80126B58 *	callee func_80171990 takes the player block	1: IDENTICAL	callee
+src/shared/ov/cls_61a817931067.h:SHARED_FN:arg0	Unkstruct_8011DB30 *	typed	Unkstruct_8011DB30 *	callee func_801292C8 takes the fx record; the argument is passed now, bytes same	1: IDENTICAL	callee
+src/shared/ov/cls_7d23846950fc.h:SHARED_FN:v1	u16 *	typed	struct S8012C658 *	actor member unk68	1: IDENTICAL	declaration
+src/shared/ov/cls_8d8a7d244575.h:SHARED_FN:a0	Unkstruct_801202A0 *	typed	Unkstruct_801202A0 *	callee func_8012AD44 takes the actor	1: IDENTICAL	callee
+src/shared/ov/cls_d43aa6bd9c33.h:SHARED_FN:arg0	Unkstruct_801202A0 *	typed	Unkstruct_801202A0 *	state table ov_SC06_008 D_801A75D0[5]; its state 0 (func_80185024) gives the pointer to guess_InitActorModel	1: IDENTICAL	table
+src/shared/ov/cls_fd3b1917a08d.h:SHARED_FN:a0	Unkstruct_80126B58 *	typed	Unkstruct_80126B58 *	callee func_80171990 takes the player block	1: IDENTICAL	callee
+src/shared/ov/func_8012F828.h:func_8012F828:param_1	u32 *	typed	Unkstruct_801202A0 *	callee func_80131170 takes the actor	1: IDENTICAL	callee
+src/shared/ov/func_8012F828.h:func_8012F828:param_1	u8 *	typed	Unkstruct_801202A0 *	callee func_80131170 takes the actor	1: IDENTICAL	callee
+src/shared/ov/func_80138BE0.h:func_80138BE0:p	u16 *	typed	struct S8013A0A4 *	parameter or local was typed already; unkE	1: IDENTICAL	typed before
+src/shared/ov/func_80151DB0.h:func_80151DB0:iVar3	u16 *	typed	RenderHead *	player member unk20.h	1: IDENTICAL	declaration
+src/shared/ov/func_8015A2D8.h:func_8015A2D8:param_1	u32 *	typed	Unkstruct_80126B58 *	parameter or local was typed already; unk44, unkA9	1: IDENTICAL	typed before
+src/shared/ov/func_8015A2D8.h:func_8015A2D8:param_1	u8 *	typed	Unkstruct_80126B58 *	parameter or local was typed already; unk44, unkA9	1: IDENTICAL	typed before
+src/shared/ov/func_8017CFE4__5b6b9682.h:func_8017CFE4:param_1	u16 *	typed	Unkstruct_8011D030 *	callee guess_FreeSmallObject takes the small object	1: IDENTICAL	callee
+src/shared/ov/func_8017D3BC__ba800c4d.h:func_8017D3BC:param_1	u16 *	typed	Unkstruct_8011D030 *	callee guess_FreeSmallObject takes the small object	1: IDENTICAL	callee
+&engData_801887B8@shared/ov	s32 *	typed	s32 [][4]	indexed by unkF2 << 4	1: IDENTICAL	own accesses
+&engData_801887BC@shared/ov	s32 *	typed	s32 [][4]	indexed by unkF2 << 4	1: IDENTICAL	own accesses
+src/shared/ov/alloc_circle_size_0x50.h:SHARED_FN:p	u32 *	typed	Poly12Obj *	callee guess_BuildCircle12Points; engData_801EB448 retyped; the white word is LOWU(p->c0)	1: IDENTICAL	callee
+src/shared/ov/cls_12ad2555fa71.h:SHARED_FN:param_1	u8 *	typed	Dst *	parameter or local was typed already; unk15	1: IDENTICAL	typed before
+src/shared/ov/cls_2bf292786f8a.h:SHARED_FN:a0	Unkstruct_801202A0 *	typed	Unkstruct_801202A0 *	callee func_8012AD44 takes the actor	1: IDENTICAL	callee
+src/shared/ov/cls_46abbb513362.h:SHARED_FN:param_1	Unkstruct_801202A0 *	typed	Unkstruct_801202A0 *	callee guess_FreeActor; unkCC from guess_AllocSpriteObjectHigh (ov_SC03_089_jr_8017CA80.c:2064)	1: IDENTICAL	callee
+src/shared/ov/cls_5d4731a87d1b.h:SHARED_FN:a0	s16 *	typed	Unkstruct_801202A0 *	callee func_8012CBCC gets actors, its prototype takes the actor now (T23.c10)	1: IDENTICAL	callee
+src/shared/ov/cls_682ad43df8f9.h:SHARED_FN:a0	Unkstruct_801202A0 *	typed	Unkstruct_801202A0 *	callee func_8012AD44 takes the actor	1: IDENTICAL	callee
+src/shared/ov/cls_8e38eefefb27.h:SHARED_FN:a0	Unkstruct_801202A0 *	typed	Unkstruct_801202A0 *	callee func_8012AD44 takes the actor	1: IDENTICAL	callee
+src/shared/ov/cls_c189ebe75e03.h:SHARED_FN:arg0	Unkstruct_801202A0 *	typed	Unkstruct_801202A0 *	callee func_8012AD44 takes the actor	1: IDENTICAL	callee
+src/shared/ov/cls_f6ecb3d86793.h:SHARED_FN:param_1	u8 *	typed	Unkstruct_80126B58 *	callee func_80171B4C takes the player block	1: IDENTICAL	callee
+src/shared/ov/func_8012BF54.h:func_8012BF54:a0	u16 *	typed	Unkstruct_801202A0 *	parameter or local was typed already; unk5C	1: IDENTICAL	typed before
+src/shared/ov/func_8012FDA8.h:func_8012FDA8:param_1	u32 *	typed	Unkstruct_801202A0 *	parameter or local was typed already; unkB4	1: IDENTICAL	typed before
+&guess_g_DoubleBufferIndex@shared/ov	u16 *	kept	-	ov_SC01_000:0x80140C7C and 0x80140CB4 lhu: read twice	rows.tsv	-
+src/shared/ov/func_801424E4.h:func_801424E4:param_1	u16 *	typed	Unkstruct_801202A0 *	parameter or local was typed already; unk0	1: IDENTICAL	typed before
+&D_8011F9D0@shared/ov	u16 *	typed	Ent_80164930_80164930 []	declared so in md_MAIN_025 and md_MAIN_039; func_8014680C is an index loop now, pin and asm alias gone	1: IDENTICAL	declaration
+src/shared/ov/func_801470A0.h:func_801470A0:a0	s8 *	typed	Unkstruct_80126B58 *	caller func_8015126C.h:23 passes the player block; byte +0x220 is past the end of an actor	1: IDENTICAL	caller
+src/shared/ov/func_80152500.h:func_80152500:param_1	u16 *	typed	Unkstruct_80126B58 *	parameter or local was typed already; unkB8	1: IDENTICAL	typed before
+src/shared/ov/func_80164E40.h:func_80164E40:p	s32 *	typed	Poly12Obj *	func_80164BDC.h:9 uses engData_801A4680 so; global retyped; the word test is LOW(p->c0)	1: IDENTICAL	declaration
+src/shared/ov/func_8016DA30.h:func_8016DA30:param_1	u16 *	typed	Unkstruct_8011D030 *	callee func_8016DBD8 takes the small object	1: IDENTICAL	callee
+func_80132784 (params)	s32	typed	COORD2, MATRIX, RotKey records	typed whole; one named cast stays, (SVECTOR *)&k->rx: three halfwords of a 12-byte key	1: IDENTICAL (T23.c12)	own accesses
+src/shared/ov/cls_285088f8ef17.h:SHARED_FN:a0	s32	typed	Unkstruct_801202A0 *	RotMatrixZYX takes &a0->unk100.rot; the arms of extD (+0x102) went into the unk100 union for it	1: IDENTICAL (T23.c13)	callee
+Unkstruct_80126948 +0x18, +0x20	s16 fields	typed	SVECTOR	RotMatrixZYX gets +0x18 whole; func_8012A094 copies the 8 bytes	1: IDENTICAL (T23.c12)	callee
+func_80146750 loop	D_8011FD10[i - 8]	kept	-	no plain form equals HEAD's object	from 0 over D_8011FD10; from 0 with D_8011F9D0[i + 8]; from 8 all D_8011FD10[i - 8]: DIFF; D_8011F9D0[i]: linked only (t30.tsv)	-
+&guess_g_OpenMenuId@shared/ov	s32 *	kept	-	func_8013E958, cast_views row	4 spellings DIFF (T23.c11)	-
+func_8012CBF4, func_80131B14, func_80153BF0, func_8012CBCC (engine callees beyond the list)	s32 or untyped	typed	Unkstruct_801202A0 *	their definitions, prototypes and callers; phase-ends log T23.c11.progress.md, Done 6	IDENTICAL (T23.c10, c11)	caller
+RotMatrixZYX (engine callees beyond the list)	s32 or untyped	typed	(SVECTOR *, MATRIX *)	their definitions, prototypes and callers; phase-ends log T23.c11.progress.md, Done 6	IDENTICAL (T23.c10, c11)	caller
+func_800547D8 (engine callees beyond the list)	s32 or untyped	typed	COORD2_8001EFE0 * (libgs GsGetLs)	their definitions, prototypes and callers; phase-ends log T23.c11.progress.md, Done 6	IDENTICAL (T23.c10, c11)	caller
+gteMIMefunc (engine callees beyond the list)	s32 or untyped	typed	(SVECTOR *, SVECTOR *)	their definitions, prototypes and callers; phase-ends log T23.c11.progress.md, Done 6	IDENTICAL (T23.c10, c11)	caller
+func_8001CD04 (engine callees beyond the list)	s32 or untyped	typed	Poly12Obj *	their definitions, prototypes and callers; phase-ends log T23.c11.progress.md, Done 6	IDENTICAL (T23.c10, c11)	caller

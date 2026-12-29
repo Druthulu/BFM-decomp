@@ -1,3 +1,10 @@
 row	what	function
 D_800A4EF6	member at +0x16 of a struct at D_800A4EE0 (fields to +0x1C tried; what lies past it not looked at); with it 6 CAST_ALIAS stores to the voice (vo +0xC, +0xE, +4) become plain members. LINKED: 800_b_2, 800_c. Trial: c3/partc.py A4EF6_member	func_80032A74, func_8003388C (src/800_b_2.c)
 D_800D391C	z of the SVECTOR D_800D3918, read today as *(s16 *)D_800D391C; found by T23.c3, not run again by c5	func_8018626C (ov_SC02_000), func_801807D8 and func_80185834 (ov_SC01_084), func_80181CA4 (ov_SC01_080)
+engData_801A4B1D	spelling engData_801A4B1C.g, linked-only: 141 objects (src/shared/ov/func_8016BBE0.h); found by T23.c9	func_8016BBE0
+engData_801A4B1E	spelling engData_801A4B1C.b, linked-only: 141 objects (src/shared/ov/func_8016BBE0.h); found by T23.c9	func_8016BBE0
+engData_801A4B21	spelling engData_801A4B20.g, linked-only: 141 objects (src/shared/ov/func_8016BBE0.h); found by T23.c9	func_8016BBE0
+engData_801A4B22	spelling engData_801A4B20.b, linked-only: 141 objects (src/shared/ov/func_8016BBE0.h); found by T23.c9	func_8016BBE0
+CAST_ALIAS(s16, (u8 *)param_1, 0x10)	spelling param_1->unk10.i.lo.s (only together with the four CVECTOR members), linked-only: 141 objects (src/shared/ov/func_8016BBE0.h); found by T23.c9	func_8016BBE0
+CAST_SIGN(u16, (u8 *)param_1, 2) += 1	spelling param_1->unk2.u++ (only together with the four CVECTOR members), linked-only: 141 objects (src/shared/ov/func_8016BBE0.h); found by T23.c9	func_8016BBE0
+D_8011FD10[i - 8]	spelling D_8011F9D0[i] (the same object, D_8011FD10 is its element 8), linked-only; found by T23.c11 and c12 (src/shared/ov/func_80146750.h)	func_80146750

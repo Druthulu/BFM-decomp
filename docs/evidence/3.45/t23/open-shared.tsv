@@ -1,0 +1,80 @@
+# type_wave open --region shared after T23 part 3. Lines (cites) are those of commit 3281c3ae49.
+end	region	source	kind	ctype	forms	casts	now	verdict	why	first site
+open	shared	src/shared/ov/cls_2fd7daec62e4.h:SHARED_FN:p	ret-of	Unkstruct_801813E8_2 *	C	22	22	judgment	-	src/shared/ov/cls_2fd7daec62e4.h:17
+open	shared	src/shared/ov/cls_2fd7daec62e4.h:SHARED_FN:a0	param	Unkstruct_801202A0 *	C	12	12	mechanical	-	src/shared/ov/cls_2fd7daec62e4.h:17
+open	shared	src/shared/ov/cls_962117a4d87d.h:SHARED_FN:arg0	param	Unkstruct_801202A0 *	C	8	8	mechanical	-	src/shared/ov/cls_962117a4d87d.h:17
+open	shared	src/shared/ov/cls_ebc2bc418f61.h:SHARED_FN:a1	param	Unkstruct_801202A0 *	C	7	7	mechanical	-	src/shared/ov/cls_ebc2bc418f61.h:5
+open	shared	src/shared/ov/cls_dd48d1b25c81.h:SHARED_FN:a1	param	u16 *	P	6	6	judgment	-	src/shared/ov/cls_dd48d1b25c81.h:14
+open	shared	src/shared/ov/cls_f4c7d88b96f1.h:SHARED_FN:p	ret-of	LineF2_80015F04 *	C	6	6	judgment	-	src/shared/ov/cls_f4c7d88b96f1.h:15
+open	shared	src/shared/ov/cls_b57ba03ec4ee.h:SHARED_FN:arg0	param	Unkstruct_801202A0 *	C	5	5	mechanical	-	src/shared/ov/cls_b57ba03ec4ee.h:12
+open	shared	src/shared/ov/cls_b57ba03ec4ee.h:SHARED_FN:arg0	param	s32 *	P	5	5	mechanical	-	src/shared/ov/cls_b57ba03ec4ee.h:14
+open	shared	src/shared/ov/cls_0068bc438753.h:SHARED_FN:param_1	param	Unkstruct_801202A0 *	C	4	4	mechanical	-	src/shared/ov/cls_0068bc438753.h:7
+open	shared	src/shared/ov/cls_080e61a27cea.h:SHARED_FN:a0	param	Unkstruct_801202A0 *	C	4	4	mechanical	-	src/shared/ov/cls_080e61a27cea.h:7
+open	shared	src/shared/ov/cls_1e88bb0d84b9.h:SHARED_FN:a0	param	s32 *	P	4	4	mechanical	-	src/shared/ov/cls_1e88bb0d84b9.h:7
+open	shared	src/shared/ov/cls_258b42413985.h:SHARED_FN:arg0	param	Unkstruct_801202A0 *	C	4	4	judgment	-	src/shared/ov/cls_258b42413985.h:12
+open	shared	src/shared/ov/cls_442a1f6e36f1.h:SHARED_FN:arg0	param	Unkstruct_8018868C *	C	4	4	mechanical	-	src/shared/ov/cls_442a1f6e36f1.h:5
+open	shared	src/shared/ov/cls_519da4c73fec.h:SHARED_FN:a0	param	Unkstruct_8011DB30 *	C	4	4	mechanical	-	src/shared/ov/cls_519da4c73fec.h:7
+open	shared	src/shared/ov/cls_55181dab7037.h:SHARED_FN:ptr	field	Unkstruct_800B5BD8 *	C	4	4	mechanical	-	src/shared/ov/cls_55181dab7037.h:5
+open	shared	src/shared/ov/cls_b39d52db8642.h:SHARED_FN:a0	param	Unkstruct_80126B58 *	C	4	4	judgment	-	src/shared/ov/cls_b39d52db8642.h:10
+open	shared	src/shared/ov/cls_b62547151680.h:SHARED_FN:param_1	param	u16 *	P	4	4	mechanical	-	src/shared/ov/cls_b62547151680.h:16
+open	shared	src/shared/ov/cls_d98486c8eb79.h:SHARED_FN:a0	param	Unkstruct_80185404 *	C	4	4	mechanical	-	src/shared/ov/cls_d98486c8eb79.h:4
+open	shared	src/shared/ov/func_8017C1DC.h:func_8017C1DC:addr	field	u32 *	P	4	4	judgment	-	src/shared/ov/func_8017C1DC.h:9
+open	shared	src/shared/ov/func_8017CE64__c7294b5c.h:func_8017CE64:param_1	param	u16 *	P	4	4	mechanical	-	src/shared/ov/func_8017CE64__c7294b5c.h:10
+open	shared	src/shared/ov/func_8017DC7C__674c410a.h:func_8017DC7C:param_1	param	u16 *	P	4	4	mechanical	-	src/shared/ov/func_8017DC7C__674c410a.h:10
+open	shared	src/shared/ov/func_8017DF98__2161be24.h:func_8017DF98:param_1	param	u16 *	P	4	4	mechanical	-	src/shared/ov/func_8017DF98__2161be24.h:10
+open	shared	src/shared/ov/cls_03b488b0bf60.h:SHARED_FN:a0	param	Unkstruct_801202A0 *	C	3	3	mechanical	-	src/shared/ov/cls_03b488b0bf60.h:19
+open	shared	src/shared/ov/cls_55181dab7037.h:SHARED_FN:a0	param	Unkstruct_801202A0 *	C	3	3	mechanical	-	src/shared/ov/cls_55181dab7037.h:4
+open	shared	src/shared/ov/cls_65510921b642.h:SHARED_FN:a1	param	u16 *	P	3	3	judgment	-	src/shared/ov/cls_65510921b642.h:15
+open	shared	src/shared/ov/cls_96f6177d2023.h:SHARED_FN:rotIn	local	u16 *	P	3	3	judgment	-	src/shared/ov/cls_96f6177d2023.h:29
+open	shared	src/shared/ov/cls_96f6177d2023.h:SHARED_FN:rotOut	local	u16 *	P	3	3	judgment	-	src/shared/ov/cls_96f6177d2023.h:32
+open	shared	src/shared/ov/cls_a55925d5f2f6.h:SHARED_FN:a1	param	u16 *	IP	3	3	judgment	-	src/shared/ov/cls_a55925d5f2f6.h:14
+open	shared	src/shared/ov/cls_b96e19cf2ca6.h:SHARED_FN:a0	param	Unkstruct_80181B14_3 *	C	3	3	mechanical	-	src/shared/ov/cls_b96e19cf2ca6.h:5
+open	shared	src/shared/ov/cls_d92eb9e15e10.h:SHARED_FN:arg0	param	Unkstruct_801202A0 *	C	3	3	mechanical	-	src/shared/ov/cls_d92eb9e15e10.h:5
+open	shared	src/shared/ov/cls_fee86c351314.h:SHARED_FN:a0	param	Unkstruct_801202A0 *	C	3	3	mechanical	-	src/shared/ov/cls_fee86c351314.h:4
+open	shared	src/shared/ov/cls_0068bc438753.h:SHARED_FN:p	field	Unkstruct_801202A0 *	C	2	2	mechanical	-	src/shared/ov/cls_0068bc438753.h:10
+open	shared	src/shared/ov/cls_1e88bb0d84b9.h:SHARED_FN:a0	param	Unkstruct_801202A0 *	C	2	2	mechanical	-	src/shared/ov/cls_1e88bb0d84b9.h:5
+open	shared	src/shared/ov/cls_27f0c092209a.h:SHARED_FN:arg0	param	u16 *	P	2	2	mechanical	-	src/shared/ov/cls_27f0c092209a.h:4
+open	shared	src/shared/ov/cls_41195a61585b.h:SHARED_FN:a0	param	Unkstruct_80183104 *	C	2	2	mechanical	-	src/shared/ov/cls_41195a61585b.h:9
+open	shared	src/shared/ov/cls_4a25fe83f23c.h:SHARED_FN:a0	param	Unkstruct_801202A0 *	C	2	2	mechanical	-	src/shared/ov/cls_4a25fe83f23c.h:8
+open	shared	src/shared/ov/cls_519da4c73fec.h:SHARED_FN:p	field	u16 *	P	2	2	judgment	-	src/shared/ov/cls_519da4c73fec.h:8
+open	shared	src/shared/ov/cls_a43335e76e75.h:SHARED_FN:iVar1	field	u16 *	P	2	2	mechanical	-	src/shared/ov/cls_a43335e76e75.h:7
+open	shared	src/shared/ov/cls_b39d52db8642.h:SHARED_FN:t	mixed	Unkstruct_8001C9D0 *	C	2	2	judgment	-	src/shared/ov/cls_b39d52db8642.h:11
+open	shared	src/shared/ov/cls_b942c7200f81.h:SHARED_FN:param_1	param	Unkstruct_8011D030 *	C	2	2	judgment	-	src/shared/ov/cls_b942c7200f81.h:4
+open	shared	src/shared/ov/func_8017D0AC__5610933d.h:func_8017D0AC:param_1	param	u16 *	P	2	2	mechanical	-	src/shared/ov/func_8017D0AC__5610933d.h:6
+open	shared	src/shared/ov/func_8017DEC4__b128b825.h:func_8017DEC4:param_1	param	u16 *	P	2	2	mechanical	-	src/shared/ov/func_8017DEC4__b128b825.h:6
+open	shared	src/shared/ov/func_8017E1E0__3e882029.h:func_8017E1E0:param_1	param	u16 *	P	2	2	mechanical	-	src/shared/ov/func_8017E1E0__3e882029.h:6
+open	shared	src/shared/ov/cls_03b488b0bf60.h:SHARED_FN:a0	param	s16 *	P	1	1	mechanical	-	src/shared/ov/cls_03b488b0bf60.h:19
+open	shared	src/shared/ov/cls_03b488b0bf60.h:SHARED_FN:s1	ret-of	Unkstruct_801202A0 *	C	1	1	judgment	-	src/shared/ov/cls_03b488b0bf60.h:34
+open	shared	src/shared/ov/cls_063aab9807ec.h:SHARED_FN:a0	param	Unkstruct_801202A0 *	C	1	1	judgment	-	src/shared/ov/cls_063aab9807ec.h:13
+open	shared	src/shared/ov/cls_063aab9807ec.h:SHARED_FN:a0	param	s16 *	P	1	1	judgment	-	src/shared/ov/cls_063aab9807ec.h:13
+open	shared	src/shared/ov/cls_080e61a27cea.h:SHARED_FN:v1	field	s16 *	P	1	1	mechanical	-	src/shared/ov/cls_080e61a27cea.h:12
+open	shared	src/shared/ov/cls_080e61a27cea.h:SHARED_FN:v1	field	u16 *	P	1	1	mechanical	-	src/shared/ov/cls_080e61a27cea.h:9
+open	shared	src/shared/ov/cls_1e88bb0d84b9.h:SHARED_FN:a0	param	s16 *	P	1	1	mechanical	-	src/shared/ov/cls_1e88bb0d84b9.h:5
+open	shared	src/shared/ov/cls_258b42413985.h:SHARED_FN:arg0	param	s16 *	P	1	1	judgment	-	src/shared/ov/cls_258b42413985.h:12
+open	shared	src/shared/ov/cls_442a1f6e36f1.h:SHARED_FN:*(s32 *)(temp + 0x20) + 0x12	field	u16 *	P	1	1	judgment	-	src/shared/ov/cls_442a1f6e36f1.h:8
+open	shared	src/shared/ov/cls_442a1f6e36f1.h:SHARED_FN:arg0	param	u16 *	P	1	1	mechanical	-	src/shared/ov/cls_442a1f6e36f1.h:8
+open	shared	src/shared/ov/cls_442a1f6e36f1.h:SHARED_FN:temp	field	s32 *	P	1	1	mechanical	-	src/shared/ov/cls_442a1f6e36f1.h:8
+open	shared	src/shared/ov/cls_8bc87e72d16f.h:SHARED_FN:arg0	param	s32 *	P	1	1	mechanical	-	src/shared/ov/cls_8bc87e72d16f.h:4
+open	shared	src/shared/ov/cls_966e4d16d3dc.h:SHARED_FN:a0	param	Unkstruct_801202A0 *	C	1	1	mechanical	-	src/shared/ov/cls_966e4d16d3dc.h:4
+open	shared	src/shared/ov/cls_96f6177d2023.h:SHARED_FN:a0	param	Unkstruct_801202A0 *	C	1	1	mechanical	-	src/shared/ov/cls_96f6177d2023.h:26
+open	shared	src/shared/ov/cls_b39d52db8642.h:SHARED_FN:a0	param	s32 *	P	1	1	judgment	-	src/shared/ov/cls_b39d52db8642.h:9
+open	shared	src/shared/ov/cls_d98486c8eb79.h:SHARED_FN:v1	field	s16 *	P	1	1	judgment	-	src/shared/ov/cls_d98486c8eb79.h:9
+open	shared	src/shared/ov/func_8017F8A8__c4911ca7.h:func_8017F8A8:param_1	param	u16 *	P	1	1	mechanical	-	src/shared/ov/func_8017F8A8__c4911ca7.h:6
+KEPT	shared	guess_g_PlayerModelPtr@shared/ov	global	u16 *	P	3	3	mechanical	WALL residual:REGALLOC attempt1:guess_g_PlayerModelPtr[0]->head members DIFF (5 of 205 instructions) attempt2:a typed pointer to each member DIFF (32 of 205 instructions)	src/shared/ov/func_80145CEC.h:19
+KEPT	shared	src/shared/ov/func_8017ED5C__d800c6d0.h:func_8017ED5C:e	global	s16 *	P	2	2	judgment	WALL residual:REGALLOC attempt1:e[idx * 2 + 1]: DIFF, addu operands swap attempt2:off = idx * 2, e[off + 1]: DIFF, addu operands swap	src/shared/ov/func_8017ED5C__d800c6d0.h:29
+KEPT	shared	&D_8011F738@shared/ov	global	s32 *	P	1	1	judgment	WALL residual:ADDRESS-FOLD attempt1:(&D_8011F738)[i] DIFF (6 of 26 instructions) attempt2:s32 *q = &D_8011F738, q[i] DIFF (6 of 26 instructions)	src/shared/ov/func_801719A4.h:10
+KEPT	shared	&D_8011F82A@shared/ov	global	Unkstruct_8011F82A *	C	1	1	mechanical	WALL residual:REGALLOC attempt1:D_8011F82A by name DIFF (33 of 168 instructions) attempt2:u16 *q = &D_8011F82A, *q DIFF (33 of 168 instructions) ; it is a member of guess_g_HudPlayerRecord, whose spelling relocates against that symbol (linked-only)	src/shared/ov/func_80176D94.h:22
+KEPT	shared	&D_8011F82E@shared/ov	global	Unkstruct_8011F82E *	C	1	1	mechanical	WALL residual:REGALLOC attempt1:D_8011F82E by name DIFF (33 of 168 instructions) attempt2:u16 *q = &D_8011F82E, *q DIFF (33 of 168 instructions) ; it is a member of guess_g_HudPlayerRecord, whose spelling relocates against that symbol (linked-only)	src/shared/ov/func_801770E0.h:22
+KEPT	shared	&D_8011F830@shared/ov	global	Unkstruct_8011F830 *	C	1	1	mechanical	WALL residual:SCHED-ALIAS attempt1:D_8011F830 by name DIFF (order only) attempt2:u16 *q = &D_8011F830, *q DIFF (order only) ; it is a member of guess_g_HudPlayerRecord, whose spelling relocates against that symbol (linked-only)	src/shared/ov/func_801770E0.h:17
+KEPT	shared	&guess_g_DoubleBufferIndex@shared/ov	global	u16 *	I	1	1	judgment	WALL residual:ADDRESS-FOLD attempt1:guess_g_FrontOrderingTables[guess_g_DoubleBufferIndex] DIFF attempt2:u16 *buffer = &guess_g_DoubleBufferIndex, set before the loop, in the for head and at three places in the body, DIFF each time	src/shared/ov/func_80140958.h:58
+KEPT	shared	&guess_g_DoubleBufferIndex@src/shared	global	u16 *	I	1	1	judgment	WALL residual:ADDRESS-FOLD attempt1:guess_g_DoubleBufferIndex by name DIFF attempt2:by name, tag linked as masked words DIFF attempt3:u16 *idx = &guess_g_DoubleBufferIndex DIFF attempt4:by name, GsOT_TAG member p DIFF (220 -> 189 words: the reads merge)	src/shared/engine_types.h:819
+KEPT	shared	&guess_g_HudShownHp@shared/ov	global	Unkstruct_8011F82C *	C	1	1	mechanical	WALL residual:SCHED-ALIAS attempt1:guess_g_HudShownHp by name DIFF (order only) attempt2:u16 *q = &guess_g_HudShownHp, *q DIFF (order only) ; it is a member of guess_g_HudPlayerRecord, whose spelling relocates against that symbol (linked-only)	src/shared/ov/func_80176D94.h:17
+KEPT	shared	&guess_g_MenuTransitionTimer@shared/ov	global	s32 *	P	1	1	judgment	WALL residual:ADDRESS-FOLD attempt1:guess_g_MenuPacketBases[(u16)guess_g_DoubleBufferIndex]: DIFF, one more word (T22.c83) attempt2:S115118 member arrB0 off the timer address or off p: DIFF (T22.c83)	src/shared/ov/func_8013EF88.h:12
+KEPT	shared	&guess_g_OpenMenuId@shared/ov	global	s32 *	X	1	1	mechanical	WALL residual:ADDRESS-FOLD attempt1:guess_g_OpenMenuId.unk58[i].f0 = step DIFF attempt2:E4 *slide = &guess_g_OpenMenuId.unk58[i] DIFF attempt3:Unkstruct_80115110 *menu = &guess_g_OpenMenuId, in and before the loop DIFF attempt4:E4 *slides = guess_g_OpenMenuId.unk58 before the loop DIFF	src/shared/ov/func_8013E958.h:24
+KEPT	shared	guess_g_PlayerModelPtr@shared/ov	global	s32 *	P	1	1	mechanical	WALL residual:REGALLOC attempt1:guess_g_PlayerModelPtr[0]->head members DIFF (5 of 205 instructions) attempt2:a typed pointer to each member DIFF (32 of 205 instructions)	src/shared/ov/func_80145CEC.h:17
+KEPT	shared	src/shared/ov/cls_58d4c216fa82.h:SHARED_FN:p2	field	RenderHead *	C	1	1	judgment	WALL residual:REGALLOC attempt1:RenderHead *p2 = a0->unk6C->unk20.h, p2->unk10 (T22.c77): DIFF attempt2:Unkstruct_801202A0 *p2, p2->unk20.h->unk10 (T22.c77; two locals DIFF too): DIFF	src/shared/ov/cls_58d4c216fa82.h:14
+KEPT	shared	src/shared/ov/cls_58d4c216fa82.h:SHARED_FN:p2	field	Unkstruct_801202A0 *	C	1	1	judgment	WALL residual:REGALLOC attempt1:RenderHead *p2 = a0->unk6C->unk20.h, p2->unk10 (T22.c77): DIFF attempt2:Unkstruct_801202A0 *p2, p2->unk20.h->unk10 (T22.c77; two locals DIFF too): DIFF	src/shared/ov/cls_58d4c216fa82.h:11
+KEPT	shared	src/shared/ov/func_801298F4.h:func_801298F4:base4C	field	u8 *	P	1	1	judgment	WALL residual:SCHED-ALIAS attempt1:u8 *base4C with an own local for f3A, base4C[6] DIFF (order only) attempt2:base4C as union { s32; u8 * }, base4C.p[6] DIFF (3 of 55 instructions)	src/shared/ov/func_801298F4.h:24
+KEPT	shared	src/shared/ov/func_80137DD4.h:func_80137DD4:ent	param	u8 *	P	1	1	mechanical	WALL residual:ADDRESS-FOLD attempt1:b = ent->unk1F.u, c = (s8)b DIFF attempt2:c = ent->unk1F.s DIFF attempt3:c = (s8)ent->unk1F.u DIFF (lb in place of lbu, sll, sra)	src/shared/ov/func_80137DD4.h:20
+KEPT	shared	src/shared/ov/func_80140D68.h:func_80140D68:idxp	global	u16 *	I	1	1	judgment	WALL residual:ADDRESS-FOLD attempt1:*idxp DIFF attempt2:guess_g_DoubleBufferIndex by name, no pointer DIFF attempt3:tag words masked through *idxp DIFF	src/shared/ov/func_80140D68.h:43
+REINTERP	shared	src/shared/ov/cls_981b4c9251c5.h:SHARED_FN:a0	param	u16 *	P	1	1	judgment	REINTERP the step counter at +0x2 of three parent records is read as one u16 view by this one body per binary: player Unkstruct_80126B58 (func_800CB324 a0, src/md_MAIN_019/md_MAIN_019.c:146), actor Unkstruct_801202A0 (func_800CB6E8 arg0, src/md_MAIN_026/md_MAIN_026.c:273), Ent_80164930_80164930 (func_800CB2E0 a0v, src/md_MAIN_015/md_MAIN_015.c:135,166); no common prefix record (S800D22E4 is 7 s32)	src/shared/ov/cls_981b4c9251c5.h:7
