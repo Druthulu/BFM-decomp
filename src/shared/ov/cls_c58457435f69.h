@@ -3,7 +3,7 @@ void SHARED_FN(Unkstruct_80126B58 *a0) {
     func_8014706C(a0);
     func_801553A8(a0);
     func_80155440(a0);
-    CAST_NONSTRUCT(s16, (u8 *)(CAST_SIGN(s32 *, (u8 *)a0, 0x20)), 0x10) = 0xC00;
+    a0->unk20.h->unk10.m.vx = 0xC00;
     guess_SetAnim(a0, 0x27);
     guess_SetTexAnim(a0, 0x1F);
     func_80171A1C(a0);

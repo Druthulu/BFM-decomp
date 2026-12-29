@@ -36,7 +36,7 @@ extern s32 func_800CB4EC(s32);
 extern void func_800CB76C(void *);
 extern void guess_RotTransSVWithMatrix(MATRIX *, SVECTOR *, SVECTOR *);
 extern Unkstruct_800B5BD8 *func_80146578(void);
-extern void *guess_AllocSpriteObject(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObject(void);
 extern s32 func_80146608(s32, s32, s32, s32, s16, s32, s32, s32, s32);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32, void *, s32, s32, s32, s32, s32);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *);

@@ -2960,7 +2960,7 @@ typedef struct Unkstruct_8017D0D0_2 {
     /* 0x0000 */ u8 pad0[0x1];
     /* 0x0001 */ u8 unk1;
     /* 0x0002 */ u16 unk2;
-    /* 0x0004 */ void *unk4; /* T20.c15: static data pointer of the kind-296 block */
+    /* 0x0004 */ s32 *unk4; /* T20.c15: static data pointer of the kind-296 block; model data for guess_InitModelObject (cls_efc4ec9f7e85.h) */
     /* 0x0008 */ void *unk8; /* sequence (func_8017CAB4.h:19; T22.c60) */
     /* 0x000c */ s32 unkC; /* func_8017CB68.h:12 */
 } Unkstruct_8017D0D0_2; /* size = 0x10; was 0x8, only pointed to (T22.c60) */

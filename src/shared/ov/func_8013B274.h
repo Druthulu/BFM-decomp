@@ -47,7 +47,7 @@ void func_8013B274(P_TAG *a0, s32 a1, DVECTOR *a2)
     }
     L.unk2 = D_800D45F6;
 
-    gte_ldv0((s32 *)&L); gte_rtv0tr();
+    gte_ldv0(&L); gte_rtv0tr();
     gte_stlvnl(&L.unk8);
 
     if (a2->vy > 0)
@@ -57,7 +57,7 @@ void func_8013B274(P_TAG *a0, s32 a1, DVECTOR *a2)
 
     L.unk0 = 9;
     L.unk2 = 9;
-    gte_ldv0((s32 *)&L); gte_rtv0();
+    gte_ldv0(&L); gte_rtv0();
     gte_stlvnl(&L.unk18);
 
     p->x0 = L.unk8;

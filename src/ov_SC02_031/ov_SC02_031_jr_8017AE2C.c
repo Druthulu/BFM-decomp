@@ -2254,7 +2254,7 @@ void func_80182CF4(s32 a0) {
     }
     if (CAST_SIGN(u16, a0, 0xFE) & 1 && guess_TickWaitTimer(a0) != 0) {
         func_8016F0AC();
-        CAST_NONSTRUCT(u16, func_8012E544(0x13B), 0xFC) = 1;
+        func_8012E544(0x13B)->unkFC.h = 1;
         CAST_SIGN(u16, a0, 0xFE) &= ~1;
         func_8002959C();
     }

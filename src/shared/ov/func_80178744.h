@@ -6,16 +6,16 @@ void func_80178744(Unkstruct_801202A0 *a0, s32 a1) {
     if (a0->unk6C != 0) {
         func_80178744(a0->unk6C, a1);
     }
-    v0 = (RenderHead *)a0->unk20.val;
+    v0 = a0->unk20.h;
     sv = a1;
     v0->unk18.w.unk1C.s = sv;
     v0->unk18.w.unk1A.s = sv;
     v0->unk18.w.unk18.s = sv;
     if (a1 == 0x1000) {
-        RenderHead *v1 = (RenderHead *)a0->unk20.val;
+        RenderHead *v1 = a0->unk20.h;
         v1->unk2C.u = v1->unk2C.u & 0xFFEF;
     } else {
-        RenderHead *v1 = (RenderHead *)a0->unk20.val;
+        RenderHead *v1 = a0->unk20.h;
         v1->unk2C.u = v1->unk2C.u | 0x10;
     }
 }

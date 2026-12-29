@@ -5,8 +5,8 @@ void SHARED_FN(Unkstruct_801202A0 *self)
     u16 scratch[4];
     Unkstruct_8011DB30 *obj;
 
-    SetRotMatrix((void *)(self->unk20.val + 0x54));
-    SetTransMatrix((void *)(self->unk20.val + 0x54));
+    SetRotMatrix(&self->unk20.m->unk54.workm);
+    SetTransMatrix(&self->unk20.m->unk54.workm);
 
     sv[1] = 0;
     sv[0] = 0;

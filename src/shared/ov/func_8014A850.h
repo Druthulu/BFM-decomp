@@ -1,7 +1,6 @@
 /* func_8014A850 — shared body (overlay slot 0x80128158, h_exact 962e53b5). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 func_8014A850(Unkstruct_80126B58 *param_1) {
-    s32 i;
     s32 cnt;
     s16 buf[3];   /* 0x18, 0x1A, 0x1C */
     s16 out[4];   /* 0x20 .. 0x27 (s2) */
@@ -10,9 +9,8 @@ s32 func_8014A850(Unkstruct_80126B58 *param_1) {
     s16 *po;
     cnt = 0;
     po = out;   /* anchors &out ($s2) materialization between cnt=0 and i=0 (scheduler LUID) */
-    i = 0;
     do {
-        Unkstruct_801202A0 *e = (Unkstruct_801202A0 *)((s32)&guess_g_ObjectTable + i);
+        Unkstruct_801202A0 *e = &guess_g_ObjectTable[cnt];
         if (e->unk0 != 0 && e->unk58 != 0 &&
             (e->unk5C.h.unk5C & 0x8000) != 0 && e->unkC1 == 7) {
             x = param_1->unk4.i.hi.u - e->unk4.i.hi.u;
@@ -34,7 +32,6 @@ s32 func_8014A850(Unkstruct_80126B58 *param_1) {
             }
         }
         cnt += 1;
-        i += 0x10C;
     } while ((u32)cnt < 0x60);
     return 0;
 }

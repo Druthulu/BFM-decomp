@@ -4,10 +4,10 @@
  * Confidence medium, xref chain: guess_ZeroMemory(sub, 0x38 or 0x84 by the sub's type halfword), then guess_ZeroMemory(a0, 0x10C); guess_SpawnActor reuses slots whose +0 is 0
  * Names ledger: config/names.tsv guess_FreeActor */
 void guess_FreeActor(Unkstruct_801202A0 *a0) {
-    u16 *p = (u16 *)a0->unk20.p;   /* 0x20/4 */
+    RenderHead *p = a0->unk20.h;   /* 0x20/4 */
     if (p) {
         s32 a1;
-        switch (*p) {
+        switch (p->unk0.u) {
         case 2:  a1 = 0x38; break;
         case 1:  a1 = 0x84; break;
         default: goto skip;

@@ -24,7 +24,7 @@ extern s32 VectorNormalSS(void *, void *);
 extern void RotTransSV(void *, void *, void *);
 extern s32 func_800CCBC0(void);
 extern void func_800CD314(void *);
-extern void *guess_AllocSpriteObject(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObject(void);
 extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32, void *, s32, s32);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *);
 extern void guess_PlaySoundUnlessSkipped(s32);

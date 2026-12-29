@@ -16,7 +16,7 @@ void guess_SetSegmentMatrixFacingCamera(Unkstruct_80126B58 *param_1, s16 *param_
     dir[0] = (u16)param_3[0] - (u16)param_2[0];
     dir[1] = (u16)param_3[1] - (u16)param_2[1];
     dir[2] = (u16)param_3[2] - (u16)param_2[2];
-    ApplyMatrixSV((void *)(param_1->unk20.val + 0x34), dir, dir);
+    ApplyMatrixSV(&param_1->unk20.m->unk34.coord, dir, dir);
     func_800D23D0(dir);
     RotMatrixYXZ(dir, param_4);
     pos[0] = guess_g_MainCameraAppliedViewPointX - mid[0];

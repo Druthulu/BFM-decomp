@@ -10,7 +10,6 @@ u32 func_801571C4(Unkstruct_80126B58 *a0, u16 a1, u16 a2, SVECTOR *a3, SVECTOR *
   u32 ret;
   u32 counter;
   u32 s4val;
-  s32 off;
   s32 r;
   ret = 0;
   ;
@@ -26,10 +25,9 @@ u32 func_801571C4(Unkstruct_80126B58 *a0, u16 a1, u16 a2, SVECTOR *a3, SVECTOR *
   counter = 0;
   s4val = a1;
   local_30 = a2 & 0x8000;
-  off = 0;
   do
   {
-    Unkstruct_801202A0 *e = (Unkstruct_801202A0 *)((u8 *)guess_g_ObjectTable + off);
+    Unkstruct_801202A0 *e = &guess_g_ObjectTable[counter];
     s32 a1v;
     if (((((((e->unk0) != 0) && ((a1v = e->unk58) != 0)) && ((e->unk5C.w.w5C & 0x8100) == 0x8000)) && ((e->unk5C.h.unk5E) != 10)) && (((a9 & 0x80) != 0) || ((e->unk5C.h.unk5E) != s4val))) && ((s4val != 0xd) || (((e->unk5C.h.unk5C) & 0x2000) != 0)))
     {
@@ -67,7 +65,6 @@ u32 func_801571C4(Unkstruct_80126B58 *a0, u16 a1, u16 a2, SVECTOR *a3, SVECTOR *
       }
     }
     counter += 1;
-    off += 0x10c;
   }
   while (counter < 0x60);
   return ret;

@@ -3,6 +3,6 @@
 /* guess_AllocSpriteObject: returns a free 0x38-byte record of guess_g_RenderWork (slots 0x16-0x3D), or 0
  * Confidence low, xref chain: func_8001D074(0x16, 0x3E): first 0x38-byte record at guess_g_RenderWork + 0x65A8 + i * 0x38 whose u16 at +0 is 0
  * Names ledger: config/names.tsv guess_AllocSpriteObject */
-void *guess_AllocSpriteObject(void) {
-    return (void *)func_8001D074(0x16, 0x3E);
+Unkstruct_800B5BD8 *guess_AllocSpriteObject(void) {
+    return func_8001D074(0x16, 0x3E);
 }

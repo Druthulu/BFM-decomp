@@ -4,7 +4,7 @@
  * Confidence medium, xref chain: the same three library calls as guess_RotTransSVWithMatrix, with the matrix at +0x34 of the struct a0+0x20 points to
  * Names ledger: config/names.tsv guess_RotTransSVWithObjMatrix */
 void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, SVECTOR *a1, SVECTOR *a2) {
-    s32 *p = (s32 *)(a0->unk20.val + 0x34);
+    MATRIX *p = &a0->unk20.m->unk34.coord;
     s32 buf[2];
     SetRotMatrix(p);
     SetTransMatrix(p);

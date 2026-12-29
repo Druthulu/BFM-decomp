@@ -8,7 +8,7 @@ void SHARED_FN(s32 a0, s32 a1, s32 a2) {
     s1 = a0;
     s0 = a2;
     shift_temp = ((a1 << 16) >> 16);
-    v1 = (Unkstruct_801202A0 *)func_8012E57C(0x61, shift_temp);
+    v1 = func_8012E57C(0x61, shift_temp);
     if (v1 == 0) {
         return;
     }

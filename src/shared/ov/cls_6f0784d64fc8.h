@@ -2,7 +2,7 @@
 void SHARED_FN(Unkstruct_801202A0 *a0) {
     Unkstruct_8001C9D0 *v0;
 
-    v0 = (Unkstruct_8001C9D0 *)(CAST_SIGN(s32 *, (u8 *)a0, 0x20));
+    v0 = a0->unk20.m;
     v0->head.unk18.m.vz = 0;
     v0->head.unk18.w.unk1A.u = 0;
     v0->head.unk18.w.unk18.u = 0;

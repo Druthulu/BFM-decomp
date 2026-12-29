@@ -6,7 +6,7 @@ void func_80142608(Unkstruct_801202A0 *param_1)
     if (param_1->unk70 != 0) {
         iVar1 = guess_AllocModelObject();
     } else {
-        iVar1 = (Unkstruct_8001C9D0 *)func_8012C1DC(param_1->unk64);
+        iVar1 = func_8012C1DC(param_1->unk64);
     }
     param_1->unk20.m = iVar1;
     if (iVar1 != 0) {

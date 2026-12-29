@@ -30,7 +30,7 @@ extern void guess_StartPairSequence(RenderHead *, PairSeqCur_80128D60 *, PairSeq
 extern s32 guess_StepPairSequence(RenderHead *, PairSeqCur_80128D60 *);
 extern s32 func_8012E778(Unkstruct_801202A0 *, s32);
 extern Unkstruct_8001C9D0 *func_8014659C(void);
-extern void *guess_AllocSpriteObject(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObject(void);
 extern s32 guess_SpawnObject(s32, void *, s32, s32, s32, s32, s32, s32);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32, void *, s32, s32, s32, s32, s32);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *);

@@ -7,7 +7,7 @@ s32 func_80163764(Ent_80164930_80164930 *a0)
     Unkstruct_80126B58 *loaded_value;
     counter = 0;
     ptr = guess_g_ObjectTable;
-    loaded_value = (Unkstruct_80126B58 *)a0->unk4C.val;
+    loaded_value = a0->unk4C.p;
     while (1) {
         if (ptr->unk0 != 0) {
             if ((ptr->unk5C.h.unk5C & 0x100) != 0) {

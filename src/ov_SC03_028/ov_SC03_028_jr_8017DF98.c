@@ -498,7 +498,7 @@ void func_8017FDC0(s32 param_1) {
     s16 buf[3];
     s32 var;
 
-    guess_CopyVec3HighHalves(func_8012E544(0x82) + 4, (s32 *)buf);
+    guess_CopyVec3HighHalves(&func_8012E544(0x82)->unk4, (s32 *)buf);
 
     var = CAST_SIGN(u16, param_1, 0x1A) - 5;
     var &= 0xFFF;
@@ -546,7 +546,7 @@ void func_8017FE18(s32 param_1) {
 
     *(SVECTOR *)buf = guess_g_CameraFollowPos;
 
-    guess_CopyVec3HighHalves(func_8012E544(0x82) + 4, sp18);
+    guess_CopyVec3HighHalves(&func_8012E544(0x82)->unk4, sp18);
 
     var = func_80012F74(CAST_WIDTH(s16, param_1, 0x10), (s16)(((s32 (*)(s32 *, s32 *))func_80013294)((s32 *)buf, sp18) + 900), 10, 1);
     ((Unkstruct_80126948 *)param_1)->unk14.v0.unk14 = (s16)var;

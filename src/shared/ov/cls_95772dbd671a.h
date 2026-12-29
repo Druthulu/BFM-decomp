@@ -6,7 +6,7 @@ void SHARED_FN(Unkstruct_8011DB30 *param_1) {
     u8 b;
     u16 h;
 
-    q = (Unkstruct_800B5BD8 *)param_1->unk20.val;
+    q = param_1->unk20.spr;
 
     a = q->head.unk24.b.unk24.u - 0x20;
     q->head.unk24.b.unk24.u = a;

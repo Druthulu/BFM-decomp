@@ -2,8 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8018B7FC(Unkstruct_801202A0 *a0) {
     s32 v0;
-    v0 = func_8012E57C(0x61, 0x8);
-    { s32 *q = &a0->unkCC.val; *q = v0; }
+    { Unkstruct_801202A0 **q = &a0->unkCC.a; *q = func_8012E57C(0x61, 0x8); }
     if (D_80078EBA == 3) {
         v0 = 0;
     } else {

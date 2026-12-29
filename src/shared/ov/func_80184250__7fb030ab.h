@@ -3,7 +3,7 @@
 void func_80184250(Unkstruct_801202A0 *a0) {
     Unkstruct_800B5BD8 *s1; Unkstruct_800B5BD8 *s12;
     void *s0;
-    s1 = (void *)((s32 (*)(s32, s32))func_8001D074)(0x3E, 0x7D);
+    s1 = func_8001D074(0x3E, 0x7D);
     a0->unkCC.s = s1;
     if (s1 != 0) {
         s0 = &D_8018EFF4;
@@ -11,7 +11,7 @@ void func_80184250(Unkstruct_801202A0 *a0) {
         guess_InitObjectKind6(s1, s0);
         s1->head.unk4.u = s1->head.unk4.u | 0x50000040;
     }
-    s12 = (void *)((s32 (*)(s32, s32))func_8001D074)(0x3E, 0x7D);
+    s12 = func_8001D074(0x3E, 0x7D);
     a0->unkD0.s = s12;
     if (s12 != 0) {
         s0 = &D_8018EFF4;

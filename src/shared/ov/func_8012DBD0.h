@@ -14,7 +14,7 @@ s32 func_8012DBD0(Unkstruct_801202A0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     param_2 = arg1;
     param_3 = arg2;
     param_4 = arg3;
-    iVar1 = (Unkstruct_801202A0 *)func_8012DE2C(param_1);
+    iVar1 = func_8012DE2C(param_1);
     if (iVar1 == 0) {
         return 0;
     }
@@ -86,7 +86,7 @@ LAB_8012dcf8:
                 }
             }
         }
-        iVar1 = (Unkstruct_801202A0 *)func_8012DDA4();
+        iVar1 = func_8012DDA4();
     } while (iVar1 != 0);
     return 0;
 }

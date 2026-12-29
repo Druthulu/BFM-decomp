@@ -12,8 +12,8 @@ void func_80163C2C(Ent_80164930_80164930 *param_1) {
     Unkstruct_801202A0 *obj;
     u16 tmp;
     s32 flags;
-    iVar4 = (Unkstruct_80126B58 *)param_1->unk4C.val;
-    iVar3 = (Unkstruct_8001C9D0 *)param_1->unk20.val;
+    iVar4 = param_1->unk4C.p;
+    iVar3 = param_1->unk20.p;
     ((void (*)(void))func_80164530)();
     iVar3->head.unk10.m.vz = (param_1->unk20.h->unk10.m.vz + 0x71) & 0xfff;
     func_80013F3C(&buf);

@@ -7,7 +7,7 @@ s32 func_8014A2E4(s32 a0) {
     a0v = a0;
     i = 0;
     do {
-        p = (Unkstruct_801202A0 *)((u8 *)(guess_g_ObjectTable) + i * 0x10c);
+        p = &guess_g_ObjectTable[i];
         if (p->unk0 != 0
             && (p->unk5C.h.unk5C & 0x8000)
             && p->unkAA != 0

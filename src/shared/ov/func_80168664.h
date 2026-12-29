@@ -13,7 +13,7 @@ void func_80168664(Unkstruct_8011D030 *arg0) {
     arg0->unk38.mat = D_800AE620;
     blk = &arg0->unk38.mat;
     RotMatrixX(0x400, blk);
-    func_80048EAC((void *)(iVar3->unk20.val + 0x34), blk);
+    func_80048EAC(&iVar3->unk20.p->unk34.coord, blk);
     func_801670E4(arg0, -6, -0x44, -0x18);
     arg0->unk2.s = arg0->unk2.s + 1;
 }

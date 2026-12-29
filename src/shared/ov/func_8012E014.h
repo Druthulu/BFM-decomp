@@ -1,6 +1,6 @@
 /* func_8012E014 — shared body (overlay slot 0x80128158, h_exact 18eeac9e). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void func_8012F1A4(s32 *a0, s32 a1, s32 *a2);
+extern void func_8012F1A4(MATRIX *a0, s32 a1, s32 *a2);
 void func_8012E014(Unkstruct_801202A0 *a0) {
     /* plain s32 objects: each access stays a direct `lw/sw sym` MEM. The `*(s32 *)&D_80126B5C` cast-at-use form makes
      * gcc force_reg the constant address (memory_address(), explow.c) -> 3 CSE'd `la` pseudos pinned in
@@ -16,7 +16,7 @@ void func_8012E014(Unkstruct_801202A0 *a0) {
     in[0] = D_80126B5C;
     in[1] = gVecY;
     in[2] = gVecZ;
-    func_8012F0BC((s32 *)(a0->unk20.val + 0x34), in, tmp);
+    func_8012F0BC(&a0->unk20.m->unk34.coord, in, tmp);
     v = a0->unk20.m;
     if (v != 0) {
         RotMatrixZYX(&v->head.unk10.m, &v->unk34.coord);
@@ -32,7 +32,7 @@ void func_8012E014(Unkstruct_801202A0 *a0) {
         w->head.unk2C.u |= 1;
         w->unk34.f.unk50 = t;
     }
-    func_8012F1A4((s32 *)(a0->unk20.val + 0x34), (s32)tmp, out);
+    func_8012F1A4(&a0->unk20.m->unk34.coord, (s32)tmp, out);
     D_80126B5C = out[0];
     gVecY = out[1];
     gVecZ = out[2];

@@ -2,12 +2,12 @@
 void SHARED_FN() {
     Unkstruct_801202A0 *v1;
 
-    v1 = (Unkstruct_801202A0 *)func_8012E544(0x19C);
+    v1 = func_8012E544(0x19C);
     if (v1 != 0) {
         v1->unkFC.h = 0;
     }
 
-    v1 = (Unkstruct_801202A0 *)func_8012E544(0x29A);
+    v1 = func_8012E544(0x29A);
     if (v1 != 0) {
         v1->unk4.i.hi.s = -0x180;
         v1->unk8.i.hi.s = -0x380;

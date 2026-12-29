@@ -7,7 +7,7 @@ extern Unkstruct_801202A0 aGObjectTable[] __asm__("guess_g_ObjectTable"); // Nam
 Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, Unkstruct_801202A0 *a1) {
     Unkstruct_801202A0 *p;
     Unkstruct_801202A0 *end;
-    s32 v0;
+    Unkstruct_801202A0 *v0;
     struct S8012C658 *q;
     s16 sp[10];
     if (a1 != 0 && a1->unk0 != 0) {

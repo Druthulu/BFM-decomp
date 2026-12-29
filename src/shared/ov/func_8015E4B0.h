@@ -6,7 +6,7 @@ void func_8015E4B0(Unkstruct_80126B58 *param_1)
     s32 local_10;
 
     psVar1 = param_1->unk18C;
-    if ((psVar1 != (u16 *)0) && (psVar1->unk0 != 0)) {
+    if ((psVar1 != NULL) && (psVar1->unk0 != 0)) {
         v[0] = engData_8018156C + psVar1->unk78->unkC.u;
         v[1] = engData_8018156E + psVar1->unk78->unkE.s * 2;
         v[2] = engData_80181570 + psVar1->unk78->unk10.u;

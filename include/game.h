@@ -1696,7 +1696,7 @@ extern void func_8001CF00(Unkstruct_800B5BD8 *);
 extern void func_8001CF30(s32 *);
 extern void func_8001CF48(Unkstruct_800B5BD8 *);
 extern void *func_8001CFDC(s32, s32);
-extern s32 func_8001D074(s32, s32);
+extern Unkstruct_800B5BD8 *func_8001D074(s32, s32);
 extern void func_8001D0E8(Unkstruct_8001C9D0 *, s32, s32);
 extern void func_8001D130(u32 *, s32);
 extern s32 func_8001D150(s32 *, s32);

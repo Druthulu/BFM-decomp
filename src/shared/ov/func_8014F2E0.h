@@ -4,11 +4,11 @@ s32 func_8014F2E0(Unkstruct_80126B58 *arg0, SVECTOR *arg1, SVECTOR *arg2)
 {
     s32 ret = 0;
     Unkstruct_801202A0 *s;
-    for (s = guess_g_ObjectTable; (s32)s < guess_g_ObjectTable + 0x60; s += 1) {
+    for (s = guess_g_ObjectTable; s < guess_g_ObjectTable + 0x60; s += 1) {
         if (s->unk0 != 0 &&
             s->unk58 != 0 &&
-            (s16 *)s != (s16 *)arg0->unk178 &&
-            (s16 *)s != (s16 *)arg0->unk174 &&
+            s != arg0->unk178 &&
+            s != arg0->unk174 &&
             (s->unk5C.w.w5C & 0x1800) != 0) {
             guess_g_BoxHitFlags = 0;
             if (func_80135A4C(s->unk20.m,

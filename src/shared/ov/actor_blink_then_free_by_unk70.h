@@ -1,11 +1,11 @@
 /* the actor blinks until its wait timer ends, then it is freed the way the high byte of +0x70 says. The including site defines SHARED_FN. */
 void SHARED_FN(Unkstruct_801202A0 *param_1) {
-    s32 *p;
+    RenderHead *p;
     s32 mask;
 
     mask = 0x80000000;
-    p = (s32 *)param_1->unk20.p;
-    p[1] ^= mask;
+    p = param_1->unk20.h;
+    p->unk4.s ^= mask;
     if (guess_TickWaitTimer(param_1) == 0) {
         return;
     }

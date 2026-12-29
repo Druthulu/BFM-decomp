@@ -2307,7 +2307,7 @@ void func_80183080(s32 arg0) {
         func_801746DC();
         ((Unkstruct_801202A0 *)arg0)->unk2 = 6;
         guess_ShowObjectModel((u8 *)arg0);
-        CAST_NONSTRUCT(u16, func_8012E57C(0xB0, 0x881), 0xFC) = 1;
+        func_8012E57C(0xB0, 0x881)->unkFC.h = 1;
         func_80184918(arg0, 0x26);
     }
 }

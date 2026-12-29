@@ -5,7 +5,6 @@ s32 func_8014A048(Unkstruct_80126B58 *param_1) {
     SVECTOR out;
     SVECTOR in;
     Unkstruct_801202A0 *s0;
-    s32 s2;
     u32 s3;
     if ((param_1->unk44.u & 0x400) != 0) {
         return 0;
@@ -26,9 +25,8 @@ s32 func_8014A048(Unkstruct_80126B58 *param_1) {
     in.vz = -0x20;
     guess_RotTransSVWithMatrix(param_1->unk20.val + 0x34, &in, &out);
     s3 = 0;
-    s2 = 0;
     while (1) {
-        s0 = (Unkstruct_801202A0 *)((s32)guess_g_ObjectTable + s2);
+        s0 = &guess_g_ObjectTable[s3];
         if ((s0->unk0 != 0) &&
             (s0->unk58 != 0) &&
             (s0->unkAA == 0) &&
@@ -38,7 +36,6 @@ s32 func_8014A048(Unkstruct_80126B58 *param_1) {
             break;
         }
         s3++;
-        s2 += 0x10C;
         if (s3 >= 0x60) {
             return 0;
         }

@@ -5,8 +5,8 @@ s32 SHARED_FN(Unkstruct_801202A0 *param_1) {
     RenderHead *p;
     u16 val;
 
-    if (func_8012D624(param_1, (CAST_SIGN(s16, CAST_NONSTRUCT(s32, (u8 *)param_1, 0x20), 0x18) * 3) >> 9, 0x21) == 1) {
-        p = (RenderHead *)CAST_NONSTRUCT(s32, (u8 *)param_1, 0x20);
+    if (func_8012D624(param_1, (param_1->unk20.h->unk18.w.unk18.s * 3) >> 9, 0x21) == 1) {
+        p = param_1->unk20.h;
         val = p->unk10.m.vy;
         D_80126B96 = 0x4002;
         D_80126B9A = val;

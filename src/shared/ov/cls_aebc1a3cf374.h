@@ -3,7 +3,7 @@
 /* $v0 at exit: result of guess_RequestSound; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x2C, ov_SC02_027 objdump */
 s32 SHARED_FN(Unkstruct_801202A0 *arg0)
 {
-    CAST_WIDTH(s32, (char *)arg0, 0x10) = 0x18000;
+    arg0->unk10.val = 0x18000;
     func_8012AD44(arg0, 2);
     guess_RequestSound(0x675, 0);
 }

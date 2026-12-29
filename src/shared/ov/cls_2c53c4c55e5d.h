@@ -3,7 +3,7 @@ void SHARED_FN(Unkstruct_80126B58 *a0)
 {
     if (func_8014C088(a0, 0x16) == 0)
     {
-        CAST_SIGN(s32, (u8 *)a0, 0x44) &= ~0x20000;
+        a0->unk44.s &= ~0x20000;
         func_8014B5C4(a0, func_8014CB58() & 0xFF, 0x80);
         func_80171990(a0);
     }

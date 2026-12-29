@@ -6,7 +6,7 @@ void func_8017D428(Unkstruct_8011D030 *param_1)
   Unkstruct_80126B58 *s1;
   u16 *ptr;
   v0 = param_1->unk1C.s;
-  s1 = (Unkstruct_80126B58 *)(param_1->unk34.val);
+  s1 = param_1->unk34.pl;
   param_1->unk1C.s = v0 + 1;
   if (v0 < 0x20) {
     ptr = &param_1->unk24.w.unk2A.u;

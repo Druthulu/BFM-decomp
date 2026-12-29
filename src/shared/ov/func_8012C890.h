@@ -1,5 +1,5 @@
 /* func_8012C890: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
-s32 func_8012C890(struct S8012C658 *a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2) {
+Unkstruct_801202A0 *func_8012C890(struct S8012C658 *a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2) {
     struct S8012C658 *src = a0;
     Unkstruct_801202A0 *dst = a1;
     u16 *d;
@@ -70,7 +70,7 @@ s32 func_8012C890(struct S8012C658 *a0, Unkstruct_801202A0 *a1, Unkstruct_801202
     if (dst->unk64 == 0) {
         RenderHead *o = dst->unk20.h;
         if (o == 0) {
-            return (s32)dst;
+            return dst;
         }
         if (o->unk0.u == 1) {
             s16 c = src->unkC.s;
@@ -84,5 +84,5 @@ s32 func_8012C890(struct S8012C658 *a0, Unkstruct_801202A0 *a1, Unkstruct_801202
         dst->unk20.h->unk8.w.unkA.u = dst->unk8.i.hi.u + dst->unk50.w.unk52;
         dst->unk20.h->unk8.w.unkC.u = dst->unkC.i.hi.u + dst->unk50.w.unk54;
     }
-    return (s32)dst;
+    return dst;
 }

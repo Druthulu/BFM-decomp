@@ -16,7 +16,7 @@ s32 func_8012E778(Unkstruct_801202A0 *param_1, int param_2)
     gte_SetTransMatrix(r0);
     gte_ldlv0(&sp.in);
     gte_rtps();
-    gte_stsxy((long *)&sp.sxy);
+    gte_stsxy(&sp.sxy);
     iVarX = sp.sxy.vx;
     iVar3 = (short)param_2;
     if (iVarX >= 0) {

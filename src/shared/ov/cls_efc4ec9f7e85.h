@@ -2,16 +2,16 @@
  * exemplar src/shared/ov/func_8017CAB4.h · rank 1/3 by (casts of every form + !FAKE markers + pins, lowest address): casts 0, markers 0 */
 void SHARED_FN(Unkstruct_801202A0 *a0) {
     s32 v0;
-    s32 *s0_ptr;
+    Unkstruct_8017D0D0_2 *s0_ptr;
     u16 sp[8];
-    s0_ptr = (s32 *)a0->unkDC.p;
+    s0_ptr = a0->unkDC.k;
     v0 = guess_AllocModelObject();
     a0->unk20.val = v0;
     if (v0 == 0) {
         return;
     }
-    guess_InitModelObject(v0, s0_ptr[1]);
-    guess_StartActorSequence(a0, (void *)s0_ptr[2]);
+    guess_InitModelObject(v0, s0_ptr->unk4);
+    guess_StartActorSequence(a0, s0_ptr->unk8);
     a0->unk5C.h.unk5C = 0;
     a0->unk58 = 0;
     sp[0] = a0->unk4.i.hi.u;

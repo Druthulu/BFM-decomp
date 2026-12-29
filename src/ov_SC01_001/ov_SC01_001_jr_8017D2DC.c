@@ -2544,7 +2544,7 @@ void func_801817BC(int param_1)
 /* §200 alias: this TU spells func_8001D074 `void (s32,s32)` (lines 119/124), but the target
    stores its $v0 into D_801EDA24 — the fleet's 5 rivals declare it s32.  Bind our own
    identifier to the same link name so the TU's spelling stays untouched. */
-extern s32 aF8001D074(s32, s32) __asm__("func_8001D074");
+extern Unkstruct_800B5BD8 *aF8001D074(s32, s32) __asm__("func_8001D074");
 
 s32 func_8018183C(void) {
     switch (D_801ED9B8) {
@@ -2964,7 +2964,7 @@ void func_80182238(void) {
 /* §200 alias: this TU spells func_8001D074 `void (s32,s32)` (lines 119/124), but the target
    stores its $v0 into the slot pointer.  Bind our own identifier to the same link name so the
    TU's spelling stays untouched (same trick already used for func_8018183C at line 5156). */
-extern s32 aF8001D074(s32, s32) __asm__("func_8001D074");
+extern Unkstruct_800B5BD8 *aF8001D074(s32, s32) __asm__("func_8001D074");
 
 extern u8 D_801F2A44[];
 extern u8 D_801F2A48[];
@@ -3102,7 +3102,7 @@ extern u32 aD801F2A44[][19] __asm__("D_801F2A44");
 extern u32 aD801F2A48[][19] __asm__("D_801F2A48");
 extern u32 aD801F2A4C[][19] __asm__("D_801F2A4C");
 extern u8  aD801F2A50[][76] __asm__("D_801F2A50");
-extern s32 aF8001D074(s32, s32) __asm__("func_8001D074");
+extern Unkstruct_800B5BD8 *aF8001D074(s32, s32) __asm__("func_8001D074");
 
 void func_801824EC(s32 arg0) {
     s32 i;

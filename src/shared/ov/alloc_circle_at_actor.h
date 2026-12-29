@@ -4,7 +4,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     u8 *p;
     s16 pos[8];
 
-    spr = (Unkstruct_800B5BD8 *)func_8001D074(0x7E, 0x100);
+    spr = func_8001D074(0x7E, 0x100);
     if (spr == NULL) {
         return;
     }

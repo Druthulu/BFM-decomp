@@ -39,13 +39,13 @@ void SHARED_FN(Unkstruct_801202A0 *p)
     gte_SetRotMatrix(r0);
     gte_ldclmv(p->unk20.val + 0x34);
     gte_rtir();
-    gte_stclmv((s16 *)&mat);
+    gte_stclmv(&mat.m[0][0]);
     gte_ldclmv(p->unk20.val + 0x36);
     gte_rtir();
-    gte_stclmv((s16 *)&mat + 1);
+    gte_stclmv(&mat.m[0][1]);
     gte_ldclmv(p->unk20.val + 0x38);
     gte_rtir();
-    gte_stclmv((s16 *)&mat + 2);
+    gte_stclmv(&mat.m[0][2]);
     gte_SetTransMatrix(r0);
     gte_ldlv0(p->unk20.val + 0x48);
     gte_rtv0tr();

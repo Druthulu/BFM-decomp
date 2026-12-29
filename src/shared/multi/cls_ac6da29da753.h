@@ -6,7 +6,7 @@ int SHARED_FN(SVECTOR *pos, Blk16_956C *a1, int a2)
 {
     Unkstruct_8011DB30 *v1;
 
-    v1 = (Unkstruct_8011DB30 *)(func_801290DC(0x55, (u8 *)pos));
+    v1 = func_801290DC(0x55, pos);
 
     if (v1 != 0) {
         v1->unk1C.s = pos->pad;

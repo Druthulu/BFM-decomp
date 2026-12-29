@@ -3088,7 +3088,7 @@ void func_801826A4(void *a0) {
  *   ApplyMatrixSV  TU:170   `extern void ApplyMatrixSV(void*,void*,void*);`   <- AGREES verbatim
  *   guess_RotTransSVWithMatrix  TU:330   `extern void guess_RotTransSVWithMatrix(s32,s32,s32);`         <- AGREES verbatim
  *   func_8012EC04  TU:6369  `extern void func_8012EC04(s32,s32,s32*);`        <- AGREES verbatim
- *   func_8012C51C  TU:6410  `extern s32 func_8012C51C(void*,s32);`            <- AGREES verbatim
+ *   func_8012C51C  TU:6410  `extern Unkstruct_801202A0 *func_8012C51C(void*,s32);`            <- AGREES verbatim
  *   guess_FreeActor  TU:5092  `extern void guess_FreeActor(void *a0);`            <- AGREES verbatim
  *   guess_StartActorSequence  TU:4738  `extern void guess_StartActorSequence(s32 a0, void *a1);`    <- AGREES verbatim
  *   func_80182F20  TU:5438  `extern s32 func_80182F20(s32 a0);`               <- AGREES verbatim

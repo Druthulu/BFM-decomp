@@ -6,10 +6,10 @@
  * Names ledger: config/names.tsv guess_FreeSmallObject */
 s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0) {
     Unkstruct_8011D030 *s0 = a0;
-    u16 *p = (u16 *)s0->unk20.p;
+    RenderHead *p = s0->unk20.h;
     if (p != 0) {
         s32 a1;
-        if (*p == 1) {
+        if (p->unk0.u == 1) {
             a1 = 0x84;
         } else {
             a1 = 0x38;

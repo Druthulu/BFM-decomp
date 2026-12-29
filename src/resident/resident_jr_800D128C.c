@@ -910,7 +910,7 @@ void func_800D20C0(SVECTOR *arg0, SVECTOR *arg1, s16 arg2) {
  *   in the jal's delay slot in asm -> write the store AFTER the call.
  */
 
-extern void *func_801465C0(void) __asm__("func_801465C0");  /* the slot overlay's guess_AllocSpriteObject; resident keeps the placeholder (T9 B1: symbols.resident.txt is stacked by every overlay) */
+extern Unkstruct_800B5BD8 *func_801465C0(void) __asm__("func_801465C0");  /* the slot overlay's guess_AllocSpriteObject; resident keeps the placeholder (T9 B1: symbols.resident.txt is stacked by every overlay) */
 
 Unkstruct_800B5BD8 *func_800D21C4(void *arg0, s32 arg1, s32 arg2) {
     Unkstruct_800B5BD8 *s0 = (Unkstruct_800B5BD8 *)KR_AS(void *, func_801465C0)(arg0);
@@ -935,7 +935,7 @@ Unkstruct_800B5BD8 *func_800D21C4(void *arg0, s32 arg1, s32 arg2) {
 // Arg note: a0 for func_8001CB6C is the alloc result (asm `addu a0,s0,zero` in the
 // bnez delay slot) — i.e. p is its first argument.
 
-extern void *func_801465C0(void) __asm__("func_801465C0");  /* the slot overlay's guess_AllocSpriteObject; resident keeps the placeholder (T9 B1: symbols.resident.txt is stacked by every overlay) */
+extern Unkstruct_800B5BD8 *func_801465C0(void) __asm__("func_801465C0");  /* the slot overlay's guess_AllocSpriteObject; resident keeps the placeholder (T9 B1: symbols.resident.txt is stacked by every overlay) */
 
 Unkstruct_800B5BD8 *func_800D222C(void *arg0, s32 arg1, s32 arg2) {
     Unkstruct_800B5BD8 *p = KR_AS(void *, func_801465C0)(arg0);
@@ -950,7 +950,7 @@ Unkstruct_800B5BD8 *func_800D222C(void *arg0, s32 arg1, s32 arg2) {
 // MATCHED form: structure as `if (p) { call; return p; } return 0;` so gcc emits
 // `bnez s0,.L22C0` with the `return 0` (v0=0) in the j delay slot of the false path,
 // and the call arm inlined after (a1=s1 in the jal delay, v0=s0 the return move).
-extern void *func_801465C0(void) __asm__("func_801465C0");  /* the slot overlay's guess_AllocSpriteObject; resident keeps the placeholder (T9 B1: symbols.resident.txt is stacked by every overlay) */
+extern Unkstruct_800B5BD8 *func_801465C0(void) __asm__("func_801465C0");  /* the slot overlay's guess_AllocSpriteObject; resident keeps the placeholder (T9 B1: symbols.resident.txt is stacked by every overlay) */
 
 void *func_800D2294(void *arg0, void *arg1) {
     void *p = KR_AS(void *, func_801465C0)(arg0);

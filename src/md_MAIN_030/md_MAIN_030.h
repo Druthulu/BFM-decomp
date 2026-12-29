@@ -26,7 +26,7 @@ extern void func_800CB158(Unkstruct_8011D030 *);
 extern void guess_StartPairSequence(void *, PairSeqCur_80128D60 *, PairSeqEnt_80128EA8 *);
 extern s32 guess_StepPairSequence(RenderHead *, PairSeqCur_80128D60 *);
 extern void guess_RotTransSVWithMatrix(MATRIX *, SVECTOR *, SVECTOR *);
-extern void *guess_AllocSpriteObject(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObject(void);
 extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32, void *, s32, s32);
 extern s32 func_80146AB4(s32, void *, s32, s32, s32, s32, s32);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *);

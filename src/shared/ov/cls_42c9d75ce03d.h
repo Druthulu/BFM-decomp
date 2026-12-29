@@ -3,5 +3,5 @@
  * rank 2 src/shared/ov/func_8018BDA4.h rejected by type_census --check */
     void SHARED_FN(Unkstruct_801202A0 *a0) {
         a0->unk2 = 1;
-        a0->unkCC.val = func_8012E57C(0x61, 0xA);
+        a0->unkCC.a = func_8012E57C(0x61, 0xA);
     }

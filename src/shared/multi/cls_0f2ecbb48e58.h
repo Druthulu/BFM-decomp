@@ -2,7 +2,7 @@
 void SHARED_FN(Unkstruct_801202A0 *arg0) {
     void *temp_a0;
 
-    temp_a0 = CAST_SIGN(void *, (char *)arg0, 0xCC);
+    temp_a0 = arg0->unkCC.p;
     if (temp_a0 != NULL) {
         guess_ZeroMemory(temp_a0, 0x38);
     }

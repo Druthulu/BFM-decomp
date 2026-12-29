@@ -13,7 +13,7 @@ s32 func_80171D78(Unkstruct_80126B58 *a0, SVECTOR *a1)
     ang = ratan2(a1->vx - a0->unk4.i.hi.s,
                  a1->vz - a0->unkC.i.hi.s);
     ang = (ang + 0x800) & 0xFFF;
-    p = (RenderHead *)a0->unk20.val;
+    p = a0->unk20.h;
     p->unk10.m.vy = ang;
     func_80171EC8(a0);
     return 0;

@@ -28,7 +28,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         a0->unk20.m->head.unk4.s |= 0x40000000;
         a0->unkAE = -3;
     }
-    spr = (Unkstruct_800B5BD8 *)func_8001D074(0x7E, 0x100);
+    spr = func_8001D074(0x7E, 0x100);
     if (spr == NULL) {
         return;
     }

@@ -6,10 +6,10 @@ void func_80160C28(Unkstruct_80126B58 *arg0)
     RenderHead *q;
     if (func_80161208(arg0) == 0) {
         arg0->unk238.val += 0x1c000;
-        p = (RenderHead *)arg0->unk20.val;
+        p = arg0->unk20.h;
         p->unk10.m.vx =
             (p->unk10.m.vx - arg0->unk238.i.hi) & 0xfff;
-        q = (RenderHead *)arg0->unk20.val;
+        q = arg0->unk20.h;
         if (q->unk10.m.vx < 0xc00) {
             q->unk10.m.vx = 0xc00;
             arg0->unkB8.u = 1;

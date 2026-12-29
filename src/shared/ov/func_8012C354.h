@@ -5,7 +5,7 @@
  * Names ledger: config/names.tsv guess_InitActorModel */
 s32 guess_InitActorModel(Unkstruct_801202A0 *a0, Unkstruct_80186C30 *a1) {
     s32 v;
-    CAST_ALIAS(Unkstruct_80186C30 *, (u8 *)a0, 0x78) = a1;
+    { Unkstruct_80186C30 **q = &a0->unk78; *q = a1; }
     if (D_80078EAE == 0) {
         v = (a1->unk0.s * 24) / 16;
     } else {

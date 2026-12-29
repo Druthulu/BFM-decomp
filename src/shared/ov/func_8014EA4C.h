@@ -28,8 +28,8 @@ s32 func_8014EA4C(Unkstruct_80126B58 *a0, SVECTOR *a1, SVECTOR *a2, s32 _arg3)
     for (p = guess_g_ObjectTable; p < guess_g_ObjectTable + 0x60; p++) {
         if (p->unk0 == 0) continue;
         if (p->unk58 == 0) continue;
-        if ((u8 *)p == (u8 *)a0->unk178) continue;
-        if ((u8 *)p == (u8 *)a0->unk174) continue;
+        if (p == a0->unk178) continue;
+        if (p == a0->unk174) continue;
         if ((p->unk5C.w.w5C & 0x1800) == 0) continue;
         guess_g_BoxHitFlags = 0;
         if (func_80135A4C(p->unk20.m, p->unk58, a1, a2) != 0) {

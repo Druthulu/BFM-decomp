@@ -25,7 +25,7 @@ void SHARED_FN(Unkstruct_801202A0 *param_1) {
         }
         delta[2] += d;
     }
-    obj = (Unkstruct_8011DB30 *)(func_801290DC(0x27, (u8 *)delta));
+    obj = func_801290DC(0x27, (u8 *)delta);
     if (obj == 0) {
         return;
     }

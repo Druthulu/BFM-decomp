@@ -3,7 +3,7 @@
  * rank 2 src/ov_SC03_124/ov_SC03_124_jr_8017AE2C.c:6895 rejected by type_census --check */
 void SHARED_FN(Unkstruct_801202A0 *a0)
 {
-    s32 result;
+    Unkstruct_801202A0 *result;
 
     a0->unk34 = a0->unk34 + 1;
 
@@ -14,6 +14,6 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
     result = func_8012E57C(0x1F2, 1);
 
     if (result) {
-        CAST_WIDTH(u16, result, 0x34) = CAST_WIDTH(u16, result, 0x34) + 1;
+        result->unk34 = result->unk34 + 1;
     }
 }

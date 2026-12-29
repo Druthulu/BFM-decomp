@@ -6,7 +6,7 @@ void func_8013A380(void) {
     p = (s16 *)D_8011DA80;
     i = 0;
     do {
-        if (p != (s16 *)0) {
+        if (p != NULL) {
             switch (*p) {
             case 2:
                 ((void (*)(void *))func_8013A530)(p);

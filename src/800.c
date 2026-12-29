@@ -7557,9 +7557,9 @@ void func_8001D050(void) {
     func_8001D074(0, 4);
 }
 
-s32 func_8001D074_impl(s32 arg0, s32 arg1) __asm__("func_8001D074");
+Unkstruct_800B5BD8 *func_8001D074_impl(s32 arg0, s32 arg1) __asm__("func_8001D074");
 
-s32 func_8001D074_impl(s32 arg0, s32 arg1) {
+Unkstruct_800B5BD8 *func_8001D074_impl(s32 arg0, s32 arg1) {
     u8* base = ((u8 *)guess_g_RenderWork);
     s32 off;
     u8* ptr;

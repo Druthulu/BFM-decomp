@@ -11,7 +11,7 @@ void SHARED_FN(s32 a0, s32 a1, s32 variant, s32 z) {
     buf.unkA.s = 0;
     buf.unkE.s = variant;
     buf.unk10 = engData_801942F0[(s16)variant];
-    actor = (Unkstruct_801202A0 *)func_8012C750(&buf);
+    actor = func_8012C750(&buf);
     if (actor != NULL) {
         actor->unkD0.w.unkD4.val = a0;
         actor->unkD8.val = a1;
