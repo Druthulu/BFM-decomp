@@ -182,7 +182,6 @@ __asm__(".text\n"
 
 extern s32 D_800A5E60;
 extern OtPair_800A651C D_800A651C[];
-extern u32 D_800A6610[][0x1000];
 extern OtPair_800A651C guess_g_FrontOrderingTablesOrg[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
 
 // @class: other
@@ -866,7 +865,6 @@ void func_800120DC(u16 *arg0, u16 *arg1) {
  */
 
 extern s32 D_800A5E60;
-extern u32 D_800A6610[][0x1000];
 
 void func_8001212C(void) {
 

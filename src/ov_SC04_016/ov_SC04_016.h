@@ -76,8 +76,6 @@ extern s16 D_80126BCC;
 extern u16 D_80126BE2;
 extern u16 D_80126BE4;
 extern s16 D_80126C4E;
-extern SVECTOR D_80126CAC;
-extern SVECTOR D_80126CB4;
 extern s16 D_80126CB6;
 extern s16 D_80126CB8;
 extern s16 D_80126D10;

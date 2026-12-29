@@ -1,7 +1,6 @@
 /* func_8013E448 — shared body (overlay slot 0x80128158, h_exact b48f87bf). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 (*D_801274D0)(s32);
-extern SVECTOR D_80126CAC;
 extern s32 func_800132BC(s32 a0, s32 a1);
 s32 func_8013E448(s32 param_1)
 {

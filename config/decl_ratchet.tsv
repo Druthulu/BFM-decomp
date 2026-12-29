@@ -1,11 +1,11 @@
 # Declaration lines left in the .c files of the source dirs that have a header (3.45 T33). `tools/decl_headers.py --check` fails when a
 # file's count is not its row; a file without a row has none. Written by `apply` and by `--check --write-ratchet`, never by hand.
 file	count
-src/800.c	90
+src/800.c	74
 src/800_b.c	3
 src/800_b_2.c	52
 src/800_c.c	36
-src/boot.c	15
+src/boot.c	13
 src/md_MAIN_001/md_MAIN_001.c	5
 src/md_MAIN_003/md_MAIN_003.c	2
 src/md_MAIN_003/md_MAIN_003_jr_800D1E18.c	15
@@ -327,7 +327,7 @@ src/ov_SC02_011/ov_SC02_011_jr_80171B4C.c	1
 src/ov_SC02_011/ov_SC02_011_jr_801734BC.c	9
 src/ov_SC02_011/ov_SC02_011_jr_8017AE2C.c	71
 src/ov_SC02_011/ov_SC02_011_jr_80183178.c	13
-src/ov_SC02_011/ov_SC02_011_jr_80188E3C.c	31
+src/ov_SC02_011/ov_SC02_011_jr_80188E3C.c	30
 src/ov_SC02_015/ov_SC02_015_after.c	6
 src/ov_SC02_015/ov_SC02_015_jr_8012ACE0.c	2
 src/ov_SC02_015/ov_SC02_015_jr_80135D20.c	6
@@ -515,7 +515,7 @@ src/ov_SC02_039/ov_SC02_039_after.c	6
 src/ov_SC02_039/ov_SC02_039_jr_8012ACE0.c	2
 src/ov_SC02_039/ov_SC02_039_jr_80135D20.c	6
 src/ov_SC02_039/ov_SC02_039_jr_801380E0.c	3
-src/ov_SC02_039/ov_SC02_039_jr_8013C98C.c	5
+src/ov_SC02_039/ov_SC02_039_jr_8013C98C.c	4
 src/ov_SC02_039/ov_SC02_039_jr_8013F350.c	6
 src/ov_SC02_039/ov_SC02_039_jr_8013FFD8.c	3
 src/ov_SC02_039/ov_SC02_039_jr_80140608.c	14
@@ -528,7 +528,7 @@ src/ov_SC02_039/ov_SC02_039_jr_8016AB6C.c	9
 src/ov_SC02_039/ov_SC02_039_jr_80171B4C.c	1
 src/ov_SC02_039/ov_SC02_039_jr_801734BC.c	9
 src/ov_SC02_039/ov_SC02_039_jr_8017AE2C.c	4
-src/ov_SC02_039/ov_SC02_039_jr_8017BEBC.c	9
+src/ov_SC02_039/ov_SC02_039_jr_8017BEBC.c	7
 src/ov_SC02_041/ov_SC02_041_after.c	6
 src/ov_SC02_041/ov_SC02_041_jr_8012ACE0.c	2
 src/ov_SC02_041/ov_SC02_041_jr_80135D20.c	6
@@ -610,7 +610,7 @@ src/ov_SC03_003/ov_SC03_003_jr_8016AB6C.c	9
 src/ov_SC03_003/ov_SC03_003_jr_80171B4C.c	1
 src/ov_SC03_003/ov_SC03_003_jr_801734BC.c	9
 src/ov_SC03_003/ov_SC03_003_jr_8017AE2C.c	4
-src/ov_SC03_003/ov_SC03_003_jr_8017D5C0.c	12
+src/ov_SC03_003/ov_SC03_003_jr_8017D5C0.c	11
 src/ov_SC03_006/ov_SC03_006_after.c	6
 src/ov_SC03_006/ov_SC03_006_jr_8012ACE0.c	2
 src/ov_SC03_006/ov_SC03_006_jr_80135D20.c	6
@@ -818,13 +818,13 @@ src/ov_SC03_029/ov_SC03_029_jr_80171B4C.c	1
 src/ov_SC03_029/ov_SC03_029_jr_801734BC.c	9
 src/ov_SC03_029/ov_SC03_029_jr_8017AE2C.c	9
 src/ov_SC03_029/ov_SC03_029_jr_8017DC70.c	25
-src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	22
+src/ov_SC03_029/ov_SC03_029_jr_8017FF7C.c	21
 src/ov_SC03_029/ov_SC03_029_jr_80186A34.c	1
 src/ov_SC03_030/ov_SC03_030_after.c	6
 src/ov_SC03_030/ov_SC03_030_jr_8012ACE0.c	3
 src/ov_SC03_030/ov_SC03_030_jr_80135D20.c	6
 src/ov_SC03_030/ov_SC03_030_jr_801380E0.c	3
-src/ov_SC03_030/ov_SC03_030_jr_8013C98C.c	5
+src/ov_SC03_030/ov_SC03_030_jr_8013C98C.c	4
 src/ov_SC03_030/ov_SC03_030_jr_8013F350.c	7
 src/ov_SC03_030/ov_SC03_030_jr_8014032C.c	3
 src/ov_SC03_030/ov_SC03_030_jr_80140608.c	14
@@ -836,7 +836,7 @@ src/ov_SC03_030/ov_SC03_030_jr_8015C32C.c	22
 src/ov_SC03_030/ov_SC03_030_jr_8016AB6C.c	9
 src/ov_SC03_030/ov_SC03_030_jr_80171B4C.c	1
 src/ov_SC03_030/ov_SC03_030_jr_801734BC.c	9
-src/ov_SC03_030/ov_SC03_030_jr_8017AE2C.c	43
+src/ov_SC03_030/ov_SC03_030_jr_8017AE2C.c	40
 src/ov_SC03_031/ov_SC03_031_after.c	6
 src/ov_SC03_031/ov_SC03_031_jr_8012ACE0.c	2
 src/ov_SC03_031/ov_SC03_031_jr_80135D20.c	6
@@ -1200,7 +1200,7 @@ src/ov_SC03_108/ov_SC03_108_after.c	6
 src/ov_SC03_108/ov_SC03_108_jr_8012ACE0.c	4
 src/ov_SC03_108/ov_SC03_108_jr_80135D20.c	6
 src/ov_SC03_108/ov_SC03_108_jr_801380E0.c	3
-src/ov_SC03_108/ov_SC03_108_jr_8013C98C.c	5
+src/ov_SC03_108/ov_SC03_108_jr_8013C98C.c	4
 src/ov_SC03_108/ov_SC03_108_jr_8013F350.c	6
 src/ov_SC03_108/ov_SC03_108_jr_8013FFD8.c	3
 src/ov_SC03_108/ov_SC03_108_jr_80140608.c	14
@@ -1213,7 +1213,7 @@ src/ov_SC03_108/ov_SC03_108_jr_8016AB6C.c	9
 src/ov_SC03_108/ov_SC03_108_jr_80171B4C.c	1
 src/ov_SC03_108/ov_SC03_108_jr_801734BC.c	10
 src/ov_SC03_108/ov_SC03_108_jr_8017AE2C.c	4
-src/ov_SC03_108/ov_SC03_108_jr_8017BEBC.c	18
+src/ov_SC03_108/ov_SC03_108_jr_8017BEBC.c	16
 src/ov_SC03_108/ov_SC03_108_jr_8017F83C.c	7
 src/ov_SC03_109/ov_SC03_109_after.c	6
 src/ov_SC03_109/ov_SC03_109_jr_8012ACE0.c	2
@@ -1274,7 +1274,7 @@ src/ov_SC03_112/ov_SC03_112_after.c	6
 src/ov_SC03_112/ov_SC03_112_jr_8012ACE0.c	3
 src/ov_SC03_112/ov_SC03_112_jr_80135D20.c	6
 src/ov_SC03_112/ov_SC03_112_jr_801380E0.c	3
-src/ov_SC03_112/ov_SC03_112_jr_8013C98C.c	5
+src/ov_SC03_112/ov_SC03_112_jr_8013C98C.c	4
 src/ov_SC03_112/ov_SC03_112_jr_8013F350.c	6
 src/ov_SC03_112/ov_SC03_112_jr_8013FFD8.c	3
 src/ov_SC03_112/ov_SC03_112_jr_80140608.c	14
@@ -1287,7 +1287,7 @@ src/ov_SC03_112/ov_SC03_112_jr_8016AB6C.c	9
 src/ov_SC03_112/ov_SC03_112_jr_80171B4C.c	1
 src/ov_SC03_112/ov_SC03_112_jr_801734BC.c	9
 src/ov_SC03_112/ov_SC03_112_jr_8017AE2C.c	6
-src/ov_SC03_112/ov_SC03_112_jr_8017C294.c	21
+src/ov_SC03_112/ov_SC03_112_jr_8017C294.c	19
 src/ov_SC03_112/ov_SC03_112_jr_801817E0.c	1
 src/ov_SC03_112/ov_SC03_112_jr_80181F74.c	7
 src/ov_SC03_112/ov_SC03_112_jr_80182BF8.c	2
@@ -1481,7 +1481,7 @@ src/ov_SC03_126/ov_SC03_126_jr_8016AB6C.c	9
 src/ov_SC03_126/ov_SC03_126_jr_80171B4C.c	1
 src/ov_SC03_126/ov_SC03_126_jr_801734BC.c	10
 src/ov_SC03_126/ov_SC03_126_jr_8017AE2C.c	4
-src/ov_SC03_126/ov_SC03_126_jr_8017D5C0.c	10
+src/ov_SC03_126/ov_SC03_126_jr_8017D5C0.c	9
 src/ov_SC04_000/ov_SC04_000_after.c	6
 src/ov_SC04_000/ov_SC04_000_jr_8012ACE0.c	3
 src/ov_SC04_000/ov_SC04_000_jr_80135D20.c	6
@@ -1731,8 +1731,8 @@ src/ov_SC04_016/ov_SC04_016_jr_8016AB6C.c	9
 src/ov_SC04_016/ov_SC04_016_jr_80171B4C.c	1
 src/ov_SC04_016/ov_SC04_016_jr_801734BC.c	9
 src/ov_SC04_016/ov_SC04_016_jr_8017AE2C.c	4
-src/ov_SC04_016/ov_SC04_016_jr_8017BEBC.c	10
-src/ov_SC04_016/ov_SC04_016_jr_8017F03C.c	3
+src/ov_SC04_016/ov_SC04_016_jr_8017BEBC.c	9
+src/ov_SC04_016/ov_SC04_016_jr_8017F03C.c	2
 src/ov_SC04_018/ov_SC04_018_after.c	6
 src/ov_SC04_018/ov_SC04_018_jr_8012ACE0.c	3
 src/ov_SC04_018/ov_SC04_018_jr_80135D20.c	7
@@ -1792,7 +1792,7 @@ src/ov_SC04_021/ov_SC04_021_jr_8016AB6C.c	9
 src/ov_SC04_021/ov_SC04_021_jr_80171B4C.c	1
 src/ov_SC04_021/ov_SC04_021_jr_801734BC.c	10
 src/ov_SC04_021/ov_SC04_021_jr_8017AE2C.c	4
-src/ov_SC04_021/ov_SC04_021_jr_8017D5C0.c	10
+src/ov_SC04_021/ov_SC04_021_jr_8017D5C0.c	9
 src/ov_SC05_000/ov_SC05_000_after.c	6
 src/ov_SC05_000/ov_SC05_000_jr_8012ACE0.c	2
 src/ov_SC05_000/ov_SC05_000_jr_80135D20.c	6
@@ -2074,7 +2074,7 @@ src/ov_SC05_019/ov_SC05_019_jr_8016AB6C.c	9
 src/ov_SC05_019/ov_SC05_019_jr_80171B4C.c	1
 src/ov_SC05_019/ov_SC05_019_jr_801734BC.c	10
 src/ov_SC05_019/ov_SC05_019_jr_8017AE2C.c	4
-src/ov_SC05_019/ov_SC05_019_jr_8017D5C0.c	10
+src/ov_SC05_019/ov_SC05_019_jr_8017D5C0.c	9
 src/ov_SC06_000/ov_SC06_000.c	7
 src/ov_SC06_000/ov_SC06_000_after.c	6
 src/ov_SC06_000/ov_SC06_000_jr_8012ACE0.c	2
@@ -2258,7 +2258,7 @@ src/ov_SC06_018/ov_SC06_018_jr_801734BC.c	12
 src/ov_SC06_018/ov_SC06_018_jr_8017AE2C.c	8
 src/ov_SC06_018/ov_SC06_018_jr_8017C24C.c	40
 src/ov_SC06_018/ov_SC06_018_jr_80186270.c	6
-src/ov_SC06_018/ov_SC06_018_jr_80187AEC.c	26
+src/ov_SC06_018/ov_SC06_018_jr_80187AEC.c	25
 src/ov_SC06_018/ov_SC06_018_jr_8018FF98.c	3
 src/ov_SC06_018/ov_SC06_018_jr_8019059C.c	7
 src/ov_SC06_018/ov_SC06_018_jr_80191C50.c	5
@@ -2281,7 +2281,7 @@ src/ov_SC06_020/ov_SC06_020_jr_801734BC.c	10
 src/ov_SC06_020/ov_SC06_020_jr_8017AE2C.c	5
 src/ov_SC06_020/ov_SC06_020_jr_8017C24C.c	14
 src/ov_SC06_020/ov_SC06_020_jr_801803E0.c	2
-src/ov_SC06_020/ov_SC06_020_jr_80180B04.c	22
+src/ov_SC06_020/ov_SC06_020_jr_80180B04.c	21
 src/ov_SC06_022/ov_SC06_022_after.c	6
 src/ov_SC06_022/ov_SC06_022_jr_8012ACE0.c	4
 src/ov_SC06_022/ov_SC06_022_jr_80135D20.c	6
@@ -2303,7 +2303,7 @@ src/ov_SC06_022/ov_SC06_022_jr_8017BEBC.c	29
 src/ov_SC06_022/ov_SC06_022_jr_80180CD0.c	2
 src/ov_SC06_022/ov_SC06_022_jr_80182D08.c	9
 src/ov_SC06_022/ov_SC06_022_jr_80184304.c	2
-src/ov_SC06_022/ov_SC06_022_jr_80184A28.c	30
+src/ov_SC06_022/ov_SC06_022_jr_80184A28.c	29
 src/ov_SC06_024/ov_SC06_024_after.c	6
 src/ov_SC06_024/ov_SC06_024_jr_8012ACE0.c	5
 src/ov_SC06_024/ov_SC06_024_jr_80135D20.c	8
@@ -2326,7 +2326,7 @@ src/ov_SC06_024/ov_SC06_024_jr_80181D34.c	2
 src/ov_SC06_024/ov_SC06_024_jr_80183B3C.c	2
 src/ov_SC06_024/ov_SC06_024_jr_801851E0.c	10
 src/ov_SC06_024/ov_SC06_024_jr_801867DC.c	2
-src/ov_SC06_024/ov_SC06_024_jr_80186F00.c	31
+src/ov_SC06_024/ov_SC06_024_jr_80186F00.c	30
 src/ov_SC06_025/ov_SC06_025_after.c	6
 src/ov_SC06_025/ov_SC06_025_jr_8012ACE0.c	4
 src/ov_SC06_025/ov_SC06_025_jr_80135D20.c	8
@@ -2423,7 +2423,7 @@ src/ov_SC06_032/ov_SC06_032_jr_801734BC.c	10
 src/ov_SC06_032/ov_SC06_032_jr_8017AE2C.c	6
 src/ov_SC06_032/ov_SC06_032_jr_8017C24C.c	14
 src/ov_SC06_032/ov_SC06_032_jr_80181014.c	5
-src/ov_SC06_032/ov_SC06_032_jr_80182890.c	40
+src/ov_SC06_032/ov_SC06_032_jr_80182890.c	39
 src/ov_SC06_032/ov_SC06_032_jr_8018FCE8.c	4
 src/ov_SC06_032/ov_SC06_032_jr_801902EC.c	5
 src/ov_SC06_032/ov_SC06_032_jr_801919A0.c	4
@@ -2447,7 +2447,7 @@ src/ov_SC06_033/ov_SC06_033_jr_8017AE2C.c	9
 src/ov_SC06_033/ov_SC06_033_jr_8017C24C.c	33
 src/ov_SC06_033/ov_SC06_033_jr_801836FC.c	11
 src/ov_SC06_033/ov_SC06_033_jr_80184CF8.c	6
-src/ov_SC06_033/ov_SC06_033_jr_80186574.c	17
+src/ov_SC06_033/ov_SC06_033_jr_80186574.c	16
 src/ov_SC06_033/ov_SC06_033_jr_8018BCD4.c	4
 src/ov_SC06_033/ov_SC06_033_jr_8018C2D8.c	8
 src/ov_SC06_033/ov_SC06_033_jr_8018D98C.c	10

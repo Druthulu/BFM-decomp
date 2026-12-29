@@ -2324,7 +2324,6 @@ u8 *func_80183F70(s32 a0, s32 a1, s32 a2) {
  * ../shared/engine_types.h; the host TU already has Blk20 via engine_core.h.
  * When banking, prefer `extern Blk20 D_800AE620;` + `Blk20 m;`. */
 
-extern SVECTOR D_80126CB4;
 extern u16  D_80126CB6;
 extern u16  D_80126CB8;
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr

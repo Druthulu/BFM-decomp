@@ -322,8 +322,6 @@ s32 func_8017DBD0(u32 a0v)
 
 #include "common.h"
 
-extern SVECTOR D_80126CAC;
-
 void func_8017DC7C(s32 a0)
 {
     s16 t;
@@ -622,8 +620,6 @@ void func_8017E428(s32 param_1) {
     func_8017DE00(param_1);
     func_8012AD50((void *)param_1);
 }
-
-extern SVECTOR D_80126CAC;
 
 void func_8017E500(s32 a0)
 {

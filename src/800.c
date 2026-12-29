@@ -920,8 +920,6 @@ void func_80014390(void) {
     D_800B9A18 = 2;
 }
 
-extern u32 D_800A6610[][0x1000];
-
 void func_800143AC(void)
 {
     extern s32 D_800A651C[][5];   /* GsOT org words of guess_g_OrderingTables[2] (+4), written raw beside D_800A6520/D_800A6524 */
@@ -5858,7 +5856,6 @@ s32 func_8001A9D8(void) {
 
 void func_8001A9F8(s32 a0)
 {
-    extern u32 D_800A6610[][0x1000];
 
     u32 *p = D_800A6610[guess_g_DoubleBufferIndex];
     u32 *q1;
@@ -6595,7 +6592,6 @@ void func_8001B85C(void) {
  * @class: MATCH (was LENGTH-DRIFT/+1 -> ADDRESSING -> MATCH)
  */
 
-extern u32 D_800A6610[][0x1000];
 extern u8 *D_800A5E60;
 
 s32 func_8001B86C(s32 arg0)
@@ -6749,7 +6745,6 @@ void func_8001BB60(void)
  * (the same file-scope spellings func_8001B86C and func_8001D3FC already use).
  */
 
-extern u32 D_800A6610[][0x1000];
 extern u8 *D_800A5E60;
 
 void func_8001BBBC(s32 a0, s32 a1, u8 a2)
@@ -6808,7 +6803,6 @@ void func_8001BBBC(s32 a0, s32 a1, u8 a2)
  * ordering table (D_800A6610 + guess_g_DoubleBufferIndex * 0x4000).  Same idiom as the -O0
  * func_8001212C in src/boot.c. */
 
-extern u32 D_800A6610[][0x1000];
 extern u8 *D_800A5E60;
 
 void func_8001BC6C(s32 a0, s32 a1)
@@ -7732,8 +7726,6 @@ void func_8001D388(Unkstruct_800B5BD8 *param_1, s32 *a1)
  *     (`addu $v1,$v1,$v0`) instead of the dying rec[2] register $v0.
  */
 
-
-extern u32 D_800A6610[][0x1000];
 extern u8 *D_800A5E60;
 
 void func_8001D3FC(Unkstruct_800B5BD8 *arg0)
@@ -7934,7 +7926,6 @@ void func_8001D8C4(Unkstruct_800B5BD8 *a0, u8 * a1_p, u8 * a2_p) {
                  /* 0x04 */
     /* 0x0C */
 
-extern u32 D_800A6610[][0x1000];
 extern u8 *D_800A5E60;
 void func_8001E094(Unkstruct_800B5BD8 *arg0);
 void func_8001E378(Unkstruct_800B5BD8 *param_1);
@@ -8417,7 +8408,6 @@ void func_8001E7E0(Unkstruct_800B5BD8 *arg0)
 
  /* 0x0C */
 
-extern u32 D_800A6610[][0x1000];
 extern u8 *D_800A5E60;
 
 void func_8001EA14(Unkstruct_800B5BD8 *p)
@@ -8716,7 +8706,6 @@ void func_8001EA14(Unkstruct_800B5BD8 *p)
 
 /* ---- GTE inline macros (house spelling, suffixed to avoid TU collisions) ---- */
 
-extern u32 D_800A6610[][0x1000];
 extern u8 *D_800A5E60;
 
 void func_8001EFE0(Unkstruct_8001C9D0 *arg0)
@@ -10051,12 +10040,6 @@ s32 func_80021174(s32 a0, s32 a1)
  */
 #include "common.h"
 
-
-
-
-
-
-extern u32 D_800A6610[][0x1000];
 extern u8 *D_800A5E60;
 
 void func_80021284(Unkstruct_800B5BD8 *arg0)
@@ -10172,9 +10155,6 @@ void func_80021284(Unkstruct_800B5BD8 *arg0)
 
 
                     /* 8 */
-
-
-extern u32 D_800A6610[][0x1000];
 
 /* func_8001E094 / func_8001E378 are DEFINED in src/800.c (file-scope decls at
  * 10238/10239, bodies at 10453/10588) with these exact prototypes -- do not
@@ -10590,8 +10570,6 @@ void func_800215F4(Unkstruct_800B5BD8 *obj)
      /* 8 bytes */
     /* 32 bytes */
 
-extern u32 D_800A6610[][0x1000];
-
 void func_80021D38(Unkstruct_800B5BD8 *p)
 {
     SVec_80021D38 sv[3];       /* sp+0x10 */
@@ -10754,8 +10732,6 @@ void func_80021D38(Unkstruct_800B5BD8 *p)
                        /* 0x04 */
 
  /* 0x50 */
-
-extern u32 D_800A6610[][0x1000];
 
 void func_800221A8(Unkstruct_8001C9D0 *o) {
     SV221A8 sv0;
@@ -11490,9 +11466,6 @@ void func_800234E4(Poly12Obj *a0, u16 a1, u16 a2) {
     }
 }
 
-
-
-extern u32 D_800A6610[][0x1000];
 extern u8 *D_800A5E60;
 
 void func_80023570(Unkstruct_800B5BD8 *arg0)
@@ -11635,7 +11608,6 @@ void func_80023570(Unkstruct_800B5BD8 *arg0)
  * D_800A5E60 u8*, D_800A6610 u8[], GetTPage/func_8005A600 as the TU spells them.
  */
 extern u8 *D_800A5E60;
-extern u32 D_800A6610[][0x1000];
 
 void func_8002374C(Unkstruct_800B5BD8 *arg0)
 {
@@ -11891,7 +11863,6 @@ void func_8002374C(Unkstruct_800B5BD8 *arg0)
  * Symbols audited against this target's own relocation lines (law 1c): the .s
  * carries %hi/%lo of guess_g_RenderWork, D_800A6610, guess_g_DoubleBufferIndex, D_800A5E60 and no jal.
  */
-extern u32 D_800A6610[][0x1000];
 extern u8 *D_800A5E60;
 
 

@@ -1,7 +1,6 @@
 /* draws the parts of a model that are on the screen. The including site defines SHARED_FN. */
 void SHARED_FN(Unkstruct_8017FA5C *arg0) {
     extern u8 *D_800A5E60;
-    extern u32 D_800A6610[][0x1000];
 
     union { DVECTOR2 v[4]; u32 w[4]; } tmpxy;
     SVECTOR2 box[8];

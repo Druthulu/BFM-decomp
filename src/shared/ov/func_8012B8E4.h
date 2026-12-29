@@ -1,7 +1,6 @@
 /* guess_TurnStepToTarget — shared body (overlay slot 0x80128158, h_exact 018880c8). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s16 D_80126CB8;
-extern SVECTOR D_80126CB4;
 /* guess_TurnStepToTarget: returns a signed yaw step that turns object arg0 toward a target point at 1/arg1 of the remaining angle (0 when already facing it)
  * Confidence medium, code inference: yaw toward (D_80126CB4, D_80126CB8) minus the facing at +0x12 of *(a0+0x20), wrapped to +-0x800, / arg1, at least +-1; the target point is not known
  * Names ledger: config/names.tsv guess_TurnStepToTarget */

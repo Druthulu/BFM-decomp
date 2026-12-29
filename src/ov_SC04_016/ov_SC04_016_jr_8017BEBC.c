@@ -674,10 +674,6 @@ void func_8017DF8C(void *a0)
     }
 }
 
-
-
-
-extern u32 D_800A6610[][0x1000];
 extern Line_8017E26C_t *D_800A5E60;
 
 void func_8017E26C(void)

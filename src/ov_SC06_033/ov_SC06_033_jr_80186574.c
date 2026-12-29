@@ -297,7 +297,6 @@ void func_80186B4C(s32 a0) {
 
 void func_80186D24(s32 param_1) {
 
-    extern SVECTOR D_80126CB4;
     extern u16 D_80126CB6;
     extern u16 D_80126CB8;
     u16 uVar1;

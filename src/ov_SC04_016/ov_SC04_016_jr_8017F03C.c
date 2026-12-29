@@ -255,7 +255,6 @@ void func_8017F72C(void *a0) {
 void func_8017F8A8(void *a0)
 {
     extern u8 *D_800A5E60;
-    extern u32 D_800A6610[][0x1000];
 
     u8 stk[0x60];                        /* sp+0x10 .. sp+0x6F */
     u32 flags;

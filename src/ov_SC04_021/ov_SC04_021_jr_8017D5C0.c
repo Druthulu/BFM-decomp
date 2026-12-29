@@ -173,7 +173,6 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 #include "../shared/ov/func_8017EDB8__3df94c9c.h"
 
-extern Unkstruct_80126948 D_80126E60[];
 extern s32 func_8012A048(Unkstruct_80126948 *a0, s32 a1, s32 a2);
 extern void func_8012A100(s32 a0);
 

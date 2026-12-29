@@ -24,7 +24,7 @@ overlay	guess_YawToPoint	func	compile	src/ov_SC06_025/ov_SC06_025_jr_8017EEC4.c:
 main	func_80040DE8	func	def-conflict	src/sgap_4.c: func_8003DC90: or $2,$7,$2 -> or $17,$7,$2
 main	func_80041354	func	def-conflict	src/sgap_4.c: func_8003DC90: move $20,$7 -> move $19,$7
 md_MAIN_007	func_800CF3B0	func	def-conflict	src/md_MAIN_007/md_MAIN_007.c:103: too few arguments to function `func_800CF3B0'
-ov_MAIN_012	func_800132BC	func	def-conflict	src/ov_MAIN_012/ov_MAIN_012_jr_8013C98C.c: src/ov_MAIN_012/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_MAIN_012	func_800132BC	func	def-conflict	src/ov_MAIN_012/ov_MAIN_012_jr_8013C98C.c: src/ov_MAIN_012/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_MAIN_012	func_800139C8	func	def-conflict	src/ov_MAIN_012/ov_MAIN_012_jr_801555F4.c: src/ov_MAIN_012/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_MAIN_012	func_800153CC	func	def-conflict	src/ov_MAIN_012/ov_MAIN_012_jr_80135EB0.c: src/ov_MAIN_012/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_MAIN_012	func_80015954	func	def-conflict	src/ov_MAIN_012/ov_MAIN_012_jr_8016AE5C.c: src/ov_MAIN_012/../shared/ov/func_8016BF50.h:3: conflicting types for `func_80015954'
@@ -32,7 +32,7 @@ ov_MAIN_012	func_800D0F8C	func	def-conflict	src/ov_MAIN_012/ov_MAIN_012_jr_80155
 ov_MAIN_012	guess_SpawnSmallObject	func	def-conflict	src/ov_MAIN_012/ov_MAIN_012_jr_801555F4.c: src/ov_MAIN_012/../shared/ov/func_80156848.h:4: conflicting types for `guess_SpawnSmallObject'
 ov_MAIN_012	guess_TestGameFlag	func	def-conflict	src/ov_MAIN_012/ov_MAIN_012_jr_801549F8.c: src/ov_MAIN_012/../shared/ov/func_801553C0.h:3: conflicting types for `guess_TestGameFlag'
 ov_MAIN_012	guess_g_MenuStep	data	asm	src/ov_MAIN_012/ov_MAIN_012_jr_8013F350.c: func_80141A60: li $3,0x0000fff8 # 65528 -> li $4,0x0000fff8 # 65528
-ov_SC01_000	func_800132BC	func	def-conflict	src/ov_SC01_000/ov_SC01_000_jr_8013C98C.c: src/ov_SC01_000/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC01_000	func_800132BC	func	def-conflict	src/ov_SC01_000/ov_SC01_000_jr_8013C98C.c: src/ov_SC01_000/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC01_000	func_800139C8	func	def-conflict	src/ov_SC01_000/ov_SC01_000_jr_80154C24.c: src/ov_SC01_000/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC01_000	func_800153CC	func	def-conflict	src/ov_SC01_000/ov_SC01_000_jr_80135D20.c: src/ov_SC01_000/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC01_000	func_80015954	func	def-conflict	src/ov_SC01_000/ov_SC01_000_jr_801734BC.c: src/ov_SC01_000/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -41,7 +41,7 @@ ov_SC01_000	func_800D27DC	func	def-conflict	src/ov_SC01_000/ov_SC01_000_jr_8013F
 ov_SC01_000	func_800D29F8	func	def-conflict	src/ov_SC01_000/ov_SC01_000_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_000	guess_SpawnSmallObject	func	def-conflict	src/ov_SC01_000/ov_SC01_000_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC01_000	guess_TestGameFlag	func	def-conflict	src/ov_SC01_000/ov_SC01_000_jr_8015A3C8.c: src/ov_SC01_000/../shared/ov/func_8015ABD4.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC01_001	func_800132BC	func	def-conflict	src/ov_SC01_001/ov_SC01_001_jr_8013C98C.c: src/ov_SC01_001/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC01_001	func_800132BC	func	def-conflict	src/ov_SC01_001/ov_SC01_001_jr_8013C98C.c: src/ov_SC01_001/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC01_001	func_800139C8	func	def-conflict	src/ov_SC01_001/ov_SC01_001_jr_80154C24.c: src/ov_SC01_001/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC01_001	func_800153CC	func	def-conflict	src/ov_SC01_001/ov_SC01_001_jr_80135D20.c: src/ov_SC01_001/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC01_001	func_80015954	func	def-conflict	src/ov_SC01_001/ov_SC01_001_jr_8012ACE0.c: src/ov_SC01_001/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -50,7 +50,7 @@ ov_SC01_001	func_800D27DC	func	def-conflict	src/ov_SC01_001/ov_SC01_001_jr_8013F
 ov_SC01_001	func_800D29F8	func	def-conflict	src/ov_SC01_001/ov_SC01_001_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_001	guess_SpawnSmallObject	func	def-conflict	src/ov_SC01_001/ov_SC01_001_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC01_001	guess_TestGameFlag	func	def-conflict	src/ov_SC01_001/ov_SC01_001.c: src/ov_SC01_001/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC01_004	func_800132BC	func	def-conflict	src/ov_SC01_004/ov_SC01_004_jr_8013C98C.c: src/ov_SC01_004/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC01_004	func_800132BC	func	def-conflict	src/ov_SC01_004/ov_SC01_004_jr_8013C98C.c: src/ov_SC01_004/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC01_004	func_800139C8	func	def-conflict	src/ov_SC01_004/ov_SC01_004_jr_80154C24.c: src/ov_SC01_004/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC01_004	func_800153CC	func	def-conflict	src/ov_SC01_004/ov_SC01_004_jr_80135D20.c: src/ov_SC01_004/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC01_004	func_80015954	func	def-conflict	src/ov_SC01_004/ov_SC01_004_jr_801734BC.c: src/ov_SC01_004/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -59,7 +59,7 @@ ov_SC01_004	func_800D27DC	func	def-conflict	src/ov_SC01_004/ov_SC01_004_jr_8013F
 ov_SC01_004	func_800D29F8	func	def-conflict	src/ov_SC01_004/ov_SC01_004_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_004	guess_SpawnSmallObject	func	def-conflict	src/ov_SC01_004/ov_SC01_004_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC01_004	guess_TestGameFlag	func	def-conflict	src/ov_SC01_004/ov_SC01_004_jr_8015A3C8.c: src/ov_SC01_004/../shared/ov/func_8015ABD4.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC01_005	func_800132BC	func	def-conflict	src/ov_SC01_005/ov_SC01_005_jr_8013C98C.c: src/ov_SC01_005/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC01_005	func_800132BC	func	def-conflict	src/ov_SC01_005/ov_SC01_005_jr_8013C98C.c: src/ov_SC01_005/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC01_005	func_800139C8	func	def-conflict	src/ov_SC01_005/ov_SC01_005_jr_80154C24.c: src/ov_SC01_005/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC01_005	func_800153CC	func	def-conflict	src/ov_SC01_005/ov_SC01_005_jr_80135D20.c: src/ov_SC01_005/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC01_005	func_80015954	func	def-conflict	src/ov_SC01_005/ov_SC01_005_jr_8012ACE0.c: src/ov_SC01_005/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -68,7 +68,7 @@ ov_SC01_005	func_800D27DC	func	def-conflict	src/ov_SC01_005/ov_SC01_005_jr_8013F
 ov_SC01_005	func_800D29F8	func	def-conflict	src/ov_SC01_005/ov_SC01_005_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_005	guess_SpawnSmallObject	func	def-conflict	src/ov_SC01_005/ov_SC01_005_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC01_005	guess_TestGameFlag	func	def-conflict	src/ov_SC01_005/ov_SC01_005_jr_8015A3C8.c: src/ov_SC01_005/../shared/ov/func_8015ABD4.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC01_008	func_800132BC	func	def-conflict	src/ov_SC01_008/ov_SC01_008_jr_8013C98C.c: src/ov_SC01_008/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC01_008	func_800132BC	func	def-conflict	src/ov_SC01_008/ov_SC01_008_jr_8013C98C.c: src/ov_SC01_008/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC01_008	func_800139C8	func	def-conflict	src/ov_SC01_008/ov_SC01_008_jr_80154C24.c: src/ov_SC01_008/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC01_008	func_800153CC	func	def-conflict	src/ov_SC01_008/ov_SC01_008_jr_80135D20.c: src/ov_SC01_008/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC01_008	func_80015954	func	def-conflict	src/ov_SC01_008/ov_SC01_008_jr_8012ACE0.c: src/ov_SC01_008/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -77,7 +77,7 @@ ov_SC01_008	func_800D27DC	func	def-conflict	src/ov_SC01_008/ov_SC01_008_jr_8013F
 ov_SC01_008	func_800D29F8	func	def-conflict	src/ov_SC01_008/ov_SC01_008_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_008	guess_SpawnSmallObject	func	def-conflict	src/ov_SC01_008/ov_SC01_008_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC01_008	guess_TestGameFlag	func	def-conflict	src/ov_SC01_008/ov_SC01_008.c: src/ov_SC01_008/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC01_009	func_800132BC	func	def-conflict	src/ov_SC01_009/ov_SC01_009_jr_8013C98C.c: src/ov_SC01_009/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC01_009	func_800132BC	func	def-conflict	src/ov_SC01_009/ov_SC01_009_jr_8013C98C.c: src/ov_SC01_009/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC01_009	func_800139C8	func	def-conflict	src/ov_SC01_009/ov_SC01_009_jr_80154C24.c: src/ov_SC01_009/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC01_009	func_800153CC	func	def-conflict	src/ov_SC01_009/ov_SC01_009_jr_80135D20.c: src/ov_SC01_009/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC01_009	func_80015954	func	def-conflict	src/ov_SC01_009/ov_SC01_009_jr_8012ACE0.c: src/ov_SC01_009/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -87,7 +87,7 @@ ov_SC01_009	func_800D29F8	func	def-conflict	src/ov_SC01_009/ov_SC01_009_jr_8013F
 ov_SC01_009	guess_FreeActor	func	compile	src/ov_SC01_009/ov_SC01_009_jr_8018057C.c:1038: too few arguments to function `guess_FreeActor'
 ov_SC01_009	guess_SpawnSmallObject	func	def-conflict	src/ov_SC01_009/ov_SC01_009_jr_8018057C.c: func_80181AA8: sll $2,$2,16 -> andi $2,$2,0xffff
 ov_SC01_009	guess_TestGameFlag	func	def-conflict	src/ov_SC01_009/ov_SC01_009.c: src/ov_SC01_009/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC01_074	func_800132BC	func	def-conflict	src/ov_SC01_074/ov_SC01_074_jr_8013C98C.c: src/ov_SC01_074/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC01_074	func_800132BC	func	def-conflict	src/ov_SC01_074/ov_SC01_074_jr_8013C98C.c: src/ov_SC01_074/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC01_074	func_800139C8	func	def-conflict	src/ov_SC01_074/ov_SC01_074_jr_80154C24.c: src/ov_SC01_074/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC01_074	func_800153CC	func	def-conflict	src/ov_SC01_074/ov_SC01_074_jr_80135D20.c: src/ov_SC01_074/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC01_074	func_80015954	func	def-conflict	src/ov_SC01_074/ov_SC01_074_jr_801734BC.c: src/ov_SC01_074/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -96,7 +96,7 @@ ov_SC01_074	func_800D27DC	func	def-conflict	src/ov_SC01_074/ov_SC01_074_jr_8013F
 ov_SC01_074	func_800D29F8	func	def-conflict	src/ov_SC01_074/ov_SC01_074_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_074	guess_SpawnSmallObject	func	def-conflict	src/ov_SC01_074/ov_SC01_074_jr_8017BE9C.c: func_8017D364: lh $2,14($16) -> lhu $2,14($16)
 ov_SC01_074	guess_TestGameFlag	func	def-conflict	src/ov_SC01_074/ov_SC01_074.c: src/ov_SC01_074/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC01_077	func_800132BC	func	def-conflict	src/ov_SC01_077/ov_SC01_077.c: src/ov_SC01_077/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC01_077	func_800132BC	func	def-conflict	src/ov_SC01_077/ov_SC01_077.c: src/ov_SC01_077/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC01_077	func_800139C8	func	def-conflict	src/ov_SC01_077/ov_SC01_077_jr_80154C24.c: src/ov_SC01_077/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC01_077	func_800153CC	func	def-conflict	src/ov_SC01_077/ov_SC01_077_jr_80135888.c:22: conflicting types for `func_800153CC'
 ov_SC01_077	func_80015954	func	def-conflict	src/ov_SC01_077/ov_SC01_077_jr_801734BC.c: src/ov_SC01_077/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -107,7 +107,7 @@ ov_SC01_077	func_8012C098	func	compile	src/ov_SC01_077/ov_SC01_077_jr_80182268.c
 ov_SC01_077	guess_SpawnSmallObject	func	def-conflict	src/ov_SC01_077/ov_SC01_077_jr_80154C24.c: src/ov_SC01_077/../shared/ov/func_80156848.h:4: conflicting types for `guess_SpawnSmallObject'
 ov_SC01_077	guess_TestGameFlag	func	def-conflict	src/ov_SC01_077/ov_SC01_077.c: src/ov_SC01_077/../shared/ov/func_80141CA4.h:3: conflicting types for `guess_TestGameFlag'
 ov_SC01_077	guess_g_MenuStep	data	asm	src/ov_SC01_077/ov_SC01_077.c: func_80141A60: li $3,0x0000fff8 # 65528 -> li $4,0x0000fff8 # 65528
-ov_SC01_080	func_800132BC	func	def-conflict	src/ov_SC01_080/ov_SC01_080_jr_8013C98C.c: src/ov_SC01_080/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC01_080	func_800132BC	func	def-conflict	src/ov_SC01_080/ov_SC01_080_jr_8013C98C.c: src/ov_SC01_080/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC01_080	func_800139C8	func	def-conflict	src/ov_SC01_080/ov_SC01_080_jr_80154C24.c: src/ov_SC01_080/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC01_080	func_800153CC	func	def-conflict	src/ov_SC01_080/ov_SC01_080_jr_80135D20.c: src/ov_SC01_080/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC01_080	func_80015954	func	def-conflict	src/ov_SC01_080/ov_SC01_080_jr_8012ACE0.c: src/ov_SC01_080/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -116,7 +116,7 @@ ov_SC01_080	func_800D27DC	func	def-conflict	src/ov_SC01_080/ov_SC01_080_jr_8013F
 ov_SC01_080	func_800D29F8	func	def-conflict	src/ov_SC01_080/ov_SC01_080_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_080	guess_SpawnSmallObject	func	def-conflict	src/ov_SC01_080/ov_SC01_080_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC01_080	guess_TestGameFlag	func	def-conflict	src/ov_SC01_080/ov_SC01_080_jr_8015A3C8.c: src/ov_SC01_080/../shared/ov/func_8015ABD4.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC01_084	func_800132BC	func	def-conflict	src/ov_SC01_084/ov_SC01_084_jr_8013C98C.c: src/ov_SC01_084/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC01_084	func_800132BC	func	def-conflict	src/ov_SC01_084/ov_SC01_084_jr_8013C98C.c: src/ov_SC01_084/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC01_084	func_800139C8	func	def-conflict	src/ov_SC01_084/ov_SC01_084_jr_80154C24.c: src/ov_SC01_084/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC01_084	func_800153CC	func	def-conflict	src/ov_SC01_084/ov_SC01_084_jr_80135D20.c: src/ov_SC01_084/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC01_084	func_80015954	func	def-conflict	src/ov_SC01_084/ov_SC01_084_jr_8012ACE0.c: src/ov_SC01_084/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -125,7 +125,7 @@ ov_SC01_084	func_800D27DC	func	def-conflict	src/ov_SC01_084/ov_SC01_084_jr_8013F
 ov_SC01_084	func_800D29F8	func	def-conflict	src/ov_SC01_084/ov_SC01_084_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC01_084	guess_SpawnSmallObject	func	def-conflict	src/ov_SC01_084/ov_SC01_084_jr_80182A00.c: func_801865A8: lh $2,14($16) -> lhu $2,14($16)
 ov_SC01_084	guess_TestGameFlag	func	def-conflict	src/ov_SC01_084/ov_SC01_084_jr_8015A3C8.c: src/ov_SC01_084/../shared/ov/func_8015ABD4.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC02_000	func_800132BC	func	def-conflict	src/ov_SC02_000/ov_SC02_000_jr_8013C98C.c: src/ov_SC02_000/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC02_000	func_800132BC	func	def-conflict	src/ov_SC02_000/ov_SC02_000_jr_8013C98C.c: src/ov_SC02_000/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC02_000	func_800139C8	func	def-conflict	src/ov_SC02_000/ov_SC02_000_jr_80154C24.c: src/ov_SC02_000/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC02_000	func_800153CC	func	def-conflict	src/ov_SC02_000/ov_SC02_000_jr_80135D20.c: src/ov_SC02_000/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC02_000	func_80015954	func	def-conflict	src/ov_SC02_000/ov_SC02_000_jr_8012ACE0.c: src/ov_SC02_000/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -134,7 +134,7 @@ ov_SC02_000	func_800D27DC	func	def-conflict	src/ov_SC02_000/ov_SC02_000_jr_8013F
 ov_SC02_000	func_800D29F8	func	def-conflict	src/ov_SC02_000/ov_SC02_000_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC02_000	guess_SpawnSmallObject	func	def-conflict	src/ov_SC02_000/ov_SC02_000_jr_80187B40.c: func_8018A048: lh $2,14($16) -> lhu $2,14($16)
 ov_SC02_000	guess_TestGameFlag	func	def-conflict	src/ov_SC02_000/ov_SC02_000.c: src/ov_SC02_000/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC02_004	func_800132BC	func	def-conflict	src/ov_SC02_004/ov_SC02_004_jr_8013C98C.c: src/ov_SC02_004/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC02_004	func_800132BC	func	def-conflict	src/ov_SC02_004/ov_SC02_004_jr_8013C98C.c: src/ov_SC02_004/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC02_004	func_800139C8	func	def-conflict	src/ov_SC02_004/ov_SC02_004_jr_80154C24.c: src/ov_SC02_004/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC02_004	func_800153CC	func	def-conflict	src/ov_SC02_004/ov_SC02_004_jr_80135D20.c: src/ov_SC02_004/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC02_004	func_80015954	func	def-conflict	src/ov_SC02_004/ov_SC02_004_jr_801734BC.c: src/ov_SC02_004/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -144,7 +144,7 @@ ov_SC02_004	func_800D29F8	func	def-conflict	src/ov_SC02_004/ov_SC02_004_jr_8013F
 ov_SC02_004	guess_AddVelocityToPos	func	asm	src/ov_SC02_004/ov_SC02_004_jr_8017AE2C.c: func_8017DB2C: #nop -> .set noreorder
 ov_SC02_004	guess_SpawnSmallObject	func	def-conflict	src/ov_SC02_004/ov_SC02_004_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC02_004	guess_TestGameFlag	func	def-conflict	src/ov_SC02_004/ov_SC02_004.c: src/ov_SC02_004/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC02_005	func_800132BC	func	def-conflict	src/ov_SC02_005/ov_SC02_005_jr_8013C98C.c: src/ov_SC02_005/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC02_005	func_800132BC	func	def-conflict	src/ov_SC02_005/ov_SC02_005_jr_8013C98C.c: src/ov_SC02_005/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC02_005	func_800139C8	func	def-conflict	src/ov_SC02_005/ov_SC02_005_jr_80154C24.c: src/ov_SC02_005/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC02_005	func_800153CC	func	def-conflict	src/ov_SC02_005/ov_SC02_005_jr_80135D20.c: src/ov_SC02_005/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC02_005	func_80015954	func	def-conflict	src/ov_SC02_005/ov_SC02_005_jr_801734BC.c: src/ov_SC02_005/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -154,7 +154,7 @@ ov_SC02_005	func_800D29F8	func	def-conflict	src/ov_SC02_005/ov_SC02_005_jr_8013F
 ov_SC02_005	func_80189E34	func	def-conflict	src/ov_SC02_005/ov_SC02_005_jr_80185060.c: func_8018550C: lhu $5,D_801E4BBC -> lh $5,D_801E4BBC
 ov_SC02_005	guess_SpawnSmallObject	func	def-conflict	src/ov_SC02_005/ov_SC02_005_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC02_005	guess_TestGameFlag	func	def-conflict	src/ov_SC02_005/ov_SC02_005.c: src/ov_SC02_005/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC02_011	func_800132BC	func	def-conflict	src/ov_SC02_011/ov_SC02_011_jr_8013C98C.c: src/ov_SC02_011/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC02_011	func_800132BC	func	def-conflict	src/ov_SC02_011/ov_SC02_011_jr_8013C98C.c: src/ov_SC02_011/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC02_011	func_800139C8	func	def-conflict	src/ov_SC02_011/ov_SC02_011_jr_80154C24.c: src/ov_SC02_011/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC02_011	func_800153CC	func	def-conflict	src/ov_SC02_011/ov_SC02_011_jr_80135D20.c: src/ov_SC02_011/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC02_011	func_80015954	func	def-conflict	src/ov_SC02_011/ov_SC02_011_jr_801734BC.c: src/ov_SC02_011/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -165,7 +165,7 @@ ov_SC02_011	func_80178BF8	func	compile	src/ov_SC02_011/ov_SC02_011_jr_801789AC.c
 ov_SC02_011	func_8018B058	func	def-conflict	src/ov_SC02_011/ov_SC02_011_jr_80188E3C.c: func_8018AEB8: sll $5,$17,16 -> move $5,$17
 ov_SC02_011	guess_SpawnSmallObject	func	def-conflict	src/ov_SC02_011/ov_SC02_011_jr_80188E3C.c: func_8018FBC8: lh $2,14($16) -> lhu $2,14($16)
 ov_SC02_011	guess_TestGameFlag	func	def-conflict	src/ov_SC02_011/ov_SC02_011.c: src/ov_SC02_011/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC02_015	func_800132BC	func	def-conflict	src/ov_SC02_015/ov_SC02_015_jr_8013C98C.c: src/ov_SC02_015/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC02_015	func_800132BC	func	def-conflict	src/ov_SC02_015/ov_SC02_015_jr_8013C98C.c: src/ov_SC02_015/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC02_015	func_800139C8	func	def-conflict	src/ov_SC02_015/ov_SC02_015_jr_80154C24.c: src/ov_SC02_015/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC02_015	func_800153CC	func	def-conflict	src/ov_SC02_015/ov_SC02_015_jr_80135D20.c: src/ov_SC02_015/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC02_015	func_80015954	func	def-conflict	src/ov_SC02_015/ov_SC02_015_jr_801734BC.c: src/ov_SC02_015/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -174,7 +174,7 @@ ov_SC02_015	func_800D27DC	func	def-conflict	src/ov_SC02_015/ov_SC02_015_jr_8013F
 ov_SC02_015	func_800D29F8	func	def-conflict	src/ov_SC02_015/ov_SC02_015_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC02_015	guess_SpawnSmallObject	func	def-conflict	src/ov_SC02_015/ov_SC02_015_jr_8017AE2C.c: func_8017BEF8: lh $2,14($17) -> lhu $2,14($17)
 ov_SC02_015	guess_TestGameFlag	func	def-conflict	src/ov_SC02_015/ov_SC02_015.c: src/ov_SC02_015/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC02_016	func_800132BC	func	def-conflict	src/ov_SC02_016/ov_SC02_016_jr_8013C98C.c: src/ov_SC02_016/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC02_016	func_800132BC	func	def-conflict	src/ov_SC02_016/ov_SC02_016_jr_8013C98C.c: src/ov_SC02_016/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC02_016	func_800139C8	func	def-conflict	src/ov_SC02_016/ov_SC02_016_jr_80154C24.c: src/ov_SC02_016/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC02_016	func_800153CC	func	def-conflict	src/ov_SC02_016/ov_SC02_016_jr_80135D20.c: src/ov_SC02_016/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC02_016	func_80015954	func	def-conflict	src/ov_SC02_016/ov_SC02_016_jr_801734BC.c: src/ov_SC02_016/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -184,7 +184,7 @@ ov_SC02_016	func_800D29F8	func	def-conflict	src/ov_SC02_016/ov_SC02_016_jr_8013F
 ov_SC02_016	func_80178BF8	func	compile	src/ov_SC02_016/ov_SC02_016_jr_801789AC.c: src/ov_SC02_016/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC02_016	guess_SpawnSmallObject	func	def-conflict	src/ov_SC02_016/ov_SC02_016_jr_8017AE2C.c: func_8017BEF8: lh $2,14($17) -> lhu $2,14($17)
 ov_SC02_016	guess_TestGameFlag	func	def-conflict	src/ov_SC02_016/ov_SC02_016.c: src/ov_SC02_016/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC02_017	func_800132BC	func	def-conflict	src/ov_SC02_017/ov_SC02_017_jr_8013C98C.c: src/ov_SC02_017/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC02_017	func_800132BC	func	def-conflict	src/ov_SC02_017/ov_SC02_017_jr_8013C98C.c: src/ov_SC02_017/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC02_017	func_800139C8	func	def-conflict	src/ov_SC02_017/ov_SC02_017_jr_80154C24.c: src/ov_SC02_017/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC02_017	func_800153CC	func	def-conflict	src/ov_SC02_017/ov_SC02_017_jr_80135D20.c: src/ov_SC02_017/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC02_017	func_80015954	func	def-conflict	src/ov_SC02_017/ov_SC02_017_jr_801734BC.c: src/ov_SC02_017/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -194,7 +194,7 @@ ov_SC02_017	func_800D29F8	func	def-conflict	src/ov_SC02_017/ov_SC02_017_jr_8013F
 ov_SC02_017	func_80178BF8	func	compile	src/ov_SC02_017/ov_SC02_017_jr_801789AC.c: src/ov_SC02_017/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC02_017	guess_SpawnSmallObject	func	def-conflict	src/ov_SC02_017/ov_SC02_017_jr_8017AE2C.c: func_8017BEF8: lh $2,14($17) -> lhu $2,14($17)
 ov_SC02_017	guess_TestGameFlag	func	def-conflict	src/ov_SC02_017/ov_SC02_017.c: src/ov_SC02_017/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC02_021	func_800132BC	func	def-conflict	src/ov_SC02_021/ov_SC02_021_jr_8013C98C.c: src/ov_SC02_021/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC02_021	func_800132BC	func	def-conflict	src/ov_SC02_021/ov_SC02_021_jr_8013C98C.c: src/ov_SC02_021/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC02_021	func_800139C8	func	def-conflict	src/ov_SC02_021/ov_SC02_021_jr_80154C24.c: src/ov_SC02_021/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC02_021	func_800153CC	func	def-conflict	src/ov_SC02_021/ov_SC02_021_jr_80135D20.c: src/ov_SC02_021/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC02_021	func_80015954	func	def-conflict	src/ov_SC02_021/ov_SC02_021_jr_8012ACE0.c: src/ov_SC02_021/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -204,7 +204,7 @@ ov_SC02_021	func_800D29F8	func	def-conflict	src/ov_SC02_021/ov_SC02_021_jr_8013F
 ov_SC02_021	func_80178BF8	func	compile	src/ov_SC02_021/ov_SC02_021_jr_801789AC.c: src/ov_SC02_021/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC02_021	guess_SpawnSmallObject	func	def-conflict	src/ov_SC02_021/ov_SC02_021_jr_8017AE2C.c: func_8017BEF8: lh $2,14($17) -> lhu $2,14($17)
 ov_SC02_021	guess_TestGameFlag	func	def-conflict	src/ov_SC02_021/ov_SC02_021.c: src/ov_SC02_021/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC02_026	func_800132BC	func	def-conflict	src/ov_SC02_026/ov_SC02_026_jr_8013C98C.c: src/ov_SC02_026/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC02_026	func_800132BC	func	def-conflict	src/ov_SC02_026/ov_SC02_026_jr_8013C98C.c: src/ov_SC02_026/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC02_026	func_800139C8	func	def-conflict	src/ov_SC02_026/ov_SC02_026_jr_80154C24.c: src/ov_SC02_026/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC02_026	func_800153CC	func	def-conflict	src/ov_SC02_026/ov_SC02_026_jr_80135D20.c: src/ov_SC02_026/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC02_026	func_80015954	func	def-conflict	src/ov_SC02_026/ov_SC02_026_jr_801734BC.c: src/ov_SC02_026/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -215,7 +215,7 @@ ov_SC02_026	func_800D29F8	func	def-conflict	src/ov_SC02_026/ov_SC02_026_jr_8013F
 ov_SC02_026	func_80178BF8	func	compile	src/ov_SC02_026/ov_SC02_026_jr_801789AC.c: src/ov_SC02_026/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC02_026	guess_SpawnSmallObject	func	def-conflict	src/ov_SC02_026/ov_SC02_026_jr_8017AE2C.c: func_8017BEBC: lh $3,36($sp) -> lhu $3,36($sp)
 ov_SC02_026	guess_TestGameFlag	func	def-conflict	src/ov_SC02_026/ov_SC02_026.c: src/ov_SC02_026/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC02_027	func_800132BC	func	def-conflict	src/ov_SC02_027/ov_SC02_027_jr_8013C98C.c: src/ov_SC02_027/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC02_027	func_800132BC	func	def-conflict	src/ov_SC02_027/ov_SC02_027_jr_8013C98C.c: src/ov_SC02_027/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC02_027	func_800139C8	func	def-conflict	src/ov_SC02_027/ov_SC02_027_jr_80154C24.c: src/ov_SC02_027/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC02_027	func_800153CC	func	def-conflict	src/ov_SC02_027/ov_SC02_027_jr_80135D20.c: src/ov_SC02_027/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC02_027	func_80015954	func	def-conflict	src/ov_SC02_027/ov_SC02_027_jr_801734BC.c: src/ov_SC02_027/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -226,7 +226,7 @@ ov_SC02_027	func_800D29F8	func	def-conflict	src/ov_SC02_027/ov_SC02_027_jr_8013F
 ov_SC02_027	func_80178BF8	func	compile	src/ov_SC02_027/ov_SC02_027_jr_801789AC.c: src/ov_SC02_027/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC02_027	guess_SpawnSmallObject	func	def-conflict	src/ov_SC02_027/ov_SC02_027_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC02_027	guess_TestGameFlag	func	def-conflict	src/ov_SC02_027/ov_SC02_027.c: src/ov_SC02_027/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC02_028	func_800132BC	func	def-conflict	src/ov_SC02_028/ov_SC02_028_jr_8013C98C.c: src/ov_SC02_028/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC02_028	func_800132BC	func	def-conflict	src/ov_SC02_028/ov_SC02_028_jr_8013C98C.c: src/ov_SC02_028/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC02_028	func_800139C8	func	def-conflict	src/ov_SC02_028/ov_SC02_028_jr_80154C24.c: src/ov_SC02_028/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC02_028	func_800153CC	func	def-conflict	src/ov_SC02_028/ov_SC02_028_jr_80135D20.c: src/ov_SC02_028/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC02_028	func_80015954	func	def-conflict	src/ov_SC02_028/ov_SC02_028_jr_801734BC.c: src/ov_SC02_028/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -237,7 +237,7 @@ ov_SC02_028	func_800D29F8	func	def-conflict	src/ov_SC02_028/ov_SC02_028_jr_8013F
 ov_SC02_028	func_80184268	func	def-conflict	src/ov_SC02_028/ov_SC02_028_jr_8017D898.c: func_801840C8: sll $5,$17,16 -> move $5,$17
 ov_SC02_028	guess_SpawnSmallObject	func	def-conflict	src/ov_SC02_028/ov_SC02_028_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC02_028	guess_TestGameFlag	func	def-conflict	src/ov_SC02_028/ov_SC02_028.c: src/ov_SC02_028/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC02_031	func_800132BC	func	def-conflict	src/ov_SC02_031/ov_SC02_031_jr_8013C98C.c: src/ov_SC02_031/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC02_031	func_800132BC	func	def-conflict	src/ov_SC02_031/ov_SC02_031_jr_8013C98C.c: src/ov_SC02_031/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC02_031	func_800139C8	func	def-conflict	src/ov_SC02_031/ov_SC02_031_jr_80154C24.c: src/ov_SC02_031/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC02_031	func_800153CC	func	def-conflict	src/ov_SC02_031/ov_SC02_031_jr_80135D20.c: src/ov_SC02_031/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC02_031	func_80015954	func	def-conflict	src/ov_SC02_031/ov_SC02_031_jr_801734BC.c: src/ov_SC02_031/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -248,7 +248,7 @@ ov_SC02_031	func_80178BF8	func	compile	src/ov_SC02_031/ov_SC02_031_jr_801789AC.c
 ov_SC02_031	guess_SpawnSmallObject	func	def-conflict	src/ov_SC02_031/ov_SC02_031_jr_8017AE2C.c: func_8017BEBC: lh $3,36($sp) -> lhu $3,36($sp)
 ov_SC02_031	guess_TestGameFlag	func	def-conflict	src/ov_SC02_031/ov_SC02_031.c: src/ov_SC02_031/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
 ov_SC02_031	guess_TickWaitTimer	func	compile	src/ov_SC02_031/ov_SC02_031_jr_8017AE2C.c:1839: too few arguments to function `guess_TickWaitTimer'
-ov_SC02_035	func_800132BC	func	def-conflict	src/ov_SC02_035/ov_SC02_035_jr_8013C98C.c: src/ov_SC02_035/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC02_035	func_800132BC	func	def-conflict	src/ov_SC02_035/ov_SC02_035_jr_8013C98C.c: src/ov_SC02_035/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC02_035	func_800139C8	func	def-conflict	src/ov_SC02_035/ov_SC02_035_jr_80154C24.c: src/ov_SC02_035/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC02_035	func_800153CC	func	def-conflict	src/ov_SC02_035/ov_SC02_035_jr_80135D20.c: src/ov_SC02_035/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC02_035	func_80015954	func	def-conflict	src/ov_SC02_035/ov_SC02_035_jr_801734BC.c: src/ov_SC02_035/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -258,7 +258,7 @@ ov_SC02_035	func_800D27DC	func	def-conflict	src/ov_SC02_035/ov_SC02_035_jr_8013F
 ov_SC02_035	func_800D29F8	func	def-conflict	src/ov_SC02_035/ov_SC02_035_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC02_035	guess_SpawnSmallObject	func	def-conflict	src/ov_SC02_035/ov_SC02_035_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC02_035	guess_TestGameFlag	func	def-conflict	src/ov_SC02_035/ov_SC02_035.c: src/ov_SC02_035/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC02_037	func_800132BC	func	def-conflict	src/ov_SC02_037/ov_SC02_037_jr_8013C98C.c: src/ov_SC02_037/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC02_037	func_800132BC	func	def-conflict	src/ov_SC02_037/ov_SC02_037_jr_8013C98C.c: src/ov_SC02_037/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC02_037	func_800139C8	func	def-conflict	src/ov_SC02_037/ov_SC02_037_jr_801555F4.c: src/ov_SC02_037/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC02_037	func_800153CC	func	def-conflict	src/ov_SC02_037/ov_SC02_037_jr_80135EB0.c: src/ov_SC02_037/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC02_037	func_80015954	func	def-conflict	src/ov_SC02_037/ov_SC02_037_jr_8016AB6C.c:17: conflicting types for `func_80015954'
@@ -269,7 +269,7 @@ ov_SC02_037	func_800D29F8	func	def-conflict	src/ov_SC02_037/ov_SC02_037_jr_8013F
 ov_SC02_037	guess_SpawnSmallObject	func	def-conflict	src/ov_SC02_037/ov_SC02_037_jr_801555F4.c: src/ov_SC02_037/../shared/ov/func_80156848.h:4: conflicting types for `guess_SpawnSmallObject'
 ov_SC02_037	guess_TestGameFlag	func	def-conflict	src/ov_SC02_037/ov_SC02_037_jr_8013F350.c: src/ov_SC02_037/../shared/ov/func_80141CA4.h:3: conflicting types for `guess_TestGameFlag'
 ov_SC02_037	guess_g_MenuStep	data	asm	src/ov_SC02_037/ov_SC02_037_jr_8013F350.c: func_80141A60: li $3,0x0000fff8 # 65528 -> li $4,0x0000fff8 # 65528
-ov_SC02_039	func_800132BC	func	def-conflict	src/ov_SC02_039/ov_SC02_039_jr_8013C98C.c: src/ov_SC02_039/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC02_039	func_800132BC	func	def-conflict	src/ov_SC02_039/ov_SC02_039_jr_8013C98C.c: src/ov_SC02_039/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC02_039	func_800139C8	func	def-conflict	src/ov_SC02_039/ov_SC02_039_jr_80154C24.c: src/ov_SC02_039/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC02_039	func_800153CC	func	def-conflict	src/ov_SC02_039/ov_SC02_039_jr_80135D20.c: src/ov_SC02_039/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC02_039	func_80015954	func	def-conflict	src/ov_SC02_039/ov_SC02_039_jr_801734BC.c: src/ov_SC02_039/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -278,7 +278,7 @@ ov_SC02_039	func_800D27DC	func	def-conflict	src/ov_SC02_039/ov_SC02_039_jr_8013F
 ov_SC02_039	func_800D29F8	func	def-conflict	src/ov_SC02_039/ov_SC02_039_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC02_039	guess_SpawnSmallObject	func	def-conflict	src/ov_SC02_039/ov_SC02_039_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC02_039	guess_TestGameFlag	func	def-conflict	src/ov_SC02_039/ov_SC02_039.c: src/ov_SC02_039/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC02_041	func_800132BC	func	def-conflict	src/ov_SC02_041/ov_SC02_041_jr_8013C98C.c: src/ov_SC02_041/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC02_041	func_800132BC	func	def-conflict	src/ov_SC02_041/ov_SC02_041_jr_8013C98C.c: src/ov_SC02_041/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC02_041	func_800139C8	func	def-conflict	src/ov_SC02_041/ov_SC02_041_jr_80154C24.c: src/ov_SC02_041/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC02_041	func_800153CC	func	def-conflict	src/ov_SC02_041/ov_SC02_041_jr_80135D20.c: src/ov_SC02_041/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC02_041	func_80015954	func	def-conflict	src/ov_SC02_041/ov_SC02_041_jr_8012ACE0.c: src/ov_SC02_041/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -288,7 +288,7 @@ ov_SC02_041	func_800D29F8	func	def-conflict	src/ov_SC02_041/ov_SC02_041_jr_8013F
 ov_SC02_041	func_80178BF8	func	compile	src/ov_SC02_041/ov_SC02_041_jr_801789AC.c: src/ov_SC02_041/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC02_041	guess_SpawnSmallObject	func	def-conflict	src/ov_SC02_041/ov_SC02_041_jr_8017BEBC.c: func_8017EC1C: lh $2,36($sp) -> lhu $2,36($sp)
 ov_SC02_041	guess_TestGameFlag	func	def-conflict	src/ov_SC02_041/ov_SC02_041.c: src/ov_SC02_041/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_001	func_800132BC	func	def-conflict	src/ov_SC03_001/ov_SC03_001_jr_8013C98C.c: src/ov_SC03_001/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_001	func_800132BC	func	def-conflict	src/ov_SC03_001/ov_SC03_001_jr_8013C98C.c: src/ov_SC03_001/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_001	func_800139C8	func	def-conflict	src/ov_SC03_001/ov_SC03_001_jr_80154C24.c: src/ov_SC03_001/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_001	func_800153CC	func	def-conflict	src/ov_SC03_001/ov_SC03_001_jr_80135D20.c: src/ov_SC03_001/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_001	func_80015954	func	def-conflict	src/ov_SC03_001/ov_SC03_001_jr_801734BC.c: src/ov_SC03_001/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -297,7 +297,7 @@ ov_SC03_001	func_800D27DC	func	def-conflict	src/ov_SC03_001/ov_SC03_001_jr_8013F
 ov_SC03_001	func_800D29F8	func	def-conflict	src/ov_SC03_001/ov_SC03_001_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_001	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_001/ov_SC03_001_jr_8017AE2C.c: func_8017C374: lh $2,14($17) -> lhu $2,14($17)
 ov_SC03_001	guess_TestGameFlag	func	def-conflict	src/ov_SC03_001/ov_SC03_001.c: src/ov_SC03_001/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_002	func_800132BC	func	def-conflict	src/ov_SC03_002/ov_SC03_002_jr_8013C98C.c: src/ov_SC03_002/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_002	func_800132BC	func	def-conflict	src/ov_SC03_002/ov_SC03_002_jr_8013C98C.c: src/ov_SC03_002/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_002	func_800139C8	func	def-conflict	src/ov_SC03_002/ov_SC03_002_jr_80154C24.c: src/ov_SC03_002/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_002	func_800153CC	func	def-conflict	src/ov_SC03_002/ov_SC03_002_jr_80135D20.c: src/ov_SC03_002/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_002	func_80015954	func	def-conflict	src/ov_SC03_002/ov_SC03_002_jr_8012ACE0.c: src/ov_SC03_002/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -307,7 +307,7 @@ ov_SC03_002	func_800D29F8	func	def-conflict	src/ov_SC03_002/ov_SC03_002_jr_8013F
 ov_SC03_002	func_80178BF8	func	compile	src/ov_SC03_002/ov_SC03_002_jr_801789AC.c: src/ov_SC03_002/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC03_002	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_002/ov_SC03_002_jr_8017AE2C.c: func_8017BEBC: lh $3,36($sp) -> lhu $3,36($sp)
 ov_SC03_002	guess_TestGameFlag	func	def-conflict	src/ov_SC03_002/ov_SC03_002.c: src/ov_SC03_002/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_003	func_800132BC	func	def-conflict	src/ov_SC03_003/ov_SC03_003_jr_8013C98C.c: src/ov_SC03_003/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_003	func_800132BC	func	def-conflict	src/ov_SC03_003/ov_SC03_003_jr_8013C98C.c: src/ov_SC03_003/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_003	func_800139C8	func	def-conflict	src/ov_SC03_003/ov_SC03_003_jr_80154C24.c: src/ov_SC03_003/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_003	func_800153CC	func	def-conflict	src/ov_SC03_003/ov_SC03_003_jr_80135D20.c: src/ov_SC03_003/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_003	func_80015954	func	def-conflict	src/ov_SC03_003/ov_SC03_003_jr_8012ACE0.c: src/ov_SC03_003/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -316,7 +316,7 @@ ov_SC03_003	func_800D27DC	func	def-conflict	src/ov_SC03_003/ov_SC03_003_jr_8013F
 ov_SC03_003	func_800D29F8	func	def-conflict	src/ov_SC03_003/ov_SC03_003_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_003	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_003/ov_SC03_003_jr_8017D5C0.c: func_8017E844: sll $2,$2,16 -> andi $2,$2,0xffff
 ov_SC03_003	guess_TestGameFlag	func	def-conflict	src/ov_SC03_003/ov_SC03_003.c: src/ov_SC03_003/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_006	func_800132BC	func	def-conflict	src/ov_SC03_006/ov_SC03_006_jr_8013C98C.c: src/ov_SC03_006/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_006	func_800132BC	func	def-conflict	src/ov_SC03_006/ov_SC03_006_jr_8013C98C.c: src/ov_SC03_006/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_006	func_800139C8	func	def-conflict	src/ov_SC03_006/ov_SC03_006_jr_80154C24.c: src/ov_SC03_006/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_006	func_800153CC	func	def-conflict	src/ov_SC03_006/ov_SC03_006_jr_80135D20.c: src/ov_SC03_006/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_006	func_80015954	func	def-conflict	src/ov_SC03_006/ov_SC03_006_jr_801734BC.c: src/ov_SC03_006/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -326,7 +326,7 @@ ov_SC03_006	func_800D29F8	func	def-conflict	src/ov_SC03_006/ov_SC03_006_jr_8013F
 ov_SC03_006	func_80178BF8	func	compile	src/ov_SC03_006/ov_SC03_006_jr_801789AC.c: src/ov_SC03_006/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC03_006	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c: func_8017BEF8: lh $2,14($17) -> lhu $2,14($17)
 ov_SC03_006	guess_TestGameFlag	func	def-conflict	src/ov_SC03_006/ov_SC03_006.c: src/ov_SC03_006/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_007	func_800132BC	func	def-conflict	src/ov_SC03_007/ov_SC03_007_jr_8013C98C.c: src/ov_SC03_007/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_007	func_800132BC	func	def-conflict	src/ov_SC03_007/ov_SC03_007_jr_8013C98C.c: src/ov_SC03_007/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_007	func_800139C8	func	def-conflict	src/ov_SC03_007/ov_SC03_007_jr_80154C24.c: src/ov_SC03_007/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_007	func_800153CC	func	def-conflict	src/ov_SC03_007/ov_SC03_007_jr_80135D20.c: src/ov_SC03_007/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_007	func_80015954	func	def-conflict	src/ov_SC03_007/ov_SC03_007_jr_801734BC.c: src/ov_SC03_007/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -336,7 +336,7 @@ ov_SC03_007	func_800D29F8	func	def-conflict	src/ov_SC03_007/ov_SC03_007_jr_8013F
 ov_SC03_007	func_80178BF8	func	compile	src/ov_SC03_007/ov_SC03_007_jr_801789AC.c: src/ov_SC03_007/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC03_007	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_007/ov_SC03_007_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC03_007	guess_TestGameFlag	func	def-conflict	src/ov_SC03_007/ov_SC03_007.c: src/ov_SC03_007/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_010	func_800132BC	func	def-conflict	src/ov_SC03_010/ov_SC03_010_jr_8013C98C.c: src/ov_SC03_010/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_010	func_800132BC	func	def-conflict	src/ov_SC03_010/ov_SC03_010_jr_8013C98C.c: src/ov_SC03_010/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_010	func_800139C8	func	def-conflict	src/ov_SC03_010/ov_SC03_010_jr_80154C24.c: src/ov_SC03_010/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_010	func_800153CC	func	def-conflict	src/ov_SC03_010/ov_SC03_010_jr_80135D20.c: src/ov_SC03_010/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_010	func_80015954	func	def-conflict	src/ov_SC03_010/ov_SC03_010_jr_8012ACE0.c: src/ov_SC03_010/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -345,7 +345,7 @@ ov_SC03_010	func_800D27DC	func	def-conflict	src/ov_SC03_010/ov_SC03_010_jr_8013F
 ov_SC03_010	func_800D29F8	func	def-conflict	src/ov_SC03_010/ov_SC03_010_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_010	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_010/ov_SC03_010_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC03_010	guess_TestGameFlag	func	def-conflict	src/ov_SC03_010/ov_SC03_010.c: src/ov_SC03_010/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_011	func_800132BC	func	def-conflict	src/ov_SC03_011/ov_SC03_011_jr_8013C98C.c: src/ov_SC03_011/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_011	func_800132BC	func	def-conflict	src/ov_SC03_011/ov_SC03_011_jr_8013C98C.c: src/ov_SC03_011/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_011	func_800139C8	func	def-conflict	src/ov_SC03_011/ov_SC03_011_jr_80154C24.c: src/ov_SC03_011/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_011	func_800153CC	func	def-conflict	src/ov_SC03_011/ov_SC03_011_jr_80135D20.c: src/ov_SC03_011/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_011	func_80015954	func	def-conflict	src/ov_SC03_011/ov_SC03_011_jr_801734BC.c: src/ov_SC03_011/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -355,7 +355,7 @@ ov_SC03_011	func_800D29F8	func	def-conflict	src/ov_SC03_011/ov_SC03_011_jr_8013F
 ov_SC03_011	func_80178BF8	func	compile	src/ov_SC03_011/ov_SC03_011_jr_801789AC.c: src/ov_SC03_011/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC03_011	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_011/ov_SC03_011_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC03_011	guess_TestGameFlag	func	def-conflict	src/ov_SC03_011/ov_SC03_011.c: src/ov_SC03_011/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_012	func_800132BC	func	def-conflict	src/ov_SC03_012/ov_SC03_012_jr_8013C98C.c: src/ov_SC03_012/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_012	func_800132BC	func	def-conflict	src/ov_SC03_012/ov_SC03_012_jr_8013C98C.c: src/ov_SC03_012/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_012	func_800139C8	func	def-conflict	src/ov_SC03_012/ov_SC03_012_jr_80154C24.c: src/ov_SC03_012/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_012	func_800153CC	func	def-conflict	src/ov_SC03_012/ov_SC03_012_jr_80135D20.c: src/ov_SC03_012/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_012	func_80015954	func	def-conflict	src/ov_SC03_012/ov_SC03_012_jr_8012ACE0.c: src/ov_SC03_012/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -364,7 +364,7 @@ ov_SC03_012	func_800D27DC	func	def-conflict	src/ov_SC03_012/ov_SC03_012_jr_8013F
 ov_SC03_012	func_800D29F8	func	def-conflict	src/ov_SC03_012/ov_SC03_012_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_012	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_012/ov_SC03_012_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC03_012	guess_TestGameFlag	func	def-conflict	src/ov_SC03_012/ov_SC03_012.c: src/ov_SC03_012/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_013	func_800132BC	func	def-conflict	src/ov_SC03_013/ov_SC03_013_jr_8013C98C.c: src/ov_SC03_013/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_013	func_800132BC	func	def-conflict	src/ov_SC03_013/ov_SC03_013_jr_8013C98C.c: src/ov_SC03_013/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_013	func_800139C8	func	def-conflict	src/ov_SC03_013/ov_SC03_013_jr_80154C24.c: src/ov_SC03_013/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_013	func_800153CC	func	def-conflict	src/ov_SC03_013/ov_SC03_013_jr_80135D20.c: src/ov_SC03_013/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_013	func_80015954	func	def-conflict	src/ov_SC03_013/ov_SC03_013_jr_801734BC.c: src/ov_SC03_013/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -374,7 +374,7 @@ ov_SC03_013	func_800D27DC	func	def-conflict	src/ov_SC03_013/ov_SC03_013_jr_8013F
 ov_SC03_013	func_800D29F8	func	def-conflict	src/ov_SC03_013/ov_SC03_013_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_013	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_013/ov_SC03_013_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC03_013	guess_TestGameFlag	func	def-conflict	src/ov_SC03_013/ov_SC03_013.c: src/ov_SC03_013/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_014	func_800132BC	func	def-conflict	src/ov_SC03_014/ov_SC03_014_jr_8013C98C.c: src/ov_SC03_014/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_014	func_800132BC	func	def-conflict	src/ov_SC03_014/ov_SC03_014_jr_8013C98C.c: src/ov_SC03_014/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_014	func_800139C8	func	def-conflict	src/ov_SC03_014/ov_SC03_014_jr_80154C24.c: src/ov_SC03_014/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_014	func_800153CC	func	def-conflict	src/ov_SC03_014/ov_SC03_014_jr_80135D20.c: src/ov_SC03_014/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_014	func_80015954	func	def-conflict	src/ov_SC03_014/ov_SC03_014_jr_801734BC.c: src/ov_SC03_014/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -385,7 +385,7 @@ ov_SC03_014	func_80178BF8	func	compile	src/ov_SC03_014/ov_SC03_014_jr_801789AC.c
 ov_SC03_014	func_8018AFD0	func	def-conflict	src/ov_SC03_014/ov_SC03_014_jr_801848E4.c: func_8018AE30: sll $5,$17,16 -> move $5,$17
 ov_SC03_014	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_014/ov_SC03_014_jr_8017AE2C.c: func_8017C084: lh $3,14($2) -> lhu $3,14($2)
 ov_SC03_014	guess_TestGameFlag	func	def-conflict	src/ov_SC03_014/ov_SC03_014.c: src/ov_SC03_014/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_023	func_800132BC	func	def-conflict	src/ov_SC03_023/ov_SC03_023_jr_8013C98C.c: src/ov_SC03_023/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_023	func_800132BC	func	def-conflict	src/ov_SC03_023/ov_SC03_023_jr_8013C98C.c: src/ov_SC03_023/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_023	func_800139C8	func	def-conflict	src/ov_SC03_023/ov_SC03_023_jr_80154C24.c: src/ov_SC03_023/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_023	func_800153CC	func	def-conflict	src/ov_SC03_023/ov_SC03_023_jr_80135D20.c: src/ov_SC03_023/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_023	func_80015954	func	def-conflict	src/ov_SC03_023/ov_SC03_023_jr_801734BC.c: src/ov_SC03_023/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -394,7 +394,7 @@ ov_SC03_023	func_800D27DC	func	def-conflict	src/ov_SC03_023/ov_SC03_023_jr_8013F
 ov_SC03_023	func_800D29F8	func	def-conflict	src/ov_SC03_023/ov_SC03_023_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_023	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_023/ov_SC03_023_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC03_023	guess_TestGameFlag	func	def-conflict	src/ov_SC03_023/ov_SC03_023.c: src/ov_SC03_023/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_024	func_800132BC	func	def-conflict	src/ov_SC03_024/ov_SC03_024_jr_8013C98C.c: src/ov_SC03_024/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_024	func_800132BC	func	def-conflict	src/ov_SC03_024/ov_SC03_024_jr_8013C98C.c: src/ov_SC03_024/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_024	func_800139C8	func	def-conflict	src/ov_SC03_024/ov_SC03_024_jr_80154C24.c: src/ov_SC03_024/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_024	func_800153CC	func	def-conflict	src/ov_SC03_024/ov_SC03_024_jr_80135D20.c: src/ov_SC03_024/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_024	func_80015954	func	def-conflict	src/ov_SC03_024/ov_SC03_024_jr_801734BC.c: src/ov_SC03_024/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -404,7 +404,7 @@ ov_SC03_024	func_800D29F8	func	def-conflict	src/ov_SC03_024/ov_SC03_024_jr_8013F
 ov_SC03_024	func_80186370	func	def-conflict	src/ov_SC03_024/ov_SC03_024_jr_80183BF8.c: func_801861D0: sll $5,$17,16 -> move $5,$17
 ov_SC03_024	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_024/ov_SC03_024_jr_8017AE2C.c: func_8017C084: lh $3,14($2) -> lhu $3,14($2)
 ov_SC03_024	guess_TestGameFlag	func	def-conflict	src/ov_SC03_024/ov_SC03_024.c: src/ov_SC03_024/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_028	func_800132BC	func	def-conflict	src/ov_SC03_028/ov_SC03_028_jr_8013C98C.c: src/ov_SC03_028/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_028	func_800132BC	func	def-conflict	src/ov_SC03_028/ov_SC03_028_jr_8013C98C.c: src/ov_SC03_028/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_028	func_800139C8	func	def-conflict	src/ov_SC03_028/ov_SC03_028_jr_80154C24.c: src/ov_SC03_028/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_028	func_800153CC	func	def-conflict	src/ov_SC03_028/ov_SC03_028_jr_80135D20.c: src/ov_SC03_028/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_028	func_80015954	func	def-conflict	src/ov_SC03_028/ov_SC03_028_jr_801734BC.c: src/ov_SC03_028/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -413,7 +413,7 @@ ov_SC03_028	func_800D27DC	func	def-conflict	src/ov_SC03_028/ov_SC03_028_jr_8013F
 ov_SC03_028	func_800D29F8	func	def-conflict	src/ov_SC03_028/ov_SC03_028_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_028	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_028/ov_SC03_028_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC03_028	guess_TestGameFlag	func	def-conflict	src/ov_SC03_028/ov_SC03_028.c: src/ov_SC03_028/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_029	func_800132BC	func	def-conflict	src/ov_SC03_029/ov_SC03_029_jr_8013C98C.c: src/ov_SC03_029/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_029	func_800132BC	func	def-conflict	src/ov_SC03_029/ov_SC03_029_jr_8013C98C.c: src/ov_SC03_029/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_029	func_800139C8	func	def-conflict	src/ov_SC03_029/ov_SC03_029_jr_80154C24.c: src/ov_SC03_029/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_029	func_800153CC	func	def-conflict	src/ov_SC03_029/ov_SC03_029_jr_80135D20.c: src/ov_SC03_029/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_029	func_80015954	func	def-conflict	src/ov_SC03_029/ov_SC03_029_jr_801734BC.c: src/ov_SC03_029/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -423,7 +423,7 @@ ov_SC03_029	func_800D29F8	func	def-conflict	src/ov_SC03_029/ov_SC03_029_jr_8013F
 ov_SC03_029	func_80178BF8	func	compile	src/ov_SC03_029/ov_SC03_029_jr_801789AC.c: src/ov_SC03_029/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC03_029	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_029/ov_SC03_029_jr_8017AE2C.c: func_8017BEF8: lh $2,14($17) -> lhu $2,14($17)
 ov_SC03_029	guess_TestGameFlag	func	def-conflict	src/ov_SC03_029/ov_SC03_029.c: src/ov_SC03_029/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_030	func_800132BC	func	def-conflict	src/ov_SC03_030/ov_SC03_030_jr_8013C98C.c: src/ov_SC03_030/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_030	func_800132BC	func	def-conflict	src/ov_SC03_030/ov_SC03_030_jr_8013C98C.c: src/ov_SC03_030/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_030	func_800139C8	func	def-conflict	src/ov_SC03_030/ov_SC03_030_jr_80154C24.c: src/ov_SC03_030/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_030	func_800153CC	func	def-conflict	src/ov_SC03_030/ov_SC03_030_jr_80135D20.c: src/ov_SC03_030/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_030	func_80015954	func	def-conflict	src/ov_SC03_030/ov_SC03_030_jr_8012ACE0.c: src/ov_SC03_030/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -432,7 +432,7 @@ ov_SC03_030	func_800D27DC	func	def-conflict	src/ov_SC03_030/ov_SC03_030_jr_8013F
 ov_SC03_030	func_800D29F8	func	def-conflict	src/ov_SC03_030/ov_SC03_030_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_030	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_030/ov_SC03_030_jr_8017AE2C.c: func_8017BEF8: lh $2,14($17) -> lhu $2,14($17)
 ov_SC03_030	guess_TestGameFlag	func	def-conflict	src/ov_SC03_030/ov_SC03_030.c: src/ov_SC03_030/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_031	func_800132BC	func	def-conflict	src/ov_SC03_031/ov_SC03_031_jr_8013C98C.c: src/ov_SC03_031/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_031	func_800132BC	func	def-conflict	src/ov_SC03_031/ov_SC03_031_jr_8013C98C.c: src/ov_SC03_031/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_031	func_800139C8	func	def-conflict	src/ov_SC03_031/ov_SC03_031_jr_80154C24.c: src/ov_SC03_031/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_031	func_800153CC	func	def-conflict	src/ov_SC03_031/ov_SC03_031_jr_80135D20.c: src/ov_SC03_031/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_031	func_80015954	func	def-conflict	src/ov_SC03_031/ov_SC03_031_jr_801734BC.c: src/ov_SC03_031/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -442,7 +442,7 @@ ov_SC03_031	func_800D29F8	func	def-conflict	src/ov_SC03_031/ov_SC03_031_jr_8013F
 ov_SC03_031	func_80178BF8	func	compile	src/ov_SC03_031/ov_SC03_031_jr_801789AC.c: src/ov_SC03_031/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC03_031	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_031/ov_SC03_031_jr_8017AE2C.c: func_8017BEBC: lh $3,36($sp) -> lhu $3,36($sp)
 ov_SC03_031	guess_TestGameFlag	func	def-conflict	src/ov_SC03_031/ov_SC03_031.c: src/ov_SC03_031/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_089	func_800132BC	func	def-conflict	src/ov_SC03_089/ov_SC03_089_jr_8013C98C.c: src/ov_SC03_089/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_089	func_800132BC	func	def-conflict	src/ov_SC03_089/ov_SC03_089_jr_8013C98C.c: src/ov_SC03_089/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_089	func_800139C8	func	def-conflict	src/ov_SC03_089/ov_SC03_089_jr_80154C24.c: src/ov_SC03_089/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_089	func_800153CC	func	def-conflict	src/ov_SC03_089/ov_SC03_089_jr_80135D20.c: src/ov_SC03_089/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_089	func_80015954	func	def-conflict	src/ov_SC03_089/ov_SC03_089_jr_801734BC.c: src/ov_SC03_089/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -452,7 +452,7 @@ ov_SC03_089	func_800D27DC	func	def-conflict	src/ov_SC03_089/ov_SC03_089_jr_8013F
 ov_SC03_089	func_800D29F8	func	def-conflict	src/ov_SC03_089/ov_SC03_089_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_089	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_089/ov_SC03_089_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC03_089	guess_TestGameFlag	func	def-conflict	src/ov_SC03_089/ov_SC03_089.c: src/ov_SC03_089/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_090	func_800132BC	func	def-conflict	src/ov_SC03_090/ov_SC03_090_jr_8013C98C.c: src/ov_SC03_090/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_090	func_800132BC	func	def-conflict	src/ov_SC03_090/ov_SC03_090_jr_8013C98C.c: src/ov_SC03_090/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_090	func_800139C8	func	def-conflict	src/ov_SC03_090/ov_SC03_090_jr_80154C24.c: src/ov_SC03_090/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_090	func_800153CC	func	def-conflict	src/ov_SC03_090/ov_SC03_090_jr_80135D20.c: src/ov_SC03_090/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_090	func_80015954	func	def-conflict	src/ov_SC03_090/ov_SC03_090_jr_8012ACE0.c: src/ov_SC03_090/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -462,7 +462,7 @@ ov_SC03_090	func_800D27DC	func	def-conflict	src/ov_SC03_090/ov_SC03_090_jr_8013F
 ov_SC03_090	func_800D29F8	func	def-conflict	src/ov_SC03_090/ov_SC03_090_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_090	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_090/ov_SC03_090_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC03_090	guess_TestGameFlag	func	def-conflict	src/ov_SC03_090/ov_SC03_090.c: src/ov_SC03_090/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_091	func_800132BC	func	def-conflict	src/ov_SC03_091/ov_SC03_091_jr_8013C98C.c: src/ov_SC03_091/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_091	func_800132BC	func	def-conflict	src/ov_SC03_091/ov_SC03_091_jr_8013C98C.c: src/ov_SC03_091/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_091	func_800139C8	func	def-conflict	src/ov_SC03_091/ov_SC03_091_jr_80154C24.c: src/ov_SC03_091/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_091	func_800153CC	func	def-conflict	src/ov_SC03_091/ov_SC03_091_jr_80135D20.c: src/ov_SC03_091/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_091	func_80015954	func	def-conflict	src/ov_SC03_091/ov_SC03_091_jr_801734BC.c: src/ov_SC03_091/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -472,7 +472,7 @@ ov_SC03_091	func_800D27DC	func	def-conflict	src/ov_SC03_091/ov_SC03_091_jr_8013F
 ov_SC03_091	func_800D29F8	func	def-conflict	src/ov_SC03_091/ov_SC03_091_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_091	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_091/ov_SC03_091_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC03_091	guess_TestGameFlag	func	def-conflict	src/ov_SC03_091/ov_SC03_091.c: src/ov_SC03_091/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_092	func_800132BC	func	def-conflict	src/ov_SC03_092/ov_SC03_092_jr_8013C98C.c: src/ov_SC03_092/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_092	func_800132BC	func	def-conflict	src/ov_SC03_092/ov_SC03_092_jr_8013C98C.c: src/ov_SC03_092/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_092	func_800139C8	func	def-conflict	src/ov_SC03_092/ov_SC03_092_jr_80154C24.c: src/ov_SC03_092/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_092	func_800153CC	func	def-conflict	src/ov_SC03_092/ov_SC03_092_jr_80135D20.c: src/ov_SC03_092/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_092	func_80015954	func	def-conflict	src/ov_SC03_092/ov_SC03_092_jr_801734BC.c: src/ov_SC03_092/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -482,7 +482,7 @@ ov_SC03_092	func_800D29F8	func	def-conflict	src/ov_SC03_092/ov_SC03_092_jr_8013F
 ov_SC03_092	func_80178BF8	func	compile	src/ov_SC03_092/ov_SC03_092_jr_801789AC.c: src/ov_SC03_092/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC03_092	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_092/ov_SC03_092_jr_8017AE2C.c: func_8017CABC: lh $2,14($17) -> lhu $2,14($17)
 ov_SC03_092	guess_TestGameFlag	func	def-conflict	src/ov_SC03_092/ov_SC03_092.c: src/ov_SC03_092/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_093	func_800132BC	func	def-conflict	src/ov_SC03_093/ov_SC03_093_jr_8013C98C.c: src/ov_SC03_093/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_093	func_800132BC	func	def-conflict	src/ov_SC03_093/ov_SC03_093_jr_8013C98C.c: src/ov_SC03_093/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_093	func_800139C8	func	def-conflict	src/ov_SC03_093/ov_SC03_093_jr_80154C24.c: src/ov_SC03_093/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_093	func_800153CC	func	def-conflict	src/ov_SC03_093/ov_SC03_093_jr_80135D20.c: src/ov_SC03_093/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_093	func_80015954	func	def-conflict	src/ov_SC03_093/ov_SC03_093_jr_801734BC.c: src/ov_SC03_093/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -492,7 +492,7 @@ ov_SC03_093	func_800D27DC	func	def-conflict	src/ov_SC03_093/ov_SC03_093_jr_8013F
 ov_SC03_093	func_800D29F8	func	def-conflict	src/ov_SC03_093/ov_SC03_093_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_093	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_093/ov_SC03_093_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC03_093	guess_TestGameFlag	func	def-conflict	src/ov_SC03_093/ov_SC03_093.c: src/ov_SC03_093/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_094	func_800132BC	func	def-conflict	src/ov_SC03_094/ov_SC03_094_jr_8013C98C.c: src/ov_SC03_094/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_094	func_800132BC	func	def-conflict	src/ov_SC03_094/ov_SC03_094_jr_8013C98C.c: src/ov_SC03_094/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_094	func_800139C8	func	def-conflict	src/ov_SC03_094/ov_SC03_094_jr_80154C24.c: src/ov_SC03_094/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_094	func_800153CC	func	def-conflict	src/ov_SC03_094/ov_SC03_094_jr_80135D20.c: src/ov_SC03_094/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_094	func_80015954	func	def-conflict	src/ov_SC03_094/ov_SC03_094_jr_801734BC.c: src/ov_SC03_094/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -502,7 +502,7 @@ ov_SC03_094	func_800D27DC	func	def-conflict	src/ov_SC03_094/ov_SC03_094_jr_8013F
 ov_SC03_094	func_800D29F8	func	def-conflict	src/ov_SC03_094/ov_SC03_094_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_094	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_094/ov_SC03_094_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC03_094	guess_TestGameFlag	func	def-conflict	src/ov_SC03_094/ov_SC03_094.c: src/ov_SC03_094/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_095	func_800132BC	func	def-conflict	src/ov_SC03_095/ov_SC03_095_jr_8013C98C.c: src/ov_SC03_095/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_095	func_800132BC	func	def-conflict	src/ov_SC03_095/ov_SC03_095_jr_8013C98C.c: src/ov_SC03_095/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_095	func_800139C8	func	def-conflict	src/ov_SC03_095/ov_SC03_095_jr_80154C24.c: src/ov_SC03_095/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_095	func_800153CC	func	def-conflict	src/ov_SC03_095/ov_SC03_095_jr_80135D20.c: src/ov_SC03_095/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_095	func_80015954	func	def-conflict	src/ov_SC03_095/ov_SC03_095_jr_801734BC.c: src/ov_SC03_095/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -512,7 +512,7 @@ ov_SC03_095	func_800D27DC	func	def-conflict	src/ov_SC03_095/ov_SC03_095_jr_8013F
 ov_SC03_095	func_800D29F8	func	def-conflict	src/ov_SC03_095/ov_SC03_095_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_095	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_095/ov_SC03_095_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC03_095	guess_TestGameFlag	func	def-conflict	src/ov_SC03_095/ov_SC03_095.c: src/ov_SC03_095/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_096	func_800132BC	func	def-conflict	src/ov_SC03_096/ov_SC03_096_jr_8013C98C.c: src/ov_SC03_096/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_096	func_800132BC	func	def-conflict	src/ov_SC03_096/ov_SC03_096_jr_8013C98C.c: src/ov_SC03_096/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_096	func_800139C8	func	def-conflict	src/ov_SC03_096/ov_SC03_096_jr_80154C24.c: src/ov_SC03_096/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_096	func_800153CC	func	def-conflict	src/ov_SC03_096/ov_SC03_096_jr_80135D20.c: src/ov_SC03_096/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_096	func_80015954	func	def-conflict	src/ov_SC03_096/ov_SC03_096_jr_801734BC.c: src/ov_SC03_096/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -522,7 +522,7 @@ ov_SC03_096	func_800D27DC	func	def-conflict	src/ov_SC03_096/ov_SC03_096_jr_8013F
 ov_SC03_096	func_800D29F8	func	def-conflict	src/ov_SC03_096/ov_SC03_096_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_096	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_096/ov_SC03_096_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC03_096	guess_TestGameFlag	func	def-conflict	src/ov_SC03_096/ov_SC03_096.c: src/ov_SC03_096/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_097	func_800132BC	func	def-conflict	src/ov_SC03_097/ov_SC03_097_jr_8013C98C.c: src/ov_SC03_097/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_097	func_800132BC	func	def-conflict	src/ov_SC03_097/ov_SC03_097_jr_8013C98C.c: src/ov_SC03_097/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_097	func_800139C8	func	def-conflict	src/ov_SC03_097/ov_SC03_097_jr_80154C24.c: src/ov_SC03_097/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_097	func_800153CC	func	def-conflict	src/ov_SC03_097/ov_SC03_097_jr_80135D20.c: src/ov_SC03_097/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_097	func_80015954	func	def-conflict	src/ov_SC03_097/ov_SC03_097_jr_801734BC.c: src/ov_SC03_097/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -534,7 +534,7 @@ ov_SC03_097	func_80178BF8	func	compile	src/ov_SC03_097/ov_SC03_097_jr_801789AC.c
 ov_SC03_097	func_8018222C	func	def-conflict	src/ov_SC03_097/ov_SC03_097_jr_8017D898.c: func_8018208C: sll $5,$17,16 -> move $5,$17
 ov_SC03_097	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_097/ov_SC03_097_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC03_097	guess_TestGameFlag	func	def-conflict	src/ov_SC03_097/ov_SC03_097.c: src/ov_SC03_097/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_098	func_800132BC	func	def-conflict	src/ov_SC03_098/ov_SC03_098_jr_8013C98C.c: src/ov_SC03_098/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_098	func_800132BC	func	def-conflict	src/ov_SC03_098/ov_SC03_098_jr_8013C98C.c: src/ov_SC03_098/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_098	func_800139C8	func	def-conflict	src/ov_SC03_098/ov_SC03_098_jr_80154C24.c: src/ov_SC03_098/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_098	func_800153CC	func	def-conflict	src/ov_SC03_098/ov_SC03_098_jr_80135D20.c: src/ov_SC03_098/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_098	func_80015954	func	def-conflict	src/ov_SC03_098/ov_SC03_098_jr_801734BC.c: src/ov_SC03_098/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -544,7 +544,7 @@ ov_SC03_098	func_800D27DC	func	def-conflict	src/ov_SC03_098/ov_SC03_098_jr_8013F
 ov_SC03_098	func_800D29F8	func	def-conflict	src/ov_SC03_098/ov_SC03_098_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_098	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_098/ov_SC03_098_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC03_098	guess_TestGameFlag	func	def-conflict	src/ov_SC03_098/ov_SC03_098.c: src/ov_SC03_098/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_099	func_800132BC	func	def-conflict	src/ov_SC03_099/ov_SC03_099_jr_8013C98C.c: src/ov_SC03_099/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_099	func_800132BC	func	def-conflict	src/ov_SC03_099/ov_SC03_099_jr_8013C98C.c: src/ov_SC03_099/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_099	func_800139C8	func	def-conflict	src/ov_SC03_099/ov_SC03_099_jr_80154C24.c: src/ov_SC03_099/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_099	func_800153CC	func	def-conflict	src/ov_SC03_099/ov_SC03_099_jr_80135D20.c: src/ov_SC03_099/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_099	func_80015954	func	def-conflict	src/ov_SC03_099/ov_SC03_099_jr_8012ACE0.c: src/ov_SC03_099/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -554,7 +554,7 @@ ov_SC03_099	func_800D27DC	func	def-conflict	src/ov_SC03_099/ov_SC03_099_jr_8013F
 ov_SC03_099	func_800D29F8	func	def-conflict	src/ov_SC03_099/ov_SC03_099_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_099	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_099/ov_SC03_099_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC03_099	guess_TestGameFlag	func	def-conflict	src/ov_SC03_099/ov_SC03_099.c: src/ov_SC03_099/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_100	func_800132BC	func	def-conflict	src/ov_SC03_100/ov_SC03_100_jr_8013C98C.c: src/ov_SC03_100/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_100	func_800132BC	func	def-conflict	src/ov_SC03_100/ov_SC03_100_jr_8013C98C.c: src/ov_SC03_100/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_100	func_800139C8	func	def-conflict	src/ov_SC03_100/ov_SC03_100_jr_80154C24.c: src/ov_SC03_100/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_100	func_800153CC	func	def-conflict	src/ov_SC03_100/ov_SC03_100_jr_80135D20.c: src/ov_SC03_100/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_100	func_80015954	func	def-conflict	src/ov_SC03_100/ov_SC03_100_jr_801734BC.c: src/ov_SC03_100/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -565,7 +565,7 @@ ov_SC03_100	func_800D29F8	func	def-conflict	src/ov_SC03_100/ov_SC03_100_jr_8013F
 ov_SC03_100	func_80178BF8	func	compile	src/ov_SC03_100/ov_SC03_100_jr_801789AC.c: src/ov_SC03_100/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC03_100	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_100/ov_SC03_100_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC03_100	guess_TestGameFlag	func	def-conflict	src/ov_SC03_100/ov_SC03_100.c: src/ov_SC03_100/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_101	func_800132BC	func	def-conflict	src/ov_SC03_101/ov_SC03_101_jr_8013C98C.c: src/ov_SC03_101/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_101	func_800132BC	func	def-conflict	src/ov_SC03_101/ov_SC03_101_jr_8013C98C.c: src/ov_SC03_101/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_101	func_800139C8	func	def-conflict	src/ov_SC03_101/ov_SC03_101_jr_80154C24.c: src/ov_SC03_101/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_101	func_800153CC	func	def-conflict	src/ov_SC03_101/ov_SC03_101_jr_80135D20.c: src/ov_SC03_101/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_101	func_80015954	func	def-conflict	src/ov_SC03_101/ov_SC03_101_jr_801734BC.c: src/ov_SC03_101/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -576,7 +576,7 @@ ov_SC03_101	func_800D29F8	func	def-conflict	src/ov_SC03_101/ov_SC03_101_jr_8013F
 ov_SC03_101	func_8018278C	func	def-conflict	src/ov_SC03_101/ov_SC03_101_jr_8017CA80.c: func_801825EC: sll $5,$17,16 -> move $5,$17
 ov_SC03_101	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_101/ov_SC03_101_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC03_101	guess_TestGameFlag	func	def-conflict	src/ov_SC03_101/ov_SC03_101.c: src/ov_SC03_101/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_102	func_800132BC	func	def-conflict	src/ov_SC03_102/ov_SC03_102_jr_8013C98C.c: src/ov_SC03_102/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_102	func_800132BC	func	def-conflict	src/ov_SC03_102/ov_SC03_102_jr_8013C98C.c: src/ov_SC03_102/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_102	func_800139C8	func	def-conflict	src/ov_SC03_102/ov_SC03_102_jr_80154C24.c: src/ov_SC03_102/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_102	func_800153CC	func	def-conflict	src/ov_SC03_102/ov_SC03_102_jr_80135D20.c: src/ov_SC03_102/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_102	func_80015954	func	def-conflict	src/ov_SC03_102/ov_SC03_102_jr_801734BC.c: src/ov_SC03_102/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -586,7 +586,7 @@ ov_SC03_102	func_800D27DC	func	def-conflict	src/ov_SC03_102/ov_SC03_102_jr_8013F
 ov_SC03_102	func_800D29F8	func	def-conflict	src/ov_SC03_102/ov_SC03_102_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_102	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_102/ov_SC03_102_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC03_102	guess_TestGameFlag	func	def-conflict	src/ov_SC03_102/ov_SC03_102.c: src/ov_SC03_102/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_103	func_800132BC	func	def-conflict	src/ov_SC03_103/ov_SC03_103_jr_8013C98C.c: src/ov_SC03_103/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_103	func_800132BC	func	def-conflict	src/ov_SC03_103/ov_SC03_103_jr_8013C98C.c: src/ov_SC03_103/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_103	func_800139C8	func	def-conflict	src/ov_SC03_103/ov_SC03_103_jr_80154C24.c: src/ov_SC03_103/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_103	func_800153CC	func	def-conflict	src/ov_SC03_103/ov_SC03_103_jr_80135D20.c: src/ov_SC03_103/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_103	func_80015954	func	def-conflict	src/ov_SC03_103/ov_SC03_103_jr_801734BC.c: src/ov_SC03_103/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -596,7 +596,7 @@ ov_SC03_103	func_800D27DC	func	def-conflict	src/ov_SC03_103/ov_SC03_103_jr_8013F
 ov_SC03_103	func_800D29F8	func	def-conflict	src/ov_SC03_103/ov_SC03_103_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_103	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_103/ov_SC03_103_jr_8017AE2C.c: func_8017BEF8: lh $2,14($17) -> lhu $2,14($17)
 ov_SC03_103	guess_TestGameFlag	func	def-conflict	src/ov_SC03_103/ov_SC03_103.c: src/ov_SC03_103/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_104	func_800132BC	func	def-conflict	src/ov_SC03_104/ov_SC03_104_jr_8013C98C.c: src/ov_SC03_104/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_104	func_800132BC	func	def-conflict	src/ov_SC03_104/ov_SC03_104_jr_8013C98C.c: src/ov_SC03_104/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_104	func_800139C8	func	def-conflict	src/ov_SC03_104/ov_SC03_104_jr_80154C24.c: src/ov_SC03_104/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_104	func_800153CC	func	def-conflict	src/ov_SC03_104/ov_SC03_104_jr_80135D20.c: src/ov_SC03_104/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_104	func_80015954	func	def-conflict	src/ov_SC03_104/ov_SC03_104_jr_801734BC.c: src/ov_SC03_104/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -608,7 +608,7 @@ ov_SC03_104	func_80178BF8	func	compile	src/ov_SC03_104/ov_SC03_104_jr_801789AC.c
 ov_SC03_104	func_80185BC8	func	def-conflict	src/ov_SC03_104/ov_SC03_104_jr_80182038.c: func_80185A28: sll $5,$17,16 -> move $5,$17
 ov_SC03_104	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_104/ov_SC03_104_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC03_104	guess_TestGameFlag	func	def-conflict	src/ov_SC03_104/ov_SC03_104.c: src/ov_SC03_104/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_105	func_800132BC	func	def-conflict	src/ov_SC03_105/ov_SC03_105_jr_8013C98C.c: src/ov_SC03_105/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_105	func_800132BC	func	def-conflict	src/ov_SC03_105/ov_SC03_105_jr_8013C98C.c: src/ov_SC03_105/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_105	func_800139C8	func	def-conflict	src/ov_SC03_105/ov_SC03_105_jr_80154C24.c: src/ov_SC03_105/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_105	func_800153CC	func	def-conflict	src/ov_SC03_105/ov_SC03_105_jr_80135D20.c: src/ov_SC03_105/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_105	func_80015954	func	def-conflict	src/ov_SC03_105/ov_SC03_105_jr_8012ACE0.c: src/ov_SC03_105/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -617,7 +617,7 @@ ov_SC03_105	func_800D27DC	func	def-conflict	src/ov_SC03_105/ov_SC03_105_jr_8013F
 ov_SC03_105	func_800D29F8	func	def-conflict	src/ov_SC03_105/ov_SC03_105_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_105	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_105/ov_SC03_105_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC03_105	guess_TestGameFlag	func	def-conflict	src/ov_SC03_105/ov_SC03_105.c: src/ov_SC03_105/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_107	func_800132BC	func	def-conflict	src/ov_SC03_107/ov_SC03_107_jr_8013C98C.c: src/ov_SC03_107/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_107	func_800132BC	func	def-conflict	src/ov_SC03_107/ov_SC03_107_jr_8013C98C.c: src/ov_SC03_107/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_107	func_800139C8	func	def-conflict	src/ov_SC03_107/ov_SC03_107_jr_801555F4.c: src/ov_SC03_107/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_107	func_800153CC	func	def-conflict	src/ov_SC03_107/ov_SC03_107_jr_80135EB0.c: src/ov_SC03_107/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_107	func_80015954	func	def-conflict	src/ov_SC03_107/ov_SC03_107.c: src/ov_SC03_107/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -628,7 +628,7 @@ ov_SC03_107	func_80178BF8	func	def-conflict	src/shared/ov/func_80178B18.h:6: too
 ov_SC03_107	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_107/ov_SC03_107_jr_801555F4.c: src/ov_SC03_107/../shared/ov/func_80156848.h:4: conflicting types for `guess_SpawnSmallObject'
 ov_SC03_107	guess_TestGameFlag	func	def-conflict	src/ov_SC03_107/ov_SC03_107_jr_801549F8.c: src/ov_SC03_107/../shared/ov/func_801553C0.h:3: conflicting types for `guess_TestGameFlag'
 ov_SC03_107	guess_g_MenuStep	data	asm	src/ov_SC03_107/ov_SC03_107_jr_8013F350.c: func_80141A60: li $3,0x0000fff8 # 65528 -> li $4,0x0000fff8 # 65528
-ov_SC03_108	func_800132BC	func	def-conflict	src/ov_SC03_108/ov_SC03_108_jr_8013C98C.c: src/ov_SC03_108/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_108	func_800132BC	func	def-conflict	src/ov_SC03_108/ov_SC03_108_jr_8013C98C.c: src/ov_SC03_108/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_108	func_800139C8	func	def-conflict	src/ov_SC03_108/ov_SC03_108_jr_80154C24.c: src/ov_SC03_108/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_108	func_800153CC	func	def-conflict	src/ov_SC03_108/ov_SC03_108_jr_80135D20.c: src/ov_SC03_108/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_108	func_80015954	func	def-conflict	src/ov_SC03_108/ov_SC03_108_jr_801734BC.c: src/ov_SC03_108/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -638,7 +638,7 @@ ov_SC03_108	func_800D27DC	func	def-conflict	src/ov_SC03_108/ov_SC03_108_jr_8013F
 ov_SC03_108	func_800D29F8	func	def-conflict	src/ov_SC03_108/ov_SC03_108_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_108	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_108/ov_SC03_108_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC03_108	guess_TestGameFlag	func	def-conflict	src/ov_SC03_108/ov_SC03_108.c: src/ov_SC03_108/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_109	func_800132BC	func	def-conflict	src/ov_SC03_109/ov_SC03_109_jr_8013C98C.c: src/ov_SC03_109/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_109	func_800132BC	func	def-conflict	src/ov_SC03_109/ov_SC03_109_jr_8013C98C.c: src/ov_SC03_109/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_109	func_800139C8	func	def-conflict	src/ov_SC03_109/ov_SC03_109_jr_80154C24.c: src/ov_SC03_109/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_109	func_800153CC	func	def-conflict	src/ov_SC03_109/ov_SC03_109_jr_80135D20.c: src/ov_SC03_109/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_109	func_80015954	func	def-conflict	src/ov_SC03_109/ov_SC03_109_jr_8012ACE0.c: src/ov_SC03_109/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -649,7 +649,7 @@ ov_SC03_109	func_80178BF8	func	compile	src/ov_SC03_109/ov_SC03_109_jr_801789AC.c
 ov_SC03_109	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_109/ov_SC03_109_jr_8017AE2C.c: func_8017BEBC: lh $3,36($sp) -> lhu $3,36($sp)
 ov_SC03_109	guess_TestGameFlag	func	def-conflict	src/ov_SC03_109/ov_SC03_109.c: src/ov_SC03_109/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
 ov_SC03_109	guess_TickWaitTimer	func	compile	src/ov_SC03_109/ov_SC03_109_jr_8017C180.c:253: too few arguments to function `guess_TickWaitTimer'
-ov_SC03_110	func_800132BC	func	def-conflict	src/ov_SC03_110/ov_SC03_110_jr_8013C98C.c: src/ov_SC03_110/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_110	func_800132BC	func	def-conflict	src/ov_SC03_110/ov_SC03_110_jr_8013C98C.c: src/ov_SC03_110/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_110	func_800139C8	func	def-conflict	src/ov_SC03_110/ov_SC03_110_jr_80154C24.c: src/ov_SC03_110/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_110	func_800153CC	func	def-conflict	src/ov_SC03_110/ov_SC03_110_jr_80135D20.c: src/ov_SC03_110/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_110	func_80015954	func	def-conflict	src/ov_SC03_110/ov_SC03_110_jr_801734BC.c: src/ov_SC03_110/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -658,7 +658,7 @@ ov_SC03_110	func_800D27DC	func	def-conflict	src/ov_SC03_110/ov_SC03_110_jr_8013F
 ov_SC03_110	func_800D29F8	func	def-conflict	src/ov_SC03_110/ov_SC03_110_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_110	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_110/ov_SC03_110_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC03_110	guess_TestGameFlag	func	def-conflict	src/ov_SC03_110/ov_SC03_110.c: src/ov_SC03_110/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_111	func_800132BC	func	def-conflict	src/ov_SC03_111/ov_SC03_111_jr_8013C98C.c: src/ov_SC03_111/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_111	func_800132BC	func	def-conflict	src/ov_SC03_111/ov_SC03_111_jr_8013C98C.c: src/ov_SC03_111/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_111	func_800139C8	func	def-conflict	src/ov_SC03_111/ov_SC03_111_jr_80154C24.c: src/ov_SC03_111/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_111	func_800153CC	func	def-conflict	src/ov_SC03_111/ov_SC03_111_jr_80135D20.c: src/ov_SC03_111/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_111	func_80015954	func	def-conflict	src/ov_SC03_111/ov_SC03_111_jr_801734BC.c: src/ov_SC03_111/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -668,7 +668,7 @@ ov_SC03_111	func_800D29F8	func	def-conflict	src/ov_SC03_111/ov_SC03_111_jr_8013F
 ov_SC03_111	func_80178BF8	func	compile	src/ov_SC03_111/ov_SC03_111_jr_801789AC.c: src/ov_SC03_111/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC03_111	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_111/ov_SC03_111_jr_8017AE2C.c: func_8017CEE0: lh $2,14($17) -> lhu $2,14($17)
 ov_SC03_111	guess_TestGameFlag	func	def-conflict	src/ov_SC03_111/ov_SC03_111.c: src/ov_SC03_111/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_112	func_800132BC	func	def-conflict	src/ov_SC03_112/ov_SC03_112_jr_8013C98C.c: src/ov_SC03_112/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_112	func_800132BC	func	def-conflict	src/ov_SC03_112/ov_SC03_112_jr_8013C98C.c: src/ov_SC03_112/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_112	func_800139C8	func	def-conflict	src/ov_SC03_112/ov_SC03_112_jr_80154C24.c: src/ov_SC03_112/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_112	func_800153CC	func	def-conflict	src/ov_SC03_112/ov_SC03_112_jr_80135D20.c: src/ov_SC03_112/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_112	func_80015954	func	def-conflict	src/ov_SC03_112/ov_SC03_112_jr_8012ACE0.c: src/ov_SC03_112/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -679,7 +679,7 @@ ov_SC03_112	func_800D29F8	func	def-conflict	src/ov_SC03_112/ov_SC03_112_jr_8013F
 ov_SC03_112	func_80178BF8	func	compile	src/ov_SC03_112/ov_SC03_112_jr_801789AC.c: src/ov_SC03_112/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC03_112	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_112/ov_SC03_112_jr_8017AE2C.c: func_8017BEF8: lh $2,14($17) -> lhu $2,14($17)
 ov_SC03_112	guess_TestGameFlag	func	def-conflict	src/ov_SC03_112/ov_SC03_112.c: src/ov_SC03_112/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_113	func_800132BC	func	def-conflict	src/ov_SC03_113/ov_SC03_113_jr_8013C98C.c: src/ov_SC03_113/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_113	func_800132BC	func	def-conflict	src/ov_SC03_113/ov_SC03_113_jr_8013C98C.c: src/ov_SC03_113/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_113	func_800139C8	func	def-conflict	src/ov_SC03_113/ov_SC03_113_jr_80154C24.c: src/ov_SC03_113/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_113	func_800153CC	func	def-conflict	src/ov_SC03_113/ov_SC03_113_jr_80135D20.c: src/ov_SC03_113/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_113	func_80015954	func	def-conflict	src/ov_SC03_113/ov_SC03_113_jr_801734BC.c: src/ov_SC03_113/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -688,7 +688,7 @@ ov_SC03_113	func_800D27DC	func	def-conflict	src/ov_SC03_113/ov_SC03_113_jr_8013F
 ov_SC03_113	func_800D29F8	func	def-conflict	src/ov_SC03_113/ov_SC03_113_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_113	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_113/ov_SC03_113_jr_8017AE2C.c: func_8017BEF8: lh $2,14($17) -> lhu $2,14($17)
 ov_SC03_113	guess_TestGameFlag	func	def-conflict	src/ov_SC03_113/ov_SC03_113.c: src/ov_SC03_113/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_114	func_800132BC	func	def-conflict	src/ov_SC03_114/ov_SC03_114_jr_8013C98C.c: src/ov_SC03_114/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_114	func_800132BC	func	def-conflict	src/ov_SC03_114/ov_SC03_114_jr_8013C98C.c: src/ov_SC03_114/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_114	func_800139C8	func	def-conflict	src/ov_SC03_114/ov_SC03_114_jr_80154C24.c: src/ov_SC03_114/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_114	func_800153CC	func	def-conflict	src/ov_SC03_114/ov_SC03_114_jr_80135D20.c: src/ov_SC03_114/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_114	func_80015954	func	def-conflict	src/ov_SC03_114/ov_SC03_114_jr_801734BC.c: src/ov_SC03_114/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -697,7 +697,7 @@ ov_SC03_114	func_800D27DC	func	def-conflict	src/ov_SC03_114/ov_SC03_114_jr_8013F
 ov_SC03_114	func_800D29F8	func	def-conflict	src/ov_SC03_114/ov_SC03_114_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_114	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_114/ov_SC03_114_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC03_114	guess_TestGameFlag	func	def-conflict	src/ov_SC03_114/ov_SC03_114.c: src/ov_SC03_114/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_115	func_800132BC	func	def-conflict	src/ov_SC03_115/ov_SC03_115_jr_8013C98C.c: src/ov_SC03_115/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_115	func_800132BC	func	def-conflict	src/ov_SC03_115/ov_SC03_115_jr_8013C98C.c: src/ov_SC03_115/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_115	func_800139C8	func	def-conflict	src/ov_SC03_115/ov_SC03_115_jr_80154C24.c: src/ov_SC03_115/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_115	func_800153CC	func	def-conflict	src/ov_SC03_115/ov_SC03_115_jr_80135D20.c: src/ov_SC03_115/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_115	func_80015954	func	def-conflict	src/ov_SC03_115/ov_SC03_115_jr_801734BC.c: src/ov_SC03_115/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -707,7 +707,7 @@ ov_SC03_115	func_800D29F8	func	def-conflict	src/ov_SC03_115/ov_SC03_115_jr_8013F
 ov_SC03_115	func_80178BF8	func	compile	src/ov_SC03_115/ov_SC03_115_jr_801789AC.c: src/ov_SC03_115/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC03_115	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_115/ov_SC03_115_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC03_115	guess_TestGameFlag	func	def-conflict	src/ov_SC03_115/ov_SC03_115.c: src/ov_SC03_115/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_116	func_800132BC	func	def-conflict	src/ov_SC03_116/ov_SC03_116_jr_8013C98C.c: src/ov_SC03_116/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_116	func_800132BC	func	def-conflict	src/ov_SC03_116/ov_SC03_116_jr_8013C98C.c: src/ov_SC03_116/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_116	func_800139C8	func	def-conflict	src/ov_SC03_116/ov_SC03_116_jr_80154C24.c: src/ov_SC03_116/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_116	func_800153CC	func	def-conflict	src/ov_SC03_116/ov_SC03_116_jr_80135D20.c: src/ov_SC03_116/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_116	func_80015954	func	def-conflict	src/ov_SC03_116/ov_SC03_116_jr_801734BC.c: src/ov_SC03_116/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -716,7 +716,7 @@ ov_SC03_116	func_800D27DC	func	def-conflict	src/ov_SC03_116/ov_SC03_116_jr_8013F
 ov_SC03_116	func_800D29F8	func	def-conflict	src/ov_SC03_116/ov_SC03_116_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_116	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_116/ov_SC03_116_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC03_116	guess_TestGameFlag	func	def-conflict	src/ov_SC03_116/ov_SC03_116.c: src/ov_SC03_116/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_117	func_800132BC	func	def-conflict	src/ov_SC03_117/ov_SC03_117_jr_8013C98C.c: src/ov_SC03_117/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_117	func_800132BC	func	def-conflict	src/ov_SC03_117/ov_SC03_117_jr_8013C98C.c: src/ov_SC03_117/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_117	func_800139C8	func	def-conflict	src/ov_SC03_117/ov_SC03_117_jr_80154C24.c: src/ov_SC03_117/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_117	func_800153CC	func	def-conflict	src/ov_SC03_117/ov_SC03_117_jr_80135D20.c: src/ov_SC03_117/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_117	func_80015954	func	def-conflict	src/ov_SC03_117/ov_SC03_117_jr_801734BC.c: src/ov_SC03_117/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -726,7 +726,7 @@ ov_SC03_117	func_800D29F8	func	def-conflict	src/ov_SC03_117/ov_SC03_117_jr_8013F
 ov_SC03_117	func_80178BF8	func	compile	src/ov_SC03_117/ov_SC03_117_jr_801789AC.c: src/ov_SC03_117/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC03_117	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_117/ov_SC03_117_jr_8017BEBC.c: func_8017D5DC: lh $3,36($sp) -> lhu $3,36($sp)
 ov_SC03_117	guess_TestGameFlag	func	def-conflict	src/ov_SC03_117/ov_SC03_117.c: src/ov_SC03_117/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_118	func_800132BC	func	def-conflict	src/ov_SC03_118/ov_SC03_118_jr_8013C98C.c: src/ov_SC03_118/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_118	func_800132BC	func	def-conflict	src/ov_SC03_118/ov_SC03_118_jr_8013C98C.c: src/ov_SC03_118/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_118	func_800139C8	func	def-conflict	src/ov_SC03_118/ov_SC03_118_jr_80154C24.c: src/ov_SC03_118/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_118	func_800153CC	func	def-conflict	src/ov_SC03_118/ov_SC03_118_jr_80135D20.c: src/ov_SC03_118/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_118	func_80015954	func	def-conflict	src/ov_SC03_118/ov_SC03_118_jr_801734BC.c: src/ov_SC03_118/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -737,7 +737,7 @@ ov_SC03_118	func_80178BF8	func	compile	src/ov_SC03_118/ov_SC03_118_jr_801789AC.c
 ov_SC03_118	func_80185E7C	func	def-conflict	src/ov_SC03_118/ov_SC03_118_jr_80183830.c: func_80185CDC: sll $5,$17,16 -> move $5,$17
 ov_SC03_118	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_118/ov_SC03_118_jr_8017AE2C.c: func_8017C084: lh $3,14($2) -> lhu $3,14($2)
 ov_SC03_118	guess_TestGameFlag	func	def-conflict	src/ov_SC03_118/ov_SC03_118.c: src/ov_SC03_118/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_121	func_800132BC	func	def-conflict	src/ov_SC03_121/ov_SC03_121_jr_8013C98C.c: src/ov_SC03_121/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_121	func_800132BC	func	def-conflict	src/ov_SC03_121/ov_SC03_121_jr_8013C98C.c: src/ov_SC03_121/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_121	func_800139C8	func	def-conflict	src/ov_SC03_121/ov_SC03_121_jr_80154C24.c: src/ov_SC03_121/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_121	func_800153CC	func	def-conflict	src/ov_SC03_121/ov_SC03_121_jr_80135D20.c: src/ov_SC03_121/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_121	func_80015954	func	def-conflict	src/ov_SC03_121/ov_SC03_121_jr_801734BC.c: src/ov_SC03_121/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -746,7 +746,7 @@ ov_SC03_121	func_800D27DC	func	def-conflict	src/ov_SC03_121/ov_SC03_121_jr_8013F
 ov_SC03_121	func_800D29F8	func	def-conflict	src/ov_SC03_121/ov_SC03_121_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_121	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_121/ov_SC03_121_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC03_121	guess_TestGameFlag	func	def-conflict	src/ov_SC03_121/ov_SC03_121.c: src/ov_SC03_121/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_124	func_800132BC	func	def-conflict	src/ov_SC03_124/ov_SC03_124_jr_8013C98C.c: src/ov_SC03_124/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_124	func_800132BC	func	def-conflict	src/ov_SC03_124/ov_SC03_124_jr_8013C98C.c: src/ov_SC03_124/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_124	func_800139C8	func	def-conflict	src/ov_SC03_124/ov_SC03_124_jr_80154C24.c: src/ov_SC03_124/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_124	func_800153CC	func	def-conflict	src/ov_SC03_124/ov_SC03_124_jr_80135D20.c: src/ov_SC03_124/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_124	func_80015954	func	def-conflict	src/ov_SC03_124/ov_SC03_124_jr_801734BC.c: src/ov_SC03_124/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -756,7 +756,7 @@ ov_SC03_124	func_800D29F8	func	def-conflict	src/ov_SC03_124/ov_SC03_124_jr_8013F
 ov_SC03_124	func_80178BF8	func	compile	src/ov_SC03_124/ov_SC03_124_jr_801789AC.c: src/ov_SC03_124/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC03_124	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_124/ov_SC03_124_jr_8017AE2C.c: func_8017C374: lh $2,14($17) -> lhu $2,14($17)
 ov_SC03_124	guess_TestGameFlag	func	def-conflict	src/ov_SC03_124/ov_SC03_124.c: src/ov_SC03_124/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_125	func_800132BC	func	def-conflict	src/ov_SC03_125/ov_SC03_125_jr_8013C98C.c: src/ov_SC03_125/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_125	func_800132BC	func	def-conflict	src/ov_SC03_125/ov_SC03_125_jr_8013C98C.c: src/ov_SC03_125/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_125	func_800139C8	func	def-conflict	src/ov_SC03_125/ov_SC03_125_jr_80154C24.c: src/ov_SC03_125/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_125	func_800153CC	func	def-conflict	src/ov_SC03_125/ov_SC03_125_jr_80135D20.c: src/ov_SC03_125/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_125	func_80015954	func	def-conflict	src/ov_SC03_125/ov_SC03_125_jr_801734BC.c: src/ov_SC03_125/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -766,7 +766,7 @@ ov_SC03_125	func_800D29F8	func	def-conflict	src/ov_SC03_125/ov_SC03_125_jr_8013F
 ov_SC03_125	func_80178BF8	func	compile	src/ov_SC03_125/ov_SC03_125_jr_801789AC.c: src/ov_SC03_125/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC03_125	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_125/ov_SC03_125_jr_8017AE2C.c: func_8017BEBC: lh $3,36($sp) -> lhu $3,36($sp)
 ov_SC03_125	guess_TestGameFlag	func	def-conflict	src/ov_SC03_125/ov_SC03_125.c: src/ov_SC03_125/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC03_126	func_800132BC	func	def-conflict	src/ov_SC03_126/ov_SC03_126_jr_8013C98C.c: src/ov_SC03_126/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC03_126	func_800132BC	func	def-conflict	src/ov_SC03_126/ov_SC03_126_jr_8013C98C.c: src/ov_SC03_126/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC03_126	func_800139C8	func	def-conflict	src/ov_SC03_126/ov_SC03_126_jr_80154C24.c: src/ov_SC03_126/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC03_126	func_800153CC	func	def-conflict	src/ov_SC03_126/ov_SC03_126_jr_80135D20.c: src/ov_SC03_126/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC03_126	func_80015954	func	def-conflict	src/ov_SC03_126/ov_SC03_126_jr_801734BC.c: src/ov_SC03_126/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -775,7 +775,7 @@ ov_SC03_126	func_800D27DC	func	def-conflict	src/ov_SC03_126/ov_SC03_126_jr_8013F
 ov_SC03_126	func_800D29F8	func	def-conflict	src/ov_SC03_126/ov_SC03_126_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC03_126	guess_SpawnSmallObject	func	def-conflict	src/ov_SC03_126/ov_SC03_126_jr_8017D5C0.c: func_8017E844: sll $2,$2,16 -> andi $2,$2,0xffff
 ov_SC03_126	guess_TestGameFlag	func	def-conflict	src/ov_SC03_126/ov_SC03_126.c: src/ov_SC03_126/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC04_000	func_800132BC	func	def-conflict	src/ov_SC04_000/ov_SC04_000_jr_8013C98C.c: src/ov_SC04_000/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC04_000	func_800132BC	func	def-conflict	src/ov_SC04_000/ov_SC04_000_jr_8013C98C.c: src/ov_SC04_000/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC04_000	func_800139C8	func	def-conflict	src/ov_SC04_000/ov_SC04_000_jr_80154C24.c: src/ov_SC04_000/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC04_000	func_800153CC	func	def-conflict	src/ov_SC04_000/ov_SC04_000_jr_80135D20.c: src/ov_SC04_000/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC04_000	func_80015954	func	def-conflict	src/ov_SC04_000/ov_SC04_000_jr_801734BC.c: src/ov_SC04_000/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -785,7 +785,7 @@ ov_SC04_000	func_800D29F8	func	def-conflict	src/ov_SC04_000/ov_SC04_000_jr_8013F
 ov_SC04_000	func_80178BF8	func	compile	src/ov_SC04_000/ov_SC04_000_jr_801789AC.c: src/ov_SC04_000/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC04_000	guess_SpawnSmallObject	func	def-conflict	src/ov_SC04_000/ov_SC04_000_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC04_000	guess_TestGameFlag	func	def-conflict	src/ov_SC04_000/ov_SC04_000.c: src/ov_SC04_000/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC04_002	func_800132BC	func	def-conflict	src/ov_SC04_002/ov_SC04_002_jr_8013C98C.c: src/ov_SC04_002/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC04_002	func_800132BC	func	def-conflict	src/ov_SC04_002/ov_SC04_002_jr_8013C98C.c: src/ov_SC04_002/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC04_002	func_800139C8	func	def-conflict	src/ov_SC04_002/ov_SC04_002_jr_80154C24.c: src/ov_SC04_002/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC04_002	func_800153CC	func	def-conflict	src/ov_SC04_002/ov_SC04_002_jr_80135D20.c: src/ov_SC04_002/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC04_002	func_80015954	func	def-conflict	src/ov_SC04_002/ov_SC04_002_jr_8012ACE0.c: src/ov_SC04_002/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -795,7 +795,7 @@ ov_SC04_002	func_800D29F8	func	def-conflict	src/ov_SC04_002/ov_SC04_002_jr_8013F
 ov_SC04_002	func_80178BF8	func	compile	src/ov_SC04_002/ov_SC04_002_jr_801789AC.c: src/ov_SC04_002/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC04_002	guess_SpawnSmallObject	func	def-conflict	src/ov_SC04_002/ov_SC04_002_jr_8017BEBC.c: func_801808F4: lh $2,36($sp) -> lhu $2,36($sp)
 ov_SC04_002	guess_TestGameFlag	func	def-conflict	src/ov_SC04_002/ov_SC04_002.c: src/ov_SC04_002/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC04_003	func_800132BC	func	def-conflict	src/ov_SC04_003/ov_SC04_003_jr_8013C98C.c: src/ov_SC04_003/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC04_003	func_800132BC	func	def-conflict	src/ov_SC04_003/ov_SC04_003_jr_8013C98C.c: src/ov_SC04_003/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC04_003	func_800139C8	func	def-conflict	src/ov_SC04_003/ov_SC04_003_jr_80154C24.c: src/ov_SC04_003/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC04_003	func_800153CC	func	def-conflict	src/ov_SC04_003/ov_SC04_003_jr_80135D20.c: src/ov_SC04_003/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC04_003	func_80015954	func	def-conflict	src/ov_SC04_003/ov_SC04_003_jr_801734BC.c: src/ov_SC04_003/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -805,7 +805,7 @@ ov_SC04_003	func_800D29F8	func	def-conflict	src/ov_SC04_003/ov_SC04_003_jr_8013F
 ov_SC04_003	func_80178BF8	func	compile	src/ov_SC04_003/ov_SC04_003_jr_801789AC.c: src/ov_SC04_003/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC04_003	guess_SpawnSmallObject	func	def-conflict	src/ov_SC04_003/ov_SC04_003_jr_8017BEBC.c: func_80181708: lh $2,14($16) -> lhu $2,14($16)
 ov_SC04_003	guess_TestGameFlag	func	def-conflict	src/ov_SC04_003/ov_SC04_003.c: src/ov_SC04_003/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC04_004	func_800132BC	func	def-conflict	src/ov_SC04_004/ov_SC04_004_jr_8013C98C.c: src/ov_SC04_004/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC04_004	func_800132BC	func	def-conflict	src/ov_SC04_004/ov_SC04_004_jr_8013C98C.c: src/ov_SC04_004/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC04_004	func_800139C8	func	def-conflict	src/ov_SC04_004/ov_SC04_004_jr_80154C24.c: src/ov_SC04_004/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC04_004	func_800153CC	func	def-conflict	src/ov_SC04_004/ov_SC04_004_jr_80135D20.c: src/ov_SC04_004/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC04_004	func_80015954	func	def-conflict	src/ov_SC04_004/ov_SC04_004_jr_801734BC.c: src/ov_SC04_004/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -815,7 +815,7 @@ ov_SC04_004	func_800D29F8	func	def-conflict	src/ov_SC04_004/ov_SC04_004_jr_8013F
 ov_SC04_004	func_8012DEB8	func	compile	src/ov_SC04_004/ov_SC04_004_jr_8017AE2C.c:1646: conflicting types for `func_8012DEB8'
 ov_SC04_004	guess_SpawnSmallObject	func	def-conflict	src/ov_SC04_004/ov_SC04_004_jr_8017AE2C.c: func_80182764: lh $2,14($16) -> lhu $2,14($16)
 ov_SC04_004	guess_TestGameFlag	func	def-conflict	src/ov_SC04_004/ov_SC04_004.c: src/ov_SC04_004/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC04_005	func_800132BC	func	def-conflict	src/ov_SC04_005/ov_SC04_005_jr_8013C98C.c: src/ov_SC04_005/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC04_005	func_800132BC	func	def-conflict	src/ov_SC04_005/ov_SC04_005_jr_8013C98C.c: src/ov_SC04_005/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC04_005	func_800139C8	func	def-conflict	src/ov_SC04_005/ov_SC04_005_jr_80154C24.c: src/ov_SC04_005/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC04_005	func_800153CC	func	def-conflict	src/ov_SC04_005/ov_SC04_005_jr_80135D20.c: src/ov_SC04_005/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC04_005	func_80015954	func	def-conflict	src/ov_SC04_005/ov_SC04_005_jr_8012ACE0.c: src/ov_SC04_005/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -825,7 +825,7 @@ ov_SC04_005	func_800D29F8	func	def-conflict	src/ov_SC04_005/ov_SC04_005_jr_8013F
 ov_SC04_005	func_80178BF8	func	compile	src/ov_SC04_005/ov_SC04_005_jr_801789AC.c: src/ov_SC04_005/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC04_005	guess_SpawnSmallObject	func	def-conflict	src/ov_SC04_005/ov_SC04_005_jr_8017BEBC.c: func_8017FD0C: lh $2,36($sp) -> lhu $2,36($sp)
 ov_SC04_005	guess_TestGameFlag	func	def-conflict	src/ov_SC04_005/ov_SC04_005.c: src/ov_SC04_005/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC04_006	func_800132BC	func	def-conflict	src/ov_SC04_006/ov_SC04_006_jr_8013C98C.c: src/ov_SC04_006/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC04_006	func_800132BC	func	def-conflict	src/ov_SC04_006/ov_SC04_006_jr_8013C98C.c: src/ov_SC04_006/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC04_006	func_800139C8	func	def-conflict	src/ov_SC04_006/ov_SC04_006_jr_80154C24.c: src/ov_SC04_006/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC04_006	func_800153CC	func	def-conflict	src/ov_SC04_006/ov_SC04_006_jr_80135D20.c: src/ov_SC04_006/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC04_006	func_80015954	func	def-conflict	src/ov_SC04_006/ov_SC04_006_jr_801734BC.c: src/ov_SC04_006/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -835,7 +835,7 @@ ov_SC04_006	func_800D29F8	func	def-conflict	src/ov_SC04_006/ov_SC04_006_jr_8013F
 ov_SC04_006	func_80178BF8	func	compile	src/ov_SC04_006/ov_SC04_006_jr_801789AC.c: src/ov_SC04_006/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC04_006	guess_SpawnSmallObject	func	def-conflict	src/ov_SC04_006/ov_SC04_006_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC04_006	guess_TestGameFlag	func	def-conflict	src/ov_SC04_006/ov_SC04_006.c: src/ov_SC04_006/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC04_007	func_800132BC	func	def-conflict	src/ov_SC04_007/ov_SC04_007_jr_8013C98C.c: src/ov_SC04_007/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC04_007	func_800132BC	func	def-conflict	src/ov_SC04_007/ov_SC04_007_jr_8013C98C.c: src/ov_SC04_007/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC04_007	func_800139C8	func	def-conflict	src/ov_SC04_007/ov_SC04_007_jr_80154C24.c: src/ov_SC04_007/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC04_007	func_800153CC	func	def-conflict	src/ov_SC04_007/ov_SC04_007_jr_80135D20.c: src/ov_SC04_007/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC04_007	func_80015954	func	def-conflict	src/ov_SC04_007/ov_SC04_007_jr_801734BC.c: src/ov_SC04_007/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -845,7 +845,7 @@ ov_SC04_007	func_800D29F8	func	def-conflict	src/ov_SC04_007/ov_SC04_007_jr_8013F
 ov_SC04_007	func_80178BF8	func	compile	src/ov_SC04_007/ov_SC04_007_jr_801789AC.c: src/ov_SC04_007/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC04_007	guess_SpawnSmallObject	func	def-conflict	src/ov_SC04_007/ov_SC04_007_jr_8017BEBC.c: func_801850CC: lh $2,36($sp) -> lhu $2,36($sp)
 ov_SC04_007	guess_TestGameFlag	func	def-conflict	src/ov_SC04_007/ov_SC04_007.c: src/ov_SC04_007/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC04_008	func_800132BC	func	def-conflict	src/ov_SC04_008/ov_SC04_008_jr_8013C98C.c: src/ov_SC04_008/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC04_008	func_800132BC	func	def-conflict	src/ov_SC04_008/ov_SC04_008_jr_8013C98C.c: src/ov_SC04_008/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC04_008	func_800139C8	func	def-conflict	src/ov_SC04_008/ov_SC04_008_jr_80154C24.c: src/ov_SC04_008/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC04_008	func_800153CC	func	def-conflict	src/ov_SC04_008/ov_SC04_008_jr_80135D20.c: src/ov_SC04_008/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC04_008	func_80015954	func	def-conflict	src/ov_SC04_008/ov_SC04_008_jr_801734BC.c: src/ov_SC04_008/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -854,7 +854,7 @@ ov_SC04_008	func_800D27DC	func	def-conflict	src/ov_SC04_008/ov_SC04_008_jr_8013F
 ov_SC04_008	func_800D29F8	func	def-conflict	src/ov_SC04_008/ov_SC04_008_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_008	guess_SpawnSmallObject	func	def-conflict	src/ov_SC04_008/ov_SC04_008_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC04_008	guess_TestGameFlag	func	def-conflict	src/ov_SC04_008/ov_SC04_008.c: src/ov_SC04_008/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC04_009	func_800132BC	func	def-conflict	src/ov_SC04_009/ov_SC04_009_jr_8013C98C.c: src/ov_SC04_009/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC04_009	func_800132BC	func	def-conflict	src/ov_SC04_009/ov_SC04_009_jr_8013C98C.c: src/ov_SC04_009/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC04_009	func_800139C8	func	def-conflict	src/ov_SC04_009/ov_SC04_009_jr_80154C24.c: src/ov_SC04_009/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC04_009	func_800153CC	func	def-conflict	src/ov_SC04_009/ov_SC04_009_jr_80135D20.c: src/ov_SC04_009/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC04_009	func_80015954	func	def-conflict	src/ov_SC04_009/ov_SC04_009_jr_801734BC.c: src/ov_SC04_009/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -864,7 +864,7 @@ ov_SC04_009	func_800D29F8	func	def-conflict	src/ov_SC04_009/ov_SC04_009_jr_8013F
 ov_SC04_009	func_80178BF8	func	compile	src/ov_SC04_009/ov_SC04_009_jr_801789AC.c: src/ov_SC04_009/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC04_009	guess_SpawnSmallObject	func	def-conflict	src/ov_SC04_009/ov_SC04_009_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC04_009	guess_TestGameFlag	func	def-conflict	src/ov_SC04_009/ov_SC04_009.c: src/ov_SC04_009/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC04_010	func_800132BC	func	def-conflict	src/ov_SC04_010/ov_SC04_010_jr_8013C98C.c: src/ov_SC04_010/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC04_010	func_800132BC	func	def-conflict	src/ov_SC04_010/ov_SC04_010_jr_8013C98C.c: src/ov_SC04_010/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC04_010	func_800139C8	func	def-conflict	src/ov_SC04_010/ov_SC04_010_jr_80154C24.c: src/ov_SC04_010/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC04_010	func_800153CC	func	def-conflict	src/ov_SC04_010/ov_SC04_010_jr_80135D20.c: src/ov_SC04_010/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC04_010	func_80015954	func	def-conflict	src/ov_SC04_010/ov_SC04_010_jr_801734BC.c: src/ov_SC04_010/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -873,7 +873,7 @@ ov_SC04_010	func_800D27DC	func	def-conflict	src/ov_SC04_010/ov_SC04_010_jr_8013F
 ov_SC04_010	func_800D29F8	func	def-conflict	src/ov_SC04_010/ov_SC04_010_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_010	guess_SpawnSmallObject	func	def-conflict	src/ov_SC04_010/ov_SC04_010_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC04_010	guess_TestGameFlag	func	def-conflict	src/ov_SC04_010/ov_SC04_010.c: src/ov_SC04_010/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC04_011	func_800132BC	func	def-conflict	src/ov_SC04_011/ov_SC04_011_jr_8013C98C.c: src/ov_SC04_011/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC04_011	func_800132BC	func	def-conflict	src/ov_SC04_011/ov_SC04_011_jr_8013C98C.c: src/ov_SC04_011/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC04_011	func_800139C8	func	def-conflict	src/ov_SC04_011/ov_SC04_011_jr_80154C24.c: src/ov_SC04_011/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC04_011	func_800153CC	func	def-conflict	src/ov_SC04_011/ov_SC04_011_jr_80135D20.c: src/ov_SC04_011/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC04_011	func_80015954	func	def-conflict	src/ov_SC04_011/ov_SC04_011_jr_8012ACE0.c: src/ov_SC04_011/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -883,7 +883,7 @@ ov_SC04_011	func_800D29F8	func	def-conflict	src/ov_SC04_011/ov_SC04_011_jr_8013F
 ov_SC04_011	func_8018E960	func	def-conflict	src/ov_SC04_011/ov_SC04_011_jr_8017D494.c: func_8018E7C0: sll $5,$17,16 -> move $5,$17
 ov_SC04_011	guess_SpawnSmallObject	func	def-conflict	src/ov_SC04_011/ov_SC04_011_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC04_011	guess_TestGameFlag	func	def-conflict	src/ov_SC04_011/ov_SC04_011.c: src/ov_SC04_011/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC04_012	func_800132BC	func	def-conflict	src/ov_SC04_012/ov_SC04_012_jr_8013C98C.c: src/ov_SC04_012/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC04_012	func_800132BC	func	def-conflict	src/ov_SC04_012/ov_SC04_012_jr_8013C98C.c: src/ov_SC04_012/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC04_012	func_800139C8	func	def-conflict	src/ov_SC04_012/ov_SC04_012_jr_80154C24.c: src/ov_SC04_012/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC04_012	func_800153CC	func	def-conflict	src/ov_SC04_012/ov_SC04_012_jr_80135D20.c: src/ov_SC04_012/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC04_012	func_80015954	func	def-conflict	src/ov_SC04_012/ov_SC04_012_jr_801734BC.c: src/ov_SC04_012/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -901,7 +901,7 @@ ov_SC04_015	func_800D29F8	func	def-conflict	src/ov_SC04_015/ov_SC04_015_jr_8013F
 ov_SC04_015	func_80178BF8	func	compile	src/ov_SC04_015/ov_SC04_015_jr_801789AC.c: src/ov_SC04_015/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC04_015	guess_SpawnSmallObject	func	def-conflict	src/ov_SC04_015/ov_SC04_015_jr_8017AE2C.c: func_8017C394: lh $2,14($17) -> lhu $2,14($17)
 ov_SC04_015	guess_TestGameFlag	func	def-conflict	src/ov_SC04_015/ov_SC04_015.c: src/ov_SC04_015/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC04_016	func_800132BC	func	def-conflict	src/ov_SC04_016/ov_SC04_016_jr_8013C98C.c: src/ov_SC04_016/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC04_016	func_800132BC	func	def-conflict	src/ov_SC04_016/ov_SC04_016_jr_8013C98C.c: src/ov_SC04_016/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC04_016	func_800139C8	func	def-conflict	src/ov_SC04_016/ov_SC04_016_jr_80154C24.c: src/ov_SC04_016/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC04_016	func_800153CC	func	def-conflict	src/ov_SC04_016/ov_SC04_016_jr_80135D20.c: src/ov_SC04_016/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC04_016	func_80015954	func	def-conflict	src/ov_SC04_016/ov_SC04_016_jr_801734BC.c: src/ov_SC04_016/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -910,7 +910,7 @@ ov_SC04_016	func_800D27DC	func	def-conflict	src/ov_SC04_016/ov_SC04_016_jr_8013F
 ov_SC04_016	func_800D29F8	func	def-conflict	src/ov_SC04_016/ov_SC04_016_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_016	guess_SpawnSmallObject	func	def-conflict	src/ov_SC04_016/ov_SC04_016_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC04_016	guess_TestGameFlag	func	def-conflict	src/ov_SC04_016/ov_SC04_016.c: src/ov_SC04_016/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC04_018	func_800132BC	func	def-conflict	src/ov_SC04_018/ov_SC04_018_jr_8013C98C.c: src/ov_SC04_018/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC04_018	func_800132BC	func	def-conflict	src/ov_SC04_018/ov_SC04_018_jr_8013C98C.c: src/ov_SC04_018/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC04_018	func_800139C8	func	def-conflict	src/ov_SC04_018/ov_SC04_018_jr_80154C24.c: src/ov_SC04_018/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC04_018	func_800153CC	func	def-conflict	src/ov_SC04_018/ov_SC04_018_jr_80135D20.c: src/ov_SC04_018/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC04_018	func_80015954	func	def-conflict	src/ov_SC04_018/ov_SC04_018_jr_8012ACE0.c: src/ov_SC04_018/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -919,7 +919,7 @@ ov_SC04_018	func_800D27DC	func	def-conflict	src/ov_SC04_018/ov_SC04_018_jr_8013F
 ov_SC04_018	func_800D29F8	func	def-conflict	src/ov_SC04_018/ov_SC04_018_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_018	guess_SpawnSmallObject	func	def-conflict	src/ov_SC04_018/ov_SC04_018_jr_8017AE2C.c: func_8017C374: lh $2,14($17) -> lhu $2,14($17)
 ov_SC04_018	guess_TestGameFlag	func	def-conflict	src/ov_SC04_018/ov_SC04_018.c: src/ov_SC04_018/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC04_020	func_800132BC	func	def-conflict	src/ov_SC04_020/ov_SC04_020_jr_8013C98C.c: src/ov_SC04_020/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC04_020	func_800132BC	func	def-conflict	src/ov_SC04_020/ov_SC04_020_jr_8013C98C.c: src/ov_SC04_020/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC04_020	func_800139C8	func	def-conflict	src/ov_SC04_020/ov_SC04_020_jr_80154C24.c: src/ov_SC04_020/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC04_020	func_800153CC	func	def-conflict	src/ov_SC04_020/ov_SC04_020_jr_80135D20.c: src/ov_SC04_020/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC04_020	func_80015954	func	def-conflict	src/ov_SC04_020/ov_SC04_020_jr_801734BC.c: src/ov_SC04_020/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -929,7 +929,7 @@ ov_SC04_020	func_800D29F8	func	def-conflict	src/ov_SC04_020/ov_SC04_020_jr_8013F
 ov_SC04_020	func_80178BF8	func	compile	src/ov_SC04_020/ov_SC04_020_jr_801789AC.c: src/ov_SC04_020/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC04_020	guess_SpawnSmallObject	func	def-conflict	src/ov_SC04_020/ov_SC04_020_jr_8017AE2C.c: func_8017BEBC: lh $3,36($sp) -> lhu $3,36($sp)
 ov_SC04_020	guess_TestGameFlag	func	def-conflict	src/ov_SC04_020/ov_SC04_020.c: src/ov_SC04_020/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC04_021	func_800132BC	func	def-conflict	src/ov_SC04_021/ov_SC04_021_jr_8013C98C.c: src/ov_SC04_021/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC04_021	func_800132BC	func	def-conflict	src/ov_SC04_021/ov_SC04_021_jr_8013C98C.c: src/ov_SC04_021/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC04_021	func_800139C8	func	def-conflict	src/ov_SC04_021/ov_SC04_021_jr_80154C24.c: src/ov_SC04_021/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC04_021	func_800153CC	func	def-conflict	src/ov_SC04_021/ov_SC04_021_jr_80135D20.c: src/ov_SC04_021/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC04_021	func_80015954	func	def-conflict	src/ov_SC04_021/ov_SC04_021_jr_801734BC.c: src/ov_SC04_021/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -938,7 +938,7 @@ ov_SC04_021	func_800D27DC	func	def-conflict	src/ov_SC04_021/ov_SC04_021_jr_8013F
 ov_SC04_021	func_800D29F8	func	def-conflict	src/ov_SC04_021/ov_SC04_021_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC04_021	guess_SpawnSmallObject	func	def-conflict	src/ov_SC04_021/ov_SC04_021_jr_8017D5C0.c: func_8017E844: sll $2,$2,16 -> andi $2,$2,0xffff
 ov_SC04_021	guess_TestGameFlag	func	def-conflict	src/ov_SC04_021/ov_SC04_021.c: src/ov_SC04_021/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC05_000	func_800132BC	func	def-conflict	src/ov_SC05_000/ov_SC05_000_jr_8013C98C.c: src/ov_SC05_000/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC05_000	func_800132BC	func	def-conflict	src/ov_SC05_000/ov_SC05_000_jr_8013C98C.c: src/ov_SC05_000/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC05_000	func_800139C8	func	def-conflict	src/ov_SC05_000/ov_SC05_000_jr_80154C24.c: src/ov_SC05_000/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC05_000	func_800153CC	func	def-conflict	src/ov_SC05_000/ov_SC05_000_jr_80135D20.c: src/ov_SC05_000/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC05_000	func_80015954	func	def-conflict	src/ov_SC05_000/ov_SC05_000_jr_801734BC.c: src/ov_SC05_000/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -948,7 +948,7 @@ ov_SC05_000	func_800D29F8	func	def-conflict	src/ov_SC05_000/ov_SC05_000_jr_8013F
 ov_SC05_000	func_80178BF8	func	compile	src/ov_SC05_000/ov_SC05_000_jr_801789AC.c: src/ov_SC05_000/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC05_000	guess_SpawnSmallObject	func	def-conflict	src/ov_SC05_000/ov_SC05_000_jr_8017BEBC.c: func_8017CD9C: lh $3,36($sp) -> lhu $3,36($sp)
 ov_SC05_000	guess_TestGameFlag	func	def-conflict	src/ov_SC05_000/ov_SC05_000.c: src/ov_SC05_000/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC05_001	func_800132BC	func	def-conflict	src/ov_SC05_001/ov_SC05_001_jr_8013C98C.c: src/ov_SC05_001/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC05_001	func_800132BC	func	def-conflict	src/ov_SC05_001/ov_SC05_001_jr_8013C98C.c: src/ov_SC05_001/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC05_001	func_800139C8	func	def-conflict	src/ov_SC05_001/ov_SC05_001_jr_80154C24.c: src/ov_SC05_001/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC05_001	func_800153CC	func	def-conflict	src/ov_SC05_001/ov_SC05_001_jr_80135D20.c: src/ov_SC05_001/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC05_001	func_80015954	func	def-conflict	src/ov_SC05_001/ov_SC05_001_jr_801734BC.c: src/ov_SC05_001/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -958,7 +958,7 @@ ov_SC05_001	func_800D29F8	func	def-conflict	src/ov_SC05_001/ov_SC05_001_jr_8013F
 ov_SC05_001	func_80178BF8	func	compile	src/ov_SC05_001/ov_SC05_001_jr_801789AC.c: src/ov_SC05_001/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC05_001	guess_SpawnSmallObject	func	def-conflict	src/ov_SC05_001/ov_SC05_001_jr_8017BEBC.c: func_80180B70: li $2,-32 # 0xffffffe0 -> li $2,0x0000ffe0 # 65504
 ov_SC05_001	guess_TestGameFlag	func	def-conflict	src/ov_SC05_001/ov_SC05_001.c: src/ov_SC05_001/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC05_002	func_800132BC	func	def-conflict	src/ov_SC05_002/ov_SC05_002_jr_8013C98C.c: src/ov_SC05_002/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC05_002	func_800132BC	func	def-conflict	src/ov_SC05_002/ov_SC05_002_jr_8013C98C.c: src/ov_SC05_002/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC05_002	func_800139C8	func	def-conflict	src/ov_SC05_002/ov_SC05_002_jr_80154C24.c: src/ov_SC05_002/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC05_002	func_800153CC	func	def-conflict	src/ov_SC05_002/ov_SC05_002_jr_80135D20.c: src/ov_SC05_002/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC05_002	func_80015954	func	def-conflict	src/ov_SC05_002/ov_SC05_002_jr_801734BC.c: src/ov_SC05_002/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -968,7 +968,7 @@ ov_SC05_002	func_800D29F8	func	def-conflict	src/ov_SC05_002/ov_SC05_002_jr_8013F
 ov_SC05_002	func_80178BF8	func	compile	src/ov_SC05_002/ov_SC05_002_jr_801789AC.c: src/ov_SC05_002/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC05_002	guess_SpawnSmallObject	func	def-conflict	src/ov_SC05_002/ov_SC05_002_jr_8017BEBC.c: func_8017DA3C: lh $2,14($17) -> lhu $2,14($17)
 ov_SC05_002	guess_TestGameFlag	func	def-conflict	src/ov_SC05_002/ov_SC05_002.c: src/ov_SC05_002/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC05_003	func_800132BC	func	def-conflict	src/ov_SC05_003/ov_SC05_003_jr_8013C98C.c: src/ov_SC05_003/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC05_003	func_800132BC	func	def-conflict	src/ov_SC05_003/ov_SC05_003_jr_8013C98C.c: src/ov_SC05_003/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC05_003	func_80013478	func	def-conflict	src/ov_SC05_003/ov_SC05_003_jr_8017BEBC.c:1174: conflicting types for `func_80013478'
 ov_SC05_003	func_800139C8	func	def-conflict	src/ov_SC05_003/ov_SC05_003_jr_80154C24.c: src/ov_SC05_003/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC05_003	func_800153CC	func	def-conflict	src/ov_SC05_003/ov_SC05_003_jr_80135D20.c: src/ov_SC05_003/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
@@ -978,7 +978,7 @@ ov_SC05_003	func_800D27DC	func	def-conflict	src/ov_SC05_003/ov_SC05_003_jr_8013F
 ov_SC05_003	func_800D29F8	func	def-conflict	src/ov_SC05_003/ov_SC05_003_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_003	guess_SpawnSmallObject	func	def-conflict	src/ov_SC05_003/ov_SC05_003_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC05_003	guess_TestGameFlag	func	def-conflict	src/ov_SC05_003/ov_SC05_003.c: src/ov_SC05_003/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC05_004	func_800132BC	func	def-conflict	src/ov_SC05_004/ov_SC05_004_jr_8013C98C.c: src/ov_SC05_004/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC05_004	func_800132BC	func	def-conflict	src/ov_SC05_004/ov_SC05_004_jr_8013C98C.c: src/ov_SC05_004/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC05_004	func_800139C8	func	def-conflict	src/ov_SC05_004/ov_SC05_004_jr_80154C24.c: src/ov_SC05_004/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC05_004	func_800153CC	func	def-conflict	src/ov_SC05_004/ov_SC05_004_jr_80135D20.c: src/ov_SC05_004/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC05_004	func_80015954	func	def-conflict	src/ov_SC05_004/ov_SC05_004_jr_801734BC.c: src/ov_SC05_004/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -989,7 +989,7 @@ ov_SC05_004	func_80178BF8	func	compile	src/ov_SC05_004/ov_SC05_004_jr_801789AC.c
 ov_SC05_004	guess_SpawnSmallObject	func	def-conflict	src/ov_SC05_004/ov_SC05_004_jr_8017BEBC.c: func_8017CD9C: lh $3,36($sp) -> lhu $3,36($sp)
 ov_SC05_004	guess_TestGameFlag	func	def-conflict	src/ov_SC05_004/ov_SC05_004.c: src/ov_SC05_004/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
 ov_SC05_004	guess_TickWaitTimer	func	compile	src/ov_SC05_004/ov_SC05_004_jr_8017BEBC.c:618: too few arguments to function `guess_TickWaitTimer'
-ov_SC05_005	func_800132BC	func	def-conflict	src/ov_SC05_005/ov_SC05_005_jr_8013C98C.c: src/ov_SC05_005/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC05_005	func_800132BC	func	def-conflict	src/ov_SC05_005/ov_SC05_005_jr_8013C98C.c: src/ov_SC05_005/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC05_005	func_80013478	func	def-conflict	src/ov_SC05_005/ov_SC05_005_jr_8017D898.c:729: conflicting types for `func_80013478'
 ov_SC05_005	func_800139C8	func	def-conflict	src/ov_SC05_005/ov_SC05_005_jr_80154C24.c: src/ov_SC05_005/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC05_005	func_800153CC	func	def-conflict	src/ov_SC05_005/ov_SC05_005_jr_80135D20.c: src/ov_SC05_005/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
@@ -999,7 +999,7 @@ ov_SC05_005	func_800D27DC	func	def-conflict	src/ov_SC05_005/ov_SC05_005_jr_8013F
 ov_SC05_005	func_800D29F8	func	def-conflict	src/ov_SC05_005/ov_SC05_005_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_005	guess_SpawnSmallObject	func	def-conflict	src/ov_SC05_005/ov_SC05_005_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC05_005	guess_TestGameFlag	func	def-conflict	src/ov_SC05_005/ov_SC05_005.c: src/ov_SC05_005/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC05_006	func_800132BC	func	def-conflict	src/ov_SC05_006/ov_SC05_006_jr_8013C98C.c: src/ov_SC05_006/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC05_006	func_800132BC	func	def-conflict	src/ov_SC05_006/ov_SC05_006_jr_8013C98C.c: src/ov_SC05_006/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC05_006	func_800139C8	func	def-conflict	src/ov_SC05_006/ov_SC05_006_jr_80154C24.c: src/ov_SC05_006/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC05_006	func_800153CC	func	def-conflict	src/ov_SC05_006/ov_SC05_006_jr_80135D20.c: src/ov_SC05_006/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC05_006	func_80015954	func	def-conflict	src/ov_SC05_006/ov_SC05_006_jr_801734BC.c: src/ov_SC05_006/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -1008,7 +1008,7 @@ ov_SC05_006	func_800D27DC	func	def-conflict	src/ov_SC05_006/ov_SC05_006_jr_8013F
 ov_SC05_006	func_800D29F8	func	def-conflict	src/ov_SC05_006/ov_SC05_006_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_006	guess_SpawnSmallObject	func	def-conflict	src/ov_SC05_006/ov_SC05_006_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC05_006	guess_TestGameFlag	func	def-conflict	src/ov_SC05_006/ov_SC05_006.c: src/ov_SC05_006/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC05_007	func_800132BC	func	def-conflict	src/ov_SC05_007/ov_SC05_007_jr_8013C98C.c: src/ov_SC05_007/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC05_007	func_800132BC	func	def-conflict	src/ov_SC05_007/ov_SC05_007_jr_8013C98C.c: src/ov_SC05_007/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC05_007	func_800139C8	func	def-conflict	src/ov_SC05_007/ov_SC05_007_jr_80154C24.c: src/ov_SC05_007/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC05_007	func_800153CC	func	def-conflict	src/ov_SC05_007/ov_SC05_007_jr_80135D20.c: src/ov_SC05_007/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC05_007	func_80015954	func	def-conflict	src/ov_SC05_007/ov_SC05_007_jr_801734BC.c: src/ov_SC05_007/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -1017,7 +1017,7 @@ ov_SC05_007	func_800D27DC	func	def-conflict	src/ov_SC05_007/ov_SC05_007_jr_8013F
 ov_SC05_007	func_800D29F8	func	def-conflict	src/ov_SC05_007/ov_SC05_007_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_007	guess_SpawnSmallObject	func	def-conflict	src/ov_SC05_007/ov_SC05_007_jr_8017BEBC.c: func_8017D990: li $2,-32 # 0xffffffe0 -> li $2,0x0000ffe0 # 65504
 ov_SC05_007	guess_TestGameFlag	func	def-conflict	src/ov_SC05_007/ov_SC05_007.c: src/ov_SC05_007/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC05_008	func_800132BC	func	def-conflict	src/ov_SC05_008/ov_SC05_008_jr_8013C98C.c: src/ov_SC05_008/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC05_008	func_800132BC	func	def-conflict	src/ov_SC05_008/ov_SC05_008_jr_8013C98C.c: src/ov_SC05_008/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC05_008	func_800139C8	func	def-conflict	src/ov_SC05_008/ov_SC05_008_jr_80154C24.c: src/ov_SC05_008/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC05_008	func_800153CC	func	def-conflict	src/ov_SC05_008/ov_SC05_008_jr_80135D20.c: src/ov_SC05_008/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC05_008	func_80015954	func	def-conflict	src/ov_SC05_008/ov_SC05_008_jr_8012ACE0.c: src/ov_SC05_008/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -1026,7 +1026,7 @@ ov_SC05_008	func_800D27DC	func	def-conflict	src/ov_SC05_008/ov_SC05_008_jr_8013F
 ov_SC05_008	func_800D29F8	func	def-conflict	src/ov_SC05_008/ov_SC05_008_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_008	guess_SpawnSmallObject	func	def-conflict	src/ov_SC05_008/ov_SC05_008_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC05_008	guess_TestGameFlag	func	def-conflict	src/ov_SC05_008/ov_SC05_008.c: src/ov_SC05_008/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC05_009	func_800132BC	func	def-conflict	src/ov_SC05_009/ov_SC05_009_jr_8013C98C.c: src/ov_SC05_009/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC05_009	func_800132BC	func	def-conflict	src/ov_SC05_009/ov_SC05_009_jr_8013C98C.c: src/ov_SC05_009/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC05_009	func_800139C8	func	def-conflict	src/ov_SC05_009/ov_SC05_009_jr_80154C24.c: src/ov_SC05_009/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC05_009	func_800153CC	func	def-conflict	src/ov_SC05_009/ov_SC05_009_jr_80135D20.c: src/ov_SC05_009/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC05_009	func_80015954	func	def-conflict	src/ov_SC05_009/ov_SC05_009_jr_8012ACE0.c: src/ov_SC05_009/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -1036,7 +1036,7 @@ ov_SC05_009	func_800D29F8	func	def-conflict	src/ov_SC05_009/ov_SC05_009_jr_8013F
 ov_SC05_009	func_80178BF8	func	compile	src/ov_SC05_009/ov_SC05_009_jr_801789AC.c: src/ov_SC05_009/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC05_009	guess_SpawnSmallObject	func	def-conflict	src/ov_SC05_009/ov_SC05_009_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC05_009	guess_TestGameFlag	func	def-conflict	src/ov_SC05_009/ov_SC05_009.c: src/ov_SC05_009/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC05_010	func_800132BC	func	def-conflict	src/ov_SC05_010/ov_SC05_010_jr_8013C98C.c: src/ov_SC05_010/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC05_010	func_800132BC	func	def-conflict	src/ov_SC05_010/ov_SC05_010_jr_8013C98C.c: src/ov_SC05_010/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC05_010	func_800139C8	func	def-conflict	src/ov_SC05_010/ov_SC05_010_jr_80154C24.c: src/ov_SC05_010/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC05_010	func_800153CC	func	def-conflict	src/ov_SC05_010/ov_SC05_010_jr_80135D20.c: src/ov_SC05_010/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC05_010	func_80015954	func	def-conflict	src/ov_SC05_010/ov_SC05_010_jr_801734BC.c: src/ov_SC05_010/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -1045,7 +1045,7 @@ ov_SC05_010	func_800D27DC	func	def-conflict	src/ov_SC05_010/ov_SC05_010_jr_8013F
 ov_SC05_010	func_800D29F8	func	def-conflict	src/ov_SC05_010/ov_SC05_010_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_010	guess_SpawnSmallObject	func	def-conflict	src/ov_SC05_010/ov_SC05_010_jr_8018473C.c: func_80188334: lh $2,14($16) -> lhu $2,14($16)
 ov_SC05_010	guess_TestGameFlag	func	def-conflict	src/ov_SC05_010/ov_SC05_010.c: src/ov_SC05_010/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC05_011	func_800132BC	func	def-conflict	src/ov_SC05_011/ov_SC05_011_jr_8013C98C.c: src/ov_SC05_011/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC05_011	func_800132BC	func	def-conflict	src/ov_SC05_011/ov_SC05_011_jr_8013C98C.c: src/ov_SC05_011/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC05_011	func_800139C8	func	def-conflict	src/ov_SC05_011/ov_SC05_011_jr_80154C24.c: src/ov_SC05_011/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC05_011	func_800153CC	func	def-conflict	src/ov_SC05_011/ov_SC05_011_jr_80135D20.c: src/ov_SC05_011/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC05_011	func_80015954	func	def-conflict	src/ov_SC05_011/ov_SC05_011_jr_801734BC.c: src/ov_SC05_011/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -1053,7 +1053,7 @@ ov_SC05_011	func_800D0F8C	func	def-conflict	src/ov_SC05_011/ov_SC05_011_jr_80154
 ov_SC05_011	func_800D27DC	func	def-conflict	src/ov_SC05_011/ov_SC05_011_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_011	func_800D29F8	func	def-conflict	src/ov_SC05_011/ov_SC05_011_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_011	guess_SpawnSmallObject	func	def-conflict	src/ov_SC05_011/ov_SC05_011_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
-ov_SC05_017	func_800132BC	func	def-conflict	src/ov_SC05_017/ov_SC05_017_jr_8013C98C.c: src/ov_SC05_017/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC05_017	func_800132BC	func	def-conflict	src/ov_SC05_017/ov_SC05_017_jr_8013C98C.c: src/ov_SC05_017/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC05_017	func_800139C8	func	def-conflict	src/ov_SC05_017/ov_SC05_017_jr_80154C24.c: src/ov_SC05_017/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC05_017	func_800153CC	func	def-conflict	src/ov_SC05_017/ov_SC05_017_jr_80135D20.c: src/ov_SC05_017/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC05_017	func_80015954	func	def-conflict	src/ov_SC05_017/ov_SC05_017_jr_801734BC.c: src/ov_SC05_017/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -1062,7 +1062,7 @@ ov_SC05_017	func_800D27DC	func	def-conflict	src/ov_SC05_017/ov_SC05_017_jr_8013F
 ov_SC05_017	func_800D29F8	func	def-conflict	src/ov_SC05_017/ov_SC05_017_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_017	guess_SpawnSmallObject	func	def-conflict	src/ov_SC05_017/ov_SC05_017_jr_8017AE2C.c: func_8017C374: lh $2,14($17) -> lhu $2,14($17)
 ov_SC05_017	guess_TestGameFlag	func	def-conflict	src/ov_SC05_017/ov_SC05_017.c: src/ov_SC05_017/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC05_018	func_800132BC	func	def-conflict	src/ov_SC05_018/ov_SC05_018_jr_8013C98C.c: src/ov_SC05_018/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC05_018	func_800132BC	func	def-conflict	src/ov_SC05_018/ov_SC05_018_jr_8013C98C.c: src/ov_SC05_018/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC05_018	func_800139C8	func	def-conflict	src/ov_SC05_018/ov_SC05_018_jr_80154C24.c: src/ov_SC05_018/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC05_018	func_800153CC	func	def-conflict	src/ov_SC05_018/ov_SC05_018_jr_80135D20.c: src/ov_SC05_018/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC05_018	func_80015954	func	def-conflict	src/ov_SC05_018/ov_SC05_018_jr_801734BC.c: src/ov_SC05_018/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -1072,7 +1072,7 @@ ov_SC05_018	func_800D29F8	func	def-conflict	src/ov_SC05_018/ov_SC05_018_jr_8013F
 ov_SC05_018	func_80178BF8	func	compile	src/ov_SC05_018/ov_SC05_018_jr_801789AC.c: src/ov_SC05_018/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC05_018	guess_SpawnSmallObject	func	def-conflict	src/ov_SC05_018/ov_SC05_018_jr_8017AE2C.c: func_8017BEBC: lh $3,36($sp) -> lhu $3,36($sp)
 ov_SC05_018	guess_TestGameFlag	func	def-conflict	src/ov_SC05_018/ov_SC05_018.c: src/ov_SC05_018/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC05_019	func_800132BC	func	def-conflict	src/ov_SC05_019/ov_SC05_019_jr_8013C98C.c: src/ov_SC05_019/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC05_019	func_800132BC	func	def-conflict	src/ov_SC05_019/ov_SC05_019_jr_8013C98C.c: src/ov_SC05_019/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC05_019	func_800139C8	func	def-conflict	src/ov_SC05_019/ov_SC05_019_jr_80154C24.c: src/ov_SC05_019/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC05_019	func_800153CC	func	def-conflict	src/ov_SC05_019/ov_SC05_019_jr_80135D20.c: src/ov_SC05_019/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC05_019	func_80015954	func	def-conflict	src/ov_SC05_019/ov_SC05_019_jr_801734BC.c: src/ov_SC05_019/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -1081,7 +1081,7 @@ ov_SC05_019	func_800D27DC	func	def-conflict	src/ov_SC05_019/ov_SC05_019_jr_8013F
 ov_SC05_019	func_800D29F8	func	def-conflict	src/ov_SC05_019/ov_SC05_019_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC05_019	guess_SpawnSmallObject	func	def-conflict	src/ov_SC05_019/ov_SC05_019_jr_8017D5C0.c: func_8017E844: sll $2,$2,16 -> andi $2,$2,0xffff
 ov_SC05_019	guess_TestGameFlag	func	def-conflict	src/ov_SC05_019/ov_SC05_019.c: src/ov_SC05_019/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC06_000	func_800132BC	func	def-conflict	src/ov_SC06_000/ov_SC06_000_jr_8013C98C.c: src/ov_SC06_000/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC06_000	func_800132BC	func	def-conflict	src/ov_SC06_000/ov_SC06_000_jr_8013C98C.c: src/ov_SC06_000/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC06_000	func_800139C8	func	def-conflict	src/ov_SC06_000/ov_SC06_000_jr_80154C24.c: src/ov_SC06_000/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC06_000	func_800153CC	func	def-conflict	src/ov_SC06_000/ov_SC06_000_jr_80135D20.c: src/ov_SC06_000/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC06_000	func_80015954	func	def-conflict	src/ov_SC06_000/ov_SC06_000_jr_801734BC.c: src/ov_SC06_000/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -1091,7 +1091,7 @@ ov_SC06_000	func_800D29F8	func	def-conflict	src/ov_SC06_000/ov_SC06_000_jr_8013F
 ov_SC06_000	func_801870A8	func	def-conflict	src/ov_SC06_000/ov_SC06_000_jr_8017AE2C.c: func_80186F08: sll $5,$17,16 -> move $5,$17
 ov_SC06_000	guess_SpawnSmallObject	func	def-conflict	src/ov_SC06_000/ov_SC06_000_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC06_000	guess_TestGameFlag	func	def-conflict	src/ov_SC06_000/ov_SC06_000.c: src/ov_SC06_000/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC06_006	func_800132BC	func	def-conflict	src/ov_SC06_006/ov_SC06_006_jr_8013C98C.c: src/ov_SC06_006/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC06_006	func_800132BC	func	def-conflict	src/ov_SC06_006/ov_SC06_006_jr_8013C98C.c: src/ov_SC06_006/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC06_006	func_800139C8	func	def-conflict	src/ov_SC06_006/ov_SC06_006_jr_80154C24.c: src/ov_SC06_006/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC06_006	func_800153CC	func	def-conflict	src/ov_SC06_006/ov_SC06_006_jr_80135D20.c: src/ov_SC06_006/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC06_006	func_80015954	func	def-conflict	src/ov_SC06_006/ov_SC06_006_jr_8012ACE0.c: src/ov_SC06_006/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -1100,7 +1100,7 @@ ov_SC06_006	func_800D27DC	func	def-conflict	src/ov_SC06_006/ov_SC06_006_jr_8013F
 ov_SC06_006	func_800D29F8	func	def-conflict	src/ov_SC06_006/ov_SC06_006_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_006	guess_SpawnSmallObject	func	def-conflict	src/ov_SC06_006/ov_SC06_006_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC06_006	guess_TestGameFlag	func	def-conflict	src/ov_SC06_006/ov_SC06_006.c: src/ov_SC06_006/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC06_008	func_800132BC	func	def-conflict	src/ov_SC06_008/ov_SC06_008_jr_8013C98C.c: src/ov_SC06_008/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC06_008	func_800132BC	func	def-conflict	src/ov_SC06_008/ov_SC06_008_jr_8013C98C.c: src/ov_SC06_008/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC06_008	func_800139C8	func	def-conflict	src/ov_SC06_008/ov_SC06_008_jr_80154C24.c: src/ov_SC06_008/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC06_008	func_800153CC	func	def-conflict	src/ov_SC06_008/ov_SC06_008_jr_80135D20.c: src/ov_SC06_008/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC06_008	func_80015954	func	def-conflict	src/ov_SC06_008/ov_SC06_008_jr_801734BC.c: src/ov_SC06_008/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -1111,7 +1111,7 @@ ov_SC06_008	func_800D29F8	func	def-conflict	src/ov_SC06_008/ov_SC06_008_jr_8013F
 ov_SC06_008	func_80178BF8	func	compile	src/ov_SC06_008/ov_SC06_008_jr_801789AC.c: src/ov_SC06_008/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC06_008	guess_SpawnSmallObject	func	def-conflict	src/ov_SC06_008/ov_SC06_008_jr_8017AE2C.c: func_8017BEF8: lh $2,14($17) -> lhu $2,14($17)
 ov_SC06_008	guess_TestGameFlag	func	def-conflict	src/ov_SC06_008/ov_SC06_008.c: src/ov_SC06_008/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC06_010	func_800132BC	func	def-conflict	src/ov_SC06_010/ov_SC06_010_jr_8013C98C.c: src/ov_SC06_010/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC06_010	func_800132BC	func	def-conflict	src/ov_SC06_010/ov_SC06_010_jr_8013C98C.c: src/ov_SC06_010/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC06_010	func_800139C8	func	def-conflict	src/ov_SC06_010/ov_SC06_010_jr_80154C24.c: src/ov_SC06_010/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC06_010	func_800153CC	func	def-conflict	src/ov_SC06_010/ov_SC06_010_jr_80135D20.c: src/ov_SC06_010/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC06_010	func_80015954	func	def-conflict	src/ov_SC06_010/ov_SC06_010_jr_801734BC.c: src/ov_SC06_010/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -1121,7 +1121,7 @@ ov_SC06_010	func_800D29F8	func	def-conflict	src/ov_SC06_010/ov_SC06_010_jr_8013F
 ov_SC06_010	func_80178BF8	func	compile	src/ov_SC06_010/ov_SC06_010_jr_801789AC.c: src/ov_SC06_010/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'
 ov_SC06_010	guess_SpawnSmallObject	func	def-conflict	src/ov_SC06_010/ov_SC06_010_jr_8017A4AC.c: func_8017D7CC: lh $2,36($sp) -> lhu $2,36($sp)
 ov_SC06_010	guess_TestGameFlag	func	def-conflict	src/ov_SC06_010/ov_SC06_010.c: src/ov_SC06_010/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC06_011	func_800132BC	func	def-conflict	src/ov_SC06_011/ov_SC06_011_jr_8013C98C.c: src/ov_SC06_011/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC06_011	func_800132BC	func	def-conflict	src/ov_SC06_011/ov_SC06_011_jr_8013C98C.c: src/ov_SC06_011/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC06_011	func_800139C8	func	def-conflict	src/ov_SC06_011/ov_SC06_011_jr_80154C24.c: src/ov_SC06_011/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC06_011	func_800153CC	func	def-conflict	src/ov_SC06_011/ov_SC06_011_jr_80135D20.c: src/ov_SC06_011/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC06_011	func_80015954	func	def-conflict	src/ov_SC06_011/ov_SC06_011_jr_8012ACE0.c: src/ov_SC06_011/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -1130,7 +1130,7 @@ ov_SC06_011	func_800D27DC	func	def-conflict	src/ov_SC06_011/ov_SC06_011_jr_8013F
 ov_SC06_011	func_800D29F8	func	def-conflict	src/ov_SC06_011/ov_SC06_011_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_011	guess_SpawnSmallObject	func	def-conflict	src/ov_SC06_011/ov_SC06_011_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC06_011	guess_TestGameFlag	func	def-conflict	src/ov_SC06_011/ov_SC06_011.c: src/ov_SC06_011/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC06_013	func_800132BC	func	def-conflict	src/ov_SC06_013/ov_SC06_013_jr_8013C98C.c: src/ov_SC06_013/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC06_013	func_800132BC	func	def-conflict	src/ov_SC06_013/ov_SC06_013_jr_8013C98C.c: src/ov_SC06_013/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC06_013	func_800139C8	func	def-conflict	src/ov_SC06_013/ov_SC06_013_jr_80154C24.c: src/ov_SC06_013/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC06_013	func_800153CC	func	def-conflict	src/ov_SC06_013/ov_SC06_013_jr_80135D20.c: src/ov_SC06_013/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC06_013	func_80015954	func	def-conflict	src/ov_SC06_013/ov_SC06_013_jr_801734BC.c: src/ov_SC06_013/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -1139,7 +1139,7 @@ ov_SC06_013	func_800D27DC	func	def-conflict	src/ov_SC06_013/ov_SC06_013_jr_8013F
 ov_SC06_013	func_800D29F8	func	def-conflict	src/ov_SC06_013/ov_SC06_013_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_013	guess_SpawnSmallObject	func	def-conflict	src/ov_SC06_013/ov_SC06_013_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC06_013	guess_TestGameFlag	func	def-conflict	src/ov_SC06_013/ov_SC06_013.c: src/ov_SC06_013/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC06_014	func_800132BC	func	def-conflict	src/ov_SC06_014/ov_SC06_014_jr_8013C98C.c: src/ov_SC06_014/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC06_014	func_800132BC	func	def-conflict	src/ov_SC06_014/ov_SC06_014_jr_8013C98C.c: src/ov_SC06_014/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC06_014	func_800139C8	func	def-conflict	src/ov_SC06_014/ov_SC06_014_jr_80154C24.c: src/ov_SC06_014/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC06_014	func_800153CC	func	def-conflict	src/ov_SC06_014/ov_SC06_014_jr_80135D20.c: src/ov_SC06_014/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC06_014	func_80015954	func	def-conflict	src/ov_SC06_014/ov_SC06_014_jr_8012ACE0.c: src/ov_SC06_014/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -1148,7 +1148,7 @@ ov_SC06_014	func_800D27DC	func	def-conflict	src/ov_SC06_014/ov_SC06_014_jr_8013F
 ov_SC06_014	func_800D29F8	func	def-conflict	src/ov_SC06_014/ov_SC06_014_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_014	guess_SpawnSmallObject	func	def-conflict	src/ov_SC06_014/ov_SC06_014_jr_8017BEBC.c: func_8017CDD8: lh $2,14($17) -> lhu $2,14($17)
 ov_SC06_014	guess_TestGameFlag	func	def-conflict	src/ov_SC06_014/ov_SC06_014.c: src/ov_SC06_014/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC06_015	func_800132BC	func	def-conflict	src/ov_SC06_015/ov_SC06_015_jr_8013C98C.c: src/ov_SC06_015/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC06_015	func_800132BC	func	def-conflict	src/ov_SC06_015/ov_SC06_015_jr_8013C98C.c: src/ov_SC06_015/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC06_015	func_800139C8	func	def-conflict	src/ov_SC06_015/ov_SC06_015_jr_80154C24.c: src/ov_SC06_015/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC06_015	func_800153CC	func	def-conflict	src/ov_SC06_015/ov_SC06_015_jr_80135D20.c: src/ov_SC06_015/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC06_015	func_80015954	func	def-conflict	src/ov_SC06_015/ov_SC06_015_jr_801734BC.c: src/ov_SC06_015/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -1157,7 +1157,7 @@ ov_SC06_015	func_800D27DC	func	def-conflict	src/ov_SC06_015/ov_SC06_015_jr_8013F
 ov_SC06_015	func_800D29F8	func	def-conflict	src/ov_SC06_015/ov_SC06_015_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_015	guess_SpawnSmallObject	func	def-conflict	src/ov_SC06_015/ov_SC06_015_jr_8017BEBC.c: func_8017CDD8: lh $2,14($17) -> lhu $2,14($17)
 ov_SC06_015	guess_TestGameFlag	func	def-conflict	src/ov_SC06_015/ov_SC06_015.c: src/ov_SC06_015/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC06_016	func_800132BC	func	def-conflict	src/ov_SC06_016/ov_SC06_016_jr_8013C98C.c: src/ov_SC06_016/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC06_016	func_800132BC	func	def-conflict	src/ov_SC06_016/ov_SC06_016_jr_8013C98C.c: src/ov_SC06_016/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC06_016	func_800139C8	func	def-conflict	src/ov_SC06_016/ov_SC06_016_jr_80154C24.c: src/ov_SC06_016/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC06_016	func_800153CC	func	def-conflict	src/ov_SC06_016/ov_SC06_016_jr_80135D20.c: src/ov_SC06_016/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC06_016	func_80015954	func	def-conflict	src/ov_SC06_016/ov_SC06_016_jr_801734BC.c: src/ov_SC06_016/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -1202,7 +1202,7 @@ ov_SC06_024	func_800D27DC	func	def-conflict	src/ov_SC06_024/ov_SC06_024_jr_8013F
 ov_SC06_024	func_800D29F8	func	def-conflict	src/ov_SC06_024/ov_SC06_024_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_024	guess_SpawnSmallObject	func	def-conflict	src/ov_SC06_024/ov_SC06_024_jr_80183B3C.c: func_80183DBC: lh $2,14($16) -> lhu $2,14($16)
 ov_SC06_024	guess_TestGameFlag	func	def-conflict	src/ov_SC06_024/ov_SC06_024.c: src/ov_SC06_024/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC06_025	func_800132BC	func	def-conflict	src/ov_SC06_025/ov_SC06_025_jr_8013C98C.c: src/ov_SC06_025/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC06_025	func_800132BC	func	def-conflict	src/ov_SC06_025/ov_SC06_025_jr_8013C98C.c: src/ov_SC06_025/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC06_025	func_800139C8	func	def-conflict	src/ov_SC06_025/ov_SC06_025_jr_80154C24.c: src/ov_SC06_025/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC06_025	func_800153CC	func	def-conflict	src/ov_SC06_025/ov_SC06_025_jr_80135D20.c: src/ov_SC06_025/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC06_025	func_80015954	func	def-conflict	src/ov_SC06_025/ov_SC06_025_jr_801734BC.c: src/ov_SC06_025/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -1213,7 +1213,7 @@ ov_SC06_025	func_80178BF8	func	compile	src/ov_SC06_025/ov_SC06_025_jr_801789AC.c
 ov_SC06_025	guess_SpawnSmallObject	func	def-conflict	src/ov_SC06_025/ov_SC06_025_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC06_025	guess_TestGameFlag	func	def-conflict	src/ov_SC06_025/ov_SC06_025.c: src/ov_SC06_025/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
 ov_SC06_025	guess_YawToPoint	func	compile	src/ov_SC06_025/ov_SC06_025_jr_8017EEC4.c:1599: too few arguments to function `guess_YawToPoint'
-ov_SC06_027	func_800132BC	func	def-conflict	src/ov_SC06_027/ov_SC06_027_jr_8013C98C.c: src/ov_SC06_027/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC06_027	func_800132BC	func	def-conflict	src/ov_SC06_027/ov_SC06_027_jr_8013C98C.c: src/ov_SC06_027/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC06_027	func_800139C8	func	def-conflict	src/ov_SC06_027/ov_SC06_027_jr_80154C24.c: src/ov_SC06_027/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC06_027	func_800153CC	func	def-conflict	src/ov_SC06_027/ov_SC06_027_jr_80135D20.c: src/ov_SC06_027/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC06_027	func_80015954	func	def-conflict	src/ov_SC06_027/ov_SC06_027_jr_801734BC.c: src/ov_SC06_027/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -1230,7 +1230,7 @@ ov_SC06_029	func_800D27DC	func	def-conflict	src/ov_SC06_029/ov_SC06_029_jr_8013F
 ov_SC06_029	func_800D29F8	func	def-conflict	src/ov_SC06_029/ov_SC06_029_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_029	guess_SpawnSmallObject	func	def-conflict	src/ov_SC06_029/ov_SC06_029_jr_801898CC.c: func_8018B364: lh $2,36($sp) -> lhu $2,36($sp)
 ov_SC06_029	guess_TestGameFlag	func	def-conflict	src/ov_SC06_029/ov_SC06_029.c: src/ov_SC06_029/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC06_030	func_800132BC	func	def-conflict	src/ov_SC06_030/ov_SC06_030_jr_8013C98C.c: src/ov_SC06_030/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC06_030	func_800132BC	func	def-conflict	src/ov_SC06_030/ov_SC06_030_jr_8013C98C.c: src/ov_SC06_030/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC06_030	func_800139C8	func	def-conflict	src/ov_SC06_030/ov_SC06_030_jr_80154C24.c: src/ov_SC06_030/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC06_030	func_800153CC	func	def-conflict	src/ov_SC06_030/ov_SC06_030_jr_80135D20.c: src/ov_SC06_030/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC06_030	func_80015954	func	def-conflict	src/ov_SC06_030/ov_SC06_030_jr_8012ACE0.c: src/ov_SC06_030/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -1255,7 +1255,7 @@ ov_SC06_033	func_800D27DC	func	def-conflict	src/ov_SC06_033/ov_SC06_033_jr_8013F
 ov_SC06_033	func_800D29F8	func	def-conflict	src/ov_SC06_033/ov_SC06_033_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC06_033	guess_SpawnSmallObject	func	def-conflict	src/ov_SC06_033/ov_SC06_033_jr_8012ACE0.c: func_80130740: sll $2,$2,16 -> andi $2,$2,0xffff
 ov_SC06_033	guess_TestGameFlag	func	def-conflict	src/ov_SC06_033/ov_SC06_033.c: src/ov_SC06_033/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC07_000	func_800132BC	func	def-conflict	src/ov_SC07_000/ov_SC07_000_jr_8013C98C.c: src/ov_SC07_000/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC07_000	func_800132BC	func	def-conflict	src/ov_SC07_000/ov_SC07_000_jr_8013C98C.c: src/ov_SC07_000/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC07_000	func_800139C8	func	def-conflict	src/ov_SC07_000/ov_SC07_000_jr_80154C24.c: src/ov_SC07_000/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC07_000	func_800153CC	func	def-conflict	src/ov_SC07_000/ov_SC07_000_jr_80135D20.c: src/ov_SC07_000/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC07_000	func_80015954	func	def-conflict	src/ov_SC07_000/ov_SC07_000_jr_8012ACE0.c: src/ov_SC07_000/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -1265,7 +1265,7 @@ ov_SC07_000	func_800D29F8	func	def-conflict	src/ov_SC07_000/ov_SC07_000_jr_8013F
 ov_SC07_000	func_801820E0	func	def-conflict	src/ov_SC07_000/ov_SC07_000_jr_8017F8B8.c: func_80181F40: sll $5,$17,16 -> move $5,$17
 ov_SC07_000	guess_SpawnSmallObject	func	def-conflict	src/ov_SC07_000/ov_SC07_000_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC07_000	guess_TestGameFlag	func	def-conflict	src/ov_SC07_000/ov_SC07_000.c: src/ov_SC07_000/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC07_001	func_800132BC	func	def-conflict	src/ov_SC07_001/ov_SC07_001_jr_8013C98C.c: src/ov_SC07_001/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC07_001	func_800132BC	func	def-conflict	src/ov_SC07_001/ov_SC07_001_jr_8013C98C.c: src/ov_SC07_001/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC07_001	func_800139C8	func	def-conflict	src/ov_SC07_001/ov_SC07_001_jr_80154C24.c: src/ov_SC07_001/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC07_001	func_800153CC	func	def-conflict	src/ov_SC07_001/ov_SC07_001_jr_80135D20.c: src/ov_SC07_001/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC07_001	func_80015954	func	def-conflict	src/ov_SC07_001/ov_SC07_001_jr_801734BC.c: src/ov_SC07_001/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -1274,7 +1274,7 @@ ov_SC07_001	func_800D27DC	func	def-conflict	src/ov_SC07_001/ov_SC07_001_jr_8013F
 ov_SC07_001	func_800D29F8	func	def-conflict	src/ov_SC07_001/ov_SC07_001_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC07_001	guess_SpawnSmallObject	func	def-conflict	src/ov_SC07_001/ov_SC07_001_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC07_001	guess_TestGameFlag	func	def-conflict	src/ov_SC07_001/ov_SC07_001.c: src/ov_SC07_001/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC07_002	func_800132BC	func	def-conflict	src/ov_SC07_002/ov_SC07_002_jr_8013C98C.c: src/ov_SC07_002/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC07_002	func_800132BC	func	def-conflict	src/ov_SC07_002/ov_SC07_002_jr_8013C98C.c: src/ov_SC07_002/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC07_002	func_800139C8	func	def-conflict	src/ov_SC07_002/ov_SC07_002_jr_80154C24.c: src/ov_SC07_002/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC07_002	func_800153CC	func	def-conflict	src/ov_SC07_002/ov_SC07_002_jr_80135D20.c: src/ov_SC07_002/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC07_002	func_80015954	func	def-conflict	src/ov_SC07_002/ov_SC07_002_jr_801734BC.c: src/ov_SC07_002/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -1284,7 +1284,7 @@ ov_SC07_002	func_800D29F8	func	def-conflict	src/ov_SC07_002/ov_SC07_002_jr_8013F
 ov_SC07_002	func_80184EE4	func	def-conflict	src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c: func_80184D44: sll $5,$17,16 -> move $5,$17
 ov_SC07_002	guess_SpawnSmallObject	func	def-conflict	src/ov_SC07_002/ov_SC07_002_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC07_002	guess_TestGameFlag	func	def-conflict	src/ov_SC07_002/ov_SC07_002.c: src/ov_SC07_002/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC07_006	func_800132BC	func	def-conflict	src/ov_SC07_006/ov_SC07_006_jr_8013C98C.c: src/ov_SC07_006/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC07_006	func_800132BC	func	def-conflict	src/ov_SC07_006/ov_SC07_006_jr_8013C98C.c: src/ov_SC07_006/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC07_006	func_800139C8	func	def-conflict	src/ov_SC07_006/ov_SC07_006_jr_80154C24.c: src/ov_SC07_006/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC07_006	func_800153CC	func	def-conflict	src/ov_SC07_006/ov_SC07_006_jr_80135D20.c: src/ov_SC07_006/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC07_006	func_80015954	func	def-conflict	src/ov_SC07_006/ov_SC07_006.c: src/ov_SC07_006/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -1293,7 +1293,7 @@ ov_SC07_006	func_800D27DC	func	def-conflict	src/ov_SC07_006/ov_SC07_006_jr_8013F
 ov_SC07_006	func_800D29F8	func	def-conflict	src/ov_SC07_006/ov_SC07_006_jr_8013F350.c: func_8013FAF8: sra $18,$2,16 -> sra $19,$2,16
 ov_SC07_006	guess_SpawnSmallObject	func	def-conflict	src/ov_SC07_006/ov_SC07_006_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC07_006	guess_TestGameFlag	func	def-conflict	src/ov_SC07_006/ov_SC07_006_jr_80140608.c: src/ov_SC07_006/../shared/ov/func_80141CA4.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC07_007	func_800132BC	func	def-conflict	src/ov_SC07_007/ov_SC07_007_jr_8013C98C.c: src/ov_SC07_007/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC07_007	func_800132BC	func	def-conflict	src/ov_SC07_007/ov_SC07_007_jr_8013C98C.c: src/ov_SC07_007/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC07_007	func_800139C8	func	def-conflict	src/ov_SC07_007/ov_SC07_007_jr_8017BEBC.c: func_8017DFB8: move $4,$17 -> addu $5,$18,8
 ov_SC07_007	func_800153CC	func	def-conflict	src/ov_SC07_007/ov_SC07_007_jr_80135D20.c: src/ov_SC07_007/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC07_007	func_80015954	func	def-conflict	src/ov_SC07_007/ov_SC07_007_jr_8016AE5C.c: src/ov_SC07_007/../shared/ov/func_8016BF50.h:3: conflicting types for `func_80015954'
@@ -1302,7 +1302,7 @@ ov_SC07_007	func_800D27DC	func	def-conflict	src/ov_SC07_007/ov_SC07_007_jr_8013F
 ov_SC07_007	func_800D29F8	func	def-conflict	src/ov_SC07_007/ov_SC07_007_jr_8013F350.c: func_8013FAF8: sra $18,$2,16 -> sra $19,$2,16
 ov_SC07_007	guess_SpawnSmallObject	func	def-conflict	src/ov_SC07_007/ov_SC07_007_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC07_007	guess_TestGameFlag	func	def-conflict	src/ov_SC07_007/ov_SC07_007_jr_80140608.c: src/ov_SC07_007/../shared/ov/func_80141CA4.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC07_008	func_800132BC	func	def-conflict	src/ov_SC07_008/ov_SC07_008_jr_8013C98C.c: src/ov_SC07_008/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC07_008	func_800132BC	func	def-conflict	src/ov_SC07_008/ov_SC07_008_jr_8013C98C.c: src/ov_SC07_008/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC07_008	func_800139C8	func	def-conflict	src/ov_SC07_008/ov_SC07_008_jr_80154C24.c: src/ov_SC07_008/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC07_008	func_800153CC	func	def-conflict	src/ov_SC07_008/ov_SC07_008_jr_80135D20.c: src/ov_SC07_008/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC07_008	func_80015954	func	def-conflict	src/ov_SC07_008/ov_SC07_008_jr_8012ACE0.c: src/ov_SC07_008/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'
@@ -1311,7 +1311,7 @@ ov_SC07_008	func_800D27DC	func	def-conflict	src/ov_SC07_008/ov_SC07_008_jr_8013F
 ov_SC07_008	func_800D29F8	func	def-conflict	src/ov_SC07_008/ov_SC07_008_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
 ov_SC07_008	guess_SpawnSmallObject	func	def-conflict	src/ov_SC07_008/ov_SC07_008_jr_8015C32C.c: func_80160410: lw $2,96($sp) -> lw $3,96($sp)
 ov_SC07_008	guess_TestGameFlag	func	def-conflict	src/ov_SC07_008/ov_SC07_008.c: src/ov_SC07_008/../shared/ov/func_8012832C.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC07_009	func_800132BC	func	def-conflict	src/ov_SC07_009/ov_SC07_009_jr_8013C98C.c: src/ov_SC07_009/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC07_009	func_800132BC	func	def-conflict	src/ov_SC07_009/ov_SC07_009_jr_8013C98C.c: src/ov_SC07_009/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC07_009	func_800139C8	func	def-conflict	src/ov_SC07_009/ov_SC07_009_jr_80154C24.c: src/ov_SC07_009/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC07_009	func_800153CC	func	def-conflict	src/ov_SC07_009/ov_SC07_009_jr_80135D20.c: src/ov_SC07_009/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC07_009	func_80015954	func	def-conflict	src/ov_SC07_009/ov_SC07_009_jr_801734BC.c: src/ov_SC07_009/../shared/ov/func_80173E1C.h:3: conflicting types for `func_80015954'
@@ -1330,7 +1330,7 @@ ov_SC07_010	func_800D29F8	func	def-conflict	src/ov_SC07_010/ov_SC07_010_jr_8013F
 ov_SC07_010	guess_AddVelocityToPos	func	compile	src/ov_SC07_010/ov_SC07_010_jr_8017AE2C.c:2631: too few arguments to function `guess_AddVelocityToPos'
 ov_SC07_010	guess_SpawnSmallObject	func	def-conflict	src/ov_SC07_010/ov_SC07_010_jr_8017AE2C.c: func_8017E5B8: lh $2,D_80185D2C($17) -> lhu $2,D_80185D2C($17)
 ov_SC07_010	guess_TestGameFlag	func	def-conflict	src/ov_SC07_010/ov_SC07_010_jr_80140608.c: src/ov_SC07_010/../shared/ov/func_80141CA4.h:3: conflicting types for `guess_TestGameFlag'
-ov_SC07_011	func_800132BC	func	def-conflict	src/ov_SC07_011/ov_SC07_011_jr_8013C98C.c: src/ov_SC07_011/../shared/ov/func_8013E448.h:5: conflicting types for `func_800132BC'
+ov_SC07_011	func_800132BC	func	def-conflict	src/ov_SC07_011/ov_SC07_011_jr_8013C98C.c: src/ov_SC07_011/../shared/ov/func_8013E448.h:4: conflicting types for `func_800132BC'
 ov_SC07_011	func_800139C8	func	def-conflict	src/ov_SC07_011/ov_SC07_011_jr_80154C24.c: src/ov_SC07_011/../shared/ov/func_80156B74.h:4: conflicting types for `func_800139C8'
 ov_SC07_011	func_800153CC	func	def-conflict	src/ov_SC07_011/ov_SC07_011_jr_80135D20.c: src/ov_SC07_011/../shared/ov/func_80136DFC.h:7: conflicting types for `func_800153CC'
 ov_SC07_011	func_80015954	func	def-conflict	src/ov_SC07_011/ov_SC07_011.c: src/ov_SC07_011/../shared/ov/func_8012F274.h:3: conflicting types for `func_80015954'

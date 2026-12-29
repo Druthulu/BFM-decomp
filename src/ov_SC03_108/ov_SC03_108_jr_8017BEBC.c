@@ -135,8 +135,6 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 #include "../shared/ov/point_past_rising_edge.h"
 #undef SHARED_FN
 
-
-extern SVECTOR D_80126CAC;
 extern void func_8002D59C(u16 a0, u16 a1, u16 a2);
 
 void func_8017D764(s32 a0) {
@@ -387,8 +385,6 @@ void func_8017DF10(s32 a0) {
     func_8017D8E8((s32)a0);
     func_8012AD50((void *)a0);
 }
-
-extern SVECTOR D_80126CAC;
 
 void func_8017DFE8(a0)
 s32 a0;

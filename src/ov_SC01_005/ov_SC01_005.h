@@ -14,7 +14,6 @@ extern s16 D_8011514C;
 extern s16 D_80078E92;
 extern u16 D_80078EAC;
 extern int D_800A2E20;
-extern u32 D_800A6610[][0x1000];
 extern Blk20 D_800AE620;
 extern GsOT guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
 extern u8 D_800AF560;
@@ -77,8 +76,6 @@ extern s16 D_80126BCC;
 extern u16 D_80126BE2;
 extern u16 D_80126BE4;
 extern s16 D_80126C4E;
-extern SVECTOR D_80126CAC;
-extern SVECTOR D_80126CB4;
 extern s16 D_80126CB6;
 extern s16 D_80126CB8;
 extern s16 D_80126D10;

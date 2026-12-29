@@ -310,7 +310,6 @@ s32 func_8017E4B4(u8 *param_1, s16 *param_2, s16 *param_3, u32 a3) {
 
 #include "common.h"
 
-extern SVECTOR D_80126CAC;
 extern void func_8002D59C(u16 a0, u16 a1, u16 a2);
 
 void func_8017E81C(s32 a0) {
@@ -722,8 +721,6 @@ void func_8017F0F4(s32 a0) {
 
 
 #include "common.h"
-
-extern SVECTOR D_80126CAC;
 
 void func_8017F1CC(s32 a0) {
     s16 dist;

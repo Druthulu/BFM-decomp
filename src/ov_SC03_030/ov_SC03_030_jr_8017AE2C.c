@@ -1223,7 +1223,6 @@ extern void func_80015954(SVECTOR *a0, s32 a1);
 void func_8017FB04(s32 s1)
 {
 
-    extern Blk8 D_80126CAC;
     s32 s3;
     s32 s2;
     s32 stack[6];
@@ -1353,16 +1352,6 @@ void func_8017FCBC(void) {
  * in range.  `dist` widens the accept band on both sides.
  */
 
-
-
-extern Blk8 D_80126CAC;
-
-
-
-
-
-
-
 /* Distance between two screen rows. */
 static inline u16 AbsDiff(s16 a, s16 b) {
     if (a - b >= 0) {
@@ -1473,10 +1462,6 @@ void func_80180398(void *a0) {
 #include "../shared/ov/dispatch_unk2.h"
 #undef SHARED_SLOT
 #undef SHARED_FN
-
-
-
-extern Blk8 D_80126CAC;
 
 void func_80180494(void *a0)
 {

@@ -326,7 +326,6 @@ void func_801880C4(s32 a0) {
 #include "../shared/ov/cls_7922ef7a26b3.h"
 #undef SHARED_FN
 
-extern SVECTOR D_80126CB4;
 extern u16 D_80126CB6;
 extern u16 D_80126CB8;
 
